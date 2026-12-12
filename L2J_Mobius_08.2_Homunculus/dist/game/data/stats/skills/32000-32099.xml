@@ -57,7 +57,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>109</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>400000</power>
@@ -219,7 +219,7 @@
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>30</lvlBonusRate>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>400000</power>
@@ -351,7 +351,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>109</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>400000</power>
@@ -537,7 +537,7 @@
 		<effectRange>2000</effectRange>
 		<isDebuff>true</isDebuff>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>5000</power>
@@ -686,6 +686,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32029" toLevel="1" name="Explosion of Calamity">
 		<!-- Inflicts great magic damage on the target and nearby enemies. -->
@@ -732,6 +733,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32034" toLevel="1" name="Crimson Glory">
 		<!-- Inflicts Bleed on all enemies for 15 sec.. Inflicted status: Infection (Bleed, Poison). -->
@@ -739,6 +741,7 @@
 		<operateType>A1</operateType>
 		<castRange>900</castRange>
 		<hitTime>3000</hitTime>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32035" toLevel="1" name="Fade to Black">
 		<!-- Inflicts great magic damage on the enemies near the target. -->
@@ -755,6 +758,7 @@
 		<operateType>A1</operateType>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32037" toLevel="1" name="Oracle of Sign">
 		<!-- Significantly increases M. Atk., M. Def, and Casting Spd. for 30 sec. -->
@@ -811,7 +815,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -889,7 +893,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -904,6 +908,7 @@
 		<icon>icon.skill0092</icon>
 		<operateType>A1</operateType>
 		<hitTime>1500</hitTime>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32046" toLevel="1" name="Golden Targeting">
 		<!-- Targets the enemy enlarging them and significantly decreasing their Speed. -->
@@ -950,6 +955,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32052" toLevel="1" name="Anchor Smash">
 		<!-- Swings an anchor to inflict significant physical damage on nearby enemies and knock them back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -958,6 +964,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32053" toLevel="1" name="Anchor Drop">
 		<!-- The enemy can't move because of the anchor. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -967,6 +974,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32054" toLevel="1" name="Heavy Slash">
 		<!-- Swings the sword to deal physical damage to the enemy. -->
@@ -990,6 +998,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32057" toLevel="1" name="Defense Order">
 		<!-- Blows a horn to increase allies' P. Def. significantly. -->
@@ -1012,6 +1021,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32060" toLevel="1" name="Ancestral Call">
 		<!-- Becomes possessed by an ancestor's soul to significantly increase P. Atk. -->
@@ -1039,7 +1049,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1050,11 +1060,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1084,6 +1092,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1113,6 +1122,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1124,11 +1134,9 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>-20</amount>
@@ -1156,7 +1164,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1186,7 +1194,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1197,11 +1205,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1259,6 +1265,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1288,6 +1295,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1299,11 +1307,9 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>-20</amount>
@@ -1349,6 +1355,7 @@
 		<hitTime>1500</hitTime>
 		<isMagic>2</isMagic>
 		<magicLevel>-1</magicLevel>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1393,6 +1400,7 @@
 		<hitTime>1500</hitTime>
 		<isMagic>2</isMagic>
 		<magicLevel>-1</magicLevel>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1422,6 +1430,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicLevel>-1</magicLevel>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1447,7 +1456,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<lvlBonusRate>30</lvlBonusRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>400</speed>
@@ -1455,13 +1464,13 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1490,6 +1499,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32081" toLevel="1" name="Hold Strike">
 		<!-- Deals physical damage and prohibits any action. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1499,6 +1509,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32082" toLevel="1" name="Spinning Slasher">
 		<!-- Attacks multiple enemies. -->
@@ -1550,7 +1561,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic>
 		<magicLevel>-1</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1579,7 +1590,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>500000</power>
@@ -1654,6 +1665,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32094" toLevel="1" name="Javelin Throw">
 		<!-- Throws a javelin with both hands, dealing great damage. -->
@@ -1684,6 +1696,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32098" toLevel="1" name="Bang Bang">
 		<!-- Fires deadly penetration bullets at enemies, decreasing P./ M. Def. significantly. -->

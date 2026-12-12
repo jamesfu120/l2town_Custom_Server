@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -35,6 +36,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.options.EnchantOptions;
 
 /**
+ * This class handles the loading and parsing of enchantment options from XML files.<br>
+ * It maps data to {@code EnchantOptions} objects for use in item enchantments.
  * @author UnAfraid, Mobius
  */
 public class EnchantItemOptionsData implements IXmlReader
@@ -43,11 +46,20 @@ public class EnchantItemOptionsData implements IXmlReader
 	
 	private final Map<Integer, Map<Integer, EnchantOptions>> _data = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code EnchantItemOptionsData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected EnchantItemOptionsData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the enchantment options from the data files.<br>
+	 * This method clears existing data before parsing the XML file.<br>
+	 * It ensures thread safety by using the {@code synchronized} keyword.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -55,6 +67,13 @@ public class EnchantItemOptionsData implements IXmlReader
 		parseDatapackFile("data/EnchantItemOptions.xml");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} to populate enchantment data.<br>
+	 * This method reads item IDs and their associated enchantment options from the file.<br>
+	 * It logs warnings if any required templates or options are missing.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -79,10 +98,11 @@ public class EnchantItemOptionsData implements IXmlReader
 						{
 							if ("options".equalsIgnoreCase(cd.getNodeName()))
 							{
-								final EnchantOptions op = new EnchantOptions(parseInteger(cd.getAttributes(), "level"));
+								final NamedNodeMap cdAttrs = cd.getAttributes();
+								final EnchantOptions op = new EnchantOptions(parseInteger(cdAttrs, "level"));
 								for (byte i = 0; i < 3; i++)
 								{
-									final Node att = cd.getAttributes().getNamedItem("option" + (i + 1));
+									final Node att = cdAttrs.getNamedItem("option" + (i + 1));
 									if ((att != null) && StringUtil.isNumeric(att.getNodeValue()))
 									{
 										final int id = parseInteger(att);
@@ -117,9 +137,10 @@ public class EnchantItemOptionsData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if the specified item ID has available enchant effects.
-	 * @param itemId the ID of the item to check.
-	 * @return {@code true} if the item has available enchant effects, {@code false} otherwise.
+	 * Checks if a specific item has any enchantment options.<br>
+	 * This method looks up the {@code itemId} in the internal data map.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item has options, {@code false} otherwise.
 	 */
 	public boolean hasOptions(int itemId)
 	{
@@ -127,10 +148,12 @@ public class EnchantItemOptionsData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the enchant effects information for a specific item and enchant level.
-	 * @param itemId the ID of the item.
-	 * @param enchantLevel the enchantment level of the item.
-	 * @return the {@link EnchantOptions} for the specified item and enchant level, or {@code null} if none are available.
+	 * Retrieves the enchantment options for a specific item and level.<br>
+	 * This method looks up the data in the internal map.<br>
+	 * It returns {@code null} if no data is found.
+	 * @param itemId The unique identifier of the item.
+	 * @param enchantLevel The level of the enchantment.
+	 * @return The {@code EnchantOptions} object or {@code null}.
 	 */
 	public EnchantOptions getOptions(int itemId, int enchantLevel)
 	{
@@ -139,15 +162,23 @@ public class EnchantItemOptionsData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the enchant effects information for the specified item based on its current enchant level.
-	 * @param item the {@link Item} for which to retrieve enchant effects.
-	 * @return the {@link EnchantOptions} for the specified item, or {@code null} if none are available or if the item is {@code null}.
+	 * Retrieves the enchantment options for a specific {@code Item}.<br>
+	 * This method checks if the provided {@code item} is {@code null}.<br>
+	 * If it is not null, it fetches options based on its ID and enchant level.
+	 * @param item The {@code Item} to check.
+	 * @return The {@code EnchantOptions} for the item, or {@code null} if the input is {@code null}.
 	 */
 	public EnchantOptions getOptions(Item item)
 	{
 		return item != null ? getOptions(item.getId(), item.getEnchantLevel()) : null;
 	}
 	
+	/**
+	 * Provides the global instance of {@code EnchantItemOptionsData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access enchantment options data throughout the game server.
+	 * @return The single instance of {@code EnchantItemOptionsData}.
+	 */
 	public static EnchantItemOptionsData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

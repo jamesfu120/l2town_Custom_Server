@@ -26,10 +26,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the extraction of items from a random craft.<br>
+ * It informs the client about the results of an extraction action.
  * @author Mode
  */
 public class ExCraftExtract extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code ExCraftExtract} packet.<br>
+	 * This constructor initializes the packet for sending to the client.
+	 */
 	public ExCraftExtract()
 	{
 	}

@@ -28,13 +28,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Block Actions effect implementation.
+ * This class handles the logic for the {@code BlockActions} effect.<br>
+ * It defines how actions are restricted when this effect is active on a creature.
  * @author mkizub
  */
 public class BlockActions extends AbstractEffect
 {
 	private final Set<Integer> _allowedSkills = new HashSet<>();
 	
+	/**
+	 * Creates a new {@code BlockActions} effect.<br>
+	 * This constructor initializes the allowed skills from the provided parameters.<br>
+	 * It parses a semicolon-separated list of skill IDs from the {@code params} object.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public BlockActions(StatSet params)
 	{
 		for (String skill : params.getString("allowedSkills", "").split(";"))
@@ -46,25 +53,52 @@ public class BlockActions extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the bitmask for the effect flags.<br>
+	 * It determines if actions are blocked completely or conditionally.<br>
+	 * This depends on whether the {@code _allowedSkills} set is empty.
+	 * @return The bitmask value from {@code EffectFlag}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return _allowedSkills.isEmpty() ? EffectFlag.BLOCK_ACTIONS.getMask() : EffectFlag.CONDITIONAL_BLOCK_ACTIONS.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.BLOCK_ACTIONS;
 	}
 	
+	/**
+	 * Checks if the effect can be applied to the target.<br>
+	 * Raid bosses are immune, checked here so that the effect flag is not applied to them either.
+	 * @param effector The {@code Creature} casting the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
-		// Raids are immune, checked here so that the effect flag is not applied to them either.
 		return (effected != null) && !effected.isRaid();
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies restrictions to the {@code effected} creature.<br>
+	 * The logic checks if the target is valid before proceeding.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -79,6 +113,14 @@ public class BlockActions extends AbstractEffect
 		effected.abortAllSkillCasters();
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes allowed skills from the {@code effected} creature.<br>
+	 * It also updates the AI behavior of the {@code effected} creature based on its state.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

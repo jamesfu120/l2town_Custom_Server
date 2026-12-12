@@ -28,11 +28,21 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * Single target affect scope implementation.
+ * This class provides a single target affect scope implementation.<br>
+ * It handles effects that are applied to one specific {@code Creature} or {@code WorldObject}.
  * @author Nik
  */
 public class Single implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all objects affected by a specific skill scope.<br>
+	 * It checks if the {@code target} is a creature or an item.<br>
+	 * The provided {@code action} is performed on each valid object found.
+	 * @param creature The {@code Creature} who cast the skill.
+	 * @param target The primary {@code WorldObject} targeted by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -40,12 +50,20 @@ public class Single implements IAffectScopeHandler
 		
 		if (target.isCreature())
 		{
-			if (skill.getTargetType() == TargetType.GROUND)
+			final TargetType targetType = skill.getTargetType();
+			if (targetType == TargetType.GROUND)
 			{
 				action.accept(creature); // Return yourself to mark that effects can use your current skill's world position.
 			}
 			
-			if (((affectObject == null) || affectObject.checkAffectedObject(creature, target.asCreature())))
+			// Only the body skills act on a corpse, anything else drops a target that died during the cast.
+			final Creature targetCreature = target.asCreature();
+			if (targetCreature.isDead() && (targetType != TargetType.NPC_BODY) && (targetType != TargetType.PC_BODY) && !skill.isStayAfterDeath())
+			{
+				return;
+			}
+			
+			if (((affectObject == null) || affectObject.checkAffectedObject(creature, targetCreature)))
 			{
 				action.accept(target); // Return yourself to mark that effects can use your current skill's world position.
 			}
@@ -56,6 +74,11 @@ public class Single implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the scope type for this handler.<br>
+	 * It returns the {@code AffectScope} constant associated with this implementation.
+	 * @return The {@code AffectScope} type of this handler.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

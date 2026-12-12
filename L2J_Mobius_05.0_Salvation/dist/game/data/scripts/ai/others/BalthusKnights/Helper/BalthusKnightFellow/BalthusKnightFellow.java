@@ -20,13 +20,14 @@
  */
 package ai.others.BalthusKnights.Helper.BalthusKnightFellow;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Balthus Knight Fellow AI
+ * This class defines the artificial intelligence behavior for the {@code BalthusKnightFellow} NPC.<br>
+ * It handles the logic and actions performed by these knights during gameplay.
  * @author Kazumi
  */
 public final class BalthusKnightFellow extends Script
@@ -41,11 +42,43 @@ public final class BalthusKnightFellow extends Script
 	private static final int p_CheckFirstInterval = 1000;
 	private static final int p_CheckInterval = 3000;
 	
+	/**
+	 * Initializes a new instance of the {@code BalthusKnightFellow} class.<br>
+	 * This constructor registers the NPC spawn ID for this script.
+	 */
 	public BalthusKnightFellow()
 	{
 		addSpawnId(FELLOW);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 5))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						startScriptTimer("CHECK", p_CheckInterval, npc);
+						final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
+						addAttackDesire(npc, antharas_trans);
+					}
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPC IDs.<br>
+	 * It sets properties like invulnerability and target selection based on the world instance.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -62,39 +95,18 @@ public final class BalthusKnightFellow extends Script
 					final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
 					npc.setRandomWalking(false);
 					npc.setTarget(antharas_trans);
-					ThreadPool.schedule(new CheckTask(npc, instance), p_CheckFirstInterval);
+					startScriptTimer("CHECK", p_CheckFirstInterval, npc);
 				}
 				break;
 			}
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 5))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					final Npc antharas_trans = _instance.getNpc(ANTHARAS_TRANSFORM);
-					addAttackDesire(_npc, antharas_trans);
-				}
-			}
-		}
-	}
-	
+	/**
+	 * This is the main entry point for the {@code BalthusKnightFellow} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BalthusKnightFellow();

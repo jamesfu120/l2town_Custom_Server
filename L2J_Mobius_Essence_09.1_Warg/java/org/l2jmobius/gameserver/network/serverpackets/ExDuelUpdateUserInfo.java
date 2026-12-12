@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the user information for an active duel.<br>
+ * It synchronizes specific player data between the server and the client during a duel session.
  * @author KenM
  */
 public class ExDuelUpdateUserInfo extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Updates the user information for a specific duel.<br>
+	 * This packet sends data to the client about the {@code Player}.
+	 * @param player The {@code Player} whose information needs to be updated.
+	 */
 	public ExDuelUpdateUserInfo(Player player)
 	{
 		_player = player;

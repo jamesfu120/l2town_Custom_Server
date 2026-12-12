@@ -34,6 +34,10 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 
+/**
+ * Manages the guards associated with fort sieges.<br>
+ * This class handles the spawning and lifecycle of siege guards for {@code Fort} objects.
+ */
 public class FortSiegeGuardManager
 {
 	private static final Logger LOGGER = Logger.getLogger(FortSiegeGuardManager.class.getName());
@@ -41,13 +45,20 @@ public class FortSiegeGuardManager
 	private final Fort _fort;
 	private final Map<Integer, List<Spawn>> _siegeGuards = new HashMap<>();
 	
+	/**
+	 * Creates a new instance of {@code FortSiegeGuardManager}.<br>
+	 * This constructor initializes the manager with a specific {@code Fort} object.
+	 * @param fort The {@code Fort} associated with this manager.
+	 */
 	public FortSiegeGuardManager(Fort fort)
 	{
 		_fort = fort;
 	}
 	
 	/**
-	 * Spawn guards.
+	 * Spawns the siege guards for the current fort.<br>
+	 * This method retrieves all {@code Spawn} objects associated with the residence ID.<br>
+	 * It triggers the spawn process and configures their respawn behavior.
 	 */
 	public void spawnSiegeGuard()
 	{
@@ -77,7 +88,9 @@ public class FortSiegeGuardManager
 	}
 	
 	/**
-	 * Unspawn guards.
+	 * Removes the siege guards from the current fort.<br>
+	 * This method stops respawns and kills any active guards.<br>
+	 * It handles errors by logging a warning message.
 	 */
 	public void unspawnSiegeGuard()
 	{
@@ -103,7 +116,9 @@ public class FortSiegeGuardManager
 	}
 	
 	/**
-	 * Load guards.
+	 * Loads the siege guard spawn data from the database.<br>
+	 * This method populates the {@code _siegeGuards} map for the current fort.<br>
+	 * It retrieves all relevant records based on the fort's residence ID.
 	 */
 	void loadSiegeGuard()
 	{
@@ -137,11 +152,21 @@ public class FortSiegeGuardManager
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Fort} associated with this manager.<br>
+	 * This method returns the current fort instance.
+	 * @return The {@code Fort} object.
+	 */
 	public Fort getFort()
 	{
 		return _fort;
 	}
 	
+	/**
+	 * Retrieves the current siege guard spawn data.<br>
+	 * This method returns a map of fort IDs to their respective {@code Spawn} lists.
+	 * @return A {@code Map} where the key is an {@code Integer} and the value is a {@code List} of {@code Spawn} objects.
+	 */
 	public Map<Integer, List<Spawn>> getSiegeGuardSpawn()
 	{
 		return _siegeGuards;

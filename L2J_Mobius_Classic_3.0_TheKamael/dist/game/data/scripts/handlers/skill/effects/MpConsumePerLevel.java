@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mp Consume Per Level effect implementation.
+ * This class implements an effect that consumes {@code MP} based on the character's level.<br>
+ * It calculates the cost dynamically to scale with the player's progression.
  */
 public class MpConsumePerLevel extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new instance of the {@code MpConsumePerLevel} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the power and tick duration based on the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values for this effect.
+	 */
 	public MpConsumePerLevel(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -45,6 +52,16 @@ public class MpConsumePerLevel extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method handles the periodic MP consumption of a skill effect.<br>
+	 * It checks if the target is alive and has enough MP to continue.<br>
+	 * If the requirements are met, it reduces the target's current MP.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the skill.
+	 * @return {@code true} if the skill continues, or {@code false} if it is deactivated.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

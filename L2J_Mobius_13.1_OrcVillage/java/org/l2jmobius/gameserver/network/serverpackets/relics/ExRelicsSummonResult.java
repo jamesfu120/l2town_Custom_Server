@@ -34,6 +34,7 @@ import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.mechanics.variables.AccountVariables;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -43,6 +44,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the results of an {@code ExRelics} summon.<br>
+ * It contains information about the items obtained during the summoning process.
  * @author CostyKiller, Mobius
  */
 public class ExRelicsSummonResult extends ServerPacket
@@ -51,6 +54,13 @@ public class ExRelicsSummonResult extends ServerPacket
 	private final int _relicCouponItemId;
 	private final int _relicSummonCount;
 	
+	/**
+	 * Creates a result packet for an exotic relic summon.<br>
+	 * This constructor initializes the data needed to inform the client of the summon outcome.
+	 * @param player The {@code Player} who performed the summon action.
+	 * @param relicCouponItemId The unique identifier for the {@code RelicCouponData} used.
+	 * @param relicSummonCount The number of relics summoned during this process.
+	 */
 	public ExRelicsSummonResult(Player player, int relicCouponItemId, int relicSummonCount)
 	{
 		_player = player;
@@ -75,6 +85,7 @@ public class ExRelicsSummonResult extends ServerPacket
 		buffer.writeInt(_relicSummonCount); // Array size of obtained relics.
 		
 		final RelicCouponHolder relicCouponHolder = RelicCouponData.getInstance().getRelicIdFromCouponId(_relicCouponItemId);
+		final RelicList relicList = _player.getRelicList();
 		if (relicCouponHolder != null)
 		{
 			final int obtainedRelicId = relicCouponHolder.getRelicId();
@@ -84,7 +95,7 @@ public class ExRelicsSummonResult extends ServerPacket
 				buffer.writeInt(obtainedRelicId);
 				
 				// Add to database table the obtained relics.
-				final Collection<PlayerRelicData> storedRelics = _player.getRelics();
+				final Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 				
 				// Check if the relic with the same ID exists.
 				PlayerRelicData existingRelic = null;
@@ -104,7 +115,7 @@ public class ExRelicsSummonResult extends ServerPacket
 				{
 					// Check indexes of relics with same id to avoid duplicate 300+ index.
 					final List<Integer> unconfirmedRelics = new ArrayList<>();
-					final Collection<PlayerRelicData> storedRelics2 = _player.getRelics();
+					final Collection<PlayerRelicData> storedRelics2 = relicList.getRelics();
 					for (PlayerRelicData relic2 : storedRelics2)
 					{
 						if ((relic2.getRelicIndex() >= 300) && (relic2.getRelicId() == existingRelic.getRelicId())) // Unconfirmed relics are set on summon to index 300.
@@ -113,7 +124,7 @@ public class ExRelicsSummonResult extends ServerPacket
 						}
 					}
 					
-					newRelic.setRelicIndex(_player.getNextPendingRelicIndex(newRelic.getRelicId()));
+					newRelic.setRelicIndex(relicList.getNextPendingRelicIndex(newRelic.getRelicId()));
 					
 					// Increase the unconfirmed relics variable count.
 					_player.getAccountVariables().set(AccountVariables.UNCONFIRMED_RELICS_COUNT, _player.getAccountVariables().getInt(AccountVariables.UNCONFIRMED_RELICS_COUNT, 0) + 1);
@@ -127,7 +138,7 @@ public class ExRelicsSummonResult extends ServerPacket
 				
 				storedRelics.add(newRelic);
 				
-				_player.storeRelics();
+				relicList.store();
 				_player.sendPacket(new ExRelicsList(_player)); // Update confirmed relic list relics count.
 				_player.sendPacket(new ExRelicsExchangeList(_player)); // Update relic exchange/confirm list.
 				// _player.giveRelicSkill(obtainedRelicTemplate);
@@ -370,7 +381,7 @@ public class ExRelicsSummonResult extends ServerPacket
 			buffer.writeInt(obtainedRelicId);
 			
 			// Add to database table the obtained relics.
-			Collection<PlayerRelicData> storedRelics = _player.getRelics();
+			Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 			
 			// Check if the relic with the same ID exists.
 			PlayerRelicData existingRelic = null;
@@ -395,7 +406,7 @@ public class ExRelicsSummonResult extends ServerPacket
 					{
 						// Check indexes of relics with same id to avoid duplicate 300+ index.
 						final List<Integer> unconfirmedRelics = new ArrayList<>();
-						final Collection<PlayerRelicData> storedRelics2 = _player.getRelics();
+						final Collection<PlayerRelicData> storedRelics2 = relicList.getRelics();
 						for (PlayerRelicData relic2 : storedRelics2)
 						{
 							if ((relic2.getRelicIndex() >= 300) && (relic2.getRelicId() == existingRelic.getRelicId())) // Unconfirmed relics are set on summon to index 300.
@@ -410,14 +421,14 @@ public class ExRelicsSummonResult extends ServerPacket
 						}
 						
 						newRelic.setRelicCount(1);
-						newRelic.setRelicIndex(_player.getNextPendingRelicIndex(newRelic.getRelicId()));
+						newRelic.setRelicIndex(relicList.getNextPendingRelicIndex(newRelic.getRelicId()));
 						newRelic.setRelicSummonTime(System.currentTimeMillis());
 						storedRelics.add(newRelic);
 						
 						// Increase the unconfirmed relics variable count.
 						_player.getAccountVariables().set(AccountVariables.UNCONFIRMED_RELICS_COUNT, _player.getAccountVariables().getInt(AccountVariables.UNCONFIRMED_RELICS_COUNT, 0) + 1);
 						_player.getAccountVariables().storeMe();
-						_player.storeRelics();
+						relicList.store();
 						_player.sendPacket(new ExRelicsExchangeList(_player)); // Update relic exchange/confirm list.
 						if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 						{
@@ -434,7 +445,7 @@ public class ExRelicsSummonResult extends ServerPacket
 					else if (!((obtainedRelicGrade == 4) || (obtainedRelicGrade == 5)))
 					{
 						existingRelic.setRelicCount(existingRelic.getRelicCount() + 1);
-						_player.storeRelics();
+						relicList.store();
 						updatedRelics.add(existingRelic);
 						if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 						{
@@ -448,7 +459,7 @@ public class ExRelicsSummonResult extends ServerPacket
 						}
 						
 						// Check if relic is already registered in some collection.
-						if (!_player.isRelicRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
+						if (!relicList.isRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
 						{
 							// Auto-Add to relic collections on summon.
 							_player.sendPacket(new ExRelicsCollectionUpdate(_player, existingRelic.getRelicId(), existingRelic.getRelicLevel())); // Update collection list.
@@ -465,7 +476,7 @@ public class ExRelicsSummonResult extends ServerPacket
 						newRelic.setRelicIndex(300);
 						newRelic.setRelicSummonTime(System.currentTimeMillis());
 						storedRelics.add(newRelic);
-						_player.storeRelics();
+						relicList.store();
 						_player.getAccountVariables().set(AccountVariables.UNCONFIRMED_RELICS_COUNT, _player.getAccountVariables().getInt(AccountVariables.UNCONFIRMED_RELICS_COUNT, 0) + 1);
 						_player.getAccountVariables().storeMe();
 						_player.sendPacket(new ExRelicsExchangeList(_player)); // Update relic exchange/confirm list.
@@ -483,7 +494,7 @@ public class ExRelicsSummonResult extends ServerPacket
 					else // Add new relics if not A/B Grade relics.
 					{
 						storedRelics.add(newRelic);
-						_player.storeRelics();
+						relicList.store();
 						updatedRelics.add(newRelic);
 						if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 						{
@@ -496,7 +507,7 @@ public class ExRelicsSummonResult extends ServerPacket
 							World.broadcastToAllOnlinePlayers(new ExRelicsAnnounce(_player, newRelic.getRelicId()));
 						}
 						
-						if (!_player.isRelicRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
+						if (!relicList.isRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
 						{
 							// Auto-Add to relic collections on summon.
 							_player.sendPacket(new ExRelicsCollectionUpdate(_player, newRelic.getRelicId(), newRelic.getRelicLevel())); // Update collection list.
@@ -504,7 +515,7 @@ public class ExRelicsSummonResult extends ServerPacket
 					}
 				}
 				
-				_player.storeRelics();
+				relicList.store();
 				// _player.giveRelicSkill(obtainedRelicTemplate);
 			}
 			else

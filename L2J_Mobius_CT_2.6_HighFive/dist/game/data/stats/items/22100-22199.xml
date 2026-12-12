@@ -1224,6 +1224,7 @@
 		<set name="crystal_type" val="S84" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="150" />
+		<set name="price" val="11394000" />
 		<set name="enchant_enabled" val="true" />
 		<stats>
 			<stat type="mDef">94</stat>
@@ -1238,24 +1239,28 @@
 		<set name="icon" val="BranchSys2.icon2.g_ev_rabbit" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22177" type="EtcItem" name="Fearless Angry Bunny Lure Scroll - Event">
 		<!-- Scroll that summons a Fearless Angry Bunny. Sometimes after a Fearless Angry Bunny has been calmed down it can sometimes becomes a Raging Bunny. (De-rageifying is only possible through Bunny Pacifier Juice or Extra Strength Bunny Pacifier Juice.) -->
 		<set name="icon" val="BranchSys2.icon2.g_ev_rabbit" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22178" type="EtcItem" name="Large Angry Bunny Lure Scroll - Event">
 		<!-- Scroll that summons a Large Angry Bunny. If you rid the bunny of its anger you can acquire Apiga or Golden Apiga. (De-rageifying is only possible through Bunny Pacifier Juice or Improved Bunny Pacifier Juice.) -->
 		<set name="icon" val="BranchSys2.icon2.g_ev_rabbit_boss" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22179" type="EtcItem" name="Large Fearless Bunny Lure Scroll - Event">
 		<!-- Scroll that summons a Large Fearless Angry Bunny. Sometimes after a Large Fearless Angry Bunny has been calmed down it can sometimes becomes a Large Raging Bunny. (De-rageifying is only possible through Bunny Pacifier Juice or Improved Bunny Pacifier Juice.) -->
 		<set name="icon" val="BranchSys2.icon2.g_ev_rabbit_boss" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22180" type="EtcItem" name="Bunny Anger Management Kit - Event">
 		<!-- An event pack that can be obtained once every 12 hours per account. If you double click it, you will obtain lure scrolls and bunny pacifier juices that are needed for the event. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1265,18 +1270,21 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22181" type="EtcItem" name="Bunny Pacifier Juice - Event">
 		<!-- Effective when used on an Angry Bunny to relieve it of it's anger. -->
 		<set name="icon" val="icon.etc_faitgue_relief_of_cupid_i00" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22182" type="EtcItem" name="Improved Bunny Pacifier Juice - Event">
 		<!-- Effective when used on an Angry Bunny to relieve it of it's anger. New and improved formula. Now stronger and acts quicker than the original. -->
 		<set name="icon" val="icon.etc_nutrients_of_cupid_i00" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22183" type="Armor" name="Graduation Cap">
 		<!-- Graduation Cap. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or sold. -->
@@ -1285,6 +1293,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="4000000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1296,6 +1305,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
+		<set name="price" val="4000000" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1316,6 +1326,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22187" type="EtcItem" name="Birthday Present Pack">
 		<!-- Birthday present received from Alegria on the character's birthday. When used, you can obtain (3) Birthday Vitality Potion(s), a birthday cake, and a Birthday Hat. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1364,6 +1375,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22190" type="Armor" name="Child's Hat - Girl">
 		<!-- Taiwanese child exclusive hat (girl). Uses 2 hair accessory slots. Cannot be exchanged, dropped, or sold. Item that can be stored in a private warehouse. -->
@@ -1376,6 +1388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="22191" type="Armor" name="Rocking Horse Mount Bracelet - 7-day limited period">
 		<!-- Dimensional item. Can ride a Rocking Horse when equipped. Can be used for 7 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -1387,6 +1400,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21258" level="1" /> <!-- Rocking Horse Mount -->
 			<skill id="619" level="1" type="ON_UNEQUIP" /> <!-- Transform Dispel -->
@@ -1402,6 +1416,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21258" level="1" /> <!-- Rocking Horse Mount -->
 			<skill id="619" level="1" type="ON_UNEQUIP" /> <!-- Transform Dispel -->
@@ -1416,6 +1431,7 @@
 		<set name="weight" val="30" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21258" level="1" /> <!-- Rocking Horse Mount -->
 			<skill id="619" level="1" type="ON_UNEQUIP" /> <!-- Transform Dispel -->

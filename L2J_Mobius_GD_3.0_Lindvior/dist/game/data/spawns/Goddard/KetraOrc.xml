@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="KetraOrc">
+		<group>
+			<npc id="33852" x="146546" y="-66409" z="-3512" heading="3298" respawnTime="60sec" /> <!-- Lugonnes -->
+			<npc id="27500" x="145504" y="-81664" z="-6016" respawnTime="120sec" /> <!-- Ketra's' Commander Tayr -->
+			<npc id="27501" x="142345" y="-82323" z="-6487" respawnTime="120sec" /> <!-- Ketra's' Chief Brakki -->
+		</group>
+	</spawn>
+</list>

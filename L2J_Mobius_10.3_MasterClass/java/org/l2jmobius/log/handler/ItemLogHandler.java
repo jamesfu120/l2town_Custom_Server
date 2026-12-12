@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for item events.
+ */
 public class ItemLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for logging item-related events.
+	 * @throws IOException if an error occurs during initialization
+	 */
 	public ItemLogHandler() throws IOException
 	{
 		super();

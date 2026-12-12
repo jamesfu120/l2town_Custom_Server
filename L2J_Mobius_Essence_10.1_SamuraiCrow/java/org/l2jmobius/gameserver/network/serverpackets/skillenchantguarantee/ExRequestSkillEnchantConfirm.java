@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm a skill enchantment request.<br>
+ * It handles the final verification step for the {@code skillenchantguarantee} system.
  * @author Liamxroy
  */
 public class ExRequestSkillEnchantConfirm extends ServerPacket
@@ -35,6 +37,14 @@ public class ExRequestSkillEnchantConfirm extends ServerPacket
 	private final int _skillLevel;
 	private final int _skillSubLevel;
 	
+	/**
+	 * This constructor creates a new {@code ExRequestSkillEnchantConfirm} packet.<br>
+	 * It stores the result and details of a skill enchantment attempt.
+	 * @param result The outcome of the enchantment process.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param skillSubLevel The sub-level of the skill.
+	 */
 	public ExRequestSkillEnchantConfirm(byte result, int skillId, int skillLevel, int skillSubLevel)
 	{
 		_result = result;

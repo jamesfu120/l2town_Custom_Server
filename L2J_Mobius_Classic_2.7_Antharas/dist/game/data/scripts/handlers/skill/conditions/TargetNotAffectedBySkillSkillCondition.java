@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target is currently free from a specific skill.<br>
+ * This condition returns {@code true} only if the target is neither affected by nor knows the specified {@code Skill}.
  * @author Mobius
  */
 public class TargetNotAffectedBySkillSkillCondition implements ISkillCondition
@@ -35,12 +37,26 @@ public class TargetNotAffectedBySkillSkillCondition implements ISkillCondition
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new condition to check if a target is not affected by a specific skill.<br>
+	 * This constructor initializes the required {@code skillId} and {@code skillLevel}.
+	 * @param params A {@code StatSet} containing the configuration values.
+	 */
 	public TargetNotAffectedBySkillSkillCondition(StatSet params)
 	{
 		_skillId = params.getInt("skillId", -1);
 		_skillLevel = params.getInt("skillLevel", -1);
 	}
 	
+	/**
+	 * Checks if the target is eligible to receive a skill.<br>
+	 * This method verifies that the target is not currently affected by and does not know a specific skill level.<br>
+	 * It returns {@code false} if the target is {@code null} or not a creature.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -49,12 +65,19 @@ public class TargetNotAffectedBySkillSkillCondition implements ISkillCondition
 			return false;
 		}
 		
-		final BuffInfo buffInfo = target.asCreature().getEffectList().getBuffInfoBySkillId(_skillId);
+		final Creature targetCreature = target.asCreature();
+		final BuffInfo buffInfo = targetCreature.getEffectList().getBuffInfoBySkillId(_skillId);
+		final Skill knownSkill = targetCreature.getKnownSkill(_skillId);
 		if (_skillLevel > 0)
 		{
-			return (buffInfo == null) || (buffInfo.getSkill().getLevel() < _skillLevel);
+			if ((buffInfo != null) && (buffInfo.getSkill().getLevel() >= _skillLevel))
+			{
+				return false;
+			}
+			
+			return (knownSkill == null) || (knownSkill.getLevel() < _skillLevel);
 		}
 		
-		return buffInfo == null;
+		return (buffInfo == null) && (knownSkill == null);
 	}
 }

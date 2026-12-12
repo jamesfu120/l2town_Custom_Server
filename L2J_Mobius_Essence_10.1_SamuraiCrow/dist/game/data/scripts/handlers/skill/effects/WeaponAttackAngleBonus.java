@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of a bonus to the weapon attack angle.<br>
+ * It modifies the character's ability to strike enemies within a wider arc during combat.
  * @author NasSeKa
  */
 public class WeaponAttackAngleBonus extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code WeaponAttackAngleBonus} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies the bonus to the {@code Stat.WEAPON_ATTACK_ANGLE_BONUS} stat.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public WeaponAttackAngleBonus(StatSet params)
 	{
 		super(params, Stat.WEAPON_ATTACK_ANGLE_BONUS);

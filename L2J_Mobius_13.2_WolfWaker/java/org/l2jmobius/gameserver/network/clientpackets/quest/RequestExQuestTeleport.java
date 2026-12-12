@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles a request from the client to teleport to a specific location as part of a quest.<br>
+ * This packet is used by {@code Quest} scripts to move players during progression.
  * @author Mobius
  */
 public class RequestExQuestTeleport extends ClientPacket

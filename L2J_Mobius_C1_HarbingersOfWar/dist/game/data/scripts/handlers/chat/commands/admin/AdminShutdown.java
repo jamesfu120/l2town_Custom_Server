@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * This class handles following admin commands: - server_shutdown [sec] = shows menu or shuts down server in sec seconds
+ * Handles the {@code server_shutdown} admin command.<br>
+ * This allows administrators to display a shutdown menu or shut down the server after a specified number of seconds.
  */
 public class AdminShutdown implements IAdminCommandHandler
 {
@@ -44,6 +45,13 @@ public class AdminShutdown implements IAdminCommandHandler
 		"admin_server_abort"
 	};
 	
+	/**
+	 * Processes admin commands for shutting down, restarting, or aborting the server.<br>
+	 * This method checks the {@code command} string and executes the corresponding logic.
+	 * @param command The raw command string sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -95,12 +103,23 @@ public class AdminShutdown implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns a {@code String[]} containing all supported command names.
+	 * @return An array of {@code String} objects representing the valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Sends an HTML message to the player.<br>
+	 * This method displays server statistics like player count and memory usage.<br>
+	 * It uses the {@code data/html/admin/shutdown.htm} file template.
+	 * @param activeChar The {@code Player} who will receive the HTML packet.
+	 */
 	private void sendHtmlForm(Player activeChar)
 	{
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage();
@@ -115,11 +134,23 @@ public class AdminShutdown implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Initiates the shutdown process for the game server.<br>
+	 * This method triggers a timed shutdown or restart based on the provided arguments.
+	 * @param activeChar The {@code Player} who issued the command.
+	 * @param seconds The number of seconds to wait before shutting down.
+	 * @param restart A boolean indicating if the server should restart after shutting down. If {@code false}, it will stay off.
+	 */
 	private void serverShutdown(Player activeChar, int seconds, boolean restart)
 	{
 		Shutdown.getInstance().startShutdown(activeChar, seconds, restart);
 	}
 	
+	/**
+	 * Immediately stops the server shutdown process.<br>
+	 * This method triggers an abort action for the specified player.
+	 * @param activeChar The {@code Player} who initiated the command.
+	 */
 	private void serverAbort(Player activeChar)
 	{
 		Shutdown.getInstance().abort(activeChar);

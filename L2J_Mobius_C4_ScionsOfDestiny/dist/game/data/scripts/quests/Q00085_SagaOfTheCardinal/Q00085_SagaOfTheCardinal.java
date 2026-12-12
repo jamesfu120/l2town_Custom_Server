@@ -19,6 +19,7 @@ package quests.Q00085_SagaOfTheCardinal;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Cardinal (85)
  * @author Emperorc
  */
 public class Q00085_SagaOfTheCardinal extends AbstractSagaQuest

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.friend.ExFriendDetailInfo;
 
 /**
+ * This packet is sent by the client to request an update for a friend's memo.<br>
+ * It allows the player to modify or refresh specific information associated with a friend.
  * @author Atronic
  */
 public class RequestUpdateFriendMemo extends ClientPacket
@@ -48,7 +50,7 @@ public class RequestUpdateFriendMemo extends ClientPacket
 			return;
 		}
 		
-		player.updateFriendMemo(_name, _memo);
+		player.getFriends().updateMemo(_name, _memo);
 		player.sendPacket(new ExFriendDetailInfo(player, _name));
 	}
 }

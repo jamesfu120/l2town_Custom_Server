@@ -1,59 +1,1787 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="party_t19_23_001">
+		<territories>
+			<territory name="party_t19_23_001" minZ="-4402" maxZ="-4002">
+				<node x="-31813" y="173528" />
+				<node x="-28953" y="173580" />
+				<node x="-29244" y="175037" />
+				<node x="-31678" y="174933" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_002">
+		<territories>
+			<territory name="party_t19_23_002" minZ="-4279" maxZ="-3879">
+				<node x="-32658" y="177917" />
+				<node x="-28822" y="178471" />
+				<node x="-28083" y="179741" />
+				<node x="-32630" y="180734" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_003">
+		<territories>
+			<territory name="party_t19_23_003" minZ="-4441" maxZ="-3941">
+				<node x="-26341" y="184574" />
+				<node x="-24547" y="185676" />
+				<node x="-25817" y="188930" />
+				<node x="-29252" y="184834" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_004">
+		<territories>
+			<territory name="party_t19_23_004" minZ="-3854" maxZ="-3354">
+				<node x="-30568" y="188566" />
+				<node x="-29065" y="189103" />
+				<node x="-28467" y="192324" />
+				<node x="-32590" y="191192" />
+				<node x="-32501" y="189671" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_005">
+		<territories>
+			<territory name="party_t19_23_005" minZ="-4253" maxZ="-3853">
+				<node x="-24799" y="189081" />
+				<node x="-24134" y="191942" />
+				<node x="-25612" y="192049" />
+				<node x="-26880" y="190486" />
+				<node x="-27056" y="189297" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_006">
+		<territories>
+			<territory name="party_t19_23_006" minZ="-4391" maxZ="-3991">
+				<node x="-20741" y="193504" />
+				<node x="-20059" y="194813" />
+				<node x="-21478" y="195818" />
+				<node x="-22954" y="194768" />
+				<node x="-22774" y="193273" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_007">
+		<territories>
+			<territory name="party_t19_23_007" minZ="-4370" maxZ="-3870">
+				<node x="-21461" y="185163" />
+				<node x="-19152" y="187103" />
+				<node x="-20273" y="188306" />
+				<node x="-22246" y="185854" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_008">
+		<territories>
+			<territory name="party_t19_23_008" minZ="-4298" maxZ="-3798">
+				<node x="-23803" y="175143" />
+				<node x="-21627" y="175970" />
+				<node x="-22457" y="178220" />
+				<node x="-25675" y="176291" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_009">
+		<territories>
+			<territory name="party_t19_23_009" minZ="-4205" maxZ="-3705">
+				<node x="-21446" y="178814" />
+				<node x="-19910" y="180406" />
+				<node x="-21362" y="182298" />
+				<node x="-23247" y="180037" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_010">
+		<territories>
+			<territory name="party_t19_23_010" minZ="-3981" maxZ="-3181">
+				<node x="-18740" y="181877" />
+				<node x="-15795" y="181908" />
+				<node x="-15443" y="184600" />
+				<node x="-18643" y="185123" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_011">
+		<territories>
+			<territory name="party_t19_23_011" minZ="-4286" maxZ="-3786">
+				<node x="-16154" y="180378" />
+				<node x="-13397" y="179108" />
+				<node x="-11723" y="180286" />
+				<node x="-12164" y="182120" />
+				<node x="-13555" y="182826" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_012">
+		<territories>
+			<territory name="party_t19_23_012" minZ="-4286" maxZ="-3786">
+				<node x="-12125" y="179180" />
+				<node x="-10998" y="178210" />
+				<node x="-9608" y="178625" />
+				<node x="-9840" y="180616" />
+				<node x="-11426" y="180738" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_013">
+		<territories>
+			<territory name="party_t19_23_013" minZ="-4262" maxZ="-3662">
+				<node x="-10317" y="181534" />
+				<node x="-8839" y="182665" />
+				<node x="-8613" y="184249" />
+				<node x="-10901" y="184847" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_014">
+		<territories>
+			<territory name="party_t19_23_014" minZ="-4389" maxZ="-3689">
+				<node x="-13951" y="183599" />
+				<node x="-12241" y="184057" />
+				<node x="-12307" y="185791" />
+				<node x="-14722" y="186097" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_015">
+		<territories>
+			<territory name="party_t19_23_015" minZ="-4389" maxZ="-3689">
+				<node x="-17092" y="187175" />
+				<node x="-13257" y="187902" />
+				<node x="-11259" y="190497" />
+				<node x="-13165" y="191917" />
+				<node x="-18036" y="189142" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_016">
+		<territories>
+			<territory name="party_t19_23_016" minZ="-4370" maxZ="-3870">
+				<node x="-10802" y="189173" />
+				<node x="-8897" y="191801" />
+				<node x="-9965" y="191905" />
+				<node x="-11939" y="189453" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_23_017">
+		<territories>
+			<territory name="party_t19_23_017" minZ="-3719" maxZ="-3219">
+				<node x="-5728" y="185501" />
+				<node x="-5790" y="188174" />
+				<node x="-7524" y="187703" />
+				<node x="-7859" y="186328" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="gludio_t19_23_0001">
+		<territories>
+			<territory name="gludio_t19_23_0001" minZ="-3428" maxZ="-2728">
+				<node x="-32528" y="163992" />
+				<node x="-26020" y="163996" />
+				<node x="-25104" y="165448" />
+				<node x="-27572" y="167024" />
+				<node x="-32456" y="166300" />
+			</territory>
+		</territories>
+		<npc id="20055" count="4" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="4" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="4" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="4" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0002">
+		<territories>
+			<territory name="gludio_t19_23_0002" minZ="-3344" maxZ="-2844">
+				<node x="-25108" y="165576" />
+				<node x="-23072" y="167256" />
+				<node x="-24752" y="168768" />
+				<node x="-25920" y="168440" />
+				<node x="-27432" y="167076" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="1" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="1" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0003">
+		<territories>
+			<territory name="gludio_t19_23_0003" minZ="-3236" maxZ="-2836">
+				<node x="-22456" y="167356" />
+				<node x="-21468" y="167168" />
+				<node x="-20600" y="168036" />
+				<node x="-22324" y="169628" />
+			</territory>
+		</territories>
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="1" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="1" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="1" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0004">
+		<territories>
+			<territory name="gludio_t19_23_0004" minZ="-3548" maxZ="-2748">
+				<node x="-20176" y="168484" />
+				<node x="-18048" y="168908" />
+				<node x="-17504" y="169468" />
+				<node x="-17820" y="171296" />
+				<node x="-19032" y="172704" />
+				<node x="-21200" y="172152" />
+				<node x="-22024" y="169452" />
+			</territory>
+		</territories>
+		<npc id="20055" count="3" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="3" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0005">
+		<territories>
+			<territory name="gludio_t19_23_0005" minZ="-3284" maxZ="-2284">
+				<node x="-21768" y="163996" />
+				<node x="-16244" y="163928" />
+				<node x="-17944" y="166108" />
+				<node x="-20232" y="165688" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="2" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t19_23_0006">
+		<territories>
+			<territory name="gludio_t19_23_0006" minZ="-2816" maxZ="-1966">
+				<node x="-16136" y="163964" />
+				<node x="-12576" y="163944" />
+				<node x="-13668" y="166824" />
+				<node x="-16712" y="166920" />
+				<node x="-17852" y="166080" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="2" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t19_23_008">
+		<territories>
+			<territory name="gludio_t19_23_008" minZ="-3108" maxZ="-2108">
+				<node x="-12904" y="164856" />
+				<node x="-11076" y="165504" />
+				<node x="-9620" y="168724" />
+				<node x="-11420" y="169208" />
+				<node x="-13644" y="166828" />
+			</territory>
+		</territories>
+		<npc id="20055" count="3" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0009">
+		<territories>
+			<territory name="gludio_t19_23_0009" minZ="-3264" maxZ="-2064">
+				<node x="-10568" y="165172" />
+				<node x="-10012" y="165040" />
+				<node x="-7592" y="167704" />
+				<node x="-9472" y="168532" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="1" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="1" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20066" count="1" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0010">
+		<territories>
+			<territory name="gludio_t19_23_0010" minZ="-3432" maxZ="-2432">
+				<node x="-11192" y="172444" />
+				<node x="-11360" y="169244" />
+				<node x="-7660" y="167852" />
+				<node x="-7480" y="169100" />
+				<node x="-7852" y="172452" />
+			</territory>
+		</territories>
+		<npc id="20055" count="3" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="3" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20066" count="3" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0012">
+		<territories>
+			<territory name="gludio_t19_23_0012" minZ="-3556" maxZ="-2156">
+				<node x="-7692" y="164028" />
+				<node x="-468" y="164116" />
+				<node x="-540" y="167224" />
+				<node x="-5080" y="167180" />
+				<node x="-7240" y="165200" />
+			</territory>
+		</territories>
+		<npc id="20055" count="4" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="5" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+	</spawn>
+	<spawn name="gludio_t19_23_0013">
+		<territories>
+			<territory name="gludio_t19_23_0013" minZ="-3608" maxZ="-2408">
+				<node x="-4820" y="167236" />
+				<node x="-324" y="167312" />
+				<node x="-300" y="174072" />
+				<node x="-5128" y="172788" />
+			</territory>
+		</territories>
+		<npc id="20055" count="5" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="6" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+	</spawn>
+	<spawn name="gludio_t19_23_0014">
+		<territories>
+			<territory name="gludio_t19_23_0014" minZ="-3824" maxZ="-2574">
+				<node x="-5436" y="172772" />
+				<node x="-276" y="174128" />
+				<node x="-464" y="180636" />
+				<node x="-5660" y="180000" />
+				<node x="-7052" y="179068" />
+				<node x="-7132" y="177236" />
+				<node x="-6552" y="174456" />
+			</territory>
+		</territories>
+		<npc id="20059" count="5" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20548" count="5" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="5" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0015">
+		<territories>
+			<territory name="gludio_t19_23_0015" minZ="-3872" maxZ="-2872">
+				<node x="-3916" y="180236" />
+				<node x="-352" y="180716" />
+				<node x="-316" y="185172" />
+				<node x="-3524" y="184420" />
+			</territory>
+		</territories>
+		<npc id="20059" count="3" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20548" count="4" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="3" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0016">
+		<territories>
+			<territory name="gludio_t19_23_0016" minZ="-3784" maxZ="-2684">
+				<node x="-3664" y="184444" />
+				<node x="-272" y="185328" />
+				<node x="-312" y="191048" />
+				<node x="-3320" y="190952" />
+				<node x="-4680" y="187328" />
+			</territory>
+		</territories>
+		<npc id="20059" count="3" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20548" count="4" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="3" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_0017">
+		<territories>
+			<territory name="gludio_t19_23_0017" minZ="-3804" maxZ="-2804">
+				<node x="-3356" y="191048" />
+				<node x="-348" y="191208" />
+				<node x="-376" y="195376" />
+				<node x="-1280" y="196184" />
+				<node x="-3416" y="196312" />
+			</territory>
+		</territories>
+		<npc id="20059" count="3" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="4" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_017_02">
+		<territories>
+			<territory name="gludio_t19_23_017_02" minZ="-2912" maxZ="-2312">
+				<node x="-17724" y="165268" />
+				<node x="-15640" y="164384" />
+				<node x="-14832" y="165564" />
+				<node x="-16716" y="166284" />
+			</territory>
+		</territories>
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_018">
+		<territories>
+			<territory name="gludio_t19_23_018" minZ="-2856" maxZ="-2006">
+				<node x="-12720" y="166968" />
+				<node x="-11420" y="166436" />
+				<node x="-10976" y="168404" />
+				<node x="-12040" y="167820" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t19_23_019">
+		<territories>
+			<territory name="gludio_t19_23_019" minZ="-2812" maxZ="-2212">
+				<node x="-5588" y="164840" />
+				<node x="-3196" y="164476" />
+				<node x="-3324" y="166656" />
+				<node x="-4736" y="166200" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t19_23_020">
+		<territories>
+			<territory name="gludio_t19_23_020" minZ="-3432" maxZ="-2832">
+				<node x="-3256" y="169972" />
+				<node x="-864" y="169848" />
+				<node x="-1332" y="172760" />
+				<node x="-3580" y="172312" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t19_23_021">
+		<territories>
+			<territory name="gludio_t19_23_021" minZ="-3772" maxZ="-3272">
+				<node x="-3480" y="177292" />
+				<node x="-772" y="175992" />
+				<node x="-784" y="178844" />
+				<node x="-2148" y="179556" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t19_23_022">
+		<territories>
+			<territory name="gludio_t19_23_022" minZ="-3296" maxZ="-2696">
+				<node x="-5876" y="174624" />
+				<node x="-4156" y="175084" />
+				<node x="-4016" y="179160" />
+				<node x="-6152" y="178488" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t19_23_023">
+		<territories>
+			<territory name="gludio_t19_23_023" minZ="-3772" maxZ="-3172">
+				<node x="-3372" y="186424" />
+				<node x="-1400" y="186800" />
+				<node x="-1824" y="189036" />
+				<node x="-3428" y="188388" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t19_23_024">
+		<territories>
+			<territory name="gludio_t19_23_024" minZ="-4036" maxZ="-3636">
+				<node x="-21512" y="165924" />
+				<node x="-20124" y="166904" />
+				<node x="-20568" y="167028" />
+				<node x="-22072" y="166244" />
+			</territory>
+		</territories>
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="1" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t19_23_025">
+		<territories>
+			<territory name="gludio_t19_23_025" minZ="-4044" maxZ="-3444">
+				<node x="-17796" y="167456" />
+				<node x="-16400" y="168424" />
+				<node x="-16708" y="168952" />
+				<node x="-17848" y="168032" />
+			</territory>
+		</territories>
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_23_026">
+		<territories>
+			<territory name="gludio_t19_23_026" minZ="-4056" maxZ="-3656">
+				<node x="-7672" y="166712" />
+				<node x="-7272" y="166580" />
+				<node x="-6140" y="167472" />
+				<node x="-6384" y="167936" />
+			</territory>
+		</territories>
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20548" count="1" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t19_23_027">
+		<territories>
+			<territory name="gludio_t19_23_027" minZ="-3976" maxZ="-3576">
+				<node x="-6548" y="168036" />
+				<node x="-6148" y="167916" />
+				<node x="-6300" y="170008" />
+				<node x="-6660" y="170112" />
+			</territory>
+		</territories>
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="w19_23_001">
+		<territories>
+			<territory name="w19_23_001" minZ="-4096" maxZ="-3796">
+				<node x="-16320" y="171060" />
+				<node x="-15988" y="170900" />
+				<node x="-14676" y="172708" />
+				<node x="-15808" y="173740" />
+				<node x="-17144" y="172952" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_23_002">
+		<territories>
+			<territory name="w19_23_002" minZ="-4116" maxZ="-3516">
+				<node x="-15796" y="173964" />
+				<node x="-11904" y="173900" />
+				<node x="-11656" y="175392" />
+				<node x="-12592" y="176604" />
+				<node x="-15496" y="174700" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_23_003">
+		<territories>
+			<territory name="w19_23_003" minZ="-4112" maxZ="-3712">
+				<node x="-12548" y="171556" />
+				<node x="-12104" y="171372" />
+				<node x="-11844" y="173824" />
+				<node x="-13760" y="173908" />
+				<node x="-13808" y="172916" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_23_004">
+		<territories>
+			<territory name="w19_23_004" minZ="-4284" maxZ="-3784">
+				<node x="-7980" y="173912" />
+				<node x="-7624" y="174132" />
+				<node x="-7800" y="175756" />
+				<node x="-8560" y="176448" />
+				<node x="-8660" y="175340" />
+			</territory>
+		</territories>
+		<npc id="20067" count="1" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_23_005">
+		<territories>
+			<territory name="w19_23_005" minZ="-4288" maxZ="-3788">
+				<node x="-12072" y="175848" />
+				<node x="-8668" y="176332" />
+				<node x="-9024" y="178264" />
+				<node x="-9764" y="178888" />
+				<node x="-12628" y="177124" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w19_23_006">
+		<territories>
+			<territory name="w19_23_006" minZ="-4276" maxZ="-3976">
+				<node x="-12676" y="177128" />
+				<node x="-9808" y="178900" />
+				<node x="-9768" y="181008" />
+				<node x="-14032" y="179380" />
+				<node x="-13512" y="177428" />
+			</territory>
+		</territories>
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_23_007">
+		<territories>
+			<territory name="w19_23_007" minZ="-3704" maxZ="-3304">
+				<node x="-8344" y="179368" />
+				<node x="-5832" y="181092" />
+				<node x="-6948" y="182076" />
+				<node x="-7944" y="181692" />
+				<node x="-8776" y="180588" />
+				<node x="-8812" y="179676" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_23_008">
+		<territories>
+			<territory name="w19_23_008" minZ="-3912" maxZ="-3412">
+				<node x="-5776" y="181128" />
+				<node x="-4732" y="181896" />
+				<node x="-4372" y="184304" />
+				<node x="-7648" y="182876" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w19_23_009">
+		<territories>
+			<territory name="w19_23_009" minZ="-4268" maxZ="-3868">
+				<node x="-14144" y="179364" />
+				<node x="-9784" y="181056" />
+				<node x="-8640" y="183024" />
+				<node x="-9972" y="183880" />
+				<node x="-11864" y="184044" />
+				<node x="-14680" y="181744" />
+				<node x="-15888" y="180144" />
+			</territory>
+		</territories>
+		<npc id="20079" count="3" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="2" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_010">
+		<territories>
+			<territory name="w19_23_010" minZ="-3656" maxZ="-3206">
+				<node x="-10276" y="186248" />
+				<node x="-9540" y="185384" />
+				<node x="-6932" y="187212" />
+				<node x="-9988" y="187032" />
+			</territory>
+		</territories>
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="2" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_23_011">
+		<territories>
+			<territory name="w19_23_011" minZ="-3756" maxZ="-3256">
+				<node x="-7720" y="187268" />
+				<node x="-5536" y="187644" />
+				<node x="-4716" y="189132" />
+				<node x="-4360" y="192128" />
+				<node x="-6460" y="192020" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_23_012">
+		<territories>
+			<territory name="w19_23_012" minZ="-3576" maxZ="-3176">
+				<node x="-5440" y="192208" />
+				<node x="-4188" y="192288" />
+				<node x="-4196" y="194804" />
+				<node x="-5424" y="196364" />
+				<node x="-5700" y="194404" />
+			</territory>
+		</territories>
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_23_013">
+		<territories>
+			<territory name="w19_23_013" minZ="-3512" maxZ="-3212">
+				<node x="-10896" y="195764" />
+				<node x="-9356" y="195000" />
+				<node x="-7884" y="196396" />
+				<node x="-11392" y="196404" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w19_23_014">
+		<territories>
+			<territory name="w19_23_014" minZ="-4288" maxZ="-3688">
+				<node x="-8220" y="192716" />
+				<node x="-6644" y="192956" />
+				<node x="-6188" y="194324" />
+				<node x="-6364" y="195400" />
+				<node x="-7620" y="195512" />
+				<node x="-9492" y="194244" />
+			</territory>
+		</territories>
+		<npc id="20079" count="4" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w19_23_015">
+		<territories>
+			<territory name="w19_23_015" minZ="-4028" maxZ="-3828">
+				<node x="-11328" y="192380" />
+				<node x="-9068" y="193608" />
+				<node x="-11484" y="194864" />
+				<node x="-13412" y="192428" />
+			</territory>
+		</territories>
+		<npc id="20079" count="3" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="1" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="1" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_016">
+		<territories>
+			<territory name="w19_23_016" minZ="-4008" maxZ="-3808">
+				<node x="-14152" y="194484" />
+				<node x="-11764" y="195292" />
+				<node x="-12336" y="196384" />
+				<node x="-16664" y="196392" />
+			</territory>
+		</territories>
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_017">
+		<territories>
+			<territory name="w19_23_017" minZ="-4280" maxZ="-3980">
+				<node x="-11088" y="188900" />
+				<node x="-9540" y="190224" />
+				<node x="-8272" y="192072" />
+				<node x="-8976" y="192912" />
+				<node x="-11052" y="191076" />
+			</territory>
+		</territories>
+		<npc id="20079" count="1" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="1" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w19_23_018">
+		<territories>
+			<territory name="w19_23_018" minZ="-4592" maxZ="-3992">
+				<node x="-20176" y="186168" />
+				<node x="-14944" y="186088" />
+				<node x="-12996" y="187108" />
+				<node x="-11300" y="189028" />
+				<node x="-11272" y="190992" />
+				<node x="-16504" y="192636" />
+				<node x="-19868" y="190284" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+		<npc id="20087" count="3" respawnTime="95sec" /> <!-- Ant Soldier -->
+		<npc id="20088" count="2" respawnTime="95sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn name="w19_23_019">
+		<territories>
+			<territory name="w19_23_019" minZ="-4352" maxZ="-3952">
+				<node x="-13964" y="182420" />
+				<node x="-12236" y="183908" />
+				<node x="-13384" y="186832" />
+				<node x="-14732" y="186076" />
+			</territory>
+		</territories>
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="1" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="1" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_020">
+		<territories>
+			<territory name="w19_23_020" minZ="-4080" maxZ="-3680">
+				<node x="-11808" y="184556" />
+				<node x="-10948" y="184420" />
+				<node x="-10924" y="188020" />
+				<node x="-12552" y="186488" />
+			</territory>
+		</territories>
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="1" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_021">
+		<territories>
+			<territory name="w19_23_021" minZ="-3992" maxZ="-3792">
+				<node x="-10864" y="186920" />
+				<node x="-9428" y="188320" />
+				<node x="-8872" y="189304" />
+				<node x="-9192" y="189556" />
+				<node x="-10916" y="188132" />
+			</territory>
+		</territories>
+		<npc id="20192" count="2" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="1" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="w19_23_022">
+		<territories>
+			<territory name="w19_23_022" minZ="-4020" maxZ="-3820">
+				<node x="-8972" y="190060" />
+				<node x="-8436" y="189620" />
+				<node x="-7284" y="190852" />
+				<node x="-7120" y="191880" />
+				<node x="-7336" y="192068" />
+			</territory>
+		</territories>
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="1" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_023">
+		<territories>
+			<territory name="w19_23_023" minZ="-4276" maxZ="-3876">
+				<node x="-21676" y="192160" />
+				<node x="-19944" y="190332" />
+				<node x="-17944" y="191632" />
+				<node x="-21860" y="192744" />
+			</territory>
+		</territories>
+		<npc id="20192" count="3" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="2" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="w19_23_024">
+		<territories>
+			<territory name="w19_23_024" minZ="-4284" maxZ="-3984">
+				<node x="-22936" y="194772" />
+				<node x="-18344" y="193228" />
+				<node x="-17400" y="196428" />
+				<node x="-21244" y="196364" />
+			</territory>
+		</territories>
+		<npc id="20079" count="3" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="2" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_025">
+		<territories>
+			<territory name="w19_23_025" minZ="-4044" maxZ="-3744">
+				<node x="-24732" y="193524" />
+				<node x="-23692" y="195036" />
+				<node x="-23696" y="196360" />
+				<node x="-27152" y="196368" />
+			</territory>
+		</territories>
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_026">
+		<territories>
+			<territory name="w19_23_026" minZ="-4296" maxZ="-3996">
+				<node x="-28000" y="186128" />
+				<node x="-26500" y="185088" />
+				<node x="-23008" y="188136" />
+				<node x="-24692" y="190228" />
+				<node x="-26784" y="190708" />
+			</territory>
+		</territories>
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="2" respawnTime="95sec" /> <!-- Puncher -->
+		<npc id="20087" count="1" respawnTime="95sec" /> <!-- Ant Soldier -->
+		<npc id="20088" count="1" respawnTime="95sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20192" count="1" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="1" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="w19_23_027">
+		<territories>
+			<territory name="w19_23_027" minZ="-4284" maxZ="-3784">
+				<node x="-26736" y="190772" />
+				<node x="-24688" y="190276" />
+				<node x="-23632" y="191616" />
+				<node x="-23832" y="192928" />
+				<node x="-25228" y="192884" />
+				<node x="-26512" y="191776" />
+			</territory>
+		</territories>
+		<npc id="20087" count="2" respawnTime="95sec" /> <!-- Ant Soldier -->
+		<npc id="20088" count="2" respawnTime="95sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn name="w19_23_028">
+		<territories>
+			<territory name="w19_23_028" minZ="-4676" maxZ="-3776">
+				<node x="-22788" y="188980" />
+				<node x="-21360" y="188292" />
+				<node x="-20816" y="189852" />
+				<node x="-21152" y="190740" />
+				<node x="-22372" y="191644" />
+				<node x="-23416" y="191268" />
+				<node x="-23572" y="189652" />
+			</territory>
+		</territories>
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_029">
+		<territories>
+			<territory name="w19_23_029" minZ="-3808" maxZ="-3408">
+				<node x="-32612" y="189900" />
+				<node x="-30696" y="188508" />
+				<node x="-29272" y="188864" />
+				<node x="-28612" y="190896" />
+				<node x="-32568" y="193992" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="1" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_030">
+		<territories>
+			<territory name="w19_23_030" minZ="-3684" maxZ="-3284">
+				<node x="-30160" y="192312" />
+				<node x="-28556" y="191000" />
+				<node x="-26668" y="192992" />
+				<node x="-27076" y="194236" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="w19_23_031">
+		<territories>
+			<territory name="w19_23_031" minZ="-3744" maxZ="-3344">
+				<node x="-27864" y="193792" />
+				<node x="-26800" y="194620" />
+				<node x="-27964" y="196404" />
+				<node x="-29672" y="196420" />
+				<node x="-30236" y="195944" />
+			</territory>
+		</territories>
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20079" count="1" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w19_23_032">
+		<territories>
+			<territory name="w19_23_032" minZ="-3728" maxZ="-3328">
+				<node x="-32196" y="193768" />
+				<node x="-31700" y="193336" />
+				<node x="-29880" y="195484" />
+				<node x="-30260" y="195752" />
+			</territory>
+		</territories>
+		<npc id="20080" count="3" respawnTime="95sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="w19_23_033">
+		<territories>
+			<territory name="w19_23_033" minZ="-4288" maxZ="-3988">
+				<node x="-30576" y="182228" />
+				<node x="-28852" y="182496" />
+				<node x="-26640" y="185052" />
+				<node x="-28024" y="185892" />
+				<node x="-32588" y="186056" />
+				<node x="-31860" y="182788" />
+			</territory>
+		</territories>
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+		<npc id="20087" count="3" respawnTime="95sec" /> <!-- Ant Soldier -->
+		<npc id="20088" count="3" respawnTime="95sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20192" count="4" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="2" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="w19_23_034">
+		<territories>
+			<territory name="w19_23_034" minZ="-4416" maxZ="-4016">
+				<node x="-32612" y="177980" />
+				<node x="-28776" y="178352" />
+				<node x="-26832" y="179964" />
+				<node x="-27464" y="181744" />
+				<node x="-32576" y="181616" />
+			</territory>
+		</territories>
+		<npc id="20083" count="4" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+		<npc id="20192" count="3" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="2" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="w19_23_035">
+		<territories>
+			<territory name="w19_23_035" minZ="-4108" maxZ="-3708">
+				<node x="-20092" y="177948" />
+				<node x="-18996" y="179580" />
+				<node x="-21308" y="182556" />
+				<node x="-23176" y="183276" />
+				<node x="-25268" y="180900" />
+			</territory>
+		</territories>
+		<npc id="20079" count="3" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+		<npc id="20192" count="3" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="2" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="w19_23_036">
+		<territories>
+			<territory name="w19_23_036" minZ="-4328" maxZ="-3928">
+				<node x="-25332" y="175236" />
+				<node x="-21788" y="175280" />
+				<node x="-20152" y="176760" />
+				<node x="-20264" y="177880" />
+				<node x="-21324" y="178456" />
+				<node x="-26052" y="176976" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="2" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_23_037">
+		<territories>
+			<territory name="w19_23_037" minZ="-4276" maxZ="-3826">
+				<node x="-27636" y="174512" />
+				<node x="-25824" y="175192" />
+				<node x="-26444" y="176540" />
+				<node x="-28716" y="176524" />
+				<node x="-29604" y="175120" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="2" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_038">
+		<territories>
+			<territory name="w19_23_038" minZ="-4396" maxZ="-4196">
+				<node x="-30408" y="170904" />
+				<node x="-28120" y="171360" />
+				<node x="-28780" y="174608" />
+				<node x="-29848" y="175068" />
+				<node x="-32588" y="174912" />
+				<node x="-32580" y="171692" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="2" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_23_039">
+		<territories>
+			<territory name="w19_23_039" minZ="-3808" maxZ="-3608">
+				<node x="-30552" y="167424" />
+				<node x="-27900" y="167696" />
+				<node x="-26812" y="168804" />
+				<node x="-28268" y="169348" />
+				<node x="-31124" y="167984" />
+			</territory>
+		</territories>
+		<npc id="20072" count="5" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_23_040">
+		<territories>
+			<territory name="w19_23_040" minZ="-3748" maxZ="-3448">
+				<node x="-24768" y="170184" />
+				<node x="-22640" y="170456" />
+				<node x="-21764" y="172424" />
+				<node x="-23116" y="172120" />
+			</territory>
+		</territories>
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_23_041">
+		<territories>
+			<territory name="w19_23_041" minZ="-4032" maxZ="-3832">
+				<node x="-22992" y="172900" />
+				<node x="-21536" y="174076" />
+				<node x="-21828" y="174676" />
+				<node x="-22772" y="174768" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_23_042">
+		<territories>
+			<territory name="w19_23_042" minZ="-4256" maxZ="-3956">
+				<node x="-13228" y="179124" />
+				<node x="-11268" y="179484" />
+				<node x="-12120" y="181240" />
+				<node x="-13544" y="181652" />
+				<node x="-14040" y="180376" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w19_23_043">
+		<territories>
+			<territory name="w19_23_043" minZ="-4436" maxZ="-4036">
+				<node x="-18516" y="187488" />
+				<node x="-16368" y="187276" />
+				<node x="-14768" y="189244" />
+				<node x="-16916" y="190192" />
+				<node x="-18608" y="189668" />
+			</territory>
+		</territories>
+		<npc id="20087" count="1" respawnTime="95sec" /> <!-- Ant Soldier -->
+		<npc id="20088" count="1" respawnTime="95sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20192" count="2" respawnTime="95sec" /> <!-- Tyrant -->
+		<npc id="20193" count="1" respawnTime="95sec" /> <!-- Tyrant Kingpin -->
+	</spawn>
+	<spawn name="dg_19_23_001">
+		<npc id="20075" x="-28020" y="174676" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-27832" y="174512" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-28328" y="174360" z="-4837" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-28020" y="174324" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-27600" y="174256" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-28288" y="174128" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-28104" y="173888" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-28528" y="173936" z="-4848" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-27808" y="174064" z="-4832" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_002">
+		<npc id="20075" x="-28836" y="176020" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-29005" y="176168" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-28635" y="176294" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-28851" y="176426" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-29225" y="176346" z="-5259" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-29498" y="176559" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-29042" y="176639" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-29227" y="176807" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-28941" y="176918" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-28678" y="176785" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-28500" y="176604" z="-5273" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_003">
+		<npc id="20075" x="-29248" y="174960" z="-5196" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-29184" y="175232" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-29056" y="175488" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_004">
+		<npc id="20079" x="-27776" y="176608" z="-5302" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-27456" y="176608" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-27152" y="176608" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-26828" y="176608" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_005">
+		<npc id="20079" x="-26396" y="176512" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-26102" y="176535" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-25793" y="176536" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-26259" y="176708" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-25951" y="176724" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-26116" y="176904" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="dg_19_23_006">
+		<npc id="20082" x="-25088" y="177120" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24820" y="177014" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-24885" y="177257" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-25056" y="177516" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24497" y="177192" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-24967" y="177759" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-24708" y="177516" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24594" y="177921" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-24335" y="177775" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-24311" y="177402" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+	</spawn>
+	<spawn name="dg_19_23_007">
+		<npc id="20075" x="-23480" y="176892" z="-5291" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-23301" y="177061" z="-5291" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-23520" y="177134" z="-5291" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_008">
+		<npc id="20079" x="-26438" y="178135" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-26147" y="178168" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-25879" y="178330" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-26066" y="178573" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-26318" y="178386" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-26553" y="178491" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20080" x="-26407" y="178694" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-26197" y="178799" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+	</spawn>
+	<spawn name="dg_19_23_009">
+		<npc id="20086" x="-26080" y="179568" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-25984" y="179952" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg19_23_010">
+		<npc id="20086" x="-25136" y="180000" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-24933" y="180186" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-25493" y="180080" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-25201" y="180258" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-24950" y="180558" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-25177" y="180785" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-25258" y="180501" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-25631" y="180290" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-25567" y="180549" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-25437" y="180792" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_012">
+		<npc id="20086" x="-24240" y="178768" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-24320" y="178992" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-24432" y="179168" z="-5408" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-24576" y="179488" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_011">
+		<npc id="20086" x="-26048" y="182304" z="-5408" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-25888" y="182000" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-25760" y="181728" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-25648" y="181440" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_010_01">
+		<npc id="20086" x="-26880" y="182640" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-26560" y="182640" z="-5415" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_013">
+		<npc id="20082" x="-28512" y="181759" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-28195" y="181695" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20087" x="-27878" y="181691" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20082" x="-28335" y="181981" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-27958" y="181917" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20087" x="-28519" y="182289" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20082" x="-28096" y="182219" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-27694" y="182135" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20087" x="-27789" y="182402" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20082" x="-28294" y="182443" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+	</spawn>
+	<spawn name="dg_19_23_014">
+		<npc id="20075" x="-28976" y="183008" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-28846" y="183227" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-29098" y="183218" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_015">
+		<npc id="20086" x="-26848" y="180784" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-26576" y="180896" z="-5312" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-26256" y="180960" z="-5349" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_016">
+		<npc id="20086" x="-27680" y="179760" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20084" x="-27403" y="179843" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-27631" y="180060" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-27934" y="180261" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20084" x="-28271" y="180336" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-27949" y="179910" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-28219" y="180035" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20084" x="-27379" y="180203" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-27648" y="180396" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-27952" y="180605" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20084" x="-27642" y="180697" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-27399" y="180528" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn name="dg_19_23_017">
+		<npc id="20086" x="-29440" y="181264" z="-5275" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-29088" y="181328" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-28704" y="181424" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_018">
+		<npc id="20079" x="-29482" y="180064" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-29625" y="180359" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-29749" y="180674" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-29922" y="180989" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-30236" y="180886" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-30010" y="180612" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-29944" y="180309" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-30108" y="180046" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-30281" y="180511" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+	</spawn>
+	<spawn name="dg_19_23_019">
+		<npc id="20075" x="-31222" y="180912" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-31156" y="180668" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-31389" y="180704" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_020">
+		<npc id="20080" x="-30192" y="178928" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-30185" y="179173" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20080" x="-30219" y="179408" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="dg_19_23_021">
+		<npc id="20079" x="-30176" y="177968" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-29904" y="178048" z="-5236" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-30116" y="178204" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-29800" y="178240" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-29544" y="178272" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-29700" y="178448" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-30000" y="178416" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-30340" y="178344" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-30188" y="178560" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_022">
+		<npc id="20079" x="-28864" y="178368" z="-5252" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-28688" y="178480" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-28480" y="178592" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_023">
+		<npc id="20079" x="-27952" y="178144" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-27667" y="178168" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-27348" y="178201" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-27929" y="178351" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-27493" y="178384" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-28124" y="178551" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-27755" y="178567" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-27319" y="178651" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-27504" y="178910" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-27850" y="178809" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_024">
+		<npc id="20075" x="-26948" y="177648" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-26744" y="177536" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20075" x="-26976" y="177417" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_025">
+		<npc id="20079" x="-28400" y="177296" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-28192" y="177504" z="-5088" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-28000" y="177712" z="-5253" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_026">
+		<npc id="20075" x="-20832" y="193760" z="-5355" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-20532" y="193819" z="-5355" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-20211" y="193813" z="-5355" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_027">
+		<npc id="20075" x="-21066" y="192388" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-21108" y="192771" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-21406" y="192943" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-21344" y="192270" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-21413" y="192615" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-21742" y="192711" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-21703" y="192360" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+	</spawn>
+	<spawn name="dg_19_23_028">
+		<npc id="20081" x="-19328" y="191072" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20080" x="-19271" y="191424" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-19621" y="191450" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20080" x="-19432" y="191812" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-19701" y="191991" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+	</spawn>
+	<spawn name="dg_19_23_029">
+		<npc id="20081" x="-20184" y="192011" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20080" x="-20341" y="191691" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="dg_19_23_030">
+		<npc id="20079" x="-19553" y="190583" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-19781" y="190782" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-20132" y="190839" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_031">
+		<npc id="20082" x="-19274" y="188705" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-19311" y="188952" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-19006" y="188809" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-19091" y="189066" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-19301" y="189274" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-18694" y="189077" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-18905" y="189368" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+	</spawn>
+	<spawn name="dg_19_23_032">
+		<npc id="20086" x="-20432" y="188544" z="-5568" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-20071" y="188538" z="-5568" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-19750" y="188602" z="-5568" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_033">
+		<npc id="20086" x="-21319" y="188615" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-21438" y="188919" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_034">
+		<npc id="20086" x="-21702" y="189362" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-21374" y="189398" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-21543" y="189648" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-21098" y="189595" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-21917" y="189576" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-21755" y="189875" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-21167" y="189849" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-22138" y="189871" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-21908" y="190189" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-21424" y="190098" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-20853" y="189900" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-21502" y="190429" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-21126" y="190231" z="-5541" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_035">
+		<npc id="20079" x="-22841" y="192089" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-22561" y="192288" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_036">
+		<npc id="20079" x="-23725" y="190273" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20081" x="-23398" y="190404" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+	</spawn>
+	<spawn name="dg_19_23_037">
+		<npc id="20082" x="-24174" y="188861" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-23944" y="189052" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-23850" y="189312" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-23883" y="189610" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24227" y="189548" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-24123" y="189243" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-24419" y="189259" z="-5456" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+	</spawn>
+	<spawn name="dg_19_23_038">
+		<npc id="20086" x="-21907" y="188611" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-22293" y="188322" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-22679" y="188137" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_039">
+		<npc id="20082" x="-23752" y="187430" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24090" y="187522" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20086" x="-24005" y="187170" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-24114" y="186839" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-24320" y="187195" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24429" y="187538" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20086" x="-24656" y="187790" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-24730" y="187438" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-24575" y="187135" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-24538" y="186817" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20086" x="-24758" y="186604" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-24881" y="186849" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20082" x="-24921" y="187143" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+	</spawn>
+	<spawn name="dg_19_23_040">
+		<npc id="20075" x="-11872" y="174064" z="-4806" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-12080" y="174224" z="-4868" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20075" x="-12464" y="174496" z="-5040" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-12736" y="174736" z="-5152" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_041">
+		<npc id="20075" x="-15080" y="176743" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-14866" y="177033" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-14621" y="177354" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-14764" y="176785" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-14532" y="177100" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-14115" y="177281" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-14449" y="176871" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-14688" y="176569" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-14372" y="176362" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20075" x="-14165" y="176569" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Larva -->
+		<npc id="20079" x="-14124" y="176878" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-13936" y="177104" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="dg_19_23_042">
+		<npc id="20080" x="-13408" y="177584" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-13538" y="177829" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20080" x="-13127" y="177940" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-13258" y="177784" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+	</spawn>
+	<spawn name="dg_19_23_043">
+		<npc id="20079" x="-14694" y="178269" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-14791" y="178562" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-14775" y="178856" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-15062" y="178821" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-15424" y="178787" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-15697" y="178626" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-15581" y="178327" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-15098" y="178180" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-15032" y="178448" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-15470" y="178514" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_044">
+		<npc id="20079" x="-13232" y="180162" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-13417" y="179913" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-13048" y="179841" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-12881" y="179567" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-12941" y="179268" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-13089" y="179020" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-13252" y="179272" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-13463" y="179514" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="dg_19_23_045">
+		<npc id="20079" x="-12992" y="178272" z="-5344" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-12960" y="178560" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_046">
+		<npc id="20079" x="-14256" y="179120" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-13888" y="179280" z="-5360" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_047">
+		<npc id="20079" x="-13808" y="178080" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-14135" y="178191" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_048">
+		<npc id="20086" x="-14737" y="180156" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-14356" y="180210" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-13949" y="180188" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_049">
+		<npc id="20086" x="-16299" y="179870" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-16119" y="180062" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-15990" y="179751" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-15735" y="179565" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-15416" y="179607" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-15199" y="179900" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-15271" y="180168" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-15570" y="180347" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-15768" y="180099" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_050">
+		<npc id="20079" x="-15952" y="177088" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20079" x="-15646" y="176902" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="dg_19_23_051">
+		<npc id="20079" x="-16852" y="178208" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-16899" y="177972" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-16455" y="178001" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-16691" y="177778" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-16196" y="177743" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20081" x="-16281" y="177432" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+		<npc id="20079" x="-16605" y="177347" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20081" x="-16451" y="177640" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Overseer -->
+	</spawn>
+	<spawn name="dg_19_23_052">
+		<npc id="20086" x="-17792" y="178512" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-17536" y="178464" z="-5328" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-17248" y="178352" z="-5318" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_053">
+		<npc id="20088" x="-18614" y="178578" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-18334" y="178430" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20082" x="-18519" y="178232" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-18806" y="178160" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-18979" y="178377" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-18862" y="178570" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_054">
+		<npc id="20082" x="-15864" y="181531" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-15508" y="181471" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-15139" y="181449" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-15060" y="181793" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20082" x="-14918" y="182086" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Recruit -->
+		<npc id="20084" x="-15406" y="181900" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20088" x="-15831" y="181841" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-15878" y="182109" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20084" x="-15648" y="182364" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Patrol -->
+		<npc id="20087" x="-15241" y="182279" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_055">
+		<npc id="20086" x="-13371" y="181329" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-13292" y="181080" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-13251" y="180731" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_056">
+		<npc id="20086" x="-14286" y="182056" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-13867" y="181971" z="-5398" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn name="dg_19_23_057">
+		<npc id="20086" x="-24576" y="180880" z="-5472" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-24320" y="181072" z="-5543" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-24048" y="181232" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_058">
+		<npc id="20087" x="-23536" y="181616" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23799" y="181838" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23467" y="181927" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-24059" y="182041" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23666" y="182130" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23480" y="182426" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-24279" y="182320" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23898" y="182421" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23724" y="182729" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-24438" y="182623" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-24069" y="182798" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23927" y="183086" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20089" x="-24398" y="182907" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-24211" y="183178" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+	</spawn>
+	<spawn name="dg_19_23_059">
+		<npc id="20087" x="-24208" y="183616" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23900" y="183559" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23665" y="183745" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-23454" y="184065" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23645" y="184215" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23860" y="183963" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-24148" y="183882" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-24314" y="184117" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-24079" y="184230" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-24063" y="184514" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_060">
+		<npc id="20090" x="-23152" y="184112" z="-5691" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-22960" y="184032" z="-5712" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-22896" y="184192" z="-5728" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+	</spawn>
+	<spawn name="dg_19_23_061">
+		<npc id="20090" x="-21632" y="184992" z="-5712" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-21696" y="185280" z="-5627" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-21536" y="185136" z="-5664" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+	</spawn>
+	<spawn name="dg_19_23_062">
+		<npc id="20087" x="-21856" y="185520" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-21540" y="185557" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-22035" y="185785" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-21691" y="185816" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-21361" y="185919" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-22024" y="186147" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-21555" y="186185" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-21130" y="186259" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-21004" y="186537" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-21447" y="186559" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-21338" y="186929" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-20811" y="186887" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-21827" y="186488" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_063">
+		<npc id="20087" x="-23744" y="185472" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23472" y="185393" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23135" y="185336" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-22791" y="185403" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-22475" y="185623" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-22467" y="185858" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-22823" y="185684" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-23201" y="185613" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-23564" y="185658" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-23286" y="185900" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-22897" y="185923" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-22714" y="186085" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-23114" y="186160" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_064">
+		<npc id="20086" x="-20464" y="186800" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-20112" y="186864" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn name="dg_19_23_065">
+		<npc id="20087" x="-19603" y="186876" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20088" x="-19264" y="186888" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-19036" y="187077" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-19413" y="187123" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20088" x="-19794" y="187091" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-19691" y="187362" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-19300" y="187356" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20088" x="-18986" y="187398" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-19229" y="187626" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20087" x="-19550" y="187551" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20086" x="-19754" y="187735" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_066">
+		<npc id="20086" x="-20315" y="187800" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-20609" y="187908" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-20889" y="188094" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_067">
+		<npc id="20086" x="-17040" y="181360" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-16752" y="181344" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-16400" y="181280" z="-5497" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_068">
+		<npc id="20086" x="-17216" y="180208" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-16960" y="180064" z="-5523" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-16688" y="179968" z="-5420" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+	</spawn>
+	<spawn name="dg_19_23_069">
+		<npc id="20086" x="-18384" y="180192" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-18584" y="179796" z="-5505" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20086" x="-18696" y="179476" z="-5472" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Guard -->
+		<npc id="20088" x="-18768" y="179232" z="-5413" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn name="dg_19_23_070">
+		<npc id="20088" x="-18304" y="181344" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-18007" y="181379" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-17711" y="181356" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-17356" y="181285" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20088" x="-17505" y="181030" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-17856" y="181056" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-18149" y="181033" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-17892" y="180788" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20088" x="-17557" y="180766" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Warrior Captain -->
+		<npc id="20087" x="-17318" y="180598" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-17486" y="180334" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-17789" y="180475" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-18111" y="180598" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20090" x="-18018" y="180343" z="-5529" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+	</spawn>
+	<spawn name="dg_19_23_071">
+		<npc id="20087" x="-19264" y="182352" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20087" x="-19025" y="182106" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20087" x="-18758" y="181890" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20087" x="-18558" y="181684" z="-5536" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_072">
+		<npc id="20090" x="-19456" y="183408" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-19520" y="183184" z="-5610" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-19488" y="182960" z="-5568" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-19584" y="182720" z="-5520" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+	</spawn>
+	<spawn name="dg_19_23_073">
+		<npc id="20087" x="-19792" y="183856" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-19524" y="183697" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-19247" y="183578" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-19047" y="183739" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+		<npc id="20089" x="-19370" y="183881" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant -->
+		<npc id="20090" x="-19615" y="184051" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20087" x="-19164" y="184058" z="-5616" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="dg_19_23_074">
+		<npc id="20090" x="-20128" y="183824" z="-5672" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+		<npc id="20090" x="-20000" y="183952" z="-5632" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Noble Ant Leader -->
+	</spawn>
+	<spawn name="dg_19_23_075">
+		<npc id="20079" x="-23120" y="191888" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-22944" y="191744" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-22944" y="191504" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-23408" y="191664" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="dg_19_23_076">
+		<npc id="20079" x="-22966" y="190844" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-23102" y="190588" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+		<npc id="20079" x="-22838" y="190512" z="-5424" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant -->
+		<npc id="20080" x="-22752" y="190256" z="-5448" heading="0" respawnTime="180sec" respawnRandom="120sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="quest_030919_19_23_001">
+		<territories>
+			<territory name="quest_030919_19_23_001" minZ="-4312" maxZ="-4012">
+				<node x="-18516" y="193540" />
+				<node x="-17640" y="194404" />
+				<node x="-17816" y="195400" />
+				<node x="-19052" y="194924" />
+			</territory>
+		</territories>
+		<npc id="27100" count="2" respawnTime="180sec" /> <!-- Skeletal Mercenary -->
+	</spawn>
+	<spawn name="quest_030919_19_23_002">
+		<territories>
+			<territory name="quest_030919_19_23_002" minZ="-4196" maxZ="-3896">
+				<node x="-27108" y="174596" />
+				<node x="-26068" y="175068" />
+				<node x="-26104" y="175812" />
+				<node x="-27700" y="175460" />
+			</territory>
+		</territories>
+		<npc id="27100" count="2" respawnTime="180sec" /> <!-- Skeletal Mercenary -->
+	</spawn>
+	<spawn name="quest_030919_19_23_003">
+		<territories>
+			<territory name="quest_030919_19_23_003" minZ="-4632" maxZ="-4132">
+				<node x="-23000" y="189912" />
+				<node x="-21996" y="189464" />
+				<node x="-21796" y="190336" />
+				<node x="-22740" y="190716" />
+			</territory>
+		</territories>
+		<npc id="27100" count="2" respawnTime="180sec" /> <!-- Skeletal Mercenary -->
+	</spawn>
+	<spawn name="quest_030919_19_23_004">
+		<territories>
+			<territory name="quest_030919_19_23_004" minZ="-4296" maxZ="-3996">
+				<node x="-10948" y="189532" />
+				<node x="-9344" y="190868" />
+				<node x="-10000" y="191612" />
+				<node x="-12124" y="190824" />
+			</territory>
+		</territories>
+		<npc id="27100" count="2" respawnTime="180sec" /> <!-- Skeletal Mercenary -->
+	</spawn>
 	<spawn name="19_23">
-		<npc id="20059" x="-31594" y="164672" z="-3382" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-26423" y="165134" z="-2928" heading="15241" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-21927" y="167495" z="-3407" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-15397" y="164879" z="-2869" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11664" y="168373" z="-2486" heading="19109" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11537" y="165443" z="-2692" heading="17721" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11453" y="164455" z="-2480" heading="64872" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-10358" y="165207" z="-3167" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-9355" y="167521" z="-2567" heading="54287" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20063" x="-27732" y="164516" z="-2928" heading="40701" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-26987" y="163905" z="-2917" heading="59310" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-24478" y="166883" z="-2928" heading="52254" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-22129" y="168207" z="-3407" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-21726" y="167495" z="-3407" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-19865" y="165216" z="-2954" heading="36707" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-16704" y="166527" z="-2452" heading="2508" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-14993" y="164167" z="-2869" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-12037" y="167544" z="-2314" heading="40308" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-10660" y="166097" z="-3167" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-9689" y="170725" z="-3427" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-8313" y="169005" z="-3223" heading="55399" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20066" x="-31695" y="164138" z="-3382" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-31293" y="164850" z="-3382" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-26310" y="166125" z="-2943" heading="36304" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-25416" y="165677" z="-3363" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-21826" y="167673" z="-3407" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-21726" y="167851" z="-3407" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-21424" y="167317" z="-3407" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-18411" y="165073" z="-3233" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-18009" y="164005" z="-3233" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-13482" y="164994" z="-2625" heading="19325" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-12377" y="166904" z="-2162" heading="26920" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-10791" y="167312" z="-2954" heading="11481" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-10459" y="165385" z="-3167" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-10293" y="170013" z="-3427" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-10163" y="168575" z="-2760" heading="8361" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-9085" y="169657" z="-3427" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-8618" y="171272" z="-2812" heading="49548" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-3765" y="196516" z="-2934" heading="58613" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20204" x="-3791" y="170254" z="-2921" heading="32269" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20204" x="-2865" y="169015" z="-3000" heading="49400" respawnDelay="29" /> <!-- Bloody Bee -->
-		<npc id="20547" x="-21353" y="164657" z="-3198" heading="45346" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="-14434" y="166021" z="-2432" heading="9517" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="27100" x="-26589" y="175190" z="-4196" heading="0" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-25661" y="172719" z="-4170" heading="53313" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-22800" y="189464" z="-4632" heading="0" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-22397" y="189464" z="-4632" heading="0" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-18172" y="193940" z="-4312" heading="0" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-17870" y="194118" z="-4312" heading="0" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-12375" y="189145" z="-4148" heading="39761" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="27100" x="-11958" y="189879" z="-4155" heading="38972" respawnDelay="180" /> <!-- Skeletal Mercenary -->
-		<npc id="30612" x="-16895" y="194229" z="-4207" heading="11000" respawnDelay="60" /> <!-- Casian -->
-		<npc id="30660" x="-21101" y="178989" z="-4094" heading="0" respawnDelay="60" /> <!-- Windy Shaoring -->
-		<npc id="30666" x="-671" y="179051" z="-3708" heading="32768" respawnDelay="60" /> <!-- Sla -->
+		<npc id="30612" x="-16895" y="194229" z="-4207" heading="11000" respawnTime="60sec" /> <!-- Casian -->
+		<npc id="30660" x="-21101" y="178989" z="-4094" heading="0" respawnTime="60sec" /> <!-- Windy Shaoring -->
+		<npc id="30666" x="-671" y="179051" z="-3708" heading="32768" respawnTime="60sec" /> <!-- Sla -->
 	</spawn>
 </list>

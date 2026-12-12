@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00417_PathOfTheScavenger;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Scavenger (417)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00417_PathOfTheScavenger extends Quest
 {
@@ -110,34 +114,34 @@ public class Q00417_PathOfTheScavenger extends Quest
 					{
 						if (hasQuestItems(player, RING_OF_RAVEN))
 						{
-							htmltext = "30524-04.htm";
+							htmltext = "collector_pipi_q0417_04.htm";
 						}
 						else
 						{
 							qs.startQuest();
 							qs.setMemoStateEx(1, 0);
 							giveItems(player, PIPPIS_LETTER_OF_RECOMMENDATION, 1);
-							htmltext = "30524-05.htm";
+							htmltext = "collector_pipi_q0417_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30524-02.htm";
+						htmltext = "collector_pipi_q0417_02.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.SCAVENGER)
 				{
-					htmltext = "30524-02a.htm";
+					htmltext = "collector_pipi_q0417_02a.htm";
 				}
 				else
 				{
-					htmltext = "30524-08.htm";
+					htmltext = "collector_pipi_q0417_08.htm";
 				}
 				break;
 			}
-			case "30524-03.html":
-			case "30557-02.html":
-			case "30519-06.html":
+			case "collector_pipi_q0417_03.html":
+			case "torai_q0417_02.html":
+			case "trader_mion_q0417_06.html":
 			{
 				htmltext = event;
 				break;
@@ -146,32 +150,32 @@ public class Q00417_PathOfTheScavenger extends Quest
 			{
 				if (hasQuestItems(player, PIPPIS_LETTER_OF_RECOMMENDATION))
 				{
-					takeItems(player, PIPPIS_LETTER_OF_RECOMMENDATION, 1);
+					takeItems(player, PIPPIS_LETTER_OF_RECOMMENDATION, -1);
 					switch (getRandom(3))
 					{
 						case 0:
 						{
 							giveItems(player, ZIMENFS_POTION, 1);
-							htmltext = "30519-02.html";
+							htmltext = "trader_mion_q0417_02.html";
 							break;
 						}
 						case 1:
 						{
 							giveItems(player, SHARIS_AXE, 1);
-							htmltext = "30519-03.html";
+							htmltext = "trader_mion_q0417_03.html";
 							break;
 						}
 						case 2:
 						{
 							giveItems(player, BRONKS_INGOT, 1);
-							htmltext = "30519-04.html";
+							htmltext = "trader_mion_q0417_04.html";
 							break;
 						}
 					}
 				}
 				break;
 			}
-			case "30519-07.html":
+			case "trader_mion_q0417_07.html":
 			{
 				qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1);
 				htmltext = event;
@@ -183,12 +187,12 @@ public class Q00417_PathOfTheScavenger extends Quest
 				{
 					case 0:
 					{
-						htmltext = "30519-06.html";
+						htmltext = "trader_mion_q0417_06.html";
 						break;
 					}
 					case 1:
 					{
-						htmltext = "30519-11.html";
+						htmltext = "trader_mion_q0417_11.html";
 						break;
 					}
 				}
@@ -199,61 +203,61 @@ public class Q00417_PathOfTheScavenger extends Quest
 				if ((qs.getMemoStateEx(1) % 10) < 2)
 				{
 					qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1);
-					htmltext = "30519-07.html";
+					htmltext = "trader_mion_q0417_07.html";
 				}
 				else if (((qs.getMemoStateEx(1) % 10) == 2) && qs.isMemoState(0))
 				{
-					htmltext = "30519-07.html";
+					htmltext = "trader_mion_q0417_07.html";
 				}
 				else if (((qs.getMemoStateEx(1) % 10) == 2) && qs.isMemoState(1))
 				{
 					qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1);
-					htmltext = "30519-09.html";
+					htmltext = "trader_mion_q0417_09.html";
 				}
 				else if (((qs.getMemoStateEx(1) % 10) >= 3) && qs.isMemoState(1))
 				{
 					giveItems(player, MIONS_LETTER, 1);
-					takeItems(player, SHARIS_AXE, 1);
-					takeItems(player, ZIMENFS_POTION, 1);
-					takeItems(player, BRONKS_INGOT, 1);
+					takeItems(player, SHARIS_AXE, -1);
+					takeItems(player, ZIMENFS_POTION, -1);
+					takeItems(player, BRONKS_INGOT, -1);
 					qs.setCond(4, true);
-					htmltext = "30519-10.html";
+					htmltext = "trader_mion_q0417_10.html";
 				}
 				break;
 			}
 			case "reply_4":
 			{
-				takeItems(player, ZIMENFS_PAY, 1);
-				takeItems(player, SHARIS_PAY, 1);
-				takeItems(player, BRONKS_PAY, 1);
+				takeItems(player, ZIMENFS_PAY, -1);
+				takeItems(player, SHARIS_PAY, -1);
+				takeItems(player, BRONKS_PAY, -1);
 				switch (getRandom(3))
 				{
 					case 0:
 					{
 						giveItems(player, ZIMENFS_POTION, 1);
-						htmltext = "30519-02.html";
+						htmltext = "trader_mion_q0417_02.html";
 						break;
 					}
 					case 1:
 					{
 						giveItems(player, SHARIS_AXE, 1);
-						htmltext = "30519-03.html";
+						htmltext = "trader_mion_q0417_03.html";
 						break;
 					}
 					case 2:
 					{
 						giveItems(player, BRONKS_INGOT, 1);
-						htmltext = "30519-04.html";
+						htmltext = "trader_mion_q0417_04.html";
 						break;
 					}
 				}
 				break;
 			}
-			case "30556-05b.html":
+			case "master_toma_q0417_05b.html":
 			{
 				if (hasQuestItems(player, TARANTULA_PICTURE) && (getQuestItemsCount(player, BEAD) >= 20))
 				{
-					takeItems(player, TARANTULA_PICTURE, 1);
+					takeItems(player, TARANTULA_PICTURE, -1);
 					takeItems(player, BEAD, -1);
 					giveItems(player, BEAD_PARCEL, 1);
 					qs.setCond(9, true);
@@ -261,11 +265,11 @@ public class Q00417_PathOfTheScavenger extends Quest
 				}
 				break;
 			}
-			case "30556-06b.html":
+			case "master_toma_q0417_06b.html":
 			{
 				if (hasQuestItems(player, TARANTULA_PICTURE) && (getQuestItemsCount(player, BEAD) >= 20))
 				{
-					takeItems(player, TARANTULA_PICTURE, 1);
+					takeItems(player, TARANTULA_PICTURE, -1);
 					takeItems(player, BEAD, -1);
 					giveItems(player, BEAD_PARCEL2, 1);
 					qs.setMemoState(2);
@@ -274,33 +278,33 @@ public class Q00417_PathOfTheScavenger extends Quest
 				}
 				break;
 			}
-			case "30316-02.html":
+			case "raut_q0417_02.html":
 			{
 				if (hasQuestItems(player, BEAD_PARCEL))
 				{
-					takeItems(player, BEAD_PARCEL, 1);
+					takeItems(player, BEAD_PARCEL, -1);
 					giveItems(player, ROUTS_TELEPORT_SCROLL, 1);
 					qs.setCond(10, true);
 					htmltext = event;
 				}
 				break;
 			}
-			case "30316-03.html":
+			case "raut_q0417_03.html":
 			{
 				if (hasQuestItems(player, BEAD_PARCEL))
 				{
 					giveItems(player, ROUTS_TELEPORT_SCROLL, 1);
-					takeItems(player, BEAD_PARCEL, 1);
+					takeItems(player, BEAD_PARCEL, -1);
 					qs.setCond(10, true);
 					htmltext = event;
 				}
 				break;
 			}
-			case "30557-03.html":
+			case "torai_q0417_03.html":
 			{
 				if (hasQuestItems(player, ROUTS_TELEPORT_SCROLL))
 				{
-					takeItems(player, ROUTS_TELEPORT_SCROLL, 1);
+					takeItems(player, ROUTS_TELEPORT_SCROLL, -1);
 					giveItems(player, SUCCUBUS_UNDIES, 1);
 					qs.setCond(11, true);
 					npc.deleteMe();
@@ -308,7 +312,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 				}
 				break;
 			}
-			case "31958-02.html":
+			case "warehouse_chief_yaseni_q0417_02.html":
 			{
 				if (qs.isMemoState(2) && hasQuestItems(player, BEAD_PARCEL2))
 				{
@@ -333,6 +337,265 @@ public class Q00417_PathOfTheScavenger extends Quest
 					htmltext = event;
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == COLLECTOR_PIPI)
+			{
+				htmltext = "collector_pipi_q0417_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case COLLECTOR_PIPI:
+				{
+					if (hasQuestItems(player, PIPPIS_LETTER_OF_RECOMMENDATION))
+					{
+						htmltext = "collector_pipi_q0417_06.html";
+					}
+					else
+					{
+						htmltext = "collector_pipi_q0417_07.html";
+					}
+					break;
+				}
+				case TRADER_MION:
+				{
+					if (hasQuestItems(player, PIPPIS_LETTER_OF_RECOMMENDATION))
+					{
+						qs.setCond(2, true);
+						htmltext = "trader_mion_q0417_01.html";
+					}
+					else if ((getQuestItemsCount(player, SHARIS_AXE) + getQuestItemsCount(player, BRONKS_INGOT) + getQuestItemsCount(player, ZIMENFS_POTION)) >= 1)
+					{
+						if ((qs.getMemoStateEx(1) % 10) == 0)
+						{
+							htmltext = "trader_mion_q0417_05.html";
+						}
+						else if ((qs.getMemoStateEx(1) % 10) > 0)
+						{
+							htmltext = "trader_mion_q0417_08.html";
+						}
+					}
+					else if ((getQuestItemsCount(player, SHARIS_PAY) + getQuestItemsCount(player, BRONKS_PAY) + getQuestItemsCount(player, ZIMENFS_PAY)) >= 1)
+					{
+						if (qs.getMemoStateEx(1) < 50)
+						{
+							htmltext = "trader_mion_q0417_12.html";
+						}
+						else
+						{
+							giveItems(player, MIONS_LETTER, 1);
+							takeItems(player, SHARIS_PAY, -1);
+							takeItems(player, ZIMENFS_PAY, -1);
+							takeItems(player, BRONKS_PAY, -1);
+							qs.setCond(4, true);
+							htmltext = "trader_mion_q0417_15.html";
+						}
+					}
+					else if (hasQuestItems(player, MIONS_LETTER))
+					{
+						htmltext = "trader_mion_q0417_13.html";
+					}
+					else if (hasAtLeastOneQuestItem(player, BEAR_PICTURE, TARANTULA_PICTURE, BEAD_PARCEL, ROUTS_TELEPORT_SCROLL, SUCCUBUS_UNDIES))
+					{
+						htmltext = "trader_mion_q0417_14.html";
+					}
+					break;
+				}
+				case TRADER_SHARI:
+				{
+					if (hasQuestItems(player, SHARIS_AXE))
+					{
+						if (qs.getMemoStateEx(1) < 20)
+						{
+							takeItems(player, SHARIS_AXE, -1);
+							giveItems(player, SHARIS_PAY, 1);
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							htmltext = "trader_chali_q0417_01.html";
+						}
+						else
+						{
+							takeItems(player, SHARIS_AXE, -1);
+							giveItems(player, SHARIS_PAY, 1);
+							qs.setMemoState(1);
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							qs.setCond(3, true);
+							htmltext = "trader_chali_q0417_02.html";
+						}
+					}
+					else if (hasQuestItems(player, SHARIS_PAY))
+					{
+						htmltext = "trader_chali_q0417_03.html";
+					}
+					break;
+				}
+				case HEAD_BLACKSMITH_BRONK:
+				{
+					if (hasQuestItems(player, BRONKS_INGOT))
+					{
+						if (qs.getMemoStateEx(1) < 20)
+						{
+							takeItems(player, BRONKS_INGOT, -1);
+							giveItems(player, BRONKS_PAY, 1);
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							htmltext = "head_blacksmith_bronk_q0417_01.html";
+						}
+						else
+						{
+							takeItems(player, BRONKS_INGOT, -1);
+							giveItems(player, BRONKS_PAY, 1);
+							qs.setMemoState(1);
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							qs.setCond(3, true);
+							htmltext = "head_blacksmith_bronk_q0417_02.html";
+						}
+					}
+					else if (hasQuestItems(player, BRONKS_PAY))
+					{
+						htmltext = "head_blacksmith_bronk_q0417_03.html";
+					}
+					break;
+				}
+				case PRIEST_OF_THE_EARTH_ZIMENF:
+				{
+					if (hasQuestItems(player, ZIMENFS_POTION))
+					{
+						if (qs.getMemoStateEx(1) < 20)
+						{
+							takeItems(player, ZIMENFS_POTION, -1);
+							giveItems(player, ZIMENFS_PAY, 1);
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							htmltext = "zimenf_priest_of_earth_q0417_01.html";
+						}
+						else
+						{
+							takeItems(player, ZIMENFS_POTION, -1);
+							giveItems(player, ZIMENFS_PAY, 1);
+							qs.setMemoState(1);
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							qs.setCond(3, true);
+							htmltext = "zimenf_priest_of_earth_q0417_02.html";
+						}
+					}
+					else if (hasQuestItems(player, ZIMENFS_PAY))
+					{
+						htmltext = "zimenf_priest_of_earth_q0417_03.html";
+					}
+					break;
+				}
+				case MASTER_TOMA:
+				{
+					if (hasQuestItems(player, MIONS_LETTER))
+					{
+						takeItems(player, MIONS_LETTER, -1);
+						giveItems(player, BEAR_PICTURE, 1);
+						qs.setCond(5, true);
+						qs.set(FLAG, 0);
+						htmltext = "master_toma_q0417_01.html";
+					}
+					else if (hasQuestItems(player, BEAR_PICTURE))
+					{
+						if (getQuestItemsCount(player, HONEY_JAR) < 5)
+						{
+							htmltext = "master_toma_q0417_02.html";
+						}
+						else
+						{
+							takeItems(player, BEAR_PICTURE, -1);
+							giveItems(player, TARANTULA_PICTURE, 1);
+							takeItems(player, HONEY_JAR, -1);
+							qs.setCond(7, true);
+							htmltext = "master_toma_q0417_03.html";
+						}
+					}
+					else if (hasQuestItems(player, TARANTULA_PICTURE))
+					{
+						if (getQuestItemsCount(player, BEAD) < 20)
+						{
+							htmltext = "master_toma_q0417_04.html";
+						}
+						else
+						{
+							htmltext = "master_toma_q0417_05a.html";
+						}
+					}
+					else if (hasQuestItems(player, BEAD_PARCEL) && !hasQuestItems(player, BEAD_PARCEL2))
+					{
+						htmltext = "master_toma_q0417_06a.html";
+					}
+					else if (hasQuestItems(player, BEAD_PARCEL2) && !hasQuestItems(player, BEAD_PARCEL) && qs.isMemoState(2))
+					{
+						htmltext = "master_toma_q0417_06c.html";
+					}
+					else if (hasAtLeastOneQuestItem(player, ROUTS_TELEPORT_SCROLL, SUCCUBUS_UNDIES))
+					{
+						htmltext = "master_toma_q0417_07.html";
+					}
+					break;
+				}
+				case WAREHOUSE_KEEPER_RAUT:
+				{
+					if (hasQuestItems(player, BEAD_PARCEL))
+					{
+						htmltext = "raut_q0417_01.html";
+					}
+					else if (hasQuestItems(player, ROUTS_TELEPORT_SCROLL))
+					{
+						htmltext = "raut_q0417_04.html";
+					}
+					else if (hasQuestItems(player, SUCCUBUS_UNDIES))
+					{
+						giveAdena(player, 81900, true);
+						giveItems(player, RING_OF_RAVEN, 1);
+						final int level = player.getLevel();
+						if (level >= 20)
+						{
+							addExpAndSp(player, 160267, 17706);
+						}
+						else if (level == 19)
+						{
+							addExpAndSp(player, 228064, 21055);
+						}
+						else
+						{
+							addExpAndSp(player, 295862, 24404);
+						}
+						
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "raut_q0417_05.html";
+					}
+					break;
+				}
+				case TORAI:
+				{
+					if (hasQuestItems(player, ROUTS_TELEPORT_SCROLL))
+					{
+						htmltext = "torai_q0417_01.html";
+					}
+					break;
+				}
+				case WAREHOUSE_CHIEF_YASENI:
+				{
+					if (hasQuestItems(player, BEAD_PARCEL2) && !hasQuestItems(player, BEAD_PARCEL) && qs.isMemoState(2))
+					{
+						htmltext = "warehouse_chief_yaseni_q0417_01.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -378,11 +641,9 @@ public class Q00417_PathOfTheScavenger extends Quest
 						npc.getVariables().set(FIRST_ATTACKER, attacker.getObjectId());
 					}
 					
-					// TODO: This should be skill parameter and not last skill casted.
-					if ((attacker.getLastSkillCast() != null) && (attacker.getLastSkillCast().getId() == SPOIL))
+					if ((skill != null) && (skill.getId() == SPOIL))
 					{
 						npc.setScriptValue(2);
-						attacker.setLastSkillCast(null); // Reset last skill cast.
 					}
 					break;
 				}
@@ -403,8 +664,9 @@ public class Q00417_PathOfTheScavenger extends Quest
 				{
 					if (npc.isScriptValue(1) && firstAttacker && hasQuestItems(killer, BEAR_PICTURE) && (getQuestItemsCount(killer, HONEY_JAR) < 5))
 					{
+						// Retail rolls this inclusively and from the very first kill, so a fresh tally is already worth one percent.
 						final int flag = qs.getInt(FLAG);
-						if ((flag > 0) && (getRandom(100) < (20 * flag)))
+						if (getRandom(100) <= (20 * flag))
 						{
 							addSpawn(HONEY_BEAR, npc, true, 0, true);
 							qs.set(FLAG, 0);
@@ -435,264 +697,5 @@ public class Q00417_PathOfTheScavenger extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == COLLECTOR_PIPI)
-			{
-				htmltext = "30524-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case COLLECTOR_PIPI:
-				{
-					if (hasQuestItems(player, PIPPIS_LETTER_OF_RECOMMENDATION))
-					{
-						htmltext = "30524-06.html";
-					}
-					else
-					{
-						htmltext = "30524-07.html";
-					}
-					break;
-				}
-				case TRADER_MION:
-				{
-					if (hasQuestItems(player, PIPPIS_LETTER_OF_RECOMMENDATION))
-					{
-						qs.setCond(2, true);
-						htmltext = "30519-01.html";
-					}
-					else if ((getQuestItemsCount(player, SHARIS_AXE) + getQuestItemsCount(player, BRONKS_INGOT) + getQuestItemsCount(player, ZIMENFS_POTION)) == 1)
-					{
-						if ((qs.getMemoStateEx(1) % 10) == 0)
-						{
-							htmltext = "30519-05.html";
-						}
-						else if ((qs.getMemoStateEx(1) % 10) > 0)
-						{
-							htmltext = "30519-08.html";
-						}
-					}
-					else if ((getQuestItemsCount(player, SHARIS_PAY) + getQuestItemsCount(player, BRONKS_PAY) + getQuestItemsCount(player, ZIMENFS_PAY)) == 1)
-					{
-						if (qs.getMemoStateEx(1) < 50)
-						{
-							htmltext = "30519-12.html";
-						}
-						else
-						{
-							giveItems(player, MIONS_LETTER, 1);
-							takeItems(player, SHARIS_PAY, 1);
-							takeItems(player, ZIMENFS_PAY, 1);
-							takeItems(player, BRONKS_PAY, 1);
-							qs.setCond(4, true);
-							htmltext = "30519-15.html";
-						}
-					}
-					else if (hasQuestItems(player, MIONS_LETTER))
-					{
-						htmltext = "30519-13.html";
-					}
-					else if (hasAtLeastOneQuestItem(player, BEAR_PICTURE, TARANTULA_PICTURE, BEAD_PARCEL, ROUTS_TELEPORT_SCROLL, SUCCUBUS_UNDIES))
-					{
-						htmltext = "30519-14.html";
-					}
-					break;
-				}
-				case TRADER_SHARI:
-				{
-					if (hasQuestItems(player, SHARIS_AXE))
-					{
-						if (qs.getMemoStateEx(1) < 20)
-						{
-							takeItems(player, SHARIS_AXE, 1);
-							giveItems(player, SHARIS_PAY, 1);
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							htmltext = "30517-01.html";
-						}
-						else
-						{
-							takeItems(player, SHARIS_AXE, 1);
-							giveItems(player, SHARIS_PAY, 1);
-							qs.setMemoState(1);
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							qs.setCond(3, true);
-							htmltext = "30517-02.html";
-						}
-					}
-					else if (hasQuestItems(player, SHARIS_PAY))
-					{
-						htmltext = "30517-03.html";
-					}
-					break;
-				}
-				case HEAD_BLACKSMITH_BRONK:
-				{
-					if (hasQuestItems(player, BRONKS_INGOT))
-					{
-						if (qs.getMemoStateEx(1) < 20)
-						{
-							takeItems(player, BRONKS_INGOT, 1);
-							giveItems(player, BRONKS_PAY, 1);
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							htmltext = "30525-01.html";
-						}
-						else
-						{
-							takeItems(player, BRONKS_INGOT, 1);
-							giveItems(player, BRONKS_PAY, 1);
-							qs.setMemoState(1);
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							qs.setCond(3, true);
-							htmltext = "30525-02.html";
-						}
-					}
-					else if (hasQuestItems(player, BRONKS_PAY))
-					{
-						htmltext = "30525-03.html";
-					}
-					break;
-				}
-				case PRIEST_OF_THE_EARTH_ZIMENF:
-				{
-					if (hasQuestItems(player, ZIMENFS_POTION))
-					{
-						if (qs.getMemoStateEx(1) < 20)
-						{
-							takeItems(player, ZIMENFS_POTION, 1);
-							giveItems(player, ZIMENFS_PAY, 1);
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							htmltext = "30538-01.html";
-						}
-						else
-						{
-							takeItems(player, ZIMENFS_POTION, 1);
-							giveItems(player, ZIMENFS_PAY, 1);
-							qs.setMemoState(1);
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							qs.setCond(3, true);
-							htmltext = "30538-02.html";
-						}
-					}
-					else if (hasQuestItems(player, ZIMENFS_PAY))
-					{
-						htmltext = "30538-03.html";
-					}
-					break;
-				}
-				case MASTER_TOMA:
-				{
-					if (hasQuestItems(player, MIONS_LETTER))
-					{
-						takeItems(player, MIONS_LETTER, 1);
-						giveItems(player, BEAR_PICTURE, 1);
-						qs.setCond(5, true);
-						qs.set(FLAG, 0);
-						htmltext = "30556-01.html";
-					}
-					else if (hasQuestItems(player, BEAR_PICTURE))
-					{
-						if (getQuestItemsCount(player, HONEY_JAR) < 5)
-						{
-							htmltext = "30556-02.html";
-						}
-						else
-						{
-							takeItems(player, BEAR_PICTURE, 1);
-							giveItems(player, TARANTULA_PICTURE, 1);
-							takeItems(player, HONEY_JAR, -1);
-							qs.setCond(7, true);
-							htmltext = "30556-03.html";
-						}
-					}
-					else if (hasQuestItems(player, TARANTULA_PICTURE))
-					{
-						if (getQuestItemsCount(player, BEAD) < 20)
-						{
-							htmltext = "30556-04.html";
-						}
-						else
-						{
-							htmltext = "30556-05a.html";
-						}
-					}
-					else if (hasQuestItems(player, BEAD_PARCEL) && !hasQuestItems(player, BEAD_PARCEL2))
-					{
-						htmltext = "30556-06a.html";
-					}
-					else if (hasQuestItems(player, BEAD_PARCEL2) && !hasQuestItems(player, BEAD_PARCEL) && qs.isMemoState(2))
-					{
-						htmltext = "30556-06c.html";
-					}
-					else if (hasAtLeastOneQuestItem(player, ROUTS_TELEPORT_SCROLL, SUCCUBUS_UNDIES))
-					{
-						htmltext = "30556-07.html";
-					}
-					break;
-				}
-				case WAREHOUSE_KEEPER_RAUT:
-				{
-					if (hasQuestItems(player, BEAD_PARCEL))
-					{
-						htmltext = "30316-01.html";
-					}
-					else if (hasQuestItems(player, ROUTS_TELEPORT_SCROLL))
-					{
-						htmltext = "30316-04.html";
-					}
-					else if (hasQuestItems(player, SUCCUBUS_UNDIES))
-					{
-						giveAdena(player, 81900, true);
-						giveItems(player, RING_OF_RAVEN, 1);
-						final int level = player.getLevel();
-						if (level >= 20)
-						{
-							addExpAndSp(player, 160267, 17706);
-						}
-						else if (level == 19)
-						{
-							addExpAndSp(player, 228064, 21055);
-						}
-						else
-						{
-							addExpAndSp(player, 295862, 24404);
-						}
-						
-						qs.exitQuest(false, true);
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30316-05.html";
-					}
-					break;
-				}
-				case TORAI:
-				{
-					if (hasQuestItems(player, ROUTS_TELEPORT_SCROLL))
-					{
-						htmltext = "30557-01.html";
-					}
-					break;
-				}
-				case WAREHOUSE_CHIEF_YASENI:
-				{
-					if (hasQuestItems(player, BEAD_PARCEL2) && !hasQuestItems(player, BEAD_PARCEL) && qs.isMemoState(2))
-					{
-						htmltext = "31958-01.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

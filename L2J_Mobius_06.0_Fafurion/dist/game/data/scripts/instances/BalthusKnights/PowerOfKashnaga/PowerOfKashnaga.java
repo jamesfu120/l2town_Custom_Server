@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10556_ForgottenPowerStartOfFate.Q10556_ForgottenPowerStartOfFate;
 
 /**
- * Power of Kashnaga instance zone.
+ * This class defines the logic for the {@code PowerOfKashnaga} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Kazumi
  */
 public final class PowerOfKashnaga extends InstanceScript
@@ -40,12 +41,25 @@ public final class PowerOfKashnaga extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 274;
 	
+	/**
+	 * Initializes the {@code PowerOfKashnaga} instance script.<br>
+	 * Sets the template ID to {@code 274}.<br>
+	 * Registers the first talk NPC with ID {@code 34388}.
+	 */
 	public PowerOfKashnaga()
 	{
 		super(TEMPLATE_ID);
 		addFirstTalkId(DAGGER_MASTER);
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue window to show based on the player's race.<br>
+	 * It returns the filename of the corresponding HTML file.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the dialogue file, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -76,6 +90,15 @@ public final class PowerOfKashnaga extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It checks for the {@code enterInstance} event to teleport players.<br>
+	 * This method manages quest progression and NPC interactions.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -92,6 +115,11 @@ public final class PowerOfKashnaga extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code PowerOfKashnaga} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PowerOfKashnaga();

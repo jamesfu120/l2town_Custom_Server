@@ -21,28 +21,42 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mp Consume Per Level effect implementation.
+ * This class implements an effect that consumes {@code MP} based on the character's level.<br>
+ * It calculates the cost dynamically to scale with the player's progression.
  */
 public class MpConsumePerLevel extends AbstractEffect
 {
 	private final double _power;
 	
-	public MpConsumePerLevel(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public MpConsumePerLevel(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * Handles the periodic consumption of MP based on the target's level.<br>
+	 * This method checks if the {@code effected} creature is alive.<br>
+	 * It calculates the cost and reduces the current MP of the target.<br>
+	 * If the target lacks enough MP, the effect is removed.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is a toggle and continues, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{

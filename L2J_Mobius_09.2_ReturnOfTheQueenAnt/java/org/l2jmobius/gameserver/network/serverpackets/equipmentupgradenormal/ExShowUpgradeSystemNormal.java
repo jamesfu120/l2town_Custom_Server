@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to display the normal equipment upgrade system information to the client.<br>
+ * It sends the necessary data for the user interface to render the upgrade options.
  * @author Index
  */
 public class ExShowUpgradeSystemNormal extends AbstractItemPacket
@@ -41,6 +43,13 @@ public class ExShowUpgradeSystemNormal extends AbstractItemPacket
 	private final List<Integer> _materials = new ArrayList<>();
 	private final List<Integer> _discountRatio = new ArrayList<>();
 	
+	/**
+	 * This constructor initializes the {@code ExShowUpgradeSystemNormal} packet.<br>
+	 * It sets the required mode and type for the upgrade system.<br>
+	 * It also loads commission and discount data from {@code EquipmentUpgradeNormalData}.
+	 * @param mode The operation mode for the upgrade system.
+	 * @param type The specific type of upgrade to display.
+	 */
 	public ExShowUpgradeSystemNormal(int mode, int type)
 	{
 		_mode = mode;
@@ -60,19 +69,20 @@ public class ExShowUpgradeSystemNormal extends AbstractItemPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_SHOW_UPGRADE_SYSTEM_NORMAL.writeId(this, buffer);
-		buffer.writeShort(_mode);
-		buffer.writeShort(_type);
-		buffer.writeShort(_commission); // default - 100
-		buffer.writeInt(_materials.size()); // array of materials with discount
+		buffer.writeShort(_mode); // nFlag
+		buffer.writeShort(_type); // nType
+		buffer.writeShort(_commission); // nCommissionRatio
+		
+		buffer.writeInt(_materials.size()); // size of vMaterialItemId
 		for (int id : _materials)
 		{
 			buffer.writeInt(id);
 		}
 		
-		buffer.writeInt(_discountRatio.size()); // array of discount count
+		buffer.writeInt(_discountRatio.size()); // size of vMaterialRatio
 		for (int discount : _discountRatio)
 		{
-			buffer.writeInt(discount);
+			buffer.writeShort(discount);
 		}
 	}
 }

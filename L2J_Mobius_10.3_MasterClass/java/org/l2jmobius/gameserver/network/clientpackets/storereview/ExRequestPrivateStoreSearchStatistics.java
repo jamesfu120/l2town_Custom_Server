@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.storereview.RequestPrivateStoreSearchStatistics;
 
 /**
+ * This packet handles the request to retrieve search statistics for a private store.<br>
+ * It allows the client to communicate with the server to fetch specific data regarding store searches.
  * @author Mobius
  */
 public class ExRequestPrivateStoreSearchStatistics extends ClientPacket

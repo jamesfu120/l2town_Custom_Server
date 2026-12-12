@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.siege.clanhalls;
 
 /**
+ * Represents the various states of a clan hall during a siege.<br>
+ * This enum is used to track whether a hall is currently under attack, captured, or neutral.
  * @author BiggBoss
  */
 public enum SiegeStatus

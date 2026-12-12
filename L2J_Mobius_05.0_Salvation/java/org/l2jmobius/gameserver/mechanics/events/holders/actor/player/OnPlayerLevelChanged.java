@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class holds the data for an event triggered when a {@code Player} changes their level.<br>
+ * It allows other systems to react to level updates within the game engine.
  * @author UnAfraid
  */
 public class OnPlayerLevelChanged implements IBaseEvent
@@ -29,6 +31,13 @@ public class OnPlayerLevelChanged implements IBaseEvent
 	private final int _oldLevel;
 	private final int _newLevel;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerLevelChanged} event.<br>
+	 * It stores the player who leveled up and their level change details.
+	 * @param player The {@code Player} object that experienced the level change.
+	 * @param oldLevel The previous level of the {@code Player}.
+	 * @param newLevel The current level of the {@code Player}.
+	 */
 	public OnPlayerLevelChanged(Player player, int oldLevel, int newLevel)
 	{
 		_player = player;
@@ -36,21 +45,40 @@ public class OnPlayerLevelChanged implements IBaseEvent
 		_newLevel = newLevel;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the level of the {@code Player} before it was changed.<br>
+	 * This value is stored during the creation of the {@code OnPlayerLevelChanged} event.
+	 * @return The previous level as an {@code int}.
+	 */
 	public int getOldLevel()
 	{
 		return _oldLevel;
 	}
 	
+	/**
+	 * Retrieves the level of the player after it changed.<br>
+	 * This value is stored in the {@code _newLevel} field.
+	 * @return The new level as an {@code int}.
+	 */
 	public int getNewLevel()
 	{
 		return _newLevel;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the level change.
+	 * @return The {@code EventType} for player level changes.
+	 */
 	@Override
 	public EventType getType()
 	{

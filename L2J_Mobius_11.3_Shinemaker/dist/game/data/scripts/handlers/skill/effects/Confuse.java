@@ -30,36 +30,68 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Confuse effect implementation.
+ * This class handles the logic for the {@code Confuse} status effect.<br>
+ * It manages how affected creatures behave when under this debuff.
  * @author littlecrow
  */
 public class Confuse extends AbstractEffect
 {
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code Confuse} effect instance.<br>
+	 * It initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public Confuse(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect successfully applies to a target.<br>
+	 * It calculates the probability based on the defined chance.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * This value identifies the specific type of effect being applied.
+	 * @return The {@code long} mask corresponding to {@code EffectFlag#CONFUSED}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.CONFUSED.getMask();
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of a confusion skill.<br>
+	 * This method notifies the AI and sets a random target for the {@code effected} creature.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item used to trigger the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

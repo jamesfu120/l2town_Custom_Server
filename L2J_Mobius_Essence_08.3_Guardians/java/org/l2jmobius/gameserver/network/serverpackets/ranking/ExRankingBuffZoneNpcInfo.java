@@ -29,10 +29,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about NPCs located within the {@code ExRankingBuffZone}.<br>
+ * It is used to synchronize NPC data with the client for ranking-related areas.
  * @author Serenitty
  */
 public class ExRankingBuffZoneNpcInfo extends ServerPacket
 {
+	/**
+	 * Creates a new instance of {@code ExRankingBuffZoneNpcInfo}.<br>
+	 * This packet provides information about the NPC in the ranking buff zone.
+	 */
 	public ExRankingBuffZoneNpcInfo()
 	{
 	}

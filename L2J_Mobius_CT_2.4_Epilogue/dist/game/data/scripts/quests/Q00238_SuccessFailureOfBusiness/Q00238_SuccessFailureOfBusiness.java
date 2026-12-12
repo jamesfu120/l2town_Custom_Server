@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00238_SuccessFailureOfBusiness;
 
@@ -24,12 +28,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00237_WindsOfChange.Q00237_WindsOfChange;
-import quests.Q00239_WontYouJoinUs.Q00239_WontYouJoinUs;
 
 /**
- * Success/Failure Of Business (238)<br>
- * Original Jython script by Bloodshed.
- * @author Joxit
+ * Success/Failure Of Business (238)
+ * @author Joxit, Mobius
  */
 public class Q00238_SuccessFailureOfBusiness extends Quest
 {
@@ -49,7 +51,6 @@ public class Q00238_SuccessFailureOfBusiness extends Quest
 	// Misc
 	private static final int BROKEN_PIECE_OF_MAGIC_FORCE_NEEDED = 10;
 	private static final int GUARDIAN_SPIRIT_FRAGMENT_NEEDED = 20;
-	private static final int CHANCE_FOR_FRAGMENT = 80;
 	private static final int MIN_LEVEL = 82;
 	
 	public Q00238_SuccessFailureOfBusiness()
@@ -73,18 +74,22 @@ public class Q00238_SuccessFailureOfBusiness extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32641-02.htm":
+			case "gakka_q0238_05.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "32641-03.html":
+			case "gakka_q0238_06.html":
 			{
-				qs.startQuest();
-				htmltext = event;
+				final QuestState q237 = player.getQuestState(Q00237_WindsOfChange.class.getSimpleName());
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (q237 != null) && q237.isCompleted() && hasQuestItems(player, VICINITY_OF_FOS))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
-			case "32641-06.html":
+			case "gakka_q0238_11.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -99,53 +104,6 @@ public class Q00238_SuccessFailureOfBusiness extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		if (npc.getId() == BRAZIER_OF_PURITY)
-		{
-			final Player partyMember = getRandomPartyMember(killer, 1);
-			if (partyMember != null)
-			{
-				final QuestState qs = getQuestState(partyMember, false);
-				if (getQuestItemsCount(killer, BROKEN_PIECE_OF_MAGIC_FORCE) < BROKEN_PIECE_OF_MAGIC_FORCE_NEEDED)
-				{
-					giveItems(killer, BROKEN_PIECE_OF_MAGIC_FORCE, 1);
-				}
-				
-				if (getQuestItemsCount(killer, BROKEN_PIECE_OF_MAGIC_FORCE) == BROKEN_PIECE_OF_MAGIC_FORCE_NEEDED)
-				{
-					qs.setCond(2, true);
-				}
-				else
-				{
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
-		else
-		{
-			final Player partyMember = getRandomPartyMember(killer, 3);
-			if ((partyMember != null) && (getRandom(100) < CHANCE_FOR_FRAGMENT))
-			{
-				final QuestState qs = getQuestState(partyMember, false);
-				if (getQuestItemsCount(killer, GUARDIAN_SPIRIT_FRAGMENT) < GUARDIAN_SPIRIT_FRAGMENT_NEEDED)
-				{
-					giveItems(killer, GUARDIAN_SPIRIT_FRAGMENT, 1);
-				}
-				
-				if (getQuestItemsCount(killer, GUARDIAN_SPIRIT_FRAGMENT) == GUARDIAN_SPIRIT_FRAGMENT_NEEDED)
-				{
-					qs.setCond(4, true);
-				}
-				else
-				{
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -154,24 +112,19 @@ public class Q00238_SuccessFailureOfBusiness extends Quest
 		{
 			case State.COMPLETED:
 			{
-				htmltext = "32641-09.html";
+				htmltext = "gakka_q0238_04.html";
 				break;
 			}
 			case State.CREATED:
 			{
-				final QuestState q237 = qs.getPlayer().getQuestState(Q00237_WindsOfChange.class.getSimpleName());
-				final QuestState q239 = qs.getPlayer().getQuestState(Q00239_WontYouJoinUs.class.getSimpleName());
-				if ((q239 != null) && q239.isCompleted())
+				final QuestState q237 = player.getQuestState(Q00237_WindsOfChange.class.getSimpleName());
+				if ((q237 != null) && q237.isCompleted() && (player.getLevel() >= MIN_LEVEL))
 				{
-					htmltext = "32641-10.html";
-				}
-				else if ((q237 != null) && q237.isCompleted() && (player.getLevel() >= MIN_LEVEL) && hasQuestItems(player, VICINITY_OF_FOS))
-				{
-					htmltext = "32641-01.htm";
+					htmltext = hasQuestItems(player, VICINITY_OF_FOS) ? "gakka_q0238_01.htm" : "gakka_q0238_02.html";
 				}
 				else
 				{
-					htmltext = "32641-00.html";
+					htmltext = "gakka_q0238_03.html";
 				}
 				break;
 			}
@@ -181,30 +134,30 @@ public class Q00238_SuccessFailureOfBusiness extends Quest
 				{
 					case 1:
 					{
-						htmltext = "32641-04.html";
+						htmltext = "gakka_q0238_07.html";
 						break;
 					}
 					case 2:
 					{
-						if (getQuestItemsCount(player, BROKEN_PIECE_OF_MAGIC_FORCE) == BROKEN_PIECE_OF_MAGIC_FORCE_NEEDED)
+						if (getQuestItemsCount(player, BROKEN_PIECE_OF_MAGIC_FORCE) >= BROKEN_PIECE_OF_MAGIC_FORCE_NEEDED)
 						{
-							htmltext = "32641-05.html";
+							htmltext = "gakka_q0238_09.html";
 							takeItems(player, BROKEN_PIECE_OF_MAGIC_FORCE, -1);
 						}
 						break;
 					}
 					case 3:
 					{
-						htmltext = "32641-07.html";
+						htmltext = "gakka_q0238_12.html";
 						break;
 					}
 					case 4:
 					{
-						if (getQuestItemsCount(player, GUARDIAN_SPIRIT_FRAGMENT) == GUARDIAN_SPIRIT_FRAGMENT_NEEDED)
+						if (getQuestItemsCount(player, GUARDIAN_SPIRIT_FRAGMENT) >= GUARDIAN_SPIRIT_FRAGMENT_NEEDED)
 						{
-							htmltext = "32641-08.html";
+							htmltext = "gakka_q0238_14.html";
 							giveAdena(player, 283346, true);
-							takeItems(player, VICINITY_OF_FOS, 1);
+							takeItems(player, VICINITY_OF_FOS, -1);
 							addExpAndSp(player, 1319736, 103553);
 							qs.exitQuest(false, true);
 						}
@@ -216,5 +169,39 @@ public class Q00238_SuccessFailureOfBusiness extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final boolean brazier = npc.getId() == BRAZIER_OF_PURITY;
+		final Player partyMember = getRandomPartyMember(killer, brazier ? 1 : 3);
+		if (partyMember == null)
+		{
+			return;
+		}
+		
+		// Retail drops a guardian spirit fragment on 80 percent of kills.
+		if (!brazier && (getRandom(100) >= 80))
+		{
+			return;
+		}
+		
+		final int item = brazier ? BROKEN_PIECE_OF_MAGIC_FORCE : GUARDIAN_SPIRIT_FRAGMENT;
+		final int needed = brazier ? BROKEN_PIECE_OF_MAGIC_FORCE_NEEDED : GUARDIAN_SPIRIT_FRAGMENT_NEEDED;
+		if (getQuestItemsCount(partyMember, item) >= needed)
+		{
+			return;
+		}
+		
+		giveItems(partyMember, item, 1);
+		if (getQuestItemsCount(partyMember, item) >= needed)
+		{
+			getQuestState(partyMember, false).setCond(brazier ? 2 : 4, true);
+		}
+		else
+		{
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

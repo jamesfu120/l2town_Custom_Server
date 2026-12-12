@@ -1,5 +1,362 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone01" minZ="-3588" maxZ="-3088">
+				<node x="82170" y="60979" />
+				<node x="83709" y="60994" />
+				<node x="83888" y="61996" />
+				<node x="82272" y="62100" />
+				<node x="81839" y="61514" />
+			</territory>
+		</territories>
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone02" minZ="-3792" maxZ="-3292">
+				<node x="83403" y="62403" />
+				<node x="85021" y="61698" />
+				<node x="85296" y="63480" />
+				<node x="83382" y="63505" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone03" minZ="-3763" maxZ="-3263">
+				<node x="86014" y="61423" />
+				<node x="85997" y="59645" />
+				<node x="86997" y="60893" />
+				<node x="86449" y="62341" />
+				<node x="86625" y="63063" />
+				<node x="85469" y="63419" />
+				<node x="85459" y="61733" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone04" minZ="-3796" maxZ="-3296">
+				<node x="87690" y="62016" />
+				<node x="87970" y="62242" />
+				<node x="87986" y="62960" />
+				<node x="87759" y="63171" />
+				<node x="87245" y="63191" />
+				<node x="86861" y="62975" />
+				<node x="86849" y="62241" />
+				<node x="87035" y="62022" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone05" minZ="-3752" maxZ="-3252">
+				<node x="91600" y="60092" />
+				<node x="89860" y="61432" />
+				<node x="89232" y="60372" />
+				<node x="87996" y="61452" />
+				<node x="87092" y="58908" />
+				<node x="87744" y="58788" />
+				<node x="88340" y="58672" />
+				<node x="89576" y="59936" />
+				<node x="90408" y="59420" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone06" minZ="-3814" maxZ="-2914">
+				<node x="85533" y="52869" />
+				<node x="86466" y="52811" />
+				<node x="87288" y="53936" />
+				<node x="91715" y="53798" />
+				<node x="90704" y="55169" />
+				<node x="84835" y="55169" />
+				<node x="85190" y="54129" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone07" minZ="-3884" maxZ="-3184">
+				<node x="90656" y="54692" />
+				<node x="95136" y="53856" />
+				<node x="95200" y="55648" />
+				<node x="91276" y="57156" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone08" minZ="-3792" maxZ="-3292">
+				<node x="90446" y="57650" />
+				<node x="91286" y="57416" />
+				<node x="91862" y="58022" />
+				<node x="90758" y="58723" />
+				<node x="90250" y="58405" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone09" minZ="-3607" maxZ="-2707">
+				<node x="93611" y="59711" />
+				<node x="93359" y="61881" />
+				<node x="95030" y="63317" />
+				<node x="92784" y="64660" />
+				<node x="92807" y="60930" />
+				<node x="90674" y="61016" />
+				<node x="91779" y="60126" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone10" minZ="-3775" maxZ="-2875">
+				<node x="87181" y="63615" />
+				<node x="89357" y="63544" />
+				<node x="90439" y="65376" />
+				<node x="85342" y="65382" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone11" minZ="-3747" maxZ="-3447">
+				<node x="80679" y="63410" />
+				<node x="84281" y="63414" />
+				<node x="83902" y="64048" />
+				<node x="81914" y="64346" />
+				<node x="80889" y="64378" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone12" minZ="-3753" maxZ="-3253">
+				<node x="79222" y="62307" />
+				<node x="79328" y="63351" />
+				<node x="80491" y="63358" />
+				<node x="79353" y="64478" />
+				<node x="77922" y="63938" />
+				<node x="77781" y="63421" />
+				<node x="78200" y="62962" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone13" minZ="-3545" maxZ="-2645">
+				<node x="80414" y="64560" />
+				<node x="81342" y="64639" />
+				<node x="81877" y="65313" />
+				<node x="77112" y="65303" />
+				<node x="77711" y="65024" />
+				<node x="78683" y="64654" />
+				<node x="79851" y="64745" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone14" minZ="-3443" maxZ="-2943">
+				<node x="79071" y="69942" />
+				<node x="78411" y="70276" />
+				<node x="77707" y="69696" />
+				<node x="77537" y="68456" />
+				<node x="78191" y="68439" />
+				<node x="78787" y="68977" />
+				<node x="79419" y="68906" />
+				<node x="79430" y="69333" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone15" minZ="-3524" maxZ="-3024">
+				<node x="81804" y="69041" />
+				<node x="80764" y="69135" />
+				<node x="80159" y="69560" />
+				<node x="79553" y="69286" />
+				<node x="79528" y="68690" />
+				<node x="80430" y="67047" />
+				<node x="81074" y="66786" />
+				<node x="81632" y="68225" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone16" minZ="-3305" maxZ="-2805">
+				<node x="84439" y="65974" />
+				<node x="84146" y="66490" />
+				<node x="83588" y="66493" />
+				<node x="83261" y="66485" />
+				<node x="83243" y="65741" />
+				<node x="83454" y="65554" />
+				<node x="84881" y="65577" />
+				<node x="84909" y="65950" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone17" minZ="-3883" maxZ="-2883">
+				<node x="84869" y="65555" />
+				<node x="88555" y="65547" />
+				<node x="87809" y="66717" />
+				<node x="86382" y="67622" />
+				<node x="85188" y="67166" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone18" minZ="-3126" maxZ="-2926">
+				<node x="87169" y="68965" />
+				<node x="86885" y="69131" />
+				<node x="86413" y="69109" />
+				<node x="86084" y="68921" />
+				<node x="86067" y="68178" />
+				<node x="86277" y="67990" />
+				<node x="86895" y="68010" />
+				<node x="87165" y="68206" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone19" minZ="-3760" maxZ="-3560">
+				<node x="90073" y="67793" />
+				<node x="89789" y="67959" />
+				<node x="89318" y="67937" />
+				<node x="88989" y="67749" />
+				<node x="88971" y="67006" />
+				<node x="89182" y="66818" />
+				<node x="89800" y="66838" />
+				<node x="90070" y="67034" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone20" minZ="-3779" maxZ="-2879">
+				<node x="92060" y="68074" />
+				<node x="91776" y="68240" />
+				<node x="91304" y="68218" />
+				<node x="90976" y="68030" />
+				<node x="90958" y="67287" />
+				<node x="91168" y="67099" />
+				<node x="91787" y="67119" />
+				<node x="92057" y="67315" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone21" minZ="-3764" maxZ="-2764">
+				<node x="87845" y="68773" />
+				<node x="89242" y="68258" />
+				<node x="90846" y="69229" />
+				<node x="91848" y="70495" />
+				<node x="90613" y="70730" />
+				<node x="88247" y="70449" />
+			</territory>
+		</territories>
+		<npc id="22786" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="2" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone22" minZ="-3851" maxZ="-2851">
+				<node x="93792" y="69440" />
+				<node x="95163" y="70886" />
+				<node x="93795" y="71347" />
+				<node x="92262" y="70814" />
+				<node x="92501" y="68335" />
+				<node x="93665" y="66871" />
+				<node x="94653" y="66934" />
+				<node x="97262" y="69006" />
+				<node x="96506" y="69958" />
+				<node x="94265" y="68391" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="10" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren22_firezone23" minZ="-3208" maxZ="-3008">
+				<node x="82698" y="69298" />
+				<node x="82898" y="69298" />
+				<node x="82898" y="69498" />
+				<node x="82698" y="69498" />
+			</territory>
+		</territories>
+		<npc id="22786" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22787" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+		<npc id="22788" count="1" respawnTime="1min" /> <!-- Sel Mahum Squad Leader -->
+	</spawn>
 	<spawn name="SelMahumTrainingGrounds">
 		<group>
 			<npc id="33841" x="78473" y="72679" z="-3542" heading="44641" respawnTime="60sec" /> <!-- Investigator Rua -->
@@ -798,67 +1155,17 @@
 	</spawn>
 	<spawn ai="NoRandomActivity">
 		<!-- oren22_firezone01 -->
-		<npc id="22787" x="82261" y="61698" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82485" y="61237" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82176" y="61510" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82577" y="61968" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83510" y="61601" z="-3472" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83450" y="61082" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82561" y="61086" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83449" y="61876" z="-3456" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83428" y="61754" z="-3472" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82862" y="61261" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone02 -->
 		<npc id="18908" x="83724" y="62668" z="-3472" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18927" x="84477" y="63108" z="-3600" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="84530" y="62801" z="-3552" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83689" y="62530" z="-3480" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84671" y="63477" z="-3672" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83730" y="62955" z="-3536" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83773" y="62315" z="-3432" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84400" y="62413" z="-3464" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84748" y="62948" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84698" y="61874" z="-3148" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84106" y="63252" z="-3600" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83962" y="63151" z="-3576" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="84453" y="62863" z="-3560" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="84632" y="62330" z="-3464" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="83554" y="62505" z="-3480" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="85140" y="63346" z="-3672" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone03 -->
 		<npc id="18927" x="86472" y="60872" z="-3512" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="86022" y="61912" z="-3528" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="85682" y="63067" z="-3640" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="86002" y="62590" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86049" y="62145" z="-3560" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85861" y="63033" z="-3640" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86676" y="60746" z="-3520" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85575" y="62017" z="-3488" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86829" y="60803" z="-3536" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86695" y="61654" z="-3632" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85752" y="61827" z="-3472" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86575" y="60724" z="-3512" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86333" y="62402" z="-3664" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="86206" y="60783" z="-3488" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="85798" y="62167" z="-3512" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone04 -->
 		<npc id="18927" x="87344" y="62175" z="-3712" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="87045" y="62622" z="-3712" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="87876" y="62590" z="-3712" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="87152" y="62336" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87352" y="63022" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87809" y="62910" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87427" y="62022" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87033" y="62182" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87591" y="62531" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87396" y="62916" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87256" y="62580" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87829" y="62295" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87162" y="62439" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="87523" y="62611" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="87571" y="63122" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="87956" y="62352" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="86861" y="62931" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone05 -->
 		<npc id="18908" x="87612" y="59356" z="-3552" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18908" x="88532" y="60352" z="-3642" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
@@ -867,18 +1174,6 @@
 		<npc id="18927" x="90031" y="60799" z="-3672" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="88672" y="59842" z="-3576" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="90863" y="59871" z="-3640" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="87300" y="58875" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88169" y="59612" z="-3544" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91007" y="60136" z="-3624" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89093" y="60119" z="-3632" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87795" y="59899" z="-3544" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89570" y="60730" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87627" y="59644" z="-3544" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88251" y="58708" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89474" y="60632" z="-3688" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90901" y="60165" z="-3624" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="90509" y="59975" z="-3656" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="88851" y="59287" z="-3544" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone06 -->
 		<npc id="18908" x="85852" y="53212" z="-3624" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18927" x="85764" y="54368" z="-3656" heading="0" respawnTime="60sec" /> <!-- Fire -->
@@ -888,20 +1183,6 @@
 		<npc id="18927" x="89017" y="54030" z="-3712" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="89936" y="54224" z="-3768" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="90647" y="54350" z="-3784" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="87062" y="55149" z="-3688" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84993" y="54713" z="-3480" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85850" y="53050" z="-3624" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88686" y="54738" z="-3520" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88919" y="54320" z="-3664" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86434" y="54005" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90343" y="54535" z="-3776" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89010" y="54638" z="-3685" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88841" y="55011" z="-3448" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85374" y="54290" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="89278" y="55078" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="89540" y="54556" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="86505" y="54274" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="86008" y="54498" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone07 -->
 		<npc id="18908" x="93964" y="55692" z="-3352" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18927" x="91260" y="55012" z="-3760" heading="0" respawnTime="60sec" /> <!-- Fire -->
@@ -910,256 +1191,47 @@
 		<npc id="18927" x="92713" y="54672" z="-3680" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="91712" y="55664" z="-3656" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="91744" y="56688" z="-3576" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="93552" y="54166" z="-3680" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93687" y="55527" z="-3480" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94054" y="55932" z="-3392" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94632" y="54869" z="-3568" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94798" y="54250" z="-3608" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93249" y="55226" z="-3472" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94059" y="55110" z="-3552" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94677" y="55519" z="-3392" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="92176" y="55150" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93840" y="54979" z="-3576" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="92471" y="55843" z="-3416" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="94771" y="54813" z="-3608" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="94811" y="54336" z="-3624" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="92690" y="55914" z="-3448" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone08 -->
 		<npc id="18927" x="91174" y="57769" z="-3744" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="91558" y="58062" z="-3720" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91030" y="57663" z="-3744" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91028" y="58349" z="-3792" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90603" y="57998" z="-3776" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90286" y="58376" z="-3752" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90556" y="58125" z="-3776" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90884" y="58160" z="-3792" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90543" y="57651" z="-3752" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91439" y="58246" z="-3768" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91441" y="58110" z="-3744" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="90508" y="58172" z="-3776" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="90980" y="57610" z="-3744" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone09 -->
 		<npc id="18908" x="92981" y="60834" z="-3288" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18927" x="93416" y="60046" z="-3280" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="92174" y="60399" z="-3416" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="93090" y="61839" z="-3256" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="93377" y="62926" z="-3304" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="92872" y="60006" z="-3368" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93303" y="60450" z="-3288" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93056" y="60815" z="-3296" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93881" y="63720" z="-3256" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94432" y="63010" z="-3216" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94333" y="62919" z="-3224" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93186" y="60223" z="-3312" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="92883" y="61288" z="-3264" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93342" y="63096" z="-3336" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93485" y="60240" z="-3256" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="92309" y="60017" z="-3440" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="93287" y="64061" z="-3352" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="93033" y="64131" z="-3392" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="91529" y="60916" z="-3360" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone10 -->
 		<npc id="18927" x="89663" y="65106" z="-3704" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="87463" y="63886" z="-3664" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="88378" y="64266" z="-3712" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="86512" y="64884" z="-3624" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="86801" y="64089" z="-3365" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87148" y="63770" z="-3648" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88983" y="63930" z="-3672" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87824" y="64124" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89635" y="65279" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87602" y="64361" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87272" y="63660" z="-3656" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89979" y="64954" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89364" y="65348" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87344" y="64290" z="-3688" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="88754" y="65015" z="-3720" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="87679" y="64796" z="-3720" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone11 -->
 		<npc id="18927" x="82537" y="63719" z="-3584" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="80992" y="63760" z="-3600" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="83456" y="63642" z="-3576" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81090" y="63770" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83697" y="63727" z="-3640" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81979" y="63444" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82852" y="63566" z="-3568" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81908" y="63488" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82276" y="63848" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="82677" y="63712" z="-3568" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81805" y="63743" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81259" y="64163" z="-3544" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="82471" y="63998" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="82870" y="63747" z="-3568" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="81145" y="63517" z="-3624" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="82590" y="63422" z="-3552" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone12 -->
 		<npc id="18908" x="78332" y="63440" z="-3640" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18927" x="79053" y="63696" z="-3616" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="79342" y="63950" z="-3576" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78867" y="63427" z="-3664" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78973" y="63120" z="-3680" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78692" y="63644" z="-3632" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78186" y="63786" z="-3616" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79400" y="63387" z="-3664" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78378" y="63593" z="-3632" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79386" y="63726" z="-3624" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79095" y="62548" z="-3680" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78886" y="63899" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="78210" y="63733" z="-3616" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="78385" y="63627" z="-3632" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone13 -->
 		<npc id="18927" x="80352" y="64898" z="-3320" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="79154" y="65040" z="-3376" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="79070" y="64834" z="-3408" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79292" y="65296" z="-3280" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80565" y="65062" z="-3328" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78109" y="65238" z="-3248" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81099" y="65194" z="-3432" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78365" y="64954" z="-3296" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80037" y="65097" z="-3304" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79271" y="65243" z="-3296" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81069" y="64624" z="-3496" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78439" y="65032" z="-3304" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="78160" y="65236" z="-3264" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="79836" y="65175" z="-3288" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="79942" y="64940" z="-3304" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<npc id="22788" x="78990" y="62250" z="-3335" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone14 -->
 		<npc id="18908" x="77836" y="68796" z="-3312" heading="0" respawnTime="180sec" /> <!-- Sel Mahum Chef -->
 		<npc id="18927" x="78040" y="69515" z="-3120" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="79168" y="69256" z="-3328" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="77592" y="68676" z="-3104" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="77982" y="69143" z="-3152" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="77660" y="69027" z="-3104" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79259" y="69304" z="-3336" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="77987" y="69421" z="-3128" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79052" y="69673" z="-3280" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78283" y="69031" z="-3216" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79380" y="69114" z="-3328" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="78184" y="69924" z="-3128" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79385" y="69202" z="-3344" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="78626" y="68921" z="-3248" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="78393" y="69827" z="-3160" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone15 -->
 		<npc id="18927" x="80090" y="69178" z="-3392" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="80832" y="68663" z="-3472" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="80630" y="67817" z="-3432" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="80096" y="68304" z="-3336" heading="0" respawnTime="60sec" /> <!-- Fire -->
 		<npc id="18927" x="81406" y="68669" z="-3384" heading="0" respawnTime="60sec" /> <!-- Fire -->
-		<npc id="22787" x="80966" y="67247" z="-3368" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80721" y="67933" z="-3448" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80458" y="68861" z="-3440" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81649" y="68522" z="-3272" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80338" y="68112" z="-3392" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80140" y="68519" z="-3368" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="81439" y="68105" z="-3312" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="79667" y="68567" z="-3288" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80418" y="67226" z="-3312" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="80589" y="68533" z="-3456" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="80815" y="68669" z="-3472" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="80815" y="67903" z="-3464" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="79868" y="69141" z="-3376" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="81529" y="68629" z="-3320" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone16 -->
-		<npc id="22787" x="84677" y="65744" z="-3208" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83999" y="66414" z="-3024" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83826" y="65597" z="-3104" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83719" y="66324" z="-3032" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84130" y="65850" z="-3128" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83945" y="65963" z="-3080" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83864" y="66268" z="-3040" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84792" y="65645" z="-3224" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="84221" y="66021" z="-3104" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="83979" y="66070" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="84589" y="65886" z="-3176" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="83448" y="65667" z="-3032" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone17 -->
-		<npc id="22787" x="86579" y="66194" z="-3560" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86984" y="66175" z="-3664" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85669" y="67036" z="-3144" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87979" y="65889" z="-3720" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86183" y="66984" z="-3400" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="87172" y="65592" z="-3680" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85769" y="65915" z="-3296" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85103" y="65719" z="-3232" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="85936" y="66401" z="-3376" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88363" y="65845" z="-3720" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="85804" y="66505" z="-3336" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<npc id="22786" x="86075" y="67510" z="-3275" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="85354" y="66515" z="-3192" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="85667" y="67261" z="-3072" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone18 -->
-		<npc id="22787" x="86778" y="68011" z="-3072" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86331" y="68702" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86734" y="68121" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86966" y="68668" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86117" y="68348" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86746" y="68249" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86888" y="68810" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86505" y="68958" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86746" y="68738" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="86706" y="68687" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="86412" y="69061" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="86551" y="69017" z="-3064" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone19 -->
-		<npc id="22787" x="89720" y="67824" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89329" y="67684" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89833" y="66910" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89049" y="67514" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89261" y="67116" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89923" y="67162" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89490" y="66902" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89146" y="67838" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89219" y="66940" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89260" y="67461" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="90018" y="67217" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="89656" y="67276" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="90052" y="67728" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="89788" y="67374" z="-3704" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone20 -->
-		<npc id="22787" x="91640" y="67344" z="-3656" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91643" y="67943" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91671" y="67365" z="-3664" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91426" y="67657" z="-3608" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91972" y="68095" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91330" y="68170" z="-3552" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91033" y="67984" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91087" y="67907" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91975" y="67688" z="-3640" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91438" y="67843" z="-3584" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="91498" y="67500" z="-3632" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="91126" y="67631" z="-3616" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone21 -->
-		<npc id="22787" x="90703" y="69680" z="-3464" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90382" y="69495" z="-3472" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89647" y="69673" z="-3416" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90639" y="69872" z="-3456" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="91208" y="70512" z="-3544" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88034" y="69328" z="-3168" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="88534" y="69558" z="-3280" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89443" y="70133" z="-3432" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="89923" y="68810" z="-3600" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="90695" y="69271" z="-3488" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="89341" y="69223" z="-3440" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="89118" y="70440" z="-3432" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="88662" y="69283" z="-3280" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="88948" y="69913" z="-3368" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone22 -->
-		<npc id="22787" x="96293" y="69696" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="96646" y="68623" z="-3296" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93330" y="70485" z="-3600" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93387" y="69461" z="-3616" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93183" y="67755" z="-3696" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="96300" y="68476" z="-3304" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="92609" y="70867" z="-3608" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94065" y="70134" z="-3712" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="94161" y="70994" z="-3680" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22787" x="93509" y="67187" z="-3592" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="95539" y="68871" z="-3400" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="92737" y="70448" z="-3552" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 		<!-- oren22_firezone23 -->
-		<npc id="22787" x="82730" y="69303" z="-3476" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22786" x="82885" y="69442" z="-3128" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
-		<npc id="22788" x="82724" y="69444" z="-3144" heading="0" respawnTime="60sec" /> <!-- Sel Mahum Squad Leader -->
 	</spawn>
 </list>

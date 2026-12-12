@@ -22,6 +22,9 @@ import java.util.Map;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents an item used in the combination system.<br>
+ * This class stores data related to items that can be combined or crafted.<br>
+ * It helps manage the requirements and results of specific combinations.
  * @author UnAfraid
  */
 public class CombinationItem
@@ -31,6 +34,11 @@ public class CombinationItem
 	private final int _chance;
 	private final Map<CombinationItemType, CombinationItemReward> _rewards = new EnumMap<>(CombinationItemType.class);
 	
+	/**
+	 * Creates a new {@code CombinationItem} using data from a {@code StatSet}.<br>
+	 * This constructor initializes the required items and success chance.
+	 * @param set The {@code StatSet} containing the configuration values.
+	 */
 	public CombinationItem(StatSet set)
 	{
 		_itemOne = set.getInt("one");
@@ -38,26 +46,53 @@ public class CombinationItem
 		_chance = set.getInt("chance");
 	}
 	
+	/**
+	 * Retrieves the ID of the first item required for a combination.<br>
+	 * This value is stored in the {@code _itemOne} field.
+	 * @return The unique identifier for the first item as an {@code int}.
+	 */
 	public int getItemOne()
 	{
 		return _itemOne;
 	}
 	
+	/**
+	 * Retrieves the ID of the second item required for a combination.<br>
+	 * This value is stored in the {@code _itemTwo} field.
+	 * @return The integer ID of the second item.
+	 */
 	public int getItemTwo()
 	{
 		return _itemTwo;
 	}
 	
+	/**
+	 * Returns the success rate for this combination.<br>
+	 * The value is represented as an {@code int}.
+	 * @return The chance value.
+	 */
 	public int getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Adds a new reward to the combination list.<br>
+	 * This method maps the {@code CombinationItemReward} to its specific type.<br>
+	 * It updates the internal rewards map used for processing combinations.
+	 * @param item The {@code CombinationItemReward} object to be added.
+	 */
 	public void addReward(CombinationItemReward item)
 	{
 		_rewards.put(item.getType(), item);
 	}
 	
+	/**
+	 * Retrieves the reward associated with a specific combination type.<br>
+	 * This method looks up the result in the internal rewards map.
+	 * @param type The {@code CombinationItemType} to look up.
+	 * @return The corresponding {@code CombinationItemReward} or {@code null}.
+	 */
 	public CombinationItemReward getReward(CombinationItemType type)
 	{
 		return _rewards.get(type);

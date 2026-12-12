@@ -26,8 +26,8 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.NpcStringId;
@@ -41,7 +41,7 @@ import quests.Q10386_MysteriousJourney.Q10386_MysteriousJourney;
  * Uncover the Secret (753)
  * @URL https://l2wiki.com/Reacting_to_a_Crisis
  * @VIDEO http://www.dailymotion.com/video/x24y4lx_quest-reacting-to-a-crisis_videogames
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00753_ReactingToACrisis extends Quest
 {
@@ -101,6 +101,11 @@ public class Q00753_ReactingToACrisis extends Quest
 		{
 			case "33796-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, VERNAS_VACCINE, 1);
 				htmltext = event;
@@ -108,9 +113,14 @@ public class Q00753_ReactingToACrisis extends Quest
 			}
 			case "33796-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SCROLL, 1);
 				addExpAndSp(player, 408665250, 98079);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

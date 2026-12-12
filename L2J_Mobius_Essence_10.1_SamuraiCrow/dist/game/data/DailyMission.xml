@@ -27,6 +27,39 @@
 			<item id="97145" count="50" /> <!-- Ancient Adena -->
 		</items>
 	</reward>
+	<reward id="1166" reward_id="1166" name="Hellish Training in a Transcendent Instance Zone I" requiredCompletion="1" dailyReset="false" duration="ONETIME" isOneTime="true">
+		<!-- A reward is given for killing 1 of the following monsters for the '5th Transcendent Challenge' in a transcendent instance zone: Transcendent Specimen Baron's Puncher, Xilenos Warrior, Frosty Knight, Fortress Praetorian, Triol's Fanatic, Morgos' Officer, Morgos' Commander, Immortal Bodyguard, Lava Kerberos, Lava Slayer. -->
+		<handler name="monster">
+			<param name="minLevel">70</param>
+			<param name="maxLevel">99</param>
+			<param name="ids">23204,23205,23206,23207,23208,23209,23210,23211,23212,23213</param>
+		</handler>
+		<items>
+			<item id="105149" count="1" /> <!-- Package: Cloak of Protection (50-100 pcs.) - Sealed -->
+		</items>
+	</reward>
+	<reward id="1167" reward_id="1167" name="Hellish Training in a Transcendent Instance Zone II" requiredCompletion="1" dailyReset="false" duration="ONETIME" isOneTime="true">
+		<!-- A reward is given for killing 1 of the following monsters for the '8th Transcendent Challenge' in a transcendent instance zone: Transcendent Specimen Morgos' Commander, Immortal Bodyguard, Lava Kerberos, Lava Slayer. -->
+		<handler name="monster">
+			<param name="minLevel">70</param>
+			<param name="maxLevel">99</param>
+			<param name="ids">23210,23211,23212,23213</param>
+		</handler>
+		<items>
+			<item id="99926" count="1" /> <!-- Package: +8 Cloak of Protection - Sealed -->
+		</items>
+	</reward>
+	<reward id="1168" reward_id="1168" name="Hellish Training in a Transcendent Instance Zone III" requiredCompletion="1" dailyReset="false" duration="ONETIME" isOneTime="true">
+		<!-- A reward is given for killing Transcendent Specimen Lava Slayer for the '10th Transcendent Challenge' in a transcendent instance zone. -->
+		<handler name="monster">
+			<param name="minLevel">70</param>
+			<param name="maxLevel">99</param>
+			<param name="ids">23213</param>
+		</handler>
+		<items>
+			<item id="98816" count="1" /> <!-- Package: +9 Cloak of Protection - Sealed -->
+		</items>
+	</reward>
 	<reward id="4001" reward_id="40011" name="Reach Level 20" requiredCompletion="20" dailyReset="false" duration="ONETIME" isOneTime="true">
 		<!-- One-time mission. A reward is given when you reach Lv. 20. -->
 		<handler name="level">

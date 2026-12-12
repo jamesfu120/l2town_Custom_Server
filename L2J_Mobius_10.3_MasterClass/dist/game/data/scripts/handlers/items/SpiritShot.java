@@ -25,6 +25,7 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.Weapon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -35,8 +36,23 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
+/**
+ * Handles the logic for the {@code SpiritShot} item.<br>
+ * This class processes the special effects and actions triggered when a player uses this specific weapon.<br>
+ * It ensures that all associated skills and mechanics are executed correctly.
+ */
 public class SpiritShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a SpiritShot item.<br>
+	 * Validates if the user is a {@code Player} and has sufficient resources.<br>
+	 * Checks for correct weapon grade and active shot status.<br>
+	 * Consumes the item and triggers the corresponding visual effects.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -76,7 +92,8 @@ public class SpiritShot implements IItemHandler
 		}
 		
 		// Check for correct grade
-		if (!item.isEtcItem() || (item.getEtcItem().getDefaultAction() != ActionType.SPIRITSHOT) || (weaponInst.getTemplate().getCrystalTypePlus() != item.getTemplate().getCrystalTypePlus()))
+		final boolean isEtcItem = item.isEtcItem();
+		if (!isEtcItem || (item.getEtcItem().getDefaultAction() != ActionType.SPIRITSHOT) || (weaponInst.getTemplate().getCrystalTypePlus() != item.getTemplate().getCrystalTypePlus()))
 		{
 			return false;
 		}
@@ -96,15 +113,16 @@ public class SpiritShot implements IItemHandler
 		player.chargeShot(ShotType.SPIRITSHOTS);
 		
 		// Send message to client.
-		if (!player.getAutoSoulShot().contains(item.getId()))
+		if (!player.getAutoSoulShot().contains(itemId))
 		{
 			player.sendPacket(SystemMessageId.YOUR_SPIRITSHOT_HAS_BEEN_ENABLED);
 		}
 		
 		// Visual effect change if player has equipped Sapphire level 3 or higher.
-		if (player.getActiveShappireJewel() != null)
+		final BroochJewel sapphire = player.getActiveSapphireJewel();
+		if (sapphire != null)
 		{
-			player.broadcastSkillPacket(new MagicSkillUse(player, player, player.getActiveShappireJewel().getSkillId(), player.getActiveShappireJewel().getSkillLevel(), 0, 0), player);
+			player.broadcastSkillPacket(new MagicSkillUse(player, player, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), player);
 		}
 		else
 		{

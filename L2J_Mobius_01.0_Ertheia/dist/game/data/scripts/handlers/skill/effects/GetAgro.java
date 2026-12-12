@@ -33,27 +33,46 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Get Agro effect implementation.
+ * Aggression effect making the effected attackable target the effector and call its clan for help.
  * @author Adry_85, Mobius
  */
 public class GetAgro extends AbstractEffect
 {
+	/**
+	 * Creates a {@code GetAgro} effect from the given parameters.
+	 * @param params The {@code StatSet} of skill parameters.
+	 */
 	public GetAgro(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves this effect type.
+	 * @return {@code EffectType.AGGRESSION}.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.AGGRESSION;
 	}
 	
+	/**
+	 * Indicates whether this effect applies instantly.
+	 * @return {@code true} always.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Makes the effected attackable target the effector and calls nearby clan members to assist.
+	 * @param effector The {@code Creature} applying the effect.
+	 * @param effected The {@code Creature} the effect is applied to.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a percentage-based resistance to spirit shot attacks.<br>
+ * This effect modifies the damage received from specific skill types based on the character's stats.
  * @author Mobius
  */
 public class SpiritshotResistance extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code SpiritshotResistance} effect.<br>
+	 * This constructor initializes the resistance based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public SpiritshotResistance(StatSet params)
 	{
 		super(params, Stat.SPIRITSHOT_RESISTANCE);

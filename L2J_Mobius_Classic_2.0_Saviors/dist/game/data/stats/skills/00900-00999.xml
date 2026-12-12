@@ -282,8 +282,6 @@
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
 		<affectScope>RANGE</affectScope>
-		<attributeType>DARK</attributeType>
-		<attributeValue>20</attributeValue>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>400</castRange>
 		<effectPoint>
@@ -309,13 +307,14 @@
 			<value level="6">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">72</value>
-			<value level="2">73</value>
-			<value level="3">74</value>
-			<value level="4">74</value>
-			<value level="5">75</value>
-			<value level="6">75</value>
+			<value level="1">58</value>
+			<value level="2">58</value>
+			<value level="3">59</value>
+			<value level="4">59</value>
+			<value level="5">60</value>
+			<value level="6">60</value>
 		</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
@@ -678,13 +677,14 @@
 			<value level="6">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">72</value>
-			<value level="2">73</value>
-			<value level="3">74</value>
-			<value level="4">74</value>
-			<value level="5">75</value>
-			<value level="6">75</value>
+			<value level="1">58</value>
+			<value level="2">58</value>
+			<value level="3">59</value>
+			<value level="4">59</value>
+			<value level="5">60</value>
+			<value level="6">60</value>
 		</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
@@ -900,7 +900,8 @@
 		<itemConsumeId>1461</itemConsumeId> <!-- Crystal (A-Grade) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>145</mpConsume>
+		<mpConsume>116</mpConsume>
+		<mpInitialConsume>29</mpInitialConsume>
 		<reuseDelay>45000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -1136,6 +1137,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 			<condition name="OpEnergyMax">
@@ -3649,7 +3651,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3672,7 +3675,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3695,7 +3699,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -4922,21 +4927,21 @@
 			<value level="15">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">38</value>
-			<value level="2">41</value>
-			<value level="3">44</value>
-			<value level="4">48</value>
-			<value level="5">51</value>
-			<value level="6">55</value>
-			<value level="7">58</value>
-			<value level="8">61</value>
-			<value level="9">62</value>
-			<value level="10">65</value>
-			<value level="11">67</value>
-			<value level="12">69</value>
-			<value level="13">71</value>
-			<value level="14">73</value>
-			<value level="15">75</value>
+			<value level="1">49</value>
+			<value level="2">53</value>
+			<value level="3">57</value>
+			<value level="4">62</value>
+			<value level="5">66</value>
+			<value level="6">72</value>
+			<value level="7">75</value>
+			<value level="8">79</value>
+			<value level="9">81</value>
+			<value level="10">85</value>
+			<value level="11">87</value>
+			<value level="12">90</value>
+			<value level="13">92</value>
+			<value level="14">95</value>
+			<value level="15">98</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>5000</reuseDelay>
@@ -4946,8 +4951,10 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -5135,6 +5142,8 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>BOW</item>
+					<item>CROSSBOW</item>
+					<item>TWOHANDCROSSBOW</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -5215,6 +5224,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -5464,7 +5474,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>55</mpConsume>
+		<mpConsume>79</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<trait>DISARM</trait>
 		<conditions>

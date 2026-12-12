@@ -26,14 +26,15 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
+import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.AskJoinParty;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * sample 29 42 00 00 10 01 00 00 00 format cdd
- * @version $Revision: 1.7.4.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to join a specific party.<br>
+ * This packet is processed by the server to validate and execute the joining logic.
  */
 public class RequestJoinParty extends ClientPacket
 {
@@ -63,7 +64,8 @@ public class RequestJoinParty extends ClientPacket
 			return;
 		}
 		
-		if ((target.getClient() == null) || target.getClient().isDetached())
+		final GameClient targetClient = target.getClient();
+		if ((targetClient == null) || targetClient.isDetached())
 		{
 			requestor.sendMessage("Player is in offline mode.");
 			return;
@@ -88,11 +90,13 @@ public class RequestJoinParty extends ClientPacket
 			return;
 		}
 		
-		if (requestor.isRegisteredOnEvent() || target.isRegisteredOnEvent())
+		final boolean requestorRegistered = requestor.isRegisteredOnEvent();
+		final boolean targetRegistered = target.isRegisteredOnEvent();
+		if (requestorRegistered || targetRegistered)
 		{
 			if (GeneralConfig.ALLOW_PARTY_IN_SAME_EVENT)
 			{
-				if (!((requestor.getInstanceId() == target.getInstanceId()) && requestor.isRegisteredOnEvent() && target.isRegisteredOnEvent()))
+				if (!((requestor.getInstanceId() == target.getInstanceId()) && requestorRegistered && targetRegistered))
 				{
 					requestor.sendMessage("Event paticipants cannot be invited to parties.");
 					return;
@@ -117,6 +121,19 @@ public class RequestJoinParty extends ClientPacket
 			sm = new SystemMessage(SystemMessageId.S1_IS_A_MEMBER_OF_ANOTHER_PARTY_AND_CANNOT_BE_INVITED);
 			sm.addString(target.getName());
 			requestor.sendPacket(sm);
+			return;
+		}
+		
+		// Nobody can invite to a party while blocking everything, or invite a player who blocks everything.
+		if (requestor.getMessageRefusal())
+		{
+			requestor.sendPacket(SystemMessageId.WHILE_BLOCKING_EVERYTHING_IT_IS_NOT_POSSIBLE_TO_SEND_INVITATIONS_FOR_ORGANIZING_PARTIES);
+			return;
+		}
+		
+		if (target.getMessageRefusal())
+		{
+			requestor.sendPacket(new SystemMessage(SystemMessageId.S1_IS_BLOCKING_EVERYTHING).addString(target.getName()));
 			return;
 		}
 		
@@ -146,9 +163,11 @@ public class RequestJoinParty extends ClientPacket
 			return;
 		}
 		
-		if (target.isInOlympiadMode() || requestor.isInOlympiadMode())
+		final boolean targetInOlympiad = target.isInOlympiadMode();
+		final boolean requestorInOlympiad = requestor.isInOlympiadMode();
+		if (targetInOlympiad || requestorInOlympiad)
 		{
-			if ((target.isInOlympiadMode() != requestor.isInOlympiadMode()) || (target.getOlympiadGameId() != requestor.getOlympiadGameId()) || (target.getOlympiadSide() != requestor.getOlympiadSide()))
+			if ((targetInOlympiad != requestorInOlympiad) || (target.getOlympiadGameId() != requestor.getOlympiadGameId()) || (target.getOlympiadSide() != requestor.getOlympiadSide()))
 			{
 				requestor.sendMessage("A user currently participating in the Olympiad cannot send party and friend invitations.");
 				return;
@@ -198,8 +217,11 @@ public class RequestJoinParty extends ClientPacket
 	}
 	
 	/**
-	 * @param target
-	 * @param requestor
+	 * Sends a party invitation to another player.<br>
+	 * This method checks if the requestor is the leader and if the party has space.<br>
+	 * It also verifies if the target is currently busy with another task.
+	 * @param target The {@code Player} who will receive the invitation.
+	 * @param requestor The {@code Player} who is sending the invitation.
 	 */
 	private void addTargetToParty(Player target, Player requestor)
 	{
@@ -241,8 +263,11 @@ public class RequestJoinParty extends ClientPacket
 	}
 	
 	/**
-	 * @param target
-	 * @param requestor
+	 * Creates a new {@code Party} for the requestor based on the distribution type.<br>
+	 * It sends an invitation to the target player if no pending request exists.<br>
+	 * If a request is already pending, it notifies the requestor to wait.
+	 * @param target The player who receives the party invitation.
+	 * @param requestor The player who initiates the new party creation.
 	 */
 	private void createNewParty(Player target, Player requestor)
 	{

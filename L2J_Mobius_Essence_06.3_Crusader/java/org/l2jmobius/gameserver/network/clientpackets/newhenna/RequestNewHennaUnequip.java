@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -29,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaUnequip;
 
 /**
+ * Handles the client request to unequip a {@code Henna} item.<br>
+ * This packet triggers the removal of the specific henna from the player's equipment.
  * @author Index, Serenitty
  */
 public class RequestNewHennaUnequip extends ClientPacket
@@ -58,12 +61,13 @@ public class RequestNewHennaUnequip extends ClientPacket
 		}
 		
 		Henna henna;
+		final HennaList hennas = player.getHennaList();
 		if ((_slotId == 1) || (_slotId == 2) || (_slotId == 3) || (_slotId == 4))
 		{
-			henna = player.getHenna(_slotId);
+			henna = hennas.get(_slotId);
 			if (player.getAdena() >= henna.getCancelFee())
 			{
-				player.removeHenna(_slotId);
+				hennas.remove(_slotId);
 				player.sendPacket(new NewHennaUnequip(_slotId, 1));
 			}
 			else

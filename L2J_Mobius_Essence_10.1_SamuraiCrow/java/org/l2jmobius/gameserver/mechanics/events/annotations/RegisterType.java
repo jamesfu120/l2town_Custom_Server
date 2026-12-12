@@ -24,6 +24,9 @@ import java.lang.annotation.Target;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
 
 /**
+ * This annotation is used to register a method as an event listener.<br>
+ * It specifies the type of events that the annotated method should handle.<br>
+ * Use this on methods to link them to specific {@code ListenerRegisterType} categories.
  * @author UnAfraid
  */
 @Retention(RetentionPolicy.RUNTIME)

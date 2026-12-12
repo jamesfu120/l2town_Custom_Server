@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the visual display of hit numbers when a character takes damage.<br>
+ * This class manages how numerical values are shown on screen during combat.
  * @author Sdw
  */
 public class HitNumber extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code HitNumber} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It sets the target stat to {@code Stat.ATTACK_COUNT_MAX}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public HitNumber(StatSet params)
 	{
 		super(params, Stat.ATTACK_COUNT_MAX);

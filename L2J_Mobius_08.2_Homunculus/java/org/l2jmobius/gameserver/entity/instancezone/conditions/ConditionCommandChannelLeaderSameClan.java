@@ -28,17 +28,33 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Command channel leader same clan condition
+ * Checks if the player belongs to the same clan as the command channel leader.<br>
+ * This condition is used to verify clan membership for specific instance zone permissions.
  * @author CostyKiller
  */
 public class ConditionCommandChannelLeaderSameClan extends Condition
 {
+	/**
+	 * Creates a condition to check if the player is in the same clan as the leader.<br>
+	 * This is used for specific command channel requirements.
+	 * @param template The {@code InstanceTemplate} associated with this condition.
+	 * @param parameters The {@code StatSet} containing necessary configuration values.
+	 * @param onlyLeader Set to {@code true} if only the leader can perform the action.
+	 * @param showMessageAndHtml Set to {@code true} to display a message and HTML formatting.
+	 */
 	public ConditionCommandChannelLeaderSameClan(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, true, showMessageAndHtml);
 		setSystemMessage(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_MAKE_THE_REQUEST_TO_ENTER);
 	}
 	
+	/**
+	 * Checks if the {@code Player} is the leader of their command channel.<br>
+	 * It also verifies that every member in that channel belongs to the same clan as the {@code Player}.
+	 * @param player The {@code Player} being checked.
+	 * @param npc The {@code Npc} associated with the condition.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Player player, Npc npc)
 	{

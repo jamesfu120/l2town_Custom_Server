@@ -17,35 +17,66 @@
 package org.l2jmobius.gameserver.mechanics.clientstrings;
 
 /**
+ * This class represents text specifically used for the {@code Builder} mechanic.<br>
+ * It handles the formatting and display of strings related to building actions.
  * @author Forsaiken
  */
 public class BuilderText extends Builder
 {
 	private final String _text;
 	
+	/**
+	 * Creates a new instance of {@code BuilderText}.<br>
+	 * It sets the internal text content.
+	 * @param text The string to be stored in the builder.
+	 */
 	BuilderText(String text)
 	{
 		_text = text;
 	}
 	
+	/**
+	 * Converts the builder text into a string representation.<br>
+	 * This method calls the standard {@code toString()} method.<br>
+	 * It accepts an {@code Object} parameter but does not use it.
+	 * @param param The object to be passed to the method.
+	 * @return The resulting string representation of the text.
+	 */
 	@Override
 	public String toString(Object param)
 	{
 		return toString();
 	}
 	
+	/**
+	 * Converts the builder content into a formatted string.<br>
+	 * This method accepts multiple {@code Object} arguments to be included in the output.<br>
+	 * It internally calls the standard {@code toString()} method.
+	 * @param params A variable number of objects to include in the resulting string.
+	 * @return The final formatted string representation.
+	 */
 	@Override
 	public String toString(Object... params)
 	{
 		return toString();
 	}
 	
+	/**
+	 * Returns the current index of the text.<br>
+	 * This method always returns {@code -1}.
+	 * @return The current index as an {@code int}.
+	 */
 	@Override
 	public int getIndex()
 	{
 		return -1;
 	}
 	
+	/**
+	 * Returns the text content of this {@code BuilderText} object.<br>
+	 * This method provides a string representation of the stored value.
+	 * @return The underlying {@code String} value.
+	 */
 	@Override
 	public String toString()
 	{

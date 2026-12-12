@@ -36,12 +36,20 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of recently viewed products to the client.<br>
+ * It is used to display history in the {@code PrimeShop} interface.
  * @author Mobius
  */
 public class ExBrRecentProductList extends ServerPacket
 {
 	private final List<PrimeShopProductHolder> _itemList = new ArrayList<>();
 	
+	/**
+	 * Creates a new packet containing the player's recent shop transactions.<br>
+	 * It fetches unique products from the database based on the {@code Player} ID.<br>
+	 * The list is ordered by the most recent transaction time.
+	 * @param player The {@code Player} whose history is being retrieved.
+	 */
 	public ExBrRecentProductList(Player player)
 	{
 		final int playerObj = player.getObjectId();

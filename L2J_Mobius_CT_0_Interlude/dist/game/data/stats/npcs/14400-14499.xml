@@ -10,7 +10,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2814.920376" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="710.797648" magical="441.25696" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="286.3615" magical="209.54692" />
+			<defence physical="286.3615" magical="209.54692" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -24,7 +24,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -42,7 +42,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2933.361828" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="757.750103" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -56,7 +56,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -74,7 +74,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3048.183972" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="804.677566" magical="499.53679" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="305.35947" magical="223.44881" />
+			<defence physical="305.35947" magical="223.44881" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -88,7 +88,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -106,7 +106,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3158.635632" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="851.197578" magical="528.41601" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.65987" magical="230.25444" />
+			<defence physical="314.65987" magical="230.25444" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -120,7 +120,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -138,7 +138,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3263.975424" hpRegen="8.5" mp="1540.8" mpRegen="3" />
 			<attack physical="896.908595" magical="556.793" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="323.78455" magical="236.93149" />
+			<defence physical="323.78455" magical="236.93149" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -152,7 +152,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -170,7 +170,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="941.391" magical="584.41" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -184,7 +184,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -202,7 +202,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="946.097955" magical="591.0000196" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -216,7 +216,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -234,7 +234,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="950.80491" magical="597.5900392" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -248,7 +248,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -266,7 +266,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="955.511865" magical="604.1800588" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -280,7 +280,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -298,7 +298,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="960.21882" magical="610.7700784" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -312,7 +312,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -330,7 +330,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="964.925775" magical="617.360098" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -344,7 +344,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -362,7 +362,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="969.63273" magical="623.9501175" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -376,7 +376,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -394,7 +394,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="974.339685" magical="630.5401371" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -408,7 +408,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -426,7 +426,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="979.04664" magical="637.1301567" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -440,7 +440,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -458,7 +458,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="983.753595" magical="643.7201763" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -472,7 +472,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -490,7 +490,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="988.46055" magical="650.3101959" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -504,7 +504,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -522,7 +522,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="993.167505" magical="656.9002155" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -536,7 +536,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -554,7 +554,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="997.87446" magical="663.4902351" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -568,7 +568,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -586,7 +586,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1002.581415" magical="670.0802547" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -600,7 +600,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -618,7 +618,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1007.28837" magical="676.6702743" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -632,7 +632,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -650,7 +650,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1011.995325" magical="683.2602939" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -664,7 +664,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -682,7 +682,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1016.70228" magical="689.8503135" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -696,7 +696,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -714,7 +714,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1021.409235" magical="696.440333" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -728,7 +728,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -746,7 +746,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1026.11619" magical="703.0303526" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -760,7 +760,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -778,7 +778,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1030.823145" magical="709.6203722" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -792,7 +792,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -810,7 +810,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1035.5301" magical="716.2103918" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -824,7 +824,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -842,7 +842,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1040.237055" magical="722.8004114" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -856,7 +856,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -874,7 +874,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1044.94401" magical="729.390431" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -888,7 +888,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -906,7 +906,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1049.650965" magical="735.9804506" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -920,7 +920,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<collision>
@@ -938,7 +938,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1054.35792" magical="742.5704702" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -952,7 +952,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -971,7 +971,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1059.064875" magical="749.1604898" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -985,7 +985,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -1004,7 +1004,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1063.77183" magical="755.7505094" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -1018,7 +1018,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -1037,7 +1037,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1068.478785" magical="762.340529" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -1051,7 +1051,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -1070,7 +1070,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1073.18574" magical="768.9305486" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -1084,7 +1084,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -1103,7 +1103,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="3363.48" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="1077.892695" magical="775.5205681" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.7" magical="243.46" />
+			<defence physical="332.7" magical="243.46" evasion="10" />
 			<speed>
 				<walk ground="48" />
 				<run ground="180" />
@@ -1117,7 +1117,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="5038" level="10" /> <!-- Summon PVP Penalty -->
 		</skillList>
-		<shots soul="4" spirit="2" />
+		<shots soul="5" spirit="2" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>1.21</sNpcPropHpRate>
 		<ai type="BALANCED" isAggressive="false" />
@@ -1516,7 +1516,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2802.89989" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="297.05" magical="584.41" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="297.05" magical="584.41" random="50" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.7" magical="243.46" />
 			<speed>
 				<walk ground="27" />
@@ -1554,7 +1554,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2802.89989" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="297.05" magical="584.41" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="297.05" magical="584.41" random="50" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.7" magical="243.46" />
 			<speed>
 				<walk ground="27" />
@@ -1592,7 +1592,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2802.89989" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="297.05" magical="584.41" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="297.05" magical="584.41" random="50" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.7" magical="243.46" />
 			<speed>
 				<walk ground="27" />
@@ -1630,7 +1630,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="2802.89989" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="297.05" magical="584.41" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="297.05" magical="584.41" random="50" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.7" magical="243.46" />
 			<speed>
 				<walk ground="27" />
@@ -2670,13 +2670,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14480" level="32" type="Pet" name="Shadow">
+	<npc id="14480" level="27" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1069" hpRegen="7.11" mp="458" mpRegen="1.84" />
-			<attack physical="107.8" magical="81.42" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="128.35" magical="107.92" />
+			<vitals hp="824" hpRegen="5.53" mp="287" mpRegen="1.53" />
+			<attack physical="74.99" magical="51.2" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="108.29" magical="79.24" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2697,13 +2697,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14481" level="42" type="Pet" name="Shadow">
+	<npc id="14481" level="32" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1681" hpRegen="8.69" mp="679" mpRegen="2.14" />
-			<attack physical="202.15" magical="141.36" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="167.7" magical="141.4" />
+			<vitals hp="1069" hpRegen="7.11" mp="358" mpRegen="1.84" />
+			<attack physical="106.2" magical="72.5" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="125.58" magical="91.89" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2724,13 +2724,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14482" level="50" type="Pet" name="Shadow">
+	<npc id="14482" level="37" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2273" hpRegen="8.69" mp="957" mpRegen="2.14" />
-			<attack physical="305.4" magical="208.56" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="197.38" magical="169" />
+			<vitals hp="1356" hpRegen="7.11" mp="433" mpRegen="1.84" />
+			<attack physical="146.8" magical="100.26" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="144.5" magical="105.7" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2751,13 +2751,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14483" level="58" type="Pet" name="Shadow">
+	<npc id="14483" level="42" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2925" hpRegen="10.27" mp="1251" mpRegen="2.45" />
-			<attack physical="468.6" magical="338.12" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="247.79" magical="212.55" />
+			<vitals hp="1681" hpRegen="8.69" mp="531" mpRegen="2.14" />
+			<attack physical="198.35" magical="135.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="164.9" magical="120.7" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2778,13 +2778,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14484" level="27" type="Pet" name="Shadow">
+	<npc id="14484" level="46" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="824" hpRegen="5.53" mp="367" mpRegen="1.53" />
-			<attack physical="80.08" magical="62.1" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="118.75" magical="101.79" />
+			<vitals hp="1967" hpRegen="8.69" mp="638" mpRegen="2.14" />
+			<attack physical="248.05" magical="169.39" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="182.2" magical="133" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2805,13 +2805,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14485" level="37" type="Pet" name="Shadow">
+	<npc id="14485" level="50" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1356" hpRegen="7.11" mp="553" mpRegen="1.84" />
-			<attack physical="155.4" magical="122.72" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="154.7" magical="129.2" />
+			<vitals hp="2273" hpRegen="8.69" mp="748" mpRegen="2.14" />
+			<attack physical="305.5" magical="208.65" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="200.24" magical="147" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2832,13 +2832,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14486" level="46" type="Pet" name="Shadow">
+	<npc id="14486" level="54" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="1967" hpRegen="8.69" mp="816" mpRegen="2.14" />
-			<attack physical="260.65" magical="187.86" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="191.1" magical="161" />
+			<vitals hp="2594" hpRegen="10.27" mp="861" mpRegen="2.45" />
+			<attack physical="370.7" magical="253.13" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="218.9" magical="160.18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />
@@ -2859,13 +2859,13 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="14487" level="54" type="Pet" name="Shadow">
+	<npc id="14487" level="58" type="Pet" name="Shadow">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
-			<vitals hp="2594" hpRegen="10.27" mp="1102" mpRegen="2.45" />
-			<attack physical="381.6" magical="267.81" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="222.23" magical="190.45" />
+			<vitals hp="2925" hpRegen="10.27" mp="977" mpRegen="2.45" />
+			<attack physical="442.9" magical="302.44" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="237.99" magical="174.15" />
 			<speed>
 				<walk ground="80" />
 				<run ground="140" />

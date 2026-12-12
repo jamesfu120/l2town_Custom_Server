@@ -101,7 +101,7 @@
 		<node X="25456" Y="121770" />
 		<node X="9991" Y="121797" />
 	</zone>
-	<zone name="no_bookmark_b_tower_bascule_bridge" type="ConditionZone" shape="NPoly" minZ="10956" maxZ="1956">
+	<zone name="no_bookmark_b_tower_bascule_bridge" type="ConditionZone" shape="NPoly" minZ="10956" maxZ="11956">
 		<stat name="NoBookmark" val="true" />
 		<node X="17887" Y="244199" />
 		<node X="20797" Y="243918" />
@@ -1319,21 +1319,21 @@
 		<node X="174428" Y="-86133" />
 		<node X="174063" Y="-86135" />
 	</zone>
-	<zone name="no_bookmark_lidia_zone1" type="ConditionZone" shape="NPoly" minZ="356" maxZ="406">
+	<zone name="no_bookmark_lidia_zone1" type="ConditionZone" shape="NPoly" minZ="356" maxZ="1406">
 		<stat name="NoBookmark" val="true" />
 		<node X="57383" Y="-27992" />
 		<node X="58861" Y="-27992" />
 		<node X="58859" Y="-27011" />
 		<node X="57388" Y="-27013" />
 	</zone>
-	<zone name="no_bookmark_lidia_zone2" type="ConditionZone" shape="NPoly" minZ="356" maxZ="406">
+	<zone name="no_bookmark_lidia_zone2" type="ConditionZone" shape="NPoly" minZ="356" maxZ="1406">
 		<stat name="NoBookmark" val="true" />
 		<node X="57383" Y="-27992" />
 		<node X="58861" Y="-27992" />
 		<node X="58859" Y="-27011" />
 		<node X="57388" Y="-27013" />
 	</zone>
-	<zone name="no_bookmark_lidia_zone3" type="ConditionZone" shape="NPoly" minZ="356" maxZ="406">
+	<zone name="no_bookmark_lidia_zone3" type="ConditionZone" shape="NPoly" minZ="356" maxZ="1406">
 		<stat name="NoBookmark" val="true" />
 		<node X="57383" Y="-27992" />
 		<node X="58861" Y="-27992" />
@@ -1422,7 +1422,7 @@
 		<node X="-24541" Y="244809" />
 		<node X="-24161" Y="244291" />
 	</zone>
-	<zone name="no_bookmark_area_iron_gate" type="ConditionZone" shape="NPoly" minZ="1268" maxZ="468">
+	<zone name="no_bookmark_area_iron_gate" type="ConditionZone" shape="NPoly" minZ="1268" maxZ="1468">
 		<stat name="NoBookmark" val="true" />
 		<node X="5914" Y="244526" />
 		<node X="6114" Y="244526" />
@@ -2814,28 +2814,28 @@
 		<node X="145760" Y="-47633" />
 		<node X="145415" Y="-47471" />
 	</zone>
-	<zone name="no_bookmark_rune_slow_1" type="ConditionZone" shape="NPoly" minZ="509" maxZ="9">
+	<zone name="no_bookmark_rune_slow_1" type="ConditionZone" shape="NPoly" minZ="509" maxZ="809">
 		<stat name="NoBookmark" val="true" />
 		<node X="13785" Y="-47663" />
 		<node X="14046" Y="-47854" />
 		<node X="14203" Y="-47668" />
 		<node X="13916" Y="-47450" />
 	</zone>
-	<zone name="no_bookmark_rune_slow_2" type="ConditionZone" shape="NPoly" minZ="518" maxZ="18">
+	<zone name="no_bookmark_rune_slow_2" type="ConditionZone" shape="NPoly" minZ="518" maxZ="818">
 		<stat name="NoBookmark" val="true" />
 		<node X="13917" Y="-50851" />
 		<node X="14209" Y="-50630" />
 		<node X="14052" Y="-50447" />
 		<node X="13788" Y="-50647" />
 	</zone>
-	<zone name="no_bookmark_rune_damage_1" type="ConditionZone" shape="NPoly" minZ="509" maxZ="9">
+	<zone name="no_bookmark_rune_damage_1" type="ConditionZone" shape="NPoly" minZ="509" maxZ="809">
 		<stat name="NoBookmark" val="true" />
 		<node X="13785" Y="-47663" />
 		<node X="14046" Y="-47854" />
 		<node X="14203" Y="-47668" />
 		<node X="13916" Y="-47450" />
 	</zone>
-	<zone name="no_bookmark_rune_damage_2" type="ConditionZone" shape="NPoly" minZ="518" maxZ="18">
+	<zone name="no_bookmark_rune_damage_2" type="ConditionZone" shape="NPoly" minZ="518" maxZ="818">
 		<stat name="NoBookmark" val="true" />
 		<node X="13917" Y="-50851" />
 		<node X="14209" Y="-50630" />

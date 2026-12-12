@@ -795,7 +795,10 @@
 			<value level="1">85</value>
 			<value level="2">98</value>
 		</magicLevel>
-		<mpConsume>187</mpConsume>
+		<mpConsume>
+			<value level="1">187</value>
+			<value level="2">188</value>
+		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -826,7 +829,10 @@
 			<value level="1">85</value>
 			<value level="2">98</value>
 		</magicLevel>
-		<mpConsume>373</mpConsume>
+		<mpConsume>
+			<value level="1">373</value>
+			<value level="2">375</value>
+		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">

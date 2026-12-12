@@ -96,6 +96,11 @@ public class Q00647_InfluxOfMachines extends Quest
 		{
 			case "32069-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

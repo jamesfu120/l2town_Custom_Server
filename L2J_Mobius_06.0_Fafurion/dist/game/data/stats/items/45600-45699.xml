@@ -339,6 +339,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45624" name="Mysterious Butler's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing the Mysterious Butler's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -350,6 +351,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45625" name="Galladucci's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Galladucci's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -361,6 +363,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45626" name="Sir Eric Rodemai's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Sir Eric Rodemai's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -372,6 +375,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45627" name="Lionel Hunter's Mission List - Part 1" type="EtcItem">
 		<!-- First list of missions from Lionel Hunter to achieve the Exalted status. "Finish the missions from these people and bring back a certificate - Verdure Elder Elikia from Heine, the Mysterious Butler, Weapon Merchant Galladucci from Giran, and Sir Eric Rodemai from Aden. -->
@@ -383,6 +387,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45628" name="Daichir's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Daichir's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -394,6 +399,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45629" name="Olympiad Manager's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing the Olympiad Manager's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -405,6 +411,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45630" name="Ishuma's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Ishuma's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -416,6 +423,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45631" name="Sir Kristof Rodemai's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Sir Kristof Rodemai's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -427,6 +435,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45632" name="Lionel Hunter's Mission List - Part 2" type="EtcItem">
 		<!-- Second list of missions from Lionel Hunter to achieve the Exalted status. "Finish the missions from these people and bring back a certificate - Head Priest of the Earth Daichir from Schuttgart, the Olympiad Manager, Maestro Ishuma from the Wharf of Gludio Airships, and Sir Kristof Rodemai from Giran. -->
@@ -438,6 +447,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45633" name="Kaiena's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Kaiena's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -449,6 +459,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45634" name="Merlot's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Merlot's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -460,6 +471,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45635" name="Blacksmith of Mammon's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Blacksmith of Mammon's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -471,6 +483,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45636" name="Sir Gustav Athebaldt's Certificate" type="EtcItem">
 		<!-- Certificate received for finishing Sir Gustav Athebaldt's mission. Take it to Lionel Hunter in Heine to meet the qualifications for Exalted. -->
@@ -482,6 +495,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45637" name="Lionel Hunter's Mission List - Part 3" type="EtcItem">
 		<!-- Third list of missions from Lionel Hunter to achieve the Exalted status. "Finish the missions from these people and bring back a certificate - Captain Kurtiz from Aden, Merlot from Hunters' Village, Blacksmith of Mammon, and Sir Gustav Athebaldt from Oren. -->
@@ -493,6 +507,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45638" name="Obtain Exalted Status" type="EtcItem">
 		<!-- Get the Exalted status as reward. -->
@@ -503,6 +518,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45639" name="Citrine Pendant Fragment" type="EtcItem">
 		<!-- Main ingredient to make a Citrine Pendant. -->
@@ -513,6 +529,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45640" name="Citrine Pendant" type="EtcItem">
 		<!-- A precious pendant made of a golden crystal. Maestro Ishuma has requested this item in order to test your qualifications for Exalted. -->
@@ -524,6 +541,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="10" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45641" name="Rodemai's Rune" additionalName="15-day" type="EtcItem">
 		<!-- Acquired XP/ SP +7%. -->
@@ -536,6 +554,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
 		<set name="time" val="21600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18263" level="1" /> <!-- Rodemai's Rune -->
 		</skills>
@@ -553,6 +572,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45641" min="1" max="1" chance="100" /> <!-- Rodemai's Rune - 15-day -->
 		</capsuled_items>
@@ -569,6 +589,7 @@
 		<set name="recipe_id" val="4298" /> <!-- mk_r_citrine_pendant -->
 		<set name="handler" val="Recipes" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45644" name="Exalted Tiara" type="Armor">
 		<!-- Hair accessory exclusively used by those with the Exalted status. Increases Atk. Attribute Bonus by 50 when equipped. -->
@@ -603,6 +624,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="1000" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mAtk">1</stat>
 			<stat type="pAtkSpd">379</stat>
@@ -621,6 +643,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45647" min="1" max="1" chance="100" /> <!-- Returning Warrior's Bracelet - Event -->
 			<item id="45648" min="1" max="1" chance="100" /> <!-- Pippi's Talisman - Event -->
@@ -658,6 +681,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="underwear" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45649" name="Kokko's Talisman" additionalName="Event" type="Armor">
 		<!-- Talisman to summon Kokko. -->
@@ -669,6 +693,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
 		<set name="bodypart" val="underwear" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45650" name="Pippi's Fortune Pocket - Stage 1" additionalName="Event" type="EtcItem">
 		<!-- Use to obtain 400000 XP. Cannot be combined. Under Lv. 85 only. -->
@@ -679,6 +704,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45651" name="Pippi's Fortune Pocket - Stage 2" additionalName="Event" type="EtcItem">
 		<!-- Use to obtain 1600000 XP. Cannot be combined. Under Lv. 85 only. -->
@@ -689,6 +715,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45652" name="Pippi's Fortune Pocket - Stage 3" additionalName="Event" type="EtcItem">
 		<!-- Use to obtain 6400000 XP. Cannot be combined. Under Lv. 85 only. -->
@@ -699,6 +726,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45653" name="Dynasty Breastplate of Fortune Set Pack" additionalName="30-day" type="EtcItem">
 		<!-- When used, you acquire a Dynasty Breastplate Armor of Fortune Set. Expires after 30 days if not used. -->

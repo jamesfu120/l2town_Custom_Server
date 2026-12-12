@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_01" minZ="-4104" maxZ="-3604">
+				<node x="119096" y="-40316" />
+				<node x="123696" y="-39256" />
+				<node x="123536" y="-36576" />
+				<node x="119224" y="-38608" />
+			</territory>
+		</territories>
+		<npc id="21350" count="8" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_02" minZ="-3744" maxZ="-2744">
+				<node x="118936" y="-38012" />
+				<node x="121688" y="-37072" />
+				<node x="121188" y="-35024" />
+				<node x="117708" y="-35732" />
+			</territory>
+		</territories>
+		<npc id="21350" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_03" minZ="-3992" maxZ="-3492">
+				<node x="124916" y="-38824" />
+				<node x="126036" y="-39976" />
+				<node x="126892" y="-37640" />
+				<node x="126444" y="-36920" />
+				<node x="125380" y="-36516" />
+				<node x="124660" y="-37804" />
+			</territory>
+		</territories>
+		<npc id="21350" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_04" minZ="-3756" maxZ="-3256">
+				<node x="126128" y="-39936" />
+				<node x="127260" y="-42892" />
+				<node x="129452" y="-40184" />
+				<node x="128560" y="-37904" />
+				<node x="126932" y="-37804" />
+			</territory>
+		</territories>
+		<npc id="21350" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_05" minZ="-3548" maxZ="-3048">
+				<node x="129676" y="-47220" />
+				<node x="130668" y="-45272" />
+				<node x="130564" y="-43624" />
+				<node x="128764" y="-43748" />
+				<node x="127848" y="-45932" />
+			</territory>
+		</territories>
+		<npc id="21350" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_06" minZ="-3548" maxZ="-3048">
+				<node x="128304" y="-41748" />
+				<node x="130748" y="-43528" />
+				<node x="130656" y="-39664" />
+				<node x="129500" y="-40288" />
+			</territory>
+		</territories>
+		<npc id="21350" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_07" minZ="-3800" maxZ="-3300">
+				<node x="127724" y="-59140" />
+				<node x="129360" y="-59080" />
+				<node x="128600" y="-54288" />
+				<node x="126556" y="-56112" />
+				<node x="125508" y="-57568" />
+				<node x="125800" y="-58456" />
+			</territory>
+		</territories>
+		<npc id="21353" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_08" minZ="-3664" maxZ="-3164">
+				<node x="122004" y="-62016" />
+				<node x="123988" y="-62268" />
+				<node x="125264" y="-61420" />
+				<node x="126384" y="-60096" />
+				<node x="125320" y="-59544" />
+				<node x="123640" y="-60244" />
+			</territory>
+		</territories>
+		<npc id="21353" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_09" minZ="-3288" maxZ="-2788">
+				<node x="117804" y="-43304" />
+				<node x="118784" y="-43980" />
+				<node x="119572" y="-43060" />
+				<node x="119308" y="-42008" />
+				<node x="117912" y="-42408" />
+			</territory>
+		</territories>
+		<npc id="21353" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_10" minZ="-3304" maxZ="-2804">
+				<node x="119524" y="-42868" />
+				<node x="121108" y="-43564" />
+				<node x="121632" y="-42596" />
+				<node x="121100" y="-41548" />
+				<node x="119316" y="-41708" />
+			</territory>
+		</territories>
+		<npc id="21353" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_11" minZ="-3568" maxZ="-2876">
+				<node x="121020" y="-43672" />
+				<node x="122928" y="-43988" />
+				<node x="123704" y="-42876" />
+				<node x="122144" y="-42664" />
+				<node x="121568" y="-42676" />
+			</territory>
+		</territories>
+		<npc id="21353" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_12" minZ="-3568" maxZ="-2876">
+				<node x="122168" y="-42628" />
+				<node x="123736" y="-42864" />
+				<node x="124948" y="-42028" />
+				<node x="124084" y="-41380" />
+				<node x="122636" y="-41140" />
+				<node x="121100" y="-41564" />
+			</territory>
+		</territories>
+		<npc id="21353" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+		<npc id="21369" count="2" respawnTime="103sec" respawnRandom="30sec" /> <!-- Varka's Commander -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_13" minZ="-3568" maxZ="-2876">
+				<node x="122884" y="-44060" />
+				<node x="124656" y="-44584" />
+				<node x="125040" y="-43924" />
+				<node x="124752" y="-43580" />
+				<node x="124780" y="-42768" />
+				<node x="124132" y="-42400" />
+			</territory>
+		</territories>
+		<npc id="21353" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_14" minZ="-3328" maxZ="-2828">
+				<node x="122560" y="-45296" />
+				<node x="123236" y="-45048" />
+				<node x="123552" y="-44272" />
+				<node x="122892" y="-44056" />
+				<node x="122492" y="-44936" />
+				<node x="122492" y="-44936" />
+			</territory>
+		</territories>
+		<npc id="21354" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_15" minZ="-3220" maxZ="-2720">
+				<node x="122108" y="-46064" />
+				<node x="123012" y="-46848" />
+				<node x="123472" y="-45692" />
+				<node x="123252" y="-45088" />
+				<node x="122168" y="-45524" />
+			</territory>
+		</territories>
+		<npc id="21354" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+		<npc id="21357" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_16" minZ="-2944" maxZ="-2444">
+				<node x="120748" y="-47848" />
+				<node x="121876" y="-47012" />
+				<node x="121728" y="-46388" />
+				<node x="122100" y="-46088" />
+				<node x="121788" y="-44864" />
+				<node x="120156" y="-45104" />
+			</territory>
+		</territories>
+		<npc id="21357" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_17" minZ="-2924" maxZ="-2424">
+				<node x="118564" y="-46792" />
+				<node x="120352" y="-46104" />
+				<node x="120184" y="-45376" />
+				<node x="119708" y="-45716" />
+				<node x="118980" y="-45524" />
+				<node x="118488" y="-46192" />
+			</territory>
+		</territories>
+		<npc id="21358" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_18" minZ="-2928" maxZ="-2428">
+				<node x="119120" y="-47492" />
+				<node x="120720" y="-47840" />
+				<node x="120508" y="-46604" />
+				<node x="119892" y="-46924" />
+				<node x="119408" y="-46460" />
+				<node x="118776" y="-46712" />
+			</territory>
+		</territories>
+		<npc id="21357" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21359" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_19" minZ="-3800" maxZ="-3500">
+				<node x="116957" y="-41279" />
+				<node x="117041" y="-41945" />
+				<node x="118317" y="-40974" />
+				<node x="117890" y="-40538" />
+			</territory>
+		</territories>
+		<npc id="21354" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_20" minZ="-3752" maxZ="-3452">
+				<node x="115776" y="-43896" />
+				<node x="116996" y="-44364" />
+				<node x="116604" y="-42840" />
+				<node x="116260" y="-42856" />
+			</territory>
+		</territories>
+		<npc id="21353" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21354" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Hunter -->
+		<npc id="21355" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Shaman -->
+		<npc id="21356" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Nepenthes -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_21" minZ="-3808" maxZ="-3508">
+				<node x="117076" y="-46868" />
+				<node x="117508" y="-46788" />
+				<node x="117544" y="-45224" />
+				<node x="116892" y="-44452" />
+			</territory>
+		</territories>
+		<npc id="21353" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Scout -->
+		<npc id="21357" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_22" minZ="-3812" maxZ="-3512">
+				<node x="117172" y="-48520" />
+				<node x="118148" y="-48260" />
+				<node x="117540" y="-46968" />
+				<node x="117212" y="-46896" />
+			</territory>
+		</territories>
+		<npc id="21357" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_23" minZ="-3796" maxZ="-3296">
+				<node x="117256" y="-50060" />
+				<node x="118332" y="-50652" />
+				<node x="119112" y="-49484" />
+				<node x="118784" y="-48884" />
+				<node x="118124" y="-48328" />
+				<node x="117180" y="-48568" />
+			</territory>
+		</territories>
+		<npc id="21357" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_24" minZ="-3768" maxZ="-3268">
+				<node x="118352" y="-50656" />
+				<node x="120704" y="-50660" />
+				<node x="121204" y="-49084" />
+				<node x="120116" y="-49132" />
+				<node x="119660" y="-49564" />
+				<node x="119084" y="-49572" />
+			</territory>
+		</territories>
+		<npc id="21357" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_25" minZ="-3520" maxZ="-3220">
+				<node x="120704" y="-50700" />
+				<node x="121316" y="-51004" />
+				<node x="122004" y="-49892" />
+				<node x="121776" y="-49548" />
+				<node x="122560" y="-48788" />
+				<node x="122048" y="-48668" />
+				<node x="121252" y="-48992" />
+			</territory>
+		</territories>
+		<npc id="21358" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_26" minZ="-3028" maxZ="-2728">
+				<node x="124104" y="-47884" />
+				<node x="124712" y="-47920" />
+				<node x="124532" y="-46772" />
+				<node x="123460" y="-46004" />
+				<node x="123136" y="-46676" />
+			</territory>
+		</territories>
+		<npc id="21357" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_27" minZ="-2652" maxZ="-2352">
+				<node x="122972" y="-50708" />
+				<node x="125716" y="-51940" />
+				<node x="126492" y="-50964" />
+				<node x="125936" y="-50216" />
+				<node x="124528" y="-49168" />
+			</territory>
+		</territories>
+		<npc id="21357" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_28" minZ="-2552" maxZ="-2252">
+				<node x="123552" y="-53628" />
+				<node x="124492" y="-53504" />
+				<node x="125296" y="-52960" />
+				<node x="125616" y="-51960" />
+				<node x="123216" y="-50932" />
+				<node x="122408" y="-51396" />
+				<node x="121880" y="-52816" />
+			</territory>
+		</territories>
+		<npc id="21357" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Priest -->
+		<npc id="21358" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Warrior -->
+		<npc id="21359" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Bandersnatch -->
+		<npc id="21360" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_29" minZ="-2544" maxZ="-2244">
+				<node x="120516" y="-53316" />
+				<node x="121928" y="-55124" />
+				<node x="123536" y="-53636" />
+				<node x="121912" y="-52904" />
+			</territory>
+		</territories>
+		<npc id="21361" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Magus -->
+		<npc id="21362" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Sergeant -->
+		<npc id="21363" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Flava -->
+		<npc id="21364" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Chief Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_30" minZ="-2372" maxZ="-1872">
+				<node x="120772" y="-59060" />
+				<node x="122100" y="-58444" />
+				<node x="122256" y="-56892" />
+				<node x="121844" y="-55200" />
+				<node x="119080" y="-57752" />
+				<node x="119548" y="-58736" />
+			</territory>
+		</territories>
+		<npc id="21361" count="6" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Magus -->
+		<npc id="21362" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Sergeant -->
+		<npc id="21363" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Flava -->
+		<npc id="21364" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Chief Priest -->
+		<npc id="21371" count="1" respawnTime="103sec" respawnRandom="30sec" /> <!-- Varka's Chief Magus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_31" minZ="-2568" maxZ="-2068">
+				<node x="117996" y="-57524" />
+				<node x="119056" y="-57688" />
+				<node x="121848" y="-55132" />
+				<node x="120392" y="-53292" />
+				<node x="119164" y="-52536" />
+				<node x="118088" y="-53480" />
+				<node x="117560" y="-55232" />
+			</territory>
+		</territories>
+		<npc id="21361" count="6" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Magus -->
+		<npc id="21362" count="7" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Sergeant -->
+		<npc id="21363" count="6" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Flava -->
+		<npc id="21364" count="7" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Chief Priest -->
+		<npc id="21371" count="3" respawnTime="103sec" respawnRandom="30sec" /> <!-- Varka's Chief Magus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_32" minZ="-2656" maxZ="-2156">
+				<node x="116124" y="-51164" />
+				<node x="118248" y="-53360" />
+				<node x="119052" y="-52624" />
+				<node x="117012" y="-51372" />
+			</territory>
+		</territories>
+		<npc id="21362" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Sergeant -->
+		<npc id="21364" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Chief Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_33" minZ="-2684" maxZ="-2384">
+				<node x="114060" y="-50088" />
+				<node x="115856" y="-49972" />
+				<node x="115568" y="-46660" />
+				<node x="113788" y="-46812" />
+				<node x="112640" y="-48192" />
+				<node x="112824" y="-49300" />
+			</territory>
+		</territories>
+		<npc id="21365" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Great Magus -->
+		<npc id="21366" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+		<npc id="21373" count="1" respawnTime="103sec" respawnRandom="30sec" /> <!-- Varka's Prophet -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_34" minZ="-2856" maxZ="-2556">
+				<node x="114136" y="-46652" />
+				<node x="115524" y="-46552" />
+				<node x="114984" y="-44768" />
+				<node x="114356" y="-43620" />
+				<node x="113332" y="-43404" />
+				<node x="112972" y="-44508" />
+			</territory>
+		</territories>
+		<npc id="21365" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Great Magus -->
+		<npc id="21366" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+		<npc id="21373" count="1" respawnTime="103sec" respawnRandom="30sec" /> <!-- Varka's Prophet -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_35" minZ="-2832" maxZ="-2532">
+				<node x="113344" y="-43440" />
+				<node x="114316" y="-43544" />
+				<node x="115416" y="-41764" />
+				<node x="113772" y="-40800" />
+			</territory>
+		</territories>
+		<npc id="21365" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Great Magus -->
+		<npc id="21366" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_37" minZ="-2844" maxZ="-2444">
+				<node x="111408" y="-44200" />
+				<node x="113000" y="-44384" />
+				<node x="113252" y="-43612" />
+				<node x="111312" y="-43596" />
+			</territory>
+		</territories>
+		<npc id="21365" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Great Magus -->
+		<npc id="21367" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_38" minZ="-2696" maxZ="-2296">
+				<node x="110468" y="-44320" />
+				<node x="110932" y="-44776" />
+				<node x="111388" y="-44196" />
+				<node x="111244" y="-43508" />
+				<node x="110584" y="-43320" />
+			</territory>
+		</territories>
+		<npc id="21367" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_39" minZ="-2616" maxZ="-2316">
+				<node x="110464" y="-43380" />
+				<node x="110736" y="-43268" />
+				<node x="110184" y="-41564" />
+				<node x="110004" y="-42096" />
+			</territory>
+		</territories>
+		<npc id="21368" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_45" minZ="-2896" maxZ="-2396">
+				<node x="112288" y="-57184" />
+				<node x="114172" y="-55928" />
+				<node x="113928" y="-54600" />
+				<node x="112492" y="-53628" />
+			</territory>
+		</territories>
+		<npc id="21365" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Great Magus -->
+		<npc id="21366" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+		<npc id="21373" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka's Prophet -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_46" minZ="-2884" maxZ="-2584">
+				<node x="109892" y="-56348" />
+				<node x="111880" y="-58016" />
+				<node x="112276" y="-57280" />
+				<node x="112380" y="-54016" />
+				<node x="110816" y="-52704" />
+				<node x="109856" y="-53576" />
+			</territory>
+		</territories>
+		<npc id="21365" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Great Magus -->
+		<npc id="21366" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="6" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+		<npc id="21373" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka's Prophet -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_47" minZ="-2300" maxZ="-1800">
+				<node x="107008" y="-49228" />
+				<node x="107888" y="-49692" />
+				<node x="108652" y="-49516" />
+				<node x="109368" y="-47032" />
+				<node x="108052" y="-45708" />
+				<node x="106732" y="-46076" />
+				<node x="106596" y="-48252" />
+			</territory>
+		</territories>
+		<npc id="21366" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="4" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+		<npc id="21368" count="5" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Grand Priest -->
+		<npc id="21373" count="1" respawnTime="103sec" respawnRandom="30sec" /> <!-- Varka's Prophet -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_48" minZ="-2576" maxZ="-2076">
+				<node x="108932" y="-45768" />
+				<node x="109284" y="-46396" />
+				<node x="110560" y="-44864" />
+				<node x="110460" y="-44776" />
+			</territory>
+		</territories>
+		<npc id="21366" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Officer -->
+		<npc id="21367" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Elder Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_55" minZ="-3348" maxZ="-2948">
+				<node x="114284" y="-36128" />
+				<node x="116924" y="-35608" />
+				<node x="116664" y="-35160" />
+				<node x="114484" y="-35584" />
+			</territory>
+		</territories>
+		<npc id="21350" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_56" minZ="-3408" maxZ="-3008">
+				<node x="113184" y="-37460" />
+				<node x="113400" y="-37316" />
+				<node x="113520" y="-36912" />
+				<node x="112408" y="-36592" />
+			</territory>
+		</territories>
+		<npc id="21350" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_57" minZ="-3464" maxZ="-3164">
+				<node x="111528" y="-39584" />
+				<node x="111948" y="-40192" />
+				<node x="112340" y="-38348" />
+				<node x="111612" y="-39068" />
+			</territory>
+		</territories>
+		<npc id="21351" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard28_2316_58" minZ="-3492" maxZ="-3192">
+				<node x="111544" y="-42400" />
+				<node x="112324" y="-42568" />
+				<node x="112260" y="-40700" />
+				<node x="111792" y="-40592" />
+			</territory>
+		</territories>
+		<npc id="21350" count="1" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Recruit -->
+		<npc id="21351" count="3" respawnTime="109sec" respawnRandom="70sec" /> <!-- Varka Silenos Footman -->
+		<npc id="21352" count="2" respawnTime="109sec" respawnRandom="70sec" /> <!-- Grazing Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard31_2316_01" minZ="-2991" maxZ="-2091">
+				<node x="102600" y="-60384" />
+				<node x="106197" y="-62454" />
+				<node x="106800" y="-61399" />
+				<node x="102685" y="-59341" />
+			</territory>
+		</territories>
+		<npc id="21438" count="4" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Warrior -->
+		<npc id="21439" count="7" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Inmate -->
+		<npc id="21440" count="5" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Archer -->
+		<npc id="21441" count="6" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Soldier -->
+		<npc id="21442" count="4" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Knight -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard31_2316_02" minZ="-2991" maxZ="-2091">
+				<node x="99675" y="-61142" />
+				<node x="102570" y="-60389" />
+				<node x="102746" y="-59461" />
+				<node x="99044" y="-59691" />
+			</territory>
+		</territories>
+		<npc id="21438" count="7" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Warrior -->
+		<npc id="21439" count="4" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Inmate -->
+		<npc id="21440" count="3" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Archer -->
+		<npc id="21441" count="5" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Soldier -->
+		<npc id="21442" count="6" respawnTime="37sec" respawnRandom="10sec" /> <!-- Heathen Knight -->
+	</spawn>
+	<spawn name="23_16" ai="DayNightSpawns">
+		<group>
+			<!-- New NPCs start -->
+			<!-- New NPCs end -->
+			<npc id="21350" x="121339" y="-37521" z="-3792" heading="58511" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="119068" y="-40177" z="-3848" heading="43507" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="117501" y="-35968" z="-3184" heading="28996" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="120648" y="-37510" z="-3712" heading="6895" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="125780" y="-39976" z="-3892" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="124735" y="-38410" z="-3944" heading="24465" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="126889" y="-44478" z="-3640" heading="12483" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="126794" y="-42943" z="-3648" heading="35982" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="128380" y="-43236" z="-3440" heading="17249" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="129006" y="-42284" z="-3176" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="126764" y="-42002" z="-3696" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="128773" y="-47438" z="-3224" heading="43401" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="129250" y="-43658" z="-3360" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="114364" y="-36128" z="-3080" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="112675" y="-37481" z="-3384" heading="39681" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="111905" y="-40335" z="-3344" heading="52040" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="112139" y="-39774" z="-3384" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21350" x="111384" y="-42341" z="-3368" heading="40241" respawnTime="109sec" /> <!-- Varka Silenos Recruit -->
+			<npc id="21351" x="119837" y="-40316" z="-4004" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="124912" y="-39545" z="-3848" heading="26048" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="126801" y="-43846" z="-3640" heading="19449" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="126648" y="-45313" z="-3704" heading="17475" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="128238" y="-41765" z="-3440" heading="63422" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="126113" y="-41137" z="-3728" heading="26159" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="130975" y="-44921" z="-3464" heading="22001" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="128551" y="-46686" z="-3448" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="114667" y="-36662" z="-3025" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="114155" y="-36164" z="-3088" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="112341" y="-39062" z="-3364" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="112019" y="-38608" z="-3352" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21351" x="112480" y="-41678" z="-3392" respawnTime="109sec" /> <!-- Varka Silenos Footman -->
+			<npc id="21352" x="120944" y="-40138" z="-4004" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="118931" y="-40372" z="-3848" heading="36887" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="120643" y="-40316" z="-4004" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="121488" y="-35400" z="-3248" heading="12351" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="125981" y="-39976" z="-3892" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="126764" y="-42358" z="-3672" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="127670" y="-42536" z="-3656" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="127670" y="-42892" z="-3656" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="126738" y="-46475" z="-3632" heading="52162" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="128349" y="-46330" z="-3448" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="129475" y="-42816" z="-3448" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="130119" y="-43277" z="-3392" heading="758" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="129576" y="-42994" z="-3448" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="114490" y="-36101" z="-3056" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21352" x="112237" y="-38151" z="-3376" heading="42760" respawnTime="109sec" /> <!-- Grazing Antelope -->
+			<npc id="21369" x="120620" y="-39883" z="-3896" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="120580" y="-35429" z="-3208" heading="33294" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="126563" y="-42358" z="-3680" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="128418" y="-43930" z="-3432" heading="2323" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="126528" y="-58428" z="-3700" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="126309" y="-57133" z="-3504" heading="47373" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="121785" y="-63511" z="-3480" heading="33215" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21369" x="122937" y="-62557" z="-3456" heading="41391" respawnTime="103sec" /> <!-- Varka's Commander -->
+			<npc id="21357" x="118628" y="-46792" z="-2824" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="119236" y="-47840" z="-2828" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="121324" y="-51004" z="-3420" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="120949" y="-51189" z="-3376" heading="48524" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="123560" y="-53628" z="-2452" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="124365" y="-53628" z="-2452" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="122511" y="-53649" z="-2432" heading="64966" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21357" x="121769" y="-53279" z="-2424" heading="7861" respawnTime="109sec" /> <!-- Varka Silenos Priest -->
+			<npc id="21358" x="121650" y="-47580" z="-2844" respawnTime="109sec" /> <!-- Varka Silenos Warrior -->
+			<npc id="21358" x="120472" y="-48200" z="-2728" heading="55835" respawnTime="109sec" /> <!-- Varka Silenos Warrior -->
+			<npc id="21358" x="119337" y="-48018" z="-2828" respawnTime="109sec" /> <!-- Varka Silenos Warrior -->
+			<npc id="21358" x="122043" y="-49463" z="-3376" heading="4805" respawnTime="109sec" /> <!-- Varka Silenos Warrior -->
+			<npc id="21358" x="124724" y="-49197" z="-2592" heading="51742" respawnTime="109sec" /> <!-- Varka Silenos Warrior -->
+			<npc id="21359" x="124082" y="-46763" z="-2824" heading="57285" respawnTime="109sec" /> <!-- Grazing Bandersnatch -->
+			<npc id="21359" x="122653" y="-46216" z="-2960" respawnTime="109sec" /> <!-- Grazing Bandersnatch -->
+			<npc id="21359" x="120060" y="-51016" z="-3668" respawnTime="109sec" /> <!-- Grazing Bandersnatch -->
+			<npc id="21359" x="124715" y="-47441" z="-2728" heading="58815" respawnTime="109sec" /> <!-- Grazing Bandersnatch -->
+			<npc id="21359" x="123390" y="-46711" z="-2888" respawnTime="109sec" /> <!-- Grazing Bandersnatch -->
+			<npc id="21360" x="122129" y="-45737" z="-2920" respawnTime="109sec" /> <!-- Varka Silenos Medium -->
+			<npc id="21360" x="119437" y="-47840" z="-2828" respawnTime="109sec" /> <!-- Varka Silenos Medium -->
+			<npc id="21360" x="117443" y="-50459" z="-3584" heading="32993" respawnTime="109sec" /> <!-- Varka Silenos Medium -->
+			<npc id="21360" x="122335" y="-48634" z="-3416" heading="20219" respawnTime="109sec" /> <!-- Varka Silenos Medium -->
+			<npc id="21360" x="124269" y="-47241" z="-2784" respawnTime="109sec" /> <!-- Varka Silenos Medium -->
+			<npc id="21360" x="123800" y="-47117" z="-2824" heading="29413" respawnTime="109sec" /> <!-- Varka Silenos Medium -->
+			<npc id="21371" x="120970" y="-45874" z="-2856" heading="46116" respawnTime="103sec" /> <!-- Varka's Chief Magus -->
+			<npc id="21371" x="121600" y="-45190" z="-2848" heading="12775" respawnTime="103sec" /> <!-- Varka's Chief Magus -->
+			<npc id="21371" x="125459" y="-50502" z="-2448" heading="13525" respawnTime="103sec" /> <!-- Varka's Chief Magus -->
+			<npc id="21371" x="126354" y="-50677" z="-2440" heading="63813" respawnTime="103sec" /> <!-- Varka's Chief Magus -->
+			<npc id="21371" x="124424" y="-52723" z="-2424" heading="1280" respawnTime="103sec" /> <!-- Varka's Chief Magus -->
+			<npc id="21371" x="123963" y="-52560" z="-2456" respawnTime="103sec" /> <!-- Varka's Chief Magus -->
+			<npc id="21361" x="120160" y="-59060" z="-2272" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21361" x="119253" y="-58170" z="-2272" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21361" x="120361" y="-59060" z="-2272" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21361" x="115061" y="-52904" z="-3360" heading="15194" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21361" x="116532" y="-52292" z="-2584" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21361" x="114626" y="-56132" z="-2664" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21361" x="114764" y="-55794" z="-2704" heading="32735" respawnTime="109sec" /> <!-- Varka Silenos Magus -->
+			<npc id="21362" x="118381" y="-57713" z="-2032" heading="23200" respawnTime="109sec" /> <!-- Varka Silenos Sergeant -->
+			<npc id="21362" x="116181" y="-55845" z="-2504" heading="32112" respawnTime="109sec" /> <!-- Varka Silenos Sergeant -->
+			<npc id="21362" x="115820" y="-55998" z="-2576" heading="47799" respawnTime="109sec" /> <!-- Varka Silenos Sergeant -->
+			<npc id="21363" x="122173" y="-56149" z="-2184" heading="60100" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="117174" y="-56620" z="-2468" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="118984" y="-57688" z="-2468" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="117074" y="-56798" z="-2468" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="117576" y="-56976" z="-2468" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="115321" y="-52926" z="-3352" heading="55898" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="115773" y="-53680" z="-3368" heading="57208" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="113352" y="-51877" z="-3408" heading="28434" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="117336" y="-53360" z="-2556" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="115862" y="-55665" z="-2544" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21363" x="115432" y="-56844" z="-2644" respawnTime="109sec" /> <!-- Grazing Flava -->
+			<npc id="21364" x="122265" y="-55793" z="-2184" heading="55473" respawnTime="109sec" /> <!-- Varka Silenos Chief Priest -->
+			<npc id="21364" x="114150" y="-52175" z="-3352" heading="28889" respawnTime="109sec" /> <!-- Varka Silenos Chief Priest -->
+			<npc id="21364" x="114054" y="-55183" z="-2728" respawnTime="109sec" /> <!-- Varka Silenos Chief Priest -->
+			<npc id="21364" x="115395" y="-55796" z="-2648" heading="27119" respawnTime="109sec" /> <!-- Varka Silenos Chief Priest -->
+			<npc id="21353" x="126629" y="-58962" z="-3760" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="122501" y="-63321" z="-3512" heading="10558" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="125118" y="-63523" z="-3440" heading="57795" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="120330" y="-43503" z="-3096" heading="33499" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="121807" y="-43830" z="-3168" heading="59215" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="123339" y="-45417" z="-3056" heading="13291" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="117117" y="-41945" z="-3744" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21353" x="117299" y="-41555" z="-3728" heading="41999" respawnTime="109sec" /> <!-- Varka Silenos Scout -->
+			<npc id="21354" x="125470" y="-55502" z="-3456" heading="24106" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21354" x="128218" y="-59231" z="-3616" heading="57922" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21354" x="124122" y="-62859" z="-3472" heading="39292" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21354" x="124163" y="-62268" z="-3564" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21354" x="123556" y="-64962" z="-3280" heading="13077" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21354" x="120335" y="-44351" z="-2976" heading="50674" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21354" x="117218" y="-41055" z="-3700" respawnTime="109sec" /> <!-- Varka Silenos Hunter -->
+			<npc id="21355" x="128774" y="-54429" z="-3600" heading="10257" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="125090" y="-57829" z="-3680" heading="51104" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="127637" y="-54879" z="-3696" heading="33674" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="120945" y="-62036" z="-3448" heading="35935" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="120977" y="-43584" z="-3168" heading="42502" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="123576" y="-44406" z="-3396" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="117893" y="-40874" z="-3656" heading="32259" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="117822" y="-41767" z="-3700" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21355" x="116041" y="-43293" z="-3648" heading="46118" respawnTime="109sec" /> <!-- Varka Silenos Shaman -->
+			<npc id="21356" x="125738" y="-59433" z="-3616" heading="52889" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="126221" y="-56204" z="-3624" heading="57967" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="127766" y="-59728" z="-3688" heading="58868" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="120501" y="-63049" z="-3504" heading="32052" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="124062" y="-64164" z="-3416" heading="10300" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="124000" y="-46136" z="-2824" heading="14609" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="117519" y="-41945" z="-3700" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="21356" x="116660" y="-44364" z="-3704" respawnTime="109sec" /> <!-- Grazing Nepenthes -->
+			<npc id="31377" x="106880" y="-53792" z="-2272" respawnTime="60sec" /> <!-- Ashas Varka Durai -->
+			<npc id="31380" x="107296" y="-54576" z="-2392" respawnTime="60sec" /> <!-- Diyabu -->
+			<npc id="31561" x="106288" y="-53808" z="-2280" heading="33000" respawnTime="60sec" /> <!-- Udan Mardui's Box -->
+			<npc id="31378" x="125440" y="-40944" z="-3696" heading="7000" respawnTime="60sec" /> <!-- Naran Ashanuk -->
+			<npc id="21365" x="115350" y="-45584" z="-2756" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="114324" y="-43544" z="-2732" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="116150" y="-39627" z="-2432" heading="52453" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="115249" y="-40065" z="-2512" heading="4686" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="114322" y="-38594" z="-2456" heading="37723" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="110057" y="-41628" z="-2344" heading="48308" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="110035" y="-40631" z="-2104" heading="48194" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="113038" y="-56954" z="-2796" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="113743" y="-56420" z="-2796" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="114153" y="-55690" z="-2728" heading="452" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="110296" y="-58016" z="-2784" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="111202" y="-57482" z="-2784" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="107776" y="-49692" z="-2232" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="108078" y="-49158" z="-2200" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="106952" y="-47240" z="-1888" heading="49256" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="108638" y="-48060" z="-2128" heading="51531" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="109113" y="-46254" z="-2200" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21365" x="109286" y="-46078" z="-2232" heading="6421" respawnTime="109sec" /> <!-- Varka Silenos Great Magus -->
+			<npc id="21366" x="114990" y="-39728" z="-2496" heading="33809" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="114595" y="-39050" z="-2472" heading="3938" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="110682" y="-43820" z="-2552" heading="54388" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="110827" y="-44242" z="-2596" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="112034" y="-41824" z="-3440" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="108879" y="-43545" z="-2888" heading="2244" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="112333" y="-56064" z="-2796" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21366" x="109861" y="-46624" z="-1952" respawnTime="109sec" /> <!-- Varka Silenos Officer -->
+			<npc id="21367" x="115330" y="-46659" z="-2560" heading="17437" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21367" x="115183" y="-37821" z="-2408" heading="11391" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21367" x="114426" y="-40325" z="-2512" heading="34073" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21367" x="113606" y="-40769" z="-2448" heading="32819" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21367" x="114029" y="-39236" z="-2448" heading="43801" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21367" x="115036" y="-41248" z="-2584" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21367" x="109896" y="-57425" z="-2704" heading="30896" respawnTime="109sec" /> <!-- Grazing Elder Antelope -->
+			<npc id="21368" x="115796" y="-50219" z="-2632" heading="60657" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="115671" y="-40458" z="-2488" heading="58025" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="115647" y="-41002" z="-2552" heading="7030" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="116586" y="-38922" z="-2416" heading="4062" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="114778" y="-40903" z="-2568" heading="43969" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="110778" y="-42470" z="-2516" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="111495" y="-57870" z="-2720" heading="40314" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21368" x="108418" y="-50436" z="-2304" heading="17160" respawnTime="109sec" /> <!-- Varka Silenos Grand Priest -->
+			<npc id="21373" x="112835" y="-49334" z="-2560" heading="39180" respawnTime="103sec" /> <!-- Varka's Prophet -->
+			<npc id="21373" x="115703" y="-47620" z="-2488" heading="56147" respawnTime="103sec" /> <!-- Varka's Prophet -->
+			<npc id="21373" x="108306" y="-51333" z="-2408" heading="14214" respawnTime="103sec" /> <!-- Varka's Prophet -->
+			<npc id="31383" x="107680" y="-52112" z="-2400" heading="60000" respawnTime="60sec" /> <!-- Teranu Mardui -->
+			<npc id="31379" x="109156" y="-53392" z="-2672" heading="45000" respawnTime="60sec" /> <!-- Udan Mardui -->
+			<npc id="31381" x="107376" y="-55424" z="-2392" heading="6000" respawnTime="60sec" /> <!-- Hagos -->
+			<npc id="31382" x="107232" y="-52776" z="-2392" heading="60000" respawnTime="60sec" /> <!-- Shikon -->
+		</group>
+		<group name="nightTime" spawnByDefault="false">
+			<npc id="21438" x="98868" y="-61027" z="-2776" heading="39756" respawnTime="37sec" /> <!-- Heathen Warrior -->
+			<npc id="21439" x="99440" y="-60811" z="-2816" heading="3994" respawnTime="37sec" /> <!-- Heathen Inmate -->
+			<npc id="21440" x="99091" y="-60123" z="-2800" heading="48573" respawnTime="37sec" /> <!-- Heathen Archer -->
+			<npc id="21440" x="102647" y="-59263" z="-2280" heading="18107" respawnTime="37sec" /> <!-- Heathen Archer -->
+			<npc id="21440" x="99186" y="-60038" z="-2808" heading="33049" respawnTime="37sec" /> <!-- Heathen Archer -->
+			<npc id="21440" x="104491" y="-61537" z="-2384" heading="54522" respawnTime="37sec" /> <!-- Heathen Archer -->
+			<npc id="21441" x="101045" y="-59554" z="-2520" heading="64364" respawnTime="37sec" /> <!-- Heathen Soldier -->
+			<npc id="21442" x="103387" y="-60847" z="-2320" heading="47935" respawnTime="37sec" /> <!-- Heathen Knight -->
+			<npc id="21442" x="99350" y="-60996" z="-2800" heading="36236" respawnTime="37sec" /> <!-- Heathen Knight -->
+		</group>
+	</spawn>
+</list>

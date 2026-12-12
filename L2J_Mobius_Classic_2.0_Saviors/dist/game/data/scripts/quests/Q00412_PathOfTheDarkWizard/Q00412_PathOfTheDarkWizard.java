@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00412_PathOfTheDarkWizard;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Dark Wizard (412)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00412_PathOfTheDarkWizard extends Quest
 {
@@ -160,12 +164,22 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 			}
 			case "30415-03.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, LUCKY_KEY))
+				{
+					break;
+				}
+				
 				giveItems(player, LUCKY_KEY, 1);
 				htmltext = event;
 				break;
 			}
 			case "30418-02.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, CANDLE))
+				{
+					break;
+				}
+				
 				giveItems(player, CANDLE, 1);
 				htmltext = event;
 				break;
@@ -188,7 +202,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					if (hasQuestItems(killer, LUCKY_KEY) && (getQuestItemsCount(killer, FAMILYS_REMAINS) < 3) && (getRandom(2) == 0))
 					{
 						giveItems(killer, FAMILYS_REMAINS, 1);
-						if (getQuestItemsCount(killer, FAMILYS_REMAINS) == 3)
+						if (getQuestItemsCount(killer, FAMILYS_REMAINS) >= 3)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -206,7 +220,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					if (hasQuestItems(killer, CANDLE) && (getQuestItemsCount(killer, KNEE_BONE) < 2) && (getRandom(2) == 0))
 					{
 						giveItems(killer, KNEE_BONE, 1);
-						if (getQuestItemsCount(killer, KNEE_BONE) == 2)
+						if (getQuestItemsCount(killer, KNEE_BONE) >= 2)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -222,7 +236,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					if (hasQuestItems(killer, HUB_SCENT) && (getQuestItemsCount(killer, HEART_OF_LUNACY) < 3) && (getRandom(2) == 0))
 					{
 						giveItems(killer, HEART_OF_LUNACY, 1);
-						if (getQuestItemsCount(killer, HEART_OF_LUNACY) == 3)
+						if (getQuestItemsCount(killer, HEART_OF_LUNACY) >= 3)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -275,15 +289,15 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						final int level = player.getLevel();
 						if (level >= 20)
 						{
-							addExpAndSp(player, 80314, 5087);
+							addExpAndSp(player, 80314, 5910);
 						}
 						else if (level == 19)
 						{
-							addExpAndSp(player, 80314, 5087);
+							addExpAndSp(player, 80314, 5910);
 						}
 						else
 						{
-							addExpAndSp(player, 80314, 5087);
+							addExpAndSp(player, 80314, 5910);
 						}
 						
 						qs.exitQuest(false, true);
@@ -327,7 +341,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						{
 							giveItems(player, SEEDS_OF_ANGER, 1);
 							takeItems(player, FAMILYS_REMAINS, -1);
-							takeItems(player, LUCKY_KEY, 1);
+							takeItems(player, LUCKY_KEY, -1);
 							htmltext = "30415-05.html";
 						}
 					}
@@ -353,7 +367,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						{
 							giveItems(player, SEEDS_OF_HORROR, 1);
 							takeItems(player, KNEE_BONE, -1);
-							takeItems(player, CANDLE, 1);
+							takeItems(player, CANDLE, -1);
 							htmltext = "30418-04.html";
 						}
 					}
@@ -376,7 +390,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 						{
 							giveItems(player, SEEDS_OF_LUNACY, 1);
 							takeItems(player, HEART_OF_LUNACY, -1);
-							takeItems(player, HUB_SCENT, 1);
+							takeItems(player, HUB_SCENT, -1);
 							htmltext = "30419-03.html";
 						}
 					}

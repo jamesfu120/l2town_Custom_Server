@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrProductList;
 
 /**
+ * This packet is sent by the client to request a list of available products.<br>
+ * The server responds with an {@code ExBrProductList} containing the relevant data.
  * @author Mobius
  */
 public class RequestBrProductList extends ClientPacket

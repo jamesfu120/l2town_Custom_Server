@@ -84,6 +84,7 @@
 		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
 		<set name="weight" val="10" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39684" level="1" /> <!-- Scroll: Enchant Superior Seed Bracelet Lv. 4 -->
 		</skills>
@@ -121,6 +122,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81709" name="+6 Leviathan Heavy Armor Set Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +6 Leviathan Heavy Armor set (no shield). -->
@@ -546,6 +548,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81739" name="Supply Box" additionalName="Event" type="EtcItem">
 		<!-- A box containing supplies for Faeron battle. Double-click to obtain Faeron's Protector Scroll, Emperor's Special Cocktail, Freya's Ice Rose, Glowing Dragon's Attribute Potion, Honey Dark Beer, Shining Nevit's Gold Hourglass. -->

@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetRace.
+ * This condition checks if a target creature belongs to a specific {@code Race}.<br>
+ * It is used to filter targets based on their species in the game world.
  * @author mkizub
  */
 public class ConditionTargetRace extends Condition
@@ -30,14 +31,24 @@ public class ConditionTargetRace extends Condition
 	private final Race _race;
 	
 	/**
-	 * Instantiates a new condition target race.
-	 * @param race containing the allowed race.
+	 * Creates a new {@code ConditionTargetRace} instance.<br>
+	 * This condition checks if the target belongs to a specific race.
+	 * @param race The {@code Race} type required for this condition.
 	 */
 	public ConditionTargetRace(Race race)
 	{
 		_race = race;
 	}
 	
+	/**
+	 * Checks if the target creature belongs to a specific race.<br>
+	 * This method compares the race of the {@code effected} creature against the required race.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being targeted by the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the races match, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

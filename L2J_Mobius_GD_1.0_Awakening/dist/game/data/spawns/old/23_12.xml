@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_05" minZ="-788" maxZ="-438">
+				<node x="113960" y="-173988" />
+				<node x="115772" y="-173068" />
+				<node x="115908" y="-171992" />
+				<node x="115280" y="-172080" />
+				<node x="113908" y="-173304" />
+			</territory>
+		</territories>
+		<npc id="20533" count="1" respawnTime="22sec" /> <!-- Longtail Keltir -->
+		<npc id="20539" count="1" respawnTime="22sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_06" minZ="-1064" maxZ="-464">
+				<node x="115448" y="-176280" />
+				<node x="116552" y="-176624" />
+				<node x="117360" y="-176024" />
+				<node x="117468" y="-174448" />
+				<node x="116220" y="-173196" />
+				<node x="114680" y="-174068" />
+				<node x="114668" y="-175000" />
+			</territory>
+		</territories>
+		<npc id="20533" count="3" respawnTime="22sec" /> <!-- Longtail Keltir -->
+		<npc id="20539" count="4" respawnTime="22sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_07" minZ="-864" maxZ="36">
+				<node x="117300" y="-174168" />
+				<node x="118968" y="-173696" />
+				<node x="119112" y="-173040" />
+				<node x="118048" y="-171952" />
+				<node x="116416" y="-173184" />
+			</territory>
+		</territories>
+		<npc id="20533" count="2" respawnTime="22sec" /> <!-- Longtail Keltir -->
+		<npc id="20539" count="2" respawnTime="22sec" /> <!-- Elder Longtail Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_08" minZ="-2764" maxZ="-1664">
+				<node x="118884" y="-181248" />
+				<node x="120124" y="-180956" />
+				<node x="120664" y="-180248" />
+				<node x="118684" y="-179476" />
+				<node x="118324" y="-179912" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="22sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="1" respawnTime="22sec" /> <!-- Goblin Snooper -->
+		<npc id="20446" count="1" respawnTime="22sec" /> <!-- Utuku Orc -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_09" minZ="-2056" maxZ="-1656">
+				<node x="120668" y="-182308" />
+				<node x="122420" y="-181108" />
+				<node x="121768" y="-180468" />
+				<node x="120496" y="-181180" />
+			</territory>
+		</territories>
+		<npc id="20317" count="1" respawnTime="22sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="1" respawnTime="22sec" /> <!-- Goblin Snooper -->
+		<npc id="20446" count="1" respawnTime="22sec" /> <!-- Utuku Orc -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_10" minZ="-3496" maxZ="-2646">
+				<node x="119636" y="-187464" />
+				<node x="120160" y="-186752" />
+				<node x="120064" y="-183544" />
+				<node x="118372" y="-183448" />
+				<node x="118096" y="-186164" />
+			</territory>
+		</territories>
+		<npc id="20317" count="2" respawnTime="22sec" /> <!-- Black Wolf -->
+		<npc id="20327" count="2" respawnTime="22sec" /> <!-- Goblin Snooper -->
+		<npc id="20446" count="2" respawnTime="22sec" /> <!-- Utuku Orc -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_2312_24" minZ="-1952" maxZ="-1552">
+				<node x="124740" y="-181792" />
+				<node x="126356" y="-180240" />
+				<node x="126280" y="-179820" />
+				<node x="125124" y="-180556" />
+			</territory>
+		</territories>
+		<npc id="20318" count="1" respawnTime="22sec" /> <!-- Black Timber Wolf -->
+		<npc id="20448" count="1" respawnTime="22sec" /> <!-- Utuku Orc Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart07_qm2312_00" minZ="-604" maxZ="-304">
+				<node x="108756" y="-175200" />
+				<node x="109716" y="-174268" />
+				<node x="108768" y="-172744" />
+				<node x="107540" y="-173300" />
+			</territory>
+		</territories>
+		<npc id="18342" count="15" respawnTime="15sec" /> <!-- Gremlin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_11" minZ="-3428" maxZ="-2778">
+				<node x="118484" y="-188576" />
+				<node x="119796" y="-189708" />
+				<node x="120292" y="-187720" />
+				<node x="119076" y="-187444" />
+			</territory>
+		</territories>
+		<npc id="20317" count="1" respawnTime="22sec" /> <!-- Black Wolf -->
+		<npc id="20446" count="1" respawnTime="22sec" /> <!-- Utuku Orc -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_12" minZ="-3668" maxZ="-3068">
+				<node x="119888" y="-194360" />
+				<node x="122312" y="-194224" />
+				<node x="122344" y="-192904" />
+				<node x="120552" y="-191348" />
+				<node x="118908" y="-191620" />
+				<node x="118088" y="-193356" />
+			</territory>
+		</territories>
+		<npc id="20307" count="3" respawnTime="20sec" /> <!-- Garum Werewolf -->
+		<npc id="20322" count="3" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="2" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_13" minZ="-3668" maxZ="-3268">
+				<node x="117116" y="-194208" />
+				<node x="117800" y="-196488" />
+				<node x="119800" y="-196484" />
+				<node x="120000" y="-194544" />
+				<node x="118092" y="-193560" />
+			</territory>
+		</territories>
+		<npc id="20322" count="2" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="1" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_14" minZ="-3668" maxZ="-3018">
+				<node x="115768" y="-196432" />
+				<node x="117724" y="-196436" />
+				<node x="117100" y="-194380" />
+				<node x="115664" y="-194376" />
+			</territory>
+		</territories>
+		<npc id="20307" count="3" respawnTime="20sec" /> <!-- Garum Werewolf -->
+		<npc id="20322" count="2" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="2" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_15" minZ="-3684" maxZ="-3434">
+				<node x="120452" y="-196532" />
+				<node x="122904" y="-196512" />
+				<node x="122464" y="-195124" />
+				<node x="121100" y="-194660" />
+				<node x="120448" y="-195200" />
+			</territory>
+		</territories>
+		<npc id="20322" count="1" respawnTime="20sec" /> <!-- Goblin Brigand -->
+		<npc id="20447" count="2" respawnTime="20sec" /> <!-- Utuku Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_16" minZ="-3656" maxZ="-3256">
+				<node x="127204" y="-196508" />
+				<node x="130792" y="-196468" />
+				<node x="130804" y="-193928" />
+				<node x="128092" y="-193376" />
+				<node x="126812" y="-194924" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20521" count="3" respawnTime="20sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="20sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_17" minZ="-3452" maxZ="-2852">
+				<node x="125416" y="-194164" />
+				<node x="126752" y="-194856" />
+				<node x="128036" y="-193360" />
+				<node x="126860" y="-192676" />
+				<node x="125428" y="-193556" />
+			</territory>
+		</territories>
+		<npc id="20323" count="2" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20521" count="1" respawnTime="20sec" /> <!-- Whinstone Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_18" minZ="-3552" maxZ="-3152">
+				<node x="128048" y="-193280" />
+				<node x="130808" y="-193816" />
+				<node x="130808" y="-190528" />
+				<node x="128104" y="-190396" />
+				<node x="126980" y="-192544" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20521" count="3" respawnTime="20sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="20sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schttgart08_2312_19" minZ="-3456" maxZ="-2856">
+				<node x="128080" y="-190324" />
+				<node x="130732" y="-190440" />
+				<node x="130716" y="-187988" />
+				<node x="128852" y="-186272" />
+				<node x="126800" y="-188820" />
+			</territory>
+		</territories>
+		<npc id="20323" count="3" respawnTime="20sec" /> <!-- Goblin Brigand Leader -->
+		<npc id="20521" count="3" respawnTime="20sec" /> <!-- Whinstone Golem -->
+		<npc id="20526" count="3" respawnTime="20sec" /> <!-- Obsidian Golem -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schuttgart01_qm2312_0" minZ="-1062" maxZ="-762">
+				<node x="125094" y="-174072" />
+				<node x="125662" y="-174219" />
+				<node x="125684" y="-173852" />
+				<node x="125334" y="-173783" />
+			</territory>
+		</territories>
+		<npc id="27200" count="1" respawnTime="3min" /> <!-- Krudel Lizardman -->
+	</spawn>
+	<spawn name="23_12">
+		<group>
+			<npc id="30555" x="114866" y="-180328" z="-781" heading="16384" respawnTime="60sec" /> <!-- Torocco -->
+			<npc id="27200" x="125124" y="-174219" z="-984" respawnTime="180sec" /> <!-- Krudel Lizardman -->
+			<npc id="27200" x="125526" y="-174219" z="-1024" respawnTime="180sec" /> <!-- Krudel Lizardman -->
+			<npc id="30670" x="125832" y="-180002" z="-1768" heading="57344" respawnTime="60sec" /> <!-- Nyakuri -->
+		</group>
+	</spawn>
+</list>

@@ -47,6 +47,9 @@ import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventDat
 import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventInfo;
 
 /**
+ * Handles the logic for the Cross Event in the game.<br>
+ * This class manages event data, rewards, and player interactions.<br>
+ * It reads configuration from XML files to initialize event parameters.
  * @author Smoto
  * @URL https://l2central.info/essence/events_and_promos/2438.html
  */
@@ -54,8 +57,14 @@ public class CrossEvent extends LongTimeEvent implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(CrossEvent.class.getName());
 	
+	/**
+	 * Initializes a new instance of the {@code CrossEvent} class.<br>
+	 * This constructor checks if the event is currently active.<br>
+	 * If active, it calls {@code load} and sets the end time in {@code CrossEventManager}.
+	 */
 	public CrossEvent()
 	{
+		addVariableToClear(PlayerVariables.CROSS_EVENT_DAILY_RESET_COUNT);
 		if (isEventPeriod())
 		{
 			load();
@@ -64,16 +73,28 @@ public class CrossEvent extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the cross event data from the configuration file.<br>
+	 * This method clears existing reward lists before parsing the XML file.<br>
+	 * It logs the total number of normal and advanced rewards loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
 		CrossEventManager.getInstance().getRegularRewardsList().clear();
 		CrossEventManager.getInstance().getAdvancedRewardList().clear();
 		parseDatapackFile("data/scripts/events/CrossEvent/CrossEvent.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded: " + CrossEventManager.getInstance().getRegularRewardsList().size() + " normal rewards.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded: " + CrossEventManager.getInstance().getAdvancedRewardList().size() + " advanced rewards.");
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Loaded: " + CrossEventManager.getInstance().getRegularRewardsList().size() + " normal rewards.");
+		LOGGER.info(className + ": Loaded: " + CrossEventManager.getInstance().getAdvancedRewardList().size() + " advanced rewards.");
 	}
 	
+	/**
+	 * Parses the configuration data from an XML document.<br>
+	 * This method updates the {@code CrossEventManager} with settings and rewards.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source of the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -125,6 +146,12 @@ public class CrossEvent extends LongTimeEvent implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method checks if the event is currently active.<br>
+	 * If active, it sends cross-event data packets to the {@code Player}.
+	 * @param event The {@code OnPlayerLogin} event containing the login details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -144,6 +171,12 @@ public class CrossEvent extends LongTimeEvent implements IXmlReader
 		player.sendPacket(new ExCrossEventInfo(player));
 	}
 	
+	/**
+	 * Handles the daily reset logic for the cross event.<br>
+	 * This method clears the daily reset count for both online and offline players.<br>
+	 * It removes the {@code PlayerVariables.CROSS_EVENT_DAILY_RESET_COUNT} variable from the database and active sessions.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -176,6 +209,11 @@ public class CrossEvent extends LongTimeEvent implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code CrossEvent} application.<br>
+	 * It initializes a new instance of the {@code CrossEvent} class.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new CrossEvent();

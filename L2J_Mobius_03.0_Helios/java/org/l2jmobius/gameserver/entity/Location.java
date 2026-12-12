@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.interfaces.IPositionable;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Represents a 3D coordinate (x, y, z) with an optional heading.
+ * Represents a 3D coordinate in the game world.<br>
+ * It stores {@code x}, {@code y}, and {@code z} values along with an optional heading.
  */
 public class Location implements IPositionable
 {
@@ -39,10 +40,11 @@ public class Location implements IPositionable
 	protected volatile int _heading;
 	
 	/**
-	 * Constructs a Location at a specified x, y and z coordinate, with a default heading of 0.
-	 * @param x the x coordinate
-	 * @param y the y coordinate
-	 * @param z the z coordinate
+	 * Creates a new {@code Location} with the given coordinates.<br>
+	 * The heading is initialized to {@code 0}.
+	 * @param x The x coordinate.
+	 * @param y The y coordinate.
+	 * @param z The z coordinate.
 	 */
 	public Location(int x, int y, int z)
 	{
@@ -53,11 +55,12 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Constructs a Location at a specified x, y, z coordinate and heading.
-	 * @param x the x coordinate
-	 * @param y the y coordinate
-	 * @param z the z coordinate
-	 * @param heading the heading (direction)
+	 * Creates a new {@code Location} with the given coordinates and heading.<br>
+	 * This constructor sets all spatial properties of the location.
+	 * @param x The x coordinate.
+	 * @param y The y coordinate.
+	 * @param z The z coordinate.
+	 * @param heading The heading of the location.
 	 */
 	public Location(int x, int y, int z, int heading)
 	{
@@ -68,8 +71,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Constructs a Location based on the position and heading of a WorldObject.
-	 * @param obj the WorldObject to derive the location from.
+	 * Creates a new {@code Location} from the coordinates of a {@code WorldObject}.<br>
+	 * This copies the {@code x}, {@code y}, {@code z}, and heading from the provided object.
+	 * @param obj The {@code WorldObject} to extract location data from.
 	 */
 	public Location(WorldObject obj)
 	{
@@ -77,8 +81,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Constructs a Location from a {@link StatSet}, retrieving values for x, y, z and heading.
-	 * @param set a StatSet containing x, y, z and heading properties.
+	 * Creates a new {@code Location} using values from a {@code StatSet}.<br>
+	 * It extracts the {@code x}, {@code y}, {@code z}, and heading, using {@code 0} for any missing keys.
+	 * @param set The {@code StatSet} containing the location data.
 	 */
 	public Location(StatSet set)
 	{
@@ -89,8 +94,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Retrieves the x coordinate.
-	 * @return the x coordinate
+	 * Retrieves the x coordinate of this {@code Location}.<br>
+	 * This value represents the horizontal position on the map.
+	 * @return The x coordinate as an {@code int}.
 	 */
 	@Override
 	public int getX()
@@ -99,8 +105,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Retrieves the y coordinate.
-	 * @return the y coordinate
+	 * Retrieves the y coordinate of this {@code Location}.<br>
+	 * This value represents the vertical position on the map.
+	 * @return The y coordinate as an {@code int}.
 	 */
 	@Override
 	public int getY()
@@ -109,8 +116,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Retrieves the z coordinate.
-	 * @return the z coordinate
+	 * Retrieves the z coordinate of this {@code Location}.<br>
+	 * This value represents the height on the map.
+	 * @return The z coordinate as an {@code int}.
 	 */
 	@Override
 	public int getZ()
@@ -119,10 +127,11 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Sets the x, y and z coordinates of this Location.
-	 * @param x the new x coordinate
-	 * @param y the new y coordinate
-	 * @param z the new z coordinate
+	 * Updates the 3D coordinates of this {@code Location}.<br>
+	 * This method sets the new {@code x}, {@code y}, and {@code z} values.
+	 * @param x The new x coordinate.
+	 * @param y The new y coordinate.
+	 * @param z The new z coordinate.
 	 */
 	@Override
 	public void setXYZ(int x, int y, int z)
@@ -133,8 +142,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Updates the x, y and z coordinates of this Location based on another {@link ILocational}.
-	 * @param loc the source ILocational to copy coordinates from.
+	 * Updates the 3D coordinates of this {@code Location} using another location.<br>
+	 * This method copies the {@code x}, {@code y}, and {@code z} values from the provided object.
+	 * @param loc The {@code ILocational} object containing the new coordinates.
 	 */
 	@Override
 	public void setXYZ(ILocational loc)
@@ -143,8 +153,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Retrieves the heading (direction) of this Location.
-	 * @return the heading of this location.
+	 * Retrieves the heading of this {@code Location}.<br>
+	 * This value represents the orientation in 3D space.
+	 * @return The heading as an {@code int}.
 	 */
 	@Override
 	public int getHeading()
@@ -153,8 +164,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Sets the heading (direction) for this Location.
-	 * @param heading the new the heading for this location.
+	 * Sets the heading of this {@code Location}.<br>
+	 * The value is clamped between {@code 0} and {@code 65535}.
+	 * @param heading The new heading value to set.
 	 */
 	@Override
 	public void setHeading(int heading)
@@ -163,8 +175,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Provides the current Location instance, as this class implements {@link IPositionable}.
-	 * @return the current Location instance
+	 * Retrieves the current location of this object.<br>
+	 * This method returns the {@code Location} instance itself.
+	 * @return The current {@code IPositionable} location.
 	 */
 	@Override
 	public IPositionable getLocation()
@@ -173,8 +186,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Sets this Location's coordinates and heading to match another Location's.
-	 * @param loc the source Location to copy from.
+	 * Updates this {@code Location} using another location.<br>
+	 * This method copies the {@code x}, {@code y}, {@code z}, and heading from the provided object.
+	 * @param loc The {@code Location} to copy from.
 	 */
 	@Override
 	public void setLocation(Location loc)
@@ -186,8 +200,10 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Creates a shallow copy of this Location.
-	 * @return a new Location instance with the same x, y, z and heading values.
+	 * Creates a new copy of this {@code Location}.<br>
+	 * The new object has the same coordinates and heading as the original.<br>
+	 * This is useful for creating a separate instance that does not affect the current one.
+	 * @return A new {@code Location} instance with identical values.
 	 */
 	@Override
 	public Location clone()
@@ -196,8 +212,10 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Computes a hash code based on this Location's coordinates and heading.
-	 * @return the hash code for this Location.
+	 * Returns a hash code value for this {@code Location}.<br>
+	 * This value is used to compare objects in collections.<br>
+	 * It is calculated based on the {@code x}, {@code y}, and {@code z} coordinates.
+	 * @return The hash code of this object.
 	 */
 	@Override
 	public int hashCode()
@@ -206,10 +224,10 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Checks equality between this Location and another object.<br>
-	 * Two Locations are considered equal if they have the same x, y, z coordinates and heading.
-	 * @param obj the object to compare
-	 * @return {@code true} if the given object is a Location with the same x, y, z and heading values; otherwise, {@code false}
+	 * Compares this {@code Location} to the specified object.<br>
+	 * It checks whether both objects have the same {@code x}, {@code y}, {@code z}, and heading.
+	 * @param obj The object to compare with this instance.
+	 * @return {@code true} if the objects are equal, {@code false} otherwise.
 	 */
 	@Override
 	public boolean equals(Object obj)
@@ -224,8 +242,9 @@ public class Location implements IPositionable
 	}
 	
 	/**
-	 * Provides a string representation of this Location.
-	 * @return a formatted string containing the class name, x, y, z coordinates and heading.
+	 * Returns a string representation of this {@code Location}.<br>
+	 * This includes the class name, coordinates, and heading.
+	 * @return A formatted string containing the x, y, z, and heading values.
 	 */
 	@Override
 	public String toString()

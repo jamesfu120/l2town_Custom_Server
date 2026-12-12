@@ -214,7 +214,7 @@ public class Q00226_TestOfTheHealer extends Quest
 			{
 				if (hasQuestItems(player, PICTURE_OF_WINDY))
 				{
-					takeItems(player, PICTURE_OF_WINDY, 1);
+					takeItems(player, PICTURE_OF_WINDY, -1);
 					giveItems(player, WINDYS_PEBBLES, 1);
 					qs.setCond(8, true);
 					npc.deleteMe();
@@ -224,13 +224,13 @@ public class Q00226_TestOfTheHealer extends Quest
 			}
 			case "30665-02.html":
 			{
-				if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) == 4)
+				if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) >= 4)
 				{
 					giveItems(player, CRISTINAS_LETTER, 1);
-					takeItems(player, SECRET_LETTER1, 1);
-					takeItems(player, SECRET_LETTER2, 1);
-					takeItems(player, SECRET_LETTER3, 1);
-					takeItems(player, SECRET_LETTER4, 1);
+					takeItems(player, SECRET_LETTER1, -1);
+					takeItems(player, SECRET_LETTER2, -1);
+					takeItems(player, SECRET_LETTER3, -1);
+					takeItems(player, SECRET_LETTER4, -1);
 					qs.setMemoState(9);
 					qs.setCond(22, true);
 					htmltext = event;
@@ -242,7 +242,7 @@ public class Q00226_TestOfTheHealer extends Quest
 				if (qs.isMemoState(6))
 				{
 					qs.setCond(11);
-					takeItems(player, ORDER_OF_SORIUS, 1);
+					takeItems(player, ORDER_OF_SORIUS, -1);
 					addSpawn(npc, LERO_LIZARDMAN_AGENT, npc, true, 200000);
 					addSpawn(npc, LERO_LIZARDMAN_AGENT, npc, true, 200000);
 					addSpawn(npc, LERO_LIZARDMAN_LEADER, npc, true, 200000);
@@ -386,7 +386,7 @@ public class Q00226_TestOfTheHealer extends Quest
 					{
 						if (hasQuestItems(player, CRISTINAS_LETTER))
 						{
-							takeItems(player, CRISTINAS_LETTER, 1);
+							takeItems(player, CRISTINAS_LETTER, -1);
 							qs.setMemoState(10);
 							qs.setCond(23, true);
 							htmltext = "30327-03.html";
@@ -424,7 +424,7 @@ public class Q00226_TestOfTheHealer extends Quest
 					}
 					else if (memoState == 2)
 					{
-						takeItems(player, REPORT_OF_PERRIN, 1);
+						takeItems(player, REPORT_OF_PERRIN, -1);
 						qs.setMemoState(3);
 						qs.setCond(4, true);
 						htmltext = "30428-03.html";
@@ -451,7 +451,7 @@ public class Q00226_TestOfTheHealer extends Quest
 						else if (hasQuestItems(player, WINDYS_PEBBLES))
 						{
 							giveItems(player, GOLDEN_STATUE, 1);
-							takeItems(player, WINDYS_PEBBLES, 1);
+							takeItems(player, WINDYS_PEBBLES, -1);
 							qs.setMemoState(5);
 							htmltext = "30658-06.html";
 						}
@@ -553,7 +553,7 @@ public class Q00226_TestOfTheHealer extends Quest
 							npc.deleteMe();
 							htmltext = "30661-03.html";
 						}
-						else if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) == 4)
+						else if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) >= 4)
 						{
 							qs.setCond(20, true);
 							htmltext = "30661-04.html";
@@ -623,7 +623,7 @@ public class Q00226_TestOfTheHealer extends Quest
 				}
 				case SAINT_KRISTINA:
 				{
-					if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) == 4)
+					if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) >= 4)
 					{
 						htmltext = "30665-01.html";
 					}

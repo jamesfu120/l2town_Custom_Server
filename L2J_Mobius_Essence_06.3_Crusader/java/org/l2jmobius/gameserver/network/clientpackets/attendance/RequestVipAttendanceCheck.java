@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.config.AttendanceRewardsConfig;
 import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
 import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Attendance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceProgress;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.attendance.ExConfirmVipAttendanceCheck;
 
 /**
+ * This packet is sent by the client to request a check for VIP attendance rewards.<br>
+ * It allows the server to verify if the {@code Player} is eligible for specific rewards based on their attendance history.
  * @author Mobius
  */
 public class RequestVipAttendanceCheck extends ClientPacket
@@ -70,16 +73,18 @@ public class RequestVipAttendanceCheck extends ClientPacket
 		}
 		
 		// Check login delay.
-		if (player.getUptime() < (AttendanceRewardsConfig.ATTENDANCE_REWARD_DELAY * 60 * 1000))
+		final long uptime = player.getUptime();
+		if (uptime < (AttendanceRewardsConfig.ATTENDANCE_REWARD_DELAY * 60 * 1000))
 		{
 			final SystemMessage msg = new SystemMessage(SystemMessageId.YOU_CAN_REDEEM_YOUR_REWARD_S1_MIN_AFTER_LOGGING_IN_YOU_HAVE_S2_MIN_LEFT);
 			msg.addInt(AttendanceRewardsConfig.ATTENDANCE_REWARD_DELAY);
-			msg.addInt(AttendanceRewardsConfig.ATTENDANCE_REWARD_DELAY - Math.toIntExact(player.getUptime() / 1000 / 60));
+			msg.addInt(AttendanceRewardsConfig.ATTENDANCE_REWARD_DELAY - Math.toIntExact(uptime / 1000 / 60));
 			player.sendPacket(msg);
 			return;
 		}
 		
-		final AttendanceInfoHolder attendanceInfo = player.getAttendanceInfo();
+		final Attendance attendance = player.getAttendance();
+		final AttendanceProgress attendanceInfo = attendance.getProgress();
 		final int rewardIndex = attendanceInfo.getRewardIndex();
 		final ItemHolder reward = AttendanceRewardData.getInstance().getRewards().get(rewardIndex);
 		final ItemTemplate itemTemplate = ItemData.getInstance().getTemplate(reward.getId());
@@ -98,7 +103,7 @@ public class RequestVipAttendanceCheck extends ClientPacket
 		if (isRewardAvailable)
 		{
 			// Save date and index.
-			player.setAttendanceInfo(rewardIndex + 1);
+			attendance.setProgress(rewardIndex + 1);
 			
 			// Add items to player.
 			player.addItem(ItemProcessType.REWARD, reward, player, true);

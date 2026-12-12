@@ -33,6 +33,10 @@ import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles the observation bypass logic for {@code Npc} entities.<br>
+ * This class processes specific player interactions related to observation mechanics.
+ */
 public class Observation implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -46,54 +50,63 @@ public class Observation implements IBypassHandler
 	{
 		// @formatter:off
 		// Gludio
-		{-18347, 114000, -2360, 500},
-		{-18347, 113090, -2085, 500},
+		{-18347, 114000, -2360, 0},
+		{-18347, 113090, -2085, 0},
 		// Dion
-		{22321, 155785, -2604, 500},
-		{22321, 156693, -2279, 500},
+		{22321, 155785, -2604, 0},
+		{22321, 156693, -2279, 0},
 		// Giran
-		{112000, 144864, -2445, 500},
-		{112833, 144859, -2152, 500},
+		{112000, 144864, -2445, 0},
+		{112833, 144859, -2152, 0},
 		// Innadril
-		{116260, 244600, -775, 500},
-		{116260, 245446, -374, 500},
+		{116260, 244600, -775, 0},
+		{116260, 245446, -374, 0},
 		// Oren
-		{78100, 36950, -2242, 500},
-		{78947, 36955, -1867, 500},
+		{78100, 36950, -2242, 0},
+		{78947, 36955, -1867, 0},
 		// Aden
-		{147457, 9601, -233, 500},
-		{147665, 8361, 479, 500},
+		{147457, 9601, -233, 0},
+		{147665, 8361, 479, 0},
 		// Goddard
-		{147542, -43543, -1328, 500},
-		{147471, -45631, -1347, 500},
+		{147542, -43543, -1328, 0},
+		{147471, -45631, -1347, 0},
 		// Rune
-		{20598, -49113, -300, 500},
-		{18246, -49156, -574, 500},
+		{20598, -49113, -300, 0},
+		{18246, -49156, -574, 0},
 		// Schuttgart
-		{77541, -147447, 353, 500},
-		{77541, -149722, 363, 500},
+		{77541, -147447, 353, 0},
+		{77541, -149722, 363, 0},
 		// Coliseum
-		{148416, 46724, -3000, 80},
-		{149500, 46724, -3000, 80},
-		{150511, 46724, -3000, 80},
+		{148416, 46724, -3000, 0},
+		{149500, 46724, -3000, 0},
+		{150511, 46724, -3000, 0},
 		// Dusk
-		{-77200, 88500, -4800, 500},
-		{-75320, 87135, -4800, 500},
-		{-76840, 85770, -4800, 500},
-		{-76840, 85770, -4800, 500},
-		{-79950, 85165, -4800, 500},
+		{-77200, 88500, -4800, 0},
+		{-75320, 87135, -4800, 0},
+		{-76840, 85770, -4800, 0},
+		{-76840, 85770, -4800, 0},
+		{-79950, 85165, -4800, 0},
 		// Dawn
-		{-79185, 112725, -4300, 500},
-		{-76175, 113330, -4300, 500},
-		{-74305, 111965, -4300, 500},
-		{-75915, 110600, -4300, 500},
-		{-78930, 110005, -4300, 500},
+		{-79185, 112725, -4300, 0},
+		{-76175, 113330, -4300, 0},
+		{-74305, 111965, -4300, 0},
+		{-75915, 110600, -4300, 0},
+		{-78930, 110005, -4300, 0},
 		// Monster Race Track
 		{13152, 182546, -3207, 0},
 		{11905, 182073, -3235, 0}
 		// @formatter:on
 	};
 	
+	/**
+	 * Processes the observation command for a specific creature.<br>
+	 * Checks if the player is eligible to perform the action.<br>
+	 * Validates the command parameters and executes the corresponding observation logic.
+	 * @param command The full command string sent by the player.
+	 * @param player The {@code Player} instance executing the command.
+	 * @param target The {@code Creature} being targeted for observation.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -171,18 +184,32 @@ public class Observation implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for a player entering observation mode.<br>
+	 * It checks if the {@code player} can afford the {@code cost}.<br>
+	 * If successful, it sets the position and updates the player state.
+	 * @param player The {@code Player} who is attempting to observe.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param pos The {@code Location} where the observation will occur.
+	 * @param cost The amount of currency required for this action.
+	 */
 	private void doObserve(Player player, Npc npc, Location pos, int cost)
 	{
 		if (player.reduceAdena(ItemProcessType.FEE, cost, npc, true))
 		{
 			// enter mode
-			player.enterObserverMode(pos);
+			player.getObserverMode().enter(pos);
 			player.sendItemList(false);
 		}
 		
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These commands allow players to use observation features.
+	 * @return an array of {@code String} containing all available commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

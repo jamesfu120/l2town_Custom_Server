@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Defines the AI behavior and logic for NPCs located in the Tarba area.<br>
+ * This {@code Script} handles specific interactions and movements for entities within this zone.
  * @author Mobius
  */
 public class Tarba extends Script
@@ -39,6 +41,11 @@ public class Tarba extends Script
 	// Misc
 	private static final String TARBA_TIME_VAR = "TARBA_TIME";
 	
+	/**
+	 * Private constructor for the {@code Tarba} class.<br>
+	 * This constructor initializes the script by registering necessary NPC IDs.<br>
+	 * It sets up the start, talk, and first talk identifiers.
+	 */
 	private Tarba()
 	{
 		addStartNpc(TARBA);
@@ -46,6 +53,14 @@ public class Tarba extends Script
 		addFirstTalkId(TARBA);
 	}
 	
+	/**
+	 * Handles specific events triggered by an {@code Npc} and a {@code Player}.<br>
+	 * It manages teleportation logic based on a cooldown timer.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A string representing the result or a file path, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -62,15 +77,27 @@ public class Tarba extends Script
 			return "34134-02.htm";
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the filename of the initial dialogue window.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return The name of the HTML file to display as a {@code String}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34134-01.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Tarba} script.<br>
+	 * It initializes a new instance of the {@code Tarba} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Tarba();

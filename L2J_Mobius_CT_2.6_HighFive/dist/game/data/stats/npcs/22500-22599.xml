@@ -4378,6 +4378,9 @@
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
 			<param name="MoveArounding" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5961" level="1" /> <!-- Barrier Thunder Storm -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -4425,6 +4428,9 @@
 			<param name="IsAggressive" value="1" />
 			<param name="MovingAttack" value="0" />
 			<param name="MoveArounding" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5962" level="1" /> <!-- Air Defense Cannon -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -4775,13 +4781,12 @@
 				<group chance="70">
 					<item id="57" min="145170" max="290746" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="143.03729248046875">
-					<item id="6326" min="1" max="1" chance="0.1424" /> <!-- Sealed Majestic Necklace -->
-					<item id="6344" min="1" max="1" chance="20.8518" /> <!-- Sealed Majestic Necklace Beads -->
-					<item id="6327" min="1" max="1" chance="0.1899" /> <!-- Sealed Majestic Earring -->
-					<item id="6342" min="1" max="1" chance="32.2213" /> <!-- Sealed Majestic Earring Gemstone -->
-					<item id="6328" min="1" max="1" chance="0.2848" /> <!-- Sealed Majestic Ring -->
-					<item id="6346" min="1" max="1" chance="46.3098" /> <!-- Sealed Majestic Ring Gemstone -->
+				<group chance="76.7969970703125">
+					<item id="6326" min="1" max="1" chance="0.2651999890804291" /> <!-- Sealed Majestic Necklace -->
+					<item id="6344" min="1" max="1" chance="38.83729934692383" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6327" min="1" max="1" chance="0.35370001196861267" /> <!-- Sealed Majestic Earring -->
+					<item id="6342" min="1" max="1" chance="60.01340103149414" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6328" min="1" max="1" chance="0.5304999947547913" /> <!-- Sealed Majestic Ring -->
 				</group>
 				<group chance="43.712799072265625">
 					<item id="1879" min="15" max="45" chance="22.1665" /> <!-- Cokes -->
@@ -4791,6 +4796,9 @@
 					<item id="9629" min="1" max="1" chance="17.3477" /> <!-- Adamantine -->
 					<item id="6861" min="1" max="1" chance="7.0744" /> <!-- Recipe: Sealed Imperial Crusader Shield (60%) -->
 					<item id="14052" min="3" max="9" chance="16.625" /> <!-- Noble Enhancement Stone -->
+				</group>
+				<group chance="66.24030303955078">
+					<item id="6346" min="1" max="1" chance="100" /> <!-- Sealed Majestic Ring Gemstone -->
 				</group>
 			</drop>
 			<spoil>
@@ -4859,15 +4867,13 @@
 				<group chance="70">
 					<item id="57" min="263749" max="528002" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="188.85499572753906">
-					<item id="5313" min="1" max="1" chance="0.2166" /> <!-- Sealed Gauntlets of Nightmare -->
-					<item id="5514" min="1" max="1" chance="24.7834" /> <!-- Sealed Gauntlets of Nightmare Design -->
-					<item id="5314" min="1" max="1" chance="0.2166" /> <!-- Sealed Boots of Nightmare -->
-					<item id="5502" min="1" max="1" chance="24.7834" /> <!-- Sealed Boots of Nightmare Lining -->
-					<item id="5318" min="1" max="1" chance="0.2166" /> <!-- Sealed Majestic Gauntlets -->
-					<item id="5515" min="1" max="1" chance="24.7834" /> <!-- Sealed Majestic Gauntlets Design -->
-					<item id="5319" min="1" max="1" chance="0.2166" /> <!-- Sealed Majestic Boots -->
-					<item id="5503" min="1" max="1" chance="24.7834" /> <!-- Sealed Majestic Boots Lining -->
+				<group chance="95.24559783935547">
+					<item id="5313" min="1" max="1" chance="0.429500013589859" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5314" min="1" max="1" chance="0.429500013589859" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5318" min="1" max="1" chance="0.429500013589859" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="49.14099884033203" /> <!-- Sealed Majestic Gauntlets Design -->
+					<item id="5319" min="1" max="1" chance="0.429500013589859" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="49.14099884033203" /> <!-- Sealed Majestic Boots Lining -->
 				</group>
 				<group chance="39.315101623535156">
 					<item id="1879" min="168" max="504" chance="3.4966" /> <!-- Cokes -->
@@ -4878,6 +4884,12 @@
 					<item id="6863" min="1" max="1" chance="8.7512" /> <!-- Recipe: Sealed Imperial Crusader Helmet (60%) -->
 					<item id="14052" min="4" max="12" chance="22.0284" /> <!-- Noble Enhancement Stone -->
 					<item id="1345" min="2700" max="8100" chance="17.4052" /> <!-- Shining Arrow -->
+				</group>
+				<group chance="46.8046989440918">
+					<item id="5502" min="1" max="1" chance="100" /> <!-- Sealed Boots of Nightmare Lining -->
+				</group>
+				<group chance="46.8046989440918">
+					<item id="5514" min="1" max="1" chance="100" /> <!-- Sealed Gauntlets of Nightmare Design -->
 				</group>
 			</drop>
 			<spoil>

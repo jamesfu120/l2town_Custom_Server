@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to cancel a pending item crystallization process.<br>
+ * It allows the player to stop the transformation of an item into a crystal.
  * @author UnAfraid
  */
 public class RequestCrystallizeItemCancel extends ClientPacket

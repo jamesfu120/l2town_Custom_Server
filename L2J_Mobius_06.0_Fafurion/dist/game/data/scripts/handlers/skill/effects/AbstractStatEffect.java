@@ -38,6 +38,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class serves as a base for effects that modify character statistics.<br>
+ * It provides the foundation for applying {@code Stat} changes to an actor.<br>
+ * Subclasses should implement specific logic for how these modifiers are calculated and applied.
  * @author Sdw, Mobius
  */
 public abstract class AbstractStatEffect extends AbstractEffect
@@ -48,16 +51,38 @@ public abstract class AbstractStatEffect extends AbstractEffect
 	protected final StatModifierType _mode;
 	protected final List<Condition> _conditions = new ArrayList<>();
 	
+	/**
+	 * Creates a new instance of an abstract statistic effect.<br>
+	 * This constructor initializes the effect using a set of parameters and a specific {@code Stat}.<br>
+	 * It defaults to an additive modifier with no multiplier.
+	 * @param params The set of parameters used to configure the effect.
+	 * @param stat The {@code Stat} that this effect will modify.
+	 */
 	public AbstractStatEffect(StatSet params, Stat stat)
 	{
 		this(params, stat, stat, false);
 	}
 	
+	/**
+	 * Creates a new {@code AbstractStatEffect} with both multiplicative and additive stats.<br>
+	 * This constructor uses the default positive percentage for calculations.
+	 * @param params The set of parameters used to initialize the effect.
+	 * @param mulStat The stat that will be modified multiplicatively.
+	 * @param addStat The stat that will be modified additively.
+	 */
 	public AbstractStatEffect(StatSet params, Stat mulStat, Stat addStat)
 	{
 		this(params, mulStat, addStat, false);
 	}
 	
+	/**
+	 * Creates a new instance of an abstract stat effect with specific modifiers.<br>
+	 * This constructor initializes the stats, amount, and required conditions from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values like mode, amount, and weapon types.
+	 * @param mulStat The {@code Stat} to be modified by a multiplier.
+	 * @param addStat The {@code Stat} to be modified by an addition.
+	 * @param negativePercent A boolean that determines if the percentage amount should be treated as a negative value.
+	 */
 	public AbstractStatEffect(StatSet params, Stat mulStat, Stat addStat, boolean negativePercent)
 	{
 		_addStat = addStat;
@@ -141,6 +166,13 @@ public abstract class AbstractStatEffect extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a stat modification to a specific creature.<br>
+	 * This method checks all required conditions before applying the effect.<br>
+	 * It modifies either an additive or percentage stat based on the defined mode.
+	 * @param effected The {@code Creature} that will receive the stat change.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

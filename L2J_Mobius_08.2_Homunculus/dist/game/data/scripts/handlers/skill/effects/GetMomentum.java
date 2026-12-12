@@ -32,23 +32,46 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of momentum to a creature.<br>
+ * This effect modifies specific stats based on skill mechanics.<br>
+ * It ensures that the {@code Creature} receives the correct momentum values.
  * @author Sdw, Mobius
  */
 public class GetMomentum extends AbstractEffect
 {
 	private static int _ticks;
 	
+	/**
+	 * Initializes the momentum effect with specific parameters.<br>
+	 * This constructor sets the duration of the effect based on the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing configuration values like ticks.
+	 */
 	public GetMomentum(StatSet params)
 	{
 		_ticks = params.getInt("ticks", 0);
 	}
 	
+	/**
+	 * Retrieves the current number of ticks for this effect.<br>
+	 * This value is stored in the {@code _ticks} field.
+	 * @return The current tick count as an {@code int}.
+	 */
 	@Override
 	public int getTicks()
 	{
 		return _ticks;
 	}
 	
+	/**
+	 * Handles the logic that occurs during each tick of this effect.<br>
+	 * It updates the momentum charges for a {@code Player}.<br>
+	 * It sends system messages to notify the player of their current charge status.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used for the action, if any.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

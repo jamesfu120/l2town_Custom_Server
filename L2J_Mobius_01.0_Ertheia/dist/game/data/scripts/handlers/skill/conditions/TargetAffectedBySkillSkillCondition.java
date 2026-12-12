@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a target is currently affected by a specific skill.<br>
+ * This condition validates whether the {@code Creature} has an active buff or debuff from the specified {@code Skill}.
  * @author Mobius
  */
 public class TargetAffectedBySkillSkillCondition implements ISkillCondition
@@ -35,12 +37,26 @@ public class TargetAffectedBySkillSkillCondition implements ISkillCondition
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new condition to check if a target is affected by a specific skill.<br>
+	 * This constructor initializes the required skill ID and level from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public TargetAffectedBySkillSkillCondition(StatSet params)
 	{
 		_skillId = params.getInt("skillId", -1);
 		_skillLevel = params.getInt("skillLevel", -1);
 	}
 	
+	/**
+	 * Checks if the target is currently affected by a specific skill.<br>
+	 * It verifies that the target is a {@code Creature}.<br>
+	 * The check also ensures the skill level meets the required minimum.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} that is the potential target.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

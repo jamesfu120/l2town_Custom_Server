@@ -26,9 +26,12 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
+import quests.Q00134_TempleMissionary.Q00134_TempleMissionary;
+import quests.Q00135_TempleExecutor.Q00135_TempleExecutor;
+
 /**
  * Temple Champion - 1 (137)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q00137_TempleChampionPart1 extends Quest
 {
@@ -73,6 +76,11 @@ public class Q00137_TempleChampionPart1 extends Quest
 		{
 			case "30070-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 35) || !hasFinishedTempleQuests(player))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -88,13 +96,18 @@ public class Q00137_TempleChampionPart1 extends Quest
 			}
 			case "30070-08.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.unset("talk");
 				qs.setCond(2, true);
 				break;
 			}
 			case "30070-16.html":
 			{
-				if (qs.isCond(3) && hasQuestItems(player, EXECUTOR) && hasQuestItems(player, MISSIONARY))
+				if (qs.isCond(3))
 				{
 					takeItems(player, EXECUTOR, -1);
 					takeItems(player, MISSIONARY, -1);
@@ -187,11 +200,23 @@ public class Q00137_TempleChampionPart1 extends Quest
 			}
 			default:
 			{
-				htmltext = ((player.getLevel() >= 35) && hasQuestItems(player, EXECUTOR, MISSIONARY)) ? "30070-01.htm" : "30070-00.html";
+				htmltext = ((player.getLevel() >= 35) && hasFinishedTempleQuests(player)) ? "30070-01.htm" : "30070-00.html";
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean hasFinishedTempleQuests(Player player)
+	{
+		final QuestState missionary = player.getQuestState(Q00134_TempleMissionary.class.getSimpleName());
+		if ((missionary == null) || !missionary.isCompleted())
+		{
+			return false;
+		}
+		
+		final QuestState executor = player.getQuestState(Q00135_TempleExecutor.class.getSimpleName());
+		return (executor != null) && executor.isCompleted();
 	}
 }

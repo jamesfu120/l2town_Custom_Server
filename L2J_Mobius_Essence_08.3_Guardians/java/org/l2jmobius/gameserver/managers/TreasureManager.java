@@ -31,17 +31,32 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
+/**
+ * Manages the logic and data for treasures within the game world.<br>
+ * This class handles the creation, retrieval, and updates of treasure objects.
+ */
 public class TreasureManager
 {
 	private static final Logger LOGGER = Logger.getLogger(TreasureManager.class.getName());
 	
 	private static final String TREASURE_MANAGER_NEXT_RUN_VAR = "TREASURE_MANAGER_NEXT_RUN";
 	
+	/**
+	 * Initializes a new instance of the {@code TreasureManager}.<br>
+	 * This constructor sets up the initial state for treasure management.<br>
+	 * It calls the {@code nextDate()} method to prepare the first run date.
+	 */
 	public TreasureManager()
 	{
 		nextDate();
 	}
 	
+	/**
+	 * Updates the treasure amounts for all castles.<br>
+	 * This method fetches dynamic treasury values from the database.<br>
+	 * It adds these values to the corresponding {@code Castle} objects.<br>
+	 * Finally, it resets the treasury values and calls {@code nextDate()}.
+	 */
 	private void updateTreasure()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -80,6 +95,11 @@ public class TreasureManager
 		nextDate();
 	}
 	
+	/**
+	 * Calculates the time for the next treasure update.<br>
+	 * It checks if a previous run has occurred.<br>
+	 * It schedules the {@code updateTreasure} method using {@code ThreadPool}.
+	 */
 	private void nextDate()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -105,12 +125,18 @@ public class TreasureManager
 		}
 		else
 		{
-			long next = GlobalVariablesManager.getInstance().getLong(TREASURE_MANAGER_NEXT_RUN_VAR);
+			final long next = GlobalVariablesManager.getInstance().getLong(TREASURE_MANAGER_NEXT_RUN_VAR);
 			ThreadPool.schedule(this::updateTreasure, next - System.currentTimeMillis());
 			// LOGGER.info("Next TreasureManager run " + new Date(next));
 		}
 	}
 	
+	/**
+	 * Provides the global instance of the {@code TreasureManager}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access treasure management features throughout the server.
+	 * @return The single active instance of {@code TreasureManager}.
+	 */
 	public static TreasureManager getInstance()
 	{
 		return TreasureManager.SingletonHolder.INSTANCE;

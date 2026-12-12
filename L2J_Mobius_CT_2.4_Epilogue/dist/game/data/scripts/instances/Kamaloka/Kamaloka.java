@@ -26,7 +26,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.logging.Level;
 
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -36,16 +36,18 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
-import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * This class handles the logic for the {@code Kamaloka} instance.<br>
+ * It manages world events, NPC spawns, and player interactions within this specific zone.
+ */
 public class Kamaloka extends InstanceScript
 {
 	/*
@@ -53,16 +55,6 @@ public class Kamaloka extends InstanceScript
 	 */
 	private static final int RESET_HOUR = 6;
 	private static final int RESET_MIN = 30;
-	
-	/*
-	 * Time after which instance without players will be destroyed Default: 5 minutes
-	 */
-	private static final int EMPTY_DESTROY_TIME = 5;
-	
-	/*
-	 * Time to destroy instance (and eject players away) after boss defeat Default: 5 minutes
-	 */
-	private static final int EXIT_TIME = 5;
 	
 	/*
 	 * Maximum level difference between players level and kamaloka level Default: 5
@@ -311,9 +303,7 @@ public class Kamaloka extends InstanceScript
 			{18144, -174821, -10648}}
 	};
 	
-	// miniboss info
-	// skill is casted on the boss when miniboss is defeated
-	// npcId, x, y, z, skill id, skill level
+	// Cast the miniboss's info skill on the boss when the miniboss is defeated using the provided NPC ID, coordinates, skill ID, and skill level.
 	/*
 	 * Miniboss information, null if miniboss not spawned Skill is casted on the boss when miniboss is defeated Default: 5701 (decrease patk) npcId, x, y, z, skillId, skillLevel
 	 */
@@ -385,18 +375,14 @@ public class Kamaloka extends InstanceScript
 		31340
 	};
 	
-	protected class KamaWorld extends InstanceWorld
+	/**
+	 * Initializes the {@code Kamaloka} instance script.<br>
+	 * Sets up required NPCs and talk IDs for the instance.<br>
+	 * Configures kill events for various rooms and bosses.
+	 */
+	public Kamaloka()
 	{
-		public int index; // 0-18 index of the kama type in arrays
-		public int shaman = 0; // objectId of the shaman
-		public List<Spawn> firstRoom; // list of the spawns in the first room (excluding shaman)
-		public List<Integer> secondRoom; // list of objectIds mobs in the second room
-		public int miniBoss = 0; // objectId of the miniboss
-		public Npc boss = null; // boss
-	}
-	
-	private Kamaloka()
-	{
+		super(TEMPLATE_IDS);
 		addFirstTalkId(TELEPORTER);
 		addTalkId(TELEPORTER);
 		for (int cap : CAPTAINS)
@@ -443,10 +429,12 @@ public class Kamaloka extends InstanceScript
 	}
 	
 	/**
-	 * Check if party with player as leader allowed to enter
-	 * @param player party leader
-	 * @param index (0-18) index of the kamaloka in arrays
-	 * @return true if party allowed to enter
+	 * Validates if a party meets the requirements to enter a specific instance.<br>
+	 * It checks if the player is the leader and if all members are nearby.<br>
+	 * The method also verifies level differences and cooldown timers.
+	 * @param player The {@code Player} requesting entry.
+	 * @param index The index of the instance being accessed.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	private static boolean checkPartyConditions(Player player, int index)
 	{
@@ -477,7 +465,7 @@ public class Kamaloka extends InstanceScript
 		final int level = LEVEL[index];
 		
 		// and client name
-		final String instanceName = InstanceManager.getInstance().getInstanceIdName(TEMPLATE_IDS[index]);
+		final String instanceName = InstanceManager.getInstance().getInstanceName(TEMPLATE_IDS[index]);
 		Map<Integer, Long> instanceTimes;
 		
 		// for each party member
@@ -502,20 +490,19 @@ public class Kamaloka extends InstanceScript
 			}
 			
 			// get instances reenter times for player
-			instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(partyMember.getObjectId());
+			instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(partyMember);
 			if (instanceTimes != null)
 			{
 				for (Entry<Integer, Long> entry : instanceTimes.entrySet())
 				{
 					// find instance with same name (kamaloka or labyrinth)
-					// TODO: Zoey76: Don't use instance name, use other system.
-					if (!instanceName.equals(InstanceManager.getInstance().getInstanceIdName(entry.getKey())))
+					if (!instanceName.equals(InstanceManager.getInstance().getInstanceName(entry.getKey().intValue())))
 					{
 						continue;
 					}
 					
 					// if found instance still can't be reentered - exit
-					if (System.currentTimeMillis() < entry.getValue())
+					if (System.currentTimeMillis() < entry.getValue().longValue())
 					{
 						final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
 						sm.addPcName(partyMember);
@@ -530,39 +517,32 @@ public class Kamaloka extends InstanceScript
 	}
 	
 	/**
-	 * Removing all buffs from player and pet except BUFFS_WHITELIST
-	 * @param creature player
+	 * Removes specific buffs from a {@code Creature}.<br>
+	 * It checks if the buff is not on the whitelist and does not stay after death.<br>
+	 * This method also removes buffs from a player's summon if one exists.
+	 * @param creature The {@code Creature} to clear buffs from.
 	 */
 	private void removeBuffs(Creature creature)
 	{
-		final Function<BuffInfo, Boolean> removeBuffs = info ->
-		{
-			if ((info != null) && !info.getSkill().isStayAfterDeath() && (Arrays.binarySearch(BUFFS_WHITELIST, info.getSkill().getId()) < 0))
-			{
-				info.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, info.getSkill());
-				return true;
-			}
-			
-			return false;
-		};
-		
-		creature.getEffectList().forEach(removeBuffs, false);
+		final Predicate<BuffInfo> removeBuffs = info -> (info != null) && !info.getSkill().isStayAfterDeath() && (Arrays.binarySearch(BUFFS_WHITELIST, info.getSkill().getId()) < 0);
+		creature.getEffectList().stopEffects(removeBuffs, true, true);
 		if (creature.isPlayer())
 		{
 			final Player player = creature.asPlayer();
 			if (player.hasSummon())
 			{
-				player.getSummon().getEffectList().forEach(removeBuffs, false);
+				player.getSummon().getEffectList().stopEffects(removeBuffs, true, true);
 			}
 		}
 	}
 	
 	/**
-	 * Handling enter of the players into kamaloka
-	 * @param player party leader
-	 * @param index (0-18) kamaloka index in arrays
+	 * Handles the logic for a player entering a Kamaloka instance.<br>
+	 * It validates entry conditions and manages instance creation or teleportation.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @param index The specific instance index used to retrieve configuration data.
 	 */
-	private synchronized void enterKamalokaInstance(Player player, int index)
+	private synchronized void enterInstance(Player player, int index)
 	{
 		int templateId;
 		try
@@ -576,20 +556,20 @@ public class Kamaloka extends InstanceScript
 		}
 		
 		// check for existing instances for this player
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		Instance world = player.getInstanceWorld();
 		
 		// player already in the instance
 		if (world != null)
 		{
 			// but not in kamaloka
-			if (!(world instanceof KamaWorld) || (world.getTemplateId() != templateId))
+			if ((player.getInstanceId() == 0) || (world.getTemplateId() != templateId))
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return;
 			}
 			
 			// check for level difference again on reenter
-			if (Math.abs(player.getLevel() - LEVEL[((KamaWorld) world).index]) > MAX_LEVEL_DIFFERENCE)
+			if (Math.abs(player.getLevel() - LEVEL[world.getParameters().getInt("index", 0)]) > MAX_LEVEL_DIFFERENCE)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(player);
@@ -598,11 +578,11 @@ public class Kamaloka extends InstanceScript
 			}
 			
 			// check what instance still exist
-			final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+			final Instance inst = InstanceManager.getInstance().getInstance(world.getId());
 			if (inst != null)
 			{
 				removeBuffs(player);
-				teleportPlayer(player, TELEPORTS[index], world.getInstanceId());
+				player.teleToLocation(TELEPORTS[index], world);
 			}
 			return;
 		}
@@ -613,27 +593,18 @@ public class Kamaloka extends InstanceScript
 			return;
 		}
 		
-		// Creating new instanceWorld, using our instanceId and templateId
-		world = new KamaWorld();
-		final Instance instance = InstanceManager.getInstance().createDynamicInstance(templateId);
-		world.setInstance(instance);
-		
-		// set return location
-		instance.setExitLoc(new Location(player));
-		
-		// disable summon friend into instance
-		instance.setAllowSummon(false);
+		// Creating instance
+		world = InstanceManager.getInstance().createInstance(templateId, player);
 		
 		// set duration and empty destroy time
-		instance.setDuration(DURATION[index] * 60000);
-		instance.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000);
+		world.setDuration(DURATION[index]);
 		
 		// set index for easy access to the arrays
-		((KamaWorld) world).index = index;
-		InstanceManager.getInstance().addWorld(world);
+		world.setParameter("index", index);
+		world.setStatus(0);
 		
 		// spawn npcs
-		spawnKama((KamaWorld) world);
+		spawnKama(world);
 		
 		// and finally teleport party into instance
 		final Party party = player.getParty();
@@ -641,90 +612,50 @@ public class Kamaloka extends InstanceScript
 		{
 			world.addAllowed(partyMember);
 			removeBuffs(partyMember);
-			teleportPlayer(partyMember, TELEPORTS[index], world.getInstanceId());
+			partyMember.teleToLocation(TELEPORTS[index], world);
 		}
 	}
 	
 	/**
-	 * Called on instance finish and handles reenter time for instance
-	 * @param world instanceWorld
+	 * Spawns all necessary NPCs and entities for the Kamaloka instance.<br>
+	 * This method populates the first room, second room, miniboss, and boss based on the instance index.<br>
+	 * It also handles the placement of the escape teleporter.
+	 * @param world The {@code Instance} where the mobs will be spawned.
 	 */
-	@Override
-	protected void finishInstance(InstanceWorld world)
-	{
-		if (world instanceof KamaWorld)
-		{
-			final Calendar reenter = Calendar.getInstance();
-			reenter.set(Calendar.MINUTE, RESET_MIN);
-			
-			// if time is >= RESET_HOUR - roll to the next day
-			if (reenter.get(Calendar.HOUR_OF_DAY) >= RESET_HOUR)
-			{
-				reenter.add(Calendar.DATE, 1);
-			}
-			
-			reenter.set(Calendar.HOUR_OF_DAY, RESET_HOUR);
-			
-			final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_FROM_HERE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_ENTRY_POSSIBLE_TIME_WITH_THE_COMMAND_INSTANCEZONE);
-			sm.addInstanceName(world.getTemplateId());
-			
-			// set instance reenter time for all allowed players
-			for (Player plr : world.getAllowed())
-			{
-				if (plr != null)
-				{
-					InstanceManager.getInstance().setInstanceTime(plr.getObjectId(), world.getTemplateId(), reenter.getTimeInMillis());
-					if (plr.isOnline())
-					{
-						plr.sendPacket(sm);
-					}
-				}
-			}
-			
-			// destroy instance after EXIT_TIME
-			final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-			inst.setDuration(EXIT_TIME * 60000);
-			inst.setEmptyDestroyTime(0);
-		}
-	}
-	
-	/**
-	 * Spawn all NPCs in kamaloka
-	 * @param world instanceWorld
-	 */
-	private void spawnKama(KamaWorld world)
+	private void spawnKama(Instance world)
 	{
 		int[] npcs;
 		int[][] spawns;
 		Npc npc;
-		final int index = world.index;
+		final int index = world.getParameters().getInt("index");
 		
 		// first room
 		npcs = FIRST_ROOM[index];
 		spawns = FIRST_ROOM_SPAWNS[index];
 		if (npcs != null)
 		{
-			world.firstRoom = new ArrayList<>(spawns.length - 1);
+			final List<Spawn> firstRoom = new ArrayList<>(spawns.length - 1);
 			final int shaman = getRandom(spawns.length); // random position for shaman
 			for (int i = 0; i < spawns.length; i++)
 			{
 				if (i == shaman)
 				{
 					// stealth shaman use same npcId as other mobs
-					npc = addSpawn(STEALTH_SHAMAN ? npcs[1] : npcs[0], spawns[i][0], spawns[i][1], spawns[i][2], 0, false, 0, false, world.getInstanceId());
-					world.shaman = npc.getObjectId();
+					npc = addSpawn(STEALTH_SHAMAN ? npcs[1] : npcs[0], spawns[i][0], spawns[i][1], spawns[i][2], 0, false, 0, false, world.getId());
+					world.setParameter("shaman", npc.getObjectId());
 				}
 				else
 				{
-					npc = addSpawn(npcs[1], spawns[i][0], spawns[i][1], spawns[i][2], 0, false, 0, false, world.getInstanceId());
+					npc = addSpawn(npcs[1], spawns[i][0], spawns[i][1], spawns[i][2], 0, false, 0, false, world.getId());
 					final Spawn spawn = npc.getSpawn();
 					spawn.setRespawnDelay(FIRST_ROOM_RESPAWN_DELAY);
 					spawn.setAmount(1);
 					spawn.startRespawn();
-					world.firstRoom.add(spawn); // store mobs spawns
+					firstRoom.add(spawn); // store mobs spawns
 				}
 				
-				npc.setRandomWalking(false);
+				world.setParameter("firstRoom", firstRoom);
+				npc.setRandomWalking(true);
 			}
 		}
 		
@@ -733,37 +664,44 @@ public class Kamaloka extends InstanceScript
 		spawns = SECOND_ROOM_SPAWNS[index];
 		if (npcs != null)
 		{
-			world.secondRoom = new ArrayList<>(spawns.length);
+			final List<Integer> secondRoom = new ArrayList<>(spawns.length);
 			for (int[] spawn : spawns)
 			{
-				npc = addSpawn(npcs[0], spawn[0], spawn[1], spawn[2], 0, false, 0, false, world.getInstanceId());
-				npc.setRandomWalking(false);
-				world.secondRoom.add(npc.getObjectId());
+				npc = addSpawn(npcs[0], spawn[0], spawn[1], spawn[2], 0, false, 0, false, world.getId());
+				npc.setRandomWalking(true);
+				secondRoom.add(npc.getObjectId());
 			}
+			
+			world.setParameter("secondRoom", secondRoom);
 		}
 		
 		// miniboss
 		if (MINIBOSS[index] != null)
 		{
-			npc = addSpawn(MINIBOSS[index][0], MINIBOSS[index][1], MINIBOSS[index][2], MINIBOSS[index][3], 0, false, 0, false, world.getInstanceId());
-			npc.setRandomWalking(false);
-			world.miniBoss = npc.getObjectId();
+			npc = addSpawn(MINIBOSS[index][0], MINIBOSS[index][1], MINIBOSS[index][2], MINIBOSS[index][3], 0, false, 0, false, world.getId());
+			npc.setRandomWalking(true);
+			world.setParameter("miniBoss", npc.getObjectId());
 		}
 		
 		// escape teleporter
 		if (TELEPORTERS[index] != null)
 		{
-			addSpawn(TELEPORTER, TELEPORTERS[index][0], TELEPORTERS[index][1], TELEPORTERS[index][2], 0, false, 0, false, world.getInstanceId());
+			addSpawn(TELEPORTER, TELEPORTERS[index][0], TELEPORTERS[index][1], TELEPORTERS[index][2], 0, false, 0, false, world.getId());
 		}
 		
 		// boss
-		npc = addSpawn(BOSS[index][0], BOSS[index][1], BOSS[index][2], BOSS[index][3], 0, false, 0, false, world.getInstanceId());
-		npc.asMonster().setOnKillDelay(100);
-		world.boss = npc;
+		npc = addSpawn(BOSS[index][0], BOSS[index][1], BOSS[index][2], BOSS[index][3], 0, false, 0, false, world.getId());
+		world.setParameter("boss", npc);
 	}
 	
 	/**
-	 * Handles only player's enter, single parameter - integer kamaloka index
+	 * Handles specific events triggered within the instance.<br>
+	 * This method parses an event ID to enter a specific room.<br>
+	 * It ensures that the {@code npc} object is not {@code null}.
+	 * @param event The unique identifier for the event, such as a room index.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return Always returns {@code null}.
 	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
@@ -772,7 +710,7 @@ public class Kamaloka extends InstanceScript
 		{
 			try
 			{
-				enterKamalokaInstance(player, Integer.parseInt(event));
+				enterInstance(player, Integer.parseInt(event));
 			}
 			catch (Exception e)
 			{
@@ -784,7 +722,13 @@ public class Kamaloka extends InstanceScript
 	}
 	
 	/**
-	 * Talk with captains and using of the escape teleporter
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * If the NPC is the teleporter, it checks if the player is the party leader.<br>
+	 * It then ejects all valid party members from the current instance world.<br>
+	 * Otherwise, it returns the dialogue file for the specific NPC.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A string representing the dialogue file or {@code null}.
 	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
@@ -792,22 +736,24 @@ public class Kamaloka extends InstanceScript
 		final int npcId = npc.getId();
 		if (npcId == TELEPORTER)
 		{
-			final Party party = player.getParty();
-			
-			// only party leader can talk with escape teleporter
-			if ((party != null) && party.isLeader(player))
+			final Instance world = npc.getInstanceWorld();
+			if (world != null)
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-				if ((world instanceof KamaWorld) && world.isAllowed(player))
+				final Party party = player.getParty();
+				
+				// only party leader can talk with escape teleporter
+				if ((party != null) && party.isLeader(player))
 				{
-					final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-					
-					// teleports entire party away
-					for (Player partyMember : party.getMembers())
+					// party members must be in the instance
+					if (world.isAllowed(player))
 					{
-						if ((partyMember != null) && (partyMember.getInstanceId() == world.getInstanceId()))
+						// teleports entire party away
+						for (Player partyMember : party.getMembers())
 						{
-							teleportPlayer(partyMember, inst.getExitLoc(), 0);
+							if ((partyMember != null) && (partyMember.getInstanceId() == world.getId()))
+							{
+								partyMember.getInstanceWorld().ejectPlayer(partyMember);
+							}
 						}
 					}
 				}
@@ -822,7 +768,12 @@ public class Kamaloka extends InstanceScript
 	}
 	
 	/**
-	 * Only escape teleporters first talk handled
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is a teleporter.<br>
+	 * It returns different HTML files based on whether the {@code Player} is the party leader.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} containing the path to the dialogue file, or {@code null}.
 	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
@@ -840,61 +791,78 @@ public class Kamaloka extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks if the killed entity was a shaman, mini-boss, or main boss.<br>
+	 * It updates instance parameters and applies specific skills to the boss based on progress.<br>
+	 * If the main boss is defeated, it finishes the instance and sets the re-entry penalty.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Whether the killed entity was a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpWorld instanceof KamaWorld)
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
 		{
-			final KamaWorld world = (KamaWorld) tmpWorld;
 			final int objectId = npc.getObjectId();
 			
-			// first room was spawned ? is shaman killed ?
-			if ((world.firstRoom != null) && (world.shaman != 0) && (world.shaman == objectId))
+			// first room was spawned ?
+			if (world.getParameters().getList("firstRoom", Spawn.class) != null)
 			{
-				world.shaman = 0;
-				
-				// stop respawn of the minions
-				for (Spawn spawn : world.firstRoom)
+				// is shaman killed ?
+				final int shamanVal = world.getParameters().getInt("shaman", 0);
+				if ((shamanVal != 0) && (shamanVal == objectId))
 				{
-					if (spawn != null)
+					world.setParameter("shaman", 0);
+					
+					// stop respawn of the minions
+					for (Spawn spawn : world.getParameters().getList("firstRoom", Spawn.class))
 					{
-						spawn.stopRespawn();
-					}
-				}
-				
-				world.firstRoom.clear();
-				world.firstRoom = null;
-				if (world.boss != null)
-				{
-					final int skillId = FIRST_ROOM[world.index][2];
-					final int skillLevel = FIRST_ROOM[world.index][3];
-					if ((skillId != 0) && (skillLevel != 0))
-					{
-						final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
-						if (skill != null)
+						if (spawn != null)
 						{
-							skill.applyEffects(world.boss, world.boss);
+							spawn.stopRespawn();
 						}
 					}
+					
+					world.getParameters().remove("firstRoom");
+					
+					final Npc bossObj = world.getParameters().getObject("boss", Npc.class);
+					if (bossObj != null)
+					{
+						final int index = world.getParameters().getInt("index");
+						final int skillId = FIRST_ROOM[index][2];
+						final int skillLevel = FIRST_ROOM[index][3];
+						if ((skillId != 0) && (skillLevel != 0))
+						{
+							final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
+							if (skill != null)
+							{
+								skill.applyEffects(bossObj, bossObj);
+							}
+						}
+					}
+					
+					return;
 				}
-				return;
 			}
 			
 			// second room was spawned ?
-			if (world.secondRoom != null)
+			final List<Integer> secondRoomList = world.getParameters().getList("secondRoom", Integer.class);
+			if (secondRoomList != null)
 			{
 				boolean all = true;
 				
 				// check for all mobs in the second room
-				for (int i = 0; i < world.secondRoom.size(); i++)
+				for (int i = 0; i < secondRoomList.size(); i++)
 				{
 					// found killed now mob
-					if (world.secondRoom.get(i) == objectId)
+					if (secondRoomList.get(i) == objectId)
 					{
-						world.secondRoom.set(i, 0);
+						secondRoomList.set(i, 0);
 					}
-					else if (world.secondRoom.get(i) != 0)
+					else if (secondRoomList.get(i) != 0)
 					{
 						all = false;
 					}
@@ -903,60 +871,95 @@ public class Kamaloka extends InstanceScript
 				// all mobs killed ?
 				if (all)
 				{
-					world.secondRoom.clear();
-					world.secondRoom = null;
-					if (world.boss != null)
+					world.getParameters().remove("secondRoom");
+					
+					final Npc bossObj2 = world.getParameters().getObject("boss", Npc.class);
+					if (bossObj2 != null)
 					{
-						final int skillId = SECOND_ROOM[world.index][1];
-						final int skillLevel = SECOND_ROOM[world.index][2];
-						if ((skillId != 0) && (skillLevel != 0))
+						final int index2 = world.getParameters().getInt("index");
+						final int skillId2 = SECOND_ROOM[index2][1];
+						final int skillLevel2 = SECOND_ROOM[index2][2];
+						if ((skillId2 != 0) && (skillLevel2 != 0))
 						{
-							final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
-							if (skill != null)
+							final Skill skill2 = SkillData.getInstance().getSkill(skillId2, skillLevel2);
+							if (skill2 != null)
 							{
-								skill.applyEffects(world.boss, world.boss);
+								skill2.applyEffects(bossObj2, bossObj2);
 							}
 						}
 					}
+					
 					return;
 				}
 			}
 			
 			// miniboss spawned ?
-			if ((world.miniBoss != 0) && (world.miniBoss == objectId))
+			final int miniBossVal = world.getParameters().getInt("miniBoss", 0);
+			if ((miniBossVal != 0) && (miniBossVal == objectId))
 			{
-				world.miniBoss = 0;
-				if (world.boss != null)
+				world.setParameter("miniBoss", 0);
+				final Npc bossObj3 = world.getParameters().getObject("boss", Npc.class);
+				if (bossObj3 != null)
 				{
-					final int skillId = MINIBOSS[world.index][4];
-					final int skillLevel = MINIBOSS[world.index][5];
-					if ((skillId != 0) && (skillLevel != 0))
+					final int index3 = world.getParameters().getInt("index");
+					final int skillId3 = MINIBOSS[index3][4];
+					final int skillLevel3 = MINIBOSS[index3][5];
+					if ((skillId3 != 0) && (skillLevel3 != 0))
 					{
-						final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
-						if (skill != null)
+						final Skill skill3 = SkillData.getInstance().getSkill(skillId3, skillLevel3);
+						if (skill3 != null)
 						{
-							skill.applyEffects(world.boss, world.boss);
+							skill3.applyEffects(bossObj3, bossObj3);
 						}
 					}
 				}
+				
 				return;
 			}
 			
 			// boss was killed, finish instance
-			if ((world.boss != null) && (world.boss == npc))
+			final Object bossObj4 = world.getParameters().getObject("boss", Npc.class);
+			if ((bossObj4 != null) && (bossObj4 == npc))
 			{
-				world.boss = null;
-				finishInstance(world);
+				world.getParameters().remove("boss");
+				
+				final Calendar reenter = Calendar.getInstance();
+				reenter.set(Calendar.MINUTE, RESET_MIN);
+				
+				// if time is >= RESET_HOUR - roll to the next day
+				if (reenter.get(Calendar.HOUR_OF_DAY) >= RESET_HOUR)
+				{
+					reenter.add(Calendar.DATE, 1);
+				}
+				
+				reenter.set(Calendar.HOUR_OF_DAY, RESET_HOUR);
+				
+				final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_FROM_HERE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_ENTRY_POSSIBLE_TIME_WITH_THE_COMMAND_INSTANCEZONE);
+				sm.addInstanceName(world.getTemplateId());
+				
+				// set instance reenter time for all allowed players
+				for (Player plr : world.getAllowed())
+				{
+					if (plr != null)
+					{
+						InstanceManager.getInstance().setReenterPenalty(plr.getObjectId(), world.getTemplateId(), reenter.getTimeInMillis());
+						if (plr.isOnline())
+						{
+							plr.sendPacket(sm);
+						}
+					}
+				}
+				
+				world.finishInstance();
 			}
 		}
 	}
 	
-	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
-	{
-		// Managed by script.
-	}
-	
+	/**
+	 * This method serves as the entry point for the {@code Kamaloka} script.<br>
+	 * It initializes a new instance of the {@code Kamaloka} class.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Kamaloka();

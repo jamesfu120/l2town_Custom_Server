@@ -1,27 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/SellBuffData.xsd">
-	<!-- ISS Buffs -->
-	<skill id="11517" /> <!-- Horn Melody -->
-	<skill id="11518" /> <!-- Drum Melody -->
-	<skill id="11519" /> <!-- Pipe Organ Melody -->
-	<skill id="11520" /> <!-- Guitar Melody -->
-	<skill id="11521" /> <!-- Harp Melody -->
-	<skill id="11522" /> <!-- Lute Melody -->
-	<skill id="11565" /> <!-- Elemental Resistance -->
-	<skill id="11566" /> <!-- Holy Attack Resistance -->
-	<skill id="11567" /> <!-- Mental Attack Resistance -->
-	<skill id="11523" /> <!-- Knight's Harmony -->
-	<skill id="11524" /> <!-- Warrior's Harmony -->
-	<skill id="11525" /> <!-- Wizard's Harmony -->
-	<skill id="11529" /> <!-- Prevailing Sonata -->
-	<skill id="11530" /> <!-- Daring Sonata -->
-	<skill id="11532" /> <!-- Refreshing Sonata -->
-	<skill id="11607" /> <!-- Prevailing Song -->
-	<skill id="11608" /> <!-- Daring Song -->
-	<skill id="11609" /> <!-- Refreshing Song -->
-	<skill id="11610" /> <!-- Prevailing Dance -->
-	<skill id="11611" /> <!-- Daring Dance -->
-	<skill id="11612" /> <!-- Refreshing Dance -->
 	<!-- Old Buffs -->
 	<skill id="1232" /> <!-- Blazing Skin -->
 	<skill id="1003" /> <!-- Pa'agrian Gift -->
@@ -32,11 +10,7 @@
 	<skill id="1004" /> <!-- The Wisdom of Pa'agrio -->
 	<skill id="1261" /> <!-- Rage of Pa'agrio -->
 	<skill id="1249" /> <!-- The Vision of Pa'agrio -->
-	<skill id="1563" /> <!-- Fury of Pa'agrio -->
 	<skill id="1282" /> <!-- Pa'agrian Haste -->
-	<skill id="1536" /> <!-- Combat of Pa'agrio -->
-	<skill id="1538" /> <!-- Condition of Pa'agrio -->
-	<skill id="1537" /> <!-- Critical of Pa'agrio -->
 	<skill id="1416" /> <!-- Pa'agrio's Fist -->
 	<skill id="1414" /> <!-- Victory of Pa'agrio -->
 	<skill id="1006" /> <!-- Chant of Fire -->
@@ -46,7 +20,6 @@
 	<skill id="1252" /> <!-- Chant of Evasion -->
 	<skill id="1308" /> <!-- Chant of Predator -->
 	<skill id="1253" /> <!-- Chant of Rage -->
-	<skill id="1562" /> <!-- Chant of Berserker -->
 	<skill id="1309" /> <!-- Chant of Eagle -->
 	<skill id="1251" /> <!-- Chant of Fury -->
 	<skill id="1391" /> <!-- Earth Chant -->
@@ -92,17 +65,11 @@
 	<skill id="1542" /> <!-- Counter Critical -->
 	<skill id="1356" /> <!-- Prophecy of Fire -->
 	<skill id="828" /> <!-- Case Harden -->
-	<skill id="830" /> <!-- Embroider -->
-	<skill id="829" /> <!-- Hard Tanning -->
-	<skill id="827" /> <!-- Restring -->
-	<skill id="825" /> <!-- Sharp Edge -->
 	<skill id="826" /> <!-- Spike -->
 	<skill id="1238" /> <!-- Freezing Skin -->
 	<skill id="1059" /> <!-- Empower -->
 	<skill id="1268" /> <!-- Vampiric Rage -->
 	<skill id="1357" /> <!-- Prophecy of Wind -->
-	<skill id="307" /> <!-- Dance of Aqua Guard -->
-	<skill id="309" /> <!-- Dance of Earth Guard -->
 	<skill id="311" /> <!-- Dance of Protection -->
 	<skill id="276" /> <!-- Dance of Concentration -->
 	<skill id="273" /> <!-- Dance of the Mystic -->
@@ -113,23 +80,21 @@
 	<skill id="310" /> <!-- Dance of the Vampire -->
 	<skill id="271" /> <!-- Dance of the Warrior -->
 	<skill id="365" /> <!-- Dance of Siren -->
-	<skill id="530" /> <!-- Dance of Alignment -->
 	<skill id="915" /> <!-- Dance of Berserker -->
 	<skill id="264" /> <!-- Song of Earth -->
-	<skill id="306" /> <!-- Song of Flame Guard -->
 	<skill id="269" /> <!-- Song of Hunter -->
 	<skill id="270" /> <!-- Song of Invocation -->
 	<skill id="265" /> <!-- Song of Life -->
-	<skill id="308" /> <!-- Song of Storm Guard -->
 	<skill id="305" /> <!-- Song of Vengeance -->
 	<skill id="304" /> <!-- Song of Vitality -->
 	<skill id="267" /> <!-- Song of Warding -->
 	<skill id="266" /> <!-- Song of Water -->
 	<skill id="268" /> <!-- Song of Wind -->
 	<skill id="364" /> <!-- Song of Champion -->
-	<skill id="363" /> <!-- Song of Meditation -->
 	<skill id="349" /> <!-- Song of Renewal -->
-	<skill id="529" /> <!-- Song of Elemental -->
 	<skill id="914" /> <!-- Song of Purification -->
-	<skill id="764" /> <!-- Song of Wind Storm -->
+	<!-- Other class buffs -->
+	<skill id="366" /> <!-- Dance of Shadows -->
+	<skill id="1229" /> <!-- Chant of Life -->
+	<skill id="1256" /> <!-- Pa'agrio's Heart -->
 </list>

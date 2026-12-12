@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client on the current status of a {@code Summon}.<br>
+ * It is used to synchronize pet information between the server and the player.
  * @author Yme
  */
 public class PetStatusShow extends ServerPacket
@@ -30,6 +32,12 @@ public class PetStatusShow extends ServerPacket
 	private final int _summonType;
 	private final int _summonObjectId;
 	
+	/**
+	 * Creates a new {@code PetStatusShow} packet.<br>
+	 * This method extracts the necessary data from a {@code Summon} object.<br>
+	 * It sets the internal type and ID for the pet status display.
+	 * @param summon The {@code Summon} entity to extract data from.
+	 */
 	public PetStatusShow(Summon summon)
 	{
 		_summonType = summon.getSummonType();

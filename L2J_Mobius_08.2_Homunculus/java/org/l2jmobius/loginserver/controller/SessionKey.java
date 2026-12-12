@@ -24,13 +24,8 @@ import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.loginserver.config.LoginConfig;
 
 /**
- * Session key used by the client to authenticate against the gameserver.<br>
- * It holds two 32-bit pairs: PlayOk and LoginOk.
- * <ul>
- * <li>Equality may require both pairs depending on {@code LoginConfig.SHOW_LICENCE}.</li>
- * <li>Lightweight container with no I/O.</li>
- * <li>Immutable fields for thread safety.</li>
- * </ul>
+ * This class represents a session key used by the client to authenticate against the gameserver.<br>
+ * It acts as a lightweight, immutable container for {@code PlayOk} and {@code LoginOk} 32-bit pairs.
  * @author BazookaRpm
  */
 public class SessionKey
@@ -47,11 +42,12 @@ public class SessionKey
 	private final int _loginOkID2;
 	
 	/**
-	 * Creates a session key with both pairs.
-	 * @param loginOk1
-	 * @param loginOk2
-	 * @param playOk1
-	 * @param playOk2
+	 * Creates a new {@code SessionKey} instance.<br>
+	 * This constructor initializes the internal authentication IDs.
+	 * @param loginOk1 The first part of the login authentication pair.
+	 * @param loginOk2 The second part of the login authentication pair.
+	 * @param playOk1 The first part of the play authentication pair.
+	 * @param playOk2 The second part of the play authentication pair.
 	 */
 	public SessionKey(int loginOk1, int loginOk2, int playOk1, int playOk2)
 	{
@@ -62,9 +58,9 @@ public class SessionKey
 	}
 	
 	/**
-	 * Returns a textual representation of the key.<br>
-	 * Do not write this value to production logs to avoid exposing session identifiers.
-	 * @return String with both pairs.
+	 * Returns a string representation of the session key.<br>
+	 * This includes both the {@code PlayOk} and {@code LoginOk} pairs.
+	 * @return A formatted string containing the session key details.
 	 */
 	@Override
 	public String toString()
@@ -73,10 +69,11 @@ public class SessionKey
 	}
 	
 	/**
-	 * Checks if the given pair matches the stored LoginOk pair.
-	 * @param loginOk1
-	 * @param loginOk2
-	 * @return {@code true} if both values match.
+	 * Verifies if the provided integers match the internal login pair.<br>
+	 * This method checks both {@code _loginOkID1} and {@code _loginOkID2}.
+	 * @param loginOk1 The first integer to compare against the stored value.
+	 * @param loginOk2 The second integer to compare against the stored value.
+	 * @return {@code true} if both values match, otherwise {@code false}.
 	 */
 	public boolean checkLoginPair(int loginOk1, int loginOk2)
 	{
@@ -84,10 +81,11 @@ public class SessionKey
 	}
 	
 	/**
-	 * Compares equality according to the captured licence policy.<br>
-	 * If {@code CHECK_LOGIN_PAIR} is {@code true}, both PlayOk and LoginOk must match; otherwise, only PlayOk.
-	 * @param object
-	 * @return {@code true} if keys match according to policy.
+	 * Compares this {@code SessionKey} instance with another object.<br>
+	 * It returns {@code true} if the objects are identical or have matching values.<br>
+	 * The comparison logic depends on the current configuration settings.
+	 * @param object The object to compare this instance against.
+	 * @return {@code true} if the two objects are equal, {@code false} otherwise.
 	 */
 	@Override
 	public boolean equals(Object object)
@@ -117,8 +115,10 @@ public class SessionKey
 	}
 	
 	/**
-	 * Hash code consistent with {@link #equals(Object)}.
-	 * @return Hash value.
+	 * Returns a hash code value for this {@code SessionKey}.<br>
+	 * This value is used to compare objects in collections.<br>
+	 * It is calculated based on the internal ID fields.
+	 * @return The integer hash code of this object.
 	 */
 	@Override
 	public int hashCode()
@@ -137,7 +137,9 @@ public class SessionKey
 	}
 	
 	/**
-	 * @return First PlayOk integer.
+	 * Retrieves the first part of the {@code PlayOk} identifier.<br>
+	 * This value is used for session authentication.
+	 * @return The integer value of {@code _playOkID1}.
 	 */
 	public int getPlayOkID1()
 	{
@@ -145,7 +147,9 @@ public class SessionKey
 	}
 	
 	/**
-	 * @return Second PlayOk integer.
+	 * Retrieves the second part of the {@code PlayOk} identifier.<br>
+	 * This value is used for session authentication.
+	 * @return The integer value of {@code _playOkID2}.
 	 */
 	public int getPlayOkID2()
 	{
@@ -153,7 +157,9 @@ public class SessionKey
 	}
 	
 	/**
-	 * @return First LoginOk integer.
+	 * Retrieves the first part of the login authentication ID.<br>
+	 * This value is used to verify the session key.
+	 * @return The {@code int} value of the first login OK identifier.
 	 */
 	public int getLoginOkID1()
 	{
@@ -161,7 +167,9 @@ public class SessionKey
 	}
 	
 	/**
-	 * @return Second LoginOk integer.
+	 * Retrieves the second part of the login authentication ID.<br>
+	 * This value is used to verify the session key.
+	 * @return The {@code int} value of {@code _loginOkID2}.
 	 */
 	public int getLoginOkID2()
 	{

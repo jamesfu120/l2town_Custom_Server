@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t16_25_001">
+		<territories>
+			<territory name="t16_25_001" minZ="-3732" maxZ="-2882">
+				<node x="-99516" y="245948" />
+				<node x="-98584" y="246888" />
+				<node x="-98592" y="255596" />
+				<node x="-103852" y="255596" />
+				<node x="-105740" y="251128" />
+				<node x="-105300" y="249036" />
+			</territory>
+		</territories>
+		<npc id="20130" count="8" respawnTime="15sec" /> <!-- Orc -->
+		<npc id="20131" count="9" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20006" count="5" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20326" count="8" respawnTime="15sec" /> <!-- Goblin Scout -->
+	</spawn>
+	<spawn name="t16_25_002">
+		<territories>
+			<territory name="t16_25_002" minZ="-3424" maxZ="-3174">
+				<node x="-103468" y="252516" />
+				<node x="-102708" y="252668" />
+				<node x="-103500" y="253912" />
+				<node x="-104400" y="253660" />
+			</territory>
+		</territories>
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20343" count="2" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+	</spawn>
+	<spawn name="t16_25_003">
+		<territories>
+			<territory name="t16_25_003" minZ="-3524" maxZ="-3224">
+				<node x="-100576" y="253600" />
+				<node x="-99300" y="254412" />
+				<node x="-100936" y="255520" />
+				<node x="-101564" y="254612" />
+			</territory>
+		</territories>
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20343" count="2" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+	</spawn>
+	<spawn name="t16_25_004">
+		<territories>
+			<territory name="t16_25_004" minZ="-3628" maxZ="-3278">
+				<node x="-100956" y="250632" />
+				<node x="-98896" y="251264" />
+				<node x="-99308" y="253344" />
+				<node x="-101832" y="252440" />
+			</territory>
+		</territories>
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20326" count="2" respawnTime="15sec" /> <!-- Goblin Scout -->
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+	</spawn>
+	<spawn name="t16_25_005">
+		<territories>
+			<territory name="t16_25_005" minZ="-3508" maxZ="-3308">
+				<node x="-103772" y="250392" />
+				<node x="-103056" y="250308" />
+				<node x="-102600" y="250752" />
+				<node x="-102620" y="251208" />
+				<node x="-103144" y="251580" />
+				<node x="-103692" y="251516" />
+				<node x="-103972" y="251256" />
+				<node x="-104112" y="250804" />
+			</territory>
+		</territories>
+		<npc id="20342" count="4" respawnTime="15sec" /> <!-- Werewolf Chieftain -->
+	</spawn>
+	<spawn name="t16_25_006">
+		<territories>
+			<territory name="t16_25_006" minZ="-3468" maxZ="-3218">
+				<node x="-104392" y="249020" />
+				<node x="-101908" y="248060" />
+				<node x="-101924" y="249440" />
+				<node x="-104604" y="250192" />
+			</territory>
+		</territories>
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+	</spawn>
+	<spawn name="t16_25_007">
+		<territories>
+			<territory name="t16_25_007" minZ="-3756" maxZ="-3306">
+				<node x="-103492" y="244096" />
+				<node x="-102020" y="245020" />
+				<node x="-101796" y="247176" />
+				<node x="-105144" y="248968" />
+				<node x="-104720" y="245872" />
+			</territory>
+		</territories>
+		<npc id="20130" count="3" respawnTime="15sec" /> <!-- Orc -->
+		<npc id="20131" count="3" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20006" count="2" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20326" count="3" respawnTime="15sec" /> <!-- Goblin Scout -->
+	</spawn>
+	<spawn name="t16_25_008">
+		<territories>
+			<territory name="t16_25_008" minZ="-3792" maxZ="-3592">
+				<node x="-103420" y="244052" />
+				<node x="-101972" y="245148" />
+				<node x="-102444" y="245572" />
+				<node x="-105488" y="244116" />
+				<node x="-104860" y="243724" />
+			</territory>
+		</territories>
+		<npc id="20121" count="5" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t16_25_009">
+		<territories>
+			<territory name="t16_25_009" minZ="-3796" maxZ="-3346">
+				<node x="-101904" y="246464" />
+				<node x="-100384" y="246468" />
+				<node x="-100456" y="247240" />
+				<node x="-101820" y="247296" />
+			</territory>
+		</territories>
+		<npc id="20121" count="2" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t16_25_012">
+		<territories>
+			<territory name="t16_25_012" minZ="-3504" maxZ="-3154">
+				<node x="-108568" y="250796" />
+				<node x="-106724" y="250744" />
+				<node x="-105924" y="252868" />
+				<node x="-106380" y="253472" />
+				<node x="-109024" y="253492" />
+			</territory>
+		</territories>
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20093" count="2" respawnTime="15sec" /> <!-- Orc Fighter -->
+		<npc id="20343" count="2" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+	</spawn>
+	<spawn name="t16_25_013">
+		<territories>
+			<territory name="t16_25_013" minZ="-3456" maxZ="-3006">
+				<node x="-116268" y="250028" />
+				<node x="-113116" y="249284" />
+				<node x="-110548" y="253908" />
+				<node x="-112104" y="254728" />
+				<node x="-115032" y="252640" />
+			</territory>
+		</territories>
+		<npc id="20006" count="2" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20093" count="4" respawnTime="15sec" /> <!-- Orc Fighter -->
+		<npc id="20343" count="5" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+		<npc id="20096" count="5" respawnTime="15sec" /> <!-- Orc Lieutenant -->
+	</spawn>
+	<spawn name="t16_25_014">
+		<territories>
+			<territory name="t16_25_014" minZ="-3336" maxZ="-2536">
+				<node x="-117932" y="243508" />
+				<node x="-113604" y="243864" />
+				<node x="-113300" y="249068" />
+				<node x="-116124" y="249772" />
+			</territory>
+		</territories>
+		<npc id="20132" count="4" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20098" count="4" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+		<npc id="20343" count="4" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+		<npc id="20096" count="4" respawnTime="15sec" /> <!-- Orc Lieutenant -->
+	</spawn>
+	<spawn name="t16_25_015">
+		<territories>
+			<territory name="t16_25_015" minZ="-3332" maxZ="-2982">
+				<node x="-116252" y="248256" />
+				<node x="-114056" y="248284" />
+				<node x="-113880" y="249544" />
+				<node x="-115248" y="250160" />
+			</territory>
+		</territories>
+		<npc id="20343" count="3" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+	</spawn>
+	<spawn name="t16_25_016">
+		<territories>
+			<territory name="t16_25_016" minZ="-3296" maxZ="-2996">
+				<node x="-116928" y="244152" />
+				<node x="-115188" y="244648" />
+				<node x="-115136" y="246804" />
+				<node x="-116548" y="247196" />
+			</territory>
+		</territories>
+		<npc id="20342" count="3" respawnTime="15sec" /> <!-- Werewolf Chieftain -->
+	</spawn>
+	<spawn name="t16_25_017">
+		<territories>
+			<territory name="t16_25_017" minZ="-3492" maxZ="-3292">
+				<node x="-113484" y="244152" />
+				<node x="-111364" y="244232" />
+				<node x="-111312" y="244404" />
+				<node x="-113488" y="244728" />
+			</territory>
+		</territories>
+		<npc id="20103" count="1" respawnTime="60sec" /> <!-- Giant Spider -->
+	</spawn>
+	<spawn name="t16_25_018">
+		<territories>
+			<territory name="t16_25_018" minZ="-3776" maxZ="-3376">
+				<node x="-106300" y="236204" />
+				<node x="-98608" y="239144" />
+				<node x="-98584" y="243176" />
+				<node x="-103364" y="241724" />
+				<node x="-107940" y="239436" />
+				<node x="-108864" y="238404" />
+				<node x="-108888" y="237128" />
+			</territory>
+		</territories>
+		<npc id="20130" count="10" respawnTime="15sec" /> <!-- Orc -->
+		<npc id="20131" count="10" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20006" count="4" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20132" count="8" respawnTime="15sec" /> <!-- Werewolf -->
+	</spawn>
+	<spawn name="t16_25_019">
+		<territories>
+			<territory name="t16_25_019" minZ="-3616" maxZ="-3216">
+				<node x="-102148" y="238928" />
+				<node x="-100604" y="239196" />
+				<node x="-100436" y="241088" />
+				<node x="-102000" y="240756" />
+			</territory>
+		</territories>
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20093" count="2" respawnTime="15sec" /> <!-- Orc Fighter -->
+	</spawn>
+	<spawn name="t16_25_020">
+		<territories>
+			<territory name="t16_25_020" minZ="-3632" maxZ="-3282">
+				<node x="-104316" y="237916" />
+				<node x="-102436" y="238376" />
+				<node x="-102572" y="241216" />
+				<node x="-105376" y="240032" />
+			</territory>
+		</territories>
+		<npc id="20131" count="4" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20132" count="3" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20343" count="2" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+	</spawn>
+	<spawn name="t16_25_021">
+		<territories>
+			<territory name="t16_25_021" minZ="-3728" maxZ="-3478">
+				<node x="-108324" y="237836" />
+				<node x="-106444" y="236664" />
+				<node x="-104872" y="238260" />
+				<node x="-106440" y="239512" />
+			</territory>
+		</territories>
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20093" count="2" respawnTime="15sec" /> <!-- Orc Fighter -->
+	</spawn>
+	<spawn name="t16_25_022">
+		<territories>
+			<territory name="t16_25_022" minZ="-3684" maxZ="-3334">
+				<node x="-110632" y="237904" />
+				<node x="-109548" y="237532" />
+				<node x="-108136" y="239984" />
+				<node x="-109332" y="239604" />
+			</territory>
+		</territories>
+		<npc id="20131" count="3" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20132" count="2" respawnTime="15sec" /> <!-- Werewolf -->
+	</spawn>
+	<spawn name="t16_25_023">
+		<territories>
+			<territory name="t16_25_023" minZ="-3640" maxZ="-3340">
+				<node x="-99180" y="231444" />
+				<node x="-98624" y="231480" />
+				<node x="-98616" y="237500" />
+				<node x="-99868" y="236056" />
+				<node x="-100452" y="234168" />
+			</territory>
+		</territories>
+		<npc id="20130" count="3" respawnTime="15sec" /> <!-- Orc -->
+		<npc id="20131" count="5" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20006" count="2" respawnTime="15sec" /> <!-- Orc Archer -->
+	</spawn>
+	<spawn name="t16_25_024">
+		<territories>
+			<territory name="t16_25_024" minZ="-3768" maxZ="-3518">
+				<node x="-100412" y="229464" />
+				<node x="-98556" y="229472" />
+				<node x="-98508" y="231212" />
+				<node x="-99060" y="231144" />
+			</territory>
+		</territories>
+		<npc id="20130" count="2" respawnTime="15sec" /> <!-- Orc -->
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20006" count="1" respawnTime="15sec" /> <!-- Orc Archer -->
+	</spawn>
+	<spawn name="t16_25_025">
+		<territories>
+			<territory name="t16_25_025" minZ="-3800" maxZ="-3300">
+				<node x="-105772" y="235780" />
+				<node x="-100952" y="233944" />
+				<node x="-100236" y="236036" />
+				<node x="-101356" y="237580" />
+			</territory>
+		</territories>
+		<npc id="20131" count="4" respawnTime="15sec" /> <!-- Orc Grunt -->
+		<npc id="20006" count="2" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20132" count="4" respawnTime="15sec" /> <!-- Werewolf -->
+	</spawn>
+	<spawn name="t16_25_026">
+		<territories>
+			<territory name="t16_25_026" minZ="-3764" maxZ="-3264">
+				<node x="-104604" y="229520" />
+				<node x="-100964" y="229464" />
+				<node x="-99680" y="231444" />
+				<node x="-100928" y="233836" />
+				<node x="-104060" y="235016" />
+			</territory>
+		</territories>
+		<npc id="20006" count="3" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20326" count="6" respawnTime="15sec" /> <!-- Goblin Scout -->
+		<npc id="20093" count="3" respawnTime="15sec" /> <!-- Orc Fighter -->
+		<npc id="20096" count="4" respawnTime="15sec" /> <!-- Orc Lieutenant -->
+	</spawn>
+	<spawn name="t16_25_027">
+		<territories>
+			<territory name="t16_25_027" minZ="-3816" maxZ="-3366">
+				<node x="-109732" y="229480" />
+				<node x="-104700" y="229520" />
+				<node x="-104140" y="235092" />
+				<node x="-105748" y="235752" />
+				<node x="-110228" y="231436" />
+			</territory>
+		</territories>
+		<npc id="20343" count="5" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+		<npc id="20096" count="5" respawnTime="15sec" /> <!-- Orc Lieutenant -->
+		<npc id="20342" count="5" respawnTime="15sec" /> <!-- Werewolf Chieftain -->
+		<npc id="20098" count="5" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+	</spawn>
+	<spawn name="t16_25_028">
+		<territories>
+			<territory name="t16_25_028" minZ="-3764" maxZ="-3264">
+				<node x="-102756" y="229908" />
+				<node x="-101260" y="229748" />
+				<node x="-100164" y="231540" />
+				<node x="-101664" y="231868" />
+				<node x="-102964" y="231432" />
+				<node x="-103196" y="230528" />
+			</territory>
+		</territories>
+		<npc id="20343" count="3" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+		<npc id="20098" count="2" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+	</spawn>
+	<spawn name="t16_25_029">
+		<territories>
+			<territory name="t16_25_029" minZ="-3568" maxZ="-3318">
+				<node x="-103588" y="235136" />
+				<node x="-101652" y="233252" />
+				<node x="-101236" y="235348" />
+				<node x="-102352" y="236464" />
+			</territory>
+		</territories>
+		<npc id="20343" count="3" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+		<npc id="20098" count="2" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+	</spawn>
+	<spawn name="t16_25_030">
+		<territories>
+			<territory name="t16_25_030" minZ="-3792" maxZ="-3392">
+				<node x="-103332" y="241752" />
+				<node x="-99784" y="242828" />
+				<node x="-101140" y="244048" />
+				<node x="-101940" y="244196" />
+				<node x="-103420" y="243080" />
+			</territory>
+		</territories>
+		<npc id="20121" count="6" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t16_25_031">
+		<territories>
+			<territory name="t16_25_031" minZ="-3332" maxZ="-2782">
+				<node x="-118732" y="239608" />
+				<node x="-116624" y="239528" />
+				<node x="-114760" y="243788" />
+				<node x="-117968" y="243464" />
+				<node x="-119492" y="240684" />
+			</territory>
+		</territories>
+		<npc id="20132" count="3" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20093" count="3" respawnTime="15sec" /> <!-- Orc Fighter -->
+		<npc id="20343" count="3" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+		<npc id="20096" count="3" respawnTime="15sec" /> <!-- Orc Lieutenant -->
+	</spawn>
+	<spawn name="t16_25_032">
+		<territories>
+			<territory name="t16_25_032" minZ="-3316" maxZ="-2966">
+				<node x="-118672" y="239872" />
+				<node x="-117212" y="239836" />
+				<node x="-117220" y="241368" />
+				<node x="-117956" y="242700" />
+				<node x="-118900" y="241152" />
+			</territory>
+		</territories>
+		<npc id="20343" count="3" respawnTime="15sec" /> <!-- Werewolf Hunter -->
+	</spawn>
+	<spawn name="t16_25_033">
+		<territories>
+			<territory name="t16_25_033" minZ="-3072" maxZ="-2472">
+				<node x="-120404" y="234320" />
+				<node x="-117856" y="234264" />
+				<node x="-116672" y="239496" />
+				<node x="-118764" y="239532" />
+				<node x="-120092" y="236856" />
+			</territory>
+		</territories>
+		<npc id="20098" count="4" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+		<npc id="20342" count="4" respawnTime="15sec" /> <!-- Werewolf Chieftain -->
+		<npc id="20016" count="4" respawnTime="15sec" /> <!-- Stone Golem -->
+	</spawn>
+	<spawn name="t16_25_034">
+		<territories>
+			<territory name="t16_25_034" minZ="-3032" maxZ="-2832">
+				<node x="-120016" y="234756" />
+				<node x="-118232" y="234456" />
+				<node x="-118612" y="236388" />
+				<node x="-119932" y="236456" />
+			</territory>
+		</territories>
+		<npc id="20016" count="2" respawnTime="15sec" /> <!-- Stone Golem -->
+	</spawn>
+	<spawn name="t16_25_035">
+		<territories>
+			<territory name="t16_25_035" minZ="-2988" maxZ="-2638">
+				<node x="-119576" y="229492" />
+				<node x="-116556" y="229468" />
+				<node x="-117132" y="232212" />
+				<node x="-120068" y="233252" />
+			</territory>
+		</territories>
+		<npc id="20098" count="4" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+		<npc id="20016" count="3" respawnTime="15sec" /> <!-- Stone Golem -->
+		<npc id="20101" count="3" respawnTime="15sec" /> <!-- Crasher -->
+	</spawn>
+	<spawn name="t16_25_036">
+		<territories>
+			<territory name="t16_25_036" minZ="-2980" maxZ="-2780">
+				<node x="-119860" y="232356" />
+				<node x="-118440" y="230968" />
+				<node x="-118864" y="234148" />
+				<node x="-120292" y="234176" />
+			</territory>
+		</territories>
+		<npc id="20106" count="3" respawnTime="15sec" /> <!-- Talon Spider -->
+	</spawn>
+	<spawn name="event_16_25_001">
+		<npc id="20398" count="1" respawnTime="10800sec" respawnRandom="3600sec"> <!-- Vrykolakas -->
+			<locations>
+				<location x="-102741" y="235241" z="-3452" heading="0" chance="25" />
+				<location x="-106809" y="237880" z="-3710" heading="0" chance="45" />
+				<location x="-103510" y="239767" z="-3495" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="even_t16_25_002">
+		<npc id="20520" count="1" respawnTime="10800sec" respawnRandom="3600sec"> <!-- Pirate Captain Uthanka -->
+			<locations>
+				<location x="-102875" y="248997" z="-3401" heading="0" chance="20" />
+				<location x="-103579" y="251956" z="-3403" heading="0" chance="40" />
+				<location x="-101152" y="252590" z="-3428" heading="0" chance="40" />
+			</locations>
+		</npc>
+	</spawn>
+</list>

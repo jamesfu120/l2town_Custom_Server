@@ -23,10 +23,18 @@ import handlers.conditions.NpcLevelCondition;
 import handlers.conditions.PlayerLevelCondition;
 
 /**
+ * This class serves as the primary manager for processing various game conditions.<br>
+ * It coordinates how {@code CategoryTypeCondition}, {@code NpcLevelCondition}, and {@code PlayerLevelCondition} are evaluated.
  * @author Sdw
  */
 public class ConditionMasterHandler
 {
+	/**
+	 * This is the main entry point for the {@code ConditionMasterHandler} class.<br>
+	 * It registers various condition handlers into the system.<br>
+	 * These include {@code CategoryType}, {@code NpcLevel}, and {@code PlayerLevel}.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		ConditionHandler.getInstance().registerHandler("CategoryType", CategoryTypeCondition::new);

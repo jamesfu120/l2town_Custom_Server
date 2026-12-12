@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send equipment upgrade probabilities to the client.<br>
+ * It allows the game client to display the correct success rates for upgrading items.
  * @author Lonely
  */
 public class ExUpgradeProb extends ServerPacket
@@ -33,6 +35,12 @@ public class ExUpgradeProb extends ServerPacket
 	private final int _upgradeId;
 	private final double _probability;
 	
+	/**
+	 * Creates a new {@code ExUpgradeProb} packet.<br>
+	 * This packet carries the ID and success rate for an equipment upgrade.
+	 * @param upgradeId The unique identifier for the upgrade type.
+	 * @param probability The chance of success as a double value.
+	 */
 	public ExUpgradeProb(int upgradeId, double probability)
 	{
 		_upgradeId = upgradeId;

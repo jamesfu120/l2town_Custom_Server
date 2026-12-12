@@ -22,6 +22,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Handles a request from the client to delete a specific macro.<br>
+ * This packet is processed by the server to remove the macro data for the {@code Player}.
+ */
 public class RequestDeleteMacro extends ClientPacket
 {
 	private int _id;

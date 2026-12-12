@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90994" min="1" max="1" chance="100" /> <!-- Damaged Baium's Ring -->
 			<item id="90995" min="1" max="1" chance="0.01" /> <!-- Balthus Knights' Varnish -->
@@ -28,6 +29,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90863" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 - 30-day -->
 			<item id="90864" min="1" max="1" chance="100" /> <!-- Pearl Lv. 3 - 30-day -->
@@ -45,6 +47,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90980" min="1" max="1" chance="100" /> <!-- Pearl Lv. 4 - 30-day -->
 			<item id="90981" min="1" max="1" chance="100" /> <!-- Diamond Lv. 4 - 30-day -->
@@ -95,6 +98,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91006" name="Damaged Zaken's Earring" type="Armor">
 		<!-- Can be enchanted up to +10 with Balthus Knights' Varnish, Balthus Knights' Shining Varnish, or Balthus Knights' Glittering Varnish. Starting from +4, adds various effects. After enchanting to +10, can be exchanged for Zaken's Earring Lv. 1. -->
@@ -121,6 +125,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91006" min="1" max="1" chance="100" /> <!-- Damaged Zaken's Earring -->
 			<item id="90995" min="1" max="1" chance="0.01" /> <!-- Balthus Knights' Varnish -->
@@ -437,6 +442,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91027" name="Dragon's Miracle Potion" type="EtcItem">
 		<!-- Sayha's Grace points +5000. For 20 min., acquired XP/ SP +20%, P./ M. Atk. +12%, P./ M. Def. +15%, P. Critical Rate/ M. Skill Critical Rate +20, P. Critical Damage/ M. Skill Critical Damage +5%, HP/ MP/ CP +25%, HP/ MP Recovery Rate +30%, Sayha's Grace Consumption -10%. With a certain chance, absorbs 5% of inflicted damage as HP. Stacks up to 3 times. Does not stack with the Special Dragon Fruit's effect. -->
@@ -506,6 +512,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91032" name="Fire Spirit Evolution Stone" type="EtcItem">
 		<!-- Filled with the power of Fire Attribute. Use it to evolve Fire Spirit. -->
@@ -513,6 +520,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91033" name="Wind Spirit Evolution Stone" type="EtcItem">
 		<!-- Filled with the power of Wind Attribute. Use it to evolve Wind Spirit. -->
@@ -520,6 +528,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91034" name="Earth Spirit Evolution Stone" type="EtcItem">
 		<!-- Filled with the power of Earth Attribute. Use it to evolve Earth Spirit. -->
@@ -527,6 +536,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91035" name="Water Spirit Ore" type="EtcItem">
 		<!-- Contains the power of Water. Double-click to acquire 9300 Water Attribute XP points. -->
@@ -537,6 +547,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91036" name="Fire Spirit Ore" type="EtcItem">
 		<!-- Contains the power of Fire. Double-click to acquire 9300 Fire Attribute XP points. -->
@@ -547,6 +558,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91037" name="Wind Spirit Ore" type="EtcItem">
 		<!-- Contains the power of Wind. Double-click to acquire 9300 Wind Attribute XP points. -->
@@ -557,6 +569,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91038" name="Earth Spirit Ore" type="EtcItem">
 		<!-- Contains the power of Earth. Double-click to acquire 9300 Earth Attribute XP points. -->
@@ -567,6 +580,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91039" name="Water Attribute Fragment" additionalName="Sealed" type="EtcItem">
 		<!-- A material filled with the power of Water Attribute. Can be used to create equipment with the power of Water Attribute. -->
@@ -576,6 +590,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91040" name="Fire Attribute Fragment" additionalName="Sealed" type="EtcItem">
 		<!-- A material filled with the power of Fire Attribute. Can be used to create equipment with the power of Fire Attribute. -->
@@ -585,6 +600,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91041" name="Wind Attribute Fragment" additionalName="Sealed" type="EtcItem">
 		<!-- A material filled with the power of Wind Attribute. Can be used to create equipment with the power of Wind Attribute. -->
@@ -594,6 +610,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91042" name="Earth Attribute Fragment" additionalName="Sealed" type="EtcItem">
 		<!-- A material filled with the power of Earth Attribute. Can be used to create equipment with the power of Earth Attribute. -->
@@ -603,6 +620,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91043" name="Nebula's Old Necklace Lv. 1" type="Armor">
 		<!-- MP +35, Water Resistance +20, acquired Attribute XP +3%. Cannot be enchanted. -->
@@ -945,6 +963,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91060" name="Bracelet of Authority" type="Armor">
 		<!-- Unlocks 5 talisman slots. HP/ MP Recovery Rate +15%, P. Accuracy +2, M. Accuracy +2, weight limit +10,000. -->
@@ -1182,6 +1201,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91077" name="Venir's Talisman Lv. 1" additionalName="Sealed" type="Armor">
 		<!-- <font color=bbaa88><Base effect></font>. CON +1. <font color=bbaa88><Compounding></font>. Materials: Venir's Talisman Fragment. In case of failure, you will get <font color=eeaa22>Venir's Talisman Lv. 1</font>. <font color=ff6666>Note!</font>. Effects of two or more talismans with the same name do not stack -->

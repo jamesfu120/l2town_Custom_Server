@@ -2050,7 +2050,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -2063,6 +2063,7 @@
 		<icon>icon.skill10265</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33082" toLevel="1" name="Vicious Energy Ball">
 		<!-- A basic attack of 1 monster that uses ranged magic attacks. -->
@@ -2090,12 +2091,14 @@
 		<icon>icon.skill0096</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="33084" toLevel="1" name="Curse of Swamp">
 		<!-- For 10 sec., P./ M. Def. is decreased. Inflicted status: Debilitation. -->
 		<icon>icon.skill1422</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="33085" toLevel="1" name="Energy of Screams">
 		<!-- Because of the energy of Swamp of Screams, P./ M. Def. are increased. -->

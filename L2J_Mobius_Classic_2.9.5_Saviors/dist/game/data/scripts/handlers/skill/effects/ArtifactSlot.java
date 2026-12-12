@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for adding stats based on artifact slots.<br>
+ * It extends {@code AbstractStatAddEffect} to apply specific stat modifications.
  * @author hlwrave
  */
 public class ArtifactSlot extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code ArtifactSlot} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this slot.
+	 */
 	public ArtifactSlot(StatSet params)
 	{
 		super(params, Stat.ARTIFACT_SLOTS);

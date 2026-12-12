@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
- * Get all information from Item to generate ItemInfo.
+ * This class serves as a data container that aggregates all relevant properties of an {@code Item}.<br>
+ * It is used to simplify the retrieval and handling of item information across different game systems.
  */
 public class ItemInfo
 {
@@ -61,8 +62,10 @@ public class ItemInfo
 	private int _location;
 	
 	/**
-	 * Get all information from Item to generate ItemInfo.
-	 * @param item
+	 * Creates a new {@code ItemInfo} instance from an {@code Item}.<br>
+	 * This constructor copies all relevant data from the provided {@code Item} object.<br>
+	 * The input {@code item} parameter must not be {@code null}.
+	 * @param item The {@code Item} to extract information from.
 	 */
 	public ItemInfo(Item item)
 	{
@@ -116,12 +119,25 @@ public class ItemInfo
 		_location = item.getLocationSlot();
 	}
 	
+	/**
+	 * Creates a new {@code ItemInfo} object from an {@code Item}.<br>
+	 * This constructor also sets the specific change action.<br>
+	 * It calculates the visual expiration based on the item's life time.
+	 * @param item The {@code Item} to use for creating the information.
+	 * @param change The integer value representing the client-side action.
+	 */
 	public ItemInfo(Item item, int change)
 	{
 		this(item);
 		_change = change;
 	}
 	
+	/**
+	 * Creates a new {@code ItemInfo} instance from a {@code TradeItem}.<br>
+	 * This constructor extracts all necessary data from the provided {@code TradeItem}.<br>
+	 * It handles null checks and populates fields like quantity, price, and attributes.
+	 * @param item The {@code TradeItem} to copy information from.
+	 */
 	public ItemInfo(TradeItem item)
 	{
 		if (item == null)
@@ -157,61 +173,117 @@ public class ItemInfo
 		_location = item.getLocationSlot();
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the item.<br>
+	 * This value corresponds to the {@code objectId} field.
+	 * @return The integer ID of the item.
+	 */
 	public int getObjectId()
 	{
 		return _objectId;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemTemplate} associated with this item.<br>
+	 * This provides access to the base properties of the item.
+	 * @return the {@code ItemTemplate} object.
+	 */
 	public ItemTemplate getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the enchantment level of the item.<br>
+	 * This value represents how many times the item has been enchanted.
+	 * @return The current enchant level as an {@code int}.
+	 */
 	public int getEnchant()
 	{
 		return _enchant;
 	}
 	
+	/**
+	 * Retrieves the quantity of the item.
+	 * @return The current count of the item as an {@code int}.
+	 */
 	public int getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the price of the item.<br>
+	 * This value is stored in the {@code _price} field.
+	 * @return The current price as an {@code int}.
+	 */
 	public int getPrice()
 	{
 		return _price;
 	}
 	
+	/**
+	 * Retrieves the first custom type identifier for the item.<br>
+	 * This value is used for specific items like loto or race tickets.
+	 * @return The integer value of {@code _type1}.
+	 */
 	public int getCustomType1()
 	{
 		return _type1;
 	}
 	
+	/**
+	 * Retrieves the second custom type of the item.<br>
+	 * This value is used for specific items like race tickets.
+	 * @return the value of {@code _type2} as an {@code int}.
+	 */
 	public int getCustomType2()
 	{
 		return _type2;
 	}
 	
+	/**
+	 * Checks if the item is currently equipped.
+	 * @return The equipment status of the item as an {@code int}.
+	 */
 	public int getEquipped()
 	{
 		return _equipped;
 	}
 	
+	/**
+	 * Retrieves the client-side action type for this item.<br>
+	 * The value represents an action such as {@code 1} for ADD, {@code 2} for MODIFY, or {@code 3} for REMOVE.
+	 * @return the integer value of the change action.
+	 */
 	public int getChange()
 	{
 		return _change;
 	}
 	
+	/**
+	 * Retrieves the mana value of this item.
+	 * @return the current {@code int} mana value.
+	 */
 	public int getMana()
 	{
 		return _mana;
 	}
 	
+	/**
+	 * Retrieves the time value associated with this item.
+	 * @return The current {@code _time} as an {@code int}.
+	 */
 	public int getTime()
 	{
 		return _time;
 	}
 	
+	/**
+	 * Retrieves the location of the item.<br>
+	 * This value is stored in the {@code _location} field.
+	 * @return The integer location of the item.
+	 */
 	public int getLocation()
 	{
 		return _location;

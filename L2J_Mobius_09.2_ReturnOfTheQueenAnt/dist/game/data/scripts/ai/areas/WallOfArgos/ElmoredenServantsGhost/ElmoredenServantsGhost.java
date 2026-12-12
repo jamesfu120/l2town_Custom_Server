@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Elmoreden Servant's Ghost AI.
+ * This class defines the artificial intelligence behavior for the {@code ElmoredenServantsGhost} NPC.<br>
+ * It handles the specific logic and actions for this entity within its designated area.
  * @author St3eT
  */
 public class ElmoredenServantsGhost extends Script
@@ -35,6 +36,10 @@ public class ElmoredenServantsGhost extends Script
 	private static final int USED_GRAVE_PASS = 7261;
 	private static final int ANTIQUE_BROOCH = 7262;
 	
+	/**
+	 * Private constructor for the {@code ElmoredenServantsGhost} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private ElmoredenServantsGhost()
 	{
 		addStartNpc(GHOST);
@@ -42,6 +47,15 @@ public class ElmoredenServantsGhost extends Script
 		addFirstTalkId(GHOST);
 	}
 	
+	/**
+	 * Handles specific events for the Elmoreden Servant's Ghost.<br>
+	 * This method manages teleportation logic based on quest items.<br>
+	 * It checks if the {@code player} has required items before moving them.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string containing HTML text or null if no message is needed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -74,12 +88,24 @@ public class ElmoredenServantsGhost extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ElmoredenServantsGhost} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ElmoredenServantsGhost();

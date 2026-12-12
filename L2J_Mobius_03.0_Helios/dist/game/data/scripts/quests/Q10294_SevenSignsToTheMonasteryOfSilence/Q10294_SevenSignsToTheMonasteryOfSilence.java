@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10294_SevenSignsToTheMonasteryOfSilence;
 
@@ -28,7 +32,7 @@ import quests.Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom.Q10293_SevenS
 
 /**
  * Seven Signs, To the Monastery of Silence (10294)
- * @author Adry_85
+ * @author Adry_85, Altur
  */
 public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 {
@@ -70,21 +74,25 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 	private static final int MIN_LEVEL = 81;
 	
 	// Buffs
-	private static final SkillHolder VAMPIRIC_RAGE = new SkillHolder(6727, 1);
-	private static final SkillHolder RESIST_HOLY = new SkillHolder(6729, 1);
-	private static final SkillHolder[] MAGE_BUFFS =
-	{
-		new SkillHolder(6714, 1), // Wind Walk of Elcadia
-		new SkillHolder(6721, 1), // Empower of Elcadia
-		new SkillHolder(6722, 1), // Acumen of Elcadia
-		new SkillHolder(6717, 1), // Berserker Spirit of Elcadia
-	};
-	private static final SkillHolder[] WARRIOR_BUFFS =
+	private static final SkillHolder[] BUFFS =
 	{
 		new SkillHolder(6714, 1), // Wind Walk of Elcadia
 		new SkillHolder(6715, 1), // Haste of Elcadia
 		new SkillHolder(6716, 1), // Might of Elcadia
 		new SkillHolder(6717, 1), // Berserker Spirit of Elcadia
+		new SkillHolder(6718, 1), // Death Whisper of Elcadia
+		new SkillHolder(6719, 1), // Guidance of Elcadia
+		new SkillHolder(6720, 1), // Focus of Elcadia
+		new SkillHolder(6721, 1), // Empower of Elcadia
+		new SkillHolder(6722, 1), // Acumen of Elcadia
+		new SkillHolder(6723, 1), // Concentration of Elcadia
+		new SkillHolder(6724, 1), // Greater Heal of Elcadia
+		new SkillHolder(6725, 1), // Bless the Blood of Elcadia
+		new SkillHolder(6726, 1), // Bless the Blood
+		new SkillHolder(6727, 1), // Vampiric Rage of Elcadia
+		new SkillHolder(6728, 1), // Recharge of Elcadia
+		new SkillHolder(6729, 1), // Resist Holy of Elcadia
+		new SkillHolder(6730, 1), // Greater Battle Heal of Elcadia
 	};
 	
 	public Q10294_SevenSignsToTheMonasteryOfSilence()
@@ -117,6 +125,11 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "32784-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -195,20 +208,11 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "BUFF":
 			{
+				// Retail casts every Elcadia skill on whoever asks.
 				npc.setTarget(player);
-				if (player.isMageClass())
+				for (SkillHolder skill : BUFFS)
 				{
-					for (SkillHolder skill : MAGE_BUFFS)
-					{
-						SkillCaster.triggerCast(npc, npc, skill.getSkill());
-					}
-				}
-				else
-				{
-					for (SkillHolder skill : WARRIOR_BUFFS)
-					{
-						SkillCaster.triggerCast(npc, npc, skill.getSkill());
-					}
+					SkillCaster.triggerCast(npc, player, skill.getSkill());
 				}
 				break;
 			}
@@ -216,7 +220,7 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			{
 				qs.set("good1", "1");
 				npc.setDisplayEffect(1);
-				startQuestTimer("SPAWN_MOBS", 22000, npc, player);
+				startScriptTimer("SPAWN_MOBS", 22000, npc, player);
 				htmltext = "32821-02.html";
 				if (hasCheckedAllRightBooks(qs))
 				{
@@ -228,8 +232,6 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			{
 				qs.set("good2", "1");
 				npc.setDisplayEffect(1);
-				npc.setTarget(player);
-				npc.doCast(VAMPIRIC_RAGE.getSkill());
 				htmltext = "32821-02.html";
 				if (hasCheckedAllRightBooks(qs))
 				{
@@ -241,9 +243,7 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			{
 				qs.set("good3", "1");
 				npc.setDisplayEffect(1);
-				final Npc jude = addSpawn(JUDE_VAN_ETINA, 85783, -253471, -8320, 65, false, 0, false, player.getInstanceId());
-				jude.setTarget(player);
-				jude.doCast(RESIST_HOLY.getSkill());
+				addSpawn(JUDE_VAN_ETINA, 85783, -253471, -8320, 65, false, 0, false, player.getInstanceId());
 				htmltext = "32821-02.html";
 				if (hasCheckedAllRightBooks(qs))
 				{
@@ -255,9 +255,7 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			{
 				qs.set("good4", "1");
 				npc.setDisplayEffect(1);
-				final Npc solina = addSpawn(SOLINAS_EVIL_THOUGHTS, 85793, -247581, -8320, 0, false, 0, false, player.getInstanceId());
-				solina.setTarget(player);
-				solina.doCast(RESIST_HOLY.getSkill());
+				addSpawn(SOLINAS_EVIL_THOUGHTS, 85793, -247581, -8320, 0, false, 0, false, player.getInstanceId());
 				htmltext = "32821-02.html";
 				if (hasCheckedAllRightBooks(qs))
 				{
@@ -285,6 +283,21 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 				htmltext = ((qs.getInt("good4") == 1) ? "32807-05.html" : "32807-03.html");
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "SPAWN_MOBS":
 			{
 				addSpawn(JUDE_EVIL_THOUGHTS, 88655, -250591, -8320, 144, false, 0, false, player.getInstanceId());
@@ -293,9 +306,11 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 				addSpawn(SOLINA_LAY_BROTHER, 88655, -250591, -8320, 144, false, 0, false, player.getInstanceId());
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override

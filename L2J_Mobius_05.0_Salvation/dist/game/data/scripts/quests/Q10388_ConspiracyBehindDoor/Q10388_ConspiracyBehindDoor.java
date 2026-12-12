@@ -27,7 +27,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10388_ConspiracyBehindDoor extends Quest
 {
@@ -65,16 +65,31 @@ public class Q10388_ConspiracyBehindDoor extends Quest
 		{
 			case "go.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "toCond2.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				break;
 			}
 			case "toCond3.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(0);
 				qs.setCond(3, true);
 				giveItems(player, VISITORS_BADGE, 1);
@@ -82,6 +97,11 @@ public class Q10388_ConspiracyBehindDoor extends Quest
 			}
 			case "final.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 29638350, 2963835);
 				qs.exitQuest(false, true);
 				break;

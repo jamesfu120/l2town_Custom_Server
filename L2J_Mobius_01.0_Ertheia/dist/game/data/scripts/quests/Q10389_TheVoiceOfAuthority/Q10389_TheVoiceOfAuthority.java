@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import quests.Q10388_ConspiracyBehindDoor.Q10388_ConspiracyBehindDoor;
 
 /**
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10389_TheVoiceOfAuthority extends Quest
 {
@@ -85,11 +85,21 @@ public class Q10389_TheVoiceOfAuthority extends Quest
 		{
 			case "accepted.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "endquest.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveAdena(player, 1302720, true);
 				giveItems(player, 8067, 1);
 				addExpAndSp(player, 592767000, 142264);

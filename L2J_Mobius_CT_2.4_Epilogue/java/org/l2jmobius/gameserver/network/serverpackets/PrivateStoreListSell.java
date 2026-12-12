@@ -27,11 +27,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
+/**
+ * This packet is sent to the client to display the list of items available for sale in a private store.<br>
+ * It contains the data required to populate the selling interface for the player.
+ */
 public class PrivateStoreListSell extends ServerPacket
 {
 	private final Player _player;
 	private final Player _seller;
 	
+	/**
+	 * Creates a new {@code PrivateStoreListSell} packet.<br>
+	 * This packet is used to send the list of items for sale from a private store.
+	 * @param player The player who will receive the packet.
+	 * @param seller The player who owns the private store.
+	 */
 	public PrivateStoreListSell(Player player, Player seller)
 	{
 		_player = player;

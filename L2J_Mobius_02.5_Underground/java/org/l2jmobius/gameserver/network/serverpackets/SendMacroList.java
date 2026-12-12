@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the list of macros to the client.<br>
+ * It is used to synchronize the player's macro data with the game interface.
  * @author Mobius
  */
 public class SendMacroList extends ServerPacket
@@ -36,6 +38,13 @@ public class SendMacroList extends ServerPacket
 	private final Macro _macro;
 	private final MacroUpdateType _updateType;
 	
+	/**
+	 * Creates a new {@code SendMacroList} packet.<br>
+	 * This packet sends information about a specific macro to the client.
+	 * @param count The number of macros in the list.
+	 * @param macro The {@code Macro} object to be sent.
+	 * @param updateType The type of update for the macro defined by {@code MacroUpdateType}.
+	 */
 	public SendMacroList(int count, Macro macro, MacroUpdateType updateType)
 	{
 		_count = count;

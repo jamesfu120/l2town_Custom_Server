@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom online info related configurations.
+ * This class loads all the custom online info related configurations.<br>
+ * It provides access to settings used for managing online status information.
  * @author Mobius
  */
 public class OnlineInfoConfig
@@ -34,6 +35,11 @@ public class OnlineInfoConfig
 	// Constants
 	public static boolean ENABLE_ONLINE_COMMAND;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * It populates the {@code ENABLE_ONLINE_COMMAND} variable.<br>
+	 * This method should be called during the server startup.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ONLINE_INFO_CONFIG_FILE);

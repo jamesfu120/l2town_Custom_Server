@@ -11,6 +11,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39337" level="1" /> <!-- Red Libra's Extra Pass: Embryo Command Post -->
 		</skills>
@@ -26,6 +27,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39338" level="1" /> <!-- Red Libra's Extra Pass: Altar of Shillien -->
 		</skills>
@@ -41,6 +43,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39339" level="1" /> <!-- Red Libra's Extra Pass: Fallen Emperor's Throne -->
 		</skills>
@@ -56,6 +59,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39340" level="1" /> <!-- Red Libra's Extra Pass: Hall of Etina -->
 		</skills>
@@ -71,6 +75,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39341" level="1" /> <!-- Extra Pass: Fallen Emperor's Throne -->
 		</skills>
@@ -86,6 +91,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39342" level="1" /> <!-- Extra Pass: Hall of Etina -->
 		</skills>
@@ -116,6 +122,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39344" level="1" /> <!-- Red Libra Specialty - Fishing XP Bonus -->
 		</skills>
@@ -219,6 +226,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48715" name="Libra Cube Lv. 2" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -229,6 +237,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48716" name="Libra Cube Lv. 3" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -239,6 +248,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48717" name="Libra Cube Lv. 4" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -249,6 +259,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48718" name="Libra Cube Lv. 5" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Special Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -259,6 +270,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48719" name="Libra Cube Lv. 6" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -269,6 +281,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48720" name="Libra Cube Lv. 7" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -279,6 +292,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48721" name="Libra Cube Lv. 8" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -289,6 +303,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48722" name="Libra Cube Lv. 9" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -299,6 +314,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48723" name="Libra Cube Lv. 10" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Special Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -309,6 +325,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48724" name="Libra Cube Lv. 11" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -319,6 +336,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48725" name="Libra Cube Lv. 12" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -329,6 +347,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48726" name="Libra Cube Lv. 13" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -339,6 +358,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48727" name="Libra Cube Lv. 14" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -349,6 +369,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48728" name="Libra Cube Lv. 15" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Special Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -359,6 +380,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48729" name="Libra Cube Lv. 16" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -369,6 +391,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48730" name="Libra Cube Lv. 17" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -379,6 +402,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48731" name="Libra Cube Lv. 18" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -389,6 +413,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48732" name="Libra Cube Lv. 19" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -399,6 +424,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48733" name="Libra Cube Lv. 20" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Red's Hidden Special Libra Cube. Use the cube 2 times to obtain Libra Cube of the next level. -->
@@ -409,6 +435,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48734" name="Libra Cube Lv. 21" type="EtcItem">
 		<!-- The final anniversary gift cube prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 6 times to obtain Anniversary Enchant Scroll Pack. -->
@@ -419,6 +446,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48735" name="Red's Hidden Libra Cube Lv. 1" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -429,6 +457,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48736" name="Red's Hidden Libra Cube Lv. 2" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -439,6 +468,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48737" name="Red's Hidden Libra Cube Lv. 3" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -449,6 +479,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48738" name="Red's Hidden Libra Cube Lv. 4" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -459,6 +490,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48739" name="Red's Hidden Libra Cube Lv. 5" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain great rewards to celebrate the 14th anniversary. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -469,6 +501,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48740" name="Red's Hidden Libra Cube Lv. 6" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -479,6 +512,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48741" name="Red's Hidden Libra Cube Lv. 7" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -489,6 +523,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48742" name="Red's Hidden Libra Cube Lv. 8" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -499,6 +534,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48743" name="Red's Hidden Libra Cube Lv. 9" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -509,6 +545,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48744" name="Red's Hidden Libra Cube Lv. 10" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain great rewards. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -519,6 +556,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48745" name="Red's Hidden Libra Cube Lv. 11" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -529,6 +567,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48746" name="Red's Hidden Libra Cube Lv. 12" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -539,6 +578,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48747" name="Red's Hidden Libra Cube Lv. 13" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -549,6 +589,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48748" name="Red's Hidden Libra Cube Lv. 14" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -559,6 +600,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48749" name="Red's Hidden Libra Cube Lv. 15" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain great rewards. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -569,6 +611,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48750" name="Red's Hidden Libra Cube Lv. 16" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -579,6 +622,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48751" name="Red's Hidden Libra Cube Lv. 17" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -589,6 +633,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48752" name="Red's Hidden Libra Cube Lv. 18" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -599,6 +644,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48753" name="Red's Hidden Libra Cube Lv. 19" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain various supplies. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -609,6 +655,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48754" name="Red's Hidden Libra Cube Lv. 20" type="EtcItem">
 		<!-- An anniversary gift prepared by the Red Libra Guild. Double-click to obtain great rewards. Use the item 2 times to obtain Libra Cube of the next level. -->
@@ -619,6 +666,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48755" name="Glowing Dragon's Attribute Potion (XP)" additionalName="Event" type="EtcItem">
 		<!-- When used, Attribute Attack +70, Attribute Resistance +70, acquired XP/ SP +30% for 30 min. The effect remains after death. Cooldown: 5 min. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
@@ -695,7 +743,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39208" level="1" /> <!-- Red Libra's Adena Gift Box -->
+			<skill id="39208" level="15" /> <!-- Red Libra's Lv. 5 Gem Gift Box -->
 		</skills>
 	</item>
 	<item id="48760" name="Red Libra's Dark/ Bloody Enhancement Stone Gift Box" additionalName="Event" type="EtcItem">
@@ -707,7 +755,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39208" level="1" /> <!-- Red Libra's Adena Gift Box -->
+			<skill id="39208" level="16" /> <!-- Red Libra's Dark/ Bloody Enhancement Stone Gift Box -->
 		</skills>
 	</item>
 	<item id="48761" name="Red Libra's R99-grade Save Ticket Gift Box" additionalName="Event" type="EtcItem">
@@ -719,7 +767,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39208" level="1" /> <!-- Red Libra's Adena Gift Box -->
+			<skill id="39208" level="17" /> <!-- Red Libra's R99-grade Save Ticket Gift Box -->
 		</skills>
 	</item>
 	<item id="48762" name="Master Fisherman's Blessing (1-hour)" additionalName="Event" type="EtcItem">
@@ -732,6 +780,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39348" level="1" /> <!-- Master Fisherman's Blessing (1-hour) -->
 		</skills>

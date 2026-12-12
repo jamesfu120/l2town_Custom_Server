@@ -26,17 +26,35 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a creature has at least the required amount of vitality points.<br>
+ * This condition is used to verify minimum health requirements for various game mechanics.
  * @author Mobius
  */
 public class ConditionMinimumVitalityPoints extends Condition
 {
 	private final int _count;
 	
+	/**
+	 * Creates a new condition that checks for minimum vitality points.<br>
+	 * This constructor sets the required amount of vitality.
+	 * @param count The minimum number of vitality points required.
+	 */
 	public ConditionMinimumVitalityPoints(int count)
 	{
 		_count = count;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the minimum vitality requirement.<br>
+	 * This method verifies that the {@code effector} is a {@code Player}.<br>
+	 * It returns {@code true} if the player has enough vitality points.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

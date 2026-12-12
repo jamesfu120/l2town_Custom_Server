@@ -24,16 +24,16 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
 
 /**
  * Suspicious Gardener (469)
  * @URL https://l2wiki.com/Suspicious_Gardener
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00469_SuspiciousGardener extends Quest
 {
@@ -76,6 +76,11 @@ public class Q00469_SuspiciousGardener extends Quest
 			}
 			case "33031-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set(Integer.toString(APHERIUS_LOOKOUT_BEWILDERED), 0);
 				htmltext = event;
@@ -83,8 +88,13 @@ public class Q00469_SuspiciousGardener extends Quest
 			}
 			case "33031-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, CERTIFICATE_OF_LIFE);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

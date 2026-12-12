@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q10751_WindsOfFateEncounters.Q10751_WindsOfFateEncounters;
 
 /**
- * Mysterious Wizard AI.
+ * This class defines the artificial intelligence behavior for the {@code MysteriousWizard} NPC.<br>
+ * It handles the specific actions and logic executed by this entity within the game world.
  * @author Gladicek
  */
 public class MysteriousWizard extends Script
@@ -36,17 +37,38 @@ public class MysteriousWizard extends Script
 	// Misc
 	private static final int FORTRESS_OF_THE_DEAD = 254;
 	
+	/**
+	 * Private constructor for the {@code MysteriousWizard} class.<br>
+	 * It initializes the script with the required first talk ID.<br>
+	 * This constructor should not be called from outside the class.
+	 */
 	private MysteriousWizard()
 	{
 		addFirstTalkId(MYSTERIOUS_WIZARD);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code MysteriousWizard}.<br>
+	 * It checks if the {@code event} matches a specific HTML file.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The event name if it matches, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		return event.equals("33980-01.html") ? event : null;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to display when a player talks to the NPC for the first time.<br>
+	 * It checks if the player is in the Fortress of the Dead instance.<br>
+	 * It also checks the current progress of the {@code Q10751_WindsOfFateEncounters} quest.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML file to be displayed as a {@code String}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -72,11 +94,23 @@ public class MysteriousWizard extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the given {@code Instance} belongs to the Fortress of the Dead.<br>
+	 * It verifies that the instance is not {@code null}.<br>
+	 * It compares the template ID against the constant for Fortress of the Dead.
+	 * @param instance The {@code Instance} to check.
+	 * @return {@code true} if it is a Fortress of the Dead instance, {@code false} otherwise.
+	 */
 	private boolean isFotDInstance(Instance instance)
 	{
 		return (instance != null) && (instance.getTemplateId() == FORTRESS_OF_THE_DEAD);
 	}
 	
+	/**
+	 * This is the entry point for the {@code MysteriousWizard} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MysteriousWizard();

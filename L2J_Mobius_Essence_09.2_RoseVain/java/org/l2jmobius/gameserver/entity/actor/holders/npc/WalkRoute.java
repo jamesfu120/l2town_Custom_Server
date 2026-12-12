@@ -20,78 +20,112 @@
  */
 package org.l2jmobius.gameserver.entity.actor.holders.npc;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
+
+import org.l2jmobius.gameserver.entity.actor.enums.npc.FollowPosition;
 
 /**
- * Defines an NPC walking route.<br>
- * Stores an ordered node list and repeat policy.
- * <ul>
- * <li>Fail-fast validation for route name and node list.</li>
- * <li>Repeat is enabled only for repeat types 0..2.</li>
- * <li>Provides helpers for route traversal.</li>
- * </ul>
- * @author BazookaRpm
+ * Immutable definition of a walking route loaded from RouteData.xml.<br>
+ * A point route holds the list of points to traverse, a repeat policy and optional follower definitions.<br>
+ * A follower definition is itself a {@code WalkRoute} that keeps a spawned NPC near the route leader at a given angle and distance.
+ * @author Mobius
  */
 public class WalkRoute
 {
-	// Constants.
-	private static final byte REPEAT_MIN = 0;
-	private static final byte REPEAT_MID = 1;
-	private static final byte REPEAT_MAX = 2;
+	// Repeat style:
+	// Use -1 for no repeat, 0 to go back, and 1 to go to the first point in a circle style.
+	// 2 - teleport to first point (conveyor style).
+	// 3 - random walking between points.
+	public static final byte NO_REPEAT = -1;
+	public static final byte REPEAT_GO_BACK = 0;
+	public static final byte REPEAT_GO_FIRST = 1;
+	public static final byte REPEAT_TELE_FIRST = 2;
+	public static final byte REPEAT_RANDOM = 3;
 	
-	// Route Definition.
 	private final String _name;
 	private final List<WalkNode> _nodeList;
-	
-	// Repeat Policy.
 	private final boolean _repeatWalk;
-	private boolean _stopAfterCycle;
 	private final byte _repeatType;
+	private final List<WalkRoute> _followers = new ArrayList<>(1);
 	
-	public WalkRoute(String name, List<WalkNode> route, boolean repeat, byte repeatType)
+	// Hand items displayed by the NPC walking this route (0 for none).
+	private final int _rHandId;
+	private final int _lHandId;
+	
+	// Follower route data (0 when this is a point route).
+	private final int _followerNpcId;
+	private final int _leaderNpcId;
+	private final FollowPosition _followPosition;
+	private final int _followDistance;
+	
+	/**
+	 * Creates a point route.
+	 * @param name The unique name for this route.
+	 * @param nodeList The ordered list of {@code WalkNode} points, must not be empty.
+	 * @param repeat Whether the NPC should repeat the walk after the last point.
+	 * @param repeatType The repeat style, one of the REPEAT_* constants.
+	 * @param rHandId The right hand item id displayed by the walker, or 0 for none.
+	 * @param lHandId The left hand item id displayed by the walker, or 0 for none.
+	 */
+	public WalkRoute(String name, List<WalkNode> nodeList, boolean repeat, byte repeatType, int rHandId, int lHandId)
 	{
-		_name = Objects.requireNonNull(name, "name");
-		_nodeList = Objects.requireNonNull(route, "route");
-		
-		if (_nodeList.isEmpty())
+		if (nodeList.isEmpty())
 		{
-			throw new IllegalArgumentException("WalkRoute node list is empty: " + _name);
+			throw new IllegalArgumentException("WalkRoute node list is empty: " + name);
 		}
 		
-		for (int i = 0; i < _nodeList.size(); i++)
-		{
-			if (_nodeList.get(i) == null)
-			{
-				throw new IllegalArgumentException("WalkRoute has null node at index " + i + ": " + _name);
-			}
-		}
-		
+		_name = name;
+		_nodeList = Collections.unmodifiableList(nodeList);
 		_repeatType = repeatType;
-		
-		boolean supported = false;
-		switch (_repeatType)
-		{
-			case REPEAT_MIN:
-			case REPEAT_MID:
-			case REPEAT_MAX:
-			{
-				supported = true;
-				break;
-			}
-			default:
-			{
-				supported = false;
-				break;
-			}
-		}
-		
-		if ((_repeatType < REPEAT_MIN) || (_repeatType > REPEAT_MAX))
-		{
-			supported = false;
-		}
-		
-		_repeatWalk = repeat && supported;
+		_repeatWalk = repeat && (repeatType >= REPEAT_GO_BACK) && (repeatType <= REPEAT_TELE_FIRST);
+		_rHandId = rHandId;
+		_lHandId = lHandId;
+		_followerNpcId = 0;
+		_leaderNpcId = 0;
+		_followPosition = null;
+		_followDistance = 0;
+	}
+	
+	/**
+	 * Creates a follower route.<br>
+	 * The follower NPC always moves to the point its leader walks to, shifted to the given position at the given distance.
+	 * @param name The unique name for this route.
+	 * @param followerNpcId The NPC id spawned as follower.
+	 * @param leaderNpcId The NPC id of the leader to follow.
+	 * @param followPosition The {@code FollowPosition} relative to the leader movement direction.
+	 * @param followDistance The distance in units kept from the leader destination.
+	 * @param rHandId The right hand item id displayed by the follower, or 0 for none.
+	 * @param lHandId The left hand item id displayed by the follower, or 0 for none.
+	 */
+	public WalkRoute(String name, int followerNpcId, int leaderNpcId, FollowPosition followPosition, int followDistance, int rHandId, int lHandId)
+	{
+		_name = name;
+		_nodeList = Collections.emptyList();
+		_repeatWalk = false;
+		_repeatType = NO_REPEAT;
+		_rHandId = rHandId;
+		_lHandId = lHandId;
+		_followerNpcId = followerNpcId;
+		_leaderNpcId = leaderNpcId;
+		_followPosition = followPosition;
+		_followDistance = followDistance;
+	}
+	
+	public String getName()
+	{
+		return _name;
+	}
+	
+	public List<WalkNode> getNodeList()
+	{
+		return _nodeList;
+	}
+	
+	public int getNodesCount()
+	{
+		return _nodeList.size();
 	}
 	
 	public boolean repeatWalk()
@@ -104,29 +138,67 @@ public class WalkRoute
 		return _repeatType;
 	}
 	
-	public boolean doOnce()
+	/**
+	 * Adds a follower definition to this point route.
+	 * @param followerRoute The follower {@code WalkRoute} spawned and driven alongside this route.
+	 */
+	public void addFollower(WalkRoute followerRoute)
 	{
-		return _stopAfterCycle;
+		_followers.add(followerRoute);
 	}
 	
-	public WalkNode getLastNode()
+	/**
+	 * @return The follower routes spawned alongside this route, empty when none are defined.
+	 */
+	public List<WalkRoute> getFollowers()
 	{
-		final int lastIndex = _nodeList.size() - 1;
-		return _nodeList.get(lastIndex);
+		return _followers;
 	}
 	
-	public int getNodesCount()
+	public boolean isFollowRoute()
 	{
-		return _nodeList.size();
+		return _followerNpcId > 0;
 	}
 	
-	public List<WalkNode> getNodeList()
+	/**
+	 * @return The NPC id spawned as follower for this follower route.
+	 */
+	public int getFollowerNpcId()
 	{
-		return _nodeList;
+		return _followerNpcId;
 	}
 	
-	public String getName()
+	/**
+	 * @return The NPC id of the leader this follower route follows.
+	 */
+	public int getLeaderNpcId()
 	{
-		return _name;
+		return _leaderNpcId;
+	}
+	
+	public FollowPosition getFollowPosition()
+	{
+		return _followPosition;
+	}
+	
+	public int getFollowDistance()
+	{
+		return _followDistance;
+	}
+	
+	/**
+	 * @return The right hand item id displayed by the walker, or 0 for none.
+	 */
+	public int getRHandId()
+	{
+		return _rHandId;
+	}
+	
+	/**
+	 * @return The left hand item id displayed by the walker, or 0 for none.
+	 */
+	public int getLHandId()
+	{
+		return _lHandId;
 	}
 }

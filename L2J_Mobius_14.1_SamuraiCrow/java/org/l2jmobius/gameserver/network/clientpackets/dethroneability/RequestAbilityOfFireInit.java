@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethroneability.ExAbilityOfFireInit;
 
 /**
+ * This packet is sent by the client to initiate the {@code AbilityOfFire} sequence.<br>
+ * It signals the server to begin processing the required initialization for this specific ability.
  * @author CostyKiller
  */
 public class RequestAbilityOfFireInit extends ClientPacket

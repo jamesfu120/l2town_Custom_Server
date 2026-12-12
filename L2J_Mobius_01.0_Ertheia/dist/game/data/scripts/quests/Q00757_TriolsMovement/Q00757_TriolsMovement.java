@@ -23,15 +23,15 @@ package quests.Q00757_TriolsMovement;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
  * Triol's Movement (787)
  * @URL https://l2wiki.com/Triol%27s_Movement
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00757_TriolsMovement extends Quest
 {
@@ -100,18 +100,28 @@ public class Q00757_TriolsMovement extends Quest
 			}
 			case "accepted.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "endquest.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, PAGAN_TOTEM) >= 100) && (getQuestItemsCount(player, PAGAN_SOUL) < 100))
 				{
 					addExpAndSp(player, 3015185490L, 7236360);
 					giveItems(player, DIVINE_BOX, 1);
 					giveItems(player, ADENA, 745929);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				else if ((getQuestItemsCount(player, PAGAN_TOTEM) >= 100) && ((getQuestItemsCount(player, PAGAN_SOUL) >= 100) && (getQuestItemsCount(player, PAGAN_SOUL) <= 199)))
@@ -119,7 +129,7 @@ public class Q00757_TriolsMovement extends Quest
 					addExpAndSp(player, 6030370980L, 14472720);
 					giveItems(player, DIVINE_BOX, 2);
 					giveItems(player, ADENA, 1491858);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				else if ((getQuestItemsCount(player, PAGAN_TOTEM) >= 100) && ((getQuestItemsCount(player, PAGAN_SOUL) >= 200) && (getQuestItemsCount(player, PAGAN_SOUL) <= 299)))
@@ -127,7 +137,7 @@ public class Q00757_TriolsMovement extends Quest
 					addExpAndSp(player, 9045556470L, 21709080);
 					giveItems(player, DIVINE_BOX, 3);
 					giveItems(player, ADENA, 2237787);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				else if ((getQuestItemsCount(player, PAGAN_TOTEM) >= 100) && (getQuestItemsCount(player, PAGAN_SOUL) >= 300))
@@ -135,7 +145,7 @@ public class Q00757_TriolsMovement extends Quest
 					addExpAndSp(player, 12060741960L, 28945440);
 					giveItems(player, DIVINE_BOX, 4);
 					giveItems(player, ADENA, 2983716);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				break;

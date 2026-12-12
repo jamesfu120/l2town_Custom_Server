@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionList;
 
 /**
+ * This packet is sent by the client to request a list of exclusive collections.<br>
+ * It allows the player to view their current collection data.
  * @author Berezkin Nikolay, Mobius
  */
 public class RequestExCollectionList extends ClientPacket

@@ -175,7 +175,7 @@
 	<item id="60909" name="Illusory Equipment Points - 30" type="EtcItem">
 		<!-- Double-click to obtain 30 illusory equipment points. <font color=ff6666>Note!</font>. The item will be removed after the scheduled maintenance. -->
 		<set name="icon" val="BranchIcon.icon.g_ev_virtual_point_i00" />
-		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
+		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="is_tradable" val="false" />
@@ -227,11 +227,16 @@
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="immediate_effect" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="29689" level="1" /> <!-- Event Appearance Stone -->
+		</skills>
 	</item>
 	<item id="60914" name="20th Anniversary Supply Pack" type="EtcItem">
 		<!-- Double-click to obtain Freya's Ice Rose (40 pcs.), Honey Dark Beer (40 pcs.), Glowing Dragon's Attribute Potion (XP) (40 pcs.), Nevit's Shining Gold Hourglass (40 pcs.), Emperor's Special Cocktail (20 pcs.). -->
@@ -539,6 +544,7 @@
 		<!-- For Mysterious Dragon Slayer. In case of failure, the item disappears. Maximum enchant value: +25 -->
 		<set name="icon" val="BranchSys3.icon1.g_holy_cry_of_ench_wp_s" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
@@ -546,11 +552,16 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="29690" level="1" /> <!-- Scroll: Enchant Mysterious Dragon Slayer -->
+		</skills>
 	</item>
 	<item id="60930" name="Giant's Scroll: Enchant Mysterious Dragon Slayer" type="EtcItem">
 		<!-- For Mysterious Dragon Slayer. In case of success, enchant value increases from +1 to +3 at random. In case of failure, the item disappears. Cannot be used with Dragon Slayer enchanted to +22 and higher. -->
 		<set name="icon" val="BranchSys3.icon1.g_holy_cry_of_ench_wp_s" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
@@ -558,6 +569,10 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="29691" level="1" /> <!-- Giant's Scroll: Enchant Mysterious Dragon Slayer -->
+		</skills>
 	</item>
 	<item id="60931" name="Gran Kain's Scroll Coupon" type="EtcItem">
 		<!-- Can be exchanged for Gran Kain's enchant scroll of your choice. -->
@@ -1432,6 +1447,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="29695" level="1" /> <!-- Winner's Fireworks -->
+		</skills>
 	</item>
 	<item id="60995" name="Winner's Fireworks" type="EtcItem">
 		<!-- A special gift for the winners of the "Player of the Year" contest. Double-click to launch spectacular fireworks into the sky. -->
@@ -1443,6 +1461,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="29696" level="1" /> <!-- Winner's Fireworks -->
+		</skills>
 	</item>
 	<item id="60996" name="Fire Dragon's Sphere" type="EtcItem">
 		<!-- A sphere imbued with the furious power of the Fire Dragon. Can be used for crafting special items. Double-click to obtain the Fire Dragon's Protection buff for 10 min. <Fire Dragon's Protection>. Acquired XP/ SP +50%. Vitality bonus +50%. P. Atk./ P. Def./ M. Atk./ M. Def. +15%. Power of basic attacks and P./ M. skills +15%. PvP/ PvE damage +10% -->
@@ -1452,6 +1473,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29697" level="1" /> <!-- Fire Dragon's Protection -->
+		</skills>
 	</item>
 	<item id="60997" name="Fire Dragon's Amulet" type="EtcItem">
 		<!-- An amulet imbued with the Fire Dragon's power. Required for crafting and enhancing Fire Dragon's Runes. -->
@@ -1471,6 +1495,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="1" /> <!-- Fire Dragon's Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="60999" name="Fire Dragon's Rune" additionalName="Lv. 2" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +20. -->
@@ -1480,5 +1507,8 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="2" /> <!-- Fire Dragon's Rune - Lv. 2 -->
+		</skills>
 	</item>
 </list>

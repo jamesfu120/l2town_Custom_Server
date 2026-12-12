@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.siege;
 
 /**
+ * Defines the different types of clans available during siege mechanics.<br>
+ * This enum is used to categorize clan behaviors and permissions within the {@code Siege} system.
  * @author St3eT
  */
 public enum SiegeClanType

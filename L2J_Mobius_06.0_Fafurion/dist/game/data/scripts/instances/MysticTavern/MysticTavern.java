@@ -43,7 +43,8 @@ import instances.MysticTavern.StoryOfTauti.StoryOfTauti;
 import quests.Q10297_GrandOpeningComeToOurPub.Q10297_GrandOpeningComeToOurPub;
 
 /**
- * This AI manages the entry to the Mystic Tavern instances.
+ * This AI manages the entry logic for {@code MysticTavern} instances.<br>
+ * It handles player interactions and transitions into specific tavern scenarios.
  * @URL https://l2wiki.com/Mystic_Tavern
  * @VIDEO FREYA: https://www.youtube.com/watch?v=-pUB6ghrsLI
  * @VIDEO TAUTI: https://www.youtube.com/watch?v=_Wz-kxXzJK4
@@ -83,12 +84,24 @@ public class MysticTavern extends Script
 	private static Npc _lupia;
 	private static Npc _mey;
 	
+	/**
+	 * Initializes the {@code MysticTavern} instance.<br>
+	 * This constructor registers the required NPCs and talk IDs.
+	 */
 	public MysticTavern()
 	{
 		addFirstTalkId(GLOBE);
 		addSpawnId(LOLLIA, HANNA, BRODIEN, LUPIA, MEY);
 	}
 	
+	/**
+	 * Handles various events for the Mystic Tavern instance.<br>
+	 * It manages story progression, NPC movements, and entry requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} representing the HTML file or result of the action.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -120,7 +133,7 @@ public class MysticTavern extends Script
 					// availableInstances.add(INSTANCE_KELBIM);
 					for (Player member : party.getMembers())
 					{
-						if ((member == null) || !member.isSitting() || (member.calculateDistance3D(player) > 500))
+						if ((member == null) || !member.isSitting() || (member.getThroneId() == 0) || (member.calculateDistance3D(player) > 500))
 						{
 							return "34200-not-sitting.html";
 						}
@@ -136,26 +149,10 @@ public class MysticTavern extends Script
 							return "34200-no-quest.html";
 						}
 						
-						if (InstanceManager.getInstance().getInstanceTime(member, INSTANCE_FREYA) > 0)
+						// The tavern dungeons share one reenter time: after any of them, none is available until the reset.
+						if ((InstanceManager.getInstance().getInstanceTime(member, INSTANCE_FREYA) > 0) || (InstanceManager.getInstance().getInstanceTime(member, INSTANCE_TAUTI) > 0))
 						{
-							for (int i = 0; i < availableInstances.size(); i++)
-							{
-								if (availableInstances.get(i) == INSTANCE_FREYA)
-								{
-									availableInstances.remove(i);
-								}
-							}
-						}
-						
-						if (InstanceManager.getInstance().getInstanceTime(member, INSTANCE_TAUTI) > 0)
-						{
-							for (int i = 0; i < availableInstances.size(); i++)
-							{
-								if (availableInstances.get(i) == INSTANCE_TAUTI)
-								{
-									availableInstances.remove(i);
-								}
-							}
+							availableInstances.clear();
 						}
 						
 						// if (InstanceManager.getInstance().getInstanceTime(member, INSTANCE_KELBIM) > 0)
@@ -176,10 +173,27 @@ public class MysticTavern extends Script
 					}
 					
 					player.getVariables().set("MysticTarvernRnd", getRandomEntry(availableInstances));
-					startQuestTimer("npcRoute", 3000, npc, player);
+					startScriptTimer("npcRoute", 3000, npc, player);
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Mystic Tavern instance.<br>
+	 * It manages the NPC routes, the dialogue sequences and the entry into the instance.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "npcRoute":
 			{
 				if (GLOBE_1_ZONE.isInsideZone(npc))
@@ -187,45 +201,45 @@ public class MysticTavern extends Script
 					npc.broadcastPacket(new OnEventTrigger(18133000, true));
 					_brodien.getAI().setIntentionMoveTo(new Location(-50000, -148560, -14152));
 					_brodien.setHeading(48440);
-					startQuestTimer("msg_text_brodien_1", 16000, _brodien, player);
-					startQuestTimer("msg_text_brodien_2", 23000, _brodien, player);
-					startQuestTimer("msg_text_brodien_3", 31000, _brodien, player);
+					startScriptTimer("msg_text_brodien_1", 16000, _brodien, player);
+					startScriptTimer("msg_text_brodien_2", 23000, _brodien, player);
+					startScriptTimer("msg_text_brodien_3", 31000, _brodien, player);
 				}
 				else if (GLOBE_2_ZONE.isInsideZone(npc))
 				{
 					npc.broadcastPacket(new OnEventTrigger(18132000, true));
 					_lupia.getAI().setIntentionMoveTo(new Location(-50161, -148356, -14152));
 					_lupia.setHeading(45808);
-					startQuestTimer("msg_text_lupia_1", 12000, _lupia, player);
-					startQuestTimer("msg_text_lupia_2", 19000, _lupia, player);
-					startQuestTimer("msg_text_lupia_3", 27000, _lupia, player);
+					startScriptTimer("msg_text_lupia_1", 12000, _lupia, player);
+					startScriptTimer("msg_text_lupia_2", 19000, _lupia, player);
+					startScriptTimer("msg_text_lupia_3", 27000, _lupia, player);
 				}
 				else if (GLOBE_3_ZONE.isInsideZone(npc))
 				{
 					npc.broadcastPacket(new OnEventTrigger(18131000, true));
 					_mey.getAI().setIntentionMoveTo(new Location(-50092, -148096, -14152));
 					_mey.setHeading(34669);
-					startQuestTimer("msg_text_mey_1", 8000, _mey, player);
-					startQuestTimer("msg_text_mey_2", 15000, _mey, player);
-					startQuestTimer("msg_text_mey_3", 23000, _mey, player);
+					startScriptTimer("msg_text_mey_1", 8000, _mey, player);
+					startScriptTimer("msg_text_mey_2", 15000, _mey, player);
+					startScriptTimer("msg_text_mey_3", 23000, _mey, player);
 				}
 				else if (GLOBE_4_ZONE.isInsideZone(npc))
 				{
 					npc.broadcastPacket(new OnEventTrigger(18135000, true));
 					_lollia.getAI().setIntentionMoveTo(new Location(-49480, -148074, -14152));
 					_lollia.setHeading(13255);
-					startQuestTimer("msg_text_lollia_1", 10000, _lollia, player);
-					startQuestTimer("msg_text_lollia_2", 17000, _lollia, player);
-					startQuestTimer("msg_text_lollia_3", 25000, _lollia, player);
+					startScriptTimer("msg_text_lollia_1", 10000, _lollia, player);
+					startScriptTimer("msg_text_lollia_2", 17000, _lollia, player);
+					startScriptTimer("msg_text_lollia_3", 25000, _lollia, player);
 				}
 				else if (GLOBE_5_ZONE.isInsideZone(npc))
 				{
 					npc.broadcastPacket(new OnEventTrigger(18134000, true));
 					_hanna.getAI().setIntentionMoveTo(new Location(-49283, -148179, -14152));
 					_hanna.setHeading(26747);
-					startQuestTimer("msg_text_hanna_1", 12000, _hanna, player);
-					startQuestTimer("msg_text_hanna_2", 19000, _hanna, player);
-					startQuestTimer("msg_text_hanna_3", 27000, _hanna, player);
+					startScriptTimer("msg_text_hanna_1", 12000, _hanna, player);
+					startScriptTimer("msg_text_hanna_2", 19000, _hanna, player);
+					startScriptTimer("msg_text_hanna_3", 27000, _hanna, player);
 				}
 				break;
 			}
@@ -245,8 +259,8 @@ public class MysticTavern extends Script
 			{
 				_brodien.broadcastPacket(new NpcSay(_brodien.getObjectId(), ChatType.NPC_GENERAL, _brodien.getId(), NpcStringId.WELL_WHOSE_STORY_SHOULD_I_TELL_YOU_TODAY));
 				GLOBE_1_ZONE.broadcastPacket(new PlaySound(3, "Npcdialog1.brodien_inzone_3", 0, 0, 0, 0, 0));
-				startQuestTimer("enter_instance", 3000, _brodien, player);
-				startQuestTimer("return", 6000, _brodien, null);
+				startScriptTimer("enter_instance", 3000, _brodien, player);
+				startScriptTimer("return", 6000, _brodien);
 				npc.broadcastPacket(new OnEventTrigger(18133000, false));
 				break;
 			}
@@ -266,8 +280,8 @@ public class MysticTavern extends Script
 			{
 				_lupia.broadcastPacket(new NpcSay(_lupia.getObjectId(), ChatType.NPC_GENERAL, _lupia.getId(), NpcStringId.YOU_HAVE_TO_BE_READY));
 				GLOBE_2_ZONE.broadcastPacket(new PlaySound(3, "Npcdialog1.rupia_inzone_3", 0, 0, 0, 0, 0));
-				startQuestTimer("enter_instance", 3000, _lupia, player);
-				startQuestTimer("return", 6000, _lupia, null);
+				startScriptTimer("enter_instance", 3000, _lupia, player);
+				startScriptTimer("return", 6000, _lupia);
 				npc.broadcastPacket(new OnEventTrigger(18132000, false));
 				break;
 			}
@@ -287,8 +301,8 @@ public class MysticTavern extends Script
 			{
 				_mey.broadcastPacket(new NpcSay(_mey.getObjectId(), ChatType.NPC_GENERAL, _mey.getId(), NpcStringId.WHICH_STORY_DO_YOU_WANT_TO_HEAR));
 				GLOBE_3_ZONE.broadcastPacket(new PlaySound(3, "Npcdialog1.mae_inzone_3", 0, 0, 0, 0, 0));
-				startQuestTimer("enter_instance", 3000, _mey, player);
-				startQuestTimer("return", 6000, _mey, null);
+				startScriptTimer("enter_instance", 3000, _mey, player);
+				startScriptTimer("return", 6000, _mey);
 				npc.broadcastPacket(new OnEventTrigger(18131000, false));
 				break;
 			}
@@ -308,8 +322,8 @@ public class MysticTavern extends Script
 			{
 				_lollia.broadcastPacket(new NpcSay(_lollia.getObjectId(), ChatType.NPC_GENERAL, _lollia.getId(), NpcStringId.HEH_WHAT_SHOULD_I_TALK_ABOUT_NEXT_HMM));
 				GLOBE_4_ZONE.broadcastPacket(new PlaySound(3, "Npcdialog1.lollia_inzone_3", 0, 0, 0, 0, 0));
-				startQuestTimer("enter_instance", 3000, _lollia, player);
-				startQuestTimer("return", 6000, _lollia, null);
+				startScriptTimer("enter_instance", 3000, _lollia, player);
+				startScriptTimer("return", 6000, _lollia);
 				npc.broadcastPacket(new OnEventTrigger(18135000, false));
 				break;
 			}
@@ -330,8 +344,8 @@ public class MysticTavern extends Script
 			{
 				_hanna.broadcastPacket(new NpcSay(_hanna.getObjectId(), ChatType.NPC_GENERAL, _hanna.getId(), NpcStringId.SIT_DOWN_FIRST_I_CAN_T_START_OTHERWISE));
 				GLOBE_5_ZONE.broadcastPacket(new PlaySound(3, "Npcdialog1.hanna_inzone_3", 0, 0, 0, 0, 0));
-				startQuestTimer("enter_instance", 3000, _hanna, player);
-				startQuestTimer("return", 6000, _hanna, null);
+				startScriptTimer("enter_instance", 3000, _hanna, player);
+				startScriptTimer("return", 6000, _hanna);
 				npc.broadcastPacket(new OnEventTrigger(18134000, false));
 				break;
 			}
@@ -367,10 +381,13 @@ public class MysticTavern extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It assigns specific NPCs to internal variables based on their IDs.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -404,12 +421,24 @@ public class MysticTavern extends Script
 		}
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display as the initial response.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34200.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code MysticTavern} class.<br>
+	 * It initializes a new instance of the {@code MysticTavern} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MysticTavern();

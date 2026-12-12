@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * Updates the client-side display for the Ex Party Pet window.<br>
+ * This packet synchronizes pet information with the user interface.
  * @author Mobius
  */
 public class ExPartyPetWindowUpdate extends ServerPacket
 {
 	private final Summon _summon;
 	
+	/**
+	 * Updates the pet window for an external party.<br>
+	 * This method initializes the packet with a specific {@code Summon}.
+	 * @param summon The {@code Summon} object to be updated.
+	 */
 	public ExPartyPetWindowUpdate(Summon summon)
 	{
 		_summon = summon;

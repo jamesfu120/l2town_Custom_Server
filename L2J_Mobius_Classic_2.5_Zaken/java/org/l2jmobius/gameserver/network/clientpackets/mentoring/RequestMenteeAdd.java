@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.mentoring.ExMentorAdd;
 
 /**
+ * This packet is sent by a mentor to request the addition of a new mentee.<br>
+ * It allows a {@code Player} to initiate the mentoring process for another user.
  * @author Gnacik, UnAfraid
  */
 public class RequestMenteeAdd extends ClientPacket

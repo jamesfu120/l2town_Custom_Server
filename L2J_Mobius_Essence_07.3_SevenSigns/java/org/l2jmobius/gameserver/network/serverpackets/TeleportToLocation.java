@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to move a character to a specific location.<br>
+ * It is used by {@code TeleportToLocation} to synchronize position data between the server and the client.
+ */
 public class TeleportToLocation extends ServerPacket
 {
 	private final int _targetObjId;
@@ -33,6 +37,15 @@ public class TeleportToLocation extends ServerPacket
 	private final int _z;
 	private final int _heading;
 	
+	/**
+	 * Teleports a {@code WorldObject} to a specific location.<br>
+	 * This packet updates the position and rotation of an entity.
+	 * @param obj The {@code WorldObject} to be moved.
+	 * @param x The target X coordinate.
+	 * @param y The target Y coordinate.
+	 * @param z The target Z coordinate.
+	 * @param heading The new facing direction for the object.
+	 */
 	public TeleportToLocation(WorldObject obj, int x, int y, int z, int heading)
 	{
 		_targetObjId = obj.getObjectId();

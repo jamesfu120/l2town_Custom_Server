@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.managers;
 
@@ -41,8 +45,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 
 /**
- * @author Kerberos, JIV
- * @version 8/24/10
+ * Manages the collection and distribution of points earned from raiding bosses.<br>
+ * This class handles point tracking for players and clans within the game world.
+ * @author Kerberos, JIV, Mobius
  */
 public class RaidBossPointsManager
 {
@@ -50,14 +55,23 @@ public class RaidBossPointsManager
 	
 	private final Map<Integer, Map<Integer, Integer>> _list = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new instance of the {@code RaidBossPointsManager}.<br>
+	 * This constructor initializes the manager by calling the internal {@code init()} method.
+	 */
 	public RaidBossPointsManager()
 	{
 		init();
 		
-		// Start reset task at 00:10 and repeat every 24 hours.
-		ThreadPool.scheduleAtFixedRate(this::resetRaidPoints, TimeUtil.getNextTime(0, 10).getTimeInMillis() - System.currentTimeMillis(), 86400000);
+		// Start reset task at 05:00 and repeat every 24 hours.
+		ThreadPool.scheduleAtFixedRate(this::resetRaidPoints, TimeUtil.getNextTime(5, 0).getTimeInMillis() - System.currentTimeMillis(), 86400000);
 	}
 	
+	/**
+	 * Initializes the manager by loading data from the database.<br>
+	 * It populates the internal {@code _list} map with character raid points.<br>
+	 * If a database error occurs, it logs a warning to the logger.
+	 */
 	private void init()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -87,10 +101,16 @@ public class RaidBossPointsManager
 		}
 	}
 	
+	/**
+	 * Resets the raid points and distributes rewards.<br>
+	 * This method runs only on the first day of the month.<br>
+	 * It grants reputation scores to clans based on their ranking.<br>
+	 * Finally, it calls {@code cleanUp()} to clear old data.
+	 */
 	private void resetRaidPoints()
 	{
 		final Calendar calendar = Calendar.getInstance();
-		if (calendar.get(Calendar.DAY_OF_WEEK) != Calendar.MONDAY)
+		if (calendar.get(Calendar.DAY_OF_MONTH) != 1)
 		{
 			return;
 		}
@@ -101,10 +121,11 @@ public class RaidBossPointsManager
 		{
 			for (Entry<Integer, Integer> entry : rankList.entrySet())
 			{
-				if ((entry.getValue() <= 100) && clan.isMember(entry.getKey()))
+				final int entryValue = entry.getValue();
+				if ((entryValue <= 100) && clan.isMember(entry.getKey()))
 				{
 					int reputation = 0;
-					switch (entry.getValue())
+					switch (entryValue)
 					{
 						case 1:
 						{
@@ -158,7 +179,7 @@ public class RaidBossPointsManager
 						}
 						default:
 						{
-							if (entry.getValue() <= 50)
+							if (entryValue <= 50)
 							{
 								reputation = FeatureConfig.RAID_RANKING_UP_TO_50TH;
 							}
@@ -179,6 +200,14 @@ public class RaidBossPointsManager
 		LOGGER.info(getClass().getSimpleName() + ": Reset task launched.");
 	}
 	
+	/**
+	 * Updates the raid points for a specific player in the database.<br>
+	 * This method uses a {@code REPLACE INTO} query to save the new values.<br>
+	 * If an error occurs, it logs a warning message.
+	 * @param player The {@code Player} object whose points need updating.
+	 * @param raidId The unique identifier for the specific raid.
+	 * @param points The number of points to assign to the player for this raid.
+	 */
 	public void updatePointsInDB(Player player, int raidId, int points)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -195,12 +224,27 @@ public class RaidBossPointsManager
 		}
 	}
 	
+	/**
+	 * Adds a specific amount of points to a {@code Player}.<br>
+	 * This method updates the player's score for a specific {@code bossId}.<br>
+	 * It also saves the new total to the database.
+	 * @param player The {@code Player} receiving the points.
+	 * @param bossId The unique identifier for the boss.
+	 * @param points The number of points to add.
+	 */
 	public void addPoints(Player player, int bossId, int points)
 	{
 		final Map<Integer, Integer> tmpPoint = _list.computeIfAbsent(player.getObjectId(), _ -> new HashMap<>());
 		updatePointsInDB(player, bossId, tmpPoint.merge(bossId, points, Integer::sum));
 	}
 	
+	/**
+	 * Retrieves the total points for a specific owner.<br>
+	 * This method sums all points associated with the given {@code ownerId}.<br>
+	 * It returns 0 if no points are found.
+	 * @param ownerId The unique identifier of the owner to check.
+	 * @return The total sum of points as an {@code int}.
+	 */
 	public int getPointsByOwnerId(int ownerId)
 	{
 		final Map<Integer, Integer> tmpPoint = _list.get(ownerId);
@@ -218,11 +262,22 @@ public class RaidBossPointsManager
 		return totalPoints;
 	}
 	
+	/**
+	 * Retrieves the points map for a specific player.<br>
+	 * It uses the {@code Player} object ID as the key to find the data.
+	 * @param player The {@code Player} whose points are being retrieved.
+	 * @return A {@code Map<Integer, Integer>} containing the boss IDs and their corresponding points.
+	 */
 	public Map<Integer, Integer> getList(Player player)
 	{
 		return _list.get(player.getObjectId());
 	}
 	
+	/**
+	 * Removes all raid points from the database.<br>
+	 * Clears the internal {@code _list} map.<br>
+	 * Logs a warning if an error occurs during the process.
+	 */
 	public void cleanUp()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -237,11 +292,24 @@ public class RaidBossPointsManager
 		}
 	}
 	
+	/**
+	 * Calculates the current rank for a specific player.<br>
+	 * This method retrieves the ranking from the global list.<br>
+	 * It returns {@code 0} if the player is not found.
+	 * @param playerObjId The unique identifier of the player to rank.
+	 * @return The numerical rank of the player.
+	 */
 	public int calculateRanking(int playerObjId)
 	{
 		return getRankList().getOrDefault(playerObjId, 0);
 	}
 	
+	/**
+	 * Retrieves the current leaderboard of players based on their total points.<br>
+	 * The results are sorted from highest to lowest score.<br>
+	 * Players with 0 points are excluded from this list.
+	 * @return A {@code Map<Integer, Integer>} where the key is the player ID and the value is their rank.
+	 */
 	public Map<Integer, Integer> getRankList()
 	{
 		final Map<Integer, Integer> tmpPoints = new HashMap<>();
@@ -266,6 +334,11 @@ public class RaidBossPointsManager
 		return tmpRanking;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code RaidBossPointsManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code RaidBossPointsManager} instance.
+	 */
 	public static RaidBossPointsManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

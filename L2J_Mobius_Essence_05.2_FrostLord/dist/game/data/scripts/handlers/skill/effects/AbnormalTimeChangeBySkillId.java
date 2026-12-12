@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of abnormal time effects based on specific skill IDs.<br>
+ * This class allows for custom time manipulation logic tied to unique {@code Skill} identifiers.
  * @author Mobius
  */
 public class AbnormalTimeChangeBySkillId extends AbstractEffect
@@ -39,6 +41,12 @@ public class AbnormalTimeChangeBySkillId extends AbstractEffect
 	private final StatModifierType _mode;
 	private final Set<Integer> _skillIds = new HashSet<>();
 	
+	/**
+	 * Creates a new instance of {@code AbnormalTimeChangeBySkillId}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the time, mode, and specific skill IDs for the effect.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public AbnormalTimeChangeBySkillId(StatSet params)
 	{
 		_time = params.getDouble("time", -1);
@@ -53,6 +61,15 @@ public class AbnormalTimeChangeBySkillId extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies abnormal time modifiers to the {@code effected} creature.<br>
+	 * The logic checks if the mode is {@code StatModifierType.PER} or a difference.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} used to trigger the effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -69,6 +86,14 @@ public class AbnormalTimeChangeBySkillId extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when an effect ends.<br>
+	 * It removes the abnormal time modification from the {@code effected} creature.<br>
+	 * The removal depends on whether the mode was a multiplier or an addition.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of pledge bonuses to the client.<br>
+ * It contains data for {@code ClanRewardBonus} objects associated with a clan reward.<br>
+ * The list is used to display available rewards in the game interface.
  * @author Mobius
  */
 public class ExPledgeBonusList extends ServerPacket
@@ -40,6 +43,11 @@ public class ExPledgeBonusList extends ServerPacket
 	private final List<Integer> _memberBonuses = new ArrayList<>();
 	private final List<Integer> _huntingBonuses = new ArrayList<>();
 	
+	/**
+	 * Initializes a new {@code ExPledgeBonusList} packet.<br>
+	 * This constructor populates the member and hunting bonuses from the server data.<br>
+	 * The rewards are sorted by their respective levels.
+	 */
 	public ExPledgeBonusList()
 	{
 		ClanRewardData.getInstance().getClanRewardBonuses(ClanRewardType.MEMBERS_ONLINE).stream().sorted(Comparator.comparingInt(ClanRewardBonus::getLevel)).forEach(bonus ->

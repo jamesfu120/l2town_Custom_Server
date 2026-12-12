@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Trade chat handler.
+ * Handles messages sent within the trade chat channel.<br>
+ * This class manages how trade-related communications are processed and broadcast to players.
  * @author durgus
  */
 public class ChatTrade implements IChatHandler
@@ -40,6 +41,15 @@ public class ChatTrade implements IChatHandler
 		ChatType.TRADE,
 	};
 	
+	/**
+	 * Processes chat messages sent through the trade channel.<br>
+	 * This method checks for bans, jail status, and level requirements before broadcasting.<br>
+	 * It handles different broadcast types based on server configuration.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the recipient, if applicable.
+	 * @param text The content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -125,6 +135,11 @@ public class ChatTrade implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of chat types handled by this class.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing all supported {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

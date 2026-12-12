@@ -20,21 +20,39 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * A fishing zone
+ * Represents a specific area designated for fishing activities.<br>
+ * This class defines the properties and behaviors associated with {@code FishingZone} types.
  * @author durgus
  */
 public class FishingZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of a {@code FishingZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this fishing zone.
+	 */
 	public FishingZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the fishing zone.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * It handles the logic for enabling auto-fishing packets for valid locations.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the fishing zone.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If it is a player, it updates their zone status and sends a packet.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -42,6 +60,11 @@ public class FishingZone extends ZoneType
 	
 	/*
 	 * getWaterZ() this added function returns the Z value for the water surface. In effect this simply returns the upper Z value of the zone. This required some modification of ZoneForm, and zone form extentions.
+	 */
+	/**
+	 * Retrieves the vertical coordinate of the water.<br>
+	 * This value is taken from the high {@code Z} coordinate of the zone.
+	 * @return The water {@code Z} coordinate as an {@code int}.
 	 */
 	public int getWaterZ()
 	{

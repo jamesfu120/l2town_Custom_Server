@@ -99,6 +99,11 @@ public class Q10307_TurekOrcsSecret extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -63,6 +63,8 @@
 				</group>
 				<group chance="70">
 					<item id="57" min="296" max="691" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -147,6 +149,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="290" max="677" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -231,6 +235,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="290" max="677" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -316,6 +322,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="272" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -404,6 +412,8 @@
 				</group>
 				<group chance="70">
 					<item id="57" min="284" max="663" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -489,6 +499,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="278" max="648" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -574,6 +586,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="278" max="648" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -659,6 +673,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="284" max="663" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -747,6 +763,8 @@
 				</group>
 				<group chance="70">
 					<item id="57" min="296" max="691" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -832,6 +850,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="290" max="677" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -917,6 +937,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="290" max="677" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -2240,7 +2262,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -2249,6 +2271,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="260" max="606" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -2319,7 +2343,7 @@
 			<skill id="4415" level="9" /> <!-- Bow -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="false" />
+		<ai type="ARCHER" aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="25" grown="32" />
 			<height normal="36" grown="55" />
@@ -2396,7 +2420,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="28" grown="32" />
 			<height normal="46.15" grown="55" />
@@ -2405,6 +2429,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="266" max="620" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -2473,7 +2499,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="65" grown="48" />
 			<height normal="79" grown="93" />
@@ -2482,6 +2508,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="260" max="606" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -2550,7 +2578,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="16" grown="18" />
 			<height normal="42.5" grown="46" />
@@ -2559,6 +2587,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="254" max="592" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -2627,7 +2657,7 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14609" level="1" /> <!-- Cry of Destiny - Dark Blast -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="18" grown="12" />
 			<height normal="35" grown="42" />
@@ -2636,6 +2666,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="254" max="592" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -2704,7 +2736,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="19" grown="14" />
 			<height normal="43" grown="50" />
@@ -2713,6 +2745,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="260" max="606" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -2780,7 +2814,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="14448" level="1" /> <!-- Blink -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<collision>
 			<radius normal="18" grown="21" />
 			<height normal="50" grown="76" />
@@ -3196,6 +3230,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="254" max="592" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -3276,6 +3312,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="254" max="592" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">
@@ -3357,6 +3395,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="260" max="606" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
 					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb Drink of Life -->
 				</group>
 				<group chance="20">

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -25,6 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.data.holders.EnchantSkillHolder;
@@ -35,7 +40,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Micr0
+ * This class handles the loading and management of enchantment skill groups from XML data.<br>
+ * It maps specific skills to their respective categories for use in the game's enchantment system.
+ * @author Micr0, BazookaRpm
  */
 public class EnchantSkillGroupsData implements IXmlReader
 {
@@ -46,38 +53,63 @@ public class EnchantSkillGroupsData implements IXmlReader
 	
 	public static int MAX_ENCHANT_LEVEL;
 	
+	/**
+	 * Initializes a new instance of {@code EnchantSkillGroupsData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by loading necessary configurations.
+	 */
 	protected EnchantSkillGroupsData()
 	{
 		load();
 	}
 	
+	/**
+	 * This method initializes the data for enchantment skills.<br>
+	 * It clears existing holders and parses the {@code data/EnchantSkillGroups.xml} file.<br>
+	 * The {@code MAX_ENCHANT_LEVEL} is updated based on the loaded routes.
+	 */
 	@Override
 	public void load()
 	{
 		_enchantSkillHolders.clear();
 		parseDatapackFile("data/EnchantSkillGroups.xml");
 		MAX_ENCHANT_LEVEL = _enchantSkillHolders.size();
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _enchantSkillHolders.size() + " enchant routes, max enchant set to " + MAX_ENCHANT_LEVEL + ".");
+		LOGGER.info(getClass().getSimpleName() + ": Loaded " + MAX_ENCHANT_LEVEL + " enchant routes, max enchant set to " + MAX_ENCHANT_LEVEL + ".");
 	}
 	
+	/**
+	 * Parses the XML document to load enchantment skill data.<br>
+	 * It populates the internal maps with skills, stats, and requirements.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
 		forEach(document, "list", listNode -> forEach(listNode, "enchant", enchantNode ->
 		{
 			final EnchantSkillHolder enchantSkillHolder = new EnchantSkillHolder(new StatSet(parseAttributes(enchantNode)));
-			forEach(enchantNode, "sps", spsNode -> forEach(spsNode, "sp", spNode -> enchantSkillHolder.addSp(parseEnum(spNode.getAttributes(), SkillEnchantType.class, "type"), parseInteger(spNode.getAttributes(), "amount"))));
-			forEach(enchantNode, "chances", chancesNode -> forEach(chancesNode, "chance", chanceNode -> enchantSkillHolder.addChance(parseEnum(chanceNode.getAttributes(), SkillEnchantType.class, "type"), parseInteger(chanceNode.getAttributes(), "value"))));
+			forEach(enchantNode, "sps", spsNode -> forEach(spsNode, "sp", spNode ->
+			{
+				final NamedNodeMap spAttributes = spNode.getAttributes();
+				enchantSkillHolder.addSp(parseEnum(spAttributes, SkillEnchantType.class, "type"), parseInteger(spAttributes, "amount"));
+			}));
+			forEach(enchantNode, "chances", chancesNode -> forEach(chancesNode, "chance", chanceNode ->
+			{
+				final NamedNodeMap chanceAttributes = chanceNode.getAttributes();
+				enchantSkillHolder.addChance(parseEnum(chanceAttributes, SkillEnchantType.class, "type"), parseInteger(chanceAttributes, "value"));
+			}));
 			forEach(enchantNode, "items", itemsNode -> forEach(itemsNode, "item", itemNode -> enchantSkillHolder.addRequiredItem(parseEnum(itemNode.getAttributes(), SkillEnchantType.class, "type"), new ItemHolder(new StatSet(parseAttributes(itemNode))))));
 			_enchantSkillHolders.put(parseInteger(enchantNode.getAttributes(), "level"), enchantSkillHolder);
 		}));
 	}
 	
 	/**
-	 * Adds an enchant route for a specific skill ID, level, and route.
-	 * @param skillId the ID of the skill.
-	 * @param level the level of the skill.
-	 * @param route the route to add for this skill.
+	 * Adds a specific route to a skill based on its ID and level.<br>
+	 * This method updates the internal mapping for enchantment routes.
+	 * @param skillId The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param route The route value to assign to this skill and level.
 	 */
 	public void addRouteForSkill(int skillId, int level, int route)
 	{
@@ -85,9 +117,10 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Adds an enchant route for a specific skill holder and route.
-	 * @param holder the skill holder representing the skill.
-	 * @param route the route to add for this skill holder.
+	 * Adds a specific route to the set of routes for a given skill.<br>
+	 * This method updates the internal mapping between {@code SkillHolder} and its associated routes.
+	 * @param holder The {@code SkillHolder} object that owns the skill.
+	 * @param route The integer value representing the route to add.
 	 */
 	public void addRouteForSkill(SkillHolder holder, int route)
 	{
@@ -95,10 +128,12 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the set of enchant routes available for a specific skill ID and level.
-	 * @param skillId the ID of the skill.
-	 * @param level the level of the skill.
-	 * @return a set of available enchant routes for the specified skill and level, or an empty set if none exist.
+	 * Retrieves the set of routes associated with a specific skill and level.<br>
+	 * This method looks up the data based on the provided {@code skillId}.<br>
+	 * It defaults to a sub-level of {@code 0}.
+	 * @param skillId The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @return A {@code Set} of integers representing the routes.
 	 */
 	public Set<Integer> getRouteForSkill(int skillId, int level)
 	{
@@ -106,11 +141,12 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the set of enchant routes available for a specific skill ID, level, and sub-level.
-	 * @param skillId the ID of the skill.
-	 * @param level the level of the skill.
-	 * @param subLevel the sub-level of the skill.
-	 * @return a set of available enchant routes for the specified skill, level, and sub-level, or an empty set if none exist.
+	 * Retrieves the set of routes associated with a specific skill.<br>
+	 * This method uses the provided {@code skillId}, {@code level}, and {@code subLevel} to identify the correct route.
+	 * @param skillId The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param subLevel The specific sub-level of the skill.
+	 * @return A {@code Set<Integer>} containing the associated routes.
 	 */
 	public Set<Integer> getRouteForSkill(int skillId, int level, int subLevel)
 	{
@@ -118,9 +154,10 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the set of enchant routes for a specific skill holder.
-	 * @param holder the skill holder representing the skill.
-	 * @return a set of available enchant routes for the specified skill holder, or an empty set if none exist.
+	 * Retrieves the set of routes associated with a specific {@code SkillHolder}.<br>
+	 * It returns an empty {@code Set} if no routes are found for the given holder.
+	 * @param holder The {@code SkillHolder} to look up.
+	 * @return A {@code Set} of integers representing the routes.
 	 */
 	public Set<Integer> getRouteForSkill(SkillHolder holder)
 	{
@@ -128,8 +165,9 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a specific skill is enchantable.
-	 * @param skill the skill to check.
+	 * Checks if a specific {@code Skill} can be enchanted.<br>
+	 * This method determines eligibility based on the skill ID and level.
+	 * @param skill The {@code Skill} object to check.
 	 * @return {@code true} if the skill is enchantable, {@code false} otherwise.
 	 */
 	public boolean isEnchantable(Skill skill)
@@ -138,9 +176,10 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a specific skill holder is enchantable.
-	 * @param holder the skill holder representing the skill.
-	 * @return {@code true} if the skill holder is enchantable, {@code false} otherwise.
+	 * Checks if a specific skill can be enchanted.<br>
+	 * This method looks up the {@code SkillHolder} in the internal tree map.
+	 * @param holder The {@code SkillHolder} to check.
+	 * @return {@code true} if the skill is enchantable, otherwise {@code false}.
 	 */
 	public boolean isEnchantable(SkillHolder holder)
 	{
@@ -148,15 +187,21 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the enchant skill holder associated with a specific enchant level.
-	 * @param level the enchant level.
-	 * @return the {@link EnchantSkillHolder} for the specified level, or {@code null} if none exists.
+	 * Retrieves the {@code EnchantSkillHolder} for a specific enchantment level.<br>
+	 * This method looks up the holder based on the provided integer value.
+	 * @param level The enchantment level to look up.
+	 * @return The {@code EnchantSkillHolder} associated with the given level, or {@code null} if not found.
 	 */
 	public EnchantSkillHolder getEnchantSkillHolder(int level)
 	{
 		return _enchantSkillHolders.get(level);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code EnchantSkillGroupsData}.<br>
+	 * Use this method to retrieve the global data holder for enchant skills.
+	 * @return The single instance of {@code EnchantSkillGroupsData}.
+	 */
 	public static EnchantSkillGroupsData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -28,17 +28,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player can use a skill that increases vitality via an item.<br>
+ * This condition validates the requirements for specific vitality-boosting skills.
  * @author Mode
  */
 public class CanUseVitalityIncreaseItemSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition to check if an item skill can be used.<br>
+	 * It initializes the required amount from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CanUseVitalityIncreaseItemSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill}.<br>
+	 * This method verifies that the {@code caster} is a player.<br>
+	 * It also ensures the resulting vitality does not exceed the maximum limit.
+	 * @param caster The entity attempting to use the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

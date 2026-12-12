@@ -39,6 +39,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.MathUtil;
 
+/**
+ * Manages the lottery game mechanics within the server.<br>
+ * This class handles the creation, processing, and distribution of lottery prizes.<br>
+ * It ensures that all lottery-related logic is executed correctly for players.
+ */
 public class LotteryManager
 {
 	public static final long SECOND = 1000;
@@ -52,6 +57,7 @@ public class LotteryManager
 	private static final String SELECT_LAST_LOTTERY = "SELECT idnr, prize, newprize, enddate, finished FROM lottery WHERE id = 1 ORDER BY idnr DESC LIMIT 1";
 	private static final String SELECT_LOTTERY_ITEM = "SELECT enchant_level, custom_type2 FROM items WHERE item_id = 4442 AND custom_type1 = ?";
 	private static final String SELECT_LOTTERY_TICKET = "SELECT number1, number2, prize1, prize2, prize3 FROM lottery WHERE id = 1 and idnr = ?";
+	private static final String SELECT_LAST_RESULT = "SELECT idnr, prize, number1, number2, prize1, prize2, prize3 FROM lottery WHERE id = 1 AND finished = 1 ORDER BY idnr DESC LIMIT 1";
 	
 	protected int _number;
 	protected long _prize;
@@ -59,6 +65,11 @@ public class LotteryManager
 	protected boolean _isStarted;
 	protected long _enddate;
 	
+	/**
+	 * Initializes a new instance of the {@code LotteryManager}.<br>
+	 * Sets default values for lottery prizes and status.<br>
+	 * Starts the lottery thread if allowed by the configuration.
+	 */
 	protected LotteryManager()
 	{
 		_number = 1;
@@ -72,21 +83,42 @@ public class LotteryManager
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this lottery.<br>
+	 * This value is used to distinguish between different lottery instances.
+	 * @return The {@code int} ID of the lottery.
+	 */
 	public int getId()
 	{
 		return _number;
 	}
 	
+	/**
+	 * Retrieves the current prize amount for the lottery.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The total prize amount.
+	 */
 	public long getPrize()
 	{
 		return _prize;
 	}
 	
+	/**
+	 * Returns the end date of the lottery.<br>
+	 * The value is represented as a {@code long}.
+	 * @return The end date of the lottery.
+	 */
 	public long getEndDate()
 	{
 		return _enddate;
 	}
 	
+	/**
+	 * Increases the current lottery prize by a specific amount.<br>
+	 * This method updates both the {@code prize} and {@code newprize} columns in the database.<br>
+	 * If a database error occurs, it logs a warning message.
+	 * @param count The amount to add to the current prize.
+	 */
 	public void increasePrize(long count)
 	{
 		_prize += count;
@@ -104,11 +136,23 @@ public class LotteryManager
 		}
 	}
 	
+	/**
+	 * Checks if tickets are currently available for sale.<br>
+	 * Returns {@code true} if selling is enabled.<br>
+	 * Returns {@code false} otherwise.
+	 * @return the current status of ticket sales as a {@code boolean}.
+	 */
 	public boolean isSellableTickets()
 	{
 		return _isSellingTickets;
 	}
 	
+	/**
+	 * Checks if the lottery has started.<br>
+	 * Returns {@code true} if it is active.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the start status.
+	 */
 	public boolean isStarted()
 	{
 		return _isStarted;
@@ -172,7 +216,7 @@ public class LotteryManager
 			finishtime.setTimeInMillis(_enddate);
 			finishtime.set(Calendar.MINUTE, 0);
 			finishtime.set(Calendar.SECOND, 0);
-			if (finishtime.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY)
+			if (finishtime.get(Calendar.DAY_OF_WEEK) == Calendar.SATURDAY)
 			{
 				finishtime.set(Calendar.HOUR_OF_DAY, 19);
 				_enddate = finishtime.getTimeInMillis();
@@ -180,7 +224,7 @@ public class LotteryManager
 			}
 			else
 			{
-				finishtime.set(Calendar.DAY_OF_WEEK, Calendar.SUNDAY);
+				finishtime.set(Calendar.DAY_OF_WEEK, Calendar.SATURDAY);
 				finishtime.set(Calendar.HOUR_OF_DAY, 19);
 				_enddate = finishtime.getTimeInMillis();
 			}
@@ -394,6 +438,14 @@ public class LotteryManager
 		}
 	}
 	
+	/**
+	 * Decodes specific values into an array of numbers.<br>
+	 * This method processes the {@code enchantValue} and {@code type2Value} to extract bit positions.<br>
+	 * The resulting integers are stored in a new {@code int[]} array.
+	 * @param enchantValue The initial enchantment value to decode.
+	 * @param type2Value The second value used for decoding.
+	 * @return An {@code int[]} containing the decoded numbers.
+	 */
 	public int[] decodeNumbers(int enchantValue, int type2Value)
 	{
 		final int[] res = new int[5];
@@ -433,11 +485,27 @@ public class LotteryManager
 		return res;
 	}
 	
+	/**
+	 * Validates a lottery ticket based on an {@code Item}.<br>
+	 * This method extracts the required values from the provided object.<br>
+	 * It then checks if the ticket matches the winning criteria.
+	 * @param item The {@code Item} instance representing the ticket to check.
+	 * @return An array of {@code long} values containing the results of the check.
+	 */
 	public long[] checkTicket(Item item)
 	{
 		return checkTicket(item.getCustomType1(), item.getEnchantLevel(), item.getCustomType2());
 	}
 	
+	/**
+	 * Validates a lottery ticket based on its unique identifier and specific values.<br>
+	 * This method compares the ticket numbers against the provided enchantment and type2 parameters.<br>
+	 * It calculates the winning rank and determines the corresponding prize amount.
+	 * @param id The unique identifier of the lottery ticket.
+	 * @param enchant The enchantment value used for comparison.
+	 * @param type2 The type2 value used for comparison.
+	 * @return A {@code long[]} array where index 0 is the prize rank and index 1 is the prize amount.
+	 */
 	public long[] checkTicket(int id, int enchant, int type2)
 	{
 		final long[] res =
@@ -507,6 +575,7 @@ public class LotteryManager
 						{
 							res[0] = 4;
 							res[1] = GeneralConfig.ALT_LOTTERY_2_AND_1_NUMBER_PRIZE;
+							break;
 						}
 					}
 				}
@@ -520,6 +589,43 @@ public class LotteryManager
 		return res;
 	}
 	
+	/**
+	 * Retrieves the results of the last finished drawing.
+	 * @return The round, jackpot, the two encoded winning number masks and the 1st, 2nd and 3rd prize amounts, or {@code null} when no drawing has finished yet.
+	 */
+	public long[] getLastResult()
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			Statement statement = con.createStatement();
+			ResultSet rs = statement.executeQuery(SELECT_LAST_RESULT))
+		{
+			if (rs.next())
+			{
+				return new long[]
+				{
+					rs.getLong("idnr"),
+					rs.getLong("prize"),
+					rs.getLong("number1"),
+					rs.getLong("number2"),
+					rs.getLong("prize1"),
+					rs.getLong("prize2"),
+					rs.getLong("prize3")
+				};
+			}
+		}
+		catch (SQLException e)
+		{
+			LOGGER.log(Level.WARNING, "Lottery: Could not load the last lottery result: " + e.getMessage(), e);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Provides the global instance of the {@code LotteryManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The single active instance of {@code LotteryManager}.
+	 */
 	public static LotteryManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

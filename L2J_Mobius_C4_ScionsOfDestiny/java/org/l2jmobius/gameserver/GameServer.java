@@ -20,7 +20,6 @@
  */
 package org.l2jmobius.gameserver;
 
-import java.awt.Toolkit;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -35,11 +34,13 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.network.ConnectionManager;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.TimeUtil;
+import org.l2jmobius.commons.ui.ConsoleUtil;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.config.ConfigLoader;
 import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.config.GeneralConfig;
+import org.l2jmobius.gameserver.config.GeoEngineConfig;
 import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.config.custom.CustomMailManagerConfig;
 import org.l2jmobius.gameserver.config.custom.MultilingualSupportConfig;
@@ -51,15 +52,16 @@ import org.l2jmobius.gameserver.config.custom.WeddingConfig;
 import org.l2jmobius.gameserver.data.MerchantPriceConfigTable;
 import org.l2jmobius.gameserver.data.SchemeBufferTable;
 import org.l2jmobius.gameserver.data.sql.AnnouncementsTable;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
-import org.l2jmobius.gameserver.data.sql.CharSummonTable;
 import org.l2jmobius.gameserver.data.sql.ClanHallTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.sql.CrestTable;
 import org.l2jmobius.gameserver.data.sql.OfflinePlayTable;
 import org.l2jmobius.gameserver.data.sql.OfflineTraderTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
+import org.l2jmobius.gameserver.data.sql.SummonInfoTable;
 import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.data.xml.ArmorSetData;
+import org.l2jmobius.gameserver.data.xml.BoatData;
 import org.l2jmobius.gameserver.data.xml.BuyListData;
 import org.l2jmobius.gameserver.data.xml.CategoryData;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
@@ -69,6 +71,7 @@ import org.l2jmobius.gameserver.data.xml.DynamicExpRateData;
 import org.l2jmobius.gameserver.data.xml.EnchantItemData;
 import org.l2jmobius.gameserver.data.xml.EnchantItemGroupsData;
 import org.l2jmobius.gameserver.data.xml.EnchantItemHPBonusData;
+import org.l2jmobius.gameserver.data.xml.EnchantSkillGroupsData;
 import org.l2jmobius.gameserver.data.xml.EnchantSkillTreeData;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.ExperienceLossData;
@@ -87,10 +90,11 @@ import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.data.xml.MultisellData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.data.xml.NpcNameLocalisationData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PetSkillData;
 import org.l2jmobius.gameserver.data.xml.PlayerTemplateData;
 import org.l2jmobius.gameserver.data.xml.RecipeData;
+import org.l2jmobius.gameserver.data.xml.RouteData;
 import org.l2jmobius.gameserver.data.xml.SendMessageLocalisationData;
 import org.l2jmobius.gameserver.data.xml.SiegeScheduleData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -104,7 +108,9 @@ import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchRoomList;
 import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchWaitingList;
 import org.l2jmobius.gameserver.entity.spawns.AutoSpawnHandler;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
+import org.l2jmobius.gameserver.geoengine.pathfinding.NodePathFinding;
 import org.l2jmobius.gameserver.handler.EffectHandler;
+import org.l2jmobius.gameserver.handler.SkillConditionHandler;
 import org.l2jmobius.gameserver.managers.AntiFeedManager;
 import org.l2jmobius.gameserver.managers.BoatManager;
 import org.l2jmobius.gameserver.managers.CHSiegeManager;
@@ -115,7 +121,7 @@ import org.l2jmobius.gameserver.managers.ClanHallAuctionManager;
 import org.l2jmobius.gameserver.managers.CoupleManager;
 import org.l2jmobius.gameserver.managers.CustomMailManager;
 import org.l2jmobius.gameserver.managers.DailyResetManager;
-import org.l2jmobius.gameserver.managers.DayNightSpawnManager;
+import org.l2jmobius.gameserver.managers.DatabaseSpawnManager;
 import org.l2jmobius.gameserver.managers.DimensionalRiftManager;
 import org.l2jmobius.gameserver.managers.EventDropManager;
 import org.l2jmobius.gameserver.managers.FakePlayerChatManager;
@@ -127,16 +133,15 @@ import org.l2jmobius.gameserver.managers.ItemsOnGroundManager;
 import org.l2jmobius.gameserver.managers.MercTicketManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
 import org.l2jmobius.gameserver.managers.PetitionManager;
+import org.l2jmobius.gameserver.managers.PinSecurityManager;
 import org.l2jmobius.gameserver.managers.PrecautionaryRestartManager;
 import org.l2jmobius.gameserver.managers.PremiumManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.managers.RaidBossPointsManager;
-import org.l2jmobius.gameserver.managers.RaidBossSpawnManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.managers.SellBuffsManager;
 import org.l2jmobius.gameserver.managers.ServerRestartManager;
 import org.l2jmobius.gameserver.managers.SiegeManager;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.managers.games.LotteryManager;
 import org.l2jmobius.gameserver.managers.games.MonsterRaceManager;
@@ -156,20 +161,39 @@ import org.l2jmobius.gameserver.taskmanagers.ItemLifeTimeTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.ItemsAutoDestroyTaskManager;
 import org.l2jmobius.gameserver.ui.Gui;
 import org.l2jmobius.gameserver.util.DeadlockWatcher;
+import org.l2jmobius.tools.dashboard.bridge.DashboardProfile;
+import org.l2jmobius.tools.dashboard.bridge.RuntimeManagementAgent;
+import org.l2jmobius.tools.dashboard.bridge.RuntimeManagementBean;
 
+/**
+ * Main entry point of the game server, initializing core systems and managing the {@code World} lifecycle.
+ */
 public class GameServer
 {
 	private static final Logger LOGGER = Logger.getLogger(GameServer.class.getName());
 	
 	private static final long START_TIME = System.currentTimeMillis();
+	
+	/** Width of a section header when the console width is unknown, fits an 80 column terminal with the timestamp. */
+	private static final int SECTION_WIDTH = 61;
+	/** Length of the "[dd/MM HH:mm:ss] " prefix the console formatter adds to every line. */
+	private static final int TIMESTAMP_LENGTH = 17;
 	private long _sectionStartTime = START_TIME;
 	private String _previousSectionName = null;
 	
+	/**
+	 * Initializes the game server: database, thread pools, world data, scripts, GUI and shutdown hooks.
+	 * @throws Exception If startup fails.
+	 */
 	public GameServer() throws Exception
 	{
 		// GUI
 		InterfaceConfig.load();
-		if (InterfaceConfig.ENABLE_GUI)
+		if (RuntimeManagementAgent.isManagedProcess())
+		{
+			System.out.println("GameServer: Running under " + DashboardProfile.MANAGEMENT_LABEL + " management.");
+		}
+		else if (InterfaceConfig.ENABLE_GUI)
 		{
 			System.out.println("GameServer: Running in GUI mode.");
 			new Gui();
@@ -205,7 +229,6 @@ public class GameServer
 		ScriptEngine.getInstance();
 		
 		printSection("World");
-		InstanceManager.getInstance();
 		World.init();
 		MapRegionData.getInstance();
 		AnnouncementsTable.getInstance();
@@ -215,9 +238,12 @@ public class GameServer
 		CategoryData.getInstance();
 		CubicData.getInstance();
 		DynamicExpRateData.getInstance();
+		PinSecurityManager.getInstance();
 		
 		printSection("Skills");
+		SkillConditionHandler.getInstance().executeScript();
 		EffectHandler.getInstance().executeScript();
+		EnchantSkillGroupsData.getInstance();
 		EnchantSkillTreeData.getInstance();
 		SkillTreeData.getInstance();
 		SkillData.getInstance();
@@ -249,11 +275,11 @@ public class GameServer
 		KarmaLossData.getInstance();
 		HitConditionBonusData.getInstance();
 		PlayerTemplateData.getInstance();
-		CharInfoTable.getInstance();
+		PlayerInfoTable.getInstance();
 		AdminData.getInstance();
 		RaidBossPointsManager.getInstance();
-		PetDataTable.getInstance();
-		CharSummonTable.getInstance().init();
+		PetData.getInstance();
+		SummonInfoTable.getInstance().init();
 		CaptchaManager.getInstance();
 		
 		if (PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED)
@@ -270,6 +296,10 @@ public class GameServer
 		
 		printSection("Geodata");
 		GeoEngine.getInstance();
+		if ((GeoEngineConfig.PATHFINDING == 1) || (GeoEngineConfig.PATHFINDING == 3))
+		{
+			NodePathFinding.getInstance();
+		}
 		
 		printSection("NPCs");
 		DoorData.getInstance();
@@ -278,13 +308,17 @@ public class GameServer
 		NpcData.getInstance();
 		LevelUpCrystalData.getInstance();
 		FakePlayerChatManager.getInstance();
-		WalkingManager.getInstance();
+		SpawnData.getInstance();
+		RouteData.getInstance();
 		StaticObjectData.getInstance();
 		CastleManager.getInstance().loadInstances();
 		SchemeBufferTable.getInstance();
 		ZoneManager.getInstance();
 		GrandBossManager.getInstance().initZones();
 		EventDropManager.getInstance();
+		
+		printSection("Instance");
+		InstanceManager.getInstance();
 		
 		printSection("Olympiad");
 		Olympiad.getInstance();
@@ -316,6 +350,7 @@ public class GameServer
 		
 		printSection("Scripts");
 		ScriptManager.getInstance();
+		BoatData.getInstance();
 		BoatManager.getInstance();
 		
 		try
@@ -329,10 +364,9 @@ public class GameServer
 			LOGGER.log(Level.WARNING, "Failed to execute script list!", e);
 		}
 		
-		SpawnData.getInstance();
-		DayNightSpawnManager.getInstance().trim().notifyChangeMode();
+		SpawnData.getInstance().init();
 		DimensionalRiftManager.getInstance();
-		RaidBossSpawnManager.getInstance();
+		DatabaseSpawnManager.getInstance();
 		
 		printSection("Siege");
 		SiegeManager.getInstance().getSieges();
@@ -430,11 +464,14 @@ public class GameServer
 		
 		new ConnectionManager<>(new InetSocketAddress(ServerConfig.PORT_GAME), GameClient::new, new GamePacketHandler());
 		
+		RuntimeManagementAgent.publish(new RuntimeManagementBean("GameServer", () -> LoginServerThread.getInstance().getServerName(), () -> World.getPlayers().size(), () -> ServerConfig.MAXIMUM_ONLINE_USERS, () -> -1, () -> -1, seconds -> Shutdown.getInstance().startShutdown(null, seconds, false), seconds -> Shutdown.getInstance().startShutdown(null, seconds, true), () -> Shutdown.getInstance().abort(null)), LOGGER);
 		LoginServerThread.getInstance().start();
-		
-		Toolkit.getDefaultToolkit().beep();
 	}
 	
+	/**
+	 * Logs a formatted header for a loading section, including the load time of the previous section when enabled.
+	 * @param section The section name to display.
+	 */
 	private void printSection(String section)
 	{
 		if (DevelopmentConfig.LOG_SERVER_LOAD_TIMES)
@@ -454,26 +491,42 @@ public class GameServer
 			_sectionStartTime = currentTime;
 		}
 		
-		// Build and log the new section header.
-		final StringBuilder sb = new StringBuilder(61);
-		sb.append("=[ ").append(section).append(" ]");
-		while (sb.length() < 61)
+		// Build and log the new section header, stretched to whatever the console can show.
+		int columns = Gui.getConsoleColumns();
+		if (columns <= 0)
 		{
-			sb.insert(0, '-');
+			columns = ConsoleUtil.getColumns();
 		}
-		LOGGER.info(sb.toString());
+		
+		final int width = columns > (TIMESTAMP_LENGTH + SECTION_WIDTH) ? (columns - TIMESTAMP_LENGTH) : SECTION_WIDTH;
+		final String header = StringUtil.concat("=[ ", section, " ]");
+		final int dashes = Math.max(0, width - header.length());
+		LOGGER.info(StringUtil.concat("-".repeat(dashes), header));
 	}
 	
+	/**
+	 * Retrieves the memory currently used by the application, in megabytes.
+	 * @return The used memory in MB as a {@code long}.
+	 */
 	public long getUsedMemoryMB()
 	{
 		return (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1048576;
 	}
 	
+	/**
+	 * Retrieves the server start time.
+	 * @return The start time in milliseconds as a {@code long}.
+	 */
 	public static long getStartTime()
 	{
 		return START_TIME;
 	}
 	
+	/**
+	 * Application entry point; starts a new {@code GameServer}.
+	 * @param args The command-line arguments.
+	 * @throws Exception If startup fails.
+	 */
 	public static void main(String[] args) throws Exception
 	{
 		new GameServer();

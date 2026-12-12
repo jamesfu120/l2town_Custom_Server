@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPledgeWaitingListAlarm;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to apply for a pledge.<br>
+ * This packet processes the transition of a player into the {@code PledgeApplicantInfo} state.
  * @author Sdw
  */
 public class RequestPledgeWaitingApply extends ClientPacket
@@ -60,7 +62,8 @@ public class RequestPledgeWaitingApply extends ClientPacket
 			return;
 		}
 		
-		final PledgeApplicantInfo info = new PledgeApplicantInfo(player.getObjectId(), player.getName(), player.getLevel(), _karma, _clanId, _message);
+		final int objectId = player.getObjectId();
+		final PledgeApplicantInfo info = new PledgeApplicantInfo(objectId, player.getName(), player.getLevel(), _karma, _clanId, _message);
 		if (ClanEntryManager.getInstance().addPlayerApplicationToClan(_clanId, info))
 		{
 			player.sendPacket(new ExPledgeRecruitApplyInfo(ClanEntryStatus.WAITING));
@@ -74,7 +77,7 @@ public class RequestPledgeWaitingApply extends ClientPacket
 		else
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_MAY_APPLY_FOR_ENTRY_AFTER_S1_MINUTE_S_DUE_TO_CANCELLING_YOUR_APPLICATION);
-			sm.addLong(ClanEntryManager.getInstance().getPlayerLockTime(player.getObjectId()));
+			sm.addLong(ClanEntryManager.getInstance().getPlayerLockTime(objectId));
 			player.sendPacket(sm);
 		}
 	}

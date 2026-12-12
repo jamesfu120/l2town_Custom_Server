@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.appearance.ExPutShapeShiftingTargetItemResult;
 
 /**
+ * Handles a client request to attempt placing a shape-shifting target item.<br>
+ * This packet is used when a player tries to interact with an appearance item that requires a specific target.<br>
+ * It validates the action and returns the result via {@code ExPutShapeShiftingTargetItemResult}.
  * @author UnAfraid
  */
 public class RequestExTryToPutShapeShiftingTargetItem extends ClientPacket
@@ -67,7 +70,8 @@ public class RequestExTryToPutShapeShiftingTargetItem extends ClientPacket
 			return;
 		}
 		
-		if ((stone.getOwnerId() != player.getObjectId()) || (targetItem.getOwnerId() != player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if ((stone.getOwnerId() != objectId) || (targetItem.getOwnerId() != objectId))
 		{
 			player.sendPacket(ExPutShapeShiftingTargetItemResult.FAILED);
 			player.removeRequest(ShapeShiftingItemRequest.class);

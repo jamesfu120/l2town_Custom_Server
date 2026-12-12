@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when an action or skill fails to execute.<br>
+ * It informs the user that their requested interaction was unsuccessful.
  * @author Mobius
  */
 public class ActionFailed extends ServerPacket
@@ -46,16 +48,32 @@ public class ActionFailed extends ServerPacket
 	
 	private final int _castingType;
 	
+	/**
+	 * Private constructor for the {@code ActionFailed} class.<br>
+	 * This constructor initializes a default instance with a casting type of {@code 0}.<br>
+	 * It is intended for internal use only.
+	 */
 	private ActionFailed()
 	{
 		_castingType = 0;
 	}
 	
+	/**
+	 * Creates a new {@code ActionFailed} instance.<br>
+	 * This constructor sets the internal casting type value.
+	 * @param castingType The integer ID of the skill casting type.
+	 */
 	private ActionFailed(int castingType)
 	{
 		_castingType = castingType;
 	}
 	
+	/**
+	 * Retrieves a pre-instantiated {@code ActionFailed} packet for a specific casting type.<br>
+	 * This method uses an internal cache to provide the correct packet based on the provided enum.
+	 * @param castingType The {@code SkillCastingType} used to identify the failure.
+	 * @return The corresponding {@code ActionFailed} packet instance.
+	 */
 	public static ActionFailed get(SkillCastingType castingType)
 	{
 		return STATIC_PACKET_BY_CASTING_TYPE.getOrDefault(castingType, STATIC_PACKET);
@@ -68,8 +86,7 @@ public class ActionFailed extends ServerPacket
 		buffer.writeInt(_castingType); // MagicSkillUse castingType
 	}
 	
-	// @Override
-	// public boolean canBeDropped(GameClient client)
+	// Checks if the item can be dropped by the game client.
 	// {
 	// return true;
 	// }

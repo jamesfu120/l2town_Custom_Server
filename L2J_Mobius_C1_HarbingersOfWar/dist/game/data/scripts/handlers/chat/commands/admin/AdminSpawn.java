@@ -21,19 +21,16 @@
 package handlers.chat.commands.admin;
 
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
-import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
-import org.l2jmobius.gameserver.data.SpawnGroupTable;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
@@ -46,23 +43,21 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
+import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
-import org.l2jmobius.gameserver.entity.spawns.SpawnGroupEntry;
+import org.l2jmobius.gameserver.entity.spawns.SpawnTemplate;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
-import org.l2jmobius.gameserver.managers.DayNightSpawnManager;
+import org.l2jmobius.gameserver.managers.DatabaseSpawnManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
-import org.l2jmobius.gameserver.managers.RaidBossSpawnManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
-import org.l2jmobius.gameserver.taskmanagers.SpawnGroupTaskManager;
-
 import org.l2jmobius.gameserver.util.MapUtil;
 
 /**
- * This class handles following admin commands: - show_spawns = shows menu - spawn_index lvl = shows menu for monsters with respective level - spawn_monster id = spawns monster id on target
- * @version $Revision: 1.2.2.5.2.5 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles administrative commands related to spawning entities.<br>
+ * It manages the {@code show_spawns} and {@code spawn_index} menu commands, as well as the {@code spawn_monster} command to place a specific monster ID at the target location.
  */
 public class AdminSpawn implements IAdminCommandHandler
 {
@@ -83,8 +78,6 @@ public class AdminSpawn implements IAdminCommandHandler
 		"admin_npc_index",
 		"admin_spawn_once",
 		"admin_show_npcs",
-		"admin_spawnnight",
-		"admin_spawnday",
 		"admin_instance_spawns",
 		"admin_list_spawns",
 		"admin_list_positions",
@@ -97,6 +90,14 @@ public class AdminSpawn implements IAdminCommandHandler
 		"admin_circlespawn"
 	};
 	
+	/**
+	 * Processes administrative commands related to NPC and spawn management.<br>
+	 * This method handles various actions such as showing debug menus, listing spawns, and reloading NPCs.<br>
+	 * It also provides functionality for mass unspawning or respawning of all entities in the world.
+	 * @param command The string content of the command sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -241,15 +242,28 @@ public class AdminSpawn implements IAdminCommandHandler
 			World.broadcastToAllOnlinePlayers("The NPC server is not operating.");
 			
 			// Stop group replacement first, the delete loop below fires the death hook of every group unit.
-			SpawnGroupTable.getInstance().deactivateAll();
-			SpawnGroupTaskManager.getInstance().clear();
+			for (SpawnTemplate template : SpawnData.getInstance().getSpawns())
+			{
+				for (SpawnGroup group : template.getGroups())
+				{
+					group.setActive(false);
+				}
+			}
 			
 			// Unload all scripts.
 			ScriptManager.getInstance().unloadAllScripts();
 			
 			// Delete all spawns.
-			RaidBossSpawnManager.getInstance().cleanUp();
-			DayNightSpawnManager.getInstance().cleanUp();
+			for (Npc npc : DatabaseSpawnManager.getInstance().getNpcs().values())
+			{
+				if (npc != null)
+				{
+					DatabaseSpawnManager.getInstance().deleteSpawn(npc.getSpawn(), true);
+					npc.deleteMe();
+				}
+			}
+			
+			DatabaseSpawnManager.getInstance().cleanUp();
 			for (WorldObject obj : World.getVisibleObjects())
 			{
 				if ((obj != null) && obj.isNpc())
@@ -261,19 +275,6 @@ public class AdminSpawn implements IAdminCommandHandler
 					{
 						spawn.stopRespawn();
 						SpawnTable.getInstance().removeSpawn(spawn);
-					}
-				}
-			}
-			
-			// Group slots are swept by iterator, their mutated coordinates make hash based removal unreliable.
-			for (Set<Spawn> spawns : SpawnTable.getInstance().getSpawnTable().values())
-			{
-				final Iterator<Spawn> spawnIterator = spawns.iterator();
-				while (spawnIterator.hasNext())
-				{
-					if (spawnIterator.next().getGroup() != null)
-					{
-						spawnIterator.remove();
 					}
 				}
 			}
@@ -282,26 +283,31 @@ public class AdminSpawn implements IAdminCommandHandler
 			ScriptManager.getInstance().reloadAllScripts();
 			AdminData.getInstance().broadcastMessageToGMs("NPC unspawn completed!");
 		}
-		else if (command.startsWith("admin_spawnday"))
-		{
-			DayNightSpawnManager.getInstance().spawnDayCreatures();
-		}
-		else if (command.startsWith("admin_spawnnight"))
-		{
-			DayNightSpawnManager.getInstance().spawnNightCreatures();
-		}
 		else if (command.startsWith("admin_respawnall") || command.startsWith("admin_spawn_reload"))
 		{
 			// Stop group replacement first, the delete loop below fires the death hook of every group unit.
-			SpawnGroupTable.getInstance().deactivateAll();
-			SpawnGroupTaskManager.getInstance().clear();
+			for (SpawnTemplate template : SpawnData.getInstance().getSpawns())
+			{
+				for (SpawnGroup group : template.getGroups())
+				{
+					group.setActive(false);
+				}
+			}
 			
 			// Unload all scripts.
 			ScriptManager.getInstance().unloadAllScripts();
 			
 			// Delete all spawns.
-			RaidBossSpawnManager.getInstance().cleanUp();
-			DayNightSpawnManager.getInstance().cleanUp();
+			for (Npc npc : DatabaseSpawnManager.getInstance().getNpcs().values())
+			{
+				if (npc != null)
+				{
+					DatabaseSpawnManager.getInstance().deleteSpawn(npc.getSpawn(), true);
+					npc.deleteMe();
+				}
+			}
+			
+			DatabaseSpawnManager.getInstance().cleanUp();
 			for (WorldObject obj : World.getVisibleObjects())
 			{
 				if ((obj != null) && obj.isNpc())
@@ -318,8 +324,8 @@ public class AdminSpawn implements IAdminCommandHandler
 			}
 			
 			// Reload.
-			SpawnData.getInstance().load();
-			RaidBossSpawnManager.getInstance().load();
+			SpawnData.getInstance().init();
+			DatabaseSpawnManager.getInstance().load();
 			ScriptManager.getInstance().reloadAllScripts();
 			AdminData.getInstance().broadcastMessageToGMs("NPC respawn completed!");
 		}
@@ -683,6 +689,11 @@ public class AdminSpawn implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -691,43 +702,51 @@ public class AdminSpawn implements IAdminCommandHandler
 	
 	private String getPoolInfo(Spawn spawn)
 	{
-		final SpawnGroup group = spawn.getGroup();
-		if (group == null)
+		final NpcSpawnTemplate entry = spawn.getNpcSpawnTemplate();
+		if ((entry == null) || (entry.getGroup().getMaximumNpc() <= 0))
 		{
 			return "";
 		}
 		
-		final SpawnGroupEntry entry = group.getEntryBySlot(spawn);
 		final String liveMark = spawn.getLastSpawn() != null ? " HERE" : "";
-		return " [pool " + group.getName() + (entry != null ? " " + entry.getAliveOrReserved() + "/" + entry.getTotal() : "") + liveMark + "]";
+		return " [pool " + entry.getGroup().getName() + " " + entry.getAliveOrReserved() + "/" + entry.getCount() + liveMark + "]";
 	}
 	
 	private void listPools(Player activeChar)
 	{
-		if (SpawnGroupTable.getInstance().getGroups().isEmpty())
+		boolean found = false;
+		for (SpawnTemplate template : SpawnData.getInstance().getSpawns())
 		{
-			activeChar.sendSysMessage("There are no spawn groups.");
-			return;
+			for (SpawnGroup group : template.getGroups())
+			{
+				if (group.getMaximumNpc() <= 0)
+				{
+					continue;
+				}
+				
+				found = true;
+				activeChar.sendSysMessage(group.getName() + " [" + group.getSelection() + " cap " + group.getMaximumNpc() + "] alive " + group.getAliveOrReserved());
+				for (NpcSpawnTemplate entry : group.getSpawns())
+				{
+					activeChar.sendSysMessage("- " + NpcData.getInstance().getTemplate(entry.getId()).getName() + " (" + entry.getId() + ") " + entry.getAliveOrReserved() + "/" + entry.getCount());
+				}
+			}
 		}
 		
-		for (SpawnGroup group : SpawnGroupTable.getInstance().getGroups())
+		if (!found)
 		{
-			activeChar.sendSysMessage(group.getName() + " [" + group.getSelection() + (group.getMaximumNpc() > 0 ? " cap " + group.getMaximumNpc() : "") + "] alive " + group.getAliveOrReserved());
-			for (SpawnGroupEntry entry : group.getEntries())
-			{
-				final List<Spawn> slots = entry.getSlots();
-				final Spawn slot = slots.get(0);
-				activeChar.sendSysMessage("- " + slot.getTemplate().getName() + " (" + slot.getId() + ") " + entry.getAliveOrReserved() + "/" + entry.getTotal() + " in " + slots.size() + " territories");
-			}
+			activeChar.sendSysMessage("There are no spawn groups.");
 		}
 	}
 	
 	/**
-	 * Get all the spawn of a NPC.
-	 * @param activeChar
-	 * @param npcId
-	 * @param teleportIndex
-	 * @param showposition
+	 * Locates NPCs based on a specific ID and handles teleportation or information display.<br>
+	 * It iterates through the spawn table to find matching entries for the player.<br>
+	 * If a valid index is provided, it teleports the {@code Player} to the target location.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param npcId The unique identifier of the NPC to search for.
+	 * @param teleportIndex The specific index in the spawn list to use for teleportation; use -1 to disable.
+	 * @param showposition Determines whether to display coordinates or perform a teleport.
 	 */
 	private void findNpcs(Player activeChar, int npcId, int teleportIndex, boolean showposition)
 	{
@@ -767,7 +786,7 @@ public class AdminSpawn implements IAdminCommandHandler
 			final Npc npc = World.getNpc(npcId);
 			if (npc != null)
 			{
-				activeChar.teleToLocation(npc.getLocation(), npc.getInstanceId(), PlayerConfig.MAX_OFFSET_ON_TELEPORT);
+				activeChar.teleToLocation(npc.getLocation(), PlayerConfig.MAX_OFFSET_ON_TELEPORT, npc.getInstanceWorld());
 				activeChar.sendMessage("The current spawn is not stored.");
 			}
 			else
@@ -777,6 +796,12 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Prints the spawn information for a specific {@code Npc}.<br>
+	 * The output format depends on the provided {@code type} value.
+	 * @param target The {@code Npc} object to retrieve data from.
+	 * @param type The integer representing the desired output format.
+	 */
 	private void printSpawn(Npc target, int type)
 	{
 		final int i = target.getId();
@@ -805,6 +830,16 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Spawns a specific monster at the location of a target or the player.<br>
+	 * This method handles both numeric IDs and name-based lookups for templates.<br>
+	 * It manages spawn counts, respawn delays, and persistence settings.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param monsterIdValue The ID or name of the monster to spawn.
+	 * @param respawnTime The delay in milliseconds before the monster respawns.
+	 * @param mobCount The number of monsters to create.
+	 * @param permanentValue Determines if the spawn is added to {@code SpawnData} as a permanent entry.
+	 */
 	private void spawnMonster(Player activeChar, String monsterIdValue, int respawnTime, int mobCount, boolean permanentValue)
 	{
 		WorldObject target = activeChar.getTarget();
@@ -851,40 +886,23 @@ public class AdminSpawn implements IAdminCommandHandler
 				spawn.setInstanceId(0);
 			}
 			
-			// TODO add checks for GrandBossSpawnManager
-			if (RaidBossSpawnManager.getInstance().isDefined(spawn.getId()))
+			if (permanent)
 			{
-				activeChar.sendSysMessage("You cannot spawn another instance of " + template.getName() + ".");
+				SpawnData.getInstance().addNewSpawn(spawn);
 			}
 			else
 			{
-				if (template.isType("RaidBoss"))
-				{
-					spawn.setRespawnMinDelay(43200);
-					spawn.setRespawnMaxDelay(129600);
-					RaidBossSpawnManager.getInstance().addNewSpawn(spawn, 0, template.getBaseHpMax(), template.getBaseMpMax(), permanent);
-				}
-				else
-				{
-					if (permanent)
-					{
-						SpawnData.getInstance().addNewSpawn(spawn);
-					}
-					else
-					{
-						SpawnTable.getInstance().addSpawn(spawn);
-					}
-					
-					spawn.init();
-				}
-				
-				if (!permanent || (respawnTime <= 0))
-				{
-					spawn.stopRespawn();
-				}
-				
-				activeChar.sendSysMessage("Created " + template.getName() + " on " + target.getObjectId());
+				SpawnTable.getInstance().addSpawn(spawn);
 			}
+			
+			spawn.init();
+			
+			if (!permanent || (respawnTime <= 0))
+			{
+				spawn.stopRespawn();
+			}
+			
+			activeChar.sendSysMessage("Created " + template.getName() + " on " + target.getObjectId());
 		}
 		catch (Exception e)
 		{
@@ -892,6 +910,17 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Spawns a monster at a specific location.<br>
+	 * This method creates a new {@code Spawn} based on the provided ID.<br>
+	 * It handles both world and instance spawning logic.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param id The unique identifier for the monster template.
+	 * @param x The X coordinate of the spawn location.
+	 * @param y The Y coordinate of the spawn location.
+	 * @param z The Z coordinate of the spawn location.
+	 * @param h The heading value for the spawned monster.
+	 */
 	private void spawnMonster(Player activeChar, int id, int x, int y, int z, int h)
 	{
 		WorldObject target = activeChar.getTarget();
@@ -936,6 +965,14 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Displays a list of monsters based on their level.<br>
+	 * This method generates an HTML message for the player.<br>
+	 * It allows the admin to select a monster to spawn.
+	 * @param activeChar The {@code Player} who will receive the message.
+	 * @param level The level used to filter the monsters.
+	 * @param from The starting index of the monsters to display.
+	 */
 	private void showMonsters(Player activeChar, int level, int from)
 	{
 		final List<NpcTemplate> mobs = NpcData.getInstance().getAllMonstersOfLevel(level);
@@ -962,6 +999,14 @@ public class AdminSpawn implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(tb.toString()));
 	}
 	
+	/**
+	 * Displays a list of NPCs that start with a specific name.<br>
+	 * This method generates an HTML message containing clickable links for the admin.<br>
+	 * It handles pagination to show up to 50 results at a time.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param starting The string prefix used to filter NPC names.
+	 * @param from The index of the NPC to start displaying from in the list.
+	 */
 	private void showNpcs(Player activeChar, String starting, int from)
 	{
 		final List<NpcTemplate> mobs = NpcData.getInstance().getAllNpcStartingWith(starting);

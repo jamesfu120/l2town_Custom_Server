@@ -986,6 +986,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="5001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -1002,6 +1003,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="6001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -1018,6 +1020,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="7001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -1034,6 +1037,7 @@
 		<set name="time" val="4320" />
 		<set name="useSkillDisTime" val="1" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21364" level="1" subLevel="8001" /> <!-- Talisman - Abundance -->
 		</skills>
@@ -1070,6 +1074,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9515" level="1" /> <!-- Draco's Warrior Hat -->
 			<skill id="9526" level="1" /> <!-- Draco's Wizard Hat - Blessed Resurrection -->
@@ -1088,6 +1093,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9516" level="1" /> <!-- Draco's Hat: Wizard -->
 			<skill id="9525" level="1" /> <!-- Draco's Warrior Hat - Blessed Resurrection -->
@@ -1123,6 +1129,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">94</stat>
 		</stats>
@@ -1139,6 +1146,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">95</stat>
 		</stats>
@@ -1155,6 +1163,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">71</stat>
 		</stats>
@@ -1171,6 +1180,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 		</stats>
@@ -1187,6 +1197,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="4320" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 		</stats>
@@ -1226,6 +1237,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="24367" name="Vintage Casket" additionalName="Cancer" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Life Stone, Package: Top-grade R99-grade Life Stone, Agathion Cancer. -->
@@ -1234,6 +1246,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="24368" name="Sayha's Rune: Growth" additionalName="Stage 1" type="EtcItem">
 		<!-- For 10 min., acquired XP +1%. -->
@@ -1367,7 +1380,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26218" level="1" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="1" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24377" name="Sayha's Rune: Luck" additionalName="Stage 2" type="EtcItem">
@@ -1382,7 +1395,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26218" level="2" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="2" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24378" name="Sayha's Rune: Luck" additionalName="Stage 3" type="EtcItem">
@@ -1397,7 +1410,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26218" level="3" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="3" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24379" name="Sayha's Rune: Luck" additionalName="Stage 4" type="EtcItem">
@@ -1412,7 +1425,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26218" level="4" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="4" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24380" name="Sayha's Rune" additionalName="Stage 1" type="EtcItem">
@@ -1427,9 +1440,9 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26216" level="1" /> <!-- Wondrous Casket -->
 			<skill id="26217" level="1" /> <!-- Sayha's Rune -->
 			<skill id="26218" level="1" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="1" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24381" name="Sayha's Rune" additionalName="Stage 2" type="EtcItem">
@@ -1444,9 +1457,9 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26216" level="2" /> <!-- Sayha's Rune -->
 			<skill id="26217" level="2" /> <!-- Sayha's Rune -->
 			<skill id="26218" level="2" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="2" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24382" name="Sayha's Rune" additionalName="Stage 3" type="EtcItem">
@@ -1461,9 +1474,9 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26216" level="3" /> <!-- Sayha's Rune -->
 			<skill id="26217" level="3" /> <!-- Sayha's Rune -->
 			<skill id="26218" level="3" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="3" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24383" name="Sayha's Rune" additionalName="Stage 4" type="EtcItem">
@@ -1478,9 +1491,9 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="10" />
 		<skills>
-			<skill id="26216" level="4" /> <!-- Sayha's Rune -->
 			<skill id="26217" level="4" /> <!-- Sayha's Rune -->
 			<skill id="26218" level="4" /> <!-- Sayha's Rune -->
+			<skill id="26219" level="4" /> <!-- Sayha's Rune -->
 		</skills>
 	</item>
 	<item id="24384" name="Sayha's Rune: Growth Pack Stage 1" type="EtcItem">

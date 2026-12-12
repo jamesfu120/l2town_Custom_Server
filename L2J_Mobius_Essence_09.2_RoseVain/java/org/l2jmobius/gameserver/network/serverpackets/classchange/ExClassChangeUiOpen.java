@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open the Ex Class Change user interface.<br>
+ * It provides the necessary data for the client to display available options.
  * @author Galagard
  */
 public class ExClassChangeUiOpen extends ServerPacket
@@ -40,6 +42,14 @@ public class ExClassChangeUiOpen extends ServerPacket
 	private final Map<Integer, List<Skill>> _highGradeSkillHistory;
 	private final int _extractType;
 	
+	/**
+	 * Opens the UI for an exceptional class change.<br>
+	 * This method initializes the packet with necessary class and skill data.
+	 * @param prevClassList The list of previous classes.
+	 * @param changeClassType The type of class change being performed.
+	 * @param highGradeSkillHistory A map containing history of high grade skills.
+	 * @param extractType The specific type of extraction to use.
+	 */
 	public ExClassChangeUiOpen(List<Integer> prevClassList, int changeClassType, Map<Integer, List<Skill>> highGradeSkillHistory, int extractType)
 	{
 		_prevClassList = prevClassList;

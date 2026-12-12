@@ -35,12 +35,15 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 import quests.Q00255_Tutorial.Q00255_Tutorial;
 
 /**
- * Class handle all newbie guide tasks
+ * This class handles the logic for the {@code NewbieGuide} NPC script.<br>
+ * It provides instructions and guidance to new players starting their journey.<br>
+ * It manages interactions between the player and the tutorial content.
  * @author Zealar, Mobius
  */
 public final class NewbieGuide extends Script
@@ -117,6 +120,10 @@ public final class NewbieGuide extends Script
 		TELEPORT_MAP.put(NEWBIE_GUIDE_KAMAEL, Arrays.asList(TALKING_ISLAND_VILLAGE, DARK_ELF_VILLAGE, ELVEN_VILLAGE, DWARVEN_VILLAGE, ORC_VILLAGE));
 	}
 	
+	/**
+	 * Initializes the {@code NewbieGuide} script.<br>
+	 * This constructor registers all required NPCs and IDs for the tutorial.
+	 */
 	private NewbieGuide()
 	{
 		final int[] newbieList =
@@ -137,6 +144,14 @@ public final class NewbieGuide extends Script
 		addTalkId(newbieList);
 	}
 	
+	/**
+	 * Handles events for the newbie guide script.<br>
+	 * It processes HTML requests, teleport commands, and specific quest logic based on player stats.
+	 * @param event The event identifier or HTML filename to process.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param talker The {@code Player} interacting with the NPC.
+	 * @return The resulting HTML text or a modified event string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player talker)
 	{
@@ -269,41 +284,41 @@ public final class NewbieGuide extends Script
 							else if (!talker.isMageClass() && (talker.getPlayerClass().level() < 3))
 							{
 								npc.setTarget(talker);
-								npc.doCast(WIND_WALK_FOR_BEGINNERS.getSkill());
-								npc.doCast(WIND_WALK_FOR_BEGINNERS.getSkill());
-								npc.doCast(SHIELD_FOR_BEGINNERS.getSkill());
-								npc.doCast(ADVENTURERS_MAGIC_BARRIER.getSkill());
-								npc.doCast(BLESS_THE_BODY_FOR_BEGINNERS.getSkill());
-								npc.doCast(VAMPIRIC_RAGE_FOR_BEGINNERS.getSkill());
-								npc.doCast(REGENERATION_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, WIND_WALK_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, WIND_WALK_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, SHIELD_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, ADVENTURERS_MAGIC_BARRIER.getSkill());
+								SkillCaster.triggerCast(npc, talker, BLESS_THE_BODY_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, VAMPIRIC_RAGE_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, REGENERATION_FOR_BEGINNERS.getSkill());
 								if ((talker.getLevel() >= 6) && (talker.getLevel() <= 39))
 								{
-									npc.doCast(HASTE_FOR_BEGINNERS.getSkill());
+									SkillCaster.triggerCast(npc, talker, HASTE_FOR_BEGINNERS.getSkill());
 								}
 								
 								if ((talker.getLevel() >= 40) && (talker.getLevel() <= 75))
 								{
-									npc.doCast(ADVENTURERS_HASTE.getSkill());
+									SkillCaster.triggerCast(npc, talker, ADVENTURERS_HASTE.getSkill());
 								}
 								
 								if ((talker.getLevel() >= 16) && (talker.getLevel() <= 34))
 								{
-									talker.doSimultaneousCast(LIFE_CUBIC_FOR_BEGINNERS.getSkill());
+									SkillCaster.triggerCast(talker, talker, LIFE_CUBIC_FOR_BEGINNERS.getSkill());
 								}
 							}
 							else if (talker.isMageClass() && (talker.getPlayerClass().level() < 3))
 							{
 								npc.setTarget(talker);
-								npc.doCast(WIND_WALK_FOR_BEGINNERS.getSkill());
-								npc.doCast(SHIELD_FOR_BEGINNERS.getSkill());
-								npc.doCast(ADVENTURERS_MAGIC_BARRIER.getSkill());
-								npc.doCast(BLESS_THE_SOUL_FOR_BEGINNERS.getSkill());
-								npc.doCast(ACUMEN_FOR_BEGINNERS.getSkill());
-								npc.doCast(CONCENTRATION_FOR_BEGINNERS.getSkill());
-								npc.doCast(EMPOWER_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, WIND_WALK_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, SHIELD_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, ADVENTURERS_MAGIC_BARRIER.getSkill());
+								SkillCaster.triggerCast(npc, talker, BLESS_THE_SOUL_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, ACUMEN_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, CONCENTRATION_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, talker, EMPOWER_FOR_BEGINNERS.getSkill());
 								if ((talker.getLevel() >= 16) && (talker.getLevel() <= 34))
 								{
-									talker.doSimultaneousCast(LIFE_CUBIC_FOR_BEGINNERS.getSkill());
+									SkillCaster.triggerCast(talker, talker, LIFE_CUBIC_FOR_BEGINNERS.getSkill());
 								}
 							}
 						}
@@ -318,7 +333,7 @@ public final class NewbieGuide extends Script
 						if ((talker.getLevel() <= 39) && (talker.getPlayerClass().level() < 3))
 						{
 							npc.setTarget(talker);
-							npc.doCast(BLESSING_OF_PROTECTION.getSkill());
+							SkillCaster.triggerCast(npc, talker, BLESSING_OF_PROTECTION.getSkill());
 						}
 						else
 						{
@@ -338,24 +353,24 @@ public final class NewbieGuide extends Script
 							else
 							{
 								npc.setTarget(summon);
-								npc.doCast(WIND_WALK_FOR_BEGINNERS.getSkill());
-								npc.doCast(SHIELD_FOR_BEGINNERS.getSkill());
-								npc.doCast(ADVENTURERS_MAGIC_BARRIER.getSkill());
-								npc.doCast(BLESS_THE_BODY_FOR_BEGINNERS.getSkill());
-								npc.doCast(VAMPIRIC_RAGE_FOR_BEGINNERS.getSkill());
-								npc.doCast(REGENERATION_FOR_BEGINNERS.getSkill());
-								npc.doCast(BLESS_THE_SOUL_FOR_BEGINNERS.getSkill());
-								npc.doCast(ACUMEN_FOR_BEGINNERS.getSkill());
-								npc.doCast(CONCENTRATION_FOR_BEGINNERS.getSkill());
-								npc.doCast(EMPOWER_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, WIND_WALK_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, SHIELD_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, ADVENTURERS_MAGIC_BARRIER.getSkill());
+								SkillCaster.triggerCast(npc, summon, BLESS_THE_BODY_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, VAMPIRIC_RAGE_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, REGENERATION_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, BLESS_THE_SOUL_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, ACUMEN_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, CONCENTRATION_FOR_BEGINNERS.getSkill());
+								SkillCaster.triggerCast(npc, summon, EMPOWER_FOR_BEGINNERS.getSkill());
 								if ((talker.getLevel() >= 6) && (talker.getLevel() <= 39))
 								{
-									npc.doCast(HASTE_FOR_BEGINNERS.getSkill());
+									SkillCaster.triggerCast(npc, summon, HASTE_FOR_BEGINNERS.getSkill());
 								}
 								
 								if ((talker.getLevel() >= 40) && (talker.getLevel() <= 75))
 								{
-									npc.doCast(ADVENTURERS_HASTE.getSkill());
+									SkillCaster.triggerCast(npc, summon, ADVENTURERS_HASTE.getSkill());
 								}
 							}
 						}
@@ -435,7 +450,6 @@ public final class NewbieGuide extends Script
 					}
 				}
 				break;
-				
 			}
 			case -303:
 			{
@@ -545,6 +559,15 @@ public final class NewbieGuide extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for teleporting a player via an {@code Npc}.<br>
+	 * It checks the level and transformation of the {@code Player} to determine the correct response.<br>
+	 * If a valid {@code teleportId} is provided, it moves the player to the corresponding location.
+	 * @param talker The {@code Player} who is interacting with the NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param teleportId The specific ID of the destination map.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	private String teleportRequest(Player talker, Npc npc, int teleportId)
 	{
 		String htmltext = null;
@@ -568,6 +591,15 @@ public final class NewbieGuide extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for providing rewards and dialogue to new players.<br>
+	 * It checks the player's level and class to distribute items, experience, and adena.<br>
+	 * The method also updates quest states and sets specific radar points based on the NPC race.
+	 * @param talker The {@code Player} who is currently interacting with the NPC.
+	 * @param npc The {@code Npc} entity providing the guide.
+	 * @param tutorialQS The {@code QuestState} tracking the progress of the tutorial quest.
+	 * @return A {@code String} representing the filename of the HTML dialogue to display.
+	 */
 	private String talkGuide(Player talker, Npc npc, QuestState tutorialQS)
 	{
 		String hmltext = null;
@@ -1368,6 +1400,14 @@ public final class NewbieGuide extends Script
 		return hmltext;
 	}
 	
+	/**
+	 * Handles the quest events for the Human NPC guide.<br>
+	 * It returns specific HTML files based on the event ID.<br>
+	 * For certain events, it also updates the player's radar position.
+	 * @param event The unique identifier for the current quest event.
+	 * @param qs The {@code QuestState} object containing the current player and progress.
+	 * @return A string representing the HTML file to display or an empty string.
+	 */
 	private String eventGuideHumanCnacelot(int event, QuestState qs)
 	{
 		switch (event)
@@ -1414,212 +1454,247 @@ public final class NewbieGuide extends Script
 			}
 			case 31:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84108, 244604, -3729);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84108, 244604, -3729);
 				return "30598-05.htm";
 			}
 			case 32:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -82236, 241573, -3728);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -82236, 241573, -3728);
 				return "30598-05.htm";
 			}
 			case 33:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -82515, 241221, -3728);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -82515, 241221, -3728);
 				return "30598-05.htm";
 			}
 			case 34:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -82319, 244709, -3727);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -82319, 244709, -3727);
 				return "30598-05.htm";
 			}
 			case 35:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -82659, 244992, -3717);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -82659, 244992, -3717);
 				return "30598-05.htm";
 			}
 			case 36:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -86114, 244682, -3727);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -86114, 244682, -3727);
 				return "30598-05.htm";
 			}
 			case 37:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -86328, 244448, -3724);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -86328, 244448, -3724);
 				return "30598-05.htm";
 			}
 			case 38:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -86322, 241215, -3727);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -86322, 241215, -3727);
 				return "30598-05.htm";
 			}
 			case 39:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -85964, 240947, -3727);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -85964, 240947, -3727);
 				return "30598-05.htm";
 			}
 			case 40:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -85026, 242689, -3729);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -85026, 242689, -3729);
 				return "30598-05.htm";
 			}
 			case 41:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -83789, 240799, -3717);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -83789, 240799, -3717);
 				return "30598-05.htm";
 			}
 			case 42:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84204, 240403, -3717);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84204, 240403, -3717);
 				return "30598-05.htm";
 			}
 			case 43:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -86385, 243267, -3717);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -86385, 243267, -3717);
 				return "30598-05.htm";
 			}
 			case 44:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -86733, 242918, -3717);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -86733, 242918, -3717);
 				return "30598-05.htm";
 			}
 			case 45:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84516, 245449, -3714);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84516, 245449, -3714);
 				return "30598-05.htm";
 			}
 			case 46:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84729, 245001, -3726);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84729, 245001, -3726);
 				return "30598-05.htm";
 			}
 			case 47:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84965, 245222, -3726);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84965, 245222, -3726);
 				return "30598-05.htm";
 			}
 			case 48:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84981, 244764, -3726);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84981, 244764, -3726);
 				return "30598-05.htm";
 			}
 			case 49:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -85186, 245001, -3726);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -85186, 245001, -3726);
 				return "30598-05.htm";
 			}
 			case 50:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -83326, 242964, -3718);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -83326, 242964, -3718);
 				return "30598-05.htm";
 			}
 			case 51:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -83020, 242553, -3718);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -83020, 242553, -3718);
 				return "30598-05.htm";
 			}
 			case 52:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -83175, 243065, -3718);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -83175, 243065, -3718);
 				return "30598-05.htm";
 			}
 			case 53:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -82809, 242751, -3718);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -82809, 242751, -3718);
 				return "30598-05.htm";
 			}
 			case 54:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -81895, 243917, -3721);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -81895, 243917, -3721);
 				return "30598-05.htm";
 			}
 			case 55:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -81840, 243534, -3721);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -81840, 243534, -3721);
 				return "30598-05.htm";
 			}
 			case 56:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -81512, 243424, -3720);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -81512, 243424, -3720);
 				return "30598-05.htm";
 			}
 			case 57:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84436, 242793, -3729);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84436, 242793, -3729);
 				return "30598-05.htm";
 			}
 			case 58:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -78939, 240305, -3443);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -78939, 240305, -3443);
 				return "30598-05.htm";
 			}
 			case 59:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -85301, 244587, -3725);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -85301, 244587, -3725);
 				return "30598-05.htm";
 			}
 			case 60:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -83163, 243560, -3728);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -83163, 243560, -3728);
 				return "30598-05.htm";
 			}
 			case 61:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -97131, 258946, -3622);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -97131, 258946, -3622);
 				return "30598-05.htm";
 			}
 			case 62:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -114685, 222291, -2925);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -114685, 222291, -2925);
 				return "30598-05.htm";
 			}
 			case 63:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -84057, 242832, -3729);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -84057, 242832, -3729);
 				return "30598-05.htm";
 			}
 			case 64:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -100332, 238019, -3573);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -100332, 238019, -3573);
 				return "30598-05.htm";
 			}
 			case 65:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -82041, 242718, -3725);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -82041, 242718, -3725);
 				return "30598-05.htm";
 			}
 		}
@@ -1627,6 +1702,14 @@ public final class NewbieGuide extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the specific quest events for the Elf Roios guide.<br>
+	 * It returns the correct HTML file based on the event ID.<br>
+	 * For certain events, it also updates the player's radar position.
+	 * @param event The unique identifier for the current quest step.
+	 * @param qs The {@code QuestState} object containing the current player data.
+	 * @return A {@code String} representing the path to the HTML file to display.
+	 */
 	private String eventGuideElfRoios(int event, QuestState qs)
 	{
 		switch (event)
@@ -1669,188 +1752,219 @@ public final class NewbieGuide extends Script
 			}
 			case 31:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 46926, 51511, -2977);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 46926, 51511, -2977);
 				return "30599-05.htm";
 			}
 			case 32:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 44995, 51706, -2803);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 44995, 51706, -2803);
 				return "30599-05.htm";
 			}
 			case 33:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45727, 51721, -2803);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45727, 51721, -2803);
 				return "30599-05.htm";
 			}
 			case 34:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 42812, 51138, -2996);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 42812, 51138, -2996);
 				return "30599-05.htm";
 			}
 			case 35:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45487, 46511, -2996);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45487, 46511, -2996);
 				return "30599-05.htm";
 			}
 			case 36:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 47401, 51764, -2996);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 47401, 51764, -2996);
 				return "30599-05.htm";
 			}
 			case 37:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 42971, 51372, -2996);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 42971, 51372, -2996);
 				return "30599-05.htm";
 			}
 			case 38:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 47595, 51569, -2996);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 47595, 51569, -2996);
 				return "30599-05.htm";
 			}
 			case 39:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45778, 46534, -2996);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45778, 46534, -2996);
 				return "30599-05.htm";
 			}
 			case 40:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 44476, 47153, -2984);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 44476, 47153, -2984);
 				return "30599-05.htm";
 			}
 			case 41:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 42700, 50057, -2984);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 42700, 50057, -2984);
 				return "30599-05.htm";
 			}
 			case 42:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 42766, 50037, -2984);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 42766, 50037, -2984);
 				return "30599-05.htm";
 			}
 			case 43:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 44683, 46952, -2981);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 44683, 46952, -2981);
 				return "30599-05.htm";
 			}
 			case 44:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 44667, 46896, -2982);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 44667, 46896, -2982);
 				return "30599-05.htm";
 			}
 			case 45:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45725, 52105, -2795);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45725, 52105, -2795);
 				return "30599-05.htm";
 			}
 			case 46:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 44823, 52414, -2795);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 44823, 52414, -2795);
 				return "30599-05.htm";
 			}
 			case 47:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45000, 52101, -2795);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45000, 52101, -2795);
 				return "30599-05.htm";
 			}
 			case 48:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45919, 52414, -2795);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45919, 52414, -2795);
 				return "30599-05.htm";
 			}
 			case 49:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 44692, 52261, -2795);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 44692, 52261, -2795);
 				return "30599-05.htm";
 			}
 			case 50:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 47780, 49568, -2983);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 47780, 49568, -2983);
 				return "30599-05.htm";
 			}
 			case 51:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 47912, 50170, -2983);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 47912, 50170, -2983);
 				return "30599-05.htm";
 			}
 			case 52:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 47868, 50167, -2983);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 47868, 50167, -2983);
 				return "30599-05.htm";
 			}
 			case 53:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 28928, 74248, -3773);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 28928, 74248, -3773);
 				return "30599-05.htm";
 			}
 			case 54:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 43673, 49683, -3046);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 43673, 49683, -3046);
 				return "30599-05.htm";
 			}
 			case 55:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45610, 49008, -3059);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45610, 49008, -3059);
 				return "30599-05.htm";
 			}
 			case 56:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 50592, 54986, -3376);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 50592, 54986, -3376);
 				return "30599-05.htm";
 			}
 			case 57:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 42978, 49115, -2994);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 42978, 49115, -2994);
 				return "30599-05.htm";
 			}
 			case 58:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 46475, 50495, -3058);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 46475, 50495, -3058);
 				return "30599-05.htm";
 			}
 			case 59:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 45859, 50827, -3058);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 45859, 50827, -3058);
 				return "30599-05.htm";
 			}
 			case 60:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 51210, 82474, -3283);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 51210, 82474, -3283);
 				return "30599-05.htm";
 			}
 			case 61:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 49262, 53607, -3216);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 49262, 53607, -3216);
 				return "30599-05.htm";
 			}
 		}
@@ -1858,6 +1972,14 @@ public final class NewbieGuide extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the dialogue and radar logic for the Delf Frankia quest.<br>
+	 * It returns specific HTML files based on the {@code event} ID.<br>
+	 * For certain events, it clears and updates the player's radar coordinates.
+	 * @param event The unique identifier for the current quest step.
+	 * @param qs The current state of the quest.
+	 * @return The filename of the HTML dialogue to display.
+	 */
 	private String eventGuideDelfFrankia(int event, QuestState qs)
 	{
 		switch (event)
@@ -1900,212 +2022,247 @@ public final class NewbieGuide extends Script
 			}
 			case 31:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 9670, 15537, -4574);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 9670, 15537, -4574);
 				return "30600-05.htm";
 			}
 			case 32:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 15120, 15656, -4376);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 15120, 15656, -4376);
 				return "30600-05.htm";
 			}
 			case 33:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 17306, 13592, -3724);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 17306, 13592, -3724);
 				return "30600-05.htm";
 			}
 			case 34:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 15272, 16310, -4377);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 15272, 16310, -4377);
 				return "30600-05.htm";
 			}
 			case 35:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 6449, 19619, -3694);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 6449, 19619, -3694);
 				return "30600-05.htm";
 			}
 			case 36:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -15404, 71131, -3445);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -15404, 71131, -3445);
 				return "30600-05.htm";
 			}
 			case 37:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 7496, 17388, -4377);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 7496, 17388, -4377);
 				return "30600-05.htm";
 			}
 			case 38:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 17102, 13002, -3743);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 17102, 13002, -3743);
 				return "30600-05.htm";
 			}
 			case 39:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 6532, 19903, -3693);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 6532, 19903, -3693);
 				return "30600-05.htm";
 			}
 			case 40:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -15648, 71405, -3451);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -15648, 71405, -3451);
 				return "30600-05.htm";
 			}
 			case 41:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 7644, 18048, -4377);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 7644, 18048, -4377);
 				return "30600-05.htm";
 			}
 			case 42:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -1301, 75883, -3566);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -1301, 75883, -3566);
 				return "30600-05.htm";
 			}
 			case 43:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -1152, 76125, -3566);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -1152, 76125, -3566);
 				return "30600-05.htm";
 			}
 			case 44:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10580, 17574, -4554);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10580, 17574, -4554);
 				return "30600-05.htm";
 			}
 			case 45:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 12009, 15704, -4554);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 12009, 15704, -4554);
 				return "30600-05.htm";
 			}
 			case 46:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 11951, 15661, -4554);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 11951, 15661, -4554);
 				return "30600-05.htm";
 			}
 			case 47:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10761, 17970, -4554);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10761, 17970, -4554);
 				return "30600-05.htm";
 			}
 			case 48:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10823, 18013, -4554);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10823, 18013, -4554);
 				return "30600-05.htm";
 			}
 			case 49:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 11283, 14226, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 11283, 14226, -4242);
 				return "30600-05.htm";
 			}
 			case 50:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10447, 14620, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10447, 14620, -4242);
 				return "30600-05.htm";
 			}
 			case 51:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 11258, 14431, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 11258, 14431, -4242);
 				return "30600-05.htm";
 			}
 			case 52:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10344, 14445, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10344, 14445, -4242);
 				return "30600-05.htm";
 			}
 			case 53:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10315, 14293, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10315, 14293, -4242);
 				return "30600-05.htm";
 			}
 			case 54:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 10775, 14190, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 10775, 14190, -4242);
 				return "30600-05.htm";
 			}
 			case 55:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 11235, 14078, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 11235, 14078, -4242);
 				return "30600-05.htm";
 			}
 			case 56:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 11012, 14128, -4242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 11012, 14128, -4242);
 				return "30600-05.htm";
 			}
 			case 57:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 13380, 17430, -4542);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 13380, 17430, -4542);
 				return "30600-05.htm";
 			}
 			case 58:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 13464, 17751, -4541);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 13464, 17751, -4541);
 				return "30600-05.htm";
 			}
 			case 59:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 13763, 17501, -4542);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 13763, 17501, -4542);
 				return "30600-05.htm";
 			}
 			case 60:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -44225, 79721, -3652);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -44225, 79721, -3652);
 				return "30600-05.htm";
 			}
 			case 61:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -44015, 79683, -3652);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -44015, 79683, -3652);
 				return "30600-05.htm";
 			}
 			case 62:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 25856, 10832, -3724);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 25856, 10832, -3724);
 				return "30600-05.htm";
 			}
 			case 63:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 12328, 14947, -4574);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 12328, 14947, -4574);
 				return "30600-05.htm";
 			}
 			case 64:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 13081, 18444, -4573);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 13081, 18444, -4573);
 				return "30600-05.htm";
 			}
 			case 65:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 12311, 17470, -4574);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 12311, 17470, -4574);
 				return "30600-05.htm";
 			}
 		}
@@ -2113,6 +2270,14 @@ public final class NewbieGuide extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the dialogue and radar updates for the Dwarf Gullin guide.<br>
+	 * It returns specific HTML files based on the provided event ID.<br>
+	 * For certain events, it clears the current radar and adds a new location.
+	 * @param event The unique identifier for the quest event.
+	 * @param qs The current state of the quest.
+	 * @return The filename of the HTML dialogue to display.
+	 */
 	private String eventGuideDwarfGullin(int event, QuestState qs)
 	{
 		switch (event)
@@ -2155,218 +2320,254 @@ public final class NewbieGuide extends Script
 			}
 			case 31:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115072, -178176, -906);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115072, -178176, -906);
 				return "30601-05.htm";
 			}
 			case 32:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 117847, -182339, -1537);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 117847, -182339, -1537);
 				return "30601-05.htm";
 			}
 			case 33:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116617, -184308, -1569);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116617, -184308, -1569);
 				return "30601-05.htm";
 			}
 			case 34:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 117826, -182576, -1537);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 117826, -182576, -1537);
 				return "30601-05.htm";
 			}
 			case 35:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116378, -184308, -1571);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116378, -184308, -1571);
 				return "30601-05.htm";
 			}
 			case 36:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115183, -176728, -791);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115183, -176728, -791);
 				return "30601-05.htm";
 			}
 			case 37:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114969, -176752, -790);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114969, -176752, -790);
 				return "30601-05.htm";
 			}
 			case 38:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 117366, -178725, -1118);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 117366, -178725, -1118);
 				return "30601-05.htm";
 			}
 			case 39:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 117378, -178914, -1120);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 117378, -178914, -1120);
 				return "30601-05.htm";
 			}
 			case 40:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116226, -178529, -948);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116226, -178529, -948);
 				return "30601-05.htm";
 			}
 			case 41:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116190, -178441, -948);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116190, -178441, -948);
 				return "30601-05.htm";
 			}
 			case 42:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116016, -178615, -948);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116016, -178615, -948);
 				return "30601-05.htm";
 			}
 			case 43:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116190, -178615, -948);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116190, -178615, -948);
 				return "30601-05.htm";
 			}
 			case 44:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116103, -178407, -948);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116103, -178407, -948);
 				return "30601-05.htm";
 			}
 			case 45:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116103, -178653, -948);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116103, -178653, -948);
 				return "30601-05.htm";
 			}
 			case 46:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115468, -182446, -1434);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115468, -182446, -1434);
 				return "30601-05.htm";
 			}
 			case 47:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115315, -182155, -1444);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115315, -182155, -1444);
 				return "30601-05.htm";
 			}
 			case 48:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115271, -182692, -1445);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115271, -182692, -1445);
 				return "30601-05.htm";
 			}
 			case 49:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115900, -177316, -915);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115900, -177316, -915);
 				return "30601-05.htm";
 			}
 			case 50:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116268, -177524, -914);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116268, -177524, -914);
 				return "30601-05.htm";
 			}
 			case 51:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115741, -181645, -1344);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115741, -181645, -1344);
 				return "30601-05.htm";
 			}
 			case 52:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116192, -181072, -1344);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116192, -181072, -1344);
 				return "30601-05.htm";
 			}
 			case 53:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115205, -180024, -870);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115205, -180024, -870);
 				return "30601-05.htm";
 			}
 			case 54:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114716, -180018, -871);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114716, -180018, -871);
 				return "30601-05.htm";
 			}
 			case 55:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114832, -179520, -871);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114832, -179520, -871);
 				return "30601-05.htm";
 			}
 			case 56:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115717, -183488, -1483);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115717, -183488, -1483);
 				return "30601-05.htm";
 			}
 			case 57:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115618, -183265, -1483);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115618, -183265, -1483);
 				return "30601-05.htm";
 			}
 			case 58:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114348, -178537, -813);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114348, -178537, -813);
 				return "30601-05.htm";
 			}
 			case 59:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114990, -177294, -854);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114990, -177294, -854);
 				return "30601-05.htm";
 			}
 			case 60:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114426, -178672, -812);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114426, -178672, -812);
 				return "30601-05.htm";
 			}
 			case 61:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 114409, -178415, -812);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 114409, -178415, -812);
 				return "30601-05.htm";
 			}
 			case 62:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 117061, -181867, -1413);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 117061, -181867, -1413);
 				return "30601-05.htm";
 			}
 			case 63:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116164, -184029, -1507);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116164, -184029, -1507);
 				return "30601-05.htm";
 			}
 			case 64:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 115563, -182923, -1448);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 115563, -182923, -1448);
 				return "30601-05.htm";
 			}
 			case 65:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 112656, -174864, -611);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 112656, -174864, -611);
 				return "30601-05.htm";
 			}
 			case 66:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), 116852, -183595, -1566);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, 116852, -183595, -1566);
 				return "30601-05.htm";
 			}
 		}
@@ -2374,6 +2575,14 @@ public final class NewbieGuide extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the specific quest events for the Orc Tanai NPC.<br>
+	 * It returns the correct HTML file based on the event ID.<br>
+	 * For certain events, it also updates the player's radar position.
+	 * @param event The unique identifier for the current quest step.
+	 * @param qs The {@code QuestState} object containing the current progress and player data.
+	 * @return A {@code String} representing the path to the HTML file to display.
+	 */
 	private String eventGuideOrcTanai(int event, QuestState qs)
 	{
 		switch (event)
@@ -2420,158 +2629,184 @@ public final class NewbieGuide extends Script
 			}
 			case 31:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45264, -112512, -235);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45264, -112512, -235);
 				return "30602-05.htm";
 			}
 			case 32:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -46576, -117311, -242);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -46576, -117311, -242);
 				return "30602-05.htm";
 			}
 			case 33:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -47360, -113791, -237);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -47360, -113791, -237);
 				return "30602-05.htm";
 			}
 			case 34:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -47360, -113424, -235);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -47360, -113424, -235);
 				return "30602-05.htm";
 			}
 			case 35:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45744, -117165, -236);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45744, -117165, -236);
 				return "30602-05.htm";
 			}
 			case 36:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -46528, -109968, -250);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -46528, -109968, -250);
 				return "30602-05.htm";
 			}
 			case 37:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45808, -110055, -255);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45808, -110055, -255);
 				return "30602-05.htm";
 			}
 			case 38:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45731, -113844, -237);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45731, -113844, -237);
 				return "30602-05.htm";
 			}
 			case 39:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45728, -113360, -237);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45728, -113360, -237);
 				return "30602-05.htm";
 			}
 			case 40:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45952, -114784, -199);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45952, -114784, -199);
 				return "30602-05.htm";
 			}
 			case 41:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45952, -114496, -199);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45952, -114496, -199);
 				return "30602-05.htm";
 			}
 			case 42:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45863, -112621, -200);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45863, -112621, -200);
 				return "30602-05.htm";
 			}
 			case 43:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45864, -112540, -199);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45864, -112540, -199);
 				return "30602-05.htm";
 			}
 			case 44:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -43264, -112532, -220);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -43264, -112532, -220);
 				return "30602-05.htm";
 			}
 			case 45:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -43910, -115518, -194);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -43910, -115518, -194);
 				return "30602-05.htm";
 			}
 			case 46:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -43950, -115457, -194);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -43950, -115457, -194);
 				return "30602-05.htm";
 			}
 			case 47:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -44416, -111486, -222);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -44416, -111486, -222);
 				return "30602-05.htm";
 			}
 			case 48:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -43926, -111794, -222);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -43926, -111794, -222);
 				return "30602-05.htm";
 			}
 			case 49:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -43109, -113770, -221);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -43109, -113770, -221);
 				return "30602-05.htm";
 			}
 			case 50:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -43114, -113404, -221);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -43114, -113404, -221);
 				return "30602-05.htm";
 			}
 			case 51:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -46768, -113610, -3);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -46768, -113610, -3);
 				return "30602-05.htm";
 			}
 			case 52:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -46802, -114011, -112);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -46802, -114011, -112);
 				return "30602-05.htm";
 			}
 			case 53:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -46247, -113866, -21);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -46247, -113866, -21);
 				return "30602-05.htm";
 			}
 			case 54:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -46808, -113184, -112);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -46808, -113184, -112);
 				return "30602-05.htm";
 			}
 			case 55:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -45328, -114736, -237);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -45328, -114736, -237);
 				return "30602-05.htm";
 			}
 			case 56:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -44624, -111873, -238);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -44624, -111873, -238);
 				return "30602-05.htm";
 			}
 		}
@@ -2579,6 +2814,14 @@ public final class NewbieGuide extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the quest events for the NPC Krenisk.<br>
+	 * It returns specific HTML files based on the event ID.<br>
+	 * For certain events, it also updates the player's radar.
+	 * @param event The unique identifier for the current quest step.
+	 * @param qs The current state of the quest.
+	 * @return The filename of the HTML content to display.
+	 */
 	private String eventGuideKrenisk(int event, QuestState qs)
 	{
 		switch (event)
@@ -2637,260 +2880,303 @@ public final class NewbieGuide extends Script
 			}
 			case 31:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -116879, 46591, 380);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -116879, 46591, 380);
 				return "32135-05.htm";
 			}
 			case 32:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119378, 49242, 22);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119378, 49242, 22);
 				return "32135-05.htm";
 			}
 			case 33:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119774, 49245, 22);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119774, 49245, 22);
 				return "32135-05.htm";
 			}
 			case 34:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119830, 51860, -787);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119830, 51860, -787);
 				return "32135-05.htm";
 			}
 			case 35:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119362, 51862, -780);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119362, 51862, -780);
 				return "32135-05.htm";
 			}
 			case 36:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -112872, 46850, 68);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -112872, 46850, 68);
 				return "32135-05.htm";
 			}
 			case 37:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -112352, 47392, 68);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -112352, 47392, 68);
 				return "32135-05.htm";
 			}
 			case 38:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -110544, 49040, -1124);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -110544, 49040, -1124);
 				return "32135-05.htm";
 			}
 			case 39:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -110536, 45162, -1132);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -110536, 45162, -1132);
 				return "32135-05.htm";
 			}
 			case 40:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -115888, 43568, 524);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -115888, 43568, 524);
 				return "32135-05.htm";
 			}
 			case 41:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -115486, 43567, 525);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -115486, 43567, 525);
 				return "32135-05.htm";
 			}
 			case 42:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -116920, 47792, 464);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -116920, 47792, 464);
 				return "32135-05.htm";
 			}
 			case 43:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -116749, 48077, 462);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -116749, 48077, 462);
 				return "32135-05.htm";
 			}
 			case 44:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -117153, 48075, 463);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -117153, 48075, 463);
 				return "32135-05.htm";
 			}
 			case 45:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119104, 43280, 559);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119104, 43280, 559);
 				return "32135-05.htm";
 			}
 			case 46:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119104, 43152, 559);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119104, 43152, 559);
 				return "32135-05.htm";
 			}
 			case 47:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -117056, 43168, 559);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -117056, 43168, 559);
 				return "32135-05.htm";
 			}
 			case 48:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -117060, 43296, 559);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -117060, 43296, 559);
 				return "32135-05.htm";
 			}
 			case 49:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118192, 42384, 838);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118192, 42384, 838);
 				return "32135-05.htm";
 			}
 			case 50:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -117968, 42384, 838);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -117968, 42384, 838);
 				return "32135-05.htm";
 			}
 			case 51:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118132, 42788, 723);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118132, 42788, 723);
 				return "32135-05.htm";
 			}
 			case 52:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118028, 42788, 720);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118028, 42788, 720);
 				return "32135-05.htm";
 			}
 			case 53:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -114802, 44821, 524);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -114802, 44821, 524);
 				return "32135-05.htm";
 			}
 			case 54:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -114975, 44658, 524);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -114975, 44658, 524);
 				return "32135-05.htm";
 			}
 			case 55:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -114801, 45031, 525);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -114801, 45031, 525);
 				return "32135-05.htm";
 			}
 			case 56:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120432, 45296, 416);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120432, 45296, 416);
 				return "32135-05.htm";
 			}
 			case 57:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120706, 45079, 419);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120706, 45079, 419);
 				return "32135-05.htm";
 			}
 			case 58:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120356, 45293, 416);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120356, 45293, 416);
 				return "32135-05.htm";
 			}
 			case 59:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120604, 44960, 423);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120604, 44960, 423);
 				return "32135-05.htm";
 			}
 			case 60:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120294, 46013, 384);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120294, 46013, 384);
 				return "32135-05.htm";
 			}
 			case 61:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120157, 45813, 355);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120157, 45813, 355);
 				return "32135-05.htm";
 			}
 			case 62:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120158, 46221, 354);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120158, 46221, 354);
 				return "32135-05.htm";
 			}
 			case 63:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120400, 46921, 415);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120400, 46921, 415);
 				return "32135-05.htm";
 			}
 			case 64:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120407, 46755, 423);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120407, 46755, 423);
 				return "32135-05.htm";
 			}
 			case 65:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -120442, 47125, 422);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -120442, 47125, 422);
 				return "32135-05.htm";
 			}
 			case 66:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118720, 48062, 473);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118720, 48062, 473);
 				return "32135-05.htm";
 			}
 			case 67:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118918, 47956, 474);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118918, 47956, 474);
 				return "32135-05.htm";
 			}
 			case 68:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118527, 47955, 473);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118527, 47955, 473);
 				return "32135-05.htm";
 			}
 			case 69:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -117605, 48079, 472);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -117605, 48079, 472);
 				return "32135-05.htm";
 			}
 			case 70:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -117824, 48080, 476);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -117824, 48080, 476);
 				return "32135-05.htm";
 			}
 			case 71:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118030, 47930, 465);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118030, 47930, 465);
 				return "32135-05.htm";
 			}
 			case 72:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -119221, 46981, 380);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -119221, 46981, 380);
 				return "32135-05.htm";
 			}
 			case 73:
 			{
-				clearRadar(qs.getPlayer());
-				addRadar(qs.getPlayer(), -118080, 42835, 720);
+				final Player player = qs.getPlayer();
+				clearRadar(player);
+				addRadar(player, -118080, 42835, 720);
 				return "32135-05.htm";
 			}
 		}
@@ -2898,6 +3184,14 @@ public final class NewbieGuide extends Script
 		return "";
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks for specific guide NPCs to return unique dialogue files.<br>
+	 * If no special NPC is found, it falls back to standard guide logic.
+	 * @param npc The {@code Npc} that the player is talking to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the dialogue file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -2926,6 +3220,11 @@ public final class NewbieGuide extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code NewbieGuide} class.<br>
+	 * It initializes a new instance of the guide script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new NewbieGuide();

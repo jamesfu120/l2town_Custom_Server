@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the transmission of {@code ExSpawnEmitter} packets to clients.<br>
+ * It is used to notify players about specific entity spawning events in the game world.
  * @author KenM
  */
 public class ExSpawnEmitter extends ServerPacket
@@ -30,12 +32,24 @@ public class ExSpawnEmitter extends ServerPacket
 	private final int _playerObjectId;
 	private final int _npcObjectId;
 	
+	/**
+	 * Creates a new {@code ExSpawnEmitter} packet.<br>
+	 * This constructor uses unique identifiers for the entities.
+	 * @param playerObjectId The unique ID of the {@code Player}.
+	 * @param npcObjectId The unique ID of the {@code Npc}.
+	 */
 	public ExSpawnEmitter(int playerObjectId, int npcObjectId)
 	{
 		_playerObjectId = playerObjectId;
 		_npcObjectId = npcObjectId;
 	}
 	
+	/**
+	 * Creates a new {@code ExSpawnEmitter} packet using entity objects.<br>
+	 * This constructor simplifies the creation of a spawn event for a specific player and NPC.
+	 * @param player The {@code Player} who triggers the spawn.
+	 * @param npc The {@code Npc} that is being spawned.
+	 */
 	public ExSpawnEmitter(Player player, Npc npc)
 	{
 		this(player.getObjectId(), npc.getObjectId());

@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} successfully logs into the game server.<br>
+ * It serves as a data holder for information related to the login process.
  * @author UnAfraid
  */
 public class OnPlayerLogin implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code OnPlayerLogin} event instance.<br>
+	 * This method initializes the event with a specific {@code Player}.
+	 * @param player The {@code Player} who is logging into the game.
+	 */
 	public OnPlayerLogin(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the login action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

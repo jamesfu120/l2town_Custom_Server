@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.MinionList;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Manages minion's spawn, idle despawn and Teleportation Cube spawn.
+ * This class manages the spawning of minions and Teleportation Cubes.<br>
+ * It also handles the logic for minion despawning when they are idle.
  * @author GKR
  */
 public class Epidos extends Script
@@ -57,20 +58,32 @@ public class Epidos extends Script
 	
 	private final Map<Integer, Double> _lastHp = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code Epidos} script.<br>
+	 * Registers the required IDs for spawning and killing events.
+	 */
 	private Epidos()
 	{
 		addKillId(EPIDOSES);
 		addSpawnId(EPIDOSES);
 	}
 	
+	/**
+	 * Handles specific script events for the {@code Epidos} entity.<br>
+	 * It manages minion spawning based on health changes and handles idle despawning.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance where the event occurs.
+	 * @param player The {@code Player} involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("check_minions"))
 		{
-			if ((getRandom(1000) > 250) && _lastHp.containsKey(npc.getObjectId()))
+			final int objectId = npc.getObjectId();
+			if ((getRandom(1000) > 250) && _lastHp.containsKey(objectId))
 			{
-				final int hpDecreasePercent = (int) (((_lastHp.get(npc.getObjectId()) - npc.getCurrentHp()) * 100) / npc.getMaxHp());
+				final int hpDecreasePercent = (int) (((_lastHp.get(objectId) - npc.getCurrentHp()) * 100) / npc.getMaxHp());
 				int minionsCount = 0;
 				final int spawnedMinions = npc.asMonster().getMinionList().getSpawnedMinionCount();
 				
@@ -92,10 +105,10 @@ public class Epidos extends Script
 					MinionList.spawnMinion(npc.asMonster(), MINIONS[Arrays.binarySearch(EPIDOSES, npc.getId())]);
 				}
 				
-				_lastHp.put(npc.getObjectId(), npc.getCurrentHp());
+				_lastHp.put(objectId, npc.getCurrentHp());
 			}
 			
-			startQuestTimer("check_minions", 10000, npc, null);
+			startScriptTimer("check_minions", 10000, npc);
 		}
 		else if (event.equalsIgnoreCase("check_idle"))
 		{
@@ -105,13 +118,19 @@ public class Epidos extends Script
 			}
 			else
 			{
-				startQuestTimer("check_idle", 600000, npc, null);
+				startScriptTimer("check_idle", 600000, npc);
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles logic for spawning new entities based on the location.<br>
+	 * It also removes the health data for the dead {@code Npc}.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -123,14 +142,24 @@ public class Epidos extends Script
 		_lastHp.remove(npc.getObjectId());
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} first enters the world.<br>
+	 * It initializes timers and records the initial health of the entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("check_minions", 10000, npc, null);
-		startQuestTimer("check_idle", 600000, npc, null);
+		startScriptTimer("check_minions", 10000, npc);
+		startScriptTimer("check_idle", 600000, npc);
 		_lastHp.put(npc.getObjectId(), (double) npc.getMaxHp());
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Epidos} class.<br>
+	 * It initializes a new instance of the {@code Epidos} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Epidos();

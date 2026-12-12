@@ -26,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -33,6 +34,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RankingCategory;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RankingScope;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
@@ -40,6 +42,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet sends the PvP ranking list to a client.<br>
+ * It contains data for players categorized by {@code RankingCategory} and filtered by {@code RankingScope}.<br>
+ * The list includes details such as player names, ranks, and associated statistics.
  * @author Berezkin Nikolay
  */
 public class ExPvpRankingList extends ServerPacket
@@ -53,6 +58,16 @@ public class ExPvpRankingList extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExPvpRankingList} packet for a specific player.<br>
+	 * This constructor initializes the ranking data based on the provided filters.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param season The current ranking season number.
+	 * @param tabId The identifier for the UI tab.
+	 * @param type The category type of the ranking.
+	 * @param race The specific character race filter.
+	 * @param baseclass The specific base class filter.
+	 */
 	public ExPvpRankingList(Player player, int season, int tabId, int type, int race, int baseclass)
 	{
 		_player = player;
@@ -92,6 +107,16 @@ public class ExPvpRankingList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the ranking data to the {@code WriteBuffer} based on specific filters.<br>
+	 * This method handles different categories like server, race, clan, friend, and class.<br>
+	 * It selects the correct subset of players before writing the final data.
+	 * @param category The type of ranking category to filter by.
+	 * @param scope The scope of the ranking data to include.
+	 * @param race The specific {@code Race} to filter for when using the RACE category.
+	 * @param baseclass The specific {@code PlayerClass} to filter for when using the CLASS category.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing data.
+	 */
 	private void writeFilteredRankingData(RankingCategory category, RankingScope scope, Race race, PlayerClass baseclass, WriteBuffer buffer)
 	{
 		switch (category)
@@ -108,22 +133,33 @@ public class ExPvpRankingList extends ServerPacket
 			}
 			case CLAN:
 			{
-				writeScopeData(scope, _player.getClan() == null ? Collections.emptyList() : _playerList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(_player.getClan().getName())).toList(), _player.getClan() == null ? Collections.emptyList() : _snapshotList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(_player.getClan().getName())).toList(), buffer);
+				final Clan playerClan = _player.getClan();
+				writeScopeData(scope, playerClan == null ? Collections.emptyList() : _playerList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(playerClan.getName())).toList(), playerClan == null ? Collections.emptyList() : _snapshotList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(playerClan.getName())).toList(), buffer);
 				break;
 			}
 			case FRIEND:
 			{
-				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> _player.getFriendList().contains(it.getValue().getInt("charId"))).toList(), _snapshotList.entrySet().stream().filter(it -> _player.getFriendList().contains(it.getValue().getInt("charId"))).toList(), buffer);
+				final Set<Integer> friendList = _player.getFriends().getIds();
+				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> friendList.contains(it.getValue().getInt("charId"))).toList(), _snapshotList.entrySet().stream().filter(it -> friendList.contains(it.getValue().getInt("charId"))).toList(), buffer);
 				break;
 			}
 			case CLASS:
 			{
-				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == baseclass.getId()).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == baseclass.getId()).toList(), buffer);
+				final int baseclassId = baseclass.getId();
+				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == baseclassId).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == baseclassId).toList(), buffer);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Writes the ranking data to the provided buffer based on the specified scope.<br>
+	 * It filters the list of entries and writes player statistics like name, level, and rank.
+	 * @param scope The {@code RankingScope} used to determine how many players to include.
+	 * @param list The full list of ranking entries.
+	 * @param snapshot A list of snapshot data for additional stats.
+	 * @param buffer The {@code WriteBuffer} where the data will be written.
+	 */
 	private void writeScopeData(RankingScope scope, List<Entry<Integer, StatSet>> list, List<Entry<Integer, StatSet>> snapshot, WriteBuffer buffer)
 	{
 		Entry<Integer, StatSet> playerData = list.stream().filter(it -> it.getValue().getInt("charId", 0) == _player.getObjectId()).findFirst().orElse(null);
@@ -154,6 +190,7 @@ public class ExPvpRankingList extends ServerPacket
 			default:
 			{
 				limited = Collections.emptyList();
+				break;
 			}
 		}
 		

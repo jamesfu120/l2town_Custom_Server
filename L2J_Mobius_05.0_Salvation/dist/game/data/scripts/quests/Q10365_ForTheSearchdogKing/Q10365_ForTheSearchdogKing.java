@@ -83,6 +83,11 @@ public class Q10365_ForTheSearchdogKing extends Quest
 			}
 			case "33453-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -94,6 +99,7 @@ public class Q10365_ForTheSearchdogKing extends Quest
 					addExpAndSp(player, 172000, 15);
 					qs.exitQuest(false, true);
 					htmltext = event;
+					break;
 				}
 				break;
 			}
@@ -106,11 +112,14 @@ public class Q10365_ForTheSearchdogKing extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && giveItemRandomly(killer, npc, KINGS_TONIC, 1, 20, 0.5, true))
+		if ((qs != null) && qs.isCond(1))
 		{
-			qs.setCond(0);
-			qs.setCond(2);
-			showOnScreenMsg(killer, NpcStringId.USE_THE_YE_SAGIRA_TELEPORT_DEVICE_SHINING_WITH_A_RED_SHIMMER_TO_GO_TO_EXPLORATION_AREA_5, ExShowScreenMessage.TOP_CENTER, 4500);
+			if (giveItemRandomly(killer, npc, KINGS_TONIC, 1, 20, 0.5, true))
+			{
+				qs.setCond(0);
+				qs.setCond(2);
+				showOnScreenMsg(killer, NpcStringId.USE_THE_YE_SAGIRA_TELEPORT_DEVICE_SHINING_WITH_A_RED_SHIMMER_TO_GO_TO_EXPLORATION_AREA_5, ExShowScreenMessage.TOP_CENTER, 4500);
+			}
 		}
 	}
 	
@@ -126,6 +135,7 @@ public class Q10365_ForTheSearchdogKing extends Quest
 				if (npc.getId() == DEP)
 				{
 					htmltext = "33453-01.htm";
+					break;
 				}
 				break;
 			}
@@ -137,10 +147,10 @@ public class Q10365_ForTheSearchdogKing extends Quest
 					{
 						if (qs.isCond(1))
 						{
-							showOnScreenMsg(player, NpcStringId.USE_THE_YE_SAGIRA_TELEPORT_DEVICE_SHINING_WITH_A_RED_SHIMMER_TO_GO_TO_EXPLORATION_AREA_5, ExShowScreenMessage.TOP_CENTER, 10000);
+							showOnScreenMsg(player, NpcStringId.USE_THE_YE_SAGIRA_TELEPORT_DEVICE_SHINING_WITH_A_RED_SHIMMER_TO_GO_TO_EXPLORATION_AREA_3, ExShowScreenMessage.TOP_CENTER, 10000);
 							htmltext = "33453-05.html";
+							break;
 						}
-						break;
 					}
 					case SEBION:
 					{
@@ -150,12 +160,13 @@ public class Q10365_ForTheSearchdogKing extends Quest
 						}
 						break;
 					}
+					
+					case State.COMPLETED:
+					{
+						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
 				}
-				break;
-			}
-			case State.COMPLETED:
-			{
-				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}

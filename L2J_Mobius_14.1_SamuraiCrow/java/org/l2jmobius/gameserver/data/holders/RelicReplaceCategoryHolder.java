@@ -27,7 +27,7 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
  * Holds the replacement attempt configuration for a specific relic grade.<br>
- * Maps to the {@code <replaceCategory>} XML element in RelicData.xml.
+ * This class maps to the {@code <replaceCategory>} XML element in {@code RelicData.xml}.
  * @author CostyKiller
  */
 public class RelicReplaceCategoryHolder
@@ -36,6 +36,13 @@ public class RelicReplaceCategoryHolder
 	private final int _replaceAttempts;
 	private final List<ItemHolder> _fees;
 	
+	/**
+	 * Creates a new {@code RelicReplaceCategoryHolder} instance.<br>
+	 * This constructor initializes the relic grade, attempt limit, and required fees.
+	 * @param grade The {@code RelicGrade} associated with this category.
+	 * @param replaceAttempts The maximum number of allowed replacement attempts.
+	 * @param fees A {@code List} of {@code ItemHolder} objects required as payment.
+	 */
 	public RelicReplaceCategoryHolder(RelicGrade grade, int replaceAttempts, List<ItemHolder> fees)
 	{
 		_grade = grade;
@@ -43,14 +50,20 @@ public class RelicReplaceCategoryHolder
 		_fees = fees;
 	}
 	
+	/**
+	 * Retrieves the {@code RelicGrade} associated with this holder.<br>
+	 * This value represents the specific grade for the replacement configuration.
+	 * @return The {@code RelicGrade} of this category.
+	 */
 	public RelicGrade getGrade()
 	{
 		return _grade;
 	}
 	
 	/**
-	 * Maximum number of replacement attempts allowed per reset cycle.
-	 * @return
+	 * Returns the number of replacement attempts allowed.<br>
+	 * This value is specific to the current relic grade.
+	 * @return The total number of allowed attempts as an {@code int}.
 	 */
 	public int getReplaceAttempts()
 	{
@@ -58,8 +71,9 @@ public class RelicReplaceCategoryHolder
 	}
 	
 	/**
-	 * Ordered fee list - index 0 is the fee for the first use, last index is for the final attempt.
-	 * @return
+	 * Retrieves the list of items required as fees.<br>
+	 * These items are associated with a specific relic replacement category.
+	 * @return A {@code List} of {@code ItemHolder} objects representing the fees.
 	 */
 	public List<ItemHolder> getFees()
 	{

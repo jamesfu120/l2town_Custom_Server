@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the occupation status of a specific district.<br>
+ * It is used to update the client on which faction currently controls an area.
  * @author CostyKiller
  */
 public class ExDethroneDistrictOccupationInfo extends ServerPacket

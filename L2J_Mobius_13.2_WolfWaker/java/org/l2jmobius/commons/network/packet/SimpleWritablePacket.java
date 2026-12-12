@@ -20,14 +20,15 @@
  */
 package org.l2jmobius.commons.network.packet;
 
+import java.nio.BufferOverflowException;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Abstract class for writable packets backed by a byte array, with a maximum raw data size of 65533 bytes.<br>
- * Provides methods to write various types of data to the packet.
+ * This is an abstract class for packets backed by a {@code byte[]} array.<br>
+ * It provides methods to write various types of data into the packet with a maximum size of {@code 65533} bytes.
  * @author Mobius
  * @since October 29th 2020
  */
@@ -41,11 +42,21 @@ public abstract class SimpleWritablePacket
 	private byte[] _sendableBytes;
 	private int _position = 2; // Allocate space for size (max length 65535 - size header).
 	
+	/**
+	 * Initializes a new instance of this packet.<br>
+	 * It allocates the initial internal buffer based on the class type.
+	 */
 	protected SimpleWritablePacket()
 	{
 		_data = new byte[_initialSize];
 	}
 	
+	/**
+	 * Writes a single {@code byte} to the packet.<br>
+	 * This method automatically expands the internal buffer if needed.<br>
+	 * It throws a {@code BufferOverflowException} if the data exceeds the maximum size limit.
+	 * @param value The {@code byte} value to write.
+	 */
 	public void write(byte value)
 	{
 		// Check current size.
@@ -62,13 +73,13 @@ public abstract class SimpleWritablePacket
 			return;
 		}
 		
-		throw new IndexOutOfBoundsException("Packet data exceeded the raw data size limit of 65533!");
+		throw new BufferOverflowException();
 	}
 	
 	/**
-	 * Write <b>boolean</b> to the packet data.<br>
-	 * 8bit integer (00) or (01)
-	 * @param value
+	 * Writes a {@code boolean} value to the packet as a {@code byte}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeBoolean(boolean value)
 	{
@@ -76,8 +87,10 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>String</b> to the packet data.
-	 * @param text
+	 * Writes a {@code String} to the packet.<br>
+	 * The text is encoded using {@code UTF_16LE} and followed by a {@code short} terminator of {@code 0}.<br>
+	 * If the input is {@code null}, only the terminator is written.
+	 * @param text The string to write to the packet.
 	 */
 	public void writeString(String text)
 	{
@@ -90,8 +103,10 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>String</b> with fixed size specified as (short size, char[size]) to the packet data.
-	 * @param text
+	 * Writes a {@code String} to the packet with a length prefix.<br>
+	 * The character count is written first as a {@code short}, then the text is encoded using {@code UTF_16LE}.<br>
+	 * If the input is {@code null}, a length of {@code 0} is written.
+	 * @param text The string to write to the packet.
 	 */
 	public void writeSizedString(String text)
 	{
@@ -107,9 +122,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>byte[]</b> to the packet data.<br>
-	 * 8bit integer array (00...)
-	 * @param array
+	 * Writes the contents of a byte array to the packet.<br>
+	 * This method writes each byte of the {@code array} in order.
+	 * @param array The array of bytes to write to the packet.
 	 */
 	public void writeBytes(byte[] array)
 	{
@@ -120,9 +135,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>byte</b> to the packet data.<br>
-	 * 8bit integer (00)
-	 * @param value
+	 * Writes a single byte to the packet.<br>
+	 * This method casts the provided {@code int} to a {@code byte}, keeping only the lowest 8 bits.
+	 * @param value The {@code int} value to be cast and written as a {@code byte}.
 	 */
 	public void writeByte(int value)
 	{
@@ -130,9 +145,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>boolean</b> to the packet data.<br>
-	 * 8bit integer (00) or (01)
-	 * @param value
+	 * Writes a {@code boolean} value to the packet as a {@code byte}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeByte(boolean value)
 	{
@@ -140,9 +155,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>short</b> to the packet data.<br>
-	 * 16bit integer (00 00)
-	 * @param value
+	 * Writes a {@code short} value to the packet.<br>
+	 * This method writes the value as 2 bytes in little-endian order.
+	 * @param value The value to be written as a {@code short}.
 	 */
 	public void writeShort(int value)
 	{
@@ -151,9 +166,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>boolean</b> to the packet data.<br>
-	 * 16bit integer (00 00)
-	 * @param value
+	 * Writes a {@code boolean} value to the packet as a {@code short}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeShort(boolean value)
 	{
@@ -161,9 +176,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>int</b> to the packet data.<br>
-	 * 32bit integer (00 00 00 00)
-	 * @param value
+	 * Writes an {@code int} value to the packet.<br>
+	 * This method writes the value as 4 bytes in little-endian order.
+	 * @param value The {@code int} value to write.
 	 */
 	public void writeInt(int value)
 	{
@@ -174,9 +189,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>boolean</b> to the packet data.<br>
-	 * 32bit integer (00 00 00 00)
-	 * @param value
+	 * Writes a {@code boolean} value to the packet as an {@code int}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeInt(boolean value)
 	{
@@ -184,9 +199,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>long</b> to the packet data.<br>
-	 * 64bit integer (00 00 00 00 00 00 00 00)
-	 * @param value
+	 * Writes a {@code long} value to the packet.<br>
+	 * This method writes the value as 8 bytes in little-endian order.
+	 * @param value The {@code long} value to write.
 	 */
 	public void writeLong(long value)
 	{
@@ -201,9 +216,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>boolean</b> to the packet data.<br>
-	 * 64bit integer (00 00 00 00 00 00 00 00)
-	 * @param value
+	 * Writes a {@code boolean} value to the packet as a {@code long}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeLong(boolean value)
 	{
@@ -211,9 +226,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>float</b> to the packet data.<br>
-	 * 32bit single precision float (00 00 00 00)
-	 * @param value
+	 * Writes a {@code float} value to the packet.<br>
+	 * This method converts the {@code float} to its raw {@code int} bits and writes them.
+	 * @param value The {@code float} value to write.
 	 */
 	public void writeFloat(float value)
 	{
@@ -221,9 +236,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Write <b>double</b> to the packet data.<br>
-	 * 64bit double precision float (00 00 00 00 00 00 00 00)
-	 * @param value
+	 * Writes a {@code double} value to the packet.<br>
+	 * This method converts the {@code double} to its raw {@code long} bits and writes them.
+	 * @param value The {@code double} value to write.
 	 */
 	public void writeDouble(double value)
 	{
@@ -231,8 +246,8 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Can be overridden to write data after packet has initialized.<br>
-	 * Called when getSendableBytes generates data, ensures that the data are processed only once.
+	 * This method is intended to be overridden by the server implementation.<br>
+	 * It handles the final processing of the packet data.
 	 */
 	public void write()
 	{
@@ -240,9 +255,10 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Returns the byte array containing the packet's data, including the size header.<br>
-	 * This method should be called after all data has been written to the packet.
-	 * @return Byte array of the sendable packet data.
+	 * Retrieves the final byte array ready to be sent over the network.<br>
+	 * This method ensures the packet is fully written and formatted with its size header.<br>
+	 * It caches the result in {@code _sendableBytes} after the first call.
+	 * @return A {@code byte[]} containing the processed packet data.
 	 */
 	public synchronized byte[] getSendableBytes()
 	{
@@ -278,9 +294,9 @@ public abstract class SimpleWritablePacket
 	}
 	
 	/**
-	 * Gets the length of the data written to the packet, including the size header.<br>
-	 * Note that the data must be written first before calling this method.
-	 * @return The length of the data.
+	 * Returns the current length of the packet data.<br>
+	 * This value represents the current position in the internal buffer.
+	 * @return The current size of the packet as an {@code int}.
 	 */
 	public int getLength()
 	{

@@ -14,6 +14,7 @@
 		<set name="bodypart" val="lbracelet" />
 		<set name="immediate_effect" val="true" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" /> <!-- Seal Agathion -->
 			<skill id="18172" level="1" /> <!-- Joon's Magic -->

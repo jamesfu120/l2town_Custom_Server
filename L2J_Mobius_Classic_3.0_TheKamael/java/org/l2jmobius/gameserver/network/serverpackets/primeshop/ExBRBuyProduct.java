@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.enums.ExBrProductReplyType;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the response for purchasing a product from the ExBR shop.<br>
+ * It informs the client of the result based on the {@code ExBrProductReplyType}.
  * @author Gnacik, UnAfraid
  */
 public class ExBRBuyProduct extends ServerPacket
 {
 	private final int _reply;
 	
+	/**
+	 * This method creates a new {@code ExBRBuyProduct} packet.<br>
+	 * It sets the internal reply ID based on the provided type.
+	 * @param type The {@code ExBrProductReplyType} used to determine the response.
+	 */
 	public ExBRBuyProduct(ExBrProductReplyType type)
 	{
 		_reply = type.getId();

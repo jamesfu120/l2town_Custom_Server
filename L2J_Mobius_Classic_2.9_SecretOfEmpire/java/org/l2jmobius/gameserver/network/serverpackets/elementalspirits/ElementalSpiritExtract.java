@@ -26,10 +26,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the extraction of an elemental spirit.<br>
+ * It informs the client about the results of the extraction process.
  * @author JoeAlisson
  */
 public class ElementalSpiritExtract extends UpdateElementalSpiritPacket
 {
+	/**
+	 * This constructor creates a new {@code ElementalSpiritExtract} packet.<br>
+	 * It identifies the player and the specific spirit being handled.<br>
+	 * It also tracks whether the extraction was successful.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param type The {@code byte} identifier for the spirit type.
+	 * @param extracted A {@code boolean} indicating if the spirit was successfully extracted.
+	 */
 	public ElementalSpiritExtract(Player player, byte type, boolean extracted)
 	{
 		super(player, type, extracted);

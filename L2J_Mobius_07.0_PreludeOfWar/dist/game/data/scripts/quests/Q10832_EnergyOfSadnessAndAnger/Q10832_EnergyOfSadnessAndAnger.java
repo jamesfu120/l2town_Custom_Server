@@ -38,7 +38,7 @@ import quests.Q10831_UnbelievableSight.Q10831_UnbelievableSight;
 /**
  * Energy of Sadness and Anger (10832)
  * @URL https://l2wiki.com/Energy_of_Sadness_and_Anger
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10832_EnergyOfSadnessAndAnger extends Quest
 {
@@ -105,12 +105,22 @@ public class Q10832_EnergyOfSadnessAndAnger extends Quest
 			}
 			case "34056-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34056-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SOE, 5);
 				addExpAndSp(player, 22221427950L, 22221360);
 				qs.exitQuest(false, true);

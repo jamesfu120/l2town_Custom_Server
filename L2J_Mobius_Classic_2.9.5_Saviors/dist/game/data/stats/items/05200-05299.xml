@@ -85,6 +85,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5206" name="Mercenary Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Innadril/Spear/Stationary -->
@@ -96,6 +97,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5207" name="Mercenary Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Innadril/Bow/Stationary -->
@@ -107,6 +109,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5208" name="Mercenary Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Innadril/Cleric/Stationary -->
@@ -118,6 +121,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5209" name="Mercenary Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Innadril/Wizard/Stationary -->
@@ -129,6 +133,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5210" name="Mercenary Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Innadril/Sword/Mobile -->
@@ -140,6 +145,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5211" name="Mercenary Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Innadril/Spear/Mobile -->
@@ -151,6 +157,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5212" name="Mercenary Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Innadril/Bow/Mobile -->
@@ -162,6 +169,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5213" name="Mercenary Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Innadril/Cleric/Mobile -->
@@ -173,6 +181,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5214" name="Mercenary Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Innadril/Wizard/Mobile -->
@@ -184,6 +193,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5215" name="Mercenary Posting Ticket (Teleporter1)" type="EtcItem">
 		<!-- Innadril/Teleporter/Inner Castle, Guard -->
@@ -195,6 +205,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5218" name="Mercenary Posting Ticket (Teleporter2)" type="EtcItem">
 		<!-- Innadril/Teleporter/Outer Castle, Guardian -->
@@ -206,6 +217,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5219" name="Mercenary Posting Ticket (Teleporter3)" type="EtcItem">
 		<!-- Innadril/Teleporter/Inner Castle, Outer Castle -->
@@ -217,6 +229,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5220" name="Metal Hardener" type="EtcItem">
 		<!-- Sell it to a store or trade it in through the Aden Reconstruction Society for a new ingredient. -->
@@ -228,6 +241,7 @@
 		<set name="price" val="5000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5230" name="Recipe: Mithril Arrow" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Mithril Arrows. Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -242,6 +256,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5231" name="Recipe: Metal Hardener" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a Metal Hardener. Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -256,6 +271,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5232" name="White Cloth" type="EtcItem">
 		<!-- Large piece of white cloth given by Magister Hanellin. Kill Guardian Angels and Seal Angels and soak the cloth with their blood. -->
@@ -268,6 +284,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5233" name="Keshanberk*Keshanberk" type="Weapon">
 		<!-- When enchanted with a two-handed sword, two-handed blunt, or fist weapon, P. Atk. of a dualsword increases more significantly than that of a normal one-handed sword. -->
@@ -840,6 +857,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5269" name="Recipe: Greater Soulshot Compressed Package (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Soulshot Compressed Package (C-grade). Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -854,6 +872,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5270" name="Recipe: Greater Soulshot Compressed Package (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Soulshot Compressed Package (B-grade). Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -868,6 +887,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5271" name="Recipe: Greater Soulshot Compressed Package (A-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Greater Soulshot Compressed Package (A-grade). Requires Create Item - Skill Lv. 7. The success rate is 100%. -->
@@ -882,6 +902,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5273" name="Recipe: Greater Spiritshot Compressed Package (D-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Spiritshot Compressed Package (D-grade). Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -896,6 +917,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5274" name="Recipe: Greater Spiritshot Compressed Package (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Spiritshot Compressed Package (C-grade). Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -910,6 +932,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5275" name="Recipe: Greater Spiritshot Compressed Package (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Spiritshot Compressed Package (B-grade). Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -924,6 +947,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5276" name="Recipe: Greater Spiritshot Compressed Package (A-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Greater Spiritshot Compressed Package (A-grade). Requires Create Item - Skill Lv. 7. The success rate is 100%. -->
@@ -938,6 +962,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5278" name="Recipe: Greater Blessed Spiritshot Compressed Package (D-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Blessed Spiritshot Compressed Package (D-grade). Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -952,6 +977,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5279" name="Recipe: Greater Blessed Spiritshot Compressed Package (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Blessed Spiritshot Compressed Package (C-grade). Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -966,6 +992,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5280" name="Recipe: Greater Blessed Spiritshot Compressed Package (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for the Greater Blessed Spiritshot Compressed Package (B-grade). Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -980,6 +1007,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5281" name="Recipe: Greater Blessed Spiritshot Compressed Package (A-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Blessed Spiritshot Package (A-grade). Requires Create Item - Skill Lv. 7. The success rate is 100%. -->
@@ -994,6 +1022,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5283" name="Rice Cake" type="EtcItem">
 		<!-- Rice cake that restores one's HP and MP. -->

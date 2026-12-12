@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger skill by skill damage effect implementation.
+ * This class handles the logic for triggering a new skill based on damage dealt by another skill.<br>
+ * It listens for {@code OnCreatureDamageDealt} events to execute specific effects.
  * @author Nik
  */
 public class TriggerSkillBySkillDamage extends AbstractEffect
@@ -53,6 +54,12 @@ public class TriggerSkillBySkillDamage extends AbstractEffect
 	private final TargetType _targetType;
 	private final InstanceType _attackerType;
 	
+	/**
+	 * Initializes a new instance of the effect using provided parameters.<br>
+	 * This constructor extracts all necessary values from the {@code StatSet}.<br>
+	 * It sets up requirements for levels, damage, and skill IDs.
+	 * @param params The {@code StatSet} containing configuration data for this effect.
+	 */
 	public TriggerSkillBySkillDamage(StatSet params)
 	{
 		_minAttackerLevel = params.getInt("minAttackerLevel", 1);
@@ -66,21 +73,45 @@ public class TriggerSkillBySkillDamage extends AbstractEffect
 		_attackerType = params.getEnum("attackerType", InstanceType.class, InstanceType.Creature);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It registers a listener to handle damage events for the target creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_DAMAGE_DEALT, (OnCreatureDamageDealt event) -> onAttackEvent(event), this));
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the damage listener from the {@code effected} creature.<br>
+	 * This ensures that no further damage events are processed for this specific effect.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_DAMAGE_DEALT, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * Handles the logic for triggering a skill when an attack deals damage.<br>
+	 * This method checks if the attacker meets specific level and type requirements.<br>
+	 * It also verifies that the damage exceeds the minimum threshold and passes a random chance check.<br>
+	 * If all conditions are met, it triggers the specified skill on a valid target.
+	 * @param event The {@code OnCreatureDamageDealt} event containing attack details.
+	 */
 	private void onAttackEvent(OnCreatureDamageDealt event)
 	{
-		if (event.isDamageOverTime() || (_chance == 0) || ((_skill.getSkillId() == 0) || (_skill.getSkillLevel() == 0)) || (_attackSkill.getSkillId() == 0))
+		final int skillId = _skill.getSkillId();
+		if (event.isDamageOverTime() || (_chance == 0) || ((skillId == 0) || (_skill.getSkillLevel() == 0)) || (_attackSkill.getSkillId() == 0))
 		{
 			return;
 		}
@@ -107,7 +138,8 @@ public class TriggerSkillBySkillDamage extends AbstractEffect
 			return;
 		}
 		
-		if ((event.getAttacker().getLevel() < _minAttackerLevel) || (event.getAttacker().getLevel() > _maxAttackerLevel))
+		final int attackerLevel = event.getAttacker().getLevel();
+		if ((attackerLevel < _minAttackerLevel) || (attackerLevel > _maxAttackerLevel))
 		{
 			return;
 		}
@@ -132,10 +164,10 @@ public class TriggerSkillBySkillDamage extends AbstractEffect
 		{
 			if (_skillLevelScaleTo > 0)
 			{
-				final BuffInfo buffInfo = target.asCreature().getEffectList().getBuffInfoBySkillId(_skill.getSkillId());
+				final BuffInfo buffInfo = target.asCreature().getEffectList().getBuffInfoBySkillId(skillId);
 				if (buffInfo != null)
 				{
-					triggerSkill = SkillData.getInstance().getSkill(_skill.getSkillId(), Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
+					triggerSkill = SkillData.getInstance().getSkill(skillId, Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
 				}
 			}
 			

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a user enters an ex-prison.<br>
+ * It handles the necessary synchronization for the player's transition into the prison area.
  * @author Fakee
  */
 public class ExPrisonUserEnter extends ServerPacket
 {
 	private final int _prisonType;
 	
+	/**
+	 * This method creates a new {@code ExPrisonUserEnter} packet.<br>
+	 * It sets the type of the prison for the user.
+	 * @param prisonType The unique identifier for the prison type.
+	 */
 	public ExPrisonUserEnter(int prisonType)
 	{
 		_prisonType = prisonType;

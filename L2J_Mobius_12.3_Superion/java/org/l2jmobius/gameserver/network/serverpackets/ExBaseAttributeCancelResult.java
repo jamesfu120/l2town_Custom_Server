@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to confirm the result of an {@code ExBaseAttributeCancel} action.<br>
+ * It informs the player whether their request to cancel a base attribute was successful.
  * @author JIV
  */
 public class ExBaseAttributeCancelResult extends ServerPacket
@@ -28,6 +30,12 @@ public class ExBaseAttributeCancelResult extends ServerPacket
 	private final int _objId;
 	private final byte _attribute;
 	
+	/**
+	 * This constructor creates a new {@code ExBaseAttributeCancelResult} packet.<br>
+	 * It stores the unique identifier and the specific attribute to be cancelled.
+	 * @param objId The unique ID of the object.
+	 * @param attribute The byte value representing the attribute.
+	 */
 	public ExBaseAttributeCancelResult(int objId, byte attribute)
 	{
 		_objId = objId;

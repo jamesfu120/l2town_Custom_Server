@@ -51,11 +51,11 @@ public class Q00353_PowerOfDarkness extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31044-04.htm"))
+		if (event.equals("31044-04.htm") && st.isCreated() && (player.getLevel() >= 55))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31044-08.htm"))
+		else if (event.equals("31044-08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

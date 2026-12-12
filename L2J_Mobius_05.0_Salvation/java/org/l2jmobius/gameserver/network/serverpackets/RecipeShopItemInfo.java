@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about an item available in a recipe shop.<br>
+ * It is sent to the client to display specific details for crafting recipes.
  * @author Mobius
  */
 public class RecipeShopItemInfo extends ServerPacket
@@ -36,6 +38,15 @@ public class RecipeShopItemInfo extends ServerPacket
 	private final long _manufacturePrice;
 	private final long _offeringMaximumAdena;
 	
+	/**
+	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
+	 * This constructor initializes the data for an item manufactured by a player.
+	 * @param manufacturer The {@code Player} who created the item.
+	 * @param recipeId The unique identifier for the crafting recipe.
+	 * @param success Whether the manufacturing process was successful.
+	 * @param manufacturePrice The cost required to manufacture the item.
+	 * @param offeringMaximumAdena The maximum amount of adena offered for the item.
+	 */
 	public RecipeShopItemInfo(Player manufacturer, int recipeId, boolean success, long manufacturePrice, long offeringMaximumAdena)
 	{
 		_manufacturer = manufacturer;
@@ -45,6 +56,14 @@ public class RecipeShopItemInfo extends ServerPacket
 		_offeringMaximumAdena = offeringMaximumAdena;
 	}
 	
+	/**
+	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
+	 * This constructor is used when the success status is not applicable.
+	 * @param manufacturer The {@code Player} who created the item.
+	 * @param recipeId The unique identifier for the recipe.
+	 * @param manufacturePrice The cost required to manufacture the item.
+	 * @param offeringMaximumAdena The maximum amount of adena offered for the item.
+	 */
 	public RecipeShopItemInfo(Player manufacturer, int recipeId, long manufacturePrice, long offeringMaximumAdena)
 	{
 		_manufacturer = manufacturer;

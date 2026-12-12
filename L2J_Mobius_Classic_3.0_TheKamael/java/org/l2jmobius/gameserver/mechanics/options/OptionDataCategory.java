@@ -22,6 +22,9 @@ import java.util.Map.Entry;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
+ * This class defines categories for grouping different game mechanics options.<br>
+ * It helps organize configuration data into logical sets for easier management.<br>
+ * Use {@code OptionDataCategory} to classify various server-side settings.
  * @author Pere
  */
 public class OptionDataCategory
@@ -29,12 +32,24 @@ public class OptionDataCategory
 	private final Map<Options, Double> _options;
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code OptionDataCategory} instance.<br>
+	 * This constructor initializes the category with specific options and a trigger chance.
+	 * @param options A {@code Map} containing {@code Options} keys and their corresponding {@code Double} values.
+	 * @param chance The probability value used to determine if this category is selected.
+	 */
 	public OptionDataCategory(Map<Options, Double> options, double chance)
 	{
 		_options = options;
 		_chance = chance;
 	}
 	
+	/**
+	 * Selects a random option from the available categories.<br>
+	 * This method uses {@code Rnd.nextDouble()} to determine the result.<br>
+	 * It ensures that a valid {@code Options} value is always returned.
+	 * @return The randomly selected {@code Options} object.
+	 */
 	Options getRandomOptions()
 	{
 		Options result = null;
@@ -56,6 +71,11 @@ public class OptionDataCategory
 		return result;
 	}
 	
+	/**
+	 * Retrieves the probability value for this category.<br>
+	 * This value represents the likelihood of an option being selected.
+	 * @return The chance as a {@code double}.
+	 */
 	public double getChance()
 	{
 		return _chance;

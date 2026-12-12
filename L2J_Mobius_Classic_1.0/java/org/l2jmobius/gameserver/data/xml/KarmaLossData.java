@@ -31,6 +31,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 
 /**
+ * This class handles the loading and parsing of karma loss configuration from XML files.<br>
+ * It defines how much karma is lost during specific game events or actions.
  * @author Mobius
  */
 public class KarmaLossData implements IXmlReader
@@ -39,11 +41,21 @@ public class KarmaLossData implements IXmlReader
 	
 	private final double[] _levelModifiers = new double[PlayerConfig.PLAYER_MAXIMUM_LEVEL];
 	
+	/**
+	 * Constructs a new {@code KarmaLossData} object.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the data required for karma loss calculations.
+	 */
 	protected KarmaLossData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the karma loss data from the configuration file.<br>
+	 * This method initializes the {@code _levelModifiers} array with a default value of {@code 1d}.<br>
+	 * It then parses the specific XML file located at {@code data/stats/players/karmaLoss.xml}.
+	 */
 	@Override
 	public void load()
 	{
@@ -52,6 +64,12 @@ public class KarmaLossData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + (_levelModifiers.length - 1) + " modifiers.");
 	}
 	
+	/**
+	 * This method reads karma loss modifiers from an XML file.<br>
+	 * It populates the internal level modifier array based on the provided data.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} object representing the source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -69,10 +87,11 @@ public class KarmaLossData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the karma modifier for a given level.<br>
-	 * This modifier is used to calculate the amount of karma lost upon death for players at the specified level.
-	 * @param level the level for which the karma modifier is requested
-	 * @return the {@code double} modifier associated with the specified level, used to calculate karma loss
+	 * Retrieves the karma loss modifier for a specific player level.<br>
+	 * If the requested {@code level} exceeds {@code PlayerConfig.PLAYER_MAXIMUM_LEVEL},<br>
+	 * it returns the modifier for the highest possible level.
+	 * @param level The character level to check.
+	 * @return The double value of the karma loss modifier.
 	 */
 	public double getModifier(int level)
 	{
@@ -85,6 +104,11 @@ public class KarmaLossData implements IXmlReader
 		return _levelModifiers[level];
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code KarmaLossData}.<br>
+	 * Use this method to access the shared data for karma loss.
+	 * @return The global instance of {@code KarmaLossData}.
+	 */
 	public static KarmaLossData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

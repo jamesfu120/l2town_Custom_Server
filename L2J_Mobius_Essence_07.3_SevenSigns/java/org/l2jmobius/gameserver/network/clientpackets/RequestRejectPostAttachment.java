@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExChangePostState;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to reject an attachment in a post.<br>
+ * This packet is used when a player chooses not to include an item or object with their mail.
  * @author Migi, DS, Mobius
  */
 public class RequestRejectPostAttachment extends ClientPacket

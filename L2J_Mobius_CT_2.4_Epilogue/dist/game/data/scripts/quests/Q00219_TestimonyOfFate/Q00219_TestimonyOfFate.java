@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00219_TestimonyOfFate;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Testimony Of Fate (219)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00219_TestimonyOfFate extends Quest
 {
@@ -158,7 +162,7 @@ public class Q00219_TestimonyOfFate extends Quest
 			{
 				if (hasQuestItems(player, REVELATIONS_MANUSCRIPT))
 				{
-					takeItems(player, REVELATIONS_MANUSCRIPT, 1);
+					takeItems(player, REVELATIONS_MANUSCRIPT, -1);
 					giveItems(player, KAIRAS_RECOMMENDATION, 1);
 					qs.setCond(15, true);
 					htmltext = event;
@@ -169,7 +173,7 @@ public class Q00219_TestimonyOfFate extends Quest
 			{
 				if (hasQuestItems(player, ALDERS_SKULL2))
 				{
-					takeItems(player, ALDERS_SKULL2, 1);
+					takeItems(player, ALDERS_SKULL2, -1);
 					giveItems(player, ALDERS_RECEIPT, 1);
 					qs.setCond(12, true);
 					htmltext = event;
@@ -180,7 +184,7 @@ public class Q00219_TestimonyOfFate extends Quest
 			{
 				if (hasQuestItems(player, THIFIELLS_LETTER))
 				{
-					takeItems(player, THIFIELLS_LETTER, 1);
+					takeItems(player, THIFIELLS_LETTER, -1);
 					giveItems(player, ARKENIAS_NOTE, 1);
 					qs.setCond(17, true);
 					htmltext = event;
@@ -191,9 +195,9 @@ public class Q00219_TestimonyOfFate extends Quest
 			{
 				if (hasQuestItems(player, ARKENIAS_NOTE, RED_FAIRY_DUST, BLIGHT_TREANT_SAP))
 				{
-					takeItems(player, ARKENIAS_NOTE, 1);
-					takeItems(player, RED_FAIRY_DUST, 1);
-					takeItems(player, BLIGHT_TREANT_SAP, 1);
+					takeItems(player, ARKENIAS_NOTE, -1);
+					takeItems(player, RED_FAIRY_DUST, -1);
+					takeItems(player, BLIGHT_TREANT_SAP, -1);
 					giveItems(player, ARKENIAS_LETTER, 1);
 					qs.setCond(18, true);
 					htmltext = event;
@@ -229,7 +233,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(killer, METHEUSS_FUNERAL_JAR) && !hasQuestItems(killer, KASANDRAS_REMAINS))
 					{
-						takeItems(killer, METHEUSS_FUNERAL_JAR, 1);
+						takeItems(killer, METHEUSS_FUNERAL_JAR, -1);
 						giveItems(killer, KASANDRAS_REMAINS, 1);
 						qs.setCond(3, true);
 					}
@@ -242,7 +246,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(killer, IXIAS_LIST) && (getQuestItemsCount(killer, NIGHTSHADE_ROOT) < 10))
 					{
-						if (getQuestItemsCount(killer, NIGHTSHADE_ROOT) == 9)
+						if (getQuestItemsCount(killer, NIGHTSHADE_ROOT) >= 9)
 						{
 							giveItems(killer, NIGHTSHADE_ROOT, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -263,7 +267,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(killer, IXIAS_LIST) && (getQuestItemsCount(killer, MEDUSAS_ICHOR) < 10))
 					{
-						if (getQuestItemsCount(killer, MEDUSAS_ICHOR) == 9)
+						if (getQuestItemsCount(killer, MEDUSAS_ICHOR) >= 9)
 						{
 							giveItems(killer, MEDUSAS_ICHOR, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -285,7 +289,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(killer, IXIAS_LIST) && (getQuestItemsCount(killer, TYRANTS_BLOOD) < 10))
 					{
-						if (getQuestItemsCount(killer, TYRANTS_BLOOD) == 9)
+						if (getQuestItemsCount(killer, TYRANTS_BLOOD) >= 9)
 						{
 							giveItems(killer, TYRANTS_BLOOD, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -306,7 +310,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(killer, IXIAS_LIST) && (getQuestItemsCount(killer, DEAD_SEEKER_DUNG) < 10))
 					{
-						if (getQuestItemsCount(killer, DEAD_SEEKER_DUNG) == 9)
+						if (getQuestItemsCount(killer, DEAD_SEEKER_DUNG) >= 9)
 						{
 							giveItems(killer, DEAD_SEEKER_DUNG, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -327,7 +331,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(killer, IXIAS_LIST) && (getQuestItemsCount(killer, MARSH_SPIDER_FLUIDS) < 10))
 					{
-						if (getQuestItemsCount(killer, MARSH_SPIDER_FLUIDS) == 9)
+						if (getQuestItemsCount(killer, MARSH_SPIDER_FLUIDS) >= 9)
 						{
 							giveItems(killer, MARSH_SPIDER_FLUIDS, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -444,7 +448,7 @@ public class Q00219_TestimonyOfFate extends Quest
 					}
 					else if (hasQuestItems(player, ALDERS_SKULL1))
 					{
-						takeItems(player, ALDERS_SKULL1, 1);
+						takeItems(player, ALDERS_SKULL1, -1);
 						giveItems(player, ALDERS_SKULL2, 1);
 						addSpawn(ALDERS_SPIRIT, 78977, 149036, -3597, 0, false, 200000, false);
 						qs.setCond(10, true);
@@ -480,7 +484,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(player, KAIRAS_LETTER))
 					{
-						takeItems(player, KAIRAS_LETTER, 1);
+						takeItems(player, KAIRAS_LETTER, -1);
 						giveItems(player, METHEUSS_FUNERAL_JAR, 1);
 						qs.setCond(2, true);
 						htmltext = "30614-01.html";
@@ -491,7 +495,7 @@ public class Q00219_TestimonyOfFate extends Quest
 					}
 					else if (hasQuestItems(player, KASANDRAS_REMAINS) && !hasQuestItems(player, METHEUSS_FUNERAL_JAR))
 					{
-						takeItems(player, KASANDRAS_REMAINS, 1);
+						takeItems(player, KASANDRAS_REMAINS, -1);
 						giveItems(player, HERBALISM_TEXTBOOK, 1);
 						qs.setCond(4, true);
 						htmltext = "30614-03.html";
@@ -503,7 +507,7 @@ public class Q00219_TestimonyOfFate extends Quest
 					}
 					else if (hasQuestItems(player, BELLADONNA))
 					{
-						takeItems(player, BELLADONNA, 1);
+						takeItems(player, BELLADONNA, -1);
 						giveItems(player, ALDERS_SKULL1, 1);
 						qs.setCond(9, true);
 						htmltext = "30614-05.html";
@@ -518,7 +522,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(player, HERBALISM_TEXTBOOK))
 					{
-						takeItems(player, HERBALISM_TEXTBOOK, 1);
+						takeItems(player, HERBALISM_TEXTBOOK, -1);
 						giveItems(player, IXIAS_LIST, 1);
 						qs.setCond(6, true);
 						htmltext = "30463-01.html";
@@ -527,7 +531,7 @@ public class Q00219_TestimonyOfFate extends Quest
 					{
 						if ((getQuestItemsCount(player, MEDUSAS_ICHOR) >= 10) && (getQuestItemsCount(player, MARSH_SPIDER_FLUIDS) >= 10) && (getQuestItemsCount(player, DEAD_SEEKER_DUNG) >= 10) && (getQuestItemsCount(player, TYRANTS_BLOOD) >= 10) && (getQuestItemsCount(player, NIGHTSHADE_ROOT) >= 10))
 						{
-							takeItems(player, IXIAS_LIST, 1);
+							takeItems(player, IXIAS_LIST, -1);
 							takeItems(player, MEDUSAS_ICHOR, -1);
 							takeItems(player, MARSH_SPIDER_FLUIDS, -1);
 							takeItems(player, DEAD_SEEKER_DUNG, -1);
@@ -572,7 +576,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(player, ALDERS_RECEIPT))
 					{
-						takeItems(player, ALDERS_RECEIPT, 1);
+						takeItems(player, ALDERS_RECEIPT, -1);
 						giveItems(player, REVELATIONS_MANUSCRIPT, 1);
 						qs.setCond(13, true);
 						htmltext = "30210-01.html";
@@ -587,7 +591,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				{
 					if (hasQuestItems(player, KAIRAS_RECOMMENDATION))
 					{
-						takeItems(player, KAIRAS_RECOMMENDATION, 1);
+						takeItems(player, KAIRAS_RECOMMENDATION, -1);
 						giveItems(player, PALUS_CHARM, 1);
 						giveItems(player, THIFIELLS_LETTER, 1);
 						qs.setCond(16, true);
@@ -605,9 +609,9 @@ public class Q00219_TestimonyOfFate extends Quest
 						}
 						else if (hasQuestItems(player, ARKENIAS_LETTER))
 						{
-							giveAdena(player, 247708, true);
+							giveAdena(player, 123854, true);
 							giveItems(player, MARK_OF_FATE, 1);
-							addExpAndSp(player, 1365470, 91124);
+							addExpAndSp(player, 682735, 45562);
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
 							htmltext = "30358-04.html";
@@ -660,7 +664,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						}
 						else if (!hasQuestItems(player, RED_FAIRY_DUST) && hasQuestItems(player, PIXY_GARNET, GRANDISS_SKULL, KARUL_BUGBEAR_SKULL, BREKA_OVERLORD_SKULL, LETO_OVERLORD_SKULL))
 						{
-							takeItems(player, PIXY_GARNET, 1);
+							takeItems(player, PIXY_GARNET, -1);
 							takeItems(player, GRANDISS_SKULL, 1);
 							takeItems(player, KARUL_BUGBEAR_SKULL, 1);
 							takeItems(player, BREKA_OVERLORD_SKULL, 1);
@@ -689,7 +693,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						}
 						else if (hasQuestItems(player, TIMIRIRAN_SEED, BLACK_WILLOW_LEAF) && !hasQuestItems(player, BLIGHT_TREANT_SAP))
 						{
-							takeItems(player, TIMIRIRAN_SEED, 1);
+							takeItems(player, TIMIRIRAN_SEED, -1);
 							takeItems(player, BLACK_WILLOW_LEAF, 1);
 							giveItems(player, BLIGHT_TREANT_SAP, 1);
 							htmltext = "31850-04.html";

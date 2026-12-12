@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Nevit's Herald AI.
+ * This class defines the artificial intelligence behavior for {@code NevitsHerald}.<br>
+ * It handles the logic and actions performed by this specific NPC script.
  * @author Sacrifice, Mobius
  */
 public class NevitsHerald extends Script
@@ -68,6 +69,10 @@ public class NevitsHerald extends Script
 	// Skill
 	private static final SkillHolder FALL_OF_THE_DRAGON = new SkillHolder(23312, 1);
 	
+	/**
+	 * Private constructor for the {@code NevitsHerald} class.<br>
+	 * This constructor initializes the required script IDs and NPC data.
+	 */
 	private NevitsHerald()
 	{
 		addFirstTalkId(NEVITS_HERALD);
@@ -76,12 +81,14 @@ public class NevitsHerald extends Script
 		addKillId(ANTHARAS, VALAKAS);
 	}
 	
-	@Override
-	public String onFirstTalk(Npc npc, Player player)
-	{
-		return "4326.htm";
-	}
-	
+	/**
+	 * Handles specific events for the Nevit's Herald NPC.<br>
+	 * This method processes actions like buffing, text spamming, and despawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -98,25 +105,58 @@ public class NevitsHerald extends Script
 				npc.doCast(FALL_OF_THE_DRAGON.getSkill());
 			}
 		}
-		else if (event.equalsIgnoreCase("text_spam"))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Nevit's Herald NPC.<br>
+	 * This method processes text spamming and despawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("text_spam"))
 		{
 			npc.broadcastSay(ChatType.SHOUT, SPAM[getRandom(0, SPAM.length - 1)]);
-			startQuestTimer("text_spam", 60000, npc, null);
+			startScriptTimer("text_spam", 60000, npc);
 		}
 		else if (event.equalsIgnoreCase("despawn"))
 		{
 			for (Npc spawn : SPAWNS)
 			{
-				cancelQuestTimer("text_spam", spawn, null);
+				cancelScriptTimer("text_spam", spawn);
 				spawn.deleteMe();
 			}
 			
 			SPAWNS.clear();
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an {@code Npc}.<br>
+	 * This method is triggered when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} instance that was interacted with.
+	 * @param player The {@code Player} instance who initiated the talk.
+	 * @return A {@code String} representing the ID of the HTML file to display.
+	 */
+	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		return "4326.htm";
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It sends a global screen message to all online players.<br>
+	 * It also handles the spawning of new heralds if none exist.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -145,14 +185,19 @@ public class NevitsHerald extends Script
 			for (Location loc : NEVITS_HERALD_LOC)
 			{
 				final Npc herald = addSpawn(NEVITS_HERALD, loc, false, 0);
-				startQuestTimer("text_spam", 3000, herald, null);
+				startScriptTimer("text_spam", 3000, herald);
 				SPAWNS.add(herald);
 			}
 			
-			startQuestTimer("despawn", 14400000, null, null);
+			startScriptTimer("despawn", 14400000);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code NevitsHerald} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new NevitsHerald();

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class acts as a data container for the level of a {@code HeroBook}.<br>
+ * It stores information related to the progression and requirements of specific hero books.
  * @author Index
  */
 public class HeroBookLevelHolder
@@ -36,6 +38,15 @@ public class HeroBookLevelHolder
 	private final Set<SkillHolder> _skills;
 	private final long _commission;
 	
+	/**
+	 * Creates a new {@code HeroBookLevelHolder} instance.<br>
+	 * This constructor initializes the level, experience, items, skills, and commission.
+	 * @param level The current level of the hero book.
+	 * @param exp The current experience points of the hero book.
+	 * @param items A set of {@code ItemHolder} objects associated with this level.
+	 * @param skills A set of {@code SkillHolder} objects associated with this level.
+	 * @param commission The commission value for this hero book level.
+	 */
 	public HeroBookLevelHolder(int level, int exp, Set<ItemHolder> items, Set<SkillHolder> skills, long commission)
 	{
 		_level = level;
@@ -45,26 +56,49 @@ public class HeroBookLevelHolder
 		_commission = commission;
 	}
 	
+	/**
+	 * Retrieves the current level of the hero book.<br>
+	 * This value is stored in the {@code _level} field.
+	 * @return The integer level of the hero book.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the current experience points. <br>
+	 * This value represents the progress made toward the next level.
+	 * @return The current amount of {@code exp}.
+	 */
 	public int getExp()
 	{
 		return _exp;
 	}
 	
+	/**
+	 * Retrieves the set of items associated with this level.
+	 * @return a {@code Set} of {@code ItemHolder} objects.
+	 */
 	public Set<ItemHolder> getItems()
 	{
 		return _items;
 	}
 	
+	/**
+	 * Retrieves the set of skills associated with this hero book level.
+	 * @return a {@code Set} containing all {@code SkillHolder} objects.
+	 */
 	public Set<SkillHolder> getSkills()
 	{
 		return _skills;
 	}
 	
+	/**
+	 * Retrieves the commission value for this hero book level.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The current commission amount.
+	 */
 	public long getCommission()
 	{
 		return _commission;

@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SoulType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the {@code SoulSaved} condition is met for a skill.<br>
+ * This condition verifies that the required soul has been successfully saved.
  * @author UnAfraid
  */
 public class SoulSavedSkillCondition implements ISkillCondition
@@ -31,12 +33,26 @@ public class SoulSavedSkillCondition implements ISkillCondition
 	private final SoulType _type;
 	private final int _amount;
 	
+	/**
+	 * Creates a new {@code SoulSavedSkillCondition} using the provided statistics.<br>
+	 * This constructor extracts the required amount from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the skill configuration.
+	 */
 	public SoulSavedSkillCondition(StatSet params)
 	{
 		_type = params.getEnum("type", SoulType.class, SoulType.LIGHT);
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the requirements to use a specific {@code skill}.<br>
+	 * The {@code caster} must be a player.<br>
+	 * The player must have enough charged souls to meet the required amount.
+	 * @param caster The entity attempting to cast the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

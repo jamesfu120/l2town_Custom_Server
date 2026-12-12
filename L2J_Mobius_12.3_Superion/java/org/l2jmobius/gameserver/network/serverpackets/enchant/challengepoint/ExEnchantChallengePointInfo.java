@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a server packet containing information about the {@code ChallengePoint} for an enchanted item.<br>
+ * It is used to synchronize the current challenge point status with the client.
  * @author Serenitty
  */
 public class ExEnchantChallengePointInfo extends ServerPacket
 {
 	private final ChallengePointInfoHolder[] _challengeinfo;
 	
+	/**
+	 * Creates a new {@code ExEnchantChallengePointInfo} packet for a specific player.<br>
+	 * This constructor initializes the challenge point data from the {@code Player}.
+	 * @param player The {@code Player} object used to retrieve challenge information.
+	 */
 	public ExEnchantChallengePointInfo(Player player)
 	{
 		_challengeinfo = player.getChallengeInfo().initializeChallengePoints();

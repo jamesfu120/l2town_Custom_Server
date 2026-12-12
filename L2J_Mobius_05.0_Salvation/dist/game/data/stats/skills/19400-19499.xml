@@ -114,7 +114,8 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>696</effectPoint>
 		<isMagic>4</isMagic>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<effects>
 			<effect name="CallSkill">
 				<skillId>19403</skillId> <!-- Elemental Harmony -->
@@ -140,11 +141,17 @@
 			<value level="4">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">483</value>
-			<value level="2">495</value>
-			<value level="3">507</value>
-			<value level="4">519</value>
+			<value level="1">393</value>
+			<value level="2">404</value>
+			<value level="3">414</value>
+			<value level="4">425</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">90</value>
+			<value level="2">91</value>
+			<value level="3">93</value>
+			<value level="4">94</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -191,7 +198,8 @@
 			<value level="3">103</value>
 			<value level="4">105</value>
 		</magicLevel>
-		<mpConsume>72</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -213,7 +221,7 @@
 		<!-- Level 3: Increases M. Atk. by 50%, P. Defense by 50% and M. Critical Rate by 50%. -->
 		<icon>icon.skill11034</icon>
 		<operateType>T</operateType>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="MagicalAttack">
 				<amount>
@@ -247,7 +255,7 @@
 		<icon>icon.skill11065</icon>
 		<operateType>T</operateType>
 		<abnormalVisualEffect>MP_SHIELD</abnormalVisualEffect>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="DamageShield">
@@ -277,6 +285,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="MagicalDefence">
 				<amount>-50</amount>
@@ -628,7 +637,8 @@
 		<hitTime>4000</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>103</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CallLearnedSkill">
@@ -659,7 +669,8 @@
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
 		<magicLevel>101</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CallLearnedSkill">
@@ -687,7 +698,8 @@
 		<hitTime>4000</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>101</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CallLearnedSkill">
@@ -715,7 +727,8 @@
 		<hitTime>4000</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>101</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CallLearnedSkill">
@@ -742,7 +755,8 @@
 		<hitTime>4000</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>99</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CallLearnedSkill">
@@ -1285,7 +1299,8 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>252</mpConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 		<effects>
 			<effect name="ManaHealPercent">
@@ -1302,7 +1317,8 @@
 		<operateType>A1</operateType>
 		<effectPoint>696</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>252</mpConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 	</skill>
 	<skill id="19430" toLevel="11" name="Resonant Halo">
 		<!-- Level 1: P. Atk. +300 and Atk. Spd. +5% and allows casting Radiant Crash/ Resolving Bash in AoE, which increases MP Consumption by 35%. -->
@@ -2058,17 +2074,17 @@
 			<value level="11">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">50</value>
-			<value level="2">51</value>
-			<value level="3">53</value>
-			<value level="4">55</value>
-			<value level="5">57</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">62</value>
-			<value level="9">64</value>
-			<value level="10">66</value>
-			<value level="11">68</value>
+			<value level="1">130</value>
+			<value level="2">132</value>
+			<value level="3">136</value>
+			<value level="4">142</value>
+			<value level="5">146</value>
+			<value level="6">150</value>
+			<value level="7">156</value>
+			<value level="8">160</value>
+			<value level="9">164</value>
+			<value level="10">168</value>
+			<value level="11">172</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
 		<conditions>
@@ -2257,18 +2273,31 @@
 			<value level="11">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">550</value>
-			<value level="2">558</value>
-			<value level="3">612</value>
-			<value level="4">666</value>
-			<value level="5">720</value>
-			<value level="6">774</value>
-			<value level="7">828</value>
-			<value level="8">876</value>
-			<value level="9">924</value>
-			<value level="10">972</value>
-			<value level="11">1020</value>
+			<value level="1">490</value>
+			<value level="2">496</value>
+			<value level="3">544</value>
+			<value level="4">592</value>
+			<value level="5">640</value>
+			<value level="6">688</value>
+			<value level="7">736</value>
+			<value level="8">784</value>
+			<value level="9">832</value>
+			<value level="10">880</value>
+			<value level="11">928</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">60</value>
+			<value level="2">62</value>
+			<value level="3">68</value>
+			<value level="4">74</value>
+			<value level="5">80</value>
+			<value level="6">86</value>
+			<value level="7">92</value>
+			<value level="8">92</value>
+			<value level="9">92</value>
+			<value level="10">92</value>
+			<value level="11">92</value>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
 		<conditions>
@@ -2359,7 +2388,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>180</mpConsume>
+		<mpConsume>148</mpConsume>
+		<mpInitialConsume>37</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -2387,7 +2417,8 @@
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic>
 		<magicLevel>101</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CallLearnedSkill">
@@ -2478,7 +2509,8 @@
 		<hitTime>3000</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>89</magicLevel>
-		<mpConsume>916</mpConsume>
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2755,7 +2787,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2822,7 +2855,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -2899,7 +2933,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -3101,7 +3136,8 @@
 		<isMagic>22</isMagic>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<conditions>
 			<condition name="OpExistNpc">
 				<npcIds>

@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.fishing;
 
+/**
+ * Defines the various reasons why a fishing action can be terminated.<br>
+ * This enum is used by {@code Fishing} to determine how the fishing process ends.
+ */
 public enum FishingEndReason
 {
 	LOSE(0),
@@ -28,11 +32,21 @@ public enum FishingEndReason
 	
 	private final int _reason;
 	
+	/**
+	 * Creates a new {@code FishingEndReason} instance.<br>
+	 * This constructor sets the internal reason value.
+	 * @param reason The integer code representing why the fishing ended.
+	 */
 	FishingEndReason(int reason)
 	{
 		_reason = reason;
 	}
 	
+	/**
+	 * Retrieves the internal numeric code for the fishing end reason.<br>
+	 * This value corresponds to the {@code _reason} field.
+	 * @return The integer representation of the {@code FishingEndReason}.
+	 */
 	public int getReason()
 	{
 		return _reason;

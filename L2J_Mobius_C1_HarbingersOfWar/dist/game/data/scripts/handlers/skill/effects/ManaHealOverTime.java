@@ -21,27 +21,40 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Heal Over Time effect implementation.
+ * This class handles the {@code ManaHealOverTime} effect.<br>
+ * It restores mana to a target creature over a period of time.
  */
 public class ManaHealOverTime extends AbstractEffect
 {
 	private final double _power;
 	
-	public ManaHealOverTime(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ManaHealOverTime(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * This method handles the periodic execution of the effect.<br>
+	 * It checks if the {@code effected} creature is alive and has room for more mana.<br>
+	 * If conditions are met, it updates the current mana based on the effect power.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the effect should continue, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{

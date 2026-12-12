@@ -19,13 +19,11 @@ package custom.events.Race;
 import java.io.File;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.util.IXmlReader;
@@ -41,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for race-related events within the game.<br>
+ * It manages specific behaviors and interactions triggered by these custom events.
  * @author Gnacik
  */
 public class Race extends Event
@@ -53,9 +53,6 @@ public class Race extends Event
 	
 	// Player list
 	private final Set<Player> _players = ConcurrentHashMap.newKeySet();
-	
-	// Event Task
-	ScheduledFuture<?> _eventTask = null;
 	
 	// Event state
 	private static boolean _isactive = false;
@@ -85,9 +82,9 @@ public class Race extends Event
 		"Floran fort gate"
 	};
 	
-	// @formatter:off
 	private static final int[][] _coords =
 	{
+		// @formatter:off
 		// x, y, z, heading
 		{ 39177, 144345, -3650, 0 },
 		{ 22294, 155892, -2950, 0 },
@@ -101,9 +98,13 @@ public class Race extends Event
 		{ 1461, 30 }, // Crystal A-Grade
 		{ 1462, 20 }, // Crystal S-Grade
 		{ 1538, 10 }, // Blessed Scroll of Escape
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the {@code Race} event.<br>
+	 * Registers the required NPCs and loads the configuration data.
+	 */
 	private Race()
 	{
 		addStartNpc(START_NPC);
@@ -116,6 +117,10 @@ public class Race extends Event
 		loadConfig();
 	}
 	
+	/**
+	 * Loads the configuration for this event from an XML file.<br>
+	 * It parses the data and schedules the events based on the defined patterns.
+	 */
 	private void loadConfig()
 	{
 		new IXmlReader()
@@ -147,7 +152,7 @@ public class Race extends Event
 								params.set("Name", name);
 								params.set("SchedulingPattern", pattern);
 								final long delay = schedulingPattern.getDelayToNextFromNow();
-								getTimers().addTimer("Schedule" + count.incrementAndGet(), params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
+								startScriptTimer("Schedule" + count.incrementAndGet(), params, delay + 5000); // Added 5 seconds to prevent overlapping.
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
@@ -158,6 +163,15 @@ public class Race extends Event
 		}.load();
 	}
 	
+	/**
+	 * Handles logic when a timer event is triggered.<br>
+	 * This method checks if the {@code event} name starts with {@code Schedule}.<br>
+	 * If it does, it starts the event and adds a new timer to the schedule.
+	 * @param event The name of the event being processed.
+	 * @param params The parameters associated with the event.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
@@ -166,11 +180,33 @@ public class Race extends Event
 			eventStart(null);
 			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
 			final long delay = schedulingPattern.getDelayToNextFromNow();
-			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
+			startScriptTimer(event, params, delay + 5000); // Added 5 seconds to prevent overlapping.
 			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+		}
+		
+		switch (event)
+		{
+			case "START_RACE":
+			{
+				StartRace();
+				break;
+			}
+			case "TIME_UP":
+			{
+				timeUp();
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * Starts the race event if it is not already active.<br>
+	 * Checks if the custom NPC table is enabled before proceeding.<br>
+	 * Initializes the player list and spawns the manager NPC.<br>
+	 * Broadcasts a start message to all online players.
+	 * @param eventMaker The {@code Player} who initiated the event.
+	 * @return {@code true} if the event started successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean eventStart(Player eventMaker)
 	{
@@ -183,8 +219,9 @@ public class Race extends Event
 		// Check Custom Table - we use custom NPCs.
 		if (!GeneralConfig.CUSTOM_NPC_DATA)
 		{
-			LOGGER.info(getName() + ": Event can't be started, because custom npc table is disabled!");
-			eventMaker.sendMessage("Event " + getName() + " can't be started because custom NPC table is disabled!");
+			final String name = getName();
+			LOGGER.info(name + ": Event can't be started, because custom npc table is disabled!");
+			eventMaker.sendMessage("Event " + name + " can't be started because custom NPC table is disabled!");
 			return false;
 		}
 		
@@ -199,10 +236,16 @@ public class Race extends Event
 		World.broadcastToAllOnlinePlayers("Visit Event Manager in Dion village and signup, you have " + REGISTER_TIME + " min before Race Start...");
 		
 		// Schedule Event end
-		_eventTask = ThreadPool.schedule(this::StartRace, REGISTER_TIME * 60 * 1000);
+		startScriptTimer("START_RACE", REGISTER_TIME * 60 * 1000);
 		return true;
 	}
 	
+	/**
+	 * Initializes the race event and prepares all participants.<br>
+	 * Checks if any players have signed up to join.<br>
+	 * Selects a random finish location and spawns the required NPC.<br>
+	 * Notifies online players and schedules the completion timer.
+	 */
 	protected void StartRace()
 	{
 		// Abort race if no players signup.
@@ -246,9 +289,15 @@ public class Race extends Event
 		}
 		
 		// Schedule timeup for Race.
-		_eventTask = ThreadPool.schedule(this::timeUp, RACE_TIME * 60 * 1000);
+		startScriptTimer("TIME_UP", RACE_TIME * 60 * 1000);
 	}
 	
+	/**
+	 * Stops the current race event if it is active.<br>
+	 * This method resets all internal states and clears participants.<br>
+	 * It also removes NPCs from the world and teleports players back.
+	 * @return {@code true} if the event was successfully stopped, or {@code false} if it was already inactive.
+	 */
 	@Override
 	public boolean eventStop()
 	{
@@ -263,20 +312,16 @@ public class Race extends Event
 		_isRaceStarted = false;
 		
 		// Cancel task if any.
-		if (_eventTask != null)
-		{
-			_eventTask.cancel(true);
-			_eventTask = null;
-		}
+		cancelScriptTimer("START_RACE");
+		cancelScriptTimer("TIME_UP");
 		
-		// Dismount players
-		// Teleport to event start point.
+		// Dismount players and teleport them to the event start point.
 		for (Player player : _players)
 		{
 			if (player.isOnline())
 			{
 				dismountStrider(player);
-				player.teleToLocation(_npc.getX(), _npc.getY(), _npc.getZ(), true);
+				player.teleToLocation(_npc.getX(), _npc.getY(), _npc.getZ(), 0, true);
 			}
 		}
 		
@@ -295,6 +340,14 @@ public class Race extends Event
 		return true;
 	}
 	
+	/**
+	 * Checks if a player wants to perform a specific action via a bypass command.<br>
+	 * This method handles skill changes and teleportation requests.<br>
+	 * It returns {@code true} after processing the request or showing the menu.
+	 * @param player The {@code Player} who is sending the bypass command.
+	 * @param bypass The string command sent by the player to trigger an action.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean eventBypass(Player player, String bypass)
 	{
@@ -314,6 +367,14 @@ public class Race extends Event
 		return true;
 	}
 	
+	/**
+	 * Handles specific event logic for the race system.<br>
+	 * It processes actions like transforming, signing up, and finishing the race.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} performing the action.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -352,10 +413,19 @@ public class Race extends Event
 		return null;
 	}
 	
+	/**
+	 * Determines the correct HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the race has started and whether the player is currently racing.<br>
+	 * The returned string follows a specific naming convention based on the NPC ID and race status.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file to be shown.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == START_NPC)
+		final int npcId = npc.getId();
+		if (npcId == START_NPC)
 		{
 			if (_isRaceStarted)
 			{
@@ -364,19 +434,38 @@ public class Race extends Event
 			
 			return START_NPC + "-" + isRacing(player) + ".htm";
 		}
-		else if ((npc.getId() == STOP_NPC) && _isRaceStarted)
+		else if ((npcId == STOP_NPC) && _isRaceStarted)
 		{
 			return STOP_NPC + "-" + isRacing(player) + ".htm";
 		}
 		
-		return npc.getId() + ".htm";
+		return npcId + ".htm";
 	}
 	
+	/**
+	 * Checks if a specific {@code Player} is currently participating in the race.<br>
+	 * Returns {@code 1} if the player is in the active list.<br>
+	 * Returns {@code 0} if the player is not participating.
+	 * @param player The {@code Player} to check.
+	 * @return An integer representing the participation status.
+	 */
 	private int isRacing(Player player)
 	{
 		return _players.contains(player) ? 1 : 0;
 	}
 	
+	/**
+	 * Spawns a new {@code Npc} into the world and adds it to the internal list.<br>
+	 * This method handles the creation of the entity at the specified coordinates.
+	 * @param npcId The unique identifier for the NPC type.
+	 * @param x The X coordinate for spawning.
+	 * @param y The Y coordinate for spawning.
+	 * @param z The Z coordinate for spawning.
+	 * @param heading The direction the NPC faces.
+	 * @param randomOffSet Whether to apply a random position offset.
+	 * @param despawnDelay The time in milliseconds before the NPC disappears.
+	 * @return The created {@code Npc} object, or {@code null} if spawning failed.
+	 */
 	private Npc recordSpawn(int npcId, int x, int y, int z, int heading, boolean randomOffSet, long despawnDelay)
 	{
 		final Npc npc = addSpawn(npcId, x, y, z, heading, randomOffSet, despawnDelay);
@@ -384,6 +473,12 @@ public class Race extends Event
 		return npc;
 	}
 	
+	/**
+	 * Checks if the {@code Player} is currently riding a mount.<br>
+	 * If they are not mounted, it forces them to ride a Strider.<br>
+	 * This ensures all participants use the correct mount during the race.
+	 * @param player The {@code Player} who needs to be mounted.
+	 */
 	private void mountStrider(Player player)
 	{
 		if (!player.isMounted())
@@ -392,6 +487,12 @@ public class Race extends Event
 		}
 	}
 	
+	/**
+	 * Removes the mount from a {@code Player}.<br>
+	 * This method checks if the {@code Player} is currently mounted.<br>
+	 * If they are, it calls {@code player.dismount()}.
+	 * @param player The {@code Player} to be dismounted.
+	 */
 	private void dismountStrider(Player player)
 	{
 		if (player.isMounted())
@@ -400,11 +501,23 @@ public class Race extends Event
 		}
 	}
 	
+	/**
+	 * Sends a chat message to a specific {@code Player}.<br>
+	 * The message is sent as if it came from an NPC.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param text The content of the message to be displayed.
+	 */
 	private void sendMessage(Player player, String text)
 	{
 		player.sendPacket(new CreatureSay(_npc, ChatType.WHISPER, _npc.getName(), text));
 	}
 	
+	/**
+	 * Displays the admin menu to a specific player.<br>
+	 * It loads the content from {@code admin_menu.htm}.<br>
+	 * The resulting HTML is sent as a packet to the player.
+	 * @param player The {@code Player} who will receive the menu.
+	 */
 	private void showMenu(Player player)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -413,12 +526,24 @@ public class Race extends Event
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Handles the logic for when the race time expires.<br>
+	 * It broadcasts a message to all online players.<br>
+	 * It then calls {@code eventStop()} to end the event.
+	 */
 	protected void timeUp()
 	{
 		World.broadcastToAllOnlinePlayers("Time up, nobody wins!");
 		eventStop();
 	}
 	
+	/**
+	 * Handles the logic for when a player wins the race.<br>
+	 * It gives a random reward to the {@code Player}.<br>
+	 * It broadcasts a victory message to all online players.<br>
+	 * It stops the current event.
+	 * @param player The {@code Player} who won the race.
+	 */
 	private void winRace(Player player)
 	{
 		final int[] reward = _rewards[getRandom(_rewards.length - 1)];
@@ -427,6 +552,11 @@ public class Race extends Event
 		eventStop();
 	}
 	
+	/**
+	 * This is the entry point for the {@code Race} class.<br>
+	 * It initializes a new instance of the {@code Race} event.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Race();

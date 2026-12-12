@@ -868,12 +868,14 @@
 		<!-- Required for enchanting Necklace of Spirits. -->
 		<set name="icon" val="icon.etc_penalty_recovery_i03" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="97037" name="Spellbook: Faery Shield" type="EtcItem">
 		<!-- A spellbook for learning the Faery Shield skill. <Classes>. Archmage. Mystic Muse. Storm Screamer. Soul Hound. <Skill effect>. Creates a magic shield to protect the caster. While active, absorbs a part of received damage. For the remainder of received damage MP is consumed instead of HP. The effect is cancelled when MP reaches 0. -->
@@ -1757,7 +1759,7 @@
 		<set name="icon" val="icon.frozen_weapon_sword" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="FINE_STEEL" />

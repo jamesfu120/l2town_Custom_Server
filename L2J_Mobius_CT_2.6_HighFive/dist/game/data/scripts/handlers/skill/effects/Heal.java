@@ -21,7 +21,6 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -32,34 +31,59 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Heal effect implementation.
+ * This class handles the logic for a healing effect.<br>
+ * It applies health restoration to a {@code Creature} when triggered by a skill.<br>
+ * It serves as an implementation of {@code AbstractEffect}.
  * @author UnAfraid
  */
 public class Heal extends AbstractEffect
 {
 	private final double _power;
 	
-	public Heal(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Heal} effect.<br>
+	 * This constructor initializes the healing logic with specific conditions and stats.<br>
+	 * It retrieves the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Heal(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this heal effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HEAL;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when a heal effect begins.<br>
+	 * It calculates the healing amount based on various factors like skill type and attacker stats.<br>
+	 * The final health value is updated for the target creature.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the heal effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || effected.isDead() || effected.isDoor() || effected.isInvul())
 		{
@@ -84,8 +108,7 @@ public class Heal extends AbstractEffect
 		}
 		else
 		{
-			// no static bonus
-			// grade dynamic bonus
+			// No static bonus or dynamic bonus.
 			final Item weaponInst = effector.getActiveWeaponInstance();
 			if (weaponInst != null)
 			{
@@ -99,7 +122,7 @@ public class Heal extends AbstractEffect
 		if (!skill.isStatic())
 		{
 			amount += staticShotBonus + Math.sqrt(mAtkMul * effector.getMAtk(effector, null));
-			amount = effected.calcStat(Stat.HEAL_EFFECT, amount, null, null);
+			amount = effected.getStat().getValue(Stat.HEAL_EFFECT, amount);
 			
 			if (effector.isPlayable() && (skill.getItemConsumeCount() <= 0))
 			{
@@ -114,10 +137,11 @@ public class Heal extends AbstractEffect
 		}
 		
 		// Prevents overheal and negative amount.
-		amount = Math.max(Math.min(amount, effected.getMaxRecoverableHp() - effected.getCurrentHp()), 0);
+		final double currentHp = effected.getCurrentHp();
+		amount = Math.max(Math.min(amount, effected.getMaxRecoverableHp() - currentHp), 0);
 		if (amount != 0)
 		{
-			effected.setCurrentHp(amount + effected.getCurrentHp());
+			effected.setCurrentHp(amount + currentHp);
 		}
 		
 		if (effected.isPlayer())

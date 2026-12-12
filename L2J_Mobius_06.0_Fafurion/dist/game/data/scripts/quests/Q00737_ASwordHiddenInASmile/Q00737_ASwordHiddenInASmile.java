@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * A Sword Hidden in a Smile (737)
  * @URL https://l2wiki.com/A_Sword_Hidden_in_a_Smile
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00737_ASwordHiddenInASmile extends Quest
 {
@@ -93,6 +93,11 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.GIANT_TRACKERS) >= 8) && (player.getFactionLevel(Faction.GIANT_TRACKERS) < 9))
 				{
@@ -126,18 +131,33 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 			}
 			case "34243-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34243-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34243-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -149,7 +169,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 				{
 					case 5:
 					{
-						if ((getQuestItemsCount(player, PROOF_OF_LIBERTY) == 10) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, PROOF_OF_LIBERTY) >= 10) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -167,7 +187,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 							addExpAndSp(player, 22_221_427_950L, 22_221_360);
 							giveItems(player, FIGHTER_STONE_SHARD, 1);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -178,7 +198,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 					}
 					case 6:
 					{
-						if ((getQuestItemsCount(player, PROOF_OF_LIBERTY) == 20) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, PROOF_OF_LIBERTY) >= 20) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -196,7 +216,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 							addExpAndSp(player, 44_442_855_900L, 44_442_720);
 							giveItems(player, FIGHTER_STONE_SHARD, 3);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -207,7 +227,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, PROOF_OF_LIBERTY) == 30) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, PROOF_OF_LIBERTY) >= 30) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -225,7 +245,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 							addExpAndSp(player, 66_664_283_850L, 66_664_080);
 							giveItems(player, FIGHTER_STONE_SHARD, 5);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -303,7 +323,7 @@ public class Q00737_ASwordHiddenInASmile extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

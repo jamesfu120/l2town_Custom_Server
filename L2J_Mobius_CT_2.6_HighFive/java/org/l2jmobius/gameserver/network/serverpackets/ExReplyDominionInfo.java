@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide information about a dominion.<br>
+ * It contains details regarding territory ownership and related data from {@code TerritoryWarManager}.
  * @author JIV
  */
 public class ExReplyDominionInfo extends ServerPacket
 {
 	public static final ExReplyDominionInfo STATIC_PACKET = new ExReplyDominionInfo();
 	
+	/**
+	 * Private constructor for the {@code ExReplyDominionInfo} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * The {@code STATIC_PACKET} instance is used instead.
+	 */
 	private ExReplyDominionInfo()
 	{
 	}

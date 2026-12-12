@@ -5,18 +5,21 @@
 		<icon>icon.skill0101</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34301" toLevel="1" name="Aqua Shriek of Eternity">
 		<!-- Shrieks deal great damage to nearby enemies and making the target lose courage. Decreases P. Atk. and P./ M. Def. Inflicted status: Debilitation. -->
 		<icon>icon.skill33916</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34302" toLevel="1" name="Aqua Wave of Eternity">
 		<!-- Powerful vibrations deal great damage to nearby enemies and inflict Fear on the target. Greatly decreases P. Atk. and P./ M. Def. Inflicted status: Debilitation. -->
 		<icon>icon.skill33916</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34303" toLevel="1" name="Exploding Blade">
 		<icon>icon.skill0472</icon>
@@ -91,7 +94,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>120</magicLevel>
 		<reuseDelay>6000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>140000</power>
@@ -122,7 +125,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>120</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>803202</power>
@@ -168,7 +171,7 @@
 		<magicCriticalRate>25</magicCriticalRate>
 		<magicLevel>120</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>117730</power>
@@ -179,13 +182,14 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -220,11 +224,12 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>2500</hitTime>
+		<ignoreDebuffResist>true</ignoreDebuffResist>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>120</magicLevel>
 		<reuseDelay>1000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>150000</power>
@@ -254,11 +259,12 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>5000</hitTime>
+		<ignoreDebuffResist>true</ignoreDebuffResist>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>120</magicLevel>
 		<reuseDelay>0</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>999</power>
@@ -305,6 +311,14 @@
 		<icon>icon.skill1248</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">DEBILITATION</value>
+			<value level="3">NONE</value>
+			<value level="4">NONE</value>
+			<value level="5">NONE</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="34318" toLevel="6" name="Demonic Power Strike">
 		<!-- Level 1: The target's P./ M. Atk. -50%. Inflicted status: Debilitation. -->
@@ -316,6 +330,14 @@
 		<icon>icon.skill4426</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">DEBILITATION</value>
+			<value level="3">NONE</value>
+			<value level="4">NONE</value>
+			<value level="5">NONE</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="34319" toLevel="8" name="Demonic Energy Ball">
 		<!-- Level 1: A basic attack of 1 monster that uses ranged magic attacks. -->
@@ -341,6 +363,14 @@
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
 		<mpConsume>1</mpConsume>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">DEBILITATION</value>
+			<value level="3">NONE</value>
+			<value level="4">NONE</value>
+			<value level="5">NONE</value>
+			<value level="6">NONE</value>
+		</trait>
 	</skill>
 	<skill id="34321" toLevel="8" name="Haughty Speed Reduction">
 		<!-- Level 1: Temporary data to show skill level of the Tower of Insolence's NPC. Inflicted status: Debilitation. -->
@@ -354,6 +384,16 @@
 		<icon>icon.skill32498</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">DEBILITATION</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">DEBILITATION</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">DEBILITATION</value>
+			<value level="7">NONE</value>
+			<value level="8">NONE</value>
+		</trait>
 	</skill>
 	<skill id="34322" toLevel="9" name="Haughty Momentum Flash">
 		<!-- Level 1: Temporary data to show skill level of the Tower of Insolence's NPC. Inflicted status: Debilitation. -->
@@ -368,6 +408,17 @@
 		<icon>icon.skill0122</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">DEBILITATION</value>
+			<value level="3">DEBILITATION</value>
+			<value level="4">DEBILITATION</value>
+			<value level="5">DEBILITATION</value>
+			<value level="6">DEBILITATION</value>
+			<value level="7">NONE</value>
+			<value level="8">NONE</value>
+			<value level="9">NONE</value>
+		</trait>
 	</skill>
 	<skill id="34323" toLevel="8" name="Holy Hand Breaking">
 		<!-- Level 1: A basic M. attack. Applies a debuff via RAMDOM_CALL. -->
@@ -394,6 +445,7 @@
 		<icon>icon.skill0101</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34325" toLevel="9" name="Holy Bomber">
 		<!-- Level 1: Knocks the target down blocking their actions for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -408,6 +460,7 @@
 		<icon>icon.skill10262</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34326" toLevel="8" name="Holy Silence">
 		<!-- Level 1: Blocks basic attacks and skills for 5 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -421,6 +474,7 @@
 		<icon>icon.skill1064</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="34327" toLevel="1" name="Akira Comic's Blessing">
 		<!-- For 2 h., Power of basic attacks and P./ M. skills +5%, acquired XP/ SP +5%, Vitality bonus +5%. The effect remains after death and switching between the main and dual class. Removed when entering the Olympiad or the Ceremony of Chaos. -->
@@ -495,6 +549,7 @@
 		<icon>icon.skill0122</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34334" toLevel="30" name="Divine Sealing">
 		<!-- Seal Archangel uses their power to reseal Baium. Baium tries to resist, but if Seal Archangel uses the sealing skill 30 times successfully, Baium is sealed, and raid is over. -->
@@ -560,7 +615,7 @@
 		<hitTime>5000</hitTime>
 		<reuseDelay>2000</reuseDelay>
 		<magicLevel>127</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>86250000</power>
@@ -573,13 +628,14 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -612,7 +668,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>97</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>76250000</power>
@@ -625,13 +681,14 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -684,12 +741,14 @@
 		<icon>icon.baium_thunder_storm2</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34345" toLevel="1" name="Merciless Punishment">
 		<!-- Paralysis inflicted by Baium's blazing lightning strike. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.baium_thunder_storm2</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34346" toLevel="1" name="Broken Law">
 		<!-- Thunderclouds full of striking lightnings curl on the last floor of the Tower of Insolence. Standing in the cloud and lightning area, a character takes deadly damage. Emperor's rage falls down on those who break his laws. It's unavoidable, you must accept your punishment. -->
@@ -819,11 +878,11 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>127</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -872,7 +931,7 @@
 		<hitTime>2000</hitTime>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>117</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>50000</power>
@@ -1282,7 +1341,7 @@
 		<magicLevel>127</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>0</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>PULL</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1294,13 +1353,14 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
-				<KNOCKDOWN>5</KNOCKDOWN>
-				<SHOCK>5</SHOCK>
-				<AIRBIND>5</AIRBIND>
-				<SLEEP>5</SLEEP>
-				<KNOCKBACK>5</KNOCKBACK>
-				<CHANGEBODY>5</CHANGEBODY>
+				<OBSTRUCTION>5</OBSTRUCTION>
+				<CONFUSION>5</CONFUSION>
+				<DEBILITATION>5</DEBILITATION>
+				<INFECTION>5</INFECTION>
+				<PETRIFICATION>5</PETRIFICATION>
+				<PULL>5</PULL>
+				<DANGER_ZONE>5</DANGER_ZONE>
+				<STUPOR>5</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1329,7 +1389,7 @@
 		<magicLevel>105</magicLevel>
 		<magicLevel>127</magicLevel>
 		<reuseDelay>0</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>

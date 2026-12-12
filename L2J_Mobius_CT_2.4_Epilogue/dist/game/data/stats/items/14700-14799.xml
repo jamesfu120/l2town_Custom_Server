@@ -718,7 +718,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 	</item>
 	<item id="14753" type="Armor" name="Shadow Item - Refined Chick Hat - Blessed Escape">
 		<!-- Refined chick shaped hat. Uses 2 hair accessory slots. Can use the skill Blessed Return after equipping. No exchange/drop available. -->
@@ -732,7 +731,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -751,7 +749,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -770,7 +767,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -789,7 +785,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -808,7 +803,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -827,7 +821,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -846,7 +839,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -865,7 +857,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -884,7 +875,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -903,7 +893,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -922,7 +911,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -941,7 +929,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -1563,6 +1550,7 @@
 	<item id="14798" type="Armor" name="Afro Perm Wig - Black">
 		<!-- Lush Afro perm hair. Cannot undo equip -->
 		<set name="icon" val="icon.accessory_captain_cap_i00" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="ex_immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
@@ -1572,6 +1560,7 @@
 	<item id="14799" type="Armor" name="Afro Perm Wig - Gold">
 		<!-- Lush Afro perm hair. Cannot undo equip -->
 		<set name="icon" val="icon.accessory_captain_cap_i00" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="ex_immediate_effect" val="true" />
 		<set name="material" val="PAPER" />

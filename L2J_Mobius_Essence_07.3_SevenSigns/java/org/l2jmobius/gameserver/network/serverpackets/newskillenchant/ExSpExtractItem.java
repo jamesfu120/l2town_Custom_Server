@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet handles the extraction of items from an enchanted skill.<br>
+ * It informs the client about the results of the {@code ExSpExtractItem} action.
  * @author Serenitty
  */
 public class ExSpExtractItem extends AbstractItemPacket

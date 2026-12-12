@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculu
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExSummonHomunculusCouponResult;
 
 /**
+ * Handles the client request to evolve a {@code Homunculus}.<br>
+ * This packet initiates the evolution process for a specific homunculus entity.
  * @author Atronic
  */
 public class RequestExHomunculusEvolve extends ClientPacket
@@ -143,32 +145,41 @@ public class RequestExHomunculusEvolve extends ClientPacket
 		final HomunculusTemplate template = HomunculusData.getInstance().getTemplate(homunculusHeroId);
 		final Homunculus homunculusNew = new Homunculus(template, player.getHomunculusList().size(), 1, 0, 0, 0, 0, 0, 0, false);
 		
-		player.destroyItemByItemId(ItemProcessType.FEE, 57, 10_000_000_000L, player, true);
-		player.destroyItemByItemId(ItemProcessType.FEE, 82903, 200, player, true);
-		player.getVariables().set(PlayerVariables.HOMUNCULUS_EVOLUTION_POINTS, player.getVariables().getInt(PlayerVariables.HOMUNCULUS_EVOLUTION_POINTS) - 5000);
-		
-		if (player.getHomunculusList().add(homunculusNew))
+		// Serialize evolves on the homunculus list and re-check costs under the lock so two concurrent requests cannot both spend.
+		synchronized (player.getHomunculusList())
 		{
-			player.sendPacket(new ExShowHomunculusCouponUi());
-			player.sendPacket(new ExShowHomunculusList(player));
-			player.sendPacket(new ExShowHomunculusBirthInfo(player));
-			player.sendPacket(new ExSummonHomunculusCouponResult(1, homunculusNew.getSlot()));
-			player.sendPacket(new ExRequestHomunculusEvolve(true));
+			if ((player.getAdena() < 10_000_000_000L) || (player.getInventory().getInventoryItemCount(82903, -1) < 200) || (player.getVariables().getInt(PlayerVariables.HOMUNCULUS_EVOLUTION_POINTS, 0) < 5000))
+			{
+				player.sendPacket(new ExRequestHomunculusEvolve(false));
+				return;
+			}
 			
-		}
-		
-		if (player.getHomunculusList().remove(homunculusMaterial))
-		{
-			player.sendPacket(new ExHomunculusPointInfo(player));
-			player.sendPacket(new ExDeleteHomunculusDataResult());
-			player.sendPacket(new ExShowHomunculusList(player));
-		}
-		
-		if (player.getHomunculusList().remove(homunculusEvolve))
-		{
-			player.sendPacket(new ExHomunculusPointInfo(player));
-			player.sendPacket(new ExDeleteHomunculusDataResult());
-			player.sendPacket(new ExShowHomunculusList(player));
+			player.destroyItemByItemId(ItemProcessType.FEE, 57, 10_000_000_000L, player, true);
+			player.destroyItemByItemId(ItemProcessType.FEE, 82903, 200, player, true);
+			player.getVariables().set(PlayerVariables.HOMUNCULUS_EVOLUTION_POINTS, player.getVariables().getInt(PlayerVariables.HOMUNCULUS_EVOLUTION_POINTS) - 5000);
+			
+			if (player.getHomunculusList().add(homunculusNew))
+			{
+				player.sendPacket(new ExShowHomunculusCouponUi());
+				player.sendPacket(new ExShowHomunculusList(player));
+				player.sendPacket(new ExShowHomunculusBirthInfo(player));
+				player.sendPacket(new ExSummonHomunculusCouponResult(1, homunculusNew.getSlot()));
+				player.sendPacket(new ExRequestHomunculusEvolve(true));
+			}
+			
+			if (player.getHomunculusList().remove(homunculusMaterial))
+			{
+				player.sendPacket(new ExHomunculusPointInfo(player));
+				player.sendPacket(new ExDeleteHomunculusDataResult());
+				player.sendPacket(new ExShowHomunculusList(player));
+			}
+			
+			if (player.getHomunculusList().remove(homunculusEvolve))
+			{
+				player.sendPacket(new ExHomunculusPointInfo(player));
+				player.sendPacket(new ExDeleteHomunculusDataResult());
+				player.sendPacket(new ExShowHomunculusList(player));
+			}
 		}
 	}
 }

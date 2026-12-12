@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="ImmortalPlateauNorth">
+		<group>
+			<npc id="31036" x="-10829" y="-137733" z="-2240" heading="40160" respawnTime="60sec" /> <!-- Centurion -->
+			<npc id="31036" x="-604" y="-133802" z="-3056" heading="14586" respawnTime="60sec" /> <!-- Centurion -->
+		</group>
+	</spawn>
+</list>

@@ -23,10 +23,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class calculates the final value of a {@code Stat} based on the player's range.<br>
+ * It ensures that statistics are correctly adjusted according to distance-based mechanics.
  * @author UnAfraid
  */
 public class PRangeFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final value for a specific {@code Stat}.<br>
+	 * This method uses the weapon base value if it is available.<br>
+	 * It returns the default value if no valid calculation can be performed.
+	 * @param creature The {@code Creature} being evaluated.
+	 * @param base The optional base value for the stat.
+	 * @param stat The {@code Stat} type to calculate.
+	 * @return The calculated double value of the stat.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{

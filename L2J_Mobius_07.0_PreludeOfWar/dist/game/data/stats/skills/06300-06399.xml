@@ -147,7 +147,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
@@ -203,7 +203,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>139</power>
@@ -886,7 +886,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -920,7 +920,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -946,7 +946,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -970,7 +971,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -1045,7 +1047,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -1079,7 +1081,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -1390,7 +1392,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="6371" toLevel="1" name="Invincibility">
@@ -1447,7 +1450,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -1471,7 +1475,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="6374" toLevel="1" name="Notification - Thunderbolts">
@@ -1538,7 +1543,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 	</skill>
 	<skill id="6377" toLevel="10" name="Speed Up">
 		<!-- Level 1: Atk. Spd. +5%. -->
@@ -1576,7 +1582,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -1599,7 +1606,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 	</skill>
 	<skill id="6379" toLevel="1" name="Critical Hit">
 		<!-- Inflicts Bleed, for 15 sec. the enemy's HP -93 per sec. Inflicted status: Infection (Bleed, Poison). -->
@@ -1628,7 +1636,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6380" toLevel="1" name="Bistakon Roar">
 		<!-- Blocks physical and magic skills for 20 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1652,10 +1660,14 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>39113</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1686,10 +1698,14 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>39113</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1720,7 +1736,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>93</power>
@@ -1749,10 +1765,14 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>47285</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1808,7 +1828,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>95</power>
@@ -1841,7 +1861,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9125</power>
@@ -1979,7 +1999,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -2010,8 +2030,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>88</mpConsume>
-		<mpInitialConsume>22</mpInitialConsume>
+		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
@@ -2093,7 +2112,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>93</power>
@@ -2125,7 +2144,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -2156,7 +2175,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9125</power>
@@ -2189,7 +2208,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />

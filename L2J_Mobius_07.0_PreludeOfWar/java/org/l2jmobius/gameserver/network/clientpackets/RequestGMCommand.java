@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.GMViewWarehouseWithdrawLis
 import org.l2jmobius.gameserver.network.serverpackets.GmViewQuestInfo;
 
 /**
+ * Handles requests from the client to execute various Game Master commands.<br>
+ * This packet allows administrators to view detailed information about players, clans, and items.
  * @author Mobius
  */
 public class RequestGMCommand extends ClientPacket

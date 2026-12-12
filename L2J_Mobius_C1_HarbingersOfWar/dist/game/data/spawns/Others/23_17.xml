@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="aden_t23_17_001">
+		<territories>
+			<territory name="aden_t23_17_001" minZ="-3213" maxZ="-2513">
+				<node x="98382" y="-22628" />
+				<node x="99701" y="-22439" />
+				<node x="102113" y="-19213" />
+				<node x="101037" y="-17118" />
+				<node x="98438" y="-16710" />
+			</territory>
+		</territories>
+		<npc id="20161" count="5" respawnTime="95sec" /> <!-- Oel Mahum -->
+		<npc id="20575" count="2" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="2" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="aden_t23_17_002">
+		<territories>
+			<territory name="aden_t23_17_002" minZ="-3260" maxZ="-2460">
+				<node x="98513" y="-21370" />
+				<node x="101242" y="-18711" />
+				<node x="99985" y="-17777" />
+				<node x="98598" y="-18341" />
+			</territory>
+		</territories>
+		<npc id="20575" count="3" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="3" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="aden_t23_17_003">
+		<territories>
+			<territory name="aden_t23_17_003" minZ="-3109" maxZ="-1309">
+				<node x="100239" y="-22263" />
+				<node x="102893" y="-21548" />
+				<node x="104780" y="-19056" />
+				<node x="103814" y="-18790" />
+			</territory>
+		</territories>
+		<npc id="20575" count="2" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="3" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="aden_t23_17_004">
+		<territories>
+			<territory name="aden_t23_17_004" minZ="-2453" maxZ="-1253">
+				<node x="101997" y="-17033" />
+				<node x="104999" y="-18274" />
+				<node x="105808" y="-15059" />
+				<node x="104908" y="-13441" />
+				<node x="102492" y="-15145" />
+			</territory>
+		</territories>
+		<npc id="20161" count="4" respawnTime="95sec" /> <!-- Oel Mahum -->
+		<npc id="20575" count="3" respawnTime="95sec" /> <!-- Oel Mahum Warrior -->
+		<npc id="20576" count="3" respawnTime="95sec" /> <!-- Oel Mahum Witch Doctor -->
+	</spawn>
+	<spawn name="aden_t23_17_005">
+		<territories>
+			<territory name="aden_t23_17_005" minZ="-3477" maxZ="-2677">
+				<node x="101324" y="-16358" />
+				<node x="101732" y="-14308" />
+				<node x="101397" y="-11226" />
+				<node x="98402" y="-10556" />
+				<node x="98714" y="-14534" />
+			</territory>
+		</territories>
+		<npc id="20573" count="3" respawnTime="95sec" /> <!-- Tarlk Basilisk -->
+		<npc id="20574" count="4" respawnTime="95sec" /> <!-- Elder Tarlk Basilisk -->
+	</spawn>
+	<spawn name="aden_t23_17_006">
+		<territories>
+			<territory name="aden_t23_17_006" minZ="-3667" maxZ="-2767">
+				<node x="98431" y="-10428" />
+				<node x="101477" y="-11059" />
+				<node x="100988" y="-6437" />
+				<node x="100216" y="-4394" />
+				<node x="98482" y="-6365" />
+			</territory>
+		</territories>
+		<npc id="20572" count="4" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+		<npc id="20574" count="3" respawnTime="95sec" /> <!-- Elder Tarlk Basilisk -->
+	</spawn>
+	<spawn name="aden_t23_17_007">
+		<territories>
+			<territory name="aden_t23_17_007" minZ="-3387" maxZ="-2287">
+				<node x="101892" y="-14170" />
+				<node x="104616" y="-11515" />
+				<node x="104697" y="-10240" />
+				<node x="101098" y="-6547" />
+			</territory>
+		</territories>
+		<npc id="20572" count="3" respawnTime="95sec" /> <!-- Tarlk Bugbear High Warrior -->
+		<npc id="20573" count="4" respawnTime="95sec" /> <!-- Tarlk Basilisk -->
+		<npc id="20574" count="3" respawnTime="95sec" /> <!-- Elder Tarlk Basilisk -->
+	</spawn>
+	<spawn name="aden_t23_17_008">
+		<territories>
+			<territory name="aden_t23_17_008" minZ="-3793" maxZ="-3093">
+				<node x="98383" y="-4131" />
+				<node x="102803" y="-514" />
+				<node x="102299" y="-202" />
+				<node x="98424" y="-227" />
+			</territory>
+		</territories>
+		<npc id="20587" count="4" respawnTime="95sec" /> <!-- Timak Orc Shaman -->
+		<npc id="20588" count="3" respawnTime="95sec" /> <!-- Timak Orc Overlord -->
+	</spawn>
+	<spawn name="aden_t23_17_009">
+		<territories>
+			<territory name="aden_t23_17_009" minZ="-3632" maxZ="-2832">
+				<node x="105835" y="-4969" />
+				<node x="105638" y="-2700" />
+				<node x="104415" y="-1230" />
+				<node x="101776" y="-2896" />
+				<node x="103488" y="-5402" />
+			</territory>
+		</territories>
+		<npc id="20587" count="3" respawnTime="95sec" /> <!-- Timak Orc Shaman -->
+		<npc id="20588" count="3" respawnTime="95sec" /> <!-- Timak Orc Overlord -->
+	</spawn>
+	<spawn name="aden_t23_17_010">
+		<territories>
+			<territory name="aden_t23_17_010" minZ="-4006" maxZ="-2906">
+				<node x="106940" y="-2274" />
+				<node x="112334" y="-1619" />
+				<node x="113570" y="-308" />
+				<node x="105176" y="-305" />
+			</territory>
+		</territories>
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+		<npc id="20683" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+	</spawn>
+	<spawn name="aden_t23_17_011">
+		<territories>
+			<territory name="aden_t23_17_011" minZ="-3843" maxZ="-2343">
+				<node x="109346" y="-5870" />
+				<node x="111071" y="-4616" />
+				<node x="110397" y="-3071" />
+				<node x="106966" y="-3412" />
+				<node x="106976" y="-4355" />
+			</territory>
+		</territories>
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+		<npc id="20683" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+	</spawn>
+	<spawn name="aden_t23_17_012">
+		<territories>
+			<territory name="aden_t23_17_012" minZ="-3935" maxZ="-2835">
+				<node x="113744" y="-5916" />
+				<node x="116818" y="-3634" />
+				<node x="114556" y="-2355" />
+				<node x="110464" y="-2983" />
+				<node x="111242" y="-4697" />
+			</territory>
+		</territories>
+		<npc id="20682" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+		<npc id="20684" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_t23_17_013">
+		<territories>
+			<territory name="aden_t23_17_013" minZ="-4048" maxZ="-2948">
+				<node x="117022" y="-9108" />
+				<node x="118819" y="-8752" />
+				<node x="120075" y="-7457" />
+				<node x="116377" y="-5461" />
+				<node x="115643" y="-7423" />
+			</territory>
+		</territories>
+		<npc id="20685" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20686" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_014">
+		<territories>
+			<territory name="aden_t23_17_014" minZ="-4102" maxZ="-2602">
+				<node x="116933" y="-9815" />
+				<node x="118605" y="-9979" />
+				<node x="122837" y="-7309" />
+				<node x="116922" y="-3761" />
+				<node x="113917" y="-6020" />
+			</territory>
+		</territories>
+		<npc id="20683" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20685" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+	</spawn>
+	<spawn name="aden_t23_17_015">
+		<territories>
+			<territory name="aden_t23_17_015" minZ="-4064" maxZ="-3064">
+				<node x="125955" y="-12826" />
+				<node x="128896" y="-12527" />
+				<node x="128246" y="-10078" />
+				<node x="124980" y="-9945" />
+			</territory>
+		</territories>
+		<npc id="20685" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_016">
+		<territories>
+			<territory name="aden_t23_17_016" minZ="-4151" maxZ="-2851">
+				<node x="125226" y="-12820" />
+				<node x="126369" y="-13467" />
+				<node x="130759" y="-13638" />
+				<node x="130674" y="-8935" />
+				<node x="123669" y="-7579" />
+			</territory>
+		</territories>
+		<npc id="20683" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="6" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20686" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_017">
+		<territories>
+			<territory name="aden_t23_17_017" minZ="-3946" maxZ="-3146">
+				<node x="113959" y="-1262" />
+				<node x="121136" y="-4841" />
+				<node x="122544" y="-277" />
+				<node x="113898" y="-264" />
+			</territory>
+		</territories>
+		<npc id="20683" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Scout -->
+		<npc id="20684" count="5" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20686" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_018">
+		<territories>
+			<territory name="aden_t23_17_018" minZ="-4080" maxZ="-3280">
+				<node x="117635" y="-1814" />
+				<node x="119859" y="-3286" />
+				<node x="121771" y="-501" />
+				<node x="118263" y="-411" />
+			</territory>
+		</territories>
+		<npc id="20685" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20686" count="4" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_019">
+		<territories>
+			<territory name="aden_t23_17_019" minZ="-4032" maxZ="-2832">
+				<node x="124159" y="-6448" />
+				<node x="125472" y="-6421" />
+				<node x="125440" y="-4562" />
+				<node x="122288" y="-1666" />
+				<node x="121223" y="-4877" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_020">
+		<territories>
+			<territory name="aden_t23_17_020" minZ="-2434" maxZ="-1734">
+				<node x="124701" y="-2720" />
+				<node x="125494" y="-2550" />
+				<node x="125835" y="-386" />
+				<node x="123551" y="-920" />
+				<node x="123573" y="-1649" />
+			</territory>
+		</territories>
+		<npc id="20685" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Shaman -->
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_021">
+		<territories>
+			<territory name="aden_t23_17_021" minZ="-3296" maxZ="-1696">
+				<node x="126115" y="-4292" />
+				<node x="127989" y="-3888" />
+				<node x="126971" y="-888" />
+				<node x="126012" y="-288" />
+				<node x="125617" y="-2667" />
+			</territory>
+		</territories>
+		<npc id="20682" count="2" respawnTime="95sec" /> <!-- Vanor Silenos Grunt -->
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+	</spawn>
+	<spawn name="aden_t23_17_022">
+		<territories>
+			<territory name="aden_t23_17_022" minZ="-3704" maxZ="-2404">
+				<node x="130752" y="-7234" />
+				<node x="130758" y="-5853" />
+				<node x="128062" y="-3969" />
+				<node x="126081" y="-4399" />
+				<node x="126291" y="-5932" />
+			</territory>
+		</territories>
+		<npc id="20684" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Warrior -->
+		<npc id="20686" count="3" respawnTime="95sec" /> <!-- Vanor Silenos Chieftain -->
+	</spawn>
+	<spawn name="aden_t23_17_023">
+		<territories>
+			<territory name="aden_t23_17_023" minZ="-3256" maxZ="-2356">
+				<node x="109306" y="-7577" />
+				<node x="108763" y="-6624" />
+				<node x="106162" y="-4936" />
+				<node x="105222" y="-5188" />
+				<node x="108289" y="-7810" />
+			</territory>
+		</territories>
+		<npc id="20241" count="3" respawnTime="95sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="aden_t23_17_024">
+		<territories>
+			<territory name="aden_t23_17_024" minZ="-3463" maxZ="-2763">
+				<node x="99073" y="-14665" />
+				<node x="100944" y="-15284" />
+				<node x="101006" y="-12685" />
+				<node x="99250" y="-12738" />
+			</territory>
+		</territories>
+		<npc id="20241" count="4" respawnTime="95sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="aden_t23_17_025">
+		<territories>
+			<territory name="aden_t23_17_025" minZ="-3463" maxZ="-2763">
+				<node x="99018" y="-10202" />
+				<node x="101221" y="-10513" />
+				<node x="100928" y="-7676" />
+				<node x="99337" y="-8406" />
+			</territory>
+		</territories>
+		<npc id="20241" count="4" respawnTime="95sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+</list>

@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.mechanics.buylist.Product;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send a list of available products to the client.<br>
+ * It contains data for {@code ProductList} objects to populate the buy list interface.
+ */
 public class BuyList extends ServerPacket
 {
 	private final int _listId;
@@ -37,6 +41,14 @@ public class BuyList extends ServerPacket
 	private final int _money;
 	private double _taxRate = 0;
 	
+	/**
+	 * Creates a new {@code BuyList} packet.<br>
+	 * This constructor initializes the list data from a {@code BuyListHolder}.<br>
+	 * It sets the initial money and the applicable tax rate.
+	 * @param list The holder containing the buy list information.
+	 * @param currentMoney The amount of money currently available.
+	 * @param taxRate The tax rate to be applied to transactions.
+	 */
 	public BuyList(BuyListHolder list, int currentMoney, double taxRate)
 	{
 		_listId = list.getListId();
@@ -56,13 +68,14 @@ public class BuyList extends ServerPacket
 		{
 			if ((product.getCount() > 0) || !product.hasLimitedStock())
 			{
-				buffer.writeShort(product.getItem().getType1()); // item type1
+				final int type1 = product.getItem().getType1();
+				buffer.writeShort(type1); // item type1
 				buffer.writeInt(0); // objectId
 				buffer.writeInt(product.getItemId());
 				buffer.writeInt(product.getCount() < 0 ? 0 : product.getCount());
 				buffer.writeShort(product.getItem().getType2());
 				buffer.writeShort(0); // isEquipped
-				if (product.getItem().getType1() != ItemTemplate.TYPE1_ITEM_QUESTITEM_ADENA)
+				if (type1 != ItemTemplate.TYPE1_ITEM_QUESTITEM_ADENA)
 				{
 					buffer.writeInt(product.getItem().getBodyPart().getMask());
 					buffer.writeShort(0); // item enchant level
@@ -77,7 +90,8 @@ public class BuyList extends ServerPacket
 					buffer.writeShort(0);
 				}
 				
-				if ((product.getItemId() >= 3960) && (product.getItemId() <= 4026))
+				final int itemId = product.getItemId();
+				if ((itemId >= 3960) && (itemId <= 4026))
 				{
 					buffer.writeInt((int) (product.getPrice() * RatesConfig.RATE_SIEGE_GUARDS_PRICE * (1 + _taxRate)));
 				}

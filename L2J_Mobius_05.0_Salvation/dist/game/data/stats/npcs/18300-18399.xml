@@ -1951,7 +1951,7 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="443936.041009464" hpRegen="8.5" mp="23550.6893755069" mpRegen="30" />
 			<attack physical="104553.191489362" magical="19525.8112868903" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="588.829787234043" magical="502.452883622777" evasion="5" />
+			<defence physical="588.829787234043" magical="502.452883622777" evasion="0" />
 			<speed>
 				<walk ground="33" />
 				<run ground="120" />
@@ -3475,6 +3475,12 @@
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4597" level="10" />
 			<skill name="Skill02_ID" id="4477" level="10" />
 		</parameters>

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide the result of an extra enchantment skill.<br>
+ * It contains information regarding whether the enchantment was successful or failed.
  * @author JIV
  */
 public class ExEnchantSkillResult extends ServerPacket
@@ -30,6 +32,11 @@ public class ExEnchantSkillResult extends ServerPacket
 	
 	private final boolean _enchanted;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillResult} packet.<br>
+	 * This constructor sets the success status of an enchantment.
+	 * @param enchanted The result of the enchantment attempt. Use {@code true} for success and {@code false} for failure.
+	 */
 	public ExEnchantSkillResult(boolean enchanted)
 	{
 		_enchanted = enchanted;

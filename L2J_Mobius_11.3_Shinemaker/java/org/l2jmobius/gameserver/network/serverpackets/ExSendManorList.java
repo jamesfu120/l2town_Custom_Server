@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available manors.<br>
+ * It helps the client display the correct manor information in the user interface.
  * @author Mobius
  */
 public class ExSendManorList extends ServerPacket
@@ -37,6 +39,11 @@ public class ExSendManorList extends ServerPacket
 	
 	private final Collection<Castle> _castles;
 	
+	/**
+	 * Private constructor for the {@code ExSendManorList} class.<br>
+	 * It initializes the internal castle collection from the {@code CastleManager}.<br>
+	 * This method is used to create a static instance of the packet.
+	 */
 	private ExSendManorList()
 	{
 		_castles = CastleManager.getInstance().getCastles();

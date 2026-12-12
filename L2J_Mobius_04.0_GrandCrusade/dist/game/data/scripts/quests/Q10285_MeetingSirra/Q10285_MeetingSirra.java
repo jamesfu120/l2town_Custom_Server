@@ -70,6 +70,11 @@ public class Q10285_MeetingSirra extends Quest
 		{
 			case "32020-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				htmltext = event;
 				break;
 			}

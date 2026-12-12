@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="21400" level="79" type="Monster" name="Hexa Beetle">
+	<npc id="21400" level="78" type="Monster" name="Hexa Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -12,7 +12,7 @@
 		<acquire exp="32224" sp="3660" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="45" />
@@ -63,7 +63,7 @@
 			<height normal="54.5" grown="67" />
 		</collision>
 	</npc>
-	<npc id="21401" level="79" type="Monster" name="Hexa Beetle">
+	<npc id="21401" level="78" type="Monster" name="Hexa Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -76,7 +76,7 @@
 		<acquire exp="28351" sp="3224" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="45" />
@@ -134,7 +134,7 @@
 			<height normal="54.5" grown="67" />
 		</collision>
 	</npc>
-	<npc id="21402" level="79" type="Monster" name="Katraxis">
+	<npc id="21402" level="78" type="Monster" name="Katraxis">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -148,7 +148,7 @@
 		<acquire exp="29257" sp="3324" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="8" accuracy="1" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="37" />
@@ -205,7 +205,7 @@
 			<height normal="52.8" />
 		</collision>
 	</npc>
-	<npc id="21403" level="79" type="Monster" name="Katraxis">
+	<npc id="21403" level="78" type="Monster" name="Katraxis">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -217,7 +217,7 @@
 		<acquire exp="33769" sp="3835" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="8" accuracy="1" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="37" />
@@ -273,7 +273,7 @@
 			<height normal="52.8" />
 		</collision>
 	</npc>
-	<npc id="21404" level="80" type="Monster" name="Tera Beetle">
+	<npc id="21404" level="78" type="Monster" name="Tera Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -287,7 +287,7 @@
 		<acquire exp="56681" sp="6692" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="45" />
@@ -350,7 +350,7 @@
 			<height normal="54.5" grown="67" />
 		</collision>
 	</npc>
-	<npc id="21405" level="80" type="Monster" name="Tera Beetle">
+	<npc id="21405" level="78" type="Monster" name="Tera Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -363,7 +363,7 @@
 		<acquire exp="27174" sp="3208" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="45" />
@@ -421,7 +421,7 @@
 			<height normal="54.5" grown="67" />
 		</collision>
 	</npc>
-	<npc id="21406" level="80" type="Monster" name="Knight of Empire">
+	<npc id="21406" level="78" type="Monster" name="Knight of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="215" />
 			<param name="MoveAroundSocial1" value="215" />
@@ -438,7 +438,7 @@
 		<acquire exp="40182" sp="4745" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="40" />
@@ -504,7 +504,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="21407" level="80" type="Monster" name="Knight of Empire">
+	<npc id="21407" level="78" type="Monster" name="Knight of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="215" />
 			<param name="MoveAroundSocial1" value="215" />
@@ -518,7 +518,7 @@
 		<acquire exp="25715" sp="3036" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="40" />
@@ -577,7 +577,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="21408" level="80" type="Monster" name="Royal Guard of Empire">
+	<npc id="21408" level="78" type="Monster" name="Royal Guard of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -592,7 +592,7 @@
 		<acquire exp="34974" sp="4125" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="50" />
@@ -654,7 +654,7 @@
 			<height normal="28" grown="33" />
 		</collision>
 	</npc>
-	<npc id="21409" level="80" type="Monster" name="Royal Guard of Empire">
+	<npc id="21409" level="78" type="Monster" name="Royal Guard of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -671,7 +671,7 @@
 		<acquire exp="39110" sp="4614" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="50" />
@@ -733,7 +733,7 @@
 			<height normal="28" grown="33" />
 		</collision>
 	</npc>
-	<npc id="21410" level="80" type="Monster" name="Guardian Scarab">
+	<npc id="21410" level="78" type="Monster" name="Guardian Scarab">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -753,7 +753,7 @@
 		<acquire exp="36133" sp="4315" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -817,7 +817,7 @@
 			<height normal="26.5" />
 		</collision>
 	</npc>
-	<npc id="21411" level="80" type="Monster" name="Guardian Scarab">
+	<npc id="21411" level="78" type="Monster" name="Guardian Scarab">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -829,7 +829,7 @@
 		<acquire exp="28838" sp="3444" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -885,7 +885,7 @@
 			<height normal="26.5" />
 		</collision>
 	</npc>
-	<npc id="21412" level="80" type="Monster" name="Ustralith">
+	<npc id="21412" level="78" type="Monster" name="Ustralith">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -899,7 +899,7 @@
 		<acquire exp="46019" sp="5495" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -965,7 +965,7 @@
 			<height normal="66" />
 		</collision>
 	</npc>
-	<npc id="21413" level="80" type="Monster" name="Ustralith">
+	<npc id="21413" level="78" type="Monster" name="Ustralith">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -982,7 +982,7 @@
 		<acquire exp="35388" sp="4225" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -1048,7 +1048,7 @@
 			<height normal="66" />
 		</collision>
 	</npc>
-	<npc id="21414" level="80" type="Monster" name="Assassin of Empire">
+	<npc id="21414" level="78" type="Monster" name="Assassin of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1063,7 +1063,7 @@
 		<acquire exp="34393" sp="4105" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="5" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="80" />
@@ -1126,7 +1126,7 @@
 			<height normal="28.5" />
 		</collision>
 	</npc>
-	<npc id="21415" level="80" type="Monster" name="Assassin of Empire">
+	<npc id="21415" level="78" type="Monster" name="Assassin of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1141,7 +1141,7 @@
 		<acquire exp="34694" sp="4140" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="5" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="80" />
@@ -1207,7 +1207,7 @@
 			<height normal="28.5" />
 		</collision>
 	</npc>
-	<npc id="21416" level="80" type="Monster" name="Imperial Commander">
+	<npc id="21416" level="78" type="Monster" name="Imperial Commander">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1221,7 +1221,7 @@
 		<acquire exp="41052" sp="4900" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1283,7 +1283,7 @@
 			<height normal="30" grown="36" />
 		</collision>
 	</npc>
-	<npc id="21417" level="80" type="Monster" name="Imperial Commander">
+	<npc id="21417" level="78" type="Monster" name="Imperial Commander">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1296,7 +1296,7 @@
 		<acquire exp="71621" sp="8550" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1350,7 +1350,7 @@
 			<height normal="30" grown="36" />
 		</collision>
 	</npc>
-	<npc id="21418" level="80" type="Monster" name="Imperial Royal Guard">
+	<npc id="21418" level="78" type="Monster" name="Imperial Royal Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -1365,7 +1365,7 @@
 		<acquire exp="30534" sp="3688" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="27" />
@@ -1426,7 +1426,7 @@
 			<height normal="31" grown="36" />
 		</collision>
 	</npc>
-	<npc id="21419" level="80" type="Monster" name="Imperial Royal Guard">
+	<npc id="21419" level="78" type="Monster" name="Imperial Royal Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -1441,7 +1441,7 @@
 		<acquire exp="31077" sp="3756" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="27" />
@@ -1500,7 +1500,7 @@
 			<height normal="31" grown="36" />
 		</collision>
 	</npc>
-	<npc id="21420" level="80" type="Monster" name="Ashuras">
+	<npc id="21420" level="78" type="Monster" name="Ashuras">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1520,7 +1520,7 @@
 		<acquire exp="36620" sp="4425" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="41" />
@@ -1585,7 +1585,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="21421" level="80" type="Monster" name="Ashuras">
+	<npc id="21421" level="78" type="Monster" name="Ashuras">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1597,7 +1597,7 @@
 		<acquire exp="34369" sp="4150" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="41" />
@@ -1657,7 +1657,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="21422" level="80" type="Monster" name="Dancer of Empire">
+	<npc id="21422" level="78" type="Monster" name="Dancer of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -1676,7 +1676,7 @@
 		<acquire exp="39432" sp="4764" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="80" />
@@ -1737,7 +1737,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21423" level="80" type="Monster" name="Dancer of Empire">
+	<npc id="21423" level="78" type="Monster" name="Dancer of Empire">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -1751,7 +1751,7 @@
 		<acquire exp="41797" sp="5052" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="80" />
@@ -1810,7 +1810,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21424" level="80" type="Monster" name="Ashkenas">
+	<npc id="21424" level="78" type="Monster" name="Ashkenas">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1829,7 +1829,7 @@
 		<acquire exp="52978" sp="6402" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="41" />
@@ -1895,7 +1895,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="21425" level="80" type="Monster" name="Ashkenas">
+	<npc id="21425" level="78" type="Monster" name="Ashkenas">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -1914,7 +1914,7 @@
 		<acquire exp="53865" sp="6510" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="41" />
@@ -1979,7 +1979,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="21426" level="80" type="Monster" name="Abraxion">
+	<npc id="21426" level="78" type="Monster" name="Abraxion">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -1994,7 +1994,7 @@
 		<acquire exp="62028" sp="7584" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="31" />
@@ -2056,7 +2056,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="21427" level="80" type="Monster" name="Abraxion">
+	<npc id="21427" level="78" type="Monster" name="Abraxion">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2068,7 +2068,7 @@
 		<acquire exp="36455" sp="4456" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="31" />
@@ -2127,7 +2127,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="21428" level="80" type="Monster" name="Hasturan">
+	<npc id="21428" level="78" type="Monster" name="Hasturan">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2139,7 +2139,7 @@
 		<acquire exp="34813" sp="4255" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="31" />
@@ -2202,7 +2202,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="21429" level="80" type="Monster" name="Hasturan">
+	<npc id="21429" level="78" type="Monster" name="Hasturan">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2215,7 +2215,7 @@
 		<acquire exp="36346" sp="4445" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="31" />
@@ -2278,7 +2278,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="21430" level="80" type="Monster" name="Arimanes">
+	<npc id="21430" level="78" type="Monster" name="Arimanes">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2297,7 +2297,7 @@
 		<acquire exp="50200" sp="6138" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="35" />
@@ -2366,7 +2366,7 @@
 			<height normal="57.75" grown="69" />
 		</collision>
 	</npc>
-	<npc id="21431" level="80" type="Monster" name="Arimanes">
+	<npc id="21431" level="78" type="Monster" name="Arimanes">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2381,7 +2381,7 @@
 		<acquire exp="42819" sp="5232" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="35" />
@@ -2446,7 +2446,7 @@
 			<height normal="57.75" grown="69" />
 		</collision>
 	</npc>
-	<npc id="21432" level="80" type="Monster" name="Chakram Beetle">
+	<npc id="21432" level="78" type="Monster" name="Chakram Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2463,7 +2463,7 @@
 		<acquire exp="69328" sp="8184" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="45" />
@@ -2515,7 +2515,7 @@
 			<height normal="54.5" />
 		</collision>
 	</npc>
-	<npc id="21433" level="79" type="Monster" name="Jamadar Beetle">
+	<npc id="21433" level="78" type="Monster" name="Jamadar Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2529,7 +2529,7 @@
 		<acquire exp="68949" sp="7836" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="45" />
@@ -2579,7 +2579,7 @@
 			<height normal="43.6" grown="52.5" />
 		</collision>
 	</npc>
-	<npc id="21434" level="82" type="Monster" name="Seer of Blood">
+	<npc id="21434" level="78" type="Monster" name="Seer of Blood">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2597,7 +2597,7 @@
 		<acquire exp="127910" sp="16242" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="50" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="31" />
@@ -2656,7 +2656,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="21435" level="80" type="Monster" name="Guide of Offering">
+	<npc id="21435" level="78" type="Monster" name="Guide of Offering">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -2670,7 +2670,7 @@
 		<acquire exp="68000" sp="8028" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -2724,7 +2724,7 @@
 			<height normal="30" grown="36" />
 		</collision>
 	</npc>
-	<npc id="21436" level="80" type="Monster" name="Leader of Offering">
+	<npc id="21436" level="78" type="Monster" name="Leader of Offering">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -2737,7 +2737,7 @@
 		<acquire exp="70537" sp="8328" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -2789,7 +2789,7 @@
 			<height normal="30" grown="36" />
 		</collision>
 	</npc>
-	<npc id="21437" level="79" type="Monster" name="Offering Bug">
+	<npc id="21437" level="78" type="Monster" name="Offering Bug">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2803,7 +2803,7 @@
 		<acquire exp="29203" sp="3320" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="45" />
@@ -3432,7 +3432,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6076" sp="556" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4066,7 +4066,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2765" sp="257" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4179,7 +4179,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7312" sp="679" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4274,7 +4274,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6144" sp="571" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4370,7 +4370,7 @@
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7312" sp="679" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4465,7 +4465,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6144" sp="571" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4561,7 +4561,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7312" sp="679" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4669,7 +4669,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6144" sp="571" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4779,7 +4779,7 @@
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7312" sp="679" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4889,7 +4889,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6144" sp="571" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4998,7 +4998,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15322" sp="1422" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5068,7 +5068,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15926" sp="1480" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5139,7 +5139,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15322" sp="1422" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5209,7 +5209,7 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="14734" sp="1368" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5280,7 +5280,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15322" sp="1422" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5363,7 +5363,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15926" sp="1480" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5449,7 +5449,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15322" sp="1422" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5535,7 +5535,7 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="14734" sp="1368" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5609,7 +5609,7 @@
 			<skill name="DDMagic" id="4589" level="6" /> <!-- Decrease Speed -->
 			<!-- <skill name="SelfBuff" id="4318" level="1" /> --> <!-- Ultimate Buff -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="25828" sp="2400" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5676,7 +5676,7 @@
 			<!-- <skill name="SelfBuff" id="4318" level="1" /> --> <!-- Ultimate Buff -->
 			<skill name="HoldMagic" id="4657" level="6" /> <!-- Hold -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="24637" sp="2288" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5759,7 +5759,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2938" sp="280" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5874,7 +5874,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7769" sp="740" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5969,7 +5969,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6528" sp="622" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6065,7 +6065,7 @@
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7769" sp="740" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6160,7 +6160,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6528" sp="622" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6256,7 +6256,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7769" sp="740" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6367,7 +6367,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6528" sp="622" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6476,7 +6476,7 @@
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="7769" sp="740" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6587,7 +6587,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4099" level="2" /> --> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6528" sp="622" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6699,7 +6699,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16278" sp="1550" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6769,7 +6769,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16920" sp="1612" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6840,7 +6840,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16278" sp="1550" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6910,7 +6910,7 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15656" sp="1490" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6981,7 +6981,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16278" sp="1550" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7061,7 +7061,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16920" sp="1612" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7147,7 +7147,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16278" sp="1550" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7231,7 +7231,7 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="15656" sp="1490" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7307,7 +7307,7 @@
 			<skill name="DDMagic" id="4589" level="6" /> <!-- Decrease Speed -->
 			<!-- <skill name="SelfBuff" id="4318" level="1" /> --> <!-- Ultimate Buff -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="27444" sp="2612" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7374,7 +7374,7 @@
 			<!-- <skill name="SelfBuff" id="4318" level="1" /> --> <!-- Ultimate Buff -->
 			<skill name="HoldMagic" id="4657" level="6" /> <!-- Hold -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="26176" sp="2492" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7457,7 +7457,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="3116" sp="305" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7559,7 +7559,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="8240" sp="806" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7654,7 +7654,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6924" sp="678" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7750,7 +7750,7 @@
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="8240" sp="806" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7845,7 +7845,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6924" sp="678" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7941,7 +7941,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="8240" sp="806" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -8046,7 +8046,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6924" sp="678" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -8151,7 +8151,7 @@
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="8240" sp="806" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -8258,7 +8258,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
 			<!-- <skill name="SelfBuff" id="4092" level="1" /> --> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="6924" sp="678" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -8369,7 +8369,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17264" sp="1688" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -8439,7 +8439,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17946" sp="1756" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

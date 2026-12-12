@@ -1,5 +1,196 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_01" minZ="-3643" maxZ="-3243">
+				<node x="43981" y="56193" />
+				<node x="44810" y="55802" />
+				<node x="45199" y="56671" />
+				<node x="44605" y="56898" />
+				<node x="44136" y="56701" />
+			</territory>
+		</territories>
+		<npc id="24140" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_02" minZ="-3672" maxZ="-3172">
+				<node x="43834" y="54624" />
+				<node x="44520" y="54478" />
+				<node x="44729" y="55609" />
+				<node x="43858" y="55855" />
+			</territory>
+		</territories>
+		<npc id="24140" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_03" minZ="-3697" maxZ="-3297">
+				<node x="42708" y="55276" />
+				<node x="42718" y="54681" />
+				<node x="43607" y="54636" />
+				<node x="43700" y="55909" />
+				<node x="43000" y="55965" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_05" minZ="-3706" maxZ="-3206">
+				<node x="42274" y="56344" />
+				<node x="43414" y="56198" />
+				<node x="43745" y="56896" />
+				<node x="42628" y="57361" />
+				<node x="41900" y="56942" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_06" minZ="-3333" maxZ="-2933">
+				<node x="40783" y="57641" />
+				<node x="41153" y="58079" />
+				<node x="40694" y="58897" />
+				<node x="40125" y="58341" />
+			</territory>
+		</territories>
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_07" minZ="-3271" maxZ="-2871">
+				<node x="40075" y="58640" />
+				<node x="40818" y="59102" />
+				<node x="40759" y="59659" />
+				<node x="39879" y="59810" />
+				<node x="39784" y="59157" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_08" minZ="-3271" maxZ="-2871">
+				<node x="40724" y="60537" />
+				<node x="40893" y="59796" />
+				<node x="41863" y="59930" />
+				<node x="41479" y="61133" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_09" minZ="-3284" maxZ="-2884">
+				<node x="42879" y="60036" />
+				<node x="42914" y="60644" />
+				<node x="42457" y="61410" />
+				<node x="41613" y="61135" />
+				<node x="41989" y="59951" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_10" minZ="-3332" maxZ="-2932">
+				<node x="41188" y="58652" />
+				<node x="42654" y="58762" />
+				<node x="42256" y="59684" />
+				<node x="41116" y="59461" />
+			</territory>
+		</territories>
+		<npc id="24139" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_11" minZ="-3345" maxZ="-2995">
+				<node x="42908" y="58880" />
+				<node x="43497" y="59156" />
+				<node x="44177" y="59194" />
+				<node x="44237" y="60167" />
+				<node x="42849" y="59617" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="3" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_12" minZ="-3505" maxZ="-3105">
+				<node x="44622" y="59640" />
+				<node x="45906" y="59701" />
+				<node x="45995" y="60754" />
+				<node x="44971" y="60752" />
+				<node x="44428" y="60282" />
+			</territory>
+		</territories>
+		<npc id="24139" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_13" minZ="-3584" maxZ="-3184">
+				<node x="46046" y="59705" />
+				<node x="46788" y="59453" />
+				<node x="47126" y="60166" />
+				<node x="46174" y="60646" />
+			</territory>
+		</territories>
+		<npc id="24139" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_14" minZ="-3653" maxZ="-3253">
+				<node x="46923" y="58810" />
+				<node x="48454" y="58667" />
+				<node x="48322" y="59658" />
+				<node x="47378" y="59904" />
+			</territory>
+		</territories>
+		<npc id="24139" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24142" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren03_2119_15" minZ="-3707" maxZ="-3307">
+				<node x="47439" y="57865" />
+				<node x="48539" y="57410" />
+				<node x="48418" y="58512" />
+				<node x="47171" y="58437" />
+			</territory>
+		</territories>
+		<npc id="24139" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Reep Child -->
+		<npc id="24140" count="2" respawnTime="20sec" chaseRange="1500" /> <!-- Needle Child -->
+		<npc id="24141" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Blossom Child -->
+		<npc id="24142" count="1" respawnTime="20sec" chaseRange="1500" /> <!-- Teasle Child -->
+	</spawn>
 	<spawn name="ShadowOfTheMotherTree">
 		<group>
 			<npc id="24117" x="51336" y="54232" z="-3368" heading="36991" respawnTime="60sec" chaseRange="1500" /> <!-- Crystal Reep -->
@@ -259,105 +450,30 @@
 			<npc id="24121" x="43528" y="44728" z="-3704" heading="13684" respawnTime="60sec" chaseRange="1500" /> <!-- Treant Blossom -->
 			<npc id="24125" x="43544" y="44264" z="-3696" heading="41999" respawnTime="60sec" chaseRange="1500" /> <!-- Creeper Rampike -->
 			<npc id="24121" x="43928" y="43352" z="-3576" heading="47186" respawnTime="60sec" chaseRange="1500" /> <!-- Treant Blossom -->
-			<npc id="24141" x="43224" y="55304" z="-3680" heading="54970" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="43608" y="55672" z="-3632" heading="8551" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="44152" y="55240" z="-3600" heading="58565" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="44600" y="55528" z="-3512" heading="53690" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24142" x="44392" y="55656" z="-3544" heading="48840" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
 			<npc id="24142" x="43832" y="55496" z="-3616" heading="36712" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24142" x="44440" y="56360" z="-3528" heading="45242" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24142" x="43624" y="55880" z="-3624" heading="7116" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
 			<npc id="24142" x="42888" y="55736" z="-3688" heading="34431" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24140" x="43320" y="55016" z="-3672" heading="60677" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24140" x="43608" y="55224" z="-3656" heading="6517" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24140" x="44152" y="55480" z="-3584" heading="4991" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24140" x="44456" y="55960" z="-3520" heading="7726" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24141" x="43096" y="55768" z="-3680" heading="42753" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24140" x="44328" y="56760" z="-3584" heading="49979" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24139" x="43496" y="54952" z="-3672" heading="45985" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24139" x="43352" y="55752" z="-3656" heading="10376" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24139" x="44072" y="56552" z="-3584" heading="11411" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="44696" y="56488" z="-3512" heading="35084" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
 			<npc id="24141" x="42920" y="56088" z="-3680" heading="31513" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
 			<npc id="24139" x="42536" y="55528" z="-3688" heading="32263" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24140" x="44216" y="56776" z="-3592" heading="54303" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24139" x="43576" y="56760" z="-3672" heading="47644" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24140" x="43528" y="56904" z="-3680" heading="19889" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24140" x="43672" y="56776" z="-3656" heading="42841" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24141" x="44760" y="55928" z="-3488" heading="35323" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24142" x="44632" y="56472" z="-3528" heading="2659" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
 			<npc id="24139" x="43912" y="56504" z="-3600" heading="54441" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24139" x="43464" y="56648" z="-3664" heading="29425" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="40488" y="58568" z="-3231" heading="54388" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="40808" y="58520" z="-3235" heading="11063" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24140" x="40264" y="58776" z="-3214" heading="18708" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24142" x="40520" y="58680" z="-3228" heading="37604" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
 			<npc id="24140" x="40680" y="58885" z="-3224" heading="47165" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24142" x="40920" y="59240" z="-3221" heading="57797" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24142" x="41464" y="59944" z="-3230" heading="7116" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24139" x="41288" y="59864" z="-3224" heading="57787" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24142" x="40472" y="59496" z="-3206" heading="38938" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24141" x="40232" y="59560" z="-3199" heading="48480" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="40072" y="59448" z="-3201" heading="61096" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24139" x="40328" y="59112" z="-3212" heading="56812" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="41032" y="60360" z="-3207" heading="58606" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="41400" y="60872" z="-3208" heading="7907" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24142" x="41432" y="60536" z="-3211" heading="50209" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24139" x="41112" y="60760" z="-3209" heading="56078" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24140" x="40936" y="60760" z="-3213" heading="56710" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24140" x="41208" y="60920" z="-3201" heading="5826" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24139" x="39992" y="59704" z="-3189" heading="59266" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24140" x="40040" y="59832" z="-3179" heading="44831" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24142" x="39832" y="59432" z="-3600" heading="54465" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24142" x="42024" y="61000" z="-3488" heading="24653" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24142" x="42280" y="60904" z="-3220" heading="35048" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24139" x="42184" y="61240" z="-3225" heading="43080" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="42024" y="60696" z="-3204" heading="46510" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24139" x="41752" y="60952" z="-3207" heading="56419" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="42648" y="61016" z="-3233" heading="37679" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24139" x="42200" y="59288" z="-3279" heading="50341" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24140" x="42600" y="61320" z="-3229" heading="44339" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24139" x="42696" y="61192" z="-3230" heading="42382" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24141" x="40968" y="59752" z="-3207" heading="57117" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24142" x="42984" y="59112" z="-3275" heading="26028" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24141" x="43352" y="59256" z="-3267" heading="3814" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="43832" y="59496" z="-3275" heading="31888" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24139" x="43640" y="59304" z="-3268" heading="32767" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="43000" y="59304" z="-3277" heading="26999" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24139" x="42984" y="59512" z="-3262" heading="38182" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24140" x="43064" y="59032" z="-3273" heading="22558" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24140" x="43240" y="59096" z="-3272" heading="25107" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24142" x="42680" y="59448" z="-3250" heading="23911" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24140" x="45096" y="60136" z="-3333" heading="34482" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24142" x="44744" y="60360" z="-3316" heading="46191" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24141" x="45048" y="60536" z="-3322" heading="35178" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24140" x="45320" y="59976" z="-3336" heading="24433" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24142" x="45240" y="60008" z="-3335" heading="36555" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24141" x="45592" y="59864" z="-3354" heading="26523" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24139" x="45688" y="60344" z="-3362" heading="29581" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24139" x="45512" y="60504" z="-3345" heading="37031" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24140" x="45976" y="59912" z="-3584" heading="12892" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24140" x="46136" y="60024" z="-3576" heading="24344" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24142" x="46168" y="60296" z="-3560" heading="33346" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24141" x="46328" y="60248" z="-3560" heading="33767" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24142" x="46456" y="60216" z="-3560" heading="31437" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24139" x="46632" y="59784" z="-3568" heading="27518" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24141" x="46808" y="59784" z="-3576" heading="26135" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
 			<npc id="24142" x="47208" y="59736" z="-3624" heading="27519" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24139" x="47096" y="59064" z="-3624" heading="17370" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
 			<npc id="24139" x="47160" y="58664" z="-3624" heading="25188" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24140" x="47304" y="58984" z="-3624" heading="17441" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24141" x="47768" y="58712" z="-3752" heading="18616" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
 			<npc id="24141" x="48350" y="58622" z="-3613" heading="59571" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
 			<npc id="24142" x="48536" y="58264" z="-3736" heading="13001" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24142" x="48196" y="58350" z="-3614" heading="25244" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24139" x="47736" y="58072" z="-3752" heading="19739" respawnTime="60sec" chaseRange="1500" /> <!-- Reep Child -->
-			<npc id="24140" x="47672" y="58168" z="-3744" heading="29390" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
-			<npc id="24140" x="47592" y="58040" z="-3720" heading="43411" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24141" x="47752" y="57704" z="-3615" heading="53874" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24141" x="48408" y="57816" z="-3736" heading="26856" respawnTime="60sec" chaseRange="1500" /> <!-- Blossom Child -->
-			<npc id="24142" x="47944" y="59496" z="-3610" heading="35303" respawnTime="60sec" chaseRange="1500" /> <!-- Teasle Child -->
-			<npc id="24140" x="47721" y="59435" z="-3624" heading="35553" respawnTime="60sec" chaseRange="1500" /> <!-- Needle Child -->
 			<npc id="24125" x="41400" y="37208" z="-3568" heading="7579" respawnTime="60sec" chaseRange="1500" /> <!-- Creeper Rampike -->
 			<npc id="24123" x="40776" y="36968" z="-3336" heading="3823" respawnTime="60sec" chaseRange="1500" /> <!-- Flush Teasle -->
 			<npc id="24123" x="40312" y="36920" z="-3291" heading="33897" respawnTime="60sec" chaseRange="1500" /> <!-- Flush Teasle -->

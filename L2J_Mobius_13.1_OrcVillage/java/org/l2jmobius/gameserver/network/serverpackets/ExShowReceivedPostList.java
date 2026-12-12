@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.enums.MailType;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
 /**
+ * This packet is sent to the client to display a list of received posts.<br>
+ * It contains information regarding messages or content that the user has received.
  * @author Mobius
  */
 public class ExShowReceivedPostList extends ServerPacket
@@ -40,6 +42,11 @@ public class ExShowReceivedPostList extends ServerPacket
 	
 	private final List<MailMessage> _inbox;
 	
+	/**
+	 * This constructor initializes the packet with a list of received mail messages.<br>
+	 * It retrieves the inbox data for a specific object from the {@code MailManager}.
+	 * @param objectId The unique identifier of the object to fetch mail for.
+	 */
 	public ExShowReceivedPostList(int objectId)
 	{
 		_inbox = MailManager.getInstance().getInbox(objectId);

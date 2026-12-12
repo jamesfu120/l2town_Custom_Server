@@ -22,6 +22,11 @@ package org.l2jmobius.gameserver.entity.actor.appearance;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Represents the visual appearance of a {@code Player}.<br>
+ * It manages data such as gender, hair style, and other cosmetic attributes.<br>
+ * This class is used to determine how a player character looks in the game world.
+ */
 public class PlayerAppearance
 {
 	public static final int DEFAULT_TITLE_COLOR = 0xECF9A2;
@@ -48,6 +53,14 @@ public class PlayerAppearance
 	/** The default title color is 0xECF9A2. */
 	private int _titleColor = DEFAULT_TITLE_COLOR;
 	
+	/**
+	 * Creates a new {@code PlayerAppearance} object.<br>
+	 * This constructor initializes the basic visual traits of a player.
+	 * @param face The face type identifier.
+	 * @param hColor The hair color value.
+	 * @param hStyle The hair style identifier.
+	 * @param isFemale Set to {@code true} if the character is female, or {@code false} otherwise.
+	 */
 	public PlayerAppearance(byte face, byte hColor, byte hStyle, boolean isFemale)
 	{
 		_face = face;
@@ -57,7 +70,9 @@ public class PlayerAppearance
 	}
 	
 	/**
-	 * @param visibleName The visibleName to set.
+	 * Sets the name that other players see for this character.<br>
+	 * This name can be different from the actual account name.
+	 * @param visibleName The new name to display for the player.
 	 */
 	public void setVisibleName(String visibleName)
 	{
@@ -65,7 +80,9 @@ public class PlayerAppearance
 	}
 	
 	/**
-	 * @return Returns the visibleName.
+	 * Retrieves the name that is displayed to other players.<br>
+	 * If no custom visible name is set, it returns the owner's real name.
+	 * @return The {@code String} representing the visible name.
 	 */
 	public String getVisibleName()
 	{
@@ -73,7 +90,9 @@ public class PlayerAppearance
 	}
 	
 	/**
-	 * @param visibleTitle The visibleTitle to set.
+	 * Sets the title that is displayed for the player.<br>
+	 * This value can be different from the actual title.
+	 * @param visibleTitle The new title string to display.
 	 */
 	public void setVisibleTitle(String visibleTitle)
 	{
@@ -81,46 +100,70 @@ public class PlayerAppearance
 	}
 	
 	/**
-	 * @return Returns the visibleTitle.
+	 * Retrieves the title currently displayed for the player.<br>
+	 * If {@code _visibleTitle} is {@code null}, it returns the owner's default title.<br>
+	 * Otherwise, it returns the custom visible title.
+	 * @return The string representing the visible title of the player.
 	 */
 	public String getVisibleTitle()
 	{
 		return _visibleTitle == null ? _owner.getTitle() : _visibleTitle;
 	}
 	
+	/**
+	 * Retrieves the current face ID of the player.<br>
+	 * This value determines which facial appearance is displayed.
+	 * @return The {@code byte} value representing the face.
+	 */
 	public byte getFace()
 	{
 		return _face;
 	}
 	
 	/**
-	 * @param value
+	 * Updates the face type of the player appearance.<br>
+	 * The provided {@code int} value is cast to a {@code byte}.
+	 * @param value The new face value to set.
 	 */
 	public void setFace(int value)
 	{
 		_face = (byte) value;
 	}
 	
+	/**
+	 * Retrieves the current hair color of the player.<br>
+	 * The value is stored as a {@code byte}.
+	 * @return the hair color as a {@code byte}
+	 */
 	public byte getHairColor()
 	{
 		return _hairColor;
 	}
 	
 	/**
-	 * @param value
+	 * Sets the hair color for the player.<br>
+	 * The {@code value} is cast to a {@code byte}.
+	 * @param value The new hair color value.
 	 */
 	public void setHairColor(int value)
 	{
 		_hairColor = (byte) value;
 	}
 	
+	/**
+	 * Retrieves the current hair style of the player.<br>
+	 * This value is stored as a {@code byte}.
+	 * @return The current hair style ID.
+	 */
 	public byte getHairStyle()
 	{
 		return _hairStyle;
 	}
 	
 	/**
-	 * @param value
+	 * Updates the hair style of the player.<br>
+	 * The new style is stored as a {@code byte}.
+	 * @param value The new hair style identifier.
 	 */
 	public void setHairStyle(int value)
 	{
@@ -128,28 +171,48 @@ public class PlayerAppearance
 	}
 	
 	/**
-	 * @return true if char is female
+	 * Checks if the player character is female.
+	 * @return {@code true} if the character is female, {@code false} otherwise.
 	 */
 	public boolean isFemale()
 	{
 		return _isFemale;
 	}
 	
+	/**
+	 * Sets the gender of the player to female.<br>
+	 * This updates the {@code _isFemale} field to {@code true}.
+	 */
 	public void setFemale()
 	{
 		_isFemale = true;
 	}
 	
+	/**
+	 * Sets the player's gender to male.<br>
+	 * This method updates the {@code _isFemale} field to {@code false}.
+	 */
 	public void setMale()
 	{
 		_isFemale = false;
 	}
 	
+	/**
+	 * Retrieves the current color of the player's name.<br>
+	 * This value is used to determine how the name appears in the game world.
+	 * @return The {@code int} color value of the name.
+	 */
 	public int getNameColor()
 	{
 		return _nameColor;
 	}
 	
+	/**
+	 * Sets the color of the player's name.<br>
+	 * The value must be a non-negative integer.<br>
+	 * If {@code nameColor} is less than 0, no changes are made.
+	 * @param nameColor The new color value for the name.
+	 */
 	public void setNameColor(int nameColor)
 	{
 		if (nameColor < 0)
@@ -160,16 +223,34 @@ public class PlayerAppearance
 		_nameColor = nameColor;
 	}
 	
+	/**
+	 * Sets the name color using RGB values.<br>
+	 * This method converts individual colors into a single integer.
+	 * @param red The amount of red in the color.
+	 * @param green The amount of green in the color.
+	 * @param blue The amount of blue in the color.
+	 */
 	public void setNameColor(int red, int green, int blue)
 	{
 		_nameColor = (red & 0xFF) + ((green & 0xFF) << 8) + ((blue & 0xFF) << 16);
 	}
 	
+	/**
+	 * Retrieves the current color of the player's title.<br>
+	 * This value is used to determine how the title text is rendered.
+	 * @return The {@code int} color value of the title.
+	 */
 	public int getTitleColor()
 	{
 		return _titleColor;
 	}
 	
+	/**
+	 * Sets the color of the player's visible title.<br>
+	 * The value must be a non-negative integer.<br>
+	 * If the provided {@code titleColor} is less than 0, no changes are made.
+	 * @param titleColor The new color value for the title.
+	 */
 	public void setTitleColor(int titleColor)
 	{
 		if (titleColor < 0)
@@ -180,13 +261,22 @@ public class PlayerAppearance
 		_titleColor = titleColor;
 	}
 	
+	/**
+	 * Sets the color of the player title using RGB values.<br>
+	 * This method converts individual red, green, and blue components into a single integer color.
+	 * @param red The red component of the color.
+	 * @param green The green component of the color.
+	 * @param blue The blue component of the color.
+	 */
 	public void setTitleColor(int red, int green, int blue)
 	{
 		_titleColor = (red & 0xFF) + ((green & 0xFF) << 8) + ((blue & 0xFF) << 16);
 	}
 	
 	/**
-	 * @param owner The owner to set.
+	 * Sets the {@code Player} who owns this appearance.<br>
+	 * This updates the internal {@code _owner} field.
+	 * @param owner The {@code Player} object to set as the owner.
 	 */
 	public void setOwner(Player owner)
 	{
@@ -194,7 +284,8 @@ public class PlayerAppearance
 	}
 	
 	/**
-	 * @return Returns the owner.
+	 * Retrieves the {@code Player} that owns this appearance.
+	 * @return the {@code Player} owner of this appearance.
 	 */
 	public Player getOwner()
 	{

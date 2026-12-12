@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.data.holders.AttendanceItemHolder;
 import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Attendance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceProgress;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -39,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.attendance.ExVipAttendance
 import org.l2jmobius.gameserver.network.serverpackets.attendance.ExVipAttendanceReward;
 
 /**
+ * Handles the client request to claim a VIP attendance item reward.<br>
+ * This packet triggers the logic to grant rewards based on the player's current attendance status.
  * @author Serenitty, CostyKiller
  */
 public class RequestVipAttendanceItemReward extends ClientPacket
@@ -77,7 +80,14 @@ public class RequestVipAttendanceItemReward extends ClientPacket
 			return;
 		}
 		
-		final AttendanceInfoHolder attendanceInfo = player.getAttendanceInfo();
+		if (!player.isInventoryUnder80(false))
+		{
+			player.sendPacket(SystemMessageId.THE_ATTENDANCE_REWARD_CANNOT_BE_RECEIVED_AS_YOUR_INVENTORY_S_WEIGHT_SLOT_LIMIT_HAS_BEEN_EXCEEDED);
+			return;
+		}
+		
+		final Attendance attendance = player.getAttendance();
+		final AttendanceProgress attendanceInfo = attendance.getProgress();
 		if (!attendanceInfo.isRewardAvailable())
 		{
 			player.sendMessage("Calendar abuse detected. GM has been informed!");
@@ -96,7 +106,7 @@ public class RequestVipAttendanceItemReward extends ClientPacket
 			{
 				final AttendanceItemHolder reward = rewards.get(firstUnclaimedDay - 1);
 				player.addItem(ItemProcessType.REWARD, reward.getItemId(), reward.getItemCount(), player, true);
-				player.setAttendanceInfo(firstUnclaimedDay);
+				attendance.setProgress(firstUnclaimedDay);
 				
 				final SystemMessage msg = new SystemMessage(SystemMessageId.YOU_VE_RECEIVED_YOUR_VIP_ATTENDANCE_REWARD_FOR_DAY_S1);
 				msg.addInt(firstUnclaimedDay);
@@ -110,7 +120,7 @@ public class RequestVipAttendanceItemReward extends ClientPacket
 					{
 						if (worldPlayer.getAccountName().equals(player.getAccountName()))
 						{
-							worldPlayer.setAttendanceInfo(firstUnclaimedDay);
+							attendance.setProgress(firstUnclaimedDay);
 							worldPlayer.sendPacket(new ExVipAttendanceList(worldPlayer));
 						}
 					}
@@ -123,20 +133,21 @@ public class RequestVipAttendanceItemReward extends ClientPacket
 			return;
 		}
 		
-		// Normal mode: claim requested day and auto-claim all skipped days before it.
-		if ((_day > 0) && (_day <= rewards.size()))
+		// Normal mode: claim requested day and auto-claim all skipped (previous) days before it.
+		// Require _day to advance past already-claimed days, preventing re-claims and index roll-back abuse.
+		if ((_day > rewardIndex) && (_day <= rewards.size()))
 		{
-			// Claim all unclaimed rewards before the current day.
+			// Claim all unclaimed rewards before the requested day.
 			for (int i = rewardIndex; i < (_day - 1); i++)
 			{
 				final AttendanceItemHolder unreclaimedReward = rewards.get(i);
 				player.addItem(ItemProcessType.REWARD, unreclaimedReward.getItemId(), unreclaimedReward.getItemCount(), player, true);
 			}
 			
-			// Claim the current day's reward.
+			// Claim the requested day's reward.
 			final AttendanceItemHolder reward = rewards.get(_day - 1); // Subtract 1 because the index is 0-based.
 			player.addItem(ItemProcessType.REWARD, reward.getItemId(), reward.getItemCount(), player, true);
-			player.setAttendanceInfo(_day); // Update reward index.
+			attendance.setProgress(_day); // Update reward index.
 			
 			// Send message.
 			final SystemMessage msg = new SystemMessage(SystemMessageId.YOU_VE_RECEIVED_YOUR_VIP_ATTENDANCE_REWARD_FOR_DAY_S1);
@@ -153,7 +164,7 @@ public class RequestVipAttendanceItemReward extends ClientPacket
 				{
 					if (worldPlayer.getAccountName().equals(player.getAccountName()))
 					{
-						worldPlayer.setAttendanceInfo(_day); // Update reward index.
+						attendance.setProgress(_day); // Update reward index.
 						worldPlayer.sendPacket(new ExVipAttendanceList(worldPlayer));
 					}
 				}

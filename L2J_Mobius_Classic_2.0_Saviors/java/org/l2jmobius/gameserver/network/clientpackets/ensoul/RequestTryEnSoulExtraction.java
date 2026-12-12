@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.mechanics.ensoul.EnsoulOption;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.ensoul.ExEnSoulExtractionResult;
 
 /**
+ * Handles the client request to attempt an Ensoul extraction.<br>
+ * This packet is sent when a player tries to extract an item using the Ensoul system.
  * @author Mobius
  */
 public class RequestTryEnSoulExtraction extends ClientPacket
@@ -59,90 +62,100 @@ public class RequestTryEnSoulExtraction extends ClientPacket
 			return;
 		}
 		
-		final Item item = player.getInventory().getItemByObjectId(_itemObjectId);
+		final PlayerInventory inventory = player.getInventory();
+		final Item item = inventory.getItemByObjectId(_itemObjectId);
 		if (item == null)
 		{
 			return;
 		}
 		
-		// Type and position come from the client: two normal slots and one special slot, else an out of bounds index.
-		if (((_type != 1) || (_position < 0) || (_position > 1)) && ((_type != 2) || (_position != 0)))
+		// Serialize on the item so a second request cannot extract the same ability twice.
+		synchronized (item)
 		{
-			player.sendPacket(new ExEnSoulExtractionResult(false, item));
-			return;
-		}
-		
-		if (player.isInStoreMode() || (player.getActiveTradeList() != null) || player.hasItemRequest())
-		{
-			player.sendPacket(new ExEnSoulExtractionResult(false, item));
-			return;
-		}
-		
-		EnsoulOption option = null;
-		if (_type == 1)
-		{
-			option = item.getSpecialAbility(_position);
-			
-			// If position is invalid, check the other one.
-			if ((option == null) && (_position == 0))
+			// Type and position come from the client: two normal slots and one special slot, else an out of bounds index.
+			if (((_type != 1) || (_position < 0) || (_position > 1)) && ((_type != 2) || (_position != 0)))
 			{
-				option = item.getSpecialAbility(1);
-				if (option != null)
-				{
-					_position = 1;
-				}
-			}
-		}
-		
-		if (_type == 2)
-		{
-			option = item.getAdditionalSpecialAbility(_position);
-		}
-		
-		if (option == null)
-		{
-			return;
-		}
-		
-		final Collection<ItemHolder> removalFee = EnsoulData.getInstance().getRemovalFee(item.getTemplate().getCrystalType());
-		if (removalFee.isEmpty())
-		{
-			return;
-		}
-		
-		// Check if player has required items.
-		for (ItemHolder itemHolder : removalFee)
-		{
-			if (player.getInventory().getInventoryItemCount(itemHolder.getId(), -1) < itemHolder.getCount())
-			{
-				player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT);
 				player.sendPacket(new ExEnSoulExtractionResult(false, item));
 				return;
 			}
+			
+			if (player.isInStoreMode() || (player.getActiveTradeList() != null) || player.hasItemRequest())
+			{
+				player.sendPacket(new ExEnSoulExtractionResult(false, item));
+				return;
+			}
+			
+			EnsoulOption option = null;
+			if (_type == 1)
+			{
+				option = item.getSpecialAbility(_position);
+				
+				// If position is invalid, check the other one.
+				if ((option == null) && (_position == 0))
+				{
+					option = item.getSpecialAbility(1);
+					if (option != null)
+					{
+						_position = 1;
+					}
+				}
+			}
+			
+			if (_type == 2)
+			{
+				option = item.getAdditionalSpecialAbility(_position);
+			}
+			
+			if (option == null)
+			{
+				return;
+			}
+			
+			final Collection<ItemHolder> removalFee = EnsoulData.getInstance().getRemovalFee(item.getTemplate().getCrystalType());
+			if (removalFee.isEmpty())
+			{
+				return;
+			}
+			
+			// Check if player has required items.
+			for (ItemHolder itemHolder : removalFee)
+			{
+				if (inventory.getInventoryItemCount(itemHolder.getId(), -1) < itemHolder.getCount())
+				{
+					player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT);
+					player.sendPacket(new ExEnSoulExtractionResult(false, item));
+					return;
+				}
+			}
+			
+			// Take required items.
+			for (ItemHolder itemHolder : removalFee)
+			{
+				if (!player.destroyItemByItemId(ItemProcessType.FEE, itemHolder.getId(), itemHolder.getCount(), player, true))
+				{
+					player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT);
+					player.sendPacket(new ExEnSoulExtractionResult(false, item));
+					return;
+				}
+			}
+			
+			// Remove equipped rune.
+			item.removeSpecialAbility(_position, _type);
+			item.applySpecialAbilities(); // The second rune moved to the first slot lost its skill on an equipped item.
+			final InventoryUpdate iu = new InventoryUpdate();
+			iu.addModifiedItem(item);
+			
+			// Add rune in player inventory.
+			final int runeId = EnsoulData.getInstance().getStone(_type, option.getId());
+			if (runeId > 0)
+			{
+				iu.addItem(player.addItem(ItemProcessType.REWARD, runeId, 1, player, true));
+			}
+			
+			player.sendInventoryUpdate(iu);
+			player.sendItemList(false);
+			
+			player.sendPacket(new ExEnSoulExtractionResult(true, item));
 		}
-		
-		// Take required items.
-		for (ItemHolder itemHolder : removalFee)
-		{
-			player.destroyItemByItemId(ItemProcessType.FEE, itemHolder.getId(), itemHolder.getCount(), player, true);
-		}
-		
-		// Remove equipped rune.
-		item.removeSpecialAbility(_position, _type);
-		item.applySpecialAbilities(); // The second rune moved to the first slot lost its skill on an equipped item.
-		final InventoryUpdate iu = new InventoryUpdate();
-		iu.addModifiedItem(item);
-		
-		// Add rune in player inventory.
-		final int runeId = EnsoulData.getInstance().getStone(_type, option.getId());
-		if (runeId > 0)
-		{
-			iu.addItem(player.addItem(ItemProcessType.REWARD, runeId, 1, player, true));
-		}
-		
-		player.sendInventoryUpdate(iu);
-		player.sendItemList(false);
-		
-		player.sendPacket(new ExEnSoulExtractionResult(true, item));
 	}
 }

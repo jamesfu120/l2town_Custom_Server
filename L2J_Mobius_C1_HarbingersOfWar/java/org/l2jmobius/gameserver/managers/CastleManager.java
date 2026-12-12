@@ -40,6 +40,10 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
+/**
+ * Manages the lifecycle and state of {@code Castle} objects within the game world.<br>
+ * This class handles the loading, saving, and general maintenance of castle data.
+ */
 public class CastleManager
 {
 	private static final Logger LOGGER = Logger.getLogger(CastleManager.class.getName());
@@ -62,11 +66,26 @@ public class CastleManager
 		8183
 	};
 	
+	/**
+	 * Finds the index of the castle closest to a specific object.<br>
+	 * This method searches all available castles and returns the one with the shortest distance.<br>
+	 * If no castle is found, it returns -1.
+	 * @param obj The {@code WorldObject} used to calculate the distance.
+	 * @return The index of the nearest {@code Castle}, or -1 if none exist.
+	 */
 	public int findNearestCastleIndex(WorldObject obj)
 	{
 		return findNearestCastleIndex(obj, Long.MAX_VALUE);
 	}
 	
+	/**
+	 * Finds the index of the closest {@code Castle} to a given {@code WorldObject}.<br>
+	 * This method searches for castles within a specific maximum distance.<br>
+	 * It returns the index from the internal castle list.
+	 * @param obj The {@code WorldObject} used as the starting point for the search.
+	 * @param maxDistanceValue The maximum distance to consider when searching for a castle.
+	 * @return The index of the nearest {@code Castle}, or -1 if no castle is found within range.
+	 */
 	public int findNearestCastleIndex(WorldObject obj, long maxDistanceValue)
 	{
 		int index = getCastleIndex(obj);
@@ -95,6 +114,13 @@ public class CastleManager
 		return index;
 	}
 	
+	/**
+	 * Retrieves a {@code Castle} object based on its unique identifier.<br>
+	 * This method looks up the castle in the internal map.<br>
+	 * It returns {@code null} if no castle is found with the given ID.
+	 * @param castleId The unique integer ID of the castle to find.
+	 * @return The corresponding {@code Castle} object or {@code null}.
+	 */
 	public Castle getCastleById(int castleId)
 	{
 		for (Castle temp : _castles)
@@ -108,6 +134,13 @@ public class CastleManager
 		return null;
 	}
 	
+	/**
+	 * Retrieves the {@code Castle} owned by a specific {@code Clan}.<br>
+	 * This method searches through all active castles to find a match.<br>
+	 * It returns {@code null} if no castle is found or if the input is {@code null}.
+	 * @param clan The {@code Clan} that owns the castle.
+	 * @return The {@code Castle} object owned by the clan, or {@code null}.
+	 */
 	public Castle getCastleByOwner(Clan clan)
 	{
 		if (clan == null)
@@ -126,6 +159,12 @@ public class CastleManager
 		return null;
 	}
 	
+	/**
+	 * Retrieves a {@code Castle} object based on its name.<br>
+	 * The search is case-insensitive and ignores surrounding whitespace.
+	 * @param name The name of the castle to find.
+	 * @return The matching {@code Castle} object, or {@code null} if no match is found.
+	 */
 	public Castle getCastle(String name)
 	{
 		for (Castle temp : _castles)
@@ -139,6 +178,14 @@ public class CastleManager
 		return null;
 	}
 	
+	/**
+	 * Retrieves a {@code Castle} based on its world coordinates.<br>
+	 * This method checks if any castle contains the specified location.
+	 * @param x The x-coordinate of the position.
+	 * @param y The y-coordinate of the position.
+	 * @param z The z-coordinate of the position.
+	 * @return The {@code Castle} at the location, or {@code null} if none is found.
+	 */
 	public Castle getCastle(int x, int y, int z)
 	{
 		for (Castle temp : _castles)
@@ -152,11 +199,24 @@ public class CastleManager
 		return null;
 	}
 	
+	/**
+	 * Retrieves the {@code Castle} located at the position of the provided object.<br>
+	 * This method uses the coordinates from the {@code WorldObject}.
+	 * @param activeObject The {@code WorldObject} used to determine the location.
+	 * @return The {@code Castle} at that location, or {@code null} if none exists.
+	 */
 	public Castle getCastle(WorldObject activeObject)
 	{
 		return getCastle(activeObject.getX(), activeObject.getY(), activeObject.getZ());
 	}
 	
+	/**
+	 * Retrieves the list index of a specific castle.<br>
+	 * This method searches for a {@code Castle} matching the provided {@code castleId}.<br>
+	 * It returns the position in the internal list if found.
+	 * @param castleId The unique identifier of the castle to locate.
+	 * @return The zero-based index of the castle, or -1 if no match is found.
+	 */
 	public int getCastleIndex(int castleId)
 	{
 		Castle castle;
@@ -172,11 +232,25 @@ public class CastleManager
 		return -1;
 	}
 	
+	/**
+	 * Retrieves the index of the castle based on a {@code WorldObject}.<br>
+	 * This method uses the coordinates of the provided object to find the correct castle.
+	 * @param activeObject The {@code WorldObject} used to determine the location.
+	 * @return The integer index of the castle.
+	 */
 	public int getCastleIndex(WorldObject activeObject)
 	{
 		return getCastleIndex(activeObject.getX(), activeObject.getY(), activeObject.getZ());
 	}
 	
+	/**
+	 * Finds the index of a {@code Castle} at specific coordinates.<br>
+	 * It checks if any castle contains the provided {@code x}, {@code y}, and {@code z} positions.
+	 * @param x The x-coordinate to check.
+	 * @param y The y-coordinate to check.
+	 * @param z The z-coordinate to check.
+	 * @return The index of the castle if found, or -1 if no castle is at those coordinates.
+	 */
 	public int getCastleIndex(int x, int y, int z)
 	{
 		Castle castle;
@@ -192,11 +266,20 @@ public class CastleManager
 		return -1;
 	}
 	
+	/**
+	 * Retrieves the list of all castles.
+	 * @return a {@code List} containing all {@code Castle} objects.
+	 */
 	public List<Castle> getCastles()
 	{
 		return _castles;
 	}
 	
+	/**
+	 * Checks if any castle is currently owned by a clan.<br>
+	 * It iterates through all castles to see if any have an owner ID greater than {@code 0}.
+	 * @return {@code true} if at least one castle has an owner, otherwise {@code false}.
+	 */
 	public boolean hasOwnedCastle()
 	{
 		boolean hasOwnedCastle = false;
@@ -212,6 +295,12 @@ public class CastleManager
 		return hasOwnedCastle;
 	}
 	
+	/**
+	 * Validates and caps the tax percentage for all castles.<br>
+	 * This method checks the owner of the seal strife to determine the maximum allowed tax.<br>
+	 * It updates every {@code Castle} in the list if its current tax exceeds the limit.
+	 * @param sealStrifeOwner The ID representing the owner of the seal strife.
+	 */
 	public void validateTaxes(int sealStrifeOwner)
 	{
 		int maxTax;
@@ -240,14 +329,31 @@ public class CastleManager
 			{
 				castle.setTaxPercent(maxTax);
 			}
+			
+			if (castle.getNextTaxPercent() > maxTax)
+			{
+				castle.setNextTaxPercent(maxTax);
+			}
 		}
 	}
 	
+	/**
+	 * Retrieves the circlet associated with the primary castle.<br>
+	 * This method calls {@code getCircletByCastleId} using a hardcoded ID of {@code 1}.
+	 * @return The unique identifier for the circlet.
+	 */
 	public int getCirclet()
 	{
 		return getCircletByCastleId(1);
 	}
 	
+	/**
+	 * Retrieves the circlet item ID associated with a specific castle.<br>
+	 * This method checks if the {@code castleId} is between 1 and 9.<br>
+	 * If the ID is out of range, it returns 0.
+	 * @param castleId The unique identifier of the castle.
+	 * @return The circlet item ID or 0 if not found.
+	 */
 	public int getCircletByCastleId(int castleId)
 	{
 		if ((castleId > 0) && (castleId < 10))
@@ -259,6 +365,13 @@ public class CastleManager
 	}
 	
 	// Remove this castle's circlets from the clan.
+	/**
+	 * Removes the circlet from all members of a specific clan.<br>
+	 * This method iterates through every {@code ClanMember} in the provided {@code Clan}.<br>
+	 * It calls the overloaded {@code removeCirclet} method for each member using the given {@code castleId}.
+	 * @param clan The {@code Clan} object containing the members to update.
+	 * @param castleId The unique identifier of the castle associated with the circlet.
+	 */
 	public void removeCirclet(Clan clan, int castleId)
 	{
 		for (ClanMember member : clan.getMembers())
@@ -267,6 +380,14 @@ public class CastleManager
 		}
 	}
 	
+	/**
+	 * Removes the castle circlet from a specific clan member.<br>
+	 * This method handles both online and offline players.<br>
+	 * If the player is online, it unequips and destroys the item.<br>
+	 * If the player is offline, it removes the item from the database.
+	 * @param member The {@code ClanMember} to remove the circlet from.
+	 * @param castleId The unique identifier for the castle.
+	 */
 	public void removeCirclet(ClanMember member, int castleId)
 	{
 		if (member == null)
@@ -315,6 +436,11 @@ public class CastleManager
 		}
 	}
 	
+	/**
+	 * Loads all castle data from the database.<br>
+	 * This method populates the internal map of {@code Castle} objects.<br>
+	 * It logs a message once the loading process is complete.
+	 */
 	public void loadInstances()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -334,6 +460,11 @@ public class CastleManager
 		}
 	}
 	
+	/**
+	 * This method activates all loaded castle instances.<br>
+	 * It iterates through every {@code Castle} in the internal map.<br>
+	 * Each instance calls its own {@code activateInstance()} method.
+	 */
 	public void activateInstances()
 	{
 		for (Castle castle : _castles)
@@ -342,11 +473,23 @@ public class CastleManager
 		}
 	}
 	
+	/**
+	 * Registers a specific siege date for a castle.<br>
+	 * This method updates the internal map with the provided ID and timestamp.
+	 * @param castleId The unique identifier of the castle.
+	 * @param siegeDate The timestamp representing when the siege occurs.
+	 */
 	public void registerSiegeDate(int castleId, long siegeDate)
 	{
 		_castleSiegeDate.put(castleId, siegeDate);
 	}
 	
+	/**
+	 * Counts the number of castles with a siege date near the provided value.<br>
+	 * It checks for dates within a range of 1000 units from {@code siegeDate}.
+	 * @param siegeDate The timestamp to check against.
+	 * @return The total count of matching siege dates.
+	 */
 	public int getSiegeDates(long siegeDate)
 	{
 		int count = 0;
@@ -361,6 +504,11 @@ public class CastleManager
 		return count;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CastleManager}.<br>
+	 * Use this method to access the global manager for castle operations.
+	 * @return The active {@code CastleManager} instance.
+	 */
 	public static CastleManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

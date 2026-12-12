@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00037_MakeFormalWear.Q00037_MakeFormalWear;
 
+/**
+ * In Search of Cloth (34)
+ */
 public class Q00034_InSearchOfCloth extends Quest
 {
 	// NPCs
@@ -72,26 +75,51 @@ public class Q00034_InSearchOfCloth extends Quest
 		{
 			case "30088-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30294-1.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30088-3.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "30165-1.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
 			case "30165-3.htm":
 			{
+				if (!st.isCond(5) || (getQuestItemsCount(player, SPINNERET) < 10))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				takeItems(player, SPINNERET, 10);
 				giveItems(player, SPIDERSILK, 1);
@@ -99,9 +127,14 @@ public class Q00034_InSearchOfCloth extends Quest
 			}
 			case "30088-5.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, SUEDE) >= 3000) && (getQuestItemsCount(player, THREAD) >= 5000) && hasQuestItems(player, SPIDERSILK))
 				{
-					takeItems(player, SPIDERSILK, 1);
+					takeItems(player, SPIDERSILK, -1);
 					takeItems(player, SUEDE, 3000);
 					takeItems(player, THREAD, 5000);
 					giveItems(player, MYSTERIOUS_CLOTH, 1);

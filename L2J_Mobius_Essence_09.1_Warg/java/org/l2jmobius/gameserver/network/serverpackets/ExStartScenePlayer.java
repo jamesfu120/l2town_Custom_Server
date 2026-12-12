@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
+ * This packet is sent to the client to initiate the playback of a specific scene movie.<br>
+ * It contains the necessary information for the {@code GameClient} to load and play the correct animation.
  * @author JIV
  */
 public class ExStartScenePlayer extends ServerPacket
 {
 	private final Movie _movie;
 	
+	/**
+	 * Creates a new {@code ExStartScenePlayer} packet.<br>
+	 * This packet is used to start playing a specific movie scene.
+	 * @param movie The {@code Movie} type to be played.
+	 */
 	public ExStartScenePlayer(Movie movie)
 	{
 		_movie = movie;

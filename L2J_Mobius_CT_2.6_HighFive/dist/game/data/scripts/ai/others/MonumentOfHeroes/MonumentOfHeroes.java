@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.MonumentOfHeroes;
 
@@ -23,8 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Monument of Heroes AI.
- * @author Adry_85
+ * Handles the artificial intelligence for the {@code MonumentOfHeroes} NPC.<br>
+ * This class manages the behavior and logic associated with this specific monument script.
+ * @author Adry_85, Mobius
  */
 public class MonumentOfHeroes extends Script
 {
@@ -58,6 +63,10 @@ public class MonumentOfHeroes extends Script
 		9390, // Infinity Shooter
 	};
 	
+	/**
+	 * Private constructor for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes the NPC IDs if olympiads are enabled in the configuration.
+	 */
 	private MonumentOfHeroes()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -67,6 +76,14 @@ public class MonumentOfHeroes extends Script
 		}
 	}
 	
+	/**
+	 * Handles various events for the Monument of Heroes script.<br>
+	 * It processes rewards, hero lists, and item distribution based on player status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the monument.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -103,7 +120,7 @@ public class MonumentOfHeroes extends Script
 			default:
 			{
 				final int weaponId = Integer.parseInt(event);
-				if (ArrayUtil.contains(WEAPONS, weaponId))
+				if (player.isHero() && ArrayUtil.contains(WEAPONS, weaponId) && !hasAtLeastOneQuestItem(player, WEAPONS))
 				{
 					giveItems(player, weaponId, 1);
 				}
@@ -111,9 +128,14 @@ public class MonumentOfHeroes extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MonumentOfHeroes();

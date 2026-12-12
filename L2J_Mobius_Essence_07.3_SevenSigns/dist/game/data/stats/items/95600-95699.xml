@@ -719,7 +719,7 @@
 		<!-- Can be enchanted up to +10 with Scroll: Enchant Clan Equipment. Enables special effects based on its enchant value. Enchanting is not safe even to +1. <font color=eeaa22>Equipped in the left head accessory slot. <Available only to clan members.></font> -->
 		<set name="icon" val="icon.accessory_flame_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair2" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

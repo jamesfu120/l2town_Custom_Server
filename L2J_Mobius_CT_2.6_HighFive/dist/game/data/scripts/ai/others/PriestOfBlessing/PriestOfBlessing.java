@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.FormatUtil;
 
 /**
- * Priest Of Blessing AI.
+ * This class defines the artificial intelligence for the {@code PriestOfBlessing} NPC.<br>
+ * It handles the behavior and logic for this specific script type.
  * @author Gnacik
  */
 public class PriestOfBlessing extends Script
@@ -39,9 +40,9 @@ public class PriestOfBlessing extends Script
 	
 	// Items
 	private static final int NEVIT_VOICE = 17094;
-	// @formatter:off
 	private static final int[][] HOURGLASSES =
 	{
+		// @formatter:off
 		{ 17095, 17096, 17097, 17098, 17099 },
 		{ 17100, 17101, 17102, 17103, 17104 },
 		{ 17105, 17106, 17107, 17108, 17109 },
@@ -49,8 +50,8 @@ public class PriestOfBlessing extends Script
 		{ 17115, 17116, 17117, 17118, 17119 },
 		{ 17120, 17121, 17122, 17123, 17124 },
 		{ 17125, 17126, 17127, 17128, 17129 }
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Prices
 	private static final int PRICE_VOICE = 100000;
@@ -87,6 +88,11 @@ public class PriestOfBlessing extends Script
 		new Location(116973, 77245, -2697, 41760)
 	};
 	
+	/**
+	 * Initializes the {@code PriestOfBlessing} script.<br>
+	 * Registers the NPC IDs and talk events.<br>
+	 * Sets up the spawn locations if they have not been added yet.
+	 */
 	private PriestOfBlessing()
 	{
 		addStartNpc(PRIEST);
@@ -104,13 +110,23 @@ public class PriestOfBlessing extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the Priest of Blessing NPC.<br>
+	 * It manages the purchase logic for voices and hourglasses based on player level.<br>
+	 * The method checks if the player has enough {@code adena} and verifies cooldown timers.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the HTML text or {@code null} if the action was successful.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = event;
 		if (event.equalsIgnoreCase("buy_voice"))
 		{
-			if (player.getAdena() >= PRICE_VOICE)
+			final long adena = player.getAdena();
+			if (adena >= PRICE_VOICE)
 			{
 				final String value = player.getVariables().getString("PriestOfBlessing_voice", "");
 				final long reuseTime = value.isEmpty() ? 0 : Long.parseLong(value);
@@ -141,7 +157,8 @@ public class PriestOfBlessing extends Script
 		{
 			final int index = getHGIndex(player.getLevel());
 			final int priceHourglass = PRICE_HOURGLASS[index];
-			if (player.getAdena() >= priceHourglass)
+			final long adena = player.getAdena();
+			if (adena >= priceHourglass)
 			{
 				final String value = player.getVariables().getString("PriestOfBlessing_hg_" + index, "");
 				final long reuseTime = value.isEmpty() ? 0 : Long.parseLong(value);
@@ -174,6 +191,14 @@ public class PriestOfBlessing extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an NPC.<br>
+	 * It retrieves the correct HTML content based on the player's level.<br>
+	 * The price of the hourglass is dynamically replaced in the text.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A formatted string containing the NPC dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -182,6 +207,12 @@ public class PriestOfBlessing extends Script
 		return content;
 	}
 	
+	/**
+	 * Determines the correct index for an hourglass based on a player level.<br>
+	 * This method maps specific level ranges to corresponding positions in the {@code HOURGLASSES} array.
+	 * @param level The current level of the character.
+	 * @return The calculated index for the required item.
+	 */
 	private int getHGIndex(int level)
 	{
 		int index = 0;
@@ -217,6 +248,11 @@ public class PriestOfBlessing extends Script
 		return index;
 	}
 	
+	/**
+	 * This is the entry point for the {@code PriestOfBlessing} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new PriestOfBlessing();

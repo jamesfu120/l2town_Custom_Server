@@ -49,7 +49,8 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.DimensionalRiftRoom;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Dimensional Rift manager.
+ * Manages the logic and lifecycle of {@code DimensionalRift} instances.<br>
+ * This class handles the creation, tracking, and management of rift rooms within the game world.
  * @author kombat
  */
 public class DimensionalRiftManager
@@ -58,22 +59,43 @@ public class DimensionalRiftManager
 	private final Map<Byte, Map<Byte, DimensionalRiftRoom>> _rooms = new HashMap<>(7);
 	private static final int DIMENSIONAL_FRAGMENT_ITEM_ID = 7079;
 	
+	/**
+	 * Retrieves the singleton instance of the {@code DimensionalRiftManager}.<br>
+	 * This provides a global access point to manage dimensional rift mechanics.
+	 * @return The active {@code DimensionalRiftManager} instance.
+	 */
 	public static DimensionalRiftManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;
 	}
 	
+	/**
+	 * Initializes the {@code DimensionalRiftManager}.<br>
+	 * This constructor loads all rooms and spawns.
+	 */
 	protected DimensionalRiftManager()
 	{
 		loadRooms();
 		loadSpawns();
 	}
 	
+	/**
+	 * Retrieves a specific room from the dimensional rift data.<br>
+	 * It looks up the room based on its type and unique ID.
+	 * @param type The category or type of the dimensional rift.
+	 * @param room The specific identifier for the room.
+	 * @return The {@code DimensionalRiftRoom} object, or {@code null} if not found.
+	 */
 	public DimensionalRiftRoom getRoom(byte type, byte room)
 	{
 		return _rooms.get(type) == null ? null : _rooms.get(type).get(room);
 	}
 	
+	/**
+	 * Loads all dimensional rift rooms from the database.<br>
+	 * It populates the {@code _rooms} map with data for each room type.<br>
+	 * If an error occurs, it logs a warning to the logger.
+	 */
 	private void loadRooms()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -117,6 +139,11 @@ public class DimensionalRiftManager
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + typeSize + " room types with " + roomSize + " rooms.");
 	}
 	
+	/**
+	 * Loads the dimensional rift spawn data from the XML configuration file.<br>
+	 * This method parses {@code data/DimensionalRift.xml} to populate the {@code SpawnTable}.<br>
+	 * It registers each spawn into its corresponding room and tracks the success count.
+	 */
 	public void loadSpawns()
 	{
 		int countGood = 0;
@@ -216,6 +243,11 @@ public class DimensionalRiftManager
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + countGood + " dimensional rift spawns, " + countBad + " errors.");
 	}
 	
+	/**
+	 * Reloads all dimensional rift data from the configuration files.<br>
+	 * This method clears existing rooms and spawns before reloading them.<br>
+	 * It ensures that the current server state matches the latest settings.
+	 */
 	public void reload()
 	{
 		for (Map<Byte, DimensionalRiftRoom> rooms : _rooms.values())
@@ -233,6 +265,15 @@ public class DimensionalRiftManager
 		loadSpawns();
 	}
 	
+	/**
+	 * Checks if the given coordinates are inside a Dimensional Rift zone.<br>
+	 * It determines this by checking the room boundaries.
+	 * @param x The X coordinate of the position.
+	 * @param y The Y coordinate of the position.
+	 * @param z The Z coordinate of the position.
+	 * @param ignorePeaceZone If {@code true}, it ignores peace zone restrictions.
+	 * @return {@code true} if the coordinates are within a rift zone, {@code false} otherwise.
+	 */
 	public boolean checkIfInRiftZone(int x, int y, int z, boolean ignorePeaceZone)
 	{
 		if (ignorePeaceZone)
@@ -243,16 +284,37 @@ public class DimensionalRiftManager
 		return _rooms.get((byte) 0).get((byte) 1).checkIfInZone(x, y, z) && !_rooms.get((byte) 0).get((byte) 0).checkIfInZone(x, y, z);
 	}
 	
+	/**
+	 * Checks if the given coordinates are inside a peace zone.<br>
+	 * This method specifically checks against the default room area.
+	 * @param x The x coordinate to check.
+	 * @param y The y coordinate to check.
+	 * @param z The z coordinate to check.
+	 * @return {@code true} if the coordinates are in a peace zone, {@code false} otherwise.
+	 */
 	public boolean checkIfInPeaceZone(int x, int y, int z)
 	{
 		return _rooms.get((byte) 0).get((byte) 0).checkIfInZone(x, y, z);
 	}
 	
+	/**
+	 * Moves a player to the default waiting room.<br>
+	 * This method uses the coordinates from the first room of type 0.
+	 * @param player The {@code Player} object to teleport.
+	 */
 	public void teleportToWaitingRoom(Player player)
 	{
 		player.teleToLocation(getRoom((byte) 0, (byte) 0).getTeleportCoorinates());
 	}
 	
+	/**
+	 * Starts the dimensional rift for a party led by the specified player.<br>
+	 * This method validates party requirements, item counts, and zone status.<br>
+	 * It then consumes fragments and teleports the party into a random free room.
+	 * @param player The {@code Player} who is attempting to start the rift.
+	 * @param type The rift {@code byte} type identifier.
+	 * @param npc The {@code Npc} used to display messages or HTML files.
+	 */
 	public synchronized void start(Player player, byte type, Npc npc)
 	{
 		boolean canPass = true;
@@ -318,9 +380,10 @@ public class DimensionalRiftManager
 				break;
 			}
 			
-			if (i.getCount() > 0)
+			final long itemCount = i.getCount();
+			if (itemCount > 0)
 			{
-				if (i.getCount() < getNeededItems(type))
+				if (itemCount < count)
 				{
 					canPass = false;
 					break;
@@ -370,6 +433,12 @@ public class DimensionalRiftManager
 		new DimensionalRift(party, type, room);
 	}
 	
+	/**
+	 * Stops all active timers for a specific rift.<br>
+	 * This method cancels and clears the teleport and spawn tasks.<br>
+	 * It ensures that no further actions occur for the provided {@code DimensionalRift}.
+	 * @param d The {@code DimensionalRift} instance to shut down.
+	 */
 	public void killRift(DimensionalRift d)
 	{
 		if (d.getTeleportTimerTask() != null)
@@ -401,6 +470,12 @@ public class DimensionalRiftManager
 		d.setSpawnTimer(null);
 	}
 	
+	/**
+	 * Calculates the number of items required to enter a specific rift.<br>
+	 * It retrieves values from {@code GeneralConfig} based on the provided type.
+	 * @param type The category of the rift.
+	 * @return The amount of items needed for entry.
+	 */
 	private int getNeededItems(byte type)
 	{
 		switch (type)
@@ -436,6 +511,14 @@ public class DimensionalRiftManager
 		}
 	}
 	
+	/**
+	 * Displays an HTML file to a specific player.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing the specified file path.<br>
+	 * It also replaces the {@code %npc_name%} placeholder with the name of the provided {@code Npc}.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param file The path of the HTML file to be displayed.
+	 * @param npc The {@code Npc} whose name should be used in the HTML content.
+	 */
 	public void showHtmlFile(Player player, String file, Npc npc)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
@@ -444,6 +527,13 @@ public class DimensionalRiftManager
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Handles actions taken by a player who is caught cheating.<br>
+	 * It displays a specific HTML message to the {@code Player}.<br>
+	 * If the {@code Player} is not a GM, it logs a warning and applies a punishment.
+	 * @param player The {@code Player} instance that was caught cheating.
+	 * @param npc The {@code Npc} used to display the cheat message.
+	 */
 	public void handleCheat(Player player, Npc npc)
 	{
 		showHtmlFile(player, "data/html/seven_signs/rift/Cheater.htm", npc);
@@ -454,6 +544,13 @@ public class DimensionalRiftManager
 		}
 	}
 	
+	/**
+	 * Checks if a player is allowed to enter a specific rift type.<br>
+	 * This method verifies if there is at least one free room available.<br>
+	 * It returns {@code true} if space is available and {@code false} otherwise.
+	 * @param type The type of the dimensional rift to check.
+	 * @return {@code true} if entry is allowed, {@code false} if all rooms are full.
+	 */
 	public boolean isAllowedEnter(byte type)
 	{
 		int count = 0;
@@ -468,6 +565,12 @@ public class DimensionalRiftManager
 		return (count < (_rooms.get(type).size() - 1));
 	}
 	
+	/**
+	 * Retrieves a list of available room IDs for a specific rift type.<br>
+	 * It checks all rooms of the given {@code type} and filters out those that are currently occupied by a party.
+	 * @param type The category or type of the dimensional rift.
+	 * @return A {@code List<Byte>} containing the IDs of all free rooms.
+	 */
 	public List<Byte> getFreeRooms(byte type)
 	{
 		final List<Byte> list = new ArrayList<>();

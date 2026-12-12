@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="21000" levels="1" name="Release Seal on Agathion - Majo">
+	<skill id="21000" toLevel="1" name="Release Seal on Agathion - Majo">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -15,7 +15,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21001" levels="1" name="Release Seal on Agathion - Gold Majo">
+	<skill id="21001" toLevel="1" name="Release Seal on Agathion - Gold Majo">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -30,7 +30,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21002" levels="1" name="Release Seal on Agathion - Black Majo">
+	<skill id="21002" toLevel="1" name="Release Seal on Agathion - Black Majo">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -45,7 +45,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21003" levels="1" name="Release Seal on Agathion - Plaipitak">
+	<skill id="21003" toLevel="1" name="Release Seal on Agathion - Plaipitak">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -59,7 +59,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21004" levels="1" name="Wind Walk">
+	<skill id="21004" toLevel="1" name="Wind Walk">
 		<!-- Increases moving speed by 20 for 2 minutes. Reuse delay 18 minutes. -->
 		<icon>BranchSys.icon.br_Afro_hair_i00</icon>
 		<operateType>A2</operateType>
@@ -73,12 +73,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1080000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21005" levels="1" name="Agility">
+	<skill id="21005" toLevel="1" name="Agility">
 		<!-- Increases evasion rate by 4 for 1 hour. Reuse Delay 24 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -91,12 +93,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21006" levels="1" name="Large Firework Effect">
+	<skill id="21006" toLevel="1" name="Large Firework Effect">
 		<!-- Sets off a string of firecrackers. -->
 		<icon>BranchSys.icon.br_Afro_hair_i00</icon>
 		<operateType>A1</operateType>
@@ -105,7 +109,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 	</skill>
-	<skill id="21007" levels="1" name="Ability of Doubt">
+	<skill id="21007" toLevel="1" name="Ability of Doubt">
 		<!-- Enlarges your head. -->
 		<icon>BranchSys.icon.br_Afro_hair_i00</icon>
 		<operateType>A2</operateType>
@@ -120,7 +124,7 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 	</skill>
-	<skill id="21008" levels="1" name="Release Seal on Agathion - Baby Panda">
+	<skill id="21008" toLevel="1" name="Release Seal on Agathion - Baby Panda">
 		<!-- Remove the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -134,7 +138,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21009" levels="1" name="Release Seal on Agathion - Bamboo Panda">
+	<skill id="21009" toLevel="1" name="Release Seal on Agathion - Bamboo Panda">
 		<!-- Remove the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -148,7 +152,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21010" levels="1" name="Release Seal on Agathion - Sexy Panda">
+	<skill id="21010" toLevel="1" name="Release Seal on Agathion - Sexy Panda">
 		<!-- Remove the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -162,7 +166,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21011" levels="1" name="Energy Recovery">
+	<skill id="21011" toLevel="1" name="Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 20 minutes. -->
 		<icon>BranchSys.icon.br_Afro_hair_i00</icon>
 		<operateType>A2</operateType>
@@ -177,12 +181,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21012" levels="1" name="Energy Recovery">
+	<skill id="21012" toLevel="1" name="Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 20 minutes. -->
 		<icon>BranchSys.icon.br_Eye_Glasses_i00</icon>
 		<operateType>A2</operateType>
@@ -197,12 +203,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21013" levels="1" name="Energy Recovery">
+	<skill id="21013" toLevel="1" name="Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 20 minutes. -->
 		<icon>BranchSys.icon.br_Bamboo_Hat_i00</icon>
 		<operateType>A2</operateType>
@@ -217,12 +225,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21014" levels="1" name="Scissors">
+	<skill id="21014" toLevel="1" name="Scissors">
 		<!-- Challenge opponent with "Scissors." Can only be used on Thomas D. Turkey. -->
 		<icon>BranchSys.icon.br_xmas_gawi_i00</icon>
 		<operateType>A1</operateType>
@@ -234,17 +244,21 @@
 		<hitTime>2000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="109">
-			<target npcId="13183" />
-		</conditions>
 		<selfEffects>
 			<effect name="CallSkill">
 				<skillId>23019</skillId>
 				<skillLevel>1</skillLevel>
 			</effect>
 		</selfEffects>
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>13183</item>
+				</npcIds>
+			</condition>
+		</conditions>
 	</skill>
-	<skill id="21015" levels="1" name="Rock">
+	<skill id="21015" toLevel="1" name="Rock">
 		<!-- Challenge opponent with "Rock." Can only be used on Thomas D. Turkey. -->
 		<icon>BranchSys.icon.br_xmas_bawi_i00</icon>
 		<operateType>A1</operateType>
@@ -255,17 +269,21 @@
 		<hitTime>2000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="109">
-			<target npcId="13183" />
-		</conditions>
 		<selfEffects>
 			<effect name="CallSkill">
 				<skillId>23019</skillId>
 				<skillLevel>2</skillLevel>
 			</effect>
 		</selfEffects>
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>13183</item>
+				</npcIds>
+			</condition>
+		</conditions>
 	</skill>
-	<skill id="21016" levels="1" name="Paper">
+	<skill id="21016" toLevel="1" name="Paper">
 		<!-- Challenge opponent with "Paper." Can only be used on Thomas D. Turkey. -->
 		<icon>BranchSys.icon.br_xmas_bo_i00</icon>
 		<operateType>A1</operateType>
@@ -276,214 +294,362 @@
 		<hitTime>2000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="109">
-			<target npcId="13183" />
-		</conditions>
 		<selfEffects>
 			<effect name="CallSkill">
 				<skillId>23019</skillId>
 				<skillLevel>3</skillLevel>
 			</effect>
 		</selfEffects>
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>13183</item>
+				</npcIds>
+			</condition>
+		</conditions>
 	</skill>
-	<skill id="21017" levels="1" name="Holiday Dream Weapon">
+	<skill id="21017" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The rate of critical attacks is increased. Bestow the ability to regenerate HP by using some of the damage inflicted on the enemy. Excludes damage caused by skills and long-range attacks. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="critRate">100</add>
-				<add stat="absorbDam">10</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21018" levels="1" name="Holiday Dream Weapon">
+	<skill id="21018" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The rate and power of critical attacks are increased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="critRate">100</add>
-				<mul stat="critDmg">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21019" levels="1" name="Holiday Dream Weapon">
+	<skill id="21019" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The probability of deadly attacks is increased, and MP consumption for skills is decreased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="blowRate">1.25</mul>
-				<mul stat="magicalMpConsumeRate">0.8</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>blowRate</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21020" levels="1" name="Holiday Dream Weapon">
+	<skill id="21020" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP and critical attack rate are increased. Will also regenerate HP by using some of the damage inflicted on the enemy. Excludes damage caused by skills and long-range attacks. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="critRate">100</add>
-				<add stat="absorbDam">10</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21021" levels="1" name="Holiday Dream Weapon">
+	<skill id="21021" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The rate and power of critical attacks are increased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="critRate">100</add>
-				<mul stat="critDmg">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21022" levels="1" name="Holiday Dream Weapon">
+	<skill id="21022" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. Casting speed is increased, and MP consumption for skills is decreased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="mAtkSpd">1.25</mul>
-				<mul stat="magicalMpConsumeRate">0.8</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21023" levels="1" name="Holiday Dream Weapon">
+	<skill id="21023" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP and M. Atk. are increased, and MP consumption for skills is decreased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="mAtk">1.5</mul>
-				<mul stat="magicalMpConsumeRate">0.8</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21024" levels="1" name="Holiday Dream Weapon">
+	<skill id="21024" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. MP consumption per skill is decreased. Bestow the ability to regenerate HP by using some of the damage inflicted on the enemy. Excludes damage caused by skills and long-range attacks. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="magicalMpConsumeRate">0.8</mul>
-				<add stat="absorbDam">10</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21025" levels="1" name="Holiday Dream Weapon">
+	<skill id="21025" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The rate and range of critical attacks are increased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="pAtkRange">1.25</mul>
-				<mul stat="critRate">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkRange</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21026" levels="1" name="Holiday Dream Weapon">
+	<skill id="21026" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. Number of enemies which can be attacked at the same time increases. Bestow the ability to regenerate HP by using some of the damage inflicted on the enemy. Excludes damage caused by skills and long-range attacks. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="atkCountMax">10</add>
-				<add stat="absorbDam">10</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>atkCountMax</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21027" levels="1" name="Holiday Dream Weapon">
+	<skill id="21027" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. Atk. Spd. increases, and MP consumption for skills is decreased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<mul stat="pAtkSpd">1.25</mul>
-				<mul stat="physicalMpConsumeRate">0.8</mul>
-				<mul stat="danceMpConsumeRate">0.8</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21028" levels="1" name="Holiday Dream Weapon">
+	<skill id="21028" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The rate of critical attacks is increased. Bestow the ability to regenerate HP by using some of the damage inflicted on the enemy. Excludes damage caused by skills and long-range attacks. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="critRate">100</add>
-				<add stat="absorbDam">10</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21029" levels="1" name="Holiday Dream Weapon">
+	<skill id="21029" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. The rate and power of critical attacks are increased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="critRate">100</add>
-				<mul stat="critDmg">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21030" levels="1" name="Holiday Dream Weapon">
+	<skill id="21030" toLevel="1" name="Holiday Dream Weapon">
 		<!-- Max CP is increased. Evasion and Accuracy are increased. -->
 		<icon>BranchSys.icon.br_xmas_weapon_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxCp">1.3</mul>
-				<add stat="rEvas">5</add>
-				<add stat="accCombat">5</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21031" levels="1" name="Agathion Seal Release - Charming Cupid">
+	<skill id="21031" toLevel="1" name="Agathion Seal Release - Charming Cupid">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -497,7 +663,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21032" levels="1" name="Agathion Seal Release - Naughty Cupid">
+	<skill id="21032" toLevel="1" name="Agathion Seal Release - Naughty Cupid">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -511,7 +677,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21033" levels="1" name="Release Seal on Agathion - White Maneki Neko">
+	<skill id="21033" toLevel="1" name="Release Seal on Agathion - White Maneki Neko">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -525,7 +691,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21034" levels="1" name="Release Seal on Agathion - Black Maneki Neko">
+	<skill id="21034" toLevel="1" name="Release Seal on Agathion - Black Maneki Neko">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -539,7 +705,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21035" levels="1" name="Release Seal on Agathion - Brown Maneki Neko">
+	<skill id="21035" toLevel="1" name="Release Seal on Agathion - Brown Maneki Neko">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -553,7 +719,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21036" levels="1" name="Release Seal on Agathion - One-eyed Bat Drove">
+	<skill id="21036" toLevel="1" name="Release Seal on Agathion - One-eyed Bat Drove">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -567,7 +733,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21037" levels="1" name="Release Seal on Agathion - Pegasus">
+	<skill id="21037" toLevel="1" name="Release Seal on Agathion - Pegasus">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -581,7 +747,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21038" levels="1" name="Release Seal on Agathion - Yellow-robed Tojigong">
+	<skill id="21038" toLevel="1" name="Release Seal on Agathion - Yellow-robed Tojigong">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -595,7 +761,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21039" levels="1" name="Release Seal on Agathion - Blue-robed Tojigong">
+	<skill id="21039" toLevel="1" name="Release Seal on Agathion - Blue-robed Tojigong">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -609,7 +775,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21040" levels="1" name="Release Seal on Agathion - Green-robed Tojigong">
+	<skill id="21040" toLevel="1" name="Release Seal on Agathion - Green-robed Tojigong">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -623,7 +789,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21041" levels="1" name="Release Seal on Agathion - Bugbear">
+	<skill id="21041" toLevel="1" name="Release Seal on Agathion - Bugbear">
 		<!-- Summons your Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -637,7 +803,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21042" levels="1" name="Baguette's Blessing">
+	<skill id="21042" toLevel="1" name="Baguette's Blessing">
 		<!-- Blessing of Baguette. It fills 100% of HP and recovers 50% of MP. -->
 		<icon>icon.skill3123</icon>
 		<operateType>A1</operateType>
@@ -656,7 +822,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21043" levels="1" name="Agathion Seal Cancel - Red Sumo Wrestler">
+	<skill id="21043" toLevel="1" name="Agathion Seal Cancel - Red Sumo Wrestler">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -670,7 +836,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21044" levels="1" name="Agathion Seal Cancel - Blue Sumo Wrestler Agathion">
+	<skill id="21044" toLevel="1" name="Agathion Seal Cancel - Blue Sumo Wrestler Agathion">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -684,7 +850,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21045" levels="1" name="Agathion Seal Cancel - Great Sumo Match">
+	<skill id="21045" toLevel="1" name="Agathion Seal Cancel - Great Sumo Match">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -698,7 +864,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21046" levels="1" name="Agathion Seal Cancel - Button-Eyed Bear Doll">
+	<skill id="21046" toLevel="1" name="Agathion Seal Cancel - Button-Eyed Bear Doll">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -712,7 +878,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21047" levels="1" name="Agathion Seal Cancel - God of Fortune">
+	<skill id="21047" toLevel="1" name="Agathion Seal Cancel - God of Fortune">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -726,7 +892,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21048" levels="1" name="Agathion Seal Cancel - Dryad">
+	<skill id="21048" toLevel="1" name="Agathion Seal Cancel - Dryad">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -740,7 +906,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21049" levels="1" name="Agathion Seal Cancel - Wonboso">
+	<skill id="21049" toLevel="1" name="Agathion Seal Cancel - Wonboso">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -754,7 +920,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21050" levels="1" name="Agathion Seal Cancel - Daewoonso">
+	<skill id="21050" toLevel="1" name="Agathion Seal Cancel - Daewoonso">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -768,7 +934,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21051" levels="1" name="Steam Beatle Mount">
+	<skill id="21051" toLevel="1" name="Steam Beatle Mount">
 		<!-- Mounts a Steam Beatle. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -779,7 +945,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -787,7 +953,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21052" levels="1" name="Bless the Body">
+	<skill id="21052" toLevel="1" name="Bless the Body">
 		<!-- Increases Max HP by 25% for 30 minutes. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -800,12 +966,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21053" levels="1" name="Bless the Soul">
+	<skill id="21053" toLevel="1" name="Bless the Soul">
 		<!-- Increases Max MP by 25% for 30 minutes. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -818,12 +986,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21054" levels="1" name="Blessed Resurrection Ability">
+	<skill id="21054" toLevel="1" name="Blessed Resurrection Ability">
 		<!-- Can use the ability of Blessed Resurrection. Reuse Delay 12 hours. -->
 		<icon>BranchSys.icon.br_Uniform_Hat_i00</icon>
 		<operateType>A1</operateType>
@@ -837,7 +1007,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -845,7 +1015,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21055" levels="1" name="Wind Walk">
+	<skill id="21055" toLevel="1" name="Wind Walk">
 		<!-- Increases moving speed by 20 for 2 minutes. Reuse delay 18 minutes. -->
 		<icon>BranchSys.icon.br_Bamboo_Hat_i00</icon>
 		<operateType>A2</operateType>
@@ -859,12 +1029,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1080000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21056" levels="1" name="Agility">
+	<skill id="21056" toLevel="1" name="Agility">
 		<!-- Increases evasion rate by 4 for 1 hour. Reuse Delay 24 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -877,12 +1049,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21057" levels="1" name="Reflect">
+	<skill id="21057" toLevel="1" name="Reflect">
 		<!-- For 5 minutes, returns 20% of the damage back to the enemy. Excludes skill and long-range attacks. Reuse Delay 1 hours. -->
 		<icon>BranchSys.icon.br_Ribbon_i00</icon>
 		<operateType>A2</operateType>
@@ -898,12 +1072,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="reflectDam">20</add>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21058" levels="1" name="Mana Regeneration">
+	<skill id="21058" toLevel="1" name="Mana Regeneration">
 		<!-- Increases MP Regeneration by 3% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>BranchSys.icon.br_Eye_Visor_i00</icon>
 		<operateType>A2</operateType>
@@ -919,12 +1095,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">3.09</add>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>3.09</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21059" levels="1" name="Greater Heal">
+	<skill id="21059" toLevel="1" name="Greater Heal">
 		<!-- Recovers HP by 444 and increases HP Recovery by 30 for 15 seconds. Reuse Delay 4 hours. -->
 		<icon>icon.accessory_cat_the_cat_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -940,15 +1118,16 @@
 		<reuseDelay>14400000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="HealOverTime" ticks="1">
+			<effect name="HealOverTime">
 				<power>30</power>
+				<ticks>1</ticks>
 			</effect>
 			<effect name="Heal">
 				<power>444</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21060" levels="1" name="Death Whisper">
+	<skill id="21060" toLevel="1" name="Death Whisper">
 		<!-- Increases Critical attack power by 35% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_skeleton_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -962,12 +1141,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21061" levels="1" name="Agility">
+	<skill id="21061" toLevel="1" name="Agility">
 		<!-- Increases evasion rate by 4 for 1 hour. Reuse Delay 24 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -980,12 +1161,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21062" levels="1" name="Wild Magic">
+	<skill id="21062" toLevel="1" name="Wild Magic">
 		<!-- For 5 minutes, increases by 2% the occurrence rate of damage that is caused by damage magic. Reuse Delay 1 hours. -->
 		<icon>BranchSys.icon.br_Afro_hair_i00</icon>
 		<operateType>A2</operateType>
@@ -999,12 +1182,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21063" levels="1" name="Wind Walk">
+	<skill id="21063" toLevel="1" name="Wind Walk">
 		<!-- Increases moving speed by 20 for 2 minutes. Reuse delay 18 minutes. -->
 		<icon>BranchSys.icon.br_goggles_i00</icon>
 		<operateType>A2</operateType>
@@ -1018,12 +1203,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1080000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21064" levels="1" name="Mana Regeneration">
+	<skill id="21064" toLevel="1" name="Mana Regeneration">
 		<!-- Increases MP Regeneration by 3% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>BranchSys.icon.br_napoleonic_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1039,12 +1226,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">3.09</add>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>3.09</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21065" levels="1" name="Reflect">
+	<skill id="21065" toLevel="1" name="Reflect">
 		<!-- For 5 minutes, returns 20% of the damage back to the enemy. Excludes skill and long-range attacks. Reuse Delay 1 hours. -->
 		<icon>BranchSys.icon.br_horn_hairband_i00</icon>
 		<operateType>A2</operateType>
@@ -1060,12 +1249,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="reflectDam">20</add>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21066" levels="1" name="Energy Recovery">
+	<skill id="21066" toLevel="1" name="Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>BranchSys.icon.br_black_gem_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1081,12 +1272,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21067" levels="1" name="Blessed Escape Ability">
+	<skill id="21067" toLevel="1" name="Blessed Escape Ability">
 		<!-- Can use the ability of Blessed Return. Reuse Delay 12 hours. -->
 		<icon>BranchSys.icon.br_plastic_hair_f_i00</icon>
 		<operateType>A1</operateType>
@@ -1096,13 +1289,21 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -1110,7 +1311,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21068" levels="1" name="Resist Unholy">
+	<skill id="21068" toLevel="1" name="Resist Unholy">
 		<!-- Increases resistance to darkness type attacks by 30 for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_daisy_hairpin_i00</icon>
 		<operateType>A2</operateType>
@@ -1126,12 +1327,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">30</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21069" levels="1" name="Wind Walk">
+	<skill id="21069" toLevel="1" name="Wind Walk">
 		<!-- Increases moving speed by 20 for 2 minutes. Reuse delay 18 minutes. -->
 		<icon>icon.accessory_forget_me_not_hairpin_i00</icon>
 		<operateType>A2</operateType>
@@ -1145,12 +1348,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1080000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21070" levels="1" name="Death Whisper">
+	<skill id="21070" toLevel="1" name="Death Whisper">
 		<!-- Increases Critical attack power by 35% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_outlaw_eyepatch_i00</icon>
 		<operateType>A2</operateType>
@@ -1164,12 +1369,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21071" levels="1" name="Agility">
+	<skill id="21071" toLevel="1" name="Agility">
 		<!-- Increases evasion rate by 4 for 1 hour. Reuse Delay 24 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1182,12 +1389,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21072" levels="1" name="Wild Magic">
+	<skill id="21072" toLevel="1" name="Wild Magic">
 		<!-- For 5 minutes, increases by 2% the occurrence rate of damage that is caused by damage magic. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_glasses_i00</icon>
 		<operateType>A2</operateType>
@@ -1201,12 +1410,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21073" levels="1" name="Mana Regeneration">
+	<skill id="21073" toLevel="1" name="Mana Regeneration">
 		<!-- Increases MP Regeneration by 3% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_worldcup_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1222,12 +1433,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">3.09</add>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>3.09</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21074" levels="1" name="Reflect">
+	<skill id="21074" toLevel="1" name="Reflect">
 		<!-- For 5 minutes, returns 20% of the damage back to the enemy. Excludes skill and long-range attacks. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_hair_cornu_i00</icon>
 		<operateType>A2</operateType>
@@ -1243,12 +1456,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="reflectDam">20</add>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21075" levels="1" name="Greater Heal">
+	<skill id="21075" toLevel="1" name="Greater Heal">
 		<!-- Recovers HP by 444 and increases HP Recovery by 30 for 15 seconds. Reuse Delay 4 hours. -->
 		<icon>icon.etc_party_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1264,15 +1479,16 @@
 		<reuseDelay>14400000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="HealOverTime" ticks="1">
+			<effect name="HealOverTime">
 				<power>30</power>
+				<ticks>1</ticks>
 			</effect>
 			<effect name="Heal">
 				<power>444</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21076" levels="1" name="Resist Unholy">
+	<skill id="21076" toLevel="1" name="Resist Unholy">
 		<!-- Increases resistance to darkness type attacks by 30 for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.etc_party_mask_i01</icon>
 		<operateType>A2</operateType>
@@ -1288,12 +1504,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">30</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21077" levels="1" name="Wind Walk">
+	<skill id="21077" toLevel="1" name="Wind Walk">
 		<!-- Increases moving speed by 20 for 2 minutes. Reuse delay 18 minutes. -->
 		<icon>icon.accessory_cat_ear_i00</icon>
 		<operateType>A2</operateType>
@@ -1307,12 +1525,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1080000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21078" levels="1" name="Death Whisper">
+	<skill id="21078" toLevel="1" name="Death Whisper">
 		<!-- Increases Critical attack power by 35% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_hairpin_i00</icon>
 		<operateType>A2</operateType>
@@ -1326,12 +1546,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21079" levels="1" name="Agility">
+	<skill id="21079" toLevel="1" name="Agility">
 		<!-- Increases evasion rate by 4 for 1 hour. Reuse Delay 24 hours. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1344,12 +1566,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21080" levels="1" name="Wild Magic">
+	<skill id="21080" toLevel="1" name="Wild Magic">
 		<!-- For 5 minutes, increases by 2% the occurrence rate of damage that is caused by damage magic. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_rabbit_ear_i00</icon>
 		<operateType>A2</operateType>
@@ -1363,12 +1587,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21081" levels="1" name="Mana Regeneration">
+	<skill id="21081" toLevel="1" name="Mana Regeneration">
 		<!-- Increases MP Regeneration by 3% for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_hair_ring_i00</icon>
 		<operateType>A2</operateType>
@@ -1384,12 +1610,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">3.09</add>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>3.09</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21082" levels="1" name="Reflect">
+	<skill id="21082" toLevel="1" name="Reflect">
 		<!-- For 5 minutes, returns 20% of the damage back to the enemy. Excludes skill and long-range attacks. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_hair_feeler_i00</icon>
 		<operateType>A2</operateType>
@@ -1405,12 +1633,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<add stat="reflectDam">20</add>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21083" levels="1" name="Greater Heal">
+	<skill id="21083" toLevel="1" name="Greater Heal">
 		<!-- Recovers HP by 444 and increases HP Recovery by 30 for 15 seconds. Reuse Delay 4 hours. -->
 		<icon>icon.accessory_archer_hat_i00</icon>
 		<operateType>A2</operateType>
@@ -1426,15 +1656,16 @@
 		<reuseDelay>14400000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="HealOverTime" ticks="1">
+			<effect name="HealOverTime">
 				<power>30</power>
+				<ticks>1</ticks>
 			</effect>
 			<effect name="Heal">
 				<power>444</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21084" levels="1" name="Energy Recovery">
+	<skill id="21084" toLevel="1" name="Energy Recovery">
 		<!-- Recovers energy when acquiring Exp. for 5 minutes. Reuse Delay 1 hours. -->
 		<icon>icon.accessory_dwarf_goggle_i00</icon>
 		<operateType>A2</operateType>
@@ -1450,12 +1681,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21085" levels="1" name="Agathion Seal Cancel - Pomona">
+	<skill id="21085" toLevel="1" name="Agathion Seal Cancel - Pomona">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1469,7 +1702,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21086" levels="1" name="Blessing of Love">
+	<skill id="21086" toLevel="1" name="Blessing of Love">
 		<!-- Can feel the warm love of family. Protects the target with sacred power. Makes the target invincible for 10 seconds. Reuse Delay 4 hours. -->
 		<icon>BranchSys.icon.br_garland_i00</icon>
 		<operateType>A2</operateType>
@@ -1489,7 +1722,7 @@
 			<effect name="Invincible" />
 		</effects>
 	</skill>
-	<skill id="21087" levels="1" name="Berserker Spirit">
+	<skill id="21087" toLevel="1" name="Berserker Spirit">
 		<!-- Decreases P. Def. by 8%, M. Def. by 16%, and evasion by 4, and increases P. Atk. by 8%, M. Atk. by 16%, Atk. Spd. by 8%, Casting Spd. by 8%, and moving speed by 8 for 20 minutes. -->
 		<icon>BranchSys.icon.br_circlet_of_eva_i00</icon>
 		<operateType>A2</operateType>
@@ -1503,23 +1736,53 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.08</mul>
-				<mul stat="pAtkSpd">1.08</mul>
-				<mul stat="mAtk">1.16</mul>
-				<mul stat="mAtkSpd">1.08</mul>
-				<add stat="runSpd">8</add>
-				<mul stat="pDef">0.92</mul>
-				<mul stat="mDef">0.84</mul>
-				<sub stat="rEvas">4</sub>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>8</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>-16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>-4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21088" levels="1" name="Summon Friend">
+	<skill id="21088" toLevel="1" name="Summon Friend">
 		<!-- Summons your friend. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>-2</castRange>
 		<effectPoint>1000</effectPoint>
@@ -1529,15 +1792,23 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<conditions>
-			<and>
-				<target myPartyExceptMe="true" />
-				<player callPc="true" />
-			</and>
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<not>
-				<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-			</not>
+			<condition name="TargetMyParty">
+				<includeMe>false</includeMe>
+			</condition>
+			<condition name="OpCallPc" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="CallPc">
@@ -1546,7 +1817,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21089" levels="1" name="Dance of Shadows">
+	<skill id="21089" toLevel="1" name="Dance of Shadows">
 		<!-- Receives the soul's help, and for 2 minutes, decreases one's own moving speed by 50% and invokes the ability not to receive the preemptive attack of monsters. -->
 		<icon>BranchSys.icon.br_invokespirit_stick_a_i00</icon>
 		<operateType>A2</operateType>
@@ -1563,11 +1834,15 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="SilentMove">
-				<mul stat="runSpd">0.5</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21090" levels="1" name="Soul of Phoenix">
+	<skill id="21090" toLevel="1" name="Soul of Phoenix">
 		<!-- Receives the soul's help, and revives from death with completely recovered status. Buff/de-buff doesn't disappear at death but is maintained. -->
 		<icon>BranchSys.icon.br_comfortspirit_hat_a_i00</icon>
 		<operateType>A2</operateType>
@@ -1588,7 +1863,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21091" levels="1" name="Agathion Seal Cancel - Weaver">
+	<skill id="21091" toLevel="1" name="Agathion Seal Cancel - Weaver">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1602,28 +1877,28 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21092" levels="1" name="Theme - Town">
+	<skill id="21092" toLevel="1" name="Theme - Town">
 		<!-- The sound of a magical town theme flows out of the headphones. -->
 		<icon>BranchSys.icon.br_headphone_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21093" levels="1" name="Theme - Hero">
+	<skill id="21093" toLevel="1" name="Theme - Hero">
 		<!-- The sound of hero theme flows out of the headphones. -->
 		<icon>BranchSys.icon.br_headphone_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21094" levels="1" name="Theme - Theme Park">
+	<skill id="21094" toLevel="1" name="Theme - Theme Park">
 		<!-- The sound of theme park's theme flows out of the headphones. -->
 		<icon>BranchSys.icon.br_headphone_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21095" levels="1" name="Blessed Resurrection">
+	<skill id="21095" toLevel="1" name="Blessed Resurrection">
 		<!-- Can use the ability of Blessed Resurrection. Reuse Delay 12 hours. -->
 		<icon>BranchSys.icon.br_comfortspirit_hat_a_i00</icon>
 		<operateType>A1</operateType>
@@ -1637,7 +1912,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -1645,7 +1920,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21096" levels="1" name="Ability of Cool Watermelon">
+	<skill id="21096" toLevel="1" name="Ability of Cool Watermelon">
 		<!-- For 30 minutes, increases critical rate by 30% and critical power by 35%. -->
 		<icon>BranchSys.icon.br_watermelon_cap_a_i00</icon>
 		<operateType>A2</operateType>
@@ -1659,17 +1934,23 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21097" levels="1" name="Summon Friend">
+	<skill id="21097" toLevel="1" name="Summon Friend">
 		<!-- Summons your friend. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>-2</castRange>
 		<effectPoint>1000</effectPoint>
@@ -1679,15 +1960,23 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<conditions>
-			<and>
-				<target myPartyExceptMe="true" />
-				<player callPc="true" />
-			</and>
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<not>
-				<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-			</not>
+			<condition name="TargetMyParty">
+				<includeMe>false</includeMe>
+			</condition>
+			<condition name="OpCallPc" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="CallPc">
@@ -1696,7 +1985,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21098" levels="1" name="Great Adventurer's Soul Power : Endless">
+	<skill id="21098" toLevel="1" name="Great Adventurer's Soul Power : Endless">
 		<!-- For five minutes, the Great Spirit increases maximum HP by 20%, maximum MP by 20%, moving speed by 20%, and resistance against debuff by 10%. -->
 		<icon>BranchSys.icon.br_valkyrie_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1710,15 +1999,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<add stat="runSpd">20</add>
-				<sub stat="debuffVuln">10</sub>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21099" levels="1" name="Great Warrior's Soul Power: Strength">
+	<skill id="21099" toLevel="1" name="Great Warrior's Soul Power: Strength">
 		<!-- For five minutes, the Great Spirit increases Atk.Spd. by 20%, damage by 10% and P.Def. by 20%. You recover HP equal to 5% of the melee damage. -->
 		<icon>BranchSys.icon.br_tiger_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1732,11 +2035,25 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<add stat="absorbDam">5</add>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

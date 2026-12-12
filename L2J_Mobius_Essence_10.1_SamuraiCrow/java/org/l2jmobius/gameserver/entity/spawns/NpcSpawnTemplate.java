@@ -48,6 +48,9 @@ import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a template for spawning {@code Npc} entities in the game world.<br>
+ * It contains configuration data such as location, frequency, and spawn logic.<br>
+ * This class is used by the server to manage how and where NPCs appear.
  * @author UnAfraid, Mobius
  */
 public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
@@ -72,6 +75,12 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 	private final Set<Npc> _spawnedNpcs = ConcurrentHashMap.newKeySet();
 	private int _aliveOrReserved = 0;
 	
+	/**
+	 * Creates a new {@code NpcSpawnTemplate} by copying data from an existing one.<br>
+	 * This constructor performs a deep copy of all internal fields.
+	 * @param template The source {@code NpcSpawnTemplate} to copy from.
+	 * @param group The group the copy belongs to.
+	 */
 	private NpcSpawnTemplate(NpcSpawnTemplate template, SpawnGroup group)
 	{
 		_spawnTemplate = template._spawnTemplate;
@@ -91,6 +100,14 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		_minions = template._minions;
 	}
 	
+	/**
+	 * Creates a new {@code NpcSpawnTemplate} using the provided template, group, and statistics.<br>
+	 * This constructor initializes all spawn properties such as respawn times, locations, and animations.<br>
+	 * It merges parameters from both the {@code SpawnTemplate} and {@code SpawnGroup}.
+	 * @param spawnTemplate The base template for the NPC spawn.
+	 * @param group The group associated with this spawn.
+	 * @param set The set of statistics containing specific configuration values.
+	 */
 	public NpcSpawnTemplate(SpawnTemplate spawnTemplate, SpawnGroup group, StatSet set)
 	{
 		_spawnTemplate = spawnTemplate;
@@ -141,22 +158,32 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		mergeParameters(spawnTemplate, group);
 	}
 	
+	/**
+	 * Combines parameters from a template, a group, and the current instance.<br>
+	 * It merges values into a new {@code StatSet}.<br>
+	 * If all sources are {@code null}, it returns {@code null}.
+	 * @param spawnTemplate The base template containing initial parameters.
+	 * @param group The group providing additional shared parameters.
+	 * @return A merged {@code StatSet} containing all combined values.
+	 */
 	private StatSet mergeParameters(SpawnTemplate spawnTemplate, SpawnGroup group)
 	{
-		if ((_parameters == null) && (spawnTemplate.getParameters() == null) && (group.getParameters() == null))
+		final StatSet templateParams = spawnTemplate.getParameters();
+		final StatSet groupParams = group.getParameters();
+		if ((_parameters == null) && (templateParams == null) && (groupParams == null))
 		{
 			return null;
 		}
 		
 		final StatSet set = new StatSet();
-		if (spawnTemplate.getParameters() != null)
+		if (templateParams != null)
 		{
-			set.merge(spawnTemplate.getParameters());
+			set.merge(templateParams);
 		}
 		
-		if (group.getParameters() != null)
+		if (groupParams != null)
 		{
-			set.merge(group.getParameters());
+			set.merge(groupParams);
 		}
 		
 		if (_parameters != null)
@@ -167,6 +194,11 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		return set;
 	}
 	
+	/**
+	 * Adds a new location to the list of possible spawn points.<br>
+	 * This method initializes the internal list if it is currently {@code null}.
+	 * @param loc The {@code ChanceLocation} to be added.
+	 */
 	public void addSpawnLocation(ChanceLocation loc)
 	{
 		if (_locations == null)
@@ -177,56 +209,106 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		_locations.add(loc);
 	}
 	
+	/**
+	 * Retrieves the {@code SpawnTemplate} associated with this object.
+	 * @return The {@code SpawnTemplate} instance.
+	 */
 	public SpawnTemplate getSpawnTemplate()
 	{
 		return _spawnTemplate;
 	}
 	
+	/**
+	 * Retrieves the {@code SpawnGroup} associated with this template.
+	 * @return the {@code SpawnGroup} object.
+	 */
 	public SpawnGroup getGroup()
 	{
 		return _group;
 	}
 	
+	/**
+	 * Converts an integer value into a string representation.<br>
+	 * If the input is {@code Integer.MAX_VALUE}, it returns {@code "undefined"}.<br>
+	 * Otherwise, it returns the string version of the number.
+	 * @param value The integer to be processed.
+	 * @return A string representation of the input value.
+	 */
 	private String processParam(int value)
 	{
 		return value != Integer.MAX_VALUE ? Integer.toString(value) : "undefined";
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code NpcSpawnTemplate}.
+	 * @return The {@code int} ID of the template.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the total count of NPCs for this template.
+	 * @return The current count as an {@code int}.
+	 */
 	public int getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the time required for an NPC to respawn.<br>
+	 * This value is returned as a {@code Duration}.
+	 * @return The respawn duration.
+	 */
 	public Duration getRespawnTime()
 	{
 		return _respawnTime;
 	}
 	
+	/**
+	 * Retrieves the random respawn time for this template.<br>
+	 * This value is used to determine how long a creature stays dead before reappearing.
+	 * @return the {@code Duration} of the random respawn time.
+	 */
 	public Duration getRespawnTimeRandom()
 	{
 		return _respawnTimeRandom;
 	}
 	
+	/**
+	 * Retrieves the respawn pattern for this template.<br>
+	 * This determines how often and in what sequence NPCs reappear.
+	 * @return the {@code SchedulingPattern} used for respawning.
+	 */
 	public SchedulingPattern getRespawnPattern()
 	{
 		return _respawnPattern;
 	}
 	
+	/**
+	 * Gets the maximum distance an NPC can chase a target.
+	 * @return The chase range as an {@code int}.
+	 */
 	public int getChaseRange()
 	{
 		return _chaseRange;
 	}
 	
+	/**
+	 * Retrieves the list of possible locations for this spawn.
+	 * @return a {@code List} of {@code ChanceLocation} objects.
+	 */
 	public List<ChanceLocation> getLocation()
 	{
 		return _locations;
 	}
 	
+	/**
+	 * Retrieves the territory where this NPC template is allowed to spawn.
+	 * @return the {@code SpawnTerritory} associated with this template.
+	 */
 	public SpawnTerritory getZone()
 	{
 		return _zone;
@@ -301,12 +383,22 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		return true;
 	}
 	
+	/**
+	 * Retrieves the current set of parameters for this template.
+	 * @return the {@code StatSet} containing the configuration data.
+	 */
 	@Override
 	public StatSet getParameters()
 	{
 		return _parameters;
 	}
 	
+	/**
+	 * Updates the spawn parameters for this template.<br>
+	 * If the current parameters are {@code null}, they are replaced by the new set.<br>
+	 * Otherwise, the new values are merged into the existing set.
+	 * @param parameters The {@code StatSet} containing the new parameters to apply.
+	 */
 	@Override
 	public void setParameters(StatSet parameters)
 	{
@@ -320,26 +412,51 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		}
 	}
 	
+	/**
+	 * Checks if the NPC has a specific animation when it spawns.
+	 * @return {@code true} if an animation is enabled, {@code false} otherwise.
+	 */
 	public boolean hasSpawnAnimation()
 	{
 		return _spawnAnimation;
 	}
 	
+	/**
+	 * Checks if this template should be saved in the database.<br>
+	 * Returns {@code true} if it is a persistent spawn.<br>
+	 * Returns {@code false} otherwise.
+	 * @return the save status of the template.
+	 */
 	public boolean hasDBSave()
 	{
 		return _saveInDB;
 	}
 	
+	/**
+	 * Retrieves the name of the database associated with this template.<br>
+	 * This is used to identify which table contains the data.
+	 * @return The {@code String} name of the database.
+	 */
 	public String getDBName()
 	{
 		return _dbName;
 	}
 	
+	/**
+	 * Retrieves the list of minions associated with this template.<br>
+	 * Returns an empty {@code List} if no minions are defined.
+	 * @return a {@code List} of {@code MinionHolder} objects.
+	 */
 	public List<MinionHolder> getMinions()
 	{
 		return _minions != null ? _minions : Collections.emptyList();
 	}
 	
+	/**
+	 * Adds a new minion to the list of minions.<br>
+	 * This method initializes the internal list if it is {@code null}.
+	 * @param minion The {@code MinionHolder} to be added.
+	 */
 	public void addMinion(MinionHolder minion)
 	{
 		if (_minions == null)
@@ -350,9 +467,29 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		_minions.add(minion);
 	}
 	
+	/**
+	 * Retrieves all {@code Npc} entities that have been spawned from this template.
+	 * @return A {@code Set} of currently active {@code Npc} objects.
+	 */
 	public Set<Npc> getSpawnedNpcs()
 	{
 		return _spawnedNpcs;
+	}
+	
+	/**
+	 * Forgets a dead unit of a rolling group.<br>
+	 * The group replaces it with a spawn of its own, so the spawn and the npc of the dead unit would otherwise stay in the tables until the template is despawned.
+	 * @param npc the unit that died
+	 */
+	public void releaseDeadUnit(Npc npc)
+	{
+		if (_group.getSelection() == SpawnSelection.ALL)
+		{
+			return;
+		}
+		
+		_spawnedNpcs.remove(npc);
+		SpawnTable.getInstance().removeSpawn(npc.getSpawn());
 	}
 	
 	/**
@@ -368,6 +505,26 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		_aliveOrReserved = count;
 	}
 	
+	/**
+	 * Tells whether the ground under a point lies outside the Z band of a territory, that is on another floor.
+	 * @param x The X of the point.
+	 * @param y The Y of the point.
+	 * @param z The Z the point was drawn at.
+	 * @param territory The {@code SpawnTerritory} that owns the point.
+	 * @return {@code true} when the geodata height is below the low Z or above the high Z of the territory.
+	 */
+	private static boolean isOnAnotherFloor(int x, int y, int z, SpawnTerritory territory)
+	{
+		final int height = GeoEngine.getInstance().getHeight(x, y, z);
+		return (height < territory.getLowZ()) || (height > territory.getHighZ());
+	}
+	
+	/**
+	 * Calculates and returns a random spawn location for the NPC.<br>
+	 * It checks specific locations, zones, groups, or templates to find a valid point.<br>
+	 * The method ensures the point is not in a banned territory.
+	 * @return the calculated {@code Location} or {@code null} if no location is found.
+	 */
 	public Location getSpawnLocation()
 	{
 		if (_locations != null)
@@ -400,7 +557,7 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 				randomY = location.getY();
 				randomZ = location.getZ();
 				
-				if (GeoEngine.getInstance().getHeight(randomX, randomY, randomZ) > _zone.getHighZ())
+				if (isOnAnotherFloor(randomX, randomY, randomZ, _zone))
 				{
 					continue;
 				}
@@ -415,7 +572,8 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		}
 		else if (!_group.getTerritories().isEmpty())
 		{
-			final SpawnTerritory territory = _group.getTerritories().get(Rnd.get(_group.getTerritories().size()));
+			final List<SpawnTerritory> groupTerritories = _group.getTerritories();
+			final SpawnTerritory territory = groupTerritories.get(Rnd.get(groupTerritories.size()));
 			int count = 0; // Prevent infinite loop.
 			Location location;
 			int randomX;
@@ -440,7 +598,7 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 						}
 					}
 					
-					if (GeoEngine.getInstance().getHeight(randomX, randomY, randomZ) > territory.getHighZ())
+					if (isOnAnotherFloor(randomX, randomY, randomZ, territory))
 					{
 						continue;
 					}
@@ -478,7 +636,7 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 				randomY = location.getY();
 				randomZ = location.getZ();
 				
-				if (GeoEngine.getInstance().getHeight(randomX, randomY, randomZ) > territory.getHighZ())
+				if (isOnAnotherFloor(randomX, randomY, randomZ, territory))
 				{
 					continue;
 				}
@@ -493,7 +651,8 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		}
 		else if (!_spawnTemplate.getTerritories().isEmpty())
 		{
-			final SpawnTerritory territory = _spawnTemplate.getTerritories().get(Rnd.get(_spawnTemplate.getTerritories().size()));
+			final List<SpawnTerritory> spawnTemplateTerritories = _spawnTemplate.getTerritories();
+			final SpawnTerritory territory = spawnTemplateTerritories.get(Rnd.get(spawnTemplateTerritories.size()));
 			int count = 0; // Prevent infinite loop.
 			Location location;
 			int randomX;
@@ -518,7 +677,7 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 						}
 					}
 					
-					if (GeoEngine.getInstance().getHeight(randomX, randomY, randomZ) > territory.getHighZ())
+					if (isOnAnotherFloor(randomX, randomY, randomZ, territory))
 					{
 						continue;
 					}
@@ -556,7 +715,7 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 				randomY = location.getY();
 				randomZ = location.getZ();
 				
-				if (GeoEngine.getInstance().getHeight(randomX, randomY, randomZ) > territory.getHighZ())
+				if (isOnAnotherFloor(randomX, randomY, randomZ, territory))
 				{
 					continue;
 				}
@@ -573,11 +732,21 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		return null;
 	}
 	
+	/**
+	 * Spawns the NPC into the world.<br>
+	 * This method calls {@code spawn(null)} to initiate the process.
+	 */
 	public void spawn()
 	{
 		spawn(null);
 	}
 	
+	/**
+	 * Spawns the NPCs defined by this template into a specific instance.<br>
+	 * It validates that the NPC template exists and is not of type Defender.<br>
+	 * The method spawns the specified number of NPCs based on the count.
+	 * @param instance The {@code Instance} where the NPCs will be spawned.
+	 */
 	public void spawn(Instance instance)
 	{
 		try
@@ -607,12 +776,15 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 	}
 	
 	/**
-	 * @param npcTemplate
-	 * @param instance
-	 * @return {@code true} when the NPC was created
-	 * @throws ClassCastException
-	 * @throws NoSuchMethodException
-	 * @throws ClassNotFoundException
+	 * Creates and initializes a new NPC based on the provided template.<br>
+	 * This method handles location setup, respawn logic, and database registration.<br>
+	 * It also manages spawning minions if they are defined in the template.
+	 * @param npcTemplate The {@code NpcTemplate} used to define the NPC properties.
+	 * @param instance The {@code Instance} where the NPC will be spawned, or {@code null}.
+	 * @return {@code true} when the NPC was created.
+	 * @throws ClassNotFoundException If the NPC class cannot be loaded.
+	 * @throws NoSuchMethodException If the required initialization method is missing.
+	 * @throws ClassCastException If the spawned object is of an incorrect type.
 	 */
 	private boolean spawnNpc(NpcTemplate npcTemplate, Instance instance) throws ClassNotFoundException, NoSuchMethodException, ClassCastException
 	{
@@ -726,38 +898,71 @@ public class NpcSpawnTemplate implements Cloneable, IParameterized<StatSet>
 		}
 	}
 	
+	/**
+	 * Removes all NPCs spawned from this template.<br>
+	 * This method stops the respawn cycle for each NPC.<br>
+	 * It also removes them from the {@code SpawnTable} and deletes them from the world.
+	 */
 	public void despawn()
 	{
 		_aliveOrReserved = 0;
 		_spawnedNpcs.forEach(npc ->
 		{
-			npc.getSpawn().stopRespawn();
-			SpawnTable.getInstance().removeSpawn(npc.getSpawn());
+			final Spawn npcSpawn = npc.getSpawn();
+			npcSpawn.stopRespawn();
+			SpawnTable.getInstance().removeSpawn(npcSpawn);
 			npc.deleteMe();
 		});
 		_spawnedNpcs.clear();
 	}
 	
+	/**
+	 * Notifies the system that a new {@code Npc} has been spawned.<br>
+	 * This method triggers events related to the spawning of an entity.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	public void notifySpawnNpc(Npc npc)
 	{
 		_spawnTemplate.notifyEvent(event -> event.onSpawnNpc(_spawnTemplate, _group, npc));
 	}
 	
+	/**
+	 * Notifies the system that an {@code Npc} has despawned.<br>
+	 * This method triggers events related to the removal of a spawned entity.
+	 * @param npc The {@code Npc} instance that is being removed.
+	 */
 	public void notifyDespawnNpc(Npc npc)
 	{
 		_spawnTemplate.notifyEvent(event -> event.onSpawnDespawnNpc(_spawnTemplate, _group, npc));
 	}
 	
+	/**
+	 * Notifies the system that an {@code Npc} has died.<br>
+	 * This method triggers events related to the death of a spawned NPC.<br>
+	 * It records which {@code Creature} was responsible for the kill.
+	 * @param npc The {@code Npc} instance that died.
+	 * @param killer The {@code Creature} that killed the NPC.
+	 */
 	public void notifyNpcDeath(Npc npc, Creature killer)
 	{
 		_spawnTemplate.notifyEvent(event -> event.onSpawnNpcDeath(_spawnTemplate, _group, npc, killer));
 	}
 	
+	/**
+	 * Retrieves the maximum height of the current zone.<br>
+	 * If no zone is assigned, it returns {@code Integer.MAX_VALUE}.
+	 * @return The high Z coordinate as an {@code int}.
+	 */
 	public int getHighZ()
 	{
 		return _zone != null ? _zone.getHighZ() : Integer.MAX_VALUE;
 	}
 	
+	/**
+	 * Creates a copy of the current {@code NpcSpawnTemplate}.<br>
+	 * This method returns a new instance with the same properties.
+	 * @return A new {@code NpcSpawnTemplate} object.
+	 */
 	@Override
 	public NpcSpawnTemplate clone()
 	{

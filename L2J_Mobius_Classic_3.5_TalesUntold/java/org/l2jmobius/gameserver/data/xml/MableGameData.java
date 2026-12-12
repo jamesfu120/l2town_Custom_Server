@@ -50,6 +50,10 @@ import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGamePriso
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameRewardItem;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameSkillInfo;
 
+/**
+ * This class handles the loading and management of data for the Mable Game minigame.<br>
+ * It parses configuration from XML files to initialize game mechanics, rewards, and skills.
+ */
 public class MableGameData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(MableGameData.class.getName());
@@ -80,11 +84,20 @@ public class MableGameData implements IXmlReader
 	private int _commonDiceLimit;
 	private ItemHolder _roundReward;
 	
+	/**
+	 * Creates a new instance of {@code MableGameData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the game data from the configuration files.
+	 */
 	public MableGameData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the game data from the XML configuration file.<br>
+	 * It also populates player states from the database if the feature is enabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -95,7 +108,8 @@ public class MableGameData implements IXmlReader
 		
 		if (_isEnabled)
 		{
-			LOGGER.info(getClass().getSimpleName() + ": Loaded (" + _cells.size() + " cells)");
+			final String simpleName = getClass().getSimpleName();
+			LOGGER.info(simpleName + ": Loaded (" + _cells.size() + " cells)");
 			
 			if (_playerStates.isEmpty())
 			{
@@ -115,7 +129,7 @@ public class MableGameData implements IXmlReader
 				}
 				catch (Exception e)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": Failed loading player states. " + e.getMessage());
+					LOGGER.warning(simpleName + ": Failed loading player states. " + e.getMessage());
 				}
 			}
 		}
@@ -125,6 +139,11 @@ public class MableGameData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Saves the current state of all players to the database.<br>
+	 * This method updates the {@code mable_game} table with round progress and dice counts.<br>
+	 * It only executes if the game is currently enabled.
+	 */
 	public void save()
 	{
 		if (!_isEnabled)
@@ -155,6 +174,13 @@ public class MableGameData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the configuration data from an XML document.<br>
+	 * This method populates the game settings and cell data.<br>
+	 * It checks if the feature is enabled before processing.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -250,41 +276,80 @@ public class MableGameData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Checks if the game feature is currently active.
+	 * @return {@code true} if enabled, or {@code false} if disabled.
+	 */
 	public boolean isEnabled()
 	{
 		return _isEnabled;
 	}
 	
+	/**
+	 * Retrieves the total number of rounds available for the day.<br>
+	 * This value is used to limit how many times a player can participate.
+	 * @return the current count of daily available rounds as an {@code int}.
+	 */
 	public int getDailyAvailableRounds()
 	{
 		return _dailyAvailableRounds;
 	}
 	
+	/**
+	 * Retrieves the maximum number of common dice allowed.<br>
+	 * This value is used to limit how many items a player can use.
+	 * @return The current common dice limit as an {@code int}.
+	 */
 	public int getCommonDiceLimit()
 	{
 		return _commonDiceLimit;
 	}
 	
+	/**
+	 * Retrieves the total number of cells available.<br>
+	 * This value corresponds to the size of the internal cell collection.
+	 * @return The highest {@code int} ID for a cell.
+	 */
 	public int getHighestCellId()
 	{
 		return _cells.size();
 	}
 	
+	/**
+	 * Retrieves the reward given for completing a round.
+	 * @return the {@code ItemHolder} object containing the reward items.
+	 */
 	public ItemHolder getRoundReward()
 	{
 		return _roundReward;
 	}
 	
+	/**
+	 * Retrieves the list of items used for resetting.
+	 * @return a {@code List} of {@code ItemHolder} objects.
+	 */
 	public List<ItemHolder> getResetItems()
 	{
 		return _resetItems;
 	}
 	
+	/**
+	 * Retrieves a specific cell from the data map.<br>
+	 * This method looks up the cell using its unique identifier.
+	 * @param cellId The unique ID of the cell to find.
+	 * @return The {@code MableGameCell} object associated with the given ID, or {@code null} if not found.
+	 */
 	public MableGameCell getCellById(int cellId)
 	{
 		return _cells.get(cellId);
 	}
 	
+	/**
+	 * Retrieves the game state for a specific player.<br>
+	 * If no state exists, it creates a new one and saves it to the database.
+	 * @param accountName The unique name of the player account.
+	 * @return The {@code MableGamePlayerState} associated with the provided account name.
+	 */
 	public MableGamePlayerState getPlayerState(String accountName)
 	{
 		MableGamePlayerState state = _playerStates.get(accountName);
@@ -583,6 +648,11 @@ public class MableGameData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code MableGameData}.<br>
+	 * This method provides global access to the game data.
+	 * @return The active {@code MableGameData} instance.
+	 */
 	public static MableGameData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

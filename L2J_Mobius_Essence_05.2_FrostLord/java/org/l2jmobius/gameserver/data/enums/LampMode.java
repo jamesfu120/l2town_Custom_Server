@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.data.enums;
 import java.util.Arrays;
 
 /**
+ * Defines the different operational modes for lamps in the game world.<br>
+ * This enumeration is used to determine how a lamp behaves and appears.
  * @author L2CCCP
  */
 public enum LampMode
@@ -30,6 +32,12 @@ public enum LampMode
 	NORMAL,
 	GREATER;
 	
+	/**
+	 * Converts a numeric byte value into its corresponding {@code LampMode}.<br>
+	 * If the provided value is not valid, it defaults to {@code LampMode.NORMAL}.
+	 * @param mode The numeric identifier of the lamp mode.
+	 * @return The matching {@code LampMode} enum constant.
+	 */
 	public static LampMode getByMode(byte mode)
 	{
 		return Arrays.stream(values()).filter(type -> type.ordinal() == mode).findAny().orElse(NORMAL);

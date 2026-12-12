@@ -79,6 +79,11 @@ public class Q10459_ASickAmbition extends Quest
 			}
 			case "31595-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

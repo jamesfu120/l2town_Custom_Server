@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Format: (ch) d
+ * This packet handles the response sent to a client regarding their attempt to join a party room.<br>
+ * It contains the result of the join request and any associated data.
  * @author -Wooden-, Tryskell
  */
 public class AnswerJoinPartyRoom extends ClientPacket

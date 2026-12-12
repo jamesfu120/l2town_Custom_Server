@@ -17,6 +17,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
@@ -27,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Soul Blow effect implementation.
+ * This class handles the logic for the {@code SoulBlow} skill effect.<br>
+ * It defines how the effect interacts with targets and applies its specific mechanics.
  * @author Adry_85
  */
 public class SoulBlow extends AbstractEffect
@@ -36,6 +38,12 @@ public class SoulBlow extends AbstractEffect
 	private final double _chanceBoost;
 	private final boolean _overHit;
 	
+	/**
+	 * Creates a new {@code SoulBlow} effect instance.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts power, chance boost, and over hit settings.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public SoulBlow(StatSet params)
 	{
 		_power = params.getDouble("power");
@@ -49,10 +57,12 @@ public class SoulBlow extends AbstractEffect
 	}
 	
 	/**
-	 * If is not evaded and blow lands.
-	 * @param effector
-	 * @param effected
-	 * @param skill
+	 * Determines if the effect successfully hits the target.<br>
+	 * It checks if the attack bypasses evasion and meets the success chance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
 	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
@@ -60,18 +70,37 @@ public class SoulBlow extends AbstractEffect
 		return !Formulas.calcSkillEvasion(effector, effected, skill) && Formulas.calcBlowSuccess(effector, effected, skill, _chanceBoost);
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method identifies how the effect behaves in the game engine.
+	 * @return The {@code EffectType} associated with this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant damage logic for a Soul Blow effect.<br>
+	 * This method calculates and applies damage to the target creature.<br>
+	 * It handles special conditions like overhits and soul consumption.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -91,17 +120,20 @@ public class SoulBlow extends AbstractEffect
 		
 		if (effector.isPlayer())
 		{
+			final Player player = effector.asPlayer();
 			if (skill.getMaxLightSoulConsumeCount() > 0)
 			{
 				// Souls Formula (each soul increase +4.8%).
-				final int chargedSouls = (effector.asPlayer().getChargedSouls(SoulType.LIGHT) <= skill.getMaxLightSoulConsumeCount()) ? effector.asPlayer().getChargedSouls(SoulType.LIGHT) : skill.getMaxLightSoulConsumeCount();
+				final int lightSouls = player.getChargedSouls(SoulType.LIGHT);
+				final int chargedSouls = (lightSouls <= skill.getMaxLightSoulConsumeCount()) ? lightSouls : skill.getMaxLightSoulConsumeCount();
 				damage *= 1 + (chargedSouls * 0.048);
 			}
 			
 			if (skill.getMaxShadowSoulConsumeCount() > 0)
 			{
 				// Souls Formula (each soul increase +4.8%).
-				final int chargedSouls = (effector.asPlayer().getChargedSouls(SoulType.SHADOW) <= skill.getMaxShadowSoulConsumeCount()) ? effector.asPlayer().getChargedSouls(SoulType.SHADOW) : skill.getMaxShadowSoulConsumeCount();
+				final int shadowSouls = player.getChargedSouls(SoulType.SHADOW);
+				final int chargedSouls = (shadowSouls <= skill.getMaxShadowSoulConsumeCount()) ? shadowSouls : skill.getMaxShadowSoulConsumeCount();
 				damage *= 1 + (chargedSouls * 0.048);
 			}
 		}

@@ -1426,10 +1426,72 @@
 	<skill id="18153" toLevel="1" name="Emissary's High-grade Reward Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>39728</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="25">
+						<item id="36547" count="1" /> <!-- Weapon Fragment -->
+					</item>
+					<item chance="24">
+						<item id="36552" count="1" /> <!-- Armor Fragment -->
+					</item>
+					<item chance="30">
+						<item id="36557" count="1" /> <!-- Accessory Gem -->
+					</item>
+					<item chance="21">
+						<item id="36562" count="1" /> <!-- Greater Cokes -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="18154" toLevel="1" name="Emissary's Top-grade Reward Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>39729</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="25">
+						<item id="36548" count="1" /> <!-- Weapon Fragment (Mid-grade) -->
+					</item>
+					<item chance="23">
+						<item id="36553" count="1" /> <!-- Armor Fragment (Mid-grade) -->
+					</item>
+					<item chance="30">
+						<item id="36558" count="1" /> <!-- Accessory Gem (Mid-grade) -->
+					</item>
+					<item chance="22">
+						<item id="36563" count="1" /> <!-- Synthetic Cokes -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="18155" toLevel="1" name="Freya's Recovery Potion">
 		<icon>icon.skill0000</icon>
@@ -1467,7 +1529,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1501,7 +1563,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1535,7 +1597,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>5</BLEED>
+				<INFECTION>5</INFECTION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1569,7 +1631,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1603,7 +1665,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1637,7 +1699,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>5</SLEEP>
+				<STUPOR>5</STUPOR>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1671,7 +1733,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1705,8 +1767,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>5</KNOCKBACK>
-				<KNOCKDOWN>5</KNOCKDOWN>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -1740,7 +1801,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<AIRBIND>5</AIRBIND>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -2127,6 +2188,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="18196" toLevel="1" name="Spirit Hit">
 		<!-- Interrupts target's skill casting. In PvP, ignores CP and inflicts a fixed damage of 6903. -->

@@ -43491,7 +43491,7 @@ public class NpcStringId
 		for (int i = _localisations.length; i-- > 0;)
 		{
 			nsl = _localisations[i];
-			if (nsl.getLanguage().hashCode() == lang.hashCode())
+			if (nsl.getLanguage().equals(lang))
 			{
 				return nsl;
 			}

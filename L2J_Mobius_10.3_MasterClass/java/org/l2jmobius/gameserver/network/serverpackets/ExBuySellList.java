@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items that can be bought or sold from an NPC.<br>
+ * It contains the necessary data for the client to display the merchant's inventory.
  * @author Index
  */
 public class ExBuySellList extends AbstractItemPacket
@@ -72,6 +74,14 @@ public class ExBuySellList extends AbstractItemPacket
 	private int _nearestCastle;
 	private boolean _applyTax;
 	
+	/**
+	 * Creates a new {@code ExBuySellList} packet for buying items.<br>
+	 * This constructor initializes the list data and calculates the player's available money.<br>
+	 * It also sets the inventory size and the applicable castle tax rate.
+	 * @param list The {@code ProductList} containing the items to be displayed.
+	 * @param player The {@code Player} who is viewing the buy list.
+	 * @param castleTaxRate The tax rate applied by the nearest castle.
+	 */
 	public ExBuySellList(ProductList list, Player player, double castleTaxRate)
 	{
 		_type = BUY_SELL_LIST_BUY;
@@ -82,6 +92,13 @@ public class ExBuySellList extends AbstractItemPacket
 		_castleTaxRate = castleTaxRate;
 	}
 	
+	/**
+	 * Creates a new {@code ExBuySellList} for a specific player.<br>
+	 * This constructor populates the list of sellable items from the player's inventory.<br>
+	 * It also checks if the player has any refund items available.
+	 * @param player The {@code Player} whose inventory is being processed.
+	 * @param done A boolean flag indicating whether the transaction process is finished.
+	 */
 	public ExBuySellList(Player player, boolean done)
 	{
 		_type = BUY_SELL_LIST_SELL;
@@ -103,6 +120,11 @@ public class ExBuySellList extends AbstractItemPacket
 		_done = done;
 	}
 	
+	/**
+	 * Creates a new {@code ExBuySellList} packet with an unknown type.<br>
+	 * This constructor initializes the internal state for generic list updates.
+	 * @param type The specific sub-type of the unknown action to perform.
+	 */
 	public ExBuySellList(int type)
 	{
 		_type = BUY_SELL_LIST_UNK;
@@ -110,6 +132,12 @@ public class ExBuySellList extends AbstractItemPacket
 		_inventorySlots = 0;
 	}
 	
+	/**
+	 * Creates a packet to display the current tax rate.<br>
+	 * This packet is used when a player interacts with a castle.
+	 * @param nearestCastle The {@code Castle} object closest to the player.
+	 * @param applyTax A boolean indicating whether the tax should be applied.
+	 */
 	public ExBuySellList(Castle nearestCastle, boolean applyTax)
 	{
 		_type = BUY_SELL_LIST_TAX;
@@ -151,6 +179,12 @@ public class ExBuySellList extends AbstractItemPacket
 		}
 	}
 	
+	/**
+	 * Writes the buy list data into the provided {@code WriteBuffer}.<br>
+	 * This method includes money, inventory slots, and all available products.<br>
+	 * It calculates the final price for each product based on tax rates.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	private void sendBuyList(WriteBuffer buffer)
 	{
 		buffer.writeLong(_money); // current money
@@ -167,6 +201,12 @@ public class ExBuySellList extends AbstractItemPacket
 		}
 	}
 	
+	/**
+	 * Writes the sell list data into the provided buffer.<br>
+	 * This method handles both the sell list and refund list items.<br>
+	 * It also writes the completion status of the transaction.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	private void sendSellList(WriteBuffer buffer)
 	{
 		buffer.writeInt(_inventorySlots);
@@ -203,11 +243,22 @@ public class ExBuySellList extends AbstractItemPacket
 		buffer.writeByte(_done ? 1 : 0);
 	}
 	
+	/**
+	 * Sends an unknown type of data to the client.<br>
+	 * This method writes the {@code _unkType} value into the provided buffer.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	private void sendUnk(WriteBuffer buffer)
 	{
 		buffer.writeByte(_unkType);
 	}
 	
+	/**
+	 * Writes the current castle tax information to the buffer.<br>
+	 * It checks if a nearest castle exists before writing the data.<br>
+	 * If a castle is found, it writes the ID and the tax rate.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	private void sendCurrentTax(WriteBuffer buffer)
 	{
 		buffer.writeInt(_nearestCastle);

@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a player's fishing status to the client.<br>
+ * It is used to synchronize specific fishing data for the {@code Player} entity.
  * @author Sdw
  */
 public class ExUserInfoFishing extends ServerPacket
@@ -32,6 +34,13 @@ public class ExUserInfoFishing extends ServerPacket
 	private final boolean _isFishing;
 	private final ILocational _baitLocation;
 	
+	/**
+	 * Creates a new {@code ExUserInfoFishing} packet.<br>
+	 * This packet sends fishing status updates to the client.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param isFishing A boolean indicating if the player is currently fishing.
+	 * @param baitLocation The {@code ILocational} where the bait is placed.
+	 */
 	public ExUserInfoFishing(Player player, boolean isFishing, ILocational baitLocation)
 	{
 		_player = player;
@@ -39,6 +48,13 @@ public class ExUserInfoFishing extends ServerPacket
 		_baitLocation = baitLocation;
 	}
 	
+	/**
+	 * Sends a fishing status update to the client.<br>
+	 * This packet indicates whether a {@code Player} is currently fishing.<br>
+	 * The bait location is set to {@code null} in this constructor.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param isFishing A boolean indicating if the player is currently fishing.
+	 */
 	public ExUserInfoFishing(Player player, boolean isFishing)
 	{
 		_player = player;

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the admin command for building or modifying zones.<br>
+ * This class allows administrators to interact with {@code ZoneBuildManager} to manage world structures.
  * @author Mobius
  */
 public class AdminZoneBuild implements IAdminCommandHandler
@@ -45,6 +47,13 @@ public class AdminZoneBuild implements IAdminCommandHandler
 		"admin_zone_build_clear"
 	};
 	
+	/**
+	 * Processes admin commands related to zone building.<br>
+	 * This method handles actions like saving, deleting, and toggling zones.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was recognized and handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -101,6 +110,13 @@ public class AdminZoneBuild implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Sends the zone builder HTML interface to a player.<br>
+	 * This method prepares the {@code NpcHtmlMessage} with necessary data.<br>
+	 * It replaces placeholders for paths and movement modes.<br>
+	 * The final packet is sent to the specified {@code Player}.
+	 * @param activeChar The {@code Player} who will receive the HTML message.
+	 */
 	public void sendHtml(Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -110,6 +126,11 @@ public class AdminZoneBuild implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Returns the list of available admin zone build commands.<br>
+	 * These are the strings used to trigger specific actions.
+	 * @return an array of {@code String} containing all valid command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

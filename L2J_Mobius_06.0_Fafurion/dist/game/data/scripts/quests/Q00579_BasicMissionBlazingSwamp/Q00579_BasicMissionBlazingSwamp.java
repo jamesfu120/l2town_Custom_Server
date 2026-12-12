@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -74,6 +74,11 @@ public final class Q00579_BasicMissionBlazingSwamp extends Quest
 		{
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = "adventurer_penny_q0579_05.htm";
 				break;
@@ -199,7 +204,7 @@ public final class Q00579_BasicMissionBlazingSwamp extends Quest
 					{
 						if (qs.isCond(3))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							addExpAndSp(player, 1346064975L, 1346055);
 							giveItems(player, SOE_SWAMP, 1);
 							addFactionPoints(player, Faction.ADVENTURE_GUILD, 140);

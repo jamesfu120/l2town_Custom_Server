@@ -24,13 +24,14 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the transmission of base information for virtual items to the client.<br>
+ * It provides essential data required by {@code ExVirtualItemSystem} to initialize item properties.
  * @author CostyKiller
  */
 public class ExVirtualItemSystemBaseInfo extends ServerPacket
@@ -41,6 +42,12 @@ public class ExVirtualItemSystemBaseInfo extends ServerPacket
 	private final long _virtualItemEventStart = GlobalVariablesManager.getInstance().getLong("VIRTUAL_ITEM_EVENT_START", 0); // Event starting time
 	private final long _virtualItemEventEnd;
 	
+	/**
+	 * Creates a new {@code ExVirtualItemSystemBaseInfo} packet for a specific player.<br>
+	 * This constructor initializes the points acquired and used by the {@code Player}.<br>
+	 * It also calculates the remaining time for the virtual item event.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExVirtualItemSystemBaseInfo(Player player)
 	{
 		_player = player;
@@ -48,7 +55,7 @@ public class ExVirtualItemSystemBaseInfo extends ServerPacket
 		_illusoryPointsUsed = _player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0);
 		
 		// Event ending time ((start time + (2592000000L * config interval)) - current time).
-		_virtualItemEventEnd = Math.max(0, ((_virtualItemEventStart + (2592000000L * IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DURATION)) - System.currentTimeMillis()) / 1000);
+		_virtualItemEventEnd = (((_virtualItemEventStart + (2592000000L * IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_DURATION)) - System.currentTimeMillis()) / 1000);
 	}
 	
 	@Override
@@ -56,9 +63,8 @@ public class ExVirtualItemSystemBaseInfo extends ServerPacket
 	{
 		ServerPackets.EX_VIRTUALITEM_SYSTEM_BASE_INFO.writeId(this, buffer);
 		buffer.writeInt((int) _virtualItemEventEnd);
-		final int cap = IllusoryEquipmentManager.getInstance().getPointCap(_player);
-		buffer.writeInt(Math.min(_illusoryPointsAcquired, cap)); // Total Illusory Points acquired
+		buffer.writeInt(_illusoryPointsAcquired); // Total Illusory Points acquired
 		buffer.writeInt(_illusoryPointsUsed); // Total Illusory Points used
-		buffer.writeInt(cap); // max available points
+		buffer.writeInt(IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_POINTS_LIMIT); // max available points default 600
 	}
 }

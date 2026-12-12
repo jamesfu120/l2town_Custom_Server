@@ -51,6 +51,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the lifecycle, betting and broadcasting of monster racing events.
+ */
 public class MonsterRaceManager
 {
 	protected static final Logger LOGGER = Logger.getLogger(MonsterRaceManager.class.getName());
@@ -68,18 +71,11 @@ public class MonsterRaceManager
 	
 	protected static final int[][] CODES =
 	{
-		{
-			-1,
-			0
-		},
-		{
-			0,
-			15322
-		},
-		{
-			13765,
-			-1
-		}
+		// @formatter:off
+		{ -1, 0 },
+		{ 0, 15322 },
+		{ 13765, -1 }
+		// @formatter:on
 	};
 	
 	protected final List<Integer> _npcTemplates = new ArrayList<>(); // List holding npc templates, shuffled on a new race.
@@ -98,6 +94,9 @@ public class MonsterRaceManager
 	private int _firstPlace; // Index going from 0-7.
 	private int _secondPlace; // Index going from 0-7.
 	
+	/**
+	 * Creates the manager, loading history and bets from the database and populating NPC templates when racing is enabled.
+	 */
 	protected MonsterRaceManager()
 	{
 		if (!GeneralConfig.ALLOW_RACE)
@@ -110,6 +109,20 @@ public class MonsterRaceManager
 		
 		// Feed _betsPerLane with stored informations on bets.
 		loadBets();
+		
+		// A race cut by a shutdown is void, its tickets are refunded in full.
+		for (long bet : _betsPerLane.values())
+		{
+			if (bet > 0)
+			{
+				final HistoryInfo cancelled = new HistoryInfo(_raceNumber, -1, -1, -1);
+				_history.add(cancelled);
+				saveHistory(cancelled);
+				clearBets();
+				_raceNumber++;
+				break;
+			}
+		}
 		
 		// Feed _npcTemplates, we will only have to shuffle it when needed.
 		for (int i = 31003; i < 31027; i++)
@@ -355,6 +368,9 @@ public class MonsterRaceManager
 		}
 	}
 	
+	/**
+	 * Starts a new race, recording a history entry, shuffling templates and spawning eight {@code Npc}.
+	 */
 	public void newRace()
 	{
 		// Edit _history.
@@ -378,6 +394,9 @@ public class MonsterRaceManager
 		}
 	}
 	
+	/**
+	 * Generates random speeds for eight lanes over twenty segments and updates the first and second places.
+	 */
 	public void newSpeeds()
 	{
 		_speeds = new int[8][20];
@@ -436,8 +455,7 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Load past races informations, feeding _history arrayList.<br>
-	 * Also sets _raceNumber, based on latest HistoryInfo loaded.
+	 * Loads historical race data from the database and updates the current race number.
 	 */
 	protected void loadHistory()
 	{
@@ -460,8 +478,8 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Save an history record into database.
-	 * @param history The infos to store.
+	 * Saves the race results to the history table.
+	 * @param history The {@code HistoryInfo} to save.
 	 */
 	protected void saveHistory(HistoryInfo history)
 	{
@@ -481,7 +499,7 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Load current bets per lane ; initialize the map keys.
+	 * Loads all betting data from the database into the current bets.
 	 */
 	protected void loadBets()
 	{
@@ -501,9 +519,9 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Save the current lane bet into database.
-	 * @param lane : The lane to affect.
-	 * @param sum : The sum to set.
+	 * Saves a single bet to the database.
+	 * @param lane The race lane.
+	 * @param sum The total bet amount.
 	 */
 	protected void saveBet(int lane, long sum)
 	{
@@ -521,7 +539,7 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Clear all lanes bets, either on database or Map.
+	 * Resets all current bets to zero in memory and in the database.
 	 */
 	protected void clearBets()
 	{
@@ -542,10 +560,10 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Setup lane bet, based on previous value (if any).
-	 * @param lane : The lane to edit.
-	 * @param amount : The amount to add.
-	 * @param saveOnDb : Should it be saved on db or not.
+	 * Adds the given amount to a lane bet total, optionally persisting it.
+	 * @param lane The lane index.
+	 * @param amount The amount to add.
+	 * @param saveOnDb {@code true} to persist the total.
 	 */
 	public void setBetOnLane(int lane, long amount, boolean saveOnDb)
 	{
@@ -560,7 +578,7 @@ public class MonsterRaceManager
 	}
 	
 	/**
-	 * Calculate odds for every lane, based on others lanes.
+	 * Recalculates betting odds for each lane, with a minimum odd of 1.25.
 	 */
 	protected void calculateOdds()
 	{
@@ -584,6 +602,11 @@ public class MonsterRaceManager
 		}
 	}
 	
+	/**
+	 * Sends the given packets to all players in every derby zone.
+	 * @param <T> The {@code ZoneType} subtype bound.
+	 * @param packets The {@code ServerPacket} objects to send.
+	 */
 	private <T extends ZoneType> void broadcastToAllPlayersInDerbyZone(ServerPacket... packets)
 	{
 		for (ServerPacket packet : packets)
@@ -608,51 +631,91 @@ public class MonsterRaceManager
 		}
 	}
 	
+	/**
+	 * Retrieves the active race monsters.
+	 * @return An array of {@code Npc}.
+	 */
 	public Npc[] getMonsters()
 	{
 		return _monsters;
 	}
 	
+	/**
+	 * Retrieves the current speeds for all lanes.
+	 * @return A 2D {@code int} array of lane speeds.
+	 */
 	public int[][] getSpeeds()
 	{
 		return _speeds;
 	}
 	
+	/**
+	 * Retrieves the first place position.
+	 * @return The first place index as an {@code int}.
+	 */
 	public int getFirstPlace()
 	{
 		return _firstPlace;
 	}
 	
+	/**
+	 * Retrieves the second place position.
+	 * @return The second place index as an {@code int}.
+	 */
 	public int getSecondPlace()
 	{
 		return _secondPlace;
 	}
 	
+	/**
+	 * Retrieves the current race packet.
+	 * @return The current race info packet.
+	 */
 	public MonRaceInfo getRacePacket()
 	{
 		return _packet;
 	}
 	
+	/**
+	 * Retrieves the current race state.
+	 * @return The current {@code RaceState}.
+	 */
 	public RaceState getCurrentRaceState()
 	{
 		return _state;
 	}
 	
+	/**
+	 * Retrieves the current race number.
+	 * @return The race number as an {@code int}.
+	 */
 	public int getRaceNumber()
 	{
 		return _raceNumber;
 	}
 	
+	/**
+	 * Retrieves the historical race data.
+	 * @return A {@code List} of {@code HistoryInfo}.
+	 */
 	public List<HistoryInfo> getHistory()
 	{
 		return _history;
 	}
 	
+	/**
+	 * Retrieves the current betting odds.
+	 * @return A {@code List} of {@code Double} odds.
+	 */
 	public List<Double> getOdds()
 	{
 		return _odds;
 	}
 	
+	/**
+	 * Retrieves the singleton {@code MonsterRaceManager} instance.
+	 * @return The single {@code MonsterRaceManager} instance.
+	 */
 	public static MonsterRaceManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

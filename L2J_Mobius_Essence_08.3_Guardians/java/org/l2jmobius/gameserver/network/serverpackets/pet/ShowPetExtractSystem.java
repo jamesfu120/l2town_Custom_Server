@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display the pet extraction system interface.<br>
+ * It allows players to view and interact with the mechanics for extracting pets.
  * @author Geremy
  */
 public class ShowPetExtractSystem extends ServerPacket

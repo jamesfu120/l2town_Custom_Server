@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage.SMParam;
 
 /**
+ * This packet is used to send a confirmation dialog to the client.<br>
+ * It allows the player to confirm or cancel an action before it is executed.
  * @author Mobius
  */
 public class ConfirmDlg extends ServerPacket
@@ -35,34 +37,68 @@ public class ConfirmDlg extends ServerPacket
 	private int _requesterId;
 	private final SystemMessage _systemMessage;
 	
+	/**
+	 * Creates a new {@code ConfirmDlg} instance.<br>
+	 * This constructor initializes the internal system message using the provided ID.
+	 * @param smId The unique identifier for the system message.
+	 */
 	public ConfirmDlg(SystemMessageId smId)
 	{
 		_systemMessage = new SystemMessage(smId);
 	}
 	
+	/**
+	 * Creates a new {@code ConfirmDlg} instance using a system message ID.<br>
+	 * This constructor initializes the internal {@code SystemMessage} based on the provided integer.
+	 * @param id The unique identifier for the system message.
+	 */
 	public ConfirmDlg(int id)
 	{
 		_systemMessage = new SystemMessage(id);
 	}
 	
+	/**
+	 * Creates a new {@code ConfirmDlg} with a custom message.<br>
+	 * This constructor sets the system message to {@code SystemMessageId.S1_3}.<br>
+	 * The provided text is added as a parameter to that message.
+	 * @param text The text to display in the confirmation dialog.
+	 */
 	public ConfirmDlg(String text)
 	{
 		_systemMessage = new SystemMessage(SystemMessageId.S1_3);
 		_systemMessage.addString(text);
 	}
 	
+	/**
+	 * Sets the duration for the dialog.<br>
+	 * This method updates the internal {@code _time} field.<br>
+	 * It returns the current instance to allow for method chaining.
+	 * @param time The amount of time to set.
+	 * @return The current {@code ConfirmDlg} object.
+	 */
 	public ConfirmDlg addTime(int time)
 	{
 		_time = time;
 		return this;
 	}
 	
+	/**
+	 * Sets the unique identifier for the requester.<br>
+	 * This value is stored in the {@code _requesterId} field.
+	 * @param id The unique ID of the user making the request.
+	 * @return The current {@code ConfirmDlg} instance.
+	 */
 	public ConfirmDlg addRequesterId(int id)
 	{
 		_requesterId = id;
 		return this;
 	}
 	
+	/**
+	 * Retrieves the {@code SystemMessage} associated with this dialog.<br>
+	 * This method returns the internal message object used for display.
+	 * @return the {@code SystemMessage} instance.
+	 */
 	public SystemMessage getSystemMessage()
 	{
 		return _systemMessage;
@@ -77,8 +113,9 @@ public class ConfirmDlg extends ServerPacket
 		buffer.writeInt(params.length);
 		for (SMParam param : params)
 		{
-			buffer.writeInt(param.getType());
-			switch (param.getType())
+			final int paramType = param.getType();
+			buffer.writeInt(paramType);
+			switch (paramType)
 			{
 				case SystemMessage.TYPE_ELEMENT_NAME:
 				case SystemMessage.TYPE_BYTE:

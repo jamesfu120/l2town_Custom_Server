@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Battlefield Chat Handler.
+ * Handles chat messages specifically for the battlefield channel.<br>
+ * It manages how players communicate within this specific game area.
  * @author Gigiikun
  */
 public class ChatBattlefield implements IChatHandler
@@ -35,10 +36,20 @@ public class ChatBattlefield implements IChatHandler
 		ChatType.BATTLEFIELD,
 	};
 	
+	/**
+	 * Handles chat messages sent on the battlefield channel.<br>
+	 * It checks if the {@code activeChar} is allowed to speak.<br>
+	 * Messages are only sent to players on the same siege side.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the target recipient, if any.
+	 * @param text The content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
-		if (activeChar.getSiegeSide() > 0)
+		final int siegeSide = activeChar.getSiegeSide();
+		if (siegeSide > 0)
 		{
 			if (activeChar.isChatBanned() && GeneralConfig.BAN_CHAT_CHANNELS.contains(type))
 			{
@@ -49,7 +60,7 @@ public class ChatBattlefield implements IChatHandler
 			final CreatureSay cs = new CreatureSay(activeChar, type, activeChar.getName(), text);
 			for (Player player : World.getPlayers())
 			{
-				if (player.getSiegeSide() == activeChar.getSiegeSide())
+				if (player.getSiegeSide() == siegeSide)
 				{
 					player.sendPacket(cs);
 				}
@@ -57,6 +68,11 @@ public class ChatBattlefield implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types for this handler.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing all valid {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

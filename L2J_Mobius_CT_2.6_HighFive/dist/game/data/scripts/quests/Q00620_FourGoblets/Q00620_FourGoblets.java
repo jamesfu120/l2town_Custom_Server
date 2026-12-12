@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00620_FourGoblets;
 
@@ -30,8 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Four Goblets (620)
- * @author Adry_85
- * @since 2.6.0.0
+ * @author Mobius
  */
 public class Q00620_FourGoblets extends Quest
 {
@@ -235,58 +238,6 @@ public class Q00620_FourGoblets extends Quest
 	}
 	
 	@Override
-	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
-		{
-			switch (npc.getId())
-			{
-				case HALISHA_ALECTIA:
-				{
-					if (!hasQuestItems(player, GOBLET_OF_ALECTIA) && !hasQuestItems(player, ANTIQUE_BROOCH))
-					{
-						giveItems(player, GOBLET_OF_ALECTIA, 1);
-					}
-					
-					qs.setMemoStateEx(1, 2);
-					break;
-				}
-				case HALISHA_TISHAS:
-				{
-					if (!hasQuestItems(player, GOBLET_OF_TISHAS) && !hasQuestItems(player, ANTIQUE_BROOCH))
-					{
-						giveItems(player, GOBLET_OF_TISHAS, 1);
-					}
-					
-					qs.setMemoStateEx(1, 2);
-					break;
-				}
-				case HALISHA_MEKARA:
-				{
-					if (!hasQuestItems(player, GOBLET_OF_MEKARA) && !hasQuestItems(player, ANTIQUE_BROOCH))
-					{
-						giveItems(player, GOBLET_OF_MEKARA, 1);
-					}
-					
-					qs.setMemoStateEx(1, 2);
-					break;
-				}
-				case HALISHA_MORIGUL:
-				{
-					if (!hasQuestItems(player, GOBLET_OF_MORIGUL) && !hasQuestItems(player, ANTIQUE_BROOCH))
-					{
-						giveItems(player, GOBLET_OF_MORIGUL, 1);
-					}
-					
-					qs.setMemoStateEx(1, 2);
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
@@ -326,6 +277,11 @@ public class Q00620_FourGoblets extends Quest
 			}
 			case "31453-12.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.setMemoState(0);
 				qs.startQuest();
 				if (hasQuestItems(player, ANTIQUE_BROOCH))
@@ -338,6 +294,11 @@ public class Q00620_FourGoblets extends Quest
 			}
 			case "31453-15.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, -1, CHAPEL_KEY, USED_GRAVE_PASS);
 				qs.exitQuest(true, true);
 				htmltext = event;
@@ -345,7 +306,7 @@ public class Q00620_FourGoblets extends Quest
 			}
 			case "31453-28.html":
 			{
-				if (hasQuestItems(player, GOBLET_OF_ALECTIA, GOBLET_OF_TISHAS, GOBLET_OF_MEKARA, GOBLET_OF_MORIGUL))
+				if (qs.isStarted() && hasQuestItems(player, GOBLET_OF_ALECTIA, GOBLET_OF_TISHAS, GOBLET_OF_MEKARA, GOBLET_OF_MORIGUL))
 				{
 					giveItems(player, ANTIQUE_BROOCH, 1);
 					qs.setCond(2, true);
@@ -356,6 +317,11 @@ public class Q00620_FourGoblets extends Quest
 			}
 			case "31454-02.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				player.teleToLocation(ENTER_LOC, 0);
 				htmltext = event;
 				break;
@@ -394,16 +360,7 @@ public class Q00620_FourGoblets extends Quest
 				final int memoStateEx = qs.getMemoStateEx(1);
 				if (((memoStateEx == 2) || (memoStateEx == 3)) && hasQuestItems(player, SEALED_BOX))
 				{
-					if (getRandom(100) < 100) // TODO (Adry_85): Check random function.
-					{
-						final boolean i2 = getReward(player);
-						htmltext = (i2 ? event : "31454-08.html");
-					}
-					else
-					{
-						takeItems(player, SEALED_BOX, 1);
-						htmltext = "31454-09.html";
-					}
+					htmltext = openSealedBox(player) ? event : "31454-08.html";
 				}
 				break;
 			}
@@ -419,8 +376,7 @@ public class Q00620_FourGoblets extends Quest
 				{
 					if (getRandom(100) < 50)
 					{
-						final boolean i2 = getReward(player);
-						htmltext = (i2 ? event : "31919-03.html");
+						htmltext = openSealedBox(player) ? event : "31919-03.html";
 					}
 					else
 					{
@@ -451,6 +407,7 @@ public class Q00620_FourGoblets extends Quest
 				}
 				
 				htmltext = npc.getId() + "-00.html";
+				break;
 			}
 			// Ghost Chamberlain of Elmoreden: Teleport to Imperial Tomb Entrance.
 			case "TELEPORT_TO_IT":
@@ -469,50 +426,11 @@ public class Q00620_FourGoblets extends Quest
 				}
 				
 				htmltext = npc.getId() + "-00.html";
+				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		switch (npc.getId())
-		{
-			case HALISHA_ALECTIA:
-			case HALISHA_TISHAS:
-			case HALISHA_MEKARA:
-			case HALISHA_MORIGUL:
-			{
-				executeForEachPlayer(player, npc, isSummon, true, false);
-				break;
-			}
-			default:
-			{
-				final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-				if (qs != null)
-				{
-					final int npcId = npc.getId();
-					final Double mob1Chance = MOB1.get(npcId);
-					if (mob1Chance != null)
-					{
-						giveItemRandomly(qs.getPlayer(), npc, SEALED_BOX, 1, 0, mob1Chance, true);
-					}
-					else if (MOB2.containsKey(npcId))
-					{
-						final int itemCount = ((getRandom(100) < MOB2.get(npc.getId())) ? 2 : 1);
-						giveItemRandomly(qs.getPlayer(), npc, SEALED_BOX, itemCount, 0, 1, true);
-					}
-					else
-					{
-						final int itemCount = ((getRandom(100) < MOB3.get(npc.getId())) ? 5 : 4);
-						giveItemRandomly(qs.getPlayer(), npc, SEALED_BOX, itemCount, 0, 1, true);
-					}
-				}
-				break;
-			}
-		}
 	}
 	
 	@Override
@@ -652,14 +570,110 @@ public class Q00620_FourGoblets extends Quest
 		return htmltext;
 	}
 	
-	private boolean getReward(Player player)
+	@Override
+	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
-		boolean i2 = false;
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		{
+			return;
+		}
+		
+		switch (npc.getId())
+		{
+			case HALISHA_ALECTIA:
+			{
+				if (!hasQuestItems(player, GOBLET_OF_ALECTIA) && !hasQuestItems(player, ANTIQUE_BROOCH))
+				{
+					giveItems(player, GOBLET_OF_ALECTIA, 1);
+				}
+				
+				qs.setMemoStateEx(1, 2);
+				break;
+			}
+			case HALISHA_TISHAS:
+			{
+				if (!hasQuestItems(player, GOBLET_OF_TISHAS) && !hasQuestItems(player, ANTIQUE_BROOCH))
+				{
+					giveItems(player, GOBLET_OF_TISHAS, 1);
+				}
+				
+				qs.setMemoStateEx(1, 2);
+				break;
+			}
+			case HALISHA_MEKARA:
+			{
+				if (!hasQuestItems(player, GOBLET_OF_MEKARA) && !hasQuestItems(player, ANTIQUE_BROOCH))
+				{
+					giveItems(player, GOBLET_OF_MEKARA, 1);
+				}
+				
+				qs.setMemoStateEx(1, 2);
+				break;
+			}
+			case HALISHA_MORIGUL:
+			{
+				if (!hasQuestItems(player, GOBLET_OF_MORIGUL) && !hasQuestItems(player, ANTIQUE_BROOCH))
+				{
+					giveItems(player, GOBLET_OF_MORIGUL, 1);
+				}
+				
+				qs.setMemoStateEx(1, 2);
+				break;
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final int npcId = npc.getId();
+		switch (npcId)
+		{
+			case HALISHA_ALECTIA:
+			case HALISHA_TISHAS:
+			case HALISHA_MEKARA:
+			case HALISHA_MORIGUL:
+			{
+				executeForEachPlayer(player, npc, isSummon, true, false);
+				break;
+			}
+			default:
+			{
+				final QuestState qs = getRandomPartyMemberState(player, -1, 1, npc);
+				if (qs == null)
+				{
+					break;
+				}
+				
+				final Player member = qs.getPlayer();
+				final Double mob1Chance = MOB1.get(npcId);
+				if (mob1Chance != null)
+				{
+					giveItemRandomly(member, npc, SEALED_BOX, 1, 0, mob1Chance, true);
+				}
+				else if (MOB2.containsKey(npcId))
+				{
+					giveItemRandomly(member, npc, SEALED_BOX, (getRandom(100) < MOB2.get(npcId)) ? 2 : 1, 0, 1, true);
+				}
+				else
+				{
+					giveItemRandomly(member, npc, SEALED_BOX, (getRandom(100) < MOB3.get(npcId)) ? 5 : 4, 0, 1, true);
+				}
+				break;
+			}
+		}
+	}
+	
+	// Opens one sealed box: true when it held something, false when it turned out empty.
+	private boolean openSealedBox(Player player)
+	{
+		boolean rewarded = false;
 		switch (getRandom(5))
 		{
 			case 0:
 			{
-				i2 = true;
+				rewarded = true;
 				giveAdena(player, 10000, true);
 				break;
 			}
@@ -667,7 +681,7 @@ public class Q00620_FourGoblets extends Quest
 			{
 				if (getRandom(1000) < 848)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 43)
 					{
@@ -713,7 +727,7 @@ public class Q00620_FourGoblets extends Quest
 				
 				if (getRandom(1000) < 323)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 335)
 					{
@@ -750,7 +764,7 @@ public class Q00620_FourGoblets extends Quest
 			{
 				if (getRandom(1000) < 847)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 148)
 					{
@@ -796,7 +810,7 @@ public class Q00620_FourGoblets extends Quest
 				
 				if (getRandom(1000) < 251)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 350)
 					{
@@ -833,7 +847,7 @@ public class Q00620_FourGoblets extends Quest
 			{
 				if (getRandom(1000) < 31)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 223)
 					{
@@ -851,7 +865,7 @@ public class Q00620_FourGoblets extends Quest
 				
 				if (getRandom(1000) < 5)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 202)
 					{
@@ -872,7 +886,7 @@ public class Q00620_FourGoblets extends Quest
 			{
 				if (getRandom(1000) < 329)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 88)
 					{
@@ -946,7 +960,7 @@ public class Q00620_FourGoblets extends Quest
 				
 				if (getRandom(1000) < 54)
 				{
-					i2 = true;
+					rewarded = true;
 					final int i1 = getRandom(1000);
 					if (i1 < 100)
 					{
@@ -994,6 +1008,6 @@ public class Q00620_FourGoblets extends Quest
 		}
 		
 		takeItems(player, SEALED_BOX, 1);
-		return i2;
+		return rewarded;
 	}
 }

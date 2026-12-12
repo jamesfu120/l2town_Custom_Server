@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.Herphah;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -28,11 +27,13 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q10555_ChargeAtAntharas.Q10555_ChargeAtAntharas;
 
 /**
- * Herphah AI
+ * This class handles the artificial intelligence for the {@code Herphah} NPC.<br>
+ * It defines the behaviors and actions performed by this specific entity within the game world.
  * @author Kazumi
  */
 public final class Herphah extends Script
@@ -51,12 +52,74 @@ public final class Herphah extends Script
 	private static final int p_CheckFirstInterval = 1000;
 	private static final int p_CheckInterval = 3000;
 	
+	/**
+	 * Initializes the {@code Herphah} script.<br>
+	 * Registers the required spawn and talk IDs for this NPC.
+	 */
 	public Herphah()
 	{
 		addSpawnId(HERPHAH);
 		addFirstTalkId(HERPHAH);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK_ANTHARAS":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if (instance != null)
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						if (Rnd.get(1000) <= 333)
+						{
+							final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
+							npc.setTarget(antharas_trans);
+							if (Rnd.get(1000) <= 333)
+							{
+								addSkillCastDesire(npc, npc.getTarget(), PowerBomberSkill, 20000);
+							}
+							else
+							{
+								addSkillCastDesire(npc, npc.getTarget(), HurricaneStormSkill, 20000);
+							}
+						}
+						else
+						{
+							final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
+							addAttackDesire(npc, antharas_trans);
+						}
+					}
+				}
+				break;
+			}
+			case "FINISH_INSTANCE":
+			{
+				final Player questPlayer = params.getObject("player", Player.class);
+				final Instance instance = npc.getInstanceWorld();
+				takeItems(questPlayer, 48194, 1); // Antharas Shaper
+				takeItems(questPlayer, 48195, 1); // Antharas Slasher
+				takeItems(questPlayer, 48196, 1); // Antharas Thrower
+				takeItems(questPlayer, 48197, 1); // Antharas Buster
+				takeItems(questPlayer, 48198, 1); // Antharas Cutter
+				takeItems(questPlayer, 48199, 1); // Antharas Stormer
+				takeItems(questPlayer, 48200, 1); // Antharas Fighter
+				takeItems(questPlayer, 48201, 1); // Antharas Dualsword
+				instance.finishInstance(0);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPC IDs.<br>
+	 * It sets properties like invulnerability and target selection.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -71,7 +134,7 @@ public final class Herphah extends Script
 					npc.setInvul(true);
 					npc.setTalkable(false);
 					final Npc antharas_trans = instance.getNpc(ANTHARAS_TRANSFORM);
-					ThreadPool.schedule(new CheckTask(npc, instance), p_CheckFirstInterval);
+					startScriptTimer("CHECK_ANTHARAS", p_CheckFirstInterval, p_CheckInterval, npc);
 					npc.setRandomWalking(false);
 					npc.setTarget(antharas_trans);
 				}
@@ -80,48 +143,14 @@ public final class Herphah extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (_instance != null)
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					if (Rnd.get(1000) <= 333)
-					{
-						final Npc antharas_trans = _instance.getNpc(ANTHARAS_TRANSFORM);
-						_npc.setTarget(antharas_trans);
-						if (Rnd.get(1000) <= 333)
-						{
-							addSkillCastDesire(_npc, _npc.getTarget(), PowerBomberSkill, 20000);
-						}
-						else
-						{
-							addSkillCastDesire(_npc, _npc.getTarget(), HurricaneStormSkill, 20000);
-						}
-					}
-					else
-					{
-						final Npc antharas_trans = _instance.getNpc(ANTHARAS_TRANSFORM);
-						addAttackDesire(_npc, antharas_trans);
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the dialogue when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is currently in a specific instance status.<br>
+	 * It also updates quest progress and schedules item removal if the correct quest is active.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return The name of the HTML file to display as dialogue, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -135,24 +164,20 @@ public final class Herphah extends Script
 			if ((qs != null) && qs.isStarted())
 			{
 				qs.setCond(16, false);
-				ThreadPool.schedule(() ->
-				{
-					takeItems(player, 48194, 1); // Antharas Shaper
-					takeItems(player, 48195, 1); // Antharas Slasher
-					takeItems(player, 48196, 1); // Antharas Thrower
-					takeItems(player, 48197, 1); // Antharas Buster
-					takeItems(player, 48198, 1); // Antharas Cutter
-					takeItems(player, 48199, 1); // Antharas Stormer
-					takeItems(player, 48200, 1); // Antharas Fighter
-					takeItems(player, 48201, 1); // Antharas Dualsword
-					instance.finishInstance(0);
-				}, 5000L); // 5 sec
+				final StatSet params = new StatSet();
+				params.set("player", player);
+				startScriptTimer("FINISH_INSTANCE", params, 5000L, npc); // Five seconds before the instance finishes.
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Herphah} class.<br>
+	 * It initializes a new instance of the {@code Herphah} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Herphah();

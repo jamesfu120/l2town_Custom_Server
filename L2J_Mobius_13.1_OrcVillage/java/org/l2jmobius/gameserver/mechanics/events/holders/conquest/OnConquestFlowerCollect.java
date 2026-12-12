@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player collects a conquest flower.<br>
+ * It holds the necessary data for processing conquest-related mechanics during this action.
  * @author CostyKiller
  */
 public class OnConquestFlowerCollect implements IBaseEvent
@@ -32,22 +34,43 @@ public class OnConquestFlowerCollect implements IBaseEvent
 	private final Player _player;
 	private final int _npcId;
 	
+	/**
+	 * This constructor initializes a new {@code OnConquestFlowerCollect} event.<br>
+	 * It stores the {@code Player} who collected the flower.<br>
+	 * It also records the unique {@code npcId} of the flower.
+	 * @param player The {@code Player} instance involved in the collection.
+	 * @param npcId The unique identifier for the flower NPC.
+	 */
 	public OnConquestFlowerCollect(Player player, int npcId)
 	{
 		_player = player;
 		_npcId = npcId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the NPC.<br>
+	 * This ID is used to identify which flower was collected.
+	 * @return The {@code int} value of the NPC ID.
+	 */
 	public int getNpcId()
 	{
 		return _npcId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

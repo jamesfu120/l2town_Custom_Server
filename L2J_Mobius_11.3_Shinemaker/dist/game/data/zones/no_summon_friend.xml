@@ -63,7 +63,7 @@
 		<node X="-17912" Y="280871" />
 		<node X="-23324" Y="280871" />
 	</zone>
-	<zone name="19_26_tower_b_inner_01" type="NoSummonFriendZone" shape="NPoly" minZ="-16148" maxZ="-4648">
+	<zone name="19_26_tower_b_inner_01" type="NoSummonFriendZone" shape="NPoly" minZ="-15504" maxZ="-7904">
 		<node X="-15081" Y="271397" />
 		<node X="-9858" Y="271401" />
 		<node X="-9809" Y="282115" />
@@ -303,5 +303,66 @@
 		<node X="-87131" Y="207832" />
 		<node X="-87121" Y="211950" />
 		<node X="-82074" Y="212025" />
+	</zone>
+	<!-- Retail no_call_pc areas (RestrictAreaData): Lilith and Anakim rooms, Plunderer's Crossroads -->
+	<zone name="no_call_pc_lilith" type="NoSummonFriendZone" shape="NPoly" minZ="-5553" maxZ="-5353">
+		<node X="-7840" Y="17388" />
+		<node X="-5568" Y="17405" />
+		<node X="-5614" Y="22595" />
+		<node X="-7794" Y="22612" />
+	</zone>
+	<zone name="no_call_pc_anakim" type="NoSummonFriendZone" shape="NPoly" minZ="-5533" maxZ="-5333">
+		<node X="184024" Y="-13689" />
+		<node X="186116" Y="-13690" />
+		<node X="186149" Y="-8533" />
+		<node X="183980" Y="-8537" />
+	</zone>
+	<zone name="20_13_1_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-697" maxZ="-197">
+		<node X="8456" Y="-146417" />
+		<node X="8626" Y="-146634" />
+		<node X="8871" Y="-146461" />
+		<node X="8684" Y="-146232" />
+	</zone>
+	<zone name="20_13_2_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-697" maxZ="-197">
+		<node X="11609" Y="-141012" />
+		<node X="11830" Y="-141206" />
+		<node X="12022" Y="-141032" />
+		<node X="11840" Y="-140810" />
+	</zone>
+	<zone name="20_13_3_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-645" maxZ="-145">
+		<node X="19851" Y="-142215" />
+		<node X="20115" Y="-142301" />
+		<node X="20205" Y="-142035" />
+		<node X="19935" Y="-141938" />
+	</zone>
+	<zone name="20_13_4_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-613" maxZ="-113">
+		<node X="22921" Y="-146102" />
+		<node X="23116" Y="-146287" />
+		<node X="23314" Y="-146089" />
+		<node X="23123" Y="-145889" />
+	</zone>
+	<zone name="20_13_5_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-701" maxZ="-201">
+		<node X="6422" Y="-139788" />
+		<node X="6670" Y="-139954" />
+		<node X="6837" Y="-139716" />
+		<node X="6583" Y="-139547" />
+	</zone>
+	<zone name="20_13_6_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-1261" maxZ="-761">
+		<node X="10477" Y="-136277" />
+		<node X="10607" Y="-136519" />
+		<node X="10851" Y="-136398" />
+		<node X="10712" Y="-136135" />
+	</zone>
+	<zone name="20_13_7_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-957" maxZ="-457">
+		<node X="18073" Y="-136833" />
+		<node X="18131" Y="-137125" />
+		<node X="18408" Y="-137055" />
+		<node X="18342" Y="-136787" />
+	</zone>
+	<zone name="20_13_8_nocall" type="NoSummonFriendZone" shape="NPoly" minZ="-805" maxZ="-305">
+		<node X="22648" Y="-138953" />
+		<node X="22481" Y="-139190" />
+		<node X="22715" Y="-139334" />
+		<node X="22883" Y="-139108" />
 	</zone>
 </list>

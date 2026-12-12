@@ -23,9 +23,9 @@ package quests.Q00775_RetrievingTheChaosFragment;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
@@ -33,7 +33,7 @@ import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
 /**
  * Retrieving the Fragment of Chaos (775)
  * @URL https://l2wiki.com/Retrieving_the_Fragment_of_Chaos
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00775_RetrievingTheChaosFragment extends Quest
 {
@@ -106,11 +106,21 @@ public class Q00775_RetrievingTheChaosFragment extends Quest
 			}
 			case "31595-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "31595-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					return null;
+				}
+				
 				if ((getQuestItemsCount(player, CHAOS_FRAGMENT) >= 200) && (getQuestItemsCount(player, CHAOS_FRAGMENT) < 300))
 				{
 					giveItems(player, LEONAS_REWARD_BOX, 1);
@@ -154,7 +164,7 @@ public class Q00775_RetrievingTheChaosFragment extends Quest
 				}
 				
 				addExpAndSp(player, 463097250, 111143);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -222,7 +232,7 @@ public class Q00775_RetrievingTheChaosFragment extends Quest
 		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
 		if ((qs != null) && qs.isStarted() && (getQuestItemsCount(killer, CHAOS_FRAGMENT) < 1000))
 		{
-			if (getQuestItemsCount(killer, CHAOS_FRAGMENT) == 100)
+			if (getQuestItemsCount(killer, CHAOS_FRAGMENT) >= 100)
 			{
 				qs.setCond(2, true);
 			}

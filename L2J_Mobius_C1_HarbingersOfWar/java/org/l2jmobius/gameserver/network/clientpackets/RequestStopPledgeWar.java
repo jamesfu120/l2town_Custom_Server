@@ -25,9 +25,17 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.StopPledgeWar;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
+/**
+ * Handles the client request to stop a pledge war.<br>
+ * This packet is processed by the server to terminate active combat between clans.<br>
+ * It ensures that all relevant entities are notified of the war's conclusion.
+ */
 public class RequestStopPledgeWar extends ClientPacket
 {
 	private String _pledgeName;
@@ -61,7 +69,8 @@ public class RequestStopPledgeWar extends ClientPacket
 			return;
 		}
 		
-		if (!playerClan.isAtWarWith(clan.getId()))
+		final int clanId = clan.getId();
+		if (!playerClan.isAtClanWarWith(clanId))
 		{
 			player.sendMessage("You aren't at war with this clan.");
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -108,15 +117,25 @@ public class RequestStopPledgeWar extends ClientPacket
 			}
 		}
 		
-		ClanTable.getInstance().deleteClanWars(playerClan.getId(), clan.getId());
-		for (Player member : playerClan.getOnlineMembers(0))
+		// A truce needs the consent of the enemy clan leader.
+		final Player leader = clan.getLeader().getPlayer();
+		if (leader == null)
 		{
-			member.broadcastUserInfo();
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_IS_NOT_LOGGED_IN);
+			sm.addString(clan.getLeaderName());
+			player.sendPacket(sm);
+			return;
 		}
 		
-		for (Player member : clan.getOnlineMembers(0))
+		if (leader.isProcessingRequest())
 		{
-			member.broadcastUserInfo();
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_IS_BUSY_PLEASE_TRY_AGAIN_LATER);
+			sm.addString(leader.getName());
+			player.sendPacket(sm);
+			return;
 		}
+		
+		player.onTransactionRequest(leader);
+		leader.sendPacket(new StopPledgeWar(playerClan.getName(), player.getName()));
 	}
 }

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Wind Vortex AI (Windy Hill)
+ * Handles the artificial intelligence for the {@code WindVortex} in the Windy Hill area.<br>
+ * This script manages the behavior and interactions of this specific NPC.
  * @author malyelfik
  */
 public class WindVortex extends Script
@@ -34,11 +35,24 @@ public class WindVortex extends Script
 	private static final int GIANT_WINDIMA = 23419;
 	private static final int IMMENSE_WINDIMA = 23420;
 	
+	/**
+	 * Initializes a new instance of the {@code WindVortex} class.<br>
+	 * This constructor registers the required attack IDs for the script.
+	 */
 	public WindVortex()
 	{
 		addAttackId(VORTEX);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if specific conditions are met to trigger special events.<br>
+	 * It may spawn new monsters or display messages based on the attacker's race.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was initiated by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -54,6 +68,11 @@ public class WindVortex extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code WindVortex} script.<br>
+	 * It initializes a new instance of the {@code WindVortex} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new WindVortex();

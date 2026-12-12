@@ -29,10 +29,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet informs the client to add an item to the inventory from a unique gacha reward.<br>
+ * It is used to synchronize the player's inventory after a successful gacha pull.
+ */
 public class UniqueGachaInvenAddItem extends ServerPacket
 {
 	private final List<GachaItemHolder> _rewards;
 	
+	/**
+	 * Creates a new packet to add unique gacha items to an inventory.<br>
+	 * This method initializes the reward list for the client.
+	 * @param rewards The list of {@code GachaItemHolder} objects to be added.
+	 */
 	public UniqueGachaInvenAddItem(List<GachaItemHolder> rewards)
 	{
 		_rewards = rewards;

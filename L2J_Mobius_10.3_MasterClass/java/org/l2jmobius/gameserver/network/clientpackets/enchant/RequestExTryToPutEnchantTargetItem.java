@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.ExPutEnchantTarget
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to attempt placing an item into an enchantment target.<br>
+ * This packet is used when a player tries to interact with an enchantment system to set the base item.
  * @author KenM
  */
 public class RequestExTryToPutEnchantTargetItem extends ClientPacket

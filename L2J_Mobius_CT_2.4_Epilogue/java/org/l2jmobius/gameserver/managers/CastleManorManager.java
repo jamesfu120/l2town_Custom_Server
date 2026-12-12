@@ -62,7 +62,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Castle manor system.
+ * Manages the castle manor system within the game server.<br>
+ * This class handles the logic for manor mechanics such as crop production and seed management.
  * @author malyelfik, Stayway
  */
 public class CastleManorManager implements IXmlReader
@@ -90,6 +91,12 @@ public class CastleManorManager implements IXmlReader
 	private final Map<Integer, List<SeedProduction>> _production = new HashMap<>();
 	private final Map<Integer, List<SeedProduction>> _productionNext = new HashMap<>();
 	
+	/**
+	 * Initializes the {@code CastleManorManager} and sets up the manor system.<br>
+	 * This constructor checks if manors are enabled in the configuration.<br>
+	 * It loads data from files and databases to prepare the game state.<br>
+	 * It also determines the initial {@code ManorMode} based on the current server time.
+	 */
 	public CastleManorManager()
 	{
 		if (GeneralConfig.ALLOW_MANOR)
@@ -133,6 +140,10 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the seed data from the configuration files.<br>
+	 * This method parses the {@code Seeds.xml} file and logs the total count of loaded seeds.
+	 */
 	@Override
 	public void load()
 	{
@@ -140,6 +151,13 @@ public class CastleManorManager implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _seeds.size() + " seeds.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load seed data.<br>
+	 * It iterates through the XML structure to find castle and crop information.<br>
+	 * The extracted values are used to populate the internal seeds collection.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -177,6 +195,11 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the castle manor production and procure data from the database.<br>
+	 * This method iterates through all castles to populate internal maps with current and next period data.<br>
+	 * It handles both {@code SeedProduction} and {@code CropProcure} records.
+	 */
 	private void loadDb()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -269,6 +292,13 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Calculates and schedules the next transition for the manor mode.<br>
+	 * It determines the target time based on the current {@code _mode}.<br>
+	 * The method uses values from {@code GeneralConfig} to set the hour and minute.<br>
+	 * If the calculated time has passed, it schedules the change for the next day.<br>
+	 * Finally, it uses {@code ThreadPool} to execute {@code changeMode} after the delay.
+	 */
 	private void scheduleModeChange()
 	{
 		// Initialize next mode change time to the current date with seconds reset to zero.
@@ -339,6 +369,11 @@ public class CastleManorManager implements IXmlReader
 		ThreadPool.schedule(this::changeMode, delay);
 	}
 	
+	/**
+	 * Transitions the manor system to its next operational state.<br>
+	 * This method handles logic for moving between {@code APPROVED}, {@code MAINTENANCE}, and {@code MODIFIABLE} modes.<br>
+	 * It updates castle production data, processes crop rewards, and validates clan resources based on the current mode.
+	 */
 	public void changeMode()
 	{
 		switch (_mode)
@@ -363,12 +398,14 @@ public class CastleManorManager implements IXmlReader
 					// Process crop procurement and treasury updates.
 					for (CropProcure crop : _procure.get(castleId))
 					{
-						if (crop.getStartAmount() > 0)
+						final long cropStartAmount = crop.getStartAmount();
+						if (cropStartAmount > 0)
 						{
+							final long cropAmount = crop.getAmount();
 							// Adding bought crops to clan warehouse.
-							if (crop.getStartAmount() != crop.getAmount())
+							if (cropStartAmount != cropAmount)
 							{
-								long harvestedAmount = (long) ((crop.getStartAmount() - crop.getAmount()) * 0.9);
+								long harvestedAmount = (long) ((cropStartAmount - cropAmount) * 0.9);
 								if ((harvestedAmount < 1) && (Rnd.get(99) < 90))
 								{
 									harvestedAmount = 1;
@@ -382,9 +419,9 @@ public class CastleManorManager implements IXmlReader
 							}
 							
 							// Add unspent amount to castle treasury.
-							if (crop.getAmount() > 0)
+							if (cropAmount > 0)
 							{
-								castle.addToTreasuryNoTax(crop.getAmount() * crop.getPrice());
+								castle.addToTreasuryNoTax(cropAmount * crop.getPrice());
 							}
 						}
 					}
@@ -474,7 +511,7 @@ public class CastleManorManager implements IXmlReader
 					final long manorCost = getManorCost(castleId, true);
 					
 					// Check if there's enough capacity and funds.
-					if (!cwh.validateCapacity(requiredSlots) && (castle.getTreasury() < manorCost))
+					if (!cwh.validateCapacity(requiredSlots) || (castle.getTreasury() < manorCost))
 					{
 						// Clear next period data if insufficient resources.
 						_productionNext.get(castleId).clear();
@@ -511,6 +548,12 @@ public class CastleManorManager implements IXmlReader
 		scheduleModeChange();
 	}
 	
+	/**
+	 * Sets the production data for the next period for a specific castle.<br>
+	 * This method updates the internal map and saves the data to the database if enabled in {@code GeneralConfig}.
+	 * @param list The list of {@code SeedProduction} objects to set.
+	 * @param castleId The unique identifier of the castle.
+	 */
 	public void setNextSeedProduction(List<SeedProduction> list, int castleId)
 	{
 		_productionNext.put(castleId, list);
@@ -551,6 +594,12 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Sets the crop procurement data for the next period for a specific castle.<br>
+	 * This method updates the internal map and saves the data to the database if enabled in {@code GeneralConfig}.
+	 * @param list The list of {@code CropProcure} objects to set.
+	 * @param castleId The unique identifier of the castle.
+	 */
 	public void setNextCropProcure(List<CropProcure> list, int castleId)
 	{
 		_procureNext.put(castleId, list);
@@ -592,6 +641,13 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Updates the current production amounts for a specific castle.<br>
+	 * This method saves the provided {@code SeedProduction} items into the database.<br>
+	 * It targets records where {@code next_period} is {@code 0}.
+	 * @param castleId The unique identifier of the castle to update.
+	 * @param items A collection of {@code SeedProduction} objects containing the new production data.
+	 */
 	public void updateCurrentProduction(int castleId, Collection<SeedProduction> items)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -613,6 +669,13 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Updates the current procurement amounts for a specific castle.<br>
+	 * This method saves the provided {@code CropProcure} items into the database.<br>
+	 * It targets records where the {@code next_period} is set to 0.
+	 * @param castleId The unique identifier of the castle to update.
+	 * @param items A collection of {@code CropProcure} objects containing the new data.
+	 */
 	public void updateCurrentProcure(int castleId, Collection<CropProcure> items)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -634,11 +697,27 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the seed production data for a specific castle.<br>
+	 * It returns either current or future production based on the provided flag.
+	 * @param castleId The unique identifier of the castle.
+	 * @param nextPeriod Set to {@code true} to get the next period, or {@code false} for the current period.
+	 * @return A {@code List} of {@code SeedProduction} objects for the requested period.
+	 */
 	public List<SeedProduction> getSeedProduction(int castleId, boolean nextPeriod)
 	{
 		return nextPeriod ? _productionNext.get(castleId) : _production.get(castleId);
 	}
 	
+	/**
+	 * Retrieves a specific {@code SeedProduction} object based on the provided IDs.<br>
+	 * This method searches through all productions for a given castle and period.<br>
+	 * It returns the first matching product or {@code null} if no match is found.
+	 * @param castleId The unique identifier of the castle.
+	 * @param seedId The unique identifier of the specific seed product.
+	 * @param nextPeriod Determines whether to fetch data for the current or next period.
+	 * @return The matching {@code SeedProduction} object, or {@code null}.
+	 */
 	public SeedProduction getSeedProduct(int castleId, int seedId, boolean nextPeriod)
 	{
 		for (SeedProduction sp : getSeedProduction(castleId, nextPeriod))
@@ -652,11 +731,26 @@ public class CastleManorManager implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves the list of crop procurements for a specific castle.<br>
+	 * It selects data based on whether the requested period is the next one or the current one.
+	 * @param castleId The unique identifier of the castle.
+	 * @param nextPeriod Set to {@code true} to get the next period, or {@code false} for the current period.
+	 * @return A {@code List} of {@code CropProcure} objects for the specified castle and period.
+	 */
 	public List<CropProcure> getCropProcure(int castleId, boolean nextPeriod)
 	{
 		return nextPeriod ? _procureNext.get(castleId) : _procure.get(castleId);
 	}
 	
+	/**
+	 * Retrieves a specific {@code CropProcure} object based on the castle and crop ID.<br>
+	 * This method searches through all procures for the given period to find a match.
+	 * @param castleId The unique identifier of the castle.
+	 * @param cropId The unique identifier of the crop.
+	 * @param nextPeriod Set to {@code true} to fetch data for the next period, or {@code false} for the current one.
+	 * @return The matching {@code CropProcure} object, or {@code null} if no match is found.
+	 */
 	public CropProcure getCropProcure(int castleId, int cropId, boolean nextPeriod)
 	{
 		for (CropProcure cp : getCropProcure(castleId, nextPeriod))
@@ -670,6 +764,13 @@ public class CastleManorManager implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Calculates the total cost for a manor based on production and procurement.<br>
+	 * This includes the price of all seeds and crops for the specified period.
+	 * @param castleId The unique identifier of the castle.
+	 * @param nextPeriod Whether to calculate costs for the upcoming period or the current one.
+	 * @return The total calculated cost as a {@code long}.
+	 */
 	public long getManorCost(int castleId, boolean nextPeriod)
 	{
 		final List<CropProcure> procureList = getCropProcure(castleId, nextPeriod);
@@ -690,6 +791,11 @@ public class CastleManorManager implements IXmlReader
 		return totalCost;
 	}
 	
+	/**
+	 * Saves the current and next period manor production and procure data to the database.<br>
+	 * This method clears existing records before inserting new batch data.
+	 * @return {@code true} if the data was saved successfully, or {@code false} if an error occurred.
+	 */
 	public boolean storeMe()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -704,9 +810,10 @@ public class CastleManorManager implements IXmlReader
 			// Insert current production data.
 			for (Entry<Integer, List<SeedProduction>> entry : _production.entrySet())
 			{
+				final int castleIdKey = entry.getKey();
 				for (SeedProduction sp : entry.getValue())
 				{
-					insertProductionStmt.setInt(1, entry.getKey());
+					insertProductionStmt.setInt(1, castleIdKey);
 					insertProductionStmt.setInt(2, sp.getId());
 					insertProductionStmt.setLong(3, sp.getAmount());
 					insertProductionStmt.setLong(4, sp.getStartAmount());
@@ -719,9 +826,10 @@ public class CastleManorManager implements IXmlReader
 			// Insert next period production data.
 			for (Entry<Integer, List<SeedProduction>> entry : _productionNext.entrySet())
 			{
+				final int castleIdKey = entry.getKey();
 				for (SeedProduction sp : entry.getValue())
 				{
-					insertProductionStmt.setInt(1, entry.getKey());
+					insertProductionStmt.setInt(1, castleIdKey);
 					insertProductionStmt.setInt(2, sp.getId());
 					insertProductionStmt.setLong(3, sp.getAmount());
 					insertProductionStmt.setLong(4, sp.getStartAmount());
@@ -740,9 +848,10 @@ public class CastleManorManager implements IXmlReader
 			// Insert current procure data.
 			for (Entry<Integer, List<CropProcure>> entry : _procure.entrySet())
 			{
+				final int castleIdKey = entry.getKey();
 				for (CropProcure cp : entry.getValue())
 				{
-					insertProcureStmt.setInt(1, entry.getKey());
+					insertProcureStmt.setInt(1, castleIdKey);
 					insertProcureStmt.setInt(2, cp.getId());
 					insertProcureStmt.setLong(3, cp.getAmount());
 					insertProcureStmt.setLong(4, cp.getStartAmount());
@@ -756,9 +865,10 @@ public class CastleManorManager implements IXmlReader
 			// Insert next period procure data.
 			for (Entry<Integer, List<CropProcure>> entry : _procureNext.entrySet())
 			{
+				final int castleIdKey = entry.getKey();
 				for (CropProcure cp : entry.getValue())
 				{
-					insertProcureStmt.setInt(1, entry.getKey());
+					insertProcureStmt.setInt(1, castleIdKey);
 					insertProcureStmt.setInt(2, cp.getId());
 					insertProcureStmt.setLong(3, cp.getAmount());
 					insertProcureStmt.setLong(4, cp.getStartAmount());
@@ -781,6 +891,12 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Resets the production and procurement data for a specific castle.<br>
+	 * This method clears all internal lists associated with the given {@code castleId}.<br>
+	 * It also deletes the corresponding records from the database if configured in {@code GeneralConfig}.
+	 * @param castleId The unique identifier of the castle to reset.
+	 */
 	public void resetManorData(int castleId)
 	{
 		if (!GeneralConfig.ALLOW_MANOR)
@@ -816,26 +932,50 @@ public class CastleManorManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the manor system is currently in maintenance mode.
+	 * @return {@code true} if the current mode is {@code ManorMode.MAINTENANCE}, {@code false} otherwise.
+	 */
 	public boolean isUnderMaintenance()
 	{
 		return _mode == ManorMode.MAINTENANCE;
 	}
 	
+	/**
+	 * Checks if the manor mode is currently set to approved.
+	 * @return {@code true} if the mode is {@code ManorMode.APPROVED}, otherwise {@code false}.
+	 */
 	public boolean isManorApproved()
 	{
 		return _mode == ManorMode.APPROVED;
 	}
 	
+	/**
+	 * Checks if the current manor mode allows for modifications.<br>
+	 * Returns {@code true} if the mode is set to {@code ManorMode.MODIFIABLE}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the period can be modified, {@code false} otherwise.
+	 */
 	public boolean isModifiablePeriod()
 	{
 		return _mode == ManorMode.MODIFIABLE;
 	}
 	
+	/**
+	 * Retrieves the name of the current manor mode.<br>
+	 * This method returns the string representation of the internal {@code _mode} variable.
+	 * @return The name of the current mode as a {@code String}.
+	 */
 	public String getCurrentModeName()
 	{
 		return _mode.toString();
 	}
 	
+	/**
+	 * Retrieves the date and time for the next scheduled mode change.<br>
+	 * If no change is scheduled, it returns a default value.
+	 * @return A formatted string representing the date or {@code Disabled}.
+	 */
 	public String getNextModeChange()
 	{
 		if (_nextModeChange == null)
@@ -846,16 +986,22 @@ public class CastleManorManager implements IXmlReader
 		return DATE_FORMAT.format(Instant.ofEpochMilli(_nextModeChange.getTimeInMillis()).atZone(ZoneId.systemDefault()));
 	}
 	
+	/**
+	 * Retrieves a list of unique {@code Seed} objects.<br>
+	 * This method filters the internal collection to ensure no duplicate crop IDs are included.
+	 * @return A {@code List} containing unique {@code Seed} instances.
+	 */
 	public List<Seed> getCrops()
 	{
 		final List<Seed> seeds = new ArrayList<>();
 		final List<Integer> cropIds = new ArrayList<>();
 		for (Seed seed : _seeds.values())
 		{
-			if (!cropIds.contains(seed.getCropId()))
+			final Integer cropId = seed.getCropId();
+			if (!cropIds.contains(cropId))
 			{
 				seeds.add(seed);
-				cropIds.add(seed.getCropId());
+				cropIds.add(cropId);
 			}
 		}
 		
@@ -863,6 +1009,12 @@ public class CastleManorManager implements IXmlReader
 		return seeds;
 	}
 	
+	/**
+	 * Retrieves all {@code Seed} objects associated with a specific castle.<br>
+	 * This method filters the internal seed collection by the provided ID.
+	 * @param castleId The unique identifier of the castle to search for.
+	 * @return A {@code Set} containing the seeds found for the given castle.
+	 */
 	public Set<Seed> getSeedsForCastle(int castleId)
 	{
 		Set<Seed> result = new HashSet<>();
@@ -877,11 +1029,21 @@ public class CastleManorManager implements IXmlReader
 		return result;
 	}
 	
+	/**
+	 * Retrieves all unique seed identifiers.<br>
+	 * This method returns the set of keys from the internal seeds map.
+	 * @return a {@code Set<Integer>} containing all seed IDs.
+	 */
 	public Set<Integer> getSeedIds()
 	{
 		return _seeds.keySet();
 	}
 	
+	/**
+	 * Retrieves all unique crop identifiers from the available seeds.<br>
+	 * This method iterates through the internal seed collection to gather IDs.
+	 * @return A {@code Set<Integer>} containing all crop IDs.
+	 */
 	public Set<Integer> getCropIds()
 	{
 		final Set<Integer> result = new HashSet<>();
@@ -893,11 +1055,23 @@ public class CastleManorManager implements IXmlReader
 		return result;
 	}
 	
+	/**
+	 * Retrieves a {@code Seed} object based on the provided unique identifier.
+	 * @param seedId The unique ID of the seed to retrieve.
+	 * @return The {@code Seed} associated with the given {@code seedId}.
+	 */
 	public Seed getSeed(int seedId)
 	{
 		return _seeds.get(seedId);
 	}
 	
+	/**
+	 * Retrieves a specific {@code Seed} based on the provided crop and castle identifiers.<br>
+	 * This method searches through all seeds associated with a castle to find a match.
+	 * @param cropId The unique identifier for the crop.
+	 * @param castleId The unique identifier for the castle.
+	 * @return The matching {@code Seed} object, or {@code null} if no match is found.
+	 */
 	public Seed getSeedByCrop(int cropId, int castleId)
 	{
 		for (Seed seed : getSeedsForCastle(castleId))
@@ -911,6 +1085,12 @@ public class CastleManorManager implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves a {@code Seed} object based on the provided crop identifier.<br>
+	 * It searches through all registered seeds to find a match.
+	 * @param cropId The unique identifier for the crop.
+	 * @return The matching {@code Seed} object, or {@code null} if no match is found.
+	 */
 	public Seed getSeedByCrop(int cropId)
 	{
 		for (Seed seed : _seeds.values())
@@ -924,6 +1104,11 @@ public class CastleManorManager implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CastleManorManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code CastleManorManager} instance.
+	 */
 	public static CastleManorManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

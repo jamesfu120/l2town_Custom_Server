@@ -18,13 +18,13 @@ package org.l2jmobius.gameserver.mechanics.events.holders.actor.npc;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.teleporter.TeleportHolder;
 import org.l2jmobius.gameserver.entity.teleporter.TeleportLocation;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
- * Player teleport request listner - called from {@link TeleportHolder#doTeleport(Player, Npc, int)}
+ * This class acts as a listener for player teleport requests.<br>
+ * It is triggered by the {@code Npc, int)} method.
  * @author malyelfik
  */
 public class OnNpcTeleportRequest implements IBaseEvent
@@ -33,6 +33,13 @@ public class OnNpcTeleportRequest implements IBaseEvent
 	private final Npc _npc;
 	private final TeleportLocation _loc;
 	
+	/**
+	 * Creates a new request for an {@code Npc} teleport.<br>
+	 * This event is triggered when a {@code Player} interacts with a teleporter.
+	 * @param player The {@code Player} who initiated the teleport.
+	 * @param npc The {@code Npc} acting as the teleporter.
+	 * @param loc The destination {@code TeleportLocation}.
+	 */
 	public OnNpcTeleportRequest(Player player, Npc npc, TeleportLocation loc)
 	{
 		_player = player;
@@ -40,21 +47,40 @@ public class OnNpcTeleportRequest implements IBaseEvent
 		_loc = loc;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who initiated the teleport request.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this teleport request.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the destination of the teleport.<br>
+	 * This returns the {@code TeleportLocation} object associated with this event.
+	 * @return the {@code TeleportLocation} for the teleport request.
+	 */
 	public TeleportLocation getLocation()
 	{
 		return _loc;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This identifies the event as {@code ON_NPC_TELEPORT_REQUEST}.
+	 * @return the {@code EventType} associated with this request.
+	 */
 	@Override
 	public EventType getType()
 	{

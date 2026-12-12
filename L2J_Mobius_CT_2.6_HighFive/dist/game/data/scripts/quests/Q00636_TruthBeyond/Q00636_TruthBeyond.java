@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00636_TruthBeyond;
 
@@ -23,12 +27,10 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * The Truth Beyond the Gate (636)<br>
- * Original Jython script by Polo, BiTi and DrLecter.
- * @author DS
+ * The Truth Beyond the Gate (636)
+ * @author Mobius
  */
 public class Q00636_TruthBeyond extends Quest
 {
@@ -37,7 +39,16 @@ public class Q00636_TruthBeyond extends Quest
 	private static final int ZONE = 30100;
 	private static final int VISITOR_MARK = 8064;
 	private static final int FADED_MARK = 8065;
-	private static final int MARK = 8067;
+	
+	// Any of these means the temple has already been visited.
+	private static final int[] MARKS =
+	{
+		8064, // Visitor's Mark
+		8065, // Faded Visitor's Mark
+		8067, // Pagan's Mark
+	};
+	
+	private static final int MIN_LEVEL = 73;
 	
 	public Q00636_TruthBeyond()
 	{
@@ -56,31 +67,30 @@ public class Q00636_TruthBeyond extends Quest
 			return null;
 		}
 		
-		if ("31329-04.htm".equals(event))
+		if (event.equals("31329-04.htm"))
 		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || hasAtLeastOneQuestItem(player, MARKS))
+			{
+				return null;
+			}
+			
 			qs.startQuest();
-		}
-		else if ("32010-02.htm".equals(event))
-		{
-			giveItems(player, VISITOR_MARK, 1);
-			qs.exitQuest(true, true);
+			return event;
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onEnterZone(Creature creature, ZoneType zone)
-	{
-		// QuestState already null on enter because quest is finished.
-		if (creature.isPlayer())
+		if (event.equals("32010-02.htm"))
 		{
-			final Player player = creature.asPlayer();
-			if (player.destroyItemByItemId(ItemProcessType.FEE, VISITOR_MARK, 1, player, false))
+			if (!qs.isStarted())
 			{
-				player.addItem(ItemProcessType.QUEST, FADED_MARK, 1, player, true);
+				return null;
 			}
+			
+			giveItems(player, VISITOR_MARK, 1);
+			qs.exitQuest(true, true);
+			return event;
 		}
+		
+		return null;
 	}
 	
 	@Override
@@ -89,15 +99,15 @@ public class Q00636_TruthBeyond extends Quest
 		final QuestState qs = getQuestState(player, true);
 		if (npc.getId() == ELIYAH)
 		{
-			if (hasQuestItems(player, VISITOR_MARK) || hasQuestItems(player, FADED_MARK) || hasQuestItems(player, MARK))
+			if (hasAtLeastOneQuestItem(player, MARKS))
 			{
 				qs.exitQuest(true);
 				return "31329-mark.htm";
 			}
 			
-			if (qs.getState() == State.CREATED)
+			if (qs.isCreated())
 			{
-				if (player.getLevel() > 72)
+				if (player.getLevel() >= MIN_LEVEL)
 				{
 					return "31329-02.htm";
 				}
@@ -105,22 +115,33 @@ public class Q00636_TruthBeyond extends Quest
 				qs.exitQuest(true);
 				return "31329-01.htm";
 			}
-			else if (qs.getState() == State.STARTED)
+			
+			if (qs.isStarted())
 			{
 				return "31329-05.htm";
 			}
 		}
-		else if (qs.getState() == State.STARTED) // Flauron only
+		else if (qs.isStarted()) // Flauron only
 		{
-			if (qs.isCond(1))
-			{
-				return "32010-01.htm";
-			}
-			
-			qs.exitQuest(true);
-			return "32010-03.htm";
+			return "32010-01.htm";
 		}
 		
 		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onEnterZone(Creature creature, ZoneType zone)
+	{
+		// The quest is already over by the time the gate is crossed, so there is no state to read.
+		if (!creature.isPlayer())
+		{
+			return;
+		}
+		
+		final Player player = creature.asPlayer();
+		if (player.destroyItemByItemId(ItemProcessType.FEE, VISITOR_MARK, 1, player, false))
+		{
+			player.addItem(ItemProcessType.QUEST, FADED_MARK, 1, player, true);
+		}
 	}
 }

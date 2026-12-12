@@ -1,43 +1,42 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00645_GhostsOfBatur;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Ghosts of Batur (645)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00645_GhostsOfBatur extends Quest
 {
 	// NPC
 	private static final int KARUDA = 32017;
-	
-	// Monsters
-	private static final int CONTAMINATED_MOREK_WARRIOR = 22703;
-	private static final int CONTAMINATED_BATUR_WARRIOR = 22704;
-	private static final int CONTAMINATED_BATUR_COMMANDER = 22705;
 	
 	// Items
 	private static final int CURSED_GRAVE_GOODS = 8089; // Old item
@@ -45,19 +44,22 @@ public class Q00645_GhostsOfBatur extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 80;
-	private static final int[] CHANCES =
+	
+	// The chance out of 1000 of the burial item dropping.
+	private static final Map<Integer, Integer> MONSTER_DROP_CHANCES = new HashMap<>();
+	static
 	{
-		516,
-		664,
-		686
-	};
+		MONSTER_DROP_CHANCES.put(22703, 516); // Contaminated Morek Warrior
+		MONSTER_DROP_CHANCES.put(22704, 664); // Contaminated Batur Warrior
+		MONSTER_DROP_CHANCES.put(22705, 686); // Contaminated Batur Commander
+	}
 	
 	public Q00645_GhostsOfBatur()
 	{
 		super(645);
 		addStartNpc(KARUDA);
 		addTalkId(KARUDA);
-		addKillId(CONTAMINATED_MOREK_WARRIOR, CONTAMINATED_BATUR_WARRIOR, CONTAMINATED_BATUR_COMMANDER);
+		addKillId(MONSTER_DROP_CHANCES.keySet());
 		registerQuestItems(CURSED_GRAVE_GOODS);
 	}
 	
@@ -70,85 +72,82 @@ public class Q00645_GhostsOfBatur extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		if (player.getLevel() >= MIN_LEVEL)
+		switch (event)
 		{
-			switch (event)
+			case "32017-03.htm":
 			{
-				case "32017-03.htm":
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					htmltext = event;
-					break;
+					return null;
 				}
-				case "32017-06.html":
-				case "32017-08.html":
+				
+				qs.startQuest();
+				return event;
+			}
+			case "32017-06.html":
+			case "32017-08.html":
+			{
+				return qs.isStarted() ? event : null;
+			}
+			case "32017-09.html":
+			{
+				if (!qs.isStarted())
 				{
-					htmltext = event;
-					break;
+					return null;
 				}
-				case "32017-09.html":
-				{
-					qs.exitQuest(true, true);
-					htmltext = event;
-					break;
-				}
+				
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final Player player = getRandomPartyMember(killer, 1);
-		if ((player != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false) && (getRandom(1000) < CHANCES[npc.getId() - CONTAMINATED_MOREK_WARRIOR]))
-		{
-			final QuestState qs = getQuestState(player, false);
-			giveItems(killer, CURSED_BURIAL_ITEMS, 1);
-			if (qs.isCond(1) && (getQuestItemsCount(killer, CURSED_BURIAL_ITEMS) >= 500))
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "32017-01.htm" : "32017-02.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				// Support for old quest reward.
-				final long count = getQuestItemsCount(player, CURSED_GRAVE_GOODS);
-				if ((count > 0) && (count < 180))
-				{
-					giveAdena(player, 56000 + (count * 64), false);
-					addExpAndSp(player, 138000, 7997);
-					qs.exitQuest(true, true);
-					htmltext = "32017-07.html";
-				}
-				else
-				{
-					htmltext = hasQuestItems(player, CURSED_BURIAL_ITEMS) ? "32017-04.html" : "32017-05.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32017-01.htm" : "32017-02.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// Support for old quest reward.
+		final long count = getQuestItemsCount(player, CURSED_GRAVE_GOODS);
+		if ((count > 0) && (count < 180))
+		{
+			giveAdena(player, 56000 + (count * 64), false);
+			addExpAndSp(player, 138000, 7997);
+			qs.exitQuest(true, true);
+			return "32017-07.html";
+		}
+		
+		return hasQuestItems(player, CURSED_BURIAL_ITEMS) ? "32017-04.html" : "32017-05.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (getRandom(1000) >= MONSTER_DROP_CHANCES.get(npc.getId()))
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, CURSED_BURIAL_ITEMS, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

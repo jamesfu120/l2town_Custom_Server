@@ -35,6 +35,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExFishingStartCombat;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the core logic for the fishing mechanic in the game.<br>
+ * This class manages player interactions with {@code WaterZone} and {@code FishingZone} areas.<br>
+ * It processes fishing actions, rewards, and related events for {@code Player} entities.
+ */
 public class Fishing implements Runnable
 {
 	private Player _fisher;
@@ -80,6 +85,15 @@ public class Fishing implements Runnable
 		}
 	}
 	
+	/**
+	 * Initializes a new fishing session for a player.<br>
+	 * This method sets up the fish stats and starts the combat sequence.<br>
+	 * It also handles the initial packet broadcasting and sound effects.
+	 * @param fisher The {@code Player} who is currently fishing.
+	 * @param fish The {@code Fish} object containing the base data for this catch.
+	 * @param isNoob A boolean indicating if the fish should be treated as a noob type.
+	 * @param isUpperGrade A boolean indicating if the fish is an upper grade variant.
+	 */
 	public Fishing(Player fisher, Fish fish, boolean isNoob, boolean isUpperGrade)
 	{
 		_fisher = fisher;
@@ -114,6 +128,13 @@ public class Fishing implements Runnable
 		}
 	}
 	
+	/**
+	 * Updates the current health of the fish.<br>
+	 * This method subtracts damage and handles death conditions.<br>
+	 * It also broadcasts the updated health to the player.
+	 * @param hp The amount of damage to subtract from the fish health.
+	 * @param pen The penetration value used for calculations.
+	 */
 	public void changeHp(int hp, int pen)
 	{
 		_fishCurHp -= hp;
@@ -135,6 +156,13 @@ public class Fishing implements Runnable
 		}
 	}
 	
+	/**
+	 * Handles the logic for when a fish dies during the fishing process.<br>
+	 * It cancels any active AI tasks and determines if the player won or lost.<br>
+	 * If the player wins, it may spawn a monster or grant an item.<br>
+	 * Finally, it ends the fishing session for the {@code Player}.
+	 * @param win A boolean indicating if the player successfully caught the fish.
+	 */
 	public synchronized void doDie(boolean win)
 	{
 		if (_fishAiTask != null)
@@ -171,6 +199,11 @@ public class Fishing implements Runnable
 		_fisher = null;
 	}
 	
+	/**
+	 * Updates the artificial intelligence for the fishing process.<br>
+	 * This method handles health regeneration and state changes for the fish.<br>
+	 * It also manages the transition between different fishing modes.
+	 */
 	protected void aiTask()
 	{
 		if (_thinking)
@@ -228,6 +261,13 @@ public class Fishing implements Runnable
 		}
 	}
 	
+	/**
+	 * Executes the reeling action for the player.<br>
+	 * This method calculates damage and handles success or failure based on the current fishing mode.<br>
+	 * It sends appropriate system messages to the {@code Player}.
+	 * @param dmg The amount of damage to apply to the fish.
+	 * @param pen The mastery penalty value to apply if applicable.
+	 */
 	public void useReeling(int dmg, int pen)
 	{
 		_anim = 2;
@@ -299,6 +339,13 @@ public class Fishing implements Runnable
 		}
 	}
 	
+	/**
+	 * Executes the pumping action for the fishing mechanic.<br>
+	 * This method calculates damage and handles success or failure based on current modes.<br>
+	 * It sends appropriate system messages to the player and updates the fish health.
+	 * @param dmg The amount of damage to apply to the fish.
+	 * @param pen The mastery penalty value to apply if applicable.
+	 */
 	public void usePumping(int dmg, int pen)
 	{
 		_anim = 1;

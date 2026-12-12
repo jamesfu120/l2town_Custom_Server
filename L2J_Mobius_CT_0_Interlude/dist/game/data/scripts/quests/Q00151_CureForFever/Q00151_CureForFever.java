@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Cure for Fever (151)
+ */
 public class Q00151_CureForFever extends Quest
 {
 	// NPCs
@@ -55,7 +58,7 @@ public class Q00151_CureForFever extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30050-03.htm"))
+		if (event.equals("30050-03.htm") && st.isCreated() && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}
@@ -94,7 +97,7 @@ public class Q00151_CureForFever extends Quest
 						else if (cond == 3)
 						{
 							htmltext = "30050-06.htm";
-							takeItems(player, FEVER_MEDICINE, 1);
+							takeItems(player, FEVER_MEDICINE, -1);
 							giveItems(player, 102, 1);
 							st.exitQuest(false, true);
 						}
@@ -106,7 +109,7 @@ public class Q00151_CureForFever extends Quest
 						{
 							htmltext = "30032-01.htm";
 							st.setCond(3, true);
-							takeItems(player, POISON_SAC, 1);
+							takeItems(player, POISON_SAC, -1);
 							giveItems(player, FEVER_MEDICINE, 1);
 						}
 						else if (cond == 3)

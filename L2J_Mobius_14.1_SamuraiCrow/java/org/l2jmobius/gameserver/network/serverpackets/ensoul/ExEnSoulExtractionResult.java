@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result of an {@code EnsoulOption} extraction.<br>
+ * It contains information regarding the items received or lost during the process.
  * @author Mobius
  */
 public class ExEnSoulExtractionResult extends ServerPacket
@@ -39,6 +41,12 @@ public class ExEnSoulExtractionResult extends ServerPacket
 	private final Collection<EnsoulOption> _specialAbilities;
 	private final Collection<EnsoulOption> _additionalSpecialAbilities;
 	
+	/**
+	 * Creates a new {@code ExEnSoulExtractionResult} packet.<br>
+	 * This constructor initializes the result of an ensoul extraction process.
+	 * @param success The status of the extraction, where {@code true} means it succeeded and {@code false} means it failed.
+	 * @param item The {@code Item} that was processed during the extraction.
+	 */
 	public ExEnSoulExtractionResult(boolean success, Item item)
 	{
 		_success = success;

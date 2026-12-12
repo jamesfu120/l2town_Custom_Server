@@ -143,7 +143,8 @@
 		<hitTime>2500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>272</mpConsume>
+		<mpConsume>217</mpConsume>
+		<mpInitialConsume>48</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>
@@ -178,7 +179,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>74</magicLevel>
-		<mpConsume>153</mpConsume>
+		<mpConsume>122</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
 	<skill id="7008" toLevel="1" name="Feather of Blessing">
@@ -475,7 +477,8 @@
 		<itemConsumeId>1458</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4500</reuseDelay>
 		<effects>
 			<effect name="Summon">
@@ -495,7 +498,8 @@
 		<itemConsumeId>1458</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4500</reuseDelay>
 	</skill>
 	<skill id="7032" toLevel="1" name="Summon Hunter Gargoyle">
@@ -509,7 +513,8 @@
 		<itemConsumeId>1458</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4500</reuseDelay>
 		<effects>
 			<effect name="Summon">
@@ -1477,7 +1482,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<targetConditions>
 			<condition name="OpCheckCastRange">
@@ -1505,7 +1510,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<trait>SHOCK</trait>
 		<targetConditions>
@@ -1539,7 +1544,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
 		<trait>BLEED</trait>
@@ -1562,7 +1567,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>100</mpConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="OpCheckCastRange">
@@ -1583,7 +1589,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>100</mpConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="OpCheckCastRange">
@@ -1631,7 +1638,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>17</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="7076" toLevel="1" name="Test - Delay Debuff">
@@ -1752,7 +1760,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>100</mpConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
 	<skill id="7083" toLevel="1" name="Test - Trap Skill">
@@ -1803,7 +1812,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>85</mpConsume>
+		<mpConsume>68</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 	</skill>
 	<skill id="7086" toLevel="1" name="Last Stand_test">
 		<icon>icon.skill0000</icon>
@@ -1831,7 +1841,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>85</mpConsume>
+		<mpConsume>68</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 	</skill>
 	<skill id="7088" toLevel="3" name="Master's Blessing - Improve Combat">
 		<!-- Level 1: The GM is always by your side. Combine P. Atk. increase and P. Def. increase to have more advanced combat power increase effect. For 1 hour, increases P. Atk. by 15% and P. Def. by 15%. -->
@@ -2206,7 +2217,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpConsume>4</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="Heal">
 				<power>3000</power>
@@ -2233,7 +2245,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpConsume>4</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="BlockControl" />

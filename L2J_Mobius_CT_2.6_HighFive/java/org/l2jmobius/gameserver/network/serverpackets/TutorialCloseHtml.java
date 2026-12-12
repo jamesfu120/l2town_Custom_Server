@@ -26,10 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.HtmlActionScope;
 
+/**
+ * This packet is used to close the tutorial HTML window for a client.<br>
+ * It informs the {@code GameClient} that the tutorial interface should be hidden.
+ */
 public class TutorialCloseHtml extends ServerPacket
 {
 	public static final TutorialCloseHtml STATIC_PACKET = new TutorialCloseHtml();
 	
+	/**
+	 * This is a private constructor for the {@code TutorialCloseHtml} class.<br>
+	 * It prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code TutorialCloseHtml.STATIC_PACKET} to access the shared instance.
+	 */
 	private TutorialCloseHtml()
 	{
 	}

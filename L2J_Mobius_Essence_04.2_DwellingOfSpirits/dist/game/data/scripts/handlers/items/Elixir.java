@@ -27,8 +27,21 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the logic for {@code Elixir} items.<br>
+ * This class manages how players interact with and consume these specific items.
+ */
 public class Elixir extends ItemSkills
 {
+	/**
+	 * Handles the logic when an entity tries to use an item.<br>
+	 * This method checks if the {@code playable} actor is a player.<br>
+	 * It prevents non-player entities from using the item.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -40,14 +53,15 @@ public class Elixir extends ItemSkills
 		
 		final Player player = playable.asPlayer();
 		final int elixirsAvailable = player.getVariables().getInt(PlayerVariables.ELIXIRS_AVAILABLE, 0);
-		if ((player.getLevel() < 76) || //
-			((player.getLevel() < 88) && (elixirsAvailable >= 5)) || //
-			((player.getLevel() < 91) && (elixirsAvailable >= 10)) || //
-			((player.getLevel() < 92) && (elixirsAvailable >= 11)) || //
-			((player.getLevel() < 93) && (elixirsAvailable >= 12)) || //
-			((player.getLevel() < 94) && (elixirsAvailable >= 13)) || //
-			((player.getLevel() < 95) && (elixirsAvailable >= 14)) || //
-			((player.getLevel() < 100) && (elixirsAvailable >= 15)))
+		final int level = player.getLevel();
+		if ((level < 76) || //
+			((level < 88) && (elixirsAvailable >= 5)) || //
+			((level < 91) && (elixirsAvailable >= 10)) || //
+			((level < 92) && (elixirsAvailable >= 11)) || //
+			((level < 93) && (elixirsAvailable >= 12)) || //
+			((level < 94) && (elixirsAvailable >= 13)) || //
+			((level < 95) && (elixirsAvailable >= 14)) || //
+			((level < 100) && (elixirsAvailable >= 15)))
 		{
 			player.sendPacket(SystemMessageId.THE_ELIXIR_UNAVAILABLE);
 			return false;

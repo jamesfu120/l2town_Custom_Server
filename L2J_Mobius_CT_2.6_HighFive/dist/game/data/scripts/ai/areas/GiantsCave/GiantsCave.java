@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Giant's Cave AI.
+ * This class handles the artificial intelligence for NPCs located in the {@code GiantsCave} area.<br>
+ * It defines the behaviors and scripts used by these entities to interact with players.
  * @author Gnacik, St3eT
  */
 public class GiantsCave extends Script
@@ -37,14 +38,25 @@ public class GiantsCave extends Script
 		22669, // Leogul (Scout)
 	};
 	
+	/**
+	 * Private constructor for the {@code GiantsCave} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private GiantsCave()
 	{
 		addAttackId(SCOUTS);
 		addAggroRangeEnterId(SCOUTS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code GiantsCave} script.<br>
+	 * It processes logic for attacks and clearing actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("ATTACK") && (player != null) && (npc != null) && !npc.isDead())
 		{
@@ -69,21 +81,35 @@ public class GiantsCave extends Script
 		{
 			npc.setScriptValue(0);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates script values and starts specific quest timers.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was triggered by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		if (npc.isScriptValue(0))
 		{
 			npc.setScriptValue(1);
-			startQuestTimer("ATTACK", 6000, npc, attacker);
-			startQuestTimer("CLEAR", 120000, npc, null);
+			startScriptTimer("ATTACK", 6000, npc, attacker);
+			startScriptTimer("CLEAR", 120000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It handles specific logic for detecting players and starting quest timers.<br>
+	 * The behavior depends on whether the {@code npc} has been previously triggered.
+	 * @param npc The {@code Npc} that is detecting the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon Indicates if the action was triggered by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -99,11 +125,16 @@ public class GiantsCave extends Script
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHAT_KIND_OF_CREATURES_ARE_YOU);
 			}
 			
-			startQuestTimer("ATTACK", 6000, npc, player);
-			startQuestTimer("CLEAR", 120000, npc, null);
+			startScriptTimer("ATTACK", 6000, npc, player);
+			startScriptTimer("CLEAR", 120000, npc);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GiantsCave} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new GiantsCave();

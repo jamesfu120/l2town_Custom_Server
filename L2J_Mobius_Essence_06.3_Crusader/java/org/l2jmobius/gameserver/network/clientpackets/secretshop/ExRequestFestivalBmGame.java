@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.managers.events.SecretShopEventManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to participate in a festival board game within the secret shop.<br>
+ * This packet processes the initial interaction for the event managed by {@code SecretShopEventManager}.
  * @author Serenitty
  */
 public class ExRequestFestivalBmGame extends ClientPacket

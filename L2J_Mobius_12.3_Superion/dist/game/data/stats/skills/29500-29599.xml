@@ -339,6 +339,8 @@
 		<icon>branchicon.g_dye_monarch_ability_i01</icon>
 		<operateType>A1</operateType>
 		<effectPoint>2</effectPoint>
+		<itemConsumeCount>1000</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="29511" toLevel="1" name="Forgotten Lord's Curse">
 		<!-- For 30 sec., removes buffs from the target. Cannot be used on monsters. The skill cooldown is fixed. Consumes 1000 Spirit Ore. -->

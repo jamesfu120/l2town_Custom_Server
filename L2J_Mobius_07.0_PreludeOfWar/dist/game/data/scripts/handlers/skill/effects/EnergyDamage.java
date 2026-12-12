@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -31,8 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Energy Attack effect implementation.
- * @author NosBit
+ * This class handles the logic for energy attack effects.<br>
+ * It calculates and applies damage based on the {@code EnergyAttack} mechanic.
+ * @author NosBit, CostyKiller
  */
 public class EnergyDamage extends AbstractEffect
 {
@@ -43,6 +48,12 @@ public class EnergyDamage extends AbstractEffect
 	private final boolean _overHit;
 	private final double _pDefMod;
 	
+	/**
+	 * Creates a new {@code EnergyDamage} effect.<br>
+	 * This constructor initializes the damage properties from a {@code StatSet}.<br>
+	 * It validates that the configuration uses {@code power} instead of {@code amount}.
+	 * @param params The {@code StatSet} containing all required effect parameters.
+	 */
 	public EnergyDamage(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -58,6 +69,15 @@ public class EnergyDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} succeeds in hitting the {@code effected} creature.<br>
+	 * It returns {@code true} if the attack is not evaded.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used for the calculation.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
@@ -65,18 +85,37 @@ public class EnergyDamage extends AbstractEffect
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the category of this effect.<br>
+	 * This method returns the {@code EffectType} associated with the damage.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant damage effect for an energy attack.<br>
+	 * This method handles charge consumption and calculates final damage based on various modifiers.<br>
+	 * It applies the resulting damage to the target creature.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -124,6 +163,12 @@ public class EnergyDamage extends AbstractEffect
 		
 		if (defence != -1)
 		{
+			if (effected.isPlayable())
+			{
+				final int effectedPlayerClassId = effected.asPlayer().getPlayerClass().getId();
+				defence *= attacker.isPlayable() ? ClassBalanceConfig.PVP_ENERGY_SKILL_DEFENCE_MULTIPLIERS[effectedPlayerClassId] : ClassBalanceConfig.PVE_ENERGY_SKILL_DEFENCE_MULTIPLIERS[effectedPlayerClassId];
+			}
+			
 			// Trait, elements
 			final double weaponTraitMod = Formulas.calcWeaponTraitBonus(attacker, effected);
 			final double generalTraitMod = Formulas.calcGeneralTraitBonus(attacker, effected, skill.getTraitType(), true);
@@ -139,17 +184,16 @@ public class EnergyDamage extends AbstractEffect
 			{
 				if (attacker.isChargedShot(ShotType.SOULSHOTS))
 				{
-					ssmod = Math.max(1, 2 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100)); // 2.04 for dual weapon?
+					ssmod = Math.max(1, 2 * effector.getStat().getValue(Stat.SHOTS_BONUS)); // 2.04 for dual weapon?
 				}
 				else if (attacker.isChargedShot(ShotType.BLESSED_SOULSHOTS))
 				{
-					ssmod = Math.max(1, 4 + (effector.getStat().getValue(Stat.SHOTS_BONUS) / 100));
+					ssmod = Math.max(1, 4 * effector.getStat().getValue(Stat.SHOTS_BONUS));
 				}
 			}
 			
-			// ...................________Initial Damage_________...__Charges Additional Damage__...____________________________________
-			// ATTACK CALCULATION ((77 * ((pAtk * lvlMod) + power) * (1 + (0.1 * chargesConsumed)) / pdef) * skillPower) + skillPowerAdd
-			// ```````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^```^^^^^^^^^^^^^^^^^^^^^^^^^^^^^```^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+			// Calculate the attack damage by multiplying 77 by the sum of adjusted attack and power, scaled by charge consumption and defense, then multiplied by skill power and added to skill power addition.
+			// `^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 			final double baseMod = (77 * ((attacker.getPAtk() * attacker.getLevelMod()) + _power + effector.getStat().getValue(Stat.SKILL_POWER_ADD, 0))) / defence;
 			damage = baseMod * ssmod * critMod * weaponTraitMod * generalTraitMod * weaknessMod * attributeMod * energyChargesBoost * pvpPveMod;
 		}
@@ -157,12 +201,8 @@ public class EnergyDamage extends AbstractEffect
 		double balanceMod = 1;
 		if (attacker.isPlayable())
 		{
-			balanceMod = effected.isPlayable() ? ClassBalanceConfig.PVP_ENERGY_SKILL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_ENERGY_SKILL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()];
-		}
-		
-		if (effected.isPlayable())
-		{
-			defence *= attacker.isPlayable() ? ClassBalanceConfig.PVP_ENERGY_SKILL_DEFENCE_MULTIPLIERS[effected.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_ENERGY_SKILL_DEFENCE_MULTIPLIERS[effected.asPlayer().getPlayerClass().getId()];
+			final int playerClassId = attacker.asPlayer().getPlayerClass().getId();
+			balanceMod = effected.isPlayable() ? ClassBalanceConfig.PVP_ENERGY_SKILL_DAMAGE_MULTIPLIERS[playerClassId] : ClassBalanceConfig.PVE_ENERGY_SKILL_DAMAGE_MULTIPLIERS[playerClassId];
 		}
 		
 		damage = Math.max(0, damage * effector.getStat().getValue(Stat.PHYSICAL_SKILL_POWER, 1)) * balanceMod;

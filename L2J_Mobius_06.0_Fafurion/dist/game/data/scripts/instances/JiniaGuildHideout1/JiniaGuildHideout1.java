@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10284_AcquisitionOfDivineSword.Q10284_AcquisitionOfDivineSword;
 
 /**
- * Jinia Guild Hideout instance zone.
+ * This class defines the logic for the {@code JiniaGuildHideout1} instance zone.<br>
+ * It handles the scripts and mechanics specific to this area.
  * @author Adry_85
  */
 public class JiniaGuildHideout1 extends InstanceScript
@@ -36,6 +37,10 @@ public class JiniaGuildHideout1 extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 140;
 	
+	/**
+	 * Initializes the {@code JiniaGuildHideout1} instance.<br>
+	 * Sets up the required template and NPCs for this zone.
+	 */
 	public JiniaGuildHideout1()
 	{
 		super(TEMPLATE_ID);
@@ -43,6 +48,14 @@ public class JiniaGuildHideout1 extends InstanceScript
 		addTalkId(RAFFORTY);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It checks if it is the player's first time entering the zone.<br>
+	 * If it is the first entry, it updates the quest state for the divine sword quest.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -57,6 +70,13 @@ public class JiniaGuildHideout1 extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method triggers the instance entry logic.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The result of the {@code super.onTalk(npc, talker)} call.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -64,6 +84,11 @@ public class JiniaGuildHideout1 extends InstanceScript
 		return super.onTalk(npc, talker);
 	}
 	
+	/**
+	 * This is the entry point for the {@code JiniaGuildHideout1} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new JiniaGuildHideout1();

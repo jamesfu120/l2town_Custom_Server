@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player successfully purchases an item from the {@code ExDethroneShop}.<br>
+ * It informs the client of the transaction details and updates the user interface accordingly.
  * @author Liamxroy
  */
 public class ExDethroneShopBuy extends ServerPacket
 {
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes the {@code ExDethroneShopBuy} packet.<br>
+	 * It sets the status of the purchase attempt.
+	 * @param success The result of the shop purchase. Use {@code true} if successful and {@code false} otherwise.
+	 */
 	public ExDethroneShopBuy(boolean success)
 	{
 		_success = success;

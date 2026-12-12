@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Whereabouts of the Archaeologist (14)
+ */
 public class Q00014_WhereaboutsOfTheArchaeologist extends Quest
 {
 	// NPCs
@@ -53,14 +56,14 @@ public class Q00014_WhereaboutsOfTheArchaeologist extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31263-2.htm"))
+		if (event.equals("31263-2.htm") && st.isCreated() && (player.getLevel() >= 74))
 		{
 			st.startQuest();
 			giveItems(player, LETTER, 1);
 		}
-		else if (event.equals("31538-1.htm"))
+		else if (event.equals("31538-1.htm") && st.isStarted() && hasQuestItems(player, LETTER))
 		{
-			takeItems(player, LETTER, 1);
+			takeItems(player, LETTER, -1);
 			giveAdena(player, 113228, true);
 			st.exitQuest(false, true);
 		}

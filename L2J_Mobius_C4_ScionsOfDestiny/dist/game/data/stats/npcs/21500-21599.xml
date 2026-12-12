@@ -23,7 +23,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17264" sp="1688" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -93,7 +93,7 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16604" sp="1624" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -164,7 +164,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17264" sp="1688" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -240,7 +240,7 @@
 			<skill name="SelfRangeDDMagic" id="4232" level="6" /> <!-- NPC AE Strike -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17946" sp="1756" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -320,7 +320,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="6" /> <!-- Stun -->
 			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17264" sp="1688" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -401,7 +401,7 @@
 			<skill name="SelfRangeDDMagic" id="4571" level="6" /> <!-- NPC Blazing Circle -->
 			<!-- <skill name="SelfBuff" id="4633" level="3" /> --> <!-- NPC Buff - Acumen Empower Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="16604" sp="1624" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -474,7 +474,7 @@
 			<skill name="DDMagic" id="4589" level="6" /> <!-- Decrease Speed -->
 			<!-- <skill name="SelfBuff" id="4318" level="1" /> --> <!-- Ultimate Buff -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="29105" sp="2848" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -541,7 +541,7 @@
 			<!-- <skill name="SelfBuff" id="4318" level="1" /> --> <!-- Ultimate Buff -->
 			<skill name="HoldMagic" id="4657" level="6" /> <!-- Hold -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="27764" sp="2716" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -604,7 +604,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4643" level="6" /> <!-- Decrease Speed -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="8452" sp="796" />
@@ -680,7 +680,7 @@
 			<param name="SetHateGroupRatio" value="20" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="7445" sp="709" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -754,7 +754,7 @@
 			<param name="SoulShotRate" value="30" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="148" /> <!-- rhand: Sword of Valhalla -->
 		<acquire exp="8972" sp="867" />
@@ -827,7 +827,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4579" level="6" /> <!-- Bleed -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="132" /> <!-- rhand: Sword of Limit -->
 		<acquire exp="9944" sp="973" />
@@ -895,7 +895,7 @@
 			<param name="MoveAroundSocial1" value="62" />
 			<param name="MoveAroundSocial2" value="62" />
 			<minions name="Privates">
-				<npc id="21518" count="2" respawnTime="0" weightPoint="1" /> <!-- Frenzy Stakato Soldier -->
+				<npc id="21518" count="4" respawnTime="0" weightPoint="1" /> <!-- Frenzy Stakato Soldier -->
 			</minions>
 			<param name="SwapPosition" value="20" />
 			<param name="SoulShot" value="100" />
@@ -905,7 +905,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4067" level="6" /> <!-- NPC Mortal Blow -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="132" /> <!-- rhand: Sword of Limit -->
 		<acquire exp="12636" sp="1253" />
@@ -975,7 +975,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4643" level="6" /> <!-- Decrease Speed -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="9507" sp="943" />
@@ -1051,7 +1051,7 @@
 			<param name="SetHateGroupRatio" value="20" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="8360" sp="839" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1124,7 +1124,7 @@
 			<param name="SoulShotRate" value="30" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="148" /> <!-- rhand: Sword of Valhalla -->
 		<acquire exp="10059" sp="1022" />
@@ -1176,11 +1176,6 @@
 					<item id="1344" min="10" max="30" chance="30.4174" /> <!-- Mithril Arrow -->
 				</group>
 			</drop>
-			<spoil>
-				<item id="5442" min="1" max="1" chance="0.1199" /> <!-- Recipe: Soul Bow(60%) -->
-				<item id="5524" min="1" max="1" chance="3.1914" /> <!-- Sealed Dark Crystal Gaiters Pattern -->
-				<item id="5525" min="1" max="1" chance="5.0053" /> <!-- Sealed Dark Crystal Helmet Design -->
-			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -1199,7 +1194,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4072" level="7" /> <!-- Stun -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="132" /> <!-- rhand: Sword of Limit -->
 		<acquire exp="10340" sp="1064" />
@@ -1264,7 +1259,7 @@
 			<param name="MoveAroundSocial1" value="62" />
 			<param name="MoveAroundSocial2" value="62" />
 			<minions name="Privates">
-				<npc id="21519" count="2" respawnTime="0" weightPoint="1" /> <!-- Frenzy Stakato Drone -->
+				<npc id="21519" count="4" respawnTime="0" weightPoint="1" /> <!-- Frenzy Stakato Drone -->
 			</minions>
 			<param name="SwapPosition" value="20" />
 			<param name="SoulShot" value="100" />
@@ -1274,7 +1269,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4244" level="7" /> <!-- NPC Wild Sweep -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="132" /> <!-- rhand: Sword of Limit -->
 		<acquire exp="14121" sp="1472" />
@@ -1342,7 +1337,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="6" /> <!-- NPC Strike -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="8002" sp="773" />
@@ -1409,7 +1404,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4067" level="7" /> <!-- NPC Mortal Blow -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="8972" sp="912" />
@@ -5306,7 +5301,7 @@
 			<!-- <skill name="SelfBuff" id="4029" level="3" /> --> <!-- NPC Shield -->
 			<skill name="DeBuff" id="4596" level="6" /> <!-- Bleed -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="10440" sp="1009" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5383,7 +5378,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="DDMagic" id="4664" level="6" /> <!-- NPC 100% HP Drain -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="8108" sp="783" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6506,20 +6501,21 @@
 				<group chance="70">
 					<item id="57" min="1857" max="3793" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.3236">
-					<item id="5543" min="1" max="1" chance="29.8696" /> <!-- Dasparion's Staff Edge -->
-					<item id="5532" min="1" max="1" chance="29.5951" /> <!-- Meteor Shower Head -->
-					<item id="2504" min="1" max="1" chance="0.1235" /> <!-- Meteor Shower -->
-					<item id="212" min="1" max="1" chance="0.1236" /> <!-- Dasparion's Staff -->
+				<group chance="0.0008">
+					<item id="2504" min="1" max="1" chance="50" /> <!-- Meteor Shower -->
+					<item id="212" min="1" max="1" chance="50" /> <!-- Dasparion's Staff -->
 				</group>
-				<group chance="44.0966">
-					<item id="1884" min="1" max="1" chance="22.6543" /> <!-- Cord -->
-					<item id="1878" min="1" max="1" chance="14.7254" /> <!-- Braided Hemp -->
-					<item id="1869" min="1" max="1" chance="36.8138" /> <!-- Iron Ore -->
-					<item id="6901" min="1" max="1" chance="0.0369" /> <!-- Recipe: Shining Arrow (100%) -->
-					<item id="1864" min="4" max="12" chance="9.2033" /> <!-- Stem -->
-					<item id="1344" min="30" max="90" chance="15.339" /> <!-- Mithril Arrow -->
-					<item id="4039" min="1" max="1" chance="1.2273" /> <!-- Mold Glue -->
+				<group chance="47.8478">
+					<item id="5543" min="1" max="1" chance="0.2021" /> <!-- Dasparion's Staff Edge -->
+					<item id="5532" min="1" max="1" chance="0.20022" /> <!-- Meteor Shower Head -->
+					<item id="1884" min="1" max="1" chance="23.2218" /> <!-- Cord -->
+					<item id="1878" min="1" max="1" chance="14.9284" /> <!-- Braided Hemp -->
+					<item id="4039" min="1" max="1" chance="1.31438" /> <!-- Mold Glue -->
+					<item id="1869" min="1" max="1" chance="34.8327" /> <!-- Iron Ore -->
+					<item id="1864" min="4" max="12" chance="9.95218" /> <!-- Stem -->
+					<item id="6901" min="1" max="1" chance="0.03407" /> <!-- Recipe: Shining Arrow (100%) -->
+					<item id="1344" min="30" max="90" chance="14.9284" /> <!-- Mithril Arrow -->
+					<item id="3036" min="1" max="1" chance="0.00961" /> <!-- Recipe: Spiritshot S -->
 				</group>
 			</drop>
 			<spoil>
@@ -6587,20 +6583,21 @@
 				<group chance="70">
 					<item id="57" min="1732" max="3537" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.3171">
-					<item id="5543" min="1" max="1" chance="28.4407" /> <!-- Dasparion's Staff Edge -->
-					<item id="5532" min="1" max="1" chance="28.1924" /> <!-- Meteor Shower Head -->
-					<item id="2504" min="1" max="1" chance="0.0915" /> <!-- Meteor Shower -->
-					<item id="212" min="1" max="1" chance="0.0914" /> <!-- Dasparion's Staff -->
+				<group chance="0.0006">
+					<item id="2504" min="1" max="1" chance="50" /> <!-- Meteor Shower -->
+					<item id="212" min="1" max="1" chance="50" /> <!-- Dasparion's Staff -->
 				</group>
-				<group chance="41.127">
-					<item id="1884" min="1" max="1" chance="22.6544" /> <!-- Cord -->
-					<item id="1878" min="1" max="1" chance="14.7253" /> <!-- Braided Hemp -->
-					<item id="1869" min="1" max="1" chance="36.8139" /> <!-- Iron Ore -->
-					<item id="6901" min="1" max="1" chance="0.0369" /> <!-- Recipe: Shining Arrow (100%) -->
-					<item id="1864" min="4" max="12" chance="9.2034" /> <!-- Stem -->
-					<item id="1344" min="30" max="90" chance="15.3391" /> <!-- Mithril Arrow -->
-					<item id="4039" min="1" max="1" chance="1.227" /> <!-- Mold Glue -->
+				<group chance="45.1604">
+					<item id="5543" min="1" max="1" chance="0.19973" /> <!-- Dasparion's Staff Edge -->
+					<item id="5532" min="1" max="1" chance="0.19796" /> <!-- Meteor Shower Head -->
+					<item id="1884" min="1" max="1" chance="22.1433" /> <!-- Cord -->
+					<item id="1878" min="1" max="1" chance="14.7623" /> <!-- Braided Hemp -->
+					<item id="4039" min="1" max="1" chance="1.37532" /> <!-- Mold Glue -->
+					<item id="1869" min="1" max="1" chance="36.9056" /> <!-- Iron Ore -->
+					<item id="1864" min="4" max="12" chance="9.22645" /> <!-- Stem -->
+					<item id="6901" min="1" max="1" chance="0.03366" /> <!-- Recipe: Shining Arrow (100%) -->
+					<item id="1344" min="30" max="90" chance="14.7623" /> <!-- Mithril Arrow -->
+					<item id="3036" min="1" max="1" chance="0.02281" /> <!-- Recipe: Spiritshot S -->
 				</group>
 			</drop>
 			<spoil>
@@ -7008,27 +7005,22 @@
 				<group chance="70">
 					<item id="57" min="1539" max="3132" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="0.2041">
-					<item id="5548" min="1" max="1" chance="39.1332" /> <!-- Tallum Blade Edge -->
-					<item id="5547" min="1" max="1" chance="39.1332" /> <!-- Elemental Sword Edge -->
-					<item id="150" min="1" max="1" chance="0.1459" /> <!-- Elemental Sword -->
-					<item id="80" min="1" max="1" chance="0.1457" /> <!-- Tallum Blade -->
+				<group chance="0.0006">
+					<item id="80" min="1" max="1" chance="50" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="50" /> <!-- Elemental Sword -->
 				</group>
-				<group chance="42.3252">
-					<item id="1873" min="1" max="1" chance="12.6848" /> <!-- Silver Nugget -->
-					<item id="1876" min="1" max="1" chance="6.3425" /> <!-- Mithril Ore -->
-					<item id="1868" min="1" max="3" chance="31.7117" /> <!-- Thread -->
-					<item id="4042" min="1" max="1" chance="0.5284" /> <!-- Enria -->
-					<item id="1344" min="10" max="30" chance="39.6402" /> <!-- Mithril Arrow -->
-					<item id="6901" min="1" max="1" chance="0.0319" /> <!-- Recipe: Shining Arrow (100%) -->
-					<item id="1895" min="1" max="1" chance="9.0605" /> <!-- Metallic Fiber -->
+				<group chance="42.6159">
+					<item id="5548" min="1" max="1" chance="0.18749" /> <!-- Tallum Blade Edge -->
+					<item id="5547" min="1" max="1" chance="0.18749" /> <!-- Elemental Sword Edge -->
+					<item id="6901" min="1" max="1" chance="0.04294" /> <!-- Recipe: Shining Arrow (100%) -->
+					<item id="4042" min="1" max="1" chance="0.34447" /> <!-- Enria -->
+					<item id="1895" min="1" max="1" chance="8.09158" /> <!-- Metallic Fiber -->
+					<item id="1876" min="1" max="1" chance="4.78882" /> <!-- Mithril Ore -->
+					<item id="1873" min="1" max="1" chance="9.77734" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="1" chance="46.9308" /> <!-- Thread -->
+					<item id="1344" min="10" max="30" chance="29.3318" /> <!-- Mithril Arrow -->
 				</group>
 			</drop>
-			<spoil>
-				<item id="729" min="1" max="1" chance="0.0345" /> <!-- Scroll: Enchant Weapon (Grade A) -->
-				<item id="4042" min="1" max="1" chance="5.1677" /> <!-- Enria -->
-				<item id="5478" min="1" max="1" chance="2.6073" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
-			</spoil>
 		</dropLists>
 		<collision>
 			<radius normal="6" grown="7" />

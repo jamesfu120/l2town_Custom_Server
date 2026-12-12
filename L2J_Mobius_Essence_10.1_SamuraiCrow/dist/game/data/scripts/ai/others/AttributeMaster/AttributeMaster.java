@@ -35,18 +35,34 @@ import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.Elemental
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ExElementalSpiritAttackType;
 
 /**
+ * This class handles the logic for managing and processing character attributes.<br>
+ * It serves as a script to coordinate various attribute-related mechanics within the game.
  * @author JoeAlisson
  */
 public class AttributeMaster extends Script
 {
 	private static final int SVEIN = 34053;
 	
+	/**
+	 * Private constructor for the {@code AttributeMaster} class.<br>
+	 * This constructor initializes the script with required NPC data.<br>
+	 * It registers the starting NPC and talk ID for the script.
+	 */
 	private AttributeMaster()
 	{
 		addStartNpc(SVEIN);
 		addTalkId(SVEIN);
 	}
 	
+	/**
+	 * Handles specific events triggered by an {@code Npc} and a {@code Player}.<br>
+	 * This method processes the "learn" event for elemental spirits.<br>
+	 * It checks player requirements before upgrading spirits and sending packets.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A string representing the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -62,12 +78,13 @@ public class AttributeMaster extends Script
 				player.initElementalSpirits();
 			}
 			
-			if (Arrays.stream(player.getSpirits()).allMatch(elementalSpirit -> elementalSpirit.getStage() > 0))
+			final ElementalSpirit[] spirits = player.getSpirits();
+			if (Arrays.stream(spirits).allMatch(elementalSpirit -> elementalSpirit.getStage() > 0))
 			{
 				return "already.htm";
 			}
 			
-			for (ElementalSpirit spirit : player.getSpirits())
+			for (ElementalSpirit spirit : spirits)
 			{
 				if (spirit.getStage() == 0)
 				{
@@ -92,6 +109,11 @@ public class AttributeMaster extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code AttributeMaster} class.<br>
+	 * It initializes a new instance of the {@code AttributeMaster} object.
+	 * @param args A list of command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new AttributeMaster();

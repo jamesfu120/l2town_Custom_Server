@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.skillenchantextract.ExExtractSkillEnchant;
 
 /**
+ * Handles the client request to extract an enchantment from a skill.<br>
+ * This packet triggers the process of removing a specific enhancement from a {@code Skill} object.
  * @author Liamxroy
  */
 public class RequestExtractSkillEnchant extends ClientPacket

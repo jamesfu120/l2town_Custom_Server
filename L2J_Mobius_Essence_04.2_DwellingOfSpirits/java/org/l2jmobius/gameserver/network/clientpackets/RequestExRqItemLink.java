@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.serverpackets.ExRpItemLink;
 
 /**
+ * Handles the client request to link two items together.<br>
+ * This packet is sent when a player attempts to use an item linking action.
  * @author KenM
  */
 public class RequestExRqItemLink extends ClientPacket

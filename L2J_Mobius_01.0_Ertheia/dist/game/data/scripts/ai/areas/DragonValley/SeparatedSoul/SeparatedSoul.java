@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Separated Soul teleport AI.
+ * This class handles the teleportation logic for the {@code SeparatedSoul} NPC.<br>
+ * It defines how the entity moves between specific locations within its area.
  * @author Adry_85
  */
 public class SeparatedSoul extends Script
@@ -65,12 +66,24 @@ public class SeparatedSoul extends Script
 		LOCATIONS.put("DragonValleySouth", new Location(113203, 121063, -3712));
 	}
 	
+	/**
+	 * Private constructor for the {@code SeparatedSoul} class.<br>
+	 * This constructor initializes the script by registering NPCs and talk IDs.
+	 */
 	private SeparatedSoul()
 	{
 		addStartNpc(SEPARATED_SOULS);
 		addTalkId(SEPARATED_SOULS);
 	}
 	
+	/**
+	 * Handles specific events for the Separated Soul script.<br>
+	 * It manages teleportation based on location names and item synthesis.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the script.
+	 * @return A string representing the result or an HTML file path.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -100,9 +113,14 @@ public class SeparatedSoul extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code SeparatedSoul} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SeparatedSoul();

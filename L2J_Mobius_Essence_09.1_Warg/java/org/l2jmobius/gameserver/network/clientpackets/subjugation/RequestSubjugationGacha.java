@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationG
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationGachaUI;
 
 /**
+ * Handles the client request to perform a subjugation gacha action.<br>
+ * This packet triggers the logic for obtaining rewards from the gacha system.
  * @author Berezkin Nikolay
  */
 public class RequestSubjugationGacha extends ClientPacket

@@ -17,17 +17,9 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
- * Basic property type of skills.<br>
- * Before Goddess of Destruction, BaseStats was used. CON for physical, MEN for magical, and others for special cases.<br>
- * After, only 3 types are used: physical, magic and none.<br>
- * <br>
- * Quote from Juji:<br>
- * ----------------------------------------------------------------------<br>
- * Physical: Stun, Paralyze, Knockback, Knock Down, Hold, Disarm, Petrify<br>
- * Mental: Sleep, Mutate, Fear, Aerial Yoke, Silence<br>
- * ----------------------------------------------------------------------<br>
- * All other are considered with no basic property aka NONE.<br>
- * <br>
+ * Defines the basic property types for skills in the game.<br>
+ * This enum categorizes skills into {@code PHYSICAL}, {@code MAGIC}, or {@code NONE} categories.<br>
+ * It replaces the older system that relied on specific base stats like {@code CON} and {@code MEN}.
  * @author Nik
  */
 public enum BasicProperty

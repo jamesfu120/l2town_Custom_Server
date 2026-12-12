@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.stats;
 
@@ -31,11 +35,18 @@ import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 
 /**
- * @author UnAfraid
+ * Represents a functional interface for calculating or modifying character statistics.<br>
+ * It allows for dynamic computation of stats based on various game mechanics and conditions.
+ * @author UnAfraid, Mobius
  */
 @FunctionalInterface
 public interface IStatFunction
 {
+	/**
+	 * Checks if the provided {@code OptionalDouble} contains a value.<br>
+	 * Throws an {@code IllegalArgumentException} if a value is present.
+	 * @param base The {@code OptionalDouble} to check.
+	 */
 	default void throwIfPresent(OptionalDouble base)
 	{
 		if (base.isPresent())
@@ -44,6 +55,14 @@ public interface IStatFunction
 		}
 	}
 	
+	/**
+	 * Calculates the total enchantment bonus from specific body parts.<br>
+	 * It checks for items with an enchant level of 4 or higher and a red crystal type.<br>
+	 * The sum is based on the individual bonuses of each valid item found.
+	 * @param creature The {@code Creature} to check for equipped items.
+	 * @param bodyParts The array of {@code BodyPart} types to evaluate.
+	 * @return The total calculated enchantment bonus as a {@code double}.
+	 */
 	default double calcEnchantBodyPart(Creature creature, BodyPart... bodyParts)
 	{
 		double value = 0;
@@ -59,11 +78,25 @@ public interface IStatFunction
 		return value;
 	}
 	
+	/**
+	 * Calculates the bonus for a body part based on enchantment. <br>
+	 * This method uses the provided level and blessed status.
+	 * @param enchantLevel The current level of the enchantment.
+	 * @param isBlessed Whether the item has the blessed property.
+	 * @return The calculated bonus value as a {@code double}.
+	 */
 	default double calcEnchantBodyPartBonus(int enchantLevel, boolean isBlessed)
 	{
 		return 0;
 	}
 	
+	/**
+	 * Calculates the base value of a specific {@code Stat} for a given {@code Creature}.<br>
+	 * This method accounts for transformations, pet levels, and active weapons.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param stat The {@code Stat} type to retrieve.
+	 * @return The calculated base value as a {@code double}.
+	 */
 	default double calcWeaponBaseValue(Creature creature, Stat stat)
 	{
 		final double baseTemplateValue = creature.getTemplate().getBaseValue(stat, 0);
@@ -85,6 +118,14 @@ public interface IStatFunction
 		return baseValue;
 	}
 	
+	/**
+	 * Calculates the total base value for a specific {@code Stat}.<br>
+	 * This includes values from the creature template and transformations.<br>
+	 * It also adds equipment bonuses if the creature is playable.
+	 * @param creature The {@code Creature} to calculate stats for.
+	 * @param stat The {@code Stat} type to evaluate.
+	 * @return The final calculated base value as a {@code double}.
+	 */
 	default double calcWeaponPlusBaseValue(Creature creature, Stat stat)
 	{
 		final double baseTemplateValue = creature.getTemplate().getBaseValue(stat, 0);
@@ -102,6 +143,15 @@ public interface IStatFunction
 		return baseValue;
 	}
 	
+	/**
+	 * Calculates the total bonus from enchanted items for a specific stat.<br>
+	 * This method only applies to {@code Creature} objects that are players.<br>
+	 * It iterates through all equipped enchanted items in the player's inventory.<br>
+	 * The calculation accounts for blessing bonuses and olympiad enchant limits.
+	 * @param creature The {@code Creature} whose stats are being calculated.
+	 * @param stat The specific {@code Stat} to calculate the bonus for.
+	 * @return The total calculated bonus as a {@code double}.
+	 */
 	default double calcEnchantedItemBonus(Creature creature, Stat stat)
 	{
 		if (!creature.isPlayer())
@@ -168,33 +218,45 @@ public interface IStatFunction
 	}
 	
 	/**
-	 * @param item
-	 * @param blessedBonus
-	 * @param enchant
-	 * @return
+	 * Calculates the defense bonus for an enchanted item.<br>
+	 * The calculation depends on the item's crystal type and enchantment level.<br>
+	 * It applies a specific formula if the item is of type {@code R}.<br>
+	 * Otherwise, it uses a standard linear growth formula.
+	 * @param item The {@code Item} being checked for its properties.
+	 * @param blessedBonus The bonus value provided by the blessed status.
+	 * @param enchant The current enchantment level of the item.
+	 * @return The calculated defense bonus as a {@code double}.
 	 */
 	static double calcEnchantDefBonus(Item item, double blessedBonus, int enchant)
 	{
-		return enchant + (3 * Math.max(0, enchant - 3)); // Fixed formula for Classic.
+		// P. Def. / M. Def. +1 per level up to +3, then +3 per level starting from +4.
+		return enchant + (2 * Math.max(0, enchant - 3)); // Fixed formula for Classic.
 	}
 	
 	/**
-	 * @param item
-	 * @param blessedBonus
-	 * @param enchant
-	 * @return
+	 * Calculates the Magic Attack bonus for an enchanted item.<br>
+	 * The result depends on the crystal type of the item template.<br>
+	 * It considers the enchantment level and the blessed bonus.
+	 * @param item The {@code Item} instance to check.
+	 * @param blessedBonus The multiplier for the blessed status.
+	 * @param enchant The current enchantment level.
+	 * @return The calculated Magic Attack bonus as a {@code double}.
 	 */
 	static double calcEnchantMatkBonus(Item item, double blessedBonus, int enchant)
 	{
-		// M. Atk. increases by 3 for all weapons. Starting at +4, M. Atk. bonus double.
-		return (3 * enchant) + (3 * Math.max(0, enchant - 3)); // Fixed formula for Classic.
+		// M. Atk. increases by 2 for D-grade weapons and by 3 for the others. Starting at +4, M. Atk. bonus double.
+		final int bonus = item.getTemplate().getCrystalTypePlus() == CrystalType.D ? 2 : 3;
+		return (bonus * enchant) + (bonus * Math.max(0, enchant - 3)); // Fixed formula for Classic.
 	}
 	
 	/**
-	 * @param item
-	 * @param blessedBonus
-	 * @param enchant
-	 * @return
+	 * Calculates the Physical Attack bonus for an enchanted item.<br>
+	 * The calculation depends on the crystal type and weapon category.<br>
+	 * It applies a multiplier based on the enchantment level.
+	 * @param item The {@code Item} being evaluated.
+	 * @param blessedBonus The bonus value from the blessed status.
+	 * @param enchant The current enchantment level of the item.
+	 * @return The calculated Physical Attack bonus as a {@code double}.
 	 */
 	static double calcEnchantedPAtkBonus(Item item, double blessedBonus, int enchant)
 	{
@@ -218,7 +280,31 @@ public interface IStatFunction
 				// P. Atk. increases by 6 for Two-Handed Weapons, except Spears. Starting at +4, P. Atk. bonus double.
 				return (6 * enchant) + (6 * Math.max(0, enchant - 3));
 			}
-			default: // From A-Grade and below, all formula are the same.
+			case C:
+			{
+				final Weapon weapon = item.getWeaponItem();
+				if (weapon.getItemType().isRanged())
+				{
+					// P. Atk. is increased by 6 for C-grade Bows. Starting at +4, P. Atk. bonus double.
+					return (6 * enchant) + (6 * Math.max(0, enchant - 3));
+				}
+				
+				if ((weapon.getBodyPart() == BodyPart.R_HAND) || (weapon.getItemType() == WeaponType.POLE))
+				{
+					// P. Atk. increases by 3 for C-grade One-Handed Weapons and Poles. Starting at +4, P. Atk. bonus double.
+					return (3 * enchant) + (3 * Math.max(0, enchant - 3));
+				}
+				
+				// P. Atk. increases by 4 for C-grade Two-Handed Weapons, except Spears. Starting at +4, P. Atk. bonus double.
+				return (4 * enchant) + (4 * Math.max(0, enchant - 3));
+			}
+			case D:
+			{
+				// P. Atk. increases by 2 for D-grade weapons, except Bows which increase by 4. Starting at +4, P. Atk. bonus double.
+				final int bonus = item.getWeaponItem().getItemType().isRanged() ? 4 : 2;
+				return (bonus * enchant) + (bonus * Math.max(0, enchant - 3));
+			}
+			default: // A-Grade and B-Grade use the same formula.
 			{
 				final Weapon weapon = item.getWeaponItem();
 				if (weapon.getItemType().isRanged())
@@ -239,6 +325,16 @@ public interface IStatFunction
 		}
 	}
 	
+	/**
+	 * Checks if a given value is within the allowed range.<br>
+	 * It caps the result between {@code minValue} and {@code maxValue}.<br>
+	 * This method ensures that stats do not exceed defined limits.
+	 * @param creature The {@code Creature} being checked.
+	 * @param value The raw value to validate.
+	 * @param minValue The minimum allowed value.
+	 * @param maxValue The maximum allowed value.
+	 * @return The validated double value.
+	 */
 	default double validateValue(Creature creature, double value, double minValue, double maxValue)
 	{
 		if (value > maxValue) // && !creature.isGM()

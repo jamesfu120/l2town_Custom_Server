@@ -82,6 +82,11 @@ public class Q10846_BloodyBattleMeetingTheCommander extends Quest
 			}
 			case "34064-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

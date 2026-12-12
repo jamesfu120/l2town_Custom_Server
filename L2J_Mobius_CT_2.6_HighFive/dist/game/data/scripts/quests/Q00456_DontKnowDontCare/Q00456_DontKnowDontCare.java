@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00456_DontKnowDontCare;
 
@@ -29,9 +33,9 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.AggroInfo;
 import org.l2jmobius.gameserver.entity.groups.CommandChannel;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -41,7 +45,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Don't Know, Don't Care (456)
- * @author lion, ivantotov, jurchiks
+ * @author lion, ivantotov, jurchiks, Mobius
  */
 public class Q00456_DontKnowDontCare extends Quest
 {
@@ -126,9 +130,11 @@ public class Q00456_DontKnowDontCare extends Quest
 		9553, // Water Crystal
 		9554, // Earth Crystal
 		9555, // Wind Crystal
-		9556, // Dark Crystal
 		9557, // Holy Crystal
 	};
+	
+	// Retail carries the dark crystal on its own band, at well under half the weight of the other five.
+	private static final int DARK_CRYSTAL = 9556;
 	private static final int BLESSED_SCROLL_ENCHANT_WEAPON_S = 6577;
 	private static final int BLESSED_SCROLL_ENCHANT_ARMOR_S = 6578;
 	private static final int SCROLL_ENCHANT_WEAPON_S = 959;
@@ -147,36 +153,48 @@ public class Q00456_DontKnowDontCare extends Quest
 	}
 	
 	@Override
-	public String onFirstTalk(Npc npc, Player player)
+	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		final Set<Integer> allowedPlayers = allowedPlayerMap.get(npc.getObjectId());
-		if ((qs == null) || !qs.isCond(1) || (allowedPlayers == null) || !allowedPlayers.contains(player.getObjectId()))
+		String htmltext = null;
+		switch (event)
 		{
-			return npc.getId() + "-02.html";
-		}
-		
-		final int essence = MONSTER_ESSENCES.get(npc.getId());
-		final String htmltext;
-		if (hasQuestItems(player, essence))
-		{
-			htmltext = npc.getId() + "-03.html";
-		}
-		else
-		{
-			giveItems(player, essence, 1);
-			htmltext = npc.getId() + "-01.html";
-			if (hasQuestItems(player, getRegisteredItemIds()))
+			case "32864-04.htm":
+			case "32864-05.htm":
+			case "32864-06.htm":
 			{
-				qs.setCond(2, true);
+				if ((qs != null) && qs.isCreated())
+				{
+					htmltext = event;
+				}
+				break;
 			}
-			else
+			case "32864-07.htm":
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				if ((qs != null) && qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unspawnRaidCorpse":
+			{
+				allowedPlayerMap.remove(npc.getObjectId());
+				npc.deleteMe();
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -218,7 +236,7 @@ public class Q00456_DontKnowDontCare extends Quest
 							if (hasQuestItems(player, getRegisteredItemIds()))
 							{
 								rewardPlayer(player, npc);
-								qs.exitQuest(QuestType.DAILY, true);
+								qs.exitQuest(QuestFinishType.DAILY, true);
 								htmltext = "32864-10.html";
 							}
 							break;
@@ -233,36 +251,32 @@ public class Q00456_DontKnowDontCare extends Quest
 	}
 	
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public String onFirstTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		switch (event)
+		final Set<Integer> allowedPlayers = allowedPlayerMap.get(npc.getObjectId());
+		if ((qs == null) || !qs.isCond(1) || (allowedPlayers == null) || !allowedPlayers.contains(player.getObjectId()))
 		{
-			case "32864-04.htm":
-			case "32864-05.htm":
-			case "32864-06.htm":
+			return npc.getId() + "-02.html";
+		}
+		
+		final int essence = MONSTER_ESSENCES.get(npc.getId());
+		final String htmltext;
+		if (hasQuestItems(player, essence))
+		{
+			htmltext = npc.getId() + "-03.html";
+		}
+		else
+		{
+			giveItems(player, essence, 1);
+			htmltext = npc.getId() + "-01.html";
+			if (hasQuestItems(player, getRegisteredItemIds()))
 			{
-				if ((qs != null) && qs.isCreated())
-				{
-					htmltext = event;
-				}
-				break;
+				qs.setCond(2, true);
 			}
-			case "32864-07.htm":
+			else
 			{
-				if ((qs != null) && qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
-			}
-			case "unspawnRaidCorpse":
-			{
-				allowedPlayerMap.remove(npc.getObjectId());
-				npc.deleteMe();
-				break;
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 		}
 		
@@ -307,40 +321,44 @@ public class Q00456_DontKnowDontCare extends Quest
 			// This depends on the boss respawn delay being at least 5 minutes.
 			final Npc spawned = addSpawn(MONSTER_NPCS.get(npc.getId()), npc, true, 0);
 			allowedPlayerMap.put(spawned.getObjectId(), allowedPlayers);
-			startQuestTimer("unspawnRaidCorpse", 300000, npc, null);
+			startScriptTimer("unspawnRaidCorpse", 300000, npc);
 		}
 	}
 	
 	private void rewardPlayer(Player player, Npc npc)
 	{
-		final int chance = getRandom(10000);
+		final int chance = getRandom(100000);
 		final int reward;
 		int count = 1;
-		if (chance < 170)
+		if (chance < 1700)
 		{
 			reward = getRandomEntry(ARMOR);
 		}
-		else if (chance < 200)
+		else if (chance < 2000)
 		{
 			reward = getRandomEntry(ACCESSORIES);
 		}
-		else if (chance < 270)
+		else if (chance < 2700)
 		{
 			reward = getRandomEntry(WEAPONS);
 		}
-		else if (chance < 325)
+		else if (chance < 3250)
 		{
 			reward = BLESSED_SCROLL_ENCHANT_WEAPON_S;
 		}
-		else if (chance < 425)
+		else if (chance < 4250)
 		{
 			reward = BLESSED_SCROLL_ENCHANT_ARMOR_S;
 		}
-		else if (chance < 925)
+		else if (chance < 29250)
 		{
 			reward = getRandomEntry(ATTRIBUTE_CRYSTALS);
 		}
-		else if (chance < 1100)
+		else if (chance < 31250)
+		{
+			reward = DARK_CRYSTAL;
+		}
+		else if (chance < 33000)
 		{
 			reward = SCROLL_ENCHANT_WEAPON_S;
 		}

@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * The Class ConditionGameTime.
+ * This class checks if a specific amount of game time has elapsed.<br>
+ * It is used to trigger mechanics based on the duration of an effect or action.
  * @author mkizub
  */
 public class ConditionGameTime extends Condition
@@ -30,8 +31,9 @@ public class ConditionGameTime extends Condition
 	private final boolean _required;
 	
 	/**
-	 * Instantiates a new condition game time.
-	 * @param required the required
+	 * Creates a new instance of {@code ConditionGameTime}.<br>
+	 * This constructor sets the requirement status for the condition.
+	 * @param required The value to set for the internal requirement flag.
 	 */
 	public ConditionGameTime(boolean required)
 	{
@@ -39,8 +41,13 @@ public class ConditionGameTime extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks if the current game time matches the required state.<br>
+	 * This method verifies if it is currently night or day based on the {@code _required} field.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the game time matches the requirement, {@code false} otherwise.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

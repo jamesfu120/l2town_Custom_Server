@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of {@code Henna} data from XML files.<br>
+ * It maps specific attributes to {@link Henna} objects for use in the game server.
  * @author Zoey76, Mobius
  */
 public class HennaData implements IXmlReader
@@ -46,11 +48,20 @@ public class HennaData implements IXmlReader
 	
 	private final Map<Integer, Henna> _hennaList = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code HennaData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected HennaData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the henna data from the XML file.<br>
+	 * This method clears the existing list and parses the new data.<br>
+	 * It logs the total number of items loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -59,6 +70,13 @@ public class HennaData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _hennaList.size() + " henna data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load henna data.<br>
+	 * This method iterates through all nodes in the XML file.<br>
+	 * It identifies and processes every {@code henna} entry found within a {@code list}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -78,8 +96,10 @@ public class HennaData implements IXmlReader
 	}
 	
 	/**
-	 * Parses the henna.
-	 * @param d the d
+	 * Parses a {@code Node} to create and store a new {@code Henna} object.<br>
+	 * This method extracts attributes for stats, wear costs, and skills from the XML structure.<br>
+	 * The resulting {@code Henna} is added to the internal list using its unique ID.
+	 * @param d The {@code Node} representing the henna data in the XML document.
 	 */
 	private void parseHenna(Node d)
 	{
@@ -88,7 +108,8 @@ public class HennaData implements IXmlReader
 		final List<Skill> skills = new ArrayList<>();
 		NamedNodeMap attrs = d.getAttributes();
 		Node attr;
-		for (int i = 0; i < attrs.getLength(); i++)
+		int attrsLen = attrs.getLength();
+		for (int i = 0; i < attrsLen; i++)
 		{
 			attr = attrs.item(i);
 			set.set(attr.getNodeName(), attr.getNodeValue());
@@ -102,7 +123,8 @@ public class HennaData implements IXmlReader
 			{
 				case "stats":
 				{
-					for (int i = 0; i < attrs.getLength(); i++)
+					attrsLen = attrs.getLength();
+					for (int i = 0; i < attrsLen; i++)
 					{
 						attr = attrs.item(i);
 						set.set(attr.getNodeName(), attr.getNodeValue());
@@ -151,9 +173,10 @@ public class HennaData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the henna (dye) associated with the specified ID.
-	 * @param id the ID of the dye.
-	 * @return the {@link Henna} with the specified ID, or {@code null} if not found.
+	 * Retrieves a {@code Henna} object based on its unique identifier.<br>
+	 * This method looks up the data in the internal list.
+	 * @param id The unique integer ID of the henna to retrieve.
+	 * @return The {@code Henna} object associated with the given ID, or {@code null} if not found.
 	 */
 	public Henna getHenna(int id)
 	{
@@ -161,9 +184,10 @@ public class HennaData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a list of all dyes allowed for the specified class ID.
-	 * @param playerClass the {@link PlayerClass} of the player.
-	 * @return a list of {@link Henna} objects allowed for the specified class ID.
+	 * Retrieves a list of {@code Henna} items for a specific player class.<br>
+	 * This method filters the available data based on the provided {@code PlayerClass}.
+	 * @param playerClass The {@code PlayerClass} to filter the results by.
+	 * @return A {@code List} of {@code Henna} objects allowed for the given class.
 	 */
 	public List<Henna> getHennaList(PlayerClass playerClass)
 	{
@@ -179,6 +203,11 @@ public class HennaData implements IXmlReader
 		return list;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code HennaData}.<br>
+	 * Use this method to get the global data handler for henna items.
+	 * @return The single instance of {@code HennaData}.
+	 */
 	public static HennaData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

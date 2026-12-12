@@ -19,6 +19,9 @@ package org.l2jmobius.commons.crypt;
 
 import java.io.IOException;
 
+/**
+ * Blowfish block cipher implementation, ported from the Bouncy Castle JCE.
+ */
 public class BlowfishEngine
 {
 	private static final int[] KP =
@@ -1090,6 +1093,9 @@ public class BlowfishEngine
 	private final int[] P; // the p-array
 	private byte[] workingKey = null;
 	
+	/**
+	 * Creates a {@code BlowfishEngine} with freshly allocated S-boxes and P-array.
+	 */
 	public BlowfishEngine()
 	{
 		S0 = new int[SBOX_SK];
@@ -1100,8 +1106,8 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Initialize a Blowfish cipher.
-	 * @param key the key used to set up the cipher
+	 * Initializes the cipher with the given key.
+	 * @param key The key bytes.
 	 */
 	public void init(byte[] key)
 	{
@@ -1109,26 +1115,39 @@ public class BlowfishEngine
 		setKey(workingKey);
 	}
 	
+	/**
+	 * Retrieves the cipher name.
+	 * @return {@code "Blowfish"}.
+	 */
 	public String getAlgorithmName()
 	{
 		return "Blowfish";
 	}
 	
+	/**
+	 * Retrieves the cipher block size.
+	 * @return The block size in bytes as an {@code int}.
+	 */
 	public int getBlockSize()
 	{
 		return BLOCK_SIZE;
 	}
 	
+	/**
+	 * Applies the Blowfish F-function to the given word.
+	 * @param x The input word.
+	 * @return The transformed word as an {@code int}.
+	 */
 	private int func(int x)
 	{
 		return (((S0[(x >>> 24)] + S1[(x >>> 16) & 0xff]) ^ S2[(x >>> 8) & 0xff]) + S3[x & 0xff]);
 	}
 	
 	/**
-	 * apply the encryption cycle to each value pair in the table.
-	 * @param xl
-	 * @param xr
-	 * @param table
+	 * Encrypts the running pair and stores it across the given subkey table during key expansion.
+	 * @param xl The left half.
+	 * @param xr The right half.
+	 * @param table The subkey table to fill.
 	 */
 	@SuppressWarnings("all")
 	private void processTable(int xl, int xr, int[] table)
@@ -1161,6 +1180,10 @@ public class BlowfishEngine
 		}
 	}
 	
+	/**
+	 * Expands the given key into the P-array and S-boxes.
+	 * @param key The key bytes.
+	 */
 	private void setKey(byte[] key)
 	{
 		/**
@@ -1213,12 +1236,10 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to encrypt the block at the given index.<br>
-	 * The encrypted block goes directly to the source array at the given index.
-	 * @param src source array with the plain data
-	 * @param srcIndex index where the block to encrypt is located
-	 * @throws IllegalStateException The cipher was not yet initialized
-	 * @throws IOException The source array is too small to hold a block at the given index
+	 * Encrypts a block in place after checking the buffer is large enough.
+	 * @param src The buffer holding the block.
+	 * @param srcIndex The block offset in {@code src}.
+	 * @throws IOException If the buffer is too short for a block.
 	 */
 	public void tryEncryptBlock(byte[] src, int srcIndex) throws IOException
 	{
@@ -1236,14 +1257,12 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to encrypt the block at the given index.<br>
-	 * The encrypted block goes to the destination array at the given index.
-	 * @param src source array with the plain data
-	 * @param srcIndex index where the block to encrypt is located
-	 * @param dst destination array the encryption will go to
-	 * @param dstIndex index where the encrypted block is to be stored
-	 * @throws IllegalStateException The cipher was not yet initialized
-	 * @throws IOException The source or destination array is too small to hold a block at the given index
+	 * Encrypts a block from source to destination after checking both buffers are large enough.
+	 * @param src The source buffer.
+	 * @param srcIndex The block offset in {@code src}.
+	 * @param dst The destination buffer.
+	 * @param dstIndex The block offset in {@code dst}.
+	 * @throws IOException If either buffer is too short for a block.
 	 */
 	public void tryEncryptBlock(byte[] src, int srcIndex, byte[] dst, int dstIndex) throws IOException
 	{
@@ -1266,17 +1285,9 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to encrypt the block at the given index.<br>
-	 * The encrypted block goes directly to the source array at the given<br>
-	 * index.<br>
-	 * <br>
-	 * This method does not perform any error checking. This could be<br>
-	 * usefull when code calling this method performs size checks already or<br>
-	 * perfroming steps to ensure nothing can go wrong.<br>
-	 * <br>
-	 * If you want error checking use {@link #tryEncryptBlock(byte[], int)}.
-	 * @param src source array with the plain data
-	 * @param srcIndex index where the block to encrypt is located
+	 * Encrypts a single block in place.
+	 * @param src The buffer holding the block.
+	 * @param srcIndex The block offset in {@code src}.
 	 */
 	public void encryptBlock(byte[] src, int srcIndex)
 	{
@@ -1284,18 +1295,11 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to encrypt the block at the given index.<br>
-	 * The encrypted block goes to the destination array at the given index.<br>
-	 * <br>
-	 * This method does not perform any error checking. This could be<br>
-	 * usefull when code calling this method performs size checks already or<br>
-	 * perfroming steps to ensure nothing can go wrong.<br>
-	 * <br>
-	 * If you want error checking use {@link #tryEncryptBlock(byte[], int, byte[], int)}.
-	 * @param src source array with the plain data
-	 * @param srcIndex index where the block to encrypt is located
-	 * @param dst destination array the encryption will go to
-	 * @param dstIndex index where the encrypted block is to be stored
+	 * Encrypts a single block from source to destination.
+	 * @param src The source buffer.
+	 * @param srcIndex The block offset in {@code src}.
+	 * @param dst The destination buffer.
+	 * @param dstIndex The block offset in {@code dst}.
 	 */
 	public void encryptBlock(byte[] src, int srcIndex, byte[] dst, int dstIndex)
 	{
@@ -1324,13 +1328,10 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to decrypt the block at the given index.<br>
-	 * The decrypted block goes directly to the source array at the given<br>
-	 * index.
-	 * @param src source array with the encrypted data
-	 * @param srcIndex index where the block to decrypt is located
-	 * @throws IllegalStateException The cipher was not yet initialized
-	 * @throws IOException The source array is too small to hold a block at the given index
+	 * Decrypts a block in place after checking the buffer is large enough.
+	 * @param src The buffer holding the block.
+	 * @param srcIndex The block offset in {@code src}.
+	 * @throws IOException If the buffer is too short for a block.
 	 */
 	public void tryDecryptBlock(byte[] src, int srcIndex) throws IOException
 	{
@@ -1348,14 +1349,12 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to decrypt the block at the given index.<br>
-	 * The decrypted block goes to the destination array at the given index.<br>
-	 * @param src source array with the plain data
-	 * @param srcIndex index where the block to decrypt is located
-	 * @param dst destination array the decryption will go to
-	 * @param dstIndex index where the decrypted block is to be stored
-	 * @throws IllegalStateException The cipher was not yet initialized
-	 * @throws IOException The source or destination array is too small to hold a block at the given index
+	 * Decrypts a block from source to destination after checking both buffers are large enough.
+	 * @param src The source buffer.
+	 * @param srcIndex The block offset in {@code src}.
+	 * @param dst The destination buffer.
+	 * @param dstIndex The block offset in {@code dst}.
+	 * @throws IOException If either buffer is too short for a block.
 	 */
 	public void tryDecryptBlock(byte[] src, int srcIndex, byte[] dst, int dstIndex) throws IOException
 	{
@@ -1378,17 +1377,9 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to decrypt the block at the given index.<br>
-	 * The decrypted block goes directly to the source array at the given<br>
-	 * index.<br>
-	 * <br>
-	 * This method does not perform any error checking. This could be<br>
-	 * usefull when code calling this method performs size checks already or<br>
-	 * perfroming steps to ensure nothing can go wrong.<br>
-	 * <br>
-	 * If you want error checking use {@link #tryDecryptBlock(byte[], int)}.
-	 * @param src source array with the encrypted data
-	 * @param srcIndex index where the block to decrypt is located
+	 * Decrypts a single block in place.
+	 * @param src The buffer holding the block.
+	 * @param srcIndex The block offset in {@code src}.
 	 */
 	public void decryptBlock(byte[] src, int srcIndex)
 	{
@@ -1396,19 +1387,11 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to decrypt the block at the given index.<br>
-	 * The decrypted block goes to the destination array at the given index.<br>
-	 * <br>
-	 * This method does not perform any error checking. This could be<br>
-	 * usefull when code calling this method performs size checks already or<br>
-	 * perfroming steps to ensure nothing can go wrong.<br>
-	 * <br>
-	 * If you want error checking use {@link #tryDecryptBlock(byte[], int, byte[], int)}.
-	 * @param src source array with the plain data
-	 * @param srcIndex index where the block to decrypt is located
-	 * @param dst destination array the decryption will go to
-	 * @param dstIndex index where the decrypted block is to be stored
-	 * @throws IllegalStateException The cipher was not yet initialized
+	 * Decrypts a single block from source to destination.
+	 * @param src The source buffer.
+	 * @param srcIndex The block offset in {@code src}.
+	 * @param dst The destination buffer.
+	 * @param dstIndex The block offset in {@code dst}.
 	 */
 	public void decryptBlock(byte[] src, int srcIndex, byte[] dst, int dstIndex)
 	{
@@ -1437,13 +1420,10 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to construct an int from the source array.<br>
-	 * 4 bytes are used from the given index.<br>
-	 * <br>
-	 * This method does not do any error checking.
-	 * @param src source array with the bytes
-	 * @param srcIndex the index to extract the int from
-	 * @return the extracted integer
+	 * Reads a big-endian 32-bit word from the buffer.
+	 * @param src The source buffer.
+	 * @param srcIndex The offset in {@code src}.
+	 * @return The decoded word as an {@code int}.
 	 */
 	private int bytesTo32bits(byte[] src, int srcIndex)
 	{
@@ -1451,12 +1431,10 @@ public class BlowfishEngine
 	}
 	
 	/**
-	 * Method to decompose an int into a byte array.<br>
-	 * <br>
-	 * This method does not do any error checking.
-	 * @param in the integer to decompose into bytes
-	 * @param dst the destination array the decomposed int goes to
-	 * @param dstIndex the index in the destination array the decomposed int will be stored at
+	 * Writes a 32-bit word to the buffer in little-endian order.
+	 * @param in The word to write.
+	 * @param dst The destination buffer.
+	 * @param dstIndex The offset in {@code dst}.
 	 */
 	private void bits32ToBytes(int in, byte[] dst, int dstIndex)
 	{

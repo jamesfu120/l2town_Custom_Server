@@ -36,7 +36,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
  * Death Mysteries (10965)
- * @author RobikBobik
+ * @author RobikBobik, Mobius
  */
 public class Q10293_DeathMysteries extends Quest
 {
@@ -112,6 +112,11 @@ public class Q10293_DeathMysteries extends Quest
 			}
 			case "30289-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				showOnScreenMsg(player, NpcStringId.BEFORE_YOU_GO_FOR_A_BATTLE_CHECK_THE_SKILL_WINDOW_ALT_K_NEW_SKILLS_WILL_HELP_YOU_TO_GET_STRONGER, ExShowScreenMessage.TOP_CENTER, 10000, player.getName());
 				htmltext = event;
@@ -129,6 +134,11 @@ public class Q10293_DeathMysteries extends Quest
 			}
 			case "30120-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				giveItems(player, SOE_DEATH_PASS);
 				htmltext = event;

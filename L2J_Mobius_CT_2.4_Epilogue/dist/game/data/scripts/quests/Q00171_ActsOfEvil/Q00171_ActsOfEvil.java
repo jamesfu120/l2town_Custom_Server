@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00171_ActsOfEvil;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Acts Of Evil (171)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00171_ActsOfEvil extends Quest
 {
@@ -82,17 +86,6 @@ public class Q00171_ActsOfEvil extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
-		{
-			if (npc != null)
-			{
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "You should consider going back..."));
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -102,7 +95,7 @@ public class Q00171_ActsOfEvil extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30381-03.htm":
+			case "guard_alvah_q0171_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -112,23 +105,38 @@ public class Q00171_ActsOfEvil extends Quest
 				}
 				break;
 			}
-			case "30381-07.html":
+			case "guard_alvah_q0171_07.html":
 			{
+				if (!qs.isMemoState(4))
+				{
+					break;
+				}
+				
 				qs.setMemoState(5);
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
 			}
-			case "30381-12.html":
+			case "guard_alvah_q0171_12.html":
 			{
+				if (!qs.isMemoState(6) || !hasQuestItems(player, WEAPONS_TRADE_CONTRACT, ATTACK_DIRECTIVES))
+				{
+					break;
+				}
+				
 				qs.setMemoState(7);
 				qs.setCond(7, true);
 				htmltext = event;
 				break;
 			}
-			case "30437-04.html":
+			case "trader_rolento_q0171_04.html":
 			{
-				takeItems(player, WEAPONS_TRADE_CONTRACT, 1);
+				if (!qs.isMemoState(8) || !hasQuestItems(player, WEAPONS_TRADE_CONTRACT))
+				{
+					break;
+				}
+				
+				takeItems(player, WEAPONS_TRADE_CONTRACT, -1);
 				giveItems(player, CERTIFICATE_OF_THE_SILVER_GUILD, 1);
 				giveItems(player, ROLENTOS_CARGOBOX, 1);
 				qs.setMemoState(9);
@@ -136,20 +144,25 @@ public class Q00171_ActsOfEvil extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30207-01a.html":
-			case "30437-02.html":
-			case "30437-03.html":
-			case "30617-03.html":
-			case "30617-04.html":
+			case "trader_arodin_q0171_01a.html":
+			case "trader_rolento_q0171_02.html":
+			case "trader_rolento_q0171_03.html":
+			case "turek_chief_burai_q0171_03.html":
+			case "turek_chief_burai_q0171_04.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30617-05.html":
+			case "turek_chief_burai_q0171_05.html":
 			{
-				takeItems(player, ATTACK_DIRECTIVES, 1);
-				takeItems(player, CERTIFICATE_OF_THE_SILVER_GUILD, 1);
-				takeItems(player, ROLENTOS_CARGOBOX, 1);
+				if (!qs.isMemoState(9) || !hasQuestItems(player, ATTACK_DIRECTIVES, CERTIFICATE_OF_THE_SILVER_GUILD, ROLENTOS_CARGOBOX))
+				{
+					break;
+				}
+				
+				takeItems(player, ATTACK_DIRECTIVES, -1);
+				takeItems(player, CERTIFICATE_OF_THE_SILVER_GUILD, -1);
+				takeItems(player, ROLENTOS_CARGOBOX, -1);
 				qs.setMemoState(10);
 				qs.setCond(10, true);
 				htmltext = event;
@@ -161,200 +174,14 @@ public class Q00171_ActsOfEvil extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		if ("DESPAWN".equals(event))
 		{
-			switch (npc.getId())
+			if (npc != null)
 			{
-				case TUMRAN_BUGBEAR:
-				case TUMRAN_BUGBEAR_WARRIOR:
-				{
-					if (qs.isMemoState(5))
-					{
-						if (!hasQuestItems(killer, RANGERS_REPORT1))
-						{
-							giveItems(killer, RANGERS_REPORT1, 1);
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-						else if (hasQuestItems(killer, RANGERS_REPORT1) && !hasQuestItems(killer, RANGERS_REPORT2))
-						{
-							if (getRandom(100) <= 19)
-							{
-								giveItems(killer, RANGERS_REPORT2, 1);
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-						else if (hasQuestItems(killer, RANGERS_REPORT1, RANGERS_REPORT2) && !hasQuestItems(killer, RANGERS_REPORT3))
-						{
-							if (getRandom(100) <= 19)
-							{
-								giveItems(killer, RANGERS_REPORT3, 1);
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-						else if (hasQuestItems(killer, RANGERS_REPORT1, RANGERS_REPORT2, RANGERS_REPORT3) && !hasQuestItems(killer, RANGERS_REPORT4))
-						{
-							if (getRandom(100) <= 19)
-							{
-								giveItems(killer, RANGERS_REPORT4, 1);
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-					}
-					break;
-				}
-				case OL_MAHUM_CAPTAIN:
-				{
-					if (qs.isMemoState(10) && (getQuestItemsCount(killer, OL_MAHUM_CAPTAINS_HEAD) < 30) && (getRandom(100) <= 49))
-					{
-						giveItems(killer, OL_MAHUM_CAPTAINS_HEAD, 1);
-						if (getQuestItemsCount(killer, OL_MAHUM_CAPTAINS_HEAD) == 30)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case OL_MAHUM_GENERAL:
-				{
-					if (qs.isMemoState(6) && (getRandom(100) <= 9))
-					{
-						if (!hasQuestItems(killer, WEAPONS_TRADE_CONTRACT))
-						{
-							giveItems(killer, WEAPONS_TRADE_CONTRACT, 1);
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-						
-						if (!hasQuestItems(killer, ATTACK_DIRECTIVES))
-						{
-							giveItems(killer, ATTACK_DIRECTIVES, 1);
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case TUREK_ORC_ARCHER:
-				{
-					if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
-					{
-						if (getRandom(100) < 53)
-						{
-							giveItems(killer, BLADE_MOLD, 1);
-							if (getQuestItemsCount(killer, BLADE_MOLD) == 20)
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							}
-							else
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-						
-						if (getQuestItemsCount(killer, BLADE_MOLD) == 5)
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-						
-						if ((getQuestItemsCount(killer, BLADE_MOLD) >= 10) && (getRandom(100) <= 24))
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-					}
-					break;
-				}
-				case TUREK_ORC_SKIRMISHER:
-				{
-					if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
-					{
-						if (getRandom(100) < 55)
-						{
-							giveItems(killer, BLADE_MOLD, 1);
-							if (getQuestItemsCount(killer, BLADE_MOLD) == 20)
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							}
-							else
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-						
-						if (getQuestItemsCount(killer, BLADE_MOLD) == 5)
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-						
-						if ((getQuestItemsCount(killer, BLADE_MOLD) >= 10) && (getRandom(100) <= 24))
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-					}
-					break;
-				}
-				case TUREK_ORC_SUPPLIER:
-				{
-					if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
-					{
-						if (getRandom(100) < 51)
-						{
-							giveItems(killer, BLADE_MOLD, 1);
-							if (getQuestItemsCount(killer, BLADE_MOLD) == 20)
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							}
-							else
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-						
-						if (getQuestItemsCount(killer, BLADE_MOLD) == 5)
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-						
-						if ((getQuestItemsCount(killer, BLADE_MOLD) >= 10) && (getRandom(100) <= 24))
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-					}
-					break;
-				}
-				case TUREK_ORC_FOOTMAN:
-				{
-					if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
-					{
-						if (getRandom(2) < 1)
-						{
-							giveItems(killer, BLADE_MOLD, 1);
-							if (getQuestItemsCount(killer, BLADE_MOLD) == 20)
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							}
-							else
-							{
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
-						}
-						
-						if (getQuestItemsCount(killer, BLADE_MOLD) == 5)
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-						
-						if ((getQuestItemsCount(killer, BLADE_MOLD) >= 10) && (getRandom(100) <= 24))
-						{
-							addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
-						}
-					}
-					break;
-				}
+				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "You should consider going back..."));
+				npc.deleteMe();
 			}
 		}
 	}
@@ -371,11 +198,11 @@ public class Q00171_ActsOfEvil extends Quest
 			{
 				if (player.getLevel() < MIN_LEVEL)
 				{
-					htmltext = "30381-01.htm";
+					htmltext = "guard_alvah_q0171_01.htm";
 				}
 				else
 				{
-					htmltext = "30381-02.htm";
+					htmltext = "guard_alvah_q0171_02.htm";
 				}
 			}
 		}
@@ -389,35 +216,35 @@ public class Q00171_ActsOfEvil extends Quest
 					{
 						case 1:
 						{
-							htmltext = "30381-04.html";
+							htmltext = "guard_alvah_q0171_04.html";
 							break;
 						}
 						case 2:
 						case 3:
 						{
-							htmltext = "30381-05.html";
+							htmltext = "guard_alvah_q0171_05.html";
 							break;
 						}
 						case 4:
 						{
-							htmltext = "30381-06.html";
+							htmltext = "guard_alvah_q0171_06.html";
 							break;
 						}
 						case 5:
 						{
 							if (hasQuestItems(player, RANGERS_REPORT1, RANGERS_REPORT2, RANGERS_REPORT3, RANGERS_REPORT4))
 							{
-								takeItems(player, RANGERS_REPORT1, 1);
-								takeItems(player, RANGERS_REPORT2, 1);
-								takeItems(player, RANGERS_REPORT3, 1);
-								takeItems(player, RANGERS_REPORT4, 1);
+								takeItems(player, RANGERS_REPORT1, -1);
+								takeItems(player, RANGERS_REPORT2, -1);
+								takeItems(player, RANGERS_REPORT3, -1);
+								takeItems(player, RANGERS_REPORT4, -1);
 								qs.setMemoState(6);
 								qs.setCond(6, true);
-								htmltext = "30381-09.html";
+								htmltext = "guard_alvah_q0171_09.html";
 							}
 							else
 							{
-								htmltext = "30381-08.html";
+								htmltext = "guard_alvah_q0171_08.html";
 							}
 							break;
 						}
@@ -425,39 +252,39 @@ public class Q00171_ActsOfEvil extends Quest
 						{
 							if (hasQuestItems(player, WEAPONS_TRADE_CONTRACT, ATTACK_DIRECTIVES))
 							{
-								htmltext = "30381-11.html";
+								htmltext = "guard_alvah_q0171_11.html";
 							}
 							else
 							{
-								htmltext = "30381-10.html";
+								htmltext = "guard_alvah_q0171_10.html";
 							}
 							break;
 						}
 						case 7:
 						{
-							htmltext = "30381-13.html";
+							htmltext = "guard_alvah_q0171_13.html";
 							break;
 						}
 						case 8:
 						{
-							htmltext = "30381-14.html";
+							htmltext = "guard_alvah_q0171_14.html";
 							break;
 						}
 						case 9:
 						{
-							htmltext = "30381-15.html";
+							htmltext = "guard_alvah_q0171_15.html";
 							break;
 						}
 						case 10:
 						{
-							htmltext = "30381-16.html";
+							htmltext = "guard_alvah_q0171_16.html";
 							break;
 						}
 						case 11:
 						{
 							giveAdena(player, 95000, true);
 							addExpAndSp(player, 159820, 9182);
-							htmltext = "30381-17.html";
+							htmltext = "guard_alvah_q0171_17.html";
 							qs.exitQuest(false, true);
 							break;
 						}
@@ -470,29 +297,29 @@ public class Q00171_ActsOfEvil extends Quest
 					{
 						qs.setMemoState(2);
 						qs.setCond(2, true);
-						htmltext = "30207-01.html";
+						htmltext = "trader_arodin_q0171_01.html";
 					}
 					else if (memoState == 2)
 					{
 						if (getQuestItemsCount(player, BLADE_MOLD) < 20)
 						{
-							htmltext = "30207-02.html";
+							htmltext = "trader_arodin_q0171_02.html";
 						}
 						else
 						{
-							htmltext = "30207-03.html";
+							htmltext = "trader_arodin_q0171_03.html";
 						}
 					}
 					else if (memoState == 3)
 					{
-						takeItems(player, TYRAS_BILL, 1);
+						takeItems(player, TYRAS_BILL, -1);
 						qs.setMemoState(4);
 						qs.setCond(4, true);
-						htmltext = "30207-04.html";
+						htmltext = "trader_arodin_q0171_04.html";
 					}
 					else if (memoState >= 4)
 					{
-						htmltext = "30207-05.html";
+						htmltext = "trader_arodin_q0171_05.html";
 					}
 					break;
 				}
@@ -502,7 +329,7 @@ public class Q00171_ActsOfEvil extends Quest
 					{
 						if (getQuestItemsCount(player, BLADE_MOLD) < 20)
 						{
-							htmltext = "30420-01.html";
+							htmltext = "tweety_q0171_01.html";
 						}
 						else
 						{
@@ -510,16 +337,16 @@ public class Q00171_ActsOfEvil extends Quest
 							giveItems(player, TYRAS_BILL, 1);
 							qs.setMemoState(3);
 							qs.setCond(3, true);
-							htmltext = "30420-02.html";
+							htmltext = "tweety_q0171_02.html";
 						}
 					}
 					else if (memoState == 3)
 					{
-						htmltext = "30420-03.html";
+						htmltext = "tweety_q0171_03.html";
 					}
 					else if (memoState >= 4)
 					{
-						htmltext = "30420-04.html";
+						htmltext = "tweety_q0171_04.html";
 					}
 					break;
 				}
@@ -529,15 +356,15 @@ public class Q00171_ActsOfEvil extends Quest
 					{
 						qs.setMemoState(8);
 						qs.setCond(8, true);
-						htmltext = "30425-01.html";
+						htmltext = "neti_q0171_01.html";
 					}
 					else if (memoState == 8)
 					{
-						htmltext = "30425-02.html";
+						htmltext = "neti_q0171_02.html";
 					}
 					else if (memoState >= 9)
 					{
-						htmltext = "30425-03.html";
+						htmltext = "neti_q0171_03.html";
 					}
 					break;
 				}
@@ -545,15 +372,15 @@ public class Q00171_ActsOfEvil extends Quest
 				{
 					if (memoState == 8)
 					{
-						htmltext = "30437-02.html";
+						htmltext = "trader_rolento_q0171_02.html";
 					}
 					else if (memoState == 9)
 					{
-						htmltext = "30437-05.html";
+						htmltext = "trader_rolento_q0171_05.html";
 					}
 					else if (memoState >= 10)
 					{
-						htmltext = "30437-06.html";
+						htmltext = "trader_rolento_q0171_06.html";
 					}
 					break;
 				}
@@ -561,17 +388,17 @@ public class Q00171_ActsOfEvil extends Quest
 				{
 					if (memoState < 9)
 					{
-						htmltext = "30617-01.html";
+						htmltext = "turek_chief_burai_q0171_01.html";
 					}
 					else if (memoState == 9)
 					{
-						htmltext = "30617-02.html";
+						htmltext = "turek_chief_burai_q0171_02.html";
 					}
 					else if (memoState == 10)
 					{
 						if (getQuestItemsCount(player, OL_MAHUM_CAPTAINS_HEAD) < 30)
 						{
-							htmltext = "30617-06.html";
+							htmltext = "turek_chief_burai_q0171_06.html";
 						}
 						else
 						{
@@ -579,12 +406,12 @@ public class Q00171_ActsOfEvil extends Quest
 							takeItems(player, OL_MAHUM_CAPTAINS_HEAD, -1);
 							qs.setMemoState(11);
 							qs.setCond(11, true);
-							htmltext = "30617-07.html";
+							htmltext = "turek_chief_burai_q0171_07.html";
 						}
 					}
 					else if (memoState == 11)
 					{
-						htmltext = "30617-08.html";
+						htmltext = "turek_chief_burai_q0171_08.html";
 					}
 					break;
 				}
@@ -604,6 +431,211 @@ public class Q00171_ActsOfEvil extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("DESPAWN", 200000, npc, null);
+		startScriptTimer("DESPAWN", 200000, npc);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		switch (npc.getId())
+		{
+			case TUMRAN_BUGBEAR:
+			case TUMRAN_BUGBEAR_WARRIOR:
+			{
+				if (qs.isMemoState(5))
+				{
+					if (!hasQuestItems(killer, RANGERS_REPORT1))
+					{
+						giveItems(killer, RANGERS_REPORT1, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					else if (hasQuestItems(killer, RANGERS_REPORT1) && !hasQuestItems(killer, RANGERS_REPORT2))
+					{
+						if (getRandom(100) <= 19)
+						{
+							giveItems(killer, RANGERS_REPORT2, 1);
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					else if (hasQuestItems(killer, RANGERS_REPORT1, RANGERS_REPORT2) && !hasQuestItems(killer, RANGERS_REPORT3))
+					{
+						if (getRandom(100) <= 19)
+						{
+							giveItems(killer, RANGERS_REPORT3, 1);
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					else if (hasQuestItems(killer, RANGERS_REPORT1, RANGERS_REPORT2, RANGERS_REPORT3) && !hasQuestItems(killer, RANGERS_REPORT4))
+					{
+						if (getRandom(100) <= 19)
+						{
+							giveItems(killer, RANGERS_REPORT4, 1);
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+				}
+				break;
+			}
+			case OL_MAHUM_CAPTAIN:
+			{
+				if (qs.isMemoState(10) && (getQuestItemsCount(killer, OL_MAHUM_CAPTAINS_HEAD) < 30) && (getRandom(100) <= 49))
+				{
+					giveItems(killer, OL_MAHUM_CAPTAINS_HEAD, 1);
+					if (getQuestItemsCount(killer, OL_MAHUM_CAPTAINS_HEAD) >= 30)
+					{
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+					}
+					else
+					{
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+				}
+				break;
+			}
+			case OL_MAHUM_GENERAL:
+			{
+				if (qs.isMemoState(6) && (getRandom(100) <= 9))
+				{
+					if (!hasQuestItems(killer, WEAPONS_TRADE_CONTRACT))
+					{
+						giveItems(killer, WEAPONS_TRADE_CONTRACT, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					
+					if (!hasQuestItems(killer, ATTACK_DIRECTIVES))
+					{
+						giveItems(killer, ATTACK_DIRECTIVES, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+				}
+				break;
+			}
+			case TUREK_ORC_ARCHER:
+			{
+				if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
+				{
+					if (getRandom(100) < 53)
+					{
+						giveItems(killer, BLADE_MOLD, 1);
+						if (getQuestItemsCount(killer, BLADE_MOLD) >= 20)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					
+					final long molds = getQuestItemsCount(killer, BLADE_MOLD);
+					if (molds == 5)
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+					
+					if ((molds >= 10) && (getRandom(100) <= 24))
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+				}
+				break;
+			}
+			case TUREK_ORC_SKIRMISHER:
+			{
+				if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
+				{
+					if (getRandom(100) < 55)
+					{
+						giveItems(killer, BLADE_MOLD, 1);
+						if (getQuestItemsCount(killer, BLADE_MOLD) >= 20)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					
+					final long molds = getQuestItemsCount(killer, BLADE_MOLD);
+					if (molds == 5)
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+					
+					if ((molds >= 10) && (getRandom(100) <= 24))
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+				}
+				break;
+			}
+			case TUREK_ORC_SUPPLIER:
+			{
+				if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
+				{
+					if (getRandom(100) < 51)
+					{
+						giveItems(killer, BLADE_MOLD, 1);
+						if (getQuestItemsCount(killer, BLADE_MOLD) >= 20)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					
+					final long molds = getQuestItemsCount(killer, BLADE_MOLD);
+					if (molds == 5)
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+					
+					if ((molds >= 10) && (getRandom(100) <= 24))
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+				}
+				break;
+			}
+			case TUREK_ORC_FOOTMAN:
+			{
+				if (qs.isMemoState(2) && (getQuestItemsCount(killer, BLADE_MOLD) < 20))
+				{
+					if (getRandom(2) < 1)
+					{
+						giveItems(killer, BLADE_MOLD, 1);
+						if (getQuestItemsCount(killer, BLADE_MOLD) >= 20)
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					
+					final long molds = getQuestItemsCount(killer, BLADE_MOLD);
+					if (molds == 5)
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+					
+					if ((molds >= 10) && (getRandom(100) <= 24))
+					{
+						addAttackDesire(addSpawn(OL_MAHUM_SUPPORT_TROOP, npc, true, 0, false), killer);
+					}
+				}
+				break;
+			}
+		}
 	}
 }

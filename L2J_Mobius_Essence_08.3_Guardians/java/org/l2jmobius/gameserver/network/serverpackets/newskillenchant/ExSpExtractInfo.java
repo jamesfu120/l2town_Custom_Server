@@ -31,12 +31,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet provides information regarding the extraction of extra skills.<br>
+ * It is used to communicate specific details about the {@code ExSpExtractInfo} process to the client.
  * @author Serenitty
  */
 public class ExSpExtractInfo extends AbstractItemPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExSpExtractInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExSpExtractInfo(Player player)
 	{
 		_player = player;

@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Spectral Master (93)
  * @author QuangNguyen
  */
 public class Q00093_SagaOfTheSpectralMaster extends Quest

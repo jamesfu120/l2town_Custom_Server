@@ -22,6 +22,10 @@
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<skills>
+			<skill id="39062" level="1" /> <!-- Black Mask Teleport -->
+			<skill id="35009" level="1" /> <!-- Black Mask Power -->
+		</skills>
 	</item>
 	<item id="13520" name="Event - Jindo Dog Hat" type="Armor">
 		<!-- Hat of a Jindo Dog. Uses 2 hair accessory slots. -->

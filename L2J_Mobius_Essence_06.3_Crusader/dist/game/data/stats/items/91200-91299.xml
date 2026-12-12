@@ -10,6 +10,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91201" name="Scroll: Full Knockdown" type="EtcItem">
 		<!-- A scroll for learning the Full Knockdown skill. <Classes>. Titan, Grand Khavatari. <Skill effect>. Attacks the target, knoking them down. -->
@@ -17,6 +18,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="81" />
 		</conditions>
@@ -26,6 +28,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="81" />
 		</conditions>
@@ -36,6 +39,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="77" />
 		</conditions>
@@ -46,6 +50,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="77" />
 		</conditions>
@@ -56,6 +61,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="77" />
 		</conditions>
@@ -79,6 +85,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51139" level="1" /> <!-- Wind's Blessing Chest -->
 		</skills>
@@ -94,6 +101,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10649" min="2" max="2" chance="4.545455" /> <!-- Feather of Blessing -->
 			<item id="90922" min="1" max="1" chance="4.545455" /> <!-- Shining Jewelry Box -->
@@ -130,6 +138,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13016" min="3" max="3" chance="3.333333" /> <!-- My Teleport Scroll -->
 			<item id="49081" min="1" max="1" chance="3.333333" /> <!-- XP Growth Scroll -->
@@ -291,6 +300,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="78" min="1" max="1" minEnchant="16" maxEnchant="16" chance="4" /> <!-- Great Sword -->
 			<item id="79" min="1" max="1" minEnchant="16" maxEnchant="16" chance="4" /> <!-- Damascus Sword -->
@@ -330,6 +340,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90837" min="1" max="1" minEnchant="10" maxEnchant="10" chance="5.555555" /> <!-- White Uniform Hat (STR+1 INT+1) -->
 			<item id="90838" min="1" max="1" minEnchant="10" maxEnchant="10" chance="5.555555" /> <!-- White Uniform Hat (DEX+1 WIT+1) -->
@@ -389,6 +400,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="2" max="2" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
 			<item id="90139" min="25920" max="25920" chance="100" /> <!-- Silver Bait - Sealed -->
@@ -428,6 +440,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91221" min="1" max="1" chance="100" /> <!-- Antharas' Earring Lv. 3 - 30-day -->
 		</capsuled_items>
@@ -456,6 +469,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91196" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv. 5 - 30-day -->
 			<item id="91223" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 5 - 30-day -->
@@ -501,6 +515,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91227" name="Sayha's Cloak Coupon" type="EtcItem">
 		<!-- Take it to the Game Assistant to exchange for Black/ White/ Red Sayha's Cloak. -->
@@ -509,6 +524,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91228" name="Chronicle Cube" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Double-click to obtain Shining Scrolls of Mood Melody (3 pcs.). With a certain chance you can also get one of the following items: Dandy's Home Run Ball, XP Growth Scroll (Event), Savior Scroll: Enchant Weapon. Can be used only once a day. -->
@@ -520,6 +536,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91229" name="Chronicle Cube" additionalName="90-day" type="EtcItem">
 		<!-- Available for 90 days. Double-click to obtain Shining Scrolls of Mood Melody (3 pcs.). With a certain chance you can also get one of the following items: Dandy's Home Run Ball, XP Growth Scroll (Event), Savior Scroll: Enchant Weapon. Can be used only once a day. -->
@@ -531,6 +548,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91230" name="Chronicle Mark" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. CON/ MEN/ DEX/ WIT/ STR/ INT +1, Atk. Spd./ Casting Spd. +5%. -->
@@ -558,6 +576,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91233" name="B-grade Enchant Scroll Ticket" type="EtcItem">
 		<!-- Take it along with Scroll: Enchant B-grade Armor/ Weapon and some adena to the Prime Store to get Protecting/ Improved/ Stable Scroll. -->
@@ -565,6 +584,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91234" name="C-grade Enchant Scroll Ticket" type="EtcItem">
 		<!-- Take it along with Scroll: Enchant C-grade Armor/ Weapon and some adena to the Prime Store to get Protecting/ Improved/ Stable Scroll. -->
@@ -572,6 +592,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91235" name="D-grade Enchant Scroll Ticket" type="EtcItem">
 		<!-- Take it along with Scroll: Enchant D-grade Armor/ Weapon and some adena to the Prime Store to get Protecting/ Improved/ Stable Scroll. -->
@@ -579,6 +600,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91236" name="Santa Girl's Gift Pouch" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -593,6 +615,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49500" min="3" max="3" chance="5.263158" /> <!-- Blessed Scroll of Escape -->
 			<item id="49533" min="5" max="5" chance="5.263158" /> <!-- Hero's HP Recovery Potion - Sealed -->
@@ -623,6 +646,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91238" name="Rudolph's Growth Cube - 15 charges" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain Rudolph's Growth Box (maximum 15 times). Can be used only once a day. -->
@@ -650,6 +674,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91238" min="1" max="1" chance="100" /> <!-- Rudolph's Growth Cube - 15 charges - Sealed -->
 		</capsuled_items>
@@ -665,6 +690,7 @@
 		<set name="time" val="21600" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51157" level="1" /> <!-- Christmas Amulet -->
 		</skills>
@@ -680,6 +706,7 @@
 		<set name="time" val="21600" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91240" min="1" max="1" chance="100" /> <!-- Christmas Amulet - 15-day -->
 		</capsuled_items>
@@ -694,6 +721,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90182" min="720" max="720" chance="100" /> <!-- Shining Golden Bait -->
 			<item id="90908" min="2" max="2" chance="100" /> <!-- Agathion Rudolph Pack - 2-hour -->
@@ -887,6 +915,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91254" name="Valentine Party Herb" additionalName="Sealed" type="EtcItem">
 		<!-- For 5 min., P./ M. Atk. +15%, P./ M. Def. +15%, Atk. Spd./ Casting Spd. +10%, HP/ MP Recovery Rate +30%, Speed +10. The effect disappears after logout. -->
@@ -896,6 +925,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91255" name="Dragon's Relic" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -908,6 +938,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90499" min="2" max="2" chance="2.325581" /> <!-- Special Dragon Fruit Lv. 1 -->
 			<item id="91260" min="2" max="2" chance="2.325581" /> <!-- Spirit Transformation Scroll - Dancer -->
@@ -1327,6 +1358,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51213" level="1" /> <!-- Mysterious Transformation Box -->
 		</skills>
@@ -1389,6 +1421,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51226" level="1" /> <!-- Mysterious Transformation Sealbook Box -->
 		</skills>
@@ -1399,6 +1432,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91291" name="Scroll: Critical Creation Lv. 2" type="EtcItem">
 		<!-- A scroll for learning the Critical Creation Lv. 2 skill. <Class>. Maestro. <Skill effect>. Increases craft critical success rate. -->
@@ -1406,6 +1440,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91292" name="Scroll: Master of Creation Lv. 1" type="EtcItem">
 		<!-- A scroll for learning the Master of Creation Lv. 1 skill. <Class>. Maestro. <Skill effect>. Increases craft success rate. -->
@@ -1413,6 +1448,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91293" name="Scroll: Mana Burn" type="EtcItem">
 		<!-- A scroll for learning the Mana Burn skill. <Class>. Hierophant. <Skill effect>. Burns up the enemy's MP. -->
@@ -1420,6 +1456,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91294" name="Scroll: Bluff" type="EtcItem">
 		<!-- A scroll for learning the Bluff skill. <Classes>. Adventurer, Wind Rider, Ghost Hunter. <Skill effect>. Makes the target unwilling to attack you and inflicts Shock on them. -->
@@ -1427,6 +1464,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91295" name="Scroll: Hawk Spirit Totem" type="EtcItem">
 		<!-- A scroll for learning the Hawk Nature skill. <Class>. Grand Khavatari. <Skill effect>. Summons Hawk Spirit. Increases P. Critical Rate/ P. Atk. -->
@@ -1434,6 +1472,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91296" name="Old Inventory Expansion Ticket Lv. 4" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for Inventory Expansion Ticket Lv. 4 by the Fishing Guildsmen. -->
@@ -1442,6 +1481,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91297" name="Old Inventory Expansion Ticket Lv. 5" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for Inventory Expansion Ticket Lv. 5 by the Fishing Guildsmen. -->
@@ -1450,6 +1490,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91298" name="Spring Energy Lv. 1" type="EtcItem">
 		<!-- For 20 min., Max HP/ MP +3%, P. Atk. +3%, M. Atk. +5%, Atk. Spd./ Casting Spd. +3%, P./ M. Def. +3%, Acquired XP/ SP +3%, Sayha's Grace Consumption -3%. Note!. The Spring Energy effects don't stack, the higher-level effect takes precedence. Can be exchanged for various items by Primavera. -->

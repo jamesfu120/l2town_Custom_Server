@@ -68,12 +68,22 @@ public class Q00127_KamaelAWindowToTheFuture extends Quest
 		{
 			case "31350-04.htm":
 			{
+				if (!st.isCreated())
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, MARK_DOMINIC, 1);
 				break;
 			}
 			case "31350-06.htm":
 			{
+				if (!st.isCond(9))
+				{
+					break;
+				}
+				
 				takeItems(player, MARK_HUMAN, -1);
 				takeItems(player, MARK_DWARF, -1);
 				takeItems(player, MARK_ELF, -1);
@@ -86,47 +96,87 @@ public class Q00127_KamaelAWindowToTheFuture extends Quest
 			}
 			case "30187-06.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2);
 				break;
 			}
 			case "30187-08.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				giveItems(player, MARK_HUMAN, 1);
 				break;
 			}
 			case "32092-05.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				giveItems(player, MARK_DWARF, 1);
 				break;
 			}
 			case "31288-04.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				giveItems(player, MARK_ORC, 1);
 				break;
 			}
 			case "30862-04.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				giveItems(player, MARK_DELF, 1);
 				break;
 			}
 			case "30113-04.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				giveItems(player, MARK_ELF, 1);
 				break;
 			}
 			case "kamaelstory":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				player.sendPacket(ExShowSlideshowKamael.STATIC_PACKET);
 				return null;
 			}
 			case "30756-05.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				break;
 			}

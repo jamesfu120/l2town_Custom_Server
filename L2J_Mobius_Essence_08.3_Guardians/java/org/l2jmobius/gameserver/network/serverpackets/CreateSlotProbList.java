@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of slots and their associated probabilities to the client.<br>
+ * It helps the client understand how items are distributed during random crafting processes.
  * @author Mobius
  */
 public class CreateSlotProbList extends ServerPacket
@@ -36,6 +38,12 @@ public class CreateSlotProbList extends ServerPacket
 	private final int _slot;
 	private final double _chance;
 	
+	/**
+	 * This constructor initializes a new {@code CreateSlotProbList} packet.<br>
+	 * It sets the specific slot index for the player's craft rewards.
+	 * @param player The {@code Player} who is receiving the packet.
+	 * @param slot The integer ID of the slot to be processed.
+	 */
 	public CreateSlotProbList(Player player, int slot)
 	{
 		_slot = slot;

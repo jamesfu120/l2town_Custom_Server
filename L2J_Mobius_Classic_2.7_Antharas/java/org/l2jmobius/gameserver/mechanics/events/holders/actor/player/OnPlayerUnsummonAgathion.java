@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} unsummons their Agathion.<br>
+ * It handles the logic associated with removing an active Agathion from the game world.
  * @author Mobius
  */
 public class OnPlayerUnsummonAgathion implements IBaseEvent
@@ -32,22 +34,43 @@ public class OnPlayerUnsummonAgathion implements IBaseEvent
 	private final Player _player;
 	private final int _agathionId;
 	
+	/**
+	 * This event is triggered when a {@code Player} unsummons an Agathion.<br>
+	 * It stores the specific {@code Player} and the unique {@code agathionId}.
+	 * @param player The {@code Player} who performed the action.
+	 * @param agathionId The unique identifier of the Agathion being dismissed.
+	 */
 	public OnPlayerUnsummonAgathion(Player player, int agathionId)
 	{
 		_player = player;
 		_agathionId = agathionId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who performed the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the unsummoned Agathion.<br>
+	 * This value was provided during the creation of the {@code OnPlayerUnsummonAgathion} event.
+	 * @return The {@code int} ID of the Agathion.
+	 */
 	public int getAgathionId()
 	{
 		return _agathionId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a specific {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -1,0 +1,2068 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="20200" name="Agathion of Love" additionalName="Vitality (3-day)" type="Armor">
+		<!-- This bracelet summons an Agathion of Love. Cannot be exchanged, dropped or sold. Agathion skill reuse delay is 12 hours. -->
+		<set name="icon" val="icon.etc_rbracelet_aga_agit_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="4320" />
+		<skills>
+			<skill id="8245" level="1" /> <!-- Release Seal on Agathion - Love -->
+			<skill id="23024" level="1" /> <!-- Agathion of Love Special Skill - Vitality Recovery Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20201" name="Agathion of Love" additionalName="Vitality (7-day)" type="Armor">
+		<!-- This bracelet summons an Agathion of Love. Cannot be exchanged, dropped or sold. Agathion skill reuse delay is 12 hours. -->
+		<set name="icon" val="icon.etc_rbracelet_aga_agit_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="8245" level="1" /> <!-- Release Seal on Agathion - Love -->
+			<skill id="23024" level="1" /> <!-- Agathion of Love Special Skill - Vitality Recovery Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20202" name="Agathion of Love" additionalName="Vitality (15-day)" type="Armor">
+		<!-- This bracelet summons an Agathion of Love. Cannot be exchanged, dropped or sold. Agathion skill reuse delay is 12 hours. -->
+		<set name="icon" val="icon.etc_rbracelet_aga_agit_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="21600" />
+		<skills>
+			<skill id="8245" level="1" /> <!-- Release Seal on Agathion - Love -->
+			<skill id="23024" level="1" /> <!-- Agathion of Love Special Skill - Vitality Recovery Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20203" name="Agathion of Love" additionalName="Vitality (30-day)" type="Armor">
+		<!-- This bracelet summons an Agathion of Love. Cannot be exchanged, dropped or sold. Agathion skill reuse delay is 12 hours. -->
+		<set name="icon" val="icon.etc_rbracelet_aga_agit_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="43200" />
+		<skills>
+			<skill id="8245" level="1" /> <!-- Release Seal on Agathion - Love -->
+			<skill id="23024" level="1" /> <!-- Agathion of Love Special Skill - Vitality Recovery Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20204" name="Queen Ant's Ring (Event)" additionalName="3-day" type="Armor">
+		<!-- Event Queen Ant's Ring. MP+21, Resistance to Poison +30%, poison attack rate +30%, accuracy increase, Critical Damage increase, hold tolerance +20%, and hold attack rate +20%. Only one effect is applied even when the two identical rings are worn. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="icon.accessory_ring_of_queen_ant_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="immediate_effect" val="true" />
+		<set name="crystal_type" val="B" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="4320" />
+		<stats>
+			<stat type="mDef">48</stat>
+			<stat type="maxMp">21</stat>
+		</stats>
+		<skills>
+			<skill id="3562" level="1" /> <!-- Ring of Ant Queen -->
+		</skills>
+	</item>
+	<item id="20205" name="Queen Ant's Ring (Event)" additionalName="7-day" type="Armor">
+		<!-- Event Queen Ant's Ring. MP+21, Resistance to Poison +30%, poison attack rate +30%, accuracy increase, Critical Damage increase, hold tolerance +20%, and hold attack rate +20%. Only one effect is applied even when the two identical rings are worn. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="icon.accessory_ring_of_queen_ant_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="immediate_effect" val="true" />
+		<set name="crystal_type" val="B" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="mDef">48</stat>
+			<stat type="maxMp">21</stat>
+		</stats>
+		<skills>
+			<skill id="3562" level="1" /> <!-- Ring of Ant Queen -->
+		</skills>
+	</item>
+	<item id="20206" name="Queen Ant's Ring (Event)" additionalName="15-day" type="Armor">
+		<!-- Event Queen Ant's Ring. MP+21, Resistance to Poison +30%, poison attack rate +30%, accuracy increase, Critical Damage increase, hold tolerance +20%, and hold attack rate +20%. Only one effect is applied even when the two identical rings are worn. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="icon.accessory_ring_of_queen_ant_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="immediate_effect" val="true" />
+		<set name="crystal_type" val="B" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="21600" />
+		<stats>
+			<stat type="mDef">48</stat>
+			<stat type="maxMp">21</stat>
+		</stats>
+		<skills>
+			<skill id="3562" level="1" /> <!-- Ring of Ant Queen -->
+		</skills>
+	</item>
+	<item id="20207" name="Earring of Zaken (Event)" additionalName="3-day" type="Armor">
+		<!-- Event Earring of Zaken. MP+31, Resistance to Bleed +30%, Bleed attack rate +30%, heal amount increase, vampiric rage effect, Resistance to Shock/Metal attacks +20%, and Shock/Mental attack rate +20%. Only one effect is applied even when the two identical earrings are worn. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="icon.accessory_earring_of_zaken_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="immediate_effect" val="true" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="4320" />
+		<stats>
+			<stat type="mDef">71</stat>
+			<stat type="maxMp">31</stat>
+		</stats>
+		<skills>
+			<skill id="3559" level="1" /> <!-- Earring of Zaken -->
+		</skills>
+	</item>
+	<item id="20208" name="Earring of Zaken (Event)" additionalName="7-day" type="Armor">
+		<!-- Event Earring of Zaken. MP+31, Resistance to Bleed +30%, Bleed attack rate +30%, heal amount increase, vampiric rage effect, Resistance to Shock/Metal attacks +20%, and Shock/Mental attack rate +20%. Only one effect is applied even when the two identical earrings are worn. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="icon.accessory_earring_of_zaken_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="immediate_effect" val="true" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="mDef">71</stat>
+			<stat type="maxMp">31</stat>
+		</stats>
+		<skills>
+			<skill id="3559" level="1" /> <!-- Earring of Zaken -->
+		</skills>
+	</item>
+	<item id="20209" name="Earring of Zaken (Event)" additionalName="15-day" type="Armor">
+		<!-- Event Earring of Zaken. MP+31, Resistance to Bleed +30%, Bleed attack rate +30%, heal amount increase, vampiric rage effect, Resistance to Shock/Metal attacks +20%, and Shock/Mental attack rate +20%. Only one effect is applied even when the two identical earrings are worn. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="icon.accessory_earring_of_zaken_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="immediate_effect" val="true" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="21600" />
+		<stats>
+			<stat type="mDef">71</stat>
+			<stat type="maxMp">31</stat>
+		</stats>
+		<skills>
+			<skill id="3559" level="1" /> <!-- Earring of Zaken -->
+		</skills>
+	</item>
+	<item id="20210" name="Charming Valentine Gift Set" type="EtcItem">
+		<!-- A wrapped gift box containing a Charming Cupid Agathion and some scrumptious Chocolate Cookies. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_agathion_pack_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20212" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Charming Cupid -->
+			<item id="20214" min="15" max="15" chance="100" /> <!-- Chocolate Cookie -->
+		</capsuled_items>
+	</item>
+	<item id="20211" name="Naughty Valentine Gift Set" type="EtcItem">
+		<!-- A wrapped gift box containing a Naughty Cupid Agathion and some scrumptious Chocolate Cookies. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_agathion_pack_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20213" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Naughty Cupid -->
+			<item id="20214" min="15" max="15" chance="100" /> <!-- Chocolate Cookie -->
+		</capsuled_items>
+	</item>
+	<item id="20212" name="Agathion Seal Bracelet - Charming Cupid" type="Armor">
+		<!-- Bracelet that summons a delightful Cupid Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_cupid_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21031" level="1" /> <!-- Release Seal on Agathion - White Cupid -->
+			<skill id="23025" level="1" /> <!-- White Cupid Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20213" name="Agathion Seal Bracelet - Naughty Cupid" type="Armor">
+		<!-- Bracelet that summons a mischievous Cupid Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_cupid_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21032" level="1" /> <!-- Release Seal on Agathion - Dark Cupid -->
+			<skill id="23026" level="1" /> <!-- Dark Cupid Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20214" name="Chocolate Cookie" type="EtcItem">
+		<!-- Replenishes Vitality to a certain degree. Re-use time is 60 minute(s). Cannot be exchanged, dropped, or sold. Limited number available. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cookie_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="shared_reuse_group" val="106" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22028" level="1" /> <!-- Chocolate Cookie -->
+		</skills>
+	</item>
+	<item id="20215" name="White Maneki Neko Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a White Maneki Neko Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20221" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - White Maneki Neko -->
+		</capsuled_items>
+	</item>
+	<item id="20216" name="Black Maneki Neko Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Black Maneki Neko Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20222" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Black Maneki Neko -->
+		</capsuled_items>
+	</item>
+	<item id="20217" name="Brown Maneki Neko Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Brown Maneki Neko Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20223" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Brown Maneki Neko -->
+		</capsuled_items>
+	</item>
+	<item id="20218" name="White Maneki Neko Agathion 7-Day Pack" additionalName="Resurrection" type="EtcItem">
+		<!-- Wrapped pack containing a White Maneki Neko Agathion (7 day). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20224" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - White Maneki Neko - Resurrection - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20219" name="Black Maneki Neko Agathion 7-Day Pack" additionalName="Escape" type="EtcItem">
+		<!-- Wrapped pack containing a Black Maneki Neko Agathion (7-day limit). Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20225" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Black Maneki Neko - Escape - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20220" name="Brown Maneki Neko Agathion 7-Day Pack" additionalName="Vitality" type="EtcItem">
+		<!-- Wrapped pack containing a Brown Maneki Neko Agathion (7-day limit). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20226" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Brown Maneki Neko - Vitality - 7-day limited time -->
+		</capsuled_items>
+	</item>
+	<item id="20221" name="Agathion Seal Bracelet - White Maneki Neko" type="Armor">
+		<!-- Bracelet capable of summoning a White Maneki Neko Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_maneki_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21033" level="1" /> <!-- Release Seal on Agathion - White Maneki Neko -->
+			<skill id="23027" level="1" /> <!-- White Maneki Neko Agathion Cute Trick I -->
+			<skill id="23046" level="1" /> <!-- White Maneki Neko Agathion Cute Trick II -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20222" name="Agathion Seal Bracelet - Black Maneki Neko" type="Armor">
+		<!-- Bracelet capable of summoning a Black Maneki Neko Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_maneki_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21034" level="1" /> <!-- Release Seal on Agathion - Black Maneki Neko -->
+			<skill id="23028" level="1" /> <!-- Black Maneki Neko Agathion Cute Trick I -->
+			<skill id="23047" level="1" /> <!-- Black Maneki Neko Agathion Cute Trick II -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20223" name="Agathion Seal Bracelet - Brown Maneki Neko" type="Armor">
+		<!-- Bracelet capable of summoning a Brown Maneki Neko Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_maneki_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21035" level="1" /> <!-- Release Seal on Agathion - Brown Maneki Neko -->
+			<skill id="23029" level="1" /> <!-- Brown Maneki Neko Agathion Cute Trick I -->
+			<skill id="23048" level="1" /> <!-- Brown Maneki Neko Agathion Cute Trick II -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20224" name="Agathion Seal Bracelet - White Maneki Neko" additionalName="Resurrection (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a White Maneki Neko Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 12 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_maneki_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21033" level="1" /> <!-- Release Seal on Agathion - White Maneki Neko -->
+			<skill id="23030" level="1" /> <!-- White Maneki Neko Agathion Special Skill - Ability of Blessed Resurrection -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20225" name="Agathion Seal Bracelet - Black Maneki Neko" additionalName="Escape (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Black Maneki Neko Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 12 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_maneki_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21034" level="1" /> <!-- Release Seal on Agathion - Black Maneki Neko -->
+			<skill id="23031" level="1" /> <!-- Black Maneki Neko Agathion Special Skill - Ability of Blessed Return -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20226" name="Agathion Seal Bracelet - Brown Maneki Neko" additionalName="Vitality (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Brown Maneki Neko Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_maneki_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21035" level="1" /> <!-- Release Seal on Agathion - Brown Maneki Neko -->
+			<skill id="23032" level="1" /> <!-- Brown Maneki Neko Agathion Special Skill - Ability of Vitality Recovery -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20227" name="One-Eyed Bat Drove Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a One-Eyed Bat Drove Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20230" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - One-Eyed Bat Drove -->
+		</capsuled_items>
+	</item>
+	<item id="20228" name="One-Eyed Bat Drove Agathion 7-Day Pack" additionalName="Dark Resistance" type="EtcItem">
+		<!-- Wrapped pack containing a One-Eyed Bat Drove Agathion (7-day limit). Cannot be exchanged, dropped or sold. Reuse delay: 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20231" min="1" max="1" chance="100" /> <!-- Agathion - One-Eyed Bat Drove - Resist Dark - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20229" name="One-Eyed Bat Drove Agathion 7-Day Pack" additionalName="Vitality" type="EtcItem">
+		<!-- Wrapped pack containing a One-Eyed Bat Drove Agathion (7-day limit). Cannot be exchanged, dropped or sold. Reuse delay: 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20232" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - One-Eyed Bat Drove - Vitality - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20230" name="Agathion Seal Bracelet - One-Eyed Bat Drove" type="Armor">
+		<!-- Bracelet capable of summoning a One-Eyed Bat Drove Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_bat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21036" level="1" /> <!-- Release Seal on Agathion - One-eyed Bat Drove -->
+			<skill id="23033" level="1" /> <!-- One-eyed Bat Drove Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20231" name="Agathion - One-Eyed Bat Drove" additionalName="Dark Resistance (7-day)" type="Armor">
+		<!-- Can summon a One-Eyed Bat Drove Agathion when equipped. Can be used for 7 days. Special skill re-use delay is 1 hour. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_bat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21036" level="1" /> <!-- Release Seal on Agathion - One-eyed Bat Drove -->
+			<skill id="23034" level="1" /> <!-- One-eyed Bat Drove Agathion Special Skill - Ability of Resist Unholy -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20232" name="Agathion Seal Bracelet - One-Eyed Bat Drove" additionalName="Vitality (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a One-Eyed Bat Drove Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_bat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21036" level="1" /> <!-- Release Seal on Agathion - One-eyed Bat Drove -->
+			<skill id="23035" level="1" /> <!-- One-eyed Bat Drove Agathion Special Skill - Ability of Vitality Recovery -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20233" name="Pegasus Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Pegasus Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20236" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Pegasus -->
+		</capsuled_items>
+	</item>
+	<item id="20234" name="Pegasus Agathion 7-Day Pack" additionalName="Wind Walk" type="EtcItem">
+		<!-- Wrapped pack containing a Pegasus Agathion (7-day limit). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20237" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Pegasus - Wind Walk - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20235" name="Pegasus Agathion 7-Day Pack" additionalName="Escape" type="EtcItem">
+		<!-- Wrapped pack containing a Pegasus Agathion (7-day limit). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20238" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Pegasus - Escape - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20236" name="Agathion Seal Bracelet - Pegasus" type="Armor">
+		<!-- Bracelet that summons a Pegasus Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_pegasus_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21037" level="1" /> <!-- Release Seal on Agathion - Pegasus -->
+			<skill id="23036" level="1" /> <!-- Pegasus Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20237" name="Agathion Seal Bracelet - Pegasus" additionalName="Wind Walk (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Pegasus Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 4 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_pegasus_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21037" level="1" /> <!-- Release Seal on Agathion - Pegasus -->
+			<skill id="23037" level="1" /> <!-- Pegasus Agathion Special Skill - Ability of Wind Walk -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20238" name="Agathion Seal Bracelet - Pegasus" additionalName="Escape (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Pegasus Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 12 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_pegasus_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21037" level="1" /> <!-- Release Seal on Agathion - Pegasus -->
+			<skill id="23038" level="1" /> <!-- Pegasus Agathion Special Skill - Ability of Blessed Return -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20239" name="Yellow-Robed Tojigong Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Yellow-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20245" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Yellow-Robed Tojigong -->
+		</capsuled_items>
+	</item>
+	<item id="20240" name="Blue-Robed Tojigong Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Blue-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20246" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Blue-Robed Tojigong -->
+		</capsuled_items>
+	</item>
+	<item id="20241" name="Green-Robed Tojigong Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Green-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20247" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Green-Robed Tojigong -->
+		</capsuled_items>
+	</item>
+	<item id="20242" name="Yellow-Robed Tojigong 7-Day Pack" additionalName="Greater Heal" type="EtcItem">
+		<!-- Wrapped pack containing a Yellow-Robed Tojigong Agathion (7-day limit). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20248" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Yellow-Robed Tojigong - Greater Heal - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20243" name="Blue-Robed Tojigong 7-Day Pack" additionalName="Reflect Damage" type="EtcItem">
+		<!-- Wrapped pack containing a Blue-Robed Tojigong Agathion (7-day limit). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20249" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Blue-Robed Tojigong - Reflect Damage - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20244" name="Green-Robed Tojigong 7-Day Pack" additionalName="Mana Regeneration" type="EtcItem">
+		<!-- Wrapped pack containing a Green-Robed Tojigong Agathion (7-day limit). Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20250" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Green-Robed Tojigong - Mana Regeneration - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20245" name="Agathion Seal Bracelet - Yellow-Robed Tojigong" type="Armor">
+		<!-- Bracelet capable of summoning a Yellow-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_tozi_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21038" level="1" /> <!-- Release Seal on Agathion - Yellow-robed Tojigong -->
+			<skill id="23039" level="1" /> <!-- Yellow-robed Tojigong Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20246" name="Agathion Seal Bracelet - Blue-Robed Tojigong" type="Armor">
+		<!-- Bracelet capable of summoning a Blue-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_tozi_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21039" level="1" /> <!-- Release Seal on Agathion - Blue-robed Tojigong -->
+			<skill id="23040" level="1" /> <!-- Blue-robed Tojigong Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20247" name="Agathion Seal Bracelet - Green-Robed Tojigong" type="Armor">
+		<!-- Bracelet capable of summoning a Green-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_tozi_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21040" level="1" /> <!-- Release Seal on Agathion - Yellow-robed Tojigong -->
+			<skill id="23041" level="1" /> <!-- Green-robed Tojigong Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20248" name="Agathion Seal Bracelet - Yellow-Robed Tojigong" additionalName="Greater Heal (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Yellow-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 4 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_tozi_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21038" level="1" /> <!-- Release Seal on Agathion - Yellow-robed Tojigong -->
+			<skill id="23042" level="1" /> <!-- Yellow-robed Tojigong Agathion Special Skill - Ability of Greater Heal -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20249" name="Agathion Seal Bracelet - Blue-Robed Tojigong" additionalName="Reflect Damage (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Blue-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_tozi_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21039" level="1" /> <!-- Release Seal on Agathion - Blue-robed Tojigong -->
+			<skill id="23043" level="1" /> <!-- Blue-robed Tojigong Agathion Special Skill - Ability of Reflect Damage -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20250" name="Agathion Seal Bracelet - Green-Robed Tojigong" additionalName="Mana Regeneration (7-day)" type="Armor">
+		<!-- Bracelet capable of summoning a Green-Robed Tojigong Agathion. Cannot be exchanged, dropped or sold. Reuse delay: 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_tozi_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21040" level="1" /> <!-- Release Seal on Agathion - Yellow-robed Tojigong -->
+			<skill id="23044" level="1" /> <!-- Green-robed Tojigong Agathion Special Skill - Ability of Mana Regeneration -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20251" name="Bugbear Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Bugbear Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20252" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Bugbear -->
+		</capsuled_items>
+	</item>
+	<item id="20252" name="Agathion Seal Bracelet - Bugbear" type="Armor">
+		<!-- Bracelet capable of summoning a Bugbear Agathion. Cannot be exchanged, dropped or sold. -->
+		<set name="icon" val="BranchSys.icon.br_aga_bugbear_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21041" level="1" /> <!-- Release Seal on Agathion - Bugbear -->
+			<skill id="23045" level="1" /> <!-- Bugbear Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20253" name="Agathion of Love (Event)" type="Armor">
+		<!-- Capable of summoning an Agathion of Love. Cannot be exchanged, dropped or sold. May be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_rbracelet_aga_agit_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="5763" level="1" /> <!-- Wink -->
+			<skill id="8245" level="1" /> <!-- Release Seal on Agathion - Love -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20254" name="Agathion of Love Pack (Event)" type="EtcItem">
+		<!-- Wrapped pack containing an Agathion of Love Seal Bracelet. Cannot be exchanged, dropped or sold. May be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20253" min="1" max="1" chance="100" /> <!-- Agathion of Love (Event) -->
+		</capsuled_items>
+	</item>
+	<item id="20255" name="Baguette Sword" additionalName="7-day" type="Weapon">
+		<!-- Sword made of bread. Fills you with the joy of a buttery Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_sword_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20256" name="Baguette Dagger" additionalName="7-day" type="Weapon">
+		<!-- Dagger made of bread. Fills you with the tears of a moldy Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_dagger_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DAGGER" />
+		<set name="bodypart" val="rhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">12</stat>
+			<stat type="accCombat">-3.75</stat>
+			<stat type="pAtkSpd">433</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20257" name="Baguette Dual Sword" additionalName="7-day" type="Weapon">
+		<!-- Dual sword made of bread. Fills you with the passion of a cinnamon Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_2h_sword_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;44;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20258" name="Baguette Mace" additionalName="7-day" type="Weapon">
+		<!-- Mace made of bread. Fills you with the pain of a spicy Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_blunt_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="rhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20259" name="Baguette Heavy Hammer" additionalName="7-day" type="Weapon">
+		<!-- Hammer made of bread. Fills you with the melancholy of a half-eaten Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_2h_blunt_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;44;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20260" name="Baguette Spear" additionalName="7-day" type="Weapon">
+		<!-- Spear made of bread. Fills you with the solitude of an uneaten Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_pole_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="POLE" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;66;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">8</stat>
+			<stat type="accCombat">-3.75</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">80</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+			<skill id="3599" level="1" /> <!-- Polearm Multi-attack -->
+		</skills>
+	</item>
+	<item id="20261" name="Baguette Bow" additionalName="7-day" type="Weapon">
+		<!-- Bow made of bread. Fills you with the lively energy of a fresh baked Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_bow_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BOW" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;10;0" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="10" />
+		<set name="spiritshots" val="3" />
+		<set name="mp_consume" val="5" />
+		<set name="reuse_delay" val="820" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">3</stat>
+			<stat type="critRate">12</stat>
+			<stat type="accCombat">-3.75</stat>
+			<stat type="pAtkSpd">227</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">500</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20262" name="Baguette Fist" additionalName="7-day" type="Weapon">
+		<!-- Fist weapon made of bread. Fills you with the tenacious nature of a three-day-old Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_dualfist_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DUALFIST" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;32;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20263" name="Baguette Magic Sword" additionalName="7-day" type="Weapon">
+		<!-- Magic sword made of bread. Fills you with the madness of a burnt Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_mage_sword_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20264" name="Baguette Staff" additionalName="7-day" type="Weapon">
+		<!-- Staff made of bread. Fills you with the wisdom of a health-conscious Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_1h_mage_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="rhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20265" name="Baguette Great Staff" additionalName="7-day" type="Weapon">
+		<!-- Two-handed staff made of bread. Fills you with the tears of a soggy Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_2h_mage_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;46;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20266" name="Baguette Shield" additionalName="7-day" type="Armor">
+		<!-- Shield made of bread. Fills you with the sorrow of a wasted Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_shield_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="rEvas">-8</stat>
+			<stat type="rShld">20</stat>
+			<stat type="sDef">5</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20267" name="Baguette Rapier" additionalName="7-day" type="Weapon">
+		<!-- Rapier made of bread. Fills you with the relief of a toasty Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_rapier_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="RAPIER" />
+		<set name="bodypart" val="rhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<conditions msgId="1518">
+			<player races="KAMAEL" />
+		</conditions>
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">3</stat>
+			<stat type="critRate">10</stat>
+			<stat type="accCombat">-1.5</stat>
+			<stat type="pAtkSpd">406</stat>
+			<stat type="randomDamage">40</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+			<skill id="3426" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Maximum Ability -->
+		</skills>
+	</item>
+	<item id="20268" name="Baguette Ancient Sword" additionalName="7-day" type="Weapon">
+		<!-- Ancient Sword made of bread. Fills you with the regret of eating too many Baguettes. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_ancientsword_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="ANCIENTSWORD" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<conditions msgId="1518">
+			<player races="KAMAEL" />
+		</conditions>
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">3</stat>
+			<stat type="critRate">8</stat>
+			<stat type="accCombat">2</stat>
+			<stat type="pAtkSpd">350</stat>
+			<stat type="randomDamage">15</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20269" name="Baguette Crossbow" additionalName="7-day" type="Weapon">
+		<!-- Crossbow made of bread. Fills you with the rage of not having enough Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_crossbow_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="CROSSBOW" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="6" />
+		<set name="spiritshots" val="3" />
+		<set name="reuse_delay" val="400" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<conditions msgId="1518">
+			<player races="KAMAEL" />
+		</conditions>
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">3</stat>
+			<stat type="critRate">10</stat>
+			<stat type="accCombat">-1.5</stat>
+			<stat type="pAtkSpd">303</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">400</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20270" name="Baguette's Dual Sword" additionalName="7-day" type="Weapon">
+		<!-- Dual sword containing the great power of Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_dual_bread_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DUAL" />
+		<set name="bodypart" val="lrhand" />
+		<set name="damage_range" val="0;0;44;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="500" />
+		<set name="soulshots" val="3" />
+		<set name="spiritshots" val="3" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">2</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="21042" level="1" /> <!-- Blessing of Baguette -->
+		</skills>
+	</item>
+	<item id="20271" name="Baguette Legacy" type="EtcItem">
+		<!-- Binds the intense emotions of Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22032" level="1" /> <!-- Legacy of Baguette -->
+		</skills>
+	</item>
+	<item id="20272" name="Baguette Herb" type="EtcItem">
+		<!-- Event item. Mysterious herb that increases Atk. Spd. -->
+		<set name="icon" val="BranchSys.icon.br_herb_of_baguette_i00" />
+		<set name="immediate_effect" val="true" />
+		<set name="ex_immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<skills>
+			<skill id="22029" level="1" /> <!-- Baguette's Herb -->
+		</skills>
+	</item>
+	<item id="20273" name="Cream Puff Herb" type="EtcItem">
+		<!-- Event item. Mysterious herb that recovers Vitality upon acquiring XP -->
+		<set name="icon" val="BranchSys.icon.br_herb_of_cream_i00" />
+		<set name="immediate_effect" val="true" />
+		<set name="ex_immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<skills>
+			<skill id="22030" level="1" /> <!-- Fresh Cream Herb -->
+		</skills>
+	</item>
+	<item id="20274" name="Cheesecake Herb" type="EtcItem">
+		<!-- Event item. Mysterious herb that increases Casting Spd. -->
+		<set name="icon" val="BranchSys.icon.br_herb_of_cheesecake_i00" />
+		<set name="immediate_effect" val="true" />
+		<set name="ex_immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<skills>
+			<skill id="22031" level="1" /> <!-- Cheesecake Herb -->
+		</skills>
+	</item>
+	<item id="20275" name="Gold Afro" type="Armor">
+		<!-- Gold Afro. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys.icon.br_Afro_hair_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+	</item>
+	<item id="20276" name="Pink Afro" type="Armor">
+		<!-- Pink Afro. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys.icon.br_Afro_hair_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+	</item>
+	<item id="20277" name="Baguette Legacy - Kamael" type="EtcItem">
+		<!-- Binds the intense emotions of Baguette. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. For Kamael use only. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22033" level="1" /> <!-- Legacy of Baguette-Kamael -->
+		</skills>
+	</item>
+	<item id="20278" name="Gold Afro Hair Pack" type="EtcItem">
+		<!-- Pack with Gold Afro. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20275" min="1" max="1" chance="100" /> <!-- Gold Afro -->
+		</capsuled_items>
+	</item>
+	<item id="20279" name="Pink Afro Hair Pack" type="EtcItem">
+		<!-- Pack with Pink Afro. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20276" min="1" max="1" chance="100" /> <!-- Pink Afro -->
+		</capsuled_items>
+	</item>
+	<item id="20280" name="Red Sumo Wrestler Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Red Sumo Wrestler Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20297" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Red Sumo Wrestler -->
+		</capsuled_items>
+	</item>
+	<item id="20281" name="Red Sumo Wrestler Agathion 7-Day Pack" additionalName="Death Whisper" type="EtcItem">
+		<!-- Wrapped pack containing a Red Sumo Wrestler Agathion (7-day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20298" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Red Sumo Wrestler - Death Whisper - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20282" name="Blue Sumo Wrestler Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Blue Sumo Wrestler Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20299" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Blue Sumo Wrestler -->
+		</capsuled_items>
+	</item>
+	<item id="20283" name="Blue Sumo Wrestler Agathion 7-Day Pack" additionalName="Wild Magic" type="EtcItem">
+		<!-- Wrapped pack containing a Blue Sumo Wrestler Agathion (7-day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20300" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Blue Sumo Wrestler - Wild Magic - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20284" name="Great Sumo Match Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Great Sumo Match Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20301" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Great Sumo Match -->
+		</capsuled_items>
+	</item>
+	<item id="20285" name="Great Sumo Match Agathion 7-Day Pack" additionalName="Big Head / Firework" type="EtcItem">
+		<!-- Wrapped pack containing a Great Sumo Match Agathion (7 day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20302" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Great Sumo Match - Big Head / Firework - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20286" name="Button-Eyed Bear Doll Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Button-Eyed Bear Doll Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20303" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Button-Eyed Bear Doll -->
+		</capsuled_items>
+	</item>
+	<item id="20287" name="Button-Eyed Bear Doll Agathion 7-Day Pack" additionalName="Escape" type="EtcItem">
+		<!-- Wrapped pack containing a Button-Eyed Bear Doll Agathion (7 day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20304" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Button-Eyed Bear Doll - Escape - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20288" name="Button-Eyed Bear Doll Agathion 7-Day Pack" additionalName="Resurrection" type="EtcItem">
+		<!-- Wrapped pack containing a Button-Eyed Bear Doll Agathion (7 day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20305" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Button-Eyed Bear Doll - Resurrection - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20289" name="Button-Eyed Bear Doll Agathion 7-Day Pack" additionalName="Vitality" type="EtcItem">
+		<!-- Wrapped pack containing a Button-Eyed Bear Doll Agathion (7 day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20306" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Button-Eyed Bear Doll - Energy - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20290" name="God of Fortune Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a God of Fortune Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20307" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - God of Fortune -->
+		</capsuled_items>
+	</item>
+	<item id="20291" name="God of Fortune Agathion 7-Day Pack" additionalName="Vitality" type="EtcItem">
+		<!-- Wrapped pack containing a God of Fortune Agathion (7-Day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20308" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - God of Fortune - Energy - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20292" name="Dryad Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Dryad Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20309" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Dryad -->
+		</capsuled_items>
+	</item>
+	<item id="20293" name="Wonboso Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Wonboso Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20310" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Wonboso -->
+		</capsuled_items>
+	</item>
+	<item id="20294" name="Wonboso Agathion 7-Day Pack" additionalName="Wind Walk" type="EtcItem">
+		<!-- Wrapped pack containing a Wonboso Agathion (7-day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20311" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Wonboso - Wind Walk - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20295" name="Daewoonso Agathion Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Daewoonso Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20312" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Daewoonso -->
+		</capsuled_items>
+	</item>
+	<item id="20296" name="Daewoonso Agathion 7-Day Pack" additionalName="New Year's Gift" type="EtcItem">
+		<!-- Wrapped pack containing a Daewoonso Agathion (7-day). Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20313" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Daewoonso - New Year's Gift - 7-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20297" name="Agathion Seal Bracelet - Red Sumo Wrestler" type="Armor">
+		<!-- Bracelet that summons Red Sumo Wrestler Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_sumo_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21043" level="1" /> <!-- Release Seal on Agathion - Red Sumo Wrestler -->
+			<skill id="23049" level="1" /> <!-- Red Sumo Wrestler Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20298" name="Agathion Seal Bracelet - Red Sumo Wrestler" additionalName="Death Whisper (7-day)" type="Armor">
+		<!-- Bracelet that summons Red Sumo Wrestler Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_sumo_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21043" level="1" /> <!-- Release Seal on Agathion - Red Sumo Wrestler -->
+			<skill id="23057" level="1" /> <!-- Red Sumo Wrestler Agathion Special Skill - Death Whisper Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20299" name="Agathion Seal Bracelet - Blue Sumo Wrestler" type="Armor">
+		<!-- Bracelet that summons Blue Sumo Wrestler Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_sumo_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21044" level="1" /> <!-- Release Seal on Agathion - Blue Sumo Wrestler Agathion -->
+			<skill id="23050" level="1" /> <!-- Blue Sumo Wrestler Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+</list>

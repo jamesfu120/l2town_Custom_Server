@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to initiate an extended fishing action.<br>
+ * It informs the {@code GameClient} that a player has started fishing.
  * @author -Wooden-
  */
 public class ExFishingStart extends ServerPacket
@@ -33,9 +35,11 @@ public class ExFishingStart extends ServerPacket
 	private final ILocational _baitLocation;
 	
 	/**
-	 * @param player
-	 * @param fishType
-	 * @param baitLocation
+	 * Initializes a new {@code ExFishingStart} packet.<br>
+	 * This packet is sent to the client when a player starts fishing.
+	 * @param player The {@code Player} who started the fishing action.
+	 * @param fishType The unique identifier for the type of fish being caught.
+	 * @param baitLocation The {@code ILocational} where the bait is placed.
 	 */
 	public ExFishingStart(Player player, int fishType, ILocational baitLocation)
 	{

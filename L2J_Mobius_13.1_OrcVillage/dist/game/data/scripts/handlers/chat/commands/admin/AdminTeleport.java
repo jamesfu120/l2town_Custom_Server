@@ -48,8 +48,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles following admin commands: - show_moves - show_teleport - teleport_to_character - move_to - teleport_character
- * @version $Revision: 1.3.2.6.2.4 $ $Date: 2005/04/11 10:06:06 $ con.close() change and small typo fix by Zoey76 24/02/2011
+ * This class handles various administrative teleportation commands.<br>
+ * It manages actions such as {@code show_moves}, {@code show_teleport}, {@code teleport_to_character}, {@code move_to}, and {@code teleport_character}.
  */
 public class AdminTeleport implements IAdminCommandHandler
 {
@@ -82,6 +82,13 @@ public class AdminTeleport implements IAdminCommandHandler
 		"admin_sendhome"
 	};
 	
+	/**
+	 * Processes administrative commands for the active player.<br>
+	 * It handles teleportation, NPC recall, and movement actions.
+	 * @param command The string content of the command sent by the user.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was recognized and processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -315,6 +322,11 @@ public class AdminTeleport implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns a static array of strings representing all supported commands.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -322,8 +334,9 @@ public class AdminTeleport implements IAdminCommandHandler
 	}
 	
 	/**
-	 * This method sends a player to it's home town.
-	 * @param player the player to teleport.
+	 * Moves the player to their respective starting town.<br>
+	 * The destination is determined by the {@code Player} race.
+	 * @param player The {@code Player} to teleport.
 	 */
 	private void teleportHome(Player player)
 	{
@@ -359,12 +372,20 @@ public class AdminTeleport implements IAdminCommandHandler
 			default:
 			{
 				regionName = "talking_island_town";
+				break;
 			}
 		}
 		
 		player.teleToLocation(MapRegionData.getInstance().getSpawnLocByRegionName(regionName), true, null);
 	}
 	
+	/**
+	 * Moves a player to specific coordinates.<br>
+	 * The {@code coords} string must contain three integers for x, y, and z.<br>
+	 * Sends a system message to the player upon success.
+	 * @param activeChar The {@code Player} who will be moved.
+	 * @param coords A {@code String} containing the target coordinates.
+	 */
 	private void teleportTo(Player activeChar, String coords)
 	{
 		try
@@ -383,11 +404,23 @@ public class AdminTeleport implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Opens the teleportation menu for an administrator.<br>
+	 * This method displays the {@code move.htm} interface to the user.
+	 * @param activeChar The {@code Player} who will see the window.
+	 */
 	private void showTeleportWindow(Player activeChar)
 	{
 		AdminHtml.showAdminHtml(activeChar, "move.htm");
 	}
 	
+	/**
+	 * Opens a teleport window for the target character.<br>
+	 * It checks if the current target is a {@code Player}.<br>
+	 * If valid, it sends an HTML message with coordinate inputs to the admin.<br>
+	 * If invalid, it sends an {@code INVALID_TARGET} system message.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void showTeleportCharWindow(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -408,6 +441,13 @@ public class AdminTeleport implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Teleports a targeted player to specific coordinates.<br>
+	 * This method validates the target and parses the coordinate string.<br>
+	 * It prevents teleporting a character to themselves.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param coords A {@code String} containing the x, y, and z coordinates.
+	 */
 	private void teleportCharacter(Player activeChar, String coords)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -446,9 +486,12 @@ public class AdminTeleport implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param player
-	 * @param loc
-	 * @param activeChar
+	 * Teleports a specific player to a given location.<br>
+	 * This method checks if the target is in jail before moving them.<br>
+	 * It sends feedback messages to both the admin and the player.
+	 * @param player The {@code Player} object to be teleported.
+	 * @param loc The {@code Location} where the player will move.
+	 * @param activeChar The {@code Player} performing the teleport action.
 	 */
 	private void teleportCharacter(Player player, Location loc, Player activeChar)
 	{
@@ -469,6 +512,13 @@ public class AdminTeleport implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Moves the {@code activeChar} to the location of a specific {@code WorldObject}.<br>
+	 * This method checks if the target is a valid {@code Player}.<br>
+	 * It prevents teleporting to the same character.
+	 * @param activeChar The player who will perform the teleport.
+	 * @param target The world object that serves as the destination.
+	 */
 	private void teleportToCharacter(Player activeChar, WorldObject target)
 	{
 		if ((target == null) || !target.isPlayer())
@@ -490,6 +540,13 @@ public class AdminTeleport implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Updates the coordinates of a specific character in the database.<br>
+	 * This method uses the current location of {@code activeChar}.<br>
+	 * It sends a confirmation or error message to the player.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param name The name of the character whose position will be updated.
+	 */
 	private void changeCharacterPosition(Player activeChar, String name)
 	{
 		final int x = activeChar.getX();
@@ -520,6 +577,12 @@ public class AdminTeleport implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Recalls a targeted NPC to the current player's location.<br>
+	 * This method handles standard NPCs, RaidBosses, and GrandBosses differently.<br>
+	 * It deletes the existing spawn and creates a new one at the player's position.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void recallNPC(Player activeChar)
 	{
 		final WorldObject obj = activeChar.getTarget();

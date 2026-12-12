@@ -83,6 +83,11 @@ public class Q10356_BlacksmithsSoul2 extends Quest
 		{
 			case "31126-01.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MAIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -361,7 +366,6 @@ public class Q10356_BlacksmithsSoul2 extends Quest
 				holder.add(new NpcLogListHolder(NpcStringId.BRING_SHADOW_WEAPON, 1));
 				return holder;
 			}
-			
 		}
 		
 		if ((qs != null) && qs.isCond(4))
@@ -372,7 +376,6 @@ public class Q10356_BlacksmithsSoul2 extends Quest
 				holder.add(new NpcLogListHolder(NpcStringId.ENCHANT_THE_RESEARCH_WEAPON, 1));
 				return holder;
 			}
-			
 		}
 		
 		return super.getNpcLogList(player);

@@ -1,546 +1,636 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="8100" levels="1" name="Augment Option - Water Attack">
+	<skill id="8100" toLevel="1" name="Augment Option - Water Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterPower">6.42</add>
+			<effect name="StatModify">
+				<stat>waterPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8101" levels="1" name="Augment Option - Wind Attack">
+	<skill id="8101" toLevel="1" name="Augment Option - Wind Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windPower">6.42</add>
+			<effect name="StatModify">
+				<stat>windPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8102" levels="1" name="Augment Option - Earth Attack">
+	<skill id="8102" toLevel="1" name="Augment Option - Earth Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthPower">6.42</add>
+			<effect name="StatModify">
+				<stat>earthPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8103" levels="1" name="Augment Option - Divine Resistance">
+	<skill id="8103" toLevel="1" name="Augment Option - Divine Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">6.42</add>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8104" levels="1" name="Augment Option - Dark Resistance">
+	<skill id="8104" toLevel="1" name="Augment Option - Dark Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">6.42</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8105" levels="1" name="Augment Option - Fire Resistance">
+	<skill id="8105" toLevel="1" name="Augment Option - Fire Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">6.42</add>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8106" levels="1" name="Augment Option - Water Resistance">
+	<skill id="8106" toLevel="1" name="Augment Option - Water Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">6.42</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8107" levels="1" name="Augment Option - Wind Resistance">
+	<skill id="8107" toLevel="1" name="Augment Option - Wind Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">6.42</add>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8108" levels="1" name="Augment Option - Earth Resistance">
+	<skill id="8108" toLevel="1" name="Augment Option - Earth Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">6.42</add>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8109" levels="1" name="Augment Option - Divine Attack">
+	<skill id="8109" toLevel="1" name="Augment Option - Divine Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyPower">6.42</add>
+			<effect name="StatModify">
+				<stat>holyPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8110" levels="1" name="Augment Option - Dark Attack">
+	<skill id="8110" toLevel="1" name="Augment Option - Dark Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkPower">6.42</add>
+			<effect name="StatModify">
+				<stat>darkPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8111" levels="1" name="Augment Option - Fire Attack">
+	<skill id="8111" toLevel="1" name="Augment Option - Fire Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="firePower">6.42</add>
+			<effect name="StatModify">
+				<stat>firePower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8112" levels="1" name="Augment Option - Water Attack">
+	<skill id="8112" toLevel="1" name="Augment Option - Water Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterPower">6.42</add>
+			<effect name="StatModify">
+				<stat>waterPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8113" levels="1" name="Augment Option - Wind Attack">
+	<skill id="8113" toLevel="1" name="Augment Option - Wind Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windPower">6.42</add>
+			<effect name="StatModify">
+				<stat>windPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8114" levels="1" name="Augment Option - Earth Attack">
+	<skill id="8114" toLevel="1" name="Augment Option - Earth Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthPower">6.42</add>
+			<effect name="StatModify">
+				<stat>earthPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8115" levels="1" name="Augment Option - Divine Resistance">
+	<skill id="8115" toLevel="1" name="Augment Option - Divine Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">6.42</add>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8116" levels="1" name="Augment Option - Dark Resistance">
+	<skill id="8116" toLevel="1" name="Augment Option - Dark Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">6.42</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8117" levels="1" name="Augment Option - Fire Resistance">
+	<skill id="8117" toLevel="1" name="Augment Option - Fire Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">6.42</add>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8118" levels="1" name="Augment Option - Water Resistance">
+	<skill id="8118" toLevel="1" name="Augment Option - Water Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">6.42</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8119" levels="1" name="Augment Option - Wind Resistance">
+	<skill id="8119" toLevel="1" name="Augment Option - Wind Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">6.42</add>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8120" levels="1" name="Augment Option - Earth Resistance">
+	<skill id="8120" toLevel="1" name="Augment Option - Earth Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">6.42</add>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8121" levels="1" name="Augment Option - Divine Attack">
+	<skill id="8121" toLevel="1" name="Augment Option - Divine Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyPower">6.42</add>
+			<effect name="StatModify">
+				<stat>holyPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8122" levels="1" name="Augment Option - Dark Attack">
+	<skill id="8122" toLevel="1" name="Augment Option - Dark Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkPower">6.42</add>
+			<effect name="StatModify">
+				<stat>darkPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8123" levels="1" name="Augment Option - Fire Attack">
+	<skill id="8123" toLevel="1" name="Augment Option - Fire Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="firePower">6.42</add>
+			<effect name="StatModify">
+				<stat>firePower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8124" levels="1" name="Augment Option - Water Attack">
+	<skill id="8124" toLevel="1" name="Augment Option - Water Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterPower">6.42</add>
+			<effect name="StatModify">
+				<stat>waterPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8125" levels="1" name="Augment Option - Wind Attack">
+	<skill id="8125" toLevel="1" name="Augment Option - Wind Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windPower">6.42</add>
+			<effect name="StatModify">
+				<stat>windPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8126" levels="1" name="Augment Option - Earth Attack">
+	<skill id="8126" toLevel="1" name="Augment Option - Earth Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthPower">6.42</add>
+			<effect name="StatModify">
+				<stat>earthPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8127" levels="1" name="Augment Option - Divine Resistance">
+	<skill id="8127" toLevel="1" name="Augment Option - Divine Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">6.42</add>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8128" levels="1" name="Augment Option - Dark Resistance">
+	<skill id="8128" toLevel="1" name="Augment Option - Dark Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">6.42</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8129" levels="1" name="Augment Option - Fire Resistance">
+	<skill id="8129" toLevel="1" name="Augment Option - Fire Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">6.42</add>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8130" levels="1" name="Augment Option - Water Resistance">
+	<skill id="8130" toLevel="1" name="Augment Option - Water Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">6.42</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8131" levels="1" name="Augment Option - Wind Resistance">
+	<skill id="8131" toLevel="1" name="Augment Option - Wind Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">6.42</add>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8132" levels="1" name="Augment Option - Earth Resistance">
+	<skill id="8132" toLevel="1" name="Augment Option - Earth Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">6.42</add>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8133" levels="1" name="Augment Option - Divine Attack">
+	<skill id="8133" toLevel="1" name="Augment Option - Divine Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyPower">6.42</add>
+			<effect name="StatModify">
+				<stat>holyPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8134" levels="1" name="Augment Option - Dark Attack">
+	<skill id="8134" toLevel="1" name="Augment Option - Dark Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkPower">6.42</add>
+			<effect name="StatModify">
+				<stat>darkPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8135" levels="1" name="Augment Option - Fire Attack">
+	<skill id="8135" toLevel="1" name="Augment Option - Fire Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="firePower">6.42</add>
+			<effect name="StatModify">
+				<stat>firePower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8136" levels="1" name="Augment Option - Water Attack">
+	<skill id="8136" toLevel="1" name="Augment Option - Water Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterPower">6.42</add>
+			<effect name="StatModify">
+				<stat>waterPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8137" levels="1" name="Augment Option - Wind Attack">
+	<skill id="8137" toLevel="1" name="Augment Option - Wind Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windPower">6.42</add>
+			<effect name="StatModify">
+				<stat>windPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8138" levels="1" name="Augment Option - Earth Attack">
+	<skill id="8138" toLevel="1" name="Augment Option - Earth Attack">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthPower">6.42</add>
+			<effect name="StatModify">
+				<stat>earthPower</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8139" levels="1" name="Augment Option - Divine Resistance">
+	<skill id="8139" toLevel="1" name="Augment Option - Divine Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">6.42</add>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8140" levels="1" name="Augment Option - Dark Resistance">
+	<skill id="8140" toLevel="1" name="Augment Option - Dark Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">6.42</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8141" levels="1" name="Augment Option - Fire Resistance">
+	<skill id="8141" toLevel="1" name="Augment Option - Fire Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">6.42</add>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8142" levels="1" name="Augment Option - Water Resistance">
+	<skill id="8142" toLevel="1" name="Augment Option - Water Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">6.42</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8143" levels="1" name="Augment Option - Wind Resistance">
+	<skill id="8143" toLevel="1" name="Augment Option - Wind Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">6.42</add>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8144" levels="1" name="Augment Option - Earth Resistance">
+	<skill id="8144" toLevel="1" name="Augment Option - Earth Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">6.42</add>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>6.42</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8145" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8145" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -552,7 +642,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8146" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8146" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -564,7 +654,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8147" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8147" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -576,7 +666,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8148" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8148" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -588,7 +678,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8149" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8149" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -600,7 +690,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8150" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8150" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -612,7 +702,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8151" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8151" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -624,7 +714,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8152" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8152" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -636,7 +726,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8153" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8153" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -648,7 +738,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8154" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8154" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -660,7 +750,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8155" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8155" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -672,7 +762,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8156" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8156" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -684,7 +774,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8157" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8157" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -696,7 +786,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8158" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8158" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -708,7 +798,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8159" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8159" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -720,7 +810,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8160" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8160" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -732,7 +822,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8161" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8161" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -744,7 +834,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8162" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8162" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -756,7 +846,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8163" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8163" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -768,7 +858,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8164" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8164" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -780,7 +870,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8165" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8165" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -792,7 +882,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8166" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8166" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -804,7 +894,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8167" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8167" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -816,7 +906,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8168" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8168" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -828,7 +918,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8169" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8169" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -840,7 +930,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8170" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8170" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -852,7 +942,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8171" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8171" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -864,7 +954,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8172" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8172" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -876,7 +966,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8173" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8173" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -888,7 +978,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8174" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8174" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -900,7 +990,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8175" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8175" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -912,7 +1002,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8176" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8176" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -924,7 +1014,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8177" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8177" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -936,7 +1026,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8178" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8178" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -948,7 +1038,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8179" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8179" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -960,7 +1050,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8180" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8180" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -972,7 +1062,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8181" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8181" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -984,7 +1074,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8182" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8182" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -996,7 +1086,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8183" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8183" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1008,7 +1098,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8184" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8184" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1020,7 +1110,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8185" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8185" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1032,7 +1122,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8186" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8186" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1044,7 +1134,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8187" levels="1" name="Augment Option - Stun Resistance">
+	<skill id="8187" toLevel="1" name="Augment Option - Stun Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1056,7 +1146,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8188" levels="1" name="Augment Option - Bleed Resistance">
+	<skill id="8188" toLevel="1" name="Augment Option - Bleed Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1068,7 +1158,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8189" levels="1" name="Augment Option - Poison Resistance">
+	<skill id="8189" toLevel="1" name="Augment Option - Poison Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1080,7 +1170,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8190" levels="1" name="Augment Option - Sleep Resistance">
+	<skill id="8190" toLevel="1" name="Augment Option - Sleep Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1092,7 +1182,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8191" levels="1" name="Augment Option - Paralysis Resistance">
+	<skill id="8191" toLevel="1" name="Augment Option - Paralysis Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1104,7 +1194,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8192" levels="1" name="Augment Option - Mental Attack Resistance">
+	<skill id="8192" toLevel="1" name="Augment Option - Mental Attack Resistance">
 		<!-- Accessory that contains special power. -->
 		<icon>icon.skill4416_dwarf</icon>
 		<operateType>P</operateType>
@@ -1116,7 +1206,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8193" levels="1" name="Heavy Armor of Nightmare Set - PvP">
+	<skill id="8193" toLevel="1" name="Heavy Armor of Nightmare Set - PvP">
 		<!-- Increases Resistance to sleep/hold attacks and P. Atk. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. CON+2, DEX-2 -->
 		<icon>icon.armor_t80_ul_i00</icon>
 		<operateType>P</operateType>
@@ -1131,19 +1221,35 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
 				<HOLD>70</HOLD>
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk. +4% -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8194" levels="1" name="Heavy Majestic Plate Armor Set - PvP">
+	<skill id="8194" toLevel="1" name="Heavy Majestic Plate Armor Set - PvP">
 		<!-- Increases Resistance to shock attacks and P. Atk./Accuracy. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. STR+2. CON-2 -->
 		<icon>icon.armor_t83_ul_i00</icon>
 		<operateType>P</operateType>
@@ -1158,19 +1264,39 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk. +4% -->
-				<add stat="accCombat">3.1</add> <!-- Accuracy +3 -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>3.1</amount> <!-- Accuracy +3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8195" levels="1" name="Light Nightmarish Leather Armor Set - PvP">
+	<skill id="8195" toLevel="1" name="Light Nightmarish Leather Armor Set - PvP">
 		<!-- Increases Resistance to sleep/hold attacks and M. Def. A portion of the damage inflicted on the enemy is used to recover one's own HP. Excludes damage caused by skills and long-range attacks. Decreases damage received during PvP and has a chance to cancel the opponent's target when under attack. DEX+1, CON-1 -->
 		<icon>icon.armor_t81_ul_i00</icon>
 		<operateType>P</operateType>
@@ -1185,20 +1311,40 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
 				<HOLD>70</HOLD>
-				<mul stat="mDef">1.04</mul> <!-- M. Def. +4% -->
-				<add stat="absorbDam">3</add> <!-- absorb 3% HP from damage inflicted on enemies -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>4</amount> <!-- M. Def. +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>3</amount> <!-- absorb 3% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8196" levels="1" name="Light Majestic Leather Armor Set - PvP">
+	<skill id="8196" toLevel="1" name="Light Majestic Leather Armor Set - PvP">
 		<!-- Increases Resistance to shock attacks, P. Atk. of bows and crossbows, Max MP, and weight limit. Decreases damage received during PvP and has a chance to cancel the opponent's target when under attack. DEX+1, CON-1 -->
 		<icon>icon.armor_t84_ul_i00</icon>
 		<operateType>P</operateType>
@@ -1213,23 +1359,50 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="pAtk">
-					<value>1.08</value> <!-- Archery P. Atk. +8% -->
-					<using kind="BOW,CROSSBOW" />
-				</mul>
-				<add stat="maxMp">240</add> <!-- MP +240 -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>240</amount> <!-- MP +240 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">8</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8197" levels="1" name="Nightmare Robe Set - PvP">
+	<skill id="8197" toLevel="1" name="Nightmare Robe Set - PvP">
 		<!-- Increases Resistance to sleep/hold attacks and MP regeneration/M. Atk. Decreases damage received during PvP, and has a chance to decrease the opponent's critical rate and Critical Damage when under attack. INT+2, WIT-2 -->
 		<icon>icon.armor_t82_ul_i00</icon>
 		<operateType>P</operateType>
@@ -1249,15 +1422,35 @@
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
 				<HOLD>70</HOLD>
-				<mul stat="regMp">1.04</mul> <!-- MP Regeneration +4% -->
-				<mul stat="mAtk">1.08</mul> <!-- M. Atk. +8% -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>4</amount> <!-- MP Regeneration +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8</amount> <!-- M. Atk. +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8198" levels="1" name="Majestic Robe Set - PvP">
+	<skill id="8198" toLevel="1" name="Majestic Robe Set - PvP">
 		<!-- Increases Resistance to shock attacks and increases Max MP, Casting Spd., and MP Recovery Bonus. Decreases damage received during PvP, and decreases Critical Rate and Critical Damage at a certain rate when under attack. MEN+1, INT-1 -->
 		<icon>icon.armor_t85_ul_i00</icon>
 		<operateType>P</operateType>
@@ -1276,16 +1469,40 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<add stat="maxMp">240</add> <!-- MP +240 -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<mul stat="regMp">1.08</mul> <!-- MP Regeneration +8% -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>240</amount> <!-- MP +240 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>8</amount> <!-- MP Regeneration +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8199" levels="1" name="Heavy Imperial Crusader Breastplate Set - PvP">
+	<skill id="8199" toLevel="1" name="Heavy Imperial Crusader Breastplate Set - PvP">
 		<!-- Increases Resistance to sleep/hold attacks and Max HP/P. Def. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. STR+2, DEX-2 -->
 		<icon>icon.armor_t88_u_i00</icon>
 		<operateType>P</operateType>
@@ -1300,16 +1517,36 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>70</SLEEP>
 				<HOLD>70</HOLD>
-				<add stat="maxHp">445</add> <!-- Maximum HP +445 -->
-				<mul stat="pDef">1.08</mul> <!-- P Def. +8% -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>445</amount> <!-- Maximum HP +445 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>8</amount> <!-- P Def. +8% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to a {@code Player} who is waiting to enter an instance.<br>
+ * It informs the client about the current status of the {@code Instance} queue.
  * @author Mobius
  */
 public class ExInzoneWaiting extends ServerPacket
@@ -40,10 +42,24 @@ public class ExInzoneWaiting extends ServerPacket
 	private final Map<Integer, Long> _instanceTimes;
 	private final boolean _hide;
 	
+	/**
+	 * Creates a new {@code ExInzoneWaiting} packet for a specific player.<br>
+	 * It captures the current instance template ID and all associated instance times.
+	 * @param player The {@code Player} object to retrieve data from.
+	 * @param hide A boolean flag indicating whether to hide certain information.
+	 */
 	public ExInzoneWaiting(Player player, boolean hide)
 	{
 		final Instance instance = InstanceManager.getInstance().getPlayerInstance(player, false);
-		_currentTemplateId = ((instance != null) && (instance.getTemplateId() >= 0)) ? instance.getTemplateId() : -1;
+		if (instance != null)
+		{
+			final int templateId = instance.getTemplateId();
+			_currentTemplateId = (templateId >= 0) ? templateId : -1;
+		}
+		else
+		{
+			_currentTemplateId = -1;
+		}
 		_instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player);
 		_hide = hide;
 	}

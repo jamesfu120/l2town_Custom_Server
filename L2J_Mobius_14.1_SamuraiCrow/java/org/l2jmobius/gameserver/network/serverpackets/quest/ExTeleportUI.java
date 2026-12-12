@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the display of the special teleport user interface.<br>
+ * It is used to send UI data to the client for specific quest-related teleports.
  * @author Mobius
  */
 public class ExTeleportUI extends ServerPacket
@@ -33,6 +35,10 @@ public class ExTeleportUI extends ServerPacket
 	/** Discount in percent the client applies to every teleport price; ExRequestTeleport charges the same. */
 	public static final int PRICE_RATIO = 1;
 	
+	/**
+	 * Creates a new instance of the {@code ExTeleportUI} packet.<br>
+	 * This packet is used to send teleport interface data to the client.
+	 */
 	public ExTeleportUI()
 	{
 	}

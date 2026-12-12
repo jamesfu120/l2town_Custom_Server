@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to communicate the result of a shape-shifting action.<br>
+ * It informs the player whether their transformation was successful or failed.
  * @author UnAfraid
  */
 public class ExShapeShiftingResult extends ServerPacket
@@ -37,6 +39,13 @@ public class ExShapeShiftingResult extends ServerPacket
 	private final int _targetItemId;
 	private final int _extractItemId;
 	
+	/**
+	 * Creates a new {@code ExShapeShiftingResult} packet.<br>
+	 * This constructor initializes the result status and item IDs.
+	 * @param result The outcome of the shape shifting action.
+	 * @param targetItemId The ID of the target item involved in the process.
+	 * @param extractItemId The ID of the extracted item from the process.
+	 */
 	public ExShapeShiftingResult(int result, int targetItemId, int extractItemId)
 	{
 		_result = result;

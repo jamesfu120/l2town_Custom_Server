@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send the reward icon data for an expanded monster book.<br>
+ * It allows the client to display the correct visual representation of a reward.
  * @author Mobius
  */
 public class ExMonsterBookRewardIcon extends ServerPacket

@@ -940,23 +940,24 @@
 			<skill id="39785" level="1" /> <!-- Anniversary Scroll: Enchant Master Yogi's Staff -->
 		</skills>
 	</item>
-	<item id="82241" name="Master Yogi's Staff" additionalName="Event" type="Weapon">
-		<!-- For Master Yogi's Staff. Can be used in mass enchantment for quick effect. You can buy it from the event NPC Amora in any town. -->
-		<set name="icon" val="icon.yogi_scroll_of_enchant_weapon_grade_i00" />
+	<item id="82242" name="Master Yogi's Staff" additionalName="Event" type="Weapon">
+		<!-- Staff for trying your luck. You can make Blue/ Red/ Golden Lamp using +5,+8/ +12,+15/ +18,+20 Master Yogi's Staff respectively. You can buy +0 Master Yogi's Staff from the event NPC Amora in any town. <Enchanting>. Scroll: Enchant Master Yogi's Weapon -->
+		<set name="icon" val="icon.yogi_stick_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BLUNT" />
 		<set name="crystal_type" val="EVENT" />
 		<set name="material" val="WOOD" />
 		<set name="is_sellable" val="false" />
+		<set name="enchant_enabled" val="true" />
 		<stats>
+			<stat type="pAtk">11</stat>
+			<stat type="mAtk">12</stat>
+			<stat type="pAtkSpd">325</stat>
 			<stat type="accCombat">8</stat>
 			<stat type="critRate">6</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
-		<skills>
-			<skill id="39785" level="1" /> <!-- Anniversary Scroll: Enchant Master Yogi's Staff -->
-		</skills>
 	</item>
 	<item id="82243" name="Antharas' Reward Box" type="EtcItem">
 		<!-- A reward from Bellra for defeating Antharas in a command channel. Double-click to obtain rare items. -->

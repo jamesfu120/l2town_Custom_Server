@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to hide the Game Master status from a specific client.<br>
+ * It allows for administrative actions to be performed without being visible to other players.
  * @author Kerberos
  */
 public class GMHide extends ServerPacket
@@ -28,7 +30,9 @@ public class GMHide extends ServerPacket
 	private final int _mode;
 	
 	/**
-	 * @param mode (0 = display windows, 1 = hide windows)
+	 * Creates a new {@code GMHide} packet.<br>
+	 * This packet is used to toggle the visibility of windows for Game Masters.
+	 * @param mode The display mode where {@code 0} shows windows and {@code 1} hides them.
 	 */
 	public GMHide(int mode)
 	{

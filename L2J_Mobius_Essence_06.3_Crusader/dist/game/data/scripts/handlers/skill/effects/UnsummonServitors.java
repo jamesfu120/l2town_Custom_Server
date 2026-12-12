@@ -23,21 +23,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Unsummon my servitors effect implementation.
+ * Handles the logic for unsummoning a player's servitors.<br>
+ * This {@code UnsummonServitors} class manages the removal of active summons.
  * @author Nik
  */
 public class UnsummonServitors extends AbstractEffect
 {
+	/**
+	 * This constructor initializes the {@code UnsummonServitors} effect.<br>
+	 * It uses the provided {@code StatSet} to configure the effect properties.
+	 * @param params The {@code StatSet} containing the necessary parameters for this effect.
+	 */
 	public UnsummonServitors(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for unsummoning servitors.<br>
+	 * This method stops all actions and effects on the effector's servitors.<br>
+	 * It then removes them from the owner.
+	 * @param effector The {@code Creature} who owns the servitors.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

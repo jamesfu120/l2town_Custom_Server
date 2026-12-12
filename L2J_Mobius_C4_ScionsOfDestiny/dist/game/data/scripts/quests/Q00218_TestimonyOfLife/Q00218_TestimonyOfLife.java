@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Testimony Of Life (218)
+ */
 public class Q00218_TestimonyOfLife extends Quest
 {
 	// NPCs
@@ -105,34 +108,48 @@ public class Q00218_TestimonyOfLife extends Quest
 		{
 			case "30460-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 37) || (player.getPlayerClass().level() != 1))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, CARDIEN_LETTER, 1);
-				if (!player.getVariables().getBoolean("secondClassChange37", false))
-				{
-					htmltext = "30460-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_37.get(player.getRace().ordinal()));
-					player.getVariables().set("secondClassChange37", true);
-				}
 				break;
 			}
 			case "30154-07.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, CARDIEN_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, CARDIEN_LETTER, 1);
+				takeItems(player, CARDIEN_LETTER, -1);
 				giveItems(player, HIERARCH_LETTER, 1);
 				giveItems(player, MOONFLOWER_CHARM, 1);
 				break;
 			}
 			case "30371-03.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, HIERARCH_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, HIERARCH_LETTER, 1);
+				takeItems(player, HIERARCH_LETTER, -1);
 				giveItems(player, GRAIL_DIAGRAM, 1);
 				break;
 			}
 			case "30371-11.htm":
 			{
-				takeItems(player, STARDUST, 1);
+				if (!st.isStarted() || !hasQuestItems(player, STARDUST))
+				{
+					break;
+				}
+				
+				takeItems(player, STARDUST, -1);
 				if (player.getLevel() < 38)
 				{
 					htmltext = "30371-10.htm";
@@ -148,15 +165,25 @@ public class Q00218_TestimonyOfLife extends Quest
 			}
 			case "30300-06.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, GRAIL_DIAGRAM))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, GRAIL_DIAGRAM, 1);
+				takeItems(player, GRAIL_DIAGRAM, -1);
 				giveItems(player, PUSHKIN_LIST, 1);
 				break;
 			}
 			case "30300-10.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, PUSHKIN_LIST))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, PUSHKIN_LIST, 1);
+				takeItems(player, PUSHKIN_LIST, -1);
 				takeItems(player, ANT_SOLDIER_ACID, -1);
 				takeItems(player, PURE_MITHRIL_ORE, -1);
 				takeItems(player, WYRM_TALON, -1);
@@ -165,23 +192,38 @@ public class Q00218_TestimonyOfLife extends Quest
 			}
 			case "30419-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, THALIA_LETTER_1))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
-				takeItems(player, THALIA_LETTER_1, 1);
+				takeItems(player, THALIA_LETTER_1, -1);
 				giveItems(player, ARKENIA_CONTRACT, 1);
 				giveItems(player, ARKENIA_INSTRUCTIONS, 1);
 				break;
 			}
 			case "30375-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ARKENIA_INSTRUCTIONS))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
-				takeItems(player, ARKENIA_INSTRUCTIONS, 1);
+				takeItems(player, ARKENIA_INSTRUCTIONS, -1);
 				giveItems(player, ADONIUS_LIST, 1);
 				break;
 			}
 			case "30655-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, THALIA_LETTER_2))
+				{
+					break;
+				}
+				
 				st.setCond(15, true);
-				takeItems(player, THALIA_LETTER_2, 1);
+				takeItems(player, THALIA_LETTER_2, -1);
 				giveItems(player, ISAEL_INSTRUCTIONS, 1);
 				break;
 			}
@@ -233,8 +275,8 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							htmltext = "30154-09.htm";
 							st.setCond(21, true);
-							takeItems(player, MOONFLOWER_CHARM, 1);
-							takeItems(player, WATER_OF_LIFE, 1);
+							takeItems(player, MOONFLOWER_CHARM, -1);
+							takeItems(player, WATER_OF_LIFE, -1);
 							giveItems(player, CAMOMILE_CHARM, 1);
 						}
 						else if (cond == 21)
@@ -285,7 +327,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							htmltext = "30371-06.htm";
 							st.setCond(7, true);
-							takeItems(player, PURE_MITHRIL_CUP, 1);
+							takeItems(player, PURE_MITHRIL_CUP, -1);
 							giveItems(player, THALIA_LETTER_1, 1);
 						}
 						else if (cond == 7)
@@ -310,7 +352,7 @@ public class Q00218_TestimonyOfLife extends Quest
 							{
 								htmltext = "30371-13.htm";
 								st.setCond(14, true);
-								takeItems(player, THALIA_INSTRUCTIONS, 1);
+								takeItems(player, THALIA_INSTRUCTIONS, -1);
 								giveItems(player, THALIA_LETTER_2, 1);
 							}
 						}
@@ -326,7 +368,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							htmltext = "30371-16.htm";
 							st.setCond(18, true);
-							takeItems(player, ISAEL_LETTER, 1);
+							takeItems(player, ISAEL_LETTER, -1);
 							giveItems(player, GRAIL_OF_PURITY, 1);
 						}
 						else if (cond == 18)
@@ -337,7 +379,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							htmltext = "30371-18.htm";
 							st.setCond(20, true);
-							takeItems(player, TEARS_OF_UNICORN, 1);
+							takeItems(player, TEARS_OF_UNICORN, -1);
 							giveItems(player, WATER_OF_LIFE, 1);
 						}
 						else if (cond > 19)
@@ -360,7 +402,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							htmltext = "30375-04.htm";
 							st.setCond(11, true);
-							takeItems(player, ADONIUS_LIST, 1);
+							takeItems(player, ADONIUS_LIST, -1);
 							takeItems(player, HARPY_DOWN, -1);
 							takeItems(player, SPIDER_ICHOR, -1);
 							giveItems(player, ANDARIEL_SCRIPTURE_COPY, 1);
@@ -389,8 +431,8 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							htmltext = "30419-06.htm";
 							st.setCond(12, true);
-							takeItems(player, ANDARIEL_SCRIPTURE_COPY, 1);
-							takeItems(player, ARKENIA_CONTRACT, 1);
+							takeItems(player, ANDARIEL_SCRIPTURE_COPY, -1);
+							takeItems(player, ARKENIA_CONTRACT, -1);
 							giveItems(player, STARDUST, 1);
 						}
 						else if (cond == 12)
@@ -416,9 +458,10 @@ public class Q00218_TestimonyOfLife extends Quest
 						else if (cond == 21)
 						{
 							htmltext = "30460-07.htm";
-							takeItems(player, CAMOMILE_CHARM, 1);
+							takeItems(player, CAMOMILE_CHARM, -1);
 							giveItems(player, MARK_OF_LIFE, 1);
 							addExpAndSp(player, 104591, 11250);
+							giveItems(player, DIMENSIONAL_DIAMOND, 16);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -446,7 +489,7 @@ public class Q00218_TestimonyOfLife extends Quest
 									takeItems(player, itemId, 1);
 								}
 								
-								takeItems(player, ISAEL_INSTRUCTIONS, 1);
+								takeItems(player, ISAEL_INSTRUCTIONS, -1);
 								giveItems(player, ISAEL_LETTER, 1);
 								giveItems(player, TALINS_SPEAR, 1);
 							}
@@ -465,7 +508,6 @@ public class Q00218_TestimonyOfLife extends Quest
 						}
 						break;
 					}
-					
 				}
 				break;
 			}
@@ -579,7 +621,7 @@ public class Q00218_TestimonyOfLife extends Quest
 				if (st.isCond(18) && (player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_RHAND) == TALINS_SPEAR))
 				{
 					st.setCond(19, true);
-					takeItems(player, GRAIL_OF_PURITY, 1);
+					takeItems(player, GRAIL_OF_PURITY, -1);
 					takeItems(player, TALINS_SPEAR, 1);
 					giveItems(player, TEARS_OF_UNICORN, 1);
 				}

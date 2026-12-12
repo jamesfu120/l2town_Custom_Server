@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Champion (223)
+ */
 public class Q00223_TestOfTheChampion extends Quest
 {
 	// NPCs
@@ -74,7 +77,6 @@ public class Q00223_TestOfTheChampion extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_CHAMPION = 3276;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00223_TestOfTheChampion()
 	{
@@ -82,7 +84,7 @@ public class Q00223_TestOfTheChampion extends Quest
 		registerQuestItems(MASON_LETTER, MEDUSA_VENOM, WINDSUS_BILE, WHITE_ROSE_INSIGNIA, HARPY_EGG, GROOT_LETTER, MOUEN_LETTER, ASCALON_LETTER_1, IRON_ROSE_RING, BLOODY_AXE_HEAD, ASCALON_LETTER_2, ASCALON_LETTER_3, MOUEN_ORDER_1, ROAD_RATMAN_HEAD, MOUEN_ORDER_2, LETO_LIZARDMAN_FANG);
 		addStartNpc(ASCALON);
 		addTalkId(ASCALON, GROOT, MOUEN, MASON);
-		addAttackId(HARPY, ROAD_SCAVENGER);
+		addAttackId(HARPY, ROAD_SCAVENGER, BLOODY_AXE_ELITE);
 		addKillId(HARPY, MEDUSA, HARPY_MATRIARCH, ROAD_COLLECTOR, ROAD_SCAVENGER, WINDSUS, LETO_LIZARDMAN, LETO_LIZARDMAN_ARCHER, LETO_LIZARDMAN_SOLDIER, LETO_LIZARDMAN_WARRIOR, LETO_LIZARDMAN_SHAMAN, LETO_LIZARDMAN_OVERLORD, BLOODY_AXE_ELITE);
 	}
 	
@@ -100,56 +102,85 @@ public class Q00223_TestOfTheChampion extends Quest
 		{
 			case "30624-06.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ASCALON_LETTER_1, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30624-06a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30624-10.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, MASON_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, MASON_LETTER, 1);
+				takeItems(player, MASON_LETTER, -1);
 				giveItems(player, ASCALON_LETTER_2, 1);
 				break;
 			}
 			case "30624-14.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, GROOT_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
-				takeItems(player, GROOT_LETTER, 1);
+				takeItems(player, GROOT_LETTER, -1);
 				giveItems(player, ASCALON_LETTER_3, 1);
 				break;
 			}
 			case "30625-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, ASCALON_LETTER_1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, ASCALON_LETTER_1, 1);
+				takeItems(player, ASCALON_LETTER_1, -1);
 				giveItems(player, IRON_ROSE_RING, 1);
 				break;
 			}
 			case "30093-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, ASCALON_LETTER_2))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, ASCALON_LETTER_2, 1);
+				takeItems(player, ASCALON_LETTER_2, -1);
 				giveItems(player, WHITE_ROSE_INSIGNIA, 1);
 				break;
 			}
 			case "30196-03.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, ASCALON_LETTER_3))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, ASCALON_LETTER_3, 1);
+				takeItems(player, ASCALON_LETTER_3, -1);
 				giveItems(player, MOUEN_ORDER_1, 1);
 				break;
 			}
 			case "30196-06.htm":
 			{
+				if (!st.isCond(11) || !hasQuestItems(player, MOUEN_ORDER_1, ROAD_RATMAN_HEAD))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
-				takeItems(player, MOUEN_ORDER_1, 1);
-				takeItems(player, ROAD_RATMAN_HEAD, -1);
+				takeItems(player, MOUEN_ORDER_1, -1);
+				takeItems(player, ROAD_RATMAN_HEAD, 1);
 				giveItems(player, MOUEN_ORDER_2, 1);
 				break;
 			}
@@ -225,7 +256,7 @@ public class Q00223_TestOfTheChampion extends Quest
 						else if (cond == 14)
 						{
 							htmltext = "30624-17.htm";
-							takeItems(player, MOUEN_LETTER, 1);
+							takeItems(player, MOUEN_LETTER, -1);
 							giveItems(player, MARK_OF_CHAMPION, 1);
 							addExpAndSp(player, 117454, 25000);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -248,7 +279,7 @@ public class Q00223_TestOfTheChampion extends Quest
 							htmltext = "30625-05.htm";
 							st.setCond(4, true);
 							takeItems(player, BLOODY_AXE_HEAD, -1);
-							takeItems(player, IRON_ROSE_RING, 1);
+							takeItems(player, IRON_ROSE_RING, -1);
 							giveItems(player, MASON_LETTER, 1);
 						}
 						else if (cond == 4)
@@ -275,7 +306,7 @@ public class Q00223_TestOfTheChampion extends Quest
 						{
 							htmltext = "30093-04.htm";
 							st.setCond(8, true);
-							takeItems(player, WHITE_ROSE_INSIGNIA, 1);
+							takeItems(player, WHITE_ROSE_INSIGNIA, -1);
 							takeItems(player, HARPY_EGG, -1);
 							takeItems(player, MEDUSA_VENOM, -1);
 							takeItems(player, WINDSUS_BILE, -1);
@@ -314,7 +345,7 @@ public class Q00223_TestOfTheChampion extends Quest
 							htmltext = "30196-08.htm";
 							st.setCond(14, true);
 							takeItems(player, LETO_LIZARDMAN_FANG, -1);
-							takeItems(player, MOUEN_ORDER_2, 1);
+							takeItems(player, MOUEN_ORDER_2, -1);
 							giveItems(player, MOUEN_LETTER, 1);
 						}
 						else if (cond > 13)
@@ -347,6 +378,23 @@ public class Q00223_TestOfTheChampion extends Quest
 		
 		switch (npc.getId())
 		{
+			case BLOODY_AXE_ELITE: // Possibility to call another Bloody Axe Elite on the first hit.
+			{
+				if (st.isCond(2) && !npc.isScriptValue(1))
+				{
+					if (getRandomBoolean())
+					{
+						final Creature originalKiller = isPet ? attacker.getSummon() : attacker;
+						final Attackable elite = addSpawn(BLOODY_AXE_ELITE, npc, true, 0).asAttackable();
+						elite.setRunning();
+						elite.addDamageHate(originalKiller, 0, 999);
+						elite.getAI().setIntentionAttack(originalKiller);
+					}
+					
+					npc.setScriptValue(1);
+				}
+				break;
+			}
 			case HARPY: // Possibility to spawn an HARPY _MATRIARCH.
 			{
 				if (st.isCond(6) && getRandomBoolean() && !npc.isScriptValue(1))
@@ -423,7 +471,7 @@ public class Q00223_TestOfTheChampion extends Quest
 				if (st.isCond(6) && getRandomBoolean() && (getQuestItemsCount(player, HARPY_EGG) < 30))
 				{
 					giveItems(player, HARPY_EGG, 1);
-					if ((getQuestItemsCount(player, HARPY_EGG) >= 30) && (getQuestItemsCount(player, MEDUSA_VENOM) == 30) && (getQuestItemsCount(player, WINDSUS_BILE) == 30))
+					if ((getQuestItemsCount(player, HARPY_EGG) >= 30) && (getQuestItemsCount(player, MEDUSA_VENOM) >= 30) && (getQuestItemsCount(player, WINDSUS_BILE) >= 30))
 					{
 						st.setCond(7, true);
 					}
@@ -439,7 +487,7 @@ public class Q00223_TestOfTheChampion extends Quest
 				if (st.isCond(6) && getRandomBoolean() && (getQuestItemsCount(player, MEDUSA_VENOM) < 30))
 				{
 					giveItems(player, MEDUSA_VENOM, 1);
-					if ((getQuestItemsCount(player, MEDUSA_VENOM) >= 30) && (getQuestItemsCount(player, HARPY_EGG) == 30) && (getQuestItemsCount(player, WINDSUS_BILE) == 30))
+					if ((getQuestItemsCount(player, MEDUSA_VENOM) >= 30) && (getQuestItemsCount(player, HARPY_EGG) >= 30) && (getQuestItemsCount(player, WINDSUS_BILE) >= 30))
 					{
 						st.setCond(7, true);
 					}
@@ -455,7 +503,7 @@ public class Q00223_TestOfTheChampion extends Quest
 				if (st.isCond(6) && getRandomBoolean() && (getQuestItemsCount(player, WINDSUS_BILE) < 30))
 				{
 					giveItems(player, WINDSUS_BILE, 1);
-					if ((getQuestItemsCount(player, WINDSUS_BILE) >= 30) && (getQuestItemsCount(player, HARPY_EGG) == 30) && (getQuestItemsCount(player, MEDUSA_VENOM) == 30))
+					if ((getQuestItemsCount(player, WINDSUS_BILE) >= 30) && (getQuestItemsCount(player, HARPY_EGG) >= 30) && (getQuestItemsCount(player, MEDUSA_VENOM) >= 30))
 					{
 						st.setCond(7, true);
 					}
@@ -492,7 +540,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (st.isCond(12) && (getQuestItemsCount(player, LETO_LIZARDMAN_FANG) < 100) && (getRandom(1000000) < (500000 + (100000 * (npcId - 20577)))))
 				{
-					giveItems(player, LETO_LIZARDMAN_FANG, 1);
+					giveItems(player, ROAD_RATMAN_HEAD, 1);
 					if (getQuestItemsCount(player, LETO_LIZARDMAN_FANG) >= 100)
 					{
 						st.setCond(13, true);

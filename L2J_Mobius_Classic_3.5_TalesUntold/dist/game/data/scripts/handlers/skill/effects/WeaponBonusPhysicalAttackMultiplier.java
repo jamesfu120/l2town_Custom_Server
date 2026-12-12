@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a multiplier to the physical attack stat.<br>
+ * It allows for scaling weapon damage based on a percentage value.
  * @author Mobius
  */
 public class WeaponBonusPhysicalAttackMultiplier extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of the {@code WeaponBonusPhysicalAttackMultiplier} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the necessary parameters for this effect.
+	 */
 	public WeaponBonusPhysicalAttackMultiplier(StatSet params)
 	{
 		super(params, Stat.WEAPON_BONUS_PHYSICAL_ATTACK_MULTIPIER);

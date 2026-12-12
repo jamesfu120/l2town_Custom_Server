@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.mechanics.fishing;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Class for the Fishing Monsters object.
+ * Represents a monster entity used within the fishing mechanics.<br>
+ * This class handles the data and behavior of fish caught by players.
  * @author nonom
  */
 public class FishingMonster
@@ -33,6 +34,11 @@ public class FishingMonster
 	private final int _fishingMonsterId;
 	private final int _probability;
 	
+	/**
+	 * Creates a new {@code FishingMonster} instance.<br>
+	 * This constructor initializes the monster using values from a {@code StatSet}.
+	 * @param set The {@code StatSet} containing the required attributes.
+	 */
 	public FishingMonster(StatSet set)
 	{
 		_userMinLevel = set.getInt("userMinLevel");
@@ -42,7 +48,9 @@ public class FishingMonster
 	}
 	
 	/**
-	 * @return the minimum user level.
+	 * Retrieves the minimum level required for a user to interact with this monster.<br>
+	 * This value is stored in the {@code _userMinLevel} field.
+	 * @return The minimum level as an {@code int}.
 	 */
 	public int getUserMinLevel()
 	{
@@ -50,7 +58,9 @@ public class FishingMonster
 	}
 	
 	/**
-	 * @return the maximum user level.
+	 * Retrieves the maximum level required for this fishing monster.<br>
+	 * This value is used to check if a user can interact with the entity.
+	 * @return The maximum level as an {@code int}.
 	 */
 	public int getUserMaxLevel()
 	{
@@ -58,7 +68,9 @@ public class FishingMonster
 	}
 	
 	/**
-	 * @return the fishing monster Id.
+	 * Retrieves the unique identifier for the fishing monster.<br>
+	 * This ID is used to identify which monster is caught during a fishing action.
+	 * @return The {@code int} ID of the fishing monster.
 	 */
 	public int getFishingMonsterId()
 	{
@@ -66,7 +78,9 @@ public class FishingMonster
 	}
 	
 	/**
-	 * @return the probability.
+	 * Retrieves the chance of this monster appearing.<br>
+	 * The value is stored as an integer.
+	 * @return the current probability value.
 	 */
 	public int getProbability()
 	{

@@ -30,6 +30,7 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.ClanWarehouse;
 import org.l2jmobius.gameserver.entity.itemcontainer.ItemContainer;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerFreight;
 import org.l2jmobius.gameserver.entity.itemcontainer.PlayerWarehouse;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
@@ -39,7 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
- * @version $Revision: 1.2.2.1.2.4 $ $Date: 2005/03/29 23:15:16 $
+ * This packet sends the list of items that can be withdrawn from a warehouse to the client.<br>
+ * It is used to update the user interface when interacting with {@code ClanWarehouse} or {@code PlayerWarehouse}.
  */
 public class SendWareHouseWithDrawList extends ClientPacket
 {
@@ -97,6 +99,13 @@ public class SendWareHouseWithDrawList extends ClientPacket
 			return;
 		}
 		
+		// A clan warehouse is only reachable while the player belongs to that very clan.
+		if ((warehouse instanceof ClanWarehouse) && ((player.getClan() == null) || (player.getClan().getId() != warehouse.getOwnerId())))
+		{
+			player.setActiveWarehouse(null);
+			return;
+		}
+		
 		final Npc manager = player.getLastFolkNPC();
 		if (((manager == null) || !manager.isWarehouse() || !manager.canInteract(player)) && !player.isGM())
 		{
@@ -122,6 +131,21 @@ public class SendWareHouseWithDrawList extends ClientPacket
 		if (!PlayerConfig.ALT_GAME_KARMA_PLAYER_CAN_USE_WAREHOUSE && (player.getKarma() > 0))
 		{
 			return;
+		}
+		
+		// Freight packages are collected at the warehouse they were sent from.
+		if (warehouse instanceof PlayerFreight)
+		{
+			final int location = PlayerFreight.getFreightLocation(manager);
+			for (ItemHolder i : _items)
+			{
+				final Item item = warehouse.getItemByObjectId(i.getId());
+				if ((item != null) && !PlayerFreight.isCollectableAt(item, location))
+				{
+					player.sendPacket(SystemMessageId.THE_PACKAGE_THAT_ARRIVED_IS_IN_ANOTHER_WAREHOUSE);
+					return;
+				}
+			}
 		}
 		
 		if (PlayerConfig.ALT_MEMBERS_CAN_WITHDRAW_FROM_CLANWH)

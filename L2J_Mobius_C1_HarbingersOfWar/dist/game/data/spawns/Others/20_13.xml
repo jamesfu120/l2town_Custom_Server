@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="rion_t20_13_001">
+		<territories>
+			<territory name="rion_t20_13_001" minZ="-3448" maxZ="-2248">
+				<node x="252" y="-133644" />
+				<node x="8360" y="-132800" />
+				<node x="9432" y="-131352" />
+				<node x="176" y="-131360" />
+			</territory>
+		</territories>
+		<npc id="20143" count="9" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="9" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="9" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_13_002">
+		<territories>
+			<territory name="rion_t20_13_002" minZ="-1272" maxZ="-372">
+				<node x="7716" y="-138436" />
+				<node x="10452" y="-136140" />
+				<node x="8764" y="-134760" />
+				<node x="5340" y="-135256" />
+				<node x="6256" y="-137512" />
+			</territory>
+		</territories>
+		<npc id="20143" count="7" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="7" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="7" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_13_003">
+		<territories>
+			<territory name="rion_t20_13_003" minZ="-1928" maxZ="-1078">
+				<node x="10992" y="-135132" />
+				<node x="12372" y="-135076" />
+				<node x="14204" y="-131388" />
+				<node x="10796" y="-131464" />
+				<node x="9276" y="-134068" />
+			</territory>
+		</territories>
+		<npc id="20143" count="7" respawnTime="15sec" /> <!-- Grizzly -->
+		<npc id="20333" count="7" respawnTime="15sec" /> <!-- Greystone Golem -->
+		<npc id="20428" count="7" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+	</spawn>
+	<spawn name="rion_t20_13_004">
+		<territories>
+			<territory name="rion_t20_13_004" minZ="-1892" maxZ="-692">
+				<node x="14640" y="-138080" />
+				<node x="15816" y="-138192" />
+				<node x="18508" y="-135324" />
+				<node x="16076" y="-134756" />
+				<node x="14788" y="-135196" />
+				<node x="12892" y="-137140" />
+			</territory>
+		</territories>
+		<npc id="20364" count="8" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="7" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_13_005">
+		<territories>
+			<territory name="rion_t20_13_005" minZ="-1888" maxZ="-1088">
+				<node x="19796" y="-132792" />
+				<node x="22504" y="-132144" />
+				<node x="22440" y="-131416" />
+				<node x="18620" y="-131452" />
+				<node x="18432" y="-132368" />
+			</territory>
+		</territories>
+		<npc id="20474" count="2" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20476" count="4" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="2" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_13_006">
+		<territories>
+			<territory name="rion_t20_13_006" minZ="-1908" maxZ="-1508">
+				<node x="10096" y="-141852" />
+				<node x="10896" y="-142592" />
+				<node x="13404" y="-142056" />
+				<node x="15244" y="-140060" />
+				<node x="12020" y="-137648" />
+				<node x="10112" y="-139972" />
+			</territory>
+		</territories>
+		<npc id="20428" count="8" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="7" respawnTime="15sec" /> <!-- Kasha Spider -->
+		<npc id="20479" count="7" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+</list>

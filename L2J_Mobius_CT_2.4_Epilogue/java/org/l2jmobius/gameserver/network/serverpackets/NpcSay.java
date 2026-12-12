@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This packet is used to send a chat message from an {@code Npc} to the client.<br>
+ * It handles the transmission of localized text or custom messages sent by non-player characters.
  * @author Kerberos, Mobius
  */
 public class NpcSay extends ServerPacket
@@ -36,6 +38,15 @@ public class NpcSay extends ServerPacket
 	private final int _npcId;
 	private final String _text;
 	
+	/**
+	 * Creates a new {@code NpcSay} packet for an NPC to speak.<br>
+	 * This constructor sets the message type and the raw text content.<br>
+	 * It also calculates the internal {@code npcId} by adding 1000000.
+	 * @param objectId The unique identifier of the object.
+	 * @param messageType The category of the chat message.
+	 * @param npcId The base ID for the NPC.
+	 * @param text The actual string content to be displayed.
+	 */
 	public NpcSay(int objectId, ChatType messageType, int npcId, String text)
 	{
 		_objectId = objectId;
@@ -44,6 +55,14 @@ public class NpcSay extends ServerPacket
 		_text = text;
 	}
 	
+	/**
+	 * Creates a new {@code NpcSay} packet for an NPC to speak.<br>
+	 * This method sets the message type and the specific text content.<br>
+	 * It automatically retrieves the object ID from the provided {@code Npc}.
+	 * @param npc The {@code Npc} entity that is speaking.
+	 * @param messageType The {@code ChatType} of the message.
+	 * @param text The string content to be displayed in the chat.
+	 */
 	public NpcSay(Npc npc, ChatType messageType, String text)
 	{
 		_objectId = npc.getObjectId();

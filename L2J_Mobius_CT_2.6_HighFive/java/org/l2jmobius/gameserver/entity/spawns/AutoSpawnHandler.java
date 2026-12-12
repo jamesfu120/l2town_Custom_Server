@@ -43,19 +43,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.managers.IdManager;
 
 /**
- * Auto Spawn handler.<br>
- * Allows spawning of a NPC object based on a timer.<br>
- * (From the official idea used for the Merchant and Blacksmith of Mammon)<br>
- * General Usage: - Call registerSpawn() with the parameters listed below.<br>
- * int npcId int[][] spawnPoints or specify NULL to add points later.<br>
- * int initialDelay (If < 0 = default value) int respawnDelay (If < 0 = default value)<br>
- * int despawnDelay (If < 0 = default value or if = 0, function disabled)<br>
- * spawnPoints is a standard two-dimensional int array containing X,Y and Z coordinates.<br>
- * The default respawn/despawn delays are currently every hour (as for Mammon on official servers).<br>
- * The resulting AutoSpawnInstance object represents the newly added spawn index.<br>
- * The internal methods of this object can be used to adjust random spawning, for instance a call to setRandomSpawn(1, true); would set the spawn at index 1 to be randomly rather than sequentially-based.<br>
- * Also they can be used to specify the number of NPC instances to spawn using setSpawnCount(), and broadcast a message to all users using setBroadcast().<br>
- * Random Spawning = OFF by default Broadcasting = OFF by default
+ * Manages the automated spawning of {@code Npc} objects based on a timer.<br>
+ * This handler allows for scheduled respawns and despawns at specific coordinates.<br>
+ * It provides functionality to configure initial delays, spawn counts, and random distribution.
  * @author Tempy
  */
 public class AutoSpawnHandler
@@ -71,16 +61,30 @@ public class AutoSpawnHandler
 	
 	protected boolean _activeState = true;
 	
+	/**
+	 * Initializes a new instance of the {@code AutoSpawnHandler}.<br>
+	 * This constructor calls {@code restoreSpawnData()} to load existing data.
+	 */
 	protected AutoSpawnHandler()
 	{
 		restoreSpawnData();
 	}
 	
+	/**
+	 * Returns the total number of registered spawns.<br>
+	 * This count includes all active and inactive spawn instances managed by this handler.
+	 * @return The size of the internal spawn list as an {@code int}.
+	 */
 	public int size()
 	{
 		return _registeredSpawns.size();
 	}
 	
+	/**
+	 * Refreshes the spawn data from the database.<br>
+	 * This method clears all current spawns and reloads them.<br>
+	 * It calls {@code unload()} before restoring the data.
+	 */
 	public void reload()
 	{
 		// unload
@@ -94,6 +98,11 @@ public class AutoSpawnHandler
 		restoreSpawnData();
 	}
 	
+	/**
+	 * Stops all active spawn timers.<br>
+	 * Removes all registered spawns from the handler.<br>
+	 * This method cleans up resources used by {@code AutoSpawnHandler}.
+	 */
 	public void unload()
 	{
 		// stop all timers
@@ -115,6 +124,11 @@ public class AutoSpawnHandler
 		}
 	}
 	
+	/**
+	 * Loads all auto-spawn data from the database.<br>
+	 * This method populates the internal list of spawns by querying {@code random_spawn} and {@code random_spawn_loc}.<br>
+	 * It registers each spawn group and assigns its specific locations, counts, and broadcast settings.
+	 */
 	private void restoreSpawnData()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -151,14 +165,14 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Registers a spawn with the given parameters with the spawner, and marks it as active.<br>
-	 * Returns a AutoSpawnInstance containing info about the spawn.
-	 * @param npcId
-	 * @param spawnPoints
-	 * @param initialDelay (If < 0 = default value)
-	 * @param respawnDelay (If < 0 = default value)
-	 * @param despawnDelay (If < 0 = default value or if = 0, function disabled)
-	 * @return AutoSpawnInstance spawnInst
+	 * Registers a new NPC spawn with specific timing and location rules.<br>
+	 * This method creates an {@code AutoSpawnInstance} and adds it to the active registry.
+	 * @param npcId The unique identifier for the NPC type.
+	 * @param spawnPoints A 2D array of coordinates or {@code null} to add points later.
+	 * @param initialDelay The time in milliseconds before the first spawn occurs.
+	 * @param respawnDelay The time in milliseconds between subsequent spawns.
+	 * @param despawnDelay The time in milliseconds before an NPC is removed from the world.
+	 * @return The newly created {@code AutoSpawnInstance} object.
 	 */
 	public AutoSpawnInstance registerSpawn(int npcId, int[][] spawnPoints, int initialDelay, int respawnDelay, int despawnDelay)
 	{
@@ -180,14 +194,13 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Registers a spawn with the given parameters with the spawner, and marks it as active.<br>
-	 * Returns a AutoSpawnInstance containing info about the spawn.<br>
-	 * <b>Warning:</b> Spawn locations must be specified separately using addSpawnLocation().
-	 * @param npcId
-	 * @param initialDelay (If < 0 = default value)
-	 * @param respawnDelay (If < 0 = default value)
-	 * @param despawnDelay (If < 0 = default value or if = 0, function disabled)
-	 * @return AutoSpawnInstance spawnInst
+	 * Registers a new auto-spawn instance for a specific NPC.<br>
+	 * This method uses default spawn points for the given {@code npcId}.
+	 * @param npcId The unique identifier of the NPC to spawn.
+	 * @param initialDelay The time in milliseconds before the first spawn occurs.
+	 * @param respawnDelay The time in milliseconds between subsequent spawns.
+	 * @param despawnDelay The time in milliseconds before an NPC is removed after spawning.
+	 * @return The newly created {@code AutoSpawnInstance} object.
 	 */
 	public AutoSpawnInstance registerSpawn(int npcId, int initialDelay, int respawnDelay, int despawnDelay)
 	{
@@ -195,9 +208,12 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Remove a registered spawn from the list, specified by the given spawn instance.
-	 * @param spawnInst
-	 * @return boolean removedSuccessfully
+	 * Removes a specific auto spawn from the system.<br>
+	 * This method cancels any active scheduled tasks for the instance.<br>
+	 * It returns {@code true} if the removal was successful.<br>
+	 * It returns {@code false} if the instance was not registered or an error occurred.
+	 * @param spawnInst The {@code AutoSpawnInstance} to be removed.
+	 * @return {@code true} if successfully removed, {@code false} otherwise.
 	 */
 	public boolean removeSpawn(AutoSpawnInstance spawnInst)
 	{
@@ -228,8 +244,9 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Remove a registered spawn from the list, specified by the given spawn object ID.
-	 * @param objectId
+	 * Removes a specific spawn from the manager.<br>
+	 * This method uses the unique identifier to locate and delete the entry.
+	 * @param objectId The unique ID of the spawn to be removed.
 	 */
 	public void removeSpawn(int objectId)
 	{
@@ -237,9 +254,11 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Sets the active state of the specified spawn.
-	 * @param spawnInst
-	 * @param isActive
+	 * Enables or disables a specific auto spawn instance.<br>
+	 * If {@code isActive} is {@code true}, it schedules the spawning task.<br>
+	 * If {@code isActive} is {@code false}, it cancels the current task and triggers despawning.
+	 * @param spawnInst The {@code AutoSpawnInstance} to modify.
+	 * @param isActive The new active state to set for the spawn.
 	 */
 	public void setSpawnActive(AutoSpawnInstance spawnInst, boolean isActive)
 	{
@@ -277,8 +296,10 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Sets the active state of all auto spawn instances to that specified, and cancels the scheduled spawn task if necessary.
-	 * @param isActive
+	 * Updates the active state for all registered spawns.<br>
+	 * This method sets every spawn to either {@code true} or {@code false}.<br>
+	 * It updates the internal {@code _activeState} variable accordingly.
+	 * @param isActive The new active status to apply to all spawns.
 	 */
 	public void setAllActive(boolean isActive)
 	{
@@ -296,9 +317,12 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Returns the number of milliseconds until the next occurrence of the given spawn.
-	 * @param spawnInst
-	 * @return
+	 * Calculates the time remaining until the next spawn for a specific instance.<br>
+	 * It checks if the spawn is currently registered and active.<br>
+	 * If the spawn is not registered, it returns -1.<br>
+	 * Otherwise, it returns the delay in milliseconds or 0 if no timer is running.
+	 * @param spawnInst The {@code AutoSpawnInstance} to check.
+	 * @return The time remaining in milliseconds, or -1 if not registered.
 	 */
 	public long getTimeToNextSpawn(AutoSpawnInstance spawnInst)
 	{
@@ -307,11 +331,11 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Attempts to return the AutoSpawnInstance associated with the given NPC or Object ID type.<br>
-	 * Note: If isObjectId == false, returns first instance for the specified NPC ID.
-	 * @param id
-	 * @param isObjectId
-	 * @return AutoSpawnInstance spawnInst
+	 * Retrieves a specific {@code AutoSpawnInstance} based on the provided identifier.<br>
+	 * It searches for either an object ID or a unique spawn index.
+	 * @param id The identifier to search for.
+	 * @param isObjectId Set to {@code true} if the ID refers to an object ID, otherwise {@code false}.
+	 * @return The matching {@code AutoSpawnInstance}, or {@code null} if no match is found.
 	 */
 	public AutoSpawnInstance getAutoSpawnInstance(int id, boolean isObjectId)
 	{
@@ -336,6 +360,12 @@ public class AutoSpawnHandler
 		return null;
 	}
 	
+	/**
+	 * Retrieves all registered auto spawn instances for a specific NPC.<br>
+	 * It filters the internal list by matching the provided {@code npcId}.
+	 * @param npcId The unique identifier of the NPC to search for.
+	 * @return A {@code List} containing all {@code AutoSpawnInstance} objects that match the ID.
+	 */
 	public List<AutoSpawnInstance> getAutoSpawnInstances(int npcId)
 	{
 		final List<AutoSpawnInstance> result = new ArrayList<>();
@@ -351,9 +381,10 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Tests if the specified object ID is assigned to an auto spawn.
-	 * @param objectId
-	 * @return isAssigned
+	 * Checks if a specific spawn is currently registered in the system.<br>
+	 * It looks for the provided {@code objectId} within the internal registry.
+	 * @param objectId The unique identifier of the spawn to check.
+	 * @return {@code true} if the spawn exists, otherwise {@code false}.
 	 */
 	public boolean isSpawnRegistered(int objectId)
 	{
@@ -361,9 +392,10 @@ public class AutoSpawnHandler
 	}
 	
 	/**
-	 * Tests if the specified spawn instance is assigned to an auto spawn.
-	 * @param spawnInst
-	 * @return boolean isAssigned
+	 * Checks if a specific spawn instance is currently registered.<br>
+	 * It looks for the {@code AutoSpawnInstance} inside the internal registry.
+	 * @param spawnInst The {@code AutoSpawnInstance} to check.
+	 * @return {@code true} if the instance exists in the registry, otherwise {@code false}.
 	 */
 	public boolean isSpawnRegistered(AutoSpawnInstance spawnInst)
 	{
@@ -702,6 +734,11 @@ public class AutoSpawnHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code AutoSpawnHandler}.<br>
+	 * Use this method to access the global spawn manager.
+	 * @return The active {@code AutoSpawnHandler} instance.
+	 */
 	public static AutoSpawnHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

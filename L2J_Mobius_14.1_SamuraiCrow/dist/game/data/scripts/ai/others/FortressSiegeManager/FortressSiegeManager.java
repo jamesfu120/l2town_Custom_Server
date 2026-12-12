@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Fortress Siege Manager AI.
+ * This class handles the artificial intelligence for fortress siege events.<br>
+ * It manages the logic and behavior of NPCs during these specific game mechanics.
  * @author St3eT
  */
 public class FortressSiegeManager extends Script
@@ -60,6 +61,10 @@ public class FortressSiegeManager extends Script
 		36356, // Monastic Fortress
 	};
 	
+	/**
+	 * Private constructor for the {@code FortressSiegeManager} class.<br>
+	 * This constructor initializes the manager by registering all required NPCs and talk IDs.
+	 */
 	private FortressSiegeManager()
 	{
 		addStartNpc(MANAGERS);
@@ -67,6 +72,15 @@ public class FortressSiegeManager extends Script
 		addFirstTalkId(MANAGERS);
 	}
 	
+	/**
+	 * Handles specific events for the Fortress Siege Manager.<br>
+	 * It processes interactions like registration, cancellation, and information display.<br>
+	 * The method returns the appropriate HTML content based on the player's clan status and fortress state.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the manager.
+	 * @param player The {@code Player} triggering the event.
+	 * @return A {@code String} containing the HTML text to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -107,7 +121,7 @@ public class FortressSiegeManager extends Script
 					{
 						htmltext = "FortressSiegeManager-04.html";
 					}
-					else if ((player.getClan().getCastleId() == castle.getResidenceId()) && (fortress.getFortState() == 2))
+					else if ((clan.getCastleId() == castle.getResidenceId()) && (fortress.getFortState() == 2))
 					{
 						htmltext = "FortressSiegeManager-18.html";
 					}
@@ -187,12 +201,21 @@ public class FortressSiegeManager extends Script
 			case "warInfo":
 			{
 				htmltext = npc.getFort().getSiege().getAttackerClans().isEmpty() ? "FortressSiegeManager-20.html" : "FortressSiegeManager-21.html";
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an NPC.<br>
+	 * It checks if the fortress has an owner to determine which message to show.<br>
+	 * If no owner exists, it returns the default HTML file.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return The HTML content to be displayed to the player.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -203,13 +226,19 @@ public class FortressSiegeManager extends Script
 			return "FortressSiegeManager.html";
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final int objectId = npc.getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setHtml(getHtm(player, "FortressSiegeManager-01.html"));
 		html.replace("%clanName%", fortress.getOwnerClan().getName());
-		html.replace("%objectId%", npc.getObjectId());
+		html.replace("%objectId%", objectId);
 		return html.getHtml();
 	}
 	
+	/**
+	 * This is the entry point for the {@code FortressSiegeManager} application.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FortressSiegeManager();

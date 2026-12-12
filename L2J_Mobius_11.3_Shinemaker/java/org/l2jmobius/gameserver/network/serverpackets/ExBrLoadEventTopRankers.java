@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Halloween rank list server packet.
+ * This packet handles the loading of the top rankers for the Halloween event.<br>
+ * It sends the ranking data from the server to the client.
  */
 public class ExBrLoadEventTopRankers extends ServerPacket
 {
@@ -35,6 +36,15 @@ public class ExBrLoadEventTopRankers extends ServerPacket
 	private final int _bestScore;
 	private final int _myScore;
 	
+	/**
+	 * Constructs a new {@code ExBrLoadEventTopRankers} packet.<br>
+	 * This packet handles the ranking data for a specific event day.
+	 * @param eventId The unique identifier for the event.
+	 * @param day The current day of the event.
+	 * @param count The number of top rankers to display.
+	 * @param bestScore The highest score achieved in the event.
+	 * @param myScore The score belonging to the current player.
+	 */
 	public ExBrLoadEventTopRankers(int eventId, int day, int count, int bestScore, int myScore)
 	{
 		_eventId = eventId;

@@ -23,6 +23,7 @@ package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.data.xml.HennaData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -37,6 +38,9 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaEquip;
 
 /**
+ * Handles the client request to equip a new {@code Henna} item.<br>
+ * This packet processes the logic for applying henna effects to the player.<br>
+ * It validates the request and sends the appropriate server responses.
  * @author Index, Serenitty
  */
 public class RequestNewHennaEquip extends ClientPacket
@@ -67,7 +71,8 @@ public class RequestNewHennaEquip extends ClientPacket
 			return;
 		}
 		
-		if (player.getHennaEmptySlots() == 0)
+		final HennaList hennas = player.getHennaList();
+		if (hennas.getEmptySlots() == 0)
 		{
 			PacketLogger.warning(player + ": Invalid Henna error 0 Id " + _symbolId + " " + _slotId);
 			player.sendPacket(SystemMessageId.YOU_CANNOT_MAKE_A_PATTERN);
@@ -95,7 +100,7 @@ public class RequestNewHennaEquip extends ClientPacket
 		final long _count = player.getInventory().getInventoryItemCount(henna.getDyeItemId(), -1);
 		// The fee is checked in the currency the client chose: either currency used to pass, then a failed destroy was ignored (free henna; NPE without L-Coin).
 		final long fee = _otherItemId == Inventory.ADENA_ID ? henna.getWearFee() : _otherItemId == Inventory.LCOIN_ID ? henna.getL2CoinFee() : -1;
-		if (henna.isAllowedClass(player) && (_count >= henna.getWearCount()) && (fee >= 0) && (player.getInventory().getInventoryItemCount(_otherItemId, -1) >= fee) && player.addHenna(_slotId, henna))
+		if (henna.isAllowedClass(player) && (_count >= henna.getWearCount()) && (fee >= 0) && (player.getInventory().getInventoryItemCount(_otherItemId, -1) >= fee) && hennas.add(_slotId, henna))
 		
 		{
 			int feeType = 0;

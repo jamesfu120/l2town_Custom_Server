@@ -16,6 +16,11 @@
 		<!-- Activates 2 jewel slots. -->
 		<icon>icon.etc_bm_brooch_lavianrose_i00</icon>
 		<operateType>P</operateType>
+		<effects>
+			<effect name="JewelSlot">
+				<amount>2</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="13657" toLevel="1" name="Lv. 2 Brooch">
 		<!-- Activates 3 jewel slots. -->

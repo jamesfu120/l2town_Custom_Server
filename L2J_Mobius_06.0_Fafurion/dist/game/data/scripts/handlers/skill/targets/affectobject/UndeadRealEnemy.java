@@ -21,11 +21,20 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
- * Undead enemy npc affect object implementation.
+ * This class handles the {@code AffectObject} logic for undead enemy NPCs.<br>
+ * It defines how these specific entities interact with target effects.
  * @author Nik
  */
 public class UndeadRealEnemy implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is a valid object for this effect.<br>
+	 * It ensures that the {@code creature} is not attacking itself.<br>
+	 * The {@code target} must be an undead creature and attackable by the {@code creature}.
+	 * @param creature The creature performing the action.
+	 * @param target The creature being checked as a potential target.
+	 * @return {@code true} if the target is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -38,6 +47,11 @@ public class UndeadRealEnemy implements IAffectObjectHandler
 		return target.isUndead() && target.isAutoAttackable(creature);
 	}
 	
+	/**
+	 * Returns the type of affect object associated with this handler.<br>
+	 * This identifies which specific {@code AffectObject} category is being used.
+	 * @return The {@code Enum<AffectObject>} representing the target type.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to attempt an enchanted artifact process.<br>
+ * This packet is sent when a player tries to use an item for enchantment.<br>
+ * It triggers the server-side logic to determine the success or failure of the operation.
  * @author Bonux
  */
 public class RequestExTryEnchantArtifact extends ClientPacket
@@ -132,21 +135,39 @@ public class RequestExTryEnchantArtifact extends ClientPacket
 		}
 		
 		int ingredientEnchant = -1;
-		if (enchantLevel <= 3)
+		switch (enchantLevel)
 		{
-			ingredientEnchant = 0;
-		}
-		else if (enchantLevel <= 6)
-		{
-			ingredientEnchant = 1;
-		}
-		else if (enchantLevel <= 9)
-		{
-			ingredientEnchant = 3;
-		}
-		else if (enchantLevel <= 14)
-		{
-			ingredientEnchant = 5;
+			case 0:
+			case 1:
+			case 2:
+			case 3:
+			{
+				ingredientEnchant = 0;
+				break;
+			}
+			case 4:
+			case 5:
+			case 6:
+			{
+				ingredientEnchant = 1;
+				break;
+			}
+			case 7:
+			case 8:
+			case 9:
+			{
+				ingredientEnchant = 3;
+				break;
+			}
+			case 10:
+			case 11:
+			case 12:
+			case 13:
+			case 14:
+			{
+				ingredientEnchant = 5;
+				break;
+			}
 		}
 		
 		if (ingredientEnchant == -1)

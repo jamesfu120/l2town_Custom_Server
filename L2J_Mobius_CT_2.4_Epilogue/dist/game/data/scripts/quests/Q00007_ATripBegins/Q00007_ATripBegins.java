@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00007_ATripBegins;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * A Trip Begins (7)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00007_ATripBegins extends Quest
 {
@@ -59,16 +63,25 @@ public class Q00007_ATripBegins extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
 		switch (event)
 		{
 			case "30146-03.htm":
 			{
+				if (!qs.isCreated() || (player.getRace() != Race.ELF) || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "30146-06.html":
 			{
+				if (!qs.isCond(3))
+				{
+					return null;
+				}
+				
 				giveItems(player, SCROLL_OF_ESCAPE_GIRAN, 1);
 				giveItems(player, MARK_OF_TRAVELER, 1);
 				qs.exitQuest(false, true);
@@ -76,12 +89,22 @@ public class Q00007_ATripBegins extends Quest
 			}
 			case "30148-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2, true);
 				giveItems(player, ARIELS_RECOMMENDATION, 1);
 				break;
 			}
 			case "30154-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					return null;
+				}
+				
 				if (!hasQuestItems(player, ARIELS_RECOMMENDATION))
 				{
 					return "30154-03.html";
@@ -93,12 +116,11 @@ public class Q00007_ATripBegins extends Quest
 			}
 			default:
 			{
-				htmltext = null;
-				break;
+				return null;
 			}
 		}
 		
-		return htmltext;
+		return event;
 	}
 	
 	@Override
@@ -139,31 +161,35 @@ public class Q00007_ATripBegins extends Quest
 			}
 			case ARIEL:
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					if (qs.isCond(1))
-					{
-						htmltext = "30148-01.html";
-					}
-					else if (qs.isCond(2))
-					{
-						htmltext = "30148-03.html";
-					}
+					break;
+				}
+				
+				if (qs.isCond(1))
+				{
+					htmltext = "30148-01.html";
+				}
+				else if (qs.isCond(2))
+				{
+					htmltext = "30148-03.html";
 				}
 				break;
 			}
 			case ASTERIOS:
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					if (qs.isCond(2))
-					{
-						htmltext = "30154-01.html";
-					}
-					else if (qs.isCond(3))
-					{
-						htmltext = "30154-04.html";
-					}
+					break;
+				}
+				
+				if (qs.isCond(2) && hasQuestItems(player, ARIELS_RECOMMENDATION))
+				{
+					htmltext = "30154-01.html";
+				}
+				else if (qs.isCond(3))
+				{
+					htmltext = "30154-04.html";
 				}
 				break;
 			}

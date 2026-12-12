@@ -17,41 +17,65 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Hp By Level effect implementation.
+ * This class implements the {@code HpByLevel} effect.<br>
+ * It calculates and applies health values based on a creature's level.
  * @author Zoey76
  */
 public class HpByLevel extends AbstractEffect
 {
 	private final double _power;
 	
-	public HpByLevel(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code HpByLevel} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts the power value from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public HpByLevel(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing a buff.
+	 * @return the {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.BUFF;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It restores health to the {@code effector}.<br>
+	 * The amount of health restored depends on the {@code _power} value.
+	 * @param effector The creature receiving the health restoration.
+	 * @param effected The creature who was targeted by the skill.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector == null)
 		{
@@ -60,8 +84,10 @@ public class HpByLevel extends AbstractEffect
 		
 		// Calculation
 		final double abs = _power;
-		final double absorb = ((effector.getCurrentHp() + abs) > effector.getMaxHp() ? effector.getMaxHp() : (effector.getCurrentHp() + abs));
-		final int restored = (int) (absorb - effector.getCurrentHp());
+		final double currentHp = effector.getCurrentHp();
+		final int maxHp = effector.getMaxHp();
+		final double absorb = ((currentHp + abs) > maxHp ? maxHp : (currentHp + abs));
+		final int restored = (int) (absorb - currentHp);
 		effector.setCurrentHp(absorb);
 		
 		// System message

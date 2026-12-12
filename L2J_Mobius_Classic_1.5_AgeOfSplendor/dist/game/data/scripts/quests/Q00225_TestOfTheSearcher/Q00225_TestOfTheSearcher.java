@@ -135,8 +135,8 @@ public class Q00225_TestOfTheSearcher extends Quest
 			{
 				if (hasQuestItems(player, LEIRYNNS_REPORT, STRINGE_MAP))
 				{
-					takeItems(player, LEIRYNNS_REPORT, 1);
-					takeItems(player, STRINGE_MAP, 1);
+					takeItems(player, LEIRYNNS_REPORT, -1);
+					takeItems(player, STRINGE_MAP, -1);
 					giveItems(player, LAMBERTS_MAP, 1);
 					giveItems(player, ALEXS_LETTER, 1);
 					giveItems(player, ALEXS_ORDER, 1);
@@ -149,7 +149,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 			{
 				if (hasQuestItems(player, WINE_CATALOG))
 				{
-					takeItems(player, WINE_CATALOG, 1);
+					takeItems(player, WINE_CATALOG, -1);
 					giveItems(player, TYRAS_CONTRACT, 1);
 					qs.setCond(10, true);
 					htmltext = event;
@@ -158,6 +158,11 @@ public class Q00225_TestOfTheSearcher extends Quest
 			}
 			case "30627-01a.html":
 			{
+				if (!qs.isCond(16))
+				{
+					break;
+				}
+				
 				if (npc.getSummonedNpcCount() < 5)
 				{
 					giveItems(player, RUSTED_KEY, 1);
@@ -169,7 +174,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 			}
 			case "30628-01a.html":
 			{
-				takeItems(player, RUSTED_KEY, 1);
+				takeItems(player, RUSTED_KEY, -1);
 				giveItems(player, GOLD_BAR, 20);
 				qs.setCond(18, true);
 				npc.deleteMe();
@@ -180,7 +185,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 			{
 				if (hasQuestItems(player, OLD_ORDER))
 				{
-					takeItems(player, OLD_ORDER, 1);
+					takeItems(player, OLD_ORDER, -1);
 					giveItems(player, JAXS_DIARY, 1);
 					qs.setCond(14, true);
 					htmltext = event;
@@ -366,7 +371,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 				{
 					if (hasQuestItems(player, LUTHERS_LETTER))
 					{
-						takeItems(player, LUTHERS_LETTER, 1);
+						takeItems(player, LUTHERS_LETTER, -1);
 						giveItems(player, ALEXS_WARRANT, 1);
 						qs.setCond(2, true);
 						htmltext = "30291-01.html";
@@ -395,10 +400,10 @@ public class Q00225_TestOfTheSearcher extends Quest
 						}
 						else if (hasQuestItems(player, COMBINED_MAP))
 						{
-							if (getQuestItemsCount(player, GOLD_BAR) == 20)
+							if (getQuestItemsCount(player, GOLD_BAR) >= 20)
 							{
-								takeItems(player, ALEXS_ORDER, 1);
-								takeItems(player, COMBINED_MAP, 1);
+								takeItems(player, ALEXS_ORDER, -1);
+								takeItems(player, COMBINED_MAP, -1);
 								takeItems(player, GOLD_BAR, -1);
 								giveItems(player, ALEXS_RECOMMEND, 1);
 								player.getRadar().removeMarker(10133, 157155, -2383);
@@ -431,7 +436,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 						}
 						else
 						{
-							takeItems(player, TYRAS_CONTRACT, 1);
+							takeItems(player, TYRAS_CONTRACT, -1);
 							takeItems(player, RED_SPORE_DUST, -1);
 							giveItems(player, MALRUKIAN_WINE, 1);
 							qs.setCond(12, true);
@@ -471,7 +476,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 				{
 					if (hasQuestItems(player, ALEXS_WARRANT))
 					{
-						takeItems(player, ALEXS_WARRANT, 1);
+						takeItems(player, ALEXS_WARRANT, -1);
 						giveItems(player, LEIRYNNS_1ST_ORDER, 1);
 						qs.setCond(3, true);
 						htmltext = "30728-01.html";
@@ -484,7 +489,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 						}
 						else
 						{
-							takeItems(player, LEIRYNNS_1ST_ORDER, 1);
+							takeItems(player, LEIRYNNS_1ST_ORDER, -1);
 							takeItems(player, DELU_TOTEM, -1);
 							giveItems(player, LEIRYNNS_2ND_ORDER, 1);
 							qs.setCond(5, true);
@@ -499,8 +504,8 @@ public class Q00225_TestOfTheSearcher extends Quest
 						}
 						else
 						{
-							takeItems(player, LEIRYNNS_2ND_ORDER, 1);
-							takeItems(player, CHIEF_KALKIS_FANG, 1);
+							takeItems(player, LEIRYNNS_2ND_ORDER, -1);
+							takeItems(player, CHIEF_KALKIS_FANG, -1);
 							giveItems(player, LEIRYNNS_REPORT, 1);
 							qs.setCond(7, true);
 							htmltext = "30728-05.html";
@@ -520,7 +525,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 				{
 					if (hasQuestItems(player, ALEXS_LETTER))
 					{
-						takeItems(player, ALEXS_LETTER, 1);
+						takeItems(player, ALEXS_LETTER, -1);
 						giveItems(player, WINE_CATALOG, 1);
 						qs.setCond(9, true);
 						htmltext = "30729-01.html";
@@ -531,7 +536,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 					}
 					else if (hasQuestItems(player, MALRUKIAN_WINE) && !hasQuestItems(player, WINE_CATALOG))
 					{
-						takeItems(player, MALRUKIAN_WINE, 1);
+						takeItems(player, MALRUKIAN_WINE, -1);
 						giveItems(player, OLD_ORDER, 1);
 						qs.setCond(13, true);
 						htmltext = "30729-03.html";
@@ -558,11 +563,11 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30730-02.html";
 						}
-						else if (((getQuestItemsCount(player, SOLTS_MAP) + getQuestItemsCount(player, MAKELS_MAP)) == 2))
+						else if (((getQuestItemsCount(player, SOLTS_MAP) + getQuestItemsCount(player, MAKELS_MAP)) >= 2))
 						{
-							takeItems(player, LAMBERTS_MAP, 1);
-							takeItems(player, JAXS_DIARY, 1);
-							takeItems(player, SOLTS_MAP, 1);
+							takeItems(player, LAMBERTS_MAP, -1);
+							takeItems(player, JAXS_DIARY, -1);
+							takeItems(player, SOLTS_MAP, -1);
 							takeItems(player, MAKELS_MAP, -1);
 							giveItems(player, COMBINED_MAP, 1);
 							qs.setCond(16, true);

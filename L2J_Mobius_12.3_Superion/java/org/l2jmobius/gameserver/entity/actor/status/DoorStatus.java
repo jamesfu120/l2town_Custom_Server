@@ -22,13 +22,27 @@ package org.l2jmobius.gameserver.entity.actor.status;
 
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 
+/**
+ * Represents the status effects and properties specific to a {@code Door} entity.<br>
+ * This class handles how doors behave within the game world.
+ */
 public class DoorStatus extends CreatureStatus
 {
+	/**
+	 * Creates a new {@code DoorStatus} instance.<br>
+	 * This constructor links the status to a specific {@code Door}.
+	 * @param activeChar The {@code Door} object associated with this status.
+	 */
 	public DoorStatus(Door activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the {@code Door} associated with this status.<br>
+	 * It converts the active character to a {@code Door} type.
+	 * @return the current {@code Door} object.
+	 */
 	@Override
 	public Door getActiveChar()
 	{

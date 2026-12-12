@@ -28,14 +28,31 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.mechanics.siege.clanhalls.SiegableHall;
 
+/**
+ * Represents a doorman NPC specifically for castle instances.<br>
+ * This class handles the logic for granting access to {@code SiegableHall} areas based on clan permissions.
+ */
 public class CastleDoorman extends Doorman
 {
+	/**
+	 * Creates a new {@code CastleDoorman} instance.<br>
+	 * This constructor initializes the doorman using a provided template.<br>
+	 * It sets the specific instance type to {@code InstanceType.CastleDoorman}.
+	 * @param template The {@code NpcTemplate} used to create this doorman.
+	 */
 	public CastleDoorman(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.CastleDoorman);
 	}
 	
+	/**
+	 * Opens specific doors based on a command string.<br>
+	 * This method parses the {@code command} to identify door IDs.<br>
+	 * It handles both conquerable halls and standard castle doors.
+	 * @param player The {@code Player} who is issuing the command.
+	 * @param command The raw command string containing door information.
+	 */
 	@Override
 	protected void openDoors(Player player, String command)
 	{
@@ -55,6 +72,13 @@ public class CastleDoorman extends Doorman
 		}
 	}
 	
+	/**
+	 * Closes the doors of a castle based on a specific command.<br>
+	 * This method parses the {@code command} string to identify door IDs.<br>
+	 * It updates the state of either conquerable halls or the main castle.
+	 * @param player The {@code Player} who issued the command.
+	 * @param command The raw command string containing door information.
+	 */
 	@Override
 	protected void closeDoors(Player player, String command)
 	{
@@ -74,6 +98,13 @@ public class CastleDoorman extends Doorman
 		}
 	}
 	
+	/**
+	 * Checks if the given {@code Player} belongs to the clan that owns this castle.<br>
+	 * It verifies the player has the required {@code ClanAccess.CASTLE_OPEN_DOOR} permission.<br>
+	 * The check compares the player's clan ID against the owner ID of the hall or the castle.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is part of the owner clan, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean isOwnerClan(Player player)
 	{
@@ -101,6 +132,12 @@ public class CastleDoorman extends Doorman
 		return false;
 	}
 	
+	/**
+	 * Checks if the current castle or hall is currently under siege.<br>
+	 * This method evaluates the status of the {@code SiegableHall}.<br>
+	 * If no hall exists, it checks if the castle zone is active.
+	 * @return {@code true} if a siege is in progress, {@code false} otherwise.
+	 */
 	@Override
 	protected boolean isUnderSiege()
 	{

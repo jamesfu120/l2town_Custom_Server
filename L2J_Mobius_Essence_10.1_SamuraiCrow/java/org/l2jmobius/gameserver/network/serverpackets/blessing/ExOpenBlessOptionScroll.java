@@ -27,12 +27,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when opening an Extra Blessing Option Scroll.<br>
+ * It handles the data required to display the scroll's contents and options.
  * @author Horus, Mobius
  */
 public class ExOpenBlessOptionScroll extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ExOpenBlessOptionScroll} packet.<br>
+	 * This packet is used to open an option scroll for a blessing.<br>
+	 * It stores the unique identifier of the item.
+	 * @param itemId The unique ID of the scroll item.
+	 */
 	public ExOpenBlessOptionScroll(int itemId)
 	{
 		_itemId = itemId;

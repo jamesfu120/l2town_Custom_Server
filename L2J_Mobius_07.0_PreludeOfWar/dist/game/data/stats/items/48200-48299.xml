@@ -17,6 +17,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -48,6 +49,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -270,6 +272,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="5" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35103" level="1" /> <!-- Blessed Circlet Enchant Scroll -->
 		</skills>
@@ -335,6 +338,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48218" name="Balthus Knights Supply Box" type="EtcItem">
 		<!-- Box containing Balthus Knights supplies. Double-click to obtain items. -->
@@ -349,6 +353,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35144" level="1" /> <!-- Balthus Knights' Supply Box -->
 		</skills>
@@ -366,6 +371,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35144" level="2" /> <!-- Balthus Knights' Supply Box -->
 		</skills>
@@ -381,6 +387,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35144" level="3" /> <!-- Balthus Knights' Supply Box -->
 		</skills>
@@ -395,6 +402,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48222" name="New Year's Gift Package" additionalName="Event" type="EtcItem">
 		<!-- A package filled with New Year's gifts, received from Chorong. Use to obtain a Lucky Bag and a Hanbok costume. -->
@@ -409,6 +417,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47387" min="1" max="1" chance="100" /> <!-- Freya's Lucky Pouch - Event -->
 			<item id="47825" min="1" max="1" chance="100" /> <!-- Hanbok Outfit - Event -->
@@ -463,6 +472,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39207" level="2" /> <!-- Festival Fairy's Five-colored Sweets -->
 		</skills>
@@ -477,6 +487,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48227" name="+7 Zodiac Agathion Charm Box" type="EtcItem">
 		<!-- Double-click to obtain one of +8 Zodiac Agathion Charms. -->
@@ -490,6 +501,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="1" /> <!-- +8 Zodiac Agathion Charm Box -->
 		</skills>
@@ -505,6 +517,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36731" min="3" max="3" chance="100" /> <!-- Life Stone: Giant's Power -->
 		</capsuled_items>
@@ -525,6 +538,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="1800000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39182" level="1" /> <!-- Festival Fairy's Summon Friend Scroll -->
 		</skills>
@@ -601,9 +615,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="85" />
 		</conditions>
@@ -631,9 +642,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="99" />
 		</conditions>
@@ -661,9 +669,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="105" />
 		</conditions>
@@ -691,9 +696,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="110" />
 		</conditions>
@@ -789,9 +791,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="85" />
 		</conditions>
@@ -819,9 +818,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="99" />
 		</conditions>
@@ -849,9 +845,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="105" />
 		</conditions>
@@ -879,9 +872,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="110" />
 		</conditions>
@@ -907,6 +897,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48246" name="Rotten Blood" type="EtcItem">
 		<!-- Rotten Blood that Grocer Vollodos in the Bloody Swampland asked you to collect. -->
@@ -918,6 +909,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48247" name="Research Item Materials" type="EtcItem">
 		<!-- Research item received after helping with the mission of Hesed of the Black Anvil Guild, who you met at the Isle of Souls Harbor. -->
@@ -929,6 +921,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48248" name="Completed Research Item" type="EtcItem">
 		<!-- Research item that was enhanced by using the Fragments of Monster Soul. -->
@@ -940,6 +933,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48249" name="Fragment of Monster Soul" type="EtcItem">
 		<!-- Monster soul obtained after defeating a Raid Monster. -->
@@ -951,6 +945,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48250" name="Herphah's Support Box" type="EtcItem">
 		<!-- A support box received after completing Herphah's mission. Double-click to obtain various items needed for growth. -->
@@ -1061,6 +1056,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48258" name="Clan Cloak War Specialty Upgrade Stone" additionalName="Stage 1" type="EtcItem">
 		<!-- Material needed to upgrade Clan Cloak - War Specialty from level 1 to level 2. The cloak can be upgraded through Head Blacksmith Ferris in the Town of Aden. -->
@@ -1138,6 +1134,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35152" level="1" /> <!-- Scroll: Enchant Clan Cloak -->
 		</skills>
@@ -1150,6 +1147,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35153" level="1" /> <!-- Giant's Scroll: Enchant Clan Cloak -->
 		</skills>
@@ -1161,6 +1159,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48267" name="Raid Specialty Cloak Giant's Enchant Scroll" type="EtcItem">
 		<!-- Not in Use -->
@@ -1169,6 +1168,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48268" name="Training Fairy Agathion Charm" additionalName="1-day" type="Armor">
 		<!-- Equipping it summons a Training Fairy Agathion. -->
@@ -1197,6 +1197,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48270" name="Giant Queen's Apostle" type="EtcItem">
 		<!-- Obtained after defeating Giant Queen Ramona. Additionally defeating one of Enhanced Mimir, Enhanced Core or Enhanced Harnak changes it to the Huge Giant's Apostle, enabling the declaration of Kamael's independence. -->
@@ -1208,6 +1209,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48271" name="Enhanced Giant's Apostle" type="EtcItem">
 		<!-- Obtained after defeating one of Enhanced Mimir, Enhanced Core, or Enhanced Harnak. Additionally defeating Queen Ramona changes it to the Huge Giant's Apostle, enabling the declaration of Kamael's independence. -->
@@ -1219,6 +1221,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48272" name="Personal Fame Token" type="EtcItem">
 		<!-- Obsolete Personal Fame. Can be exchanged for other items with the Fame Managers Rapidus in the Town of Aden or Scipio in the Town of Rune. -->
@@ -1228,6 +1231,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48273" name="Glorious Defense Box" type="EtcItem">
 		<!-- Box issued as a reward for successfully defending the castle. Use it to obtain several Giant's Scroll: Enchant Weapon. -->
@@ -1270,6 +1274,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36949" min="1" max="1" chance="100" /> <!-- Chaos Essence -->
 		</capsuled_items>
@@ -1285,6 +1290,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37494" min="1" max="1" chance="100" /> <!-- Chaos Essence (Dual Class) -->
 		</capsuled_items>
@@ -1423,6 +1429,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39174" level="1" /> <!-- Valor Recovery Potion -->
 		</skills>
@@ -1609,6 +1616,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48293" min="1" max="1" chance="100" minEnchant="12" maxEnchant="12" /> <!-- +12 Bloody Amaranthine Weapon Pack -->
 			<item id="48504" min="1" max="1" chance="100" minEnchant="12" maxEnchant="12" /> <!-- +10 Bloody Armor set Pack -->
@@ -1636,6 +1644,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="1" /> <!-- Capsule: +12 Bloody Helios Weapon -->
 		</skills>
@@ -1651,6 +1660,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48295" min="1" max="1" chance="100" /> <!-- +10 Eternal Armor Heavy Armor Capsule -->
 			<item id="48296" min="1" max="1" chance="100" /> <!-- +10 Eternal Armor Light Armor Capsule -->
@@ -1668,6 +1678,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="2" /> <!-- Capsule: +10 Eternal Heavy Armor -->
 		</skills>
@@ -1683,6 +1694,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="3" /> <!-- Capsule: +10 Eternal Light Armor -->
 		</skills>
@@ -1698,6 +1710,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="4" /> <!-- Capsule: +10 Eternal Robe -->
 		</skills>
@@ -1713,6 +1726,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="5" /> <!-- +10 Zodiac Agathion Charm Box -->
 		</skills>
@@ -1729,6 +1743,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38823" min="1" max="1" chance="100" /> <!-- Genuine Antharas Shaper - 15-day -->
 			<item id="38824" min="1" max="1" chance="100" /> <!-- Genuine Antharas Slasher - 15-day -->

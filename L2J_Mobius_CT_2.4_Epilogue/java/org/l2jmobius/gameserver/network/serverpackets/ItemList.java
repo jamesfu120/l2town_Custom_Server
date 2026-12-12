@@ -28,12 +28,22 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This class represents a network packet used to send a list of {@code Item} objects to the client.<br>
+ * It is used by the server to synchronize inventory data or other item collections with the player.
+ */
 public class ItemList extends AbstractItemPacket
 {
 	private final Player _player;
 	private final Collection<Item> _items;
 	private final boolean _showWindow;
 	
+	/**
+	 * Creates a new {@code ItemList} packet for a specific player.<br>
+	 * This constructor populates the list with non-quest items from the inventory.
+	 * @param player The {@code Player} who owns the items.
+	 * @param showWindow Whether to display the inventory window when sending this packet.
+	 */
 	public ItemList(Player player, boolean showWindow)
 	{
 		_player = player;

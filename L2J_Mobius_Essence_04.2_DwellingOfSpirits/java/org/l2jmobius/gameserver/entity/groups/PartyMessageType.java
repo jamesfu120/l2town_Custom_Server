@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.groups;
 
 /**
- * The message type send to the party members.
+ * Defines the types of messages that can be sent to members of a party.<br>
+ * This enum is used to categorize different communication actions within a group.
  */
 public enum PartyMessageType
 {

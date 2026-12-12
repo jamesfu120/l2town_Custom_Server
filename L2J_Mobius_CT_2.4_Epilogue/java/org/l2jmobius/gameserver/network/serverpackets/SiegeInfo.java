@@ -31,19 +31,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Shows the Siege Info<br>
- * <br>
- * c = c9<br>
- * d = CastleID<br>
- * d = Show Owner Controls (0x00 default || >=0x02(mask?) owner)<br>
- * d = Owner ClanID<br>
- * S = Owner ClanName<br>
- * S = Owner Clan LeaderName<br>
- * d = Owner AllyID<br>
- * S = Owner AllyName<br>
- * d = current time (seconds)<br>
- * d = Siege time (seconds) (0 for selectable)<br>
- * d = (UNKNOW) Siege Time Select Related?
+ * This packet provides information regarding the current siege status.<br>
+ * It contains details such as the {@code CastleID}, owner clan data, and remaining siege time.
  * @author KenM
  */
 public class SiegeInfo extends ServerPacket
@@ -52,12 +41,24 @@ public class SiegeInfo extends ServerPacket
 	private ClanHall _hall;
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code SiegeInfo} packet.<br>
+	 * This packet provides information about a specific siege to a player.
+	 * @param castle The {@code Castle} object containing the siege data.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public SiegeInfo(Castle castle, Player player)
 	{
 		_castle = castle;
 		_player = player;
 	}
 	
+	/**
+	 * Creates a new {@code SiegeInfo} packet for a specific clan hall.<br>
+	 * This constructor is used when the siege information is tied to a residence.
+	 * @param hall The {@code ClanHall} associated with the siege.
+	 * @param player The {@code Player} who will receive this packet.
+	 */
 	public SiegeInfo(ClanHall hall, Player player)
 	{
 		_hall = hall;
@@ -72,7 +73,9 @@ public class SiegeInfo extends ServerPacket
 		{
 			buffer.writeInt(_castle.getResidenceId());
 			final int ownerId = _castle.getOwnerId();
-			buffer.writeInt((ownerId == _player.getClanId()) && (_player.isClanLeader()));
+			final int clanId = _player.getClanId();
+			final boolean isPlayerClanLeader = _player.isClanLeader();
+			buffer.writeInt((ownerId == clanId) && (isPlayerClanLeader));
 			buffer.writeInt(ownerId);
 			if (ownerId > 0)
 			{
@@ -98,7 +101,7 @@ public class SiegeInfo extends ServerPacket
 			}
 			
 			buffer.writeInt((int) (System.currentTimeMillis() / 1000));
-			if (!_castle.isTimeRegistrationOver() && _player.isClanLeader() && (_player.getClanId() == _castle.getOwnerId()))
+			if (!_castle.isTimeRegistrationOver() && isPlayerClanLeader && (clanId == ownerId))
 			{
 				final Calendar cal = Calendar.getInstance();
 				cal.setTimeInMillis(_castle.getSiegeDate().getTimeInMillis());
@@ -120,9 +123,10 @@ public class SiegeInfo extends ServerPacket
 		}
 		else
 		{
-			buffer.writeInt(_hall.getId());
+			final int hallId = _hall.getId();
+			buffer.writeInt(hallId);
 			final int ownerId = _hall.getOwnerId();
-			buffer.writeInt(((ownerId == _player.getClanId()) && (_player.isClanLeader())));
+			buffer.writeInt((ownerId == _player.getClanId()) && (_player.isClanLeader()));
 			buffer.writeInt(ownerId);
 			if (ownerId > 0)
 			{
@@ -148,7 +152,7 @@ public class SiegeInfo extends ServerPacket
 			}
 			
 			buffer.writeInt((int) (System.currentTimeMillis() / 1000));
-			buffer.writeInt((int) ((CHSiegeManager.getInstance().getSiegableHall(_hall.getId()).getNextSiegeTime()) / 1000));
+			buffer.writeInt((int) ((CHSiegeManager.getInstance().getSiegableHall(hallId).getNextSiegeTime()) / 1000));
 			buffer.writeInt(0); // number of choices?
 		}
 	}

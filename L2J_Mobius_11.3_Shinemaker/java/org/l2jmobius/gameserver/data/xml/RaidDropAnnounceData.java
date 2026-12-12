@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of raid drop announcement data from XML files.<br>
+ * It allows the server to define which items trigger a global announcement when dropped during raids.
  * @author MacuK
  */
 public class RaidDropAnnounceData implements IXmlReader
@@ -42,11 +44,20 @@ public class RaidDropAnnounceData implements IXmlReader
 	
 	private final Set<Integer> _itemIds = new HashSet<>();
 	
+	/**
+	 * This constructor initializes a new instance of {@code RaidDropAnnounceData}.<br>
+	 * It automatically calls the {@code load()} method to populate the data.
+	 */
 	protected RaidDropAnnounceData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the raid drop announcement data from the configuration file.<br>
+	 * This method clears existing IDs and parses the {@code data/RaidDropAnnounceData.xml} file.<br>
+	 * It logs a message if any items are successfully loaded.
+	 */
 	@Override
 	public void load()
 	{
@@ -58,6 +69,13 @@ public class RaidDropAnnounceData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML content from a file to populate the internal list of items.<br>
+	 * It iterates through all {@code item} nodes within the {@code list} section.<br>
+	 * Valid item IDs are added to the internal set if they exist in the database.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -95,15 +113,21 @@ public class RaidDropAnnounceData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if an item with the specified item ID is in the list of announced items.
-	 * @param itemId the ID of the item to check
-	 * @return {@code true} if the item ID exists in the list of announced items, {@code false} otherwise
+	 * Checks if a specific item should be announced.<br>
+	 * This method looks up the {@code itemId} in the internal list.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item is set for announcement, {@code false} otherwise.
 	 */
 	public boolean isAnnounce(int itemId)
 	{
 		return _itemIds.contains(itemId);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code RaidDropAnnounceData}.<br>
+	 * This method provides a global access point to the shared data.
+	 * @return The single instance of {@code RaidDropAnnounceData}.
+	 */
 	public static RaidDropAnnounceData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

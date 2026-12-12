@@ -84,6 +84,11 @@ public class Q10827_StepUpToLead extends Quest
 			}
 			case "30760-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

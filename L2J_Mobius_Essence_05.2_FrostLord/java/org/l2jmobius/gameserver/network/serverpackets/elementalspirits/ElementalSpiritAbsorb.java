@@ -26,10 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player absorbs an elemental spirit.<br>
+ * It updates the client-side state regarding the spirit's absorption status.
  * @author JoeAlisson
  */
 public class ElementalSpiritAbsorb extends UpdateElementalSpiritPacket
 {
+	/**
+	 * This packet handles the absorption of an elemental spirit.<br>
+	 * It updates the client on whether a specific spirit was successfully taken.
+	 * @param player The {@code Player} who performed the action.
+	 * @param type The {@code byte} identifier for the spirit type.
+	 * @param absorbed A {@code boolean} indicating if the absorption was successful.
+	 */
 	public ElementalSpiritAbsorb(Player player, byte type, boolean absorbed)
 	{
 		super(player, type, absorbed);

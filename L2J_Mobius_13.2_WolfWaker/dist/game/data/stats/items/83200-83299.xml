@@ -351,7 +351,7 @@
 		<!-- A trophy crafted from Demonic Venom's Skull. <Enchanting>. Scroll: Enchant Trophies. <Acquisition>. Craft or Demonic Venom field raid -->
 		<set name="icon" val="icon.weapon_goathead_staff_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="neck" />
+		<set name="bodypart" val="rear;lear" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R" />
 		<set name="crystal_count" val="2" />
@@ -377,7 +377,7 @@
 		<!-- A trophy crafted from Mad Cullan's Cubic. <Enchanting>. Scroll: Enchant Trophies. <Acquisition>. Crafting or Mad Cullan field raid -->
 		<set name="icon" val="icon.accessary_ring_of_grace_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="neck" />
+		<set name="bodypart" val="rfinger;lfinger" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R" />
 		<set name="crystal_count" val="2" />
@@ -1345,6 +1345,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39898" level="1" /> <!-- Fantastic Summer Slushie -->
+		</skills>
 	</item>
 	<item id="83299" name="Ice Cookie" additionalName="Event" type="EtcItem">
 		<!-- A sweet treat made by the Shaved Ice Master with the Mysterious Ice Knife. Double-click to obtain various items. -->

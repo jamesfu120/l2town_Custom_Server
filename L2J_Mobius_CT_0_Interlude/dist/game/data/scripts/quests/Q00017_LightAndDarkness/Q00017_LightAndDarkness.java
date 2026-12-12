@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Light And Darkness (17)
+ */
 public class Q00017_LightAndDarkness extends Quest
 {
 	// NPCs
@@ -60,12 +63,22 @@ public class Q00017_LightAndDarkness extends Quest
 		{
 			case "31517-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 61))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, BLOOD_OF_SAINT, 4);
 				break;
 			}
 			case "31508-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, BLOOD_OF_SAINT))
 				{
 					st.setCond(2, true);
@@ -79,6 +92,11 @@ public class Q00017_LightAndDarkness extends Quest
 			}
 			case "31509-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, BLOOD_OF_SAINT))
 				{
 					st.setCond(3, true);
@@ -92,6 +110,11 @@ public class Q00017_LightAndDarkness extends Quest
 			}
 			case "31510-02.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, BLOOD_OF_SAINT))
 				{
 					st.setCond(4, true);
@@ -105,6 +128,11 @@ public class Q00017_LightAndDarkness extends Quest
 			}
 			case "31511-02.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, BLOOD_OF_SAINT))
 				{
 					st.setCond(5, true);

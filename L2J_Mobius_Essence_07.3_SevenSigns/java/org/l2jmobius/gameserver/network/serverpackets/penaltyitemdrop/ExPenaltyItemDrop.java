@@ -26,11 +26,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to notify it of an extra penalty item drop.<br>
+ * It handles the synchronization of specific items dropped as a result of penalties.
+ */
 public class ExPenaltyItemDrop extends ServerPacket
 {
 	private final Location _dropLoc;
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ExPenaltyItemDrop} packet.<br>
+	 * This packet handles the visual drop of an item at a specific location.
+	 * @param dropLoc The {@code Location} where the item will appear.
+	 * @param itemId The unique ID of the item to be dropped.
+	 */
 	public ExPenaltyItemDrop(Location dropLoc, int itemId)
 	{
 		_dropLoc = dropLoc;

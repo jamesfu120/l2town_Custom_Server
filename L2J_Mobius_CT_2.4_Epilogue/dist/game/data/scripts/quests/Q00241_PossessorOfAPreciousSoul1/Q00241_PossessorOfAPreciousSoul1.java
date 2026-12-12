@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Possessor Of A PreciousSoul part 1 (241)
+ */
 public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 {
 	// NPCs
@@ -104,17 +107,17 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 		else if (event.equalsIgnoreCase("31739-07.htm"))
 		{
 			st.setCond(5);
-			takeItems(player, LEGEND_OF_SEVENTEEN, 1);
+			takeItems(player, LEGEND_OF_SEVENTEEN, -1);
 		}
 		else if (event.equalsIgnoreCase("31739-10.htm"))
 		{
 			st.setCond(9);
-			takeItems(player, ECHO_CRYSTAL, 1);
+			takeItems(player, ECHO_CRYSTAL, -1);
 		}
 		else if (event.equalsIgnoreCase("31739-13.htm"))
 		{
 			st.setCond(11);
-			takeItems(player, POETRY_BOOK, 1);
+			takeItems(player, POETRY_BOOK, -1);
 		}
 		// Gabrielle
 		else if (event.equalsIgnoreCase("30753-02.htm"))
@@ -172,7 +175,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 		else if (event.equalsIgnoreCase("31743-02.htm"))
 		{
 			st.setCond(17);
-			takeItems(player, RAHORAKTIS_MEDICINE, 1);
+			takeItems(player, RAHORAKTIS_MEDICINE, -1);
 		}
 		// Caradine
 		else if (event.equalsIgnoreCase("31740-02.htm"))
@@ -484,7 +487,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if ((MALRUK_SUCCUBUS_CLAW_CHANCE >= getRandom(100)) && (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) < 10))
 				{
 					giveItems(partyMember, MALRUK_SUCCUBUS_CLAW, 1);
-					if (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) == 10)
+					if (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) >= 10)
 					{
 						st.setCond(7, true);
 					}
@@ -511,7 +514,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if ((CRIMSON_MOSS_CHANCE >= getRandom(100)) && (getQuestItemsCount(partyMember, CRIMSON_MOSS) < 5))
 				{
 					giveItems(partyMember, CRIMSON_MOSS, 1);
-					if (getQuestItemsCount(partyMember, CRIMSON_MOSS) == 5)
+					if (getQuestItemsCount(partyMember, CRIMSON_MOSS) >= 5)
 					{
 						st.setCond(15, true);
 					}

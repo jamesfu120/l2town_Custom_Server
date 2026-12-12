@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Apherus RB
+ * This class handles the logic for the {@code Apherus} Raid Boss.<br>
+ * It manages the boss behavior and interactions within its specific area.
  * @author Gigi
  */
 public class Apherus extends Script
@@ -67,6 +68,11 @@ public class Apherus extends Script
 	private static final int APHERUS_ZONE_ID = 60060;
 	private static boolean _doorIsOpen = false;
 	
+	/**
+	 * Initializes the {@code Apherus} script with required IDs.<br>
+	 * This constructor registers attack, kill, spawn, and zone identifiers.<br>
+	 * It also sets up the starting NPCs and talk IDs for the area.
+	 */
 	public Apherus()
 	{
 		addAttackId(APHERUS);
@@ -79,8 +85,15 @@ public class Apherus extends Script
 		addExitZoneId(APHERUS_ZONE_ID);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Apherus} script.<br>
+	 * If the {@code event} is {@code "buff"}, it removes invincibility from nearby {@code Npc} objects.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} owning the timer.
+	 * @param player The {@code Player} of the timer, if any.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("buff"))
 		{
@@ -91,13 +104,17 @@ public class Apherus extends Script
 					apherus.stopSkillEffects(APHERUS_INVICIBILITY.getSkill());
 				}
 			});
-			
-			return null;
 		}
-		
-		return event;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method may trigger the spawning of subordinate minions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -108,6 +125,13 @@ public class Apherus extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It removes nearby subordinates from the world.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -120,6 +144,12 @@ public class Apherus extends Script
 		});
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It applies the invincibility skill to the NPC.<br>
+	 * It sets the door status to closed and closes all doors in the area.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -131,6 +161,13 @@ public class Apherus extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It stops recovery effects for raid bosses.<br>
+	 * It teleports non-GM playable characters to town if the door is closed.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -144,6 +181,13 @@ public class Apherus extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It checks if the creature is in raid mode.<br>
+	 * If it is in raid, it applies recovery effects to the creature.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 * @param zone The {@code ZoneType} that was just exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -153,6 +197,14 @@ public class Apherus extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the door is open and attempts to use a key item.<br>
+	 * It may trigger a quest timer, open doors, or spawn protector monsters.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -165,7 +217,7 @@ public class Apherus extends Script
 			
 			if (getRandom(100) > 60)
 			{
-				startQuestTimer("buff", 500, npc, player);
+				startScriptTimer("buff", 500, npc, player);
 				for (int door : APHERUS_DOORS)
 				{
 					openDoor(door, npc.getInstanceId());
@@ -194,6 +246,11 @@ public class Apherus extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Apherus} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Apherus();

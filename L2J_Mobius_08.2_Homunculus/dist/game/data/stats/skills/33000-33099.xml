@@ -2054,11 +2054,13 @@
 		<!-- Inflicts Bleed for 10 sec. Inflicted status: Infection (Bleed, Poison). -->
 		<icon>icon.skill0509</icon>
 		<operateType>A1</operateType>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="33081" toLevel="1" name="Vicious Mass Stun">
 		<!-- Attacks nearby enemies and stuns them for 3 sec.. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10265</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33082" toLevel="1" name="Vicious Energy Burst">
 		<!-- A standard attack of a monster that uses long-range magic attacks. -->

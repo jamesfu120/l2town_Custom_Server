@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 
 /**
+ * Handles the voiced chat command to display information about currently online players.<br>
+ * It retrieves and broadcasts the list of active users in the game world.
  * @author Mobius
  */
 public class Online implements IVoicedCommandHandler
@@ -35,6 +37,15 @@ public class Online implements IVoicedCommandHandler
 		"online"
 	};
 	
+	/**
+	 * Handles the execution of a specific voice command.<br>
+	 * This method checks if the {@code command} matches the allowed list.<br>
+	 * It sends a message to the {@code player} regarding the current online count.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The target of the command, if any.
+	 * @return {@code true} if the command was handled successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String target)
 	{
@@ -54,6 +65,11 @@ public class Online implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

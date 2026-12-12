@@ -17,35 +17,54 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Heal effect implementation.
+ * This class handles the {@code ManaHeal} effect.<br>
+ * It restores mana to a target creature based on defined mechanics.
  * @author UnAfraid
  */
 public class ManaHeal extends AbstractEffect
 {
 	private final double _power;
 	
-	public ManaHeal(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ManaHeal} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ManaHeal(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It restores mana to the target creature.<br>
+	 * The amount depends on the skill power and character stats.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || effected.isDead() || effected.isDoor() || effected.isInvul())
 		{
@@ -55,14 +74,15 @@ public class ManaHeal extends AbstractEffect
 		double amount = _power;
 		if (!skill.isStatic())
 		{
-			amount = effected.calcStat(Stat.MANA_CHARGE, amount, null, null);
+			amount = effected.getStat().getValue(Stat.MANA_CHARGE, amount);
 		}
 		
 		// Prevents overheal and negative amount.
-		amount = Math.max(Math.min(amount, effected.getMaxRecoverableMp() - effected.getCurrentMp()), 0);
+		final double currentMp = effected.getCurrentMp();
+		amount = Math.max(Math.min(amount, effected.getMaxRecoverableMp() - currentMp), 0);
 		if (amount != 0)
 		{
-			effected.setCurrentMp(amount + effected.getCurrentMp());
+			effected.setCurrentMp(amount + currentMp);
 		}
 		
 		if (effector.getObjectId() != effected.getObjectId())

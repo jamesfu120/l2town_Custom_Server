@@ -11,6 +11,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93734" min="1" max="1" chance="100" /> <!-- Flaming Stockings -->
 		</capsuled_items>
@@ -26,6 +27,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92955" min="1" max="1" chance="100" /> <!-- Sirra's Blade - Sealed -->
 		</capsuled_items>
@@ -41,6 +43,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92956" min="1" max="1" chance="100" /> <!-- Sword of Ipos - Sealed -->
 		</capsuled_items>
@@ -56,6 +59,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92957" min="1" max="1" chance="100" /> <!-- Barakiel's Axe - Sealed -->
 		</capsuled_items>
@@ -71,6 +75,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92958" min="1" max="1" chance="100" /> <!-- Behemoth' Tuning Fork - Sealed -->
 		</capsuled_items>
@@ -86,6 +91,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92959" min="1" max="1" chance="100" /> <!-- Naga's Storm - Sealed -->
 		</capsuled_items>
@@ -101,6 +107,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92960" min="1" max="1" chance="100" /> <!-- Tiphon's Spear - Sealed -->
 		</capsuled_items>
@@ -116,6 +123,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92961" min="1" max="1" chance="100" /> <!-- Shyeed's Bow - Sealed -->
 		</capsuled_items>
@@ -131,6 +139,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92962" min="1" max="1" chance="100" /> <!-- Sobekk's Hurricane - Sealed -->
 		</capsuled_items>
@@ -146,6 +155,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92963" min="1" max="1" chance="100" /> <!-- Themis' Tongue - Sealed -->
 		</capsuled_items>
@@ -161,6 +171,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92964" min="1" max="1" chance="100" /> <!-- Cabrio's Hand - Sealed -->
 		</capsuled_items>
@@ -176,6 +187,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92965" min="1" max="1" chance="100" /> <!-- Daimon Crystal - Sealed -->
 		</capsuled_items>
@@ -191,6 +203,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92966" min="1" max="1" chance="100" /> <!-- Tallum Blade*Damascus Sword - Sealed -->
 		</capsuled_items>
@@ -206,6 +219,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92970" min="1" max="1" chance="100" /> <!-- Éclair Bijou - Sealed -->
 		</capsuled_items>
@@ -221,6 +235,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92967" min="1" max="1" chance="100" /> <!-- Durendal - Sealed -->
 		</capsuled_items>
@@ -236,6 +251,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92256" min="1" max="1" chance="100" /> <!-- Armor of Nightmare - Sealed -->
 		</capsuled_items>
@@ -251,6 +267,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92307" min="1" max="1" chance="100" /> <!-- Helm of Nightmare (Heavy) - Sealed -->
 		</capsuled_items>
@@ -266,6 +283,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92283" min="1" max="1" chance="100" /> <!-- Gauntlets of Nightmare (Heavy) - Sealed -->
 		</capsuled_items>
@@ -281,6 +299,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92295" min="1" max="1" chance="100" /> <!-- Boots of Nightmare (Heavy) - Sealed -->
 		</capsuled_items>
@@ -296,6 +315,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92262" min="1" max="1" chance="100" /> <!-- Majestic Plate Armor - Sealed -->
 		</capsuled_items>
@@ -311,6 +331,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92310" min="1" max="1" chance="100" /> <!-- Majestic Circlet (Heavy) - Sealed -->
 		</capsuled_items>
@@ -326,6 +347,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92286" min="1" max="1" chance="100" /> <!-- Majestic Gauntlets (Heavy) - Sealed -->
 		</capsuled_items>
@@ -341,6 +363,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92308" min="1" max="1" chance="100" /> <!-- Helm of Nightmare (Light) - Sealed -->
 		</capsuled_items>
@@ -356,6 +379,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92266" min="1" max="1" chance="100" /> <!-- Leather Armor of Nightmare - Sealed -->
 		</capsuled_items>
@@ -371,6 +395,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90474" min="1" max="1" chance="100" /> <!-- Helm of Nightmare (Light) -->
 		</capsuled_items>
@@ -386,6 +411,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92284" min="1" max="1" chance="100" /> <!-- Gauntlets of Nightmare (Light) - Sealed -->
 		</capsuled_items>
@@ -401,6 +427,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92296" min="1" max="1" chance="100" /> <!-- Boots of Nightmare (Light) - Sealed -->
 		</capsuled_items>
@@ -416,6 +443,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92267" min="1" max="1" chance="100" /> <!-- Majestic Leather Armor - Sealed -->
 		</capsuled_items>
@@ -431,6 +459,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92311" min="1" max="1" chance="100" /> <!-- Majestic Circlet (Light) - Sealed -->
 		</capsuled_items>
@@ -446,6 +475,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92287" min="1" max="1" chance="100" /> <!-- Majestic Gauntlets (Light) - Sealed -->
 		</capsuled_items>
@@ -461,6 +491,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92299" min="1" max="1" chance="100" /> <!-- Majestic Boots (Light) - Sealed -->
 		</capsuled_items>
@@ -476,6 +507,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92271" min="1" max="1" chance="100" /> <!-- Robe of Nightmare - Sealed -->
 		</capsuled_items>
@@ -491,6 +523,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90475" min="1" max="1" chance="100" /> <!-- Helm of Nightmare (Robe) -->
 		</capsuled_items>
@@ -506,6 +539,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92285" min="1" max="1" chance="100" /> <!-- Gauntlets of Nightmare (Robe) - Sealed -->
 		</capsuled_items>
@@ -521,6 +555,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92297" min="1" max="1" chance="100" /> <!-- Boots of Nightmare (Robe) - Sealed -->
 		</capsuled_items>
@@ -536,6 +571,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92272" min="1" max="1" chance="100" /> <!-- Majestic Robe - Sealed -->
 		</capsuled_items>
@@ -551,6 +587,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90478" min="1" max="1" chance="100" /> <!-- Majestic Circlet (Robe) -->
 		</capsuled_items>
@@ -566,6 +603,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92288" min="1" max="1" chance="100" /> <!-- Majestic Gauntlets (Robe) - Sealed -->
 		</capsuled_items>
@@ -581,6 +619,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92300" min="1" max="1" chance="100" /> <!-- Majestic Boots (Robe) - Sealed -->
 		</capsuled_items>
@@ -596,6 +635,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93317" min="1" max="1" chance="100" /> <!-- Leather Armor of Lightning - Sealed -->
 		</capsuled_items>
@@ -611,6 +651,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93318" min="1" max="1" chance="100" /> <!-- Leather Leggings of Lightning - Sealed -->
 		</capsuled_items>
@@ -626,6 +667,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93141" min="1" max="1" chance="100" /> <!-- Ice Crystal Breastplate - Sealed -->
 		</capsuled_items>
@@ -641,6 +683,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93142" min="1" max="1" chance="100" /> <!-- Ice Crystal Gaiters - Sealed -->
 		</capsuled_items>
@@ -656,6 +699,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93735" min="1" max="1" chance="100" /> <!-- Flaming Tunic - Sealed -->
 		</capsuled_items>
@@ -671,6 +715,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93736" min="1" max="1" chance="100" /> <!-- Flaming Stockings - Sealed -->
 		</capsuled_items>
@@ -686,6 +731,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -701,6 +747,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -716,6 +763,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6662" min="1" max="1" chance="100" /> <!-- Ring of Core -->
 		</capsuled_items>
@@ -760,6 +808,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49683" min="1" max="1" chance="100" /> <!-- Talisman of Baium -->
 		</capsuled_items>
@@ -775,6 +824,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49580" min="1" max="1" chance="100" /> <!-- Baium's Ring -->
 		</capsuled_items>
@@ -790,6 +840,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90763" min="1" max="1" chance="100" /> <!-- Zaken's Earring -->
 		</capsuled_items>
@@ -807,6 +858,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93708" min="30" max="30" chance="4.761905" /> <!-- Mid-grade HP Recovery Potion (Time-limited) - Sealed -->
 			<item id="90907" min="20" max="20" chance="4.761905" /> <!-- Soulshot Ticket - Sealed -->
@@ -844,6 +896,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3031" min="500" max="500" chance="18.8" /> <!-- Spirit Ore - Sealed -->
 			<item id="90907" min="50" max="50" chance="18.8" /> <!-- Soulshot Ticket - Sealed -->
@@ -867,6 +920,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93080" min="5" max="5" chance="11.99978" /> <!-- Charging Stone of Regular Craft - 1 Charge - Sealed -->
 			<item id="93080" min="2" max="2" chance="11.99978" /> <!-- Charging Stone of Regular Craft - 1 Charge - Sealed -->
@@ -891,6 +945,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92036" min="1" max="1" chance="9.29" /> <!-- Amber Lv. 1 - Sealed -->
 			<item id="92046" min="1" max="1" chance="9.285" /> <!-- Opal Lv. 1 - Sealed -->
@@ -921,6 +976,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91076" min="1" max="1" chance="10" /> <!-- Venir's Talisman Fragment -->
 			<item id="91745" min="1" max="1" chance="10" /> <!-- Talisman of Aden - Sealed -->
@@ -941,6 +997,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93859" name="Mysterious Pack Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -955,6 +1012,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93486" min="10" max="10" chance="16.66667" /> <!-- Old Combat Scroll - Sealed -->
 			<item id="90907" min="30" max="30" chance="16.66667" /> <!-- Soulshot Ticket - Sealed -->
@@ -977,6 +1035,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49674" min="30" max="30" chance="14.28571" /> <!-- XP Growth Scroll - Sealed -->
 			<item id="91712" min="20" max="20" chance="14.28571" /> <!-- Sayha's Storm Lv. 3 - Sealed -->
@@ -998,6 +1057,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="50" max="50" chance="11.11111" /> <!-- Sayha's Blessing - Sealed -->
 			<item id="91780" min="50" max="50" chance="11.11111" /> <!-- Old Battle Scroll - Sealed -->
@@ -1021,6 +1081,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92991" min="20" max="20" chance="9.090909" /> <!-- Einhasad's Blessing Scroll - Sealed -->
 			<item id="91690" min="500" max="500" chance="9.090909" /> <!-- Special HP Recovery Potion - Sealed -->
@@ -1046,6 +1107,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91031" min="1" max="1" chance="6.666667" /> <!-- Water Spirit Evolution Stone -->
 			<item id="91032" min="1" max="1" chance="6.666667" /> <!-- Fire Spirit Evolution Stone -->
@@ -1102,7 +1164,7 @@
 		<!-- A circlet given only to Olympiad Heroes. When equipped, STR/ INT/ DEX/ WIT/ CON/ MEN +3. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_hero_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="is_tradable" val="false" />
@@ -1116,6 +1178,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93867" name="Spellbook: Amazing Thunder Storm Mastery" type="EtcItem">
 		<!-- A spellbook for learning the Amazing Thunder Storm Mastery skill. <Class>. Dreadnought. <Skill effect>. Thunder Storm is enhanced and replaced by Amazing Thunder Storm. -->
@@ -1123,6 +1186,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93868" name="Scroll: Amazing Soul Smash Mastery" type="EtcItem">
 		<!-- A scroll for learning the Amazing Soul Smash Mastery skill. <Class>. Doombringer. <Skill effect>. Soul Smash is enhanced and replaced by Amazing Soul Smash. -->
@@ -1130,6 +1194,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93869" name="Spellbook: Elemental Burst" type="EtcItem">
 		<!-- A spellbook for learning the Flame Explosion/ Water Explosion/ Thunder Explosion/ Void Explosion skill. <Classes>. Mages after the 3rd class change. <Skill effect>. Explosion imbued with elemental power deals magical damage to the enemy. -->
@@ -1137,6 +1202,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93870" name="Spellbook: Ethereal Strike" type="EtcItem">
 		<!-- A spellbook for learning the Ethereal Strike skill. <Classes>. Summoners after the 3rd class change. <Skill effect>. Summons energy balls that cover the enemy and deal damage. -->
@@ -1144,6 +1210,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93871" name="Spellbook: Knight's Help" type="EtcItem">
 		<!-- A spellbook for learning the Phoenix Help/ Help of Hatred/ Eva's Help/ Shillien's Help skill. <Classes>. Knights after the 3rd class change. <Skill effect>. When Shield Strike/ Tribunal/ Judgment/ Shield Throwing/ Knight's Assault is used, the power of your faith deals additional physical damage with a certain chance. -->
@@ -1151,6 +1218,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93872" name="Sayha's Fortune Box (Time-limited)" type="EtcItem">
 		<!-- Double-click to obtain Sayha's Treasure, Enhanced Sayha's Blessing (10 pcs.), Sayha's Storm Lv. 3 (10 pcs.). -->
@@ -1161,6 +1229,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49845" min="10" max="10" chance="100" /> <!-- Sayha's Blessing -->
 			<item id="91713" min="10" max="10" chance="100" /> <!-- Sayha's Storm Lv. 3 -->
@@ -1176,6 +1245,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51431" level="1" /> <!-- Sayha's Treasure -->
 		</skills>
@@ -1191,6 +1261,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90519" min="1" max="1" chance="49.87" /> <!-- Shining Scroll of Mood Melody -->
 			<item id="91271" min="50" max="50" chance="49.87" /> <!-- Transformation Scroll: Dragon Berserker -->
@@ -1224,6 +1295,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1239,6 +1311,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1254,6 +1327,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6662" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Ring of Core -->
 		</capsuled_items>
@@ -1269,6 +1343,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90763" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Zaken's Earring -->
 		</capsuled_items>
@@ -1284,6 +1359,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49580" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Baium's Ring -->
 		</capsuled_items>
@@ -1299,6 +1375,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1314,6 +1391,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1329,6 +1407,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6662" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Ring of Core -->
 		</capsuled_items>
@@ -1344,6 +1423,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90763" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Zaken's Earring -->
 		</capsuled_items>
@@ -1359,6 +1439,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49580" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Baium's Ring -->
 		</capsuled_items>
@@ -1371,6 +1452,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93886" name="Enhanced Dice (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A dice for the Aden Adventure game. Can be used an unlimited number of times per day. -->
@@ -1380,6 +1462,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93887" name="Legendary Card: Antharas (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.card_dragon_anta" />

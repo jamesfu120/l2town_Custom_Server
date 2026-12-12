@@ -24,14 +24,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a skill is a mentee of the caster.<br>
+ * This condition ensures that the skill can only be used on valid mentees.
  * @author UnAfraid
  */
 public class TargetMyMenteeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if the target is a mentee.<br>
+	 * It uses the provided {@code StatSet} to initialize the requirements.
+	 * @param params The {@code StatSet} containing the necessary configuration data.
+	 */
 	public TargetMyMenteeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill} on a {@code target}.<br>
+	 * This method verifies that the {@code target} is a player and is currently a mentee of the {@code caster}.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

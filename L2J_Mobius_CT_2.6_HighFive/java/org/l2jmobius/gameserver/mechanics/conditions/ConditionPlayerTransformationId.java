@@ -22,8 +22,9 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * This condition becomes true whether the player is transformed and the transformation Id match the parameter or<br>
- * the parameter is -1 which returns true if player is transformed regardless the transformation Id.
+ * Checks if a player is currently in a transformed state.<br>
+ * It returns {@code true} if the player's transformation ID matches the provided parameter.<br>
+ * If the parameter is {@code -1}, it returns {@code true} for any active transformation.
  * @author Zoey76
  */
 public class ConditionPlayerTransformationId extends Condition
@@ -31,14 +32,26 @@ public class ConditionPlayerTransformationId extends Condition
 	private final int _id;
 	
 	/**
-	 * Instantiates a new condition player is transformed.
-	 * @param id the transformation Id.
+	 * Creates a new instance of {@code ConditionPlayerTransformationId}.<br>
+	 * This condition checks if a player is in a specific transformation.<br>
+	 * It uses the provided {@code id} to validate the transformation type.
+	 * @param id The unique identifier for the transformation.
 	 */
 	public ConditionPlayerTransformationId(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is in a specific transformation.<br>
+	 * It returns {@code true} if the ID matches or if the required ID is -1.<br>
+	 * This method evaluates the current state of the {@code Creature}.
+	 * @param effector The creature being checked for the transformation.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

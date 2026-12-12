@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExRequestPartyMatchingHistory;
 
 /**
+ * This packet is sent by the client to request the history of party matching.<br>
+ * It allows the player to view previous matchmaking attempts or results.
  * @author Atronic
  */
 public class RequestPartyMatchingHistory extends ClientPacket

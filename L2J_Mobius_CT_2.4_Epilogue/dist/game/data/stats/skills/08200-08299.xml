@@ -1,20 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="8200" levels="1" name="Light Draconic Leather Armor Set - PvP">
+	<skill id="8200" toLevel="1" name="Light Draconic Leather Armor Set - PvP">
 		<!-- Increases maximum MP/Atk. Spd./P. Atk./weight limit. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. DEX+1, STR+1, CON-2 -->
 		<icon>icon.armor_t89_ul_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.04</mul> <!-- Attack Speed +4% -->
-				<mul stat="pAtk">1.04</mul> <!-- P. Atk +4% -->
-				<add stat="maxMp">289</add> <!-- Maximum MP +289 -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount> <!-- Attack Speed +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>4</amount> <!-- P. Atk +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>289</amount> <!-- Maximum MP +289 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -24,11 +50,11 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8201" levels="1" name="Major Arcana Robe Set - PvP">
+	<skill id="8201" toLevel="1" name="Major Arcana Robe Set - PvP">
 		<!-- Decreases magic cancel rate, and increases resistance to shock attacks and magic power/speed/weight limit. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. WIT+1, INT+1, MEN-2 -->
 		<icon>icon.armor_t90_ul_i00</icon>
 		<operateType>P</operateType>
@@ -47,30 +73,80 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<sub stat="cancel">50</sub> <!-- Casting Cancel Probability -50% -->
-				<mul stat="mAtk">1.17</mul> <!-- M. Atk +17% -->
-				<add stat="runSpd">7</add> <!-- Movement Speed +7 -->
-				<add stat="weightPenalty">5759</add> <!-- Point at which a weight penalty is applied +5759 -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-50</amount> <!-- Casting Cancel Probability -50% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>17</amount> <!-- M. Atk +17% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Movement Speed +7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>5759</amount> <!-- Point at which a weight penalty is applied +5759 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8202" levels="1" name="Dynasty Breastplate - PvP">
+	<skill id="8202" toLevel="1" name="Dynasty Breastplate - PvP">
 		<!-- Increases P. Def./Max. HP/resistance to darkness attribute. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.046</mul> <!-- P. Def +4.6% -->
-				<add stat="maxHp">418</add> <!-- MaxHP +418 -->
-				<add stat="darkRes">6</add> <!-- Darkness Resistance +6 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>4.6</amount> <!-- P. Def +4.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>418</amount> <!-- MaxHP +418 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6</amount> <!-- Darkness Resistance +6 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -80,12 +156,12 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8203" levels="1" name="Dynasty Breastplate - PvP">
+	<skill id="8203" toLevel="1" name="Dynasty Breastplate - PvP">
 		<!-- Increases P. Def./Max. HP/effectiveness of HP recovery magic/resistance to shock. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_uk_i00</icon>
 		<operateType>P</operateType>
@@ -100,37 +176,95 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>13</SHOCK>
-				<mul stat="pDef">1.054</mul> <!-- P. Def. +5.4% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 effect -->
-				<mul stat="healEffect">1.03</mul> <!-- Received Increased Heal +3% -->
-				<add stat="darkRes">8</add> <!-- Darkness resistance is increased +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.4</amount> <!-- P. Def. +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 effect -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>3</amount> <!-- Received Increased Heal +3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Darkness resistance is increased +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8204" levels="1" name="Dynasty Breastplate - PvP">
+	<skill id="8204" toLevel="1" name="Dynasty Breastplate - PvP">
 		<!-- Increases P. Atk./Max. HP/critical rate/resistance to darkness attribute/critical damage. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_uw_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.054</mul> <!-- P. Atk +5.4% -->
-				<add stat="maxHp">492</add> <!-- MaxHP +492 -->
-				<add stat="critRate">24.6</add> <!-- Critical Damage Chance +24.6 -->
-				<add stat="critDmgAdd">234</add> <!-- Critical Damage +234 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.4</amount> <!-- P. Atk +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- MaxHP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>24.6</amount> <!-- Critical Damage Chance +24.6 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>234</amount> <!-- Critical Damage +234 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -140,26 +274,52 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8205" levels="1" name="Dynasty Breastplate - PvP">
+	<skill id="8205" toLevel="1" name="Dynasty Breastplate - PvP">
 		<!-- Increases P. Atk./Max. HP/Resistance to Darkness Attribute, and decreases MP consumption. Decreases damage received during PvP and decreases all the attacker's speeds with a fixed rate. -->
 		<icon>icon.armor_t91_uf_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.054</mul> <!-- P. Atk. +5.4% -->
-				<add stat="maxHp">492</add> <!-- HP +492 -->
-				<add stat="darkRes">8</add> <!-- Resistance to Darkness attacks +8 -->
-				<mul stat="physicalMpConsumeRate">0.95</mul> <!-- MP consumption of the active skill is decreased -5% -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.4</amount> <!-- P. Atk. +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Resistance to Darkness attacks +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount> <!-- MP consumption of the active skill is decreased -5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -169,26 +329,52 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8206" levels="1" name="Dynasty Breastplate - PvP">
+	<skill id="8206" toLevel="1" name="Dynasty Breastplate - PvP">
 		<!-- Increases P. Def./Max. HP/Resistance to Darkness Attribute, and decreases MP consumption when using Song/Dance. Decreases damage received during PvP and decreases all the attacker's speeds with a fixed rate. -->
 		<icon>icon.armor_t91_uke_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.054</mul> <!-- P. Def. +5.4% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 effect -->
-				<mul stat="danceMpConsumeRate">0.95</mul> <!-- MP consumption is decreased when song and dance skills are used -5% -->
-				<add stat="darkRes">8</add> <!-- Dark resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.4</amount> <!-- P. Def. +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 effect -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount> <!-- MP consumption is decreased when song and dance skills are used -5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -198,26 +384,52 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8207" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8207" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases accuracy/evasion/Max. HP/resistance to darkness attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">1.72</add> <!-- Evacion +1.72 -->
-				<add stat="accCombat">1.72</add> <!-- Accuracy +1.72 -->
-				<add stat="maxHp">418</add> <!-- MaxHP +418 -->
-				<add stat="darkRes">6</add> <!-- Darkness Resistance +6 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>1.72</amount> <!-- Evacion +1.72 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>1.72</amount> <!-- Accuracy +1.72 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>418</amount> <!-- MaxHP +418 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6</amount> <!-- Darkness Resistance +6 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -227,12 +439,12 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8208" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8208" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases evasion/Max. HP/Atk. Spd./resistance to hold. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ud_i00</icon>
 		<operateType>P</operateType>
@@ -247,37 +459,95 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>13</HOLD>
-				<add stat="rEvas">4.3</add> <!-- Evasion +4.3 -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 Effect -->
-				<mul stat="pAtkSpd">1.0266</mul> <!-- Atk. Spd. are increased +2.66% -->
-				<add stat="darkRes">8</add> <!-- Dark resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4.3</amount> <!-- Evasion +4.3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 Effect -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>2.66</amount> <!-- Atk. Spd. are increased +2.66% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8209" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8209" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases accuracy/Max. MP/Atk. Spd./MP Recovery Rate/resistance to darkness attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ub_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4.3</add> <!-- Accuracy +4.3 -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 Effect -->
-				<mul stat="pAtkSpd">1.0266</mul> <!-- Atk. Spd. are increased +2.66% -->
-				<add stat="regMp">1.72</add> <!-- MP recovery are increased +1.72 -->
-				<add stat="darkRes">8</add> <!-- Dark resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4.3</amount> <!-- Accuracy +4.3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 Effect -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>2.66</amount> <!-- Atk. Spd. are increased +2.66% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>1.72</amount> <!-- MP recovery are increased +1.72 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -287,25 +557,47 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8210" levels="1" name="Dynasty Tunic - PvP">
+	<skill id="8210" toLevel="1" name="Dynasty Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/resistance to darkness attribute. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.12</mul> <!-- Casting Spd. +12% -->
-				<add stat="maxMp">257</add> <!-- Max MP +257 -->
-				<add stat="darkRes">6</add> <!-- Darkness Resistance +6 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>12</amount> <!-- Casting Spd. +12% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>257</amount> <!-- Max MP +257 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>6</amount> <!-- Darkness Resistance +6 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -320,22 +612,52 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8211" levels="1" name="Dynasty Tunic - PvP">
+	<skill id="8211" toLevel="1" name="Dynasty Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/Heal Power/resistance to darkness attribute, and decreases magic cancel rate against damage. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_uh_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<add stat="healEffect">20</add> <!-- Increase amount of heal +20 -->
-				<sub stat="cancel">15</sub> <!-- Decrease magic cancel rate -15% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>20</amount> <!-- Increase amount of heal +20 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-15</amount> <!-- Decrease magic cancel rate -15% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -350,22 +672,52 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8212" levels="1" name="Dynasty Tunic - PvP">
+	<skill id="8212" toLevel="1" name="Dynasty Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/resistance to darkness Attribute, and decreases MP consumption/magic cancel rate against damage. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_ue_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<sub stat="cancel">15</sub> <!-- Decrease magic cancel rate -15% -->
-				<mul stat="magicalMpConsumeRate">0.95</mul> <!-- Decrease MP consumption -5% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-15</amount> <!-- Decrease magic cancel rate -15% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount> <!-- Decrease MP consumption -5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -380,22 +732,52 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8213" levels="1" name="Dynasty Tunic - PvP">
+	<skill id="8213" toLevel="1" name="Dynasty Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/P. Atk./P. Def./resistance to darkness Attribute. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_us_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<mul stat="pDef">1.026</mul> <!-- P. Def. +2.6% -->
-				<mul stat="pAtk">1.026</mul> <!-- Increase P. Atk. +2.6% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>2.6</amount> <!-- P. Def. +2.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>2.6</amount> <!-- Increase P. Atk. +2.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -410,21 +792,47 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8214" levels="1" name="Dynasty Tunic - PvP">
+	<skill id="8214" toLevel="1" name="Dynasty Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/Magic Power/resistance to darkness attribute. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_uw_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<mul stat="mAtk">1.054</mul> <!-- Increase M. Atk +5.4% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>5.4</amount> <!-- Increase M. Atk +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -439,21 +847,47 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8215" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8215" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases P. Atk./Max. HP/resistanced to darkness attribute, and decreases MP consumption. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ud_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.054</mul> <!-- P. Atk. +5.4% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 Effect -->
-				<add stat="darkRes">8</add> <!-- Dark resistance +8 -->
-				<mul stat="physicalMpConsumeRate">0.95</mul> <!-- MP consumption of the active skill is decreased -5% -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.4</amount> <!-- P. Atk. +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 Effect -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount> <!-- MP consumption of the active skill is decreased -5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -463,27 +897,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8216" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8216" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases P. Atk./Max. HP/Critical Rate/Critical Damage/resistance to darkness attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ub_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.054</mul> <!-- P. Atk +5.4% -->
-				<add stat="maxHp">492</add> <!-- MaxHP +492 -->
-				<add stat="critRate">24.6</add> <!-- Critical Damage Chance +24.6 -->
-				<add stat="critDmgAdd">234</add> <!-- Critical Damage +234 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.4</amount> <!-- P. Atk +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- MaxHP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>24.6</amount> <!-- Critical Damage Chance +24.6 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>234</amount> <!-- Critical Damage +234 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -493,27 +957,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8217" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8217" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases Magic Speed/Max. MP/resistance to darkness Attribute, and decreases MP consumption/magic cancel rate against damage. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t93_ue_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<sub stat="cancel">15</sub> <!-- Decrease magic cancel rate -15% -->
-				<mul stat="magicalMpConsumeRate">0.95</mul> <!-- decrease MP consumption -5% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-15</amount> <!-- Decrease magic cancel rate -15% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount> <!-- decrease MP consumption -5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -523,27 +1017,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8218" levels="1" name="Dynasty Leather Armor - PvP">
+	<skill id="8218" toLevel="1" name="Dynasty Leather Armor - PvP">
 		<!-- Increases P. Atk./P. Def./Max. HP/Attack Speed/resistance to darkness Attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.054</mul> <!-- increase Atk. Spd. +5.4% -->
-				<mul stat="pAtk">1.0266</mul> <!-- Increase P. Atk. +2.66% -->
-				<mul stat="pDef">1.0266</mul> <!-- Increase P. Def. +2.66% -->
-				<add stat="maxHp">492</add> <!-- MaxHP +492 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5.4</amount> <!-- increase Atk. Spd. +5.4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>2.66</amount> <!-- Increase P. Atk. +2.66% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>2.66</amount> <!-- Increase P. Def. +2.66% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- MaxHP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -553,12 +1077,12 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8219" levels="1" name="Dynasty Platinum Plate - PvP">
+	<skill id="8219" toLevel="1" name="Dynasty Platinum Plate - PvP">
 		<!-- Increases P. Def./Max. HP/effectiveness of HP recovery magic/resistance to shock. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_uk_i00</icon>
 		<operateType>P</operateType>
@@ -573,37 +1097,95 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>15</SHOCK>
-				<mul stat="pDef">1.066</mul> <!-- P. Def. +6.6% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 -->
-				<mul stat="healEffect">1.04</mul> <!-- Heal Capacity +4% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>6.6</amount> <!-- P. Def. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>4</amount> <!-- Heal Capacity +4% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8220" levels="1" name="Dynasty Platinum Plate - PvP">
+	<skill id="8220" toLevel="1" name="Dynasty Platinum Plate - PvP">
 		<!-- Increases P. Atk./Max. HP/critical rate/resistance to darkness attribute/critical damage. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_uw_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.066</mul> <!-- P. Atk. +6.6% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 -->
-				<add stat="critRate">29.5</add> <!-- Critical Rate +29.5 Increase -->
-				<add stat="critDmgAdd">282</add> <!-- Critical Damage +282 -->
-				<add stat="darkRes">8</add> <!-- Darkness Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.6</amount> <!-- P. Atk. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>29.5</amount> <!-- Critical Rate +29.5 Increase -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>282</amount> <!-- Critical Damage +282 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Darkness Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -613,26 +1195,52 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8221" levels="1" name="Dynasty Platinum Plate - PvP">
+	<skill id="8221" toLevel="1" name="Dynasty Platinum Plate - PvP">
 		<!-- Increases P. Def./Max. HP/resistance to darkness attribute, and decreases MP consumption when using Song/Dance. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_uke_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.066</mul> <!-- P. Def. +6.6% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 -->
-				<mul stat="danceMpConsumeRate">0.94</mul> <!-- MP Consumption -6% Decrease for Song and Dance Skills -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpPhysDef">1.05</mul>
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>6.6</amount> <!-- P. Def. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-6</amount> <!-- MP Consumption -6% Decrease for Song and Dance Skills -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -642,26 +1250,52 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8222" levels="1" name="Dynasty Platinum Plate - PvP">
+	<skill id="8222" toLevel="1" name="Dynasty Platinum Plate - PvP">
 		<!-- Increases P. Atk./Max. HP/resistanced to darkness attribute, and decreases MP consumption. Decreases damage received during PvP and has a chance to decrease all the attacker's speeds. -->
 		<icon>icon.armor_t91_uf_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.066</mul> <!-- P. Atk. +6.6% -->
-				<add stat="maxHp">492</add> <!-- Max. HP +492 -->
-				<add stat="darkRes">8</add> <!-- Resistance to Darkness attacks +8 -->
-				<mul stat="physicalMpConsumeRate">0.94</mul> <!-- Decreases MP consumption by 6% for active skills -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.6</amount> <!-- P. Atk. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max. HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Resistance to Darkness attacks +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-6</amount> <!-- Decreases MP consumption by 6% for active skills -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -671,12 +1305,12 @@
 				<chance>2</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8223" levels="1" name="Dynasty Jewel Leather Mail - PvP">
+	<skill id="8223" toLevel="1" name="Dynasty Jewel Leather Mail - PvP">
 		<!-- Increases evasion/Max. HP/Atk. Spd./resistance to hold. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ud_i00</icon>
 		<operateType>P</operateType>
@@ -691,37 +1325,95 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>15</HOLD>
-				<add stat="rEvas">5.3</add> <!-- Evasion +5.3 -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 -->
-				<mul stat="pAtkSpd">1.0324</mul> <!-- Atk. Spd. +3.24% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>5.3</amount> <!-- Evasion +5.3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>3.24</amount> <!-- Atk. Spd. +3.24% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8224" levels="1" name="Dynasty Jewel Leather Mail - PvP">
+	<skill id="8224" toLevel="1" name="Dynasty Jewel Leather Mail - PvP">
 		<!-- Increases accuracy/Max. MP/Atk. Spd./MP Recovery Rate/resistance to darkness attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ub_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">5.3</add> <!-- Accuracy +5.3 -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<mul stat="pAtkSpd">1.0324</mul> <!-- Atk. Spd. +3.24% -->
-				<add stat="regMp">1.066</add> <!-- MP Recovery +6.6% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>5.3</amount> <!-- Accuracy +5.3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>3.24</amount> <!-- Atk. Spd. +3.24% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>1.066</amount> <!-- MP Recovery +6.6% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -731,26 +1423,52 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8225" levels="1" name="Dynasty Jewel Leather Mail - PvP">
+	<skill id="8225" toLevel="1" name="Dynasty Jewel Leather Mail - PvP">
 		<!-- Increases P. Atk./Max. HP/resistanced to darkness attribute, and decreases MP consumption. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ud_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.066</mul> <!-- P. Atk. +6.6% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="physicalMpConsumeRate">0.94</mul> <!-- MP Consumption -6% -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.6</amount> <!-- P. Atk. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-6</amount> <!-- MP Consumption -6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -760,27 +1478,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8226" levels="1" name="Dynasty Jewel Leather Mail - PvP">
+	<skill id="8226" toLevel="1" name="Dynasty Jewel Leather Mail - PvP">
 		<!-- Increases P. Atk./Max. HP/Critical Rate/Critical Damage/resistance to darkness attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ub_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.066</mul> <!-- Physical Attack Power +6.6% -->
-				<add stat="maxHp">492</add> <!-- Maximum HP +492 effect -->
-				<add stat="critRate">29.5</add> <!-- Critical Rate +29.5 Increase -->
-				<add stat="critDmgAdd">282</add> <!-- Critical Damage +282 -->
-				<add stat="darkRes">8</add> <!-- Darkness Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>6.6</amount> <!-- Physical Attack Power +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Maximum HP +492 effect -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>29.5</amount> <!-- Critical Rate +29.5 Increase -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>282</amount> <!-- Critical Damage +282 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Darkness Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -790,27 +1538,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8227" levels="1" name="Dynasty Jewel Leather Mail - PvP">
+	<skill id="8227" toLevel="1" name="Dynasty Jewel Leather Mail - PvP">
 		<!-- Increases P. Atk./P. Def./Max. HP/Attack Speed/resistance to darkness Attribute. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ub_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.066</mul> <!-- Atk. Spd. +6.6% -->
-				<mul stat="pAtk">1.0266</mul> <!-- P. Atk. +2.66% -->
-				<mul stat="pDef">1.0266</mul> <!-- P. Def. +2.66% -->
-				<add stat="maxHp">492</add> <!-- Max HP +492 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>6.6</amount> <!-- Atk. Spd. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>2.66</amount> <!-- P. Atk. +2.66% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>2.66</amount> <!-- P. Def. +2.66% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>492</amount> <!-- Max HP +492 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -820,27 +1598,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8228" levels="1" name="Dynasty Jewel Leather Mail - PvP">
+	<skill id="8228" toLevel="1" name="Dynasty Jewel Leather Mail - PvP">
 		<!-- Increases Magic Speed/Max. MP/resistance to darkness Attribute, and decreases MP consumption/magic cancel rate against damage. Decreases damage received during PvP and has a chance to cancel the opponent's target when being attacked. -->
 		<icon>icon.armor_t92_ub_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<sub stat="cancel">15</sub> <!-- Decrease magic cancel rate -15% -->
-				<mul stat="magicalMpConsumeRate">0.94</mul> <!-- Decrease MP consumption -6% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-15</amount> <!-- Decrease magic cancel rate -15% -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-6</amount> <!-- Decrease MP consumption -6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -850,27 +1658,57 @@
 				<chance>2</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8229" levels="1" name="Dynasty Silver Satin Tunic - PvP">
+	<skill id="8229" toLevel="1" name="Dynasty Silver Satin Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/Heal Power/resistance to darkness attribute, and decreases magic cancel rate against damage. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_uh_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<add stat="healEffect">22</add> <!-- Heal Capacity +22 -->
-				<sub stat="cancel">15</sub> <!-- Magic Cancel Rate -15 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>22</amount> <!-- Heal Capacity +22 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-15</amount> <!-- Magic Cancel Rate -15 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -885,22 +1723,52 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8230" levels="1" name="Dynasty Silver Satin Tunic - PvP">
+	<skill id="8230" toLevel="1" name="Dynasty Silver Satin Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/resistance to darkness Attribute, and decreases MP consumption/magic cancel rate against damage. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_ue_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<sub stat="cancel">15</sub> <!-- Magic Cancel Rate -15 -->
-				<mul stat="magicalMpConsumeRate">0.94</mul> <!-- MP Consumption -6% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-15</amount> <!-- Magic Cancel Rate -15 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-6</amount> <!-- MP Consumption -6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -915,22 +1783,52 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8231" levels="1" name="Dynasty Silver Satin Tunic - PvP">
+	<skill id="8231" toLevel="1" name="Dynasty Silver Satin Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/P. Atk./P. Def./resistance to darkness Attribute. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_us_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<mul stat="pDef">1.033</mul> <!-- P. Def. +3.3% -->
-				<mul stat="pAtk">1.033</mul> <!-- P. Atk. +3.3% -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>3.3</amount> <!-- P. Def. +3.3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>3.3</amount> <!-- P. Atk. +3.3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -945,21 +1843,47 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8232" levels="1" name="Dynasty Silver Satin Tunic - PvP">
+	<skill id="8232" toLevel="1" name="Dynasty Silver Satin Tunic - PvP">
 		<!-- Increases Magic Speed/Max. MP/Magic Power/resistance to darkness attribute. Decreases damage received during PvP, and has a chance to decrease critical rate and critical damage when being attacked. -->
 		<icon>icon.armor_t93_uw_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Spd. +15% -->
-				<mul stat="mAtk">1.066</mul> <!-- M. Atk. +6.6% -->
-				<add stat="maxMp">321</add> <!-- Max MP +321 -->
-				<add stat="darkRes">8</add> <!-- Dark Resistance +8 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Spd. +15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>6.6</amount> <!-- M. Atk. +6.6% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>321</amount> <!-- Max MP +321 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>8</amount> <!-- Dark Resistance +8 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -974,31 +1898,35 @@
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8233" levels="1" name="Zubei's Helmet">
+	<skill id="8233" toLevel="1" name="Zubei's Helmet">
 		<!-- Increases Evasion. -->
 		<icon>icon.armor_helmet_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>58</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">0.88</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>0.88</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8234" levels="1" name="Zubei's Helmet">
+	<skill id="8234" toLevel="1" name="Zubei's Helmet">
 		<!-- Increases M. Atk. -->
 		<icon>icon.armor_helmet_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>58</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.0125</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1.25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8235" levels="1" name="Nightmare Helm">
+	<skill id="8235" toLevel="1" name="Nightmare Helm">
 		<!-- Increases M. Def. and resistance to sleep/hold attacks. -->
 		<icon>icon.armor_leather_helmet_i00</icon>
 		<operateType>P</operateType>
@@ -1008,11 +1936,15 @@
 			<effect name="DefenceTrait">
 				<SLEEP>17.5</SLEEP>
 				<HOLD>17.5</HOLD>
-				<mul stat="mDef">1.0062</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8236" levels="1" name="Nightmare Helm">
+	<skill id="8236" toLevel="1" name="Nightmare Helm">
 		<!-- Increases MP regeneration/M. Atk. And resistance to sleep/hold attacks. -->
 		<icon>icon.armor_leather_helmet_i00</icon>
 		<operateType>P</operateType>
@@ -1022,12 +1954,20 @@
 			<effect name="DefenceTrait">
 				<SLEEP>17.5</SLEEP>
 				<HOLD>17.5</HOLD>
-				<mul stat="regMp">1.0062</mul>
-				<mul stat="mAtk">1.0062</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>0.62</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8237" levels="1" name="Shalin Heal">
+	<skill id="8237" toLevel="1" name="Shalin Heal">
 		<!-- Recovers using the power of the talisman attached to the Sword of Fire and Water. -->
 		<icon>icon.skill1401</icon>
 		<operateType>A1</operateType>
@@ -1046,11 +1986,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8238" levels="1" name="Shalin Strike">
+	<skill id="8238" toLevel="1" name="Shalin Strike">
 		<!-- Inflicts a powerful physical water attack on the enemy using the power of the talisman attached to the Sword of Fire and Water. -->
 		<icon>icon.skill0003</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-650</effectPoint>
 		<effectRange>400</effectRange>
@@ -1063,7 +2003,7 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="8239" levels="1" name="Critical Up">
+	<skill id="8239" toLevel="1" name="Critical Up">
 		<!-- Increases Critical Rate and Atk. Spd. Improves chance of a critical hit from range attacks. -->
 		<icon>icon.skill5760</icon>
 		<operateType>A2</operateType>
@@ -1077,9 +2017,15 @@
 		<mpConsume>74</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageDealt">
 				<attackerType>Creature</attackerType>
@@ -1095,15 +2041,15 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8240" levels="3" name="Obliteration Storm">
+	<skill id="8240" toLevel="3" name="Obliteration Storm">
 		<!-- Level 1: Delivers a powerful range attack, shocking the target. Consumes all accumulated critical hits. Requires a Stage 3 critical hit. -->
 		<!-- Level 2: Delivers a powerful range attack, shocking the target. Consumes all accumulated critical hits. Requires a Stage 5 critical hit. -->
 		<!-- Level 3: Delivers a powerful range attack, shocking the target. Consumes all accumulated critical hits. Requires a Stage 7 critical hit. -->
-		<table name="#abnormalLevel">4 6 8</table>
-		<table name="#power">9132 12784 16436</table>
 		<icon>icon.weapon_long_spear_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -1116,13 +2062,14 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>73</magicLevel>
-		<mpConsume>149</mpConsume>
-		<power>#power</power>
+		<mpConsume>148</mpConsume>
+		<power>
+			<value level="1">9132</value>
+			<value level="2">12784</value>
+			<value level="3">16436</value>
+		</power>
 		<reuseDelay>20000</reuseDelay>
 		<trait>SHOCK</trait>
-		<conditions msgId="113" addName="1">
-			<player checkAbnormal="SEED_OF_CRITICAL,#abnormalLevel" />
-		</conditions>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Stun" />
@@ -1133,7 +2080,7 @@
 			</effect>
 		</selfEffects>
 	</skill>
-	<skill id="8241" levels="1" name="Critical Up">
+	<skill id="8241" toLevel="1" name="Critical Up">
 		<!-- Temporarily increases critical attack power rate. Effect 3. -->
 		<icon>icon.skill1077</icon>
 		<operateType>A2</operateType>
@@ -1151,21 +2098,23 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8242" levels="1" name="Ice Ball">
+	<skill id="8242" toLevel="1" name="Ice Ball">
 		<!-- Inflicts a powerful long-range water attack on the enemy. -->
 		<icon>icon.skill1184</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-574</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>3100</hitTime>
 		<magicLevel>61</magicLevel>
 		<mpConsume>61</mpConsume>
@@ -1175,16 +2124,16 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="8243" levels="1" name="Chill Strike">
+	<skill id="8243" toLevel="1" name="Chill Strike">
 		<!-- Inflicts a powerful short-range water attack on the enemy. -->
 		<icon>icon.skill0105</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>40</castRange>
 		<effectPoint>-574</effectPoint>
 		<effectRange>400</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>850</hitTime>
 		<magicLevel>61</magicLevel>
 		<mpConsume>61</mpConsume>
@@ -1194,7 +2143,7 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="8244" levels="1" name="Transform Gatekeeper">
+	<skill id="8244" toLevel="1" name="Transform Gatekeeper">
 		<!-- Transforms target into a Gatekeeper. Allows energy to be restored when Exp. Points are acquired. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1207,16 +2156,20 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
 				<id>319</id>
-				<sub stat="vitalityConsumeRate">10</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8245" levels="1" name="Summon Agathion - Love">
+	<skill id="8245" toLevel="1" name="Summon Agathion - Love">
 		<!-- Summon an Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1230,7 +2183,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8246" levels="1" name="Transform Pumpkin Ghost">
+	<skill id="8246" toLevel="1" name="Transform Pumpkin Ghost">
 		<!-- Transform into a Pumpkin Ghost. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1242,7 +2195,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1250,7 +2203,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8247" levels="1" name="Mount Light Purple Maned Horse">
+	<skill id="8247" toLevel="1" name="Mount Light Purple Maned Horse">
 		<!-- Mounts a Light Purple Maned Horse. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1263,7 +2216,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1271,7 +2224,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8248" levels="1" name="Cancel Gatekeeper Transformation">
+	<skill id="8248" toLevel="1" name="Cancel Gatekeeper Transformation">
 		<!-- Cancels transformation. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A1</operateType>
@@ -1286,7 +2239,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8249" levels="1" name="Cancel Critical Hit">
+	<skill id="8249" toLevel="1" name="Cancel Critical Hit">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>10</effectPoint>
@@ -1298,29 +2251,32 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8250" levels="2" name="Summon Tigress">
+	<skill id="8250" toLevel="2" name="Summon Tigress">
 		<!-- Level 1: Summons Tigress. -->
 		<!-- Level 2: Summons a strengthened Tigress. -->
-		<table name="#npcIds">14916 14917</table>
 		<icon>icon.skill0283</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>15000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>63</magicLevel>
-		<mpConsume>117</mpConsume>
+		<mpConsume>93</mpConsume>
+		<mpInitialConsume>24</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<conditions>
-			<player canSummon="true" />
+			<condition name="CanSummon" />
 		</conditions>
 		<effects>
 			<effect name="Summon">
-				<npcId>#npcIds</npcId>
+				<npcId>
+					<value level="1">14916</value>
+					<value level="2">14917</value>
+				</npcId>
 				<lifeTime>1200</lifeTime>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8251" levels="1" name="Collection Agathion Release Seal">
+	<skill id="8251" toLevel="1" name="Collection Agathion Release Seal">
 		<!-- Removes the seal on a Collection Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1334,7 +2290,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8252" levels="1" name="Test - Transform Mount1">
+	<skill id="8252" toLevel="1" name="Test - Transform Mount1">
 		<!-- Mounts a test mount. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1346,10 +2302,10 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 	</skill>
-	<skill id="8253" levels="1" name="Test - Transform Mount2">
+	<skill id="8253" toLevel="1" name="Test - Transform Mount2">
 		<!-- Mounts a test mount. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1361,10 +2317,10 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 	</skill>
-	<skill id="8254" levels="1" name="Release Seal on Agathion - Monkey">
+	<skill id="8254" toLevel="1" name="Release Seal on Agathion - Monkey">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1378,7 +2334,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8255" levels="1" name="Release Seal on Agathion - Griffin">
+	<skill id="8255" toLevel="1" name="Release Seal on Agathion - Griffin">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1392,7 +2348,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8256" levels="1" name="Release Seal on Agathion - Joy">
+	<skill id="8256" toLevel="1" name="Release Seal on Agathion - Joy">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1406,7 +2362,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8257" levels="1" name="Release Seal on Agathion - Anger">
+	<skill id="8257" toLevel="1" name="Release Seal on Agathion - Anger">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1420,7 +2376,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8258" levels="1" name="Release Seal on Agathion - Sorrow">
+	<skill id="8258" toLevel="1" name="Release Seal on Agathion - Sorrow">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1434,7 +2390,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8259" levels="1" name="Release Seal on Agathion - Girl Teddy Boy">
+	<skill id="8259" toLevel="1" name="Release Seal on Agathion - Girl Teddy Boy">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1448,7 +2404,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8260" levels="1" name="Release Seal on Agathion - Girl Teddy Girl">
+	<skill id="8260" toLevel="1" name="Release Seal on Agathion - Girl Teddy Girl">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1462,7 +2418,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8261" levels="1" name="Steam Beatle Mount">
+	<skill id="8261" toLevel="1" name="Steam Beatle Mount">
 		<!-- Allows user to mount a Steam Beatle. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1475,7 +2431,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1483,7 +2439,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8262" levels="1" name="Tawny Maned Lion Mount">
+	<skill id="8262" toLevel="1" name="Tawny Maned Lion Mount">
 		<!-- Mounts a tawny maned lion. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1496,7 +2452,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1504,7 +2460,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8263" levels="1" name="Transform Snow Kung">
+	<skill id="8263" toLevel="1" name="Transform Snow Kung">
 		<!-- Transforms user into a Snow Kung. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1516,7 +2472,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1524,7 +2480,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8264" levels="1" name="Transform Scarecrow Jack">
+	<skill id="8264" toLevel="1" name="Transform Scarecrow Jack">
 		<!-- Transforms user into Scarecrow Jack. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1536,7 +2492,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1544,7 +2500,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8265" levels="1" name="Transform Tin Golem">
+	<skill id="8265" toLevel="1" name="Transform Tin Golem">
 		<!-- Transforms user into a Tin Golem. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1556,7 +2512,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1564,61 +2520,61 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8266" levels="1" name="Gludio Talisman">
+	<skill id="8266" toLevel="1" name="Gludio Talisman">
 		<icon>icon.skill08266</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8267" levels="1" name="Dion Talisman">
+	<skill id="8267" toLevel="1" name="Dion Talisman">
 		<icon>icon.skill08267</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8268" levels="1" name="Giran Talisman">
+	<skill id="8268" toLevel="1" name="Giran Talisman">
 		<icon>icon.skill08268</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8269" levels="1" name="Oren Talisman">
+	<skill id="8269" toLevel="1" name="Oren Talisman">
 		<icon>icon.skill08269</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8270" levels="1" name="Aden Talisman">
+	<skill id="8270" toLevel="1" name="Aden Talisman">
 		<icon>icon.skill08270</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8271" levels="1" name="Innadril Talisman">
+	<skill id="8271" toLevel="1" name="Innadril Talisman">
 		<icon>icon.skill08271</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8272" levels="1" name="Goddard Talisman">
+	<skill id="8272" toLevel="1" name="Goddard Talisman">
 		<icon>icon.skill08272</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8273" levels="1" name="Rune Talisman">
+	<skill id="8273" toLevel="1" name="Rune Talisman">
 		<icon>icon.skill08273</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8274" levels="1" name="Schuttgart Talisman">
+	<skill id="8274" toLevel="1" name="Schuttgart Talisman">
 		<icon>icon.skill08274</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8275" levels="1" name="Release Seal on Agathion - pvp">
+	<skill id="8275" toLevel="1" name="Release Seal on Agathion - pvp">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1632,28 +2588,33 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8276" levels="1" name="Shield Branding">
+	<skill id="8276" toLevel="1" name="Shield Branding">
 		<!-- Stuns certain monsters within the Tumor of Death and the Seed of Infinity, causing them to become immobile or lose their target. -->
 		<icon>icon.skill0092</icon>
 		<operateType>A2</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>FAN</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3</abnormalTime>
 		<abnormalType>STUN</abnormalType>
 		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<activateRate>80</activateRate>
 		<affectLimit>5-15</affectLimit>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>120</attributeValue>
 		<basicProperty>CON</basicProperty>
 		<effectPoint>-100</effectPoint>
-		<fanRange>0,0,150,90</fanRange>
+		<fanRange>0;0;150;90</fanRange>
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>85</magicLevel>
+		<mpConsume>83</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="8277" levels="1" name="Transform Native">
+	<skill id="8277" toLevel="1" name="Transform Native">
 		<!-- Transforms user into a Native. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1665,7 +2626,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>56</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1673,7 +2634,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8278" levels="1" name="Transform Guard of Down">
+	<skill id="8278" toLevel="1" name="Transform Guard of Down">
 		<!-- Transforms into a Guard of the Dawn. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1685,7 +2646,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>56</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1693,7 +2654,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8279" levels="1" name="Blessing of Fire">
+	<skill id="8279" toLevel="1" name="Blessing of Fire">
 		<!-- Blessing of fire. Fire attribute is bestowed on physical attacks. -->
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
@@ -1705,7 +2666,7 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
-	<skill id="8280" levels="1" name="Blessing of Earth">
+	<skill id="8280" toLevel="1" name="Blessing of Earth">
 		<!-- Blessing of earth. Earth attribute is bestowed on physical attacks. -->
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
@@ -1717,21 +2678,21 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
-	<skill id="8281" levels="1" name="Inventory Slot Add">
+	<skill id="8281" toLevel="1" name="Inventory Slot Add">
 		<!-- Increases inventory size when wearing a belt. -->
 		<icon>icon.skill8281</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>81</magicLevel>
 	</skill>
-	<skill id="8282" levels="1" name="Cloak Slot Add">
+	<skill id="8282" toLevel="1" name="Cloak Slot Add">
 		<!-- Activates the cloak slot. -->
 		<icon>icon.skill8282</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>81</magicLevel>
 	</skill>
-	<skill id="8283" levels="1" name="Vesper Heavy Armor Set">
+	<skill id="8283" toLevel="1" name="Vesper Heavy Armor Set">
 		<!-- When equipped, increases P. Atk./P. Def. by 5.57%, Max HP by 531, and resistance to sleep/hold attacks by 70%. STR+2, DEX-2 -->
 		<icon>icon.armor_t94_u_i00</icon>
 		<operateType>P</operateType>
@@ -1741,13 +2702,25 @@
 			<effect name="DefenceTrait">
 				<HOLD>70</HOLD>
 				<SLEEP>70</SLEEP>
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pDef">1.0557</mul> <!-- P. Def. +5.57% -->
-				<add stat="maxHp">531</add> <!-- Max HP by 531 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount> <!-- P. Def. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>531</amount> <!-- Max HP by 531 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8284" levels="1" name="Vesper Noble Heavy Armor Set">
+	<skill id="8284" toLevel="1" name="Vesper Noble Heavy Armor Set">
 		<!-- When equipped, increases P. Atk./P. Def. by 5.57%, Max HP by 540, and resistance to sleep/hold attacks by 70%. Cloak equip possible. STR+2, DEX-2 -->
 		<icon>icon.armor_t94_u_i01</icon>
 		<operateType>P</operateType>
@@ -1757,45 +2730,85 @@
 			<effect name="DefenceTrait">
 				<HOLD>70</HOLD>
 				<SLEEP>70</SLEEP>
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pDef">1.0557</mul> <!-- P. Def. +5.57% -->
-				<add stat="maxHp">541</add> <!-- Max HP 541 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount> <!-- P. Def. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>541</amount> <!-- Max HP 541 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8285" levels="1" name="Vesper Light Armor Set">
+	<skill id="8285" toLevel="1" name="Vesper Light Armor Set">
 		<!-- When equipped, increases P. Atk. by 5.57%, Atk. Spd./MP Recovery by 5% and Max MP by 347. STR+1, CON-2, DEX+1 -->
 		<icon>icon.armor_t95_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pAtkSpd">1.05</mul> <!-- Atk. Spd. +5% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Rate by 5% -->
-				<add stat="maxMp">347</add> <!-- Max MP by 347 -->
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount> <!-- Atk. Spd. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Rate by 5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>347</amount> <!-- Max MP by 347 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8286" levels="1" name="Vesper Noble Light Armor Set">
+	<skill id="8286" toLevel="1" name="Vesper Noble Light Armor Set">
 		<!-- When equipped, increases P. Atk. by 5.57%, Atk. Spd./MP Recovery by 5% and Max MP by 354. Cloak equip possible. STR+1, CON-2, DEX+1 -->
 		<icon>icon.armor_t95_u_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pAtkSpd">1.05</mul> <!-- Atk. Spd. +5% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Rate by 5% -->
-				<add stat="maxMp">354</add> <!-- Max MP by 354 -->
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount> <!-- Atk. Spd. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Rate by 5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>354</amount> <!-- Max MP by 354 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8287" levels="1" name="Vesper Robe Set">
+	<skill id="8287" toLevel="1" name="Vesper Robe Set">
 		<!-- When equipped, increases M. Atk. by 8.47%, casting speed by 15%, MP Recovery by 5%, and resistance to stun attacks by 50%. Decreases damage canceled by magic to 30. INT+1, MEN-2, WIT+1 -->
 		<icon>icon.armor_t96_u_i00</icon>
 		<operateType>P</operateType>
@@ -1804,14 +2817,30 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.0847</mul> <!-- M. Atk. 8.47% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Speed 15% -->
-				<mul stat="regMp">1.0557</mul> <!-- MP Recovery Rate by 5.57% -->
-				<sub stat="cancel">30</sub> <!-- decreases the damage to be cancelled by magic by 30 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.47</amount> <!-- M. Atk. 8.47% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Speed 15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5.57</amount> <!-- MP Recovery Rate by 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-30</amount> <!-- decreases the damage to be cancelled by magic by 30 -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8288" levels="1" name="Vesper Noble Robe Set">
+	<skill id="8288" toLevel="1" name="Vesper Noble Robe Set">
 		<!-- When equipped, increases M. Atk. by 8.47%, casting speed by 15%, MP Recovery by 5%, and resistance to stun attacks by 50%. Decreases damage canceled by magic to 30. Cloak equip possible. INT+1, MEN-2, WIT+1 -->
 		<icon>icon.armor_t96_u_i01</icon>
 		<operateType>P</operateType>
@@ -1820,56 +2849,114 @@
 		<effects>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.0847</mul> <!-- M. Atk. 8.47% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Speed 15% -->
-				<mul stat="regMp">1.0557</mul> <!-- MP Recovery Rate by 5.57% -->
-				<sub stat="cancel">30</sub> <!-- decreases the damage to be cancelled by magic by 30 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.47</amount> <!-- M. Atk. 8.47% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Speed 15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5.57</amount> <!-- MP Recovery Rate by 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-30</amount> <!-- decreases the damage to be cancelled by magic by 30 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8289" levels="1" name="Special Ability Focus">
+	<skill id="8289" toLevel="1" name="Special Ability Focus">
 		<!-- Increases critical attack rate and damage inflicted during PvP. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>84</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">102</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>102</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8290" levels="12" name="Add Belt Inventory Slot">
+	<skill id="8290" toLevel="12" name="Add Belt Inventory Slot">
 		<!-- Increases inventory size when wearing a belt. -->
-		<table name="#inventoryLimit">3 6 9 12 15 18 21 24 27 30 33 36</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="inventoryLimit">#inventoryLimit</add>
+			<effect name="StatModify" fromLevel="1" toLevel="12">
+				<stat>inventoryLimit</stat>
+				<amount>
+					<value level="1">3</value>
+					<value level="2">6</value>
+					<value level="3">9</value>
+					<value level="4">12</value>
+					<value level="5">15</value>
+					<value level="6">18</value>
+					<value level="7">21</value>
+					<value level="8">24</value>
+					<value level="9">27</value>
+					<value level="10">30</value>
+					<value level="11">33</value>
+					<value level="12">36</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8291" levels="12" name="Add Belt Weight Gauge">
+	<skill id="8291" toLevel="12" name="Add Belt Weight Gauge">
 		<!-- Increases the weight gauge when wearing a belt. -->
-		<table name="#weightPenalty">1000 2000 3000 4000 5000 6000 7000 8000 9000 10000 11000 12000</table>
 		<icon>icon.skill0150</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="weightLimit">#weightPenalty</add>
+			<effect name="StatModify" fromLevel="1" toLevel="12">
+				<stat>weightLimit</stat>
+				<amount>
+					<value level="1">1000</value>
+					<value level="2">2000</value>
+					<value level="3">3000</value>
+					<value level="4">4000</value>
+					<value level="5">5000</value>
+					<value level="6">6000</value>
+					<value level="7">7000</value>
+					<value level="8">8000</value>
+					<value level="9">9000</value>
+					<value level="10">10000</value>
+					<value level="11">11000</value>
+					<value level="12">12000</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8292" levels="1" name="Olympiad Warrior's Ring">
+	<skill id="8292" toLevel="1" name="Olympiad Warrior's Ring">
 		<!-- Increases resistance to hold attacks by 30%, the hold attack bonus by 30%, critical attack power by 15%, and accuracy by 2. -->
 		<icon>icon.accessory_tateossian_ring_i00</icon>
 		<operateType>P</operateType>
@@ -1878,15 +2965,23 @@
 		<effects>
 			<effect name="AttackTrait">
 				<HOLD>30</HOLD>
-				<mul stat="critDmg">1.15</mul> <!-- Increases critical attack power by 15% -->
-				<add stat="accCombat">2</add> <!-- Increases accuracy by 2 -->
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>15</amount> <!-- Increases critical attack power by 15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>2</amount> <!-- Increases accuracy by 2 -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>30</HOLD>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8293" levels="1" name="Olympiad Warrior's Earring">
+	<skill id="8293" toLevel="1" name="Olympiad Warrior's Earring">
 		<!-- Increases resistance to shock/mind attack by 20% and shock/mind attack bonus by 20%. Recovers 4% of the damage to the enemy as your HP. Excludes damage caused by skills and long-range attack. -->
 		<icon>icon.accessory_tateossian_earring_i00</icon>
 		<operateType>P</operateType>
@@ -1896,7 +2991,11 @@
 			<effect name="AttackTrait">
 				<SHOCK>20</SHOCK>
 				<DERANGEMENT>20</DERANGEMENT>
-				<add stat="absorbDam">4</add> <!-- Recovers 4% of the damage to the enemy as your HP -->
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>4</amount> <!-- Recovers 4% of the damage to the enemy as your HP -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>20</SHOCK>
@@ -1904,7 +3003,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8294" levels="1" name="Olympiad Warrior's Necklace">
+	<skill id="8294" toLevel="1" name="Olympiad Warrior's Necklace">
 		<!-- Increases resistance to paralysis/shock/sleep attacks by 15%, increases paralysis/shock/sleep attack bonus by 15%, decreases the skill's reuse time by 5%, and reflects 4% of the damage received back to the enemy. Excludes damage caused by skills and long-range attack. -->
 		<icon>icon.accessory_tateossian_necklace_i00</icon>
 		<operateType>P</operateType>
@@ -1915,9 +3014,21 @@
 				<PARALYZE>15</PARALYZE>
 				<SHOCK>15</SHOCK>
 				<SLEEP>15</SLEEP>
-				<mul stat="pReuse">0.95</mul> <!-- Decreases the skill's reuse time by 5% -->
-				<mul stat="mReuse">0.95</mul> <!-- Decreases the skill's reuse time by 5% -->
-				<add stat="reflectDam">4</add> <!-- Reflects 4% of the damage received back to the enemy -->
+			</effect>
+			<effect name="StatModify">
+				<stat>pReuse</stat>
+				<amount>-5</amount> <!-- Decreases the skill's reuse time by 5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mReuse</stat>
+				<amount>-5</amount> <!-- Decreases the skill's reuse time by 5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>4</amount> <!-- Reflects 4% of the damage received back to the enemy -->
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>15</PARALYZE>
@@ -1926,67 +3037,123 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8295" levels="1" name="Special Ability Focus">
+	<skill id="8295" toLevel="1" name="Special Ability Focus">
 		<!-- Increases critical attack rate and damage inflicted during PvP. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>81</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">109.2</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>109.2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8296" levels="1" name="Special Ability Focus">
+	<skill id="8296" toLevel="1" name="Special Ability Focus">
 		<!-- Increases critical attack rate and damage inflicted during PvP. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>83</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">109.2</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>109.2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8297" levels="1" name="Special Ability Haste">
+	<skill id="8297" toLevel="1" name="Special Ability Haste">
 		<!-- Increases Atk. Spd. and damage inflicted during PvP. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.04</mul>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8298" levels="1" name="Special Ability Focus">
+	<skill id="8298" toLevel="1" name="Special Ability Focus">
 		<!-- Increases critical attack rate and damage inflicted during PvP. -->
 		<icon>icon.skill1077</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>85</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">109.2</add>
-				<mul stat="pvpPhysDmg">1.05</mul>
-				<mul stat="pvpPhysSkillsDmg">1.05</mul>
-				<mul stat="pvpMagicalDmg">1.05</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>109.2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8299" levels="1" name="Arcana Sigil">
+	<skill id="8299" toLevel="1" name="Arcana Sigil">
 		<icon>icon.arcana_sigil_i01</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>

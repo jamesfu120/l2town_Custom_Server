@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 
 /**
+ * Handles the client packet for resetting status bonuses.<br>
+ * This packet informs the client to update the player's active status effects.
  * @author Mobius
  */
 public class ExResetStatusBonus extends ClientPacket
@@ -99,13 +101,13 @@ public class ExResetStatusBonus extends ClientPacket
 		
 		if (player.reduceAdena(ItemProcessType.FEE, adenaCost, player, true) && player.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, lcoinCost, player, true))
 		{
-			player.getVariables().remove(PlayerVariables.STAT_POINTS);
-			player.getVariables().remove(PlayerVariables.STAT_STR);
-			player.getVariables().remove(PlayerVariables.STAT_DEX);
-			player.getVariables().remove(PlayerVariables.STAT_CON);
-			player.getVariables().remove(PlayerVariables.STAT_INT);
-			player.getVariables().remove(PlayerVariables.STAT_WIT);
-			player.getVariables().remove(PlayerVariables.STAT_MEN);
+			vars.remove(PlayerVariables.STAT_POINTS);
+			vars.remove(PlayerVariables.STAT_STR);
+			vars.remove(PlayerVariables.STAT_DEX);
+			vars.remove(PlayerVariables.STAT_CON);
+			vars.remove(PlayerVariables.STAT_INT);
+			vars.remove(PlayerVariables.STAT_WIT);
+			vars.remove(PlayerVariables.STAT_MEN);
 			
 			player.getStat().recalculateStats(true);
 			

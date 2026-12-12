@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to cancel a {@code CuriousHouse} quest.<br>
+ * This packet informs the server that the player wants to abort the current house progression.
  * @author Mobius
  */
 public class RequestCancelCuriousHouse extends ClientPacket

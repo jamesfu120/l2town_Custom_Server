@@ -55,8 +55,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.MapUtil;
 
 /**
- * This class handles following admin commands: - show_spawns = shows menu - spawn_index lvl = shows menu for monsters with respective level - spawn_monster id = spawns monster id on target
- * @version $Revision: 1.2.2.5.2.5 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles administrative commands related to spawning entities.<br>
+ * It manages the {@code show_spawns} and {@code spawn_index} menu commands, as well as the {@code spawn_monster} command to place a specific monster ID at the target location.
  */
 public class AdminSpawn implements IAdminCommandHandler
 {
@@ -88,6 +88,14 @@ public class AdminSpawn implements IAdminCommandHandler
 		"admin_circlespawn"
 	};
 	
+	/**
+	 * Processes administrative commands related to NPC and spawn management.<br>
+	 * This method handles various actions such as showing debug menus, listing spawns, and reloading NPCs.<br>
+	 * It also provides functionality for mass unspawning or respawning of all entities in the world.
+	 * @param command The string content of the command sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -665,6 +673,11 @@ public class AdminSpawn implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -672,11 +685,13 @@ public class AdminSpawn implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Get all the spawn of a NPC.
-	 * @param activeChar
-	 * @param npcId
-	 * @param teleportIndex
-	 * @param showposition
+	 * Locates NPCs based on a specific ID and handles teleportation or information display.<br>
+	 * It iterates through the spawn table to find matching entries for the player.<br>
+	 * If a valid index is provided, it teleports the {@code Player} to the target location.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param npcId The unique identifier of the NPC to search for.
+	 * @param teleportIndex The specific index in the spawn list to use for teleportation; use -1 to disable.
+	 * @param showposition Determines whether to display coordinates or perform a teleport.
 	 */
 	private void findNpcs(Player activeChar, int npcId, int teleportIndex, boolean showposition)
 	{
@@ -726,6 +741,12 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Prints the spawn information for a specific {@code Npc}.<br>
+	 * The output format depends on the provided {@code type} value.
+	 * @param target The {@code Npc} object to retrieve data from.
+	 * @param type The integer representing the desired output format.
+	 */
 	private void printSpawn(Npc target, int type)
 	{
 		final int i = target.getId();
@@ -754,6 +775,16 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Spawns a specific monster at the location of a target or the player.<br>
+	 * This method handles both numeric IDs and name-based lookups for templates.<br>
+	 * It manages spawn counts, respawn delays, and persistence settings.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param monsterIdValue The ID or name of the monster to spawn.
+	 * @param respawnTime The delay in milliseconds before the monster respawns.
+	 * @param mobCount The number of monsters to create.
+	 * @param permanentValue Determines if the spawn is added to {@code SpawnData} as a permanent entry.
+	 */
 	private void spawnMonster(Player activeChar, String monsterIdValue, int respawnTime, int mobCount, boolean permanentValue)
 	{
 		WorldObject target = activeChar.getTarget();
@@ -823,6 +854,17 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Spawns a monster at a specific location.<br>
+	 * This method creates a new {@code Spawn} based on the provided ID.<br>
+	 * It handles both world and instance spawning logic.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param id The unique identifier for the monster template.
+	 * @param x The X coordinate of the spawn location.
+	 * @param y The Y coordinate of the spawn location.
+	 * @param z The Z coordinate of the spawn location.
+	 * @param h The heading value for the spawned monster.
+	 */
 	private void spawnMonster(Player activeChar, int id, int x, int y, int z, int h)
 	{
 		WorldObject target = activeChar.getTarget();
@@ -867,6 +909,14 @@ public class AdminSpawn implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Displays a list of monsters based on their level.<br>
+	 * This method generates an HTML message for the player.<br>
+	 * It allows the admin to select a monster to spawn.
+	 * @param activeChar The {@code Player} who will receive the message.
+	 * @param level The level used to filter the monsters.
+	 * @param from The starting index of the monsters to display.
+	 */
 	private void showMonsters(Player activeChar, int level, int from)
 	{
 		final List<NpcTemplate> mobs = NpcData.getInstance().getAllMonstersOfLevel(level);
@@ -893,6 +943,14 @@ public class AdminSpawn implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, tb.toString()));
 	}
 	
+	/**
+	 * Displays a list of NPCs that start with a specific name.<br>
+	 * This method generates an HTML message containing clickable links for the admin.<br>
+	 * It handles pagination to show up to 50 results at a time.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param starting The string prefix used to filter NPC names.
+	 * @param from The index of the NPC to start displaying from in the list.
+	 */
 	private void showNpcs(Player activeChar, String starting, int from)
 	{
 		final List<NpcTemplate> mobs = NpcData.getInstance().getAllNpcStartingWith(starting);

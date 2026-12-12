@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
- * This class handles following admin commands: - GM = turns GM mode off
- * @version $Revision: 1.2.4.4 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles specific administrative chat commands.<br>
+ * It processes the {@code GM} command to turn off GM mode for the user.
  */
 public class AdminGm implements IAdminCommandHandler
 {
@@ -38,6 +38,14 @@ public class AdminGm implements IAdminCommandHandler
 		"admin_gm"
 	};
 	
+	/**
+	 * Processes the admin command sent by a player.<br>
+	 * This method checks if the {@code command} is valid for the {@code activeChar}.<br>
+	 * It handles the logic for deactivating GM status.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -52,6 +60,11 @@ public class AdminGm implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns the internal {@code ADMIN_COMMANDS} array.
+	 * @return an array of {@code String} containing all supported command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

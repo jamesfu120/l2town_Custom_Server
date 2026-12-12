@@ -53,6 +53,9 @@ import org.l2jmobius.gameserver.network.serverpackets.RelationChanged;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the validation of blocks within game instances.<br>
+ * This class ensures that {@code Block} entities are correctly placed and accessible.<br>
+ * It handles various checks to maintain game world integrity.
  * @author BiggBoss
  */
 public class BlockCheckerManager
@@ -82,46 +85,19 @@ public class BlockCheckerManager
 	// Time when the event starts. Used on packet sending.
 	protected long _startedTime;
 	
-	// The needed arena coordinates
-	// Arena X: team1X, team1Y, team2X, team2Y, ArenaCenterX, ArenaCenterY
+	// The required arena coordinates are Arena X: team1X, team1Y, team2X, team2Y, ArenaCenterX, and ArenaCenterY.
 	protected static final int[][] _arenaCoordinates =
 	{
+		// @formatter:off
 		// Arena 0 - Team 1 XY, Team 2 XY - CENTER XY
-		{
-			-58368,
-			-62745,
-			-57751,
-			-62131,
-			-58053,
-			-62417
-		},
+		{ -58368, -62745, -57751, -62131, -58053, -62417 },
 		// Arena 1 - Team 1 XY, Team 2 XY - CENTER XY
-		{
-			-58350,
-			-63853,
-			-57756,
-			-63266,
-			-58053,
-			-63551
-		},
+		{ -58350, -63853, -57756, -63266, -58053, -63551 },
 		// Arena 2 - Team 1 XY, Team 2 XY - CENTER XY
-		{
-			-57194,
-			-63861,
-			-56580,
-			-63249,
-			-56886,
-			-63551
-		},
+		{ -57194, -63861, -56580, -63249, -56886, -63551 },
 		// Arena 3 - Team 1 XY, Team 2 XY - CENTER XY
-		{
-			-57200,
-			-62727,
-			-56584,
-			-62115,
-			-56850,
-			-62391
-		}
+		{ -57200, -62727, -56584, -62115, -56850, -62391 }
+		// @formatter:on
 	};
 	
 	// Common z coordinate
@@ -142,6 +118,13 @@ public class BlockCheckerManager
 	// Preserve from exploit reward by logging out.
 	protected boolean _abnormalEnd = false;
 	
+	/**
+	 * Initializes a new instance of the {@code BlockCheckerManager}.<br>
+	 * This constructor sets up the initial points for all players in the arena.<br>
+	 * It also validates and assigns the specific arena ID.
+	 * @param holder The {@code ArenaParticipantsHolder} containing the participants.
+	 * @param arena The unique identifier for the current arena.
+	 */
 	public BlockCheckerManager(ArenaParticipantsHolder holder, int arena)
 	{
 		_holder = holder;
@@ -162,8 +145,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Updates the player holder before the event starts to synchronize all info
-	 * @param holder
+	 * Updates the player information when the arena starts.<br>
+	 * This method initializes the data within the {@code ArenaParticipantsHolder}.
+	 * @param holder The {@code ArenaParticipantsHolder} to be updated.
 	 */
 	public void updatePlayersOnStart(ArenaParticipantsHolder holder)
 	{
@@ -171,8 +155,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Returns the current holder object of this object engine
-	 * @return HandysBlockCheckerManager.ArenaParticipantsHolder
+	 * Retrieves the current holder of arena participants.<br>
+	 * This method returns the internal {@code ArenaParticipantsHolder} object.
+	 * @return the {@code ArenaParticipantsHolder} associated with this manager.
 	 */
 	public ArenaParticipantsHolder getHolder()
 	{
@@ -180,8 +165,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Will return the id of the arena used by this event
-	 * @return false;
+	 * Retrieves the unique identifier for the current arena.<br>
+	 * This value is used to distinguish between different active game instances.
+	 * @return The {@code int} ID of the arena.
 	 */
 	public int getArena()
 	{
@@ -189,8 +175,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Returns the time when the event started
-	 * @return long
+	 * Returns the time when the event started.<br>
+	 * The value is returned as a {@code long}.
+	 * @return The starting timestamp of the event.
 	 */
 	public long getStarterTime()
 	{
@@ -198,8 +185,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Returns the current red team points
-	 * @return int
+	 * Retrieves the current number of points for the red team.<br>
+	 * This method is synchronized to ensure thread safety.
+	 * @return the total amount of {@code int} points held by the red team.
 	 */
 	public int getRedPoints()
 	{
@@ -210,8 +198,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Returns the current blue team points
-	 * @return int
+	 * Retrieves the current number of blue points.<br>
+	 * This method is synchronized to ensure thread safety.
+	 * @return The total count of {@code bluePoints}.
 	 */
 	public int getBluePoints()
 	{
@@ -222,10 +211,12 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Returns the player points
-	 * @param player
-	 * @param isRed
-	 * @return int
+	 * Retrieves the current points for a specific player based on their team.<br>
+	 * It checks if the player belongs to either the red or blue team.<br>
+	 * If the player is not found in any team, it returns 0.
+	 * @param player The {@code Player} object to check.
+	 * @param isRed A boolean where {@code true} indicates the red team and {@code false} indicates the blue team.
+	 * @return The integer score of the player for the specified team.
 	 */
 	public int getPlayerPoints(Player player, boolean isRed)
 	{
@@ -243,9 +234,11 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Increases player points for his teams
-	 * @param player
-	 * @param team
+	 * Increases the score for a specific player based on their team.<br>
+	 * This method updates both individual and total team points.<br>
+	 * It handles point adjustments for red and blue teams.
+	 * @param player The {@code Player} whose points will be increased.
+	 * @param team The team identifier where {@code 0} represents the red team and any other value represents the blue team.
 	 */
 	public synchronized void increasePlayerPoints(Player player, int team)
 	{
@@ -271,8 +264,10 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Will add a new drop into the list of dropped items
-	 * @param item
+	 * Adds a new item to the drop list.<br>
+	 * This method checks if the provided {@code Item} is not {@code null}.<br>
+	 * If it is valid, the item is added to the internal collection.
+	 * @param item The {@code Item} instance to be added to the drops.
 	 */
 	public void addNewDrop(Item item)
 	{
@@ -283,8 +278,10 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Will return true if the event is already started
-	 * @return boolean
+	 * Checks if the game event has started.<br>
+	 * Returns {@code true} if the event is currently active.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The current start status of the event.
 	 */
 	public boolean isStarted()
 	{
@@ -292,8 +289,9 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Will send all packets for the event members with the relation info
-	 * @param plr
+	 * Sends a packet to all players in the current arena.<br>
+	 * This updates their view of the relationship with the specified {@code Player}.
+	 * @param plr The player whose relation status is being updated.
 	 */
 	protected void broadcastRelationChanged(Player plr)
 	{
@@ -304,7 +302,10 @@ public class BlockCheckerManager
 	}
 	
 	/**
-	 * Called when a there is an empty team. The event will end.
+	 * Stops the current event due to an unexpected error.<br>
+	 * Sets the {@code _isStarted} flag to {@code false}.<br>
+	 * Cancels any active tasks and triggers the {@code EndEvent} task.<br>
+	 * Marks the event as having ended abnormally.
 	 */
 	public void endEventAbnormally()
 	{

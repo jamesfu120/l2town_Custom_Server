@@ -226,6 +226,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2587" level="1" /> <!-- My Teleport Book -->
 		</skills>
@@ -240,6 +241,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="TELEPORTBOOKMARK" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13017" name="White Weasel Minion Necklace" type="EtcItem">
 		<!-- Item that allows you to summon a minion who temporarily casts warrior support magic. -->

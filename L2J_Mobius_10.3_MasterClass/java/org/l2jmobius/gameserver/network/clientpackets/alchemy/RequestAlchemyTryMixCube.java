@@ -41,6 +41,9 @@ import org.l2jmobius.gameserver.network.serverpackets.alchemy.ExTryMixCube;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the client request to attempt a Mix Cube alchemy process.<br>
+ * This packet triggers the logic for combining items using a {@code TryMixCube} type.<br>
+ * It validates the player's actions and returns the appropriate {@link org.l2jmobius.gameserver.network.holders.AlchemyResult}.
  * @author Sdw
  */
 public class RequestAlchemyTryMixCube extends ClientPacket

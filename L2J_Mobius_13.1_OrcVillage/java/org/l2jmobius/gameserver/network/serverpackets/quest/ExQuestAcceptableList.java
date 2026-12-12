@@ -29,18 +29,26 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of quests that the player is currently eligible to accept.<br>
+ * It helps the client display available quests to the user.
  * @author Magik
  */
 public class ExQuestAcceptableList extends ServerPacket
 {
 	private final List<Quest> _availableQuests = new ArrayList<>();
 	
+	/**
+	 * Creates a list of quests that the player is eligible to start.<br>
+	 * This method checks all quest data for availability.<br>
+	 * It filters out quests that are already in progress or completed.
+	 * @param player The {@code Player} object used to check quest requirements.
+	 */
 	public ExQuestAcceptableList(Player player)
 	{
 		final ScriptManager scriptManager = ScriptManager.getInstance();

@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Represents a single item entry within a multi-sell system.<br>
+ * It stores the specific data required to define an object for bulk selling.
  * @author DS
  */
 public class Entry
@@ -30,6 +32,11 @@ public class Entry
 	protected List<Ingredient> _products;
 	protected List<Ingredient> _ingredients;
 	
+	/**
+	 * Creates a new {@code Entry} object.<br>
+	 * Initializes the internal lists for products and ingredients.
+	 * @param entryId The unique identifier for this entry.
+	 */
 	public Entry(int entryId)
 	{
 		_entryId = entryId;
@@ -38,22 +45,38 @@ public class Entry
 	}
 	
 	/**
-	 * This constructor used in PreparedEntry only, ArrayLists not created.
+	 * Creates a new instance of the {@code Entry} class.<br>
+	 * This constructor initializes an empty entry with default values.
 	 */
 	protected Entry()
 	{
 	}
 	
+	/**
+	 * Sets the unique identifier for this {@code Entry}.<br>
+	 * This value is used to identify specific items or entries in the system.
+	 * @param id The new integer ID to assign to the entry.
+	 */
 	public void setEntryId(int id)
 	{
 		_entryId = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this entry.<br>
+	 * This value was assigned when the {@code Entry} object was created.
+	 * @return The {@code int} ID of the entry.
+	 */
 	public int getEntryId()
 	{
 		return _entryId;
 	}
 	
+	/**
+	 * Adds a new {@code Ingredient} to the product list.<br>
+	 * This method updates the {@code _stackable} status if the new item is not stackable.
+	 * @param product The {@code Ingredient} object to add.
+	 */
 	public void addProduct(Ingredient product)
 	{
 		_products.add(product);
@@ -64,26 +87,52 @@ public class Entry
 		}
 	}
 	
+	/**
+	 * Retrieves the list of products associated with this entry.<br>
+	 * This method returns all {@code Ingredient} objects stored in the internal list.
+	 * @return a {@code List} of {@code Ingredient} objects.
+	 */
 	public List<Ingredient> getProducts()
 	{
 		return _products;
 	}
 	
+	/**
+	 * Adds a new {@code Ingredient} to the list of required ingredients.<br>
+	 * This updates the internal collection used by this {@code Entry}.
+	 * @param ingredient The {@code Ingredient} object to be added.
+	 */
 	public void addIngredient(Ingredient ingredient)
 	{
 		_ingredients.add(ingredient);
 	}
 	
+	/**
+	 * Retrieves the list of ingredients for this entry.<br>
+	 * This method returns all {@code Ingredient} objects associated with the item.
+	 * @return a {@code List} containing all {@code Ingredient} objects.
+	 */
 	public List<Ingredient> getIngredients()
 	{
 		return _ingredients;
 	}
 	
+	/**
+	 * Checks if this entry can be stacked.<br>
+	 * Returns {@code true} if stacking is allowed.<br>
+	 * Returns {@code false} if stacking is not allowed.
+	 * @return the stackable status of the entry.
+	 */
 	public boolean isStackable()
 	{
 		return _stackable;
 	}
 	
+	/**
+	 * Retrieves the tax amount for this entry.<br>
+	 * This value represents the total tax applied to the item.
+	 * @return The current tax amount as a {@code long}.
+	 */
 	public long getTaxAmount()
 	{
 		return 0;

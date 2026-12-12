@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.config.custom.OfflineTradeConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to reward player with fame while standing on siege zone.
+ * This task rewards a {@code Player} with fame for standing within a siege zone.<br>
+ * It handles the logic of granting reputation points based on specific area conditions.
  * @author UnAfraid
  */
 public class FameTask implements Runnable
@@ -29,6 +30,12 @@ public class FameTask implements Runnable
 	private final Player _player;
 	private final int _value;
 	
+	/**
+	 * Creates a new {@code FameTask} for a specific player.<br>
+	 * This task handles rewarding fame points.
+	 * @param player The {@code Player} who will receive the reward.
+	 * @param value The amount of fame to be awarded.
+	 */
 	public FameTask(Player player, int value)
 	{
 		_player = player;

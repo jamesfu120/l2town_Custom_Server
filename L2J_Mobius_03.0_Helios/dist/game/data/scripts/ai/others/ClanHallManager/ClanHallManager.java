@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.AgitDecoInfo;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Clan Hall Manager AI.
+ * Manages the artificial intelligence and logic for {@code ClanHall} entities.<br>
+ * This class handles various behaviors and interactions related to clan hall residences.
  * @author St3eT
  */
 public class ClanHallManager extends Script
@@ -102,6 +103,11 @@ public class ClanHallManager extends Script
 		4360, // Death Whisper
 	};
 	
+	/**
+	 * Private constructor for the {@code ClanHallManager} class.<br>
+	 * It initializes the required NPC IDs and interaction triggers.<br>
+	 * This prevents other classes from creating new instances of this manager.
+	 */
 	private ClanHallManager()
 	{
 		addStartNpc(CLANHALL_MANAGERS);
@@ -110,6 +116,14 @@ public class ClanHallManager extends Script
 		addCreatureSeeId(CLANHALL_MANAGERS);
 	}
 	
+	/**
+	 * Handles various events triggered by the Clan Hall Manager NPC.<br>
+	 * It processes actions like indexing, door management, and function usage based on player permissions.
+	 * @param event The action string containing the command to execute.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code String} representing the HTML content or file name to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -463,6 +477,13 @@ public class ClanHallManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML file to display when a player talks to an NPC for the first time.<br>
+	 * It checks if the player owns the clan hall and evaluates specific conditions like cost failure days.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -492,6 +513,13 @@ public class ClanHallManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * If the player is near a valid {@code ClanHall}, it sends decoration information.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -505,11 +533,26 @@ public class ClanHallManager extends Script
 		}
 	}
 	
+	/**
+	 * Updates the visual effects for a specific {@code ClanHall}.<br>
+	 * This method sends the decoration information to all visible players.
+	 * @param clanHall The {@code ClanHall} instance to update.
+	 * @param npc The {@code Npc} used as the center point for visibility checks.
+	 */
 	private void updateVisualEffects(ClanHall clanHall, Npc npc)
 	{
 		World.forEachVisibleObject(npc, Player.class, player -> player.sendPacket(new AgitDecoInfo(clanHall)));
 	}
 	
+	/**
+	 * Formats the HTML text for a residence function.<br>
+	 * It replaces placeholders with specific values based on the provided {@code ResidenceFunction}.<br>
+	 * If the function is {@code null}, it clears all relevant placeholders.
+	 * @param func The {@code ResidenceFunction} containing data like cost and expiration.
+	 * @param htmltextValue The raw HTML string containing placeholders to be replaced.
+	 * @param name The unique identifier used for the replacement tags.
+	 * @return The formatted HTML string with values injected.
+	 */
 	private String getFunctionInfo(ResidenceFunction func, String htmltextValue, String name)
 	{
 		String htmltext = htmltextValue;
@@ -531,11 +574,23 @@ public class ClanHallManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the {@code Player} belongs to the clan that owns the NPC's hall.<br>
+	 * It verifies that the player has a valid clan ID and matches the owner ID of the hall.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} associated with the clan hall.
+	 * @return {@code true} if the player belongs to the owning clan, otherwise {@code false}.
+	 */
 	private boolean isOwningClan(Player player, Npc npc)
 	{
 		return ((npc.getClanHall().getOwnerId() == player.getClanId()) && (player.getClanId() != 0));
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClanHallManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanHallManager();

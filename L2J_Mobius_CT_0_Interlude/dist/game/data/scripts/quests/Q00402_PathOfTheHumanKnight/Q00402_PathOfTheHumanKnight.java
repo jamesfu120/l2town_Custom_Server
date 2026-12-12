@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Human Knight (402)
+ */
 public class Q00402_PathOfTheHumanKnight extends Quest
 {
 	// NPCs
@@ -103,42 +106,77 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 			}
 			case "30417-08.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.FIGHTER) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, MARK_OF_ESQUIRE, 1);
 				break;
 			}
 			case "30332-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, GLUDIO_GUARD_MARK_1))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, GLUDIO_GUARD_MARK_1, 1);
 				break;
 			}
 			case "30289-03.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, EINHASAD_CHURCH_MARK_1))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, EINHASAD_CHURCH_MARK_1, 1);
 				break;
 			}
 			case "30379-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, GLUDIO_GUARD_MARK_2))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, GLUDIO_GUARD_MARK_2, 1);
 				break;
 			}
 			case "30037-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, EINHASAD_CHURCH_MARK_2))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, EINHASAD_CHURCH_MARK_2, 1);
 				break;
 			}
 			case "30039-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, GLUDIO_GUARD_MARK_3))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, GLUDIO_GUARD_MARK_3, 1);
 				break;
 			}
 			case "30031-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, EINHASAD_CHURCH_MARK_3))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				giveItems(player, EINHASAD_CHURCH_MARK_3, 1);
 				break;
@@ -146,6 +184,11 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 			case "30417-13.htm":
 			case "30417-14.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, MARK_OF_ESQUIRE))
+				{
+					break;
+				}
+				
 				final int coinCount = getQuestItemsCount(player, COIN_OF_LORDS_1) + getQuestItemsCount(player, COIN_OF_LORDS_2) + getQuestItemsCount(player, COIN_OF_LORDS_3) + getQuestItemsCount(player, COIN_OF_LORDS_4) + getQuestItemsCount(player, COIN_OF_LORDS_5) + getQuestItemsCount(player, COIN_OF_LORDS_6);
 				takeItems(player, COIN_OF_LORDS_1, -1);
 				takeItems(player, COIN_OF_LORDS_2, -1);
@@ -153,7 +196,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				takeItems(player, COIN_OF_LORDS_4, -1);
 				takeItems(player, COIN_OF_LORDS_5, -1);
 				takeItems(player, COIN_OF_LORDS_6, -1);
-				takeItems(player, MARK_OF_ESQUIRE, 1);
+				takeItems(player, MARK_OF_ESQUIRE, -1);
 				giveItems(player, SWORD_OF_RITUAL, 1);
 				addExpAndSp(player, 3200, 1500 + (1920 * (coinCount - 3)));
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -206,7 +249,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 							takeItems(player, COIN_OF_LORDS_4, -1);
 							takeItems(player, COIN_OF_LORDS_5, -1);
 							takeItems(player, COIN_OF_LORDS_6, -1);
-							takeItems(player, MARK_OF_ESQUIRE, 1);
+							takeItems(player, MARK_OF_ESQUIRE, -1);
 							giveItems(player, SWORD_OF_RITUAL, 1);
 							addExpAndSp(player, 3200, 7260);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -231,7 +274,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 								htmltext = "30332-04.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								takeItems(player, BUGBEAR_NECKLACE, -1);
-								takeItems(player, GLUDIO_GUARD_MARK_1, 1);
+								takeItems(player, GLUDIO_GUARD_MARK_1, -1);
 								giveItems(player, COIN_OF_LORDS_1, 1);
 							}
 						}
@@ -258,7 +301,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 								htmltext = "30289-05.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								takeItems(player, EINHASAD_CRUCIFIX, -1);
-								takeItems(player, EINHASAD_CHURCH_MARK_1, 1);
+								takeItems(player, EINHASAD_CHURCH_MARK_1, -1);
 								giveItems(player, COIN_OF_LORDS_2, 1);
 							}
 						}
@@ -285,7 +328,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 								htmltext = "30379-04.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								takeItems(player, SPIDER_LEG, -1);
-								takeItems(player, GLUDIO_GUARD_MARK_2, 1);
+								takeItems(player, GLUDIO_GUARD_MARK_2, -1);
 								giveItems(player, COIN_OF_LORDS_3, 1);
 							}
 						}
@@ -312,7 +355,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 								htmltext = "30037-04.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								takeItems(player, LIZARDMAN_TOTEM, -1);
-								takeItems(player, EINHASAD_CHURCH_MARK_2, 1);
+								takeItems(player, EINHASAD_CHURCH_MARK_2, -1);
 								giveItems(player, COIN_OF_LORDS_4, 1);
 							}
 						}
@@ -339,7 +382,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 								htmltext = "30039-04.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								takeItems(player, GIANT_SPIDER_HUSK, -1);
-								takeItems(player, GLUDIO_GUARD_MARK_3, 1);
+								takeItems(player, GLUDIO_GUARD_MARK_3, -1);
 								giveItems(player, COIN_OF_LORDS_5, 1);
 							}
 						}
@@ -366,7 +409,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 								htmltext = "30031-04.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								takeItems(player, HORRIBLE_SKULL, -1);
-								takeItems(player, EINHASAD_CHURCH_MARK_3, 1);
+								takeItems(player, EINHASAD_CHURCH_MARK_3, -1);
 								giveItems(player, COIN_OF_LORDS_6, 1);
 							}
 						}

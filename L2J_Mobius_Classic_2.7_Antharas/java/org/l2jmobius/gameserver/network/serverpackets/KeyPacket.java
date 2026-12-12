@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the transmission of key-related data to the client.<br>
+ * It is used by {@code KeyPacket} to synchronize specific keys within the game world.
  * @author Mobius
  */
 public class KeyPacket extends ServerPacket
@@ -33,6 +35,12 @@ public class KeyPacket extends ServerPacket
 	private final byte[] _key;
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code KeyPacket} instance.<br>
+	 * This constructor initializes the packet with a specific key and result code.
+	 * @param key The byte array containing the encryption key.
+	 * @param result The integer result of the operation.
+	 */
 	public KeyPacket(byte[] key, int result)
 	{
 		_key = key;

@@ -20,12 +20,23 @@
  */
 package org.l2jmobius.gameserver.data.holders;
 
+/**
+ * This class represents a {@code SoulCrystal} object within the game data.<br>
+ * It holds the necessary properties and state for soul crystal mechanics.
+ */
 public final class SoulCrystal
 {
 	private final int _level;
 	private final int _itemId;
 	private final int _leveledItemId;
 	
+	/**
+	 * Creates a new instance of {@code SoulCrystal}.<br>
+	 * This constructor initializes the crystal with its required properties.
+	 * @param level The power level of the crystal.
+	 * @param itemId The base item identifier.
+	 * @param leveledItemId The identifier for the upgraded version of the item.
+	 */
 	public SoulCrystal(int level, int itemId, int leveledItemId)
 	{
 		_level = level;
@@ -33,16 +44,31 @@ public final class SoulCrystal
 		_leveledItemId = leveledItemId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value corresponds to the base {@code itemId}.
+	 * @return The integer ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the current level of the {@code SoulCrystal}.<br>
+	 * This value represents the progression state.
+	 * @return The integer level of the crystal.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item at a specific level.<br>
+	 * This value is used to identify the leveled version of the {@code SoulCrystal}.
+	 * @return The {@code int} ID of the leveled item.
+	 */
 	public int getLeveledItemId()
 	{
 		return _leveledItemId;

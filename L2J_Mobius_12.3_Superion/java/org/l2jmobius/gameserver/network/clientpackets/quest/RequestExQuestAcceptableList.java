@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestAcceptableList;
 
 /**
+ * This packet is sent by the client to request a list of acceptable ExQuests.<br>
+ * It allows the player to see which special quests they are currently eligible to accept.
  * @author Magik
  */
 public class RequestExQuestAcceptableList extends ClientPacket

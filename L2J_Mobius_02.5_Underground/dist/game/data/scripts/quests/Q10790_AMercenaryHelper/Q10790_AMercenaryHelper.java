@@ -102,6 +102,11 @@ public class Q10790_AMercenaryHelper extends Quest
 			}
 			case "33847-04.htm": // start the quest
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set(Integer.toString(SPLINTER_STAKATO), 0);
 				htmltext = event;

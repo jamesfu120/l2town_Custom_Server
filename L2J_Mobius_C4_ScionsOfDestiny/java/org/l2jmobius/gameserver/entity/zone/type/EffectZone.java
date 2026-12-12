@@ -1,23 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.zone.type;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
 
@@ -25,6 +31,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
@@ -33,20 +40,29 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdate;
 
 /**
- * Another type of damage zone with skills.
- * @author Kerberos
+ * Represents a specific type of damage zone that utilizes {@code Skill} mechanics.<br>
+ * It allows for the application of skill-based effects to entities within its area.
+ * @author Kerberos, Mobius
  */
 public class EffectZone extends ZoneType
 {
-	int _chance;
+	private int _chance;
 	private int _initialDelay;
 	private int _reuse;
-	protected boolean _bypassConditions;
+	private boolean _bypassConditions;
 	private boolean _isShowDangerIcon;
 	private boolean _removeEffectsOnExit;
-	protected Map<Integer, Integer> _skills;
-	protected volatile Future<?> _task;
+	private Map<Integer, Integer> _skills;
+	/** Skills resolved from the {@code _skills} map, rebuilt at tick time after a mutation set it to {@code null}. */
+	private volatile Skill[] _skillCache;
+	private volatile Future<?> _task;
 	
+	/**
+	 * Creates a new {@code EffectZone} instance.<br>
+	 * This constructor initializes the zone with default values.<br>
+	 * It sets the target type to {@code InstanceType.Playable}.
+	 * @param id The unique identifier for this zone.
+	 */
 	public EffectZone(int id)
 	{
 		super(id);
@@ -59,6 +75,13 @@ public class EffectZone extends ZoneType
 		_removeEffectsOnExit = false;
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this {@code EffectZone}.<br>
+	 * It updates internal fields based on the provided {@code name}.<br>
+	 * If the name is not recognized, it calls the superclass method.
+	 * @param name The name of the property to set.
+	 * @param value The string value associated with the property.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -97,29 +120,34 @@ public class EffectZone extends ZoneType
 			case "skillIdLvl":
 			{
 				final String[] propertySplit = value.split(";");
-				_skills = new ConcurrentHashMap<>(propertySplit.length);
+				if (_skills == null)
+				{
+					_skills = new ConcurrentHashMap<>(propertySplit.length);
+				}
+				
 				for (String skill : propertySplit)
 				{
 					final String[] skillSplit = skill.split("-");
 					if (skillSplit.length != 2)
 					{
-						LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillsIdLvl \"" + skill + "\"");
+						LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillIdLvl \"" + skill + "\"");
+						continue;
 					}
-					else
+					
+					try
 					{
-						try
+						_skills.put(Integer.parseInt(skillSplit[0]), Integer.parseInt(skillSplit[1]));
+					}
+					catch (NumberFormatException nfe)
+					{
+						if (!skill.isEmpty())
 						{
-							_skills.put(Integer.parseInt(skillSplit[0]), Integer.parseInt(skillSplit[1]));
-						}
-						catch (NumberFormatException nfe)
-						{
-							if (!skill.isEmpty())
-							{
-								LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillsIdLvl \"" + skillSplit[0] + "\"" + skillSplit[1]);
-							}
+							LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillIdLvl \"" + skill + "\"");
 						}
 					}
 				}
+				
+				_skillCache = null;
 				break;
 			}
 			case "removeEffectsOnExit":
@@ -130,10 +158,17 @@ public class EffectZone extends ZoneType
 			default:
 			{
 				super.setParameter(name, value);
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters this zone.<br>
+	 * It starts the skill application task if it is not already running.<br>
+	 * It also updates the status of players entering the area.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -155,55 +190,80 @@ public class EffectZone extends ZoneType
 		
 		if (creature.isPlayer())
 		{
-			creature.setInsideZone(ZoneId.ALTERED, true);
+			final Player player = creature.asPlayer();
+			player.setInsideZone(ZoneId.ALTERED, true);
 			if (_isShowDangerIcon)
 			{
-				creature.setInsideZone(ZoneId.DANGER_AREA, true);
-				creature.sendPacket(new EtcStatusUpdate(creature.asPlayer()));
+				player.setInsideZone(ZoneId.DANGER_AREA, true);
+				player.sendPacket(new EtcStatusUpdate(player));
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves the zone.<br>
+	 * It updates the status icons of players and removes the active skills of any creature if configured.<br>
+	 * It also cancels any pending tasks if no creatures remain in the zone.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
 		if (creature.isPlayer())
 		{
-			creature.setInsideZone(ZoneId.ALTERED, false);
+			final Player player = creature.asPlayer();
+			player.setInsideZone(ZoneId.ALTERED, false);
 			if (_isShowDangerIcon)
 			{
-				creature.setInsideZone(ZoneId.DANGER_AREA, false);
-				if (!creature.isInsideZone(ZoneId.DANGER_AREA))
+				player.setInsideZone(ZoneId.DANGER_AREA, false);
+				if (!player.isInsideZone(ZoneId.DANGER_AREA))
 				{
-					creature.sendPacket(new EtcStatusUpdate(creature.asPlayer()));
-				}
-			}
-			
-			if (_removeEffectsOnExit && (_skills != null))
-			{
-				for (Entry<Integer, Integer> e : _skills.entrySet())
-				{
-					final Skill skill = SkillData.getInstance().getSkill(e.getKey().intValue(), e.getValue().intValue());
-					if ((skill != null) && creature.isAffectedBySkill(skill.getId()))
-					{
-						creature.stopSkillEffects(SkillFinishType.REMOVED, skill.getId());
-					}
+					player.sendPacket(new EtcStatusUpdate(player));
 				}
 			}
 		}
 		
-		if (getCharactersInside().isEmpty() && (_task != null))
+		if (_removeEffectsOnExit && (_skills != null))
 		{
-			_task.cancel(true);
-			_task = null;
+			Skill[] skills = _skillCache;
+			if (skills == null)
+			{
+				skills = rebuildSkillCache();
+			}
+			
+			for (int i = 0; i < skills.length; i++)
+			{
+				final int skillId = skills[i].getId();
+				if (creature.isAffectedBySkill(skillId))
+				{
+					creature.stopSkillEffects(SkillFinishType.REMOVED, skillId);
+				}
+			}
+		}
+		
+		if (getCharactersInside().isEmpty())
+		{
+			stopTask();
 		}
 	}
 	
+	/**
+	 * Retrieves the chance value for this zone.<br>
+	 * This value determines how often an effect occurs.
+	 * @return The current {@code int} chance value.
+	 */
 	public int getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Adds a specific skill to the {@code EffectZone}.<br>
+	 * If the provided level is less than {@code 1}, the skill is removed.<br>
+	 * This method ensures the internal skills map is initialized before adding data.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill to be added.
+	 */
 	public void addSkill(int skillId, int skillLevel)
 	{
 		if (skillLevel < 1) // remove skill
@@ -224,32 +284,98 @@ public class EffectZone extends ZoneType
 		}
 		
 		_skills.put(skillId, skillLevel);
+		_skillCache = null;
 	}
 	
+	/**
+	 * Removes a specific skill from the {@code EffectZone}.<br>
+	 * This method checks if the internal skills map is not {@code null} before removing.
+	 * @param skillId The unique identifier of the skill to remove.
+	 */
 	public void removeSkill(int skillId)
 	{
 		if (_skills != null)
 		{
 			_skills.remove(skillId);
+			_skillCache = null;
 		}
 	}
 	
+	/**
+	 * Removes all skills from the {@code EffectZone}.<br>
+	 * This method clears the internal {@code _skills} map.<br>
+	 * It checks if the map is not {@code null} before clearing.
+	 */
 	public void clearSkills()
 	{
 		if (_skills != null)
 		{
 			_skills.clear();
+			_skillCache = null;
 		}
 	}
 	
+	/**
+	 * Retrieves the skill level for a specific skill ID.<br>
+	 * It checks if the skill exists in the current zone.<br>
+	 * If the skill is not found, it returns {@code 0}.
+	 * @param skillId The unique identifier of the skill.
+	 * @return The integer level of the skill or {@code 0} if it does not exist.
+	 */
 	public int getSkillLevel(int skillId)
 	{
-		if ((_skills == null) || !_skills.containsKey(skillId))
+		if (_skills == null)
 		{
 			return 0;
 		}
 		
-		return _skills.get(skillId);
+		final Integer level = _skills.get(skillId);
+		return level != null ? level.intValue() : 0;
+	}
+	
+	/**
+	 * Rebuilds the resolved skill array from the skill level map.<br>
+	 * Runs at tick time when a mutation has invalidated the cache.
+	 * @return The resolved skills, or an empty array when none resolve.
+	 */
+	private Skill[] rebuildSkillCache()
+	{
+		final List<Skill> resolved = new ArrayList<>(_skills.size());
+		for (Integer id : _skills.keySet())
+		{
+			final Integer level = _skills.get(id);
+			if (level == null)
+			{
+				continue;
+			}
+			
+			final Skill skill = SkillData.getInstance().getSkill(id.intValue(), level.intValue());
+			if (skill != null)
+			{
+				resolved.add(skill);
+			}
+		}
+		
+		final Skill[] cache = resolved.toArray(new Skill[resolved.size()]);
+		_skillCache = cache;
+		return cache;
+	}
+	
+	/**
+	 * Stops the skill application task when it is running and the zone is empty.<br>
+	 * The emptiness is checked again under the lock that starts the task, so a creature that enters meanwhile keeps it.
+	 */
+	private void stopTask()
+	{
+		synchronized (this)
+		{
+			final Future<?> task = _task;
+			if ((task != null) && getCharactersInside().isEmpty())
+			{
+				task.cancel(false);
+				_task = null;
+			}
+		}
 	}
 	
 	private class ApplySkill implements Runnable
@@ -265,13 +391,10 @@ public class EffectZone extends ZoneType
 		@Override
 		public void run()
 		{
-			if (getCharactersInside().isEmpty())
+			final Collection<Creature> charactersInside = getCharactersInside();
+			if (charactersInside.isEmpty())
 			{
-				if (_task != null)
-				{
-					_task.cancel(false);
-					_task = null;
-				}
+				stopTask();
 				return;
 			}
 			
@@ -280,14 +403,25 @@ public class EffectZone extends ZoneType
 				return;
 			}
 			
-			for (Creature character : getCharactersInside())
+			Skill[] skills = _skillCache;
+			if (skills == null)
 			{
-				if ((character != null) && character.isPlayer() && !character.isDead() && (Rnd.get(100) < _chance))
+				skills = rebuildSkillCache();
+			}
+			
+			if (skills.length == 0)
+			{
+				return;
+			}
+			
+			for (Creature character : charactersInside)
+			{
+				if ((character != null) && !character.isDead() && (Rnd.get(100) < _chance))
 				{
-					for (Entry<Integer, Integer> e : _skills.entrySet())
+					for (int i = 0; i < skills.length; i++)
 					{
-						final Skill skill = SkillData.getInstance().getSkill(e.getKey().intValue(), e.getValue().intValue());
-						if ((skill != null) && (_bypassConditions || skill.checkCondition(character, character, false)))
+						final Skill skill = skills[i];
+						if (_bypassConditions || skill.checkCondition(character, character))
 						{
 							if (!character.isAffectedBySkill(skill.getId()))
 							{

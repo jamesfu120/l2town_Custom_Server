@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * Represents the different character classes available to players.<br>
+ * This enum is used to identify a player's specific job or role within the game.
  * @author G-hamsteR
  */
 public enum ClassType

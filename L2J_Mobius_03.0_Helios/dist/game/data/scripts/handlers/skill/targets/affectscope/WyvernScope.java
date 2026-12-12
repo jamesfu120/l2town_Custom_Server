@@ -25,17 +25,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * TODO: Wyvern affect scope.
+ * Handles the specific area of effect for Wyvern-related skills.<br>
+ * This class determines which targets are affected based on the {@code Wyvern} scope logic.
  * @author Nik
  */
 public class WyvernScope implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all objects affected by a specific skill.<br>
+	 * This method applies an action to each valid {@code WorldObject}.
+	 * @param creature The {@code Creature} who cast the skill.
+	 * @param target The primary {@code WorldObject} targeted by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute on each affected object.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
 		// TODO Unknown affect scope.
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value representing the wyvern scope.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

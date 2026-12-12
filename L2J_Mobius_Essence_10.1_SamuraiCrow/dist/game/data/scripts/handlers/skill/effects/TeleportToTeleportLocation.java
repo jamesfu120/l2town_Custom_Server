@@ -29,21 +29,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Teleport to previously set Player teleport location.
+ * Handles the logic for teleporting a player to their previously saved destination.<br>
+ * This effect is triggered when a skill requires moving the {@code Player} to a specific coordinate.
  * @author Mobius
  */
 public class TeleportToTeleportLocation extends AbstractEffect
 {
+	/**
+	 * This constructor initializes a new {@code TeleportToTeleportLocation} effect.<br>
+	 * It uses the provided {@code StatSet} to configure the teleport details.
+	 * @param params The set of statistics used to define the teleport behavior.
+	 */
 	public TeleportToTeleportLocation(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the teleport effect immediately.<br>
+	 * This method moves the {@code effected} creature to a pre-defined location.<br>
+	 * It clears the teleport location after the move is successful.
+	 * @param effector The {@code Creature} who triggers the effect.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill usage.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

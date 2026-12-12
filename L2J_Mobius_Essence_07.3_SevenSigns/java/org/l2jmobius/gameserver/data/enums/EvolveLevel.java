@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.enums;
 
 /**
+ * Defines the different levels of evolution for creatures in the game.<br>
+ * This enum is used to categorize and identify specific evolutionary stages.
  * @author Berezkin Nikolay
  */
 public enum EvolveLevel

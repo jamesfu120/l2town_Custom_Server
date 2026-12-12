@@ -26,36 +26,70 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Delete Hate Of Me effect implementation.
+ * This class implements the {@code DeleteHateOfMe} effect.<br>
+ * It removes the hate status from the target entity.
  * @author Adry_85
  */
 public class DeleteHateOfMe extends AbstractEffect
 {
 	private final int _chance;
 	
+	/**
+	 * Initializes a new {@code DeleteHateOfMe} effect.<br>
+	 * It extracts the success chance from the provided parameters.<br>
+	 * The default value for the chance is set to {@code 100}.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public DeleteHateOfMe(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect succeeds based on a random chance.<br>
+	 * It uses the {@code _chance} value to calculate the probability.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the effect succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns the {@code EffectType.HATE} value.
+	 * @return The {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HATE;
 	}
 	
+	/**
+	 * Checks if this effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method stops the target from hating the effector.<br>
+	 * It also resets the target's walking state and AI intention.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

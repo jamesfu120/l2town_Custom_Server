@@ -154,11 +154,99 @@
 		<reuseDelay>3600000</reuseDelay>
 	</skill>
 	<skill id="39513" toLevel="1" name="Fantasia Harmony - GM's Blessing">
-		<!-- The GM is always by your side. For 1 h., P. Atk. +22%, M. Atk. +40%, P. Def. +45%, M. Def. +15%, Critical Rate for basic attacks and M. skills +100%, Critical Damage for basic attacks +70%, Atk. Spd. +10%, Casting Spd. +15%, Shield Defense Rate +1 h.0, Shield Defense +1 h.1, Skill Cooldown -1 h.2, Skill MP Consumption -1 h.3. -->
+		<!-- The GM is always by your side. For 1 h., P. Atk. +22%, M. Atk. +40%, P. Def. +45%, M. Def. +15%, Critical Rate for basic attacks and M. skills +100%, Critical Damage for basic attacks +70%, Atk. Spd. +10%, Casting Spd. +15%, Shield Defense Rate +30%, Shield Defense +50%, skill cooldown -20%, Skill MP Consumption -15%. -->
 		<icon>icon.soul_spirit1</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_CLASS</abnormalType>
 		<effectPoint>1</effectPoint>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL</slot>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>22</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>70</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ShieldDefenceRate">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ShieldDefence">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39514" toLevel="3" name="Fantasia Harmony - Emperor's Special Cocktail">
 		<!-- Level 1: <font color="ECECEC"><Effect></font>. <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font>. HP/ MP Recovery Rate +100%. Vampiric Rage +10%. Debilitation/ Confusion/ Obstruction/ Stupor/ Infection/ Petrification/ Pull/ Danger Zone Resistance +100. Speed +10. Skill MP Consumption -40%. Skill Cooldown -25%. <font color="ECECEC"><Additional effect - Critical Strike></font>. With a certain chance, Critical Damage for basic attacks +100% for 8 sec. when hit. The cooldown is fixed at 15 sec. -->
@@ -201,50 +289,44 @@
 				<chance>80</chance>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">50</value>
 					<value fromLevel="2" toLevel="3">100</value>
-				</HOLD>
-				<SLEEP>
+				</OBSTRUCTION>
+				<STUPOR>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">100</value>
+				</STUPOR>
+				<CONFUSION>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">100</value>
+				</CONFUSION>
+				<DEBILITATION>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">100</value>
+				</DEBILITATION>
+				<INFECTION>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">100</value>
+				</INFECTION>
+				<PULL>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">100</value>
+				</PULL>
+				<DANGER_ZONE>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">100</value>
+				</DANGER_ZONE>
+				<PETRIFICATION>
 					<value level="1">50</value>
 					<value fromLevel="2" toLevel="3">100</value>
-				</SLEEP>
-				<DERANGEMENT>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</DERANGEMENT>
-				<CHANGEBODY>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</CHANGEBODY>
-				<PARALYZE>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</PARALYZE>
-				<SHOCK>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</SHOCK>
-				<CHANGEBODY>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</CHANGEBODY>
-				<KNOCKBACK>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</KNOCKDOWN>
-				<AIRBIND>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</AIRBIND>
-				<TURN_STONE>
-					<value level="1">50</value>
-					<value fromLevel="2" toLevel="3">100</value>
-				</TURN_STONE>
+				</PETRIFICATION>
 			</effect>
 			<effect name="Speed">
 				<amount>10</amount>
@@ -358,17 +440,14 @@
 				<chance>80</chance>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="Speed">
 				<amount>10</amount>

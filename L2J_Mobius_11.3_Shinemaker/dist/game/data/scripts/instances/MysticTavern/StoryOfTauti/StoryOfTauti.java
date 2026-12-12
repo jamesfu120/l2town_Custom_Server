@@ -50,7 +50,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
- * Mystic Tavern Tauti Instance
+ * Manages the logic for the Mystic Tavern Tauti instance.<br>
+ * This class handles the progression and events for the {@code StoryOfTauti} quest content.
  * @VIDEO https://www.youtube.com/watch?v=uPXWZ1ZCtFk
  * @author Gigi, Mobius
  */
@@ -95,6 +96,11 @@ public class StoryOfTauti extends InstanceScript
 	private static final int SKILL_TRIGER = 24138880;
 	protected int _count = 0;
 	
+	/**
+	 * Initializes the {@code StoryOfTauti} instance script.<br>
+	 * This constructor sets up all required spawn, attack, and kill IDs.<br>
+	 * It also registers specific zones and initial talk triggers for the quest.
+	 */
 	public StoryOfTauti()
 	{
 		super(TEMPLATE_ID);
@@ -106,6 +112,14 @@ public class StoryOfTauti extends InstanceScript
 		addEnterZoneId(FLAME_FLOWER_ZONE.getId(), START_ZONE.getId(), SCORPION_ZONE.getId(), GOLEM_ZONE.getId(), TOMBSTONE_ZONE.getId(), ANGEL_ZONE.getId(), SCARAB_ZONE.getId());
 	}
 	
+	/**
+	 * Handles various story events for the Story of Tauti instance.<br>
+	 * It manages NPC dialogues, monster spawning, and player teleportation based on the provided event string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the current action.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} representing the HTML content or a null value if no response is needed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -153,6 +167,24 @@ public class StoryOfTauti extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles timed story events for the Story of Tauti instance.<br>
+	 * It manages monster spawning, player teleportation and the timed dialogues based on the timer name.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} involved in the current action.
+	 * @param player The {@code Player} interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		switch (event)
+		{
 			case "check_status":
 			{
 				final Npc deton = world.getNpc(DETON);
@@ -166,21 +198,21 @@ public class StoryOfTauti extends InstanceScript
 						deton.getAI().setIntentionFollow(pl);
 					}
 				});
-				startQuestTimer("msg_1", 7000, deton, null);
+				startScriptTimer("msg_1", 7000, deton);
 				break;
 			}
 			case "msg_1":
 			{
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_HAD_A_HARD_TIME_WORKING_BY_MYSELF_I_M_GLAD_YOU_ARE_HERE_NOW);
-				startQuestTimer("msg_2", 10000, deton, null);
+				startScriptTimer("msg_2", 10000, deton);
 				break;
 			}
 			case "msg_2":
 			{
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_WORRY_ABOUT_THE_REWARD_WE_LL_FIND_THAT_TREASURE);
-				startQuestTimer("msg_3", 10000, deton, null);
+				startScriptTimer("msg_3", 10000, deton);
 				break;
 			}
 			case "msg_3":
@@ -193,14 +225,14 @@ public class StoryOfTauti extends InstanceScript
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_I_M_SURE_I_VE_SEEN_THIS_BEFORE_YES_THAT_MEANS_THE_STAKATOS);
 				deton.getAI().setIntentionMoveTo(DETON_MOVE);
-				startQuestTimer("msg_5", 7000, deton, null);
+				startScriptTimer("msg_5", 7000, deton);
 				break;
 			}
 			case "msg_5":
 			{
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TO_SAVE_THE_FIRE_FLOWER_YOU_NEED_SOME_HEALING_SKILL_WAIT_RADIANT_HEAL_I_THINK);
-				startQuestTimer("msg_6", 10000, deton, null);
+				startScriptTimer("msg_6", 10000, deton);
 				break;
 			}
 			case "msg_6":
@@ -211,13 +243,13 @@ public class StoryOfTauti extends InstanceScript
 			case "spawn_stacato":
 			{
 				world.spawnGroup("flame_stacato");
-				startQuestTimer("spawn_stacato_1", 50000, world.getNpc(DETON), null);
+				startScriptTimer("spawn_stacato_1", 50000, world.getNpc(DETON));
 				break;
 			}
 			case "spawn_stacato_1":
 			{
 				world.spawnGroup("flame_stacato");
-				startQuestTimer("spawn_stacato_2", 50000, world.getNpc(DETON), null);
+				startScriptTimer("spawn_stacato_2", 50000, world.getNpc(DETON));
 				break;
 			}
 			case "spawn_stacato_2":
@@ -242,7 +274,7 @@ public class StoryOfTauti extends InstanceScript
 								nearby.setScriptValue(1);
 								npc.setCurrentHp(npc.getCurrentHp() + 15000);
 								npc.setScriptValue(1);
-								startQuestTimer("reset_flower", 8000, nearby, null);
+								startScriptTimer("reset_flower", 8000, nearby);
 								if (nearby.getCurrentHp() < 1)
 								{
 									nearby.doDie(npc);
@@ -251,7 +283,7 @@ public class StoryOfTauti extends InstanceScript
 						}
 					});
 					
-					startQuestTimer("check_flower", 3000, npc, null);
+					startScriptTimer("check_flower", 3000, npc);
 				}
 				break;
 			}
@@ -289,7 +321,7 @@ public class StoryOfTauti extends InstanceScript
 					
 					if (!npc.isDead() && !npc.isInCombat())
 					{
-						startQuestTimer("attack_player", 5000, npc, pl);
+						startScriptTimer("attack_player", 5000, npc, pl);
 					}
 				});
 				break;
@@ -298,14 +330,14 @@ public class StoryOfTauti extends InstanceScript
 			{
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.OH_YOU_TRULY_ARE_AMAZING_YOU_ACTUALLY_DEFEATED_THOSE_NASTY_GUYS);
-				startQuestTimer("msg_9", 8000, deton, null);
+				startScriptTimer("msg_9", 8000, deton);
 				break;
 			}
 			case "msg_9":
 			{
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PATH_SPLITS_NOW_WELL_LET_S_GO_WHICH_WAY);
-				startQuestTimer("msg_10", 10000, deton, null);
+				startScriptTimer("msg_10", 10000, deton);
 				break;
 			}
 			case "msg_10":
@@ -319,7 +351,7 @@ public class StoryOfTauti extends InstanceScript
 				world.spawnGroup("golem");
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WAHHH_WHAT_ARE_THESE_MONSTERS_HOW_OLD_DO_YOU_HAVE_BE_TO_GET_THAT_BIG);
 				world.broadcastPacket(new ExShowScreenMessage(NpcStringId.LOOK_AT_THAT_FLAME_GOLEM_IT_S_TERRIFYING, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false));
-				startQuestTimer("run_away", 10000, deton, null);
+				startScriptTimer("run_away", 10000, deton);
 				break;
 			}
 			case "run_away":
@@ -329,7 +361,7 @@ public class StoryOfTauti extends InstanceScript
 				deton.setTarget(null);
 				deton.stopMove(null);
 				deton.getAI().setIntentionMoveTo(DETON_MOVE_1);
-				startQuestTimer("delete_daton", 3500, deton, null);
+				startScriptTimer("delete_daton", 3500, deton);
 				break;
 			}
 			case "delete_daton":
@@ -347,7 +379,7 @@ public class StoryOfTauti extends InstanceScript
 			{
 				final Npc deton = world.getNpc(DETON);
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_CAN_T_BELIEVE_YOU_ACTUALLY_FELL_FOR_THAT_I_WAS_JUST_USING_YOU_KAHAHA);
-				startQuestTimer("msg_13", 9000, deton, null);
+				startScriptTimer("msg_13", 9000, deton);
 				break;
 			}
 			case "msg_13":
@@ -361,7 +393,7 @@ public class StoryOfTauti extends InstanceScript
 				world.spawnGroup("flame_scarab");
 				deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WAHHH_THIS_WAY_WAS_DANGEROUS_TOO_SAVE_ME);
 				world.broadcastPacket(new ExShowScreenMessage(NpcStringId.THAT_FLAME_SCARAB_IT_S_TERRIFYING, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false));
-				startQuestTimer("run_away_1", 8000, deton, null);
+				startScriptTimer("run_away_1", 8000, deton);
 				break;
 			}
 			case "run_away_1":
@@ -371,7 +403,7 @@ public class StoryOfTauti extends InstanceScript
 				deton.setTarget(null);
 				deton.stopMove(null);
 				deton.getAI().setIntentionMoveTo(DETON_MOVE_1);
-				startQuestTimer("delete_daton", 5000, deton, null);
+				startScriptTimer("delete_daton", 5000, deton);
 				break;
 			}
 			case "switch_quest":
@@ -411,28 +443,28 @@ public class StoryOfTauti extends InstanceScript
 			case "angel_teleport":
 			{
 				npc.teleToLocation(TELEPORT, world);
-				startQuestTimer("angel_triger", 2000, npc, player);
+				startScriptTimer("angel_triger", 2000, npc, player);
 				break;
 			}
 			case "angel_triger":
 			{
 				world.broadcastPacket(new OnEventTrigger(ZONE_1ST_TRIGER, false));
 				world.spawnGroup("singl_angel");
-				startQuestTimer("triger", 3000, npc, player);
+				startScriptTimer("triger", 3000, npc, player);
 				break;
 			}
 			case "triger":
 			{
 				world.broadcastPacket(new OnEventTrigger(SKILL_TRIGER, true));
-				startQuestTimer("end_triger", 12000, npc, player);
-				startQuestTimer("clone_1", 1000, npc, player);
+				startScriptTimer("end_triger", 12000, npc, player);
+				startScriptTimer("clone_1", 1000, npc, player);
 				world.despawnGroup("seal_arngels");
 				break;
 			}
 			case "clone_1":
 			{
 				world.spawnGroup("clone_1");
-				startQuestTimer("clone_2", 500, npc, player);
+				startScriptTimer("clone_2", 500, npc, player);
 				break;
 			}
 			case "clone_2":
@@ -440,7 +472,7 @@ public class StoryOfTauti extends InstanceScript
 				world.spawnGroup("clone_2");
 				if (world.getAliveNpcCount(NPC_1) < _count)
 				{
-					startQuestTimer("clone_3", 500, npc, player);
+					startScriptTimer("clone_3", 500, npc, player);
 				}
 				break;
 			}
@@ -449,7 +481,7 @@ public class StoryOfTauti extends InstanceScript
 				world.spawnGroup("clone_3");
 				if (world.getAliveNpcCount(NPC_1) < _count)
 				{
-					startQuestTimer("clone_4", 500, npc, player);
+					startScriptTimer("clone_4", 500, npc, player);
 				}
 				break;
 			}
@@ -458,7 +490,7 @@ public class StoryOfTauti extends InstanceScript
 				world.spawnGroup("clone_4");
 				if (world.getAliveNpcCount(NPC_1) < _count)
 				{
-					startQuestTimer("clone_5", 500, npc, player);
+					startScriptTimer("clone_5", 500, npc, player);
 				}
 				break;
 			}
@@ -467,14 +499,14 @@ public class StoryOfTauti extends InstanceScript
 				world.spawnGroup("clone_5");
 				if (world.getAliveNpcCount(NPC_1) < _count)
 				{
-					startQuestTimer("clone_6", 500, npc, player);
+					startScriptTimer("clone_6", 500, npc, player);
 				}
 				break;
 			}
 			case "clone_6":
 			{
 				world.spawnGroup("clone_6");
-				startQuestTimer("clone_7", 500, npc, player);
+				startScriptTimer("clone_7", 500, npc, player);
 				break;
 			}
 			case "clone_7":
@@ -498,7 +530,7 @@ public class StoryOfTauti extends InstanceScript
 				}
 				
 				npc.setScriptValue(1);
-				startQuestTimer("clear_player", 12000, npc, player);
+				startScriptTimer("clear_player", 12000, npc, player);
 				break;
 			}
 			case "end_triger":
@@ -523,10 +555,17 @@ public class StoryOfTauti extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic triggered when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method updates quest states and triggers special events based on the {@code npc} ID.<br>
+	 * It checks health percentages to trigger dialogue, spawn groups, or play movies.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -587,8 +626,8 @@ public class StoryOfTauti extends InstanceScript
 					if (world.isStatus(9) && archangel.isScriptValue(0))
 					{
 						archangel.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DO_NOT_LUST_AFTER_WHAT_S_SEALED_HERE_IT_IS_NOT_YOURS);
-						startQuestTimer("angel_msg", 6000, npc, null);
-						startQuestTimer("switch_quest", 1000, npc, attacker);
+						startScriptTimer("angel_msg", 6000, npc);
+						startScriptTimer("switch_quest", 1000, npc, attacker);
 						archangel.setScriptValue(1);
 						break;
 					}
@@ -596,7 +635,7 @@ public class StoryOfTauti extends InstanceScript
 					if (world.isStatus(9) && (archangel.getCurrentHpPercent() < 50))
 					{
 						archangel.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAUTI_MUST_REMAIN_SEALED_HERE);
-						startQuestTimer("angel_teleport", 3000, npc, attacker);
+						startScriptTimer("angel_teleport", 3000, npc, attacker);
 						world.setStatus(10);
 						SEAL_ARCHANGEL_WRATH.getSkill().applyEffects(npc, attacker);
 						break;
@@ -608,7 +647,7 @@ public class StoryOfTauti extends InstanceScript
 						final Npc deton = world.getNpc(DETON);
 						deton.setRunning();
 						deton.getAI().setIntentionMoveTo(DETON_MOVE_3);
-						startQuestTimer("msg_12", 6000, deton, null);
+						startScriptTimer("msg_12", 6000, deton);
 						deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.NICE_NICE_I_SEE_THAT_EVERYONE_S_FIGHTING_HARD_FOR_ME);
 						world.setStatus(11);
 						break;
@@ -643,7 +682,7 @@ public class StoryOfTauti extends InstanceScript
 						// }
 						// }
 						// });
-						startQuestTimer("end_instance", 52000, world.getNpc(DETON), null);
+						startScriptTimer("end_instance", 52000, world.getNpc(DETON));
 						world.despawnGroup("last_deton");
 						world.despawnGroup("last_archagel");
 						playMovie(world.getPlayers(), Movie.EPIC_TAUTI_SCENE);
@@ -655,6 +694,14 @@ public class StoryOfTauti extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles specific quest logic and world state changes based on the NPC ID.<br>
+	 * The behavior varies depending on whether the kill occurred within an instance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -668,7 +715,7 @@ public class StoryOfTauti extends InstanceScript
 					if (world.isStatus(3) && world.getAliveNpcs(Monster.class).isEmpty())
 					{
 						final Npc deton = world.getNpc(DETON);
-						cancelQuestTimer("end_instance", deton, null);
+						cancelScriptTimer("end_instance", deton);
 						world.getPlayers().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, true, true, 0, 0, NpcStringId.ELAPSED_TIME)));
 						world.setStatus(4);
 						World.forEachVisibleObjectInRange(npc, Player.class, 1000, pl ->
@@ -681,7 +728,7 @@ public class StoryOfTauti extends InstanceScript
 							}
 						});
 						deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ANYWAY_THE_STAKATOS_WILL_NOT_COME_OUT_ANYMORE_WHY_WELL);
-						startQuestTimer("msg_7", 7000, deton, null);
+						startScriptTimer("msg_7", 7000, deton);
 					}
 					break;
 				}
@@ -690,7 +737,7 @@ public class StoryOfTauti extends InstanceScript
 					if (world.isStatus(5) && (world.getAliveNpcs(Monster.class).size() < 2))
 					{
 						world.broadcastPacket(new ExShowScreenMessage(NpcStringId.LEFT_OR_RIGHT_WHICH_WAY, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false));
-						startQuestTimer("msg_8", 3000, world.getNpc(DETON), null);
+						startScriptTimer("msg_8", 3000, world.getNpc(DETON));
 						world.setStatus(6);
 					}
 					break;
@@ -704,7 +751,7 @@ public class StoryOfTauti extends InstanceScript
 					world.broadcastPacket(new ExShowScreenMessage(NpcStringId.LET_S_GO_DOWN_THIS_WAY_I_LL_BE_RIGHT_BEHIND_YOU, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false));
 					deton.setRunning();
 					deton.getAI().setIntentionMoveTo(DETON_MOVE_2);
-					startQuestTimer("msg_11", 3000, deton, null);
+					startScriptTimer("msg_11", 3000, deton);
 					break;
 				}
 				case SEALED_ANGEL:
@@ -717,6 +764,13 @@ public class StoryOfTauti extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks the zone ID and updates the instance status to trigger quest events.<br>
+	 * Actions include spawning enemies, starting timers, and sending messages to players.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -734,11 +788,11 @@ public class StoryOfTauti extends InstanceScript
 						world.setStatus(2);
 						deton.setTarget(null);
 						deton.stopMove(null);
-						startQuestTimer("msg_4", 7000, deton, null);
+						startScriptTimer("msg_4", 7000, deton);
 						world.broadcastPacket(new ExShowScreenMessage(NpcStringId.IT_S_THE_FIRE_FLOWER_IT_COULD_COME_IN_HANDY_LATER_ON, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false));
 						world.getPlayers().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, false, false, 180, 0, NpcStringId.ELAPSED_TIME)));
-						startQuestTimer("end_instance", 190000, deton, null);
-						startQuestTimer("spawn_stacato", 5000, deton, null);
+						startScriptTimer("end_instance", 190000, deton);
+						startScriptTimer("spawn_stacato", 5000, deton);
 					}
 					break;
 				}
@@ -746,7 +800,7 @@ public class StoryOfTauti extends InstanceScript
 				{
 					if (world.isStatus(0))
 					{
-						startQuestTimer("check_status", 21000, world.getNpc(DETON), player);
+						startScriptTimer("check_status", 21000, world.getNpc(DETON), player);
 						world.setStatus(1);
 					}
 					break;
@@ -758,7 +812,7 @@ public class StoryOfTauti extends InstanceScript
 						final Npc deton = world.getNpc(DETON);
 						world.broadcastPacket(new ExShowScreenMessage(NpcStringId.A_CROSSROADS_I_DON_T_KNOW_WHICH_WAY_WE_SHOULD_TAKE, ExShowScreenMessage.BOTTOM_RIGHT, 10000, false));
 						deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HMM_WHAT_IS_THIS_I_DON_T_THINK_I_VE_BEEN_AROUND_HERE_BEFORE_THIS_EERIE_FEELING);
-						startQuestTimer("spawn_scorpion", 5000, deton, player);
+						startScriptTimer("spawn_scorpion", 5000, deton, player);
 						world.setStatus(5);
 					}
 					break;
@@ -769,7 +823,7 @@ public class StoryOfTauti extends InstanceScript
 					{
 						final Npc deton = world.getNpc(DETON);
 						deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.OKAY_IT_DOES_LOOK_BETTER_THAN_THE_OTHER_WAY_THE_AIR_FEELS_BETTER_ALREADY);
-						startQuestTimer("spawn_golem", 7000, deton, player);
+						startScriptTimer("spawn_golem", 7000, deton, player);
 						world.setStatus(7);
 					}
 					break;
@@ -799,7 +853,7 @@ public class StoryOfTauti extends InstanceScript
 					{
 						final Npc deton = world.getNpc(DETON);
 						deton.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_WAY_FEELS_MUCH_SAFER_GOOD_CHOICE_THE_AIR_FEELS_DIFFERENT);
-						startQuestTimer("spawn_scarab", 7000, deton, player);
+						startScriptTimer("spawn_scarab", 7000, deton, player);
 						world.setStatus(7);
 					}
 					break;
@@ -808,6 +862,12 @@ public class StoryOfTauti extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the world.<br>
+	 * It initializes specific behaviors for different NPC types within an instance.<br>
+	 * It handles quest timers, health settings, and proximity checks for various entities.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -841,12 +901,12 @@ public class StoryOfTauti extends InstanceScript
 				}
 				case FLAME_STACATO:
 				{
-					startQuestTimer("check_flower", 3000, npc, null);
+					startScriptTimer("check_flower", 3000, npc);
 					break;
 				}
 				case FLAME_SCORPION:
 				{
-					startQuestTimer("attack_player", 2000, npc, null);
+					startScriptTimer("attack_player", 2000, npc);
 					break;
 				}
 				case FLAME_GOLEM:
@@ -878,7 +938,7 @@ public class StoryOfTauti extends InstanceScript
 				}
 				case FLAME_SCARAB:
 				{
-					startQuestTimer("attack_player", 2000, npc, null);
+					startScriptTimer("attack_player", 2000, npc);
 					
 					// World.forEachVisibleObjectInRange(npc, Player.class, 1500, player ->
 					// {
@@ -911,7 +971,7 @@ public class StoryOfTauti extends InstanceScript
 					{
 						if (world.getNpc(NPC_1).isScriptValue(0) && (nearby != null))
 						{
-							startQuestTimer("clone_player", 500, npc, nearby);
+							startScriptTimer("clone_player", 500, npc, nearby);
 						}
 					});
 					break;
@@ -928,6 +988,16 @@ public class StoryOfTauti extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is targeted by a specific skill.<br>
+	 * This method checks for special interactions based on the NPC ID and the skill used.<br>
+	 * It can trigger item rewards or spawn new entities depending on the context.
+	 * @param npc The {@code Npc} that was targeted by the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object representing the ability used.
+	 * @param targets A collection of {@code WorldObject} entities hit by the skill.
+	 * @param isSummon A boolean indicating if the skill was a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -959,12 +1029,27 @@ public class StoryOfTauti extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Attempts to apply a specific disease effect to a character.<br>
+	 * It checks if the {@code npc} can cast the skill associated with the {@code diseaseId}.<br>
+	 * If all conditions are met, the {@code npc} casts the skill on the target.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param character The {@code Creature} receiving the effect.
+	 * @param diseaseId The unique identifier for the disease to apply.
+	 */
 	private void tryToEffect(Npc npc, Creature character, int diseaseId)
 	{
 		final BuffInfo info = character.getEffectList().getBuffInfoBySkillId(diseaseId);
@@ -976,6 +1061,11 @@ public class StoryOfTauti extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code StoryOfTauti} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new StoryOfTauti();

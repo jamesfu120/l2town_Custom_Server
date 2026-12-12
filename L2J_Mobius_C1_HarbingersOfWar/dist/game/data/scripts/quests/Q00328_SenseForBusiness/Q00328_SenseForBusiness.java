@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Sense for Business (328)
+ */
 public class Q00328_SenseForBusiness extends Quest
 {
 	// Items
@@ -68,11 +71,11 @@ public class Q00328_SenseForBusiness extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30436-03.htm"))
+		if (event.equals("30436-03.htm") && st.isCreated() && (player.getLevel() >= 21))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30436-06.htm"))
+		else if (event.equals("30436-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

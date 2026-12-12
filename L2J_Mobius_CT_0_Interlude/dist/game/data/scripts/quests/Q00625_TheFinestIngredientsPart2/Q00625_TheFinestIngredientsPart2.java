@@ -82,16 +82,6 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (event.equals("NPC_TALK"))
-		{
-			if (isBumbalumpSpawned())
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Oooh!"));
-			}
-			
-			return null;
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		String htmltext = null;
 		if (qs == null)
@@ -201,6 +191,18 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("NPC_TALK"))
+		{
+			if (isBumbalumpSpawned())
+			{
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Oooh!"));
+			}
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
@@ -300,7 +302,7 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_TALK", 1000 * 1200, npc, null);
+		startScriptTimer("NPC_TALK", 1000 * 1200, npc);
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "I smell something delicious..."));
 	}
 	

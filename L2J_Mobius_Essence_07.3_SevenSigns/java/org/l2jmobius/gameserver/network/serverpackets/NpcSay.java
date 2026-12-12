@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This packet is used to send a chat message from an {@code Npc} to the client.<br>
+ * It handles the transmission of localized text or custom messages sent by non-player characters.
  * @author Kerberos
  */
 public class NpcSay extends ServerPacket
@@ -43,10 +45,13 @@ public class NpcSay extends ServerPacket
 	private List<String> _parameters;
 	
 	/**
-	 * @param objectId
-	 * @param messageType
-	 * @param npcId
-	 * @param text
+	 * Creates a new {@code NpcSay} packet for an NPC to speak.<br>
+	 * This constructor sets the message type and the raw text content.<br>
+	 * It also calculates the internal {@code npcId} by adding 1000000.
+	 * @param objectId The unique identifier of the object.
+	 * @param messageType The category of the chat message.
+	 * @param npcId The base ID for the NPC.
+	 * @param text The actual string content to be displayed.
 	 */
 	public NpcSay(int objectId, ChatType messageType, int npcId, String text)
 	{
@@ -57,6 +62,14 @@ public class NpcSay extends ServerPacket
 		_text = text;
 	}
 	
+	/**
+	 * Creates a new {@code NpcSay} packet for an NPC to speak.<br>
+	 * This method sets the message type and the specific text content.<br>
+	 * It automatically retrieves the object ID from the provided {@code Npc}.
+	 * @param npc The {@code Npc} entity that is speaking.
+	 * @param messageType The {@code ChatType} of the message.
+	 * @param text The string content to be displayed in the chat.
+	 */
 	public NpcSay(Npc npc, ChatType messageType, String text)
 	{
 		_objectId = npc.getObjectId();
@@ -66,6 +79,14 @@ public class NpcSay extends ServerPacket
 		_text = text;
 	}
 	
+	/**
+	 * Creates a new {@code NpcSay} packet using specific identifiers.<br>
+	 * This constructor sets the internal IDs for the NPC and its dialogue.
+	 * @param objectId The unique identifier of the object.
+	 * @param messageType The type of chat message to be sent.
+	 * @param npcId The base ID of the NPC.
+	 * @param npcString The {@code NpcStringId} containing the dialogue text.
+	 */
 	public NpcSay(int objectId, ChatType messageType, int npcId, NpcStringId npcString)
 	{
 		_objectId = objectId;
@@ -74,6 +95,13 @@ public class NpcSay extends ServerPacket
 		_npcString = npcString.getId();
 	}
 	
+	/**
+	 * Creates a new {@code NpcSay} packet for an NPC to speak.<br>
+	 * This method initializes the packet with the correct object ID and internal IDs.
+	 * @param npc The {@code Npc} instance that will be speaking.
+	 * @param messageType The {@code ChatType} of the message.
+	 * @param npcString The {@code NpcStringId} containing the text to display.
+	 */
 	public NpcSay(Npc npc, ChatType messageType, NpcStringId npcString)
 	{
 		_objectId = npc.getObjectId();
@@ -83,8 +111,11 @@ public class NpcSay extends ServerPacket
 	}
 	
 	/**
-	 * @param text the text to add as a parameter for this packet's message (replaces S1, S2 etc.)
-	 * @return this NpcSay packet object
+	 * Adds a single string parameter to the {@code NpcSay} packet.<br>
+	 * This is useful for filling in dynamic values within an NPC message.<br>
+	 * The method returns the current instance to allow for method chaining.
+	 * @param text The string value to add to the parameters list.
+	 * @return The current {@code NpcSay} object.
 	 */
 	public NpcSay addStringParameter(String text)
 	{
@@ -98,8 +129,11 @@ public class NpcSay extends ServerPacket
 	}
 	
 	/**
-	 * @param params a list of strings to add as parameters for this packet's message (replaces S1, S2 etc.)
-	 * @return this NpcSay packet object
+	 * Adds multiple string parameters to the {@code NpcSay} packet.<br>
+	 * These strings are used for dynamic text replacement.<br>
+	 * This method ignores {@code null} or empty strings.
+	 * @param params The array of strings to add to the packet.
+	 * @return The current {@code NpcSay} instance for chaining.
 	 */
 	public NpcSay addStringParameters(String... params)
 	{

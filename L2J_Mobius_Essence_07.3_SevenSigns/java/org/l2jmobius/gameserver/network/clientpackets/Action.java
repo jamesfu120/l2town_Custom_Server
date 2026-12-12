@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Represents a generic action packet sent from the client to the server.<br>
+ * This class handles various player interactions and commands within the game world.
+ */
 public class Action extends ClientPacket
 {
 	private int _objectId;
@@ -67,7 +71,7 @@ public class Action extends ClientPacket
 			return;
 		}
 		
-		if (player.inObserverMode())
+		if (player.getObserverMode().isActive())
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_USE_THIS_FUNCTION_IN_THE_SPECTATOR_MODE);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -110,7 +114,8 @@ public class Action extends ClientPacket
 			return;
 		}
 		
-		if ((!obj.isTargetable() || player.isTargetingDisabled()) && !player.isGM())
+		final boolean isGm = player.isGM();
+		if ((!obj.isTargetable() || player.isTargetingDisabled()) && !isGm)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
@@ -149,7 +154,7 @@ public class Action extends ClientPacket
 			}
 			case 1:
 			{
-				if (!player.isGM() && (!(obj.isNpc() && NpcConfig.ALT_GAME_VIEWNPC) || obj.isFakePlayer()))
+				if (!isGm && (!(obj.isNpc() && NpcConfig.ALT_GAME_VIEWNPC) || obj.isFakePlayer()))
 				{
 					obj.onAction(player, false);
 				}

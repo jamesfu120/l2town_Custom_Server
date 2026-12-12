@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.attributechange.ExChangeAttributeInfo;
 
 /**
+ * This packet is sent to the client to notify it of a target item for an attribute change.<br>
+ * It provides the necessary data for the client to display the correct {@code Item} during an exchange operation.
  * @author Mobius
  */
 public class SendChangeAttributeTargetItem extends ClientPacket

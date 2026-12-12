@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Arrow for Vengeance (331)
+ */
 public class Q00331_ArrowOfVengeance extends Quest
 {
 	// Items
@@ -53,11 +56,11 @@ public class Q00331_ArrowOfVengeance extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30125-03.htm"))
+		if (event.equals("30125-03.htm") && st.isCreated() && (player.getLevel() >= 32))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30125-06.htm"))
+		else if (event.equals("30125-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

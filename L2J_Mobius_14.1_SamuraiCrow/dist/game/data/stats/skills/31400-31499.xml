@@ -242,6 +242,7 @@
 			<value level="7">175</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -564,7 +565,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -605,7 +607,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>120</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -640,7 +643,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -670,7 +674,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>120</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -701,7 +706,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>120</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -774,7 +780,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>120</magicLevel>
-		<mpConsume>351</mpConsume>
+		<mpConsume>282</mpConsume>
+		<mpInitialConsume>69</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -850,6 +857,8 @@
 		<effectPoint>669</effectPoint>
 		<hitTime>2500</hitTime>
 		<isSharedWithSummon>false</isSharedWithSummon>
+		<itemConsumeCount>7777</itemConsumeCount>
+		<itemConsumeId>57</itemConsumeId> <!-- Adena -->
 		<magicLevel>
 			<value level="1">85</value>
 			<value level="2">115</value>
@@ -1248,7 +1257,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1279,8 +1288,8 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</HOLD>
-				<SLEEP>
+				</OBSTRUCTION>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1311,8 +1320,8 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</SLEEP>
-				<DERANGEMENT>
+				</STUPOR>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1343,8 +1352,8 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</DERANGEMENT>
-				<PARALYZE>
+				</CONFUSION>
+				<DEBILITATION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1375,8 +1384,8 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</PARALYZE>
-				<SHOCK>
+				</DEBILITATION>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1407,8 +1416,8 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</SHOCK>
-				<KNOCKBACK>
+				</INFECTION>
+				<PETRIFICATION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1439,7 +1448,39 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</KNOCKBACK>
+				</PETRIFICATION>
+				<DANGER_ZONE>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">0</value>
+					<value level="4">0</value>
+					<value level="5">0</value>
+					<value level="6">0</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">0</value>
+					<value level="11">2</value>
+					<value level="12">4</value>
+					<value level="13">6</value>
+					<value level="14">8</value>
+					<value level="15">10</value>
+					<value level="16">12</value>
+					<value level="17">14</value>
+					<value level="18">16</value>
+					<value level="19">18</value>
+					<value level="20">20</value>
+					<value level="21">20</value>
+					<value level="22">20</value>
+					<value level="23">20</value>
+					<value level="24">20</value>
+					<value level="25">20</value>
+					<value level="26">20</value>
+					<value level="27">20</value>
+					<value level="28">20</value>
+					<value level="29">20</value>
+					<value level="30">20</value>
+				</DANGER_ZONE>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">0</value>
@@ -1472,41 +1513,9 @@
 					<value level="29">20</value>
 					<value level="30">20</value>
 				</PULL>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">0</value>
-					<value level="7">0</value>
-					<value level="8">0</value>
-					<value level="9">0</value>
-					<value level="10">0</value>
-					<value level="11">2</value>
-					<value level="12">4</value>
-					<value level="13">6</value>
-					<value level="14">8</value>
-					<value level="15">10</value>
-					<value level="16">12</value>
-					<value level="17">14</value>
-					<value level="18">16</value>
-					<value level="19">18</value>
-					<value level="20">20</value>
-					<value level="21">20</value>
-					<value level="22">20</value>
-					<value level="23">20</value>
-					<value level="24">20</value>
-					<value level="25">20</value>
-					<value level="26">20</value>
-					<value level="27">20</value>
-					<value level="28">20</value>
-					<value level="29">20</value>
-					<value level="30">20</value>
-				</KNOCKDOWN>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1537,8 +1546,8 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</PARALYZE>
-				<BLEED>
+				</CONFUSION>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">0</value>
 					<value level="3">0</value>
@@ -1569,71 +1578,7 @@
 					<value level="28">20</value>
 					<value level="29">20</value>
 					<value level="30">20</value>
-				</BLEED>
-				<SHOCK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">0</value>
-					<value level="7">0</value>
-					<value level="8">0</value>
-					<value level="9">0</value>
-					<value level="10">0</value>
-					<value level="11">2</value>
-					<value level="12">4</value>
-					<value level="13">6</value>
-					<value level="14">8</value>
-					<value level="15">10</value>
-					<value level="16">12</value>
-					<value level="17">14</value>
-					<value level="18">16</value>
-					<value level="19">18</value>
-					<value level="20">20</value>
-					<value level="21">20</value>
-					<value level="22">20</value>
-					<value level="23">20</value>
-					<value level="24">20</value>
-					<value level="25">20</value>
-					<value level="26">20</value>
-					<value level="27">20</value>
-					<value level="28">20</value>
-					<value level="29">20</value>
-					<value level="30">20</value>
-				</SHOCK>
-				<DERANGEMENT>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">0</value>
-					<value level="7">0</value>
-					<value level="8">0</value>
-					<value level="9">0</value>
-					<value level="10">0</value>
-					<value level="11">2</value>
-					<value level="12">4</value>
-					<value level="13">6</value>
-					<value level="14">8</value>
-					<value level="15">10</value>
-					<value level="16">12</value>
-					<value level="17">14</value>
-					<value level="18">16</value>
-					<value level="19">18</value>
-					<value level="20">20</value>
-					<value level="21">20</value>
-					<value level="22">20</value>
-					<value level="23">20</value>
-					<value level="24">20</value>
-					<value level="25">20</value>
-					<value level="26">20</value>
-					<value level="27">20</value>
-					<value level="28">20</value>
-					<value level="29">20</value>
-					<value level="30">20</value>
-				</DERANGEMENT>
+				</INFECTION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">0</value>
@@ -1666,70 +1611,6 @@
 					<value level="29">20</value>
 					<value level="30">20</value>
 				</PULL>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">0</value>
-					<value level="7">0</value>
-					<value level="8">0</value>
-					<value level="9">0</value>
-					<value level="10">0</value>
-					<value level="11">2</value>
-					<value level="12">4</value>
-					<value level="13">6</value>
-					<value level="14">8</value>
-					<value level="15">10</value>
-					<value level="16">12</value>
-					<value level="17">14</value>
-					<value level="18">16</value>
-					<value level="19">18</value>
-					<value level="20">20</value>
-					<value level="21">20</value>
-					<value level="22">20</value>
-					<value level="23">20</value>
-					<value level="24">20</value>
-					<value level="25">20</value>
-					<value level="26">20</value>
-					<value level="27">20</value>
-					<value level="28">20</value>
-					<value level="29">20</value>
-					<value level="30">20</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
-					<value level="5">0</value>
-					<value level="6">0</value>
-					<value level="7">0</value>
-					<value level="8">0</value>
-					<value level="9">0</value>
-					<value level="10">0</value>
-					<value level="11">2</value>
-					<value level="12">4</value>
-					<value level="13">6</value>
-					<value level="14">8</value>
-					<value level="15">10</value>
-					<value level="16">12</value>
-					<value level="17">14</value>
-					<value level="18">16</value>
-					<value level="19">18</value>
-					<value level="20">20</value>
-					<value level="21">20</value>
-					<value level="22">20</value>
-					<value level="23">20</value>
-					<value level="24">20</value>
-					<value level="25">20</value>
-					<value level="26">20</value>
-					<value level="27">20</value>
-					<value level="28">20</value>
-					<value level="29">20</value>
-					<value level="30">20</value>
-				</KNOCKDOWN>
 			</effect>
 			<effect name="Accuracy">
 				<amount>
@@ -1792,12 +1673,13 @@
 		<coolTime>500</coolTime>
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>465</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>372</mpConsume>
+		<mpInitialConsume>93</mpInitialConsume>
 		<conditions>
 			<condition name="CanSummonMulti">
 				<summonPoints>2</summonPoints>
@@ -1819,12 +1701,13 @@
 		<coolTime>500</coolTime>
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>465</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>372</mpConsume>
+		<mpInitialConsume>93</mpInitialConsume>
 		<conditions>
 			<condition name="CanSummonMulti">
 				<summonPoints>2</summonPoints>
@@ -1846,12 +1729,13 @@
 		<coolTime>500</coolTime>
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>465</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>372</mpConsume>
+		<mpInitialConsume>93</mpInitialConsume>
 		<conditions>
 			<condition name="CanSummonMulti">
 				<summonPoints>2</summonPoints>
@@ -2124,16 +2008,27 @@
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>
-			<value level="1">3</value>
-			<value level="2">34</value>
-			<value level="3">36</value>
-			<value level="4">37</value>
-			<value level="5">38</value>
-			<value level="6">40</value>
-			<value level="7">42</value>
-			<value level="8">44</value>
-			<value level="9">46</value>
+			<value level="1">2</value>
+			<value level="2">27</value>
+			<value level="3">29</value>
+			<value level="4">30</value>
+			<value level="5">31</value>
+			<value level="6">33</value>
+			<value level="7">35</value>
+			<value level="8">37</value>
+			<value level="9">39</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">1</value>
+			<value level="2">7</value>
+			<value level="3">7</value>
+			<value level="4">7</value>
+			<value level="5">7</value>
+			<value level="6">7</value>
+			<value level="7">7</value>
+			<value level="8">7</value>
+			<value level="9">7</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="31438" toLevel="9" name="Shining Touch - Radiant Slasher">
 		<!-- Level 1: Imbues your weapon with magic and deals M. damage to the target and the area behind them. Power 89. With a certain chance, applies the Fantasia Ring and Funky Star debuffs to the target. -->
@@ -2681,6 +2576,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>7000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31441" toLevel="9" name="Fantasia Ring">
 		<!-- Level 1: For 5 sec., the affected enemies' Atk. Spd./ Casting Spd. -30%. Base success rate: 70%. Inflicted status: Debilitation. -->
@@ -2698,6 +2594,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>40000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31442" toLevel="9" name="Funky Star">
 		<!-- For 10 sec., enemies' P./ M. Atk. -35%. Base success rate: 70%. Inflicted status: Debilitation. -->
@@ -2707,6 +2604,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>7000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31443" toLevel="9" name="Funky Star">
 		<!-- For 10 sec., the target's P./ M. Def. -35%, Critical Rate for basic attacks and P./ M. skills -20%, Critical Damage for basic attacks and P./ M. skills -20%. Base success rate: 70%. Inflicted status: Debilitation. -->
@@ -2716,6 +2614,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31444" toLevel="3" name="Call_Test - Arcana 1">
 		<!-- Calls forth the fist of a Giant from the outer world to strike the target and nearby enemies with 191 power. For 20 sec., P./ M. Def. -30%. When the skill is used, a passive effect of Superior Summon Mastery recovers HP/ MP. Base success rate: 60%. Inflicted status: Debilitation. -->
@@ -2729,6 +2628,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>227</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31445" toLevel="1" name="Servitor Commands - Yourself / Arcana Lord">
 		<!-- On command, Demoness applies Night of the Devil to the target. Target type: Yourself. -->
@@ -3023,25 +2923,6 @@
 			<value level="5">115</value>
 		</magicLevel>
 		<effects>
-			<effect name="DefenceTrait">
-				<!-- Individual traits for the four advertised status resistance groups. -->
-				<BLEED>30</BLEED>
-				<POISON>30</POISON>
-				<HOLD>30</HOLD>
-				<DISARM>30</DISARM>
-				<AGGRESSION>30</AGGRESSION>
-				<HATE>30</HATE>
-				<PHYSICAL_BLOCKADE>30</PHYSICAL_BLOCKADE>
-				<DEPORT>30</DEPORT>
-				<SLEEP>30</SLEEP>
-				<CHANGEBODY>30</CHANGEBODY>
-				<DERANGEMENT>30</DERANGEMENT>
-				<SHOCK>30</SHOCK>
-				<PARALYZE>30</PARALYZE>
-				<AIRBIND>30</AIRBIND>
-				<KNOCKBACK>30</KNOCKBACK>
-				<KNOCKDOWN>30</KNOCKDOWN>
-			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
 					<value level="1">18</value>
@@ -3068,6 +2949,12 @@
 			<effect name="DefenceAttribute">
 				<amount>40</amount>
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
+			</effect>
+			<effect name="DefenceTrait">
+				<CONFUSION>30</CONFUSION>
+				<STUPOR>30</STUPOR>
+				<OBSTRUCTION>30</OBSTRUCTION>
+				<INFECTION>30</INFECTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>
@@ -3155,6 +3042,7 @@
 				<skillId>31459</skillId> <!-- Enhanced Mark (Instinct) -->
 			</condition>
 		</passiveConditions>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
 				<minDamage>1</minDamage>
@@ -3283,6 +3171,7 @@
 		<reuseDelay>1000</reuseDelay>
 		<reuseDelayGroup>31459</reuseDelayGroup>
 		<toggleGroupId>2</toggleGroupId>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4320,7 +4209,11 @@
 		<coolTime>0</coolTime>
 		<effectPoint>379</effectPoint>
 		<hitTime>200</hitTime>
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">0</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+		</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<mpConsume>
 			<value level="1">162</value>
@@ -4385,6 +4278,7 @@
 			<value level="2">3</value>
 		</abnormalTime>
 		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<castRange>
@@ -4406,6 +4300,7 @@
 		<nexActionAttack>true</nexActionAttack>
 		<reuseDelay>2000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpAffectedBySkill">
 				<skillId>31460</skillId> <!-- Moon Jump (Instinct) -->
@@ -4421,6 +4316,9 @@
 			<effect name="PhysicalDamage">
 				<pAtkMod>1.0</pAtkMod>
 				<overHit>true</overHit>
+			</effect>
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 		</effects>
 	</skill>
@@ -4526,6 +4424,8 @@
 			<value level="3">155</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4644,6 +4544,7 @@
 			<value level="3">155</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -4746,83 +4647,66 @@
 		</effects>
 	</skill>
 	<skill id="31481" toLevel="1" name="Wolf Sprint">
-		<!-- Get ready for a wild race. -->
+		<!-- Get ready for a wild race. Transforms into a running wolf (form 701) for 1 hour. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>TRANSFORM</abnormalType>
 		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
-		<affectScope>SINGLE</affectScope>
-		<basicProperty>NONE</basicProperty>
-		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
-		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
-		<specialLevel>-1</specialLevel>
-		<conditions>
-			<condition name="CanTransform">
-				<transformId>185</transformId>
-			</condition>
-		</conditions>
+		<reuseDelay>3000</reuseDelay>
 		<effects>
+			<effect name="TargetCancel" />
 			<effect name="Transformation">
-				<transformationId>185</transformationId>
+				<transformationId>701</transformationId>
+			</effect>
+			<effect name="Speed">
+				<amount>50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
 	<skill id="31482" toLevel="1" name="Wolf Sprint">
-		<!-- Get ready for a wild race. -->
+		<!-- Get ready for a wild race. Transforms into a running wolf (form 702) for 1 hour. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>TRANSFORM</abnormalType>
-		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
-		<affectScope>SINGLE</affectScope>
-		<basicProperty>NONE</basicProperty>
-		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
-		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
-		<specialLevel>-1</specialLevel>
-		<conditions>
-			<condition name="CanTransform">
-				<transformId>186</transformId>
-			</condition>
-		</conditions>
+		<reuseDelay>3000</reuseDelay>
 		<effects>
+			<effect name="TargetCancel" />
 			<effect name="Transformation">
-				<transformationId>186</transformationId>
+				<transformationId>702</transformationId>
+			</effect>
+			<effect name="Speed">
+				<amount>50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
 	<skill id="31483" toLevel="1" name="Wolf Sprint">
-		<!-- Get ready for a wild race. -->
+		<!-- Get ready for a wild race. Transforms into a running wolf (form 703) for 1 hour. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>TRANSFORM</abnormalType>
-		<abnormalVisualEffect>SPEED_BUFF_WOLF_AVE</abnormalVisualEffect>
-		<affectScope>SINGLE</affectScope>
-		<basicProperty>NONE</basicProperty>
-		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
-		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
-		<specialLevel>-1</specialLevel>
-		<conditions>
-			<condition name="CanTransform">
-				<transformId>187</transformId>
-			</condition>
-		</conditions>
+		<reuseDelay>3000</reuseDelay>
 		<effects>
+			<effect name="TargetCancel" />
 			<effect name="Transformation">
-				<transformationId>187</transformationId>
+				<transformationId>703</transformationId>
+			</effect>
+			<effect name="Speed">
+				<amount>50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

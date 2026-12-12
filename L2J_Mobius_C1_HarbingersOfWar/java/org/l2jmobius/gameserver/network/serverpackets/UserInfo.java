@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet carries comprehensive information about a player to the client.<br>
+ * It contains data such as appearance, inventory, and clan details for the {@code Player} entity.
+ */
 public class UserInfo extends ServerPacket
 {
 	private final Player _player;
@@ -42,16 +46,22 @@ public class UserInfo extends ServerPacket
 	private final int _flyWalkSpd;
 	private final double _moveMultiplier;
 	
+	/**
+	 * Creates a new {@code UserInfo} packet for a specific player.<br>
+	 * This constructor automatically includes all available user information components.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public UserInfo(Player player)
 	{
 		_player = player;
 		_relation = _player.isClanLeader() ? 0x40 : 0;
-		if (_player.getSiegeState() == 1)
+		final byte siegeState = _player.getSiegeState();
+		if (siegeState == 1)
 		{
 			_relation |= 0x180;
 		}
 		
-		if (_player.getSiegeState() == 2)
+		if (siegeState == 2)
 		{
 			_relation |= 0x80;
 		}
@@ -61,8 +71,10 @@ public class UserInfo extends ServerPacket
 		_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = player.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+		
+		final boolean isFlying = player.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 	}
 	
 	@Override
@@ -170,16 +182,15 @@ public class UserInfo extends ServerPacket
 		buffer.writeInt(_player.getAllyId());
 		buffer.writeInt(_player.getAllyCrestId()); // ally crest id
 		
-		// 0x40 leader rights
-		// siege flags: attacker - 0x180 sword over name, defender - 0x80 shield, 0xC0 crown (|leader), 0x1C0 flag (|leader)
+		// The 0x40 leader rights siege flags are: attacker 0x180 sword over name, defender 0x80 shield, 0xC0 crown (|leader), and 0x1C0 flag (|leader).
 		buffer.writeInt(_relation);
 		buffer.writeByte(_player.getMountType().ordinal()); // mount type
 		buffer.writeByte(_player.getPrivateStoreType().getId());
-		buffer.writeByte(_player.hasDwarvenCraft());
+		buffer.writeByte(_player.getSkillLevel(248) > 0); // Crystallize button
 		buffer.writeInt(_player.getPkKills());
 		buffer.writeInt(_player.getPvpKills());
 		
-		final Map<Integer, Cubic> cubics = _player.getCubics();
+		final Map<Integer, Cubic> cubics = _player.getCubicList().getCubics();
 		buffer.writeShort(cubics.size());
 		for (int cubicId : cubics.keySet())
 		{

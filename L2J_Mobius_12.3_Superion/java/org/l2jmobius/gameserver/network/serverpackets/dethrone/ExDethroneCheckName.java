@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to verify the name of a player during the dethrone process.<br>
+ * It ensures that the client-side information matches the server's records.
  * @author Negrito8
  */
 public class ExDethroneCheckName extends ServerPacket
 {
 	private final int _checkResult;
 	
+	/**
+	 * This constructor initializes a new {@code ExDethroneCheckName} packet.<br>
+	 * It stores the result of the name check process.
+	 * @param checkNameResult The integer result of the name validation.
+	 */
 	public ExDethroneCheckName(int checkNameResult)
 	{
 		_checkResult = checkNameResult;

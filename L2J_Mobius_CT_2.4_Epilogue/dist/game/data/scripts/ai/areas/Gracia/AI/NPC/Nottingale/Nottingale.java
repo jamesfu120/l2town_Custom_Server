@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.RadarControl;
 import quests.Q10273_GoodDayToFly.Q10273_GoodDayToFly;
 
 /**
- * Nottingale AI
+ * This class defines the artificial intelligence behavior for the {@code Nottingale} NPC.<br>
+ * It handles specific interactions and logic related to this entity within the Gracia area.
  * @author xban1x
  */
 public class Nottingale extends Script
@@ -51,6 +52,10 @@ public class Nottingale extends Script
 		RADARS.put(10, new RadarControl(0, -246899, 251918, 4352, 1));
 	}
 	
+	/**
+	 * Initializes the {@code Nottingale} script.<br>
+	 * This constructor registers the NPC and talk IDs for the entity.
+	 */
 	public Nottingale()
 	{
 		addStartNpc(NOTTINGALE);
@@ -58,6 +63,15 @@ public class Nottingale extends Script
 		addFirstTalkId(NOTTINGALE);
 	}
 	
+	/**
+	 * Handles specific events for the Nottingale NPC.<br>
+	 * This method processes dialogue requests and checks player requirements.<br>
+	 * It may send radar packets or redirect the player to different HTML files.
+	 * @param event The name of the event or HTML file being requested.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -70,7 +84,8 @@ public class Nottingale extends Script
 			{
 				if (player.getClan() != null)
 				{
-					if (player.hasAccess(ClanAccess.ACCESS_AIRSHIP) && AirShipManager.getInstance().hasAirShipLicense(player.getClanId()) && !AirShipManager.getInstance().hasAirShip(player.getClanId()))
+					final int clanId = player.getClanId();
+					if (player.hasAccess(ClanAccess.ACCESS_AIRSHIP) && AirShipManager.getInstance().hasAirShipLicense(clanId) && !AirShipManager.getInstance().hasAirShip(clanId))
 					{
 						htmltext = event;
 					}
@@ -119,6 +134,13 @@ public class Nottingale extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

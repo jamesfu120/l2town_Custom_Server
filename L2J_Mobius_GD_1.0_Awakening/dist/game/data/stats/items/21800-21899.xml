@@ -1,0 +1,2130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="21800" name="Dynasty Leather Armor of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t92_u_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="chest" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SCALE_OF_DRAGON" />
+		<set name="weight" val="4180" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">170</stat>
+		</stats>
+	</item>
+	<item id="21801" name="Dynasty Leather Leggings of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t92_l_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="legs" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SCALE_OF_DRAGON" />
+		<set name="weight" val="1370" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">106</stat>
+		</stats>
+	</item>
+	<item id="21802" name="Dynasty Leather Helmet of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_leather_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="head" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="BONE" />
+		<set name="weight" val="530" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">92</stat>
+		</stats>
+	</item>
+	<item id="21803" name="Dynasty Leather Gloves of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t92_g_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="gloves" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="LEATHER" />
+		<set name="weight" val="520" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">61</stat>
+		</stats>
+	</item>
+	<item id="21804" name="Dynasty Leather Boots of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t92_b_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="feet" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="LEATHER" />
+		<set name="weight" val="1090" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">61</stat>
+		</stats>
+	</item>
+	<item id="21805" name="Dynasty Leather Armor of Fortune Set Pack (S-Grade)" additionalName="90-day" type="EtcItem">
+		<!-- When used, you acquire a Dynasty Leather Armor of Fortune Set. Expires after 90 days if not used. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_equip_item_box_i02" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="PEEL" />
+		<set name="time" val="129600" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21800" min="1" max="1" chance="100" /> <!-- Dynasty Leather Armor of Fortune - 90-Day Limited Period -->
+			<item id="21801" min="1" max="1" chance="100" /> <!-- Dynasty Leather Leggings of Fortune - 90-Day Limited Period -->
+			<item id="21802" min="1" max="1" chance="100" /> <!-- Dynasty Leather Helmet of Fortune - 90-Day Limited Period -->
+			<item id="21803" min="1" max="1" chance="100" /> <!-- Dynasty Leather Gloves of Fortune - 90-Day Limited Period -->
+			<item id="21804" min="1" max="1" chance="100" /> <!-- Dynasty Leather Boots of Fortune - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21806" name="Dynasty Tunic of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t93_u_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="MAGIC" />
+		<set name="bodypart" val="chest" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SCALE_OF_DRAGON" />
+		<set name="weight" val="1780" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">113</stat>
+			<stat type="maxMp">592</stat>
+		</stats>
+	</item>
+	<item id="21807" name="Dynasty Stockings of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t93_l_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="MAGIC" />
+		<set name="bodypart" val="legs" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SCALE_OF_DRAGON" />
+		<set name="weight" val="860" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">71</stat>
+			<stat type="maxMp">370</stat>
+		</stats>
+	</item>
+	<item id="21808" name="Dynasty Circlet of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_circlet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="head" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="BONE" />
+		<set name="weight" val="530" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">92</stat>
+		</stats>
+	</item>
+	<item id="21809" name="Dynasty Gloves of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t93_g_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="gloves" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="LEATHER" />
+		<set name="weight" val="520" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">61</stat>
+		</stats>
+	</item>
+	<item id="21810" name="Dynasty Shoes of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.armor_t93_b_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="feet" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="LEATHER" />
+		<set name="weight" val="1090" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">61</stat>
+		</stats>
+	</item>
+	<item id="21811" name="Dynasty Sigil of Fortune" additionalName="90-day" type="Armor">
+		<!-- Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.dynasty_sigil_i00" />
+		<set name="armor_type" val="SIGIL" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="930" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="element_enabled" val="true" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pDef">15</stat>
+			<stat type="rEvas">-8</stat>
+		</stats>
+	</item>
+	<item id="21812" name="Dynasty Tunic of Fortune Set Pack (S-Grade)" additionalName="90-day" type="EtcItem">
+		<!-- When used, you acquire a Dynasty Robe of Fortune Set. Expires after 90 days if not used. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_equip_item_box_i02" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="PEEL" />
+		<set name="time" val="129600" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21806" min="1" max="1" chance="100" /> <!-- Dynasty Tunic of Fortune - 90-Day Limited Period -->
+			<item id="21807" min="1" max="1" chance="100" /> <!-- Dynasty Stockings of Fortune - 90-Day Limited Period -->
+			<item id="21808" min="1" max="1" chance="100" /> <!-- Dynasty Circlet of Fortune - 90-Day Limited Period -->
+			<item id="21809" min="1" max="1" chance="100" /> <!-- Dynasty Gloves of Fortune - 90-Day Limited Period -->
+			<item id="21810" min="1" max="1" chance="100" /> <!-- Dynasty Shoes of Fortune - 90-Day Limited Period -->
+			<item id="21811" min="1" max="1" chance="100" /> <!-- Dynasty Sigil of Fortune - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21813" name="Tateossian Earring of Fortune" additionalName="90-day" type="Armor">
+		<!-- The effect is MP +31. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.accessory_tateossian_earring_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="mDef">71</stat>
+			<stat type="maxMp">31</stat>
+		</stats>
+	</item>
+	<item id="21814" name="Tateossian Ring of Fortune" additionalName="90-day" type="Armor">
+		<!-- The effect is MP +21. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.accessory_tateossian_ring_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="mDef">48</stat>
+			<stat type="maxMp">21</stat>
+		</stats>
+	</item>
+	<item id="21815" name="Tateossian Necklace of Fortune" additionalName="90-day" type="Armor">
+		<!-- The effect is MP +42. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.accessory_tateossian_necklace_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="neck" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="mDef">95</stat>
+			<stat type="maxMp">42</stat>
+		</stats>
+	</item>
+	<item id="21816" name="Tateossian Accessory of Fortune Pack (S-Grade)" additionalName="90-day" type="EtcItem">
+		<!-- When used, you acquire a Tateossian Accessory Set. Expires after 90 days if not used. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="PEEL" />
+		<set name="time" val="129600" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21813" min="2" max="2" chance="100" /> <!-- Tateossian Earring of Fortune - 90-Day Limited Period -->
+			<item id="21814" min="2" max="2" chance="100" /> <!-- Tateossian Ring of Fortune - 90-Day Limited Period -->
+			<item id="21815" min="1" max="1" chance="100" /> <!-- Tateossian Necklace of Fortune - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21817" name="Dynasty Earrings of Fortune" additionalName="90-day" type="Armor">
+		<!-- Increases MP by 35. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.accessary_dynasty_earing_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="mDef">79</stat>
+			<stat type="maxMp">35</stat>
+		</stats>
+	</item>
+	<item id="21818" name="Dynasty Necklace of Fortune" additionalName="90-day" type="Armor">
+		<!-- Increases MP by 46. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.accessary_dynasty_necklace_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="neck" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="mDef">106</stat>
+			<stat type="maxMp">46</stat>
+		</stats>
+	</item>
+	<item id="21819" name="Dynasty Ring of Fortune" additionalName="90-day" type="Armor">
+		<!-- Increases MP by 23. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.accessary_dynasty_ring_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="GOLD" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="mDef">60</stat>
+			<stat type="maxMp">23</stat>
+		</stats>
+	</item>
+	<item id="21820" name="Jewelry Pack (S-Grade) - 90-Day" additionalName="90-day" type="EtcItem">
+		<!-- Wrapped Pack containing an S-Grade Jewelry Set of Fortune that can be used for 90 days. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="PEEL" />
+		<set name="time" val="129600" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21817" min="2" max="2" chance="100" /> <!-- Dynasty Earrings of Fortune - 90-Day Limited Period -->
+			<item id="21819" min="2" max="2" chance="100" /> <!-- Dynasty Ring of Fortune - 90-Day Limited Period -->
+			<item id="21818" min="1" max="1" chance="100" /> <!-- Dynasty Necklace of Fortune - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21821" name="Arcana Mace of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Magic Casting Spd. by 15%, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_arcana_mace_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1300" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">225</stat>
+			<stat type="mAtk">175</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3047" level="2" /> <!-- Special Ability: Acumen -->
+		</skills>
+	</item>
+	<item id="21822" name="Angel Slayer of Fortune" additionalName="90-day" type="Weapon">
+		<!-- During Critical, increases P. Atk. by 265, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_angel_slayer_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DAGGER" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="950" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">246</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">12</stat>
+			<stat type="accCombat">-3.75</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">433</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3572" level="1" /> <!-- Special Ability: Critical Damage -->
+		</skills>
+	</item>
+	<item id="21823" name="Draconic Bow of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Critical by 88, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_draconic_bow_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BOW" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1650" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="reuse_delay" val="1500" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;10;0" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<set name="mp_consume" val="6" />
+		<stats>
+			<stat type="pAtk">581</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">12</stat>
+			<stat type="accCombat">-3.75</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">293</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">500</stat>
+		</stats>
+		<skills>
+			<skill id="3567" level="1" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21824" name="Basalt Battlehammer of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Maximum HP by 25%, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_basalt_battlehammer_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1570" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">281</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3013" level="3" /> <!-- Special Ability: Health -->
+		</skills>
+	</item>
+	<item id="21825" name="Forgotten Blade of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Critical by 84, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_forgotten_blade_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1300" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">281</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="1" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21826" name="Heaven's Divider of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Critical by 84, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_heavens_divider_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1380" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;44;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">342</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="1" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21827" name="Demon Splinter of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Critical by 80, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_demon_splinter_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DUALFIST" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1350" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;32;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">342</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3565" level="1" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21828" name="Tallum Blade*Dark Legion's Edge of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Max HP +15%, Max MP +20%, and Max CP +30%. Increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dual_sword_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DUAL" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="2080" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;44;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">342</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3552" level="1" /> <!-- Special Ability: PvP Damage -->
+			<skill id="3570" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Special Ability: Robust Health -->
+		</skills>
+	</item>
+	<item id="21829" name="Saint Spear of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Atk. Spd. by about 7%, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_saint_spear_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="POLE" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="ADAMANTAITE" />
+		<set name="weight" val="1800" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;66;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">281</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">8</stat>
+			<stat type="accCombat">-3.75</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">80</stat>
+		</stats>
+		<skills>
+			<skill id="3601" level="9" /> <!-- Special Ability: Haste -->
+		</skills>
+	</item>
+	<item id="21830" name="Gram of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Kamael exclusive weapon. Increases Critical by 84, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_gram_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="ANCIENTSWORD" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1800" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<conditions msgId="1518">
+			<player races="KAMAEL" />
+		</conditions>
+		<stats>
+			<stat type="pAtk">304</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">8</stat>
+			<stat type="accCombat">2</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">350</stat>
+			<stat type="randomDamage">15</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="1" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21831" name="Laevateinn of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Kamael exclusive weapon. Increases Critical by 84. Increases damage inflicted during PvP. During Critical, party members including yourself will receive increased P. Atk., M. Atk., and healing capacity by a fixed rate. But decreased MP consumption per skill during a critical attack. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_leavatein_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="RAPIER" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1300" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">255</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">10</stat>
+			<stat type="accCombat">-1.5</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">406</stat>
+			<stat type="randomDamage">40</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="1" /> <!-- Special Ability: Focus -->
+			<skill id="3426" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Maximum Ability -->
+		</skills>
+	</item>
+	<item id="21832" name="Sarunga of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Kamael exclusive weapon. Increases Critical by 88, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be stored in a private warehouse. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_sarnga_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="CROSSBOW" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1600" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="reuse_delay" val="400" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">356</stat>
+			<stat type="mAtk">132</stat>
+			<stat type="critRate">10</stat>
+			<stat type="accCombat">-1.5</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">303</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">400</stat>
+		</stats>
+		<skills>
+			<skill id="3567" level="1" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21833" name="Dynasty Phantom of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Magic Casting Spd. by 15%, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_magic_sword_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1520" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">267</stat>
+			<stat type="mAtk">202</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3047" level="2" /> <!-- Special Ability: Acumen -->
+		</skills>
+	</item>
+	<item id="21834" name="Dynasty Knife of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases P. Critical Rate by 116, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_dagger_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DAGGER" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1520" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">291</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">12</stat>
+			<stat type="accCombat">-3.75</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">433</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3567" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21835" name="Dynasty Bow of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases P. Critical Rate by 116, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_bow_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BOW" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1520" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="reuse_delay" val="1500" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;10;0" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<set name="mp_consume" val="6" />
+		<stats>
+			<stat type="pAtk">654</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">12</stat>
+			<stat type="accCombat">-3.75</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">293</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">500</stat>
+		</stats>
+		<skills>
+			<skill id="3567" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21836" name="Dynasty Cudgel of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases Maximum HP by 25%, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_hammer_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="BLUNT" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="FINE_STEEL" />
+		<set name="weight" val="1740" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">333</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">20</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3013" level="3" /> <!-- Special Ability: Health -->
+		</skills>
+	</item>
+	<item id="21837" name="Dynasty Sword of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases P. Critical Rate by 111, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_blade_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1520" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">333</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21838" name="Dynasty Blade of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases P. Critical Rate by 111, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_twohand_sword_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1740" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">405</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21839" name="Dynasty Bagh-Nakh of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases P. Critical Rate by 106, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_jamadhr_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DUALFIST" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1550" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;32;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">405</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">6</stat>
+			<stat type="accCombat">8</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">5</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3565" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21840" name="Dynasty Dual Sword of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Increases P. Critical Rate by 109, Maximum HP by 10%, and damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dual_sword_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="DUAL" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1520" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">405</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3552" level="1" /> <!-- Special Ability: PvP Damage -->
+			<skill id="3411" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21841" name="Dynasty Halberd of Fortune" additionalName="90-day" type="Weapon">
+		<!-- During Critical, inflicts Stun with a 48% probability and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_spear_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="POLE" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="BRONZE" />
+		<set name="weight" val="2010" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;66;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">333</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">8</stat>
+			<stat type="accCombat">-3.75</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">325</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">80</stat>
+		</stats>
+		<skills>
+			<skill id="3552" level="2" /> <!-- Special Ability: PvP Damage -->
+			<skill id="3070" level="4" type="ON_CRITICAL_SKILL" /> <!-- Special Ability: Critical Stun -->
+		</skills>
+	</item>
+	<item id="21842" name="Dynasty Ancient Sword of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Kamael exclusive weapon. Increases P. Critical Rate by 111, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_ancient_sword_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="ANCIENTSWORD" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1800" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<conditions msgId="1518">
+			<player races="KAMAEL" />
+		</conditions>
+		<stats>
+			<stat type="pAtk">361</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">8</stat>
+			<stat type="accCombat">2</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">350</stat>
+			<stat type="randomDamage">15</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21843" name="Dynasty Rapier of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Kamael exclusive weapon. Increases P. Critical Rate by 111. Increases damage inflicted during PvP. Improves the chance that party members including yourself will get increased P. Atk., M. Atk., healing power received, and decreased Skill MP consumption during a critical attack. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_rapier_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="RAPIER" />
+		<set name="bodypart" val="rhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1280" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">302</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">10</stat>
+			<stat type="accCombat">-1.5</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">406</stat>
+			<stat type="randomDamage">40</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="3566" level="2" /> <!-- Special Ability: Focus -->
+			<skill id="3426" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Maximum Ability -->
+		</skills>
+	</item>
+	<item id="21844" name="Dynasty Crossbow of Fortune" additionalName="90-day" type="Weapon">
+		<!-- Kamael exclusive weapon. Increases P. Critical Rate by 116, and increases damage inflicted during PvP. Cannot be exchanged or dropped. Can be assigned an attribute. -->
+		<set name="icon" val="icon.weapon_dynasty_crossbow_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="CROSSBOW" />
+		<set name="bodypart" val="lrhand" />
+		<set name="crystal_type" val="S" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="1580" />
+		<set name="soulshots" val="1" />
+		<set name="spiritshots" val="1" />
+		<set name="element_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="reuse_delay" val="400" />
+		<set name="enchanted" val="4" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="129600" />
+		<stats>
+			<stat type="pAtk">401</stat>
+			<stat type="mAtk">151</stat>
+			<stat type="critRate">10</stat>
+			<stat type="accCombat">-1.5</stat>
+			<!-- Truncated value. -->
+			<stat type="pAtkSpd">303</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">400</stat>
+		</stats>
+		<skills>
+			<skill id="3567" level="2" /> <!-- Special Ability: Focus -->
+		</skills>
+	</item>
+	<item id="21845" name="Mysterious No Grade Soulshot" type="EtcItem">
+		<!-- Soulshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spirit_bullet_white_i00" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="SoulShots" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2039" level="1" /> <!-- Soulshot: No Grade -->
+		</skills>
+	</item>
+	<item id="21846" name="Mysterious Soulshot (D-Grade)" type="EtcItem">
+		<!-- Soulshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spirit_bullet_blue_i00" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="SoulShots" />
+		<set name="crystal_type" val="D" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2150" level="1" /> <!-- Soulshot: D-Grade -->
+		</skills>
+	</item>
+	<item id="21847" name="Mysterious Soulshot (C-Grade)" type="EtcItem">
+		<!-- Soulshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spirit_bullet_green_i00" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="SoulShots" />
+		<set name="crystal_type" val="C" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2151" level="1" /> <!-- Soulshot: C-Grade -->
+		</skills>
+	</item>
+	<item id="21848" name="Mysterious Soulshot (B-Grade)" type="EtcItem">
+		<!-- Soulshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spirit_bullet_red_i00" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="SoulShots" />
+		<set name="crystal_type" val="B" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2152" level="1" /> <!-- Soulshot: B-Grade -->
+		</skills>
+	</item>
+	<item id="21849" name="Mysterious Soulshot (A-Grade)" type="EtcItem">
+		<!-- Soulshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spirit_bullet_silver_i00" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="SoulShots" />
+		<set name="crystal_type" val="A" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2153" level="1" /> <!-- Soulshot: A-Grade -->
+		</skills>
+	</item>
+	<item id="21850" name="Mysterious Soulshot (S-Grade)" type="EtcItem">
+		<!-- Soulshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spirit_bullet_gold_i00" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="SoulShots" />
+		<set name="crystal_type" val="S" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2154" level="1" /> <!-- Soulshot: S-Grade -->
+		</skills>
+	</item>
+	<item id="21851" name="Mysterious No Grade Spiritshot" type="EtcItem">
+		<!-- Spiritshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spell_shot_white_i01" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2061" level="1" /> <!-- Blessed Spiritshot: No Grade -->
+		</skills>
+	</item>
+	<item id="21852" name="Mysterious Spiritshot (D-Grade)" type="EtcItem">
+		<!-- Spiritshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spell_shot_blue_i01" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<set name="crystal_type" val="D" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2160" level="1" /> <!-- Blessed Spiritshot: D-Grade -->
+		</skills>
+	</item>
+	<item id="21853" name="Mysterious Spiritshot (C-Grade)" type="EtcItem">
+		<!-- Spiritshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spell_shot_green_i01" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<set name="crystal_type" val="C" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2161" level="1" /> <!-- Blessed Spiritshot: C-Grade -->
+		</skills>
+	</item>
+	<item id="21854" name="Mysterious Spiritshot (B-Grade)" type="EtcItem">
+		<!-- Spiritshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spell_shot_red_i01" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<set name="crystal_type" val="B" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2162" level="1" /> <!-- Blessed Spiritshot: B-Grade -->
+		</skills>
+	</item>
+	<item id="21855" name="Mysterious Spiritshot (A-Grade)" type="EtcItem">
+		<!-- Spiritshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spell_shot_silver_i01" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<set name="crystal_type" val="A" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2163" level="1" /> <!-- Blessed Spiritshot: A-Grade -->
+		</skills>
+	</item>
+	<item id="21856" name="Mysterious Spiritshot (S-Grade)" type="EtcItem">
+		<!-- Spiritshot containing the light of Sprites -->
+		<set name="icon" val="icon.etc_spell_shot_gold_i01" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<set name="crystal_type" val="S" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<skills>
+			<skill id="2164" level="1" /> <!-- Blessed Spiritshot: S-Grade -->
+		</skills>
+	</item>
+	<item id="21857" name="Hero's Gold Chest" additionalName="90-day" type="EtcItem">
+		<!-- Hero's Gold Chest. Gift box containing 1 each of a Hero's Treasure Box, Dimensional Support Pack, Potion Support Pack, and Supplies Support Pack. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_treasure_box_i08" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="129600" />
+		<set name="default_action" val="PEEL" />
+		<set name="is_destroyable" val="false" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="16852" min="1" max="1" chance="100" /> <!-- Hero's Treasure Chest -->
+			<item id="21858" min="1" max="1" chance="100" /> <!-- Dimensional Support Pack - 90-Day Limited Period -->
+			<item id="21859" min="1" max="1" chance="100" /> <!-- Potion Support Pack - 90-Day Limited Period -->
+			<item id="21860" min="1" max="1" chance="100" /> <!-- Supplies Support Pack - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21858" name="Dimensional Support Pack" additionalName="90-day" type="EtcItem">
+		<!-- Dimensional support pack. Gift box containing 2 Superior Minion coupon, 3 feathers of blessing, 5 Kamaloka (Near Kamaloka, Hall of the Abyss, Labyrinth of the Abyss) entrance passes, and 3 Vitality Replenishing Beverages. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="129600" />
+		<set name="default_action" val="PEEL" />
+		<set name="is_destroyable" val="false" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="14074" min="2" max="2" chance="100" /> <!-- Superior Minion Coupon (Event) - 5 hours -->
+			<item id="13300" min="3" max="3" chance="100" /> <!-- Feather of Blessing (Event) -->
+			<item id="13297" min="5" max="5" chance="100" /> <!-- Extra Entrance Pass - Kamaloka (Hall of the Abyss) (Event) -->
+			<item id="13298" min="5" max="5" chance="100" /> <!-- Extra Entrance Pass - Near Kamaloka (Event) -->
+			<item id="13299" min="5" max="5" chance="100" /> <!-- Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss) (Event) -->
+			<item id="14055" min="3" max="3" chance="100" /> <!-- Vitality Replenishing Beverage -->
+		</capsuled_items>
+	</item>
+	<item id="21859" name="Potion Support Pack" additionalName="90-day" type="EtcItem">
+		<!-- Potion support pack. Gift box containing 20 superior temporary healing potion, 50 greater healing potions, 5 fresh milks, and 5 energy of sprouts. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="129600" />
+		<set name="default_action" val="PEEL" />
+		<set name="is_destroyable" val="false" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="14701" min="20" max="20" chance="100" /> <!-- Superior Quick Healing Potion -->
+			<item id="14700" min="50" max="50" chance="100" /> <!-- Superior Healing Potion -->
+			<item id="14739" min="5" max="5" chance="100" /> <!-- Event - Fresh Milk -->
+			<item id="17163" min="5" max="5" chance="100" /> <!-- Event - Energy of Sprout -->
+		</capsuled_items>
+	</item>
+	<item id="21860" name="Supplies Support Pack" additionalName="90-day" type="EtcItem">
+		<!-- Supplies support pack. Gift box containing 200,000 mysterious soulshots and spirits according to grade. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="129600" />
+		<set name="default_action" val="PEEL" />
+		<set name="is_destroyable" val="false" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21845" min="20000" max="20000" chance="100" /> <!-- Mysterious No Grade Soulshot -->
+			<item id="21846" min="20000" max="20000" chance="100" /> <!-- Mysterious Soulshot (D-Grade) -->
+			<item id="21847" min="20000" max="20000" chance="100" /> <!-- Mysterious Soulshot (C-Grade) -->
+			<item id="21848" min="20000" max="20000" chance="100" /> <!-- Mysterious Soulshot (B-Grade) -->
+			<item id="21849" min="20000" max="20000" chance="100" /> <!-- Mysterious Soulshot (A-Grade) -->
+			<item id="21850" min="20000" max="20000" chance="100" /> <!-- Mysterious Soulshot (S-Grade) -->
+			<item id="21851" min="20000" max="20000" chance="100" /> <!-- Mysterious No Grade Spiritshot -->
+			<item id="21852" min="20000" max="20000" chance="100" /> <!-- Mysterious Spiritshot (D-Grade) -->
+			<item id="21853" min="20000" max="20000" chance="100" /> <!-- Mysterious Spiritshot (C-Grade) -->
+			<item id="21854" min="20000" max="20000" chance="100" /> <!-- Mysterious Spiritshot (B-Grade) -->
+			<item id="21855" min="20000" max="20000" chance="100" /> <!-- Mysterious Spiritshot (A-Grade) -->
+			<item id="21856" min="20000" max="20000" chance="100" /> <!-- Mysterious Spiritshot (S-Grade) -->
+		</capsuled_items>
+	</item>
+	<item id="21861" name="PC Vitality - 1 hour" type="EtcItem">
+		<!-- When used, for 1 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pccafe_point_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="shared_reuse_group" val="107" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22284" level="1" /> <!-- PC Cafe Energy -->
+		</skills>
+	</item>
+	<item id="21862" name="PC Vitality Pack" type="EtcItem">
+		<!-- PC Vitality pack. Gift box containing 3 PC Vitality. When used, has a chance of receiving a 1h~4h PC Vitality buff. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22288" level="1" /> <!-- PC Cafe Energy Pack -->
+		</skills>
+	</item>
+	<item id="21863" name="PC Blessing" type="EtcItem">
+		<!-- When used, replenishes Vitality while hunting for all party members during 20 minutes. Re-use time is 60 minutes. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_flag_of_bookmark_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22283" level="1" /> <!-- PC Cafe Blessing -->
+		</skills>
+	</item>
+	<item id="21864" name="PC Blessing Pack" type="EtcItem">
+		<!-- PC Blessing pack. Gift box containing 1 PC Blessing. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21863" min="1" max="1" chance="100" /> <!-- PC Blessing -->
+		</capsuled_items>
+	</item>
+	<item id="21865" name="PC Vitality - 2 hour" type="EtcItem">
+		<!-- When used, for 2 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pccafe_point_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22285" level="1" /> <!-- PC Cafe Energy -->
+		</skills>
+	</item>
+	<item id="21866" name="PC Vitality - 3 hour" type="EtcItem">
+		<!-- When used, for 3 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pccafe_point_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22286" level="1" /> <!-- PC Cafe Energy -->
+		</skills>
+	</item>
+	<item id="21867" name="PC Vitality - 4 hour" type="EtcItem">
+		<!-- When used, for 4 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Can only be used at levels 1~75. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pccafe_point_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22287" level="1" /> <!-- PC Cafe Energy -->
+		</skills>
+	</item>
+	<item id="21868" name="Joy of Halloween" type="EtcItem">
+		<!-- Gift provided for Halloween. When used, can obtain 20 Belldandy Summon Scrolls. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i01" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20708" min="20" max="20" chance="100" /> <!-- Belldandy Summon Scroll (Event) -->
+		</capsuled_items>
+	</item>
+	<item id="21869" name="Hero's Gold Chest Pack" type="EtcItem">
+		<!-- Hero's Gold Chest Pack. A gift box that contains a Hero's Gold Chest. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21857" min="1" max="1" chance="100" /> <!-- Hero's Gold Chest - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21870" name="Agathion Seal Bracelet - Neolithica" additionalName="14-day" type="Armor">
+		<!-- A bracelet that can summon a Neolithic Agathion. Requires room in inventory and weight limit to receive a New Year gift from a Neolithic Agathion. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.pi_high_agathion_bracelet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="time" val="20160" />
+		<set name="immediate_effect" val="true" />
+		<skills>
+			<skill id="8314" level="1" /> <!-- Release Seal on Agathion - Neolithica -->
+			<skill id="6124" level="1" /> <!-- Agathion Cute Trick - Neolithica -->
+			<skill id="8323" level="1" /> <!-- Notifier -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="21871" name="Hero Assistance Package" type="EtcItem">
+		<!-- A coupon for an item set that helps a hero to grow stronger. Bestows an Equipment Set 7-Day Pak, a Button-Eyed Bear Doll Agathion 7-Day Pack, a Quick Healing Potion, and a Steam Beatle Mount Bracelet 7-Day Pack. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="15209" min="3" max="3" chance="100" /> <!-- Equipment Set 10-Day Pack Coupon -->
+			<item id="20289" min="4" max="4" chance="100" /> <!-- Button-Eyed Bear Doll Agathion 7-Day Pack - Energy -->
+			<item id="22024" min="120" max="120" chance="100" /> <!-- Quick Healing Potion -->
+			<item id="20494" min="4" max="4" chance="100" /> <!-- Mount - Steam Beetle 7-Day Pack -->
+		</capsuled_items>
+	</item>
+	<item id="21872" name="Fresh Herb" type="EtcItem">
+		<!-- Herb that Rudolph likes. When the seal on Rudolph is removed, Rudolph automatically eats for 10 minutes. -->
+		<set name="icon" val="icon.etc_herb_green_i00" />
+		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="21873" name="Santa Claus's Treasure Box" additionalName="Event" type="EtcItem">
+		<!-- Santa Claus's treasure box. When used, you can receive Santa Claus's gift. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="100" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22289" level="1" /> <!-- Santa Claus's Treasure Box -->
+		</skills>
+	</item>
+	<item id="21874" name="Medal of Glory" type="EtcItem">
+		<!-- Item for obtaining Fame. If you bring it to the Olympiad Manager, you can exchange it for 100 Fame points. -->
+		<set name="icon" val="icon.etc_badge_gold_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_questitem" val="true" />
+	</item>
+	<item id="21875" name="Campfire Flint" type="EtcItem">
+		<!-- You can use this item if you have gathered 30 tree branches to start a campfire. A campfire near a battleground can help to raise HP, MP, and CP recovery rate. You can only make campfires when you are away from towns. You can only receive the recovery bonus while near the campfire. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon.g_campfire_flint" />
+		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22305" level="1" /> <!-- Campfire Summon -->
+		</skills>
+	</item>
+	<item id="21876" name="Pa'agrio's Christmas Package" type="EtcItem">
+		<!-- Dimensional item. Gift box containing 1 each of Pa'agrio's Warm Breeze - 4 hour pack, Nevit's Hourglass - 4 hour pack, party cake, and shiny party hat. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21878" min="1" max="1" chance="100" /> <!-- Pa'agrio's Warm Breeze - 4 hour pack -->
+			<item id="21879" min="1" max="1" chance="100" /> <!-- Nevit's Hourglass - 4 hour pack -->
+			<item id="21881" min="1" max="1" chance="100" /> <!-- Party Cake -->
+			<item id="21882" min="1" max="1" chance="100" /> <!-- Shiny Party Hat - Blessed Body - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21877" name="Pa'agrio's Christmas Package" additionalName="Event" type="EtcItem">
+		<!-- Dimensional item. Gift box containing 1 each of Pa'agrio's Warm Breeze - 4 hour pack, Nevit's Hourglass - 4 hour pack, party cake, and shiny party hat. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21878" min="1" max="1" chance="100" /> <!-- Pa'agrio's Warm Breeze - 4 hour pack -->
+			<item id="21879" min="1" max="1" chance="100" /> <!-- Nevit's Hourglass - 4 hour pack -->
+			<item id="21881" min="1" max="1" chance="100" /> <!-- Party Cake -->
+			<item id="21882" min="1" max="1" chance="100" /> <!-- Shiny Party Hat - Blessed Body - 90-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="21878" name="Pa'agrio's Warm Breeze - 4 hour pack" type="EtcItem">
+		<!-- Dimensional Item Pack. Gift box containing 15 Pa'agrio's warm breezes. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_lucky_bag_box_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21880" min="15" max="15" chance="100" /> <!-- Pa'agrio's Warm Breeze - 4 hour -->
+		</capsuled_items>
+	</item>
+	<item id="21879" name="Nevit's Hourglass - 4 hour pack" type="EtcItem">
+		<!-- Dimensional pack. Gift box containing 15 Nevit's Hourglasses - 4 hours. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="17283" min="15" max="15" chance="100" /> <!-- Nevit's Hourglass - 4 hour -->
+		</capsuled_items>
+	</item>
+	<item id="21880" name="Pa'agrio's Warm Breeze - 4 hour" type="EtcItem">
+		<!-- Dimensional Item. Upon use, for 4 hours, you can temporarily feel the Vitality recovery herb's effect. No effect applies when used while the "Birthday Joy" buff is in effect. Re-use time is 60 minutes. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. Vitality item with a limited number of use. -->
+		<set name="icon" val="BranchSys2.Icon.pi_wind_of_paagrio" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22313" level="1" /> <!-- Pa'agrio's Warm Breeze - 4 hour -->
+		</skills>
+	</item>
+	<item id="21881" name="Party Cake" type="EtcItem">
+		<!-- Dimensional item. Upon use, a party cake that maintains energy is summoned for 20 minutes. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_birthday_cake_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22301" level="1" /> <!-- Party Cake -->
+		</skills>
+	</item>
+	<item id="21882" name="Shiny Party Hat" additionalName="Blessed Body (90-day)" type="Armor">
+		<!-- Dimensional item. Shiny party hat. When equipped, can use the Blessed Body skill. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_party_hat_gold_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="129600" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_dropable" val="false" />
+		<skills>
+			<skill id="21251" level="1" /> <!-- Shiny Party Hat - Greater Body -->
+		</skills>
+	</item>
+	<item id="21883" name="(Not In Use)" type="EtcItem">
+		<!-- (Not In Use) -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="21884" name="(Not In Use)" type="EtcItem">
+		<!-- (Not In Use) -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="21885" name="Rose Spirit Coupon Pack" type="EtcItem">
+		<!-- Dimensional Item Pack. Gift box containing 2 Rose Spirit Coupons. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20914" min="2" max="2" chance="100" /> <!-- Rose Spirit Coupon - 5-Hour (Event) -->
+		</capsuled_items>
+	</item>
+	<item id="21886" name="Rose Spirit Set Pack" type="EtcItem">
+		<!-- Dimensional Item. Gift box containing 1 Rose Spirit Coupon Pack and 1 Sweet Chocolate Box. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21885" min="1" max="1" chance="100" /> <!-- Rose Spirit Coupon Pack - Event -->
+			<item id="21888" min="1" max="1" chance="100" /> <!-- Sweet Chocolate Box -->
+		</capsuled_items>
+	</item>
+	<item id="21887" name="Valentine's Day Rose Spirit Exchange Ticket" type="EtcItem">
+		<!-- Coupon that can be exchanged for a necklace (5 hour) that summons an Improved Rose Spirit. Can be exchanged through the Dimensional Merchant. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_ticket_red_i00" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="21888" name="Sweet Chocolate Box" type="EtcItem">
+		<!-- Wrapped Pack containing 3 sweet chocolates and 50 rose essences. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_lucky_bag_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20904" min="50" max="50" chance="100" /> <!-- Rose Essence - Event -->
+			<item id="21889" min="3" max="3" chance="100" /> <!-- Sweet Chocolate - 4-Hour (Event) -->
+		</capsuled_items>
+	</item>
+	<item id="21889" name="Sweet Chocolate" type="EtcItem">
+		<!-- Upon use, for 4 hours you restore Vitality while hunting. You do not receive this buff while "Birthday Vitality Buff" is in effect. Re-use time is 60 minutes. Cannot be exchanged or dropped. Can be stored in a private warehouse. Vitality item with a limited number of use. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_darkchoco_i00" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="1" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22302" level="1" /> <!-- Sweet Chocolate -->
+		</skills>
+	</item>
+	<item id="21890" name="Valentine's Day Rose Spirit Coupon Pack" additionalName="Event" type="EtcItem">
+		<!-- Dimensional Item Pack. Gift box containing 2 improved rose spirit exchange tickets. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20914" min="2" max="2" chance="100" /> <!-- Rose Spirit Coupon - 5-Hour (Event) -->
+		</capsuled_items>
+	</item>
+	<item id="21891" name="Valentine's Day Rose Spirit Set Pack" additionalName="Event" type="EtcItem">
+		<!-- Dimensional item. Gift box containing 1 Valentine's Day Rose Spirit Coupon and 1 Sweet Chocolate Box. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="21885" min="1" max="1" chance="100" /> <!-- Rose Spirit Coupon Pack - Event -->
+			<item id="21888" min="1" max="1" chance="100" /> <!-- Sweet Chocolate Box -->
+		</capsuled_items>
+	</item>
+	<item id="21892" name="Pirate King Hat" type="Armor">
+		<!-- Pirate King Zaken's Hat. Would probably match well with Zaken's Cloak. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys2.icon.zaken_hair_accessary" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="10" />
+		<set name="price" val="6000000" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+		<set name="commissionItemType" val="HAIR_ACCESSORY" />
+	</item>
+	<item id="21893" name="Halisha's Helmet" type="Armor">
+		<!-- Scarlet van Halisha's Hat. Would probably match well with Frintessa's Cloak. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys2.icon.frintessa_hair_accessary" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="10" />
+		<set name="enchant_enabled" val="true" />
+		<set name="commissionItemType" val="HAIR_ACCESSORY" />
+		<set name="isAppearanceable" val="true" />
+		<set name="price" val="6000000" />
+	</item>
+	<item id="21894" name="Ice Queen's Tiara" type="Armor">
+		<!-- Ice Queen Freya's Tiara. Would probably match well with Freya's Cloak. Uses 2 hair accessory slots. -->
+		<set name="icon" val="BranchSys2.icon.freya_hair_accessary" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
+		<set name="weight" val="10" />
+		<set name="price" val="6000000" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+		<set name="commissionItemType" val="HAIR_ACCESSORY" />
+	</item>
+	<item id="21895" name="Scroll: Valakas Call" type="EtcItem">
+		<!-- One-time use scroll that teleports you to Valakas Watchman Klein in the Hall of Flames. -->
+		<set name="icon" val="BranchSys2.icon.call_of_fire_dragon" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_depositable" val="false" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22290" level="1" /> <!-- Scroll: Valakas Call -->
+		</skills>
+	</item>
+	<item id="21896" name="Jewel of Valakas" type="EtcItem">
+		<!-- Mysterious jewel that teleports you to Valakas Watchman Klein in the Hall of Flames. Re-use time is 60 minutes. -->
+		<set name="icon" val="BranchSys2.icon.orb_of_fire_dragon" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_depositable" val="false" />
+		<set name="reuse_delay" val="3600000" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22291" level="1" /> <!-- Jewel of Valakas -->
+		</skills>
+	</item>
+	<item id="21897" name="Scroll: Antharas Call" type="EtcItem">
+		<!-- One-time use scroll that teleports you to the entrance to Antharas's Lair. -->
+		<set name="icon" val="BranchSys2.icon.call_of_earth_dragon" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_depositable" val="false" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22292" level="1" /> <!-- Scroll: Antharas Call -->
+		</skills>
+	</item>
+	<item id="21898" name="Jewel of Antharas" type="EtcItem">
+		<!-- Mysterious jewel that teleports you to the entrance to Antharas's Lair. Re-use time is 60 minutes. -->
+		<set name="icon" val="BranchSys2.icon.orb_of_earth_dragon" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_depositable" val="false" />
+		<set name="reuse_delay" val="3600000" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22293" level="1" /> <!-- Jewel of Antharas -->
+		</skills>
+	</item>
+	<item id="21899" name="Totem of Body" type="EtcItem">
+		<!-- Summons a totem that increases HP recovery speed by 30% and decreases damage from the topography by 80%. Totem duration is 30 minutes. Can only be used inside the lairs of Valakas and Antharas. Re-use time is 10 minutes. -->
+		<set name="icon" val="BranchSys2.icon.totem_of_body" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_questitem" val="true" />
+		<set name="is_depositable" val="false" />
+		<set name="reuse_delay" val="600000" />
+		<conditions addName="1" msgId="113">
+			<player insideZoneId="12010, 12001" />
+		</conditions>
+		<skills>
+			<skill id="22294" level="1" /> <!-- Totem of Body -->
+		</skills>
+	</item>
+</list>

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends fortress map information to the client.<br>
+ * It provides details about active {@code FortSiege} instances and their associated spawns.
  * @author KenM
  */
 public class ExShowFortressMapInfo extends ServerPacket
@@ -36,6 +38,12 @@ public class ExShowFortressMapInfo extends ServerPacket
 	private final FortSiege _siege;
 	private final List<FortSpawnHolder> _commanders;
 	
+	/**
+	 * Creates a new {@code ExShowFortressMapInfo} packet.<br>
+	 * This method initializes the data for a specific fortress siege.<br>
+	 * It retrieves the current siege and commander spawn list based on the residence ID.
+	 * @param fortress The {@code Fort} object containing the siege information.
+	 */
 	public ExShowFortressMapInfo(Fort fortress)
 	{
 		_fortress = fortress;
@@ -102,6 +110,12 @@ public class ExShowFortressMapInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Checks if a specific NPC is currently spawned as a commander.<br>
+	 * It iterates through the list of commanders in the current siege.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return {@code true} if the NPC is found, otherwise {@code false}.
+	 */
 	private boolean isSpawned(int npcId)
 	{
 		boolean ret = false;

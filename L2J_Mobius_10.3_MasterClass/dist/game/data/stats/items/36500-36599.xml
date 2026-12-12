@@ -1004,6 +1004,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36568" min="1" max="1" chance="100" /> <!-- Friendship Cube (30-day) - Event -->
 			<item id="36569" min="2" max="2" chance="100" /> <!-- Yum Yum Candy Gift Box - Event -->
@@ -1019,6 +1020,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36568" min="1" max="1" chance="100" /> <!-- Friendship Cube (30-day) - Event -->
 			<item id="36570" min="2" max="2" chance="100" /> <!-- Nom Nom Candy Gift Box - Event -->
@@ -1035,6 +1037,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36569" name="Yum Yum Candy Gift Box" additionalName="Event" type="EtcItem">
 		<!-- Lineage II for everyone! Double-click to obtain a Yum Yum Candy (30-day) that grants acquired XP/ SP +15%. Cannot be exchanged once open. A Nom Nom Candy Gift Box is included in the gift coupon provided when you paid for your account. -->
@@ -1046,6 +1049,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36571" min="1" max="1" chance="100" /> <!-- Yum Yum Candy (30-day) - Event -->
 		</capsuled_items>
@@ -1060,6 +1064,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36572" min="1" max="1" chance="100" /> <!-- Nom Nom Candy (30-day) - Event -->
 		</capsuled_items>
@@ -1075,6 +1080,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9834" level="1" /> <!-- Yum Yum Candy -->
 		</skills>
@@ -1090,6 +1096,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9835" level="1" /> <!-- Nom Nom Candy -->
 		</skills>

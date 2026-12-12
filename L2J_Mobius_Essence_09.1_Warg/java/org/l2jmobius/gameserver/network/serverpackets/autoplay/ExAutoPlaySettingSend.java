@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Sends the current auto-play settings to the client.<br>
+ * This packet updates the user interface with the latest configuration data.
  * @author Mobius
  */
 public class ExAutoPlaySettingSend extends ServerPacket
@@ -39,6 +41,18 @@ public class ExAutoPlaySettingSend extends ServerPacket
 	private final boolean _respectfulHunting;
 	private final int _petPotionPercent;
 	
+	/**
+	 * This constructor initializes the {@code ExAutoPlaySettingSend} packet.<br>
+	 * It sets all configuration values for the auto-play system.
+	 * @param options The general options bitmask or ID.
+	 * @param active Whether the auto-play feature is currently enabled.
+	 * @param pickUp Whether the character should automatically pick up items.
+	 * @param nextTargetMode The mode used to select the next target.
+	 * @param shortRange Whether to use a short range for targeting.
+	 * @param potionPercent The percentage threshold for using potions.
+	 * @param respectfulHunting Whether to respect hunting boundaries.
+	 * @param petPotionPercent The percentage threshold for using pet potions.
+	 */
 	public ExAutoPlaySettingSend(int options, boolean active, boolean pickUp, int nextTargetMode, boolean shortRange, int potionPercent, boolean respectfulHunting, int petPotionPercent)
 	{
 		_options = options;

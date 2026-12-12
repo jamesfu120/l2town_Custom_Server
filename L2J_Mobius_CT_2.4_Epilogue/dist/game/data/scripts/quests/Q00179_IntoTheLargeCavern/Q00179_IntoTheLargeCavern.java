@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00179_IntoTheLargeCavern;
 
@@ -27,7 +31,7 @@ import quests.Q00178_IconicTrinity.Q00178_IconicTrinity;
 
 /**
  * Into the Large Cavern (179)
- * @author Gnacik
+ * @author Gnacik, Mobius
  * @version 2010-10-15 Based on official server Naia
  */
 public class Q00179_IntoTheLargeCavern extends Quest
@@ -35,6 +39,13 @@ public class Q00179_IntoTheLargeCavern extends Quest
 	// NPCs
 	private static final int KEKROPUS = 32138;
 	private static final int MENACING_MACHINE = 32258;
+	
+	// Rewards
+	private static final int PUMA_SKIN_SHIRT = 10021;
+	private static final int PUMA_SKIN_GAITERS = 10022;
+	private static final int RED_CRESCENT_EARRING = 10122;
+	private static final int NECKLACE_OF_DEVOTION = 10123;
+	private static final int RING_OF_DEVOTION = 10124;
 	
 	// Misc
 	private static final int MIN_LEVEL = 17;
@@ -50,38 +61,46 @@ public class Q00179_IntoTheLargeCavern extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		if (npc.getId() == KEKROPUS)
 		{
-			if (event.equalsIgnoreCase("32138-03.html"))
+			if (event.equals("kekrops_q0179_06.html"))
 			{
 				qs.startQuest();
+				return event;
 			}
-		}
-		else if (npc.getId() == MENACING_MACHINE)
-		{
-			if (event.equalsIgnoreCase("32258-08.html"))
-			{
-				giveItems(player, 391, 1);
-				giveItems(player, 413, 1);
-				qs.exitQuest(false, true);
-			}
-			else if (event.equalsIgnoreCase("32258-09.html"))
-			{
-				giveItems(player, 847, 2);
-				giveItems(player, 890, 2);
-				giveItems(player, 910, 1);
-				qs.exitQuest(false, true);
-			}
+			
+			return (event.equals("kekrops_q0179_08.html") && qs.isCond(1)) ? event : null;
 		}
 		
-		return htmltext;
+		if ((npc.getId() != MENACING_MACHINE) || !qs.isCond(1))
+		{
+			return null;
+		}
+		
+		if (event.equals("mother_nornil_q0179_08.html"))
+		{
+			giveItems(player, PUMA_SKIN_SHIRT, 1);
+			giveItems(player, PUMA_SKIN_GAITERS, 1);
+			qs.exitQuest(false, true);
+			return event;
+		}
+		
+		if (event.equals("mother_nornil_q0179_09.html"))
+		{
+			giveItems(player, RED_CRESCENT_EARRING, 2);
+			giveItems(player, NECKLACE_OF_DEVOTION, 1);
+			giveItems(player, RING_OF_DEVOTION, 2);
+			qs.exitQuest(false, true);
+			return event;
+		}
+		
+		return null;
 	}
 	
 	@Override
@@ -97,7 +116,7 @@ public class Q00179_IntoTheLargeCavern extends Quest
 				{
 					if (player.getRace() != Race.KAMAEL)
 					{
-						htmltext = "32138-00b.html";
+						htmltext = "kekrops_q0179_04.html";
 					}
 					else
 					{
@@ -105,15 +124,15 @@ public class Q00179_IntoTheLargeCavern extends Quest
 						final int level = player.getLevel();
 						if ((prev != null) && prev.isCompleted() && (level >= MIN_LEVEL) && (level <= MAX_LEVEL) && (player.getPlayerClass().level() == 0))
 						{
-							htmltext = "32138-01.htm";
+							htmltext = "kekrops_q0179_01.htm";
 						}
 						else if (level < 17)
 						{
-							htmltext = "32138-00.html";
+							htmltext = "kekrops_q0179_02.html";
 						}
 						else
 						{
-							htmltext = "32138-00c.html";
+							htmltext = "kekrops_q0179_02a.html";
 						}
 					}
 					break;
@@ -122,7 +141,7 @@ public class Q00179_IntoTheLargeCavern extends Quest
 				{
 					if (qs.isCond(1))
 					{
-						htmltext = "32138-03.htm";
+						htmltext = "kekrops_q0179_07.html";
 					}
 					break;
 				}
@@ -135,7 +154,7 @@ public class Q00179_IntoTheLargeCavern extends Quest
 		}
 		else if ((npc.getId() == MENACING_MACHINE) && (qs.getState() == State.STARTED))
 		{
-			htmltext = "32258-01.html";
+			htmltext = "mother_nornil_q0179_01.html";
 		}
 		
 		return htmltext;

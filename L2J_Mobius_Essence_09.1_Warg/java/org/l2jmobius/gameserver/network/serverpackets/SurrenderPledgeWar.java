@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a player surrenders in a Pledge War.<br>
+ * It handles the visual and state updates required for the surrender action.
+ */
 public class SurrenderPledgeWar extends ServerPacket
 {
 	private final String _pledgeName;
 	private final String _playerName;
 	
+	/**
+	 * Creates a new {@code SurrenderPledgeWar} packet.<br>
+	 * This packet is used to notify the client about a pledge surrender.
+	 * @param pledge The name of the pledge being surrendered.
+	 * @param charName The name of the character who performed the action.
+	 */
 	public SurrenderPledgeWar(String pledge, String charName)
 	{
 		_pledgeName = pledge;

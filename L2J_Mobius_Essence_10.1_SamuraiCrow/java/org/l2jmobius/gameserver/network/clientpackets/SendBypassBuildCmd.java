@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.AdminCommandHandler;
 
 /**
- * This class handles all GM commands triggered by //command
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:29 $
+ * This class handles all GM commands triggered by the {@code //command} instruction.<br>
+ * It processes administrative actions sent from the client to the server.
  */
 public class SendBypassBuildCmd extends ClientPacket
 {

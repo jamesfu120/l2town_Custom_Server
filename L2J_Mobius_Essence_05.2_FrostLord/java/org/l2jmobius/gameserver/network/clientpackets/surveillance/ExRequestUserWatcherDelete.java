@@ -24,7 +24,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.surveillance.ExUserWatcherTargetList;
 
 /**
+ * Handles a request from the client to remove a specific user from the surveillance watcher list.<br>
+ * This packet ensures that the target is no longer being monitored by the player's surveillance system.
  * @author MacuK
  */
 public class ExRequestUserWatcherDelete extends ClientPacket
@@ -57,7 +59,7 @@ public class ExRequestUserWatcherDelete extends ClientPacket
 			return;
 		}
 		
-		final int targetId = CharInfoTable.getInstance().getIdByName(_name);
+		final int targetId = PlayerInfoTable.getInstance().getIdByName(_name);
 		if (targetId == -1)
 		{
 			player.sendPacket(SystemMessageId.THAT_CHARACTER_DOES_NOT_EXIST);

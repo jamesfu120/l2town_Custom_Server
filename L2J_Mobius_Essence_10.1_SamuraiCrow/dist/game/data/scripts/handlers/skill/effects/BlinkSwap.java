@@ -28,29 +28,57 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This Blink effect switches the location of the caster and the target.<br>
- * This effect is totally done based on client description.<br>
- * Assume that geodata checks are done on the skill cast and not needed to repeat here.
+ * This {@code BlinkSwap} effect swaps the locations of the caster and the target.<br>
+ * The logic is handled entirely based on the client description.<br>
+ * Geodata checks are assumed to be completed during the skill cast.
  * @author Nik
  */
 public class BlinkSwap extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of {@code BlinkSwap}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public BlinkSwap(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be triggered between two creatures.<br>
+	 * It verifies that the {@code effected} creature is not {@code null}.<br>
+	 * It also checks if the {@code effector} can see the {@code effected} target.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger this effect.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (effected != null) && GeoEngine.getInstance().canSeeTarget(effected, effector);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant swap of positions between two creatures.<br>
+	 * This method teleports both entities to each other's locations.<br>
+	 * It also resets their current actions and updates their coordinates.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used for this swap.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

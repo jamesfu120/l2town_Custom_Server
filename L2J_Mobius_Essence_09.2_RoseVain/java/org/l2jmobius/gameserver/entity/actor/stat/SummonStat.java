@@ -23,19 +23,39 @@ package org.l2jmobius.gameserver.entity.actor.stat;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 
+/**
+ * Represents the statistics for a {@code Summon} entity.<br>
+ * This class handles specific attributes and calculations unique to summoned creatures.
+ */
 public class SummonStat extends PlayableStat
 {
+	/**
+	 * Creates a new {@code SummonStat} instance.<br>
+	 * This constructor initializes the stats for a specific summon.
+	 * @param activeChar The {@code Summon} object associated with these stats.
+	 */
 	public SummonStat(Summon activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the {@code Summon} associated with these statistics.<br>
+	 * This method returns the active character as a {@code Summon} object.
+	 * @return The current {@code Summon} instance.
+	 */
 	@Override
 	public Summon getActiveChar()
 	{
 		return super.getActiveChar().asSummon();
 	}
 	
+	/**
+	 * Gets the current running speed of the summon.<br>
+	 * This value includes the base run speed and any active boosts.<br>
+	 * The result is capped at the maximum limit defined in {@code PlayerConfig}.
+	 * @return the final calculated run speed as a {@code double}
+	 */
 	@Override
 	public double getRunSpeed()
 	{
@@ -50,6 +70,12 @@ public class SummonStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Returns the current walking speed of the summon.<br>
+	 * This value includes a boost from {@code PlayerConfig}.<br>
+	 * The result is capped at the maximum allowed speed.
+	 * @return the calculated walk speed as a {@code double}
+	 */
 	@Override
 	public double getWalkSpeed()
 	{

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Master of Enchanting event AI.
+ * This class handles the artificial intelligence for the {@code MasterOfEnchanting} event.<br>
+ * It manages the behavior and logic of the NPC during this specific long-time event.
  * @author Gnacik
  */
 public class MasterOfEnchanting extends LongTimeEvent
@@ -62,13 +63,27 @@ public class MasterOfEnchanting extends LongTimeEvent
 		9572
 	};
 	
+	/**
+	 * Initializes the {@code MasterOfEnchanting} event.<br>
+	 * This constructor sets up the required NPC IDs for the event.<br>
+	 * It registers the starting NPC and the talk IDs.
+	 */
 	private MasterOfEnchanting()
 	{
 		addStartNpc(MASTER_YOGI);
 		addFirstTalkId(MASTER_YOGI);
 		addTalkId(MASTER_YOGI);
+		addVariableToClear("MasterOfEnchanting");
 	}
 	
+	/**
+	 * Handles specific events for the Master of Enchanting NPC.<br>
+	 * It processes item purchases and reward distributions based on player actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text path for the response message.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -174,25 +189,26 @@ public class MasterOfEnchanting extends LongTimeEvent
 		}
 		else if (event.equalsIgnoreCase("receive_reward"))
 		{
-			if ((getItemEquipped(player, Inventory.PAPERDOLL_RHAND) == MASTER_YOGI_STAFF) && (getEnchantLevel(player, MASTER_YOGI_STAFF) > 3))
+			final int enchantLevel = getEnchantLevel(player, MASTER_YOGI_STAFF);
+			if ((getItemEquipped(player, Inventory.PAPERDOLL_RHAND) == MASTER_YOGI_STAFF) && (enchantLevel > 3))
 			{
-				switch (getEnchantLevel(player, MASTER_YOGI_STAFF))
+				switch (enchantLevel)
 				{
 					case 4:
 					{
-						giveItems(player, 6406, 1); // Firework
+						giveItems(player, 6406, 1); // Firework.
 						break;
 					}
 					case 5:
 					{
-						giveItems(player, 6406, 2); // Firework
-						giveItems(player, 6407, 1); // Large Firework
+						giveItems(player, 6406, 2); // Firework.
+						giveItems(player, 6407, 1); // Large Firework.
 						break;
 					}
 					case 6:
 					{
-						giveItems(player, 6406, 3); // Firework
-						giveItems(player, 6407, 2); // Large Firework
+						giveItems(player, 6406, 3); // Firework.
+						giveItems(player, 6407, 2); // Large Firework.
 						break;
 					}
 					case 7:
@@ -202,34 +218,34 @@ public class MasterOfEnchanting extends LongTimeEvent
 					}
 					case 8:
 					{
-						giveItems(player, 955, 1); // Scroll: Enchant Weapon (D)
+						giveItems(player, 955, 1); // Scroll: Enchant Weapon (D).
 						break;
 					}
 					case 9:
 					{
-						giveItems(player, 955, 1); // Scroll: Enchant Weapon (D)
-						giveItems(player, 956, 1); // Scroll: Enchant Armor (D)
+						giveItems(player, 955, 1); // Scroll: Enchant Weapon (D).
+						giveItems(player, 956, 1); // Scroll: Enchant Armor (D).
 						break;
 					}
 					case 10:
 					{
-						giveItems(player, 951, 1); // Scroll: Enchant Weapon (C)
+						giveItems(player, 951, 1); // Scroll: Enchant Weapon (C).
 						break;
 					}
 					case 11:
 					{
-						giveItems(player, 951, 1); // Scroll: Enchant Weapon (C)
-						giveItems(player, 952, 1); // Scroll: Enchant Armor (C)
+						giveItems(player, 951, 1); // Scroll: Enchant Weapon (C).
+						giveItems(player, 952, 1); // Scroll: Enchant Armor (C).
 						break;
 					}
 					case 12:
 					{
-						giveItems(player, 948, 1); // Scroll: Enchant Armor (B)
+						giveItems(player, 948, 1); // Scroll: Enchant Armor (B).
 						break;
 					}
 					case 13:
 					{
-						giveItems(player, 729, 1); // Scroll: Enchant Weapon (A)
+						giveItems(player, 729, 1); // Scroll: Enchant Weapon (A).
 						break;
 					}
 					case 14:
@@ -239,57 +255,58 @@ public class MasterOfEnchanting extends LongTimeEvent
 					}
 					case 15:
 					{
-						giveItems(player, 13992, 1); // Grade S Accessory Chest (Event)
+						giveItems(player, 13992, 1); // Grade S Accessory Chest (Event).
 						break;
 					}
 					case 16:
 					{
-						giveItems(player, 8762, 1); // Top-Grade Life Stone: level 76
+						giveItems(player, 8762, 1); // Top-Grade Life Stone: level 76.
 						break;
 					}
 					case 17:
 					{
-						giveItems(player, 959, 1); // Scroll: Enchant Weapon (S)
+						giveItems(player, 959, 1); // Scroll: Enchant Weapon (S).
 						break;
 					}
 					case 18:
 					{
-						giveItems(player, 13991, 1); // Grade S Armor Chest (Event)
+						giveItems(player, 13991, 1); // Grade S Armor Chest (Event).
 						break;
 					}
 					case 19:
 					{
-						giveItems(player, 13990, 1); // Grade S Weapon Chest (Event)
+						giveItems(player, 13990, 1); // Grade S Weapon Chest (Event).
 						break;
 					}
 					case 20:
 					{
-						giveItems(player, CRYSTAL_REWARD[getRandom(3)], 1); // Red/Blue/Green Soul Crystal - Stage 14
+						giveItems(player, CRYSTAL_REWARD[getRandom(3)], 1); // Red/Blue/Green Soul Crystal - Stage 14.
 						break;
 					}
 					case 21:
 					{
-						giveItems(player, 8762, 1); // Top-Grade Life Stone: level 76
-						giveItems(player, 8752, 1); // High-Grade Life Stone: level 76
-						giveItems(player, CRYSTAL_REWARD[getRandom(3)], 1); // Red/Blue/Green Soul Crystal - Stage 14
+						giveItems(player, 8762, 1); // Top-Grade Life Stone: level 76.
+						giveItems(player, 8752, 1); // High-Grade Life Stone: level 76.
+						giveItems(player, CRYSTAL_REWARD[getRandom(3)], 1); // Red/Blue/Green Soul Crystal - Stage 14.
 						break;
 					}
 					case 22:
 					{
-						giveItems(player, 13989, 1); // S80 Grade Armor Chest (Event)
+						giveItems(player, 13989, 1); // S80 Grade Armor Chest (Event).
 						break;
 					}
 					case 23:
 					{
-						giveItems(player, 13988, 1); // S80 Grade Weapon Chest (Event)
+						giveItems(player, 13988, 1); // S80 Grade Weapon Chest (Event).
 						break;
 					}
 					default:
 					{
-						if (getEnchantLevel(player, MASTER_YOGI_STAFF) > 23)
+						if (enchantLevel > 23)
 						{
-							giveItems(player, 13988, 1); // S80 Grade Weapon Chest (Event)
+							giveItems(player, 13988, 1); // S80 Grade Weapon Chest (Event).
 						}
+						break;
 					}
 				}
 				
@@ -305,12 +322,24 @@ public class MasterOfEnchanting extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code MasterOfEnchanting} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MasterOfEnchanting();

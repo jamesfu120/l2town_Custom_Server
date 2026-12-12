@@ -1,48 +1,80 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.loginserver.network.gameserverpackets.receive;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import org.l2jmobius.loginserver.network.AbstractGameServerPacket;
+import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
+import org.l2jmobius.loginserver.GameServerThread;
 
 /**
- * @author -Wooden-
+ * This class handles the account list reported by a connected game server.<br>
+ * It consumes the packet payload and registers each decoded account into the login server state. Each non-empty account is registered on the target {@code GameServerThread}.
+ * @author BazookaRpm
  */
-public class PlayerInGame extends AbstractGameServerPacket
+public class PlayerInGame extends SimpleReadablePacket
 {
-	private final List<String> _accounts;
-	
-	public PlayerInGame(byte[] decrypt)
+	/**
+	 * Constructs a new {@code PlayerInGame} packet.<br>
+	 * This constructor initializes the packet and registers accounts on the server.
+	 * @param decrypt The raw byte array containing the decrypted packet data.
+	 * @param server The {@code GameServerThread} where accounts will be registered.
+	 */
+	public PlayerInGame(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);
 		
-		_accounts = new ArrayList<>();
-		
-		final int size = readShort();
-		for (int i = 0; i < size; i++)
+		if (decrypt == null)
 		{
-			_accounts.add(readString());
+			throw new IllegalArgumentException("PlayerInGame packet data cannot be null.");
 		}
-	}
-	
-	public List<String> getAccounts()
-	{
-		return _accounts;
+		
+		if (server == null)
+		{
+			throw new IllegalArgumentException("PlayerInGame target GameServerThread cannot be null.");
+		}
+		
+		if (getRemainingLength() < 3)
+		{
+			throw new IllegalArgumentException("PlayerInGame packet is too short. Length: " + getLength() + ".");
+		}
+		
+		readByte(); // Packet id, it is already processed.
+		
+		final int accountCount = readShort();
+		if (accountCount <= 0)
+		{
+			return;
+		}
+		
+		for (int i = 0; i < accountCount; i++)
+		{
+			if (getRemainingLength() < 2)
+			{
+				throw new IllegalArgumentException("PlayerInGame packet ended before account index " + i + ".");
+			}
+			
+			final String accountName = readString();
+			if (!accountName.isEmpty())
+			{
+				server.addAccountOnGameServer(accountName);
+			}
+		}
 	}
 }

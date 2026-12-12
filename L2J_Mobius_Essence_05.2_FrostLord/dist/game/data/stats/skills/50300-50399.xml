@@ -1628,6 +1628,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>
@@ -1709,6 +1710,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -2494,6 +2496,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="DefenceCriticalDamage">
 				<amount>
@@ -2578,6 +2581,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -3312,6 +3316,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="DamOverTime">
@@ -3359,6 +3364,7 @@
 		<isMagic>5</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>
@@ -3914,6 +3920,7 @@
 			<value level="10">97</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="HpDrain">
 				<power>

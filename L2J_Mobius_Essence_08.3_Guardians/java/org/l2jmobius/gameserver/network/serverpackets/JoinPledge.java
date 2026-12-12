@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to confirm that a player has successfully joined a pledge.<br>
+ * It provides necessary information for the client to update the UI and local state accordingly.
+ */
 public class JoinPledge extends ServerPacket
 {
 	private final int _pledgeId;
 	
+	/**
+	 * Creates a new {@code JoinPledge} packet.<br>
+	 * This packet is used to notify the client about joining a specific pledge.
+	 * @param pledgeId The unique identifier for the pledge.
+	 */
 	public JoinPledge(int pledgeId)
 	{
 		_pledgeId = pledgeId;

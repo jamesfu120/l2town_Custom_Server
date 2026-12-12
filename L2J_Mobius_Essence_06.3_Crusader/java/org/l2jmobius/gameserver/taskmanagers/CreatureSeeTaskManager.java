@@ -22,18 +22,25 @@ package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Manages the periodic task of updating visibility between creatures.<br>
+ * It ensures that {@code Creature} entities correctly perceive each other in the game world.
  * @author Mobius
  */
 public class CreatureSeeTaskManager implements Runnable
 {
 	private static final Set<Creature> CREATURES = ConcurrentHashMap.newKeySet();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
+	/**
+	 * Initializes the task manager for creature visibility.<br>
+	 * This constructor schedules the {@code run} method to execute every {@code 1000} milliseconds.
+	 */
 	protected CreatureSeeTaskManager()
 	{
 		ThreadPool.scheduleAtFixedRate(this, 1000, 1000);
@@ -42,31 +49,49 @@ public class CreatureSeeTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		for (Creature creature : CREATURES)
+		try
 		{
-			creature.updateSeenCreatures();
+			for (Creature creature : CREATURES)
+			{
+				creature.updateSeenCreatures();
+			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
+	/**
+	 * Adds a {@code Creature} to the task manager.<br>
+	 * This allows the system to track and process the creature.
+	 * @param creature The {@code Creature} instance to be added.
+	 */
 	public void add(Creature creature)
 	{
 		CREATURES.add(creature);
 	}
 	
+	/**
+	 * Removes a specific {@code Creature} from the task manager.<br>
+	 * This method updates the internal set of tracked entities.
+	 * @param creature The {@code Creature} object to be removed.
+	 */
 	public void remove(Creature creature)
 	{
 		CREATURES.remove(creature);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CreatureSeeTaskManager}.<br>
+	 * Use this method to access the global task manager.
+	 * @return The active {@code CreatureSeeTaskManager} instance.
+	 */
 	public static CreatureSeeTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

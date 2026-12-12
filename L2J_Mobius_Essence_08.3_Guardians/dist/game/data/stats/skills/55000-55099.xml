@@ -1066,13 +1066,13 @@
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
-					<item chance="100.0">
+					<item chance="40">
 						<item id="29575" count="1" /> <!-- Queen Ant's Ring Lv. 1 - Not Available - Not available -->
 					</item>
-					<item chance="100.0">
+					<item chance="35">
 						<item id="29576" count="1" /> <!-- Orfen's Earring Lv. 1 - Not Available - Not available -->
 					</item>
-					<item chance="100.0">
+					<item chance="25">
 						<item id="29577" count="1" /> <!-- Core's Ring Lv. 1 - Not Available - Not available -->
 					</item>
 				</items>
@@ -2853,13 +2853,13 @@
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
-					<item chance="100.0">
+					<item chance="40">
 						<item id="49477" count="1" /> <!-- Queen Ant's Ring Lv. 1 - 15-day -->
 					</item>
-					<item chance="100.0">
+					<item chance="25">
 						<item id="49509" count="1" /> <!-- Core's Ring Lv. 1 - 15-day -->
 					</item>
-					<item chance="100.0">
+					<item chance="35">
 						<item id="49493" count="1" /> <!-- Orfen's Earring Lv. 1 - 15-day -->
 					</item>
 				</items>

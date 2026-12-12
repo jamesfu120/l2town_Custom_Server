@@ -26,6 +26,9 @@ import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 import org.l2jmobius.loginserver.controller.LoginController;
 
 /**
+ * Handles the request to temporarily ban a player account.<br>
+ * This packet processes the incoming data to apply a time-limited restriction.<br>
+ * It interacts with the database to update the account status.
  * @author mrTJO
  */
 public class RequestTempBan extends SimpleReadablePacket
@@ -36,6 +39,12 @@ public class RequestTempBan extends SimpleReadablePacket
 	private final String _ip;
 	long _banTime;
 	
+	/**
+	 * This constructor initializes a new {@code RequestTempBan} packet.<br>
+	 * It decrypts the raw data and extracts account details.<br>
+	 * The method then triggers the user ban process.
+	 * @param decrypt The encrypted byte array received from the network.
+	 */
 	public RequestTempBan(byte[] decrypt)
 	{
 		super(decrypt);
@@ -53,8 +62,15 @@ public class RequestTempBan extends SimpleReadablePacket
 		banUser();
 	}
 	
+	/**
+	 * This method processes a temporary ban for a user.<br>
+	 * It updates the database with the new ban time.<br>
+	 * It also adds an IP ban via {@code LoginController}.
+	 */
 	private void banUser()
 	{
+		// _banTime is a future timestamp (currentTimeMillis + duration), sent by the GameServer.
+		final long banDuration = _banTime - System.currentTimeMillis();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("INSERT INTO account_data VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE value=?"))
 		{
@@ -69,6 +85,7 @@ public class RequestTempBan extends SimpleReadablePacket
 			LOGGER.warning(getClass().getSimpleName() + ": " + e.getMessage());
 		}
 		
-		LoginController.getInstance().addBanForAddress(_ip, _banTime);
+		// addBanForAddress expects a duration in ms, so derive it from the future timestamp.
+		LoginController.getInstance().addBanForAddress(_ip, banDuration);
 	}
 }

@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemEnchantHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the parsing and storage of collection data from XML files.<br>
+ * It maps item requirements and rewards to specific collections within the game.<br>
+ * It provides a structured way for the server to access collection-related information.
  * @author Berezkin Nikolay
  */
 public class CollectionData implements IXmlReader
@@ -49,11 +52,21 @@ public class CollectionData implements IXmlReader
 	private final Map<Integer, CollectionDataHolder> _collections = new HashMap<>();
 	private final Map<Integer, List<CollectionDataHolder>> _collectionsByTabId = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code CollectionData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the internal data structures for use.
+	 */
 	protected CollectionData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the collection data from the XML file.<br>
+	 * This method clears existing data and parses {@code data/CollectionData.xml}.<br>
+	 * It logs the number of collections loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -70,6 +83,13 @@ public class CollectionData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate collection data.<br>
+	 * This method reads XML nodes and creates {@code CollectionDataHolder} objects.<br>
+	 * It maps these holders by their unique IDs and categories.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -123,21 +143,43 @@ public class CollectionData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves a specific collection based on its unique identifier.<br>
+	 * This method looks up the data in the internal map.
+	 * @param id The unique integer ID of the collection to retrieve.
+	 * @return The {@code CollectionDataHolder} associated with the given {@code id}, or {@code null} if not found.
+	 */
 	public CollectionDataHolder getCollection(int id)
 	{
 		return _collections.get(id);
 	}
 	
+	/**
+	 * Retrieves a list of collections associated with a specific tab ID.<br>
+	 * This method returns an empty list if no collections are found for the given {@code tabId}.
+	 * @param tabId The unique identifier for the collection tab.
+	 * @return A {@code List} of {@code CollectionDataHolder} objects belonging to the specified tab.
+	 */
 	public List<CollectionDataHolder> getCollectionsByTabId(int tabId)
 	{
 		return _collectionsByTabId.getOrDefault(tabId, Collections.emptyList());
 	}
 	
+	/**
+	 * Retrieves all loaded collections.<br>
+	 * This method returns the values from the internal collection map.
+	 * @return a {@code Collection} of {@code CollectionDataHolder} objects.
+	 */
 	public Collection<CollectionDataHolder> getCollections()
 	{
 		return _collections.values();
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code CollectionData}.<br>
+	 * Use this method to get the global data manager.
+	 * @return The single instance of {@code CollectionData}.
+	 */
 	public static CollectionData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

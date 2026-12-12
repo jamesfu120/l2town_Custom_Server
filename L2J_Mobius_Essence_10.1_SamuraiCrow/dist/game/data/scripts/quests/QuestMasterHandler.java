@@ -334,6 +334,17 @@ import quests.Q19908_LevelUpTo85.Q19908_LevelUpTo85;
 import quests.Q19909_LevelUpTo87.Q19909_LevelUpTo87;
 import quests.Q19910_LevelUpTo88.Q19910_LevelUpTo88;
 import quests.Q19911_LevelUpTo90.Q19911_LevelUpTo90;
+import quests.Q20011_AcquiringTranscendentPower.Q20011_AcquiringTranscendentPower;
+import quests.Q20031_1stTranscendentChallenge.Q20031_1stTranscendentChallenge;
+import quests.Q20032_2ndTranscendentChallenge.Q20032_2ndTranscendentChallenge;
+import quests.Q20033_3rdTranscendentChallenge.Q20033_3rdTranscendentChallenge;
+import quests.Q20034_4thTranscendentChallenge.Q20034_4thTranscendentChallenge;
+import quests.Q20035_5thTranscendentChallenge.Q20035_5thTranscendentChallenge;
+import quests.Q20036_6thTranscendentChallenge.Q20036_6thTranscendentChallenge;
+import quests.Q20037_7thTranscendentChallenge.Q20037_7thTranscendentChallenge;
+import quests.Q20038_8thTranscendentChallenge.Q20038_8thTranscendentChallenge;
+import quests.Q20039_9thTranscendentChallenge.Q20039_9thTranscendentChallenge;
+import quests.Q20040_10thTranscendentChallenge.Q20040_10thTranscendentChallenge;
 
 /**
  * @author NosBit, Mobius
@@ -716,6 +727,17 @@ public class QuestMasterHandler
 		Q19909_LevelUpTo87.class,
 		Q19910_LevelUpTo88.class,
 		Q19911_LevelUpTo90.class,
+		Q20011_AcquiringTranscendentPower.class,
+		Q20031_1stTranscendentChallenge.class,
+		Q20032_2ndTranscendentChallenge.class,
+		Q20033_3rdTranscendentChallenge.class,
+		Q20034_4thTranscendentChallenge.class,
+		Q20035_5thTranscendentChallenge.class,
+		Q20036_6thTranscendentChallenge.class,
+		Q20037_7thTranscendentChallenge.class,
+		Q20038_8thTranscendentChallenge.class,
+		Q20039_9thTranscendentChallenge.class,
+		Q20040_10thTranscendentChallenge.class,
 		// 20011 - Acquiring Transcendent Power
 		// 20012 - Assault on Transcendent Instance Zone Lv. 2
 		// 20013 - Assault on Transcendent Instance Zone Lv. 3

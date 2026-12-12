@@ -37,29 +37,55 @@ import org.l2jmobius.gameserver.network.serverpackets.costume.ExSendCostumeList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for a player to acquire a new {@code Costume}.<br>
+ * This effect processes the requirements and grants the costume to the {@code Player} entity.
  * @author GolbergSoft, Mobius, Liamxroy
  */
 public class AcquireCostume extends AbstractEffect
 {
 	private final int _id;
 	
+	/**
+	 * Creates a new {@code AcquireCostume} effect.<br>
+	 * This constructor initializes the effect using provided statistics.
+	 * @param params A {@code StatSet} containing the required configuration values.
+	 */
 	public AcquireCostume(StatSet params)
 	{
 		_id = params.getInt("id");
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this action.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for acquiring a costume.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.ACQUIRE_COSTUME;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a costume acquisition.<br>
+	 * This method consumes an {@code Item} from the target player.<br>
+	 * If successful, it imprints the corresponding costume on that player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} to be destroyed upon success.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -70,11 +96,26 @@ public class AcquireCostume extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Assigns a random costume to the specified {@code Player}.<br>
+	 * The selection is filtered by the provided {@code CostumeGrade} set.<br>
+	 * This method uses the {@code Costumes} instance to pick the item.
+	 * @param player The {@code Player} who will receive the new costume.
+	 * @param grades A set of {@code CostumeGrade} values used to filter available costumes.
+	 */
 	public static void imprintRandomCostumeOnPlayer(Player player, EnumSet<CostumeGrade> grades)
 	{
 		imprintCostume(player, Costumes.getInstance().getRandomCostume(grades));
 	}
 	
+	/**
+	 * This method applies a specific costume to a {@code Player}.<br>
+	 * It checks if the player already owns the costume before adding it.<br>
+	 * If it is a new acquisition, it grants the associated skill and updates the collection.<br>
+	 * Finally, it sends the necessary network packets to update the client.
+	 * @param player The {@code Player} who will receive the costume.
+	 * @param costume The {@code Costume} object to be imprinted on the player.
+	 */
 	private static void imprintCostume(Player player, Costume costume)
 	{
 		if (costume == null)

@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowUsm;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to enter an ExDethrone instance.<br>
+ * This packet initiates the transition for a {@code Player} into the specific zone.<br>
+ * It validates the request before moving the character to the correct {@code Location}.
  * @author Negrito8
  */
 public class RequestExDethroneEnter extends ClientPacket

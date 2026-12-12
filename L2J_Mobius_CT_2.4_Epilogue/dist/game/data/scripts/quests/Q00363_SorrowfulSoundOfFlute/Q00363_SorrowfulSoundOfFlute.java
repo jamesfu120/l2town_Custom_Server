@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00363_SorrowfulSoundOfFlute;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Sorrowful Sound of Flute (363)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00363_SorrowfulSoundOfFlute extends Quest
 {
@@ -73,15 +77,15 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 				{
 					qs.startQuest();
 					qs.setMemoState(2);
-					htmltext = "30956-02.htm";
+					htmltext = "nanarin_q0363_02.htm";
 				}
 				else
 				{
-					htmltext = "30956-03.htm";
+					htmltext = "nanarin_q0363_03.htm";
 				}
 				break;
 			}
-			case "30956-05.html":
+			case "nanarin_q0363_05.html":
 			{
 				giveItems(player, EVENT_CLOTHES, 1);
 				qs.setMemoState(4);
@@ -89,7 +93,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30956-06.html":
+			case "nanarin_q0363_06.html":
 			{
 				giveItems(player, NANARINS_FLUTE, 1);
 				qs.setMemoState(4);
@@ -97,7 +101,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30956-07.html":
+			case "nanarin_q0363_07.html":
 			{
 				giveItems(player, SABRINS_BLACK_BEER, 1);
 				qs.setMemoState(4);
@@ -121,7 +125,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 			{
 				if (npc.getId() == NANARIN)
 				{
-					htmltext = "30956-01.htm";
+					htmltext = "nanarin_q0363_01.htm";
 				}
 				break;
 			}
@@ -135,26 +139,26 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 						{
 							case 2:
 							{
-								htmltext = "30956-04.html";
+								htmltext = "nanarin_q0363_04.html";
 								break;
 							}
 							case 4:
 							{
-								htmltext = "30956-08.html";
+								htmltext = "nanarin_q0363_08.html";
 								break;
 							}
 							case 5:
 							{
 								rewardItems(player, THEME_OF_SOLITUDE, 1);
 								qs.exitQuest(true, true);
-								htmltext = "30956-09.html";
+								htmltext = "nanarin_q0363_09.html";
 								break;
 							}
 							case 6:
 							{
 								qs.exitQuest(true, false);
 								playSound(player, QuestSound.ITEMSOUND_QUEST_GIVEUP);
-								htmltext = "30956-10.html";
+								htmltext = "nanarin_q0363_10.html";
 								break;
 							}
 						}
@@ -170,17 +174,17 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 							{
 								case 0:
 								{
-									htmltext = "30458-01.html";
+									htmltext = "poitan_q0363_01.html";
 									break;
 								}
 								case 1:
 								{
-									htmltext = "30458-02.html";
+									htmltext = "poitan_q0363_02.html";
 									break;
 								}
 								case 2:
 								{
-									htmltext = "30458-03.html";
+									htmltext = "poitan_q0363_03.html";
 									break;
 								}
 							}
@@ -189,7 +193,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 						}
 						else if ((qs.getMemoState() >= 2) && ((qs.getInt("ex") % 100) >= 10))
 						{
-							htmltext = "30458-04.html";
+							htmltext = "poitan_q0363_04.html";
 						}
 						break;
 					}
@@ -203,17 +207,17 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 							{
 								case 0:
 								{
-									htmltext = "30594-01.html";
+									htmltext = "ranspo_q0363_01.html";
 									break;
 								}
 								case 1:
 								{
-									htmltext = "30594-02.html";
+									htmltext = "ranspo_q0363_02.html";
 									break;
 								}
 								case 2:
 								{
-									htmltext = "30594-03.html";
+									htmltext = "ranspo_q0363_03.html";
 									break;
 								}
 							}
@@ -222,7 +226,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 						}
 						else if ((qs.getMemoState() >= 2) && ((qs.getInt("ex") % 10000) >= 1000))
 						{
-							htmltext = "30594-04.html";
+							htmltext = "ranspo_q0363_04.html";
 						}
 						break;
 					}
@@ -236,17 +240,17 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 							{
 								case 0:
 								{
-									htmltext = "30057-01.html";
+									htmltext = "aldo_q0363_01.html";
 									break;
 								}
 								case 1:
 								{
-									htmltext = "30057-02.html";
+									htmltext = "aldo_q0363_02.html";
 									break;
 								}
 								case 2:
 								{
-									htmltext = "30057-03.html";
+									htmltext = "aldo_q0363_03.html";
 									break;
 								}
 							}
@@ -255,7 +259,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 						}
 						else if ((qs.getMemoState() >= 2) && ((qs.getInt("ex") % 100000) >= 10000))
 						{
-							htmltext = "30057-04.html";
+							htmltext = "aldo_q0363_04.html";
 						}
 						break;
 					}
@@ -269,17 +273,17 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 							{
 								case 0:
 								{
-									htmltext = "30058-01.html";
+									htmltext = "holvas_q0363_01.html";
 									break;
 								}
 								case 1:
 								{
-									htmltext = "30058-02.html";
+									htmltext = "holvas_q0363_02.html";
 									break;
 								}
 								case 2:
 								{
-									htmltext = "30058-03.html";
+									htmltext = "holvas_q0363_03.html";
 									break;
 								}
 							}
@@ -288,7 +292,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 						}
 						else if ((qs.getMemoState() >= 2) && ((qs.getInt("ex") % 1000) >= 100))
 						{
-							htmltext = "30058-04.html";
+							htmltext = "holvas_q0363_04.html";
 						}
 						break;
 					}
@@ -302,17 +306,17 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 							{
 								case 0:
 								{
-									htmltext = "30595-01.html";
+									htmltext = "head_blacksmith_opix_q0363_01.html";
 									break;
 								}
 								case 1:
 								{
-									htmltext = "30595-02.html";
+									htmltext = "head_blacksmith_opix_q0363_02.html";
 									break;
 								}
 								case 2:
 								{
-									htmltext = "30595-03.html";
+									htmltext = "head_blacksmith_opix_q0363_03.html";
 									break;
 								}
 							}
@@ -321,7 +325,7 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 						}
 						else if ((qs.getMemoState() >= 2) && (qs.getInt("ex") >= 100000))
 						{
-							htmltext = "30595-04.html";
+							htmltext = "head_blacksmith_opix_q0363_04.html";
 						}
 						break;
 					}
@@ -347,18 +351,18 @@ public class Q00363_SorrowfulSoundOfFlute extends Quest
 								
 								qs.setMemoState(5);
 								qs.setCond(4, true);
-								htmltext = "30959-01.html";
+								htmltext = "barbado_q0363_01.html";
 							}
 							else
 							{
 								qs.setMemoState(6);
 								qs.setCond(4, true);
-								htmltext = "30959-02.html";
+								htmltext = "barbado_q0363_02.html";
 							}
 						}
 						else if (qs.getMemoState() >= 5)
 						{
-							htmltext = "30959-03.html";
+							htmltext = "barbado_q0363_03.html";
 						}
 						break;
 					}

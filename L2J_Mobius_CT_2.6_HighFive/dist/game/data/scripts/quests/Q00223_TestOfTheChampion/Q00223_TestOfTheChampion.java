@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00223_TestOfTheChampion;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The Champion (223)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00223_TestOfTheChampion extends Quest
 {
@@ -141,7 +145,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, MASONS_LETTER))
 				{
-					takeItems(player, MASONS_LETTER, 1);
+					takeItems(player, MASONS_LETTER, -1);
 					giveItems(player, ASCALONS_2ND_LETTER, 1);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -152,7 +156,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, GROOTS_LETTER))
 				{
-					takeItems(player, GROOTS_LETTER, 1);
+					takeItems(player, GROOTS_LETTER, -1);
 					giveItems(player, ASCALONS_3RD_LETTER, 1);
 					qs.setCond(9, true);
 					htmltext = event;
@@ -163,7 +167,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, ASCALONS_2ND_LETTER))
 				{
-					takeItems(player, ASCALONS_2ND_LETTER, 1);
+					takeItems(player, ASCALONS_2ND_LETTER, -1);
 					giveItems(player, WHITE_ROSE_INSIGNIA, 1);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -174,7 +178,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, ASCALONS_3RD_LETTER))
 				{
-					takeItems(player, ASCALONS_3RD_LETTER, 1);
+					takeItems(player, ASCALONS_3RD_LETTER, -1);
 					giveItems(player, MOUENS_1ST_ORDER, 1);
 					qs.setCond(10, true);
 					htmltext = event;
@@ -185,7 +189,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (getQuestItemsCount(player, ROAD_RATMAN_HEAD) >= 10)
 				{
-					takeItems(player, MOUENS_1ST_ORDER, 1);
+					takeItems(player, MOUENS_1ST_ORDER, -1);
 					giveItems(player, MOUENS_2ND_ORDER, 1);
 					takeItems(player, ROAD_RATMAN_HEAD, -1);
 					qs.setCond(12, true);
@@ -197,7 +201,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, ASCALONS_1ST_LETTER))
 				{
-					takeItems(player, ASCALONS_1ST_LETTER, 1);
+					takeItems(player, ASCALONS_1ST_LETTER, -1);
 					giveItems(player, IRON_ROSE_RING, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -514,7 +518,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					{
 						giveAdena(player, 229764, true);
 						giveItems(player, MARK_OF_CHAMPION, 1);
-						addExpAndSp(player, 1270742, 87200);
+						addExpAndSp(player, 635371, 43600);
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
 						htmltext = "30624-17.html";
@@ -531,7 +535,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					{
 						if ((getQuestItemsCount(player, HARPYS_EGG) >= 30) && (getQuestItemsCount(player, MEDUSA_VENOM) >= 30) && (getQuestItemsCount(player, WINDSUS_BILE) >= 30))
 						{
-							takeItems(player, WHITE_ROSE_INSIGNIA, 1);
+							takeItems(player, WHITE_ROSE_INSIGNIA, -1);
 							giveItems(player, GROOTS_LETTER, 1);
 							takeItems(player, HARPYS_EGG, -1);
 							takeItems(player, MEDUSA_VENOM, -1);
@@ -579,7 +583,7 @@ public class Q00223_TestOfTheChampion extends Quest
 						}
 						else
 						{
-							takeItems(player, MOUENS_2ND_ORDER, 1);
+							takeItems(player, MOUENS_2ND_ORDER, -1);
 							giveItems(player, MOUENS_LETTER, 1);
 							takeItems(player, LETO_LIZARDMAN_FANG, -1);
 							qs.setCond(14, true);
@@ -607,7 +611,7 @@ public class Q00223_TestOfTheChampion extends Quest
 						else
 						{
 							giveItems(player, MASONS_LETTER, 1);
-							takeItems(player, IRON_ROSE_RING, 1);
+							takeItems(player, IRON_ROSE_RING, -1);
 							takeItems(player, BLOODY_AXE_HEAD, -1);
 							qs.setCond(4, true);
 							htmltext = "30625-05.html";

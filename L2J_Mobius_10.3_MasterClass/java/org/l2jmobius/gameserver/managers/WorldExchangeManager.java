@@ -57,7 +57,7 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemInfo;
 import org.l2jmobius.gameserver.entity.item.holders.WorldExchangeHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
@@ -69,6 +69,9 @@ import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchang
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the global world exchange system for trading items between players.<br>
+ * This class handles item registration, listing, and settlement processes.<br>
+ * It coordinates interactions between {@code Player} entities and the database.
  * @author Index
  */
 public class WorldExchangeManager implements IXmlReader
@@ -86,6 +89,11 @@ public class WorldExchangeManager implements IXmlReader
 	
 	private ScheduledFuture<?> _checkStatus = null;
 	
+	/**
+	 * Constructs a new {@code WorldExchangeManager}.<br>
+	 * This constructor initializes the manager and starts the background task for checking bid statuses.<br>
+	 * It only proceeds if world exchange is enabled in the configuration.
+	 */
 	public WorldExchangeManager()
 	{
 		if (!WorldExchangeConfig.ENABLE_WORLD_EXCHANGE)
@@ -100,6 +108,12 @@ public class WorldExchangeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the item name localizations from the data files.<br>
+	 * This method checks if multilingual support is enabled.<br>
+	 * It parses the required XML files for all allowed languages.<br>
+	 * It also ensures the default language is loaded if it is missing.
+	 */
 	@Override
 	public void load()
 	{
@@ -133,6 +147,13 @@ public class WorldExchangeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method parses a {@code Document} to extract item names.<br>
+	 * It maps item IDs to their corresponding names from the XML structure.<br>
+	 * The results are stored in the internal language map based on the file path.
+	 * @param document The {@code Document} object containing the item data.
+	 * @param file The {@code File} representing the source of the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -148,11 +169,21 @@ public class WorldExchangeManager implements IXmlReader
 		_localItemNames.put(document.getDocumentURI().split("data/lang/")[1].split("/")[0], local);
 	}
 	
+	/**
+	 * Retrieves the localized names for items based on a specific language.<br>
+	 * This method looks up the translation map using the provided {@code lang} code.
+	 * @param lang The language code to use for localization.
+	 * @return A {@code Map} where the key is the item ID and the value is its localized name.
+	 */
 	public Map<Integer, String> getItemLocalByLang(String lang)
 	{
 		return _localItemNames.get(lang);
 	}
 	
+	/**
+	 * Performs the initial loading sequence for the manager.<br>
+	 * This method loads item instances and bids before calling {@code load()}.
+	 */
 	synchronized void firstLoad()
 	{
 		final Map<Integer, Item> itemInstances = loadItemInstances();
@@ -161,7 +192,9 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Little task which check and update bid items if it needs.
+	 * Periodically checks the status of all active bids.<br>
+	 * It identifies expired items and updates their statuses based on configuration.<br>
+	 * Items that are sold or timed out are removed from the exchange and updated in the database.
 	 */
 	private void checkBidStatus()
 	{
@@ -210,8 +243,10 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Load items from database for make proper holders
-	 * @return
+	 * Loads all item instances from the database for the world exchange.<br>
+	 * This method checks if the world exchange is enabled before querying.<br>
+	 * It returns an empty map if the feature is disabled or if a database error occurs.
+	 * @return A {@code Map} containing the object IDs and their corresponding {@code Item} instances.
 	 */
 	synchronized Map<Integer, Item> loadItemInstances()
 	{
@@ -244,8 +279,10 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Loading all items, which used or using in World Exchange.
-	 * @param itemInstances
+	 * Loads active bids from the database into memory.<br>
+	 * This method updates the status of world exchange items and populates the {@code _itemBids} map.<br>
+	 * It ensures that expired items are handled according to the configuration settings.
+	 * @param itemInstances A map containing the {@code Item} instances indexed by their object IDs.
 	 */
 	private synchronized void loadItemBids(Map<Integer, Item> itemInstances)
 	{
@@ -304,17 +341,29 @@ public class WorldExchangeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Calculates the registration fee for a world exchange bid.<br>
+	 * This method uses the price per item and the global adena fee configuration.<br>
+	 * The result is rounded to the nearest long value.
+	 * @param player The {@code Player} who is placing the bid.
+	 * @param objectId The unique identifier of the item being registered.
+	 * @param amount The quantity of the item being registered.
+	 * @param priceForEach The cost per individual unit of the item.
+	 * @return The total calculated fee as a {@code long}.
+	 */
 	private long calculateFeeForRegister(Player player, int objectId, long amount, long priceForEach)
 	{
 		return Math.round(priceForEach * WorldExchangeConfig.WORLD_EXCHANGE_ADENA_FEE);
 	}
 	
 	/**
-	 * Forwarded from client packet "ExWorldExchangeRegisterItem" for check ops and register item if it can in World Exchange system
-	 * @param player
-	 * @param itemObjectId
-	 * @param amount
-	 * @param priceForEach
+	 * Registers a new item bid in the world exchange.<br>
+	 * This method validates the player's inventory and adena balance before processing the registration.<br>
+	 * It removes the items from the player's inventory and applies the required fee.
+	 * @param player The {@code Player} who is registering the bid.
+	 * @param itemObjectId The unique identifier of the item to be registered.
+	 * @param amount The quantity of the item to register.
+	 * @param priceForEach The price per unit for the registered item.
 	 */
 	public synchronized void registerItemBid(Player player, int itemObjectId, long amount, long priceForEach)
 	{
@@ -337,9 +386,18 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (player.getInventory().getItemByObjectId(itemObjectId) == null)
+		final Item item = player.getInventory().getItemByObjectId(itemObjectId);
+		if (item == null)
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
+			player.sendPacket(WorldExchangeRegisterItem.FAIL);
+			return;
+		}
+		
+		final WorldExchangeItemSubType category = _itemCategories.get(item.getId());
+		if (category == null)
+		{
+			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_YOU_REGISTERED_HAS_BEEN_SOLD));
 			player.sendPacket(WorldExchangeRegisterItem.FAIL);
 			return;
 		}
@@ -347,15 +405,6 @@ public class WorldExchangeManager implements IXmlReader
 		if ((amount < 1) || (priceForEach < 1) || ((amount * priceForEach) < 1))
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.INCORRECT_ITEM_COUNT_2));
-			player.sendPacket(WorldExchangeRegisterItem.FAIL);
-			return;
-		}
-		
-		final Item item = player.getInventory().getItemByObjectId(itemObjectId);
-		final WorldExchangeItemSubType category = _itemCategories.get(item.getId());
-		if (category == null)
-		{
-			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_YOU_REGISTERED_HAS_BEEN_SOLD));
 			player.sendPacket(WorldExchangeRegisterItem.FAIL);
 			return;
 		}
@@ -410,11 +459,22 @@ public class WorldExchangeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Generates a unique identifier for the next exchange entry.<br>
+	 * This method increments the internal counter safely.
+	 * @return The next available {@code long} ID.
+	 */
 	private synchronized long getNextId()
 	{
 		return _lastWorldExchangeId++;
 	}
 	
+	/**
+	 * Calculates a timestamp based on the current date.<br>
+	 * It adds the specified number of days to the current time.
+	 * @param days The number of days to add to the current date.
+	 * @return The resulting time in milliseconds as a {@code long}.
+	 */
 	private long calculateDate(int days)
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -423,11 +483,12 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Forwarded from ExWorldExchangeSettleRecvResult for make Action, because client send only WORLD EXCHANGE Index without anu addition info.
-	 * @param player
-	 * @param worldExchangeIndex
+	 * Checks the status of a specific item in the world exchange.<br>
+	 * Performs an action based on whether the item is registered, sold, or expired.
+	 * @param player The {@code Player} who is interacting with the exchange.
+	 * @param worldExchangeIndex The unique identifier for the exchange item.
 	 */
-	public void getItemStatusAndMakeAction(Player player, long worldExchangeIndex)
+	public synchronized void getItemStatusAndMakeAction(Player player, long worldExchangeIndex)
 	{
 		if (!WorldExchangeConfig.ENABLE_WORLD_EXCHANGE)
 		{
@@ -464,9 +525,11 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Forwarded from getItemStatusAndMakeAction / remove item and holder from active bid and take it back to owner.
-	 * @param player
-	 * @param worldExchangeItem
+	 * Cancels a bid for an item in the world exchange.<br>
+	 * This method validates if the player owns the item and if it is still available.<br>
+	 * If successful, it returns the item to the player's inventory.
+	 * @param player The {@code Player} who is attempting to cancel the bid.
+	 * @param worldExchangeItem The {@code WorldExchangeHolder} representing the item being cancelled.
 	 */
 	private void cancelBid(Player player, WorldExchangeHolder worldExchangeItem)
 	{
@@ -475,7 +538,8 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+		final WorldExchangeItemStatusType storeType = worldExchangeItem.getStoreType();
+		if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -483,7 +547,8 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (!_itemBids.containsKey(worldExchangeItem.getWorldExchangeId()))
+		final long worldExchangeId = worldExchangeItem.getWorldExchangeId();
+		if (!_itemBids.containsKey(worldExchangeId))
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -491,7 +556,7 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (_itemBids.get(worldExchangeItem.getWorldExchangeId()) != worldExchangeItem)
+		if (_itemBids.get(worldExchangeId) != worldExchangeItem)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -506,7 +571,7 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD)
+		if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_YOU_REGISTERED_HAS_BEEN_SOLD));
@@ -514,21 +579,24 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		player.sendPacket(new WorldExchangeSettleRecvResult(worldExchangeItem.getItemInstance().getObjectId(), worldExchangeItem.getItemInstance().getCount(), (byte) 1));
-		player.getInventory().addItem(ItemProcessType.TRANSFER, worldExchangeItem.getItemInstance(), player, player);
+		final Item itemInstance = worldExchangeItem.getItemInstance();
+		player.sendPacket(new WorldExchangeSettleRecvResult(itemInstance.getObjectId(), itemInstance.getCount(), (byte) 1));
+		player.getInventory().addItem(ItemProcessType.TRANSFER, itemInstance, player, player);
 		worldExchangeItem.setStoreType(WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE);
 		worldExchangeItem.setHasChanges(true);
-		_itemBids.replace(worldExchangeItem.getWorldExchangeId(), worldExchangeItem);
+		_itemBids.replace(worldExchangeId, worldExchangeItem);
 		if (!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
 		{
-			insert(worldExchangeItem.getWorldExchangeId(), true);
+			insert(worldExchangeId, true);
 		}
 	}
 	
 	/**
-	 * Forwarded from getItemStatusAndMakeAction / takes money from bid.
-	 * @param player
-	 * @param worldExchangeItem
+	 * Processes the final transaction for a sold world exchange item.<br>
+	 * It calculates the tax fee and returns the remaining balance to the player.<br>
+	 * The method also updates the item status and removes it from the active list.
+	 * @param player The {@code Player} who is receiving the funds.
+	 * @param worldExchangeItem The {@code WorldExchangeHolder} representing the sold item.
 	 */
 	private void takeBidMoney(Player player, WorldExchangeHolder worldExchangeItem)
 	{
@@ -537,7 +605,8 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+		final WorldExchangeItemStatusType storeType = worldExchangeItem.getStoreType();
+		if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -545,7 +614,8 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (!_itemBids.containsKey(worldExchangeItem.getWorldExchangeId()))
+		final long worldExchangeId = worldExchangeItem.getWorldExchangeId();
+		if (!_itemBids.containsKey(worldExchangeId))
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -553,7 +623,7 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (_itemBids.get(worldExchangeItem.getWorldExchangeId()) != worldExchangeItem)
+		if (_itemBids.get(worldExchangeId) != worldExchangeItem)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -568,7 +638,7 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() != WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD)
+		if (storeType != WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_YOU_REGISTERED_HAS_BEEN_SOLD));
@@ -584,8 +654,9 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		player.sendPacket(new WorldExchangeSettleRecvResult(worldExchangeItem.getItemInstance().getObjectId(), worldExchangeItem.getItemInstance().getCount(), (byte) 1));
-		final long fee = Math.max(1, Math.min(20000, Math.round((worldExchangeItem.getPrice() * WorldExchangeConfig.WORLD_EXCHANGE_LCOIN_TAX * 100) / 100)));
+		final Item itemInstance = worldExchangeItem.getItemInstance();
+		player.sendPacket(new WorldExchangeSettleRecvResult(itemInstance.getObjectId(), itemInstance.getCount(), (byte) 1));
+		final long fee = Math.max(1, Math.round((worldExchangeItem.getPrice() * WorldExchangeConfig.WORLD_EXCHANGE_LCOIN_TAX * 100) / 100));
 		final long returnPrice = worldExchangeItem.getPrice() - Math.min(fee, (WorldExchangeConfig.WORLD_EXCHANGE_MAX_LCOIN_TAX != -1 ? WorldExchangeConfig.WORLD_EXCHANGE_MAX_LCOIN_TAX : Long.MAX_VALUE)); // floating-point accuracy workaround :D
 		player.getInventory().addItem(ItemProcessType.FEE, Inventory.EINHASAD_COIN_ID, (returnPrice), player, null);
 		worldExchangeItem.setStoreType(WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE);
@@ -593,17 +664,19 @@ public class WorldExchangeManager implements IXmlReader
 		item.setItemLocation(ItemLocation.VOID);
 		item.updateDatabase(!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE);
 		worldExchangeItem.setHasChanges(true);
-		_itemBids.replace(worldExchangeItem.getWorldExchangeId(), worldExchangeItem);
+		_itemBids.replace(worldExchangeId, worldExchangeItem);
 		if (!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
 		{
-			insert(worldExchangeItem.getWorldExchangeId(), true);
+			insert(worldExchangeId, true);
 		}
 	}
 	
 	/**
-	 * Forwarded from getItemStatusAndMakeAction / take back item which placed on World Exchange.
-	 * @param player
-	 * @param worldExchangeItem
+	 * Returns an item to the player who registered it.<br>
+	 * This method checks if the registration period has expired and validates ownership.<br>
+	 * If successful, the item is added back to the {@code Player} inventory.
+	 * @param player The {@code Player} receiving the returned item.
+	 * @param worldExchangeItem The {@code WorldExchangeHolder} representing the registered item.
 	 */
 	private void returnItem(Player player, WorldExchangeHolder worldExchangeItem)
 	{
@@ -612,7 +685,8 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+		final WorldExchangeItemStatusType storeType = worldExchangeItem.getStoreType();
+		if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -620,7 +694,8 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (!_itemBids.containsKey(worldExchangeItem.getWorldExchangeId()))
+		final long worldExchangeId = worldExchangeItem.getWorldExchangeId();
+		if (!_itemBids.containsKey(worldExchangeId))
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
@@ -628,7 +703,7 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (_itemBids.get(worldExchangeItem.getWorldExchangeId()) != worldExchangeItem)
+		if (_itemBids.get(worldExchangeId) != worldExchangeItem)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.ITEM_OUT_OF_STOCK));
@@ -643,7 +718,7 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() != WorldExchangeItemStatusType.WORLD_EXCHANGE_OUT_TIME)
+		if (storeType != WorldExchangeItemStatusType.WORLD_EXCHANGE_OUT_TIME)
 		{
 			player.sendPacket(new WorldExchangeSettleList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.ITEM_OUT_OF_STOCK));
@@ -659,21 +734,24 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		player.sendPacket(new WorldExchangeSettleRecvResult(worldExchangeItem.getItemInstance().getObjectId(), worldExchangeItem.getItemInstance().getCount(), (byte) 1));
-		player.getInventory().addItem(ItemProcessType.TRANSFER, worldExchangeItem.getItemInstance(), player, null);
+		final Item itemInstance = worldExchangeItem.getItemInstance();
+		player.sendPacket(new WorldExchangeSettleRecvResult(itemInstance.getObjectId(), itemInstance.getCount(), (byte) 1));
+		player.getInventory().addItem(ItemProcessType.TRANSFER, itemInstance, player, null);
 		worldExchangeItem.setStoreType(WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE);
 		worldExchangeItem.setHasChanges(true);
-		_itemBids.replace(worldExchangeItem.getWorldExchangeId(), worldExchangeItem);
+		_itemBids.replace(worldExchangeId, worldExchangeItem);
 		if (!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
 		{
-			insert(worldExchangeItem.getWorldExchangeId(), true);
+			insert(worldExchangeId, true);
 		}
 	}
 	
 	/**
-	 * Forwarded from ExWorldExchangeBuyItem / request for but item and create a visible clone for old owner.
-	 * @param player
-	 * @param worldExchangeId
+	 * Allows a {@code Player} to purchase an item from the world exchange.<br>
+	 * This method checks if the item exists and if the player has enough coins.<br>
+	 * It handles the transaction by removing currency and adding the new item to the inventory.
+	 * @param player The {@code Player} attempting to buy the item.
+	 * @param worldExchangeId The unique identifier of the exchange item.
 	 */
 	public synchronized void buyItem(Player player, long worldExchangeId)
 	{
@@ -690,14 +768,15 @@ public class WorldExchangeManager implements IXmlReader
 		}
 		
 		final WorldExchangeHolder worldExchangeItem = _itemBids.get(worldExchangeId);
-		if (worldExchangeItem.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+		final WorldExchangeItemStatusType storeType = worldExchangeItem.getStoreType();
+		if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.THE_ITEM_THAT_YOU_SEARCHED_DOES_NOT_EXIST));
 			player.sendPacket(WorldExchangeBuyItem.FAIL);
 			return;
 		}
 		
-		if (worldExchangeItem.getStoreType() != WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED)
+		if (storeType != WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED)
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.ITEM_OUT_OF_STOCK));
 			player.sendPacket(WorldExchangeBuyItem.FAIL);
@@ -720,10 +799,11 @@ public class WorldExchangeManager implements IXmlReader
 			return;
 		}
 		
-		player.getInventory().destroyItem(ItemProcessType.BUY, lcoin, worldExchangeItem.getPrice(), player, null);
+		final long price = worldExchangeItem.getPrice();
+		player.getInventory().destroyItem(ItemProcessType.BUY, lcoin, price, player, null);
 		final Item newItem = createItem(worldExchangeItem.getItemInstance(), player);
 		final long destroyTime = calculateDate(WorldExchangeConfig.WORLD_EXCHANGE_PAYMENT_TAKE_PERIOD);
-		WorldExchangeHolder newHolder = new WorldExchangeHolder(worldExchangeId, newItem, new ItemInfo(newItem), worldExchangeItem.getPrice(), worldExchangeItem.getOldOwnerId(), WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD, worldExchangeItem.getCategory(), worldExchangeItem.getStartTime(), destroyTime, true);
+		WorldExchangeHolder newHolder = new WorldExchangeHolder(worldExchangeId, newItem, new ItemInfo(newItem), price, worldExchangeItem.getOldOwnerId(), WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD, worldExchangeItem.getCategory(), worldExchangeItem.getStartTime(), destroyTime, true);
 		_itemBids.replace(worldExchangeId, worldExchangeItem, newHolder);
 		if (!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
 		{
@@ -731,11 +811,12 @@ public class WorldExchangeManager implements IXmlReader
 		}
 		
 		final Item receivedItem = player.getInventory().addItem(ItemProcessType.BUY, worldExchangeItem.getItemInstance(), player, null);
-		player.sendPacket(new WorldExchangeBuyItem(receivedItem.getObjectId(), receivedItem.getCount(), (byte) 1));
+		final long count = receivedItem.getCount();
+		player.sendPacket(new WorldExchangeBuyItem(receivedItem.getObjectId(), count, (byte) 1));
 		final SystemMessage sm;
 		if (receivedItem.isEnchanted())
 		{
-			if (receivedItem.getCount() < 2)
+			if (count < 2)
 			{
 				sm = new SystemMessage(SystemMessageId.YOU_VE_OBTAINED_S1_S2_4);
 				sm.addByte(receivedItem.getEnchantLevel());
@@ -745,7 +826,7 @@ public class WorldExchangeManager implements IXmlReader
 			{
 				sm = new SystemMessage(SystemMessageId.YOU_VE_OBTAINED_S1_S2_X_S3);
 				sm.addItemName(receivedItem);
-				sm.addLong(receivedItem.getCount());
+				sm.addLong(count);
 				sm.addByte(receivedItem.getEnchantLevel());
 			}
 		}
@@ -753,7 +834,7 @@ public class WorldExchangeManager implements IXmlReader
 		{
 			sm = new SystemMessage(SystemMessageId.YOU_VE_OBTAINED_S1_X_S2);
 			sm.addItemName(receivedItem);
-			sm.addLong(receivedItem.getCount());
+			sm.addLong(count);
 		}
 		
 		player.sendPacket(sm);
@@ -768,22 +849,26 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Create a new item for make it visible in UI for old owner.
-	 * @param oldItem item from holder which will be "cloned"
-	 * @param requestor
-	 * @return cloned item
+	 * Creates a new {@code Item} instance based on an existing one.<br>
+	 * This method copies properties from the old item to the new one.<br>
+	 * It sets the location to {@code ItemLocation.EXCHANGE}.<br>
+	 * The new item is then removed from the requestor's inventory via {@code InventoryUpdate}.
+	 * @param oldItem The original {@code Item} to copy data from.
+	 * @param requestor The {@code Player} who is requesting the creation of the item.
+	 * @return The newly created {@code Item} object.
 	 */
 	private Item createItem(Item oldItem, Player requestor)
 	{
 		final Item newItem = new Item(oldItem.getId());
 		newItem.setOwnerId(requestor.getObjectId());
-		newItem.setEnchantLevel(oldItem.getEnchantLevel() < 1 ? 0 : oldItem.getEnchantLevel());
+		final int enchantLevel = oldItem.getEnchantLevel();
+		newItem.setEnchantLevel(enchantLevel < 1 ? 0 : enchantLevel);
 		newItem.setItemLocation(ItemLocation.EXCHANGE);
 		newItem.setCount(oldItem.getCount());
 		newItem.setVisualId(oldItem.getVisualId());
 		newItem.setOwnerId(oldItem.getOwnerId());
 		newItem.updateDatabase(true); // In any case it will be store in database.
-		final VariationInstance vi = oldItem.getAugmentation();
+		final AugmentationInstance vi = oldItem.getAugmentation();
 		if (vi != null)
 		{
 			newItem.setAugmentation(vi, true);
@@ -796,11 +881,14 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * @param ownerId
-	 * @param type
-	 * @param sortType
-	 * @param lang
-	 * @return items, which player can buy
+	 * Retrieves a list of registered item bids for a specific owner.<br>
+	 * The results are filtered by the specified item subtype and sorted accordingly.<br>
+	 * This method returns an empty list if the world exchange is disabled.
+	 * @param ownerId The unique identifier of the player who owns the items.
+	 * @param type The category or subtype of the items to filter by.
+	 * @param sortType The criteria used to sort the resulting list.
+	 * @param lang The language code for localized sorting and display.
+	 * @return A sorted {@code List} of {@code WorldExchangeHolder} objects matching the criteria.
 	 */
 	public List<WorldExchangeHolder> getItemBids(int ownerId, WorldExchangeItemSubType type, WorldExchangeSortType sortType, String lang)
 	{
@@ -812,7 +900,8 @@ public class WorldExchangeManager implements IXmlReader
 		final List<WorldExchangeHolder> returnList = new ArrayList<>();
 		for (WorldExchangeHolder holder : _itemBids.values())
 		{
-			if (holder.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+			final WorldExchangeItemStatusType storeType = holder.getStoreType();
+			if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 			{
 				continue;
 			}
@@ -822,7 +911,7 @@ public class WorldExchangeManager implements IXmlReader
 				continue;
 			}
 			
-			if (holder.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED)
+			if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED)
 			{
 				returnList.add(holder);
 			}
@@ -832,10 +921,13 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * @param ids
-	 * @param sortType
-	 * @param lang
-	 * @return items with the same id (used in registration, where shows similar items with price)
+	 * Retrieves a list of registered item bids based on specific IDs.<br>
+	 * The method filters out items that are not currently registered in the exchange.<br>
+	 * It returns an empty list if the world exchange feature is disabled.
+	 * @param ids A list of {@code Integer} item IDs to filter by.
+	 * @param sortType The {@code WorldExchangeSortType} used to order the results.
+	 * @param lang The language code for localization.
+	 * @return A sorted {@code List} of {@code WorldExchangeHolder} objects.
 	 */
 	public List<WorldExchangeHolder> getItemBids(List<Integer> ids, WorldExchangeSortType sortType, String lang)
 	{
@@ -847,12 +939,13 @@ public class WorldExchangeManager implements IXmlReader
 		final List<WorldExchangeHolder> returnList = new ArrayList<>();
 		for (WorldExchangeHolder holder : _itemBids.values())
 		{
-			if (holder.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+			final WorldExchangeItemStatusType storeType = holder.getStoreType();
+			if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 			{
 				continue;
 			}
 			
-			if (ids.contains(holder.getItemInstance().getId()) && (holder.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED))
+			if (ids.contains(holder.getItemInstance().getId()) && (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED))
 			{
 				returnList.add(holder);
 			}
@@ -862,10 +955,13 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * @param unsortedList
-	 * @param sortType
-	 * @param lang
-	 * @return sort items by type if it needs 399 - that max value which can been in list buffer size - 32768 - list has 11 + cycle of 82 bytes - 32768 / 82 = 399.6 = 32718 for item info + 50 reserved = 32729 item info and initial data + 39 reserved
+	 * Sorts a list of {@code WorldExchangeHolder} objects based on the specified criteria.<br>
+	 * The method handles sorting by price or item name in both ascending and descending orders.<br>
+	 * It also limits the resulting list to a maximum of 399 items.
+	 * @param unsortedList The original list of exchange holders to be sorted.
+	 * @param sortType The {@code WorldExchangeSortType} defining the sorting logic.
+	 * @param lang The language code used for localized name lookups.
+	 * @return A new {@code List} containing up to 399 sorted {@code WorldExchangeHolder} objects.
 	 */
 	private List<WorldExchangeHolder> sortList(List<WorldExchangeHolder> unsortedList, WorldExchangeSortType sortType, String lang)
 	{
@@ -929,6 +1025,14 @@ public class WorldExchangeManager implements IXmlReader
 		return sortedList;
 	}
 	
+	/**
+	 * Retrieves the display name of an item based on a specific language and ID.<br>
+	 * It checks if the language exists in the local names map.<br>
+	 * If the item ID is not found, it returns an empty string.
+	 * @param lang The language code to use for the translation.
+	 * @param id The unique identifier of the item.
+	 * @return The name of the item as a {@code String}, or an empty string if not found.
+	 */
 	private String getItemName(String lang, int id)
 	{
 		if (!_localItemNames.containsKey(lang))
@@ -947,8 +1051,11 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * @param ownerId
-	 * @return items which will bid player
+	 * Retrieves all bids associated with a specific player.<br>
+	 * The results are grouped by their current status type.<br>
+	 * This method returns an empty map if the world exchange is disabled.
+	 * @param ownerId The unique identifier of the player who owns the items.
+	 * @return A map where keys are {@code WorldExchangeItemStatusType} and values are lists of {@code WorldExchangeHolder}.
 	 */
 	public Map<WorldExchangeItemStatusType, List<WorldExchangeHolder>> getPlayerBids(int ownerId)
 	{
@@ -962,7 +1069,8 @@ public class WorldExchangeManager implements IXmlReader
 		final List<WorldExchangeHolder> outTime = new ArrayList<>();
 		for (WorldExchangeHolder holder : _itemBids.values())
 		{
-			if (holder.getStoreType() == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
+			final WorldExchangeItemStatusType storeType = holder.getStoreType();
+			if (storeType == WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE)
 			{
 				continue;
 			}
@@ -972,7 +1080,7 @@ public class WorldExchangeManager implements IXmlReader
 				continue;
 			}
 			
-			switch (holder.getStoreType())
+			switch (storeType)
 			{
 				case WORLD_EXCHANGE_REGISTERED:
 				{
@@ -999,6 +1107,13 @@ public class WorldExchangeManager implements IXmlReader
 		return returnMap;
 	}
 	
+	/**
+	 * Assigns a specific category type to a list of items.<br>
+	 * This method checks if the world exchange is enabled before processing.<br>
+	 * It maps each item ID to its corresponding subtype based on the provided category.
+	 * @param itemIds The list of {@code Integer} IDs for the items to update.
+	 * @param category The integer value representing the category type.
+	 */
 	public void addCategoryType(List<Integer> itemIds, int category)
 	{
 		if (!WorldExchangeConfig.ENABLE_WORLD_EXCHANGE)
@@ -1020,8 +1135,10 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Will send player alarm on WorldEnter if player has success sold items or items, if time is out
-	 * @param player
+	 * Checks if the player has any items that were recently sold or expired.<br>
+	 * This method sends a sell completion packet to the {@code Player}.<br>
+	 * It only runs if world exchange is enabled in the configuration.
+	 * @param player The {@code Player} object to check for sale alarms.
 	 */
 	public void checkPlayerSellAlarm(Player player)
 	{
@@ -1040,6 +1157,11 @@ public class WorldExchangeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Saves the current world exchange item bids to the database.<br>
+	 * This method only runs if {@code WORLD_EXCHANGE_ENABLE} and {@code WORLD_EXCHANGE_LAZY_UPDATE} are true.<br>
+	 * It updates records for all holders that have pending changes.
+	 */
 	public void storeMe()
 	{
 		if (!WorldExchangeConfig.ENABLE_WORLD_EXCHANGE || !WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
@@ -1062,7 +1184,7 @@ public class WorldExchangeManager implements IXmlReader
 				statement.setInt(3, holder.getStoreType().getId());
 				statement.setInt(4, holder.getCategory().getId());
 				statement.setLong(5, holder.getPrice());
-				statement.setInt(6, holder.getOldOwnerId());
+				statement.setLong(6, holder.getOldOwnerId());
 				statement.setLong(7, holder.getStartTime());
 				statement.setLong(8, holder.getEndTime());
 				statement.addBatch();
@@ -1077,6 +1199,13 @@ public class WorldExchangeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Saves a specific world exchange item bid to the database.<br>
+	 * This method handles the persistence of bid data for a given ID.<br>
+	 * If {@code remove} is {@code true}, the bid is also removed from the internal cache.
+	 * @param worldExchangeId The unique identifier for the world exchange entry.
+	 * @param remove Whether to remove the item from the memory map after saving.
+	 */
 	public void insert(long worldExchangeId, boolean remove)
 	{
 		if (WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
@@ -1109,9 +1238,11 @@ public class WorldExchangeManager implements IXmlReader
 	}
 	
 	/**
-	 * Returns the average price of the specified item.
-	 * @param itemId the ID of the item
-	 * @return the average price, or 0 if there are no items with the specified ID
+	 * Calculates the average price of a specific item based on current bids.<br>
+	 * It sums the prices of all matching items and divides by the count.<br>
+	 * If no items are found, it returns {@code 0}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The calculated average price as a {@code long}.
 	 */
 	public long getAveragePriceOfItem(int itemId)
 	{
@@ -1131,6 +1262,11 @@ public class WorldExchangeManager implements IXmlReader
 		return totalItemCount == 0 ? 0 : totalPrice / totalItemCount;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code WorldExchangeManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code WorldExchangeManager} instance.
+	 */
 	public static WorldExchangeManager getInstance()
 	{
 		return WorldExchangeManager.SingletonHolder.INSTANCE;

@@ -864,7 +864,7 @@
 		<!-- A mask imbued with the energy of the phantom. <Enchant scroll>. Scroll: Enchant Ornaments can be used on any enchant level. Enchant Scroll can be used for safe enchanting starting from +5. Greater Upgrade Stone can be used for safe enchanting from +5 to +7. Transcendent Upgrade Stone can be used for safe enchanting on +8 and higher. Max enchant value: +10. <font color=eeaa22>Equipped in the right head accessory slot.</font> -->
 		<set name="icon" val="icon.mask_of_phantom_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair2" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a bonus to the spoil rate.<br>
+ * It modifies the character's ability to obtain items from monsters.<br>
+ * It extends {@code AbstractStatPercentEffect} to apply percentage-based changes.
  * @author Mobius
  */
 public class BonusSpoilRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code BonusSpoilRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public BonusSpoilRate(StatSet params)
 	{
 		super(params, Stat.BONUS_SPOIL_RATE);

@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93350" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -22,6 +23,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93351" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 6 - Sealed -->
 		</capsuled_items>
@@ -35,6 +37,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93352" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 7 - Sealed -->
 		</capsuled_items>
@@ -48,6 +51,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93353" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 8 - Sealed -->
 		</capsuled_items>
@@ -61,6 +65,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93354" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 9 - Sealed -->
 		</capsuled_items>
@@ -74,6 +79,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93355" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 10 - Sealed -->
 		</capsuled_items>
@@ -201,6 +207,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93413" name="Letter U" additionalName="Sealed" type="EtcItem">
 		<!-- Combine with other letters to create a special word and get a reward! -->
@@ -211,6 +218,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93414" name="Letter W" additionalName="Sealed" type="EtcItem">
 		<!-- Combine with other letters to create a special word and get a reward! -->
@@ -221,6 +229,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93415" name="Formal Wear" additionalName="Sealed" type="Armor">
 		<!-- A wedding attire that looks like a tuxedo for male characters and a wedding dress for female characters. -->
@@ -564,7 +573,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="50402" level="1" type="ON_BLESSING" /> <!-- Weapon Blessing Effect -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 		</skills>
 	</item>
 	<item id="93428" name="Bellion Cestus" additionalName="Sealed" type="Weapon">
@@ -842,6 +851,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93047" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Samurai Long Sword - Sealed -->
 			<item id="93047" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Samurai Long Sword - Sealed -->
@@ -870,6 +880,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93048" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Demon's Staff - Sealed -->
 			<item id="93048" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Demon's Staff - Sealed -->
@@ -898,6 +909,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93049" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Ecliptic Axe - Sealed -->
 			<item id="93049" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Ecliptic Axe - Sealed -->
@@ -926,6 +938,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93050" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Crystal Dagger - Sealed -->
 			<item id="93050" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Crystal Dagger - Sealed -->
@@ -954,6 +967,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93051" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Eminence Bow - Sealed -->
 			<item id="93051" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Eminence Bow - Sealed -->
@@ -982,6 +996,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93052" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Orcish Poleaxe - Sealed -->
 			<item id="93052" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Orcish Poleaxe - Sealed -->
@@ -1010,6 +1025,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93053" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Katana*Katana - Sealed -->
 			<item id="93053" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Katana*Katana - Sealed -->
@@ -1038,6 +1054,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93054" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Yaksa Mace - Sealed -->
 			<item id="93054" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Yaksa Mace - Sealed -->
@@ -1066,6 +1083,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93055" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Berserker Blade - Sealed -->
 			<item id="93055" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Berserker Blade - Sealed -->
@@ -1094,6 +1112,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93056" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Great Pata - Sealed -->
 			<item id="93056" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Great Pata - Sealed -->
@@ -1122,6 +1141,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93057" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Admiral's Estoc - Sealed -->
 			<item id="93057" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Admiral's Estoc - Sealed -->
@@ -1150,6 +1170,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93058" min="1" max="1" minEnchant="4" maxEnchant="4" chance="80" /> <!-- Saber Tooth - Sealed -->
 			<item id="93058" min="1" max="1" minEnchant="5" maxEnchant="5" chance="10" /> <!-- Saber Tooth - Sealed -->
@@ -1173,6 +1194,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93449" name="A-grade Armor Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for an A-grade armor through the Game Assistant. <How to use>. Game Assistant - Items -->
@@ -1182,6 +1204,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93450" name="Golden Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1196,6 +1219,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92408" min="1" max="1" chance="3.125" /> <!-- Baium's Thunder Breaker -->
 			<item id="92407" min="1" max="1" chance="3.125" /> <!-- Orfen's Venom Sword -->
@@ -1244,6 +1268,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92404" min="1" max="1" chance="16.66" /> <!-- Zaken's Blood Sword -->
 			<item id="92405" min="1" max="1" chance="16.66" /> <!-- Core's Plasmic Bow -->
@@ -1261,6 +1286,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40136" level="1" /> <!-- Scroll of Escape: Fortress -->
 		</skills>
@@ -1273,6 +1299,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40137" level="1" /> <!-- Improved Scroll of Escape: Fortress -->
 		</skills>
@@ -1290,6 +1317,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6364" min="1" max="1" minEnchant="14" maxEnchant="14" chance="7.692307" /> <!-- Forgotten Blade -->
 			<item id="6365" min="1" max="1" minEnchant="14" maxEnchant="14" chance="7.692307" /> <!-- Basalt Battlehammer -->
@@ -1319,6 +1347,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6364" min="1" max="1" minEnchant="10" maxEnchant="10" chance="7.692307" /> <!-- Forgotten Blade -->
 			<item id="6365" min="1" max="1" minEnchant="10" maxEnchant="10" chance="7.692307" /> <!-- Basalt Battlehammer -->
@@ -1348,6 +1377,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="8678" min="1" max="1" minEnchant="16" maxEnchant="16" chance="7.142857" /> <!-- Sirra's Blade -->
 			<item id="8679" min="1" max="1" minEnchant="16" maxEnchant="16" chance="7.142857" /> <!-- Ipos' Sword -->
@@ -1376,6 +1406,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -1408,6 +1439,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92262" min="1" max="1" chance="8.333" /> <!-- Majestic Plate Armor - Sealed -->
 			<item id="92267" min="1" max="1" chance="8.333" /> <!-- Majestic Leather Armor - Sealed -->
@@ -1436,6 +1468,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92256" min="1" max="1" chance="8.333" /> <!-- Armor of Nightmare - Sealed -->
 			<item id="92266" min="1" max="1" chance="8.333" /> <!-- Leather Armor of Nightmare - Sealed -->
@@ -1464,6 +1497,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92255" min="1" max="1" chance="7.142" /> <!-- Dark Crystal Breastplate - Sealed -->
 			<item id="92257" min="1" max="1" chance="7.142" /> <!-- Dark Crystal Gaiters - Sealed -->
@@ -1494,6 +1528,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92261" min="1" max="1" chance="7.692" /> <!-- Tallum Plate Armor - Sealed -->
 			<item id="92265" min="1" max="1" chance="7.692" /> <!-- Tallum Leather Armor - Sealed -->
@@ -1523,6 +1558,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93422" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Damascus Sword - Sealed -->
 			<item id="93422" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Damascus Sword - Sealed -->
@@ -1551,6 +1587,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93432" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Wizard's Tear - Sealed -->
 			<item id="93432" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Wizard's Tear - Sealed -->
@@ -1579,6 +1616,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93431" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Guardian's Sword - Sealed -->
 			<item id="93431" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Guardian's Sword - Sealed -->
@@ -1607,6 +1645,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93428" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Bellion Cestus - Sealed -->
 			<item id="93428" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Bellion Cestus - Sealed -->
@@ -1635,6 +1674,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93429" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Bow of Peril - Sealed -->
 			<item id="93429" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Bow of Peril - Sealed -->
@@ -1663,6 +1703,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93423" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Lance - Sealed -->
 			<item id="93423" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Lance - Sealed -->
@@ -1691,6 +1732,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93426" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Staff of Evil Spirits - Sealed -->
 			<item id="93426" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Staff of Evil Spirits - Sealed -->
@@ -1719,6 +1761,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93424" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Deadman's Glory - Sealed -->
 			<item id="93424" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Deadman's Glory - Sealed -->
@@ -1747,6 +1790,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93425" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Battle Art Axe - Sealed -->
 			<item id="93425" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Battle Art Axe - Sealed -->
@@ -1775,6 +1819,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93430" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Samurai Long Sword*Samurai Long Sword - Sealed -->
 			<item id="93430" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Samurai Long Sword*Samurai Long Sword - Sealed -->
@@ -1803,6 +1848,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93427" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Demon's Dagger - Sealed -->
 			<item id="93427" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Demon's Dagger - Sealed -->
@@ -1831,6 +1877,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93435" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Colichemarde - Sealed -->
 			<item id="93435" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Colichemarde - Sealed -->
@@ -1859,6 +1906,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93434" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Dismantler - Sealed -->
 			<item id="93434" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Dismantler - Sealed -->
@@ -1887,6 +1935,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93433" min="1" max="1" minEnchant="4" maxEnchant="4" chance="90" /> <!-- Star Buster - Sealed -->
 			<item id="93433" min="1" max="1" minEnchant="5" maxEnchant="5" chance="4.3625" /> <!-- Star Buster - Sealed -->
@@ -1913,6 +1962,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="PEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="3000" max="3000" chance="100" /> <!-- L-Coin -->
 		</capsuled_items>
@@ -1928,6 +1978,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="60" />
 		</conditions>
@@ -1948,6 +1999,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="65" />
 		</conditions>
@@ -1968,6 +2020,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="70" />
 		</conditions>
@@ -1987,6 +2040,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="reuse_delay" val="86400000" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="20" max="20" chance="100" /> <!-- Sayha's Blessing - Sealed -->
 		</capsuled_items>
@@ -2002,6 +2056,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="PEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="5000" max="5000" chance="100" /> <!-- L-Coin -->
 		</capsuled_items>
@@ -2017,6 +2072,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="3000" max="3000" chance="100" /> <!-- L-Coin -->
 			<item id="93478" min="1" max="1" chance="100" /> <!-- Reward Box Lv. 60 - Sealed -->
@@ -2033,6 +2089,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="5000" max="5000" chance="100" /> <!-- L-Coin -->
 			<item id="93481" min="1" max="1" chance="100" /> <!-- Cube of Daily Blessing - Sealed -->
@@ -2048,6 +2105,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40139" level="1" /> <!-- Spellbook: Mount Wyvern -->
 		</skills>
@@ -2082,6 +2140,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2368" min="1" max="1" chance="100" /> <!-- Training Gloves - Sealed -->
 			<item id="10650" min="3" max="3" chance="100" /> <!-- Novice's Scroll of Escape - Sealed -->
@@ -2098,6 +2157,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2368" min="1" max="1" chance="100" /> <!-- Training Gloves - Sealed -->
 			<item id="10650" min="3" max="3" chance="100" /> <!-- Novice's Scroll of Escape - Sealed -->
@@ -2114,6 +2174,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10" min="1" max="1" chance="100" /> <!-- dagger - Sealed -->
 			<item id="10650" min="3" max="3" chance="100" /> <!-- Novice's Scroll of Escape - Sealed -->
@@ -2130,6 +2191,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10650" min="3" max="3" chance="100" /> <!-- Novice's Scroll of Escape - Sealed -->
 			<item id="91949" min="1" max="1" chance="100" /> <!-- Novice Warrior's Rapier - Sealed -->
@@ -2147,6 +2209,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10" min="1" max="1" chance="100" /> <!-- dagger - Sealed -->
 			<item id="10650" min="3" max="3" chance="100" /> <!-- Novice's Scroll of Escape - Sealed -->
@@ -2163,6 +2226,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10650" min="3" max="3" chance="100" /> <!-- Novice's Scroll of Escape - Sealed -->
 		</capsuled_items>
@@ -2179,6 +2243,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="7850" min="1" max="1" chance="100" /> <!-- Moon Helmet - Sealed -->
 			<item id="7851" min="1" max="1" chance="100" /> <!-- Moon Armor - Sealed -->
@@ -2198,6 +2263,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="7850" min="1" max="1" chance="100" /> <!-- Moon Helmet - Sealed -->
 			<item id="7854" min="1" max="1" chance="100" /> <!-- Moon Shell - Sealed -->
@@ -2217,6 +2283,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="7850" min="1" max="1" chance="100" /> <!-- Moon Helmet - Sealed -->
 			<item id="7857" min="1" max="1" chance="100" /> <!-- Moon Cape - Sealed -->
@@ -2236,6 +2303,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3031" min="250" max="250" chance="100" /> <!-- Spirit Ore - Sealed -->
 			<item id="91664" min="2" max="2" chance="100" /> <!-- SP Scroll: 100 - Sealed -->
@@ -2254,6 +2322,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3031" min="250" max="250" chance="100" /> <!-- Spirit Ore - Sealed -->
 			<item id="91664" min="2" max="2" chance="100" /> <!-- SP Scroll: 100 - Sealed -->
@@ -2268,6 +2337,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93499" name="Enchanted B-grade Weapon Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for a B-grade weapon through the Game Assistant. <How to use>. Game Assistant - Items -->
@@ -2277,5 +2347,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

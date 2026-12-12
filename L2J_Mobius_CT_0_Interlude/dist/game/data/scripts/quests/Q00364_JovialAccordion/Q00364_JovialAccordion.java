@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Jovial Accordion (364)
+ */
 public class Q00364_JovialAccordion extends Quest
 {
 	// NPCs
@@ -66,12 +69,22 @@ public class Q00364_JovialAccordion extends Quest
 		{
 			case "30959-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("items", "0");
 				break;
 			}
 			case "30957-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, KEY_1, 1);
 				giveItems(player, KEY_2, 1);
@@ -81,7 +94,7 @@ public class Q00364_JovialAccordion extends Quest
 			{
 				if (hasQuestItems(player, KEY_2))
 				{
-					takeItems(player, KEY_2, 1);
+					takeItems(player, KEY_2, -1);
 					if (getRandomBoolean())
 					{
 						htmltext = "30960-02.htm";
@@ -95,7 +108,7 @@ public class Q00364_JovialAccordion extends Quest
 			{
 				if (hasQuestItems(player, KEY_1))
 				{
-					takeItems(player, KEY_1, 1);
+					takeItems(player, KEY_1, -1);
 					if (getRandomBoolean())
 					{
 						htmltext = "30961-02.htm";
@@ -209,7 +222,7 @@ public class Q00364_JovialAccordion extends Quest
 							htmltext = "30060-01.htm";
 							st.set("items", String.valueOf(stolenItems + 1));
 							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							takeItems(player, STOLEN_BEER, 1);
+							takeItems(player, STOLEN_BEER, -1);
 						}
 						else
 						{
@@ -224,7 +237,7 @@ public class Q00364_JovialAccordion extends Quest
 							htmltext = "30075-01.htm";
 							st.set("items", String.valueOf(stolenItems + 1));
 							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							takeItems(player, STOLEN_CLOTHES, 1);
+							takeItems(player, STOLEN_CLOTHES, -1);
 						}
 						else
 						{

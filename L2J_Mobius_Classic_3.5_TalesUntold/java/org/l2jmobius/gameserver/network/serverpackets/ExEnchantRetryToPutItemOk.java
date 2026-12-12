@@ -21,12 +21,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client that an enchantment retry attempt was successful.<br>
+ * It confirms that the item has been successfully placed back into its slot.
  * @author Sdw
  */
 public class ExEnchantRetryToPutItemOk extends ServerPacket
 {
 	public static final ExEnchantRetryToPutItemOk STATIC_PACKET = new ExEnchantRetryToPutItemOk();
 	
+	/**
+	 * This is a private constructor for the {@code ExEnchantRetryToPutItemOk} packet.<br>
+	 * It is used to initialize the packet object without any parameters.
+	 */
 	private ExEnchantRetryToPutItemOk()
 	{
 	}

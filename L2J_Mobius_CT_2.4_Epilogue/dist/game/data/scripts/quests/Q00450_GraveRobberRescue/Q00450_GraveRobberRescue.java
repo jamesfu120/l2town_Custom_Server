@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00450_GraveRobberRescue;
 
@@ -21,16 +25,16 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * Grave Robber Rescue (450)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00450_GraveRobberRescue extends Quest
 {
@@ -78,13 +82,6 @@ public class Q00450_GraveRobberRescue extends Quest
 				qs.startQuest();
 				break;
 			}
-			case "despawn":
-			{
-				npc.setBusy(false);
-				npc.deleteMe();
-				htmltext = null;
-				break;
-			}
 			default:
 			{
 				htmltext = null;
@@ -93,6 +90,40 @@ public class Q00450_GraveRobberRescue extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "despawn":
+			{
+				npc.setBusy(false);
+				npc.deleteMe();
+				break;
+			}
+			case "transform":
+			{
+				// Retail lets the warrior grunt for a second and a half before it turns on the player.
+				final Attackable monster = addSpawn(WARRIOR_MON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 600000).asAttackable();
+				monster.setRunning();
+				monster.addDamageHate(player, 0, 999);
+				monster.getAI().setIntentionAttack(player);
+				showOnScreenMsg(player, "The grave robber warrior has been filled with dark energy and is attacking you!", 5, 5000);
+				npc.deleteMe();
+				break;
+			}
+			default:
+			{
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -129,7 +160,7 @@ public class Q00450_GraveRobberRescue extends Quest
 					else
 					{
 						giveAdena(player, 65000, true); // Glory days reward: 6 886 980 exp, 8 116 410 sp, 371 400 Adena
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						htmltext = "32650-10.html";
 					}
 					break;
@@ -143,15 +174,15 @@ public class Q00450_GraveRobberRescue extends Quest
 				return null;
 			}
 			
-			if (getRandom(100) < 66)
+			if (getRandom(1000) < 666)
 			{
 				giveItems(player, EVIDENCE_OF_MIGRATION, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				npc.getAI().setIntentionMoveTo(new Location(npc.getX() + 100, npc.getY() + 100, npc.getZ()));
 				npc.setBusy(true);
 				
-				startQuestTimer("despawn", 3000, npc, player);
-				if (getQuestItemsCount(player, EVIDENCE_OF_MIGRATION) == 10)
+				startScriptTimer("despawn", 3000, npc, player);
+				if (getQuestItemsCount(player, EVIDENCE_OF_MIGRATION) >= 10)
 				{
 					qs.setCond(2, true);
 				}
@@ -169,14 +200,9 @@ public class Q00450_GraveRobberRescue extends Quest
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), "Grunt... What's... wrong with me..."));
 				}
 				
-				npc.deleteMe();
+				npc.setBusy(true);
+				startScriptTimer("transform", 1500, npc, player);
 				htmltext = null;
-				
-				final Attackable monster = addSpawn(WARRIOR_MON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 600000).asAttackable();
-				monster.setRunning();
-				monster.addDamageHate(player, 0, 999);
-				monster.getAI().setIntentionAttack(player);
-				showOnScreenMsg(player, "The grave robber warrior has been filled with dark energy and is attacking you!", 5, 5000);
 			}
 		}
 		

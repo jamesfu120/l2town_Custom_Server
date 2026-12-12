@@ -646,7 +646,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
-		<set name="price" val="1800" />
+		<set name="price" val="1200" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1853" type="EtcItem" name="Ancient Brass Tiara">
@@ -655,7 +655,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
-		<set name="price" val="2100" />
+		<set name="price" val="1400" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1854" type="EtcItem" name="Ancient Bronze Mirror">
@@ -664,7 +664,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
-		<set name="price" val="2100" />
+		<set name="price" val="1400" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1855" type="EtcItem" name="Ancient Jade Necklace">
@@ -673,7 +673,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
-		<set name="price" val="2550" />
+		<set name="price" val="1700" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1856" type="EtcItem" name="Spellbook: Chant of Life">
@@ -682,7 +682,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="1600" />
 	</item>
 	<item id="1857" type="EtcItem" name="Keltir Fang 1">
 		<!-- A fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -761,7 +761,7 @@
 		<set name="icon" val="icon.etc_letter_red_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
-		<set name="price" val="1000" />
+		<set name="price" val="500" />
 		<set name="handler" val="Maps" />
 	</item>
 	<item id="1864" type="EtcItem" name="Stem">
@@ -1091,7 +1091,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="60" />
-		<set name="price" val="472" />
+		<set name="price" val="272" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1897" type="EtcItem" name="Necklace of Wisdom Chain">
@@ -1101,7 +1101,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="60" />
-		<set name="price" val="840" />
+		<set name="price" val="507" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1898" type="EtcItem" name="Blue Diamond Necklace Gem">
@@ -1111,7 +1111,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="60" />
-		<set name="price" val="1947" />
+		<set name="price" val="1413" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="1899" type="EtcItem" name="Necklace of Devotion Chain">

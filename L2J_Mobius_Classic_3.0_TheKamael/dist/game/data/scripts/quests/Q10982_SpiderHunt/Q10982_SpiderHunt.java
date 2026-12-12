@@ -119,6 +119,11 @@ public class Q10982_SpiderHunt extends Quest
 		{
 			case "30002-01.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

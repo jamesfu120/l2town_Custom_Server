@@ -54,20 +54,22 @@
 				<ignoreNpcId>20287</ignoreNpcId> <!-- Cave Maiden -->
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="8.1014">
+					<item id="2397" min="1" max="1" chance="0.217" /> <!-- Tunic of Zubei -->
+					<item id="4069" min="1" max="1" chance="30.6079" /> <!-- Tunic of Zubei Fabric -->
+					<item id="2402" min="1" max="1" chance="0.3471" /> <!-- Stockings of Zubei -->
+					<item id="4070" min="1" max="1" chance="46.4594" /> <!-- Stockings of Zubei Fabric -->
+					<item id="2406" min="1" max="1" chance="0.1335" /> <!-- Avadon Robe -->
+					<item id="4071" min="1" max="1" chance="22.2351" /> <!-- Avadon Robe Fabric -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2397" min="1" max="1" chance="0.03" /> <!-- Tunic of Zubei -->
-				<item id="2402" min="1" max="1" chance="0.03" /> <!-- Stockings of Zubei -->
-				<item id="2406" min="1" max="1" chance="0.03" /> <!-- Avadon Robe -->
-				<item id="4070" min="1" max="1" chance="3.716" /> <!-- Stockings of Zubei Fabric -->
-				<item id="4069" min="1" max="1" chance="2.498" /> <!-- Tunic of Zubei Fabric -->
-				<item id="4071" min="1" max="1" chance="1.766" /> <!-- Avadon Robe Fabric -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18002" level="60" type="Monster" name="Blood Queen">
 		<parameters>
@@ -126,19 +128,6 @@
 			<radius normal="14" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2397" min="1" max="1" chance="0.03" /> <!-- Tunic of Zubei -->
-				<item id="2402" min="1" max="1" chance="0.03" /> <!-- Stockings of Zubei -->
-				<item id="2406" min="1" max="1" chance="0.03" /> <!-- Avadon Robe -->
-				<item id="4070" min="1" max="1" chance="3.744" /> <!-- Stockings of Zubei Fabric -->
-				<item id="4069" min="1" max="1" chance="2.429" /> <!-- Tunic of Zubei Fabric -->
-				<item id="4071" min="1" max="1" chance="1.809" /> <!-- Avadon Robe Fabric -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="18003" level="1" type="Monster" name="Nepetir">
 		<parameters>
@@ -167,6 +156,16 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="0.268">
+					<item id="36531" min="1" max="1" chance="100" /> <!-- Thread -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="0.0893" /> <!-- Thread -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9.5" />
 			<height normal="10" />
@@ -275,20 +274,6 @@
 			<radius normal="15" grown="25" />
 			<height normal="45" grown="52" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18007" level="69" type="Monster" name="Limal Karinness">
 		<parameters>
@@ -333,20 +318,6 @@
 			<radius normal="14" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18008" level="70" type="Monster" name="Karik">
 		<parameters>
@@ -391,27 +362,13 @@
 			<radius normal="25" grown="30" />
 			<height normal="90" grown="109" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18009" level="34" type="FestivalMonster" name="Offering of the Branded, Elder">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
 			<minions name="Privates">
-				<npc id="18010" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18010" count="2" respawnTime="120" weightPoint="0" /> <!-- Offering of the Branded -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="3" />
 		</parameters>
@@ -563,6 +520,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="132" max="309" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="23" grown="27.6" />
@@ -608,6 +572,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="158" max="370" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="22" />
@@ -650,6 +621,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="283" max="663" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23" />
@@ -692,6 +670,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="207" max="484" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26.4" />
@@ -765,6 +750,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="207" max="484" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="21.5" />
@@ -805,6 +797,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="270" max="630" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -815,7 +814,7 @@
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
 			<minions name="Privates">
-				<npc id="18020" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18020" count="2" respawnTime="120" weightPoint="0" /> <!-- Apostate's Offering -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="4" />
 		</parameters>
@@ -962,6 +961,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="238" max="555" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -1007,6 +1013,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="285" max="664" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -1048,6 +1061,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="474" max="1107" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="32" />
@@ -1091,6 +1111,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="358" max="835" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -1164,6 +1191,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="358" max="835" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
@@ -1204,6 +1238,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="443" max="1034" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="28.8" grown="34.9" />
@@ -1214,7 +1255,7 @@
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
 			<minions name="Privates">
-				<npc id="18030" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18030" count="2" respawnTime="120" weightPoint="0" /> <!-- Witch's Offering -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="5" />
 		</parameters>
@@ -1361,6 +1402,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="388" max="906" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -1406,6 +1454,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="464" max="1084" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -1448,6 +1503,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="730" max="1703" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="30" />
@@ -1491,6 +1553,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="560" max="1310" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -1564,6 +1633,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="560" max="1310" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
@@ -1604,6 +1680,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="672" max="1571" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="28.8" grown="34.9" />
@@ -1614,7 +1697,7 @@
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
 			<minions name="Privates">
-				<npc id="18040" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18040" count="2" respawnTime="120" weightPoint="0" /> <!-- Dark Omen Offering -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="6" />
 		</parameters>
@@ -1761,6 +1844,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="585" max="1367" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -1806,6 +1896,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="700" max="1635" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -1848,6 +1945,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1058" max="2468" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="30" />
@@ -1891,6 +1995,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="825" max="1924" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -1964,6 +2075,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="825" max="1924" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
@@ -2004,6 +2122,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="965" max="2254" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="28.8" grown="34.9" />
@@ -2014,7 +2139,7 @@
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
 			<minions name="Privates">
-				<npc id="18050" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18050" count="2" respawnTime="120" weightPoint="0" /> <!-- Offering of Forbidden Path -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="7" />
 		</parameters>
@@ -2161,6 +2286,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="483" max="1128" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14" />
 			<height normal="24" grown="28.8" />
@@ -2212,6 +2344,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="578" max="1349" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23" />
@@ -2254,6 +2393,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="669" max="1563" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" grown="22" />
 			<height normal="35" grown="42.2" />
@@ -2297,6 +2443,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="575" max="1342" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="34.8" />
@@ -2370,6 +2523,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="575" max="1342" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="24" />
@@ -2410,6 +2570,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="575" max="1342" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="28.8" />
@@ -2420,7 +2587,7 @@
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
 			<minions name="Privates">
-				<npc id="18060" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18060" count="2" respawnTime="120" weightPoint="0" /> <!-- Offering of the Branded -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="3" />
 		</parameters>
@@ -2567,6 +2734,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="132" max="309" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="23" grown="27.6" />
@@ -2612,6 +2786,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="158" max="370" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="22" />
@@ -2654,6 +2835,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="283" max="663" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="23" />
@@ -2697,6 +2885,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="207" max="484" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26.4" />
@@ -2770,6 +2965,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="207" max="484" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="21.5" />
@@ -2810,6 +3012,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="270" max="630" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -2820,7 +3029,7 @@
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
 			<minions name="Privates">
-				<npc id="18070" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18070" count="2" respawnTime="120" weightPoint="0" /> <!-- Apostate's Offering -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="4" />
 		</parameters>
@@ -2967,6 +3176,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="238" max="555" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -3012,6 +3228,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="285" max="664" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -3054,6 +3277,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="474" max="1107" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="32" />
@@ -3097,6 +3327,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="358" max="835" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -3170,6 +3407,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="358" max="835" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
@@ -3210,6 +3454,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="443" max="1034" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="28.8" grown="34.9" />
@@ -3220,7 +3471,7 @@
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
 			<minions name="Privates">
-				<npc id="18080" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18080" count="2" respawnTime="120" weightPoint="0" /> <!-- Witch's Offering -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="5" />
 		</parameters>
@@ -3367,6 +3618,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="388" max="906" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -3412,6 +3670,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="464" max="1084" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -3454,6 +3719,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="730" max="1703" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="30" />
@@ -3497,6 +3769,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="560" max="1310" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -3570,6 +3849,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="560" max="1310" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
@@ -3610,6 +3896,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="672" max="1571" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="28.8" grown="34.9" />
@@ -3620,7 +3913,7 @@
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
 			<minions name="Privates">
-				<npc id="18090" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18090" count="2" respawnTime="120" weightPoint="0" /> <!-- Dark Omen Offering -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="6" />
 		</parameters>
@@ -3767,6 +4060,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="585" max="1367" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -3812,6 +4112,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="700" max="1635" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -3854,6 +4161,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1058" max="2468" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="30" />
@@ -3897,6 +4211,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="825" max="1924" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25.3" />
@@ -3970,6 +4291,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="825" max="1924" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
@@ -4010,6 +4338,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="500" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="965" max="2254" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="17" />
 			<height normal="28.8" grown="34.9" />
@@ -4020,7 +4355,7 @@
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="DAWN" />
 			<minions name="Privates">
-				<npc id="18100" count="2" respawnTime="120" weightPoint="0" />
+				<npc id="18100" count="2" respawnTime="120" weightPoint="0" /> <!-- Offering of Forbidden Path -->
 			</minions>
 			<skill name="DDMagic" id="4078" level="8" />
 		</parameters>

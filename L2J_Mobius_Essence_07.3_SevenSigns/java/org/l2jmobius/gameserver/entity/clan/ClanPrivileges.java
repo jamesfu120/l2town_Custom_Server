@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.clan;
 
 /**
- * The {@link ClanPrivileges} class manages a set of {@link ClanAccess} for clan members using a mask representation.
+ * This class manages the {@code ClanAccess} permissions for clan members.<br>
+ * It uses a bitmask representation to efficiently store and check various privileges.
  * @author Mobius
  */
 public class ClanPrivileges
@@ -29,7 +30,9 @@ public class ClanPrivileges
 	private int _mask;
 	
 	/**
-	 * Initializes a new instance of ClanPrivileges with all privileges disabled.
+	 * Creates a new instance of {@code ClanPrivileges}.<br>
+	 * This constructor initializes the privilege mask to {@code 0}.<br>
+	 * All privileges are disabled by default.
 	 */
 	public ClanPrivileges()
 	{
@@ -37,8 +40,9 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Initializes a new instance of ClanPrivileges with the specified {@link ClanAccess} mask.
-	 * @param mask The mask representing the privileges to be set.
+	 * Creates a new {@code ClanPrivileges} instance with a specific bitmask.<br>
+	 * The {@code mask} determines which permissions are active for the clan.
+	 * @param mask The integer value representing the set of privileges.
 	 */
 	public ClanPrivileges(int mask)
 	{
@@ -46,8 +50,9 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Returns the current {@link ClanAccess} mask.
-	 * @return The integer mask representing the currently enabled privileges.
+	 * Retrieves the current privilege mask.<br>
+	 * This value represents all enabled permissions for the clan.
+	 * @return The current {@code int} mask.
 	 */
 	public int getMask()
 	{
@@ -55,8 +60,9 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Sets the {@link ClanAccess} mask to a specified value.
-	 * @param mask The integer mask representing the privileges to set.
+	 * Updates the internal bitmask for clan privileges.<br>
+	 * This method sets the current privilege state to the provided value.
+	 * @param mask The new {@code int} value representing the set of privileges.
 	 */
 	public void setMask(int mask)
 	{
@@ -64,7 +70,8 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Disables all privileges by setting the mask to 0.
+	 * Disables all current privileges.<br>
+	 * This method sets the internal mask to {@code 0}.
 	 */
 	public void disableAll()
 	{
@@ -72,7 +79,8 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Enables all possible privileges by setting the mask to the complete mask.
+	 * Enables all available privileges for the clan.<br>
+	 * This method sets the internal mask to the value returned by {@code getCompleteMask()}.
 	 */
 	public void enableAll()
 	{
@@ -80,8 +88,10 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Calculates and returns a mask with all privileges enabled.
-	 * @return The integer mask with all bits corresponding to {@link ClanAccess} set to 1.
+	 * Returns a bitmask representing all possible privileges.<br>
+	 * This method iterates through every value in {@code ClanAccess}.<br>
+	 * It combines them into a single integer mask.
+	 * @return The complete bitmask as an {@code int}.
 	 */
 	public static int getCompleteMask()
 	{
@@ -95,8 +105,10 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Sets the specified privileges, disabling any previously set privileges.
-	 * @param privileges The array of {@link ClanAccess} to enable.
+	 * Updates the set of allowed privileges for this clan.<br>
+	 * This method first clears all existing permissions.<br>
+	 * It then enables only the specific permissions provided in the arguments.
+	 * @param privileges The list of {@code ClanAccess} types to enable.
 	 */
 	public void setPrivileges(ClanAccess... privileges)
 	{
@@ -108,9 +120,11 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Sets the specified minimum privilege and additional privileges, disabling any others.
-	 * @param minimum The minimum {@link ClanAccess} to enable.
-	 * @param privileges Additional {@link ClanAccess} to enable.
+	 * Sets the base requirements for clan access.<br>
+	 * This method clears all existing permissions first.<br>
+	 * It then applies a set of required {@code ClanAccess} levels.
+	 * @param minimum The primary {@code ClanAccess} level required.
+	 * @param privileges Additional {@code ClanAccess} levels to include.
 	 */
 	public void setMinimumPrivileges(ClanAccess minimum, ClanAccess... privileges)
 	{
@@ -119,9 +133,11 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Adds the specified minimum privilege and additional privileges to the current mask.
-	 * @param minimum The minimum {@link ClanAccess} to add.
-	 * @param privileges Additional {@link ClanAccess} to add.
+	 * Adds specific permissions to the current set of clan privileges.<br>
+	 * This method updates the internal mask by including the {@code minimum} privilege and any additional {@code privileges}.<br>
+	 * It uses bitwise operations to ensure that these permissions are enabled.
+	 * @param minimum The base {@code ClanAccess} permission to add.
+	 * @param privileges A variable number of additional {@code ClanAccess} permissions to add.
 	 */
 	public void addMinimumPrivileges(ClanAccess minimum, ClanAccess... privileges)
 	{
@@ -133,9 +149,10 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Removes the specified minimum privilege and additional privileges from the current mask.
-	 * @param minimum The minimum {@link ClanAccess} to remove.
-	 * @param privileges Additional {@link ClanAccess} to remove.
+	 * Removes specific permissions from the current set of clan privileges.<br>
+	 * This method updates the internal mask by disabling the specified rights.
+	 * @param minimum The first {@code ClanAccess} privilege to remove.
+	 * @param privileges A variable number of additional {@code ClanAccess} privileges to remove.
 	 */
 	public void removeMinimumPrivileges(ClanAccess minimum, ClanAccess... privileges)
 	{
@@ -147,10 +164,11 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Checks if the specified minimum privilege and additional privileges are enabled in the mask.
-	 * @param minimum The minimum {@link ClanAccess} to check.
-	 * @param privileges Additional {@link ClanAccess} to check.
-	 * @return true if all specified privileges are enabled; false otherwise.
+	 * Checks if the current privileges include a specific set of requirements.<br>
+	 * It verifies that both the {@code minimum} privilege and all additional {@code privileges} are active.
+	 * @param minimum The base {@code ClanAccess} required to pass the check.
+	 * @param privileges A variable number of extra {@code ClanAccess} types that must also be present.
+	 * @return {@code true} if all specified privileges are held, otherwise {@code false}.
 	 */
 	public boolean hasMinimumPrivileges(ClanAccess minimum, ClanAccess... privileges)
 	{
@@ -171,8 +189,9 @@ public class ClanPrivileges
 	}
 	
 	/**
-	 * Creates a clone of this ClanPrivileges instance, preserving the current mask.
-	 * @return A new instance of ClanPrivileges with the same {@link ClanAccess} mask.
+	 * Creates a copy of the current {@code ClanPrivileges} object.<br>
+	 * This method returns a new instance with the same mask value.
+	 * @return A new {@code ClanPrivileges} instance.
 	 */
 	@Override
 	public ClanPrivileges clone()

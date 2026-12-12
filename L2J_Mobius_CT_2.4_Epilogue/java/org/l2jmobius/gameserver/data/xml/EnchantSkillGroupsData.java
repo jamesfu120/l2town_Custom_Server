@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -22,7 +26,6 @@ import java.util.Map;
 import java.util.logging.Level;
 
 import org.w3c.dom.Document;
-import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -35,8 +38,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.EnchantSkillLearn;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class holds the Enchant Groups information.
- * @author Micr0
+ * This class handles the loading and management of enchantment skill groups from XML data.<br>
+ * It maps specific skills to their respective categories for use in the game's enchantment system.
+ * @author Micr0, BazookaRpm
  */
 public class EnchantSkillGroupsData implements IXmlReader
 {
@@ -52,13 +56,20 @@ public class EnchantSkillGroupsData implements IXmlReader
 	private final Map<Integer, EnchantSkillLearn> _enchantSkillTrees = new HashMap<>();
 	
 	/**
-	 * Instantiates a new enchant groups table.
+	 * Initializes a new instance of {@code EnchantSkillGroupsData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by loading necessary configurations.
 	 */
 	protected EnchantSkillGroupsData()
 	{
 		load();
 	}
 	
+	/**
+	 * This method initializes the data for enchantment skills.<br>
+	 * It clears existing holders and parses the {@code data/EnchantSkillGroups.xml} file.<br>
+	 * The {@code MAX_ENCHANT_LEVEL} is updated based on the loaded routes.
+	 */
 	@Override
 	public void load()
 	{
@@ -74,6 +85,12 @@ public class EnchantSkillGroupsData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _enchantSkillGroups.size() + " groups and " + routes + " routes.");
 	}
 	
+	/**
+	 * Parses the XML document to load enchantment skill data.<br>
+	 * It populates the internal maps with skills, stats, and requirements.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -85,8 +102,7 @@ public class EnchantSkillGroupsData implements IXmlReader
 				{
 					if ("group".equalsIgnoreCase(d.getNodeName()))
 					{
-						NamedNodeMap attrs = d.getAttributes();
-						final int id = parseInteger(attrs, "id");
+						final int id = parseInteger(d.getAttributes(), "id");
 						EnchantSkillGroup group = _enchantSkillGroups.get(id);
 						if (group == null)
 						{
@@ -98,15 +114,7 @@ public class EnchantSkillGroupsData implements IXmlReader
 						{
 							if ("enchant".equalsIgnoreCase(b.getNodeName()))
 							{
-								attrs = b.getAttributes();
-								final StatSet set = new StatSet();
-								for (int i = 0; i < attrs.getLength(); i++)
-								{
-									final Node att = attrs.item(i);
-									set.set(att.getNodeName(), att.getNodeValue());
-								}
-								
-								group.addEnchantDetail(new EnchantSkillHolder(set));
+								group.addEnchantDetail(new EnchantSkillHolder(new StatSet(parseAttributes(b))));
 							}
 						}
 					}
@@ -116,12 +124,14 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Adds the new route for skill.
-	 * @param skillId the skill id
-	 * @param maxLvL the max level
-	 * @param route the route
-	 * @param group the group
-	 * @return the int
+	 * Adds a new enchantment route for a specific skill.<br>
+	 * This method creates an {@code EnchantSkillLearn} object if it does not exist.<br>
+	 * It then links the provided route to the specified group.
+	 * @param skillId The unique identifier of the skill.
+	 * @param maxLvL The maximum level for the skill.
+	 * @param route The specific route value to assign.
+	 * @param group The ID of the enchantment group.
+	 * @return The total number of routes in the group, or 0 if the group is missing.
 	 */
 	public int addNewRouteForSkill(int skillId, int maxLvL, int route, int group)
 	{
@@ -144,9 +154,10 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the skill enchantment for skill.
-	 * @param skill the skill
-	 * @return the skill enchantment for skill
+	 * Retrieves the enchantment data for a specific skill.<br>
+	 * It checks if an enchantment exists and if the skill level is high enough.
+	 * @param skill The {@code Skill} object to check.
+	 * @return The {@code EnchantSkillLearn} object or {@code null} if requirements are not met.
 	 */
 	public EnchantSkillLearn getSkillEnchantmentForSkill(Skill skill)
 	{
@@ -156,9 +167,10 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the skill enchantment by skill id.
-	 * @param skillId the skill id
-	 * @return the skill enchantment by skill id
+	 * Retrieves the {@code EnchantSkillLearn} data for a specific skill.<br>
+	 * This method looks up the enchantment information using the provided ID.
+	 * @param skillId The unique identifier of the skill to search for.
+	 * @return The {@code EnchantSkillLearn} object associated with the ID, or {@code null} if not found.
 	 */
 	public EnchantSkillLearn getSkillEnchantmentBySkillId(int skillId)
 	{
@@ -166,9 +178,10 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the enchant skill group by id.
-	 * @param id the id
-	 * @return the enchant skill group by id
+	 * Retrieves a specific {@code EnchantSkillGroup} using its unique identifier.<br>
+	 * This method looks up the group in the internal data map.
+	 * @param id The unique integer ID of the enchant skill group.
+	 * @return The corresponding {@code EnchantSkillGroup} object, or {@code null} if not found.
 	 */
 	public EnchantSkillGroup getEnchantSkillGroupById(int id)
 	{
@@ -176,9 +189,11 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the enchant skill sp cost.
-	 * @param skill the skill
-	 * @return the enchant skill sp cost
+	 * Retrieves the SP cost for a specific enchantment skill.<br>
+	 * It looks up the skill in the enchantment trees based on its level.<br>
+	 * If the skill is not found, it returns {@code Integer.MAX_VALUE}.
+	 * @param skill The {@code Skill} object to check for costs.
+	 * @return The SP cost as an {@code int}.
 	 */
 	public int getEnchantSkillSpCost(Skill skill)
 	{
@@ -196,9 +211,11 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the enchant skill Adena cost.
-	 * @param skill the skill
-	 * @return the enchant skill Adena cost
+	 * Retrieves the adena cost for a specific enchantment skill.<br>
+	 * It looks up the cost based on the current level of the {@code Skill}.<br>
+	 * If no valid data is found, it returns {@code Integer.MAX_VALUE}.
+	 * @param skill The {@code Skill} to check for costs.
+	 * @return The adena cost as an {@code int}.
 	 */
 	public int getEnchantSkillAdenaCost(Skill skill)
 	{
@@ -216,10 +233,12 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the enchant skill rate.
-	 * @param player the player
-	 * @param skill the skill
-	 * @return the enchant skill rate
+	 * Retrieves the enchantment success rate for a specific skill.<br>
+	 * This method checks if the {@code Skill} belongs to an enchantment tree.<br>
+	 * It calculates the rate based on the {@code Player} stats and current skill level.
+	 * @param player The {@code Player} performing the action.
+	 * @param skill The {@code Skill} being enchanted.
+	 * @return The success rate as a {@code byte}, or 0 if no enchantment data exists.
 	 */
 	public byte getEnchantSkillRate(Player player, Skill skill)
 	{
@@ -237,8 +256,9 @@ public class EnchantSkillGroupsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of EnchantGroupsData.
-	 * @return single instance of EnchantGroupsData
+	 * Provides access to the singleton instance of {@code EnchantSkillGroupsData}.<br>
+	 * Use this method to retrieve the global data holder for enchant skills.
+	 * @return The single instance of {@code EnchantSkillGroupsData}.
 	 */
 	public static EnchantSkillGroupsData getInstance()
 	{

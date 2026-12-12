@@ -27,36 +27,73 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Transfer Hate effect implementation.
+ * This class handles the {@code TransferHate} skill effect.<br>
+ * It manages the logic for transferring aggression between entities.
  * @author Adry_85
  */
 public class TransferHate extends AbstractEffect
 {
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code TransferHate} effect.<br>
+	 * It initializes the effect using the provided configuration.
+	 * @param params The {@code StatSet} containing the skill parameters.
+	 */
 	public TransferHate(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect succeeds based on a probability.<br>
+	 * It uses the {@code _chance} value and current entity stats.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the success roll passes, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect can be triggered between two creatures.<br>
+	 * It verifies if the {@code effector} is within the required range of the {@code effected} target.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @return {@code true} if the creatures are within range, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return LocationUtil.checkIfInRange(skill.getEffectRange(), effector, effected, true);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method transfers hate from nearby enemies to the target creature.<br>
+	 * It identifies all living {@code Attackable} objects within the skill range.<br>
+	 * The transferred hate amount is based on the current hate level of those enemies.
+	 * @param effector The creature who performs the skill.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used to trigger the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

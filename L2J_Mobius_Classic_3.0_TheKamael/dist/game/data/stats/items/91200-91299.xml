@@ -10,6 +10,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91201" name="Scroll: Full Knockdown" type="EtcItem">
 		<!-- Scroll needed to learn Full Knockdown. -->
@@ -18,6 +19,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91202" name="Scroll: Sublime Self-Sacrifice" type="EtcItem">
 		<!-- Scroll needed to learn Sublime Self-Sacrifice. -->
@@ -26,6 +28,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91203" name="Scroll: Summon Feline Queen" type="EtcItem">
 		<!-- Scroll needed to learn Summon Feline Queen. -->
@@ -34,6 +37,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91204" name="Scroll: Summon Seraphim the Unicorn" type="EtcItem">
 		<!-- Scroll needed to learn Summon Seraphim the Unicorn. -->
@@ -42,6 +46,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91205" name="Scroll: Summon Nightshade" type="EtcItem">
 		<!-- Scroll needed to learn Summon Nightshade. -->
@@ -50,6 +55,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91206" name="Chronicle Token" type="EtcItem">
 		<!-- CON/ MEN/ DEX/ WIT/ STR/ INT +1, Atk. Spd./ Casting Spd. +5%. -->
@@ -69,6 +75,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91208" name="Wind Golden Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: +15 weapon (A-grade), +16 weapon (B/ C-grade), Talisman of Authority, Jewel, Enchant Scroll. -->
@@ -78,6 +85,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91209" name="Wind Big Fish Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: +10 Land/ Fire Dragon Pendant, +10 rare accessory. -->
@@ -87,6 +95,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91210" name="Black Sayha's Cloak" type="Armor">
 		<!-- A cloak filled with Sayha's energy. Can be enchanted with Sayha's Cloak Enchantment Scrolls. Depending on the enchant value, activates various abilities. -->
@@ -129,6 +138,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91214" name="Radiant Sayha's Cloak Enchantment Scroll" type="EtcItem">
 		<!-- Required to enchant Sayha's Cloak. Can be used on a cloak enchanted up to +9. In case of failure the enchanted item doesn't disappear, and its enchant level remains the same. -->
@@ -138,6 +148,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91215" name="Shining Sayha's Cloak Enchantment Scroll" type="EtcItem">
 		<!-- Required to enchant Sayha's Cloak. Can be used on a cloak enchanted up to +7. In case of failure the enchanted item doesn't disappear, and its enchant level remains the same. -->
@@ -147,6 +158,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91216" name="+16 Weapon Supply Box (B-grade)" type="EtcItem">
 		<!-- Double-click to obtain a +16 B-grade weapon. -->
@@ -156,6 +168,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91217" name="+10 Hair Accessory Pack" type="EtcItem">
 		<!-- Double-click to obtain a hair accessory enchanted to +10. -->
@@ -165,6 +178,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91218" name="Transformation Scroll: Panda" type="EtcItem">
 		<!-- Changes the appearance to that of a panda for 20 min. The effect remains after death. Panda's Energy: Max HP/ MP +20%. When Sayha's Grace is active, Acquired XP/ SP (hunting) +20%. The effect remains after death. <Note>. The effect is canceled when transformed into teddy bear/ Cat/ Kat the Cat/ Blue Dynasty. Cooldown: 1 min. -->
@@ -174,6 +188,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91219" name="Transformation Scroll: Cat" type="EtcItem">
 		<!-- Changes the appearance to that of a cat for 20 min. The effect remains after death. Cat's Energy: Max HP/ MP +20%. When Sayha's Grace is active, Acquired XP/ SP (hunting) +20%. The effect remains after death. <Note>. The effect is canceled when transformed into teddy bear/ panda/ Kat the Cat/ Blue Dynasty. Cooldown: 1 min. -->
@@ -183,6 +198,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91220" name="Shining Fishing Kit Lv.2" type="EtcItem">
 		<!-- Double-click to obtain 2 Golden Mermaid's Fishing Rod Chests (30-day), 25,920 Silver Baits, 20 Einhasad's Protections, Refined Antharas' Earring Pack (30-day), Sayha's Jewel Box (30-day). -->
@@ -194,6 +210,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="2" max="2" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30 days -->
 			<item id="90139" min="25920" max="25920" chance="100" /> <!-- Silver Bait -->
@@ -230,6 +247,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91221" min="1" max="1" chance="100" /> <!-- Antharas' Earring Lv. 3 - 30 days -->
 		</capsuled_items>
@@ -258,6 +276,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91223" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 5 - 30 days -->
 			<item id="91196" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv. 5 - 30 days -->
@@ -271,6 +290,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91226" name="Red's Weapon Coupon" type="EtcItem">
 		<!-- Can be exchanged for a weapon pack. <Weapon Pack Exchange>Done by Wealthy Merchant Red. Required number:. C-grade: 6. B-grade: 20. A-grade: 54. Top A-grade: 320. -->
@@ -279,6 +299,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91227" name="Sayha's Cloak Coupon" type="EtcItem">
 		<!-- Take it to any Dimensional Merchant to exchange for Black/ White/ Red Sayha's Cloak. -->
@@ -287,6 +308,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91228" name="Chronicle Cube" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Double-click to obtain 3 Shining Scrolls of Mood Melody. With a certain chance you can also get one of the following items: Dandy's Home Run Ball, Rice Cake of Flaming Fighting Spirit (Event), Savior Scroll: Enchant Weapon. Available only once a day. -->
@@ -298,6 +320,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91229" name="Chronicle Cube" additionalName="90-day" type="EtcItem">
 		<!-- Available for 90 days. Double-click to obtain 3 Shining Scrolls of Mood Melody. With a certain chance you can also get one of the following items: Dandy's Home Run Ball, Rice Cake of Flaming Fighting Spirit (Event), Savior Scroll: Enchant Weapon. Available only once a day. -->
@@ -309,6 +332,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91230" name="Chronicle Mark" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. CON/ MEN/ DEX/ WIT/ STR/ INT +1, Atk. Spd./ Casting Spd. +5%. -->
@@ -336,6 +360,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91233" name="Enchant Scroll Ticket (B-grade)" type="EtcItem">
 		<!-- Take it along with Scroll: Enchant Armor/ Weapon (B-grade) and some adena to Primavera to exchange for Blessed/ Improved/ Stable Scroll. -->
@@ -343,6 +368,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91234" name="Enchant Scroll Ticket (C-grade)" type="EtcItem">
 		<!-- Take it along with Scroll: Enchant Armor/ Weapon (C-grade) and some adena to Primavera to exchange for Blessed/ Improved/ Stable Scroll. -->
@@ -350,6 +376,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91235" name="Enchant Scroll Ticket (D-grade)" type="EtcItem">
 		<!-- Take it along with Scroll: Enchant Armor/ Weapon (D-grade) and some adena to Primavera to exchange for Blessed/ Improved/ Stable Scroll. -->
@@ -357,6 +384,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91236" name="Santa Girl's Gift Pouch" type="EtcItem">
 		<!-- Double-click to obtain Blessed Talisman of Border, Venir's Talisman Lv. 18, equipment (A/ B/ C-grade), enchant scroll coupon (A/ B/ C/ D-grade). Can be transferred between characters from one account with the help of Dimensional Merchants. -->
@@ -368,6 +396,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91237" name="Santa Girl's Magic Box" type="EtcItem">
 		<!-- Double-click to obtain Santa Girl's Gift buff. Can be used only once a day. -->
@@ -377,6 +406,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91238" name="Rudolph's Growth Cube - 15 charges" type="EtcItem">
 		<!-- Double-click to obtain Rudolph's Growth Box (maximum 15 times). Can be used only once a day. -->
@@ -386,6 +416,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91239" name="Rudolph's Growth Cube Box" type="EtcItem">
 		<!-- Double-click to obtain Rudolph's Growth Cube - 15 charges. -->
@@ -397,6 +428,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91238" min="1" max="1" chance="100" /> <!-- Rudolph's Growth Cube - 15 charges -->
 		</capsuled_items>
@@ -409,6 +441,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91241" name="Christmas Amulet Box" additionalName="15-day" type="EtcItem">
 		<!-- Double-click to obtain Christmas Amulet (15-day). -->
@@ -421,6 +454,7 @@
 		<set name="time" val="21600" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91240" min="1" max="1" chance="100" /> <!-- Christmas Amulet - 15 days -->
 		</capsuled_items>
@@ -435,6 +469,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90182" min="720" max="720" chance="100" /> <!-- Shining Golden Bait -->
 			<item id="90908" min="2" max="2" chance="100" /> <!-- Agathion Box: Rudolph - 2 hours -->
@@ -538,6 +573,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91250" name="Radiant Dragon Varnish" type="EtcItem">
 		<!-- Required for enchanting Dragon Pendant. The maximum enchant value is +5. In case of failure the enchant value remains the same. -->
@@ -547,6 +583,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91251" name="Quality Quick Healing Potion" type="EtcItem">
 		<!-- Instantly recovers 800 HP. The remaining points are used to recover CP. -->
@@ -557,6 +594,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91252" name="Quality Quick MP Recovery Potion" type="EtcItem">
 		<!-- Instantly restores MP. Cannot be used when MP bar is full. -->
@@ -571,6 +609,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51162" level="1" /> <!-- High-grade MP Replenishing Potion -->
 		</skills>
@@ -582,6 +621,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91254" name="Valentine Party Herb" type="EtcItem">
 		<!-- For 5 min., P./ M. Atk. +15%, P./ M. Def. +15%, Atk. Spd./ Casting Spd. +10%, HP/ MP Recovery Rate +30%, Speed +10. The effect disappears after logout. -->
@@ -590,6 +630,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91255" name="Relics of the Dragons" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Enchanted Weapon Pack (A/ B/ C-grade), Radiant Talisman of Authority Lv. 5, Blessed Dragon Pendant, Attribute Necklace, Doll of Border, Spirit Transformation Scroll - Dancer/ Singer. -->
@@ -599,6 +640,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91256" name="Baium Doll" type="EtcItem">
 		<!-- Boosts parameters when in inventory. Сan be upgraded to Lv. 1-2 by Veruti in Giran. <Baium's Doll Spell Lv. 1>. Mental Resistance +40%, Paralysis/ Knockdown/ Pull Resistance +20%, P./ M. Def. +12%, Skill Cooldown -3%. -->
@@ -629,6 +671,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91260" name="Spirit Transformation Scroll - Dancer" type="EtcItem">
 		<!-- For 30 min. transforms you into Dancer Spirit. Effect remains after death. Cannot be used in Spirit form. Cooldown: 10 min. Spirit - Dancer: you can use Dance of the Warrior, Dance of Fire, Dance of Fury, Dance of Concentration. -->
@@ -638,6 +681,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91261" name="Dragon Berserker Outfit" type="Armor">
 		<!-- Dragon berserker outfit. -->
@@ -648,6 +692,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CLOTH" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91262" name="Transformation Scroll: Ninja Assassin" type="EtcItem">
 		<!-- Changes the appearance to that of Ninja Assassin for 20 min. The effect remains after death.. <Ninja Assassin Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use random enemy's target is reset. Cooldown: 1 min. -->
@@ -657,6 +702,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51184" level="1" /> <!-- Ninja Assassin -->
 		</skills>
@@ -669,6 +715,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91264" name="Transformation Scroll: White Noblesse" type="EtcItem">
 		<!-- Changes the appearance to that of White Noblesse for 20 min. The effect remains after death. <White Noblesse Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use with a certain chance decreases target's M. Def. Cooldown: 1 min. -->
@@ -678,6 +725,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91265" name="Transformation Scroll: Blue Musketeer" type="EtcItem">
 		<!-- Changes the appearance to that of Blue Musketeer for 20 min. The effect remains after death.. <Blue Musketeer Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use has a chance to stun the target. Cooldown: 1 min. -->
@@ -687,6 +735,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91266" name="Transformation Scroll: Purple Cowboy" type="EtcItem">
 		<!-- Changes the appearance to that of Purple Cowboy for 20 min. The effect remains after death. <Purple Cowboy Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use deals significant P. Damage. Cooldown: 1 min. -->
@@ -696,6 +745,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91267" name="Transformation Scroll: High Priest" type="EtcItem">
 		<!-- Changes the appearance to that of High Priest for 20 min. The effect remains after death.. <High Priest Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use recovers HP/ MP of all party members. Cooldown: 1 min. -->
@@ -705,6 +755,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91268" name="Transformation Scroll: Wild Wolf" type="EtcItem">
 		<!-- Changes the appearance to that of Wild Wolf for 20 min. The effect remains after death. <Wild Wolf Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use has a chance to decrease target's P. Def. Cooldown: 1 min. -->
@@ -714,6 +765,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91269" name="Transformation Scroll: Valkyrie" type="EtcItem">
 		<!-- Changes the appearance to that of Valkyrie for 20 min. The effect remains after death. <Valkyrie Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use has a chance to paralyze the target. Cooldown: 1 min. -->
@@ -723,6 +775,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91270" name="Transformation Scroll: Pirate" type="EtcItem">
 		<!-- Changes the appearance to that of Pirate for 20 min. The effect remains after death. <Pirate Energy> P./ M. Atk. +7%, Acquired XP +10%. In case of successful attack or skill use has a chance to increase P./ M. Atk. of all party members. Cooldown: 1 min. -->
@@ -732,6 +785,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91271" name="Transformation Scroll: Dragon Berserker" type="EtcItem">
 		<!-- Changes the appearance to that of Dragon Berserker for 20 min. The effect remains after death. <Dragon Berserker Energy> P./ M. Atk. +10%, Acquired XP +20%. In case of successful attack or skill use with a certain chanc P./ M. Atk. +50%, Atk. Spd./ Casting Spd. +50%, Damage Reflection +15%. Cooldown: 1 min. -->
@@ -741,6 +795,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91272" name="Transformation Sealbook: Ninja Assassin" type="EtcItem">
 		<!-- Required to learn Ninja Assassin transformation skill. -->
@@ -750,6 +805,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91273" name="Transformation Sealbook: Blood Noblesse" type="EtcItem">
 		<!-- Required to learn Blood Noblesse transformation skill. -->
@@ -759,6 +815,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91274" name="Transformation Sealbook: White Noblesse" type="EtcItem">
 		<!-- Required to learn White Noblesse transformation skill. -->
@@ -768,6 +825,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91275" name="Transformation Sealbook: Blue Musketeer" type="EtcItem">
 		<!-- Required to learn Blue Musketeer transformation skill. -->
@@ -777,6 +835,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91276" name="Transformation Sealbook: Purple Cowboy" type="EtcItem">
 		<!-- Required to learn Purple Cowboy transformation skill. -->
@@ -786,6 +845,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91277" name="Transformation Sealbook: High Priest" type="EtcItem">
 		<!-- Required to learn High Priest transformation skill. -->
@@ -795,6 +855,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91278" name="Transformation Sealbook: Wild Wolf" type="EtcItem">
 		<!-- Required to learn Wild Wolf transformation skill. -->
@@ -804,6 +865,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91279" name="Transformation Sealbook: Valkyrie" type="EtcItem">
 		<!-- Required to learn Valkyrie transformation skill. -->
@@ -813,6 +875,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91280" name="Transformation Sealbook: Pirate" type="EtcItem">
 		<!-- Required to learn Pirate transformation skill. -->
@@ -822,6 +885,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91281" name="Transformation Sealbook: Dragon Berserker" type="EtcItem">
 		<!-- Required to learn Dragon Berserker transformation skill. -->
@@ -831,6 +895,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91282" name="Mysterious Transformation Box" type="EtcItem">
 		<!-- Double-click to obtain a transformation scroll and a transformation sealbook, including trasformation to Dragon Berserker. -->
@@ -840,6 +905,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91283" name="Spirit Transformation Scroll - Singer and Dancer" type="EtcItem">
 		<!-- For 30 min. transforms you into Singer and Dancer Spirit. Effect remains after death. Cannot be used in Spirit form. Cooldown: 10 min. Spirit - Singer and Dancer: you can use Song of Earth, Song of Wind, Hunter's Song, Song of Vitality, Dance of the Warrior, Dance of Fire, Dance of Fury, Dance of Concentration. -->
@@ -849,6 +915,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91284" name="NoItemName" type="EtcItem">
 		<!-- For 20 min., P. Skill MP Consumption -10%, M. Skill MP Consumption -4%, Song/ Dance MP Consumption -10%. -->
@@ -857,6 +924,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91285" name="NoItemName" type="EtcItem">
 		<!-- For 20 min., P. Skill MP Consumption -15%, M. Skill MP Consumption -7%, Song/ Dance MP Consumption -15%. -->
@@ -865,6 +933,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91286" name="NoItemName" type="EtcItem">
 		<!-- Increases P. Evasion by 2 for 20 minutes when used. -->
@@ -873,6 +942,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91287" name="NoItemName" type="EtcItem">
 		<!-- P. Evasion +3 for 20 min. -->
@@ -881,6 +951,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91288" name="NoItemName" type="EtcItem">
 		<!-- P. Evasion +4 for 20 min. -->
@@ -889,6 +960,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91289" name="Mysterious Transformation Sealbook Box" type="EtcItem">
 		<!-- Double-click to obtain a transformation sealbook, including trasformation to Dragon Berserker. -->
@@ -898,6 +970,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91290" name="Scroll: Critical Creation" additionalName="Lv. 1" type="EtcItem">
 		<!-- Scroll needed to learn Critical Creation Lv. 1. -->
@@ -906,6 +979,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91291" name="Scroll: Critical Creation" additionalName="Lv. 2" type="EtcItem">
 		<!-- Scroll needed to learn Critical Creation Lv. 2. -->
@@ -914,6 +988,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91292" name="Scroll: Master of Creation" additionalName="Lv. 1" type="EtcItem">
 		<!-- Scroll needed to learn Master of Creation Lv. 1. -->
@@ -922,6 +997,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91293" name="Scroll: Mana Burn" type="EtcItem">
 		<!-- Scroll needed to learn Mana Burn. -->
@@ -930,6 +1006,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91294" name="Scroll: Bluff" type="EtcItem">
 		<!-- Scroll needed to learn Bluff. -->
@@ -938,6 +1015,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91295" name="Scroll: Hawk Spirit Totem" type="EtcItem">
 		<!-- Scroll needed to learn Hawk Spirit Totem. -->
@@ -946,6 +1024,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91296" name="Old Inventory Expansion Ticket - Lv. 4" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for Inventory Expansion Ticket Lv. 4 by the Fishing Guildsmen. -->
@@ -954,6 +1033,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91297" name="Old Inventory Expansion Ticket - Lv. 5" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for Inventory Expansion Ticket Lv. 5 by the Fishing Guildsmen. -->
@@ -962,6 +1042,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91298" name="Spring Energy Lv. 1" type="EtcItem">
 		<!-- For 20 min., Max HP/ MP +3%, P. Atk. +3%, M. Atk. +5%, Atk. Spd./ Casting Spd. +3%, P./ M. Def. +3%, Acquired XP/ SP +3%, Sayha's Grace Consumption -3%. <Note>. The Spring Energy effect doesn't stack, the higher-level effect takes precedence. Can be exchanged for various items by Primavera. -->
@@ -971,6 +1052,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91299" name="Spring Energy Lv. 2" type="EtcItem">
 		<!-- For 20 min., Max HP/ MP +5%, P. Atk. +3%, M. Atk. +8%, Atk. Spd./ Casting Spd. +5%, P./ M. Def. +5%, Acquired XP/ SP +5%, Sayha's Grace Consumption -5%. <Note>. The Spring Energy effect doesn't stack, the higher-level effect takes precedence. -->
@@ -980,5 +1062,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

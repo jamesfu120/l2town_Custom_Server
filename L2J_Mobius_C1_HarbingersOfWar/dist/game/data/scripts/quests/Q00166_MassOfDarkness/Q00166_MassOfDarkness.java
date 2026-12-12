@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Mass of Darkness (166)
+ */
 public class Q00166_MassOfDarkness extends Quest
 {
 	// NPCs
@@ -60,7 +63,7 @@ public class Q00166_MassOfDarkness extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30130-04.htm"))
+		if (event.equals("30130-04.htm") && st.isCreated() && ((player.getRace() == Race.DARK_ELF) || (player.getRace() == Race.HUMAN)) && (player.getLevel() >= 2))
 		{
 			st.startQuest();
 			giveItems(player, UNDRIAS_LETTER, 1);
@@ -79,7 +82,8 @@ public class Q00166_MassOfDarkness extends Quest
 		{
 			case State.CREATED:
 			{
-				if (player.getRace() != Race.DARK_ELF)
+				// Humans were welcome at the mass until Scions of Destiny.
+				if ((player.getRace() != Race.DARK_ELF) && (player.getRace() != Race.HUMAN))
 				{
 					htmltext = "30130-00.htm";
 				}
@@ -107,10 +111,10 @@ public class Q00166_MassOfDarkness extends Quest
 						else if (cond == 2)
 						{
 							htmltext = "30130-06.htm";
-							takeItems(player, CEREMONIAL_DAGGER, 1);
-							takeItems(player, DREVIANT_WINE, 1);
-							takeItems(player, GARMIEL_SCRIPTURE, 1);
-							takeItems(player, UNDRIAS_LETTER, 1);
+							takeItems(player, CEREMONIAL_DAGGER, -1);
+							takeItems(player, DREVIANT_WINE, -1);
+							takeItems(player, GARMIEL_SCRIPTURE, -1);
+							takeItems(player, UNDRIAS_LETTER, -1);
 							giveAdena(player, 500, true);
 							addExpAndSp(player, 500, 0);
 							st.exitQuest(false, true);

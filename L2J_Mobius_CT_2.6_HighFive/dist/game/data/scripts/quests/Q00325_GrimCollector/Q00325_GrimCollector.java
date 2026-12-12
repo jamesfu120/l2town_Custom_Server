@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00325_GrimCollector;
 
@@ -27,12 +31,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Grim Collector (325)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00325_GrimCollector extends Quest
 {
@@ -93,7 +96,7 @@ public class Q00325_GrimCollector extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30336-03.htm":
+			case "guard_curtiz_q0325_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -106,7 +109,7 @@ public class Q00325_GrimCollector extends Quest
 			{
 				if (!hasQuestItems(player, SPINE, ARM_BONE, SKULL, RIB_BONE, THIGH_BONE))
 				{
-					htmltext = "30342-02.html";
+					htmltext = "varsak_q0325_02.html";
 				}
 				else
 				{
@@ -114,28 +117,28 @@ public class Q00325_GrimCollector extends Quest
 					if (getRandom(5) < 4)
 					{
 						giveItems(player, COMPLETE_SKELETON, 1);
-						htmltext = "30342-03.html";
+						htmltext = "varsak_q0325_03.html";
 					}
 					else
 					{
-						htmltext = "30342-04.html";
+						htmltext = "varsak_q0325_04.html";
 					}
 				}
 				break;
 			}
-			case "30434-02.htm":
+			case "samed_q0325_02.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30434-03.html":
+			case "samed_q0325_03.html":
 			{
 				giveItems(player, ANATOMY_DIAGRAM, 1);
 				htmltext = event;
 				break;
 			}
-			case "30434-06.html":
-			case "30434-07.html":
+			case "samed_q0325_06.html":
+			case "samed_q0325_07.html":
 			{
 				final long head = getQuestItemsCount(player, ZOMBIE_HEAD);
 				final long heart = getQuestItemsCount(player, ZOMBIE_HEART);
@@ -165,7 +168,7 @@ public class Q00325_GrimCollector extends Quest
 				
 				takeItems(player, -1, ZOMBIE_HEAD, ZOMBIE_HEART, ZOMBIE_LIVER, SKULL, RIB_BONE, SPINE, ARM_BONE, THIGH_BONE, COMPLETE_SKELETON);
 				
-				if (event.equals("30434-06.html"))
+				if (event.equals("samed_q0325_06.html"))
 				{
 					qs.exitQuest(true, true);
 				}
@@ -173,13 +176,72 @@ public class Q00325_GrimCollector extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30434-09.html":
+			case "samed_q0325_09.html":
 			{
 				final long complete = getQuestItemsCount(player, COMPLETE_SKELETON);
 				if (complete > 0)
 				{
 					giveAdena(player, ((complete * 341) + 543), true);
 					takeItems(player, COMPLETE_SKELETON, -1);
+				}
+				
+				htmltext = event;
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (npc.getId())
+		{
+			case GUARD_CURTIZ:
+			{
+				if (qs.isCreated())
+				{
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "guard_curtiz_q0325_02.htm" : "guard_curtiz_q0325_01.htm";
+				}
+				else if (qs.isStarted())
+				{
+					htmltext = hasQuestItems(player, ANATOMY_DIAGRAM) ? "guard_curtiz_q0325_05.html" : "guard_curtiz_q0325_04.html";
+				}
+				break;
+			}
+			case VARSAK:
+			{
+				if (qs.isStarted() && hasQuestItems(player, ANATOMY_DIAGRAM))
+				{
+					htmltext = "varsak_q0325_01.html";
+				}
+				break;
+			}
+			case SAMED:
+			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
+				if (!hasQuestItems(player, ANATOMY_DIAGRAM))
+				{
+					htmltext = "samed_q0325_01.html";
+				}
+				else if (!hasAtLeastOneQuestItem(player, getRegisteredItemIds()))
+				{
+					htmltext = "samed_q0325_04.html";
+				}
+				else if (!hasQuestItems(player, COMPLETE_SKELETON))
+				{
+					htmltext = "samed_q0325_05.html";
+				}
+				else
+				{
+					htmltext = "samed_q0325_08.html";
 				}
 				break;
 			}
@@ -211,68 +273,5 @@ public class Q00325_GrimCollector extends Quest
 				break;
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case GUARD_CURTIZ:
-			{
-				switch (qs.getState())
-				{
-					case State.CREATED:
-					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "30336-02.htm" : "30336-01.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						htmltext = hasQuestItems(player, ANATOMY_DIAGRAM) ? "30336-05.html" : "30336-04.html";
-						break;
-					}
-				}
-				break;
-			}
-			case VARSAK:
-			{
-				if (qs.isStarted() && hasQuestItems(player, ANATOMY_DIAGRAM))
-				{
-					htmltext = "30342-01.html";
-				}
-				break;
-			}
-			case SAMED:
-			{
-				if (qs.isStarted())
-				{
-					if (!hasQuestItems(player, ANATOMY_DIAGRAM))
-					{
-						htmltext = "30434-01.html";
-					}
-					else
-					{
-						if (!hasAtLeastOneQuestItem(player, getRegisteredItemIds()))
-						{
-							htmltext = "30434-04.html";
-						}
-						else if (!hasQuestItems(player, COMPLETE_SKELETON))
-						{
-							htmltext = "30434-05.html";
-						}
-						else
-						{
-							htmltext = "30434-08.html";
-						}
-					}
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

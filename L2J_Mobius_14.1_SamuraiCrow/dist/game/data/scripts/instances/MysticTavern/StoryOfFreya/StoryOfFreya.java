@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
- * Mystic Tavern Freya Instance
+ * This class handles the logic for the {@code StoryOfFreya} instance within the Mystic Tavern.<br>
+ * It manages the progression of events and interactions for players entering this specific zone.
  * @author Gigi
  * @date 2019-02-05 - [19:54:29]
  */
@@ -70,6 +71,11 @@ public class StoryOfFreya extends InstanceScript
 	private static final ScriptZone SIXTH_SPAWN_ZONE = ZoneManager.getInstance().getZoneById(80018, ScriptZone.class);
 	private static final int FREYA_SNOW = 26160228;
 	
+	/**
+	 * Initializes the {@code StoryOfFreya} instance script.<br>
+	 * This constructor sets up the required talk IDs and spawn IDs.<br>
+	 * It also registers specific attack and kill behaviors for NPCs.
+	 */
 	public StoryOfFreya()
 	{
 		super(TEMPLATE_ID);
@@ -80,6 +86,14 @@ public class StoryOfFreya extends InstanceScript
 		addKillId(ICE_KNIGHT, FROST_GOLEM, GLACIER_FROSTBRINGER, FREYA);
 	}
 	
+	/**
+	 * Handles various events triggered within the Story of Freya instance.<br>
+	 * It manages dialogue, teleportation, door mechanics, and boss spawning.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} object that triggered the event.
+	 * @param player The {@code Player} object who initiated the action.
+	 * @return A {@code String} containing the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -180,13 +194,14 @@ public class StoryOfFreya extends InstanceScript
 			{
 				if (world.isStatus(0))
 				{
-					if (!player.isInParty() || !player.getParty().isLeader(player))
+					final boolean inParty = player.isInParty();
+					if (!inParty || !player.getParty().isLeader(player))
 					{
 						htmltext = "34173-03.html";
 						break;
 					}
 					
-					if (player.isInParty())
+					if (inParty)
 					{
 						final Party party = player.getParty();
 						final List<Player> members = party.getMembers();
@@ -201,24 +216,19 @@ public class StoryOfFreya extends InstanceScript
 					}
 					
 					world.openCloseDoor(world.getTemplateParameters().getInt("1_st_door"), true);
-					startQuestTimer("closeDoor", 60000, npc, null);
+					startScriptTimer("closeDoor", 60000, npc);
 				}
 				else if (world.getStatus() > 0)
 				{
 					if (player.getInventory().getInventoryItemCount(ICE_CRYSTAL_SHARD, -1) == 10)
 					{
 						world.openCloseDoor(world.getTemplateParameters().getInt("1_st_door"), true);
-						startQuestTimer("closeDoor", 30000, npc, null);
+						startScriptTimer("closeDoor", 30000, npc);
 						break;
 					}
 					
 					htmltext = "34173-03.html";
 				}
-				break;
-			}
-			case "closeDoor":
-			{
-				world.openCloseDoor(world.getTemplateParameters().getInt("1_st_door"), false);
 				break;
 			}
 			case "summerLabirynth":
@@ -228,13 +238,14 @@ public class StoryOfFreya extends InstanceScript
 			}
 			case "backCastle":
 			{
-				if (!player.isInParty() || !player.getParty().isLeader(player))
+				final boolean inParty = player.isInParty();
+				if (!inParty || !player.getParty().isLeader(player))
 				{
 					htmltext = "34174-01.html";
 					break;
 				}
 				
-				if (player.isInParty())
+				if (inParty)
 				{
 					final Party party = player.getParty();
 					final List<Player> members = party.getMembers();
@@ -252,7 +263,29 @@ public class StoryOfFreya extends InstanceScript
 			{
 				world.despawnGroup("general");
 				playMovie(world.getPlayers(), Movie.EPIC_FREYA_SCENE);
-				startQuestTimer("freyaSpawn", 20000, npc, null);
+				startScriptTimer("freyaSpawn", 20000, npc);
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers of the Story of Freya instance.
+	 * @param event The name of the timer that fired.
+	 * @param npc The {@code Npc} entity bound to the timer.
+	 * @param player The {@code Player} entity bound to the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		switch (event)
+		{
+			case "closeDoor":
+			{
+				world.openCloseDoor(world.getTemplateParameters().getInt("1_st_door"), false);
 				break;
 			}
 			case "freyaSpawn":
@@ -281,10 +314,17 @@ public class StoryOfFreya extends InstanceScript
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific spawns based on the {@code Npc} ID.<br>
+	 * It checks if the attack occurs within certain zones and updates script values.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -346,6 +386,14 @@ public class StoryOfFreya extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles specific logic for different NPCs within the instance.<br>
+	 * For example, it can trigger new spawns or update quest progress.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -381,7 +429,7 @@ public class StoryOfFreya extends InstanceScript
 				}
 				case FREYA:
 				{
-					startQuestTimer("finishInstance", 5000, npc, null);
+					startScriptTimer("finishInstance", 5000, npc);
 					if (player.isInParty())
 					{
 						final Party party = player.getParty();
@@ -395,12 +443,17 @@ public class StoryOfFreya extends InstanceScript
 						}
 					}
 					break;
-					
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is inside an instance.<br>
+	 * It sets specific initial states for certain NPCs.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -416,13 +469,20 @@ public class StoryOfFreya extends InstanceScript
 				}
 				case ICE_KNIGHT:
 				{
-					startQuestTimer("startAttack", 2000, npc, null);
+					startScriptTimer("startAttack", 2000, npc);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC ID and instance status.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to be displayed, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -465,6 +525,13 @@ public class StoryOfFreya extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Updates the progress of a specific quest for a player.<br>
+	 * This method checks if the {@code Q00835_PitiableMelisa} quest is active.<br>
+	 * If it is started, it triggers the {@code NOTIFY_Q835} event via the {@code ScriptManager}.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} who is progressing the quest.
+	 */
 	protected void QuestProgress(Npc npc, Player player)
 	{
 		// final QuestState qs = player.getQuestState(Q00835_PitiableMelisa.class.getSimpleName());
@@ -478,6 +545,11 @@ public class StoryOfFreya extends InstanceScript
 		// }
 	}
 	
+	/**
+	 * This is the entry point for the {@code StoryOfFreya} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new StoryOfFreya();

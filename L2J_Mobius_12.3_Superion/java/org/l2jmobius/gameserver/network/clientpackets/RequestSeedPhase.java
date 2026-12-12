@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowSeedMapInfo;
 
 /**
- * RequestSeedPhase client packet
+ * This class represents a client packet sent to request the seed phase.<br>
+ * It is used by the client to initiate the process of viewing or interacting with a seed map.
  */
 public class RequestSeedPhase extends ClientPacket
 {

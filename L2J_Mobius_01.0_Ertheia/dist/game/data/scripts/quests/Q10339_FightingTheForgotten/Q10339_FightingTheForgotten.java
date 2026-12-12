@@ -88,6 +88,11 @@ public class Q10339_FightingTheForgotten extends Quest
 			}
 			case "32975-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LV))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

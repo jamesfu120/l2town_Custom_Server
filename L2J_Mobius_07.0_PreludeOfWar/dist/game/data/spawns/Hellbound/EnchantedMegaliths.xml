@@ -1,21 +1,376 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn01" minZ="-3435" maxZ="-2835">
+				<node x="-24740" y="246480" />
+				<node x="-23947" y="246482" />
+				<node x="-23954" y="247244" />
+				<node x="-24740" y="247246" />
+			</territory>
+		</territories>
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn03" minZ="-3435" maxZ="-2835">
+				<node x="-23692" y="245364" />
+				<node x="-22782" y="245242" />
+				<node x="-23154" y="246105" />
+				<node x="-23688" y="246104" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn04" minZ="-3435" maxZ="-2835">
+				<node x="-24804" y="244542" />
+				<node x="-24003" y="244345" />
+				<node x="-24060" y="245071" />
+				<node x="-25089" y="245145" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn07" minZ="-3435" maxZ="-2835">
+				<node x="-23734" y="243513" />
+				<node x="-23256" y="243317" />
+				<node x="-23264" y="244099" />
+				<node x="-24022" y="244122" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn08" minZ="-3258" maxZ="-2658">
+				<node x="-21545" y="241338" />
+				<node x="-20751" y="241340" />
+				<node x="-20758" y="242102" />
+				<node x="-21545" y="242103" />
+			</territory>
+		</territories>
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn10" minZ="-3245" maxZ="-2645">
+				<node x="-21146" y="240214" />
+				<node x="-20352" y="240216" />
+				<node x="-20359" y="240979" />
+				<node x="-21145" y="240980" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn12" minZ="-3245" maxZ="-2645">
+				<node x="-19993" y="239757" />
+				<node x="-19200" y="239759" />
+				<node x="-19207" y="240521" />
+				<node x="-19993" y="240523" />
+			</territory>
+		</territories>
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn14" minZ="-3245" maxZ="-2645">
+				<node x="-22170" y="239247" />
+				<node x="-21377" y="239249" />
+				<node x="-21384" y="240011" />
+				<node x="-22170" y="240012" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+		<npc id="23361" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn17" minZ="-3168" maxZ="-2568">
+				<node x="-20912" y="238035" />
+				<node x="-20119" y="238037" />
+				<node x="-20126" y="238799" />
+				<node x="-20912" y="238801" />
+			</territory>
+		</territories>
+		<npc id="23361" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn19" minZ="-3168" maxZ="-2568">
+				<node x="-22009" y="237154" />
+				<node x="-21215" y="237156" />
+				<node x="-21222" y="237919" />
+				<node x="-22009" y="237920" />
+			</territory>
+		</territories>
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn22" minZ="-3002" maxZ="-2402">
+				<node x="-20843" y="235212" />
+				<node x="-20330" y="235222" />
+				<node x="-20012" y="235887" />
+				<node x="-21130" y="235894" />
+			</territory>
+		</territories>
+		<npc id="23356" count="2" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn23" minZ="-2987" maxZ="-2387">
+				<node x="-20144" y="236048" />
+				<node x="-19350" y="236050" />
+				<node x="-19357" y="236812" />
+				<node x="-20144" y="236813" />
+			</territory>
+		</territories>
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn24" minZ="-3140" maxZ="-2540">
+				<node x="-19299" y="236955" />
+				<node x="-18770" y="236714" />
+				<node x="-18772" y="237736" />
+				<node x="-19302" y="237904" />
+			</territory>
+		</territories>
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn25" minZ="-3247" maxZ="-2647">
+				<node x="-19948" y="238695" />
+				<node x="-19154" y="238697" />
+				<node x="-19161" y="239459" />
+				<node x="-19948" y="239460" />
+			</territory>
+		</territories>
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+		<npc id="23361" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn26" minZ="-3408" maxZ="-2808">
+				<node x="-18838" y="238694" />
+				<node x="-18044" y="238696" />
+				<node x="-18051" y="239459" />
+				<node x="-18838" y="239460" />
+			</territory>
+		</territories>
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn27" minZ="-3408" maxZ="-2808">
+				<node x="-16811" y="237934" />
+				<node x="-16018" y="237936" />
+				<node x="-16025" y="238699" />
+				<node x="-16811" y="238700" />
+			</territory>
+		</territories>
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+		<npc id="23361" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn30" minZ="-3473" maxZ="-2873">
+				<node x="-15426" y="240313" />
+				<node x="-14633" y="240315" />
+				<node x="-14639" y="241077" />
+				<node x="-15426" y="241079" />
+			</territory>
+		</territories>
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn31" minZ="-3473" maxZ="-2873">
+				<node x="-16529" y="239082" />
+				<node x="-15735" y="239084" />
+				<node x="-15742" y="239846" />
+				<node x="-16529" y="239848" />
+			</territory>
+		</territories>
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn32" minZ="-3473" maxZ="-2873">
+				<node x="-15537" y="239254" />
+				<node x="-14743" y="239256" />
+				<node x="-14750" y="240019" />
+				<node x="-15537" y="240020" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn33" minZ="-3473" maxZ="-2873">
+				<node x="-14722" y="238051" />
+				<node x="-13928" y="238053" />
+				<node x="-13935" y="238815" />
+				<node x="-14722" y="238817" />
+			</territory>
+		</territories>
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn34" minZ="-3473" maxZ="-2873">
+				<node x="-14701" y="236982" />
+				<node x="-13908" y="236985" />
+				<node x="-13915" y="237747" />
+				<node x="-14701" y="237748" />
+			</territory>
+		</territories>
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+		<npc id="23361" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn36" minZ="-3473" maxZ="-2873">
+				<node x="-16796" y="236860" />
+				<node x="-16003" y="236862" />
+				<node x="-16009" y="237624" />
+				<node x="-16796" y="237626" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn38" minZ="-3473" maxZ="-2873">
+				<node x="-16313" y="236031" />
+				<node x="-15153" y="235712" />
+				<node x="-15145" y="236184" />
+				<node x="-16319" y="236423" />
+			</territory>
+		</territories>
+		<npc id="23361" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn39" minZ="-3196" maxZ="-2596">
+				<node x="-17971" y="235040" />
+				<node x="-17210" y="235193" />
+				<node x="-17206" y="235721" />
+				<node x="-17973" y="236053" />
+			</territory>
+		</territories>
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn40" minZ="-3292" maxZ="-2692">
+				<node x="-17780" y="234126" />
+				<node x="-16987" y="234128" />
+				<node x="-16994" y="234890" />
+				<node x="-17780" y="234891" />
+			</territory>
+		</territories>
+		<npc id="23360" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn41" minZ="-3292" maxZ="-2692">
+				<node x="-16845" y="234429" />
+				<node x="-16052" y="234431" />
+				<node x="-16059" y="235193" />
+				<node x="-16845" y="235195" />
+			</territory>
+		</territories>
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+		<npc id="23361" count="2" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn44" minZ="-3448" maxZ="-2848">
+				<node x="-13483" y="235860" />
+				<node x="-12690" y="235862" />
+				<node x="-12697" y="236624" />
+				<node x="-13483" y="236626" />
+			</territory>
+		</territories>
+		<npc id="23356" count="2" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn45" minZ="-3448" maxZ="-2848">
+				<node x="-13627" y="236856" />
+				<node x="-12834" y="236859" />
+				<node x="-12841" y="237621" />
+				<node x="-13627" y="237622" />
+			</territory>
+		</territories>
+		<npc id="23354" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Decay Hannibal -->
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+		<npc id="23357" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Disorder Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn46" minZ="-3448" maxZ="-2848">
+				<node x="-13589" y="238152" />
+				<node x="-12796" y="238155" />
+				<node x="-12803" y="238917" />
+				<node x="-13589" y="238918" />
+			</territory>
+		</territories>
+		<npc id="23356" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Klein Soldier -->
+		<npc id="23360" count="2" respawnTime="25sec" chaseRange="2500" /> <!-- Bizuard -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn47" minZ="-3448" maxZ="-2848">
+				<node x="-12290" y="238099" />
+				<node x="-11731" y="238106" />
+				<node x="-11767" y="239104" />
+				<node x="-12286" y="239109" />
+			</territory>
+		</territories>
+		<npc id="23355" count="1" respawnTime="25sec" chaseRange="2500" /> <!-- Armor Beast -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio11_1925_bn49" minZ="-3448" maxZ="-2848">
+				<node x="-11514" y="237088" />
+				<node x="-10721" y="237091" />
+				<node x="-10728" y="237853" />
+				<node x="-11514" y="237854" />
+			</territory>
+		</territories>
+		<npc id="23361" count="2" respawnTime="25sec" chaseRange="2500" /> <!-- Mutated Fly -->
+	</spawn>
 	<spawn name="great_megalith">
 		<group>
-			<npc id="23354" x="-24134" y="244749" z="-3136" heading="55210" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-24155" y="246458" z="-3136" heading="53583" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-24321" y="245203" z="-3136" heading="61077" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-22952" y="245458" z="-3136" heading="57430" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-23520" y="243574" z="-3064" heading="34721" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23355" x="-24303" y="246222" z="-3136" heading="60122" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-23344" y="245584" z="-3136" heading="2618" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-24601" y="245021" z="-3136" heading="25021" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23356" x="-24233" y="247391" z="-3104" heading="25007" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-24548" y="245504" z="-3136" heading="60701" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-23511" y="244555" z="-3136" heading="23618" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23357" x="-24602" y="247189" z="-3136" heading="35767" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-22712" y="244525" z="-3136" heading="25111" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
-			<npc id="23357" x="-23414" y="245366" z="-3136" heading="38346" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23360" x="-24444" y="245602" z="-3136" heading="260" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-23963" y="243694" z="-3104" heading="32462" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23361" x="-23855" y="246672" z="-3136" heading="14393" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
@@ -25,7 +380,6 @@
 	<spawn name="enchanted_megaliths_stage_1">
 		<group>
 			<npc id="23354" x="-12006" y="237292" z="-3200" heading="46983" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-13320" y="237347" z="-3216" heading="26520" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-15240" y="235612" z="-3352" heading="46537" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-15539" y="238020" z="-3376" heading="3119" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-16120" y="240433" z="-3200" heading="10702" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
@@ -34,22 +388,16 @@
 			<npc id="23354" x="-18771" y="242501" z="-3352" heading="37533" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-19105" y="237844" z="-2928" heading="33739" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-19936" y="241381" z="-2856" heading="38898" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-20394" y="240538" z="-2880" heading="13941" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-20854" y="237805" z="-2848" heading="6962" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-21302" y="236118" z="-2608" heading="9372" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-21792" y="239867" z="-2856" heading="19217" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-21897" y="238915" z="-2848" heading="29247" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-12804" y="237776" z="-3288" heading="63705" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-14385" y="234695" z="-3144" heading="30745" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-15220" y="239959" z="-3192" heading="49673" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23354" x="-16709" y="237576" z="-3344" heading="5062" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-17423" y="234897" z="-2952" heading="12170" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-20570" y="237000" z="-2672" heading="31371" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
 			<npc id="23354" x="-20748" y="239983" z="-2888" heading="44663" respawnTime="60sec" chaseRange="2500" /> <!-- Decay Hannibal -->
-			<npc id="23355" x="-12906" y="237425" z="-3264" heading="34379" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-13872" y="236267" z="-3272" heading="24199" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-13872" y="236529" z="-3264" heading="8945" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-14272" y="237439" z="-3320" heading="38035" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-15683" y="241062" z="-3176" heading="18455" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-16319" y="237724" z="-3352" heading="36385" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-17521" y="235085" z="-2944" heading="65080" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
@@ -57,101 +405,58 @@
 			<npc id="23355" x="-18986" y="239901" z="-3128" heading="50349" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-19611" y="242607" z="-3304" heading="33974" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-20692" y="237378" z="-2760" heading="65443" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-21102" y="240316" z="-2872" heading="5051" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-21136" y="242047" z="-3072" heading="31260" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-21302" y="236874" z="-2672" heading="64819" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-21748" y="239388" z="-2856" heading="37425" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-21938" y="237214" z="-2752" heading="6620" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-12271" y="238819" z="-3336" heading="50982" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-12636" y="237184" z="-3248" heading="46852" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-13558" y="237715" z="-3248" heading="31714" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-13571" y="235865" z="-3240" heading="64885" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
 			<npc id="23355" x="-15720" y="239643" z="-3184" heading="13865" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23355" x="-16059" y="238464" z="-3248" heading="34237" respawnTime="60sec" chaseRange="2500" /> <!-- Armor Beast -->
-			<npc id="23356" x="-12846" y="235874" z="-3272" heading="36924" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-12846" y="236267" z="-3280" heading="481" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-13077" y="237006" z="-3264" heading="31392" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-15820" y="240591" z="-3200" heading="40680" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-16579" y="238464" z="-3184" heading="19251" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-17129" y="235555" z="-2984" heading="44634" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-18650" y="238741" z="-3176" heading="16526" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-19401" y="241335" z="-2808" heading="32398" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-19642" y="239454" z="-3024" heading="45397" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-20570" y="235740" z="-2640" heading="58722" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-20692" y="236244" z="-2640" heading="39981" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-20916" y="238930" z="-2864" heading="21549" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-20936" y="242602" z="-3168" heading="50977" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-21236" y="240937" z="-2856" heading="65273" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-13008" y="238478" z="-3336" heading="12582" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-13796" y="237347" z="-3256" heading="56808" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-15799" y="238760" z="-2720" heading="41339" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-16420" y="239169" z="-3160" heading="53815" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-19406" y="240249" z="-2944" heading="28675" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-19936" y="241048" z="-2848" heading="28048" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
-			<npc id="23356" x="-20326" y="235740" z="-2640" heading="33795" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23356" x="-20952" y="238507" z="-2856" heading="45129" respawnTime="60sec" chaseRange="2500" /> <!-- Klein Soldier -->
 			<npc id="23357" x="-12132" y="237076" z="-3208" heading="46409" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
-			<npc id="23357" x="-13250" y="237482" z="-3224" heading="43973" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-13872" y="236398" z="-3264" heading="62012" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-14385" y="236660" z="-3312" heading="1781" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-15220" y="241381" z="-3096" heading="28110" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
-			<npc id="23357" x="-16737" y="234521" z="-2992" heading="59865" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-16839" y="237132" z="-3320" heading="63614" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-18456" y="241547" z="-3336" heading="59711" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
-			<npc id="23357" x="-18650" y="238857" z="-3184" heading="43377" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-19221" y="236900" z="-2704" heading="52902" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
-			<npc id="23357" x="-21136" y="240937" z="-2896" heading="40545" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-21657" y="238383" z="-2832" heading="40062" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
-			<npc id="23357" x="-21938" y="237351" z="-2792" heading="60842" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-12006" y="237832" z="-3256" heading="37287" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-13677" y="237807" z="-3256" heading="64227" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-15751" y="241966" z="-3088" heading="20306" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-18146" y="240365" z="-3352" heading="63509" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23357" x="-19685" y="237136" z="-2648" heading="5696" respawnTime="60sec" chaseRange="2500" /> <!-- Disorder Warrior -->
 			<npc id="23360" x="-12384" y="237508" z="-3256" heading="42891" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-12906" y="238829" z="-3336" heading="20119" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-14034" y="238635" z="-3272" heading="64519" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-14556" y="235743" z="-3352" heading="31607" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-15799" y="237132" z="-3352" heading="30730" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-15820" y="239485" z="-3176" heading="51666" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-17521" y="234709" z="-2960" heading="20221" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-18989" y="236900" z="-2760" heading="13588" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-19070" y="240017" z="-3088" heading="28410" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-19586" y="242707" z="-3320" heading="32622" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-19686" y="240538" z="-2856" heading="44572" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-20082" y="236244" z="-2640" heading="42875" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-20136" y="241492" z="-2928" heading="47734" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-21058" y="237126" z="-2704" heading="61842" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-21582" y="239867" z="-2856" heading="51592" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-22125" y="238390" z="-2848" heading="16004" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-11754" y="237292" z="-3192" heading="5864" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-13416" y="238829" z="-3296" heading="9963" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-13915" y="237347" z="-3272" heading="25175" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-14556" y="234826" z="-3136" heading="11161" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-15220" y="241065" z="-3184" heading="23368" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
 			<npc id="23360" x="-17400" y="237720" z="-3363" heading="62597" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23360" x="-17521" y="235837" z="-2968" heading="21261" respawnTime="60sec" chaseRange="2500" /> <!-- Bizuard -->
-			<npc id="23361" x="-10998" y="237400" z="-3112" heading="36196" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-12396" y="238829" z="-3336" heading="26865" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-14115" y="237125" z="-3296" heading="13145" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-15582" y="236136" z="-3368" heading="8407" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-15920" y="240907" z="-3176" heading="31568" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-16449" y="238760" z="-3176" heading="60584" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-16639" y="234615" z="-2992" heading="15398" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-19332" y="238873" z="-3048" heading="59277" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-19506" y="242289" z="-3272" heading="7258" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-20036" y="241159" z="-2856" heading="24241" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-20497" y="238198" z="-2856" heading="28089" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-21302" y="235992" z="-2600" heading="38315" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-21302" y="236748" z="-2656" heading="33678" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-21687" y="239595" z="-2856" heading="63336" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-11250" y="237832" z="-3072" heading="544" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-12192" y="239297" z="-3248" heading="6534" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-13677" y="237531" z="-3232" heading="64146" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-14898" y="236398" z="-3352" heading="555" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 			<npc id="23361" x="-15420" y="241223" z="-3144" heading="33497" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-16059" y="238316" z="-3280" heading="28547" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
-			<npc id="23361" x="-16247" y="235085" z="-2952" heading="6610" respawnTime="60sec" chaseRange="2500" /> <!-- Mutated Fly -->
 		</group>
 	</spawn>
 	<spawn name="enchanted_megaliths_stage_3">

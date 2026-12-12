@@ -34,15 +34,29 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerCl
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for the daily mission that requires a player to join a clan.<br>
+ * It listens for {@code OnPlayerClanJoin} events to verify completion.<br>
+ * This class updates the {@code DailyMissionDataHolder} when the requirements are met.
  * @author kamikadzz
  */
 public class JoinClanDailyMissionHandler extends AbstractDailyMissionHandler
 {
+	/**
+	 * Initializes the handler for joining a clan daily mission.<br>
+	 * This constructor sets up the required data holder.
+	 * @param holder The {@code DailyMissionDataHolder} used to manage mission progress.
+	 */
 	public JoinClanDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
 	}
 	
+	/**
+	 * Checks if the daily mission is available for a specific player.<br>
+	 * It verifies that the player has an entry and the status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -50,6 +64,11 @@ public class JoinClanDailyMissionHandler extends AbstractDailyMissionHandler
 		return (entry != null) && (entry.getStatus() == DailyMissionStatus.AVAILABLE);
 	}
 	
+	/**
+	 * Initializes the handler by registering event listeners.<br>
+	 * It listens for both clan join and clan create events.<br>
+	 * These listeners trigger the mission processing logic.
+	 */
 	@Override
 	public void init()
 	{
@@ -57,18 +76,37 @@ public class JoinClanDailyMissionHandler extends AbstractDailyMissionHandler
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_PLAYER_CLAN_CREATE, (Consumer<OnPlayerClanCreate>) this::onPlayerClanCreate, this));
 	}
 	
+	/**
+	 * Handles the logic when a player joins a clan.<br>
+	 * This method retrieves the daily mission data for the joining player.<br>
+	 * It then triggers the process to update the specific mission progress.
+	 * @param event The {@code OnPlayerClanJoin} event containing the player and clan details.
+	 */
 	private void onPlayerClanJoin(OnPlayerClanJoin event)
 	{
 		final DailyMissionPlayerEntry missionData = getPlayerEntry(event.getClanMember().getPlayer().getObjectId(), true);
 		processMission(missionData);
 	}
 	
+	/**
+	 * Handles the logic when a player creates a new clan.<br>
+	 * This method retrieves the daily mission data for the player.<br>
+	 * It then processes the mission progress based on the creation event.
+	 * @param event The {@code OnPlayerClanCreate} event containing the player information.
+	 */
 	private void onPlayerClanCreate(OnPlayerClanCreate event)
 	{
 		final DailyMissionPlayerEntry missionData = getPlayerEntry(event.getPlayer().getObjectId(), true);
 		processMission(missionData);
 	}
 	
+	/**
+	 * Updates the progress of a specific daily mission.<br>
+	 * It checks if the mission is already finished.<br>
+	 * If not, it sets the progress to {@code 1}.<br>
+	 * Finally, it saves the updated data to the database.
+	 * @param missionData The {@code DailyMissionPlayerEntry} object containing the current mission state.
+	 */
 	private void processMission(DailyMissionPlayerEntry missionData)
 	{
 		if (missionData.getProgress() == 1)

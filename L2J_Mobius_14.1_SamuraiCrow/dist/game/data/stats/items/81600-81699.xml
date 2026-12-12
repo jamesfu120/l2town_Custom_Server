@@ -562,6 +562,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39668" level="1" /> <!-- Special Transformation Candy -->
 		</skills>
@@ -1231,6 +1232,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39673" level="1" /> <!-- Milk of Vitality -->
 		</skills>
@@ -1246,6 +1248,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39674" level="1" /> <!-- Lucky Pumpkin Cheese -->
 		</skills>
@@ -1260,6 +1263,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39675" level="1" /> <!-- Magic Dumpling Soup -->
 		</skills>
@@ -1306,6 +1310,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39676" level="1" /> <!-- Valentine's Day Chocolate 56% -->
 		</skills>
@@ -1320,6 +1325,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39676" level="2" /> <!-- Valentine's Day Chocolate 72% -->
 		</skills>
@@ -1334,6 +1340,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39676" level="3" /> <!-- Valentine's Day Chocolate 99% -->
 		</skills>
@@ -1384,6 +1391,7 @@
 		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
 		<set name="weight" val="10" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39679" level="1" /> <!-- Blessed Scroll: Enchant Artifact Book -->
 		</skills>
@@ -1470,6 +1478,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39682" level="1" /> <!-- Ravaged Innadril's Time Stone -->
 		</skills>

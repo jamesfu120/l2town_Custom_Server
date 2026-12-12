@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the {@code ManaCharge} skill effect.<br>
+ * This class manages the addition of mana to a character's stats.<br>
+ * It extends {@code AbstractStatAddEffect} to apply these changes.
  * @author Sdw
  */
 public class ManaCharge extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code ManaCharge} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public ManaCharge(StatSet params)
 	{
 		super(params, Stat.MANA_CHARGE);

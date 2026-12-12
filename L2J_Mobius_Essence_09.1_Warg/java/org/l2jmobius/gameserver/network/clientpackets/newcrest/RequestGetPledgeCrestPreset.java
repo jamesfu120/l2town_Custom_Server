@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newcrest.GetPledgeCrestPreset;
 
 /**
+ * This packet is sent by the client to request a specific pledge crest preset.<br>
+ * It allows the game server to retrieve and return the requested preset data to the player.
  * @author Serenitty
  */
 public class RequestGetPledgeCrestPreset extends ClientPacket

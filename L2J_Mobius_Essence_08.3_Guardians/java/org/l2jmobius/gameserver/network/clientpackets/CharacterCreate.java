@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.config.custom.FactionSystemConfig;
 import org.l2jmobius.gameserver.config.custom.StartingLocationConfig;
 import org.l2jmobius.gameserver.config.custom.StartingTitleConfig;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.CategoryData;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.data.xml.InitialEquipmentData;
@@ -62,6 +62,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CharCreateOk;
 import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 
 /**
+ * Handles the request from a client to create a new character.<br>
+ * This packet processes the provided data to initialize a new {@code Player} in the world.
  * @author Mobius
  */
 public class CharacterCreate extends ClientPacket
@@ -158,14 +160,14 @@ public class CharacterCreate extends ClientPacket
 		/*
 		 * DrHouse: Since checks for duplicate names are done using SQL, lock must be held until data is written to DB as well.
 		 */
-		synchronized (CharInfoTable.getInstance())
+		synchronized (PlayerInfoTable.getInstance())
 		{
-			if ((CharInfoTable.getInstance().getAccountCharacterCount(client.getAccountName()) >= ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT) && (ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT != 0))
+			if ((PlayerInfoTable.getInstance().getAccountCharacterCount(client.getAccountName()) >= ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT) && (ServerConfig.MAX_CHARACTERS_NUMBER_PER_ACCOUNT != 0))
 			{
 				client.sendPacket(new CharCreateFail(CharCreateFail.REASON_TOO_MANY_CHARACTERS));
 				return;
 			}
-			else if (CharInfoTable.getInstance().doesCharNameExist(_name))
+			else if (PlayerInfoTable.getInstance().doesCharNameExist(_name))
 			{
 				client.sendPacket(new CharCreateFail(CharCreateFail.REASON_NAME_ALREADY_EXISTS));
 				return;
@@ -336,11 +338,24 @@ public class CharacterCreate extends ClientPacket
 		LOGGER_ACCOUNTING.info("Created new character, " + newChar + ", " + client);
 	}
 	
+	/**
+	 * Checks if a given name follows the allowed format.<br>
+	 * It uses the pattern defined in {@code ServerConfig}.
+	 * @param text The name string to validate.
+	 * @return {@code true} if the name is valid, otherwise {@code false}.
+	 */
 	private static boolean isValidName(String text)
 	{
 		return ServerConfig.CHARNAME_TEMPLATE_PATTERN.matcher(text).matches();
 	}
 	
+	/**
+	 * Initializes a newly created character in the game world.<br>
+	 * This method sets up starting stats, items, skills, and locations.<br>
+	 * It also handles initial equipment and notifies relevant systems.
+	 * @param client The {@code GameClient} associated with the new character.
+	 * @param newChar The {@code Player} object being initialized.
+	 */
 	private void initNewChar(GameClient client, Player newChar)
 	{
 		World.addObject(newChar);
@@ -383,7 +398,8 @@ public class CharacterCreate extends ClientPacket
 			newChar.getStat().addSp(PlayerConfig.STARTING_SP);
 		}
 		
-		final Collection<InitialEquipment> classEquipment = InitialEquipmentData.getInstance().getClassEquipment(newChar.getPlayerClass());
+		final PlayerClass playerClass = newChar.getPlayerClass();
+		final Collection<InitialEquipment> classEquipment = InitialEquipmentData.getInstance().getClassEquipment(playerClass);
 		if (classEquipment != null)
 		{
 			for (InitialEquipment equipment : classEquipment)
@@ -402,7 +418,7 @@ public class CharacterCreate extends ClientPacket
 			}
 		}
 		
-		for (SkillLearn skill : SkillTreeData.getInstance().getAvailableSkills(newChar, newChar.getPlayerClass(), false, true))
+		for (SkillLearn skill : SkillTreeData.getInstance().getAvailableSkills(newChar, playerClass, false, true))
 		{
 			newChar.addSkill(SkillData.getInstance().getSkill(skill.getSkillId(), skill.getSkillLevel()), true);
 		}

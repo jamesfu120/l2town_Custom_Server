@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Represents a packet sent to the client for an ordinary slot in the Aden Lab.<br>
+ * This class handles the data required to display normal laboratory slots.
  * @author SaltyMike
  */
 public class ExAdenLabNormalSlot extends ServerPacket
@@ -34,6 +36,13 @@ public class ExAdenLabNormalSlot extends ServerPacket
 	private final int _currentSlot;
 	private final int _remainingCards;
 	
+	/**
+	 * Creates a new {@code ExAdenLabNormalSlot} packet.<br>
+	 * This constructor initializes the slot data for the Aden Lab.
+	 * @param bossId The unique identifier of the boss.
+	 * @param currentSlot The index of the current slot.
+	 * @param remainingCards The number of cards left to be collected.
+	 */
 	public ExAdenLabNormalSlot(int bossId, int currentSlot, int remainingCards)
 	{
 		_bossId = bossId;

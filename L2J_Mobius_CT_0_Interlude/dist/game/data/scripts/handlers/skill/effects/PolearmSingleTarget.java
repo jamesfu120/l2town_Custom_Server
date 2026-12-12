@@ -20,23 +20,32 @@
  */
 package handlers.skill.effects;
 
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the specific effects for single-target polearm skills.<br>
+ * This class defines how these skills interact with a target creature.<br>
+ * It extends {@code AbstractEffect} to provide specialized logic for polearm mechanics.
  * @author Mobius
  */
 public class PolearmSingleTarget extends AbstractEffect
 {
-	public PolearmSingleTarget(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public PolearmSingleTarget(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * It returns the value associated with {@code EffectFlag.POLEARM_SINGLE_TARGET}.
+	 * @return The integer mask representing the effect flag.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.POLEARM_SINGLE_TARGET.getMask();
 	}

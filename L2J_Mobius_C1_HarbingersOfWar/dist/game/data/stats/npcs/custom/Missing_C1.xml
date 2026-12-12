@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
 	<npc id="306" level="45" type="Monster" name="Gargoyle Lord Sirocco">
+		<parameters>
+			<param name="ShoutMsg1" value="1000111" />
+			<param name="ShoutMsg2" value="1000112" />
+			<param name="ShoutMsg3" value="1000113" />
+			<param name="ShoutMsg4" value="1000114" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="6561" sp="456" />
@@ -45,6 +51,12 @@
 		</collision>
 	</npc>
 	<npc id="315" level="35" type="Monster" name="Giant Wasteland Basilisk">
+		<parameters>
+			<param name="ShoutMsg1" value="1000107" />
+			<param name="ShoutMsg2" value="1000108" />
+			<param name="ShoutMsg3" value="1000109" />
+			<param name="ShoutMsg4" value="1000110" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="3969" sp="235" />
@@ -86,6 +98,12 @@
 		</collision>
 	</npc>
 	<npc id="332" level="35" type="Monster" name="Patriarch Kuroboros">
+		<parameters>
+			<param name="ShoutMsg1" value="1000126" />
+			<param name="ShoutMsg2" value="1000127" />
+			<param name="ShoutMsg3" value="1000128" />
+			<param name="ShoutMsg4" value="1000129" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="3969" sp="235" />
@@ -150,6 +168,12 @@
 		</collision>
 	</npc>
 	<npc id="344" level="30" type="Monster" name="Malex Herald Of Dagoniel">
+		<parameters>
+			<param name="ShoutMsg1" value="1000146" />
+			<param name="ShoutMsg2" value="1000147" />
+			<param name="ShoutMsg3" value="1000148" />
+			<param name="ShoutMsg4" value="1000149" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="2916" sp="159" />
@@ -209,6 +233,12 @@
 		</collision>
 	</npc>
 	<npc id="366" level="20" type="Monster" name="Madness Beast">
+		<parameters>
+			<param name="ShoutMsg1" value="1000158" />
+			<param name="ShoutMsg2" value="1000159" />
+			<param name="ShoutMsg3" value="1000160" />
+			<param name="ShoutMsg4" value="1000161" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="1588" sp="70" />
@@ -247,6 +277,12 @@
 		</collision>
 	</npc>
 	<npc id="384" level="20" type="Monster" name="Discarded Guardian">
+		<parameters>
+			<param name="ShoutMsg1" value="1000138" />
+			<param name="ShoutMsg2" value="1000139" />
+			<param name="ShoutMsg3" value="1000140" />
+			<param name="ShoutMsg4" value="1000141" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="1588" sp="70" />
@@ -336,6 +372,12 @@
 		</collision>
 	</npc>
 	<npc id="397" level="17" type="Monster" name="Brae Orc Chief">
+		<parameters>
+			<param name="ShoutMsg1" value="1000162" />
+			<param name="ShoutMsg2" value="1000163" />
+			<param name="ShoutMsg3" value="1000164" />
+			<param name="ShoutMsg4" value="1000165" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="1350" sp="57" />
@@ -400,6 +442,12 @@
 		</collision>
 	</npc>
 	<npc id="409" level="35" type="Monster" name="Soul Scavenger">
+		<parameters>
+			<param name="ShoutMsg1" value="1000134" />
+			<param name="ShoutMsg2" value="1000135" />
+			<param name="ShoutMsg3" value="1000136" />
+			<param name="ShoutMsg4" value="1000137" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="3969" sp="235" />
@@ -470,6 +518,11 @@
 		</collision>
 	</npc>
 	<npc id="414" level="28" type="Monster" name="Sukar Wererat Chief">
+		<parameters>
+			<param name="ShoutMsg1" value="1000115" />
+			<param name="ShoutMsg2" value="1000116" />
+			<param name="ShoutMsg4" value="1000117" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="2626" sp="138" />
@@ -582,6 +635,11 @@
 		</collision>
 	</npc>
 	<npc id="452" level="30" type="Monster" name="Kaysha Herald Of Ikaros">
+		<parameters>
+			<param name="ShoutMsg1" value="1000166" />
+			<param name="ShoutMsg2" value="1000167" />
+			<param name="ShoutMsg3" value="1000168" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="2916" sp="159" />
@@ -622,6 +680,12 @@
 		</collision>
 	</npc>
 	<npc id="459" level="29" type="Monster" name="Zombie Lord Farakelsus">
+		<parameters>
+			<param name="ShoutMsg1" value="1000150" />
+			<param name="ShoutMsg2" value="1000151" />
+			<param name="ShoutMsg3" value="1000152" />
+			<param name="ShoutMsg4" value="1000153" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="2767" sp="148" />
@@ -662,6 +726,12 @@
 		</collision>
 	</npc>
 	<npc id="467" level="28" type="Monster" name="Tracker Sharuk">
+		<parameters>
+			<param name="ShoutMsg1" value="1000122" />
+			<param name="ShoutMsg2" value="1000123" />
+			<param name="ShoutMsg3" value="1000124" />
+			<param name="ShoutMsg4" value="1000125" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="2626" sp="138" />
@@ -756,6 +826,12 @@
 		</collision>
 	</npc>
 	<npc id="485" level="31" type="Monster" name="Priest Of Kuroboros">
+		<parameters>
+			<param name="ShoutMsg1" value="1000130" />
+			<param name="ShoutMsg2" value="1000131" />
+			<param name="ShoutMsg3" value="1000132" />
+			<param name="ShoutMsg4" value="1000133" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="3114" sp="173" />
@@ -830,6 +906,12 @@
 		</collision>
 	</npc>
 	<npc id="493" level="26" type="Monster" name="Tiger Hornet">
+		<parameters>
+			<param name="ShoutMsg1" value="1000118" />
+			<param name="ShoutMsg2" value="1000119" />
+			<param name="ShoutMsg3" value="1000120" />
+			<param name="ShoutMsg4" value="1000121" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="2352" sp="119" />
@@ -921,6 +1003,12 @@
 		</collision>
 	</npc>
 	<npc id="687" level="40" type="Monster" name="Revenant of Sir Calibus">
+		<parameters>
+			<param name="ShoutMsg1" value="1000032" />
+			<param name="ShoutMsg2" value="1000033" />
+			<param name="ShoutMsg3" value="1000034" />
+			<param name="ShoutMsg4" value="1000035" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="5184" sp="335" />
@@ -995,6 +1083,11 @@
 		</collision>
 	</npc>
 	<npc id="689" level="38" type="Monster" name="Demon Tempest">
+		<parameters>
+			<param name="ShoutMsg1" value="1000036" />
+			<param name="ShoutMsg3" value="1000037" />
+			<param name="ShoutMsg4" value="1000038" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="4679" sp="292" />
@@ -1070,6 +1163,11 @@
 		</collision>
 	</npc>
 	<npc id="691" level="40" type="Monster" name="Red Eye Leader Trakia">
+		<parameters>
+			<param name="ShoutMsg1" value="1000039" />
+			<param name="ShoutMsg3" value="1000040" />
+			<param name="ShoutMsg4" value="1000041" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="5184" sp="335" />
@@ -1145,6 +1243,12 @@
 		</collision>
 	</npc>
 	<npc id="693" level="38" type="Monster" name="Nurka's Messenger">
+		<parameters>
+			<param name="ShoutMsg1" value="1000042" />
+			<param name="ShoutMsg2" value="1000043" />
+			<param name="ShoutMsg3" value="1000044" />
+			<param name="ShoutMsg4" value="1000045" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="4679" sp="292" />
@@ -1219,6 +1323,10 @@
 		</collision>
 	</npc>
 	<npc id="695" level="43" type="Monster" name="Stakato Queen Zyrnna">
+		<parameters>
+			<param name="ShoutMsg1" value="1000046" />
+			<param name="ShoutMsg2" value="1000047" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5991" sp="405" />
@@ -1293,6 +1401,10 @@
 		</collision>
 	</npc>
 	<npc id="697" level="43" type="Monster" name="Titan's Creation, Premo Prime">
+		<parameters>
+			<param name="ShoutMsg1" value="1000048" />
+			<param name="ShoutMsg2" value="1000049" />
+		</parameters>
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="5991" sp="405" />
@@ -1358,6 +1470,11 @@
 		</collision>
 	</npc>
 	<npc id="699" level="58" type="Monster" name="Archon Susceptor">
+		<parameters>
+			<param name="ShoutMsg1" value="1000050" />
+			<param name="ShoutMsg3" value="1000051" />
+			<param name="ShoutMsg4" value="1000052" />
+		</parameters>
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="10899" sp="921" />
@@ -1423,6 +1540,12 @@
 		</collision>
 	</npc>
 	<npc id="701" level="35" type="Monster" name="Eye of Beleth">
+		<parameters>
+			<param name="ShoutMsg1" value="1000053" />
+			<param name="ShoutMsg2" value="1000054" />
+			<param name="ShoutMsg3" value="1000055" />
+			<param name="ShoutMsg4" value="1000056" />
+		</parameters>
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="3969" sp="235" />
@@ -1481,6 +1604,11 @@
 		</collision>
 	</npc>
 	<npc id="703" level="41" type="Monster" name="Adherent of Antharas, Skyla">
+		<parameters>
+			<param name="ShoutMsg1" value="1000057" />
+			<param name="ShoutMsg3" value="1000058" />
+			<param name="ShoutMsg4" value="1000059" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5446" sp="356" />
@@ -1556,6 +1684,12 @@
 		</collision>
 	</npc>
 	<npc id="705" level="43" type="Monster" name="Corsair Captain Kylon">
+		<parameters>
+			<param name="ShoutMsg1" value="1000060" />
+			<param name="ShoutMsg2" value="1000061" />
+			<param name="ShoutMsg3" value="1000062" />
+			<param name="ShoutMsg4" value="1000063" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="5991" sp="405" />
@@ -1627,6 +1761,12 @@
 		</collision>
 	</npc>
 	<npc id="707" level="66" type="Monster" name="Cave Servant Lord Ishka">
+		<parameters>
+			<param name="ShoutMsg1" value="1000064" />
+			<param name="ShoutMsg2" value="1000065" />
+			<param name="ShoutMsg3" value="1000066" />
+			<param name="ShoutMsg4" value="1000067" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="14113" sp="1328" />
@@ -1700,6 +1840,12 @@
 		</collision>
 	</npc>
 	<npc id="709" level="48" type="Monster" name="Scavenger Leader, Rinoket">
+		<parameters>
+			<param name="ShoutMsg1" value="1000068" />
+			<param name="ShoutMsg2" value="1000069" />
+			<param name="ShoutMsg3" value="1000070" />
+			<param name="ShoutMsg4" value="1000071" />
+		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="7465" sp="545" />
@@ -1773,6 +1919,11 @@
 		</collision>
 	</npc>
 	<npc id="711" level="40" type="Monster" name="Necrosentinel Guard">
+		<parameters>
+			<param name="ShoutMsg1" value="1000072" />
+			<param name="ShoutMsg3" value="1000073" />
+			<param name="ShoutMsg4" value="1000074" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="5184" sp="335" />
@@ -1848,6 +1999,11 @@
 		</collision>
 	</npc>
 	<npc id="713" level="42" type="Monster" name="Envoy of Antharas, Nakondas">
+		<parameters>
+			<param name="ShoutMsg1" value="1000075" />
+			<param name="ShoutMsg3" value="1000076" />
+			<param name="ShoutMsg4" value="1000077" />
+		</parameters>
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="5715" sp="381" />
@@ -1923,6 +2079,11 @@
 		</collision>
 	</npc>
 	<npc id="715" level="48" type="Monster" name="Dread Avenger Kraven">
+		<parameters>
+			<param name="ShoutMsg1" value="1000078" />
+			<param name="ShoutMsg3" value="1000079" />
+			<param name="ShoutMsg4" value="1000080" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="7465" sp="545" />
@@ -1997,6 +2158,12 @@
 		</collision>
 	</npc>
 	<npc id="717" level="48" type="Monster" name="Handmaiden of Orfen">
+		<parameters>
+			<param name="ShoutMsg1" value="1000081" />
+			<param name="ShoutMsg2" value="1000082" />
+			<param name="ShoutMsg3" value="1000083" />
+			<param name="ShoutMsg4" value="1000084" />
+		</parameters>
 		<race>BEAST</race>
 		<sex>FEMALE</sex>
 		<acquire exp="7465" sp="545" />
@@ -2062,6 +2229,11 @@
 		</collision>
 	</npc>
 	<npc id="719" level="61" type="Monster" name="Fairy Queen Timiniel">
+		<parameters>
+			<param name="ShoutMsg1" value="1000085" />
+			<param name="ShoutMsg3" value="1000086" />
+			<param name="ShoutMsg4" value="1000087" />
+		</parameters>
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<acquire exp="12056" sp="1061" />
@@ -2130,6 +2302,12 @@
 		</collision>
 	</npc>
 	<npc id="721" level="25" type="Monster" name="Betrayer of Urutu Freki">
+		<parameters>
+			<param name="ShoutMsg1" value="1000088" />
+			<param name="ShoutMsg2" value="1000089" />
+			<param name="ShoutMsg3" value="1000090" />
+			<param name="ShoutMsg4" value="1000091" />
+		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="2213" sp="111" />
@@ -2552,6 +2730,11 @@
 		</collision>
 	</npc>
 	<npc id="740" level="25" type="Monster" name="Rampage Golem Leader, Talos">
+		<parameters>
+			<param name="ShoutMsg1" value="1000096" />
+			<param name="ShoutMsg3" value="1000097" />
+			<param name="ShoutMsg4" value="1000098" />
+		</parameters>
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="2213" sp="111" />

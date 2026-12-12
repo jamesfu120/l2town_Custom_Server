@@ -32,11 +32,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Conquest Flowers AI.<br>
- * Fire Flowers grow only in the central area of Fire Source, while Life Flowers and Power Flowers can be found all over the Fire Area.<br>
- * To collect the Flowers, you will need 1000 HP and 500,000 SP.<br>
- * When you collect the Flowers you might receive the following items with a certain chance: Seed of Fire, Ghost Soul, personal Conquest points, server Conquest points, Fire Source points, Sacred Fire Summon Scroll and Eigis Armor Fragment.<br>
- * When you collect Fire Flowers, you may also receive Divine Flower that is needed to enhance the <Flame Spark> Primordial Fire Source ability.
+ * Handles the AI logic for Conquest Flowers within the Fire Area.<br>
+ * This script manages requirements, rewards, and specific spawning rules for different flower types.<br>
+ * It processes item drops and point gains when a player successfully collects a flower.
  * @author CostyKiller
  */
 public class Flowers extends Script
@@ -61,6 +59,10 @@ public class Flowers extends Script
 	private static final int DIVINE_FIRE = 82615;
 	private static final int DIVINE_FIRE_CHANCE = 15; // 15%
 	
+	/**
+	 * Private constructor for the {@code Flowers} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Flowers()
 	{
 		addStartNpc(FIRE_FLOWER, LIFE_FLOWER, POWER_FLOWER);
@@ -68,6 +70,15 @@ public class Flowers extends Script
 		addTalkId(FIRE_FLOWER, LIFE_FLOWER, POWER_FLOWER);
 	}
 	
+	/**
+	 * Handles events for the Conquest Flowers script.<br>
+	 * This method processes flower collection and displays specific HTML content.<br>
+	 * It checks player requirements, deducts resources, and distributes rewards.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the flower.
+	 * @return The HTML text to be displayed or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,14 +97,16 @@ public class Flowers extends Script
 			}
 			case "collectFlower":
 			{
-				if ((player.getCurrentHp() < REQUIRED_HP) && (player.getSp() < REQUIRED_SP))
+				final double currentHp = player.getCurrentHp();
+				final long sp = player.getSp();
+				if ((currentHp < REQUIRED_HP) && (sp < REQUIRED_SP))
 				{
 					player.sendMessage("You can't collect this flower, the requirements are not met.");
 				}
 				else
 				{
-					player.setCurrentHp(player.getCurrentHp() - REQUIRED_HP);
-					player.setSp(player.getSp() - REQUIRED_SP);
+					player.setCurrentHp(currentHp - REQUIRED_HP);
+					player.setSp(sp - REQUIRED_SP);
 					
 					// Messages
 					SystemMessage sm = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
@@ -104,12 +117,14 @@ public class Flowers extends Script
 					player.sendPacket(sm);
 					player.sendPacket(sm2);
 					npc.onDecay();
-					htmltext = npc.getId() + "-01.html";
+					
+					final int npcId = npc.getId();
+					htmltext = npcId + "-01.html";
 					
 					// Notify to scripts.
 					if (EventDispatcher.getInstance().hasListener(EventType.ON_CONQUEST_FLOWER_COLLECT))
 					{
-						EventDispatcher.getInstance().notifyEventAsync(new OnConquestFlowerCollect(player, npc.getId()));
+						EventDispatcher.getInstance().notifyEventAsync(new OnConquestFlowerCollect(player, npcId));
 					}
 					
 					if (player.isInventoryUnder90(false))
@@ -117,7 +132,7 @@ public class Flowers extends Script
 						final int random = getRandom(100);
 						
 						// Reward only from Fire Flower
-						if ((random < DIVINE_FIRE_CHANCE) && (npc.getId() == FIRE_FLOWER))
+						if ((random < DIVINE_FIRE_CHANCE) && (npcId == FIRE_FLOWER))
 						{
 							giveItems(player, DIVINE_FIRE, 1);
 						}
@@ -151,7 +166,8 @@ public class Flowers extends Script
 						}
 						else
 						{
-							player.getVariables().set(PlayerVariables.CONQUEST_PERSONAL_POINTS, player.getVariables().getLong(PlayerVariables.CONQUEST_PERSONAL_POINTS, 0) + PERSONAL_POINTS_AMOUNT);
+							final PlayerVariables vars = player.getVariables();
+							vars.set(PlayerVariables.CONQUEST_PERSONAL_POINTS, vars.getLong(PlayerVariables.CONQUEST_PERSONAL_POINTS, 0) + PERSONAL_POINTS_AMOUNT);
 							player.sendPacket(SystemMessageId.YOU_HAVE_RECEIVED_PERSONAL_CONQUEST_POINTS);
 						}
 					}
@@ -167,12 +183,24 @@ public class Flowers extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Flowers} script.<br>
+	 * It initializes a new instance of the {@code Flowers} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Flowers();

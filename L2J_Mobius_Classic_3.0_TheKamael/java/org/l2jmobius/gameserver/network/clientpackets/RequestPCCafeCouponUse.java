@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * Format: (ch) S
+ * Handles the client request to use a PC Cafe coupon.<br>
+ * This packet processes the redemption of coupons provided by the cafe system.
  * @author -Wooden-
  */
 public class RequestPCCafeCouponUse extends ClientPacket

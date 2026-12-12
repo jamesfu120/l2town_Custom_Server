@@ -6,14 +6,81 @@
 		<acquire exp="57856472640" sp="52068096" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7869187.652985" hpRegen="9.5" mp="88540.925" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="35327" min="1" max="1" chance="1.79" /> <!-- Helios Shaper Fragment -->
+					<item id="35328" min="1" max="1" chance="1.79" /> <!-- Helios Cutter Fragment -->
+					<item id="35329" min="1" max="1" chance="1.79" /> <!-- Helios Slasher Fragment -->
+					<item id="35330" min="1" max="1" chance="1.79" /> <!-- Helios Avenger Fragment -->
+					<item id="35331" min="1" max="1" chance="1.79" /> <!-- Helios Fighter Fragment -->
+					<item id="35332" min="1" max="1" chance="1.79" /> <!-- Helios Stormer Fragment -->
+					<item id="35333" min="1" max="1" chance="1.79" /> <!-- Helios Thrower Fragment -->
+					<item id="35334" min="1" max="1" chance="1.79" /> <!-- Helios Shooter Fragment -->
+					<item id="35335" min="1" max="1" chance="1.79" /> <!-- Helios Buster Fragment -->
+					<item id="35336" min="1" max="1" chance="1.79" /> <!-- Helios Caster Fragment -->
+					<item id="35337" min="1" max="1" chance="1.79" /> <!-- Helios Retributer Fragment -->
+					<item id="35338" min="1" max="1" chance="4.72" /> <!-- Eternal Helmet Ingredient -->
+					<item id="35339" min="1" max="1" chance="4.72" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="35340" min="1" max="1" chance="4.72" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="35341" min="1" max="1" chance="4.73" /> <!-- Eternal Gauntlet Ingredient -->
+					<item id="35342" min="1" max="1" chance="4.73" /> <!-- Eternal Boot Ingredient -->
+					<item id="35343" min="1" max="1" chance="4.73" /> <!-- Eternal Shield Ingredient -->
+					<item id="35344" min="1" max="1" chance="4.72" /> <!-- Eternal Leather Helmet Ingredient -->
+					<item id="35345" min="1" max="1" chance="4.72" /> <!-- Eternal Leather Armor Ingredient -->
+					<item id="35346" min="1" max="1" chance="4.72" /> <!-- Eternal Leather Legging Ingredient -->
+					<item id="35347" min="1" max="1" chance="4.73" /> <!-- Eternal Leather Glove Ingredient -->
+					<item id="35348" min="1" max="1" chance="4.73" /> <!-- Eternal Leather Boot Ingredient -->
+					<item id="35349" min="1" max="1" chance="4.72" /> <!-- Eternal Circlet Ingredient -->
+					<item id="35350" min="1" max="1" chance="4.72" /> <!-- Eternal Tunic Ingredient -->
+					<item id="35351" min="1" max="1" chance="4.72" /> <!-- Eternal Stocking Ingredient -->
+					<item id="35352" min="1" max="1" chance="4.72" /> <!-- Eternal Glove Ingredient -->
+					<item id="35353" min="1" max="1" chance="4.73" /> <!-- Eternal Shoe Ingredient -->
+					<item id="35354" min="1" max="1" chance="4.73" /> <!-- Eternal Sigil Ingredient -->
+				</group>
+				<group chance="1">
+					<item id="35451" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Shaper (60%) -->
+					<item id="35452" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Cutter (60%) -->
+					<item id="35453" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Slasher (60%) -->
+					<item id="35454" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Avenger (60%) -->
+					<item id="35455" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Fighter (60%) -->
+					<item id="35456" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Stormer (60%) -->
+					<item id="35457" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Thrower (60%) -->
+					<item id="35458" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Shooter (60%) -->
+					<item id="35459" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Buster (60%) -->
+					<item id="35460" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Caster (60%) -->
+					<item id="35461" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Retributer (60%) -->
+					<item id="35462" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="35463" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="35464" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+					<item id="35465" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+					<item id="35466" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Boots (60%) -->
+					<item id="35467" min="1" max="1" chance="4.73" /> <!-- Recipe: Eternal Shield (60%) -->
+					<item id="35468" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+					<item id="35469" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+					<item id="35470" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+					<item id="35471" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+					<item id="35472" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+					<item id="35473" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Circlet (60%) -->
+					<item id="35474" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Tunic (60%) -->
+					<item id="35475" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Stockings (60%) -->
+					<item id="35476" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Gloves (60%) -->
+					<item id="35477" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Shoes (60%) -->
+					<item id="35478" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Sigil (60%) -->
+				</group>
+				<group chance="5">
+					<item id="48586" min="1" max="1" chance="100" /> <!-- Scroll Fragment: Enchant Savior's Mask -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42" />
 			<height normal="136.2" />
@@ -24,67 +91,6 @@
 			<skill id="32416" level="1" /> <!-- Etis van Etina -->
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="48586" min="1" max="1" chance="5.056" /> <!-- Scroll Fragment: Enchant Savior's Mask -->
-				<item id="35341" min="1" max="1" chance="0.75" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="35338" min="1" max="1" chance="0.75" /> <!-- Eternal Helmet Ingredient -->
-				<item id="35339" min="1" max="1" chance="0.75" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="35340" min="1" max="1" chance="0.75" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="35346" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Legging Ingredient -->
-				<item id="35342" min="1" max="1" chance="0.75" /> <!-- Eternal Boot Ingredient -->
-				<item id="35343" min="1" max="1" chance="0.75" /> <!-- Eternal Shield Ingredient -->
-				<item id="35344" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Helmet Ingredient -->
-				<item id="35347" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Glove Ingredient -->
-				<item id="35345" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Armor Ingredient -->
-				<item id="35349" min="1" max="1" chance="0.75" /> <!-- Eternal Circlet Ingredient -->
-				<item id="35350" min="1" max="1" chance="0.75" /> <!-- Eternal Tunic Ingredient -->
-				<item id="35351" min="1" max="1" chance="0.75" /> <!-- Eternal Stocking Ingredient -->
-				<item id="35348" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Boot Ingredient -->
-				<item id="35352" min="1" max="1" chance="0.75" /> <!-- Eternal Glove Ingredient -->
-				<item id="35353" min="1" max="1" chance="0.75" /> <!-- Eternal Shoe Ingredient -->
-				<item id="35354" min="1" max="1" chance="0.75" /> <!-- Eternal Sigil Ingredient -->
-				<item id="35332" min="1" max="1" chance="0.3" /> <!-- Helios Stormer Fragment -->
-				<item id="35327" min="1" max="1" chance="0.3" /> <!-- Helios Shaper Fragment -->
-				<item id="35328" min="1" max="1" chance="0.3" /> <!-- Helios Cutter Fragment -->
-				<item id="35329" min="1" max="1" chance="0.3" /> <!-- Helios Slasher Fragment -->
-				<item id="35330" min="1" max="1" chance="0.3" /> <!-- Helios Avenger Fragment -->
-				<item id="35331" min="1" max="1" chance="0.3" /> <!-- Helios Fighter Fragment -->
-				<item id="35333" min="1" max="1" chance="0.3" /> <!-- Helios Thrower Fragment -->
-				<item id="35334" min="1" max="1" chance="0.3" /> <!-- Helios Shooter Fragment -->
-				<item id="35335" min="1" max="1" chance="0.3" /> <!-- Helios Buster Fragment -->
-				<item id="35336" min="1" max="1" chance="0.3" /> <!-- Helios Caster Fragment -->
-				<item id="35337" min="1" max="1" chance="0.3" /> <!-- Helios Retributer Fragment -->
-				<item id="35470" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Leggings (60%) -->
-				<item id="35469" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Armor (60%) -->
-				<item id="35468" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Helmet (60%) -->
-				<item id="35467" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Shield (60%) -->
-				<item id="35466" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Boots (60%) -->
-				<item id="35471" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Gloves (60%) -->
-				<item id="35472" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Boots (60%) -->
-				<item id="35473" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Circlet (60%) -->
-				<item id="35474" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Tunic (60%) -->
-				<item id="35476" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Gloves (60%) -->
-				<item id="35477" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Shoes (60%) -->
-				<item id="35478" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Sigil (60%) -->
-				<item id="35465" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-				<item id="35475" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Stockings (60%) -->
-				<item id="35464" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Gaiters (60%) -->
-				<item id="35452" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Cutter (60%) -->
-				<item id="35453" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Slasher (60%) -->
-				<item id="35454" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Avenger (60%) -->
-				<item id="35455" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Fighter (60%) -->
-				<item id="35456" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Stormer (60%) -->
-				<item id="35457" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Thrower (60%) -->
-				<item id="35458" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Shooter (60%) -->
-				<item id="35459" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Buster (60%) -->
-				<item id="35460" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Caster (60%) -->
-				<item id="35461" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Retributer (60%) -->
-				<item id="35462" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Helmet (60%) -->
-				<item id="35463" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Breastplate (60%) -->
-				<item id="35451" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Shaper (60%) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26401" level="85" type="Folk" name="Zigatan" title="Raid Boss">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -96,10 +102,73 @@
 				<walk ground="30" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="140000000" max="180000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="45" />
@@ -115,10 +184,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="168000000" max="216000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="59.4" />
@@ -134,10 +266,77 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="210000000" max="270000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="3">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal - Stage 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal - Stage 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal - Stage 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal - Stage 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal - Stage 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="44" />
 			<height normal="78" />
@@ -154,7 +353,7 @@
 				<walk ground="60" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -173,7 +372,7 @@
 				<walk ground="40" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -192,10 +391,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="160000000" max="200000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42.5" />
 			<height normal="82" />
@@ -211,10 +473,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="192000000" max="240000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23.8" />
 			<height normal="68.4" />
@@ -230,10 +555,77 @@
 				<walk ground="34" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="240000000" max="300000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="4">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal - Stage 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal - Stage 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal - Stage 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal - Stage 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal - Stage 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="54" />
 			<height normal="77.5" />
@@ -249,8 +641,8 @@
 				<walk ground="60" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -269,8 +661,8 @@
 				<walk ground="60" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -288,10 +680,73 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="160000000" max="200000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="50" />
@@ -307,10 +762,73 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="192000000" max="240000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="39" />
@@ -326,10 +844,77 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="240000000" max="300000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="4">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal - Stage 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal - Stage 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal - Stage 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal - Stage 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal - Stage 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="54.5" />
@@ -346,8 +931,8 @@
 				<walk ground="60" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -366,8 +951,8 @@
 				<walk ground="60" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -385,10 +970,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="160000000" max="200000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="130" />
 			<height normal="69.8" />
@@ -404,10 +1052,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="192000000" max="240000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="55" />
 			<height normal="84" />
@@ -423,10 +1134,77 @@
 				<walk ground="80" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="240000000" max="300000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="4">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal - Stage 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal - Stage 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal - Stage 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal - Stage 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal - Stage 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22.5" />
 			<height normal="76.5" />
@@ -442,8 +1220,8 @@
 				<walk ground="38" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -462,8 +1240,8 @@
 				<walk ground="45" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -481,10 +1259,73 @@
 				<walk ground="40" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="180000000" max="220000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="32" />
 			<height normal="51" />
@@ -500,10 +1341,73 @@
 				<walk ground="55" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="216000000" max="264000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal - Stage 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal - Stage 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal - Stage 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal - Stage 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal - Stage 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="45.5" />
@@ -519,10 +1423,77 @@
 				<walk ground="55" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="270000000" max="330000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="5">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal - Stage 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal - Stage 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal - Stage 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal - Stage 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal - Stage 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal - Stage 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal - Stage 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal - Stage 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal - Stage 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal - Stage 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal - Stage 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal - Stage 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal - Stage 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal - Stage 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal - Stage 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="32" />
 			<height normal="50.5" />
@@ -538,8 +1509,8 @@
 				<walk ground="55" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -558,8 +1529,8 @@
 				<walk ground="55" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -577,8 +1548,8 @@
 				<walk ground="54" />
 				<run ground="40" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>

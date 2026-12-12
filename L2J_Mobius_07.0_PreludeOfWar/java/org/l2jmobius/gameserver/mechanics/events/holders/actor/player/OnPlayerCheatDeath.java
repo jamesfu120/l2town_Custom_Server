@@ -25,22 +25,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} experiences a cheat death.<br>
+ * It allows the system to handle specific logic related to this occurrence.
  * @author Mobius
  */
 public class OnPlayerCheatDeath implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerCheatDeath} event.<br>
+	 * It stores the specific {@code Player} who triggered the cheat death.
+	 * @param player The {@code Player} object associated with this event.
+	 */
 	public OnPlayerCheatDeath(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the cheat death.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -37,6 +37,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39464" level="1" /> <!-- Anniversary Mini Cake -->
 		</skills>
@@ -63,6 +64,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39461" level="1" /> <!-- Anniversary Firecracker -->
 		</skills>
@@ -557,6 +559,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39474" level="1" /> <!-- Freya's Summoning Stick -->
 		</skills>
@@ -960,6 +963,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80665" name="Abyssal Invitation" type="EtcItem">
 		<!-- An invitation obtained after defeating the Tanta Lizardmen Guard. Take it to Batracos and you can enter an area where Tanta Seer Uguros lurks. -->
@@ -971,6 +975,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80666" name="Fried Fish" additionalName="P. Atk." type="EtcItem">
 		<!-- For 10 min., P. Atk. +4%. Effects of different fish dishes do not stack. -->
@@ -979,6 +984,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39209" level="1" /> <!-- Fried Fish -->
 		</skills>
@@ -990,6 +996,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39210" level="1" /> <!-- Steamed Fish -->
 		</skills>
@@ -1001,6 +1008,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39211" level="1" /> <!-- Grilled Fish -->
 		</skills>
@@ -1012,6 +1020,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39212" level="1" /> <!-- Braised Fish -->
 		</skills>
@@ -1115,6 +1124,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39480" level="1" /> <!-- Scroll of Escape: Tarti -->
 		</skills>
@@ -1130,6 +1140,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39481" level="1" /> <!-- Scroll of Escape: Silvan -->
 		</skills>
@@ -1145,6 +1156,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39482" level="1" /> <!-- Scroll of Escape: Kallesin -->
 		</skills>
@@ -1160,6 +1172,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39483" level="1" /> <!-- Scroll of Escape: Zenath -->
 		</skills>
@@ -1175,6 +1188,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39484" level="1" /> <!-- Scroll of Escape: Pio -->
 		</skills>
@@ -1190,6 +1204,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39485" level="1" /> <!-- Scroll of Escape: Reclous -->
 		</skills>

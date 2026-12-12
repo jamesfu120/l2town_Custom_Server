@@ -26,17 +26,34 @@ import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if the actor is currently wielding a two-handed weapon.<br>
+ * This condition ensures that specific mechanics only trigger when a {@code Skill} requires a two-handed item.
  * @author Mobius
  */
 public class ConditionUsingTwoHandWeapon extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new condition for using two-handed weapons.<br>
+	 * This constructor sets the required state for the weapon type.
+	 * @param value The boolean value to determine if the condition is met.
+	 */
 	public ConditionUsingTwoHandWeapon(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the target is using a two-handed weapon.<br>
+	 * This method validates the {@code effected} creature and their active weapon.<br>
+	 * It returns {@code true} or {@code false} based on the condition value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

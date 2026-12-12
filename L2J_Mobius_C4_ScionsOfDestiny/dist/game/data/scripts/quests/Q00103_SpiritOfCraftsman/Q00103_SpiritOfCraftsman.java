@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Spirit of Craftsman (103)
+ */
 public class Q00103_SpiritOfCraftsman extends Quest
 {
 	// NPCs
@@ -78,7 +81,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30307-05.htm"))
+		if (event.equals("30307-05.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 11))
 		{
 			st.startQuest();
 			giveItems(player, KARROD_LETTER, 1);
@@ -125,7 +128,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						else if (cond == 8)
 						{
 							htmltext = "30307-07.htm";
-							takeItems(player, STEELBENDER_HEAD, 1);
+							takeItems(player, STEELBENDER_HEAD, -1);
 							giveItems(player, BLOODSABER, 1);
 							rewardItems(player, LESSER_HEALING_POT, 100);
 							
@@ -176,7 +179,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						{
 							htmltext = "30132-01.htm";
 							st.setCond(2, true);
-							takeItems(player, KARROD_LETTER, 1);
+							takeItems(player, KARROD_LETTER, -1);
 							giveItems(player, CECKTINON_VOUCHER_1, 1);
 						}
 						else if ((cond > 1) && (cond < 5))
@@ -187,7 +190,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						{
 							htmltext = "30132-03.htm";
 							st.setCond(6, true);
-							takeItems(player, SOUL_CATCHER, 1);
+							takeItems(player, SOUL_CATCHER, -1);
 							giveItems(player, PRESERVING_OIL, 1);
 						}
 						else if (cond == 6)
@@ -198,7 +201,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						{
 							htmltext = "30132-05.htm";
 							st.setCond(8, true);
-							takeItems(player, ZOMBIE_HEAD, 1);
+							takeItems(player, ZOMBIE_HEAD, -1);
 							giveItems(player, STEELBENDER_HEAD, 1);
 						}
 						else if (cond == 8)
@@ -213,7 +216,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						{
 							htmltext = "30144-01.htm";
 							st.setCond(3, true);
-							takeItems(player, CECKTINON_VOUCHER_1, 1);
+							takeItems(player, CECKTINON_VOUCHER_1, -1);
 							giveItems(player, CECKTINON_VOUCHER_2, 1);
 						}
 						else if (cond == 3)
@@ -224,7 +227,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						{
 							htmltext = "30144-03.htm";
 							st.setCond(5, true);
-							takeItems(player, CECKTINON_VOUCHER_2, 1);
+							takeItems(player, CECKTINON_VOUCHER_2, -1);
 							takeItems(player, BONE_FRAGMENT, 10);
 							giveItems(player, SOUL_CATCHER, 1);
 						}

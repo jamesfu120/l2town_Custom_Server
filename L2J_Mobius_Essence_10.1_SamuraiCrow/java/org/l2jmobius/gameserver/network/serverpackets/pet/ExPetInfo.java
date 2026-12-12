@@ -32,12 +32,14 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.NpcInfoType;
-import org.l2jmobius.gameserver.network.serverpackets.AbstractMaskPacket;
+import org.l2jmobius.gameserver.network.serverpackets.AbstractComponentPacket;
 
 /**
+ * This packet provides detailed information about an extended pet to the client.<br>
+ * It contains data such as appearance, team, and other specific attributes of a {@code Summon}.
  * @author Mobius
  */
-public class ExPetInfo extends AbstractMaskPacket<NpcInfoType>
+public class ExPetInfo extends AbstractComponentPacket<NpcInfoType>
 {
 	private final Summon _summon;
 	private final Player _attacker;
@@ -62,6 +64,13 @@ public class ExPetInfo extends AbstractMaskPacket<NpcInfoType>
 	private final String _title;
 	private final Set<AbnormalVisualEffect> _abnormalVisualEffects;
 	
+	/**
+	 * Constructs a new {@code ExPetInfo} packet for a specific summon.<br>
+	 * This method initializes the pet data and determines which components to include based on the summon's state.
+	 * @param summon The {@code Summon} entity to provide information for.
+	 * @param attacker The {@code Player} who is attacking, or {@code null}.
+	 * @param value An integer value associated with this packet.
+	 */
 	public ExPetInfo(Summon summon, Player attacker, int value)
 	{
 		_summon = summon;
@@ -105,32 +114,35 @@ public class ExPetInfo extends AbstractMaskPacket<NpcInfoType>
 			addComponentType(NpcInfoType.TEAM);
 		}
 		
-		if (summon.isInsideZone(ZoneId.WATER) || summon.isFlying())
+		final boolean isFlying = summon.isFlying();
+		if (summon.isInsideZone(ZoneId.WATER) || isFlying)
 		{
 			addComponentType(NpcInfoType.SWIM_OR_FLY);
 		}
 		
-		if (summon.isFlying())
+		if (isFlying)
 		{
 			addComponentType(NpcInfoType.FLYING);
 		}
 		
-		if (summon.getMaxHp() > 0)
+		final long maxHp = summon.getMaxHp();
+		if (maxHp > 0)
 		{
 			addComponentType(NpcInfoType.MAX_HP);
 		}
 		
-		if (summon.getMaxMp() > 0)
+		final int maxMp = summon.getMaxMp();
+		if (maxMp > 0)
 		{
 			addComponentType(NpcInfoType.MAX_MP);
 		}
 		
-		if (summon.getCurrentHp() <= summon.getMaxHp())
+		if (summon.getCurrentHp() <= maxHp)
 		{
 			addComponentType(NpcInfoType.CURRENT_HP);
 		}
 		
-		if (summon.getCurrentMp() <= summon.getMaxMp())
+		if (summon.getCurrentMp() <= maxMp)
 		{
 			addComponentType(NpcInfoType.CURRENT_MP);
 		}
@@ -196,18 +208,35 @@ public class ExPetInfo extends AbstractMaskPacket<NpcInfoType>
 		}
 	}
 	
+	/**
+	 * Retrieves the bitmask array for this packet.<br>
+	 * This array defines how different components are structured.
+	 * @return a {@code byte[]} containing the mask values.
+	 */
 	@Override
 	protected byte[] getMasks()
 	{
 		return _masks;
 	}
 	
+	/**
+	 * This method is called when a new mask is added to the packet.<br>
+	 * It updates the block size based on the provided {@code NpcInfoType}.
+	 * @param component The type of NPC information being processed.
+	 */
 	@Override
-	protected void onNewMaskAdded(NpcInfoType component)
+	protected void onComponentAdded(NpcInfoType component)
 	{
 		calcBlockSize(_summon, component);
 	}
 	
+	/**
+	 * Calculates the required buffer size for a specific {@code NpcInfoType}.<br>
+	 * It updates either {@code _initSize} or {@code _blockSize} based on the type.<br>
+	 * This method accounts for variable lengths like names and titles.
+	 * @param summon The {@code Summon} entity being processed.
+	 * @param type The specific {@code NpcInfoType} to calculate for.
+	 */
 	private void calcBlockSize(Summon summon, NpcInfoType type)
 	{
 		switch (type)

@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to check for special probabilities in the Aden Laboratory.<br>
+ * This packet allows the server to process specific loot or event chances defined in {@code AdenLaboratoryConfig}.
  * @author SaltyMike
  */
 public class RequestAdenLabSpecialProbability extends ClientPacket

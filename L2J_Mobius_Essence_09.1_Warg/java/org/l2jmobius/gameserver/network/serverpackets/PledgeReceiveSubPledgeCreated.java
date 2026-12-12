@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a new {@code SubPledge} is created within a {@code Clan}.<br>
+ * It informs the player that a new sub-pledge has been successfully initialized.
  * @author -Wooden-
  */
 public class PledgeReceiveSubPledgeCreated extends ServerPacket
@@ -31,6 +33,12 @@ public class PledgeReceiveSubPledgeCreated extends ServerPacket
 	private final SubPledge _subPledge;
 	private final Clan _clan;
 	
+	/**
+	 * This packet is sent to the client when a new {@code SubPledge} is created.<br>
+	 * It contains information about the new pledge and its parent {@code Clan}.
+	 * @param subPledge The newly created {@code SubPledge} object.
+	 * @param clan The {@code Clan} that owns the new pledge.
+	 */
 	public PledgeReceiveSubPledgeCreated(SubPledge subPledge, Clan clan)
 	{
 		_subPledge = subPledge;
@@ -47,6 +55,12 @@ public class PledgeReceiveSubPledgeCreated extends ServerPacket
 		buffer.writeString(getLeaderName());
 	}
 	
+	/**
+	 * Retrieves the name of the leader for the current {@code SubPledge}.<br>
+	 * It returns an empty string if the leader is missing or invalid.<br>
+	 * A warning is logged if a valid ID exists but no member is found.
+	 * @return The name of the leader as a {@code String}.
+	 */
 	private String getLeaderName()
 	{
 		final int LeaderId = _subPledge.getLeaderId();

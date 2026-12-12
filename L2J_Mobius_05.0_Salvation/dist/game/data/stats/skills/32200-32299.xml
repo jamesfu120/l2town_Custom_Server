@@ -1073,9 +1073,18 @@
 		<!-- Restores 5% HP. -->
 		<icon>icon.skill10285</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<effectPoint>687</effectPoint>
 		<isMagic>4</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>105</magicLevel>
 		<reuseDelay>300000</reuseDelay>
+		<effects>
+			<effect name="HealPercent">
+				<power>5</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="32263" toLevel="1" name="Tauti P. Def. Boost">
 		<!-- Tauti has increased its P. Def to maximum to reduce Damage Received to10 for 15 seconds. -->

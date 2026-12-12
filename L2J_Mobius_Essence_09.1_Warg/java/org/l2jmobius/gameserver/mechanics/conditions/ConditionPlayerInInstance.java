@@ -21,17 +21,34 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a player is currently inside an instance.<br>
+ * This condition returns {@code true} if the actor is within a specific instance zone.
  * @author Sdw
  */
 public class ConditionPlayerInInstance extends Condition
 {
 	public boolean _inInstance;
 	
+	/**
+	 * Creates a new {@code ConditionPlayerInInstance} object.<br>
+	 * This constructor sets the instance status for the condition.
+	 * @param inInstance The boolean value indicating if the player is inside an instance.
+	 */
 	public ConditionPlayerInInstance(boolean inInstance)
 	{
 		_inInstance = inInstance;
 	}
 	
+	/**
+	 * Checks if the condition is met based on whether the player is in an instance.<br>
+	 * This method returns {@code false} if the {@code effector} is not a player.<br>
+	 * It compares the current instance status against the required state.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is satisfied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

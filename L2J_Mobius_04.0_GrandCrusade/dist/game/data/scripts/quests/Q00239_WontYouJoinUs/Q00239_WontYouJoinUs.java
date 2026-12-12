@@ -79,6 +79,11 @@ public class Q00239_WontYouJoinUs extends Quest
 			}
 			case "32643-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -111,7 +116,7 @@ public class Q00239_WontYouJoinUs extends Quest
 					giveItems(partyMember, DESTROYED_MACHINE_PIECE, 1);
 				}
 				
-				if (getQuestItemsCount(partyMember, DESTROYED_MACHINE_PIECE) == DESTROYED_MACHINE_PIECE_NEEDED)
+				if (getQuestItemsCount(partyMember, DESTROYED_MACHINE_PIECE) >= DESTROYED_MACHINE_PIECE_NEEDED)
 				{
 					qs.setCond(2, true);
 				}
@@ -132,7 +137,7 @@ public class Q00239_WontYouJoinUs extends Quest
 					giveItems(partyMember, ENCHANTED_GOLEM_FRAGMENT, 1);
 				}
 				
-				if (getQuestItemsCount(partyMember, ENCHANTED_GOLEM_FRAGMENT) == ENCHANTED_GOLEM_FRAGMENT_NEEDED)
+				if (getQuestItemsCount(partyMember, ENCHANTED_GOLEM_FRAGMENT) >= ENCHANTED_GOLEM_FRAGMENT_NEEDED)
 				{
 					qs.setCond(4, true);
 				}
@@ -186,7 +191,7 @@ public class Q00239_WontYouJoinUs extends Quest
 					}
 					case 2:
 					{
-						if (getQuestItemsCount(player, DESTROYED_MACHINE_PIECE) == DESTROYED_MACHINE_PIECE_NEEDED)
+						if (getQuestItemsCount(player, DESTROYED_MACHINE_PIECE) >= DESTROYED_MACHINE_PIECE_NEEDED)
 						{
 							htmltext = "32643-06.html";
 							takeItems(player, DESTROYED_MACHINE_PIECE, -1);
@@ -200,7 +205,7 @@ public class Q00239_WontYouJoinUs extends Quest
 					}
 					case 4:
 					{
-						if (getQuestItemsCount(player, ENCHANTED_GOLEM_FRAGMENT) == ENCHANTED_GOLEM_FRAGMENT_NEEDED)
+						if (getQuestItemsCount(player, ENCHANTED_GOLEM_FRAGMENT) >= ENCHANTED_GOLEM_FRAGMENT_NEEDED)
 						{
 							htmltext = "32643-10.html";
 							giveAdena(player, 283346, true);

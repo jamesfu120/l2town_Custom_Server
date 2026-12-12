@@ -28,6 +28,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the bypass command for requesting help from other players.<br>
+ * It processes player input to facilitate interaction between characters.<br>
+ * This class implements {@code IBypassHandler} to manage specific NPC-related bypass logic.
+ */
 public class PlayerHelp implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -35,6 +40,14 @@ public class PlayerHelp implements IBypassHandler
 		"player_help"
 	};
 	
+	/**
+	 * Processes a specific command sent by a {@code Player}.<br>
+	 * It sends an HTML help message to the player based on the provided path.
+	 * @param command The full command string received from the client.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @param target The {@code Creature} being targeted, if any.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -75,6 +88,11 @@ public class PlayerHelp implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} objects containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

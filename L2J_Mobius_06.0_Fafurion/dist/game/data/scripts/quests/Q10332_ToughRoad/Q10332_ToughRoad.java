@@ -23,7 +23,6 @@ package quests.Q10332_ToughRoad;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -50,13 +49,17 @@ public class Q10332_ToughRoad extends Quest
 	private static final int ZONE_ID = 12016;
 	private static final String MOVIE_VAR = "Q10332_MOVIE";
 	
+	// Rewards
+	private static final int EXP_REWARD = 50700;
+	private static final int SP_REWARD = 20;
+	private static final int ADENA_REWARD = 70000;
+	
 	public Q10332_ToughRoad()
 	{
 		super(10332);
 		addStartNpc(KAKAI);
 		addTalkId(KAKAI, BATHIS);
 		addEnterZoneId(ZONE_ID);
-		addCondNotRace(Race.ERTHEIA, "30565-05.html");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "30565-04.html");
 		addCondCompletedQuest(Q10331_StartOfFate.class.getSimpleName(), "30565-04.html");
 	}
@@ -67,11 +70,6 @@ public class Q10332_ToughRoad extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			if (event.equals("SCREEN_MSG"))
-			{
-				showOnScreenMsg(player, NpcStringId.PA_AGRIO_LORD_KAKAI_IS_CALLING_FOR_YOU, ExShowScreenMessage.TOP_CENTER, 10000);
-			}
-			
 			return null;
 		}
 		
@@ -85,7 +83,14 @@ public class Q10332_ToughRoad extends Quest
 			}
 			case "30565-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
@@ -93,7 +98,8 @@ public class Q10332_ToughRoad extends Quest
 			{
 				if (qs.isCond(1))
 				{
-					addExpAndSp(player, 42250, 20);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					player.getVariables().remove(MOVIE_VAR);
 					htmltext = event;
@@ -103,6 +109,18 @@ public class Q10332_ToughRoad extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			if (event.equals("SCREEN_MSG"))
+			{
+				showOnScreenMsg(player, NpcStringId.PA_AGRIO_LORD_KAKAI_IS_CALLING_FOR_YOU, ExShowScreenMessage.TOP_CENTER, 10000);
+			}
+		}
 	}
 	
 	@Override
@@ -158,7 +176,7 @@ public class Q10332_ToughRoad extends Quest
 			{
 				player.getVariables().set(MOVIE_VAR, true);
 				playMovie(player, Movie.SI_ILLUSION_04_QUE);
-				startQuestTimer("SCREEN_MSG", 11000, null, player);
+				startScriptTimer("SCREEN_MSG", 11000, player);
 			}
 		}
 	}

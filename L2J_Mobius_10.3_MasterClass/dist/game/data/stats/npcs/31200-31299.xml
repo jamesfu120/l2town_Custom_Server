@@ -2799,7 +2799,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="31269" level="70" type="VillageMaster" name="Mona" title="Warehouse Chief">
+	<npc id="31269" level="70" type="Folk" name="Mona" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -2924,7 +2924,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="31272" level="70" type="VillageMaster" name="Noel" title="Head Blacksmith">
+	<npc id="31272" level="70" type="Folk" name="Noel" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -3091,7 +3091,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="31276" level="70" type="VillageMaster" name="Bernhard" title="Grand Master">
+	<npc id="31276" level="70" type="Folk" name="Bernhard" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="63" />
@@ -3218,7 +3218,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="31279" level="70" type="VillageMaster" name="Gregory" title="High Priest">
+	<npc id="31279" level="70" type="Folk" name="Gregory" title="High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -3472,7 +3472,7 @@
 			<height normal="22.1" />
 		</collision>
 	</npc>
-	<npc id="31285" level="70" type="VillageMaster" name="Samael" title="Grand Master">
+	<npc id="31285" level="70" type="Folk" name="Samael" title="Grand Master">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="180" />
@@ -3600,7 +3600,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="31288" level="70" type="VillageMaster" name="Aklan" title="High Prefect">
+	<npc id="31288" level="70" type="Folk" name="Aklan" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />

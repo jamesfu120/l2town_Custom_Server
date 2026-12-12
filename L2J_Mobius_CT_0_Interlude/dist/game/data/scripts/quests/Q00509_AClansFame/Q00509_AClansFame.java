@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * A Clan's Fame (509)
+ */
 public class Q00509_AClansFame extends Quest
 {
 	// NPCs
@@ -44,6 +47,7 @@ public class Q00509_AClansFame extends Quest
 	private static final int PLAGUE_GOLEM = 25523;
 	private static final int DEMONS_AGENT_FALSTON = 25322;
 	private static final int QUEEN_SHYEED = 25514;
+	private static final int FLAMESTONE_GIANT = 25524;
 	
 	// Items
 	private static final int DAIMONS_EYES = 8489;
@@ -51,16 +55,18 @@ public class Q00509_AClansFame extends Quest
 	private static final int NUCLEUS_OF_LESSER_GOLEM = 8491;
 	private static final int FALSTON_FANG = 8492;
 	private static final int SHAIDS_TALON = 8493;
+	private static final int NUCLEUS_OF_FLAMESTONE_GIANT = 8494;
 	
-	// Reward list (itemId, minClanPoints, maxClanPoints)
+	// Reward list (raidId, itemId, clanPoints)
 	private static final int[][] REWARD_LIST =
 	{
 		// @formatter:off
-		{DAIMON_THE_WHITE_EYED, DAIMONS_EYES, 180, 215},
-		{HESTIA_GUARDIAN_DEITY, HESTIAS_FAIRY_STONE, 430, 465},
-		{PLAGUE_GOLEM, NUCLEUS_OF_LESSER_GOLEM, 380, 415},
-		{DEMONS_AGENT_FALSTON, FALSTON_FANG, 220, 255},
-		{QUEEN_SHYEED, SHAIDS_TALON, 130, 165}
+		{DAIMON_THE_WHITE_EYED, DAIMONS_EYES, 300},
+		{HESTIA_GUARDIAN_DEITY, HESTIAS_FAIRY_STONE, 300},
+		{PLAGUE_GOLEM, NUCLEUS_OF_LESSER_GOLEM, 250},
+		{DEMONS_AGENT_FALSTON, FALSTON_FANG, 200},
+		{QUEEN_SHYEED, SHAIDS_TALON, 300},
+		{FLAMESTONE_GIANT, NUCLEUS_OF_FLAMESTONE_GIANT, 250}
 	};
 	
 	// Radar
@@ -70,17 +76,18 @@ public class Q00509_AClansFame extends Quest
 		{134672, -115600, -1216},
 		{170000, -59900, -3848},
 		{93296, -75104, -1824},
-		{79635, -55612, -5980}
+		{79635, -55612, -5980},
+		{144218, -5816, -4722}
 		// @formatter:on
 	};
 	
 	public Q00509_AClansFame()
 	{
 		super(509, "The Clan's Prestige");
-		registerQuestItems(DAIMONS_EYES, HESTIAS_FAIRY_STONE, NUCLEUS_OF_LESSER_GOLEM, FALSTON_FANG, SHAIDS_TALON);
+		registerQuestItems(DAIMONS_EYES, HESTIAS_FAIRY_STONE, NUCLEUS_OF_LESSER_GOLEM, FALSTON_FANG, SHAIDS_TALON, NUCLEUS_OF_FLAMESTONE_GIANT);
 		addStartNpc(VALDIS);
 		addTalkId(VALDIS);
-		addKillId(DAIMON_THE_WHITE_EYED, HESTIA_GUARDIAN_DEITY, PLAGUE_GOLEM, DEMONS_AGENT_FALSTON, QUEEN_SHYEED);
+		addKillId(DAIMON_THE_WHITE_EYED, HESTIA_GUARDIAN_DEITY, PLAGUE_GOLEM, DEMONS_AGENT_FALSTON, QUEEN_SHYEED, FLAMESTONE_GIANT);
 	}
 	
 	@Override
@@ -93,7 +100,7 @@ public class Q00509_AClansFame extends Quest
 			return htmltext;
 		}
 		
-		if (StringUtil.isNumeric(event))
+		if (StringUtil.isNumeric(event) && player.isClanLeader() && (player.getClan().getLevel() >= 6) && (Integer.parseInt(event) >= 1) && (Integer.parseInt(event) <= REWARD_LIST.length))
 		{
 			final int evt = Integer.parseInt(event);
 			st.set("raid", event);
@@ -109,7 +116,7 @@ public class Q00509_AClansFame extends Quest
 			
 			st.startQuest();
 		}
-		else if (event.equals("31331-6.htm"))
+		else if (event.equals("31331-7.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -152,7 +159,6 @@ public class Q00509_AClansFame extends Quest
 				{
 					final int item = REWARD_LIST[raid - 1][1];
 					final int count = getQuestItemsCount(player, item);
-					final int reward = getRandom(REWARD_LIST[raid - 1][2], REWARD_LIST[raid - 1][3]);
 					if (count == 0)
 					{
 						htmltext = "31331-" + raid + "a.htm";
@@ -161,6 +167,7 @@ public class Q00509_AClansFame extends Quest
 					{
 						htmltext = "31331-" + raid + "b.htm";
 						takeItems(player, item, 1);
+						final int reward = REWARD_LIST[raid - 1][2];
 						clan.addReputationScore(reward);
 						player.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_SUCCESSFULLY_COMPLETED_A_CLAN_QUEST_S1_POINTS_HAVE_BEEN_ADDED_TO_YOUR_CLAN_S_REPUTATION_SCORE).addInt(reward));
 						clan.broadcastToOnlineMembers(new PledgeShowInfoUpdate(clan));

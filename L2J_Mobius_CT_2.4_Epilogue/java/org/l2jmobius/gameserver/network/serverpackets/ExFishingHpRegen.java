@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the health regeneration logic for players while fishing.<br>
+ * It informs the client about specific {@code hp} recovery values during the fishing action.
  * @author -Wooden-
  */
 public class ExFishingHpRegen extends ServerPacket
@@ -35,6 +37,18 @@ public class ExFishingHpRegen extends ServerPacket
 	private final int _penalty;
 	private final int _hpBarColor;
 	
+	/**
+	 * This constructor initializes the {@code ExFishingHpRegen} packet.<br>
+	 * It sets all necessary data for a fishing health regeneration event.
+	 * @param creature The {@code Creature} affected by the regeneration.
+	 * @param time The duration of the effect.
+	 * @param fishHP The amount of health to restore.
+	 * @param hpMode The mode used for health calculation.
+	 * @param goodUse A value representing a successful action.
+	 * @param anim The animation ID to play.
+	 * @param penalty The penalty value applied.
+	 * @param hpBarColor The color code for the health bar.
+	 */
 	public ExFishingHpRegen(Creature creature, int time, int fishHP, int hpMode, int goodUse, int anim, int penalty, int hpBarColor)
 	{
 		_creature = creature;

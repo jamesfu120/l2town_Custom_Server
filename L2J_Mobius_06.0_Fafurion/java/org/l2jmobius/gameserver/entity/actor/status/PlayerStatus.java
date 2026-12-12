@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerCheatDeath;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
+import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
@@ -43,15 +45,29 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Represents the status and state information for a {@code Player} entity.<br>
+ * This class handles player-specific mechanics such as stats, buffs, and active states.
+ */
 public class PlayerStatus extends PlayableStatus
 {
 	private double _currentCp = 0; // Current CP of the Player
 	
+	/**
+	 * Creates a new {@code PlayerStatus} instance for a specific player.<br>
+	 * This constructor initializes the status using the provided {@code Player} object.
+	 * @param player The {@code Player} to associate with this status.
+	 */
 	public PlayerStatus(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Reduces the current CP of the player.<br>
+	 * If the reduction amount exceeds the current CP, it sets the CP to 0.
+	 * @param value The amount of CP to subtract.
+	 */
 	@Override
 	public void reduceCp(int value)
 	{
@@ -65,18 +81,45 @@ public class PlayerStatus extends PlayableStatus
 		}
 	}
 	
+	/**
+	 * Reduces the current health of the player.<br>
+	 * This method handles basic damage calculation and updates the status.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} that dealt the damage.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker)
 	{
 		reduceHp(value, attacker, true, false, false, false);
 	}
 	
+	/**
+	 * Reduces the health points of the entity.<br>
+	 * This method handles various damage types and states.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} that caused the damage.
+	 * @param awake Whether the target is currently awake.
+	 * @param isDOT Whether the damage comes from a Damage Over Time effect.
+	 * @param isHPConsumption Whether the reduction is due to HP consumption.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker, boolean awake, boolean isDOT, boolean isHPConsumption)
 	{
 		reduceHp(value, attacker, awake, isDOT, isHPConsumption, false);
 	}
 	
+	/**
+	 * Reduces the current HP of the player based on the provided value.<br>
+	 * This method handles complex logic including damage transfer to summons, mana shields, and CP consumption.<br>
+	 * It also manages status effects like stun breaks and standing up from sitting positions.<br>
+	 * If the HP reaches zero, it triggers death mechanics or duel defeat conditions.
+	 * @param value The amount of damage to apply.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param awake Whether the player is currently awake.
+	 * @param isDOT Whether the damage is from a Damage Over Time effect.
+	 * @param isHPConsumption Whether the HP reduction is due to consumption rather than direct damage.
+	 * @param ignoreCP Whether to skip the CP (Charm Points) protection check.
+	 */
 	public void reduceHp(double value, Creature attacker, boolean awake, boolean isDOT, boolean isHPConsumption, boolean ignoreCP)
 	{
 		final Player player = getActiveChar();
@@ -131,6 +174,17 @@ public class PlayerStatus extends PlayableStatus
 				{
 					player.getEffectList().stopEffects(AbnormalType.REAL_TARGET);
 				}
+				
+				// Engraving the holy relic restarts when the clan leader is attacked.
+				if ((attacker != null) && (attacker != player))
+				{
+					final SkillCaster sealOfRuler = player.getSkillCaster(caster -> caster.getSkill().getId() == CommonSkill.SEAL_OF_RULER.getId());
+					if (sealOfRuler != null)
+					{
+						sealOfRuler.stopCasting(true);
+						player.sendPacket(SystemMessageId.YOUR_CASTING_HAS_BEEN_INTERRUPTED);
+					}
+				}
 			}
 		}
 		
@@ -166,6 +220,11 @@ public class PlayerStatus extends PlayableStatus
 					}
 				}
 			}
+			else if (player.isInDuel())
+			{
+				// Cancel duel if player got hit by an NPC.
+				player.setDuelState(Duel.DUELSTATE_INTERRUPTED);
+			}
 			
 			// Check and calculate transfered damage.
 			final PlayerStat stat = player.getStat();
@@ -174,9 +233,8 @@ public class PlayerStatus extends PlayableStatus
 			{
 				tDmg = ((int) amount * (int) stat.getValue(Stat.TRANSFER_DAMAGE_SUMMON_PERCENT, 0)) / 100;
 				
-				// Only transfer dmg up to current HP, it should not be killed.
-				tDmg = Math.min((int) summon.getCurrentHp() - 1, tDmg);
-				if (tDmg > 0)
+				// A share the servitor cannot take without dying goes fully to the summoner.
+				if ((tDmg > 0) && (tDmg < summon.getCurrentHp()))
 				{
 					// The share is already final, the damage taken modifiers of reduceCurrentHp would push it past the cap and kill the servitor.
 					summon.getStatus().reduceHp(tDmg, attacker);
@@ -345,18 +403,35 @@ public class PlayerStatus extends PlayableStatus
 		}
 	}
 	
+	/**
+	 * Retrieves the current CP value of the player.<br>
+	 * This method returns the {@code double} value stored in {@code _currentCp}.
+	 * @return The current CP amount.
+	 */
 	@Override
 	public double getCurrentCp()
 	{
 		return _currentCp;
 	}
 	
+	/**
+	 * Updates the current CP of the player.<br>
+	 * This method sets the value to {@code newCp}.
+	 * @param newCp The new CP value to set.
+	 */
 	@Override
 	public void setCurrentCp(double newCp)
 	{
 		setCurrentCp(newCp, true);
 	}
 	
+	/**
+	 * Sets the current CP value for the player.<br>
+	 * This method updates the internal CP and manages regeneration flags.<br>
+	 * It also handles broadcasting the status update to other players if requested.
+	 * @param value The new CP value to set.
+	 * @param broadcastPacket Whether to send a status update packet to other players.
+	 */
 	@Override
 	public void setCurrentCp(double value, boolean broadcastPacket)
 	{
@@ -403,6 +478,12 @@ public class PlayerStatus extends PlayableStatus
 		}
 	}
 	
+	/**
+	 * Updates the current status of the player based on regeneration rates.<br>
+	 * This method checks if {@code CP}, {@code HP}, and {@code MP} are below their maximum recoverable limits.<br>
+	 * It adds the appropriate regeneration values to each stat if they are not full.<br>
+	 * Finally, it broadcasts the updated status to the client.
+	 */
 	@Override
 	protected void doRegeneration()
 	{
@@ -416,20 +497,27 @@ public class PlayerStatus extends PlayableStatus
 		}
 		
 		// Modify the current HP of the Creature and broadcast Server->Client packet StatusUpdate.
-		if (getCurrentHp() < stat.getMaxRecoverableHp())
+		final double currentHp = getCurrentHp();
+		if (currentHp < stat.getMaxRecoverableHp())
 		{
-			setCurrentHp(getCurrentHp() + stat.getValue(Stat.REGENERATE_HP_RATE), false);
+			setCurrentHp(currentHp + stat.getValue(Stat.REGENERATE_HP_RATE), false);
 		}
 		
 		// Modify the current MP of the Creature and broadcast Server->Client packet StatusUpdate.
-		if (getCurrentMp() < stat.getMaxRecoverableMp())
+		final double currentMp = getCurrentMp();
+		if (currentMp < stat.getMaxRecoverableMp())
 		{
-			setCurrentMp(getCurrentMp() + stat.getValue(Stat.REGENERATE_MP_RATE), false);
+			setCurrentMp(currentMp + stat.getValue(Stat.REGENERATE_MP_RATE), false);
 		}
 		
 		player.broadcastStatusUpdate(); // Send the StatusUpdate packet.
 	}
 	
+	/**
+	 * Retrieves the current active {@code Player} character.<br>
+	 * This method converts the internal actor to a {@code Player} type.
+	 * @return The active {@code Player} instance.
+	 */
 	@Override
 	public Player getActiveChar()
 	{

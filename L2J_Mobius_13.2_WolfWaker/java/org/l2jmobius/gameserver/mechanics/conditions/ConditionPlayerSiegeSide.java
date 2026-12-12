@@ -26,21 +26,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerSiegeSide.
+ * Checks if a {@code Player} is currently on a specific side of a siege.<br>
+ * This condition is used to verify the affiliation of an actor during siege events.
  */
 public class ConditionPlayerSiegeSide extends Condition
 {
 	private final int _siegeSide;
 	
 	/**
-	 * Instantiates a new condition player siege side.
-	 * @param side the side
+	 * Creates a new instance of {@code ConditionPlayerSiegeSide}.<br>
+	 * This condition checks which side of the siege a player belongs to.
+	 * @param side The integer value representing the specific siege side.
 	 */
 	public ConditionPlayerSiegeSide(int side)
 	{
 		_siegeSide = side;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is on the correct siege side.<br>
+	 * This method verifies the {@code Player} status of the {@code effector}.<br>
+	 * It returns {@code false} if the {@code effector} is not a {@code Player}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the player is on the required side, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

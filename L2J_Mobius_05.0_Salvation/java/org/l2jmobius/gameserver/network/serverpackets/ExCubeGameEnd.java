@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when an {@code ExCube} game session has finished.<br>
+ * It informs the player that the match is over.
  * @author mrTJO
  */
 public class ExCubeGameEnd extends ServerPacket
@@ -28,8 +30,9 @@ public class ExCubeGameEnd extends ServerPacket
 	private final boolean _isRedTeamWin;
 	
 	/**
-	 * Show Minigame Results
-	 * @param isRedTeamWin Is Red Team Winner?
+	 * This method initializes the game end packet.<br>
+	 * It sets whether the red team won the match.
+	 * @param isRedTeamWin Set to {@code true} if the red team won, or {@code false} otherwise.
 	 */
 	public ExCubeGameEnd(boolean isRedTeamWin)
 	{

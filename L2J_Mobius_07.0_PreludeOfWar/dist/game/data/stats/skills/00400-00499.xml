@@ -519,11 +519,11 @@
 			<value level="10">34</value>
 		</mpConsume>
 		<reuseDelay>4000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -582,11 +582,11 @@
 			<value level="10">34</value>
 		</mpConsume>
 		<reuseDelay>4000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -953,11 +953,11 @@
 			<value level="17">71</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalDefence" fromLevel="13" toLevel="17" fromSubLevel="2001" toSubLevel="2020">
 				<amount>
@@ -1236,16 +1236,16 @@
 			<value level="10">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">78</value>
-			<value level="2">84</value>
-			<value level="3">87</value>
-			<value level="4">90</value>
-			<value level="5">93</value>
-			<value level="6">96</value>
-			<value level="7">99</value>
-			<value level="8">102</value>
-			<value level="9">105</value>
-			<value level="10">107</value>
+			<value level="1">39</value>
+			<value level="2">42</value>
+			<value level="3">44</value>
+			<value level="4">45</value>
+			<value level="5">47</value>
+			<value level="6">48</value>
+			<value level="7">50</value>
+			<value level="8">51</value>
+			<value level="9">53</value>
+			<value level="10">54</value>
 		</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
@@ -2097,7 +2097,7 @@
 			<value level="5">32</value>
 			<value level="6">33</value>
 			<value level="7">34</value>
-			<value level="8">35</value>
+			<value level="8">34</value>
 		</mpConsume>
 		<reuseDelay>75000</reuseDelay>
 		<conditions>
@@ -2337,7 +2337,12 @@
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<hitTime>3000</hitTime>
-		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">2</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+			<value level="4">6</value>
+		</itemConsumeCount>
 		<itemConsumeId>1661</itemConsumeId> <!-- Thief Key -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2346,12 +2351,12 @@
 			<value level="3">66</value>
 			<value level="4">74</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">122</value>
 			<value level="2">159</value>
 			<value level="3">183</value>
 			<value level="4">204</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -2603,11 +2608,11 @@
 			<value level="2">66</value>
 			<value level="3">74</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">11</value>
 			<value level="2">13</value>
 			<value level="3">14</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>0.5</power>
@@ -2689,27 +2694,27 @@
 			<value level="2">66</value>
 			<value level="3">74</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">13</value>
-			<value level="2">14</value>
-			<value level="3">15</value>
-		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">11</value>
+			<value level="2">13</value>
+			<value level="3">14</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>1</power>
 				<ticks>5</ticks>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">30</value>
-				</SLEEP>
-				<SHOCK>
+				</STUPOR>
+				<CONFUSION>
 					<value level="1">5</value>
 					<value level="2">10</value>
 					<value level="3">15</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -3272,9 +3277,36 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>166</mpConsume>
+		<mpConsume>
+			<value level="1">40</value>
+			<value level="2">60</value>
+			<value level="3">70</value>
+			<value level="4">101</value>
+			<value level="5">111</value>
+			<value level="6">122</value>
+			<value level="7">133</value>
+			<value level="8">144</value>
+			<value level="9">155</value>
+			<value level="10">166</value>
+			<value level="11">177</value>
+			<value level="12">188</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">15</value>
+			<value level="3">20</value>
+			<value level="4">25</value>
+			<value level="5">28</value>
+			<value level="6">31</value>
+			<value level="7">33</value>
+			<value level="8">35</value>
+			<value level="9">37</value>
+			<value level="10">39</value>
+			<value level="11">41</value>
+			<value level="12">43</value>
+		</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
@@ -3627,7 +3659,6 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>27</itemConsumeCount>
 		<itemConsumeId>1461</itemConsumeId> <!-- Crystal (A-Grade) -->
-		<itemConsumeSteps>60</itemConsumeSteps>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>68</magicLevel>
 		<mpInitialConsume>530</mpInitialConsume>
@@ -3671,11 +3702,17 @@
 			<value level="4">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">58</value>
-			<value level="2">62</value>
-			<value level="3">65</value>
-			<value level="4">69</value>
+			<value level="1">46</value>
+			<value level="2">49</value>
+			<value level="3">52</value>
+			<value level="4">55</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">13</value>
+			<value level="3">13</value>
+			<value level="4">14</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonCubic" />
@@ -3862,7 +3899,7 @@
 		</magicLevel>
 		<mpConsume>52</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3917,8 +3954,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -3937,6 +3973,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13018</npcId>
 				<npcCount>1</npcCount>
@@ -3959,8 +3998,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -3979,6 +4017,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13019</npcId>
 				<npcCount>1</npcCount>
@@ -3999,8 +4040,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -4019,6 +4059,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13020</npcId>
 				<npcCount>1</npcCount>
@@ -4039,8 +4082,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -4059,6 +4101,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13021</npcId>
 				<npcCount>1</npcCount>
@@ -4079,8 +4124,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -4099,6 +4143,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13022</npcId>
 				<npcCount>1</npcCount>
@@ -4119,8 +4166,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -4139,6 +4185,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13023</npcId>
 				<npcCount>1</npcCount>
@@ -4159,8 +4208,7 @@
 		<itemConsumeId>8875</itemConsumeId> <!-- Battle Symbol -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>44</mpConsume>
-		<mpInitialConsume>36</mpInitialConsume>
+		<mpConsume>80</mpConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -4179,6 +4227,9 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="DispelBySlot">
+				<dispel>PHYSICAL_STANCE,-1</dispel>
+			</effect>
 			<effect name="SummonNpc">
 				<npcId>13024</npcId>
 				<npcCount>1</npcCount>
@@ -6393,7 +6444,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>32</magicLevel>
-		<mpConsume>20</mpConsume>
+		<mpInitialConsume>20</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -6894,11 +6945,11 @@
 			<value level="17">55</value>
 			<value level="18">55</value>
 			<value level="19">55</value>
-			<value level="20">55</value>
-			<value level="21">55</value>
+			<value level="20">65</value>
+			<value level="21">65</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Disarm">
 			</effect>
@@ -7070,7 +7121,7 @@
 		<magicLevel>40</magicLevel>
 		<mpConsume>53</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -7463,7 +7514,7 @@
 			<value level="27">73</value>
 			<value level="28">74</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">46</value>
 			<value level="2">47</value>
 			<value level="3">48</value>
@@ -7492,7 +7543,7 @@
 			<value level="26">73</value>
 			<value level="27">74</value>
 			<value level="28">75</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<soulMaxConsumeCount>5</soulMaxConsumeCount>
 		<conditions>
@@ -7720,7 +7771,7 @@
 			<value level="36">73</value>
 			<value level="37">74</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">25</value>
 			<value level="2">26</value>
 			<value level="3">27</value>
@@ -7758,11 +7809,11 @@
 			<value level="35">51</value>
 			<value level="36">52</value>
 			<value level="37">53</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
 		<soulMaxConsumeCount>5</soulMaxConsumeCount>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -7877,7 +7928,7 @@
 			<value level="9">72</value>
 			<value level="10">74</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">65</value>
 			<value level="2">70</value>
 			<value level="3">73</value>
@@ -7888,12 +7939,12 @@
 			<value level="8">85</value>
 			<value level="9">88</value>
 			<value level="10">90</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
 		<soulMaxConsumeCount>5</soulMaxConsumeCount>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -8382,11 +8433,11 @@
 		<reuseDelay>225000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">40</value>
 					<value level="2">60</value>
 					<value level="3">100</value>
-				</DERANGEMENT>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>

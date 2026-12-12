@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import instances.ValakasTemple.ValakasTemple;
 
 /**
+ * Represents the tombstone object within the Valakas Temple instance.<br>
+ * This class handles the logic and interactions for players encountering the tombstone.
  * @author Index
  */
 public class TombStone extends Script
@@ -47,6 +49,11 @@ public class TombStone extends Script
 	private static final int TOMB_033 = 2; // 2 chain break
 	private static final int TOMB_000 = 3; // all tomb break
 	
+	/**
+	 * Private constructor for the {@code TombStone} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the required IDs for attacks, kills, and spawns.
+	 */
 	private TombStone()
 	{
 		addAttackId(SEALED_TOMB_STONE);
@@ -56,6 +63,13 @@ public class TombStone extends Script
 		addInstanceDestroyId(ValakasTemple.VALAKAS_TEMPLE_INSTANCE_ID);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the NPC state for the {@code ValakasTemple}.<br>
+	 * The NPC is set to be undying and immobilized.<br>
+	 * It also adds the NPC to a tracking map.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -72,6 +86,15 @@ public class TombStone extends Script
 		DUMMY_STONE_NPC.put(world.getId(), npc);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * This method updates the tomb state and triggers events based on health percentages.<br>
+	 * It checks if the current instance is in the correct state for these actions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -110,6 +133,13 @@ public class TombStone extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for updating the instance state after a kill.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -119,14 +149,21 @@ public class TombStone extends Script
 			return;
 		}
 		
-		final Npc dummyStone = DUMMY_STONE_NPC.get(world.getId());
-		DUMMY_STONE_NPC.remove(world.getId());
+		final int worldId = world.getId();
+		final Npc dummyStone = DUMMY_STONE_NPC.get(worldId);
+		DUMMY_STONE_NPC.remove(worldId);
 		dummyStone.setDisplayEffect(TOMB_000);
 		dummyStone.deleteMe();
 		world.getParameters().set(DUMMY_TOMB_STATE, TOMB_000);
 		world.setStatus(ValakasTemple.GOTO_DUMMY_IFRIT);
 	}
 	
+	/**
+	 * This method is called when an {@code Instance} is destroyed.<br>
+	 * It removes the dummy stone NPC from the internal map.<br>
+	 * It then calls the superclass implementation of {@code onInstanceDestroy}.
+	 * @param instance The {@code Instance} that is being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
@@ -134,6 +171,11 @@ public class TombStone extends Script
 		super.onInstanceDestroy(instance);
 	}
 	
+	/**
+	 * This is the entry point for the {@code TombStone} class.<br>
+	 * It initializes a new instance of the {@code TombStone} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TombStone();

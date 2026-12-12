@@ -24,27 +24,38 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerInstanceId.
+ * This condition checks if a player is currently inside a specific instance.<br>
+ * It validates the {@code Instance} ID associated with the target actor.
  */
 public class ConditionPlayerInstanceId extends Condition
 {
 	private final Set<Integer> _instanceIds;
 	
 	/**
-	 * Instantiates a new condition player instance id.
-	 * @param instanceIds the instance ids
+	 * Creates a new {@code ConditionPlayerInstanceId} object.<br>
+	 * This condition checks if an entity is within specific instances.
+	 * @param instanceIds A {@code Set} of unique identifiers for the allowed instances.
 	 */
 	public ConditionPlayerInstanceId(Set<Integer> instanceIds)
 	{
 		_instanceIds = instanceIds;
 	}
 	
+	/**
+	 * Checks if the effector is in a specific instance.<br>
+	 * This method verifies that the {@code Creature} is a {@code Player}.<br>
+	 * It then checks if the player's current instance ID exists in the allowed set.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved.
+	 * @return {@code true} if the player is in a valid instance, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -54,13 +65,7 @@ public class ConditionPlayerInstanceId extends Condition
 			return false;
 		}
 		
-		final int instanceId = effector.getInstanceId();
-		if (instanceId <= 0)
-		{
-			return false; // player not in instance
-		}
-		
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-		return (world != null) && (world.getInstanceId() == instanceId) && _instanceIds.contains(world.getTemplateId());
+		final Instance instance = player.getInstanceWorld();
+		return (instance != null) && _instanceIds.contains(instance.getTemplateId());
 	}
 }

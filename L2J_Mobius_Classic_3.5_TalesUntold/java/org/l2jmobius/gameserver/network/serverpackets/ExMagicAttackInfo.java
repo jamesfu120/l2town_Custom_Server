@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding an extended magic attack.<br>
+ * It is sent to the client to synchronize visual effects and combat data.
  * @author Sdw
  */
 public class ExMagicAttackInfo extends ServerPacket
@@ -39,6 +41,13 @@ public class ExMagicAttackInfo extends ServerPacket
 	private final int _target;
 	private final int _type;
 	
+	/**
+	 * Creates a new {@code ExMagicAttackInfo} object.<br>
+	 * This constructor initializes the attack data for a specific action.
+	 * @param caster The unique ID of the character performing the attack.
+	 * @param target The unique ID of the character receiving the attack.
+	 * @param type The type of magic attack being performed.
+	 */
 	public ExMagicAttackInfo(int caster, int target, int type)
 	{
 		_caster = caster;

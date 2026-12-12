@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00313_CollectSpores;
 
@@ -21,12 +25,11 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Collect Spores (313)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00313_CollectSpores extends Quest
 {
@@ -61,23 +64,41 @@ public class Q00313_CollectSpores extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (event.equals("green_q0313_04.htm"))
 		{
-			case "30150-05.htm":
+			return event;
+		}
+		
+		if (event.equals("green_q0313_05.htm") && qs.isCreated())
+		{
+			qs.startQuest();
+			return event;
+		}
+		
+		return null;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = player.getLevel() >= MIN_LEVEL ? "green_q0313_03.htm" : "green_q0313_02.htm";
+		}
+		else if (qs.isCond(1))
+		{
+			if (getQuestItemsCount(player, SPORE_SAC) < REQUIRED_SAC_COUNT)
 			{
-				if (qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
+				htmltext = "green_q0313_06.html";
 			}
-			case "30150-04.htm":
-			{
-				htmltext = event;
-				break;
-			}
+		}
+		else if (qs.isCond(2) && (getQuestItemsCount(player, SPORE_SAC) >= REQUIRED_SAC_COUNT))
+		{
+			giveAdena(player, 3500, true);
+			qs.exitQuest(true, true);
+			htmltext = "green_q0313_07.html";
 		}
 		
 		return htmltext;
@@ -91,47 +112,5 @@ public class Q00313_CollectSpores extends Quest
 		{
 			qs.setCond(2);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = player.getLevel() >= MIN_LEVEL ? "30150-03.htm" : "30150-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						if (getQuestItemsCount(player, SPORE_SAC) < REQUIRED_SAC_COUNT)
-						{
-							htmltext = "30150-06.html";
-						}
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, SPORE_SAC) >= REQUIRED_SAC_COUNT)
-						{
-							giveAdena(player, 3500, true);
-							qs.exitQuest(true, true);
-							htmltext = "30150-07.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

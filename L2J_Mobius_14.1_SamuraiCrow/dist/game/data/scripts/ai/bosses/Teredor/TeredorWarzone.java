@@ -26,16 +26,17 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Teredor Warzone instance zone.
+ * This class handles the logic for the {@code Teredor} warzone instance.<br>
+ * It manages the script execution and environment setup for this specific zone.
  * @author St3eT
  */
 public class TeredorWarzone extends InstanceScript
@@ -90,6 +91,11 @@ public class TeredorWarzone extends InstanceScript
 	}
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code TeredorWarzone} instance script.<br>
+	 * This constructor sets up the required NPCs and event IDs.<br>
+	 * It registers specific behaviors for spawning and combat.
+	 */
 	public TeredorWarzone()
 	{
 		super(TEMPLATE_ID);
@@ -103,6 +109,15 @@ public class TeredorWarzone extends InstanceScript
 		addCreatureSeeId(BEETLE, POS_CHECKER, EGG_2, FAKE_TEREDOR);
 	}
 	
+	/**
+	 * Handles specific timed events for NPCs within the instance.<br>
+	 * This method executes logic based on the provided {@code event} string.<br>
+	 * It manages spawning, skill casting, and NPC state changes.
+	 * @param event The name of the timer event to process.
+	 * @param params The {@code StatSet} holding the values passed when the timer started.
+	 * @param npc The {@code Npc} instance that triggered the timer.
+	 * @param player The {@code Player} associated with the event, if applicable.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
@@ -116,7 +131,7 @@ public class TeredorWarzone extends InstanceScript
 				case "EGG_SPAWN_TIMER":
 				{
 					final Npc minion = addSpawn(AWAKENED_MILLIPADE, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-					WalkingManager.getInstance().startMoving(minion, getRandomEntry(WALKING_DATA.get(npcParams.getInt("Spot", 0))));
+					WalkingTaskManager.getInstance().startMoving(minion, getRandomEntry(WALKING_DATA.get(npcParams.getInt("Spot", 0))));
 					npc.deleteMe();
 					break;
 				}
@@ -141,10 +156,11 @@ public class TeredorWarzone extends InstanceScript
 				case "TEREDOR_LAIR_CHECK":
 				{
 					final Location spawnLoc = npc.getSpawn();
-					if (((spawnLoc.getX() - npc.getX()) > 1000) || ((spawnLoc.getX() - npc.getX()) < -2000))
+					final int npcX = npc.getX();
+					if (((spawnLoc.getX() - npcX) > 1000) || ((spawnLoc.getX() - npcX) < -2000))
 					{
 						showOnScreenMsg(instance, NpcStringId.TEREDOR_SUMMONS_SUBORDINATE_BECAUSE_YOU_MOVED_OUT_OF_TEREDOR_S_AREA, ExShowScreenMessage.TOP_CENTER, 4000);
-						addSpawn(ELITE_MILLIPADE, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
+						addSpawn(ELITE_MILLIPADE, npcX, npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
 					}
 					break;
 				}
@@ -163,7 +179,7 @@ public class TeredorWarzone extends InstanceScript
 					else
 					{
 						addSpawn(TEREDOR_POISON, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
-						getTimers().addTimer("TEREDOR_POISON_TIMER", 2000, npc, null);
+						startScriptTimer("TEREDOR_POISON_TIMER", 2000, npc);
 					}
 					break;
 				}
@@ -177,10 +193,29 @@ public class TeredorWarzone extends InstanceScript
 					npc.broadcastSocialAction(3);
 					break;
 				}
+				case "FAKE_TEREDOR_ELITE_REUSE":
+				{
+					npc.setScriptValue(0);
+					break;
+				}
+				case "EGG_SPAWN_TIMER_2":
+				{
+					npc.broadcastEvent("SCE_BREAK_AN_EGG2", 800, params.getObject("creature", Creature.class));
+					break;
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles specific events for the Teredor Warzone instance.<br>
+	 * This method processes logic based on the provided {@code event} string.<br>
+	 * It can trigger instance entry or check player requirements.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -220,12 +255,19 @@ public class TeredorWarzone extends InstanceScript
 			case "30535-02.html":
 			{
 				htmltext = event;
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It initializes specific behaviors and timers based on the NPC ID.<br>
+	 * It handles movement, weapon IDs, and custom timer logic for various mobs.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -238,8 +280,8 @@ public class TeredorWarzone extends InstanceScript
 			{
 				case TEREDOR:
 				{
-					WalkingManager.getInstance().startMoving(npc, "trajan5");
-					getTimers().addRepeatingTimer("TEREDOR_LAIR_CHECK", 5000, npc, null);
+					WalkingTaskManager.getInstance().startMoving(npc, "trajan5");
+					startScriptTimer("TEREDOR_LAIR_CHECK", 5000, npc, true);
 					npc.asAttackable().setCanReturnToSpawnPoint(false);
 					break;
 				}
@@ -247,30 +289,37 @@ public class TeredorWarzone extends InstanceScript
 				{
 					if (npcParams.getInt("Sp", 0) == 1)
 					{
-						WalkingManager.getInstance().startMoving(npc, npcParams.getString("SuperPointName1", ""));
+						WalkingTaskManager.getInstance().startMoving(npc, npcParams.getString("SuperPointName1", ""));
 					}
 					break;
 				}
 				case FAKE_TEREDOR:
 				{
-					WalkingManager.getInstance().startMoving(npc, npcParams.getString("SuperPointName", ""));
+					WalkingTaskManager.getInstance().startMoving(npc, npcParams.getString("SuperPointName", ""));
 					npc.setRHandId(FAKE_TEREDOR_WEAPON);
-					getTimers().addTimer("FAKE_TEREDOR_POISON_TIMER", 3000, npc, null);
+					startScriptTimer("FAKE_TEREDOR_POISON_TIMER", 3000, npc);
 					break;
 				}
 				case TEREDOR_POISON:
 				{
-					getTimers().addTimer("POISON_TIMER_1", 5000, npc, null);
-					getTimers().addTimer("POISON_TIMER_2", 10000, npc, null);
-					getTimers().addTimer("POISON_TIMER_3", 15000, npc, null);
-					getTimers().addTimer("POISON_TIMER_4", 20000, npc, null);
-					getTimers().addTimer("DELETE_ME", 22000, npc, null);
+					startScriptTimer("POISON_TIMER_1", 5000, npc);
+					startScriptTimer("POISON_TIMER_2", 10000, npc);
+					startScriptTimer("POISON_TIMER_3", 15000, npc);
+					startScriptTimer("POISON_TIMER_4", 20000, npc);
+					startScriptTimer("DELETE_ME", 22000, npc);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} detects a {@code Creature}.<br>
+	 * This method triggers specific behaviors based on the {@code Npc} ID.<br>
+	 * It manages skill casting, spawning minions, and triggering instance events.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was seen by the {@code Npc}.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -295,7 +344,7 @@ public class TeredorWarzone extends InstanceScript
 					{
 						npc.setScriptValue(1);
 						addSkillCastDesire(npc, npc, FAKE_TEREDOR_JUMP_SKILL, 23);
-						getTimers().addTimer("FAKE_TEREDOR_ELITE_REUSE", 30000, n -> npc.setScriptValue(0));
+						startScriptTimer("FAKE_TEREDOR_ELITE_REUSE", 30000, npc);
 						final Npc minion = addSpawn(ELITE_MILLIPADE, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, instance.getId());
 						addAttackPlayerDesire(minion, creature.asPlayer());
 					}
@@ -314,14 +363,18 @@ public class TeredorWarzone extends InstanceScript
 							{
 								instance.spawnGroup("schuttgart29_2512_sp1m1");
 								npc.broadcastEvent("SCE_BREAK_AN_EGG1", 800, null);
-								getTimers().addTimer("EGG_SPAWN_TIMER_2", 30000, n -> npc.broadcastEvent("SCE_BREAK_AN_EGG2", 800, creature));
+								final StatSet eggParams = new StatSet();
+								eggParams.set("creature", creature);
+								startScriptTimer("EGG_SPAWN_TIMER_2", eggParams, 30000, npc);
 								break;
 							}
 							case 3:
 							{
 								instance.spawnGroup("schuttgart29_2512_sp2m1");
 								npc.broadcastEvent("SCE_BREAK_AN_EGG1", 800, null);
-								getTimers().addTimer("EGG_SPAWN_TIMER_2", 30000, n -> npc.broadcastEvent("SCE_BREAK_AN_EGG2", 800, creature));
+								final StatSet eggParams = new StatSet();
+								eggParams.set("creature", creature);
+								startScriptTimer("EGG_SPAWN_TIMER_2", eggParams, 30000, npc);
 								break;
 							}
 							case 5:
@@ -333,14 +386,18 @@ public class TeredorWarzone extends InstanceScript
 							{
 								instance.spawnGroup("schuttgart29_2512_306m1");
 								npc.broadcastEvent("SCE_BREAK_AN_EGG1", 800, null);
-								getTimers().addTimer("EGG_SPAWN_TIMER_2", 30000, n -> npc.broadcastEvent("SCE_BREAK_AN_EGG2", 800, creature));
+								final StatSet eggParams = new StatSet();
+								eggParams.set("creature", creature);
+								startScriptTimer("EGG_SPAWN_TIMER_2", eggParams, 30000, npc);
 								break;
 							}
 							case 7:
 							{
 								instance.spawnGroup("schuttgart29_2512_305m1");
 								npc.broadcastEvent("SCE_BREAK_AN_EGG1", 800, null);
-								getTimers().addTimer("EGG_SPAWN_TIMER_2", 30000, n -> npc.broadcastEvent("SCE_BREAK_AN_EGG2", 800, creature));
+								final StatSet eggParams = new StatSet();
+								eggParams.set("creature", creature);
+								startScriptTimer("EGG_SPAWN_TIMER_2", eggParams, 30000, npc);
 								break;
 							}
 						}
@@ -352,7 +409,7 @@ public class TeredorWarzone extends InstanceScript
 					if (creature.isPlayer() && npc.isScriptValue(0))
 					{
 						npc.setScriptValue(1);
-						getTimers().addTimer("EGG_SPAWN_TIMER", (180 + getRandom(120)) * 1000, npc, null);
+						startScriptTimer("EGG_SPAWN_TIMER", (180 + getRandom(120)) * 1000, npc);
 						npc.getVariables().set("SEE_CREATURE_ID", creature.getObjectId());
 					}
 					break;
@@ -361,6 +418,15 @@ public class TeredorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific events received by NPCs within the instance.<br>
+	 * This method manages logic for egg interactions and spawning minions.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The NPC that sent the event.
+	 * @param npc The NPC receiving the event.
+	 * @param reference The object associated with the event, or {@code null}.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc npc, WorldObject reference)
 	{
@@ -448,6 +514,16 @@ public class TeredorWarzone extends InstanceScript
 		return super.onEventReceived(eventName, sender, npc, reference);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages special behaviors for the {@code TEREDOR} boss based on its health percentage.<br>
+	 * It can trigger skill casts, spawn poison effects, and manage NPC states like disabling AI or breaking attacks.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -481,10 +557,10 @@ public class TeredorWarzone extends InstanceScript
 							npc.asAttackable().clearAggroList();
 							npc.getAI().setIntentionActive();
 							npc.broadcastSocialAction(4);
-							WalkingManager.getInstance().resumeMoving(npc);
-							getTimers().addTimer("TEREDOR_BUHATIMER", 10000, npc, null);
-							getTimers().addTimer("TEREDOR_RUNTIMER_1", 30000, npc, null);
-							getTimers().addTimer("TEREDOR_POISON_TIMER", 2000, npc, null);
+							WalkingTaskManager.getInstance().resumeMoving(npc);
+							startScriptTimer("TEREDOR_BUHATIMER", 10000, npc);
+							startScriptTimer("TEREDOR_RUNTIMER_1", 30000, npc);
+							startScriptTimer("TEREDOR_POISON_TIMER", 2000, npc);
 						}
 						else if (getRandom(100) < 1)
 						{
@@ -506,12 +582,12 @@ public class TeredorWarzone extends InstanceScript
 							npc.asAttackable().clearAggroList();
 							npc.getAI().setIntentionActive();
 							npc.broadcastSocialAction(4);
-							WalkingManager.getInstance().resumeMoving(npc);
+							WalkingTaskManager.getInstance().resumeMoving(npc);
 							
 							// myself->BroadcastScriptEvent(@SCE_EGG_SPAWN5, 0, 3000);
-							getTimers().addTimer("TEREDOR_BUHATIMER", 10000, npc, null);
-							getTimers().addTimer("TEREDOR_RUNTIMER_2", 30000, npc, null);
-							getTimers().addTimer("TEREDOR_POISON_TIMER", 2000, npc, null);
+							startScriptTimer("TEREDOR_BUHATIMER", 10000, npc);
+							startScriptTimer("TEREDOR_RUNTIMER_2", 30000, npc);
+							startScriptTimer("TEREDOR_POISON_TIMER", 2000, npc);
 						}
 						else if (getRandom(100) < 3)
 						{
@@ -548,13 +624,13 @@ public class TeredorWarzone extends InstanceScript
 							npc.asAttackable().clearAggroList();
 							npc.getAI().setIntentionActive();
 							npc.broadcastSocialAction(4);
-							WalkingManager.getInstance().resumeMoving(npc);
+							WalkingTaskManager.getInstance().resumeMoving(npc);
 							
 							// myself->BroadcastScriptEvent(@SCE_TRAJAN_EGG_DIE, gg->GetIndexFromCreature(c0), 3000);
 							// myself->BroadcastScriptEvent(@SCE_EGG_SPAWN6, 0, 3000);
-							getTimers().addTimer("TEREDOR_BUHATIMER", 10000, npc, null);
-							getTimers().addTimer("TEREDOR_RUNTIMER_3", 30000, npc, null);
-							getTimers().addTimer("TEREDOR_POISON_TIMER", 2000, npc, null);
+							startScriptTimer("TEREDOR_BUHATIMER", 10000, npc);
+							startScriptTimer("TEREDOR_RUNTIMER_3", 30000, npc);
+							startScriptTimer("TEREDOR_POISON_TIMER", 2000, npc);
 						}
 						else if (getRandom(100) < 5)
 						{
@@ -591,15 +667,15 @@ public class TeredorWarzone extends InstanceScript
 							npc.asAttackable().clearAggroList();
 							npc.getAI().setIntentionActive();
 							npc.broadcastSocialAction(4);
-							WalkingManager.getInstance().resumeMoving(npc);
+							WalkingTaskManager.getInstance().resumeMoving(npc);
 							
 							// myself->BroadcastScriptEvent(@SCE_TRAJAN_EGG_DIE, gg->GetIndexFromCreature(c0), 3000);
 							// myself->BroadcastScriptEvent(@SCE_EGG_SPAWN7, 0, 3000);
 							// myself->AddUseSkillDesire(myself->sm, Lastskill, @HEAL, @STAND, 500000000);
 							npc.setDisplayEffect(1);
-							getTimers().addTimer("TEREDOR_BUHATIMER", 10000, npc, null);
-							getTimers().addTimer("TEREDOR_RUNTIMER_4", 30000, npc, null);
-							getTimers().addTimer("TEREDOR_POISON_TIMER", 2000, npc, null);
+							startScriptTimer("TEREDOR_BUHATIMER", 10000, npc);
+							startScriptTimer("TEREDOR_RUNTIMER_4", 30000, npc);
+							startScriptTimer("TEREDOR_POISON_TIMER", 2000, npc);
 						}
 						else if (getRandom(100) < 5)
 						{
@@ -622,6 +698,13 @@ public class TeredorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks if the instance should end or triggers new spawns.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -649,6 +732,14 @@ public class TeredorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Skill} finishes executing.<br>
+	 * It checks if the {@code Npc} is inside an instance zone.<br>
+	 * Specific logic for the {@code BEETLE} NPC is triggered here.
+	 * @param npc The {@code Npc} that cast or was affected by the skill.
+	 * @param player The {@code Player} involved in the action.
+	 * @param skill The {@code Skill} that has just finished.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -666,6 +757,11 @@ public class TeredorWarzone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TeredorWarzone} class.<br>
+	 * It initializes a new instance of the {@code TeredorWarzone} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TeredorWarzone();

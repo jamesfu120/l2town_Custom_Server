@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Nornil Teleport Device AI.
+ * Handles the artificial intelligence for the {@code NornilTeleportDevice}.<br>
+ * This class manages the behavior of the teleportation device script.
  * @author St3eT
  */
 public class NornilTeleportDevice extends Script
@@ -40,6 +41,10 @@ public class NornilTeleportDevice extends Script
 		new Location(-86945, 42814, -2656),
 	};
 	
+	/**
+	 * Initializes the {@code NornilTeleportDevice} script.<br>
+	 * This constructor registers the required NPC IDs and talk events.
+	 */
 	public NornilTeleportDevice()
 	{
 		addStartNpc(DEVICE);
@@ -47,6 +52,15 @@ public class NornilTeleportDevice extends Script
 		addTalkId(DEVICE);
 	}
 	
+	/**
+	 * Handles specific events triggered by the teleport device.<br>
+	 * It checks if the {@code event} string starts with {@code teleport_}.<br>
+	 * If it does, it moves the {@code player} to a predefined location.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity that triggered the event.
+	 * @param player The {@code Player} entity who will be moved.
+	 * @return The result of the super class event handler.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -56,15 +70,27 @@ public class NornilTeleportDevice extends Script
 			player.teleToLocation(LOCATIONS[locId - 1]);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It determines which HTML file to display based on the device location.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "NornilTeleportDevice-" + npc.getParameters().getInt("device_place", 0) + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code NornilTeleportDevice} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new NornilTeleportDevice();

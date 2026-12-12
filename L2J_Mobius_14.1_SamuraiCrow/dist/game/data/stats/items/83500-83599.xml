@@ -10,6 +10,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="4" /> <!-- Faded Legendary Orc Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="83501" name="Twinkling Legendary Orc Rune" additionalName="Lv. 1" type="EtcItem">
 		<!-- A special rune that is twinkling with a weak light from the Scarlet Crystals. There seems to be a way to make it burn brighter. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +15. Weapon M. Atk. +15. Armor P. Def. +1. Accessory M. Def. +1. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -21,6 +24,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="5" /> <!-- Twinkling Legendary Orc Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="83502" name="Twinkling Legendary Orc Rune" additionalName="Lv. 2" type="EtcItem">
 		<!-- A special rune that is twinkling with a weak light from the Scarlet Crystals. There seems to be a way to make it burn brighter. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +18. Weapon M. Atk. +18. Armor P. Def. +2. Accessory M. Def. +2. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -32,6 +38,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="6" /> <!-- Twinkling Legendary Orc Rune - Lv. 2 -->
+		</skills>
 	</item>
 	<item id="83503" name="Twinkling Legendary Orc Rune" additionalName="Lv. 3" type="EtcItem">
 		<!-- A special rune that is twinkling with a weak light from the Scarlet Crystals. There seems to be a way to make it burn brighter. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +21. Weapon M. Atk. +21. Armor P. Def. +3. Accessory M. Def. +3. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -43,6 +52,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="7" /> <!-- Twinkling Legendary Orc Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="83504" name="Twinkling Legendary Orc Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- A special rune that is twinkling with a weak light from the Scarlet Crystals. There seems to be a way to make it burn brighter. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +24. Weapon M. Atk. +24. Armor P. Def. +4. Accessory M. Def. +4. Accuracy +5. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -54,6 +66,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="8" /> <!-- Twinkling Legendary Orc Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="83505" name="Twinkling Legendary Orc Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- A special rune that is twinkling with a weak light from the Scarlet Crystals. There seems to be a way to make it burn brighter. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +27. Weapon M. Atk. +27. Armor P. Def. +5. Accessory M. Def. +5. Accuracy +5. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -65,6 +80,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="9" /> <!-- Twinkling Legendary Orc Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="83506" name="Burning Legendary Orc Rune" additionalName="Lv. 1" type="EtcItem">
 		<!-- A special rune that is burning brightly from the Scarlet Crystals. Its flame is full of a mysterious and powerful energy. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -76,6 +94,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="10" /> <!-- Burning Legendary Orc Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="83507" name="Scarlet Crystal" additionalName="Event" type="EtcItem">
 		<!-- A mysterious red crystal that contains the Chaos energy combined with some unknown powers. Somehow connected to the Scarlet Aura. <How to use>. Required for compounding Legendary Orc Runes. -->
@@ -224,6 +245,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="62270" level="1" /> <!-- Scent of Spring Flowers -->
+		</skills>
 	</item>
 	<item id="83521" name="Blue Candy" additionalName="Event" type="EtcItem">
 		<!-- A sour candy filled with the spring's breath. For 30 min., all attack power +10%, P./ M. Def. +10%, acquired XP/ SP +20%. The effect is enhanced when used together with Red Candy. -->
@@ -233,6 +257,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="62273" level="1" /> <!-- Blue Candy -->
+		</skills>
 	</item>
 	<item id="83522" name="Red Candy" additionalName="Event" type="EtcItem">
 		<!-- A sweet candy filled with the spring's breath. For 30 min., damage +5%, Vitality bonus +20%, received damage -5%. The effect is enhanced when used together with Blue Candy. -->
@@ -242,6 +269,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="62274" level="1" /> <!-- Red Candy -->
+		</skills>
 	</item>
 	<item id="83523" name="Spring Flowers - Success" additionalName="Event" type="EtcItem">
 		<!-- Not all buds have bloomed, but bright spring flowers are such a delight to the eye. Double-click to obtain a gift from Spring Fairy Lilia. -->
@@ -554,6 +584,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39912" level="1" /> <!-- Green World of Aden -->
+		</skills>
 	</item>
 	<item id="83540" name="Scroll: Summon Tree" additionalName="Event" type="EtcItem">
 		<!-- The magic potion for speeding up tree growth is ready. Double-click to summon Fully-grown Tree or something else. -->
@@ -563,6 +596,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39913" level="1" /> <!-- Summon Tree -->
+		</skills>
 	</item>
 	<item id="83541" name="Gran Kain's Treasure Chest" type="EtcItem">
 		<!-- A precious treasure chest of Gran Kain. Double-click to obtain 1 rare item. -->
@@ -881,6 +917,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39914" level="1" /> <!-- Heine's Hourglass -->
+		</skills>
 	</item>
 	<item id="83553" name="Heine's Special Potion" type="EtcItem">
 		<!-- XP +3,891,060, SP +17,602. Required level: 85+. -->
@@ -892,6 +931,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39915" level="1" /> <!-- Heine's Special Potion -->
+		</skills>
 	</item>
 	<item id="83554" name="Dragon's Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain 1 rare item. -->
@@ -1131,6 +1173,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="11" /> <!-- Burning Legendary Orc Rune - Lv. 2 -->
+		</skills>
 	</item>
 	<item id="83566" name="Burning Legendary Orc Rune" additionalName="Lv. 3" type="EtcItem">
 		<!-- A special rune that is burning brightly from the Scarlet Crystals. Its flame is full of a mysterious and powerful energy. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +6. Attribute Resistance +6. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1142,6 +1187,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="12" /> <!-- Burning Legendary Orc Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="83567" name="Burning Legendary Orc Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- A special rune that is burning brightly from the Scarlet Crystals. Its flame is full of a mysterious and powerful energy. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +9. Attribute Resistance +9. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1153,6 +1201,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="13" /> <!-- Burning Legendary Orc Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="83568" name="Burning Legendary Orc Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- A special rune that is burning brightly from the Scarlet Crystals. Its flame is full of a mysterious and powerful energy. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +12. Attribute Resistance +12. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1164,6 +1215,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="14" /> <!-- Burning Legendary Orc Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="83569" name="Flaring Legendary Orc Rune" additionalName="Lv. 1" type="EtcItem">
 		<!-- A special rune that is burning brightly. Its flame is spreading unbearable heat. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +15. Attribute Resistance +15. acquired XP/ SP +1%. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1175,6 +1229,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="15" /> <!-- Flaring Legendary Orc Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="83570" name="Flaring Legendary Orc Rune" additionalName="Lv. 2" type="EtcItem">
 		<!-- A special rune that is burning brightly. Its flame is spreading unbearable heat. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +18. Attribute Resistance +18. acquired XP/ SP +3%. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1186,6 +1243,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="16" /> <!-- Flaring Legendary Orc Rune - Lv. 2 -->
+		</skills>
 	</item>
 	<item id="83571" name="Flaring Legendary Orc Rune" additionalName="Lv. 3" type="EtcItem">
 		<!-- A special rune that is burning brightly. Its flame is spreading unbearable heat. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +21. Attribute Resistance +21. acquired XP/ SP +5%. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1197,6 +1257,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="17" /> <!-- Flaring Legendary Orc Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="83572" name="Flaring Legendary Orc Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- A special rune that is burning brightly. Its flame is spreading unbearable heat. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +24. Attribute Resistance +24. acquired XP/ SP +7%. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1208,6 +1271,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="18" /> <!-- Flaring Legendary Orc Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="83573" name="Flaring Legendary Orc Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- A special rune that is burning brightly. Its flame is spreading unbearable heat. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +27. Attribute Resistance +27. Acquired XP/ SP +9%. All Critical Rate +1%. <font color=EEAA22><Enchantment></font>. Compound with Scarlet Crystal. -->
@@ -1219,6 +1285,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="19" /> <!-- Flaring Legendary Orc Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="83574" name="Blazing Legendary Orc Rune" additionalName="Lv. 1" type="EtcItem">
 		<!-- A special rune that burns with the bright wild flame of Chaos. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +30. Weapon M. Atk. +30. Armor P. Def. +6. Accessory M. Def. +6. Accuracy +10. Attribute Attack +30. Attribute Resistance +30. Acquired XP/ SP +12%. All Critical Rate +2% -->
@@ -1230,6 +1299,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="20" /> <!-- Blazing Legendary Orc Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="83575" name="Novice Wanderer's Tales" type="EtcItem">
 		<!-- Increases the success rate of upgrading the Tales of Hero - Wanderings. <How to use>. Double-click to use. <Where to get>. Phantasmal Ridge, Forest of Mirrors, Alligator Island, Isle of Prayer, Field of Silence, Field of Whispers, Sel Mahum Training Grounds, Wasteland, Neutral Zone -->
@@ -1282,6 +1354,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<skills>
+			<skill id="37207" level="1" /> <!-- Unknown Wanderer's Rune -->
+		</skills>
 	</item>
 	<item id="83580" name="Legendary Dye Lv. 1 (Basic Attack Power)" additionalName="STR +3, DEX +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (Basic Attack Power) (STR +3, DEX +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->

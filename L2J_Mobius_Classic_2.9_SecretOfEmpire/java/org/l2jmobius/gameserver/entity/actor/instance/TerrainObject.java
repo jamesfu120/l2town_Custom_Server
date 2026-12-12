@@ -26,20 +26,42 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Represents a static or interactive object within the game world environment.<br>
+ * This class extends {@code Npc} to handle entities like chairs, tables, and other scenery.<br>
+ * It provides the base functionality for non-living objects that exist in an instance.
+ */
 public class TerrainObject extends Npc
 {
+	/**
+	 * Creates a new {@code TerrainObject} based on the provided template.<br>
+	 * This constructor sets the instance type to {@code InstanceType.TerrainObject}.
+	 * @param template The {@code NpcTemplate} used to initialize this object.
+	 */
 	public TerrainObject(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.TerrainObject);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} interacts with this object.<br>
+	 * This method sends an {@code ActionFailed} packet to the player.
+	 * @param player The {@code Player} who performed the action.
+	 * @param interact A boolean indicating if the interaction was successful.
+	 */
 	@Override
 	public void onAction(Player player, boolean interact)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Handles the action shift logic for a {@code Player}.<br>
+	 * This method checks if the player is a GM.<br>
+	 * If they are not, it sends an {@code ActionFailed.STATIC_PACKET} to the player.
+	 * @param player The {@code Player} attempting to perform the action shift.
+	 */
 	@Override
 	public void onActionShift(Player player)
 	{

@@ -1,0 +1,1971 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="20300" name="Agathion Seal Bracelet - Blue Sumo Wrestler" additionalName="Wild Magic (7-day)" type="Armor">
+		<!-- Bracelet that summons Blue Sumo Wrestler Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_sumo_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21044" level="1" /> <!-- Release Seal on Agathion - Blue Sumo Wrestler Agathion -->
+			<skill id="23058" level="1" /> <!-- Blue Sumo Wrestler Agathion Special Skill - Wild Magic Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20301" name="Agathion Seal Bracelet - Great Sumo Match" type="Armor">
+		<!-- Bracelet that summons Great Sumo Match Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_sumo_match_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21045" level="1" /> <!-- Release Seal on Agathion - Great Sumo Match -->
+			<skill id="23051" level="1" /> <!-- Great Sumo Match Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20302" name="Agathion Seal Bracelet - Great Sumo Match" additionalName="Big Head / Firework (7-day)" type="Armor">
+		<!-- Bracelet that summons Great Sumo Match Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_sumo_match_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21045" level="1" /> <!-- Release Seal on Agathion - Great Sumo Match -->
+			<skill id="23059" level="1" /> <!-- Great Sumo Match Agathion Special Skill - Mysterious Power -->
+			<skill id="23060" level="1" /> <!-- Great Sumo Match Agathion Special Skill - Ability of Firework -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20303" name="Agathion Seal Bracelet - Button-Eyed Bear Doll" type="Armor">
+		<!-- Bracelet that summons Button-Eyed Bear Doll Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_toybear_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21046" level="1" /> <!-- Release Seal on Agathion - Button-Eyed Bear Doll -->
+			<skill id="23052" level="1" /> <!-- Button-Eyed Bear Doll Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20304" name="Agathion Seal Bracelet - Button-Eyed Bear Doll" additionalName="Escape (7-day)" type="Armor">
+		<!-- Bracelet that summons Button-Eyed Bear Doll Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 12 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_toybear_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21046" level="1" /> <!-- Release Seal on Agathion - Button-Eyed Bear Doll -->
+			<skill id="23061" level="1" /> <!-- Button-Eyed Bear Doll Agathion Special Skill - Ability of Blessed Return -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20305" name="Agathion Seal Bracelet - Button-Eyed Bear Doll" additionalName="Resurrection (7-day)" type="Armor">
+		<!-- Bracelet that summons Button-Eyed Bear Doll Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 12 hours. -->
+		<set name="icon" val="BranchSys.icon.br_aga_toybear_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21046" level="1" /> <!-- Release Seal on Agathion - Button-Eyed Bear Doll -->
+			<skill id="23062" level="1" /> <!-- Button-Eyed Bear Doll Agathion Special Skill - Ability of Blessed Resurrection -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20306" name="Agathion Seal Bracelet - Button-Eyed Bear Doll" additionalName="Vitality (7-day)" type="Armor">
+		<!-- Bracelet that summons Button-Eyed Bear Doll Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_toybear_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21046" level="1" /> <!-- Release Seal on Agathion - Button-Eyed Bear Doll -->
+			<skill id="23063" level="1" /> <!-- Button-Eyed Bear Doll Agathion Special Skill - Ability of Vitality Recovery -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20307" name="Agathion Seal Bracelet - God of Fortune" type="Armor">
+		<!-- Bracelet that summons God of Fortune Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_wealth_god_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21047" level="1" /> <!-- Release Seal on Agathion - God of Fortune -->
+			<skill id="23053" level="1" /> <!-- God of Fortune Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20308" name="Agathion Seal Bracelet - God of Fortune" additionalName="Vitality (7-day)" type="Armor">
+		<!-- Bracelet that summons God of Fortune Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_wealth_god_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21047" level="1" /> <!-- Release Seal on Agathion - God of Fortune -->
+			<skill id="23064" level="1" /> <!-- God of Fortune Agathion Special Skill - Vitality Recovery Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20309" name="Agathion Seal Bracelet - Dryad" type="Armor">
+		<!-- Bracelet that summons Dryad Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_dryad_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21048" level="1" /> <!-- Release Seal on Agathion - Dryad -->
+			<skill id="23054" level="1" /> <!-- Dryad Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20310" name="Agathion Seal Bracelet - Wonboso" type="Armor">
+		<!-- Bracelet that summons Wonboso Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_cashcow_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21049" level="1" /> <!-- Release Seal on Agathion - Wonboso -->
+			<skill id="23055" level="1" /> <!-- Wonboso Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20311" name="Agathion Seal Bracelet - Wonboso" additionalName="Wind Walk (7-day)" type="Armor">
+		<!-- Bracelet that summons Wonboso Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_cashcow_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21049" level="1" /> <!-- Release Seal on Agathion - Wonboso -->
+			<skill id="23065" level="1" /> <!-- Wonboso Agathion Special Skill - Wind Walk Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20312" name="Agathion Seal Bracelet - Daewoonso" type="Armor">
+		<!-- Bracelet that summons Daewoonso Agathion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_aga_luckycow_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="21050" level="1" /> <!-- Release Seal on Agathion - Daewoonso -->
+			<skill id="23056" level="1" /> <!-- Daewoonso Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20313" name="Agathion Seal Bracelet - Daewoonso" additionalName="New Year's Gift (7-day)" type="Armor">
+		<!-- Bracelet that summons Daewoonso Agathion. Cannot be exchanged or dropped. Special skill reuse delay is 1 hour. -->
+		<set name="icon" val="BranchSys.icon.br_aga_luckycow_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21050" level="1" /> <!-- Release Seal on Agathion - Daewoonso -->
+			<skill id="23066" level="1" /> <!-- Daewoonso Agathion Special Skill - New Year's Gift Ability -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="20314" name="Birthday Cake Pack" additionalName="Vitality" type="EtcItem">
+		<!-- Wrapped pack containing a Birthday Cake. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20320" min="1" max="1" chance="100" /> <!-- Birthday Cake - Energy - 24-Hour Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="20315" name="Goggle Pack" type="EtcItem">
+		<!-- Wrapped pack containing Goggles. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20321" min="1" max="1" chance="100" /> <!-- Goggle -->
+		</capsuled_items>
+	</item>
+	<item id="20316" name="Napoleon Hat Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Napoleon Hat. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20322" min="1" max="1" chance="100" /> <!-- Napoleon Hat -->
+		</capsuled_items>
+	</item>
+	<item id="20317" name="Horn Hairband Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Horn Hairband. Exclusive to females. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20323" min="1" max="1" chance="100" /> <!-- Horn Hairband -->
+		</capsuled_items>
+	</item>
+	<item id="20318" name="Black Gem Mask Pack" type="EtcItem">
+		<!-- Wrapped pack containing a Black Gem Mask. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20324" min="1" max="1" chance="100" /> <!-- Black Gem Mask -->
+		</capsuled_items>
+	</item>
+	<item id="20319" name="Plastic Hair Pack" type="EtcItem">
+		<!-- Wrapped pack containing Plastic Hair. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20325" min="1" max="1" chance="100" /> <!-- Plastic Hair -->
+		</capsuled_items>
+	</item>
+	<item id="20320" name="Birthday Cake" additionalName="Vitality (24-hour)" type="EtcItem">
+		<!-- Summons a Birthday Cake that recovers Vitality when XP are acquired. It'll be effective only when summoned away at a certain distance from the town. It lasts for 20 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_birthday_cake_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="time" val="1440" />
+		<conditions addName="1" msgId="113">
+			<player vehicleMounted="false" />
+			<!-- TEMP FIX: To prevent retail bug lose a cake in ship/airship -->
+		</conditions>
+		<skills>
+			<skill id="22034" level="1" /> <!-- Birthday Cake -->
+		</skills>
+	</item>
+	<item id="20321" name="Goggle" type="Armor">
+		<!-- Dimensional Item. A stylish goggle accessory with a fine silver decoration. Uses 1 hair accessory slot. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant -->
+		<set name="icon" val="BranchSys.icon.br_goggles_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="20322" name="Napoleon Hat" type="Armor">
+		<!-- A Napoleon Hat accessory that has world conquering energy. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_napoleonic_cap_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="20323" name="Horn Hairband" type="Armor">
+		<!-- A pink hairband accessory with a cute horn dangling. Exclusive to females. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_horn_hairband_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+		<conditions msgId="1518">
+			<player sex="1" />
+		</conditions>
+	</item>
+	<item id="20324" name="Black Gem Mask" type="Armor">
+		<!-- A black gem mask accessory made of luxurious metal material. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_black_gem_mask_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="20325" name="Plastic Hair" type="Armor">
+		<!-- Plastic Hair. It changes to an attractive pink wig for female and a blue wig for male. Uses 2 accessory slots. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_plastic_hair_f_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="20326" name="Beast Soulshot Pack" type="EtcItem">
+		<!-- If used, five thousand Beast Soulshots are acquired. -->
+		<set name="icon" val="BranchSys.icon.br_box_beast_soul_shot_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="commissionItemType" val="PET_SUPPLIES" />
+		<capsuled_items>
+			<item id="20332" min="5000" max="5000" chance="100" /> <!-- Beast Soulshot -->
+		</capsuled_items>
+	</item>
+	<item id="20327" name="Beast Spiritshot Pack" type="EtcItem">
+		<!-- If used, five thousand Beast Spiritshots are acquired. -->
+		<set name="icon" val="BranchSys.icon.br_box_beast_spirit_shot_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="commissionItemType" val="PET_SUPPLIES" />
+		<capsuled_items>
+			<item id="20333" min="5000" max="5000" chance="100" /> <!-- Beast Spiritshot -->
+		</capsuled_items>
+	</item>
+	<item id="20328" name="Blessed Beast Spiritshot Pack" type="EtcItem">
+		<!-- If used, five thousand Blessed Beast Spiritshots are acquired. -->
+		<set name="icon" val="BranchSys.icon.br_box_blessed_beast_spirit_shot_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="commissionItemType" val="PET_SUPPLIES" />
+		<capsuled_items>
+			<item id="20334" min="5000" max="5000" chance="100" /> <!-- Blessed Beast Spiritshot -->
+		</capsuled_items>
+	</item>
+	<item id="20329" name="Beast Soulshot Large Pack" type="EtcItem">
+		<!-- If used, ten thousand Beast Soulshots are acquired. -->
+		<set name="icon" val="BranchSys.icon.br_box_beast_soul_shot_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="commissionItemType" val="PET_SUPPLIES" />
+		<capsuled_items>
+			<item id="20332" min="10000" max="10000" chance="100" /> <!-- Beast Soulshot -->
+		</capsuled_items>
+	</item>
+	<item id="20330" name="Beast Spiritshot Large Pack" type="EtcItem">
+		<!-- If used, ten thousand Beast Spiritshots are acquired. -->
+		<set name="icon" val="BranchSys.icon.br_box_beast_spirit_shot_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="commissionItemType" val="PET_SUPPLIES" />
+		<capsuled_items>
+			<item id="20333" min="10000" max="10000" chance="100" /> <!-- Beast Spiritshot -->
+		</capsuled_items>
+	</item>
+	<item id="20331" name="Blessed Beast Spiritshot Large Pack" type="EtcItem">
+		<!-- If used, ten thousand Blessed Beast Spiritshots are acquired. -->
+		<set name="icon" val="BranchSys.icon.br_box_blessed_beast_spirit_shot_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="commissionItemType" val="PET_SUPPLIES" />
+		<capsuled_items>
+			<item id="20334" min="10000" max="10000" chance="100" /> <!-- Blessed Beast Spiritshot -->
+		</capsuled_items>
+	</item>
+	<item id="20332" name="Beast Soulshot" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a pet/servitor, temporarily increasing its attack power significantly. Used from the master's inventory. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="BranchSys.icon.br_beast_soul_shot_i00" />
+		<set name="default_action" val="SUMMON_SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="BeastSoulShot" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="for_npc" val="true" />
+		<skills>
+			<skill id="22036" level="1" /> <!-- Beast Soulshot -->
+		</skills>
+	</item>
+	<item id="20333" name="Beast Spiritshot" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a pet/servitor, temporarily increasing its magic power. Used from the master's inventory. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="BranchSys.icon.br_beast_spirit_shot_i00" />
+		<set name="default_action" val="SUMMON_SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="BeastSpiritShot" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="for_npc" val="true" />
+		<skills>
+			<skill id="22037" level="1" /> <!-- Beast Spiritshot -->
+		</skills>
+	</item>
+	<item id="20334" name="Blessed Beast Spiritshot" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a pet/servitor, temporarily increasing its magic power significantly. Used from the master's inventory. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="BranchSys.icon.br_blessed_beast_spirit_shot_i00" />
+		<set name="default_action" val="SUMMON_SPIRITSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="BeastSpiritShot" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="for_npc" val="true" />
+		<skills>
+			<skill id="22038" level="1" /> <!-- Blessed Beast Spiritshot -->
+		</skills>
+	</item>
+	<item id="20335" name="Rune of XP 30%" additionalName="5-hour" type="EtcItem">
+		<!-- An ancient charm endowed with mysterious symbols. When held in your inventory, increases acquired XP by 30%. The timer decreases even during log-off state. Only one XP Rune can be applied at any given time regardless of additional XP Runes in ones inventory. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_exp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="300" />
+		<skills>
+			<skill id="26046" level="3" /> <!-- Rune of XP 30% -->
+		</skills>
+	</item>
+	<item id="20336" name="Rune of XP 50%" additionalName="5-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. Increases acquired XP by 50%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_exp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="300" />
+		<skills>
+			<skill id="26046" level="5" /> <!-- Rune of XP 50% -->
+		</skills>
+	</item>
+	<item id="20337" name="Rune of XP 30%" additionalName="10-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It increases acquired XP by 30%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_exp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="600" />
+		<skills>
+			<skill id="26046" level="3" /> <!-- Rune of XP 30% -->
+		</skills>
+	</item>
+	<item id="20338" name="Rune of XP 50%" additionalName="10-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. Increases acquired XP by 50%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_exp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="600" />
+		<skills>
+			<skill id="26046" level="5" /> <!-- Rune of XP 50% -->
+		</skills>
+	</item>
+	<item id="20339" name="Rune of XP 30%" additionalName="7-day" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It increases acquired XP by 30%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_exp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="26046" level="3" /> <!-- Rune of XP 30% -->
+		</skills>
+	</item>
+	<item id="20340" name="Rune of XP 50%" additionalName="7-day" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. Increases acquired XP by 50%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_exp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="26046" level="5" /> <!-- Rune of XP 50% -->
+		</skills>
+	</item>
+	<item id="20341" name="Rune of SP 30%" additionalName="5-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It increases acquired SP by 30%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_sp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="300" />
+		<skills>
+			<skill id="26047" level="3" /> <!-- Rune of SP 30% -->
+		</skills>
+	</item>
+	<item id="20342" name="Rune of SP 50%" additionalName="5-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. Increases acquired SP by 50%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_sp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="300" />
+		<skills>
+			<skill id="26047" level="5" /> <!-- Rune of SP 50% -->
+		</skills>
+	</item>
+	<item id="20343" name="Rune of SP 30%" additionalName="10-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It increases acquired SP by 30%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_sp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="600" />
+		<skills>
+			<skill id="26047" level="3" /> <!-- Rune of SP 30% -->
+		</skills>
+	</item>
+	<item id="20344" name="Rune of SP 50%" additionalName="10-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. Increases acquired SP by 50%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_sp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="600" />
+		<skills>
+			<skill id="26047" level="5" /> <!-- Rune of SP 50% -->
+		</skills>
+	</item>
+	<item id="20345" name="Rune of SP 30%" additionalName="7-day" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It increases acquired SP by 30%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_sp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="26047" level="3" /> <!-- Rune of SP 30% -->
+		</skills>
+	</item>
+	<item id="20346" name="Rune of SP 50%" additionalName="7-day" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. Increases acquired SP by 50%. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_sp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="26047" level="5" /> <!-- Rune of SP 50% -->
+		</skills>
+	</item>
+	<item id="20347" name="Rune of Crystal Level 3" additionalName="5-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It decreases 3 levels of penalty for your equipment grade. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_rp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="300" />
+		<skills>
+			<skill id="26048" level="3" /> <!-- Rune of Crystal Form Level 3 -->
+		</skills>
+	</item>
+	<item id="20348" name="Rune of Crystal Level 5" additionalName="5-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It decreases 5 levels of penalty for your equipment grade. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_rp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="300" />
+		<skills>
+			<skill id="26048" level="5" /> <!-- Rune of Crystal Form Level 5 -->
+		</skills>
+	</item>
+	<item id="20349" name="Rune of Crystal Level 3" additionalName="10-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It decreases 3 levels of penalty for your equipment grade. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_rp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="600" />
+		<skills>
+			<skill id="26048" level="3" /> <!-- Rune of Crystal Form Level 3 -->
+		</skills>
+	</item>
+	<item id="20350" name="Rune of Crystal Level 5" additionalName="10-hour" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It decreases 5 levels of penalty for your equipment grade. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_rp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="600" />
+		<skills>
+			<skill id="26048" level="5" /> <!-- Rune of Crystal Form Level 5 -->
+		</skills>
+	</item>
+	<item id="20351" name="Rune of Crystal Level 3" additionalName="7-day" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It decreases 3 levels of penalty for your equipment grade. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_rp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="26048" level="3" /> <!-- Rune of Crystal Form Level 3 -->
+		</skills>
+	</item>
+	<item id="20352" name="Rune of Crystal Level 5" additionalName="7-day" type="EtcItem">
+		<!-- Ancient characters which bestow a mysterious ability if stored in the inventory. It decreases 5 levels of penalty for your equipment grade. The remaining time decreases even when not playing. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_rune_of_rp_i00" />
+		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="26048" level="5" /> <!-- Rune of Crystal Form Level 5 -->
+		</skills>
+	</item>
+	<item id="20353" name="Greater CP Potion" type="EtcItem">
+		<!-- It recovers CP by 200. Delay for reuse is very short. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_cp_potion_i01" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="100" />
+		<set name="reuse_delay" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_event_restricted" val="true" />
+		<skills>
+			<skill id="22042" level="1" /> <!-- High Grade Potion of Will -->
+		</skills>
+	</item>
+	<item id="20354" name="Secret medicine of Will (C-Grade)" type="EtcItem">
+		<!-- It recovers CP by 800. Any character above level 20 and below level 39 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_combative_d_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="7" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="D" />
+		<skills>
+			<skill id="22043" level="2" /> <!-- Secret Medicine of Will - D grade -->
+		</skills>
+	</item>
+	<item id="20355" name="Secret medicine of Will (C-Grade)" type="EtcItem">
+		<!-- It recovers CP by 1500. Any character above level 40 and below level 51 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_combative_c_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="7" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="C" />
+		<skills>
+			<skill id="22043" level="3" /> <!-- Secret Medicine of Will - C grade -->
+		</skills>
+	</item>
+	<item id="20356" name="Secret medicine of Will (B-Grade)" type="EtcItem">
+		<!-- It recovers CP by 2000. Any character above level 52 and below level 60 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_combative_b_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="7" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="B" />
+		<skills>
+			<skill id="22043" level="4" /> <!-- Secret Medicine of Will - B grade -->
+		</skills>
+	</item>
+	<item id="20357" name="Secret medicine of Will (A-Grade)" type="EtcItem">
+		<!-- It recovers CP by 2500. Any character above level 61 and below level 75 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_combative_a_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="7" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="A" />
+		<skills>
+			<skill id="22043" level="5" /> <!-- Secret Medicine of Will - A grade -->
+		</skills>
+	</item>
+	<item id="20358" name="Secret medicine of Will (S-Grade)" type="EtcItem">
+		<!-- It recovers CP by 3000. Can only be used by characters between level 76 and 84 upon themselves. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_combative_s_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="7" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="S" />
+		<set name="is_event_restricted" val="true" />
+		<skills>
+			<skill id="22043" level="6" /> <!-- Secret Medicine of Will - S grade -->
+		</skills>
+	</item>
+	<item id="20359" name="Secret medicine of Life (C-Grade)" type="EtcItem">
+		<!-- Recovers HP by 50%. Any character above level 20 and below level 39 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_life_d_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="2" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="D" />
+		<skills>
+			<skill id="22044" level="2" /> <!-- Secret Medicine of Life - D grade -->
+		</skills>
+	</item>
+	<item id="20360" name="Secret medicine of Life (C-Grade)" type="EtcItem">
+		<!-- Recovers HP by 50%. Any character above level 40 and below level 51 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_life_c_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="3" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="C" />
+		<skills>
+			<skill id="22044" level="3" /> <!-- Secret Medicine of Life - C grade -->
+		</skills>
+	</item>
+	<item id="20361" name="Secret medicine of Life (B-Grade)" type="EtcItem">
+		<!-- Recovers HP by 50%. Any character above level 52 and below level 60 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_life_b_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="4" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="B" />
+		<skills>
+			<skill id="22044" level="4" /> <!-- Secret Medicine of Life - B grade -->
+		</skills>
+	</item>
+	<item id="20362" name="Secret medicine of Life (A-Grade)" type="EtcItem">
+		<!-- Recovers HP by 50%. Any character above level 61 and below level 75 can use it only for oneself. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_life_a_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="5" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="A" />
+		<skills>
+			<skill id="22044" level="5" /> <!-- Secret Medicine of Life - A grade -->
+		</skills>
+	</item>
+	<item id="20363" name="Secret medicine of Life (S-Grade)" type="EtcItem">
+		<!-- Recovers HP by 50%. Can only be used by characters between level 76 and 84 upon themselves. Reuse delay 5 minutes. Cannot be exchanged or dropped. -->
+		<set name="icon" val="br_cashtex.item.br_cash_elixir_of_life_s_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="shared_reuse_group" val="6" />
+		<set name="reuse_delay" val="300000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="Elixir" />
+		<set name="crystal_type" val="S" />
+		<set name="is_event_restricted" val="true" />
+		<skills>
+			<skill id="22044" level="6" /> <!-- Secret Medicine of Life - S grade -->
+		</skills>
+	</item>
+	<item id="20364" name="Transformation Scroll: Omen Beast" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Omen Beast for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22045" level="1" /> <!-- Onyx Beast Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20365" name="Transformation Scroll: Death Blader" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Death Blader for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22046" level="1" /> <!-- Death Blader Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20366" name="Transformation Scroll: Grail Apostle" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Grail Apostle for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22047" level="1" /> <!-- Grail Apostle Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20367" name="Transformation Scroll: Unicorn" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Unicorn for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22048" level="1" /> <!-- Unicorn Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20368" name="Transformation Scroll: Lilim Knight" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Lilim Knight for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22049" level="1" /> <!-- Lilim Knight Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20369" name="Transformation Scroll: Golem Guardian" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Golem Guardian for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22050" level="1" /> <!-- Golem Guardian Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20370" name="Transformation Scroll: Inferno Drake" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Inferno Drake for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22051" level="1" /> <!-- Inferno Drake Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20371" name="Transformation Scroll: Dragon Bomber" type="EtcItem">
+		<!-- Transformation scroll that transforms you to Dragon Bomber for 30 min. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="120" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22052" level="1" /> <!-- Dragon Bomber Transformation Scroll -->
+		</skills>
+	</item>
+	<item id="20372" name="Scroll of Escape: Talking Island Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Talking Island Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="1" /> <!-- Escape - Talking Island Village -->
+		</skills>
+	</item>
+	<item id="20373" name="Scroll of Escape: Elven Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Elven Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="2" /> <!-- Escape - Elven Village -->
+		</skills>
+	</item>
+	<item id="20374" name="Scroll of Escape: Dark Elf Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Dark Elf Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="3" /> <!-- Escape - Dark Elf Village -->
+		</skills>
+	</item>
+	<item id="20375" name="Scroll of Escape: Orc Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Orc Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="4" /> <!-- Escape - Orc Village -->
+		</skills>
+	</item>
+	<item id="20376" name="Scroll of Escape: Dwarven Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Dwarven Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="5" /> <!-- Escape - Dwarven Village -->
+		</skills>
+	</item>
+	<item id="20377" name="Scroll of Escape: Gludin Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Gludin Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="6" /> <!-- Escape - Gludin Village -->
+		</skills>
+	</item>
+	<item id="20378" name="Scroll of Escape: Town of Gludio" type="EtcItem">
+		<!-- Dimensional Item. Magic scroll that teleports you to the Town of Gludio. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="7" /> <!-- Escape - Town of Gludio -->
+		</skills>
+	</item>
+	<item id="20379" name="Scroll of Escape: Town of Dion" type="EtcItem">
+		<!-- Magic scroll that moves you to Town of Dion. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="8" /> <!-- Escape - Town of Dion -->
+		</skills>
+	</item>
+	<item id="20380" name="Scroll of Escape: Floran Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Floran Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="9" /> <!-- Escape - Floran Village -->
+		</skills>
+	</item>
+	<item id="20381" name="Scroll of Escape: Giran Castle Town" type="EtcItem">
+		<!-- Dimensional Item. Magic scroll that teleports you to Giran Castle Town. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="10" /> <!-- Escape - Giran Castle Town -->
+		</skills>
+	</item>
+	<item id="20382" name="Scroll of Escape: Hardin's Academy" type="EtcItem">
+		<!-- Magic scroll that moves you to Hardin's Academy. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="11" /> <!-- Escape - Hardin's Academy -->
+		</skills>
+	</item>
+	<item id="20383" name="Scroll of Escape: Heine" type="EtcItem">
+		<!-- Magic scroll that moves you to Heine. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="12" /> <!-- Escape - Heine -->
+		</skills>
+	</item>
+	<item id="20384" name="Scroll of Escape: Town of Oren" type="EtcItem">
+		<!-- Magic scroll that moves you to Town of Oren. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="13" /> <!-- Escape - Town of Oren -->
+		</skills>
+	</item>
+	<item id="20385" name="Scroll of Escape: Ivory Tower" type="EtcItem">
+		<!-- Magic scroll that moves you to Ivory Tower. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="14" /> <!-- Escape - Ivory Tower -->
+		</skills>
+	</item>
+	<item id="20386" name="Scroll of Escape: Hunters Village" type="EtcItem">
+		<!-- Magic scroll that moves you to Hunters Village. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="15" /> <!-- Escape - Hunters Village -->
+		</skills>
+	</item>
+	<item id="20387" name="Scroll of Escape: Town of Aden" type="EtcItem">
+		<!-- Dimensional Item. Magic scroll that teleports you to the Town of Aden. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="16" /> <!-- Escape - Town of Aden -->
+		</skills>
+	</item>
+	<item id="20388" name="Scroll of Escape: Town of Goddard" type="EtcItem">
+		<!-- Magic scroll that moves you to Town of Goddard. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="17" /> <!-- Escape - Town of Goddard -->
+		</skills>
+	</item>
+	<item id="20389" name="Scroll of Escape: Rune Township" type="EtcItem">
+		<!-- Magic scroll that moves you to Rune Township. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="18" /> <!-- Escape - Rune Township -->
+		</skills>
+	</item>
+	<item id="20390" name="Scroll of Escape: Town of Schuttgart" type="EtcItem">
+		<!-- Magic scroll that moves you to Town of Schuttgart. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_escape_scroll_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<conditions addName="1" msgId="113">
+			<player flyMounted="false" />
+		</conditions>
+		<skills>
+			<skill id="22053" level="19" /> <!-- Escape - Town of Schuttgart -->
+		</skills>
+	</item>
+	<item id="20391" name="Vitality Maintaining Potion" type="EtcItem">
+		<!-- Magic potion that maintains Vitality. Reuse delay 30 minutes. Cannot be exchanged or dropped. Vitality item with a limited number of use. -->
+		<set name="icon" val="BranchSys.icon.br_vitality_potion_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="36" />
+		<set name="shared_reuse_group" val="15" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="1800000" />
+		<skills>
+			<skill id="22054" level="1" /> <!-- Vitality Maintaining Potion -->
+		</skills>
+	</item>
+	<item id="20392" name="Vitality Replenishing Potion" type="EtcItem">
+		<!-- Magic potion that replenishes some Vitality. Re-use time is 60 minutes. Cannot be exchanged or dropped. Vitality item with a limited number of use. -->
+		<set name="icon" val="BranchSys.icon.br_vitality_potion_i01" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="material" val="LIQUID" />
+		<set name="shared_reuse_group" val="106" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22055" level="1" /> <!-- Vitality Replenishing Potion -->
+		</skills>
+	</item>
+	<item id="20393" name="Sweet Fruit Cocktail" type="EtcItem">
+		<!-- A Cocktail made of various rare fruits. When consumed, the effects of Wind Walk, Haste, Vampiric Rage, Might, Shield, Death Whisper, Guidance and Bless the Body can be felt for 1 hour. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="BranchSys.icon.br_fruit_cocktail_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="reuse_delay" val="3000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22057" level="1" /> <!-- Haste -->
+			<skill id="22064" level="1" /> <!-- Vampiric Rage -->
+			<skill id="22058" level="1" /> <!-- Might -->
+			<skill id="22059" level="1" /> <!-- Shield -->
+			<skill id="22060" level="1" /> <!-- Death Whisper -->
+			<skill id="22061" level="1" /> <!-- Guidance -->
+			<skill id="22065" level="1" /> <!-- Blessed Body -->
+			<skill id="22056" level="1" /> <!-- Wind Walk -->
+		</skills>
+	</item>
+	<item id="20394" name="Fresh Fruit Cocktail" type="EtcItem">
+		<!-- A Cocktail made of various rare fruits. When consumed, the effects of Berserker Spirit, Magic Barrier, Bless the Soul, Empower, Greater Acumen, Clarity, Bless the Body and Wild Magic can be felt for 1 hour. Cannot be exchanged, dropped, or sold. -->
+		<set name="icon" val="BranchSys.icon.br_fruit_cocktail_i01" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="reuse_delay" val="3000" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22067" level="1" /> <!-- Magic Barrier -->
+			<skill id="22068" level="1" /> <!-- Blessed Soul -->
+			<skill id="22062" level="1" /> <!-- Empower -->
+			<skill id="22063" level="1" /> <!-- Greater Acumen -->
+			<skill id="22069" level="1" /> <!-- Clarity -->
+			<skill id="22065" level="1" /> <!-- Blessed Body -->
+			<skill id="22070" level="1" /> <!-- Wild Magic -->
+			<skill id="22066" level="1" /> <!-- Berserker Spirit -->
+		</skills>
+	</item>
+	<item id="20395" name="Steam Beatle Mount Bracelet Pack" type="EtcItem">
+		<!-- A wrapped pack containing a bracelet that summons Steam Beatle. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="20396" min="1" max="1" chance="100" /> <!-- Steam Beatle Mount Bracelet -->
+		</capsuled_items>
+	</item>
+	<item id="20396" name="Steam Beatle Mount Bracelet" type="Armor">
+		<!-- Can mount a steam beetle when equipped. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_rbracelet_aga_agit_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="839" level="1" type="ON_UNEQUIP" /> <!-- Dismount -->
+			<skill id="8261" level="1" /> <!-- Steam Beetle Mount -->
+		</skills>
+	</item>
+	<item id="20397" name="Newbie Level-Up Pack" type="EtcItem">
+		<!-- When used, several types of items that help hunting can be acquired. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_lucky_bag_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="6354" min="1" max="1" chance="100" /> <!-- Falchion - for Beginners -->
+			<item id="6355" min="1" max="1" chance="100" /> <!-- Mage Staff - for Beginners -->
+			<item id="13121" min="1" max="1" chance="100" /> <!-- Purple-Maned Horse 7-Day Pack -->
+			<item id="1060" min="20" max="20" chance="100" /> <!-- Lesser Healing Potion -->
+			<item id="5789" min="1000" max="1000" chance="100" /> <!-- Soulshot: No Grade for Beginners -->
+			<item id="5790" min="1000" max="1000" chance="100" /> <!-- Spiritshot: No Grade for Beginners -->
+			<item id="9191" min="1" max="1" chance="100" /> <!-- Shadow Item - Teddy Bear Hat - Big Head -->
+			<item id="5593" min="1" max="1" chance="100" /> <!-- SP Scroll (Low-Grade) -->
+		</capsuled_items>
+	</item>
+	<item id="20398" name="Fast Growth Pack" type="EtcItem">
+		<!-- When used, several types of items that help hunting can be acquired. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_lucky_bag_box_i00" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="13421" min="10" max="10" chance="100" /> <!-- Honey Wheat Cake -->
+			<item id="22000" min="1" max="1" chance="100" /> <!-- Small Fortuna box -->
+			<item id="22003" min="1" max="1" chance="100" /> <!-- Small Fortuna cube -->
+			<item id="10649" min="3" max="3" chance="100" /> <!-- Feather of Blessing -->
+		</capsuled_items>
+	</item>
+	<item id="20399" name="Laborer Hat" additionalName="Blessed Body (7-day)" type="Armor">
+		<!-- Hat that was worn by Reipung. Cannot be exchanged or dropped. -->
+		<set name="icon" val="BranchSys.icon.br_people_cap_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="time" val="10080" />
+		<skills>
+			<skill id="21052" level="1" /> <!-- Blessed Body -->
+		</skills>
+	</item>
+</list>

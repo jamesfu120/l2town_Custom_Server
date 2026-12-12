@@ -6,7 +6,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="6064" hpRegen="41.3470424277186" mp="584" mpRegen="2.1" />
-			<attack physical="624.124257296051" magical="130.530898435504" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="624.124257296051" magical="130.530898435504" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="260.15328" magical="253.82" evasion="-18" />
 			<speed>
 				<walk ground="70" />
@@ -38,8 +38,8 @@
 	<npc id="25501" level="30" type="RaidBoss" name="Grave Robber Leader Akata" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25502" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25503" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25502" count="3" respawnTime="360" weightPoint="1" /> <!-- Akata's Warrior -->
+				<npc id="25503" count="2" respawnTime="360" weightPoint="1" /> <!-- Akata's Subordinate -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="PhysicalSpecial_b" id="4722" level="3" />
@@ -50,8 +50,8 @@
 		<acquire exp="2417861" sp="580" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="35435.111297774" hpRegen="54.2850964385025" mp="329.170829170829" mpRegen="1.5" />
-			<attack physical="307.271635030347" magical="23.2649915900169" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355.46218487395" magical="173.775804027905" evasion="-18" />
+			<attack physical="307.271635030347" magical="23.2649915900169" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="355.46218487395" magical="173.775804027905" evasion="-11" />
 			<speed>
 				<walk ground="36" />
 				<run ground="190" />
@@ -73,17 +73,21 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="4555" min="1" max="1" chance="15" /> <!-- Greater CON Dye <Con + 1 Str - 1> -->
-				<item id="4553" min="1" max="1" chance="15" /> <!-- Greater STR Dye <STR + 1 CON - 1> -->
-				<item id="4554" min="1" max="1" chance="15" /> <!-- Greater STR Dye <STR + 1 DEX - 1> -->
-				<item id="224" min="1" max="1" chance="2.5" /> <!-- Maingauche -->
-				<item id="417" min="1" max="1" chance="2.5" /> <!-- Manticore Skin Gaiters -->
-				<item id="1660" min="1" max="1" chance="2.5" /> <!-- Cursed Maingauche -->
-				<item id="395" min="1" max="1" chance="2.5" /> <!-- Manticore Skin Shirt -->
-				<item id="6575" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+				<group chance="16.0788">
+					<item id="395" min="1" max="1" chance="23.56" /> <!-- Manticore Skin Shirt -->
+					<item id="417" min="1" max="1" chance="11.7581" /> <!-- Manticore Skin Gaiters -->
+					<item id="224" min="1" max="1" chance="8.0852" /> <!-- Maingauche -->
+					<item id="1660" min="1" max="1" chance="56.5967" /> <!-- Cursed Maingauche -->
+				</group>
+				<group chance="40.1284">
+					<item id="4553" min="1" max="1" chance="32.7273" /> <!-- Greater STR Dye (STR + 1 CON - 1) -->
+					<item id="4554" min="1" max="1" chance="32.7273" /> <!-- Greater STR Dye (STR + 1 DEX - 1) -->
+					<item id="4555" min="1" max="1" chance="32.7273" /> <!-- Greater CON Dye (Con + 1 Str - 1) -->
+					<item id="6575" min="1" max="1" chance="1.8181" /> <!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="50.62" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="50" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -138,7 +142,7 @@
 		<equipment rhand="8529" /> <!-- Monster Only (Knife) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2834" hpRegen="21.714038575401" mp="329" mpRegen="1.5" />
-			<attack physical="222.437554766423" magical="28.8595106837795" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="222.437554766423" magical="28.8595106837795" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="177.696405" magical="173.38" evasion="-18" />
 			<speed>
 				<walk ground="45" />
@@ -170,7 +174,7 @@
 	<npc id="25504" level="39" type="RaidBoss" name="Nellis' Vengeful Spirit" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25505" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25505" count="3" respawnTime="360" weightPoint="1" /> <!-- Nellis' Follower -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="3" />
@@ -181,8 +185,8 @@
 		<acquire exp="5476117" sp="1314" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="57335.1532969341" hpRegen="81.0293683271628" mp="463.036963036963" mpRegen="1.8" />
-			<attack physical="607.282251437962" magical="54.7990646521506" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="457.8125" magical="223.214285714286" evasion="-18" />
+			<attack physical="607.282251437962" magical="54.7990646521506" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="457.8125" magical="223.214285714286" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="190" />
@@ -206,24 +210,28 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="952" min="1" max="3" chance="40" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="2453" min="1" max="1" chance="10" /> <!-- Chain Gloves -->
-				<item id="2429" min="1" max="1" chance="10" /> <!-- Chain Boots -->
-				<item id="2432" min="1" max="1" chance="10" /> <!-- Dwarven Chain Boots -->
-				<item id="2431" min="1" max="1" chance="10" /> <!-- Plated Leather Boots -->
-				<item id="2454" min="1" max="1" chance="10" /> <!-- Karmian Gloves -->
-				<item id="2430" min="1" max="1" chance="10" /> <!-- Karmian Boots -->
-				<item id="2433" min="1" max="1" chance="10" /> <!-- Boots of Seal -->
-				<item id="951" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="2452" min="1" max="1" chance="10" /> <!-- Reinforced Mithril Gloves -->
-				<item id="62" min="1" max="1" chance="10" /> <!-- Reinforced Mithril Boots -->
-				<item id="96" min="1" max="1" chance="2.5" /> <!-- Scythe -->
-				<item id="298" min="1" max="1" chance="2.5" /> <!-- Orcish Glaive -->
-				<item id="302" min="1" max="1" chance="2.5" /> <!-- Body Slasher -->
-				<item id="6573" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+				<group chance="131.9749">
+					<item id="62" min="1" max="1" chance="16.6989" /> <!-- Reinforced Mithril Boots -->
+					<item id="2429" min="1" max="1" chance="11.1326" /> <!-- Chain Boots -->
+					<item id="2430" min="1" max="1" chance="8.3495" /> <!-- Karmian Boots -->
+					<item id="2431" min="1" max="1" chance="6.6796" /> <!-- Plated Leather Boots -->
+					<item id="2432" min="1" max="1" chance="5.5663" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="1" chance="4.7711" /> <!-- Boots of Seal -->
+					<item id="2452" min="1" max="1" chance="4.1747" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2453" min="1" max="1" chance="3.7109" /> <!-- Chain Gloves -->
+					<item id="2454" min="1" max="1" chance="33.3978" /> <!-- Karmian Gloves -->
+					<item id="96" min="1" max="1" chance="1.8395" /> <!-- Scythe -->
+					<item id="298" min="1" max="1" chance="1.8395" /> <!-- Orcish Glaive -->
+					<item id="302" min="1" max="1" chance="1.8396" /> <!-- Body Slasher -->
+				</group>
+				<group chance="49.1796">
+					<item id="951" min="1" max="1" chance="21.2615" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+					<item id="952" min="1" max="3" chance="77.9589" /> <!-- Scroll: Enchant Armor (C-grade) -->
+					<item id="6573" min="1" max="1" chance="0.7796" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="49.85" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="50" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -240,7 +248,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8668" hpRegen="30.8726873073006" mp="447" mpRegen="1.8" />
-			<attack physical="818.216874587137" magical="258.363037300478" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="818.216874587137" magical="258.363037300478" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="222.664305" magical="217.24" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -275,8 +283,8 @@
 	<npc id="25506" level="37" type="RaidBoss" name="Rayito the Looter" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25507" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25508" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25507" count="1" respawnTime="360" weightPoint="1" /> <!-- Rayito's Guard Captain -->
+				<npc id="25508" count="3" respawnTime="360" weightPoint="1" /> <!-- Rayito's Henchman -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="3" />
@@ -288,7 +296,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="51211.2557748845" hpRegen="29.4232868171158" mp="432.067932067932" mpRegen="1.8" />
 			<attack physical="524.644259237521" magical="47.850785477153" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="434.126984126984" magical="211.693068835926" evasion="-18" />
+			<defence physical="434.126984126984" magical="211.693068835926" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="190" />
@@ -310,13 +318,17 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6574" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Armor (C-grade) -->
-				<item id="397" min="1" max="1" chance="10" /> <!-- Reinforced Mithril Shirt -->
-				<item id="2387" min="1" max="1" chance="10" /> <!-- Reinforced Mithril Gaiters -->
-				<item id="281" min="1" max="1" chance="5" /> <!-- Crystallized Ice Bow -->
+				<group chance="14.3314">
+					<item id="397" min="1" max="1" chance="25.1546" /> <!-- Reinforced Mithril Shirt -->
+					<item id="2387" min="1" max="1" chance="12.5618" /> <!-- Reinforced Mithril Gaiters -->
+					<item id="281" min="1" max="1" chance="62.2836" /> <!-- Crystallized Ice Bow -->
+				</group>
+				<group chance="9.0621">
+					<item id="6574" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (C-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="49.1" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="50" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -409,8 +421,8 @@
 	<npc id="25509" level="53" type="RaidBoss" name="Dark Shaman Varangka" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25511" count="4" respawnTime="360" weightPoint="1" />
-				<npc id="25510" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25511" count="4" respawnTime="360" weightPoint="1" /> <!-- Varangka's Servant -->
+				<npc id="25510" count="1" respawnTime="360" weightPoint="1" /> <!-- Varangka's Descendant -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4195" level="5" />
@@ -423,8 +435,8 @@
 		<acquire exp="1184052" sp="284" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="116158.336833263" hpRegen="150.408484299175" mp="832.167832167832" mpRegen="2.4" />
-			<attack physical="1508.5583343942" magical="249.791043104704" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="642.957746478873" magical="313.770736305948" evasion="-18" />
+			<attack physical="1508.5583343942" magical="249.791043104704" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="642.957746478873" magical="313.770736305948" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="190" />
@@ -446,27 +458,34 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<item id="9814" min="1" max="3" chance="88" /> <!-- Memento Mori -->
+				<item id="8176" min="1" max="1" chance="88" /> <!-- Destruction Tombstone -->
+				<group chance="16.0699">
+					<item id="2397" min="1" max="1" chance="17.8721" /> <!-- Tunic of Zubei -->
+					<item id="2402" min="1" max="1" chance="10.7207" /> <!-- Stockings of Zubei -->
+					<item id="2406" min="1" max="1" chance="32.9798" /> <!-- Avadon Robe -->
+					<item id="91" min="1" max="1" chance="9.6069" /> <!-- Heavy War Axe -->
+					<item id="92" min="1" max="1" chance="9.6069" /> <!-- Spirit's Staff -->
+					<item id="7892" min="1" max="1" chance="9.6069" /> <!-- Spell Breaker -->
+					<item id="7900" min="1" max="1" chance="9.6067" /> <!-- Ice Storm Hammer -->
+				</group>
+				<group chance="27.514">
+					<item id="4613" min="1" max="1" chance="30.3951" /> <!-- Greater STR Dye (STR + 4 CON - 4) -->
+					<item id="4614" min="1" max="1" chance="30.3951" /> <!-- Greater STR Dye (STR + 4 DEX - 4) -->
+					<item id="4615" min="1" max="1" chance="30.3951" /> <!-- Greater CON Dye (Con + 4 Str - 4) -->
+					<item id="947" min="1" max="1" chance="8.8147" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="70" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="20.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8176" min="1" max="1" chance="80" /> <!-- Destruction Tombstone -->
-				<item id="9814" min="1" max="3" chance="80" /> <!-- Memento Mori -->
-				<item id="4615" min="1" max="1" chance="10" /> <!-- Greater CON Dye <Con + 4 Str - 4> -->
-				<item id="4613" min="1" max="1" chance="10" /> <!-- Greater STR Dye <STR + 4 CON - 4> -->
-				<item id="4614" min="1" max="1" chance="10" /> <!-- Greater STR Dye <STR + 4 DEX - 4> -->
-				<item id="2406" min="1" max="1" chance="5" /> <!-- Avadon Robe -->
-				<item id="947" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-				<item id="2397" min="1" max="1" chance="2.5" /> <!-- Tunic of Zubei -->
-				<item id="2402" min="1" max="1" chance="2.5" /> <!-- Stockings of Zubei -->
-				<item id="7900" min="1" max="1" chance="1.5" /> <!-- Ice Storm Hammer -->
-				<item id="92" min="1" max="1" chance="1.5" /> <!-- Spirit's Staff -->
-				<item id="7892" min="1" max="1" chance="1.5" /> <!-- Spell Breaker -->
-				<item id="91" min="1" max="1" chance="1.5" /> <!-- Heavy War Axe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25510" level="52" type="Monster" name="Varangka's Descendant" title="Raid Fighter">
 		<!-- Confirmed CT2.5 -->
@@ -478,7 +497,7 @@
 		<equipment rhand="74" /> <!-- Katana -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="17850" hpRegen="145.221991187936" mp="804" mpRegen="2.4" />
-			<attack physical="1032.30240396227" magical="293.0909536533" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1032.30240396227" magical="293.0909536533" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="628.50318" magical="306.6" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -515,7 +534,7 @@
 		<equipment rhand="179" /> <!-- Mace of Prayer -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8925" hpRegen="145.221991187936" mp="804" mpRegen="2.4" />
-			<attack physical="1032.30240396227" magical="293.0909536533" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1032.30240396227" magical="293.0909536533" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="628.50318" magical="306.6" evasion="-18" />
 			<speed>
 				<walk ground="50" />
@@ -558,7 +577,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="223134.397312054" hpRegen="145.221991187936" mp="804.195804195804" mpRegen="2.4" />
 			<attack physical="748.087467830972" magical="227.319590431056" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="629.078014184397" magical="306.785413168392" evasion="-18" />
+			<defence physical="629.078014184397" magical="306.785413168392" evasion="-11" />
 			<speed>
 				<walk ground="18" />
 				<run ground="190" />
@@ -588,32 +607,39 @@
 				<clan>GOLEM</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9817" min="1" max="3" chance="85" /> <!-- Nonliving Nucleus -->
+				<item id="8176" min="1" max="1" chance="85" /> <!-- Destruction Tombstone -->
+				<group chance="15.6372">
+					<item id="357" min="1" max="1" chance="10.0009" /> <!-- Zubei's Breastplate -->
+					<item id="383" min="1" max="1" chance="31.9964" /> <!-- Zubei's Gaiters -->
+					<item id="2376" min="1" max="1" chance="8.0007" /> <!-- Avadon Breastplate -->
+					<item id="2379" min="1" max="1" chance="21.3309" /> <!-- Avadon Gaiters -->
+					<item id="78" min="1" max="1" chance="9.557" /> <!-- Great Sword -->
+					<item id="142" min="1" max="1" chance="9.557" /> <!-- Keshanberk -->
+					<item id="148" min="1" max="1" chance="9.5571" /> <!-- Sword of Valhalla -->
+				</group>
+				<group chance="43.476">
+					<item id="4604" min="1" max="3" chance="20" /> <!-- Greater CON Dye (Con + 3 DEX - 3) -->
+					<item id="4605" min="1" max="1" chance="40" /> <!-- Greater DEX Dye (Dex + 3 Str - 3) -->
+					<item id="4606" min="1" max="1" chance="40" /> <!-- Greater DEX Dye (Dex + 3 CON - 3) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="70" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="31" />
 			<height normal="51.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8176" min="1" max="1" chance="80" /> <!-- Destruction Tombstone -->
-				<item id="9817" min="1" max="3" chance="80" /> <!-- Nonliving Nucleus -->
-				<item id="4604" min="1" max="3" chance="10" /> <!-- Greater CON Dye <Con + 3 DEX - 3> -->
-				<item id="4606" min="1" max="3" chance="10" /> <!-- Greater DEX Dye <Dex + 3 CON - 3> -->
-				<item id="4605" min="1" max="3" chance="10" /> <!-- Greater DEX Dye <Dex + 3 Str - 3> -->
-				<item id="2376" min="1" max="1" chance="3.5" /> <!-- Avadon Breastplate -->
-				<item id="357" min="1" max="1" chance="3.5" /> <!-- Zubei's Breastplate -->
-				<item id="2379" min="1" max="1" chance="3.5" /> <!-- Avadon Gaiters -->
-				<item id="383" min="1" max="1" chance="3.5" /> <!-- Zubei's Gaiters -->
-				<item id="78" min="1" max="1" chance="1.5" /> <!-- Great Sword -->
-				<item id="142" min="1" max="1" chance="1.5" /> <!-- Keshanberk -->
-				<item id="148" min="1" max="1" chance="1.5" /> <!-- Sword of Valhalla -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25514" level="80" type="RaidBoss" name="Queen Shyeed" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25516" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25515" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25516" count="1" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
+				<npc id="25515" count="3" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="8" />
@@ -623,8 +649,8 @@
 		<acquire exp="3775960" sp="906" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="300327.173456531" hpRegen="230.846907827579" mp="1674.32567432567" mpRegen="3" />
-			<attack physical="3989.34230550437" magical="838.187709877181" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1024.26035502959" magical="499.79606192624" evasion="-18" />
+			<attack physical="3989.34230550437" magical="838.187709877181" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1024.26035502959" magical="499.79606192624" evasion="-11" />
 			<speed>
 				<walk ground="45" />
 				<run ground="190" />
@@ -644,21 +670,28 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="18.8977">
+					<item id="6678" min="1" max="1" chance="31.4624" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="22.023" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="22.023" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="22.023" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6367" min="1" max="1" chance="2.4686" /> <!-- Angel Slayer -->
+				</group>
+				<group chance="19.0972">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="45" />
 			<height normal="50.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="3936" min="1" max="1" chance="20" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6687" min="1" max="1" chance="5" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="5" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="5" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6678" min="1" max="1" chance="5" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6578" min="1" max="1" chance="2" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6367" min="1" max="1" chance="0.75187969924812" /> <!-- Angel Slayer -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25515" level="79" type="Monster" name="Spiked Stakato" title="Raid Fighter">
 		<!-- Confirmed CT2.5 -->
@@ -671,7 +704,7 @@
 		<equipment rhand="123" /> <!-- Saber -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="31866" hpRegen="228.732715753589" mp="1641" mpRegen="3" />
-			<attack physical="2848.82203115447" magical="1105.91356508692" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2848.82203115447" magical="1105.91356508692" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1011.21024" magical="493.3" evasion="-18" />
 			<speed>
 				<walk ground="23" />
@@ -711,7 +744,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="47562" hpRegen="228.732715753589" mp="1641" mpRegen="3" />
-			<attack physical="2848.82203115447" magical="1105.91356508692" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2848.82203115447" magical="1105.91356508692" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1011.21024" magical="493.3" evasion="-18" />
 			<speed>
 				<walk ground="23" />
@@ -754,8 +787,8 @@
 		<acquire exp="252824108" sp="60677" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="776489.290214196" hpRegen="216.975797589338" mp="1442.05794205794" mpRegen="3" />
-			<attack physical="3483.31760958439" magical="731.847559546183" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="930.246913580247" magical="453.867120533787" evasion="-18" />
+			<attack physical="3483.31760958439" magical="731.847559546183" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="930.246913580247" magical="453.867120533787" evasion="-11" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -779,18 +812,22 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="8176" min="1" max="4" chance="80" /> <!-- Destruction Tombstone -->
-				<item id="9817" min="1" max="5" chance="30" /> <!-- Nonliving Nucleus -->
-				<item id="8619" min="1" max="1" chance="25" /> <!-- Ancient Book: Divine Inspiration (Original Language Version) -->
-				<item id="6683" min="1" max="1" chance="5" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="5" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6678" min="1" max="1" chance="5" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6570" min="1" max="1" chance="4" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6367" min="1" max="1" chance="0.75187969924812" /> <!-- Angel Slayer -->
+				<item id="8619" min="1" max="1" chance="56" /> <!-- Ancient Book: Divine Inspiration (Original Language Version) -->
+				<item id="9817" min="3" max="7" chance="83" /> <!-- Nonliving Nucleus -->
+				<item id="8176" min="1" max="4" chance="83" /> <!-- Destruction Tombstone -->
+				<group chance="19.1778">
+					<item id="6678" min="1" max="1" chance="33.0739" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="15.434" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="46.302" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6367" min="1" max="1" chance="5.1901" /> <!-- Angel Slayer -->
+				</group>
+				<group chance="4.4481">
+					<item id="6578" min="1" max="1" chance="28.5714" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="6570" min="1" max="1" chance="71.4286" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="79.47" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="80" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -801,8 +838,8 @@
 	<npc id="25524" level="76" type="RaidBoss" name="Flamestone Giant" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25525" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25526" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25525" count="2" respawnTime="360" weightPoint="1" /> <!-- Flame Spirit -->
+				<npc id="25526" count="2" respawnTime="360" weightPoint="1" /> <!-- flame Spirit -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="8" />
@@ -813,7 +850,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="401886.182276355" hpRegen="222.70350121227" mp="1540.45954045954" mpRegen="3" />
 			<attack physical="3730.73379646921" magical="777.155649893048" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="971.515151515152" magical="474.071383162292" evasion="-18" />
+			<defence physical="971.515151515152" magical="474.071383162292" evasion="-11" />
 			<speed>
 				<walk ground="13" />
 				<run ground="190" />
@@ -835,22 +872,26 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="5529" min="2" max="4" chance="20" /> <!-- Dragon Slayer Edge -->
-				<item id="5523" min="24" max="30" chance="16" /> <!-- Sealed Majestic Plate Armor Pattern -->
-				<item id="5546" min="3" max="6" chance="10" /> <!-- Sword of Miracles Edge -->
-				<item id="960" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="5545" min="4" max="8" chance="8" /> <!-- Dark Legion's Edge Blade -->
-				<item id="5522" min="42" max="85" chance="6" /> <!-- Sealed Armor of Nightmare Pattern -->
-				<item id="5311" min="1" max="1" chance="3" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5316" min="1" max="1" chance="3" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="959" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="151" min="1" max="1" chance="1.5" /> <!-- Sword of Miracles -->
-				<item id="2500" min="1" max="1" chance="1.5" /> <!-- Dark Legion's Edge -->
-				<item id="81" min="1" max="1" chance="1.5" /> <!-- Dragon Slayer -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<group chance="124.7543">
+					<item id="5311" min="1" max="1" chance="2.0987" /> <!-- Sealed Armor of Nightmare -->
+					<item id="5316" min="1" max="1" chance="2.0987" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5522" min="36" max="108" chance="4.3697" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="12" max="36" chance="13.1092" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="81" min="1" max="1" chance="0.8908" /> <!-- Dragon Slayer -->
+					<item id="151" min="1" max="1" chance="0.8908" /> <!-- Sword of Miracles -->
+					<item id="2500" min="1" max="1" chance="0.8908" /> <!-- Dark Legion's Edge -->
+					<item id="5529" min="2" max="6" chance="29.6948" /> <!-- Dragon Slayer Edge -->
+					<item id="5546" min="3" max="9" chance="24.7457" /> <!-- Sword of Miracles Edge -->
+					<item id="5545" min="3" max="9" chance="21.2108" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="11.5293">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="80.87" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="80" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -868,7 +909,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="63589" hpRegen="88.3113176092813" mp="1507" mpRegen="3" />
-			<attack physical="2647.29992219037" magical="1012.41180703477" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2647.29992219037" magical="1012.41180703477" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="478.869345" magical="467.22" evasion="-18" />
 			<speed>
 				<walk ground="90" />
@@ -972,16 +1013,18 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6725" min="1" max="1" chance="7" /> <!-- Sealed Tateossian Ring -->
-				<item id="6724" min="1" max="1" chance="5.5" /> <!-- Sealed Tateossian Earring -->
-				<item id="6726" min="1" max="1" chance="4.5" /> <!-- Sealed Tateossian Necklace -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
+				<group chance="17.6729">
+					<item id="6724" min="1" max="1" chance="28.1237" /> <!-- Sealed Tateossian Earring -->
+					<item id="6725" min="1" max="1" chance="42.1855" /> <!-- Sealed Tateossian Ring -->
+					<item id="6726" min="1" max="1" chance="21.0879" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6365" min="1" max="1" chance="2.1507" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="2.1507" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="2.1507" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="2.1508" /> <!-- Arcana Mace -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="86.09" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -996,8 +1039,8 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="Party_OneShot" value="10" />
 			<minions name="Privates">
-				<npc id="25529" count="1" respawnTime="240" weightPoint="1" />
-				<npc id="25530" count="3" respawnTime="150" weightPoint="1" />
+				<npc id="25529" count="1" respawnTime="240" weightPoint="1" /> <!-- Garden Guard -->
+				<npc id="25530" count="3" respawnTime="150" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="Skill01_Probablity" value="300" />
 			<param name="Skill01_AttackSplash" value="1" />
@@ -1014,7 +1057,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="20530.5993690852" hpRegen="16.3719942568938" mp="218.305084745763" mpRegen="1.5" />
 			<attack physical="121.621621621622" magical="36.9742070241247" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="185.585585585586" magical="136.20400061078" />
+			<defence physical="185.585585585586" magical="136.20400061078" evasion="7" />
 			<speed>
 				<walk ground="28" />
 				<run ground="150" />
@@ -1043,21 +1086,25 @@
 		<dropLists>
 			<drop>
 				<item id="9712" min="1" max="1" chance="100" /> <!-- Gate Key: Massive Cavern -->
-				<item id="956" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="2021" min="3" max="9" chance="15" /> <!-- Spinebone Sword Blade -->
-				<item id="1937" min="28" max="84" chance="10" /> <!-- Scale Gaiter Fragment -->
-				<item id="348" min="1" max="1" chance="10" /> <!-- Scale Mail -->
-				<item id="377" min="1" max="1" chance="10" /> <!-- Scale Gaiters -->
-				<item id="1935" min="60" max="180" chance="3.5" /> <!-- Scale Mail Fragment -->
-				<item id="126" min="1" max="1" chance="3" /> <!-- Artisan's Sword -->
-				<item id="128" min="1" max="1" chance="3" /> <!-- Knight's Sword -->
-				<item id="69" min="1" max="1" chance="3" /> <!-- Bastard Sword -->
-				<item id="125" min="1" max="1" chance="3" /> <!-- Spinebone Sword -->
-				<item id="6576" min="1" max="1" chance="2.5" /> <!-- Blessed Scroll: Enchant Armor (D-grade) -->
-				<item id="6575" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+				<group chance="55.5246">
+					<item id="348" min="1" max="1" chance="24.3401" /> <!-- Scale Mail -->
+					<item id="377" min="1" max="1" chance="4.3246" /> <!-- Scale Gaiters -->
+					<item id="1935" min="60" max="180" chance="5.8074" /> <!-- Scale Mail Fragment -->
+					<item id="1937" min="28" max="84" chance="19.1371" /> <!-- Scale Gaiter Fragment -->
+					<item id="69" min="1" max="1" chance="5.035" /> <!-- Bastard Sword -->
+					<item id="125" min="1" max="1" chance="5.035" /> <!-- Spinebone Sword -->
+					<item id="126" min="1" max="1" chance="5.035" /> <!-- Artisan's Sword -->
+					<item id="128" min="1" max="1" chance="5.035" /> <!-- Knight's Sword -->
+					<item id="2021" min="3" max="9" chance="26.2508" /> <!-- Spinebone Sword Blade -->
+				</group>
+				<group chance="49.638">
+					<item id="6575" min="1" max="1" chance="0.625" /> <!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+					<item id="6576" min="1" max="1" chance="5.625" /> <!-- Blessed Scroll: Enchant Armor (D-grade) -->
+					<item id="956" min="1" max="1" chance="93.75" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="41.29" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="40" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1167,7 +1214,7 @@
 	<npc id="25531" level="81" type="RaidBoss" name="Darnel" title="Torture Maiden">
 		<parameters>
 			<minions name="Privates">
-				<npc id="22302" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="22302" count="1" respawnTime="360" weightPoint="1" /> <!-- Darnel's Guardian -->
 			</minions>
 			<param name="InzoneRestriction" value="1" />
 			<skill name="SelfRangeDebuff_a" id="4182" level="9" />
@@ -1179,7 +1226,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="1354779.17981073" hpRegen="155.191510697296" mp="1708.47457627119" mpRegen="3" />
 			<attack physical="7193.62745098039" magical="3069.21426611738" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="622.352941176471" magical="334.19740777667" />
+			<defence physical="622.352941176471" magical="334.19740777667" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1206,23 +1253,30 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="16.8475">
+					<item id="6678" min="1" max="1" chance="22.4936" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="15.745" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="15.745" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="15.745" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="7575" min="1" max="1" chance="1.7649" /> <!-- Draconic Bow -->
+					<item id="9468" min="1" max="1" chance="9.5021" /> <!-- Dynasty Necklace - Sleep Resistance -->
+					<item id="9474" min="1" max="1" chance="9.5021" /> <!-- Dynasty Necklace - Hold Resistance -->
+					<item id="9477" min="1" max="1" chance="9.5023" /> <!-- Dynasty Necklace - Fear Resistance -->
+				</group>
+				<group chance="3.1796">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.5985" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6578" min="1" max="1" chance="4" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6687" min="1" max="1" chance="4" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="4" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="4" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6678" min="1" max="1" chance="4" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="9468" min="1" max="1" chance="2" /> <!-- Dynasty Necklace - Sleep Resistance -->
-				<item id="9474" min="1" max="1" chance="2" /> <!-- Dynasty Necklace - Hold Resistance -->
-				<item id="9477" min="1" max="1" chance="2" /> <!-- Dynasty Necklace - Fear Resistance -->
-				<item id="7575" min="1" max="1" chance="0.75187969924812" /> <!-- Draconic Bow -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25532" level="82" type="RaidBoss" name="Kechi" title="Flaming">
 		<parameters>
@@ -1235,7 +1289,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="338150.157728707" hpRegen="192.545054202338" mp="1743.05084745763" mpRegen="3" />
 			<attack physical="6241.22807017544" magical="2659.56770344733" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="629.824561403509" magical="338.190108038458" />
+			<defence physical="629.824561403509" magical="338.190108038458" evasion="7" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -1265,30 +1319,39 @@
 				<clan>GRANISKO</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="14.4306">
+					<item id="6676" min="1" max="1" chance="12.6453" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="12.6453" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="12.6453" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="12.6453" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="12.6453" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="12.6453" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6365" min="1" max="1" chance="0.9449" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="0.9449" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="0.9449" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="0.9449" /> <!-- Arcana Mace -->
+					<item id="9459" min="1" max="1" chance="5.0871" /> <!-- Dynasty Necklace - Stun Resistance -->
+					<item id="9462" min="1" max="1" chance="5.0871" /> <!-- Dynasty Necklace - Poison Resistance -->
+					<item id="9465" min="1" max="1" chance="5.0871" /> <!-- Dynasty Necklace - Bleed Resistance -->
+					<item id="9471" min="1" max="1" chance="5.0873" /> <!-- Dynasty Necklace - Paralysis Resistance -->
+				</group>
+				<group chance="2.5516">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+				<group chance="1">
+					<item id="10300" min="1" max="1" chance="100" /> <!-- Transformation Sealbook: Kechi -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6578" min="1" max="1" chance="2.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="6681" min="1" max="1" chance="2" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6685" min="1" max="1" chance="2" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6682" min="1" max="1" chance="2" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="6677" min="1" max="1" chance="2" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6686" min="1" max="1" chance="2" /> <!-- Sealed Major Arcana Boots -->
-				<item id="6676" min="1" max="1" chance="1.99999" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="10300" min="1" max="1" chance="1" /> <!-- Transformation Sealbook: Kechi -->
-				<item id="9459" min="1" max="1" chance="1" /> <!-- Dynasty Necklace - Stun Resistance -->
-				<item id="9462" min="1" max="1" chance="1" /> <!-- Dynasty Necklace - Poison Resistance -->
-				<item id="9465" min="1" max="1" chance="1" /> <!-- Dynasty Necklace - Bleed Resistance -->
-				<item id="9471" min="1" max="1" chance="1" /> <!-- Dynasty Necklace - Paralysis Resistance -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25533" level="82" type="Monster" name="Kechi's Subordinate">
 		<!-- Confirmed CT2.5 -->
@@ -1357,7 +1420,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="1347510.41009464" hpRegen="152.563941686569" mp="1777.62711864407" mpRegen="3" />
 			<attack physical="7352.22868217054" magical="3129.21395126087" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="637.209302325581" magical="342.136381553015" />
+			<defence physical="637.209302325581" magical="342.136381553015" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1385,18 +1448,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="54.5443">
+					<item id="6680" min="1" max="1" chance="0.4372" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="105" max="315" chance="72.8608" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="7575" min="1" max="1" chance="0.1593" /> <!-- Draconic Bow -->
+					<item id="7579" min="96" max="288" chance="26.5427" /> <!-- Draconic Bow Shaft -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="27.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6707" min="105" max="315" chance="40" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="7579" min="96" max="288" chance="15" /> <!-- Draconic Bow Shaft -->
-				<item id="6680" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="7575" min="1" max="1" chance="0.3003003003003" /> <!-- Draconic Bow -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25535" level="83" type="Monster" name="Tears" title="Ice">
 		<race>ELEMENTAL</race>
@@ -1437,8 +1505,8 @@
 	<npc id="25536" level="81" type="RaidBoss" name="Hannibal" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25537" count="1" respawnTime="60" weightPoint="1" />
-				<npc id="25538" count="1" respawnTime="60" weightPoint="1" />
+				<npc id="25537" count="1" respawnTime="60" weightPoint="1" /> <!-- Enmity -->
+				<npc id="25538" count="1" respawnTime="60" weightPoint="1" /> <!-- Vengeance -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4191" level="9" />
@@ -1451,7 +1519,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="431893.322133557" hpRegen="132.781870390792" mp="1777.22277722278" mpRegen="3" />
 			<attack physical="3843.34670597902" magical="771.008095858252" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1074.11764705882" magical="524.181700652289" evasion="-18" />
+			<defence physical="1074.11764705882" magical="524.181700652289" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1478,20 +1546,25 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="35.8148">
+					<item id="6364" min="1" max="1" chance="2.4091" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="2.4091" /> <!-- Heaven's Divider -->
+					<item id="6678" min="1" max="1" chance="30.7044" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="21.4924" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="21.4924" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="21.4926" /> <!-- Sealed Major Arcana Circlet -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.5985" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6687" min="1" max="1" chance="10" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="10" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6679" min="1" max="1" chance="10" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6678" min="1" max="1" chance="9.99999" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6364" min="1" max="1" chance="0.75187969924812" /> <!-- Forgotten Blade -->
-				<item id="6372" min="1" max="1" chance="0.75187969924812" /> <!-- Heaven's Divider -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25537" level="81" type="Monster" name="Enmity" title="Raid Fighter">
 		<!-- Confirmed CT2.5 -->
@@ -1591,6 +1664,8 @@
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
 			<param name="FieldCycle" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5380" level="4" />
 			<skill name="Skill02_ID" id="5382" level="4" />
 		</parameters>
@@ -1600,7 +1675,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="872425.03149937" hpRegen="335.274222736751" mp="1812.18781218781" mpRegen="3" />
 			<attack physical="7808.49726908019" magical="3157.9259899194" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="1092.94117647059" magical="532.996415349357" evasion="-18" />
+			<defence physical="1092.94117647059" magical="532.996415349357" evasion="-11" />
 			<attribute>
 				<attack type="WIND" value="200" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -1625,26 +1700,31 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="60.2819">
+					<item id="7575" min="1" max="1" chance="1.23" /> <!-- Draconic Bow -->
+					<item id="6676" min="1" max="1" chance="16.4617" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="16.4617" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="16.4617" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="16.4617" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="16.4617" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="16.4615" /> <!-- Sealed Major Arcana Boots -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="32.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6681" min="1" max="1" chance="10" /> <!-- Sealed Draconic Leather Gloves -->
-				<item id="6685" min="1" max="1" chance="10" /> <!-- Sealed Major Arcana Gloves -->
-				<item id="6682" min="1" max="1" chance="10" /> <!-- Sealed Draconic Leather Boots -->
-				<item id="6677" min="1" max="1" chance="10" /> <!-- Sealed Imperial Crusader Boots -->
-				<item id="6686" min="1" max="1" chance="10" /> <!-- Sealed Major Arcana Boots -->
-				<item id="6676" min="1" max="1" chance="9.99998" /> <!-- Sealed Imperial Crusader Gauntlets -->
-				<item id="7575" min="1" max="1" chance="0.75187969924812" /> <!-- Draconic Bow -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25540" level="83" type="RaidBoss" name="Demon Prince" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25541" count="6" respawnTime="360" weightPoint="1" />
+				<npc id="25541" count="6" respawnTime="360" weightPoint="1" /> <!-- Fiend -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
@@ -1671,7 +1751,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="2230489.58990536" hpRegen="8.5" mp="1846.10169491525" mpRegen="3" />
 			<attack physical="7191.37596899225" magical="3096.46729781611" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="732.558139534884" magical="353.961371698857" />
+			<defence physical="732.558139534884" magical="353.961371698857" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1701,20 +1781,24 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="6693" min="3" max="9" chance="20" /> <!-- Dragon Hunter Axe Blade -->
-				<item id="6689" min="18" max="54" chance="20" /> <!-- Basalt Battlehammer Head -->
-				<item id="6690" min="2" max="6" chance="20" /> <!-- Imperial Staff Head -->
-				<item id="6697" min="3" max="9" chance="20" /> <!-- Arcana Mace Head -->
-				<item id="6707" min="24" max="72" chance="20" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6680" min="1" max="1" chance="1.5" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
-				<item id="10301" min="1" max="1" chance="0.0750187546886722" /> <!-- Transformation Sealbook: Demon Prince -->
+				<group chance="227.726">
+					<item id="6680" min="1" max="1" chance="0.2427" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="24" max="72" chance="40.4544" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="6365" min="1" max="1" chance="0.0884" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="0.0884" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="0.0884" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="0.0884" /> <!-- Arcana Mace -->
+					<item id="6689" min="18" max="54" chance="14.7373" /> <!-- Basalt Battlehammer Head -->
+					<item id="6690" min="2" max="6" chance="14.7373" /> <!-- Imperial Staff Head -->
+					<item id="6693" min="3" max="9" chance="14.7373" /> <!-- Dragon Hunter Axe Blade -->
+					<item id="6697" min="3" max="9" chance="14.7374" /> <!-- Arcana Mace Head -->
+				</group>
+				<group chance="0.03">
+					<item id="10301" min="1" max="1" chance="100" /> <!-- Transformation Sealbook: Demon Prince -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="92.445" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1785,7 +1869,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="2230489.58990536" hpRegen="8.5" mp="1846.10169491525" mpRegen="3" />
 			<attack physical="4928.29457364341" magical="2121.90278333444" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="732.558139534884" magical="353.961371698857" />
+			<defence physical="732.558139534884" magical="353.961371698857" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1818,16 +1902,20 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="7579" min="14" max="42" chance="33.4" /> <!-- Draconic Bow Shaft -->
-				<item id="6688" min="40" max="120" chance="33.3" /> <!-- Forgotten Blade Edge -->
-				<item id="6696" min="81" max="243" chance="33.3" /> <!-- Heaven's Divider Edge -->
-				<item id="6364" min="1" max="1" chance="0.75187969924812" /> <!-- Forgotten Blade -->
-				<item id="7575" min="1" max="1" chance="0.75187969924812" /> <!-- Draconic Bow -->
-				<item id="6372" min="1" max="1" chance="0.75187969924812" /> <!-- Heaven's Divider -->
-				<item id="10299" min="1" max="1" chance="0.0750187546886722" /> <!-- Transformation Sealbook: Ranku -->
+				<group chance="168.7979">
+					<item id="6364" min="1" max="1" chance="0.1988" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="0.1988" /> <!-- Heaven's Divider -->
+					<item id="6688" min="40" max="120" chance="33.1345" /> <!-- Forgotten Blade Edge -->
+					<item id="6696" min="81" max="243" chance="33.1345" /> <!-- Heaven's Divider Edge -->
+					<item id="7575" min="1" max="1" chance="0.1988" /> <!-- Draconic Bow -->
+					<item id="7579" min="14" max="42" chance="33.1346" /> <!-- Draconic Bow Shaft -->
+				</group>
+				<group chance="0.03">
+					<item id="10299" min="1" max="1" chance="100" /> <!-- Transformation Sealbook: Ranku -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="89.68" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1892,7 +1980,7 @@
 	<npc id="25544" level="83" type="RaidBoss" name="Tully" title="Steel Citadel">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25545" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="25545" count="3" respawnTime="360" weightPoint="1" /> <!-- Tully's Banshee -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
@@ -1910,7 +1998,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="1697736.27760252" hpRegen="171.837730607924" mp="1881.35593220339" mpRegen="3" />
 			<attack physical="7295.05813953488" magical="3158.94710898985" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="744.186046511628" magical="359.873866771778" />
+			<defence physical="744.186046511628" magical="359.873866771778" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1936,18 +2024,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="686.3222">
+					<item id="7575" min="1" max="1" chance="0.1593" /> <!-- Draconic Bow -->
+					<item id="7579" min="96" max="288" chance="26.5428" /> <!-- Draconic Bow Shaft -->
+					<item id="6680" min="1" max="1" chance="0.4372" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="105" max="315" chance="72.8607" /> <!-- Sealed Draconic Leather Armor Part -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="32.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="7579" min="96" max="288" chance="50" /> <!-- Draconic Bow Shaft -->
-				<item id="6707" min="105" max="315" chance="50" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6680" min="1" max="1" chance="3" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="7575" min="1" max="1" chance="1.5" /> <!-- Draconic Bow -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25545" level="83" type="Monster" name="Tully's Banshee" title="Raid Fighter">
 		<!-- Confirmed CT2.5 -->
@@ -2002,8 +2095,8 @@
 	<npc id="25546" level="95" type="RaidBoss" name="Betrayed Rhianna" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25547" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25548" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25547" count="2" respawnTime="360" weightPoint="1" /> <!-- Rhianna's Escort -->
+				<npc id="25548" count="2" respawnTime="360" weightPoint="1" /> <!-- Rhianna's Healer -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<param name="CouldDespawn" value="1" />
@@ -2021,7 +2114,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1073425.03149937" hpRegen="8.5" mp="44116.3836163836" mpRegen="30" />
 			<attack physical="53847.665320996" magical="5069.94445647767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3400" magical="1932.84975893672" evasion="-18" />
+			<defence physical="3400" magical="1932.84975893672" evasion="0" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -2133,8 +2226,8 @@
 	<npc id="25549" level="95" type="RaidBoss" name="Tesla the Deceiver" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25550" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25551" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25550" count="3" respawnTime="360" weightPoint="1" /> <!-- Tesla's Apprentice -->
+				<npc id="25551" count="1" respawnTime="360" weightPoint="1" /> <!-- Tesla's Herald -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -2152,7 +2245,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1073425.03149937" hpRegen="8.5" mp="44116.3836163836" mpRegen="30" />
 			<attack physical="53847.665320996" magical="5069.94445647767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3400" magical="1932.84975893672" evasion="-18" />
+			<defence physical="3400" magical="1932.84975893672" evasion="0" />
 			<speed>
 				<walk ground="43" />
 				<run ground="170" />
@@ -2285,7 +2378,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1073425.26833674" hpRegen="8.5" mp="44116.3836163836" mpRegen="30" />
 			<attack physical="53847.665320996" magical="5069.94445647767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3400" magical="1932.84975893672" evasion="-18" />
+			<defence physical="3400" magical="1932.84975893672" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -2338,7 +2431,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.139453" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="-18" />
+			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -2373,8 +2466,8 @@
 	<npc id="25554" level="97" type="RaidBoss" name="Brutus the Obstinate" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25555" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25556" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25555" count="1" respawnTime="360" weightPoint="1" /> <!-- Brutus' Right Hand -->
+				<npc id="25556" count="4" respawnTime="360" weightPoint="1" /> <!-- Brutus' Left Hand -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -2393,7 +2486,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.13313734" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="-18" />
+			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -2522,8 +2615,8 @@
 	<npc id="25557" level="97" type="RaidBoss" name="Ranger Karankawa" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25558" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25559" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25558" count="3" respawnTime="360" weightPoint="1" /> <!-- Karankawa's Root -->
+				<npc id="25559" count="1" respawnTime="360" weightPoint="1" /> <!-- Karankawa's Blossom -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<param name="CouldDespawn" value="1" />
@@ -2540,7 +2633,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.13313734" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="-18" />
+			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -2668,8 +2761,8 @@
 	<npc id="25560" level="97" type="RaidBoss" name="Sargon the Mad" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25561" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25562" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25561" count="2" respawnTime="360" weightPoint="1" /> <!-- Sargon's Attendant -->
+				<npc id="25562" count="2" respawnTime="360" weightPoint="1" /> <!-- Sargon's Squire -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -2687,7 +2780,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.13313734" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="-18" />
+			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -2816,8 +2909,8 @@
 	<npc id="25563" level="99" type="RaidBoss" name="Beautiful Atrielle" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25564" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25565" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25564" count="1" respawnTime="360" weightPoint="1" /> <!-- Atrielle's Follower -->
+				<npc id="25565" count="4" respawnTime="360" weightPoint="1" /> <!-- Atrielle's Subordinate -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -2837,7 +2930,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1222866.02267955" hpRegen="8.5" mp="47100.3996003996" mpRegen="30" />
 			<attack physical="65163.9451738667" magical="6067.91848418731" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="-18" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="0" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -2864,7 +2957,9 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="1000" />
 		<dropLists>
 			<drop>
-				<item id="36313" min="14" max="21" chance="100" /> <!-- Battleground Scroll: Sleep -->
+				<group chance="100">
+					<item id="36313" min="14" max="21" chance="100" /> <!-- Battleground Scroll: Sleep -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -2969,8 +3064,8 @@
 	<npc id="25566" level="99" type="RaidBoss" name="Nagen the Tomboy" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25567" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25568" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25567" count="3" respawnTime="360" weightPoint="1" /> <!-- Nagen's Cohort -->
+				<npc id="25568" count="1" respawnTime="360" weightPoint="1" /> <!-- Nagen's Friend -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="doSummonNPC" value="1" />
@@ -2991,7 +3086,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1222866.02267955" hpRegen="8.5" mp="47100.3996003996" mpRegen="30" />
 			<attack physical="65163.9451738667" magical="6067.91848418731" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="-18" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="0" />
 			<attribute>
 				<attack type="WIND" value="430" />
 				<defence fire="350" water="350" wind="350" earth="300" holy="350" dark="350" />
@@ -3018,7 +3113,9 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="1000" />
 		<dropLists>
 			<drop>
-				<item id="36311" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Damage Reflect Resistance -->
+				<group chance="100">
+					<item id="36311" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Damage Reflect Resistance -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3129,8 +3226,8 @@
 	<npc id="25569" level="99" type="RaidBoss" name="Jax the Destroyer" title="Forsaken Prisoner">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25570" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25571" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25570" count="3" respawnTime="360" weightPoint="1" /> <!-- Jax' Vanguard -->
+				<npc id="25571" count="2" respawnTime="360" weightPoint="1" /> <!-- Jax' Raider -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<param name="CouldDespawn" value="1" />
@@ -3149,7 +3246,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1222866.02267955" hpRegen="8.5" mp="47100.3996003996" mpRegen="30" />
 			<attack physical="65163.9451738667" magical="6067.91848418731" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="-18" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -3174,7 +3271,9 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="1000" />
 		<dropLists>
 			<drop>
-				<item id="36309" min="104" max="148" chance="100" /> <!-- Healing Potion (Battleground) -->
+				<group chance="100">
+					<item id="36309" min="100" max="150" chance="100" /> <!-- Healing Potion (Battleground) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3279,8 +3378,8 @@
 	<npc id="25572" level="93" type="RaidBoss" name="Hager the Outlaw" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25573" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25574" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25573" count="2" respawnTime="360" weightPoint="1" /> <!-- Hager's Follower -->
+				<npc id="25574" count="2" respawnTime="360" weightPoint="1" /> <!-- Hager's Escort -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<param name="CouldDespawn" value="1" />
@@ -3298,7 +3397,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1014635.02729945" hpRegen="8.5" mp="42648.3516483517" mpRegen="30" />
 			<attack physical="48934.9598634726" magical="4631.73356538505" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3268.13186813187" magical="1839.64387261091" evasion="-18" />
+			<defence physical="3268.13186813187" magical="1839.64387261091" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3422,8 +3521,8 @@
 	<npc id="25575" level="93" type="RaidBoss" name="All-seeing Rango" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25576" count="4" respawnTime="360" weightPoint="1" />
-				<npc id="25577" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25576" count="4" respawnTime="360" weightPoint="1" /> <!-- Rango's Iris -->
+				<npc id="25577" count="1" respawnTime="360" weightPoint="1" /> <!-- Rango's Lens -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<param name="CouldDespawn" value="1" />
@@ -3442,7 +3541,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1014635.02729945" hpRegen="8.5" mp="42648.3516483517" mpRegen="30" />
 			<attack physical="48934.9598634726" magical="4631.73356538505" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3268.13186813187" magical="1839.64387261091" evasion="-18" />
+			<defence physical="3268.13186813187" magical="1839.64387261091" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3582,7 +3681,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1014635.28624164" hpRegen="8.5" mp="42648.3516483517" mpRegen="30" />
 			<attack physical="48934.9598634726" magical="4631.73356538505" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3268.13186813187" magical="1839.64387261091" evasion="-18" />
+			<defence physical="3268.13186813187" magical="1839.64387261091" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3617,8 +3716,8 @@
 	<npc id="25579" level="94" type="RaidBoss" name="Helsing" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25580" count="4" respawnTime="360" weightPoint="1" />
-				<npc id="25581" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25580" count="4" respawnTime="360" weightPoint="1" /> <!-- Helsing's Guard -->
+				<npc id="25581" count="1" respawnTime="360" weightPoint="1" /> <!-- Helsing's Assassin -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -3637,7 +3736,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1037827.38345233" hpRegen="8.5" mp="43380.1198801199" mpRegen="30" />
 			<attack physical="51314.9328052948" magical="4842.52032732453" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3333.33333333333" magical="1885.81909893385" evasion="-18" />
+			<defence physical="3333.33333333333" magical="1885.81909893385" evasion="0" />
 			<attribute>
 				<attack type="DARK" value="280" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -3763,8 +3862,8 @@
 	<npc id="25582" level="95" type="RaidBoss" name="Gillien" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25583" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25584" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25583" count="2" respawnTime="360" weightPoint="1" /> <!-- Gillien's Daughter -->
+				<npc id="25584" count="2" respawnTime="360" weightPoint="1" /> <!-- Gillien's Attendant -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -3782,7 +3881,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1073425.03149937" hpRegen="8.5" mp="44116.3836163836" mpRegen="30" />
 			<attack physical="53847.665320996" magical="5069.94445647767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3400" magical="1932.84975893672" evasion="-18" />
+			<defence physical="3400" magical="1932.84975893672" evasion="0" />
 			<attribute>
 				<attack type="DARK" value="280" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -3907,8 +4006,8 @@
 	<npc id="25585" level="96" type="RaidBoss" name="Medici" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25586" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25587" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25586" count="3" respawnTime="360" weightPoint="1" /> <!-- Medici's Sister -->
+				<npc id="25587" count="1" respawnTime="360" weightPoint="1" /> <!-- Medici's Brother -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -3925,7 +4024,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1098324.23351533" hpRegen="8.5" mp="44856.1438561439" mpRegen="30" />
 			<attack physical="56468.0539208066" magical="5300.99041431952" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3468.10810810811" magical="1981.26198126198" evasion="-18" />
+			<defence physical="3468.10810810811" magical="1981.26198126198" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -4070,7 +4169,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1098324.13878038" hpRegen="8.5" mp="44856.1438561439" mpRegen="30" />
 			<attack physical="56468.0539208066" magical="5300.99041431952" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3468.10810810811" magical="1981.26198126198" evasion="-18" />
+			<defence physical="3468.10810810811" magical="1981.26198126198" evasion="0" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -4105,8 +4204,8 @@
 	<npc id="25589" level="97" type="RaidBoss" name="Brand the Exile" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25590" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25591" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25590" count="1" respawnTime="360" weightPoint="1" /> <!-- Brand's Servant -->
+				<npc id="25591" count="4" respawnTime="360" weightPoint="1" /> <!-- Brand's Maid -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -4127,7 +4226,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1169343.13313734" hpRegen="8.5" mp="45600.3996003996" mpRegen="30" />
 			<attack physical="59253.0990183865" magical="5549.61994289209" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="-18" />
+			<defence physical="3537.09677419355" magical="2030.76493399074" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -4153,7 +4252,9 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="1000" />
 		<dropLists>
 			<drop>
-				<item id="36313" min="14" max="20" chance="100" /> <!-- Battleground Scroll: Sleep -->
+				<group chance="100">
+					<item id="36313" min="14" max="21" chance="100" /> <!-- Battleground Scroll: Sleep -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4276,7 +4377,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1195586.29880034" hpRegen="8.5" mp="46348.1518481519" mpRegen="30" />
 			<attack physical="62137.9828543055" magical="5802.89828311159" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -4305,7 +4406,9 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="1000" />
 		<dropLists>
 			<drop>
-				<item id="36311" min="7" max="12" chance="100" /> <!-- Battleground Scroll: Damage Reflect Resistance -->
+				<group chance="100">
+					<item id="36311" min="7" max="14" chance="100" /> <!-- Battleground Scroll: Damage Reflect Resistance -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4316,8 +4419,8 @@
 	<npc id="25593" level="99" type="RaidBoss" name="Gerg the Hunter" title="Forsaken Inmate">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25594" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25595" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25594" count="3" respawnTime="360" weightPoint="1" /> <!-- Gerg's Follower -->
+				<npc id="25595" count="2" respawnTime="360" weightPoint="1" /> <!-- Gerg's Subordinate -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="CouldDespawn" value="1" />
@@ -4335,7 +4438,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1222866.02267955" hpRegen="8.5" mp="47100.3996003996" mpRegen="30" />
 			<attack physical="65163.9451738667" magical="6067.91848418731" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="-18" />
+			<defence physical="3680.31914893617" magical="2133.50479307926" evasion="0" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -4358,7 +4461,9 @@
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="1000" />
 		<dropLists>
 			<drop>
-				<item id="36309" min="100" max="149" chance="100" /> <!-- Healing Potion (Battleground) -->
+				<group chance="100">
+					<item id="36309" min="100" max="150" chance="100" /> <!-- Healing Potion (Battleground) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4470,6 +4575,8 @@
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="1500" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4047" level="11" />
 			<skill name="Skill02_ID" id="5315" level="3" />
 		</parameters>
@@ -4526,6 +4633,7 @@
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4152" level="11" />
 		</parameters>
 		<race>DEMONIC</race>
@@ -4578,6 +4686,7 @@
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4153" level="11" />
 		</parameters>
 		<race>GIANT</race>
@@ -4629,6 +4738,7 @@
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="11" />
 		</parameters>
 		<race>CONSTRUCT</race>

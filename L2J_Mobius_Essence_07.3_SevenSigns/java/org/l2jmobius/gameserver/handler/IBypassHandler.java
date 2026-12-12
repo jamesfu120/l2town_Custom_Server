@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Defines the contract for handling bypass commands in the game server.<br>
+ * This interface allows for custom logic to be executed when a player uses a specific bypass keyword.
  * @author nBd
  */
 public interface IBypassHandler

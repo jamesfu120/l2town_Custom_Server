@@ -57,7 +57,7 @@ public class Q00164_BloodFiend extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30149-04.htm"))
+		if ((qs != null) && event.equals("30149-04.htm") && qs.isCreated() && (player.getRace() != Race.DARK_ELF) && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

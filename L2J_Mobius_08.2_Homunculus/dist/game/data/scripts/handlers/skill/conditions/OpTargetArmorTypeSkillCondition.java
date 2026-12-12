@@ -36,12 +36,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a skill is wearing armor of a specific {@code ArmorType}.<br>
+ * This condition validates whether an item equipped on the target matches the required type.<br>
+ * It returns {@code true} if the requirement is met.
  * @author Mobius
  */
 public class OpTargetArmorTypeSkillCondition implements ISkillCondition
 {
 	private final Set<ArmorType> _armorTypes = EnumSet.noneOf(ArmorType.class);
 	
+	/**
+	 * Creates a new skill condition based on specific armor types.<br>
+	 * This constructor extracts the required armor types from the provided {@code StatSet}.<br>
+	 * It populates the internal set of allowed {@code ArmorType} values.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpTargetArmorTypeSkillCondition(StatSet params)
 	{
 		final List<String> armorTypes = params.getList("armorType", String.class);
@@ -54,6 +63,15 @@ public class OpTargetArmorTypeSkillCondition implements ISkillCondition
 		}
 	}
 	
+	/**
+	 * Checks if the target meets specific armor type requirements.<br>
+	 * This method verifies the chest and legs equipment of a {@code Creature}.<br>
+	 * It returns {@code true} if the armor matches the required types.
+	 * @param caster The {@code Creature} casting the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} being targeted.
+	 * @return {@code true} if the conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

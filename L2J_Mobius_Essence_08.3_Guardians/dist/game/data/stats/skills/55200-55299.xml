@@ -573,6 +573,7 @@
 		<icon>icon.skill2513</icon>
 		<operateType>A1</operateType>
 		<reuseDelay>1800000</reuseDelay>
+		<trait>ETC</trait>
 	</skill>
 	<skill id="55239" toLevel="1" name="Holiday Hat">
 		<!-- Resurrects a dead party member restoring them 50% XP. Consumes 1 Spirit Ore. Cooldown: 30 min. -->
@@ -1913,7 +1914,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>DANCE_OF_FURY</abnormalType>
+		<abnormalType>SYSTEM_EVENT_BUF1</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>
@@ -1938,7 +1939,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>DANCE_OF_CONCENTRATION</abnormalType>
+		<abnormalType>SYSTEM_EVENT_BUF1</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>
@@ -1963,7 +1964,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
-		<abnormalType>SONG_OF_WIND</abnormalType>
+		<abnormalType>SYSTEM_EVENT_BUF1</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>

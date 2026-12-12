@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameDiceResult;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGamePrison;
 
+/**
+ * Handles the client request to roll dice in the Mable Game.<br>
+ * This packet triggers the dice rolling logic and returns the result to the player.
+ */
 public class ExRequestMableGameRollDice extends ClientPacket
 {
 	private byte _diceType;
@@ -56,7 +60,8 @@ public class ExRequestMableGameRollDice extends ClientPacket
 		final MableGameData.MableGamePlayerState playerState = data.getPlayerState(player.getAccountName());
 		playerState.setMoved(false);
 		
-		if (playerState.getCurrentCellId() >= data.getHighestCellId())
+		final int highestCellId = data.getHighestCellId();
+		if (playerState.getCurrentCellId() >= highestCellId)
 		{
 			return;
 		}
@@ -89,7 +94,8 @@ public class ExRequestMableGameRollDice extends ClientPacket
 			if ((dice >= MableGameData.MIN_PRISON_DICE) && (dice <= MableGameData.MAX_PRISON_DICE))
 			{
 				playerState.setRemainingPrisonRolls(0);
-				player.sendPacket(new ExMableGameDiceResult(dice, playerState.getCurrentCellId() + 1, data.getCellById(playerState.getCurrentCellId() + 1).getColor().getClientId(), playerState.getRemainCommonDice()));
+				final int currentCellId = playerState.getCurrentCellId();
+				player.sendPacket(new ExMableGameDiceResult(dice, currentCellId + 1, data.getCellById(currentCellId + 1).getColor().getClientId(), playerState.getRemainCommonDice()));
 				dice = 1;
 				diceChanged = true;
 			}
@@ -98,20 +104,22 @@ public class ExRequestMableGameRollDice extends ClientPacket
 				playerState.setRemainingPrisonRolls(playerState.getRemainingPrisonRolls() - 1);
 				if (playerState.getRemainingPrisonRolls() <= 0)
 				{
-					player.sendPacket(new ExMableGameDiceResult(dice, playerState.getCurrentCellId() + 1, data.getCellById(playerState.getCurrentCellId() + 1).getColor().getClientId(), playerState.getRemainCommonDice()));
+					final int currentCellId = playerState.getCurrentCellId();
+					player.sendPacket(new ExMableGameDiceResult(dice, currentCellId + 1, data.getCellById(currentCellId + 1).getColor().getClientId(), playerState.getRemainCommonDice()));
 					dice = 1;
 					diceChanged = true;
 				}
 				else
 				{
-					player.sendPacket(new ExMableGameDiceResult(dice, playerState.getCurrentCellId(), data.getCellById(playerState.getCurrentCellId()).getColor().getClientId(), playerState.getRemainCommonDice()));
+					final int currentCellId = playerState.getCurrentCellId();
+					player.sendPacket(new ExMableGameDiceResult(dice, currentCellId, data.getCellById(currentCellId).getColor().getClientId(), playerState.getRemainCommonDice()));
 					player.sendPacket(new ExMableGamePrison(MableGameData.MIN_PRISON_DICE, MableGameData.MAX_PRISON_DICE, playerState.getRemainingPrisonRolls()));
 					return;
 				}
 			}
 		}
 		
-		final int newCellId = Math.min(playerState.getCurrentCellId() + dice, data.getHighestCellId());
+		final int newCellId = Math.min(playerState.getCurrentCellId() + dice, highestCellId);
 		playerState.setCurrentCellId(newCellId);
 		
 		final MableGameData.MableGameCell newCell = data.getCellById(newCellId);

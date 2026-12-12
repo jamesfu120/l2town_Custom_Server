@@ -21,10 +21,13 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyMessageType;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to remove a specific member from a {@code Party}.<br>
+ * This packet is used by players to manage their party composition.<br>
+ * It identifies the target player who should be kicked out of the group.
  */
 public class RequestOustPartyMember extends ClientPacket
 {
@@ -47,13 +50,14 @@ public class RequestOustPartyMember extends ClientPacket
 		
 		if (player.isInParty() && player.getParty().isLeader(player))
 		{
-			if (player.getParty().isInDimensionalRift() && !player.getParty().getDimensionalRift().getRevivedAtWaitingRoom().contains(player))
+			final Party party = player.getParty();
+			if (party.isInDimensionalRift() && !party.getDimensionalRift().getRevivedAtWaitingRoom().contains(player))
 			{
 				player.sendMessage("You can't dismiss party member when you are in Dimensional Rift.");
 			}
 			else
 			{
-				player.getParty().removePartyMember(_name, PartyMessageType.EXPELLED);
+				party.removePartyMember(_name, PartyMessageType.EXPELLED);
 			}
 		}
 	}

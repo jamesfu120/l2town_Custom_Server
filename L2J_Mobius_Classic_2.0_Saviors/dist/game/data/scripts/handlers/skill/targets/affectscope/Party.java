@@ -33,10 +33,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
+ * Handles skill effects that target all members of a party.<br>
+ * This class identifies and applies effects to every {@code Playable} entity within the specified group.
  * @author Nik
  */
 public class Party implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all objects affected by a skill based on party membership.<br>
+	 * This method identifies valid targets within the specified range and applies an action to them.<br>
+	 * It handles both playable players in the same party and nearby NPCs.
+	 * @param creature The entity casting the skill.
+	 * @param target The primary object being targeted by the skill.
+	 * @param skill The {@code Skill} object containing range and limit data.
+	 * @param action A {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -157,6 +168,11 @@ public class Party implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the scope type for this handler.<br>
+	 * It returns the {@code AffectScope} constant associated with party targets.
+	 * @return The {@code AffectScope} enum value representing a party.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

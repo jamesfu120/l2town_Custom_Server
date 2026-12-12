@@ -33,10 +33,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
+ * Handles the logic for items that fire fish projectiles.<br>
+ * This class manages how {@code FishShots} interact with players and world objects.
  * @author -Nemesiss-
  */
 public class FishShots implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a fish soulshot item.<br>
+	 * This method checks if the user is a {@code Player} and has a fishing rod equipped.<br>
+	 * It verifies that the item grade matches the rod and charges the shot skill.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

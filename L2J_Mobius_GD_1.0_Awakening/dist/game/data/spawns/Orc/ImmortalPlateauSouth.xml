@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="ImmortalPlateauSouth">
+		<group>
+			<npc id="30669" x="-9563" y="-89959" z="-2320" heading="0" respawnTime="60sec" /> <!-- Kakan -->
+		</group>
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="lyonn01_qm2014_02" minZ="-3624" maxZ="-3024">
+				<node x="10900" y="-108040" />
+				<node x="12392" y="-107080" />
+				<node x="12524" y="-106076" />
+				<node x="11524" y="-105636" />
+				<node x="10536" y="-106760" />
+			</territory>
+		</territories>
+		<npc id="20778" count="2" respawnTime="3min" /> <!-- Ragna Orc Overlord -->
+		<npc id="20779" count="2" respawnTime="3min" /> <!-- Ragna Orc Seer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="lyonn01_qm2014_03" minZ="-3100" maxZ="-2400">
+				<node x="9688" y="-92960" />
+				<node x="10460" y="-93268" />
+				<node x="11136" y="-90396" />
+				<node x="9608" y="-88708" />
+				<node x="9044" y="-89312" />
+			</territory>
+		</territories>
+		<npc id="20778" count="4" respawnTime="3min" /> <!-- Ragna Orc Overlord -->
+		<npc id="20779" count="4" respawnTime="3min" /> <!-- Ragna Orc Seer -->
+	</spawn>
+	<spawn>
+		<npc id="20778" x="11530" y="-107034" z="-3504" heading="28915" respawnTime="180sec" /> <!-- Ragna Orc Overlord -->
+		<npc id="20778" x="11777" y="-106414" z="-3544" heading="19074" respawnTime="180sec" /> <!-- Ragna Orc Overlord -->
+		<npc id="20779" x="11424" y="-106324" z="-3544" heading="32398" respawnTime="180sec" /> <!-- Ragna Orc Seer -->
+		<npc id="20779" x="11474" y="-105852" z="-3552" heading="723" respawnTime="180sec" /> <!-- Ragna Orc Seer -->
+		<npc id="27041" x="16576" y="-118592" z="-760" heading="0" respawnTime="300sec" /> <!-- Varangka's Messenger -->
+		<npc id="31036" x="6240" y="-101131" z="-2136" heading="18479" respawnTime="60sec" /> <!-- Centurion -->
+		<npc id="31036" x="8193" y="-122361" z="-1864" heading="0" respawnTime="60sec" /> <!-- Centurion -->
+		<npc id="32056" x="26828" y="-125028" z="-712" heading="23536" respawnTime="60sec" /> <!-- Aren -->
+	</spawn>
+</list>

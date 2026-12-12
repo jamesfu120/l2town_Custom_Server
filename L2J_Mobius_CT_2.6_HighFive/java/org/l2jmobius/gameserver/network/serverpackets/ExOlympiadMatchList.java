@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of active Olympiad matches.<br>
+ * It contains information about various {@code OlympiadGame} instances currently running in the game world.
  * @author mrTJO
  */
 public class ExOlympiadMatchList extends ServerPacket
 {
 	private final List<OlympiadGameTask> _games = new ArrayList<>();
 	
+	/**
+	 * Initializes a new {@code ExOlympiadMatchList} packet.<br>
+	 * This constructor populates the list with active olympiad tasks.<br>
+	 * It only includes games that have started and are not yet finished.
+	 */
 	public ExOlympiadMatchList()
 	{
 		OlympiadGameTask task;
@@ -85,8 +92,9 @@ public class ExOlympiadMatchList extends ServerPacket
 				}
 				
 				buffer.writeInt(curGame.isRunning() ? 2 : 1); // (1 = Standby, 2 = Playing)
-				buffer.writeString(game.getPlayerNames()[0]); // Player 1 Name
-				buffer.writeString(game.getPlayerNames()[1]); // Player 2 Name
+				final String[] playerNames = game.getPlayerNames();
+				buffer.writeString(playerNames[0]); // Player 1 Name
+				buffer.writeString(playerNames[1]); // Player 2 Name
 			}
 		}
 	}

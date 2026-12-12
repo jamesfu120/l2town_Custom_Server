@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Whisper Of Dreams Part2 (375)
+ */
 public class Q00375_WhisperOfDreamsPart2 extends Quest
 {
 	// NPCs
@@ -70,12 +73,11 @@ public class Q00375_WhisperOfDreamsPart2 extends Quest
 		}
 		
 		// Manakia
-		if (event.equals("30515-03.htm"))
+		if (event.equals("30515-03.htm") && st.isCreated() && (player.getLevel() >= 60) && hasQuestItems(player, MYSTERIOUS_STONE))
 		{
 			st.startQuest();
-			takeItems(player, MYSTERIOUS_STONE, 1);
 		}
-		else if (event.equals("30515-07.htm"))
+		else if (event.equals("30515-07.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -102,9 +104,9 @@ public class Q00375_WhisperOfDreamsPart2 extends Quest
 				{
 					htmltext = "30515-05.htm";
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					takeItems(player, KARIK_HORN, 100);
-					takeItems(player, CAVE_HOWLER_SKULL, 100);
-					giveItems(player, getRandomEntry(REWARDS), 1);
+					takeItems(player, KARIK_HORN, -1);
+					takeItems(player, CAVE_HOWLER_SKULL, -1);
+					rewardItems(player, getRandomEntry(REWARDS), 1);
 				}
 				else
 				{
@@ -133,20 +135,24 @@ public class Q00375_WhisperOfDreamsPart2 extends Quest
 			return;
 		}
 		
+		final Player member = st.getPlayer();
 		switch (npc.getId())
 		{
 			case KARIK:
 			{
-				giveItems(st.getPlayer(), KARIK_HORN, 1);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				if (getRandomBoolean() && (getQuestItemsCount(member, KARIK_HORN) < 100))
+				{
+					giveItems(member, KARIK_HORN, 1);
+					playSound(member, (getQuestItemsCount(member, KARIK_HORN) >= 100) ? QuestSound.ITEMSOUND_QUEST_MIDDLE : QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
 				break;
 			}
 			case CAVE_HOWLER:
 			{
-				if (Rnd.get(10) < 9)
+				if ((Rnd.get(10) < 9) && (getQuestItemsCount(member, CAVE_HOWLER_SKULL) < 100))
 				{
-					giveItems(st.getPlayer(), CAVE_HOWLER_SKULL, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(member, CAVE_HOWLER_SKULL, 1);
+					playSound(member, (getQuestItemsCount(member, CAVE_HOWLER_SKULL) >= 100) ? QuestSound.ITEMSOUND_QUEST_MIDDLE : QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}

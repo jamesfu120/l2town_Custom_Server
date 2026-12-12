@@ -26,21 +26,35 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.mechanics.buylist.ProductList;
-import org.l2jmobius.gameserver.mechanics.siege.TaxType;
+import org.l2jmobius.gameserver.mechanics.siege.CastleTaxType;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
 
 /**
- * @version $Revision: 1.10.4.9 $ $Date: 2005/04/11 10:06:08 $
+ * Represents a merchant NPC that allows players to trade items.<br>
+ * This class handles the logic for buying and selling products from a {@code ProductList}.
  */
 public class Merchant extends Folk
 {
+	/**
+	 * Creates a new {@code Merchant} instance.<br>
+	 * This constructor initializes the merchant using a provided template.<br>
+	 * It also sets the {@code InstanceType} to {@code Merchant}.
+	 * @param template The {@code NpcTemplate} used to create this merchant.
+	 */
 	public Merchant(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.Merchant);
 	}
 	
+	/**
+	 * Checks if the merchant can be attacked by a specific creature.<br>
+	 * Monsters are always allowed to attack this merchant.<br>
+	 * Other creatures follow the default rules of the parent class.
+	 * @param attacker The {@code Creature} attempting to perform an attack.
+	 * @return {@code true} if the attack is permitted, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
@@ -52,6 +66,14 @@ public class Merchant extends Folk
 		return super.isAutoAttackable(attacker);
 	}
 	
+	/**
+	 * Retrieves the file path for a merchant's HTML template.<br>
+	 * The path is constructed based on the NPC ID and an optional value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional numeric value used to differentiate templates.
+	 * @param player The {@code Player} object interacting with the merchant.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value, Player player)
 	{
@@ -68,11 +90,26 @@ public class Merchant extends Folk
 		return "data/html/merchant/" + pom + ".htm";
 	}
 	
+	/**
+	 * Opens the purchase window for a specific {@code Player}.<br>
+	 * This method displays the items available for sale.<br>
+	 * It uses the provided {@code value} to determine which list to show.
+	 * @param player The {@code Player} who will see the window.
+	 * @param value The ID used to identify the specific buy list.
+	 */
 	public void showBuyWindow(Player player, int value)
 	{
 		showBuyWindow(player, value, true);
 	}
 	
+	/**
+	 * Opens the purchase window for a specific {@code Player}.<br>
+	 * It retrieves the correct product list based on the provided {@code value}.<br>
+	 * The method also handles whether to apply a castle tax.
+	 * @param player The {@code Player} who will view the shop window.
+	 * @param value The unique identifier for the buy list to display.
+	 * @param applyCastleTax Set to {@code true} to include taxes, or {@code false} to ignore them.
+	 */
 	public void showBuyWindow(Player player, int value, boolean applyCastleTax)
 	{
 		final ProductList buyList = BuyListData.getInstance().getBuyList(value);
@@ -83,16 +120,17 @@ public class Merchant extends Folk
 			return;
 		}
 		
-		if (!buyList.isNpcAllowed(getId()))
+		final int id = getId();
+		if (!buyList.isNpcAllowed(id))
 		{
-			LOGGER.warning("Npc not allowed in BuyList! BuyListId:" + value + " NpcId:" + getId());
+			LOGGER.warning("Npc not allowed in BuyList! BuyListId:" + value + " NpcId:" + id);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
 		player.setInventoryBlockingStatus(true);
 		
-		player.sendPacket(new ExBuySellList(buyList, player, (applyCastleTax) ? getCastleTaxRate(TaxType.BUY) : 0));
+		player.sendPacket(new ExBuySellList(buyList, player, (applyCastleTax) ? getCastleTaxRate(CastleTaxType.BUY) : 0));
 		player.sendPacket(new ExBuySellList(player, false));
 		player.sendPacket(new ExBuySellList());
 	}

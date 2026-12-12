@@ -83,6 +83,11 @@ public class Q00101_SwordOfSolidarity extends Quest
 				}
 				case "30008-04.htm":
 				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					giveItems(player, ROIENS_LETTER, 1);
 					htmltext = event;

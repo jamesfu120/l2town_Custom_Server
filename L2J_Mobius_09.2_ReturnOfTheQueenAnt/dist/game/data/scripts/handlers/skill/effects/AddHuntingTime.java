@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZ
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for adding time to a {@code TimedHuntingZoneHolder}.<br>
+ * This effect is triggered when a player successfully charges or interacts with a hunting zone.<br>
+ * It updates the remaining duration of the zone and sends the appropriate server packets.
  * @author Mobius
  */
 public class AddHuntingTime extends AbstractEffect
@@ -41,18 +44,37 @@ public class AddHuntingTime extends AbstractEffect
 	private final int _zoneId;
 	private final long _time;
 	
+	/**
+	 * Adds a specific amount of time to a hunting zone.<br>
+	 * This effect uses the values provided in the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the {@code zoneId} and {@code time} values.
+	 */
 	public AddHuntingTime(StatSet params)
 	{
 		_zoneId = params.getInt("zoneId", 0);
 		_time = params.getLong("time", 3600000);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the hunting time addition effect immediately.<br>
+	 * This method checks if the player can receive more time based on zone limits.<br>
+	 * If successful, it updates the remaining time and refill values for the player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item consumed to activate the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

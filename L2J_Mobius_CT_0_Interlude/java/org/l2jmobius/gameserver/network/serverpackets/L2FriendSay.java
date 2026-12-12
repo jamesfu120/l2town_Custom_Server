@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Send Private (Friend) Message
+ * This packet handles the delivery of private messages between friends.<br>
+ * It allows a player to send a direct message to another specific user.
  * @author Tempy
  */
 public class L2FriendSay extends ServerPacket
@@ -30,6 +31,14 @@ public class L2FriendSay extends ServerPacket
 	private final String _receiver;
 	private final String _message;
 	
+	/**
+	 * Creates a new {@code L2FriendSay} packet.<br>
+	 * This packet is used to send a private message between two players.<br>
+	 * It stores the sender, the receiver, and the content of the message.
+	 * @param sender The name of the player sending the message.
+	 * @param receiver The name of the player receiving the message.
+	 * @param message The text content of the friend message.
+	 */
 	public L2FriendSay(String sender, String receiver, String message)
 	{
 		_sender = sender;

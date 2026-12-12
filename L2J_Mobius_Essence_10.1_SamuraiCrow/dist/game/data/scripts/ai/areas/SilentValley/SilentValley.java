@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
+/**
+ * This class defines the artificial intelligence behavior for the {@code SilentValley} area.<br>
+ * It handles specific NPC actions and logic within this region.
+ */
 public class SilentValley extends Script
 {
 	// Monsters
@@ -38,11 +42,23 @@ public class SilentValley extends Script
 	// Guard
 	private static final int ANCIENT_GUARDIAN = 22106;
 	
+	/**
+	 * Private constructor for the {@code SilentValley} class.<br>
+	 * This constructor initializes the script by registering various IDs.<br>
+	 * It sets up attack, event, kill, spawn, and sight IDs.
+	 */
 	private SilentValley()
 	{
 		addKillId(CREATURE_OF_THE_PAST, FORGOTTEN_FACE, GIANT_SHADOW, WARRIOR_OF_ANCIENT_TIMES, SHAMAN_OF_ANCIENT_TIMES, FORGOTTEN_ANCIENT_CREATURE);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles logic for spawning new entities based on the kill event.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the killing action was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -55,6 +71,11 @@ public class SilentValley extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SilentValley} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SilentValley();

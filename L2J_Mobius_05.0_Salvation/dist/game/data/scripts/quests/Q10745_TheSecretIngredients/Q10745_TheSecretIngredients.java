@@ -76,6 +76,11 @@ public class Q10745_TheSecretIngredients extends Quest
 		{
 			case "33954-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -108,13 +113,6 @@ public class Q10745_TheSecretIngredients extends Quest
 				}
 				break;
 			}
-			case "SPAWN_DOLKIN":
-			{
-				showOnScreenMsg(player, NpcStringId.TALK_TO_DOLKIN_AND_LEAVE_THE_KARAPHON_HABITAT, ExShowScreenMessage.TOP_CENTER, 5000);
-				addSpawn(DOLKIN_INSTANCE, npc.getLocation(), false, 0, false, player.getInstanceId());
-				htmltext = null;
-				break;
-			}
 			default:
 			{
 				htmltext = null;
@@ -122,6 +120,20 @@ public class Q10745_TheSecretIngredients extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SPAWN_DOLKIN":
+			{
+				showOnScreenMsg(player, NpcStringId.TALK_TO_DOLKIN_AND_LEAVE_THE_KARAPHON_HABITAT, ExShowScreenMessage.TOP_CENTER, 5000);
+				addSpawn(DOLKIN_INSTANCE, npc.getLocation(), false, 0, false, player.getInstanceId());
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -183,7 +195,7 @@ public class Q10745_TheSecretIngredients extends Quest
 			
 			if ((++killedMobs) == 3)
 			{
-				startQuestTimer("SPAWN_DOLKIN", 5000, npc, killer);
+				startScriptTimer("SPAWN_DOLKIN", 5000, npc, killer);
 			}
 			else
 			{

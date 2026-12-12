@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00306_CrystalOfFireAndIce;
 
@@ -25,12 +29,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Crystals of Fire and Ice (306)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00306_CrystalOfFireAndIce extends Quest
 {
@@ -78,7 +81,7 @@ public class Q00306_CrystalOfFireAndIce extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30004-04.htm":
+			case "katrine_q0306_04.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -87,16 +90,45 @@ public class Q00306_CrystalOfFireAndIce extends Quest
 				}
 				break;
 			}
-			case "30004-08.html":
+			case "katrine_q0306_08.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
-			case "30004-09.html":
+			case "katrine_q0306_09.html":
 			{
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = player.getLevel() >= MIN_LEVEL ? "katrine_q0306_03.htm" : "katrine_q0306_02.htm";
+		}
+		else if (qs.isStarted())
+		{
+			final int[] questItemIds = getRegisteredItemIds();
+			if (hasAtLeastOneQuestItem(player, questItemIds))
+			{
+				final long flame = getQuestItemsCount(player, FLAME_SHARD);
+				final long ice = getQuestItemsCount(player, ICE_SHARD);
+				giveAdena(player, ((flame * 40) + (ice * 40) + ((flame + ice) >= 10 ? 5000 : 0)), true);
+				takeItems(player, -1, questItemIds);
+				htmltext = "katrine_q0306_07.html";
+			}
+			else
+			{
+				htmltext = "katrine_q0306_05.html";
 			}
 		}
 		
@@ -125,45 +157,12 @@ public class Q00306_CrystalOfFireAndIce extends Quest
 		}
 	}
 	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = player.getLevel() >= MIN_LEVEL ? "30004-03.htm" : "30004-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (hasAtLeastOneQuestItem(player, getRegisteredItemIds()))
-				{
-					final long flame = getQuestItemsCount(player, FLAME_SHARD);
-					final long ice = getQuestItemsCount(player, ICE_SHARD);
-					giveAdena(player, ((flame * 40) + (ice * 40) + ((flame + ice) >= 10 ? 5000 : 0)), true);
-					takeItems(player, -1, getRegisteredItemIds());
-					htmltext = "30004-07.html";
-				}
-				else
-				{
-					htmltext = "30004-05.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
 	private void giveKillReward(Player player, Npc npc)
 	{
 		if (LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
 		{
 			final ItemHolder item = MONSTER_DROPS.get(npc.getId());
-			giveItemRandomly(player, npc, item.getId(), 1, 0, 1000.0 / item.getCount(), true);
+			giveItemRandomly(player, npc, item.getId(), 1, 0, item.getCount() / 1000.0, true);
 		}
 	}
 }

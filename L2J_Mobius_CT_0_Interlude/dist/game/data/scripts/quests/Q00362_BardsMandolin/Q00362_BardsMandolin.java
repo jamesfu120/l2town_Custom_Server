@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Bard's Mandolin (362)
+ */
 public class Q00362_BardsMandolin extends Quest
 {
 	// NPCs
@@ -57,11 +60,11 @@ public class Q00362_BardsMandolin extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30957-3.htm"))
+		if (event.equals("30957-3.htm") && st.isCreated() && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30957-7.htm") || event.equals("30957-8.htm"))
+		else if (event.equals("30957-7.htm") || event.equals("30957-8.htm") && st.isCond(5))
 		{
 			giveAdena(player, 10000, true);
 			giveItems(player, 4410, 1);
@@ -149,8 +152,8 @@ public class Q00362_BardsMandolin extends Quest
 						{
 							htmltext = "30956-1.htm";
 							st.setCond(5, true);
-							takeItems(player, SWAN_FLUTE, 1);
-							takeItems(player, SWAN_LETTER, 1);
+							takeItems(player, SWAN_FLUTE, -1);
+							takeItems(player, SWAN_LETTER, -1);
 						}
 						else if (cond == 5)
 						{

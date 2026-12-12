@@ -78,6 +78,11 @@ public class Q10387_SoullessOne extends Quest
 			}
 			case "33780-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

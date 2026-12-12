@@ -42,6 +42,9 @@ import org.l2jmobius.gameserver.network.serverpackets.blessing.ExBlessOptionPutI
 import org.l2jmobius.gameserver.network.serverpackets.enchant.EnchantResult;
 
 /**
+ * Handles the client request to enchant an item with a blessing option.<br>
+ * This packet processes the logic for applying specific enhancements to items.<br>
+ * It validates the requirements and sends the appropriate {@code EnchantResult} back to the player.
  * @author Horus
  */
 public class RequestBlessOptionEnchant extends ClientPacket
@@ -133,12 +136,13 @@ public class RequestBlessOptionEnchant extends ClientPacket
 			player.sendPacket(new ExBlessOptionEnchant(1));
 			
 			// Announce the success.
-			if ((item.getEnchantLevel() >= (item.isArmor() ? PlayerConfig.MIN_ARMOR_ENCHANT_ANNOUNCE : PlayerConfig.MIN_WEAPON_ENCHANT_ANNOUNCE)) //
-				&& (item.getEnchantLevel() <= (item.isArmor() ? PlayerConfig.MAX_ARMOR_ENCHANT_ANNOUNCE : PlayerConfig.MAX_WEAPON_ENCHANT_ANNOUNCE)))
+			final int enchantLevel = item.getEnchantLevel();
+			if ((enchantLevel >= (item.isArmor() ? PlayerConfig.MIN_ARMOR_ENCHANT_ANNOUNCE : PlayerConfig.MIN_WEAPON_ENCHANT_ANNOUNCE)) //
+				&& (enchantLevel <= (item.isArmor() ? PlayerConfig.MAX_ARMOR_ENCHANT_ANNOUNCE : PlayerConfig.MAX_WEAPON_ENCHANT_ANNOUNCE)))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_ENCHANTED_S3_UP_TO_S2);
 				sm.addString(player.getName());
-				sm.addInt(item.getEnchantLevel());
+				sm.addInt(enchantLevel);
 				sm.addItemName(item);
 				player.broadcastPacket(sm);
 				// World.broadcastToAllOnlinePlayers(new ExItemAnnounce(player, item, ExItemAnnounce.ENCHANT));

@@ -1,31 +1,34 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10416_InSearchOfTheEyeOfArgos;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * In Search of the Eye of Argos (10416)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 {
@@ -34,18 +37,22 @@ public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 	private static final int EYE_OF_ARGOS = 31683;
 	
 	// Items
-	private static final int EAA = 730; // Scroll: Enchant Armor (A-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 70;
 	private static final int MAX_LEVEL = 75;
+	
+	// Rewards
+	private static final int EXP_REWARD = 1088640;
+	private static final int SP_REWARD = 261;
+	private static final int GUILD_COINS_REWARD = 2;
 	
 	public Q10416_InSearchOfTheEyeOfArgos()
 	{
 		super(10416);
 		addStartNpc(JANITT);
 		addTalkId(JANITT, EYE_OF_ARGOS);
-		addCondNotRace(Race.ERTHEIA, "33851-06.html");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33851-07.htm");
 	}
 	
@@ -69,7 +76,14 @@ public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 			}
 			case "33851-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
@@ -78,13 +92,8 @@ public class Q10416_InSearchOfTheEyeOfArgos extends Quest
 				if (qs.isCond(1))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAA, 2);
-					giveStoryQuestReward(player, 2);
-					if (player.getLevel() > MIN_LEVEL)
-					{
-						addExpAndSp(player, 1_088_640, 261);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;

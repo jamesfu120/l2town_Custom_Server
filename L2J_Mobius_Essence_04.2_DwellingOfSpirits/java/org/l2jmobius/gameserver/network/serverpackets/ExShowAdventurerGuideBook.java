@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the adventurer's guide book.<br>
+ * It handles the visual representation of the player's progression and achievements.
  * @author KenM
  */
 public class ExShowAdventurerGuideBook extends ServerPacket
 {
 	public static final ExShowAdventurerGuideBook STATIC_PACKET = new ExShowAdventurerGuideBook();
 	
+	/**
+	 * This is a private constructor for the {@code ExShowAdventurerGuideBook} class.<br>
+	 * It is used to initialize the static packet instance.<br>
+	 * This method does not take any parameters.
+	 */
 	private ExShowAdventurerGuideBook()
 	{
 	}

@@ -18,12 +18,14 @@ package ai.others;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Muscle Bomber AI.
+ * This class defines the artificial intelligence behavior for the {@code MuscleBomber} NPC.<br>
+ * It handles how this specific mob interacts with players and other entities in the game world.
  * @author Zoey76
  * @since 2.6.0.0
  */
@@ -51,36 +53,24 @@ public class MuscleBomber extends Script
 	private static final double HIGH_HP_PERCENTAGE = 0.80;
 	private static final double MED_HP_PERCENTAGE = 0.50;
 	
+	/**
+	 * Initializes a new instance of the {@code MuscleBomber} class.<br>
+	 * This constructor registers the required attack ID for the NPC.
+	 */
 	public MuscleBomber()
 	{
 		addAttackId(MUSCLE_BOMBER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code MuscleBomber} script.<br>
+	 * It manages timers and spawning logic based on the provided event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
-	{
-		if (LocationUtil.calculateDistance(npc, npc.getSpawn(), false, false) > MAX_CHASE_DIST)
-		{
-			npc.teleToLocation(npc.getSpawn().getX(), npc.getSpawn().getY(), npc.getSpawn().getZ());
-		}
-		
-		if ((npc.getCurrentHp() < (npc.getMaxHp() * HIGH_HP_PERCENTAGE)) && !npc.getVariables().getBoolean(HIGH_HP_FLAG, false))
-		{
-			npc.getVariables().set(HIGH_HP_FLAG, true);
-			addSkillCastDesire(npc, npc, ENHANCE_LEVEL_1, 99999);
-		}
-		
-		if ((npc.getCurrentHp() < (npc.getMaxHp() * MED_HP_PERCENTAGE)) && !npc.getVariables().getBoolean(MED_HP_FLAG, false))
-		{
-			npc.getVariables().set(MED_HP_FLAG, true);
-			addSkillCastDesire(npc, npc, ENHANCE_LEVEL_2, 99999);
-			startQuestTimer(TIMER_SUMMON, 60000, npc, attacker);
-			startQuestTimer(TIMER_LIMIT, 300000, npc, attacker);
-		}
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -95,19 +85,61 @@ public class MuscleBomber extends Script
 				{
 					if (player != null)
 					{
-						addAttackDesire(addSpawn(DRAKOS_ASSASSIN, npc.getX() + getRandom(100), npc.getY() + getRandom(10), npc.getZ(), npc.getHeading(), false, 0), player);
-						addAttackDesire(addSpawn(DRAKOS_ASSASSIN, npc.getX() + getRandom(100), npc.getY() + getRandom(10), npc.getZ(), npc.getHeading(), false, 0), player);
+						final int npcX = npc.getX();
+						final int npcY = npc.getY();
+						final int npcZ = npc.getZ();
+						final int npcHeading = npc.getHeading();
+						addAttackDesire(addSpawn(DRAKOS_ASSASSIN, npcX + getRandom(100), npcY + getRandom(10), npcZ, npcHeading, false, 0), player);
+						addAttackDesire(addSpawn(DRAKOS_ASSASSIN, npcX + getRandom(100), npcY + getRandom(10), npcZ, npcHeading, false, 0), player);
 					}
 					
-					startQuestTimer(TIMER_SUMMON, 60000, npc, player);
+					startScriptTimer(TIMER_SUMMON, 60000, npc, player);
 				}
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks health thresholds to trigger specific skills and timers.<br>
+	 * It also ensures the {@code Npc} teleports back if it moves too far from its spawn.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		final Spawn spawn = npc.getSpawn();
+		if (LocationUtil.calculateDistance(npc, spawn, false, false) > MAX_CHASE_DIST)
+		{
+			npc.teleToLocation(spawn.getX(), spawn.getY(), spawn.getZ());
+		}
+		
+		final double currentHp = npc.getCurrentHp();
+		final int maxHp = npc.getMaxHp();
+		if ((currentHp < (maxHp * HIGH_HP_PERCENTAGE)) && !npc.getVariables().getBoolean(HIGH_HP_FLAG, false))
+		{
+			npc.getVariables().set(HIGH_HP_FLAG, true);
+			addSkillCastDesire(npc, npc, ENHANCE_LEVEL_1, 99999);
+		}
+		
+		if ((currentHp < (maxHp * MED_HP_PERCENTAGE)) && !npc.getVariables().getBoolean(MED_HP_FLAG, false))
+		{
+			npc.getVariables().set(MED_HP_FLAG, true);
+			addSkillCastDesire(npc, npc, ENHANCE_LEVEL_2, 99999);
+			startScriptTimer(TIMER_SUMMON, 60000, npc, attacker);
+			startScriptTimer(TIMER_LIMIT, 300000, npc, attacker);
+		}
+	}
+	
+	/**
+	 * This is the entry point for the {@code MuscleBomber} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MuscleBomber();

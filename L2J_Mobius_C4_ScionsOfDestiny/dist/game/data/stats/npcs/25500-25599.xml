@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
 	<npc id="25500" level="44" type="Monster" name="Alligator of Istary" title="Raid Fighter">
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
 			<vitals hp="9189.10331002134" hpRegen="41.3470424277186" mp="584" mpRegen="2.1" />
@@ -21,6 +21,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="12.4267">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="11.5" />

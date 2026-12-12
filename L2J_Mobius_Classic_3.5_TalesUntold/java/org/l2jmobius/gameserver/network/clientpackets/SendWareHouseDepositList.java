@@ -32,6 +32,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.ClanWarehouse;
 import org.l2jmobius.gameserver.entity.itemcontainer.ItemContainer;
 import org.l2jmobius.gameserver.entity.itemcontainer.PlayerWarehouse;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
@@ -40,7 +41,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
- * SendWareHouseDepositList client packet class.
+ * This class handles the {@code SendWareHouseDepositList} client packet.<br>
+ * It sends a list of items deposited in the player's warehouse to the client.<br>
+ * Use this to update the warehouse UI with current contents.
  */
 public class SendWareHouseDepositList extends ClientPacket
 {
@@ -96,6 +99,13 @@ public class SendWareHouseDepositList extends ClientPacket
 		final ItemContainer warehouse = player.getActiveWarehouse();
 		if ((warehouse == null) || (player.getActiveTradeList() != null))
 		{
+			return;
+		}
+		
+		// A clan warehouse is only reachable while the player belongs to that very clan.
+		if ((warehouse instanceof ClanWarehouse) && ((player.getClan() == null) || (player.getClan().getId() != warehouse.getOwnerId())))
+		{
+			player.setActiveWarehouse(null);
 			return;
 		}
 		

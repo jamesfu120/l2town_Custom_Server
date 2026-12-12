@@ -43,18 +43,15 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDeath;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.AbnormalStatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdate;
 
 /**
- * This class represents all Playable characters in the world.<br>
- * Playable:
- * <ul>
- * <li>Player</li>
- * <li>Summon</li>
- * </ul>
+ * This class represents all playable characters within the game world.<br>
+ * It serves as a base for entities such as {@code Player} and {@code Summon}.
  */
 public abstract class Playable extends Creature
 {
@@ -65,14 +62,12 @@ public abstract class Playable extends Creature
 	private final Map<Integer, Integer> _originalSkills = new ConcurrentHashMap<>(1);
 	
 	/**
-	 * Constructor of Playable.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Call the Creature constructor to create an empty _skills slot and link copy basic Calculator set to this Playable</li>
-	 * </ul>
-	 * @param objectId the object id
-	 * @param template The CreatureTemplate to apply to the Playable
+	 * Creates a new {@code Playable} instance using an ID and a template.<br>
+	 * This constructor initializes the entity as a playable character.<br>
+	 * It sets the {@code InstanceType} to {@code Playable}.<br>
+	 * It ensures that invulnerability is set to {@code false}.
+	 * @param objectId The unique identifier for the object.
+	 * @param template The {@code CreatureTemplate} used to define the character properties.
 	 */
 	public Playable(int objectId, CreatureTemplate template)
 	{
@@ -81,6 +76,12 @@ public abstract class Playable extends Creature
 		setInvul(false);
 	}
 	
+	/**
+	 * Creates a new {@code Playable} instance using the provided template.<br>
+	 * This constructor initializes the entity as a playable character type.<br>
+	 * It sets the invulnerability status to {@code false}.
+	 * @param template The {@code CreatureTemplate} used to define the properties of the new character.
+	 */
 	public Playable(CreatureTemplate template)
 	{
 		super(template);
@@ -88,30 +89,55 @@ public abstract class Playable extends Creature
 		setInvul(false);
 	}
 	
+	/**
+	 * Retrieves the {@code PlayableStat} for this entity.<br>
+	 * This method casts the base stat to a {@code PlayableStat}.
+	 * @return the {@code PlayableStat} associated with this object.
+	 */
 	@Override
 	public PlayableStat getStat()
 	{
 		return (PlayableStat) super.getStat();
 	}
 	
+	/**
+	 * Initializes the {@code PlayableStat} for this character.<br>
+	 * This method creates and sets a new instance of {@code PlayableStat}.
+	 */
 	@Override
 	public void initCharStat()
 	{
 		setStat(new PlayableStat(this));
 	}
 	
+	/**
+	 * Retrieves the current status of the playable character.<br>
+	 * This method returns a {@code PlayableStatus} object.
+	 * @return The current {@code PlayableStatus}.
+	 */
 	@Override
 	public PlayableStatus getStatus()
 	{
 		return (PlayableStatus) super.getStatus();
 	}
 	
+	/**
+	 * Initializes the status of the character.<br>
+	 * This method creates a new {@code PlayableStatus} instance for this object.
+	 */
 	@Override
 	public void initCharStatus()
 	{
 		setStatus(new PlayableStatus(this));
 	}
 	
+	/**
+	 * Handles the logic for when a {@code Playable} entity dies.<br>
+	 * It updates health, stops actions, and notifies relevant systems like quests and instances.<br>
+	 * This method ensures that death only occurs once.
+	 * @param killer The {@code Creature} responsible for the death, or {@code null}.
+	 * @return {@code true} if the entity died successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -182,6 +208,11 @@ public abstract class Playable extends Creature
 		{
 			stopAllEffectsExceptThoseThatLastThroughDeath();
 		}
+		else
+		{
+			// Buffs are kept, but Lucky Charm is lost as normal.
+			getEffectList().stopEffects(AbnormalType.REDUCE_DROP_PENALTY);
+		}
 		
 		// Send the Server->Client packet StatusUpdate with current HP and MP to all other Player to inform.
 		broadcastStatusUpdate();
@@ -221,6 +252,13 @@ public abstract class Playable extends Creature
 		return true;
 	}
 	
+	/**
+	 * Checks if the target player can be attacked in PvP.<br>
+	 * This method evaluates conditions like reputation, flags, and clan wars.<br>
+	 * It returns {@code true} if the target is valid for PvP combat.
+	 * @param target The {@code Player} to check against.
+	 * @return {@code true} if PvP is allowed, {@code false} otherwise.
+	 */
 	public boolean checkIfPvP(Player target)
 	{
 		final Player player = asPlayer();
@@ -249,7 +287,9 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * Return True.
+	 * Checks if the actor can be targeted for an attack.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the actor is targetable.
 	 */
 	@Override
 	public boolean canBeAttacked()
@@ -258,13 +298,20 @@ public abstract class Playable extends Creature
 	}
 	
 	// Support for Noblesse Blessing skill, where buffs are retained after resurrect.
+	/**
+	 * Checks if the character is currently affected by a Noblesse Blessing.<br>
+	 * This method returns {@code true} if the specific effect flag is active.
+	 * @return {@code true} if the blessing is active, {@code false} otherwise.
+	 */
 	public boolean isNoblesseBlessedAffected()
 	{
 		return isAffected(EffectFlag.NOBLESS_BLESSING);
 	}
 	
 	/**
-	 * @return {@code true} if char can resurrect by himself, {@code false} otherwise
+	 * Checks if the character is affected by a special resurrection effect.<br>
+	 * This method verifies the presence of the {@code RESURRECTION_SPECIAL} flag.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isResurrectSpecialAffected()
 	{
@@ -272,7 +319,9 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * @return {@code true} if the Silent Moving mode is active, {@code false} otherwise
+	 * Checks if the character is affected by the silent moving effect.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.SILENT_MOVE} flag is active.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isSilentMovingAffected()
 	{
@@ -280,50 +329,83 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * For Newbie Protection Blessing skill, keeps you safe from an attack by a chaotic character >= 10 levels apart from you.
-	 * @return
+	 * Checks if the character is currently affected by a protection blessing.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.PROTECTION_BLESSING} is active.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isProtectionBlessingAffected()
 	{
 		return isAffected(EffectFlag.PROTECTION_BLESSING);
 	}
 	
+	/**
+	 * Updates the visual icons for active effects.<br>
+	 * This method refreshes the display of status effects on the character.
+	 * @param partyOnly Set to {@code true} to update only for party members.
+	 */
 	@Override
 	public void updateEffectIcons(boolean partyOnly)
 	{
 		getEffectList().updateEffectIcons(partyOnly);
 	}
 	
+	/**
+	 * Checks if the character currently has a locked target.<br>
+	 * It returns {@code true} if the internal target is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if there is a locked target, {@code false} otherwise.
+	 */
 	public boolean isLockedTarget()
 	{
 		return _lockedTarget != null;
 	}
 	
+	/**
+	 * Retrieves the current locked target of this entity.<br>
+	 * This method returns the {@code Creature} that is currently being targeted.
+	 * @return the {@code Creature} object representing the locked target, or {@code null} if none exists.
+	 */
 	public Creature getLockedTarget()
 	{
 		return _lockedTarget;
 	}
 	
+	/**
+	 * Sets the specific target that this character is currently locked onto.<br>
+	 * This value will be used by {@code getLockedTarget}.
+	 * @param creature The {@code Creature} to set as the locked target.
+	 */
 	public void setLockedTarget(Creature creature)
 	{
 		_lockedTarget = creature;
 	}
 	
+	/**
+	 * Sets the target player for damage transfer.<br>
+	 * This method updates the {@code transferDmgTo} field.
+	 * @param val The {@code Player} who will receive the transferred damage.
+	 */
 	public void setTransferDamageTo(Player val)
 	{
 		transferDmgTo = val;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who receives transferred damage.<br>
+	 * This value is set via the {@code setTransferDamageTo} method.
+	 * @return the {@code Player} receiving the damage, or {@code null} if none.
+	 */
 	public Player getTransferingDamageTo()
 	{
 		return transferDmgTo;
 	}
 	
 	/**
-	 * Adds a replacement for an original skill.<br>
-	 * Both original and replacement skill IDs are stored in their respective maps.
-	 * @param originalId The ID of the original skill.
-	 * @param replacementId The ID of the replacement skill.
+	 * Registers a replacement for an existing skill.<br>
+	 * This method updates the internal mapping between two skills.<br>
+	 * It also handles updating auto-use settings and continuous effects if applicable.
+	 * @param originalId The ID of the skill being replaced.
+	 * @param replacementId The ID of the new skill that replaces it.
 	 */
 	public void addReplacedSkill(int originalId, int replacementId)
 	{
@@ -361,7 +443,8 @@ public abstract class Playable extends Creature
 		if (knownSkill.isContinuous() && isAffectedBySkill(originalId))
 		{
 			int abnormalTime = 0;
-			for (BuffInfo info : getEffectList().getEffects())
+			final Collection<BuffInfo> effectList = getEffectList().getEffects();
+			for (BuffInfo info : effectList)
 			{
 				if (info.getSkill().getId() == originalId)
 				{
@@ -377,7 +460,7 @@ public abstract class Playable extends Creature
 				{
 					replacementkill.applyEffects(this, this);
 					final AbnormalStatusUpdate asu = new AbnormalStatusUpdate();
-					for (BuffInfo info : getEffectList().getEffects())
+					for (BuffInfo info : effectList)
 					{
 						if (info.getSkill().getId() == replacementId)
 						{
@@ -396,9 +479,10 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * Removes a replaced skill by the original skill ID.<br>
-	 * The corresponding replacement skill ID is also removed from its map.
-	 * @param originalId The ID of the original skill to be removed.
+	 * Removes a skill that was previously replaced by another skill.<br>
+	 * This method restores the original skill mapping and updates auto-use settings.<br>
+	 * It also handles continuous effect restoration if applicable.
+	 * @param originalId The {@code int} ID of the original skill to restore.
 	 */
 	public void removeReplacedSkill(int originalId)
 	{
@@ -441,7 +525,8 @@ public abstract class Playable extends Creature
 		if (knownSkill.isContinuous() && isAffectedBySkill(replacementId))
 		{
 			int abnormalTime = 0;
-			for (BuffInfo info : getEffectList().getEffects())
+			final Collection<BuffInfo> effectList = getEffectList().getEffects();
+			for (BuffInfo info : effectList)
 			{
 				if (info.getSkill().getId() == replacementId)
 				{
@@ -457,7 +542,7 @@ public abstract class Playable extends Creature
 				{
 					originalskill.applyEffects(this, this);
 					final AbnormalStatusUpdate asu = new AbnormalStatusUpdate();
-					for (BuffInfo info : getEffectList().getEffects())
+					for (BuffInfo info : effectList)
 					{
 						if (info.getSkill().getId() == originalId)
 						{
@@ -476,9 +561,11 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * Retrieves the replacement skill for a given original skill.
-	 * @param originalId The ID of the original skill.
-	 * @return The ID of the replacement skill if it exists, or the original skill ID.
+	 * Retrieves the final skill ID after all replacements are applied.<br>
+	 * This method follows the chain of replaced skills until it finds the end.<br>
+	 * If no replacements exist, it returns the original ID.
+	 * @param originalId The starting skill ID to look up.
+	 * @return The final replacement skill ID.
 	 */
 	public int getReplacementSkill(int originalId)
 	{
@@ -504,9 +591,11 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * Retrieves the original skill for a given replacement skill.
-	 * @param replacementId The ID of the replacement skill.
-	 * @return The ID of the original skill if it exists, or the replacement skill ID.
+	 * Finds the base skill ID for a given replacement skill.<br>
+	 * This method traces back through nested replacements to find the root skill.<br>
+	 * If no replacements exist, it returns the provided ID.
+	 * @param replacementId The ID of the skill to look up.
+	 * @return The original skill ID associated with the replacement.
 	 */
 	public int getOriginalSkill(int replacementId)
 	{
@@ -532,8 +621,9 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * Retrieves a collection of all original skills that have been replaced.
-	 * @return The collection of all replaced skill IDs.
+	 * Retrieves all skill IDs that have been replaced.<br>
+	 * This method returns the keys from the internal replacement map.
+	 * @return a {@code Collection<Integer>} containing the original skill IDs.
 	 */
 	public Collection<Integer> getReplacedSkills()
 	{
@@ -550,17 +640,32 @@ public abstract class Playable extends Creature
 	
 	public abstract void restoreEffects();
 	
+	/**
+	 * Checks if the character is currently participating in an event.<br>
+	 * This method always returns {@code false} at this time.
+	 * @return {@code true} if the character is on an event, otherwise {@code false}.
+	 */
 	public boolean isOnEvent()
 	{
 		return false;
 	}
 	
+	/**
+	 * Checks if the entity is a playable character.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is playable.
+	 */
 	@Override
 	public boolean isPlayable()
 	{
 		return true;
 	}
 	
+	/**
+	 * Converts the current object into a {@code Playable} instance.<br>
+	 * This method returns the current object itself.
+	 * @return the current object cast as {@code Playable}
+	 */
 	@Override
 	public Playable asPlayable()
 	{

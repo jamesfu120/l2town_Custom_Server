@@ -45,7 +45,7 @@ import quests.Q10302_UnsettlingShadowAndRumors.Q10302_UnsettlingShadowAndRumors;
 /**
  * For the Forgotten Heroes (10304)
  * @URL https://l2wiki.com/For_the_Forgotten_Heroes
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10304_ForForgottenHeroes extends Quest
 {
@@ -102,12 +102,22 @@ public class Q10304_ForForgottenHeroes extends Quest
 			}
 			case "32894-06.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2);
 				htmltext = event;
 				break;
 			}
 			case "reward1":
 			{
+				if (!qs.isCond(9))
+				{
+					return null;
+				}
+				
 				giveItems(player, COKES, 68);
 				addExpAndSp(player, 15197798, 3647);
 				giveAdena(player, 47085998, true);
@@ -117,6 +127,11 @@ public class Q10304_ForForgottenHeroes extends Quest
 			}
 			case "reward2":
 			{
+				if (!qs.isCond(9))
+				{
+					return null;
+				}
+				
 				giveItems(player, EWR, 1);
 				giveItems(player, EAR, 1);
 				addExpAndSp(player, 15197798, 3647);
@@ -127,6 +142,11 @@ public class Q10304_ForForgottenHeroes extends Quest
 			}
 			case "reward3":
 			{
+				if (!qs.isCond(9))
+				{
+					return null;
+				}
+				
 				giveItems(player, POUCH, 4);
 				addExpAndSp(player, 15197798, 3647);
 				giveAdena(player, 47085998, true);

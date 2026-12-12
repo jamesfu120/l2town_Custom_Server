@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it of an enchantment challenge point reset.<br>
+ * It handles the communication for resetting specific enchantment-related progress.
  * @author Serenitty
  */
 public class ExResetEnchantChallengePoint extends ServerPacket
 {
 	private final boolean _result;
 	
+	/**
+	 * This constructor initializes the {@code ExResetEnchantChallengePoint} packet.<br>
+	 * It sets the success status of the enchantment reset attempt.
+	 * @param result The boolean value indicating if the operation was successful.
+	 */
 	public ExResetEnchantChallengePoint(boolean result)
 	{
 		_result = result;

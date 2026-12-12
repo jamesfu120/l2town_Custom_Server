@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if a skill can be used while the player is inside a Dragon Lair.<br>
+ * This condition validates the location of the {@code Creature} before allowing a {@code Skill} to execute.
+ */
 public class CanUseInDragonLairSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a skill can be used in a dragon lair.<br>
+	 * This constructor initializes the required statistics from the provided set.
+	 * @param params The {@code StatSet} containing the necessary requirements.
+	 */
 	public CanUseInDragonLairSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if a {@code Skill} can be used by a {@code Creature} on a {@code WorldObject}.<br>
+	 * This method validates the requirements for using a skill in specific locations.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} that is being targeted.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

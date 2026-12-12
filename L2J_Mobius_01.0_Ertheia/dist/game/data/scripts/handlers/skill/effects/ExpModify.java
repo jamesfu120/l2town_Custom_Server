@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of experience points gained by a {@code Creature}.<br>
+ * It allows for adjusting the amount of experience received based on specific skill effects.
  * @author Sdw
  */
 public class ExpModify extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code ExpModify} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.BONUS_EXP} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public ExpModify(StatSet params)
 	{
 		super(params, Stat.BONUS_EXP);

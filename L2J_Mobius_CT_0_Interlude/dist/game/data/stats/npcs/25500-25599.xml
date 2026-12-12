@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
 	<npc id="25500" level="44" type="Monster" name="Alligator of Istary" title="Raid Fighter">
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
 			<vitals hp="9189.10331002134" hpRegen="41.3470424277186" mp="584" mpRegen="2.1" />
@@ -21,6 +21,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="12.4267">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="11.5" />
@@ -29,7 +36,7 @@
 	<npc id="25501" level="30" type="RaidBoss" name="Boss Akata" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25502" count="3" respawnTime="360" weightPoint="1" /> <!-- Akata's Thug -->
+				<npc id="25502" count="2" respawnTime="360" weightPoint="1" /> <!-- Akata's Thug -->
 				<npc id="25503" count="2" respawnTime="360" weightPoint="1" /> <!-- Akata's Lackey -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
@@ -86,7 +93,7 @@
 		</collision>
 	</npc>
 	<npc id="25502" level="30" type="Monster" name="Akata's Thug" title="Raid Fighter">
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8527" /> <!-- rhand: For Monsters Only (Reinforced Bow) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -143,12 +150,12 @@
 	<npc id="25504" level="39" type="RaidBoss" name="Nellis' Vengeful Spirit" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25505" count="3" respawnTime="360" weightPoint="1" /> <!-- Nellis' Follower -->
+				<npc id="25505" count="2" respawnTime="360" weightPoint="1" /> <!-- Nellis' Follower -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="3" /> <!-- Hold -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8532" /> <!-- rhand: For Monsters Only (Spinebone Sword) -->
 		<acquire exp="440000" sp="40000" />
@@ -251,8 +258,8 @@
 	<npc id="25506" level="37" type="RaidBoss" name="Rayito the Looter" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25507" count="1" respawnTime="360" weightPoint="1" /> <!-- Rayito's Henchman -->
-				<npc id="25508" count="3" respawnTime="360" weightPoint="1" /> <!-- Rayito's Henchman -->
+				<npc id="25507" count="2" respawnTime="360" weightPoint="1" /> <!-- Rayito's Henchman -->
+				<npc id="25508" count="2" respawnTime="360" weightPoint="1" /> <!-- Rayito's Henchman -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="3" /> <!-- Hold -->
@@ -370,8 +377,8 @@
 	<npc id="25509" level="53" type="RaidBoss" name="Dark Shaman Varangka" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25511" count="4" respawnTime="360" weightPoint="1" /> <!-- Varangka's Page -->
-				<npc id="25510" count="1" respawnTime="360" weightPoint="1" /> <!-- Varangka's Descendant -->
+				<npc id="25511" count="2" respawnTime="360" weightPoint="1" /> <!-- Varangka's Page -->
+				<npc id="25510" count="2" respawnTime="360" weightPoint="1" /> <!-- Varangka's Descendant -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4195" level="5" /> <!-- BOSS Twister -->
@@ -531,7 +538,7 @@
 		</skillList>
 		<corpseTime>8</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="300">
 			<clanList>
 				<clan>GOLEM</clan>
 			</clanList>
@@ -572,8 +579,8 @@
 	<npc id="25514" level="80" type="RaidBoss" name="Queen Shyeed" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25516" count="1" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
-				<npc id="25515" count="3" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
+				<npc id="25516" count="2" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
+				<npc id="25515" count="2" respawnTime="360" weightPoint="1" /> <!-- Spiked Stakato -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="8" /> <!-- Hold -->
@@ -659,6 +666,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="40.3">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="21" />
@@ -689,6 +703,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="40.3">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="22.2" />
@@ -710,11 +731,11 @@
 		<acquire exp="8827525" sp="2036475" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="676989" hpRegen="355.43" mp="3718" mpRegen="9.81" />
-			<attack physical="3443.715" magical="4109.9562" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="842.4" magical="446.688" evasion="-11" />
+			<attack physical="3443.715" magical="4109.9562" random="7" critical="8" accuracy="0" attackSpeed="267" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="842.4" magical="446.688" evasion="0" />
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="37.8" />
+				<run ground="276.3" />
 			</speed>
 			<hitTime>430</hitTime>
 		</stats>
@@ -749,8 +770,8 @@
 			</drop>
 		</dropLists>
 		<collision>
-			<radius normal="16" />
-			<height normal="41.8" />
+			<radius normal="20" />
+			<height normal="25" />
 		</collision>
 	</npc>
 	<npc id="25518" level="86" type="Monster" name="Splendor Disciple" title="Raid Fighter">
@@ -759,11 +780,11 @@
 		<equipment rhand="8221" /> <!-- rhand: Monster Only (Grail Apostle Spear) -->
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
 			<vitals hp="35598" hpRegen="95.02" mp="1859" mpRegen="9.81" />
-			<attack physical="4917.6" magical="8830.836" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="767.7" magical="488.33" evasion="-12" />
+			<attack physical="4917.6" magical="8830.836" random="7" critical="8" accuracy="0" attackSpeed="247.42" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="767.7" magical="488.33" evasion="0" />
 			<speed>
-				<walk ground="30" />
-				<run ground="190" />
+				<walk ground="89.1" />
+				<run ground="188.1" />
 			</speed>
 			<hitTime>430</hitTime>
 		</stats>
@@ -790,11 +811,11 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="47702" hpRegen="95.02" mp="2110" mpRegen="9.81" />
-			<attack physical="3397.5" magical="7000.938" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="694.5" magical="505.25" evasion="-12" />
+			<attack physical="3397.5" magical="7000.938" random="7" critical="8" accuracy="0" attackSpeed="247.42" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="694.5" magical="505.25" evasion="0" />
 			<speed>
-				<walk ground="30" />
-				<run ground="190" />
+				<walk ground="89.1" />
+				<run ground="188.1" />
 			</speed>
 			<hitTime>430</hitTime>
 		</stats>
@@ -946,6 +967,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="35.9667">
+					<item id="1344" min="60" max="180" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="20" />
@@ -972,12 +1000,19 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="35.9667">
+					<item id="1344" min="60" max="180" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="20" grown="24" />
 		</collision>
 	</npc>
-	<npc id="25527" level="86" type="RaidBoss" name="Uruka" title="Raid Boss">
+	<npc id="25527" level="80" type="RaidBoss" name="Uruka" title="Raid Boss">
 		<parameters>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="SelfRangeCancel_a" id="4177" level="10" /> <!-- BOSS Cancel Magic -->

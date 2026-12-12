@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Ruine AI
+ * This class defines the artificial intelligence behavior for NPCs located in the {@code Ruine} area.<br>
+ * It handles specific actions and logic for entities within this zone.
  * @author Gigi
  * @date 2017-02-18 - [20:14:22]
  */
@@ -43,6 +44,11 @@ public class Ruine extends Script
 	private static final Location DIMENSIONAL_CRACK = new Location(-119304, -182456, -6752);
 	private static final Location DIMENSIONAL_RIFT = new Location(140629, 79672, -5424);
 	
+	/**
+	 * Private constructor for the {@code Ruine} class.<br>
+	 * This constructor initializes the required NPC IDs and talk events.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Ruine()
 	{
 		addStartNpc(COD_ADEN_OFFICER);
@@ -50,6 +56,14 @@ public class Ruine extends Script
 		addTalkId(COD_ADEN_OFFICER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Ruine} script.<br>
+	 * It processes teleport requests and dialogue triggers based on player level.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -90,12 +104,24 @@ public class Ruine extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display when the player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file to be shown.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "cod_aden_officer001.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Ruine} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Ruine();

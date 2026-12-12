@@ -3,8 +3,8 @@
 	<npc id="29001" level="40" type="GrandBoss" name="Queen Ant">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29003" count="6" respawnTime="10" weightPoint="1" />
-				<npc id="29005" count="8" respawnTime="360" weightPoint="1" />
+				<npc id="29003" count="3" respawnTime="10" weightPoint="1" />
+				<npc id="29005" count="4" respawnTime="360" weightPoint="1" />
 			</minions>
 		</parameters>
 		<race>BUG</race>
@@ -240,9 +240,9 @@
 		<sex>MALE</sex>
 		<acquire exp="2041407" sp="153786" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="261551.926" hpRegen="441.65" mp="1708.8" mpRegen="20" />
-			<attack physical="722.31" magical="1398.68" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1602" magical="293" evasion="-18" />
+			<vitals hp="102887" hpRegen="441.65" mp="575" mpRegen="1.53" />
+			<attack physical="130.005" magical="124.425" random="7" critical="8" accuracy="-3.75" attackSpeed="247.42" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="426.7242" magical="264.42" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="110" />
@@ -553,7 +553,7 @@
 			<param name="MoveAroundSocial1" value="135" />
 			<param name="MoveAroundSocial2" value="135" />
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire sp="1" />
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
@@ -587,11 +587,8 @@
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="80" />
-			<minions name="Privates">
-				<npc id="29016" count="4" respawnTime="360" weightPoint="1" />
-			</minions>
 		</parameters>
-		<race>FAIRY</race>
+		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2041407" sp="153786" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
@@ -612,7 +609,7 @@
 		</skillList>
 		<corpseTime>300</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="1000" clanHelpRange="3500" isAggressive="false">
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="3000" isAggressive="true">
 			<clanList>
 				<clan>ORFEN</clan>
 			</clanList>
@@ -683,7 +680,7 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 		</parameters>
-		<race>BUG</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire sp="1" />
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
@@ -718,7 +715,7 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 		</parameters>
-		<race>BUG</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire sp="1" />
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
@@ -836,6 +833,7 @@
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
+				<item id="8620" min="10" max="30" chance="50" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
 				<group chance="100">
 					<item id="57" min="14000000" max="18000000" chance="100" /> <!-- Adena -->
 				</group>
@@ -994,9 +992,6 @@
 				<group chance="70.6666">
 					<item id="8751" min="2" max="4" chance="23.5848" /> <!-- High-Grade Life Stone: level 70 -->
 					<item id="8752" min="3" max="4" chance="76.4152" /> <!-- High-Grade Life Stone: level 76 -->
-				</group>
-				<group chance="100">
-					<item id="8620" min="12" max="29" chance="200" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -1603,12 +1598,12 @@
 			<height normal="335" />
 		</collision>
 	</npc>
-	<npc id="29029" level="83" type="Monster" name="Elderly Lavasaurus" title="Family of Valakas">
+	<npc id="29029" level="85" type="Monster" name="Elderly Lavasaurus" title="Family of Valakas">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="4129.70213428133" hpRegen="67.0069943268003" mp="1980.30304497258" mpRegen="3.96" />
-			<attack physical="2670.3603804899" magical="812.454942994962" random="7" critical="12" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
+			<attack physical="2670.3603804899" magical="812.454942994962" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="388.150473598966" magical="284.031666989471" evasion="-1" />
 			<speed>
 				<walk ground="1" />
@@ -1633,7 +1628,7 @@
 			<height normal="75" />
 		</collision>
 	</npc>
-	<npc id="29030" level="81" type="RaidBoss" name="Fenril Hound Kerinne" title="Family of Valakas">
+	<npc id="29030" level="84" type="RaidBoss" name="Fenril Hound Kerinne" title="Family of Valakas">
 		<parameters>
 			<minions name="Privates">
 				<npc id="29031" count="2" respawnTime="360" weightPoint="1" /> <!-- Kerinne's Ifrit -->
@@ -1641,12 +1636,12 @@
 			</minions>
 			<skill name="RangeDDMagic_a" id="4178" level="9" /> <!-- BOSS Flamestrike -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2589552" sp="1226568" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="104586.37" hpRegen="170.72" mp="1657.536" mpRegen="9.7" />
-			<attack physical="2512.3" magical="586.96652138195" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2512.3" magical="586.96652138195" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2681.953" magical="490.626" evasion="-21" />
 			<speed>
 				<walk ground="30" />
@@ -1682,7 +1677,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="29031" level="80" type="Monster" name="Kerinne's Ifrit">
+	<npc id="29031" level="84" type="Monster" name="Kerinne's Ifrit">
 		<parameters>
 			<skill name="HealMagic_a" id="4209" level="9" /> <!-- BOSS Heal -->
 			<skill name="SelfRangeBuff_a" id="4213" level="9" /> <!-- BOSS Haste -->
@@ -1691,7 +1686,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20648.928" hpRegen="33.792" mp="1607.808" mpRegen="3.84" />
-			<attack physical="4864.32" magical="3386.88" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4864.32" magical="3386.88" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1310.88" magical="479.616" evasion="-4" />
 			<speed>
 				<walk ground="38" />
@@ -1717,12 +1712,12 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="29032" level="80" type="Monster" name="Kerinne's Golem">
+	<npc id="29032" level="84" type="Monster" name="Kerinne's Golem">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2854.42094757852" hpRegen="48" mp="1607.808" mpRegen="3.84" />
-			<attack physical="4864.32" magical="3386.88" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4864.32" magical="3386.88" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1310.88" magical="479.616" evasion="-4" />
 			<speed>
 				<walk ground="13" />
@@ -1746,7 +1741,7 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="29033" level="82" type="RaidBoss" name="Fenril Hound Freki" title="Family of Valakas">
+	<npc id="29033" level="84" type="RaidBoss" name="Fenril Hound Freki" title="Family of Valakas">
 		<parameters>
 			<minions name="Privates">
 				<npc id="29034" count="3" respawnTime="360" weightPoint="1" /> <!-- Freki's Ifrit -->
@@ -1754,12 +1749,12 @@
 			</minions>
 			<skill name="RangeHold_a" id="4197" level="9" /> <!-- Hold -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2554272" sp="1257012" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="105872.34" hpRegen="171.99" mp="1708.14" mpRegen="9.8" />
-			<attack physical="2593.57" magical="611.11393355078" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2593.57" magical="611.11393355078" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2742.236" magical="501.662" evasion="-20" />
 			<speed>
 				<walk ground="30" />
@@ -1795,7 +1790,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="29034" level="81" type="Monster" name="Freki's Ifrit">
+	<npc id="29034" level="84" type="Monster" name="Freki's Ifrit">
 		<parameters>
 			<skill name="DDMagic_a" id="4193" level="9" /> <!-- BOSS Life Drain -->
 			<skill name="Debuff_a" id="4203" level="9" /> <!-- Decrease Speed -->
@@ -1804,7 +1799,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="6682.718" magical="6293.5257924" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="6682.718" magical="6293.5257924" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="38" />
@@ -1830,12 +1825,12 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="29035" level="81" type="Monster" name="Freki's Golem">
+	<npc id="29035" level="84" type="Monster" name="Freki's Golem">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="5024.6" magical="3539.6658" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="5024.6" magical="3539.6658" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="13" />
@@ -1859,19 +1854,19 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="29036" level="83" type="RaidBoss" name="Fenril Hound Uruz" title="Family of Valakas">
+	<npc id="29036" level="84" type="RaidBoss" name="Fenril Hound Uruz" title="Family of Valakas">
 		<parameters>
 			<skill name="SelfRangeCancel_a" id="4177" level="9" /> <!-- BOSS Cancel Magic -->
 			<skill name="SelfBuff_a" id="4175" level="9" /> <!-- BOSS Haste -->
 			<skill name="PhysicalSpecial_a" id="4170" level="9" /> <!-- BOSS Mortal Blow -->
 			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="9" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2526048" sp="1289662" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="214199.37" hpRegen="345.51" mp="1759.626" mpRegen="9.9" />
-			<attack physical="5351.94" magical="635.498613944512" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5351.94" magical="635.498613944512" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2802.591" magical="512.721" evasion="-19" />
 			<speed>
 				<walk ground="30" />
@@ -1920,7 +1915,7 @@
 			<skill name="SelfRangeDebuff_a" id="4184" level="9" /> <!-- Decrease Atk. Spd. -->
 			<skill name="SelfRangeDebuffAnother_a" id="4188" level="9" /> <!-- Bleed -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2504880" sp="1322688" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
@@ -1963,7 +1958,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="29038" level="81" type="Monster" name="Kinaz's Ifrit">
+	<npc id="29038" level="84" type="Monster" name="Kinaz's Ifrit">
 		<parameters>
 			<skill name="DDMagic_a" id="4191" level="9" /> <!-- BOSS Windstrike -->
 			<skill name="Debuff_a" id="4201" level="9" /> <!-- Sleep -->
@@ -1972,7 +1967,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="6682.718" magical="6293.5257924" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="6682.718" magical="6293.5257924" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="38" />
@@ -1998,7 +1993,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="29039" level="81" type="Monster" name="Kinaz's Ifrit">
+	<npc id="29039" level="84" type="Monster" name="Kinaz's Ifrit">
 		<parameters>
 			<skill name="HealMagic_a" id="4210" level="9" /> <!-- BOSS Chant of Life -->
 			<skill name="SelfRangeBuff_a" id="4212" level="9" /> <!-- BOSS Shield -->
@@ -2007,7 +2002,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="5024.6" magical="3539.6658" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="5024.6" magical="3539.6658" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="38" />
@@ -2033,7 +2028,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="29040" level="85" type="RaidBoss" name="Wings of Flame, Ixion" title="Gatekeeper of Valakas">
+	<npc id="29040" level="84" type="RaidBoss" name="Wings of Flame, Ixion" title="Gatekeeper of Valakas">
 		<parameters>
 			<minions name="Privates">
 				<npc id="29041" count="1" respawnTime="30" weightPoint="1" /> <!-- Inferno Golem -->
@@ -2091,7 +2086,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="29041" level="81" type="Monster" name="Inferno Golem">
+	<npc id="29041" level="84" type="Monster" name="Inferno Golem">
 		<parameters>
 			<skill name="PhysicalSpecial_a" id="4179" level="9" /> <!-- BOSS Strike -->
 		</parameters>
@@ -2099,7 +2094,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="10049.2" magical="14158.6632" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="10049.2" magical="14158.6632" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="13" />
@@ -2124,12 +2119,12 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="29042" level="81" type="Monster" name="Inferno Golem">
+	<npc id="29042" level="84" type="Monster" name="Inferno Golem">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="5024.6" magical="3539.6658" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="5024.6" magical="3539.6658" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="13" />
@@ -2153,7 +2148,7 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="29043" level="81" type="Monster" name="Howling Ifrit">
+	<npc id="29043" level="84" type="Monster" name="Howling Ifrit">
 		<parameters>
 			<skill name="HealMagic_a" id="4209" level="9" /> <!-- BOSS Heal -->
 			<skill name="SelfRangeBuff_a" id="4211" level="9" /> <!-- BOSS Might -->
@@ -2162,7 +2157,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="5024.6" magical="3539.6658" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="5024.6" magical="3539.6658" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="38" />
@@ -2188,7 +2183,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="29044" level="81" type="Monster" name="Howling Ifrit">
+	<npc id="29044" level="84" type="Monster" name="Howling Ifrit">
 		<parameters>
 			<skill name="DDMagic_a" id="4191" level="9" /> <!-- BOSS Windstrike -->
 			<skill name="Debuff_a" id="4199" level="9" /> <!-- Decrease P. Atk. -->
@@ -2197,7 +2192,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20917.08" hpRegen="34.92" mp="1657.536" mpRegen="3.88" />
-			<attack physical="6682.718" magical="6293.5257924" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="6682.718" magical="6293.5257924" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1340.9765" magical="490.626" evasion="-3" />
 			<speed>
 				<walk ground="38" />
@@ -2457,7 +2452,7 @@
 			<height normal="112.8" />
 		</collision>
 	</npc>
-	<npc id="29048" level="87" type="Monster" name="Evil Spirit">
+	<npc id="29048" level="85" type="Monster" name="Evil Spirit">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -2487,12 +2482,12 @@
 			<height normal="100" />
 		</collision>
 	</npc>
-	<npc id="29049" level="87" type="Monster" name="Evil Spirit">
+	<npc id="29049" level="85" type="Monster" name="Evil Spirit">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="82844.5126642967" hpRegen="1.03" mp="2177.28986625269" mpRegen="1.03" />
-			<attack physical="1637.21079615435" magical="1151.5428303933" random="7" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1637.21079615435" magical="1151.5428303933" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="1637.38608949103" magical="1091.59072648368" evasion="3" />
 			<speed>
 				<walk ground="10" />
@@ -2584,11 +2579,11 @@
 		</collision>
 	</npc>
 	<npc id="29052" level="99" type="Monster" name="Follower Dummy">
-		<race>CONSTRUCT</race>
+		<race>ETC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" evasion="1" />
 			<speed>
 				<walk ground="10" />
@@ -2617,7 +2612,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="253165" hpRegen="13.43" mp="9999" mpRegen="3.09" />
-			<attack physical="4500" magical="3240" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="4500" magical="3240" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="3000" magical="2820" />
 			<speed>
 				<walk ground="10" />
@@ -2701,11 +2696,11 @@
 			<param name="Pos_y2" value="-49447" />
 			<param name="Pos_z2" value="-1088" />
 		</parameters>
-		<race>ETC</race>
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
-			<attack physical="688.86373" magical="470.40463" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<speed>
 				<walk ground="50" />
@@ -2918,7 +2913,7 @@
 			<skill name="PhysicalSpecial_a" id="4727" level="5" /> <!-- Stun -->
 			<skill name="SelfRangePhysicalSpecial_a" id="4737" level="5" /> <!-- BOSS Spinning Slash -->
 		</parameters>
-		<race>CONSTRUCT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="30" sp="2" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2996,11 +2991,11 @@
 			<height normal="80" />
 		</collision>
 	</npc>
-	<npc id="29062" level="87" type="RaidBoss" name="High Priestess van Halter" title="Raid Boss">
+	<npc id="29062" level="80" type="RaidBoss" name="High Priestess van Halter" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29063" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="29064" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="29063" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="29064" count="2" respawnTime="360" weightPoint="1" />
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<param name="doSummonNPC" value="1" />
@@ -3059,7 +3054,7 @@
 			<height normal="21.3" />
 		</collision>
 	</npc>
-	<npc id="29063" level="86" type="Monster" name="Andreas' Acolyte" title="Raid Fighter">
+	<npc id="29063" level="80" type="Monster" name="Andreas' Acolyte" title="Raid Fighter">
 		<parameters>
 			<skill name="DDMagic_a" id="4193" level="10" /> <!-- BOSS Life Drain -->
 		</parameters>
@@ -3101,7 +3096,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="29064" level="86" type="Monster" name="Andreas' Acolyte" title="Raid Fighter">
+	<npc id="29064" level="80" type="Monster" name="Andreas' Acolyte" title="Raid Fighter">
 		<parameters>
 			<skill name="HealMagic_a" id="4210" level="10" /> <!-- BOSS Chant of Life -->
 			<skill name="SelfRangeBuff_a" id="4214" level="10" /> <!-- BOSS Reflect Damage -->
@@ -3145,7 +3140,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="29065" level="87" type="RaidBoss" name="Sailren" title="Sealed Evil Power">
+	<npc id="29065" level="80" type="RaidBoss" name="Sailren" title="Sealed Evil Power">
 		<parameters>
 			<param name="RootingManage" value="0" />
 			<skill name="SelfRangeCancel_a" id="5118" level="1" /> <!-- Cancel Sailren Use -->
@@ -3168,6 +3163,7 @@
 		</stats>
 		<status undying="false" />
 		<skillList>
+			<skill id="4172" level="2" /> <!-- Shock -->
 			<skill id="4494" level="1" /> <!-- Raid Boss -->
 			<skill id="5180" level="1" /> <!-- Lv. 80 Raid Boss -->
 			<skill id="4416" level="3" /> <!-- Beast -->
@@ -3227,6 +3223,7 @@
 		</ai>
 		<dropLists>
 			<drop>
+				<item id="8620" min="10" max="30" chance="50" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
 				<group chance="100">
 					<item id="57" min="14000000" max="18000000" chance="100" /> <!-- Adena -->
 				</group>
@@ -3385,9 +3382,6 @@
 				<group chance="70.6666">
 					<item id="8751" min="2" max="4" chance="23.5848" /> <!-- High-Grade Life Stone: level 70 -->
 					<item id="8752" min="3" max="4" chance="76.4152" /> <!-- High-Grade Life Stone: level 76 -->
-				</group>
-				<group chance="100">
-					<item id="8620" min="12" max="29" chance="148.76" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -3426,6 +3420,7 @@
 		</ai>
 		<dropLists>
 			<drop>
+				<item id="8620" min="10" max="30" chance="50" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
 				<group chance="100">
 					<item id="57" min="14000000" max="18000000" chance="100" /> <!-- Adena -->
 				</group>
@@ -3585,9 +3580,6 @@
 					<item id="8751" min="2" max="4" chance="23.5848" /> <!-- High-Grade Life Stone: level 70 -->
 					<item id="8752" min="3" max="4" chance="76.4152" /> <!-- High-Grade Life Stone: level 76 -->
 				</group>
-				<group chance="100">
-					<item id="8620" min="12" max="29" chance="148.76" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
-				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3604,7 +3596,7 @@
 		<acquire exp="317892324" sp="31824199" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="7500000" hpRegen="1100" mp="1800000" mpRegen="1000" />
-			<attack physical="4900" magical="2550" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4900" magical="2550" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="3456" magical="862.5" />
 			<speed>
 				<walk ground="50" />
@@ -3625,6 +3617,7 @@
 		</ai>
 		<dropLists>
 			<drop>
+				<item id="8620" min="10" max="30" chance="50" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
 				<group chance="100">
 					<item id="57" min="14000000" max="18000000" chance="100" /> <!-- Adena -->
 				</group>
@@ -3784,9 +3777,6 @@
 					<item id="8751" min="2" max="4" chance="23.5848" /> <!-- High-Grade Life Stone: level 70 -->
 					<item id="8752" min="3" max="4" chance="76.4152" /> <!-- High-Grade Life Stone: level 76 -->
 				</group>
-				<group chance="100">
-					<item id="8620" min="12" max="29" chance="148.76" /> <!-- Ancient Book - Divine Inspiration (Manuscript) -->
-				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -3794,7 +3784,7 @@
 			<height normal="300" />
 		</collision>
 	</npc>
-	<npc id="29069" level="78" type="Monster" name="Behemoth Dragon">
+	<npc id="29069" level="85" type="Monster" name="Behemoth Dragon">
 		<parameters>
 			<param name="RootingManage" value="0" />
 			<skill name="PhysicalSpecial" id="5095" level="1" /> <!-- Antharas Subordinate Melee Attack -->
@@ -3804,7 +3794,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="401551.696720203" hpRegen="76.71" mp="1809" mpRegen="3" />
-			<attack physical="3584.56902102981" magical="1386.66000087809" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3584.56902102981" magical="1386.66000087809" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1071.29474264312" magical="522.626863116263" evasion="-18" />
 			<speed>
 				<walk ground="180" />
@@ -3876,12 +3866,12 @@
 			<height normal="54" />
 		</collision>
 	</npc>
-	<npc id="29070" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+	<npc id="29070" level="85" type="Monster" name="Dragon Bomber">
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1353.6766" hpRegen="8.5" mp="1809" mpRegen="3" />
-			<attack physical="1094.11758465172" magical="4902.24" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1094.11758465172" magical="4902.24" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.098247547707" magical="261.308998696584" />
 			<speed>
 				<walk ground="200" />
@@ -3900,7 +3890,7 @@
 		</collision>
 	</npc>
 	<npc id="29071" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1000" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3923,7 +3913,7 @@
 		</collision>
 	</npc>
 	<npc id="29072" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1000" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3946,7 +3936,7 @@
 		</collision>
 	</npc>
 	<npc id="29073" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1000" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3969,7 +3959,7 @@
 		</collision>
 	</npc>
 	<npc id="29074" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1000" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -3992,7 +3982,7 @@
 		</collision>
 	</npc>
 	<npc id="29075" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1000" hpRegen="8.5" mp="1607.4" mpRegen="3" />
@@ -4014,12 +4004,12 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="29076" level="78" type="Monster" name="Dragon Bomber">
-		<race>DRAGON</race>
+	<npc id="29076" level="85" type="Monster" name="Dragon Bomber">
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="1353.6766" hpRegen="8.5" mp="1809" mpRegen="3" />
-			<attack physical="1094.11758465172" magical="4902.24" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1094.11758465172" magical="4902.24" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.098247547707" magical="261.308998696584" />
 			<speed>
 				<walk ground="200" />
@@ -4919,12 +4909,13 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="29095" level="87" type="RaidBoss" name="Gordon" title="Knight of Destruction">
+	<npc id="29095" level="80" type="RaidBoss" name="Gordon" title="Knight of Destruction">
 		<parameters>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="SelfRangeCancel_a" id="4177" level="10" /> <!-- BOSS Cancel Magic -->
 			<skill name="SelfBuff_a" id="4174" level="10" /> <!-- BOSS Shield -->
-			<skill name="PhysicalSpecial_a" id="4726" level="10" /> <!-- Stun -->
+			<skill name="PhysicalSpecial_a" id="4733" level="12" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4726" level="10" /> <!-- Stun -->
 		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
@@ -4941,12 +4932,12 @@
 		<status undying="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
-			<skill id="4174" level="1" /> <!-- BOSS Shield -->
-			<skill id="4177" level="1" /> <!-- BOSS Cancel Magic -->
+			<skill id="4174" level="10" /> <!-- BOSS Shield -->
+			<skill id="4177" level="10" /> <!-- BOSS Cancel Magic -->
 			<skill id="4416" level="9" /> <!-- Demons -->
 			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="4726" level="1" /> <!-- Shock -->
-			<skill id="4733" level="1" /> <!-- BOSS Mortal Blow -->
+			<skill id="4726" level="10" /> <!-- Shock -->
+			<skill id="4733" level="12" /> <!-- BOSS Mortal Blow -->
 			<skill id="5181" level="1" /> <!-- Raid Boss - Level 87 -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
@@ -4975,16 +4966,16 @@
 			<height normal="46.6" />
 		</collision>
 	</npc>
-	<npc id="29096" level="87" type="RaidBoss" name="Lord of Splendor Anays" title="Raid Boss">
+	<npc id="29096" level="80" type="RaidBoss" name="Lord of Splendor Anays" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29098" count="3" respawnTime="360" weightPoint="1" /> <!-- Splendor Worshiper -->
+				<npc id="29098" count="2" respawnTime="360" weightPoint="1" /> <!-- Splendor Worshiper -->
 				<npc id="29097" count="2" respawnTime="360" weightPoint="1" /> <!-- Disciple of Splendor -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<param name="doSummonNPC" value="1" />
 		</parameters>
-		<race>DIVINE</race>
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<equipment rhand="8214" /> <!-- rhand: Monster Only (Solina Priest Pole) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -5036,13 +5027,13 @@
 			<height normal="41.8" />
 		</collision>
 	</npc>
-	<npc id="29097" level="99" type="Monster" name="Splendor Disciple" title="Raid Fighter">
-		<race>DIVINE</race>
+	<npc id="29097" level="80" type="Monster" name="Splendor Disciple" title="Raid Fighter">
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<equipment rhand="8221" /> <!-- rhand: Monster Only (Grail Apostle Spear) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="37734.3404839904" hpRegen="145.013611476234" mp="1994.708" mpRegen="3.18" />
-			<attack physical="6012.14777485147" magical="4732.4064449491" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6012.14777485147" magical="4732.4064449491" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="581.336118" magical="567.1848" evasion="-12" />
 			<speed>
 				<walk ground="30" />
@@ -5075,8 +5066,8 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="29098" level="86" type="Monster" name="Splendor Worshiper" title="Raid Fighter">
-		<race>DIVINE</race>
+	<npc id="29098" level="80" type="Monster" name="Splendor Worshiper" title="Raid Fighter">
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="50564.0162485472" hpRegen="145.013611476234" mp="1994.708" mpRegen="3.18" />

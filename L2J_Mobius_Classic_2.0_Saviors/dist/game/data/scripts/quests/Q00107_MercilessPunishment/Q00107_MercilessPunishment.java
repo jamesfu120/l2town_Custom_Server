@@ -91,6 +91,11 @@ public class Q00107_MercilessPunishment extends Quest
 			}
 			case "30568-07.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				giveAdena(player, 200, true);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_GIVEUP);
 				qs.exitQuest(false, true);

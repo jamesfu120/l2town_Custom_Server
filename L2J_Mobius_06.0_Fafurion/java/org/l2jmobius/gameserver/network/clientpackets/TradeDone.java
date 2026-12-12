@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.holders.TradeList;
 
 /**
- * This packet manages the trade response.
+ * This packet handles the completion of a trade between players.<br>
+ * It informs the client that the trade process has finished successfully.
  */
 public class TradeDone extends ClientPacket
 {
@@ -66,7 +67,8 @@ public class TradeDone extends ClientPacket
 		
 		if (_response == 1)
 		{
-			if ((trade.getPartner() == null) || (World.getPlayer(trade.getPartner().getObjectId()) == null))
+			final Player partner = trade.getPartner();
+			if ((partner == null) || (World.getPlayer(partner.getObjectId()) == null))
 			{
 				// Trade partner not found, cancel trade.
 				player.cancelActiveTrade();
@@ -74,7 +76,7 @@ public class TradeDone extends ClientPacket
 				return;
 			}
 			
-			if ((trade.getOwner().hasItemRequest()) || (trade.getPartner().hasItemRequest()))
+			if ((trade.getOwner().hasItemRequest()) || (partner.hasItemRequest()))
 			{
 				return;
 			}
@@ -86,13 +88,13 @@ public class TradeDone extends ClientPacket
 				return;
 			}
 			
-			if (player.getInstanceWorld() != trade.getPartner().getInstanceWorld())
+			if (player.getInstanceWorld() != partner.getInstanceWorld())
 			{
 				player.cancelActiveTrade();
 				return;
 			}
 			
-			if (player.calculateDistance3D(trade.getPartner()) > 150)
+			if (player.calculateDistance3D(partner) > 150)
 			{
 				player.cancelActiveTrade();
 				return;

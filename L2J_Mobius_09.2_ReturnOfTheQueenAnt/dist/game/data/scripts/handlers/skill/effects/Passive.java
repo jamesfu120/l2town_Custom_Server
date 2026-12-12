@@ -29,27 +29,56 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Passive effect implementation.
+ * This class provides the base implementation for passive effects.<br>
+ * It handles mechanics that are applied to an entity without requiring a direct trigger.<br>
+ * Use {@code Passive} when creating skills that provide continuous buffs or stat modifications.
  * @author Mobius, Naker
  */
 public class Passive extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code Passive} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public Passive(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This method returns the value associated with {@code EffectFlag.PASSIVE}.
+	 * @return The long value representing the passive effect flag.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.PASSIVE.getMask();
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * This method verifies if the {@code effected} creature is attackable.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the target can be affected, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.isAttackable() && !effected.isRaid();
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It resets the target and AI state of the affected creature.<br>
+	 * The logic only applies to non-player, non-raid attackable targets.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

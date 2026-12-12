@@ -10,6 +10,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39501" name="Scroll of Escape: Fortuna" type="EtcItem">
 		<!-- Teleports you to someone who can let you into Fortuna. -->
@@ -21,6 +22,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39502" name="Scroll of Escape: Isle of Souls" type="EtcItem">
 		<!-- Teleports you to Isle of Souls. -->
@@ -32,6 +34,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39503" name="Scroll of Escape: Nornil's Cave" type="EtcItem">
 		<!-- Teleports you to Nornil's Cave. -->
@@ -43,6 +46,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39504" name="Scroll of Escape: Seal of Shillien" type="EtcItem">
 		<!-- Teleports you to Seal of Shillien. -->
@@ -54,6 +58,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39505" name="Scroll of Escape: Cemetery" type="EtcItem">
 		<!-- Teleports you to The Cemetery. -->
@@ -65,6 +70,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39506" name="Scroll of Escape: Guillotine Fortress" type="EtcItem">
 		<!-- Teleports you to Guillotine Fortress. -->
@@ -76,6 +82,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39507" name="Scroll of Escape: Orbis Temple" type="EtcItem">
 		<!-- Teleports you to the entrance of Orbis Temple. -->
@@ -87,6 +94,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39508" name="Mark of Gratitude" type="EtcItem">
 		<!-- Obtained by killing Mahum's demonic spirit. Take this to Refugee Leo. -->
@@ -99,6 +107,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39509" name="Barrier Enforcer Key" type="EtcItem">
 		<!-- A key to activating the Barrier Enforcer in the Sea of Spores. -->
@@ -111,6 +120,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39510" name="Akum's Memory Fragment" type="EtcItem">
 		<!-- Try using this at the Forsaken Plains for a clue hidden in Akum's memories. -->
@@ -123,6 +133,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39511" name="Normal Fragment" type="EtcItem">
 		<!-- Obtained by killing the cursed giant Akum. -->
@@ -135,6 +146,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39512" name="Shine Stone Fragment" type="EtcItem">
 		<!-- A strangely familiar stone you gained through the Life Energy Repository in the Fields of Massacre. -->
@@ -147,6 +159,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39513" name="Scroll of Escape: Heine" type="EtcItem">
 		<!-- Teleports you to Heine. -->
@@ -158,6 +171,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39514" name="Scroll of Escape: Valley of Saints" type="EtcItem">
 		<!-- Teleports you to Valley of Saints. -->
@@ -250,6 +264,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39519" name="Gereth's Recommendation" type="EtcItem">
 		<!-- Written by Gereth so that you may be trained on administrative grounds. -->
@@ -262,6 +277,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39520" name="Apprentice Support Box" type="EtcItem">
 		<!-- Something you need to give to Grakon of the warehouse. It contains many things Ertheia would need. -->
@@ -274,6 +290,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39521" name="Grakon's Note" type="EtcItem">
 		<!-- A note Grakon has asked you to give Evna the weapon merchant. He claims it contains the name of an item she needs to pick up. -->
@@ -286,6 +303,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39522" name="Weapon Pack" type="EtcItem">
 		<!-- A pack that the weapon merchant Seira has asked you to deliver to Sivanthe. -->
@@ -298,6 +316,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39523" name="Armor Pack" type="EtcItem">
 		<!-- A pack that the armor merchant Denya has asked you to deliver to Sivanthe. -->
@@ -310,6 +329,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39524" name="Grocery Supply Box" type="EtcItem">
 		<!-- A box that the grocer Pelu has asked you to deliver to Sivanthe. -->
@@ -322,6 +342,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39525" name="Accessory Supply Box" type="EtcItem">
 		<!-- A box the accessory merchant Ceri has asked you to deliver to Sivanthe. -->
@@ -334,6 +355,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39526" name="Unnamed Relics" type="EtcItem">
 		<!-- A box of relics left behind by those who were killed by monsters when Faeron was invaded. -->
@@ -346,6 +368,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39527" name="Empty Honey Jar" type="EtcItem">
 		<!-- An empty jar for you to put the honey of the honeybees in the Whispering Woods. -->
@@ -358,6 +381,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39528" name="Sweet Honey" type="EtcItem">
 		<!-- Sweet honey from the honeybees of the Whispering Woods. Works great on colds. Bring them all to Leira the forest patrol. -->
@@ -370,6 +394,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39529" name="Nutritious Meat" type="EtcItem">
 		<!-- Savory meat from Kiku in the Whispering Woods. Good nutrition is important when sick! Take this to Leira the forest patrol. -->
@@ -382,6 +407,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39530" name="Peculiar Mushroom Spore" type="EtcItem">
 		<!-- Peculiar Muhroom Spore from Evolved Growlers. Take them to Milone the forest patrol and see if they're poisonous. -->
@@ -394,6 +420,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39531" name="Leafie Leaf" type="EtcItem">
 		<!-- Leaf from the Leafies of the Whispering Woods. Take it to Maestro Dolkin. -->
@@ -406,6 +433,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39532" name="Treant Leaf" type="EtcItem">
 		<!-- Leaf from the Treants of the Whispering Woods. Looks really stiff. Take this to Maestro Dolkin. -->
@@ -418,6 +446,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39533" name="Secret Ingredient" type="EtcItem">
 		<!-- Leaf from Karaphon at the deepest reaches of the Whispering Woods. Looks like a fish scale. Take this to Maestro Dolkin. -->
@@ -430,6 +459,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39534" name="Dolkin's Report" type="EtcItem">
 		<!-- A report from Maestro Dolkin, who is conducting research in the Whispering Woods. Take this to Karla at the administrative grounds. -->
@@ -442,6 +472,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39535" name="Wind Spirit Realm's Relic" type="EtcItem">
 		<!-- Seems to be something from the Wind Spirit Realm. -->
@@ -454,6 +485,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39536" name="Navari's Mark" type="EtcItem">
 		<!-- Mark given by Queen Navari herself. She says a man named Kain has an identical item. -->
@@ -466,6 +498,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39537" name="Prophecy Machine Fragment" type="EtcItem">
 		<!-- Part of a machine used by ancient Ertheia to record prophecies. Double-click to look closer. -->
@@ -477,6 +510,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39538" name="Kain's Prophecy Machine Fragment" type="EtcItem">
 		<!-- Part of a machine used by ancient Ertheia to record prophecies, carried by Kain van Halter. -->
@@ -489,6 +523,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39539" name="Ertheia Prophecy Machine" type="EtcItem">
 		<!-- Machine used by ancient Ertheia to record prophecies. Not all prophecies have been restoreds. Double-click to look closer. -->
@@ -500,6 +535,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39540" name="Ertheia Prophecy Machine" type="EtcItem">
 		<!-- Machine used by ancient Ertheia to record prophecies, its contents have been partially restored by Ivory Tower's Arkenias. Double-click to look closer. -->
@@ -512,6 +548,7 @@
 		<set name="default_action" val="SHOW_HTML" />
 		<set name="handler" val="Book" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39541" name="Ertheia Prophecy Machine" type="EtcItem">
 		<!-- Machine used by ancient Ertheia to record prophecies, its contents have been restored by Lich King Icarus, a necromancer in Hardin's Academy. Double-click to look closer. -->
@@ -523,6 +560,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39542" name="Atelia" type="EtcItem">
 		<!-- A rare gem only found in the Wind Spirit Realm. It emits powerful energy. -->
@@ -535,6 +573,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39543" name="Atelia" type="EtcItem">
 		<!-- A rare gem only found in the Wind Spirit Realm. It emits a strangely powerful energy. -->
@@ -547,6 +586,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39544" name="Crude Philopher's Stone" type="EtcItem">
 		<!-- Given by Arkenias. Gather up ingredients around Ivory Tower and create a Restoration Regeant. -->
@@ -559,6 +599,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39545" name="Crystal Eye" type="EtcItem">
 		<!-- Ingredient for Restoration Reagent. -->
@@ -571,6 +612,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39546" name="Broken Stone of Purity" type="EtcItem">
 		<!-- Ingredient for Restoration Reagent. -->
@@ -583,6 +625,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39547" name="Miracle Drug of Enchantment" type="EtcItem">
 		<!-- Ingredient for Restoration Reagent. -->
@@ -595,6 +638,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39548" name="Empty Regeant Flask" type="EtcItem">
 		<!-- Empty Flask for Restoration Reagent. -->
@@ -607,6 +651,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39549" name="Restoration Regeant" type="EtcItem">
 		<!-- A regeant that can restore the records of the Ertheia's magic device that were erased with magic. -->
@@ -619,6 +664,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39550" name="Athrea's Belongings" type="EtcItem">
 		<!-- Something out of Athrea's box. Take these all to her. -->
@@ -631,6 +677,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39551" name="White Rose" type="EtcItem">
 		<!-- A white rose given by Lich King Icarus. Stain it red with Eva's blood. -->
@@ -643,6 +690,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39552" name="Crimson Rose" type="EtcItem">
 		<!-- A white rose that has been stained red with Eva's blood. Take it to Lich King Icarus. -->
@@ -655,6 +703,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39553" name="Minstrel's Scroll of Escape: Talking Island" type="EtcItem">
 		<!-- A scroll given as a gift. Takes you to Talking Island. -->
@@ -667,6 +716,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17944" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -682,6 +732,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17945" level="1" /> <!-- Escape - Hunter's Village Teleport -->
 		</skills>
@@ -697,6 +748,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17946" level="1" /> <!-- Scroll of Escape: Magmeld -->
 		</skills>
@@ -712,6 +764,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17947" level="1" /> <!-- Scroll of Escape: Rune -->
 		</skills>
@@ -726,6 +779,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17948" level="1" /> <!-- Scroll of Escape: Aden -->
 		</skills>
@@ -824,6 +878,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39568" min="1" max="1" chance="100" /> <!-- Talisman of Wind - P. Skill Critical Damage - Passive -->
 		</capsuled_items>
@@ -839,6 +894,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39569" min="1" max="1" chance="100" /> <!-- Talisman of Wind - M. Skill Critical Damage - Passive -->
 		</capsuled_items>
@@ -854,6 +910,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39570" min="1" max="1" chance="100" /> <!-- Talisman of Wind - Defense - Active -->
 		</capsuled_items>
@@ -869,6 +926,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39571" min="1" max="1" chance="100" /> <!-- Talisman of Wind - Debuff Resistance - Active -->
 		</capsuled_items>
@@ -974,6 +1032,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -991,6 +1050,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1008,6 +1068,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1025,6 +1086,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1042,6 +1104,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1059,6 +1122,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1076,6 +1140,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1093,6 +1158,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1110,6 +1176,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1127,6 +1194,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1144,6 +1212,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1161,6 +1230,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1178,6 +1248,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1195,6 +1266,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1212,6 +1284,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39590" min="1" max="1" chance="100" /> <!-- Yum Yum Candy (30-day) - Event -->
 		</capsuled_items>
@@ -1226,6 +1299,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="39591" min="1" max="1" chance="100" /> <!-- Nom Nom Candy (30-day) - Event -->
 		</capsuled_items>
@@ -1279,6 +1353,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1296,6 +1371,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1313,6 +1389,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1330,6 +1407,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1343,6 +1421,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39598" name="Dimensional Teleport Orb" type="EtcItem">
 		<set name="icon" val="icon.etc_crystal_ball_silver_i00" />
@@ -1351,6 +1430,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39599" name="Empty Soul Bottle" type="EtcItem">
 		<set name="icon" val="icon.etc_crystal_ball_silver_i00" />
@@ -1359,5 +1439,6 @@
 		<set name="is_destroyable" val="false" />
 		<set name="weight" val="30" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

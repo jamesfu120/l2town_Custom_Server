@@ -214,7 +214,7 @@
 			<skill name="DDMagic2" id="4002" level="3" /> <!-- NPC HP Drain -->
 			<skill name="DeBuff" id="4076" level="2" /> <!-- Decrease Speed -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="1664" sp="97" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1455,6 +1455,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4157" level="4" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="Skill03_ID" id="4076" level="3" /> <!-- Decrease Speed -->
@@ -1641,7 +1647,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="Skill02_ID" id="4073" level="4" /> <!-- Stun -->
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="5624" sp="390" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1810,6 +1816,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4155" level="4" /> <!-- NPC Twister - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="Skill03_ID" id="4098" level="4" /> <!-- Silence -->
@@ -2770,7 +2782,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="153" /> <!-- rhand: Sigil -->
 		<acquire exp="1663" sp="92" />
@@ -2862,7 +2874,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="DeBuff" id="4035" level="3" /> <!-- Poison -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="1622" sp="91" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2954,7 +2966,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="217" /> <!-- rhand: Shining Knife -->
 		<acquire exp="1583" sp="91" />
@@ -3145,7 +3157,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="Buff" id="4028" level="2" /> <!-- NPC Might -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="219" /> <!-- rhand: Sword Breaker -->
 		<acquire exp="1889" sp="112" />
@@ -4269,7 +4281,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="Fury" id="4317" level="1" /> <!-- Increase Rage Might -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<acquire exp="1397" sp="78" />
@@ -4374,7 +4386,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="73" /> <!-- rhand: Shamshir -->
 		<acquire exp="3004" sp="172" />
@@ -5787,6 +5799,7 @@
 		<status undying="false" canBeSown="true" />
 		<skillList>
 			<skill id="4032" level="3" /> <!-- NPC Strike -->
+			<skill id="4318" level="1" /> <!-- Ultimate Buff -->
 			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
 			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
 			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class handles the rewards granted to a player when they purge an item.<br>
+ * It implements {@code IBaseEvent} to manage the logic for processing these specific rewards.
  * @author CostyKiller
  */
 public class OnItemPurgeReward implements IBaseEvent
@@ -33,22 +35,43 @@ public class OnItemPurgeReward implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code OnItemPurgeReward} event.<br>
+	 * This event is triggered when a player receives a reward for purging an item.
+	 * @param player The {@code Player} who received the reward.
+	 * @param item The {@code Item} that was purged.
+	 */
 	public OnItemPurgeReward(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the item purge.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was purged.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this reward.
+	 */
 	@Override
 	public EventType getType()
 	{

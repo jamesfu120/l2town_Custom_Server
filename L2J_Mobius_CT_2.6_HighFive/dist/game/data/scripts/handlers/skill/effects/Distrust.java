@@ -27,24 +27,40 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Chest;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code Distrust} skill effect.<br>
+ * This class manages how entities are affected when they enter a state of distrust.<br>
+ * It interacts with {@code AttackableAI} to modify behavior during the effect duration.
  * @author Naker
  */
 public class Distrust extends AbstractEffect
 {
-	public Distrust(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Distrust} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Distrust(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Distrust} effect begins.<br>
+	 * It checks if the target is a valid monster to receive the effect.<br>
+	 * If valid, it assigns a new AI to the target based on nearby monsters.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead() || !effected.isMonster() || (effected instanceof Chest) || effected.isRaid() || effected.isRaidMinion())
 		{
@@ -60,8 +76,17 @@ public class Distrust extends AbstractEffect
 		}
 		
 		targetMonster.setAI(new DistrustAI(effected.asAttackable(), newTarget));
+		effector.sendPacket(SystemMessageId.YOU_HAVE_SUCCEEDED_IN_CONFUSING_THE_ENEMY);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Distrust} effect ends.<br>
+	 * This method resets the behavior of the affected monster.<br>
+	 * It restores the standard AI and clears current targets.
+	 * @param effector The creature that applied the effect.
+	 * @param effected The creature that was affected by the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

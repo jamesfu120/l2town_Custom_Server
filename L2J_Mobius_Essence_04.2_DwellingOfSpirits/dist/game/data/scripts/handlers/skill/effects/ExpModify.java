@@ -22,28 +22,45 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of experience points gained by a {@code Creature}.<br>
+ * It allows for adjusting the amount of experience received based on specific skill effects.
  * @author Mobius
  */
 public class ExpModify extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code ExpModify} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.BONUS_EXP} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public ExpModify(StatSet params)
 	{
 		super(params, Stat.BONUS_EXP);
 	}
 	
+	/**
+	 * Applies the experience modification to a {@code Creature}.<br>
+	 * It updates both active and passive bonus statistics.<br>
+	 * If the {@code Player} exists, it sends a stat update message.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} associated with this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
 		effected.getStat().mergeAdd(Stat.BONUS_EXP, _amount);
 		if ((skill != null) && skill.isActive())
 		{
-			effected.getStat().mergeAdd(Stat.ACTIVE_BONUS_EXP, _amount);
-			effected.getStat().mergeAdd(Stat.BONUS_EXP_BUFFS, 1d);
+			final CreatureStat stat = effected.getStat();
+			stat.mergeAdd(Stat.ACTIVE_BONUS_EXP, _amount);
+			stat.mergeAdd(Stat.BONUS_EXP_BUFFS, 1d);
 		}
 		else
 		{

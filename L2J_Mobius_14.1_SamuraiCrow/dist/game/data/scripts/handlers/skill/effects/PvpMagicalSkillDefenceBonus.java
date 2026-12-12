@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the bonus to magical skill defense during PvP combat.<br>
+ * It applies a percentage-based increase to the character's defensive stats.
  * @author Sdw
  */
 public class PvpMagicalSkillDefenceBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PvpMagicalSkillDefenceBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided stats.<br>
+	 * It applies the values to the {@code Stat.PVP_MAGICAL_SKILL_DEFENCE} stat.
+	 * @param params The {@code StatSet} containing the bonus values.
+	 */
 	public PvpMagicalSkillDefenceBonus(StatSet params)
 	{
 		super(params, Stat.PVP_MAGICAL_SKILL_DEFENCE);

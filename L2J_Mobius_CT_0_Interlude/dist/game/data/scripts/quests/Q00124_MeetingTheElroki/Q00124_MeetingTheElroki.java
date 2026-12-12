@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Meeting the Elroki (124)
+ */
 public class Q00124_MeetingTheElroki extends Quest
 {
 	// NPCs
@@ -56,21 +59,41 @@ public class Q00124_MeetingTheElroki extends Quest
 		{
 			case "32113-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 75))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32113-04.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "32114-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "32115-04.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
@@ -84,11 +107,21 @@ public class Q00124_MeetingTheElroki extends Quest
 			}
 			case "32117-03.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "32118-02.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				giveItems(player, 8778, 1); // Egg
 				break;

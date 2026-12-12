@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player chooses an item from their inventory to apply an attribute.<br>
+ * It contains the necessary data for {@code ExChooseInventoryAttributeItem} to identify the selected item and its associated attributes.
  * @author Mobius
  */
 public class ExChooseInventoryAttributeItem extends ServerPacket
@@ -42,6 +44,13 @@ public class ExChooseInventoryAttributeItem extends ServerPacket
 	private final int _level;
 	private final Set<Integer> _items = new HashSet<>();
 	
+	/**
+	 * This constructor initializes a packet for choosing an attribute item.<br>
+	 * It identifies the stone and finds all elementable items in the player's inventory.<br>
+	 * The method validates that the stone has a valid {@code AttributeType}.
+	 * @param player The {@code Player} who owns the inventory.
+	 * @param stone The {@code Item} representing the attribute stone or crystal.
+	 */
 	public ExChooseInventoryAttributeItem(Player player, Item stone)
 	{
 		_itemId = stone.getDisplayId();

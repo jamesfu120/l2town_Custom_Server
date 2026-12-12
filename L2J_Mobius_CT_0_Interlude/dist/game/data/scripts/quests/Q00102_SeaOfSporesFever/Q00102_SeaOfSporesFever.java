@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Sea of Spores Fever (102)
+ */
 public class Q00102_SeaOfSporesFever extends Quest
 {
 	// NPCs
@@ -86,7 +89,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30284-02.htm"))
+		if (event.equals("30284-02.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 12))
 		{
 			st.startQuest();
 			giveItems(player, ALBERIUS_LETTER, 1);
@@ -139,7 +142,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 							htmltext = "30284-04.htm";
 							st.setCond(5, true);
 							st.set("medicines", "4");
-							takeItems(player, COBENDELL_MEDICINE_1, 1);
+							takeItems(player, COBENDELL_MEDICINE_1, -1);
 							giveItems(player, ALBERIUS_LIST, 1);
 						}
 						else if (cond == 5)
@@ -149,7 +152,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 						else if (cond == 6)
 						{
 							htmltext = "30284-06.htm";
-							takeItems(player, ALBERIUS_LIST, 1);
+							takeItems(player, ALBERIUS_LIST, -1);
 							
 							if (player.isMageClass())
 							{
@@ -201,7 +204,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 						{
 							htmltext = "30156-03.htm";
 							st.setCond(2, true);
-							takeItems(player, ALBERIUS_LETTER, 1);
+							takeItems(player, ALBERIUS_LETTER, -1);
 							giveItems(player, EVERGREEN_AMULET, 1);
 						}
 						else if (cond == 2)
@@ -217,7 +220,7 @@ public class Q00102_SeaOfSporesFever extends Quest
 							htmltext = "30156-05.htm";
 							st.setCond(4, true);
 							takeItems(player, DRYAD_TEARS, -1);
-							takeItems(player, EVERGREEN_AMULET, 1);
+							takeItems(player, EVERGREEN_AMULET, -1);
 							giveItems(player, COBENDELL_MEDICINE_1, 1);
 							giveItems(player, COBENDELL_MEDICINE_2, 1);
 							giveItems(player, COBENDELL_MEDICINE_3, 1);

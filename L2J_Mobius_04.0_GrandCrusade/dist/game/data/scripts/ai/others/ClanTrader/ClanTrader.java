@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Clan Trader AI.
+ * This class handles the artificial intelligence for the {@code ClanTrader} NPC.<br>
+ * It manages the logic for trading interactions between players and the trader.
  * @author St3eT
  */
 public class ClanTrader extends Script
@@ -45,6 +46,11 @@ public class ClanTrader extends Script
 	private static final int KNIGHTS_EPAULETTE = 9912; // Knight's Epaulette
 	private static final int KNIGHTS_EPAULETTE_COUNT = 100; // Knight's Epaulette Count
 	
+	/**
+	 * Private constructor for the {@code ClanTrader} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private ClanTrader()
 	{
 		addStartNpc(CLAN_TRADER);
@@ -52,6 +58,18 @@ public class ClanTrader extends Script
 		addFirstTalkId(CLAN_TRADER);
 	}
 	
+	/**
+	 * This method handles the logic for granting clan reputation.<br>
+	 * It checks if a {@code Player} has enough items to complete a task.<br>
+	 * If successful, it removes the items and adds points to the clan.<br>
+	 * It also sends a system message to the player.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param count The amount of reputation points to award.
+	 * @param itemId The unique ID of the item required.
+	 * @param itemCount The quantity of items needed for the task.
+	 * @return A string representing the HTML file path to display next.
+	 */
 	private String giveReputation(Npc npc, Player player, int count, int itemId, int itemCount)
 	{
 		if (getQuestItemsCount(player, itemId) >= itemCount)
@@ -68,6 +86,14 @@ public class ClanTrader extends Script
 		return npc.getId() + "-03.html";
 	}
 	
+	/**
+	 * Handles specific events for the {@code ClanTrader} script.<br>
+	 * It processes requests for reputation information and item exchanges.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string containing the HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -84,7 +110,8 @@ public class ClanTrader extends Script
 			}
 			case "repinfo":
 			{
-				htmltext = (player.getClan().getLevel() > 4) ? npc.getId() + "-02.html" : npc.getId() + "-05.html";
+				final int npcId = npc.getId();
+				htmltext = (player.getClan().getLevel() > 4) ? npcId + "-02.html" : npcId + "-05.html";
 				break;
 			}
 			case "exchange-ba":
@@ -107,6 +134,14 @@ public class ClanTrader extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue file for a player's first interaction with an {@code Npc}.<br>
+	 * It checks if the {@code Player} belongs to a clan and their specific permissions.<br>
+	 * The method returns the filename based on the {@code Npc} ID and the player's status.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -123,6 +158,11 @@ public class ClanTrader extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClanTrader} application.<br>
+	 * It initializes a new instance of the {@code ClanTrader} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanTrader();

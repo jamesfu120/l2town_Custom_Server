@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.network.serverpackets.ExBRVersion;
 
 /**
+ * This packet is sent by the client to request the current Build Revision version from the server.<br>
+ * It allows the server to verify if the client is running a compatible version of the game.
  * @author Index
  */
 public class RequestBRVersion extends ClientPacket

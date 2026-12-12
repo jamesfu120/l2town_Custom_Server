@@ -109,6 +109,11 @@ public class Q00410_PathOfThePalusKnight extends Quest
 			}
 			case "30329-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, PALLUS_TALISMAN, 1);
 				htmltext = event;
@@ -118,7 +123,7 @@ public class Q00410_PathOfThePalusKnight extends Quest
 			{
 				if (hasQuestItems(player, PALLUS_TALISMAN, LYCANTHROPE_SKULL))
 				{
-					takeItems(player, PALLUS_TALISMAN, 1);
+					takeItems(player, PALLUS_TALISMAN, -1);
 					takeItems(player, LYCANTHROPE_SKULL, -1);
 					giveItems(player, VIRGILS_LETTER, 1);
 					qs.setCond(3, true);
@@ -130,7 +135,7 @@ public class Q00410_PathOfThePalusKnight extends Quest
 			{
 				if (hasQuestItems(player, VIRGILS_LETTER))
 				{
-					takeItems(player, VIRGILS_LETTER, 1);
+					takeItems(player, VIRGILS_LETTER, -1);
 					giveItems(player, MORTE_TALISMAN, 1);
 					qs.setCond(4, true);
 					htmltext = event;
@@ -141,8 +146,8 @@ public class Q00410_PathOfThePalusKnight extends Quest
 			{
 				if (hasQuestItems(player, MORTE_TALISMAN, ARACHNID_TRACKER_SILK, VENOMOUS_SPIDERS_CARAPACE))
 				{
-					takeItems(player, MORTE_TALISMAN, 1);
-					takeItems(player, VENOMOUS_SPIDERS_CARAPACE, 1);
+					takeItems(player, MORTE_TALISMAN, -1);
+					takeItems(player, VENOMOUS_SPIDERS_CARAPACE, -1);
 					takeItems(player, ARACHNID_TRACKER_SILK, -1);
 					giveItems(player, COFFIN_OF_ETERNAL_REST, 1);
 					qs.setCond(6, true);
@@ -180,7 +185,7 @@ public class Q00410_PathOfThePalusKnight extends Quest
 					if (hasQuestItems(killer, MORTE_TALISMAN) && (getQuestItemsCount(killer, ARACHNID_TRACKER_SILK) < 5))
 					{
 						giveItems(killer, ARACHNID_TRACKER_SILK, 1);
-						if (getQuestItemsCount(killer, ARACHNID_TRACKER_SILK) == 5)
+						if (getQuestItemsCount(killer, ARACHNID_TRACKER_SILK) >= 5)
 						{
 							if ((getQuestItemsCount(killer, ARACHNID_TRACKER_SILK) >= 4) && hasQuestItems(killer, VENOMOUS_SPIDERS_CARAPACE))
 							{
@@ -199,7 +204,7 @@ public class Q00410_PathOfThePalusKnight extends Quest
 					if (hasQuestItems(killer, PALLUS_TALISMAN) && (getQuestItemsCount(killer, LYCANTHROPE_SKULL) < 13))
 					{
 						giveItems(killer, LYCANTHROPE_SKULL, 1);
-						if (getQuestItemsCount(killer, LYCANTHROPE_SKULL) == 13)
+						if (getQuestItemsCount(killer, LYCANTHROPE_SKULL) >= 13)
 						{
 							qs.setCond(2, true);
 						}

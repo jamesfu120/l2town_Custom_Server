@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00130_PathToHellbound;
 
@@ -26,7 +30,7 @@ import ai.areas.Hellbound.HellboundEngine;
 
 /**
  * Path To Hellbound (130)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00130_PathToHellbound extends Quest
 {
@@ -60,12 +64,12 @@ public class Q00130_PathToHellbound extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30612-04.htm":
+			case "sage_kasian_q0130_04.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "32292-02.html":
+			case "galate_q0130_02.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -73,7 +77,7 @@ public class Q00130_PathToHellbound extends Quest
 				}
 				break;
 			}
-			case "32292-06.html":
+			case "galate_q0130_06.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -81,13 +85,13 @@ public class Q00130_PathToHellbound extends Quest
 				}
 				break;
 			}
-			case "30612-05.html":
+			case "sage_kasian_q0130_05.html":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30612-08.html":
+			case "sage_kasian_q0130_08.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -97,7 +101,7 @@ public class Q00130_PathToHellbound extends Quest
 				}
 				break;
 			}
-			case "32292-03.html":
+			case "galate_q0130_03.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -106,7 +110,7 @@ public class Q00130_PathToHellbound extends Quest
 				}
 				break;
 			}
-			case "32292-07.html":
+			case "galate_q0130_07.html":
 			{
 				if (qs.isCond(3) && hasQuestItems(player, CASIANS_BLUE_CRYSTAL))
 				{
@@ -138,55 +142,56 @@ public class Q00130_PathToHellbound extends Quest
 				{
 					if (!HellboundEngine.getInstance().isLocked())
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "30612-01.htm" : "30612-02.html";
+						htmltext = (player.getLevel() >= MIN_LEVEL) ? "sage_kasian_q0130_01.htm" : "sage_kasian_q0130_02.html";
 					}
 					else
 					{
-						htmltext = "30612-03.html";
+						htmltext = "sage_kasian_q0130_03.html";
 					}
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				if (npc.getId() == CASIAN)
+				final int npcId = npc.getId();
+				if (npcId == CASIAN)
 				{
 					switch (qs.getCond())
 					{
 						case 1:
 						{
-							htmltext = "30612-06.html";
+							htmltext = "sage_kasian_q0130_06.html";
 							break;
 						}
 						case 2:
 						{
-							htmltext = "30612-07.html";
+							htmltext = "sage_kasian_q0130_07.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "30612-09.html";
+							htmltext = "sage_kasian_q0130_09.html";
 							break;
 						}
 					}
 				}
-				else if (npc.getId() == GALATE)
+				else if (npcId == GALATE)
 				{
 					switch (qs.getCond())
 					{
 						case 1:
 						{
-							htmltext = "32292-01.html";
+							htmltext = "galate_q0130_01.html";
 							break;
 						}
 						case 2:
 						{
-							htmltext = "32292-04.html";
+							htmltext = "galate_q0130_04.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32292-05.html";
+							htmltext = "galate_q0130_05.html";
 							break;
 						}
 					}

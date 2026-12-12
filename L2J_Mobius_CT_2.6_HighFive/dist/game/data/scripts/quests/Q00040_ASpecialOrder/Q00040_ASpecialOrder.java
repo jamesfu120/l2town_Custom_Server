@@ -29,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * A Special Order (40)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00040_ASpecialOrder extends Quest
 {
@@ -74,17 +74,20 @@ public class Q00040_ASpecialOrder extends Quest
 		{
 			case "accept":
 			{
-				qs.setState(State.STARTED);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
-				if (getRandomBoolean())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
-					qs.setCond(2);
-					htmltext = "30081-03.html";
-				}
-				else
-				{
-					qs.setCond(5);
-					htmltext = "30081-04.html";
+					qs.setState(State.STARTED);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
+					if (getRandomBoolean())
+					{
+						qs.setCond(2);
+						htmltext = "30081-03.html";
+					}
+					else
+					{
+						qs.setCond(5);
+						htmltext = "30081-04.html";
+					}
 				}
 				break;
 			}

@@ -29,12 +29,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client with the current state of all achievement boxes.<br>
+ * It synchronizes the {@code AchievementBoxInfoHolder} data for the player.
  * @author Serenitty
  */
 public class ExSteadyAllBoxUpdate extends ServerPacket
 {
 	private final AchievementBoxHolder _achievementBox;
 	
+	/**
+	 * This method creates a new {@code ExSteadyAllBoxUpdate} packet.<br>
+	 * It retrieves the achievement box data for the specified player.<br>
+	 * The packet is used to update the client with current progress.
+	 * @param player The {@code Player} object whose achievement box will be updated.
+	 */
 	public ExSteadyAllBoxUpdate(Player player)
 	{
 		_achievementBox = player.getAchievementBox();

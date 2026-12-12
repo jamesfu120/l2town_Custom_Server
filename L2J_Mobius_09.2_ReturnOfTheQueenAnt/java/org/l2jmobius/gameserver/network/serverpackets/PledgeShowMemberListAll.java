@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a complete list of members within a pledge.<br>
+ * It provides all necessary data for the client to render the full membership list.
  * @author Mobius
  */
 public class PledgeShowMemberListAll extends ServerPacket
@@ -40,6 +42,13 @@ public class PledgeShowMemberListAll extends ServerPacket
 	private final String _leaderName;
 	private final Collection<ClanMember> _members;
 	
+	/**
+	 * Initializes a new {@code PledgeShowMemberListAll} packet.<br>
+	 * This method sets up the data for all members of a specific clan.<br>
+	 * It extracts the name, leader name, and member list from the provided {@code Clan}.
+	 * @param clan The {@code Clan} object containing the member information.
+	 * @param isSubPledge A boolean flag indicating if this is a sub-pledge.
+	 */
 	private PledgeShowMemberListAll(Clan clan, boolean isSubPledge)
 	{
 		_clan = clan;
@@ -48,6 +57,12 @@ public class PledgeShowMemberListAll extends ServerPacket
 		_members = _clan.getMembers();
 	}
 	
+	/**
+	 * Sends the list of all pledge members to a specific player.<br>
+	 * This method checks if the {@code Player} belongs to a {@code Clan}.<br>
+	 * It iterates through all sub-pledges and sends the corresponding packets.
+	 * @param player The {@code Player} who will receive the packets.
+	 */
 	public static void sendAllTo(Player player)
 	{
 		final Clan clan = player.getClan();

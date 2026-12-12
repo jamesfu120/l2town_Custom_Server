@@ -566,7 +566,10 @@
 			<value level="1">85</value>
 			<value level="2">106</value>
 		</magicLevel>
-		<mpConsume>40</mpConsume>
+		<mpConsume>
+			<value level="1">38</value>
+			<value level="2">40</value>
+		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -1493,9 +1496,10 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
+					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>DUAL</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2222,7 +2226,10 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>707</effectPoint>
 		<hitTime>2000</hitTime>
-		<mpConsume>38</mpConsume>
+		<mpConsume>
+			<value level="1">38</value>
+			<value level="2">40</value>
+		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -2268,7 +2275,7 @@
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>100</effectPoint>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
@@ -3015,10 +3022,11 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
+					<item>DUAL</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>DAGGER</item>
 					<item>DUALFIST</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -3896,7 +3904,10 @@
 		<hitTime>2000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
-		<mpConsume>64</mpConsume>
+		<mpConsume>
+			<value level="1">64</value>
+			<value level="2">67</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -3933,6 +3944,9 @@
 			<effect name="PhysicalAttackRange">
 				<amount>80</amount>
 				<mode>DIFF</mode>
+				<weaponType>
+					<item>POLE</item>
+				</weaponType>
 			</effect>
 			<effect name="DefenceCriticalDamage" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2020">
 				<amount>
@@ -4088,7 +4102,10 @@
 		<hitTime>2000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
-		<mpConsume>64</mpConsume>
+		<mpConsume>
+			<value level="1">64</value>
+			<value level="2">67</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TwoHandedSwordBonus">
@@ -4257,7 +4274,10 @@
 		<hitTime>2000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
-		<mpConsume>64</mpConsume>
+		<mpConsume>
+			<value level="1">64</value>
+			<value level="2">67</value>
+		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -4341,10 +4361,12 @@
 		<hitTime>100</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>4</isMagic>
+		<magicLevel>101</magicLevel>
 		<mpConsume>1</mpConsume>
 		<effects>
 			<effect name="DefenceTrait">
 				<FIST>-30</FIST>
+				<DUALFIST>-30</DUALFIST>
 			</effect>
 		</effects>
 	</skill>
@@ -4367,6 +4389,7 @@
 		<isMagic>4</isMagic>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<lvlBonusRate>1</lvlBonusRate>
+		<magicLevel>101</magicLevel>
 		<mpConsume>1</mpConsume>
 		<trait>SHOCK</trait>
 		<effects>
@@ -4504,7 +4527,7 @@
 		<effectPoint>-671</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 	</skill>
 </list>

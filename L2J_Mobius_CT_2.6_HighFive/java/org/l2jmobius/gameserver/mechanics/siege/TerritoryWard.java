@@ -32,6 +32,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a ward object used in territory wars.<br>
+ * This class handles the logic for placing and interacting with wards to claim or defend areas.<br>
+ * It manages the lifecycle of the ward entity within the {@code TerritoryWarManager}.
+ */
 public class TerritoryWard
 {
 	protected Player _player = null;
@@ -47,6 +52,18 @@ public class TerritoryWard
 	
 	private final int _territoryId;
 	
+	/**
+	 * Creates a new instance of a {@code TerritoryWard}.<br>
+	 * This constructor initializes the ward with its location and owner details.
+	 * @param territoryId The unique identifier for the territory.
+	 * @param x The X coordinate of the ward's location.
+	 * @param y The Y coordinate of the ward's location.
+	 * @param z The Z coordinate of the ward's location.
+	 * @param heading The rotation angle of the ward.
+	 * @param itemId The item ID associated with this ward.
+	 * @param castleId The ID of the castle that owns the territory.
+	 * @param npc The {@code Npc} object representing the ward entity.
+	 */
 	public TerritoryWard(int territoryId, int x, int y, int z, int heading, int itemId, int castleId, Npc npc)
 	{
 		_territoryId = territoryId;
@@ -56,36 +73,71 @@ public class TerritoryWard
 		_npc = npc;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this territory.<br>
+	 * This value is assigned when the {@code TerritoryWard} is created.
+	 * @return The {@code int} ID of the territory.
+	 */
 	public int getTerritoryId()
 	{
 		return _territoryId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the castle that owns this territory.<br>
+	 * This value is stored in the {@code _ownerCastleId} field.
+	 * @return The {@code int} ID of the owner castle.
+	 */
 	public int getOwnerCastleId()
 	{
 		return _ownerCastleId;
 	}
 	
+	/**
+	 * Updates the ID of the castle that owns this territory.<br>
+	 * This method sets the internal {@code _ownerCastleId} field.
+	 * @param newOwner The new unique identifier for the owner castle.
+	 */
 	public void setOwnerCastleId(int newOwner)
 	{
 		_ownerCastleId = newOwner;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this territory ward.<br>
+	 * Returns the current {@code Npc} instance.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Sets the {@code Npc} associated with this territory ward.<br>
+	 * This method updates the internal {@code _npc} field.
+	 * @param npc The {@code Npc} object to assign.
+	 */
 	public void setNpc(Npc npc)
 	{
 		_npc = npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this ward.<br>
+	 * Returns {@code null} if no player is currently assigned.
+	 * @return The {@code Player} object or {@code null}.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Re-spawns the ward in the world.<br>
+	 * This method drops the item if a {@code Player} is currently holding it.<br>
+	 * It creates a new {@code Npc} at the previous location using {@code TerritoryWarManager}.
+	 */
 	public synchronized void spawnBack()
 	{
 		if (_player != null)
@@ -97,6 +149,11 @@ public class TerritoryWard
 		_npc = TerritoryWarManager.getInstance().spawnNPC(36491 + _territoryId, _oldLocation);
 	}
 	
+	/**
+	 * Spawns the ward instance into the game world.<br>
+	 * This method creates a visible {@code Npc} at the current location.<br>
+	 * It also drops the item if a {@code Player} is currently associated with it.
+	 */
 	public synchronized void spawnMe()
 	{
 		if (_player != null)
@@ -108,6 +165,11 @@ public class TerritoryWard
 		_npc = TerritoryWarManager.getInstance().spawnNPC(36491 + _territoryId, _location);
 	}
 	
+	/**
+	 * Removes this ward from the game world.<br>
+	 * It drops the associated {@code Item} if a {@code Player} is linked.<br>
+	 * It deletes the associated {@code Npc} if it still exists.
+	 */
 	public synchronized void unSpawnMe()
 	{
 		if (_player != null)
@@ -121,6 +183,14 @@ public class TerritoryWard
 		}
 	}
 	
+	/**
+	 * Activates the territory ward for a specific player.<br>
+	 * Checks if the player meets all requirements to equip the item.<br>
+	 * Updates the player inventory and grants territory points.
+	 * @param player The {@code Player} attempting to activate the ward.
+	 * @param item The {@code Item} being used for activation.
+	 * @return {@code true} if activation was successful, otherwise {@code false}.
+	 */
 	public boolean activate(Player player, Item item)
 	{
 		if (player.isMounted())
@@ -172,6 +242,11 @@ public class TerritoryWard
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic for dropping a territory ward.<br>
+	 * It resets the {@code Player} stats and removes the associated item from their inventory.<br>
+	 * The internal references to the player and item are then cleared.
+	 */
 	public void dropIt()
 	{
 		// Reset player stats

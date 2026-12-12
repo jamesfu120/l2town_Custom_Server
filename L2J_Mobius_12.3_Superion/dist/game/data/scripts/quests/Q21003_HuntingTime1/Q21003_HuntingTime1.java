@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
 
@@ -136,7 +136,6 @@ public class Q21003_HuntingTime1 extends Quest
 		final Party party = killer.getParty();
 		if (party != null) // Multiple party members.
 		{
-			
 			for (Player member : party.getMembers())
 			{
 				if (member.calculateDistance3D(npc) < PlayerConfig.ALT_PARTY_RANGE)
@@ -178,7 +177,6 @@ public class Q21003_HuntingTime1 extends Quest
 			final QuestState questState = getQuestState(killer, false);
 			if ((questState != null) && questState.isCond(QuestCondType.STARTED))
 			{
-				
 				final NewQuest data = getQuestData();
 				if (data.getGoal().getItemId() > 0)
 				{
@@ -205,7 +203,6 @@ public class Q21003_HuntingTime1 extends Quest
 					killer.sendPacket(new ExQuestNotification(questState));
 				}
 			}
-			
 		}
 	}
 }

@@ -668,8 +668,13 @@
 		<effectPoint>-655</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
+		<magicLevel>
+			<value level="1">101</value>
+			<value level="2">103</value>
+			<value level="3">105</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">77</value>
 			<value level="2">79</value>
@@ -785,6 +790,11 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
+		<magicLevel>
+			<value level="1">101</value>
+			<value level="2">103</value>
+			<value level="3">105</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">145</value>
 			<value level="2">150</value>

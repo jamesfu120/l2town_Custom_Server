@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusCre
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusBirthInfo;
 
 /**
+ * This packet is sent by the client to initiate the creation of an extraordinary homunculus.<br>
+ * It triggers the server to begin processing the creation requirements and data.<br>
+ * The request handles the transition into the homunculus birth sequence.
  * @author Mobius
  */
 public class RequestExHomunculusCreateStart extends ClientPacket
@@ -55,7 +58,12 @@ public class RequestExHomunculusCreateStart extends ClientPacket
 			return;
 		}
 		
-		player.reduceAdena(ItemProcessType.FEE, fee, player, true);
+		// Start the creation only when the fee was actually taken.
+		if (!player.reduceAdena(ItemProcessType.FEE, fee, player, true))
+		{
+			return;
+		}
+		
 		player.getVariables().set(PlayerVariables.HOMUNCULUS_CREATION_TIME, System.currentTimeMillis() + HomunculusCreationData.getInstance().getDefaultTemplate().getCreationTime());
 		
 		player.sendPacket(new ExShowHomunculusBirthInfo(player));

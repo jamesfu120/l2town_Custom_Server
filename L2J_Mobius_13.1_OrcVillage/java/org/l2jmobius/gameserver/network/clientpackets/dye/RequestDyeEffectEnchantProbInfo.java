@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectEnchantProbInfo;
 
 /**
+ * This packet is sent by the client to request information about dye effect enchantment probabilities.<br>
+ * It allows the server to provide specific data regarding how dyes interact with enchantments.
  * @author CostyKiller
  */
 public class RequestDyeEffectEnchantProbInfo extends ClientPacket

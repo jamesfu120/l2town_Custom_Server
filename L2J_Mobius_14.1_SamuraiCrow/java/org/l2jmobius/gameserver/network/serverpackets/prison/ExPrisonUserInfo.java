@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about a player's prison status to the client.<br>
+ * It is used to synchronize data when a player enters or leaves an {@code ExPrison}.
  * @author Fakee
  */
 public class ExPrisonUserInfo extends ServerPacket
@@ -36,6 +38,12 @@ public class ExPrisonUserInfo extends ServerPacket
 	private final int _itemAmount;
 	private final int _remainTime;
 	
+	/**
+	 * Creates a new {@code ExPrisonUserInfo} packet for a specific player.<br>
+	 * This constructor calculates the remaining time and item amount based on the prison type.
+	 * @param player The {@code Player} object whose data will be used.
+	 * @param prisonType The integer ID representing the type of prison.
+	 */
 	public ExPrisonUserInfo(Player player, int prisonType)
 	{
 		_prisonType = prisonType;

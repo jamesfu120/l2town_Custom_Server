@@ -70,6 +70,11 @@ public class Q10284_AcquisitionOfDivineSword extends Quest
 		{
 			case "32020-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
 				htmltext = event;

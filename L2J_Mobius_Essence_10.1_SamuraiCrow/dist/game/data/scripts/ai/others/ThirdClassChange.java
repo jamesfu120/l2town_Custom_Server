@@ -33,13 +33,20 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeSetAlarm;
 
 /**
- * Third class change has only level requirement.
+ * Handles the logic for third class changes.<br>
+ * This script checks if a player meets the required level to complete the transition.
  * @author Mobius
  */
 public class ThirdClassChange extends Script
 {
 	private static final int LEVEL_REQUIREMENT = 76;
 	
+	/**
+	 * This method handles the logic when a player's level changes.<br>
+	 * It checks if the player meets the requirements for third class change.<br>
+	 * If the conditions are met, it sends a specific packet to the player.
+	 * @param event The {@code OnPlayerLevelChanged} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLevelChanged(OnPlayerLevelChanged event)
@@ -58,6 +65,12 @@ public class ThirdClassChange extends Script
 		player.sendPacket(ExClassChangeSetAlarm.STATIC_PACKET);
 	}
 	
+	/**
+	 * Handles logic when a player logs into the game.<br>
+	 * It checks if the player meets the level and class requirements.<br>
+	 * If requirements are met, it sends a specific packet to the player.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -76,6 +89,11 @@ public class ThirdClassChange extends Script
 		player.sendPacket(ExClassChangeSetAlarm.STATIC_PACKET);
 	}
 	
+	/**
+	 * This is the entry point for the {@code ThirdClassChange} script.<br>
+	 * It initializes a new instance of the class to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ThirdClassChange();

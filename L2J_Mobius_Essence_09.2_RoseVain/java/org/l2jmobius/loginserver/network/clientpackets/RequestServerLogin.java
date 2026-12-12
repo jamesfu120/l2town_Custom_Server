@@ -31,12 +31,8 @@ import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
 import org.l2jmobius.loginserver.network.serverpackets.PlayOk;
 
 /**
- * <pre>
- * Format is ddc
- * d: first part of session id
- * d: second part of session id
- * c: server ID
- * </pre>
+ * This packet is sent by the client to request a connection to a specific game server.<br>
+ * It contains two {@code d} values for the session ID and one {@code c} value for the server ID.
  */
 public class RequestServerLogin extends LoginClientPacket
 {
@@ -67,7 +63,8 @@ public class RequestServerLogin extends LoginClientPacket
 		// If we didn't showed the license we can't check these values.
 		if (!LoginConfig.SHOW_LICENCE || sk.checkLoginPair(_skey1, _skey2))
 		{
-			if ((LoginServer.getInstance().getStatus() == ServerStatus.STATUS_DOWN) || ((LoginServer.getInstance().getStatus() == ServerStatus.STATUS_GM_ONLY) && (client.getAccessLevel() < 1)))
+			final int status = LoginServer.getInstance().getStatus();
+			if ((status == ServerStatus.STATUS_DOWN) || ((status == ServerStatus.STATUS_GM_ONLY) && (client.getAccessLevel() < 1)))
 			{
 				client.close(LoginFailReason.REASON_ACCESS_FAILED);
 			}

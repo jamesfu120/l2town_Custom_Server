@@ -26,8 +26,21 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.handler.IActionClickHandler;
 import org.l2jmobius.gameserver.managers.MercTicketManager;
 
+/**
+ * Handles the logic for when a player clicks on an item in the game world.<br>
+ * This class processes interactions with {@code WorldObject} instances to trigger specific behaviors.
+ */
 public class ItemClick implements IActionClickHandler
 {
+	/**
+	 * Handles the logic when a {@code Player} clicks on a {@code WorldObject}.<br>
+	 * This method checks for permissions regarding siege guard positioning.<br>
+	 * It determines if the player can pick up the item or interact with it.
+	 * @param player The {@code Player} who performed the action.
+	 * @param target The {@code WorldObject} that was clicked.
+	 * @param interact A boolean indicating if the interaction is active.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -56,6 +69,11 @@ public class ItemClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Returns the type of instance for this action.<br>
+	 * This method identifies the specific category of the clicked object.
+	 * @return the {@code InstanceType} associated with this handler.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

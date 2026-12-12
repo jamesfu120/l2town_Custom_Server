@@ -23,14 +23,17 @@ import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Represents a broadcasting tower NPC that displays messages to nearby players.<br>
+ * This entity handles the logic for showing information in the game world.
  * @author NightMarez
- * @version $Revision: 1.3.2.2.2.5 $ $Date: 2005/03/27 15:29:32 $
  */
 public class BroadcastingTower extends Npc
 {
 	/**
-	 * Creates an observation.
-	 * @param template the observation NPC template
+	 * Creates a new {@code BroadcastingTower} instance.<br>
+	 * This constructor initializes the tower using a provided template.<br>
+	 * It sets the specific instance type to {@code InstanceType.BroadcastingTower}.
+	 * @param template The {@code NpcTemplate} used to define the tower's properties.
 	 */
 	public BroadcastingTower(NpcTemplate template)
 	{
@@ -38,36 +41,46 @@ public class BroadcastingTower extends Npc
 		setInstanceType(InstanceType.BroadcastingTower);
 	}
 	
+	/**
+	 * Displays a specific chat window to a player.<br>
+	 * The window shown depends on the player's location and the provided value.<br>
+	 * It sends an {@code NpcHtmlMessage} packet containing the correct HTML file.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param value An integer used to determine which specific HTML file to display.
+	 */
 	@Override
 	public void showChatWindow(Player player, int value)
 	{
 		String filename = null;
 		if (isInsideRadius2D(-79884, 86529, 0, 50) || isInsideRadius2D(-78858, 111358, 0, 50) || isInsideRadius2D(-76973, 87136, 0, 50) || isInsideRadius2D(-75850, 111968, 0, 50))
 		{
+			final int id = getId();
 			if (value == 0)
 			{
-				filename = "data/html/observation/" + getId() + "-Oracle.htm";
+				filename = "data/html/observation/" + id + "-Oracle.htm";
 			}
 			else
 			{
-				filename = "data/html/observation/" + getId() + "-Oracle-" + value + ".htm";
+				filename = "data/html/observation/" + id + "-Oracle-" + value + ".htm";
 			}
 		}
 		else
 		{
+			final int id = getId();
 			if (value == 0)
 			{
-				filename = "data/html/observation/" + getId() + ".htm";
+				filename = "data/html/observation/" + id + ".htm";
 			}
 			else
 			{
-				filename = "data/html/observation/" + getId() + "-" + value + ".htm";
+				filename = "data/html/observation/" + id + "-" + value + ".htm";
 			}
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		player.sendPacket(html);
 	}
 }

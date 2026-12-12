@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to notify the client about the selection of a new henna potency.<br>
+ * It handles the synchronization of specific henna attributes between the server and the client.
  * @author Index, Serenitty
  */
 public class NewHennaPotenSelect extends ServerPacket
@@ -35,6 +37,14 @@ public class NewHennaPotenSelect extends ServerPacket
 	private final int _activeStep;
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes a new {@code NewHennaPotenSelect} packet.<br>
+	 * It sets the required data for selecting a henna potential.
+	 * @param slotId The unique identifier for the slot.
+	 * @param potenId The unique identifier for the potential.
+	 * @param activeStep The current step of the selection process.
+	 * @param success Indicates whether the selection was successful.
+	 */
 	public NewHennaPotenSelect(int slotId, int potenId, int activeStep, boolean success)
 	{
 		_slotId = slotId;

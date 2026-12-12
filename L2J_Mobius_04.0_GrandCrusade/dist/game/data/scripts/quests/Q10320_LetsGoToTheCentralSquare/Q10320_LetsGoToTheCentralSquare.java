@@ -73,6 +73,11 @@ public class Q10320_LetsGoToTheCentralSquare extends Quest
 		{
 			case "32972-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);

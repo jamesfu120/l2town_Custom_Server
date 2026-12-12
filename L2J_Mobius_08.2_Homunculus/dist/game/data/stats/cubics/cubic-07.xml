@@ -144,12 +144,4 @@
 			<skill id="4165" level="17" successRate="30" /> <!-- Icy Air -->
 		</skills>
 	</cubic>
-	<cubic id="7" level="109" slot="7" duration="900" delay="30" maxCount="10" useUp="0" power="2423.0" targetType="TARGET">
-		<conditions>
-			<range value="1000" />
-		</conditions>
-		<skills>
-			<skill id="4165" level="17" successRate="30" /> <!-- Icy Air -->
-		</skills>
-	</cubic>
 </list>

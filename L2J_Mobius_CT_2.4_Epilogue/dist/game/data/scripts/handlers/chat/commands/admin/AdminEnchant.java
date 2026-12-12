@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
- * This class handles following admin commands: - enchant_armor
- * @version $Revision: 1.3.2.1.2.10 $ $Date: 2005/08/24 21:06:06 $
+ * Handles the admin command to enchant an item for a player.<br>
+ * This class allows administrators to manually apply enchantments to specific items in a player's inventory.
  */
 public class AdminEnchant implements IAdminCommandHandler
 {
@@ -56,6 +56,14 @@ public class AdminEnchant implements IAdminCommandHandler
 		"admin_enchant"
 	};
 	
+	/**
+	 * Processes admin commands related to enchanting equipment.<br>
+	 * It handles setting specific enchantment levels for various armor slots.<br>
+	 * It also displays the main enchantment menu when requested.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -160,6 +168,14 @@ public class AdminEnchant implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Sets the enchantment level for a specific equipment slot.<br>
+	 * This method identifies the target player and updates their item's enchantment.<br>
+	 * It also handles over-enchantment protection based on the item type.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param ench The new enchantment level to apply.
+	 * @param slot The inventory slot index of the equipment.
+	 */
 	private void setEnchant(Player activeChar, int ench, int slot)
 	{
 		// Get the target.
@@ -190,24 +206,27 @@ public class AdminEnchant implements IAdminCommandHandler
 			{
 				if (itemInstance.isWeapon())
 				{
-					if (enchant > EnchantItemGroupsData.getInstance().getMaxWeaponEnchant())
+					final int maxWeaponEnchant = EnchantItemGroupsData.getInstance().getMaxWeaponEnchant();
+					if (enchant > maxWeaponEnchant)
 					{
-						activeChar.sendSysMessage("Maximum enchantment for weapon items is " + EnchantItemGroupsData.getInstance().getMaxWeaponEnchant() + ".");
-						enchant = EnchantItemGroupsData.getInstance().getMaxWeaponEnchant();
+						activeChar.sendSysMessage("Maximum enchantment for weapon items is " + maxWeaponEnchant + ".");
+						enchant = maxWeaponEnchant;
 					}
 				}
 				else if (itemInstance.getTemplate().getType2() == ItemTemplate.TYPE2_ACCESSORY)
 				{
-					if (enchant > EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant())
+					final int maxAccessoryEnchant = EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant();
+					if (enchant > maxAccessoryEnchant)
 					{
-						activeChar.sendSysMessage("Maximum enchantment for accessory items is " + EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant() + ".");
-						enchant = EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant();
+						activeChar.sendSysMessage("Maximum enchantment for accessory items is " + maxAccessoryEnchant + ".");
+						enchant = maxAccessoryEnchant;
 					}
 				}
 				else if (enchant > EnchantItemGroupsData.getInstance().getMaxArmorEnchant())
 				{
-					activeChar.sendSysMessage("Maximum enchantment for armor items is " + EnchantItemGroupsData.getInstance().getMaxArmorEnchant() + ".");
-					enchant = EnchantItemGroupsData.getInstance().getMaxArmorEnchant();
+					final int maxArmorEnchant = EnchantItemGroupsData.getInstance().getMaxArmorEnchant();
+					activeChar.sendSysMessage("Maximum enchantment for armor items is " + maxArmorEnchant + ".");
+					enchant = maxArmorEnchant;
 				}
 			}
 			
@@ -222,16 +241,27 @@ public class AdminEnchant implements IAdminCommandHandler
 			player.broadcastUserInfo();
 			
 			// Information.
-			activeChar.sendSysMessage("Changed enchantment of " + player.getName() + "'s " + itemInstance.getTemplate().getName() + " from " + curEnchant + " to " + enchant + ".");
-			player.sendMessage("Admin has changed the enchantment of your " + itemInstance.getTemplate().getName() + " from " + curEnchant + " to " + enchant + ".");
+			final String templateName = itemInstance.getTemplate().getName();
+			activeChar.sendSysMessage("Changed enchantment of " + player.getName() + "'s " + templateName + " from " + curEnchant + " to " + enchant + ".");
+			player.sendMessage("Admin has changed the enchantment of your " + templateName + " from " + curEnchant + " to " + enchant + ".");
 		}
 	}
 	
+	/**
+	 * Displays the main administration page to the player.<br>
+	 * This method opens the {@code enchant.htm} file for the user.
+	 * @param activeChar The {@code Player} who will view the page.
+	 */
 	private void showMainPage(Player activeChar)
 	{
 		AdminHtml.showAdminHtml(activeChar, "enchant.htm");
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

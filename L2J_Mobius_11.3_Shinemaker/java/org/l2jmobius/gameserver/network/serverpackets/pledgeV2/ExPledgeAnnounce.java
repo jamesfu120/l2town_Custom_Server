@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to announce the creation of a new pledge.<br>
+ * It informs nearby players that a new {@code Clan} has been established.
  * @author Atronic
  */
 public class ExPledgeAnnounce extends AbstractItemPacket
 {
 	private final Clan _clan;
 	
+	/**
+	 * This packet announces an experience pledge.<br>
+	 * It retrieves the {@code Clan} associated with the provided {@code Player}.
+	 * @param player The {@code Player} who triggered the announcement.
+	 */
 	public ExPledgeAnnounce(Player player)
 	{
 		_clan = player.getClan();

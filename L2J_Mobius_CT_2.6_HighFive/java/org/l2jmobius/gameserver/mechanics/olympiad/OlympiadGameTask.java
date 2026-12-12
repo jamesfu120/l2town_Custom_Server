@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -26,7 +30,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author DS
+ * Handles the background execution of olympiad-related game logic.<br>
+ * This class implements {@code Runnable} to process periodic tasks for the olympiad system.
+ * @author DS, Mobius
  */
 public class OlympiadGameTask implements Runnable
 {
@@ -50,6 +56,7 @@ public class OlympiadGameTask implements Runnable
 	private static final int[] BATTLE_START_TIME_FIRST =
 	{
 		60,
+		55,
 		50,
 		40,
 		30,
@@ -87,6 +94,13 @@ public class OlympiadGameTask implements Runnable
 	private boolean _needAnnounce = false;
 	private int _countDown = 0;
 	
+	/**
+	 * Creates a new task to manage an olympiad game.<br>
+	 * This constructor initializes the {@code OlympiadStadiumZone} with a specific ID.<br>
+	 * It also registers this task to the provided zone.
+	 * @param zone The {@code OlympiadStadiumZone} where the game takes place.
+	 * @param instanceId The unique identifier for the current game instance.
+	 */
 	public OlympiadGameTask(OlympiadStadiumZone zone, int instanceId)
 	{
 		_zone = zone;
@@ -94,26 +108,55 @@ public class OlympiadGameTask implements Runnable
 		zone.registerTask(this);
 	}
 	
+	/**
+	 * Checks if the olympiad game is currently active.<br>
+	 * It returns {@code true} if the state is not {@code IDLE}.<br>
+	 * It returns {@code false} if the game is in an idle state.
+	 * @return {@code true} if the task is running, {@code false} otherwise.
+	 */
 	public boolean isRunning()
 	{
 		return _state != OlympiadGameState.IDLE;
 	}
 	
+	/**
+	 * Checks if the olympiad game is currently active.<br>
+	 * It returns {@code true} if the state is between {@code GAME_STARTED} and {@code CLEANUP}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the game has started, {@code false} otherwise.
+	 */
 	public boolean isGameStarted()
 	{
 		return (_state.ordinal() >= OlympiadGameState.GAME_STARTED.ordinal()) && (_state.ordinal() <= OlympiadGameState.CLEANUP.ordinal());
 	}
 	
+	/**
+	 * Checks if the current olympiad battle is active.<br>
+	 * This method returns {@code true} if the game state is currently set to {@code BATTLE_IN_PROGRESS}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the battle has started; {@code false} otherwise.
+	 */
 	public boolean isBattleStarted()
 	{
 		return _state == OlympiadGameState.BATTLE_IN_PROGRESS;
 	}
 	
+	/**
+	 * Checks if the current battle has ended.<br>
+	 * It returns {@code true} if the game state is {@code TELEPORT_TO_TOWN}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the battle is finished, {@code false} otherwise.
+	 */
 	public boolean isBattleFinished()
 	{
 		return _state == OlympiadGameState.TELEPORT_TO_TOWN;
 	}
 	
+	/**
+	 * Checks if a system announcement is pending.<br>
+	 * This method resets the {@code _needAnnounce} flag to {@code false} if it was set to {@code true}.
+	 * @return {@code true} if an announcement was successfully triggered, otherwise {@code false}.
+	 */
 	public boolean needAnnounce()
 	{
 		if (_needAnnounce)
@@ -125,16 +168,32 @@ public class OlympiadGameTask implements Runnable
 		return false;
 	}
 	
+	/**
+	 * Retrieves the current stadium zone.<br>
+	 * This method returns the {@code OlympiadStadiumZone} associated with this task.
+	 * @return the {@code OlympiadStadiumZone} instance.
+	 */
 	public OlympiadStadiumZone getZone()
 	{
 		return _zone;
 	}
 	
+	/**
+	 * Retrieves the current olympiad game instance.<br>
+	 * This method returns the {@code AbstractOlympiadGame} associated with this task.
+	 * @return The current {@code AbstractOlympiadGame} object or {@code null} if no game is attached.
+	 */
 	public AbstractOlympiadGame getGame()
 	{
 		return _game;
 	}
 	
+	/**
+	 * Links a new {@code AbstractOlympiadGame} to this task.<br>
+	 * This method initializes the game state and starts the execution thread.<br>
+	 * It prevents overwriting an active game that is not in the {@code IDLE} state.
+	 * @param game The {@code AbstractOlympiadGame} instance to attach.
+	 */
 	public void attachGame(AbstractOlympiadGame game)
 	{
 		if ((game != null) && (_state != OlympiadGameState.IDLE))
@@ -200,9 +259,16 @@ public class OlympiadGameTask implements Runnable
 				{
 					if (_countDown > 0)
 					{
-						final SystemMessage sm = new SystemMessage(SystemMessageId.THE_MATCH_WILL_START_IN_S1_SECOND_S);
-						sm.addInt(_countDown);
-						_zone.broadcastPacket(sm);
+						if (_countDown == 55) // 55sec
+						{
+							_game.healPlayers();
+						}
+						else
+						{
+							final SystemMessage sm = new SystemMessage(SystemMessageId.THE_MATCH_WILL_START_IN_S1_SECOND_S);
+							sm.addInt(_countDown);
+							_zone.broadcastPacket(sm);
+						}
 					}
 					
 					delay = getDelay(BATTLE_START_TIME_FIRST);
@@ -323,6 +389,13 @@ public class OlympiadGameTask implements Runnable
 		}
 	}
 	
+	/**
+	 * Calculates the required delay based on a sequence of times.<br>
+	 * It compares the current {@code _countDown} value against the provided array.<br>
+	 * The method updates the internal countdown state during calculation.
+	 * @param times An array of integers representing the time sequence.
+	 * @return The calculated delay as an integer.
+	 */
 	private int getDelay(int[] times)
 	{
 		int time;
@@ -345,8 +418,10 @@ public class OlympiadGameTask implements Runnable
 	}
 	
 	/**
-	 * Second stage: check for defaulted, port players to arena, announce game.
-	 * @return true if no participants defaulted.
+	 * Initializes the start of an olympiad game.<br>
+	 * This method closes the stadium doors and teleports players to the arena.<br>
+	 * It also handles buffer spawning and notifies the {@code OlympiadGameManager}.
+	 * @return {@code true} if the game started successfully, or {@code false} otherwise.
 	 */
 	private boolean startGame()
 	{
@@ -383,7 +458,9 @@ public class OlympiadGameTask implements Runnable
 	}
 	
 	/**
-	 * Third stage: open doors.
+	 * Opens the doors of the stadium zone.<br>
+	 * Resets the damage for the current game.<br>
+	 * Logs a warning if an exception occurs during this process.
 	 */
 	private void openDoors()
 	{
@@ -399,8 +476,10 @@ public class OlympiadGameTask implements Runnable
 	}
 	
 	/**
-	 * Fourth stage: last checks, remove buffers, start competition itself.
-	 * @return true if all participants online and ready on the stadium.
+	 * Initiates the battle phase of the olympiad.<br>
+	 * This method checks if buffers need to be deleted and starts the competition.<br>
+	 * It broadcasts information to players if the start is successful.
+	 * @return {@code true} if the battle started successfully, {@code false} otherwise.
 	 */
 	private boolean startBattle()
 	{
@@ -429,8 +508,10 @@ public class OlympiadGameTask implements Runnable
 	}
 	
 	/**
-	 * Fifth stage: battle is running, returns true if winner found.
-	 * @return
+	 * Checks if the current battle has a winner.<br>
+	 * It calls {@code haveWinner()} on the {@code _game} object.<br>
+	 * If an error occurs, it logs a warning and returns {@code true}.
+	 * @return {@code true} if there is a winner or if an exception occurred.
 	 */
 	private boolean checkBattle()
 	{
@@ -447,7 +528,9 @@ public class OlympiadGameTask implements Runnable
 	}
 	
 	/**
-	 * Sixth stage: winner's validations
+	 * Stops the current game and performs cleanup.<br>
+	 * This method validates the winner and clears active effects.<br>
+	 * It also makes players invulnerable and updates the stadium zone status.
 	 */
 	private void stopGame()
 	{
@@ -489,7 +572,10 @@ public class OlympiadGameTask implements Runnable
 	}
 	
 	/**
-	 * Seventh stage: game cleanup (port players back, closing doors, etc)
+	 * Resets the game state after it has finished.<br>
+	 * This method removes invulnerability from players.<br>
+	 * It restores player statuses and teleports them back to their original locations.<br>
+	 * Finally, it clears all players and closes the stadium doors.
 	 */
 	private void cleanupGame()
 	{

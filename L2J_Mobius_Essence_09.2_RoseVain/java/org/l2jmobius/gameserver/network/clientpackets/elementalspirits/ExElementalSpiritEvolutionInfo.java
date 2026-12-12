@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritEvolutionInfo;
 
 /**
+ * This packet handles the transmission of evolution information for Elemental Spirits.<br>
+ * It allows the client to receive and display specific details regarding spirit progression.
  * @author JoeAlisson
  */
 public class ExElementalSpiritEvolutionInfo extends ClientPacket

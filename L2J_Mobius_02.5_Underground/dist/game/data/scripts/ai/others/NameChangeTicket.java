@@ -21,7 +21,7 @@
 package ai.others;
 
 import org.l2jmobius.commons.util.StringUtil;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
@@ -37,16 +37,28 @@ import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowAll;
 import org.l2jmobius.gameserver.network.serverpackets.PartySmallWindowDeleteAll;
 
 /**
+ * Handles the logic for processing a name change ticket.<br>
+ * This script allows players to exchange an item to change their character name.
  * @author Mobius
  */
 public class NameChangeTicket extends Script
 {
 	private static final int NAME_CHANGE_TICKET = 23622;
 	
+	/**
+	 * Private constructor for the {@code NameChangeTicket} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private NameChangeTicket()
 	{
 	}
 	
+	/**
+	 * Handles the logic for changing a player's name using a ticket.<br>
+	 * This method checks if the command is valid and if the player has the required item.<br>
+	 * It validates the new name, consumes the ticket, and updates the character data.
+	 * @param event The {@code OnPlayerBypass} event containing the command and player information.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -77,7 +89,7 @@ public class NameChangeTicket extends Script
 			return;
 		}
 		
-		if (CharInfoTable.getInstance().doesCharNameExist(newName))
+		if (PlayerInfoTable.getInstance().doesCharNameExist(newName))
 		{
 			player.sendMessage("Name " + newName + " already exists.");
 			return;
@@ -88,7 +100,7 @@ public class NameChangeTicket extends Script
 		
 		// Set name and proceed.
 		player.setName(newName);
-		CharInfoTable.getInstance().addName(player);
+		PlayerInfoTable.getInstance().addName(player);
 		player.storeMe();
 		
 		player.sendMessage("Your name has been changed.");
@@ -116,6 +128,11 @@ public class NameChangeTicket extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code NameChangeTicket} script.<br>
+	 * It initializes a new instance of the class to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new NameChangeTicket();

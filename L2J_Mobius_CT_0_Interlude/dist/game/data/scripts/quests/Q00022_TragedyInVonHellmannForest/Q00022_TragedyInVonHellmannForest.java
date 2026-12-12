@@ -27,12 +27,15 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 import quests.Q00021_HiddenTruth.Q00021_HiddenTruth;
 
+/**
+ * Tragedy in Von Hellmann Forest (22)
+ * @author Skache
+ */
 public class Q00022_TragedyInVonHellmannForest extends Quest
 {
 	// NPCs
@@ -178,7 +181,7 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						_tifarenOwner = player.getObjectId();
 						final Npc ghost2 = addSpawn(GHOST_OF_PRIEST, PRIEST_LOC, true, 0);
 						ghost2.setScriptValue(player.getObjectId());
-						startQuestTimer("DESPAWN_GHOST2", 1000 * 120, ghost2, player);
+						startScriptTimer("DESPAWN_GHOST2", 1000 * 120, ghost2, player);
 						ghost2.broadcastSay(ChatType.GENERAL, "Did you call me, " + player.getName() + "?");
 						if (((cond == 5) || (cond == 6)) && hasQuestItems(player, LOST_SKULL_OF_ELF))
 						{
@@ -207,26 +210,14 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 			}
 			case "31528-08.htm":
 			{
-				final QuestTimer qt = getQuestTimer("DESPAWN_GHOST2", npc, player);
-				if ((qt != null) && (npc.getScriptValue() == player.getObjectId()))
+				if (hasScriptTimer("DESPAWN_GHOST2", npc, player) && (npc.getScriptValue() == player.getObjectId()))
 				{
-					qt.cancel();
+					cancelScriptTimer("DESPAWN_GHOST2", npc, player);
 					npc.setScriptValue(0);
-					startQuestTimer("DESPAWN_GHOST2", 1000 * 3, npc, player);
+					startScriptTimer("DESPAWN_GHOST2", 1000 * 3, npc, player);
 					qs.setCond(8, true);
 					htmltext = event;
 				}
-				break;
-			}
-			case "DESPAWN_GHOST2":
-			{
-				_tifarenOwner = 0;
-				if (npc.getScriptValue() != 0)
-				{
-					npc.broadcastSay(ChatType.GENERAL, "I_M_CONFUSED_MAYBE_IT_S_TIME_TO_GO_BACK");
-				}
-				
-				npc.deleteMe();
 				break;
 			}
 			case "31328-03.htm":
@@ -272,8 +263,8 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 				if (qs.isCond(10) && (_soulWellNpc == null))
 				{
 					_soulWellNpc = addSpawn(SOUL_OF_WELL, SOUL_WELL_LOC, true, 0);
-					startQuestTimer("activateSoulOfWell", 90000, _soulWellNpc, player);
-					startQuestTimer("despawnSoulOfWell", 120000, _soulWellNpc, player);
+					startScriptTimer("activateSoulOfWell", 90000, _soulWellNpc, player);
+					startScriptTimer("despawnSoulOfWell", 120000, _soulWellNpc, player);
 					_soulWellNpc.getAI().setIntentionAttack(player);
 					
 					htmltext = event;
@@ -284,27 +275,11 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 				}
 				break;
 			}
-			case "activateSoulOfWell":
-			{
-				// this enables onAttack ELSE IF block which allows the player to proceed the quest
-				npc.setScriptValue(1);
-				break;
-			}
-			case "despawnSoulOfWell":
-			{
-				// if the player fails to proceed the quest in 2 minutes, the soul is unspawned
-				if (!npc.isDead())
-				{
-					_soulWellNpc = null;
-				}
-				
-				npc.deleteMe();
-				break;
-			}
 			case "31529-03.htm":
 			{
 				if (qs.isCond(9) && hasQuestItems(player, LETTER_OF_INNOCENTIN))
 				{
+					takeItems(player, LETTER_OF_INNOCENTIN, -1);
 					qs.set("memoState", "8");
 					htmltext = event;
 				}
@@ -333,6 +308,47 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (player.getQuestState(getName()) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "DESPAWN_GHOST2":
+			{
+				_tifarenOwner = 0;
+				if (npc.getScriptValue() != 0)
+				{
+					npc.broadcastSay(ChatType.GENERAL, "I_M_CONFUSED_MAYBE_IT_S_TIME_TO_GO_BACK");
+				}
+				
+				npc.deleteMe();
+				break;
+			}
+			case "activateSoulOfWell":
+			{
+				// This enables onAttack ELSE IF block which allows the player to proceed the quest.
+				npc.setScriptValue(1);
+				break;
+			}
+			case "despawnSoulOfWell":
+			{
+				// If the player fails to proceed the quest in 2 minutes, the soul is unspawned.
+				if (!npc.isDead())
+				{
+					_soulWellNpc = null;
+				}
+				
+				npc.deleteMe();
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -506,7 +522,6 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						if (hasQuestItems(player, JEWEL_OF_ADVENTURER_1))
 						{
 							htmltext = "31527-01.htm";
-							
 						}
 						break;
 					}
@@ -537,29 +552,25 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 				{
 					case 9:
 					{
-						if (hasQuestItems(player, LETTER_OF_INNOCENTIN))
+						switch (qs.getInt("memoState"))
 						{
-							switch (qs.getInt("memoState"))
+							case 0:
 							{
-								case 0:
+								if (hasQuestItems(player, LETTER_OF_INNOCENTIN))
 								{
 									htmltext = "31529-01.htm";
-									break;
 								}
-								case 8:
-								{
-									htmltext = "31529-03a.htm";
-									break;
-								}
-								case 9:
-								{
-									htmltext = "31529-10.htm";
-									break;
-								}
-								default:
-								{
-									break;
-								}
+								break;
+							}
+							case 8:
+							{
+								htmltext = "31529-03a.htm";
+								break;
+							}
+							case 9:
+							{
+								htmltext = "31529-10.htm";
+								break;
 							}
 						}
 						break;

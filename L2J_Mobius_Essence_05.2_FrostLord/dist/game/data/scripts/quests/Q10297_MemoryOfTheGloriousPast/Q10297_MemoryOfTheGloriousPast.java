@@ -106,6 +106,11 @@ public class Q10297_MemoryOfTheGloriousPast extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 64))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOE_PLAINS_OF_GLORY);
 				htmltext = event;

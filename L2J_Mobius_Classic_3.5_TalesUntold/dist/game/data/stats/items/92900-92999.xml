@@ -7,6 +7,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92901" name="Naga Storm Piece" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Naga Storm. It can be sold at a regular store. -->
@@ -15,6 +16,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92902" name="Tiphon's Spear Edge" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Tiphon's Spear. It can be sold at a regular store. -->
@@ -23,6 +25,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92903" name="Shyeed's Bow Shaft" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Shyeed's Bow. It can be sold at a regular store. -->
@@ -31,6 +34,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92904" name="Sobekk's Hurricane Edge" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Sobekk's Hurricane. It can be sold at a regular store. -->
@@ -39,6 +43,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92905" name="Themis' Tongue Piece" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Themis' Tongue. It can be sold at a regular store. -->
@@ -47,6 +52,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92906" name="Cabrio's Hand Head" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Cabrio's Hand. It can be sold at a regular store. -->
@@ -55,6 +61,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92907" name="Daimon Crystal Fragment" type="EtcItem">
 		<!-- Essential ingredient needed by a Dwarf to make Daimon Crystal. It can be sold at a regular store. -->
@@ -63,6 +70,7 @@
 		<set name="weight" val="60" />
 		<set name="price" val="2696840" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92908" name="Crafting Herb: Crumbled Wooden Piece" type="EtcItem">
 		<!-- Item Gauge 100 Points -->
@@ -77,6 +85,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40075" level="1" /> <!-- Recharge item gauge by 100 Points -->
 		</skills>
@@ -94,6 +103,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40076" level="1" /> <!-- Recharge item gauge by 500 Points -->
 		</skills>
@@ -111,6 +121,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40077" level="1" /> <!-- Recharge item gauge by 1,000 Points -->
 		</skills>
@@ -128,6 +139,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40078" level="1" /> <!-- Recharge item gauge by 3,000 Points -->
 		</skills>
@@ -145,6 +157,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40079" level="1" /> <!-- Recharge item gauge by 5,000 Points -->
 		</skills>
@@ -162,6 +175,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40080" level="1" /> <!-- Recharge item gauge by 10,000 Points -->
 		</skills>
@@ -179,6 +193,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40081" level="1" /> <!-- Recharge item gauge by 30,000 Points -->
 		</skills>
@@ -196,6 +211,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40082" level="1" /> <!-- Recharge item gauge by 50,000 Points -->
 		</skills>
@@ -213,6 +229,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40083" level="1" /> <!-- Recharge item gauge by 100,000 Points -->
 		</skills>
@@ -230,6 +247,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40084" level="1" /> <!-- Recharge item gauge by 300,000 Points -->
 		</skills>
@@ -247,6 +265,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40085" level="1" /> <!-- Recharge item gauge by 500,000 Points -->
 		</skills>
@@ -265,6 +284,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40086" level="1" /> <!-- Recharge item gauge by 1,000,000 Points -->
 		</skills>
@@ -278,6 +298,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92921" name="Lilith Soul Crystal Lv. 12" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Lilith's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - HP Recovery Bonus +12. - P. Atk. +11%. - Hit activates 900 HP recovery. - CON +1 -->
@@ -288,6 +309,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92922" name="Lilith Soul Crystal Lv. 13" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Lilith's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - HP Recovery Bonus +13. - P. Atk. +12%. - Hit activates 900 HP recovery. - CON +1 -->
@@ -298,6 +320,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92923" name="Lilith Soul Crystal Lv. 14" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Lilith's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - HP Recovery Bonus +14. - P. Atk. +12%. - Hit activates 900 HP recovery. - CON +2 -->
@@ -308,6 +331,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92924" name="Lilith Soul Crystal Lv. 15" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Lilith's power. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - HP Recovery Bonus +15. - P. Atk. +15%. - Hit activates 900 HP recovery. - CON +3 -->
@@ -318,6 +342,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92925" name="Anakim Soul Crystal Lv. 11" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Anakim's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - MP Recovery Bonus +11. - M. Atk. +11%. - Hit activates 600 MP recovery -->
@@ -328,6 +353,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92926" name="Anakim Soul Crystal Lv. 12" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Anakim's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - MP Recovery Bonus +12. - M. Atk. +11%. - Hit activates 600 MP recovery. - MEN +1 -->
@@ -338,6 +364,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92927" name="Anakim Soul Crystal Lv. 13" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Anakim's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - MP Recovery Bonus +13. - M. Atk. +12%. - Hit activates 600 MP recovery. - MEN +1 -->
@@ -348,6 +375,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92928" name="Anakim Soul Crystal Lv. 14" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Anakim's power. Can be synthesized to upgrade to higher level Soul Crystal. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - MP Recovery Bonus +14. - M. Atk. +12%. - Hit activates 600 MP recovery. - MEN +2 -->
@@ -358,6 +386,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92929" name="Anakim Soul Crystal Lv. 15" additionalName="Rare" type="EtcItem">
 		<!-- Stone filled with Anakim's power. When equipped in weapon slot by a skilled Blacksmith, can enhance weapon with Soul Crystal's imbued power. <Soul Crystal Option>. - MP Recovery Bonus +15. - M. Atk. +15%. - Hit activates 600 MP recovery. - MEN +3 -->
@@ -368,6 +397,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92930" name="Tallum Blade" type="Weapon">
 		<set name="icon" val="icon.weapon_tallum_blade_i00" />
@@ -2062,6 +2092,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91961" min="1" max="1" chance="20" /> <!-- Scroll of Escape: Tower of Insolence 8th Floor -->
 			<item id="91962" min="1" max="1" chance="20" /> <!-- Scroll of Escape: Tower of Insolence 9th Floor -->
@@ -2077,6 +2108,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="2000000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92975" name="B-grade or higher Helmet Crafting" type="EtcItem">
 		<!-- Obtain 1 helmet B~A-grade. -->
@@ -2091,6 +2123,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92301" min="1" max="1" chance="4.1" /> <!-- Tallum Helmet - Heavy Armor -->
 			<item id="92302" min="1" max="1" chance="4.1" /> <!-- Tallum Helmet - Light Armor -->
@@ -2132,6 +2165,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93735" min="1" max="1" chance="4" /> <!-- Flaming Tunic - Imprint -->
 			<item id="93736" min="1" max="1" chance="4" /> <!-- Flaming Stockings - Imprint -->
@@ -2174,6 +2208,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92256" min="1" max="1" chance="7.69" /> <!-- Armor of Nightmare -->
 			<item id="92261" min="1" max="1" chance="7.69" /> <!-- Tallum Plate Armor -->
@@ -2204,6 +2239,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93520" min="1" max="1" chance="4" /> <!-- Zubei's Gauntlets - Heavy Armor - Imprint -->
 			<item id="93521" min="1" max="1" chance="4" /> <!-- Zubei's Gauntlets - Light Armor - Imprint -->
@@ -2246,6 +2282,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94086" min="1" max="1" chance="4.1" /> <!-- Boots of Evasion - Sealed -->
 			<item id="93532" min="1" max="1" chance="4.1" /> <!-- Zubei's Boots - Heavy Armor - Imprint -->
@@ -2287,6 +2324,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49580" min="1" max="1" chance="5.5" /> <!-- Baium's Ring Lv. 1 -->
 			<item id="90763" min="1" max="1" chance="5.5" /> <!-- Zaken's Earring Lv. 1 -->
@@ -2319,6 +2357,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92982" name="dualfist" type="EtcItem">
 		<!-- Obtain a fist weapon B-grade or higher. -->
@@ -2330,6 +2369,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92983" name="Bow" type="EtcItem">
 		<!-- Obtain a bow B-grade or higher. -->
@@ -2341,6 +2381,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92984" name="ancientsword" type="EtcItem">
 		<!-- Obtain an Ancient Sword B-grade or higher. -->
@@ -2352,6 +2393,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92985" name="Rapier" type="EtcItem">
 		<!-- Obtain a Rapier B-grade or higher. -->
@@ -2363,6 +2405,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92986" name="Accessory: A-grade" type="EtcItem">
 		<!-- Obtain an accessory B-grade or higher. -->
@@ -2374,6 +2417,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92987" name="Armor: A-grade" type="EtcItem">
 		<!-- Obtain an armor B-grade or higher. -->
@@ -2385,6 +2429,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92988" name="Orc's Treasure" type="EtcItem">
 		<!-- Double-click to obtain 1 random item. -->
@@ -2400,6 +2445,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3031" min="10" max="10" chance="50" /> <!-- Spirit Ore -->
 			<item id="91912" min="30" max="30" chance="30" /> <!-- HP Potion - Exchangeable -->
@@ -2440,6 +2486,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93080" min="7" max="7" chance="50" /> <!-- Random Crafting 1 Time Recharge Stone -->
 			<item id="8868" min="1" max="1" chance="30" /> <!-- Ziggo's Jewel -->
@@ -2486,6 +2533,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92404" min="1" max="1" chance="20" /> <!-- Zaken's Blood Sword -->
 			<item id="92405" min="1" max="1" chance="20" /> <!-- Core's Plasma Bow -->
@@ -2520,6 +2568,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92991" min="72" max="72" chance="100" /> <!-- Scroll: Einhasad's Blessing -->
 			<item id="91781" min="72" max="72" chance="100" /> <!-- Sayha's Buff Scroll -->
@@ -2537,6 +2586,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92994" name="Asofe" type="EtcItem">
 		<!-- Stone containing great energy. Fills 100,000 crafting points when recharged. -->
@@ -2547,6 +2597,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92995" name="Thons" type="EtcItem">
 		<!-- Stone containing great energy. Fills 10,000 crafting points when recharged. -->
@@ -2557,6 +2608,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92996" name="Old Material" type="EtcItem">
 		<!-- A bunch of old materials. Fills 100 crafting points when recharged. -->
@@ -2567,6 +2619,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92997" name="Unknown Material" type="EtcItem">
 		<!-- A bunch of unknown materials. Fills 500 crafting points when recharged. -->
@@ -2577,6 +2630,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92998" name="Shiny Material" type="EtcItem">
 		<!-- A bunch of well-maintained materials. Fills 1000 crafting points when recharged. -->
@@ -2587,6 +2641,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92999" name="Advanced Material" type="EtcItem">
 		<!-- A bunch of high-quality materials. Fills 5000 crafting points when recharged. -->
@@ -2597,5 +2652,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

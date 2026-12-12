@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different quality levels for player relics.<br>
+ * This enumeration is used to categorize and identify relic tiers within the game.
  * @author CostyKiller
  */
 public enum RelicGrade

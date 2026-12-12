@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneExit;
 
 /**
+ * This packet is sent to the client when a player leaves a timed hunting zone.<br>
+ * It handles the transition of the {@code Player} out of the {@link org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder}.<br>
+ * The server uses this to synchronize the exit state and any associated effects.
  * @author Mobius
  */
 public class ExTimedHuntingZoneLeave extends ClientPacket

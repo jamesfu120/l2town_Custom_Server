@@ -36,6 +36,9 @@ import org.l2jmobius.gameserver.entity.item.holders.InitialEquipment;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading of initial equipment data from XML files.<br>
+ * It maps specific items to different {@code PlayerClass} types for new characters.<br>
+ * The loaded data is used to populate the {@code InitialEquipment} of a player.
  * @author Mobius
  */
 public class InitialEquipmentData implements IXmlReader
@@ -44,11 +47,20 @@ public class InitialEquipmentData implements IXmlReader
 	
 	private final Map<PlayerClass, List<InitialEquipment>> _classEquipment = new EnumMap<>(PlayerClass.class);
 	
+	/**
+	 * This is the default constructor for {@code InitialEquipmentData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected InitialEquipmentData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the initial equipment data from the XML file.<br>
+	 * This method clears existing data before parsing the configuration.<br>
+	 * It logs a message once the loading process is complete.
+	 */
 	@Override
 	public void load()
 	{
@@ -57,6 +69,13 @@ public class InitialEquipmentData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _classEquipment.size() + " initial equipment data.");
 	}
 	
+	/**
+	 * This method reads data from an XML file to populate the initial equipment list.<br>
+	 * It iterates through all classes and their corresponding items in the {@code Document}.<br>
+	 * The parsed information is stored in the internal class equipment map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -77,15 +96,21 @@ public class InitialEquipmentData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the initial equipment items associated with a specified class.
-	 * @param playerClass the {@link PlayerClass} representing the class for which the initial equipment is required
-	 * @return a {@link Collection} of {@link InitialEquipment} objects representing the initial equipment for the specified class, or {@code null} if no equipment is found for the given class
+	 * Retrieves the starting equipment for a specific character class.<br>
+	 * This method looks up the list of items associated with the provided {@code PlayerClass}.
+	 * @param playerClass The type of character class to check.
+	 * @return A {@code Collection} of {@code InitialEquipment} objects assigned to that class.
 	 */
 	public Collection<InitialEquipment> getClassEquipment(PlayerClass playerClass)
 	{
 		return _classEquipment.get(playerClass);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code InitialEquipmentData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code InitialEquipmentData}.
+	 */
 	public static InitialEquipmentData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

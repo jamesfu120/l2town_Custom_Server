@@ -127,7 +127,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>83</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="6706" toLevel="1" name="Piercing Attack">
 		<icon>icon.skill0000</icon>
@@ -772,7 +772,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6735" toLevel="1" name="Petrifies the target.">
 		<!-- Petrified and unable to move. -->
@@ -859,7 +859,7 @@
 		<mpConsume>64</mpConsume>
 		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="6739" toLevel="1" name="Demonstration - Behemoth Leader Preparation">
 		<icon>icon.skill0000</icon>
@@ -937,7 +937,7 @@
 		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>200</power>
@@ -975,6 +975,19 @@
 		<mpConsume>20</mpConsume>
 		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>200</power>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>-90</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="6745" toLevel="1" name="Dark Space">
 		<icon>icon.skill1445</icon>
@@ -1067,7 +1080,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>33</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15000</power>
@@ -1214,7 +1227,7 @@
 		<mpConsume>100</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>200</power>
@@ -1559,7 +1572,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>158</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15000</power>
@@ -1732,7 +1745,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15000</power>
@@ -1793,7 +1806,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>55</mpConsume>
 		<mpInitialConsume>14</mpInitialConsume>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-50</amount>
@@ -1840,20 +1853,23 @@
 		<mpConsume>89</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>200</power>
-				<ticks>1</ticks>
-			</effect>
-			<effect name="BlockActions">
-				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
+				<ticks>5</ticks>
 			</effect>
 			<effect name="Speed">
 				<amount>-20</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
+		<endEffects>
+			<effect name="CallSkill">
+				<skillId>6779</skillId>
+				<skillLevel>1</skillLevel>
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="6778" toLevel="1" name="Devil Strike">
 		<icon>icon.skill0000</icon>
@@ -1882,7 +1898,7 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>10</abnormalTime> <!-- FIXME: value unconfirmed -->
+		<abnormalTime>10</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
@@ -1893,7 +1909,7 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>

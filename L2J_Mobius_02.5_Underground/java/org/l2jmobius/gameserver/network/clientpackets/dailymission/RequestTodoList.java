@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dailymission.ExOneDayReceiveRewardList;
 
 /**
+ * This packet is sent by the client to request a list of daily missions.<br>
+ * It allows the server to identify which tasks should be displayed to the player.
  * @author UnAfraid
  */
 public class RequestTodoList extends ClientPacket

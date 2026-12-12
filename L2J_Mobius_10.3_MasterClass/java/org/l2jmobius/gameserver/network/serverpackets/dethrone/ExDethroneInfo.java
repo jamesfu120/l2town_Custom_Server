@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet provides information regarding the dethroning of a player.<br>
+ * It is used to notify clients about specific details related to rank changes.
  * @author CostyKiller, Mobius
  */
 public class ExDethroneInfo extends ServerPacket
@@ -50,6 +52,16 @@ public class ExDethroneInfo extends ServerPacket
 	private int _previousRank = 0;
 	private long _prevPersonalPoints = 0;
 	
+	/**
+	 * Creates a new {@code ExDethroneInfo} packet with the specified player data.<br>
+	 * This constructor initializes the rank and point information for the player.
+	 * @param player The {@code Player} object associated with this info.
+	 * @param playerName The name of the player as a {@code String}.
+	 * @param attackPoint The current attack point value.
+	 * @param life The current life value.
+	 * @param personalDethronePoint The points earned by the individual player.
+	 * @param serverDethronePoint The total points for the entire server.
+	 */
 	public ExDethroneInfo(Player player, String playerName, int attackPoint, int life, long personalDethronePoint, long serverDethronePoint)
 	{
 		_playerName = playerName;
@@ -107,8 +119,7 @@ public class ExDethroneInfo extends ServerPacket
 		// Conqueror Server
 		buffer.writeInt(ServerConfig.SERVER_ID); // nOccupyingServerWorldID
 		
-		// Conquest Status
-		// set from SeasonInfo Packet
+		// The conquest status is set from the SeasonInfo packet.
 		
 		// Rank 1
 		buffer.writeInt(ServerConfig.SERVER_ID); // nTopRankerWorldID

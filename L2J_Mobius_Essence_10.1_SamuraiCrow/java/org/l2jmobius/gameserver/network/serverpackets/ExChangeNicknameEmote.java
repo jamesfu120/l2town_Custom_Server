@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to handle nickname and emote exchange.<br>
+ * It informs the player about changes made to their character's display name or emotes.
  * @author Serenitty
  */
 public class ExChangeNicknameEmote extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * This method creates a new {@code ExChangeNicknameEmote} packet.<br>
+	 * It sets the required item identifier for the emote exchange.
+	 * @param itemId The unique ID of the item to be exchanged.
+	 */
 	public ExChangeNicknameEmote(int itemId)
 	{
 		_itemId = itemId;

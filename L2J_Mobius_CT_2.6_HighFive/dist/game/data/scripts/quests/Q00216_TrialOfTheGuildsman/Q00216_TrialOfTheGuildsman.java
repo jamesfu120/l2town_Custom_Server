@@ -192,7 +192,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			{
 				if (hasQuestItems(player, ALLTRANS_1ST_RECOMMENDATION))
 				{
-					takeItems(player, ALLTRANS_1ST_RECOMMENDATION, 1);
+					takeItems(player, ALLTRANS_1ST_RECOMMENDATION, -1);
 					giveItems(player, NORMANS_INSTRUCTIONS, 1);
 					giveItems(player, NORMANS_RECEIPT, 1);
 					htmltext = event;
@@ -203,7 +203,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			{
 				if (hasQuestItems(player, NORMANS_INSTRUCTIONS))
 				{
-					takeItems(player, NORMANS_INSTRUCTIONS, 1);
+					takeItems(player, NORMANS_INSTRUCTIONS, -1);
 					takeItems(player, DUNINGS_KEY, -1);
 					giveItems(player, NORMANS_LIST, 1);
 					htmltext = event;
@@ -215,8 +215,8 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 				if (hasQuestItems(player, VALKONS_RECOMMENDATION, MANDRAGORA_BERRY))
 				{
 					giveItems(player, RECIPE_JOURNEYMAN_RING, 1);
-					takeItems(player, VALKONS_RECOMMENDATION, 1);
-					takeItems(player, MANDRAGORA_BERRY, 1);
+					takeItems(player, VALKONS_RECOMMENDATION, -1);
+					takeItems(player, MANDRAGORA_BERRY, -1);
 					giveItems(player, ALLTRANS_INSTRUCTIONS, 1);
 					giveItems(player, ALLTRANS_1ST_RECOMMENDATION, 1);
 					giveItems(player, ALLTRANS_2ND_RECOMMENDATION, 1);
@@ -231,7 +231,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 				{
 					if (hasQuestItems(player, ALLTRANS_2ND_RECOMMENDATION))
 					{
-						takeItems(player, ALLTRANS_2ND_RECOMMENDATION, 1);
+						takeItems(player, ALLTRANS_2ND_RECOMMENDATION, -1);
 						giveItems(player, PINTERS_INSTRUCTIONS, 1);
 						htmltext = event;
 					}
@@ -239,7 +239,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 				else if (hasQuestItems(player, ALLTRANS_2ND_RECOMMENDATION))
 				{
 					giveItems(player, RECIPE_AMBER_BEAD, 1);
-					takeItems(player, ALLTRANS_2ND_RECOMMENDATION, 1);
+					takeItems(player, ALLTRANS_2ND_RECOMMENDATION, -1);
 					giveItems(player, PINTERS_INSTRUCTIONS, 1);
 					htmltext = "30298-05.html";
 				}
@@ -249,7 +249,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 			{
 				if (hasQuestItems(player, NORMANS_RECEIPT))
 				{
-					takeItems(player, NORMANS_RECEIPT, 1);
+					takeItems(player, NORMANS_RECEIPT, -1);
 					giveItems(player, DUNINGS_INSTRUCTIONS, 1);
 					htmltext = event;
 				}
@@ -390,7 +390,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 					if (getQuestItemsCount(qs.getPlayer(), DUNINGS_KEY) >= 29)
 					{
 						giveItems(qs.getPlayer(), DUNINGS_KEY, 1);
-						takeItems(qs.getPlayer(), DUNINGS_INSTRUCTIONS, 1);
+						takeItems(qs.getPlayer(), DUNINGS_INSTRUCTIONS, -1);
 						playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 					else
@@ -478,7 +478,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 						{
 							if ((getQuestItemsCount(player, GRAY_BONE_POWDER) >= 70) && (getQuestItemsCount(player, GRANITE_WHETSTONE) >= 70) && (getQuestItemsCount(player, RED_PIGMENT) >= 70) && (getQuestItemsCount(player, BRAIDED_YARN) >= 70))
 							{
-								takeItems(player, NORMANS_LIST, 1);
+								takeItems(player, NORMANS_LIST, -1);
 								takeItems(player, GRAY_BONE_POWDER, -1);
 								takeItems(player, GRANITE_WHETSTONE, -1);
 								takeItems(player, RED_PIGMENT, -1);
@@ -547,7 +547,7 @@ public class Q00216_TrialOfTheGuildsman extends Quest
 							else
 							{
 								takeItems(player, RECIPE_AMBER_BEAD, 1);
-								takeItems(player, PINTERS_INSTRUCTIONS, 1);
+								takeItems(player, PINTERS_INSTRUCTIONS, -1);
 								takeItems(player, AMBER_BEAD, -1);
 								takeItems(player, AMBER_LUMP, -1);
 								giveItems(player, JOURNEYMAN_DECO_BEADS, 7);

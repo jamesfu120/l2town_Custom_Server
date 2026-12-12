@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SurrenderPledgeWar;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the logic and state for clan warfare events.<br>
+ * This class handles the progression of a war between two clans.<br>
+ * It coordinates actions such as starting, ending, and surrendering during a {@code ClanWar}.
  * @author Sdw
  */
 public class ClanWar
@@ -63,6 +66,14 @@ public class ClanWar
 	private boolean _attackerDeclared;
 	private boolean _attackedDeclared;
 	
+	/**
+	 * Initializes a new {@code ClanWar} between two clans.<br>
+	 * This method sets the initial state to {@code BLOOD_DECLARATION}.<br>
+	 * It schedules a timeout task and notifies relevant listeners.<br>
+	 * System messages are sent to both participating clans.
+	 * @param attacker The clan that is initiating the war.
+	 * @param attacked The clan that is being attacked.
+	 */
 	public ClanWar(Clan attacker, Clan attacked)
 	{
 		_attackerClanId = attacker.getId();
@@ -87,6 +98,18 @@ public class ClanWar
 		attacked.broadcastToOnlineMembers(sm);
 	}
 	
+	/**
+	 * Creates a new {@code ClanWar} instance with specific progress and timing data.<br>
+	 * This constructor initializes the war state and schedules cleanup tasks if necessary.
+	 * @param attacker The clan initiating the attack.
+	 * @param attacked The clan being targeted by the attack.
+	 * @param attackerKillCount The current number of kills for the attacking clan.
+	 * @param attackedKillCount The current number of kills for the attacked clan.
+	 * @param winnerClan The ID of the winning clan, or {@code 0} if not yet decided.
+	 * @param startTime The timestamp when the war began.
+	 * @param endTime The timestamp when the war is scheduled to end.
+	 * @param state The current {@code ClanWarState} of the conflict.
+	 */
 	public ClanWar(Clan attacker, Clan attacked, int attackerKillCount, int attackedKillCount, int winnerClan, long startTime, long endTime, ClanWarState state)
 	{
 		_attackerClanId = attacker.getId();
@@ -99,7 +122,7 @@ public class ClanWar
 		_winnerClanId = winnerClan;
 		if ((_startTime + TIME_TO_CANCEL_NON_MUTUAL_CLAN_WAR) > System.currentTimeMillis())
 		{
-			_cancelTask = ThreadPool.schedule(this::clanWarTimeout, (_startTime + TIME_TO_CANCEL_NON_MUTUAL_CLAN_WAR) - System.currentTimeMillis());
+			_cancelTask = ThreadPool.schedule(this::clanWarTimeout, _startTime + TIME_TO_CANCEL_NON_MUTUAL_CLAN_WAR - System.currentTimeMillis());
 		}
 		
 		if (_endTime > 0)
@@ -116,6 +139,13 @@ public class ClanWar
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player kills another player during a clan war.<br>
+	 * It updates kill counts and manages reputation scores based on the current war state.<br>
+	 * This method also handles transitions from blood declaration to mutual war states.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param victim The {@code Player} who was killed.
+	 */
 	public void onKill(Player killer, Player victim)
 	{
 		final Clan victimClan = victim.getClan();
@@ -179,19 +209,27 @@ public class ClanWar
 		}
 	}
 	
+	/**
+	 * Cancels the current clan war due to a surrender declaration.<br>
+	 * The {@code cancelor} loses reputation and is treated as the loser.<br>
+	 * The opposing clan is declared the winner of the war.
+	 * @param player The {@code Player} who initiated the cancellation.
+	 * @param cancelor The {@code Clan} that surrendered the war.
+	 */
 	public void cancel(Player player, Clan cancelor)
 	{
 		final Clan winnerClan = cancelor.getId() == _attackerClanId ? ClanTable.getInstance().getClan(_attackedClanId) : ClanTable.getInstance().getClan(_attackerClanId);
 		
 		// Reduce reputation.
 		cancelor.takeReputationScore(500);
-		player.sendPacket(new SurrenderPledgeWar(cancelor.getName(), player.getName()));
+		final String cancelorName = cancelor.getName();
+		player.sendPacket(new SurrenderPledgeWar(cancelorName, player.getName()));
 		SystemMessage sm = new SystemMessage(SystemMessageId.THE_WAR_IS_OVER_AS_YOU_VE_ADMITTED_DEFEAT_FROM_THE_CLAN_S1_YOU_VE_LOST);
 		sm.addString(winnerClan.getName());
 		cancelor.broadcastToOnlineMembers(sm);
 		
 		sm = new SystemMessage(SystemMessageId.THE_WAR_ENDED_BY_THE_S1_CLAN_S_DEFEAT_DECLARATION_YOU_HAVE_WON_THE_CLAN_WAR_OVER_THE_S1_CLAN);
-		sm.addString(cancelor.getName());
+		sm.addString(cancelorName);
 		winnerClan.broadcastToOnlineMembers(sm);
 		
 		_winnerClanId = winnerClan.getId();
@@ -199,6 +237,11 @@ public class ClanWar
 		ThreadPool.schedule(() -> ClanTable.getInstance().deleteClanWars(cancelor.getId(), winnerClan.getId()), 5000 /* (_endTime + TIME_TO_DELETION_AFTER_DEFEAT) - System.currentTimeMillis() */);
 	}
 	
+	/**
+	 * Handles the timeout logic for a clan war.<br>
+	 * This method is called when a war expires because one side failed to respond.<br>
+	 * It sets the state to {@code ClanWarState.TIE} and schedules the deletion of the war record.
+	 */
 	public void clanWarTimeout()
 	{
 		final Clan attackerClan = ClanTable.getInstance().getClan(_attackerClanId);
@@ -206,11 +249,12 @@ public class ClanWar
 		if ((attackerClan != null) && (attackedClan != null))
 		{
 			SystemMessage sm = new SystemMessage(SystemMessageId.THE_WAR_DECLARED_BY_THE_S1_CLAN_HAS_ENDED);
-			sm.addString(attackerClan.getName());
+			final String attackedClanName = attackedClan.getName();
+			sm.addString(attackedClanName);
 			attackedClan.broadcastToOnlineMembers(sm);
 			
 			sm = new SystemMessage(SystemMessageId.BECAUSE_CLAN_S1_DID_NOT_FIGHT_BACK_FOR_1_WEEK_THE_CLAN_WAR_WAS_CANCELLED);
-			sm.addString(attackedClan.getName());
+			sm.addString(attackedClanName);
 			attackerClan.broadcastToOnlineMembers(sm);
 			
 			_state = ClanWarState.TIE;
@@ -219,13 +263,21 @@ public class ClanWar
 		}
 	}
 	
+	/**
+	 * Updates the war state to mutual when both clans have declared war.<br>
+	 * This method sends a system message to all online members of both clans.<br>
+	 * It also cancels any existing cancellation task if one is active.
+	 * @param attacker The {@code Clan} that initiated the attack.
+	 * @param attacked The {@code Clan} that was targeted by the attack.
+	 */
 	public void mutualClanWarAccepted(Clan attacker, Clan attacked)
 	{
-		if (attacker.getId() == _attackerClanId)
+		final int attackerId = attacker.getId();
+		if (attackerId == _attackerClanId)
 		{
 			_attackerDeclared = true;
 		}
-		else if (attacker.getId() == _attackedClanId)
+		else if (attackerId == _attackedClanId)
 		{
 			_attackedDeclared = true;
 		}
@@ -249,11 +301,25 @@ public class ClanWar
 		}
 	}
 	
+	/**
+	 * Calculates the difference in kills between two clans.<br>
+	 * It returns a positive value if the provided {@code Clan} is winning.<br>
+	 * If the clan is losing, it returns a negative value.
+	 * @param clan The {@code Clan} to check for its kill difference.
+	 * @return The integer difference of kills between the attacker and attacked clans.
+	 */
 	public int getKillDifference(Clan clan)
 	{
 		return _attackerClanId == clan.getId() ? _attackerKillCount.get() - _attackedKillCount.get() : _attackedKillCount.get() - _attackerKillCount.get();
 	}
 	
+	/**
+	 * Retrieves the current war status for a specific {@code Clan}.<br>
+	 * It checks if a winner has been declared to return {@code WIN} or {@code LOSS}.<br>
+	 * If no winner exists, it returns the general {@code ClanWarState}.
+	 * @param clan The {@code Clan} to check.
+	 * @return The {@code ClanWarState} for the provided clan.
+	 */
 	public ClanWarState getClanWarState(Clan clan)
 	{
 		if (_winnerClanId > 0)
@@ -264,6 +330,12 @@ public class ClanWar
 		return _state;
 	}
 	
+	/**
+	 * Calculates the current progress of a war for a specific clan.<br>
+	 * It compares the kill difference to determine the {@code WarProgress} level.
+	 * @param clan The {@code Clan} to check the progress for.
+	 * @return The calculated {@code WarProgress} based on the kill difference.
+	 */
 	public WarProgress calculateWarProgress(Clan clan)
 	{
 		int pointDiff = getKillDifference(clan);
@@ -290,56 +362,114 @@ public class ClanWar
 		return WarProgress.VERY_HIGH;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the attacking clan.<br>
+	 * This value is used to identify which clan initiated the war.
+	 * @return The {@code int} ID of the attacker clan.
+	 */
 	public int getAttackerClanId()
 	{
 		return _attackerClanId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the clan being attacked.<br>
+	 * This value corresponds to the {@code _attackedClanId} field.
+	 * @return The {@code int} ID of the attacked clan.
+	 */
 	public int getAttackedClanId()
 	{
 		return _attackedClanId;
 	}
 	
+	/**
+	 * Retrieves the current number of kills made by the attacking clan.<br>
+	 * This value is stored in an {@code AtomicInteger}.
+	 * @return The total kill count for the attacker as an {@code int}.
+	 */
 	public int getAttackerKillCount()
 	{
 		return _attackerKillCount.get();
 	}
 	
+	/**
+	 * Retrieves the total number of kills made by the attacked clan.<br>
+	 * This value is updated during active combat events.
+	 * @return The current kill count for the attacked side as an {@code int}.
+	 */
 	public int getAttackedKillCount()
 	{
 		return _attackedKillCount.get();
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the winning clan.<br>
+	 * Returns 0 if no winner has been determined yet.
+	 * @return The {@code int} ID of the winning clan.
+	 */
 	public int getWinnerClanId()
 	{
 		return _winnerClanId;
 	}
 	
+	/**
+	 * Retrieves the start time of the {@code ClanWar}.<br>
+	 * The value is returned in milliseconds.
+	 * @return the start time as a {@code long}.
+	 */
 	public long getStartTime()
 	{
 		return _startTime;
 	}
 	
+	/**
+	 * Retrieves the end time of the {@code ClanWar}.<br>
+	 * The value is returned as a {@code long}.
+	 * @return The timestamp representing when the war ends.
+	 */
 	public long getEndTime()
 	{
 		return _endTime;
 	}
 	
+	/**
+	 * Retrieves the current state of the {@code ClanWar}.<br>
+	 * This is useful for checking if the war is active or finished.
+	 * @return The current {@code ClanWarState} of this war.
+	 */
 	public ClanWarState getState()
 	{
 		return _state;
 	}
 	
+	/**
+	 * Calculates the number of kills remaining to start a blood declaration.<br>
+	 * It returns {@code 0} if the war is not in the {@code BLOOD_DECLARATION} state.<br>
+	 * Otherwise, it subtracts the current attacked kill count from {@code 5}.
+	 * @return The number of kills needed to trigger the next phase.
+	 */
 	public int getKillToStart()
 	{
 		return _state == ClanWarState.BLOOD_DECLARATION ? 5 - _attackedKillCount.get() : 0;
 	}
 	
+	/**
+	 * Calculates the time remaining until a non-mutual clan war can be cancelled.<br>
+	 * This value is based on the {@code _startTime} and the constant {@code TIME_TO_CANCEL_NON_MUTUAL_CLAN_WAR}.
+	 * @return The remaining time in seconds.
+	 */
 	public int getRemainingTime()
 	{
 		return (int) (((_startTime + TIME_TO_CANCEL_NON_MUTUAL_CLAN_WAR) - System.currentTimeMillis()) / 1000L);
 	}
 	
+	/**
+	 * Retrieves the opponent of a given {@code Clan}.<br>
+	 * It checks if the provided clan is the attacker or the attacked party.<br>
+	 * The method returns the other side of the war.
+	 * @param clan The {@code Clan} to check for its opponent.
+	 * @return The opposing {@code Clan} object.
+	 */
 	public Clan getOpposingClan(Clan clan)
 	{
 		return _attackerClanId == clan.getId() ? ClanTable.getInstance().getClan(_attackedClanId) : ClanTable.getInstance().getClan(_attackerClanId);

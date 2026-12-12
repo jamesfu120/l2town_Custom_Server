@@ -25,22 +25,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} becomes a Noblesse.<br>
+ * It is used to handle logic specific to this status change.
  * @author CostyKiller
  */
 public class OnPlayerBecomeNoblesse implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * This method initializes a new {@code OnPlayerBecomeNoblesse} event.<br>
+	 * It sets the specific {@code Player} associated with this event.
+	 * @param player The {@code Player} who has become a noblesse.
+	 */
 	public OnPlayerBecomeNoblesse(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

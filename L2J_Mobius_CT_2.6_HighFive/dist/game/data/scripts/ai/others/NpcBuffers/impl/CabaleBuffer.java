@@ -16,7 +16,6 @@
  */
 package ai.others.NpcBuffers.impl;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -29,7 +28,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Preacher of Doom and Orator of Revelations AI
+ * This class handles the artificial intelligence for the {@code Preacher of Doom} and {@code Orator of Revelations} NPCs.<br>
+ * It manages their specific behaviors and actions as a {@code Script}.
  * @author UnAfraid, malyelfik
  */
 public class CabaleBuffer extends Script
@@ -58,223 +58,241 @@ public class CabaleBuffer extends Script
 	private static final int PREACHER_FIGTER = 4361;
 	private static final int PREACHER_MAGE = 4362;
 	
+	/**
+	 * Private constructor for the {@code CabaleBuffer} class.<br>
+	 * This constructor initializes the required NPC IDs for first talk and spawning.<br>
+	 * It registers both the Orator and Preacher NPCs.
+	 */
 	private CabaleBuffer()
 	{
 		addFirstTalkId(SevenSigns.ORATOR_NPC_ID, SevenSigns.PREACHER_NPC_ID);
 		addSpawnId(SevenSigns.ORATOR_NPC_ID, SevenSigns.PREACHER_NPC_ID);
 	}
 	
+	/**
+	 * Handles the timer events of the {@code CabaleBuffer} NPCs.<br>
+	 * It runs the buff casting and the periodic shouts of the spawned NPC.
+	 * @param event The name of the timer event.
+	 * @param npc The {@code Npc} bound to the timer.
+	 * @param player The {@code Player} bound to the timer, or {@code null}.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CABAL_AI":
+			{
+				if ((npc == null) || !npc.isSpawned())
+				{
+					return;
+				}
+				
+				boolean isBuffAWinner = false;
+				boolean isBuffALoser = false;
+				
+				final int winningCabal = SevenSigns.getInstance().getCabalHighestScore();
+				int losingCabal = SevenSigns.CABAL_NULL;
+				if (winningCabal == SevenSigns.CABAL_DAWN)
+				{
+					losingCabal = SevenSigns.CABAL_DUSK;
+				}
+				else if (winningCabal == SevenSigns.CABAL_DUSK)
+				{
+					losingCabal = SevenSigns.CABAL_DAWN;
+				}
+				
+				for (Player nearbyPlayer : World.getVisibleObjects(npc, Player.class))
+				{
+					if ((nearbyPlayer == null) || nearbyPlayer.isInvul())
+					{
+						continue;
+					}
+					
+					final int playerCabal = SevenSigns.getInstance().getPlayerCabal(nearbyPlayer.getObjectId());
+					if ((playerCabal == winningCabal) && (playerCabal != SevenSigns.CABAL_NULL) && (npc.getId() == SevenSigns.ORATOR_NPC_ID))
+					{
+						if (!nearbyPlayer.isMageClass())
+						{
+							if (handleCast(npc, nearbyPlayer, ORATOR_FIGTER))
+							{
+								if (getAbnormalLevel(nearbyPlayer, ORATOR_FIGTER) == 2)
+								{
+									broadcastSay(npc, NpcStringId.S1_I_GIVE_YOU_THE_BLESSING_OF_PROPHECY, nearbyPlayer.getName(), 500);
+								}
+								else
+								{
+									broadcastSay(npc, NpcStringId.I_BESTOW_UPON_YOU_A_BLESSING, null, 1);
+								}
+								
+								isBuffAWinner = true;
+								continue;
+							}
+						}
+						else
+						{
+							if (handleCast(npc, nearbyPlayer, ORATOR_MAGE))
+							{
+								if (getAbnormalLevel(nearbyPlayer, ORATOR_MAGE) == 2)
+								{
+									broadcastSay(npc, NpcStringId.S1_I_BESTOW_UPON_YOU_THE_AUTHORITY_OF_THE_ABYSS, nearbyPlayer.getName(), 500);
+								}
+								else
+								{
+									broadcastSay(npc, NpcStringId.HERALD_OF_THE_NEW_ERA_OPEN_YOUR_EYES, null, 1);
+								}
+								
+								isBuffAWinner = true;
+								continue;
+							}
+						}
+					}
+					else if ((playerCabal == losingCabal) && (playerCabal != SevenSigns.CABAL_NULL) && (npc.getId() == SevenSigns.PREACHER_NPC_ID))
+					{
+						if (!nearbyPlayer.isMageClass())
+						{
+							if (handleCast(npc, nearbyPlayer, PREACHER_FIGTER))
+							{
+								if (getAbnormalLevel(nearbyPlayer, PREACHER_FIGTER) == 2)
+								{
+									broadcastSay(npc, NpcStringId.A_CURSE_UPON_YOU, nearbyPlayer.getName(), 500);
+								}
+								else
+								{
+									broadcastSay(npc, NpcStringId.YOU_DON_T_HAVE_ANY_HOPE_YOUR_END_HAS_COME, null, 1);
+								}
+								
+								isBuffALoser = true;
+								continue;
+							}
+						}
+						else
+						{
+							if (handleCast(npc, nearbyPlayer, PREACHER_MAGE))
+							{
+								if (getAbnormalLevel(nearbyPlayer, PREACHER_MAGE) == 2)
+								{
+									broadcastSay(npc, NpcStringId.S1_YOU_MIGHT_AS_WELL_GIVE_UP, nearbyPlayer.getName(), 500);
+								}
+								else
+								{
+									broadcastSay(npc, NpcStringId.S1_YOU_BRING_AN_ILL_WIND, nearbyPlayer.getName(), 1);
+								}
+								
+								isBuffALoser = true;
+								continue;
+							}
+						}
+					}
+					
+					if (isBuffAWinner && isBuffALoser)
+					{
+						break;
+					}
+				}
+				break;
+			}
+			case "TALK":
+			{
+				if ((npc != null) && !npc.isDecayed())
+				{
+					NpcStringId[] messages = ORATOR_MSG;
+					if (npc.getId() == SevenSigns.PREACHER_NPC_ID)
+					{
+						messages = PREACHER_MSG;
+					}
+					
+					broadcastSay(npc, getRandomEntry(messages), null, -1);
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method is triggered when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} containing the dialogue response, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the AI and talk tasks for the NPC.<br>
+	 * The tasks are scheduled to start after a delay.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		ThreadPool.schedule(new CabaleAI(npc), 3000);
-		ThreadPool.schedule(new Talk(npc), 60000);
+		startScriptTimer("CABAL_AI", 3000, 3000, npc);
+		startScriptTimer("TALK", 60000, 60000, npc);
 	}
 	
-	protected class Talk implements Runnable
+	/**
+	 * For each known player in range, cast either the positive or negative buff.<br>
+	 * The stats affected depend on the player type, either a fighter or a mystic.<br>
+	 * <br>
+	 * Curse of Destruction (Loser)<br>
+	 * - Fighters: -25% Accuracy, -25% Effect Resistance<br>
+	 * - Mystics: -25% Casting Speed, -25% Effect Resistance<br>
+	 * <br>
+	 * <br>
+	 * Blessing of Prophecy (Winner)<br>
+	 * - Fighters: +25% Max Load, +25% Effect Resistance<br>
+	 * - Mystics: +25% Magic Cancel Resist, +25% Effect Resistance<br>
+	 * @param npc
+	 * @param player
+	 * @param skillId
+	 * @return
+	 */
+	private boolean handleCast(Npc npc, Player player, int skillId)
 	{
-		private final Npc _npc;
-		
-		protected Talk(Npc npc)
+		if (player.isDead() || !player.isSpawned() || !npc.isInsideRadius3D(player, DISTANCE_TO_WATCH_OBJECT))
 		{
-			_npc = npc;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_npc != null) && !_npc.isDecayed())
-			{
-				NpcStringId[] messages = ORATOR_MSG;
-				if (_npc.getId() == SevenSigns.PREACHER_NPC_ID)
-				{
-					messages = PREACHER_MSG;
-				}
-				
-				broadcastSay(_npc, getRandomEntry(messages), null, -1);
-				ThreadPool.schedule(this, 60000);
-			}
-		}
-	}
-	
-	protected class CabaleAI implements Runnable
-	{
-		private final Npc _npc;
-		
-		protected CabaleAI(Npc npc)
-		{
-			_npc = npc;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_npc == null) || !_npc.isSpawned())
-			{
-				return;
-			}
-			
-			boolean isBuffAWinner = false;
-			boolean isBuffALoser = false;
-			
-			final int winningCabal = SevenSigns.getInstance().getCabalHighestScore();
-			int losingCabal = SevenSigns.CABAL_NULL;
-			if (winningCabal == SevenSigns.CABAL_DAWN)
-			{
-				losingCabal = SevenSigns.CABAL_DUSK;
-			}
-			else if (winningCabal == SevenSigns.CABAL_DUSK)
-			{
-				losingCabal = SevenSigns.CABAL_DAWN;
-			}
-			
-			for (Player player : World.getVisibleObjects(_npc, Player.class))
-			{
-				if ((player == null) || player.isInvul())
-				{
-					continue;
-				}
-				
-				final int playerCabal = SevenSigns.getInstance().getPlayerCabal(player.getObjectId());
-				if ((playerCabal == winningCabal) && (playerCabal != SevenSigns.CABAL_NULL) && (_npc.getId() == SevenSigns.ORATOR_NPC_ID))
-				{
-					if (!player.isMageClass())
-					{
-						if (handleCast(player, ORATOR_FIGTER))
-						{
-							if (getAbnormalLevel(player, ORATOR_FIGTER) == 2)
-							{
-								broadcastSay(_npc, NpcStringId.S1_I_GIVE_YOU_THE_BLESSING_OF_PROPHECY, player.getName(), 500);
-							}
-							else
-							{
-								broadcastSay(_npc, NpcStringId.I_BESTOW_UPON_YOU_A_BLESSING, null, 1);
-							}
-							
-							isBuffAWinner = true;
-							continue;
-						}
-					}
-					else
-					{
-						if (handleCast(player, ORATOR_MAGE))
-						{
-							if (getAbnormalLevel(player, ORATOR_MAGE) == 2)
-							{
-								broadcastSay(_npc, NpcStringId.S1_I_BESTOW_UPON_YOU_THE_AUTHORITY_OF_THE_ABYSS, player.getName(), 500);
-							}
-							else
-							{
-								broadcastSay(_npc, NpcStringId.HERALD_OF_THE_NEW_ERA_OPEN_YOUR_EYES, null, 1);
-							}
-							
-							isBuffAWinner = true;
-							continue;
-						}
-					}
-				}
-				else if ((playerCabal == losingCabal) && (playerCabal != SevenSigns.CABAL_NULL) && (_npc.getId() == SevenSigns.PREACHER_NPC_ID))
-				{
-					if (!player.isMageClass())
-					{
-						if (handleCast(player, PREACHER_FIGTER))
-						{
-							if (getAbnormalLevel(player, PREACHER_FIGTER) == 2)
-							{
-								broadcastSay(_npc, NpcStringId.A_CURSE_UPON_YOU, player.getName(), 500);
-							}
-							else
-							{
-								broadcastSay(_npc, NpcStringId.YOU_DON_T_HAVE_ANY_HOPE_YOUR_END_HAS_COME, null, 1);
-							}
-							
-							isBuffALoser = true;
-							continue;
-						}
-					}
-					else
-					{
-						if (handleCast(player, PREACHER_MAGE))
-						{
-							if (getAbnormalLevel(player, PREACHER_MAGE) == 2)
-							{
-								broadcastSay(_npc, NpcStringId.S1_YOU_MIGHT_AS_WELL_GIVE_UP, player.getName(), 500);
-							}
-							else
-							{
-								broadcastSay(_npc, NpcStringId.S1_YOU_BRING_AN_ILL_WIND, player.getName(), 1);
-							}
-							
-							isBuffALoser = true;
-							continue;
-						}
-					}
-				}
-				
-				if (isBuffAWinner && isBuffALoser)
-				{
-					break;
-				}
-			}
-			
-			ThreadPool.schedule(this, 3000);
-		}
-		
-		/**
-		 * For each known player in range, cast either the positive or negative buff.<br>
-		 * The stats affected depend on the player type, either a fighter or a mystic.<br>
-		 * <br>
-		 * Curse of Destruction (Loser)<br>
-		 * - Fighters: -25% Accuracy, -25% Effect Resistance<br>
-		 * - Mystics: -25% Casting Speed, -25% Effect Resistance<br>
-		 * <br>
-		 * <br>
-		 * Blessing of Prophecy (Winner)<br>
-		 * - Fighters: +25% Max Load, +25% Effect Resistance<br>
-		 * - Mystics: +25% Magic Cancel Resist, +25% Effect Resistance<br>
-		 * @param player
-		 * @param skillId
-		 * @return
-		 */
-		private boolean handleCast(Player player, int skillId)
-		{
-			if (player.isDead() || !player.isSpawned() || !_npc.isInsideRadius3D(player, DISTANCE_TO_WATCH_OBJECT))
-			{
-				return false;
-			}
-			
-			boolean doCast = false;
-			int skillLevel = 1;
-			
-			final int level = getAbnormalLevel(player, skillId);
-			if (level == 0)
-			{
-				doCast = true;
-			}
-			else if ((level == 1) && (getRandom(100) < 5))
-			{
-				doCast = true;
-				skillLevel = 2;
-			}
-			
-			if (doCast)
-			{
-				final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
-				_npc.setTarget(player);
-				_npc.doCast(skill);
-				return true;
-			}
-			
 			return false;
 		}
+		
+		boolean doCast = false;
+		int skillLevel = 1;
+		
+		final int level = getAbnormalLevel(player, skillId);
+		if (level == 0)
+		{
+			doCast = true;
+		}
+		else if ((level == 1) && (getRandom(100) < 5))
+		{
+			doCast = true;
+			skillLevel = 2;
+		}
+		
+		if (doCast)
+		{
+			final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
+			npc.setTarget(player);
+			npc.doCast(skill);
+			return true;
+		}
+		
+		return false;
 	}
 	
+	/**
+	 * Broadcasts a message from an {@code Npc} to all nearby players.<br>
+	 * It uses the provided {@code chance} to determine if the message should be sent.<br>
+	 * If {@code chance} is -1, the message is always broadcast.
+	 * @param npc The {@code Npc} that will send the message.
+	 * @param message The {@code NpcStringId} representing the text to display.
+	 * @param param An optional string parameter to include in the message.
+	 * @param chance A random value between 0 and 10000 used to trigger the broadcast.
+	 */
 	public void broadcastSay(Npc npc, NpcStringId message, String param, int chance)
 	{
 		if (chance == -1)
@@ -287,12 +305,26 @@ public class CabaleBuffer extends Script
 		}
 	}
 	
+	/**
+	 * Retrieves the abnormal level of a specific skill for a player.<br>
+	 * It checks if the player has the buff associated with {@code skillId}.<br>
+	 * If the buff exists, it returns the level from the {@code Skill} object.<br>
+	 * If no buff is found, it returns {@code 0}.
+	 * @param player The {@code Player} whose skills are being checked.
+	 * @param skillId The unique identifier for the skill.
+	 * @return The abnormal level of the skill or {@code 0} if not active.
+	 */
 	public int getAbnormalLevel(Player player, int skillId)
 	{
 		final BuffInfo info = player.getEffectList().getBuffInfoBySkillId(skillId);
 		return (info != null) ? info.getSkill().getAbnormalLevel() : 0;
 	}
 	
+	/**
+	 * This is the entry point for the {@code CabaleBuffer} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CabaleBuffer();

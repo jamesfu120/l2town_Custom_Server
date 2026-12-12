@@ -24,11 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Resist damage while immobile.
+ * Provides a damage resistance effect to the target.<br>
+ * This effect is only active while the character is in an {@code immobile} state.
  * @author Mobius
  */
 public class ImmobileDamageResist extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code ImmobileDamageResist} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ImmobileDamageResist(StatSet params)
 	{
 		super(params, Stat.IMMOBILE_DAMAGE_RESIST);

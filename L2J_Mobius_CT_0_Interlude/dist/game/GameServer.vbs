@@ -34,7 +34,7 @@ file.Close
 Set file = Nothing
 
 'Generate command.
-command = path & "java " & parameters & " -jar ../libs/GameServer.jar"
+command = path & "java --enable-native-access=ALL-UNNAMED " & parameters & " -jar ../libs/GameServer.jar"
 If window = 1 Then
 	command = "cmd /c start ""L2J Mobius - Game Server Console"" " & command
 End If

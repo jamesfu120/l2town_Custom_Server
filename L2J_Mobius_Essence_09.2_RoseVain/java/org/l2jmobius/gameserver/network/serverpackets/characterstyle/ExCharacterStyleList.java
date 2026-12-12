@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send a list of character styles to the client.<br>
+ * It contains various style categories and their associated items for display.
  * @author Brado
  */
 public class ExCharacterStyleList extends ServerPacket
@@ -42,6 +44,15 @@ public class ExCharacterStyleList extends ServerPacket
 	private final Map<Integer, Integer> _activeStyles;
 	private final ItemHolder _swapCost;
 	
+	/**
+	 * Creates a new {@code ExCharacterStyleList} packet.<br>
+	 * This constructor initializes the style category, cost, and various style lists.
+	 * @param type The {@code CharacterStyleCategoryType} for this list.
+	 * @param swapCost The {@code ItemHolder} required to swap styles.
+	 * @param styles A {@code List} of all unlocked style IDs.
+	 * @param favoriteStyles A {@code List} of the user's favorite style IDs.
+	 * @param activeStyles A {@code Map} containing currently active style IDs and their values.
+	 */
 	public ExCharacterStyleList(CharacterStyleCategoryType type, ItemHolder swapCost, List<Integer> styles, List<Integer> favoriteStyles, Map<Integer, Integer> activeStyles)
 	{
 		_type = type;

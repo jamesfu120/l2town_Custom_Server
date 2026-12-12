@@ -33,8 +33,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Sub-class skills validator.<br>
- * TODO: Rewrite.
+ * Validates whether a player is permitted to use specific skills based on their sub-class.<br>
+ * This {@code ClassName} ensures that skill usage aligns with the correct character progression.
  * @author DS
  */
 public class SubClassSkills extends Script
@@ -49,20 +49,10 @@ public class SubClassSkills extends Script
 	};
 	private static final int[][] _certSkillsByLevel =
 	{
-		{
-			631, 632, 633, 634
-		},
-		{
-			631, 632, 633, 634
-		},
-		{
-			637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 650,
-			651, 652, 653, 654, 655, 799, 800, 801, 802, 803, 804, 1489, 1490,
-			1491
-		},
-		{
-			656, 657, 658, 659, 660, 661, 662
-		}
+		{ 631, 632, 633, 634 },
+		{ 631, 632, 633, 634 },
+		{ 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 650, 651, 652, 653, 654, 655, 799, 800, 801, 802, 803, 804, 1489, 1490, 1491 },
+		{ 656, 657, 658, 659, 660, 661, 662 }
 	};
 	
 	private static final int[] _allCertItemIds =
@@ -87,11 +77,22 @@ public class SubClassSkills extends Script
 		"ClassAbility80-"
 	};
 	
+	/**
+	 * Initializes the {@code SubClassSkills} script.<br>
+	 * This constructor enables the world entry listener.
+	 */
 	private SubClassSkills()
 	{
 		setOnEnterWorld(true);
 	}
 	
+	/**
+	 * Validates the player's skills and items when they enter the world.<br>
+	 * This method checks if the player meets the required certification criteria.<br>
+	 * It logs illegal actions to the {@code PunishmentManager} based on configuration settings.<br>
+	 * If enabled, it can also remove invalid skills from the {@code Player}.
+	 * @param player The {@code Player} object to validate.
+	 */
 	@Override
 	public void onEnterWorld(Player player)
 	{
@@ -119,8 +120,9 @@ public class SubClassSkills extends Script
 			return;
 		}
 		
-		final int[][] cSkills = new int[certSkills.size()][2]; // skillId/skillLevel
-		for (int i = certSkills.size(); --i >= 0;)
+		final int certSkillSize = certSkills.size();
+		final int[][] cSkills = new int[certSkillSize][2]; // skillId/skillLevel
+		for (int i = certSkillSize; --i >= 0;)
 		{
 			final Skill skill = certSkills.get(i);
 			cSkills[i][0] = skill.getId();
@@ -128,8 +130,9 @@ public class SubClassSkills extends Script
 		}
 		
 		final List<Item> certItems = getCertItems(player);
-		final int[][] cItems = new int[certItems.size()][2]; // objectId/number
-		for (int i = certItems.size(); --i >= 0;)
+		final int certItemSize = certItems.size();
+		final int[][] cItems = new int[certItemSize][2]; // objectId/number
+		for (int i = certItemSize; --i >= 0;)
 		{
 			final Item item = certItems.get(i);
 			cItems[i][0] = item.getObjectId();
@@ -303,6 +306,13 @@ public class SubClassSkills extends Script
 		}
 	}
 	
+	/**
+	 * Retrieves a list of certification skills for a specific player.<br>
+	 * This method filters all skills owned by the {@code Player}.<br>
+	 * It only includes skills that match the predefined certification IDs.
+	 * @param player The {@code Player} object to check for skills.
+	 * @return A {@code List} of {@code Skill} objects belonging to the player.
+	 */
 	private List<Skill> getCertSkills(Player player)
 	{
 		final List<Skill> tmp = new ArrayList<>();
@@ -317,6 +327,13 @@ public class SubClassSkills extends Script
 		return tmp;
 	}
 	
+	/**
+	 * Retrieves a list of certification items from the player's inventory.<br>
+	 * It checks every {@code Item} in the inventory against the predefined certificate IDs.<br>
+	 * Only non-null items that match the required IDs are included.
+	 * @param player The {@code Player} whose inventory will be checked.
+	 * @return A {@code List} of {@code Item} objects found in the inventory.
+	 */
 	private List<Item> getCertItems(Player player)
 	{
 		final List<Item> tmp = new ArrayList<>();
@@ -331,6 +348,11 @@ public class SubClassSkills extends Script
 		return tmp;
 	}
 	
+	/**
+	 * This is the entry point for the {@code SubClassSkills} class.<br>
+	 * It initializes a new instance of the validator.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new SubClassSkills();

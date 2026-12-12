@@ -65,7 +65,7 @@ import org.l2jmobius.gameserver.managers.ItemManager;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerItemUnequip;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillConditionScope;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
@@ -73,8 +73,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoEquipSlot;
 import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
 
 /**
- * This class manages inventory
- * @version $Revision: 1.13.2.9.2.12 $ $Date: 2005/03/29 23:15:15 $ rewritten 23.2.2006 by Advi
+ * This class manages the inventory system for entities.<br>
+ * It handles the storage, organization, and manipulation of {@code Item} instances within a container.
  */
 public abstract class Inventory extends ItemContainer
 {
@@ -324,12 +324,13 @@ public abstract class Inventory extends ItemContainer
 		@Override
 		public void notifyUnequiped(int slot, Item item, Inventory inventory)
 		{
-			if (!inventory.getOwner().isPlayable())
+			final Creature owner = inventory.getOwner();
+			if (!owner.isPlayable())
 			{
 				return;
 			}
 			
-			final Playable playable = inventory.getOwner().asPlayable();
+			final Playable playable = owner.asPlayable();
 			final ItemTemplate it = item.getTemplate();
 			final Map<Integer, Skill> addedSkills = new HashMap<>(1);
 			final Map<Integer, Skill> removedSkills = new HashMap<>(1);
@@ -341,6 +342,9 @@ public abstract class Inventory extends ItemContainer
 			{
 				item.getAugmentation().removeBonus(playable);
 			}
+			
+			// Recalculate all stats
+			playable.getStat().recalculateStats(true);
 			
 			// Clear enchant bonus
 			item.clearEnchantStats();
@@ -357,9 +361,10 @@ public abstract class Inventory extends ItemContainer
 					final List<ItemSkillHolder> onEnchantSkills = it.getSkills(ItemSkillType.ON_ENCHANT);
 					if (onEnchantSkills != null)
 					{
+						final int itemEnchantLevel = item.getEnchantLevel();
 						for (ItemSkillHolder holder : onEnchantSkills)
 						{
-							if (item.getEnchantLevel() < holder.getValue())
+							if (itemEnchantLevel < holder.getValue())
 							{
 								continue;
 							}
@@ -431,7 +436,7 @@ public abstract class Inventory extends ItemContainer
 							
 							if (skill.isActive() && !playable.hasSkillReuse(skill.getReuseHashCode()))
 							{
-								final int equipDelay = item.getEquipReuseDelay();
+								final int equipDelay = itm.getEquipReuseDelay();
 								if (equipDelay > 0)
 								{
 									playable.addTimeStamp(skill, equipDelay);
@@ -450,13 +455,14 @@ public abstract class Inventory extends ItemContainer
 			// Must check all equipped items for enchant conditions.
 			for (Item equipped : inventory.getPaperdollItems())
 			{
-				if (!equipped.getTemplate().hasSkills())
+				final ItemTemplate equippedTemplate = equipped.getTemplate();
+				if (!equippedTemplate.hasSkills())
 				{
 					continue;
 				}
 				
-				final List<ItemSkillHolder> otherEnchantSkills = equipped.getTemplate().getSkills(ItemSkillType.ON_ENCHANT);
-				final List<ItemSkillHolder> otherBlessingSkills = equipped.getTemplate().getSkills(ItemSkillType.ON_BLESSING);
+				final List<ItemSkillHolder> otherEnchantSkills = equippedTemplate.getSkills(ItemSkillType.ON_ENCHANT);
+				final List<ItemSkillHolder> otherBlessingSkills = equippedTemplate.getSkills(ItemSkillType.ON_BLESSING);
 				if ((otherEnchantSkills == null) && (otherBlessingSkills == null))
 				{
 					continue;
@@ -541,12 +547,6 @@ public abstract class Inventory extends ItemContainer
 				}
 			}
 			
-			// Recalculate all stats
-			playable.getStat().recalculateStats(true);
-			
-			// Recalculate all stats
-			playable.getStat().recalculateStats(true);
-			
 			if (updateTimestamp && playable.isPlayer())
 			{
 				playable.sendPacket(new SkillCoolTime(playable.asPlayer()));
@@ -561,12 +561,13 @@ public abstract class Inventory extends ItemContainer
 		@Override
 		public void notifyEquiped(int slot, Item item, Inventory inventory)
 		{
-			if (!inventory.getOwner().isPlayable())
+			final Creature owner = inventory.getOwner();
+			if (!owner.isPlayable())
 			{
 				return;
 			}
 			
-			final Playable playable = inventory.getOwner().asPlayable();
+			final Playable playable = owner.asPlayable();
 			final Map<Integer, Skill> addedSkills = new HashMap<>(1);
 			boolean updateTimestamp = false;
 			
@@ -576,15 +577,19 @@ public abstract class Inventory extends ItemContainer
 				item.getAugmentation().applyBonus(playable);
 			}
 			
+			// Recalculate all stats
+			playable.getStat().recalculateStats(true);
+			
 			// Apply enchant stats
 			item.applyEnchantStats();
 			
 			// Apply SA skill
 			item.applySpecialAbilities();
 			
-			if (item.getTemplate().hasSkills())
+			final ItemTemplate it = item.getTemplate();
+			if (it.hasSkills())
 			{
-				final List<ItemSkillHolder> onEnchantSkills = item.getTemplate().getSkills(ItemSkillType.ON_ENCHANT);
+				final List<ItemSkillHolder> onEnchantSkills = it.getSkills(ItemSkillType.ON_ENCHANT);
 				if (onEnchantSkills != null)
 				{
 					for (ItemSkillHolder holder : onEnchantSkills)
@@ -740,13 +745,14 @@ public abstract class Inventory extends ItemContainer
 			// Must check all equipped items for enchant conditions.
 			for (Item equipped : inventory.getPaperdollItems())
 			{
-				if (!equipped.getTemplate().hasSkills())
+				final ItemTemplate equippedTemplate = equipped.getTemplate();
+				if (!equippedTemplate.hasSkills())
 				{
 					continue;
 				}
 				
-				final List<ItemSkillHolder> otherEnchantSkills = equipped.getTemplate().getSkills(ItemSkillType.ON_ENCHANT);
-				final List<ItemSkillHolder> otherBlessingSkills = equipped.getTemplate().getSkills(ItemSkillType.ON_BLESSING);
+				final List<ItemSkillHolder> otherEnchantSkills = equippedTemplate.getSkills(ItemSkillType.ON_ENCHANT);
+				final List<ItemSkillHolder> otherBlessingSkills = equippedTemplate.getSkills(ItemSkillType.ON_BLESSING);
 				if ((otherEnchantSkills == null) && (otherBlessingSkills == null))
 				{
 					continue;
@@ -1254,7 +1260,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Constructor of the inventory
+	 * Initializes a new instance of the {@code Inventory} class.<br>
+	 * Sets up the internal paperdoll slots and listener lists.<br>
+	 * Registers specific listeners if the inventory belongs to a {@code Player}.
 	 */
 	protected Inventory()
 	{
@@ -1284,8 +1292,9 @@ public abstract class Inventory extends ItemContainer
 	protected abstract ItemLocation getEquipLocation();
 	
 	/**
-	 * Returns the instance of new ChangeRecorder
-	 * @return ChangeRecorder
+	 * Creates a new instance of {@code ChangeRecorder}.<br>
+	 * This recorder is linked to the current inventory.
+	 * @return A new {@code ChangeRecorder} object.
 	 */
 	private ChangeRecorder newRecorder()
 	{
@@ -1293,12 +1302,14 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Drop item from inventory and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be dropped
-	 * @param actor : Player Player requesting the item drop
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an {@code Item} from the container and drops it into the world.<br>
+	 * The method updates the owner, location, and database status of the item.<br>
+	 * It returns the modified {@code Item} or {@code null} if the item is not found.
+	 * @param process The type of process used to handle the item drop.
+	 * @param item The {@code Item} instance to be removed from the container.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the operation.
+	 * @return The dropped {@code Item} or {@code null}.
 	 */
 	public Item dropItem(ItemProcessType process, Item item, Player actor, Object reference)
 	{
@@ -1327,13 +1338,15 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Drop item from inventory by using its <b>objectID</b> and updates database
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Instance identifier of the item to be dropped
-	 * @param count : int Quantity of items to be dropped
-	 * @param actor : Player Player requesting the item drop
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Drops a specific quantity of an item from the container.<br>
+	 * This method finds the item by its {@code objectId}.<br>
+	 * It handles both partial and full item drops based on the provided {@code count}.
+	 * @param process The type of process used for the drop operation.
+	 * @param objectId The unique identifier of the item to drop.
+	 * @param count The amount of the item to remove from the container.
+	 * @param actor The player performing the action.
+	 * @param reference An optional object used as a context reference for the operation.
+	 * @return The {@code Item} that was dropped, or {@code null} if the item was not found.
 	 */
 	public Item dropItem(ItemProcessType process, int objectId, long count, Player actor, Object reference)
 	{
@@ -1369,8 +1382,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Adds item to inventory for further adjustments and Equip it if necessary (itemlocation defined)
-	 * @param item : Item to be added from inventory
+	 * Adds an {@code Item} to the container.<br>
+	 * If the item is already equipped, it calls {@code equipItem}.
+	 * @param item The {@code Item} to be added.
 	 */
 	@Override
 	protected void addItem(Item item)
@@ -1383,8 +1397,11 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Removes item from inventory for further adjustments.
-	 * @param item : Item to be removed from inventory
+	 * Removes an {@code Item} from the container.<br>
+	 * This method checks if the item is currently equipped and unequips it first.<br>
+	 * It then calls the parent class to perform the removal.
+	 * @param item The {@code Item} to be removed.
+	 * @return {@code true} if the item was successfully removed, or {@code false} otherwise.
 	 */
 	@Override
 	protected boolean removeItem(Item item)
@@ -1402,8 +1419,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * @param slot the slot.
-	 * @return the item in the paperdoll slot
+	 * Retrieves the {@code Item} located at a specific paperdoll slot.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return The {@code Item} in the specified slot, or {@code null} if empty.
 	 */
 	public Item getPaperdollItem(int slot)
 	{
@@ -1411,19 +1429,35 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * @param slot the slot.
-	 * @return {@code true} if specified paperdoll slot is empty, {@code false} otherwise
+	 * Checks if a specific paperdoll slot is currently empty.<br>
+	 * It returns {@code true} if the slot contains no item.<br>
+	 * It returns {@code false} if an item is equipped in that slot.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return {@code true} if the slot is empty, otherwise {@code false}.
 	 */
 	public boolean isPaperdollSlotEmpty(int slot)
 	{
 		return _paperdoll[slot] == null;
 	}
 	
+	/**
+	 * Checks if a specific paperdoll slot contains an item.<br>
+	 * Returns {@code true} if the slot is not empty.<br>
+	 * Returns {@code false} if the slot is empty.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return {@code true} if there is an item in the slot, {@code false} otherwise.
+	 */
 	public boolean isPaperdollSlotNotEmpty(int slot)
 	{
 		return _paperdoll[slot] != null;
 	}
 	
+	/**
+	 * Checks if a specific item is currently equipped on the paperdoll.<br>
+	 * It searches through all equipped items to find a match for the given ID.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item is equipped, otherwise {@code false}.
+	 */
 	public boolean isItemEquipped(int itemId)
 	{
 		for (Item item : _paperdoll)
@@ -1437,6 +1471,12 @@ public abstract class Inventory extends ItemContainer
 		return false;
 	}
 	
+	/**
+	 * Retrieves the paperdoll slot index for a specific body part.<br>
+	 * This method maps a {@code BodyPart} to its corresponding integer position.
+	 * @param bodyPart The {@code BodyPart} to look up.
+	 * @return The integer index of the slot, or -1 if the provided {@code bodyPart} is {@code null}.
+	 */
 	public static int getPaperdollIndex(BodyPart bodyPart)
 	{
 		if (bodyPart == null)
@@ -1448,9 +1488,11 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Gets the paperdoll item in the specified body part slot.
-	 * @param bodyPart the body part
-	 * @return the paperdoll item, or {@code null} if none is equipped
+	 * Retrieves the {@code Item} currently equipped on a specific body part.<br>
+	 * This method finds the correct slot index based on the provided {@code BodyPart}.<br>
+	 * It returns {@code null} if no item is found or the part is invalid.
+	 * @param bodyPart The {@code BodyPart} to check for an equipped item.
+	 * @return The {@code Item} object located in that slot, or {@code null} if empty.
 	 */
 	public Item getPaperdollItemByBodyPart(BodyPart bodyPart)
 	{
@@ -1464,9 +1506,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Returns the first paperdoll item with the specific id
-	 * @param itemId the item id
-	 * @return Item
+	 * Finds an {@code Item} in the paperdoll based on its unique ID.<br>
+	 * This method searches through all equipped slots to find a match.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @return The matching {@code Item} object, or {@code null} if no match is found.
 	 */
 	public Item getPaperdollItemByItemId(int itemId)
 	{
@@ -1483,9 +1526,12 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Returns the ID of the item in the paperdoll slot
-	 * @param slot : int designating the slot
-	 * @return int designating the ID of the item
+	 * Retrieves the unique identifier for an item in a specific paperdoll slot.<br>
+	 * This method checks if the slot contains an item first.<br>
+	 * If transmog is enabled, it returns the transmog ID if one exists.<br>
+	 * It returns 0 if the slot is empty.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return The item ID or transmog ID, or 0 if no item is present.
 	 */
 	public int getPaperdollItemId(int slot)
 	{
@@ -1508,9 +1554,12 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Returns the ID of the item in the paperdoll slot
-	 * @param slot : int designating the slot
-	 * @return int designating the ID of the item
+	 * Retrieves the display ID of the item in a specific paperdoll slot.<br>
+	 * This method checks if transmog is enabled and returns the transmog ID if available.<br>
+	 * If no transmog is active, it returns the standard display ID of the item.<br>
+	 * It returns 0 if the slot is empty.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return The display ID of the item or 0 if the slot is empty.
 	 */
 	public int getPaperdollItemDisplayId(int slot)
 	{
@@ -1533,9 +1582,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Returns the visual id of the item in the paperdoll slot
-	 * @param slot : int designating the slot
-	 * @return int designating the ID of the item
+	 * Retrieves the visual ID of the item in a specific paperdoll slot.<br>
+	 * It returns {@code 0} if the slot is empty.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return The visual ID of the item or {@code 0}.
 	 */
 	public int getPaperdollItemVisualId(int slot)
 	{
@@ -1543,16 +1593,25 @@ public abstract class Inventory extends ItemContainer
 		return (item != null) ? item.getVisualId() : 0;
 	}
 	
-	public VariationInstance getPaperdollAugmentation(int slot)
+	/**
+	 * Retrieves the augmentation for an item in a specific paperdoll slot.<br>
+	 * This method checks if an item exists at the given {@code slot}.<br>
+	 * If the item is found, it returns its associated {@code AugmentationInstance}.<br>
+	 * It returns {@code null} if no item is equipped in that slot.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return The {@code AugmentationInstance} of the augmentation or {@code null}.
+	 */
+	public AugmentationInstance getPaperdollAugmentation(int slot)
 	{
 		final Item item = _paperdoll[slot];
 		return (item != null) ? item.getAugmentation() : null;
 	}
 	
 	/**
-	 * Returns the objectID associated to the item in the paperdoll slot
-	 * @param slot : int pointing out the slot
-	 * @return int designating the objectID
+	 * Retrieves the object ID of the item in a specific paperdoll slot.<br>
+	 * It returns {@code 0} if the slot is empty.
+	 * @param slot The index of the paperdoll slot to check.
+	 * @return The unique object ID of the item, or {@code 0} if no item exists.
 	 */
 	public int getPaperdollObjectId(int slot)
 	{
@@ -1561,8 +1620,19 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Adds new inventory's paperdoll listener.
-	 * @param listener the new listener
+	 * Re-checks the armor sets of an equipped item, so the set skills that depend on the enchant level apply without a re-equip.
+	 * @param item The equipped {@code Item} whose enchant level changed.
+	 */
+	public void refreshArmorSets(Item item)
+	{
+		ArmorSetListener.getInstance().notifyEquiped(item.getLocationSlot(), item, this);
+	}
+	
+	/**
+	 * Registers a new listener for paperdoll events.<br>
+	 * This method adds the provided {@code PaperdollListener} to the internal list of listeners.<br>
+	 * It ensures that the same listener is not added more than once.
+	 * @param listener The {@code PaperdollListener} to be registered.
 	 */
 	public synchronized void addPaperdollListener(PaperdollListener listener)
 	{
@@ -1573,8 +1643,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Removes a paperdoll listener.
-	 * @param listener the listener to be deleted
+	 * Removes a specific listener from the paperdoll event system.<br>
+	 * This method ensures that the provided {@code PaperdollListener} no longer receives updates.
+	 * @param listener The {@code PaperdollListener} instance to remove.
 	 */
 	public synchronized void removePaperdollListener(PaperdollListener listener)
 	{
@@ -1582,11 +1653,12 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Equips an item in the given slot of the paperdoll.<br>
-	 * <u><i>Remark :</i></u> The item <b>must be</b> in the inventory already.
-	 * @param slot : int pointing out the slot of the paperdoll
-	 * @param item : Item pointing out the item to add in slot
-	 * @return Item designating the item placed in the slot before
+	 * Sets an {@code Item} in a specific paperdoll slot.<br>
+	 * This method replaces the existing item with a new one if provided.<br>
+	 * It updates the character's stats and notifies all registered listeners.
+	 * @param slot The index of the paperdoll slot to modify.
+	 * @param item The {@code Item} to place in the slot, or {@code null} to remove it.
+	 * @return The {@code Item} that was previously in the slot before this operation.
 	 */
 	public synchronized Item setPaperdollItem(int slot, Item item)
 	{
@@ -1594,9 +1666,10 @@ public abstract class Inventory extends ItemContainer
 		final Item old = _paperdoll[slot];
 		if (old != item)
 		{
+			final boolean isPlayer = owner.isPlayer();
 			if (old != null)
 			{
-				if (owner.isPlayer())
+				if (isPlayer)
 				{
 					owner.asPlayer().getCombatPower().removeItemCombatPower(old);
 				}
@@ -1635,7 +1708,7 @@ public abstract class Inventory extends ItemContainer
 				old.updateDatabase();
 				
 				// Remove agathion skills.
-				if ((slot >= PAPERDOLL_AGATHION1) && (slot <= PAPERDOLL_AGATHION5) && owner.isPlayer())
+				if ((slot >= PAPERDOLL_AGATHION1) && (slot <= PAPERDOLL_AGATHION5) && isPlayer)
 				{
 					final AgathionSkillHolder agathionSkills = AgathionData.getInstance().getSkills(old.getId());
 					if (agathionSkills != null)
@@ -1665,7 +1738,7 @@ public abstract class Inventory extends ItemContainer
 			// Add new item in slot of paperdoll.
 			if (item != null)
 			{
-				if (owner.isPlayer())
+				if (isPlayer)
 				{
 					owner.asPlayer().getCombatPower().addItemCombatPower(item);
 				}
@@ -1692,7 +1765,7 @@ public abstract class Inventory extends ItemContainer
 				item.updateDatabase();
 				
 				// Add agathion skills.
-				if ((slot >= PAPERDOLL_AGATHION1) && (slot <= PAPERDOLL_AGATHION5) && owner.isPlayer())
+				if ((slot >= PAPERDOLL_AGATHION1) && (slot <= PAPERDOLL_AGATHION5) && isPlayer)
 				{
 					final AgathionSkillHolder agathionSkills = AgathionData.getInstance().getSkills(item.getId());
 					if (agathionSkills != null)
@@ -1733,9 +1806,10 @@ public abstract class Inventory extends ItemContainer
 			}
 			
 			_paperdollCache.clearCachedStats();
-			owner.getStat().recalculateStats(!owner.isPlayer());
+			final boolean ownerIsPlayer = owner.isPlayer();
+			owner.getStat().recalculateStats(!ownerIsPlayer);
 			
-			if (owner.isPlayer())
+			if (ownerIsPlayer)
 			{
 				owner.sendPacket(new ExUserInfoEquipSlot(owner.asPlayer()));
 			}
@@ -1747,18 +1821,19 @@ public abstract class Inventory extends ItemContainer
 			{
 				// Proper talisman display on login.
 				final Player player = owner.asPlayer();
+				final ItemTemplate oldTemplate = old.getTemplate();
 				if ((slot == PAPERDOLL_RBRACELET) && !player.hasEnteredWorld())
 				{
-					for (ItemSkillHolder skill : old.getTemplate().getAllSkills())
+					for (ItemSkillHolder skill : oldTemplate.getAllSkills())
 					{
 						player.addSkill(skill.getSkill(), false);
 					}
 				}
 				
 				// Notify to scripts.
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_UNEQUIP, old.getTemplate()))
+				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_UNEQUIP, oldTemplate))
 				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemUnequip(player, old), old.getTemplate());
+					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemUnequip(player, old), oldTemplate);
 				}
 			}
 		}
@@ -1767,7 +1842,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * @return the mask of wore item
+	 * Retrieves the current mask being worn by the entity.<br>
+	 * This returns the unique identifier for the mask item.
+	 * @return The {@code int} ID of the worn mask.
 	 */
 	public int getWearedMask()
 	{
@@ -1775,10 +1852,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Unequips item in body slot and returns alterations.<br>
-	 * <b>If you do not need return value use {@link Inventory#unEquipItemInBodySlot(BodyPart)} instead</b>
-	 * @param bodyPart : the body part enum
-	 * @return List<Item> : List of changes
+	 * Removes an item from a specific body slot and records the changes.<br>
+	 * This method handles the unequip logic and returns all affected items.
+	 * @param bodyPart The {@code BodyPart} where the item is currently equipped.
+	 * @return A {@code Collection} of {@code Item} objects that were changed during this process.
 	 */
 	public Collection<Item> unEquipItemInBodySlotAndRecord(BodyPart bodyPart)
 	{
@@ -1796,9 +1873,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Sets item in slot of the paperdoll to null value
-	 * @param pdollSlot : int designating the slot
-	 * @return Item designating the item in slot before change
+	 * Removes the item from a specific paperdoll slot.<br>
+	 * This method sets the item in the given slot to {@code null}.
+	 * @param pdollSlot The index of the paperdoll slot to clear.
+	 * @return The {@code Item} that was removed from the slot, or {@code null} if the slot was already empty.
 	 */
 	public Item unEquipItemInSlot(int pdollSlot)
 	{
@@ -1806,10 +1884,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Unequips item in slot and returns alterations<br>
-	 * <b>If you do not need return value use {@link Inventory#unEquipItemInSlot(int)} instead</b>
-	 * @param slot : int designating the slot
-	 * @return List<Item> : List of items altered
+	 * Removes an item from a specific slot and records the change.<br>
+	 * This method also refreshes expertise penalties if the owner is a {@code Player}.
+	 * @param slot The index of the paperdoll slot to clear.
+	 * @return A {@code Collection} of {@code Item} objects that were changed during this operation.
 	 */
 	public Collection<Item> unEquipItemInSlotAndRecord(int slot)
 	{
@@ -1827,9 +1905,11 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Unequips item in body slot
-	 * @param bodyPart the body part enum
-	 * @return {@link Item} designating the item placed in the slot
+	 * Removes an item from a specific body part slot.<br>
+	 * This method handles special logic for {@code BodyPart.HAIRALL}.<br>
+	 * It also refreshes expertise penalties if the owner is a {@code Player}.
+	 * @param bodyPart The {@code BodyPart} to remove the item from.
+	 * @return The {@code Item} that was removed, or {@code null} if no item existed.
 	 */
 	public Item unEquipItemInBodySlot(BodyPart bodyPart)
 	{
@@ -1849,10 +1929,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Equips item and returns list of alterations<br>
-	 * <b>If you don't need return value use {@link Inventory#equipItem(Item)} instead</b>
-	 * @param item : Item corresponding to the item
-	 * @return List<Item> : List of alterations
+	 * Equips a specific item and records all resulting changes.<br>
+	 * This method handles the equipment logic and returns a list of modified items.
+	 * @param item The {@code Item} to be equipped.
+	 * @return A {@code Collection} of {@code Item} objects that were changed during the process.
 	 */
 	public Collection<Item> equipItemAndRecord(Item item)
 	{
@@ -1870,19 +1950,23 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Equips item in slot of paperdoll.
-	 * @param item : Item designating the item and slot used.
+	 * Equips the specified {@code Item} to the owner's paperdoll.<br>
+	 * This method validates if the player can wear the item based on specific rules.<br>
+	 * It handles special logic for weapons, arrows, and formal wear.<br>
+	 * The item is placed into the correct slot based on its body part.
+	 * @param item The {@code Item} to be equipped.
 	 */
 	public void equipItem(Item item)
 	{
-		if (getOwner().isPlayer())
+		final Creature owner = getOwner();
+		if (owner.isPlayer())
 		{
-			if (getOwner().asPlayer().isInStoreMode())
+			final Player player = owner.asPlayer();
+			if (player.isInStoreMode())
 			{
 				return;
 			}
 			
-			final Player player = getOwner().asPlayer();
 			if (!player.isGM() && !player.isHero() && item.isHeroItem())
 			{
 				return;
@@ -2133,7 +2217,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Refresh the weight of equipment loaded
+	 * Recalculates the total weight of all items in this container.<br>
+	 * It iterates through every {@code Item} and multiplies its template weight by its count.<br>
+	 * The final value is stored in {@code _totalWeight} as an integer.
 	 */
 	@Override
 	protected void refreshWeight()
@@ -2151,7 +2237,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * @return the totalWeight.
+	 * Calculates the total weight of all items in this container.<br>
+	 * This value is used to determine if a player can carry more items.
+	 * @return The current total weight as an {@code int}.
 	 */
 	public int getTotalWeight()
 	{
@@ -2159,11 +2247,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Reduce the arrow number of the Creature.<br>
-	 * <br>
-	 * <b><u>Overridden in</u>:</b>
-	 * <li>Player</li><br>
-	 * @param type
+	 * Reduces the count of a specific ammunition type.<br>
+	 * This method currently performs no action.
+	 * @param type The {@code EtcItemType} of the ammunition to reduce.
 	 */
 	public void reduceAmmunitionCount(EtcItemType type)
 	{
@@ -2171,9 +2257,11 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Return the Item of the arrows needed for this bow.
-	 * @param bow : Item designating the bow
-	 * @return Item pointing out arrows for bow
+	 * Finds an arrow in the inventory that matches the bow's crystal type.<br>
+	 * This method searches for an {@code EtcItem} of type {@code ARROW}.<br>
+	 * It ensures the arrow's crystal type matches the provided bow template.
+	 * @param bow The {@code ItemTemplate} of the bow to match against.
+	 * @return The matching {@code Item} if found, or {@code null} if no match exists.
 	 */
 	public Item findArrowForBow(ItemTemplate bow)
 	{
@@ -2197,9 +2285,11 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Return the Item of the bolts needed for this crossbow.
-	 * @param crossbow : Item designating the crossbow
-	 * @return Item pointing out bolts for crossbow
+	 * Searches for a specific bolt in the inventory.<br>
+	 * The bolt must match the crystal type of the provided {@code crossbow}.<br>
+	 * It returns the first matching {@code EtcItem} found.
+	 * @param crossbow The {@code ItemTemplate} used to determine the required crystal type.
+	 * @return The matching {@code Item} or {@code null} if no bolt is found.
 	 */
 	public Item findBoltForCrossBow(ItemTemplate crossbow)
 	{
@@ -2218,9 +2308,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Return the Item of the bolts needed for these pistols.
-	 * @param pistols : Item designating the pistols
-	 * @return Item pointing out elemental orb for pistols
+	 * Finds an elemental orb that matches the crystal type of the provided pistols.<br>
+	 * It searches through the current items for a matching {@code EtcItemType.ELEMENTAL_ORB}.
+	 * @param pistols The {@code ItemTemplate} used to determine the required crystal type.
+	 * @return The matching {@code Item} if found, or {@code null} otherwise.
 	 */
 	public Item findElementalOrbForPistols(ItemTemplate pistols)
 	{
@@ -2239,7 +2330,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Get back items in inventory from database
+	 * Restores the items for the owner from the database.<br>
+	 * This method fetches all items belonging to the owner and adds them back to the container.<br>
+	 * It handles stackable items by merging quantities where applicable.<br>
+	 * The weight of the container is updated after the restoration process.
 	 */
 	@Override
 	public void restore()
@@ -2293,20 +2387,33 @@ public abstract class Inventory extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of talisman slots available to the owner.<br>
+	 * This value is fetched from the player's statistics.
+	 * @return The number of talisman slots as an {@code int}.
+	 */
 	public int getTalismanSlots()
 	{
 		return getOwner().asPlayer().getStat().getTalismanSlots();
 	}
 	
+	/**
+	 * Equips a talisman to the player's paperdoll.<br>
+	 * This method checks for available talisman slots and places the {@code item}.<br>
+	 * It overwrites existing items of the same type if necessary.<br>
+	 * If no free slots are found, it replaces the first available slot.
+	 * @param item The {@code Item} to be equipped.
+	 */
 	private void equipTalisman(Item item)
 	{
-		if (getTalismanSlots() == 0)
+		final int talismanSlots = getTalismanSlots();
+		if (talismanSlots == 0)
 		{
 			return;
 		}
 		
 		// Find same (or incompatible) talisman type.
-		for (int i = PAPERDOLL_DECO1; i < (PAPERDOLL_DECO1 + getTalismanSlots()); i++)
+		for (int i = PAPERDOLL_DECO1; i < (PAPERDOLL_DECO1 + talismanSlots); i++)
 		{
 			if ((_paperdoll[i] != null) && (getPaperdollItemId(i) == item.getId()))
 			{
@@ -2317,7 +2424,7 @@ public abstract class Inventory extends ItemContainer
 		}
 		
 		// no free slot found - put on first free
-		for (int i = PAPERDOLL_DECO1; i < (PAPERDOLL_DECO1 + getTalismanSlots()); i++)
+		for (int i = PAPERDOLL_DECO1; i < (PAPERDOLL_DECO1 + talismanSlots); i++)
 		{
 			if (_paperdoll[i] == null)
 			{
@@ -2327,11 +2434,22 @@ public abstract class Inventory extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of artifact slots available to the owner.<br>
+	 * This value is fetched from the player's statistics.
+	 * @return The number of artifact slots as an {@code int}.
+	 */
 	public int getArtifactSlots()
 	{
 		return getOwner().asPlayer().getStat().getArtifactSlots();
 	}
 	
+	/**
+	 * Equips an {@code Item} into the correct artifact slot.<br>
+	 * This method checks for available slots based on the item's type.<br>
+	 * It updates the item location to {@code ItemLocation.PAPERDOLL}.
+	 * @param item The {@code Item} to be equipped.
+	 */
 	private void equipArtifact(Item item)
 	{
 		final int artifactSlots = getArtifactSlots();
@@ -2341,7 +2459,7 @@ public abstract class Inventory extends ItemContainer
 		}
 		
 		final int locationSlot = item.getLocationSlot();
-		if ((locationSlot >= PAPERDOLL_ARTIFACT1) && (locationSlot <= PAPERDOLL_ARTIFACT21) && (BodyPart.fromPaperdollSlot(locationSlot) == null))
+		if ((locationSlot >= PAPERDOLL_ARTIFACT1) && (locationSlot <= PAPERDOLL_ARTIFACT21) && isPaperdollSlotEmpty(locationSlot))
 		{
 			setPaperdollItem(locationSlot, item);
 			item.setItemLocation(ItemLocation.PAPERDOLL, locationSlot);
@@ -2406,20 +2524,32 @@ public abstract class Inventory extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the number of brooch jewel slots available for the owner.<br>
+	 * This value is fetched from the player's statistics.
+	 * @return The total count of brooch jewel slots.
+	 */
 	public int getBroochJewelSlots()
 	{
 		return getOwner().asPlayer().getStat().getBroochJewelSlots();
 	}
 	
+	/**
+	 * Equips a brooch jewel to the player's paperdoll.<br>
+	 * This method checks for available slots and handles overwriting existing items.<br>
+	 * If no free slots are found, it replaces the first available slot.
+	 * @param item The {@code Item} to be equipped.
+	 */
 	private void equipBroochJewel(Item item)
 	{
-		if (getBroochJewelSlots() == 0)
+		final int broochJewelSlots = getBroochJewelSlots();
+		if (broochJewelSlots == 0)
 		{
 			return;
 		}
 		
 		// find same (or incompatible) brooch jewel type
-		for (int i = PAPERDOLL_BROOCH_JEWEL1; i < (PAPERDOLL_BROOCH_JEWEL1 + getBroochJewelSlots()); i++)
+		for (int i = PAPERDOLL_BROOCH_JEWEL1; i < (PAPERDOLL_BROOCH_JEWEL1 + broochJewelSlots); i++)
 		{
 			if ((_paperdoll[i] != null) && (getPaperdollItemId(i) == item.getId()))
 			{
@@ -2430,7 +2560,7 @@ public abstract class Inventory extends ItemContainer
 		}
 		
 		// no free slot found - put on first free
-		for (int i = PAPERDOLL_BROOCH_JEWEL1; i < (PAPERDOLL_BROOCH_JEWEL1 + getBroochJewelSlots()); i++)
+		for (int i = PAPERDOLL_BROOCH_JEWEL1; i < (PAPERDOLL_BROOCH_JEWEL1 + broochJewelSlots); i++)
 		{
 			if (_paperdoll[i] == null)
 			{
@@ -2440,20 +2570,32 @@ public abstract class Inventory extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of available Agathion slots for the owner.<br>
+	 * This value is fetched from the player's statistics.
+	 * @return The number of Agathion slots as an {@code int}.
+	 */
 	public int getAgathionSlots()
 	{
 		return getOwner().asPlayer().getStat().getAgathionSlots();
 	}
 	
+	/**
+	 * Equips an {@code Item} into the available Agathion slots.<br>
+	 * This method checks for existing items of the same type to overwrite them first.<br>
+	 * If no matching item is found, it places the item in the first empty slot.
+	 * @param item The {@code Item} to be equipped.
+	 */
 	private void equipAgathion(Item item)
 	{
-		if (getAgathionSlots() == 0)
+		final int agathionSlots = getAgathionSlots();
+		if (agathionSlots == 0)
 		{
 			return;
 		}
 		
 		// find same (or incompatible) agathion type
-		for (int i = PAPERDOLL_AGATHION1; i < (PAPERDOLL_AGATHION1 + getAgathionSlots()); i++)
+		for (int i = PAPERDOLL_AGATHION1; i < (PAPERDOLL_AGATHION1 + agathionSlots); i++)
 		{
 			if ((_paperdoll[i] != null) && (getPaperdollItemId(i) == item.getId()))
 			{
@@ -2464,7 +2606,7 @@ public abstract class Inventory extends ItemContainer
 		}
 		
 		// no free slot found - put on first free
-		for (int i = PAPERDOLL_AGATHION1; i < (PAPERDOLL_AGATHION1 + getAgathionSlots()); i++)
+		for (int i = PAPERDOLL_AGATHION1; i < (PAPERDOLL_AGATHION1 + agathionSlots); i++)
 		{
 			if (_paperdoll[i] == null)
 			{
@@ -2474,14 +2616,20 @@ public abstract class Inventory extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Checks if the owner of this container is allowed to wear a cloak.<br>
+	 * This method retrieves the player's stats to verify the requirement.
+	 * @return {@code true} if the player can equip a cloak, {@code false} otherwise.
+	 */
 	public boolean canEquipCloak()
 	{
 		return getOwner().asPlayer().getStat().canEquipCloak();
 	}
 	
 	/**
-	 * Re-notify to paperdoll listeners every equipped item.<br>
-	 * Only used by player ClassId set methods.
+	 * Refreshes the list of equipped items for this container.<br>
+	 * It notifies all registered {@code PaperdollListener} instances of equipment changes.<br>
+	 * If the owner is a {@code Player}, it sends an {@code ExUserInfoEquipSlot} packet to update their view.
 	 */
 	public void reloadEquippedItems()
 	{
@@ -2512,6 +2660,12 @@ public abstract class Inventory extends ItemContainer
 		}
 	}
 	
+	/**
+	 * Retrieves the enchantment level for the current armor set.<br>
+	 * This method checks if the owner is a {@code Player}.<br>
+	 * It returns {@code 0} if the owner is not a player or is null.
+	 * @return The enchantment level of the armor set as an {@code int}.
+	 */
 	public int getArmorSetEnchant()
 	{
 		final Creature creature = getOwner();
@@ -2523,6 +2677,12 @@ public abstract class Inventory extends ItemContainer
 		return _paperdollCache.getArmorSetEnchant(creature.asPlayable());
 	}
 	
+	/**
+	 * Retrieves the enchantment level of the weapon in the right hand.<br>
+	 * It checks if a weapon is equipped in the {@code PAPERDOLL_RHAND} slot.<br>
+	 * If no item is found, it returns {@code 0}.
+	 * @return The enchantment level as an {@code int}.
+	 */
 	public int getWeaponEnchant()
 	{
 		final Item item = getPaperdollItem(PAPERDOLL_RHAND);
@@ -2530,8 +2690,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Blocks the given item slot from being equipped.
-	 * @param bodyPart from Item
+	 * Blocks a specific slot on the paperdoll.<br>
+	 * This method updates the internal mask to prevent items from being placed in the specified {@code BodyPart}.
+	 * @param bodyPart The {@code BodyPart} that should be blocked.
 	 */
 	public void blockItemSlot(BodyPart bodyPart)
 	{
@@ -2539,8 +2700,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Unblocks the given item slot so it can be equipped.
-	 * @param bodyPart from Item
+	 * Unblocks a specific item slot based on the provided body part.<br>
+	 * This method updates the internal mask to allow items in that area.
+	 * @param bodyPart The {@code BodyPart} whose slot should be unblocked.
 	 */
 	public void unblockItemSlot(BodyPart bodyPart)
 	{
@@ -2548,8 +2710,10 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * @param bodyPart from Item
-	 * @return if the given item slot is blocked or not.
+	 * Checks if a specific body part slot is blocked.<br>
+	 * This method compares the {@code BodyPart} mask against the internal blocked slots mask.
+	 * @param bodyPart The {@code BodyPart} to check.
+	 * @return {@code true} if the slot is blocked, {@code false} otherwise.
 	 */
 	public boolean isItemSlotBlocked(BodyPart bodyPart)
 	{
@@ -2558,7 +2722,9 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * @param bodyPart from Item. Use BodyPart.NONE to unset all blocked item slots.
+	 * Sets the mask for blocked item slots based on a specific body part.<br>
+	 * This method updates the internal {@code _blockedItemSlotsMask} field.
+	 * @param bodyPart The {@code BodyPart} used to determine the new mask.
 	 */
 	public void setBlockedItemSlotsMask(BodyPart bodyPart)
 	{
@@ -2566,9 +2732,11 @@ public abstract class Inventory extends ItemContainer
 	}
 	
 	/**
-	 * Gets the items in paperdoll slots filtered by filter.
-	 * @param filters multiple filters
-	 * @return the filtered items in inventory
+	 * Retrieves a collection of items from the paperdoll.<br>
+	 * You can provide multiple {@code Predicate} filters to narrow down the results.<br>
+	 * If no filters are provided, all items are returned.
+	 * @param filters A variable number of predicates used to filter the {@code Item} objects.
+	 * @return A {@code Collection} of {@code Item} objects that match all provided filters.
 	 */
 	@SafeVarargs
 	public final Collection<Item> getPaperdollItems(Predicate<Item>... filters)
@@ -2596,6 +2764,13 @@ public abstract class Inventory extends ItemContainer
 		return items;
 	}
 	
+	/**
+	 * Counts the number of items in the paperdoll that match specific criteria.<br>
+	 * If no filters are provided, it returns the total size of the paperdoll cache.<br>
+	 * Multiple filters can be combined to narrow down the count.
+	 * @param filters A variable list of {@code Predicate} objects used to filter the items.
+	 * @return The number of items that satisfy all provided conditions.
+	 */
 	@SafeVarargs
 	public final int getPaperdollItemCount(Predicate<Item>... filters)
 	{
@@ -2622,6 +2797,11 @@ public abstract class Inventory extends ItemContainer
 		return count;
 	}
 	
+	/**
+	 * Retrieves the current {@code PaperdollCache} instance.<br>
+	 * This cache stores information regarding player equipment and appearances.
+	 * @return The {@code PaperdollCache} object.
+	 */
 	public PaperdollCache getPaperdollCache()
 	{
 		return _paperdollCache;

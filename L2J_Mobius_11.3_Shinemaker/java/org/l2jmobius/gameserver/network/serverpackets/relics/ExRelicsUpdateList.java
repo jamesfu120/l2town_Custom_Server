@@ -30,12 +30,22 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client with a list of available relics.<br>
+ * It synchronizes the current relic data for the player.
  * @author CostyKiller, Atronic
  */
 public class ExRelicsUpdateList extends ServerPacket
 {
 	private final List<PlayerRelicData> _updatedRelics;
 	
+	/**
+	 * Creates a list of updated relics for the client.<br>
+	 * This constructor initializes a list with multiple copies of the same relic data.
+	 * @param relicListSize The total number of relics to add to the list.
+	 * @param relicId The unique identifier for the relic.
+	 * @param relicLevel The current level of the relic.
+	 * @param relicCount The quantity of the relic.
+	 */
 	public ExRelicsUpdateList(int relicListSize, int relicId, int relicLevel, int relicCount)
 	{
 		final PlayerRelicData relic = new PlayerRelicData(relicId, relicLevel, relicCount, 0, 0);
@@ -46,6 +56,11 @@ public class ExRelicsUpdateList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code ExRelicsUpdateList} packet.<br>
+	 * This constructor initializes the list of updated relics.
+	 * @param updatedRelics The list of {@code PlayerRelicData} to be sent to the client.
+	 */
 	public ExRelicsUpdateList(List<PlayerRelicData> updatedRelics)
 	{
 		_updatedRelics = updatedRelics;

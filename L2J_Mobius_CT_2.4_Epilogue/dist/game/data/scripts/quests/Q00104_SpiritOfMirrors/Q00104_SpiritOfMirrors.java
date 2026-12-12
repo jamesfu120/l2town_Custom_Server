@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00104_SpiritOfMirrors;
 
@@ -34,7 +38,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Spirit of Mirrors (104)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00104_SpiritOfMirrors extends Quest
 {
@@ -91,7 +95,7 @@ public class Q00104_SpiritOfMirrors extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30017-04.htm"))
+		if ((qs != null) && event.equals("gallin_q0104_03.htm"))
 		{
 			qs.startQuest();
 			giveItems(player, GALLINTS_OAK_WAND, 3);
@@ -99,25 +103,6 @@ public class Q00104_SpiritOfMirrors extends Quest
 		}
 		
 		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && (qs.isCond(1) || qs.isCond(2)) && (getItemEquipped(killer, Inventory.PAPERDOLL_RHAND) == GALLINTS_OAK_WAND) && !hasQuestItems(killer, MONSTERS.get(npc.getId())))
-		{
-			takeItems(killer, GALLINTS_OAK_WAND, 1);
-			giveItems(killer, MONSTERS.get(npc.getId()), 1);
-			if (hasQuestItems(killer, SPIRITBOUND_WAND1, SPIRITBOUND_WAND2, SPIRITBOUND_WAND3))
-			{
-				qs.setCond(3, true);
-			}
-			else
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
 	}
 	
 	@Override
@@ -133,7 +118,7 @@ public class Q00104_SpiritOfMirrors extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getRace() == Race.HUMAN) ? (player.getLevel() >= MIN_LEVEL) ? "30017-03.htm" : "30017-02.htm" : "30017-01.htm";
+						htmltext = (player.getRace() == Race.HUMAN) ? (player.getLevel() >= MIN_LEVEL) ? "gallin_q0104_02.htm" : "gallin_q0104_06.htm" : "gallin_q0104_00.htm";
 						break;
 					}
 					case State.STARTED:
@@ -182,11 +167,11 @@ public class Q00104_SpiritOfMirrors extends Quest
 							addExpAndSp(player, 39750, 3407);
 							giveAdena(player, 16866, true);
 							qs.exitQuest(false, true);
-							htmltext = "30017-06.html";
+							htmltext = "gallin_q0104_05.html";
 						}
 						else
 						{
-							htmltext = "30017-05.html";
+							htmltext = "gallin_q0104_04.html";
 						}
 						break;
 					}
@@ -202,11 +187,12 @@ public class Q00104_SpiritOfMirrors extends Quest
 			case JOHNSTONE:
 			case KENYOS:
 			{
+				final String npcName = npc.getName();
 				if (qs.isCond(1))
 				{
-					if (!qs.isSet(npc.getName()))
+					if (!qs.isSet(npcName))
 					{
-						qs.set(npc.getName(), "1");
+						qs.set(npcName, "1");
 					}
 					
 					if (qs.isSet("Arnold") && qs.isSet("Johnstone") && qs.isSet("Kenyos"))
@@ -221,5 +207,30 @@ public class Q00104_SpiritOfMirrors extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || (!qs.isCond(1) && !qs.isCond(2)) || (getItemEquipped(killer, Inventory.PAPERDOLL_RHAND) != GALLINTS_OAK_WAND))
+		{
+			return;
+		}
+		
+		final Integer wand = MONSTERS.get(npc.getId());
+		if (!hasQuestItems(killer, wand))
+		{
+			takeItems(killer, GALLINTS_OAK_WAND, 1);
+			giveItems(killer, wand, 1);
+			if (hasQuestItems(killer, SPIRITBOUND_WAND1, SPIRITBOUND_WAND2, SPIRITBOUND_WAND3))
+			{
+				qs.setCond(3, true);
+			}
+			else
+			{
+				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
 	}
 }

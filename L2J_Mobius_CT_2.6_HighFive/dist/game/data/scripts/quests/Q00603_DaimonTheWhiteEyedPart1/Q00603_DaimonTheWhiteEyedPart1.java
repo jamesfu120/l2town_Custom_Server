@@ -37,11 +37,17 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 {
 	// NPC
 	private static final int EYE_OF_ARGOS = 31683;
-	private static final int TABLET_1 = 31548;
-	private static final int TABLET_2 = 31549;
-	private static final int TABLET_3 = 31550;
-	private static final int TABLET_4 = 31551;
-	private static final int TABLET_5 = 31552;
+	
+	// Retail walks the tablets as a chain: each one is offered at this cond and advances to the next.
+	private static final Map<Integer, Integer> TABLET_CONDS = new HashMap<>();
+	static
+	{
+		TABLET_CONDS.put(31548, 1);
+		TABLET_CONDS.put(31549, 2);
+		TABLET_CONDS.put(31550, 3);
+		TABLET_CONDS.put(31551, 4);
+		TABLET_CONDS.put(31552, 5);
+	}
 	
 	// Items
 	private static final int SPIRIT_OF_DARKNESS = 7190;
@@ -61,12 +67,18 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 73;
+	private static final int REQUIRED_SPIRITS = 200;
 	
 	public Q00603_DaimonTheWhiteEyedPart1()
 	{
 		super(603);
 		addStartNpc(EYE_OF_ARGOS);
-		addTalkId(EYE_OF_ARGOS, TABLET_1, TABLET_2, TABLET_3, TABLET_4, TABLET_5);
+		addTalkId(EYE_OF_ARGOS);
+		for (int tablet : TABLET_CONDS.keySet())
+		{
+			addTalkId(tablet);
+		}
+		
 		addKillId(MONSTER_CHANCES.keySet());
 		registerQuestItems(SPIRIT_OF_DARKNESS, BROKEN_CRYSTAL);
 	}
@@ -75,23 +87,18 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31683-03.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
-					qs.set("tablet_" + TABLET_1, 0);
-					qs.set("tablet_" + TABLET_2, 0);
-					qs.set("tablet_" + TABLET_3, 0);
-					qs.set("tablet_" + TABLET_4, 0);
-					qs.set("tablet_" + TABLET_5, 0);
 					qs.startQuest();
 					htmltext = event;
 				}
@@ -103,11 +110,11 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 			case "31551-02.html":
 			case "31552-02.html":
 			{
-				if (qs.getCond() < 6)
+				final Integer tabletCond = TABLET_CONDS.get(npc.getId());
+				if ((tabletCond != null) && qs.isCond(tabletCond))
 				{
 					giveItems(player, BROKEN_CRYSTAL, 1);
-					qs.set("TABLET_" + npc.getId(), 1);
-					qs.setCond(qs.getCond() + 1, true);
+					qs.setCond(tabletCond + 1, true);
 					htmltext = event;
 				}
 				break;
@@ -126,7 +133,7 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 			{
 				if (qs.isCond(8))
 				{
-					if (getQuestItemsCount(player, SPIRIT_OF_DARKNESS) >= 200)
+					if (getQuestItemsCount(player, SPIRIT_OF_DARKNESS) >= REQUIRED_SPIRITS)
 					{
 						takeItems(player, SPIRIT_OF_DARKNESS, -1);
 						giveItems(player, UNFINISHED_CRYSTAL, 1);
@@ -149,12 +156,13 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(talker);
 		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
-				if (npc.getId() == EYE_OF_ARGOS)
+				if (npcId == EYE_OF_ARGOS)
 				{
 					htmltext = ((talker.getLevel() < MIN_LEVEL) ? "31683-02.html" : "31683-01.htm");
 				}
@@ -162,7 +170,7 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 			}
 			case State.STARTED:
 			{
-				if (npc.getId() == EYE_OF_ARGOS)
+				if (npcId == EYE_OF_ARGOS)
 				{
 					switch (qs.getCond())
 					{
@@ -192,13 +200,20 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 						}
 					}
 				}
-				else if (qs.getInt("TABLET_" + npc.getId()) == 0)
-				{
-					htmltext = npc.getId() + "-01.html";
-				}
 				else
 				{
-					htmltext = npc.getId() + "-03.html";
+					final Integer tabletCond = TABLET_CONDS.get(npcId);
+					if (tabletCond != null)
+					{
+						if (qs.isCond(tabletCond))
+						{
+							htmltext = npcId + "-01.html";
+						}
+						else if (qs.getCond() > tabletCond)
+						{
+							htmltext = npcId + "-03.html";
+						}
+					}
 				}
 				break;
 			}
@@ -216,12 +231,14 @@ public class Q00603_DaimonTheWhiteEyedPart1 extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getRandomPartyMemberState(killer, 7, 3, npc);
-		if (qs != null)
+		if (qs == null)
 		{
-			if (giveItemRandomly(qs.getPlayer(), npc, SPIRIT_OF_DARKNESS, 1, 200, MONSTER_CHANCES.get(npc.getId()), true))
-			{
-				qs.setCond(8, true);
-			}
+			return;
+		}
+		
+		if (giveItemRandomly(qs.getPlayer(), npc, SPIRIT_OF_DARKNESS, 1, REQUIRED_SPIRITS, MONSTER_CHANCES.get(npc.getId()), true))
+		{
+			qs.setCond(8, true);
 		}
 	}
 }

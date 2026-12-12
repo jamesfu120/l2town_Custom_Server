@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethronePrevSeasonInfo;
 
 /**
+ * This packet is sent by the client to request information about previous seasons for ExDethrone.<br>
+ * It allows the server to provide relevant historical data to the player.
  * @author CostyKiller
  */
 public class RequestExDethronePrevSeasonInfo extends ClientPacket

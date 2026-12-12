@@ -11,6 +11,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6401" name="Fox Crest" type="EtcItem">
 		<!-- The crest that indicates that its bearer's event collector is "fox." Without this badge, one cannot prove one's grade. -->
@@ -23,6 +24,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6402" name="Wolf Crest" type="EtcItem">
 		<!-- The crest that indicates that its bearer's event collector is "wolf." Without this badge, one cannot prove one's grade. -->
@@ -35,6 +37,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6403" name="Star Shard" type="EtcItem">
 		<!-- Starlight Festival Event - Gift from the sky. When it is thrown, it creates a small explosion. Can be used as an ingredient to make other types of fireworks. -->
@@ -55,6 +58,7 @@
 		<set name="material" val="STEEL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6405" name="Magnesium" type="EtcItem">
 		<!-- Starlight Festival Event - Chemical compound that generates a powerful flash when ignited. It is needed to make large fireworks. -->
@@ -62,6 +66,7 @@
 		<set name="material" val="STEEL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6406" name="Firecracker" type="EtcItem">
 		<!-- Explosive device that brilliantly lights up the sky. -->

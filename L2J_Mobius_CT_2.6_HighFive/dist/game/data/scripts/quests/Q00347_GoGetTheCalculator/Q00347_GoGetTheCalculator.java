@@ -20,12 +20,15 @@
  */
 package quests.Q00347_GoGetTheCalculator;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Go Get the Calculator (347)
@@ -52,6 +55,17 @@ public class Q00347_GoGetTheCalculator extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 12;
+	private static final int REQUIRED_GEMSTONES = 10;
+	private static final int INFORMATION_PRICE = 100;
+	
+	// The memo state accumulates the steps taken, which is what lets the two guild elders be visited in either order.
+	private static final int STARTED = 100;
+	private static final int BALANKI_WEIGHT = 100;
+	private static final int SPIRON_WEIGHT = 200;
+	private static final int BOTH_ELDERS = 400;
+	private static final int GEMSTONES_WANTED = 500;
+	private static final int CALCULATOR_TAKEN = 600;
+	private static final int CALCULATOR_DELIVERED = 700;
 	
 	public Q00347_GoGetTheCalculator()
 	{
@@ -90,30 +104,25 @@ public class Q00347_GoGetTheCalculator extends Quest
 				if (qs.isCreated())
 				{
 					qs.startQuest();
+					qs.setMemoState(STARTED);
 					htmltext = event;
 				}
 				break;
 			}
 			case "30526-10.html":
 			{
-				if (qs.isCond(6))
+				if (qs.getMemoState() >= CALCULATOR_DELIVERED)
 				{
-					takeItems(player, STOLEN_CALCULATOR, -1);
 					rewardItems(player, CALCULATOR, 1);
 					qs.exitQuest(true, true);
 					htmltext = event;
-				}
-				else
-				{
-					htmltext = "30526-09.html";
 				}
 				break;
 			}
 			case "30526-11.html":
 			{
-				if (qs.isCond(6))
+				if (qs.getMemoState() >= CALCULATOR_DELIVERED)
 				{
-					takeItems(player, STOLEN_CALCULATOR, -1);
 					giveAdena(player, ADENA, true);
 					qs.exitQuest(true, true);
 					htmltext = event;
@@ -122,21 +131,35 @@ public class Q00347_GoGetTheCalculator extends Quest
 			}
 			case "30532-02.html":
 			{
-				if (qs.isCond(1))
+				final int memoState = qs.getMemoState();
+				if ((memoState != STARTED) && (memoState != (STARTED + BALANKI_WEIGHT)))
 				{
-					qs.setCond(2, true);
-					htmltext = event;
+					break;
 				}
+				
+				qs.setMemoState(memoState + SPIRON_WEIGHT);
+				qs.setCond((memoState == STARTED) ? 3 : 4, true);
+				htmltext = event;
 				break;
 			}
 			case "30533-02.html":
 			{
-				if ((qs.isCond(2)) && (player.getAdena() > 100))
+				final int memoState = qs.getMemoState();
+				if ((memoState != STARTED) && (memoState != (STARTED + SPIRON_WEIGHT)))
 				{
-					takeItems(player, Inventory.ADENA_ID, 100);
-					qs.setCond(3, true);
-					htmltext = event;
+					break;
 				}
+				
+				if (player.getAdena() < INFORMATION_PRICE)
+				{
+					htmltext = "30533-03.html";
+					break;
+				}
+				
+				takeItems(player, Inventory.ADENA_ID, INFORMATION_PRICE);
+				qs.setMemoState(memoState + BALANKI_WEIGHT);
+				qs.setCond((memoState == STARTED) ? 2 : 4, true);
+				htmltext = event;
 				break;
 			}
 		}
@@ -161,97 +184,76 @@ public class Q00347_GoGetTheCalculator extends Quest
 			}
 			case State.STARTED:
 			{
+				final int memoState = qs.getMemoState();
 				switch (npc.getId())
 				{
 					case BRUNON:
 					{
-						if (hasQuestItems(talker, CALCULATOR))
+						// Brunon takes the calculator on sight, then offers the two rewards.
+						if (hasQuestItems(talker, STOLEN_CALCULATOR))
 						{
-							qs.setCond(6);
+							takeItems(talker, STOLEN_CALCULATOR, -1);
+							qs.setMemoState(CALCULATOR_DELIVERED);
+							htmltext = "30526-09.html";
 						}
-						
-						switch (qs.getCond())
+						else if (memoState >= CALCULATOR_DELIVERED)
 						{
-							case 1:
-							case 2:
-							{
-								htmltext = "30526-13.html";
-								break;
-							}
-							case 3:
-							case 4:
-							{
-								htmltext = "30526-14.html";
-								break;
-							}
-							case 5:
-							{
-								htmltext = "30526-15.html";
-								break;
-							}
-							case 6:
-							{
-								htmltext = "30526-09.html";
-								break;
-							}
+							htmltext = "30526-12.html";
+						}
+						else if (memoState >= BOTH_ELDERS)
+						{
+							htmltext = "30526-15.html";
+						}
+						else if (memoState > STARTED)
+						{
+							htmltext = "30526-14.html";
+						}
+						else
+						{
+							htmltext = "30526-13.html";
 						}
 						break;
 					}
 					case SPIRON:
 					{
-						htmltext = qs.isCond(1) ? "30532-01.html" : "30532-05.html";
+						htmltext = ((memoState == STARTED) || (memoState == (STARTED + BALANKI_WEIGHT))) ? "30532-01.html" : "30532-05.html";
 						break;
 					}
 					case BALANKI:
 					{
-						if (qs.isCond(2))
-						{
-							htmltext = "30533-01.html";
-						}
-						else if (qs.getCond() > 2)
-						{
-							htmltext = "30533-04.html";
-						}
-						else
-						{
-							htmltext = "30533-03.html";
-						}
+						htmltext = ((memoState == STARTED) || (memoState == (STARTED + SPIRON_WEIGHT))) ? "30533-01.html" : "30533-04.html";
 						break;
 					}
 					case SILVERA:
 					{
-						switch (qs.getCond())
+						if (memoState < BOTH_ELDERS)
 						{
-							case 1:
-							case 2:
-							{
-								htmltext = "30527-01.html";
-								break;
-							}
-							case 3:
-							{
-								qs.setCond(4, true);
-								htmltext = "30527-02.html";
-								break;
-							}
-							case 4:
-							{
-								htmltext = "30527-04.html";
-								break;
-							}
-							case 5:
+							htmltext = "30527-01.html";
+						}
+						else if (memoState == BOTH_ELDERS)
+						{
+							qs.setMemoState(GEMSTONES_WANTED);
+							qs.setCond(5, true);
+							htmltext = "30527-02.html";
+						}
+						else if (memoState == GEMSTONES_WANTED)
+						{
+							if (getQuestItemsCount(talker, GEMSTONE) >= REQUIRED_GEMSTONES)
 							{
 								takeItems(talker, GEMSTONE, -1);
 								giveItems(talker, STOLEN_CALCULATOR, 1);
+								qs.setMemoState(CALCULATOR_TAKEN);
 								qs.setCond(6, true);
 								htmltext = "30527-03.html";
-								break;
 							}
-							case 6:
+							else
 							{
-								htmltext = "30527-05.html";
-								break;
+								htmltext = "30527-04.html";
 							}
+						}
+						else
+						{
+							htmltext = "30527-05.html";
 						}
 						break;
 					}
@@ -271,10 +273,18 @@ public class Q00347_GoGetTheCalculator extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 4, 3, npc);
-		if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, GEMSTONE, 1, 10, 0.4, true))
+		// Retail rolls for the killer alone and leaves the journal step where it is.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isMemoState(GEMSTONES_WANTED) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
 		{
-			qs.setCond(5);
+			return;
+		}
+		
+		long gemstones = getQuestItemsCount(killer, GEMSTONE);
+		if ((gemstones < REQUIRED_GEMSTONES) && (getRandom(10) <= 4))
+		{
+			giveItems(killer, GEMSTONE, 1);
+			playSound(killer, ((++gemstones) < REQUIRED_GEMSTONES) ? QuestSound.ITEMSOUND_QUEST_ITEMGET : QuestSound.ITEMSOUND_QUEST_MIDDLE);
 		}
 	}
 }

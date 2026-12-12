@@ -8,6 +8,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48401" name="Release Seal Scroll" additionalName="15-min." type="EtcItem">
 		<!-- Use to unseal a sealed item. -->
@@ -18,6 +19,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48402" name="Test_Count Items 1" type="EtcItem">
 		<!-- Specified Usage Count Item -->
@@ -27,6 +29,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48403" name="Test_Count Items 2" type="EtcItem">
 		<!-- Specified Usage Count Item -->
@@ -36,6 +39,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48404" name="Test_Count Items 3" type="EtcItem">
 		<!-- Specified Usage Count Item -->
@@ -45,6 +49,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48405" name="Blackish Scarab" type="Weapon">
 		<!-- Material item for crafting Blackish Scarab Shield appearance. -->
@@ -103,6 +108,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48409" name="Scarlet Scarab Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Scarlet Scarab appearance for 30 days. -->
@@ -113,6 +119,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48410" name="Gold Scarab Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Gold Scarab appearance for 30 days. -->
@@ -123,6 +130,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48411" name="Release Seal Scroll (15-min) Box" additionalName="15-min." type="EtcItem">
 		<!-- Double-click to obtain 10 Release Seal Scrolls (15-min). -->
@@ -137,6 +145,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48401" min="10" max="10" chance="100" /> <!-- Release Seal Scroll - 15-min. -->
 		</capsuled_items>
@@ -190,6 +199,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48415" name="Clan Hall Belt Stage 1" type="Armor">
 		<!-- Belt imbued with the concentrated energies of Nurka, Gustav, and Lidia. Max HP/ MP/ CP +500, Damage +6%, Received Damage -6%, Weight +12800, and Inventory Slots +18. -->
@@ -279,6 +289,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48423" min="1" max="1" chance="25" /> <!-- Talisman - Wind Box - P. Skill Critical Damage -->
 			<item id="48424" min="1" max="1" chance="25" /> <!-- Talisman - Wind Box - M. Skill Critical Damage -->
@@ -297,6 +308,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48427" min="1" max="1" chance="100" /> <!-- Talisman - Wind: P. Critical Damage - 30-day -->
 		</capsuled_items>
@@ -312,6 +324,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48428" min="1" max="1" chance="100" /> <!-- Talisman- Wind: M. Critical Damage - 30-day -->
 		</capsuled_items>
@@ -327,6 +340,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48429" min="1" max="1" chance="100" /> <!-- Talisman - Wind: Defense - 30-day -->
 		</capsuled_items>
@@ -342,6 +356,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48430" min="1" max="1" chance="100" /> <!-- Talisman - Wind: Debuff Resistance - 30-day -->
 		</capsuled_items>
@@ -773,6 +788,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48455" min="1" max="1" chance="6.6" /> <!-- Fortress Talisman- Vitality Box -->
 			<item id="48456" min="1" max="1" chance="6.6" /> <!-- Fortress Talisman - P. Skill Power Box -->
@@ -800,6 +816,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48439" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Vitality - 15-day -->
 		</capsuled_items>
@@ -813,6 +830,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48440" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Skill Power - 15-day -->
 		</capsuled_items>
@@ -826,6 +844,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48441" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Skill Power - 15-day -->
 		</capsuled_items>
@@ -839,6 +858,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48442" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Atk. - 15-day -->
 		</capsuled_items>
@@ -852,6 +872,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48443" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Atk. - 15-day -->
 		</capsuled_items>
@@ -865,6 +886,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48444" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Def. - 15-day -->
 		</capsuled_items>
@@ -878,6 +900,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48445" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Def. - 15-day -->
 		</capsuled_items>
@@ -891,6 +914,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48446" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Atk. Spd. - 15-day -->
 		</capsuled_items>
@@ -904,6 +928,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48447" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Casting Spd. - 15-day -->
 		</capsuled_items>
@@ -917,6 +942,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48448" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Accuracy - 15-day -->
 		</capsuled_items>
@@ -930,6 +956,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48449" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Accuracy - 15-day -->
 		</capsuled_items>
@@ -943,6 +970,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48450" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Shield Def. - 15-day -->
 		</capsuled_items>
@@ -956,6 +984,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48451" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Max HP - 15-day -->
 		</capsuled_items>
@@ -969,6 +998,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48452" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Max MP - 15-day -->
 		</capsuled_items>
@@ -982,6 +1012,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48453" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Movement Speed - 15-day -->
 		</capsuled_items>
@@ -996,6 +1027,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38855" min="1" max="1" chance="100" /> <!-- Ruby - Lv. 1 -->
 			<item id="36094" min="45" max="45" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -1013,6 +1045,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38927" min="1" max="1" chance="100" /> <!-- Sapphire - Lv. 1 -->
 			<item id="36094" min="45" max="45" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -1026,6 +1059,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48473" name="Night Goblin Coin (500) Box" additionalName="Event" type="EtcItem">
 		<!-- Use it to obtain 500 Night Goblin Coins. -->
@@ -1038,6 +1072,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48472" min="500" max="500" chance="100" /> <!-- Night Goblin Coin -->
 		</capsuled_items>
@@ -1053,6 +1088,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48472" min="800" max="800" chance="100" /> <!-- Night Goblin Coin -->
 		</capsuled_items>
@@ -1068,6 +1104,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48472" min="2000" max="2000" chance="100" /> <!-- Night Goblin Coin -->
 		</capsuled_items>
@@ -1081,6 +1118,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48477" name="Balthus Knight Cube" type="EtcItem">
 		<!-- Special cube issued by the Balthus Knights to new or returning players. Use to obtain the Knights' Basic Supplies. Can obtain special items at the 5th, 10th, 15th, and 25th uses. Can obtain a Challenger's Weapon Exchange Ticket at the 20th use, and a Challenger's Weapon Enhancement Ticket at the 30th use. -->
@@ -1090,6 +1128,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48478" name="Knights' Basic Supplies" additionalName="Event" type="EtcItem">
 		<!-- Use to obtain 3 Vitality Replenishing Star Candies and 1 PA Points Coupon (720 Points). Also, there is a chance to obtain 1 of PA - Art of Seduction, Freya's Art of Seduction, Freya's Art of Seduction - Barrier or Freya's Art of Seduction - XP. -->
@@ -1100,6 +1139,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48479" name="Knights' Enchant Scroll Supply Items" additionalName="Event" type="EtcItem">
 		<!-- Use to obtain 1 Scroll: Enchant Weapon (R-grade) and 1 Scroll: Enchant Armor (R-grade). -->
@@ -1112,6 +1152,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
 			<item id="17527" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
@@ -1125,6 +1166,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48481" name="+8 Reflect Attack T-shirt Pack" type="EtcItem">
 		<!-- Double-click to obtain a +8 Reflect Attack T-shirt. -->
@@ -1134,6 +1176,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48482" name="+8 Reflect Magic T-shirt Pack" type="EtcItem">
 		<!-- Double-click to obtain a +8 Reflect Magic T-shirt. -->
@@ -1143,6 +1186,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48483" name="+7 Shiny Elemental Shirt" additionalName="1-day" type="Armor">
 		<!-- A magical t-shirt infused with Einhasad's energy. <Item Skill>. M. Def. +15. Movement Speed +7. Max HP +536. Max MP +536. Skill MP Consumption -3%. Damage Reflection Resistance +5. Vampiric Rage +5%. Water, Fire, Wind, Earth, Holy, Dark Attack Resistance +24. STR +3, DEX +3, CON +3, INT +3, WIT +3, MEN +3. <Active Skills>. Einhasad's Wrath/ Einhasad's Protection.. Cannot be enchanted. -->
@@ -1237,6 +1281,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48490" name="Merlot's Gift" type="EtcItem">
 		<!-- Merlot's gift that can be used as long as the influence of Honor Force remains. Recovers two of the four Vitality Gauge bars. No weekly usage limit. -->
@@ -1248,6 +1293,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48491" name="Dragon Skin Shirt" type="Armor">
 		<!-- A Dragon Skin Shirt. <Upgrade Condition>. Can be upgraded to a Dragon Leather Shirt when enchanted to +5. For characters Lv. 85 or above. -->
@@ -1320,6 +1366,8 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="enchant_enabled" val="true" />
 		<stats>
 			<stat type="pAtk">282</stat>
 			<stat type="mAtk">114</stat>
@@ -1336,6 +1384,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48496" name="Radiant Rind Upgrade Stone" type="EtcItem">
 		<!-- Material needed to upgrade a Dragon Leather Shirt to a Dragon Rind Leather Shirt. Talk to Head Blacksmith Ferris in the Town of Aden to upgrade a +5 Dragon Leather Shirt to a Dragon Rind Leather Shirt. -->
@@ -1344,6 +1393,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48497" name="Glowing Dragon's Attribute Potion" additionalName="EXP" type="EtcItem">
 		<!-- When used, Attack Attribute +70, all Attribute Resistance +70, and Acquired XP/ SP +30% for 30 min. Effect remains after death. Cooldown is 5 min. Cannot be used in Olympiad. -->
@@ -1375,6 +1425,7 @@
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39203" level="1" /> <!-- Blessed Scroll: Enchant Dragon Shirt -->
 		</skills>
@@ -1386,5 +1437,6 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

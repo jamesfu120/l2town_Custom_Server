@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaGame;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaInvenAddItem;
 
+/**
+ * Handles the client-side packet for the {@code UniqueGachaGame} activity.<br>
+ * This class processes requests related to the special unique gacha mechanics.
+ */
 public class ExUniqueGachaGame extends ClientPacket
 {
 	private int _gameCount;

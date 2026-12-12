@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet announces a party room to the clients that should see it.<br>
+ * It is used to synchronize the state of a {@code MatchingRoom} with the game client.
  * @author Atronic
  */
 public class ExPartyRoomAnnounce extends ServerPacket
 {
 	private final MatchingRoom _room;
 	
+	/**
+	 * Sends an announcement for a matching room to a specific player.<br>
+	 * This method retrieves the {@code MatchingRoom} associated with the provided {@code Player}.
+	 * @param player The {@code Player} who will receive the announcement.
+	 */
 	public ExPartyRoomAnnounce(Player player)
 	{
 		_room = player.getMatchingRoom();

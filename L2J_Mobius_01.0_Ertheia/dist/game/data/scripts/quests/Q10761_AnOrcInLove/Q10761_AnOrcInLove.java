@@ -87,6 +87,11 @@ public class Q10761_AnOrcInLove extends Quest
 			}
 			case "33966-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

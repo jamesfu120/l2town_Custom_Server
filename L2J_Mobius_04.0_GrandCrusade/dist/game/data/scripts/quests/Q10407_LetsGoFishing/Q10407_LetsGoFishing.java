@@ -40,7 +40,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Lets Go Fishing (10407)
- * @author Gigi
+ * @author Gigi, Mobius
  * @date 2017-04-23 - [11:23:40]
  */
 public class Q10407_LetsGoFishing extends Quest
@@ -111,6 +111,11 @@ public class Q10407_LetsGoFishing extends Quest
 			}
 			case "give_rod":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, PRACTICE_FISHING_ROD))
 				{
 					giveItems(player, PRACTICE_FISHING_ROD, 1);
@@ -123,6 +128,11 @@ public class Q10407_LetsGoFishing extends Quest
 			}
 			case "give_bait":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, PRACTICE_BAIT))
 				{
 					giveItems(player, PRACTICE_BAIT, 20);
@@ -135,12 +145,22 @@ public class Q10407_LetsGoFishing extends Quest
 			}
 			case "31572-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31572-06.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, PRACTICE_FISHING_ROD, 1);
 				giveItems(player, PRACTICE_BAIT, 20);
 				qs.setCond(2, true);
@@ -216,7 +236,7 @@ public class Q10407_LetsGoFishing extends Quest
 			qs.set(COUNT_VAR, ++count);
 			if (qs.isCond(2))
 			{
-				if ((count >= 5) && (getQuestItemsCount(player, PRACTICE_FISH) == 5))
+				if ((count >= 5) && (getQuestItemsCount(player, PRACTICE_FISH) >= 5))
 				{
 					qs.setCond(0);
 					qs.setCond(3, true);

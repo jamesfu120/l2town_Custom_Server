@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionSlotItemId.
+ * This class checks if a specific item exists in an actor's inventory.<br>
+ * It is used to verify the presence of an {@code ItemTemplate} within a designated slot.
  * @author mkizub
  */
 public class ConditionSlotItemId extends ConditionInventory
@@ -31,10 +32,11 @@ public class ConditionSlotItemId extends ConditionInventory
 	private final int _enchantLevel;
 	
 	/**
-	 * Instantiates a new condition slot item id.
-	 * @param slot the slot
-	 * @param itemId the item id
-	 * @param enchantLevel the enchant level
+	 * Creates a new {@code ConditionSlotItemId} instance.<br>
+	 * This constructor initializes the required slot, item ID, and enchantment level.
+	 * @param slot The inventory slot index to check.
+	 * @param itemId The unique identifier of the item.
+	 * @param enchantLevel The required enchantment level for the item.
 	 */
 	public ConditionSlotItemId(int slot, int itemId, int enchantLevel)
 	{
@@ -43,6 +45,16 @@ public class ConditionSlotItemId extends ConditionInventory
 		_enchantLevel = enchantLevel;
 	}
 	
+	/**
+	 * Checks if the effector meets specific inventory requirements.<br>
+	 * It verifies if a player is wearing an item in a specific slot.<br>
+	 * The check ensures the item ID and enchant level match the required values.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} associated with the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

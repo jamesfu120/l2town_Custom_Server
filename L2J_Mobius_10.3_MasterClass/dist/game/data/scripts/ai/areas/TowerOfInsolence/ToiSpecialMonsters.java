@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Tower of Insolence Special Mobs AI.
+ * This class handles the artificial intelligence for special monsters within the Tower of Insolence.<br>
+ * It defines specific behaviors for unique mobs found in this area.
  * @URL https://l2central.info/main/locations/special_zones/tower_of_insolence/
  * @author CostyKiller
  * @TODO Find and add fixed spawn locations for elite monsters.
@@ -73,6 +74,11 @@ public class ToiSpecialMonsters extends Script
 	private static final int[] TRIGGER_MOBS_FLOOR9 = {24908, 24909, 24910, 24911, 24912}; // Floor 9 Monsters
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code ToiSpecialMonsters} script.<br>
+	 * Registers all required monster IDs for special events.<br>
+	 * Sets up the initial state of the AI logic.
+	 */
 	private ToiSpecialMonsters()
 	{
 		super();
@@ -88,6 +94,14 @@ public class ToiSpecialMonsters extends Script
 		addKillId(TRIGGER_MOBS_FLOOR9);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * It rewards the {@code Player} for elite monsters.<br>
+	 * It also handles spawning mimics and new elites based on specific monster IDs.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the monster.
+	 * @param isSummon Whether the monster was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -253,6 +267,13 @@ public class ToiSpecialMonsters extends Script
 		}
 	}
 	
+	/**
+	 * Grants a reward to a player after an {@code Npc} is defeated.<br>
+	 * The reward is given based on a random drop chance.<br>
+	 * It checks if the player is within a specific range of the monster.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 */
 	private void giveReward(Npc npc, Player killer)
 	{
 		final Player player = getRandomPartyMember(killer);
@@ -263,6 +284,11 @@ public class ToiSpecialMonsters extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ToiSpecialMonsters} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ToiSpecialMonsters();

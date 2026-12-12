@@ -36,6 +36,9 @@ import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftExtract
 import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftInfo;
 
 /**
+ * Handles the client request to extract an item from a random craft.<br>
+ * This packet is sent when a player interacts with the extraction mechanic.<br>
+ * It triggers the server-side logic to process the {@code RandomCraftData}.
  * @author Mode
  */
 public class ExRequestRandomCraftExtract extends ClientPacket
@@ -95,7 +98,8 @@ public class ExRequestRandomCraftExtract extends ClientPacket
 			if (item != null)
 			{
 				// Items without extract data give no points and must not be destroyed.
-				final long itemPoints = RandomCraftData.getInstance().getPoints(item.getId());
+				final int itemId = item.getId();
+				final long itemPoints = RandomCraftData.getInstance().getPoints(itemId);
 				if ((itemPoints < 1) || (count > item.getCount()))
 				{
 					continue;
@@ -103,7 +107,7 @@ public class ExRequestRandomCraftExtract extends ClientPacket
 				
 				toDestroy.put(objId, count);
 				points += itemPoints * count;
-				fee += RandomCraftData.getInstance().getFee(item.getId()) * count;
+				fee += RandomCraftData.getInstance().getFee(itemId) * count;
 			}
 			else
 			{

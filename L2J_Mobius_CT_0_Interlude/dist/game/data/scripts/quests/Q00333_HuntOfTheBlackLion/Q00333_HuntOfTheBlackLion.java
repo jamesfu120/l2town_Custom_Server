@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Hunt Of The Black Lion (333)
+ */
 public class Q00333_HuntOfTheBlackLion extends Quest
 {
 	// NPCs
@@ -143,6 +146,11 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 		{
 			case "30735-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 25))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -264,6 +272,11 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 			}
 			case "30735-20.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, SOPHYA_LETTER_1, -1);
 				takeItems(player, SOPHYA_LETTER_2, -1);
 				takeItems(player, SOPHYA_LETTER_3, -1);
@@ -272,6 +285,11 @@ public class Q00333_HuntOfTheBlackLion extends Quest
 			}
 			case "30735-26.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BLACK_LION_MARK))
+				{
+					break;
+				}
+				
 				takeItems(player, LION_CLAW, -1);
 				takeItems(player, LION_EYE, -1);
 				takeItems(player, GUILD_COIN, -1);

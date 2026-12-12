@@ -24,16 +24,19 @@ import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.item.enchant.attribute.AttributeHolder;
 import org.l2jmobius.gameserver.entity.item.enums.WorldExchangeItemSubType;
 import org.l2jmobius.gameserver.entity.item.holders.WorldExchangeHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.ensoul.EnsoulOption;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Represents a list of items available in the world exchange.<br>
+ * This packet is sent to the client to display the current inventory of tradeable goods.
  * @author Index, Brado
  */
 public class WorldExchangeItemList extends ServerPacket
@@ -44,6 +47,14 @@ public class WorldExchangeItemList extends ServerPacket
 	private final WorldExchangeItemSubType _type;
 	private final int _page;
 	
+	/**
+	 * Creates a new {@code WorldExchangeItemList} packet.<br>
+	 * This packet contains a list of items for the world exchange.<br>
+	 * It organizes the items by their subtype and page number.
+	 * @param holders The list of {@code WorldExchangeHolder} objects to include.
+	 * @param type The {@code WorldExchangeItemSubType} category for these items.
+	 * @param page The specific page number for this set of items.
+	 */
 	public WorldExchangeItemList(List<WorldExchangeHolder> holders, WorldExchangeItemSubType type, int page)
 	{
 		_holders = holders;
@@ -57,7 +68,8 @@ public class WorldExchangeItemList extends ServerPacket
 		ServerPackets.EX_WORLD_EXCHANGE_ITEM_LIST.writeId(this, buffer);
 		
 		final int totalPages = Math.ceilDiv(_holders.size(), ITEMS_PER_PAGE);
-		if (_holders.isEmpty() || (_page > totalPages))
+		final boolean isEmpty = _holders.isEmpty();
+		if (isEmpty || (_page > totalPages))
 		{
 			buffer.writeShort(0); // Category
 			buffer.writeByte(0); // SortType
@@ -78,6 +90,12 @@ public class WorldExchangeItemList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the details of a specific item to the provided buffer.<br>
+	 * This method extracts data from the {@code WorldExchangeHolder} and populates it into the {@code WriteBuffer}.
+	 * @param buffer The buffer used to write the packet data.
+	 * @param holder The holder containing the item information to be written.
+	 */
 	private void getItemInfo(WriteBuffer buffer, WorldExchangeHolder holder)
 	{
 		buffer.writeLong(holder.getWorldExchangeId());
@@ -89,7 +107,7 @@ public class WorldExchangeItemList extends ServerPacket
 		buffer.writeLong(item.getCount());
 		buffer.writeInt(item.getEnchantLevel() < 1 ? 0 : item.getEnchantLevel());
 		
-		final VariationInstance augment = item.getAugmentation();
+		final AugmentationInstance augment = item.getAugmentation();
 		if (augment != null)
 		{
 			buffer.writeInt(augment.getOption1Id());
@@ -104,8 +122,9 @@ public class WorldExchangeItemList extends ServerPacket
 		}
 		
 		buffer.writeInt(-1);
-		buffer.writeShort(item.getAttackAttribute() != null ? item.getAttackAttribute().getType().getClientId() : 0);
-		buffer.writeShort(item.getAttackAttribute() != null ? item.getAttackAttribute().getValue() : 0);
+		final AttributeHolder attackAttribute = item.getAttackAttribute();
+		buffer.writeShort(attackAttribute != null ? attackAttribute.getType().getClientId() : 0);
+		buffer.writeShort(attackAttribute != null ? attackAttribute.getValue() : 0);
 		buffer.writeShort(item.getDefenceAttribute(AttributeType.FIRE));
 		buffer.writeShort(item.getDefenceAttribute(AttributeType.WATER));
 		buffer.writeShort(item.getDefenceAttribute(AttributeType.WIND));

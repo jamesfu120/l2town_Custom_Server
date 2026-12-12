@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Defines the behavior and interactions for the {@code Lulu} NPC in the Aden area.<br>
+ * This script handles specific dialogue events and actions for this character.
  * @author Index
  */
 public class Lulu extends Script
@@ -56,6 +58,10 @@ public class Lulu extends Script
 	private static final int BUFF_CHANCE = 30;
 	private static Npc _luluNpc;
 	
+	/**
+	 * Initializes the {@code Lulu} script.<br>
+	 * Registers the starting NPC and dialogue IDs.
+	 */
 	private Lulu()
 	{
 		addStartNpc(LULU);
@@ -63,6 +69,15 @@ public class Lulu extends Script
 		addTalkId(LULU, WAEL, EILEEN);
 	}
 	
+	/**
+	 * Handles specific events triggered by the script.<br>
+	 * This method checks for the {@code LULU_BLESSING} event and manages the {@code _luluNpc} reference.<br>
+	 * It also sends a confirmation dialog to the player if conditions are met.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the script.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -84,6 +99,13 @@ public class Lulu extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction when a player talks to an {@code Npc} for the first time.<br>
+	 * It determines which HTML file to display based on the NPC ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to load, or {@code null} if a packet was already sent.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -98,6 +120,13 @@ public class Lulu extends Script
 		return npcId + ".html";
 	}
 	
+	/**
+	 * Handles the logic when a player answers a dialogue from an NPC.<br>
+	 * This method checks if the player accepted a specific luck buff offer.<br>
+	 * It verifies the player's distance and deducts the required adena cost.<br>
+	 * If successful, it triggers the corresponding skill cast.
+	 * @param event The {@code OnPlayerDlgAnswer} event containing the player response details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_DLG_ANSWER)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerDlgAnswer(OnPlayerDlgAnswer event)
@@ -140,6 +169,11 @@ public class Lulu extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lulu} class.<br>
+	 * It initializes a new instance of the {@code Lulu} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Lulu();

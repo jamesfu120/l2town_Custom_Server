@@ -24,10 +24,18 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to clear all members from the small party window.<br>
+ * It is used when a party is disbanded or modified in a way that removes everyone.
+ */
 public class PartySmallWindowDeleteAll extends ServerPacket
 {
 	public static final PartySmallWindowDeleteAll STATIC_PACKET = new PartySmallWindowDeleteAll();
 	
+	/**
+	 * This is a private constructor for the {@code PartySmallWindowDeleteAll} class.<br>
+	 * It is used to instantiate the packet object internally.
+	 */
 	private PartySmallWindowDeleteAll()
 	{
 	}

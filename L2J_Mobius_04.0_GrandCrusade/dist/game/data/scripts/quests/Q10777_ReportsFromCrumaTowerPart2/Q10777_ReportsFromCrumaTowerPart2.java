@@ -82,6 +82,11 @@ public class Q10777_ReportsFromCrumaTowerPart2 extends Quest
 			}
 			case "30485-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -90,7 +95,7 @@ public class Q10777_ReportsFromCrumaTowerPart2 extends Quest
 				if (qs.isCond(1) && (World.getFirstVisibleObjectInRange(player, Npc.class, 700, n -> n.getId() == MAGIC_OWL) == null))
 				{
 					final Npc owl = addSpawn(MAGIC_OWL, OWL_LOC);
-					getTimers().addTimer("DESPAWN_OWL", 20000, owl, null);
+					startScriptTimer("DESPAWN_OWL", 20000, owl);
 				}
 				
 				htmltext = null;
@@ -100,11 +105,11 @@ public class Q10777_ReportsFromCrumaTowerPart2 extends Quest
 			{
 				if (qs.isCond(1))
 				{
-					getTimers().cancelTimer("DESPAWN_OWL", npc, null);
+					cancelScriptTimer("DESPAWN_OWL", npc);
 					qs.setCond(2, true);
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TO_QUEEN_NAVARI_OF_FAERON);
 					npc.doCast(TELEPORT.getSkill());
-					getTimers().addTimer("DESPAWN_OWL", 4000, npc, null);
+					startScriptTimer("DESPAWN_OWL", 4000, npc);
 				}
 				
 				htmltext = null;

@@ -27,13 +27,16 @@ import org.l2jmobius.gameserver.config.AttendanceRewardsConfig;
 import org.l2jmobius.gameserver.data.holders.AttendanceItemHolder;
 import org.l2jmobius.gameserver.data.xml.AttendanceRewardData;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Attendance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceProgress;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the list of rewards for the {@code ExVip} attendance system to the client.<br>
+ * It contains data retrieved from the {@code AttendanceRewardsConfig}.
  * @author Mobius, Serenitty, Lonely, CostyKiller
  */
 public class ExVipAttendanceList extends ServerPacket
@@ -45,11 +48,18 @@ public class ExVipAttendanceList extends ServerPacket
 	private final int _currentCycleDay;
 	private final List<AttendanceItemHolder> _rewardItems;
 	
+	/**
+	 * Creates a new {@code ExVipAttendanceList} packet for a specific player.<br>
+	 * This constructor initializes the reward data based on the player's current attendance status.<br>
+	 * It gathers information from {@code AttendanceProgress} and {@code PlayerVariables}.
+	 * @param player The {@code Player} object used to retrieve attendance data.
+	 */
 	public ExVipAttendanceList(Player player)
 	{
-		final AttendanceInfoHolder attendanceInfo = player.getAttendanceInfo();
+		final Attendance attendance = player.getAttendance();
+		final AttendanceProgress attendanceInfo = attendance.getProgress();
 		_index = attendanceInfo.getRewardIndex();
-		_delayreward = player.getAttendanceDelay();
+		_delayreward = attendance.getDelay();
 		_available = attendanceInfo.isRewardAvailable();
 		_currentCycleDay = attendanceInfo.getCurrentCycleDay();
 		_rewardItems = AttendanceRewardData.getInstance().getRewards();
@@ -84,8 +94,7 @@ public class ExVipAttendanceList extends ServerPacket
 			// RollBookDay = today's cycle day (where the calendar highlights "today").
 			// AttendanceDay = only the first unclaimed day (_index + 1) when available,
 			// so only that one day gets the free "Reward" button.
-			// Missed days between AttendanceDay and RollBookDay are
-			// expected to show the purchase (coin) button on the client.
+			// The purchase button should be displayed on the client for missed days between AttendanceDay and RollBookDay.
 			// RewardDay = how many days claimed so far (red marks up to here).
 			if (_available)
 			{

@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Sword of Solidarity (101)
+ */
 public class Q00101_SwordOfSolidarity extends Quest
 {
 	// NPCs
@@ -76,20 +79,35 @@ public class Q00101_SwordOfSolidarity extends Quest
 		{
 			case "30008-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.HUMAN) || (player.getLevel() < 9))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ROIENS_LETTER, 1);
 				break;
 			}
 			case "30283-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, ROIENS_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, ROIENS_LETTER, 1);
+				takeItems(player, ROIENS_LETTER, -1);
 				giveItems(player, DIR_TO_RUINS, 1);
 				break;
 			}
 			case "30283-06.htm":
 			{
-				takeItems(player, BROKEN_SWORD_HANDLE, 1);
+				if (!st.isCond(5) || !hasQuestItems(player, BROKEN_SWORD_HANDLE))
+				{
+					break;
+				}
+				
+				takeItems(player, BROKEN_SWORD_HANDLE, -1);
 				giveItems(player, SWORD_OF_SOLIDARITY, 1);
 				giveItems(player, LESSER_HEALING_POT, 100);
 				
@@ -176,7 +194,7 @@ public class Q00101_SwordOfSolidarity extends Quest
 						{
 							htmltext = "30008-05.htm";
 							st.setCond(5, true);
-							takeItems(player, ALTRANS_NOTE, 1);
+							takeItems(player, ALTRANS_NOTE, -1);
 							giveItems(player, BROKEN_SWORD_HANDLE, 1);
 						}
 						else if (cond == 5)
@@ -199,9 +217,9 @@ public class Q00101_SwordOfSolidarity extends Quest
 						{
 							htmltext = "30283-04.htm";
 							st.setCond(4, true);
-							takeItems(player, DIR_TO_RUINS, 1);
-							takeItems(player, BROKEN_BLADE_TOP, 1);
-							takeItems(player, BROKEN_BLADE_BOTTOM, 1);
+							takeItems(player, DIR_TO_RUINS, -1);
+							takeItems(player, BROKEN_BLADE_TOP, -1);
+							takeItems(player, BROKEN_BLADE_BOTTOM, -1);
 							giveItems(player, ALTRANS_NOTE, 1);
 						}
 						else if (cond == 4)

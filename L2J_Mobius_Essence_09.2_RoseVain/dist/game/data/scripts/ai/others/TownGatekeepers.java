@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExShowTeleportUi;
 
 /**
+ * Handles the behavior of NPCs that guard town gates.<br>
+ * This script manages interactions between {@code Player} entities and gatekeeping logic.
  * @author Mobius
  */
 public class TownGatekeepers extends Script
@@ -52,6 +54,11 @@ public class TownGatekeepers extends Script
 		34559, // Warg Settlement
 	};
 	
+	/**
+	 * Private constructor for the {@code TownGatekeepers} class.<br>
+	 * This constructor initializes the script by registering all required NPCs.<br>
+	 * It sets up the starting NPCs and talk IDs from the {@code GATEKEEPERS} array.
+	 */
 	private TownGatekeepers()
 	{
 		addStartNpc(GATEKEEPERS);
@@ -59,6 +66,13 @@ public class TownGatekeepers extends Script
 		addTalkId(GATEKEEPERS);
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and a gatekeeper.<br>
+	 * This method triggers the teleport UI for the {@code Player}.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -66,6 +80,11 @@ public class TownGatekeepers extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code TownGatekeepers} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TownGatekeepers();

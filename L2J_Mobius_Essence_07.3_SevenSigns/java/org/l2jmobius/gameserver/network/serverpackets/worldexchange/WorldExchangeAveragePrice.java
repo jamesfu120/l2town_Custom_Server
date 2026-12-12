@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the average price of items to the client.<br>
+ * It is used by {@code WorldExchangeManager} to update market data.
  * @author Mobius
  */
 public class WorldExchangeAveragePrice extends ServerPacket
@@ -34,6 +36,12 @@ public class WorldExchangeAveragePrice extends ServerPacket
 	private final int _itemId;
 	private final long _averagePrice;
 	
+	/**
+	 * Creates a new {@code WorldExchangeAveragePrice} packet.<br>
+	 * This constructor fetches the average price for a specific item.<br>
+	 * It uses the {@code WorldExchangeManager} to retrieve the data.
+	 * @param itemId The unique identifier of the item to check.
+	 */
 	public WorldExchangeAveragePrice(int itemId)
 	{
 		_itemId = itemId;

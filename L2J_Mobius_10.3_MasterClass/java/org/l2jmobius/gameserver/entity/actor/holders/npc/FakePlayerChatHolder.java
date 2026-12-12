@@ -25,6 +25,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
+ * This class holds data for simulated chat messages sent by non-player entities.<br>
+ * It allows the server to manage and display fake chat content consistently.
  * @author Mobius
  */
 public class FakePlayerChatHolder
@@ -34,6 +36,15 @@ public class FakePlayerChatHolder
 	private final List<String> _searchText;
 	private final List<String> _answers;
 	
+	/**
+	 * Creates a new instance of {@code FakePlayerChatHolder}.<br>
+	 * This constructor initializes the chat data from provided strings.<br>
+	 * It splits the search text and answers into lists using the semicolon delimiter.
+	 * @param fpcName The name of the fake player chat holder.
+	 * @param searchMethod The method used to perform the search.
+	 * @param searchText A semicolon-separated string of text to search for.
+	 * @param answers A semicolon-separated string of corresponding answers.
+	 */
 	public FakePlayerChatHolder(String fpcName, String searchMethod, String searchText, String answers)
 	{
 		_fpcName = fpcName;
@@ -42,21 +53,41 @@ public class FakePlayerChatHolder
 		_answers = new ArrayList<>(Arrays.asList(answers.split(";")));
 	}
 	
+	/**
+	 * Retrieves the name of the fake player character.<br>
+	 * This value is stored in the {@code _fpcName} field.
+	 * @return The name of the fake player character as a {@code String}.
+	 */
 	public String getFpcName()
 	{
 		return _fpcName;
 	}
 	
+	/**
+	 * Retrieves the search method used by this {@code FakePlayerChatHolder}.<br>
+	 * This value determines how the chat system processes searches.
+	 * @return The name of the search method as a {@code String}.
+	 */
 	public String getSearchMethod()
 	{
 		return _searchMethod;
 	}
 	
+	/**
+	 * Retrieves the list of search terms associated with this holder.<br>
+	 * These strings are used to match player input.
+	 * @return a {@code List<String>} containing the search text.
+	 */
 	public List<String> getSearchText()
 	{
 		return _searchText;
 	}
 	
+	/**
+	 * Retrieves the list of answers associated with this holder.<br>
+	 * This method returns all predefined responses for a specific search.
+	 * @return a {@code List<String>} containing the answer strings.
+	 */
 	public List<String> getAnswers()
 	{
 		return _answers;

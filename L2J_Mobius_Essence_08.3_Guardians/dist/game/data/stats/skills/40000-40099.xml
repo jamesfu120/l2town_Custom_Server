@@ -537,7 +537,7 @@
 		<staticReuse>true</staticReuse>
 		<effects>
 			<effect name="VitalityPointsRate">
-				<amount>10</amount>
+				<amount>-10</amount>
 			</effect>
 		</effects>
 	</skill>
@@ -1318,7 +1318,7 @@
 		<staticReuse>true</staticReuse>
 		<effects>
 			<effect name="VitalityPointsRate">
-				<amount>10</amount>
+				<amount>-10</amount>
 			</effect>
 		</effects>
 	</skill>
@@ -1337,7 +1337,7 @@
 		<effects>
 			<effect name="GiveExpAndSp">
 				<xp>1000000</xp>
-				<sp>27000</sp>
+				<sp>2700</sp>
 			</effect>
 		</effects>
 	</skill>

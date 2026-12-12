@@ -34,7 +34,9 @@ import org.l2jmobius.gameserver.network.holders.TradeList;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
- * @version $Revision: 1.2.2.1.2.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a client to sell an item to a private store.<br>
+ * This packet initiates the process of exchanging items for currency with a {@code PrivateStore}.
+ * @author Mobius
  */
 public class RequestPrivateStoreSell extends ClientPacket
 {

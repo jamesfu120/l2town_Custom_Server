@@ -339,6 +339,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -441,20 +442,16 @@
 		<!-- Level 14: Poison seeps deeper and for 10 sec., 780 HP is decreased every second. If not treated, the poison will worsen. -->
 		<!-- Level 15: Poison seeps deeper and for 10 sec., 780 HP is decreased every second. If not treated, the poison will worsen. -->
 		<!-- Level 16: Poison seeps deeper and for 10 sec., 800 HP is decreased every second. If not treated, the poison will worsen. -->
-		<icon>icon.skill6815</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>10</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
-		<affectScope>SINGLE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
-		<hitCancelTime>0</hitCancelTime>
 		<isDebuff>true</isDebuff>
-		<isMagic>2</isMagic>
+		<isMagic>2</isMagic> <!-- Static Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">84</value>
 			<value level="2">85</value>
@@ -473,8 +470,53 @@
 			<value level="15">98</value>
 			<value level="16">99</value>
 		</magicLevel>
-		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
+		<effects>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">330</value>
+					<value level="2">370</value>
+					<value level="3">400</value>
+					<value level="4">440</value>
+					<value level="5">480</value>
+					<value level="6">520</value>
+					<value level="7">560</value>
+					<value level="8">600</value>
+					<value level="9">640</value>
+					<value level="10">680</value>
+					<value level="11">720</value>
+					<value level="12">760</value>
+					<value level="13">760</value>
+					<value level="14">780</value>
+					<value level="15">780</value>
+					<value level="16">800</value>
+				</power>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+		<endEffects>
+			<effect name="CallSkill">
+				<skillId>6815</skillId> <!-- Deadly Poison, one stage worse -->
+				<skillLevel>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">4</value>
+					<value level="4">5</value>
+					<value level="5">6</value>
+					<value level="6">7</value>
+					<value level="7">8</value>
+					<value level="8">9</value>
+					<value level="9">10</value>
+					<value level="10">11</value>
+					<value level="11">12</value>
+					<value level="12">13</value>
+					<value level="13">14</value>
+					<value level="14">15</value>
+					<value level="15">16</value>
+					<value level="16">16</value>
+				</skillLevel>
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="6816" toLevel="16" name="Deadly Bleed">
 		<!-- Level 1: Bleed becomes deeper and for 10 sec., 330 HP is decreased every second. If not treated, the bleed will worsen. -->
@@ -563,7 +605,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -606,7 +649,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
 	<skill id="6820" toLevel="1" name="P. Def. Enhance">
@@ -758,7 +802,6 @@
 		<abnormalTime>3</abnormalTime>
 		<abnormalType>TURN_STONE</abnormalType>
 		<abnormalVisualEffect>FLESH_STONE</abnormalVisualEffect>
-		<activateRate>80</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<castRange>300</castRange>
@@ -1109,7 +1152,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>123</mpConsume>
+		<mpConsume>98</mpConsume>
+		<mpInitialConsume>25</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>300</power>
@@ -1127,7 +1171,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>63</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="6848" toLevel="1" name="Summoner Appearance">
@@ -1216,7 +1261,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>63</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>100</power>
@@ -1245,7 +1291,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>63</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<trait>SLEEP</trait>
 		<effects>
@@ -1276,7 +1323,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<trait>HOLD</trait>
 		<effects>
 			<effect name="Root" />
@@ -1409,7 +1457,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1431,7 +1480,6 @@
 		<abnormalTime>6</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
-		<activateRate>70</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>100</castRange>
@@ -1444,13 +1492,18 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>80</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>100</power>
 				<ticks>1</ticks>
 			</effect>
 		</effects>
+		<endEffects>
+			<effect name="CallSkill">
+				<skillId>6815</skillId> <!-- Deadly Poison -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="6863" toLevel="1" name="Poison">
 		<!-- For 10 sec., inflicts poison and decreases 120 HP every second. -->
@@ -1476,13 +1529,18 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>80</mpConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>120</power>
 				<ticks>1</ticks>
 			</effect>
 		</effects>
+		<endEffects>
+			<effect name="CallSkill">
+				<skillId>6815</skillId> <!-- Deadly Poison -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="6864" toLevel="1" name="Summon">
 		<icon>icon.skill0000</icon>
@@ -1614,7 +1672,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>123</mpConsume>
+		<mpConsume>98</mpConsume>
+		<mpInitialConsume>25</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>100</power>
@@ -1638,7 +1697,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>122</mpConsume>
+		<mpConsume>96</mpConsume>
+		<mpInitialConsume>26</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>100</power>
@@ -1824,7 +1884,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>78</mpConsume>
+		<mpConsume>62</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -2166,7 +2227,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>123</mpConsume>
+		<mpConsume>98</mpConsume>
+		<mpInitialConsume>25</mpInitialConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
 	</skill>
 	<skill id="6891" toLevel="1" name="Power Attack">

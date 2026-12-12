@@ -14,7 +14,7 @@
 		<acquire exp="6804" sp="1" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4234" hpRegen="6.5" mp="1846" mpRegen="2.4" />
-			<attack physical="481.34551" magical="328.69659" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="481.34551" magical="328.69659" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="247.65008" magical="181.21958" />
 			<speed>
 				<walk ground="1" />
@@ -42,7 +42,7 @@
 			<skill id="4333" level="5" /> <!-- Dark Attack Resistance -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="450" clanHelpRange="400" isAggressive="true">
+		<ai aggroRange="200" clanHelpRange="400" isAggressive="true">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 				<ignoreNpcId>20134</ignoreNpcId> <!-- Cave Maiden -->
@@ -80,7 +80,7 @@
 		<acquire exp="6480" sp="1" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="39" hpRegen="6.5" mp="40" mpRegen="2.4" />
-			<attack physical="529.48" magical="328.7" random="30" critical="4" accuracy="3.75" attackSpeed="257" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="529.48" magical="328.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="247.65" magical="181.22" />
 			<speed>
 				<walk ground="1" />
@@ -107,7 +107,7 @@
 			<skill id="4333" level="5" /> <!-- Dark Attack Resistance -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai aggroRange="450" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="300" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 				<ignoreNpcId>20134</ignoreNpcId> <!-- Cave Maiden -->

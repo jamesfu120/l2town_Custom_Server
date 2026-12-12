@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectList;
 
 /**
+ * Handles the admin command for managing conquest systems.<br>
+ * This class allows administrators to interact with and modify conquest data.
  * @author CostyKiller
  */
 public class AdminConquest implements IAdminCommandHandler
@@ -50,6 +52,14 @@ public class AdminConquest implements IAdminCommandHandler
 	private static final int FIRE_TOTEM_SKILL_ID = 34501;
 	private static final int FLAME_SPARK_SKILL_ID = 34502;
 	
+	/**
+	 * Processes admin commands related to conquest abilities.<br>
+	 * Validates the target player before executing any actions.<br>
+	 * Handles setting, resetting, and viewing conquest ability levels.
+	 * @param command The command string sent by the administrator.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully; {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -282,13 +292,13 @@ public class AdminConquest implements IAdminCommandHandler
 		activeChar.sendPacket(new DyeEffectList(target));
 		
 		return true;
-		
 	}
 	
 	/**
-	 * Helper method to build and send the conquest menu HTML
-	 * @param activeChar the admin character
-	 * @param target the target player
+	 * Displays the conquest menu to a specific player.<br>
+	 * This method retrieves ability levels for the target and sends an HTML packet to the active character.
+	 * @param activeChar The player who will receive the menu message.
+	 * @param target The player whose conquest data will be displayed.
 	 */
 	private void showConquestMenu(Player activeChar, Player target)
 	{
@@ -318,29 +328,41 @@ public class AdminConquest implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, content));
 	}
 	
+	/**
+	 * Checks the current levels of a player's conquest abilities.<br>
+	 * It evaluates multiple ability variables to determine a progress rank.
+	 * @param target The {@code Player} whose abilities are being checked.
+	 * @return An {@code int} representing the rank level, where 3 is max and 0 is none.
+	 */
 	public int checkAbilitySetLevels(Player target)
 	{
-		if ((target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_LEVEL, 0) == 10) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_LEVEL, 0) == 10) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_LEVEL, 0) == 10) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_LEVEL, 0) == 10) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_LEVEL, 0) == 10))
+		final int fireSourceLevel = target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_LEVEL, 0);
+		final int lifeSourceLevel = target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_LEVEL, 0);
+		final int flameSparkLevel = target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_LEVEL, 0);
+		final int fireTotemLevel = target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_LEVEL, 0);
+		final int battleSoulLevel = target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_LEVEL, 0);
+		
+		if ((fireSourceLevel == 10) //
+			&& (lifeSourceLevel == 10) //
+			&& (flameSparkLevel == 10) //
+			&& (fireTotemLevel == 10) //
+			&& (battleSoulLevel == 10))
 		{
 			return 3;
 		}
-		else if ((target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_LEVEL, 0) >= 6) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_LEVEL, 0) >= 6) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_LEVEL, 0) >= 6) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_LEVEL, 0) >= 6) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_LEVEL, 0) >= 6))
+		else if ((fireSourceLevel >= 6) //
+			&& (lifeSourceLevel >= 6) //
+			&& (flameSparkLevel >= 6) //
+			&& (fireTotemLevel >= 6) //
+			&& (battleSoulLevel >= 6))
 		{
 			return 2;
 		}
-		else if ((target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_SOURCE_LEVEL, 0) >= 3) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_LEVEL, 0) >= 3) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_LEVEL, 0) >= 3) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_LEVEL, 0) >= 3) //
-			&& (target.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_LEVEL, 0) >= 3))
+		else if ((fireSourceLevel >= 3) //
+			&& (lifeSourceLevel >= 3) //
+			&& (flameSparkLevel >= 3) //
+			&& (fireTotemLevel >= 3) //
+			&& (battleSoulLevel >= 3))
 		{
 			return 1;
 		}
@@ -350,6 +372,11 @@ public class AdminConquest implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available admin conquest commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

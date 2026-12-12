@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 /**
  * Soul Frost Sword (10465)
  * @URL http://l2on.net/?c=quests&id=10465
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10465_SoulFrostSword extends Quest
 {
@@ -80,6 +80,11 @@ public class Q10465_SoulFrostSword extends Quest
 			}
 			case "30471-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, PRACTICE_STORMBRINGER, 1);
 				giveItems(player, PRACTICE_SOUL_CRYSTAL, 1);
@@ -95,6 +100,11 @@ public class Q10465_SoulFrostSword extends Quest
 			}
 			case "30471-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, PRACTICE_STORMBRINGER, -1);
 				giveItems(player, ADENA);
 				addExpAndSp(player, EXP_REWARD, SP_REWARD);

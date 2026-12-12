@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 
 /**
+ * This task manages the periodic timing for command channel updates.<br>
+ * It ensures that {@code Attackable} entities process their respective commands at regular intervals.
  * @author xban1x
  */
 public class CommandChannelTimer implements Runnable
 {
 	private final Attackable _attackable;
 	
+	/**
+	 * Creates a new {@code CommandChannelTimer} for a specific target.<br>
+	 * This timer will manage actions related to the provided {@code Attackable}.
+	 * @param attackable The {@code Attackable} entity to be tracked by this timer.
+	 */
 	public CommandChannelTimer(Attackable attackable)
 	{
 		_attackable = attackable;

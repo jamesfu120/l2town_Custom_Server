@@ -22,16 +22,15 @@ package quests.Q00764_WeakeningTheVarkaSilenosForces;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Weakening the Varka Silenos Forces (764)
  * @URL https://l2wiki.com/Weakening_the_Varka_Silenos_Forces
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 {
@@ -77,7 +76,6 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 		addKillId(MONSTERS);
 		registerQuestItems(BADGE_SOLDIER, BADGE_GENERAL);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33853-00.htm");
-		addCondNotRace(Race.ERTHEIA, "33853-07.html");
 	}
 	
 	@Override
@@ -103,17 +101,27 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 			}
 			case "33853-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33853-06a.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, BADGE_SOLDIER) >= 50) && (getQuestItemsCount(player, BADGE_GENERAL) < 100))
 				{
 					addExpAndSp(player, 19164600, 191646);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -121,7 +129,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 38329200, 383292);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 2);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -129,7 +137,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 57493800, 574938);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 3);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -137,7 +145,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 76658400, 766584);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 4);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -145,7 +153,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 95823000, 958230);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 5);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -153,7 +161,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 114987600, 1149876);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 6);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -161,7 +169,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 134152200, 1341522);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 7);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -169,7 +177,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 153316800, 1533168);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 8);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -177,7 +185,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 172481400, 1724814);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 9);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
@@ -185,7 +193,7 @@ public class Q00764_WeakeningTheVarkaSilenosForces extends Quest
 				{
 					addExpAndSp(player, 191646000, 1916460);
 					giveItems(player, STEEL_DOOR_GUILD_BOX, 10);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

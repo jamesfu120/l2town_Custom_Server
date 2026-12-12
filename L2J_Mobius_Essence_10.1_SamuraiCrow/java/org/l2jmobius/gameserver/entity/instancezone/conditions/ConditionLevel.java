@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance level condition
+ * Represents a condition based on the instance level.<br>
+ * This class is used to check if an entity meets specific requirements related to the {@code InstanceTemplate} level.
  * @author malyelfik
  */
 public class ConditionLevel extends Condition
@@ -32,6 +33,15 @@ public class ConditionLevel extends Condition
 	private final int _min;
 	private final int _max;
 	
+	/**
+	 * Creates a new {@code ConditionLevel} instance.<br>
+	 * This constructor initializes the level requirements for an instance zone.<br>
+	 * It sets the minimum and maximum levels based on the provided parameters.
+	 * @param template The {@code InstanceTemplate} associated with this condition.
+	 * @param parameters The {@code StatSet} containing the min and max level values.
+	 * @param onlyLeader Determines if the condition applies only to the party leader.
+	 * @param showMessageAndHtml Determines if a message should be shown to the player.
+	 */
 	public ConditionLevel(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, onlyLeader, showMessageAndHtml);
@@ -44,6 +54,13 @@ public class ConditionLevel extends Condition
 		setSystemMessage(SystemMessageId.C1_DOES_NOT_MEET_LEVEL_REQUIREMENTS_AND_CANNOT_ENTER, (msg, player) -> msg.addString(player.getName()));
 	}
 	
+	/**
+	 * Checks if the {@code Player} level is within a specific range.<br>
+	 * The level must be between the minimum and maximum values defined for this condition.
+	 * @param player The {@code Player} whose level will be checked.
+	 * @param npc The {@code Npc} associated with the condition.
+	 * @return {@code true} if the {@code Player} level is within range, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean test(Player player, Npc npc)
 	{

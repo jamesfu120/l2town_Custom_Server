@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the composition of new henna potency data.<br>
+ * It sends updated potency information to the client for {@code NewHenna} items.
  * @author Index, Serenitty
  */
 public class NewHennaPotenCompose extends ServerPacket
@@ -34,6 +36,13 @@ public class NewHennaPotenCompose extends ServerPacket
 	private final int _resultItemId;
 	private final boolean _success;
 	
+	/**
+	 * Constructs a new {@code NewHennaPotenCompose} packet.<br>
+	 * This packet sends the results of a henna composition to the client.
+	 * @param resultHennaId The ID of the resulting henna item.
+	 * @param resultItemId The ID of the resulting item produced.
+	 * @param success A boolean indicating if the composition was successful.
+	 */
 	public NewHennaPotenCompose(int resultHennaId, int resultItemId, boolean success)
 	{
 		_resultHennaId = resultHennaId;

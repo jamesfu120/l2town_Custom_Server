@@ -25,17 +25,32 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is allowed to add a skill to their bookmark slots.<br>
+ * This condition validates the availability of space within the {@code Player}'s bookmark system.
  * @author
  */
 public class CanBookmarkAddSlotSkillCondition implements ISkillCondition
 {
 	private final int _teleportBookmarkSlots;
 	
+	/**
+	 * Creates a new condition to check for bookmark slot availability.<br>
+	 * It initializes the required slots from the provided configuration.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CanBookmarkAddSlotSkillCondition(StatSet params)
 	{
 		_teleportBookmarkSlots = params.getInt("teleportBookmarkSlots");
 	}
 	
+	/**
+	 * Checks if the caster can use a skill to add a bookmark slot.<br>
+	 * It verifies that the player has not reached the maximum limit of slots.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the slot can be added, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

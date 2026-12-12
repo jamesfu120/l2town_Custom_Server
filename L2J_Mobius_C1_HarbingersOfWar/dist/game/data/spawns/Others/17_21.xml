@@ -1,98 +1,668 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="gludio_t17_21_010">
+		<territories>
+			<territory name="gludio_t17_21_010" minZ="-3547" maxZ="-2347">
+				<node x="-85788" y="109934" />
+				<node x="-83792" y="109070" />
+				<node x="-80744" y="111826" />
+				<node x="-83056" y="112998" />
+			</territory>
+		</territories>
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20335" count="2" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20043" count="2" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t17_21_011">
+		<territories>
+			<territory name="gludio_t17_21_011" minZ="-3907" maxZ="-2907">
+				<node x="-83215" y="105014" />
+				<node x="-78115" y="101922" />
+				<node x="-76871" y="105270" />
+				<node x="-80243" y="108538" />
+				<node x="-83591" y="108078" />
+			</territory>
+		</territories>
+		<npc id="20360" count="6" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20335" count="6" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20043" count="6" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t17_21_012">
+		<territories>
+			<territory name="gludio_t17_21_012" minZ="-3973" maxZ="-3173">
+				<node x="-77791" y="101979" />
+				<node x="-71979" y="100911" />
+				<node x="-68403" y="105635" />
+				<node x="-73203" y="108795" />
+				<node x="-76671" y="105251" />
+			</territory>
+		</territories>
+		<npc id="20360" count="7" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20335" count="7" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20043" count="6" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t17_21_013">
+		<territories>
+			<territory name="gludio_t17_21_013" minZ="-3964" maxZ="-3364">
+				<node x="-71949" y="100843" />
+				<node x="-65789" y="99787" />
+				<node x="-65813" y="105351" />
+				<node x="-68357" y="105667" />
+			</territory>
+		</territories>
+		<npc id="20360" count="4" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20335" count="4" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20043" count="5" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t17_21_014">
+		<territories>
+			<territory name="gludio_t17_21_014" minZ="-3936" maxZ="-3386">
+				<node x="-73053" y="98425" />
+				<node x="-65829" y="98449" />
+				<node x="-65821" y="99665" />
+				<node x="-77933" y="101857" />
+				<node x="-78261" y="100293" />
+			</territory>
+		</territories>
+		<npc id="20360" count="8" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20335" count="8" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20043" count="8" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_t17_21_015">
+		<territories>
+			<territory name="gludio_t17_21_015" minZ="-3924" maxZ="-3224">
+				<node x="-68468" y="105834" />
+				<node x="-65816" y="105450" />
+				<node x="-65824" y="112606" />
+				<node x="-69216" y="113382" />
+				<node x="-73064" y="108922" />
+			</territory>
+		</territories>
+		<npc id="20360" count="6" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20335" count="6" respawnTime="35sec" /> <!-- Grizzly Bear -->
+		<npc id="20043" count="5" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+	</spawn>
+	<spawn name="gludio_tt17_21_016">
+		<territories>
+			<territory name="gludio_tt17_21_016" minZ="-3691" maxZ="-3291">
+				<node x="-67186" y="113700" />
+				<node x="-65818" y="113184" />
+				<node x="-65818" y="118440" />
+				<node x="-68270" y="118280" />
+				<node x="-68350" y="115176" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="2" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="2" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t17_21_017">
+		<territories>
+			<territory name="gludio_t17_21_017" minZ="-3879" maxZ="-3179">
+				<node x="-68328" y="118346" />
+				<node x="-65812" y="118502" />
+				<node x="-65812" y="121366" />
+				<node x="-68344" y="125386" />
+				<node x="-71020" y="123646" />
+			</territory>
+		</territories>
+		<npc id="20510" count="3" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="5" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="5" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="3" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t17_21_018">
+		<territories>
+			<territory name="gludio_t17_21_018" minZ="-4344" maxZ="-3344">
+				<node x="-71299" y="123478" />
+				<node x="-69647" y="124522" />
+				<node x="-71719" y="128322" />
+				<node x="-72499" y="128210" />
+				<node x="-73575" y="126794" />
+				<node x="-73167" y="125202" />
+			</territory>
+		</territories>
+		<npc id="20510" count="2" respawnTime="35sec" /> <!-- Puma -->
+		<npc id="20012" count="2" respawnTime="35sec" /> <!-- Gora Werewolf -->
+		<npc id="20360" count="2" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20032" count="2" respawnTime="35sec" /> <!-- Pinrul -->
+	</spawn>
+	<spawn name="gludio_t17_21_019">
+		<territories>
+			<territory name="gludio_t17_21_019" minZ="-3900" maxZ="-2900">
+				<node x="-72334" y="128318" />
+				<node x="-68618" y="128946" />
+				<node x="-68446" y="130902" />
+				<node x="-71902" y="130754" />
+			</territory>
+		</territories>
+		<npc id="20009" count="2" respawnTime="35sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="1" respawnTime="35sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20028" count="1" respawnTime="35sec" /> <!-- Pincher -->
+		<npc id="20017" count="2" respawnTime="35sec" /> <!-- Vuku Orc Fighter -->
+	</spawn>
+	<spawn name="gludio_t17_21_020">
+		<territories>
+			<territory name="gludio_t17_21_020" minZ="-4073" maxZ="-2873">
+				<node x="-73935" y="116601" />
+				<node x="-71391" y="116473" />
+				<node x="-69203" y="118001" />
+				<node x="-71115" y="121521" />
+				<node x="-74011" y="124573" />
+				<node x="-77775" y="122393" />
+				<node x="-78631" y="120589" />
+			</territory>
+		</territories>
+		<npc id="20009" count="6" respawnTime="35sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="3" respawnTime="35sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20028" count="6" respawnTime="35sec" /> <!-- Pincher -->
+		<npc id="20017" count="7" respawnTime="35sec" /> <!-- Vuku Orc Fighter -->
+	</spawn>
+	<spawn name="gludio_t17_21_021">
+		<territories>
+			<territory name="gludio_t17_21_021" minZ="-4337" maxZ="-3337">
+				<node x="-77497" y="122555" />
+				<node x="-74109" y="124719" />
+				<node x="-74365" y="128435" />
+				<node x="-78573" y="127551" />
+				<node x="-80593" y="124663" />
+			</territory>
+		</territories>
+		<npc id="20009" count="6" respawnTime="35sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="3" respawnTime="35sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20028" count="5" respawnTime="35sec" /> <!-- Pincher -->
+		<npc id="20017" count="5" respawnTime="35sec" /> <!-- Vuku Orc Fighter -->
+	</spawn>
+	<spawn name="gludio_t17_21_022">
+		<territories>
+			<territory name="gludio_t17_21_022" minZ="-3763" maxZ="-3363">
+				<node x="-84689" y="126409" />
+				<node x="-80681" y="124681" />
+				<node x="-78597" y="127577" />
+				<node x="-80205" y="129017" />
+			</territory>
+		</territories>
+		<npc id="20009" count="3" respawnTime="35sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="2" respawnTime="35sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20028" count="2" respawnTime="35sec" /> <!-- Pincher -->
+		<npc id="20017" count="3" respawnTime="35sec" /> <!-- Vuku Orc Fighter -->
+	</spawn>
+	<spawn name="gludio_t17_21_023">
+		<territories>
+			<territory name="gludio_t17_21_023" minZ="-3699" maxZ="-3299">
+				<node x="-83481" y="129315" />
+				<node x="-79569" y="129223" />
+				<node x="-79485" y="130755" />
+				<node x="-84461" y="130811" />
+			</territory>
+		</territories>
+		<npc id="20009" count="3" respawnTime="35sec" /> <!-- Vuku Orc -->
+		<npc id="20011" count="1" respawnTime="35sec" /> <!-- Vuku Orc Archer -->
+		<npc id="20028" count="2" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t17_21_024">
+		<territories>
+			<territory name="gludio_t17_21_024" minZ="-3354" maxZ="-2354">
+				<node x="-93311" y="129484" />
+				<node x="-88791" y="127828" />
+				<node x="-85211" y="130748" />
+				<node x="-92367" y="130812" />
+			</territory>
+		</territories>
+		<npc id="20010" count="3" respawnTime="35sec" /> <!-- Felim Lizardman Scout -->
+		<npc id="20028" count="3" respawnTime="35sec" /> <!-- Pincher -->
+		<npc id="20014" count="4" respawnTime="35sec" /> <!-- Felim Lizardman Warrior -->
+	</spawn>
+	<spawn name="gludio_t17_21_041">
+		<territories>
+			<territory name="gludio_t17_21_041" minZ="-3952" maxZ="-3752">
+				<node x="-72814" y="101878" />
+				<node x="-72294" y="102030" />
+				<node x="-72114" y="102626" />
+				<node x="-72622" y="103102" />
+				<node x="-72962" y="102838" />
+				<node x="-73206" y="102246" />
+			</territory>
+		</territories>
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t17_21_042">
+		<territories>
+			<territory name="gludio_t17_21_042" minZ="-3908" maxZ="-3508">
+				<node x="-73534" y="103940" />
+				<node x="-71034" y="103592" />
+				<node x="-69894" y="105052" />
+				<node x="-72786" y="105928" />
+			</territory>
+		</territories>
+		<npc id="20335" count="4" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t17_21_043">
+		<territories>
+			<territory name="gludio_t17_21_043" minZ="-3838" maxZ="-3438">
+				<node x="-67867" y="101469" />
+				<node x="-66351" y="101577" />
+				<node x="-66171" y="104273" />
+				<node x="-68059" y="103549" />
+			</territory>
+		</territories>
+		<npc id="20335" count="3" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t17_21_044">
+		<territories>
+			<territory name="gludio_t17_21_044" minZ="-3904" maxZ="-3454">
+				<node x="-70298" y="109421" />
+				<node x="-68254" y="106977" />
+				<node x="-66262" y="107601" />
+				<node x="-67270" y="111409" />
+			</territory>
+		</territories>
+		<npc id="20335" count="5" respawnTime="35sec" /> <!-- Grizzly Bear -->
+	</spawn>
+	<spawn name="gludio_t17_21_045">
+		<territories>
+			<territory name="gludio_t17_21_045" minZ="-3716" maxZ="-3516">
+				<node x="-67268" y="119399" />
+				<node x="-66720" y="119411" />
+				<node x="-66492" y="119899" />
+				<node x="-66708" y="120163" />
+				<node x="-67364" y="119859" />
+			</territory>
+		</territories>
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t17_21_046">
+		<territories>
+			<territory name="gludio_t17_21_046" minZ="-3733" maxZ="-3533">
+				<node x="-75419" y="120469" />
+				<node x="-74363" y="120413" />
+				<node x="-73963" y="121081" />
+				<node x="-75307" y="121409" />
+			</territory>
+		</territories>
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t17_21_047">
+		<territories>
+			<territory name="gludio_t17_21_047" minZ="-3641" maxZ="-3341">
+				<node x="-72956" y="119947" />
+				<node x="-71028" y="118559" />
+				<node x="-70188" y="119447" />
+				<node x="-71364" y="120987" />
+			</territory>
+		</territories>
+		<npc id="20028" count="3" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="gludio_t17_21_048">
+		<territories>
+			<territory name="gludio_t17_21_048" minZ="-4073" maxZ="-3673">
+				<node x="-78679" y="125980" />
+				<node x="-75403" y="124784" />
+				<node x="-74783" y="126864" />
+				<node x="-77067" y="127576" />
+			</territory>
+		</territories>
+		<npc id="20028" count="3" respawnTime="35sec" /> <!-- Pincher -->
+	</spawn>
+	<spawn name="quest_030919_t17_21_001">
+		<territories>
+			<territory name="quest_030919_t17_21_001" minZ="-3696" maxZ="-3196">
+				<node x="-87084" y="108648" />
+				<node x="-84316" y="107836" />
+				<node x="-84880" y="109568" />
+				<node x="-85676" y="109872" />
+			</territory>
+		</territories>
+		<npc id="27051" count="1" respawnTime="480sec" /> <!-- Bumbum -->
+	</spawn>
+	<spawn name="gludio_t17_21_001">
+		<territories>
+			<territory name="gludio_t17_21_001" minZ="-3777" maxZ="-3377">
+				<node x="-96584" y="98455" />
+				<node x="-90944" y="98459" />
+				<node x="-92648" y="103411" />
+				<node x="-95780" y="103863" />
+				<node x="-98176" y="102999" />
+				<node x="-98208" y="99767" />
+			</territory>
+		</territories>
+		<npc id="20494" count="6" respawnTime="90sec" /> <!-- Turek War Hound -->
+		<npc id="20500" count="6" respawnTime="90sec" /> <!-- Turek Orc Sentinel -->
+		<npc id="20499" count="6" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="6" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20498" count="6" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn name="gludio_t17_21_002">
+		<territories>
+			<territory name="gludio_t17_21_002" minZ="-3673" maxZ="-3273">
+				<node x="-90867" y="98423" />
+				<node x="-87507" y="98471" />
+				<node x="-86667" y="102683" />
+				<node x="-89991" y="104323" />
+				<node x="-92551" y="103295" />
+			</territory>
+		</territories>
+		<npc id="20494" count="4" respawnTime="90sec" /> <!-- Turek War Hound -->
+		<npc id="20500" count="5" respawnTime="90sec" /> <!-- Turek Orc Sentinel -->
+		<npc id="20499" count="5" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="4" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20498" count="4" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn name="gludio_t17_21_003">
+		<territories>
+			<territory name="gludio_t17_21_003" minZ="-3622" maxZ="-3222">
+				<node x="-92741" y="103931" />
+				<node x="-90609" y="104859" />
+				<node x="-88933" y="108087" />
+				<node x="-94021" y="109279" />
+				<node x="-95613" y="104323" />
+			</territory>
+		</territories>
+		<npc id="20494" count="4" respawnTime="90sec" /> <!-- Turek War Hound -->
+		<npc id="20500" count="5" respawnTime="90sec" /> <!-- Turek Orc Sentinel -->
+		<npc id="20499" count="5" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="4" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20498" count="4" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn name="gludio_t17_21_004">
+		<territories>
+			<territory name="gludio_t17_21_004" minZ="-3625" maxZ="-3225">
+				<node x="-98171" y="103785" />
+				<node x="-95679" y="104365" />
+				<node x="-94071" y="109289" />
+				<node x="-96615" y="111217" />
+				<node x="-98175" y="111125" />
+			</territory>
+		</territories>
+		<npc id="20494" count="4" respawnTime="90sec" /> <!-- Turek War Hound -->
+		<npc id="20500" count="4" respawnTime="90sec" /> <!-- Turek Orc Sentinel -->
+		<npc id="20499" count="4" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="4" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20498" count="4" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn name="gludio_t17_21_005">
+		<territories>
+			<territory name="gludio_t17_21_005" minZ="-3730" maxZ="-2930">
+				<node x="-92570" y="108924" />
+				<node x="-88998" y="108036" />
+				<node x="-88002" y="109444" />
+				<node x="-87890" y="114768" />
+				<node x="-92066" y="113508" />
+			</territory>
+		</territories>
+		<npc id="20499" count="5" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="5" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="6" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20497" count="6" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn name="gludio_t17_21_006">
+		<territories>
+			<territory name="gludio_t17_21_006" minZ="-3651" maxZ="-3201">
+				<node x="-94110" y="109394" />
+				<node x="-92622" y="108966" />
+				<node x="-92146" y="113402" />
+				<node x="-94326" y="114718" />
+				<node x="-98230" y="114826" />
+				<node x="-98198" y="112378" />
+			</territory>
+		</territories>
+		<npc id="20499" count="5" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="5" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="6" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20497" count="6" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn name="gludio_t17_21_007">
+		<territories>
+			<territory name="gludio_t17_21_007" minZ="-3670" maxZ="-2820">
+				<node x="-98148" y="116460" />
+				<node x="-92092" y="113548" />
+				<node x="-87932" y="114796" />
+				<node x="-88380" y="118716" />
+				<node x="-92500" y="120656" />
+				<node x="-97976" y="121112" />
+			</territory>
+		</territories>
+		<npc id="20499" count="9" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="9" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="9" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20497" count="9" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn name="gludio_t17_21_008">
+		<territories>
+			<territory name="gludio_t17_21_008" minZ="-3391" maxZ="-2041">
+				<node x="-93833" y="121133" />
+				<node x="-90501" y="120345" />
+				<node x="-89421" y="121965" />
+				<node x="-92149" y="123477" />
+			</territory>
+		</territories>
+		<npc id="20499" count="2" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="2" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="3" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20497" count="2" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn name="gludio_t17_21_009">
+		<territories>
+			<territory name="gludio_t17_21_009" minZ="-3462" maxZ="-2462">
+				<node x="-87854" y="110227" />
+				<node x="-85114" y="115419" />
+				<node x="-87794" y="115743" />
+			</territory>
+		</territories>
+		<npc id="20499" count="2" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20496" count="2" respawnTime="90sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="2" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20497" count="2" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn name="gludio_t17_21_025">
+		<territories>
+			<territory name="gludio_t17_21_025" minZ="-3635" maxZ="-3435">
+				<node x="-94820" y="99946" />
+				<node x="-94036" y="99634" />
+				<node x="-93412" y="100346" />
+				<node x="-94000" y="100938" />
+				<node x="-94696" y="100366" />
+			</territory>
+		</territories>
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_026">
+		<territories>
+			<territory name="gludio_t17_21_026" minZ="-3611" maxZ="-3361">
+				<node x="-97353" y="101261" />
+				<node x="-95921" y="100029" />
+				<node x="-94377" y="101701" />
+				<node x="-96025" y="102633" />
+			</territory>
+		</territories>
+		<npc id="20500" count="2" respawnTime="90sec" /> <!-- Turek Orc Sentinel -->
+		<npc id="20499" count="2" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn name="gludio_t17_21_027">
+		<territories>
+			<territory name="gludio_t17_21_027" minZ="-3640" maxZ="-3390">
+				<node x="-91022" y="100148" />
+				<node x="-90138" y="99736" />
+				<node x="-90034" y="100364" />
+				<node x="-90994" y="100776" />
+			</territory>
+		</territories>
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_028">
+		<territories>
+			<territory name="gludio_t17_21_028" minZ="-3488" maxZ="-3238">
+				<node x="-90810" y="101478" />
+				<node x="-89086" y="101338" />
+				<node x="-88650" y="102582" />
+				<node x="-90418" y="102818" />
+			</territory>
+		</territories>
+		<npc id="20500" count="2" respawnTime="90sec" /> <!-- Turek Orc Sentinel -->
+		<npc id="20499" count="2" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn name="gludio_t17_21_029">
+		<territories>
+			<territory name="gludio_t17_21_029" minZ="-3617" maxZ="-3367">
+				<node x="-91762" y="106794" />
+				<node x="-91178" y="107326" />
+				<node x="-91642" y="107806" />
+				<node x="-92186" y="107738" />
+				<node x="-92430" y="107458" />
+				<node x="-92310" y="106962" />
+			</territory>
+		</territories>
+		<npc id="20495" count="2" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_030">
+		<territories>
+			<territory name="gludio_t17_21_030" minZ="-3576" maxZ="-3176">
+				<node x="-94984" y="104809" />
+				<node x="-92868" y="104477" />
+				<node x="-91220" y="105385" />
+				<node x="-92816" y="105957" />
+				<node x="-94032" y="105881" />
+			</territory>
+		</territories>
+		<npc id="20499" count="3" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20498" count="2" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn name="gludio_t17_21_031">
+		<territories>
+			<territory name="gludio_t17_21_031" minZ="-3483" maxZ="-3283">
+				<node x="-97621" y="106485" />
+				<node x="-97165" y="106405" />
+				<node x="-96689" y="106861" />
+				<node x="-97149" y="107309" />
+				<node x="-97589" y="107181" />
+			</territory>
+		</territories>
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_032">
+		<territories>
+			<territory name="gludio_t17_21_032" minZ="-3543" maxZ="-3143">
+				<node x="-97869" y="109114" />
+				<node x="-96509" y="108254" />
+				<node x="-94905" y="109050" />
+				<node x="-96861" y="110410" />
+			</territory>
+		</territories>
+		<npc id="20499" count="2" respawnTime="90sec" /> <!-- Turek Orc Footman -->
+		<npc id="20498" count="2" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20497" count="2" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn name="gludio_t17_21_033">
+		<territories>
+			<territory name="gludio_t17_21_033" minZ="-3554" maxZ="-3354">
+				<node x="-91393" y="110355" />
+				<node x="-90705" y="110199" />
+				<node x="-90369" y="110979" />
+				<node x="-90545" y="111359" />
+				<node x="-91145" y="111391" />
+			</territory>
+		</territories>
+		<npc id="20495" count="2" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_034">
+		<territories>
+			<territory name="gludio_t17_21_034" minZ="-3612" maxZ="-3112">
+				<node x="-91044" y="109007" />
+				<node x="-89424" y="108939" />
+				<node x="-88776" y="109763" />
+				<node x="-89408" y="110647" />
+			</territory>
+		</territories>
+		<npc id="20498" count="2" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20497" count="1" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20501" count="1" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+	</spawn>
+	<spawn name="gludio_t17_21_035">
+		<territories>
+			<territory name="gludio_t17_21_035" minZ="-3684" maxZ="-3484">
+				<node x="-94671" y="110461" />
+				<node x="-94131" y="109917" />
+				<node x="-93667" y="110797" />
+				<node x="-94499" y="111113" />
+			</territory>
+		</territories>
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_036">
+		<territories>
+			<territory name="gludio_t17_21_036" minZ="-3708" maxZ="-3408">
+				<node x="-96817" y="112514" />
+				<node x="-93601" y="111590" />
+				<node x="-93781" y="113482" />
+				<node x="-95721" y="114286" />
+			</territory>
+		</territories>
+		<npc id="20498" count="2" respawnTime="90sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20497" count="2" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20495" count="2" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+	</spawn>
+	<spawn name="gludio_t17_21_037">
+		<territories>
+			<territory name="gludio_t17_21_037" minZ="-3433" maxZ="-3233">
+				<node x="-90935" y="117283" />
+				<node x="-90403" y="117299" />
+				<node x="-90151" y="118111" />
+				<node x="-90935" y="118519" />
+				<node x="-91491" y="118123" />
+				<node x="-91415" y="117591" />
+			</territory>
+		</territories>
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20495" count="2" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+		<npc id="20546" count="2" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="gludio_t17_21_038">
+		<territories>
+			<territory name="gludio_t17_21_038" minZ="-3525" maxZ="-3275">
+				<node x="-95283" y="117499" />
+				<node x="-93975" y="117035" />
+				<node x="-93019" y="119323" />
+				<node x="-95247" y="119847" />
+			</territory>
+		</territories>
+		<npc id="20497" count="2" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20495" count="2" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+	</spawn>
+	<spawn name="gludio_t17_21_039">
+		<territories>
+			<territory name="gludio_t17_21_039" minZ="-3633" maxZ="-3233">
+				<node x="-93285" y="115204" />
+				<node x="-90873" y="114468" />
+				<node x="-90497" y="115780" />
+				<node x="-91873" y="116912" />
+			</territory>
+		</territories>
+		<npc id="20497" count="2" respawnTime="90sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20501" count="2" respawnTime="90sec" /> <!-- Turek Orc Shaman -->
+		<npc id="20495" count="2" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+	</spawn>
+	<spawn name="gludio_t17_21_040">
+		<territories>
+			<territory name="gludio_t17_21_040" minZ="-3263" maxZ="-2813">
+				<node x="-92058" y="121211" />
+				<node x="-91614" y="121111" />
+				<node x="-91462" y="121411" />
+				<node x="-91874" y="121635" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="90sec" /> <!-- Turek Orc Warlord -->
+		<npc id="20546" count="1" respawnTime="90sec" /> <!-- Turek Orc Elder -->
+	</spawn>
 	<spawn name="17_21">
-		<npc id="20008" x="-66745" y="102598" z="-3726" heading="45385" respawnDelay="25" /> <!-- Felim Lizardman -->
-		<npc id="20008" x="-65619" y="104603" z="-3600" heading="3435" respawnDelay="25" /> <!-- Felim Lizardman -->
-		<npc id="20010" x="-70026" y="100116" z="-3862" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-69427" y="98402" z="-3714" heading="15989" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-69260" y="101588" z="-3888" heading="7438" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-69222" y="100116" z="-3854" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-67621" y="104406" z="-3780" heading="29691" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-67597" y="103531" z="-3763" heading="31864" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20010" x="-66443" y="104024" z="-3697" heading="7100" respawnDelay="25" /> <!-- Felim Lizardman Scout -->
-		<npc id="20012" x="-73890" y="99919" z="-3624" heading="31070" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20012" x="-71567" y="99865" z="-3630" heading="557" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20012" x="-71094" y="102790" z="-3870" heading="24647" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20012" x="-68318" y="98984" z="-3708" heading="32381" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20012" x="-65955" y="99422" z="-3656" heading="0" respawnDelay="25" /> <!-- Gora Werewolf -->
-		<npc id="20014" x="-70370" y="105549" z="-3856" heading="12183" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-69924" y="103349" z="-3869" heading="42206" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-69211" y="107278" z="-3844" heading="35813" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-68508" y="108879" z="-3725" heading="23126" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-68016" y="106414" z="-3948" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-67512" y="105524" z="-3948" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-66589" y="107904" z="-3756" heading="18805" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-66203" y="105702" z="-3948" heading="0" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-65897" y="102322" z="-3671" heading="48956" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20014" x="-65621" y="107481" z="-3697" heading="17696" respawnDelay="25" /> <!-- Felim Lizardman Warrior -->
-		<npc id="20021" x="-67116" y="99470" z="-3740" heading="22457" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20021" x="-66690" y="101492" z="-3705" heading="58001" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20021" x="-66363" y="100229" z="-3727" heading="25317" respawnDelay="25" /> <!-- Red Bear -->
-		<npc id="20038" x="-74995" y="98553" z="-3300" heading="35046" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20038" x="-74912" y="100898" z="-3680" heading="33429" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20038" x="-70543" y="99298" z="-3722" heading="4097" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20043" x="-83771" y="104768" z="-3684" heading="52532" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-83115" y="105912" z="-3738" heading="40463" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-78269" y="100706" z="-3551" heading="0" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-77664" y="101062" z="-3639" heading="0" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-77619" y="103240" z="-3862" heading="20013" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-77261" y="101418" z="-3750" heading="0" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-76306" y="102318" z="-3866" heading="55328" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-74767" y="103280" z="-3865" heading="45919" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-74647" y="104942" z="-3654" heading="27871" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-73428" y="105424" z="-3611" heading="5485" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-72202" y="108805" z="-3525" heading="32707" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-70530" y="107632" z="-3701" heading="24065" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-69807" y="105253" z="-3856" heading="19090" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-69031" y="106365" z="-3856" heading="30805" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-68970" y="105170" z="-3856" heading="52218" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-67512" y="106948" z="-3948" heading="0" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-67241" y="105985" z="-3822" heading="23866" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-67081" y="102255" z="-3754" heading="56883" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-66102" y="106236" z="-3948" heading="0" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20050" x="-84369" y="107290" z="-3635" heading="33163" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-83006" y="106790" z="-3741" heading="1978" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-80501" y="104730" z="-3809" heading="49467" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-78740" y="99554" z="-3619" heading="53305" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-78334" y="104638" z="-3782" heading="60263" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-76426" y="105975" z="-3600" heading="11040" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-76389" y="104528" z="-3956" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-75266" y="106405" z="-3598" heading="42068" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-73154" y="101652" z="-3877" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-73117" y="112676" z="-3432" heading="19760" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-73023" y="106950" z="-3581" heading="16811" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72927" y="103774" z="-3812" heading="990" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72852" y="101474" z="-3868" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72852" y="102186" z="-3889" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72825" y="111166" z="-3194" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72751" y="102008" z="-3890" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72651" y="102186" z="-3891" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-72321" y="110988" z="-3194" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-71177" y="103594" z="-3826" heading="63582" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20335" x="-73252" y="98416" z="-3610" heading="32266" respawnDelay="25" /> <!-- Grizzly Bear -->
-		<npc id="20335" x="-72479" y="100018" z="-3655" heading="30515" respawnDelay="25" /> <!-- Grizzly Bear -->
-		<npc id="20335" x="-69221" y="99760" z="-3799" heading="0" respawnDelay="25" /> <!-- Grizzly Bear -->
-		<npc id="20358" x="-85018" y="107753" z="-3554" heading="23955" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-83758" y="106431" z="-3711" heading="30735" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-81991" y="107952" z="-3301" heading="54085" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-81062" y="106609" z="-3678" heading="3108" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-80886" y="105531" z="-3811" heading="61927" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-79606" y="105646" z="-3747" heading="22713" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-78570" y="101240" z="-3530" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-78470" y="100706" z="-3448" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-78168" y="100172" z="-3561" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-77765" y="101240" z="-3667" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-77563" y="101596" z="-3747" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-77462" y="100350" z="-3568" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-76959" y="100884" z="-3635" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-71944" y="104618" z="-3780" heading="34536" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-69995" y="104584" z="-3858" heading="42146" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-68460" y="103518" z="-3824" heading="52282" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-68134" y="102114" z="-3810" heading="45955" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-67108" y="107304" z="-3948" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-66707" y="105880" z="-3948" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="20358" x="-66404" y="106414" z="-3948" heading="0" respawnDelay="30" /> <!-- Ratman Hunter -->
-		<npc id="30617" x="-94294" y="110818" z="-3696" heading="0" respawnDelay="60" /> <!-- Burai -->
-		<npc id="30674" x="-97611" y="106574" z="-3388" heading="0" respawnDelay="60" /> <!-- Daurin Hammercrush -->
+		<npc id="30617" x="-94294" y="110818" z="-3696" heading="0" respawnTime="60sec" /> <!-- Burai -->
+		<npc id="30674" x="-97611" y="106574" z="-3388" heading="0" respawnTime="60sec" /> <!-- Daurin Hammercrush -->
 	</spawn>
 </list>

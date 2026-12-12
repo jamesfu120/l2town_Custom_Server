@@ -19,8 +19,8 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.FortManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -29,24 +29,43 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Take Fort Start effect implementation.
+ * This class handles the logic for the {@code TakeFortStart} skill effect.<br>
+ * It manages the initial actions triggered when a player begins capturing a fort.
  * @author UnAfraid
  */
 public class TakeFortStart extends AbstractEffect
 {
-	public TakeFortStart(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Initializes a new {@code TakeFortStart} effect.<br>
+	 * This constructor sets up the conditions and statistics for the effect.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TakeFortStart(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It checks if the {@code effector} is a {@code Player}.<br>
+	 * If they own a {@code Fort}, it announces a message to their clan.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isPlayer())
 		{

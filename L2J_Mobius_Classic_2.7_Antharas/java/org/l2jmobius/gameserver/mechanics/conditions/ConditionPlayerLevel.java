@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerLevel.
+ * This class checks if a player meets a specific level requirement.<br>
+ * It is used to validate the character's level against a required value.
  * @author mkizub
  */
 public class ConditionPlayerLevel extends Condition
@@ -29,14 +30,24 @@ public class ConditionPlayerLevel extends Condition
 	private final int _level;
 	
 	/**
-	 * Instantiates a new condition player level.
-	 * @param level the level
+	 * Creates a new instance of {@code ConditionPlayerLevel}.<br>
+	 * This condition checks if an actor meets a specific level requirement.
+	 * @param level The minimum level required to satisfy the condition.
 	 */
 	public ConditionPlayerLevel(int level)
 	{
 		_level = level;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the required level.<br>
+	 * This method compares the {@code effector} level against the internal requirement.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the level requirement is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

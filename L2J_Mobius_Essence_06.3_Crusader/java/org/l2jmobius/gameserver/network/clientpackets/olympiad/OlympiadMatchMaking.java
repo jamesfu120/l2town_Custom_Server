@@ -29,6 +29,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchMakingResult;
 
+/**
+ * Handles the client request to join an olympiad match.<br>
+ * This packet processes matchmaking logic for players attempting to enter a competition.<br>
+ * It interacts with {@code OlympiadManager} to validate and initiate the matchmaking process.
+ */
 public class OlympiadMatchMaking extends ClientPacket
 {
 	private byte _gameRuleType;

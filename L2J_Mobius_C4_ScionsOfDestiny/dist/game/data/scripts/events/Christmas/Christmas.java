@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the logic for the Christmas holiday event.<br>
+ * It manages time-based activities and special interactions during this period.
  * @author Mobius
  */
 public class Christmas extends LongTimeEvent
@@ -60,6 +62,10 @@ public class Christmas extends LongTimeEvent
 	private static final boolean ALLOW_SANTA_BUFFS = true;
 	private static final int SANTA_BUFF_RANGE = 500;
 	
+	/**
+	 * Initializes the {@code Christmas} event.<br>
+	 * Registers the default NPC and talk IDs for the event.
+	 */
 	private Christmas()
 	{
 		addStartNpc(SANTA);
@@ -68,8 +74,15 @@ public class Christmas extends LongTimeEvent
 		addSpawnId(SANTA);
 	}
 	
+	/**
+	 * Handles specific events for the Christmas activity.<br>
+	 * This method processes logic such as granting buffs from Santa to nearby players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ("SantaBlessings".equals(event))
 		{
@@ -109,28 +122,44 @@ public class Christmas extends LongTimeEvent
 					}
 				});
 				
-				startQuestTimer("SantaBlessings", 15000, npc, null);
+				startScriptTimer("SantaBlessings", 15000, npc);
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue window.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "31863.htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if Santa buffs are allowed.<br>
+	 * If enabled, it starts a quest timer for the NPC.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		if (ALLOW_SANTA_BUFFS)
 		{
-			startQuestTimer("SantaBlessings", 15000, npc, null);
+			startScriptTimer("SantaBlessings", 15000, npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Christmas} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Christmas();

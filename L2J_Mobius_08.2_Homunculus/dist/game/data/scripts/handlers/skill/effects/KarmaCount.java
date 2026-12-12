@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Item Effect: Decreases/resets karma count.
+ * This effect handles the modification of a creature's karma count.<br>
+ * It is used to decrease or reset the {@code karma} value when an item is used.
  * @author Nik
  */
 public class KarmaCount extends AbstractEffect
@@ -32,6 +33,11 @@ public class KarmaCount extends AbstractEffect
 	private final int _amount;
 	private final int _mode;
 	
+	/**
+	 * Creates a new {@code KarmaCount} effect.<br>
+	 * This constructor initializes the amount and mode from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public KarmaCount(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
@@ -54,12 +60,26 @@ public class KarmaCount extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the karma count effect instantly to a target.<br>
+	 * This method updates the reputation of the {@code effected} player.<br>
+	 * It only executes if the target is a {@code Player} with negative reputation.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -70,7 +90,8 @@ public class KarmaCount extends AbstractEffect
 		}
 		
 		// Check if player has no karma.
-		if (player.getReputation() >= 0)
+		final int reputation = player.getReputation();
+		if (reputation >= 0)
 		{
 			return;
 		}
@@ -79,13 +100,14 @@ public class KarmaCount extends AbstractEffect
 		{
 			case 0: // diff
 			{
-				final int newReputation = Math.min(player.getReputation() + _amount, 0);
+				final int newReputation = Math.min(reputation + _amount, 0);
 				player.setReputation(newReputation);
 				break;
 			}
 			case 1: // reset
 			{
 				player.setReputation(0);
+				break;
 			}
 		}
 	}

@@ -24,6 +24,9 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class manages skills associated with specific armor sets.<br>
+ * It allows {@link org.l2jmobius.gameserver.entity.actor.Player} instances to access set-based abilities.<br>
+ * It extends the base functionality of {@code SkillHolder}.
  * @author UnAfraid
  */
 public class ArmorsetSkillHolder extends SkillHolder
@@ -35,6 +38,19 @@ public class ArmorsetSkillHolder extends SkillHolder
 	private final int _artifactBookSlot;
 	private final boolean _isOptional;
 	
+	/**
+	 * Creates a new {@code ArmorsetSkillHolder} instance.<br>
+	 * This constructor initializes the skill requirements for an armor set.<br>
+	 * It sets all necessary conditions like piece count and enchantment levels.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The required level of the skill.
+	 * @param minimumPieces The minimum number of armor pieces needed.
+	 * @param maximumPieces The maximum number of armor pieces allowed, or 0 for no limit.
+	 * @param minEnchant The minimum enchantment level required.
+	 * @param isOptional Whether this skill requirement is optional.
+	 * @param artifactSlotMask A bitmask representing required artifact slots.
+	 * @param artifactBookSlot The specific slot for the artifact book.
+	 */
 	public ArmorsetSkillHolder(int skillId, int skillLevel, int minimumPieces, int maximumPieces, int minEnchant, boolean isOptional, int artifactSlotMask, int artifactBookSlot)
 	{
 		super(skillId, skillLevel);
@@ -46,26 +62,55 @@ public class ArmorsetSkillHolder extends SkillHolder
 		_artifactBookSlot = artifactBookSlot;
 	}
 	
+	/**
+	 * Returns the minimum number of pieces required for this skill.<br>
+	 * This value is used to validate if an {@code ArmorSet} meets the requirements.
+	 * @return The minimum number of pieces as an {@code int}.
+	 */
 	public int getMinimumPieces()
 	{
 		return _minimumPieces;
 	}
 	
+	/**
+	 * Returns the maximum number of pieces allowed for this skill, or 0 for no limit.
+	 * @return The maximum number of pieces as an {@code int}.
+	 */
 	public int getMaximumPieces()
 	{
 		return _maximumPieces;
 	}
 	
+	/**
+	 * Retrieves the minimum enchantment level required for this skill.<br>
+	 * This value is used to validate if an {@code ArmorSet} meets the requirements.
+	 * @return The minimum enchantment level as an {@code int}.
+	 */
 	public int getMinEnchant()
 	{
 		return _minEnchant;
 	}
 	
+	/**
+	 * Checks if the skill is optional.<br>
+	 * Returns {@code true} if the skill does not require all conditions to be met.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The optional status of this skill holder.
+	 */
 	public boolean isOptional()
 	{
 		return _isOptional;
 	}
 	
+	/**
+	 * Checks if a {@code Playable} entity meets the requirements to use a skill.<br>
+	 * This method verifies armor pieces, enchantment levels, and artifact slots.<br>
+	 * It also checks for optional items and current skill levels.
+	 * @param playable The character or NPC being checked.
+	 * @param armorSet The set of armor data used for validation.
+	 * @param idProvider A function to map {@code Item} objects to their IDs.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	public boolean validateConditions(Playable playable, ArmorSet armorSet, Function<Item, Integer> idProvider)
 	{
 		// Playable doesn't have full busy (1 of 3) artifact real slot.

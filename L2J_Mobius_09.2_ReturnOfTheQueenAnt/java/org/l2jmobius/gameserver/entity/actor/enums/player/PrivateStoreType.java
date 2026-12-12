@@ -1,23 +1,32 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author NosBit
+ * Defines the different types of private stores available to players.<br>
+ * This enumeration is used to categorize store behaviors and properties within the game world.
+ * @author NosBit, Mobius
  */
 public enum PrivateStoreType
 {
@@ -32,26 +41,43 @@ public enum PrivateStoreType
 	
 	private int _id;
 	
+	/**
+	 * Creates a new instance of {@code PrivateStoreType}.<br>
+	 * This constructor assigns the internal ID to the enum constant.
+	 * @param id The unique identifier for the store type.
+	 */
 	private PrivateStoreType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this {@code PrivateStoreType}.<br>
+	 * This value is used to identify the specific type of private store.
+	 * @return The integer ID associated with this enum constant.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
-	public static PrivateStoreType findById(int id)
+	private static final Map<Integer, PrivateStoreType> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (PrivateStoreType privateStoreType : values())
 		{
-			if (privateStoreType.getId() == id)
-			{
-				return privateStoreType;
-			}
+			BY_ID.put(privateStoreType.getId(), privateStoreType);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves a {@code PrivateStoreType} based on its unique identifier.<br>
+	 * This method searches the internal mapping for the provided {@code id}.
+	 * @param id The integer ID of the store type to find.
+	 * @return The matching {@code PrivateStoreType} or {@code null} if not found.
+	 */
+	public static PrivateStoreType findById(int id)
+	{
+		return BY_ID.get(id);
 	}
 }

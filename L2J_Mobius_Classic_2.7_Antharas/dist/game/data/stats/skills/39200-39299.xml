@@ -3,9 +3,154 @@
 	<skill id="39200" toLevel="1" name="Weapons Ingredient Box - A-grade">
 		<icon>icon.etc_box_of_adventure_1_i00</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90017</itemConsumeId> <!-- Weapons Ingredient Box (A-grade) -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="2.38">
+						<item id="5470" count="1" /> <!-- Recipe: Tallum Blade (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5434" count="1" /> <!-- Recipe: Dragon Slayer (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5458" count="1" /> <!-- Recipe: Halberd (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5468" count="1" /> <!-- Recipe: Elemental Sword (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5466" count="1" /> <!-- Recipe: Sword of Miracles (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5440" count="1" /> <!-- Recipe: Elysian (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5460" count="1" /> <!-- Recipe: Dasparion's Staff (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5462" count="1" /> <!-- Recipe: Branch of the Mother Tree (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5446" count="1" /> <!-- Recipe: Bloody Orchid (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5448" count="1" /> <!-- Recipe: Soul Separator (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5452" count="1" /> <!-- Recipe: Blood Tornado (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5450" count="1" /> <!-- Recipe: Dragon Grinder (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5444" count="1" /> <!-- Recipe: Carnage Bow (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5442" count="1" /> <!-- Recipe: Soul Bow (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5456" count="1" /> <!-- Recipe: Tallum Glaive (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5464" count="1" /> <!-- Recipe: Dark Legion's Edge (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5438" count="1" /> <!-- Recipe: Meteor Shower (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="8314" count="1" /> <!-- Recipe: Spiritual Eye (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="8316" count="1" /> <!-- Recipe: Flaming Dragon Skull (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="8487" count="1" /> <!-- Recipe: Destroyer Hammer (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="8326" count="1" /> <!-- Recipe: Doom Crusher (60%) -->
+					</item>
+					<item chance="2.38">
+						<item id="5548" count="1" /> <!-- Tallum Blade Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5529" count="1" /> <!-- Dragon Slayer Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5542" count="1" /> <!-- Halberd Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5547" count="1" /> <!-- Elemental Sword Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5546" count="1" /> <!-- Sword of Miracles Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5533" count="1" /> <!-- Elysian Head -->
+					</item>
+					<item chance="2.38">
+						<item id="5543" count="1" /> <!-- Dasparion's Staff Head -->
+					</item>
+					<item chance="2.38">
+						<item id="5544" count="1" /> <!-- Branch of the Mother Tree Head -->
+					</item>
+					<item chance="2.38">
+						<item id="5536" count="1" /> <!-- Bloody Orchid Head -->
+					</item>
+					<item chance="2.38">
+						<item id="5537" count="1" /> <!-- Soul Separator Head -->
+					</item>
+					<item chance="2.38">
+						<item id="5538" count="1" /> <!-- Dragon Grinder Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5538" count="1" /> <!-- Dragon Grinder Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5535" count="1" /> <!-- Carnage Bow Shaft -->
+					</item>
+					<item chance="2.38">
+						<item id="5534" count="1" /> <!-- Soul Bow Shaft -->
+					</item>
+					<item chance="2.38">
+						<item id="5541" count="1" /> <!-- Tallum Glaive Edge -->
+					</item>
+					<item chance="2.38">
+						<item id="5545" count="1" /> <!-- Dark Legion's Edge Blade -->
+					</item>
+					<item chance="2.38">
+						<item id="5532" count="1" /> <!-- Meteor Shower Head -->
+					</item>
+					<item chance="2.39">
+						<item id="8341" count="1" /> <!-- Spiritual Eye Piece -->
+					</item>
+					<item chance="2.39">
+						<item id="8342" count="1" /> <!-- Flaming Dragon Skull Piece -->
+					</item>
+					<item chance="2.39">
+						<item id="8346" count="1" /> <!-- Destroyer Hammer Piece -->
+					</item>
+					<item chance="2.39">
+						<item id="8349" count="1" /> <!-- Doom Crusher Head -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39201" toLevel="1" name="Box of Best Dye">
 		<icon>icon.etc_box_of_adventure_4_i00</icon>
@@ -127,7 +272,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttack">
@@ -152,6 +297,49 @@
 		<!-- When using the Belt CON +1, HORN +1, HP Recovery Bonus +2.31, MP +1.54, CP +3.07, Max HP/ MP/ CP +10%%, damage received -3%. -->
 		<icon>icon.belt_of_tiat</icon>
 		<operateType>P</operateType>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>CON</stat>
+			</effect>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>MEN</stat>
+			</effect>
+			<effect name="HpRegen">
+				<amount>2.31</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MpRegen">
+				<amount>1.54</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="CpRegen">
+				<amount>3.07</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MaxHp">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DamageByAttack">
+				<amount>-3</amount>
+				<type>PK</type>
+			</effect>
+			<effect name="DamageByAttack">
+				<amount>-3</amount>
+				<type>ENEMY_ALL</type>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39207" toLevel="1" name="Dimensional Gift">
 		<icon>icon.etc_box_of_adventure_5_i00</icon>
@@ -901,16 +1089,84 @@
 	<skill id="39244" toLevel="1" name="Garnet Jewelry Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90361</itemConsumeId> <!-- Fortune Garnet Chest -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="86.4">
+						<item id="90318" count="1" /> <!-- Garnet (Lv. 1) -->
+					</item>
+					<item chance="11">
+						<item id="90319" count="1" /> <!-- Garnet (Lv. 2) -->
+					</item>
+					<item chance="2">
+						<item id="90320" count="1" /> <!-- Garnet (Lv. 3) -->
+					</item>
+					<item chance="0.5">
+						<item id="90321" count="1" /> <!-- Garnet (Lv. 4) -->
+					</item>
+					<item chance="0.1">
+						<item id="90322" count="1" /> <!-- Garnet (Lv. 5) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39245" toLevel="1" name="Jade Jewelry Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90362</itemConsumeId> <!-- Fortune Jade Chest -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="86.4">
+						<item id="90323" count="1" /> <!-- Jade (Lv. 1) -->
+					</item>
+					<item chance="11">
+						<item id="90324" count="1" /> <!-- Jade (Lv. 2) -->
+					</item>
+					<item chance="2">
+						<item id="90325" count="1" /> <!-- Jade (Lv. 3) -->
+					</item>
+					<item chance="0.5">
+						<item id="90326" count="1" /> <!-- Jade (Lv. 4) -->
+					</item>
+					<item chance="0.1">
+						<item id="90327" count="1" /> <!-- Jade (Lv. 5) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39246" toLevel="1" name="Ruby Jewelry Box">
 		<icon>icon.skill0000</icon>
@@ -929,9 +1185,43 @@
 	<skill id="39248" toLevel="1" name="Diamond Jewelry Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90365</itemConsumeId> <!-- Fortune Diamond Chest -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="86.4">
+						<item id="90338" count="1" /> <!-- Diamond (Lv. 1) -->
+					</item>
+					<item chance="11">
+						<item id="90339" count="1" /> <!-- Diamond (Lv. 2) -->
+					</item>
+					<item chance="2">
+						<item id="90340" count="1" /> <!-- Diamond (Lv. 3) -->
+					</item>
+					<item chance="0.5">
+						<item id="90341" count="1" /> <!-- Diamond (Lv. 4) -->
+					</item>
+					<item chance="0.1">
+						<item id="90342" count="1" /> <!-- Diamond (Lv. 5) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39249" toLevel="1" name="Pearl Jewelry Box">
 		<icon>icon.skill0000</icon>
@@ -1047,42 +1337,201 @@
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="39261" toLevel="1" name="Fish Stew - Greater Might">
-		<!-- For 20 minutes, P. Atk. +4%. -->
+		<!-- For 20 min., P. Atk. +4%. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>ATTACK_UP</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90447</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39262" toLevel="1" name="Fish Stew - Greater Shield">
-		<!-- For 20 minutes P. Def. +5%. -->
+		<!-- For 20 min. P. Def. +5%. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>DEFENCE_UP</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90448</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39263" toLevel="1" name="Fish Stew - Wild Magic">
-		<!-- For 20 minutes, M. Critical Rate +10. -->
+		<!-- For 20 min., M. Critical Rate +10. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>MAGIC_CRITICAL_UP</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>90449</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="MagicCriticalRate">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39264" toLevel="2" name="Fish Stew - Berserker Spirit">
-		<!-- Level 1: For 20 minutes, P. Def. -5%, M. Def. -10%, and P. Evasion -2, P. Atk. +5%, M. Atk. +10%, Atk. Spd. +5%, Casting Spd. +5%, Speed +5. -->
-		<!-- Level 2: For 20 minutes, P. Def. -8%, M. Def. -16%, and P. Evasion -4, P. Atk. +8%, M. Atk. +16%, Atk. Spd. +8%, Casting Spd. +8%, Speed +8. -->
+		<!-- Level 1: For 20 min. P. Def. -5%, M. Def. -10%, P. Evasion -2, P. Atk. +5%, M. Atk. +10%, Atk. Spd. +5%, Casting Spd. +5% and Speed +5. -->
+		<!-- Level 2: For 20 min. P. Def. -8%, M. Def. -16%, P. Evasion -4, P. Atk. +8%, M. Atk. +16%, Atk. Spd. +8%, Casting Spd. +8% and Speed +8. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>BERSERKER</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">90450</value>
+			<value level="2">90451</value>
+		</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">16</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Speed">
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>
+					<value level="1">-5</value>
+					<value level="2">-8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>
+					<value level="1">-10</value>
+					<value level="2">-16</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalEvasion">
+				<amount>
+					<value level="1">-2</value>
+					<value level="2">-4</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39265" toLevel="3" name="Fish Stew - Decrease Weight">
-		<!-- Level 1: For 20 minutes Weight limit +3000. -->
-		<!-- Level 2: For 20 minutes Weight limit +6000. -->
-		<!-- Level 3: For 20 minutes Weight limit +9000. -->
+		<!-- Level 1: For 20 min. Weight limit +3000. -->
+		<!-- Level 2: For 20 min. Weight limit +6000. -->
+		<!-- Level 3: For 20 min. Weight limit +9000. -->
 		<icon>icon.fish_stew_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>DECREASE_WEIGHT_PENALTY</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>1000</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">90452</value>
+			<value level="2">90453</value>
+			<value level="3">90454</value>
+		</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="WeightPenalty">
+				<amount>
+					<value level="1">3000</value>
+					<value level="2">6000</value>
+					<value level="3">9000</value>
+				</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39266" toLevel="1" name="Shiny Jewelry Box">
 		<icon>icon.skill0000</icon>

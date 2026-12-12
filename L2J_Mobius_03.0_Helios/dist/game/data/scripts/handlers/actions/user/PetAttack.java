@@ -29,11 +29,21 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Pet attack player action handler.
+ * Handles the user action for commanding a {@code Pet} to attack.<br>
+ * This class processes the logic when a {@code Player} initiates an attack command.
  * @author Mobius
  */
 public class PetAttack implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for a player commanding their pet to attack.<br>
+	 * It checks if the pet is valid and reachable before initiating an attack.<br>
+	 * If the target is too far, the pet will follow the player instead.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed The state of the {@code true} or {@code false} control key.
+	 * @param shiftPressed The state of the {@code true} or {@code false} shift key.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

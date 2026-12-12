@@ -37,6 +37,11 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a siege flag used during fort siege events.<br>
+ * This {@code Npc} handles the logic for capturing and holding territory.<br>
+ * It interacts with {@code SiegeManager} to update the status of various siege points.
+ */
 public class SiegeFlag extends Npc
 {
 	private final Clan _clan;
@@ -45,11 +50,13 @@ public class SiegeFlag extends Npc
 	private boolean _canTalk;
 	
 	/**
-	 * Creates a siege flag.
-	 * @param player
-	 * @param template
-	 * @param advanced
-	 * @param outPost
+	 * Creates a new {@code SiegeFlag} instance for a specific player.<br>
+	 * This constructor initializes the flag with its associated clan and siege data.<br>
+	 * It ensures that the flag is correctly registered to the active siege.
+	 * @param player The {@code Player} who owns or interacts with the flag.
+	 * @param template The {@code NpcTemplate} used to define the flag's appearance.
+	 * @param advanced A boolean indicating if the flag is an advanced type.
+	 * @param outPost A boolean indicating if the flag represents an outpost.
 	 */
 	public SiegeFlag(Player player, NpcTemplate template, boolean advanced, boolean outPost)
 	{
@@ -81,18 +88,35 @@ public class SiegeFlag extends Npc
 		setInvul(false);
 	}
 	
+	/**
+	 * Checks if the {@code SiegeFlag} is currently vulnerable to damage.<br>
+	 * It returns {@code false} if the entity is invincible.
+	 * @return {@code true} if the flag can be attacked, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeAttacked()
 	{
 		return !isInvul();
 	}
 	
+	/**
+	 * Checks if the {@code SiegeFlag} can be targeted by an auto-attack. <br>
+	 * This method returns {@code true} if the flag is not currently invincible.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the flag can be attacked, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
 		return !isInvul();
 	}
 	
+	/**
+	 * Handles the logic when this flag is killed by another creature.<br>
+	 * It removes the flag from the associated siege clan if applicable.
+	 * @param killer The {@code Creature} that dealt the killing blow.
+	 * @return {@code true} if the death was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -113,12 +137,24 @@ public class SiegeFlag extends Npc
 		return true;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} performs a forced attack.<br>
+	 * It triggers the standard action logic for the player interaction.
+	 * @param player The {@code Player} who initiated the forced attack.
+	 */
 	@Override
 	public void onForcedAttack(Player player)
 	{
 		onAction(player);
 	}
 	
+	/**
+	 * Handles actions performed by a {@code Player} on this siege flag.<br>
+	 * It updates the player's target if they are valid.<br>
+	 * If the player interacts, it triggers an attack intention based on distance and reachability.
+	 * @param player The {@code Player} performing the action.
+	 * @param interact Whether the player is currently interacting with the flag.
+	 */
 	@Override
 	public void onAction(Player player, boolean interact)
 	{
@@ -147,23 +183,44 @@ public class SiegeFlag extends Npc
 		}
 	}
 	
+	/**
+	 * Checks if this flag belongs to an advanced headquarter.<br>
+	 * This method returns the value of the {@code _isAdvanced} field.
+	 * @return {@code true} if it is an advanced headquarter, {@code false} otherwise.
+	 */
 	public boolean isAdvancedHeadquarter()
 	{
 		return _isAdvanced;
 	}
 	
+	/**
+	 * Retrieves the current status of the siege flag.<br>
+	 * This method returns a {@code SiegeFlagStatus} value.
+	 * @return The current {@code SiegeFlagStatus}.
+	 */
 	@Override
 	public SiegeFlagStatus getStatus()
 	{
 		return (SiegeFlagStatus) super.getStatus();
 	}
 	
+	/**
+	 * Initializes the status of this {@code SiegeFlag}.<br>
+	 * It creates a new {@code SiegeFlagStatus} object for the current instance.
+	 */
 	@Override
 	public void initCharStatus()
 	{
 		setStatus(new SiegeFlagStatus(this));
 	}
 	
+	/**
+	 * Reduces the current health of this {@code SiegeFlag}.<br>
+	 * It also sends a warning to clan members if a siege is in progress.
+	 * @param damage The amount of damage to subtract from health.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void reduceCurrentHp(double damage, Creature attacker, Skill skill)
 	{
@@ -190,11 +247,22 @@ public class SiegeFlag extends Npc
 		}
 	}
 	
+	/**
+	 * Sets whether the {@code SiegeFlag} is allowed to talk.<br>
+	 * Use {@code true} to enable communication.<br>
+	 * Use {@code false} to disable communication.
+	 * @param value The new status for talking.
+	 */
 	void setCanTalk(boolean value)
 	{
 		_canTalk = value;
 	}
 	
+	/**
+	 * Checks if the flag is allowed to talk.<br>
+	 * Returns the current state of {@code _canTalk}.
+	 * @return {@code true} if talking is enabled, {@code false} otherwise.
+	 */
 	private boolean canTalk()
 	{
 		return _canTalk;

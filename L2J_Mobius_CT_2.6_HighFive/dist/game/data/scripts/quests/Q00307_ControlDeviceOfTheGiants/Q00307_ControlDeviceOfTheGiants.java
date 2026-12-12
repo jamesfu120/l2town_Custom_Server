@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00307_ControlDeviceOfTheGiants;
 
@@ -22,12 +26,11 @@ import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.RadarControl;
 
 /**
  * Control Device of the Giants (307)
- * @author Gladicek, malyelfik
+ * @author Gladicek, malyelfik, Mobius
  */
 public class Q00307_ControlDeviceOfTheGiants extends Quest
 {
@@ -47,6 +50,7 @@ public class Q00307_ControlDeviceOfTheGiants extends Quest
 	private static final int CET_3_SHEET = 14853;
 	
 	// Misc
+	private static final int MIN_LEVEL = 79;
 	private static final int RESPAWN_DELAY = 3600000; // 1 hour
 	private static Npc hekaton;
 	
@@ -70,58 +74,86 @@ public class Q00307_ControlDeviceOfTheGiants extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "32711-04.html":
+			case "giant_q_dwarf_q0307_03.htm":
 			{
-				if (player.getLevel() >= 79)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					htmltext = hasQuestItems(player, CET_1_SHEET, CET_2_SHEET, CET_3_SHEET) ? "32711-04a.html" : "32711-04.html";
+					return null;
 				}
 				break;
 			}
-			case "32711-05a.html":
+			case "giant_q_dwarf_q0307_04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
+				htmltext = hasQuestItems(player, CET_1_SHEET, CET_2_SHEET, CET_3_SHEET) ? "giant_q_dwarf_q0307_04a.html" : "giant_q_dwarf_q0307_04.html";
+				break;
+			}
+			case "giant_q_dwarf_q0307_05.html":
+			case "giant_q_dwarf_q0307_06.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				break;
+			}
+			case "giant_q_dwarf_q0307_05a.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				player.sendPacket(new RadarControl(0, 2, 186214, 61591, -4152));
 				break;
 			}
-			case "32711-05b.html":
+			case "giant_q_dwarf_q0307_05b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				player.sendPacket(new RadarControl(0, 2, 187554, 60800, -4984));
 				break;
 			}
-			case "32711-05c.html":
+			case "giant_q_dwarf_q0307_05c.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				player.sendPacket(new RadarControl(0, 2, 193432, 53922, -4368));
 				break;
 			}
 			case "spawn":
 			{
-				if (!hasQuestItems(player, CET_1_SHEET, CET_2_SHEET, CET_3_SHEET))
+				if (!qs.isCond(1) || !hasQuestItems(player, CET_1_SHEET, CET_2_SHEET, CET_3_SHEET))
 				{
-					return getNoQuestMsg(player);
+					return null;
 				}
 				
 				if ((hekaton != null) && !hekaton.isDead())
 				{
-					return "32711-09.html";
+					return "giant_q_dwarf_q0307_09.html";
 				}
 				
 				if ((GlobalVariablesManager.getInstance().getLong("GiantsControlDeviceRespawn", 0) - System.currentTimeMillis()) > 0)
 				{
-					return "32711-09a.html";
+					return "giant_q_dwarf_q0307_09a.html";
 				}
 				
 				takeItems(player, CET_1_SHEET, 1);
 				takeItems(player, CET_2_SHEET, 1);
 				takeItems(player, CET_3_SHEET, 1);
 				hekaton = addSpawn(HEKATON_PRIME, 191777, 56197, -7624, 0, false, 0);
-				htmltext = "32711-09.html";
-				break;
-			}
-			case "32711-03.htm":
-			case "32711-05.html":
-			case "32711-06.html":
-			{
+				htmltext = "giant_q_dwarf_q0307_09.html";
 				break;
 			}
 			default:
@@ -135,15 +167,45 @@ public class Q00307_ControlDeviceOfTheGiants extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "giant_q_dwarf_q0307_01.htm" : "giant_q_dwarf_q0307_02.htm";
+		}
+		else if (qs.isCond(1))
+		{
+			htmltext = !hasQuestItems(player, CET_1_SHEET, CET_2_SHEET, CET_3_SHEET) ? "giant_q_dwarf_q0307_07.html" : "giant_q_dwarf_q0307_08.html";
+		}
+		else if (qs.isCond(2))
+		{
+			giveItems(player, SUPPORT_ITEMS, 1);
+			qs.exitQuest(true, true);
+			htmltext = "giant_q_dwarf_q0307_10.html";
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
+		final int npcId = npc.getId();
+		if (npcId == HEKATON_PRIME)
+		{
+			GlobalVariablesManager.getInstance().set("GiantsControlDeviceRespawn", Long.toString(System.currentTimeMillis() + RESPAWN_DELAY));
+		}
+		
+		// Retail picks a single random party member holding the quest, within party range.
 		final Player partyMember = getRandomPartyMember(player, 1);
 		if (partyMember == null)
 		{
 			return;
 		}
 		
-		switch (npc.getId())
+		switch (npcId)
 		{
 			case GORGOLOS:
 			{
@@ -165,56 +227,9 @@ public class Q00307_ControlDeviceOfTheGiants extends Quest
 			}
 			case HEKATON_PRIME:
 			{
-				if (player.isInParty())
-				{
-					for (Player pl : player.getParty().getMembers())
-					{
-						final QuestState qst = getQuestState(pl, false);
-						if ((qst != null) && qst.isCond(1))
-						{
-							qst.setCond(2, true);
-						}
-					}
-					
-					GlobalVariablesManager.getInstance().set("GiantsControlDeviceRespawn", Long.toString(System.currentTimeMillis() + RESPAWN_DELAY));
-				}
+				getQuestState(partyMember, false).setCond(2, true);
 				break;
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= 79) ? "32711-01.htm" : "32711-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if ((hekaton != null) && !hekaton.isDead())
-				{
-					htmltext = "32711-09.html";
-				}
-				else if (qs.isCond(1))
-				{
-					htmltext = !hasQuestItems(player, CET_1_SHEET, CET_2_SHEET, CET_3_SHEET) ? "32711-07.html" : "32711-08.html";
-				}
-				else if (qs.isCond(2))
-				{
-					giveItems(player, SUPPORT_ITEMS, 1);
-					qs.exitQuest(true, true);
-					htmltext = "32711-10.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

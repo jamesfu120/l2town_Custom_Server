@@ -387,6 +387,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="40584" level="1" /> <!-- Heavy Hammer Strike -->
+		</skills>
 	</item>
 	<item id="102921" name="Package: Heroic Doll Summon Coupon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

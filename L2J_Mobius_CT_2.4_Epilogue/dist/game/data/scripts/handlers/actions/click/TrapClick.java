@@ -26,8 +26,22 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.handler.IActionClickHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the logic for when a player clicks on a trap object.<br>
+ * It triggers the corresponding trap effect or damage based on the {@code WorldObject} clicked.
+ */
 public class TrapClick implements IActionClickHandler
 {
+	/**
+	 * Handles the logic when a {@code Player} interacts with a {@code WorldObject}.<br>
+	 * This method checks if the player is currently locked onto an enemy.<br>
+	 * It prevents changing targets if a lock is active and the target is different.<br>
+	 * Otherwise, it sets the new target for the player.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction was successful.
+	 * @return {@code true} if the target was successfully set, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -42,6 +56,11 @@ public class TrapClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance associated with this action.<br>
+	 * This method returns a constant value from the {@code InstanceType} enum.
+	 * @return the {@code InstanceType} for this trap.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

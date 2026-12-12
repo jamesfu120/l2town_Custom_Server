@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.enums;
 
 /**
- * Enumeration for Upgrade Type.
+ * This enumeration defines the different types of upgrades available in the game.<br>
+ * It is used to categorize various enhancement methods for items.
  * @author kamikadzz
  */
 public enum UpgradeType
@@ -30,6 +31,13 @@ public enum UpgradeType
 	NORMAL,
 	SPECIAL;
 	
+	/**
+	 * Converts an integer ID into a corresponding {@code UpgradeType}.<br>
+	 * This method maps specific numbers to the enum constants.<br>
+	 * It returns {@code null} if the provided ID is not recognized.
+	 * @param type The integer ID of the upgrade type.
+	 * @return The matching {@code UpgradeType} or {@code null}.
+	 */
 	public static UpgradeType ofId(int type)
 	{
 		switch (type)

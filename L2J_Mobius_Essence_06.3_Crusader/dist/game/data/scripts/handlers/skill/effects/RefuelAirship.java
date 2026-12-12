@@ -25,30 +25,55 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Refuel Airship effect implementation.
+ * This class handles the logic for the {@code RefuelAirship} skill effect.<br>
+ * It manages the refueling process for an {@code AirShip} entity.
  * @author Adry_85
  */
 public class RefuelAirship extends AbstractEffect
 {
 	private final int _value;
 	
+	/**
+	 * Creates a new instance of the {@code RefuelAirship} effect.<br>
+	 * This constructor initializes the effect using provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public RefuelAirship(StatSet params)
 	{
 		_value = params.getInt("value", 0);
 	}
 	
+	/**
+	 * Returns the type of effect associated with this instance.<br>
+	 * This is used to identify the {@code RefuelAirship} action.
+	 * @return The {@code EffectType} for refuelling an airship.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.REFUEL_AIRSHIP;
 	}
 	
+	/**
+	 * Checks if this effect is applied instantly.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of a skill to an entity.<br>
+	 * This method updates the fuel level of the {@code AirShip} owned by the {@code effector}.<br>
+	 * It also refreshes any abnormal visual effects on the ship.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

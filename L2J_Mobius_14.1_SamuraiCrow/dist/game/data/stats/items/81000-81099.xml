@@ -81,7 +81,6 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="18568" level="5" /> <!-- Vital Stone -->
-			<skill id="27439" level="4" /> <!-- Vital Stone - Vital Wind -->
 		</skills>
 	</item>
 	<item id="81005" name="PA - Red Cat's Eye Lv. 5" additionalName="1-day" type="Armor">
@@ -142,6 +141,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80981" min="10" max="10" chance="100" /> <!-- Corroded Helios Dual Sword Fragment -->
 			<item id="36524" min="117" max="117" chance="100" /> <!-- Corroded Orichalcum -->
@@ -161,6 +161,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80982" min="10" max="10" chance="100" /> <!-- Corroded Helios Dual Dagger Fragment -->
 			<item id="36524" min="117" max="117" chance="100" /> <!-- Corroded Orichalcum -->
@@ -180,6 +181,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80983" min="10" max="10" chance="100" /> <!-- Corroded Helios Dual Blunt Weapon Fragment -->
 			<item id="36524" min="117" max="117" chance="100" /> <!-- Corroded Orichalcum -->
@@ -223,7 +225,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39520" level="1" /> <!-- Wondrous Cocktail -->
+			<skill id="39569" level="1" /> <!-- Wondrous Cocktail -->
 		</skills>
 	</item>
 	<item id="81013" name="Shining Nevit's Gold Hourglass" additionalName="Event" type="EtcItem">
@@ -240,7 +242,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<skills>
-			<skill id="39503" level="1" /> <!-- Nevit's Shining Gold Hourglass -->
+			<skill id="39571" level="1" /> <!-- Nevit's Shining Gold Hourglass -->
 		</skills>
 	</item>
 	<item id="81014" name="PA Event Appearance Potion - Bear" type="EtcItem">
@@ -253,6 +255,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39578" level="1" /> <!-- Red Libra's Appearance Potion - Bear -->
 		</skills>
@@ -267,6 +270,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39579" level="1" /> <!-- Red Libra's Appearance Potion - Red Wizard -->
 		</skills>
@@ -281,6 +285,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="etcitem_type" val="POTION" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39580" level="1" /> <!-- Pink's Potion - Red Archer -->
 		</skills>
@@ -292,6 +297,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39581" level="1" /> <!-- Pink's Potion - Green Archer -->
 		</skills>
@@ -306,6 +312,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39582" level="1" /> <!-- Red Libra's Appearance Potion - Samurai -->
 		</skills>
@@ -320,6 +327,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39583" level="1" /> <!-- Red Libra's Appearance Potion - Plush Cat -->
 		</skills>
@@ -334,6 +342,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39584" level="1" /> <!-- Red Libra's Appearance Potion - Dark Assassin Suit -->
 		</skills>
@@ -348,6 +357,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39585" level="1" /> <!-- Red Libra's Appearance Potion - Light Assassin Outfit -->
 		</skills>
@@ -359,6 +369,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39586" level="1" /> <!-- Pink's Potion - Metal Suit -->
 		</skills>
@@ -370,6 +381,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39587" level="1" /> <!-- Pink's Potion - Red Noblesse -->
 		</skills>
@@ -384,6 +396,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39588" level="1" /> <!-- Red Libra's Appearance Potion - White Noblesse -->
 		</skills>
@@ -395,6 +408,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39589" level="1" /> <!-- Pink's Potion - Blue Musketeer -->
 		</skills>
@@ -406,6 +420,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39590" level="1" /> <!-- Pink's Potion - Red Musketeer -->
 		</skills>
@@ -417,6 +432,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39591" level="1" /> <!-- Pink's Potion - Red Pirate -->
 		</skills>
@@ -428,6 +444,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39592" level="1" /> <!-- Pink's Potion - Pirate -->
 		</skills>
@@ -439,6 +456,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39593" level="1" /> <!-- Pink's Potion - Purple Cowboy -->
 		</skills>
@@ -453,6 +471,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39594" level="1" /> <!-- Red Libra's Appearance Potion - Healer -->
 		</skills>
@@ -464,6 +483,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39595" level="1" /> <!-- Pink's Potion - Chevalier -->
 		</skills>
@@ -475,6 +495,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39596" level="1" /> <!-- Pink's Potion - Kat the Cat -->
 		</skills>
@@ -486,6 +507,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39597" level="1" /> <!-- Pink's Potion - Wolf Barbarian -->
 		</skills>
@@ -497,6 +519,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39598" level="1" /> <!-- Pink's Potion - Valkyrie -->
 		</skills>
@@ -511,6 +534,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39599" level="1" /> <!-- Red Libra's Appearance Potion - Steward -->
 		</skills>
@@ -525,6 +549,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39600" level="1" /> <!-- Red Libra's Appearance Potion - Alice -->
 		</skills>
@@ -539,6 +564,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39601" level="1" /> <!-- Red Libra's Appearance Potion - Steampunk -->
 		</skills>
@@ -556,6 +582,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39602" level="1" /> <!-- Red Libra's Appearance Potion - Lovely Hanbok -->
 		</skills>
@@ -570,6 +597,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39603" level="1" /> <!-- Red Libra's Appearance Potion - Jester -->
 		</skills>
@@ -581,6 +609,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39604" level="1" /> <!-- Pink's Potion - Cavalier -->
 		</skills>
@@ -595,6 +624,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39605" level="1" /> <!-- Red Libra's Appearance Potion - Red Dragon Knight -->
 		</skills>
@@ -609,6 +639,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39606" level="1" /> <!-- Red Libra's Appearance Potion - Assassin -->
 		</skills>
@@ -623,6 +654,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39607" level="1" /> <!-- Red Libra's Appearance Potion - Yellow Nymph -->
 		</skills>
@@ -635,6 +667,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81045" name="Alice's Costume" type="Armor">
 		<set name="icon" val="icon.ev_new_clothes_02" />
@@ -644,6 +677,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81046" name="Steampunk Outfit" type="Armor">
 		<set name="icon" val="icon.king_black_i00" />
@@ -653,6 +687,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81047" name="Lovely Hanbok" type="Armor">
 		<set name="icon" val="icon.ev_kr_traditional_dress2" />
@@ -662,6 +697,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81048" name="Jester Outfit" type="Armor">
 		<set name="icon" val="icon.ev_new_clothes_05" />
@@ -671,6 +707,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81049" name="Elite Knight Outfit" type="Armor">
 		<set name="icon" val="icon.king_black_i00" />
@@ -680,6 +717,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81050" name="Red Dragon Knight Outfit" type="Armor">
 		<set name="icon" val="icon.king_black_i00" />
@@ -689,6 +727,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81051" name="Assassin Suit" type="Armor">
 		<set name="icon" val="icon.new_assassin_suit_i01" />
@@ -698,6 +737,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81052" name="Yellow Nymph Costume" type="Armor">
 		<set name="icon" val="icon.king_black_i00" />
@@ -707,6 +747,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81053" name="Vitality" type="EtcItem">
 		<!-- Double click to recover a certain amount of Vitality. Cannot be used in the Olympiad. -->
@@ -719,6 +760,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -739,6 +781,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_dropable" val="false" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MinimumVitalityPoints="35000" />
 		</conditions>
@@ -752,6 +795,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81056" name="Legendary Dye Lv. 2 (P. Atk.)" additionalName="STR +3, DEX +3, CHA +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (P. Atk.) (STR +3, DEX +3, CHA +1). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -759,6 +803,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81057" name="Legendary Dye Lv. 3 (P. Atk.)" additionalName="STR +4, DEX +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (P. Atk.) (STR +4, DEX +4, CHA +2). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -766,6 +811,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81058" name="Legendary Dye Lv. 4 (P. Atk.)" additionalName="STR +4, DEX +5, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (P. Atk.) (STR +4, DEX +5, CHA +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -773,6 +819,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81059" name="Legendary Dye Lv. 5 (P. Atk.)" additionalName="STR +5, DEX +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (P. Atk.) (STR +5, DEX +5, CHA +4). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Atk. +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -780,6 +827,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81060" name="Legendary Dye Lv. 6 (P. Atk.)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 6 (P. Atk.) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Atk. +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -787,6 +835,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81061" name="Legendary Dye Lv. 7 (P. Atk.)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 7 (P. Atk.) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Atk. +2%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -794,6 +843,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81062" name="Legendary Dye Lv. 8 (P. Atk.)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 8 (P. Atk.) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, P. Atk. +3%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -801,6 +851,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81063" name="Legendary Dye Lv. 9 (P. Atk.)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 9 (P. Atk.) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, P. Atk. +4%, damage +2%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -808,6 +859,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81064" name="Legendary Dye Lv. 10 (P. Atk.)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 10 (P. Atk.) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -3%, P. Atk. +5%, damage +3%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. <Upgrade>. Head Blacksmith in any town -->
@@ -815,6 +867,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81065" name="Legendary Dye Lv. 1 (Standard Attack Critical Damage)" additionalName="STR +3, DEX +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (Critical Damage for Basic Attacks) (STR +3, DEX +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -822,6 +875,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81066" name="Legendary Dye Lv. 2 (Standard Attack Critical Damage)" additionalName="STR +3, DEX +3, CHA +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (Critical Damage for Basic Attacks) (STR +3, DEX +3, CHA +1). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -829,6 +883,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81067" name="Legendary Dye Lv. 3 (Standard Attack Critical Damage)" additionalName="STR +4, DEX +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (Critical Damage for Basic Attacks) (STR +4, DEX +4, CHA +2). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -836,6 +891,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81068" name="Legendary Dye Lv. 4 (Standard Attack Critical Damage)" additionalName="STR +4, DEX +5, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (Critical Damage for Basic Attacks) (STR +4, DEX +5, CHA +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -843,6 +899,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81069" name="Legendary Dye Lv. 5 (Standard Attack Critical Damage)" additionalName="STR +5, DEX +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (Critical Damage for Basic Attacks) (STR +5, DEX +5, CHA +4). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, Critical Damage for basic attacks +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -850,6 +907,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81070" name="Legendary Dye Lv. 6 (Standard Attack Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 6 (Critical Damage for Basic Attacks) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, Critical Damage for basic attacks +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -857,6 +915,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81071" name="Legendary Dye Lv. 7 (Standard Attack Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 7 (Critical Damage for Basic Attacks) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, Critical Damage for basic attacks +2%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -864,6 +923,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81072" name="Legendary Dye Lv. 8 (Standard Attack Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 8 (Critical Damage for Basic Attacks) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, Critical Damage for basic attacks +3%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -871,6 +931,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81073" name="Legendary Dye Lv. 9 (Standard Attack Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 9 (Critical Damage for Basic Attacks) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, Critical Damage for basic attacks +4%, damage +2%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -878,6 +939,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81074" name="Legendary Dye Lv. 10 (Standard Attack Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 10 (Critical Damage for Basic Attacks) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -3%, Critical Damage for basic attacks +5%, damage +3%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. <Upgrade>. Head Blacksmith in any town -->
@@ -885,6 +947,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81075" name="Legendary Dye Lv. 1 (P. Skill Critical Damage)" additionalName="STR +3, DEX +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (P. Skill Critical Damage) (STR +3, DEX +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -892,6 +955,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81076" name="Legendary Dye Lv. 2 (P. Skill Critical Damage)" additionalName="STR +3, DEX +3, CHA +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (P. Skill Critical Damage) (STR +3, DEX +3, CHA +1). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -899,6 +963,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81077" name="Legendary Dye Lv. 3 (P. Skill Critical Damage)" additionalName="STR +4, DEX +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (P. Skill Critical Damage) (STR +4, DEX +4, CHA +2). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -906,6 +971,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81078" name="Legendary Dye Lv. 4 (P. Skill Critical Damage)" additionalName="STR +4, DEX +5, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (P. Skill Critical Damage) (STR +4, DEX +5, CHA +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -913,6 +979,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81079" name="Legendary Dye Lv. 5 (P. Skill Critical Damage)" additionalName="STR +5, DEX +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (P. Skill Critical Damage) (STR +5, DEX +5, CHA +4). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Skill Critical Damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -920,6 +987,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81080" name="Legendary Dye Lv. 6 (P. Skill Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 6 (P. Skill Critical Damage) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Skill Critical Damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -927,6 +995,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81081" name="Legendary Dye Lv. 7 (P. Skill Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 7 (P. Skill Critical Damage) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Skill Critical Damage +2%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -934,6 +1003,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81082" name="Legendary Dye Lv. 8 (P. Skill Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 8 (P. Skill Critical Damage) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, P. Skill Critical Damage +3%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -941,6 +1011,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81083" name="Legendary Dye Lv. 9 (P. Skill Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 9 (P. Skill Critical Damage) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, P. Skill Critical Damage +4%, damage +2%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -948,6 +1019,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81084" name="Legendary Dye Lv. 10 (P. Skill Critical Damage)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 10 (P. Skill Critical Damage) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -3%, P. Skill Critical Damage +5%, damage +3%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. <Upgrade>. Head Blacksmith in any town -->
@@ -955,6 +1027,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81085" name="Legendary Dye Lv. 1 (P. Skill Power)" additionalName="STR +3, DEX +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (P. Skill Power) (STR +3, DEX +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -962,6 +1035,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81086" name="Legendary Dye Lv. 2 (P. Skill Power)" additionalName="STR +3, DEX +3, CHA +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (P. Skill Power) (STR +3, DEX +3, CHA +1). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -969,6 +1043,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81087" name="Legendary Dye Lv. 3 (P. Skill Power)" additionalName="STR +4, DEX +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (P. Skill Power) (STR +4, DEX +4, CHA +2). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -976,6 +1051,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81088" name="Legendary Dye Lv. 4 (P. Skill Power)" additionalName="STR +4, DEX +5, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (P. Skill Power) (STR +4, DEX +5, CHA +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -983,6 +1059,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81089" name="Legendary Dye Lv. 5 (P. Skill Power)" additionalName="STR +5, DEX +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (P. Skill Power) (STR +5, DEX +5, CHA +4). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Skill Power +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -990,6 +1067,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81090" name="Legendary Dye Lv. 6 (P. Skill Power)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 6 (P. Skill Power) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Skill Power +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -997,6 +1075,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81091" name="Legendary Dye Lv. 7 (P. Skill Power)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 7 (P. Skill Power) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, P. Skill Power +2%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1004,6 +1083,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81092" name="Legendary Dye Lv. 8 (P. Skill Power)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 8 (P. Skill Power) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, P. Skill Power +3%, damage +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1011,6 +1091,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81093" name="Legendary Dye Lv. 9 (P. Skill Power)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 9 (P. Skill Power) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -2%, P. Skill Power +4%, damage +2%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1018,6 +1099,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81094" name="Legendary Dye Lv. 10 (P. Skill Power)" additionalName="STR +5, DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 10 (P. Skill Power) (STR +5, DEX +5, CHA +5). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -3%, P. Skill Power +5%, damage +3%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. <Upgrade>. Head Blacksmith in any town -->
@@ -1025,6 +1107,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81095" name="Legendary Dye Lv. 1 (M. Atk.)" additionalName="INT +3, WIT +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (M. Atk.) (INT +3, WIT +3). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1032,6 +1115,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81096" name="Legendary Dye Lv. 2 (M. Atk.)" additionalName="INT +3, WIT +3, CHA +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (M. Atk.) (INT +3, WIT +3, CHA +1). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1039,6 +1123,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81097" name="Legendary Dye Lv. 3 (M. Atk.)" additionalName="INT +4, WIT +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (M. Atk.) (INT +4, WIT +4, CHA +2). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1046,6 +1131,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81098" name="Legendary Dye Lv. 4 (M. Atk.)" additionalName="INT +4, WIT +5, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (M. Atk.) (INT +4, WIT +5, CHA +3). Take 1 unit and to the Dye Merchant to get a tattoo that boosts your stats. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1053,6 +1139,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="81099" name="Legendary Dye Lv. 5 (M. Atk.)" additionalName="INT +5, WIT +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (M. Atk.) (INT +5, WIT +5, CHA +4). Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. The tattoo's effect: received damage -1%, M. Atk. +1%. Effects of two identical tattoos do not stack. Requirements: all classes after the Awakening or the 3rd Liberation. -->
@@ -1060,5 +1147,6 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the allowed player races related configurations.
+ * This class loads all configuration settings related to allowed player races.<br>
+ * It provides a centralized way to manage which races are permitted in the game.
  * @author Mobius
  */
 public class AllowedPlayerRacesConfig
@@ -42,6 +43,11 @@ public class AllowedPlayerRacesConfig
 	public static boolean ALLOW_DEATH_KNIGHT;
 	public static boolean ALLOW_SHINE_MAKER;
 	
+	/**
+	 * Loads the configuration for allowed player races.<br>
+	 * This method reads values from the {@code ALLOWED_PLAYER_RACES_CONFIG_FILE}.<br>
+	 * It updates all static boolean flags in this class.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ALLOWED_PLAYER_RACES_CONFIG_FILE);

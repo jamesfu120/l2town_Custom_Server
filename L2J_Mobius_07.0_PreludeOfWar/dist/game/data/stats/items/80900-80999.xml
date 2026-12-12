@@ -122,6 +122,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39542" level="1" /> <!-- Storm Isle Time Recharge Stone -->
 		</skills>
@@ -139,6 +140,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39543" level="1" /> <!-- Primeval Isle's Prolongating Stone -->
 		</skills>
@@ -154,6 +156,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80908" name="Lv. 95 Achievement Reward Box" type="EtcItem">
 		<!-- A box to congratulate you for reaching Lv. 95. Obtain Talismans, bracelets, and consumables. -->
@@ -229,6 +232,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48202" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Warrior's Circlet -->
 		</capsuled_items>
@@ -244,6 +248,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48205" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Wizard's Circlet -->
 		</capsuled_items>
@@ -259,6 +264,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48208" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Knight's Circlet -->
 		</capsuled_items>
@@ -267,34 +273,40 @@
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Ivory Tower Crater. Double-click to use the item and accept the request. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80915" name="Red Libra Request - Breka's Stronghold" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Breka's Stronghold. Double-click to use the item and accept the request. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80916" name="Red Libra Request - Isle of Prayer" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Isle of Prayer. Double-click to use the item and accept the request. Can be played once a day. -->
 		<set name="icon" val="icon.red_comminssion_paper" />
 		<set name="default_action" val="START_QUEST" />
+		<set name="handler" val="Bypass" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80917" name="Red Libra Request - Ivory Tower Crater" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Ivory Tower Crater. -->
@@ -305,6 +317,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80918" name="Red Libra Request - Breka's Stronghold" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Breka's Stronghold. -->
@@ -315,6 +328,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80919" name="Red Libra Request - Isle of Prayer" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Isle of Prayer. -->
@@ -325,6 +339,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80920" name="Emperor's Vitality Tonic" additionalName="Event" type="EtcItem">
 		<!-- Water of Vitality containing the strength of the lord. Recovers 1 of the 4 Vitality slots. Cannot be used in the Olympiad. The 5 uses per week limit does not apply. -->
@@ -338,6 +353,7 @@
 		<set name="reuse_delay" val="60000" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -363,6 +379,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80923" name="Caring Rok's Candy Full of Passion" type="EtcItem">
 		<!-- A candy emanating Caring Rok's passion. Endows with passion and vitality. Recovers 1 of 4 vitality bars. Cannot be used in the Olympiad. No usage limit. -->
@@ -373,6 +390,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80924" name="Spellbook: Renewed Energy of Power" type="EtcItem">
 		<!-- Allows to learn the dual class skill Renewed Energy of Power. Only for main class of level 85 or higher. -->
@@ -384,6 +402,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -401,6 +420,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80926" name="Potion of Protection: Infection" type="EtcItem">
 		<!-- When used, Infection Resistance +5%, Received PvP Damage -3%. Cannot be used in the Olympiad. Does not stack when used with other Potions of Protection. -->
@@ -409,6 +429,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80927" name="Potion of Protection: Obstruction" type="EtcItem">
 		<!-- When used, Obstruction Resistance +5%, Received PvP Damage -3%. Cannot be used in the Olympiad. Does not stack when used with other Potions of Protection. -->
@@ -487,6 +508,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80936" min="1" max="1" chance="8.33" /> <!-- Greater Virgo Agathion Charm -->
 			<item id="80937" min="1" max="1" chance="8.33" /> <!-- Greater Capricorn Agathion Charm -->
@@ -512,6 +534,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35551" level="1" /> <!-- Enhanced Zodiac Agathion Book of Growth -->
 		</skills>
@@ -781,5 +804,30 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+	</item>
+	<item id="80950" name="Secret Material" type="EtcItem">
+		<!-- Secret material needed to make Special Antidote. Gather and take them to Guard Kalesin at the entrance of the Ruins of Sorrow. -->
+		<set name="icon" val="icon.etc_claw_i00" />
+		<set name="etcitem_type" val="MATERIAL" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_depositable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_questitem" val="true" />
+	</item>
+	<item id="80951" name="Breath of Death" type="EtcItem">
+		<!-- The source of the energy that reanimates dead beings. Gather and take them to Tarti in the Town of Gludio. -->
+		<set name="icon" val="icon.etc_ashes_black_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_depositable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_questitem" val="true" />
 	</item>
 </list>

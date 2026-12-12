@@ -22,6 +22,10 @@ package org.l2jmobius.gameserver.handler;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Defines the contract for handling voice-related commands in the game server.<br>
+ * This interface allows for processing specific actions triggered by voiced inputs from a {@code Player}.
+ */
 public interface IVoicedCommandHandler
 {
 	/**

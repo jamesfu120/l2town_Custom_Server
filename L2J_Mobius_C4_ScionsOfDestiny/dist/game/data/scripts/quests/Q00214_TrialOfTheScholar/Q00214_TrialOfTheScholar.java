@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial Of The Scholar (214)
+ */
 public class Q00214_TrialOfTheScholar extends Quest
 {
 	// NPCs
@@ -133,18 +136,22 @@ public class Q00214_TrialOfTheScholar extends Quest
 		{
 			case "30461-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 35))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, MIRIEN_SIGIL_1, 1);
-				if (!player.getVariables().getBoolean("secondClassChange35", false))
-				{
-					htmltext = "30461-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange35", true);
-				}
 				break;
 			}
 			case "30461-09.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				if (player.getLevel() < 36)
 				{
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -154,14 +161,19 @@ public class Q00214_TrialOfTheScholar extends Quest
 				{
 					htmltext = "30461-10.htm";
 					st.setCond(19, true);
-					takeItems(player, MIRIEN_SIGIL_2, 1);
-					takeItems(player, SYMBOL_OF_JUREK, 1);
+					takeItems(player, MIRIEN_SIGIL_2, -1);
+					takeItems(player, SYMBOL_OF_JUREK, -1);
 					giveItems(player, MIRIEN_SIGIL_3, 1);
 				}
 				break;
 			}
 			case "30070-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, HIGH_PRIEST_SIGIL, 1);
 				giveItems(player, SYLVAIN_LETTER, 1);
@@ -169,28 +181,48 @@ public class Q00214_TrialOfTheScholar extends Quest
 			}
 			case "30608-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SYLVAIN_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, SYLVAIN_LETTER, 1);
+				takeItems(player, SYLVAIN_LETTER, -1);
 				giveItems(player, MARIA_LETTER_1, 1);
 				break;
 			}
 			case "30608-08.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, CRETA_LETTER_1))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
-				takeItems(player, CRETA_LETTER_1, 1);
+				takeItems(player, CRETA_LETTER_1, -1);
 				giveItems(player, LUCILLA_HANDBAG, 1);
 				break;
 			}
 			case "30608-14.htm":
 			{
+				if (!st.isCond(12) || !hasQuestItems(player, CRETA_PAINTING_3))
+				{
+					break;
+				}
+				
 				st.setCond(13, true);
 				takeItems(player, BROWN_SCROLL_SCRAP, -1);
-				takeItems(player, CRETA_PAINTING_3, 1);
+				takeItems(player, CRETA_PAINTING_3, -1);
 				giveItems(player, CRYSTAL_OF_PURITY_1, 1);
 				break;
 			}
 			case "30115-03.htm":
 			{
+				if (!st.isCond(15))
+				{
+					break;
+				}
+				
 				st.setCond(16, true);
 				giveItems(player, GRAND_MAGISTER_SIGIL, 1);
 				giveItems(player, JUREK_LIST, 1);
@@ -198,34 +230,59 @@ public class Q00214_TrialOfTheScholar extends Quest
 			}
 			case "30071-04.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, CRETA_PAINTING_2))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, CRETA_PAINTING_2, 1);
+				takeItems(player, CRETA_PAINTING_2, -1);
 				giveItems(player, CRETA_PAINTING_3, 1);
 				break;
 			}
 			case "30609-05.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, MARIA_LETTER_2))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, MARIA_LETTER_2, 1);
+				takeItems(player, MARIA_LETTER_2, -1);
 				giveItems(player, CRETA_LETTER_1, 1);
 				break;
 			}
 			case "30609-09.htm":
 			{
+				if (!st.isCond(7) || !hasQuestItems(player, LUCILLA_HANDBAG))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
-				takeItems(player, LUCILLA_HANDBAG, 1);
+				takeItems(player, LUCILLA_HANDBAG, -1);
 				giveItems(player, CRETA_PAINTING_1, 1);
 				break;
 			}
 			case "30609-14.htm":
 			{
+				if (!st.isCond(21) || !hasQuestItems(player, DIETER_KEY))
+				{
+					break;
+				}
+				
 				st.setCond(22, true);
-				takeItems(player, DIETER_KEY, 1);
+				takeItems(player, DIETER_KEY, -1);
 				giveItems(player, CRETA_LETTER_2, 1);
 				break;
 			}
 			case "30610-10.htm":
 			{
+				if (!st.isCond(19))
+				{
+					break;
+				}
+				
 				st.setCond(20, true);
 				giveItems(player, CRONOS_LETTER, 1);
 				giveItems(player, CRONOS_SIGIL, 1);
@@ -233,75 +290,120 @@ public class Q00214_TrialOfTheScholar extends Quest
 			}
 			case "30610-14.htm":
 			{
+				if (!st.isCond(30) || !hasQuestItems(player, CRONOS_SIGIL, DIETER_DIARY, SCRIPTURE_CHAPTER_1, SCRIPTURE_CHAPTER_2, SCRIPTURE_CHAPTER_3, SCRIPTURE_CHAPTER_4, TRIFF_RING))
+				{
+					break;
+				}
+				
 				st.setCond(31, true);
-				takeItems(player, CRONOS_SIGIL, 1);
-				takeItems(player, DIETER_DIARY, 1);
-				takeItems(player, SCRIPTURE_CHAPTER_1, 1);
-				takeItems(player, SCRIPTURE_CHAPTER_2, 1);
-				takeItems(player, SCRIPTURE_CHAPTER_3, 1);
-				takeItems(player, SCRIPTURE_CHAPTER_4, 1);
-				takeItems(player, TRIFF_RING, 1);
+				takeItems(player, CRONOS_SIGIL, -1);
+				takeItems(player, DIETER_DIARY, -1);
+				takeItems(player, SCRIPTURE_CHAPTER_1, -1);
+				takeItems(player, SCRIPTURE_CHAPTER_2, -1);
+				takeItems(player, SCRIPTURE_CHAPTER_3, -1);
+				takeItems(player, SCRIPTURE_CHAPTER_4, -1);
+				takeItems(player, TRIFF_RING, -1);
 				giveItems(player, SYMBOL_OF_CRONOS, 1);
 				break;
 			}
 			case "30111-05.htm":
 			{
+				if (!st.isCond(20) || !hasQuestItems(player, CRONOS_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(21, true);
-				takeItems(player, CRONOS_LETTER, 1);
+				takeItems(player, CRONOS_LETTER, -1);
 				giveItems(player, DIETER_KEY, 1);
 				break;
 			}
 			case "30111-09.htm":
 			{
+				if (!st.isCond(22) || !hasQuestItems(player, CRETA_LETTER_2))
+				{
+					break;
+				}
+				
 				st.setCond(23, true);
-				takeItems(player, CRETA_LETTER_2, 1);
+				takeItems(player, CRETA_LETTER_2, -1);
 				giveItems(player, DIETER_DIARY, 1);
 				giveItems(player, DIETER_LETTER, 1);
 				break;
 			}
 			case "30230-02.htm":
 			{
+				if (!st.isCond(23) || !hasQuestItems(player, DIETER_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(24, true);
-				takeItems(player, DIETER_LETTER, 1);
+				takeItems(player, DIETER_LETTER, -1);
 				giveItems(player, RAUT_LETTER_ENVELOPE, 1);
 				break;
 			}
 			case "30316-02.htm":
 			{
+				if (!st.isCond(24) || !hasQuestItems(player, RAUT_LETTER_ENVELOPE))
+				{
+					break;
+				}
+				
 				st.setCond(25, true);
-				takeItems(player, RAUT_LETTER_ENVELOPE, 1);
+				takeItems(player, RAUT_LETTER_ENVELOPE, -1);
 				giveItems(player, SCRIPTURE_CHAPTER_1, 1);
 				giveItems(player, STRONG_LIQUOR, 1);
 				break;
 			}
 			case "30611-04.htm":
 			{
+				if (!st.isCond(25) || !hasQuestItems(player, STRONG_LIQUOR))
+				{
+					break;
+				}
+				
 				st.setCond(26, true);
-				takeItems(player, STRONG_LIQUOR, 1);
+				takeItems(player, STRONG_LIQUOR, -1);
 				giveItems(player, TRIFF_RING, 1);
 				break;
 			}
 			case "30103-04.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, VALKON_REQUEST))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, VALKON_REQUEST, 1);
 				break;
 			}
 			case "30612-04.htm":
 			{
+				if (!st.isCond(27))
+				{
+					break;
+				}
+				
 				st.setCond(28, true);
 				giveItems(player, CASIAN_LIST, 1);
 				break;
 			}
 			case "30612-07.htm":
 			{
+				if (!st.isCond(29) || !hasQuestItems(player, CASIAN_LIST))
+				{
+					break;
+				}
+				
 				st.setCond(30, true);
-				takeItems(player, CASIAN_LIST, 1);
+				takeItems(player, CASIAN_LIST, -1);
 				takeItems(player, ENCHANTED_GARGOYLE_NAIL, -1);
 				takeItems(player, FETTERED_SOUL_ICHOR, -1);
 				takeItems(player, GHOUL_SKIN, -1);
 				takeItems(player, MEDUSA_BLOOD, -1);
-				takeItems(player, POITAN_NOTES, 1);
+				takeItems(player, POITAN_NOTES, -1);
 				giveItems(player, SCRIPTURE_CHAPTER_4, 1);
 				break;
 			}
@@ -349,8 +451,8 @@ public class Q00214_TrialOfTheScholar extends Quest
 						{
 							htmltext = "30461-06.htm";
 							st.setCond(15, true);
-							takeItems(player, MIRIEN_SIGIL_1, 1);
-							takeItems(player, SYMBOL_OF_SYLVAIN, 1);
+							takeItems(player, MIRIEN_SIGIL_1, -1);
+							takeItems(player, SYMBOL_OF_SYLVAIN, -1);
 							giveItems(player, MIRIEN_SIGIL_2, 1);
 						}
 						else if ((cond > 14) && (cond < 18))
@@ -373,9 +475,9 @@ public class Q00214_TrialOfTheScholar extends Quest
 								{
 									htmltext = "30461-12.htm";
 									st.setCond(19, true);
-									takeItems(player, MIRIEN_INSTRUCTION, 1);
-									takeItems(player, MIRIEN_SIGIL_2, 1);
-									takeItems(player, SYMBOL_OF_JUREK, 1);
+									takeItems(player, MIRIEN_INSTRUCTION, -1);
+									takeItems(player, MIRIEN_SIGIL_2, -1);
+									takeItems(player, SYMBOL_OF_JUREK, -1);
 									giveItems(player, MIRIEN_SIGIL_3, 1);
 								}
 							}
@@ -387,10 +489,11 @@ public class Q00214_TrialOfTheScholar extends Quest
 						else if (cond == 31)
 						{
 							htmltext = "30461-14.htm";
-							takeItems(player, MIRIEN_SIGIL_3, 1);
-							takeItems(player, SYMBOL_OF_CRONOS, 1);
+							takeItems(player, MIRIEN_SIGIL_3, -1);
+							takeItems(player, SYMBOL_OF_CRONOS, -1);
 							giveItems(player, MARK_OF_SCHOLAR, 1);
 							addExpAndSp(player, 80265, 30000);
+							giveItems(player, DIMENSIONAL_DIAMOND, 8);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -410,8 +513,8 @@ public class Q00214_TrialOfTheScholar extends Quest
 						{
 							htmltext = "30070-04.htm";
 							st.setCond(14, true);
-							takeItems(player, CRYSTAL_OF_PURITY_1, 1);
-							takeItems(player, HIGH_PRIEST_SIGIL, 1);
+							takeItems(player, CRYSTAL_OF_PURITY_1, -1);
+							takeItems(player, HIGH_PRIEST_SIGIL, -1);
 							giveItems(player, SYMBOL_OF_SYLVAIN, 1);
 						}
 						else if (cond == 14)
@@ -438,7 +541,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						{
 							htmltext = "30608-04.htm";
 							st.setCond(5, true);
-							takeItems(player, LUCAS_LETTER, 1);
+							takeItems(player, LUCAS_LETTER, -1);
 							giveItems(player, MARIA_LETTER_2, 1);
 						}
 						else if (cond == 5)
@@ -457,7 +560,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						{
 							htmltext = "30608-10.htm";
 							st.setCond(9, true);
-							takeItems(player, CRETA_PAINTING_1, 1);
+							takeItems(player, CRETA_PAINTING_1, -1);
 							giveItems(player, CRETA_PAINTING_2, 1);
 						}
 						else if (cond == 9)
@@ -495,7 +598,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 							{
 								htmltext = "30608-18.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								takeItems(player, VALKON_REQUEST, 1);
+								takeItems(player, VALKON_REQUEST, -1);
 								giveItems(player, CRYSTAL_OF_PURITY_2, 1);
 							}
 						}
@@ -515,8 +618,8 @@ public class Q00214_TrialOfTheScholar extends Quest
 						{
 							htmltext = "30115-05.htm";
 							st.setCond(18, true);
-							takeItems(player, GRAND_MAGISTER_SIGIL, 1);
-							takeItems(player, JUREK_LIST, 1);
+							takeItems(player, GRAND_MAGISTER_SIGIL, -1);
+							takeItems(player, JUREK_LIST, -1);
 							takeItems(player, MONSTER_EYE_DESTROYER_SKIN, -1);
 							takeItems(player, SHACKLE_SCALP, -1);
 							takeItems(player, SHAMAN_NECKLACE, -1);
@@ -538,7 +641,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						{
 							htmltext = "30071-01.htm";
 							st.setCond(4, true);
-							takeItems(player, MARIA_LETTER_1, 1);
+							takeItems(player, MARIA_LETTER_1, -1);
 							giveItems(player, LUCAS_LETTER, 1);
 						}
 						else if ((cond > 3) && (cond < 9))
@@ -707,7 +810,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 									{
 										htmltext = "30103-06.htm";
 										playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-										takeItems(player, CRYSTAL_OF_PURITY_2, 1);
+										takeItems(player, CRYSTAL_OF_PURITY_2, -1);
 										giveItems(player, SCRIPTURE_CHAPTER_2, 1);
 									}
 								}
@@ -826,7 +929,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(16) && (getQuestItemsCount(player, SHACKLE_SCALP) < 2) && getRandomBoolean())
 				{
 					giveItems(player, SHACKLE_SCALP, 1);
-					if ((getQuestItemsCount(player, SHACKLE_SCALP) >= 2) && (getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) == 5) && (getQuestItemsCount(player, SHAMAN_NECKLACE) == 5))
+					if ((getQuestItemsCount(player, SHACKLE_SCALP) >= 2) && (getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(player, SHAMAN_NECKLACE) >= 5))
 					{
 						st.setCond(17, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -843,7 +946,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(16) && (getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) < 5) && getRandomBoolean())
 				{
 					giveItems(player, MONSTER_EYE_DESTROYER_SKIN, 1);
-					if ((getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(player, SHACKLE_SCALP) == 2) && (getQuestItemsCount(player, SHAMAN_NECKLACE) == 5))
+					if ((getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(player, SHACKLE_SCALP) >= 2) && (getQuestItemsCount(player, SHAMAN_NECKLACE) >= 5))
 					{
 						st.setCond(17, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -860,7 +963,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(16) && (getQuestItemsCount(player, SHAMAN_NECKLACE) < 5) && getRandomBoolean())
 				{
 					giveItems(player, SHAMAN_NECKLACE, 1);
-					if ((getQuestItemsCount(player, SHAMAN_NECKLACE) >= 5) && (getQuestItemsCount(player, SHACKLE_SCALP) == 2) && (getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) == 5))
+					if ((getQuestItemsCount(player, SHAMAN_NECKLACE) >= 5) && (getQuestItemsCount(player, SHACKLE_SCALP) >= 2) && (getQuestItemsCount(player, MONSTER_EYE_DESTROYER_SKIN) >= 5))
 					{
 						st.setCond(17, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -886,7 +989,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(28) && (getQuestItemsCount(player, GHOUL_SKIN) < 10))
 				{
 					giveItems(player, GHOUL_SKIN, 1);
-					if ((getQuestItemsCount(player, GHOUL_SKIN) >= 10) && (getQuestItemsCount(player, MEDUSA_BLOOD) == 12) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) == 5) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) == 5))
+					if ((getQuestItemsCount(player, GHOUL_SKIN) >= 10) && (getQuestItemsCount(player, MEDUSA_BLOOD) >= 12) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) >= 5) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) >= 5))
 					{
 						st.setCond(29, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -903,7 +1006,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(28) && (getQuestItemsCount(player, MEDUSA_BLOOD) < 12))
 				{
 					giveItems(player, MEDUSA_BLOOD, 1);
-					if ((getQuestItemsCount(player, MEDUSA_BLOOD) >= 12) && (getQuestItemsCount(player, GHOUL_SKIN) == 10) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) == 5) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) == 5))
+					if ((getQuestItemsCount(player, MEDUSA_BLOOD) >= 12) && (getQuestItemsCount(player, GHOUL_SKIN) >= 10) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) >= 5) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) >= 5))
 					{
 						st.setCond(29, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -920,7 +1023,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(28) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) < 5))
 				{
 					giveItems(player, FETTERED_SOUL_ICHOR, 1);
-					if ((getQuestItemsCount(player, FETTERED_SOUL_ICHOR) >= 5) && (getQuestItemsCount(player, MEDUSA_BLOOD) == 12) && (getQuestItemsCount(player, GHOUL_SKIN) == 10) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) == 5))
+					if ((getQuestItemsCount(player, FETTERED_SOUL_ICHOR) >= 5) && (getQuestItemsCount(player, MEDUSA_BLOOD) >= 12) && (getQuestItemsCount(player, GHOUL_SKIN) >= 10) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) >= 5))
 					{
 						st.setCond(29, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -937,7 +1040,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (st.isCond(28) && (getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) < 5))
 				{
 					giveItems(player, ENCHANTED_GARGOYLE_NAIL, 1);
-					if ((getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) >= 5) && (getQuestItemsCount(player, MEDUSA_BLOOD) == 12) && (getQuestItemsCount(player, GHOUL_SKIN) == 10) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) == 5))
+					if ((getQuestItemsCount(player, ENCHANTED_GARGOYLE_NAIL) >= 5) && (getQuestItemsCount(player, MEDUSA_BLOOD) >= 12) && (getQuestItemsCount(player, GHOUL_SKIN) >= 10) && (getQuestItemsCount(player, FETTERED_SOUL_ICHOR) >= 5))
 					{
 						st.setCond(29, true);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);

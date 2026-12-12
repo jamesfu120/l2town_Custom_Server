@@ -1,0 +1,971 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_01" minZ="-3860" maxZ="-3360">
+				<node x="136816" y="-91872" />
+				<node x="139168" y="-91056" />
+				<node x="139588" y="-90456" />
+				<node x="139436" y="-89076" />
+				<node x="135704" y="-88964" />
+				<node x="135696" y="-90848" />
+			</territory>
+		</territories>
+		<npc id="21324" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Footman -->
+		<npc id="21325" count="9" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra's War Hound -->
+		<npc id="21326" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Kookaburra -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_02" minZ="-4492" maxZ="-3492">
+				<node x="136676" y="-88396" />
+				<node x="139764" y="-88056" />
+				<node x="140164" y="-86940" />
+				<node x="139372" y="-86212" />
+				<node x="135484" y="-85736" />
+				<node x="135576" y="-87860" />
+			</territory>
+		</territories>
+		<npc id="21324" count="7" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Footman -->
+		<npc id="21325" count="7" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra's War Hound -->
+		<npc id="21328" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_03" minZ="-4740" maxZ="-4240">
+				<node x="139784" y="-88088" />
+				<node x="142012" y="-89572" />
+				<node x="144472" y="-89636" />
+				<node x="145352" y="-89028" />
+				<node x="140188" y="-87020" />
+			</territory>
+		</territories>
+		<npc id="21329" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Shaman -->
+		<npc id="21330" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Buffalo -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_04" minZ="-4820" maxZ="-3820">
+				<node x="146604" y="-91660" />
+				<node x="150592" y="-91340" />
+				<node x="151312" y="-90288" />
+				<node x="146352" y="-88984" />
+				<node x="145072" y="-89428" />
+				<node x="145448" y="-91124" />
+			</territory>
+		</territories>
+		<npc id="21332" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Lieutenant -->
+		<npc id="21333" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Windsus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_05" minZ="-4460" maxZ="-3760">
+				<node x="135528" y="-85768" />
+				<node x="136588" y="-85892" />
+				<node x="137100" y="-83608" />
+				<node x="137048" y="-82296" />
+				<node x="135360" y="-81048" />
+				<node x="134796" y="-82348" />
+			</territory>
+		</territories>
+		<npc id="21327" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Raider -->
+		<npc id="21328" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Scout -->
+		<npc id="21329" count="5" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Shaman -->
+		<npc id="21330" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Buffalo -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_06" minZ="-4616" maxZ="-3916">
+				<node x="137032" y="-82216" />
+				<node x="138268" y="-81884" />
+				<node x="138716" y="-80652" />
+				<node x="135352" y="-80876" />
+			</territory>
+		</territories>
+		<npc id="21332" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Lieutenant -->
+		<npc id="21333" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Windsus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_07" minZ="-4952" maxZ="-4252">
+				<node x="138084" y="-85116" />
+				<node x="139936" y="-85356" />
+				<node x="141156" y="-84280" />
+				<node x="140208" y="-82604" />
+				<node x="138732" y="-81932" />
+				<node x="137708" y="-82380" />
+				<node x="137436" y="-84040" />
+			</territory>
+		</territories>
+		<npc id="21336" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Centurion -->
+		<npc id="21337" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Elder Buffalo -->
+		<npc id="21345" count="2" respawnTime="100sec" respawnRandom="30sec" /> <!-- Ketra's Head Shaman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_08" minZ="-5000" maxZ="-4272">
+				<node x="139988" y="-85396" />
+				<node x="141808" y="-86956" />
+				<node x="143808" y="-87884" />
+				<node x="144344" y="-86756" />
+				<node x="142656" y="-84760" />
+				<node x="141168" y="-84280" />
+			</territory>
+		</territories>
+		<npc id="21336" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Centurion -->
+		<npc id="21337" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Elder Buffalo -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_09" minZ="-5136" maxZ="-4636">
+				<node x="145436" y="-89024" />
+				<node x="146352" y="-88920" />
+				<node x="147024" y="-87240" />
+				<node x="144340" y="-86824" />
+				<node x="143836" y="-87944" />
+			</territory>
+		</territories>
+		<npc id="21339" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Officer -->
+		<npc id="21342" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_10" minZ="-5576" maxZ="-4576">
+				<node x="146580" y="-87008" />
+				<node x="147064" y="-87236" />
+				<node x="147876" y="-86016" />
+				<node x="147840" y="-85036" />
+			</territory>
+		</territories>
+		<npc id="21339" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Officer -->
+		<npc id="21342" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_11" minZ="-5576" maxZ="-4876">
+				<node x="147592" y="-84480" />
+				<node x="147924" y="-85136" />
+				<node x="148788" y="-83824" />
+				<node x="148380" y="-83648" />
+				<node x="147508" y="-84116" />
+			</territory>
+		</territories>
+		<npc id="21342" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_12" minZ="-4704" maxZ="-4204">
+				<node x="146864" y="-89072" />
+				<node x="150200" y="-89944" />
+				<node x="150696" y="-86852" />
+				<node x="148388" y="-86440" />
+				<node x="147520" y="-87400" />
+			</territory>
+		</territories>
+		<npc id="21339" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Officer -->
+		<npc id="21340" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Battalion Commander -->
+		<npc id="21341" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Elder Kookaburra -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_13" minZ="-5048" maxZ="-4348">
+				<node x="148468" y="-86368" />
+				<node x="150684" y="-86740" />
+				<node x="152232" y="-84200" />
+				<node x="151568" y="-82680" />
+				<node x="149828" y="-83708" />
+				<node x="148560" y="-85072" />
+			</territory>
+		</territories>
+		<npc id="21340" count="5" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Battalion Commander -->
+		<npc id="21342" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Grand Priest -->
+		<npc id="21347" count="1" respawnTime="100sec" respawnRandom="30sec" /> <!-- Ketra's Prophet -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_14" minZ="-4948" maxZ="-3648">
+				<node x="153176" y="-90884" />
+				<node x="154752" y="-90236" />
+				<node x="155032" y="-88920" />
+				<node x="154856" y="-85720" />
+				<node x="152756" y="-84528" />
+				<node x="151412" y="-87056" />
+				<node x="150916" y="-89336" />
+				<node x="151596" y="-90252" />
+			</territory>
+		</territories>
+		<npc id="21331" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Warrior -->
+		<npc id="21333" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Windsus -->
+		<npc id="21334" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_15" minZ="-5424" maxZ="-4424">
+				<node x="152956" y="-84472" />
+				<node x="154844" y="-85632" />
+				<node x="155440" y="-84800" />
+				<node x="154644" y="-81984" />
+				<node x="152516" y="-81628" />
+				<node x="152096" y="-82112" />
+			</territory>
+		</territories>
+		<npc id="21332" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Lieutenant -->
+		<npc id="21333" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Windsus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_16" minZ="-4144" maxZ="-3344">
+				<node x="156376" y="-89120" />
+				<node x="157528" y="-88688" />
+				<node x="158720" y="-87332" />
+				<node x="158696" y="-86420" />
+				<node x="156452" y="-84368" />
+				<node x="155440" y="-86240" />
+				<node x="155584" y="-88544" />
+			</territory>
+		</territories>
+		<npc id="21328" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Scout -->
+		<npc id="21330" count="7" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Buffalo -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_17" minZ="-4008" maxZ="-3208">
+				<node x="157156" y="-84880" />
+				<node x="158696" y="-86340" />
+				<node x="159032" y="-85768" />
+				<node x="159288" y="-83744" />
+				<node x="156564" y="-83208" />
+			</territory>
+		</territories>
+		<npc id="21325" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra's War Hound -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_18" minZ="-4168" maxZ="-3568">
+				<node x="156996" y="-82204" />
+				<node x="159588" y="-83080" />
+				<node x="160044" y="-81328" />
+				<node x="158880" y="-80108" />
+				<node x="156848" y="-79988" />
+			</territory>
+		</territories>
+		<npc id="21324" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Footman -->
+		<npc id="21325" count="5" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra's War Hound -->
+		<npc id="21326" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Kookaburra -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_20" minZ="-5004" maxZ="-4304">
+				<node x="152692" y="-81452" />
+				<node x="156400" y="-82088" />
+				<node x="156372" y="-81172" />
+				<node x="155008" y="-78300" />
+				<node x="151056" y="-78668" />
+			</territory>
+		</territories>
+		<npc id="21334" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_21" minZ="-5016" maxZ="-4016">
+				<node x="152372" y="-78528" />
+				<node x="154024" y="-78452" />
+				<node x="154244" y="-77004" />
+				<node x="153724" y="-75724" />
+				<node x="151180" y="-74656" />
+				<node x="150188" y="-77444" />
+			</territory>
+		</territories>
+		<npc id="21334" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Medium -->
+		<npc id="21335" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Elite Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_22" minZ="-4688" maxZ="-3696">
+				<node x="154456" y="-78248" />
+				<node x="154988" y="-78196" />
+				<node x="155968" y="-75696" />
+				<node x="154516" y="-75828" />
+			</territory>
+		</territories>
+		<npc id="21332" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Lieutenant -->
+		<npc id="21333" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Windsus -->
+		<npc id="21335" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Elite Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_23" minZ="-4688" maxZ="-3696">
+				<node x="154432" y="-75660" />
+				<node x="156000" y="-75544" />
+				<node x="156180" y="-73792" />
+				<node x="151936" y="-71568" />
+				<node x="151024" y="-73952" />
+			</territory>
+		</territories>
+		<npc id="21335" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Elite Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_25" minZ="-5028" maxZ="-4328">
+				<node x="149236" y="-78488" />
+				<node x="150924" y="-78432" />
+				<node x="148496" y="-76392" />
+				<node x="146520" y="-76860" />
+				<node x="147376" y="-78320" />
+			</territory>
+		</territories>
+		<npc id="21342" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_26" minZ="-4944" maxZ="-4244">
+				<node x="143628" y="-77888" />
+				<node x="146448" y="-77252" />
+				<node x="145104" y="-75076" />
+				<node x="140632" y="-74040" />
+				<node x="141028" y="-76036" />
+			</territory>
+		</territories>
+		<npc id="21338" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Priest -->
+		<npc id="21341" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Elder Kookaburra -->
+		<npc id="21342" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Grand Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_27" minZ="-4512" maxZ="-3812">
+				<node x="139784" y="-74256" />
+				<node x="141864" y="-73616" />
+				<node x="141736" y="-71060" />
+				<node x="138144" y="-71348" />
+				<node x="138320" y="-72588" />
+			</territory>
+		</territories>
+		<npc id="21331" count="3" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Warrior -->
+		<npc id="21333" count="5" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Windsus -->
+		<npc id="21334" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Medium -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_28" minZ="-4436" maxZ="-3936">
+				<node x="141924" y="-73592" />
+				<node x="145428" y="-74272" />
+				<node x="146656" y="-71384" />
+				<node x="145424" y="-69988" />
+				<node x="141804" y="-71040" />
+			</territory>
+		</territories>
+		<npc id="21336" count="6" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Centurion -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_29" minZ="-3496" maxZ="-2996">
+				<node x="133160" y="-71524" />
+				<node x="134212" y="-71996" />
+				<node x="138700" y="-68680" />
+				<node x="134348" y="-68656" />
+			</territory>
+		</territories>
+		<npc id="21325" count="4" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra's War Hound -->
+		<npc id="21326" count="7" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Kookaburra -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_30" minZ="-4328" maxZ="-3628">
+				<node x="135632" y="-77768" />
+				<node x="138644" y="-76984" />
+				<node x="139484" y="-75408" />
+				<node x="137548" y="-73064" />
+				<node x="136656" y="-72704" />
+				<node x="135396" y="-73344" />
+				<node x="134900" y="-76248" />
+			</territory>
+		</territories>
+		<npc id="21329" count="7" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Shaman -->
+		<npc id="21330" count="7" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Buffalo -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_31" minZ="-4452" maxZ="-3752">
+				<node x="137588" y="-79624" />
+				<node x="139892" y="-79008" />
+				<node x="140012" y="-77984" />
+				<node x="139244" y="-77376" />
+				<node x="138368" y="-77084" />
+				<node x="135872" y="-77740" />
+				<node x="135504" y="-79660" />
+			</territory>
+		</territories>
+		<npc id="21330" count="2" respawnTime="120sec" respawnRandom="80sec" /> <!-- Grazing Buffalo -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard12_2415_34" minZ="-5260" maxZ="-4560">
+				<node x="138796" y="-81952" />
+				<node x="140448" y="-82696" />
+				<node x="141260" y="-80500" />
+				<node x="140700" y="-79716" />
+				<node x="139192" y="-80680" />
+			</territory>
+		</territories>
+		<npc id="21335" count="1" respawnTime="120sec" respawnRandom="80sec" /> <!-- Ketra Orc Elite Soldier -->
+	</spawn>
+	<spawn name="24_15">
+		<group>
+			<npc id="31653" x="162848" y="-76496" z="-3096" respawnTime="60sec" /> <!-- Tablet of Vision -->
+			<npc id="31652" x="161728" y="-92880" z="-1848" heading="16500" respawnTime="60sec" /> <!-- Tablet of Vision -->
+			<npc id="31559" x="149000" y="-81392" z="-5632" heading="48000" respawnTime="60sec" /> <!-- Box of Asefa -->
+			<npc id="31371" x="146980" y="-67483" z="-3656" heading="33000" respawnTime="60sec" /> <!-- Wahkan -->
+			<npc id="21335" x="139808" y="-87592" z="-4360" heading="58657" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="142643" y="-88202" z="-4552" heading="19393" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="143023" y="-89295" z="-4464" heading="47414" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="143646" y="-89126" z="-4536" heading="44752" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="144056" y="-88683" z="-4560" heading="14989" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="141635" y="-87706" z="-4872" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="153463" y="-89726" z="-4280" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="153502" y="-90090" z="-4848" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="152325" y="-88646" z="-4664" heading="56159" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="153909" y="-87895" z="-4632" heading="8147" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="153199" y="-90268" z="-4848" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="154544" y="-87737" z="-4536" heading="13923" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="153289" y="-89457" z="-4376" heading="57344" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="151963" y="-87194" z="-4680" heading="15755" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="152682" y="-89302" z="-4512" heading="60607" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="153601" y="-88844" z="-4848" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="151486" y="-72377" z="-4008" heading="27055" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="147847" y="-76535" z="-4864" heading="51059" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="146785" y="-75334" z="-4872" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="148258" y="-74044" z="-4904" heading="11363" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="147591" y="-74362" z="-4856" heading="37765" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="148597" y="-75334" z="-4872" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="148476" y="-74404" z="-4888" heading="10143" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="142504" y="-74272" z="-4440" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="144648" y="-69808" z="-3992" heading="26242" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="144046" y="-71305" z="-4088" heading="46864" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="143712" y="-73916" z="-4336" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="144740" y="-72386" z="-4216" heading="45281" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="144361" y="-72681" z="-4216" heading="37442" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="140116" y="-71487" z="-4104" heading="64947" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="143411" y="-74094" z="-4336" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="145207" y="-71329" z="-4152" heading="46937" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="143829" y="-71871" z="-4168" heading="45409" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="139659" y="-83000" z="-4888" heading="48554" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="138802" y="-82365" z="-4792" heading="29839" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21335" x="138910" y="-81450" z="-5160" respawnTime="120sec" /> <!-- Ketra Orc Elite Soldier -->
+			<npc id="21336" x="139387" y="-88050" z="-4208" heading="63255" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="140262" y="-88086" z="-4328" heading="44340" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="141333" y="-87172" z="-4872" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="153671" y="-87486" z="-4680" heading="40216" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="153603" y="-90268" z="-4848" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="150697" y="-89202" z="-4448" heading="5827" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="151529" y="-89170" z="-4584" heading="54130" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="151906" y="-88069" z="-4664" heading="17195" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="152506" y="-87410" z="-4744" heading="29178" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="154006" y="-88844" z="-4848" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="152080" y="-89061" z="-4616" heading="31371" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="154580" y="-74929" z="-4168" heading="62062" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="155612" y="-74302" z="-4008" heading="60732" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="155153" y="-75517" z="-4248" heading="21558" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="154388" y="-75482" z="-4296" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="156001" y="-75083" z="-4152" heading="51942" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="152250" y="-73084" z="-4072" heading="65261" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="147422" y="-75211" z="-4840" heading="42342" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="148027" y="-75724" z="-4824" heading="51110" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="148613" y="-73713" z="-4904" heading="13086" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="147771" y="-74128" z="-4888" heading="55489" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="144835" y="-77187" z="-4760" heading="52048" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21336" x="143511" y="-73916" z="-4336" respawnTime="120sec" /> <!-- Ketra Orc Centurion -->
+			<npc id="21337" x="140234" y="-87342" z="-4376" heading="65446" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="140817" y="-87853" z="-4360" heading="43807" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="143330" y="-88415" z="-4568" heading="19728" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="139428" y="-86660" z="-4400" heading="18510" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="144083" y="-89384" z="-4504" heading="51863" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="151101" y="-88696" z="-4616" heading="11264" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="153198" y="-88132" z="-4648" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="154006" y="-90268" z="-4848" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="154024" y="-89730" z="-4144" heading="41243" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="154937" y="-89507" z="-4040" heading="2933" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="153894" y="-89483" z="-4152" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="153016" y="-86748" z="-4808" heading="5987" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="153784" y="-88889" z="-4408" heading="3541" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="154363" y="-89336" z="-4168" heading="29749" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="151589" y="-88756" z="-4616" heading="37240" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="155093" y="-74592" z="-4296" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="152122" y="-75149" z="-4376" heading="8431" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="154360" y="-73194" z="-3976" heading="32139" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="153415" y="-74557" z="-4264" heading="28980" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="154075" y="-74789" z="-4216" heading="59247" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="152706" y="-73889" z="-4200" heading="55803" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="148277" y="-75330" z="-4824" heading="25162" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="148079" y="-73362" z="-4904" heading="17391" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="147784" y="-75463" z="-4888" heading="9545" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="149201" y="-75334" z="-4872" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="142705" y="-73560" z="-4336" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="143904" y="-72916" z="-4216" heading="37974" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="144692" y="-70490" z="-4072" heading="18477" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="143024" y="-73868" z="-4216" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="142605" y="-73738" z="-4336" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="142276" y="-75078" z="-4536" heading="27600" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="145276" y="-73740" z="-4312" heading="61788" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="142705" y="-74272" z="-4456" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="142113" y="-74186" z="-4424" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="143209" y="-73738" z="-4336" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="139915" y="-82037" z="-4936" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="139862" y="-81427" z="-4984" heading="8792" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21337" x="139112" y="-81450" z="-5160" respawnTime="120sec" /> <!-- Grazing Elder Buffalo -->
+			<npc id="21338" x="142834" y="-88625" z="-4536" heading="20611" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="141031" y="-87706" z="-4872" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="141722" y="-88209" z="-4496" heading="64059" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="141626" y="-86219" z="-4936" heading="39237" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="142253" y="-88106" z="-4568" heading="60457" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="139599" y="-87157" z="-4368" heading="26357" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="152998" y="-89912" z="-4848" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="153186" y="-87297" z="-4712" heading="50589" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="152830" y="-88836" z="-4584" heading="42744" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="151408" y="-90033" z="-4472" heading="41257" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="154583" y="-90206" z="-3920" heading="6610" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="154453" y="-88806" z="-4296" heading="10156" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="154076" y="-87178" z="-4648" heading="12936" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="152938" y="-88257" z="-4656" heading="29952" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="154088" y="-74236" z="-4296" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="153768" y="-76608" z="-4696" heading="56304" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="152717" y="-74770" z="-4312" heading="32318" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="154192" y="-75309" z="-4120" heading="44134" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="154738" y="-73643" z="-4024" heading="23520" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="151549" y="-75729" z="-4544" heading="47532" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="147306" y="-75583" z="-4880" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="147691" y="-75868" z="-4904" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="148348" y="-74868" z="-4872" heading="48500" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="147787" y="-74889" z="-4888" heading="53750" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="144169" y="-70647" z="-4056" heading="13369" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="142788" y="-72798" z="-4232" heading="3235" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="145387" y="-70309" z="-4056" heading="60090" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="142502" y="-72077" z="-4200" heading="18443" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="144219" y="-73980" z="-4248" heading="11759" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="143108" y="-74272" z="-4384" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="140060" y="-82084" z="-4904" heading="25851" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="139575" y="-82330" z="-4920" heading="21536" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="139576" y="-81850" z="-4952" heading="27042" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="21338" x="139314" y="-82518" z="-5160" respawnTime="120sec" /> <!-- Ketra Orc Priest -->
+			<npc id="31372" x="149052" y="-80996" z="-5648" heading="16000" respawnTime="60sec" /> <!-- Asefa -->
+			<npc id="21339" x="143244" y="-86711" z="-4936" heading="24689" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="143571" y="-87387" z="-4904" heading="52847" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="147674" y="-86880" z="-5276" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="147481" y="-84088" z="-5352" heading="20821" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="147364" y="-89944" z="-4604" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="144366" y="-89050" z="-4568" heading="29889" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="149559" y="-91179" z="-4200" heading="61675" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="149314" y="-86017" z="-4664" heading="17348" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="151197" y="-85612" z="-4568" heading="10673" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="149763" y="-84924" z="-4808" heading="47347" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="146786" y="-77095" z="-4872" heading="24440" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="145859" y="-78449" z="-5408" heading="2252" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="147386" y="-76897" z="-4912" heading="34836" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="147203" y="-78014" z="-4952" heading="31466" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="149081" y="-77454" z="-4952" heading="23897" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="148516" y="-78050" z="-4920" heading="58053" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="139530" y="-76537" z="-4448" heading="36495" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="144209" y="-77562" z="-4728" heading="1523" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="142535" y="-77970" z="-5112" heading="63477" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="140479" y="-76027" z="-4552" heading="31327" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="141054" y="-77476" z="-4712" heading="34391" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="144565" y="-75033" z="-4568" heading="13975" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="142730" y="-78419" z="-5192" heading="15531" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="142482" y="-75502" z="-4584" heading="57344" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="141166" y="-78587" z="-4696" heading="10685" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="140231" y="-76741" z="-4568" heading="22447" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="140711" y="-78390" z="-4740" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="140811" y="-78212" z="-4740" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="140487" y="-80694" z="-5080" heading="2462" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="140583" y="-80313" z="-5112" heading="4737" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="141769" y="-79513" z="-5200" heading="13599" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21339" x="139757" y="-81029" z="-4984" heading="47093" respawnTime="120sec" /> <!-- Ketra Orc Officer -->
+			<npc id="21340" x="145338" y="-87645" z="-4952" heading="38459" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="142626" y="-86192" z="-4936" heading="27560" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="143770" y="-87748" z="-4888" heading="63119" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="145133" y="-87778" z="-5036" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="146515" y="-88018" z="-4968" heading="43572" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="146544" y="-87637" z="-5016" heading="21150" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="147774" y="-84341" z="-5336" heading="32334" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="147899" y="-84590" z="-5336" heading="6971" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="146961" y="-89232" z="-4604" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="151015" y="-86562" z="-4948" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="147493" y="-77559" z="-4920" heading="63158" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="145333" y="-78551" z="-5384" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="148130" y="-77173" z="-4904" heading="10014" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="147929" y="-78132" z="-4928" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="143219" y="-76642" z="-4844" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="142987" y="-76194" z="-4664" heading="34186" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="143478" y="-75458" z="-4584" heading="51033" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="144023" y="-78835" z="-5304" heading="6795" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="142081" y="-74715" z="-4488" heading="23547" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="140909" y="-76650" z="-4632" heading="38594" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="144824" y="-76615" z="-4760" heading="64524" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="141866" y="-77054" z="-4824" heading="59152" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="140912" y="-78390" z="-4740" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="141586" y="-78082" z="-4680" heading="26303" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="141283" y="-80127" z="-5176" heading="108" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21340" x="140940" y="-80413" z="-5128" heading="33308" respawnTime="120sec" /> <!-- Ketra Orc Battalion Commander -->
+			<npc id="21341" x="145939" y="-88846" z="-5036" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="145839" y="-87956" z="-5036" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="145637" y="-89024" z="-5036" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="145638" y="-88668" z="-5036" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="144417" y="-87363" z="-4936" heading="37757" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="145435" y="-87600" z="-5036" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="147257" y="-86480" z="-5144" heading="48596" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="147473" y="-86524" z="-5276" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="147654" y="-85700" z="-5208" heading="46294" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="148572" y="-84780" z="-5476" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="147419" y="-90444" z="-4360" heading="49496" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="148581" y="-90086" z="-4424" heading="42194" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="148901" y="-90459" z="-4336" heading="49635" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="148270" y="-89766" z="-4604" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="150311" y="-86384" z="-4948" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="150814" y="-85842" z="-4552" heading="37207" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="150010" y="-85494" z="-4948" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="149021" y="-86285" z="-4648" heading="28077" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="146992" y="-79169" z="-5528" heading="62324" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="147827" y="-78666" z="-5096" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="148230" y="-78666" z="-5104" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="147634" y="-79342" z="-5560" heading="11607" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="141557" y="-76829" z="-4728" heading="27520" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="142274" y="-77515" z="-4976" heading="15896" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="143236" y="-78769" z="-5240" heading="56126" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="141098" y="-77121" z="-4696" heading="27496" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="141727" y="-77463" z="-4808" heading="53587" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="142100" y="-77621" z="-4976" heading="124" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="140932" y="-78745" z="-4712" heading="14468" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="142890" y="-79128" z="-5240" heading="42508" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="142060" y="-80028" z="-5280" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="141859" y="-80740" z="-5280" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="139739" y="-80495" z="-4936" heading="36191" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21341" x="141507" y="-79908" z="-5176" heading="50166" respawnTime="120sec" /> <!-- Grazing Elder Kookaburra -->
+			<npc id="21342" x="143617" y="-86984" z="-4936" heading="57180" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147271" y="-87236" z="-5276" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147968" y="-89588" z="-4604" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="149029" y="-88574" z="-4496" heading="17178" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147990" y="-88448" z="-4536" heading="59310" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="149307" y="-89343" z="-4456" heading="7349" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147357" y="-89046" z="-4520" heading="46878" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147479" y="-88048" z="-4632" heading="64611" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="148619" y="-86511" z="-4648" heading="47424" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="150555" y="-86820" z="-4424" heading="24977" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147524" y="-78488" z="-5000" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="147349" y="-79630" z="-5576" heading="53362" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="144126" y="-78244" z="-5008" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="141810" y="-77354" z="-4880" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="140763" y="-77535" z="-4712" heading="28982" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="141114" y="-78034" z="-4740" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="141300" y="-78221" z="-4680" heading="52379" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="140881" y="-80476" z="-5128" heading="8930" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="21342" x="141318" y="-79738" z="-5144" heading="10801" respawnTime="120sec" /> <!-- Ketra Orc Grand Priest -->
+			<npc id="31376" x="149824" y="-79840" z="-5576" heading="48000" respawnTime="60sec" /> <!-- Kurfa -->
+			<npc id="21347" x="148516" y="-87778" z="-4552" heading="49191" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="148170" y="-90300" z="-4604" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="150304" y="-87590" z="-4408" heading="7392" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="153501" y="-89022" z="-4848" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="153803" y="-88488" z="-4848" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="141609" y="-77710" z="-4844" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="143222" y="-76416" z="-4664" heading="751" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="144609" y="-71350" z="-4136" heading="49987" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21347" x="144659" y="-73847" z="-4296" heading="28133" respawnTime="100sec" /> <!-- Ketra's Prophet -->
+			<npc id="21324" x="140518" y="-93849" z="-3464" heading="2802" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="139238" y="-94093" z="-3336" heading="244" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="135737" y="-88555" z="-3704" heading="47880" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157578" y="-86587" z="-3608" heading="3507" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="158291" y="-84702" z="-3624" heading="59103" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="158299" y="-85984" z="-3908" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157796" y="-86162" z="-3908" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="158690" y="-86192" z="-3576" heading="12893" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157581" y="-84879" z="-3808" heading="16059" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157463" y="-83427" z="-3816" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157258" y="-83559" z="-3768" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157702" y="-83145" z="-3832" heading="47770" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157961" y="-83258" z="-3724" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157945" y="-78632" z="-3824" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157473" y="-77767" z="-4088" heading="48736" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="158912" y="-76873" z="-3720" heading="50106" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="158891" y="-80043" z="-3848" heading="7276" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="157469" y="-76896" z="-4072" heading="57586" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="132645" y="-71618" z="-3432" heading="18929" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="134399" y="-72993" z="-3448" heading="40062" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="134356" y="-69413" z="-3416" heading="52740" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="135629" y="-71996" z="-3464" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="134929" y="-69112" z="-3312" heading="9039" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="134235" y="-70249" z="-3288" heading="39731" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="135515" y="-70658" z="-3120" heading="41715" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="135974" y="-71068" z="-3224" heading="64975" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="136182" y="-79513" z="-4000" heading="53537" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="136985" y="-79126" z="-4352" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="135662" y="-79270" z="-3936" heading="49681" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="138171" y="-77950" z="-4184" heading="39916" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="137396" y="-76905" z="-3976" heading="27987" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="138790" y="-78127" z="-4280" heading="4696" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="137474" y="-78185" z="-4120" heading="33196" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="137788" y="-79030" z="-4216" heading="12127" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="138293" y="-80016" z="-4352" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21324" x="139756" y="-77960" z="-4376" heading="25425" respawnTime="120sec" /> <!-- Ketra Orc Footman -->
+			<npc id="21325" x="138355" y="-94278" z="-3248" heading="43110" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="157565" y="-86312" z="-3680" heading="12840" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="157997" y="-86162" z="-3908" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="158415" y="-87605" z="-3496" heading="64656" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="158875" y="-78094" z="-3752" heading="11622" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="157265" y="-79009" z="-4088" heading="60082" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="156631" y="-77621" z="-4088" heading="49753" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="157265" y="-75602" z="-4040" heading="45120" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="158451" y="-79274" z="-3880" heading="27522" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="156446" y="-76675" z="-4048" heading="19763" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="133436" y="-70650" z="-3336" heading="34759" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="132979" y="-72588" z="-3496" heading="61381" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="135102" y="-72496" z="-3464" heading="41896" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="136237" y="-68265" z="-3160" heading="7392" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="139089" y="-77600" z="-4264" heading="27578" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="138192" y="-78770" z="-4352" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="137387" y="-79482" z="-4352" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="137771" y="-77566" z="-4152" heading="39673" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="136381" y="-78770" z="-4352" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="138796" y="-79126" z="-4352" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="138569" y="-77558" z="-4200" heading="31001" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21325" x="137286" y="-79304" z="-4352" respawnTime="120sec" /> <!-- Ketra's War Hound -->
+			<npc id="21326" x="141972" y="-93160" z="-3528" heading="4534" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="135708" y="-90982" z="-3760" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="136482" y="-87328" z="-4088" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="137344" y="-87016" z="-4152" heading="46754" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="137021" y="-87745" z="-4136" heading="21476" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="137098" y="-86457" z="-4200" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="136354" y="-86651" z="-4056" heading="42358" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="136056" y="-87059" z="-3960" heading="9821" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="135907" y="-88067" z="-3768" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="137390" y="-87506" z="-4136" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157393" y="-85450" z="-3908" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157466" y="-84003" z="-3800" heading="15763" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="158300" y="-85628" z="-3908" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157748" y="-84301" z="-3752" heading="30591" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="156778" y="-84901" z="-3944" heading="23848" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157759" y="-85529" z="-3736" heading="26114" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="158163" y="-83258" z="-3724" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157559" y="-82546" z="-3744" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157758" y="-83866" z="-3768" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="156989" y="-77488" z="-4120" heading="13188" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157020" y="-78285" z="-4120" heading="53988" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="158714" y="-75780" z="-3736" heading="15130" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="157340" y="-76418" z="-4040" heading="48942" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="156535" y="-79344" z="-4136" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="156848" y="-78951" z="-4120" heading="21725" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="156792" y="-79724" z="-4120" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="156430" y="-78481" z="-4120" heading="42783" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="132821" y="-71262" z="-3384" heading="13968" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="135474" y="-72195" z="-3464" heading="48783" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="134522" y="-71818" z="-3396" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="135921" y="-78478" z="-3992" heading="12025" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="136162" y="-78894" z="-4024" heading="28006" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="136683" y="-78236" z="-4352" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="138897" y="-78592" z="-4352" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="138458" y="-79009" z="-4280" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="139121" y="-79068" z="-4296" heading="63653" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="138092" y="-80016" z="-4352" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="21326" x="137286" y="-79660" z="-4352" respawnTime="120sec" /> <!-- Grazing Kookaburra -->
+			<npc id="31373" x="150368" y="-81216" z="-5600" heading="15000" respawnTime="60sec" /> <!-- Atan -->
+			<npc id="21343" x="137490" y="-87684" z="-4136" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="137723" y="-87738" z="-4136" heading="8533" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="155816" y="-88328" z="-3848" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="156681" y="-88332" z="-3704" heading="48975" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="158436" y="-80160" z="-3944" heading="56214" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="156334" y="-79344" z="-4112" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="132272" y="-72288" z="-3512" heading="38967" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="136416" y="-69181" z="-3192" heading="1033" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="138369" y="-78943" z="-4280" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="21343" x="138001" y="-78342" z="-4216" heading="1861" respawnTime="100sec" /> <!-- Ketra's Commander -->
+			<npc id="31375" x="150416" y="-80752" z="-5600" heading="48000" respawnTime="60sec" /> <!-- Jumara -->
+			<npc id="21327" x="140664" y="-89636" z="-4640" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="141469" y="-90348" z="-3640" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="141369" y="-88746" z="-4368" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="138578" y="-87361" z="-4248" heading="31132" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="141268" y="-88568" z="-4376" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="141623" y="-89295" z="-4312" heading="42591" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="136462" y="-86461" z="-4072" heading="62676" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="136247" y="-85892" z="-4360" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="137691" y="-84041" z="-4488" heading="46972" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="156220" y="-89040" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="157025" y="-88684" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="157430" y="-87260" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="156479" y="-86992" z="-3816" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="157226" y="-88684" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="156947" y="-88298" z="-3688" heading="38827" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="152411" y="-82174" z="-5312" heading="3998" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="153546" y="-80509" z="-4808" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="152756" y="-80648" z="-4792" heading="23664" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="155873" y="-81465" z="-4488" heading="1715" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="154232" y="-82485" z="-4648" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="153590" y="-82274" z="-4704" heading="2853" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="135640" y="-77768" z="-4228" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="138275" y="-77213" z="-4184" heading="12013" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="133755" y="-76712" z="-3592" heading="29832" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="136567" y="-75137" z="-3880" heading="12536" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="138198" y="-76323" z="-4040" heading="6169" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="136832" y="-73998" z="-3880" heading="59291" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="136244" y="-77412" z="-3944" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="134935" y="-77234" z="-3833" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="135597" y="-77466" z="-3936" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21327" x="135996" y="-76187" z="-3928" heading="32949" respawnTime="120sec" /> <!-- Ketra Orc Raider -->
+			<npc id="21328" x="140455" y="-88660" z="-4248" heading="56781" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="142057" y="-88589" z="-4139" heading="12547" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="140322" y="-87838" z="-4360" heading="28014" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="142027" y="-90703" z="-3672" heading="35635" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="141771" y="-90170" z="-3688" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="136702" y="-85731" z="-4152" heading="60699" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="138161" y="-83551" z="-4584" heading="10471" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="153469" y="-82422" z="-4712" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="153531" y="-82088" z="-4712" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="153482" y="-81168" z="-4792" heading="32866" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="155419" y="-81041" z="-4584" heading="16735" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="155076" y="-80192" z="-4664" heading="62495" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="153934" y="-82088" z="-4680" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="135997" y="-75054" z="-3864" heading="18884" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="138078" y="-76008" z="-4056" heading="34468" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="136043" y="-77412" z="-3936" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="137404" y="-74900" z="-3944" heading="35323" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="136143" y="-77234" z="-3944" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21328" x="135237" y="-77412" z="-3872" respawnTime="120sec" /> <!-- Ketra Orc Scout -->
+			<npc id="21329" x="141268" y="-89992" z="-3640" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="140866" y="-89280" z="-4640" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="137255" y="-84824" z="-4360" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="157229" y="-87260" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="155615" y="-88328" z="-3768" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="156723" y="-88862" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="157228" y="-87972" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="156624" y="-87616" z="-3784" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="157732" y="-87438" z="-3726" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="154652" y="-80877" z="-4680" heading="44951" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="153862" y="-79943" z="-4728" heading="33802" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="153218" y="-80137" z="-4808" heading="15866" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="153318" y="-81534" z="-4744" heading="50134" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="154750" y="-81803" z="-4696" heading="5942" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="154327" y="-82645" z="-4664" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="133797" y="-75765" z="-3560" heading="12182" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="136949" y="-77946" z="-3920" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21329" x="135035" y="-77412" z="-3820" respawnTime="120sec" /> <!-- Ketra Orc Shaman -->
+			<npc id="21330" x="142072" y="-89992" z="-4640" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="141871" y="-89992" z="-4640" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="141608" y="-90241" z="-3656" heading="53780" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="135825" y="-81331" z="-4136" heading="17927" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="136705" y="-86152" z="-4152" heading="30710" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="135527" y="-86040" z="-3960" heading="45339" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="155615" y="-88684" z="-3726" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="153632" y="-81554" z="-4580" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="153230" y="-82622" z="-4680" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="153432" y="-82978" z="-4688" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="155532" y="-81775" z="-4536" heading="60218" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="154236" y="-82266" z="-4680" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="153933" y="-81732" z="-4736" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="21330" x="135676" y="-79765" z="-3832" heading="48879" respawnTime="120sec" /> <!-- Grazing Buffalo -->
+			<npc id="31374" x="149104" y="-80544" z="-5632" heading="48000" respawnTime="60sec" /> <!-- Jaff -->
+			<npc id="21331" x="146862" y="-95555" z="-2856" heading="52540" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="146412" y="-93921" z="-3432" heading="14112" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="145386" y="-89804" z="-4592" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="148714" y="-91049" z="-4168" heading="5099" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="145578" y="-91284" z="-4056" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="145731" y="-92026" z="-3864" heading="42289" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="137792" y="-82026" z="-4472" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="138094" y="-81848" z="-4516" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="138195" y="-81670" z="-4516" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="137390" y="-81670" z="-4516" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="138256" y="-85356" z="-4852" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="138458" y="-84644" z="-4852" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="138058" y="-83966" z="-4552" heading="30150" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="141999" y="-85936" z="-4984" heading="28954" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="138053" y="-83095" z="-4584" heading="42275" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="139298" y="-84215" z="-4720" heading="19702" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="154659" y="-82915" z="-4728" heading="15676" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="153081" y="-84289" z="-4904" heading="25005" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="154995" y="-85040" z="-4640" heading="9176" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="154461" y="-84742" z="-5324" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="152577" y="-78748" z="-4856" heading="35696" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="152568" y="-79367" z="-4840" heading="49821" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="151875" y="-77282" z="-4760" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="152334" y="-77795" z="-4728" heading="10154" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="152672" y="-78066" z="-4744" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="151975" y="-77104" z="-4712" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="154055" y="-79303" z="-4680" heading="10441" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="153180" y="-78212" z="-4752" heading="7970" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="139784" y="-74256" z="-4412" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="140482" y="-74707" z="-4472" heading="16726" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21331" x="140586" y="-75316" z="-4520" heading="54940" respawnTime="120sec" /> <!-- Ketra Orc Warrior -->
+			<npc id="21332" x="146862" y="-91733" z="-4072" heading="63703" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="150161" y="-93094" z="-3368" heading="64832" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="147967" y="-93333" z="-3528" heading="195" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="141219" y="-85587" z="-4952" heading="26875" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="141179" y="-84550" z="-4872" heading="1548" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="140578" y="-85269" z="-4888" heading="27550" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="138850" y="-85171" z="-4600" heading="48305" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="154023" y="-86717" z="-4680" heading="7275" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="153757" y="-85276" z="-5324" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="153299" y="-79043" z="-4784" heading="13582" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="150801" y="-76783" z="-4632" heading="58918" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="150552" y="-77897" z="-4952" heading="34018" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="151169" y="-77460" z="-4744" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="152378" y="-78172" z="-4776" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="149656" y="-77692" z="-4952" heading="32504" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="154371" y="-77674" z="-4588" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="154190" y="-77333" z="-4664" heading="7389" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="154613" y="-79079" z="-4632" heading="9324" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="139369" y="-73554" z="-4272" heading="30073" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="140302" y="-75161" z="-4504" heading="18443" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="139392" y="-71558" z="-4184" heading="8254" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="138751" y="-71456" z="-4072" heading="10588" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="141212" y="-72434" z="-4232" heading="24931" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21332" x="138476" y="-72056" z="-4104" heading="37751" respawnTime="120sec" /> <!-- Ketra Orc Lieutenant -->
+			<npc id="21333" x="146138" y="-93250" z="-3504" heading="19206" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="147605" y="-91838" z="-4720" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="146277" y="-91629" z="-4072" heading="12236" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="146046" y="-92266" z="-3800" heading="52054" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="137795" y="-83582" z="-4536" heading="46127" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="138218" y="-85730" z="-4248" heading="43161" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="138443" y="-84119" z="-4584" heading="6987" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="138419" y="-85069" z="-4520" heading="25752" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="142650" y="-85527" z="-4864" heading="64098" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="138220" y="-82521" z="-4608" heading="53874" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="152827" y="-77266" z="-4696" heading="38227" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="153844" y="-78378" z="-4728" heading="63990" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="151271" y="-77994" z="-4743" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="151296" y="-76426" z="-4680" heading="46186" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="152278" y="-76926" z="-4704" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="153565" y="-77362" z="-4712" heading="41508" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="154068" y="-77140" z="-4680" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21333" x="140295" y="-74615" z="-4464" heading="31530" respawnTime="120sec" /> <!-- Grazing Windsus -->
+			<npc id="21334" x="146097" y="-90948" z="-4720" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="146585" y="-90663" z="-4328" heading="20009" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="147985" y="-90770" z="-4264" heading="59588" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="147549" y="-91357" z="-4200" heading="63293" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="145430" y="-90569" z="-4240" heading="58940" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="146484" y="-94885" z="-3136" heading="18787" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="145376" y="-90299" z="-4376" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="146221" y="-90179" z="-4520" heading="22518" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="137792" y="-81670" z="-4520" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="137491" y="-81136" z="-4536" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="138256" y="-84288" z="-4852" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="138759" y="-83754" z="-4852" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="138393" y="-84012" z="-4600" heading="1269" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="139504" y="-84784" z="-4768" heading="22549" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="140030" y="-85055" z="-4824" heading="38050" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="139189" y="-85221" z="-4672" heading="11935" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="154111" y="-84878" z="-4808" heading="26604" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="154262" y="-84030" z="-5324" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="153149" y="-83579" z="-4984" heading="22967" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="149770" y="-75761" z="-4464" heading="23357" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="155579" y="-78030" z="-4588" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="155798" y="-75617" z="-4232" heading="45032" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="138979" y="-73900" z="-4412" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21334" x="140691" y="-74078" z="-4304" respawnTime="120sec" /> <!-- Ketra Orc Medium -->
+			<npc id="21345" x="145169" y="-89537" z="-4632" heading="55498" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="145660" y="-90790" z="-4200" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="153663" y="-82391" z="-4688" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="152898" y="-83209" z="-5048" heading="54087" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="151782" y="-76318" z="-4624" heading="18593" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="150730" y="-78234" z="-4896" heading="26501" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="139560" y="-72742" z="-4232" heading="34555" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="21345" x="139732" y="-73703" z="-4344" respawnTime="100sec" /> <!-- Ketra's Head Shaman -->
+			<npc id="31615" x="145904" y="-70880" z="-4096" heading="18000" respawnTime="60sec" /> <!-- Hermit -->
+			<npc id="31370" x="149980" y="-82204" z="-5568" heading="24000" respawnTime="60sec" /> <!-- Kadun Zu Ketra -->
+		</group>
+	</spawn>
+</list>

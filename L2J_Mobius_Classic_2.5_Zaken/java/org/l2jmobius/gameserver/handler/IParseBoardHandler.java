@@ -21,7 +21,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Community Board interface.
+ * This interface defines the logic for handling community board interactions.<br>
+ * It provides methods to manage how players interact with and view public boards.
  * @author Zoey76
  */
 public interface IParseBoardHandler

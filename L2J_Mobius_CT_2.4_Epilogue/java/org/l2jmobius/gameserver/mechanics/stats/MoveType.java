@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.stats;
 
 /**
- * Enum of move types.
+ * Defines the different types of movement available for entities in the game.<br>
+ * This enum is used to categorize how a character moves through the world.
  * @author GKR
  */
 public enum MoveType
@@ -27,5 +28,7 @@ public enum MoveType
 	FAST_SWIM,
 	SLOW_SWIM,
 	FAST_FLY,
-	SLOW_FLY
+	SLOW_FLY,
+	SITTING,
+	STANDING
 }

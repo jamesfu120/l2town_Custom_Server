@@ -23,17 +23,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Prevents a skill from being used while the character is in a transformed state.<br>
+ * This condition checks if the {@code Creature} is currently using a transformation skill.
  * @author Sdw
  */
 public class CannotUseInTransformSkillCondition implements ISkillCondition
 {
 	private final int _transformId;
 	
+	/**
+	 * Creates a new condition to restrict skills based on transformation.<br>
+	 * It uses the provided {@code StatSet} to determine the required ID.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public CannotUseInTransformSkillCondition(StatSet params)
 	{
 		_transformId = params.getInt("transformId", -1);
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method validates transformation requirements for the action.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

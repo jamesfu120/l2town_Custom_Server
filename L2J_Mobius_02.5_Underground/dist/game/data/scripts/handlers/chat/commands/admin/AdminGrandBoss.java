@@ -44,6 +44,8 @@ import ai.bosses.Baium.Baium;
 import ai.bosses.Trasken.Trasken;
 
 /**
+ * Handles the admin command for spawning or managing Grand Bosses.<br>
+ * This class allows administrators to interact with {@code GrandBossManager} to manipulate boss entities in the game world.
  * @author St3eT, Mobius
  */
 public class AdminGrandBoss implements IAdminCommandHandler
@@ -51,34 +53,34 @@ public class AdminGrandBoss implements IAdminCommandHandler
 	private static final DateTimeFormatter RESPAWN_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 	
 	private static final int ANTHARAS = 29068; // Antharas
-	private static final int ANTHARAS_ZONE = 70050; // Antharas Nest
+	private static final NoRestartZone ANTHARAS_ZONE = ZoneManager.getInstance().getZoneById(70050, NoRestartZone.class); // Antharas Nest
 	
 	private static final int BAIUM = 29020; // Baium
-	private static final int BAIUM_ZONE = 70051; // Baium Nest
+	private static final NoRestartZone BAIUM_ZONE = ZoneManager.getInstance().getZoneById(70051, NoRestartZone.class); // Baium Nest
 	
 	private static final int BELETH = 29118; // Beleth
-	private static final int BELETH_ZONE = 60022; // Beleth Zone
+	private static final ScriptZone BELETH_ZONE = ZoneManager.getInstance().getZoneById(60022, ScriptZone.class); // Beleth Zone
 	
 	private static final int CORE = 29006; // Core
-	private static final int CORE_ZONE = 12007; // Core Zone
+	private static final ScriptZone CORE_ZONE = ZoneManager.getInstance().getZoneById(12007, ScriptZone.class); // Core Zone
 	
 	private static final int KELBIM = 26124; // Kelbim
-	private static final int KELBIM_ZONE = 60023; // Kelbim Zone
+	private static final ScriptZone KELBIM_ZONE = ZoneManager.getInstance().getZoneById(60023, ScriptZone.class); // Kelbim Zone
 	
 	private static final int LINDVIOR = 29240; // Lindvior
-	private static final int LINDVIOR_ZONE = 12107; // Lindvior Zone
+	private static final NoSummonFriendZone LINDVIOR_ZONE = ZoneManager.getInstance().getZoneById(12107, NoSummonFriendZone.class); // Lindvior Zone
 	
 	private static final int ORFEN = 29014; // Orfen
-	private static final int ORFEN_ZONE = 12013; // Orfen Zone
+	private static final ScriptZone ORFEN_ZONE = ZoneManager.getInstance().getZoneById(12013, ScriptZone.class); // Orfen Zone
 	
 	private static final int QUEENANT = 29001; // Queen Ant
-	private static final int QUEENANT_ZONE = 12012; // Queen Ant Nest Zone
+	private static final ScriptZone QUEENANT_ZONE = ZoneManager.getInstance().getZoneById(12012, ScriptZone.class); // Queen Ant Nest Zone
 	
 	private static final int TRASKEN = 29197; // Trasken
-	private static final int TRASKEN_ZONE = 12108; // Trasken Nest
+	private static final NoSummonFriendZone TRASKEN_ZONE = ZoneManager.getInstance().getZoneById(12108, NoSummonFriendZone.class); // Trasken Nest
 	
 	private static final int VALAKAS = 29028; // Valakas
-	private static final int VALAKAS_ZONE = 12010; // Valakas Nest
+	private static final ScriptZone VALAKAS_ZONE = ZoneManager.getInstance().getZoneById(12010, ScriptZone.class); // Valakas Nest
 	
 	private static final String[] ADMIN_COMMANDS =
 	{
@@ -89,6 +91,13 @@ public class AdminGrandBoss implements IAdminCommandHandler
 		"admin_grandboss_abort",
 	};
 	
+	/**
+	 * Processes administrative commands for managing grand bosses.<br>
+	 * It handles actions like skipping waits, respawning, and aborting fights.
+	 * @param command The raw command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -127,6 +136,7 @@ public class AdminGrandBoss implements IAdminCommandHandler
 						default:
 						{
 							activeChar.sendSysMessage("Wrong ID!");
+							break;
 						}
 					}
 				}
@@ -164,6 +174,7 @@ public class AdminGrandBoss implements IAdminCommandHandler
 						default:
 						{
 							activeChar.sendSysMessage("Wrong ID!");
+							break;
 						}
 					}
 				}
@@ -193,6 +204,7 @@ public class AdminGrandBoss implements IAdminCommandHandler
 						default:
 						{
 							activeChar.sendSysMessage("Wrong ID!");
+							break;
 						}
 					}
 				}
@@ -230,6 +242,7 @@ public class AdminGrandBoss implements IAdminCommandHandler
 						default:
 						{
 							activeChar.sendSysMessage("Wrong ID!");
+							break;
 						}
 					}
 				}
@@ -244,6 +257,14 @@ public class AdminGrandBoss implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * This method handles the display of information for a specific grand boss.<br>
+	 * It retrieves the boss status, respawn time, and zone player count.<br>
+	 * The gathered data is then sent to the {@code Player} as an HTML message.<br>
+	 * If the provided ID is invalid, it sends a system message to the user.
+	 * @param activeChar The {@code Player} who will receive the information packet.
+	 * @param grandBossId The unique identifier for the boss being queried.
+	 */
 	private void manageHtml(Player activeChar, int grandBossId)
 	{
 		if (Arrays.asList(ANTHARAS, BAIUM, BELETH, CORE, KELBIM, LINDVIOR, ORFEN, QUEENANT, TRASKEN, VALAKAS).contains(grandBossId))
@@ -268,61 +289,61 @@ public class AdminGrandBoss implements IAdminCommandHandler
 			{
 				case ANTHARAS:
 				{
-					antharasZone = ZoneManager.getInstance().getZoneById(ANTHARAS_ZONE, NoRestartZone.class);
+					antharasZone = ANTHARAS_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_antharas.htm";
 					break;
 				}
 				case BAIUM:
 				{
-					baiumZone = ZoneManager.getInstance().getZoneById(BAIUM_ZONE, NoRestartZone.class);
+					baiumZone = BAIUM_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_baium.htm";
 					break;
 				}
 				case BELETH:
 				{
-					belethZone = ZoneManager.getInstance().getZoneById(BELETH_ZONE, ScriptZone.class);
+					belethZone = BELETH_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_beleth.htm";
 					break;
 				}
 				case CORE:
 				{
-					coreZone = ZoneManager.getInstance().getZoneById(CORE_ZONE, ScriptZone.class);
+					coreZone = CORE_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_core.htm";
 					break;
 				}
 				case KELBIM:
 				{
-					kelbimZone = ZoneManager.getInstance().getZoneById(KELBIM_ZONE, ScriptZone.class);
+					kelbimZone = KELBIM_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_kelbim.htm";
 					break;
 				}
 				case LINDVIOR:
 				{
-					lindviorZone = ZoneManager.getInstance().getZoneById(LINDVIOR_ZONE, NoSummonFriendZone.class);
+					lindviorZone = LINDVIOR_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_lindvior.htm";
 					break;
 				}
 				case ORFEN:
 				{
-					orfenZone = ZoneManager.getInstance().getZoneById(ORFEN_ZONE, ScriptZone.class);
+					orfenZone = ORFEN_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_orfen.htm";
 					break;
 				}
 				case QUEENANT:
 				{
-					queenantZone = ZoneManager.getInstance().getZoneById(QUEENANT_ZONE, ScriptZone.class);
+					queenantZone = QUEENANT_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_queenant.htm";
 					break;
 				}
 				case TRASKEN:
 				{
-					traskenZone = ZoneManager.getInstance().getZoneById(TRASKEN_ZONE, NoSummonFriendZone.class);
+					traskenZone = TRASKEN_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_trasken.htm";
 					break;
 				}
 				case VALAKAS:
 				{
-					valakasZone = ZoneManager.getInstance().getZoneById(VALAKAS_ZONE, ScriptZone.class);
+					valakasZone = VALAKAS_ZONE;
 					htmlPath = "data/html/admin/grandboss/grandboss_valakas.htm";
 					break;
 				}
@@ -335,32 +356,33 @@ public class AdminGrandBoss implements IAdminCommandHandler
 				{
 					case 0:
 					{
-						textColor = "00FF00"; // Green
+						textColor = "00FF00"; // Green.
 						text = "Alive";
 						break;
 					}
 					case 1:
 					{
-						textColor = "FFFF00"; // Yellow
+						textColor = "FFFF00"; // Yellow.
 						text = "Waiting";
 						break;
 					}
 					case 2:
 					{
-						textColor = "FF9900"; // Orange
+						textColor = "FF9900"; // Orange.
 						text = "In Fight";
 						break;
 					}
 					case 3:
 					{
-						textColor = "FF0000"; // Red
+						textColor = "FF0000"; // Red.
 						text = "Dead";
 						break;
 					}
 					default:
 					{
-						textColor = "FFFFFF"; // White
+						textColor = "FFFFFF"; // White.
 						text = "Unk " + bossStatus;
+						break;
 					}
 				}
 			}
@@ -371,20 +393,21 @@ public class AdminGrandBoss implements IAdminCommandHandler
 				{
 					case 0:
 					{
-						textColor = "00FF00"; // Green
+						textColor = "00FF00"; // Green.
 						text = "Alive";
 						break;
 					}
 					case 1:
 					{
-						textColor = "FF0000"; // Red
+						textColor = "FF0000"; // Red.
 						text = "Dead";
 						break;
 					}
 					default:
 					{
-						textColor = "FFFFFF"; // White
+						textColor = "FFFFFF"; // White.
 						text = "Unk " + bossStatus;
+						break;
 					}
 				}
 			}
@@ -417,21 +440,41 @@ public class AdminGrandBoss implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the AI script for the Antharas boss.<br>
+	 * It fetches the {@code Quest} object from the {@code ScriptManager}.
+	 * @return The {@code Quest} object associated with the Antharas AI.
+	 */
 	private Quest antharasAi()
 	{
 		return ScriptManager.getInstance().getScript(Antharas.class.getSimpleName());
 	}
 	
+	/**
+	 * Retrieves the quest script for the {@code Baium} boss.<br>
+	 * This method fetches the script from the {@code ScriptManager}.
+	 * @return The {@code Quest} object associated with {@code Baium}.
+	 */
 	private Quest baiumAi()
 	{
 		return ScriptManager.getInstance().getScript(Baium.class.getSimpleName());
 	}
 	
+	/**
+	 * Retrieves the quest script for the {@code Trasken} boss.<br>
+	 * This method fetches the script from the {@code ScriptManager}.
+	 * @return The {@code Quest} object associated with {@code Trasken}.
+	 */
 	private Quest traskenAi()
 	{
 		return ScriptManager.getInstance().getScript(Trasken.class.getSimpleName());
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

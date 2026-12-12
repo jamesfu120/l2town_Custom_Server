@@ -35,32 +35,8 @@ import org.l2jmobius.loginserver.network.LoginClient;
 import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
 
 /**
- * ServerList
- * 
- * <pre>
- * Format: cc [cddcchhcdc]
- * 
- * c: server list size (number of servers)
- * c: ?
- * [ (repeat for each servers) 
- * c: server id (ignored by client?)
- * d: server ip
- * d: server port
- * c: age limit (used by client?)
- * c: pvp or not (used by client?)
- * h: current number of players
- * h: max number of players
- * c: 0 if server is down
- * d: 2nd bit: clock
- *    3rd bit: won't display server name
- *    4th bit: test server (used by client?)
- * c: 0 if you don't want to display brackets in front of sever name
- * ]
- * </pre>
- * 
- * Server will be considered as Good when the number of online players<br>
- * is less than half the maximum. as Normal between half and 4/5<br>
- * and Full when there's more than 4/5 of the maximum number of players.
+ * This class represents a packet containing the list of available game servers.<br>
+ * It provides details such as IP addresses, ports, player counts, and server status to the client.
  */
 public class ServerList extends LoginServerPacket
 {
@@ -115,6 +91,13 @@ public class ServerList extends LoginServerPacket
 		}
 	}
 	
+	/**
+	 * Initializes a new {@code ServerList} object for a specific client.<br>
+	 * This constructor populates the server list based on registered game servers.<br>
+	 * It filters out GM-only servers if the user lacks sufficient permissions.<br>
+	 * It also waits briefly to ensure character data is loaded from the client.
+	 * @param client The {@code LoginClient} instance associated with this request.
+	 */
 	public ServerList(LoginClient client)
 	{
 		_servers = new ArrayList<>(GameServerTable.getInstance().getRegisteredGameServers().size());

@@ -8,6 +8,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46644" name="Red Libra Supplies Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- A reward from Red Libra Guild for helping Bodyguard Blue. Double-click to obtain a random reward. -->
@@ -18,6 +19,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46645" name="Red Libra Supplies Lv. 2" additionalName="Sealed" type="EtcItem">
 		<!-- A reward from Red Libra Guild for helping Bodyguard Blue. Double-click to obtain a random reward. -->
@@ -28,6 +30,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46646" name="Red Libra Supplies Lv. 3" additionalName="Sealed" type="EtcItem">
 		<!-- A reward from Red Libra Guild for helping Bodyguard Blue. Double-click to obtain a random reward. -->
@@ -38,6 +41,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46647" name="Red Libra Supplies Lv. 4" additionalName="Sealed" type="EtcItem">
 		<!-- A reward from Red Libra Guild for helping Bodyguard Blue. Double-click to obtain a random reward. -->
@@ -48,5 +52,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

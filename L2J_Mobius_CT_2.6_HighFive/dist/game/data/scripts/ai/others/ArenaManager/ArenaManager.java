@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Arena Manager AI.
+ * This class handles the artificial intelligence for the {@code ArenaManager}.<br>
+ * It manages the logic and behaviors required to run arena-based activities.
  * @author St3eT
  */
 public class ArenaManager extends Script
@@ -54,6 +55,11 @@ public class ArenaManager extends Script
 	private static final int HP_COST = 1000;
 	private static final int BUFF_COST = 2000;
 	
+	/**
+	 * Private constructor for the {@code ArenaManager} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this manager.
+	 */
 	private ArenaManager()
 	{
 		addStartNpc(ARENA_MANAGER);
@@ -61,6 +67,15 @@ public class ArenaManager extends Script
 		addFirstTalkId(ARENA_MANAGER);
 	}
 	
+	/**
+	 * Handles specific events for the arena manager.<br>
+	 * It processes requests for recovery and buffs based on the {@code event} string.<br>
+	 * The method checks if the {@code Player} has enough adena to perform the action.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} receiving the action.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -71,20 +86,11 @@ public class ArenaManager extends Script
 				if (player.getAdena() >= CP_COST)
 				{
 					takeItems(player, Inventory.ADENA_ID, CP_COST);
-					startQuestTimer("CPrecovery_delay", 2000, npc, player);
+					startScriptTimer("CPrecovery_delay", 2000, npc, player);
 				}
 				else
 				{
 					player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA);
-				}
-				break;
-			}
-			case "CPrecovery_delay":
-			{
-				if ((player != null) && !player.isInsideZone(ZoneId.PVP))
-				{
-					npc.setTarget(player);
-					npc.doCast(CP_RECOVERY.getSkill());
 				}
 				break;
 			}
@@ -93,20 +99,11 @@ public class ArenaManager extends Script
 				if (player.getAdena() >= HP_COST)
 				{
 					takeItems(player, Inventory.ADENA_ID, HP_COST);
-					startQuestTimer("HPrecovery_delay", 2000, npc, player);
+					startScriptTimer("HPrecovery_delay", 2000, npc, player);
 				}
 				else
 				{
 					player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA);
-				}
-				break;
-			}
-			case "HPrecovery_delay":
-			{
-				if ((player != null) && !player.isInsideZone(ZoneId.PVP))
-				{
-					npc.setTarget(player);
-					npc.doCast(HP_RECOVERY.getSkill());
 				}
 				break;
 			}
@@ -127,17 +124,61 @@ public class ArenaManager extends Script
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timers of the arena manager.<br>
+	 * It casts the recovery skill on the player once the recovery delay has passed.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} receiving the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("CPrecovery_delay"))
+		{
+			if ((player != null) && !player.isInsideZone(ZoneId.PVP))
+			{
+				npc.setTarget(player);
+				npc.doCast(CP_RECOVERY.getSkill());
+			}
+		}
+		else if (event.equals("HPrecovery_delay"))
+		{
+			if ((player != null) && !player.isInsideZone(ZoneId.PVP))
+			{
+				npc.setTarget(player);
+				npc.doCast(HP_RECOVERY.getSkill());
+			}
+		}
+	}
+	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ArenaManager} application.<br>
+	 * It initializes a new instance of the {@code ArenaManager} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ArenaManager();

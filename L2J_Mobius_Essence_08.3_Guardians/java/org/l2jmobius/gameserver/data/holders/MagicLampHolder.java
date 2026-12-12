@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.data.holders;
 import org.l2jmobius.gameserver.data.enums.LampType;
 
 /**
+ * This class acts as a data container for {@code MagicLamp} objects.<br>
+ * It stores the necessary properties and state associated with a magic lamp in the game world.
  * @author L2CCCP
  */
 public class MagicLampHolder
@@ -32,11 +34,20 @@ public class MagicLampHolder
 	private long _exp;
 	private long _sp;
 	
+	/**
+	 * Creates a new instance of {@code MagicLampHolder}.<br>
+	 * This constructor initializes the holder with specific lamp data.
+	 * @param lamp The {@code MagicLampDataHolder} containing the lamp information.
+	 */
 	public MagicLampHolder(MagicLampDataHolder lamp)
 	{
 		_lamp = lamp;
 	}
 	
+	/**
+	 * Increases the count of the magic lamp.<br>
+	 * This method also adds the experience and spirit points from the {@code MagicLampDataHolder}.
+	 */
 	public void inc()
 	{
 		_count++;
@@ -44,21 +55,41 @@ public class MagicLampHolder
 		_sp += _lamp.getSp();
 	}
 	
+	/**
+	 * Retrieves the type of the magic lamp.<br>
+	 * This method returns the {@code LampType} associated with this holder.
+	 * @return the {@code LampType} of the lamp
+	 */
 	public LampType getType()
 	{
 		return _lamp.getType();
 	}
 	
+	/**
+	 * Retrieves the current count of items.<br>
+	 * This value represents the total number stored in this {@code MagicLampHolder}.
+	 * @return The current count as an {@code int}.
+	 */
 	public int getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the current experience points of the magic lamp.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The total experience points.
+	 */
 	public long getExp()
 	{
 		return _exp;
 	}
 	
+	/**
+	 * Retrieves the current SP value of the magic lamp.<br>
+	 * This method returns the amount of soul points stored.
+	 * @return The current {@code long} value of SP.
+	 */
 	public long getSp()
 	{
 		return _sp;

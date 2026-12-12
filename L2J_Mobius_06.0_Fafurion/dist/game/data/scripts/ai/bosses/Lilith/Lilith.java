@@ -38,7 +38,6 @@ import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -47,7 +46,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lilith AI
+ * This class handles the artificial intelligence for the {@code Lilith} boss.<br>
+ * It manages combat behaviors, skill usage, and special mechanics during encounters.
  * @author LasTravel, NviX
  * @URL http://boards.lineage2.com/showpost.php?p=3386784&postcount=6<br>
  * @video https://www.youtube.com/watch?v=H3MuIwUjjD4
@@ -83,6 +83,12 @@ public class Lilith extends Script
 	private static Npc _lilithBoss;
 	private GrandBoss _tempLilith = null;
 	
+	/**
+	 * Initializes the {@code Lilith} boss logic.<br>
+	 * Registers all necessary talk IDs and NPC interactions.<br>
+	 * Sets up event listeners for attacks, kills, and skills.<br>
+	 * Checks the current status of the boss to handle respawning or unlocking.
+	 */
 	public Lilith()
 	{
 		addTalkId(EXIST_CUBIC, LILITH_CUBIC);
@@ -100,7 +106,7 @@ public class Lilith extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_lilith", time, null, null);
+				startScriptTimer("unlock_lilith", time);
 			}
 			else
 			{
@@ -117,8 +123,44 @@ public class Lilith extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific game events for the Lilith boss.<br>
+	 * This method processes logic such as spawning remnants and managing timers.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "cancel_timers":
+			{
+				cancelScriptTimer("check_activity_task");
+				
+				cancelScriptTimer("end_lilith");
+				break;
+			}
+			case "exist":
+			{
+				player.teleToLocation(TeleportWhereType.TOWN);
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Lilith boss.
+	 * @param event The name of the timer event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -149,26 +191,11 @@ public class Lilith extends Script
 						}
 					}
 					
-					startQuestTimer("end_lilith", 2000, null, null);
+					startScriptTimer("end_lilith", 2000);
 				}
 				else
 				{
-					startQuestTimer("check_activity_task", 60000, null, null);
-				}
-				break;
-			}
-			case "cancel_timers":
-			{
-				QuestTimer activityTimer = getQuestTimer("check_activity_task", null, null);
-				if (activityTimer != null)
-				{
-					activityTimer.cancel();
-				}
-				
-				QuestTimer forceEnd = getQuestTimer("end_lilith", null, null);
-				if (forceEnd != null)
-				{
-					forceEnd.cancel();
+					startScriptTimer("check_activity_task", 60000);
 				}
 				break;
 			}
@@ -188,21 +215,23 @@ public class Lilith extends Script
 				}
 				break;
 			}
-			case "exist":
-			{
-				player.teleToLocation(TeleportWhereType.TOWN);
-				break;
-			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks for party requirements and level constraints before teleporting players.<br>
+	 * This method also manages the spawning of the boss based on current status.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML message to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final int _lilithStatus = GrandBossManager.getInstance().getStatus(LILITH);
-		if ((npc.getId() == LILITH_CUBIC) && (_lilithStatus > ALIVE))
+		final int npcId = npc.getId();
+		if ((npcId == LILITH_CUBIC) && (_lilithStatus > ALIVE))
 		{
 			return "31118-01.html";
 		}
@@ -226,7 +255,8 @@ public class Lilith extends Script
 		
 		final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
 		
-		if ((members.size() < GrandBossConfig.LILITH_MIN_PLAYERS) || (members.size() > GrandBossConfig.LILITH_MAX_PLAYERS))
+		final int memberSize = members.size();
+		if ((memberSize < GrandBossConfig.LILITH_MIN_PLAYERS) || (memberSize > GrandBossConfig.LILITH_MAX_PLAYERS))
 		{
 			final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 			packet.setHtml(getHtm(player, "31118-02.html"));
@@ -249,13 +279,13 @@ public class Lilith extends Script
 		
 		for (Player member : members)
 		{
-			if (member.isInsideRadius3D(npc, 1000) && (npc.getId() == LILITH_CUBIC))
+			if (member.isInsideRadius3D(npc, 1000) && (npcId == LILITH_CUBIC))
 			{
 				member.teleToLocation(ENTER_LILITH_LOC, true);
 			}
 		}
 		
-		if ((_lilithStatus == ALIVE) && (npc.getId() == LILITH_CUBIC))
+		if ((_lilithStatus == ALIVE) && (npcId == LILITH_CUBIC))
 		{
 			GrandBossManager.getInstance().setStatus(LILITH, FIGHTING);
 			
@@ -263,13 +293,21 @@ public class Lilith extends Script
 			_lilithBoss = addSpawn(LILITH, 185062, -9605, -5499, 15640, false, 0);
 			GrandBossManager.getInstance().addBoss((GrandBoss) _lilithBoss);
 			_lastAction = System.currentTimeMillis();
-			startQuestTimer("check_activity_task", 60000, null, null, true);
-			startQuestTimer("end_lilith", 60 * 60000, null, null); // 1h
+			startScriptTimer("check_activity_task", 60000, true);
+			startScriptTimer("end_lilith", 60 * 60000); // 1h
 		}
 		
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for zone boundaries and handles specific boss mechanics.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -293,6 +331,14 @@ public class Lilith extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning new entities and updating boss statuses.<br>
+	 * It manages quest timers and respawn data based on which entity died.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -307,11 +353,21 @@ public class Lilith extends Script
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(LILITH, info);
 			
-			startQuestTimer("unlock_lilith", respawnTime, null, null);
-			startQuestTimer("end_lilith", 900000, null, null);
+			startScriptTimer("unlock_lilith", respawnTime);
+			startScriptTimer("end_lilith", 900000);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} casts a specific {@code Skill}.<br>
+	 * This method checks if the caster is a minion and triggers aggro behavior.<br>
+	 * It forces the minion to target the {@code Player} if certain conditions are met.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A collection of {@code WorldObject} entities targeted by the skill.
+	 * @param isPet Whether the action was performed by a pet.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isPet)
 	{
@@ -319,22 +375,43 @@ public class Lilith extends Script
 		{
 			if (skill.getAbnormalType() == AbnormalType.HP_RECOVER)
 			{
-				if (!npc.isCastingNow() && (npc.getTarget() != npc) && (npc.getTarget() != caster) && (npc.getTarget() != _lilithBoss))
+				if (!npc.isCastingNow())
 				{
-					npc.asAttackable().clearAggroList();
-					npc.setTarget(caster);
-					npc.asAttackable().addDamageHate(caster, 500, 99999);
-					npc.getAI().setIntentionAttack(caster);
+					final WorldObject target = npc.getTarget();
+					if ((target != npc) && (target != caster) && (target != _lilithBoss))
+					{
+						npc.asAttackable().clearAggroList();
+						npc.setTarget(caster);
+						npc.asAttackable().addDamageHate(caster, 500, 99999);
+						npc.getAI().setIntentionAttack(caster);
+					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Calculates the time required for the boss to respawn.<br>
+	 * This method uses specific days and hours to determine the duration.
+	 * @return The total respawn time in seconds as an {@code int}.
+	 */
 	private int getRespawnTime()
 	{
 		return (int) calcReuseFromDays(0, 21, Calendar.THURSDAY, 0, 14, Calendar.SATURDAY);
 	}
 	
+	/**
+	 * Calculates the remaining time until a specific reuse event.<br>
+	 * It compares two different scheduled times and returns the difference in milliseconds.<br>
+	 * The method automatically adjusts to the next week if the current time has passed the target date.
+	 * @param day1Minute The minute for the first scheduled time.
+	 * @param day1Hour The hour for the first scheduled time.
+	 * @param day1Day The day of the week for the first scheduled time.
+	 * @param day2Minute The minute for the second scheduled time.
+	 * @param day2Hour The hour for the second scheduled time.
+	 * @param day2Day The day of the week for the second scheduled time.
+	 * @return The number of milliseconds remaining until the earliest of the two scheduled times.
+	 */
 	private long calcReuseFromDays(int day1Minute, int day1Hour, int day1Day, int day2Minute, int day2Hour, int day2Day)
 	{
 		Calendar now = Calendar.getInstance();
@@ -367,12 +444,24 @@ public class Lilith extends Script
 		return reenter.getTimeInMillis() - System.currentTimeMillis();
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the specific HTML file associated with that NPC.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML message.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lilith} class.<br>
+	 * It initializes a new instance of the {@code Lilith} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Lilith();

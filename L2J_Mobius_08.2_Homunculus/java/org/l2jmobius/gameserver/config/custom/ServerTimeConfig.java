@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom server time related configurations.
+ * This class loads all the custom server time related configurations.<br>
+ * It provides access to settings that manage how the server handles time-based events and synchronization.
  * @author Mobius
  */
 public class ServerTimeConfig
@@ -34,6 +35,11 @@ public class ServerTimeConfig
 	// Constant
 	public static boolean DISPLAY_SERVER_TIME;
 	
+	/**
+	 * Loads the server time configuration from the file.<br>
+	 * It updates the {@code DISPLAY_SERVER_TIME} variable.<br>
+	 * The default value is {@code false}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SERVER_TIME_CONFIG_FILE);

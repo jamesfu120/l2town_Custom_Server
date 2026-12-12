@@ -28,17 +28,25 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanRewardBonus;
 import org.l2jmobius.gameserver.entity.clan.enums.ClanRewardType;
+import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about classic raids to the client.<br>
+ * It is used to update the UI with specific raid details for {@code PledgeV3}.
  * @author GolbergSoft
  */
 public class ExPledgeClassicRaidInfo extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPledgeClassicRaidInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal state using the provided {@code Player} object.
+	 * @param player The {@code Player} instance associated with this packet.
+	 */
 	public ExPledgeClassicRaidInfo(Player player)
 	{
 		_player = player;
@@ -59,10 +67,11 @@ public class ExPledgeClassicRaidInfo extends ServerPacket
 		
 		ClanRewardData.getInstance().getClanRewardBonuses(ClanRewardType.RAID_ARENA).stream().sorted(Comparator.comparingInt(ClanRewardBonus::getLevel)).forEach(bonus ->
 		{
-			if (bonus.getSkillReward() != null)
+			final SkillHolder skillReward = bonus.getSkillReward();
+			if (skillReward != null)
 			{
-				buffer.writeInt(bonus.getSkillReward().getSkillId());
-				buffer.writeInt(bonus.getSkillReward().getSkillLevel());
+				buffer.writeInt(skillReward.getSkillId());
+				buffer.writeInt(skillReward.getSkillLevel());
 			}
 		});
 	}

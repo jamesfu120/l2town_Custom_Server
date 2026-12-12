@@ -33,6 +33,10 @@ import org.l2jmobius.gameserver.network.holders.RequestTrade;
 import org.l2jmobius.gameserver.network.holders.TradeList;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles the request from a client to sell an item to a private store.<br>
+ * This packet initiates the process of exchanging items for currency with a {@code PrivateStore}.
+ */
 public class RequestPrivateStoreSell extends ClientPacket
 {
 	private static final int BATCH_LENGTH = 32; // length of the one item

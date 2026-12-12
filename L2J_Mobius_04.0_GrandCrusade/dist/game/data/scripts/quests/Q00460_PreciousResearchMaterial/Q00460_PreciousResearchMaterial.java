@@ -23,8 +23,8 @@ package quests.Q00460_PreciousResearchMaterial;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -72,8 +72,13 @@ public class Q00460_PreciousResearchMaterial extends Quest
 		{
 			case "30535-02.html":
 			{
+				if (!qs.isCond(2) || (getQuestItemsCount(player, TEREDOR_EGG_FRAGMENT) < 20))
+				{
+					break;
+				}
+				
 				giveItems(player, PROOF_OF_FIDELITY, 3);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

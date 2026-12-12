@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.type;
 
 /**
- * Action Type enumerated.
+ * This enum defines the different types of actions that items can perform.<br>
+ * It is used to categorize item behaviors within the game engine.
  * @author nBd
  */
 public enum ActionType

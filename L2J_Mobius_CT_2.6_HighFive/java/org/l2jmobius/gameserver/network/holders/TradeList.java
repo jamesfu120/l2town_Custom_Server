@@ -1,21 +1,26 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.holders;
 
+import static org.l2jmobius.gameserver.entity.itemcontainer.Inventory.ADENA_ID;
 import static org.l2jmobius.gameserver.entity.itemcontainer.Inventory.MAX_ADENA;
 
 import java.util.ArrayList;
@@ -41,7 +46,10 @@ import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author Advi
+ * Manages the list of items displayed during a trade between players.<br>
+ * It handles the synchronization and validation of items being exchanged.<br>
+ * This class ensures that both parties agree on the contents of the {@code TradeList}.
+ * @author Advi, Mobius
  */
 public class TradeList
 {
@@ -56,58 +64,105 @@ public class TradeList
 	private boolean _confirmed = false;
 	private boolean _locked = false;
 	
+	/**
+	 * Creates a new {@code TradeList} for a specific player.<br>
+	 * This initializes the trade session with an owner.
+	 * @param owner The {@code Player} who starts the trade.
+	 */
 	public TradeList(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Retrieves the player who owns this trade list.
+	 * @return the {@code Player} who created or owns the trade.
+	 */
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Sets the trading partner for this {@code TradeList}.<br>
+	 * This method assigns a {@code Player} to the partner field.
+	 * @param partner The {@code Player} who will be participating in the trade.
+	 */
 	public void setPartner(Player partner)
 	{
 		_partner = partner;
 	}
 	
+	/**
+	 * Retrieves the player who is currently trading with the owner.<br>
+	 * Returns {@code null} if no partner is assigned.
+	 * @return The {@code Player} object representing the trade partner.
+	 */
 	public Player getPartner()
 	{
 		return _partner;
 	}
 	
+	/**
+	 * Sets the display name for this trade list.<br>
+	 * The provided {@code String} will be stored as the new title.
+	 * @param title The new title to assign to the trade list.
+	 */
 	public void setTitle(String title)
 	{
 		_title = title;
 	}
 	
+	/**
+	 * Retrieves the title of the trade list.
+	 * @return The {@code String} title of the trade.
+	 */
 	public String getTitle()
 	{
 		return _title;
 	}
 	
+	/**
+	 * Checks if the trade list is currently locked.<br>
+	 * Returns {@code true} if it is locked, and {@code false} otherwise.
+	 * @return The lock status of this trade list.
+	 */
 	public boolean isLocked()
 	{
 		return _locked;
 	}
 	
+	/**
+	 * Checks if the trade has been confirmed.
+	 * @return {@code true} if the trade is confirmed, {@code false} otherwise.
+	 */
 	public boolean isConfirmed()
 	{
 		return _confirmed;
 	}
 	
+	/**
+	 * Checks if the trade list is currently packaged.
+	 * @return {@code true} if the trade is packaged, {@code false} otherwise.
+	 */
 	public boolean isPackaged()
 	{
 		return _packaged;
 	}
 	
+	/**
+	 * Sets whether the trade list is currently packaged.<br>
+	 * This updates the {@code _packaged} field with the provided value.
+	 * @param value The new packaging status to set.
+	 */
 	public void setPackaged(boolean value)
 	{
 		_packaged = value;
 	}
 	
 	/**
-	 * @return all items from TradeList
+	 * Retrieves all items currently in the trade list.
+	 * @return a {@code Collection} of {@code TradeItem} objects.
 	 */
 	public Collection<TradeItem> getItems()
 	{
@@ -115,9 +170,10 @@ public class TradeList
 	}
 	
 	/**
-	 * Returns the list of items in inventory available for transaction
-	 * @param inventory
-	 * @return Item : items in inventory
+	 * Retrieves a list of items available for trade.<br>
+	 * This method updates the provided {@code PlayerInventory} with the current items.
+	 * @param inventory The {@code PlayerInventory} to update.
+	 * @return A {@code Collection} of {@code TradeItem} objects.
 	 */
 	public Collection<TradeItem> getAvailableItems(PlayerInventory inventory)
 	{
@@ -133,7 +189,9 @@ public class TradeList
 	}
 	
 	/**
-	 * @return Item List size
+	 * Returns the total number of items in this trade list.<br>
+	 * This count includes all items currently stored in the {@code _items} set.
+	 * @return The size of the item collection as an {@code int}.
 	 */
 	public int getItemCount()
 	{
@@ -141,9 +199,11 @@ public class TradeList
 	}
 	
 	/**
-	 * Adjust available item from Inventory by the one in this list
-	 * @param item : Item to be adjusted
-	 * @return TradeItem representing adjusted item
+	 * Updates the count of a stackable item in the trade list.<br>
+	 * If the item is already present, it subtracts the existing amount from the new count.<br>
+	 * It returns a new {@code TradeItem} or {@code null} if the resulting count is zero or less.
+	 * @param item The {@code Item} to be adjusted in the trade list.
+	 * @return A new {@code TradeItem} with the adjusted count, or {@code null}.
 	 */
 	public TradeItem adjustAvailableItem(Item item)
 	{
@@ -162,10 +222,11 @@ public class TradeList
 	}
 	
 	/**
-	 * Add simplified item to TradeList
-	 * @param objectId : int
-	 * @param count : int
-	 * @return
+	 * Adds a new item to the trade list.<br>
+	 * This method uses a default price of {@code 0}.
+	 * @param objectId The unique identifier for the item type.
+	 * @param count The quantity of the item to add.
+	 * @return The newly created {@code TradeItem} instance.
 	 */
 	public TradeItem addItem(int objectId, long count)
 	{
@@ -173,11 +234,13 @@ public class TradeList
 	}
 	
 	/**
-	 * Add item to TradeList
-	 * @param objectId : int
-	 * @param count : long
-	 * @param price : long
-	 * @return
+	 * Adds a new item to the trade list with a specific price.<br>
+	 * This method checks if the item is valid for trading and available in the owner's inventory.<br>
+	 * It also ensures that the requested count and price are within allowed limits.
+	 * @param objectId The unique identifier of the world object to add.
+	 * @param count The number of items to include in the trade.
+	 * @param price The price assigned to this specific item entry.
+	 * @return The newly created {@code TradeItem} if successful, or {@code null} if any validation fails.
 	 */
 	public synchronized TradeItem addItem(int objectId, long count, long price)
 	{
@@ -235,11 +298,13 @@ public class TradeList
 	}
 	
 	/**
-	 * Add item to TradeList
-	 * @param itemId
-	 * @param count
-	 * @param price
-	 * @return
+	 * Adds a new item to the trade list using its unique ID.<br>
+	 * This method checks if the item is valid and tradeable before adding it.<br>
+	 * It also prevents overflows and ensures non-stackable items have a count of 1.
+	 * @param itemId The unique identifier for the item template.
+	 * @param count The number of items to add.
+	 * @param price The adena price for the specified count.
+	 * @return The created {@code TradeItem} object, or {@code null} if the addition fails.
 	 */
 	public synchronized TradeItem addItemByItemId(int itemId, long count, long price)
 	{
@@ -282,11 +347,13 @@ public class TradeList
 	}
 	
 	/**
-	 * Remove item from TradeList
-	 * @param objectId : int
-	 * @param itemId
-	 * @param count : int
-	 * @return
+	 * Removes a specific quantity of an item from the trade list.<br>
+	 * This method checks if the trade is locked before proceeding.<br>
+	 * It also invalidates the partner's confirmation if an item is removed.
+	 * @param objectId The unique identifier for the world object.
+	 * @param itemId The unique identifier for the item template.
+	 * @param count The amount of items to remove from the list.
+	 * @return The updated {@code TradeItem} or {@code null} if the operation fails.
 	 */
 	private synchronized TradeItem removeItem(int objectId, int itemId, long count)
 	{
@@ -306,7 +373,8 @@ public class TradeList
 					final TradeList partnerList = _partner.getActiveTradeList();
 					if (partnerList == null)
 					{
-						LOGGER.warning(_partner.getName() + ": Trading partner (" + _partner.getName() + ") is invalid in this trade!");
+						final String partnerName = _partner.getName();
+						LOGGER.warning(partnerName + ": Trading partner (" + partnerName + ") is invalid in this trade!");
 						return null;
 					}
 					
@@ -331,7 +399,9 @@ public class TradeList
 	}
 	
 	/**
-	 * Update items in TradeList according their quantity in owner inventory
+	 * Synchronizes the trade items with the owner's inventory.<br>
+	 * It removes items that no longer exist or have a count of zero.<br>
+	 * It updates the item counts to match the current inventory state.
 	 */
 	public synchronized void updateItems()
 	{
@@ -350,7 +420,8 @@ public class TradeList
 	}
 	
 	/**
-	 * Lockes TradeList, no further changes are allowed
+	 * Sets the lock status of this trade list to {@code true}.<br>
+	 * This prevents further modifications to the items during a transaction.
 	 */
 	public void lock()
 	{
@@ -358,7 +429,8 @@ public class TradeList
 	}
 	
 	/**
-	 * Clears item list
+	 * Removes all items from the trade list.<br>
+	 * Resets the {@code _locked} status to {@code false}.
 	 */
 	public synchronized void clear()
 	{
@@ -367,8 +439,10 @@ public class TradeList
 	}
 	
 	/**
-	 * Confirms TradeList
-	 * @return : boolean
+	 * Confirms the trade and initiates the item exchange.<br>
+	 * This method checks if both parties have agreed to the trade.<br>
+	 * It handles synchronization to prevent deadlocks during the process.
+	 * @return {@code true} if the trade was successfully confirmed or is already confirmed, {@code false} otherwise.
 	 */
 	public boolean confirm()
 	{
@@ -383,7 +457,8 @@ public class TradeList
 			final TradeList partnerList = _partner.getActiveTradeList();
 			if (partnerList == null)
 			{
-				LOGGER.warning(_partner.getName() + ": Trading partner (" + _partner.getName() + ") is invalid in this trade!");
+				final String partnerName = _partner.getName();
+				LOGGER.warning(partnerName + ": Trading partner (" + partnerName + ") is invalid in this trade!");
 				return false;
 			}
 			
@@ -433,7 +508,8 @@ public class TradeList
 	}
 	
 	/**
-	 * Cancels TradeList confirmation
+	 * Resets the confirmation status of the trade.<br>
+	 * Sets the {@code _confirmed} field to {@code false}.
 	 */
 	private void invalidateConfirmation()
 	{
@@ -441,8 +517,10 @@ public class TradeList
 	}
 	
 	/**
-	 * Validates TradeList with owner inventory
-	 * @return
+	 * Checks if the trade list is currently valid.<br>
+	 * It verifies that the {@code _owner} exists in the {@code World}.<br>
+	 * It also ensures all items in the {@code _items} set are valid for transfer.
+	 * @return {@code true} if all checks pass, otherwise {@code false}
 	 */
 	private boolean validate()
 	{
@@ -468,23 +546,27 @@ public class TradeList
 	}
 	
 	/**
-	 * Transfers all TradeItems from inventory to partner
-	 * @param partner
-	 * @param ownerIU
-	 * @param partnerIU
-	 * @return
+	 * Transfers all items from the owner to the partner.<br>
+	 * Validates that each item exists before moving it.<br>
+	 * Updates the provided inventory packets if they are not {@code null}.
+	 * @param partner The {@code Player} receiving the items.
+	 * @param ownerIU The {@code InventoryUpdate} packet for the owner.
+	 * @param partnerIU The {@code InventoryUpdate} packet for the partner.
+	 * @return {@code true} if all items were transferred successfully, otherwise {@code false}.
 	 */
 	private boolean TransferItems(Player partner, InventoryUpdate ownerIU, InventoryUpdate partnerIU)
 	{
 		for (TradeItem titem : _items)
 		{
-			final Item oldItem = _owner.getInventory().getItemByObjectId(titem.getObjectId());
+			final PlayerInventory ownerInventory = _owner.getInventory();
+			final int titemObjectId = titem.getObjectId();
+			final Item oldItem = ownerInventory.getItemByObjectId(titemObjectId);
 			if (oldItem == null)
 			{
 				return false;
 			}
 			
-			final Item newItem = _owner.getInventory().transferItem(ItemProcessType.TRANSFER, titem.getObjectId(), titem.getCount(), partner.getInventory(), _owner, _partner);
+			final Item newItem = ownerInventory.transferItem(ItemProcessType.TRANSFER, titemObjectId, titem.getCount(), partner.getInventory(), _owner, _partner);
 			if (newItem == null)
 			{
 				return false;
@@ -520,8 +602,10 @@ public class TradeList
 	}
 	
 	/**
-	 * @param partner
-	 * @return items slots count
+	 * Calculates the total number of inventory slots required for trade items.<br>
+	 * It checks if items are stackable and considers the partner's current inventory.
+	 * @param partner The {@code Player} whose inventory is checked for existing items.
+	 * @return The total count of slots needed to hold all trade items.
 	 */
 	private int countItemsSlots(Player partner)
 	{
@@ -553,7 +637,10 @@ public class TradeList
 	}
 	
 	/**
-	 * @return the weight of items in tradeList
+	 * Calculates the total weight of all items in the trade list.<br>
+	 * It iterates through every {@code TradeItem} and multiplies its count by its template weight.<br>
+	 * The result is capped at {@code Integer.MAX_VALUE}.
+	 * @return The total calculated weight as an {@code int}.
 	 */
 	private int calcItemsWeight()
 	{
@@ -578,8 +665,47 @@ public class TradeList
 	}
 	
 	/**
-	 * Proceeds with trade
-	 * @param partnerList
+	 * Checks if a receiver would pass the stack limit with any item of this list.
+	 * @param receiver The {@code Player} who gets the items.
+	 * @return {@code true} if an item would not fit in its stack.
+	 */
+	private boolean overflowsStacks(Player receiver)
+	{
+		for (TradeItem item : _items)
+		{
+			if (overflowsStack(receiver, item.getItem().getId(), item.getCount()))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Checks if adding a count of a stackable item would pass the stack limit, where the excess would be lost.
+	 * @param receiver The {@code Player} who gets the items.
+	 * @param itemId The item id.
+	 * @param count The count to add.
+	 * @return {@code true} if the stack cannot take the whole count.
+	 */
+	private static boolean overflowsStack(Player receiver, int itemId, long count)
+	{
+		final ItemTemplate template = ItemData.getInstance().getTemplate(itemId);
+		if ((template == null) || !template.isStackable())
+		{
+			return false;
+		}
+		
+		return count > ((itemId == ADENA_ID ? MAX_ADENA : Long.MAX_VALUE) - receiver.getInventory().getInventoryItemCount(itemId, -1));
+	}
+	
+	/**
+	 * Executes the final exchange of items between two players.<br>
+	 * It validates weight and capacity limits for both inventories before transferring items.<br>
+	 * If validation fails, it sends an error message to both parties.<br>
+	 * Finally, it updates the inventory packets and finishes the trade process.
+	 * @param partnerList The {@code TradeList} object belonging to the other player in the trade.
 	 */
 	private void doExchange(TradeList partnerList)
 	{
@@ -595,6 +721,11 @@ public class TradeList
 		{
 			partnerList.getOwner().sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 			_owner.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
+		}
+		else if (partnerList.overflowsStacks(getOwner()) || overflowsStacks(partnerList.getOwner()))
+		{
+			partnerList.getOwner().sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_QUANTITY_THAT_CAN_BE_INPUTTED);
+			_owner.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_QUANTITY_THAT_CAN_BE_INPUTTED);
 		}
 		else
 		{
@@ -629,10 +760,12 @@ public class TradeList
 	}
 	
 	/**
-	 * Buy items from this PrivateStore list
-	 * @param player
-	 * @param items
-	 * @return int: result of trading. 0 - ok, 1 - canceled (no adena), 2 - failed (item error)
+	 * Processes a purchase from a private store for the specified player.<br>
+	 * It validates the items, checks for sufficient adena and inventory space, and transfers the items.<br>
+	 * Returns {@code 0} on success, {@code 1} if the trade is locked or invalid, and {@code 2} for illegal actions.
+	 * @param player The player attempting to buy the items.
+	 * @param items The set of requested items to purchase.
+	 * @return An integer status code representing the result of the transaction.
 	 */
 	public synchronized int privateStoreBuy(Player player, Set<RequestTrade> items)
 	{
@@ -691,15 +824,17 @@ public class TradeList
 				continue;
 			}
 			
+			final long itemCount = item.getCount();
+			
 			// Check for overflow in the single item.
-			if ((MAX_ADENA / item.getCount()) < item.getPrice())
+			if ((MAX_ADENA / itemCount) < item.getPrice())
 			{
 				// private store attempting to overflow - disable it
 				lock();
 				return 1;
 			}
 			
-			totalPrice += item.getCount() * item.getPrice();
+			totalPrice += itemCount * item.getPrice();
 			
 			// Check for overflow of the total price.
 			if ((MAX_ADENA < totalPrice) || (totalPrice < 0))
@@ -710,7 +845,7 @@ public class TradeList
 			}
 			
 			// Check if requested item is available for manipulation.
-			final Item oldItem = _owner.checkItemManipulation(item.getObjectId(), item.getCount(), "sell");
+			final Item oldItem = _owner.checkItemManipulation(item.getObjectId(), itemCount, "sell");
 			if ((oldItem == null) || !oldItem.isTradeable())
 			{
 				// private store sell invalid item - disable it
@@ -724,10 +859,16 @@ public class TradeList
 				continue;
 			}
 			
-			weight += item.getCount() * template.getWeight();
+			if (overflowsStack(player, item.getItemId(), itemCount))
+			{
+				player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_QUANTITY_THAT_CAN_BE_INPUTTED);
+				return 1;
+			}
+			
+			weight += itemCount * template.getWeight();
 			if (!template.isStackable())
 			{
-				slots += item.getCount();
+				slots += itemCount;
 			}
 			else if (playerInventory.getItemByItemId(item.getItemId()) == null)
 			{
@@ -738,6 +879,12 @@ public class TradeList
 		if (totalPrice > playerInventory.getAdena())
 		{
 			player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA);
+			return 1;
+		}
+		
+		if (overflowsStack(_owner, ADENA_ID, totalPrice))
+		{
+			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_QUANTITY_THAT_CAN_BE_INPUTTED);
 			return 1;
 		}
 		
@@ -753,6 +900,8 @@ public class TradeList
 			return 1;
 		}
 		
+		// Keep the item reference, paying the exact amount destroys the stack.
+		final Item adenaItem = playerInventory.getAdenaInstance();
 		if (!playerInventory.reduceAdena(ItemProcessType.BUY, totalPrice, player, _owner))
 		{
 			player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA);
@@ -762,7 +911,6 @@ public class TradeList
 		// Prepare inventory update packets.
 		final InventoryUpdate ownerIU = new InventoryUpdate();
 		final InventoryUpdate playerIU = new InventoryUpdate();
-		final Item adenaItem = playerInventory.getAdenaInstance();
 		playerIU.addItem(adenaItem);
 		ownerInventory.addAdena(ItemProcessType.SELL, totalPrice, _owner, player);
 		
@@ -777,8 +925,11 @@ public class TradeList
 				continue;
 			}
 			
+			final long itemCount = item.getCount();
+			final int itemObjectId = item.getObjectId();
+			
 			// Check if requested item is available for manipulation.
-			final Item oldItem = _owner.checkItemManipulation(item.getObjectId(), item.getCount(), "sell");
+			final Item oldItem = _owner.checkItemManipulation(itemObjectId, itemCount, "sell");
 			if (oldItem == null)
 			{
 				// Should not happens - validation already done.
@@ -788,14 +939,14 @@ public class TradeList
 			}
 			
 			// Proceed with item transfer.
-			final Item newItem = ownerInventory.transferItem(ItemProcessType.TRANSFER, item.getObjectId(), item.getCount(), playerInventory, _owner, player);
+			final Item newItem = ownerInventory.transferItem(ItemProcessType.TRANSFER, itemObjectId, itemCount, playerInventory, _owner, player);
 			if (newItem == null)
 			{
 				ok = false;
 				break;
 			}
 			
-			removeItem(item.getObjectId(), -1, item.getCount());
+			removeItem(itemObjectId, -1, itemCount);
 			
 			// Add changes to inventory update packets.
 			if ((oldItem.getCount() > 0) && (oldItem != newItem))
@@ -807,7 +958,7 @@ public class TradeList
 				ownerIU.addRemovedItem(oldItem);
 			}
 			
-			if (newItem.getCount() > item.getCount())
+			if (newItem.getCount() > itemCount)
 			{
 				playerIU.addModifiedItem(newItem);
 			}
@@ -818,22 +969,23 @@ public class TradeList
 			
 			// Send messages about the transaction to both players.
 			SystemMessage msg;
+			final String playerName = player.getName();
 			if (newItem.isStackable())
 			{
 				msg = new SystemMessage(SystemMessageId.C1_PURCHASED_S3_S2_S);
-				msg.addString(player.getName());
+				msg.addString(playerName);
 				msg.addItemName(newItem);
-				msg.addLong(item.getCount());
+				msg.addLong(itemCount);
 				_owner.sendPacket(msg);
 				msg = new SystemMessage(SystemMessageId.YOU_HAVE_PURCHASED_S3_S2_S_FROM_C1);
 				msg.addString(_owner.getName());
 				msg.addItemName(newItem);
-				msg.addLong(item.getCount());
+				msg.addLong(itemCount);
 			}
 			else
 			{
 				msg = new SystemMessage(SystemMessageId.C1_PURCHASED_S2);
-				msg.addString(player.getName());
+				msg.addString(playerName);
 				msg.addItemName(newItem);
 				_owner.sendPacket(msg);
 				msg = new SystemMessage(SystemMessageId.YOU_HAVE_PURCHASED_S2_FROM_C1);
@@ -851,10 +1003,13 @@ public class TradeList
 	}
 	
 	/**
-	 * Sell items to this PrivateStore list
-	 * @param player
-	 * @param items
-	 * @return : boolean true if success
+	 * Processes a purchase request from a player at a private store.<br>
+	 * Validates item availability, prices, and inventory space.<br>
+	 * Transfers items to the player and adena to the owner.<br>
+	 * Returns {@code true} if at least one transaction was successful.
+	 * @param player The player attempting to buy items from the store.
+	 * @param items An array of {@code RequestTrade} objects containing the requested items.
+	 * @return {@code true} if any item was successfully sold, otherwise {@code false}.
 	 */
 	public synchronized boolean privateStoreSell(Player player, RequestTrade[] items)
 	{
@@ -920,6 +1075,13 @@ public class TradeList
 			
 			if (ownerInventory.getAdena() < _totalPrice)
 			{
+				continue;
+			}
+			
+			// Neither side may lose part of a full stack.
+			if (overflowsStack(_owner, item.getItemId(), item.getCount()) || overflowsStack(player, ADENA_ID, _totalPrice))
+			{
+				player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_QUANTITY_THAT_CAN_BE_INPUTTED);
 				continue;
 			}
 			
@@ -989,10 +1151,11 @@ public class TradeList
 			
 			// Send messages about the transaction to both players.
 			SystemMessage msg;
+			final String playerName = player.getName();
 			if (newItem.isStackable())
 			{
 				msg = new SystemMessage(SystemMessageId.YOU_HAVE_PURCHASED_S3_S2_S_FROM_C1);
-				msg.addString(player.getName());
+				msg.addString(playerName);
 				msg.addItemName(newItem);
 				msg.addLong(item.getCount());
 				_owner.sendPacket(msg);
@@ -1004,7 +1167,7 @@ public class TradeList
 			else
 			{
 				msg = new SystemMessage(SystemMessageId.YOU_HAVE_PURCHASED_S2_FROM_C1);
-				msg.addString(player.getName());
+				msg.addString(playerName);
 				msg.addItemName(newItem);
 				_owner.sendPacket(msg);
 				msg = new SystemMessage(SystemMessageId.C1_PURCHASED_S2);

@@ -23,7 +23,7 @@ package events.LeonasDungeonEvent;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the logic for the Leonas Dungeon event.<br>
+ * This class manages periodic tasks and interactions related to this specific dungeon event.
  * @URL https://l2wiki.com/essence/events_and_promos/2170.html
  * @author Serenitty, Mobius
  */
@@ -46,12 +48,26 @@ public class LeonasDungeonEvent extends LongTimeEvent
 	// NPC
 	private static final int LEONA = 15985;
 	
+	/**
+	 * This is a private constructor for the {@code LeonasDungeonEvent} class.<br>
+	 * It initializes the required talk IDs for the NPC.<br>
+	 * The method registers the ID for {@code LEONA}.
+	 */
 	private LeonasDungeonEvent()
 	{
 		addFirstTalkId(LEONA);
 		addTalkId(LEONA);
 	}
 	
+	/**
+	 * Handles specific events triggered within the Leonas Dungeon.<br>
+	 * This method processes logic based on the provided event name.<br>
+	 * It can display a ranking table to the player if requested.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -67,8 +83,8 @@ public class LeonasDungeonEvent extends LongTimeEvent
 				rank++;
 				final int playerObjectId = entry.getKey();
 				final int score = entry.getValue();
-				final String playerName = CharInfoTable.getInstance().getNameById(playerObjectId);
-				final int level = CharInfoTable.getInstance().getLevelById(playerObjectId);
+				final String playerName = PlayerInfoTable.getInstance().getNameById(playerObjectId);
+				final int level = PlayerInfoTable.getInstance().getLevelById(playerObjectId);
 				html.append("<tr><td FIXWIDTH=40 align=center>");
 				html.append(rank);
 				html.append("</td><td FIXWIDTH=100 align=center>");
@@ -87,12 +103,25 @@ public class LeonasDungeonEvent extends LongTimeEvent
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML message.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "15985.htm";
 	}
 	
+	/**
+	 * Handles logic when a player logs into the game.<br>
+	 * This method checks for specific items in the player's inventory.<br>
+	 * If found, it destroys those items from the {@code PlayerInventory}.
+	 * @param event The {@code OnPlayerLogin} event containing the {@code Player} data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -115,6 +144,11 @@ public class LeonasDungeonEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code LeonasDungeonEvent} class.<br>
+	 * It initializes a new instance of the event to start the process.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LeonasDungeonEvent();

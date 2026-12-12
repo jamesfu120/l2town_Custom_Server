@@ -22,9 +22,14 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.item.recipe.RecipeList;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeBookItemList;
 
+/**
+ * Handles a request from the client to destroy an item within the recipe book.<br>
+ * This packet is used to remove specific entries from the player's {@code RecipeList}.
+ */
 public class RequestRecipeBookDestroy extends ClientPacket
 {
 	private int _recipeID;
@@ -51,25 +56,27 @@ public class RequestRecipeBookDestroy extends ClientPacket
 		
 		// A recipe not in the book only logged a warning; a deleted one stayed offered in the workshop list.
 		final RecipeList rp = RecipeData.getInstance().getRecipeList(_recipeID);
-		if ((rp == null) || !player.hasRecipeList(_recipeID))
+		final RecipeBook recipeBook = player.getRecipeBook();
+		if ((rp == null) || !recipeBook.has(_recipeID))
 		{
 			return;
 		}
 		
-		player.unregisterRecipeList(_recipeID);
-		if (player.hasManufactureShop())
+		recipeBook.unregister(_recipeID);
+		if (recipeBook.hasShop())
 		{
-			player.getManufactureItems().remove(_recipeID);
+			recipeBook.getShopItems().remove(_recipeID);
 		}
 		
-		final RecipeBookItemList response = new RecipeBookItemList(rp.isDwarvenRecipe(), player.getMaxMp());
-		if (rp.isDwarvenRecipe())
+		final boolean isDwarvenRecipe = rp.isDwarvenRecipe();
+		final RecipeBookItemList response = new RecipeBookItemList(isDwarvenRecipe, player.getMaxMp());
+		if (isDwarvenRecipe)
 		{
-			response.addRecipes(player.getDwarvenRecipeBook());
+			response.addRecipes(recipeBook.getDwarven());
 		}
 		else
 		{
-			response.addRecipes(player.getCommonRecipeBook());
+			response.addRecipes(recipeBook.getCommon());
 		}
 		
 		player.sendPacket(response);

@@ -20,11 +20,15 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
+import java.util.List;
+
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.managers.CursedWeaponsManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExActivatedCursedTreasureBoxLocation;
 
 /**
- * Updated for Prelude of War version 2019
+ * This packet is sent by the client to request the location of an activated cursed treasure box.<br>
+ * It allows the server to provide the necessary coordinates for rendering or interaction.
  * @author Notorion
  */
 public class RequestExActivatedCursedTreasureBoxLocation extends ClientPacket
@@ -41,19 +45,21 @@ public class RequestExActivatedCursedTreasureBoxLocation extends ClientPacket
 		// PacketLogger.info("Client requested Treasure Box Location (0x174)");
 		
 		// Zariche
-		if (!CursedWeaponsManager.getInstance().getZaricheBoxLocs().isEmpty())
+		final List<Location> zaricheBoxLocs = CursedWeaponsManager.getInstance().getZaricheBoxLocs();
+		if (!zaricheBoxLocs.isEmpty())
 		{
 			// ID Npc Treasure Chest (24370)
 			int npcId = CursedWeaponsManager.ZARICHE_BOX_NPC_ID;
-			getPlayer().sendPacket(new ExActivatedCursedTreasureBoxLocation(npcId, CursedWeaponsManager.getInstance().getZaricheBoxLocs()));
+			getPlayer().sendPacket(new ExActivatedCursedTreasureBoxLocation(npcId, zaricheBoxLocs));
 		}
 		
 		// Akamanah
-		if (!CursedWeaponsManager.getInstance().getAkamanahBoxLocs().isEmpty())
+		final List<Location> akamanahBoxLocs = CursedWeaponsManager.getInstance().getAkamanahBoxLocs();
+		if (!akamanahBoxLocs.isEmpty())
 		{
 			// ID Npc Treasure Chest (24371)
 			int npcId = CursedWeaponsManager.AKAMANAH_BOX_NPC_ID;
-			getPlayer().sendPacket(new ExActivatedCursedTreasureBoxLocation(npcId, CursedWeaponsManager.getInstance().getAkamanahBoxLocs()));
+			getPlayer().sendPacket(new ExActivatedCursedTreasureBoxLocation(npcId, akamanahBoxLocs));
 		}
 	}
 }

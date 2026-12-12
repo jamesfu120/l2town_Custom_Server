@@ -16,12 +16,14 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
-import org.l2jmobius.gameserver.interfaces.IUpdateTypeComponent;
+import org.l2jmobius.gameserver.interfaces.MaskComponent;
 
 /**
+ * Defines the types of updates sent for the small party window.<br>
+ * This enum is used to categorize different network synchronization events for parties.
  * @author UnAfraid
  */
-public enum PartySmallWindowUpdateType implements IUpdateTypeComponent
+public enum PartySmallWindowUpdateType implements MaskComponent
 {
 	CURRENT_CP(1),
 	MAX_CP(2),
@@ -36,11 +38,21 @@ public enum PartySmallWindowUpdateType implements IUpdateTypeComponent
 	
 	private final int _mask;
 	
+	/**
+	 * Creates a new instance of {@code PartySmallWindowUpdateType}.<br>
+	 * This constructor assigns the bitmask value to the internal field.
+	 * @param mask The integer value representing the specific update type.
+	 */
 	private PartySmallWindowUpdateType(int mask)
 	{
 		_mask = mask;
 	}
 	
+	/**
+	 * Returns the bitmask associated with this update type.<br>
+	 * This value is used to identify specific data fields in a network packet.
+	 * @return The integer mask value for this {@code PartySmallWindowUpdateType}.
+	 */
 	@Override
 	public int getMask()
 	{

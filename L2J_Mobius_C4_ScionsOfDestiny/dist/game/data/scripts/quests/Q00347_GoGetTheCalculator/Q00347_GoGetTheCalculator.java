@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Go Get the Calculator (347)
+ */
 public class Q00347_GoGetTheCalculator extends Quest
 {
 	// NPCs
@@ -63,6 +66,11 @@ public class Q00347_GoGetTheCalculator extends Quest
 		{
 			case "30526-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 12))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -98,6 +106,11 @@ public class Q00347_GoGetTheCalculator extends Quest
 			}
 			case "30526-08.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, CALCULATOR_QUEST))
+				{
+					break;
+				}
+				
 				takeItems(player, CALCULATOR_QUEST, -1);
 				giveItems(player, CALCULATOR_REAL, 1);
 				st.exitQuest(true, true);
@@ -105,6 +118,11 @@ public class Q00347_GoGetTheCalculator extends Quest
 			}
 			case "30526-09.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, CALCULATOR_QUEST))
+				{
+					break;
+				}
+				
 				takeItems(player, CALCULATOR_QUEST, -1);
 				giveAdena(player, 1000, true);
 				st.exitQuest(true, true);
@@ -190,16 +208,17 @@ public class Q00347_GoGetTheCalculator extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isCond(5))
+		// Quest items go to a random party member at the matching step.
+		final Player member = getRandomPartyMember(player, 5);
+		if (member == null)
 		{
 			return;
 		}
 		
-		if (getRandomBoolean() && (getQuestItemsCount(player, GEMSTONE_BEAST_CRYSTAL) < 10))
+		if (getRandomBoolean() && (getQuestItemsCount(member, GEMSTONE_BEAST_CRYSTAL) < 10))
 		{
-			giveItems(player, GEMSTONE_BEAST_CRYSTAL, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			giveItems(member, GEMSTONE_BEAST_CRYSTAL, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

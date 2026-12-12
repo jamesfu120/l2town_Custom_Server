@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.effects;
 
 /**
+ * Defines various flags that modify the behavior of game effects.<br>
+ * These constants are used to toggle specific properties like visibility or stackability.
  * @author UnAfraid
  */
 public enum EffectFlag
@@ -42,8 +44,17 @@ public enum EffectFlag
 	PARALYZED,
 	BLOCK_RESURRECTION,
 	SERVITOR_SHARE,
-	POLEARM_SINGLE_TARGET;
+	POLEARM_SINGLE_TARGET,
+	FAKE_DEATH,
+	HP_BLOCK,
+	CANNOT_ESCAPE;
 	
+	/**
+	 * Retrieves the bitmask for this specific {@code EffectFlag}.<br>
+	 * Each flag is represented by a unique bit position.<br>
+	 * This value is used to check if an effect is active.
+	 * @return The integer bitmask corresponding to the current enum constant.
+	 */
 	public int getMask()
 	{
 		return 1 << ordinal();

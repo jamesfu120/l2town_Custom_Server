@@ -19,10 +19,17 @@ package org.l2jmobius.loginserver.network.gameserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
+ * This packet is sent to the client to request a list of available characters.<br>
+ * It allows the client to retrieve and display character data for the user.
  * @author mrTJO
  */
 public class RequestCharacters extends SimpleWritablePacket
 {
+	/**
+	 * Creates a new {@code RequestCharacters} packet.<br>
+	 * This packet is used to request character information for a specific account.
+	 * @param account The unique identifier of the user account.
+	 */
 	public RequestCharacters(String account)
 	{
 		writeByte(0x05);

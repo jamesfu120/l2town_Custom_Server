@@ -20,317 +20,243 @@
  */
 package org.l2jmobius.gameserver.mechanics.script;
 
-import java.util.Calendar;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.data.holders.InstanceReenterTimeHolder;
+import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.instancezone.InstanceReenterType;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.InstanceTemplate;
 import org.l2jmobius.gameserver.managers.InstanceManager;
-import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
-import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Abstract base class for instance zone management and player entry handling.<br>
- * Provides core functionality for creating, entering and managing dungeon instances.
- * <ul>
- * <li>Player entry validation and instance creation.</li>
- * <li>Re-entry time management and restrictions.</li>
- * <li>Buff removal handling based on instance configuration.</li>
- * <li>Instance lifecycle management and cleanup.</li>
- * </ul>
+ * Abstract base for instance-zone creation, entry and lifecycle handling.
  * @author FallenAngel, Mobius
  */
 public abstract class InstanceScript extends Script
 {
-	// Constants.
-	private static final int MIDNIGHT_HOUR = 12;
-	private static final int CALENDAR_DAY_OFFSET = 1;
-	private static final long NO_TIME_SET = -1;
+	// Instance Configuration.
+	private final Set<Integer> _templateIds = new HashSet<>();
 	
-	protected InstanceScript()
+	/**
+	 * Creates an instance script bound to the given template ids.
+	 * @param templateIds The instance template ids to manage.
+	 * @throws IllegalStateException If no template ids are provided.
+	 */
+	protected InstanceScript(int... templateIds)
 	{
+		if (templateIds.length == 0)
+		{
+			throw new IllegalStateException("No template ids were provided!");
+		}
+		
+		for (int templateId : templateIds)
+		{
+			_templateIds.add(templateId);
+		}
 	}
 	
 	/**
-	 * Handles player entry into an instance zone with validation and creation.<br>
-	 * Creates new instance if player doesn't have one, or enters existing instance.
-	 * @param player the player attempting to enter
-	 * @param templateId the instance template identifier
+	 * Retrieves the set of managed template ids.
+	 * @return A {@code Set} of managed template ids.
 	 */
-	protected void enterInstance(Player player, int templateId)
+	public Set<Integer> getTemplateId()
 	{
-		final InstanceWorld existingWorld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (existingWorld != null)
+		return _templateIds;
+	}
+	
+	/**
+	 * Determines whether the instance is managed by this script.
+	 * @param instance The instance to test.
+	 * @return {@code true} if non-null and its template id is managed, {@code false} otherwise.
+	 */
+	public boolean isInInstance(Instance instance)
+	{
+		return (instance != null) && _templateIds.contains(instance.getTemplateId());
+	}
+	
+	/**
+	 * Retrieves the active instance for the player.
+	 * @param player The player to query.
+	 * @return The active instance, or {@code null} if none.
+	 */
+	public Instance getPlayerInstance(Player player)
+	{
+		return InstanceManager.getInstance().getPlayerInstance(player, false);
+	}
+	
+	/**
+	 * Validates entry conditions and moves the player group into a new or existing instance.
+	 * @param player The player attempting entry.
+	 * @param npc The npc triggering entry.
+	 * @param templateId The instance template id.
+	 */
+	protected void enterInstance(Player player, Npc npc, int templateId)
+	{
+		Instance instance = getPlayerInstance(player);
+		if (instance != null) // Player has already any instance active.
 		{
-			if (existingWorld.getTemplateId() != templateId)
+			if (instance.getTemplateId() != templateId)
 			{
-				if (existingWorld.getPlayersCount() > 0)
+				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
+				return;
+			}
+			
+			onEnter(player, instance, false);
+		}
+		else
+		{
+			// Get instance template.
+			final InstanceManager instanceManager = InstanceManager.getInstance();
+			final InstanceTemplate instanceTemplate = instanceManager.getInstanceTemplate(templateId);
+			if (instanceTemplate == null)
+			{
+				LOGGER.warning(player + " wants to create instance with unknown template id " + templateId + "!");
+				return;
+			}
+			
+			// Get instance enter scope.
+			final List<Player> group = instanceTemplate.getEnterGroup(player);
+			
+			// When nobody can enter.
+			if (group == null)
+			{
+				LOGGER.warning("Instance " + instanceTemplate.getName() + " (" + templateId + ") has invalid group size limits!");
+				return;
+			}
+			
+			// Validate conditions for group.
+			if (!player.isGM() && (!instanceTemplate.validateConditions(group, npc, this::showHtmlFile) || !validateConditions(group, npc, instanceTemplate)))
+			{
+				return;
+			}
+			
+			// Check if maximum world count limit is exceeded.
+			final int maxWorlds = instanceTemplate.getMaxWorlds();
+			if ((maxWorlds != -1 /* unlimited instances */) && (instanceManager.getWorldCount(templateId) >= maxWorlds))
+			{
+				player.sendMessage("The number of instant zones that can be created has been exceeded. Please try again later.");
+				return;
+			}
+			
+			// Check if any player from enter group has active instance.
+			for (Player member : group)
+			{
+				if (getPlayerInstance(member) != null)
 				{
-					player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
+					group.forEach(p -> p.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON));
 					return;
 				}
 				
-				existingWorld.destroy();
+				// Check if any player from the group has already finished the instance.
+				if (InstanceManager.getInstance().getInstanceTime(member, templateId) > 0)
+				{
+					group.forEach(p -> p.sendPacket(new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET).addString(member.getName())));
+					return;
+				}
 			}
 			
-			onEnterInstance(player, existingWorld, false);
+			// Apply condition success effects, so entry fees are taken before anyone is moved inside.
+			instanceTemplate.applyConditionEffects(group);
 			
-			final Instance instance = InstanceManager.getInstance().getInstance(existingWorld.getInstanceId());
-			if (instance.isRemoveBuffEnabled())
+			// Create new instance for enter player group.
+			instance = instanceManager.createInstance(instanceTemplate, player);
+			
+			// Move each player from enter group to instance.
+			for (Player member : group)
 			{
-				handleRemoveBuffs(player, existingWorld);
+				instance.addAllowed(member);
+				onEnter(member, instance, true);
 			}
 			
-			if (!instance.getEnterLocs().isEmpty())
-			{
-				teleportPlayer(player, instance.getEnterLocs().stream().findAny().get(), existingWorld.getInstanceId(), false);
-			}
-		}
-		else if (checkConditions(player))
-		{
-			final InstanceWorld newWorld = new InstanceWorld();
-			newWorld.setInstance(InstanceManager.getInstance().createDynamicInstance(templateId));
-			InstanceManager.getInstance().addWorld(newWorld);
-			onEnterInstance(player, newWorld, true);
-			
-			final Instance instance = InstanceManager.getInstance().getInstance(newWorld.getInstanceId());
+			// Set re-enter for instances with re-enter on start.
 			if (instance.getReenterType() == InstanceReenterType.ON_ENTER)
 			{
-				handleReenterTime(newWorld);
-			}
-			
-			if (instance.isRemoveBuffEnabled())
-			{
-				handleRemoveBuffs(newWorld);
-			}
-			
-			if (!instance.getEnterLocs().isEmpty())
-			{
-				teleportPlayer(player, instance.getEnterLocs().stream().findAny().get(), newWorld.getInstanceId(), false);
+				instance.setReenterTime();
 			}
 		}
 	}
 	
 	/**
-	 * Finishes the instance with default duration from configuration.
-	 * @param world the instance world to finish
+	 * Handles a player entering the instance.
+	 * @param player The entering player.
+	 * @param instance The entered instance.
+	 * @param isFirstEntry {@code true} on first entry.
 	 */
-	protected void finishInstance(InstanceWorld world)
+	protected void onEnter(Player player, Instance instance, boolean isFirstEntry)
 	{
-		finishInstance(world, GeneralConfig.INSTANCE_FINISH_TIME);
+		teleportPlayerIn(player, instance);
 	}
 	
 	/**
-	 * Finishes the instance and sets cleanup duration.<br>
-	 * Handles re-entry time restrictions and instance destruction scheduling.
-	 * @param world the instance world to finish
-	 * @param duration the time in seconds before instance destruction
+	 * Teleports the player to the instance enter location, logging a warning if absent.
+	 * @param player The player to teleport.
+	 * @param instance The destination instance.
 	 */
-	protected void finishInstance(InstanceWorld world, int duration)
+	protected void teleportPlayerIn(Player player, Instance instance)
 	{
-		final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-		if (instance.getReenterType() == InstanceReenterType.ON_FINISH)
+		final Location location = instance.getEnterLocation();
+		if (location != null)
 		{
-			handleReenterTime(world);
+			player.teleToLocation(location, instance);
 		}
-		
-		if (duration == 0)
+		else
 		{
-			InstanceManager.getInstance().destroyInstance(instance.getId());
-		}
-		else if (duration > 0)
-		{
-			instance.setDuration(duration);
-			instance.setEmptyDestroyTime(0);
+			LOGGER.warning("Missing start location for instance " + instance.getName() + " (" + instance.getId() + ")");
 		}
 	}
 	
 	/**
-	 * Calculates and sets re-entry time restrictions for the instance.<br>
-	 * Supports both fixed time delays and scheduled daily/weekly reset times.
-	 * @param world the instance world to set re-entry restrictions for
+	 * Ejects the player from the instance.
+	 * @param player The player to eject.
+	 * @param instance The instance to leave.
 	 */
-	protected void handleReenterTime(InstanceWorld world)
+	protected void teleportPlayerOut(Player player, Instance instance)
 	{
-		final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-		final List<InstanceReenterTimeHolder> reenterDataList = instance.getReenterData();
-		
-		long earliestReenterTime = NO_TIME_SET;
-		
-		for (InstanceReenterTimeHolder reenterData : reenterDataList)
-		{
-			if (reenterData.getTime() > 0)
-			{
-				earliestReenterTime = System.currentTimeMillis() + reenterData.getTime();
-				break;
-			}
-			
-			final Calendar calendar = Calendar.getInstance();
-			calendar.set(Calendar.AM_PM, reenterData.getHour() >= MIDNIGHT_HOUR ? 1 : 0);
-			calendar.set(Calendar.HOUR_OF_DAY, reenterData.getHour());
-			calendar.set(Calendar.MINUTE, reenterData.getMinute());
-			calendar.set(Calendar.SECOND, 0);
-			
-			if (calendar.getTimeInMillis() <= System.currentTimeMillis())
-			{
-				calendar.add(Calendar.DAY_OF_MONTH, CALENDAR_DAY_OFFSET);
-			}
-			
-			if (reenterData.getDay() != null)
-			{
-				while (calendar.get(Calendar.DAY_OF_WEEK) != (reenterData.getDay().getValue() + CALENDAR_DAY_OFFSET))
-				{
-					calendar.add(Calendar.DAY_OF_MONTH, CALENDAR_DAY_OFFSET);
-				}
-			}
-			
-			if (earliestReenterTime == NO_TIME_SET)
-			{
-				earliestReenterTime = calendar.getTimeInMillis();
-			}
-			else if (calendar.getTimeInMillis() < earliestReenterTime)
-			{
-				earliestReenterTime = calendar.getTimeInMillis();
-			}
-		}
-		
-		if (earliestReenterTime > 0)
-		{
-			setReenterTime(world, earliestReenterTime);
-		}
+		instance.ejectPlayer(player);
 	}
 	
 	/**
-	 * Removes buffs from all players in the instance world.
-	 * @param world the instance world containing players to process
+	 * Finishes the instance the player is in.
+	 * @param player The player whose instance is finished.
 	 */
-	protected void handleRemoveBuffs(InstanceWorld world)
+	protected void finishInstance(Player player)
 	{
-		for (Player player : world.getAllowed())
+		final Instance instance = player.getInstanceWorld();
+		if (instance != null)
 		{
-			if (player != null)
-			{
-				handleRemoveBuffs(player, world);
-			}
+			instance.finishInstance();
 		}
 	}
 	
 	/**
-	 * Called when a player enters an instance zone.<br>
-	 * Must be implemented by subclasses to handle specific instance behavior.
-	 * @param player the player entering the instance
-	 * @param world the instance world being entered
-	 * @param firstEntrance true if this is the first time entering this instance
+	 * Finishes the instance the player is in after a delay.
+	 * @param player The player whose instance is finished.
+	 * @param delayInMinutes The minutes to wait before finishing.
 	 */
-	protected abstract void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance);
+	protected void finishInstance(Player player, int delayInMinutes)
+	{
+		final Instance instance = player.getInstanceWorld();
+		if (instance != null)
+		{
+			instance.finishInstance(delayInMinutes);
+		}
+	}
 	
 	/**
-	 * Validates if a player meets the requirements to enter the instance.
-	 * @param player the player to validate
-	 * @return true if the player can enter the instance
+	 * Validates whether the group may enter the instance.
+	 * @param group The players attempting entry.
+	 * @param npc The npc triggering entry.
+	 * @param template The instance template.
+	 * @return {@code true} if conditions are met, {@code false} otherwise.
 	 */
-	protected boolean checkConditions(Player player)
+	protected boolean validateConditions(List<Player> group, Npc npc, InstanceTemplate template)
 	{
 		return true;
-	}
-	
-	/**
-	 * Sets re-entry time restrictions for all players in the instance.<br>
-	 * Notifies online players about the restriction and next available entry time.
-	 * @param world the instance world
-	 * @param timeInMilliseconds the restriction time in milliseconds since epoch
-	 */
-	protected void setReenterTime(InstanceWorld world, long timeInMilliseconds)
-	{
-		for (Player player : world.getAllowed())
-		{
-			if (player != null)
-			{
-				InstanceManager.getInstance().setInstanceTime(player.getObjectId(), world.getTemplateId(), timeInMilliseconds);
-				if (player.isOnline())
-				{
-					final String instanceName = InstanceManager.getInstance().getInstanceIdName(world.getTemplateId());
-					player.sendPacket(new SystemMessage(SystemMessageId.INSTANT_ZONE_FROM_HERE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_ENTRY_POSSIBLE_TIME_WITH_THE_COMMAND_INSTANCEZONE).addString(instanceName));
-				}
-			}
-		}
-	}
-	
-	/**
-	 * Removes buffs from a player and their summon based on instance configuration.<br>
-	 * Supports whitelist, blacklist, and complete buff removal modes.
-	 * @param player the player to remove buffs from
-	 * @param world the instance world containing buff removal settings
-	 */
-	private void handleRemoveBuffs(Player player, InstanceWorld world)
-	{
-		final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-		switch (instance.getRemoveBuffType())
-		{
-			case ALL:
-			{
-				player.stopAllEffectsExceptThoseThatLastThroughDeath();
-				
-				final Summon summon = player.getSummon();
-				if (summon != null)
-				{
-					summon.stopAllEffectsExceptThoseThatLastThroughDeath();
-				}
-				break;
-			}
-			case WHITELIST:
-			{
-				for (BuffInfo buffInfo : player.getEffectList().getBuffs())
-				{
-					if (!instance.getBuffExceptionList().contains(buffInfo.getSkill().getId()))
-					{
-						buffInfo.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, buffInfo.getSkill());
-					}
-				}
-				
-				final Summon summon = player.getSummon();
-				if (summon != null)
-				{
-					for (BuffInfo buffInfo : summon.getEffectList().getBuffs())
-					{
-						if (!instance.getBuffExceptionList().contains(buffInfo.getSkill().getId()))
-						{
-							buffInfo.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, buffInfo.getSkill());
-						}
-					}
-				}
-				break;
-			}
-			case BLACKLIST:
-			{
-				for (BuffInfo buffInfo : player.getEffectList().getBuffs())
-				{
-					if (instance.getBuffExceptionList().contains(buffInfo.getSkill().getId()))
-					{
-						buffInfo.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, buffInfo.getSkill());
-					}
-				}
-				
-				final Summon summon = player.getSummon();
-				if (summon != null)
-				{
-					for (BuffInfo buffInfo : summon.getEffectList().getBuffs())
-					{
-						if (instance.getBuffExceptionList().contains(buffInfo.getSkill().getId()))
-						{
-							buffInfo.getEffected().getEffectList().stopSkillEffects(SkillFinishType.REMOVED, buffInfo.getSkill());
-						}
-					}
-				}
-				break;
-			}
-		}
 	}
 }

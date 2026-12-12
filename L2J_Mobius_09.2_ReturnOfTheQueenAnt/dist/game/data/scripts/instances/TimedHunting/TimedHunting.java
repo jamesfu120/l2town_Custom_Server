@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 
 /**
+ * Manages the logic for timed hunting instances.<br>
+ * This class handles the lifecycle of a {@code TimedHuntingZone} and manages player interactions within it.
  * @author Mobius
  */
 public class TimedHunting extends InstanceScript
@@ -44,6 +46,11 @@ public class TimedHunting extends InstanceScript
 		1013 // Corroded Fields
 	};
 	
+	/**
+	 * Initializes the {@code TimedHunting} script.<br>
+	 * This constructor sets up the required NPC templates and talk IDs.<br>
+	 * It prepares the instance for hunting events.
+	 */
 	public TimedHunting()
 	{
 		super(TEMPLATE_IDS);
@@ -52,6 +59,14 @@ public class TimedHunting extends InstanceScript
 		addFirstTalkId(PATROL_TELEPORTER, PATROL_GUARD);
 	}
 	
+	/**
+	 * Handles specific events triggered within the timed hunting instance.<br>
+	 * This method processes logic such as entering a zone based on an event string.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -64,16 +79,17 @@ public class TimedHunting extends InstanceScript
 				return null;
 			}
 			
+			final int huntingZoneInstanceId = huntingZone.getInstanceId();
 			if (huntingZone.isSoloInstance())
 			{
-				enterInstance(player, npc, huntingZone.getInstanceId());
+				enterInstance(player, npc, huntingZoneInstanceId);
 			}
 			else
 			{
 				Instance world = null;
 				for (Instance instance : InstanceManager.getInstance().getInstances())
 				{
-					if (instance.getTemplateId() == huntingZone.getInstanceId())
+					if (instance.getTemplateId() == huntingZoneInstanceId)
 					{
 						world = instance;
 						break;
@@ -82,7 +98,7 @@ public class TimedHunting extends InstanceScript
 				
 				if (world == null)
 				{
-					world = InstanceManager.getInstance().createInstance(huntingZone.getInstanceId(), player);
+					world = InstanceManager.getInstance().createInstance(huntingZoneInstanceId, player);
 				}
 				
 				player.teleToLocation(huntingZone.getEnterLocation(), world);
@@ -92,6 +108,13 @@ public class TimedHunting extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the instance context.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -105,6 +128,11 @@ public class TimedHunting extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TimedHunting} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TimedHunting();

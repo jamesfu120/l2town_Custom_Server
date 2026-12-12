@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1919_10" minZ="-3532" maxZ="-3332">
+				<node x="-3484" y="52655" />
+				<node x="-2732" y="52765" />
+				<node x="-2760" y="53268" />
+				<node x="-3484" y="53103" />
+			</territory>
+		</territories>
+		<npc id="27110" count="1" respawnTime="3min" /> <!-- Shyslassys -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1919_11" minZ="-3808" maxZ="-3608">
+				<node x="-12208" y="57184" />
+				<node x="-10604" y="56900" />
+				<node x="-8428" y="57860" />
+				<node x="-8736" y="58104" />
+				<node x="-11212" y="58436" />
+				<node x="-12388" y="58128" />
+			</territory>
+		</territories>
+		<npc id="27118" count="1" respawnTime="3min" /> <!-- Black Willow -->
+	</spawn>
+	<spawn name="MistyMountains">
+		<group>
+			<npc id="27111" x="-3116" y="52794" z="-3480" heading="52728" respawnTime="60sec" /> <!-- Cave Basilisk -->
+			<npc id="27111" x="-3159" y="52900" z="-3480" heading="43951" respawnTime="60sec" /> <!-- Cave Basilisk -->
+			<npc id="27111" x="-3265" y="52943" z="-3480" heading="52366" respawnTime="60sec" /> <!-- Cave Basilisk -->
+			<npc id="27111" x="-3278" y="53286" z="-3480" heading="47527" respawnTime="60sec" /> <!-- Cave Basilisk -->
+			<npc id="27111" x="-3371" y="52900" z="-3480" heading="43953" respawnTime="60sec" /> <!-- Cave Basilisk -->
+			<npc id="27111" x="-3415" y="52794" z="-3480" heading="45086" respawnTime="60sec" /> <!-- Cave Basilisk -->
+		</group>
+	</spawn>
+</list>

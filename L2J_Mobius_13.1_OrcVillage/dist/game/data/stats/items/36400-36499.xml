@@ -13,6 +13,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9828" level="1" /> <!-- Nevit's Hourglass (1-hour) -->
 		</skills>
@@ -26,6 +27,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36404" min="2" max="2" chance="100" /> <!-- Scroll: Midsummer Passion - Event -->
 			<item id="36094" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -40,6 +42,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36404" min="6" max="6" chance="100" /> <!-- Scroll: Midsummer Passion - Event -->
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -57,6 +60,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36404" min="12" max="12" chance="100" /> <!-- Scroll: Midsummer Passion - Event -->
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -92,6 +96,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36409" min="1" max="1" chance="100" /> <!-- Antharas' Blessed Earring - 14-day -->
 			<item id="36410" min="1" max="1" chance="100" /> <!-- Valakas' Blessed Necklace - 14-day -->
@@ -107,6 +112,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9829" level="1" /> <!-- Rare Accessory Pack (Permanent) -->
 		</skills>
@@ -119,6 +125,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9830" level="1" /> <!-- R99-grade Weapon Pack -->
 		</skills>
@@ -131,6 +138,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9831" level="1" /> <!-- Unbind Scroll Pack -->
 		</skills>
@@ -187,6 +195,7 @@
 		<set name="time" val="20160" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>
@@ -206,6 +215,7 @@
 		<set name="time" val="20160" />
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>

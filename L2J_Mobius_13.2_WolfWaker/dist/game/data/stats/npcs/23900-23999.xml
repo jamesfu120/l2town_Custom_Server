@@ -101,7 +101,7 @@
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="true" passableDoor="true" />
-		<ai type="MAGE" aggroRange="400" isAggressive="true" />
+		<ai type="MAGE" aggroRange="300" isAggressive="true" />
 		<skillList>
 			<skill id="4416" level="12" /> <!-- Bugs -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->

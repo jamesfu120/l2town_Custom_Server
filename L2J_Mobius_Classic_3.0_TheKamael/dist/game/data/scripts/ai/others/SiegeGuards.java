@@ -23,7 +23,6 @@ package ai.others;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -45,6 +44,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Handles the behavior and logic for guards during siege events.<br>
+ * This script manages how these entities interact with {@code Castle} and {@code Fort} mechanics.
  * @author Mobius
  */
 public class SiegeGuards extends Script
@@ -77,6 +78,11 @@ public class SiegeGuards extends Script
 	protected static final List<Npc>[] RESIDENCE_GUARD_MAP = new CopyOnWriteArrayList[122];
 	protected static final boolean[] RESIDENCE_WORKING = new boolean[122];
 	
+	/**
+	 * Initializes the {@code SiegeGuards} class.<br>
+	 * Registers various attack, spawn, and kill IDs for guards and mercenaries.<br>
+	 * Schedules periodic aggro check tasks for residences, castles, and forts.
+	 */
 	public SiegeGuards()
 	{
 		addAttackId(CASTLE_GUARDS);
@@ -91,40 +97,34 @@ public class SiegeGuards extends Script
 		
 		// Start task for unknown residences.
 		RESIDENCE_GUARD_MAP[0] = new CopyOnWriteArrayList<>();
-		ThreadPool.scheduleAtFixedRate(new AggroCheckTask(0), 0, 3000);
+		startScriptTimer("AGGRO_CHECK_0", 0, 3000);
 		
 		// Start tasks for castles.
 		for (Castle castle : CastleManager.getInstance().getCastles())
 		{
 			final int residenceId = castle.getResidenceId();
 			RESIDENCE_GUARD_MAP[residenceId] = new CopyOnWriteArrayList<>();
-			ThreadPool.scheduleAtFixedRate(new AggroCheckTask(residenceId), residenceId * 100, 3000);
+			startScriptTimer("AGGRO_CHECK_" + residenceId, residenceId * 100, 3000);
 		}
 	}
 	
-	private class AggroCheckTask implements Runnable
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		private final int _residenceId;
-		
-		public AggroCheckTask(int residenceId)
+		if (event.startsWith("AGGRO_CHECK_"))
 		{
-			_residenceId = residenceId;
-		}
-		
-		@Override
-		public void run()
-		{
+			final int residenceId = Integer.parseInt(event.substring("AGGRO_CHECK_".length()));
 			synchronized (RESIDENCE_WORKING)
 			{
-				if (RESIDENCE_WORKING[_residenceId])
+				if (RESIDENCE_WORKING[residenceId])
 				{
 					return;
 				}
 				
-				RESIDENCE_WORKING[_residenceId] = true;
+				RESIDENCE_WORKING[residenceId] = true;
 			}
 			
-			final List<Npc> guards = RESIDENCE_GUARD_MAP[_residenceId];
+			final List<Npc> guards = RESIDENCE_GUARD_MAP[residenceId];
 			for (Npc guard : guards)
 			{
 				// Should never happen.
@@ -160,18 +160,28 @@ public class SiegeGuards extends Script
 					{
 						return false;
 					}
-					final Player player = nearby.asPlayer();
-					return !((player.getSiegeState() == 2) && player.isRegisteredOnThisSiegeField(guard.getScriptValue()));
+					final Player nearbyPlayer = nearby.asPlayer();
+					return !((nearbyPlayer.getSiegeState() == 2) && nearbyPlayer.isRegisteredOnThisSiegeField(guard.getScriptValue()));
 				}, nearby -> guard.asAttackable().addDamageHate(nearby, 0, 999));
 			}
 			
 			synchronized (RESIDENCE_WORKING)
 			{
-				RESIDENCE_WORKING[_residenceId] = false;
+				RESIDENCE_WORKING[residenceId] = false;
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method checks if the attacker is in a siege state.<br>
+	 * It stops the {@code Npc} from hating the player if they are not registered on the current field.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -181,6 +191,13 @@ public class SiegeGuards extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles logic related to removing the NPC from specific residence maps.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the NPC was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -191,11 +208,18 @@ public class SiegeGuards extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the movement and immobilization status of the NPC.<br>
+	 * It also assigns the NPC to a specific residence guard list based on its location.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomWalking(false);
-		if ((npc.getTemplate().getBaseAttackType() != WeaponType.SWORD) && (npc.getTemplate().getBaseAttackType() != WeaponType.POLE))
+		final WeaponType baseAttackType = npc.getTemplate().getBaseAttackType();
+		if ((baseAttackType != WeaponType.SWORD) && (baseAttackType != WeaponType.POLE))
 		{
 			npc.setImmobilized(true);
 		}
@@ -218,6 +242,12 @@ public class SiegeGuards extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic after a castle siege has ended.<br>
+	 * This method stops the respawn of residence guards and removes them from the world.<br>
+	 * It clears the guard list for the specific residence associated with the castle.
+	 * @param event The {@code OnCastleSiegeFinish} event containing the siege data.
+	 */
 	@RegisterEvent(EventType.ON_CASTLE_SIEGE_FINISH)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onCastleSiegeFinish(OnCastleSiegeFinish event)
@@ -247,6 +277,11 @@ public class SiegeGuards extends Script
 		guardList.clear();
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SiegeGuards} class.<br>
+	 * It initializes a new instance of {@code SiegeGuards}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SiegeGuards();

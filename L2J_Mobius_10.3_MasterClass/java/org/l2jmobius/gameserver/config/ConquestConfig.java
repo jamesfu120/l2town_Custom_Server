@@ -26,9 +26,11 @@ import java.util.List;
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the Conquest related configurations.
+ * This class loads all the Conquest related configurations.<br>
+ * It provides access to settings used by the {@code Conquest} system.
  * @author Mobius
  */
 public class ConquestConfig
@@ -75,6 +77,11 @@ public class ConquestConfig
 	public static List<ItemHolder> CONQUEST_REWARDS_RANK_10 = new ArrayList<>();
 	public static List<ItemHolder> CONQUEST_REWARDS_RANK_PARTICIPANT = new ArrayList<>();
 	
+	/**
+	 * Loads the conquest configuration from the server files.<br>
+	 * This method populates all static variables with values from {@code Conquest.ini}.<br>
+	 * It also parses item rewards for each rank using {@code ItemHolderParser}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CONQUEST_CONFIG_FILE);
@@ -119,103 +126,26 @@ public class ConquestConfig
 		CONQUEST_PERSONAL_REWARD_MIN_POINTS = config.getInt("ConquestPersonalRewardMinPoints", 1000);
 		CONQUEST_SERVER_REWARD_MIN_POINTS = config.getInt("ConquestServerRewardMinPoints", 1);
 		CONQUEST_REWARDS_RANK_1.clear();
-		for (String s : config.getString("ConquestRewardsRank1", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_1.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_1.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank1", ""));
 		CONQUEST_REWARDS_RANK_2.clear();
-		for (String s : config.getString("ConquestRewardsRank2", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_2.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_2.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank2", ""));
 		CONQUEST_REWARDS_RANK_3.clear();
-		for (String s : config.getString("ConquestRewardsRank3", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_3.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_3.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank3", ""));
 		CONQUEST_REWARDS_RANK_4.clear();
-		for (String s : config.getString("ConquestRewardsRank4", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_4.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_4.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank4", ""));
 		CONQUEST_REWARDS_RANK_5.clear();
-		for (String s : config.getString("ConquestRewardsRank5", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_5.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_5.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank5", ""));
 		CONQUEST_REWARDS_RANK_6.clear();
-		for (String s : config.getString("ConquestRewardsRank6", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_6.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_6.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank6", ""));
 		CONQUEST_REWARDS_RANK_7.clear();
-		for (String s : config.getString("ConquestRewardsRank7", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_7.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_7.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank7", ""));
 		CONQUEST_REWARDS_RANK_8.clear();
-		for (String s : config.getString("ConquestRewardsRank8", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_8.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_8.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank8", ""));
 		CONQUEST_REWARDS_RANK_9.clear();
-		for (String s : config.getString("ConquestRewardsRank9", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_9.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_9.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank9", ""));
 		CONQUEST_REWARDS_RANK_10.clear();
-		for (String s : config.getString("ConquestRewardsRank10", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_10.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_10.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank10", ""));
 		CONQUEST_REWARDS_RANK_PARTICIPANT.clear();
-		for (String s : config.getString("ConquestRewardsRankParticipant", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_PARTICIPANT.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_PARTICIPANT.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRankParticipant", ""));
 	}
 }

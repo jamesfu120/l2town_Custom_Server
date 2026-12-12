@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * Validates the position of a {@code Player} while they are inside a vehicle.<br>
+ * This packet ensures that the character's coordinates remain consistent with the vehicle's movement.
+ */
 public class ValidateLocationInVehicle extends ServerPacket
 {
 	private final int _objectId;
@@ -33,6 +37,12 @@ public class ValidateLocationInVehicle extends ServerPacket
 	private final int _heading;
 	private final Location _pos;
 	
+	/**
+	 * Validates the position of a {@code Player} inside a vehicle.<br>
+	 * This method initializes the packet with data from the provided {@code Player}.<br>
+	 * It captures the object ID, boat ID, heading, and current position.
+	 * @param player The {@code Player} instance to validate.
+	 */
 	public ValidateLocationInVehicle(Player player)
 	{
 		_objectId = player.getObjectId();

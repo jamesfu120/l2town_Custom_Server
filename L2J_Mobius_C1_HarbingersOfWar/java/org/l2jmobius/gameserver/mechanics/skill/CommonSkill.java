@@ -23,37 +23,60 @@ package org.l2jmobius.gameserver.mechanics.skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * An Enum to hold some important references to commonly used skills
+ * This {@code Enum} provides a central location for common skill references.<br>
+ * It allows developers to easily access frequently used skills throughout the codebase.
  * @author DrHouse, Mobius
  */
 public enum CommonSkill
 {
 	FAKE_DEATH(60, 1),
-	SEAL_OF_RULER(246, 1),
-	FIREWORK(2024, 1),
-	LARGE_FIREWORK(2025, 1),
 	CREATE_DWARVEN(172, 1),
 	LUCKY(194, 1),
 	EXPERTISE(239, 1),
-	CRYSTALLIZE(248, 1);
+	SEAL_OF_RULER(246, 1),
+	CRYSTALLIZE(248, 1),
+	FIREWORK(2024, 1),
+	LARGE_FIREWORK(2025, 1),
+	NPC_ULTIMATE_DEFENSE(5044, 2);
 	
 	private final SkillHolder _holder;
 	
+	/**
+	 * Creates a new instance of {@code CommonSkill}.<br>
+	 * This constructor initializes the internal {@code SkillHolder}.
+	 * @param id The unique identifier for the skill.
+	 * @param level The level associated with the skill.
+	 */
 	CommonSkill(int id, int level)
 	{
 		_holder = new SkillHolder(id, level);
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this skill.<br>
+	 * This value is stored within the {@code SkillHolder}.
+	 * @return The {@code int} ID of the skill.
+	 */
 	public int getId()
 	{
 		return _holder.getSkillId();
 	}
 	
+	/**
+	 * Retrieves the skill level for this common skill.<br>
+	 * This value is fetched from the internal {@code SkillHolder}.
+	 * @return The integer level of the skill.
+	 */
 	public int getLevel()
 	{
 		return _holder.getSkillLevel();
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} object associated with this common skill.<br>
+	 * This method fetches the data from the internal {@code SkillHolder}.
+	 * @return the {@code Skill} instance for this entry.
+	 */
 	public Skill getSkill()
 	{
 		return _holder.getSkill();

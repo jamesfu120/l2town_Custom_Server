@@ -27,10 +27,19 @@ import org.l2jmobius.gameserver.entity.clan.Clan.RankPrivs;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of power grades to the client.<br>
+ * It is used to synchronize available pledge levels with the user interface.
+ */
 public class PledgePowerGradeList extends ServerPacket
 {
 	private final Collection<RankPrivs> _privs;
 	
+	/**
+	 * Creates a new {@code PledgePowerGradeList} packet.<br>
+	 * This constructor initializes the list of privileges.
+	 * @param privs The collection of {@code RankPrivs} to include in the packet.
+	 */
 	public PledgePowerGradeList(Collection<RankPrivs> privs)
 	{
 		_privs = privs;

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Admin game point commands.
+ * Handles administrative commands related to game points.<br>
+ * This class allows administrators to manage and modify player currency or points via chat commands.
  * @author Mobius
  */
 public class AdminGamePoints implements IAdminCommandHandler
@@ -41,6 +42,13 @@ public class AdminGamePoints implements IAdminCommandHandler
 		"admin_subtract_game_points"
 	};
 	
+	/**
+	 * Processes admin commands related to game points.<br>
+	 * This method handles adding, setting, subtracting, and counting points.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -61,10 +69,11 @@ public class AdminGamePoints implements IAdminCommandHandler
 		}
 		else if (command.equals("admin_count_game_points"))
 		{
-			if ((activeChar.getTarget() != null) && activeChar.getTarget().isPlayer())
+			final WorldObject target = activeChar.getTarget();
+			if ((target != null) && target.isPlayer())
 			{
-				final Player target = activeChar.getTarget().asPlayer();
-				activeChar.sendMessage(target.getName() + " has a total of " + target.getGamePoints() + " game points.");
+				final Player playerTarget = target.asPlayer();
+				activeChar.sendMessage(playerTarget.getName() + " has a total of " + playerTarget.getGamePoints() + " game points.");
 			}
 			else
 			{
@@ -111,6 +120,12 @@ public class AdminGamePoints implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Opens the game points management menu for a specific player.<br>
+	 * This method sends an {@code NpcHtmlMessage} to the target character.<br>
+	 * The message loads the HTML file from the admin directory.
+	 * @param activeChar The {@code Player} who will view the menu.
+	 */
 	private void openGamePointsMenu(Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -118,6 +133,14 @@ public class AdminGamePoints implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Adds game points to the target player.<br>
+	 * Validates that the target is a {@code Player}.<br>
+	 * Checks if the provided {@code value} is a positive number.
+	 * @param admin The {@code Player} executing the command.
+	 * @param value The amount of points to add as a {@code String}.
+	 * @return {@code true} if the operation succeeded, otherwise {@code false}.
+	 */
 	private boolean addGamePoints(Player admin, String value)
 	{
 		final WorldObject target = admin.getTarget();
@@ -149,11 +172,20 @@ public class AdminGamePoints implements IAdminCommandHandler
 			player.setGamePoints(currentPoints + points);
 		}
 		
-		admin.sendMessage("Added " + points + " game points to " + player.getName() + ".");
-		admin.sendMessage(player.getName() + " has now a total of " + player.getGamePoints() + " game points.");
+		final String name = player.getName();
+		admin.sendMessage("Added " + points + " game points to " + name + ".");
+		admin.sendMessage(name + " has now a total of " + player.getGamePoints() + " game points.");
 		return true;
 	}
 	
+	/**
+	 * Sets the game points for the target player.<br>
+	 * This method updates the point total to the specified value.<br>
+	 * It returns {@code false} if the target is not a {@code Player}.
+	 * @param admin The {@code Player} who is executing the command.
+	 * @param value The new game point amount as a {@code String}.
+	 * @return {@code true} if the points were updated successfully, otherwise {@code false}.
+	 */
 	private boolean setGamePoints(Player admin, String value)
 	{
 		final WorldObject target = admin.getTarget();
@@ -180,6 +212,15 @@ public class AdminGamePoints implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Subtracts a specific amount of game points from the target player.<br>
+	 * Validates that the target is a {@code Player}.<br>
+	 * Ensures the point value is greater than {@code 0}.<br>
+	 * Sets points to {@code 0} if the subtraction exceeds the current balance.
+	 * @param admin The {@code Player} who is executing the command.
+	 * @param value The amount of points to remove as a {@code String}.
+	 * @return {@code true} if the operation succeeded, or {@code false} otherwise.
+	 */
 	private boolean subtractGamePoints(Player admin, String value)
 	{
 		final WorldObject target = admin.getTarget();
@@ -215,6 +256,11 @@ public class AdminGamePoints implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin game point commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

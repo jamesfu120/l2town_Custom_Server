@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.config.custom.MultilingualSupportConfig;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of localized NPC names from XML files.<br>
+ * It allows for multilingual support by mapping unique identifiers to specific translated strings.
  * @author Mobius
  */
 public class NpcNameLocalisationData implements IXmlReader
@@ -42,11 +44,21 @@ public class NpcNameLocalisationData implements IXmlReader
 	private static final Map<String, Map<Integer, String[]>> NPC_NAME_LOCALISATIONS = new ConcurrentHashMap<>();
 	private static String _lang;
 	
+	/**
+	 * Default constructor for the {@code NpcNameLocalisationData} class.<br>
+	 * This constructor initializes the data by calling the {@code load()} method.
+	 */
 	protected NpcNameLocalisationData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the NPC name localisation data from XML files.<br>
+	 * This method clears existing data before reading new values.<br>
+	 * It checks if multilingual support is enabled in {@code MultilingualSupportConfig}.<br>
+	 * Files are loaded for every language defined in {@code MultilingualSupportConfig.MULTILANG_ALLOWED}.
+	 */
 	@Override
 	public void load()
 	{
@@ -78,6 +90,12 @@ public class NpcNameLocalisationData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load NPC name localisations.<br>
+	 * This method reads data from the XML file and stores it in a map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -93,10 +111,11 @@ public class NpcNameLocalisationData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the localization data for a specified NPC in a given language.
-	 * @param lang the language code for localization (e.g., "en", "fr").
-	 * @param id the unique identifier of the NPC.
-	 * @return a {@code String[]} array containing the NPC's name and title, or {@code null} if the localization data does not exist for the given language and ID.
+	 * Retrieves the localized name array for a specific NPC.<br>
+	 * It looks up the data based on the provided language and ID.
+	 * @param lang The language code to use for the lookup.
+	 * @param id The unique identifier of the NPC.
+	 * @return An array of strings containing the names, or {@code null} if not found.
 	 */
 	public String[] getLocalisation(String lang, int id)
 	{
@@ -110,9 +129,10 @@ public class NpcNameLocalisationData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if localization data exists for a specified NPC ID across all available languages.
-	 * @param id the unique identifier of the NPC.
-	 * @return {@code true} if localization data exists for the specified NPC ID in any language, {@code false} otherwise.
+	 * Checks if a specific NPC has any localization data available.<br>
+	 * It searches through all loaded languages for the given {@code id}.
+	 * @param id The unique identifier of the NPC to check.
+	 * @return {@code true} if the ID exists in any language, {@code false} otherwise.
 	 */
 	public boolean hasLocalisation(int id)
 	{
@@ -127,6 +147,11 @@ public class NpcNameLocalisationData implements IXmlReader
 		return false;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code NpcNameLocalisationData}.<br>
+	 * Use this method to retrieve the global data holder for NPC name localisations.
+	 * @return The single instance of {@code NpcNameLocalisationData}.
+	 */
 	public static NpcNameLocalisationData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

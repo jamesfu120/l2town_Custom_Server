@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} enters an {@code Instance}.<br>
+ * It holds the necessary data for handling logic related to instance entry.
  * @author malyelfik
  */
 public class OnInstanceEnter implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnInstanceEnter implements IBaseEvent
 	private final Player _player;
 	private final Instance _instance;
 	
+	/**
+	 * This constructor initializes the event with a specific player and instance.<br>
+	 * It is used when a {@code Player} enters an {@code Instance}.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} that was entered.
+	 */
 	public OnInstanceEnter(Player player, Instance instance)
 	{
 		_player = player;
 		_instance = instance;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who entered the instance.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Instance} associated with this event.<br>
+	 * This method returns the specific world instance where the action occurred.
+	 * @return The {@code Instance} object.
+	 */
 	public Instance getInstanceWorld()
 	{
 		return _instance;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with entering an instance.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

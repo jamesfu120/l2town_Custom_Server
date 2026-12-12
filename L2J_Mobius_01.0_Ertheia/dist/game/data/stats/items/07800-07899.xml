@@ -1090,7 +1090,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">37</stat>
@@ -1115,7 +1115,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1140,7 +1140,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1165,7 +1165,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1189,7 +1189,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">119</stat>
@@ -1211,7 +1211,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">24</stat>
@@ -1233,7 +1233,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">24</stat>
@@ -1258,7 +1258,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1284,7 +1284,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1309,7 +1309,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>

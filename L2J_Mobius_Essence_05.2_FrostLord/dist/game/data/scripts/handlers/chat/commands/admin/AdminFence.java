@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.html.styles.ButtonsStyle;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the admin command for managing {@code Fence} objects in the game world.<br>
+ * This class allows administrators to interact with fences and modify their states.
  * @author Sahar, Nik64
  */
 public class AdminFence implements IAdminCommandHandler
@@ -49,6 +51,14 @@ public class AdminFence implements IAdminCommandHandler
 		"admin_gofence"
 	};
 	
+	/**
+	 * Processes administrative commands related to fences.<br>
+	 * This method handles adding, removing, listing, and teleporting to fences.<br>
+	 * It validates the input parameters before executing the requested action.
+	 * @param command The full command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -90,9 +100,10 @@ public class AdminFence implements IAdminCommandHandler
 				{
 					final int objId = Integer.parseInt(st.nextToken());
 					final int fenceTypeOrdinal = Integer.parseInt(st.nextToken());
-					if ((fenceTypeOrdinal < 0) || (fenceTypeOrdinal >= FenceState.values().length))
+					final FenceState[] states = FenceState.values();
+					if ((fenceTypeOrdinal < 0) || (fenceTypeOrdinal >= states.length))
 					{
-						activeChar.sendSysMessage("Specified FenceType is out of range. Only 0-" + (FenceState.values().length - 1) + " are permitted.");
+						activeChar.sendSysMessage("Specified FenceType is out of range. Only 0-" + (states.length - 1) + " are permitted.");
 					}
 					else
 					{
@@ -100,7 +111,7 @@ public class AdminFence implements IAdminCommandHandler
 						if (obj instanceof Fence)
 						{
 							final Fence fence = (Fence) obj;
-							final FenceState state = FenceState.values()[fenceTypeOrdinal];
+							final FenceState state = states[fenceTypeOrdinal];
 							fence.setState(state);
 							activeChar.sendSysMessage("Fence " + fence.getName() + "[" + fence.getId() + "]'s state has been changed to " + state.toString());
 						}
@@ -173,40 +184,53 @@ public class AdminFence implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Sends the HTML page for fence management to a player.<br>
+	 * This method builds the table of fences and sends it as an {@code NpcHtmlMessage}.
+	 * @param activeChar The {@code Player} who will receive the HTML message.
+	 * @param page The specific page number to display from the list.
+	 */
 	private void sendHtml(Player activeChar, int page)
 	{
 		final PageResult result = PageBuilder.newBuilder(FenceData.getInstance().getFences().values(), 10, "bypass -h admin_listfence").currentPage(page).style(ButtonsStyle.INSTANCE).bodyHandler((pages, fence, sb) ->
 		{
 			sb.append("<tr><td>");
-			sb.append(fence.getName() == null ? fence.getId() : fence.getName());
+			final String fenceName = fence.getName();
+			final int fenceId = fence.getId();
+			sb.append(fenceName == null ? fenceId : fenceName);
 			sb.append("</td><td>");
 			sb.append("<button value=\"Go\" action=\"bypass -h admin_gofence ");
-			sb.append(fence.getId());
+			sb.append(fenceId);
 			sb.append("\" width=30 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 			sb.append("</td><td>");
 			sb.append("<button value=\"Hide\" action=\"bypass -h admin_setfencestate ");
-			sb.append(fence.getId());
+			sb.append(fenceId);
 			sb.append(" 0");
 			sb.append("\" width=30 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 			sb.append("</td><td>");
 			sb.append("<button value=\"Off\" action=\"bypass -h admin_setfencestate ");
-			sb.append(fence.getId());
+			sb.append(fenceId);
 			sb.append(" 1");
 			sb.append("\" width=30 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 			sb.append("</td><td>");
 			sb.append("<button value=\"On\" action=\"bypass -h admin_setfencestate ");
-			sb.append(fence.getId());
+			sb.append(fenceId);
 			sb.append(" 2");
 			sb.append("\" width=30 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 			sb.append("</td><td>");
 			sb.append("<button value=\"X\" action=\"bypass -h admin_removefence ");
-			sb.append(fence.getId());
+			sb.append(fenceId);
 			sb.append("\" width=30 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">");
 			sb.append("</td></tr>");
 		}).build();

@@ -33,10 +33,12 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
+import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Grand Boss manager.
+ * Manages the lifecycle and state of {@code GrandBoss} entities.<br>
+ * This class handles the spawning, tracking, and data management for all grand bosses in the game world.
  * @author DaRkRaGe, Emperorc
  */
 public class GrandBossManager
@@ -53,11 +55,21 @@ public class GrandBossManager
 	
 	private final Map<Integer, Integer> _bossStatus = new HashMap<>();
 	
+	/**
+	 * Initializes the {@code GrandBossManager}.<br>
+	 * This constructor calls the internal {@code init()} method.<br>
+	 * It prepares the manager for use by loading necessary data.
+	 */
 	protected GrandBossManager()
 	{
 		init();
 	}
 	
+	/**
+	 * Initializes the manager by loading data from the database.<br>
+	 * It populates the internal maps with boss information for faster access.<br>
+	 * This method also schedules a periodic task to save data every 5 minutes.
+	 */
 	private void init()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -68,7 +80,8 @@ public class GrandBossManager
 			while (rs.next())
 			{
 				final int bossId = rs.getInt("boss_id");
-				if (NpcData.getInstance().getTemplate(bossId) != null)
+				final NpcTemplate template = NpcData.getInstance().getTemplate(bossId);
+				if (template != null)
 				{
 					final StatSet info = new StatSet();
 					info.set("loc_x", rs.getInt("loc_x"));
@@ -81,10 +94,11 @@ public class GrandBossManager
 					final int status = rs.getInt("status");
 					_bossStatus.put(bossId, status);
 					_storedInfo.put(bossId, info);
-					LOGGER.info(getClass().getSimpleName() + ": " + NpcData.getInstance().getTemplate(bossId).getName() + "(" + bossId + ") status is " + status);
+					final String name = template.getName();
+					LOGGER.info(getClass().getSimpleName() + ": " + name + "(" + bossId + ") status is " + status);
 					if (status > 0)
 					{
-						LOGGER.info(getClass().getSimpleName() + ": Next spawn date of " + NpcData.getInstance().getTemplate(bossId).getName() + " is " + new Date(info.getLong("respawn_time")));
+						LOGGER.info(getClass().getSimpleName() + ": Next spawn date of " + name + " is " + new Date(info.getLong("respawn_time")));
 					}
 				}
 				else
@@ -107,6 +121,12 @@ public class GrandBossManager
 		ThreadPool.scheduleAtFixedRate(this::storeMe, 5 * 60 * 1000, 5 * 60 * 1000);
 	}
 	
+	/**
+	 * Retrieves the current status of a specific boss.<br>
+	 * This method looks up the value in the internal status map.
+	 * @param bossId The unique identifier for the boss.
+	 * @return The integer status associated with the given {@code bossId}, or -1 if it does not exist.
+	 */
 	public int getStatus(int bossId)
 	{
 		if (!_bossStatus.containsKey(bossId))
@@ -117,6 +137,12 @@ public class GrandBossManager
 		return _bossStatus.get(bossId);
 	}
 	
+	/**
+	 * Updates the current status of a specific grand boss.<br>
+	 * This method saves the new value to the internal map and the database.
+	 * @param bossId The unique identifier for the boss.
+	 * @param status The new status value to assign.
+	 */
 	public void setStatus(int bossId, int status)
 	{
 		_bossStatus.put(bossId, status);
@@ -125,8 +151,10 @@ public class GrandBossManager
 	}
 	
 	/**
-	 * Adds a GrandBoss to the list of bosses.
-	 * @param boss
+	 * Adds a new {@code GrandBoss} to the manager.<br>
+	 * This method updates the internal map of active bosses.<br>
+	 * It checks if the provided {@code boss} is not {@code null}.
+	 * @param boss The {@code GrandBoss} instance to add.
 	 */
 	public void addBoss(GrandBoss boss)
 	{
@@ -136,22 +164,50 @@ public class GrandBossManager
 		}
 	}
 	
+	/**
+	 * Retrieves a {@code GrandBoss} object based on its unique ID.<br>
+	 * This method looks up the boss in the internal manager map.<br>
+	 * It returns {@code null} if no boss is found for the given ID.
+	 * @param bossId The unique identifier of the boss to retrieve.
+	 * @return The {@code GrandBoss} instance, or {@code null} if not found.
+	 */
 	public GrandBoss getBoss(int bossId)
 	{
 		return _bosses.get(bossId);
 	}
 	
+	/**
+	 * Retrieves the {@code StatSet} for a specific boss.<br>
+	 * This method looks up the data using the provided {@code bossId}.<br>
+	 * It returns {@code null} if no stats are found.
+	 * @param bossId The unique identifier of the boss.
+	 * @return The {@code StatSet} associated with the boss, or {@code null}.
+	 */
 	public StatSet getStatSet(int bossId)
 	{
 		return _storedInfo.get(bossId);
 	}
 	
+	/**
+	 * Updates the statistics for a specific boss.<br>
+	 * This method saves the {@code StatSet} data to the internal map.<br>
+	 * It also triggers a database update for the provided {@code bossId}.
+	 * @param bossId The unique identifier of the boss.
+	 * @param info The new {@code StatSet} information to apply.
+	 */
 	public void setStatSet(int bossId, StatSet info)
 	{
 		_storedInfo.put(bossId, info);
 		updateDb(bossId, false);
 	}
 	
+	/**
+	 * Saves the current state of all grand bosses to the database.<br>
+	 * This method iterates through {@code _storedInfo} and updates their coordinates, health, and status.<br>
+	 * It returns {@code true} if the operation succeeds.<br>
+	 * It returns {@code false} if a {@code SQLException} occurs during the process.
+	 * @return {@code true} if the data was saved successfully; {@code false} otherwise.
+	 */
 	public boolean storeMe()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -206,6 +262,12 @@ public class GrandBossManager
 		return true;
 	}
 	
+	/**
+	 * Updates the boss information in the database.<br>
+	 * It saves coordinates and stats unless only the status is requested.
+	 * @param bossId The unique identifier of the boss to update.
+	 * @param statusOnly If {@code true}, only the status field will be updated.
+	 */
 	private void updateDb(int bossId, boolean statusOnly)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -253,7 +315,9 @@ public class GrandBossManager
 	}
 	
 	/**
-	 * Saves all Grand Boss info and then clears all info from memory, including all schedules.
+	 * Performs a cleanup of the manager's internal data.<br>
+	 * This method calls {@code storeMe()} to save current progress.<br>
+	 * It then clears all entries from the {@code _bosses}, {@code _storedInfo}, and {@code _bossStatus} maps.
 	 */
 	public void cleanUp()
 	{
@@ -265,8 +329,9 @@ public class GrandBossManager
 	}
 	
 	/**
-	 * Gets the single instance of {@code GrandBossManager}.
-	 * @return single instance of {@code GrandBossManager}
+	 * Retrieves the singleton instance of the {@code GrandBossManager}.<br>
+	 * Use this method to access the global manager for all grand boss logic.
+	 * @return The active {@code GrandBossManager} instance.
 	 */
 	public static GrandBossManager getInstance()
 	{

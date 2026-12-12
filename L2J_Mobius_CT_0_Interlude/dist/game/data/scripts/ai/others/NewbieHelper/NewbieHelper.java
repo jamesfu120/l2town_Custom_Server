@@ -26,10 +26,14 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 import quests.Q00255_Tutorial.Q00255_Tutorial;
 
 /**
+ * This class provides assistance to new players by managing tutorial-related logic.<br>
+ * It handles specific interactions for the {@code Q00255_Tutorial} quest.<br>
+ * The {@code NewbieHelper} ensures that beginners can navigate early game content smoothly.
  * @author Mobius
  */
 public class NewbieHelper extends Script
@@ -40,6 +44,11 @@ public class NewbieHelper extends Script
 	private static final int SCROLL = 8594;
 	private static final int SCROLL_REWARD_CHANCE = 100; // 0 to disable.
 	
+	/**
+	 * Initializes the {@code NewbieHelper} script.<br>
+	 * This constructor registers the starting NPCs and their talk IDs.<br>
+	 * It also sets up the first talk IDs for new players.
+	 */
 	public NewbieHelper()
 	{
 		addStartNpc(30598, 30599, 30600, 30601, 30602);
@@ -47,6 +56,15 @@ public class NewbieHelper extends Script
 		addFirstTalkId(30598, 30599, 30600, 30601, 30602);
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is eligible for the tutorial rewards.<br>
+	 * It grants items and updates the quest state based on the player's class.<br>
+	 * Finally, it opens the chat window for the player.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -77,6 +95,45 @@ public class NewbieHelper extends Script
 		return null;
 	}
 	
+	/**
+	 * Gives advice only to novices of the guide's own race, a class change is recognized even after de-leveling.
+	 * @param event The bypass event.
+	 * @param npc The guide.
+	 * @param player The {@code Player} asking for advice.
+	 * @return The refusal page, or {@code null} once the advice page is sent.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		if (!event.equals("advice") || (npc == null))
+		{
+			return null;
+		}
+		
+		final int npcId = npc.getId();
+		if (player.getRace() != npc.getRace())
+		{
+			return npcId + "-003.htm";
+		}
+		
+		if ((player.getLevel() > 20) || (player.getPlayerClass().level() != 0))
+		{
+			return npcId + "-002.htm";
+		}
+		
+		final int objectId = npc.getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
+		html.setFile(player, "data/html/default/" + npcId + "-1.htm");
+		html.replace("%objectId%", String.valueOf(objectId));
+		player.sendPacket(html);
+		return null;
+	}
+	
+	/**
+	 * This is the main entry point for the {@code NewbieHelper} class.<br>
+	 * It initializes a new instance of the helper script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new NewbieHelper();

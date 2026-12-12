@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the user interface information for the {@code ExMagicLamp} to the client.<br>
+ * It contains data required to display the magic lamp's game information UI.
  * @author L2CCCP
  */
 public class ExMagicLampGameInfoUI extends ServerPacket
@@ -40,6 +42,13 @@ public class ExMagicLampGameInfoUI extends ServerPacket
 	private final byte _mode;
 	private final int _count;
 	
+	/**
+	 * Creates a new {@code ExMagicLampGameInfoUI} packet.<br>
+	 * This packet sends information about the magic lamp to the client.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param mode The game mode for the magic lamp.
+	 * @param count The number of items or attempts associated with the lamp.
+	 */
 	public ExMagicLampGameInfoUI(Player player, byte mode, int count)
 	{
 		_player = player;

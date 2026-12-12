@@ -26,8 +26,7 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Represents a conditional rule used by the quest scripting system.<br>
- * Binds a boolean condition evaluated against a player instance with an HTML dialog response associated with that condition.
+ * Binds a player predicate to an HTML quest dialog response.
  * @author Galagard
  */
 public class QuestCondition
@@ -36,9 +35,9 @@ public class QuestCondition
 	private final String _html;
 	
 	/**
-	 * Creates a QuestCondition with an HTML dialog that applies regardless of which NPC triggered the condition.
-	 * @param condition a predicate that evaluates against a player instance
-	 * @param html a single HTML dialog string
+	 * Binds a player-state predicate to an HTML response.
+	 * @param condition The {@code Predicate} evaluated against a {@code Player}.
+	 * @param html The HTML shown when the condition is met.
 	 */
 	public QuestCondition(Predicate<Player> condition, String html)
 	{
@@ -47,9 +46,9 @@ public class QuestCondition
 	}
 	
 	/**
-	 * Evaluates the condition against the given player.
-	 * @param player a player instance
-	 * @return true if the player satisfies the condition, false otherwise
+	 * Evaluates the bound condition against the given player.
+	 * @param player The {@code Player} to test.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
 	 */
 	public boolean test(Player player)
 	{
@@ -57,9 +56,9 @@ public class QuestCondition
 	}
 	
 	/**
-	 * Retrieves the HTML dialog associated with the given NPC.
-	 * @param npc an NPC instance
-	 * @return HTML dialog string or null
+	 * Retrieves the HTML associated with this condition.
+	 * @param npc The {@code Npc} that triggered the condition.
+	 * @return The HTML as a {@code String}.
 	 */
 	public String getHtml(Npc npc)
 	{

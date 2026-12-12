@@ -21,9 +21,9 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Dialog with input field<br>
- * type 0 = char name (Selection screen)<br>
- * type 1 = clan name
+ * This packet sends a dialog containing an input field to the client.<br>
+ * It is used for changing either a character name or a clan name.<br>
+ * The type {@code 0} represents a character name change, while type {@code 1} represents a clan name change.
  * @author JIV
  */
 public class ExNeedToChangeName extends ServerPacket
@@ -32,6 +32,13 @@ public class ExNeedToChangeName extends ServerPacket
 	private final int _subType;
 	private final String _name;
 	
+	/**
+	 * Creates a new {@code ExNeedToChangeName} packet.<br>
+	 * This packet is used to display a dialog for changing names.
+	 * @param type The category of the name being changed.
+	 * @param subType The specific subtype of the name.
+	 * @param name The current name value associated with this request.
+	 */
 	public ExNeedToChangeName(int type, int subType, String name)
 	{
 		_type = type;

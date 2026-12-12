@@ -23,11 +23,9 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Requests an account password change at the login server.
- * <ul>
- * <li>Opcode: 0x0B.</li>
- * <li>Payload: account (String), character (String), oldPass (String), newPass (String).</li>
- * </ul>
+ * Sends a request to the login server to change an account password.<br>
+ * This packet handles the transition from {@code oldPass} to {@code newPass}.<br>
+ * It uses opcode {@code 0x0B} and requires the account and character identifiers.
  * @author BazookaRpm
  */
 public class ChangePassword extends SimpleWritablePacket
@@ -42,10 +40,13 @@ public class ChangePassword extends SimpleWritablePacket
 	private final String _newPass;
 	
 	/**
-	 * @param accountName account
-	 * @param characterName character
-	 * @param oldPass old password
-	 * @param newPass new password
+	 * Creates a new {@code ChangePassword} packet.<br>
+	 * This method handles the password update request for a specific account.<br>
+	 * It ensures that all input strings are not {@code null}.
+	 * @param accountName The name of the user account.
+	 * @param characterName The name of the character.
+	 * @param oldPass The current password.
+	 * @param newPass The new password to be set.
 	 */
 	public ChangePassword(String accountName, String characterName, String oldPass, String newPass)
 	{
@@ -56,7 +57,8 @@ public class ChangePassword extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode and all string fields.
+	 * Writes the packet data to the output stream.<br>
+	 * This method serializes the opcode and all required fields.
 	 */
 	@Override
 	public void write()

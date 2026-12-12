@@ -19,7 +19,7 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -29,36 +29,66 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Physical soul damage effect implementation.
+ * This class handles the application of physical soul damage to a target.<br>
+ * It uses an initial formula derived from {@code PhysicalDamage}.
  * @author Adry_85
  */
 public class PhysicalSoulDamage extends AbstractEffect
 {
-	public PhysicalSoulDamage(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public PhysicalSoulDamage(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} fails to evade the attack from the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcPhysicalSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the initial logic when this effect starts.<br>
+	 * It calculates damage based on physical stats and soul consumption.<br>
+	 * The method also handles fake death states and suicide attacks.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isAlikeDead())
 		{
@@ -90,10 +120,11 @@ public class PhysicalSoulDamage extends AbstractEffect
 		}
 		
 		damage = (int) Formulas.calcPhysDam(effector, effected, skill, shld, false, ss);
-		if ((skill.getMaxSoulConsumeCount() > 0) && effector.isPlayer())
+		final int maxSoulConsumeCount = skill.getMaxSoulConsumeCount();
+		if ((maxSoulConsumeCount > 0) && effector.isPlayer())
 		{
 			// Souls Formula (each soul increase +4.8%).
-			final int chargedSouls = (effector.asPlayer().getChargedSouls() <= skill.getMaxSoulConsumeCount()) ? effector.asPlayer().getChargedSouls() : skill.getMaxSoulConsumeCount();
+			final int chargedSouls = (effector.asPlayer().getChargedSouls() <= maxSoulConsumeCount) ? effector.asPlayer().getChargedSouls() : maxSoulConsumeCount;
 			damage *= 1 + (chargedSouls * 0.048);
 		}
 		

@@ -27,12 +27,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to display the location sharing user interface to a client.<br>
+ * It handles the visual representation of shared locations within the game world.
  * @author Norvox
  */
 public class ExShowSharingLocationUi extends ServerPacket
 {
 	public static final ExShowSharingLocationUi STATIC_PACKET = new ExShowSharingLocationUi();
 	
+	/**
+	 * Creates a new instance of the {@code ExShowSharingLocationUi} packet.<br>
+	 * This packet is used to display sharing location information to the client.
+	 */
 	public ExShowSharingLocationUi()
 	{
 	}

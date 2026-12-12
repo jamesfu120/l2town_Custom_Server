@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Damage Over Time effect implementation.
+ * Handles the application of mana damage over time to a target.<br>
+ * This {@code ManaDamOverTime} class manages how mana is depleted continuously during an active effect.
  */
 public class ManaDamOverTime extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code ManaDamOverTime} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the damage power and the number of ticks.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public ManaDamOverTime(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -45,6 +52,17 @@ public class ManaDamOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method handles the periodic mana damage logic for this effect.<br>
+	 * It checks if the target is alive before applying damage.<br>
+	 * If a toggle skill lacks enough mana, it sends a notification and stops.<br>
+	 * Otherwise, it reduces the target's current mana.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the action.
+	 * @return {@code true} if the skill is a toggle and continues, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

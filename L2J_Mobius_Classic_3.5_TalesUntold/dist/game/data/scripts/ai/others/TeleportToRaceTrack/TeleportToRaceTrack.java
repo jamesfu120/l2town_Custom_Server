@@ -22,6 +22,7 @@ package ai.others.TeleportToRaceTrack;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -29,7 +30,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Monster Derby Track teleport AI.
+ * This class handles the teleportation logic for monsters on the Derby Track.<br>
+ * It ensures that entities are moved to the correct positions within the race track area.
  * @author Mobius
  */
 public class TeleportToRaceTrack extends Script
@@ -57,20 +59,36 @@ public class TeleportToRaceTrack extends Script
 	// Other
 	private static final String MONSTER_RETURN = "MONSTER_RETURN";
 	
+	/**
+	 * Private constructor for the {@code TeleportToRaceTrack} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It prevents external instantiation of this script.
+	 */
 	private TeleportToRaceTrack()
 	{
 		addStartNpc(RACE_MANAGER);
-		addStartNpc(TELEPORTER_LOCATIONS.keySet());
+		final Set<Integer> teleporterLocations = TELEPORTER_LOCATIONS.keySet();
+		addStartNpc(teleporterLocations);
 		addTalkId(RACE_MANAGER);
-		addTalkId(TELEPORTER_LOCATIONS.keySet());
+		addTalkId(teleporterLocations);
 	}
 	
+	/**
+	 * Handles specific events for the teleportation logic.<br>
+	 * This method processes the {@code TELEPORT} event to move players between locations.<br>
+	 * It checks if the {@code Npc} is a race manager to determine the destination.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity who will be teleported.
+	 * @return A {@code null} value if the event was handled, otherwise the result from the super class.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("TELEPORT"))
 		{
-			if (npc.getId() == RACE_MANAGER)
+			final int npcId = npc.getId();
+			if (npcId == RACE_MANAGER)
 			{
 				final int returnId = player.getVariables().getInt(MONSTER_RETURN, -1);
 				if (returnId > 30000)
@@ -86,15 +104,20 @@ public class TeleportToRaceTrack extends Script
 			else
 			{
 				player.teleToLocation(RACE_TRACK_TELEPORT);
-				player.getVariables().set(MONSTER_RETURN, npc.getId());
+				player.getVariables().set(MONSTER_RETURN, npcId);
 			}
 			
 			return null;
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TeleportToRaceTrack} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TeleportToRaceTrack();

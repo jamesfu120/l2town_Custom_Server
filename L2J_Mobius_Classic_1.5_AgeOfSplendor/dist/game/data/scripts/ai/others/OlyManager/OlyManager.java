@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadMatchList;
 
 /**
- * Olympiad Manager AI.
+ * Manages the artificial intelligence for Olympiad-related events.<br>
+ * This class handles specific logic and behaviors for {@code Olympiad} competitions.
  * @author St3eT
  */
 public class OlyManager extends Script implements IBypassHandler
@@ -58,6 +59,11 @@ public class OlyManager extends Script implements IBypassHandler
 		"arenachange"
 	};
 	
+	/**
+	 * Private constructor for the {@code OlyManager} class.<br>
+	 * This constructor initializes the manager if olympiads are enabled.<br>
+	 * It registers the necessary NPCs and bypass handlers.
+	 */
 	private OlyManager()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -69,6 +75,15 @@ public class OlyManager extends Script implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Handles various events for the Olympiad Manager script.<br>
+	 * It processes requests like registration, point calculation, and rank display.<br>
+	 * The method returns HTML text to be displayed to the player based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the manager.
+	 * @return A {@code String} containing the HTML response.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -258,6 +273,13 @@ public class OlyManager extends Script implements IBypassHandler
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Player} is noble and whether they have a cursed weapon equipped.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -274,6 +296,15 @@ public class OlyManager extends Script implements IBypassHandler
 		return htmltext;
 	}
 	
+	/**
+	 * Handles bypass commands for the Olympiad manager.<br>
+	 * This method processes requests to list matches or enter observer mode.<br>
+	 * It validates player proximity and registration status before executing actions.
+	 * @param command The raw command string sent by the player.
+	 * @param player The {@code Player} instance sending the command.
+	 * @param bypassOrigin The {@code Creature} that triggered the bypass.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature bypassOrigin)
 	{
@@ -290,7 +321,7 @@ public class OlyManager extends Script implements IBypassHandler
 				
 				player.sendPacket(new ExOlympiadMatchList());
 			}
-			else if ((olymanager == null) || (olymanager.getId() != MANAGER) || (!player.inObserverMode() && !player.isInsideRadius2D(olymanager, 300)))
+			else if ((olymanager == null) || (olymanager.getId() != MANAGER) || (!player.getObserverMode().isActive() && !player.isInsideRadius2D(olymanager, 300)))
 			{
 				return false;
 			}
@@ -323,7 +354,7 @@ public class OlyManager extends Script implements IBypassHandler
 					}
 					
 					final Location loc = spectatorSpawns.get(getRandom(spectatorSpawns.size()));
-					player.enterOlympiadObserverMode(loc, arenaId);
+					player.getObserverMode().enterOlympiad(loc, arenaId);
 				}
 			}
 			
@@ -337,12 +368,22 @@ public class OlyManager extends Script implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid bypasses for this manager.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return BYPASSES;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code OlyManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new OlyManager();

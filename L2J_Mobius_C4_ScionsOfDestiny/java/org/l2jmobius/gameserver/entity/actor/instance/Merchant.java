@@ -31,15 +31,18 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.BuyList;
 
 /**
- * @version $Revision: 1.10.4.9 $ $Date: 2005/04/11 10:06:08 $
+ * Represents a merchant NPC that allows players to trade items.<br>
+ * This class handles the logic for buying and selling products from a {@code ProductList}.
  */
 public class Merchant extends Folk
 {
 	private MerchantPriceConfig _mpc;
 	
 	/**
-	 * Creates a merchant,
-	 * @param template the merchant NPC template
+	 * Creates a new {@code Merchant} instance.<br>
+	 * This constructor initializes the merchant using a provided template.<br>
+	 * It also sets the {@code InstanceType} to {@code Merchant}.
+	 * @param template The {@code NpcTemplate} used to create this merchant.
 	 */
 	public Merchant(NpcTemplate template)
 	{
@@ -47,6 +50,11 @@ public class Merchant extends Folk
 		setInstanceType(InstanceType.Merchant);
 	}
 	
+	/**
+	 * This method is called when the merchant entity is first created in the world.<br>
+	 * It initializes the {@code _mpc} field using the {@code MerchantPriceConfigTable}.<br>
+	 * It also calls the parent {@code onSpawn()} method.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -54,6 +62,13 @@ public class Merchant extends Folk
 		_mpc = MerchantPriceConfigTable.getInstance().getMerchantPriceConfig(this);
 	}
 	
+	/**
+	 * Retrieves the file path for a merchant HTML template.<br>
+	 * It constructs a path based on the NPC ID and an optional value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{
@@ -71,18 +86,35 @@ public class Merchant extends Folk
 	}
 	
 	/**
-	 * @return Returns the mpc.
+	 * Retrieves the merchant price configuration.<br>
+	 * This method returns the {@code MerchantPriceConfig} associated with this merchant.
+	 * @return the {@code MerchantPriceConfig} object.
 	 */
 	public MerchantPriceConfig getMpc()
 	{
 		return _mpc;
 	}
 	
+	/**
+	 * Opens the purchase window for a specific {@code Player}.<br>
+	 * This method displays the items available for sale.<br>
+	 * It uses the provided {@code value} to determine which list to show.
+	 * @param player The {@code Player} who will see the window.
+	 * @param value The ID used to identify the specific buy list.
+	 */
 	public void showBuyWindow(Player player, int value)
 	{
 		showBuyWindow(player, value, true);
 	}
 	
+	/**
+	 * Opens the purchase window for a specific {@code Player}.<br>
+	 * This method retrieves the correct list based on the provided {@code value}.<br>
+	 * It also handles whether a tax rate should be applied to the transaction.
+	 * @param player The {@code Player} who will view the window.
+	 * @param value The unique identifier for the buy list.
+	 * @param applyTax Set to {@code true} to include taxes, or {@code false} to ignore them.
+	 */
 	public void showBuyWindow(Player player, int value, boolean applyTax)
 	{
 		final BuyListHolder buyList = BuyListData.getInstance().getBuyList(value);
@@ -93,9 +125,10 @@ public class Merchant extends Folk
 			return;
 		}
 		
-		if (!buyList.isNpcAllowed(getId()))
+		final int id = getId();
+		if (!buyList.isNpcAllowed(id))
 		{
-			LOGGER.warning("Npc not allowed in BuyList! BuyListId:" + value + " NpcId:" + getId());
+			LOGGER.warning("Npc not allowed in BuyList! BuyListId:" + value + " NpcId:" + id);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}

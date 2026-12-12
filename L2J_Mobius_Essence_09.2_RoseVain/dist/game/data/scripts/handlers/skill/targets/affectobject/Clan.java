@@ -22,10 +22,20 @@ import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 
 /**
+ * Handles skill effects that target a {@code Clan} object.<br>
+ * This class processes interactions between skills and clan-specific entities.
  * @author Nik
  */
 public class Clan implements IAffectObjectHandler
 {
+	/**
+	 * Checks if the {@code target} is a valid object for the {@code creature}.<br>
+	 * This method returns {@code true} if both entities are in the same clan.<br>
+	 * It also returns {@code true} if the {@code creature} and {@code target} are the same entity.
+	 * @param creature The entity performing the action.
+	 * @param target The entity being targeted.
+	 * @return {@code true} if the target is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean checkAffectedObject(Creature creature, Creature target)
 	{
@@ -51,6 +61,11 @@ public class Clan implements IAffectObjectHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the type of affect object associated with this handler.<br>
+	 * This method identifies the specific {@code AffectObject} category.
+	 * @return The {@code AffectObject} enum value for this class.
+	 */
 	@Override
 	public Enum<AffectObject> getAffectObjectType()
 	{

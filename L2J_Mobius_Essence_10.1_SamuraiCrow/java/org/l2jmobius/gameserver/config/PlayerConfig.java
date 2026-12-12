@@ -22,7 +22,6 @@ package org.l2jmobius.gameserver.config;
 
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -34,9 +33,11 @@ import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.data.holders.ResurrectByPaymentHolder;
 import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmentType;
 import org.l2jmobius.gameserver.entity.groups.PartyExpType;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the player related configurations.
+ * This class loads all player-related configurations from the server files.<br>
+ * It provides access to settings that govern player behavior and mechanics.
  * @author Mobius
  */
 public class PlayerConfig
@@ -50,6 +51,7 @@ public class PlayerConfig
 	public static boolean PLAYER_DELEVEL;
 	public static int DELEVEL_MINIMUM;
 	public static boolean DECREASE_SKILL_LEVEL;
+	public static boolean PEACE_ZONE_DEATH_NO_PENALTY;
 	public static double ALT_WEIGHT_LIMIT;
 	public static int RUN_SPD_BOOST;
 	public static double RESPAWN_RESTORE_CP;
@@ -78,6 +80,7 @@ public class PlayerConfig
 	public static byte TRIGGERED_BUFFS_MAX_AMOUNT;
 	public static byte DANCES_MAX_AMOUNT;
 	public static boolean DANCE_CANCEL_BUFF;
+	public static boolean DEBUFF_OVERRIDES_BUFF;
 	public static boolean DANCE_CONSUME_ADDITIONAL_MP;
 	public static boolean ALT_STORE_DANCES;
 	public static boolean ALT_STORE_TOGGLES;
@@ -107,6 +110,7 @@ public class PlayerConfig
 	public static boolean ALT_GAME_SUBCLASS_EVERYWHERE;
 	public static boolean RESTORE_SERVITOR_ON_RECONNECT;
 	public static boolean RESTORE_PET_ON_RECONNECT;
+	public static double SUMMON_TIME_MULTIPLIER;
 	public static boolean ALLOW_TRANSFORM_WITHOUT_QUEST;
 	public static int FEE_DELETE_TRANSFER_SKILLS;
 	public static int FEE_DELETE_SUBCLASS_SKILLS;
@@ -143,6 +147,7 @@ public class PlayerConfig
 	public static int INVENTORY_MAXIMUM_DWARF;
 	public static int INVENTORY_MAXIMUM_GM;
 	public static int INVENTORY_MAXIMUM_QUEST_ITEMS;
+	public static int INVENTORY_MAXIMUM_ARTIFACT_ITEMS;
 	public static int MAX_ITEM_IN_PACKET;
 	public static int WAREHOUSE_SLOTS_DWARF;
 	public static int WAREHOUSE_SLOTS_NO_DWARF;
@@ -196,6 +201,7 @@ public class PlayerConfig
 	public static int ALT_ACCEPT_CLAN_DAYS_WHEN_DISMISSED;
 	public static int ALT_CREATE_ALLY_DAYS_WHEN_DISSOLVED;
 	public static int ALT_MAX_NUM_OF_CLANS_IN_ALLY;
+	public static boolean ALT_ALLY_WITH_CLANS_AT_WAR;
 	public static int ALT_CLAN_MEMBERS_FOR_WAR;
 	public static boolean ALT_MEMBERS_CAN_WITHDRAW_FROM_CLANWH;
 	public static long ALT_CLAN_MEMBERS_TIME_FOR_BONUS;
@@ -246,12 +252,18 @@ public class PlayerConfig
 	public static int ABILITY_MAX_POINTS;
 	public static long ABILITY_POINTS_RESET_ADENA;
 	
+	/**
+	 * Loads all player-related configurations from the configuration file.<br>
+	 * This method populates static variables with values defined in {@code Player.ini}.<br>
+	 * It handles various settings such as deleveling, skill limits, and game mechanics.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PLAYER_CONFIG_FILE);
 		PLAYER_DELEVEL = config.getBoolean("Delevel", true);
 		DELEVEL_MINIMUM = config.getInt("DelevelMinimum", 85);
 		DECREASE_SKILL_LEVEL = config.getBoolean("DecreaseSkillOnDelevel", true);
+		PEACE_ZONE_DEATH_NO_PENALTY = config.getBoolean("PeaceZoneDeathNoPenalty", true);
 		ALT_WEIGHT_LIMIT = config.getDouble("AltWeightLimit", 1);
 		RUN_SPD_BOOST = config.getInt("RunSpeedBoost", 0);
 		RESPAWN_RESTORE_CP = config.getDouble("RespawnRestoreCP", 0) / 100;
@@ -278,6 +290,7 @@ public class PlayerConfig
 					LOGGER.warning("[FirstResurrectList]: invalid config property -> Level data cannot be parsed. Looking like not exist " + timeSplit[0]);
 					continue;
 				}
+				
 				final String[] dataSplit = timeSplit[1].split("/");
 				for (String data : dataSplit)
 				{
@@ -285,12 +298,14 @@ public class PlayerConfig
 					{
 						data = data.replace(" ", "");
 					}
+					
 					final String[] values = data.split(",");
 					if (values.length < 3)
 					{
 						LOGGER.warning("[FirstResurrectList]: invalid config property -> Times data cannot be parsed. Looking like not exist " + timeSplit[0]);
 						continue;
 					}
+					
 					try
 					{
 						final int time = Integer.parseInt(values[0]);
@@ -304,8 +319,10 @@ public class PlayerConfig
 						LOGGER.log(Level.WARNING, "load: ", e);
 					}
 				}
+				
 				RESURRECT_BY_PAYMENT_FIRST_RESURRECT_VALUES.put(Integer.parseInt(timeSplit[0]), RESURRECT_DATA);
 			}
+			
 			final String[] secondPaymentSplit = config.getString("SecondResurrectList", "").split(";");
 			RESURRECT_BY_PAYMENT_SECOND_RESURRECT_VALUES = new TreeMap<>();
 			for (String timeData : secondPaymentSplit)
@@ -317,6 +334,7 @@ public class PlayerConfig
 					LOGGER.warning("[SecondResurrectList]: invalid config property -> Level data cannot be parsed. Looking like not exist " + timeSplit[0]);
 					continue;
 				}
+				
 				final String[] dataSplit = timeSplit[1].split("/");
 				for (String data : dataSplit)
 				{
@@ -324,12 +342,14 @@ public class PlayerConfig
 					{
 						data = data.replace(" ", "");
 					}
+					
 					final String[] values = data.split(",");
 					if (values.length < 3)
 					{
 						LOGGER.warning("[SecondResurrectList]: invalid config property -> Times data cannot be parsed. Looking like not exist " + timeSplit[0]);
 						continue;
 					}
+					
 					try
 					{
 						final int time = Integer.parseInt(values[0]);
@@ -343,10 +363,13 @@ public class PlayerConfig
 						LOGGER.log(Level.WARNING, "load: ", e);
 					}
 				}
+				
 				RESURRECT_BY_PAYMENT_SECOND_RESURRECT_VALUES.put(Integer.parseInt(timeSplit[0]), RESURRECT_DATA);
 			}
+			
 			RESURRECT_BY_PAYMENT_SECOND_RESURRECT_ITEM = config.getInt("SecondResurrectItemID", 0);
 		}
+		
 		ENABLE_MODIFY_SKILL_DURATION = config.getBoolean("EnableModifySkillDuration", false);
 		if (ENABLE_MODIFY_SKILL_DURATION)
 		{
@@ -375,6 +398,7 @@ public class PlayerConfig
 				}
 			}
 		}
+		
 		ENABLE_MODIFY_SKILL_REUSE = config.getBoolean("EnableModifySkillReuse", false);
 		if (ENABLE_MODIFY_SKILL_REUSE)
 		{
@@ -403,6 +427,7 @@ public class PlayerConfig
 				}
 			}
 		}
+		
 		AUTO_LEARN_SKILLS = config.getBoolean("AutoLearnSkills", false);
 		AUTO_LEARN_SKILLS_WITHOUT_ITEMS = config.getBoolean("AutoLearnSkillsWithoutItems", false);
 		AUTO_LEARN_FS_SKILLS = config.getBoolean("AutoLearnForgottenScrollSkills", false);
@@ -412,6 +437,7 @@ public class PlayerConfig
 		TRIGGERED_BUFFS_MAX_AMOUNT = config.getByte("MaxTriggeredBuffAmount", (byte) 12);
 		DANCES_MAX_AMOUNT = config.getByte("MaxDanceAmount", (byte) 12);
 		DANCE_CANCEL_BUFF = config.getBoolean("DanceCancelBuff", false);
+		DEBUFF_OVERRIDES_BUFF = config.getBoolean("DebuffOverridesBuff", false);
 		DANCE_CONSUME_ADDITIONAL_MP = config.getBoolean("DanceConsumeAdditionalMP", true);
 		ALT_STORE_DANCES = config.getBoolean("AltStoreDances", false);
 		ALT_STORE_TOGGLES = config.getBoolean("AltStoreToggles", true);
@@ -441,6 +467,7 @@ public class PlayerConfig
 		ALT_GAME_SUBCLASS_EVERYWHERE = config.getBoolean("AltSubclassEverywhere", false);
 		RESTORE_SERVITOR_ON_RECONNECT = config.getBoolean("RestoreServitorOnReconnect", true);
 		RESTORE_PET_ON_RECONNECT = config.getBoolean("RestorePetOnReconnect", true);
+		SUMMON_TIME_MULTIPLIER = config.getDouble("SummonTimeMultiplier", 1);
 		ALLOW_TRANSFORM_WITHOUT_QUEST = config.getBoolean("AltTransformationWithoutQuest", false);
 		FEE_DELETE_TRANSFER_SKILLS = config.getInt("FeeDeleteTransferSkills", 10000000);
 		FEE_DELETE_SUBCLASS_SKILLS = config.getInt("FeeDeleteSubClassSkills", 10000000);
@@ -478,6 +505,7 @@ public class PlayerConfig
 		INVENTORY_MAXIMUM_DWARF = config.getInt("MaximumSlotsForDwarf", 100);
 		INVENTORY_MAXIMUM_GM = config.getInt("MaximumSlotsForGMPlayer", 250);
 		INVENTORY_MAXIMUM_QUEST_ITEMS = config.getInt("MaximumSlotsForQuestItems", 100);
+		INVENTORY_MAXIMUM_ARTIFACT_ITEMS = config.getInt("MaximumSlotsForArtifactItems", 100);
 		MAX_ITEM_IN_PACKET = Math.max(INVENTORY_MAXIMUM_NO_DWARF, Math.max(INVENTORY_MAXIMUM_DWARF, INVENTORY_MAXIMUM_GM));
 		WAREHOUSE_SLOTS_DWARF = config.getInt("MaximumWarehouseSlotsForDwarf", 120);
 		WAREHOUSE_SLOTS_NO_DWARF = config.getInt("MaximumWarehouseSlotsForNoDwarf", 100);
@@ -492,6 +520,7 @@ public class PlayerConfig
 		{
 			ENCHANT_BLACKLIST[i] = Integer.parseInt(notenchantable[i]);
 		}
+		
 		Arrays.sort(ENCHANT_BLACKLIST);
 		DISABLE_OVER_ENCHANTING = config.getBoolean("DisableOverEnchanting", true);
 		OVER_ENCHANT_PROTECTION = config.getBoolean("OverEnchantProtection", true);
@@ -513,8 +542,10 @@ public class PlayerConfig
 			{
 				AUGMENTATION_BLACKLIST[i] = Integer.parseInt(array[i]);
 			}
+			
 			Arrays.sort(AUGMENTATION_BLACKLIST);
 		}
+		
 		ALT_ALLOW_AUGMENT_PVP_ITEMS = config.getBoolean("AltAllowAugmentPvPItems", false);
 		ALT_ALLOW_AUGMENT_TRADE = config.getBoolean("AltAllowAugmentTrade", false);
 		ALT_ALLOW_AUGMENT_DESTROY = config.getBoolean("AltAllowAugmentDestroy", true);
@@ -551,6 +582,7 @@ public class PlayerConfig
 		ALT_ACCEPT_CLAN_DAYS_WHEN_DISMISSED = config.getInt("DaysBeforeAcceptNewClanWhenDismissed", 1);
 		ALT_CREATE_ALLY_DAYS_WHEN_DISSOLVED = config.getInt("DaysBeforeCreateNewAllyWhenDissolved", 1);
 		ALT_MAX_NUM_OF_CLANS_IN_ALLY = config.getInt("AltMaxNumOfClansInAlly", 3);
+		ALT_ALLY_WITH_CLANS_AT_WAR = config.getBoolean("AltAllyWithClansAtWar", true);
 		ALT_CLAN_MEMBERS_FOR_WAR = config.getInt("AltClanMembersForWar", 15);
 		ALT_MEMBERS_CAN_WITHDRAW_FROM_CLANWH = config.getBoolean("AltMembersCanWithdrawFromClanWH", false);
 		ALT_CLAN_MEMBERS_TIME_FOR_BONUS = config.getDuration("AltClanMembersTimeForBonus", "30mins").toMillis();
@@ -567,30 +599,13 @@ public class PlayerConfig
 		{
 			MAX_ADENA = Long.MAX_VALUE;
 		}
+		
 		AUTO_LOOT = config.getBoolean("AutoLoot", false);
 		AUTO_LOOT_RAIDS = config.getBoolean("AutoLootRaids", false);
 		AUTO_LOOT_SLOT_LIMIT = config.getBoolean("AutoLootSlotLimit", false);
-		LOOT_RAIDS_PRIVILEGE_INTERVAL = config.getInt("RaidLootRightsInterval", 900) * 1000;
-		LOOT_RAIDS_PRIVILEGE_CC_SIZE = config.getInt("RaidLootRightsCCSize", 45);
-		final String[] autoLootItemIds = config.getString("AutoLootItemIds", "0").split(",");
-		AUTO_LOOT_ITEM_IDS = new HashSet<>(autoLootItemIds.length);
-		for (String item : autoLootItemIds)
-		{
-			Integer itm = 0;
-			try
-			{
-				itm = Integer.parseInt(item);
-			}
-			catch (NumberFormatException nfe)
-			{
-				LOGGER.warning("Auto loot item ids: Wrong ItemId passed: " + item);
-				LOGGER.warning(nfe.getMessage());
-			}
-			if (itm != 0)
-			{
-				AUTO_LOOT_ITEM_IDS.add(itm);
-			}
-		}
+		LOOT_RAIDS_PRIVILEGE_INTERVAL = config.getInt("RaidLootRightsInterval", 300) * 1000;
+		LOOT_RAIDS_PRIVILEGE_CC_SIZE = config.getInt("RaidLootRightsCCSize", 18);
+		AUTO_LOOT_ITEM_IDS = ItemHolderParser.parseItemIds(config, "AutoLootItemIds", "0");
 		ENABLE_KEYBOARD_MOVEMENT = config.getBoolean("KeyboardMovement", true);
 		UNSTUCK_INTERVAL = config.getInt("UnstuckInterval", 300);
 		TELEPORT_WATCHDOG_TIMEOUT = config.getInt("TeleportWatchdogTimeout", 0);
@@ -621,12 +636,14 @@ public class PlayerConfig
 				Integer.parseInt(gaps[i].split(",")[1])
 			};
 		}
+		
 		final String[] percents = config.getString("PartyXpCutoffGapPercent", "100;30;0").split(";");
 		PARTY_XP_CUTOFF_GAP_PERCENTS = new int[percents.length];
 		for (int i = 0; i < percents.length; i++)
 		{
 			PARTY_XP_CUTOFF_GAP_PERCENTS[i] = Integer.parseInt(percents[i]);
 		}
+		
 		DISABLE_TUTORIAL = config.getBoolean("DisableTutorial", false);
 		ENABLE_FIRST_LOGIN_BUFFS = config.getBoolean("EnableFirstLoginBuffs", true);
 		STORE_RECIPE_SHOPLIST = config.getBoolean("StoreRecipeShopList", false);

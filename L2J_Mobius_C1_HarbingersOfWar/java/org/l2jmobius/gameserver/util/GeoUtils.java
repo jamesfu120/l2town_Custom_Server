@@ -20,20 +20,21 @@
  */
 package org.l2jmobius.gameserver.util;
 
-import org.l2jmobius.gameserver.geoengine.geodata.Cell;
+import org.l2jmobius.gameserver.geoengine.regions.Region;
 
 /**
+ * Utility methods for geodata debug visualization and coordinate direction calculations.
  * @author HorridoJoho, Mobius
  */
 public class GeoUtils
 {
 	/**
-	 * Computes the NSWE direction based on the difference between two points.
-	 * @param lastX The x coordinate of the previous point.
-	 * @param lastY The y coordinate of the previous point.
-	 * @param x The x coordinate of the current point.
-	 * @param y The y coordinate of the current point.
-	 * @return The NSWE direction.
+	 * Computes the cardinal NSWE direction constant of movement between two points.
+	 * @param lastX previous x-coordinate
+	 * @param lastY previous y-coordinate
+	 * @param x current x-coordinate
+	 * @param y current y-coordinate
+	 * @return the {@code Cell} direction constant
 	 */
 	public static int computeNswe(int lastX, int lastY, int x, int y)
 	{
@@ -41,41 +42,41 @@ public class GeoUtils
 		{
 			if (y > lastY)
 			{
-				return Cell.NSWE_SOUTH_EAST;
+				return Region.NSWE_SOUTH_EAST;
 			}
 			else if (y < lastY)
 			{
-				return Cell.NSWE_NORTH_EAST;
+				return Region.NSWE_NORTH_EAST;
 			}
 			else
 			{
-				return Cell.NSWE_EAST;
+				return Region.NSWE_EAST;
 			}
 		}
 		else if (x < lastX) // west
 		{
 			if (y > lastY)
 			{
-				return Cell.NSWE_SOUTH_WEST;
+				return Region.NSWE_SOUTH_WEST;
 			}
 			else if (y < lastY)
 			{
-				return Cell.NSWE_NORTH_WEST;
+				return Region.NSWE_NORTH_WEST;
 			}
 			else
 			{
-				return Cell.NSWE_WEST;
+				return Region.NSWE_WEST;
 			}
 		}
 		else // unchanged x
 		{
 			if (y > lastY)
 			{
-				return Cell.NSWE_SOUTH;
+				return Region.NSWE_SOUTH;
 			}
 			else if (y < lastY)
 			{
-				return Cell.NSWE_NORTH;
+				return Region.NSWE_NORTH;
 			}
 			else
 			{

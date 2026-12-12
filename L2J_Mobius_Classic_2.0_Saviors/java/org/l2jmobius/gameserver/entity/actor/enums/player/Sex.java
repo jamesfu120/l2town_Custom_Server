@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
+/**
+ * Represents the gender of a player character.<br>
+ * This enumeration defines the available sex types for {@code Player} entities.
+ */
 public enum Sex
 {
 	MALE,

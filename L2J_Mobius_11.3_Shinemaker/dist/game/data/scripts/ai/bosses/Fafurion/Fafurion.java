@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the AI logic and behaviors for the boss {@code Fafurion}.<br>
+ * It manages specific combat mechanics, scripts, and interactions for this entity.
  * @author Mobius
  */
 public class Fafurion extends Script
@@ -80,6 +82,10 @@ public class Fafurion extends Script
 	private static GrandBoss _fafurion;
 	private int _stage;
 	
+	/**
+	 * Private constructor for the {@code Fafurion} class.<br>
+	 * This constructor initializes the boss script and handles initial spawning logic.
+	 */
 	private Fafurion()
 	{
 		addStartNpc(HEART_OF_TSUNAMI);
@@ -95,7 +101,7 @@ public class Fafurion extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_fafurion", time, null, null);
+				startScriptTimer("unlock_fafurion", time);
 			}
 			else
 			{
@@ -112,6 +118,14 @@ public class Fafurion extends Script
 		}
 	}
 	
+	/**
+	 * Handles various script events for the Fafurion boss encounter.<br>
+	 * It manages raid entry, respawn requests, waiting skips, and fight aborts.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -120,101 +134,12 @@ public class Fafurion extends Script
 		{
 			case "unlock_fafurion":
 			{
-				final GrandBoss fafurion = (GrandBoss) addSpawn(FAFURION_GRANDBOSS_ID, -126920, -234182, -15563, 0, false, 0);
-				GrandBossManager.getInstance().addBoss(fafurion);
-				GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, ALIVE);
-				break;
-			}
-			case "warning":
-			{
-				if (player.calculateDistance2D(FAFURION_SPAWN_LOC) < 5000)
-				{
-					player.sendPacket(new ExShowScreenMessage(NpcStringId.ALL_WHO_FEAR_OF_FAFURION_LEAVE_THIS_PLACE_AT_ONCE, ExShowScreenMessage.TOP_CENTER, 10000, true));
-					World.forEachVisibleObjectInRange(player, Player.class, 5000, plr ->
-					{
-						plr.sendPacket(new ExShowScreenMessage(NpcStringId.ALL_WHO_FEAR_OF_FAFURION_LEAVE_THIS_PLACE_AT_ONCE, ExShowScreenMessage.TOP_CENTER, 10000, true));
-					});
-				}
+				unlockFafurion();
 				break;
 			}
 			case "beginning":
 			{
-				if (GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID) == WAITING)
-				{
-					// checking fafurion stage.
-					_stage = GlobalVariablesManager.getInstance().getInt("Fafurion_Stage", 1);
-					FAFURION_ZONE.getPlayersInside().forEach(p ->
-					{
-						playMovie(p, Movie.SC_FAFURION_INTRO);
-					});
-					GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, FIGHTING);
-					switch (_stage)
-					{
-						case 1:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_1, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-						case 2:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_2, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-						case 3:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_3, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-						case 4:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_4, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-						case 5:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_5, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-						case 6:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_6, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-						case 7:
-						{
-							_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_7, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
-							break;
-						}
-					}
-					
-					startQuestTimer("resetRaid", RAID_DURATION * 60 * 60 * 1000, _fafurion, null);
-				}
-				break;
-			}
-			case "resetRaid":
-			{
-				final int status = GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID);
-				if ((status > ALIVE) && (status < DEAD))
-				{
-					World.forEachVisibleObjectInRange(npc, Player.class, 5000, plr ->
-					{
-						plr.sendPacket(new ExShowScreenMessage(NpcStringId.FAFURION_S_NEST_RAID_IS_OVER, ExShowScreenMessage.TOP_CENTER, 10000, true));
-					});
-					
-					GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, ALIVE);
-					FAFURION_ZONE.oustAllPlayers();
-					if (npc != null)
-					{
-						npc.deleteMe();
-					}
-					
-					if (_stage > 1)
-					{
-						_stage--;
-					}
-					
-					GlobalVariablesManager.getInstance().set("Fafurion_Stage", _stage);
-				}
+				beginFight();
 				break;
 			}
 			case "enter_area":
@@ -288,8 +213,8 @@ public class Fafurion extends Script
 				if (status == ALIVE)
 				{
 					GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, WAITING);
-					startQuestTimer("beginning", GrandBossConfig.FAFURION_WAIT_TIME * 60000, null, null);
-					startQuestTimer("warning", GrandBossConfig.FAFURION_WAIT_TIME > 0 ? (GrandBossConfig.FAFURION_WAIT_TIME * 60000) - 30000 : 0, null, player);
+					startScriptTimer("beginning", GrandBossConfig.FAFURION_WAIT_TIME * 60000);
+					startScriptTimer("warning", GrandBossConfig.FAFURION_WAIT_TIME > 0 ? (GrandBossConfig.FAFURION_WAIT_TIME * 60000) - 30000 : 0, player);
 				}
 				break;
 			}
@@ -297,7 +222,7 @@ public class Fafurion extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID) == DEAD)
 				{
-					cancelQuestTimer("unlock_fafurion", null, null);
+					cancelScriptTimer("unlock_fafurion");
 					notifyEvent("unlock_fafurion", null, null);
 					player.sendMessage(getClass().getSimpleName() + ": Fafurion has been respawned.");
 				}
@@ -311,8 +236,8 @@ public class Fafurion extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID) == WAITING)
 				{
-					cancelQuestTimer("warning", null, null);
-					cancelQuestTimer("beginning", null, null);
+					cancelScriptTimer("warning");
+					cancelScriptTimer("beginning");
 					notifyEvent("beginning", null, null);
 					player.sendMessage(getClass().getSimpleName() + ": Skipping waiting time ...");
 				}
@@ -327,9 +252,9 @@ public class Fafurion extends Script
 				if (GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID) == FIGHTING)
 				{
 					GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, ALIVE);
-					cancelQuestTimer("warning", null, null);
-					cancelQuestTimer("beginning", null, null);
-					cancelQuestTimer("resetRaid", npc, null);
+					cancelScriptTimer("warning");
+					cancelScriptTimer("beginning");
+					cancelScriptTimer("resetRaid", npc);
 					if (npc.getId() == _fafurion.getId())
 					{
 						FAFURION_ZONE.getPlayersInside().forEach(p ->
@@ -357,152 +282,361 @@ public class Fafurion extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timers of the Fafurion boss encounter.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} owning the timer.
+	 * @param player The {@code Player} of the timer, if any.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unlock_fafurion":
+			{
+				unlockFafurion();
+				break;
+			}
+			case "warning":
+			{
+				if (player.calculateDistance2D(FAFURION_SPAWN_LOC) < 5000)
+				{
+					player.sendPacket(new ExShowScreenMessage(NpcStringId.ALL_WHO_FEAR_OF_FAFURION_LEAVE_THIS_PLACE_AT_ONCE, ExShowScreenMessage.TOP_CENTER, 10000, true));
+					World.forEachVisibleObjectInRange(player, Player.class, 5000, plr ->
+					{
+						plr.sendPacket(new ExShowScreenMessage(NpcStringId.ALL_WHO_FEAR_OF_FAFURION_LEAVE_THIS_PLACE_AT_ONCE, ExShowScreenMessage.TOP_CENTER, 10000, true));
+					});
+				}
+				break;
+			}
+			case "beginning":
+			{
+				beginFight();
+				break;
+			}
+			case "resetRaid":
+			{
+				final int status = GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID);
+				if ((status > ALIVE) && (status < DEAD))
+				{
+					World.forEachVisibleObjectInRange(npc, Player.class, 5000, plr ->
+					{
+						plr.sendPacket(new ExShowScreenMessage(NpcStringId.FAFURION_S_NEST_RAID_IS_OVER, ExShowScreenMessage.TOP_CENTER, 10000, true));
+					});
+					
+					GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, ALIVE);
+					FAFURION_ZONE.oustAllPlayers();
+					if (npc != null)
+					{
+						npc.deleteMe();
+					}
+					
+					if (_stage > 1)
+					{
+						_stage--;
+					}
+					
+					GlobalVariablesManager.getInstance().set("Fafurion_Stage", _stage);
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Respawns Fafurion once the respawn timer ends.
+	 */
+	private void unlockFafurion()
+	{
+		final GrandBoss fafurion = (GrandBoss) addSpawn(FAFURION_GRANDBOSS_ID, -126920, -234182, -15563, 0, false, 0);
+		GrandBossManager.getInstance().addBoss(fafurion);
+		GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, ALIVE);
+	}
+	
+	/**
+	 * Starts the fight once the waiting time is over.
+	 */
+	private void beginFight()
+	{
+		if (GrandBossManager.getInstance().getStatus(FAFURION_GRANDBOSS_ID) == WAITING)
+		{
+			// Checking fafurion stage.
+			_stage = GlobalVariablesManager.getInstance().getInt("Fafurion_Stage", 1);
+			FAFURION_ZONE.getPlayersInside().forEach(p ->
+			{
+				playMovie(p, Movie.SC_FAFURION_INTRO);
+			});
+			GrandBossManager.getInstance().setStatus(FAFURION_GRANDBOSS_ID, FIGHTING);
+			switch (_stage)
+			{
+				case 1:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_1, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+				case 2:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_2, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+				case 3:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_3, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+				case 4:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_4, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+				case 5:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_5, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+				case 6:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_6, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+				case 7:
+				{
+					_fafurion = (GrandBoss) addSpawn(FAFURION_STAGE_7, FAFURION_SPAWN_LOC.getX(), FAFURION_SPAWN_LOC.getY(), FAFURION_SPAWN_LOC.getZ(), FAFURION_SPAWN_LOC.getHeading(), false, 0, false);
+					break;
+				}
+			}
+			
+			startScriptTimer("resetRaid", RAID_DURATION * 60 * 60 * 1000, _fafurion);
+		}
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the current health of the boss to trigger specific spawns.<br>
+	 * It manages different behaviors based on the boss stage and remaining HP.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if (npc.getId() == _fafurion.getId())
+		final int npcId = npc.getId();
+		if (npcId == _fafurion.getId())
 		{
-			switch (npc.getId())
+			switch (npcId)
 			{
 				// TODO: Manage Rage and feature do decrease rage in rooms.
 				case FAFURION_STAGE_1:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
-						addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
+						addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
-						addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
+						addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 					}
 					break;
 				}
 				case FAFURION_STAGE_2:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
-						addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
+						addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
-						addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-						addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
+						addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+						addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 					}
 					break;
 				}
 				case FAFURION_STAGE_3:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 3; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 3; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
 					break;
 				}
 				case FAFURION_STAGE_4:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 3; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 3; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
 					break;
 				}
 				case FAFURION_STAGE_5:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 3; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 3; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
 					break;
 				}
 				case FAFURION_STAGE_6:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 4; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 4; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
 					break;
 				}
 				case FAFURION_STAGE_7:
 				{
-					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.6))
+					final double currentHp = npc.getCurrentHp();
+					final int maxHp = npc.getMaxHp();
+					if (currentHp < (maxHp * 0.6))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 4; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
-					else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.3))
+					else if (currentHp < (maxHp * 0.3))
 					{
+						final int x = npc.getX();
+						final int y = npc.getY();
+						final int z = npc.getZ();
+						final int heading = npc.getHeading();
 						for (int i = 1; i < 4; i++)
 						{
-							addSpawn(EMERALD_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(BLUE_WATER_DRAGON, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
-							addSpawn(FAFURION_DEFENDER, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
+							addSpawn(EMERALD_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(BLUE_WATER_DRAGON, x, y, z, heading, true, 0);
+							addSpawn(FAFURION_DEFENDER, x, y, z, heading, true, 0);
 						}
 					}
 					break;
@@ -511,6 +645,15 @@ public class Fafurion extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks if the defeated entity is Fafurion.<br>
+	 * It plays a movie, clears monsters, and updates the boss status.<br>
+	 * It also calculates the next respawn time and increments the stage.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -537,7 +680,7 @@ public class Fafurion extends Script
 			final StatSet info = GrandBossManager.getInstance().getStatSet(FAFURION_GRANDBOSS_ID);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(FAFURION_GRANDBOSS_ID, info);
-			startQuestTimer("unlock_fafurion", respawnTime, null, null);
+			startScriptTimer("unlock_fafurion", respawnTime);
 			
 			if (_stage < 7)
 			{
@@ -548,12 +691,24 @@ public class Fafurion extends Script
 		}
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the ID of the HTML file to be displayed.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the HTML file path.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34488.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Fafurion} class.<br>
+	 * It initializes a new instance of the {@code Fafurion} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Fafurion();

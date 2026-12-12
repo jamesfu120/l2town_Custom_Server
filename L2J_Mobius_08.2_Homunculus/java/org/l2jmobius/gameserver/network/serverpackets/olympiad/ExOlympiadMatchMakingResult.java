@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to communicate the result of an Olympiad matchmaking attempt.<br>
+ * It informs the player whether they have successfully joined a match or if the request failed.
+ */
 public class ExOlympiadMatchMakingResult extends ServerPacket
 {
 	private final int _gameRuleType;
 	private final int _type;
 	
+	/**
+	 * Creates a new {@code ExOlympiadMatchMakingResult} packet.<br>
+	 * This constructor initializes the match making data.
+	 * @param gameRuleType The specific rule set for the olympiad.
+	 * @param type The category or mode of the match.
+	 */
 	public ExOlympiadMatchMakingResult(int gameRuleType, int type)
 	{
 		_gameRuleType = gameRuleType;

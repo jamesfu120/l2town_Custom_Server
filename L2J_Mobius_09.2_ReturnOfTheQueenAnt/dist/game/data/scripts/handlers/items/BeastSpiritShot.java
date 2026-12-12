@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.items;
 
@@ -22,6 +26,7 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -32,11 +37,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
- * Beast SpiritShot Handler
- * @author Tempy
+ * Handles the logic for the Beast SpiritShot item.<br>
+ * This class manages how the item interacts with players and summons in the game world.
+ * @author Tempy, Mobius
  */
 public class BeastSpiritShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a SpiritShot item on a pet or servitor.<br>
+	 * This method checks if the user has an active summon and enough shots to proceed.<br>
+	 * It consumes the required amount of items and charges the shot for all eligible summons.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use should be forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -76,7 +91,7 @@ public class BeastSpiritShot implements IItemHandler
 		}
 		
 		final int itemId = item.getId();
-		final boolean isBlessed = ((itemId == 6647) || (itemId == 20334)); // TODO: Unhardcode these!
+		final boolean isBlessed = ((itemId == 6647) || (itemId == 20334) || (itemId == 35671)); // TODO: Unhardcode these!
 		final List<ItemSkillHolder> skills = item.getTemplate().getSkills(ItemSkillType.NORMAL);
 		final ShotType shotType = isBlessed ? ShotType.BLESSED_SPIRITSHOTS : ShotType.SPIRITSHOTS;
 		short shotConsumption = 0;
@@ -128,9 +143,10 @@ public class BeastSpiritShot implements IItemHandler
 			pet.chargeShot(shotType);
 			
 			// Visual effect change if player has equipped Sapphire level 3 or higher.
-			if (activeOwner.getActiveShappireJewel() != null)
+			final BroochJewel sapphire = activeOwner.getActiveSapphireJewel();
+			if (sapphire != null)
 			{
-				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, activeOwner.getActiveShappireJewel().getSkillId(), activeOwner.getActiveShappireJewel().getSkillLevel(), 0, 0), pet);
+				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), pet);
 			}
 			else
 			{
@@ -146,9 +162,10 @@ public class BeastSpiritShot implements IItemHandler
 				s.chargeShot(shotType);
 				
 				// Visual effect change if player has equipped Sapphire level 3 or higher.
-				if (activeOwner.getActiveShappireJewel() != null)
+				final BroochJewel sapphire = activeOwner.getActiveSapphireJewel();
+				if (sapphire != null)
 				{
-					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, activeOwner.getActiveShappireJewel().getSkillId(), activeOwner.getActiveShappireJewel().getSkillLevel(), 0, 0), s);
+					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), s);
 				}
 				else
 				{

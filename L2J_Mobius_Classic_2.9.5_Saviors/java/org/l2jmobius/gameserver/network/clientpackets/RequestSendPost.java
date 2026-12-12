@@ -22,7 +22,7 @@ import static org.l2jmobius.gameserver.entity.itemcontainer.Inventory.MAX_ADENA;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.data.holders.AccessLevel;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to send a post message.<br>
+ * This packet processes the delivery of messages between players or from administrators.<br>
+ * It validates permissions and updates the relevant {@code Mail} or system notifications.
  * @author Migi, DS
  */
 public class RequestSendPost extends ClientPacket
@@ -210,7 +213,7 @@ public class RequestSendPost extends ClientPacket
 			return;
 		}
 		
-		final int receiverId = CharInfoTable.getInstance().getIdByName(_receiver);
+		final int receiverId = PlayerInfoTable.getInstance().getIdByName(_receiver);
 		if (receiverId <= 0)
 		{
 			player.sendPacket(SystemMessageId.WHEN_THE_RECIPIENT_DOESN_T_EXIST_OR_THE_CHARACTER_HAS_BEEN_DELETED_SENDING_MAIL_IS_NOT_POSSIBLE);
@@ -223,7 +226,7 @@ public class RequestSendPost extends ClientPacket
 			return;
 		}
 		
-		final int level = CharInfoTable.getInstance().getAccessLevelById(receiverId);
+		final int level = PlayerInfoTable.getInstance().getAccessLevelById(receiverId);
 		final AccessLevel accessLevel = AdminData.getInstance().getAccessLevel(level);
 		if ((accessLevel != null) && accessLevel.isGm() && !player.getAccessLevel().isGm())
 		{
@@ -276,6 +279,14 @@ public class RequestSendPost extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Validates and removes items from the player's inventory for a mail message.<br>
+	 * This method checks if items are tradeable and calculates the required fee.<br>
+	 * It transfers valid items to the mail attachments and updates the player's inventory.
+	 * @param player The {@code Player} who is sending the mail.
+	 * @param msg The {@code MailMessage} being processed.
+	 * @return {@code true} if the items were successfully removed, {@code false} otherwise.
+	 */
 	private boolean removeItems(Player player, MailMessage msg)
 	{
 		long currentAdena = player.getAdena();

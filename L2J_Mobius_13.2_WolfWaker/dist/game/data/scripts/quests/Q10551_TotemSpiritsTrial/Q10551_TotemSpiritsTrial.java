@@ -20,7 +20,6 @@
  */
 package quests.Q10551_TotemSpiritsTrial;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.TeleportListData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -29,9 +28,9 @@ import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestDialogType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuest;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.NewQuestLocation;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuest;
+import org.l2jmobius.gameserver.mechanics.script.newquest.NewQuestLocation;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestDialog;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
 
@@ -80,9 +79,12 @@ public class Q10551_TotemSpiritsTrial extends Quest
 				final NewQuestLocation questLocation = getQuestData().getLocation();
 				if (questState == null)
 				{
-					final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
-					teleportToQuestLocation(player, location);
-					sendAcceptDialog(player);
+					if (questLocation.getStartLocationId() > 0)
+					{
+						final Location location = TeleportListData.getInstance().getTeleport(questLocation.getStartLocationId()).getLocation();
+						teleportToQuestLocation(player, location);
+						sendAcceptDialog(player);
+					}
 				}
 				else if (questState.isCond(QuestCondType.STARTED))
 				{
@@ -143,13 +145,26 @@ public class Q10551_TotemSpiritsTrial extends Quest
 			}
 			case "enterInstance":
 			{
-				ThreadPool.schedule(() -> ScriptManager.getInstance().getScript("TotemSpiritsLair").notifyEvent("enterInstance", null, player), 5000);
+				startScriptTimer("ENTER_INSTANCE", 5000, player);
 				htmltext = "30570-04.html";
 				return htmltext;
 			}
 		}
 		
 		return null;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ENTER_INSTANCE":
+			{
+				ScriptManager.getInstance().getScript("TotemSpiritsLair").notifyEvent("enterInstance", null, player);
+				break;
+			}
+		}
 	}
 	
 	@Override

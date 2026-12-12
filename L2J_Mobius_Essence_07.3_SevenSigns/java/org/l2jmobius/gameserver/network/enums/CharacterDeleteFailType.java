@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the various reasons why a character deletion request might fail.<br>
+ * This enum is used to provide specific feedback to the client when an operation is rejected.
  * @author UnAfraid
  */
 public enum CharacterDeleteFailType

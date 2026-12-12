@@ -27,29 +27,42 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * TODO: Move it to Creature.
+ * This task handles the logic for stopping {@code PvpFlagging} on a target.<br>
+ * It ensures that players or NPCs no longer trigger PvP flags during specific interactions.
  * @author Mobius
  */
 public class PvpFlaggingStopTask extends Script
 {
+	/**
+	 * Private constructor for the {@code PvpFlaggingStopTask} class.<br>
+	 * This prevents other classes from creating new instances of this task.
+	 */
 	private PvpFlaggingStopTask()
 	{
 	}
 	
+	/**
+	 * Handles specific events for the PvpFlaggingStopTask script.<br>
+	 * It manages quest timers and script values based on combat status.<br>
+	 * This method updates the NPC state when it interacts with players.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the interaction.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (npc == null)
 		{
-			return null;
+			return;
 		}
 		
 		if (npc.isDead())
 		{
-			cancelQuestTimer("FLAG_CHECK", npc, null);
-			cancelQuestTimer("FINISH_FLAG", npc, null);
-			cancelQuestTimer("REMOVE_FLAG", npc, null);
-			return null;
+			cancelScriptTimer("FLAG_CHECK", npc);
+			cancelScriptTimer("FINISH_FLAG", npc);
+			cancelScriptTimer("REMOVE_FLAG", npc);
+			return;
 		}
 		
 		if (event.equals("FLAG_CHECK"))
@@ -58,10 +71,10 @@ public class PvpFlaggingStopTask extends Script
 			if ((target != null) && (target.isPlayable() || target.isFakePlayer()))
 			{
 				npc.setScriptValue(1); // in combat
-				cancelQuestTimer("FINISH_FLAG", npc, null);
-				cancelQuestTimer("REMOVE_FLAG", npc, null);
-				startQuestTimer("FINISH_FLAG", PvpConfig.PVP_NORMAL_TIME - 20000, npc, null);
-				startQuestTimer("FLAG_CHECK", 5000, npc, null);
+				cancelScriptTimer("FINISH_FLAG", npc);
+				cancelScriptTimer("REMOVE_FLAG", npc);
+				startScriptTimer("FINISH_FLAG", PvpConfig.PVP_NORMAL_TIME - 20000, npc);
+				startScriptTimer("FLAG_CHECK", 5000, npc);
 			}
 		}
 		else if (event.equals("FINISH_FLAG"))
@@ -70,7 +83,7 @@ public class PvpFlaggingStopTask extends Script
 			{
 				npc.setScriptValue(2); // blink status
 				npc.broadcastInfo(); // update flag status
-				startQuestTimer("REMOVE_FLAG", 20000, npc, null);
+				startScriptTimer("REMOVE_FLAG", 20000, npc);
 			}
 		}
 		else if (event.equals("REMOVE_FLAG"))
@@ -81,10 +94,13 @@ public class PvpFlaggingStopTask extends Script
 				npc.broadcastInfo(); // update flag status
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code PvpFlaggingStopTask} script.<br>
+	 * It initializes a new instance of the task to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PvpFlaggingStopTask();

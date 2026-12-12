@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
- * This class handles following admin commands: - target name = sets player with respective name as target
- * @version $Revision: 1.2.4.3 $ $Date: 2005/04/11 10:05:56 $
+ * This class handles administrative commands related to targeting players.<br>
+ * It allows an administrator to set a specific player as their target by using their name.
  */
 public class AdminTarget implements IAdminCommandHandler
 {
@@ -35,6 +35,14 @@ public class AdminTarget implements IAdminCommandHandler
 		"admin_target"
 	};
 	
+	/**
+	 * Processes an admin command sent by a player.<br>
+	 * This method checks if the {@code command} starts with {@code admin_target}.<br>
+	 * It delegates the logic to the appropriate handler if matched.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -46,12 +54,25 @@ public class AdminTarget implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all strings that trigger this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes the admin command to set a target player.<br>
+	 * It extracts the name from the {@code command} string.<br>
+	 * If the player exists, it performs an action on them.<br>
+	 * Otherwise, it sends an error message to the {@code activeChar}.
+	 * @param command The full command string containing the target name.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void handleTarget(String command, Player activeChar)
 	{
 		try

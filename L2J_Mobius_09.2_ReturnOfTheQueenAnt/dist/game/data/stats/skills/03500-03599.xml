@@ -38,7 +38,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -398,7 +398,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>2.7</amount>
@@ -460,7 +460,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="HealEffect">
 				<amount>4</amount>
@@ -476,8 +476,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>80</POISON>
-				<BLEED>80</BLEED>
+				<INFECTION>80</INFECTION>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
 				<amount>8</amount>
@@ -496,7 +495,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>4</amount>
@@ -516,8 +515,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>80</POISON>
-				<BLEED>80</BLEED>
+				<INFECTION>80</INFECTION>
 			</effect>
 			<effect name="MaxMp">
 				<amount>222</amount>
@@ -537,8 +535,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>80</POISON>
-				<BLEED>80</BLEED>
+				<INFECTION>80</INFECTION>
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>8</amount>
@@ -558,7 +555,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="Speed">
 				<amount>7</amount>
@@ -586,8 +583,8 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>4</amount>
@@ -603,7 +600,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>4</amount>
@@ -623,8 +620,8 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="VampiricAttack">
 				<amount>3</amount>
@@ -644,7 +641,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>8</amount>
@@ -672,8 +669,8 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>8</amount>
@@ -693,7 +690,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="MagicalAttackSpeed">
 				<amount>15</amount>
@@ -916,8 +913,8 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>70</SLEEP>
-				<HOLD>70</HOLD>
+				<STUPOR>70</STUPOR>
+				<OBSTRUCTION>70</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>8</amount>
@@ -937,8 +934,7 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>80</POISON>
-				<BLEED>80</BLEED>
+				<INFECTION>80</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -974,7 +970,7 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>17</amount>
@@ -1001,10 +997,10 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SLEEP>40</SLEEP>
+				<STUPOR>40</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>40</SLEEP>
+				<STUPOR>40</STUPOR>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>4</amount>
@@ -1054,14 +1050,12 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>40</BLEED>
-				<DERANGEMENT>30</DERANGEMENT>
-				<SHOCK>30</SHOCK>
+				<INFECTION>40</INFECTION>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>30</SHOCK>
-				<DERANGEMENT>30</DERANGEMENT>
-				<BLEED>40</BLEED>
+				<CONFUSION>30</CONFUSION>
+				<INFECTION>40</INFECTION>
 			</effect>
 			<effect name="VampiricAttack">
 				<amount>4</amount>
@@ -1096,26 +1090,18 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>30</BLEED>
-				<DERANGEMENT>
+				<INFECTION>30</INFECTION>
+				<CONFUSION>
 					<value level="1">20</value>
 					<value level="2">30</value>
-				</DERANGEMENT>
-				<SHOCK>
-					<value level="1">20</value>
-					<value level="2">30</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">20</value>
 					<value level="2">30</value>
-				</SHOCK>
-				<DERANGEMENT>
-					<value level="1">20</value>
-					<value level="2">30</value>
-				</DERANGEMENT>
-				<BLEED>30</BLEED>
+				</CONFUSION>
+				<INFECTION>30</INFECTION>
 			</effect>
 			<effect name="VampiricAttack">
 				<amount>4</amount>
@@ -1145,10 +1131,10 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>20</BLEED>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>20</BLEED>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="HealEffect">
 				<amount>6</amount>
@@ -1164,12 +1150,12 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>40</POISON>
-				<HOLD>30</HOLD>
+				<INFECTION>40</INFECTION>
+				<OBSTRUCTION>30</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>40</POISON>
-				<HOLD>30</HOLD>
+				<INFECTION>40</INFECTION>
+				<OBSTRUCTION>30</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>2</amount>
@@ -1197,12 +1183,12 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>30</POISON>
-				<HOLD>20</HOLD>
+				<INFECTION>30</INFECTION>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>30</POISON>
-				<HOLD>20</HOLD>
+				<INFECTION>30</INFECTION>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>2</amount>
@@ -1222,10 +1208,10 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>1</amount>
@@ -1626,7 +1612,7 @@
 			<value level="1">75</value>
 			<value level="2">84</value>
 		</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1897,7 +1883,7 @@
 			<value level="2">84</value>
 			<value level="3">85</value>
 		</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -2126,7 +2112,7 @@
 		<lvlBonusRate>10</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2197,7 +2183,7 @@
 		<lvlBonusRate>10</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalMute" />
 		</effects>
@@ -2266,7 +2252,7 @@
 		<lvlBonusRate>10</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2336,7 +2322,7 @@
 		<lvlBonusRate>10</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 		</effects>

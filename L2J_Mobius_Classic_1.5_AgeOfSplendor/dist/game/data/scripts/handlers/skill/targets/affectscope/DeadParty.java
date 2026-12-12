@@ -33,10 +33,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
+ * Handles skill effects applied to a party where all members are dead.<br>
+ * This class ensures that the effect is processed correctly for deceased group members.
  * @author Nik
  */
 public class DeadParty implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all affected objects based on the dead party logic.<br>
+	 * This method identifies members of the same party as the target who are currently dead.<br>
+	 * It applies a specific action to each valid object found within the skill range.
+	 * @param creature The {@code Creature} casting the skill.
+	 * @param target The primary {@code WorldObject} being targeted.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -99,6 +110,11 @@ public class DeadParty implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies which {@code AffectScope} category is being used.
+	 * @return The {@code AffectScope} enum value associated with this handler.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

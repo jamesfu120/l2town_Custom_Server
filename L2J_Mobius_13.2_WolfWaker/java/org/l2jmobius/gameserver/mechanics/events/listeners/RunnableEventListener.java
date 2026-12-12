@@ -22,19 +22,36 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 
 /**
- * Runnable event listener provides callback operation without any parameters and return object.
+ * This class provides a simple way to register an event listener that performs a callback action.<br>
+ * It is used for operations that do not require any input parameters or return objects.
  * @author UnAfraid
  */
 public class RunnableEventListener extends AbstractEventListener
 {
 	private final Runnable _callback;
 	
+	/**
+	 * Creates a new {@code RunnableEventListener}.<br>
+	 * This listener executes a simple task when an event occurs.<br>
+	 * It does not require any input parameters or return values.
+	 * @param container The {@code ListenersContainer} where this listener will be stored.
+	 * @param type The {@code EventType} that triggers this listener.
+	 * @param callback The {@code Runnable} task to execute when the event is fired.
+	 * @param owner The object that owns this listener instance.
+	 */
 	public RunnableEventListener(ListenersContainer container, EventType type, Runnable callback, Object owner)
 	{
 		super(container, type, owner);
 		_callback = callback;
 	}
 	
+	/**
+	 * Executes the logic associated with a specific event.<br>
+	 * This method runs the internal callback and returns a result.
+	 * @param event The {@code IBaseEvent} instance to be processed.
+	 * @param returnBackClass The {@code Class} type of the expected return object.
+	 * @return The result of the execution, which is always {@code null}.
+	 */
 	@Override
 	public <R extends AbstractEventReturn> R executeEvent(IBaseEvent event, Class<R> returnBackClass)
 	{

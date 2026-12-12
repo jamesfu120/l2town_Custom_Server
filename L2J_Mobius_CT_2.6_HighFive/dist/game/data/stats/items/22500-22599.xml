@@ -9,6 +9,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="14074" min="2" max="2" chance="100" /> <!-- High-Grade Hunting Helper Exchange Coupon (Event) - 5 hours -->
 			<item id="10649" min="3" max="3" chance="100" /> <!-- Feather of Blessing -->
@@ -28,6 +29,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="14701" min="20" max="20" chance="100" /> <!-- Greater Quick Healing Potion -->
 			<item id="1061" min="50" max="50" chance="100" /> <!-- Greater Healing Potion -->
@@ -44,6 +46,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="21846" min="200000" max="200000" chance="100" /> <!-- Mysterious Soulshot (D-Grade) -->
 			<item id="21847" min="200000" max="200000" chance="100" /> <!-- Mysterious Soulshot (C-Grade) -->

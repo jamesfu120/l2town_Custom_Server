@@ -17,10 +17,10 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.network.PacketLogger;
-import org.l2jmobius.gameserver.network.serverpackets.ExNeedToChangeName;
 
 /**
- * Reply for {@link ExNeedToChangeName}
+ * This packet serves as a reply to the {@code ExNeedToChangeName} server packet.<br>
+ * It handles the client's request to change their character name.
  * @author JIV
  */
 public class RequestExChangeName extends ClientPacket

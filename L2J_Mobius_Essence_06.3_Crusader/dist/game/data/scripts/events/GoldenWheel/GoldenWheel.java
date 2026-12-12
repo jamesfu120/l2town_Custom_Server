@@ -43,6 +43,11 @@ import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 import org.l2jmobius.gameserver.network.serverpackets.payback.PaybackUILauncher;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Handles the logic for the {@code GoldenWheel} game event.<br>
+ * This class manages the lifecycle and interactions of the wheel mechanic.<br>
+ * It processes data from XML files to configure event rewards and behaviors.
+ */
 public class GoldenWheel extends LongTimeEvent implements IXmlReader
 {
 	// Item
@@ -51,6 +56,12 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 	// Misc
 	private static final List<Long> _multisells = new ArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code GoldenWheel} class.<br>
+	 * This constructor initializes the event if it is currently active.<br>
+	 * It calls {@code load} and sets up the {@code PaybackManager}.<br>
+	 * It also registers required local strings for level restrictions.
+	 */
 	private GoldenWheel()
 	{
 		if (isEventPeriod())
@@ -64,6 +75,11 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Refreshes the reward data from the configuration file.<br>
+	 * This method resets the {@code PaybackManager} fields and reloads the settings.<br>
+	 * It also sends a UI update packet to all online players.
+	 */
 	public void reloadRewards()
 	{
 		for (Player player : World.getPlayers())
@@ -79,12 +95,24 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the configuration data for this event.<br>
+	 * This method reads the rewards from the specified XML file.<br>
+	 * It ensures that only one thread can perform the loading at a time.
+	 */
 	@Override
 	public synchronized void load()
 	{
 		parseDatapackFile("data/scripts/events/GoldenWheel/rewards.xml");
 	}
 	
+	/**
+	 * Parses the configuration data from an XML document.<br>
+	 * This method updates the {@code PaybackManager} with reward settings.<br>
+	 * It processes coin IDs, level requirements, multisells, and item rewards.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -127,6 +155,12 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method checks if the event is active and adds the player to the {@code PaybackManager}.<br>
+	 * It also sends a {@code PaybackUILauncher} packet to the player.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -141,6 +175,12 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 		player.sendPacket(new PaybackUILauncher(true));
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * This method checks if the event is currently active.<br>
+	 * It removes the player from the {@code PaybackManager} list if they are valid.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogout(OnPlayerLogout event)
@@ -154,6 +194,12 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 		PaybackManager.getInstance().removePlayerFromList(player.getObjectId());
 	}
 	
+	/**
+	 * Handles the logic when a player buys an item from a multisell.<br>
+	 * This method checks if the event occurs during the active period.<br>
+	 * It updates the player's progress if they purchase a {@code GOLDEN_WHEEL_COIN}.
+	 * @param event The {@code OnMultisellBuyItem} event containing the transaction details.
+	 */
 	@RegisterEvent(EventType.ON_MULTISELL_BUY_ITEM)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onMultisellBuyItem(OnMultisellBuyItem event)
@@ -171,8 +217,9 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 			{
 				if (material.getId() == GOLDEN_WHEEL_COIN)
 				{
-					final long consumed = manager.getPlayerConsumedProgress(player.getObjectId());
-					manager.changePlayerConsumedProgress(player.getObjectId(), consumed + (event.getAmount() * material.getCount()));
+					final int objectId = player.getObjectId();
+					final long consumed = manager.getPlayerConsumedProgress(objectId);
+					manager.changePlayerConsumedProgress(objectId, consumed + (event.getAmount() * material.getCount()));
 					manager.storePlayerProgress(player);
 					break;
 				}
@@ -180,6 +227,11 @@ public class GoldenWheel extends LongTimeEvent implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GoldenWheel} application.<br>
+	 * It initializes a new instance of the {@code GoldenWheel} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new GoldenWheel();

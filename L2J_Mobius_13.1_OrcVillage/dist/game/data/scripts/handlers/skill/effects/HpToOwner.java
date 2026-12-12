@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * HpToOwner effect implementation.
+ * This class handles the {@code HpToOwner} effect.<br>
+ * It applies health points to the owner of a skill.<br>
+ * It is an implementation of {@code AbstractEffect}.
  * @author Sdw
  */
 public class HpToOwner extends AbstractEffect
@@ -33,6 +35,12 @@ public class HpToOwner extends AbstractEffect
 	private final double _power;
 	private final int _stealAmount;
 	
+	/**
+	 * Creates a new {@code HpToOwner} effect instance.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the power, steal amount, and tick count based on the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public HpToOwner(StatSet params)
 	{
 		_power = params.getDouble("power");
@@ -45,6 +53,15 @@ public class HpToOwner extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method handles the logic when an effect begins.<br>
+	 * It checks if the {@code Skill} is a magic skill and not a toggle.<br>
+	 * If a magic critical occurs, it applies extra damage to the {@code effected} creature.
+	 * @param effector The creature that initiated the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -60,12 +77,27 @@ public class HpToOwner extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DMG_OVER_TIME;
 	}
 	
+	/**
+	 * This method handles the logic that occurs during each tick of the effect.<br>
+	 * It checks if the target is alive before applying damage to the effector.<br>
+	 * If a steal amount is set, it heals the effector based on the damage dealt.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The item associated with the skill.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

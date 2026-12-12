@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Sacrifice to the Sea (154)
+ */
 public class Q00154_SacrificeToTheSea extends Quest
 {
 	// NPCs
@@ -60,7 +63,7 @@ public class Q00154_SacrificeToTheSea extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30312-04.htm"))
+		if (event.equals("30312-04.htm") && st.isCreated() && (player.getLevel() >= 2))
 		{
 			st.startQuest();
 		}
@@ -143,7 +146,7 @@ public class Q00154_SacrificeToTheSea extends Quest
 						{
 							htmltext = "30055-01.htm";
 							st.setCond(4, true);
-							takeItems(player, FOX_FUR_YARN, 1);
+							takeItems(player, FOX_FUR_YARN, -1);
 							giveItems(player, MAIDEN_DOLL, 1);
 						}
 						else if (cond == 4)

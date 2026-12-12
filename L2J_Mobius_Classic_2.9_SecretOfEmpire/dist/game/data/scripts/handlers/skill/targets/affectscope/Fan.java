@@ -33,11 +33,20 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Fan affect scope implementation. Gathers objects in a certain angle of circular area around yourself (including origin itself).
+ * This class provides the {@code Fan} affect scope implementation.<br>
+ * It gathers objects within a specific angle of a circular area around the source, including the origin point.
  * @author Nik
  */
 public class Fan implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all objects affected by the fan scope.<br>
+	 * It applies the provided {@code action} to each valid target found.
+	 * @param creature The source of the skill effect.
+	 * @param target The primary target of the skill.
+	 * @param skill The skill being executed.
+	 * @param action The operation to perform on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -106,6 +115,11 @@ public class Fan implements IAffectScopeHandler
 		});
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies how the area effect is calculated.
+	 * @return The {@code AffectScope} enum value representing a fan shape.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

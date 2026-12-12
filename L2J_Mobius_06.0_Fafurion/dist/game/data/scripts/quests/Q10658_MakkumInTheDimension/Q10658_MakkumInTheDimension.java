@@ -23,8 +23,8 @@ package quests.Q10658_MakkumInTheDimension;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00928_100DaySubjugationOperation.Q00928_100DaySubjugationOperation;
@@ -75,6 +75,11 @@ public class Q10658_MakkumInTheDimension extends Quest
 			}
 			case "34265-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -89,7 +94,7 @@ public class Q10658_MakkumInTheDimension extends Quest
 						giveItems(player, itemId, 1);
 						addExpAndSp(player, 4_303_647_428L, 10_328_753);
 						takeItems(player, DIMENSIONAL_TRACES, -1);
-						qs.exitQuest(QuestType.ONE_TIME, true);
+						qs.exitQuest(QuestFinishType.ONE_TIME, true);
 						htmltext = "34265-07.html";
 					}
 					else

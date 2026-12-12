@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.FishingChampionshipManager;
 
 /**
- * Format: (ch) just a trigger
+ * This packet acts as a trigger for the extended fishing ranking system.<br>
+ * It is sent by the client to request updated ranking data.
  * @author -Wooden-
  */
 public class RequestExFishRanking extends ClientPacket

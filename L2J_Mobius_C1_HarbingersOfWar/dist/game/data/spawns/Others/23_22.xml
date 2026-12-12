@@ -1,6 +1,287 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="23_22">
-		<npc id="30640" x="106345" y="135523" z="-3408" heading="0" respawnDelay="60" /> <!-- Brynthea -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="NPC_t23_22_030917_01">
+		<npc id="30640" x="106345" y="135523" z="-3415" heading="0" respawnTime="60sec" /> <!-- Brynthea -->
+	</spawn>
+	<spawn name="giran_t23_22_001">
+		<territories>
+			<territory name="giran_t23_22_001" minZ="-3710" maxZ="-3110">
+				<node x="98568" y="131285" />
+				<node x="105704" y="131257" />
+				<node x="101544" y="136277" />
+				<node x="98580" y="136645" />
+			</territory>
+		</territories>
+		<npc id="20199" count="12" respawnTime="95sec" /> <!-- Amber Basilisk -->
+		<npc id="20248" count="12" respawnTime="95sec" /> <!-- Turak Bugbear -->
+	</spawn>
+	<spawn name="giran_t23_22_002">
+		<territories>
+			<territory name="giran_t23_22_002" minZ="-3702" maxZ="-3102">
+				<node x="108656" y="133410" />
+				<node x="111336" y="134830" />
+				<node x="110404" y="137474" />
+				<node x="104064" y="139002" />
+				<node x="101940" y="136322" />
+				<node x="104604" y="132874" />
+			</territory>
+		</territories>
+		<npc id="20145" count="10" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20249" count="10" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20158" count="10" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_003">
+		<territories>
+			<territory name="giran_t23_22_003" minZ="-3695" maxZ="-3295">
+				<node x="114170" y="134557" />
+				<node x="115286" y="135489" />
+				<node x="114142" y="138361" />
+				<node x="111762" y="138781" />
+				<node x="110450" y="137501" />
+				<node x="111418" y="134737" />
+			</territory>
+		</territories>
+		<npc id="20145" count="10" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20158" count="10" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_004">
+		<territories>
+			<territory name="giran_t23_22_004" minZ="-3695" maxZ="-2695">
+				<node x="105900" y="131240" />
+				<node x="115576" y="131244" />
+				<node x="114304" y="133808" />
+				<node x="111184" y="134520" />
+				<node x="104752" y="132720" />
+			</territory>
+		</territories>
+		<npc id="20248" count="8" respawnTime="95sec" /> <!-- Turak Bugbear -->
+		<npc id="20249" count="8" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20158" count="8" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_005">
+		<territories>
+			<territory name="giran_t23_22_005" minZ="-3661" maxZ="-2861">
+				<node x="115707" y="131281" />
+				<node x="123119" y="131241" />
+				<node x="123587" y="132421" />
+				<node x="114923" y="134173" />
+			</territory>
+		</territories>
+		<npc id="20248" count="7" respawnTime="95sec" /> <!-- Turak Bugbear -->
+		<npc id="20249" count="6" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20158" count="7" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_006">
+		<territories>
+			<territory name="giran_t23_22_006" minZ="-3628" maxZ="-3228">
+				<node x="115333" y="135579" />
+				<node x="117481" y="134227" />
+				<node x="119213" y="136751" />
+				<node x="116845" y="138411" />
+				<node x="115649" y="138407" />
+				<node x="114593" y="137567" />
+			</territory>
+		</territories>
+		<npc id="20145" count="3" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20249" count="3" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20158" count="4" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_007">
+		<territories>
+			<territory name="giran_t23_22_007" minZ="-3744" maxZ="-2944">
+				<node x="117654" y="134241" />
+				<node x="123458" y="132553" />
+				<node x="126494" y="135081" />
+				<node x="121894" y="138029" />
+				<node x="119230" y="136561" />
+			</territory>
+		</territories>
+		<npc id="20145" count="9" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20249" count="8" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20158" count="8" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_008">
+		<territories>
+			<territory name="giran_t23_22_008" minZ="-3746" maxZ="-2946">
+				<node x="126509" y="135214" />
+				<node x="128513" y="138706" />
+				<node x="126013" y="139638" />
+				<node x="122021" y="138090" />
+			</territory>
+		</territories>
+		<npc id="20145" count="4" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20158" count="4" respawnTime="95sec" /> <!-- Medusa -->
+		<npc id="20176" count="4" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="giran_t23_22_009">
+		<territories>
+			<territory name="giran_t23_22_009" minZ="-3727" maxZ="-2727">
+				<node x="126609" y="135200" />
+				<node x="130761" y="132872" />
+				<node x="130729" y="137436" />
+				<node x="128533" y="138524" />
+			</territory>
+		</territories>
+		<npc id="20145" count="4" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20158" count="4" respawnTime="95sec" /> <!-- Medusa -->
+		<npc id="20176" count="4" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="giran_t23_22_010">
+		<territories>
+			<territory name="giran_t23_22_010" minZ="-3672" maxZ="-3272">
+				<node x="104041" y="139195" />
+				<node x="106201" y="138567" />
+				<node x="106325" y="144315" />
+				<node x="104661" y="143699" />
+				<node x="103705" y="140663" />
+			</territory>
+		</territories>
+		<npc id="20248" count="3" respawnTime="95sec" /> <!-- Turak Bugbear -->
+		<npc id="20145" count="4" respawnTime="95sec" /> <!-- Harpy -->
+		<npc id="20249" count="3" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+	</spawn>
+	<spawn name="giran_t23_22_011">
+		<territories>
+			<territory name="giran_t23_22_011" minZ="-3757" maxZ="-3357">
+				<node x="104032" y="143947" />
+				<node x="105972" y="145027" />
+				<node x="105888" y="147427" />
+				<node x="102596" y="147267" />
+			</territory>
+		</territories>
+		<npc id="20199" count="3" respawnTime="95sec" /> <!-- Amber Basilisk -->
+		<npc id="20248" count="3" respawnTime="95sec" /> <!-- Turak Bugbear -->
+		<npc id="20249" count="2" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+	</spawn>
+	<spawn name="giran_t23_22_012">
+		<territories>
+			<territory name="giran_t23_22_012" minZ="-3614" maxZ="-3014">
+				<node x="98534" y="137614" />
+				<node x="100414" y="137018" />
+				<node x="102406" y="138386" />
+				<node x="102150" y="140358" />
+				<node x="98430" y="139234" />
+			</territory>
+		</territories>
+		<npc id="20199" count="4" respawnTime="95sec" /> <!-- Amber Basilisk -->
+		<npc id="20248" count="4" respawnTime="95sec" /> <!-- Turak Bugbear -->
+	</spawn>
+	<spawn name="giran_t23_22_013">
+		<territories>
+			<territory name="giran_t23_22_013" minZ="-3769" maxZ="-3169">
+				<node x="102108" y="140406" />
+				<node x="103400" y="141834" />
+				<node x="103880" y="143818" />
+				<node x="102488" y="147410" />
+				<node x="100596" y="145302" />
+				<node x="100508" y="139890" />
+			</territory>
+		</territories>
+		<npc id="20199" count="6" respawnTime="95sec" /> <!-- Amber Basilisk -->
+		<npc id="20248" count="4" respawnTime="95sec" /> <!-- Turak Bugbear -->
+		<npc id="20249" count="5" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+	</spawn>
+	<spawn name="giran_t23_22_014">
+		<territories>
+			<territory name="giran_t23_22_014" minZ="-3838" maxZ="-2838">
+				<node x="100435" y="145385" />
+				<node x="101571" y="146661" />
+				<node x="102767" y="151713" />
+				<node x="98599" y="152713" />
+				<node x="98551" y="145261" />
+			</territory>
+		</territories>
+		<npc id="20199" count="9" respawnTime="95sec" /> <!-- Amber Basilisk -->
+		<npc id="20248" count="6" respawnTime="95sec" /> <!-- Turak Bugbear -->
+		<npc id="20249" count="6" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+	</spawn>
+	<spawn name="giran_t23_22_020">
+		<territories>
+			<territory name="giran_t23_22_020" minZ="-3648" maxZ="-3248">
+				<node x="99260" y="131834" />
+				<node x="102548" y="132310" />
+				<node x="101096" y="134430" />
+				<node x="98976" y="133934" />
+			</territory>
+		</territories>
+		<npc id="20249" count="4" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+	</spawn>
+	<spawn name="giran_t23_22_021">
+		<territories>
+			<territory name="giran_t23_22_021" minZ="-3685" maxZ="-3285">
+				<node x="103010" y="136290" />
+				<node x="104614" y="134422" />
+				<node x="106534" y="137434" />
+				<node x="104314" y="137610" />
+			</territory>
+		</territories>
+		<npc id="20158" count="4" respawnTime="95sec" /> <!-- Medusa -->
+	</spawn>
+	<spawn name="giran_t23_22_022">
+		<territories>
+			<territory name="giran_t23_22_022" minZ="-3427" maxZ="-3027">
+				<node x="108971" y="134343" />
+				<node x="110355" y="135147" />
+				<node x="109611" y="136455" />
+				<node x="106811" y="135347" />
+			</territory>
+		</territories>
+		<npc id="20176" count="3" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="giran_t23_22_023">
+		<territories>
+			<territory name="giran_t23_22_023" minZ="-3687" maxZ="-3287">
+				<node x="113699" y="135118" />
+				<node x="114375" y="135770" />
+				<node x="113459" y="137370" />
+				<node x="111423" y="137014" />
+				<node x="111979" y="135406" />
+			</territory>
+		</territories>
+		<npc id="20176" count="4" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="giran_t23_22_024">
+		<territories>
+			<territory name="giran_t23_22_024" minZ="-3741" maxZ="-3141">
+				<node x="120034" y="134368" />
+				<node x="123102" y="133248" />
+				<node x="124806" y="135560" />
+				<node x="121918" y="136436" />
+			</territory>
+		</territories>
+		<npc id="20176" count="5" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="giran_t23_22_025">
+		<territories>
+			<territory name="giran_t23_22_025" minZ="-3793" maxZ="-3193">
+				<node x="124399" y="137888" />
+				<node x="126711" y="136368" />
+				<node x="127651" y="138368" />
+				<node x="126099" y="138992" />
+			</territory>
+		</territories>
+		<npc id="20176" count="3" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="giran_t23_22_026">
+		<territories>
+			<territory name="giran_t23_22_026" minZ="-3386" maxZ="-2986">
+				<node x="128054" y="134646" />
+				<node x="130370" y="133610" />
+				<node x="130430" y="135518" />
+				<node x="128666" y="136166" />
+			</territory>
+		</territories>
+		<npc id="20176" count="3" respawnTime="95sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn name="quest_030919_23_22_001">
+		<territories>
+			<territory name="quest_030919_23_22_001" minZ="-3531" maxZ="-3331">
+				<node x="106252" y="135416" />
+				<node x="106452" y="135416" />
+				<node x="106452" y="135616" />
+				<node x="106252" y="135616" />
+			</territory>
+		</territories>
+		<npc id="27107" count="1" respawnTime="180sec" /> <!-- Silhouette Tilfo -->
 	</spawn>
 </list>

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchRoom;
 import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchRoomList;
 
 /**
+ * Handles a request from the client to dismiss a party room.<br>
+ * This packet is used when a player wants to leave or cancel an active {@code MatchingRoom}.
  * @author Gnacik
  */
 public class RequestDismissPartyRoom extends ClientPacket

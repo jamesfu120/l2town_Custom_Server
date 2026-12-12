@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.mechanics.stats;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Defines a functional interface for calculating base statistics for an entity.<br>
+ * It allows for dynamic modification of stats based on various game mechanics.
  * @author Mobius
  */
 public interface IBaseStatFunction

@@ -28,7 +28,9 @@ import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoomType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * format (ch) d
+ * Handles a request from the client to remove a player from a {@code MatchingRoom}.<br>
+ * This packet is used when a user wants to leave or be kicked from a specific party room.<br>
+ * It processes the removal logic and updates the state of the {@code Party} if necessary.
  * @author -Wooden-, JankisLT
  */
 public class RequestOustFromPartyRoom extends ClientPacket

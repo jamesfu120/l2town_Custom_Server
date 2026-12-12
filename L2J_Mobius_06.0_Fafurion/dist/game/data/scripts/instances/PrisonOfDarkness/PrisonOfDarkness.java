@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Prison of Darkness instance zone.
+ * Defines the logic and behavior for the {@code PrisonOfDarkness} instance zone.<br>
+ * This class handles the specific scripts and mechanics required for this dungeon.
  * @author St3eT
  */
 public class PrisonOfDarkness extends InstanceScript
@@ -111,6 +112,10 @@ public class PrisonOfDarkness extends InstanceScript
 	private static final int DOOR_3 = 26190005;
 	private static final int DOOR_4 = 26190004;
 	
+	/**
+	 * Initializes the {@code PrisonOfDarkness} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs for the zone.
+	 */
 	public PrisonOfDarkness()
 	{
 		super(TEMPLATE_ID);
@@ -123,8 +128,15 @@ public class PrisonOfDarkness extends InstanceScript
 		addFirstTalkId(JOSEPHINA);
 	}
 	
+	/**
+	 * Handles specific timed events within the instance.<br>
+	 * This method processes logic for moving NPCs and starting boss encounters.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} who triggered or is involved in the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
@@ -143,14 +155,18 @@ public class PrisonOfDarkness extends InstanceScript
 						switch (npcVars.getInt("TIME_MULTIPLER", 5))
 						{
 							case 5:
+							{
 								npcVars.set("TIME_MULTIPLER", 7);
 								break;
+							}
 							case 7:
+							{
 								npcVars.set("TIME_MULTIPLER", 10);
 								break;
+							}
 						}
 						
-						getTimers().addTimer("CHANGE_POSITION", (60000 * npcVars.getInt("TIME_MULTIPLER", 5)), npc, null);
+						startScriptTimer("CHANGE_POSITION", (60000 * npcVars.getInt("TIME_MULTIPLER", 5)), npc);
 					}
 					break;
 				}
@@ -165,6 +181,15 @@ public class PrisonOfDarkness extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for a player talking to an {@code Npc} for the first time.<br>
+	 * This method checks if the NPC is {@code JOSEPHINA} within the instance.<br>
+	 * It returns specific HTML files based on the script value of the NPC.<br>
+	 * If conditions are not met, it calls the parent class method.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -177,6 +202,15 @@ public class PrisonOfDarkness extends InstanceScript
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * Handles various script events within the Prison of Darkness instance.<br>
+	 * This method processes logic for entering the instance, teleporting players, and activating bombs.<br>
+	 * It manages NPC variables to track registration and state changes.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the action.
+	 * @return A string representing the HTML content or a default value from the super class.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -195,9 +229,10 @@ public class PrisonOfDarkness extends InstanceScript
 				{
 					case "leaveRecord":
 					{
-						if (npcVars.getBoolean("CAN_REGISTRED_PLAYER_" + player.getObjectId(), true))
+						final int objectId = player.getObjectId();
+						if (npcVars.getBoolean("CAN_REGISTRED_PLAYER_" + objectId, true))
 						{
-							npcVars.set("CAN_REGISTRED_PLAYER_" + player.getObjectId(), false);
+							npcVars.set("CAN_REGISTRED_PLAYER_" + objectId, false);
 							npcVars.increaseInt("PLAYERS_REGISTRED", 0, 1);
 							if (npcVars.getInt("PLAYERS_REGISTRED", 0) >= instance.getParameters().getInt("PLAYERS_COUNT", 0))
 							{
@@ -308,7 +343,7 @@ public class PrisonOfDarkness extends InstanceScript
 						{
 							npcVars.set("CAN_SPAWN_SPEZION", false);
 							playMovie(instance, Movie.SC_SPACIA_C);
-							getTimers().addTimer("START_BOSS", 36000, npc, null);
+							startScriptTimer("START_BOSS", 36000, npc);
 						}
 						break;
 					}
@@ -321,9 +356,15 @@ public class PrisonOfDarkness extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the world.<br>
+	 * It checks if the {@code Npc} is inside a valid instance zone.<br>
+	 * Specific logic is executed based on the unique ID of the spawned {@code Npc}.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -337,7 +378,7 @@ public class PrisonOfDarkness extends InstanceScript
 				case WARP_POINT:
 				{
 					npc.teleToLocation(getRandomEntry(WARP_POINT_RANDOM_LOCS));
-					getTimers().addTimer("CHANGE_POSITION", (60000 * npcVars.getInt("TIME_MULTIPLER", 5)), npc, null);
+					startScriptTimer("CHANGE_POSITION", (60000 * npcVars.getInt("TIME_MULTIPLER", 5)), npc);
 					break;
 				}
 				case ESCORT_WARRIOR:
@@ -349,6 +390,13 @@ public class PrisonOfDarkness extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the {@code Npc} is the exit portal.<br>
+	 * It teleports players based on the current portal state.
+	 * @param npc The {@code Npc} that detects the creature.
+	 * @param creature The {@code Creature} that was seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -381,6 +429,14 @@ public class PrisonOfDarkness extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for the {@code SPEZIONS_PAWN} npc.<br>
+	 * It opens and closes doors within the instance zone.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the npc.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -393,6 +449,14 @@ public class PrisonOfDarkness extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a spell is completed by an {@code Npc}.<br>
+	 * This method checks if the player can be teleported to a random location.<br>
+	 * It verifies that the skill used is the correct teleport skill and the NPC is alive.
+	 * @param npc The {@code Npc} who cast the spell.
+	 * @param player The {@code Player} who received the effect.
+	 * @param skill The {@code Skill} that was just finished.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -403,6 +467,11 @@ public class PrisonOfDarkness extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PrisonOfDarkness} class.<br>
+	 * It initializes a new instance of the class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new PrisonOfDarkness();

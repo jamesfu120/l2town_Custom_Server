@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the enchantment options for an {@code ExBless} item.<br>
+ * It sends the necessary data to the client to display specific enchantment details.
  * @author Horus
  */
 public class ExBlessOptionEnchant extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code ExBlessOptionEnchant} packet.<br>
+	 * This constructor sets the enchantment result value.
+	 * @param result The integer result of the enchantment.
+	 */
 	public ExBlessOptionEnchant(int result)
 	{
 		_result = result;

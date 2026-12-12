@@ -23,6 +23,8 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 
 /**
+ * This class manages a collection of {@code ItemTemplate} objects that represent enchantment scrolls.<br>
+ * It provides utility methods to group and handle these items together within the game logic.
  * @author UnAfraid
  */
 public class EnchantScrollGroup
@@ -30,13 +32,20 @@ public class EnchantScrollGroup
 	private final int _id;
 	private List<EnchantRateItem> _rateGroups;
 	
+	/**
+	 * Creates a new {@code EnchantScrollGroup} instance.<br>
+	 * This constructor initializes the group with a specific unique identifier.
+	 * @param id The unique identification number for this group.
+	 */
 	public EnchantScrollGroup(int id)
 	{
 		_id = id;
 	}
 	
 	/**
-	 * @return id of current enchant scroll group.
+	 * Retrieves the unique identifier for this {@code EnchantScrollGroup}.<br>
+	 * This value is assigned when the group is created.
+	 * @return The integer ID of the group.
 	 */
 	public int getId()
 	{
@@ -44,8 +53,10 @@ public class EnchantScrollGroup
 	}
 	
 	/**
-	 * Adds new rate group.
-	 * @param group
+	 * Adds a new {@code EnchantRateItem} to the group.<br>
+	 * This method initializes the internal list if it is currently {@code null}.<br>
+	 * The provided {@code group} is added to the collection of rate groups.
+	 * @param group The {@code EnchantRateItem} to be added to the group.
 	 */
 	public void addRateGroup(EnchantRateItem group)
 	{
@@ -58,7 +69,9 @@ public class EnchantScrollGroup
 	}
 	
 	/**
-	 * @return {@code List} of all enchant rate items, Empty list if none.
+	 * Retrieves the list of enchantment rate groups.<br>
+	 * Returns an empty {@code List} if no groups exist.
+	 * @return a {@code List} of {@code EnchantRateItem} objects.
 	 */
 	public List<EnchantRateItem> getRateGroups()
 	{
@@ -66,8 +79,11 @@ public class EnchantScrollGroup
 	}
 	
 	/**
-	 * @param item
-	 * @return {@link EnchantRateItem}, {@code NULL} in case non of rate items can be used with.
+	 * Finds the specific {@code EnchantRateItem} for a given item.<br>
+	 * It checks all available groups to see if they match the provided template.<br>
+	 * Returns {@code null} if no matching group is found.
+	 * @param item The {@code ItemTemplate} to check against the rate groups.
+	 * @return The matching {@code EnchantRateItem} or {@code null}.
 	 */
 	public EnchantRateItem getRateGroup(ItemTemplate item)
 	{

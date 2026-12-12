@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to update specific user boost statistics.<br>
+ * It allows the game server to synchronize {@code PlayerStat} values with the user interface.
  * @author Mobius
  */
 public class ExUserBoostStat extends ServerPacket
@@ -36,6 +38,12 @@ public class ExUserBoostStat extends ServerPacket
 	private final Player _player;
 	private final BonusExpType _type;
 	
+	/**
+	 * Creates a new {@code ExUserBoostStat} packet.<br>
+	 * This packet sends information about a specific experience boost to the client.
+	 * @param player The {@code Player} who owns the boost.
+	 * @param type The {@code BonusExpType} of the boost.
+	 */
 	public ExUserBoostStat(Player player, BonusExpType type)
 	{
 		_player = player;

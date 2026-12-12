@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} adds a {@code Henna} item.<br>
+ * It handles the logic associated with applying henna effects to an actor.
  * @author UnAfraid
  */
 public class OnPlayerHennaAdd implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerHennaAdd implements IBaseEvent
 	private final Player _player;
 	private final Henna _henna;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerHennaAdd} event.<br>
+	 * It stores the {@code Player} who received the item.<br>
+	 * It also stores the specific {@code Henna} item involved.
+	 * @param player The {@code Player} instance associated with this event.
+	 * @param henna The {@code Henna} item that was added to the player.
+	 */
 	public OnPlayerHennaAdd(Player player, Henna henna)
 	{
 		_player = player;
 		_henna = henna;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Henna} object associated with this event.<br>
+	 * This method returns the specific henna item added to the player.
+	 * @return the {@code Henna} instance.
+	 */
 	public Henna getHenna()
 	{
 		return _henna;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

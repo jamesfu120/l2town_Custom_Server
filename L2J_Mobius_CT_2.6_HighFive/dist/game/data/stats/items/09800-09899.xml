@@ -274,7 +274,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -298,7 +298,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -322,7 +322,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -402,7 +402,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -427,7 +427,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -451,7 +451,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -941,6 +941,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="auto_destroy_time" val="10" />
 		<skills>

@@ -25,17 +25,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target siege doors and walls.
+ * This class handles target selection for artillery skills.<br>
+ * It allows players to target specific structures such as siege doors and walls.
  * @author Nik
  */
 public class Artillery implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method identifies which {@code TargetType} is handled by this class.
+	 * @return The {@code TargetType} enum value for artillery.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.ARTILLERY;
 	}
 	
+	/**
+	 * Determines the valid target for a specific skill.<br>
+	 * This method checks if the current target is an enemy door that can be attacked.<br>
+	 * It returns {@code null} if the target is invalid.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being used.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether to prevent the creature from moving.
+	 * @param sendMessage Whether to send a system message if the target is invalid.
+	 * @return The valid {@code WorldObject} target or {@code null}.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

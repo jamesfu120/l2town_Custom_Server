@@ -13,6 +13,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="NicknameColor" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13340" name="Agathion - Love (Event)" additionalName="7-day" type="Armor">
 		<!-- A bracelet that can summon an Love Agathion. A 7-day item. -->

@@ -7,6 +7,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90901" name="Agathion Bracelet Lv. 1" additionalName="15-day" type="Armor">
 		<!-- Activates 2 Agathion slots. -->
@@ -39,10 +40,8 @@
 		<skills>
 			<skill id="51028" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Pisces -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="51030" level="1" /> <!-- Teleport: Gludio -->
-			<skill id="51031" level="1" /> <!-- Teleport: Dion -->
-			<skill id="51032" level="1" /> <!-- Teleport: Giran -->
-			<skill id="51033" level="1" /> <!-- Teleport: Oren -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 		</skills>
 	</item>
 	<item id="90903" name="Agathion Cancer" additionalName="15-day" type="Armor">
@@ -60,10 +59,8 @@
 		<skills>
 			<skill id="51029" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Cancer -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="51030" level="1" /> <!-- Teleport: Gludio -->
-			<skill id="51031" level="1" /> <!-- Teleport: Dion -->
-			<skill id="51032" level="1" /> <!-- Teleport: Giran -->
-			<skill id="51033" level="1" /> <!-- Teleport: Oren -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 		</skills>
 	</item>
 	<item id="90904" name="Agathion Aries Pack" additionalName="60 days" type="EtcItem">
@@ -76,6 +73,7 @@
 		<set name="time" val="86400" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90887" min="1" max="1" chance="100" /> <!-- Agathion Bracelet Lv. 3 - 60-day -->
 			<item id="90894" min="1" max="1" chance="100" /> <!-- Agathion Aries - 60-day -->
@@ -93,6 +91,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90885" min="1" max="1" chance="100" /> <!-- Agathion Singer and Dancer Bracelet - 30-day -->
 		</capsuled_items>
@@ -109,6 +108,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90886" min="1" max="1" chance="100" /> <!-- Agathion Singer and Dancer Bracelet - 90-day -->
 		</capsuled_items>
@@ -121,6 +121,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90908" name="Agathion Rudolph Pack" additionalName="2-hour" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -133,6 +134,7 @@
 		<set name="time" val="120" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90909" min="1" max="1" chance="100" /> <!-- Agathion Rudolph - Not available -->
 		</capsuled_items>
@@ -164,6 +166,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90911" name="Battle Box Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -177,6 +180,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49757" min="1" max="1" chance="50" /> <!-- Sayha's Holy Water - Sealed -->
 			<item id="49758" min="1" max="1" chance="50" /> <!-- Blood Crystal -->
@@ -194,6 +198,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49665" min="1" max="1" chance="16.666667" /> <!-- B-grade Armor Pack -->
 			<item id="49666" min="1" max="1" chance="16.666667" /> <!-- B-grade Accessory Pack -->
@@ -215,6 +220,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49664" min="1" max="1" chance="20" /> <!-- B-grade Weapon Pack -->
 			<item id="49762" min="1" max="1" chance="20" /> <!-- A-grade Armor Material Pack -->
@@ -235,6 +241,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49760" min="1" max="1" chance="20" /> <!-- A-grade Armor Pack -->
 			<item id="49761" min="1" max="1" chance="20" /> <!-- A-grade Accessory Pack -->
@@ -255,6 +262,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="729" min="1" max="1" chance="16.666667" /> <!-- Scroll: Enchant Weapon -->
 			<item id="730" min="1" max="1" chance="16.666667" /> <!-- Scroll: Enchant Armor -->
@@ -273,6 +281,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90917" name="XP Scroll: 10M" additionalName="Sealed" type="EtcItem">
 		<!-- Recovers 100,000 XP. -->
@@ -359,6 +368,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90369" min="1" max="1" chance="11.111111" /> <!-- Topaz Chest -->
 			<item id="90370" min="1" max="1" chance="11.111111" /> <!-- Garnet Chest -->
@@ -378,6 +388,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90924" name="Aquamarine Lv. 1" additionalName="Sealed" type="Armor">
 		<!-- With a certain chance, recovers 12 MP when using skills. Effects of two identical jewels do not stack -->
@@ -551,7 +562,6 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="13660" level="3" /> <!-- Brooch Lv. 3 -->
-			<skill id="13661" level="3" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 			<skill id="13652" level="1" type="ON_EQUIP" /> <!-- Not used - Equip Brooch Lv. 3 -->
 			<skill id="13653" level="1" type="ON_UNEQUIP" /> <!-- Not used - Unequip Brooch Lv. 3 -->
 		</skills>
@@ -567,6 +577,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90378" min="1" max="1" chance="11.111111" /> <!-- Topaz Jewelry Box Lv. 4 -->
 			<item id="90381" min="1" max="1" chance="11.111111" /> <!-- Garnet Jewelry Box Lv. 4 -->
@@ -589,6 +600,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90924" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -603,6 +615,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90926" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -617,6 +630,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90927" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -631,6 +645,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90928" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -645,6 +660,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90929" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -659,6 +675,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90931" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -673,6 +690,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90932" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -687,6 +705,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90933" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -698,6 +717,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90945" name="Low-grade XP Scroll Ticket" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for XP Scroll: 10,000,000 by Arena Manager Rio or Balthus Knight Rash. -->
@@ -707,6 +727,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90946" name="Mid-grade XP Scroll Ticket" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for XP Scroll: 50,000,000 by Arena Manager Rio or Balthus Knight Rash. -->
@@ -716,6 +737,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90947" name="High-grade XP Scroll Ticket" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for XP Scroll: 100,000,000 by Arena Manager Rio or Balthus Knight Rash. -->
@@ -725,6 +747,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90948" name="Lucky Charm" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 d. When in inventory, Death XP Penalty -20%. Cannot be used by chaotic characters. -->
@@ -737,6 +760,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1518">
 			<player chaotic="false" />
 		</conditions>
@@ -787,6 +811,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90182" min="30" max="30" chance="100" /> <!-- Shining Golden Bait -->
 		</capsuled_items>
@@ -800,6 +825,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39364" level="1" /> <!-- Master Fisherman's Golden Pack -->
 		</skills>
@@ -813,6 +839,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39363" level="1" /> <!-- Master Fisherman's Silver Pack -->
 		</skills>
@@ -933,6 +960,7 @@
 		<set name="material" val="FISH" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="81" min="1" max="1" minEnchant="15" maxEnchant="15" chance="9.090909" /> <!-- Dragon Slayer -->
 			<item id="151" min="1" max="1" minEnchant="15" maxEnchant="15" chance="9.090909" /> <!-- Sword of Miracles -->
@@ -997,6 +1025,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90822" min="1" max="1" chance="33.333333" /> <!-- Sealed Doll of Border - Baium - 30-day -->
 			<item id="90823" min="1" max="1" chance="33.333333" /> <!-- Sealed Doll of Border - Queen Ant - 30-day -->
@@ -1014,6 +1043,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1518">
 			<player chaotic="false" />
 		</conditions>
@@ -1030,6 +1060,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90965" min="1" max="1" chance="100" /> <!-- Raid Lucky Charm - 7-day -->
 		</capsuled_items>
@@ -1043,6 +1074,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90968" name="GM Repi Gift Box" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1057,6 +1089,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46254" min="1" max="1" chance="25" /> <!-- Dandy's Home Run Ball - Sealed -->
 			<item id="49674" min="3" max="3" chance="25" /> <!-- XP Growth Scroll - Sealed -->
@@ -1113,6 +1146,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49513" min="1" max="1" chance="33.333333" /> <!-- Shining Pendant Polish box -->
 			<item id="90137" min="1" max="1" chance="33.333333" /> <!-- Matte Pendant Polish -->
@@ -1129,6 +1163,7 @@
 		<set name="material" val="FISH" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80" min="1" max="1" minEnchant="8" maxEnchant="8" chance="4.545455" /> <!-- Tallum Blade -->
 			<item id="81" min="1" max="1" minEnchant="8" maxEnchant="8" chance="4.545455" /> <!-- Dragon Slayer -->
@@ -1182,6 +1217,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90977" min="1" max="1" chance="100" /> <!-- Doll of Border - Baium - 7-day -->
 		</capsuled_items>
@@ -1198,6 +1234,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90978" min="1" max="1" chance="100" /> <!-- Doll of Border - Queen Ant - 7-day -->
 		</capsuled_items>
@@ -1214,6 +1251,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90979" min="1" max="1" chance="100" /> <!-- Doll of Border - Orfen - 7-day -->
 		</capsuled_items>
@@ -1378,6 +1416,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90987" name="Savior's Earring" additionalName="Sealed" type="Armor">
 		<!-- Acquired XP/ SP +2%, Max MP +20. Effects of two identical earrings do not stack. -->
@@ -1423,6 +1462,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51060" level="1" /> <!-- Savior's Earring Box -->
 		</skills>
@@ -1454,7 +1494,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<skills>
 			<skill id="39334" level="1" /> <!-- Lucky Fortune -->
 			<skill id="51061" level="1" /> <!-- Burglar's Luck -->
@@ -1536,6 +1576,7 @@
 		<set name="material" val="PAPER" />
 		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51063" level="1" /> <!-- Balthus Knights' Matte Varnish -->
 		</skills>
@@ -1578,6 +1619,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90995" min="1" max="1" chance="28.333333" /> <!-- Balthus Knights' Varnish -->
 			<item id="90997" min="1" max="1" chance="28.333333" /> <!-- Balthus Knights' Shining Varnish -->

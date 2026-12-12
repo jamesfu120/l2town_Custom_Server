@@ -90,6 +90,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="91.9333">
+					<item id="17" min="10" max="30" chance="100" /> <!-- Wooden Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="25" />
@@ -121,6 +128,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="40.8593">
+					<item id="1060" min="1" max="1" chance="100" /> <!-- Lesser Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="25" />
@@ -213,6 +227,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.8594">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="25" />
@@ -239,6 +260,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="85.9422">
+					<item id="1341" min="10" max="30" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14" />
 			<height normal="22" grown="26.4" />
@@ -333,6 +361,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.6213">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="25.5" />
@@ -358,6 +393,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="81.0667">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="25.5" />
@@ -450,13 +492,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="18.8978">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="30" />
 		</collision>
 	</npc>
 	<npc id="25012" level="54" type="Monster" name="Follower of Thieles" title="Raid Fighter">
-		<race>FAIRY</race>
+		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
 			<vitals hp="20218.52574311" hpRegen="85.8638759565958" mp="861" mpRegen="2.4" />
@@ -476,6 +525,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="85.04">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="20" />
@@ -577,6 +633,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="15.4489">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="25" grown="31" />
@@ -606,6 +669,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="69.52">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -702,6 +772,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="22.7733">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="22" />
@@ -728,6 +805,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="34.16">
+					<item id="1342" min="60" max="180" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="22" />
@@ -888,6 +972,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.072">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23" />
@@ -916,6 +1007,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="53.6">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="30" />
@@ -931,7 +1029,7 @@
 			<skill name="DDMagic_a" id="4194" level="3" /> <!-- BOSS Aura Burn -->
 			<skill name="SelfRangeDebuff_a" id="4183" level="3" /> <!-- Decrease P. Atk. -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="150" /> <!-- rhand: Elemental Sword -->
 		<acquire exp="1753455" sp="156895" />
@@ -985,7 +1083,7 @@
 		<parameters>
 			<skill name="PhysicalSpecial_a" id="4730" level="3" /> <!-- BOSS Mortal Blow -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="238" /> <!-- rhand: Dagger of Mana -->
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
@@ -1006,13 +1104,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.072">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" grown="11" />
 			<height normal="24" grown="26.4" />
 		</collision>
 	</npc>
 	<npc id="25025" level="33" type="Monster" name="Jeruna's Guard" title="Raid Fighter">
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="144" /> <!-- rhand: Sword of Occult -->
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
@@ -1032,6 +1137,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="53.6">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" grown="18" />
 			<height normal="25" grown="30.8" />
@@ -1125,6 +1237,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="66.64">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="27" />
@@ -1151,6 +1270,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="14.8089">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14" />
 			<height normal="24" grown="28.8" />
@@ -1246,6 +1372,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="17.4578">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="22" />
@@ -1271,6 +1404,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="78.56">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="28" />
@@ -1366,6 +1506,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="87.1429">
+					<item id="1343" min="20" max="60" chance="100" /> <!-- Silver Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="32" />
@@ -1398,6 +1545,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="87.1429">
+					<item id="1343" min="20" max="60" chance="100" /> <!-- Silver Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
@@ -1490,6 +1644,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="89.85">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -1518,6 +1679,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="89.85">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="6" />
 			<height normal="12" />
@@ -1616,6 +1784,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.7812">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="27" grown="34" />
@@ -1645,6 +1820,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="78.12">
+					<item id="1341" min="10" max="30" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="25" grown="31" />
@@ -1659,7 +1841,7 @@
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4752" level="3" /> <!-- BOSS Mortal Blow -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="221" lhand="109" /> <!-- rhand: Assassin Knife lhand: Shield of Solar Eclipse -->
 		<acquire exp="1018607" sp="103175" />
@@ -1735,13 +1917,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="56.5333">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="21.5" />
 		</collision>
 	</npc>
 	<npc id="25043" level="34" type="Monster" name="Remmel's Guard" title="Raid Fighter">
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="127" /> <!-- rhand: Crimson Sword -->
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
@@ -1761,6 +1950,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.1307">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -1862,6 +2058,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="61.2">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
@@ -1891,6 +2094,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="13.6">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="27" grown="34" />
@@ -1999,6 +2209,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="66.64">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
@@ -2028,6 +2245,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="14.8089">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="27" grown="34" />
@@ -2183,6 +2407,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="87.1429">
+					<item id="1343" min="20" max="60" chance="100" /> <!-- Silver Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
@@ -2209,6 +2440,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="87.1429">
+					<item id="1343" min="20" max="60" chance="100" /> <!-- Silver Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="42" />
@@ -2313,6 +2551,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="34.9167">
+					<item id="1344" min="60" max="180" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" grown="25" />
 			<height normal="45" grown="52" />
@@ -2341,6 +2586,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="34.9167">
+					<item id="1344" min="60" max="180" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="31" grown="36" />
@@ -2435,6 +2687,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="55.92">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -2463,6 +2722,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="12.4267">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
@@ -2555,6 +2821,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="11.6364">
+					<item id="1061" min="1" max="1" chance="100" /> <!-- Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="22" />
@@ -2585,6 +2858,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="21.3333">
+					<item id="1832" min="1" max="1" chance="100" /> <!-- Greater Antidote -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="42" />
@@ -2757,6 +3037,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="73.6">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="32" />
@@ -2783,6 +3070,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.472">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="35" />
@@ -2880,6 +3174,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="16.7822">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="25" />
@@ -2906,6 +3207,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="75.52">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="61" />
@@ -3004,6 +3312,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="18.8978">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="35" />
@@ -3034,6 +3349,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="85.04">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="30" />
@@ -3127,6 +3449,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="87.05">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />
@@ -3154,6 +3483,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="87.05">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="36" />
@@ -3170,7 +3506,7 @@
 			<skill name="SelfRangeDebuff_a" id="4182" level="2" /> <!-- Poison -->
 			<skill name="SelfRangeDebuffAnother_a" id="4187" level="2" /> <!-- Decrease Speed -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="730469" sp="69595" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
@@ -3244,6 +3580,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="22.5319">
+					<item id="1834" min="1" max="1" chance="100" /> <!-- Emergency Dressing -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="40" />
@@ -3269,6 +3612,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="50.6967">
+					<item id="17" min="20" max="60" chance="100" /> <!-- Wooden Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="40" />
@@ -3355,6 +3705,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.8594">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="22" />
@@ -3381,6 +3738,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="85.9422">
+					<item id="1341" min="10" max="30" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="25" />
@@ -3395,7 +3759,7 @@
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="3" /> <!-- Hold -->
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="1078255" sp="134578" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
@@ -3451,7 +3815,7 @@
 			<skill name="DDMagic_a" id="4196" level="3" /> <!-- Decrease Speed -->
 			<skill name="Debuff_a" id="4200" level="3" /> <!-- Decrease Atk. Spd. -->
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
 			<vitals hp="8799.94642214872" hpRegen="30.8726873073006" mp="447.96" mpRegen="1.8" />
@@ -3472,6 +3836,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="69.8667">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="15" />
@@ -3481,7 +3852,7 @@
 		<parameters>
 			<skill name="PhysicalSpecial_a" id="4727" level="3" /> <!-- Stun -->
 		</parameters>
-		<race>ELEMENTAL</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="10">
 			<vitals hp="13134.2483912668" hpRegen="30.8726873073006" mp="447.96" mpRegen="1.8" />
@@ -3501,6 +3872,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.3973">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="16" />
@@ -3590,6 +3968,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.7813">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="27" />
@@ -3616,6 +4001,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="89.0667">
+					<item id="1341" min="20" max="60" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
@@ -3773,6 +4165,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="21.9556">
+					<item id="1539" min="1" max="1" chance="100" /> <!-- Greater Healing Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="11" />
@@ -3802,6 +4201,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="98.8">
+					<item id="1342" min="20" max="60" chance="100" /> <!-- Fine Steel Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="36" />
@@ -3897,6 +4303,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="89.85">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="31" />
@@ -3923,6 +4336,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="89.85">
+					<item id="1344" min="20" max="60" chance="100" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="29" />
@@ -4014,6 +4434,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.8212">
+					<item id="6036" min="1" max="1" chance="100" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="5" />
 			<height normal="4.5" />
@@ -4043,6 +4470,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="82.1156">
+					<item id="1341" min="10" max="30" chance="100" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="35" />
 			<height normal="27" />

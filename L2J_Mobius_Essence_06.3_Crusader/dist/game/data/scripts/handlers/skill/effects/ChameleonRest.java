@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Chameleon Rest effect implementation.
+ * This class handles the logic for the {@code Chameleon Rest} skill effect.<br>
+ * It manages how the effect behaves when applied to a {@code Creature}.
  */
 public class ChameleonRest extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new instance of the {@code ChameleonRest} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the internal power and duration based on the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values for this effect.
+	 */
 	public ChameleonRest(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -47,18 +54,39 @@ public class ChameleonRest extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the bitmask of active effect flags.<br>
+	 * This method combines {@code EffectFlag.SILENT_MOVE} and {@code EffectFlag.RELAXING}.
+	 * @return The combined bitmask as a {@code long}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return (EffectFlag.SILENT_MOVE.getMask() | EffectFlag.RELAXING.getMask());
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RELAXING;
 	}
 	
+	/**
+	 * Handles the periodic logic for this effect.<br>
+	 * It checks if the target is alive and sitting.<br>
+	 * It reduces the mana of the target based on the effect power.<br>
+	 * Returns {@code false} if requirements are not met or if mana is insufficient.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The item used to trigger the skill, if any.
+	 * @return {@code true} if the effect continues, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -83,6 +111,16 @@ public class ChameleonRest extends AbstractEffect
 		return skill.isToggle();
 	}
 	
+	/**
+	 * This method is called when the effect first begins.<br>
+	 * It forces the {@code effected} creature to enter a resting state.<br>
+	 * Players will be forced to sit down.<br>
+	 * Non-player creatures will have their AI set to rest.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 * @param item The {@code Item} used to apply this effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

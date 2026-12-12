@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it of a cross-event reset.<br>
+ * It handles the synchronization of event data when a new cycle begins.
  * @author Smoto
  */
 public class ExCrossEventReset extends ServerPacket

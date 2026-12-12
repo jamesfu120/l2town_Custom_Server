@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.SystemMessageId.SMLocalisation;
 
 /**
+ * Represents a system message sent from the server to the client.<br>
+ * This packet is used to display general information, warnings, or notifications to players.
  * @author Forsaiken
  */
 public class SystemMessage extends ServerPacket
@@ -107,12 +109,24 @@ public class SystemMessage extends ServerPacket
 	private final SystemMessageId _smId;
 	private int _paramIndex;
 	
+	/**
+	 * Creates a new {@code SystemMessage} using a specific ID.<br>
+	 * This constructor retrieves the corresponding {@code SystemMessageId}.<br>
+	 * It also initializes the required parameters for the message.
+	 * @param id The unique identifier for the system message.
+	 */
 	public SystemMessage(int id)
 	{
 		_smId = SystemMessageId.getSystemMessageId(id);
-		_params = _smId.getParamCount() > 0 ? new SMParam[_smId.getParamCount()] : EMPTY_PARAM_ARRAY;
+		final int paramCount = _smId.getParamCount();
+		_params = paramCount > 0 ? new SMParam[paramCount] : EMPTY_PARAM_ARRAY;
 	}
 	
+	/**
+	 * Creates a new {@code SystemMessage} using a specific identifier.<br>
+	 * This constructor initializes the message with its required parameters.
+	 * @param smId The unique {@code SystemMessageId} for this message.
+	 */
 	public SystemMessage(SystemMessageId smId)
 	{
 		if (smId == null)
@@ -121,9 +135,16 @@ public class SystemMessage extends ServerPacket
 		}
 		
 		_smId = smId;
-		_params = smId.getParamCount() > 0 ? new SMParam[smId.getParamCount()] : EMPTY_PARAM_ARRAY;
+		final int paramCount = smId.getParamCount();
+		_params = paramCount > 0 ? new SMParam[paramCount] : EMPTY_PARAM_ARRAY;
 	}
 	
+	/**
+	 * Creates a new {@code SystemMessage} using a raw text string.<br>
+	 * This constructor sets the message ID to {@code S1_2}.<br>
+	 * The provided text is added as the first parameter.
+	 * @param text The text content to be displayed in the system message.
+	 */
 	public SystemMessage(String text)
 	{
 		if (text == null)
@@ -136,16 +157,31 @@ public class SystemMessage extends ServerPacket
 		addString(text);
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this system message.<br>
+	 * This value corresponds to the ID defined in {@code SystemMessageId}.
+	 * @return The integer ID of the system message.
+	 */
 	public int getId()
 	{
 		return _smId.getId();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this system message.<br>
+	 * This ID is used to determine which localization string to display.
+	 * @return The {@code SystemMessageId} associated with this message.
+	 */
 	public SystemMessageId getSystemMessageId()
 	{
 		return _smId;
 	}
 	
+	/**
+	 * Adds a new {@code SMParam} to the internal parameter list.<br>
+	 * This method expands the array if necessary and updates the parameter count.
+	 * @param param The {@code SMParam} object to append.
+	 */
 	private void append(SMParam param)
 	{
 		if (_paramIndex >= _params.length)
@@ -158,6 +194,12 @@ public class SystemMessage extends ServerPacket
 		_params[_paramIndex++] = param;
 	}
 	
+	/**
+	 * Adds a plain text string to the system message.<br>
+	 * This method appends the provided {@code text} as a new parameter.
+	 * @param text The string content to be added.
+	 * @return The current {@code SystemMessage} instance for chaining.
+	 */
 	public SystemMessage addString(String text)
 	{
 		append(new SMParam(TYPE_TEXT, text));
@@ -165,23 +207,10 @@ public class SystemMessage extends ServerPacket
 	}
 	
 	/**
-	 * Appends a Castle name parameter type, the name will be read from CastleName-e.dat.<br>
-	 * <ul>
-	 * <li>1-9 Castle names</li>
-	 * <li>21 Fortress of Resistance</li>
-	 * <li>22-33 Clan Hall names</li>
-	 * <li>34 Devastated Castle</li>
-	 * <li>35 Bandit Stronghold</li>
-	 * <li>36-61 Clan Hall names</li>
-	 * <li>62 Rainbow Springs</li>
-	 * <li>63 Wild Beast Reserve</li>
-	 * <li>64 Fortress of the Dead</li>
-	 * <li>81-89 Territory names</li>
-	 * <li>90-100 null</li>
-	 * <li>101-121 Fortress names</li>
-	 * </ul>
-	 * @param number the conquerable entity
-	 * @return the system message with the proper parameter
+	 * Adds a castle identifier to the system message.<br>
+	 * This method appends a value of type {@code TYPE_CASTLE_NAME} to the message.
+	 * @param number The unique identifier for the castle.
+	 * @return The current {@code SystemMessage} instance.
 	 */
 	public SystemMessage addCastleId(int number)
 	{
@@ -189,6 +218,12 @@ public class SystemMessage extends ServerPacket
 		return this;
 	}
 	
+	/**
+	 * Adds an integer value to the system message.<br>
+	 * This method appends a new {@code TYPE_INT_NUMBER} parameter to the current message.
+	 * @param number The integer value to add.
+	 * @return The current {@code SystemMessage} instance.
+	 */
 	public SystemMessage addInt(int number)
 	{
 		append(new SMParam(TYPE_INT_NUMBER, number));
@@ -201,15 +236,22 @@ public class SystemMessage extends ServerPacket
 	// return this;
 	// }
 	
+	/**
+	 * Adds the visible name of a {@code Player} to the system message.<br>
+	 * This method retrieves the name from the player's appearance and appends it.
+	 * @param pc The {@code Player} object whose name will be added.
+	 * @return The current {@code SystemMessage} instance.
+	 */
 	public SystemMessage addPcName(Player pc)
 	{
 		return addString(pc.getAppearance().getVisibleName());
 	}
 	
 	/**
-	 * ID from doorData.xml
-	 * @param doorId
-	 * @return
+	 * Adds a door name to the system message.<br>
+	 * This method uses the provided {@code doorId} to fetch and include the correct name.
+	 * @param doorId The unique identifier of the door.
+	 * @return The current {@code SystemMessage} instance for chaining.
 	 */
 	public SystemMessage addDoorName(int doorId)
 	{
@@ -217,16 +259,36 @@ public class SystemMessage extends ServerPacket
 		return this;
 	}
 	
+	/**
+	 * Adds the name of an {@code Npc} to the system message.<br>
+	 * This method retrieves the template from the provided {@code Npc} object.<br>
+	 * It then appends the corresponding name to the message.
+	 * @param npc The {@code Npc} entity whose name should be added.
+	 * @return The updated {@code SystemMessage} object.
+	 */
 	public SystemMessage addNpcName(Npc npc)
 	{
 		return addNpcName(npc.getTemplate());
 	}
 	
+	/**
+	 * Adds the name of a {@code Summon} to the system message.<br>
+	 * This method retrieves the name based on the {@code Summon} ID.
+	 * @param npc The {@code Summon} object containing the name information.
+	 * @return The updated {@code SystemMessage} object.
+	 */
 	public SystemMessage addNpcName(Summon npc)
 	{
 		return addNpcName(npc.getId());
 	}
 	
+	/**
+	 * Adds the name of an NPC based on a provided {@code NpcTemplate}.<br>
+	 * If the template uses a server-side name, that name is added.<br>
+	 * Otherwise, it adds the name associated with the template ID.
+	 * @param template The {@code NpcTemplate} to retrieve the name from.
+	 * @return The updated {@code SystemMessage} object.
+	 */
 	public SystemMessage addNpcName(NpcTemplate template)
 	{
 		if (template.isUsingServerSideName())
@@ -237,22 +299,48 @@ public class SystemMessage extends ServerPacket
 		return addNpcName(template.getId());
 	}
 	
+	/**
+	 * Adds an NPC name to the system message.<br>
+	 * This method uses the provided {@code id} to resolve the correct name.
+	 * @param id The unique identifier of the NPC.
+	 * @return The current {@code SystemMessage} instance.
+	 */
 	public SystemMessage addNpcName(int id)
 	{
 		append(new SMParam(TYPE_NPC_NAME, 1000000 + id));
 		return this;
 	}
 	
+	/**
+	 * Adds the name of an {@code Item} to the system message.<br>
+	 * This method retrieves the item ID and uses it to format the display name.
+	 * @param item The {@code Item} object to include in the message.
+	 * @return The updated {@code SystemMessage} object.
+	 */
 	public SystemMessage addItemName(Item item)
 	{
 		return addItemName(item.getId());
 	}
 	
+	/**
+	 * Adds the name of an item to the system message.<br>
+	 * This method retrieves the name from the provided {@code ItemTemplate}.
+	 * @param item The {@code ItemTemplate} containing the item data.
+	 * @return The updated {@code SystemMessage} object.
+	 */
 	public SystemMessage addItemName(ItemTemplate item)
 	{
 		return addItemName(item.getId());
 	}
 	
+	/**
+	 * Adds the name of an item to the system message.<br>
+	 * It retrieves the item template using the provided {@code id}.<br>
+	 * If the display ID does not match the input, it adds the raw name as a string.<br>
+	 * Otherwise, it appends the item name parameter.
+	 * @param id The unique identifier of the item to add.
+	 * @return The current {@code SystemMessage} instance.
+	 */
 	public SystemMessage addItemName(int id)
 	{
 		final ItemTemplate item = ItemData.getInstance().getTemplate(id);
@@ -265,6 +353,14 @@ public class SystemMessage extends ServerPacket
 		return this;
 	}
 	
+	/**
+	 * Adds the name of a zone to the system message.<br>
+	 * This method uses the provided coordinates to identify the location.
+	 * @param x The x coordinate of the zone.
+	 * @param y The y coordinate of the zone.
+	 * @param z The z coordinate of the zone.
+	 * @return The current {@code SystemMessage} instance.
+	 */
 	public SystemMessage addZoneName(int x, int y, int z)
 	{
 		append(new SMParam(TYPE_ZONE_NAME, new int[]
@@ -276,21 +372,43 @@ public class SystemMessage extends ServerPacket
 		return this;
 	}
 	
+	/**
+	 * Adds the name of a {@code Skill} to the system message.<br>
+	 * It checks if the display ID matches the internal ID.<br>
+	 * If they differ, it adds the skill name as a string.<br>
+	 * Otherwise, it adds the skill with its level and sub-level details.
+	 * @param skill The {@code Skill} object to include in the message.
+	 * @return The updated {@code SystemMessage} instance.
+	 */
 	public SystemMessage addSkillName(Skill skill)
 	{
-		if (skill.getId() != skill.getDisplayId())
+		final int skillId = skill.getId();
+		if (skillId != skill.getDisplayId())
 		{
 			return addString(skill.getName());
 		}
 		
-		return addSkillName(skill.getId(), skill.getLevel());
+		return addSkillName(skillId, skill.getLevel());
 	}
 	
+	/**
+	 * Adds a skill name to the {@code SystemMessage}.<br>
+	 * This method uses the default level of 1 and sub-level of 0.
+	 * @param id The unique identifier for the skill.
+	 * @return The updated {@code SystemMessage} object.
+	 */
 	public SystemMessage addSkillName(int id)
 	{
 		return addSkillName(id, 1);
 	}
 	
+	/**
+	 * Adds a skill name to the system message.<br>
+	 * This method uses both the skill ID and its level.
+	 * @param id The unique identifier of the skill.
+	 * @param lvl The level of the skill.
+	 * @return The current {@code SystemMessage} instance.
+	 */
 	public SystemMessage addSkillName(int id, int lvl)
 	{
 		append(new SMParam(TYPE_SKILL_NAME, new int[]
@@ -302,9 +420,10 @@ public class SystemMessage extends ServerPacket
 	}
 	
 	/**
-	 * Elemental name - 0(Fire) ...
-	 * @param type
-	 * @return
+	 * Adds an elemental type to the system message.<br>
+	 * This method appends a parameter of type {@code TYPE_ELEMENT_NAME}.
+	 * @param type The integer value representing the element type.
+	 * @return The current {@code SystemMessage} instance for chaining.
 	 */
 	public SystemMessage addElemental(int type)
 	{
@@ -313,9 +432,10 @@ public class SystemMessage extends ServerPacket
 	}
 	
 	/**
-	 * ID from sysstring-e.dat
-	 * @param type
-	 * @return
+	 * Adds a system string parameter to the message.<br>
+	 * This method appends a value of type {@code TYPE_SYSTEM_STRING}.
+	 * @param type The integer value to be added as a system string.
+	 * @return The current {@code SystemMessage} instance for chaining.
 	 */
 	public SystemMessage addSystemString(int type)
 	{
@@ -324,9 +444,10 @@ public class SystemMessage extends ServerPacket
 	}
 	
 	/**
-	 * Instance name from instantzonedata-e.dat
-	 * @param type id of instance
-	 * @return
+	 * Adds an instance name to the system message.<br>
+	 * This method appends a parameter of type {@code TYPE_INSTANCE_NAME}.
+	 * @param type The unique identifier for the instance.
+	 * @return The current {@code SystemMessage} object.
 	 */
 	public SystemMessage addInstanceName(int type)
 	{
@@ -334,6 +455,10 @@ public class SystemMessage extends ServerPacket
 		return this;
 	}
 	
+	/**
+	 * Retrieves the list of parameters associated with this system message.
+	 * @return an array of {@code SMParam} objects.
+	 */
 	public SMParam[] getParams()
 	{
 		return _params;
@@ -372,18 +497,20 @@ public class SystemMessage extends ServerPacket
 			}
 		}
 		
-		buffer.writeInt(_smId.getId());
+		final int smId = _smId.getId();
+		buffer.writeInt(smId);
 		buffer.writeInt(_params.length);
 		for (SMParam param : _params)
 		{
 			if (param == null)
 			{
-				PacketLogger.warning("Found null parameter for SystemMessageId " + _smId);
+				PacketLogger.warning("Found null parameter for SystemMessageId " + smId);
 				continue;
 			}
 			
-			buffer.writeInt(param.getType());
-			switch (param.getType())
+			final int type = param.getType();
+			buffer.writeInt(type);
+			switch (type)
 			{
 				case TYPE_TEXT:
 				case TYPE_PLAYER_NAME:

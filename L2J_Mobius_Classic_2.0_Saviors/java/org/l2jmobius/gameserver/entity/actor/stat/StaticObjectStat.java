@@ -22,19 +22,40 @@ package org.l2jmobius.gameserver.entity.actor.stat;
 
 import org.l2jmobius.gameserver.entity.actor.instance.StaticObject;
 
+/**
+ * Represents the statistics for a {@code StaticObject}.<br>
+ * This class handles data specific to non-living entities in the game world.<br>
+ * It extends {@code CreatureStat} to provide base functionality for static objects.
+ */
 public class StaticObjectStat extends CreatureStat
 {
+	/**
+	 * Creates a new {@code StaticObjectStat} instance.<br>
+	 * This constructor initializes the statistics for a specific object.
+	 * @param activeChar The {@code StaticObject} associated with these stats.
+	 */
 	public StaticObjectStat(StaticObject activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the {@code StaticObject} associated with this statistic.<br>
+	 * This method returns the character currently being modified by these stats.
+	 * @return the current {@code StaticObject} instance.
+	 */
 	@Override
 	public StaticObject getActiveChar()
 	{
 		return (StaticObject) super.getActiveChar();
 	}
 	
+	/**
+	 * Retrieves the level of the associated character.<br>
+	 * This method calls {@code getActiveChar()} to find the current actor.<br>
+	 * It then returns that actor's level as a {@code byte}.
+	 * @return The level of the active character.
+	 */
 	@Override
 	public byte getLevel()
 	{

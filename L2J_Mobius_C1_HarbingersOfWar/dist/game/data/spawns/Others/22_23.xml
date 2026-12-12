@@ -1,11 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="22_23">
-		<npc id="20781" x="68440" y="165830" z="-3560" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="68742" y="165652" z="-3560" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="20781" x="68943" y="166008" z="-3560" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Shaman -->
-		<npc id="27097" x="75152" y="165688" z="-3684" heading="0" respawnDelay="180" /> <!-- Singing Flower Darkling -->
-		<npc id="27097" x="75555" y="166044" z="-3684" heading="0" respawnDelay="180" /> <!-- Singing Flower Darkling -->
-		<npc id="27097" x="75655" y="165866" z="-3684" heading="0" respawnDelay="180" /> <!-- Singing Flower Darkling -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="giran_t22_23_001">
+		<territories>
+			<territory name="giran_t22_23_001" minZ="-3549" maxZ="-2949">
+				<node x="65602" y="166341" />
+				<node x="70086" y="165033" />
+				<node x="70638" y="168489" />
+				<node x="66442" y="170981" />
+				<node x="65638" y="170857" />
+			</territory>
+		</territories>
+		<npc id="20252" count="5" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="10" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="11" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t22_23_002">
+		<territories>
+			<territory name="giran_t22_23_002" minZ="-3622" maxZ="-2822">
+				<node x="66435" y="170933" />
+				<node x="69447" y="169173" />
+				<node x="69875" y="171953" />
+				<node x="67547" y="172141" />
+			</territory>
+		</territories>
+		<npc id="20253" count="5" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="4" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t22_23_003">
+		<territories>
+			<territory name="giran_t22_23_003" minZ="-3731" maxZ="-2931">
+				<node x="70906" y="173500" />
+				<node x="75774" y="169760" />
+				<node x="75186" y="171144" />
+				<node x="71786" y="173792" />
+			</territory>
+		</territories>
+		<npc id="20253" count="4" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="5" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t22_23_004">
+		<territories>
+			<territory name="giran_t22_23_004" minZ="-3523" maxZ="-2323">
+				<node x="67630" y="172205" />
+				<node x="69870" y="172037" />
+				<node x="71242" y="173133" />
+				<node x="70110" y="173705" />
+			</territory>
+		</territories>
+		<npc id="20253" count="4" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="3" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t22_23_005">
+		<territories>
+			<territory name="giran_t22_23_005" minZ="-3451" maxZ="-2151">
+				<node x="65746" y="176619" />
+				<node x="69306" y="177831" />
+				<node x="67778" y="181431" />
+				<node x="66802" y="182271" />
+				<node x="65802" y="181643" />
+			</territory>
+		</territories>
+		<npc id="20252" count="4" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="7" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="9" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t22_23_030">
+		<territories>
+			<territory name="giran_t22_23_030" minZ="-3573" maxZ="-3173">
+				<node x="67805" y="166730" />
+				<node x="69501" y="165870" />
+				<node x="69645" y="168094" />
+				<node x="67477" y="169518" />
+			</territory>
+		</territories>
+		<npc id="20168" count="7" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="quest_030919_22_23_001">
+		<territories>
+			<territory name="quest_030919_22_23_001" minZ="-3560" maxZ="-3160">
+				<node x="67572" y="166920" />
+				<node x="69300" y="165652" />
+				<node x="70464" y="168184" />
+				<node x="67880" y="169416" />
+			</territory>
+		</territories>
+		<npc id="20781" count="3" respawnTime="180sec" /> <!-- Delu Lizardman Shaman -->
+	</spawn>
+	<spawn name="quest_030919_22_23_002">
+		<territories>
+			<territory name="quest_030919_22_23_002" minZ="-3684" maxZ="-3284">
+				<node x="75020" y="165688" />
+				<node x="75892" y="165920" />
+				<node x="75932" y="166212" />
+				<node x="74872" y="166096" />
+			</territory>
+		</territories>
+		<npc id="27097" count="3" respawnTime="180sec" /> <!-- Singing Flower Darkling -->
 	</spawn>
 </list>

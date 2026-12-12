@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the AI scripts for boss enemies located in the Tower of Insolence.<br>
+ * It defines specific behaviors and logic for these unique NPCs.
  * @author Mobius
  */
 public class WatchmenBosses extends Script
@@ -75,17 +77,29 @@ public class WatchmenBosses extends Script
 		new Location(-80904, 13976, -10309),
 	};
 	
+	/**
+	 * Initializes the boss script logic.<br>
+	 * Registers kill IDs for specific bosses.<br>
+	 * Starts quest timers for spawning all three watchmen.
+	 */
 	private WatchmenBosses()
 	{
 		addKillId(WATCHMAN_OF_THE_FORGOTTEN, WATCHMAN_OF_THE_RESURRECTED, WATCHMAN_OF_THE_CURSED);
 		
-		startQuestTimer("SPAWN_WATCHMAN_OF_THE_FORGOTTEN", 1000, null, null);
-		startQuestTimer("SPAWN_WATCHMAN_OF_THE_RESURRECTED", 1000, null, null);
-		startQuestTimer("SPAWN_WATCHMAN_OF_THE_CURSED", 1000, null, null);
+		startScriptTimer("SPAWN_WATCHMAN_OF_THE_FORGOTTEN", 1000);
+		startScriptTimer("SPAWN_WATCHMAN_OF_THE_RESURRECTED", 1000);
+		startScriptTimer("SPAWN_WATCHMAN_OF_THE_CURSED", 1000);
 	}
 	
+	/**
+	 * Handles specific timer events for the Watchmen bosses.<br>
+	 * This method triggers NPC spawning based on the provided event string.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -105,10 +119,15 @@ public class WatchmenBosses extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic that occurs when an {@code Npc} is killed.<br>
+	 * This method triggers specific script timers based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was a result of a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -116,22 +135,27 @@ public class WatchmenBosses extends Script
 		{
 			case WATCHMAN_OF_THE_FORGOTTEN:
 			{
-				startQuestTimer("SPAWN_WATCHMAN_OF_THE_FORGOTTEN", 28800000, null, null);
+				startScriptTimer("SPAWN_WATCHMAN_OF_THE_FORGOTTEN", 28800000);
 				break;
 			}
 			case WATCHMAN_OF_THE_RESURRECTED:
 			{
-				startQuestTimer("SPAWN_WATCHMAN_OF_THE_RESURRECTED", 28800000, null, null);
+				startScriptTimer("SPAWN_WATCHMAN_OF_THE_RESURRECTED", 28800000);
 				break;
 			}
 			case WATCHMAN_OF_THE_CURSED:
 			{
-				startQuestTimer("SPAWN_WATCHMAN_OF_THE_CURSED", 28800000, null, null);
+				startScriptTimer("SPAWN_WATCHMAN_OF_THE_CURSED", 28800000);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code WatchmenBosses} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WatchmenBosses();

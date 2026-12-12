@@ -25,6 +25,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.gameserver.ai.CreatureAI;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.custom.AutoPlayConfig;
@@ -34,6 +35,7 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AutoPlaySettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.item.Weapon;
@@ -44,16 +46,23 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Manages the execution of automated actions for players and their summons.<br>
+ * This class handles background tasks to simulate gameplay behavior based on {@code AutoPlaySettingsHolder} configurations.
  * @author Mobius
  */
 public class AutoPlayTaskManager
 {
 	private static final Set<Set<Player>> POOLS = ConcurrentHashMap.newKeySet();
+	private static final Set<Player> THINKING_PLAYERS = ConcurrentHashMap.newKeySet();
 	private static final Map<Player, Integer> IDLE_COUNT = new ConcurrentHashMap<>();
 	private static final int POOL_SIZE = 200;
 	private static final int TASK_DELAY = 700;
 	private static final Integer AUTO_ATTACK_ACTION = 2;
 	
+	/**
+	 * Initializes a new instance of the {@code AutoPlayTaskManager}.<br>
+	 * This constructor is protected to restrict instantiation.
+	 */
 	protected AutoPlayTaskManager()
 	{
 	}
@@ -75,91 +84,128 @@ public class AutoPlayTaskManager
 				return;
 			}
 			
-			PLAY: for (Player player : _players)
+			for (Player player : _players)
 			{
-				if (!player.isOnline() || (player.isInOfflineMode() && !player.isOfflinePlay()) || !AutoPlayConfig.ENABLE_AUTO_PLAY)
+				// A cast completion may think for the player on its own thread, so a pool pass never overlaps it.
+				if (THINKING_PLAYERS.add(player))
 				{
-					stopAutoPlay(player);
-					continue PLAY;
-				}
-				
-				if (player.isSitting() || player.isCastingNow() || (player.getQueuedSkill() != null))
-				{
-					continue PLAY;
-				}
-				
-				// Next target mode.
-				final int targetMode = player.getAutoPlaySettings().getNextTargetMode();
-				
-				// Skip thinking.
-				final WorldObject target = player.getTarget();
-				if ((target != null) && target.isCreature())
-				{
-					final Creature creature = target.asCreature();
-					if (creature.isAlikeDead() || !isTargetModeValid(targetMode, player, creature))
+					try
 					{
-						// Logic for Spoil (254) skill.
-						if (creature.isMonster() && creature.isDead() && player.getAutoUseSettings().getAutoSkills().contains(254))
+						think(player);
+					}
+					finally
+					{
+						THINKING_PLAYERS.remove(player);
+					}
+				}
+			}
+		}
+		
+		private void think(Player player)
+		{
+			if (!player.isOnline() || (player.getOfflineMode().isEnabled() && !player.getOfflineMode().isPlayRunning()) || !AutoPlayConfig.ENABLE_AUTO_PLAY)
+			{
+				stopAutoPlay(player);
+				return;
+			}
+			
+			if (player.isSitting() || player.isCastingNow() || (player.getQueuedSkill() != null))
+			{
+				return;
+			}
+			
+			// Next target mode.
+			final int targetMode = player.getAutoPlaySettings().getNextTargetMode();
+			
+			// Skip thinking.
+			final WorldObject target = player.getTarget();
+			if ((target != null) && target.isCreature())
+			{
+				final Creature creature = target.asCreature();
+				if (creature.isAlikeDead() || !isTargetModeValid(targetMode, player, creature))
+				{
+					// Logic for Spoil (254) and Spoil Festival (302) skills.
+					if (creature.isMonster() && creature.isDead() && (player.getAutoUseSettings().getAutoSkills().contains(254) || player.getAutoUseSettings().getAutoSkills().contains(302)))
+					{
+						Skill sweeper = null;
+						if (player.getAutoUseSettings().getAutoSkills().contains(302))
 						{
-							final Skill sweeper = player.getKnownSkill(42);
-							if (sweeper != null)
+							sweeper = player.getKnownSkill(444); // Sweeper Festival
+						}
+						
+						if (sweeper == null)
+						{
+							sweeper = player.getKnownSkill(42); // Sweeper
+						}
+						
+						if (sweeper != null)
+						{
+							final Monster monster = target.asMonster();
+							if (monster.checkSpoilOwner(player, false))
 							{
-								final Monster monster = target.asMonster();
-								if (monster.checkSpoilOwner(player, false))
+								// Move to target.
+								if (player.calculateDistance2D(target) > 40)
 								{
-									// Move to target.
-									if (player.calculateDistance2D(target) > 40)
+									if (!player.isMoving())
 									{
-										if (!player.isMoving())
-										{
-											player.getAI().setIntentionMoveTo(target);
-										}
-										
-										continue PLAY;
+										player.getAI().setIntentionMoveTo(target);
 									}
 									
-									// Sweep target.
-									player.doCast(sweeper);
-									continue PLAY;
+									return;
 								}
+								
+								// Sweep target.
+								player.doCast(sweeper);
+								return;
 							}
 						}
-						
-						// Clear target.
-						player.setTarget(null);
 					}
-					else if ((creature.getTarget() == player) || (creature.getTarget() == null))
+					
+					// Clear target.
+					player.setTarget(null);
+				}
+				else
+				{
+					// GeoEngine can see target check.
+					if (!GeoEngine.getInstance().canSeeTarget(player, creature))
 					{
-						// GeoEngine can see target check.
-						if (!GeoEngine.getInstance().canSeeTarget(player, creature))
+						player.setTarget(null);
+						return;
+					}
+					
+					// Summons are ordered on the current target, no matter what that target is busy with.
+					final Summon summon = player.getSummon();
+					if (summon != null)
+					{
+						final CreatureAI summonAI = summon.getAI();
+						final Intention summonIntention = summonAI.getIntention();
+						final boolean alreadyEngaged = (summonIntention == Intention.ATTACK) && (summonAI.getTarget() == creature);
+						if (summon.hasAI() && !summon.isMoving() && !summon.isDisabled() && !alreadyEngaged && (summonIntention != Intention.CAST) && creature.isAutoAttackable(player))
 						{
-							player.setTarget(null);
-							continue PLAY;
+							summonAI.setIntentionAttack(creature);
 						}
-						
-						// Logic adjustment for summons not attacking.
-						final Summon summon = player.getSummon();
-						if ((summon != null) && summon.hasAI() && !summon.isMoving() && !summon.isDisabled() && (summon.getAI().getIntention() != Intention.ATTACK) && (summon.getAI().getIntention() != Intention.CAST) && creature.isAutoAttackable(player) && GeoEngine.getInstance().canSeeTarget(player, creature))
-						{
-							summon.getAI().setIntentionAttack(creature);
-						}
-						
+					}
+					
+					if ((creature.getTarget() == player) || (creature.getTarget() == null))
+					{
 						// We take granted that mage classes do not auto hit.
 						if (isMageCaster(player))
 						{
-							// A caster out of range would otherwise stand still casting at a target it never approaches.
-							if ((player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
+							// A caster out of range would otherwise stand still casting at a target it never approaches, so walk it into skill range.
+							// Skip this when a pet or servitor is doing the fighting, otherwise the owner runs across the map to every far mob and up to its corpse.
+							if (!player.hasServitors() && !player.hasPet() && (player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
 							{
 								player.getAI().setIntentionMoveTo(creature);
 							}
 							
-							continue PLAY;
+							return;
 						}
 						
 						// Check if actually attacking.
 						if (player.hasAI() && !player.isAttackingNow() && !player.isCastingNow() && !player.isMoving() && !player.isDisabled())
 						{
-							if (player.getAI().getIntention() != Intention.ATTACK)
+							final CreatureAI playerAI = player.getAI();
+							if (playerAI.getIntention() != Intention.ATTACK)
 							{
 								if (creature.isAutoAttackable(player))
 								{
@@ -167,10 +213,10 @@ public class AutoPlayTaskManager
 									if (!GeoEngine.getInstance().canSeeTarget(player, creature))
 									{
 										player.setTarget(null);
-										continue PLAY;
+										return;
 									}
 									
-									player.getAI().setIntentionAttack(creature);
+									playerAI.setIntentionAttack(creature);
 								}
 							}
 							else
@@ -180,7 +226,7 @@ public class AutoPlayTaskManager
 								if (player.isAttackingNow() || player.isCastingNow() || player.isMoving())
 								{
 									IDLE_COUNT.remove(player);
-									continue PLAY;
+									return;
 								}
 								
 								final Weapon weapon = player.getActiveWeaponItem();
@@ -217,115 +263,133 @@ public class AutoPlayTaskManager
 							}
 						}
 						
-						continue PLAY;
+						return;
 					}
 				}
+			}
+			
+			// Reset idle count.
+			IDLE_COUNT.remove(player);
+			
+			// Pickup.
+			if (player.getAutoPlaySettings().doPickup())
+			{
+				// A nearly full bag still takes stackable items that merge into an existing stack.
+				final boolean inventoryUnder90 = player.isInventoryUnder90(false);
 				
-				// Reset idle count.
-				IDLE_COUNT.remove(player);
-				
-				// Pickup.
-				if (player.getAutoPlaySettings().doPickup() && player.isInventoryUnder90(false))
+				// First item we can act on: either reachable far (move to it) or reachable close + pickup-eligible.
+				final Item droppedItem = World.getFirstVisibleObjectInRange(player, Item.class, 200, item ->
 				{
-					// First item we can act on: either reachable far (move to it) or reachable close + pickup-eligible.
-					final Item droppedItem = World.getFirstVisibleObjectInRange(player, Item.class, 200, item ->
+					if (!item.isSpawned() || AutoPlayConfig.IGNORED_AUTO_PICK_ITEMS.contains(item.getId()) || !GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), item.getX(), item.getY(), item.getZ(), player.getInstanceWorld()))
 					{
-						if (!item.isSpawned() || AutoPlayConfig.IGNORED_AUTO_PICK_ITEMS.contains(item.getId()) || !GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), item.getX(), item.getY(), item.getZ(), player.getInstanceId()))
-						{
-							return false;
-						}
-						// Far item: we can move to it.
-						if (player.calculateDistance2D(item) > 20)
-						{
-							return true;
-						}
-						// Close item: must be unprotected or owned by player.
-						return !item.isProtected() || (item.getOwnerId() == player.getObjectId());
-					});
-					
-					if (droppedItem != null)
-					{
-						if (player.calculateDistance2D(droppedItem) > 20)
-						{
-							if (!player.isMoving())
-							{
-								player.getAI().setIntentionMoveTo(droppedItem);
-							}
-							
-							continue PLAY;
-						}
-						
-						// Item is close and pickup-eligible.
-						player.doPickupItem(droppedItem);
-						continue PLAY; // Avoid pickup being skipped.
-					}
-				}
-				
-				// Find target.
-				Creature creature = null;
-				final Party party = player.getParty();
-				final Player leader = party == null ? null : party.getLeader();
-				if (AutoPlayConfig.ENABLE_AUTO_ASSIST && (party != null) && (leader != null) && (leader != player) && !leader.isDead())
-				{
-					if (leader.calculateDistance3D(player) < (PlayerConfig.ALT_PARTY_RANGE * 2 /* 2? */))
-					{
-						final WorldObject leaderTarget = leader.getTarget();
-						if ((leaderTarget != null) && (leaderTarget.isAttackable() || (leaderTarget.isPlayable() && !party.containsPlayer(leaderTarget.asPlayer()))))
-						{
-							creature = leaderTarget.asCreature();
-						}
-						else if ((player.getAI().getIntention() != Intention.FOLLOW) && !player.isDisabled())
-						{
-							player.getAI().setIntentionFollow(leader);
-						}
-					}
-				}
-				else
-				{
-					creature = World.getNearestVisibleObjectInRange(player, Creature.class, player.getAutoPlaySettings().isShortRange() && (targetMode != 2 /* Characters */) ? AutoPlayConfig.AUTO_PLAY_SHORT_RANGE : AutoPlayConfig.AUTO_PLAY_LONG_RANGE, nearby ->
-					{
-						// Skip unavailable creatures.
-						if (nearby.isAlikeDead())
-						{
-							return false;
-						}
-						
-						// Check creature target.
-						if (player.getAutoPlaySettings().isRespectfulHunting() && !nearby.isPlayable() && (nearby.getTarget() != null) && (nearby.getTarget() != player) && !(player.hasSummon() && (player.getSummon().getObjectId() == nearby.getTarget().getObjectId())))
-						{
-							return false;
-						}
-						
-						// Check next target mode.
-						if (!isTargetModeValid(targetMode, player, nearby))
-						{
-							return false;
-						}
-						
-						// Check if creature is reachable.
-						return (Math.abs(player.getZ() - nearby.getZ()) < 800) && GeoEngine.getInstance().canSeeTarget(player, nearby) && GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), nearby.getX(), nearby.getY(), nearby.getZ(), player.getInstanceId());
-					});
-				}
-				
-				// New target was assigned.
-				if (creature != null)
-				{
-					player.setTarget(creature);
-					
-					// We take granted that mage classes do not auto hit.
-					if (isMageCaster(player))
-					{
-						// A caster out of range would otherwise stand still casting at a target it never approaches.
-						if ((player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
-						{
-							player.getAI().setIntentionMoveTo(creature);
-						}
-						
-						continue PLAY;
+						return false;
 					}
 					
-					player.getAI().setIntentionAttack(creature);
+					if (!inventoryUnder90 && (!item.isStackable() || (player.getInventory().getItemByItemId(item.getId()) == null)))
+					{
+						return false;
+					}
+					
+					// Far item: we can move to it.
+					if (player.calculateDistance2D(item) > 20)
+					{
+						return true;
+					}
+					
+					// Close item: must be unprotected or owned by player.
+					return !item.isProtected() || (item.getOwnerId() == player.getObjectId());
+				});
+				
+				if (droppedItem != null)
+				{
+					if (player.calculateDistance2D(droppedItem) > 20)
+					{
+						if (!player.isMoving())
+						{
+							player.getAI().setIntentionMoveTo(droppedItem);
+						}
+						
+						return;
+					}
+					
+					// Item is close and pickup-eligible.
+					player.doPickupItem(droppedItem);
+					return; // Avoid pickup being skipped.
 				}
+			}
+			
+			// Find target.
+			Creature creature = null;
+			final Party party = player.getParty();
+			final Player leader = party == null ? null : party.getLeader();
+			if (AutoPlayConfig.ENABLE_AUTO_ASSIST && (party != null) && (leader != null) && (leader != player) && !leader.isDead())
+			{
+				if (leader.calculateDistance3D(player) < (PlayerConfig.ALT_PARTY_RANGE * 2 /* 2? */))
+				{
+					final WorldObject leaderTarget = leader.getTarget();
+					if ((leaderTarget != null) && (leaderTarget.isAttackable() || (leaderTarget.isPlayable() && !party.containsPlayer(leaderTarget.asPlayer()))))
+					{
+						creature = leaderTarget.asCreature();
+					}
+					else if (!player.isDisabled())
+					{
+						final CreatureAI playerAI = player.getAI();
+						if (playerAI.getIntention() != Intention.FOLLOW)
+						{
+							playerAI.setIntentionFollow(leader);
+						}
+					}
+				}
+			}
+			else
+			{
+				final AutoPlaySettingsHolder playerAutoPlaySettings = player.getAutoPlaySettings();
+				creature = World.getNearestVisibleObjectInRange(player, Creature.class, playerAutoPlaySettings.isShortRange() && (targetMode != 2 /* Characters */) ? AutoPlayConfig.AUTO_PLAY_SHORT_RANGE : AutoPlayConfig.AUTO_PLAY_LONG_RANGE, nearby ->
+				{
+					// Skip unavailable creatures.
+					if (nearby.isAlikeDead())
+					{
+						return false;
+					}
+					
+					// Check creature target.
+					// Respectful hunting should only skip mobs that are engaged with another real player, not mobs holding a non-player target (monster-vs-monster aggro or a stale post-combat target).
+					final WorldObject nearbyTarget = nearby.getTarget();
+					if (playerAutoPlaySettings.isRespectfulHunting() && !nearby.isPlayable() && (nearbyTarget != null) && nearbyTarget.isPlayer() && (nearbyTarget != player) && !(player.hasSummon() && (player.getSummon().getObjectId() == nearby.getTarget().getObjectId())))
+					{
+						return false;
+					}
+					
+					// Check next target mode.
+					if (!isTargetModeValid(targetMode, player, nearby))
+					{
+						return false;
+					}
+					
+					// Check if creature is reachable.
+					return (Math.abs(player.getZ() - nearby.getZ()) < 800) && GeoEngine.getInstance().canSeeTarget(player, nearby) && GeoEngine.getInstance().canMoveToTarget(player.getX(), player.getY(), player.getZ(), nearby.getX(), nearby.getY(), nearby.getZ(), player.getInstanceWorld());
+				});
+			}
+			
+			// New target was assigned.
+			if (creature != null)
+			{
+				player.setTarget(creature);
+				
+				// We take granted that mage classes do not auto hit.
+				if (isMageCaster(player))
+				{
+					// A caster out of range would otherwise stand still casting at a target it never approaches, so walk it into skill range.
+					// Skip this when a pet or servitor is doing the fighting, otherwise the owner runs across the map to every far mob and up to its corpse.
+					if (!player.hasServitors() && !player.hasPet() && (player.calculateDistance2D(creature) > 900) && !player.isMoving() && player.hasAI() && !player.isDisabled())
+					{
+						player.getAI().setIntentionMoveTo(creature);
+					}
+					
+					return;
+				}
+				
+				player.getAI().setIntentionAttack(creature);
 			}
 		}
 		
@@ -363,6 +427,28 @@ public class AutoPlayTaskManager
 		}
 	}
 	
+	/**
+	 * Runs a target pass for one player right away, instead of waiting for the next pool tick after an auto-skill finished off the target.
+	 * @param player the auto-playing player without a live target
+	 */
+	public void pickNextTarget(Player player)
+	{
+		ThreadPool.execute(() ->
+		{
+			// The player may have stopped auto-play while the pass was pending.
+			if (player.isAutoPlaying())
+			{
+				new AutoPlay(Set.of(player)).run();
+			}
+		});
+	}
+	
+	/**
+	 * Starts the auto-play system for a specific player.<br>
+	 * This method checks if the {@code Player} is already in an active pool.<br>
+	 * It assigns the {@code Player} to an existing pool or creates a new one if needed.
+	 * @param player The {@code Player} who wants to start auto-playing.
+	 */
 	public synchronized void startAutoPlay(Player player)
 	{
 		for (Set<Player> pool : POOLS)
@@ -392,6 +478,13 @@ public class AutoPlayTaskManager
 		POOLS.add(pool);
 	}
 	
+	/**
+	 * Stops the auto-play mode for a specific player.<br>
+	 * This method removes the {@code Player} from all active pools.<br>
+	 * It also sets the player's auto-playing status to {@code false}.<br>
+	 * Any pets or summons are commanded to follow their owner.
+	 * @param player The {@code Player} whose auto-play should be stopped.
+	 */
 	public void stopAutoPlay(Player player)
 	{
 		for (Set<Player> pool : POOLS)
@@ -412,6 +505,11 @@ public class AutoPlayTaskManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code AutoPlayTaskManager}.<br>
+	 * Use this method to access the global manager for auto-play tasks.
+	 * @return The single instance of {@code AutoPlayTaskManager}.
+	 */
 	public static AutoPlayTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

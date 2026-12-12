@@ -21,7 +21,6 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.instance.QuestGuard;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.ZoneManager;
@@ -31,7 +30,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Quarry AI.
+ * This class defines the artificial intelligence behavior for NPCs located in the Quarry area.<br>
+ * It handles the logic and actions for {@code Quarry} entities within the Hellbound zone.
  * @author DS, GKR
  */
 public class Quarry extends Script
@@ -56,6 +56,10 @@ public class Quarry extends Script
 	// Misc
 	private static final int TRUST = 50;
 	
+	/**
+	 * Initializes the {@code Quarry} script.<br>
+	 * This constructor registers all necessary IDs for NPCs, events, and zones.
+	 */
 	public Quarry()
 	{
 		addSpawnId(SLAVE);
@@ -66,6 +70,14 @@ public class Quarry extends Script
 		addEnterZoneId(ZONE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Quarry} script.<br>
+	 * This method processes logic for following, time limits, and decay.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -80,14 +92,31 @@ public class Quarry extends Script
 				npc.setRHandId(9136);
 				npc.setWalking();
 				
-				if (getQuestTimer("TIME_LIMIT", npc, null) == null)
+				if (!hasScriptTimer("TIME_LIMIT", npc))
 				{
-					startQuestTimer("TIME_LIMIT", 900000, npc, null); // 15 min limit for save
+					startScriptTimer("TIME_LIMIT", 900000, npc); // 15 min limit for save.
 				}
 				
 				htmltext = "32299-02.htm";
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers for the {@code Quarry} script.<br>
+	 * This method processes logic for time limits and decay.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} instance involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "TIME_LIMIT":
 			{
 				for (ZoneType zone : ZoneManager.getInstance().getZones(npc))
@@ -99,7 +128,7 @@ public class Quarry extends Script
 						npc.setAutoAttackable(false);
 						npc.setRHandId(0);
 						npc.teleToLocation(npc.getSpawn().getLocation());
-						return null;
+						return;
 					}
 				}
 				
@@ -128,22 +157,30 @@ public class Quarry extends Script
 					HellboundEngine.getInstance().updateTrust(TRUST, true);
 					npc.deleteMe();
 				}
+				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables auto-attack for the {@code Npc}.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setAutoAttackable(false);
-		if (npc instanceof QuestGuard)
-		{
-			((QuestGuard) npc).setPassive(true);
-		}
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks the current level of the {@code HellboundEngine}.<br>
+	 * It returns different HTML files based on whether the level is 5 or not.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -155,12 +192,26 @@ public class Quarry extends Script
 		return "32299-01.htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for what happens after a kill event.<br>
+	 * The method disables auto-attack on the target {@code Npc}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		npc.setAutoAttackable(false);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a living slave and triggers a quest reward.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of the {@code ZoneType} entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -169,7 +220,7 @@ public class Quarry extends Script
 			final Attackable npc = creature.asAttackable();
 			if ((npc.getId() == SLAVE) && !npc.isDead() && !npc.isDecayed() && (npc.getAI().getIntention() == Intention.FOLLOW) && (HellboundEngine.getInstance().getLevel() == 5))
 			{
-				startQuestTimer("DECAY", 1000, npc, null);
+				startScriptTimer("DECAY", 1000, npc);
 				npc.broadcastSay(ChatType.NPC_GENERAL, "Thank you for the rescue. It's a small gift.");
 			}
 		}

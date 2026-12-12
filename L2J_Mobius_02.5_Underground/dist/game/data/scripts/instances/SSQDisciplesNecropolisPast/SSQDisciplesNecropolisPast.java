@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import quests.Q00196_SevenSignsSealOfTheEmperor.Q00196_SevenSignsSealOfTheEmperor;
 
 /**
- * Disciple's Necropolis Past instance zone.
+ * This class manages the logic for the {@code SSQDisciplesNecropolisPast} instance zone.<br>
+ * It handles the script execution for the Disciple's Necropolis Past area.
  * @author Adry_85
  */
 public class SSQDisciplesNecropolisPast extends InstanceScript
@@ -114,6 +115,11 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 	private static final int DOOR_5 = 17240110;
 	private static final int DISCIPLES_NECROPOLIS_DOOR = 17240111;
 	
+	/**
+	 * Initializes the {@code SSQDisciplesNecropolisPast} instance script.<br>
+	 * This constructor sets up the required NPCs and interaction IDs.<br>
+	 * It registers specific actions for talking, attacking, and spawning.
+	 */
 	public SSQDisciplesNecropolisPast()
 	{
 		super(TEMPLATE_ID);
@@ -126,49 +132,15 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		addTalkId(PROMISE_OF_MAMMON, SHUNAIMAN, LEON, DISCIPLES_GATEKEEPER);
 	}
 	
-	private void checkDoors(Instance world, int count)
-	{
-		switch (count)
-		{
-			case 4:
-			{
-				world.openCloseDoor(DOOR_1, true);
-				break;
-			}
-			case 10:
-			{
-				world.openCloseDoor(DOOR_2, true);
-				break;
-			}
-			case 18:
-			{
-				world.openCloseDoor(DOOR_3, true);
-				break;
-			}
-			case 28:
-			{
-				world.openCloseDoor(DOOR_4, true);
-				break;
-			}
-			case 40:
-			{
-				world.openCloseDoor(DOOR_5, true);
-				break;
-			}
-		}
-	}
-	
-	private void makeCast(Npc npc, List<Npc> targets)
-	{
-		npc.setTarget(targets.get(getRandom(targets.size())));
-		if (SKILLS.containsKey(npc.getId()))
-		{
-			npc.doCast(SKILLS.get(npc.getId()).getSkill());
-		}
-	}
-	
+	/**
+	 * Handles the timers of the instance zone.<br>
+	 * It processes logic for finishing the quest, teleporting players, and managing combat behaviors.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance world = player.getInstanceWorld();
 		if (world != null)
@@ -181,7 +153,7 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 					{
 						player.abortAttack();
 						playMovie(player, Movie.SSQ_SEALING_EMPEROR_2ND);
-						startQuestTimer("TELEPORT", 27000, null, player);
+						startScriptTimer("TELEPORT", 27000, player);
 					}
 					break;
 				}
@@ -270,15 +242,76 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 						}
 					}
 					
-					startQuestTimer("FIGHT", 1000, null, player);
+					startScriptTimer("FIGHT", 1000, player);
 					break;
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method opens specific doors based on the provided count.<br>
+	 * It checks the {@code count} value to determine which door to open.<br>
+	 * The {@code world} instance is used to trigger the door state change.
+	 * @param world The {@code Instance} where the doors are located.
+	 * @param count The number used to decide which door opens.
+	 */
+	private void checkDoors(Instance world, int count)
+	{
+		switch (count)
+		{
+			case 4:
+			{
+				world.openCloseDoor(DOOR_1, true);
+				break;
+			}
+			case 10:
+			{
+				world.openCloseDoor(DOOR_2, true);
+				break;
+			}
+			case 18:
+			{
+				world.openCloseDoor(DOOR_3, true);
+				break;
+			}
+			case 28:
+			{
+				world.openCloseDoor(DOOR_4, true);
+				break;
+			}
+			case 40:
+			{
+				world.openCloseDoor(DOOR_5, true);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Makes an {@code Npc} perform a skill cast on a random target.<br>
+	 * The method selects one target from the provided list.<br>
+	 * It checks if the {@code Npc} has any skills assigned before casting.
+	 * @param npc The {@code Npc} that will perform the action.
+	 * @param targets A {@code List} of {@code Npc} objects to choose from.
+	 */
+	private void makeCast(Npc npc, List<Npc> targets)
+	{
+		npc.setTarget(targets.get(getRandom(targets.size())));
+		if (SKILLS.containsKey(npc.getId()))
+		{
+			npc.doCast(SKILLS.get(npc.getId()).getSkill());
+		}
+	}
+	
+	/**
+	 * Handles logic when a player enters the aggro range of an {@code Npc}.<br>
+	 * This method triggers specific dialogue for certain monster types.<br>
+	 * It ensures these messages are only broadcast once by checking script values.
+	 * @param npc The {@code Npc} that has been entered.
+	 * @param player The {@code Player} who entered the range.
+	 * @param isSummon Indicates if the entity was summoned.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -326,6 +359,15 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * Checks if the {@code Npc} is low on health to trigger quest rewards.<br>
+	 * Executes random skill casts during the attack.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -337,8 +379,8 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 				giveItems(player, SEAL_OF_BINDING, 1);
 				player.sendPacket(SystemMessageId.THE_SEALING_DEVICE_GLITTERS_AND_MOVES_ACTIVATION_COMPLETE_NORMALLY);
 				npc.setScriptValue(1);
-				startQuestTimer("FINISH", 1000, npc, player);
-				cancelQuestTimer("FIGHT", npc, player);
+				startScriptTimer("FINISH", 1000, npc, player);
+				cancelScriptTimer("FIGHT", npc, player);
 			}
 			
 			if (getRandom(100) < 50)
@@ -348,12 +390,27 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who is initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the kill count in the instance world.<br>
+	 * It also triggers specific NPC dialogue based on the monster type.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was performed by a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -391,12 +448,26 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the {@code undying} property of the NPC to {@code true}.<br>
+	 * This prevents the NPC from dying during the instance.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setUndying(true);
 	}
 	
+	/**
+	 * Handles the interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method checks the quest progress of the player to trigger specific events.<br>
+	 * It can open doors, play movies, or finish the instance based on the NPC ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return A string containing the HTML text to display to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -437,7 +508,7 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 					{
 						world.openCloseDoor(DISCIPLES_NECROPOLIS_DOOR, true);
 						playMovie(talker, Movie.SSQ_SEALING_EMPEROR_1ST);
-						startQuestTimer("FIGHT", 1000, null, talker);
+						startScriptTimer("FIGHT", 1000, talker);
 					}
 				}
 				break;
@@ -447,6 +518,11 @@ public class SSQDisciplesNecropolisPast extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SSQDisciplesNecropolisPast} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQDisciplesNecropolisPast();

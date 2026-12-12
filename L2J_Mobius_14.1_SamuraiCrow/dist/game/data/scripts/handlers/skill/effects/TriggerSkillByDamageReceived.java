@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger skill by damage received effect implementation.
+ * This class handles the logic for triggering a {@code Skill} when a creature receives damage.<br>
+ * It implements the functionality for effects that activate based on incoming damage events.
  * @author UnAfraid
  */
 public class TriggerSkillByDamageReceived extends AbstractEffect
@@ -57,6 +58,12 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 	private final int _skillLevelScaleTo;
 	private final List<SkillHolder> _triggerSkills;
 	
+	/**
+	 * Initializes a new effect that triggers skills based on damage received.<br>
+	 * This constructor extracts all necessary configuration values from the provided {@code StatSet}.<br>
+	 * It sets up requirements such as attacker level, minimum damage, and trigger chance.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public TriggerSkillByDamageReceived(StatSet params)
 	{
 		_minAttackerLevel = params.getInt("minAttackerLevel", 1);
@@ -87,6 +94,12 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the logic for triggering a skill when a creature receives damage.<br>
+	 * This method checks various conditions such as damage amount, attacker level, and chance.<br>
+	 * If all conditions are met, it identifies a target and triggers the appropriate skill.
+	 * @param event The {@code OnCreatureDamageReceived} event containing details about the damage taken.
+	 */
 	private void onDamageReceivedEvent(OnCreatureDamageReceived event)
 	{
 		if (event.isDamageOverTime() || (_chance == 0) || ((_triggerSkills == null) && ((_skill.getSkillId() == 0) || (_skill.getSkillLevel() == 0))))
@@ -94,12 +107,15 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 			return;
 		}
 		
-		if (event.getAttacker() == event.getTarget())
+		final Creature attacker = event.getAttacker();
+		final Creature targetObj = event.getTarget();
+		if (attacker == targetObj)
 		{
 			return;
 		}
 		
-		if ((event.getAttacker().getLevel() < _minAttackerLevel) || (event.getAttacker().getLevel() > _maxAttackerLevel))
+		final int attackerLevel = attacker.getLevel();
+		if ((attackerLevel < _minAttackerLevel) || (attackerLevel > _maxAttackerLevel))
 		{
 			return;
 		}
@@ -114,12 +130,12 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 			return;
 		}
 		
-		if ((_hpPercent < 100) && (event.getTarget().getCurrentHpPercent() > _hpPercent))
+		if ((_hpPercent < 100) && (targetObj.getCurrentHpPercent() > _hpPercent))
 		{
 			return;
 		}
 		
-		if (!event.getAttacker().getInstanceType().isType(_attackerType))
+		if (!attacker.getInstanceType().isType(_attackerType))
 		{
 			return;
 		}
@@ -127,7 +143,7 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 		WorldObject target = null;
 		try
 		{
-			target = TargetHandler.getInstance().getHandler(_targetType).getTarget(event.getTarget(), event.getAttacker(), _triggerSkills == null ? _skill.getSkill() : _triggerSkills.get(0).getSkill(), false, false, false);
+			target = TargetHandler.getInstance().getHandler(_targetType).getTarget(targetObj, attacker, _triggerSkills == null ? _skill.getSkill() : _triggerSkills.get(0).getSkill(), false, false, false);
 		}
 		catch (Exception e)
 		{
@@ -140,13 +156,15 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 		}
 		
 		// Warg - TODO: Unhardcode.
-		if (_skill.getSkillId() == 31493 /* Transient Instinct */)
+		final int skillId = _skill.getSkillId();
+		if (skillId == 31493 /* Transient Instinct */)
 		{
-			if (event.getTarget().isSkillDisabled(SkillData.getInstance().getSkill(31494 /* Transient Instinct */, 1)) || //
-				event.getTarget().isSkillDisabled(SkillData.getInstance().getSkill(31495 /* Transient Instinct */, 1)) || //
-				event.getTarget().isSkillDisabled(SkillData.getInstance().getSkill(31496 /* Transient Instinct */, 1)) || //
-				event.getTarget().isSkillDisabled(SkillData.getInstance().getSkill(31497 /* Transient Instinct */, 1)) || //
-				event.getTarget().isSkillDisabled(SkillData.getInstance().getSkill(31498 /* Transient Instinct */, 1)))
+			final Creature eventTarget = event.getTarget();
+			if (eventTarget.isSkillDisabled(SkillData.getInstance().getSkill(31494 /* Transient Instinct */, 1)) || //
+				eventTarget.isSkillDisabled(SkillData.getInstance().getSkill(31495 /* Transient Instinct */, 1)) || //
+				eventTarget.isSkillDisabled(SkillData.getInstance().getSkill(31496 /* Transient Instinct */, 1)) || //
+				eventTarget.isSkillDisabled(SkillData.getInstance().getSkill(31497 /* Transient Instinct */, 1)) || //
+				eventTarget.isSkillDisabled(SkillData.getInstance().getSkill(31498 /* Transient Instinct */, 1)))
 			{
 				return;
 			}
@@ -155,19 +173,19 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 		Skill triggerSkill = null;
 		if (_triggerSkills == null)
 		{
-			final BuffInfo buffInfo = target.asCreature().getEffectList().getBuffInfoBySkillId(_skill.getSkillId());
+			final BuffInfo buffInfo = target.asCreature().getEffectList().getBuffInfoBySkillId(skillId);
 			if ((_skillLevelScaleTo <= 0) || (buffInfo == null))
 			{
 				triggerSkill = _skill.getSkill();
 			}
 			else
 			{
-				triggerSkill = SkillData.getInstance().getSkill(_skill.getSkillId(), Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
+				triggerSkill = SkillData.getInstance().getSkill(skillId, Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
 			}
 			
 			if ((buffInfo == null) || (buffInfo.getSkill().getLevel() < triggerSkill.getLevel()))
 			{
-				SkillCaster.triggerCast((triggerSkill.getTargetType() == TargetType.SELF) ? target.asCreature() : event.getAttacker(), target.asCreature(), triggerSkill);
+				SkillCaster.triggerCast((triggerSkill.getTargetType() == TargetType.SELF) ? target.asCreature() : attacker, target.asCreature(), triggerSkill);
 			}
 		}
 		else // Multiple trigger skills.
@@ -176,11 +194,12 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 			while (iterator.hasNext())
 			{
 				final Skill nextSkill = iterator.next().getSkill();
-				if (target.asCreature().isAffectedBySkill(nextSkill.getId()))
+				final Creature targetCreature = target.asCreature();
+				if (targetCreature.isAffectedBySkill(nextSkill.getId()))
 				{
 					if (iterator.hasNext())
 					{
-						target.asCreature().stopSkillEffects(SkillFinishType.SILENT, nextSkill.getId());
+						targetCreature.stopSkillEffects(SkillFinishType.SILENT, nextSkill.getId());
 						triggerSkill = iterator.next().getSkill();
 						break;
 					}
@@ -195,16 +214,32 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 				triggerSkill = _triggerSkills.get(0).getSkill();
 			}
 			
-			SkillCaster.triggerCast((triggerSkill.getTargetType() == TargetType.SELF) ? target.asCreature() : event.getAttacker(), target.asCreature(), triggerSkill);
+			SkillCaster.triggerCast((triggerSkill.getTargetType() == TargetType.SELF) ? target.asCreature() : attacker, target.asCreature(), triggerSkill);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an effect is removed.<br>
+	 * This method cleans up listeners from the {@code effected} creature.<br>
+	 * It ensures that the damage received event listener owned by this effect is removed.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The skill being executed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_DAMAGE_RECEIVED, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It registers a listener to handle damage received events for the {@code effected} creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect and the damage listener.
+	 * @param skill The skill associated with this effect.
+	 * @param item The item involved in the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

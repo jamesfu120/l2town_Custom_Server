@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the logic for the {@code FatedSupportBox} item.<br>
+ * This class manages what happens when a player interacts with or uses this specific box.<br>
+ * It ensures that rewards are distributed correctly to the {@code Player}.
  * @author Mobius
  */
 public class FatedSupportBox implements IItemHandler
@@ -49,6 +52,15 @@ public class FatedSupportBox implements IItemHandler
 	private static final int FATED_BOX_ORC_FIGHTER = 37320;
 	private static final int FATED_BOX_ORC_WIZARD = 37321;
 	
+	/**
+	 * Handles the logic for using a Fated Support Box.<br>
+	 * Checks if the user is a {@code Player} and meets level or race requirements.<br>
+	 * Rewards the player with a specific box based on their class and race.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used.
+	 * @param forceUse Whether the use is forced by the system.
+	 * @return {@code true} if the item was successfully processed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -67,7 +79,8 @@ public class FatedSupportBox implements IItemHandler
 		
 		final Race race = player.getRace();
 		// Characters that have gone through their 2nd class transfer/1st liberation will be able to open the Fated Support Box at level 40.
-		if ((player.getLevel() < 40) || player.isInCategory(CategoryType.FIRST_CLASS_GROUP) || ((race != Race.ERTHEIA) && player.isInCategory(CategoryType.SECOND_CLASS_GROUP)))
+		final int playerLevel = player.getLevel();
+		if ((playerLevel < 40) || player.isInCategory(CategoryType.FIRST_CLASS_GROUP) || ((race != Race.ERTHEIA) && player.isInCategory(CategoryType.SECOND_CLASS_GROUP)))
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.S1_CANNOT_BE_USED_DUE_TO_UNSUITABLE_TERMS).addItemName(item));
 			return false;
@@ -77,7 +90,7 @@ public class FatedSupportBox implements IItemHandler
 		player.sendInventoryUpdate(new InventoryUpdate(item));
 		
 		// It will stay in your inventory after use until you reach level 84.
-		if (player.getLevel() > 84)
+		if (playerLevel > 84)
 		{
 			player.sendMessage("Fated Support Box was removed because your level has exceeded the maximum requirement."); // custom message
 			return true;
@@ -91,15 +104,16 @@ public class FatedSupportBox implements IItemHandler
 			case DARK_ELF:
 			case DWARF:
 			{
+				final int playerClassId = playerClass.getId();
 				if (player.isMageClass())
 				{
 					player.addItem(ItemProcessType.REWARD, FATED_BOX_WIZARD, 1, player, true);
 				}
-				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_ROGUE, playerClass.getId()))
+				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_ROGUE, playerClassId))
 				{
 					player.addItem(ItemProcessType.REWARD, FATED_BOX_ROGUE, 1, player, true);
 				}
-				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_KNIGHT, playerClass.getId()))
+				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_KNIGHT, playerClassId))
 				{
 					player.addItem(ItemProcessType.REWARD, FATED_BOX_FIGHTER, 1, player, true);
 				}

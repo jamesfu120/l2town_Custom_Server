@@ -24,7 +24,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.holders.MissionLevelHolder;
 import org.l2jmobius.gameserver.data.xml.MissionLevel;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.MissionLevelPlayerDataHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.MissionLevelDataHolder;
 import org.l2jmobius.gameserver.entity.actor.request.RewardRequest;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dailymission.ExMissionLevelRewardList;
 
 /**
+ * This packet is sent by the client to request receiving rewards for a specific daily mission level.<br>
+ * It triggers the server to process and grant items or other rewards associated with the {@code MissionLevel}.
  * @author Index
  */
 public class RequestMissionLevelReceiveReward extends ClientPacket
@@ -63,12 +65,13 @@ public class RequestMissionLevelReceiveReward extends ClientPacket
 		
 		player.addRequest(new RewardRequest(player));
 		
-		final MissionLevelPlayerDataHolder info = player.getMissionLevelProgress();
+		final MissionLevelDataHolder info = player.getMissionLevelProgress();
 		switch (_rewardType)
 		{
 			case 1:
 			{
-				if (!_holder.getNormalRewards().containsKey(_level) || info.getCollectedNormalRewards().contains(_level) || ((info.getCurrentLevel() != _level) && (info.getCurrentLevel() < _level)))
+				final int currentLevel = info.getCurrentLevel();
+				if (!_holder.getNormalRewards().containsKey(_level) || info.getCollectedNormalRewards().contains(_level) || ((currentLevel != _level) && (currentLevel < _level)))
 				{
 					player.removeRequest(RewardRequest.class);
 					return;
@@ -82,7 +85,8 @@ public class RequestMissionLevelReceiveReward extends ClientPacket
 			}
 			case 2:
 			{
-				if (!_holder.getKeyRewards().containsKey(_level) || info.getCollectedKeyRewards().contains(_level) || ((info.getCurrentLevel() != _level) && (info.getCurrentLevel() < _level)))
+				final int currentLevel = info.getCurrentLevel();
+				if (!_holder.getKeyRewards().containsKey(_level) || info.getCollectedKeyRewards().contains(_level) || ((currentLevel != _level) && (currentLevel < _level)))
 				{
 					player.removeRequest(RewardRequest.class);
 					return;
@@ -96,7 +100,8 @@ public class RequestMissionLevelReceiveReward extends ClientPacket
 			}
 			case 3:
 			{
-				if ((_holder.getSpecialReward() == null) || info.getCollectedSpecialReward() || ((info.getCurrentLevel() != _level) && (info.getCurrentLevel() < _level)))
+				final int currentLevel = info.getCurrentLevel();
+				if ((_holder.getSpecialReward() == null) || info.getCollectedSpecialReward() || ((currentLevel != _level) && (currentLevel < _level)))
 				{
 					player.removeRequest(RewardRequest.class);
 					return;
@@ -110,7 +115,8 @@ public class RequestMissionLevelReceiveReward extends ClientPacket
 			}
 			case 4:
 			{
-				if (!_holder.getBonusRewardIsAvailable() || (_holder.getBonusReward() == null) || !info.getCollectedSpecialReward() || info.getCollectedBonusReward() || ((info.getCurrentLevel() != _level) && (info.getCurrentLevel() < _level)))
+				final int currentLevel = info.getCurrentLevel();
+				if (!_holder.getBonusRewardIsAvailable() || (_holder.getBonusReward() == null) || !info.getCollectedSpecialReward() || info.getCollectedBonusReward() || ((currentLevel != _level) && (currentLevel < _level)))
 				{
 					player.removeRequest(RewardRequest.class);
 					return;
@@ -122,7 +128,7 @@ public class RequestMissionLevelReceiveReward extends ClientPacket
 					int availableReward = -1;
 					for (int level = maxNormalLevel; level <= _holder.getMaxLevel(); level++)
 					{
-						if ((level <= info.getCurrentLevel()) && !info.getListOfCollectedBonusRewards().contains(level))
+						if ((level <= currentLevel) && !info.getListOfCollectedBonusRewards().contains(level))
 						{
 							availableReward = level;
 							break;

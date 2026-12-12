@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to synchronize the current state of a {@code Castle} with the client.<br>
+ * It provides information regarding the active {@code CastleSide} and other relevant siege data.
  * @author UnAfraid
  */
 public class ExCastleState extends ServerPacket
@@ -30,6 +32,11 @@ public class ExCastleState extends ServerPacket
 	private final int _castleId;
 	private final CastleSide _castleSide;
 	
+	/**
+	 * Creates a new {@code ExCastleState} packet.<br>
+	 * This constructor extracts the ID and side from a {@code Castle} object.
+	 * @param castle The {@code Castle} instance to use for data.
+	 */
 	public ExCastleState(Castle castle)
 	{
 		_castleId = castle.getResidenceId();

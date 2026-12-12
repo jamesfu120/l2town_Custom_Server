@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_01" minZ="-3694" maxZ="-2794">
+				<node x="-8468" y="6962" />
+				<node x="-6887" y="7763" />
+				<node x="-9848" y="9613" />
+				<node x="-12079" y="7355" />
+			</territory>
+		</territories>
+		<npc id="23177" count="9" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="4" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="8" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_01_r" minZ="-3694" maxZ="-2794">
+				<node x="-8468" y="6962" />
+				<node x="-6887" y="7763" />
+				<node x="-9848" y="9613" />
+				<node x="-12079" y="7355" />
+			</territory>
+		</territories>
+		<npc id="19216" count="1" respawnTime="600sec" /> <!-- Altar of Evil Spirit Offering Box -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_02" minZ="-3694" maxZ="-2994">
+				<node x="-15884" y="7098" />
+				<node x="-12877" y="6218" />
+				<node x="-11996" y="7806" />
+				<node x="-15103" y="8377" />
+			</territory>
+		</territories>
+		<npc id="23177" count="7" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23180" count="9" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_03" minZ="-3843" maxZ="-3143">
+				<node x="-12931" y="11471" />
+				<node x="-11128" y="13198" />
+				<node x="-11263" y="16945" />
+				<node x="-16759" y="14202" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="5" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="4" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_04" minZ="-3952" maxZ="-1952">
+				<node x="-18661" y="12821" />
+				<node x="-17641" y="13640" />
+				<node x="-19746" y="15677" />
+				<node x="-21617" y="15019" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="7" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="5" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_05" minZ="-3828" maxZ="-2628">
+				<node x="-26053" y="24488" />
+				<node x="-22309" y="26313" />
+				<node x="-24248" y="28566" />
+				<node x="-26597" y="28296" />
+			</territory>
+		</territories>
+		<npc id="23177" count="5" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="4" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="5" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_06" minZ="-3856" maxZ="-1856">
+				<node x="-25510" y="28619" />
+				<node x="-24370" y="28628" />
+				<node x="-24122" y="31847" />
+				<node x="-26843" y="31730" />
+			</territory>
+		</territories>
+		<npc id="23174" count="3" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="4" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="4" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_07" minZ="-3527" maxZ="-2327">
+				<node x="-9571" y="9937" />
+				<node x="-7371" y="8173" />
+				<node x="-6985" y="12545" />
+				<node x="-9560" y="13000" />
+			</territory>
+		</territories>
+		<npc id="23177" count="6" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="6" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23180" count="4" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_08" minZ="-3840" maxZ="-2840">
+				<node x="-10689" y="13202" />
+				<node x="-8380" y="13097" />
+				<node x="-8983" y="17034" />
+				<node x="-11095" y="17672" />
+			</territory>
+		</territories>
+		<npc id="23174" count="6" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="6" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="7" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_09" minZ="-3808" maxZ="-3108">
+				<node x="-13627" y="19980" />
+				<node x="-10462" y="17806" />
+				<node x="-8643" y="21539" />
+				<node x="-12176" y="23907" />
+			</territory>
+		</territories>
+		<npc id="23174" count="10" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="9" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="11" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_10" minZ="-4397" maxZ="-2897">
+				<node x="-19804" y="24179" />
+				<node x="-17710" y="22225" />
+				<node x="-14675" y="25367" />
+				<node x="-15438" y="26944" />
+				<node x="-19831" y="25422" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="4" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="2" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_11" minZ="-3786" maxZ="-2986">
+				<node x="-27956" y="19398" />
+				<node x="-26150" y="18979" />
+				<node x="-23441" y="19542" />
+				<node x="-23566" y="21811" />
+				<node x="-28918" y="20862" />
+			</territory>
+		</territories>
+		<npc id="23178" count="8" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="14" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="15" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_12" minZ="-3788" maxZ="-2888">
+				<node x="-29408" y="25518" />
+				<node x="-29217" y="23458" />
+				<node x="-25338" y="22914" />
+				<node x="-26846" y="25841" />
+			</territory>
+		</territories>
+		<npc id="23178" count="6" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="4" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="6" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_13" minZ="-5331" maxZ="-2331">
+				<node x="-23766" y="27548" />
+				<node x="-21019" y="25542" />
+				<node x="-19037" y="25574" />
+				<node x="-19820" y="27867" />
+			</territory>
+		</territories>
+		<npc id="23174" count="3" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="3" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="5" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_14" minZ="-3895" maxZ="-3095">
+				<node x="-20471" y="20247" />
+				<node x="-19105" y="16958" />
+				<node x="-15774" y="17160" />
+				<node x="-18094" y="20301" />
+			</territory>
+		</territories>
+		<npc id="23174" count="2" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="2" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="2" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_15" minZ="-3837" maxZ="-3137">
+				<node x="-21995" y="18146" />
+				<node x="-21296" y="15492" />
+				<node x="-19314" y="16203" />
+				<node x="-20174" y="18566" />
+			</territory>
+		</territories>
+		<npc id="23177" count="4" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="4" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="6" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_16" minZ="-3793" maxZ="-2393">
+				<node x="-22214" y="26544" />
+				<node x="-21513" y="22928" />
+				<node x="-20023" y="23280" />
+				<node x="-19961" y="26411" />
+			</territory>
+		</territories>
+		<npc id="23177" count="1" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="5" respawnTime="30sec" /> <!-- Insane Phion -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_17" minZ="-3744" maxZ="-3044">
+				<node x="-9773" y="5355" />
+				<node x="-5178" y="3638" />
+				<node x="-5362" y="5596" />
+				<node x="-6715" y="7680" />
+			</territory>
+		</territories>
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="3" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="1" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_18" minZ="-3794" maxZ="-3094">
+				<node x="-12923" y="5818" />
+				<node x="-10160" y="5189" />
+				<node x="-8968" y="6761" />
+				<node x="-12107" y="7158" />
+			</territory>
+		</territories>
+		<npc id="23178" count="6" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="7" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="8" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_19" minZ="-3796" maxZ="-3096">
+				<node x="-13054" y="10450" />
+				<node x="-11124" y="8735" />
+				<node x="-10026" y="9829" />
+				<node x="-12012" y="11147" />
+			</territory>
+		</territories>
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="5" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="8" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_20" minZ="-3736" maxZ="-1236">
+				<node x="-23695" y="27199" />
+				<node x="-20004" y="28059" />
+				<node x="-20775" y="32013" />
+				<node x="-23919" y="31914" />
+			</territory>
+		</territories>
+		<npc id="23177" count="7" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="6" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="5" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_22" minZ="-3726" maxZ="-1726">
+				<node x="-30880" y="29940" />
+				<node x="-30012" y="27930" />
+				<node x="-27172" y="28316" />
+				<node x="-26986" y="31792" />
+				<node x="-30978" y="31665" />
+			</territory>
+		</territories>
+		<npc id="23178" count="5" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="5" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="6" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_24" minZ="-3656" maxZ="-2656">
+				<node x="-18795" y="25252" />
+				<node x="-15721" y="26520" />
+				<node x="-16376" y="28401" />
+				<node x="-19361" y="27856" />
+			</territory>
+		</territories>
+		<npc id="23174" count="5" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="5" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="3" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_25" minZ="-4096" maxZ="-2896">
+				<node x="-15665" y="16852" />
+				<node x="-12226" y="19352" />
+				<node x="-13333" y="20400" />
+				<node x="-16471" y="18748" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="5" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="6" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_26" minZ="-4144" maxZ="-2944">
+				<node x="-15236" y="15247" />
+				<node x="-14679" y="15341" />
+				<node x="-14860" y="17846" />
+				<node x="-17200" y="17193" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="2" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="4" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_27" minZ="-3928" maxZ="-2728">
+				<node x="-18356" y="21742" />
+				<node x="-16177" y="21911" />
+				<node x="-12820" y="24198" />
+				<node x="-15397" y="25451" />
+			</territory>
+		</territories>
+		<npc id="23174" count="6" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="8" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="6" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_28" minZ="-5296" maxZ="-296">
+				<node x="-4521" y="25696" />
+				<node x="-1446" y="21578" />
+				<node x="-1166" y="26674" />
+				<node x="-3980" y="28716" />
+			</territory>
+		</territories>
+		<npc id="23179" count="1" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_28_r" minZ="-5296" maxZ="-296">
+				<node x="-4521" y="25696" />
+				<node x="-1446" y="21578" />
+				<node x="-1166" y="26674" />
+				<node x="-3980" y="28716" />
+			</territory>
+		</territories>
+		<npc id="19216" count="1" respawnTime="600sec" /> <!-- Altar of Evil Spirit Offering Box -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_29" minZ="-4368" maxZ="632">
+				<node x="-9708" y="24879" />
+				<node x="-6058" y="23282" />
+				<node x="-6761" y="28975" />
+				<node x="-13987" y="30636" />
+			</territory>
+		</territories>
+		<npc id="23174" count="6" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="5" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="5" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_30" minZ="-4616" maxZ="384">
+				<node x="-3869" y="26714" />
+				<node x="-220" y="25117" />
+				<node x="-1187" y="32086" />
+				<node x="-8149" y="32471" />
+			</territory>
+		</territories>
+		<npc id="23180" count="1" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_31" minZ="-4432" maxZ="568">
+				<node x="-8136" y="26362" />
+				<node x="-4487" y="24765" />
+				<node x="-5189" y="30458" />
+				<node x="-12416" y="32119" />
+			</territory>
+		</territories>
+		<npc id="23177" count="5" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="5" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="4" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_32" minZ="-4596" maxZ="404">
+				<node x="-13470" y="28945" />
+				<node x="-10437" y="28712" />
+				<node x="-10436" y="32250" />
+				<node x="-16122" y="32459" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="4" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="5" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_33" minZ="-4412" maxZ="588">
+				<node x="-5521" y="23083" />
+				<node x="-2487" y="22850" />
+				<node x="-2486" y="26388" />
+				<node x="-8173" y="26597" />
+			</territory>
+		</territories>
+		<npc id="23174" count="5" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="5" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="5" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_34" minZ="-4294" maxZ="-2294">
+				<node x="-14213" y="10224" />
+				<node x="-13193" y="11043" />
+				<node x="-15856" y="12983" />
+				<node x="-17121" y="12454" />
+			</territory>
+		</territories>
+		<npc id="23174" count="3" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="5" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="3" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_35" minZ="-4479" maxZ="-2479">
+				<node x="-14863" y="7579" />
+				<node x="-13944" y="10125" />
+				<node x="-15148" y="11352" />
+				<node x="-15908" y="8558" />
+			</territory>
+		</territories>
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="2" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="3" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_36" minZ="-4207" maxZ="-2707">
+				<node x="-21175" y="14294" />
+				<node x="-20755" y="12876" />
+				<node x="-18469" y="14589" />
+				<node x="-20634" y="15604" />
+			</territory>
+		</territories>
+		<npc id="23177" count="5" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="5" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_37" minZ="-3704" maxZ="-1204">
+				<node x="-20184" y="27231" />
+				<node x="-16494" y="28091" />
+				<node x="-18409" y="30671" />
+				<node x="-20408" y="31946" />
+			</territory>
+		</territories>
+		<npc id="23174" count="3" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="4" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="4" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_38" minZ="-3756" maxZ="-2856">
+				<node x="-30416" y="27691" />
+				<node x="-29036" y="22446" />
+				<node x="-27906" y="25449" />
+				<node x="-29287" y="27818" />
+			</territory>
+		</territories>
+		<npc id="23177" count="3" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="5" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="4" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_39" minZ="-3796" maxZ="-2596">
+				<node x="-25969" y="21717" />
+				<node x="-21229" y="22939" />
+				<node x="-22329" y="26188" />
+				<node x="-25831" y="24425" />
+			</territory>
+		</territories>
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_41" minZ="-3831" maxZ="-3031">
+				<node x="-24697" y="19694" />
+				<node x="-24323" y="17165" />
+				<node x="-21159" y="16479" />
+				<node x="-21253" y="19277" />
+			</territory>
+		</territories>
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="4" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="5" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_42" minZ="-3754" maxZ="-2954">
+				<node x="-27426" y="17697" />
+				<node x="-25620" y="17278" />
+				<node x="-23890" y="17669" />
+				<node x="-23276" y="19971" />
+				<node x="-28388" y="19161" />
+			</territory>
+		</territories>
+		<npc id="23174" count="4" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="4" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="3" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_43" minZ="-4108" maxZ="-2908">
+				<node x="-18782" y="18455" />
+				<node x="-16603" y="18624" />
+				<node x="-13245" y="20910" />
+				<node x="-15822" y="22163" />
+			</territory>
+		</territories>
+		<npc id="23178" count="5" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="2" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="4" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_44" minZ="-3722" maxZ="-2922">
+				<node x="-26984" y="15466" />
+				<node x="-24495" y="13914" />
+				<node x="-24921" y="15599" />
+				<node x="-24397" y="17363" />
+				<node x="-28377" y="17109" />
+			</territory>
+		</territories>
+		<npc id="23174" count="7" respawnTime="30sec" /> <!-- Arbitor of Darkness -->
+		<npc id="23175" count="4" respawnTime="30sec" /> <!-- Altar of Evil Spirit Offering Box -->
+		<npc id="23176" count="6" respawnTime="30sec" /> <!-- Mutated Cerberos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_45" minZ="-3690" maxZ="-2890">
+				<node x="-21130" y="11660" />
+				<node x="-18641" y="10109" />
+				<node x="-19067" y="11794" />
+				<node x="-18543" y="13557" />
+				<node x="-22523" y="13303" />
+			</territory>
+		</territories>
+		<npc id="23177" count="2" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="4" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_46" minZ="-4014" maxZ="-2014">
+				<node x="-17730" y="9890" />
+				<node x="-15241" y="8339" />
+				<node x="-15667" y="10024" />
+				<node x="-15143" y="11788" />
+				<node x="-19123" y="11534" />
+			</territory>
+		</territories>
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="2" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+		<npc id="23180" count="2" respawnTime="30sec" /> <!-- Hellgate Fighting Dog -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_47" minZ="-4094" maxZ="-2094">
+				<node x="-17977" y="8800" />
+				<node x="-15488" y="7248" />
+				<node x="-15914" y="8933" />
+				<node x="-15939" y="10123" />
+				<node x="-19370" y="10443" />
+			</territory>
+		</territories>
+		<npc id="23177" count="2" respawnTime="30sec" /> <!-- Dartanion -->
+		<npc id="23178" count="3" respawnTime="30sec" /> <!-- Insane Phion -->
+		<npc id="23179" count="2" respawnTime="30sec" /> <!-- Dimensional Rifter -->
+	</spawn>
+	<spawn name="AltarOfEvil">
+		<group>
+			<npc id="23174" x="-10181" y="13053" z="-3504" heading="54455" respawnTime="60sec" /> <!-- Arbitor of Darkness -->
+			<npc id="23174" x="-14594" y="26291" z="-3688" heading="28496" respawnTime="60sec" /> <!-- Arbitor of Darkness -->
+			<npc id="23174" x="-26409" y="29084" z="-2744" heading="61206" respawnTime="60sec" /> <!-- Arbitor of Darkness -->
+			<npc id="23175" x="-26714" y="29479" z="-3376" heading="63885" respawnTime="60sec" /> <!-- Altar of Evil Spirit Offering Box -->
+			<npc id="23175" x="-26835" y="28532" z="-3576" heading="29051" respawnTime="60sec" /> <!-- Altar of Evil Spirit Offering Box -->
+			<npc id="23176" x="-25699" y="28532" z="-3592" heading="1937" respawnTime="60sec" /> <!-- Mutated Cerberos -->
+			<npc id="23176" x="-26409" y="29084" z="-2744" heading="10975" respawnTime="60sec" /> <!-- Mutated Cerberos -->
+		</group>
+	</spawn>
+</list>

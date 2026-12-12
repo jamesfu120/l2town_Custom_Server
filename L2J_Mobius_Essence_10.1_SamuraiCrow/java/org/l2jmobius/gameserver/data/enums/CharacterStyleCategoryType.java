@@ -23,6 +23,7 @@ package org.l2jmobius.gameserver.data.enums;
 import java.util.Locale;
 
 /**
+ * Categories of character style (appearance weapon, kill effect, chat background).
  * @author Brado
  */
 public enum CharacterStyleCategoryType
@@ -34,21 +35,39 @@ public enum CharacterStyleCategoryType
 	
 	public final int _categoryId;
 	
+	/**
+	 * Creates a category with the given client id.
+	 * @param categoryId The client-side category id.
+	 */
 	CharacterStyleCategoryType(int categoryId)
 	{
 		_categoryId = categoryId;
 	}
 	
+	/**
+	 * Retrieves this category client id.
+	 * @return The client id as an {@code int}.
+	 */
 	public int getClientId()
 	{
 		return _categoryId;
 	}
 	
+	/**
+	 * Resolves a category from its name, trimmed and upper-cased.
+	 * @param s The category name.
+	 * @return The matching {@code CharacterStyleCategoryType}.
+	 */
 	public static CharacterStyleCategoryType from(String s)
 	{
 		return CharacterStyleCategoryType.valueOf(s.trim().toUpperCase(Locale.ROOT));
 	}
 	
+	/**
+	 * Resolves a category from its client id.
+	 * @param clientId The client id to match.
+	 * @return The matching {@code CharacterStyleCategoryType}, or {@code null} if none.
+	 */
 	public static CharacterStyleCategoryType getByClientId(int clientId)
 	{
 		for (CharacterStyleCategoryType style : values())

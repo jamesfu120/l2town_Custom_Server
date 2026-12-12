@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it of a team change for an {@code ExCube} game.<br>
+ * It updates the local client state regarding which team a player belongs to.
  * @author mrTJO
  */
 public class ExCubeGameChangeTeam extends ServerPacket
@@ -30,9 +32,10 @@ public class ExCubeGameChangeTeam extends ServerPacket
 	private final boolean _fromRedTeam;
 	
 	/**
-	 * Move Player from Team x to Team y
-	 * @param player Player Instance
-	 * @param fromRedTeam Is Player from Red Team?
+	 * This packet handles changing a player's team.<br>
+	 * It identifies which team the {@code Player} is moving from.
+	 * @param player The {@code Player} instance to update.
+	 * @param fromRedTeam Set to {@code true} if the player is leaving the red team, or {@code false} otherwise.
 	 */
 	public ExCubeGameChangeTeam(Player player, boolean fromRedTeam)
 	{

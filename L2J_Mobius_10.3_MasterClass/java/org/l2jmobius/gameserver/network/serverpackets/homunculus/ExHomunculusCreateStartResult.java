@@ -28,10 +28,17 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result when attempting to start creating an ex-homunculus.<br>
+ * It is sent by the server to confirm whether the creation process was successful or failed.
  * @author Mobius
  */
 public class ExHomunculusCreateStartResult extends ServerPacket
 {
+	/**
+	 * This constructor initializes the result of a homunculus creation attempt.<br>
+	 * It links the packet to the specific {@code Player} who initiated the action.
+	 * @param player The {@code Player} instance associated with this request.
+	 */
 	public ExHomunculusCreateStartResult(Player player)
 	{
 	}

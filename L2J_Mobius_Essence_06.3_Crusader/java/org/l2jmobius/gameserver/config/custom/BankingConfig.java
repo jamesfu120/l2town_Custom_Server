@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom banking related configurations.
+ * This class loads all the custom banking related configurations.<br>
+ * It provides access to settings used by the {@code Banking} system.
  * @author Mobius
  */
 public class BankingConfig
@@ -38,6 +39,11 @@ public class BankingConfig
 	public static boolean BANKING_SYSTEM_AUTO_CONVERT_ENABLED;
 	public static long BANKING_SYSTEM_AUTO_CONVERT_ADENA_LIMIT;
 	
+	/**
+	 * Loads the banking configuration from the file.<br>
+	 * It populates all static fields in {@code BankingConfig}.<br>
+	 * This method should be called during server startup.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(BANKING_CONFIG_FILE);

@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Pavel the Giants (121)
+ */
 public class Q00121_PavelTheGiant extends Quest
 {
 	// NPCs
@@ -49,13 +52,13 @@ public class Q00121_PavelTheGiant extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31961-2.htm"))
+		if (event.equals("31961-2.htm") && st.isCreated() && (player.getLevel() >= 46))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("32041-2.htm"))
+		else if (event.equals("32041-2.htm") && st.isCond(1))
 		{
-			addExpAndSp(player, 10000, 0);
+			addExpAndSp(player, 76960, 5793);
 			st.exitQuest(false, true);
 		}
 		

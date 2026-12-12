@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
- * Represents the visual/rarity type of a relic within its grade.
+ * This enum defines the visual and rarity types for relics.<br>
+ * It categorizes relics based on their specific appearance within a given grade.
  * @author CostyKiller
  */
 public enum RelicType

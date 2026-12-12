@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.siege.Siege;
 
 /**
+ * This class represents an event triggered when the owner of a {@code Siege} changes.<br>
+ * It is used to notify other systems about ownership transitions during castle sieges.
  * @author UnAfraid
  */
 public class OnCastleSiegeOwnerChange implements IBaseEvent
 {
 	private final Siege _siege;
 	
+	/**
+	 * This constructor initializes a new {@code OnCastleSiegeOwnerChange} event.<br>
+	 * It stores the specific {@code Siege} instance associated with this change.
+	 * @param siege The {@code Siege} object that triggered the owner change.
+	 */
 	public OnCastleSiegeOwnerChange(Siege siege)
 	{
 		_siege = siege;
 	}
 	
+	/**
+	 * Retrieves the {@code Siege} object associated with this event.<br>
+	 * This method returns the siege data used during the owner change.
+	 * @return the {@code Siege} instance.
+	 */
 	public Siege getSiege()
 	{
 		return _siege;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This identifies the specific action that occurred.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

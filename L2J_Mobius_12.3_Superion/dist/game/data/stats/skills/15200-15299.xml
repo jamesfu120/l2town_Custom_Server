@@ -19,6 +19,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15201" toLevel="1" name="Tauti's Ultra Whirlwind">
 		<!-- Tauti attacks ferociously making you flying away and stunning. -->
@@ -60,6 +61,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15203" toLevel="1" name="Tauti's Ultra Typhoon">
 		<!-- Tauti's powerful attack. Inflicts Stun. Nearby characters are fine, but long-range characters are affected by this skill. Inflicted status: Debilitation. -->
@@ -81,6 +83,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15204" toLevel="1" name="Tauti's Omega Whirlwind">
 		<!-- The final Tauti's attack. Knockdown. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -104,7 +107,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15205" toLevel="1" name="Tauti's Omega Whirlwind">
 		<!-- The final Tauti's attack. Knockdown. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -128,7 +131,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15206" toLevel="1" name="Explosion">
 		<icon>icon.skill0000</icon>
@@ -159,17 +162,14 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -335,6 +335,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15214" toLevel="1" name="Tauti">
 		<!-- Tauti is the lord who rules over the Seed of Hellfire. It is one of the 9 seeds sown in Gracia by Shillien's command. It is one of Bremnon's weapons that has the appearance of an enormous axe. It uses the conflict between the classes in order to carry out Shillien's command and to grow its own power. It does not personally appear while ruling over the Seed of Hellfire. No one knows the extent of its hidden power. -->
@@ -432,7 +433,7 @@
 		<magicLevel>93</magicLevel>
 		<mpConsume>10</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>40000</power>
@@ -551,6 +552,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDefence">
 				<amount>-10</amount>
@@ -714,7 +716,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15232" toLevel="1" name="Speed Up">
 		<!-- Doubles your movement speed. -->
@@ -889,6 +891,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
 		<mpConsume>10</mpConsume>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15239" toLevel="1" name="Extra Hit">
 		<!-- Additional damage received when debuffed with Soul Drain. -->
@@ -1017,7 +1020,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15248" toLevel="1" name="Nurka Howl">
 		<!-- Increases P. Atk. and Atk. Spd., decreases P. Def. -->
@@ -1078,7 +1081,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 		</effects>
@@ -1151,6 +1154,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="15254" toLevel="1" name="Nurka's Healing">
 		<!-- Restores your HP and allies' HP. -->
@@ -1302,6 +1306,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15264" toLevel="1" name="Lindvior's Skill 4">
 		<!-- Lindvior's AoE Skill Presentation -->
@@ -1389,6 +1394,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15271" toLevel="1" name="Body Slam">
 		<!-- Lindvior's stun. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1411,7 +1417,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>118</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1439,6 +1445,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>99</magicLevel>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1471,7 +1478,7 @@
 		<fanRange>0;180;1500;600</fanRange>
 		<hitTime>2500</hitTime>
 		<magicLevel>110</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1544,6 +1551,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15277" toLevel="1" name="Knock Back">
 		<!-- Knocked back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1559,6 +1567,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15278" toLevel="1" name="Hold">
 		<!-- Lindvior's aerial yoke -->
@@ -1746,7 +1755,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="15288" toLevel="1" name="Increase Recovery Rate">
 		<!-- Greatly increases Lidia's HP Recovery. -->
@@ -1824,7 +1833,7 @@
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>900</power>

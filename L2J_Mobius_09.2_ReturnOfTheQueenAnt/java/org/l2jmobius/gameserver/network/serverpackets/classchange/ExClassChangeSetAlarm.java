@@ -26,12 +26,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it of a change in the character's class.<br>
+ * It handles the visual and state updates required during a class transition.
  * @author Mobius
  */
 public class ExClassChangeSetAlarm extends ServerPacket
 {
 	public static final ExClassChangeSetAlarm STATIC_PACKET = new ExClassChangeSetAlarm();
 	
+	/**
+	 * Creates a new instance of the {@code ExClassChangeSetAlarm} packet.<br>
+	 * This packet is used to notify the client about class change sets.
+	 */
 	public ExClassChangeSetAlarm()
 	{
 	}

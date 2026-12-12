@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Trigger packet
+ * This class handles the {@code ExShowVariationMakeWindow} trigger packet.<br>
+ * It is used to notify the client to display a specific variation window.
  * @author KenM
  */
 public class ExShowVariationMakeWindow extends ServerPacket
 {
 	public static final ExShowVariationMakeWindow STATIC_PACKET = new ExShowVariationMakeWindow();
 	
+	/**
+	 * Private constructor for the {@code ExShowVariationMakeWindow} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET} instance.
+	 */
 	private ExShowVariationMakeWindow()
 	{
 	}

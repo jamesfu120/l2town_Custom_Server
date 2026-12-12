@@ -29,6 +29,7 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.data.xml.CastleData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Defender;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
@@ -40,7 +41,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeGuardHolder;
 
 /**
- * Siege Guard Manager.
+ * Manages the spawning and behavior of siege guards within castles.<br>
+ * This class handles the lifecycle of {@code Defender} entities during siege events.
  * @author St3eT
  */
 public class SiegeGuardManager
@@ -49,12 +51,21 @@ public class SiegeGuardManager
 	private static final Set<Item> _droppedTickets = ConcurrentHashMap.newKeySet();
 	private static final Map<Integer, Set<Spawn>> _siegeGuardSpawn = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code SiegeGuardManager}.<br>
+	 * This constructor clears all dropped tickets and loads the initial data.
+	 */
 	protected SiegeGuardManager()
 	{
 		_droppedTickets.clear();
 		load();
 	}
 	
+	/**
+	 * Loads hired siege guard tickets from the database.<br>
+	 * It populates the {@code _droppedTickets} set with items.<br>
+	 * This method handles errors by logging a warning message.
+	 */
 	private void load()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -93,10 +104,12 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Finds {@code SiegeGuardHolder} equals to castle id and npc id.
-	 * @param castleId the ID of the castle
-	 * @param itemId the ID of the item
-	 * @return the {@code SiegeGuardHolder} for this castle ID and item ID if any, otherwise {@code null}
+	 * Retrieves a {@code SiegeGuardHolder} based on the castle and item ID.<br>
+	 * This method searches through all guards for a specific castle.<br>
+	 * It returns the first holder that matches the provided {@code itemId}.
+	 * @param castleId The unique identifier of the castle.
+	 * @param itemId The unique identifier of the item.
+	 * @return The matching {@code SiegeGuardHolder} or {@code null} if not found.
 	 */
 	public SiegeGuardHolder getSiegeGuardByItem(int castleId, int itemId)
 	{
@@ -112,10 +125,12 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Finds {@code SiegeGuardHolder} equals to castle id and npc id.
-	 * @param castleId the ID of the castle
-	 * @param npcId the ID of the npc
-	 * @return the {@code SiegeGuardHolder} for this castle ID and npc ID if any, otherwise {@code null}
+	 * Retrieves a {@code SiegeGuardHolder} based on the castle and NPC identifiers.<br>
+	 * It searches through all guards associated with the specified {@code castleId}.<br>
+	 * Returns {@code null} if no matching guard is found.
+	 * @param castleId The unique identifier of the castle.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The matching {@code SiegeGuardHolder} or {@code null}.
 	 */
 	public SiegeGuardHolder getSiegeGuardByNpc(int castleId, int npcId)
 	{
@@ -131,9 +146,11 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Checks if {@code Player} is too much close to another ticket.
-	 * @param player the Player
-	 * @return {@code true} if {@code Player} is too much close to another ticket, {@code false} otherwise
+	 * Checks if the player is standing too close to any dropped ticket.<br>
+	 * It returns {@code true} if a ticket is within 25 units of the player.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param player The {@code Player} to check the distance for.
+	 * @return {@code true} if the player is too close to a ticket, {@code false} otherwise.
 	 */
 	public boolean isTooCloseToAnotherTicket(Player player)
 	{
@@ -149,10 +166,11 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Checks if castle is under npc limit.
-	 * @param castleId the ID of the castle
-	 * @param itemId the ID of the item
-	 * @return {@code true} if castle is under npc limit, {@code false} otherwise
+	 * Checks if the maximum number of NPCs for a specific item has been reached.<br>
+	 * This method compares the current ticket count against the limit defined in {@code SiegeGuardHolder}.
+	 * @param castleId The unique identifier for the castle.
+	 * @param itemId The unique identifier for the item being checked.
+	 * @return {@code true} if the count is equal to or exceeds the maximum amount, {@code false} otherwise.
 	 */
 	public boolean isAtNpcLimit(int castleId, int itemId)
 	{
@@ -170,9 +188,12 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Adds ticket in current world.
-	 * @param itemId the ID of the item
-	 * @param player the Player
+	 * Adds a siege guard for a {@code Player} based on the provided {@code itemId}.<br>
+	 * This method checks if the player is in a castle and if the NPC limit has not been reached.<br>
+	 * It saves the new guard to the database and spawns it at the player's location.<br>
+	 * A ticket item is also dropped for the player.
+	 * @param itemId The unique identifier of the siege guard ticket.
+	 * @param player The {@code Player} who is hiring the siege guard.
 	 */
 	public void addTicket(int itemId, Player player)
 	{
@@ -182,22 +203,26 @@ public class SiegeGuardManager
 			return;
 		}
 		
-		if (isAtNpcLimit(castle.getResidenceId(), itemId))
+		final int castleId = castle.getResidenceId();
+		if (isAtNpcLimit(castleId, itemId))
 		{
 			return;
 		}
 		
-		final SiegeGuardHolder holder = getSiegeGuardByItem(castle.getResidenceId(), itemId);
+		final SiegeGuardHolder holder = getSiegeGuardByItem(castleId, itemId);
 		if (holder != null)
 		{
+			final int playerX = player.getX();
+			final int playerY = player.getY();
+			final int playerZ = player.getZ();
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("Insert Into castle_siege_guards (castleId, npcId, x, y, z, heading, respawnDelay, isHired) Values (?, ?, ?, ?, ?, ?, ?, ?)"))
 			{
-				statement.setInt(1, castle.getResidenceId());
+				statement.setInt(1, castleId);
 				statement.setInt(2, holder.getNpcId());
-				statement.setInt(3, player.getX());
-				statement.setInt(4, player.getY());
-				statement.setInt(5, player.getZ());
+				statement.setInt(3, playerX);
+				statement.setInt(4, playerY);
+				statement.setInt(5, playerZ);
 				statement.setInt(6, player.getHeading());
 				statement.setInt(7, 0);
 				statement.setInt(8, 1);
@@ -211,16 +236,18 @@ public class SiegeGuardManager
 			spawnMercenary(player, holder);
 			final Item dropticket = new Item(itemId);
 			dropticket.setItemLocation(ItemLocation.VOID);
-			dropticket.dropMe(null, player.getX(), player.getY(), player.getZ());
+			dropticket.dropMe(null, playerX, playerY, playerZ);
 			World.addObject(dropticket);
 			_droppedTickets.add(dropticket);
 		}
 	}
 	
 	/**
-	 * Spawns Siege Guard in current world.
-	 * @param pos the object containing the spawn location coordinates
-	 * @param holder SiegeGuardHolder holder
+	 * Spawns a mercenary NPC at a specific location.<br>
+	 * This method creates a new {@code Defender} based on the provided holder's template.<br>
+	 * It sets the initial health, mana, and position of the spawned entity.
+	 * @param pos The location where the mercenary will be spawned.
+	 * @param holder The holder object containing the NPC data for the mercenary.
 	 */
 	private void spawnMercenary(IPositionable pos, SiegeGuardHolder holder)
 	{
@@ -238,8 +265,10 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Delete all tickets from a castle.
-	 * @param castleId the ID of the castle
+	 * Removes all active tickets associated with a specific castle.<br>
+	 * This method checks the {@code _droppedTickets} set for valid items.<br>
+	 * It decays and removes tickets that belong to the provided {@code castleId}.
+	 * @param castleId The unique identifier of the castle.
 	 */
 	public void deleteTickets(int castleId)
 	{
@@ -254,8 +283,10 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Remove a single ticket and its associated spawn from the world (used when the castle lord picks up a ticket, for example).
-	 * @param item the item ID
+	 * Removes a siege guard ticket from the game world.<br>
+	 * This method identifies the correct castle and holder associated with the {@code Item}.<br>
+	 * It then removes the corresponding npc and deletes the item from the dropped tickets set.
+	 * @param item The {@code Item} instance to be removed.
 	 */
 	public void removeTicket(Item item)
 	{
@@ -276,15 +307,18 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Loads all siege guards for castle.
-	 * @param castle the castle instance
+	 * Loads the siege guards from the database for a specific {@code Castle}.<br>
+	 * It checks if the castle is owned to determine the hiring status.<br>
+	 * The loaded spawns are added to the internal tracking set.
+	 * @param castle The {@code Castle} object used to identify the residence and owner ID.
 	 */
 	private void loadSiegeGuard(Castle castle)
 	{
+		final int castleId = castle.getResidenceId();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM castle_siege_guards Where castleId = ? And isHired = ?"))
 		{
-			ps.setInt(1, castle.getResidenceId());
+			ps.setInt(1, castleId);
 			ps.setInt(2, castle.getOwnerId() > 0 ? 1 : 0);
 			
 			try (ResultSet rs = ps.executeQuery())
@@ -298,7 +332,7 @@ public class SiegeGuardManager
 					spawn.setRespawnDelay(rs.getInt("respawnDelay"));
 					spawn.setLocationId(0);
 					
-					getSpawnedGuards(castle.getResidenceId()).add(spawn);
+					getSpawnedGuards(castleId).add(spawn);
 				}
 			}
 		}
@@ -309,9 +343,10 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Remove single siege guard.
-	 * @param npcId the ID of NPC
-	 * @param pos
+	 * Removes a hired siege guard from the database.<br>
+	 * This method deletes the record based on the provided {@code npcId} and coordinates.
+	 * @param npcId The unique identifier of the NPC to remove.
+	 * @param pos The {@code IPositionable} location where the guard is located.
 	 */
 	public void removeSiegeGuard(int npcId, IPositionable pos)
 	{
@@ -331,8 +366,9 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Remove all siege guards for castle.
-	 * @param castle the castle instance
+	 * Removes all hired siege guards from a specific castle.<br>
+	 * This method updates the database to clear active guards.
+	 * @param castle The {@code Castle} object representing the target location.
 	 */
 	public void removeSiegeGuards(Castle castle)
 	{
@@ -349,8 +385,10 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Spawn all siege guards for castle.
-	 * @param castle the castle instance
+	 * Spawns the siege guards for a specific {@code Castle}.<br>
+	 * This method initializes all valid spawns and handles their respawn logic.<br>
+	 * It also updates the immobilization state of the last spawned NPC.
+	 * @param castle The {@code Castle} object for which to spawn guards.
 	 */
 	public void spawnSiegeGuard(Castle castle)
 	{
@@ -359,7 +397,8 @@ public class SiegeGuardManager
 			final boolean isHired = (castle.getOwnerId() > 0);
 			loadSiegeGuard(castle);
 			
-			for (Spawn spawn : getSpawnedGuards(castle.getResidenceId()))
+			final int castleId = castle.getResidenceId();
+			for (Spawn spawn : getSpawnedGuards(castleId))
 			{
 				if (spawn != null)
 				{
@@ -369,13 +408,14 @@ public class SiegeGuardManager
 						spawn.stopRespawn();
 					}
 					
-					final SiegeGuardHolder holder = getSiegeGuardByNpc(castle.getResidenceId(), spawn.getLastSpawn().getId());
+					final Npc lastSpawn = spawn.getLastSpawn();
+					final SiegeGuardHolder holder = getSiegeGuardByNpc(castleId, lastSpawn.getId());
 					if (holder == null)
 					{
 						continue;
 					}
 					
-					spawn.getLastSpawn().setImmobilized(holder.isStationary());
+					lastSpawn.setImmobilized(holder.isStationary());
 				}
 			}
 		}
@@ -386,31 +426,48 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Unspawn all siege guards for castle.
-	 * @param castle the castle instance
+	 * Removes all active siege guards from a specific castle.<br>
+	 * This method stops the respawn logic for each spawn point.<br>
+	 * It also deletes any existing {@code Npc} instances currently spawned.<br>
+	 * Finally, it clears the list of spawned guards for that castle.
+	 * @param castle The {@code Castle} object to clear guards from.
 	 */
 	public void unspawnSiegeGuard(Castle castle)
 	{
-		for (Spawn spawn : getSpawnedGuards(castle.getResidenceId()))
+		final int castleId = castle.getResidenceId();
+		for (Spawn spawn : getSpawnedGuards(castleId))
 		{
-			if ((spawn != null) && (spawn.getLastSpawn() != null))
+			if (spawn == null)
+			{
+				continue;
+			}
+			
+			final Npc lastSpawn = spawn.getLastSpawn();
+			if (lastSpawn != null)
 			{
 				spawn.stopRespawn();
-				spawn.getLastSpawn().deleteMe();
+				lastSpawn.deleteMe();
 			}
 		}
 		
-		getSpawnedGuards(castle.getResidenceId()).clear();
+		getSpawnedGuards(castleId).clear();
 	}
 	
+	/**
+	 * Retrieves the set of active guard spawns for a specific castle.<br>
+	 * If no guards exist for the given {@code castleId}, an empty set is returned.
+	 * @param castleId The unique identifier of the castle.
+	 * @return A {@code Set} of {@code Spawn} objects associated with the castle.
+	 */
 	public Set<Spawn> getSpawnedGuards(int castleId)
 	{
 		return _siegeGuardSpawn.computeIfAbsent(castleId, _ -> ConcurrentHashMap.newKeySet());
 	}
 	
 	/**
-	 * Gets the single instance of {@code MercTicketManager}.
-	 * @return single instance of {@code MercTicketManager}
+	 * Retrieves the singleton instance of the {@code SiegeGuardManager}.<br>
+	 * Use this method to access the manager from anywhere in the code.
+	 * @return The active {@code SiegeGuardManager} instance.
 	 */
 	public static SiegeGuardManager getInstance()
 	{

@@ -28,13 +28,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Transformation effect implementation.
+ * This class handles the logic for transformation effects.<br>
+ * It manages how a creature changes its appearance or properties when affected by a {@code Skill}.
  * @author nBd
  */
 public class Transformation extends AbstractEffect
 {
 	private final List<Integer> _id;
 	
+	/**
+	 * Creates a new {@code Transformation} instance.<br>
+	 * This constructor initializes the transformation using provided parameters.<br>
+	 * It parses the transformation IDs from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing configuration data.
+	 */
 	public Transformation(StatSet params)
 	{
 		final String ids = params.getString("transformationId", null);
@@ -52,12 +59,30 @@ public class Transformation extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the transformation effect can be applied to a target.<br>
+	 * This method returns {@code false} if the target is a door.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect can start, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return !effected.isDoor();
 	}
 	
+	/**
+	 * This method is called when the transformation effect begins.<br>
+	 * It applies a random transformation to the {@code effected} creature.<br>
+	 * The transformation ID is selected from the internal list of IDs.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the transformation.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -67,6 +92,13 @@ public class Transformation extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when a transformation effect ends.<br>
+	 * It handles the logic for removing the transformation from the target.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

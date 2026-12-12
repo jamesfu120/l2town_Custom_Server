@@ -25,16 +25,16 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Fantasy Isle Parade
+ * Manages the parade event on Fantasy Isle.<br>
+ * This {@code Script} handles the logic for moving NPCs and coordinating the parade sequence.
  * @author JOJO, Mobius
  */
 public class Parade extends Script
@@ -132,16 +132,18 @@ public class Parade extends Script
 	
 	int npcIndex;
 	Collection<Npc> spawns = ConcurrentHashMap.newKeySet();
-	ScheduledFuture<?> spawnTask;
-	ScheduledFuture<?> deleteTask;
-	ScheduledFuture<?> cleanTask;
 	
+	/**
+	 * Initializes the {@code Parade} script.<br>
+	 * This constructor schedules the parade to start at {@code 8:00}.<br>
+	 * It repeats every {@code 6} hours using a repeating script timer.
+	 */
 	public Parade()
 	{
 		// Starts at 8:00 and repeats every 6 hours.
 		final long diff = timeLeftMilli(8, 0, 0);
 		final long cycle = 3600000;
-		ThreadPool.scheduleAtFixedRate(new Start(), diff, cycle);
+		startScriptTimer("START", diff, cycle);
 		
 		// Test - Starts 3 minutes after server startup and repeats every 20 minutes.
 		// final long diff = timeLeftMilli(8, 0, 0), cycle = 600000;
@@ -150,11 +152,101 @@ public class Parade extends Script
 		LOGGER.info("Fantasy Isle: Parade starting at " + DATE_FORMAT.format(Instant.ofEpochMilli(System.currentTimeMillis() + diff).atZone(ZoneId.systemDefault())) + " and is scheduled each next " + (cycle / 3600000) + " hours.");
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "START":
+			{
+				load();
+				startScriptTimer("SPAWN", 0, 5000);
+				startScriptTimer("DELETE", 10000, 1000);
+				startScriptTimer("CLEAN", 420000);
+				break;
+			}
+			case "SPAWN":
+			{
+				for (int i = 0; i < 3; ++i)
+				{
+					if (npcIndex >= ACTORS.length)
+					{
+						cancelScriptTimer("SPAWN");
+						break;
+					}
+					
+					final int npcId = ACTORS[npcIndex++];
+					if (npcId == 0)
+					{
+						continue;
+					}
+					
+					for (int route = 0; route < 5; ++route)
+					{
+						final int[] start = START[route][i];
+						final int[] goal = GOAL[route][i];
+						final Npc actor = addSpawn(npcId, start[0], start[1], start[2], start[3], false, 0);
+						actor.setRunning();
+						actor.getAI().setIntentionMoveTo(new Location(goal[0], goal[1], goal[2], goal[3]));
+						spawns.add(actor);
+					}
+				}
+				break;
+			}
+			case "DELETE":
+			{
+				if (spawns.isEmpty())
+				{
+					return;
+				}
+				
+				for (Npc actor : spawns)
+				{
+					if (actor != null)
+					{
+						if (actor.calculateDistance2D(actor.getXdestination(), actor.getYdestination(), 0) < 100)
+						{
+							actor.deleteMe();
+							spawns.remove(actor);
+						}
+						else if (!actor.isMoving())
+						{
+							actor.getAI().setIntentionMoveTo(new Location(actor.getXdestination(), actor.getYdestination(), actor.getZdestination(), actor.getHeading()));
+						}
+					}
+				}
+				
+				if (spawns.isEmpty())
+				{
+					cancelScriptTimer("DELETE");
+				}
+				break;
+			}
+			case "CLEAN":
+			{
+				cancelScriptTimer("SPAWN");
+				cancelScriptTimer("DELETE");
+				cancelScriptTimer("CLEAN");
+				clean();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Initializes the parade state.<br>
+	 * Sets the {@code npcIndex} to {@code 0}.
+	 */
 	void load()
 	{
 		npcIndex = 0;
 	}
 	
+	/**
+	 * Removes all active parade NPCs from the world.<br>
+	 * This method calls {@code deleteMe()} on every NPC in the {@code spawns} collection.<br>
+	 * It then clears the {@code spawns} list to reset the state.
+	 */
 	void clean()
 	{
 		for (Npc spawn : spawns)
@@ -168,6 +260,14 @@ public class Parade extends Script
 		spawns.clear();
 	}
 	
+	/**
+	 * Calculates the remaining time until a specific hour, minute, and second.<br>
+	 * This method converts the input time into milliseconds based on game ticks.
+	 * @param hh The target hour of the day.
+	 * @param mm The target minute of the day.
+	 * @param ss The target second of the day.
+	 * @return The remaining time in milliseconds.
+	 */
 	private long timeLeftMilli(int hh, int mm, int ss)
 	{
 		final int now = (GameTimeTaskManager.getInstance().getGameTicks() * 60) / 100;
@@ -180,107 +280,11 @@ public class Parade extends Script
 		return (dd * 1000) / 6;
 	}
 	
-	class Start implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			load();
-			spawnTask = ThreadPool.scheduleAtFixedRate(new Spawn(), 0, 5000);
-			deleteTask = ThreadPool.scheduleAtFixedRate(new Delete(), 10000, 1000);
-			cleanTask = ThreadPool.schedule(new Clean(), 420000);
-		}
-	}
-	
-	class Spawn implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			for (int i = 0; i < 3; ++i)
-			{
-				if (npcIndex >= ACTORS.length)
-				{
-					spawnTask.cancel(false);
-					break;
-				}
-				
-				final int npcId = ACTORS[npcIndex++];
-				if (npcId == 0)
-				{
-					continue;
-				}
-				
-				for (int route = 0; route < 5; ++route)
-				{
-					final int[] start = START[route][i];
-					final int[] goal = GOAL[route][i];
-					final Npc actor = addSpawn(npcId, start[0], start[1], start[2], start[3], false, 0);
-					actor.setRunning();
-					actor.getAI().setIntentionMoveTo(new Location(goal[0], goal[1], goal[2], goal[3]));
-					spawns.add(actor);
-				}
-			}
-		}
-	}
-	
-	class Delete implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			if (spawns.isEmpty())
-			{
-				return;
-			}
-			
-			for (Npc actor : spawns)
-			{
-				if (actor != null)
-				{
-					if (actor.calculateDistance2D(actor.getXdestination(), actor.getYdestination(), 0) < 100)
-					{
-						actor.deleteMe();
-						spawns.remove(actor);
-					}
-					else if (!actor.isMoving())
-					{
-						actor.getAI().setIntentionMoveTo(new Location(actor.getXdestination(), actor.getYdestination(), actor.getZdestination(), actor.getHeading()));
-					}
-				}
-			}
-			
-			if ((spawns.isEmpty()) && (deleteTask != null))
-			{
-				deleteTask.cancel(false);
-			}
-		}
-	}
-	
-	class Clean implements Runnable
-	{
-		@Override
-		public void run()
-		{
-			if (spawnTask != null)
-			{
-				spawnTask.cancel(true);
-			}
-			
-			if (deleteTask != null)
-			{
-				deleteTask.cancel(true);
-			}
-			
-			if (cleanTask != null)
-			{
-				cleanTask.cancel(true);
-			}
-			
-			clean();
-		}
-	}
-	
+	/**
+	 * This is the entry point for the {@code Parade} class.<br>
+	 * It initializes a new instance of the {@code Parade} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Parade();

@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.siege;
 
 /**
+ * Represents the different sides a player can belong to during a siege.<br>
+ * This enumeration is used by {@code CastleSide} logic to distinguish between attackers and defenders.
  * @author St3eT
  */
 public enum CastleSide

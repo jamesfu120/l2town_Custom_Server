@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to remove a specific entry from the small party window.<br>
+ * It is used to synchronize the UI when a player leaves or is removed from a group.
+ */
 public class PartySmallWindowDelete extends ServerPacket
 {
 	private final Player _member;
 	
+	/**
+	 * Removes a specific player from the small party window.<br>
+	 * This packet updates the UI for the other members.
+	 * @param member The {@code Player} to be removed.
+	 */
 	public PartySmallWindowDelete(Player member)
 	{
 		_member = member;

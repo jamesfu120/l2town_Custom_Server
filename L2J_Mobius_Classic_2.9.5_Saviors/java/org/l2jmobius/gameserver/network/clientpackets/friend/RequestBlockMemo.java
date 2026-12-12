@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.friend.ExFriendDetailInfo;
 
 /**
+ * This packet is sent by the client to request a block memo from the server.<br>
+ * It allows the player to view details regarding blocked users.
  * @author Atronic
  */
 public class RequestBlockMemo extends ClientPacket
@@ -48,7 +50,7 @@ public class RequestBlockMemo extends ClientPacket
 			return;
 		}
 		
-		player.updateFriendMemo(_name, _memo);
+		player.getFriends().updateMemo(_name, _memo);
 		player.sendPacket(new ExFriendDetailInfo(player, _name));
 	}
 }

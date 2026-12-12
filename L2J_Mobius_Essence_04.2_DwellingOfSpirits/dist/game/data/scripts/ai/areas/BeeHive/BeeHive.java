@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the logic for the {@code BeeHive} area.<br>
+ * It manages interactions and behaviors specific to this location within the game world.
  * @author Index
  */
 public class BeeHive extends Script
@@ -73,6 +75,10 @@ public class BeeHive extends Script
 	// Misc
 	private static final long DESPAWN_TIME = 2 * 60 * 1000; // 2 minutes
 	
+	/**
+	 * Private constructor for the {@code BeeHive} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private BeeHive()
 	{
 		addKillId(LV_70_MONSTERS);
@@ -81,6 +87,15 @@ public class BeeHive extends Script
 		addAttackId(PET_70_MONSTER, PET_80_MONSTER);
 	}
 	
+	/**
+	 * Handles logic when an entity attacks an {@code Npc}.<br>
+	 * This method specifically checks for pet actions.<br>
+	 * It triggers skills if the attacker is a valid summon.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon A boolean indicating if the attack comes from a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -95,12 +110,22 @@ public class BeeHive extends Script
 			return;
 		}
 		
-		if ((npc.getId() == PET_70_MONSTER) || (npc.getId() == PET_80_MONSTER))
+		final int npcId = npc.getId();
+		if ((npcId == PET_70_MONSTER) || (npcId == PET_80_MONSTER))
 		{
 			pet.doCast(getRandomEntry(SKILLS).getSkill());
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles rewards for the {@code Player} and manages special spawns.<br>
+	 * Rewards are given if the player has a pet and kills specific monsters.<br>
+	 * New monsters may spawn based on the type of {@code Npc} killed.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -123,8 +148,9 @@ public class BeeHive extends Script
 				return;
 			}
 			
-			final boolean isLow = LV_70_MONSTERS.contains(npc.getId());
-			if (isLow || LV_80_MONSTERS.contains(npc.getId()))
+			final int npcId = npc.getId();
+			final boolean isLow = LV_70_MONSTERS.contains(npcId);
+			if (isLow || LV_80_MONSTERS.contains(npcId))
 			{
 				final Npc spawn;
 				if (killer.hasPet())
@@ -143,6 +169,11 @@ public class BeeHive extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code BeeHive} class.<br>
+	 * It initializes a new instance of the {@code BeeHive} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BeeHive();

@@ -28,8 +28,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * AI from Flower Bud in Enchanted Valley, after kill random spawn<br>
- * [Nymph Rose (Elegant), Nymph Lily (Elegant), Nymph Tulip (Elegant), Nymph Cosmos (Elegant)]
+ * This class handles the AI behavior for the {@code FlowerBud} in Enchanted Valley.<br>
+ * It manages the random spawning of various Nymph types after a kill occurs.
  * @author Gigi
  */
 public class FlowerBud extends Script
@@ -45,29 +45,50 @@ public class FlowerBud extends Script
 		FLOWER_SPAWNS.add(23585);
 	}
 	
+	/**
+	 * Private constructor for the {@code FlowerBud} class.<br>
+	 * It initializes the script by registering the {@code FLOWER_BUD} ID.
+	 */
 	private FlowerBud()
 	{
 		addKillId(FLOWER_BUD);
 	}
 	
+	/**
+	 * Handles specific events for the {@code FlowerBud} script.<br>
+	 * This method manages spawning logic when a death occurs.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("spawn") && npc.isDead())
 		{
 			final Npc elegant = addSpawn(FLOWER_SPAWNS.get(getRandom(FLOWER_SPAWNS.size())), npc, false, 120000, false);
 			addAttackPlayerDesire(elegant, player);
 		}
-		
-		return event;
 	}
 	
+	/**
+	 * This method handles the logic when an {@code Npc} is killed.<br>
+	 * It triggers a quest timer for the player who performed the kill.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the entity was a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		startQuestTimer("spawn", 3000, npc, killer);
+		startScriptTimer("spawn", 3000, npc, killer);
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code FlowerBud} class.<br>
+	 * It initializes a new instance of the {@code FlowerBud} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FlowerBud();

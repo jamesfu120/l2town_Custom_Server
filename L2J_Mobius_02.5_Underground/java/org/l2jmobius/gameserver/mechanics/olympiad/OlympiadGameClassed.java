@@ -24,39 +24,75 @@ import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
+ * This class handles the logic for olympiad games that are restricted to specific classes.<br>
+ * It extends {@code OlympiadGameNormal} to provide specialized behavior for these events.
  * @author DS
  */
 public class OlympiadGameClassed extends OlympiadGameNormal
 {
+	/**
+	 * Creates a new instance of {@code OlympiadGameClassed}.<br>
+	 * This constructor initializes the game with specific participants.
+	 * @param id The unique identifier for the game.
+	 * @param opponents An array of {@code Participant} objects competing in the game.
+	 */
 	private OlympiadGameClassed(int id, Participant[] opponents)
 	{
 		super(id, opponents);
 	}
 	
+	/**
+	 * Returns the type of competition for this game.<br>
+	 * This method identifies the specific category of the olympiad.
+	 * @return the {@code CompetitionType} associated with this game.
+	 */
 	@Override
 	public CompetitionType getType()
 	{
 		return CompetitionType.CLASSED;
 	}
 	
+	/**
+	 * Returns the divider value for classed olympiads.<br>
+	 * This value is retrieved from {@code OlympiadConfig}.
+	 * @return the integer divider used for calculations.
+	 */
 	@Override
 	protected int getDivider()
 	{
 		return OlympiadConfig.OLYMPIAD_DIVIDER_CLASSED;
 	}
 	
+	/**
+	 * Retrieves the list of rewards for this game.<br>
+	 * It returns the default reward configuration from {@code OlympiadConfig}.
+	 * @return a {@code List} of {@code ItemHolder} objects.
+	 */
 	@Override
 	protected List<ItemHolder> getReward()
 	{
 		return OlympiadConfig.OLYMPIAD_CLASSED_REWARD;
 	}
 	
+	/**
+	 * Retrieves the match type for weekly games.<br>
+	 * This method returns a specific identifier for classed competitions.
+	 * @return The {@code String} representing the weekly match type.
+	 */
 	@Override
 	protected String getWeeklyMatchType()
 	{
 		return COMP_DONE_WEEK_CLASSED;
 	}
 	
+	/**
+	 * Creates a new {@code OlympiadGameClassed} instance based on the provided data.<br>
+	 * This method selects a valid set of participants from the list to form a game.<br>
+	 * It returns {@code null} if no valid matches can be formed.
+	 * @param id The unique identifier for the game.
+	 * @param classList A list containing sets of participant IDs.
+	 * @return A new {@code OlympiadGameClassed} object or {@code null}.
+	 */
 	protected static OlympiadGameClassed createGame(int id, List<Set<Integer>> classList)
 	{
 		if ((classList == null) || classList.isEmpty())

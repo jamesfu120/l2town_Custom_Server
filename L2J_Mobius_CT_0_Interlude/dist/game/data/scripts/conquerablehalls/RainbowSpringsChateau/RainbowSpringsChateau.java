@@ -30,6 +30,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
@@ -63,7 +66,9 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * @author LordWinter
+ * This class handles the siege mechanics for the {@code RainbowSpringsChateau} conquerable hall.<br>
+ * It manages the specific logic, rewards, and events associated with this location.
+ * @author LordWinter, Mobius
  */
 public class RainbowSpringsChateau extends ClanHallSiegeEngine
 {
@@ -77,13 +82,17 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 	
 	private static final int MESSENGER = 35604;
 	private static final int CARETAKER = 35603;
-	private static final int CHEST = 35593;
+	private static final int CHEST = 35593; // Mimic.
+	private static final int CHEST_MIMIC_B = 35594;
+	private static final int TREASURE_BOX = 35595;
+	private static final int SWEEPER_YETI = 35600;
+	private static final int TREASURE_BOXES_PER_ARENA = 10;
 	private static final int ENRAGED_YETI = 35592;
 	
 	protected static final Map<Integer, Integer> _warDecreesCount = new HashMap<>();
 	protected static final List<Clan> _acceptedClans = new ArrayList<>();
 	protected static ArrayList<Integer> _playersOnArena = new ArrayList<>();
-	protected static final List<Npc> chests = new ArrayList<>();
+	protected static final Set<Npc> chests = ConcurrentHashMap.newKeySet(); // The refill task iterates while kills remove.
 	
 	private static final int ITEM_A = 8035;
 	private static final int ITEM_B = 8036;
@@ -161,9 +170,9 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		35599
 	};
 	
-	// @formatter:off
 	private static final int[][] ARENAS =
 	{
+		// @formatter:off
 		{151562, -127080, -2214},
 		{153141, -125335, -2214},
 		{153892, -127530, -2214},
@@ -187,9 +196,13 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 	};
 	
-	protected final int[] arenaChestsCnt =
+	// One sweeper yeti stands in every arena.
+	private static final int[][] SWEEPER_YETIS_SPAWN =
 	{
-		0, 0, 0, 0
+		{151556, -127202, -2208, 16384},
+		{153136, -125219, -2208, 16384},
+		{153887, -127654, -2208, 16384},
+		{155658, -125638, -2208, 16384}
 	};
 	
 	protected static final Word[] WORLD_LIST =
@@ -202,9 +215,14 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		new Word("TRITON", new int[] {ITEM_T, 2}, new int[] {ITEM_R, 1}, new int[] {ITEM_I, 1}, new int[] {ITEM_N, 1}),
 		new Word("RAINBOW", new int[] {ITEM_R, 1}, new int[] {ITEM_A, 1}, new int[] {ITEM_I, 1}, new int[] {ITEM_N, 1}, new int[] {ITEM_B, 1}, new int[] {ITEM_O, 1}, new int[] {ITEM_W, 1}),
 		new Word("SPRING", new int[] {ITEM_S, 1}, new int[] {ITEM_P, 1}, new int[] {ITEM_R, 1}, new int[] {ITEM_I, 1}, new int[] {ITEM_N, 1}, new int[] {ITEM_G, 1})
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the {@code RainbowSpringsChateau} instance.<br>
+	 * This constructor registers all necessary NPCs and interaction IDs.<br>
+	 * It also sets up spawn and kill events for various entities like gourds and yetis.
+	 */
 	public RainbowSpringsChateau()
 	{
 		super(RAINBOW_SPRINGS);
@@ -226,12 +244,21 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		addSkillSeeId(YETIS);
 		
-		addKillId(CHEST);
+		addKillId(CHEST, CHEST_MIMIC_B, TREASURE_BOX);
 		
 		_generated = -1;
 		_winner = ClanTable.getInstance().getClan(_hall.getOwnerId());
 	}
 	
+	/**
+	 * Handles specific interactions between a {@code Player} and an {@code Npc}.<br>
+	 * It processes events like registration, cancellation, and arena teleportation.<br>
+	 * The method also checks for required items to grant rewards based on the current state.
+	 * @param event The name of the action being performed by the player.
+	 * @param npc The {@code Npc} entity interacting with the player.
+	 * @param player The {@code Player} performing the action.
+	 * @return A string containing the HTML response to display to the player, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -363,11 +390,11 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 						}
 						else
 						{
-							final int clanId = player.getId();
+							final int clanId = player.getClanId();
 							boolean nonClanMemberInParty = false;
 							for (Player member : party.getMembers())
 							{
-								if (member.getId() != clanId)
+								if (member.getClanId() != clanId)
 								{
 									nonClanMemberInParty = true;
 									break;
@@ -382,8 +409,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 							{
 								htmltext = "35603-06.htm";
 							}
-							
-							if ((clan.getCastleId() > 0) || (clan.getHideoutId() > 0))
+							else if ((clan.getCastleId() > 0) || ((clan.getHideoutId() > 0) && (clan.getHideoutId() != _hall.getId())))
 							{
 								htmltext = "35603-08.htm";
 							}
@@ -398,9 +424,8 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 							else
 							{
 								portToArena(player, _acceptedClans.indexOf(clan));
+								return null;
 							}
-							
-							return null;
 						}
 						break;
 					}
@@ -546,6 +571,14 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML message to send based on the specific NPC ID.<br>
+	 * The method updates the player's last quest NPC object before returning.
+	 * @param npc The {@code Npc} that the player is talking to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return An empty {@code String} as the message is sent via packets.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -554,10 +587,11 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		if (npcId == MESSENGER)
 		{
-			final String main = (_hall.getOwnerId() > 0) ? "35604-01.htm" : "35604-00.htm";
+			final int hallOwnerId = _hall.getOwnerId();
+			final String main = (hallOwnerId > 0) ? "35604-01.htm" : "35604-00.htm";
 			html.setFile(player, "data/scripts/conquerablehalls/RainbowSpringsChateau/" + main);
 			html.replace("%nextSiege%", Instant.ofEpochMilli(_hall.getSiegeDate().getTimeInMillis()).atZone(ZoneId.systemDefault()).format(SIMPLE_FORMAT));
-			if (_hall.getOwnerId() > 0)
+			if (hallOwnerId > 0)
 			{
 				html.replace("%owner%", ClanTable.getInstance().getClan(_hall.getOwnerId()).getName());
 			}
@@ -578,14 +612,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 				final int index = _acceptedClans.indexOf(clan);
 				if (npcId == YETIS[index])
 				{
-					if (!player.isClanLeader())
-					{
-						html.setFile(player, "data/scripts/conquerablehalls/RainbowSpringsChateau/35596-00.htm");
-					}
-					else
-					{
-						html.setFile(player, "data/scripts/conquerablehalls/RainbowSpringsChateau/35596-01.htm");
-					}
+					html.setFile(player, "data/scripts/conquerablehalls/RainbowSpringsChateau/35596-01.htm");
 				}
 				else
 				{
@@ -604,6 +631,16 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		return "";
 	}
 	
+	/**
+	 * Handles special logic when a player uses specific skills on an {@code Npc}.<br>
+	 * This method checks if the caster belongs to an accepted clan and triggers unique effects.<br>
+	 * Effects include spawning enemies, modifying gourd health, moving gourds, or casting debuffs.
+	 * @param npc The {@code Npc} being targeted by the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object used for the action.
+	 * @param targets A list of {@code WorldObject} entities affected by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -670,6 +707,15 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It checks if the killer belongs to an accepted clan.<br>
+	 * If a chest is destroyed, it handles loot drops based on random chances.<br>
+	 * If a gourd is destroyed, it marks the mission as complete and ends the siege.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -681,9 +727,9 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		final int index = _acceptedClans.indexOf(clan);
 		
-		if (npc.getId() == CHEST)
+		final int npcId = npc.getId();
+		if ((npcId == CHEST) || (npcId == CHEST_MIMIC_B) || (npcId == TREASURE_BOX))
 		{
-			chestDie(npc);
 			chests.remove(npc);
 			
 			final int chance = Rnd.get(100);
@@ -769,7 +815,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 			}
 		}
 		
-		if (npc.getId() == GOURDS[index])
+		if (npcId == GOURDS[index])
 		{
 			_missionAccomplished = true;
 			_winner = ClanTable.getInstance().getClan(clan.getId());
@@ -777,40 +823,40 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 			synchronized (this)
 			{
 				cancelSiegeTask();
-				endSiege();
-				
-				ThreadPool.schedule(() ->
-				{
-					for (int id : _playersOnArena)
-					{
-						final Player pl = World.getPlayer(id);
-						if (pl != null)
-						{
-							pl.teleToLocation(TeleportWhereType.TOWN);
-						}
-					}
-					
-					_playersOnArena = new ArrayList<>();
-				}, 120 * 1000);
+				finishGame();
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles specific behaviors for different NPC types.<br>
+	 * For example, it triggers a shout for the {@code ENRAGED_YETI}.<br>
+	 * It also disables AI and immobilizes certain gourd NPCs.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == ENRAGED_YETI)
+		final int npcId = npc.getId();
+		if (npcId == ENRAGED_YETI)
 		{
 			npc.broadcastSay(ChatType.NPC_SHOUT, "Oooh! Who poured nectar on my head while I was sleeping?");
 		}
 		
-		if (ArrayUtil.contains(GOURDS, npc.getId()))
+		if (ArrayUtil.contains(GOURDS, npcId))
 		{
 			npc.disableCoreAI(true);
 			npc.setImmobilized(true);
 		}
 	}
 	
+	/**
+	 * Starts the siege event for the hall.<br>
+	 * This method checks if there are at least 2 accepted clans to begin.<br>
+	 * If not enough clans join, it cancels the siege and notifies all players.<br>
+	 * Otherwise, it spawns the required gourds and yetis.
+	 */
 	@Override
 	public void startSiege()
 	{
@@ -827,8 +873,39 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		spawnGourds();
 		spawnYetis();
+		
+		// The game is played for 58 minutes and ends in a draw when no gourd is destroyed.
+		_siegeTask = ThreadPool.schedule(this::finishGame, 3480000);
 	}
 	
+	/**
+	 * Ends the game and sends the players in the arenas back to town after the 2 minutes of end time.
+	 */
+	private void finishGame()
+	{
+		endSiege();
+		
+		ThreadPool.schedule(() ->
+		{
+			for (int id : _playersOnArena)
+			{
+				final Player pl = World.getPlayer(id);
+				if (pl != null)
+				{
+					pl.teleToLocation(TeleportWhereType.TOWN);
+				}
+			}
+			
+			_playersOnArena = new ArrayList<>();
+		}, 120 * 1000);
+	}
+	
+	/**
+	 * Prepares the hall for a new siege event.<br>
+	 * It registers the current owner and banishes all foreigners.<br>
+	 * A system message is broadcast to all online players.<br>
+	 * The siege status is updated and a task is scheduled to start the battle.
+	 */
 	@Override
 	public void prepareOwner()
 	{
@@ -837,6 +914,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 			registerClan(ClanTable.getInstance().getClan(_hall.getOwnerId()), 10000, true);
 		}
 		
+		selectClans();
 		_hall.banishForeigners();
 		final SystemMessage msg = new SystemMessage(SystemMessageId.THE_REGISTRATION_TERM_FOR_S1_HAS_ENDED);
 		msg.addString(ClanHallTable.getInstance().getClanHallById(_hall.getId()).getName());
@@ -845,12 +923,18 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		_siegeTask = ThreadPool.schedule(new SiegeStarts(), 3600000);
 	}
 	
+	/**
+	 * Ends the current siege event.<br>
+	 * This method clears the hall ownership and releases resources.<br>
+	 * It also calls the superclass {@code endSiege()} method.
+	 */
 	@Override
 	public void endSiege()
 	{
-		if (_hall.getOwnerId() > 0)
+		final int ownerId = _hall.getOwnerId();
+		if (ownerId > 0)
 		{
-			final Clan clan = ClanTable.getInstance().getClan(_hall.getOwnerId());
+			final Clan clan = ClanTable.getInstance().getClan(ownerId);
 			clan.setHideoutId(0);
 			_hall.free();
 		}
@@ -858,6 +942,11 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		super.endSiege();
 	}
 	
+	/**
+	 * This method is called when a siege event finishes.<br>
+	 * It cleans up the map by removing all active entities.<br>
+	 * It also clears any temporary data tables used during the siege.
+	 */
 	@Override
 	public void onSiegeEnds()
 	{
@@ -867,6 +956,13 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		clearTables();
 	}
 	
+	/**
+	 * Teleports the leader and their party members to a specific arena.<br>
+	 * This method validates the arena ID before moving players.<br>
+	 * It also removes active effects and summons from all party members during teleportation.
+	 * @param leader The {@code Player} who is leading the group.
+	 * @param arena The index of the destination arena.
+	 */
 	protected void portToArena(Player leader, int arena)
 	{
 		if ((arena < 0) || (arena > 3))
@@ -886,11 +982,17 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 				}
 				
 				_playersOnArena.add(pc.getObjectId());
-				pc.teleToLocation(ARENAS[arena][0], ARENAS[arena][1], ARENAS[arena][2], true);
+				pc.teleToLocation(ARENAS[arena][0], ARENAS[arena][1], ARENAS[arena][2], 0, true);
 			}
 		}
 	}
 	
+	/**
+	 * Spawns the yeti NPCs into the world.<br>
+	 * This method checks if any clans have been accepted.<br>
+	 * It iterates through the required spawns and creates them if they do not exist.<br>
+	 * Each spawned yeti is assigned a heading and a recurring task.
+	 */
 	protected void spawnYetis()
 	{
 		if ((_acceptedClans == null) || _acceptedClans.isEmpty())
@@ -916,6 +1018,12 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Spawns the gourd entities into the designated arenas.<br>
+	 * This method checks if there are at least two accepted clans before proceeding.<br>
+	 * It iterates through the accepted clans to place each gourd at a specific coordinate.<br>
+	 * Finally, it spawns the sweeper yetis and schedules a recurring task that refills the chests every 60 seconds.
+	 */
 	protected void spawnGourds()
 	{
 		if ((_acceptedClans == null) || _acceptedClans.isEmpty() || (_acceptedClans.size() < 2))
@@ -925,7 +1033,6 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		for (int i = 0; i < _acceptedClans.size(); i++)
 		{
-			
 			try
 			{
 				_gourds[i] = addSpawn(GOURDS[i], ARENAS[i][0] + 150, ARENAS[i][1] + 150, ARENAS[i][2], 1);
@@ -936,9 +1043,24 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 			}
 		}
 		
-		_chesttask = ThreadPool.scheduleAtFixedRate(new ChestsSpawn(), 5000, 5000);
+		// Sweeper yetis are kept in chests, so unSpawnChests removes them as well.
+		for (int[] element : SWEEPER_YETIS_SPAWN)
+		{
+			final Npc sweeper = addSpawn(SWEEPER_YETI, element[0], element[1], element[2], element[3], false, 0, false);
+			if (sweeper != null)
+			{
+				chests.add(sweeper);
+			}
+		}
+		
+		_chesttask = ThreadPool.scheduleAtFixedRate(new ChestsSpawn(), 5000, 60000);
 	}
 	
+	/**
+	 * Removes all active yeti entities from the world.<br>
+	 * This method iterates through the {@code _yetis} list and deletes each instance.<br>
+	 * It also cancels any pending tasks associated with these entities.
+	 */
 	protected void unSpawnYetis()
 	{
 		if ((_acceptedClans == null) || _acceptedClans.isEmpty())
@@ -961,6 +1083,11 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Removes the gourd entities from the game world.<br>
+	 * This method checks if any gourds have been spawned and deletes them.<br>
+	 * It iterates through the {@code _acceptedClans} list to perform the cleanup.
+	 */
 	protected void unSpawnGourds()
 	{
 		if ((_acceptedClans == null) || _acceptedClans.isEmpty())
@@ -970,32 +1097,44 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		for (int i = 0; i < _acceptedClans.size(); i++)
 		{
-			if ((_gourds[i] != null) && (_gourds[i].getSpawn().getLastSpawn() != null))
+			final Npc gourd = _gourds[i];
+			if ((gourd != null) && (gourd.getSpawn().getLastSpawn() != null))
 			{
-				_gourds[i].getSpawn().getLastSpawn().deleteMe();
+				gourd.getSpawn().getLastSpawn().deleteMe();
 			}
 		}
 	}
 	
+	/**
+	 * Removes all active chest entities from the world.<br>
+	 * This method iterates through the {@code chests} list and calls {@code deleteMe()} on each {@code Npc}.<br>
+	 * It also cancels any pending {@code _chesttask} and clears {@code chests}, so the next siege refills from zero.
+	 */
 	protected void unSpawnChests()
 	{
-		if (!chests.isEmpty())
+		if (_chesttask != null)
 		{
-			for (Npc chest : chests)
+			_chesttask.cancel(false);
+			_chesttask = null;
+		}
+		
+		for (Npc chest : chests)
+		{
+			if (chest != null)
 			{
-				if (chest != null)
-				{
-					chest.deleteMe();
-					if (_chesttask != null)
-					{
-						_chesttask.cancel(false);
-						_chesttask = null;
-					}
-				}
+				chest.deleteMe();
 			}
 		}
+		
+		chests.clear();
 	}
 	
+	/**
+	 * This method rearranges the positions of gourds in the arena.<br>
+	 * It swaps the locations of NPCs based on the provided {@code index}.<br>
+	 * The movement is handled by teleporting each NPC to a new coordinate.
+	 * @param index The position used to determine how many gourds to move.
+	 */
 	private static void moveGourds(int index)
 	{
 		final Npc[] tempArray = _gourds;
@@ -1008,10 +1147,17 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 			final int newX = oldSpawn.getX();
 			final int newY = oldSpawn.getY();
 			final int newZ = oldSpawn.getZ();
-			curSpawn.getSpawn().getLastSpawn().teleToLocation(newX, newY, newZ, true);
+			curSpawn.getSpawn().getLastSpawn().teleToLocation(newX, newY, newZ, 0, true);
 		}
 	}
 	
+	/**
+	 * Reduces the health of a specific gourd.<br>
+	 * This method targets the gourd at the given {@code index}.<br>
+	 * It applies a damage amount of {@code 1000} to that entity.
+	 * @param index The position of the gourd in the list.
+	 * @param player The {@code Player} who is causing the reduction.
+	 */
 	private static void reduceGourdHp(int index, Player player)
 	{
 		final Npc gourd = _gourds[index];
@@ -1021,6 +1167,12 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Increases the health of a specific gourd.<br>
+	 * This method adds {@code 1000} to the current HP of the NPC at the given index.<br>
+	 * It checks if the gourd and its spawn data are not {@code null} before updating.
+	 * @param index The position of the gourd in the list.
+	 */
 	private static void increaseGourdHp(int index)
 	{
 		final Npc gourd = _gourds[index];
@@ -1034,6 +1186,13 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Applies specific debuffs to players in the current arena.<br>
+	 * This method checks if the {@code player} belongs to an accepted clan.<br>
+	 * It iterates through party members and applies effects from the {@code DEBUFFS} list.
+	 * @param player The {@code Player} who triggers the debuff logic.
+	 * @param myArena The unique identifier for the current arena.
+	 */
 	private void castDebuffsOnEnemies(Player player, int myArena)
 	{
 		final Clan clan = player.getClan();
@@ -1061,40 +1220,68 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Selects the clans that take part in the game once registration ends.<br>
+	 * The owner takes part automatically and the other places go to the clans that submitted the most War Decrees.<br>
+	 * A clan that is being dissolved is skipped and loses its decrees.
+	 */
+	private void selectClans()
+	{
+		_acceptedClans.clear();
+		final Clan owner = ClanTable.getInstance().getClan(_hall.getOwnerId());
+		if (owner != null)
+		{
+			_acceptedClans.add(owner);
+		}
+		
+		final Map<Integer, Integer> candidates = new HashMap<>(_warDecreesCount);
+		while ((_acceptedClans.size() < 4) && !candidates.isEmpty())
+		{
+			int bestClanId = 0;
+			int bestCount = -1;
+			for (Entry<Integer, Integer> entry : candidates.entrySet())
+			{
+				if (entry.getValue() > bestCount)
+				{
+					bestClanId = entry.getKey();
+					bestCount = entry.getValue();
+				}
+			}
+			
+			candidates.remove(bestClanId);
+			final Clan clan = ClanTable.getInstance().getClan(bestClanId);
+			if ((clan == null) || (clan.getDissolvingExpiryTime() > 0))
+			{
+				_warDecreesCount.remove(bestClanId);
+				continue;
+			}
+			
+			if (!_acceptedClans.contains(clan))
+			{
+				_acceptedClans.add(clan);
+			}
+		}
+		
+		for (Clan clan : _acceptedClans)
+		{
+			clan.broadcastToOnlineMembers(new SystemMessage(SystemMessageId.YOU_HAVE_BEEN_REGISTERED_FOR_A_CLAN_HALL_WAR_PLEASE_MOVE_TO_THE_LEFT_SIDE_OF_THE_CLAN_HALL_S_ARENA_AND_GET_READY));
+		}
+	}
+	
+	/**
+	 * Registers a {@code Clan} as an attacker in the siege.<br>
+	 * This method handles adding the clan to the active list if {@code register} is {@code true}.<br>
+	 * It also updates the attacker count using {@code updateAttacker}.
+	 * @param clan The {@code Clan} object to be registered.
+	 * @param count The number of members participating in the siege.
+	 * @param register A boolean flag indicating whether to add or remove the clan from the list.
+	 */
 	private void registerClan(Clan clan, int count, boolean register)
 	{
 		if (register)
 		{
 			final SiegeClan sc = new SiegeClan(clan.getId(), SiegeClanType.ATTACKER);
 			getAttackers().put(clan.getId(), sc);
-			
-			final int spotLeft = 4;
-			for (int i = 0; i < spotLeft; i++)
-			{
-				long counter = 0;
-				Clan fightclan = null;
-				for (int clanId : _warDecreesCount.keySet())
-				{
-					final Clan actingClan = ClanTable.getInstance().getClan(clanId);
-					if ((actingClan == null) || (actingClan.getDissolvingExpiryTime() > 0))
-					{
-						_warDecreesCount.remove(clanId);
-						continue;
-					}
-					
-					final int counts = _warDecreesCount.get(clanId);
-					if (counts > counter)
-					{
-						counter = counts;
-						fightclan = actingClan;
-					}
-				}
-				
-				if ((fightclan != null) && (_acceptedClans.size() < 4))
-				{
-					_acceptedClans.add(clan);
-				}
-			}
 			
 			updateAttacker(clan.getId(), count, false);
 		}
@@ -1104,6 +1291,13 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Updates the attacker list in the database.<br>
+	 * It either inserts a new entry or deletes an existing one based on the {@code remove} flag.
+	 * @param clanId The unique identifier of the clan.
+	 * @param count The number of attackers to record.
+	 * @param remove Set to {@code true} to delete the entry, or {@code false} to insert it.
+	 */
 	private void updateAttacker(int clanId, int count, boolean remove)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -1130,6 +1324,11 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Loads the list of attackers from the database.<br>
+	 * This method populates the {@code _warDecreesCount} map and the {@code _acceptedClans} list.<br>
+	 * It handles potential exceptions by logging a warning message.
+	 */
 	@Override
 	public void loadAttackers()
 	{
@@ -1142,11 +1341,12 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 				final int clanId = rset.getInt("clanId");
 				final int count = rset.getInt("war_decrees_count");
 				_warDecreesCount.put(clanId, count);
-				for (int clan : _warDecreesCount.keySet())
-				{
-					final Clan loadClan = ClanTable.getInstance().getClan(clan);
-					_acceptedClans.add(loadClan);
-				}
+			}
+			
+			// After a restart during the waiting time the participants are selected again.
+			if (_hall.isWaitingBattle())
+			{
+				selectClans();
 			}
 			
 			rset.close();
@@ -1158,6 +1358,11 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * Clears the attacker list from the database.<br>
+	 * This method removes all entries in the {@code rainbowsprings_attacker_list} table.<br>
+	 * It handles potential exceptions by logging a warning.
+	 */
 	private void clearTables()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -1177,51 +1382,64 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		@Override
 		public void run()
 		{
-			for (int i = 0; i < _acceptedClans.size(); i++)
+			for (int arena = 0; arena < _acceptedClans.size(); arena++)
 			{
-				if (arenaChestsCnt[i] < 4)
+				int boxes = 0;
+				boolean hasMimicA = false;
+				boolean hasMimicB = false;
+				for (Npc chest : chests)
 				{
-					final Npc chest = addSpawn(CHEST, CHESTS_SPAWN[i][0] + getRandom(-400, 400), CHESTS_SPAWN[i][1] + getRandom(-400, 400), CHESTS_SPAWN[i][2], 0, false, 0, false);
-					if (chest != null)
+					if (chest.getVariables().getInt("RS_ARENA", -1) != arena)
 					{
-						chests.add(chest);
+						continue;
 					}
 					
-					arenaChestsCnt[i]++;
+					switch (chest.getId())
+					{
+						case TREASURE_BOX:
+						{
+							boxes++;
+							break;
+						}
+						case CHEST:
+						{
+							hasMimicA = true;
+							break;
+						}
+						case CHEST_MIMIC_B:
+						{
+							hasMimicB = true;
+							break;
+						}
+					}
 				}
 				
-				if (arenaChestsCnt[i] < 4)
+				// Ten treasure boxes and one of each mimic stand in every arena.
+				while (boxes < TREASURE_BOXES_PER_ARENA)
 				{
-					final Npc chest = addSpawn(CHEST, CHESTS_SPAWN[i][0] + getRandom(-400, 400), CHESTS_SPAWN[i][1] + getRandom(-400, 400), CHESTS_SPAWN[i][2], 0, false, 0, false);
-					if (chest != null)
-					{
-						chests.add(chest);
-					}
-					
-					arenaChestsCnt[i]++;
+					spawnChest(TREASURE_BOX, arena);
+					boxes++;
 				}
 				
-				if (arenaChestsCnt[i] < 4)
+				if (!hasMimicA)
 				{
-					final Npc chest = addSpawn(CHEST, CHESTS_SPAWN[i][0] + getRandom(-400, 400), CHESTS_SPAWN[i][1] + getRandom(-400, 400), CHESTS_SPAWN[i][2], 0, false, 0, false);
-					if (chest != null)
-					{
-						chests.add(chest);
-					}
-					
-					arenaChestsCnt[i]++;
+					spawnChest(CHEST, arena);
 				}
 				
-				if (arenaChestsCnt[i] < 4)
+				if (!hasMimicB)
 				{
-					final Npc chest = addSpawn(CHEST, CHESTS_SPAWN[i][0] + getRandom(-400, 400), CHESTS_SPAWN[i][1] + getRandom(-400, 400), CHESTS_SPAWN[i][2], 0, false, 0, false);
-					if (chest != null)
-					{
-						chests.add(chest);
-					}
-					
-					arenaChestsCnt[i]++;
+					spawnChest(CHEST_MIMIC_B, arena);
 				}
+			}
+		}
+		
+		private void spawnChest(int npcId, int arena)
+		{
+			final Npc chest = addSpawn(npcId, CHESTS_SPAWN[arena][0] + getRandom(-400, 400), CHESTS_SPAWN[arena][1] + getRandom(-400, 400), CHESTS_SPAWN[arena][2], 0, false, 0, false);
+			if (chest != null)
+			{
+				chest.getVariables().set("RS_ARENA", arena);
+				chests.add(chest);
 			}
 		}
 	}
@@ -1252,14 +1470,13 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
-	protected void chestDie(Npc npc)
-	{
-		for (int i = 0; i < _acceptedClans.size(); i++)
-		{
-			arenaChestsCnt[i]--;
-		}
-	}
-	
+	/**
+	 * Generates a random integer that is not equal to a specific value.<br>
+	 * It attempts to find a unique number by looping until the condition is met.
+	 * @param size The range used for generating the random number.
+	 * @param ex The value to avoid when picking a random number.
+	 * @return A random integer that does not match {@code ex}.
+	 */
 	private int rndEx(int size, int ex)
 	{
 		int rnd = Integer.MIN_VALUE;
@@ -1275,12 +1492,21 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		return rnd;
 	}
 	
+	/**
+	 * Retrieves the winning clan of the siege.
+	 * @return the {@code Clan} that won the event
+	 */
 	@Override
 	public Clan getWinner()
 	{
 		return _winner;
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes a new instance of {@code RainbowSpringsChateau}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new RainbowSpringsChateau();

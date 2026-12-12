@@ -33,17 +33,27 @@ import org.l2jmobius.gameserver.entity.item.holders.Elementals;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of elemental attributes from XML configuration files.<br>
+ * It maps specific {@code AttributeType} values to their corresponding elemental properties for items and creatures.
  * @author Mobius
  */
 public class ElementalAttributeData implements IXmlReader
 {
 	private static final Map<Integer, ElementalItemHolder> ELEMENTAL_ITEMS = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code ElementalAttributeData}.<br>
+	 * This constructor automatically calls the {@code load()} method.
+	 */
 	protected ElementalAttributeData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the elemental attribute data from the XML file.<br>
+	 * This method clears existing data and populates the internal map.
+	 */
 	@Override
 	public void load()
 	{
@@ -52,6 +62,13 @@ public class ElementalAttributeData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + ELEMENTAL_ITEMS.size() + " elemental attribute items.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load elemental item data.<br>
+	 * This method iterates through all items in the XML file.<br>
+	 * It populates the internal map with valid items found in {@code ItemData}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -105,11 +122,22 @@ public class ElementalAttributeData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the elemental item data for a specific ID.<br>
+	 * This method looks up the item in the internal map.
+	 * @param itemId The unique identifier of the item to find.
+	 * @return The {@code ElementalItemHolder} associated with the ID, or {@code null} if not found.
+	 */
 	public ElementalItemHolder getElementalItem(int itemId)
 	{
 		return ELEMENTAL_ITEMS.get(itemId);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ElementalAttributeData}.<br>
+	 * This method provides global access to the loaded elemental data.
+	 * @return The singleton instance of {@code ElementalAttributeData}.
+	 */
 	public static ElementalAttributeData getInstance()
 	{
 		return SingletonHolder.INSTANCE;
@@ -119,5 +147,4 @@ public class ElementalAttributeData implements IXmlReader
 	{
 		protected static final ElementalAttributeData INSTANCE = new ElementalAttributeData();
 	}
-	
 }

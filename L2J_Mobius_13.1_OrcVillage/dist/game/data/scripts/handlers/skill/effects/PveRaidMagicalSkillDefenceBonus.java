@@ -20,10 +20,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the bonus to magical skill defense during PvE raids.<br>
+ * It applies a percentage-based increase to the {@code Stat.MAGICAL_SKILL_DEFENCE} stat.<br>
+ * Use this effect to scale defensive capabilities for players in raid scenarios.
  * @author Sdw
  */
 public class PveRaidMagicalSkillDefenceBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new instance of {@code PveRaidMagicalSkillDefenceBonus}.<br>
+	 * This constructor initializes the effect using specific statistics.<br>
+	 * It applies the bonus to the {@code Stat.PVE_RAID_MAGICAL_SKILL_DEFENCE} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public PveRaidMagicalSkillDefenceBonus(StatSet params)
 	{
 		super(params, Stat.PVE_RAID_MAGICAL_SKILL_DEFENCE);

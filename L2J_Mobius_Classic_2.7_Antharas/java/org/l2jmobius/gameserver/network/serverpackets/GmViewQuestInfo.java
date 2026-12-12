@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send quest information to a {@code Player}.<br>
+ * It allows game masters to view the current status of quests.<br>
+ * The data includes details about {@code Quest} objects and their {@code QuestState}.
  * @author Tempy
  */
 public class GmViewQuestInfo extends ServerPacket
@@ -33,6 +36,12 @@ public class GmViewQuestInfo extends ServerPacket
 	private final Player _player;
 	private final Collection<Quest> _questList;
 	
+	/**
+	 * This constructor initializes the {@code GmViewQuestInfo} packet.<br>
+	 * It captures the current quest data for a specific player.<br>
+	 * The {@code _questList} is populated using the {@code Player#getAllActiveQuests()} method.
+	 * @param player The {@code Player} object whose quest information will be sent.
+	 */
 	public GmViewQuestInfo(Player player)
 	{
 		_player = player;

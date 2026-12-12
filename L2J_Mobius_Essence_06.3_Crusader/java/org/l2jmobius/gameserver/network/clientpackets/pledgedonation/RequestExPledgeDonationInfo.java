@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgedonation.ExPledgeDonationInfo;
 
 /**
+ * This packet is sent by the client to request information regarding pledged donations.<br>
+ * It allows the server to provide details about current donation statuses.
  * @author Berezkin Nikolay
  */
 public class RequestExPledgeDonationInfo extends ClientPacket

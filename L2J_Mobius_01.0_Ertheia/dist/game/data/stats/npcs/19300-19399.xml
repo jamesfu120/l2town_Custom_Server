@@ -294,6 +294,29 @@
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26" />
@@ -333,6 +356,29 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26" />
@@ -415,23 +461,6 @@
 			<radius normal="20" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19310" level="94" type="Monster" name="Drill Golem" title="Black Anvil Guild">
 		<parameters>
@@ -470,23 +499,6 @@
 			<radius normal="20" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19311" level="94" type="Monster" name="Drill Golem" title="Black Anvil Guild">
 		<parameters>
@@ -526,23 +538,6 @@
 			<radius normal="20" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19312" level="94" type="Monster" name="Excavator Golem" title="Black Anvil Guild">
 		<parameters>
@@ -581,20 +576,6 @@
 			<radius normal="20" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19313" level="94" type="Monster" name="Excavator Golem" title="Black Anvil Guild">
 		<parameters>
@@ -634,20 +615,6 @@
 			<radius normal="20" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19314" level="95" type="Monster" name="Pincer Golem" title="Black Anvil Guild">
 		<parameters>
@@ -686,23 +653,6 @@
 			<radius normal="21" />
 			<height normal="23" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19315" level="95" type="Monster" name="Pincer Golem" title="Black Anvil Guild">
 		<parameters>
@@ -742,23 +692,6 @@
 			<radius normal="21" />
 			<height normal="23" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19316" level="94" type="Monster" name="Screw Golem" title="Black Anvil Guild">
 		<parameters>
@@ -797,23 +730,6 @@
 			<radius normal="18" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19317" level="94" type="Monster" name="Screw Golem" title="Black Anvil Guild">
 		<parameters>
@@ -853,23 +769,6 @@
 			<radius normal="18" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="19318" level="94" type="Monster" name="Cannon Golem" title="Black Anvil Guild">
 		<parameters>
@@ -911,20 +810,6 @@
 			<radius normal="45" />
 			<height normal="43" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19319" level="94" type="Monster" name="Cannon Golem" title="Black Anvil Guild">
 		<parameters>
@@ -965,20 +850,6 @@
 			<radius normal="45" />
 			<height normal="47.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19320" level="94" type="Folk" name="Yin" title="Spicula Clone Generator">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -1057,7 +928,7 @@
 				<walk ground="50" />
 				<run ground="128" />
 			</speed>
-			<attack physical="1631.85304881442" magical="1114.34409390681" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="5" accuracy="5" />
+			<attack physical="1631.85304881442" magical="1114.34409390681" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="392.62196" magical="287.30371" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1087,7 +958,7 @@
 				<walk ground="50" />
 				<run ground="128" />
 			</speed>
-			<attack physical="1631.85304881442" magical="1114.34409390681" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="5" accuracy="5" />
+			<attack physical="1631.85304881442" magical="1114.34409390681" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="392.62196" magical="287.30371" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1146,11 +1017,8 @@
 				<walk ground="1" />
 				<run ground="1" />
 			</speed>
-			<attack physical="2368.7192726839" magical="1232.7829609734" critical="4" attackSpeed="180" range="40" />
+			<attack physical="2368.7192726839" magical="1232.7829609734" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="495.97701149425" magical="302.34057888547" />
-			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
-			</attribute>
 			<abnormalResist physical="0" magical="0" />
 		</stats>
 		<status attackable="false" />
@@ -1160,7 +1028,7 @@
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="450" />
+		<ai clanHelpRange="300" aggroRange="300" />
 		<collision>
 			<radius normal="0.1" />
 			<height normal="0.1" />
@@ -1232,50 +1100,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="39738" min="1" max="1" chance="40" /> <!-- Rune Stone -->
-				<item id="19448" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="36169" min="1" max="1" chance="10" /> <!-- Gustav's Belt -->
-				<item id="37085" min="1" max="1" chance="9" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
-				<item id="37084" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
-				<item id="37075" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
-				<item id="37078" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
-				<item id="37083" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
-				<item id="37069" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
-				<item id="37068" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
-				<item id="37067" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
-				<item id="37073" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
-				<item id="37071" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Seknus' One-handed Magic Sword -->
-				<item id="37074" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
-				<item id="37079" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
-				<item id="37080" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
-				<item id="37081" min="1" max="1" chance="7" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
-				<item id="38014" min="1" max="1" chance="6.25003" /> <!-- Specter Slasher Crafting Pack -->
-				<item id="38038" min="1" max="1" chance="6.25" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38022" min="1" max="1" chance="6.25" /> <!-- Specter Retributer Crafting Pack -->
-				<item id="38021" min="1" max="1" chance="6.25" /> <!-- Specter Caster Crafting Pack -->
-				<item id="38031" min="1" max="1" chance="6.25" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="6.25" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="6.25" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38037" min="1" max="1" chance="6.25" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38019" min="1" max="1" chance="6.25" /> <!-- Specter Shooter Crafting Pack -->
-				<item id="38023" min="1" max="1" chance="6.25" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="6.25" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="6.25" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19328" level="95" type="Monster" name="Gustav" title="Resurrected">
 		<race>UNDEAD</race>
@@ -1310,20 +1134,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19329" level="95" type="Monster" name="Mikhail">
 		<race>UNDEAD</race>
@@ -1361,20 +1171,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19330" level="95" type="Monster" name="Mikhail" title="Resurrected">
 		<race>UNDEAD</race>
@@ -1411,20 +1207,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19331" level="95" type="Monster" name="Dietrich">
 		<race>UNDEAD</race>
@@ -1462,20 +1244,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19332" level="95" type="Monster" name="Dietrich" title="Resurrected">
 		<race>UNDEAD</race>
@@ -1512,20 +1280,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19333" level="95" type="Monster" name="Demolished Throne Stronghold">
 		<race>CONSTRUCT</race>
@@ -1560,20 +1314,6 @@
 			<radius normal="30" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19334" level="95" type="Monster" name="Transportation Stronghold">
 		<race>UNDEAD</race>
@@ -1607,20 +1347,6 @@
 			<radius normal="17.5" />
 			<height normal="52.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19335" level="95" type="Monster" name="Attack Stronghold">
 		<race>CONSTRUCT</race>
@@ -1655,20 +1381,6 @@
 			<radius normal="30" />
 			<height normal="13" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19336" level="94" type="Monster" name="Doom Servant">
 		<race>UNDEAD</race>
@@ -1703,25 +1415,6 @@
 			<radius normal="30" grown="15.5" />
 			<height normal="40" grown="48.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="36059" min="1" max="1" chance="10" /> <!-- Scroll: Stronghold Siege (50-second) -->
-				<item id="36058" min="1" max="1" chance="5" /> <!-- Scroll: Stronghold Siege (40-second) -->
-				<item id="36057" min="1" max="1" chance="2.5" /> <!-- Scroll: Stronghold Siege (30-second) -->
-				<item id="36056" min="1" max="1" chance="1.5" /> <!-- Scroll: Stronghold Siege (20-second) -->
-				<item id="36055" min="1" max="1" chance="1" /> <!-- Scroll: Stronghold Siege (10-second) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19337" level="94" type="Monster" name="Doom Guard">
 		<race>UNDEAD</race>
@@ -1756,25 +1449,6 @@
 			<radius normal="30" grown="15.5" />
 			<height normal="40" grown="48.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="36059" min="1" max="1" chance="10" /> <!-- Scroll: Stronghold Siege (50-second) -->
-				<item id="36058" min="1" max="1" chance="5" /> <!-- Scroll: Stronghold Siege (40-second) -->
-				<item id="36057" min="1" max="1" chance="2.5" /> <!-- Scroll: Stronghold Siege (30-second) -->
-				<item id="36056" min="1" max="1" chance="1.5" /> <!-- Scroll: Stronghold Siege (20-second) -->
-				<item id="36055" min="1" max="1" chance="1" /> <!-- Scroll: Stronghold Siege (10-second) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19338" level="94" type="Monster" name="Doom Archer">
 		<race>UNDEAD</race>
@@ -1810,25 +1484,6 @@
 			<radius normal="11" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="36059" min="1" max="1" chance="10" /> <!-- Scroll: Stronghold Siege (50-second) -->
-				<item id="36058" min="1" max="1" chance="5" /> <!-- Scroll: Stronghold Siege (40-second) -->
-				<item id="36057" min="1" max="1" chance="2.5" /> <!-- Scroll: Stronghold Siege (30-second) -->
-				<item id="36056" min="1" max="1" chance="1.5" /> <!-- Scroll: Stronghold Siege (20-second) -->
-				<item id="36055" min="1" max="1" chance="1" /> <!-- Scroll: Stronghold Siege (10-second) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19339" level="95" type="Monster" name="Doom Trooper">
 		<race>UNDEAD</race>
@@ -1864,25 +1519,6 @@
 			<radius normal="10" grown="12" />
 			<height normal="28" grown="33" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="36059" min="1" max="1" chance="10" /> <!-- Scroll: Stronghold Siege (50-second) -->
-				<item id="36058" min="1" max="1" chance="5" /> <!-- Scroll: Stronghold Siege (40-second) -->
-				<item id="36057" min="1" max="1" chance="2.5" /> <!-- Scroll: Stronghold Siege (30-second) -->
-				<item id="36056" min="1" max="1" chance="1.5" /> <!-- Scroll: Stronghold Siege (20-second) -->
-				<item id="36055" min="1" max="1" chance="1" /> <!-- Scroll: Stronghold Siege (10-second) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19340" level="95" type="Monster" name="Doom Warrior">
 		<race>UNDEAD</race>
@@ -1918,25 +1554,6 @@
 			<radius normal="10" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="36059" min="1" max="1" chance="10" /> <!-- Scroll: Stronghold Siege (50-second) -->
-				<item id="36058" min="1" max="1" chance="5" /> <!-- Scroll: Stronghold Siege (40-second) -->
-				<item id="36057" min="1" max="1" chance="2.5" /> <!-- Scroll: Stronghold Siege (30-second) -->
-				<item id="36056" min="1" max="1" chance="1.5" /> <!-- Scroll: Stronghold Siege (20-second) -->
-				<item id="36055" min="1" max="1" chance="1" /> <!-- Scroll: Stronghold Siege (10-second) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19341" level="95" type="Monster" name="Doom Knight">
 		<race>UNDEAD</race>
@@ -1972,25 +1589,6 @@
 			<radius normal="15" grown="25" />
 			<height normal="45" grown="52" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="36059" min="1" max="1" chance="10" /> <!-- Scroll: Stronghold Siege (50-second) -->
-				<item id="36058" min="1" max="1" chance="5" /> <!-- Scroll: Stronghold Siege (40-second) -->
-				<item id="36057" min="1" max="1" chance="2.5" /> <!-- Scroll: Stronghold Siege (30-second) -->
-				<item id="36056" min="1" max="1" chance="1.5" /> <!-- Scroll: Stronghold Siege (20-second) -->
-				<item id="36055" min="1" max="1" chance="1" /> <!-- Scroll: Stronghold Siege (10-second) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19342" level="95" type="Monster" name="Lidia von Hellmann" title="Lady of the Fortress of the Dead">
 		<race>DEMONIC</race>
@@ -2028,59 +1626,6 @@
 			<radius normal="10" />
 			<height normal="25.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="39738" min="1" max="1" chance="40" /> <!-- Rune Stone -->
-				<item id="19448" min="1" max="1" chance="25" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="25" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="36168" min="1" max="1" chance="10" /> <!-- Lidia's Belt -->
-				<item id="37085" min="1" max="1" chance="6" /> <!-- Monster Weapon Appearance Stone: Theor's Shield -->
-				<item id="38038" min="1" max="1" chance="5.9" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="5.9" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="5.9" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="5.9" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="5.9" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="5.9" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="5.9" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="5.9" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="5.9" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="5.9" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="5.9" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="5.9" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="37084" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Spicula's Crossbow -->
-				<item id="37075" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
-				<item id="37078" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
-				<item id="37082" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
-				<item id="37083" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
-				<item id="37077" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
-				<item id="37067" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
-				<item id="37073" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
-				<item id="37071" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Seknus' One-handed Magic Sword -->
-				<item id="37074" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
-				<item id="37076" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
-				<item id="37070" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dualsword -->
-				<item id="37079" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
-				<item id="37080" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
-				<item id="37081" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
-				<item id="37072" min="1" max="1" chance="5.875" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
-				<item id="38018" min="1" max="1" chance="5.84" /> <!-- Specter Thrower Crafting Pack -->
-				<item id="38022" min="1" max="1" chance="5.84" /> <!-- Specter Retributer Crafting Pack -->
-				<item id="38020" min="1" max="1" chance="5.84" /> <!-- Specter Buster Crafting Pack -->
-				<item id="38013" min="1" max="1" chance="5.84" /> <!-- Specter Cutter Crafting Pack -->
-				<item id="38019" min="1" max="1" chance="5.84" /> <!-- Specter Shooter Crafting Pack -->
-				<item id="17385" min="1" max="1" chance="2" /> <!-- Specter Avenger -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19343" level="95" type="Monster" name="Giselle von Hellmann" title="Vengeful Ghost of the von Hellmann House">
 		<race>DEMONIC</race>
@@ -2117,20 +1662,6 @@
 			<radius normal="5.5" grown="6.5" />
 			<height normal="28" grown="34.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19344" level="95" type="Monster" name="Giselle von Hellmann" title="Resurrected">
 		<race>DEMONIC</race>
@@ -2167,20 +1698,6 @@
 			<radius normal="5.5" grown="6.5" />
 			<height normal="28" grown="34.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19345" level="95" type="Monster" name="Alfred von Hellmann" title="Master of the von Hellmann House">
 		<race>DEMONIC</race>
@@ -2217,20 +1734,6 @@
 			<radius normal="19" grown="22" />
 			<height normal="35" grown="42.9" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19346" level="94" type="Monster" name="Vampire Adept">
 		<race>DEMONIC</race>
@@ -2266,20 +1769,6 @@
 			<radius normal="6" grown="7" />
 			<height normal="21.5" grown="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19347" level="94" type="Monster" name="Vampire Soldier">
 		<race>DEMONIC</race>
@@ -2315,20 +1804,6 @@
 			<radius normal="8" grown="9" />
 			<height normal="23.5" grown="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19348" level="94" type="Monster" name="Vampire Caster">
 		<race>DEMONIC</race>
@@ -2364,20 +1839,6 @@
 			<radius normal="6" grown="7" />
 			<height normal="21.5" grown="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19349" level="94" type="Monster" name="Vampire Magister">
 		<race>DEMONIC</race>
@@ -2413,20 +1874,6 @@
 			<radius normal="5.5" grown="6.5" />
 			<height normal="28" grown="34.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19350" level="95" type="Monster" name="Vampire Warlord">
 		<race>DEMONIC</race>
@@ -2462,20 +1909,6 @@
 			<radius normal="9" grown="10" />
 			<height normal="31.5" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19351" level="95" type="Monster" name="Vampire Leader">
 		<race>DEMONIC</race>
@@ -2510,20 +1943,6 @@
 			<radius normal="7.5" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19352" level="90" type="Monster" name="Sophie von Hellmann's Soul" title="Maligned">
 		<race>UNDEAD</race>
@@ -2557,20 +1976,6 @@
 			<radius normal="8" />
 			<height normal="25.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19353" level="95" type="Monster" name="Logan" title="Near-death">
 		<race>HUMAN</race>
@@ -2604,20 +2009,6 @@
 			<radius normal="9" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19354" level="95" type="Monster" name="Von Hellmann House's Maligned Spirit">
 		<race>UNDEAD</race>
@@ -2651,20 +2042,6 @@
 			<radius normal="8" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19355" level="95" type="Folk" name="">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -2774,57 +2151,6 @@
 			<radius normal="20" grown="24" />
 			<height normal="37" grown="44.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="39738" min="1" max="1" chance="30" /> <!-- Rune Stone -->
-				<item id="19448" min="1" max="1" chance="17.5" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="17.5" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="36167" min="1" max="1" chance="10" /> <!-- Nurka's Belt -->
-				<item id="38031" min="1" max="1" chance="7.15" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="7.15" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="7.15" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="7.15" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="7.15" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="7.15" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="7.15" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="7.15" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="7.15" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="7.15" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="7.15" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="7.15" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="7.15" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
-				<item id="38022" min="1" max="1" chance="7.05" /> <!-- Specter Retributer Crafting Pack -->
-				<item id="37086" min="1" max="1" chance="6.5" /> <!-- Monster Weapon Appearance Stone: Shield of Corruption -->
-				<item id="37075" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Drakos' Dagger -->
-				<item id="37078" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Thesakar's Spear -->
-				<item id="37082" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Kanadis' Bow -->
-				<item id="37083" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Centaur's Bow -->
-				<item id="37077" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Guillotine's Greatsword -->
-				<item id="37069" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Octavis' Sword -->
-				<item id="37068" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Sword of Corruption -->
-				<item id="37067" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Theor's Sword -->
-				<item id="37073" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Glakias' Hammer -->
-				<item id="37071" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Seknus' One-handed Magic Sword -->
-				<item id="37074" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Tebot's Dual Blunt Weapon -->
-				<item id="37076" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Drakos' Dual Dagger -->
-				<item id="37070" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Tegaffe's Dualsword -->
-				<item id="37079" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Mimilead's Staff -->
-				<item id="37080" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Satyr's Staff -->
-				<item id="37081" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Kanadis' Hand -->
-				<item id="37072" min="1" max="1" chance="5.5" /> <!-- Monster Weapon Appearance Stone: Tebot's Axe -->
-				<item id="17391" min="1" max="1" chance="2" /> <!-- Specter Caster -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19358" level="95" type="Monster" name="Nurka's Royal Guard">
 		<race>HUMANOID</race>
@@ -2864,20 +2190,6 @@
 			<radius normal="14" grown="16" />
 			<height normal="27" grown="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19359" level="95" type="Monster" name="Nurka's Royal Guard">
 		<race>HUMANOID</race>
@@ -2917,20 +2229,6 @@
 			<radius normal="14" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19360" level="94" type="Monster" name="Soldier of Resistance">
 		<race>HUMANOID</race>
@@ -2970,20 +2268,6 @@
 			<radius normal="13.5" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19361" level="94" type="Monster" name="Archer of Resistance">
 		<race>HUMANOID</race>
@@ -3023,20 +2307,6 @@
 			<radius normal="14" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19362" level="95" type="Monster" name="Wizard of Resistance">
 		<race>HUMANOID</race>
@@ -3076,20 +2346,6 @@
 			<radius normal="11" />
 			<height normal="16" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19363" level="95" type="Monster" name="Healer of Resistance">
 		<race>HUMANOID</race>
@@ -3129,20 +2385,6 @@
 			<radius normal="11" />
 			<height normal="16" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="19364" level="99" type="Folk" name="">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -4127,7 +3369,7 @@
 				<walk ground="30" />
 				<run ground="250" />
 			</speed>
-			<attack physical="1" magical="1" critical="4" attackSpeed="253" range="0" type="FIST" distance="0" width="0" random="0" accuracy="4.75" />
+			<attack physical="1" magical="1" critical="4" attackSpeed="253" range="0" type="FIST" distance="0" width="0" random="5" accuracy="5" />
 			<defence physical="1" magical="1" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -4162,7 +3404,7 @@
 				<walk ground="53" />
 				<run ground="200" />
 			</speed>
-			<attack physical="1" magical="1" critical="4" attackSpeed="253" range="0" type="FIST" distance="0" width="0" random="0" accuracy="4.75" />
+			<attack physical="1" magical="1" critical="4" attackSpeed="253" range="0" type="FIST" distance="0" width="0" random="5" accuracy="5" />
 			<defence physical="1" magical="1" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -4197,7 +3439,7 @@
 				<walk ground="130" />
 				<run ground="160" />
 			</speed>
-			<attack physical="1" magical="1" critical="4" attackSpeed="253" range="0" type="FIST" distance="0" width="0" random="0" accuracy="4.75" />
+			<attack physical="1" magical="1" critical="4" attackSpeed="253" range="0" type="FIST" distance="0" width="0" random="5" accuracy="5" />
 			<defence physical="1" magical="1" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />

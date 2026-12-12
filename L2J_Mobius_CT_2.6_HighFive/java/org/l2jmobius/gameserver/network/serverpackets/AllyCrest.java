@@ -26,11 +26,20 @@ import org.l2jmobius.gameserver.entity.clan.Crest;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to provide information about an ally's crest.<br>
+ * It contains data related to the {@code Crest} object associated with a specific player.
+ */
 public class AllyCrest extends ServerPacket
 {
 	private final int _crestId;
 	private final byte[] _data;
 	
+	/**
+	 * Creates a new {@code AllyCrest} packet using a specific ID.<br>
+	 * This constructor retrieves the corresponding data from the {@code CrestTable}.
+	 * @param crestId The unique identifier for the crest.
+	 */
 	public AllyCrest(int crestId)
 	{
 		_crestId = crestId;
@@ -38,6 +47,12 @@ public class AllyCrest extends ServerPacket
 		_data = crest != null ? crest.getData() : null;
 	}
 	
+	/**
+	 * Creates a new {@code AllyCrest} packet.<br>
+	 * This constructor initializes the packet with specific crest information.
+	 * @param crestId The unique identifier for the crest.
+	 * @param data The raw byte array containing the crest data.
+	 */
 	public AllyCrest(int crestId, byte[] data)
 	{
 		_crestId = crestId;

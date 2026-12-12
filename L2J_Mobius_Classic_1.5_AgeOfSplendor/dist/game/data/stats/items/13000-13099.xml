@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13015" name="My Teleport Book" type="EtcItem">
 		<!-- Dimensional Object. Increases the number of saved spots for escape by 3 up to a maximum of 18. -->
@@ -20,6 +21,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2587" level="1" /> <!-- Increase number of teleport slots. -->
 		</skills>
@@ -34,6 +36,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="TELEPORTBOOKMARK" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13025" name="Agathion - Joy" type="Armor">
 		<!-- Enables to summon Agathion of Joy when equipped. <Skill used>. 1. Agathion's Escape: Allows to relocate to Giran, Gludio, Dion, Oren, Hunters Village. (Cooldown: 1 min). <Item Skill>. 1. Search for Evidence: Speed +66 for 15 sec.. <Item Skill>. 2. Hidden Search: monsters don't attack first. -->

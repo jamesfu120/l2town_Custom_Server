@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.L2FriendSay;
 
 /**
- * Receive Private (Friend) Message - 0xCC Format: c SS S: Message S: Receiving Player
+ * Handles the receipt of a private friend message from a client.<br>
+ * This packet processes the message content and identifies the receiving {@code Player}.<br>
+ * It corresponds to the {@code 0xCC} opcode format.
  * @author Tempy
  */
 public class RequestSendFriendMsg extends ClientPacket
@@ -57,7 +59,7 @@ public class RequestSendFriendMsg extends ClientPacket
 		}
 		
 		final Player targetPlayer = World.getPlayer(_receiver);
-		if ((targetPlayer == null) || !targetPlayer.getFriendList().contains(player.getObjectId()))
+		if ((targetPlayer == null) || !targetPlayer.getFriends().contains(player.getObjectId()))
 		{
 			player.sendPacket(SystemMessageId.THAT_PLAYER_IS_NOT_ONLINE);
 			return;

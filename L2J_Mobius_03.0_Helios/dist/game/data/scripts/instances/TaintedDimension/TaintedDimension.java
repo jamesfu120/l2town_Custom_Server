@@ -25,10 +25,10 @@ import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Tainted Dimension instance zone.
+ * This class defines the logic for the {@code TaintedDimension} instance zone.<br>
+ * It handles the scripts and behaviors specific to this area.
  * @author St3eT
  */
 public class TaintedDimension extends InstanceScript
@@ -90,6 +90,11 @@ public class TaintedDimension extends InstanceScript
 	};
 	private static final int TEMPLATE_ID = 192;
 	
+	/**
+	 * Initializes the {@code TaintedDimension} instance script.<br>
+	 * This constructor sets up the required spawn IDs and event listeners.<br>
+	 * It registers the corpses, NPCs, and specific ward events for the zone.
+	 */
 	public TaintedDimension()
 	{
 		super(TEMPLATE_ID);
@@ -98,8 +103,16 @@ public class TaintedDimension extends InstanceScript
 		addEventReceivedId(WARD, MYSTERIOUS_PRIEST);
 	}
 	
+	/**
+	 * Handles specific logic when a timer event is triggered.<br>
+	 * This method executes actions based on the {@code event} string name.<br>
+	 * It manages NPC behaviors, skill casts, and instance progression.
+	 * @param event The unique identifier for the timer event to process.
+	 * @param npc The {@code Npc} entity that triggered the timer.
+	 * @param player The {@code Player} entity involved in the event, if any.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
@@ -110,26 +123,26 @@ public class TaintedDimension extends InstanceScript
 				{
 					addSkillCastDesire(npc, npc, REVIVE_SKILL, 23);
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.GREAT_GODDESS_OF_DESTRUCTION);
-					getTimers().addTimer("LEADER_ACTION_2", 3000, npc, null);
+					startScriptTimer("LEADER_ACTION_2", 3000, npc);
 					break;
 				}
 				case "LEADER_ACTION_2":
 				{
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DRINK_THE_SACRIFICE_OF_BLOOD_THAT_WE_HAVE);
-					getTimers().addTimer("LEADER_ACTION_3", 3000, npc, null);
+					startScriptTimer("LEADER_ACTION_3", 3000, npc);
 					break;
 				}
 				case "LEADER_ACTION_3":
 				{
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.AND_BRING_DOWN_THE_HAMMER_OF_JUSTICE);
 					npc.broadcastEvent("SCE_ARKAN_RUMBLE", 3000, null);
-					getTimers().addTimer("LEADER_ACTION_4", 4000, npc, null);
+					startScriptTimer("LEADER_ACTION_4", 4000, npc);
 					break;
 				}
 				case "LEADER_ACTION_4":
 				{
 					npc.broadcastSocialAction(1);
-					getTimers().addTimer("LEADER_ACTION_5", 6000, npc, null);
+					startScriptTimer("LEADER_ACTION_5", 6000, npc);
 					break;
 				}
 				case "LEADER_ACTION_5":
@@ -151,17 +164,21 @@ public class TaintedDimension extends InstanceScript
 				}
 				case "WARD_MONSTER_TIMER":
 				{
+					final int x = npc.getX();
+					final int y = npc.getY();
+					final int z = npc.getZ();
+					final int instanceId = instance.getId();
 					for (int i = 0; i < 4; i++)
 					{
-						addSpawn(MONSTER_1, (npc.getX() + getRandom(-200, 200)), (npc.getY() + getRandom(-200, 200)), npc.getZ(), 0, false, 0, false, instance.getId());
+						addSpawn(MONSTER_1, (x + getRandom(-200, 200)), (y + getRandom(-200, 200)), z, 0, false, 0, false, instanceId);
 					}
 					
 					for (int i = 0; i < 3; i++)
 					{
-						addSpawn(MONSTER_2, (npc.getX() + getRandom(-200, 200)), (npc.getY() + getRandom(-200, 200)), npc.getZ(), 0, false, 0, false, instance.getId());
+						addSpawn(MONSTER_2, (x + getRandom(-200, 200)), (y + getRandom(-200, 200)), z, 0, false, 0, false, instanceId);
 					}
 					
-					getTimers().addTimer("INSTANCE_FINISH", 6000, npc, null);
+					startScriptTimer("INSTANCE_FINISH", 6000, npc);
 					break;
 				}
 				case "MONSTER_SAY":
@@ -198,6 +215,14 @@ public class TaintedDimension extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method checks for the {@code enterInstance} event to initiate entry logic.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -206,9 +231,15 @@ public class TaintedDimension extends InstanceScript
 			enterInstance(player, npc, TEMPLATE_ID);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It initializes specific behaviors and timers based on the NPC ID.<br>
+	 * For example, it sets up leader actions or speech timers for various NPCs.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -221,7 +252,7 @@ public class TaintedDimension extends InstanceScript
 				{
 					if (npc.getParameters().getBoolean("isLeader", false))
 					{
-						getTimers().addTimer("LEADER_ACTION_1", 10000, npc, null);
+						startScriptTimer("LEADER_ACTION_1", 10000, npc);
 						int actionId = 0;
 						for (Location loc : WARD_LOCATIONS)
 						{
@@ -234,28 +265,28 @@ public class TaintedDimension extends InstanceScript
 				}
 				case HUMAN_1:
 				{
-					getTimers().addTimer("HUMAN_1_SAY", getRandom(10, 14) * 1000, npc, null);
+					startScriptTimer("HUMAN_1_SAY", getRandom(10, 14) * 1000, npc);
 					break;
 				}
 				case HUMAN_2:
 				{
-					getTimers().addTimer("HUMAN_2_SAY", getRandom(6, 10) * 1000, npc, null);
+					startScriptTimer("HUMAN_2_SAY", getRandom(6, 10) * 1000, npc);
 					break;
 				}
 				case HUMAN_3:
 				{
-					getTimers().addTimer("HUMAN_3_SAY", getRandom(6, 11) * 1000, npc, null);
+					startScriptTimer("HUMAN_3_SAY", getRandom(6, 11) * 1000, npc);
 					break;
 				}
 				case HUMAN_4:
 				{
-					getTimers().addTimer("HUMAN_4_SAY", getRandom(5, 9) * 1000, npc, null);
+					startScriptTimer("HUMAN_4_SAY", getRandom(5, 9) * 1000, npc);
 					break;
 				}
 				case MONSTER_1:
 				case MONSTER_2:
 				{
-					getTimers().addTimer("MONSTER_SAY", getRandom(15, 18) * 1000, npc, null);
+					startScriptTimer("MONSTER_SAY", getRandom(15, 18) * 1000, npc);
 					break;
 				}
 				default:
@@ -267,6 +298,16 @@ public class TaintedDimension extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles events received by an {@code Npc} within the instance.<br>
+	 * This method processes specific logic for the {@code WARD} and {@code MYSTERIOUS_PRIEST} NPCs.<br>
+	 * It manages timers and dialogue based on incoming event types.
+	 * @param event The name of the event being triggered.
+	 * @param sender The {@code Npc} that sent the event.
+	 * @param receiver The {@code Npc} receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEventReceived(String event, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -284,12 +325,12 @@ public class TaintedDimension extends InstanceScript
 						{
 							if (actionId == 0)
 							{
-								getTimers().addTimer("WARD_BOOM_TIMER", 7000, receiver, null);
-								getTimers().addTimer("WARD_MONSTER_TIMER", 20000, receiver, null);
+								startScriptTimer("WARD_BOOM_TIMER", 7000, receiver);
+								startScriptTimer("WARD_MONSTER_TIMER", 20000, receiver);
 							}
 							else
 							{
-								getTimers().addTimer("WARD_SKILL_TIMER", actionId * 1000, receiver, null);
+								startScriptTimer("WARD_SKILL_TIMER", actionId * 1000, receiver);
 							}
 						}
 					}
@@ -314,6 +355,11 @@ public class TaintedDimension extends InstanceScript
 		return super.onEventReceived(event, sender, receiver, reference);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TaintedDimension} class.<br>
+	 * It initializes a new instance of the class to start the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new TaintedDimension();

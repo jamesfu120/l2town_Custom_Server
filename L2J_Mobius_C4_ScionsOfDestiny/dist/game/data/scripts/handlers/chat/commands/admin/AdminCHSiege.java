@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeInfo;
 
 /**
+ * Handles administrative commands for managing Clan Hall Sieges.<br>
+ * This class allows administrators to interact with {@code CHSiegeManager} and {@code SiegableHall} objects.
  * @author BiggBoss
  */
 public class AdminCHSiege implements IAdminCommandHandler
@@ -51,12 +53,25 @@ public class AdminCHSiege implements IAdminCommandHandler
 		"admin_chsiege_forwardSiege"
 	};
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Processes administrative commands related to Clan Hall Sieges.<br>
+	 * This method handles actions such as starting or ending sieges and managing attackers.<br>
+	 * It validates the provided hall ID and checks for specific siege states before execution.
+	 * @param command The full command string including arguments.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -81,7 +96,8 @@ public class AdminCHSiege implements IAdminCommandHandler
 			return false;
 		}
 		
-		if (hall.getSiege() == null)
+		final ClanHallSiegeEngine siege = hall.getSiege();
+		if (siege == null)
 		{
 			activeChar.sendSysMessage("The given hall does not have any attached siege!");
 			return false;
@@ -103,7 +119,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 					hall.addAttacker(owner);
 				}
 				
-				hall.getSiege().startSiege();
+				siege.startSiege();
 			}
 		}
 		else if (split[0].equals(COMMANDS[2]))
@@ -114,7 +130,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 			}
 			else
 			{
-				hall.getSiege().endSiege();
+				siege.endSiege();
 			}
 		}
 		else if (split[0].equals(COMMANDS[3]))
@@ -170,7 +186,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 							{
 								activeChar.sendMessage(hall.getName() + " siege: " + c.getTime());
 								hall.setNextSiegeDate(c.getTimeInMillis());
-								hall.getSiege().updateSiege();
+								siege.updateSiege();
 								hall.updateDb();
 							}
 							else
@@ -207,7 +223,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 				{
 					activeChar.sendSysMessage("Your target does not have any clan!");
 				}
-				else if (hall.getSiege().checkIsAttacker(target.getClan()))
+				else if (siege.checkIsAttacker(target.getClan()))
 				{
 					activeChar.sendSysMessage("Your target's clan is alredy participating!");
 				}
@@ -223,7 +239,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 				{
 					activeChar.sendSysMessage("The given clan does not exist!");
 				}
-				else if (hall.getSiege().checkIsAttacker(rawClan))
+				else if (siege.checkIsAttacker(rawClan))
 				{
 					activeChar.sendSysMessage("The given clan is alredy participating!");
 				}
@@ -262,7 +278,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 				{
 					activeChar.sendSysMessage("Your target does not have any clan!");
 				}
-				else if (!hall.getSiege().checkIsAttacker(target.getClan()))
+				else if (!siege.checkIsAttacker(target.getClan()))
 				{
 					activeChar.sendSysMessage("Your target's clan is not participating!");
 				}
@@ -278,7 +294,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 				{
 					activeChar.sendSysMessage("The given clan does not exist!");
 				}
-				else if (!hall.getSiege().checkIsAttacker(rawClan))
+				else if (!siege.checkIsAttacker(rawClan))
 				{
 					activeChar.sendSysMessage("The given clan is not participating!");
 				}
@@ -296,7 +312,7 @@ public class AdminCHSiege implements IAdminCommandHandler
 			}
 			else
 			{
-				hall.getSiege().getAttackers().clear();
+				siege.getAttackers().clear();
 			}
 		}
 		else if (split[0].equals(COMMANDS[7]))
@@ -305,23 +321,22 @@ public class AdminCHSiege implements IAdminCommandHandler
 		}
 		else if (split[0].equals(COMMANDS[8]))
 		{
-			final ClanHallSiegeEngine siegable = hall.getSiege();
-			siegable.cancelSiegeTask();
+			siege.cancelSiegeTask();
 			switch (hall.getSiegeStatus())
 			{
 				case REGISTERING:
 				{
-					siegable.prepareOwner();
+					siege.prepareOwner();
 					break;
 				}
 				case WAITING_BATTLE:
 				{
-					siegable.startSiege();
+					siege.startSiege();
 					break;
 				}
 				case RUNNING:
 				{
-					siegable.endSiege();
+					siege.endSiege();
 					break;
 				}
 			}
@@ -331,6 +346,14 @@ public class AdminCHSiege implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves a {@code SiegableHall} based on its unique identifier.<br>
+	 * It validates that the provided {@code id} is a valid integer.<br>
+	 * If the hall cannot be found, it notifies the {@code gm}.
+	 * @param id The string representation of the clan hall ID.
+	 * @param gm The {@code Player} who is executing the command.
+	 * @return The found {@code SiegableHall} object or {@code null} if not found.
+	 */
 	private SiegableHall getHall(String id, Player gm)
 	{
 		final int ch = parseInt(id);
@@ -349,6 +372,13 @@ public class AdminCHSiege implements IAdminCommandHandler
 		return hall;
 	}
 	
+	/**
+	 * Converts a {@code String} into an integer.<br>
+	 * Returns {@code 0} if the input is not a valid number.<br>
+	 * Logs a warning message if a {@code NumberFormatException} occurs.
+	 * @param st The string to be parsed.
+	 * @return The resulting integer value.
+	 */
 	private int parseInt(String st)
 	{
 		int val = 0;
@@ -364,6 +394,14 @@ public class AdminCHSiege implements IAdminCommandHandler
 		return val;
 	}
 	
+	/**
+	 * Sends a specific hall information page to the player.<br>
+	 * This method constructs an {@code NpcHtmlMessage} using data from the provided {@code SiegableHall}.<br>
+	 * It replaces placeholders with the correct hall name and owner details.
+	 * @param activeChar The {@code Player} who will receive the message.
+	 * @param hallId The unique identifier for the hall.
+	 * @param hall The {@code SiegableHall} object containing the data to display.
+	 */
 	private void sendSiegableHallPage(Player activeChar, String hallId, SiegableHall hall)
 	{
 		final NpcHtmlMessage msg = new NpcHtmlMessage();

@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Heart in Search of Power (627)
+ */
 public class Q00627_HeartInSearchOfPower extends Quest
 {
 	// NPCs
@@ -93,13 +96,13 @@ public class Q00627_HeartInSearchOfPower extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31518-01.htm"))
+		if (event.equals("31518-01.htm") && st.isCreated() && (player.getLevel() >= 60))
 		{
 			st.startQuest();
 		}
 		else if (event.equals("31518-03.htm"))
 		{
-			if (getQuestItemsCount(player, BEAD_OF_OBEDIENCE) == 300)
+			if (getQuestItemsCount(player, BEAD_OF_OBEDIENCE) >= 300)
 			{
 				st.setCond(3, true);
 				takeItems(player, BEAD_OF_OBEDIENCE, -1);
@@ -114,19 +117,19 @@ public class Q00627_HeartInSearchOfPower extends Quest
 		}
 		else if (event.equals("31519-01.htm"))
 		{
-			if (getQuestItemsCount(player, SEAL_OF_LIGHT) == 1)
+			if (getQuestItemsCount(player, SEAL_OF_LIGHT) >= 1)
 			{
 				st.setCond(4, true);
-				takeItems(player, SEAL_OF_LIGHT, 1);
+				takeItems(player, SEAL_OF_LIGHT, -1);
 				giveItems(player, GEM_OF_SAINTS, 1);
 			}
 		}
-		else if (REWARDS.containsKey(event))
+		else if (REWARDS.containsKey(event) && st.isCond(4))
 		{
-			if (getQuestItemsCount(player, GEM_OF_SAINTS) == 1)
+			if (getQuestItemsCount(player, GEM_OF_SAINTS) >= 1)
 			{
 				htmltext = "31518-07.htm";
-				takeItems(player, GEM_OF_SAINTS, 1);
+				takeItems(player, GEM_OF_SAINTS, -1);
 				
 				if (REWARDS.get(event)[0] > 0)
 				{
@@ -199,7 +202,6 @@ public class Q00627_HeartInSearchOfPower extends Quest
 				}
 				break;
 			}
-			
 		}
 		
 		return htmltext;

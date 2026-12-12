@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassInfo;
 import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassSayhasSupportInfo;
 
 /**
+ * This packet is sent by the client to request information about a hunt pass.<br>
+ * It allows the server to return relevant {@code HuntPassInfo} and support details to the player.
  * @author Serenitty
  */
 public class RequestHuntPassInfo extends ClientPacket

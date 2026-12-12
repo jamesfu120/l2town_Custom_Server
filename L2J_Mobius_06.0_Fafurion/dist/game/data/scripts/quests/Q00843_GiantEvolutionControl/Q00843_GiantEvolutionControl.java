@@ -32,14 +32,14 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
 
-import quests.not_done.Q00837_RequestFromTheGiantTrackers;
+import quests.Q00837_RequestFromTheGiantTrackers.Q00837_RequestFromTheGiantTrackers;
 
 /**
  * Giant Evolution Control (843)
@@ -107,6 +107,11 @@ public final class Q00843_GiantEvolutionControl extends Quest
 			}
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.GIANT_TRACKERS) >= 2) && (player.getFactionLevel(Faction.GIANT_TRACKERS) < 5))
 				{
@@ -254,7 +259,7 @@ public final class Q00843_GiantEvolutionControl extends Quest
 				{
 					if (qs.getCond() == 4)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						
 						final Quest qs837 = ScriptManager.getInstance().getScript(Q00837_RequestFromTheGiantTrackers.class.getSimpleName());
 						if (qs837 != null)
@@ -290,7 +295,7 @@ public final class Q00843_GiantEvolutionControl extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							
 							final Quest qs837 = ScriptManager.getInstance().getScript(Q00837_RequestFromTheGiantTrackers.class.getSimpleName());
 							if (qs837 != null)
@@ -329,7 +334,7 @@ public final class Q00843_GiantEvolutionControl extends Quest
 				{
 					if (qs.getCond() == 5)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						
 						final Quest qs837 = ScriptManager.getInstance().getScript(Q00837_RequestFromTheGiantTrackers.class.getSimpleName());
 						if (qs837 != null)
@@ -365,7 +370,7 @@ public final class Q00843_GiantEvolutionControl extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							
 							final Quest qs837 = ScriptManager.getInstance().getScript(Q00837_RequestFromTheGiantTrackers.class.getSimpleName());
 							if (qs837 != null)

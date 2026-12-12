@@ -9,6 +9,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38201" name="Trumpetfish Appearance Stone: Dagger" type="EtcItem">
 		<!-- Turns the appearance of a one-handed dagger into that of a Trumpetfish. -->
@@ -19,6 +20,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38202" name="Shark Appearance Stone: Two-handed Sword" type="EtcItem">
 		<!-- Changes the appearance of a two-handed sword to that of a Shark. -->
@@ -29,6 +31,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38203" name="Squid Appearance Stone: Spear" type="EtcItem">
 		<!-- Changes the appearance of a spear to that of a Squid. -->
@@ -39,6 +42,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38204" name="Sea Horse Appearance Stone: Two-handed Staff" type="EtcItem">
 		<!-- Changes the appearance of a two-handed staff to that of a Sea Horse. -->
@@ -50,6 +54,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38205" name="Lobster Appearance Stone: Fist Weapon" type="EtcItem">
 		<!-- Changes the appearance of a fist weapon to that of a Lobster. -->
@@ -60,6 +65,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38206" name="Giant Crab Appearance Stone: Bow" type="EtcItem">
 		<!-- Changes the appearance of a bow to that of a Giant Crab. -->
@@ -70,6 +76,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38207" name="Crayfish Appearance Stone: Crossbow" type="EtcItem">
 		<!-- Turns the appearance of a crossbow into that of a Crayfish. -->
@@ -80,6 +87,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38208" name="Starfish Appearance Stone: Sigil" type="EtcItem">
 		<!-- Turns the appearance of a sigil into that of a Starfish. -->
@@ -90,6 +98,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38209" name="Turtle Appearance Stone: Shield" type="EtcItem">
 		<!-- Turns the appearance of a shield into that of a Turtle. -->
@@ -100,6 +109,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38210" name="Blue Mackerel Appearance Stone: Dual Sword" type="EtcItem">
 		<!-- Turns the appearance of a dual sword into that of a Blue Mackerel. -->
@@ -110,6 +120,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38211" name="Blue Mackerel: One-handed Sword" type="Weapon">
 		<!-- Blue Mackerel-shaped weapon. One-handed sword type. Base appearance of Blue Mackerel Weapon Appearance Stone. -->

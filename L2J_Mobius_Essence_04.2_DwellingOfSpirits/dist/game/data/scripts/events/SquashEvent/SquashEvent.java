@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
+ * Handles the logic for the {@code SquashEvent} world event.<br>
+ * This class manages the lifecycle and mechanics of the squash activity.
  * @author vGodFather
  */
 public class SquashEvent extends LongTimeEvent
@@ -331,6 +333,11 @@ public class SquashEvent extends LongTimeEvent
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code SquashEvent} with required IDs.<br>
+	 * This constructor registers all necessary NPC and skill identifiers.<br>
+	 * It sets up the data for spawning, attacking, and talking.
+	 */
 	public SquashEvent()
 	{
 		addAttackId(SQUASH_LIST);
@@ -344,6 +351,12 @@ public class SquashEvent extends LongTimeEvent
 		addTalkId(MANAGER);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It immobilizes the {@code Npc} and disables its core AI.<br>
+	 * If the {@code Npc} ID is in the large squash list, it becomes invincible.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -355,6 +368,15 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * It checks if the attacker is using a specific weapon to deal damage.<br>
+	 * If the correct weapon is not used, the {@code Npc} becomes invulnerable.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt by the attack.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -374,12 +396,23 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles logic when a player uses a skill on an {@code Npc}.<br>
+	 * This method checks if the {@code Skill} used is the nectar skill.<br>
+	 * It triggers specific spawning behavior for certain squash types.
+	 * @param npc The {@code Npc} being targeted by the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object used in the action.
+	 * @param targets A collection of {@code WorldObject} entities hit by the skill.
+	 * @param isPet Indicates if the skill was cast by a pet as {@code true}.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isPet)
 	{
-		if (SQUASH_LIST.contains(npc.getId()) && (skill.getId() == NECTAR_SKILL))
+		final int npcId = npc.getId();
+		if (SQUASH_LIST.contains(npcId) && (skill.getId() == NECTAR_SKILL))
 		{
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case 12774: // Young Squash
 				{
@@ -395,6 +428,14 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the slain {@code Npc} belongs to a specific list of IDs.<br>
+	 * If it does, the method triggers a loot drop for the {@code Player}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -404,12 +445,26 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Determines the dialogue file for the first interaction.<br>
+	 * This method returns a string based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the logic for dropping items from a defeated monster.<br>
+	 * It checks the {@code mob} ID against the drop list.<br>
+	 * Items are dropped based on specific probabilities and crystal types.
+	 * @param mob The {@code Npc} that was killed to drop the item.
+	 * @param player The {@code Player} who received the dropped item.
+	 */
 	private void dropItem(Npc mob, Player player)
 	{
 		final int npcId = mob.getId();
@@ -440,6 +495,13 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the random spawning logic for new NPCs.<br>
+	 * It determines whether to spawn a medium NPC, a high NPC, or display nectar text.
+	 * @param medium The ID of the medium NPC to spawn.
+	 * @param high The ID of the high NPC to spawn.
+	 * @param npc The {@code Npc} instance used as the reference for spawning.
+	 */
 	private void randomSpawn(int medium, int high, Npc npc)
 	{
 		final int _random = getRandom(100);
@@ -457,6 +519,12 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method handles the random display of dialogue for specific NPCs.<br>
+	 * It checks if a random number is less than {@code 20}.<br>
+	 * If successful, it broadcasts a random message from the {@code _CHRONO_TEXT} list.
+	 * @param npc The {@code Npc} object that will broadcast the text.
+	 */
 	private void ChronoText(Npc npc)
 	{
 		if (getRandom(100) < 20)
@@ -465,6 +533,12 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Sends a random taunting message to the broadcast channel.<br>
+	 * This occurs when an {@code Npc} is attacked without using a Chrono weapon.<br>
+	 * The message has a 20% chance of being triggered.
+	 * @param npc The {@code Npc} that will broadcast the text.
+	 */
 	private void noChronoText(Npc npc)
 	{
 		if (getRandom(100) < 20)
@@ -473,6 +547,12 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the random broadcast of nectar-related dialogue for an {@code Npc}.<br>
+	 * This method selects a random message from the nectar text list.<br>
+	 * It only triggers if a random roll is less than 30.
+	 * @param npc The {@code Npc} that will speak the dialogue.
+	 */
 	private void nectarText(Npc npc)
 	{
 		if (getRandom(100) < 30)
@@ -481,12 +561,23 @@ public class SquashEvent extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Spawns a new NPC at the current location.<br>
+	 * This method adds the new entity to the world and removes the old one.
+	 * @param npcId The unique identifier for the next NPC to spawn.
+	 * @param npc The current {@code Npc} instance that will be replaced.
+	 */
 	private void spawnNext(int npcId, Npc npc)
 	{
 		addSpawn(npcId, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 60000);
 		npc.deleteMe();
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SquashEvent} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SquashEvent();

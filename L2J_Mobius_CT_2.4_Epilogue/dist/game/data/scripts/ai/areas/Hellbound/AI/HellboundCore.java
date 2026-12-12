@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Manages Naia's cast on the Hellbound Core
+ * This class manages the logic for Naia's cast on the {@code HellboundCore}.<br>
+ * It handles the specific script behaviors required for this interaction.
  * @author GKR
  */
 public class HellboundCore extends Script
@@ -38,13 +39,25 @@ public class HellboundCore extends Script
 	// Skills
 	private static final SkillHolder BEAM = new SkillHolder(5493, 1);
 	
+	/**
+	 * Initializes the {@code HellboundCore} script.<br>
+	 * This constructor registers the required spawn IDs for the core mechanics.
+	 */
 	public HellboundCore()
 	{
 		addSpawnId(HELLBOUND_CORE, NAIA);
 	}
 	
+	/**
+	 * Handles specific events for the {@code HellboundCore}.<br>
+	 * This method checks if a cast event occurs and triggers Naia's beam.<br>
+	 * It also manages quest timers based on the current level.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance where the event occurred.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("cast") && (HellboundEngine.getInstance().getLevel() <= 6))
 		{
@@ -53,15 +66,20 @@ public class HellboundCore extends Script
 				if ((naia != null) && naia.isMonster() && (naia.getId() == NAIA) && !naia.isDead() && !naia.isChanneling())
 				{
 					naia.setTarget(npc);
-					naia.doSimultaneousCast(BEAM.getSkill());
+					naia.doCast(BEAM.getSkill());
 				}
 			});
-			startQuestTimer("cast", 10000, npc, null);
+			startScriptTimer("cast", 10000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} enters the world.<br>
+	 * It handles specific behaviors based on the NPC's ID.<br>
+	 * If the NPC is Naia, it disables random walking.<br>
+	 * Otherwise, it starts a quest timer for the cast action.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -71,7 +89,7 @@ public class HellboundCore extends Script
 		}
 		else
 		{
-			startQuestTimer("cast", 10000, npc, null);
+			startScriptTimer("cast", 10000, npc);
 		}
 	}
 }

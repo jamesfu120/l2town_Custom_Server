@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Dimensional Trap's AI
+ * Handles the artificial intelligence for the {@code DimensionalTrap} entity.<br>
+ * This script defines how the trap behaves and interacts with players in the world.
  * @author Gigi
  * @date 2018-09-07 - [17:39:04]
  */
@@ -50,18 +51,30 @@ public class DimensionalTrap extends Script
 	
 	private int _type;
 	
+	/**
+	 * Initializes a new instance of the {@code DimensionalTrap} class.<br>
+	 * This constructor registers all required spawn IDs for the trap types.
+	 */
 	public DimensionalTrap()
 	{
 		super();
 		addSpawnId(DIMENSIONAL_DEBUFF_TRAP_1, DIMENSIONAL_DEBUFF_TRAP_2, DIMENSIONAL_DEBUFF_TRAP_3, DIMENSIONAL_DEMAGE_TRAP_1, DIMENSIONAL_DEMAGE_TRAP_2, DIMENSIONAL_DEMAGE_TRAP_3, DIMENSIONAL_HEAL_LIGHT);
 	}
 	
+	/**
+	 * Handles specific events for the Dimensional Trap script.<br>
+	 * This method executes actions based on the provided event type.<br>
+	 * It targets nearby players and casts skills depending on the trigger.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc == null) || npc.isAlikeDead())
 		{
-			return null;
+			return;
 		}
 		
 		switch (event)
@@ -76,7 +89,7 @@ public class DimensionalTrap extends Script
 						npc.doCast((getRandom(10) < 5) ? TRAP_HOLD.getSkill() : TRAP_ARIALL_YOKE.getSkill());
 					}
 				});
-				startQuestTimer("debuff_player", 10000, npc, null);
+				startScriptTimer("debuff_player", 10000, npc);
 				break;
 			}
 			case "damage_player":
@@ -89,7 +102,7 @@ public class DimensionalTrap extends Script
 						npc.doCast((getRandom(10) < 5) ? TRAP_STUN.getSkill() : TRAP_POYSON.getSkill());
 					}
 				});
-				startQuestTimer("damage_player", 10000, npc, null);
+				startScriptTimer("damage_player", 10000, npc);
 				break;
 			}
 			case "heal_player":
@@ -102,14 +115,18 @@ public class DimensionalTrap extends Script
 						npc.doCast(PEACE_ZONE_CURE.getSkill());
 					}
 				});
-				startQuestTimer("heal_player", 10000, npc, null);
+				startScriptTimer("heal_player", 10000, npc);
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It sets the NPC to be invulnerable and configures its specific behavior based on its ID.<br>
+	 * Different trap types will receive unique display effects and quest timers.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -119,55 +136,60 @@ public class DimensionalTrap extends Script
 			case DIMENSIONAL_DEBUFF_TRAP_1:
 			{
 				npc.setDisplayEffect(1);
-				startQuestTimer("debuff_player", 3000, npc, null);
+				startScriptTimer("debuff_player", 3000, npc);
 				_type = 50;
 				break;
 			}
 			case DIMENSIONAL_DEBUFF_TRAP_2:
 			{
 				npc.setDisplayEffect(2);
-				startQuestTimer("debuff_player", 3000, npc, null);
+				startScriptTimer("debuff_player", 3000, npc);
 				_type = 100;
 				break;
 			}
 			case DIMENSIONAL_DEBUFF_TRAP_3:
 			{
 				npc.setDisplayEffect(3);
-				startQuestTimer("debuff_player", 3000, npc, null);
+				startScriptTimer("debuff_player", 3000, npc);
 				_type = 150;
 				break;
 			}
 			case DIMENSIONAL_DEMAGE_TRAP_1:
 			{
 				npc.setDisplayEffect(4);
-				startQuestTimer("damage_player", 3000, npc, null);
+				startScriptTimer("damage_player", 3000, npc);
 				_type = 50;
 				break;
 			}
 			case DIMENSIONAL_DEMAGE_TRAP_2:
 			{
 				npc.setDisplayEffect(5);
-				startQuestTimer("damage_player", 3000, npc, null);
+				startScriptTimer("damage_player", 3000, npc);
 				_type = 100;
 				break;
 			}
 			case DIMENSIONAL_DEMAGE_TRAP_3:
 			{
 				npc.setDisplayEffect(6);
-				startQuestTimer("damage_player", 3000, npc, null);
+				startScriptTimer("damage_player", 3000, npc);
 				_type = 150;
 				break;
 			}
 			case DIMENSIONAL_HEAL_LIGHT:
 			{
 				npc.setDisplayEffect(7);
-				startQuestTimer("heal_player", 3000, npc, null);
+				startScriptTimer("heal_player", 3000, npc);
 				_type = 150;
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code DimensionalTrap} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DimensionalTrap();

@@ -27,7 +27,8 @@ import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 
 /**
- * This class loads all the feature related configurations.
+ * This class is responsible for loading all feature-related configurations.<br>
+ * It provides access to settings that control various game features.
  * @author Mobius
  */
 public class FeatureConfig
@@ -205,6 +206,11 @@ public class FeatureConfig
 	public static boolean ALLOW_WYVERN_DURING_SIEGE;
 	public static boolean ALLOW_MOUNTS_DURING_SIEGE;
 	
+	/**
+	 * Loads all configuration values from the {@code FEATURE_CONFIG_FILE}.<br>
+	 * It populates various static fields such as taxes, fees, and upgrade prices.<br>
+	 * This method should be called during the server initialization process.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FEATURE_CONFIG_FILE);
@@ -267,6 +273,7 @@ public class FeatureConfig
 				SIEGE_HOUR_LIST.add(Integer.parseInt(hour));
 			}
 		}
+		
 		CS_TELE_FEE_RATIO = config.getLong("CastleTeleportFunctionFeeRatio", 604800000);
 		CS_TELE1_FEE = config.getInt("CastleTeleportFunctionFeeLvl1", 1000);
 		CS_TELE2_FEE = config.getInt("CastleTeleportFunctionFeeLvl2", 10000);
@@ -323,8 +330,8 @@ public class FeatureConfig
 		ALT_FESTIVAL_MIN_PLAYER = config.getInt("AltFestivalMinPlayer", 5);
 		ALT_MAXIMUM_PLAYER_CONTRIB = config.getInt("AltMaxPlayerContrib", 1000000);
 		ALT_FESTIVAL_MANAGER_START = config.getLong("AltFestivalManagerStart", 120000);
-		ALT_FESTIVAL_LENGTH = config.getLong("AltFestivalLength", 1080000);
-		ALT_FESTIVAL_CYCLE_LENGTH = config.getLong("AltFestivalCycleLength", 2280000);
+		ALT_FESTIVAL_LENGTH = config.getLong("AltFestivalLength", 1200000);
+		ALT_FESTIVAL_CYCLE_LENGTH = config.getLong("AltFestivalCycleLength", 3600000);
 		ALT_FESTIVAL_FIRST_SPAWN = config.getLong("AltFestivalFirstSpawn", 120000);
 		ALT_FESTIVAL_FIRST_SWARM = config.getLong("AltFestivalFirstSwarm", 300000);
 		ALT_FESTIVAL_SECOND_SPAWN = config.getLong("AltFestivalSecondSpawn", 540000);
@@ -370,14 +377,14 @@ public class FeatureConfig
 		RAID_RANKING_10TH = config.getInt("10thRaidRankingPoints", 100);
 		RAID_RANKING_UP_TO_50TH = config.getInt("UpTo50thRaidRankingPoints", 25);
 		RAID_RANKING_UP_TO_100TH = config.getInt("UpTo100thRaidRankingPoints", 12);
-		CLAN_LEVEL_6_COST = config.getInt("ClanLevel6Cost", 5000);
-		CLAN_LEVEL_7_COST = config.getInt("ClanLevel7Cost", 10000);
-		CLAN_LEVEL_8_COST = config.getInt("ClanLevel8Cost", 20000);
+		CLAN_LEVEL_6_COST = config.getInt("ClanLevel6Cost", 10000);
+		CLAN_LEVEL_7_COST = config.getInt("ClanLevel7Cost", 20000);
+		CLAN_LEVEL_8_COST = config.getInt("ClanLevel8Cost", 40000);
 		CLAN_LEVEL_9_COST = config.getInt("ClanLevel9Cost", 40000);
 		CLAN_LEVEL_10_COST = config.getInt("ClanLevel10Cost", 40000);
 		CLAN_LEVEL_6_REQUIREMENT = config.getInt("ClanLevel6Requirement", 30);
-		CLAN_LEVEL_7_REQUIREMENT = config.getInt("ClanLevel7Requirement", 50);
-		CLAN_LEVEL_8_REQUIREMENT = config.getInt("ClanLevel8Requirement", 80);
+		CLAN_LEVEL_7_REQUIREMENT = config.getInt("ClanLevel7Requirement", 80);
+		CLAN_LEVEL_8_REQUIREMENT = config.getInt("ClanLevel8Requirement", 120);
 		CLAN_LEVEL_9_REQUIREMENT = config.getInt("ClanLevel9Requirement", 120);
 		CLAN_LEVEL_10_REQUIREMENT = config.getInt("ClanLevel10Requirement", 140);
 		ALLOW_WYVERN_ALWAYS = config.getBoolean("AllowRideWyvernAlways", false);

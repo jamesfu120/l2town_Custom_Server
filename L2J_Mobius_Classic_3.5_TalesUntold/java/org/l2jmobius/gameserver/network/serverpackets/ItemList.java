@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a network packet used to send a list of {@code Item} objects to the client.<br>
+ * It is used by the server to synchronize inventory data or other item collections with the player.
  * @author Mobius
  */
 public class ItemList extends AbstractItemPacket
@@ -38,6 +40,12 @@ public class ItemList extends AbstractItemPacket
 	private final Player _player;
 	private final List<Item> _items = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ItemList} packet for a specific player.<br>
+	 * This constructor populates the list with non-quest items from the player's inventory.
+	 * @param sendType The type of packet being sent.
+	 * @param player The {@code Player} whose inventory will be processed.
+	 */
 	public ItemList(int sendType, Player player)
 	{
 		_sendType = sendType;
@@ -58,8 +66,9 @@ public class ItemList extends AbstractItemPacket
 		if (_sendType == 2)
 		{
 			buffer.writeByte(_sendType);
-			buffer.writeInt(_items.size());
-			buffer.writeInt(_items.size());
+			final int itemsSize = _items.size();
+			buffer.writeInt(itemsSize);
+			buffer.writeInt(itemsSize);
 			for (Item item : _items)
 			{
 				writeItem(item, buffer);

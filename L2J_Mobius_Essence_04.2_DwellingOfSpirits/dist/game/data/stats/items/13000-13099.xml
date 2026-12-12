@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13015" name="My Teleport Book" type="EtcItem">
 		<!-- Increases My Teleport locations by 3 slots, which can be used to save specific locations. My Teleport locations can be expanded up to 48 slots. -->
@@ -33,6 +34,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="TELEPORTBOOKMARK" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13021" name="Color Title" type="EtcItem">
 		<!-- Item that can change the color of a character's title. After changing the color of the title, the original title color can be restored through the command '/ resetname'. If there was no original title, the title disappears. -->
@@ -45,6 +47,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="NicknameColor" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13025" name="Agathion - Joy" type="Armor">
 		<!-- Available for 7 days. Enables to summon Agathion Joy when equipped. <Active Skills>. 1. Agathion Teleport: teleports to Giran, Gludio, Dion, Oren, Hunters Village (cooldown: 1 min.). <Item Skill>. 1. Evidence Chase: Speed +66 for 15 sec.. <Item Skill>2. Secret Investigation: monsters don't attack first. -->

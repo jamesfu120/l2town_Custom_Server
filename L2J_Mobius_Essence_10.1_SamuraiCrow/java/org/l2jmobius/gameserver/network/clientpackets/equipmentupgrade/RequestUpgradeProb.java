@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExUpgradeProb;
 
 /**
+ * This packet is sent by the client to request the upgrade probability for a specific item.<br>
+ * It allows the game server to calculate and return the success rate of an equipment upgrade.
  * @author Lonely
  */
 public class RequestUpgradeProb extends ClientPacket

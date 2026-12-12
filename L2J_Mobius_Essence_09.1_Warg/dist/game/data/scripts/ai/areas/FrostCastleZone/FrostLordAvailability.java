@@ -28,6 +28,8 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 
 /**
+ * Manages the availability of the Frost Lord boss within the {@code FrostCastleZone}.<br>
+ * It handles the logic for spawning and resetting the boss based on specific time intervals.
  * @author Serenitty
  */
 public class FrostLordAvailability
@@ -51,12 +53,24 @@ public class FrostLordAvailability
 	};
 	private static final long ONE_DAY_IN_MILLIS = TimeUnit.DAYS.toMillis(1);
 	
+	/**
+	 * Initializes the {@code FrostLordAvailability} class.<br>
+	 * This constructor sets up the activation and deactivation schedules.<br>
+	 * It configures when the Frost Lord event is active.
+	 */
 	public FrostLordAvailability()
 	{
 		frostLordCastleActivation(DAYS_OF_WEEK, ACTIVATION_TIME);
 		frostLordCastleDeactivation(DAYS_OF_WEEK, DEACTIVATION_TIME);
 	}
 	
+	/**
+	 * Schedules the activation of the Frost Lord castle.<br>
+	 * This method uses a {@code ThreadPool} to run tasks at specific intervals.<br>
+	 * It calculates delays based on the provided days and times.
+	 * @param daysOfWeek An array of integers representing the days of the week for activation.
+	 * @param time An array containing the hour and minute for activation.
+	 */
 	private void frostLordCastleActivation(int[] daysOfWeek, int[] time)
 	{
 		for (int dayOfWeek : daysOfWeek)
@@ -67,6 +81,13 @@ public class FrostLordAvailability
 		}
 	}
 	
+	/**
+	 * Schedules the deactivation of the Frost Lord castle.<br>
+	 * This method uses {@code ThreadPool} to run {@code disableFrostLord} at specific times.<br>
+	 * It calculates the delay based on the provided days and hours.
+	 * @param daysOfWeek An array of integers representing the days of the week for deactivation.
+	 * @param time An array containing the hour and minute for deactivation.
+	 */
 	private void frostLordCastleDeactivation(int[] daysOfWeek, int[] time)
 	{
 		for (int dayOfWeek : daysOfWeek)
@@ -77,6 +98,15 @@ public class FrostLordAvailability
 		}
 	}
 	
+	/**
+	 * Calculates the time remaining until the next scheduled event.<br>
+	 * It compares the current system time with a target date and time.<br>
+	 * The result is returned in milliseconds.
+	 * @param dayOfWeek The target day of the week as an {@code int}.
+	 * @param hour The target hour in 24-hour format as an {@code int}.
+	 * @param minute The target minute as an {@code int}.
+	 * @return The number of milliseconds until the next activation.
+	 */
 	private long getNextDelay(int dayOfWeek, int hour, int minute)
 	{
 		final Calendar now = Calendar.getInstance();
@@ -89,26 +119,42 @@ public class FrostLordAvailability
 		activationTime.set(Calendar.MINUTE, minute);
 		activationTime.set(Calendar.SECOND, 0);
 		
-		if (activationTime.getTimeInMillis() < now.getTimeInMillis())
+		final long nowMillis = now.getTimeInMillis();
+		if (activationTime.getTimeInMillis() < nowMillis)
 		{
 			activationTime.add(Calendar.DAY_OF_YEAR, 1);
 		}
 		
-		return activationTime.getTimeInMillis() - now.getTimeInMillis();
+		return activationTime.getTimeInMillis() - nowMillis;
 	}
 	
+	/**
+	 * Activates the Frost Lord status.<br>
+	 * Sets the {@code AvailableFrostLord} variable to {@code true}.<br>
+	 * Logs a confirmation message to the server log.
+	 */
 	private void enableFrostLord()
 	{
 		GlobalVariablesManager.getInstance().set("AvailableFrostLord", true);
 		LOGGER.info("Frost Lord enabled.");
 	}
 	
+	/**
+	 * Disables the Frost Lord availability.<br>
+	 * Sets the {@code AvailableFrostLord} variable to {@code false}.<br>
+	 * Logs a message confirming the deactivation.
+	 */
 	private void disableFrostLord()
 	{
 		GlobalVariablesManager.getInstance().set("AvailableFrostLord", false);
 		LOGGER.info("Frost Lord disabled.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code FrostLordAvailability} application.<br>
+	 * It initializes and starts the availability logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FrostLordAvailability();

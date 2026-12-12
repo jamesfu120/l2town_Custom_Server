@@ -443,6 +443,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21355" level="1" /> <!-- Erupting Vitality XP Potion -->
 		</skills>
@@ -460,6 +461,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21356" level="1" /> <!-- Erupting Vitality Replenishing Potion -->
 		</skills>
@@ -477,6 +479,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21357" level="1" /> <!-- Erupting Vitality Conservation Potion -->
 		</skills>
@@ -968,6 +971,7 @@
 		<set name="time" val="40320" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23762" name="High-grade Elixir Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain 5 each of High-grade Elixir of Life/ Mind/ CP. Cannot be used in the Olympiad. -->
@@ -980,6 +984,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35675" min="5" max="5" chance="100" /> <!-- High-grade Elixir of Life (R-grade) - Event -->
 			<item id="35676" min="5" max="5" chance="100" /> <!-- High-grade Elixir of Mind (R-grade) - Event -->
@@ -1015,6 +1020,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23765" name="Feather of Blessing" additionalName="1-day" type="EtcItem">
 		<!-- Premium User Only. Can resurrect at the spot if stored in the inventory. -->

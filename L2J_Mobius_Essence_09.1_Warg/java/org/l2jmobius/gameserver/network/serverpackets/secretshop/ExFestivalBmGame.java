@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the server-side packet for the {@code ExFestivalBmGame} event.<br>
+ * It processes game logic and sends data back to the client during this specific festival activity.
  * @author Serenitty
  */
 public class ExFestivalBmGame extends ServerPacket
@@ -38,6 +40,17 @@ public class ExFestivalBmGame extends ServerPacket
 	private final int _rewardCount;
 	private final int _result;
 	
+	/**
+	 * Constructs a new {@code ExFestivalBmGame} packet.<br>
+	 * This packet contains the details for an event game result.
+	 * @param ticketId The unique identifier for the ticket type.
+	 * @param amount The total amount associated with the game.
+	 * @param ticketPerGame The number of tickets required per game.
+	 * @param rewardGrade The grade level of the received reward.
+	 * @param rewardId The unique identifier for the reward item.
+	 * @param rewardCount The quantity of the reward item given.
+	 * @param result The final outcome or status of the game.
+	 */
 	public ExFestivalBmGame(int ticketId, int amount, int ticketPerGame, int rewardGrade, int rewardId, int rewardCount, int result)
 	{
 		_ticketId = ticketId;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00263_OrcSubjugation;
 
@@ -25,11 +29,10 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Orc Subjugation (263)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00263_OrcSubjugation extends Quest
 {
@@ -66,77 +69,89 @@ public class Q00263_OrcSubjugation extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
 			case "30346-04.htm":
 			{
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					return event;
+				}
 				break;
 			}
 			case "30346-07.html":
 			{
-				qs.exitQuest(true, true);
-				htmltext = event;
+				if (qs.isStarted())
+				{
+					qs.exitQuest(true, true);
+					return event;
+				}
 				break;
 			}
 			case "30346-08.html":
 			{
-				htmltext = event;
-				break;
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && (getRandom(10) > 4))
-		{
-			giveItems(killer, MONSTERS.get(npc.getId()), 1);
-			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.DARK_ELF)
 			{
-				htmltext = (player.getRace() == Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30346-03.htm" : "30346-02.htm" : "30346-01.htm";
-				break;
+				return "30346-01.htm";
 			}
-			case State.STARTED:
-			{
-				if (hasAtLeastOneQuestItem(player, getRegisteredItemIds()))
-				{
-					final long amulets = getQuestItemsCount(player, ORC_AMULET);
-					final long necklaces = getQuestItemsCount(player, ORC_NECKLACE);
-					giveAdena(player, ((amulets * 20) + (necklaces * 30) + ((amulets + necklaces) >= 10 ? 1100 : 0)), true);
-					takeItems(player, -1, getRegisteredItemIds());
-					htmltext = "30346-06.html";
-				}
-				else
-				{
-					htmltext = "30346-05.html";
-				}
-				break;
-			}
+			
+			return (player.getLevel() >= MIN_LEVEL) ? "30346-03.htm" : "30346-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final int[] itemIds = getRegisteredItemIds();
+		if (!hasAtLeastOneQuestItem(player, itemIds))
+		{
+			return "30346-05.html";
+		}
+		
+		final long amulets = getQuestItemsCount(player, ORC_AMULET);
+		final long necklaces = getQuestItemsCount(player, ORC_NECKLACE);
+		giveAdena(player, ((amulets * 20) + (necklaces * 30) + (((amulets + necklaces) >= 10) ? 1100 : 0)), true);
+		takeItems(player, -1, itemIds);
+		return "30346-06.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		if (getRandom(10) <= 4)
+		{
+			return;
+		}
+		
+		// Retail hands the proof to one party member near the kill who is on the quest.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, MONSTERS.get(npc.getId()), 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

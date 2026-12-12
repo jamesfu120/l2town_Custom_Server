@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the {@code weightLimit} stat effect for characters.<br>
+ * It modifies the maximum weight a character can carry based on their stats.
  * @author Sdw
  */
 public class WeightLimit extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code WeightLimit} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public WeightLimit(StatSet params)
 	{
 		super(params, Stat.WEIGHT_LIMIT);

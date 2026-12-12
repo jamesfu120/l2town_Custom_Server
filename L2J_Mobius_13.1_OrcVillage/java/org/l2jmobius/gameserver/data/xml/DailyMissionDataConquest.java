@@ -29,6 +29,7 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -38,6 +39,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of conquest-related daily mission data from XML files.<br>
+ * It provides the necessary structure to initialize specific rewards and requirements for these missions.
  * @author Sdw, Mobius
  */
 public class DailyMissionDataConquest implements IXmlReader
@@ -48,11 +51,20 @@ public class DailyMissionDataConquest implements IXmlReader
 	private final List<DailyMissionDataHolder> _dailyMissionData = new ArrayList<>();
 	private boolean _isAvailable;
 	
+	/**
+	 * Initializes a new instance of the {@code DailyMissionDataConquest} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected DailyMissionDataConquest()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the daily mission conquest data from the XML file.<br>
+	 * This method clears existing data and populates the internal lists.<br>
+	 * It also updates the {@code _isAvailable} flag based on the loaded rewards.
+	 */
 	@Override
 	public void load()
 	{
@@ -70,6 +82,12 @@ public class DailyMissionDataConquest implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _dailyMissionRewards.size() + " one day conquest rewards.");
 	}
 	
+	/**
+	 * Parses the XML document to populate daily mission rewards.<br>
+	 * This method reads reward data, items, and class restrictions from the provided file.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -81,8 +99,9 @@ public class DailyMissionDataConquest implements IXmlReader
 			// Process items.
 			forEach(rewardNode, "items", itemsNode -> forEach(itemsNode, "item", itemNode ->
 			{
-				final int itemId = parseInteger(itemNode.getAttributes(), "id");
-				final int itemCount = parseInteger(itemNode.getAttributes(), "count");
+				final NamedNodeMap itemAttrs = itemNode.getAttributes();
+				final int itemId = parseInteger(itemAttrs, "id");
+				final int itemCount = parseInteger(itemAttrs, "count");
 				items.add(new ItemHolder(itemId, itemCount));
 			}));
 			
@@ -112,11 +131,22 @@ public class DailyMissionDataConquest implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the list of all daily mission data.<br>
+	 * This method returns the internal collection of {@code DailyMissionDataHolder} objects.
+	 * @return a {@code Collection} containing all {@code DailyMissionDataHolder} instances.
+	 */
 	public Collection<DailyMissionDataHolder> getDailyMissionData()
 	{
 		return _dailyMissionData;
 	}
 	
+	/**
+	 * Retrieves the daily missions for a specific player.<br>
+	 * This method filters out missions that are not displayable to the {@code Player}.
+	 * @param player The {@code Player} object used to check mission visibility.
+	 * @return A {@code Collection} of {@code DailyMissionDataHolder} objects available to the player.
+	 */
 	public Collection<DailyMissionDataHolder> getDailyMissionData(Player player)
 	{
 		final List<DailyMissionDataHolder> missionData = new ArrayList<>();
@@ -131,16 +161,32 @@ public class DailyMissionDataConquest implements IXmlReader
 		return missionData;
 	}
 	
+	/**
+	 * Retrieves the collection of daily mission rewards for a specific ID.<br>
+	 * This method looks up data based on the provided {@code id}.
+	 * @param id The unique identifier for the daily mission reward set.
+	 * @return A {@code Collection} of {@code DailyMissionDataHolder} objects, or {@code null} if not found.
+	 */
 	public Collection<DailyMissionDataHolder> getDailyMissionData(int id)
 	{
 		return _dailyMissionRewards.get(id);
 	}
 	
+	/**
+	 * Checks if the daily mission data is currently available.<br>
+	 * This method returns the current state of the {@code _isAvailable} flag.
+	 * @return {@code true} if the data is available, {@code false} otherwise.
+	 */
 	public boolean isAvailable()
 	{
 		return _isAvailable;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code DailyMissionDataConquest}.<br>
+	 * Use this method to get the global data manager for daily missions.
+	 * @return The single instance of {@code DailyMissionDataConquest}.
+	 */
 	public static DailyMissionDataConquest getInstance()
 	{
 		return SingletonHolder.INSTANCE;

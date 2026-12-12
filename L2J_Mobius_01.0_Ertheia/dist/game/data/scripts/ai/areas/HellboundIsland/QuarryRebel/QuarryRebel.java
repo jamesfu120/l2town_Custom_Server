@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Desert Quarry summoner's AI
+ * This class defines the artificial intelligence for the summoner in the Desert Quarry.<br>
+ * It handles the behavior and actions of the {@code QuarryRebel} NPC.
  * @URL https://l2wiki.com/Desert_Quarry
  * @author Bonux, Gigi
  * @date 2017-11-08 - [16:38:56]
@@ -55,14 +56,26 @@ public class QuarryRebel extends Script
 	
 	private boolean _lastMagicAttack = false;
 	
+	/**
+	 * Private constructor for the {@code QuarryRebel} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private QuarryRebel()
 	{
 		addKillId(FIRE_SLAVE_BRIDGET, FLOX_GOLEM, EDAN);
 		addAttackId(FIRE_SLAVE_BRIDGET, FLOX_GOLEM, EDAN);
 	}
 	
+	/**
+	 * Handles specific script events for the Quarry Rebel AI.<br>
+	 * This method manages mob spawning logic when a {@code SPAWN} event occurs.<br>
+	 * It determines which monster to spawn based on the current NPC ID and player actions.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} who interacted with the world.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAWN"))
 		{
@@ -122,10 +135,17 @@ public class QuarryRebel extends Script
 				}
 			}
 		}
-		
-		return event;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the attack uses a skill with a negative effect.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -135,18 +155,37 @@ public class QuarryRebel extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It starts a quest timer for the next spawn.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		startQuestTimer("SPAWN", 500, npc, killer);
+		startScriptTimer("SPAWN", 500, npc, killer);
 	}
 	
+	/**
+	 * Spawns a new monster at a specific location.<br>
+	 * The new monster will be aggressive toward the killer.
+	 * @param npcId The unique identifier for the monster to spawn.
+	 * @param killer The {@code Creature} that killed the previous mob.
+	 * @param loc The {@code Location} where the new mob should appear.
+	 */
 	private void spawnNextMob(int npcId, Creature killer, Location loc)
 	{
 		final Npc npc = addSpawn(npcId, loc.getX(), loc.getY(), loc.getZ(), killer.getHeading() + 32500, false, 300000);
 		npc.getAI().notifyActionAggression(killer, 1000);
 	}
 	
+	/**
+	 * This is the entry point for the {@code QuarryRebel} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new QuarryRebel();

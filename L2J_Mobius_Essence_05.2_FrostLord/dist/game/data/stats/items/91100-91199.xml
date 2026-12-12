@@ -157,6 +157,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91114" name="Old Inventory Expansion Ticket Lv. 2" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for Inventory Expansion Ticket Lv. 2 by the Fishing Guildsmen. -->
@@ -165,6 +166,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91115" name="Old Inventory Expansion Ticket Lv. 3" type="EtcItem">
 		<!-- Old coupon for the inventory expansion. Expired long time ago and completely useless right now. Can be exchanged for Inventory Expansion Ticket Lv. 3 by the Fishing Guildsmen. -->
@@ -173,6 +175,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91116" name="Nebula's Old Necklace Lv. 4" type="Armor">
 		<!-- MP +42, Water Resistance +80, acquired Attribute XP +15%. Cannot be enchanted. -->
@@ -360,6 +363,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91126" name="Nebula's Breath" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Agathion Nebula by Svein. -->
@@ -369,6 +373,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91127" name="Procella's Breath" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Agathion Procella by Svein. -->
@@ -378,6 +383,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91128" name="Petram's Breath" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Agathion Petram by Svein. -->
@@ -387,6 +393,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91129" name="Agathion Ignis" type="Armor">
 		<!-- Equipping it in the main slot summons Agathion Ignis and enables its primary skills. Fire Attack +100. -->
@@ -510,6 +517,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91138" name="Antharas' Earring Lv. 2" type="Armor">
 		<!-- MP +34, Bleed Resistance and Atk. Rate +20%, Stun Resistance and Atk. Rate +10%, Fear/ Silence Resistance and Atk. Rate +10%, Damage Reflection Resistance +7%, Received Healing +10%, Skill MP Consumption -4%, Vampiric Rage effect +2%. Effects of two identical earrings do not stack. Cannot be enchanted. -->
@@ -646,6 +654,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51115" level="1" /> <!-- Exquisite Jewel Box -->
 		</skills>
@@ -658,6 +667,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91150" name="+10 Agathion Pack" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -672,6 +682,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" minEnchant="10" maxEnchant="10" chance="9.090909090909091" /> <!-- Agathion Virgo -->
 			<item id="48049" min="1" max="1" minEnchant="10" maxEnchant="10" chance="9.090909090909091" /> <!-- Agathion Capricorn -->
@@ -699,6 +710,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91123" min="1" max="1" chance="25" /> <!-- Petram's Necklace -->
 			<item id="91119" min="1" max="1" chance="25" /> <!-- Ignis' Necklace -->
@@ -719,6 +731,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90969" min="1" max="1" chance="50" /> <!-- Blessed Fire Dragon Pendant -->
 			<item id="90970" min="1" max="1" chance="50" /> <!-- Blessed Earth Dragon Pendant -->
@@ -732,6 +745,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91154" name="Sibi's Samurai Black Long Sword" additionalName="Sealed" type="Weapon">
 		<!-- Enchant it to receive a reward from Sibi. -->
@@ -805,6 +819,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91160" name="Agathion Enchant Scroll Pack" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Scroll: Enchant Agathion, Scroll: Enchant High-grade Agathion, Stable Scroll: Enchant Agathion, Agathion's Soul, Blessed Agathion's Soul. -->
@@ -814,6 +829,17 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
+		<capsuled_items>
+			<item id="48046" min="2" max="2" chance="62" /> <!-- Scroll: Enchant Agathion -->
+			<item id="48047" min="1" max="1" chance="27.5" /> <!-- Scroll: Enchant High-grade Agathion -->
+			<item id="90963" min="1" max="1" chance="8" /> <!-- Stable Scroll: Enchant Agathion -->
+			<item id="90898" min="1" max="1" chance="2" /> <!-- Agathion's Soul -->
+			<item id="90899" min="1" max="1" chance="0.5" /> <!-- Blessed Agathion's Soul -->
+		</capsuled_items>
 	</item>
 	<item id="91161" name="Agathion Bracelet Lv. 5" type="Armor">
 		<!-- Unlocks 5 agathion slots. STR/ INT/ CON/ MEN/ DEX/ WIT +1. Paralysis/ Shock/ Sleep/ Silence/ Fear Resistance +8%. -->
@@ -863,6 +889,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91164" name="Anakim's Soul Crystal Lv. 2" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +2. - M. Atk. +1% -->
@@ -872,6 +899,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91165" name="Anakim's Soul Crystal Lv. 3" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +3. - M. Atk. +2% -->
@@ -881,6 +909,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91166" name="Anakim's Soul Crystal Lv. 4" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +4. - M. Atk. +2% -->
@@ -890,6 +919,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91167" name="Anakim's Soul Crystal Lv. 5" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +5. - M. Atk. +3% -->
@@ -899,6 +929,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91168" name="Anakim's Soul Crystal Lv. 6" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +6. - M. Atk. +6%. - Recovers 75 MP after standard attacks and using attacking skills. -->
@@ -908,6 +939,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91169" name="Anakim's Soul Crystal Lv. 7" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +7. - M. Atk. +6%. - Recovers 150 MP after standard attacks and using attacking skills. -->
@@ -917,6 +949,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91170" name="Anakim's Soul Crystal Lv. 8" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +8. - M. Atk. +7%. - Recovers 225 MP after standard attacks and using attacking skills. -->
@@ -926,6 +959,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91171" name="Anakim's Soul Crystal Lv. 9" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +9. - M. Atk. +7%. - Recovers 300 MP after standard attacks and using attacking skills. -->
@@ -935,6 +969,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91172" name="Anakim's Soul Crystal Lv. 10" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Anakim's power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - MP Recovery Rate +10. - M. Atk. +8%. - Recovers 400 MP after standard attacks and using attacking skills. -->
@@ -944,6 +979,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91173" name="Lilith' Soul Crystal Lv. 1" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +1. - P. Atk. +1% -->
@@ -953,6 +989,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91174" name="Lilith' Soul Crystal Lv. 2" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +2. - P. Atk. +1% -->
@@ -962,6 +999,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91175" name="Lilith' Soul Crystal Lv. 3" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +3. - P. Atk. +2% -->
@@ -971,6 +1009,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91176" name="Lilith' Soul Crystal Lv. 4" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +4. - P. Atk. +2% -->
@@ -980,6 +1019,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91177" name="Lilith' Soul Crystal Lv. 5" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +5. - P. Atk. +3% -->
@@ -989,6 +1029,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91178" name="Lilith' Soul Crystal Lv. 6" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +6. - P. Atk. +6%. - Recovers 100 HP after standard attacks and using attacking skills. -->
@@ -998,6 +1039,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91179" name="Lilith' Soul Crystal Lv. 7" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +7. - P. Atk. +6%. - Recovers 200 HP after standard attacks and using attacking skills. -->
@@ -1007,6 +1049,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91180" name="Lilith' Soul Crystal Lv. 8" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +8. - P. Atk. +7%. - Recovers 300 HP after standard attacks and using attacking skills. -->
@@ -1016,6 +1059,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91181" name="Lilith' Soul Crystal Lv. 9" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +9. - P. Atk. +7%. - Recovers 400 HP after standard attacks and using attacking skills. -->
@@ -1025,6 +1069,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91182" name="Lilith' Soul Crystal Lv. 10" additionalName="Rare" type="EtcItem">
 		<!-- A crystal containing Lilith' power. Can be enhanced through compounding. Can be inserted into a weapon by any proficient blacksmith. <Soul Crystal properties>. - HP Recovery Rate +10. - P. Atk. +8%. - Recovers 500 HP after standard attacks and using attacking skills. -->
@@ -1034,6 +1079,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91183" name="Wind Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain Wind's Blessing Chest and Sayha's Storm Lv. 1. If you are lucky, you can also get Wind Silver/ Golden Chest or Transformation Scroll: Panda/ Cat. -->
@@ -1044,6 +1090,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50148" level="1" /> <!-- Wind Treasure Chest -->
 		</skills>
@@ -1249,6 +1296,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91198" name="Scroll of Escape: Garden of Eva" additionalName="Sealed" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Garden of Eva. Note!. Another way to get to the Garden of Eva is by speaking with Gatekeeper Clarissa in Giran. -->
@@ -1260,6 +1308,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91199" name="Scroll of Escape: Land of Winds" additionalName="Sealed" type="EtcItem">
 		<!-- A magical scroll that relocates you to the Land of Winds. Note!. Another way to get to the Land of Winds is by speaking with Gatekeeper Clarissa in Giran. -->
@@ -1271,5 +1320,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

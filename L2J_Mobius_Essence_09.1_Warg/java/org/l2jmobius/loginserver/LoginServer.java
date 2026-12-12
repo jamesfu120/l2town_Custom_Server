@@ -28,6 +28,10 @@ import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 import java.net.InetSocketAddress;
 import java.security.GeneralSecurityException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
@@ -45,15 +49,13 @@ import org.l2jmobius.loginserver.network.LoginClient;
 import org.l2jmobius.loginserver.network.LoginPacketHandler;
 import org.l2jmobius.loginserver.network.gameserverpackets.receive.ServerStatus;
 import org.l2jmobius.loginserver.ui.Gui;
+import org.l2jmobius.tools.dashboard.bridge.DashboardProfile;
+import org.l2jmobius.tools.dashboard.bridge.RuntimeManagementAgent;
+import org.l2jmobius.tools.dashboard.bridge.RuntimeManagementBean;
 
 /**
- * Bootstraps and drives the login server lifecycle.<br>
- * Coordinates configuration loading, core service initialization and network listener startup.
- * <ul>
- * <li>Initializes logging, configuration, database and thread pool.</li>
- * <li>Loads login controller and game server table.</li>
- * <li>Registers IP bans and starts listeners for game servers and login clients.</li>
- * </ul>
+ * Bootstraps and drives the {@code LoginServer} lifecycle.<br>
+ * Coordinates configuration loading, core service initialization, and network listener startup. This class initializes logging, database connections, thread pools, and registers IP bans.
  * @author BazookaRpm
  */
 public class LoginServer
@@ -82,12 +84,14 @@ public class LoginServer
 	
 	// Network listeners.
 	private GameServerListener _gameServerListener;
+	private ScheduledFuture<?> _dashboardLifecycleTask;
 	
 	// Login server status.
 	private static volatile int _loginStatus = ServerStatus.STATUS_NORMAL;
 	
 	/**
-	 * Creates a new login server instance and initializes all required services.
+	 * Private constructor for the {@code LoginServer} class.<br>
+	 * It initializes all core components and services during startup.
 	 */
 	private LoginServer()
 	{
@@ -97,14 +101,22 @@ public class LoginServer
 		initializeSecurityAndBans();
 		configureScheduledRestart();
 		initializeNetworkListeners();
+		RuntimeManagementAgent.publish(new RuntimeManagementBean("LoginServer", () -> "Login Server", () -> -1, () -> -1, GameServerListener::getGameServerCount, () -> LoginController.getInstance().getAuthenticatedClientCount(), seconds -> scheduleDashboardLifecycleAction(seconds, false), seconds -> scheduleDashboardLifecycleAction(seconds, true), this::cancelDashboardLifecycleAction), LOGGER);
 	}
 	
 	/**
-	 * Initializes interface configuration and optional GUI.
+	 * Sets up the graphical user interface for the login server.<br>
+	 * It loads the {@code InterfaceConfig} and starts a new {@code Gui} instance if enabled.
 	 */
 	private void initializeInterfaceLayer()
 	{
 		InterfaceConfig.load();
+		
+		if (RuntimeManagementAgent.isManagedProcess())
+		{
+			System.out.println("LoginServer: Running under " + DashboardProfile.MANAGEMENT_LABEL + " management.");
+			return;
+		}
 		
 		if (!InterfaceConfig.ENABLE_GUI)
 		{
@@ -116,7 +128,10 @@ public class LoginServer
 	}
 	
 	/**
-	 * Initializes logging directory and configuration from file.
+	 * Sets up the server logging system.<br>
+	 * Creates the log directory if it does not exist.<br>
+	 * Loads the configuration from {@code LOG_CONFIGURATION_PATH}.<br>
+	 * Falls back to default settings if the file is missing or invalid.
 	 */
 	private void initializeLoggingLayer()
 	{
@@ -150,7 +165,8 @@ public class LoginServer
 	}
 	
 	/**
-	 * Initializes configuration, database connectivity, thread pool and login controller.
+	 * Sets up the essential services required for the server to run.<br>
+	 * This method loads configurations and initializes core components like databases and thread pools.
 	 */
 	private void initializeCoreServices()
 	{
@@ -174,15 +190,47 @@ public class LoginServer
 	}
 	
 	/**
-	 * Initializes security-related resources such as IP bans.
+	 * Loads the ban files and cleans up expired security restrictions.<br>
+	 * This method removes old IP bans and temporary account bans from the database.<br>
+	 * It ensures that only active security records remain after startup.
 	 */
 	private void initializeSecurityAndBans()
 	{
 		loadBanFile();
+		
+		// Cleanup expired IP bans and ban_temp records on startup.
+		final long startupTime = System.currentTimeMillis();
+		LoginController.getInstance().getBannedIps().entrySet().removeIf(entry ->
+		{
+			final long value = entry.getValue();
+			if ((value > 0) && (value < startupTime))
+			{
+				LOGGER.info("Removed expired IP ban: " + entry.getKey());
+				return true;
+			}
+			return false;
+		});
+		
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("DELETE FROM account_data WHERE var='ban_temp' AND value <= ?"))
+		{
+			ps.setString(1, Long.toString(startupTime));
+			final int deleted = ps.executeUpdate();
+			if (deleted > 0)
+			{
+				LOGGER.info("Removed " + deleted + " expired ban_temp record(s) from account_data.");
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("Could not purge expired ban_temp records: " + e.getMessage());
+		}
 	}
 	
 	/**
-	 * Configures an optional scheduled restart for the login server based on configuration values.
+	 * Configures the automatic restart of the login server.<br>
+	 * This method checks if scheduled restarts are enabled in {@code LoginConfig}.<br>
+	 * It calculates the delay based on the configured hours and schedules a shutdown task.
 	 */
 	private void configureScheduledRestart()
 	{
@@ -204,7 +252,8 @@ public class LoginServer
 	}
 	
 	/**
-	 * Starts listeners for game servers and login clients.
+	 * Sets up the network listeners for the server.<br>
+	 * This method starts both the game server and login client listeners.
 	 */
 	private void initializeNetworkListeners()
 	{
@@ -213,7 +262,10 @@ public class LoginServer
 	}
 	
 	/**
-	 * Starts the game server listener socket.
+	 * Starts the game server listener.<br>
+	 * This method creates a new {@code GameServerListener} instance and begins its execution.<br>
+	 * It logs a success message if the listener starts correctly.<br>
+	 * If an {@code IOException} occurs, it logs a fatal error and shuts down the application.
 	 */
 	private void startGameServerListener()
 	{
@@ -232,7 +284,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Starts the login client listener using the generic connection manager.
+	 * Starts the network listener for login clients.<br>
+	 * This method initializes the {@code ConnectionManager} using settings from {@code LoginConfig}.<br>
+	 * It handles potential {@code IOException} by logging a fatal error and exiting the application.
 	 */
 	private void startLoginClientListener()
 	{
@@ -249,8 +303,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Gets the game server listener instance.
-	 * @return The game server listener instance.
+	 * Retrieves the current {@code GameServerListener}.<br>
+	 * This listener handles communication with the game server.
+	 * @return The active {@code GameServerListener} instance.
 	 */
 	public GameServerListener getGameServerListener()
 	{
@@ -258,7 +313,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Loads banned IP definitions from configuration file and registers them into the login controller.
+	 * Loads the list of banned IP addresses from a configuration file.<br>
+	 * This method reads each line from the specified path and processes it.<br>
+	 * If the file is missing or unreadable, it logs a warning and stops.
 	 */
 	public void loadBanFile()
 	{
@@ -288,10 +345,12 @@ public class LoginServer
 	}
 	
 	/**
-	 * Parses and registers a single IP ban definition line.
-	 * @param sourceFile The configuration file being processed.
-	 * @param lineReader The line reader used to obtain the current line number.
-	 * @param rawLine The raw line text to parse.
+	 * Parses a single line from the ban file to register an IP address.<br>
+	 * It validates the format and extracts the IP and duration.<br>
+	 * If valid, it adds the ban via {@code LoginController}.
+	 * @param sourceFile The {@code File} object representing the ban list.
+	 * @param lineReader The {@code LineNumberReader} used to track the current line number.
+	 * @param rawLine The {@code String} content of the current line being processed.
 	 */
 	private void processBanLine(File sourceFile, LineNumberReader lineReader, String rawLine)
 	{
@@ -353,9 +412,41 @@ public class LoginServer
 		}
 	}
 	
+	private synchronized void scheduleDashboardLifecycleAction(int seconds, boolean restart)
+	{
+		cancelDashboardLifecycleAction();
+		if (seconds <= 0)
+		{
+			ThreadPool.execute(() -> shutdown(restart));
+			return;
+		}
+		
+		LOGGER.warning("Dashboard requested Login Server " + (restart ? "restart" : "shutdown") + " in " + seconds + " second(s).");
+		_dashboardLifecycleTask = ThreadPool.schedule(() -> shutdown(restart), TimeUnit.SECONDS.toMillis(seconds));
+	}
+	
+	private synchronized boolean cancelDashboardLifecycleAction()
+	{
+		final ScheduledFuture<?> task = _dashboardLifecycleTask;
+		if (task == null)
+		{
+			return false;
+		}
+		
+		_dashboardLifecycleTask = null;
+		if (!task.cancel(false))
+		{
+			return false;
+		}
+		
+		LOGGER.info("Dashboard Login Server lifecycle request cancelled.");
+		return true;
+	}
+	
 	/**
-	 * Shuts down the login server and optionally signals restart to the wrapper.
-	 * @param restart True to request a restart exit code.
+	 * Shuts down the server and performs a database backup.<br>
+	 * It then exits the application based on the restart flag.
+	 * @param restart Set to {@code true} to request a restart, or {@code false} for a normal shutdown.
 	 */
 	public void shutdown(boolean restart)
 	{
@@ -368,8 +459,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Gets the current login server status.
-	 * @return The current login server status.
+	 * Retrieves the current operational status of the server.<br>
+	 * This value represents the internal state of the {@code LoginServer}.
+	 * @return The current status as an {@code int}.
 	 */
 	public int getStatus()
 	{
@@ -377,8 +469,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Sets the current login server status.
-	 * @param status The new login server status.
+	 * Updates the current status of the server.<br>
+	 * This method sets the internal {@code _loginStatus} value.
+	 * @param status The new status code to assign to the server.
 	 */
 	public void setStatus(int status)
 	{
@@ -386,8 +479,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Gets the login server singleton instance.
-	 * @return The login server singleton instance.
+	 * Retrieves the singleton instance of the {@code LoginServer}.<br>
+	 * This method provides a global access point to the server core.
+	 * @return The active {@code LoginServer} instance.
 	 */
 	public static LoginServer getInstance()
 	{
@@ -395,8 +489,9 @@ public class LoginServer
 	}
 	
 	/**
-	 * Application entry point for the login server process.
-	 * @param args The command line arguments.
+	 * The main entry point for the {@code LoginServer} application.<br>
+	 * This method initializes and starts the login server instance.
+	 * @param args Command line arguments passed to the application.
 	 */
 	public static void main(String[] args)
 	{

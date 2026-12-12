@@ -25,7 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.ItemData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -52,11 +51,9 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * Christmas Event: Saving Santa<br>
- * http://legacy.lineage2.com/archive/2008/12/saving_santa_ev.html<br>
- * TODO:<br>
- * 1) Heading for Santa's Helpers.<br>
- * 2) Unhardcode HTMLs.<br>
+ * Manages the Christmas event titled "Saving Santa".<br>
+ * This class handles the logic for the holiday activity where players assist in rescuing Santa.<br>
+ * It extends {@code LongTimeEvent} to manage the duration and progression of the event.
  * @author Zoey76, Mobius
  */
 public class SavingSanta extends LongTimeEvent
@@ -139,6 +136,11 @@ public class SavingSanta extends LongTimeEvent
 		NpcStringId.MESSAGE_FROM_SANTA_CLAUS_MANY_BLESSINGS_TO_S1_WHO_SAVED_ME
 	};
 	
+	/**
+	 * Initializes the {@code SavingSanta} event.<br>
+	 * This constructor checks if the event period is active.<br>
+	 * It registers various NPCs and quest timers for the holiday event.
+	 */
 	public SavingSanta()
 	{
 		if (!isEventPeriod())
@@ -156,153 +158,27 @@ public class SavingSanta extends LongTimeEvent
 		addSpellFinishedId(THOMAS_D_TURKEY_ID);
 		addSpawnId(SPECIAL_CHRISTMAS_TREE_ID);
 		
-		startQuestTimer("SpecialTreeHeal", 5000, null, null);
+		startScriptTimer("SpecialTreeHeal", 5000);
 		if (SAVING_SANTA)
 		{
-			startQuestTimer("ThomasQuest", 1000, null, null);
+			startScriptTimer("ThomasQuest", 1000);
 		}
 		
 		if (SANTAS_HELPER_AUTOBUFF)
 		{
-			startQuestTimer("SantaBlessings", 5000, null, null);
+			startScriptTimer("SantaBlessings", 5000);
 		}
 	}
 	
-	@Override
-	public void onSpawn(Npc npc)
-	{
-		_specialTrees.add(npc);
-	}
-	
-	@Override
-	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
-	{
-		if (_isWaitingForPlayerSkill && (skill.getId() > 21013) && (skill.getId() < 21017))
-		{
-			caster.broadcastSkillPacket(new MagicSkillUse(caster, caster, 23019, skill.getId() - 21013, 3000, 1), caster);
-			SkillData.getInstance().getSkill(23019, skill.getId() - 21013).applyEffects(caster, caster);
-		}
-	}
-	
-	@Override
-	public void onSpellFinished(Npc npc, Player player, Skill skill)
-	{
-		// Turkey's Choice
-		// Level 1: Scissors
-		// Level 2: Rock
-		// Level 3: Paper
-		if (skill.getId() == 6100)
-		{
-			_isWaitingForPlayerSkill = false;
-			for (Player pl : World.getVisibleObjectsInRange(npc, Player.class, 600))
-			{
-				// Level 1: Scissors
-				// Level 2: Rock
-				// Level 3: Paper
-				if (!pl.isAffectedBySkill(23019))
-				{
-					continue;
-				}
-				
-				final int result = pl.getEffectList().getBuffInfoBySkillId(23019).getSkill().getLevel() - skill.getLevel();
-				
-				if (result == 0)
-				{
-					// Oh. I'm bored.
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[15]));
-				}
-				else if ((result == -1) || (result == 2))
-				{
-					// Now!! Those of you who lost, go away!
-					// What a bunch of losers.
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[6 + getRandom(2)]));
-					pl.broadcastSkillPacket(new MagicSkillUse(pl, pl, 23023, 1, 3000, 1), pl);
-					pl.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, 23022);
-				}
-				else if ((result == 1) || (result == -2))
-				{
-					final int level = (pl.isAffectedBySkill(23022) ? (pl.getEffectList().getBuffInfoBySkillId(23022).getSkill().getLevel() + 1) : 1);
-					pl.broadcastSkillPacket(new MagicSkillUse(pl, pl, 23022, level, 3000, 1), pl);
-					SkillData.getInstance().getSkill(23022, level).applyEffects(pl, pl);
-					
-					if ((level == 1) || (level == 2))
-					{
-						// Ah, okay...
-						// Agh!! I wasn't going to do that!
-						// You're cursed!! Oh.. What?
-						// Have you done nothing but rock-paper-scissors??
-						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[10 + getRandom(4)]));
-					}
-					else if (level == 3)
-					{
-						SkillData.getInstance().getSkill(23018, 1).applyEffects(pl, pl);
-						
-						// Stop it, no more... I did it because I was too lonely...
-						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[13]));
-					}
-					else if (level == 4)
-					{
-						World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.YOU_HAVE_DEFEATED_THOMAS_D_TURKEY_AND_RESCUED_SANTA));
-						
-						// I have to release Santa... How infuriating!!!
-						// I hate happy Merry Christmas!!!
-						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[14 + getRandom(2)]));
-						
-						startQuestTimer("SantaSpawn", 120000, null, null);
-						final Npc holidaySled = addSpawn(HOLIDAY_SLED_ID, 117935, -126003, -2585, 54625, false, 12000);
-						
-						// Message from Santa Claus: Many blessings to $s1, who saved me~
-						final NpcSay santaSaved = new NpcSay(holidaySled.getObjectId(), ChatType.NPC_SHOUT, holidaySled.getId(), NPC_STRINGS[28]);
-						santaSaved.addStringParameter(pl.getName());
-						holidaySled.broadcastPacket(santaSaved);
-						
-						// Oh ho ho.... Merry Christmas!!
-						holidaySled.broadcastPacket(new NpcSay(holidaySled.getObjectId(), ChatType.NPC_GENERAL, holidaySled.getId(), NPC_STRINGS[17]));
-						
-						if (getRandom(100) > 90)
-						{
-							_isJackPot = true;
-							pl.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_JACKPOT, 1, pl, true);
-						}
-						else
-						{
-							pl.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_NORMAL, 1, pl, true);
-						}
-						
-						ThreadPool.schedule(new SledAnimation(holidaySled), 7000);
-						npc.decayMe();
-						_isSantaFree = true;
-						break;
-					}
-				}
-			}
-		}
-	}
-	
-	private static class SledAnimation implements Runnable
-	{
-		private final Npc _sled;
-		
-		public SledAnimation(Npc sled)
-		{
-			_sled = sled;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				_sled.getAI().setIntentionIdle();
-				_sled.broadcastPacket(new SocialAction(_sled.getObjectId(), 1));
-			}
-			catch (Exception e)
-			{
-				// Ignore.
-			}
-		}
-	}
-	
+	/**
+	 * Handles specific logic for various holiday events.<br>
+	 * Checks if the current time is within the event period before executing any actions.<br>
+	 * Processes the tree, hat and weapon requests of the players.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} entity involved in the current event.
+	 * @param player The {@code Player} entity interacting with the event.
+	 * @return A {@code String} representing the result of the event, or {@code null} if not in an event period.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -312,228 +188,7 @@ public class SavingSanta extends LongTimeEvent
 		}
 		
 		String htmltext = null;
-		if (event.equalsIgnoreCase("ThomasQuest"))
-		{
-			startQuestTimer("ThomasQuest", 14400000, null, null);
-			final Npc thomas = addSpawn(THOMAS_D_TURKEY_ID, THOMAS_SPAWN.getX(), THOMAS_SPAWN.getY(), THOMAS_SPAWN.getZ(), THOMAS_SPAWN.getHeading(), false, 1800000);
-			World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THOMAS_D_TURKEY_HAS_APPEARED_PLEASE_SAVE_SANTA));
-			startQuestTimer("ThomasCast1", 15000, thomas, null);
-			_isSantaFree = false;
-		}
-		else if (event.equalsIgnoreCase("SantaSpawn"))
-		{
-			if (_isSantaFree)
-			{
-				startQuestTimer("SantaSpawn", 120000, null, null);
-				
-				// for (Player pl : L2World.getAllPlayers().values())
-				for (Player pl : World.getPlayers())
-				{
-					if ((pl != null) && pl.isOnline() && (pl.getLevel() >= 20) && pl.isInCombat() && !pl.isInsideZone(ZoneId.PEACE) && !pl.isFlyingMounted())
-					{
-						if (_rewardedPlayers.containsKey(pl.getAccountName()))
-						{
-							final long elapsedTimeSinceLastRewarded = System.currentTimeMillis() - _rewardedPlayers.get(pl.getAccountName());
-							if (elapsedTimeSinceLastRewarded < MIN_TIME_BETWEEN_2_REWARDS)
-							{
-								continue;
-							}
-						}
-						else
-						{
-							final long time = player.getVariables().getLong("LAST_SANTA_REWARD", 0);
-							if ((System.currentTimeMillis() - time) < MIN_TIME_BETWEEN_2_REWARDS)
-							{
-								_rewardedPlayers.put(pl.getAccountName(), time);
-								continue;
-							}
-						}
-						
-						final int locx = (int) (pl.getX() + (MathUtil.pow(-1, getRandom(1, 2)) * 50));
-						final int locy = (int) (pl.getY() + (MathUtil.pow(-1, getRandom(1, 2)) * 50));
-						final int heading = LocationUtil.calculateHeadingFrom(locx, locy, pl.getX(), pl.getY());
-						final Npc santa = addSpawn(HOLIDAY_SANTA_ID, locx, locy, pl.getZ(), heading, false, 30000);
-						_rewardedPlayers.put(pl.getAccountName(), System.currentTimeMillis());
-						player.getVariables().set("LAST_SANTA_REWARD", System.currentTimeMillis());
-						startQuestTimer("SantaRewarding0", 500, santa, pl);
-					}
-				}
-			}
-		}
-		else if (event.equalsIgnoreCase("ThomasCast1"))
-		{
-			if (!npc.isDecayed())
-			{
-				_isWaitingForPlayerSkill = true;
-				startQuestTimer("ThomasCast2", 4000, npc, null);
-				npc.doCast(SkillData.getInstance().getSkill(6116, 1));
-				
-				// It's hurting... I'm in pain... What can I do for the pain...
-				// No... When I lose that one... I'll be in more pain...
-				// Hahahah!!! I captured Santa Claus!! There will be no gifts this year!!!
-				// Now! Why don't you take up the challenge?
-				// Come on, I'll take all of you on!
-				// How about it? I think I won?
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[getRandom(6)]));
-			}
-			else
-			{
-				if (!_isSantaFree)
-				{
-					World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.YOU_DID_NOT_RESCUE_SANTA_AND_THOMAS_D_TURKEY_HAS_DISAPPEARED));
-					_isWaitingForPlayerSkill = false;
-				}
-			}
-		}
-		else if (event.equalsIgnoreCase("ThomasCast2"))
-		{
-			if (!npc.isDecayed())
-			{
-				startQuestTimer("ThomasCast1", 13000, npc, null);
-				npc.doCast(SkillData.getInstance().getSkill(6100, getRandom(1, 3)));
-				
-				// It's hurting... I'm in pain... What can I do for the pain...
-				// No... When I lose that one... I'll be in more pain...
-				// Hahahah!!! I captured Santa Claus!! There will be no gifts this year!!!
-				// Now! Why don't you take up the challenge?
-				// Come on, I'll take all of you on!
-				// How about it? I think I won?
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[getRandom(6)]));
-			}
-			else
-			{
-				if (!_isSantaFree)
-				{
-					World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.YOU_DID_NOT_RESCUE_SANTA_AND_THOMAS_D_TURKEY_HAS_DISAPPEARED));
-					_isWaitingForPlayerSkill = false;
-				}
-			}
-		}
-		else if (event.equalsIgnoreCase("SantaRewarding0"))
-		{
-			startQuestTimer("SantaRewarding1", 9500, npc, player);
-			npc.broadcastPacket(new SocialAction(npc.getObjectId(), 3));
-		}
-		else if (event.equalsIgnoreCase("SantaRewarding1"))
-		{
-			startQuestTimer("SantaRewarding2", 5000, npc, player);
-			npc.broadcastPacket(new SocialAction(npc.getObjectId(), 1));
-			
-			// Merry Christmas~ Thank you for rescuing me from that wretched Turkey.
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[21]));
-		}
-		else if (event.equalsIgnoreCase("SantaRewarding2"))
-		{
-			startQuestTimer("SantaRewarding3", 5000, npc, player);
-			
-			// I have a gift for $s1.
-			final NpcSay iHaveAGift = new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[23]);
-			iHaveAGift.addStringParameter(player.getName());
-			npc.broadcastPacket(iHaveAGift);
-		}
-		else if (event.equalsIgnoreCase("SantaRewarding3"))
-		{
-			npc.broadcastPacket(new SocialAction(npc.getObjectId(), 2));
-			if (_isJackPot)
-			{
-				// Take a look at the inventory. Perhaps there might be a big present~
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[25]));
-				player.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_JACKPOT, 1, player, true);
-				_isJackPot = false;
-			}
-			else
-			{
-				// Take a look at the inventory. I hope you like the gift I gave you.
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[24]));
-				player.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_NORMAL, 1, player, true);
-			}
-		}
-		else if (event.equalsIgnoreCase("SantaBlessings") && SANTAS_HELPER_AUTOBUFF)
-		{
-			startQuestTimer("SantaBlessings", 15000, null, null);
-			final long currentTime = System.currentTimeMillis();
-			for (Npc santaHelper1 : _santaHelpers)
-			{
-				World.forEachVisibleObject(santaHelper1, Player.class, plb ->
-				{
-					if ((plb.getLevel() >= 20) && !plb.isFlyingMounted())
-					{
-						if (_blessedPlayers.containsKey(plb.getAccountName()))
-						{
-							final long elapsedTimeSinceLastBlessed = currentTime - _blessedPlayers.get(plb.getAccountName());
-							if (elapsedTimeSinceLastBlessed < MIN_TIME_BETWEEN_2_BLESSINGS)
-							{
-								return;
-							}
-						}
-						else
-						{
-							final long time = player.getVariables().getLong("LAST_SANTA_BLESSING", 0);
-							if ((currentTime - time) < MIN_TIME_BETWEEN_2_BLESSINGS)
-							{
-								_blessedPlayers.put(plb.getAccountName(), time);
-								return;
-							}
-						}
-						
-						for (Npc santaHelper : _santaHelpers)
-						{
-							World.forEachVisibleObject(santaHelper, Player.class, playerx ->
-							{
-								if (playerx.getPlayerClass().isMage())
-								{
-									for (int buffId : SANTA_MAGE_BUFFS)
-									{
-										if (!playerx.getEffectList().isAffectedBySkill(buffId))
-										{
-											playerx.broadcastSkillPacket(new MagicSkillUse(santaHelper, playerx, buffId, 1, 2000, 1), playerx);
-											SkillData.getInstance().getSkill(buffId, 1).applyEffects(playerx, playerx);
-											_blessedPlayers.put(playerx.getAccountName(), currentTime);
-											playerx.getVariables().set("LAST_SANTA_BLESSING", currentTime);
-										}
-									}
-								}
-								else
-								{
-									for (int buffId : SANTA_FIGHTER_BUFFS)
-									{
-										if (!playerx.getEffectList().isAffectedBySkill(buffId))
-										{
-											playerx.broadcastSkillPacket(new MagicSkillUse(santaHelper, playerx, buffId, 1, 2000, 1), playerx);
-											SkillData.getInstance().getSkill(buffId, 1).applyEffects(playerx, playerx);
-											_blessedPlayers.put(playerx.getAccountName(), currentTime);
-											playerx.getVariables().set("LAST_SANTA_BLESSING", currentTime);
-										}
-									}
-								}
-							});
-						}
-					}
-				});
-			}
-		}
-		else if (event.equalsIgnoreCase("SpecialTreeHeal"))
-		{
-			startQuestTimer("SpecialTreeHeal", 9000, null, null);
-			for (Npc tree : _specialTrees)
-			{
-				World.forEachVisibleObject(tree, Player.class, playerr ->
-				{
-					final int xxMin = tree.getX() - 60;
-					final int yyMin = tree.getY() - 60;
-					final int xxMax = tree.getX() + 60;
-					final int yyMax = tree.getY() + 60;
-					final int playerX = playerr.getX();
-					final int playerY = playerr.getY();
-					
-					if ((playerX > xxMin) && (playerX < xxMax) && (playerY > yyMin) && (playerY < yyMax))
-					{
-						SkillData.getInstance().getSkill(2139, 1).applyEffects(tree, playerr);
-					}
-				});
-			}
-		}
-		else if (player != null)
+		if (player != null)
 		{
 			// FIXME: Unhardcore html!
 			if (event.equalsIgnoreCase("Tree"))
@@ -750,6 +405,416 @@ public class SavingSanta extends LongTimeEvent
 		return null;
 	}
 	
+	/**
+	 * Handles the timer events of the holiday event.<br>
+	 * Checks if the current time is within the event period before executing any actions.<br>
+	 * Processes the Thomas, Santa, Santa blessing and special tree heal timers.
+	 * @param event The unique identifier for the timer to be processed.
+	 * @param npc The {@code Npc} entity involved in the current event.
+	 * @param player The {@code Player} entity interacting with the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SLED_ANIMATION":
+			{
+				try
+				{
+					npc.getAI().setIntentionIdle();
+					npc.broadcastPacket(new SocialAction(npc.getObjectId(), 1));
+				}
+				catch (Exception e)
+				{
+					// Ignore.
+				}
+				break;
+			}
+		}
+		
+		if (!isEventPeriod())
+		{
+			return;
+		}
+		
+		if (event.equalsIgnoreCase("ThomasQuest"))
+		{
+			startScriptTimer("ThomasQuest", 14400000);
+			final Npc thomas = addSpawn(THOMAS_D_TURKEY_ID, THOMAS_SPAWN.getX(), THOMAS_SPAWN.getY(), THOMAS_SPAWN.getZ(), THOMAS_SPAWN.getHeading(), false, 1800000);
+			World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THOMAS_D_TURKEY_HAS_APPEARED_PLEASE_SAVE_SANTA));
+			startScriptTimer("ThomasCast1", 15000, thomas);
+			_isSantaFree = false;
+		}
+		else if (event.equalsIgnoreCase("SantaSpawn"))
+		{
+			if (_isSantaFree)
+			{
+				startScriptTimer("SantaSpawn", 120000);
+				
+				// for (Player pl : L2World.getAllPlayers().values())
+				for (Player pl : World.getPlayers())
+				{
+					if ((pl != null) && pl.isOnline() && (pl.getLevel() >= 20) && pl.isInCombat() && !pl.isInsideZone(ZoneId.PEACE) && !pl.isFlyingMounted())
+					{
+						if (_rewardedPlayers.containsKey(pl.getAccountName()))
+						{
+							final long elapsedTimeSinceLastRewarded = System.currentTimeMillis() - _rewardedPlayers.get(pl.getAccountName());
+							if (elapsedTimeSinceLastRewarded < MIN_TIME_BETWEEN_2_REWARDS)
+							{
+								continue;
+							}
+						}
+						else
+						{
+							final long time = player.getVariables().getLong("LAST_SANTA_REWARD", 0);
+							if ((System.currentTimeMillis() - time) < MIN_TIME_BETWEEN_2_REWARDS)
+							{
+								_rewardedPlayers.put(pl.getAccountName(), time);
+								continue;
+							}
+						}
+						
+						final int locx = (int) (pl.getX() + (MathUtil.pow(-1, getRandom(1, 2)) * 50));
+						final int locy = (int) (pl.getY() + (MathUtil.pow(-1, getRandom(1, 2)) * 50));
+						final int heading = LocationUtil.calculateHeadingFrom(locx, locy, pl.getX(), pl.getY());
+						final Npc santa = addSpawn(HOLIDAY_SANTA_ID, locx, locy, pl.getZ(), heading, false, 30000);
+						_rewardedPlayers.put(pl.getAccountName(), System.currentTimeMillis());
+						player.getVariables().set("LAST_SANTA_REWARD", System.currentTimeMillis());
+						startScriptTimer("SantaRewarding0", 500, santa, pl);
+					}
+				}
+			}
+		}
+		else if (event.equalsIgnoreCase("ThomasCast1"))
+		{
+			if (!npc.isDecayed())
+			{
+				_isWaitingForPlayerSkill = true;
+				startScriptTimer("ThomasCast2", 4000, npc);
+				npc.doCast(SkillData.getInstance().getSkill(6116, 1));
+				
+				// It's hurting... I'm in pain... What can I do for the pain...
+				// No... When I lose that one... I'll be in more pain...
+				// Hahahah!!! I captured Santa Claus!! There will be no gifts this year!!!
+				// Now! Why don't you take up the challenge?
+				// Come on, I'll take all of you on!
+				// How about it? I think I won?
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[getRandom(6)]));
+			}
+			else
+			{
+				if (!_isSantaFree)
+				{
+					World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.YOU_DID_NOT_RESCUE_SANTA_AND_THOMAS_D_TURKEY_HAS_DISAPPEARED));
+					_isWaitingForPlayerSkill = false;
+				}
+			}
+		}
+		else if (event.equalsIgnoreCase("ThomasCast2"))
+		{
+			if (!npc.isDecayed())
+			{
+				startScriptTimer("ThomasCast1", 13000, npc);
+				npc.doCast(SkillData.getInstance().getSkill(6100, getRandom(1, 3)));
+				
+				// It's hurting... I'm in pain... What can I do for the pain...
+				// No... When I lose that one... I'll be in more pain...
+				// Hahahah!!! I captured Santa Claus!! There will be no gifts this year!!!
+				// Now! Why don't you take up the challenge?
+				// Come on, I'll take all of you on!
+				// How about it? I think I won?
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[getRandom(6)]));
+			}
+			else
+			{
+				if (!_isSantaFree)
+				{
+					World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.YOU_DID_NOT_RESCUE_SANTA_AND_THOMAS_D_TURKEY_HAS_DISAPPEARED));
+					_isWaitingForPlayerSkill = false;
+				}
+			}
+		}
+		else if (event.equalsIgnoreCase("SantaRewarding0"))
+		{
+			startScriptTimer("SantaRewarding1", 9500, npc, player);
+			npc.broadcastPacket(new SocialAction(npc.getObjectId(), 3));
+		}
+		else if (event.equalsIgnoreCase("SantaRewarding1"))
+		{
+			startScriptTimer("SantaRewarding2", 5000, npc, player);
+			npc.broadcastPacket(new SocialAction(npc.getObjectId(), 1));
+			
+			// Merry Christmas~ Thank you for rescuing me from that wretched Turkey.
+			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[21]));
+		}
+		else if (event.equalsIgnoreCase("SantaRewarding2"))
+		{
+			startScriptTimer("SantaRewarding3", 5000, npc, player);
+			
+			// I have a gift for $s1.
+			final NpcSay iHaveAGift = new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[23]);
+			iHaveAGift.addStringParameter(player.getName());
+			npc.broadcastPacket(iHaveAGift);
+		}
+		else if (event.equalsIgnoreCase("SantaRewarding3"))
+		{
+			npc.broadcastPacket(new SocialAction(npc.getObjectId(), 2));
+			if (_isJackPot)
+			{
+				// Take a look at the inventory. Perhaps there might be a big present~
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[25]));
+				player.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_JACKPOT, 1, player, true);
+				_isJackPot = false;
+			}
+			else
+			{
+				// Take a look at the inventory. I hope you like the gift I gave you.
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[24]));
+				player.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_NORMAL, 1, player, true);
+			}
+		}
+		else if (event.equalsIgnoreCase("SantaBlessings") && SANTAS_HELPER_AUTOBUFF)
+		{
+			startScriptTimer("SantaBlessings", 15000);
+			final long currentTime = System.currentTimeMillis();
+			for (Npc santaHelper1 : _santaHelpers)
+			{
+				World.forEachVisibleObject(santaHelper1, Player.class, plb ->
+				{
+					if ((plb.getLevel() >= 20) && !plb.isFlyingMounted())
+					{
+						if (_blessedPlayers.containsKey(plb.getAccountName()))
+						{
+							final long elapsedTimeSinceLastBlessed = currentTime - _blessedPlayers.get(plb.getAccountName());
+							if (elapsedTimeSinceLastBlessed < MIN_TIME_BETWEEN_2_BLESSINGS)
+							{
+								return;
+							}
+						}
+						else
+						{
+							final long time = player.getVariables().getLong("LAST_SANTA_BLESSING", 0);
+							if ((currentTime - time) < MIN_TIME_BETWEEN_2_BLESSINGS)
+							{
+								_blessedPlayers.put(plb.getAccountName(), time);
+								return;
+							}
+						}
+						
+						for (Npc santaHelper : _santaHelpers)
+						{
+							World.forEachVisibleObject(santaHelper, Player.class, playerx ->
+							{
+								if (playerx.getPlayerClass().isMage())
+								{
+									for (int buffId : SANTA_MAGE_BUFFS)
+									{
+										if (!playerx.getEffectList().isAffectedBySkill(buffId))
+										{
+											playerx.broadcastSkillPacket(new MagicSkillUse(santaHelper, playerx, buffId, 1, 2000, 1), playerx);
+											SkillData.getInstance().getSkill(buffId, 1).applyEffects(playerx, playerx);
+											_blessedPlayers.put(playerx.getAccountName(), currentTime);
+											playerx.getVariables().set("LAST_SANTA_BLESSING", currentTime);
+										}
+									}
+								}
+								else
+								{
+									for (int buffId : SANTA_FIGHTER_BUFFS)
+									{
+										if (!playerx.getEffectList().isAffectedBySkill(buffId))
+										{
+											playerx.broadcastSkillPacket(new MagicSkillUse(santaHelper, playerx, buffId, 1, 2000, 1), playerx);
+											SkillData.getInstance().getSkill(buffId, 1).applyEffects(playerx, playerx);
+											_blessedPlayers.put(playerx.getAccountName(), currentTime);
+											playerx.getVariables().set("LAST_SANTA_BLESSING", currentTime);
+										}
+									}
+								}
+							});
+						}
+					}
+				});
+			}
+		}
+		else if (event.equalsIgnoreCase("SpecialTreeHeal"))
+		{
+			startScriptTimer("SpecialTreeHeal", 9000);
+			for (Npc tree : _specialTrees)
+			{
+				World.forEachVisibleObject(tree, Player.class, playerr ->
+				{
+					final int xxMin = tree.getX() - 60;
+					final int yyMin = tree.getY() - 60;
+					final int xxMax = tree.getX() + 60;
+					final int yyMax = tree.getY() + 60;
+					final int playerX = playerr.getX();
+					final int playerY = playerr.getY();
+					
+					if ((playerX > xxMin) && (playerX < xxMax) && (playerY > yyMin) && (playerY < yyMax))
+					{
+						SkillData.getInstance().getSkill(2139, 1).applyEffects(tree, playerr);
+					}
+				});
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It adds the spawned {@code Npc} to the internal list of special trees.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		_specialTrees.add(npc);
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} sees a specific skill used by a {@code Player}.<br>
+	 * This method checks if the skill ID falls within a specific range.<br>
+	 * If it does, it broadcasts a special packet and applies corresponding effects.
+	 * @param npc The {@code Npc} that detects the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object being used.
+	 * @param targets A list of {@code WorldObject} entities targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
+	@Override
+	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
+	{
+		if (_isWaitingForPlayerSkill && (skill.getId() > 21013) && (skill.getId() < 21017))
+		{
+			final int skillId = skill.getId();
+			caster.broadcastSkillPacket(new MagicSkillUse(caster, caster, 23019, skillId - 21013, 3000, 1), caster);
+			SkillData.getInstance().getSkill(23019, skillId - 21013).applyEffects(caster, caster);
+		}
+	}
+	
+	/**
+	 * This method handles the logic after a player finishes using a skill on an {@code Npc}.<br>
+	 * It specifically checks for rock-paper-scissors interactions with Turkey.<br>
+	 * The method determines winners, applies effects, and triggers quest rewards or NPC dialogue.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
+	@Override
+	public void onSpellFinished(Npc npc, Player player, Skill skill)
+	{
+		// Turkey's choices are Scissors for Level 1, Rock for Level 2, and Paper for Level 3.
+		if (skill.getId() == 6100)
+		{
+			_isWaitingForPlayerSkill = false;
+			for (Player pl : World.getVisibleObjectsInRange(npc, Player.class, 600))
+			{
+				// Level 1 is Scissors, Level 2 is Rock, and Level 3 is Paper.
+				if (!pl.isAffectedBySkill(23019))
+				{
+					continue;
+				}
+				
+				final int result = pl.getEffectList().getBuffInfoBySkillId(23019).getSkill().getLevel() - skill.getLevel();
+				
+				switch (result)
+				{
+					case 0:
+					{
+						// Oh. I'm bored.
+						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[15]));
+						break;
+					}
+					case -1:
+					case 2:
+					{
+						// Now!! Those of you who lost, go away!
+						// What a bunch of losers.
+						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[6 + getRandom(2)]));
+						pl.broadcastSkillPacket(new MagicSkillUse(pl, pl, 23023, 1, 3000, 1), pl);
+						pl.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, 23022);
+						break;
+					}
+					case 1:
+					case -2:
+					{
+						final int level = (pl.isAffectedBySkill(23022) ? (pl.getEffectList().getBuffInfoBySkillId(23022).getSkill().getLevel() + 1) : 1);
+						pl.broadcastSkillPacket(new MagicSkillUse(pl, pl, 23022, level, 3000, 1), pl);
+						SkillData.getInstance().getSkill(23022, level).applyEffects(pl, pl);
+						
+						switch (level)
+						{
+							case 1:
+							case 2:
+							{
+								// Ah, okay...
+								// Agh!! I wasn't going to do that!
+								// You're cursed!! Oh.. What?
+								// Have you done nothing but rock-paper-scissors??
+								npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[10 + getRandom(4)]));
+								break;
+							}
+							case 3:
+							{
+								SkillData.getInstance().getSkill(23018, 1).applyEffects(pl, pl);
+								
+								// Stop it, no more... I did it because I was too lonely...
+								npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[13]));
+								break;
+							}
+							case 4:
+							{
+								World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.YOU_HAVE_DEFEATED_THOMAS_D_TURKEY_AND_RESCUED_SANTA));
+								
+								// I have to release Santa... How infuriating!!!
+								// I hate happy Merry Christmas!!!
+								npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NPC_STRINGS[14 + getRandom(2)]));
+								
+								startScriptTimer("SantaSpawn", 120000);
+								final Npc holidaySled = addSpawn(HOLIDAY_SLED_ID, 117935, -126003, -2585, 54625, false, 12000);
+								
+								// Message from Santa Claus: Many blessings to $s1, who saved me~
+								final int objectId = holidaySled.getObjectId();
+								final int holidaySledId = holidaySled.getId();
+								final NpcSay santaSaved = new NpcSay(objectId, ChatType.NPC_SHOUT, holidaySledId, NPC_STRINGS[28]);
+								santaSaved.addStringParameter(pl.getName());
+								holidaySled.broadcastPacket(santaSaved);
+								
+								// Oh ho ho.... Merry Christmas!!
+								holidaySled.broadcastPacket(new NpcSay(objectId, ChatType.NPC_GENERAL, holidaySledId, NPC_STRINGS[17]));
+								
+								if (getRandom(100) > 90)
+								{
+									_isJackPot = true;
+									pl.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_JACKPOT, 1, pl, true);
+								}
+								else
+								{
+									pl.addItem(ItemProcessType.REWARD, BR_XMAS_PRESENT_NORMAL, 1, pl, true);
+								}
+								
+								startScriptTimer("SLED_ANIMATION", 7000, holidaySled);
+								npc.decayMe();
+								_isSantaFree = true;
+								break;
+							}
+						}
+						break;
+					}
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Determines the dialogue to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks the unique ID of the {@code Npc} to decide which HTML file to return.<br>
+	 * It returns {@code null} if no specific dialogue is assigned.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} containing the path to the HTML file, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -773,6 +838,11 @@ public class SavingSanta extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Removes all active Santa helpers from the world.<br>
+	 * Deletes all special trees associated with the event.<br>
+	 * Calls the superclass {@code unload()} method to finish cleanup.
+	 */
 	@Override
 	public void unload()
 	{
@@ -789,6 +859,13 @@ public class SavingSanta extends LongTimeEvent
 		super.unload();
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It handles specific dialogue for certain NPCs like Thomas D. Turkey.
+	 * @param npc The {@code Npc} that has been entered by the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon Indicates if the action was triggered by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -800,6 +877,11 @@ public class SavingSanta extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code SavingSanta}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SavingSanta();

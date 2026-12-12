@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class holds the event data triggered when a {@code Player} creates a new {@code Clan}.<br>
+ * It provides access to the relevant actors and information involved in the clan creation process.
  * @author UnAfraid
  */
 public class OnPlayerClanCreate implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerClanCreate implements IBaseEvent
 	private final Player _player;
 	private final Clan _clan;
 	
+	/**
+	 * This event is triggered when a {@code Player} creates a new {@code Clan}.<br>
+	 * It stores the details of both the actor and the newly created group.
+	 * @param player The {@code Player} who performed the action.
+	 * @param clan The {@code Clan} that was just created.
+	 */
 	public OnPlayerClanCreate(Player player, Clan clan)
 	{
 		_player = player;
 		_clan = clan;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this event.<br>
+	 * This method returns the clan that was created by the player.
+	 * @return the {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant representing the clan creation action.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of Witchcraft (229)
+ */
 public class Q00229_TestOfWitchcraft extends Quest
 {
 	// NPCs
@@ -94,7 +97,6 @@ public class Q00229_TestOfWitchcraft extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_WITCHCRAFT = 3307;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	// Misc
 	private static boolean _drevanulPrinceZeruel = false;
@@ -124,35 +126,44 @@ public class Q00229_TestOfWitchcraft extends Quest
 		{
 			case "30630-08.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ORIM_DIAGRAM, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30630-08a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30630-14.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, AKLANTOTH_GEM_1, AKLANTOTH_GEM_2, AKLANTOTH_GEM_3, AKLANTOTH_GEM_4, AKLANTOTH_GEM_5, AKLANTOTH_GEM_6, ALEXANDRIA_BOOK))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				st.unset("gem456");
-				takeItems(player, AKLANTOTH_GEM_1, 1);
-				takeItems(player, AKLANTOTH_GEM_2, 1);
-				takeItems(player, AKLANTOTH_GEM_3, 1);
-				takeItems(player, AKLANTOTH_GEM_4, 1);
-				takeItems(player, AKLANTOTH_GEM_5, 1);
-				takeItems(player, AKLANTOTH_GEM_6, 1);
-				takeItems(player, ALEXANDRIA_BOOK, 1);
+				takeItems(player, AKLANTOTH_GEM_1, -1);
+				takeItems(player, AKLANTOTH_GEM_2, -1);
+				takeItems(player, AKLANTOTH_GEM_3, -1);
+				takeItems(player, AKLANTOTH_GEM_4, -1);
+				takeItems(player, AKLANTOTH_GEM_5, -1);
+				takeItems(player, AKLANTOTH_GEM_6, -1);
+				takeItems(player, ALEXANDRIA_BOOK, -1);
 				giveItems(player, BRIMSTONE_1, 1);
 				addSpawn(DREVANUL_PRINCE_ZERUEL, 70381, 109638, -3726, 0, false, 120000);
 				break;
 			}
 			case "30630-16.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, BRIMSTONE_1))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, BRIMSTONE_1, 1);
+				takeItems(player, BRIMSTONE_1, -1);
 				giveItems(player, ORIM_INSTRUCTIONS, 1);
 				giveItems(player, ORIM_LETTER_1, 1);
 				giveItems(player, ORIM_LETTER_2, 1);
@@ -160,34 +171,49 @@ public class Q00229_TestOfWitchcraft extends Quest
 			}
 			case "30630-22.htm":
 			{
-				takeItems(player, IKER_AMULET, 1);
-				takeItems(player, ORIM_INSTRUCTIONS, 1);
-				takeItems(player, PURGATORY_KEY, 1);
+				if (!st.isStarted() || !hasQuestItems(player, IKER_AMULET, ORIM_INSTRUCTIONS, PURGATORY_KEY, SWORD_OF_BINDING, ZERUEL_BIND_CRYSTAL))
+				{
+					break;
+				}
+				
+				takeItems(player, IKER_AMULET, -1);
+				takeItems(player, ORIM_INSTRUCTIONS, -1);
+				takeItems(player, PURGATORY_KEY, -1);
 				takeItems(player, SWORD_OF_BINDING, 1);
-				takeItems(player, ZERUEL_BIND_CRYSTAL, 1);
+				takeItems(player, ZERUEL_BIND_CRYSTAL, -1);
 				giveItems(player, MARK_OF_WITCHCRAFT, 1);
-				addExpAndSp(player, 139796, 40000);
+				addExpAndSp(player, 50000, 6400);
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 				st.exitQuest(false, true);
 				break;
 			}
 			case "30098-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, ORIM_DIAGRAM))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				st.set("gem456", "1");
-				takeItems(player, ORIM_DIAGRAM, 1);
+				takeItems(player, ORIM_DIAGRAM, -1);
 				giveItems(player, ALEXANDRIA_BOOK, 1);
 				break;
 			}
 			case "30110-03.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, IKER_LIST))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, IKER_LIST, 1);
 				break;
 			}
 			case "30110-08.htm":
 			{
-				takeItems(player, ORIM_LETTER_2, 1);
+				takeItems(player, ORIM_LETTER_2, -1);
 				giveItems(player, IKER_AMULET, 1);
 				giveItems(player, SOULTRAP_CRYSTAL, 1);
 				if (hasQuestItems(player, SWORD_OF_BINDING))
@@ -215,12 +241,22 @@ public class Q00229_TestOfWitchcraft extends Quest
 			}
 			case "30063-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, LARA_MEMO))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, LARA_MEMO, 1);
 				break;
 			}
 			case "30314-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, NESTLE_MEMO))
+				{
+					break;
+				}
+				
 				st.set("gem456", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, NESTLE_MEMO, 1);
@@ -228,21 +264,36 @@ public class Q00229_TestOfWitchcraft extends Quest
 			}
 			case "30435-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, NESTLE_MEMO))
+				{
+					break;
+				}
+				
 				st.set("gem456", "3");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, NESTLE_MEMO, 1);
+				takeItems(player, NESTLE_MEMO, -1);
 				giveItems(player, LEOPOLD_JOURNAL, 1);
 				break;
 			}
 			case "30417-03.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ORIM_LETTER_1))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, ORIM_LETTER_1, 1);
+				takeItems(player, ORIM_LETTER_1, -1);
 				giveItems(player, SIR_VASPER_LETTER, 1);
 				break;
 			}
 			case "30633-02.htm":
 			{
+				if (!st.isCond(8) || hasQuestItems(player, BRIMSTONE_2))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				giveItems(player, BRIMSTONE_2, 1);
 				if (!_drevanulPrinceZeruel)
@@ -251,24 +302,32 @@ public class Q00229_TestOfWitchcraft extends Quest
 					_drevanulPrinceZeruel = true;
 					
 					// Resets Drevanul Prince Zeruel
-					startQuestTimer("zeruel_cleanup", 300000, null, player, false);
+					startScriptTimer("zeruel_cleanup", 300000, player, false);
 				}
 				break;
-			}
-			case "zeruel_despawn":
-			{
-				npc.abortAttack();
-				npc.decayMe();
-				return null;
-			}
-			case "zeruel_cleanup":
-			{
-				_drevanulPrinceZeruel = false;
-				return null;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "zeruel_despawn":
+			{
+				npc.abortAttack();
+				npc.decayMe();
+				break;
+			}
+			case "zeruel_cleanup":
+			{
+				_drevanulPrinceZeruel = false;
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -389,7 +448,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 							else
 							{
 								htmltext = "30110-05.htm";
-								takeItems(player, IKER_LIST, 1);
+								takeItems(player, IKER_LIST, -1);
 								takeItems(player, DIRE_WYRM_FANG, -1);
 								takeItems(player, EN_GOLEM_HEARTSTONE, -1);
 								takeItems(player, LETO_LIZARDMAN_CHARM, -1);
@@ -497,7 +556,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 						else if (hasQuestItems(player, VADIN_SANCTIONS))
 						{
 							htmltext = "30417-05.htm";
-							takeItems(player, VADIN_SANCTIONS, 1);
+							takeItems(player, VADIN_SANCTIONS, -1);
 							giveItems(player, SWORD_OF_BINDING, 1);
 							
 							if (hasQuestItems(player, SOULTRAP_CRYSTAL))
@@ -525,7 +584,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 						{
 							htmltext = "30188-01.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							takeItems(player, SIR_VASPER_LETTER, 1);
+							takeItems(player, SIR_VASPER_LETTER, -1);
 							giveItems(player, VADIN_CRUCIFIX, 1);
 						}
 						else if (hasQuestItems(player, VADIN_CRUCIFIX))
@@ -569,7 +628,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 								_drevanulPrinceZeruel = true;
 								
 								// Resets Drevanul Prince Zeruel
-								startQuestTimer("zeruel_cleanup", 300000, null, player, false);
+								startScriptTimer("zeruel_cleanup", 300000, player, false);
 							}
 						}
 						else if (cond == 10)
@@ -629,7 +688,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 					npc.setScriptValue(1);
 					npc.broadcastSay(ChatType.GENERAL, "I'll take your lives later!!");
 					
-					startQuestTimer("zeruel_despawn", 1000, npc, attacker, false);
+					startScriptTimer("zeruel_despawn", 1000, npc, attacker, false);
 				}
 				else if (st.isCond(9) && _drevanulPrinceZeruel)
 				{
@@ -716,7 +775,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 			{
 				if (hasQuestItems(player, LARA_MEMO))
 				{
-					takeItems(player, LARA_MEMO, 1);
+					takeItems(player, LARA_MEMO, -1);
 					giveItems(player, AKLANTOTH_GEM_3, 1);
 					
 					if (hasQuestItems(player, AKLANTOTH_GEM_1, AKLANTOTH_GEM_2) && (st.getInt("gem456") == 6))
@@ -748,7 +807,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 				else if (gem456 == 5)
 				{
 					st.set("gem456", "6");
-					takeItems(player, LEOPOLD_JOURNAL, 1);
+					takeItems(player, LEOPOLD_JOURNAL, -1);
 					giveItems(player, AKLANTOTH_GEM_6, 1);
 					
 					if (hasQuestItems(player, AKLANTOTH_GEM_1, AKLANTOTH_GEM_2, AKLANTOTH_GEM_3))
@@ -780,14 +839,14 @@ public class Q00229_TestOfWitchcraft extends Quest
 					{
 						st.setCond(10);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						takeItems(player, BRIMSTONE_2, 1);
-						takeItems(player, SOULTRAP_CRYSTAL, 1);
+						takeItems(player, BRIMSTONE_2, -1);
+						takeItems(player, SOULTRAP_CRYSTAL, -1);
 						giveItems(player, PURGATORY_KEY, 1);
 						giveItems(player, ZERUEL_BIND_CRYSTAL, 1);
 						npc.broadcastSay(ChatType.GENERAL, "No! I haven't completely finished the command for destruction and slaughter yet!!!");
 					}
 					
-					cancelQuestTimer("zeruel_cleanup", null, player);
+					cancelScriptTimer("zeruel_cleanup", player);
 					_drevanulPrinceZeruel = false;
 				}
 				break;

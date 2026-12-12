@@ -30,17 +30,32 @@ import org.l2jmobius.gameserver.mechanics.conditions.ICondition;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class checks if a {@code Creature} belongs to a specific {@code CategoryType}.<br>
+ * It is used to verify entity categories within the game's condition system.
  * @author Sdw, Mobius
  */
 public class CategoryTypeCondition implements ICondition
 {
 	private final Set<CategoryType> _categoryTypes = EnumSet.noneOf(CategoryType.class);
 	
+	/**
+	 * Creates a new {@code CategoryTypeCondition} using the provided statistics.<br>
+	 * This constructor populates the allowed categories from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the category data.
+	 */
 	public CategoryTypeCondition(StatSet params)
 	{
 		_categoryTypes.addAll(params.getEnumList("category", CategoryType.class));
 	}
 	
+	/**
+	 * Checks if the {@code creature} belongs to any of the required categories.<br>
+	 * This method returns {@code true} if a match is found.<br>
+	 * It returns {@code false} otherwise.
+	 * @param creature The {@code Creature} being checked.
+	 * @param target The {@code WorldObject} associated with the check.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean test(Creature creature, WorldObject target)
 	{

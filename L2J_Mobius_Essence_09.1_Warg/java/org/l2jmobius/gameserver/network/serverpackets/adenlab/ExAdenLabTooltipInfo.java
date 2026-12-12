@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides tooltip information for the {@code ExAdenLab} content.<br>
+ * It contains data used to display descriptive text or details to the client.
  * @author SaltyMike
  */
 public class ExAdenLabTooltipInfo extends ServerPacket
 {
 	private final Map<Integer, Integer> _pkAdenLabBossTooltip = new LinkedHashMap<>();
 	
+	/**
+	 * Creates a new {@code ExAdenLabTooltipInfo} object.<br>
+	 * This constructor populates the internal tooltip map with provided data.
+	 * @param bossTooltips A {@code Map<Integer, Integer>} containing the boss tooltip information.
+	 */
 	public ExAdenLabTooltipInfo(Map<Integer, Integer> bossTooltips)
 	{
 		_pkAdenLabBossTooltip.putAll(bossTooltips);

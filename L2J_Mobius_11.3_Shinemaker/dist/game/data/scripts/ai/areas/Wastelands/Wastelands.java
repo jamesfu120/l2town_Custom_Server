@@ -16,7 +16,6 @@
  */
 package ai.areas.Wastelands;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -35,9 +34,11 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Wastelands AI.
+ * Handles the artificial intelligence logic for entities within the Wastelands area.<br>
+ * This {@code Script} manages specific behaviors and interactions for NPCs in this region.
  * @author St3eT
  */
 public class Wastelands extends Script
@@ -77,6 +78,10 @@ public class Wastelands extends Script
 		new Location(-36131, 191574, -3632),
 	};
 	
+	/**
+	 * Initializes the {@code Wastelands} script.<br>
+	 * This constructor registers specific NPC IDs for spawning and interaction events.
+	 */
 	private Wastelands()
 	{
 		addKillId(REGENERATED_POSLOF, SAKUM);
@@ -84,12 +89,48 @@ public class Wastelands extends Script
 		addCreatureSeeId(JOEL, SCHUAZEN, COMMANDO, COMMANDO_CAPTAIN);
 	}
 	
+	/**
+	 * Handles specific script events for NPCs in the Wastelands area.<br>
+	 * This method processes attack behaviors based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if ((npc == null) || !npc.isSpawned())
 		{
 			return null;
+		}
+		
+		switch (event)
+		{
+			case "START_ATTACK":
+			{
+				startAttack(npc);
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events for NPCs in the Wastelands area.<br>
+	 * This method processes social actions and attack behaviors based on the event type.
+	 * @param event The name of the timer event to trigger.
+	 * @param params The {@code StatSet} parameters of the timer.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if ((npc == null) || !npc.isSpawned())
+		{
+			return;
 		}
 		
 		switch (event)
@@ -102,7 +143,7 @@ public class Wastelands extends Script
 				{
 					if (guard.getId() == GUARD)
 					{
-						startQuestTimer("SOCIAL_ACTION", getRandom(2500, 3500), guard, null);
+						startScriptTimer("SOCIAL_ACTION", getRandom(2500, 3500), guard);
 					}
 				});
 				break;
@@ -114,85 +155,50 @@ public class Wastelands extends Script
 			}
 			case "START_ATTACK":
 			{
-				final Attackable guard = npc.asAttackable();
-				final int attackId;
-				
-				switch (guard.getId())
+				startAttack(npc);
+				break;
+			}
+			case "COMMANDER_ATTACK":
+			{
+				final Attackable sakum = params.getObject("sakum", Attackable.class);
+				if (sakum.isSpawned() && !sakum.isDead() && npc.isSpawned() && !npc.isDead())
 				{
-					case JOEL:
+					if (params.getBoolean("captain", false))
 					{
-						attackId = REGENERATED_KANILOV;
-						break;
+						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_DARE_YOU_ATTACK);
 					}
-					case SCHUAZEN:
-					{
-						attackId = REGENERATED_POSLOF;
-						break;
-					}
-					case COMMANDO:
-					case COMMANDO_CAPTAIN:
-					{
-						attackId = SAKUM;
-						break;
-					}
-					default:
-					{
-						attackId = 0;
-						break;
-					}
-				}
-				
-				if (attackId > 0)
-				{
-					final Monster monster = World.getFirstVisibleObjectInRange(guard, Monster.class, 1000, obj -> obj.getId() == attackId);
 					
-					if (monster != null)
-					{
-						World.forEachVisibleObjectInRange(guard, Npc.class, 1000, chars ->
-						{
-							if (chars.getId() == attackId)
-							{
-								addAttackDesire(guard, chars);
-								return;
-							}
-						});
-						
-						if ((guard.getId() != COMMANDO) && (guard.getId() != COMMANDO_CAPTAIN))
-						{
-							guard.setInvul(true);
-						}
-						
-						if (guard.getId() == SCHUAZEN)
-						{
-							final FriendlyNpc decoGuard = World.getFirstVisibleObjectInRange(guard, FriendlyNpc.class, 500, obj -> obj.getId() == DECO_GUARD2);
-							
-							if (decoGuard != null)
-							{
-								decoGuard.setInvul(true);
-							}
-						}
-					}
-					else
-					{
-						startQuestTimer("START_ATTACK", 5000, guard, null);
-					}
+					npc.reduceCurrentHp(1, sakum, null); // TODO: Find better way for attack
+					sakum.reduceCurrentHp(1, npc, null);
+					notifyEvent("START_ATTACK", npc, null);
 				}
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * It starts a quest timer if the {@code Npc} is not currently in an attack intention.
+	 * @param npc The {@code Npc} that spotted the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		if (creature.isPlayer() && (npc.getAI().getIntention() != Intention.ATTACK))
 		{
-			startQuestTimer("START_ATTACK", 250, npc, null);
+			startScriptTimer("START_ATTACK", 250, npc);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is spawned into the world.<br>
+	 * This method performs specific actions based on the NPC's unique ID.<br>
+	 * It manages animations, quest timers, and special spawn events.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -200,7 +206,7 @@ public class Wastelands extends Script
 		{
 			case COMMANDER:
 			{
-				startQuestTimer("SOCIAL_SHOW", 13000, npc, null, true);
+				startScriptTimer("SOCIAL_SHOW", 13000, npc, true);
 				npc.setRandomAnimation(false);
 				break;
 			}
@@ -212,12 +218,13 @@ public class Wastelands extends Script
 				
 				if (guard != null)
 				{
-					if (guard.getId() == SCHUAZEN)
+					final int currentGuardId = guard.getId();
+					if (currentGuardId == SCHUAZEN)
 					{
 						addSpawn(DECO_GUARD2, GUARD_POSLOF_LOC);
 					}
 					
-					guard.broadcastSay(ChatType.NPC_GENERAL, guard.getId() == JOEL ? NpcStringId.AH_REGENERATOR_POSLOF_APPEARED_AGAIN : NpcStringId.AH_REGENERATOR_KANILOV_APPEARED_AGAIN);
+					guard.broadcastSay(ChatType.NPC_GENERAL, currentGuardId == JOEL ? NpcStringId.AH_REGENERATOR_POSLOF_APPEARED_AGAIN : NpcStringId.AH_REGENERATOR_KANILOV_APPEARED_AGAIN);
 					notifyEvent("START_ATTACK", guard, null);
 				}
 				break;
@@ -236,31 +243,50 @@ public class Wastelands extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles specific logic for removing nearby guards based on the NPC type.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == REGENERATED_POSLOF)
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
-			World.forEachVisibleObjectInRange(npc, Attackable.class, 1000, guard ->
+			case REGENERATED_POSLOF:
 			{
-				if ((guard.getId() == DECO_GUARD2))
+				World.forEachVisibleObjectInRange(npc, Attackable.class, 1000, guard ->
 				{
-					guard.deleteMe();
-				}
-			});
-		}
-		else if (npc.getId() == SAKUM)
-		{
-			World.forEachVisibleObjectInRange(npc, Attackable.class, 1000, guard ->
+					if ((guard.getId() == DECO_GUARD2))
+					{
+						guard.deleteMe();
+					}
+				});
+				break;
+			}
+			case SAKUM:
 			{
-				if ((guard.getId() == COMMANDO) || (guard.getId() == COMMANDO_CAPTAIN))
+				World.forEachVisibleObjectInRange(npc, Attackable.class, 1000, guard ->
 				{
-					guard.deleteMe();
-				}
-			});
+					final int guardId = guard.getId();
+					if ((guardId == COMMANDO) || (guardId == COMMANDO_CAPTAIN))
+					{
+						guard.deleteMe();
+					}
+				});
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature dies.<br>
+	 * This method checks for nearby {@code SAKUM} objects to manage them.
+	 * @param event The {@code OnCreatureDeath} event containing the target.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(COMMANDO)
@@ -277,6 +303,85 @@ public class Wastelands extends Script
 		}
 	}
 	
+	/**
+	 * Makes the guard attack its regenerated monster or the commandos of Sakum.<br>
+	 * When the monster is not visible yet, the attack is tried again after 5 seconds.
+	 * @param npc The guard {@code Npc} that starts the attack.
+	 */
+	private void startAttack(Npc npc)
+	{
+		final Attackable guard = npc.asAttackable();
+		final int attackId;
+		
+		final int guardId = guard.getId();
+		switch (guardId)
+		{
+			case JOEL:
+			{
+				attackId = REGENERATED_KANILOV;
+				break;
+			}
+			case SCHUAZEN:
+			{
+				attackId = REGENERATED_POSLOF;
+				break;
+			}
+			case COMMANDO:
+			case COMMANDO_CAPTAIN:
+			{
+				attackId = SAKUM;
+				break;
+			}
+			default:
+			{
+				attackId = 0;
+				break;
+			}
+		}
+		
+		if (attackId > 0)
+		{
+			final Monster monster = World.getFirstVisibleObjectInRange(guard, Monster.class, 1000, obj -> obj.getId() == attackId);
+			
+			if (monster != null)
+			{
+				World.forEachVisibleObjectInRange(guard, Npc.class, 1000, chars ->
+				{
+					if (chars.getId() == attackId)
+					{
+						addAttackDesire(guard, chars);
+						return;
+					}
+				});
+				
+				if ((guardId != COMMANDO) && (guardId != COMMANDO_CAPTAIN))
+				{
+					guard.setInvul(true);
+				}
+				
+				if (guardId == SCHUAZEN)
+				{
+					final FriendlyNpc decoGuard = World.getFirstVisibleObjectInRange(guard, FriendlyNpc.class, 500, obj -> obj.getId() == DECO_GUARD2);
+					
+					if (decoGuard != null)
+					{
+						decoGuard.setInvul(true);
+					}
+				}
+			}
+			else
+			{
+				startScriptTimer("START_ATTACK", 5000, guard);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the spawning logic for commando units based on the {@code sakum} state.<br>
+	 * It updates the {@code GUARD_COUNT} variable and spawns new enemies when it reaches zero.<br>
+	 * This method also manages the transition between standard commandos and captains.
+	 * @param sakum The {@code Attackable} entity being managed.
+	 */
 	private void manageCommando(Attackable sakum)
 	{
 		int guardCount = sakum.getVariables().getInt("GUARD_COUNT", 0);
@@ -288,37 +393,23 @@ public class Wastelands extends Script
 			{
 				sakum.getVariables().set("GUARD_COUNT", COMMANDO_CAPTAIN_SAKUM_LOC.length);
 				sakum.getVariables().set("GUARD_CAPTAIN", false);
+				final StatSet captainParams = new StatSet();
+				captainParams.set("sakum", sakum);
+				captainParams.set("captain", true);
 				for (Location loc : COMMANDO_CAPTAIN_SAKUM_LOC)
 				{
-					final Attackable commander = addSpawn(COMMANDO_CAPTAIN, loc).asAttackable();
-					ThreadPool.schedule(() ->
-					{
-						if (sakum.isSpawned() && !sakum.isDead() && commander.isSpawned() && !commander.isDead())
-						{
-							commander.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_DARE_YOU_ATTACK);
-							commander.reduceCurrentHp(1, sakum, null); // TODO: Find better way for attack
-							sakum.reduceCurrentHp(1, commander, null);
-							notifyEvent("START_ATTACK", commander, null);
-						}
-					}, 1500);
+					startScriptTimer("COMMANDER_ATTACK", captainParams, 1500, addSpawn(COMMANDO_CAPTAIN, loc).asAttackable());
 				}
 			}
 			else
 			{
 				sakum.getVariables().set("GUARD_COUNT", COMMANDO_SAKUM_LOC.length);
 				sakum.getVariables().set("GUARD_CAPTAIN", true);
+				final StatSet commandoParams = new StatSet();
+				commandoParams.set("sakum", sakum);
 				for (Location loc : COMMANDO_SAKUM_LOC)
 				{
-					final Attackable commander = addSpawn(COMMANDO, loc).asAttackable();
-					ThreadPool.schedule(() ->
-					{
-						if (sakum.isSpawned() && !sakum.isDead() && commander.isSpawned() && !commander.isDead())
-						{
-							commander.reduceCurrentHp(1, sakum, null); // TODO: Find better way for attack
-							sakum.reduceCurrentHp(1, commander, null);
-							notifyEvent("START_ATTACK", commander, null);
-						}
-					}, 1500);
+					startScriptTimer("COMMANDER_ATTACK", commandoParams, 1500, addSpawn(COMMANDO, loc).asAttackable());
 				}
 			}
 		}
@@ -328,6 +419,11 @@ public class Wastelands extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Wastelands} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Wastelands();

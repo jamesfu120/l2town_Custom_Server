@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when the status of an {@code Instance} changes.<br>
+ * It holds the necessary data for systems to react to these state transitions.
  * @author malyelfik
  */
 public class OnInstanceStatusChange implements IBaseEvent
@@ -28,22 +30,43 @@ public class OnInstanceStatusChange implements IBaseEvent
 	private final Instance _world;
 	private final int _status;
 	
+	/**
+	 * Creates a new {@code OnInstanceStatusChange} event.<br>
+	 * This method initializes the event with a specific instance and its new status.
+	 * @param world The {@code Instance} that experienced the status change.
+	 * @param status The new status value of the instance.
+	 */
 	public OnInstanceStatusChange(Instance world, int status)
 	{
 		_world = world;
 		_status = status;
 	}
 	
+	/**
+	 * Retrieves the {@code Instance} associated with this event.<br>
+	 * This method returns the world where the status change occurred.
+	 * @return the {@code Instance} object representing the world.
+	 */
 	public Instance getWorld()
 	{
 		return _world;
 	}
 	
+	/**
+	 * Retrieves the current status of the instance.<br>
+	 * This value represents the state change recorded in this event.
+	 * @return The integer status code.
+	 */
 	public int getStatus()
 	{
 		return _status;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the instance status change.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

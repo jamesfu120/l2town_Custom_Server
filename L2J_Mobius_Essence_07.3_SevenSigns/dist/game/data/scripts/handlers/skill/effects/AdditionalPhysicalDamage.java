@@ -28,18 +28,36 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of extra physical damage to a target.<br>
+ * It extends {@code PhysicalDamage} to provide specific logic for additional hit values.
  * @author Geremy
  */
 public class AdditionalPhysicalDamage extends PhysicalDamage
 {
 	private final int _chance;
 	
+	/**
+	 * Creates a new instance of {@code AdditionalPhysicalDamage}.<br>
+	 * This constructor initializes the damage using values from a {@code StatSet}.<br>
+	 * It sets the chance to the value defined in the parameters.<br>
+	 * If no chance is provided, it defaults to {@code 100}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public AdditionalPhysicalDamage(StatSet params)
 	{
 		super(params);
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Applies an instant physical damage effect to a target.<br>
+	 * This method checks for specific conditions before applying the damage.<br>
+	 * It uses a random chance based on the internal configuration.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -1506,9 +1506,9 @@
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<DERANGEMENT>50</DERANGEMENT>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<CONFUSION>50</CONFUSION>
+				<STUPOR>50</STUPOR>
 			</effect>
 		</effects>
 	</skill>

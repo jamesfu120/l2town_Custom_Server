@@ -24,15 +24,15 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Obtaining Ferin's Trust (00790)
+ * Obtaining Ferin's Trust (790)
  * @URL https://l2wiki.com/Obtaining_Ferin%27s_Trust
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00790_ObtainingFerinsTrust extends Quest
 {
@@ -103,19 +103,34 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 			}
 			case "34055-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34055-09.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				giveItems(player, MARK_OF_TRUST_LOW_GRADE, 1);
-				qs.exitQuest(QuestType.REPEATABLE, true);
+				qs.exitQuest(QuestFinishType.REPEATABLE, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-10a.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) >= 200) && (getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) < 400))
 				{
 					giveAdena(player, 119773, true);
@@ -164,12 +179,17 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 				giveItems(player, ELEXIR_OF_LIFE_R, 5);
 				giveItems(player, ELEXIR_OF_MIND_R, 5);
 				giveItems(player, ELEXIR_OF_CP_R, 5);
-				qs.exitQuest(QuestType.REPEATABLE, true);
+				qs.exitQuest(QuestFinishType.REPEATABLE, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-10b.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) >= 200) && (getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) < 400))
 				{
 					giveAdena(player, 119773, true);
@@ -218,12 +238,17 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 				giveItems(player, ELEXIR_OF_LIFE_R, 5);
 				giveItems(player, ELEXIR_OF_MIND_R, 5);
 				giveItems(player, ELEXIR_OF_CP_R, 5);
-				qs.exitQuest(QuestType.REPEATABLE, true);
+				qs.exitQuest(QuestFinishType.REPEATABLE, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-10c.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) >= 200) && (getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) < 400))
 				{
 					addExpAndSp(player, 5932440000L, 14237820);
@@ -270,7 +295,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 					}
 				}
 				
-				qs.exitQuest(QuestType.REPEATABLE, true);
+				qs.exitQuest(QuestFinishType.REPEATABLE, true);
 				htmltext = event;
 				break;
 			}
@@ -358,7 +383,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 		if ((qs != null) && player.isInsideRadius3D(npc, PlayerConfig.ALT_PARTY_RANGE) && (getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) < 1000))
 		{
 			giveItems(player, MUTATAED_SPIRITS_SOUL, 1);
-			if (getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) == 200)
+			if (getQuestItemsCount(player, MUTATAED_SPIRITS_SOUL) >= 200)
 			{
 				qs.setCond(2, true);
 			}

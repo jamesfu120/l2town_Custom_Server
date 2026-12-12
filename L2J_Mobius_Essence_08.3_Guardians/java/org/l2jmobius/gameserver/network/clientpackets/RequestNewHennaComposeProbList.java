@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.NewHennaComposeProbList;
 
 /**
+ * This packet is sent by the client to request a list of probabilities for composing new henna.<br>
+ * It allows the server to provide the necessary data for the henna composition system.
  * @author Mobius
  */
 public class RequestNewHennaComposeProbList extends ClientPacket

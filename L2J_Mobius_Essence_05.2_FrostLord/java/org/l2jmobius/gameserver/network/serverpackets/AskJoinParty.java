@@ -25,14 +25,20 @@ import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to request permission to join a party.<br>
+ * It allows the server to handle group membership requests from players.
+ */
 public class AskJoinParty extends ServerPacket
 {
 	private final String _requestorName;
 	private final PartyDistributionType _partyDistributionType;
 	
 	/**
-	 * @param requestorName
-	 * @param partyDistributionType
+	 * Creates a new {@code AskJoinParty} packet.<br>
+	 * This packet is used to handle requests for joining a party.
+	 * @param requestorName The name of the player requesting to join.
+	 * @param partyDistributionType The type of distribution requested by the player.
 	 */
 	public AskJoinParty(String requestorName, PartyDistributionType partyDistributionType)
 	{

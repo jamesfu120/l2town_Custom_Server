@@ -25,15 +25,24 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.network.buffer.ReadBuffer;
 import org.l2jmobius.commons.network.packet.PacketHandler;
 import org.l2jmobius.commons.network.packet.ReadablePacket;
-import org.l2jmobius.commons.util.TraceUtil;
 
 /**
+ * This class handles the processing of incoming network packets from game clients.<br>
+ * It routes {@code ReadablePacket} objects to their corresponding logic based on the packet type.
  * @author Mobius
  */
 public class GamePacketHandler implements PacketHandler<GameClient>
 {
 	private static final Logger LOGGER = Logger.getLogger(GamePacketHandler.class.getName());
 	
+	/**
+	 * Processes an incoming network packet from a client.<br>
+	 * This method reads the packet ID and determines which {@code ReadablePacket} to create.<br>
+	 * It validates the packet against the current connection state of the {@code GameClient}.
+	 * @param buffer The {@code ReadBuffer} containing the raw data received from the network.
+	 * @param client The {@code GameClient} instance associated with this connection.
+	 * @return A new {@code ReadablePacket} instance or {@code null} if the packet is invalid.
+	 */
 	@Override
 	public ReadablePacket<GameClient> handle(ReadBuffer buffer, GameClient client)
 	{
@@ -45,8 +54,9 @@ public class GamePacketHandler implements PacketHandler<GameClient>
 		}
 		catch (Exception e)
 		{
-			LOGGER.warning("PacketHandler: Problem receiving packet id from " + client);
-			LOGGER.warning(TraceUtil.getStackTrace(e));
+			LOGGER.warning("GamePacketHandler: Problem receiving packet id from " + client);
+			// Usually a port scanner or bot that sent fewer than 3 bytes, no need to log the full stack trace.
+			// LOGGER.warning(TraceUtil.getStackTrace(e));
 			client.closeNow();
 			return null;
 		}

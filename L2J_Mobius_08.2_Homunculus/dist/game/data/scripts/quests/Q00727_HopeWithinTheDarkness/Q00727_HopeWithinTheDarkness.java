@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
@@ -81,6 +81,11 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			}
 			case "Warden-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -114,7 +119,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			{
 				player.setPkKills(Math.max(0, player.getPkKills() - 1));
 				giveItems(player, KNIGHT_EPALUETTE, 300);
-				qs.exitQuest(QuestType.REPEATABLE);
+				qs.exitQuest(QuestFinishType.REPEATABLE);
 				htmltext = "Warden-05.html";
 			}
 		}

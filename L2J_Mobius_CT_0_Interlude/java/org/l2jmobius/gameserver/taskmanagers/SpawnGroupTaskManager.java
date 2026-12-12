@@ -23,10 +23,12 @@ package org.l2jmobius.gameserver.taskmanagers;
 import java.util.Iterator;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
+import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
-import org.l2jmobius.gameserver.entity.spawns.SpawnGroupEntry;
 
 /**
  * Materializes pending spawn group replacements whose units were already reserved on death.<br>
@@ -36,7 +38,7 @@ import org.l2jmobius.gameserver.entity.spawns.SpawnGroupEntry;
 public class SpawnGroupTaskManager implements Runnable
 {
 	private static final Queue<PendingGroupSpawn> PENDING_SPAWNS = new ConcurrentLinkedQueue<>();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
 	protected SpawnGroupTaskManager()
 	{
@@ -46,34 +48,37 @@ public class SpawnGroupTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		if (!PENDING_SPAWNS.isEmpty())
+		try
 		{
-			final long currentTime = System.currentTimeMillis();
-			final Iterator<PendingGroupSpawn> iterator = PENDING_SPAWNS.iterator();
-			while (iterator.hasNext())
+			if (!PENDING_SPAWNS.isEmpty())
 			{
-				final PendingGroupSpawn pending = iterator.next();
-				if (currentTime > pending._time)
+				final long currentTime = System.currentTimeMillis();
+				final Iterator<PendingGroupSpawn> iterator = PENDING_SPAWNS.iterator();
+				while (iterator.hasNext())
 				{
-					iterator.remove();
-					pending._group.spawnUnits(pending._entry, 1);
+					final PendingGroupSpawn pending = iterator.next();
+					if (currentTime > pending._time)
+					{
+						iterator.remove();
+						pending._group.spawnUnits(pending._entry, 1, pending._instance);
+					}
 				}
 			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
-	public void add(SpawnGroup group, SpawnGroupEntry entry, long time)
+	public void add(SpawnGroup group, NpcSpawnTemplate entry, Instance instance, long time)
 	{
-		PENDING_SPAWNS.add(new PendingGroupSpawn(group, entry, time));
+		PENDING_SPAWNS.add(new PendingGroupSpawn(group, entry, instance, time));
 	}
 	
 	public void clear()
@@ -84,13 +89,15 @@ public class SpawnGroupTaskManager implements Runnable
 	private static class PendingGroupSpawn
 	{
 		final SpawnGroup _group;
-		final SpawnGroupEntry _entry;
+		final NpcSpawnTemplate _entry;
+		final Instance _instance;
 		final long _time;
 		
-		PendingGroupSpawn(SpawnGroup group, SpawnGroupEntry entry, long time)
+		PendingGroupSpawn(SpawnGroup group, NpcSpawnTemplate entry, Instance instance, long time)
 		{
 			_group = group;
 			_entry = entry;
+			_instance = instance;
 			_time = time;
 		}
 	}

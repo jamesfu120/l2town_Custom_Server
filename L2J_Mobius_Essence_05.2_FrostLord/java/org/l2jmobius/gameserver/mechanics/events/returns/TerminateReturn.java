@@ -17,12 +17,21 @@
 package org.l2jmobius.gameserver.mechanics.events.returns;
 
 /**
+ * This class represents an event that signals the termination of a return process.<br>
+ * It is used to stop ongoing return mechanics within the game engine.
  * @author UnAfraid
  */
 public class TerminateReturn extends AbstractEventReturn
 {
 	private final boolean _terminate;
 	
+	/**
+	 * Creates a new instance of {@code TerminateReturn}.<br>
+	 * This constructor initializes the termination settings for an event.
+	 * @param terminate Set to {@code true} if the process should be terminated.
+	 * @param override Set to {@code true} if this action should override existing ones.
+	 * @param abort Set to {@code true} if the action should trigger an immediate abort.
+	 */
 	public TerminateReturn(boolean terminate, boolean override, boolean abort)
 	{
 		super(override, abort);
@@ -30,7 +39,9 @@ public class TerminateReturn extends AbstractEventReturn
 	}
 	
 	/**
-	 * @return {@code true} if execution has to be terminated, {@code false} otherwise.
+	 * Checks if the return process should be stopped.<br>
+	 * This method retrieves the value of the {@code _terminate} flag.
+	 * @return {@code true} if the process is terminated, {@code false} otherwise.
 	 */
 	public boolean terminate()
 	{

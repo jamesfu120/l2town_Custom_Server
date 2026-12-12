@@ -28,14 +28,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the skill can be used with a non-magic weapon.<br>
+ * This condition ensures that only physical weapons satisfy the requirement for {@code Skill}.
  * @author Mobius
  */
 public class OpNonMagicWeaponSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for skills that require non-magic weapons.<br>
+	 * This constructor initializes the condition using a set of statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpNonMagicWeaponSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific skill based on their current weapon.<br>
+	 * The method verifies that the {@code caster} is holding a non-magic weapon.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the caster holds a valid non-magic weapon, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

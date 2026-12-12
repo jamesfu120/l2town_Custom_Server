@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an attempt to put a shape-shifting target item.<br>
+ * It informs the player whether the action was successful or failed.
  * @author UnAfraid
  */
 public class ExPutShapeShiftingTargetItemResult extends ServerPacket
@@ -34,6 +36,12 @@ public class ExPutShapeShiftingTargetItemResult extends ServerPacket
 	private final int _resultId;
 	private final long _price;
 	
+	/**
+	 * Creates a new {@code ExPutShapeShiftingTargetItemResult} packet.<br>
+	 * This constructor initializes the result status and the associated cost.
+	 * @param resultId The unique identifier for the operation outcome.
+	 * @param price The numerical cost associated with the action.
+	 */
 	public ExPutShapeShiftingTargetItemResult(int resultId, long price)
 	{
 		_resultId = resultId;

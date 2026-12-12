@@ -23,6 +23,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles the client request to change the wait type of a {@code WorldObject}.<br>
+ * This packet is used to update how an entity interacts with its current seating or waiting position.
+ */
 public class ChangeWaitType2 extends ClientPacket
 {
 	private boolean _typeStand;

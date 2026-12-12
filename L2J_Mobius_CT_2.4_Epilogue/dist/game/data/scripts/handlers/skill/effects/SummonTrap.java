@@ -21,13 +21,14 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Trap effect implementation.
+ * This class handles the logic for the {@code SummonTrap} skill effect.<br>
+ * It manages the creation and behavior of a {@code Trap} entity in the game world.
  * @author Zoey76
  */
 public class SummonTrap extends AbstractEffect
@@ -35,22 +36,41 @@ public class SummonTrap extends AbstractEffect
 	private final int _despawnTime;
 	private final int _npcId;
 	
-	public SummonTrap(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code SummonTrap} effect.<br>
+	 * This constructor initializes the trap with specific conditions and statistics.<br>
+	 * It also extracts the despawn time and NPC ID from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SummonTrap(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_despawnTime = params.getInt("despawnTime", 0);
 		_npcId = params.getInt("npcId", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It handles the logic for summoning a trap for a player.<br>
+	 * The method checks if the target is a valid living player who is not mounted.<br>
+	 * If a previous trap exists, it is unsummoned before spawning the new one.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || !effected.isPlayer() || effected.isAlikeDead())
 		{
@@ -64,7 +84,7 @@ public class SummonTrap extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		if (player.inObserverMode() || player.isMounted())
+		if (player.getObserverMode().isActive() || player.isMounted())
 		{
 			return;
 		}

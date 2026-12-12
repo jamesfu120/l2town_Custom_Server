@@ -19,6 +19,7 @@ package org.l2jmobius.gameserver.mechanics.script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
+ * Holds an id, count and NPC-string flag for an NPC quest log entry.
  * @author Sdw
  */
 public class NpcLogListHolder
@@ -27,6 +28,11 @@ public class NpcLogListHolder
 	private final boolean _isNpcString;
 	private final int _count;
 	
+	/**
+	 * Creates a holder from an NPC string id, flagging it as an NPC string.
+	 * @param npcStringId The {@code NpcStringId} whose id is stored.
+	 * @param count The count for this log entry.
+	 */
 	public NpcLogListHolder(NpcStringId npcStringId, int count)
 	{
 		_id = npcStringId.getId();
@@ -34,6 +40,12 @@ public class NpcLogListHolder
 		_count = count;
 	}
 	
+	/**
+	 * Creates a holder from a raw id with an explicit NPC-string flag.
+	 * @param id The log entry id.
+	 * @param isNpcString {@code true} if the id refers to an {@code NpcStringId}.
+	 * @param count The count for this log entry.
+	 */
 	public NpcLogListHolder(int id, boolean isNpcString, int count)
 	{
 		_id = id;
@@ -41,16 +53,28 @@ public class NpcLogListHolder
 		_count = count;
 	}
 	
+	/**
+	 * Retrieves the log entry id.
+	 * @return The id as an {@code int}.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Indicates whether this entry refers to an NPC string.
+	 * @return {@code true} if an NPC string, {@code false} otherwise.
+	 */
 	public boolean isNpcString()
 	{
 		return _isNpcString;
 	}
 	
+	/**
+	 * Retrieves the count for this log entry.
+	 * @return The count as an {@code int}.
+	 */
 	public int getCount()
 	{
 		return _count;

@@ -25,13 +25,18 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to register a new shortcut.<br>
+ * It maps a specific {@code Item} instance to a shortcut slot for the player.
+ */
 public class ShortcutRegister extends ServerPacket
 {
 	private final Shortcut _shortcut;
 	
 	/**
-	 * Register new skill shortcut
-	 * @param shortcut
+	 * Creates a new {@code ShortcutRegister} packet.<br>
+	 * This method registers a specific skill shortcut for the player.
+	 * @param shortcut The {@code Shortcut} object to be registered.
 	 */
 	public ShortcutRegister(Shortcut shortcut)
 	{
@@ -63,6 +68,7 @@ public class ShortcutRegister extends ServerPacket
 			case RECIPE:
 			{
 				buffer.writeInt(_shortcut.getId());
+				break;
 			}
 		}
 		

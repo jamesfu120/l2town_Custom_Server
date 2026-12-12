@@ -1283,16 +1283,6 @@
 		</territories>
 		<npc id="32915" respawnTime="90sec" respawnRandom="30sec" /> <!-- Wisp -->
 	</spawn>
-	<spawn name="2620_fieldraid_omega_golemm2">
-		<territories>
-			<territory name="2620_fieldraid_omega_golem" minZ="-221" maxZ="279">
-				<node x="199287" y="84317" />
-				<node x="199792" y="84249" />
-				<node x="199883" y="84774" />
-				<node x="199362" y="84894" />
-			</territory>
-		</territories>
-	</spawn>
 	<spawn name="magmeld02_2620_w16_nm1">
 		<territories>
 			<territory name="magmeld02_2620_w16_n" minZ="612" maxZ="812">

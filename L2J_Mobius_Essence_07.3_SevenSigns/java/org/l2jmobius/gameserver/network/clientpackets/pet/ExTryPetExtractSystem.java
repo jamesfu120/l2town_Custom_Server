@@ -20,10 +20,10 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.pet;
 
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.holders.PetExtractionHolder;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PetExtractData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pet.ResultPetExtractSystem;
 
 /**
+ * Handles the client request to attempt extracting a pet.<br>
+ * This class processes the logic for converting a {@code Pet} into items based on its extraction data.
  * @author Geremy
  */
 public class ExTryPetExtractSystem extends ClientPacket
@@ -65,7 +67,7 @@ public class ExTryPetExtractSystem extends ClientPacket
 			return;
 		}
 		
-		final PetData petData = PetDataTable.getInstance().getPetDataByItemId(petItem.getId());
+		final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(petItem.getId());
 		if (petData == null)
 		{
 			player.sendPacket(new ResultPetExtractSystem(false));
@@ -92,7 +94,7 @@ public class ExTryPetExtractSystem extends ClientPacket
 		petInventory.transferItemsToOwner();
 		
 		final Pet petInfo = Pet.restore(petItem, NpcData.getInstance().getTemplate(petData.getNpcId()), player);
-		final int petId = PetDataTable.getInstance().getPetDataByItemId(petItem.getId()).getType();
+		final int petId = PetData.getInstance().getPetDataHolderByItemId(petItem.getId()).getType();
 		final int petLevel = petInfo.getLevel();
 		final PetExtractionHolder holder = PetExtractData.getInstance().getExtraction(petId, petLevel);
 		if (holder != null)
@@ -109,7 +111,8 @@ public class ExTryPetExtractSystem extends ClientPacket
 			final long extractCostCount = holder.getExtractCost().getCount() * extractItemCount;
 			final int defaultCostId = holder.getDefaultCost().getId();
 			final long defaultCostCount = holder.getDefaultCost().getCount();
-			if ((player.getInventory().getInventoryItemCount(extractCostId, -1) >= extractCostCount) && (player.getInventory().getInventoryItemCount(defaultCostId, -1) >= defaultCostCount))
+			final PlayerInventory inventory = player.getInventory();
+			if ((inventory.getInventoryItemCount(extractCostId, -1) >= extractCostCount) && (inventory.getInventoryItemCount(defaultCostId, -1) >= defaultCostCount))
 			{
 				if (player.destroyItemByItemId(ItemProcessType.FEE, extractCostId, extractCostCount, player, true) && player.destroyItemByItemId(ItemProcessType.FEE, defaultCostId, defaultCostCount, player, true) && player.destroyItem(ItemProcessType.FEE, petItem, player, true))
 				{

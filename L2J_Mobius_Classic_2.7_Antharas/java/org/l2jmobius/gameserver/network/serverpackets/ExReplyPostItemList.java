@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items.<br>
+ * It is used as a response when an item list is requested or updated.
  * @author Mobius
  */
 public class ExReplyPostItemList extends AbstractItemPacket
@@ -37,6 +39,13 @@ public class ExReplyPostItemList extends AbstractItemPacket
 	private final Player _player;
 	private final Collection<Item> _itemList;
 	
+	/**
+	 * Creates a new {@code ExReplyPostItemList} packet.<br>
+	 * This constructor initializes the packet with the specified send type and player.<br>
+	 * It automatically populates the item list from the {@code Player} inventory.
+	 * @param sendType The type of message being sent.
+	 * @param player The {@code Player} instance who owns the items.
+	 */
 	public ExReplyPostItemList(int sendType, Player player)
 	{
 		_sendType = sendType;
@@ -49,10 +58,11 @@ public class ExReplyPostItemList extends AbstractItemPacket
 	{
 		ServerPackets.EX_REPLY_POST_ITEM_LIST.writeId(this, buffer);
 		buffer.writeByte(_sendType);
-		buffer.writeInt(_itemList.size());
+		final int itemListSize = _itemList.size();
+		buffer.writeInt(itemListSize);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_itemList.size());
+			buffer.writeInt(itemListSize);
 			for (Item item : _itemList)
 			{
 				writeItem(item, buffer);

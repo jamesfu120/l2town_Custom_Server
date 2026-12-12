@@ -35,9 +35,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSele
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -119,7 +119,7 @@ public final class Q10518_SucceedingThePriestess extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "lionel_hunter_q10518_04.htm";
@@ -224,7 +224,7 @@ public final class Q10518_SucceedingThePriestess extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							giveItems(player, TOP_GRADE_SPIRIT_STONE, 1);
 							addExpAndSp(player, 500056821000L, 500056740);
 							showHtmlFile(player, "lionel_hunter_q10518_12.htm", npc);

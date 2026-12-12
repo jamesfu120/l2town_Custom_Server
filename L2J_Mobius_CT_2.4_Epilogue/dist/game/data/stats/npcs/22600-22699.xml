@@ -5,7 +5,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3643.38976668326" hpRegen="8.5" mp="1743.0" mpRegen="3" />
-			<attack physical="1055.28566004965" magical="720.623302603812" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="349.77477" magical="255.95" />
 			<attribute>
 				<attack type="FIRE" value="130" />
@@ -29,7 +29,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2586.66898" hpRegen="8.5" mp="1442.4" mpRegen="3" />
-			<attack physical="752.73928" magical="514.02335" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="752.73928" magical="514.02335" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="310.02959" magical="226.8662" />
 			<attribute>
 				<attack type="FIRE" value="130" />
@@ -1152,6 +1152,9 @@
 	</npc>
 	<npc id="22616" level="81" type="Monster" name="Seed of Pain">
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
+			<param name="Skill03_Probability" value="30" />
 			<skill name="Skill01_ID" id="5882" level="1" /> <!-- Weakened Pommel -->
 			<skill name="Skill02_ID" id="5890" level="1" /> <!-- Tainted Mass Shackle -->
 			<skill name="Skill03_ID" id="5905" level="1" /> <!-- Confusing Nuph -->
@@ -3267,6 +3270,8 @@
 	<npc id="22642" level="78" type="Monster" name="Lavastone Golem">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="2000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="4591" level="9" /> <!-- Decrease Speed -->
 			<skill name="Skill02_ID" id="4047" level="9" /> <!-- Hold -->
 		</parameters>
@@ -3340,6 +3345,8 @@
 	<npc id="22643" level="78" type="Monster" name="Magma Golem">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="2000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="4157" level="9" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4047" level="9" /> <!-- Hold -->
 		</parameters>
@@ -3856,6 +3863,8 @@
 	</npc>
 	<npc id="22650" level="83" type="Monster" name="Mucrokian Fanatic">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -3962,6 +3971,8 @@
 	</npc>
 	<npc id="22651" level="83" type="Monster" name="Mucrokian Ascetic">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4071,6 +4082,8 @@
 	</npc>
 	<npc id="22652" level="84" type="Monster" name="Mucrokian Savior">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4176,6 +4189,8 @@
 	</npc>
 	<npc id="22653" level="84" type="Monster" name="Mucrokian Preacher">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4282,6 +4297,8 @@
 	<npc id="22654" level="83" type="Monster" name="Contaminated Mucrokian">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4067" level="9" /> <!-- NPC Mortal Blow -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4387,6 +4404,8 @@
 	</npc>
 	<npc id="22655" level="84" type="Monster" name="Awakened Mucrokian">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4072" level="9" /> <!-- Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4491,6 +4510,8 @@
 	</npc>
 	<npc id="22656" level="83" type="Monster" name="Suppressor">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4599,6 +4620,8 @@
 	</npc>
 	<npc id="22657" level="84" type="Monster" name="Exterminator">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4670" level="9" /> <!-- Short Stun -->
 			<skill name="Skill02_ID" id="5909" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4707,6 +4730,8 @@
 	</npc>
 	<npc id="22658" level="83" type="Monster" name="Sentinel Waterspirit">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5910" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -4814,6 +4839,8 @@
 	</npc>
 	<npc id="22659" level="84" type="Monster" name="Guardian Waterspirit">
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4582" level="9" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5910" level="1" /> <!-- Stronghold Attack -->
 		</parameters>
@@ -6342,6 +6369,9 @@
 			<minions name="Privates2">
 				<npc id="22684" count="1" respawnTime="0" weightPoint="1" /> <!-- Servitor of Darkness -->
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4254" level="9" /> <!-- NPC Prominence - Slow -->
 			<!-- <skill name="SelfBuff" id="6145" level="1" /> --> <!-- Earthworm's Evil Aura -->
 			<skill name="SelfDeBuff1" id="5699" level="7" /> <!-- Decrease P. Def -->
@@ -6455,6 +6485,9 @@
 			<minions name="Privates2">
 				<npc id="22686" count="1" respawnTime="0" weightPoint="1" /> <!-- Servitor of Darkness -->
 			</minions>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4254" level="9" /> <!-- NPC Prominence - Slow -->
 			<!-- <skill name="SelfBuff" id="6145" level="1" /> --> <!-- Earthworm's Evil Aura -->
 			<skill name="SelfDeBuff1" id="5699" level="7" /> <!-- Decrease P. Def -->
@@ -8284,6 +8317,12 @@
 	<npc id="22696" level="81" type="Monster" name="Ragna Orc Shaman" title="Spirit Infested">
 		<parameters>
 			<param name="SelfRangeHealProb" value="1000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" /> <!-- NPC Prominence - Magic -->
 			<skill name="Skill02_ID" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="SelfRangeHeal" id="4613" level="9" /> <!-- NPC Clan Heal -->
@@ -8409,6 +8448,12 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="DeBuffProb" value="2000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<minions name="Privates1">
 				<npc id="22696" count="1" respawnTime="0" weightPoint="1" /> <!-- Ragna Orc Shaman -->
 			</minions>

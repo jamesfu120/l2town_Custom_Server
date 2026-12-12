@@ -7,7 +7,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="4799.79963533554" magical="908.4038656" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="277.485" />
+			<defence physical="404.48" magical="277.485" evasion="14" />
 			<speed>
 				<walk ground="48" />
 				<run ground="200" />
@@ -21,21 +21,6 @@
 				<clan>C_DUNGEON</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="7" />
-			<height normal="33" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="12" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -70,6 +55,21 @@
 				<item id="5340" min="1" max="1" chance="0.227" /> <!-- Recipe: Sealed Dark Crystal Leggings (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="7" />
+			<height normal="33" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="12" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+		</skillList>
 	</npc>
 	<npc id="21901" level="79" type="Monster" name="Lilim Slayer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -79,7 +79,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="4799.79963533554" magical="908.4038656" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="277.485" />
+			<defence physical="404.48" magical="277.485" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="200" />
@@ -88,22 +88,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="13" />
-			<height normal="44" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="7" /> <!-- Dagger -->
-			<skill id="4287" level="5" /> <!-- Hold Resistance -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -142,6 +126,22 @@
 				<item id="5350" min="1" max="1" chance="0.0539" /> <!-- Recipe: Sealed Robe of Nightmare (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="44" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Dagger -->
+			<skill id="4287" level="5" /> <!-- Hold Resistance -->
+		</skillList>
 	</npc>
 	<npc id="21902" level="80" type="Monster" name="Lilim Sorcerer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -150,7 +150,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="5077.59311939322" magical="938.4781208" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="281.0325" />
+			<defence physical="409.65" magical="281.0325" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -159,22 +159,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="10" />
-			<height normal="37.5" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
-			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -212,27 +196,9 @@
 				<item id="5424" min="1" max="1" chance="0.1533" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
 			</spoil>
 		</dropLists>
-	</npc>
-	<npc id="21903" level="80" type="Monster" name="Lilim Royal Knight">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>DEMONIC</race>
-		<sex>MALE</sex>
-		<equipment rhand="5800" lhand="5799" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="5077.59311939322" magical="938.4781208" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="281.0325" />
-			<speed>
-				<walk ground="56" />
-				<run ground="200" />
-			</speed>
-			<hitTime>460</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
 		<collision>
-			<radius normal="13" />
-			<height normal="55" />
+			<radius normal="10" />
+			<height normal="37.5" />
 		</collision>
 		<skillList>
 			<skill id="4416" level="9" /> <!-- Demons -->
@@ -243,10 +209,27 @@
 			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
 			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4287" level="3" /> <!-- Hold Resistance -->
-			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
 		</skillList>
+	</npc>
+	<npc id="21903" level="80" type="Monster" name="Lilim Royal Knight">
+		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<equipment rhand="5800" lhand="5799" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
+			<attack physical="5077.59311939322" magical="938.4781208" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="409.65" magical="281.0325" evasion="14" />
+			<speed>
+				<walk ground="56" />
+				<run ground="200" />
+			</speed>
+			<hitTime>460</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -277,6 +260,23 @@
 				<item id="5432" min="1" max="1" chance="0.2014" /> <!-- Recipe: Sealed Majestic Circlet (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="55" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4287" level="3" /> <!-- Hold Resistance -->
+			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
+		</skillList>
 	</npc>
 	<npc id="21904" level="76" type="Monster" name="Graveyard Prophet">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -285,7 +285,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2869.17670907346" hpRegen="8.5" mp="1540.8" mpRegen="3" />
 			<attack physical="4021.2275906" magical="819.1749115" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="388.54" magical="266.55" />
+			<defence physical="388.54" magical="266.55" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="165" />
@@ -294,21 +294,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="15" />
-			<height normal="52" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -343,6 +328,21 @@
 				<item id="6329" min="1" max="1" chance="0.2315" /> <!-- Recipe: Sealed Phoenix Necklace (70%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="52" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+		</skillList>
 	</npc>
 	<npc id="21905" level="77" type="Monster" name="Netherworld Gatekeeper">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -352,7 +352,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2913.59120921392" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="4262.26211790116" magical="848.57983705" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="270.24" />
+			<defence physical="393.92" magical="270.24" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="200" />
@@ -361,21 +361,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="12" />
-			<height normal="29" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="1" /> <!-- Undead -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
-			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -407,6 +392,21 @@
 				<item id="1873" min="1" max="1" chance="34.0214" /> <!-- Silver Nugget -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="29" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+		</skillList>
 	</npc>
 	<npc id="21906" level="77" type="Monster" name="Netherworld Guide">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -415,7 +415,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2913.59120921392" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="4262.26211790116" magical="848.57983705" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="393.92" magical="270.24" />
+			<defence physical="393.92" magical="270.24" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="165" />
@@ -424,22 +424,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="24" />
-			<height normal="50.4" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="1" /> <!-- Undead -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
-			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -474,6 +458,22 @@
 				<item id="1865" min="1" max="1" chance="66.6779" /> <!-- Varnish -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="50.4" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
+		</skillList>
 	</npc>
 	<npc id="21907" level="78" type="Monster" name="Sepulcher Royal Guard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -482,7 +482,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="4522.00615127786" magical="878.3296104" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="273.885" />
+			<defence physical="399.24" magical="273.885" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="200" />
@@ -491,21 +491,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="12" />
-			<height normal="29" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="1" /> <!-- Undead -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
-			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
-			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -533,6 +518,21 @@
 				<item id="5366" min="1" max="1" chance="0.4676" /> <!-- Recipe: Sealed Shield of Nightmare (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="29" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="15" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="15" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+		</skillList>
 	</npc>
 	<npc id="21908" level="78" type="Monster" name="Sepulcher Prophet">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -541,7 +541,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="4522.00615127786" magical="878.3296104" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="399.24" magical="273.885" />
+			<defence physical="399.24" magical="273.885" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="165" />
@@ -550,22 +550,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="24" />
-			<height normal="50.4" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="1" /> <!-- Undead -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
-			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -601,6 +585,22 @@
 				<item id="5406" min="1" max="1" chance="0.2001" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="50.4" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="1" /> <!-- Undead -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Vulnerability -->
+		</skillList>
 	</npc>
 	<npc id="21909" level="79" type="Monster" name="Sepulcher Hermit">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -609,7 +609,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="4799.79963533554" magical="908.4038656" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="277.485" />
+			<defence physical="404.48" magical="277.485" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="165" />
@@ -618,21 +618,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="15" />
-			<height normal="52" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
-			<skill id="4414" level="3" /> <!-- Light Armor Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -667,6 +652,21 @@
 				<item id="5340" min="1" max="1" chance="0.1532" /> <!-- Recipe: Sealed Dark Crystal Leggings (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="52" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="13" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="3" /> <!-- Light Armor Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+		</skillList>
 	</npc>
 	<npc id="21910" level="79" type="Monster" name="Nephilim Royal Guard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -675,7 +675,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="4799.79963533554" magical="908.4038656" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="404.48" magical="277.485" />
+			<defence physical="404.48" magical="277.485" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="200" />
@@ -684,22 +684,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="13" />
-			<height normal="39.6" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="8" /> <!-- Angels -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
-			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4287" level="5" /> <!-- Hold Resistance -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -738,6 +722,22 @@
 				<item id="5350" min="1" max="1" chance="0.0365" /> <!-- Recipe: Sealed Robe of Nightmare (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="39.6" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="8" /> <!-- Angels -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4287" level="5" /> <!-- Hold Resistance -->
+		</skillList>
 	</npc>
 	<npc id="21911" level="80" type="Monster" name="Nephilim High Priest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -746,7 +746,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="5077.59311939322" magical="938.4781208" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="281.0325" />
+			<defence physical="409.65" magical="281.0325" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
@@ -755,22 +755,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="21" />
-			<height normal="44" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="8" /> <!-- Angels -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="19" /> <!-- Extremely Strong P. Atk. -->
-			<skill id="4411" level="19" /> <!-- Extremely Strong M. Atk. -->
-			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
-			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -808,26 +792,9 @@
 				<item id="5424" min="1" max="1" chance="0.1362" /> <!-- Recipe: Sealed Dark Crystal Gaiters (60%) -->
 			</spoil>
 		</dropLists>
-	</npc>
-	<npc id="21912" level="80" type="Monster" name="Nephilim Royal Escort">
-		<!-- AUTO GENERATED NPC TODO: FIX IT -->
-		<race>DIVINE</race>
-		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="5077.59311939322" magical="938.4781208" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="281.0325" />
-			<speed>
-				<walk ground="65" />
-				<run ground="200" />
-			</speed>
-			<hitTime>630</hitTime>
-			<abnormalResist physical="10" magical="10" />
-		</stats>
-		<status attackable="true" />
 		<collision>
-			<radius normal="13" />
-			<height normal="48" />
+			<radius normal="21" />
+			<height normal="44" />
 		</collision>
 		<skillList>
 			<skill id="4416" level="8" /> <!-- Angels -->
@@ -838,10 +805,26 @@
 			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
 			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4287" level="3" /> <!-- Hold Resistance -->
-			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
 		</skillList>
+	</npc>
+	<npc id="21912" level="80" type="Monster" name="Nephilim Royal Escort">
+		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+		<race>DIVINE</race>
+		<sex>MALE</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
+			<attack physical="5077.59311939322" magical="938.4781208" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="409.65" magical="281.0325" evasion="14" />
+			<speed>
+				<walk ground="65" />
+				<run ground="200" />
+			</speed>
+			<hitTime>630</hitTime>
+			<abnormalResist physical="10" magical="10" />
+		</stats>
+		<status attackable="true" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -875,6 +858,23 @@
 				<item id="5432" min="1" max="1" chance="0.1789" /> <!-- Recipe: Sealed Majestic Circlet (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="48" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="8" /> <!-- Angels -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="19" /> <!-- Extremely Strong P. Atk. -->
+			<skill id="4411" level="19" /> <!-- Extremely Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Slightly Strong P. Def. -->
+			<skill id="4413" level="12" /> <!-- Slightly Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4287" level="3" /> <!-- Hold Resistance -->
+			<skill id="4285" level="3" /> <!-- Sleep Resistance -->
+		</skillList>
 	</npc>
 	<npc id="21913" level="73" type="Monster" name="Lilith" title="Apostle">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -883,7 +883,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="224799.7" hpRegen="8.5" mp="1679.733" mpRegen="3" />
 			<attack physical="1088.192" magical="743.0941" random="10" critical="4" accuracy="5" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="498.2524" magical="364.5995" />
+			<defence physical="498.2524" magical="364.5995" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="200" />
@@ -916,7 +916,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="74933.22" hpRegen="8.5" mp="1679.733" mpRegen="3" />
 			<attack physical="1088.192" magical="743.0941" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="498.2524" magical="364.5995" />
+			<defence physical="498.2524" magical="364.5995" evasion="14" />
 			<speed>
 				<walk ground="56" />
 				<run ground="220" />
@@ -948,7 +948,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="224799.7" hpRegen="8.5" mp="1679.733" mpRegen="3" />
 			<attack physical="1088.192" magical="743.0941" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="498.2524" magical="364.5995" />
+			<defence physical="498.2524" magical="364.5995" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="200" />
@@ -980,7 +980,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="74933.22" hpRegen="8.5" mp="1679.733" mpRegen="3" />
 			<attack physical="1088.192" magical="743.0941" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="498.2524" magical="364.5995" />
+			<defence physical="498.2524" magical="364.5995" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="220" />
@@ -1012,7 +1012,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="234166.319923264" hpRegen="8.5" mp="1768.14" mpRegen="3" />
 			<attack physical="1157.65111798445" magical="790.525655306599" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="519.0129516" magical="379.7911572" />
+			<defence physical="519.0129516" magical="379.7911572" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="200" />
@@ -1045,7 +1045,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="78055.4399744213" hpRegen="8.5" mp="1768.14" mpRegen="3" />
 			<attack physical="1157.65111798445" magical="790.525655306599" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="519.0129516" magical="379.7911572" />
+			<defence physical="519.0129516" magical="379.7911572" evasion="14" />
 			<speed>
 				<walk ground="56" />
 				<run ground="220" />
@@ -1077,7 +1077,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="234166.319923264" hpRegen="8.5" mp="1768.14" mpRegen="3" />
 			<attack physical="1157.65111798445" magical="790.525655306599" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="519.0129516" magical="379.7911572" />
+			<defence physical="519.0129516" magical="379.7911572" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="200" />
@@ -1109,7 +1109,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="78055.4399744213" hpRegen="8.5" mp="1768.14" mpRegen="3" />
 			<attack physical="1157.65111798445" magical="790.525655306599" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="519.0129516" magical="379.7911572" />
+			<defence physical="519.0129516" magical="379.7911572" evasion="14" />
 			<speed>
 				<walk ground="65" />
 				<run ground="220" />
@@ -1141,7 +1141,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="265672.3" hpRegen="8.5" mp="1985.139" mpRegen="3" />
 			<attack physical="1255.606" magical="857.4163" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="574.9067" magical="420.6917" />
+			<defence physical="574.9067" magical="420.6917" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1173,7 +1173,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="306545" hpRegen="8.5" mp="2290.545" mpRegen="3" />
 			<attack physical="1423.02" magical="971.7385" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="651.5609" magical="476.784" />
+			<defence physical="651.5609" magical="476.784" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="190" />
@@ -1205,7 +1205,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="102181.7" hpRegen="8.5" mp="2290.545" mpRegen="3" />
 			<attack physical="1423.02" magical="971.7385" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="651.5609" magical="476.784" />
+			<defence physical="651.5609" magical="476.784" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="36" />
@@ -1237,7 +1237,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="347417.7" hpRegen="8.5" mp="2595.951" mpRegen="3" />
 			<attack physical="1757.849" magical="1200.383" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="804.8693" magical="588.9684" />
+			<defence physical="804.8693" magical="588.9684" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1269,7 +1269,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="115805.9" hpRegen="8.5" mp="2595.951" mpRegen="3" />
 			<attack physical="1757.849" magical="1200.383" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="804.8693" magical="588.9684" />
+			<defence physical="804.8693" magical="588.9684" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1301,7 +1301,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="115805.9" hpRegen="8.5" mp="2595.951" mpRegen="3" />
 			<attack physical="1757.849" magical="1200.383" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="804.8693" magical="588.9684" />
+			<defence physical="804.8693" magical="588.9684" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1333,7 +1333,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="408726.7" hpRegen="8.5" mp="3054.06" mpRegen="3" />
 			<attack physical="2092.677" magical="1429.027" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="958.1778" magical="701.1529" />
+			<defence physical="958.1778" magical="701.1529" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1365,7 +1365,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="136242.2" hpRegen="8.5" mp="3054.06" mpRegen="3" />
 			<attack physical="2092.677" magical="1429.027" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="958.1778" magical="701.1529" />
+			<defence physical="958.1778" magical="701.1529" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1397,7 +1397,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="136242.2" hpRegen="8.5" mp="3054.06" mpRegen="3" />
 			<attack physical="2092.677" magical="1429.027" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="958.1778" magical="701.1529" />
+			<defence physical="958.1778" magical="701.1529" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1429,7 +1429,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="276742.014454766" hpRegen="8.5" mp="2089.62" mpRegen="3" />
 			<attack physical="1335.75128998206" magical="912.14498689223" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="598.861098" magical="438.220566" />
+			<defence physical="598.861098" magical="438.220566" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1461,7 +1461,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="319317.708986269" hpRegen="8.5" mp="2411.1" mpRegen="3" />
 			<attack physical="1513.85146197967" magical="1033.76431847786" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="678.7092444" magical="496.6499748" />
+			<defence physical="678.7092444" magical="496.6499748" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="190" />
@@ -1493,7 +1493,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="106439.236328756" hpRegen="8.5" mp="2411.1" mpRegen="3" />
 			<attack physical="1513.85146197967" magical="1033.76431847786" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="678.7092444" magical="496.6499748" />
+			<defence physical="678.7092444" magical="496.6499748" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="36" />
@@ -1525,7 +1525,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="361893.403517771" hpRegen="8.5" mp="2732.58" mpRegen="3" />
 			<attack physical="1870.05180597488" magical="1277.00298164912" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="838.4055372" magical="613.5087924" />
+			<defence physical="838.4055372" magical="613.5087924" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1557,7 +1557,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="120631.134505924" hpRegen="8.5" mp="2732.58" mpRegen="3" />
 			<attack physical="1870.05180597488" magical="1277.00298164912" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="838.4055372" magical="613.5087924" />
+			<defence physical="838.4055372" magical="613.5087924" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1589,7 +1589,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="120631.134505924" hpRegen="8.5" mp="2732.58" mpRegen="3" />
 			<attack physical="1870.05180597488" magical="1277.00298164912" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="838.4055372" magical="613.5087924" />
+			<defence physical="838.4055372" magical="613.5087924" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1621,7 +1621,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="425756.945315025" hpRegen="8.5" mp="3214.8" mpRegen="3" />
 			<attack physical="2226.2521499701" magical="1520.24164482038" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="998.10183" magical="730.36761" />
+			<defence physical="998.10183" magical="730.36761" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1653,7 +1653,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="141918.981771675" hpRegen="8.5" mp="3214.8" mpRegen="3" />
 			<attack physical="2226.2521499701" magical="1520.24164482038" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="998.10183" magical="730.36761" />
+			<defence physical="998.10183" magical="730.36761" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1685,7 +1685,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="141918.981771675" hpRegen="8.5" mp="3214.8" mpRegen="3" />
 			<attack physical="2226.2521499701" magical="1520.24164482038" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="998.10183" magical="730.36761" />
+			<defence physical="998.10183" magical="730.36761" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1717,7 +1717,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6153.8" hpRegen="17" mp="2563.2" mpRegen="6" />
 			<attack physical="16197.16" magical="8295.42" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="995.3604576" magical="546.2711928" />
+			<defence physical="995.3604576" magical="546.2711928" evasion="14" />
 			<speed>
 				<walk ground="20" />
 				<run ground="175" />
@@ -1756,7 +1756,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6227.54" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="16884.57" magical="8647.48" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1007.3513376" magical="552.852" />
+			<defence physical="1007.3513376" magical="552.852" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1795,7 +1795,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6227.54" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="16884.57" magical="8647.48" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1007.3513376" magical="552.852" />
+			<defence physical="1007.3513376" magical="552.852" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1834,7 +1834,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6227.54" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="16884.57" magical="8647.48" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1007.3513376" magical="552.852" />
+			<defence physical="1007.3513376" magical="552.852" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="175" />
@@ -1873,7 +1873,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6297.86" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="17590.78" magical="9009.17" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1019.1209472" magical="559.311372" />
+			<defence physical="1019.1209472" magical="559.311372" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="175" />
@@ -1913,7 +1913,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6297.86" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="17590.78" magical="9009.17" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1019.1209472" magical="559.311372" />
+			<defence physical="1019.1209472" magical="559.311372" evasion="14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="175" />
@@ -1952,7 +1952,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6297.86" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="17590.78" magical="9009.17" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1019.1209472" magical="559.311372" />
+			<defence physical="1019.1209472" magical="559.311372" evasion="14" />
 			<speed>
 				<walk ground="43" />
 				<run ground="175" />
@@ -1991,7 +1991,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6297.86" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="17590.78" magical="9009.17" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1019.1209472" magical="559.311372" />
+			<defence physical="1019.1209472" magical="559.311372" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="175" />
@@ -2030,7 +2030,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="175" />
@@ -2063,7 +2063,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="31" />
 				<run ground="120" />
@@ -2096,7 +2096,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="929.930814318487" magical="635.022195830619" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="337.07008" magical="246.65326" />
+			<defence physical="337.07008" magical="246.65326" evasion="14" />
 			<speed>
 				<walk ground="56" />
 				<run ground="154" />
@@ -2130,7 +2130,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="929.930814318487" magical="635.022195830619" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="337.07008" magical="246.65326" />
+			<defence physical="337.07008" magical="246.65326" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -2163,7 +2163,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="970.537548504614" magical="662.751329129412" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="341.375" magical="249.80341" />
+			<defence physical="341.375" magical="249.80341" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
@@ -2196,7 +2196,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="341.375" magical="249.80341" />
+			<defence physical="341.375" magical="249.80341" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
@@ -2229,7 +2229,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2262,7 +2262,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.70061" magical="243.45587" />
+			<defence physical="332.70061" magical="243.45587" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2295,7 +2295,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="929.930814318487" magical="635.022195830619" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="337.07008" magical="246.65326" />
+			<defence physical="337.07008" magical="246.65326" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2328,7 +2328,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2998.26357950914" hpRegen="8.5" mp="1641" mpRegen="3" />
 			<attack physical="929.930814318487" magical="635.022195830619" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="337.07008" magical="246.65326" />
+			<defence physical="337.07008" magical="246.65326" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2358,11 +2358,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) - Not Available -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="970.537548504614" magical="662.751329129412" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="341.375" magical="249.80341" />
+			<defence physical="341.375" magical="249.80341" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="120" />
@@ -2395,7 +2394,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="341.375" magical="249.80341" />
+			<defence physical="341.375" magical="249.80341" evasion="14" />
 			<speed>
 				<walk ground="37.5" />
 				<run ground="180" />
@@ -2440,7 +2439,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="935.025902987442" magical="638.501490824561" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="349.3356405" magical="255.6286635" />
+			<defence physical="349.3356405" magical="255.6286635" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -2483,7 +2482,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2956.64545357656" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="2671.50257996412" magical="1824.28997378446" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2794.685124" magical="2794.685124" />
+			<defence physical="2794.685124" magical="2794.685124" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="190" />
@@ -2518,7 +2517,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2313.74622796964" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
 			<attack physical="582.81759" magical="397.98887" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="285.4848465" magical="208.905417" />
+			<defence physical="285.4848465" magical="208.905417" evasion="14" />
 			<speed>
 				<walk ground="33" />
 				<run ground="170" />
@@ -2551,7 +2550,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="603.79903" magical="412.31647" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="290.563896" magical="212.6220495" />
+			<defence physical="290.563896" magical="212.6220495" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -2584,7 +2583,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2367.80290477825" hpRegen="7.5" mp="1219.8" mpRegen="2.7" />
 			<attack physical="603.79903" magical="412.31647" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="290.563896" magical="212.6220495" />
+			<defence physical="290.563896" magical="212.6220495" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2617,7 +2616,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2421.39403210377" hpRegen="7.5" mp="1251" mpRegen="2.7" />
 			<attack physical="624.93199" magical="426.74754" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="295.6301355" magical="216.3293055" />
+			<defence physical="295.6301355" magical="216.3293055" evasion="14" />
 			<speed>
 				<walk ground="33" />
 				<run ground="150" />
@@ -2650,7 +2649,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2474.43773844242" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="646.17968" magical="441.25696" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="300.679575" magical="220.024266" />
+			<defence physical="300.679575" magical="220.024266" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="160" />
@@ -2683,7 +2682,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2474.43773844242" hpRegen="7.5" mp="1282.4" mpRegen="2.7" />
 			<attack physical="646.17968" magical="441.25696" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="300.679575" magical="220.024266" />
+			<defence physical="300.679575" magical="220.024266" evasion="14" />
 			<speed>
 				<walk ground="24" />
 				<run ground="160" />
@@ -2716,7 +2715,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2526.85161916379" hpRegen="7.5" mp="1314" mpRegen="2.7" />
 			<attack physical="667.50361" magical="455.81844" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="305.7081615" magical="223.7039595" />
+			<defence physical="305.7081615" magical="223.7039595" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="200" />
@@ -2751,7 +2750,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2526.85161916379" hpRegen="7.5" mp="1314" mpRegen="2.7" />
 			<attack physical="667.50361" magical="455.81844" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="305.7081615" magical="223.7039595" />
+			<defence physical="305.7081615" magical="223.7039595" evasion="14" />
 			<speed>
 				<walk ground="24" />
 				<run ground="190" />
@@ -2784,7 +2783,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="310.7117685" magical="227.3653935" />
+			<defence physical="310.7117685" magical="227.3653935" evasion="14" />
 			<speed>
 				<walk ground="33" />
 				<run ground="180" />
@@ -2817,7 +2816,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="310.7117685" magical="227.3653935" />
+			<defence physical="310.7117685" magical="227.3653935" evasion="14" />
 			<speed>
 				<walk ground="33" />
 				<run ground="210" />
@@ -2850,7 +2849,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2629.45885739491" hpRegen="8.5" mp="1377.8" mpRegen="3" />
 			<attack physical="710.2185" magical="484.98717" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="315.6862695" magical="231.0055125" />
+			<defence physical="315.6862695" magical="231.0055125" evasion="14" />
 			<speed>
 				<walk ground="54" />
 				<run ground="210" />
@@ -2883,7 +2882,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2629.45885739491" hpRegen="8.5" mp="1377.8" mpRegen="3" />
 			<attack physical="710.2185" magical="484.98717" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="315.6862695" magical="231.0055125" />
+			<defence physical="315.6862695" magical="231.0055125" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -2916,7 +2915,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2679.48661343362" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="731.52506" magical="499.53679" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="320.6274435" magical="234.6212505" />
+			<defence physical="320.6274435" magical="234.6212505" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="200" />
@@ -2949,7 +2948,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2728.55377387479" hpRegen="8.5" mp="1442.4" mpRegen="3" />
 			<attack physical="752.73928" magical="514.02335" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="325.5310695" magical="238.20951" />
+			<defence physical="325.5310695" magical="238.20951" evasion="14" />
 			<speed>
 				<walk ground="24" />
 				<run ground="160" />
@@ -2982,7 +2981,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2728.55377387479" hpRegen="8.5" mp="1442.4" mpRegen="3" />
 			<attack physical="752.73928" magical="514.02335" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="325.5310695" magical="238.20951" />
+			<defence physical="325.5310695" magical="238.20951" evasion="14" />
 			<speed>
 				<walk ground="24" />
 				<run ground="190" />
@@ -3015,7 +3014,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="773.81598" magical="528.41601" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="330.3928635" magical="241.767162" />
+			<defence physical="330.3928635" magical="241.767162" evasion="14" />
 			<speed>
 				<walk ground="105" />
 				<run ground="220" />
@@ -3048,7 +3047,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2776.57843923523" hpRegen="8.5" mp="1475" mpRegen="3" />
 			<attack physical="773.81598" magical="528.41601" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="330.3928635" magical="241.767162" />
+			<defence physical="330.3928635" magical="241.767162" evasion="14" />
 			<speed>
 				<walk ground="105" />
 				<run ground="220" />
@@ -3081,7 +3080,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="335.2085415" magical="245.2910565" />
+			<defence physical="335.2085415" magical="245.2910565" evasion="14" />
 			<speed>
 				<walk ground="33" />
 				<run ground="200" />
@@ -3115,7 +3114,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="335.2085415" magical="245.2910565" />
+			<defence physical="335.2085415" magical="245.2910565" evasion="14" />
 			<speed>
 				<walk ground="24" />
 				<run ground="180" />
@@ -3161,20 +3160,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="4" /> <!-- Animals -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3197,6 +3182,20 @@
 				<item id="35" min="1" max="1" chance="22.0867" /> <!-- Cloth Shoes -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="4" /> <!-- Animals -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+		</skillList>
 	</npc>
 	<npc id="21982" level="3" type="Monster" name="Elder Grey Keltir">
 		<parameters>
@@ -3230,11 +3229,7 @@
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="9.5" />
-			<height normal="10" />
-		</collision>
+		<ai aggroRange="0" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3259,6 +3254,10 @@
 				<item id="1121" min="1" max="3" chance="80.0704" /> <!-- Apprentice's Shoes -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9.5" />
+			<height normal="10" />
+		</collision>
 	</npc>
 	<npc id="21983" level="3" type="Monster" name="Black Wolf">
 		<parameters>
@@ -3293,10 +3292,6 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
-		<collision>
-			<radius normal="13" />
-			<height normal="9" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3320,6 +3315,10 @@
 				<item id="118" min="1" max="1" chance="16.9846" /> <!-- Magic Necklace -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="9" />
+		</collision>
 	</npc>
 	<npc id="21984" level="5" type="Monster" name="Elder Black Wolf">
 		<parameters>
@@ -3352,10 +3351,6 @@
 			<skill id="4413" level="11" /> <!-- Average M. Def. -->
 			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
 		</skillList>
-		<collision>
-			<radius normal="13" />
-			<height normal="10.8" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3379,6 +3374,10 @@
 				<item id="1864" min="1" max="1" chance="20.7957" /> <!-- Stem -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="13" />
+			<height normal="10.8" />
+		</collision>
 	</npc>
 	<npc id="21985" level="16" type="Monster" name="Mountain Werewolf">
 		<race>HUMANOID</race>
@@ -3396,20 +3395,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="10" />
-			<height normal="26" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3439,6 +3424,20 @@
 				<item id="1872" min="1" max="1" chance="34.5971" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="26" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+		</skillList>
 	</npc>
 	<npc id="21986" level="15" type="Monster" name="Mountain Fungus">
 		<race>PLANT</race>
@@ -3456,20 +3455,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="15" />
-			<height normal="22.5" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="5" /> <!-- Plants -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3493,6 +3478,20 @@
 				<item id="1872" min="1" max="1" chance="39.815" /> <!-- Animal Bone Fragment -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="22.5" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="5" /> <!-- Plants -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+		</skillList>
 	</npc>
 	<npc id="21987" level="17" type="Monster" name="Muertos Warrior">
 		<race>HUMANOID</race>
@@ -3510,20 +3509,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="15.5" />
-			<height normal="22.5" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3548,6 +3533,20 @@
 				<item id="2013" min="1" max="1" chance="0.5799" /> <!-- Forest Bow Shaft -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15.5" />
+			<height normal="22.5" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+		</skillList>
 	</npc>
 	<npc id="21988" level="18" type="Monster" name="Muertos Captain">
 		<race>HUMANOID</race>
@@ -3565,20 +3564,6 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="15.5" />
-			<height normal="22.5" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="6" /> <!-- Humanoids -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -3602,6 +3587,20 @@
 				<item id="1866" min="1" max="1" chance="18.4372" /> <!-- Suede -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="15.5" />
+			<height normal="22.5" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+		</skillList>
 	</npc>
 	<npc id="21989" level="86" type="Monster" name="Ghost of the Tower">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -3610,7 +3609,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="143" />
@@ -3619,6 +3618,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1609" max="3762" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7549">
+					<item id="5312" min="1" max="1" chance="0.3068" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="49.6932" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.3068" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="49.6932" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="1.3183">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5527" min="1" max="1" chance="1.4229" /> <!-- Sealed Helm of Nightmare Design -->
+				<item id="5528" min="1" max="1" chance="1.4229" /> <!-- Sealed Majestic Circlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="22" />
@@ -3645,7 +3670,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="55" />
 				<run ground="170" />
@@ -3654,6 +3679,38 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1609" max="3762" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.341">
+					<item id="6342" min="1" max="1" chance="26.4989" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6344" min="1" max="1" chance="17.1486" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6346" min="1" max="1" chance="38.0854" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="6327" min="1" max="1" chance="0.1171" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="0.1756" /> <!-- Sealed Majestic Ring -->
+					<item id="6326" min="1" max="1" chance="0.0878" /> <!-- Sealed Majestic Necklace -->
+					<item id="5315" min="1" max="1" chance="0.1234" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5495" min="1" max="1" chance="17.7632" /> <!-- Sealed Shield of Nightmare Fragment -->
+				</group>
+				<group chance="1.3183">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6342" min="1" max="1" chance="1.348" /> <!-- Sealed Majestic Earring Gemstone -->
+				<item id="6344" min="1" max="1" chance="0.8724" /> <!-- Sealed Majestic Necklace Beads -->
+				<item id="6346" min="1" max="1" chance="1.9374" /> <!-- Sealed Majestic Ring Gemstone -->
+				<item id="5495" min="1" max="1" chance="0.9036" /> <!-- Sealed Shield of Nightmare Fragment -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="30" />
@@ -3680,7 +3737,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="5" critical="8" accuracy="9" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="55" />
 				<run ground="150" />
@@ -3689,6 +3746,38 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1609" max="3762" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0667">
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="1.3183">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="1.005" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5502" min="1" max="1" chance="1.005" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5515" min="1" max="1" chance="1.005" /> <!-- Sealed Majestic Gauntlet Design -->
+				<item id="5503" min="1" max="1" chance="1.005" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26" />
@@ -3712,11 +3801,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
+		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="5" critical="8" accuracy="9" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="55" />
 				<run ground="160" />
@@ -3725,6 +3814,38 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1609" max="3762" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0667">
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="1.3183">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="1.005" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5502" min="1" max="1" chance="1.005" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5515" min="1" max="1" chance="1.005" /> <!-- Sealed Majestic Gauntlet Design -->
+				<item id="5503" min="1" max="1" chance="1.005" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3751,7 +3872,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="5" critical="8" accuracy="9" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3760,6 +3881,39 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1609" max="3762" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0667">
+					<item id="5313" min="1" max="1" chance="0.1628" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.8372" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.1628" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.8372" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.1628" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.8372" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="1.1544">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="1.005" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5502" min="1" max="1" chance="1.005" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5515" min="1" max="1" chance="1.005" /> <!-- Sealed Majestic Gauntlet Design -->
+				<item id="5503" min="1" max="1" chance="1.005" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26" />
@@ -3786,7 +3940,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="10" critical="4" accuracy="11" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="160" />
@@ -3795,6 +3949,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1956" max="4573" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.261">
+					<item id="5522" min="1" max="1" chance="49.7511" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="49.7511" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5316" min="1" max="1" chance="0.2489" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.2489" /> <!-- Sealed Armor of Nightmare -->
+				</group>
+				<group chance="1.6023">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5522" min="1" max="1" chance="0.4926" /> <!-- Sealed Armor of Nightmare Pattern -->
+				<item id="5523" min="1" max="1" chance="0.4926" /> <!-- Sealed Majestic Plate Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="28" />
@@ -3818,11 +3998,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="79" /> <!-- Damascus Sword -->
+		<equipment rhand="946" lhand="945" /> <!-- Skeleton Dagger / Skeleton Buckler -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="10" critical="4" accuracy="11" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="143" />
@@ -3831,6 +4011,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1956" max="4573" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.261">
+					<item id="5522" min="1" max="1" chance="49.7511" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="49.7511" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5316" min="1" max="1" chance="0.2489" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.2489" /> <!-- Sealed Armor of Nightmare -->
+				</group>
+				<group chance="1.6023">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5522" min="1" max="1" chance="0.4926" /> <!-- Sealed Armor of Nightmare Pattern -->
+				<item id="5523" min="1" max="1" chance="0.4926" /> <!-- Sealed Majestic Plate Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3857,7 +4063,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="20" critical="1" accuracy="11" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="165" />
@@ -3866,6 +4072,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1956" max="4573" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3451">
+					<item id="5326" min="1" max="1" chance="0.251" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.749" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.251" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.749" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="1.6023">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5487" min="1" max="1" chance="0.6514" /> <!-- Sealed Robe of Nightmare Fabric -->
+				<item id="5488" min="1" max="1" chance="0.6514" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="11" />
@@ -3889,11 +4121,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="946" lhand="945" /> <!-- Skeleton Dagger / Skeleton Buckler -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="5" critical="8" accuracy="11" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="164" />
@@ -3902,6 +4133,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1956" max="4573" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3451">
+					<item id="5326" min="1" max="1" chance="0.251" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.749" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.251" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.749" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="1.6023">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5487" min="1" max="1" chance="0.6514" /> <!-- Sealed Robe of Nightmare Fabric -->
+				<item id="5488" min="1" max="1" chance="0.6514" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
@@ -3925,11 +4182,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
+		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="5" critical="8" accuracy="11" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -3938,6 +4195,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1956" max="4573" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3439">
+					<item id="5320" min="1" max="1" chance="0.2519" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.7481" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.2519" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.7481" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="1.6023">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="0.6491" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="5481" min="1" max="1" chance="0.6491" /> <!-- Sealed Majestic Leather Armor Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3964,7 +4247,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="99789.4215" hpRegen="17" mp="2821.65" mpRegen="6" />
 			<attack physical="61821.37" magical="31661.9875" random="5" critical="8" accuracy="11" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1579.863096" magical="794.8017297" />
+			<defence physical="1579.863096" magical="794.8017297" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -3973,6 +4256,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1956" max="4573" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3439">
+					<item id="5320" min="1" max="1" chance="0.2519" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.7481" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.2519" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.7481" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="1.4031">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="0.6491" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="5481" min="1" max="1" chance="0.6491" /> <!-- Sealed Majestic Leather Armor Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26" />

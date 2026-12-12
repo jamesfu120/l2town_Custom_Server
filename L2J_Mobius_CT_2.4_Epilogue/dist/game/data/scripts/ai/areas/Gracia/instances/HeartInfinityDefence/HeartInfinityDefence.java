@@ -22,19 +22,18 @@ package ai.areas.Gracia.instances.HeartInfinityDefence;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GraciaSeedsConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.groups.CommandChannel;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -47,26 +46,16 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00697_DefendTheHallOfErosion.Q00697_DefendTheHallOfErosion;
 
+/**
+ * Manages the logic for the {@code HeartInfinityDefence} instance.<br>
+ * This script handles the defense mechanics and progression for players within this specific area.
+ */
 public class HeartInfinityDefence extends Script
 {
-	private class HIDWorld extends InstanceWorld
-	{
-		public HIDWorld()
-		{
-		}
-		
-		public List<Npc> npcList = new ArrayList<>();
-		public List<Npc> deadTumors = new ArrayList<>();
-		protected Npc deadTumor;
-		public long startTime = 0;
-		protected ScheduledFuture<?> finishTask = null;
-		protected ScheduledFuture<?> timerTask = null;
-		protected ScheduledFuture<?> wagonSpawnTask = null;
-	}
-	
 	private static final String qn = "HeartInfinityDefence";
 	private static final int INSTANCEID = 122;
 	
@@ -107,9 +96,9 @@ public class HeartInfinityDefence extends Script
 		22524
 	};
 	
-	// @formatter:off
 	protected static final int[][] ROOMS_MOBS =
 	{
+		// @formatter:off
 		{22520, -179949, 206751, -15521, 0, 60, 1},
 		{22522, -179949, 206505, -15522, 0, 60, 1},
 		{22532, -180207, 206362, -15512, 0, 60, 1},
@@ -224,9 +213,14 @@ public class HeartInfinityDefence extends Script
 		{SOULWAGON, -179350, 206484, -15524, 0, 0, -1},
 		{SOULWAGON, -179526, 206900, -15520, 0, 0, -1},
 		{SOULWAGON, -179329, 205916, -15532, 0, 0, -1}
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the {@code HeartInfinityDefence} instance.<br>
+	 * This constructor registers all necessary NPCs, spawn IDs, and event handlers.<br>
+	 * It also sets the default respawn times for tumors and wagons.
+	 */
 	public HeartInfinityDefence()
 	{
 		addStartNpc(ABYSSGAZE);
@@ -254,12 +248,26 @@ public class HeartInfinityDefence extends Script
 		addEnterZoneId(200032);
 	}
 	
-	private void teleportPlayer(Player player, int[] coords, int instanceId)
+	/**
+	 * Moves a {@code Player} to a specific location.<br>
+	 * This method updates the player's instance and coordinates.
+	 * @param player The {@code Player} object to move.
+	 * @param coords An array containing the X, Y, and Z coordinates.
+	 * @param world The target {@code Instance}.
+	 */
+	private void teleportPlayer(Player player, int[] coords, Instance world)
 	{
-		player.setInstanceId(instanceId);
-		player.teleToLocation(coords[0], coords[1], coords[2]);
+		player.teleToLocation(coords[0], coords[1], coords[2], world);
 	}
 	
+	/**
+	 * Verifies if a {@code Player} meets the requirements to enter the instance.<br>
+	 * Checks for GM status, party leadership, and group size limits.<br>
+	 * Validates that all members are within the correct level range and physical distance.<br>
+	 * Ensures no member is currently under a re-entry cooldown.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	private boolean checkConditions(Player player)
 	{
 		if (player.isGM())
@@ -280,13 +288,15 @@ public class HeartInfinityDefence extends Script
 			return false;
 		}
 		
-		if ((party.getCommandChannel() == null) || (party.getCommandChannel().getLeader() != player))
+		final CommandChannel commandChannel = party.getCommandChannel();
+		if ((commandChannel == null) || (commandChannel.getLeader() != player))
 		{
 			player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_TRY_TO_ENTER);
 			return false;
 		}
 		
-		if ((party.getCommandChannel().getMembers().size() < GraciaSeedsConfig.HEART_DEFENCE_MIN_PLAYERS) || (party.getCommandChannel().getMembers().size() > GraciaSeedsConfig.HEART_DEFENCE_MAX_PLAYERS))// 18 27
+		final int memberSize = commandChannel.getMembers().size();
+		if ((memberSize < GraciaSeedsConfig.HEART_DEFENCE_MIN_PLAYERS) || (memberSize > GraciaSeedsConfig.HEART_DEFENCE_MAX_PLAYERS)) // 18 27
 		{
 			party.getCommandChannel().broadcastPacket(new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY));
 			return false;
@@ -294,9 +304,10 @@ public class HeartInfinityDefence extends Script
 		
 		for (Player partyMember : party.getCommandChannel().getMembers())
 		{
-			if ((partyMember.getLevel() < 75) || (partyMember.getLevel() > 85))
+			final int memberLevel = partyMember.getLevel();
+			if ((memberLevel < 75) || (memberLevel > 85))
 			{
-				final SystemMessage sm = new SystemMessage(2097);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(partyMember);
 				party.getCommandChannel().broadcastPacket(sm);
 				return false;
@@ -304,16 +315,15 @@ public class HeartInfinityDefence extends Script
 			
 			if (!LocationUtil.checkIfInRange(1000, player, partyMember, true))
 			{
-				final SystemMessage sm = new SystemMessage(2096);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_IN_A_LOCATION_WHICH_CANNOT_BE_ENTERED_THEREFORE_IT_CANNOT_BE_PROCESSED);
 				sm.addPcName(partyMember);
 				party.getCommandChannel().broadcastPacket(sm);
 				return false;
 			}
 			
-			final Long reentertime = InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), INSTANCEID);
-			if (System.currentTimeMillis() < reentertime)
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, INSTANCEID))
 			{
-				final SystemMessage sm = new SystemMessage(2100);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
 				sm.addPcName(partyMember);
 				party.getCommandChannel().broadcastPacket(sm);
 				return false;
@@ -323,46 +333,53 @@ public class HeartInfinityDefence extends Script
 		return true;
 	}
 	
+	/**
+	 * Moves a {@code Player} into the instance at the specified coordinates.<br>
+	 * This method checks if the player is already in an instance before proceeding.<br>
+	 * If conditions are met, it creates a new {@code Instance} and teleports all relevant members.
+	 * @param player The {@code Player} entering the instance.
+	 * @param coords The destination coordinates for teleportation.
+	 */
 	protected void enterInstance(Player player, int[] coords)
 	{
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		
 		if (world != null)
 		{
-			if (!(world instanceof HIDWorld))
+			if (world.getTemplateId() != INSTANCEID)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return;
 			}
 			
-			teleportPlayer(player, coords, world.getInstanceId());
+			teleportPlayer(player, coords, world);
 			return;
 		}
 		
 		if (checkConditions(player))
 		{
-			world = new HIDWorld();
-			world.setInstance(InstanceManager.getInstance().createDynamicInstance(INSTANCEID));
-			InstanceManager.getInstance().addWorld(world);
-			LOGGER.info("Heart Infinity Defence started " + INSTANCEID + " Instance: " + world.getInstanceId() + " created by player: " + player.getName());
+			world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(INSTANCEID), player);
+			world.setParameter("npcList", new ArrayList<>());
+			world.setParameter("deadTumors", new ArrayList<>());
+			LOGGER.info("Heart Infinity Defence started " + INSTANCEID + " Instance: " + world.getId() + " created by player: " + player.getName());
 			
 			if (player.isGM())
 			{
-				teleportPlayer(player, coords, world.getInstanceId());
+				teleportPlayer(player, coords, world);
 				world.addAllowed(player);
 			}
 			
 			final Party party = player.getParty();
 			if ((party == null) || (party.getCommandChannel() == null))
 			{
-				teleportPlayer(player, coords, world.getInstanceId());
+				teleportPlayer(player, coords, world);
 				world.addAllowed(player);
 			}
 			else
 			{
 				for (Player partyMember : party.getCommandChannel().getMembers())
 				{
-					teleportPlayer(partyMember, coords, world.getInstanceId());
+					teleportPlayer(partyMember, coords, world);
 					world.addAllowed(partyMember);
 					if (partyMember.getQuestState(qn) == null)
 					{
@@ -371,110 +388,55 @@ public class HeartInfinityDefence extends Script
 				}
 			}
 			
-			((HIDWorld) world).startTime = System.currentTimeMillis();
-			((HIDWorld) world).finishTask = ThreadPool.schedule(new FinishTask((HIDWorld) world), 30 * 60000);
-			((HIDWorld) world).timerTask = ThreadPool.scheduleAtFixedRate(new TimerTask((HIDWorld) world), 298 * 1000, 5 * 60 * 1000);
-			conquestBegins((HIDWorld) world);
+			world.setParameter("startTime", System.currentTimeMillis());
+			final int instanceId = world.getId();
+			final StatSet params = new StatSet();
+			params.set("world", world);
+			startScriptTimer("FINISH_TASK_" + instanceId, params, 30 * 60000, null, player);
+			startScriptTimer("TIMER_TASK_" + instanceId, params, 298 * 1000, 5 * 60 * 1000, null, player);
+			conquestBegins(world, player);
 		}
 	}
 	
-	private void conquestBegins(HIDWorld world)
+	/**
+	 * This method initiates the conquest sequence within the instance.<br>
+	 * It schedules a series of events including mob spawning and door opening.<br>
+	 * It also sets up periodic tasks for tumor respawns and wagon spawns.
+	 * @param world The {@code Instance} object representing the current instance environment.
+	 * @param player The {@code Player} the timers are bound to.
+	 */
+	private void conquestBegins(Instance world, Player player)
 	{
-		ThreadPool.schedule(() ->
-		{
-			broadCastPacket(world, new ExShowScreenMessage("You can hear the undead of Ekimus rushing toward you. It has now begun!", 2, 8000));
-			for (int[] spawn1 : ROOMS_MOBS)
-			{
-				for (int i1 = 0; i1 < spawn1[6]; i1++)
-				{
-					final Npc npc1 = addSpawn(spawn1[0], spawn1[1], spawn1[2], spawn1[3], spawn1[4], false, 0, false, world.getInstanceId());
-					npc1.getSpawn().setRespawnDelay(spawn1[5]);
-					npc1.getSpawn().setAmount(1);
-					if (spawn1[5] > 0)
-					{
-						npc1.getSpawn().startRespawn();
-					}
-					else
-					{
-						npc1.getSpawn().stopRespawn();
-					}
-				}
-			}
-			
-			for (int[] spawn2 : ROOMS_TUMORS)
-			{
-				for (int i2 = 0; i2 < spawn2[6]; i2++)
-				{
-					final Npc npc2 = addSpawn(spawn2[0], spawn2[1], spawn2[2], spawn2[3], spawn2[4], false, 0, false, world.getInstanceId());
-					world.deadTumors.add(npc2);
-				}
-			}
-			
-			InstanceManager.getInstance().getInstance(world.getInstanceId()).getDoor(14240102).openMe();
-			preawakenedEchmus = addSpawn(29161, -179534, 208510, -15496, 16342, false, 0, false, world.getInstanceId());
-			
-			ThreadPool.schedule(() ->
-			{
-				if (!conquestEnded && !world.deadTumors.isEmpty())
-				{
-					for (Npc npc : world.deadTumors)
-					{
-						if (npc != null)
-						{
-							spawnCoffin(npc, world);
-						}
-					}
-				}
-			}, 60000);
-			
-			ThreadPool.schedule(() ->
-			{
-				if (!conquestEnded)
-				{
-					if (!world.deadTumors.isEmpty())
-					{
-						for (Npc npc3 : world.deadTumors)
-						{
-							if (npc3 != null)
-							{
-								npc3.deleteMe();
-							}
-						}
-						
-						world.deadTumors.clear();
-					}
-					
-					for (int[] spawn : ROOMS_ALIVE_TUMORS)
-					{
-						for (int i = 0; i < spawn[6]; i++)
-						{
-							final Npc npc4 = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
-							npc4.setCurrentHp(npc4.getMaxHp() * .5);
-							world.deadTumors.add(npc4);
-						}
-					}
-					
-					broadCastPacket(world, new ExShowScreenMessage("The tumor inside has completely revived. Ekimus started to regain his energy and is desperately looking for his prey...", 2, 8000));
-				}
-			}, tumorRespawnTime);
-			
-			world.wagonSpawnTask = ThreadPool.scheduleAtFixedRate(() -> addSpawn(SOULWAGON, -179544, 207400, -15496, 0, false, 0, false, world.getInstanceId()), 1000, wagonRespawnTime);
-		}, 20000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("CONQUEST_BEGINS_" + world.getId(), params, 20000, null, player);
 	}
 	
-	void spawnCoffin(Npc npc, HIDWorld world)
+	/**
+	 * Spawns a regeneration coffin at the location of an {@code Npc}.<br>
+	 * This method adds the coffin to the current {@code Instance}.
+	 * @param npc The {@code Npc} used to determine the spawn location.
+	 * @param world The {@code Instance} where the coffin will be spawned.
+	 */
+	void spawnCoffin(Npc npc, Instance world)
 	{
-		addSpawn(REGENERATION_COFFIN, npc.getLocation(), world.getInstanceId());
+		addSpawn(REGENERATION_COFFIN, npc.getLocation(), world.getId());
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method processes warping logic and item consumption based on the event name.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} entity associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} value, which is always an empty string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (tmpworld instanceof HIDWorld)
+		final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HIDWorld world = (HIDWorld) tmpworld;
-			
 			if (event.startsWith("warpechmus"))
 			{
 				broadCastPacket(world, new ExShowScreenMessage(player.getParty().getLeader().getName() + "'s party has moved to a different location through the crack in the tumor!", 2, 8000));
@@ -482,7 +444,7 @@ public class HeartInfinityDefence extends Script
 				{
 					if (partyMember.isInsideRadius3D(player, 800))
 					{
-						partyMember.teleToLocation(-179548, 209584, -15504, true);
+						partyMember.teleToLocation(-179548, 209584, -15504, 0, true);
 					}
 				}
 			}
@@ -493,21 +455,22 @@ public class HeartInfinityDefence extends Script
 				{
 					if (partyMember.isInsideRadius3D(player, 400))
 					{
-						partyMember.teleToLocation(-179548, 209584, -15504, true);
+						partyMember.teleToLocation(-179548, 209584, -15504, 0, true);
 					}
 				}
 			}
 			else if (event.startsWith("warp"))
 			{
-				Npc victim = null;
-				victim = world.deadTumor;
+				final StatSet params = world.getParameters();
+				final List<Npc> deadTumors = params.getList("deadTumors", Npc.class);
+				final Npc victim = params.getObject("deadTumor", Npc.class);
 				if (victim != null)
 				{
-					world.deadTumors.add(victim);
+					deadTumors.add(victim);
 				}
 				
 				player.destroyItemByItemId(ItemProcessType.FEE, 13797, 1, player, true);
-				final Location loc = world.deadTumors.get(getRandom(world.deadTumors.size())).getLocation();
+				final Location loc = deadTumors.get(getRandom(deadTumors.size())).getLocation();
 				if (loc != null)
 				{
 					broadCastPacket(world, new ExShowScreenMessage(player.getParty().getLeader().getName() + "'s party has moved to a different location through the crack in the tumor!", 2, 8000));
@@ -526,6 +489,165 @@ public class HeartInfinityDefence extends Script
 	}
 	
 	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("CONQUEST_BEGINS_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			broadCastPacket(world, new ExShowScreenMessage("You can hear the undead of Ekimus rushing toward you. It has now begun!", 2, 8000));
+			final int worldId = world.getId();
+			for (int[] spawn1 : ROOMS_MOBS)
+			{
+				for (int i1 = 0; i1 < spawn1[6]; i1++)
+				{
+					final Spawn npcSpawn = addSpawn(spawn1[0], spawn1[1], spawn1[2], spawn1[3], spawn1[4], false, 0, false, worldId).getSpawn();
+					npcSpawn.setRespawnDelay(spawn1[5]);
+					npcSpawn.setAmount(1);
+					if (spawn1[5] > 0)
+					{
+						npcSpawn.startRespawn();
+					}
+					else
+					{
+						npcSpawn.stopRespawn();
+					}
+				}
+			}
+			
+			final List<Npc> deadTumors = world.getParameters().getList("deadTumors", Npc.class);
+			for (int[] spawn2 : ROOMS_TUMORS)
+			{
+				for (int i2 = 0; i2 < spawn2[6]; i2++)
+				{
+					deadTumors.add(addSpawn(spawn2[0], spawn2[1], spawn2[2], spawn2[3], spawn2[4], false, 0, false, worldId));
+				}
+			}
+			
+			world.getDoor(14240102).openMe();
+			preawakenedEchmus = addSpawn(29161, -179534, 208510, -15496, 16342, false, 0, false, worldId);
+			
+			final StatSet timerParams = new StatSet();
+			timerParams.set("world", world);
+			startScriptTimer("SPAWN_COFFINS_" + worldId, timerParams, 60000, null, player);
+			startScriptTimer("ALIVE_TUMORS_" + worldId, timerParams, tumorRespawnTime, null, player);
+			startScriptTimer("WAGON_SPAWN_" + worldId, timerParams, 1000, wagonRespawnTime, null, player);
+		}
+		else if (event.startsWith("SPAWN_COFFINS_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			final List<Npc> deadTumors = world.getParameters().getList("deadTumors", Npc.class);
+			if (!conquestEnded && !deadTumors.isEmpty())
+			{
+				for (Npc deadTumor : deadTumors)
+				{
+					if (deadTumor != null)
+					{
+						spawnCoffin(deadTumor, world);
+					}
+				}
+			}
+		}
+		else if (event.startsWith("ALIVE_TUMORS_"))
+		{
+			if (!conquestEnded)
+			{
+				final Instance world = params.getObject("world", Instance.class);
+				final List<Npc> deadTumors = world.getParameters().getList("deadTumors", Npc.class);
+				if (!deadTumors.isEmpty())
+				{
+					for (Npc npc3 : deadTumors)
+					{
+						if (npc3 != null)
+						{
+							npc3.deleteMe();
+						}
+					}
+					
+					deadTumors.clear();
+				}
+				
+				final int worldId = world.getId();
+				for (int[] spawn : ROOMS_ALIVE_TUMORS)
+				{
+					for (int i = 0; i < spawn[6]; i++)
+					{
+						final Npc npc4 = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, worldId);
+						npc4.setCurrentHp(npc4.getMaxHp() * .5);
+						deadTumors.add(npc4);
+					}
+				}
+				
+				broadCastPacket(world, new ExShowScreenMessage("The tumor inside has completely revived. Ekimus started to regain his energy and is desperately looking for his prey...", 2, 8000));
+			}
+		}
+		else if (event.startsWith("WAGON_SPAWN_"))
+		{
+			addSpawn(SOULWAGON, -179544, 207400, -15496, 0, false, 0, false, params.getObject("world", Instance.class).getId());
+		}
+		else if (event.startsWith("TUMOR_REVIVAL_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			final StatSet worldParams = world.getParameters();
+			worldParams.getObject("deadTumor", Npc.class).deleteMe();
+			final Npc alivetumor = addSpawn(ALIVETUMOR, params.getObject("loc", Location.class), world.getId());
+			alivetumor.setCurrentHp(alivetumor.getMaxHp() * .25);
+			worldParams.getList("npcList", Npc.class).add(alivetumor);
+			wagonRespawnTime -= 10000;
+			broadCastPacket(world, new ExShowScreenMessage("The tumor inside has completely revived. Ekimus started to regain his energy and is desperately looking for his prey...", 2, 8000));
+		}
+		else if (event.startsWith("TIMER_TASK_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			final long time = ((world.getParameters().getLong("startTime", 0) + (25 * 60 * 1000)) - System.currentTimeMillis()) / 60000;
+			if (time == 0)
+			{
+				conquestConclusion(world);
+			}
+			else
+			{
+				if (time == 15)
+				{
+					for (int[] spawn : ROOMS_BOSSES)
+					{
+						for (int i = 0; i < spawn[6]; i++)
+						{
+							addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getId());
+						}
+					}
+				}
+			}
+		}
+		else if (event.startsWith("FINISH_TASK_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			conquestEnded = true;
+			final Instance inst = InstanceManager.getInstance().getInstance(world.getId());
+			if (inst != null)
+			{
+				for (Player member : world.getAllowed())
+				{
+					final QuestState qs = member.getQuestState(Q00697_DefendTheHallOfErosion.class.getSimpleName());
+					if ((qs != null) && qs.isCond(1))
+					{
+						qs.set("defenceDone", 1);
+					}
+				}
+				
+				broadCastPacket(world, new ExShowScreenMessage("Congratulations! You have succeeded! The instance will shortly expire.", 2, 8000));
+				inst.removeNpcs();
+				inst.setDuration(5);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * This method checks if the player has started the quest and teleports them if they talk to specific NPCs.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return An empty {@code String}.
+	 */
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final int npcId = npc.getId();
@@ -543,19 +665,24 @@ public class HeartInfinityDefence extends Script
 		return "";
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It handles specific logic for spawning monsters and killing the NPC if certain conditions are met.
+	 * @param npc The {@code Npc} that was entered by the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon A boolean indicating if the action involves a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIDWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HIDWorld world = (HIDWorld) tmpworld;
-			
 			if (npc.getId() == 18668)
 			{
 				for (int i = 0; i < getRandom(1, 4); i++)
 				{
-					addSpawn(getRandomEntry(MONSTERS), npc.getLocation(), world.getInstanceId());
+					addSpawn(getRandomEntry(MONSTERS), npc.getLocation(), world.getId());
 				}
 				
 				npc.doDie(npc);
@@ -563,59 +690,78 @@ public class HeartInfinityDefence extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the movement and AI behavior of the spawned entity.<br>
+	 * Specific logic is applied to non-moving NPCs and the soul wagon.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (ArrayUtil.contains(NOTMOVE, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(NOTMOVE, npcId))
 		{
 			npc.setRandomWalking(false);
 			npc.setImmobilized(true);
 		}
 		
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if ((tmpworld instanceof HIDWorld) && (npc.getId() == SOULWAGON))
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID) && (npcId == SOULWAGON))
 		{
 			// npc.asMonster().setPassive(true);
 			npc.asMonster().getAI().setIntentionIdle();
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles specific logic for unique NPCs like the tumor.<br>
+	 * It manages item drops, world state updates, and scheduled respawns.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the NPC.
+	 * @param isSummon Indicates if the NPC was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIDWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HIDWorld world = (HIDWorld) tmpworld;
 			final Location loc = npc.getLocation();
-			if (npc.getId() == ALIVETUMOR)
+			final int npcId = npc.getId();
+			if (npcId == ALIVETUMOR)
 			{
 				npc.dropItem(player, 13797, getRandom(2, 5));
 				npc.deleteMe();
-				world.deadTumor = addSpawn(DEADTUMOR, loc, world.getInstanceId());
-				world.deadTumors.add(world.deadTumor);
+				final Npc deadTumor = addSpawn(DEADTUMOR, loc, world.getId());
+				world.setParameter("deadTumor", deadTumor);
+				world.getParameters().getList("deadTumors", Npc.class).add(deadTumor);
 				wagonRespawnTime += 10000;
 				broadCastPacket(world, new ExShowScreenMessage("The tumor inside has been destroyed! The speed that Ekimus calls out his prey has slowed down!", 2, 8000));
 				
-				ThreadPool.schedule(() ->
-				{
-					world.deadTumor.deleteMe();
-					final Npc alivetumor = addSpawn(ALIVETUMOR, loc, world.getInstanceId());
-					alivetumor.setCurrentHp(alivetumor.getMaxHp() * .25);
-					world.npcList.add(alivetumor);
-					wagonRespawnTime -= 10000;
-					broadCastPacket(world, new ExShowScreenMessage("The tumor inside has completely revived. Ekimus started to regain his energy and is desperately looking for his prey...", 2, 8000));
-				}, tumorRespawnTime);
+				final StatSet timerParams = new StatSet();
+				timerParams.set("world", world);
+				timerParams.set("loc", loc);
+				startScriptTimer("TUMOR_REVIVAL_" + deadTumor.getObjectId(), timerParams, tumorRespawnTime, null, player);
 			}
 			
-			if (npc.getId() == 18711)
+			if (npcId == 18711)
 			{
 				tumorRespawnTime += 5 * 1000;
 			}
 		}
 	}
 	
-	protected void notifyWagonArrived(Npc npc, HIDWorld world)
+	/**
+	 * This method is called when a wagon arrives at its destination.<br>
+	 * It checks if the required number of coffins have been created.<br>
+	 * If the goal is met, it triggers the conquest conclusion.<br>
+	 * Otherwise, it broadcasts a message to all players regarding the remaining count.
+	 * @param npc The {@code Npc} that triggered the arrival event.
+	 * @param world The {@code Instance} where the action occurs.
+	 */
+	protected void notifyWagonArrived(Npc npc, Instance world)
 	{
 		coffinsCreated++;
 		if (coffinsCreated == 20)
@@ -630,128 +776,47 @@ public class HeartInfinityDefence extends Script
 		}
 	}
 	
-	private class TimerTask implements Runnable
+	/**
+	 * Handles the logic for ending a conquest.<br>
+	 * This method cancels all active timer tasks in the world.<br>
+	 * It broadcasts a failure message to all players.<br>
+	 * Finally, it cleans up NPCs and resets the instance duration.
+	 * @param world The {@code Instance} object containing the current instance data.
+	 */
+	protected void conquestConclusion(Instance world)
 	{
-		private final HIDWorld _world;
-		
-		TimerTask(HIDWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			final long time = ((_world.startTime + (25 * 60 * 1000)) - System.currentTimeMillis()) / 60000;
-			if (time == 0)
-			{
-				conquestConclusion(_world);
-			}
-			else
-			{
-				if (time == 15)
-				{
-					for (int[] spawn : ROOMS_BOSSES)
-					{
-						for (int i = 0; i < spawn[6]; i++)
-						{
-							addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, _world.getInstanceId());
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	class FinishTask implements Runnable
-	{
-		private final HIDWorld _world;
-		
-		FinishTask(HIDWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (_world != null)
-			{
-				conquestEnded = true;
-				final Instance inst = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-				if (inst != null)
-				{
-					for (Player player : _world.getAllowed())
-					{
-						final QuestState qs = player.getQuestState(Q00697_DefendTheHallOfErosion.class.getSimpleName());
-						if ((qs != null) && qs.isCond(1))
-						{
-							qs.set("defenceDone", 1);
-						}
-					}
-					
-					broadCastPacket(_world, new ExShowScreenMessage("Congratulations! You have succeeded! The instance will shortly expire.", 2, 8000));
-					inst.removeNpcs();
-					if (inst.getPlayers().isEmpty())
-					{
-						inst.setDuration(5 * 60000);
-					}
-					else
-					{
-						inst.setDuration(5 * 60000);
-						inst.setEmptyDestroyTime(5 * 60000);
-					}
-				}
-			}
-		}
-	}
-	
-	protected void conquestConclusion(HIDWorld world)
-	{
-		if (world.timerTask != null)
-		{
-			world.timerTask.cancel(false);
-		}
-		
-		if (world.finishTask != null)
-		{
-			world.finishTask.cancel(false);
-		}
-		
-		if (world.wagonSpawnTask != null)
-		{
-			world.wagonSpawnTask.cancel(false);
-		}
+		final int instanceId = world.getId();
+		cancelScriptTimers("TIMER_TASK_" + instanceId);
+		cancelScriptTimers("FINISH_TASK_" + instanceId);
+		cancelScriptTimers("WAGON_SPAWN_" + instanceId);
 		
 		broadCastPacket(world, new ExShowScreenMessage("You have failed... The instance will shortly expire.", 2, 8000));
 		
 		conquestEnded = true;
-		final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+		final Instance inst = InstanceManager.getInstance().getInstance(world.getId());
 		if (inst != null)
 		{
 			inst.removeNpcs();
-			if (inst.getPlayers().isEmpty())
-			{
-				inst.setDuration(5 * 60000);
-			}
-			else
-			{
-				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(5 * 60000);
-			}
+			inst.setDuration(5);
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is an attackable entity.<br>
+	 * It specifically handles the arrival of the soul wagon in the world.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of the zone entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isAttackable())
 		{
 			final Attackable npc = creature.asAttackable();
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof HIDWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == INSTANCEID))
 			{
-				final HIDWorld world = (HIDWorld) tmpworld;
 				if (npc.getId() == SOULWAGON)
 				{
 					notifyWagonArrived(npc, world);
@@ -761,11 +826,17 @@ public class HeartInfinityDefence extends Script
 		}
 	}
 	
-	protected void broadCastPacket(HIDWorld world, ServerPacket packet)
+	/**
+	 * Sends a {@code ServerPacket} to all online players in the instance.<br>
+	 * It checks if the player is currently inside the correct {@code Instance}.
+	 * @param world The {@code Instance} containing the players.
+	 * @param packet The {@code ServerPacket} to be sent to each player.
+	 */
+	protected void broadCastPacket(Instance world, ServerPacket packet)
 	{
 		for (Player player : world.getAllowed())
 		{
-			if ((player != null) && player.isOnline() && (player.getInstanceId() == world.getInstanceId()))
+			if ((player != null) && player.isOnline() && (player.getInstanceId() == world.getId()))
 			{
 				player.sendPacket(packet);
 			}

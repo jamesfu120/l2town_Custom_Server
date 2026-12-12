@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of achievement boxes available to players.<br>
+ * This enum is used to categorize rewards and progression milestones within the game.
  * @author Serenitty
  */
 public enum AchievementBoxType

@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet provides information about a {@code Door} to the client.<br>
+ * It is used to synchronize door states and properties in the game world.
+ */
 public class DoorInfo extends ServerPacket
 {
 	private final Door _door;
 	
+	/**
+	 * Creates a new {@code DoorInfo} object.<br>
+	 * This constructor initializes the packet with data from a specific {@code Door}.
+	 * @param door The {@code Door} instance to include in this packet.
+	 */
 	public DoorInfo(Door door)
 	{
 		_door = door;

@@ -23,13 +23,8 @@ package org.l2jmobius.commons.crypt;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Blowfish cipher implementation with ECB processing for L2J packet encryption.<br>
- * Provides checksum validation and XOR encryption for secure server communication.
- * <ul>
- * <li>Packet checksum verification and generation for integrity validation.</li>
- * <li>XOR pass encryption for initial login server to game client handshake.</li>
- * <li>Blowfish ECB encryption/decryption for ongoing packet security.</li>
- * </ul>
+ * This class handles the Blowfish cipher implementation with {@code ECB} processing for L2J packet encryption.<br>
+ * It provides checksum validation and XOR encryption to ensure secure communication between the server and the client.
  */
 public class NewCrypt
 {
@@ -51,8 +46,9 @@ public class NewCrypt
 	private final BlowfishEngine _blowfishCipher;
 	
 	/**
-	 * Creates new crypt instance with blowfish key bytes.
-	 * @param blowfishKey
+	 * Creates a new instance of {@code NewCrypt}.<br>
+	 * This constructor initializes the internal {@code BlowfishEngine} using the provided key.
+	 * @param blowfishKey The byte array containing the secret key for encryption.
 	 */
 	public NewCrypt(byte[] blowfishKey)
 	{
@@ -61,8 +57,10 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Creates new crypt instance with string key converted to bytes.
-	 * @param key
+	 * Creates a new instance of {@code NewCrypt} using a string key.<br>
+	 * This method converts the provided {@code String} into bytes using UTF-8 encoding.<br>
+	 * The resulting bytes are used to initialize the internal encryption engine.
+	 * @param key The string value used to generate the encryption key.
 	 */
 	public NewCrypt(String key)
 	{
@@ -70,9 +68,11 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Verifies packet checksum for entire data array.
-	 * @param rawData data array to be verified
-	 * @return true when the checksum of the data is valid, false otherwise
+	 * Validates the integrity of the provided data.<br>
+	 * This method checks if the {@code rawData} contains a valid checksum.<br>
+	 * It uses the full length of the array for verification.
+	 * @param rawData The byte array to be checked.
+	 * @return {@code true} if the checksum is valid, {@code false} otherwise.
 	 */
 	public static boolean verifyChecksum(byte[] rawData)
 	{
@@ -80,12 +80,13 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Verifies packet checksum for data integrity validation.<br>
-	 * Used for login server to game client and game server communication.
-	 * @param rawData data array to be verified
-	 * @param offset at which offset to start verifying
-	 * @param size number of bytes to verify
-	 * @return true if the checksum of the data is valid, false otherwise
+	 * Verifies the integrity of a data packet using a checksum.<br>
+	 * This method checks if the last 4 bytes match the calculated XOR sum.<br>
+	 * It returns {@code false} if the size is invalid or the checksum fails.
+	 * @param rawData The byte array containing the data to verify.
+	 * @param offset The starting position in the array.
+	 * @param size The total number of bytes to process.
+	 * @return {@code true} if the checksum is valid, otherwise {@code false}.
 	 */
 	public static boolean verifyChecksum(byte[] rawData, int offset, int size)
 	{
@@ -119,8 +120,10 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Appends packet checksum to entire data array.
-	 * @param rawData data array to compute the checksum from
+	 * This method calculates and adds a checksum to the provided data.<br>
+	 * It modifies the {@code rawData} array directly.<br>
+	 * Use this to ensure data integrity before transmission.
+	 * @param rawData The byte array to be updated with a checksum.
 	 */
 	public static void appendChecksum(byte[] rawData)
 	{
@@ -128,10 +131,11 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Computes and appends packet checksum at the end of the packet.
-	 * @param rawData data array to compute the checksum from
-	 * @param offset offset where to start in the data array
-	 * @param size number of bytes to compute the checksum from
+	 * Calculates and appends a checksum to the provided byte array.<br>
+	 * This method ensures data integrity by updating the last 4 bytes of the specified range.
+	 * @param rawData The {@code byte[]} containing the data to process.
+	 * @param offset The starting index in {@code rawData}.
+	 * @param size The total length of the data segment to include in the checksum.
 	 */
 	public static void appendChecksum(byte[] rawData, int offset, int size)
 	{
@@ -162,10 +166,11 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Encrypts packet with XOR encoding and appends the XOR key to entire data array.<br>
-	 * Assumes sufficient room exists for the key without overwriting data.
-	 * @param rawData The raw bytes to be encrypted
-	 * @param xorKey The 4 bytes (int) XOR key
+	 * Encrypts the provided data using an XOR operation.<br>
+	 * This method applies a simple XOR cipher to every byte in the array.<br>
+	 * It is used for basic packet encryption during the handshake process.
+	 * @param rawData The {@code byte[]} array containing the data to be encrypted.
+	 * @param xorKey The {@code int} key used to perform the XOR operation.
 	 */
 	public static void encXORPass(byte[] rawData, int xorKey)
 	{
@@ -173,12 +178,13 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Encrypts packet with XOR encoding and appends the XOR key to the data.<br>
-	 * Assumes sufficient room exists for the key without overwriting data.
-	 * @param rawData The raw bytes to be encrypted
-	 * @param offset The beginning of the data to be encrypted
-	 * @param size Length of the data to be encrypted
-	 * @param xorKey The 4 bytes (int) XOR key
+	 * Performs an XOR encryption pass on a specific section of the data.<br>
+	 * This method modifies the {@code rawData} array in place.<br>
+	 * It uses a rolling key based on the provided {@code xorKey}.
+	 * @param rawData The byte array to be encrypted.
+	 * @param offset The starting position within the array.
+	 * @param size The number of bytes to process.
+	 * @param xorKey The initial key used for the XOR operation.
 	 */
 	public static void encXORPass(byte[] rawData, int offset, int size, int xorKey)
 	{
@@ -211,11 +217,12 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Decrypts data using Blowfish cipher in ECB mode.<br>
-	 * Results are placed directly inside the raw array without error checking.
-	 * @param rawData the data array to be decrypted
-	 * @param offset the offset at which to start decrypting
-	 * @param size the number of bytes to be decrypted
+	 * Decrypts a specific portion of the provided byte array.<br>
+	 * This method uses the {@code BlowfishEngine} to process data in blocks.<br>
+	 * It modifies the {@code rawData} array directly.
+	 * @param rawData The byte array containing the encrypted data.
+	 * @param offset The starting position within the array to begin decryption.
+	 * @param size The number of bytes to decrypt from the starting offset.
 	 */
 	public void decrypt(byte[] rawData, int offset, int size)
 	{
@@ -226,11 +233,11 @@ public class NewCrypt
 	}
 	
 	/**
-	 * Encrypts data using Blowfish cipher in ECB mode.<br>
-	 * Results are placed directly inside the raw array without error checking.
-	 * @param rawData the data array to be encrypted
-	 * @param offset the offset at which to start encrypting
-	 * @param size the number of bytes to be encrypted
+	 * Encrypts a specific portion of the provided byte array.<br>
+	 * This method uses the {@code BlowfishEngine} to process data in blocks.
+	 * @param rawData The byte array containing the data to be encrypted.
+	 * @param offset The starting position within the array.
+	 * @param size The number of bytes to encrypt from the starting position.
 	 */
 	public void crypt(byte[] rawData, int offset, int size)
 	{

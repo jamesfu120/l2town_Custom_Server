@@ -421,7 +421,8 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>8000</reuseDelay>
 		<trait>SLEEP</trait>
@@ -441,7 +442,8 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="15532" toLevel="1" name="Pupil Focus">

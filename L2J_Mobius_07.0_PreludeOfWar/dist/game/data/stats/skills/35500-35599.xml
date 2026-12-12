@@ -788,14 +788,14 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>300000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="OpNotInEvent" />
 		</conditions>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -863,14 +863,14 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>300000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="OpNotInEvent" />
 		</conditions>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>

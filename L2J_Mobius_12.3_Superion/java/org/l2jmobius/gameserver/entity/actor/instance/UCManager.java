@@ -37,16 +37,32 @@ import org.l2jmobius.gameserver.mechanics.undergroundColiseum.UCWaiting;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Manages the logic and state for the Underground Coliseum instance.<br>
+ * This class handles team organization, arena mechanics, and player progression within the {@code UCArena}.
+ */
 public class UCManager extends Folk
 {
 	private static final Logger LOGGER = Logger.getLogger(UCManager.class.getName());
 	
+	/**
+	 * Creates a new instance of {@code UCManager}.<br>
+	 * This constructor initializes the manager using a specific template.<br>
+	 * It sets the instance type to {@code InstanceType.UCManagerInstance}.
+	 * @param template The {@code NpcTemplate} used to create this manager.
+	 */
 	public UCManager(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.UCManagerInstance);
 	}
 	
+	/**
+	 * Processes bypass commands for the Underground Coliseum NPC.<br>
+	 * It handles registration, cancellation, and team information requests.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command to execute.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -106,9 +122,11 @@ public class UCManager extends Folk
 					return;
 				}
 				
-				if ((arena.getTeams()[0].getParty() != null) || (arena.getTeams()[1].getParty() != null))
+				final Party team0Party = arena.getTeams()[0].getParty();
+				final Party team1Party = arena.getTeams()[1].getParty();
+				if ((team0Party != null) || (team1Party != null))
 				{
-					if ((arena.getTeams()[0].getParty() == party) || (arena.getTeams()[1].getParty() == party))
+					if ((team0Party == party) || (team1Party == party))
 					{
 						html.setFile(player, "data/html/undergroundColiseum/alreadyRegistered.htm");
 						player.sendPacket(html);
@@ -133,7 +151,8 @@ public class UCManager extends Folk
 						return;
 					}
 					
-					if (!((member.getLevel() >= arena.getMinLevel()) && (member.getLevel() <= arena.getMaxLevel())))
+					final int memberLevel = member.getLevel();
+					if (!((memberLevel >= arena.getMinLevel()) && (memberLevel <= arena.getMaxLevel())))
 					{
 						final NpcHtmlMessage packet = new NpcHtmlMessage(getObjectId());
 						packet.setFile(member, "data/html/undergroundColiseum/wrongLevel.htm");
@@ -230,39 +249,38 @@ public class UCManager extends Folk
 			final NpcHtmlMessage packet = new NpcHtmlMessage(getObjectId());
 			packet.setFile(player, "data/html/undergroundColiseum/view-participating-teams.htm");
 			
-			String list = "";
-			int i = 0;
+			final StringBuilder list = new StringBuilder();
 			final int currentReg = arena.getWaitingList().size();
-			for (i = 1; i <= 5; i++)
+			for (int i = 1; i <= 5; i++)
 			{
 				if (i > currentReg)
 				{
-					list += i + ". (Participating Team: Team)<br>";
+					list.append(i).append(". (Participating Team: Team)<br>");
 				}
 				else
 				{
 					final Party party = arena.getWaitingList().get(i - 1).getParty();
 					if (party == null)
 					{
-						list += i + ". (Participating Team: Team)<br>";
+						list.append(i).append(". (Participating Team: Team)<br>");
 					}
 					else
 					{
-						String teamList = "";
+						final StringBuilder teamList = new StringBuilder();
 						for (Player m : party.getMembers())
 						{
 							if (m != null)
 							{
-								teamList += m.getName() + ";";
+								teamList.append(m.getName()).append(';');
 							}
 						}
 						
-						list += i + ". (Participating Team: <font color=00ffff>" + teamList + "</font>)<br>";
+						list.append(i).append(". (Participating Team: <font color=00ffff>").append(teamList).append("</font>)<br>");
 					}
 				}
 			}
 			
-			packet.replace("%list%", list);
+			packet.replace("%list%", list.toString());
 			player.sendPacket(packet);
 		}
 		else
@@ -271,6 +289,14 @@ public class UCManager extends Folk
 		}
 	}
 	
+	/**
+	 * Retrieves the file path for a specific NPC HTML template.<br>
+	 * This method constructs a path based on the provided ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @param player The {@code Player} object associated with the request.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value, Player player)
 	{

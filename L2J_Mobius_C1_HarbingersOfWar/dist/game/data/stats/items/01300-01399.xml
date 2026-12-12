@@ -186,9 +186,9 @@
 		<set name="material" val="WOOD" />
 		<set name="weight" val="150" />
 		<set name="price" val="3340000" />
-		<set name="soulshots" val="9" />
+		<set name="soulshots" val="0" />
 		<set name="spiritshots" val="3" />
-		<set name="mp_consume" val="7" />
+		<set name="mp_consume" val="9" />
 		<set name="reuse_delay" val="10" />
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -778,7 +778,7 @@
 		<set name="crystal_type" val="S" />
 		<set name="material" val="ADAMANTAITE" />
 		<set name="weight" val="3" />
-		<set name="price" val="10" />
+		<set name="price" val="9" />
 		<!-- <set name="enchant_enabled" val="true" />NOTE: Retail typo. -->
 		<set name="is_stackable" val="true" />
 	</item>
@@ -1076,7 +1076,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1371" type="EtcItem" name="Spellbook: Twister">
 		<!-- Spellbook required for Twister magic. Used by Dark Wizards. -->
@@ -1084,7 +1084,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1372" type="EtcItem" name="Spellbook: Blaze">
 		<!-- Spellbook required for Blaze magic. Used by Human Wizards. -->
@@ -1092,7 +1092,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1373" type="EtcItem" name="Magic Gem">
 		<!-- An ingredient needed for certain magic. -->
@@ -1171,7 +1171,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1378" type="EtcItem" name="Spellbook: Touch of God">
 		<!-- Spellbook required for Divine Heal magic. Used by Human Knights. -->
@@ -1179,7 +1179,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="1550" />
+		<set name="price" val="1600" />
 	</item>
 	<item id="1379" type="EtcItem" name="Spellbook: Cure Bleeding">
 		<!-- Spellbook required for Cure Bleeding magic. Used by Elven Scouts. -->
@@ -1195,7 +1195,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="2600" />
+		<set name="price" val="500" />
 	</item>
 	<item id="1381" type="EtcItem" name="Spellbook: Freezing Strike">
 		<!-- Spellbook required for Freezing Strike magic. Used by Palus Knights and Assassins. -->
@@ -1219,7 +1219,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1384" type="EtcItem" name="Spellbook: Speed Walk">
 		<!-- Spellbook required for Sprint magic. Used by Elven Knights and Elven Scouts. -->
@@ -1243,7 +1243,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1387" type="EtcItem" name="Spellbook: Resist Poison">
 		<!-- Spellbook required for Resist Poison magic. Used by Elven Oracles. -->
@@ -1347,6 +1347,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 </list>

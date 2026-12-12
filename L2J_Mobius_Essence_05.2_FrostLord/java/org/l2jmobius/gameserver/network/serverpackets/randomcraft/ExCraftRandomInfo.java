@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the rewards for a random craft to the client.<br>
+ * It contains the list of items that can be obtained from the {@code RandomCraft} system.
  * @author Mode
  */
 public class ExCraftRandomInfo extends ServerPacket
 {
 	private final List<RandomCraftRewardItemHolder> _rewards;
 	
+	/**
+	 * Creates a new {@code ExCraftRandomInfo} packet for a specific player.<br>
+	 * This constructor retrieves the rewards from the player's random craft.
+	 * @param player The {@code Player} object used to fetch the reward data.
+	 */
 	public ExCraftRandomInfo(Player player)
 	{
 		_rewards = player.getRandomCraft().getRewards();

@@ -22,18 +22,21 @@ package org.l2jmobius.commons.network.packet;
 
 import java.lang.Thread.UncaughtExceptionHandler;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.RejectedExecutionHandler;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.network.Client;
 import org.l2jmobius.commons.network.Connection;
 import org.l2jmobius.commons.network.ConnectionConfig;
+import org.l2jmobius.commons.network.protection.ProtectionConfig;
 
 /**
- * Thread-pool-based executor for incoming network packets.<br>
- * Received packets are submitted here after successful parsing so that their {@link ReadablePacket#run()} logic executes off the I/O thread.
+ * This class provides a thread-pool-based executor for handling incoming network packets.<br>
+ * It ensures that the {@code run()} logic of a {@code ReadablePacket} executes off the I/O thread after successful parsing.
  * @param <T> the client type associated with the packets being executed
  * @author Mobius
  */
@@ -44,27 +47,65 @@ public class PacketExecutor<T extends Client<Connection<T>>>
 	private final ThreadPoolExecutor _executor;
 	
 	/**
-	 * Creates an executor sized according to {@link ConnectionConfig#threadPoolSize}.
-	 * @param config the connection configuration supplying pool size and thread priority
+	 * Creates a new {@code PacketExecutor} instance.<br>
+	 * This constructor initializes the internal thread pool using settings from the provided configuration.
+	 * @param config the {@code ConnectionConfig} used to set the pool size and thread priority
 	 */
 	public PacketExecutor(ConnectionConfig config)
 	{
-		_executor = new ThreadPoolExecutor(config.threadPoolSize, Integer.MAX_VALUE, 1, TimeUnit.MINUTES, new LinkedBlockingQueue<>(), new PacketThreadFactory("PacketExecutor", config.threadPriority));
+		// The queue is bounded so that packets arriving faster than they are executed cannot grow the heap without limit.
+		// Maximum pool size equals the core size because a bounded queue would otherwise spawn threads up to the maximum once it fills.
+		_executor = new ThreadPoolExecutor(config.threadPoolSize, config.threadPoolSize, 1, TimeUnit.MINUTES, new LinkedBlockingQueue<>(ProtectionConfig.PACKET_QUEUE_LIMIT), new PacketThreadFactory("PacketExecutor", config.threadPriority), new DiscardPolicy());
 	}
 	
 	/**
-	 * Submits a packet for execution on a worker thread.
-	 * @param packet the packet to execute
+	 * This method processes a network packet.<br>
+	 * It submits the {@code ReadablePacket} to a thread pool for execution.<br>
+	 * The logic runs off the main I/O thread to improve performance.
+	 * @param packet the {@code ReadablePacket} to be executed
 	 */
 	public void execute(ReadablePacket<T> packet)
 	{
 		try
 		{
-			_executor.execute(new PacketRunnable<>(packet));
+			// Queue on the client so its packets run one at a time; a check made by one packet cannot be invalidated by another packet of the same client running beside it.
+			final T client = packet.getClient();
+			if (client == null)
+			{
+				_executor.execute(new PacketRunnable<>(packet));
+				return;
+			}
+			
+			if (client.queuePacketExecution(new PacketRunnable<>(packet)))
+			{
+				_executor.execute(client::drainPacketExecution);
+			}
 		}
 		catch (Exception e)
 		{
 			LOGGER.log(Level.WARNING, "Failed to submit " + packet.getClass().getSimpleName(), e);
+		}
+	}
+	
+	/**
+	 * Discards packets that arrive once the execution queue is full, logging at most one warning per interval.
+	 */
+	private static class DiscardPolicy implements RejectedExecutionHandler
+	{
+		private static final long LOG_INTERVAL = 60000;
+		
+		private final AtomicLong _lastLog = new AtomicLong();
+		
+		@Override
+		public void rejectedExecution(Runnable runnable, ThreadPoolExecutor executor)
+		{
+			// Discarding the packet beats exhausting the heap; the read side rate limit is what keeps a flood from reaching this point.
+			final long currentTime = System.currentTimeMillis();
+			final long lastLog = _lastLog.get();
+			if (((currentTime - lastLog) > LOG_INTERVAL) && _lastLog.compareAndSet(lastLog, currentTime))
+			{
+				LOGGER.warning("PacketExecutor: Queue limit of " + ProtectionConfig.PACKET_QUEUE_LIMIT + " reached, discarding packets.");
+			}
 		}
 	}
 	

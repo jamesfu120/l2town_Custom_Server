@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerInvSize.
+ * Checks if a player's inventory size meets a specific requirement.<br>
+ * This condition is used to verify the amount of space available in a {@code Player} inventory.
  * @author Kerberos
  */
 public class ConditionPlayerInvSize extends Condition
@@ -30,14 +31,25 @@ public class ConditionPlayerInvSize extends Condition
 	private final int _size;
 	
 	/**
-	 * Instantiates a new condition player inv size.
-	 * @param size the size
+	 * Creates a new {@code ConditionPlayerInvSize} instance.<br>
+	 * This condition checks the inventory size of a player.
+	 * @param size The required inventory size to check.
 	 */
 	public ConditionPlayerInvSize(int size)
 	{
 		_size = size;
 	}
 	
+	/**
+	 * Checks if the {@code effector} has enough inventory space.<br>
+	 * It verifies that the current non-quest items do not exceed the limit minus the required size.<br>
+	 * If the {@code effector} is not a {@code Player}, it returns {@code true}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the check.
+	 * @return {@code true} if there is enough space, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

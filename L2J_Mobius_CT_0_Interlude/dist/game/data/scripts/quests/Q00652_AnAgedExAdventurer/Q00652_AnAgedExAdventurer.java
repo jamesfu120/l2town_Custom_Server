@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * An Aged Ex-Adventurer (652)
+ */
 public class Q00652_AnAgedExAdventurer extends Quest
 {
 	// NPCs
@@ -77,7 +80,7 @@ public class Q00652_AnAgedExAdventurer extends Quest
 				st.startQuest();
 				takeItems(player, SOULSHOT_C, 100);
 				npc.getAI().setIntentionMoveTo(new Location(85326, 7869, -3620));
-				startQuestTimer("apparition_npc", 6000, npc, player, false);
+				startScriptTimer("apparition_npc", 6000, npc, player, false);
 			}
 			else
 			{
@@ -85,7 +88,14 @@ public class Q00652_AnAgedExAdventurer extends Quest
 				st.exitQuest(true);
 			}
 		}
-		else if (event.equals("apparition_npc"))
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("apparition_npc"))
 		{
 			int chance = getRandom(5);
 			
@@ -100,10 +110,7 @@ public class Q00652_AnAgedExAdventurer extends Quest
 			
 			npc.deleteMe();
 			addSpawn(TANTAN, SPAWNS[chance].getX(), SPAWNS[chance].getY(), SPAWNS[chance].getZ(), SPAWNS[chance].getHeading(), false, 0);
-			return null;
 		}
-		
-		return htmltext;
 	}
 	
 	@Override

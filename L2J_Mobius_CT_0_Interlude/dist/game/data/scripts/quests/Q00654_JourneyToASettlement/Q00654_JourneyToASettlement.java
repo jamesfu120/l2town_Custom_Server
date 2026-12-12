@@ -20,6 +20,8 @@
  */
 package quests.Q00654_JourneyToASettlement;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -29,6 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00119_LastImperialPrince.Q00119_LastImperialPrince;
 
 /**
+ * Journey to a Settlement (654)
  * @author Skache
  */
 public class Q00654_JourneyToASettlement extends Quest
@@ -43,8 +46,8 @@ public class Q00654_JourneyToASettlement extends Quest
 	private static final int CANYON_ANTELOPE_SLAVE = 21295;
 	
 	// Drop
-	private static final int DROP_CHANCE = 30; // Retail 30%
-	private static final int DROP_AMOUNT = 1; // Retail 1
+	private static final int DROP_CHANCE = 20;
+	private static final int DROP_AMOUNT = 1;
 	
 	public Q00654_JourneyToASettlement()
 	{
@@ -69,16 +72,31 @@ public class Q00654_JourneyToASettlement extends Quest
 		{
 			case "31453-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 74))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31453-03.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "31453-06.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				takeItems(player, ANTELOPE_SKIN, -1);
 				giveItems(player, FORCE_FIELD_REMOVAL_SCROLL, 1);
 				st.exitQuest(true, true);
@@ -128,16 +146,15 @@ public class Q00654_JourneyToASettlement extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs == null) || !qs.isCond(2))
+		// Every party member on the quest near the antelope rolls for a skin.
+		for (Player member : player.isInParty() ? player.getParty().getMembers() : List.of(player))
 		{
-			return;
-		}
-		
-		if ((getRandom(100) < DROP_CHANCE))
-		{
-			giveItems(player, ANTELOPE_SKIN, DROP_AMOUNT);
-			qs.setCond(3, true);
+			final QuestState qs = member.getQuestState(getName());
+			if ((qs != null) && qs.isCond(2) && member.isInsideRadius3D(npc, 1500) && (getRandom(100) < DROP_CHANCE))
+			{
+				giveItems(member, ANTELOPE_SKIN, DROP_AMOUNT);
+				qs.setCond(3, true);
+			}
 		}
 	}
 }

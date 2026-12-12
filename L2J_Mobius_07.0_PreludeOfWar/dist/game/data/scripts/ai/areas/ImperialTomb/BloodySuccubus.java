@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Simple AI for Bloody Succubus.
+ * Provides the basic artificial intelligence behavior for the {@code BloodySuccubus} NPC.<br>
+ * This script handles how the entity interacts with players and other entities within its area.
  * @author Gigi
  */
 public class BloodySuccubus extends Script
@@ -116,14 +117,26 @@ public class BloodySuccubus extends Script
 		NpcStringId.NO_I_DIDN_T_STAY_SILENT_ALL_THIS_TIME_JUST_TO_DISAPPEAR_NOW_LIKE_THIS
 	};
 	
+	/**
+	 * Private constructor for the {@code BloodySuccubus} class.<br>
+	 * This constructor initializes the attack and kill IDs for the NPC.<br>
+	 * It registers specific succubus variants to the entity.
+	 */
 	private BloodySuccubus()
 	{
 		addAttackId(BLOODY_SUCCUBUS, SUCCUBUS_OF_DEATH, SUCCUBUS_OF_DARKNESS, SUCCUBUS_OF_LUNACY, SUCCUBUS_OF_SILENCE);
 		addKillId(BLOODY_SUCCUBUS, SUCCUBUS_OF_DEATH, SUCCUBUS_OF_DARKNESS, SUCCUBUS_OF_LUNACY, SUCCUBUS_OF_SILENCE);
 	}
 	
+	/**
+	 * Handles specific script events for the NPC.<br>
+	 * It checks if the {@code Npc} is alive and has the correct script value before broadcasting messages.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -131,8 +144,8 @@ public class BloodySuccubus extends Script
 			{
 				if (npc.isDead() || !npc.isScriptValue(1))
 				{
-					cancelQuestTimer("say", npc, null);
-					return null;
+					cancelScriptTimer("say", npc);
+					return;
 				}
 				
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_ATTACK_MSG_BLOODY_SUCCUBUS));
@@ -142,8 +155,8 @@ public class BloodySuccubus extends Script
 			{
 				if (npc.isDead() || !npc.isScriptValue(1))
 				{
-					cancelQuestTimer("say1", npc, null);
-					return null;
+					cancelScriptTimer("say1", npc);
+					return;
 				}
 				
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_ATTACK_MSG_SUCCUBUS_OF_DEATH));
@@ -153,8 +166,8 @@ public class BloodySuccubus extends Script
 			{
 				if (npc.isDead() || !npc.isScriptValue(1))
 				{
-					cancelQuestTimer("say2", npc, null);
-					return null;
+					cancelScriptTimer("say2", npc);
+					return;
 				}
 				
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_ATTACK_MSG_SUCCUBUS_OF_DARKNESS));
@@ -164,8 +177,8 @@ public class BloodySuccubus extends Script
 			{
 				if (npc.isDead() || !npc.isScriptValue(1))
 				{
-					cancelQuestTimer("say3", npc, null);
-					return null;
+					cancelScriptTimer("say3", npc);
+					return;
 				}
 				
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_ATTACK_MSG_SUCCUBUS_OF_LUNACY));
@@ -175,18 +188,24 @@ public class BloodySuccubus extends Script
 			{
 				if (npc.isDead() || !npc.isScriptValue(1))
 				{
-					cancelQuestTimer("say4", npc, null);
-					return null;
+					cancelScriptTimer("say4", npc);
+					return;
 				}
 				
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_ATTACK_MSG_SUCCUBUS_OF_SILENCE));
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific quest timers and script values based on the NPC type.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt to the NPC.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -197,7 +216,7 @@ public class BloodySuccubus extends Script
 				if (npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("say", (getRandom(5) + 3) * 1000, npc, null, true);
+					startScriptTimer("say", (getRandom(5) + 3) * 1000, npc, true);
 				}
 				break;
 			}
@@ -206,7 +225,7 @@ public class BloodySuccubus extends Script
 				if (npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("say1", (getRandom(5) + 3) * 1000, npc, null, true);
+					startScriptTimer("say1", (getRandom(5) + 3) * 1000, npc, true);
 				}
 				break;
 			}
@@ -215,7 +234,7 @@ public class BloodySuccubus extends Script
 				if (npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("say2", (getRandom(5) + 3) * 1000, npc, null, true);
+					startScriptTimer("say2", (getRandom(5) + 3) * 1000, npc, true);
 				}
 				break;
 			}
@@ -224,7 +243,7 @@ public class BloodySuccubus extends Script
 				if (npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("say3", (getRandom(5) + 3) * 1000, npc, null, true);
+					startScriptTimer("say3", (getRandom(5) + 3) * 1000, npc, true);
 				}
 				break;
 			}
@@ -233,13 +252,20 @@ public class BloodySuccubus extends Script
 				if (npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("say4", (getRandom(5) + 3) * 1000, npc, null, true);
+					startScriptTimer("say4", (getRandom(5) + 3) * 1000, npc, true);
 				}
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method cancels specific quest timers and broadcasts failure messages.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -247,37 +273,42 @@ public class BloodySuccubus extends Script
 		{
 			case BLOODY_SUCCUBUS:
 			{
-				cancelQuestTimer("say", npc, player);
+				cancelScriptTimer("say", npc, player);
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_FAILED_MSG_BLOODY_SUCCUBUS));
 				break;
 			}
 			case SUCCUBUS_OF_DEATH:
 			{
-				cancelQuestTimer("say1", npc, player);
+				cancelScriptTimer("say1", npc, player);
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_FAILED_MSG_SUCCUBUS_OF_DEATH));
 				break;
 			}
 			case SUCCUBUS_OF_DARKNESS:
 			{
-				cancelQuestTimer("say2", npc, player);
+				cancelScriptTimer("say2", npc, player);
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_FAILED_MSG_SUCCUBUS_OF_DARKNESS));
 				break;
 			}
 			case SUCCUBUS_OF_LUNACY:
 			{
-				cancelQuestTimer("say3", npc, player);
+				cancelScriptTimer("say3", npc, player);
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_FAILED_MSG_SUCCUBUS_OF_LUNACY));
 				break;
 			}
 			case SUCCUBUS_OF_SILENCE:
 			{
-				cancelQuestTimer("say4", npc, player);
+				cancelScriptTimer("say4", npc, player);
 				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ON_FAILED_MSG_SUCCUBUS_OF_SILENCE));
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code BloodySuccubus} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BloodySuccubus();

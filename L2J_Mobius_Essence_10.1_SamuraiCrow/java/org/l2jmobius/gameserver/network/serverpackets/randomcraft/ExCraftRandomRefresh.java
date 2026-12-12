@@ -26,10 +26,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the refresh logic for random crafting.<br>
+ * It informs the client to update the available random crafting options.
  * @author Mode
  */
 public class ExCraftRandomRefresh extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code ExCraftRandomRefresh} packet.<br>
+	 * This packet is used to refresh random crafting data on the client side.
+	 */
 	public ExCraftRandomRefresh()
 	{
 	}

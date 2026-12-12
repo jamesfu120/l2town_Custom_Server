@@ -21,14 +21,27 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect that prevents a character from dying.<br>
+ * It ensures that the target remains alive even when their health reaches {@code 0}.<br>
+ * It extends {@code AbstractEffect} to manage this specific mechanic.
  * @author Sdw
  */
 public class IgnoreDeath extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of {@code IgnoreDeath}.<br>
+	 * This effect prevents the target from dying.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public IgnoreDeath(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.IGNORE_DEATH}.
+	 * @return The {@code long} mask representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

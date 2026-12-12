@@ -84,6 +84,11 @@ public class Q10770_InSearchOfTheGrail extends Quest
 			}
 			case "30673-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

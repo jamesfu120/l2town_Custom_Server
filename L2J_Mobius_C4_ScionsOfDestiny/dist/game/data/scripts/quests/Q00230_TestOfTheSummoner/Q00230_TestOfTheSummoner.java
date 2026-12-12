@@ -37,6 +37,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Summoner (230)
+ */
 public class Q00230_TestOfTheSummoner extends Quest
 {
 	// NPCs
@@ -137,7 +140,6 @@ public class Q00230_TestOfTheSummoner extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_SUMMONER = 3336;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	// Other
 	private static final int[][] LARA_LISTS = new int[][]
@@ -178,6 +180,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 		{
 			case "30634-08.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("Belthus", "1");
 				st.set("Brynthea", "1");
@@ -186,18 +193,17 @@ public class Q00230_TestOfTheSummoner extends Quest
 				st.set("Basilla", "1");
 				st.set("Almors", "1");
 				giveItems(player, GALATEA_LETTER, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30634-08a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30063-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, GALATEA_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, GALATEA_LETTER, 1);
+				takeItems(player, GALATEA_LETTER, -1);
 				final int random = getRandom(5);
 				giveItems(player, LARA_LISTS[random][0], 1);
 				st.set("Lara", String.valueOf(random + 1)); // avoid 0
@@ -205,6 +211,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30063-04.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				final int random = getRandom(5);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, LARA_LISTS[random][0], 1);
@@ -221,6 +232,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30635-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BEGINNER_ARCANA) || hasQuestItems(player, CRYSTAL_OF_PROGRESS_1))
+				{
+					break;
+				}
+				
 				st.set("Almors", "2"); // set state ready to fight
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, CRYSTAL_OF_FOUL_1, -1); // just in case he cheated or lost
@@ -241,6 +257,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30636-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BEGINNER_ARCANA) || hasQuestItems(player, CRYSTAL_OF_PROGRESS_2))
+				{
+					break;
+				}
+				
 				st.set("Camoniell", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, CRYSTAL_OF_FOUL_2, -1);
@@ -261,6 +282,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30637-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BEGINNER_ARCANA) || hasQuestItems(player, CRYSTAL_OF_PROGRESS_3))
+				{
+					break;
+				}
+				
 				st.set("Belthus", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, CRYSTAL_OF_FOUL_3, -1);
@@ -281,6 +307,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30638-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BEGINNER_ARCANA) || hasQuestItems(player, CRYSTAL_OF_PROGRESS_4))
+				{
+					break;
+				}
+				
 				st.set("Basilla", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, CRYSTAL_OF_FOUL_4, -1);
@@ -301,6 +332,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30639-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BEGINNER_ARCANA) || hasQuestItems(player, CRYSTAL_OF_PROGRESS_5))
+				{
+					break;
+				}
+				
 				st.set("Celestiel", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, CRYSTAL_OF_FOUL_5, -1);
@@ -321,6 +357,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30640-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, BEGINNER_ARCANA) || hasQuestItems(player, CRYSTAL_OF_PROGRESS_6))
+				{
+					break;
+				}
+				
 				st.set("Brynthea", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, CRYSTAL_OF_FOUL_6, -1);

@@ -17,15 +17,7 @@
 package org.l2jmobius.gameserver.mechanics.script;
 
 /**
- * This class merely enumerates the three necessary states for all quests:<br>
- * <ul>
- * <li>CREATED: a quest state is created but the quest is not yet accepted.</li>
- * <li>STARTED: the player has accepted the quest. Quest is currently in progress</li>
- * <li>COMPLETED: the quest has been completed.</li>
- * </ul>
- * In addition, this class defines two functions for lookup and inverse lookup of the state given a name.<br>
- * This is useful only for saving the state values into the database with a more readable form and then being able to read the string back and remap them to their correct states.<br>
- * All quests have these and only these states.
+ * Quest state constants with conversion between state bytes and names.
  * @author Luis Arias, Fulminus
  */
 public class State
@@ -35,9 +27,9 @@ public class State
 	public static final byte COMPLETED = 2;
 	
 	/**
-	 * Get the quest state's string representation from its byte value.
-	 * @param state the byte value of the state
-	 * @return the String representation of the quest state (default: Start)
+	 * Maps a quest state byte to its readable name.
+	 * @param state The quest state byte.
+	 * @return {@code "Started"} for {@code 1}, {@code "Completed"} for {@code 2}, otherwise {@code "Start"}.
 	 */
 	public static String getStateName(byte state)
 	{
@@ -59,9 +51,9 @@ public class State
 	}
 	
 	/**
-	 * Get the quest state's byte value from its string representation.
-	 * @param statename the String representation of the state
-	 * @return the byte value of the quest state (default: 0)
+	 * Maps a readable quest state name to its byte id.
+	 * @param statename The quest state name.
+	 * @return {@code 1} for {@code "Started"}, {@code 2} for {@code "Completed"}, otherwise {@code 0}.
 	 */
 	public static byte getStateId(String statename)
 	{

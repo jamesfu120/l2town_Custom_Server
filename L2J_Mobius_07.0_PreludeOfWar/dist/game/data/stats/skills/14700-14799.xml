@@ -116,7 +116,7 @@
 		<magicLevel>88</magicLevel>
 		<mpConsume>1</mpConsume>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>1000</power>
@@ -145,7 +145,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>88</magicLevel>
 		<mpConsume>58</mpConsume>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PullBack">
 				<speed>600</speed>
@@ -162,7 +162,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -174,7 +174,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>70</SHOCK>
+				<CONFUSION>70</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -186,7 +186,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>90</SHOCK>
+				<CONFUSION>90</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -505,7 +505,7 @@
 				<slot>MULTI_BUFF;COUNTER_CRITICAL;CRITICAL_PROB_UP;CRITICAL_DMG_UP;MAGIC_CRITICAL_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;HIT_UP;T_CRT_DMG_DOWN;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY</slot>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">
@@ -1070,7 +1070,8 @@
 		<hitTime>500</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlot">
@@ -1301,7 +1302,7 @@
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -1773,8 +1774,7 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>50</BLEED>
-				<POISON>50</POISON>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</dispel>
@@ -1814,9 +1814,9 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<DERANGEMENT>50</DERANGEMENT>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<CONFUSION>50</CONFUSION>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_PROTECTION;RESIST_DEBUFF_DISPEL</dispel>
@@ -1918,7 +1918,7 @@
 				<slot>MULTI_BUFF;COUNTER_CRITICAL;CRITICAL_PROB_UP;CRITICAL_DMG_UP;MAGIC_CRITICAL_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;HIT_UP;T_CRT_DMG_DOWN;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY</slot>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>40</amount>
+				<amount>4</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">

@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Mercenary Supplier Abercrombie AI.
+ * This class defines the artificial intelligence for the NPC {@code Abercrombie}.<br>
+ * It handles the behavior of the Mercenary Supplier.
  * @author Zoey76
  */
 public class Abercrombie extends Script
@@ -33,11 +34,23 @@ public class Abercrombie extends Script
 	private static final int GOLDEN_RAM_BADGE_RECRUIT = 7246;
 	private static final int GOLDEN_RAM_BADGE_SOLDIER = 7247;
 	
+	/**
+	 * Constructs a new {@code Abercrombie} instance.<br>
+	 * This constructor initializes the script with the correct talk ID.
+	 */
 	public Abercrombie()
 	{
 		addFirstTalkId(ABERCROMBIE);
 	}
 	
+	/**
+	 * Determines the correct dialogue to show when a player talks to this NPC for the first time.<br>
+	 * It checks if the {@code Player} has specific quest items.<br>
+	 * The method returns the filename of the HTML text to display.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -58,6 +71,11 @@ public class Abercrombie extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Abercrombie} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Abercrombie();

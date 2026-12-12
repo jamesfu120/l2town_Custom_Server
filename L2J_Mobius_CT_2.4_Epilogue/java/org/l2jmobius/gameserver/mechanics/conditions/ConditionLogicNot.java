@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionLogicNot.
+ * This class represents a logical NOT operation for conditions.<br>
+ * It returns {@code false} if the underlying condition is met, and {@code true} otherwise.
  * @author mkizub
  */
 public class ConditionLogicNot extends Condition
@@ -29,8 +30,10 @@ public class ConditionLogicNot extends Condition
 	private final Condition _condition;
 	
 	/**
-	 * Instantiates a new condition logic not.
-	 * @param condition the condition
+	 * Creates a new {@code ConditionLogicNot} instance.<br>
+	 * This class negates the result of the provided {@code condition}.<br>
+	 * If the original condition is true, this one returns false.
+	 * @param condition The {@code Condition} to be negated.
 	 */
 	public ConditionLogicNot(Condition condition)
 	{
@@ -41,6 +44,11 @@ public class ConditionLogicNot extends Condition
 		}
 	}
 	
+	/**
+	 * Sets the listener for this condition.<br>
+	 * This method updates the {@code ConditionListener} for both this object and its internal condition.
+	 * @param listener The {@code ConditionListener} to set.
+	 */
 	@Override
 	void setListener(ConditionListener listener)
 	{
@@ -56,6 +64,15 @@ public class ConditionLogicNot extends Condition
 		super.setListener(listener);
 	}
 	
+	/**
+	 * Checks if the nested condition is false.<br>
+	 * This method returns {@code true} only if the underlying condition fails.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is not met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

@@ -37,7 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillResult;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format (ch) dd c: (id) 0xD0 h: (subid) 0x33 d: skill id d: skill level
+ * Handles the client request to untrain a specific enchantment skill.<br>
+ * It processes the {@code skillId} and {@code skillLevel} provided by the client.<br>
+ * This packet is used when a player chooses to remove an enchantment skill from their character.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillUntrain extends ClientPacket
@@ -97,20 +99,22 @@ public class RequestExEnchantSkillUntrain extends ClientPacket
 			_skillLevel = s.getBaseLevel();
 		}
 		
-		final Skill skill = SkillData.getInstance().getSkill(_skillId, _skillLevel);
+		final Skill skill = _skillLevel > 100 ? SkillData.getInstance().getSkill(_skillId, SkillData.getInstance().getMaxLevel(_skillId), _skillLevel) : SkillData.getInstance().getSkill(_skillId, _skillLevel);
 		if (skill == null)
 		{
 			return;
 		}
 		
 		final int reqItemId = EnchantSkillGroupsData.UNTRAIN_ENCHANT_BOOK;
-		final int beforeUntrainSkillLevel = player.getSkillLevel(_skillId);
+		final Skill knownBefore = player.getKnownSkill(_skillId);
+		final int beforeUntrainSkillLevel = knownBefore == null ? 0 : (knownBefore.getSubLevel() > 0 ? knownBefore.getSubLevel() : knownBefore.getLevel());
 		if (((beforeUntrainSkillLevel - 1) != _skillLevel) && (((beforeUntrainSkillLevel % 100) != 1) || (_skillLevel != s.getBaseLevel())))
 		{
 			return;
 		}
 		
 		final Item spb = player.getInventory().getItemByItemId(reqItemId);
+		
 		// does not have spellbook
 		if (PlayerConfig.ES_SP_BOOK_NEEDED && (spb == null))
 		{
@@ -164,7 +168,8 @@ public class RequestExEnchantSkillUntrain extends ClientPacket
 		}
 		
 		player.sendSkillList();
-		final int afterUntrainSkillLevel = player.getSkillLevel(_skillId);
+		final Skill knownAfter = player.getKnownSkill(_skillId);
+		final int afterUntrainSkillLevel = knownAfter == null ? 0 : (knownAfter.getSubLevel() > 0 ? knownAfter.getSubLevel() : knownAfter.getLevel());
 		player.sendPacket(new ExEnchantSkillInfo(_skillId, afterUntrainSkillLevel));
 		player.sendPacket(new ExEnchantSkillInfoDetail(2, _skillId, afterUntrainSkillLevel - 1, player));
 		player.updateShortcuts(_skillId, afterUntrainSkillLevel);

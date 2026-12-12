@@ -285,7 +285,8 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="15531" toLevel="1" name="Hold">
@@ -297,7 +298,8 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<mpConsume>13</mpConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
 	<skill id="15532" toLevel="1" name="Pupil Focus">

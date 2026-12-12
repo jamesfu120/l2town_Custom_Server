@@ -17,6 +17,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -48,6 +49,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -116,6 +118,9 @@
 		<set name="enchant_limit" val="10" />
 		<skills>
 			<skill id="35104" level="3" /> <!-- Radiant Warrior's Circlet -->
+			<skill id="35104" level="4" type="ON_ENCHANT" type_value="1" /> <!-- Radiant Warrior's Circlet -->
+			<skill id="35104" level="5" type="ON_ENCHANT" type_value="2" /> <!-- Radiant Warrior's Circlet -->
+			<skill id="35104" level="6" type="ON_ENCHANT" type_value="3" /> <!-- Radiant Warrior's Circlet -->
 			<skill id="35107" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Radiant Warrior's Circlet: Enchant Effect -->
 			<skill id="35107" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Radiant Warrior's Circlet: Enchant Effect -->
 			<skill id="35107" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Radiant Warrior's Circlet: Enchant Effect -->
@@ -183,6 +188,9 @@
 		<set name="enchant_limit" val="10" />
 		<skills>
 			<skill id="35108" level="3" /> <!-- Radiant Wizard's Circlet -->
+			<skill id="35108" level="4" type="ON_ENCHANT" type_value="1" /> <!-- Radiant Wizard's Circlet -->
+			<skill id="35108" level="5" type="ON_ENCHANT" type_value="2" /> <!-- Radiant Wizard's Circlet -->
+			<skill id="35108" level="6" type="ON_ENCHANT" type_value="3" /> <!-- Radiant Wizard's Circlet -->
 			<skill id="35111" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Radiant Wizard's Circlet: Enchant Effect -->
 			<skill id="35111" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Radiant Wizard's Circlet: Enchant Effect -->
 			<skill id="35111" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Radiant Wizard's Circlet: Enchant Effect -->
@@ -250,6 +258,9 @@
 		<set name="enchant_limit" val="10" />
 		<skills>
 			<skill id="35112" level="3" /> <!-- Radiant Knight's Circlet -->
+			<skill id="35112" level="4" type="ON_ENCHANT" type_value="1" /> <!-- Radiant Knight's Circlet -->
+			<skill id="35112" level="5" type="ON_ENCHANT" type_value="2" /> <!-- Radiant Knight's Circlet -->
+			<skill id="35112" level="6" type="ON_ENCHANT" type_value="3" /> <!-- Radiant Knight's Circlet -->
 			<skill id="35115" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Radiant Knight's Circlet: Enchant Effect -->
 			<skill id="35115" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Radiant Knight's Circlet: Enchant Effect -->
 			<skill id="35115" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Radiant Knight's Circlet: Enchant Effect -->
@@ -273,6 +284,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35103" level="1" /> <!-- Blessed Scroll: Enchant Circlet -->
 		</skills>
@@ -338,6 +350,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48218" name="Balthus Knights Supply Box" type="EtcItem">
 		<!-- Box containing Balthus Knights supplies. Double-click to obtain items. -->
@@ -352,6 +365,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35144" level="1" /> <!-- Balthus Knights' Supply Box -->
 		</skills>
@@ -369,6 +383,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35144" level="2" /> <!-- Balthus Knights' Supply Box -->
 		</skills>
@@ -384,6 +399,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35144" level="3" /> <!-- Balthus Knights' Supply Box -->
 		</skills>
@@ -398,6 +414,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48222" name="New Year's Gift Package" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Lucky Bag and Traditional Hanbok. -->
@@ -412,6 +429,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47387" min="1" max="1" chance="100" /> <!-- Freya's Lucky Pouch - Event -->
 			<item id="47825" min="1" max="1" chance="100" /> <!-- Traditional Hanbok - Event -->
@@ -466,6 +484,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39207" level="2" /> <!-- Harvest Festival's Five-colored Sweets -->
 		</skills>
@@ -480,6 +499,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48227" name="+8 Zodiac Agathion Charm Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +8 Zodiac Agathion Charm. -->
@@ -493,6 +513,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="1" /> <!-- +8 Zodiac Agathion Charm Box -->
 		</skills>
@@ -508,6 +529,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36731" min="3" max="3" chance="100" /> <!-- Spirit Stone: Giant's Power -->
 		</capsuled_items>
@@ -528,6 +550,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="1800000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39182" level="1" /> <!-- Festival Fairy's Scroll: Summon Friend -->
 		</skills>
@@ -604,19 +627,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="pDef">50</stat>
 		</stats>
 		<skills>
 			<skill id="35154" level="1" /> <!-- Clan Cloak - War Lv. 1 -->
-			<skill id="35155" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
-			<skill id="35155" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
-			<skill id="35155" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
-			<skill id="35155" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
+			<skill id="35155" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
+			<skill id="35155" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
+			<skill id="35155" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
+			<skill id="35155" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
+			<skill id="35155" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - War Lv. 1: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48234" name="Clan Cloak - War Lv. 2" type="Armor">
@@ -631,19 +652,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">45</stat>
 			<stat type="pDef">60</stat>
 		</stats>
 		<skills>
-			<skill id="35154" level="1" /> <!-- Clan Cloak - War Lv. 1 -->
-			<skill id="35156" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
-			<skill id="35156" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
-			<skill id="35156" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
-			<skill id="35156" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
+			<skill id="35154" level="2" /> <!-- Clan Cloak - War Lv. 2 -->
+			<skill id="35156" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
+			<skill id="35156" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
+			<skill id="35156" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
+			<skill id="35156" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
+			<skill id="35156" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - War Lv. 2: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48235" name="Clan Cloak - War Lv. 3" type="Armor">
@@ -658,19 +677,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">50</stat>
 			<stat type="pDef">70</stat>
 		</stats>
 		<skills>
-			<skill id="35154" level="1" /> <!-- Clan Cloak - War Lv. 1 -->
-			<skill id="35157" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
-			<skill id="35157" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
-			<skill id="35157" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
-			<skill id="35157" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
+			<skill id="35154" level="3" /> <!-- Clan Cloak - War Lv. 3 -->
+			<skill id="35157" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
+			<skill id="35157" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
+			<skill id="35157" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
+			<skill id="35157" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
+			<skill id="35157" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - War Lv. 3: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48236" name="Clan Cloak - War Lv. 4" type="Armor">
@@ -685,19 +702,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">60</stat>
 			<stat type="pDef">80</stat>
 		</stats>
 		<skills>
-			<skill id="35154" level="1" /> <!-- Clan Cloak - War Lv. 1 -->
-			<skill id="35158" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
-			<skill id="35158" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
-			<skill id="35158" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
-			<skill id="35158" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
+			<skill id="35154" level="4" /> <!-- Clan Cloak - War Lv. 4 -->
+			<skill id="35158" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
+			<skill id="35158" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
+			<skill id="35158" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
+			<skill id="35158" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
+			<skill id="35158" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - War Lv. 4: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48237" name="Clan Cloak - Growth Lv. 1" type="Armor">
@@ -780,19 +795,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">40</stat>
 			<stat type="pDef">50</stat>
 		</stats>
 		<skills>
 			<skill id="35159" level="1" /> <!-- Clan Cloak - Combat Lv. 1 -->
-			<skill id="35160" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
-			<skill id="35160" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
-			<skill id="35160" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
-			<skill id="35160" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
+			<skill id="35160" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
+			<skill id="35160" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
+			<skill id="35160" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
+			<skill id="35160" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
+			<skill id="35160" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - Combat Lv. 1: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48242" name="Clan Cloak - Combat Lv. 2" type="Armor">
@@ -807,19 +820,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">45</stat>
 			<stat type="pDef">60</stat>
 		</stats>
 		<skills>
-			<skill id="35159" level="1" /> <!-- Clan Cloak - Combat Lv. 1 -->
-			<skill id="35161" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
-			<skill id="35161" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
-			<skill id="35161" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
-			<skill id="35161" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
+			<skill id="35159" level="2" /> <!-- Clan Cloak - Combat Lv. 2 -->
+			<skill id="35161" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
+			<skill id="35161" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
+			<skill id="35161" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
+			<skill id="35161" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
+			<skill id="35161" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - Combat Lv. 2: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48243" name="Clan Cloak - Combat Lv. 3" type="Armor">
@@ -834,19 +845,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">50</stat>
 			<stat type="pDef">70</stat>
 		</stats>
 		<skills>
-			<skill id="35159" level="1" /> <!-- Clan Cloak - Combat Lv. 1 -->
-			<skill id="35162" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
-			<skill id="35162" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
-			<skill id="35162" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
-			<skill id="35162" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
+			<skill id="35159" level="3" /> <!-- Clan Cloak - Combat Lv. 3 -->
+			<skill id="35162" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
+			<skill id="35162" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
+			<skill id="35162" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
+			<skill id="35162" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
+			<skill id="35162" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - Combat Lv. 3: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48244" name="Clan Cloak - Combat Lv. 4" type="Armor">
@@ -861,19 +870,17 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">60</stat>
 			<stat type="pDef">80</stat>
 		</stats>
 		<skills>
-			<skill id="35159" level="1" /> <!-- Clan Cloak - Combat Lv. 1 -->
-			<skill id="35163" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
-			<skill id="35163" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
-			<skill id="35163" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
-			<skill id="35163" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
+			<skill id="35159" level="4" /> <!-- Clan Cloak - Combat Lv. 4 -->
+			<skill id="35163" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
+			<skill id="35163" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
+			<skill id="35163" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
+			<skill id="35163" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
+			<skill id="35163" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Clan Cloak - Combat Lv. 4: Enchant Effect -->
 		</skills>
 	</item>
 	<item id="48245" name="Putrefied Extract" type="EtcItem">
@@ -886,6 +893,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48246" name="Rotten Blood" type="EtcItem">
 		<!-- Take it to Trader Vollodos in the Bloody Swampland. -->
@@ -897,6 +905,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48247" name="Research Item Materials" type="EtcItem">
 		<!-- An item ordered by Hesed of the Black Anvil Guild at the Isle of Souls' Harbor. -->
@@ -908,6 +917,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48248" name="Completed Research Item" type="EtcItem">
 		<!-- Research item that was enhanced by using the Fragments of Monster Soul. -->
@@ -919,6 +929,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48249" name="Fragment of Monster Soul" type="EtcItem">
 		<!-- Monster soul obtained after defeating a Raid Monster. -->
@@ -930,6 +941,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48250" name="Herphah's Support Box" type="EtcItem">
 		<!-- A support box received after completing Herphah's mission. Double-click to obtain various items needed for growth. -->
@@ -1040,6 +1052,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48258" name="Clan Cloak - War Upgrade Stone Lv. 1" type="EtcItem">
 		<!-- Required for upgrading Clan Cloak - War from Lv. 1 to Lv. 2. The cloak can be upgraded through a head blacksmith in any town. -->
@@ -1111,12 +1124,14 @@
 		<!-- Increases Clan Cloak's P. Def. and adds special abilities at certain enchant levels. The maximum enchant value is +5. In case of failure, the enchant value is reset. -->
 		<set name="icon" val="icon.scroll_of_enchant_am_pledge_cloak" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35152" level="1" /> <!-- Scroll: Enchant Clan Cloak -->
 		</skills>
@@ -1125,10 +1140,12 @@
 		<!-- On enchanting Clan Cloak, increases P. Def. and adds bonus properties based on the item's enchant value. The maximum enchant value is +5. Enchanting is random from +1 to +2. In case of failure, the enchant value is reset. Cannot be used with items enchanted to more than +3. -->
 		<set name="icon" val="icon.scroll_of_enchant_am_pledge_cloak" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35153" level="1" /> <!-- Giant's Scroll: Enchant Clan Cloak -->
 		</skills>
@@ -1140,6 +1157,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48267" name="Raid Specialty Cloak Giant's Enchant Scroll" type="EtcItem">
 		<!-- Not used -->
@@ -1148,6 +1166,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48268" name="Training Fairy Agathion Charm" additionalName="1-day" type="Armor">
 		<!-- Summons Agathion Fairy. -->
@@ -1178,6 +1197,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48270" name="Giant Queen's Apostle" type="EtcItem">
 		<!-- Obtained after defeating Empress Ramona. Additionally defeating one of Enhanced Mimir, Enhanced Core or Enhanced Harnak changes it to the Huge Giant's Apostle, enabling the declaration of Kamael's independence. -->
@@ -1189,6 +1209,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48271" name="Enhanced Giant's Apostle" type="EtcItem">
 		<!-- Granted for defeating Enhanced Mimir, Enhanced Core, or Enhanced Harnak. After defeating Empress Ramona, can be exchanged for Huge Giant's Apostle, enabling the declaration of Kamael's independence. -->
@@ -1200,6 +1221,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48272" name="Personal Fame Token" type="EtcItem">
 		<!-- Obsolete Personal Fame. Can be exchanged for other items with the Fame Managers Rapidus in the Town of Aden or Scipio in the Town of Rune. -->
@@ -1209,6 +1231,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48273" name="Glorious Defense Box" type="EtcItem">
 		<!-- Double-click to obtain various Giant's Scrolls: Enchant Weapon. -->
@@ -1251,6 +1274,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36949" min="1" max="1" chance="100" /> <!-- Chaos Essence - 30-day -->
 		</capsuled_items>
@@ -1266,6 +1290,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37494" min="1" max="1" chance="100" /> <!-- Chaos Essence - Dual Class -->
 		</capsuled_items>
@@ -1404,6 +1429,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39174" level="1" /> <!-- Valor Recovery Potion -->
 		</skills>
@@ -1590,6 +1616,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48293" min="1" max="1" chance="100" minEnchant="12" maxEnchant="12" /> <!-- +12 Bloody Helios Weapon Pack -->
 			<item id="48504" min="1" max="1" chance="100" minEnchant="12" maxEnchant="12" /> <!-- +10 Bloody Armor Set Pack -->
@@ -1617,6 +1644,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="1" /> <!-- Capsule: +12 Bloody Helios Weapon -->
 		</skills>
@@ -1632,6 +1660,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48295" min="1" max="1" chance="100" /> <!-- Capsule: +10 Eternal Heavy Armor -->
 			<item id="48296" min="1" max="1" chance="100" /> <!-- Capsule: +10 Eternal Light Armor -->
@@ -1649,6 +1678,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="2" /> <!-- Capsule: +10 Eternal Heavy Armor -->
 		</skills>
@@ -1664,6 +1694,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="3" /> <!-- Capsule: +10 Eternal Light Armor -->
 		</skills>
@@ -1679,6 +1710,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="4" /> <!-- Capsule: +10 Eternal Robe -->
 		</skills>
@@ -1694,6 +1726,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35164" level="5" /> <!-- +10 Zodiac Agathion Charm Box -->
 		</skills>
@@ -1710,6 +1743,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38823" min="1" max="1" chance="100" /> <!-- Genuine Antharas Shaper - 15-day -->
 			<item id="38824" min="1" max="1" chance="100" /> <!-- Genuine Antharas Slasher - 15-day -->

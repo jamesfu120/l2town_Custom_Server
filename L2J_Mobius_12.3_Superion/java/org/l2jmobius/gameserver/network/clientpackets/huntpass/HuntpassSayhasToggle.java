@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassSayhasSupportInfo;
 
 /**
+ * Handles the client request to toggle the "Has Hunt Pass" status message.<br>
+ * This packet updates whether the player's hunt pass information is visible to others.
  * @author Serenitty
  */
 public class HuntpassSayhasToggle extends ClientPacket

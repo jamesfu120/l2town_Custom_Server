@@ -1008,9 +1008,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="220" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>
@@ -1028,9 +1025,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="5000000" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>
@@ -1048,9 +1042,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="15000000" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>
@@ -1780,6 +1771,9 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="immediate_effect" val="true" />
+		<conditions>
+			<player MaximumVitalityPoints="140000" />
+		</conditions>
 		<skills>
 			<skill id="9629" level="1" /> <!-- Vitality Replenishing Star Candy -->
 		</skills>
@@ -1813,7 +1807,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
-		<set name="etcitem_type" val="POTION" />
+		<!-- <set name="etcitem_type" val="POTION" /> --> <!-- need to show up in auto-use items not potions -->
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<skills>

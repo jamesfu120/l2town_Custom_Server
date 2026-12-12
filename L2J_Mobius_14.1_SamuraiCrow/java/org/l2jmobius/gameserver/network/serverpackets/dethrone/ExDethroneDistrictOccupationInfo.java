@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the occupation status of a specific district.<br>
+ * It is used to update the client on which faction currently controls an area.
  * @author CostyKiller
  */
 public class ExDethroneDistrictOccupationInfo extends ServerPacket
 {
 	private final int _category;
 	
+	/**
+	 * Creates a new {@code ExDethroneDistrictOccupationInfo} packet.<br>
+	 * This constructor initializes the packet with a specific category.
+	 * @param category The category identifier for the dethroned district occupation.
+	 */
 	public ExDethroneDistrictOccupationInfo(int category)
 	{
 		_category = category;

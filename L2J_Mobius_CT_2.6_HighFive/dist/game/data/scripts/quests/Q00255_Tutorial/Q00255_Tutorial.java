@@ -45,7 +45,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialShowQuestionMark;
 
 /**
- * Tutorial (255)
+ * Tutorial Quest
  * @author Zealar, Mobius
  */
 public class Q00255_Tutorial extends Quest
@@ -143,6 +143,192 @@ public class Q00255_Tutorial extends Quest
 			addFirstTalkId(ROIEN, NEWBIE_HELPER_HUMAN_FIGHTER, GALLINT, NEWBIE_HELPER_HUMAN_MAGE, MITRAELL, NEWBIE_HELPER_DARK_ELF, NERUPA, NEWBIE_HELPER_ELF, LAFERON, NEWBIE_HELPER_DWARF, VULKUS, NEWBIE_HELPER_ORC, PERWAN, NEWBIE_HELPER_KAMAEL);
 			addTalkId(ROIEN, NEWBIE_HELPER_HUMAN_FIGHTER, GALLINT, NEWBIE_HELPER_HUMAN_MAGE, MITRAELL, NEWBIE_HELPER_DARK_ELF, NERUPA, NEWBIE_HELPER_ELF, LAFERON, NEWBIE_HELPER_DWARF, VULKUS, NEWBIE_HELPER_ORC, PERWAN, NEWBIE_HELPER_KAMAEL);
 			addKillId(TUTORIAL_GREMLIN);
+		}
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final int eventId = Integer.parseInt(event);
+		if (eventId > 1000000)
+		{
+			fireEvent(eventId, player);
+			return;
+		}
+		
+		if (player.isDead())
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(player, true);
+		switch (npc.getId())
+		{
+			case NEWBIE_HELPER_HUMAN_FIGHTER:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						playTutorialVoice(player, "tutorial_voice_009a");
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010a");
+						break;
+					}
+				}
+				break;
+			}
+			case NEWBIE_HELPER_HUMAN_MAGE:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						playTutorialVoice(player, "tutorial_voice_009b");
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010b");
+						break;
+					}
+				}
+				break;
+			}
+			case NEWBIE_HELPER_DARK_ELF:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						if (!player.isMageClass())
+						{
+							playTutorialVoice(player, "tutorial_voice_009a");
+						}
+						else
+						{
+							playTutorialVoice(player, "tutorial_voice_009b");
+						}
+						
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010d");
+						break;
+					}
+				}
+				break;
+			}
+			case NEWBIE_HELPER_ELF:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						if (!player.isMageClass())
+						{
+							playTutorialVoice(player, "tutorial_voice_009a");
+						}
+						else
+						{
+							playTutorialVoice(player, "tutorial_voice_009b");
+						}
+						
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010c");
+						break;
+					}
+				}
+				break;
+			}
+			case NEWBIE_HELPER_DWARF:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						playTutorialVoice(player, "tutorial_voice_009a");
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010f");
+						break;
+					}
+				}
+				break;
+			}
+			case NEWBIE_HELPER_ORC:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						if (!player.isMageClass())
+						{
+							playTutorialVoice(player, "tutorial_voice_009a");
+						}
+						else
+						{
+							playTutorialVoice(player, "tutorial_voice_009c");
+						}
+						
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010e");
+						break;
+					}
+				}
+				break;
+			}
+			case NEWBIE_HELPER_KAMAEL:
+			{
+				switch (qs.getMemoStateEx(1))
+				{
+					case 0:
+					{
+						playTutorialVoice(player, "tutorial_voice_009a");
+						qs.setMemoStateEx(1, 1);
+						break;
+					}
+					case 3:
+					{
+						playTutorialVoice(player, "tutorial_voice_010g");
+						break;
+					}
+				}
+				break;
+			}
+			case ROIEN:
+			case MITRAELL:
+			case NERUPA:
+			case LAFERON:
+			case VULKUS:
+			case PERWAN:
+			{
+				if (qs.getMemoStateEx(1) >= 4)
+				{
+					showQuestionMark(player, 7);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
+					playTutorialVoice(player, "tutorial_voice_025");
+				}
+				break;
+			}
 		}
 	}
 	
@@ -309,38 +495,41 @@ public class Q00255_Tutorial extends Quest
 				return null;
 			}
 			
-			if (event.startsWith("CE:"))
+			// Tutorial bypasses come from the client, so malformed values are ignored instead of throwing.
+			try
 			{
-				tutorialEvent(talker, Integer.parseInt(event.substring(3)));
-			}
-			else if (event.startsWith("TL:"))
-			{
-				int pass = Integer.parseInt(event.substring(event.contains("_close_") ? 18 : 5));
-				if (pass < 302)
+				if (event.startsWith("CE:"))
 				{
-					pass = -pass;
+					tutorialEvent(talker, Integer.parseInt(event.substring(3)));
 				}
-				
-				tutorialEvent(talker, pass);
+				else if (event.startsWith("TL:"))
+				{
+					int pass = Integer.parseInt(event.substring(event.contains("_close_") ? 18 : 5));
+					if (pass < 302)
+					{
+						pass = -pass;
+					}
+					
+					tutorialEvent(talker, pass);
+				}
+				else if (event.startsWith("TC:"))
+				{
+					selectFromMenu(talker, Integer.parseInt(event.substring(3)));
+				}
+				else if (event.startsWith("QM:"))
+				{
+					questionMarkClicked(talker, Integer.parseInt(event.substring(3)));
+				}
 			}
-			else if (event.startsWith("TC:"))
+			catch (NumberFormatException | IndexOutOfBoundsException e)
 			{
-				selectFromMenu(talker, Integer.parseInt(event.substring(3)));
-			}
-			else if (event.startsWith("QM:"))
-			{
-				questionMarkClicked(talker, Integer.parseInt(event.substring(3)));
+				return null;
 			}
 			
 			return null;
 		}
 		
 		final int eventId = Integer.parseInt(event);
-		if (eventId > 1000000)
-		{
-			fireEvent(eventId, talker);
-			return super.onEvent(event, npc, talker);
-		}
 		
 		if (talker.isDead())
 		{
@@ -350,169 +539,8 @@ public class Q00255_Tutorial extends Quest
 		final QuestState qs = getQuestState(talker, true);
 		switch (npc.getId())
 		{
-			case NEWBIE_HELPER_HUMAN_FIGHTER:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						playTutorialVoice(talker, "tutorial_voice_009a");
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010a");
-						break;
-					}
-				}
-				break;
-			}
-			case NEWBIE_HELPER_HUMAN_MAGE:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						playTutorialVoice(talker, "tutorial_voice_009b");
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010b");
-						break;
-					}
-				}
-				break;
-			}
-			case NEWBIE_HELPER_DARK_ELF:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						if (!talker.isMageClass())
-						{
-							playTutorialVoice(talker, "tutorial_voice_009a");
-						}
-						else
-						{
-							playTutorialVoice(talker, "tutorial_voice_009b");
-						}
-						
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010d");
-						break;
-					}
-				}
-				break;
-			}
-			case NEWBIE_HELPER_ELF:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						if (!talker.isMageClass())
-						{
-							playTutorialVoice(talker, "tutorial_voice_009a");
-						}
-						else
-						{
-							playTutorialVoice(talker, "tutorial_voice_009b");
-						}
-						
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010c");
-						break;
-					}
-				}
-				break;
-			}
-			case NEWBIE_HELPER_DWARF:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						playTutorialVoice(talker, "tutorial_voice_009a");
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010f");
-						break;
-					}
-				}
-				break;
-			}
-			case NEWBIE_HELPER_ORC:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						if (!talker.isMageClass())
-						{
-							playTutorialVoice(talker, "tutorial_voice_009a");
-						}
-						else
-						{
-							playTutorialVoice(talker, "tutorial_voice_009c");
-						}
-						
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010e");
-						break;
-					}
-				}
-				break;
-			}
-			case NEWBIE_HELPER_KAMAEL:
-			{
-				switch (qs.getMemoStateEx(1))
-				{
-					case 0:
-					{
-						playTutorialVoice(talker, "tutorial_voice_009a");
-						qs.setMemoStateEx(1, 1);
-						break;
-					}
-					case 3:
-					{
-						playTutorialVoice(talker, "tutorial_voice_010g");
-						break;
-					}
-				}
-				break;
-			}
 			case ROIEN:
 			{
-				if (eventId == ROIEN)
-				{
-					if (qs.getMemoStateEx(1) >= 4)
-					{
-						showQuestionMark(talker, 7);
-						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
-					}
-					break;
-				}
-				
 				eventRoien(eventId, talker, npc, qs);
 				break;
 			}
@@ -523,81 +551,26 @@ public class Q00255_Tutorial extends Quest
 			}
 			case MITRAELL:
 			{
-				if (eventId == MITRAELL)
-				{
-					if (qs.getMemoStateEx(1) >= 4)
-					{
-						showQuestionMark(talker, 7);
-						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
-					}
-					break;
-				}
-				
 				eventJundin(eventId, talker, npc, qs);
 				break;
 			}
 			case NERUPA:
 			{
-				if (eventId == NERUPA)
-				{
-					if (qs.getMemoStateEx(1) >= 4)
-					{
-						showQuestionMark(talker, 7);
-						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
-					}
-					break;
-				}
-				
 				eventNerupa(eventId, talker, npc, qs);
 				break;
 			}
 			case LAFERON:
 			{
-				if (eventId == LAFERON)
-				{
-					if (qs.getMemoStateEx(1) >= 4)
-					{
-						showQuestionMark(talker, 7);
-						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
-					}
-					break;
-				}
-				
 				eventForemanLaferon(eventId, talker, npc, qs);
 				break;
 			}
 			case VULKUS:
 			{
-				if (eventId == VULKUS)
-				{
-					if (qs.getMemoStateEx(1) >= 4)
-					{
-						showQuestionMark(talker, 7);
-						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
-					}
-					break;
-				}
-				
 				eventGuardianVullkus(eventId, talker, npc, qs);
 				break;
 			}
 			case PERWAN:
 			{
-				if (eventId == PERWAN)
-				{
-					if (qs.getMemoStateEx(1) >= 4)
-					{
-						showQuestionMark(talker, 7);
-						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
-					}
-					break;
-				}
-				
 				eventSubelderPerwan(eventId, talker, npc, qs);
 				break;
 			}
@@ -688,7 +661,7 @@ public class Q00255_Tutorial extends Quest
 					giveItems(talker, TUTORIAL_GUIDE, 1);
 				}
 				
-				startQuestTimer(String.valueOf(talker.getObjectId() + 1000000), 30000, null, qs.getPlayer());
+				startScriptTimer(String.valueOf(talker.getObjectId() + 1000000), 30000, qs.getPlayer());
 				qs.setMemoStateEx(1, -3);
 				break;
 			}
@@ -733,7 +706,7 @@ public class Q00255_Tutorial extends Quest
 					playTutorialVoice(talker, "tutorial_voice_006");
 					showQuestionMark(talker, 1);
 					playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-					startQuestTimer(String.valueOf(talker.getObjectId() + 1000000), 30000, null, qs.getPlayer());
+					startScriptTimer(String.valueOf(talker.getObjectId() + 1000000), 30000, qs.getPlayer());
 					if (qs.getMemoStateEx(1) <= 0)
 					{
 						qs.setMemoStateEx(1, -4);
@@ -2249,7 +2222,7 @@ public class Q00255_Tutorial extends Quest
 			{
 				case 0:
 				{
-					startQuestTimer(String.valueOf(talker.getObjectId() + 1000000), 5000, null, qs.getPlayer());
+					startScriptTimer(String.valueOf(talker.getObjectId() + 1000000), 5000, qs.getPlayer());
 					memoState = 2147483392 & ~(8388608 | 1048576);
 					qs.setMemoState(1 | memoState);
 					if (qs.getMemoStateEx(1) <= 0)
@@ -2282,7 +2255,7 @@ public class Q00255_Tutorial extends Quest
 				case 3:
 				{
 					int stateMark = 1;
-					if (getQuestItemsCount(talker, BLUE_GEMSTONE) == 1)
+					if (getQuestItemsCount(talker, BLUE_GEMSTONE) >= 1)
 					{
 						stateMark = 3;
 					}
@@ -2674,8 +2647,8 @@ public class Q00255_Tutorial extends Quest
 						qs.setMemoStateEx(1, 4);
 					}
 					
-					startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
-					takeItems(talker, RECOMMENDATION_1, 1);
+					startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+					takeItems(talker, RECOMMENDATION_1, -1);
 					showHtmlFile(talker, "30008-002.html");
 				}
 				break;
@@ -2726,8 +2699,8 @@ public class Q00255_Tutorial extends Quest
 						addExpAndSp(talker, 0, 50);
 					}
 					
-					takeItems(talker, RECOMMENDATION_2, 1);
-					startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+					takeItems(talker, RECOMMENDATION_2, -1);
+					startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
 					if (qs.getMemoStateEx(1) <= 3)
 					{
 						qs.setMemoStateEx(1, 4);
@@ -2784,8 +2757,8 @@ public class Q00255_Tutorial extends Quest
 						addExpAndSp(talker, 0, 50);
 					}
 					
-					takeItems(talker, BLOOD_OF_MITRAELL, 1);
-					startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+					takeItems(talker, BLOOD_OF_MITRAELL, -1);
+					startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
 					if (qs.getMemoStateEx(1) <= 3)
 					{
 						qs.setMemoStateEx(1, 4);
@@ -2821,7 +2794,6 @@ public class Q00255_Tutorial extends Quest
 				{
 					if (!talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200))
 					{
-						
 						playTutorialVoice(talker, "tutorial_voice_026");
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
@@ -2834,8 +2806,8 @@ public class Q00255_Tutorial extends Quest
 						addExpAndSp(talker, 0, 50);
 					}
 					
-					takeItems(talker, LEAF_OF_THE_MOTHER_TREE, 1);
-					startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+					takeItems(talker, LEAF_OF_THE_MOTHER_TREE, -1);
+					startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
 					if (qs.getMemoStateEx(1) <= 3)
 					{
 						qs.setMemoStateEx(1, 4);
@@ -2871,7 +2843,6 @@ public class Q00255_Tutorial extends Quest
 				{
 					if (!talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200))
 					{
-						
 						playTutorialVoice(talker, "tutorial_voice_026");
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
@@ -2884,8 +2855,8 @@ public class Q00255_Tutorial extends Quest
 						addExpAndSp(talker, 0, 50);
 					}
 					
-					takeItems(talker, LICENSE_OF_MINER, 1);
-					startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+					takeItems(talker, LICENSE_OF_MINER, -1);
+					startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
 					if (qs.getMemoStateEx(1) <= 3)
 					{
 						qs.setMemoStateEx(1, 4);
@@ -2919,8 +2890,8 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (hasQuestItems(talker, VOUCHER_OF_FLAME))
 				{
-					takeItems(talker, VOUCHER_OF_FLAME, 1);
-					startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+					takeItems(talker, VOUCHER_OF_FLAME, -1);
+					startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
 					if (qs.getMemoStateEx(1) <= 3)
 					{
 						qs.setMemoStateEx(1, 4);
@@ -2966,7 +2937,7 @@ public class Q00255_Tutorial extends Quest
 			}
 			
 			takeItems(talker, DIPLOMA, -1);
-			startQuestTimer(String.valueOf(npc.getId()), 60000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 60000, npc, talker);
 			addRadar(talker, -119692, 44504, 380);
 			showHtmlFile(talker, "32133-002.html");
 		}
@@ -2997,7 +2968,7 @@ public class Q00255_Tutorial extends Quest
 			if ((talker.getPlayerClass() == PlayerClass.FIGHTER) && (talker.getRace() == Race.HUMAN))
 			{
 				removeRadar(talker, -71424, 258336, -3109);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				showHtmlFile(talker, "30009-001.html");
@@ -3017,13 +2988,12 @@ public class Q00255_Tutorial extends Quest
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, RECOMMENDATION_1, 1);
 			
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 				playTutorialVoice(talker, "tutorial_voice_026");
-				
 			}
 			
 			if (talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) && !hasQuestItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS))
@@ -3075,7 +3045,7 @@ public class Q00255_Tutorial extends Quest
 			if ((talker.getPlayerClass() == PlayerClass.MAGE) && (talker.getRace() == Race.HUMAN))
 			{
 				removeRadar(talker, -91036, 248044, -3568);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				showHtmlFile(talker, "30019-001.html");
@@ -3096,7 +3066,7 @@ public class Q00255_Tutorial extends Quest
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, RECOMMENDATION_2, 1);
 			
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
@@ -3153,7 +3123,7 @@ public class Q00255_Tutorial extends Quest
 			if (talker.getRace() == Race.DARK_ELF)
 			{
 				removeRadar(talker, 28384, 11056, -4233);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				
 				if (!talker.isMageClass())
 				{
@@ -3185,7 +3155,6 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && hasQuestItems(talker, BLUE_GEMSTONE))
 		{
-			
 			if (!talker.isMageClass())
 			{
 				showHtmlFile(talker, "30131-003f.html");
@@ -3198,7 +3167,7 @@ public class Q00255_Tutorial extends Quest
 			takeItems(talker, BLUE_GEMSTONE, -1);
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, BLOOD_OF_MITRAELL, 1);
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			
@@ -3255,7 +3224,7 @@ public class Q00255_Tutorial extends Quest
 			if (talker.getRace() == Race.ELF)
 			{
 				removeRadar(talker, 46112, 41200, -3504);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				if (!talker.isMageClass())
@@ -3288,7 +3257,7 @@ public class Q00255_Tutorial extends Quest
 			takeItems(talker, BLUE_GEMSTONE, -1);
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, LEAF_OF_THE_MOTHER_TREE, 1);
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
@@ -3352,7 +3321,7 @@ public class Q00255_Tutorial extends Quest
 			if (talker.getRace() == Race.DWARF)
 			{
 				removeRadar(talker, 108567, -173994, -406);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
@@ -3379,7 +3348,7 @@ public class Q00255_Tutorial extends Quest
 			takeItems(talker, BLUE_GEMSTONE, -1);
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, LICENSE_OF_MINER, 1);
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
@@ -3438,7 +3407,7 @@ public class Q00255_Tutorial extends Quest
 			if (talker.getRace() == Race.ORC)
 			{
 				removeRadar(talker, -56736, -113680, -672);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				if (!talker.isMageClass())
@@ -3480,7 +3449,7 @@ public class Q00255_Tutorial extends Quest
 			takeItems(talker, BLUE_GEMSTONE, -1);
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, VOUCHER_OF_FLAME, 1);
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
@@ -3523,7 +3492,7 @@ public class Q00255_Tutorial extends Quest
 			{
 				removeRadar(talker, -125872, 38016, 1251);
 				qs.setMemoStateEx(1, 0);
-				startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+				startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				showHtmlFile(talker, "32134-001.html");
 			}
@@ -3542,7 +3511,7 @@ public class Q00255_Tutorial extends Quest
 			takeItems(talker, BLUE_GEMSTONE, -1);
 			qs.setMemoStateEx(1, 3);
 			giveItems(talker, DIPLOMA, 1);
-			startQuestTimer(String.valueOf(npc.getId()), 30000, npc, talker);
+			startScriptTimer(String.valueOf(npc.getId()), 30000, npc, talker);
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if ((talker.getRace() == Race.KAMAEL) && (talker.getPlayerClass().level() == 0) && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{

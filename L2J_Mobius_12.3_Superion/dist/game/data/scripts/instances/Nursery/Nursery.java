@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Nursery instance zone.
+ * Defines the logic and behavior for the {@code Nursery} instance zone.<br>
+ * This class handles the specific scripts and mechanics required for this area.
  * @author St3eT
  */
 public class Nursery extends InstanceScript
@@ -71,6 +72,11 @@ public class Nursery extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 171;
 	
+	/**
+	 * Initializes the {@code Nursery} instance script.<br>
+	 * This constructor sets up all required NPCs and events for the zone.<br>
+	 * It registers specific IDs for talking, attacking, and killing actions.
+	 */
 	public Nursery()
 	{
 		super(TEMPLATE_ID);
@@ -83,8 +89,15 @@ public class Nursery extends InstanceScript
 		addEnterZoneId(ENTER_ZONE_1.getId(), ENTER_ZONE_2.getId());
 	}
 	
+	/**
+	 * Handles specific timed events within the nursery instance.<br>
+	 * This method updates game timers and triggers NPC behaviors based on the event name.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} entity associated with the timer.
+	 * @param player The {@code Player} entity involved in the interaction.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
@@ -115,7 +128,7 @@ public class Nursery extends InstanceScript
 						}
 						else
 						{
-							getTimers().addTimer("CLOCK_TIMER", 1000, npc, null);
+							startScriptTimer("CLOCK_TIMER", 1000, npc);
 						}
 					}
 					break;
@@ -139,6 +152,14 @@ public class Nursery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks the current game stage and provides the appropriate HTML text.<br>
+	 * This method also handles special rewards based on the player's energy level.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -196,6 +217,14 @@ public class Nursery extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific script events for the Nursery instance.<br>
+	 * It manages starting the game and calculating rewards based on points.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -213,7 +242,7 @@ public class Nursery extends InstanceScript
 					{
 						instance.setReenterTime();
 						instance.spawnGroup("GAME_MONSTERS");
-						getTimers().addTimer("CLOCK_TIMER", 1000, npc, null);
+						startScriptTimer("CLOCK_TIMER", 1000, npc);
 						npcVars.set("GAME_STAGE", 1);
 					}
 					break;
@@ -275,9 +304,18 @@ public class Nursery extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles logic when a player attacks an {@code Npc}.<br>
+	 * This method checks the current status of the {@code Npc} and triggers specific events.<br>
+	 * It may result in the {@code Npc} dying or awarding points to other entities.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -321,6 +359,14 @@ public class Nursery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles special effects like earthquakes and spawning new NPCs.<br>
+	 * It also updates the game points based on the killer's category.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -358,8 +404,8 @@ public class Nursery extends InstanceScript
 				maguen.setRunning();
 				maguen.getAI().startFollow(killer);
 				showOnScreenMsg(instance, NpcStringId.MAGUEN, ExShowScreenMessage.MIDDLE_CENTER, 4000);
-				getTimers().addTimer("MAGUEN_WAIT_TIMER", 4000, maguen, killer);
-				getTimers().addTimer("MAGUEN_HIDE_TIMER", 60000, maguen, null);
+				startScriptTimer("MAGUEN_WAIT_TIMER", 4000, maguen, killer);
+				startScriptTimer("MAGUEN_HIDE_TIMER", 60000, maguen);
 			}
 			
 			if ((getRandom(10) + 1) < 10)
@@ -399,6 +445,14 @@ public class Nursery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player finishes casting a spell on an {@code Npc}.<br>
+	 * This method updates game points and manages the behavior of specific NPCs.<br>
+	 * It also handles visual effects and NPC death conditions based on skill results.
+	 * @param npc The {@code Npc} that was targeted by the spell.
+	 * @param player The {@code Player} who cast the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -439,15 +493,13 @@ public class Nursery extends InstanceScript
 						else
 						{
 							npc.setDisplayEffect(4);
-							getTimers().cancelTimer("MAGUEN_HIDE_TIMER", npc, null);
-							getTimers().addTimer("MAGUEN_HIDE_TIMER", getRandom(3000), npc, null);
+							startScriptTimer("MAGUEN_HIDE_TIMER", getRandom(3000), npc);
 						}
 					}
 					else
 					{
 						npc.setDisplayEffect(4);
-						getTimers().cancelTimer("MAGUEN_HIDE_TIMER", npc, null);
-						getTimers().addTimer("MAGUEN_HIDE_TIMER", getRandom(3000), npc, null);
+						startScriptTimer("MAGUEN_HIDE_TIMER", getRandom(3000), npc);
 					}
 				}
 				else
@@ -460,6 +512,12 @@ public class Nursery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a player and triggers the instance entry.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of the {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -469,6 +527,11 @@ public class Nursery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Nursery} class.<br>
+	 * It initializes a new instance of the {@code Nursery} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Nursery();

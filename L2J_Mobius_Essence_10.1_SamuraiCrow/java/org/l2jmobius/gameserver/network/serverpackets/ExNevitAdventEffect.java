@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the visual effect for the Nevit Advent event.<br>
+ * It is sent to clients to trigger specific animations or effects during this event.
  * @author mochitto
  */
 public class ExNevitAdventEffect extends ServerPacket
 {
 	private final int _timeLeft;
 	
+	/**
+	 * Creates a new {@code ExNevitAdventEffect} packet.<br>
+	 * This constructor sets the remaining time for the effect.
+	 * @param timeLeft The amount of time left for the effect.
+	 */
 	public ExNevitAdventEffect(int timeLeft)
 	{
 		_timeLeft = timeLeft;

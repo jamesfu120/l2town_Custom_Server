@@ -27,11 +27,18 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Represents the {@code DawnPriest} instance actor.<br>
+ * This class handles the specific logic and behaviors for this unique NPC type.<br>
+ * It extends the base functionality provided by {@code SignsPriest}.
+ */
 public class DawnPriest extends SignsPriest
 {
 	/**
-	 * Creates a dawn priest.
-	 * @param template the dawn priest NPC template
+	 * Creates a new instance of a {@code DawnPriest}.<br>
+	 * This constructor initializes the priest using the provided template.<br>
+	 * It also sets the specific {@code InstanceType} for this entity.
+	 * @param template The {@code NpcTemplate} used to create the priest.
 	 */
 	public DawnPriest(NpcTemplate template)
 	{
@@ -39,6 +46,14 @@ public class DawnPriest extends SignsPriest
 		setInstanceType(InstanceType.DawnPriest);
 	}
 	
+	/**
+	 * Handles feedback when a player uses a bypass command.<br>
+	 * This method checks if the {@code command} starts with "Chat".<br>
+	 * If it does, it opens the chat window for the {@code player}.<br>
+	 * Otherwise, it calls the parent class implementation.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string content of the bypass command.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -52,6 +67,12 @@ public class DawnPriest extends SignsPriest
 		}
 	}
 	
+	/**
+	 * Displays a specific chat window to the player.<br>
+	 * The content of the window depends on the current game period and cabal status.<br>
+	 * It sends an {@code NpcHtmlMessage} packet to the target.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -129,17 +150,23 @@ public class DawnPriest extends SignsPriest
 				}
 				else if (isSealValidationPeriod)
 				{
-					if (compWinner == SevenSigns.CABAL_DAWN)
+					switch (compWinner)
 					{
-						filename += "dawn_priest_4.htm";
-					}
-					else if (compWinner == SevenSigns.CABAL_NULL)
-					{
-						filename += "dawn_priest_2d.htm";
-					}
-					else
-					{
-						filename += "dawn_priest_2b.htm";
+						case SevenSigns.CABAL_DAWN:
+						{
+							filename += "dawn_priest_4.htm";
+							break;
+						}
+						case SevenSigns.CABAL_NULL:
+						{
+							filename += "dawn_priest_2d.htm";
+							break;
+						}
+						default:
+						{
+							filename += "dawn_priest_2b.htm";
+							break;
+						}
 					}
 				}
 				else
@@ -150,9 +177,10 @@ public class DawnPriest extends SignsPriest
 			}
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		player.sendPacket(html);
 	}
 }

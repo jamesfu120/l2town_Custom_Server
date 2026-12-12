@@ -9,6 +9,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38751" name="Uldie's Business Card" additionalName="Sealed" type="EtcItem">
 		<!-- A business card from Team Captain Rarra the Cat. Collect 15 of these to participate in a prize giveaway. It can come in handy at any moment, so always keep it in your inventory. -->
@@ -19,6 +20,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38753" name="Uldie's Elite Gift" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -30,6 +32,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49487" min="1" max="1" chance="7.142857" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->
 			<item id="49489" min="1" max="1" chance="7.142857" /> <!-- Enchant Scroll Fragment Pack - Not Available - Not available -->

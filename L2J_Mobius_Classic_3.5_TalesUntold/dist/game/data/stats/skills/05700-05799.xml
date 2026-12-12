@@ -117,7 +117,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>36</magicLevel>
-		<mpConsume>7</mpConsume>
+		<mpConsume>5</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="5705" toLevel="1" name="Fire Trap">
@@ -157,7 +158,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>61</magicLevel>
-		<mpConsume>57</mpConsume>
+		<mpConsume>45</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
@@ -205,9 +207,13 @@
 			<value level="2">83</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">57</value>
-			<value level="2">74</value>
+			<value level="1">45</value>
+			<value level="2">59</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">15</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -238,9 +244,13 @@
 			<value level="2">83</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">44</value>
-			<value level="2">74</value>
+			<value level="1">35</value>
+			<value level="2">59</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">9</value>
+			<value level="2">15</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -296,7 +306,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>61</magicLevel>
-		<mpConsume>57</mpConsume>
+		<mpConsume>45</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -360,8 +371,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>61</magicLevel>
-		<mpConsume>57</mpConsume>
+		<mpConsume>45</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>174</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="5715" toLevel="1" name="Electric Flame">
 		<!-- Incurring continuous flame damage and has decreased Speed. -->
@@ -1875,6 +1892,20 @@
 			<value level="11">61</value>
 			<value level="12">62</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">13</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<pveEffects>
 			<effect name="MagicalDamage">
@@ -1977,6 +2008,20 @@
 			<value level="11">61</value>
 			<value level="12">62</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">13</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<pveEffects>
 			<effect name="MagicalDamage">
@@ -2080,6 +2125,20 @@
 			<value level="11">61</value>
 			<value level="12">62</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">13</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<pveEffects>
 			<effect name="MagicalDamage">
@@ -2183,6 +2242,20 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
+			<value level="1">37</value>
+			<value level="2">61</value>
+			<value level="3">84</value>
+			<value level="4">111</value>
+			<value level="5">143</value>
+			<value level="6">176</value>
+			<value level="7">207</value>
+			<value level="8">220</value>
+			<value level="9">231</value>
+			<value level="10">239</value>
+			<value level="11">244</value>
+			<value level="12">248</value>
+		</mpConsume>
+		<mpInitialConsume>
 			<value level="1">10</value>
 			<value level="2">16</value>
 			<value level="3">21</value>
@@ -2195,7 +2268,7 @@
 			<value level="10">60</value>
 			<value level="11">61</value>
 			<value level="12">62</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<pveEffects>
 			<effect name="MagicalDamage">
@@ -2248,7 +2321,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>52</mpConsume>
+		<mpConsume>208</mpConsume>
+		<mpInitialConsume>52</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 	</skill>
 	<skill id="5754" toLevel="1" name="Presentation - Adiantum Round Fighter">
@@ -2435,7 +2509,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>43</mpConsume>
+		<mpConsume>34</mpConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 	</skill>
@@ -2548,7 +2623,8 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>31</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="5770" toLevel="12" name="not_used">
@@ -2576,7 +2652,8 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>31</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 	</skill>
 	<skill id="5771" toLevel="1" name="Buff Control">
@@ -2965,7 +3042,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="5795" toLevel="1" name="Poison">
@@ -2989,7 +3067,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
 		<trait>POISON</trait>
@@ -3019,7 +3098,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>74</mpConsume>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="5797" toLevel="1" name="Bursting Flame">
@@ -3040,7 +3120,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>109</mpConsume>
+		<mpConsume>87</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5798" toLevel="1" name="Fireball">
@@ -3058,7 +3139,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5799" toLevel="1" name="Bleed">

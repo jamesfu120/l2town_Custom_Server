@@ -363,7 +363,7 @@
 		<!-- An Agathion that activates the power of the Hawk Agathion. Equipping it in the main slot summons the Agathion and activates the Special and Unique abilities. When equipped in a side slot, only the unique ability is applied. 7-day. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_hawk_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -748,6 +748,7 @@
 		<!-- When equipped, CON +1. It can be upgraded if combined with Venir's Talisman Fragment. Does not disappear even if it fails. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -757,6 +758,7 @@
 		<!-- When equipped, CON, MEN +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 1. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -766,6 +768,7 @@
 		<!-- When equipped, CON, MEN, DEX +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 1. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -775,6 +778,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 1. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -784,6 +788,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 1. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -793,6 +798,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 6. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -802,6 +808,7 @@
 		<!-- When equipped, CON +2, MEN, DEX, WIT, STR, INT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 6. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -811,6 +818,7 @@
 		<!-- When equipped, CON, MEN +2, DEX, WIT, STR, INT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 6. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -820,6 +828,7 @@
 		<!-- When equipped, CON, MEN, DEX +2, WIT, STR, INT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 6. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -829,6 +838,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +2, STR, INT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 6. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -838,6 +848,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +2,INT +1. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 6. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -847,6 +858,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +2. Additionally, can absorb 4% of damage dealt to enemy as HP and 2% as MP at a certain rate. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 12. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i01" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -856,6 +868,7 @@
 		<!-- When equipped, CON +3, MEN, DEX, WIT, STR, INT +2. Additionally, can absorb 4% of damage dealt to enemy as HP and 2% as MP at a certain rate. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 12. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -865,6 +878,7 @@
 		<!-- When equipped, CON, MEN +3, DEX, WIT, STR, INT +2. Additionally, can absorb 4% of damage dealt to enemy as HP and 2% as MP at a certain rate. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 12. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -874,6 +888,7 @@
 		<!-- When equipped, CON, MEN, DEX +3, WIT, STR, INT +2. Additionally, can absorb 4% of damage dealt to enemy as HP and 2% as MP at a certain rate. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 12. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -883,6 +898,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +3, STR, INT +2. Additionally, can absorb 4% of damage dealt to enemy as HP and 2% as MP at a certain rate. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 12. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -892,6 +908,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +3, INT +2. Additionally, can absorb 4% of damage dealt to enemy as HP and 2% as MP at a certain rate. It can be upgraded if combined with Venir's Talisman Fragment. If it fails, you'll get a Venir's Talisman Lv. 12. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -901,6 +918,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +3. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 8% of damage dealt to enemy as HP and 4% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -910,6 +928,7 @@
 		<!-- When equipped, CON +4, MEN, DEX, WIT, STR, INT +3. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 8% of damage dealt to enemy as HP and 4% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -919,6 +938,7 @@
 		<!-- When equipped, CON, MEN +4, DEX, WIT, STR, INT +3. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 8% of damage dealt to enemy as HP and 4% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -928,6 +948,7 @@
 		<!-- When equipped, CON, MEN, DEX +4, WIT, STR, INT +3. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 8% of damage dealt to enemy as HP and 4% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -937,6 +958,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT +4, STR, INT +3. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 8% of damage dealt to enemy as HP and 4% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -946,6 +968,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR +4, INT +3. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 8% of damage dealt to enemy as HP and 4% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -955,6 +978,7 @@
 		<!-- When equipped, CON, MEN, DEX, WIT, STR, INT +4. Additionally, reduces cooldown of P. / M. skills by 7% and can absorb 16% of damage dealt to enemy as HP and 8% as MP at a certain rate. Effect does not stack with identical ones. -->
 		<set name="icon" val="icon.etc_all_stat_talisman_i02" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />

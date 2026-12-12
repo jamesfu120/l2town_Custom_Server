@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for error messages.
+ */
 public class ErrorLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for processing error logs.
+	 * @throws IOException if the log file cannot be accessed
+	 */
 	public ErrorLogHandler() throws IOException
 	{
 		super();

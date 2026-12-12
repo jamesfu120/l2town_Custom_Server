@@ -33,6 +33,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 import org.l2jmobius.gameserver.network.GameClient;
 
+/**
+ * Manages the anti-feeding system to prevent players from intentionally dying.<br>
+ * It monitors player behavior and applies penalties based on configured rules.
+ */
 public class AntiFeedManager
 {
 	protected static final Logger LOGGER_ACCOUNTING = Logger.getLogger("accounting");
@@ -46,13 +50,19 @@ public class AntiFeedManager
 	private final Map<Integer, Long> _lastDeathTimes = new ConcurrentHashMap<>();
 	private final Map<Integer, Map<Integer, AtomicInteger>> _eventIPs = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code AntiFeedManager}.<br>
+	 * This constructor is protected to restrict instantiation.<br>
+	 * Use {@code getInstance} to get the singleton instance.
+	 */
 	protected AntiFeedManager()
 	{
 	}
 	
 	/**
-	 * Set time of the last player's death to current
-	 * @param objectId Player's objectId
+	 * Updates the timestamp for when a specific object last died.<br>
+	 * This method stores the current system time for the given {@code objectId}.
+	 * @param objectId The unique identifier of the creature or player.
 	 */
 	public void setLastDeathTime(int objectId)
 	{
@@ -60,10 +70,11 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Check if current kill should be counted as non-feeded.
-	 * @param attacker Attacker character
-	 * @param target Target character
-	 * @return True if kill is non-feeded.
+	 * Validates if an attack is allowed based on anti-feed rules.<br>
+	 * This method checks for death intervals and dual-boxing.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} being attacked.
+	 * @return {@code true} if the attack is permitted, {@code false} otherwise.
 	 */
 	public boolean check(Creature attacker, Creature target)
 	{
@@ -89,7 +100,8 @@ public class AntiFeedManager
 			return false;
 		}
 		
-		if ((PvpConfig.ANTIFEED_INTERVAL > 0) && _lastDeathTimes.containsKey(targetPlayer.getObjectId()) && ((System.currentTimeMillis() - _lastDeathTimes.get(targetPlayer.getObjectId())) < PvpConfig.ANTIFEED_INTERVAL))
+		final int objectId = targetPlayer.getObjectId();
+		if ((PvpConfig.ANTIFEED_INTERVAL > 0) && _lastDeathTimes.containsKey(objectId) && ((System.currentTimeMillis() - _lastDeathTimes.get(objectId)) < PvpConfig.ANTIFEED_INTERVAL))
 		{
 			return false;
 		}
@@ -117,7 +129,8 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Clears all timestamps
+	 * Removes all data from the internal tracking maps.<br>
+	 * This resets the death times and event information for all objects.
 	 */
 	public void clear()
 	{
@@ -125,8 +138,10 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Register new event for dualbox check. Should be called only once.
-	 * @param eventId
+	 * Registers a new event in the system.<br>
+	 * This method initializes the internal data structure for the given {@code eventId}.<br>
+	 * It ensures that the manager can track players and clients for this specific event.
+	 * @param eventId The unique identifier of the event to register.
 	 */
 	public void registerEvent(int eventId)
 	{
@@ -134,11 +149,13 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * @param eventId
-	 * @param player
-	 * @param max
-	 * @return If number of all simultaneous connections from player's IP address lower than max then increment connection count and return true.<br>
-	 *         False if number of all simultaneous connections from player's IP address higher than max.
+	 * Attempts to add a {@code Player} to a specific event.<br>
+	 * This method delegates the logic to {@code tryAddClient}.<br>
+	 * It checks if the player can be added based on the maximum limit.
+	 * @param eventId The unique identifier for the event.
+	 * @param player The {@code Player} object to add.
+	 * @param max The maximum number of allowed participants.
+	 * @return {@code true} if the player was successfully added, {@code false} otherwise.
 	 */
 	public boolean tryAddPlayer(int eventId, Player player, int max)
 	{
@@ -146,11 +163,13 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * @param eventId
-	 * @param client
-	 * @param max
-	 * @return If number of all simultaneous connections from player's IP address lower than max then increment connection count and return true.<br>
-	 *         False if number of all simultaneous connections from player's IP address higher than max.
+	 * Attempts to add a {@code GameClient} to a specific event.<br>
+	 * This method checks if the client's IP address exceeds the allowed limit.<br>
+	 * It returns {@code true} if the addition is successful.
+	 * @param eventId The unique identifier for the event.
+	 * @param client The {@code GameClient} to be added.
+	 * @param max The maximum number of connections allowed for this event.
+	 * @return {@code true} if the client was successfully added, otherwise {@code false}.
 	 */
 	public boolean tryAddClient(int eventId, GameClient client, int max)
 	{
@@ -177,10 +196,11 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Decreasing number of active connection from player's IP address
-	 * @param eventId
-	 * @param player
-	 * @return true if success and false if any problem detected.
+	 * Removes a {@code Player} from a specific event.<br>
+	 * This method uses the {@code GameClient} associated with the {@code Player}.
+	 * @param eventId The unique identifier for the event.
+	 * @param player The {@code Player} to be removed.
+	 * @return {@code true} if the removal was successful, {@code false} otherwise.
 	 */
 	public boolean removePlayer(int eventId, Player player)
 	{
@@ -188,10 +208,12 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Decreasing number of active connection from player's IP address
-	 * @param eventId
-	 * @param client
-	 * @return true if success and false if any problem detected.
+	 * Removes a {@code GameClient} from the anti-feed tracking for a specific event.<br>
+	 * This method decrements the count of clients associated with the client's IP address.<br>
+	 * It returns {@code false} if the client is {@code null} or the event does not exist.
+	 * @param eventId The unique identifier for the game event.
+	 * @param client The {@code GameClient} to be removed from the tracking map.
+	 * @return {@code true} if the client was successfully found and processed, otherwise {@code false}.
 	 */
 	public boolean removeClient(int eventId, GameClient client)
 	{
@@ -219,8 +241,10 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Remove player connection IP address from all registered events lists.
-	 * @param client
+	 * Handles the cleanup logic when a {@code GameClient} disconnects.<br>
+	 * This method removes the client from active event tracking.<br>
+	 * It also updates specific counts for olympiad registrations based on the IP address.
+	 * @param client The {@code GameClient} that is disconnecting.
 	 */
 	public void onDisconnect(GameClient client)
 	{
@@ -235,7 +259,7 @@ public class AntiFeedManager
 			return;
 		}
 		
-		if (player.isInOfflineMode())
+		if (player.getOfflineMode().isEnabled())
 		{
 			return;
 		}
@@ -265,8 +289,10 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * Clear all entries for this eventId.
-	 * @param eventId
+	 * Removes all data for a specific event.<br>
+	 * This method clears the IP tracking map associated with the provided {@code eventId}.<br>
+	 * If no data exists for that ID, nothing happens.
+	 * @param eventId The unique identifier of the event to clear.
 	 */
 	public void clear(int eventId)
 	{
@@ -278,9 +304,11 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * @param player
-	 * @param max
-	 * @return maximum number of allowed connections (whitelist + max)
+	 * Retrieves the current limit for a specific player.<br>
+	 * This method checks the limit based on the player's associated {@code GameClient}.
+	 * @param player The {@code Player} object to check.
+	 * @param max The maximum allowed limit.
+	 * @return The calculated limit as an {@code int}.
 	 */
 	public int getLimit(Player player, int max)
 	{
@@ -288,9 +316,13 @@ public class AntiFeedManager
 	}
 	
 	/**
-	 * @param client
-	 * @param max
-	 * @return maximum number of allowed connections (whitelist + max)
+	 * Calculates the maximum allowed connection limit for a specific client.<br>
+	 * It checks if the client's IP address is in the dualbox whitelist.<br>
+	 * If the whitelist entry is less than 1, it returns {@code Integer.MAX_VALUE}.<br>
+	 * Otherwise, it adds the whitelist value to the provided maximum.
+	 * @param client The {@code GameClient} to check for limits.
+	 * @param max The base maximum limit.
+	 * @return The calculated connection limit as an {@code int}.
 	 */
 	public int getLimit(GameClient client, int max)
 	{
@@ -315,6 +347,11 @@ public class AntiFeedManager
 		return limit;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code AntiFeedManager}.<br>
+	 * This provides a global access point for anti-feeding logic.
+	 * @return The single instance of {@code AntiFeedManager}.
+	 */
 	public static AntiFeedManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

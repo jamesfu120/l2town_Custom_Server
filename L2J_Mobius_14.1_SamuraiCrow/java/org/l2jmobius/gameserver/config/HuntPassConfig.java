@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the hunt pass related configurations.
+ * This class handles the loading of all hunt pass related configurations.<br>
+ * It provides access to settings used by the {@code HuntPass} system.
  * @author Mobius
  */
 public class HuntPassConfig
@@ -38,6 +39,11 @@ public class HuntPassConfig
 	public static int HUNT_PASS_POINTS_FOR_STEP;
 	public static int HUNT_PASS_PERIOD;
 	
+	/**
+	 * Loads the hunt pass configuration from the file.<br>
+	 * This method populates all static fields in {@code HuntPassConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(HUNT_PASS_CONFIG_FILE);

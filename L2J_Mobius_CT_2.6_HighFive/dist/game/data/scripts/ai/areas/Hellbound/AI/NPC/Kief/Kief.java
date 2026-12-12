@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Kief AI.
+ * This class defines the artificial intelligence behavior for the {@code Kief} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
  * @author DS
  */
 public class Kief extends Script
@@ -39,6 +40,11 @@ public class Kief extends Script
 	private static final int CONTAINED_LIFE_FORCE = 9682; // Contained Life Force
 	private static final int STINGER = 10012; // Scorpion Poison Stinger
 	
+	/**
+	 * Initializes the {@code Kief} script.<br>
+	 * This constructor registers the necessary IDs for NPC interactions.<br>
+	 * It sets up the starting NPC and talk identifiers.
+	 */
 	public Kief()
 	{
 		addFirstTalkId(KIEF);
@@ -46,6 +52,14 @@ public class Kief extends Script
 		addTalkId(KIEF);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Kief} NPC.<br>
+	 * Processes quest items and updates trust levels based on player actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text to display as a result of the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -153,6 +167,13 @@ public class Kief extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to this NPC for the first time.<br>
+	 * The returned filename depends on the current level of the {@code HellboundEngine}.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

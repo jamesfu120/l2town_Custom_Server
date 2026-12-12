@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * MP change effect. It is mostly used for potions and static damage.
+ * Handles the modification of a creature's {@code mp} value.<br>
+ * This effect is primarily utilized for items like potions or applying static damage.
  * @author Nik
  */
 public class Mp extends AbstractEffect
@@ -35,18 +36,37 @@ public class Mp extends AbstractEffect
 	private final int _amount;
 	private final StatModifierType _mode;
 	
+	/**
+	 * Creates a new {@code Mp} effect instance.<br>
+	 * This constructor initializes the amount and mode from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Mp(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 		_mode = params.getEnum("mode", StatModifierType.class, StatModifierType.DIFF);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies an instant MP change effect to a target.<br>
+	 * This method calculates the amount based on the skill mode and item type.<br>
+	 * It updates the target's current MP and sends a notification message.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

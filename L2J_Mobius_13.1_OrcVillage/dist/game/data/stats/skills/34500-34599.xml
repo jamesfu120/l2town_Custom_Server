@@ -582,6 +582,7 @@
 		<icon>icon.skill1092</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34528" toLevel="1" name="Original Radiance' Energy Spike">
 		<!-- A basic magic attack/ cats. -->
@@ -600,6 +601,7 @@
 		<icon>icon.skill0485</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34531" toLevel="1" name="Original Radiance' Grave Powerful Shot">
 		<!-- A powerful range attack/ cats. -->
@@ -612,6 +614,7 @@
 		<icon>icon.skill0101</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34533" toLevel="1" name="Original Radiance' Grave Rush">
 		<!-- Charge/ cats. -->
@@ -630,6 +633,7 @@
 		<icon>icon.skill30851</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34536" toLevel="1" name="Original Radiance' Force Spike">
 		<!-- A basic magic attack/ women. -->
@@ -648,6 +652,7 @@
 		<icon>icon.skill0485</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34539" toLevel="1" name="Original Vita's Rush">
 		<!-- Charge/ animals. -->
@@ -660,12 +665,14 @@
 		<icon>icon.skill1092</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34541" toLevel="1" name="Original Vita's Destruction">
 		<!-- The ominous Fire Source brings back frightening memories making you shake with fear. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11351</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34542" toLevel="1" name="Original Vita's Energy Spike">
 		<!-- A basic magic attack/ cats. -->
@@ -678,12 +685,14 @@
 		<icon>icon.skill0485</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34544" toLevel="1" name="Original Vita's Energy Blast">
 		<!-- The fire energy lifts you in the air for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0518</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34545" toLevel="1" name="Original Vita's Grave Powerful Shot">
 		<!-- The arrow pierces flesh cutting nerves. For 10 sec., Critical Rate for basic attacks and P./ M. skills -70%. Inflicted status: Debilitation. -->
@@ -702,6 +711,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -733,7 +743,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -755,12 +765,14 @@
 		<icon>icon.skill30851</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34549" toLevel="1" name="Original Vita's Grave Destruction">
 		<!-- A powerful fire energy covers your feet making you lose concentration and knocking you down for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0516</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34550" toLevel="1" name="Original Vita's Force Spike">
 		<!-- A basic magic attack/ women. -->
@@ -773,12 +785,14 @@
 		<icon>icon.skill0485</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34552" toLevel="1" name="Original Vita's Force Charge">
 		<!-- The fire energy lifts you in the air for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0518</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34553" toLevel="1" name="Original Vita's Severe Powerful Shot">
 		<!-- The arrow pierces flesh cutting nerves. For 10 sec., Critical Rate for basic attacks and P./ M. skills -70%. Inflicted status: Debilitation. -->
@@ -797,6 +811,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -828,7 +843,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -850,12 +865,14 @@
 		<icon>icon.skill30851</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34557" toLevel="1" name="Original Vita's Severe Destruction">
 		<!-- A powerful fire energy covers your feet making you lose concentration and knocking you down for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0516</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34558" toLevel="1" name="Original Ignis' Rush">
 		<!-- Charge/ animals. -->
@@ -868,12 +885,14 @@
 		<icon>icon.skill1092</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34560" toLevel="1" name="Original Ignis' Destruction">
 		<!-- The ominous Fire Source brings back frightening memories making you shake with fear. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11351</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34561" toLevel="1" name="Original Ignis' Energy Spike">
 		<!-- A basic magic attack/ cats. -->
@@ -886,12 +905,14 @@
 		<icon>icon.skill0485</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34563" toLevel="1" name="Original Ignis' Energy Blast">
 		<!-- The fire energy lifts you in the air for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0518</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34564" toLevel="1" name="Original Ignis' Grave Powerful Shot">
 		<!-- The arrow pierces flesh cutting nerves. For 10 sec., Critical Rate for basic attacks and P./ M. skills -70%. Inflicted status: Debilitation. -->
@@ -910,6 +931,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -941,7 +963,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -963,12 +985,14 @@
 		<icon>icon.skill0485</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34568" toLevel="1" name="Original Ignis' Force Charge">
 		<!-- The fire energy lifts you in the air for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0518</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-1000</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34569" toLevel="1" name="Original Ignis' Severe Powerful Shot">
 		<!-- The arrow pierces flesh cutting nerves. For 10 sec., Critical Rate for basic attacks and P./ M. skills -70%. Inflicted status: Debilitation. -->
@@ -987,6 +1011,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1018,7 +1043,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1040,12 +1065,14 @@
 		<icon>icon.skill30851</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="34573" toLevel="1" name="Original Ignis' Severe Destruction">
 		<!-- A powerful fire energy covers your feet making you lose concentration and knocking you down for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0516</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34574" toLevel="1" name="Life Flower">
 		<!-- This is the Life Flower! -->

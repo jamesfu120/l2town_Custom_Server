@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide information about a player's VIP status.<br>
+ * It contains details retrieved from the {@code VipManager} for the specific {@code Player}.
  * @author Mobius
  */
 public class ReceiveVipInfo extends ServerPacket
@@ -43,6 +45,11 @@ public class ReceiveVipInfo extends ServerPacket
 	private final long _currentLevelPoints;
 	private final long _previousLevelPoints;
 	
+	/**
+	 * This constructor initializes the VIP information for a specific player.<br>
+	 * It calculates the remaining duration and retrieves point values from {@code VipManager}.
+	 * @param player The {@code Player} object used to fetch current VIP status.
+	 */
 	public ReceiveVipInfo(Player player)
 	{
 		final VipManager vipManager = VipManager.getInstance();

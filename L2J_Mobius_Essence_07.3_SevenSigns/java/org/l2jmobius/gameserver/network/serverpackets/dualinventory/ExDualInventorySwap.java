@@ -26,12 +26,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the swapping of items between dual inventories.<br>
+ * It is sent to the client to synchronize inventory changes.
  * @author Mobius
  */
 public class ExDualInventorySwap extends ServerPacket
 {
 	private final int _slot;
 	
+	/**
+	 * Creates a new {@code ExDualInventorySwap} packet.<br>
+	 * This packet handles the swapping of items between dual inventories.<br>
+	 * It stores the specific inventory index to be swapped.
+	 * @param slot The index of the inventory slot to swap.
+	 */
 	public ExDualInventorySwap(int slot)
 	{
 		_slot = slot;

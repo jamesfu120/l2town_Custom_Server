@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles a request from the client to remove an attribute from an enchanted item.<br>
+ * This packet is used when a player cancels or removes specific attributes from their equipment.
  * @author Mobius
  */
 public class RequestExRemoveItemAttribute extends ClientPacket

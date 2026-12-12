@@ -1,37 +1,38 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00662_AGameOfCards;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * A Game of Cards (662)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00662_AGameOfCards extends Quest
 {
@@ -102,25 +103,29 @@ public class Q00662_AGameOfCards extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
+		
+		if (!event.equals("30845-03.htm") && !qs.isStarted())
+		{
+			return null;
+		}
+		
+		String htmltext = null;
 		
 		switch (event)
 		{
 			case "30845-03.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					if (qs.isCreated())
-					{
-						qs.startQuest();
-					}
-					
-					htmltext = event;
+					break;
 				}
+				
+				qs.startQuest();
+				htmltext = event;
 				break;
 			}
 			case "30845-06.html":
@@ -464,47 +469,47 @@ public class Q00662_AGameOfCards extends Quest
 					
 					if (i6 == 40)
 					{
-						rewardItems(player, ZIGGOS_GEMSTONE, 43);
-						rewardItems(player, 959, 3);
-						rewardItems(player, 729, 1);
+						giveItems(player, ZIGGOS_GEMSTONE, 43);
+						giveItems(player, 959, 3);
+						giveItems(player, 729, 1);
 						qs.set("ExMemoState", 0);
 						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-13.html");
 					}
 					else if (i6 == 30)
 					{
-						rewardItems(player, 959, 2);
-						rewardItems(player, 951, 2);
+						giveItems(player, 959, 2);
+						giveItems(player, 951, 2);
 						qs.set("ExMemoState", 0);
 						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-14.html");
 					}
 					else if ((i6 == 21) || (i6 == 12))
 					{
-						rewardItems(player, 729, 1);
-						rewardItems(player, 947, 2);
-						rewardItems(player, 955, 1);
+						giveItems(player, 729, 1);
+						giveItems(player, 947, 2);
+						giveItems(player, 955, 1);
 						qs.set("ExMemoState", 0);
 						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-15.html");
 					}
 					else if (i6 == 20)
 					{
-						rewardItems(player, 951, 2);
+						giveItems(player, 951, 2);
 						qs.set("ExMemoState", 0);
 						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-16.html");
 					}
 					else if (i6 == 11)
 					{
-						rewardItems(player, 951, 1);
+						giveItems(player, 951, 1);
 						qs.set("ExMemoState", 0);
 						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-17.html");
 					}
 					else if (i6 == 10)
 					{
-						rewardItems(player, 956, 2);
+						giveItems(player, 956, 2);
 						qs.set("ExMemoState", 0);
 						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-18.html");
@@ -685,30 +690,20 @@ public class Q00662_AGameOfCards extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final List<Player> players = new ArrayList<>();
-		players.add(killer);
-		players.add(killer);
-		
-		if (killer.isInParty())
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
+		if (qs == null)
 		{
-			for (Player member : killer.getParty().getMembers())
-			{
-				if (getQuestState(member, false) != null)
-				{
-					players.add(member);
-				}
-			}
+			return;
 		}
 		
-		final Player player = players.get(getRandom(players.size()));
-		if ((player != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false) && (MONSTERS.get(npc.getId()) < getRandom(1000)))
+		if (getRandom(1000) >= MONSTERS.get(npc.getId()))
 		{
-			final QuestState qs = getQuestState(player, false);
-			if (qs != null)
-			{
-				giveItemRandomly(qs.getPlayer(), npc, RED_GEM, 1, 0, MONSTERS.get(npc.getId()), true);
-			}
+			return;
 		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, RED_GEM, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 	
 	private static String setHtml(String htmltext, int var, String regex)
@@ -793,6 +788,6 @@ public class Q00662_AGameOfCards extends Quest
 			}
 		}
 		
-		return htmltext.replaceAll(regex, replacement);
+		return htmltext.replace(regex, replacement);
 	}
 }

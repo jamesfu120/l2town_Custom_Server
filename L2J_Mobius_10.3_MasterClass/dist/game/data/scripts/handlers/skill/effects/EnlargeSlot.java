@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -24,19 +28,35 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Sdw
+ * Handles the effect of increasing a character's equipment slot capacity.<br>
+ * This class manages how {@code Stat} values are modified to allow for more items.<br>
+ * It is triggered by specific skills that provide this buff.
+ * @author Sdw, CostyKiller
  */
 public class EnlargeSlot extends AbstractEffect
 {
 	private final StorageType _type;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code EnlargeSlot} effect.<br>
+	 * This constructor initializes the slot expansion properties.<br>
+	 * It extracts values from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the amount and type for this effect.
+	 */
 	public EnlargeSlot(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 		_type = params.getEnum("type", StorageType.class, StorageType.INVENTORY_NORMAL);
 	}
 	
+	/**
+	 * Applies a stat increase to the target creature.<br>
+	 * This method updates the specific storage capacity based on the effect type.<br>
+	 * The client is refreshed by {@code PlayerStat} once the recalculated limits differ.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -72,9 +92,5 @@ public class EnlargeSlot extends AbstractEffect
 		}
 		
 		effected.getStat().mergeAdd(stat, _amount);
-		if (effected.isPlayer())
-		{
-			effected.asPlayer().sendStorageMaxCount();
-		}
 	}
 }

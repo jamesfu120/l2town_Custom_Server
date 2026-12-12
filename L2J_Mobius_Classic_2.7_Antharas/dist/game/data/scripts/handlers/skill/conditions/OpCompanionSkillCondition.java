@@ -24,17 +24,34 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionCompanionTyp
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be used based on the player's companion status.<br>
+ * This condition verifies specific requirements related to {@code SkillConditionCompanionType}.<br>
+ * It ensures that the required companion type is active or valid for the {@code Skill} execution.
  * @author Sdw
  */
 public class OpCompanionSkillCondition implements ISkillCondition
 {
 	private final SkillConditionCompanionType _type;
 	
+	/**
+	 * Creates a new {@code OpCompanionSkillCondition} instance.<br>
+	 * This constructor initializes the condition using a set of parameters.<br>
+	 * It extracts the required companion type from the provided data.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public OpCompanionSkillCondition(StatSet params)
 	{
 		_type = params.getEnum("type", SkillConditionCompanionType.class);
 	}
 	
+	/**
+	 * Checks if the skill can be used based on companion requirements.<br>
+	 * It verifies if the {@code target} is a valid pet or summon.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

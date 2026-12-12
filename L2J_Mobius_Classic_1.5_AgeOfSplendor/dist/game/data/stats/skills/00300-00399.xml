@@ -99,8 +99,6 @@
 			<value level="7">183</value>
 			<value level="8">194</value>
 			<value level="9">204</value>
-			<value level="10">224</value>
-			<value level="11">225</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
@@ -698,9 +696,6 @@
 			<value level="14">144</value>
 			<value level="15">146</value>
 			<value level="16">148</value>
-			<value level="17">162</value>
-			<value level="18">164</value>
-			<value level="19">166</value>
 		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
@@ -887,14 +882,13 @@
 			<value level="4">64</value>
 			<value level="5">70</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">18</value>
 			<value level="2">22</value>
 			<value level="3">27</value>
 			<value level="4">31</value>
 			<value level="5">34</value>
-			<value level="6">37</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<effects>
 			<effect name="PolearmSingleTarget" />
 			<effect name="Accuracy">
@@ -1169,6 +1163,9 @@
 				<overHit>true</overHit>
 				<chanceBoost>250</chanceBoost>
 			</effect>
+			<effect name="Lethal">
+				<halfLethal>5</halfLethal>
+			</effect>
 			<effect name="Bluff">
 				<chance>80</chance>
 			</effect>
@@ -1264,7 +1261,7 @@
 		<hitCancelTime>4</hitCancelTime>
 		<hitTime>4000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<itemConsumeCount>300</itemConsumeCount>
+		<itemConsumeCount>600</itemConsumeCount>
 		<itemConsumeId>2132</itemConsumeId> <!-- Gemstone B -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
@@ -1407,7 +1404,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>2</power>
@@ -1426,7 +1423,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>35</mpConsume>
+		<mpInitialConsume>35</mpInitialConsume>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>50</power>
@@ -1445,7 +1442,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="HealOverTime">
 				<power>-50</power>
@@ -1469,7 +1466,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>77</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="HealOverTime">
 				<power>-30</power>
@@ -1493,7 +1490,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="HealOverTime">
 				<power>-50</power>
@@ -1522,7 +1519,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>1</power>
@@ -1557,7 +1554,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>77</magicLevel>
-		<mpConsume>35</mpConsume>
+		<mpInitialConsume>35</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>1</power>
@@ -1690,7 +1687,7 @@
 		<hitTime>4000</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>168</mpConsume>
+		<mpConsume>153</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<trait>DEATH</trait>
 		<conditions>
@@ -1720,7 +1717,7 @@
 		<hitTime>1800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>85</mpConsume>
+		<mpConsume>77</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
 		<trait>DEATH</trait>
@@ -1728,6 +1725,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1801,15 +1799,24 @@
 			<value level="3">56</value>
 			<value level="4">57</value>
 			<value level="5">58</value>
+			<value level="6">59</value>
+			<value level="7">61</value>
+			<value level="8">63</value>
+			<value level="9">65</value>
+			<value level="10">67</value>
+			<value level="11">69</value>
+			<value level="12">71</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
+					<item>DUAL</item>
+					<item>POLE</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUALFIST</item>
-					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1904,16 +1911,24 @@
 			<value level="3">56</value>
 			<value level="4">57</value>
 			<value level="5">58</value>
+			<value level="6">59</value>
+			<value level="7">61</value>
+			<value level="8">63</value>
+			<value level="9">65</value>
+			<value level="10">67</value>
+			<value level="11">69</value>
+			<value level="12">71</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
+					<item>DUAL</item>
+					<item>POLE</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUALFIST</item>
-					<item>POLE</item>
-					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2032,7 +2047,7 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>77</magicLevel>
-		<mpConsume>66</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="MagicMpCost">
@@ -2261,6 +2276,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2305,6 +2321,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2346,6 +2363,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2492,10 +2510,7 @@
 			<value level="1">77</value>
 			<value level="2">80</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
-		</mpConsume>
+		<mpConsume>53</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<trait>SHOCK</trait>
 		<conditions>
@@ -2633,7 +2648,7 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>66</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="MagicMpCost">
@@ -2675,12 +2690,13 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>66</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2709,13 +2725,14 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>77</magicLevel>
-		<mpConsume>66</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2792,13 +2809,33 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>43</mpConsume>
+		<mpConsume>
+			<value level="1">35</value>
+			<value level="2">40</value>
+			<value level="3">60</value>
+			<value level="4">70</value>
+			<value level="5">101</value>
+			<value level="6">111</value>
+			<value level="7">122</value>
+			<value level="8">133</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">10</value>
+			<value level="3">15</value>
+			<value level="4">20</value>
+			<value level="5">25</value>
+			<value level="6">28</value>
+			<value level="7">31</value>
+			<value level="8">33</value>
+		</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<trait>TURN_STONE</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -3500,7 +3537,7 @@
 		<effectPoint>676</effectPoint>
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>40</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<mpConsume>72</mpConsume>
@@ -3540,7 +3577,7 @@
 		<effectPoint>676</effectPoint>
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>40</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<mpConsume>72</mpConsume>

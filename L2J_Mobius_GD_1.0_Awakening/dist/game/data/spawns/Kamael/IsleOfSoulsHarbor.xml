@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="IsleOfSoulsHarbor">
+		<group>
+			<npc id="32189" x="-74064" y="53651" z="-3680" heading="30357" respawnTime="60sec" /> <!-- Largo -->
+			<npc id="32167" x="-73952" y="53925" z="-3680" heading="44930" respawnTime="60sec" /> <!-- Nika -->
+			<npc id="32170" x="-74019" y="53061" z="-3680" respawnTime="60sec" /> <!-- Benis -->
+		</group>
+	</spawn>
+</list>

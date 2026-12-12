@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingCharRankers;
 
 /**
+ * Handles the client request to retrieve a list of character rankers.<br>
+ * This packet is used to fetch ranking data for characters from the server.
  * @author JoeAlisson
  */
 public class RequestRankingCharRankers extends ClientPacket

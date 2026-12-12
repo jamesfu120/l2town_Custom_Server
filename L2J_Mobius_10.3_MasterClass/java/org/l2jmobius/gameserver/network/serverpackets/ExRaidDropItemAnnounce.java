@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet announces the items dropped from an {@code ExRaid} to nearby players.<br>
+ * It ensures that clients synchronize the visual representation of loot on the ground.
  * @author MacuK
  */
 public class ExRaidDropItemAnnounce extends ServerPacket
@@ -35,6 +37,13 @@ public class ExRaidDropItemAnnounce extends ServerPacket
 	private final int _npcId;
 	private final Collection<Integer> _items;
 	
+	/**
+	 * This packet announces the items dropped by an NPC during an ExRaid.<br>
+	 * It sends information about the killer and the loot to the clients.
+	 * @param killerName The name of the player who killed the NPC.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param items A collection of item IDs that were dropped.
+	 */
 	public ExRaidDropItemAnnounce(String killerName, int npcId, Collection<Integer> items)
 	{
 		_killerName = killerName;

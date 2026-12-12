@@ -1,24 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10359_TracesOfEvil;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -26,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Traces of Evil (10359)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10359_TracesOfEvil extends Quest
 {
@@ -41,23 +44,35 @@ public class Q10359_TracesOfEvil extends Quest
 	private static final int GERSHWIN = 32196;
 	private static final int ESRANDELL = 30158;
 	private static final int ELLENIA = 30155;
+	private static final int MONSTER_EYE_WATCHER = 20067;
+	private static final int LESSER_BASILISK = 20070;
+	private static final int BASILISK = 20072;
+	private static final int TYRANT = 20192;
+	private static final int SAHARA = 23026;
+	private static final int SKELETON_MARAUDER = 23097;
+	private static final int GRANITE_GOLEM = 23098;
 	private static final int[] MONSTERS =
 	{
-		20067, // Monster Eye Watcher
-		20070, // Lesser Basilisk
-		20072, // Basilisk
-		23097, // Skeleton Marauder
-		23098, // Granite Golem
-		23026, // Sahara
-		20192, // Tyrant
+		MONSTER_EYE_WATCHER,
+		LESSER_BASILISK,
+		BASILISK,
+		TYRANT,
+		SAHARA,
+		SKELETON_MARAUDER,
+		GRANITE_GOLEM,
 	};
 	
 	// Items
-	private static final int FRAGMENT = 17586; // Suspicious Fragment
+	private static final int SUSPICIOUS_FRAGMENT = 17586;
 	
 	// Misc
 	private static final int MIN_LEVEL = 34;
 	private static final int MAX_LEVEL = 40;
+	
+	// Rewards
+	private static final int EXP_REWARD = 900000;
+	private static final int SP_REWARD = 216;
+	private static final int ADENA_REWARD = 108000;
 	
 	public Q10359_TracesOfEvil()
 	{
@@ -65,8 +80,7 @@ public class Q10359_TracesOfEvil extends Quest
 		addStartNpc(ADVENTURER_GUIDE);
 		addTalkId(ADVENTURER_GUIDE, FRED, RAYMOND, RAINS, TOBIAS, DRIKUS, MENDIO, GERSHWIN, ESRANDELL, ELLENIA);
 		addKillId(MONSTERS);
-		registerQuestItems(FRAGMENT);
-		addCondNotRace(Race.ERTHEIA, "31795-09.htm");
+		registerQuestItems(SUSPICIOUS_FRAGMENT);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "31795-08.htm");
 	}
 	
@@ -99,7 +113,14 @@ public class Q10359_TracesOfEvil extends Quest
 			}
 			case "31795-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
@@ -124,8 +145,8 @@ public class Q10359_TracesOfEvil extends Quest
 			{
 				if ((qs.getCond() >= 4) && (qs.getCond() <= 11))
 				{
-					giveAdena(player, 1080, true);
-					addExpAndSp(player, 900000, 216);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -217,7 +238,7 @@ public class Q10359_TracesOfEvil extends Quest
 									}
 								}
 								
-								takeItems(player, FRAGMENT, 20);
+								takeItems(player, SUSPICIOUS_FRAGMENT, 20);
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								break;
 							}
@@ -587,15 +608,8 @@ public class Q10359_TracesOfEvil extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
-			if (getRandom(100) < 40)
+			if (giveItemRandomly(killer, npc, SUSPICIOUS_FRAGMENT, 1, 1, 20, 0.4, true))
 			{
-				giveItems(killer, FRAGMENT, 1);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			
-			if (getQuestItemsCount(killer, FRAGMENT) == 20)
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				qs.setCond(3);
 			}
 		}

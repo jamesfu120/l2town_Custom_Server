@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionPercentType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the remaining CP of a skill meets a specific percentage requirement.<br>
+ * This condition is used to validate skill usage based on the current {@code Skill} progress.
  * @author UnAfraid
  */
 public class RemainCpPerSkillCondition implements ISkillCondition
@@ -31,12 +33,25 @@ public class RemainCpPerSkillCondition implements ISkillCondition
 	private final int _amount;
 	private final SkillConditionPercentType _percentType;
 	
+	/**
+	 * Creates a new condition based on remaining CP.<br>
+	 * It extracts the required amount and type from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public RemainCpPerSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
 		_percentType = params.getEnum("percentType", SkillConditionPercentType.class);
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the required CP requirements.<br>
+	 * It compares the current CP percentage against a specific amount.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

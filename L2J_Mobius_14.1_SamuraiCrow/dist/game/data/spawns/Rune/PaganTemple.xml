@@ -1,55 +1,367 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_01" minZ="-10801" maxZ="-10501">
+				<node x="-20536" y="-38219" />
+				<node x="-19470" y="-38222" />
+				<node x="-19475" y="-37683" />
+				<node x="-20538" y="-37691" />
+			</territory>
+		</territories>
+		<npc id="22140" count="2" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_03" minZ="-10801" maxZ="-10451">
+				<node x="-20537" y="-40099" />
+				<node x="-19433" y="-40099" />
+				<node x="-19438" y="-39527" />
+				<node x="-20541" y="-39528" />
+			</territory>
+		</territories>
+		<npc id="22140" count="2" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_05" minZ="-10801" maxZ="-10451">
+				<node x="-20533" y="-41978" />
+				<node x="-19440" y="-41990" />
+				<node x="-19443" y="-41417" />
+				<node x="-20535" y="-41411" />
+			</territory>
+		</territories>
+		<npc id="22140" count="1" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_07" minZ="-10801" maxZ="-10451">
+				<node x="-20532" y="-43837" />
+				<node x="-19443" y="-43838" />
+				<node x="-19457" y="-43287" />
+				<node x="-20536" y="-43287" />
+			</territory>
+		</territories>
+		<npc id="22140" count="2" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_09" minZ="-10801" maxZ="-10451">
+				<node x="-13280" y="-38221" />
+				<node x="-12178" y="-38227" />
+				<node x="-12185" y="-37656" />
+				<node x="-13287" y="-37659" />
+			</territory>
+		</territories>
+		<npc id="22140" count="3" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_11" minZ="-10801" maxZ="-10451">
+				<node x="-13283" y="-40090" />
+				<node x="-12190" y="-40096" />
+				<node x="-12188" y="-39538" />
+				<node x="-13287" y="-39536" />
+			</territory>
+		</territories>
+		<npc id="22140" count="3" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_13" minZ="-10801" maxZ="-10451">
+				<node x="-13283" y="-41969" />
+				<node x="-12186" y="-41975" />
+				<node x="-12191" y="-41416" />
+				<node x="-13279" y="-41413" />
+			</territory>
+		</territories>
+		<npc id="22140" count="2" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_15" minZ="-10801" maxZ="-10451">
+				<node x="-13271" y="-43814" />
+				<node x="-12213" y="-43811" />
+				<node x="-12215" y="-43287" />
+				<node x="-13273" y="-43285" />
+			</territory>
+		</territories>
+		<npc id="22140" count="3" respawnTime="25sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_17" minZ="-10784" maxZ="-10434">
+				<node x="-17989" y="-45575" />
+				<node x="-17076" y="-45573" />
+				<node x="-17077" y="-44557" />
+				<node x="-17993" y="-44560" />
+			</territory>
+		</territories>
+		<npc id="22149" count="1" chaseRange="2500" /> <!-- Ritual Offering -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_20" minZ="-10767" maxZ="-10417">
+				<node x="-15806" y="-45600" />
+				<node x="-14757" y="-45602" />
+				<node x="-14754" y="-44346" />
+				<node x="-15802" y="-44342" />
+			</territory>
+		</territories>
+		<npc id="22149" count="1" chaseRange="2500" /> <!-- Ritual Offering -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_23" minZ="-10878" maxZ="-10528">
+				<node x="-18026" y="-47606" />
+				<node x="-16976" y="-47608" />
+				<node x="-16976" y="-46386" />
+				<node x="-18024" y="-46382" />
+			</territory>
+		</territories>
+		<npc id="22149" count="1" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Ritual Offering -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_26" minZ="-10875" maxZ="-10525">
+				<node x="-15815" y="-47600" />
+				<node x="-14765" y="-47602" />
+				<node x="-14762" y="-46346" />
+				<node x="-15810" y="-46342" />
+			</territory>
+		</territories>
+		<npc id="22149" count="2" chaseRange="2500" /> <!-- Ritual Offering -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_29" minZ="-10961" maxZ="-10611">
+				<node x="-18002" y="-49655" />
+				<node x="-17077" y="-49650" />
+				<node x="-16953" y="-48434" />
+				<node x="-18000" y="-48430" />
+			</territory>
+		</territories>
+		<npc id="22152" count="1" chaseRange="2500" /> <!-- Temple Guard -->
+		<npc id="22154" count="1" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_30" minZ="-10968" maxZ="-10618">
+				<node x="-19625" y="-49949" />
+				<node x="-18576" y="-49951" />
+				<node x="-18583" y="-48804" />
+				<node x="-19631" y="-48800" />
+			</territory>
+		</territories>
+		<npc id="22153" count="2" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
+		<npc id="22154" count="1" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_31" minZ="-10968" maxZ="-10618">
+				<node x="-21002" y="-49661" />
+				<node x="-20119" y="-49663" />
+				<node x="-20126" y="-48433" />
+				<node x="-21008" y="-48429" />
+			</territory>
+		</territories>
+		<npc id="22153" count="1" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
+		<npc id="22154" count="2" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_32" minZ="-10958" maxZ="-10608">
+				<node x="-15564" y="-49623" />
+				<node x="-14693" y="-49625" />
+				<node x="-14690" y="-48369" />
+				<node x="-15738" y="-48365" />
+			</territory>
+		</territories>
+		<npc id="22152" count="2" chaseRange="2500" /> <!-- Temple Guard -->
+		<npc id="22153" count="1" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
+		<npc id="22154" count="2" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_33" minZ="-10965" maxZ="-10615">
+				<node x="-14241" y="-49938" />
+				<node x="-13192" y="-49940" />
+				<node x="-13194" y="-48725" />
+				<node x="-14242" y="-48721" />
+			</territory>
+		</territories>
+		<npc id="22153" count="2" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_34" minZ="-10965" maxZ="-10615">
+				<node x="-12651" y="-49690" />
+				<node x="-11764" y="-49684" />
+				<node x="-11764" y="-48423" />
+				<node x="-12649" y="-48427" />
+			</territory>
+		</territories>
+		<npc id="22153" count="2" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_35" minZ="-11075" maxZ="-10725">
+				<node x="-19538" y="-51961" />
+				<node x="-18488" y="-51963" />
+				<node x="-18496" y="-50817" />
+				<node x="-19544" y="-50813" />
+			</territory>
+		</territories>
+		<npc id="22152" count="1" chaseRange="2500" /> <!-- Temple Guard -->
+		<npc id="22154" count="1" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_36" minZ="-11075" maxZ="-10725">
+				<node x="-21012" y="-51687" />
+				<node x="-20106" y="-51687" />
+				<node x="-20113" y="-50589" />
+				<node x="-21018" y="-50587" />
+			</territory>
+		</territories>
+		<npc id="22152" count="2" chaseRange="2500" /> <!-- Temple Guard -->
+		<npc id="22154" count="1" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_37" minZ="-11062" maxZ="-10712">
+				<node x="-14303" y="-51996" />
+				<node x="-13253" y="-51998" />
+				<node x="-13255" y="-50783" />
+				<node x="-14303" y="-50779" />
+			</territory>
+		</territories>
+		<npc id="22152" count="1" chaseRange="2500" /> <!-- Temple Guard -->
+		<npc id="22154" count="1" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_38" minZ="-11064" maxZ="-10714">
+				<node x="-12642" y="-51771" />
+				<node x="-11763" y="-51768" />
+				<node x="-11763" y="-50507" />
+				<node x="-12640" y="-50508" />
+			</territory>
+		</territories>
+		<npc id="22153" count="1" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
+		<npc id="22154" count="1" respawnTime="600sec" respawnRandom="400sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_39" minZ="-10974" maxZ="-10674">
+				<node x="-20580" y="-52990" />
+				<node x="-19621" y="-52991" />
+				<node x="-19622" y="-52373" />
+				<node x="-20578" y="-52372" />
+			</territory>
+		</territories>
+		<npc id="22155" count="1" respawnTime="50sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_40" minZ="-11170" maxZ="-10870">
+				<node x="-20601" y="-54679" />
+				<node x="-19642" y="-54680" />
+				<node x="-19643" y="-54062" />
+				<node x="-20599" y="-54061" />
+			</territory>
+		</territories>
+		<npc id="22155" count="1" respawnTime="50sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_41" minZ="-10974" maxZ="-10674">
+				<node x="-13173" y="-52984" />
+				<node x="-12214" y="-52985" />
+				<node x="-12215" y="-52367" />
+				<node x="-13171" y="-52366" />
+			</territory>
+		</territories>
+		<npc id="22155" count="1" respawnTime="50sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_42" minZ="-11170" maxZ="-10870">
+				<node x="-13123" y="-54687" />
+				<node x="-12164" y="-54688" />
+				<node x="-12165" y="-54070" />
+				<node x="-13121" y="-54069" />
+			</territory>
+		</territories>
+		<npc id="22155" count="1" respawnTime="50sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_43" minZ="-11627" maxZ="-11277">
+				<node x="-17720" y="-54900" />
+				<node x="-16402" y="-54902" />
+				<node x="-16417" y="-52878" />
+				<node x="-18127" y="-52876" />
+				<node x="-18136" y="-54120" />
+			</territory>
+		</territories>
+		<npc id="22155" count="2" respawnTime="45sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+		<npc id="22159" count="1" respawnTime="45sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+		<npc id="22167" count="1" respawnTime="45sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_44" minZ="-11627" maxZ="-11277">
+				<node x="-15081" y="-54893" />
+				<node x="-14595" y="-54156" />
+				<node x="-14652" y="-52880" />
+				<node x="-16452" y="-52881" />
+				<node x="-16440" y="-54907" />
+			</territory>
+		</territories>
+		<npc id="22155" count="1" respawnTime="45sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+		<npc id="22163" count="1" respawnTime="45sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+		<npc id="22171" count="1" respawnTime="45sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_48" minZ="-10890" maxZ="-10590">
+				<node x="-18116" y="-57241" />
+				<node x="-14637" y="-57250" />
+				<node x="-14634" y="-56273" />
+				<node x="-18155" y="-56273" />
+			</territory>
+		</territories>
+		<npc id="22155" count="2" respawnTime="30sec" respawnRandom="20sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+		<npc id="22159" count="2" respawnTime="45sec" respawnRandom="25sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+		<npc id="22163" count="1" respawnTime="45sec" respawnRandom="25sec" chaseRange="4000" /> <!-- Triol's High Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="rune14_1916_75" minZ="-10768" maxZ="-10418">
+				<node x="-17768" y="-42146" />
+				<node x="-14964" y="-42091" />
+				<node x="-14945" y="-39386" />
+				<node x="-17734" y="-39403" />
+			</territory>
+		</territories>
+		<npc id="22140" count="12" respawnTime="45sec" respawnRandom="10sec" chaseRange="2500" /> <!-- Resurrected Worker -->
+	</spawn>
 	<spawn name="PaganTemple">
 		<group>
-			<npc id="22140" x="-12300" y="-39649" z="-10736" heading="49443" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-12353" y="-43587" z="-10752" heading="48903" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-12474" y="-37921" z="-10752" heading="60239" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-12512" y="-41573" z="-10752" heading="29413" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-12570" y="-39730" z="-10752" heading="21299" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-12749" y="-43543" z="-10752" heading="12061" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-12950" y="-37895" z="-10752" heading="57898" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-13025" y="-41823" z="-10752" heading="37729" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-13098" y="-43422" z="-10752" heading="30495" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-13134" y="-37770" z="-10744" heading="6344" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-13164" y="-39841" z="-10736" heading="7405" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
 			<npc id="22140" x="-14837" y="-37923" z="-10720" heading="15439" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-15135" y="-39452" z="-10720" heading="11376" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-15165" y="-40378" z="-10720" heading="57526" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-15171" y="-41568" z="-10720" heading="16535" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-15494" y="-40568" z="-10720" heading="19919" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-15840" y="-39597" z="-10720" heading="64055" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-15933" y="-41882" z="-10720" heading="10120" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-16354" y="-39428" z="-10720" heading="25717" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
 			<npc id="22140" x="-16401" y="-42162" z="-10720" heading="50404" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-16754" y="-41865" z="-10720" heading="9642" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-16786" y="-39826" z="-10720" heading="41663" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-17101" y="-42004" z="-10720" heading="51274" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-17233" y="-40250" z="-10720" heading="7346" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-17247" y="-40930" z="-10720" heading="43895" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
 			<npc id="22140" x="-17819" y="-39778" z="-10720" heading="49089" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
 			<npc id="22140" x="-19314" y="-41703" z="-10720" heading="34376" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
 			<npc id="22140" x="-19425" y="-43618" z="-10720" heading="34207" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-19737" y="-39915" z="-10752" heading="61162" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-19977" y="-37970" z="-10752" heading="36848" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-20060" y="-43480" z="-10752" heading="63557" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-20157" y="-37957" z="-10752" heading="4486" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-20190" y="-43670" z="-10752" heading="6665" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-20207" y="-41686" z="-10752" heading="38448" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
-			<npc id="22140" x="-20225" y="-39752" z="-10752" heading="57344" respawnTime="60sec" chaseRange="2500" /> <!-- Resurrected Worker -->
 			<npc id="22149" x="-14704" y="-45492" z="-10720" heading="51089" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
-			<npc id="22149" x="-15002" y="-47068" z="-10816" heading="41941" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
-			<npc id="22149" x="-15162" y="-46540" z="-10816" heading="49413" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-15243" y="-47635" z="-10816" heading="2657" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-15301" y="-40809" z="-10720" heading="9925" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
-			<npc id="22149" x="-15333" y="-45553" z="-10720" heading="5532" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-16153" y="-42079" z="-10720" heading="59582" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-17013" y="-39554" z="-10720" heading="42596" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-17176" y="-41180" z="-10720" heading="45019" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-17409" y="-44538" z="-10720" heading="36321" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-17499" y="-45591" z="-10720" heading="25624" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
-			<npc id="22149" x="-17546" y="-47127" z="-10816" heading="45136" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
-			<npc id="22149" x="-17945" y="-44617" z="-10720" heading="54292" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22149" x="-17993" y="-45540" z="-10720" heading="9073" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Offering -->
 			<npc id="22151" x="-12407" y="-51523" z="-11008" heading="22227" respawnTime="60sec" chaseRange="2500" /> <!-- Triol's Priest -->
 			<npc id="22151" x="-13620" y="-50798" z="-11008" heading="64637" respawnTime="60sec" chaseRange="2500" /> <!-- Triol's Priest -->
@@ -60,51 +372,16 @@
 			<npc id="22152" x="-12420" y="-53928" z="-11112" heading="33922" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
 			<npc id="22152" x="-12509" y="-52569" z="-10936" heading="32156" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
 			<npc id="22152" x="-13087" y="-54400" z="-11112" heading="65404" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-13899" y="-51207" z="-11008" heading="4363" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-15312" y="-49473" z="-10912" heading="38725" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-15380" y="-48542" z="-10912" heading="49337" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-17225" y="-48606" z="-10912" heading="47159" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
 			<npc id="22152" x="-17717" y="-49655" z="-10912" heading="321" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-18700" y="-50818" z="-11008" heading="3874" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
 			<npc id="22152" x="-19557" y="-54282" z="-11112" heading="36442" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
 			<npc id="22152" x="-20391" y="-54318" z="-11112" heading="17297" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-20490" y="-51378" z="-11008" heading="47484" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22152" x="-20898" y="-50927" z="-11008" heading="64243" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard -->
-			<npc id="22153" x="-12263" y="-51132" z="-11008" heading="37729" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-12312" y="-49582" z="-10912" heading="5009" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-12340" y="-49071" z="-10912" heading="54978" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
 			<npc id="22153" x="-12367" y="-54299" z="-11112" heading="2327" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-13617" y="-49081" z="-10912" heading="23575" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-13642" y="-49653" z="-10912" heading="61593" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-14745" y="-49301" z="-10912" heading="33937" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
 			<npc id="22153" x="-18053" y="-49327" z="-10912" heading="47311" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-19127" y="-48858" z="-10912" heading="61631" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-19437" y="-49344" z="-10912" heading="8961" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
 			<npc id="22153" x="-20006" y="-54164" z="-11112" heading="44952" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22153" x="-20237" y="-49432" z="-10912" heading="57132" respawnTime="60sec" chaseRange="2500" /> <!-- Temple Guard Captain -->
-			<npc id="22154" x="-12255" y="-51607" z="-11008" heading="11412" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
 			<npc id="22154" x="-12302" y="-51946" z="-11008" heading="26682" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
 			<npc id="22154" x="-12606" y="-52727" z="-10936" heading="5934" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-13844" y="-51147" z="-11008" heading="54974" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-15001" y="-49006" z="-10912" heading="57447" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-15524" y="-49085" z="-10912" heading="16951" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-17425" y="-49086" z="-10912" heading="56058" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
 			<npc id="22154" x="-17662" y="-49741" z="-10912" heading="30529" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-18895" y="-51265" z="-11008" heading="19425" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-18982" y="-49372" z="-10912" heading="64894" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
 			<npc id="22154" x="-20091" y="-52681" z="-10936" heading="57155" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-20519" y="-49398" z="-10912" heading="64247" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-20604" y="-51170" z="-11008" heading="56571" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22154" x="-20710" y="-48872" z="-10912" heading="61095" respawnTime="60sec" chaseRange="2500" /> <!-- Ritual Sacrifice -->
-			<npc id="22155" x="-12653" y="-54238" z="-11112" heading="2877" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-12687" y="-52666" z="-10936" heading="60928" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-15250" y="-57004" z="-10848" heading="37837" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-15658" y="-53286" z="-11560" heading="44488" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-16453" y="-53309" z="-11560" heading="49538" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-17703" y="-57011" z="-10848" heading="2320" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-17881" y="-53497" z="-11560" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-19751" y="-52493" z="-10936" heading="34047" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22155" x="-20330" y="-54215" z="-11112" heading="34741" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22156" x="-12305" y="-50814" z="-11008" heading="12548" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
 			<npc id="22156" x="-12715" y="-54324" z="-11112" heading="4305" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
 			<npc id="22156" x="-12739" y="-52757" z="-10936" heading="26747" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
@@ -131,9 +408,6 @@
 			<npc id="22158" x="-12560" y="-54301" z="-11112" heading="34510" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22158" x="-12657" y="-52762" z="-10936" heading="28108" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22158" x="-20368" y="-54101" z="-11112" heading="14225" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
-			<npc id="22159" x="-15063" y="-56562" z="-10848" heading="33926" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22159" x="-16816" y="-56567" z="-10848" heading="41346" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22159" x="-17226" y="-53189" z="-11560" heading="49964" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22159" x="-20069" y="-52782" z="-10936" heading="13633" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22160" x="-15316" y="-56955" z="-10848" heading="19811" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
 			<npc id="22160" x="-15781" y="-53271" z="-11560" heading="24134" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
@@ -146,8 +420,6 @@
 			<npc id="22161" x="-17715" y="-57081" z="-10848" heading="42225" respawnTime="60sec" chaseRange="4000" /> <!-- Ritual Sacrifice -->
 			<npc id="22162" x="-15006" y="-56363" z="-10848" heading="47093" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22162" x="-16354" y="-53302" z="-11560" heading="11548" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
-			<npc id="22163" x="-14941" y="-53216" z="-11560" heading="14739" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
-			<npc id="22163" x="-16385" y="-57031" z="-10848" heading="34783" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22164" x="-15712" y="-53178" z="-11560" heading="47429" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22164" x="-17589" y="-56499" z="-10848" heading="37846" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22165" x="-15635" y="-53961" z="-11560" heading="60699" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
@@ -157,7 +429,6 @@
 			<npc id="22166" x="-15946" y="-56559" z="-10848" heading="51085" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22166" x="-16591" y="-54688" z="-11560" heading="23897" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22166" x="-17826" y="-53230" z="-11560" heading="35982" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
-			<npc id="22167" x="-17109" y="-54246" z="-11560" heading="42723" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22167" x="-17535" y="-56542" z="-10848" heading="45583" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22168" x="-11919" y="-44432" z="-10720" heading="44579" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
 			<npc id="22168" x="-12036" y="-49000" z="-10912" heading="561" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Priest -->
@@ -180,7 +451,6 @@
 			<npc id="22170" x="-17198" y="-54245" z="-11560" heading="28900" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22170" x="-17217" y="-53386" z="-11560" heading="29991" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
 			<npc id="22170" x="-17549" y="-57089" z="-10848" heading="56649" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's Believer -->
-			<npc id="22171" x="-15616" y="-53897" z="-11560" heading="52028" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22171" x="-15764" y="-56612" z="-10848" heading="15163" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22171" x="-20819" y="-49287" z="-10912" heading="61766" respawnTime="60sec" chaseRange="4000" /> <!-- Triol's High Priest -->
 			<npc id="22172" x="-15051" y="-56457" z="-10848" heading="35459" respawnTime="60sec" chaseRange="4000" /> <!-- Ritual Sacrifice -->
@@ -254,7 +524,7 @@
 			<npc id="32035" x="-16722" y="-36928" z="-10720" heading="52401" respawnTime="60sec" /> <!-- Temple Gatekeeper -->
 			<npc id="32036" x="-15853" y="-43811" z="-10680" heading="16384" respawnTime="60sec" /> <!-- Temple Gatekeeper -->
 			<npc id="32037" x="-16629" y="-44290" z="-10720" heading="54566" respawnTime="60sec" /> <!-- Temple Gatekeeper -->
-			<npc id="32040" x="-11986" y="-35903" z="-10856" heading="31655" respawnTime="60sec" /> <!-- Triol's Mirror -->
+			<npc id="32039" x="-11986" y="-35903" z="-10856" heading="31655" respawnTime="60sec" /> <!-- Triol's Mirror -->
 			<npc id="32068" x="-12479" y="-54302" z="-11112" heading="20834" respawnTime="60sec" /> <!-- Triol's Revelation -->
 			<npc id="32068" x="-12761" y="-52626" z="-10936" heading="58419" respawnTime="60sec" /> <!-- Triol's Revelation -->
 			<npc id="32068" x="-14590" y="-52790" z="-11008" heading="54609" respawnTime="60sec" /> <!-- Triol's Revelation -->

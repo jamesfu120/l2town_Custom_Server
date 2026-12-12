@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.npc;
 
 /**
+ * Defines the possible states for a raid boss entity.<br>
+ * This enum is used to track and manage the current status of bosses during gameplay.
  * @author Mobius
  */
 public enum RaidBossStatus

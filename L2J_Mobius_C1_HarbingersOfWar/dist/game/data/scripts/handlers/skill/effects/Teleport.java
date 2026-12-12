@@ -18,41 +18,63 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Teleport effect implementation.
+ * This class handles the teleportation logic for skill effects.<br>
+ * It manages moving a {@code Creature} to a new {@code Location}.
  * @author Adry_85
  */
 public class Teleport extends AbstractEffect
 {
 	private final Location _loc;
 	
-	public Teleport(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Teleport} effect.<br>
+	 * This constructor initializes the teleport destination using coordinates from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Teleport(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_loc = new Location(params.getInt("x", 0), params.getInt("y", 0), params.getInt("z", 0));
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this teleport effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.TELEPORT;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when a teleport effect begins.<br>
+	 * It moves the target creature to the designated location.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the teleportation.
+	 * @param skill The {@code Skill} used to activate this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.teleToLocation(_loc, true);
 	}

@@ -342,7 +342,6 @@
 			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1003">
 				<amount>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-200</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-400</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>

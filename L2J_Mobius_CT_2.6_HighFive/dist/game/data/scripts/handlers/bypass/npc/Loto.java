@@ -38,6 +38,10 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.MathUtil;
 
+/**
+ * Handles the lottery bypass interaction for {@code Npc} entities.<br>
+ * It manages player participation and rewards using the {@code LotteryManager}.
+ */
 public class Loto implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -45,6 +49,16 @@ public class Loto implements IBypassHandler
 		"Loto"
 	};
 	
+	/**
+	 * Handles the lottery command for a specific NPC.<br>
+	 * This method checks if the {@code target} is an {@code Npc}.<br>
+	 * It parses the numeric value from the {@code command} string.<br>
+	 * If no value is provided, it resets the player's lottery tickets.
+	 * @param command The full command string sent by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -88,13 +102,15 @@ public class Loto implements IBypassHandler
 	 * @param npc Npc loto instance
 	 * @param value The number of the page of the Npc to display
 	 */
-	// 0 - first buy lottery ticket window
-	// 1-20 - buttons
-	// 21 - second buy lottery ticket window
-	// 22 - selected ticket with 5 numbers
-	// 23 - current lottery jackpot
-	// 24 - Previous winning numbers/Prize claim
-	// >24 - check lottery ticket by item object id
+	// The first lottery ticket purchase window is 0-20, buttons are at 1-20, the second purchase window is 21-20, selected tickets with five numbers are at 22, the current jackpot is at 23, previous winning numbers and prize claims are at 24, and lottery tickets are checked by item object ID for values greater than 24.
+	/**
+	 * Displays the lottery interface window for a specific player.<br>
+	 * This method handles various UI states based on the provided value.<br>
+	 * It manages ticket selection, purchase logic, and prize checking.
+	 * @param player The {@code Player} who will view the window.
+	 * @param npc The {@code Npc} associated with the lottery.
+	 * @param value An integer representing the specific UI state or action to perform.
+	 */
 	public static void showLotoWindow(Player player, Npc npc, int value)
 	{
 		final int npcId = npc.getTemplate().getId();
@@ -326,6 +342,19 @@ public class Loto implements IBypassHandler
 				message += "There has been no winning lottery ticket.<br>";
 			}
 			
+			// Confirm Winnings: the winning numbers and prize amounts of the last drawing.
+			final long[] result = LotteryManager.getInstance().getLastResult();
+			if (result != null)
+			{
+				String winnings = "Round " + result[0] + " winning numbers: ";
+				for (int number : LotteryManager.getInstance().decodeNumbers((int) result[2], (int) result[3]))
+				{
+					winnings += number + " ";
+				}
+				
+				message = winnings + "<br>Total jackpot: " + result[1] + " adena<br>1st Prize: " + result[4] + " adena<br>2nd Prize: " + result[5] + " adena<br>3rd Prize: " + result[6] + " adena<br>4th Prize: " + GeneralConfig.ALT_LOTTERY_2_AND_1_NUMBER_PRIZE + " adena<br><br>" + message;
+			}
+			
 			html.replace("%result%", message);
 		}
 		else if (value == 25) // 25 - lottery instructions
@@ -373,6 +402,11 @@ public class Loto implements IBypassHandler
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

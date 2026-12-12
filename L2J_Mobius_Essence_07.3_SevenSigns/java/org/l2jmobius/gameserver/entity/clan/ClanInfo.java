@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.clan;
 
 /**
+ * This class stores and manages the general information for a {@code Clan}.<br>
+ * It serves as a data container for clan-related attributes and properties.
  * @author UnAfraid
  */
 public class ClanInfo
@@ -25,6 +27,11 @@ public class ClanInfo
 	private final int _total;
 	private final int _online;
 	
+	/**
+	 * Creates a new {@code ClanInfo} object from a {@code Clan}.<br>
+	 * This constructor initializes the total and online member counts.
+	 * @param clan The {@code Clan} object to use for initialization.
+	 */
 	public ClanInfo(Clan clan)
 	{
 		_clan = clan;
@@ -32,16 +39,31 @@ public class ClanInfo
 		_online = clan.getOnlineMembersCount();
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this information.<br>
+	 * This method returns the internal clan object.
+	 * @return The {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Retrieves the total number of members in the clan.<br>
+	 * This value is stored in the {@code _total} field.
+	 * @return The total count of clan members as an {@code int}.
+	 */
 	public int getTotal()
 	{
 		return _total;
 	}
 	
+	/**
+	 * Retrieves the current number of online members.<br>
+	 * This value represents the count of players currently active in the clan.
+	 * @return The total number of online members as an {@code int}.
+	 */
 	public int getOnline()
 	{
 		return _online;

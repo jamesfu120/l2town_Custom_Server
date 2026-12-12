@@ -92,12 +92,12 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">55</value>
-			<value level="2">58</value>
+			<value level="2">57</value>
 			<value level="3">58</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">14</value>
-			<value level="2">14</value>
+			<value level="2">15</value>
 			<value level="3">15</value>
 		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
@@ -294,8 +294,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5813" toLevel="1" name="Sand Ball">
@@ -683,6 +683,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="TargetMe" />
 		</effects>
@@ -1308,7 +1309,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<trait>SILENCE</trait>
 	</skill>
@@ -1331,7 +1333,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<trait>SILENCE</trait>
 	</skill>
@@ -1397,6 +1400,16 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="5865" toLevel="1" name="Wide-bodied Valakas">
 		<icon>icon.skill0000</icon>
@@ -1418,6 +1431,16 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="5866" toLevel="10" name="Soul Worm">
 		<!-- The mental blow decreases your MP/ Max MP/ MP Recovery Rate. You are poisoned and continuously lose HP. -->
@@ -2090,7 +2113,6 @@
 		<mpConsume>165</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
-		<trait>DISARM</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2263,6 +2285,7 @@
 			<value level="3">73</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="5890" toLevel="3" name="Tainted Mass Shackle">
 		<!-- Cannot act because the target is locked. -->
@@ -2296,6 +2319,7 @@
 		</mpConsume>
 		<mpConsume>66</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="5891" toLevel="1" name="Threatening Bellow">
 		<icon>icon.skill0000</icon>
@@ -2573,13 +2597,10 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>
-			<value level="1">112</value>
+			<value level="1">110</value>
 			<value level="2">120</value>
 		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">28</value>
-			<value level="2">30</value>
-		</mpInitialConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<effects>
 			<effect name="Speed">
 				<amount>-20</amount>

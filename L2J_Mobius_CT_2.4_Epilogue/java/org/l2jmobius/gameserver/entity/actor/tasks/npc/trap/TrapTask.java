@@ -21,10 +21,14 @@ import java.util.logging.Logger;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
+import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
- * Trap task.
+ * Handles the logic for a {@code Trap} entity.<br>
+ * This task manages how traps interact with players and other actors in the game world.
  * @author Zoey76
  */
 public class TrapTask implements Runnable
@@ -33,6 +37,11 @@ public class TrapTask implements Runnable
 	private static final int TICK = 1000; // 1s
 	private final Trap _trap;
 	
+	/**
+	 * Creates a new {@code TrapTask} for a specific trap.<br>
+	 * This constructor initializes the task with the provided {@code Trap} object.
+	 * @param trap The {@code Trap} instance to be associated with this task.
+	 */
 	public TrapTask(Trap trap)
 	{
 		_trap = trap;
@@ -48,26 +57,23 @@ public class TrapTask implements Runnable
 				if (_trap.hasLifeTime())
 				{
 					_trap.setRemainingTime(_trap.getRemainingTime() - TICK);
-					if (_trap.getRemainingTime() < (_trap.getLifeTime() - 15000))
+					
+					final int newRemainingTime = _trap.getRemainingTime();
+					if (newRemainingTime < (_trap.getLifeTime() - 15000))
 					{
 						_trap.broadcastPacket(new SocialAction(_trap.getObjectId(), 2));
 					}
 					
-					if (_trap.getRemainingTime() <= 0)
+					if (newRemainingTime <= 0)
 					{
-						switch (_trap.getSkill().getTargetType())
+						final Skill trapSkill = _trap.getSkill();
+						if ((trapSkill.getTargetType() == TargetType.SELF) || (trapSkill.getAffectScope() != AffectScope.SINGLE))
 						{
-							case AURA:
-							case FRONT_AURA:
-							case BEHIND_AURA:
-							{
-								_trap.triggerTrap(_trap);
-								break;
-							}
-							default:
-							{
-								_trap.unSummon();
-							}
+							_trap.triggerTrap(_trap);
+						}
+						else
+						{
+							_trap.unSummon();
 						}
 						return;
 					}

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00663_SeductiveWhispers;
 
@@ -33,8 +37,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Seductive Whispers (663)
- * @author Zoey76
- * @since 2.6.0.0
+ * @author Mobius
  */
 public class Q00663_SeductiveWhispers extends Quest
 {
@@ -97,11 +100,11 @@ public class Q00663_SeductiveWhispers extends Quest
 	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
 	static
 	{
-		MONSTERS.put(20674, 807);
-		MONSTERS.put(20678, 372);
-		MONSTERS.put(20954, 460);
-		MONSTERS.put(20674, 537);
-		MONSTERS.put(20956, 540);
+		MONSTERS.put(20674, 807); // Doom Knight
+		MONSTERS.put(20678, 372); // Tortured Undead
+		MONSTERS.put(20954, 460); // Hungered Corpse
+		MONSTERS.put(20955, 537); // Ghost War
+		MONSTERS.put(20956, 540); // Past Knight
 		MONSTERS.put(20957, 565);
 		MONSTERS.put(20958, 425);
 		MONSTERS.put(20959, 682);
@@ -139,11 +142,6 @@ public class Q00663_SeductiveWhispers extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		if (qs == null)
-		{
-			return htmltext;
-		}
-		
 		switch (qs.getState())
 		{
 			case State.CREATED:
@@ -222,12 +220,17 @@ public class Q00663_SeductiveWhispers extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
 		String htmltext = getNoQuestMsg(player);
 		switch (event)
 		{
 			case "30846-01a.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
 					htmltext = event;
 				}
@@ -732,9 +735,9 @@ public class Q00663_SeductiveWhispers extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
+		// The killer holds two tickets of his own, plus the one every party member gets.
 		final List<Player> players = new ArrayList<>();
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && (qs.getMemoState() >= 1) && (qs.getMemoState() <= 4))
+		if (isCollecting(killer))
 		{
 			players.add(killer);
 			players.add(killer);
@@ -744,38 +747,52 @@ public class Q00663_SeductiveWhispers extends Quest
 		{
 			for (Player partyMember : killer.getParty().getMembers())
 			{
-				final QuestState partyMemberQuestState = getQuestState(partyMember, false);
-				if ((partyMemberQuestState != null) && partyMemberQuestState.isStarted() && (partyMemberQuestState.getMemoState() >= 1) && (partyMemberQuestState.getMemoState() <= 4))
+				if (isCollecting(partyMember))
 				{
 					players.add(partyMember);
 				}
 			}
 		}
 		
-		if (!players.isEmpty())
+		if (players.isEmpty())
 		{
-			final Player rewardedPlayer = players.get(getRandom(players.size()));
-			if (LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, rewardedPlayer, false))
-			{
-				final int rnd = getRandom(1000);
-				if (npc.getId() == SPITEFUL_SOUL_LEADER)
-				{
-					if (rnd <= SPITEFUL_SOUL_LEADER_CHANCE)
-					{
-						giveItems(rewardedPlayer, SPIRIT_BEAD, 2);
-					}
-					else
-					{
-						giveItems(rewardedPlayer, SPIRIT_BEAD, 1);
-					}
-				}
-				else if (rnd < MONSTERS.get(npc.getId()))
-				{
-					giveItems(rewardedPlayer, SPIRIT_BEAD, 1);
-					playSound(rewardedPlayer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
+			return;
 		}
+		
+		final Player rewardedPlayer = players.get(getRandom(players.size()));
+		if (!LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, rewardedPlayer, false))
+		{
+			return;
+		}
+		
+		final int rnd = getRandom(1000);
+		final Integer npcId = npc.getId();
+		
+		// The leader always sheds a bead, and a tenth of the time it sheds two.
+		if (npcId == SPITEFUL_SOUL_LEADER)
+		{
+			giveItems(rewardedPlayer, SPIRIT_BEAD, rnd < SPITEFUL_SOUL_LEADER_CHANCE ? 2 : 1);
+			playSound(rewardedPlayer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
+		}
+		
+		if (rnd < MONSTERS.get(npcId))
+		{
+			giveItems(rewardedPlayer, SPIRIT_BEAD, 1);
+			playSound(rewardedPlayer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+	}
+	
+	private boolean isCollecting(Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return false;
+		}
+		
+		final int memoState = qs.getMemoState();
+		return (memoState >= 1) && (memoState <= 4);
 	}
 	
 	private String getHtml(Player player, String htmlName, int card1pic, int card2pic, int winCount, int card1)

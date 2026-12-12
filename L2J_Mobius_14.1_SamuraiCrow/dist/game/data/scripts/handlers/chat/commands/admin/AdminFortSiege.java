@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * This class handles all siege commands: Todo: change the class name, and neaten it up
+ * Handles administrative commands related to fort sieges.<br>
+ * This class allows administrators to manage {@code Fort} mechanics via chat commands.
  */
 public class AdminFortSiege implements IAdminCommandHandler
 {
@@ -51,6 +52,15 @@ public class AdminFortSiege implements IAdminCommandHandler
 		"admin_removefort"
 	};
 	
+	/**
+	 * Processes administrative commands related to fort sieges.<br>
+	 * It parses the command string and identifies the target fort.<br>
+	 * If no fort is specified, it opens a selection page for the player.<br>
+	 * Otherwise, it executes specific siege actions based on the command provided.
+	 * @param commandValue The raw command string entered by the administrator.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String commandValue, Player activeChar)
 	{
@@ -149,6 +159,12 @@ public class AdminFortSiege implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the fort selection page to an administrator.<br>
+	 * This method generates a list of all available {@code Fort} objects.<br>
+	 * It sends an {@code NpcHtmlMessage} containing these forts to the player.
+	 * @param activeChar The {@code Player} who will view the selection page.
+	 */
 	private void showFortSelectPage(Player activeChar)
 	{
 		int i = 0;
@@ -161,7 +177,8 @@ public class AdminFortSiege implements IAdminCommandHandler
 		{
 			if (fort != null)
 			{
-				cList.append("<td fixwidth=90><a action=\"bypass -h admin_fortsiege " + fort.getResidenceId() + "\">" + fort.getName() + " id: " + fort.getResidenceId() + "</a></td>");
+				final int residenceId = fort.getResidenceId();
+				cList.append("<td fixwidth=90><a action=\"bypass -h admin_fortsiege " + residenceId + "\">" + fort.getName() + " id: " + residenceId + "</a></td>");
 				i++;
 			}
 			
@@ -176,6 +193,13 @@ public class AdminFortSiege implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Displays the siege information page for a specific fort.<br>
+	 * This method sends an {@code NpcHtmlMessage} to the player.<br>
+	 * It replaces placeholders with the name and ID of the {@code Fort}.
+	 * @param activeChar The {@code Player} who will view the page.
+	 * @param fort The {@code Fort} object containing the siege data.
+	 */
 	private void showFortSiegePage(Player activeChar, Fort fort)
 	{
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage(0, 1);
@@ -185,6 +209,11 @@ public class AdminFortSiege implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Retrieves the list of available admin siege commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

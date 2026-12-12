@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends information about a monster's race to the client.<br>
+ * It is used to synchronize racial data for monsters in the game world.
+ */
 public class MonRaceInfo extends ServerPacket
 {
 	private final int _unknown1;
@@ -32,6 +36,14 @@ public class MonRaceInfo extends ServerPacket
 	private final Npc[] _monsters;
 	private final int[][] _speeds;
 	
+	/**
+	 * Initializes a new {@code MonRaceInfo} packet.<br>
+	 * This constructor sets the race state and monster data.
+	 * @param unknown1 The initial status code for the race.
+	 * @param unknown2 The secondary status code for the race.
+	 * @param monsters An array of {@code Npc} objects involved in the race.
+	 * @param speeds A 2D integer array containing speed values.
+	 */
 	public MonRaceInfo(int unknown1, int unknown2, Npc[] monsters, int[][] speeds)
 	{
 		/*

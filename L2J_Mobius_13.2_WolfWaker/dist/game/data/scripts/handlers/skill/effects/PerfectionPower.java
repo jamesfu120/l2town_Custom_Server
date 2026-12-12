@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of the perfection power effect.<br>
+ * This class manages how the {@code PerfectionPower} stat is modified for a character.
  * @author Atronic
  */
 public class PerfectionPower extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code PerfectionPower}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PerfectionPower(StatSet params)
 	{
 		super(params, Stat.PERFECTION_POWER);

@@ -3,8 +3,8 @@
 	<npc id="25339" level="80" type="RaidBoss" name="Halisha's Shadow" title="Ruler of Sepulcher">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25340" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25341" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25340" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
+				<npc id="25341" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="9" />
@@ -15,7 +15,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="213848.383032339" hpRegen="8.5" mp="1725.27472527473" mpRegen="3" />
 			<attack physical="975.812081304781" magical="187.579919929323" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-17" />
+			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-10" />
 			<speed>
 				<walk ground="43" />
 				<run ground="190" />
@@ -37,6 +37,27 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="87.2714">
+					<item id="6678" min="1" max="1" chance="2.3845" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="1.6691" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="1.6691" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="1.6691" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6705" min="6" max="18" chance="33.1177" /> <!-- Sealed Imperial Crusader Shield Fragment -->
+					<item id="6706" min="10" max="30" chance="13.2467" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+					<item id="6710" min="16" max="48" chance="8.6931" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+					<item id="6714" min="22" max="66" chance="6.1818" /> <!-- Sealed Major Arcana Circlet Pattern -->
+					<item id="6371" min="1" max="1" chance="0.1871" /> <!-- Demon Splinter -->
+					<item id="6695" min="1" max="1" chance="31.1818" /> <!-- Demon Splinter Blade -->
+				</group>
+				<group chance="7.3115">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="60" />
@@ -110,9 +131,9 @@
 	<npc id="25342" level="80" type="RaidBoss" name="Halisha's Shadow" title="Ruler of Sepulcher">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25343" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25345" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25344" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25343" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
+				<npc id="25345" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of shadow -->
+				<npc id="25344" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4748" level="9" />
@@ -124,7 +145,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="213848.383032339" hpRegen="73.0538466979355" mp="1725.27472527473" mpRegen="3.03" />
 			<attack physical="975.812081304781" magical="187.579919929323" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-17" />
+			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-10" />
 			<speed>
 				<walk ground="43" />
 				<run ground="190" />
@@ -146,40 +167,24 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="10.5885">
+					<item id="6680" min="1" max="1" chance="10.5824" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="15" max="45" chance="58.791" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="7575" min="1" max="1" chance="3.8551" /> <!-- Draconic Bow -->
+					<item id="7579" min="12" max="36" chance="26.7715" /> <!-- Draconic Bow Shaft -->
+				</group>
+				<group chance="13.368">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="60" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6678" min="1" max="1" chance="2.053" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6679" min="1" max="1" chance="1.503" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6687" min="1" max="1" chance="1.436" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="1.416" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6371" min="1" max="1" chance="0.3" /> <!-- Demon Splinter -->
-				<item id="6695" min="1" max="1" chance="28" /> <!-- Demon Splinter Blade -->
-				<item id="6705" min="6" max="18" chance="27.82" /> <!-- Sealed Imperial Crusader Shield Fragment -->
-				<item id="6706" min="10" max="30" chance="11.34" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
-				<item id="6710" min="16" max="48" chance="7.624" /> <!-- Sealed Draconic Leather Helmet Pattern -->
-				<item id="960" min="1" max="1" chance="6.6" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6714" min="22" max="66" chance="5.443" /> <!-- Sealed Major Arcana Circlet Pattern -->
-				<item id="959" min="1" max="1" chance="0.75" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="91.665" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="25343" level="80" type="Monster" name="Knight of Shadow">
 		<!-- Confirmed CT2.5 -->
@@ -307,8 +312,8 @@
 	<npc id="25346" level="80" type="RaidBoss" name="Halisha's Shadow" title="Ruler of Sepulcher">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25347" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25348" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25347" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
+				<npc id="25348" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="9" />
@@ -320,7 +325,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="213848.383032339" hpRegen="73.0538466979355" mp="1725.27472527473" mpRegen="3.03" />
 			<attack physical="975.812081304781" magical="187.579919929323" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-17" />
+			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-10" />
 			<speed>
 				<walk ground="43" />
 				<run ground="190" />
@@ -342,40 +347,27 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="15.7984">
+					<item id="6674" min="1" max="1" chance="5.7628" /> <!-- Sealed Imperial Crusader Breastplate -->
+					<item id="6675" min="1" max="1" chance="9.2206" /> <!-- Sealed Imperial Crusader Gaiters -->
+					<item id="6701" min="60" max="180" chance="8.0039" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+					<item id="6702" min="28" max="84" chance="27.4423" /> <!-- Sealed Imperial Crusader Gaiters Pattern -->
+					<item id="6367" min="1" max="1" chance="1.7225" /> <!-- Angel Slayer -->
+					<item id="6691" min="3" max="9" chance="47.8479" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="7.3115">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="60" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6678" min="1" max="1" chance="2.053" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6679" min="1" max="1" chance="1.503" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6687" min="1" max="1" chance="1.436" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="1.416" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6371" min="1" max="1" chance="0.3" /> <!-- Demon Splinter -->
-				<item id="6695" min="1" max="1" chance="28" /> <!-- Demon Splinter Blade -->
-				<item id="6705" min="6" max="18" chance="27.82" /> <!-- Sealed Imperial Crusader Shield Fragment -->
-				<item id="6706" min="10" max="30" chance="11.34" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
-				<item id="6710" min="16" max="48" chance="7.624" /> <!-- Sealed Draconic Leather Helmet Pattern -->
-				<item id="960" min="1" max="1" chance="6.6" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6714" min="22" max="66" chance="5.443" /> <!-- Sealed Major Arcana Circlet Pattern -->
-				<item id="959" min="1" max="1" chance="0.75" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="91.665" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="25347" level="80" type="Monster" name="Knight of Shadow">
 		<!-- Confirmed CT2.5 -->
@@ -467,8 +459,8 @@
 	<npc id="25349" level="80" type="RaidBoss" name="Halisha's Shadow" title="Ruler of Sepulcher">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25350" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25351" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25350" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
+				<npc id="25351" count="1" respawnTime="360" weightPoint="1" /> <!-- Knight of Shadow -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="DDMagic_a" id="4195" level="9" />
@@ -482,7 +474,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="213848.383032339" hpRegen="73.0538466979355" mp="1725.27472527473" mpRegen="3.03" />
 			<attack physical="975.812081304781" magical="187.579919929323" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-17" />
+			<defence physical="1047.33727810651" magical="511.027434104357" evasion="-10" />
 			<speed>
 				<walk ground="43" />
 				<run ground="190" />
@@ -506,40 +498,24 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="13.7982">
+					<item id="6684" min="1" max="1" chance="6.4966" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6678" min="1" max="1" chance="30.163" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="21.1135" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="21.1135" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="21.1134" /> <!-- Sealed Major Arcana Circlet -->
+				</group>
+				<group chance="2.1825">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23" />
 			<height normal="60" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6678" min="1" max="1" chance="2.053" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6679" min="1" max="1" chance="1.503" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6687" min="1" max="1" chance="1.436" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6683" min="1" max="1" chance="1.416" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6371" min="1" max="1" chance="0.3" /> <!-- Demon Splinter -->
-				<item id="6695" min="1" max="1" chance="28" /> <!-- Demon Splinter Blade -->
-				<item id="6705" min="6" max="18" chance="27.82" /> <!-- Sealed Imperial Crusader Shield Fragment -->
-				<item id="6706" min="10" max="30" chance="11.34" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
-				<item id="6710" min="16" max="48" chance="7.624" /> <!-- Sealed Draconic Leather Helmet Pattern -->
-				<item id="960" min="1" max="1" chance="6.6" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="6714" min="22" max="66" chance="5.443" /> <!-- Sealed Major Arcana Circlet Pattern -->
-				<item id="959" min="1" max="1" chance="0.75" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="91.665" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="25350" level="80" type="Monster" name="Knight of Shadow">
 		<!-- Confirmed CT2.5 -->

@@ -10,6 +10,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32201" toLevel="1" name="Intrusion Alert">
 		<!-- AoE on Nearby Targets -->
@@ -27,6 +28,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32203" toLevel="1" name="Limit Barrier">
 		<!-- The barrier protects from 600 hits. If you don't deal 600 hits for 15 sec., the boss' HP will be fully restored. -->
@@ -75,6 +77,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32206" toLevel="1" name="Phantom Fire">
 		<!-- Inflicts great magic damage on the target and decreases M. Def. by 20% for 10 sec. -->
@@ -115,6 +118,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32210" toLevel="1" name="Chaotic Swing">
 		<!-- Deals great physical damage to the target and nearby enemies knocking them down for 3 sec.. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -125,6 +129,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32211" toLevel="1" name="Seal of Soul">
 		<!-- Imprisons the character in the dimensional jail and inflicts Exile for 5 sec.. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -136,6 +141,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32212" toLevel="1" name="Fanatic Cry">
 		<!-- Increases your P. Atk./ M. Atk. and your allies' by 30% for 10 sec. -->
@@ -155,6 +161,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32214" toLevel="1" name="Cannonball of Despair">
 		<!-- Stuns the character for 10 sec.. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -164,6 +171,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32215" toLevel="1" name="Crazed Martyr">
 		<!-- Inflicts great fixed damage on nearby enemies. -->
@@ -216,6 +224,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32220" toLevel="1" name="Darkest Reep">
 		<!-- Knocks the target and nearby enemies back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -226,6 +235,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32221" toLevel="1" name="Spezion's Nightmare">
 		<!-- Deals poison damage over time. Inflicted status: Infection (Bleed, Poison). -->
@@ -236,6 +246,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32222" toLevel="1" name="Blossom Aroma">
 		<!-- Decreases Atk. Spd./ Casting Spd./ Speed. -->
@@ -288,6 +299,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32225" toLevel="1" name="Fatal Reep">
 		<!-- Inflicts P. damage on a single target. -->
@@ -449,7 +461,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -590,7 +602,7 @@
 		<magicLevel>100</magicLevel>
 		<mpConsume>80</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>50000</power>
@@ -754,6 +766,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32247" toLevel="1" name="Fatal Needle">
 		<!-- Inflicts P. damage on a single target (used by a raid boss minion). -->
@@ -881,7 +894,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -916,7 +929,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>106</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>400</speed>
@@ -924,13 +937,13 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -959,7 +972,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicLevel>106</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>50000</power>
@@ -1003,7 +1016,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-2</magicLevel>
 		<specialLevel>-2</specialLevel>
-		<trait>CHANGEBODY</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="ChangeBody">
 				<templates>
@@ -1043,7 +1056,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>100</magicLevel>
 		<mpConsume>80</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1087,9 +1100,18 @@
 		<!-- Recovers 5% HP. -->
 		<icon>icon.skill10285</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<effectPoint>687</effectPoint>
 		<isMagic>4</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>105</magicLevel>
 		<reuseDelay>300000</reuseDelay>
+		<effects>
+			<effect name="HealPercent">
+				<power>5</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="32263" toLevel="1" name="Tauti P. Def. Boost">
 		<!-- Tauti has increased its P. Def. to maximum to reduce Damage Received to10 for 15 sec. -->
@@ -1181,6 +1203,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32274" toLevel="1" name="Rush Impact">
 		<!-- Rushes to the enemies at the front stunning them for 3 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1209,7 +1232,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>82</mpConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1367,7 +1390,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1395,7 +1418,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicLevel>108</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>400</speed>
@@ -1403,13 +1426,13 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1464,7 +1487,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -1541,7 +1564,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1644,7 +1667,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -1711,7 +1734,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>

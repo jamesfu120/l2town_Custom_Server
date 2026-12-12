@@ -1078,6 +1078,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_freightable" val="true" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MinimumVitalityPoints="35000" />
 		</conditions>
@@ -1185,6 +1186,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80754" name="PA Emperor's Special Cocktail" additionalName="M. Atk." type="EtcItem">
 		<!-- For PA. For 60 min., applies the following effects: Musician's Melody Lv. 5, Wizard's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -1195,6 +1197,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80755" name="PA Emperor's Special Cocktail" additionalName="P. Def." type="EtcItem">
 		<!-- For PA. For 60 min., applies the following effects: Musician's Melody Lv. 5, Knight's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -1205,6 +1208,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80756" name="PA - +7 Shiny Elemental Shirt" type="Armor">
 		<!-- For PA. 2-hour item. A shining magic T-shirt imbued with Einhasad's Energy. <Item Skill>. M. Def. +15. Speed +7. Max HP +536, Max MP +536, Skill MP Consumption -3%, Damage Reflection Resistance +5. Vampiric Rage 5%, Water/ Fire/ Wind/ Earth/ Holy/ Dark Resistance +24. STR/ DEX/ CON/ INT/ WIT/ MEN +3. <Active Skill>. Einhasad's Wrath/ Einsahad's Protection. Cannot be enchanted. -->
@@ -1269,6 +1273,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39492" level="1" /> <!-- PA Angler's Blessing (1-hour) -->
 		</skills>
@@ -1285,6 +1290,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39493" level="1" /> <!-- PA Blue Potion - Fishing XP Bonus -->
 		</skills>
@@ -1299,6 +1305,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80762" name="Dye Powder" type="EtcItem">
 		<!-- Powder for replenishing the Dye Engraving scale. Restores 25% of the full scale. -->
@@ -1605,6 +1612,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80785" name="Red Libra Request - Sel Mahum Training Grounds" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in the Sel Mahum Training Grounds. Start the mission by double-clicking the item. Can be played once a day. -->
@@ -1616,6 +1624,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80786" name="Red Libra Request - Alligator Island" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters on Alligator Island. Start the mission by double-clicking the item. Can be played once a day. -->
@@ -1627,6 +1636,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80787" name="Red Libra Request - Tanor Canyon" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in Tanor Canyon. Start the mission by double-clicking the item. Can be played once a day. -->
@@ -1638,6 +1648,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80788" name="Red Libra Request - Plains of the Lizardmen" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in the Plains of the Lizardmen. -->
@@ -1648,6 +1659,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80789" name="Red Libra Request - Sel Mahum Training Grounds" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in the Sel Mahum Training Grounds. -->
@@ -1658,6 +1670,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80790" name="Red Libra Request - Alligator Island" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters on Alligator Island. -->
@@ -1668,6 +1681,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80791" name="Red Libra Request - Tanor Canyon" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eradicate monsters in Tanor Canyon. -->
@@ -1678,6 +1692,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80792" name="Rok's Earnest Love Letter" type="EtcItem">
 		<!-- A love letter filled with Rok's earnest love toward Lucy. Use it 10 times at Lucy might get you the Fondest Heart. -->
@@ -1689,6 +1704,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80793" name="Immortal Love" type="EtcItem">
 		<!-- Item acquired after using love letters to send hearts of love to Lucy 10 times. Take it to Lucky once a day to be rewarded with a Box Filled with Lucy's Kindness. -->

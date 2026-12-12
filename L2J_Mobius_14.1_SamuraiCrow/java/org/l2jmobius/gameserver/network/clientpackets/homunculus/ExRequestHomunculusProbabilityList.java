@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusCou
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusCreateProbabilityList;
 
 /**
+ * This packet is sent by the client to request a list of probabilities for homunculus creation.<br>
+ * It allows the server to provide the necessary data for displaying success rates to the player.
  * @author Index
  */
 public class ExRequestHomunculusProbabilityList extends ClientPacket

@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.instance.Merchant;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the bypass action for purchasing shadow items from an NPC.<br>
+ * This class processes the request when a player interacts with a specific merchant interface.
+ */
 public class BuyShadowItem implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -33,6 +37,15 @@ public class BuyShadowItem implements IBypassHandler
 		"BuyShadowItem"
 	};
 	
+	/**
+	 * Handles the command to display shadow item information.<br>
+	 * This method checks if the target is a {@code Merchant}.<br>
+	 * It sends an {@code NpcHtmlMessage} based on the player's level.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -41,7 +54,8 @@ public class BuyShadowItem implements IBypassHandler
 			return false;
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(target.asNpc().getObjectId());
+		final int objectId = target.asNpc().getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		if (player.getLevel() < 40)
 		{
 			html.setFile(player, "data/html/common/shadow_item-lowlevel.htm");
@@ -59,12 +73,17 @@ public class BuyShadowItem implements IBypassHandler
 			html.setFile(player, "data/html/common/shadow_item_b.htm");
 		}
 		
-		html.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		player.sendPacket(html);
 		
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

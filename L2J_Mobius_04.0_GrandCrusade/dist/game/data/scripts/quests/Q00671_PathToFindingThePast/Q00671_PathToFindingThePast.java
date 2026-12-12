@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Path to Finding the Past (671)
  * @URL https://l2wiki.com/Path_to_Finding_the_Past
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00671_PathToFindingThePast extends Quest
 {
@@ -97,6 +97,11 @@ public class Q00671_PathToFindingThePast extends Quest
 			case "30703-04.htm":
 			case "34267-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -104,8 +109,13 @@ public class Q00671_PathToFindingThePast extends Quest
 			case "30703-07.html":
 			case "34267-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addFactionPoints(player, Faction.HUNTERS_GUILD, 100);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -125,7 +135,7 @@ public class Q00671_PathToFindingThePast extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					break;
 				}
 				

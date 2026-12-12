@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
+ * Handles the client's response to a dialogue window.<br>
+ * This packet processes the user's selection and triggers the corresponding server-side action.
  * @author Dezmond_snz
  */
 public class DlgAnswer extends ClientPacket
@@ -148,7 +150,7 @@ public class DlgAnswer extends ClientPacket
 					Olympiad.getInstance().unRegisterNoble(player);
 				}
 				
-				player.startOfflinePlay();
+				player.getOfflineMode().startPlay();
 				return;
 			}
 			

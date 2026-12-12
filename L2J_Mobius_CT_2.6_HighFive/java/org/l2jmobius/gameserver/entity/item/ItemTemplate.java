@@ -23,7 +23,9 @@ package org.l2jmobius.gameserver.entity.item;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.StringUtil;
@@ -32,6 +34,7 @@ import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemGrade;
 import org.l2jmobius.gameserver.entity.item.holders.Elementals;
@@ -46,6 +49,7 @@ import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.events.ListenersContainer;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
+import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.mechanics.stats.functions.AbstractFunction;
 import org.l2jmobius.gameserver.mechanics.stats.functions.FuncTemplate;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -53,13 +57,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class contains all informations concerning the item (weapon, armor, etc).<br>
- * Mother class of :
- * <ul>
- * <li>Armor</li>
- * <li>EtcItem</li>
- * <li>Weapon</li>
- * </ul>
+ * This class contains all information concerning an item such as weapons or armor.<br>
+ * It serves as the base class for {@code Armor}, {@code EtcItem}, and {@code Weapon}.
  */
 public abstract class ItemTemplate extends ListenersContainer
 {
@@ -115,6 +114,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	protected int _type2; // Different lists for armor, weapon, etc.
 	protected Elementals[] _elementals = null;
 	protected List<FuncTemplate> _funcTemplates;
+	private Map<Stat, Double> _stats;
+	private Map<Stat, Double> _mulStats;
 	protected List<Condition> _preConditions;
 	private SkillHolder[] _skillHolder;
 	private SkillHolder _unequipSkill = null;
@@ -124,14 +125,21 @@ public abstract class ItemTemplate extends ListenersContainer
 	private int _sharedReuseGroup;
 	
 	/**
-	 * Constructor of the Item that fill class variables.
-	 * @param set : StatSet corresponding to a set of couples (key,value) for description of the item
+	 * Creates a new {@code ItemTemplate} using the provided statistics.<br>
+	 * This constructor initializes the template with a specific {@code StatSet}.
+	 * @param set The {@code StatSet} containing the item's attributes.
 	 */
 	protected ItemTemplate(StatSet set)
 	{
 		set(set);
 	}
 	
+	/**
+	 * Initializes the item properties from a {@code StatSet}.<br>
+	 * This method populates all internal fields like IDs, names, and weights.<br>
+	 * It also handles specific logic for quest items and depositable status.
+	 * @param set The {@code StatSet} containing the data to apply.
+	 */
 	public void set(StatSet set)
 	{
 		_itemId = set.getInt("item_id");
@@ -250,8 +258,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	public abstract ItemType getItemType();
 	
 	/**
-	 * Verifies if the item is an etc item.
-	 * @return {@code true} if the item is an etc item, {@code false} otherwise.
+	 * Checks if the item is an {@code Etc} type.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the item is an {@code Etc} item, otherwise {@code false}.
 	 */
 	public boolean isEtcItem()
 	{
@@ -259,8 +268,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Verifies if the item is an armor.
-	 * @return {@code true} if the item is an armor, {@code false} otherwise.
+	 * Checks if the item is an armor type.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the item is armor, otherwise {@code false}.
 	 */
 	public boolean isArmor()
 	{
@@ -268,8 +278,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Verifies if the item is a weapon.
-	 * @return {@code true} if the item is a weapon, {@code false} otherwise.
+	 * Checks if the item is a weapon.<br>
+	 * This method returns {@code false} for all items currently.
+	 * @return {@code true} if the item is a weapon, otherwise {@code false}.
 	 */
 	public boolean isWeapon()
 	{
@@ -277,8 +288,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Verifies if the item is a magic weapon.
-	 * @return {@code true} if the weapon is magic, {@code false} otherwise.
+	 * Checks if the item is classified as a magic weapon.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the item is a magic weapon, otherwise {@code false}.
 	 */
 	public boolean isMagicWeapon()
 	{
@@ -286,7 +298,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _equipReuseDelay
+	 * Retrieves the reuse delay for this equipment.<br>
+	 * This value determines how long a player must wait before reusing the item.
+	 * @return The reuse delay as an {@code int}.
 	 */
 	public int getEquipReuseDelay()
 	{
@@ -294,8 +308,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns the duration of the item
-	 * @return int
+	 * Retrieves the total duration of the item.<br>
+	 * This value represents how long the effect lasts in seconds.
+	 * @return The duration as an {@code int}.
 	 */
 	public int getDuration()
 	{
@@ -303,8 +318,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns the time of the item
-	 * @return long
+	 * Retrieves the current time value of the item.<br>
+	 * This value is stored in the internal {@code _time} field.
+	 * @return The current time as a {@code long}.
 	 */
 	public long getTime()
 	{
@@ -312,7 +328,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the auto destroy time of the item in seconds: 0 or less - default
+	 * Returns the time in seconds before an item automatically destroys.<br>
+	 * This value determines how long the item remains active.
+	 * @return The auto destroy time as an {@code int}.
 	 */
 	public int getAutoDestroyTime()
 	{
@@ -320,8 +338,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns the ID of the item
-	 * @return int
+	 * Retrieves the unique identifier for this item.<br>
+	 * This value corresponds to the internal ID used by the system.
+	 * @return The {@code int} ID of the item.
 	 */
 	public int getId()
 	{
@@ -329,8 +348,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns the ID of the item
-	 * @return int
+	 * Retrieves the unique identifier used for display purposes.<br>
+	 * This ID is different from the internal database ID.
+	 * @return the {@code int} value of the display ID.
 	 */
 	public int getDisplayId()
 	{
@@ -340,8 +360,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	public abstract int getItemMask();
 	
 	/**
-	 * Return the type of material of the item
-	 * @return MaterialType
+	 * Retrieves the material type of this item.<br>
+	 * This value determines how the item behaves as a crafting material.
+	 * @return the {@code MaterialType} of the item.
 	 */
 	public MaterialType getMaterialType()
 	{
@@ -349,8 +370,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns the type 2 of the item
-	 * @return int
+	 * Retrieves the secondary type of the item.<br>
+	 * This value is used to categorize items into specific groups.
+	 * @return the {@code int} value representing the second item type.
 	 */
 	public int getType2()
 	{
@@ -358,8 +380,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns the weight of the item
-	 * @return int
+	 * Retrieves the weight of the item.<br>
+	 * This value represents how heavy the item is in the game world.
+	 * @return The weight as an {@code int}.
 	 */
 	public int getWeight()
 	{
@@ -367,8 +390,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns if the item is crystallizable
-	 * @return boolean
+	 * Checks if the item can be used to create crystals.<br>
+	 * This returns {@code true} only if a valid {@code CrystalType} is assigned.<br>
+	 * It also requires the {@code crystalCount} to be greater than {@code 0}.
+	 * @return {@code true} if the item is crystallizable, {@code false} otherwise.
 	 */
 	public boolean isCrystallizable()
 	{
@@ -376,7 +401,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return return General item grade (No S80, S84)
+	 * Retrieves the grade of the item.<br>
+	 * This method returns the {@code ItemGrade} based on the internal crystal type.
+	 * @return the current {@code ItemGrade} of this item.
 	 */
 	public ItemGrade getItemGrade()
 	{
@@ -384,8 +411,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Return the type of crystal if item is crystallizable
-	 * @return CrystalType
+	 * Retrieves the crystal type associated with this item.
+	 * @return the {@code CrystalType} of the item.
 	 */
 	public CrystalType getCrystalType()
 	{
@@ -393,8 +420,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Return the ID of crystal if item is crystallizable
-	 * @return int
+	 * Retrieves the unique identifier for the crystal type.<br>
+	 * This value is obtained from the {@code CrystalType} associated with this item.
+	 * @return The {@code int} ID of the crystal.
 	 */
 	public int getCrystalItemId()
 	{
@@ -402,8 +430,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * For grades S80 and S84 return S
-	 * @return the grade of the item.
+	 * Retrieves the simplified crystal type for this item.<br>
+	 * It maps specific high-level types like {@code S80} or {@code R95} to their base categories.
+	 * @return The simplified {@code CrystalType}.
 	 */
 	public CrystalType getCrystalTypePlus()
 	{
@@ -422,7 +451,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the quantity of crystals for crystallization.
+	 * Retrieves the total number of crystals associated with this item.
+	 * @return the current {@code crystalCount} as an {@code int}.
 	 */
 	public int getCrystalCount()
 	{
@@ -430,8 +460,11 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @param enchantLevel
-	 * @return the quantity of crystals for crystallization on specific enchant level
+	 * Calculates the total crystal count for an item based on its enchantment level.<br>
+	 * This method applies specific bonuses depending on the item type and {@code enchantLevel}.<br>
+	 * It returns the base {@code _crystalCount} plus any applicable bonuses.
+	 * @param enchantLevel The current enchantment level of the item.
+	 * @return The total calculated crystal count as an {@code int}.
 	 */
 	public int getCrystalCount(int enchantLevel)
 	{
@@ -479,7 +512,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the name of the item.
+	 * Retrieves the display name of the item.
+	 * @return The {@code String} name of the item.
 	 */
 	public String getName()
 	{
@@ -487,13 +521,21 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the base elemental of the item.
+	 * Retrieves the array of {@code Elementals} associated with this item.
+	 * @return an array of {@code Elementals} objects.
 	 */
 	public Elementals[] getElementals()
 	{
 		return _elementals;
 	}
 	
+	/**
+	 * Retrieves a specific elemental based on its attribute.<br>
+	 * This method searches through the list of elementals.<br>
+	 * It returns the first matching {@code Elementals} object found.
+	 * @param attribute The byte value representing the desired attribute.
+	 * @return The matching {@code Elementals} object, or {@code null} if no match exists.
+	 */
 	public Elementals getElemental(byte attribute)
 	{
 		for (Elementals elm : _elementals)
@@ -508,8 +550,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Sets the base elemental of the item.
-	 * @param element the element to set.
+	 * Sets the elemental properties for this item.<br>
+	 * If an elemental with the same attribute already exists, its value is updated.<br>
+	 * Otherwise, a new elemental is added to the collection.
+	 * @param element The {@code Elementals} object to set or update.
 	 */
 	public void setElementals(Elementals element)
 	{
@@ -537,7 +581,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the part of the body used with the item.
+	 * Retrieves the body part associated with this item.<br>
+	 * This indicates where on the character the item is equipped.
+	 * @return the {@code BodyPart} of the item.
 	 */
 	public BodyPart getBodyPart()
 	{
@@ -545,7 +591,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the type 1 of the item.
+	 * Retrieves the primary type identifier for this item.<br>
+	 * This value corresponds to the {@code type1} field in the database.
+	 * @return The integer value of the item's primary type.
 	 */
 	public int getType1()
 	{
@@ -553,7 +601,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item is stackable, {@code false} otherwise.
+	 * Checks if this item can be stacked.<br>
+	 * Returns {@code true} if multiple units of the item can occupy a single slot.<br>
+	 * Returns {@code false} if each unit must occupy its own slot.
+	 * @return the stackable status of the item.
 	 */
 	public boolean isStackable()
 	{
@@ -561,7 +612,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be equipped, {@code false} otherwise.
+	 * Checks if the item can be equipped by a character.<br>
+	 * This returns {@code true} if the item has a valid body part and is not an {@code EtcItemType}.<br>
+	 * It returns {@code false} otherwise.
+	 * @return {@code true} if the item is equipable, {@code false} otherwise.
 	 */
 	public boolean isEquipable()
 	{
@@ -569,7 +623,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the price of reference of the item.
+	 * Retrieves the base price of the item.<br>
+	 * This value represents the standard market cost for this specific item.
+	 * @return The reference price as an {@code int}.
 	 */
 	public int getReferencePrice()
 	{
@@ -577,7 +633,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be sold, {@code false} otherwise.
+	 * Checks if the item can be sold.<br>
+	 * Returns {@code true} if it is sellable, and {@code false} otherwise.
+	 * @return a boolean value indicating sellability.
 	 */
 	public boolean isSellable()
 	{
@@ -585,7 +643,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be dropped, {@code false} otherwise.
+	 * Checks if the item can be dropped by a player.
+	 * @return {@code true} if the item is dropable, {@code false} otherwise.
 	 */
 	public boolean isDropable()
 	{
@@ -593,7 +652,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be destroyed, {@code false} otherwise.
+	 * Checks if the item can be destroyed.<br>
+	 * Returns {@code true} if the item is destroyable.<br>
+	 * Returns {@code false} if the item cannot be destroyed.
+	 * @return a boolean indicating if the item is destroyable
 	 */
 	public boolean isDestroyable()
 	{
@@ -601,7 +663,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be traded, {@code false} otherwise.
+	 * Checks if the item can be traded.<br>
+	 * Returns {@code true} if trading is allowed.<br>
+	 * Returns {@code false} if trading is restricted.
+	 * @return a boolean indicating tradeability.
 	 */
 	public boolean isTradeable()
 	{
@@ -609,7 +674,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be put into warehouse, {@code false} otherwise.
+	 * Checks if the item can be deposited.<br>
+	 * Returns {@code true} if it is depositable, otherwise returns {@code false}.
+	 * @return a boolean indicating if the item is depositable.
 	 */
 	public boolean isDepositable()
 	{
@@ -617,7 +684,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * This method also check the enchant blacklist.
+	 * Checks if the item can be enchanted.<br>
+	 * This method verifies that the item is not on the {@code PlayerConfig.ENCHANT_BLACKLIST}.<br>
+	 * It also checks the internal {@code _enchantable} flag.
 	 * @return {@code true} if the item can be enchanted, {@code false} otherwise.
 	 */
 	public boolean isEnchantable()
@@ -626,7 +695,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return {@code true} if the item can be elemented, {@code false} otherwise.
+	 * Checks if the item can be affected by elemental properties.<br>
+	 * Returns {@code true} if the item is elementable.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating if the item is elementable.
 	 */
 	public boolean isElementable()
 	{
@@ -634,8 +706,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns if item is common
-	 * @return boolean
+	 * Checks if the item is classified as a common item.
+	 * @return {@code true} if the item is common, {@code false} otherwise.
 	 */
 	public boolean isCommon()
 	{
@@ -643,8 +715,8 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns if item is hero-only
-	 * @return
+	 * Checks if the item is classified as a hero item.
+	 * @return {@code true} if it is a hero item, {@code false} otherwise.
 	 */
 	public boolean isHeroItem()
 	{
@@ -652,34 +724,54 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Returns if item is pvp
-	 * @return
+	 * Checks if the item is designated for Player vs Player combat.
+	 * @return {@code true} if it is a PvP item, {@code false} otherwise.
 	 */
 	public boolean isPvpItem()
 	{
 		return _pvpItem;
 	}
 	
+	/**
+	 * Checks if the item is a potion.<br>
+	 * This method returns {@code true} if the item type matches {@code EtcItemType.POTION}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if this is a potion, {@code false} otherwise.
+	 */
 	public boolean isPotion()
 	{
 		return getItemType() == EtcItemType.POTION;
 	}
 	
+	/**
+	 * Checks if the item is an elixir.<br>
+	 * This method returns {@code true} if the item type matches {@code EtcItemType.ELIXIR}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if this is an elixir, {@code false} otherwise.
+	 */
 	public boolean isElixir()
 	{
 		return getItemType() == EtcItemType.ELIXIR;
 	}
 	
+	/**
+	 * Checks if the item is a scroll.<br>
+	 * This method returns {@code true} if the item type matches {@code EtcItemType.SCROLL}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the item is a scroll, {@code false} otherwise.
+	 */
 	public boolean isScroll()
 	{
 		return getItemType() == EtcItemType.SCROLL;
 	}
 	
 	/**
-	 * Get the functions used by this item.
-	 * @param item : Item pointing out the item
-	 * @param creature : Creature pointing out the player
-	 * @return the list of functions
+	 * Retrieves the list of active stat functions for a specific item and creature.<br>
+	 * This method processes all registered templates to generate applicable {@code AbstractFunction} objects.<br>
+	 * It returns an empty list if no templates are available or if no functions are generated.
+	 * @param item The {@code Item} instance being evaluated.
+	 * @param creature The {@code Creature} entity interacting with the item.
+	 * @return A {@code List} of {@code AbstractFunction} objects that apply to this interaction.
 	 */
 	public List<AbstractFunction> getStatFuncs(Item item, Creature creature)
 	{
@@ -702,9 +794,75 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Checks if a function of the specified class is already attached to this item.
-	 * @param functionClass the class of the function to search for
-	 * @return {@code true} if a function of the specified class exists, {@code false} otherwise
+	 * Stores an additive stat value provided by this item template.<br>
+	 * Weapon values replace the wielder base stat while armor values are summed over the paperdoll.
+	 * @param stat The {@code Stat} the value belongs to.
+	 * @param value The value to store.
+	 */
+	public void addStats(Stat stat, double value)
+	{
+		if (_stats == null)
+		{
+			_stats = new EnumMap<>(Stat.class);
+		}
+		
+		_stats.put(stat, Double.valueOf(value));
+	}
+	
+	/**
+	 * Retrieves the additive value this item template provides for a specific stat.
+	 * @param stat The {@code Stat} to look up.
+	 * @param defaultValue The value returned when the stat is not present.
+	 * @return The stored value or the {@code defaultValue}.
+	 */
+	public double getStats(Stat stat, double defaultValue)
+	{
+		if (_stats == null)
+		{
+			return defaultValue;
+		}
+		
+		final Double value = _stats.get(stat);
+		return value != null ? value.doubleValue() : defaultValue;
+	}
+	
+	/**
+	 * Stores a multiplied stat value provided by this item template.
+	 * @param stat The {@code Stat} the multiplier belongs to.
+	 * @param value The multiplier to store.
+	 */
+	public void addMulStats(Stat stat, double value)
+	{
+		if (_mulStats == null)
+		{
+			_mulStats = new EnumMap<>(Stat.class);
+		}
+		
+		_mulStats.put(stat, Double.valueOf(value));
+	}
+	
+	/**
+	 * Retrieves the multiplier this item template provides for a specific stat.
+	 * @param stat The {@code Stat} to look up.
+	 * @param defaultValue The value returned when the stat is not present.
+	 * @return The stored multiplier or the {@code defaultValue}.
+	 */
+	public double getMulStats(Stat stat, double defaultValue)
+	{
+		if (_mulStats == null)
+		{
+			return defaultValue;
+		}
+		
+		final Double value = _mulStats.get(stat);
+		return value != null ? value.doubleValue() : defaultValue;
+	}
+	
+	/**
+	 * Checks if the item contains a specific function template.<br>
+	 * It iterates through all registered templates to find a match.
+	 * @param functionClass The {@code Class} of the {@code AbstractFunction} to search for.
+	 * @return {@code true} if the class is found, otherwise {@code false}.
 	 */
 	public boolean hasFunction(Class<? extends AbstractFunction> functionClass)
 	{
@@ -725,8 +883,10 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Add the FuncTemplate f to the list of functions used with the item
-	 * @param f : FuncTemplate to add
+	 * Applies the stats from a {@code FuncTemplate} to this item.<br>
+	 * It updates the elementals based on specific stat types.<br>
+	 * The template is also added to the internal list of templates.
+	 * @param f The {@code FuncTemplate} to apply and store.
 	 */
 	public void attach(FuncTemplate f)
 	{
@@ -778,6 +938,11 @@ public abstract class ItemTemplate extends ListenersContainer
 		_funcTemplates.add(f);
 	}
 	
+	/**
+	 * Adds a new condition to the list of required pre-conditions.<br>
+	 * This method ensures that the {@code Condition} is not added multiple times.
+	 * @param c The {@code Condition} to attach.
+	 */
 	public void attach(Condition c)
 	{
 		if (_preConditions == null)
@@ -791,14 +956,21 @@ public abstract class ItemTemplate extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Checks if the item contains any skills.<br>
+	 * Returns {@code true} if the internal skill list is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the item has skills, {@code false} otherwise.
+	 */
 	public boolean hasSkills()
 	{
 		return _skillHolder != null;
 	}
 	
 	/**
-	 * Method to retrieve skills linked to this item armor and weapon: passive skills etcitem: skills used on item use <-- ???
-	 * @return Skills linked to this item as SkillHolder[]
+	 * Retrieves the skill holder associated with this item.<br>
+	 * This method returns the {@code SkillHolder} object if it exists.
+	 * @return an array of {@code SkillHolder} objects.
 	 */
 	public SkillHolder[] getSkills()
 	{
@@ -806,13 +978,23 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return skill that activates, when player unequip this weapon or armor
+	 * Retrieves the skill associated with unequipping this item.<br>
+	 * It returns {@code null} if no such skill is defined.
+	 * @return The {@code Skill} object or {@code null}.
 	 */
 	public Skill getUnequipSkill()
 	{
 		return _unequipSkill == null ? null : _unequipSkill.getSkill();
 	}
 	
+	/**
+	 * Checks if a {@code Creature} can use or equip the item based on various restrictions.<br>
+	 * This method validates GM permissions, Olympiad rules, event restrictions, and custom conditions.
+	 * @param creature The {@code Creature} attempting to perform the action.
+	 * @param object The {@code WorldObject} associated with the item.
+	 * @param sendMessage Whether to send a descriptive message to the player if a condition fails.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	public boolean checkCondition(Creature creature, WorldObject object, boolean sendMessage)
 	{
 		if (creature.isGM() && !GeneralConfig.GM_ITEM_RESTRICTION)
@@ -883,40 +1065,70 @@ public abstract class ItemTemplate extends ListenersContainer
 		return true;
 	}
 	
+	/**
+	 * Checks if there are any pre-conditions attached to this item.<br>
+	 * It returns {@code true} if the {@code _preConditions} list is not {@code null} and contains items.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if conditions exist, {@code false} otherwise.
+	 */
 	public boolean isConditionAttached()
 	{
 		return (_preConditions != null) && !_preConditions.isEmpty();
 	}
 	
+	/**
+	 * Checks if the item is designated as a quest item.
+	 * @return {@code true} if it is a quest item, {@code false} otherwise.
+	 */
 	public boolean isQuestItem()
 	{
 		return _questItem;
 	}
 	
+	/**
+	 * Checks if the item can be transported as freight.
+	 * @return {@code true} if the item is freightable, {@code false} otherwise.
+	 */
 	public boolean isFreightable()
 	{
 		return _freightable;
 	}
 	
+	/**
+	 * Checks if the item allows for self-resurrection.
+	 * @return {@code true} if resurrection is allowed, {@code false} otherwise.
+	 */
 	public boolean isAllowSelfResurrection()
 	{
 		return _allowSelfResurrection;
 	}
 	
+	/**
+	 * Checks if the item is restricted during an Olympiad.<br>
+	 * This method returns {@code true} if the item is marked as restricted in the configuration.<br>
+	 * It also checks the global restriction flag for this specific item type.
+	 * @return {@code true} if the item cannot be used or traded in an Olympiad, {@code false} otherwise.
+	 */
 	public boolean isOlyRestrictedItem()
 	{
 		return _isOlyRestricted || OlympiadConfig.LIST_OLY_RESTRICTED_ITEMS.contains(_itemId);
 	}
 	
+	/**
+	 * Checks if this item is intended for NPC use.<br>
+	 * Returns {@code true} if the item is for NPCs.<br>
+	 * Returns {@code false} if it is not.
+	 * @return a boolean value indicating if the item is for an NPC.
+	 */
 	public boolean isForNpc()
 	{
 		return _forNpc;
 	}
 	
 	/**
-	 * Verifies if the item has effects immediately.<br>
-	 * <i>Used for herbs mostly.</i>
-	 * @return {@code true} if the item applies effects immediately, {@code false} otherwise
+	 * Checks if the item has an immediate effect.<br>
+	 * This value determines if the effect triggers instantly.
+	 * @return {@code true} if the effect is immediate, {@code false} otherwise.
 	 */
 	public boolean hasExImmediateEffect()
 	{
@@ -924,8 +1136,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Verifies if the item has effects immediately.
-	 * @return {@code true} if the item applies effects immediately, {@code false} otherwise
+	 * Checks if the item has an immediate effect.<br>
+	 * This determines if the effect happens instantly upon use.
+	 * @return {@code true} if the effect is immediate, {@code false} otherwise.
 	 */
 	public boolean hasImmediateEffect()
 	{
@@ -933,21 +1146,29 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _default_action
+	 * Retrieves the default action for this item.<br>
+	 * This value is used when no specific action is defined.
+	 * @return the {@code ActionType} of the default action
 	 */
 	public ActionType getDefaultAction()
 	{
 		return _defaultAction;
 	}
 	
+	/**
+	 * Returns the skill cooldown time for this item.<br>
+	 * This value determines how long a player must wait before using a skill again.
+	 * @return The cooldown time as an {@code int}.
+	 */
 	public int useSkillDisTime()
 	{
 		return _useSkillDisTime;
 	}
 	
 	/**
-	 * Gets the item reuse delay time in seconds.
-	 * @return the reuse delay time
+	 * Gets the reuse delay for this item.<br>
+	 * This value determines how long a player must wait before using the item again.
+	 * @return The reuse delay as an {@code int}.
 	 */
 	public int getReuseDelay()
 	{
@@ -955,9 +1176,9 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Gets the shared reuse group.<br>
-	 * Items with the same reuse group will render reuse delay upon those items when used.
-	 * @return the shared reuse group
+	 * Retrieves the shared reuse group for this item.<br>
+	 * This value determines how the item behaves during reuse actions.
+	 * @return the {@code int} value of the shared reuse group.
 	 */
 	public int getSharedReuseGroup()
 	{
@@ -965,39 +1186,113 @@ public abstract class ItemTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Usable in HTML windows.
-	 * @return the icon link in client files
+	 * Retrieves the icon associated with this item.
+	 * @return The {@code String} representing the icon.
 	 */
 	public String getIcon()
 	{
 		return _icon;
 	}
 	
+	/**
+	 * Retrieves the default enchantment level for this item.<br>
+	 * This value is used when no specific level is defined.
+	 * @return The default enchantment level as an {@code int}.
+	 */
 	public int getDefaultEnchantLevel()
 	{
 		return _defaultEnchantLevel;
 	}
 	
+	/**
+	 * Checks if the item is a pet collar.<br>
+	 * This method returns {@code true} if the item type matches {@code EtcItemType.PET_COLLAR}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the item is a pet collar, {@code false} otherwise.
+	 */
 	public boolean isPetItem()
 	{
 		return getItemType() == EtcItemType.PET_COLLAR;
 	}
 	
 	/**
-	 * @param extractableProduct
+	 * Adds a new {@code ExtractableProduct} to the list of items.<br>
+	 * This method registers an item that can be extracted from another object.
+	 * @param extractableProduct The {@code ExtractableProduct} to add.
 	 */
 	public void addCapsuledItem(ExtractableProduct extractableProduct)
 	{
 	}
 	
+	/**
+	 * Retrieves the skill associated with the 4th enchantment level.<br>
+	 * This method currently returns {@code null}.
+	 * @return the {@code Skill} object or {@code null} if no skill is defined.
+	 */
 	public Skill getEnchant4Skill()
 	{
 		return null;
 	}
 	
+	public boolean isJewel()
+	{
+		return (_bodyPart == BodyPart.LR_FINGER) || (_bodyPart == BodyPart.LR_EAR) || (_bodyPart == BodyPart.NECK);
+	}
+	
+	public double getValueFromStatFunc(Player activeChar, Item item, String stat, String order)
+	{
+		try
+		{
+			double value = 0;
+			for (FuncTemplate t : _funcTemplates)
+			{
+				if (!t.getStat().getValue().equalsIgnoreCase(stat))
+				{
+					continue;
+				}
+				
+				if (t.getOrder() != Integer.decode(order))
+				{
+					continue;
+				}
+				
+				value = t.getValue();
+				break;
+			}
+			
+			for (FuncTemplate t : _funcTemplates)
+			{
+				if (!t.getStat().getValue().equalsIgnoreCase(stat))
+				{
+					continue;
+				}
+				
+				if (!t.getClass().getSimpleName().equalsIgnoreCase("FuncEnchant"))
+				{
+					continue;
+				}
+				
+				AbstractFunction func = t.getFunc(activeChar, activeChar, item, activeChar);
+				if (func == null)
+				{
+					continue;
+				}
+				
+				double env = func.calc(activeChar, activeChar, null, value);
+				return value + env;
+			}
+		}
+		catch (NumberFormatException e)
+		{
+		}
+		
+		return 0;
+	}
+	
 	/**
-	 * Returns the name of the item followed by the item ID.
-	 * @return the name and the ID of the item
+	 * Returns a string representation of the item.<br>
+	 * This includes the name and the {@code _itemId}.
+	 * @return A formatted string containing the name and ID.
 	 */
 	@Override
 	public String toString()

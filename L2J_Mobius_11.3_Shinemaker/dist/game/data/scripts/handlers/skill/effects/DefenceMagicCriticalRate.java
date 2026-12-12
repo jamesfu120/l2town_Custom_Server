@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of increasing or decreasing a character's magic critical rate.<br>
+ * It modifies the {@code Stat} associated with magic critical hits during skill execution.
  * @author Sdw
  */
 public class DefenceMagicCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code DefenceMagicCriticalRate}.<br>
+	 * This effect modifies the magic critical rate for defense.<br>
+	 * It uses the provided statistics to initialize the values.
+	 * @param params The {@code StatSet} containing the initial values.
+	 */
 	public DefenceMagicCriticalRate(StatSet params)
 	{
 		super(params, Stat.DEFENCE_MAGIC_CRITICAL_RATE, Stat.DEFENCE_MAGIC_CRITICAL_RATE_ADD);

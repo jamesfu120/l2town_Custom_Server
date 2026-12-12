@@ -38,8 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExCubeGameRemovePlayer;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * This class manage the player add/remove, team change and event arena status,<br>
- * as the clearance of the participants list or liberate the arena.
+ * Manages player additions, removals, and team changes for specific game events.<br>
+ * It handles the status of event arenas by clearing participant lists or liberating the arena.
  * @author BiggBoss
  */
 public class HandysBlockCheckerManager
@@ -57,9 +57,10 @@ public class HandysBlockCheckerManager
 	protected static Set<Integer> _registrationPenalty = Collections.synchronizedSet(new HashSet<>());
 	
 	/**
-	 * Return the number of event-start votes for the specified arena id
-	 * @param arenaId
-	 * @return int (number of votes)
+	 * Retrieves the current number of votes for a specific arena.<br>
+	 * This method is thread-safe and uses {@code arenaId} to look up the value.
+	 * @param arenaId The unique identifier of the arena.
+	 * @return The total number of votes as an {@code int}.
 	 */
 	public synchronized int getArenaVotes(int arenaId)
 	{
@@ -67,8 +68,10 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Add a new vote to start the event for the specified arena id
-	 * @param arena
+	 * Increases the vote count for a specific arena.<br>
+	 * This method checks if enough votes have been gathered to start the event.<br>
+	 * If the requirements are met, it triggers the start of the event.
+	 * @param arena The unique identifier for the arena.
 	 */
 	public synchronized void increaseArenaVotes(int arena)
 	{
@@ -96,14 +99,20 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Will clear the votes queue (of event start) for the specified arena id
-	 * @param arena
+	 * Resets the vote count for a specific arena.<br>
+	 * This method sets the votes for the given {@code arena} to {@code 0}.
+	 * @param arena The unique identifier of the arena to clear.
 	 */
 	public synchronized void clearArenaVotes(int arena)
 	{
 		_arenaVotes.put(arena, 0);
 	}
 	
+	/**
+	 * Initializes the default values for arena statuses and votes.<br>
+	 * Sets all four arenas to a status of {@code false}.<br>
+	 * Sets all initial vote counts to {@code 0}.
+	 */
 	protected HandysBlockCheckerManager()
 	{
 		// Initialize arena status
@@ -120,9 +129,10 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Returns the players holder
-	 * @param arena
-	 * @return ArenaParticipantsHolder
+	 * Retrieves the participant holder for a specific arena.<br>
+	 * This method returns the {@code ArenaParticipantsHolder} associated with the provided index.
+	 * @param arena The unique identifier of the arena.
+	 * @return The {@code ArenaParticipantsHolder} for the specified arena.
 	 */
 	public ArenaParticipantsHolder getHolder(int arena)
 	{
@@ -130,7 +140,9 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Initializes the participants holder
+	 * Initializes the internal array of participants holders.<br>
+	 * This method creates a new {@code ArenaParticipantsHolder} for each arena index.<br>
+	 * It ensures that all four arenas have valid holder objects ready for use.
 	 */
 	public void startUpParticipantsQueue()
 	{
@@ -141,10 +153,13 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Add the player to the specified arena (through the specified arena manager) and send the needed server -> client packets
-	 * @param player
-	 * @param arenaId
-	 * @return
+	 * Adds a {@code Player} to a specific arena.<br>
+	 * This method checks if the player is eligible to join based on several conditions.<br>
+	 * It validates that the player is not already registered, does not have a cursed weapon, and is not in another event.<br>
+	 * If successful, it assigns the player to the team with fewer members.
+	 * @param player The {@code Player} instance to add to the arena.
+	 * @param arenaId The unique identifier for the target arena.
+	 * @return {@code true} if the player was successfully added; {@code false} otherwise.
 	 */
 	public boolean addPlayerToArena(Player player, int arenaId)
 	{
@@ -216,10 +231,13 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Will remove the specified player from the specified team and arena and will send the needed packet to all his team mates / enemy team mates
-	 * @param player
-	 * @param arenaId
-	 * @param team
+	 * Removes a {@code Player} from a specific arena and team.<br>
+	 * This method also broadcasts the removal to other players on the same team.<br>
+	 * If a team becomes empty after removal, the event ends abnormally.<br>
+	 * A registration penalty is applied to the removed player.
+	 * @param player The {@code Player} to be removed from the arena.
+	 * @param arenaId The unique identifier of the arena.
+	 * @param team The team index of the player being removed.
 	 */
 	public void removePlayer(Player player, int arenaId, int team)
 	{
@@ -237,15 +255,19 @@ public class HandysBlockCheckerManager
 				holder.getEvent().endEventAbnormally();
 			}
 			
-			_registrationPenalty.add(player.getObjectId());
-			schedulePenaltyRemoval(player.getObjectId());
+			final int objectId = player.getObjectId();
+			_registrationPenalty.add(objectId);
+			schedulePenaltyRemoval(objectId);
 		}
 	}
 	
 	/**
-	 * Will change the player from one team to other (if possible) and will send the needed packets
-	 * @param player
-	 * @param arena
+	 * Switches a {@code Player} to the opposite team in a specific arena.<br>
+	 * This method checks if the target team has space before moving the player.<br>
+	 * If the team is full, it sends a message to the {@code Player}.<br>
+	 * It updates the participant holder and broadcasts the change to the team.
+	 * @param player The {@code Player} who will change teams.
+	 * @param arena The ID of the arena where the change occurs.
 	 */
 	public void changePlayerToTeam(Player player, int arena)
 	{
@@ -281,8 +303,9 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Will erase all participants from the specified holder
-	 * @param arenaId
+	 * Clears all participants from a specific arena queue.<br>
+	 * This method resets the player list for the given {@code arenaId}.
+	 * @param arenaId The unique identifier of the arena to clear.
 	 */
 	public synchronized void clearPaticipantQueueByArenaId(int arenaId)
 	{
@@ -290,9 +313,11 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Returns true if arena is holding an event at this momment
-	 * @param arenaId
-	 * @return boolean
+	 * Checks if a specific arena is currently active.<br>
+	 * It returns {@code true} if the arena is in use and {@code false} otherwise.<br>
+	 * This method also validates that the {@code arenaId} is within the allowed range.
+	 * @param arenaId The unique identifier of the arena to check.
+	 * @return {@code true} if the arena is being used, {@code false} if it is free or invalid.
 	 */
 	public boolean arenaIsBeingUsed(int arenaId)
 	{
@@ -305,8 +330,9 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Set the specified arena as being used
-	 * @param arenaId
+	 * Sets the status of a specific arena to being used.<br>
+	 * This updates the internal state for the given {@code arenaId}.
+	 * @param arenaId The unique identifier of the arena.
 	 */
 	public void setArenaBeingUsed(int arenaId)
 	{
@@ -314,8 +340,9 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Set as free the specified arena for future events
-	 * @param arenaId
+	 * Marks a specific arena as available for use.<br>
+	 * This method updates the status of the arena to {@code false}.
+	 * @param arenaId The unique identifier of the arena to free.
 	 */
 	public void setArenaFree(int arenaId)
 	{
@@ -323,8 +350,11 @@ public class HandysBlockCheckerManager
 	}
 	
 	/**
-	 * Called when played logs out while participating in Block Checker Event
-	 * @param player
+	 * Handles the cleanup logic when a {@code Player} disconnects.<br>
+	 * It removes the player from their current arena and team.<br>
+	 * If the player was in a team, it clears their effects and items.<br>
+	 * Finally, it resets their zone status and teleports them back to a safe location.
+	 * @param player The {@code Player} who is disconnecting.
 	 */
 	public void onDisconnect(Player player)
 	{
@@ -359,19 +389,30 @@ public class HandysBlockCheckerManager
 		}
 	}
 	
+	/**
+	 * Removes a specific penalty from the registration list.<br>
+	 * This method clears the entry associated with the provided {@code objectId}.
+	 * @param objectId The unique identifier of the object to remove.
+	 */
 	public void removePenalty(int objectId)
 	{
 		_registrationPenalty.remove(objectId);
 	}
 	
+	/**
+	 * Schedules the removal of a registration penalty for a specific object.<br>
+	 * This method waits for 10000 milliseconds before calling {@code removePenalty}.
+	 * @param objectId The unique identifier of the object to be processed.
+	 */
 	private void schedulePenaltyRemoval(int objectId)
 	{
 		ThreadPool.schedule(() -> removePenalty(objectId), 10000);
 	}
 	
 	/**
-	 * Gets the single instance of {@code HandysBlockCheckerManager}.
-	 * @return single instance of {@code HandysBlockCheckerManager}
+	 * Retrieves the singleton instance of the {@code HandysBlockCheckerManager}.<br>
+	 * This provides a global access point to manage arena participants and statuses.
+	 * @return The active instance of {@code HandysBlockCheckerManager}.
 	 */
 	public static HandysBlockCheckerManager getInstance()
 	{

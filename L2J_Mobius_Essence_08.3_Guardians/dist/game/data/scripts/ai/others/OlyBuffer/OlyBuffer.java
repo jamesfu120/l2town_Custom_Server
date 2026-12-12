@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
- * Olympiad Buffer AI.
+ * This class handles the artificial intelligence for an Olympiad buffer.<br>
+ * It manages how the NPC provides buffs to players during competition events.
  * @author St3eT, Mobius
  */
 public class OlyBuffer extends Script
@@ -40,17 +41,21 @@ public class OlyBuffer extends Script
 	// Skills
 	private static final SkillHolder[] ALLOWED_BUFFS =
 	{
-		new SkillHolder(1086, 1), // Haste - Atk. Spd. +15%.
-		new SkillHolder(1085, 1), // Acumen - Casting Spd. +15%
-		new SkillHolder(1204, 1), // Wind Walk - Speed +20.
-		new SkillHolder(1068, 1), // Might - P. Atk. +8%.
-		new SkillHolder(1040, 1), // Shield - P. Def. +8%.
-		new SkillHolder(1036, 1), // Magic Barrier - M. Def. +23%.
-		new SkillHolder(1045, 1), // Blessed Body - Max HP +10%.
-		new SkillHolder(1048, 1), // Blessed Soul - Max MP +10%.
-		new SkillHolder(1062, 1), // Berserker Spirit - P. Def. -5%, M. Def. -10%, P. Evasion -2, P. Atk. +5%, M. Atk. +10%, Atk. Spd. +5%, Casting Spd. +5% and Speed +5.
+		new SkillHolder(1086, 2), // Haste - Atk. Spd. +33%.
+		new SkillHolder(1085, 3), // Acumen - Casting Spd. +30%.
+		new SkillHolder(1204, 2), // Wind Walk - Speed +33.
+		new SkillHolder(1068, 3), // Might - P. Atk. +230.
+		new SkillHolder(1040, 3), // Shield - P. Def. +300.
+		new SkillHolder(1036, 2), // Magic Barrier - M. Def. +350.
+		new SkillHolder(1045, 4), // Blessed Body - Max HP +25%.
+		new SkillHolder(1048, 4), // Blessed Soul - Max MP +25%.
+		new SkillHolder(1062, 2), // Berserker Spirit - Max HP -15%, Max MP -15%, P. Atk. +10%, M. Atk. +20%, Atk. Spd. +8%, Casting Spd. +8% and Speed +8.
 	};
 	
+	/**
+	 * Private constructor for the {@code OlyBuffer} class.<br>
+	 * This constructor initializes the script and registers necessary NPCs if Olympiad is enabled.
+	 */
 	private OlyBuffer()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -61,6 +66,13 @@ public class OlyBuffer extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction when a player talks to an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC's script value.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -73,6 +85,15 @@ public class OlyBuffer extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific events for the Olympiad Buffer NPC.<br>
+	 * It applies different buffs based on the provided event name.<br>
+	 * The method also sets a script value and schedules the NPC to be deleted.
+	 * @param event The type of event to trigger, such as "guardian", "berserker", or "magician".
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance receiving the buffs.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -92,13 +113,31 @@ public class OlyBuffer extends Script
 			if (npc.getScriptValue() >= 5)
 			{
 				htmltext = "OlyBuffer-noMore.html";
-				getTimers().addTimer("DELETE_ME", 5000, evnt -> npc.deleteMe());
+				startScriptTimer("DELETE_ME", 5000, npc);
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DELETE_ME":
+			{
+				npc.deleteMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This is the entry point for the {@code OlyBuffer} application.<br>
+	 * It initializes a new instance of the {@code OlyBuffer} class.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new OlyBuffer();

@@ -54,6 +54,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="1" max="3" chance="100" /> <!-- Enhanced Sayha's Blessing -->
 		</capsuled_items>
@@ -68,6 +69,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40059" level="1" /> <!-- Sayha's Benefaction -->
 		</skills>
@@ -81,6 +83,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93005" name="Accessory: B-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.accessory_group" />
@@ -91,6 +94,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93006" name="Accessory: C-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.accessory_group" />
@@ -101,6 +105,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93007" name="Armor: A-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.armor_group" />
@@ -111,6 +116,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93008" name="Armor: B-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.armor_group" />
@@ -121,6 +127,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93009" name="Armor: C-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.armor_group" />
@@ -131,6 +138,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93010" name="Weapon: A-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.weapon_group" />
@@ -141,6 +149,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93011" name="Weapon: B-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.weapon_group" />
@@ -151,6 +160,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93012" name="Weapon: C-grade" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="icon.weapon_group" />
@@ -161,6 +171,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93013" name="Queen Ant Doll Lv. 1" additionalName="7-day" type="EtcItem">
 		<!-- <Queen Ant Doll's Spell Lv. 1>. P. Atk. +8%. P. Critical Damage +8%. Max HP +12%. 7-day. Boosts abilities with the Queen Ant Doll's Spell when stored in the inventory. -->
@@ -263,6 +274,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93016" min="1" max="1" chance="100" /> <!-- Queen Ant Doll Lv. 2 - 7-day -->
 		</capsuled_items>
@@ -278,6 +290,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93017" min="1" max="1" chance="100" /> <!-- Baium Doll Lv. 2 - 7-day -->
 		</capsuled_items>
@@ -293,6 +306,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93018" min="1" max="1" chance="100" /> <!-- Orfen Doll Lv. 2 - 7-day -->
 		</capsuled_items>
@@ -308,6 +322,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93013" min="1" max="1" chance="100" /> <!-- Queen Ant Doll Lv. 1 - 7-day -->
 		</capsuled_items>
@@ -323,6 +338,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93014" min="1" max="1" chance="100" /> <!-- Baium Doll Lv. 1 - 7-day -->
 		</capsuled_items>
@@ -338,6 +354,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93015" min="1" max="1" chance="100" /> <!-- Orfen Doll Lv. 1 - 7-day -->
 		</capsuled_items>
@@ -355,6 +372,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92930" min="1" max="1" chance="4.5454545" /> <!-- Tallum Blade -->
 			<item id="92931" min="1" max="1" chance="4.5454545" /> <!-- Dragon Slayer -->
@@ -393,6 +411,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="5287" min="1" max="1" chance="3.44" /> <!-- Sealed Dark Crystal Breastplate -->
 			<item id="5288" min="1" max="1" chance="3.44" /> <!-- Sealed Dark Crystal Gaiters -->
@@ -438,6 +457,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92996" min="1" max="1" chance="19.9994" /> <!-- Old Material -->
 			<item id="92997" min="1" max="1" chance="19.9994" /> <!-- Unknown Material -->
@@ -1249,6 +1269,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40095" level="1" /> <!-- Spellbook: Summon Winner's Glory -->
 		</skills>
@@ -1263,6 +1284,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40096" level="1" /> <!-- Spellbook: Summon White Wings -->
 		</skills>
@@ -1277,6 +1299,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40097" level="1" /> <!-- Spellbook: Summon Silver Saint -->
 		</skills>
@@ -1307,6 +1330,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40093" level="1" /> <!-- Inventory Expansion Ticket of Glory -->
 		</skills>
@@ -1321,6 +1345,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40094" level="1" /> <!-- Weight Limit Expansion Ticket of Glory -->
 		</skills>
@@ -1350,6 +1375,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93067" name="Sayha's Benefaction" additionalName="Event" type="EtcItem">
 		<!-- The following effects are applied when used. <Use Effect>. Sayha's Grace Consumption -10%. - Duration: 20 minutes. -->
@@ -1361,6 +1387,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40098" level="1" /> <!-- Sayha's Benefaction -->
 		</skills>
@@ -1462,7 +1489,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="50142" level="1" /> <!-- Blue Arc - 3rd Place -->
+			<skill id="50142" level="2" /> <!-- Blue Arc - 3rd Place -->
 		</skills>
 	</item>
 	<item id="93075" name="Gloves of Silence" type="Armor">
@@ -1539,6 +1566,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3875" min="1" max="1" chance="5.884" /> <!-- Letter - A -->
 			<item id="3876" min="1" max="1" chance="5.876" /> <!-- Letter - C -->
@@ -1571,6 +1599,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91781" min="2" max="2" chance="100" /> <!-- Sayha's Buff Scroll -->
 			<item id="91780" min="2" max="2" chance="100" /> <!-- Battle Scroll -->
@@ -1598,6 +1627,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40086" level="1" /> <!-- Recharge item gauge by 1,000,000 Points -->
 		</skills>
@@ -1609,6 +1639,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93082" name="Stone of Purity" additionalName="Event" type="EtcItem">
 		<!-- Stone containing great energy. Fills 1 crafting point when recharged. -->
@@ -1620,12 +1651,13 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93083" name="Tree Sigil" type="Armor">
 		<set name="icon" val="icon.arcana_sigil_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="920" />
@@ -1639,7 +1671,7 @@
 		<set name="icon" val="icon.weapon_pricklelotus_i01" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
@@ -1655,7 +1687,7 @@
 		<set name="icon" val="icon.belleface_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="LEATHER" />
@@ -1671,7 +1703,7 @@
 		<set name="icon" val="icon.verper_sigil_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="C" />
 		<set name="material" val="LEATHER" />
@@ -1687,7 +1719,7 @@
 		<set name="icon" val="icon.airtoil_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="DAMASCUS" />
@@ -1703,7 +1735,7 @@
 		<set name="icon" val="icon.dynasty_sigil_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="DAMASCUS" />
@@ -1719,7 +1751,7 @@
 		<set name="icon" val="icon.elos_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="FINE_STEEL" />
@@ -1735,7 +1767,7 @@
 		<set name="icon" val="icon.weapon_dynaksus_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="MITHRIL" />
@@ -1751,7 +1783,7 @@
 		<set name="icon" val="icon.weapon_r110_sigil" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="CRYSTAL" />
@@ -1767,7 +1799,7 @@
 		<set name="icon" val="icon.weapon_tysandy_sigil_i01" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="CRYSTAL" />
@@ -1783,7 +1815,7 @@
 		<set name="icon" val="icon.verper_sigil_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="LEATHER" />
@@ -1799,7 +1831,7 @@
 		<set name="icon" val="icon.weapon_karyen_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="SIGIL" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="LEATHER" />
@@ -1829,6 +1861,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93097" name="Red Libra Merchants Gold Bar" additionalName="Event" type="EtcItem">
 		<!-- Gold bar issued by the Red Libra merchants in a very limited quantity. Obtain it by gambling Red Libra Coins through Wealthy Merchant Red. Item needed when exchanging sealed items for regular items through Artisan Black. -->
@@ -1837,6 +1870,7 @@
 		<set name="weight" val="2" />
 		<set name="price" val="100000000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93098" name="Battle Scroll - Event" type="EtcItem">
 		<!-- The following effects are applied when used. <Use Effect>. P. Atk. +200. M. Atk. +350. P. Def. +200. M. Def. +200. Atk. Spd. +50. Casting Spd. +50. Max HP +500. Max MP +500. Max CP +500. P. Critical Rate +30. M. Critical Rate +30. - Duration: 20 minutes. - Cooldown: 1 minute. - Effect remains at death -->
@@ -1862,5 +1896,6 @@
 		<set name="price" val="1150000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

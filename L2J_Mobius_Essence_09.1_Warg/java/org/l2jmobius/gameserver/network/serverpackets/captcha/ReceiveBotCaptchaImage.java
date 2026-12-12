@@ -26,11 +26,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to deliver a captcha image.<br>
+ * It is used as part of the anti-bot system to verify human interaction.<br>
+ * The {@code ReceiveBotCaptchaImage} class handles the transmission of the required visual data.
+ */
 public class ReceiveBotCaptchaImage extends ServerPacket
 {
 	private final Captcha _captcha;
 	private final int _time;
 	
+	/**
+	 * Sends a captcha image to the client.<br>
+	 * This packet includes the specific {@code Captcha} data.<br>
+	 * It also sets a timeout value for the user.
+	 * @param captcha The {@code Captcha} object containing the image and details.
+	 * @param time The amount of time allowed to complete the captcha.
+	 */
 	public ReceiveBotCaptchaImage(Captcha captcha, int time)
 	{
 		_captcha = captcha;

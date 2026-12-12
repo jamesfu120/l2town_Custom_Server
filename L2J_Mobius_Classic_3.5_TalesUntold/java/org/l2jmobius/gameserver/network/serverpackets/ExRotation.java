@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the rotation of an entity in the game world.<br>
+ * It is used to synchronize character or object facing directions with the client.
  * @author JIV
  */
 public class ExRotation extends ServerPacket
@@ -28,6 +30,12 @@ public class ExRotation extends ServerPacket
 	private final int _charId;
 	private final int _heading;
 	
+	/**
+	 * Creates a new {@code ExRotation} packet.<br>
+	 * This packet is used to update the rotation of a character.
+	 * @param charId The unique identifier for the character.
+	 * @param heading The direction in which the character is facing.
+	 */
 	public ExRotation(int charId, int heading)
 	{
 		_charId = charId;

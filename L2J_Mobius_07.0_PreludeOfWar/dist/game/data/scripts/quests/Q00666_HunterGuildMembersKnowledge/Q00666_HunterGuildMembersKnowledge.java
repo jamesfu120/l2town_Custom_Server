@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Knowledgeable Hunter Guild Member (666)
+ * Knowledgeable Hunter Guild Member (666) Updated for version Fafurion and below Edoo
  * @URL https://l2wiki.com/Knowledgeable_Hunter_Guild_Member
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00666_HunterGuildMembersKnowledge extends Quest
 {
@@ -41,52 +41,25 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 	private static final int COLIN = 30703;
 	
 	// BOSS
+	// @formatter:off
 	private static final int[] BOSES =
-	{
-		3473, // Omega Golem
-		3477, // Reinforced Super Kat the Cat
-		3479, // Darkened Super Feline Queen
-		3481, // Control-crazed Mew the Cat
-		25876, // Maliss
-		25877, // Isadora
-		25886, // Houpon the Warden Overseer
-		25887, // Crook the Mad
-		25902, // Gigantic Golem (96 lvl)
-		25922, // Nerva Chief Turakan
-		25929, // Tegaffe
-		25931, // Theor
-		25933, // Garden Patrol Captain
-		25937, // Spicula Negative
-		25946, // Antharas' Herald Komabor
-		25948, // Valakas' Herald Potigia
-		25949, // Lindvior's Herald Numa
-		25956, // Vengeful Eligos
-		25957, // Vengeful Agarez
-		25958, // Vengeful Lerazia
-		25959, // Vengeful Oretross
-		25960, // Vengeful Edaire
-		25961, // Vengeful Agonia
-		25982, // Varmonia
-		25983, // Varkaron
-		26001, // Amden Orc Turation
-		26005, // Nerva Orc Nergatt
-		26312, // Lithra
-		26347, // Summoned Harpas
-		26348, // Summoned Garp
-		26349, // Summoned Moricks
-		26431, // Avenger Alusion
-		26432, // Avenger Graff
-		26433, // Demon Venoma
-		26434, // Fiend Sarboth
-		26435, // Watcher Tristan
-		26436, // Watcher Setheth
-		26437, // Berserker Zetahl
-		26438, // Berserker Tabris
-		26439, // Ferocious Valac
-		26440, // Arrogant Lebruum
-		29163, // Tiat (attack type)
-		29374, // Cyrax
+	{ // BOSS LVL 86-97
+		25932, 25875, 25879, 26077, 26078,
+		26079, 26080, 26081, 26082, 26011,
+		26012, 26013, 26014, 26015, 26016,
+		25944, 3477, 25696, 25697, 25698,
+		26000, 26001, 26002, 26003, 26004,
+		26005, 3479, 25933, 26055, 26056,
+		26057, 26058, 26059, 26060, 25989,
+		25990, 25991, 25992, 25993, 25994,
+		25943, 26066, 26067, 26068, 26069,
+		26070, 26071, 3481, 25937, 25902,
+		3473, 25886, 25887, 25888, 25978,
+		25979, 25980, 25981, 25982, 25983,
+		25967, 25968, 25969, 25970, 25971,
+		25972
 	};
+	// @formatter:on
 	
 	// Misc
 	private static final int MIN_LEVEL = 85;
@@ -124,6 +97,11 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 			case "30703-04.htm":
 			case "34267-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -131,8 +109,13 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 			case "30703-07.html":
 			case "34267-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addFactionPoints(player, Faction.HUNTERS_GUILD, 150);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -186,7 +169,7 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					break;
 				}
 				

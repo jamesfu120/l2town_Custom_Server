@@ -1,246 +1,896 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="schuttgart16_2214_01_n">
+		<territories>
+			<territory name="schuttgart16_2214_01_n" minZ="-3509" maxZ="-2909">
+				<node x="72163" y="-129099" />
+				<node x="72200" y="-128690" />
+				<node x="71550" y="-128840" />
+				<node x="70954" y="-129129" />
+				<node x="71326" y="-129461" />
+				<node x="71909" y="-129402" />
+			</territory>
+		</territories>
+		<npc id="22691" count="1" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22692" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_01_s">
+		<territories>
+			<territory name="schuttgart16_2214_01_s" minZ="-3486" maxZ="-2886">
+				<node x="70897" y="-128711" />
+				<node x="70943" y="-129119" />
+				<node x="71526" y="-128784" />
+				<node x="72202" y="-128683" />
+				<node x="71839" y="-128254" />
+				<node x="71328" y="-128257" />
+			</territory>
+		</territories>
+		<npc id="22691" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22698" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Archer -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_02_n">
+		<territories>
+			<territory name="schuttgart16_2214_02_n" minZ="-3354" maxZ="-2754">
+				<node x="76496" y="-128540" />
+				<node x="77056" y="-128044" />
+				<node x="77180" y="-127184" />
+				<node x="76792" y="-126540" />
+				<node x="75512" y="-128380" />
+			</territory>
+		</territories>
+		<npc id="22691" count="1" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_02_s">
+		<territories>
+			<territory name="schuttgart16_2214_02_s" minZ="-3274" maxZ="-2674">
+				<node x="75056" y="-127536" />
+				<node x="75492" y="-128372" />
+				<node x="76768" y="-126528" />
+				<node x="75916" y="-126304" />
+				<node x="75164" y="-126692" />
+			</territory>
+		</territories>
+		<npc id="22691" count="1" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_03_n">
+		<territories>
+			<territory name="schuttgart16_2214_03_n" minZ="-3242" maxZ="-2642">
+				<node x="70550" y="-126682" />
+				<node x="71467" y="-126371" />
+				<node x="71799" y="-125481" />
+				<node x="69797" y="-125977" />
+			</territory>
+		</territories>
+		<npc id="22691" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22692" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_03_s">
+		<territories>
+			<territory name="schuttgart16_2214_03_s" minZ="-3242" maxZ="-2642">
+				<node x="69781" y="-125974" />
+				<node x="71808" y="-125461" />
+				<node x="71436" y="-124709" />
+				<node x="70572" y="-124477" />
+				<node x="69896" y="-125121" />
+			</territory>
+		</territories>
+		<npc id="22691" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22698" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Archer -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_04_n">
+		<territories>
+			<territory name="schuttgart16_2214_04_n" minZ="-3102" maxZ="-2502">
+				<node x="67237" y="-123405" />
+				<node x="68005" y="-123297" />
+				<node x="68520" y="-122769" />
+				<node x="68443" y="-121718" />
+				<node x="66568" y="-122945" />
+			</territory>
+		</territories>
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+	</spawn>
+	<spawn name="schuttgart16_2214_04_s">
+		<territories>
+			<territory name="schuttgart16_2214_04_s" minZ="-3102" maxZ="-2502">
+				<node x="66555" y="-122928" />
+				<node x="68435" y="-121713" />
+				<node x="67705" y="-121202" />
+				<node x="66854" y="-121362" />
+				<node x="66414" y="-122160" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22696" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+	</spawn>
+	<spawn name="schuttgart16_2214_05_n">
+		<territories>
+			<territory name="schuttgart16_2214_05_n" minZ="-3182" maxZ="-2582">
+				<node x="74350" y="-121545" />
+				<node x="72888" y="-122054" />
+				<node x="74092" y="-122942" />
+				<node x="75235" y="-122483" />
+				<node x="75900" y="-121410" />
+			</territory>
+		</territories>
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22696" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+	</spawn>
+	<spawn name="schuttgart16_2214_05_s">
+		<territories>
+			<territory name="schuttgart16_2214_05_s" minZ="-3182" maxZ="-2582">
+				<node x="72986" y="-121007" />
+				<node x="72868" y="-122042" />
+				<node x="74281" y="-121534" />
+				<node x="75911" y="-121398" />
+				<node x="75145" y="-120613" />
+				<node x="74048" y="-120182" />
+			</territory>
+		</territories>
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22696" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_06_n">
+		<territories>
+			<territory name="schuttgart16_2214_06_n" minZ="-2758" maxZ="-2158">
+				<node x="69206" y="-119762" />
+				<node x="70093" y="-120105" />
+				<node x="71008" y="-119318" />
+				<node x="71154" y="-118851" />
+				<node x="70863" y="-117843" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22696" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Shaman -->
+	</spawn>
+	<spawn name="schuttgart16_2214_06_s">
+		<territories>
+			<territory name="schuttgart16_2214_06_s" minZ="-2758" maxZ="-2158">
+				<node x="69197" y="-119756" />
+				<node x="70851" y="-117835" />
+				<node x="69438" y="-117958" />
+				<node x="68901" y="-118972" />
+			</territory>
+		</territories>
+		<npc id="22691" count="2" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc -->
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_07_n">
+		<territories>
+			<territory name="schuttgart16_2214_07_n" minZ="-2430" maxZ="-1830">
+				<node x="74535" y="-117611" />
+				<node x="75105" y="-117044" />
+				<node x="74823" y="-116307" />
+				<node x="74332" y="-116902" />
+				<node x="73950" y="-117572" />
+			</territory>
+		</territories>
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22692" count="4" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+	</spawn>
+	<spawn name="schuttgart16_2214_07_s">
+		<territories>
+			<territory name="schuttgart16_2214_07_s" minZ="-2430" maxZ="-1830">
+				<node x="74347" y="-116858" />
+				<node x="74819" y="-116304" />
+				<node x="74296" y="-116209" />
+				<node x="73741" y="-116477" />
+				<node x="73742" y="-117094" />
+				<node x="73945" y="-117559" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22695" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Healer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_08_n">
+		<territories>
+			<territory name="schuttgart16_2214_08_n" minZ="-2298" maxZ="-1698">
+				<node x="67749" y="-117307" />
+				<node x="68779" y="-117115" />
+				<node x="69321" y="-116311" />
+				<node x="68943" y="-115338" />
+				<node x="67023" y="-116766" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22694" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Ragna Orc Commander -->
+	</spawn>
+	<spawn name="schuttgart16_2214_08_s">
+		<territories>
+			<territory name="schuttgart16_2214_08_s" minZ="-2298" maxZ="-1698">
+				<node x="67009" y="-116748" />
+				<node x="68941" y="-115328" />
+				<node x="68243" y="-114868" />
+				<node x="67503" y="-114976" />
+				<node x="66927" y="-115897" />
+			</territory>
+		</territories>
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_09_n">
+		<territories>
+			<territory name="schuttgart16_2214_09_n" minZ="-1326" maxZ="-726">
+				<node x="69061" y="-107164" />
+				<node x="68839" y="-106768" />
+				<node x="67974" y="-107271" />
+				<node x="67063" y="-107817" />
+				<node x="67702" y="-108273" />
+				<node x="68665" y="-108073" />
+			</territory>
+		</territories>
+		<npc id="22692" count="3" respawnTime="35sec" respawnRandom="10sec" /> <!-- Ragna Orc Warrior -->
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22694" count="1" respawnTime="80sec" respawnRandom="20sec" /> <!-- Ragna Orc Commander -->
+	</spawn>
+	<spawn name="schuttgart16_2214_09_s">
+		<territories>
+			<territory name="schuttgart16_2214_09_s" minZ="-1326" maxZ="-726">
+				<node x="68634" y="-106361" />
+				<node x="67754" y="-106040" />
+				<node x="67104" y="-106621" />
+				<node x="66922" y="-107145" />
+				<node x="67051" y="-107803" />
+				<node x="68832" y="-106753" />
+			</territory>
+		</territories>
+		<npc id="22693" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Hero -->
+		<npc id="22697" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Ragna Orc Seer -->
+		<npc id="22699" count="1" respawnTime="40sec" respawnRandom="15sec" /> <!-- Ragna Orc Sniper -->
+	</spawn>
+	<spawn name="schuttgart16_2214_21">
+		<territories>
+			<territory name="schuttgart16_2214_21" minZ="-3686" maxZ="-3086">
+				<node x="72392" y="-130748" />
+				<node x="74528" y="-130836" />
+				<node x="73812" y="-128676" />
+				<node x="71166" y="-129881" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_22">
+		<territories>
+			<territory name="schuttgart16_2214_22" minZ="-3664" maxZ="-3064">
+				<node x="71075" y="-129853" />
+				<node x="73795" y="-128646" />
+				<node x="73389" y="-127626" />
+				<node x="70089" y="-128476" />
+				<node x="70412" y="-129242" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_23">
+		<territories>
+			<territory name="schuttgart16_2214_23" minZ="-3612" maxZ="-3012">
+				<node x="70059" y="-128459" />
+				<node x="73381" y="-127607" />
+				<node x="73273" y="-126518" />
+				<node x="69730" y="-127185" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_24">
+		<territories>
+			<territory name="schuttgart16_2214_24" minZ="-3534" maxZ="-2934">
+				<node x="69688" y="-127172" />
+				<node x="73312" y="-126428" />
+				<node x="71320" y="-123764" />
+				<node x="68800" y="-125760" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_25">
+		<territories>
+			<territory name="schuttgart16_2214_25" minZ="-3478" maxZ="-2878">
+				<node x="68748" y="-125792" />
+				<node x="71300" y="-123760" />
+				<node x="71092" y="-121800" />
+				<node x="66688" y="-124148" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_26">
+		<territories>
+			<territory name="schuttgart16_2214_26" minZ="-3494" maxZ="-2894">
+				<node x="66644" y="-124140" />
+				<node x="71116" y="-121742" />
+				<node x="71235" y="-120431" />
+				<node x="65691" y="-120474" />
+				<node x="65690" y="-123190" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_27">
+		<territories>
+			<territory name="schuttgart16_2214_27" minZ="-3154" maxZ="-2554">
+				<node x="65732" y="-120336" />
+				<node x="71252" y="-120364" />
+				<node x="71356" y="-118612" />
+				<node x="70584" y="-116812" />
+				<node x="65869" y="-118536" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_28">
+		<territories>
+			<territory name="schuttgart16_2214_28" minZ="-2582" maxZ="-1982">
+				<node x="68316" y="-117616" />
+				<node x="70500" y="-116728" />
+				<node x="68260" y="-114188" />
+				<node x="67104" y="-114472" />
+				<node x="66692" y="-117104" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_29">
+		<territories>
+			<territory name="schuttgart16_2214_29" minZ="-2622" maxZ="-2022">
+				<node x="65596" y="-114984" />
+				<node x="68252" y="-114208" />
+				<node x="67480" y="-112500" />
+				<node x="67952" y="-110900" />
+				<node x="65600" y="-111780" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_30">
+		<territories>
+			<territory name="schuttgart16_2214_30" minZ="-3606" maxZ="-3006">
+				<node x="74992" y="-130844" />
+				<node x="76136" y="-130872" />
+				<node x="76152" y="-129764" />
+				<node x="75004" y="-129180" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_31">
+		<territories>
+			<territory name="schuttgart16_2214_31" minZ="-3574" maxZ="-2974">
+				<node x="75036" y="-129200" />
+				<node x="75900" y="-129616" />
+				<node x="76448" y="-128860" />
+				<node x="74412" y="-127932" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_32">
+		<territories>
+			<territory name="schuttgart16_2214_32" minZ="-3470" maxZ="-2870">
+				<node x="76432" y="-128816" />
+				<node x="77260" y="-128596" />
+				<node x="77580" y="-127136" />
+				<node x="77084" y="-126096" />
+				<node x="74471" y="-126444" />
+				<node x="74419" y="-127926" />
+				<node x="74419" y="-127926" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_33">
+		<territories>
+			<territory name="schuttgart16_2214_33" minZ="-3474" maxZ="-2874">
+				<node x="75012" y="-124796" />
+				<node x="76504" y="-124756" />
+				<node x="77256" y="-122572" />
+				<node x="72088" y="-122396" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_34">
+		<territories>
+			<territory name="schuttgart16_2214_34" minZ="-3374" maxZ="-2774">
+				<node x="72196" y="-122328" />
+				<node x="77108" y="-122464" />
+				<node x="76580" y="-120584" />
+				<node x="72690" y="-119928" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_35">
+		<territories>
+			<territory name="schuttgart16_2214_35" minZ="-3070" maxZ="-2470">
+				<node x="73658" y="-119430" />
+				<node x="76513" y="-119830" />
+				<node x="76335" y="-118498" />
+				<node x="75987" y="-117743" />
+				<node x="72854" y="-117829" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_36">
+		<territories>
+			<territory name="schuttgart16_2214_36" minZ="-2626" maxZ="-2026">
+				<node x="72558" y="-116865" />
+				<node x="73096" y="-117765" />
+				<node x="76016" y="-117706" />
+				<node x="75336" y="-116408" />
+				<node x="73933" y="-115824" />
+				<node x="73933" y="-115824" />
+				<node x="71514" y="-116057" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_37">
+		<territories>
+			<territory name="schuttgart16_2214_37" minZ="-2394" maxZ="-1794">
+				<node x="71484" y="-116029" />
+				<node x="73928" y="-115744" />
+				<node x="72912" y="-114000" />
+				<node x="70212" y="-114856" />
+			</territory>
+		</territories>
+		<npc id="22701" count="4" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_38">
+		<territories>
+			<territory name="schuttgart16_2214_38" minZ="-1918" maxZ="-1318">
+				<node x="66080" y="-109772" />
+				<node x="68164" y="-109308" />
+				<node x="69412" y="-107596" />
+				<node x="66200" y="-108120" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_39">
+		<territories>
+			<territory name="schuttgart16_2214_39" minZ="-1262" maxZ="-662">
+				<node x="66328" y="-108032" />
+				<node x="69388" y="-107596" />
+				<node x="70108" y="-105900" />
+				<node x="66484" y="-105788" />
+			</territory>
+		</territories>
+		<npc id="22701" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_40">
+		<territories>
+			<territory name="schuttgart16_2214_40" minZ="-1222" maxZ="-622">
+				<node x="66616" y="-105804" />
+				<node x="70088" y="-105912" />
+				<node x="70660" y="-105216" />
+				<node x="67932" y="-104412" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="3" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_41">
+		<territories>
+			<territory name="schuttgart16_2214_41" minZ="-1426" maxZ="-826">
+				<node x="70176" y="-107716" />
+				<node x="71544" y="-107424" />
+				<node x="71868" y="-105552" />
+				<node x="70636" y="-105172" />
+			</territory>
+		</territories>
+		<npc id="22701" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="2" respawnTime="75sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_42">
+		<territories>
+			<territory name="schuttgart16_2214_42" minZ="-1122" maxZ="-522">
+				<node x="69552" y="-104920" />
+				<node x="71856" y="-105580" />
+				<node x="72316" y="-104112" />
+				<node x="71112" y="-103256" />
+			</territory>
+		</territories>
+		<npc id="22701" count="3" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Dre Vanul -->
+		<npc id="22702" count="1" respawnTime="45sec" respawnRandom="15sec" /> <!-- Varangka's Destroyer -->
+	</spawn>
+	<spawn name="schuttgart16_2214_61">
+		<territories>
+			<territory name="schuttgart16_2214_61" minZ="-3519" maxZ="-2919">
+				<node x="72168" y="-129117" />
+				<node x="72204" y="-128685" />
+				<node x="71840" y="-128240" />
+				<node x="71324" y="-128244" />
+				<node x="70896" y="-128712" />
+				<node x="70944" y="-129100" />
+				<node x="71348" y="-129452" />
+				<node x="71900" y="-129400" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_62">
+		<territories>
+			<territory name="schuttgart16_2214_62" minZ="-3342" maxZ="-2742">
+				<node x="77184" y="-127180" />
+				<node x="76764" y="-126524" />
+				<node x="75916" y="-126308" />
+				<node x="75176" y="-126700" />
+				<node x="75072" y="-127552" />
+				<node x="75484" y="-128376" />
+				<node x="76492" y="-128520" />
+				<node x="77052" y="-128036" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_63">
+		<territories>
+			<territory name="schuttgart16_2214_63" minZ="-3242" maxZ="-2642">
+				<node x="71464" y="-126372" />
+				<node x="71788" y="-125476" />
+				<node x="71416" y="-124724" />
+				<node x="70552" y="-124492" />
+				<node x="69876" y="-125136" />
+				<node x="69776" y="-125980" />
+				<node x="70556" y="-126688" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_64">
+		<territories>
+			<territory name="schuttgart16_2214_64" minZ="-3102" maxZ="-2502">
+				<node x="68524" y="-122780" />
+				<node x="68444" y="-121724" />
+				<node x="67708" y="-121192" />
+				<node x="66844" y="-121364" />
+				<node x="66404" y="-122176" />
+				<node x="66568" y="-122952" />
+				<node x="67232" y="-123400" />
+				<node x="68012" y="-123296" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_65">
+		<territories>
+			<territory name="schuttgart16_2214_65" minZ="-3202" maxZ="-2602">
+				<node x="75916" y="-121416" />
+				<node x="75136" y="-120628" />
+				<node x="74040" y="-120200" />
+				<node x="72960" y="-121040" />
+				<node x="72864" y="-122056" />
+				<node x="74087" y="-122960" />
+				<node x="75231" y="-122500" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_66">
+		<territories>
+			<territory name="schuttgart16_2214_66" minZ="-2758" maxZ="-2158">
+				<node x="69187" y="-119774" />
+				<node x="70093" y="-120120" />
+				<node x="71017" y="-119331" />
+				<node x="71171" y="-118853" />
+				<node x="70857" y="-117824" />
+				<node x="69432" y="-117941" />
+				<node x="68884" y="-118969" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_67">
+		<territories>
+			<territory name="schuttgart16_2214_67" minZ="-2466" maxZ="-1866">
+				<node x="75116" y="-117044" />
+				<node x="74824" y="-116300" />
+				<node x="74292" y="-116200" />
+				<node x="73732" y="-116476" />
+				<node x="73736" y="-117096" />
+				<node x="73952" y="-117580" />
+				<node x="74524" y="-117616" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_68">
+		<territories>
+			<territory name="schuttgart16_2214_68" minZ="-2298" maxZ="-1698">
+				<node x="69332" y="-116324" />
+				<node x="68952" y="-115328" />
+				<node x="68240" y="-114852" />
+				<node x="67500" y="-114968" />
+				<node x="66908" y="-115888" />
+				<node x="67004" y="-116766" />
+				<node x="67740" y="-117315" />
+				<node x="68774" y="-117127" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
+	<spawn name="schuttgart16_2214_69">
+		<territories>
+			<territory name="schuttgart16_2214_69" minZ="-1302" maxZ="-702">
+				<node x="68656" y="-108107" />
+				<node x="69063" y="-107170" />
+				<node x="68628" y="-106337" />
+				<node x="67744" y="-106032" />
+				<node x="67090" y="-106616" />
+				<node x="66910" y="-107145" />
+				<node x="67038" y="-107810" />
+				<node x="67700" y="-108282" />
+			</territory>
+		</territories>
+		<npc id="18807" count="1" respawnTime="900sec" respawnRandom="300sec" /> <!-- Frightened Ragna Orc -->
+	</spawn>
 	<spawn name="22_14">
-		<npc id="18807" x="67323" y="-122742" z="-2910" heading="54473" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="68153" y="-116151" z="-2171" heading="58946" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="68224" y="-106385" z="-1152" heading="62331" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="70594" y="-118980" z="-2256" heading="0" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="71255" y="-128949" z="-3360" heading="25665" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="71437" y="-125183" z="-3016" heading="28831" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="74404" y="-116870" z="-2218" heading="32999" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="75030" y="-121053" z="-3024" heading="3449" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="18807" x="76298" y="-126681" z="-3149" heading="3319" respawnDelay="60" /> <!-- Frightened Ragna Orc -->
-		<npc id="22691" x="69156" y="-119348" z="-2527" heading="62044" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="69347" y="-119098" z="-2527" heading="52762" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="70566" y="-125979" z="-3016" heading="64586" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71001" y="-125576" z="-3016" heading="47448" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71035" y="-125020" z="-3016" heading="53724" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71063" y="-126284" z="-3016" heading="36811" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71178" y="-125827" z="-3014" heading="56795" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71575" y="-129300" z="-3360" heading="36144" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71723" y="-128460" z="-3366" heading="48978" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="71982" y="-128509" z="-3368" heading="64107" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="75839" y="-126741" z="-3144" heading="8423" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22691" x="76010" y="-128396" z="-3160" heading="53750" respawnDelay="60" /> <!-- Ragna Orc -->
-		<npc id="22692" x="67121" y="-121552" z="-2912" heading="0" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="67528" y="-115892" z="-2168" heading="3225" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="67563" y="-117049" z="-2168" heading="14767" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="67746" y="-122473" z="-2912" heading="43557" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68078" y="-107435" z="-1160" heading="45947" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68124" y="-122386" z="-2912" heading="29274" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68308" y="-122245" z="-2912" heading="891" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68355" y="-107889" z="-1160" heading="26426" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68368" y="-116812" z="-2168" heading="61033" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="68860" y="-116811" z="-2168" heading="40437" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="69165" y="-119542" z="-2528" heading="45397" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="70078" y="-119483" z="-2528" heading="36331" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="70145" y="-119549" z="-2528" heading="60475" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="73758" y="-122488" z="-3024" heading="64544" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74114" y="-122697" z="-3024" heading="38375" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74273" y="-116760" z="-2216" heading="45778" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74332" y="-116705" z="-2216" heading="42109" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74394" y="-116396" z="-2216" heading="63811" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="74509" y="-121982" z="-3024" heading="54759" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="75520" y="-127601" z="-3144" heading="5208" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22692" x="75883" y="-126956" z="-3144" heading="21073" respawnDelay="60" /> <!-- Ragna Orc Warrior -->
-		<npc id="22693" x="67035" y="-122749" z="-2912" heading="16561" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="67461" y="-106654" z="-1160" heading="13457" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="67849" y="-107977" z="-1160" heading="51291" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="67874" y="-117107" z="-2168" heading="58165" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="68064" y="-115713" z="-2171" heading="46380" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="68313" y="-107154" z="-1160" heading="30834" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="70388" y="-118995" z="-2526" heading="31800" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="71016" y="-129157" z="-3360" heading="0" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="74793" y="-121547" z="-3024" heading="2152" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22693" x="74848" y="-116551" z="-2216" heading="15167" respawnDelay="60" /> <!-- Ragna Orc Hero -->
-		<npc id="22694" x="67804" y="-107724" z="-1160" heading="57484" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="67960" y="-116677" z="-2171" heading="63585" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="68348" y="-107022" z="-1160" heading="3742" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74045" y="-122301" z="-3027" heading="44315" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74120" y="-116594" z="-2218" heading="57104" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74497" y="-121033" z="-3027" heading="42878" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="74582" y="-117195" z="-2218" heading="20476" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="75867" y="-127647" z="-3149" heading="12160" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22694" x="76085" y="-126794" z="-3149" heading="53796" respawnDelay="60" /> <!-- Ragna Orc Commander -->
-		<npc id="22695" x="67139" y="-122627" z="-2910" heading="29990" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67407" y="-121588" z="-2912" heading="28339" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67589" y="-106492" z="-1160" heading="612" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67743" y="-107933" z="-1168" heading="0" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67768" y="-117000" z="-2168" heading="62807" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="67964" y="-116916" z="-2168" heading="17922" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="68015" y="-116050" z="-2171" heading="5546" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="68107" y="-107494" z="-1160" heading="42156" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="69287" y="-119393" z="-2528" heading="8459" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="70249" y="-119145" z="-2526" heading="5753" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="71122" y="-129050" z="-3360" heading="29000" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74201" y="-116888" z="-2218" heading="54058" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74322" y="-121069" z="-3026" heading="49700" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74698" y="-121733" z="-3027" heading="49151" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="74741" y="-116656" z="-2216" heading="15162" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22695" x="75459" y="-127340" z="-3144" heading="21051" respawnDelay="60" /> <!-- Ragna Orc Healer -->
-		<npc id="22696" x="67278" y="-121580" z="-2912" heading="49552" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="67316" y="-122225" z="-2912" heading="41142" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="67546" y="-122061" z="-2912" heading="28099" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="68200" y="-107114" z="-1160" heading="33042" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="69496" y="-119222" z="-2527" heading="53923" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="70398" y="-118921" z="-2526" heading="35402" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="70697" y="-125799" z="-3014" heading="15616" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="73075" y="-121599" z="-3024" heading="4439" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="73890" y="-122129" z="-3024" heading="4030" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="74247" y="-121142" z="-3027" heading="21106" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22696" x="74996" y="-121744" z="-3026" heading="31354" respawnDelay="60" /> <!-- Ragna Orc Shaman -->
-		<npc id="22697" x="67826" y="-116840" z="-2168" heading="7300" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="67954" y="-115849" z="-2171" heading="51061" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="68165" y="-107037" z="-1160" heading="37746" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="70580" y="-125684" z="-3014" heading="5875" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="74492" y="-121271" z="-3027" heading="35958" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22697" x="75922" y="-127930" z="-3144" heading="60948" respawnDelay="60" /> <!-- Ragna Orc Seer -->
-		<npc id="22698" x="70592" y="-125395" z="-3014" heading="37504" respawnDelay="60" /> <!-- Ragna Orc Archer -->
-		<npc id="22698" x="70780" y="-125652" z="-3014" heading="63221" respawnDelay="60" /> <!-- Ragna Orc Archer -->
-		<npc id="22698" x="71352" y="-128775" z="-3360" heading="0" respawnDelay="60" /> <!-- Ragna Orc Archer -->
-		<npc id="22699" x="67435" y="-116065" z="-2168" heading="19806" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="67710" y="-107534" z="-1160" heading="21576" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="67758" y="-106552" z="-1160" heading="3742" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="68053" y="-116806" z="-2171" heading="62890" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="68161" y="-115826" z="-2171" heading="40356" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74164" y="-121322" z="-3027" heading="2410" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74249" y="-116997" z="-2218" heading="9936" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74251" y="-116447" z="-2218" heading="30212" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74412" y="-121543" z="-3027" heading="23140" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="74871" y="-116894" z="-2218" heading="3014" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="76059" y="-126583" z="-3144" heading="16489" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22699" x="76390" y="-127366" z="-3144" heading="50582" respawnDelay="60" /> <!-- Ragna Orc Sniper -->
-		<npc id="22701" x="65909" y="-112284" z="-2048" heading="42615" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="66782" y="-108604" z="-1224" heading="44757" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="66841" y="-111632" z="-2312" heading="12026" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67074" y="-119890" z="-2856" heading="14716" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67099" y="-105693" z="-984" heading="37454" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67337" y="-108159" z="-1168" heading="41676" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67356" y="-113669" z="-2176" heading="38196" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67387" y="-111711" z="-2136" heading="62331" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67524" y="-108583" z="-1286" heading="49803" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67550" y="-116586" z="-2168" heading="36146" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67616" y="-120973" z="-3002" heading="14877" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="67742" y="-105002" z="-760" heading="38614" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="68595" y="-106527" z="-1160" heading="64967" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="68777" y="-116358" z="-2168" heading="347" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="68823" y="-119510" z="-2537" heading="6649" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69002" y="-116983" z="-2168" heading="46515" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69699" y="-123978" z="-3195" heading="10677" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69757" y="-116487" z="-2316" heading="60412" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69767" y="-105761" z="-1040" heading="25810" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="69875" y="-106197" z="-1000" heading="18878" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70039" y="-104503" z="-816" heading="50706" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70135" y="-104375" z="-800" heading="22654" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70190" y="-120808" z="-2991" heading="58739" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70216" y="-124542" z="-3104" heading="53653" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70405" y="-119775" z="-2579" heading="45274" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70484" y="-122302" z="-3200" heading="5753" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70528" y="-128817" z="-3384" heading="32938" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70744" y="-129643" z="-3424" heading="1796" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70867" y="-120941" z="-2987" heading="41044" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70884" y="-124361" z="-3117" heading="23002" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70916" y="-122984" z="-3200" heading="19675" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70918" y="-105505" z="-1048" heading="1620" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="70919" y="-115081" z="-1722" heading="47969" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71383" y="-124474" z="-3101" heading="7829" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71550" y="-105647" z="-1024" heading="45141" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71650" y="-125103" z="-3028" heading="4035" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71700" y="-104645" z="-976" heading="136" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71704" y="-126927" z="-3389" heading="55163" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="71994" y="-130080" z="-3390" heading="13357" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72066" y="-127975" z="-3457" heading="8191" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72132" y="-126522" z="-3360" heading="20076" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72249" y="-127397" z="-3536" heading="4680" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72363" y="-130086" z="-3400" heading="52767" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72722" y="-128295" z="-3568" heading="43275" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72802" y="-114514" z="-2024" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72897" y="-129761" z="-3552" heading="5696" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="72924" y="-129303" z="-3560" heading="21219" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73334" y="-115603" z="-2208" heading="29960" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73521" y="-115276" z="-2144" heading="40953" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73713" y="-116356" z="-2220" heading="24379" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73802" y="-123428" z="-3288" heading="58456" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73922" y="-122193" z="-3024" heading="5644" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="73924" y="-129199" z="-3542" heading="755" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="74032" y="-118554" z="-2584" heading="42629" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="74142" y="-123741" z="-3336" heading="33230" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="74413" y="-119051" z="-2660" heading="27478" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75094" y="-123763" z="-3272" heading="47519" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75202" y="-130004" z="-3256" heading="2554" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75266" y="-129261" z="-3464" heading="14517" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75282" y="-129780" z="-3288" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75363" y="-117239" z="-2368" heading="26962" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75392" y="-117917" z="-2552" heading="40945" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75514" y="-130200" z="-3144" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75598" y="-129963" z="-3168" heading="1588" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75789" y="-117668" z="-2576" heading="0" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75922" y="-128856" z="-3376" heading="59154" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75929" y="-118477" z="-2744" heading="45651" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="75955" y="-120865" z="-2950" heading="37908" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="76068" y="-122897" z="-3256" heading="35537" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="76303" y="-122031" z="-3216" heading="50562" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="76553" y="-128871" z="-3353" heading="33906" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="77016" y="-128253" z="-3232" heading="44013" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="77195" y="-128538" z="-3280" heading="408" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22701" x="77378" y="-127664" z="-3168" heading="36042" respawnDelay="60" /> <!-- Varangka's Dre Vanul -->
-		<npc id="22702" x="66349" y="-112394" z="-2024" heading="6454" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="66868" y="-112521" z="-2120" heading="2243" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="66973" y="-108050" z="-1209" heading="56046" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="67464" y="-108135" z="-1178" heading="40747" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="67825" y="-108787" z="-1290" heading="31967" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="67947" y="-108506" z="-1216" heading="35567" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="68068" y="-105458" z="-1040" heading="13000" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="68995" y="-105012" z="-1064" heading="58257" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69024" y="-125042" z="-3200" heading="53816" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69061" y="-114954" z="-2183" heading="9672" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69082" y="-118628" z="-2526" heading="53988" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69148" y="-124058" z="-3176" heading="602" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69281" y="-107230" z="-1164" heading="494" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69503" y="-105761" z="-1040" heading="64" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69524" y="-115739" z="-2204" heading="1180" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="69917" y="-119949" z="-2607" heading="53832" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="70836" y="-127821" z="-3472" heading="8916" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="71113" y="-106117" z="-1056" heading="7649" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="71282" y="-107109" z="-1072" heading="63171" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="71760" y="-104420" z="-968" heading="0" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="72238" y="-115590" z="-2112" heading="10921" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="72470" y="-129615" z="-3504" heading="25749" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="72652" y="-128568" z="-3544" heading="3829" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73066" y="-115790" z="-2240" heading="46364" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73157" y="-126385" z="-3400" heading="38972" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73213" y="-117124" z="-2432" heading="32767" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73246" y="-126682" z="-3424" heading="18692" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73284" y="-122620" z="-3072" heading="63326" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="73286" y="-120670" z="-3026" heading="57931" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="74244" y="-130199" z="-3440" heading="31173" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="74618" y="-118009" z="-2490" heading="48743" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="74981" y="-128482" z="-3416" heading="39974" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="75495" y="-128577" z="-3393" heading="37514" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="75580" y="-129746" z="-3264" heading="36887" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="75937" y="-129714" z="-3312" heading="14598" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="76065" y="-118555" z="-2792" heading="257" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="76187" y="-126978" z="-3144" heading="59356" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="22702" x="76995" y="-123191" z="-3152" heading="61584" respawnDelay="60" /> <!-- Varangka's Destroyer -->
-		<npc id="32016" x="71232" y="-113952" z="-1736" heading="47768" respawnDelay="60" /> <!-- Torrant -->
-		<npc id="32041" x="91374" y="-116884" z="-3920" heading="54750" respawnDelay="60" /> <!-- Yumi -->
-		<npc id="32042" x="90053" y="-109899" z="-3310" heading="51720" respawnDelay="60" /> <!-- Weathermaster -->
-		<npc id="32043" x="94089" y="-105802" z="-3310" heading="57040" respawnDelay="60" /> <!-- Weathermaster -->
-		<npc id="32044" x="86102" y="-105825" z="-3324" heading="53120" respawnDelay="60" /> <!-- Weathermaster -->
-		<npc id="32045" x="96313" y="-110455" z="-3340" heading="50600" respawnDelay="60" /> <!-- Doctor Chaos' Secret Bookshelf -->
-		<npc id="32046" x="90336" y="-107264" z="-3323" heading="57344" respawnDelay="60" /> <!-- Suspicious-Looking Pile of Stones -->
-		<npc id="32047" x="97014" y="-110618" z="-3293" heading="45056" respawnDelay="60" /> <!-- Wendy -->
-		<npc id="32050" x="96848" y="-111076" z="-3344" heading="36864" respawnDelay="60" /> <!-- Parts Box -->
-		<npc id="32069" x="91316" y="-116927" z="-3928" heading="55000" respawnDelay="60" /> <!-- Gutenhagen -->
-		<npc id="32655" x="71136" y="-114412" z="-1736" heading="10816" respawnDelay="60" /> <!-- Chairen -->
-		<npc id="32656" x="67540" y="-122330" z="-2912" heading="0" respawnDelay="60" />
-		<npc id="32656" x="68089" y="-107238" z="-1160" heading="0" respawnDelay="60" />
-		<npc id="32656" x="68120" y="-116111" z="-2168" heading="0" respawnDelay="60" />
-		<npc id="32656" x="70076" y="-118960" z="-2528" heading="0" respawnDelay="60" />
-		<npc id="32656" x="70821" y="-125606" z="-3016" heading="0" respawnDelay="60" />
-		<npc id="32656" x="71553" y="-128855" z="-3360" heading="16" respawnDelay="60" />
-		<npc id="32656" x="74373" y="-116917" z="-2216" heading="0" respawnDelay="60" />
-		<npc id="32656" x="74378" y="-121639" z="-3024" heading="0" respawnDelay="60" />
-		<npc id="32656" x="76154" y="-127437" z="-3144" heading="744" respawnDelay="60" />
+		<npc id="32016" x="71232" y="-113952" z="-1736" heading="47768" respawnTime="60sec" /> <!-- Torrant -->
+		<npc id="32041" x="91374" y="-116884" z="-3920" heading="54750" respawnTime="60sec" /> <!-- Yumi -->
+		<npc id="32042" x="90053" y="-109899" z="-3310" heading="51720" respawnTime="60sec" /> <!-- Weathermaster -->
+		<npc id="32043" x="94089" y="-105802" z="-3310" heading="57040" respawnTime="60sec" /> <!-- Weathermaster -->
+		<npc id="32044" x="86102" y="-105825" z="-3324" heading="53120" respawnTime="60sec" /> <!-- Weathermaster -->
+		<npc id="32045" x="96313" y="-110455" z="-3340" heading="50600" respawnTime="60sec" /> <!-- Doctor Chaos' Secret Bookshelf -->
+		<npc id="32046" x="90336" y="-107264" z="-3323" heading="57344" respawnTime="60sec" /> <!-- Suspicious-Looking Pile of Stones -->
+		<npc id="32047" x="97014" y="-110618" z="-3293" heading="45056" respawnTime="60sec" /> <!-- Wendy -->
+		<npc id="32050" x="96848" y="-111076" z="-3344" heading="36864" respawnTime="60sec" /> <!-- Parts Box -->
+		<npc id="32069" x="91316" y="-116927" z="-3928" heading="55000" respawnTime="60sec" /> <!-- Gutenhagen -->
+		<npc id="32655" x="71136" y="-114412" z="-1736" heading="10816" respawnTime="60sec" /> <!-- Chairen -->
+	</spawn>
+	<spawn name="schuttgart16_2214_01m1">
+		<parameters>
+			<param name="GroupNum" value="1" />
+			<param name="my_trr" value="22_14_camp_01" />
+			<param name="my_area" value="22_14_camp_01" />
+			<param name="Spot1_x" value="71544" />
+			<param name="Spot1_y" value="-129400" />
+			<param name="Spot1_z" value="-3376" />
+			<param name="Spot1_dir" value="16472" />
+			<param name="Spot2_x" value="70954" />
+			<param name="Spot2_y" value="-128854" />
+			<param name="Spot2_z" value="-3376" />
+			<param name="Spot2_dir" value="16" />
+			<param name="Spot3_x" value="72145" />
+			<param name="Spot3_y" value="-128847" />
+			<param name="Spot3_z" value="-3376" />
+			<param name="Spot3_dir" value="32832" />
+			<param name="Spot4_x" value="71573" />
+			<param name="Spot4_y" value="-128309" />
+			<param name="Spot4_z" value="-3376" />
+			<param name="Spot4_dir" value="49152" />
+		</parameters>
+		<npc id="32656" x="71553" y="-128855" z="-3376" heading="16" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_02m1">
+		<parameters>
+			<param name="GroupNum" value="2" />
+			<param name="my_trr" value="22_14_camp_02" />
+			<param name="my_area" value="22_14_camp_02" />
+			<param name="Spot1_x" value="76147" />
+			<param name="Spot1_y" value="-128372" />
+			<param name="Spot1_z" value="-3168" />
+			<param name="Spot1_dir" value="16152" />
+			<param name="Spot2_x" value="75211" />
+			<param name="Spot2_y" value="-127441" />
+			<param name="Spot2_z" value="-3168" />
+			<param name="Spot2_dir" value="0" />
+			<param name="Spot3_x" value="77005" />
+			<param name="Spot3_y" value="-127406" />
+			<param name="Spot3_z" value="-3168" />
+			<param name="Spot3_dir" value="32784" />
+			<param name="Spot4_x" value="75965" />
+			<param name="Spot4_y" value="-126486" />
+			<param name="Spot4_z" value="-3168" />
+			<param name="Spot4_dir" value="49120" />
+		</parameters>
+		<npc id="32656" x="76154" y="-127437" z="-3168" heading="744" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_03m1">
+		<parameters>
+			<param name="GroupNum" value="3" />
+			<param name="my_trr" value="22_14_camp_03" />
+			<param name="my_area" value="22_14_camp_03" />
+			<param name="Spot1_x" value="70972" />
+			<param name="Spot1_y" value="-126429" />
+			<param name="Spot1_z" value="-3024" />
+			<param name="Spot1_dir" value="19208" />
+			<param name="Spot2_x" value="69916" />
+			<param name="Spot2_y" value="-125838" />
+			<param name="Spot2_z" value="-3024" />
+			<param name="Spot2_dir" value="2840" />
+			<param name="Spot3_x" value="71658" />
+			<param name="Spot3_y" value="-125459" />
+			<param name="Spot3_z" value="-3024" />
+			<param name="Spot3_dir" value="35136" />
+			<param name="Spot4_x" value="70605" />
+			<param name="Spot4_y" value="-124646" />
+			<param name="Spot4_z" value="-3024" />
+			<param name="Spot4_dir" value="52104" />
+		</parameters>
+		<npc id="32656" x="70821" y="-125606" z="-3024" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_04m1">
+		<parameters>
+			<param name="GroupNum" value="4" />
+			<param name="my_trr" value="22_14_camp_04" />
+			<param name="my_area" value="22_14_camp_04" />
+			<param name="Spot1_x" value="67283" />
+			<param name="Spot1_y" value="-123237" />
+			<param name="Spot1_z" value="-2928" />
+			<param name="Spot1_dir" value="12376" />
+			<param name="Spot2_x" value="66736" />
+			<param name="Spot2_y" value="-122007" />
+			<param name="Spot2_z" value="-2928" />
+			<param name="Spot2_dir" value="60576" />
+			<param name="Spot3_x" value="67894" />
+			<param name="Spot3_y" value="-121491" />
+			<param name="Spot3_z" value="-2928" />
+			<param name="Spot3_dir" value="43872" />
+			<param name="Spot4_x" value="68383" />
+			<param name="Spot4_y" value="-122754" />
+			<param name="Spot4_z" value="-2928" />
+			<param name="Spot4_dir" value="27904" />
+		</parameters>
+		<npc id="32656" x="67540" y="-122330" z="-2928" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_05m1">
+		<parameters>
+			<param name="GroupNum" value="5" />
+			<param name="my_trr" value="22_14_camp_05" />
+			<param name="my_area" value="22_14_camp_05" />
+			<param name="Spot1_x" value="74137" />
+			<param name="Spot1_y" value="-122733" />
+			<param name="Spot1_z" value="-3040" />
+			<param name="Spot1_dir" value="13272" />
+			<param name="Spot2_x" value="73289" />
+			<param name="Spot2_y" value="-121769" />
+			<param name="Spot2_z" value="-3040" />
+			<param name="Spot2_dir" value="1024" />
+			<param name="Spot3_x" value="75530" />
+			<param name="Spot3_y" value="-121477" />
+			<param name="Spot3_z" value="-3040" />
+			<param name="Spot3_dir" value="34424" />
+			<param name="Spot4_x" value="74117" />
+			<param name="Spot4_y" value="-120459" />
+			<param name="Spot4_z" value="-3040" />
+			<param name="Spot4_dir" value="52344" />
+		</parameters>
+		<npc id="32656" x="74378" y="-121639" z="-3040" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_06m1">
+		<parameters>
+			<param name="GroupNum" value="6" />
+			<param name="my_trr" value="22_14_camp_06" />
+			<param name="my_area" value="22_14_camp_06" />
+			<param name="Spot1_x" value="69731" />
+			<param name="Spot1_y" value="-119823" />
+			<param name="Spot1_z" value="-2528" />
+			<param name="Spot1_dir" value="16656" />
+			<param name="Spot2_x" value="69080" />
+			<param name="Spot2_y" value="-118977" />
+			<param name="Spot2_z" value="-2528" />
+			<param name="Spot2_dir" value="0" />
+			<param name="Spot3_x" value="71014" />
+			<param name="Spot3_y" value="-119027" />
+			<param name="Spot3_z" value="-2528" />
+			<param name="Spot3_dir" value="31904" />
+			<param name="Spot4_x" value="70300" />
+			<param name="Spot4_y" value="-117942" />
+			<param name="Spot4_z" value="-2528" />
+			<param name="Spot4_dir" value="46208" />
+		</parameters>
+		<npc id="32656" x="70076" y="-118960" z="-2528" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_07m1">
+		<parameters>
+			<param name="GroupNum" value="7" />
+			<param name="my_trr" value="22_14_camp_07" />
+			<param name="my_area" value="22_14_camp_07" />
+			<param name="Spot1_x" value="74312" />
+			<param name="Spot1_y" value="-117583" />
+			<param name="Spot1_z" value="-2288" />
+			<param name="Spot1_dir" value="15280" />
+			<param name="Spot2_x" value="73758" />
+			<param name="Spot2_y" value="-116945" />
+			<param name="Spot2_z" value="-2288" />
+			<param name="Spot2_dir" value="0" />
+			<param name="Spot3_x" value="74475" />
+			<param name="Spot3_y" value="-116260" />
+			<param name="Spot3_z" value="-2288" />
+			<param name="Spot3_dir" value="47456" />
+			<param name="Spot4_x" value="75058" />
+			<param name="Spot4_y" value="-116966" />
+			<param name="Spot4_z" value="-2288" />
+			<param name="Spot4_dir" value="30872" />
+		</parameters>
+		<npc id="32656" x="74373" y="-116917" z="-2288" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_08m1">
+		<parameters>
+			<param name="GroupNum" value="8" />
+			<param name="my_trr" value="22_14_camp_08" />
+			<param name="my_area" value="22_14_camp_08" />
+			<param name="Spot1_x" value="68104" />
+			<param name="Spot1_y" value="-117192" />
+			<param name="Spot1_z" value="-2176" />
+			<param name="Spot1_dir" value="15888" />
+			<param name="Spot2_x" value="69140" />
+			<param name="Spot2_y" value="-116464" />
+			<param name="Spot2_z" value="-2176" />
+			<param name="Spot2_dir" value="28952" />
+			<param name="Spot3_x" value="67311" />
+			<param name="Spot3_y" value="-116374" />
+			<param name="Spot3_z" value="-2152" />
+			<param name="Spot3_dir" value="1280" />
+			<param name="Spot4_x" value="68333" />
+			<param name="Spot4_y" value="-115015" />
+			<param name="Spot4_z" value="-2176" />
+			<param name="Spot4_dir" value="45136" />
+		</parameters>
+		<npc id="32656" x="68120" y="-116111" z="-2176" heading="0" /> <!-- Nest Controller -->
+	</spawn>
+	<spawn name="schuttgart16_2214_09m1">
+		<parameters>
+			<param name="GroupNum" value="9" />
+			<param name="my_trr" value="22_14_camp_09" />
+			<param name="my_area" value="22_14_camp_09" />
+			<param name="Spot1_x" value="68280" />
+			<param name="Spot1_y" value="-108129" />
+			<param name="Spot1_z" value="-1184" />
+			<param name="Spot1_dir" value="17992" />
+			<param name="Spot2_x" value="67062" />
+			<param name="Spot2_y" value="-107125" />
+			<param name="Spot2_z" value="-1184" />
+			<param name="Spot2_dir" value="64008" />
+			<param name="Spot3_x" value="67838" />
+			<param name="Spot3_y" value="-106143" />
+			<param name="Spot3_z" value="-1184" />
+			<param name="Spot3_dir" value="51232" />
+			<param name="Spot4_x" value="68893" />
+			<param name="Spot4_y" value="-106954" />
+			<param name="Spot4_z" value="-1184" />
+			<param name="Spot4_dir" value="36704" />
+		</parameters>
+		<npc id="32656" x="68089" y="-107238" z="-1184" heading="0" /> <!-- Nest Controller -->
 	</spawn>
 </list>

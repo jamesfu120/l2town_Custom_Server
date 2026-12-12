@@ -25,6 +25,7 @@ import java.util.function.Function;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Status update types identifying how a {@code Creature} state change is reported to clients.
  * @author UnAfraid, Mobius
  */
 public enum StatusUpdateType
@@ -62,17 +63,31 @@ public enum StatusUpdateType
 	private final int _clientId;
 	private final Function<Creature, Number> _valueSupplier;
 	
+	/**
+	 * Binds a network identifier to a value-supplier function for this status update type.
+	 * @param clientId network identifier for this status update
+	 * @param valueSupplier {@code Function} that reads the numeric value from a {@code Creature}
+	 */
 	StatusUpdateType(int clientId, Function<Creature, Number> valueSupplier)
 	{
 		_clientId = clientId;
 		_valueSupplier = valueSupplier;
 	}
 	
+	/**
+	 * Returns the network identifier of this status update type.
+	 * @return the {@code int} client identifier
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
+	/**
+	 * Reads the value for the given creature via the supplier function.
+	 * @param creature the {@code Creature} to read from
+	 * @return the value as a {@code long}
+	 */
 	public long getValue(Creature creature)
 	{
 		return _valueSupplier.apply(creature).longValue();

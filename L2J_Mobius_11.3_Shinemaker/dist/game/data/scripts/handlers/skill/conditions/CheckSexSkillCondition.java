@@ -23,17 +23,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be used based on the gender of the character.<br>
+ * This condition ensures that specific skills are restricted to either male or female characters.
  * @author UnAfraid
  */
 public class CheckSexSkillCondition implements ISkillCondition
 {
 	private final boolean _isFemale;
 	
+	/**
+	 * This constructor initializes the condition based on gender requirements.<br>
+	 * It checks if a specific sex is required to use the skill.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CheckSexSkillCondition(StatSet params)
 	{
 		_isFemale = params.getBoolean("isFemale");
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the gender requirements for a skill.<br>
+	 * This method verifies if the {@code caster} is a player and matches the required sex.
+	 * @param caster The entity attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the gender condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

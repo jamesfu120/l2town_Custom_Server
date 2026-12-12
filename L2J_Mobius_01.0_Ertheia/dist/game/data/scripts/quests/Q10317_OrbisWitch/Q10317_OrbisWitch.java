@@ -28,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 /**
  * Orbis' Witch (10317)
  * @URL https://l2wiki.com/Orbis%27_Witch
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10317_OrbisWitch extends Quest
 {
@@ -70,12 +70,22 @@ public class Q10317_OrbisWitch extends Quest
 			}
 			case "32946-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32892-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveAdena(player, 506760, false);
 				addExpAndSp(player, 7412805, 1779);
 				qs.exitQuest(false, true);

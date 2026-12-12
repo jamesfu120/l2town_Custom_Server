@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionAffectType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill is present within a specific list of allowed skills.<br>
+ * This condition validates whether the executed {@code Skill} matches any entry in a provided {@code List}.
  * @author Mobius
  */
 public class OpCheckSkillListSkillCondition implements ISkillCondition
@@ -38,12 +40,26 @@ public class OpCheckSkillListSkillCondition implements ISkillCondition
 	private final List<Integer> _skillIds;
 	private final SkillConditionAffectType _affectType;
 	
+	/**
+	 * Creates a new condition that checks for specific skills.<br>
+	 * This constructor initializes the required skill IDs and affect type.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpCheckSkillListSkillCondition(StatSet params)
 	{
 		_skillIds = params.getList("skillIds", Integer.class);
 		_affectType = params.getEnum("affectType", SkillConditionAffectType.class);
 	}
 	
+	/**
+	 * Checks if the skill can be used based on specific skill requirements.<br>
+	 * It verifies if either the {@code caster} or the {@code target} possesses a required skill.<br>
+	 * The check depends on the defined {@code SkillConditionAffectType}.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

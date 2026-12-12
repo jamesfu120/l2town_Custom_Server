@@ -104,6 +104,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17326" level="1" /> <!-- Small Mackerel -->
 		</skills>
@@ -115,6 +116,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17327" level="1" /> <!-- Small Blue Mackerel -->
 		</skills>
@@ -126,6 +128,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17328" level="1" /> <!-- Small Flatfish -->
 		</skills>
@@ -137,6 +140,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17329" level="1" /> <!-- Small Rockfish -->
 		</skills>
@@ -148,6 +152,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17330" level="1" /> <!-- Small Salmon -->
 		</skills>
@@ -159,6 +164,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17331" level="1" /> <!-- Small Marlin -->
 		</skills>
@@ -170,6 +176,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17332" level="1" /> <!-- Small Tuna -->
 		</skills>
@@ -181,6 +188,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17333" level="1" /> <!-- Mackerel -->
 		</skills>
@@ -192,6 +200,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17334" level="1" /> <!-- Blue Mackerel -->
 		</skills>
@@ -203,6 +212,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17335" level="1" /> <!-- Flatfish -->
 		</skills>
@@ -214,6 +224,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17336" level="1" /> <!-- Rockfish -->
 		</skills>
@@ -225,6 +236,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17337" level="1" /> <!-- Salmon -->
 		</skills>
@@ -236,6 +248,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17338" level="1" /> <!-- Marlin -->
 		</skills>
@@ -247,6 +260,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17339" level="1" /> <!-- Tuna -->
 		</skills>
@@ -258,6 +272,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17340" level="1" /> <!-- Large Mackerel -->
 		</skills>
@@ -269,6 +284,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17341" level="1" /> <!-- Large Blue Mackerel -->
 		</skills>
@@ -280,6 +296,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17342" level="1" /> <!-- Large Flatfish -->
 		</skills>
@@ -291,6 +308,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17343" level="1" /> <!-- Large Rockfish -->
 		</skills>
@@ -302,6 +320,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17344" level="1" /> <!-- Large Salmon -->
 		</skills>
@@ -313,6 +332,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17345" level="1" /> <!-- Large Marlin -->
 		</skills>
@@ -324,6 +344,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17346" level="1" /> <!-- Large Tuna -->
 		</skills>
@@ -335,6 +356,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17347" level="1" /> <!-- Small Killifish -->
 		</skills>
@@ -346,6 +368,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17348" level="1" /> <!-- Small Minnow -->
 		</skills>
@@ -357,6 +380,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17349" level="1" /> <!-- Small Mandarin Fish -->
 		</skills>
@@ -368,6 +392,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17350" level="1" /> <!-- Small Goldfish -->
 		</skills>
@@ -379,6 +404,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17351" level="1" /> <!-- Small Eel -->
 		</skills>
@@ -390,6 +416,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17352" level="1" /> <!-- Small Catfish -->
 		</skills>
@@ -401,6 +428,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17353" level="1" /> <!-- Small Carp -->
 		</skills>
@@ -412,6 +440,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17354" level="1" /> <!-- Killifish -->
 		</skills>
@@ -423,6 +452,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17355" level="1" /> <!-- Minnow -->
 		</skills>
@@ -434,6 +464,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17356" level="1" /> <!-- Mandarin Fish -->
 		</skills>
@@ -445,6 +476,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17357" level="1" /> <!-- Goldfish -->
 		</skills>
@@ -456,6 +488,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17358" level="1" /> <!-- Eel -->
 		</skills>
@@ -467,6 +500,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17359" level="1" /> <!-- Catfish -->
 		</skills>
@@ -478,6 +512,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17360" level="1" /> <!-- Carp -->
 		</skills>
@@ -489,6 +524,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17361" level="1" /> <!-- Large Killifish -->
 		</skills>
@@ -500,6 +536,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17362" level="1" /> <!-- Large Minnow -->
 		</skills>
@@ -511,6 +548,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17363" level="1" /> <!-- Large Mandarin Fish -->
 		</skills>
@@ -522,6 +560,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17364" level="1" /> <!-- Large Goldfish -->
 		</skills>
@@ -533,6 +572,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17365" level="1" /> <!-- Large Eel -->
 		</skills>
@@ -544,6 +584,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17366" level="1" /> <!-- Large Catfish -->
 		</skills>
@@ -555,6 +596,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17367" level="1" /> <!-- Large Carp -->
 		</skills>
@@ -566,6 +608,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17368" level="1" /> <!-- Whale -->
 		</skills>
@@ -578,6 +621,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38150" name="Prize-winning Bait" additionalName="Not used" type="EtcItem">
 		<!-- Prize-winning Bait that can no longer be used. Can be exchanged for adena through the Fishing Guild members. -->
@@ -587,6 +631,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38151" name="Luminous Bait" additionalName="Not used" type="EtcItem">
 		<!-- Luminous Bait that can no longer be used. Can be exchanged for adena through the Fishing Guild members. -->
@@ -596,6 +641,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38152" name="Luminous Prize-winning Bait" additionalName="Not used" type="EtcItem">
 		<!-- Luminous Prize-winning Bait that can no longer be used. Can be exchanged for adena through the Fishing Guild members. -->
@@ -605,6 +651,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38153" name="Normal Fishing Shot" additionalName="Not used" type="EtcItem">
 		<!-- A common Fishing Shot that can no longer be used. Can be exchanged for adena through the Fishing Guild members. -->
@@ -616,6 +663,7 @@
 		<set name="default_action" val="FISHINGSHOT" />
 		<set name="material" val="PAPER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38154" name="Fishing Shot" type="EtcItem">
 		<!-- Soulshot consumed by a fishing rod like general soulshots. Increases the success rate for fishing. -->
@@ -628,6 +676,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SOULSHOT" />
 		<set name="handler" val="FishShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17386" level="1" /> <!-- High-grade Fishing Shot -->
 		</skills>
@@ -641,6 +690,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="price" val="2000000" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -659,6 +709,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="price" val="15000000" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -677,6 +728,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="price" val="200000000" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -694,6 +746,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1000" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -712,12 +765,14 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38160" name="Pass to Fishing Dock (2-hour)" additionalName="Not used" type="EtcItem">
 		<!-- Pass that was used to enter the Fantasy Fishing Dock before it was opened. Now anyone can enter freely. -->
 		<set name="icon" val="icon.fishing_zone_ticket" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38161" name="Agathion Virgo Lv. 5" type="Armor">
 		<!-- A bracelet for summoning Agathion Virgo. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
@@ -832,6 +887,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38167" name="Fish Scale" additionalName="Not used" type="EtcItem">
 		<!-- Can be obtained from an extinct fish. Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -839,6 +895,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38168" name="Fish Oil" additionalName="Not used" type="EtcItem">
 		<!-- Can be obtained from an extinct fish. Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -846,6 +903,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38169" name="Fish Fin" additionalName="Not used" type="EtcItem">
 		<!-- Can be obtained from an extinct fish. Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -853,6 +911,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38170" name="Fish Jewel" additionalName="Not used" type="EtcItem">
 		<!-- Can be obtained from an extinct fish. Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -860,6 +919,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38171" name="Whale Blubber" additionalName="Not used" type="EtcItem">
 		<!-- Can be obtained from an extinct fish. Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -867,6 +927,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38172" name="Recipe: Arrow-pierced Apple (100%)" type="EtcItem">
 		<!-- For all races. A recipe for Arrow-pierced Apple. Requires Create Common Item Lv. 6. The success rate is 100%. With a certain chance, the crafted item will be upgraded with a pendant. -->
@@ -879,6 +940,7 @@
 		<set name="handler" val="Recipes" />
 		<set name="default_action" val="RECIPE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38173" name="Arrow-pierced Apple Chunk" type="EtcItem">
 		<!-- Key material for making Arrow-pierced Apple. Can be sold in any shop. -->
@@ -888,6 +950,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38174" name="Samurai Long Sword Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a one-handed sword to that of Samurai Long Sword. -->
@@ -898,6 +961,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17370" level="1" /> <!-- Appearance Stone: Samurai Long Sword -->
 		</skills>
@@ -911,6 +975,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17371" level="1" /> <!-- Appearance Stone: Apprentice's Spellbook -->
 		</skills>
@@ -925,6 +990,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17372" level="1" /> <!-- Appearance Stone: Crystal Dagger -->
 		</skills>
@@ -939,6 +1005,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17373" level="1" /> <!-- Appearance Stone: Hellblade (30-day) -->
 		</skills>
@@ -953,6 +1020,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17374" level="1" /> <!-- Appearance Stone: Butcher Blades (30-day) -->
 		</skills>
@@ -967,6 +1035,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17375" level="1" /> <!-- Appearance Stone: Tiat's Tiatenon (30-day) -->
 		</skills>
@@ -981,6 +1050,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17376" level="1" /> <!-- Appearance Stone: Aenkinel's Astaroth (30-day) -->
 		</skills>
@@ -995,6 +1065,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17377" level="1" /> <!-- Appearance Stone: Tirbing (30-day) -->
 		</skills>
@@ -1009,6 +1080,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17378" level="1" /> <!-- Appearance Stone: Mardil's Wind (30-day) -->
 		</skills>
@@ -1022,6 +1094,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17379" level="1" /> <!-- Appearance Stone: Hellblade -->
 		</skills>
@@ -1035,6 +1108,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17380" level="1" /> <!-- Appearance Stone: Butcher Blades -->
 		</skills>
@@ -1048,6 +1122,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17381" level="1" /> <!-- Appearance Stone: Tiat's Tiatenon -->
 		</skills>
@@ -1062,6 +1137,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17382" level="1" /> <!-- Appearance Stone: Aenkinel's Astaroth -->
 		</skills>
@@ -1074,6 +1150,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17383" level="1" /> <!-- Appearance Stone: Tirbing -->
 		</skills>
@@ -1088,6 +1165,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17384" level="1" /> <!-- Appearance Stone: Mardil's Wind -->
 		</skills>
@@ -1102,6 +1180,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17578" level="1" /> <!-- Appearance Stone: Blue Mackerel - One-handed Sword (30-day) -->
 		</skills>
@@ -1116,6 +1195,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17579" level="1" /> <!-- Appearance Stone: Trumpetfish - Dagger -->
 		</skills>
@@ -1130,6 +1210,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17580" level="1" /> <!-- Appearance Stone: Shark - Two-handed Sword (30-day) -->
 		</skills>
@@ -1144,6 +1225,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17581" level="1" /> <!-- Appearance Stone: Squid - Spear -->
 		</skills>
@@ -1158,6 +1240,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17582" level="1" /> <!-- Appearance Stone: Sea Horse - Two-handed Staff (30-day) -->
 		</skills>
@@ -1172,6 +1255,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17583" level="1" /> <!-- Appearance Stone: Lobster - Fist Weapon (30-day) -->
 		</skills>
@@ -1186,6 +1270,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17584" level="1" /> <!-- Appearance Stone: Giant Crab - Bow -->
 		</skills>
@@ -1200,6 +1285,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17585" level="1" /> <!-- Appearance Stone: Crayfish - Crossbow -->
 		</skills>
@@ -1214,6 +1300,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17586" level="1" /> <!-- Appearance Stone: Starfish - Sigil -->
 		</skills>
@@ -1228,6 +1315,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17587" level="1" /> <!-- Appearance Stone: Turtle - Shield -->
 		</skills>
@@ -1242,6 +1330,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17588" level="1" /> <!-- Appearance Stone: Blue Mackerel - Dual Swords (30-day) -->
 		</skills>

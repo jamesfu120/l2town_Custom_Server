@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet acknowledges the successful completion of a second password change.<br>
+ * It is sent to the {@code GameClient} to confirm that the operation was processed.
  * @author mrTJO
  */
 public class Ex2ndPasswordAck extends ServerPacket
@@ -32,6 +34,12 @@ public class Ex2ndPasswordAck extends ServerPacket
 	private final int _status;
 	private final int _response;
 	
+	/**
+	 * Creates a new {@code Ex2ndPasswordAck} packet.<br>
+	 * This packet handles the acknowledgment for a second password request.
+	 * @param status The status code of the operation.
+	 * @param response The specific response value from the server.
+	 */
 	public Ex2ndPasswordAck(int status, int response)
 	{
 		_status = status;

@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Kato Sicanus Teleporter AI
+ * This class handles the artificial intelligence for the {@code KatoSicanus} boss.<br>
+ * It manages specific behaviors and teleportation logic for this entity.
  * @author Gigi
  * @date 2017-07-13 - [22:17:16]
  */
@@ -47,12 +48,25 @@ public class KatoSicanus extends Script
 	// Location
 	private static final Location LINDVIOR_LOCATION = new Location(46929, -28807, -1400);
 	
+	/**
+	 * Initializes the {@code KatoSicanus} script.<br>
+	 * Registers the required talk IDs for the NPC.
+	 */
 	public KatoSicanus()
 	{
 		addFirstTalkId(KATO_SICANUS);
 		addTalkId(KATO_SICANUS);
 	}
 	
+	/**
+	 * Handles specific events for the Kato Sicanus NPC.<br>
+	 * This method processes logic such as teleporting players to the raid location.<br>
+	 * It checks player permissions, party status, and group requirements.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the HTML message to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -99,7 +113,8 @@ public class KatoSicanus extends Script
 					return "33881-3.html";
 				}
 				
-				if ((members.size() < GrandBossConfig.LINDVIOR_MIN_PLAYERS) || (members.size() > GrandBossConfig.LINDVIOR_MAX_PLAYERS))
+				final int memberSize = members.size();
+				if ((memberSize < GrandBossConfig.LINDVIOR_MIN_PLAYERS) || (memberSize > GrandBossConfig.LINDVIOR_MAX_PLAYERS))
 				{
 					final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 					packet.setHtml(getHtm(player, "33881-4.html"));
@@ -136,12 +151,24 @@ public class KatoSicanus extends Script
 		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} representing the path to the HTML message.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "33881.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code KatoSicanus} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KatoSicanus();

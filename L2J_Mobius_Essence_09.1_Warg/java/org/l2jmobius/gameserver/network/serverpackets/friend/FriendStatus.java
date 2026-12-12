@@ -23,8 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
- * Support for "Chat with Friends" dialog. <br />
- * Inform player about friend online status change
+ * This packet supports the "Chat with Friends" dialog.<br>
+ * It informs a {@code Player} about changes in a friend's online status.
  * @author JIV
  */
 public class FriendStatus extends ServerPacket
@@ -40,6 +40,12 @@ public class FriendStatus extends ServerPacket
 	private final int _level;
 	private final String _name;
 	
+	/**
+	 * Creates a new {@code FriendStatus} packet for a specific player.<br>
+	 * This constructor initializes the status data based on the provided player and type.
+	 * @param player The {@code Player} object whose information will be sent.
+	 * @param type The integer representing the status mode to display.
+	 */
 	public FriendStatus(Player player, int type)
 	{
 		_objectId = player.getObjectId();

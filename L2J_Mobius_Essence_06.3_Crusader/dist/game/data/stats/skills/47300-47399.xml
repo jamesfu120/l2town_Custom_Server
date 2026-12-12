@@ -250,6 +250,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<trait>DISARM</trait>
 		<pvpEffects>
 			<effect name="MaxHp">
@@ -567,6 +568,8 @@
 		<coolTime>500</coolTime>
 		<hitTime>1300</hitTime>
 		<isDebuff>true</isDebuff>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>112</mpConsume>
@@ -629,6 +632,9 @@
 		<!-- <Shock skill with fixed cooldown>. Attacks nearby enemies with 6774 power. Stuns for 3 sec. Ignores Shield Defense. Critical. -->
 		<icon>icon.s_mechanic_shock</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<mpConsume>121</mpConsume>
 	</skill>
 	<skill id="47323" toLevel="2" name="Hell">
 		<!-- HP/ MP-reducing debuffs cannot be applied right after the Hell debuff. Other Hell effects can still affect you. -->
@@ -1656,6 +1662,7 @@
 		<effectRange>400</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="KnockBack">
@@ -1839,6 +1846,7 @@
 		<effectRange>1100</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="FatalBlowRateDefence">
 				<amount>-50</amount>
@@ -1895,6 +1903,7 @@
 		<effectRange>1100</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="SkillTurning">
 				<chance>70</chance>
@@ -2394,6 +2403,8 @@
 		<!-- Makes a powerful attack on castle defenses. The skill can be used only on castle gates and walls. -->
 		<icon>icon.hero_attack</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="47382" toLevel="20" name="Legendary Lethal Shot">
 		<!-- Level 1: Shoots deadly arrows. Attacks the target twice with 5170 power. With a certain chance, makes an additional shot. If there are two shots, the second one cannot be critical. If there are three shots, all three shots are critical. Ignores Shield Defense. Ignores 10% of the target's defense. Critical. -->
@@ -2461,6 +2472,11 @@
 			<value level="13">78</value>
 			<value level="14">79</value>
 			<value level="15">80</value>
+			<value level="16">82</value>
+			<value level="17">84</value>
+			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -2739,6 +2755,11 @@
 			<value level="13">78</value>
 			<value level="14">79</value>
 			<value level="15">80</value>
+			<value level="16">82</value>
+			<value level="17">84</value>
+			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -3017,6 +3038,11 @@
 			<value level="13">78</value>
 			<value level="14">79</value>
 			<value level="15">80</value>
+			<value level="16">82</value>
+			<value level="17">84</value>
+			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -3275,6 +3301,11 @@
 			<value level="8">72</value>
 			<value level="9">76</value>
 			<value level="10">80</value>
+			<value level="11">82</value>
+			<value level="12">84</value>
+			<value level="13">86</value>
+			<value level="14">88</value>
+			<value level="15">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the {@code ExFestival} Battle Mode.<br>
+ * It is sent to the client to display relevant event details.
  * @author Serenitty
  */
 public class ExFestivalBmInfo extends ServerPacket
@@ -34,6 +36,13 @@ public class ExFestivalBmInfo extends ServerPacket
 	private final int _itemAmount;
 	private final int _itemAmountPerGame;
 	
+	/**
+	 * Creates a new {@code ExFestivalBmInfo} packet.<br>
+	 * This constructor initializes the festival bonus information.
+	 * @param itemId The unique identifier for the item.
+	 * @param itemAmount The total amount of the item to be given.
+	 * @param itemAmountPerGame The amount of the item awarded per game.
+	 */
 	public ExFestivalBmInfo(int itemId, int itemAmount, int itemAmountPerGame)
 	{
 		_itemId = itemId;

@@ -83,6 +83,11 @@ public class Q10771_VolatilePower extends Quest
 			}
 			case "30484-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SHINING_MYSTERIOUS_FRAGMENT, 20);
 				break;
@@ -163,7 +168,7 @@ public class Q10771_VolatilePower extends Quest
 				takeItems(player, SHINING_MYSTERIOUS_FRAGMENT, reduceCount);
 				giveItems(player, NORMAL_FRAGMENT_DUST, reduceCount);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				getTimers().addTimer("DESTROY_COUNT", 2000, npc, player);
+				startScriptTimer("DESTROY_COUNT", 2000, npc, player);
 				if (getQuestItemsCount(player, NORMAL_FRAGMENT_DUST) >= 20)
 				{
 					qs.setCond(3, true); // Looks like cond 2 is skipped.
@@ -194,7 +199,7 @@ public class Q10771_VolatilePower extends Quest
 				if ((npc != null) && (npc.getId() == HIDDEN_CRUSHER))
 				{
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.S1_OBJECT_S_DESTROYED, String.valueOf(npc.getScriptValue()));
-					getTimers().addTimer("DESPAWN_MSG", 2000, npc, player);
+					startScriptTimer("DESPAWN_MSG", 2000, npc, player);
 				}
 				break;
 			}
@@ -204,9 +209,9 @@ public class Q10771_VolatilePower extends Quest
 				{
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_DEVICE_RAN_OUT_OF_MAGIC);
 					showOnScreenMsg(player, NpcStringId.THE_DEVICE_RAN_OUT_OF_MAGIC_TRY_LOOKING_FOR_ANOTHER, ExShowScreenMessage.TOP_CENTER, 5000);
-					if (!getTimers().hasTimer("DESPAWN", npc, null))
+					if (!hasScriptTimer("DESPAWN", npc))
 					{
-						getTimers().addTimer("DESPAWN", 1000, npc, null);
+						startScriptTimer("DESPAWN", 1000, npc);
 					}
 				}
 				break;

@@ -39,6 +39,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPVPMatchUserDie;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a group of players participating in the Underground Coliseum.<br>
+ * This class manages team-specific data and logic for matches within the {@code UCTower}.
+ */
 public class UCTeam
 {
 	public static final byte NOT_DECIDED = 0;
@@ -59,6 +63,16 @@ public class UCTeam
 	private int _consecutiveWins;
 	private long _registerTime;
 	
+	/**
+	 * Creates a new {@code UCTeam} instance with the specified coordinates and arena.<br>
+	 * This constructor initializes the team status to {@code NOT_DECIDED}.
+	 * @param index The unique identifier for this team.
+	 * @param baseArena The {@code UCArena} associated with this team.
+	 * @param x The X coordinate of the team spawn point.
+	 * @param y The Y coordinate of the team spawn point.
+	 * @param z The Z coordinate of the team spawn point.
+	 * @param npcId The ID of the NPC associated with this team.
+	 */
 	public UCTeam(int index, UCArena baseArena, int x, int y, int z, int npcId)
 	{
 		_index = index;
@@ -71,21 +85,40 @@ public class UCTeam
 		setStatus(NOT_DECIDED);
 	}
 	
+	/**
+	 * Retrieves the time when this team was registered.
+	 * @return The registration time as a {@code long}.
+	 */
 	public long getRegisterTime()
 	{
 		return _registerTime;
 	}
 	
+	/**
+	 * Updates the last known {@code Party} for this team.<br>
+	 * This method stores the {@code Party} object in the internal field.
+	 * @param party The {@code Party} to be set as the last party.
+	 */
 	public void setLastParty(Party party)
 	{
 		_lastParty = party;
 	}
 	
+	/**
+	 * Sets the registration time for this team.<br>
+	 * The value is stored in a {@code long} format.
+	 * @param time The new registration time to set.
+	 */
 	public void setRegisterTime(long time)
 	{
 		_registerTime = time;
 	}
 	
+	/**
+	 * Increments the count of consecutive wins for this team.<br>
+	 * Updates the best team in the {@code UndergroundColiseumManager} if the win streak is greater than 1.<br>
+	 * This check requires that a {@code Party} and its leader are currently assigned.
+	 */
 	public void increaseConsecutiveWins()
 	{
 		_consecutiveWins++;
@@ -95,11 +128,22 @@ public class UCTeam
 		}
 	}
 	
+	/**
+	 * Retrieves the current number of consecutive wins.<br>
+	 * This value tracks how many times the team has won in a row.
+	 * @return The total count of consecutive wins as an {@code int}.
+	 */
 	public int getConsecutiveWins()
 	{
 		return _consecutiveWins;
 	}
 	
+	/**
+	 * Spawns the tower entity for this team.<br>
+	 * This method checks if a tower already exists before creating one.<br>
+	 * It uses the {@code _npcId} to retrieve the correct {@code NpcTemplate}.<br>
+	 * The new {@code UCTower} is initialized and spawned at the specified coordinates.
+	 */
 	public void spawnTower()
 	{
 		if (_tower != null)
@@ -112,11 +156,16 @@ public class UCTeam
 		{
 			_tower = new UCTower(this, template);
 			_tower.setInvul(false);
-			_tower.setCurrentHpMp(_tower.getMaxHp(), _tower.getMaxMp());
+			_tower.fullRestore();
 			_tower.spawnMe(_x, _y, _z);
 		}
 	}
 	
+	/**
+	 * Removes the tower associated with this team.<br>
+	 * This method calls {@code deleteMe()} on the current tower object.<br>
+	 * It then sets the internal tower reference to {@code null}.
+	 */
 	public void deleteTower()
 	{
 		if (_tower != null)
@@ -126,6 +175,14 @@ public class UCTeam
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player is killed by another player.<br>
+	 * Updates kill counts for both players and the opposing team.<br>
+	 * Checks if the team has lost all members to determine the match winner.<br>
+	 * Schedules a respawn task for the defeated player after a delay.
+	 * @param player The player who was killed.
+	 * @param killer The player who performed the kill.
+	 */
 	public void onKill(Player player, Player killer)
 	{
 		if ((player == null) || (killer == null) || (getParty() == null))
@@ -133,7 +190,8 @@ public class UCTeam
 			return;
 		}
 		
-		if ((player.getParty() != null) && (player.getParty() == killer.getParty()))
+		final Party playerParty = player.getParty();
+		if ((playerParty != null) && (playerParty == killer.getParty()))
 		{
 			return;
 		}
@@ -201,11 +259,20 @@ public class UCTeam
 		}, UndergroundColiseumConfig.UC_RESS_TIME * 1000);
 	}
 	
+	/**
+	 * Increments the total number of kills for this team.<br>
+	 * This method updates the internal {@code _killCount} variable.
+	 */
 	public void increaseKillCount()
 	{
 		_killCount++;
 	}
 	
+	/**
+	 * Resets the status of a {@code Player}.<br>
+	 * This method restores experience, revives the character, and refills all resources.
+	 * @param player The {@code Player} to be reset.
+	 */
 	public static void resPlayer(Player player)
 	{
 		if (player == null)
@@ -219,6 +286,11 @@ public class UCTeam
 		player.setCurrentCp(player.getMaxCp());
 	}
 	
+	/**
+	 * Resets the team data to its default state.<br>
+	 * This method clears the associated {@code Party} and resets statistics like {@code _consecutiveWins}.<br>
+	 * It also sets the status back to {@code NOT_DECIDED}.
+	 */
 	public void cleanUp()
 	{
 		if (getParty() != null)
@@ -234,16 +306,30 @@ public class UCTeam
 		_killCount = 0;
 	}
 	
+	/**
+	 * Retrieves the current status of the team.<br>
+	 * The status can be {@code NOT_DECIDED}, {@code WIN}, or {@code FAIL}.
+	 * @return the current status as a {@code byte}
+	 */
 	public byte getStatus()
 	{
 		return _status;
 	}
 	
+	/**
+	 * Retrieves the base arena associated with this team.
+	 * @return the {@code UCArena} object representing the base arena.
+	 */
 	public UCArena getBaseArena()
 	{
 		return _baseArena;
 	}
 	
+	/**
+	 * Calculates and distributes rewards to the team members.<br>
+	 * This method applies a modifier based on the number of consecutive wins.<br>
+	 * It handles PC Cafe points, clan reputation, fame, and items.
+	 */
 	public void computeReward()
 	{
 		if ((_lastParty == null) || (_lastParty != getOtherTeam().getParty()))
@@ -323,41 +409,53 @@ public class UCTeam
 				{
 					for (UCReward reward : rewards)
 					{
-						if (reward.getId() == -100)
+						final int rewardId = reward.getId();
+						switch (rewardId)
 						{
-							long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
-							if ((member.getPcCafePoints() + amount) > PremiumSystemConfig.PC_CAFE_MAX_POINTS)
+							case -100:
 							{
-								amount = PremiumSystemConfig.PC_CAFE_MAX_POINTS - member.getPcCafePoints();
+								long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
+								int memberPcCafePoints = member.getPcCafePoints();
+								if ((memberPcCafePoints + amount) > PremiumSystemConfig.PC_CAFE_MAX_POINTS)
+								{
+									amount = PremiumSystemConfig.PC_CAFE_MAX_POINTS - memberPcCafePoints;
+								}
+								
+								final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_EARNED_S1_PA_POINT_S);
+								sm.addInt((int) amount);
+								member.sendPacket(sm);
+								member.setPcCafePoints((int) (memberPcCafePoints + amount));
+								member.sendPacket(new ExPCCafePointInfo(member.getPcCafePoints(), (int) amount, 1));
+								break;
 							}
-							
-							final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_EARNED_S1_PA_POINT_S);
-							sm.addInt((int) amount);
-							member.sendPacket(sm);
-							member.setPcCafePoints((int) (member.getPcCafePoints() + amount));
-							member.sendPacket(new ExPCCafePointInfo(member.getPcCafePoints(), (int) amount, 1));
-						}
-						else if (reward.getId() == -200)
-						{
-							if (member.getClan() != null)
+							case -200:
+							{
+								if (member.getClan() != null)
+								{
+									final long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
+									member.getClan().addReputationScore((int) amount);
+								}
+								break;
+							}
+							case -300:
 							{
 								final long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
-								member.getClan().addReputationScore((int) amount);
+								member.setFame((int) (member.getFame() + amount));
+								final SystemMessage sm = new SystemMessage(SystemMessageId.PERSONAL_REPUTATION_S1);
+								sm.addInt((int) amount);
+								member.sendPacket(sm);
+								member.updateUserInfo();
+								break;
 							}
-						}
-						else if (reward.getId() == -300)
-						{
-							final long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
-							member.setFame((int) (member.getFame() + amount));
-							final SystemMessage sm = new SystemMessage(SystemMessageId.PERSONAL_REPUTATION_S1);
-							sm.addInt((int) amount);
-							member.sendPacket(sm);
-							member.updateUserInfo();
-						}
-						else if (reward.getId() > 0)
-						{
-							final long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
-							member.addItem(ItemProcessType.REWARD, reward.getId(), amount, null, true);
+							default:
+							{
+								if (rewardId > 0)
+								{
+									final long amount = reward.isAllowMidifier() ? (long) (reward.getAmount() * modifier) : reward.getAmount();
+									member.addItem(ItemProcessType.REWARD, rewardId, amount, null, true);
+								}
+								break;
+							}
 						}
 					}
 				}
@@ -365,6 +463,12 @@ public class UCTeam
 		}
 	}
 	
+	/**
+	 * Updates the current status of the team.<br>
+	 * This method handles logic for winning or failing a match.<br>
+	 * It triggers rewards and broadcasts messages based on the result.
+	 * @param status The new {@code byte} status to set.
+	 */
 	public void setStatus(byte status)
 	{
 		_status = status;
@@ -402,6 +506,12 @@ public class UCTeam
 		}
 	}
 	
+	/**
+	 * Sends a network packet to all members of the current team.<br>
+	 * This method checks if the {@code _party} is not {@code null}.<br>
+	 * It iterates through every {@code Player} in the party and sends the packet.
+	 * @param packet The {@code ServerPacket} to be sent to each team member.
+	 */
 	public void broadcastToTeam(ServerPacket packet)
 	{
 		final Party party = _party;
@@ -417,21 +527,42 @@ public class UCTeam
 		}
 	}
 	
+	/**
+	 * Retrieves the opposing team from the current arena.<br>
+	 * This method uses the index of the other team to fetch the {@code UCTeam} object.
+	 * @return The {@code UCTeam} representing the other side.
+	 */
 	public UCTeam getOtherTeam()
 	{
 		return _baseArena.getTeams()[getOtherTeamIndex()];
 	}
 	
+	/**
+	 * Retrieves the index of the opposing team.<br>
+	 * This method returns {@code 1} if the current team index is {@code 0}.<br>
+	 * It returns {@code 0} if the current team index is not {@code 0}.
+	 * @return The index of the other team.
+	 */
 	public int getOtherTeamIndex()
 	{
 		return _index == 0 ? 1 : 0;
 	}
 	
+	/**
+	 * Retrieves the total number of kills for this team.
+	 * @return the current {@code killCount} as an {@code int}.
+	 */
 	public int getKillCount()
 	{
 		return _killCount;
 	}
 	
+	/**
+	 * Sets the {@code Party} associated with this team.<br>
+	 * If a previous party existed, its state is cleared.<br>
+	 * The new party will be linked to this team if it is not {@code null}.
+	 * @param party The {@code Party} to associate with this team.
+	 */
 	public void setParty(Party party)
 	{
 		final Party oldParty = _party;
@@ -447,11 +578,19 @@ public class UCTeam
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Party} associated with this team.
+	 * @return the {@code Party} object or {@code null} if no party is assigned.
+	 */
 	public Party getParty()
 	{
 		return _party;
 	}
 	
+	/**
+	 * Retrieves the unique index of this team.
+	 * @return the current {@code int} index.
+	 */
 	public int getIndex()
 	{
 		return _index;

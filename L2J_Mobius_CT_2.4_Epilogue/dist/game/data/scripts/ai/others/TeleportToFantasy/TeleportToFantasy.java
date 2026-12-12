@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Fantasy Island teleport AI.
+ * This class handles the artificial intelligence for NPCs that teleport players to Fantasy Island.<br>
+ * It manages the logic required to execute the teleportation script.
  * @author Mobius
  */
 public class TeleportToFantasy extends Script
@@ -65,6 +66,10 @@ public class TeleportToFantasy extends Script
 	// Other
 	private static final String FANTASY_RETURN = "FANTASY_RETURN";
 	
+	/**
+	 * Initializes the teleport script data.<br>
+	 * This method registers the starting NPCs and talk IDs for the fantasy island.
+	 */
 	private TeleportToFantasy()
 	{
 		addStartNpc(PADDIES);
@@ -73,12 +78,21 @@ public class TeleportToFantasy extends Script
 		addTalkId(TELEPORTER_LOCATIONS.keySet());
 	}
 	
+	/**
+	 * Handles events triggered by the teleport script.<br>
+	 * It manages player movement between fantasy locations and towns.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param player The {@code Player} entity involved in the teleportation.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("TELEPORT"))
 		{
-			if (npc.getId() == PADDIES)
+			final int npcId = npc.getId();
+			if (npcId == PADDIES)
 			{
 				final int returnId = player.getVariables().getInt(FANTASY_RETURN, -1);
 				if (returnId > 30000)
@@ -95,13 +109,18 @@ public class TeleportToFantasy extends Script
 			else
 			{
 				player.teleToLocation(getRandomEntry(ISLE_LOCATIONS));
-				player.getVariables().set(FANTASY_RETURN, npc.getId());
+				player.getVariables().set(FANTASY_RETURN, npcId);
 			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code TeleportToFantasy} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TeleportToFantasy();

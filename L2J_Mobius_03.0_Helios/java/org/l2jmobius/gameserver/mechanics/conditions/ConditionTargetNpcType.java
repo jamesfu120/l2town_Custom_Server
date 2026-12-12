@@ -26,21 +26,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetNpcType.
+ * This class defines a condition based on the type of an {@code NPC} target.<br>
+ * It is used to check if a specific creature matches a required template or category.
  */
 public class ConditionTargetNpcType extends Condition
 {
 	private final InstanceType[] _npcType;
 	
 	/**
-	 * Instantiates a new condition target npc type.
-	 * @param type the type
+	 * Creates a new instance of {@code ConditionTargetNpcType}.<br>
+	 * This constructor sets the allowed NPC types for the condition.
+	 * @param type An array of {@code InstanceType} values to include.
 	 */
 	public ConditionTargetNpcType(InstanceType[] type)
 	{
 		_npcType = type;
 	}
 	
+	/**
+	 * Checks if the target creature matches the required NPC types.<br>
+	 * This method validates the {@code InstanceType} of the {@code effected} entity.<br>
+	 * It returns {@code false} if the {@code effected} parameter is {@code null}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being targeted by the action.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the target matches the required types, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

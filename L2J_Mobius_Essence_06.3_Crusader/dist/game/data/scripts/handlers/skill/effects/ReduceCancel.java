@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect that reduces the chance of a skill being canceled.<br>
+ * It modifies the {@code Stat} values to ensure skills execute more reliably.
  * @author Sdw
  */
 public class ReduceCancel extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ReduceCancel} effect.<br>
+	 * This effect modifies the {@code ATTACK_CANCEL} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public ReduceCancel(StatSet params)
 	{
 		super(params, Stat.ATTACK_CANCEL);

@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.events.BlackCouponManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
+/**
+ * Handles the client packet for selecting a global event in the {@code BlackCoupon} UI.<br>
+ * This class processes the user's selection and communicates it to the server.
+ */
 public class ExSelectGlobalEventUI extends ClientPacket
 {
 	private int _eventIndex;

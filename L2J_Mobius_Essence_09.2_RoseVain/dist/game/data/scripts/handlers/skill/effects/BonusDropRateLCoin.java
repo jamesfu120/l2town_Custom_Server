@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a bonus drop rate effect specifically for {@code LCoin} items.<br>
+ * This class modifies the loot drop probability based on percentage values.
  * @author Mobius
  */
 public class BonusDropRateLCoin extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code BonusDropRateLCoin} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies the bonus to the {@code Stat.BONUS_DROP_RATE_LCOIN} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public BonusDropRateLCoin(StatSet params)
 	{
 		super(params, Stat.BONUS_DROP_RATE_LCOIN);

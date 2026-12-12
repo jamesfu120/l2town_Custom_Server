@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request getting off a shuttle.<br>
+ * It handles the logic for transitioning a {@code Player} from a shuttle state back to normal movement.
  * @author UnAfraid
  */
 public class RequestShuttleGetOff extends ClientPacket

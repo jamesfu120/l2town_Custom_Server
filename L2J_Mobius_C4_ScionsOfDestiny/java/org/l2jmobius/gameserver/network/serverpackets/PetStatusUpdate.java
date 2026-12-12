@@ -28,7 +28,9 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * @version $Revision: 1.5.2.3.2.5 $ $Date: 2005/03/29 23:15:10 $
+ * This packet updates the client on the current status of a {@code Pet}.<br>
+ * It synchronizes changes such as health, mana, or other vital statistics.<br>
+ * Use this to ensure the player's pet information remains accurate in the game world.
  */
 public class PetStatusUpdate extends ServerPacket
 {
@@ -36,6 +38,11 @@ public class PetStatusUpdate extends ServerPacket
 	private int _maxFed;
 	private int _curFed;
 	
+	/**
+	 * Creates a new {@code PetStatusUpdate} packet for a specific summon.<br>
+	 * This constructor initializes the feeding status based on whether the summon is a {@code Pet} or a {@code Servitor}.
+	 * @param summon The {@code Summon} object to update.
+	 */
 	public PetStatusUpdate(Summon summon)
 	{
 		_summon = summon;

@@ -8,7 +8,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -34,7 +34,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -56,7 +56,7 @@
 			<attack physical="297710.974991222" magical="136429.915395836" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="4972.1052631579" magical="2882.40402987667" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -90,8 +90,8 @@
 			<attack physical="297710.974991222" magical="45476.7341932766" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="20" />
@@ -116,8 +116,8 @@
 			<attack physical="297710.974991222" magical="45476.7341932766" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="450" />
+				<defence fire="550" water="500" wind="550" earth="550" holy="550" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -155,8 +155,8 @@
 			<attack physical="297710.974991222" magical="45476.7341932766" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1988.94736842105" magical="1153.03109258294" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="450" />
+				<defence fire="550" water="500" wind="550" earth="550" holy="550" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="35" />
@@ -193,7 +193,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -214,7 +214,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -235,7 +235,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -261,8 +261,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<attack type="FIRE" value="350" />
-				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="FIRE" value="400" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="45" />
@@ -288,7 +288,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -314,7 +314,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="450" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -340,7 +340,7 @@
 			<attack physical="106083.204882315" magical="119222.958130003" random="30" critical="8" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -365,7 +365,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -390,7 +390,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -416,7 +416,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" critical="4" attackSpeed="253" range="40" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -442,7 +442,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="10" />
@@ -467,7 +467,7 @@
 			<attack physical="265208.012205788" magical="119222.958130003" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1771.95767195767" magical="1027.11858487436" />
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="70" />
@@ -494,8 +494,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -523,8 +523,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -532,7 +532,7 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="1000" aggroRange="600">
+		<ai clanHelpRange="1000" aggroRange="1500">
 			<clanList>
 				<clan>FROST_GOLEM</clan>
 			</clanList>
@@ -566,8 +566,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -575,7 +575,7 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="100">
+		<ai clanHelpRange="400" aggroRange="1500">
 			<clanList>
 				<clan>FROST_ANIMAL</clan>
 			</clanList>
@@ -608,8 +608,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="20" />
@@ -645,8 +645,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="20" />
@@ -682,12 +682,12 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="100">
+		<ai clanHelpRange="400" aggroRange="1500">
 			<clanList>
 				<clan>FROST_ANIMAL</clan>
 			</clanList>
@@ -720,8 +720,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="80" />
@@ -729,7 +729,7 @@
 			</speed>
 		</stats>
 		<status attackable="false" />
-		<ai clanHelpRange="400" aggroRange="100">
+		<ai clanHelpRange="400" aggroRange="1500">
 			<clanList>
 				<clan>FROST_ANIMAL</clan>
 			</clanList>
@@ -762,8 +762,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="40" />
@@ -771,7 +771,7 @@
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai clanHelpRange="400" aggroRange="100">
+		<ai clanHelpRange="400" aggroRange="1500">
 			<clanList>
 				<clan>FROST_ANIMAL</clan>
 			</clanList>
@@ -795,8 +795,8 @@
 			<attack physical="265208.012205788" magical="39741.082892845" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="5314.81481481481" magical="3081.35575462308" />
 			<attribute>
-				<attack type="WATER" value="350" />
-				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
+				<attack type="WATER" value="400" />
+				<defence fire="450" water="500" wind="500" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="60" />

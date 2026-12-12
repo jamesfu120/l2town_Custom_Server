@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.handler.BypassHandler;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 
 /**
+ * Handles a request from the client to retrieve the tutorial link in {@code HTML} format.<br>
+ * This packet is used to provide players with accessible documentation or guides.
  * @author Mobius
  */
 public class RequestTutorialLinkHtml extends ClientPacket

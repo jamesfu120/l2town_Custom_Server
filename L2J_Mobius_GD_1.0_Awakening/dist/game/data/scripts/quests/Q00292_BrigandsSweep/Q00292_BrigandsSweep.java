@@ -1,0 +1,227 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package quests.Q00292_BrigandsSweep;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
+import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.util.LocationUtil;
+
+/**
+ * Brigands Sweep (292)
+ * @author xban1x, Mobius
+ */
+public class Q00292_BrigandsSweep extends Quest
+{
+	// NPCs
+	private static final int SPIRON = 30532;
+	private static final int BALANKI = 30533;
+	
+	// Items
+	private static final int GOBLIN_NECKLACE = 1483;
+	private static final int GOBLIN_PENDANT = 1484;
+	private static final int GOBLIN_LORD_PENDANT = 1485;
+	private static final int SUSPICIOUS_MEMO = 1486;
+	private static final int SUSPICIOUS_CONTRACT = 1487;
+	
+	// Monsters
+	private static final Map<Integer, Integer> MOB_ITEM_DROP = new HashMap<>();
+	static
+	{
+		MOB_ITEM_DROP.put(20322, GOBLIN_NECKLACE); // Goblin Brigand
+		MOB_ITEM_DROP.put(20323, GOBLIN_PENDANT); // Goblin Brigand Leader
+		MOB_ITEM_DROP.put(20324, GOBLIN_NECKLACE); // Goblin Brigand Lieutenant
+		MOB_ITEM_DROP.put(20327, GOBLIN_NECKLACE); // Goblin Snooper
+		MOB_ITEM_DROP.put(20528, GOBLIN_LORD_PENDANT); // Goblin Lord
+	}
+	
+	// Misc
+	private static final int MIN_LEVEL = 5;
+	
+	public Q00292_BrigandsSweep()
+	{
+		super(292);
+		addStartNpc(SPIRON);
+		addTalkId(SPIRON, BALANKI);
+		addKillId(MOB_ITEM_DROP.keySet());
+		registerQuestItems(GOBLIN_NECKLACE, GOBLIN_PENDANT, GOBLIN_LORD_PENDANT, SUSPICIOUS_MEMO, SUSPICIOUS_CONTRACT);
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String html = null;
+		
+		switch (event)
+		{
+			case "30532-03.htm":
+			{
+				if (!qs.isCreated() || (player.getRace() != Race.DWARF) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
+				qs.startQuest();
+				html = event;
+				break;
+			}
+			case "30532-06.html":
+			{
+				if (qs.isStarted())
+				{
+					qs.exitQuest(true, true);
+					html = event;
+				}
+				break;
+			}
+			case "30532-07.html":
+			{
+				if (qs.isStarted())
+				{
+					html = event;
+				}
+				break;
+			}
+		}
+		
+		return html;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		final QuestState qs = getQuestState(talker, true);
+		if (npc.getId() == BALANKI)
+		{
+			if (!qs.isStarted())
+			{
+				return getNoQuestMsg(talker);
+			}
+			
+			if (!hasQuestItems(talker, SUSPICIOUS_CONTRACT))
+			{
+				return "30533-01.html";
+			}
+			
+			giveAdena(talker, 620, true);
+			takeItems(talker, SUSPICIOUS_CONTRACT, -1);
+			return "30533-02.html";
+		}
+		
+		if (qs.isCreated())
+		{
+			if (talker.getRace() != Race.DWARF)
+			{
+				return "30532-00.htm";
+			}
+			
+			return (talker.getLevel() >= MIN_LEVEL) ? "30532-02.htm" : "30532-01.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		if (!hasAtLeastOneQuestItem(talker, getRegisteredItemIds()))
+		{
+			return "30532-04.html";
+		}
+		
+		final long necklaces = getQuestItemsCount(talker, GOBLIN_NECKLACE);
+		final long pendants = getQuestItemsCount(talker, GOBLIN_PENDANT);
+		final long lordPendants = getQuestItemsCount(talker, GOBLIN_LORD_PENDANT);
+		final long sum = necklaces + pendants + lordPendants;
+		if (sum > 0)
+		{
+			giveAdena(talker, (necklaces * 12) + (pendants * 36) + (lordPendants * 33) + (sum >= 10 ? 1000 : 0), true);
+			takeItems(talker, -1, GOBLIN_NECKLACE, GOBLIN_PENDANT, GOBLIN_LORD_PENDANT);
+		}
+		
+		if ((sum > 0) && !hasAtLeastOneQuestItem(talker, SUSPICIOUS_MEMO, SUSPICIOUS_CONTRACT))
+		{
+			return "30532-05.html";
+		}
+		
+		final long memos = getQuestItemsCount(talker, SUSPICIOUS_MEMO);
+		if ((memos == 0) && hasQuestItems(talker, SUSPICIOUS_CONTRACT))
+		{
+			// Retail pays the trophies and the contract separately, so a talk holding both settles in two lots.
+			giveAdena(talker, 1120, true);
+			takeItems(talker, -1, SUSPICIOUS_CONTRACT);
+			return "30532-10.html";
+		}
+		
+		if (memos == 1)
+		{
+			return "30532-08.html";
+		}
+		
+		return (memos >= 2) ? "30532-09.html" : getNoQuestMsg(talker);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final int chance = getRandom(10);
+		if (chance > 5)
+		{
+			giveItemRandomly(killer, npc, MOB_ITEM_DROP.get(npc.getId()).intValue(), 1, 0, 1, true);
+			return;
+		}
+		
+		if ((chance != 5) || hasQuestItems(killer, SUSPICIOUS_CONTRACT))
+		{
+			return;
+		}
+		
+		// Retail hands the contract over on a later qualifying kill, once the three scraps are already in hand.
+		if (getQuestItemsCount(killer, SUSPICIOUS_MEMO) < 3)
+		{
+			giveItems(killer, SUSPICIOUS_MEMO, 1);
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
+		}
+		
+		giveItems(killer, SUSPICIOUS_CONTRACT, 1);
+		takeItems(killer, SUSPICIOUS_MEMO, -1);
+		qs.setCond(2, true);
+	}
+}

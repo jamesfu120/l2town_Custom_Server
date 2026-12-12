@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAbnormalStatusUpdateFrom
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for effects that modify a creature's time state.<br>
+ * This class manages how {@code AbnormalType} changes are applied to targets.
  * @author Sdw
  */
 public class AbnormalTimeChange extends AbstractEffect
@@ -39,6 +41,11 @@ public class AbnormalTimeChange extends AbstractEffect
 	private final int _time;
 	private final int _mode;
 	
+	/**
+	 * Creates a new {@code AbnormalTimeChange} effect.<br>
+	 * This constructor initializes the abnormal types, duration, and mode from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public AbnormalTimeChange(StatSet params)
 	{
 		final String abnormals = params.getString("slot", null);
@@ -76,12 +83,26 @@ public class AbnormalTimeChange extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies an instant time change effect to a target creature.<br>
+	 * This method updates the remaining duration of specific buffs or debuffs based on the current mode.<br>
+	 * It then synchronizes the updated status with the affected player and nearby observers.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

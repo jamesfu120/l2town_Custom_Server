@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
@@ -29,17 +29,22 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Block Buff Slot effect implementation.
+ * This class implements the {@code Block Buff Slot} effect.<br>
+ * It prevents the application of certain types of abnormal effects to a target.
  * @author Zoey76
  */
 public class BlockAbnormalSlot extends AbstractEffect
 {
 	private final Set<AbnormalType> _blockAbnormalSlots;
 	
-	public BlockAbnormalSlot(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code BlockAbnormalSlot} effect instance.<br>
+	 * This constructor initializes the conditions and statistics for the effect.<br>
+	 * It also parses specific abnormal slots from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public BlockAbnormalSlot(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		final String blockBuffSlots = params.getString("slot", null);
 		if ((blockBuffSlots != null) && !blockBuffSlots.isEmpty())
 		{
@@ -55,6 +60,13 @@ public class BlockAbnormalSlot extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the blocked abnormal types from the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -79,8 +91,16 @@ public class BlockAbnormalSlot extends AbstractEffect
 		effected.getEffectList().removeBlockedAbnormalTypes(slots);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It adds blocked abnormal types to the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.getEffectList().addBlockedAbnormalTypes(_blockAbnormalSlots);
 	}

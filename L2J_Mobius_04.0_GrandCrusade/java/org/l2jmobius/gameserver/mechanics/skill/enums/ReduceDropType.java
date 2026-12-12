@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the different types of loot reduction mechanics available in the game.<br>
+ * This enum is used to categorize how specific skills or effects modify drop rates.
  * @author Sdw
  */
 public enum ReduceDropType

@@ -32,26 +32,56 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code Plunder} skill effect.<br>
+ * This class manages how items are looted from a target creature upon death.<br>
+ * It determines which items are dropped based on specific loot rules.
  * @author Sdw
  */
 public class Plunder extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code Plunder} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public Plunder(StatSet params)
 	{
 	}
 	
+	/**
+	 * Determines if the plunder action is successful.<br>
+	 * This method uses magic success formulas to calculate the result.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the action succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcMagicSuccess(effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the plunder action between two creatures.<br>
+	 * This method handles loot distribution and inventory checks.<br>
+	 * It ensures only valid targets are processed for the skill.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being targeted by the action.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

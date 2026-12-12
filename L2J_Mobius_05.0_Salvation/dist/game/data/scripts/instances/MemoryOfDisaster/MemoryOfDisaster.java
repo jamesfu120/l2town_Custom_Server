@@ -54,7 +54,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Memory Of Disaster instance zone.
+ * Defines the logic and behavior for the {@code MemoryOfDisaster} instance zone.<br>
+ * This class handles all scripts, events, and mechanics specific to this dungeon.
  * @author Sdw
  */
 public class MemoryOfDisaster extends InstanceScript
@@ -192,6 +193,11 @@ public class MemoryOfDisaster extends InstanceScript
 		NpcStringId.I_CURSE_OUR_BLOOD_I_DESPISE_WHAT_WE_ARE_SHILEN
 	};
 	
+	/**
+	 * Initializes the {@code MemoryOfDisaster} instance script.<br>
+	 * This constructor sets up all required IDs for events and spawns.<br>
+	 * It registers specific behaviors for various creatures and NPCs.
+	 */
 	public MemoryOfDisaster()
 	{
 		super(TEMPLATE_ID);
@@ -206,6 +212,12 @@ public class MemoryOfDisaster extends InstanceScript
 		setCreatureAttackedId(this::onCreatureAttacked, BRONK, TENTACLE, SOLDIER, SOLDIER2, TEREDOR, SIEGE_GOLEM, WIRPHY, SILVERA);
 	}
 	
+	/**
+	 * Handles the logic for an {@code Npc} when it is spawned into the world.<br>
+	 * This method checks if the instance is valid and executes specific behaviors based on the {@code Npc} ID.<br>
+	 * It manages spawning additional entities, setting timers, and configuring AI movements or skills.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -220,7 +232,8 @@ public class MemoryOfDisaster extends InstanceScript
 					{
 						case "FIGHT":
 						{
-							addSpawn(npc, npc.getParameters().getInt("npcId"), npc.getLocation(), true, instance.getId());
+							final int npcId = npc.getParameters().getInt("npcId");
+							addSpawn(npc, npcId, npc.getLocation(), true, instance.getId());
 							switch (getRandom(3))
 							{
 								case 0:
@@ -246,7 +259,7 @@ public class MemoryOfDisaster extends InstanceScript
 						}
 						case "EVENT_B":
 						{
-							getTimers().addTimer("WARNING_TIME", 180000, npc, null);
+							startScriptTimer("WARNING_TIME", 180000, npc);
 							break;
 						}
 						case "EVENT_C":
@@ -257,16 +270,17 @@ public class MemoryOfDisaster extends InstanceScript
 						}
 						case "REINFORCE":
 						{
-							getTimers().addTimer("REINFORCE_SPAWN", 30000, npc, null);
+							startScriptTimer("REINFORCE_SPAWN", 30000, npc);
 							break;
 						}
 						default:
 						{
-							if (npc.getVariables().getString("type", "").equals("PULLER"))
+							final String type = npc.getVariables().getString("type", "");
+							if (type.equals("PULLER"))
 							{
 								addSkillCastDesire(npc, instance.getFirstPlayer(), PULLER_SKILL, 100000000);
 							}
-							else if (npc.getVariables().getString("type", "").equals("BOUNCER"))
+							else if (type.equals("BOUNCER"))
 							{
 								addSkillCastDesire(npc, instance.getFirstPlayer(), BOUNCER_SKILL, 100000000);
 							}
@@ -328,7 +342,7 @@ public class MemoryOfDisaster extends InstanceScript
 				case EARTH_WYRM_TRASKEN:
 				{
 					npc.setLHandId(TRANSPARENT_1HS);
-					getTimers().addTimer("ENTER_EVENT", 5000, npc, null);
+					startScriptTimer("ENTER_EVENT", 5000, npc);
 					break;
 				}
 				case SWOOP_CANNON:
@@ -341,6 +355,14 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the entities are in an instance zone.<br>
+	 * It manages attack desires between specific NPC types like soldiers and tentacles.<br>
+	 * It also triggers special events or timers based on player interactions with specific NPCs.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -354,7 +376,8 @@ public class MemoryOfDisaster extends InstanceScript
 					case SOLDIER:
 					case SOLDIER2:
 					{
-						if ((creature.getId() == TENTACLE) || ((creature.getId() == TEREDOR) && !creature.asNpc().isScriptValue(2)))
+						final int creatureId = creature.getId();
+						if ((creatureId == TENTACLE) || ((creatureId == TEREDOR) && !creature.asNpc().isScriptValue(2)))
 						{
 							addAttackDesire(npc, creature);
 						}
@@ -362,7 +385,8 @@ public class MemoryOfDisaster extends InstanceScript
 					}
 					case TENTACLE:
 					{
-						if ((creature.getId() == SOLDIER) || (creature.getId() == SOLDIER2))
+						final int creatureId = creature.getId();
+						if ((creatureId == SOLDIER) || (creatureId == SOLDIER2))
 						{
 							addAttackDesire(npc, creature);
 						}
@@ -384,7 +408,8 @@ public class MemoryOfDisaster extends InstanceScript
 				{
 					case INVISIBLE_NPC:
 					{
-						if (npc.getParameters().getString("type", "").equals("EVENT_C"))
+						final String typeParam = npc.getParameters().getString("type", "");
+						if (typeParam.equals("EVENT_C"))
 						{
 							final Npc siegeGolem = npc.getInstanceWorld().getNpc(SIEGE_GOLEM);
 							if (siegeGolem.isScriptValue(0))
@@ -393,14 +418,14 @@ public class MemoryOfDisaster extends InstanceScript
 								siegeGolem.abortAttack();
 								siegeGolem.abortCast();
 								siegeGolem.doCast(SIEGE_GOLEM_SKILL_1.getSkill());
-								world.getAliveNpcs(TEREDOR).stream().filter(n -> n.isScriptValue(1)).forEach(n -> getTimers().addTimer("TEREDOR_SUICIDE", 10000, n, null));
-								getTimers().addTimer("CHASING_TRAJAN_TIME", 5000, npc, null);
-								getTimers().addTimer("EARTHWORM_TIME", 15000, npc, null);
+								world.getAliveNpcs(TEREDOR).stream().filter(n -> n.isScriptValue(1)).forEach(n -> startScriptTimer("TEREDOR_SUICIDE", 10000, n));
+								startScriptTimer("CHASING_TRAJAN_TIME", 5000, npc);
+								startScriptTimer("EARTHWORM_TIME", 15000, npc);
 							}
 						}
-						else if (npc.getParameters().getString("type", "").equals("EVENT_B"))
+						else if (typeParam.equals("EVENT_B"))
 						{
-							getTimers().cancelTimers("WARNING_TIME");
+							cancelScriptTimer("WARNING_TIME", npc);
 						}
 						else if (npc.getVariables().getString("type", "").equals("PULLER"))
 						{
@@ -410,12 +435,7 @@ public class MemoryOfDisaster extends InstanceScript
 					}
 					case CONTROL_DARKELF_AWAKE:
 					{
-						final Player player = creature.asPlayer();
-						getTimers().addTimer("OPENING_DE_SCENE", 1000, e ->
-						{
-							playMovie(player, Movie.SC_AWAKENING_OPENING_D);
-							getTimers().addTimer("TIMER_ID_OP_SCEN_END", 25000, npc, player);
-						});
+						startScriptTimer("OPENING_DE_SCENE", 1000, npc, creature.asPlayer());
 						break;
 					}
 				}
@@ -423,6 +443,14 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific logic for various timed events within the instance.<br>
+	 * It executes actions like spawning NPCs, playing movies, or moving players based on the {@code event} string.
+	 * @param event The unique identifier for the timer event to be processed.
+	 * @param params The {@code StatSet} carrying the timer parameters.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance affected by the event.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
@@ -431,13 +459,13 @@ public class MemoryOfDisaster extends InstanceScript
 			case "EARTHQUAKE":
 			{
 				player.sendPacket(new Earthquake(player.getLocation(), 50, 4));
-				getTimers().addTimer("EARTHQUAKE", 10000, null, player);
+				startScriptTimer("EARTHQUAKE", 10000, player);
 				break;
 			}
 			case "END_OF_OPENING_SCENE":
 			{
 				player.teleToLocation(BATTLE_PORT, player.getInstanceWorld());
-				getTimers().addTimer("SPAWN_ROGIN", 10000, null, player);
+				startScriptTimer("SPAWN_ROGIN", 10000, player);
 				break;
 			}
 			case "SPAWN_ROGIN":
@@ -458,16 +486,17 @@ public class MemoryOfDisaster extends InstanceScript
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.CHIEF_REPORTING_IN);
 						npc.getVariables().set("talkId", 1);
-						getTimers().addTimer("ROGIN_TALK", 2000, npc, null);
+						startScriptTimer("ROGIN_TALK", 2000, npc);
 						break;
 					}
 					case 1:
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ENEMIES_ARE_APPROACHING_FORM_THE_SOUTH);
 						npc.getVariables().set("talkId", 2);
-						getTimers().addTimer("ROGIN_TALK", 2000, npc, null);
-						npc.getInstanceWorld().getNpc(TOROCCO).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ROGIN_I_M_HERE);
-						npc.getInstanceWorld().getNpc(BRONK).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.MM_I_SEE);
+						startScriptTimer("ROGIN_TALK", 2000, npc);
+						final Instance instanceWorld = npc.getInstanceWorld();
+						instanceWorld.getNpc(TOROCCO).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ROGIN_I_M_HERE);
+						instanceWorld.getNpc(BRONK).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.MM_I_SEE);
 						
 						// Set Bronk heading towards Rogin
 						break;
@@ -476,13 +505,13 @@ public class MemoryOfDisaster extends InstanceScript
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ELDERS_HAVEN_T_BEEN_MOVED_TO_SAFETY);
 						npc.getVariables().set("talkId", 3);
-						getTimers().addTimer("ROGIN_TALK", 2000, npc, null);
+						startScriptTimer("ROGIN_TALK", 2000, npc);
 						break;
 					}
 					case 3:
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.MANY_RESIDENTS_STILL_HAVEN_T_LEFT_THEIR_HOMES);
-						getTimers().addTimer("BRONK_TALK", 2000, npc.getInstanceWorld().getNpc(BRONK), null);
+						startScriptTimer("BRONK_TALK", 2000, npc.getInstanceWorld().getNpc(BRONK));
 						break;
 					}
 				}
@@ -496,7 +525,7 @@ public class MemoryOfDisaster extends InstanceScript
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THANK_YOU_FOR_THE_REPORT_ROGIN);
 						npc.getVariables().set("talkId", 1);
-						getTimers().addTimer("BRONK_TALK", 2000, npc, null);
+						startScriptTimer("BRONK_TALK", 2000, npc);
 						npc.setHeading(17036);
 						npc.broadcastPacket(new ValidateLocation(npc));
 						break;
@@ -505,7 +534,7 @@ public class MemoryOfDisaster extends InstanceScript
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.SOLDIERS_WE_RE_FIGHTING_A_BATTLE_THAT_CAN_T_BE_WON);
 						npc.getVariables().set("talkId", 2);
-						getTimers().addTimer("BRONK_TALK", 2000, npc, null);
+						startScriptTimer("BRONK_TALK", 2000, npc);
 						npc.setHeading(17036);
 						npc.broadcastPacket(new ValidateLocation(npc));
 						break;
@@ -514,21 +543,21 @@ public class MemoryOfDisaster extends InstanceScript
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.BUT_WE_HAVE_TO_DEFEND_OUR_VILLAGE_SO_WE_RE_FIGHTING);
 						npc.getVariables().set("talkId", 3);
-						getTimers().addTimer("BRONK_TALK", 2000, npc, null);
+						startScriptTimer("BRONK_TALK", 2000, npc);
 						break;
 					}
 					case 3:
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FOR_THE_FINE_WINES_AND_TREASURES_OF_ADEN);
 						npc.getVariables().set("talkId", 4);
-						getTimers().addTimer("BRONK_TALK", 2000, npc, null);
+						startScriptTimer("BRONK_TALK", 2000, npc);
 						break;
 					}
 					case 4:
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_M_PROUD_OF_EVERY_ONE_OF);
 						npc.getVariables().set("talkId", 5);
-						getTimers().addTimer("BRONK_TALK", 2000, npc, null);
+						startScriptTimer("BRONK_TALK", 2000, npc);
 						break;
 					}
 					case 5:
@@ -547,7 +576,7 @@ public class MemoryOfDisaster extends InstanceScript
 			{
 				final Npc soldier = addSpawn(SOLDIER, npc.getLocation(), false, 0, false, npc.getInstanceId());
 				soldier.getVariables().set("type", "AWAKENING_GUIDE");
-				getTimers().addTimer("REINFORCE_SPAWN", 40000, npc, null);
+				startScriptTimer("REINFORCE_SPAWN", 40000, npc);
 				break;
 			}
 			case "ATTACK_TIME":
@@ -580,7 +609,7 @@ public class MemoryOfDisaster extends InstanceScript
 			case "SECOND_PULL":
 			{
 				addSkillCastDesire(npc, npc.getInstanceWorld().getFirstPlayer(), PULLER_SKILL, 100000000);
-				getTimers().addTimer("DESPAWN_PULLER", 3000, npc, null);
+				startScriptTimer("DESPAWN_PULLER", 3000, npc);
 				break;
 			}
 			case "DESPAWN_PULLER":
@@ -604,7 +633,7 @@ public class MemoryOfDisaster extends InstanceScript
 				npc.setTarget(npc);
 				npc.doCast(TRASKEN_SKILL_1.getSkill());
 				npc.getInstanceWorld().getFirstPlayer().sendPacket(new Earthquake(npc.getLocation(), 50, 4));
-				getTimers().addTimer("TRASKEN_UNEQUIP", 2000, npc, null);
+				startScriptTimer("TRASKEN_UNEQUIP", 2000, npc);
 				break;
 			}
 			case "TRASKEN_UNEQUIP":
@@ -615,20 +644,20 @@ public class MemoryOfDisaster extends InstanceScript
 			case "PC_TEL_TIME":
 			{
 				player.sendPacket(new OnEventTrigger(FIRE_IN_DWARVEN_VILLAGE, false));
-				getTimers().cancelTimer("EARTHQUAKE", null, player);
+				cancelScriptTimer("EARTHQUAKE", player);
 				player.teleToLocation(DE_VILLAGE_START, player.getInstanceWorld());
 				break;
 			}
 			case "TIMER_ID_OP_SCEN_END":
 			{
 				npc.broadcastEvent("SCE_J4D_DARK_ELF_START", 8000, null);
-				getTimers().addTimer("TIMER_ID_END", 60000, npc, player);
+				startScriptTimer("TIMER_ID_END", 60000, npc, player);
 				break;
 			}
 			case "TIMER_ID_END":
 			{
 				playMovie(player, Movie.SC_AWAKENING_OPENING_F);
-				getTimers().addTimer("TIMER_ID_FINAL_ED_SCEN_END", 40000, npc, player);
+				startScriptTimer("TIMER_ID_FINAL_ED_SCEN_END", 40000, npc, player);
 				break;
 			}
 			case "TIMER_ID_FINAL_ED_SCEN_END":
@@ -636,6 +665,28 @@ public class MemoryOfDisaster extends InstanceScript
 				// myself->SetOneTimeQuestFlag(myself->c_ai0, 10491, 1);
 				finishInstance(player, 0);
 				player.sendPacket(new TutorialShowHtml(getHtm(player, "calltochange_end.htm")));
+				break;
+			}
+			case "OPENING_DE_SCENE":
+			{
+				playMovie(player, Movie.SC_AWAKENING_OPENING_D);
+				startScriptTimer("TIMER_ID_OP_SCEN_END", 25000, npc, player);
+				break;
+			}
+			case "OPENING_SCENE":
+			{
+				params.getObject("instance", Instance.class).getPlayers().forEach(p ->
+				{
+					p.sendPacket(new OnEventTrigger(FIRE_IN_DWARVEN_VILLAGE, true));
+					playMovie(p, Movie.SC_AWAKENING_OPENING);
+					startScriptTimer("EARTHQUAKE", 10000, p);
+					startScriptTimer("END_OF_OPENING_SCENE", 32000, p);
+				});
+				break;
+			}
+			case "DESPAWN_AWAKENING_GUIDE":
+			{
+				npc.deleteMe();
 				break;
 			}
 			case "TIMER_ID_DIE":
@@ -648,44 +699,56 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the opening scene for all players in the instance.<br>
+	 * It triggers specific movies and starts several timers.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
-		getTimers().addTimer("OPENING_SCENE", 1000, e -> instance.getPlayers().forEach(p ->
-		{
-			p.sendPacket(new OnEventTrigger(FIRE_IN_DWARVEN_VILLAGE, true));
-			playMovie(p, Movie.SC_AWAKENING_OPENING);
-			getTimers().addTimer("EARTHQUAKE", 10000, null, p);
-			getTimers().addTimer("END_OF_OPENING_SCENE", 32000, null, p);
-		}));
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("OPENING_SCENE", params, 1000, null, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes its movement.<br>
+	 * It updates the next move destination or triggers specific actions based on the current location.<br>
+	 * For example, it handles pathing for dwarves and manages timers or dialogue for other NPCs.
+	 * @param npc The {@code Npc} that finished moving.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
-		if (ArrayUtil.contains(DWARVES, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(DWARVES, npcId))
 		{
-			if ((npc.getX() == DWARVES_MOVE_1.getX()) && (npc.getY() == DWARVES_MOVE_1.getY()))
+			final int x = npc.getX();
+			final int y = npc.getY();
+			if ((x == DWARVES_MOVE_1.getX()) && (y == DWARVES_MOVE_1.getY()))
 			{
 				addMoveToDesire(npc, DWARVES_MOVE_2, 23);
 			}
-			else if ((npc.getX() == DWARVES_MOVE_2.getX()) && (npc.getY() == DWARVES_MOVE_2.getY()))
+			else if ((x == DWARVES_MOVE_2.getX()) && (y == DWARVES_MOVE_2.getY()))
 			{
 				addMoveToDesire(npc, DWARVES_MOVE_3, 23);
 			}
-			else if ((npc.getX() == DWARVES_MOVE_3.getX()) && (npc.getY() == DWARVES_MOVE_3.getY()))
+			else if ((x == DWARVES_MOVE_3.getX()) && (y == DWARVES_MOVE_3.getY()))
 			{
 				addMoveToDesire(npc, getRandomEntry(DWARVES_MOVE_RANDOM), 23);
 			}
 		}
 		
-		switch (npc.getId())
+		switch (npcId)
 		{
 			case ROGIN:
 			{
 				if ((npc.getX() == ROGIN_MOVE.getX()) && (npc.getY() == ROGIN_MOVE.getY()))
 				{
-					getTimers().addTimer("ROGIN_TALK", 3000, npc, null);
+					startScriptTimer("ROGIN_TALK", 3000, npc);
 				}
 				break;
 			}
@@ -695,25 +758,27 @@ public class MemoryOfDisaster extends InstanceScript
 				{
 					case "AWAKENING_GUIDE":
 					{
-						if ((npc.getX() == AWAKENING_GUIDE_MOVE_1.getX()) && (npc.getY() == AWAKENING_GUIDE_MOVE_1.getY()))
+						final int x = npc.getX();
+						final int y = npc.getY();
+						if ((x == AWAKENING_GUIDE_MOVE_1.getX()) && (y == AWAKENING_GUIDE_MOVE_1.getY()))
 						{
 							addMoveToDesire(npc, AWAKENING_GUIDE_MOVE_2, 23);
 						}
-						else if ((npc.getX() == AWAKENING_GUIDE_MOVE_2.getX()) && (npc.getY() == AWAKENING_GUIDE_MOVE_2.getY()))
+						else if ((x == AWAKENING_GUIDE_MOVE_2.getX()) && (y == AWAKENING_GUIDE_MOVE_2.getY()))
 						{
 							addMoveToDesire(npc, AWAKENING_GUIDE_MOVE_3, 23);
 						}
-						else if ((npc.getX() == AWAKENING_GUIDE_MOVE_3.getX()) && (npc.getY() == AWAKENING_GUIDE_MOVE_3.getY()))
+						else if ((x == AWAKENING_GUIDE_MOVE_3.getX()) && (y == AWAKENING_GUIDE_MOVE_3.getY()))
 						{
 							addMoveToDesire(npc, AWAKENING_GUIDE_MOVE_4, 23);
 						}
-						else if ((npc.getX() == AWAKENING_GUIDE_MOVE_4.getX()) && (npc.getY() == AWAKENING_GUIDE_MOVE_4.getY()))
+						else if ((x == AWAKENING_GUIDE_MOVE_4.getX()) && (y == AWAKENING_GUIDE_MOVE_4.getY()))
 						{
 							addMoveToDesire(npc, AWAKENING_GUIDE_MOVE_5, 23);
 						}
-						else if ((npc.getX() == AWAKENING_GUIDE_MOVE_5.getX()) && (npc.getY() == AWAKENING_GUIDE_MOVE_5.getY()))
+						else if ((x == AWAKENING_GUIDE_MOVE_5.getX()) && (y == AWAKENING_GUIDE_MOVE_5.getY()))
 						{
-							getTimers().addTimer("DESPAWN_AWAKENING_GUIDE", 1000, e -> npc.deleteMe());
+							startScriptTimer("DESPAWN_AWAKENING_GUIDE", 1000, npc);
 						}
 						break;
 					}
@@ -734,6 +799,12 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature is attacked within the instance.<br>
+	 * This method checks if the attacker is an {@code Npc} and updates attack counters.<br>
+	 * It triggers specific death conditions or spawns based on the target {@code Npc} ID.
+	 * @param event The {@code OnCreatureAttacked} event containing the attacker and target.
+	 */
 	private void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Instance world = event.getTarget().getInstanceWorld();
@@ -741,7 +812,8 @@ public class MemoryOfDisaster extends InstanceScript
 		{
 			final Npc npc = event.getTarget().asNpc();
 			final Npc attacker = event.getAttacker().asNpc();
-			if (ArrayUtil.contains(DWARVES, npc.getId()))
+			final int npcId = npc.getId();
+			if (ArrayUtil.contains(DWARVES, npcId))
 			{
 				final int attackCount = npc.getVariables().getInt("attackCount", 0) + 1;
 				if (attackCount == 10)
@@ -754,7 +826,7 @@ public class MemoryOfDisaster extends InstanceScript
 				}
 			}
 			
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case BRONK:
 				{
@@ -786,7 +858,7 @@ public class MemoryOfDisaster extends InstanceScript
 						npc.doDie(attacker);
 						if (!isBronKiller)
 						{
-							addSpawn(npc.getSummoner().asNpc(), npc.getId(), npc.getLocation(), true, world.getId());
+							addSpawn(npc.getSummoner().asNpc(), npcId, npc.getLocation(), true, world.getId());
 						}
 					}
 					else
@@ -804,7 +876,7 @@ public class MemoryOfDisaster extends InstanceScript
 						if (attackCount == 20)
 						{
 							npc.doDie(attacker);
-							addSpawn(npc.getSummoner().asNpc(), npc.getId(), npc.getLocation(), true, world.getId());
+							addSpawn(npc.getSummoner().asNpc(), npcId, npc.getLocation(), true, world.getId());
 						}
 						else
 						{
@@ -854,10 +926,17 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic that occurs when a creature dies.<br>
+	 * This method checks if specific NPCs like {@code BRONK} or {@code SILVERA} were killed.<br>
+	 * It triggers dialogue broadcasts and starts timers based on which NPC died.
+	 * @param event The {@code OnCreatureDeath} event containing the target creature.
+	 */
 	private void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
-		if (npc.getId() == BRONK)
+		final int npcId = npc.getId();
+		if (npcId == BRONK)
 		{
 			for (Npc dwarf : npc.getInstanceWorld().getNpcs(DWARVES))
 			{
@@ -872,15 +951,23 @@ public class MemoryOfDisaster extends InstanceScript
 			}
 			
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.UGH_IF_I_SEE_YOU_IN_THE_SPIRIT_WORLD_FIRST_ROUND_IS_ON_ME);
-			getTimers().addTimer("ATTACK_TIME", 1000, npc, null);
-			getTimers().addTimer("RUN_TIME", 10000, npc, null);
+			startScriptTimer("ATTACK_TIME", 1000, npc);
+			startScriptTimer("RUN_TIME", 10000, npc);
 		}
-		else if (npc.getId() == SILVERA)
+		else if (npcId == SILVERA)
 		{
 			npc.getInstanceWorld().getNpcs(DWARVES).forEach(n -> n.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(SHOUT_SILVERA_DEATH)));
 		}
 	}
 	
+	/**
+	 * This method handles logic that occurs after a spell is finished.<br>
+	 * It triggers specific behaviors for different {@code Npc} types based on the {@code Skill} used.<br>
+	 * The behavior varies depending on whether the NPC is a siege golem, an invisible NPC, or other entities.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who cast the spell.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -897,13 +984,14 @@ public class MemoryOfDisaster extends InstanceScript
 			}
 			case INVISIBLE_NPC:
 			{
-				if (npc.getVariables().getString("type", "").equals("PULLER") && (skill.getId() == PULLER_SKILL.getSkillId()) && npc.isScriptValue(0))
+				final String type = npc.getVariables().getString("type", "");
+				if (type.equals("PULLER") && (skill.getId() == PULLER_SKILL.getSkillId()) && npc.isScriptValue(0))
 				{
 					npc.teleToLocation(PULLER_TELEPORT, npc.getInstanceWorld());
 					npc.setScriptValue(1);
-					getTimers().addTimer("SECOND_PULL", 2000, npc, null);
+					startScriptTimer("SECOND_PULL", 2000, npc);
 				}
-				else if (npc.getVariables().getString("type", "").equals("BOUNCER") && (skill.getId() == BOUNCER_SKILL.getSkillId()))
+				else if (type.equals("BOUNCER") && (skill.getId() == BOUNCER_SKILL.getSkillId()))
 				{
 					npc.deleteMe();
 				}
@@ -924,10 +1012,11 @@ public class MemoryOfDisaster extends InstanceScript
 			{
 				if (skill.getId() == TRASKEN_SKILL_1.getSkillId())
 				{
-					playMovie(npc.getInstanceWorld().getFirstPlayer(), Movie.SC_AWAKENING_OPENING_C);
-					npc.setTarget(npc.getInstanceWorld().getNpc(SIEGE_GOLEM));
+					final Instance world = npc.getInstanceWorld();
+					playMovie(world.getFirstPlayer(), Movie.SC_AWAKENING_OPENING_C);
+					npc.setTarget(world.getNpc(SIEGE_GOLEM));
 					npc.doCast(TRASKEN_SKILL_2.getSkill());
-					getTimers().addTimer("PC_TEL_TIME", 23000, npc, npc.getInstanceWorld().getFirstPlayer());
+					startScriptTimer("PC_TEL_TIME", 23000, npc, world.getFirstPlayer());
 				}
 				else if (skill.getId() == TRASKEN_SKILL_2.getSkillId())
 				{
@@ -968,18 +1057,33 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific events received by an {@code Npc}.<br>
+	 * This method checks for the {@code SCE_J4D_DARK_ELF_START} event.<br>
+	 * If triggered inside a valid instance, it starts a random timer.
+	 * @param event The name of the event being processed.
+	 * @param sender The {@code Npc} that sent the event.
+	 * @param receiver The {@code Npc} receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the superclass method call.
+	 */
 	@Override
 	public String onEventReceived(String event, Npc sender, Npc receiver, WorldObject reference)
 	{
 		final Instance instance = receiver.getInstanceWorld();
 		if (isInInstance(instance) && event.equals("SCE_J4D_DARK_ELF_START"))
 		{
-			getTimers().addTimer("TIMER_ID_DIE", getRandom(60000) + 5000, receiver, null);
+			startScriptTimer("TIMER_ID_DIE", getRandom(60000) + 5000, receiver);
 		}
 		
 		return super.onEventReceived(event, sender, receiver, reference);
 	}
 	
+	/**
+	 * This method handles the logic when a player attempts to change their class.<br>
+	 * It triggers the entry into the instance for the player involved in the event.
+	 * @param event The {@code OnPlayerCallToChangeClass} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_CALL_TO_CHANGE_CLASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerCallToChangeClass(OnPlayerCallToChangeClass event)
@@ -987,6 +1091,12 @@ public class MemoryOfDisaster extends InstanceScript
 		enterInstance(event.getPlayer(), null, TEMPLATE_ID);
 	}
 	
+	/**
+	 * This method handles logic when a player logs into the instance.<br>
+	 * It checks if the player is eligible for a class change tutorial.<br>
+	 * If requirements are met, it sends a packet to prompt the player to change classes.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -997,9 +1107,11 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 		
 		final Player player = event.getPlayer();
-		if ((player.getLevel() > 84) && player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) && !player.isSubClassActive() && (player.getPlayerClass() != PlayerClass.JUDICATOR) && (player.getRace() != Race.ERTHEIA))
+		final PlayerClass playerClass = player.getPlayerClass();
+		
+		if ((player.getLevel() > 84) && player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) && !player.isSubClassActive() && (playerClass != PlayerClass.JUDICATOR) && (player.getRace() != Race.ERTHEIA))
 		{
-			for (PlayerClass newClass : player.getPlayerClass().getNextClasses())
+			for (PlayerClass newClass : playerClass.getNextClasses())
 			{
 				player.sendPacket(new ExCallToChangeClass(newClass.getId(), false));
 				showOnScreenMsg(player, NpcStringId.FREE_THE_GIANT_FROM_HIS_IMPRISONMENT_AND_AWAKEN_YOUR_TRUE_POWER, ExShowScreenMessage.TOP_CENTER, 5000);
@@ -1007,6 +1119,12 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic when a player's level changes.<br>
+	 * It checks if the player meets specific requirements to trigger a class change prompt.<br>
+	 * If conditions are met, it sends a packet and displays a message on the screen.
+	 * @param event The {@code OnPlayerLevelChanged} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLevelChanged(OnPlayerLevelChanged event)
@@ -1027,6 +1145,11 @@ public class MemoryOfDisaster extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code MemoryOfDisaster} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MemoryOfDisaster();

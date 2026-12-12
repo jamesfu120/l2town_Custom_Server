@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of magical attack speed effects to a character.<br>
+ * It modifies the {@code Stat} values associated with magical combat speed.
  * @author Sdw
  */
 public class MagicalAttackSpeed extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicalAttackSpeed} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalAttackSpeed(StatSet params)
 	{
 		super(params, Stat.MAGIC_ATTACK_SPEED);

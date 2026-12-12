@@ -970,6 +970,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70765" name="Shining Pendant Polish" additionalName="Event" type="EtcItem">
 		<!-- Shining varnish to enchant pendants. Can be used on Dragon Pendants up to + 8, and keeps the pendant upgrade level and the existing enchant level intact even if the enchant fails. -->
@@ -992,6 +995,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70767" name="Special Dragon's Fruit" additionalName="3 hours" type="EtcItem">
 		<!-- For 20 minutes, P./M. Atk. +12%, P./M. Def. +15%, Max. HP/CP/MP +25%, HP/MP Recovery Bonus +30%. P./M. Critical Rate +10, P./M. Critical Damage +5%.Vampiric Rage Effect +5%. XP and SP gained through hunting +10%. Cooldown is 1 minute. Buff remains after death. -->
@@ -1404,6 +1410,7 @@
 		<!-- P. Def. +18, M. Def. +9, P./ M. Evasion +1, Max HP/MP/CP +50, Atk./ Casting Speed +6, Speed +4. -->
 		<set name="icon" val="icon.npoint_talisman_stat" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="120" />

@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.herobook;
 
 /**
+ * This class acts as a data container for {@code HeroBook} information.<br>
+ * It stores the necessary properties and state required by the {@code HeroBook} mechanic.
  * @author Index
  */
 public class HeroBookInfoHolder
@@ -28,25 +30,49 @@ public class HeroBookInfoHolder
 	private int _currentLevel;
 	private int _currentExp;
 	
+	/**
+	 * Creates a new instance of {@code HeroBookInfoHolder}.<br>
+	 * This constructor initializes the holder with default values.
+	 */
 	public HeroBookInfoHolder()
 	{
 	}
 	
+	/**
+	 * Retrieves the current level of the hero book.<br>
+	 * This value is stored in the {@code _currentLevel} field.
+	 * @return The current level as an {@code int}.
+	 */
 	public int getCurrentLevel()
 	{
 		return _currentLevel;
 	}
 	
+	/**
+	 * Updates the current level of the hero book.<br>
+	 * This method sets the {@code _currentLevel} field to a new value.
+	 * @param currentLevel The new level to set for the hero book.
+	 */
 	public void setCurrentLevel(int currentLevel)
 	{
 		_currentLevel = currentLevel;
 	}
 	
+	/**
+	 * Retrieves the current experience points.<br>
+	 * This value represents the progress made toward the next level.
+	 * @return The current amount of experience as an {@code int}.
+	 */
 	public int getCurrentExp()
 	{
 		return _currentExp;
 	}
 	
+	/**
+	 * Updates the current experience points.<br>
+	 * This method sets the {@code _currentExp} field to a new value.
+	 * @param currentExp The new amount of experience to set.
+	 */
 	public void setCurrentExp(int currentExp)
 	{
 		_currentExp = currentExp;

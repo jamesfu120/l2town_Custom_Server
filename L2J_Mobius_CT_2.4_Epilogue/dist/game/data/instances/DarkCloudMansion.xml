@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="30" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="30" />
-	<exitPoint x="139968" y="150367" z="-3111" />
+	<time duration="30" empty="1" />
+	<locations>
+		<exit type="FIXED">
+			<location x="139968" y="150367" z="-3111" />
+		</exit>
+	</locations>
 	<doorlist>
 		<door id="24230001" />
 		<door id="24230002" />

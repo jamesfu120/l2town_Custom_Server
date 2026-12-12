@@ -22,6 +22,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * This annotation marks a field as a string that should be sent to the client.<br>
+ * It helps identify which data needs to be synchronized with the game client.
  * @author UnAfraid
  */
 @Retention(RetentionPolicy.RUNTIME)

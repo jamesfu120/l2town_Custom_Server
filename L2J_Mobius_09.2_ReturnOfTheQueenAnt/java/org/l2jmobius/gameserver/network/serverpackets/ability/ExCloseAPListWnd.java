@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to close the Active Power list window for the client.<br>
+ * It informs the {@code GameClient} that the specific UI element should be hidden.
  * @author UnAfraid
  */
 public class ExCloseAPListWnd extends ServerPacket
 {
 	public static final ExCloseAPListWnd STATIC_PACKET = new ExCloseAPListWnd();
 	
+	/**
+	 * Private constructor for the {@code ExCloseAPListWnd} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the static {@code STATIC_PACKET} instance.
+	 */
 	private ExCloseAPListWnd()
 	{
 	}

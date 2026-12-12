@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommission;
 
 /**
+ * This packet is sent by the client to request a specific item for a commission.<br>
+ * It allows the player to select an item from their inventory to be registered with the {@code ItemCommissionManager}.
  * @author NosBit
  */
 public class RequestCommissionRegisteredItem extends ClientPacket

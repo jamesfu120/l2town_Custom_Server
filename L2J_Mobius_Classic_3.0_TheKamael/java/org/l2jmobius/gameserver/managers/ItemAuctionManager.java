@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.item.auction.ItemAuctionInstance;
 
 /**
+ * Manages the lifecycle and operations of item auctions within the game world.<br>
+ * This class handles auction data, including creation, listing, and retrieval from the database.
  * @author Forsaiken
  */
 public class ItemAuctionManager implements IXmlReader
@@ -47,6 +49,12 @@ public class ItemAuctionManager implements IXmlReader
 	private final Map<Integer, ItemAuctionInstance> _managerInstances = new HashMap<>();
 	private final AtomicInteger _auctionIds = new AtomicInteger(1);
 	
+	/**
+	 * Initializes the {@code ItemAuctionManager}.<br>
+	 * This constructor checks if item auctions are enabled in the configuration.<br>
+	 * It retrieves the last auction ID from the database to set the starting point for new IDs.<br>
+	 * Finally, it calls the {@code load()} method to prepare the manager.
+	 */
 	protected ItemAuctionManager()
 	{
 		if (!GeneralConfig.ALT_ITEM_AUCTION_ENABLED)
@@ -72,6 +80,11 @@ public class ItemAuctionManager implements IXmlReader
 		load();
 	}
 	
+	/**
+	 * This method initializes the auction data.<br>
+	 * It clears existing instances from the manager.<br>
+	 * It loads new data from the {@code data/ItemAuctions.xml} file.
+	 */
 	@Override
 	public void load()
 	{
@@ -80,6 +93,13 @@ public class ItemAuctionManager implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _managerInstances.size() + " instances.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load auction instances.<br>
+	 * It reads data from the XML file and stores it in the manager.<br>
+	 * If a duplicate ID is found, an error will be logged.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the configuration.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -113,6 +133,11 @@ public class ItemAuctionManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Shuts down all active auction instances.<br>
+	 * This method iterates through the {@code _managerInstances} map.<br>
+	 * It calls the {@code shutdown()} method on every {@code ItemAuctionInstance}.
+	 */
 	public void shutdown()
 	{
 		for (ItemAuctionInstance instance : _managerInstances.values())
@@ -121,16 +146,33 @@ public class ItemAuctionManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves a specific {@code ItemAuctionInstance} based on its unique ID.<br>
+	 * This method looks up the instance in the internal manager map.
+	 * @param instanceId The unique identifier of the auction instance to retrieve.
+	 * @return The {@code ItemAuctionInstance} associated with the provided ID, or {@code null} if not found.
+	 */
 	public ItemAuctionInstance getManagerInstance(int instanceId)
 	{
 		return _managerInstances.get(instanceId);
 	}
 	
+	/**
+	 * Retrieves the next unique identifier for an auction.<br>
+	 * This method increments the internal counter every time it is called.
+	 * @return The next available {@code int} ID for a new auction.
+	 */
 	public int getNextAuctionId()
 	{
 		return _auctionIds.getAndIncrement();
 	}
 	
+	/**
+	 * Removes an auction from the database.<br>
+	 * This method deletes all records associated with a specific {@code auctionId}.<br>
+	 * It removes data from both the {@code item_auction} and {@code item_auction_bid} tables.
+	 * @param auctionId The unique identifier of the auction to delete.
+	 */
 	public static void deleteAuction(int auctionId)
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -154,8 +196,9 @@ public class ItemAuctionManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of {@code ItemAuctionManager}.
-	 * @return single instance of {@code ItemAuctionManager}
+	 * Retrieves the singleton instance of {@code ItemAuctionManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code ItemAuctionManager} instance.
 	 */
 	public static ItemAuctionManager getInstance()
 	{

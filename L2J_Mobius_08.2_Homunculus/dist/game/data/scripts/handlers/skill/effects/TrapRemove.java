@@ -29,13 +29,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trap Remove effect implementation.
+ * This class handles the logic for removing traps from a target area.<br>
+ * It implements the {@code TrapRemove} effect to clear active traps.<br>
+ * Use this class when a skill or action needs to eliminate nearby {@code Trap} instances.
  * @author UnAfraid
  */
 public class TrapRemove extends AbstractEffect
 {
 	private final int _power;
 	
+	/**
+	 * Creates a new instance of the {@code TrapRemove} effect.<br>
+	 * This constructor initializes the effect using provided statistics.<br>
+	 * It requires the {@code power} value to be present in the input set.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public TrapRemove(StatSet params)
 	{
 		if (params.isEmpty())
@@ -46,12 +54,26 @@ public class TrapRemove extends AbstractEffect
 		_power = params.getInt("power");
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a trap removal.<br>
+	 * This method checks if the target is a valid trap and disarms it.<br>
+	 * It also handles script notifications and player messages.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being affected by the action.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

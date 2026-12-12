@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet notifies the client that a relationship between two actors has changed.<br>
+ * It is used to update social statuses such as friendship or enmity.
  * @author Luca Baldi
  */
 public class RelationChanged extends ServerPacket
@@ -42,6 +44,13 @@ public class RelationChanged extends ServerPacket
 	private final int _karma;
 	private final int _pvpFlag;
 	
+	/**
+	 * Creates a new {@code RelationChanged} packet for a specific character.<br>
+	 * This updates the relationship status between players or entities.
+	 * @param activeChar The {@code Playable} entity whose relation is changing.
+	 * @param relation The integer bitmask representing the new relation type.
+	 * @param autoattackable A boolean indicating if the character can be targeted by auto-attack.
+	 */
 	public RelationChanged(Playable activeChar, int relation, boolean autoattackable)
 	{
 		_objectId = activeChar.getObjectId();

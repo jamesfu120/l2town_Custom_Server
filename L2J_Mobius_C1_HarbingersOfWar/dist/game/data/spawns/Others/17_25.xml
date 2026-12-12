@@ -1,19 +1,518 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="17_25">
-		<npc id="20545" x="-87140" y="251482" z="-3608" heading="62051" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-86529" y="251952" z="-3624" heading="37512" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-84860" y="251242" z="-3592" heading="23095" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-76457" y="254228" z="-3208" heading="52895" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-75504" y="252167" z="-3328" heading="13878" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-74866" y="255282" z="-3216" heading="3550" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-74412" y="253200" z="-3328" heading="41180" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-74250" y="256558" z="-3120" heading="2192" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-74019" y="256725" z="-3120" heading="63612" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-73363" y="253876" z="-3328" heading="21407" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-73186" y="254866" z="-3280" heading="40305" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-72971" y="255123" z="-3256" heading="22286" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="20545" x="-71081" y="254981" z="-3232" heading="48948" respawnDelay="25" /> <!-- Young Keltir -->
-		<npc id="27003" x="-96984" y="247644" z="-3640" heading="20794" respawnDelay="180" /> <!-- Spirit Of Mirrors -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t17_25_001">
+		<territories>
+			<territory name="t17_25_001" minZ="-3632" maxZ="-3132">
+				<node x="-77220" y="253656" />
+				<node x="-75280" y="251732" />
+				<node x="-71332" y="253756" />
+				<node x="-71416" y="254696" />
+				<node x="-74252" y="257300" />
+				<node x="-76076" y="255984" />
+			</territory>
+		</territories>
+		<npc id="18003" count="15" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20432" count="3" respawnTime="15sec" /> <!-- Elpy -->
+	</spawn>
+	<spawn name="t17_25_002">
+		<territories>
+			<territory name="t17_25_002" minZ="-3484" maxZ="-3184">
+				<node x="-73328" y="253440" />
+				<node x="-71828" y="254140" />
+				<node x="-72448" y="255004" />
+				<node x="-73676" y="254344" />
+			</territory>
+		</territories>
+		<npc id="18003" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20432" count="1" respawnTime="15sec" /> <!-- Elpy -->
+	</spawn>
+	<spawn name="t17_25_003">
+		<territories>
+			<territory name="t17_25_003" minZ="-3452" maxZ="-3152">
+				<node x="-76472" y="253732" />
+				<node x="-75120" y="252192" />
+				<node x="-73940" y="253452" />
+				<node x="-76064" y="254504" />
+			</territory>
+		</territories>
+		<npc id="18003" count="4" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20432" count="1" respawnTime="15sec" /> <!-- Elpy -->
+	</spawn>
+	<spawn name="t17_25_003_01">
+		<territories>
+			<territory name="t17_25_003_01" minZ="-3352" maxZ="-3052">
+				<node x="-71020" y="254768" />
+				<node x="-69228" y="256660" />
+				<node x="-70320" y="256880" />
+				<node x="-71732" y="255364" />
+			</territory>
+		</territories>
+		<npc id="18003" count="6" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20432" count="1" respawnTime="15sec" /> <!-- Elpy -->
+	</spawn>
+	<spawn name="t17_25_004">
+		<territories>
+			<territory name="t17_25_004" minZ="-3824" maxZ="-3474">
+				<node x="-83700" y="246444" />
+				<node x="-80040" y="242844" />
+				<node x="-79760" y="243872" />
+				<node x="-79824" y="248404" />
+				<node x="-81332" y="249704" />
+				<node x="-82868" y="248960" />
+			</territory>
+		</territories>
+		<npc id="20432" count="3" respawnTime="15sec" /> <!-- Elpy -->
+		<npc id="20545" count="5" respawnTime="15sec" /> <!-- Young Keltir -->
+		<npc id="20481" count="5" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t17_25_005">
+		<territories>
+			<territory name="t17_25_005" minZ="-3796" maxZ="-3596">
+				<node x="-82900" y="246312" />
+				<node x="-80292" y="244212" />
+				<node x="-80592" y="246720" />
+				<node x="-82212" y="247684" />
+			</territory>
+		</territories>
+		<npc id="20545" count="2" respawnTime="15sec" /> <!-- Young Keltir -->
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+	</spawn>
+	<spawn name="t17_25_006">
+		<territories>
+			<territory name="t17_25_006" minZ="-3804" maxZ="-3604">
+				<node x="-82192" y="248184" />
+				<node x="-80608" y="247660" />
+				<node x="-80912" y="249072" />
+				<node x="-81840" y="249244" />
+				<node x="-82476" y="248752" />
+			</territory>
+		</territories>
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+	</spawn>
+	<spawn name="t17_25_007">
+		<territories>
+			<territory name="t17_25_007" minZ="-3800" maxZ="-3600">
+				<node x="-82956" y="248876" />
+				<node x="-81004" y="249784" />
+				<node x="-81784" y="251268" />
+				<node x="-83776" y="250848" />
+			</territory>
+		</territories>
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_008">
+		<territories>
+			<territory name="t17_25_008" minZ="-3804" maxZ="-3454">
+				<node x="-87752" y="250932" />
+				<node x="-81812" y="251296" />
+				<node x="-83320" y="254864" />
+				<node x="-85688" y="256360" />
+				<node x="-87164" y="256368" />
+			</territory>
+		</territories>
+		<npc id="18003" count="5" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20545" count="8" respawnTime="15sec" /> <!-- Young Keltir -->
+		<npc id="20481" count="5" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t17_25_009">
+		<territories>
+			<territory name="t17_25_009" minZ="-3716" maxZ="-3466">
+				<node x="-87172" y="251152" />
+				<node x="-85780" y="251660" />
+				<node x="-86320" y="252392" />
+				<node x="-87176" y="252552" />
+			</territory>
+		</territories>
+		<npc id="18003" count="6" respawnTime="15sec" /> <!-- Bearded Keltir -->
+	</spawn>
+	<spawn name="t17_25_010">
+		<territories>
+			<territory name="t17_25_010" minZ="-3800" maxZ="-3550">
+				<node x="-84948" y="251924" />
+				<node x="-82520" y="251696" />
+				<node x="-83496" y="253392" />
+				<node x="-86828" y="253380" />
+			</territory>
+		</territories>
+		<npc id="20545" count="2" respawnTime="15sec" /> <!-- Young Keltir -->
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+	</spawn>
+	<spawn name="t17_25_011">
+		<territories>
+			<territory name="t17_25_011" minZ="-3828" maxZ="-3628">
+				<node x="-87000" y="253860" />
+				<node x="-83436" y="253656" />
+				<node x="-84680" y="255144" />
+				<node x="-86068" y="256136" />
+				<node x="-86856" y="255892" />
+			</territory>
+		</territories>
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="3" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_012">
+		<territories>
+			<territory name="t17_25_012" minZ="-3796" maxZ="-3596">
+				<node x="-84356" y="237484" />
+				<node x="-83372" y="237784" />
+				<node x="-81188" y="240064" />
+				<node x="-80076" y="242736" />
+				<node x="-80668" y="243404" />
+				<node x="-85216" y="238120" />
+			</territory>
+		</territories>
+		<npc id="20432" count="4" respawnTime="15sec" /> <!-- Elpy -->
+		<npc id="20545" count="4" respawnTime="15sec" /> <!-- Young Keltir -->
+		<npc id="20481" count="4" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="4" respawnTime="15sec" /> <!-- Elder Keltir -->
+	</spawn>
+	<spawn name="t17_25_013">
+		<territories>
+			<territory name="t17_25_013" minZ="-3788" maxZ="-3288">
+				<node x="-91296" y="240092" />
+				<node x="-87728" y="236608" />
+				<node x="-84276" y="239432" />
+				<node x="-92264" y="245928" />
+			</territory>
+		</territories>
+		<npc id="20545" count="7" respawnTime="15sec" /> <!-- Young Keltir -->
+		<npc id="20481" count="7" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="5" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="5" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_014">
+		<territories>
+			<territory name="t17_25_014" minZ="-3732" maxZ="-3532">
+				<node x="-89144" y="239976" />
+				<node x="-87864" y="240096" />
+				<node x="-87284" y="241648" />
+				<node x="-89152" y="242424" />
+				<node x="-90164" y="241120" />
+			</territory>
+		</territories>
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+	</spawn>
+	<spawn name="t17_25_015">
+		<territories>
+			<territory name="t17_25_015" minZ="-3792" maxZ="-3592">
+				<node x="-87608" y="238556" />
+				<node x="-87208" y="236976" />
+				<node x="-84924" y="238120" />
+				<node x="-85924" y="239844" />
+			</territory>
+		</territories>
+		<npc id="20481" count="2" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+	</spawn>
+	<spawn name="t17_25_016">
+		<territories>
+			<territory name="t17_25_016" minZ="-3760" maxZ="-3360">
+				<node x="-95004" y="236492" />
+				<node x="-90780" y="239460" />
+				<node x="-92464" y="245728" />
+				<node x="-93960" y="246336" />
+				<node x="-98060" y="244488" />
+				<node x="-98048" y="238432" />
+			</territory>
+		</territories>
+		<npc id="20544" count="6" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="16" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="11" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_017">
+		<territories>
+			<territory name="t17_25_017" minZ="-3516" maxZ="-3166">
+				<node x="-95140" y="238540" />
+				<node x="-93792" y="238480" />
+				<node x="-92052" y="240636" />
+				<node x="-94076" y="241600" />
+				<node x="-95408" y="239936" />
+			</territory>
+		</territories>
+		<npc id="20544" count="2" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="4" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_018">
+		<territories>
+			<territory name="t17_25_018" minZ="-3600" maxZ="-3150">
+				<node x="-97544" y="239120" />
+				<node x="-95904" y="238644" />
+				<node x="-95852" y="241120" />
+				<node x="-97728" y="241732" />
+			</territory>
+		</territories>
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="2" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_019">
+		<territories>
+			<territory name="t17_25_019" minZ="-3608" maxZ="-3408">
+				<node x="-94056" y="242340" />
+				<node x="-93236" y="242288" />
+				<node x="-92896" y="242684" />
+				<node x="-92896" y="242924" />
+				<node x="-93228" y="243440" />
+				<node x="-93624" y="243504" />
+				<node x="-94188" y="243336" />
+				<node x="-94276" y="242792" />
+			</territory>
+		</territories>
+		<npc id="20130" count="4" respawnTime="15sec" /> <!-- Orc -->
+	</spawn>
+	<spawn name="t17_25_020">
+		<territories>
+			<territory name="t17_25_020" minZ="-3672" maxZ="-3472">
+				<node x="-94060" y="244136" />
+				<node x="-92596" y="243852" />
+				<node x="-92680" y="244992" />
+				<node x="-94732" y="244604" />
+			</territory>
+		</territories>
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="1" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_021">
+		<territories>
+			<territory name="t17_25_021" minZ="-3752" maxZ="-3502">
+				<node x="-96740" y="245752" />
+				<node x="-92480" y="245288" />
+				<node x="-92332" y="246228" />
+				<node x="-92780" y="246632" />
+				<node x="-94508" y="246988" />
+			</territory>
+		</territories>
+		<npc id="20121" count="6" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t17_25_022">
+		<territories>
+			<territory name="t17_25_022" minZ="-3784" maxZ="-3584">
+				<node x="-98112" y="243928" />
+				<node x="-95528" y="245352" />
+				<node x="-96556" y="245984" />
+				<node x="-97560" y="246040" />
+				<node x="-98168" y="245676" />
+			</territory>
+		</territories>
+		<npc id="20121" count="4" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t17_25_023">
+		<territories>
+			<territory name="t17_25_023" minZ="-3748" maxZ="-3548">
+				<node x="-98164" y="246724" />
+				<node x="-95564" y="247904" />
+				<node x="-94212" y="248796" />
+				<node x="-93676" y="249832" />
+				<node x="-98120" y="248144" />
+			</territory>
+		</territories>
+		<npc id="20121" count="6" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t17_25_024">
+		<territories>
+			<territory name="t17_25_024" minZ="-3660" maxZ="-3310">
+				<node x="-94560" y="249524" />
+				<node x="-93612" y="249924" />
+				<node x="-93112" y="250936" />
+				<node x="-93108" y="252240" />
+				<node x="-94144" y="252336" />
+			</territory>
+		</territories>
+		<npc id="20121" count="3" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t17_25_025">
+		<territories>
+			<territory name="t17_25_025" minZ="-3528" maxZ="-3278">
+				<node x="-92984" y="251944" />
+				<node x="-90324" y="252000" />
+				<node x="-89780" y="252516" />
+				<node x="-92972" y="252680" />
+			</territory>
+		</territories>
+		<npc id="20121" count="3" respawnTime="15sec" /> <!-- Giant Toad -->
+	</spawn>
+	<spawn name="t17_25_026">
+		<territories>
+			<territory name="t17_25_026" minZ="-3712" maxZ="-3162">
+				<node x="-98116" y="247212" />
+				<node x="-94356" y="249060" />
+				<node x="-93132" y="251852" />
+				<node x="-93368" y="254792" />
+				<node x="-95900" y="257076" />
+				<node x="-98152" y="257204" />
+			</territory>
+		</territories>
+		<npc id="20120" count="12" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="13" respawnTime="15sec" /> <!-- Elder Wolf -->
+		<npc id="20130" count="6" respawnTime="15sec" /> <!-- Orc -->
+	</spawn>
+	<spawn name="t17_25_027">
+		<territories>
+			<territory name="t17_25_027" minZ="-3712" maxZ="-3512">
+				<node x="-97128" y="249420" />
+				<node x="-95092" y="249836" />
+				<node x="-95892" y="251016" />
+				<node x="-96976" y="251148" />
+				<node x="-97472" y="250336" />
+			</territory>
+		</territories>
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="1" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_028">
+		<territories>
+			<territory name="t17_25_028" minZ="-3676" maxZ="-3326">
+				<node x="-97996" y="251792" />
+				<node x="-96796" y="252384" />
+				<node x="-96720" y="254640" />
+				<node x="-96972" y="256504" />
+				<node x="-97924" y="256388" />
+			</territory>
+		</territories>
+		<npc id="20442" count="2" respawnTime="15sec" /> <!-- Elder Wolf -->
+		<npc id="20130" count="2" respawnTime="15sec" /> <!-- Orc -->
+	</spawn>
+	<spawn name="t17_25_029">
+		<territories>
+			<territory name="t17_25_029" minZ="-3512" maxZ="-3312">
+				<node x="-95076" y="253112" />
+				<node x="-93656" y="253300" />
+				<node x="-94352" y="254500" />
+				<node x="-95572" y="255036" />
+			</territory>
+		</territories>
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="2" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_030">
+		<territories>
+			<territory name="t17_25_030" minZ="-3804" maxZ="-3254">
+				<node x="-90492" y="252264" />
+				<node x="-89076" y="252768" />
+				<node x="-88584" y="255868" />
+				<node x="-91688" y="256092" />
+				<node x="-93272" y="254772" />
+				<node x="-93108" y="252420" />
+			</territory>
+		</territories>
+		<npc id="20544" count="5" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="10" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_031">
+		<territories>
+			<territory name="t17_25_031" minZ="-3452" maxZ="-3252">
+				<node x="-92648" y="253168" />
+				<node x="-91980" y="253100" />
+				<node x="-91604" y="253500" />
+				<node x="-91640" y="253872" />
+				<node x="-91880" y="254220" />
+				<node x="-92356" y="254320" />
+				<node x="-92784" y="254116" />
+				<node x="-92904" y="253516" />
+			</territory>
+		</territories>
+		<npc id="20130" count="5" respawnTime="15sec" /> <!-- Orc -->
+	</spawn>
+	<spawn name="t17_25_032">
+		<territories>
+			<territory name="t17_25_032" minZ="-3748" maxZ="-3398">
+				<node x="-90976" y="254652" />
+				<node x="-89508" y="254224" />
+				<node x="-89312" y="255504" />
+				<node x="-91124" y="255496" />
+			</territory>
+		</territories>
+		<npc id="20120" count="3" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_033">
+		<territories>
+			<territory name="t17_25_033" minZ="-3840" maxZ="-3640">
+				<node x="-92180" y="234096" />
+				<node x="-90772" y="234552" />
+				<node x="-88084" y="236992" />
+				<node x="-90056" y="238392" />
+				<node x="-91992" y="237316" />
+				<node x="-93916" y="235648" />
+			</territory>
+		</territories>
+		<npc id="20544" count="6" respawnTime="15sec" /> <!-- Elder Keltir -->
+		<npc id="20120" count="10" respawnTime="15sec" /> <!-- Wolf -->
+	</spawn>
+	<spawn name="t17_25_034">
+		<territories>
+			<territory name="t17_25_034" minZ="-3792" maxZ="-3592">
+				<node x="-92404" y="234736" />
+				<node x="-91096" y="234752" />
+				<node x="-90044" y="236032" />
+				<node x="-92260" y="236628" />
+				<node x="-92980" y="235468" />
+			</territory>
+		</territories>
+		<npc id="20442" count="4" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_035">
+		<territories>
+			<territory name="t17_25_035" minZ="-3876" maxZ="-3326">
+				<node x="-98084" y="229784" />
+				<node x="-96380" y="230316" />
+				<node x="-93148" y="234100" />
+				<node x="-98132" y="236868" />
+			</territory>
+		</territories>
+		<npc id="20120" count="5" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="9" respawnTime="15sec" /> <!-- Elder Wolf -->
+		<npc id="20130" count="9" respawnTime="15sec" /> <!-- Orc -->
+	</spawn>
+	<spawn name="t17_25_036">
+		<territories>
+			<territory name="t17_25_036" minZ="-3800" maxZ="-3450">
+				<node x="-97696" y="234860" />
+				<node x="-94952" y="233548" />
+				<node x="-93860" y="234108" />
+				<node x="-97392" y="235928" />
+			</territory>
+		</territories>
+		<npc id="20120" count="2" respawnTime="15sec" /> <!-- Wolf -->
+		<npc id="20442" count="3" respawnTime="15sec" /> <!-- Elder Wolf -->
+	</spawn>
+	<spawn name="t17_25_037">
+		<territories>
+			<territory name="t17_25_037" minZ="-3728" maxZ="-3478">
+				<node x="-97836" y="230204" />
+				<node x="-96412" y="230788" />
+				<node x="-95236" y="232660" />
+				<node x="-96648" y="232736" />
+				<node x="-98008" y="231484" />
+			</territory>
+		</territories>
+		<npc id="20442" count="2" respawnTime="15sec" /> <!-- Elder Wolf -->
+		<npc id="20130" count="2" respawnTime="15sec" /> <!-- Orc -->
+		<npc id="20131" count="2" respawnTime="15sec" /> <!-- Orc Grunt -->
+	</spawn>
+	<spawn name="mirror_01">
+		<territories>
+			<territory name="mirror_01" minZ="-3743" maxZ="-3543">
+				<node x="-98205" y="246704" />
+				<node x="-96593" y="247320" />
+				<node x="-95997" y="247760" />
+				<node x="-96081" y="249788" />
+				<node x="-98217" y="249244" />
+			</territory>
+		</territories>
+		<npc id="27003" count="1" respawnTime="180sec" /> <!-- Spirit Of Mirrors -->
+	</spawn>
+	<spawn name="event_17_25_001">
+		<npc id="20520" count="1" respawnTime="14400sec" respawnRandom="3600sec"> <!-- Pirate Captain Uthanka -->
+			<locations>
+				<location x="-97320" y="231021" z="-3640" heading="0" chance="5" />
+				<location x="-96046" y="233301" z="-3639" heading="0" chance="5" />
+			</locations>
+		</npc>
 	</spawn>
 </list>

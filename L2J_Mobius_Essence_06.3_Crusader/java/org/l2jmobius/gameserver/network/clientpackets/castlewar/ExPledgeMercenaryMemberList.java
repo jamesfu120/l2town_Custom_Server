@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryPledgeMemberList;
 
+/**
+ * This packet handles the request to retrieve a list of mercenaries belonging to a specific pledge.<br>
+ * It allows the client to synchronize the mercenary member data for castle siege events.
+ */
 public class ExPledgeMercenaryMemberList extends ClientPacket
 {
 	private int _castleId;

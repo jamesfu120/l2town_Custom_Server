@@ -40,6 +40,11 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.MacroUpdateType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
 import org.l2jmobius.gameserver.network.serverpackets.SendMacroList;
 
+/**
+ * Manages the collection of macros associated with a {@code Player}.<br>
+ * It handles loading, saving, and retrieving macro data from the database.<br>
+ * This class provides the necessary structure to synchronize player macros with the game client.
+ */
 public class MacroList
 {
 	private static final Logger LOGGER = Logger.getLogger(MacroList.class.getName());
@@ -48,17 +53,33 @@ public class MacroList
 	private int _macroId;
 	private final Map<Integer, Macro> _macroses = Collections.synchronizedMap(new LinkedHashMap<>());
 	
+	/**
+	 * Creates a new {@code MacroList} for a specific player.<br>
+	 * This constructor initializes the list and sets the starting macro ID to {@code 1000}.
+	 * @param owner The {@code Player} who owns this macro list.
+	 */
 	public MacroList(Player owner)
 	{
 		_owner = owner;
 		_macroId = 1000;
 	}
 	
+	/**
+	 * Retrieves all macros associated with the player.<br>
+	 * This method returns a map of IDs to {@code Macro} objects.
+	 * @return A {@code Map} containing all registered macros.
+	 */
 	public Map<Integer, Macro> getAllMacroses()
 	{
 		return _macroses;
 	}
 	
+	/**
+	 * Adds a new {@code Macro} to the list or updates an existing one.<br>
+	 * If the {@code Macro} has an ID of 0, it is assigned a new unique identifier.<br>
+	 * The method also synchronizes the change with the database and notifies the owner.
+	 * @param macro The {@code Macro} object to register or update.
+	 */
 	public void registerMacro(Macro macro)
 	{
 		MacroUpdateType updateType = MacroUpdateType.ADD;
@@ -88,6 +109,13 @@ public class MacroList
 		_owner.sendPacket(new SendMacroList(1, macro, updateType));
 	}
 	
+	/**
+	 * Removes a macro from the player's list.<br>
+	 * This method deletes the macro from memory and the database.<br>
+	 * It also removes any associated shortcuts for that macro.<br>
+	 * Finally, it sends a notification to the player.
+	 * @param id The unique identifier of the macro to delete.
+	 */
 	public void deleteMacro(int id)
 	{
 		final Macro removed = _macroses.remove(id);
@@ -107,6 +135,12 @@ public class MacroList
 		_owner.sendPacket(new SendMacroList(0, removed, MacroUpdateType.DELETE));
 	}
 	
+	/**
+	 * Sends the full list of macros to the player.<br>
+	 * This method iterates through all registered {@code Macro} objects.<br>
+	 * It sends a {@code SendMacroList} packet for each macro found.<br>
+	 * If no macros exist, it sends an empty list update.
+	 */
 	public void sendAllMacros()
 	{
 		final Collection<Macro> allMacros = _macroses.values();
@@ -128,6 +162,12 @@ public class MacroList
 		}
 	}
 	
+	/**
+	 * Saves a {@code Macro} object into the database.<br>
+	 * This method inserts the macro data into the character macros table.<br>
+	 * It handles formatting the commands into a semicolon-separated string.
+	 * @param macro The {@code Macro} object to be saved.
+	 */
 	private void registerMacroInDb(Macro macro)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -164,6 +204,12 @@ public class MacroList
 		}
 	}
 	
+	/**
+	 * Removes a specific macro from the database.<br>
+	 * This method uses the {@code _owner} ID and the macro's unique ID to target the record.<br>
+	 * It logs a warning if an error occurs during the deletion process.
+	 * @param macro The {@code Macro} object that needs to be removed from the database.
+	 */
 	private void deleteMacroFromDb(Macro macro)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -179,6 +225,13 @@ public class MacroList
 		}
 	}
 	
+	/**
+	 * Loads all macros from the database for the owner.<br>
+	 * Clears the current macro list before loading new data.<br>
+	 * Returns {@code true} if the operation succeeds.<br>
+	 * Returns {@code false} if an error occurs during the database query.
+	 * @return The success status of the restoration process.
+	 */
 	public boolean restoreMe()
 	{
 		_macroses.clear();

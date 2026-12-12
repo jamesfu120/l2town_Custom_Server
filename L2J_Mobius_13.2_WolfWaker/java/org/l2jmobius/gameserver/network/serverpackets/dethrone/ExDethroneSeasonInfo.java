@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the current dethrone season to the client.<br>
+ * It contains data such as the start time and duration of the active season.
  * @author Lefteris
  */
 public class ExDethroneSeasonInfo extends ServerPacket
@@ -36,6 +38,12 @@ public class ExDethroneSeasonInfo extends ServerPacket
 	private final int _seasonMonth;
 	private final boolean _open;
 	
+	/**
+	 * Creates a new {@code ExDethroneSeasonInfo} packet.<br>
+	 * It automatically sets the current year and month.<br>
+	 * The status of the season is determined by the provided boolean.
+	 * @param open The status indicating if the season is currently open.
+	 */
 	public ExDethroneSeasonInfo(boolean open)
 	{
 		_seasonYear = Calendar.getInstance().get(Calendar.YEAR);

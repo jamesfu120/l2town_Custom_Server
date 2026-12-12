@@ -24,18 +24,18 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the olympiad related configurations.
+ * This class loads all the olympiad related configurations.<br>
+ * It provides access to settings used for managing olympiad events within the game server.
  * @author Mobius
  */
 public class OlympiadConfig
 {
-	private static final Logger LOGGER = Logger.getLogger(OlympiadConfig.class.getName());
-	
 	// File
 	private static final String OLYMPIAD_CONFIG_FILE = "./config/Olympiad.ini";
 	
@@ -54,9 +54,9 @@ public class OlympiadConfig
 	public static int OLYMPIAD_NONCLASSED;
 	public static int OLYMPIAD_TEAMS;
 	public static int OLYMPIAD_REG_DISPLAY;
-	public static int[][] OLYMPIAD_CLASSED_REWARD;
-	public static int[][] OLYMPIAD_NONCLASSED_REWARD;
-	public static int[][] OLYMPIAD_TEAM_REWARD;
+	public static List<ItemHolder> OLYMPIAD_CLASSED_REWARD;
+	public static List<ItemHolder> OLYMPIAD_NONCLASSED_REWARD;
+	public static List<ItemHolder> OLYMPIAD_TEAM_REWARD;
 	public static int OLYMPIAD_COMP_RITEM;
 	public static int OLYMPIAD_MIN_MATCHES;
 	public static int OLYMPIAD_GP_PER_POINT;
@@ -85,6 +85,10 @@ public class OlympiadConfig
 	public static int OLYMPIAD_PERIOD_MULTIPLIER;
 	public static List<Integer> OLYMPIAD_COMPETITION_DAYS;
 	
+	/**
+	 * Loads the olympiad configuration settings from the config file.<br>
+	 * This method populates all static fields in {@code OlympiadConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(OLYMPIAD_CONFIG_FILE);
@@ -102,9 +106,9 @@ public class OlympiadConfig
 		OLYMPIAD_NONCLASSED = config.getInt("OlympiadNonClassedParticipants", 11);
 		OLYMPIAD_TEAMS = config.getInt("OlympiadTeamsParticipants", 6);
 		OLYMPIAD_REG_DISPLAY = config.getInt("OlympiadRegistrationDisplayNumber", 100);
-		OLYMPIAD_CLASSED_REWARD = parseItemsList(config.getString("OlympiadClassedReward", "13722,50"));
-		OLYMPIAD_NONCLASSED_REWARD = parseItemsList(config.getString("OlympiadNonClassedReward", "13722,40"));
-		OLYMPIAD_TEAM_REWARD = parseItemsList(config.getString("OlympiadTeamReward", "13722,85"));
+		OLYMPIAD_CLASSED_REWARD = ItemHolderParser.parseItemHolders(config, "OlympiadClassedReward", "13722,50");
+		OLYMPIAD_NONCLASSED_REWARD = ItemHolderParser.parseItemHolders(config, "OlympiadNonClassedReward", "13722,40");
+		OLYMPIAD_TEAM_REWARD = ItemHolderParser.parseItemHolders(config, "OlympiadTeamReward", "13722,85");
 		OLYMPIAD_COMP_RITEM = config.getInt("OlympiadCompRewItem", 13722);
 		OLYMPIAD_MIN_MATCHES = config.getInt("OlympiadMinMatchesForPoints", 15);
 		OLYMPIAD_GP_PER_POINT = config.getInt("OlympiadGPPerPoint", 1000);
@@ -124,20 +128,7 @@ public class OlympiadConfig
 		OLYMPIAD_LOG_FIGHTS = config.getBoolean("OlympiadLogFights", false);
 		OLYMPIAD_SHOW_MONTHLY_WINNERS = config.getBoolean("OlympiadShowMonthlyWinners", true);
 		OLYMPIAD_ANNOUNCE_GAMES = config.getBoolean("OlympiadAnnounceGames", true);
-		final String olyRestrictedItems = config.getString("OlympiadRestrictedItems", "").trim();
-		if (!olyRestrictedItems.isEmpty())
-		{
-			final String[] olyRestrictedItemsSplit = olyRestrictedItems.split(",");
-			LIST_OLY_RESTRICTED_ITEMS = new HashSet<>(olyRestrictedItemsSplit.length);
-			for (String id : olyRestrictedItemsSplit)
-			{
-				LIST_OLY_RESTRICTED_ITEMS.add(Integer.parseInt(id));
-			}
-		}
-		else // In case of reload with removal of all items ids.
-		{
-			LIST_OLY_RESTRICTED_ITEMS.clear();
-		}
+		LIST_OLY_RESTRICTED_ITEMS = ItemHolderParser.parseItemIds(config, "OlympiadRestrictedItems", "");
 		OLYMPIAD_DISABLE_BLESSED_SPIRITSHOTS = config.getBoolean("OlympiadDisableBlessedSpiritShots", false);
 		OLYMPIAD_ENCHANT_LIMIT = config.getInt("OlympiadEnchantLimit", -1);
 		OLYMPIAD_WAIT_TIME = config.getInt("OlympiadWaitTime", 120);
@@ -149,56 +140,5 @@ public class OlympiadConfig
 		{
 			OLYMPIAD_COMPETITION_DAYS.add(Integer.parseInt(s));
 		}
-	}
-	
-	/**
-	 * Parse a config value from its string representation to a two-dimensional int array.<br>
-	 * The format of the value to be parsed should be as follows: "item1Id,item1Amount;item2Id,item2Amount;...itemNId,itemNAmount".
-	 * @param line the value of the parameter to parse
-	 * @return the parsed list or {@code null} if nothing was parsed
-	 */
-	private static int[][] parseItemsList(String line)
-	{
-		final String[] propertySplit = line.split(";");
-		if (propertySplit.length == 0)
-		{
-			return null;
-		}
-		
-		int i = 0;
-		String[] valueSplit;
-		final int[][] result = new int[propertySplit.length][];
-		int[] tmp;
-		for (String value : propertySplit)
-		{
-			valueSplit = value.split(",");
-			if (valueSplit.length != 2)
-			{
-				LOGGER.warning("parseItemsList[Config.load()]: invalid entry -> \"" + valueSplit[0] + "\", should be itemId,itemNumber. Skipping to the next entry in the list.");
-				continue;
-			}
-			
-			tmp = new int[2];
-			try
-			{
-				tmp[0] = Integer.parseInt(valueSplit[0]);
-			}
-			catch (NumberFormatException e)
-			{
-				LOGGER.warning("parseItemsList[Config.load()]: invalid itemId -> \"" + valueSplit[0] + "\", value must be an integer. Skipping to the next entry in the list.");
-				continue;
-			}
-			try
-			{
-				tmp[1] = Integer.parseInt(valueSplit[1]);
-			}
-			catch (NumberFormatException e)
-			{
-				LOGGER.warning("parseItemsList[Config.load()]: invalid item number -> \"" + valueSplit[1] + "\", value must be an integer. Skipping to the next entry in the list.");
-				continue;
-			}
-			result[i++] = tmp;
-		}
-		return result;
 	}
 }

@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.config.RatesConfig;
@@ -41,8 +42,6 @@ import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceReenterType;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
@@ -53,7 +52,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.FlyType;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
-import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
+import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -66,16 +65,13 @@ import org.l2jmobius.gameserver.network.serverpackets.SpecialCamera;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00131_BirdInACage.Q00131_BirdInACage;
 
 /**
- * Crystal Caverns instance zone.<br>
- * TODO: 1. Kechi's Henchmans spawn animation is missing.<br>
- * 2. NPC related Traps are not supported by core, so Darnels and Lahm door trap is not working.<br>
- * 3. Need retail spawn for Coral Garden (EmeraldSteam/Square - done).<br>
- * 4. Baylor Raid is missing a lot of things This script takes the best elements of different versions and combines them into one script to get the most optimal and retail-like experience.<br>
- * Original sources: theone, L2JEmu, L2JOfficial, L2JFree Contributing authors: TGS, Lantoc, Janiii, Gigiikun, RosT Please maintain consistency between the Crystal Caverns scripts.
+ * This class manages the logic for the {@code CrystalCaverns} instance zone.<br>
+ * It combines elements from various sources to provide an optimal and retail-like experience.
  */
 public class CrystalCaverns extends InstanceScript
 {
@@ -84,55 +80,6 @@ public class CrystalCaverns extends InstanceScript
 		protected Item foodItem = null;
 		protected boolean isAtDestination = false;
 		protected Location oldLoc = null;
-	}
-	
-	private class CCWorld extends InstanceWorld
-	{
-		public Map<Npc, Boolean> npcList1 = new HashMap<>();
-		public Npc tears;
-		public boolean isUsedInvulSkill = false;
-		public long dragonScaleStart = 0;
-		public int dragonScaleNeed = 0;
-		public int cleanedRooms = 0;
-		public long endTime = 0;
-		public List<Npc> copys = new ArrayList<>();
-		public Map<Npc, CrystalGolem> crystalGolems = new HashMap<>();
-		public int correctGolems = 0;
-		public boolean[] OracleTriggered =
-		{
-			false,
-			false,
-			false
-		};
-		public int kechisHenchmanSpawn = 0;
-		public int[] roomsStatus =
-		{
-			0,
-			0,
-			0,
-			0
-		}; // 0: not spawned, 1: spawned, 2: cleared
-		public Map<Door, Player> openedDoors = new ConcurrentHashMap<>();
-		public Map<Integer, Map<Npc, Boolean>> npcList2 = new HashMap<>();
-		public Map<Npc, Npc> oracles = new HashMap<>();
-		public List<Npc> keyKeepers = new ArrayList<>();
-		public List<Npc> guards = new ArrayList<>();
-		public List<Npc> oracle = new ArrayList<>();
-		
-		// baylor variables
-		protected final List<Player> _raiders = new ArrayList<>();
-		protected int _raidStatus = 0;
-		protected long _dragonClawStart = 0;
-		protected int _dragonClawNeed = 0;
-		protected final List<Npc> _animationMobs = new ArrayList<>();
-		protected Npc _camera = null;
-		protected Npc _baylor = null;
-		protected Npc _alarm = null;
-		
-		public CCWorld(Long time)
-		{
-			endTime = time;
-		}
 	}
 	
 	// Items
@@ -238,9 +185,9 @@ public class CrystalCaverns extends InstanceScript
 		20106,
 		20107
 	};
-	// @formatter:off
 	private static final int[][] ALARMSPAWN =
 	{
+		// @formatter:off
 		{153572, 141277, -12738},
 		{153572, 142852, -12738},
 		{154358, 142075, -12738},
@@ -493,13 +440,19 @@ public class CrystalCaverns extends InstanceScript
 		{22420, 151970, 149997, -12165, 32170},
 		{22420, 150744, 150006, -12165, 63},
 		// {22417, 149782, 150188, -12151, 64001}
+		// @formatter:on
 	};
-	// @formatter:on
 	private static final int DRAGONSCALETIME = 3000;
 	private static final int DRAGONCLAWTIME = 3000;
 	
+	/**
+	 * Private constructor for the {@code CrystalCaverns} class.<br>
+	 * This constructor initializes the instance data.<br>
+	 * It sets up NPCs, talk IDs, and kill requirements.
+	 */
 	private CrystalCaverns()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(ORACLE_GUIDE_1, ORACLE_GUIDE_4);
 		addTalkId(ORACLE_GUIDE_1, ORACLE_GUIDE_3, ORACLE_GUIDE_4, 32275, 32276, 32277);
 		addFirstTalkId(ORACLE_GUIDE_1, ORACLE_GUIDE_2, ORACLE_GUIDE_4, CRYSTALLINE_GOLEM, 32274, 32275, 32276, 32277);
@@ -514,7 +467,382 @@ public class CrystalCaverns extends InstanceScript
 		addExitZoneId(ZONES);
 	}
 	
+	/**
+	 * Handles various game events within the Crystal Caverns instance.<br>
+	 * It processes logic for teleportation, timers, NPC spawning, and boss mechanics.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} involved in the interaction.
+	 * @return A string representing the result of the event processing.
+	 */
 	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
+		{
+			if (event.equalsIgnoreCase("TeleportOut"))
+			{
+				teleportPlayer(player, new Location(149413, 173078, -5014), 0);
+			}
+			else if (event.equalsIgnoreCase("TeleportParme"))
+			{
+				teleportPlayer(player, new Location(153689, 142226, -9750), world.getId());
+			}
+			else if (event.equalsIgnoreCase("EmeraldSteam"))
+			{
+				runEmerald(world);
+				for (Npc oracle : world.getParameters().getList("oracle", Npc.class))
+				{
+					oracle.decayMe();
+				}
+			}
+			else if (event.equalsIgnoreCase("CoralGarden"))
+			{
+				runCoral(world);
+				for (Npc oracle : world.getParameters().getList("oracle", Npc.class))
+				{
+					oracle.decayMe();
+				}
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events within the Crystal Caverns instance.<br>
+	 * It processes logic for timers, NPC spawning, and boss mechanics.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} involved in the interaction.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
+		{
+			if (event.equalsIgnoreCase("Timer2") || event.equalsIgnoreCase("Timer3") || event.equalsIgnoreCase("Timer4") || event.equalsIgnoreCase("Timer5"))
+			{
+				if (player.getInstanceId() == world.getId())
+				{
+					teleportPlayer(player, new Location(144653, 152606, -12126), world.getId());
+					player.stopSkillEffects(SkillFinishType.REMOVED, 5239);
+					SkillData.getInstance().getSkill(5239, 1).applyEffects(player, player);
+					startScriptTimer("Timer2", 300000, npc, player);
+				}
+			}
+			else if (event.equalsIgnoreCase("Timer21") || event.equalsIgnoreCase("Timer31") || event.equalsIgnoreCase("Timer41") || event.equalsIgnoreCase("Timer51"))
+			{
+				world.removeNpcs();
+				getNpcList2(world).clear();
+				runSteamRooms(world, STEAM1_SPAWNS, 22);
+				startScriptTimer("Timer21", 300000, npc);
+			}
+			
+			else if (event.equalsIgnoreCase("checkKechiAttack"))
+			{
+				if (npc.isInCombat())
+				{
+					startScriptTimer("spawnGuards", SPAWN[0], npc);
+					cancelScriptTimers("checkKechiAttack");
+					world.openCloseDoor(DOOR4, false);
+					world.openCloseDoor(DOOR3, false);
+				}
+				else
+				{
+					startScriptTimer("checkKechiAttack", 1000, npc);
+				}
+			}
+			else if (event.equalsIgnoreCase("spawnGuards"))
+			{
+				final int kechisHenchmanSpawn = world.getParameters().getInt("kechisHenchmanSpawn", 0) + 1;
+				world.setParameter("kechisHenchmanSpawn", kechisHenchmanSpawn);
+				final List<Npc> guards = world.getParameters().getList("guards", Npc.class);
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153622, 149699, -12131, 56890, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153609, 149622, -12131, 64023, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153606, 149428, -12131, 64541, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153601, 149534, -12131, 64901, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153620, 149354, -12131, 1164, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153637, 149776, -12131, 61733, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153638, 149292, -12131, 64071, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153647, 149857, -12131, 59402, false, 0, true, world.getId()));
+				guards.add(addSpawn(KECHIS_HENCHMAN, 153661, 149227, -12131, 65275, false, 0, true, world.getId()));
+				if (kechisHenchmanSpawn <= 5)
+				{
+					startScriptTimer("spawnGuards", SPAWN[kechisHenchmanSpawn], npc);
+				}
+				else
+				{
+					cancelScriptTimers("spawnGuards");
+				}
+			}
+			else if (event.equalsIgnoreCase("spawn_oracle"))
+			{
+				addSpawn(32271, 153572, 142075, -9728, 10800, false, 0, false, world.getId());
+				addSpawn((getRandom(10) < 5 ? 29116 : 29117), npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 0, false, world.getId()); // Baylor's Chest
+				addSpawn(ORACLE_GUIDE_4, 153572, 142075, -12738, 10800, false, 0, false, world.getId());
+				cancelScriptTimer("baylor_despawn", npc);
+				cancelScriptTimers("baylor_skill");
+			}
+			else if (event.equalsIgnoreCase("baylorEffect0"))
+			{
+				npc.getAI().setIntentionIdle();
+				npc.broadcastSocialAction(1);
+				startScriptTimer("baylorCamera0", 11000, npc);
+				startScriptTimer("baylorEffect1", 19000, npc);
+			}
+			else if (event.equalsIgnoreCase("baylorCamera0"))
+			{
+				npc.broadcastPacket(new SpecialCamera(npc, 500, -45, 170, 5000, 9000, 0, 0, 1, 0, 0));
+			}
+			else if (event.equalsIgnoreCase("baylorEffect1"))
+			{
+				npc.broadcastPacket(new SpecialCamera(npc, 300, 0, 120, 2000, 5000, 0, 0, 1, 0, 0));
+				npc.broadcastSocialAction(3);
+				startScriptTimer("baylorEffect2", 4000, npc);
+			}
+			else if (event.equalsIgnoreCase("baylorEffect2"))
+			{
+				npc.broadcastPacket(new SpecialCamera(npc, 747, 0, 160, 2000, 3000, 0, 0, 1, 0, 0));
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, 5402, 1, 2000, 0));
+				startScriptTimer("RaidStart", 2000, npc);
+			}
+			else if (event.equalsIgnoreCase("BaylorMinions"))
+			{
+				final List<Npc> animationMobs = world.getParameters().getList("_animationMobs", Npc.class);
+				for (int i = 0; i < 10; i++)
+				{
+					final int radius = 300;
+					final int x = (int) (radius * Math.cos(i * 0.618));
+					final int y = (int) (radius * Math.sin(i * 0.618));
+					final Npc mob = addSpawn(29104, 153571 + x, 142075 + y, -12737, 0, false, 0, false, world.getId());
+					mob.getAI().setIntentionIdle();
+					animationMobs.add(mob);
+				}
+				
+				startScriptTimer("baylorEffect0", 200, npc);
+			}
+			else if (event.equalsIgnoreCase("RaidStart"))
+			{
+				world.getParameters().getObject("_camera", Npc.class).decayMe();
+				world.setParameter("_camera", null);
+				npc.setParalyzed(false);
+				for (Player p : world.getParameters().getList("_raiders", Player.class))
+				{
+					p.setParalyzed(false);
+					Throw(npc, p);
+					if (p.getSummon() != null)
+					{
+						Throw(npc, p.getSummon());
+					}
+				}
+				
+				world.setParameter("_raidStatus", 0);
+				final List<Npc> animationMobs = world.getParameters().getList("_animationMobs", Npc.class);
+				for (Npc mob : animationMobs)
+				{
+					mob.doDie(mob);
+				}
+				
+				animationMobs.clear();
+				startScriptTimer("baylor_despawn", 60000, npc, true);
+				startScriptTimer("checkBaylorAttack", 1000, npc);
+			}
+			else if (event.equalsIgnoreCase("checkBaylorAttack"))
+			{
+				if (npc.isInCombat())
+				{
+					cancelScriptTimers("checkBaylorAttack");
+					startScriptTimer("baylor_alarm", 40000, npc);
+					startScriptTimer("baylor_skill", 5000, npc, true);
+					world.setParameter("_raidStatus", world.getParameters().getInt("_raidStatus", 0) + 1);
+				}
+				else
+				{
+					startScriptTimer("checkBaylorAttack", 1000, npc);
+				}
+			}
+			else if (event.equalsIgnoreCase("baylor_alarm"))
+			{
+				if (world.getParameters().getObject("_alarm", Npc.class) == null)
+				{
+					final int[] spawnLoc = getRandomEntry(ALARMSPAWN);
+					npc.addSkill(SkillData.getInstance().getSkill(5244, 1));
+					npc.addSkill(SkillData.getInstance().getSkill(5245, 1));
+					final Npc alarm = addSpawn(ALARM, spawnLoc[0], spawnLoc[1], spawnLoc[2], 10800, false, 0, false, world.getId());
+					world.setParameter("_alarm", alarm);
+					alarm.disableCoreAI(true);
+					alarm.setImmobilized(true);
+					alarm.broadcastPacket(new CreatureSay(alarm, ChatType.SHOUT, NpcStringId.AN_ALARM_HAS_BEEN_SET_OFF_EVERYBODY_WILL_BE_IN_DANGER_IF_THEY_ARE_NOT_TAKEN_CARE_OF_IMMEDIATELY));
+				}
+			}
+			else if (event.equalsIgnoreCase("baylor_skill"))
+			{
+				final StatSet worldParams = world.getParameters();
+				if (worldParams.getObject("_baylor", Npc.class) == null)
+				{
+					cancelScriptTimers("baylor_skill");
+				}
+				else
+				{
+					final int maxHp = npc.getMaxHp();
+					final double nowHp = npc.getStatus().getCurrentHp();
+					final int rand = getRandom(100);
+					if ((nowHp < (maxHp * 0.2)) && (worldParams.getInt("_raidStatus", 0) < 3) && !npc.isAffectedBySkill(5224) && !npc.isAffectedBySkill(5225))
+					{
+						if ((nowHp < (maxHp * 0.15)) && (worldParams.getInt("_raidStatus", 0) == 2))
+						{
+							npc.doCast(SkillData.getInstance().getSkill(5225, 1));
+							npc.broadcastPacket(new CreatureSay(npc, ChatType.SHOUT, NpcStringId.DEMON_KING_BELETH_GIVE_ME_THE_POWER_AAAHH));
+						}
+						else if ((rand < 10) || (nowHp < (maxHp * 0.15)))
+						{
+							npc.doCast(SkillData.getInstance().getSkill(5225, 1));
+							npc.broadcastPacket(new CreatureSay(npc, ChatType.SHOUT, NpcStringId.DEMON_KING_BELETH_GIVE_ME_THE_POWER_AAAHH));
+							startScriptTimer("baylor_remove_invul", 30000, worldParams.getObject("_baylor", Npc.class));
+						}
+					}
+					else if ((nowHp < (maxHp * 0.3)) && (rand > 50) && !npc.isAffectedBySkill(5225) && !npc.isAffectedBySkill(5224))
+					{
+						npc.doCast(SkillData.getInstance().getSkill(5224, 1));
+					}
+					else if (rand < 33)
+					{
+						npc.setTarget(getRandomEntry(worldParams.getList("_raiders", Player.class)));
+						npc.doCast(SkillData.getInstance().getSkill(5229, 1));
+					}
+				}
+			}
+			else if (event.equalsIgnoreCase("baylor_remove_invul"))
+			{
+				npc.stopSkillEffects(SkillFinishType.SILENT, 5225);
+			}
+			else if (event.equalsIgnoreCase("Baylor"))
+			{
+				final Npc baylor = addSpawn(29099, 153572, 142075, -12738, 10800, false, 0, false, world.getId());
+				world.setParameter("_baylor", baylor);
+				baylor.setParalyzed(true);
+				final Npc camera = addSpawn(29120, 153273, 141400, -12738, 10800, false, 0, false, world.getId());
+				world.setParameter("_camera", camera);
+				camera.broadcastPacket(new SpecialCamera(camera, 700, -45, 160, 500, 15200, 0, 0, 1, 0, 0));
+				startScriptTimer("baylorMinions", 2000, baylor);
+			}
+			else if (!event.endsWith("Food"))
+			{
+				return;
+			}
+			else if (event.equalsIgnoreCase("autoFood"))
+			{
+				final Map<Npc, CrystalGolem> crystalGolems = getCrystalGolems(world);
+				if (!crystalGolems.containsKey(npc))
+				{
+					crystalGolems.put(npc, new CrystalGolem());
+				}
+				
+				if ((world.getStatus() != 3) || !crystalGolems.containsKey(npc) || (crystalGolems.get(npc).foodItem != null) || crystalGolems.get(npc).isAtDestination)
+				{
+					return;
+				}
+				
+				final CrystalGolem cryGolem = crystalGolems.get(npc);
+				final Item nearest = World.getNearestVisibleObjectInRange(npc, Item.class, 300, obj -> obj.getId() == CRYSTAL_FRAGMENT);
+				if (nearest != null)
+				{
+					cryGolem.foodItem = nearest;
+					startScriptTimer("getFood", 2000, npc);
+				}
+				else
+				{
+					if (getRandom(100) < 5)
+					{
+						npc.broadcastPacket(new CreatureSay(npc, ChatType.SHOUT, NpcStringId.AH_I_M_HUNGRY));
+					}
+					
+					startScriptTimer("autoFood", 2000, npc);
+				}
+				
+				return;
+			}
+			else if (!getCrystalGolems(world).containsKey(npc) || getCrystalGolems(world).get(npc).isAtDestination)
+			{
+				return;
+			}
+			else if (event.equalsIgnoreCase("backFood"))
+			{
+				if (npc.getAI().getIntention() == Intention.ACTIVE)
+				{
+					cancelScriptTimers("backFood");
+					npc.getAI().setIntentionIdle();
+					getCrystalGolems(world).get(npc).foodItem = null;
+					startScriptTimer("autoFood", 2000, npc);
+				}
+			}
+			else if (event.equalsIgnoreCase("reachFood"))
+			{
+				final CrystalGolem cryGolem = getCrystalGolems(world).get(npc);
+				int dx;
+				int dy;
+				if ((cryGolem.foodItem == null) || !cryGolem.foodItem.isSpawned())
+				{
+					npc.getAI().setIntentionMoveTo(cryGolem.oldLoc);
+					cancelScriptTimers("reachFood");
+					startScriptTimer("backFood", 2000, npc, true);
+					return;
+				}
+				else if (npc.getAI().getIntention() == Intention.ACTIVE)
+				{
+					World.removeVisibleObject(cryGolem.foodItem, cryGolem.foodItem.getWorldRegion());
+					World.removeObject(cryGolem.foodItem);
+					npc.getAI().setIntentionIdle();
+					cryGolem.foodItem = null;
+					dx = npc.getX() - 142999;
+					dy = npc.getY() - 151671;
+					final int d1 = (dx * dx) + (dy * dy);
+					dx = npc.getX() - 139494;
+					dy = npc.getY() - 151668;
+					final int d2 = (dx * dx) + (dy * dy);
+					if ((d1 < 10000) || (d2 < 10000))
+					{
+						npc.broadcastPacket(new MagicSkillUse(npc, npc, 5441, 1, 1, 0));
+						cryGolem.isAtDestination = true;
+						final int correctGolems = world.getParameters().getInt("correctGolems", 0) + 1;
+						world.setParameter("correctGolems", correctGolems);
+						if (correctGolems >= 2)
+						{
+							world.openCloseDoor(24220026, true);
+							world.setStatus(4);
+						}
+					}
+					else
+					{
+						startScriptTimer("autoFood", 2000, npc);
+					}
+					
+					cancelScriptTimers("reachFood");
+				}
+				
+				return;
+			}
+			else if (event.equalsIgnoreCase("getFood"))
+			{
+				final CrystalGolem cryGolem = getCrystalGolems(world).get(npc);
+				final Location newLoc = new Location(cryGolem.foodItem.getX(), cryGolem.foodItem.getY(), cryGolem.foodItem.getZ(), 0);
+				cryGolem.oldLoc = new Location(npc.getX(), npc.getY(), npc.getZ(), npc.getHeading());
+				npc.getAI().setIntentionMoveTo(newLoc);
+				startScriptTimer("reachFood", 2000, npc, true);
+				cancelScriptTimers("getFood");
+			}
+		}
+	}
+	
+	/**
+	 * Verifies if a {@code Player} meets all requirements to enter the instance.<br>
+	 * Checks for GM status, party leadership, level, items, location, and cooldowns.
+	 * @param player The {@code Player} attempting to enter.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	protected boolean checkConditions(Player player)
 	{
 		if (player.isGM())
@@ -562,7 +890,7 @@ public class CrystalCaverns extends InstanceScript
 				return false;
 			}
 			
-			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), TEMPLATE_ID))
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, TEMPLATE_ID))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
 				sm.addPcName(partyMember);
@@ -574,6 +902,13 @@ public class CrystalCaverns extends InstanceScript
 		return true;
 	}
 	
+	/**
+	 * Verifies if a {@code Player} meets the requirements to enter the Oracle area.<br>
+	 * Checks if the player is a GM or a party leader with all members nearby.<br>
+	 * Ensures every party member possesses the required {@code RED_CORAL} item.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	private boolean checkOracleConditions(Player player)
 	{
 		if (player.isGM())
@@ -617,6 +952,13 @@ public class CrystalCaverns extends InstanceScript
 		return true;
 	}
 	
+	/**
+	 * Verifies if a {@code Player} meets the requirements to enter Baylor.<br>
+	 * Checks if the player is a GM or a party leader with all members nearby.<br>
+	 * Ensures every party member possesses the required crystals.
+	 * @param player The {@code Player} attempting to enter.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	private boolean checkBaylorConditions(Player player)
 	{
 		if (player.isGM())
@@ -663,6 +1005,13 @@ public class CrystalCaverns extends InstanceScript
 	}
 	
 	// this should be handled from skill effect
+	/**
+	 * Throws the {@code effected} creature away from the {@code effector}.<br>
+	 * It calculates a new destination based on the distance and angle between both creatures.<br>
+	 * The method then updates the position of the {@code effected} creature to that location.
+	 * @param effector The creature performing the throw action.
+	 * @param effected The creature being thrown.
+	 */
 	private void Throw(Creature effector, Creature effected)
 	{
 		// Get current position of the Creature
@@ -671,16 +1020,17 @@ public class CrystalCaverns extends InstanceScript
 		final int curZ = effected.getZ();
 		
 		// Calculate distance between effector and effected current position
-		final double dx = effector.getX() - curX;
-		final double dy = effector.getY() - curY;
+		final int effectorX = effector.getX();
+		final int effectorY = effector.getY();
+		final double dx = effectorX - curX;
+		final double dy = effectorY - curY;
 		final double dz = effector.getZ() - curZ;
 		final double distance = Math.sqrt((dx * dx) + (dy * dy));
 		int offset = Math.min((int) distance + 300, 1400);
 		double cos;
 		double sin;
 		
-		// approximation for moving futher when z coordinates are different
-		// TODO: handle Z axis movement better
+		// Approximation for moving further when Z coordinates are different; TODO: handle Z axis movement better.
 		offset += Math.abs(dz);
 		if (offset < 5)
 		{
@@ -697,10 +1047,10 @@ public class CrystalCaverns extends InstanceScript
 		cos = dx / distance;
 		
 		// Calculate the new destination with offset included
-		final int _x = effector.getX() - (int) (offset * cos);
-		final int _y = effector.getY() - (int) (offset * sin);
-		final int _z = effected.getZ();
-		final Location destination = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), _x, _y, _z, effected.getInstanceId());
+		final int _x = effectorX - (int) (offset * cos);
+		final int _y = effectorY - (int) (offset * sin);
+		final int _z = curZ;
+		final Location destination = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, _x, _y, _z, effected.getInstanceWorld());
 		effected.broadcastPacket(new FlyToLocation(effected, destination, FlyType.THROW_UP));
 		
 		// maybe is need force set X,Y,Z
@@ -708,17 +1058,39 @@ public class CrystalCaverns extends InstanceScript
 		effected.broadcastPacket(new ValidateLocation(effected));
 	}
 	
+	/**
+	 * Handles the logic when a player enters the instance.<br>
+	 * If it is the first entrance, it welcomes the party and starts the Oracle event.<br>
+	 * Otherwise, it simply teleports the player to the starting location.
+	 * @param player The {@code Player} entering the instance.
+	 * @param world The {@code Instance} where the player is entering.
+	 * @param firstEntrance A boolean that is {@code true} if this is the players first time entering.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance world, boolean firstEntrance)
 	{
 		if (firstEntrance)
 		{
+			world.setParameter("npcList1", new HashMap<>());
+			world.setParameter("copys", new ArrayList<>());
+			world.setParameter("crystalGolems", new HashMap<>());
+			world.setParameter("OracleTriggered", new boolean[3]);
+			world.setParameter("roomsStatus", new int[4]);
+			world.setParameter("openedDoors", new ConcurrentHashMap<>());
+			world.setParameter("npcList2", new HashMap<>());
+			world.setParameter("oracles", new HashMap<>());
+			world.setParameter("keyKeepers", new ArrayList<>());
+			world.setParameter("guards", new ArrayList<>());
+			world.setParameter("oracle", new ArrayList<>());
+			world.setParameter("_raiders", new ArrayList<>());
+			world.setParameter("_animationMobs", new ArrayList<>());
+			
 			final Party party = player.getParty();
 			if (party == null)
 			{
 				// This can happen only if GM enters solo.
 				player.sendMessage("Welcome to Crystal Caverns.");
-				teleportPlayer(player, START_LOC, world.getInstanceId());
+				teleportPlayer(player, START_LOC, world.getId());
 				world.addAllowed(player);
 			}
 			else
@@ -726,19 +1098,26 @@ public class CrystalCaverns extends InstanceScript
 				for (Player partyMember : party.getMembers())
 				{
 					partyMember.sendMessage("Welcome to Crystal Caverns.");
-					teleportPlayer(partyMember, START_LOC, world.getInstanceId());
+					teleportPlayer(partyMember, START_LOC, world.getId());
 					world.addAllowed(partyMember);
 				}
 			}
 			
-			runOracle((CCWorld) world);
+			runOracle(world);
 		}
 		else
 		{
-			teleportPlayer(player, START_LOC, world.getInstanceId());
+			teleportPlayer(player, START_LOC, world.getId());
 		}
 	}
 	
+	/**
+	 * Stops all current combat actions for the specified {@code Player}.<br>
+	 * This method clears targets and cancels active attacks or casts.<br>
+	 * It also applies these changes to any active {@code Summon} pet.<br>
+	 * The AI intention is set to idle for both the player and their pet.
+	 * @param player The {@code Player} whose actions need to be stopped.
+	 */
 	protected void stopAttack(Player player)
 	{
 		player.setTarget(null);
@@ -759,125 +1138,203 @@ public class CrystalCaverns extends InstanceScript
 		}
 	}
 	
-	protected void runOracle(CCWorld world)
+	/**
+	 * Initializes the Oracle section of the instance.<br>
+	 * This method sets the world status to {@code 0}.<br>
+	 * It also adds a specific guide spawn to the oracle list.
+	 * @param world The {@code Instance} object representing the current instance.
+	 */
+	protected void runOracle(Instance world)
 	{
 		world.setStatus(0);
 		
-		world.oracle.add(addSpawn(ORACLE_GUIDE_1, 143172, 148894, -11975, 0, false, 0, false, world.getInstanceId()));
+		world.getParameters().getList("oracle", Npc.class).add(addSpawn(ORACLE_GUIDE_1, 143172, 148894, -11975, 0, false, 0, false, world.getId()));
 	}
 	
-	protected void runEmerald(CCWorld world)
+	/**
+	 * Initializes the Emerald section of the instance.<br>
+	 * Sets the world status to {@code 1}.<br>
+	 * Executes the {@code runFirst} logic.<br>
+	 * Opens the door identified by {@code DOOR1}.
+	 * @param world The {@code Instance} object representing the current instance.
+	 */
+	protected void runEmerald(Instance world)
 	{
 		world.setStatus(1);
 		runFirst(world);
-		world.openDoor(DOOR1);
+		world.openCloseDoor(DOOR1, true);
 	}
 	
-	protected void runCoral(CCWorld world)
+	/**
+	 * Executes the logic for the Coral section of the instance.<br>
+	 * It updates the world status and opens specific doors.
+	 * @param world The {@code Instance} object representing the current instance state.
+	 */
+	protected void runCoral(Instance world)
 	{
 		world.setStatus(1);
 		runHall(world);
-		world.openDoor(DOOR2);
-		world.openDoor(DOOR5);
+		world.openCloseDoor(DOOR2, true);
+		world.openCloseDoor(DOOR5, true);
 	}
 	
-	protected void runHall(CCWorld world)
+	/**
+	 * Initializes the Hall area of the instance.<br>
+	 * Sets the current status to {@code 2}.<br>
+	 * Spawns mobs from the {@code CGMOBS} list into the specified locations.
+	 * @param world The {@code Instance} object representing the current instance.
+	 */
+	protected void runHall(Instance world)
 	{
 		world.setStatus(2);
 		
+		final Map<Npc, Boolean> npcList1 = world.getParameters().getMap("npcList1", Npc.class, Boolean.class);
 		for (int[] spawn : HALL_SPAWNS)
 		{
-			final Npc mob = addSpawn(getRandomEntry(CGMOBS), spawn[0], spawn[1], spawn[2], spawn[3], false, 0, false, world.getInstanceId());
-			world.npcList1.put(mob, false);
+			final Npc mob = addSpawn(getRandomEntry(CGMOBS), spawn[0], spawn[1], spawn[2], spawn[3], false, 0, false, world.getId());
+			npcList1.put(mob, false);
 		}
 	}
 	
-	protected void runFirst(CCWorld world)
+	/**
+	 * Initializes the first area of the instance.<br>
+	 * Sets the world status to {@code 2}.<br>
+	 * Spawns the initial key keepers and required mobs.
+	 * @param world The {@code Instance} object representing the current instance.
+	 */
+	protected void runFirst(Instance world)
 	{
 		world.setStatus(2);
 		
-		world.keyKeepers.add(addSpawn(GATEKEEPER_LOHAN, 148206, 149486, -12140, 32308, false, 0, false, world.getInstanceId()));
-		world.keyKeepers.add(addSpawn(GATEKEEPER_PROVO, 148203, 151093, -12140, 31100, false, 0, false, world.getInstanceId()));
+		final int instanceId = world.getId();
+		final List<Npc> keyKeepers = world.getParameters().getList("keyKeepers", Npc.class);
+		keyKeepers.add(addSpawn(GATEKEEPER_LOHAN, 148206, 149486, -12140, 32308, false, 0, false, instanceId));
+		keyKeepers.add(addSpawn(GATEKEEPER_PROVO, 148203, 151093, -12140, 31100, false, 0, false, instanceId));
 		for (int[] spawn : FIRST_SPAWNS)
 		{
-			addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
+			addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, instanceId);
 		}
 	}
 	
-	protected void runEmeraldSquare(CCWorld world)
+	/**
+	 * Initializes the Emerald Square area within the instance.<br>
+	 * This method sets the world status to {@code 3}.<br>
+	 * It spawns all NPCs defined in {@code EMERALD_SPAWNS} and adds them to the NPC list.
+	 * @param world The {@code Instance} object representing the current instance.
+	 */
+	protected void runEmeraldSquare(Instance world)
 	{
 		world.setStatus(3);
 		
 		final Map<Npc, Boolean> spawnList = new HashMap<>();
 		for (int[] spawn : EMERALD_SPAWNS)
 		{
-			final Npc mob = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
+			final Npc mob = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getId());
 			spawnList.put(mob, false);
 		}
 		
-		world.npcList2.put(0, spawnList);
+		getNpcList2(world).put(0, spawnList);
 	}
 	
-	protected void runEmeraldRooms(CCWorld world, int[][] spawnList, int room)
+	/**
+	 * Spawns the mobs for a specific room in the Emerald Rooms.<br>
+	 * This method populates the {@code npcList2} map and updates the {@code roomsStatus}.<br>
+	 * It also handles special spawning logic if the {@code room} index is {@code 1}.
+	 * @param world The {@code Instance} instance where mobs will be added.
+	 * @param spawnList A 2D array containing the coordinates and data for the mobs to spawn.
+	 * @param room The specific room number being initialized.
+	 */
+	protected void runEmeraldRooms(Instance world, int[][] spawnList, int room)
 	{
 		final Map<Npc, Boolean> spawned = new HashMap<>();
 		for (int[] spawn : spawnList)
 		{
-			final Npc mob = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
+			final Npc mob = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getId());
 			spawned.put(mob, false);
 		}
 		
 		if (room == 1)
 		{
-			addSpawn(32359, 142110, 139896, -11888, 8033, false, 0, false, world.getInstanceId());
+			addSpawn(32359, 142110, 139896, -11888, 8033, false, 0, false, world.getId());
 		}
 		
-		world.npcList2.put(room, spawned);
-		world.roomsStatus[room - 1] = 1;
+		getNpcList2(world).put(room, spawned);
+		world.getParameters().getObject("roomsStatus", int[].class)[room - 1] = 1;
 	}
 	
-	protected void runDarnel(CCWorld world)
+	/**
+	 * Initializes the Darnel room sequence.<br>
+	 * Sets the world status to {@code 9}.<br>
+	 * Spawns the {@code DARNEL} NPC and opens specific doors.
+	 * @param world The {@code Instance} instance where the actions occur.
+	 */
+	protected void runDarnel(Instance world)
 	{
 		world.setStatus(9);
 		
-		addSpawn(DARNEL, 152759, 145949, -12588, 21592, false, 0, false, world.getInstanceId());
+		addSpawn(DARNEL, 152759, 145949, -12588, 21592, false, 0, false, world.getId());
 		
 		// TODO: missing traps
-		world.openDoor(24220005);
-		world.openDoor(24220006);
+		world.openCloseDoor(24220005, true);
+		world.openCloseDoor(24220006, true);
 	}
 	
-	protected void runSteamRooms(CCWorld world, int[][] spawnList, int status)
+	/**
+	 * Updates the instance status and spawns NPCs for the steam rooms.<br>
+	 * It iterates through the provided spawn list to create new {@code Npc} entities.<br>
+	 * The spawned mobs are then stored in the world's NPC tracking map.
+	 * @param world The {@code Instance} instance where the action occurs.
+	 * @param spawnList A 2D array containing the coordinates and data for each mob to spawn.
+	 * @param status The new integer status to set for the {@code Instance}.
+	 */
+	protected void runSteamRooms(Instance world, int[][] spawnList, int status)
 	{
 		world.setStatus(status);
 		
 		final Map<Npc, Boolean> spawned = new HashMap<>();
 		for (int[] spawn : spawnList)
 		{
-			final Npc mob = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
+			final Npc mob = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getId());
 			spawned.put(mob, false);
 		}
 		
-		world.npcList2.put(0, spawned);
+		getNpcList2(world).put(0, spawned);
 	}
 	
-	protected void runSteamOracles(CCWorld world, int[][] oracleOrder)
+	/**
+	 * This method initializes the steam oracles in the current instance.<br>
+	 * It clears existing oracles from the {@code Instance}.<br>
+	 * It then populates the world with new oracles based on the provided order.
+	 * @param world The {@code Instance} object representing the current instance.
+	 * @param oracleOrder A 2D array containing the coordinates and data for each oracle.
+	 */
+	protected void runSteamOracles(Instance world, int[][] oracleOrder)
 	{
-		world.oracles.clear();
+		final Map<Npc, Npc> oracles = getOracles(world);
+		oracles.clear();
 		for (int[] oracle : oracleOrder)
 		{
-			world.oracles.put(addSpawn(oracle[0], oracle[1], oracle[2], oracle[3], oracle[4], false, 0, false, world.getInstanceId()), null);
+			oracles.put(addSpawn(oracle[0], oracle[1], oracle[2], oracle[3], oracle[4], false, 0, false, world.getId()), null);
 		}
 	}
 	
-	protected boolean checkKillProgress(int room, Npc mob, CCWorld world)
+	/**
+	 * Checks if all mobs in a specific room have been defeated.<br>
+	 * It marks the current {@code mob} as dead and verifies the status of other mobs.
+	 * @param room The unique identifier for the room to check.
+	 * @param mob The {@code Npc} that was just killed.
+	 * @param world The {@code Instance} instance containing the progress data.
+	 * @return {@code true} if all mobs in the room are dead, otherwise {@code false}.
+	 */
+	protected boolean checkKillProgress(int room, Npc mob, Instance world)
 	{
-		if (world.npcList2.get(room).containsKey(mob))
+		final Map<Npc, Boolean> npcList = getNpcList2(world).get(room);
+		if (npcList.containsKey(mob))
 		{
-			world.npcList2.get(room).put(mob, true);
+			npcList.put(mob, true);
 		}
 		
-		for (boolean isDead : world.npcList2.get(room).values())
+		for (boolean isDead : npcList.values())
 		{
 			if (!isDead)
 			{
@@ -888,16 +1345,56 @@ public class CrystalCaverns extends InstanceScript
 		return true;
 	}
 	
+	/**
+	 * Retrieves the room mob maps stored in the world parameters.
+	 * @param world The {@code Instance} holding the parameter.
+	 * @return The map of room numbers to mob kill states.
+	 */
+	@SuppressWarnings("unchecked")
+	private Map<Integer, Map<Npc, Boolean>> getNpcList2(Instance world)
+	{
+		return world.getParameters().getObject("npcList2", Map.class);
+	}
+	
+	/**
+	 * Retrieves the oracle link map stored in the world parameters.
+	 * @param world The {@code Instance} holding the parameter.
+	 * @return The map of oracles to their linked mobs.
+	 */
+	@SuppressWarnings("unchecked")
+	private Map<Npc, Npc> getOracles(Instance world)
+	{
+		return world.getParameters().getObject("oracles", Map.class);
+	}
+	
+	/**
+	 * Retrieves the crystal golem map stored in the world parameters.
+	 * @param world The {@code Instance} holding the parameter.
+	 * @return The map of golem npcs to their golem data.
+	 */
+	private Map<Npc, CrystalGolem> getCrystalGolems(Instance world)
+	{
+		return world.getParameters().getMap("crystalGolems", Npc.class, CrystalGolem.class);
+	}
+	
+	/**
+	 * Handles the dialogue logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks specific NPC IDs and world conditions to return the correct HTML file or show a chat window.<br>
+	 * It also handles special cases like quest progress checks and interaction failures.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML file name, or {@code null} if no specific dialogue is triggered.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == ORACLE_GUIDE_1)
+		final int npcId = npc.getId();
+		if (npcId == ORACLE_GUIDE_1)
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof CCWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				final CCWorld world = (CCWorld) tmpworld;
-				if ((world.getStatus() == 0) && world.oracle.contains(npc))
+				if ((world.getStatus() == 0) && world.getParameters().getList("oracle", Npc.class).contains(npc))
 				{
 					return "32281.htm"; // TODO: Missing HTML.
 				}
@@ -906,13 +1403,12 @@ public class CrystalCaverns extends InstanceScript
 			npc.showChatWindow(player);
 			return null;
 		}
-		else if ((npc.getId() >= 32275) && (npc.getId() <= 32277))
+		else if ((npcId >= 32275) && (npcId <= 32277))
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof CCWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				final CCWorld world = (CCWorld) tmpworld;
-				if (!world.OracleTriggered[npc.getId() - 32275])
+				if (!world.getParameters().getObject("OracleTriggered", boolean[].class)[npcId - 32275])
 				{
 					return "no.htm"; // TODO: Missing HTML.
 				}
@@ -921,20 +1417,20 @@ public class CrystalCaverns extends InstanceScript
 				return null;
 			}
 		}
-		else if (npc.getId() == 32274)
+		else if (npcId == 32274)
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof CCWorld)
+			final Instance tmpworld = npc.getInstanceWorld();
+			if ((tmpworld != null) && (tmpworld.getTemplateId() == TEMPLATE_ID))
 			{
 				return "no.htm"; // TODO: Missing HTML.
 			}
 		}
-		else if (npc.getId() == 32279)
+		else if (npcId == 32279)
 		{
 			final QuestState qs = player.getQuestState(Q00131_BirdInACage.class.getSimpleName());
 			return (qs != null) && !qs.isCompleted() ? "32279-01.htm" : "32279.htm";
 		}
-		else if (npc.getId() == CRYSTALLINE_GOLEM)
+		else if (npcId == CRYSTALLINE_GOLEM)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 		}
@@ -942,6 +1438,16 @@ public class CrystalCaverns extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles special logic when an {@code Npc} sees a skill used by a {@code Player}.<br>
+	 * This method checks for specific skills and triggers unique events like oracle decay or boss mechanics.<br>
+	 * It processes interactions based on the target list, the skill ID, and whether it is a summon.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A {@code List} of {@code WorldObject} targets affected by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -959,7 +1465,8 @@ public class CrystalCaverns extends InstanceScript
 			return;
 		}
 		
-		switch (skill.getId())
+		final int skillId = skill.getId();
+		switch (skillId)
 		{
 			case 1011:
 			case 1015:
@@ -984,12 +1491,13 @@ public class CrystalCaverns extends InstanceScript
 			return;
 		}
 		
-		if ((npc.getId() >= 32275) && (npc.getId() <= 32277) && (skill.getId() != 2360) && (skill.getId() != 2369))
+		final int npcId = npc.getId();
+		if ((npcId >= 32275) && (npcId <= 32277) && (skillId != 2360) && (skillId != 2369))
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if ((tmpworld instanceof CCWorld) && (getRandom(100) < 15))
+			final Instance tmpworld = npc.getInstanceWorld();
+			if ((tmpworld != null) && (tmpworld.getTemplateId() == TEMPLATE_ID) && (getRandom(100) < 15))
 			{
-				for (Npc oracle : ((CCWorld) tmpworld).oracles.keySet())
+				for (Npc oracle : getOracles(tmpworld).keySet())
 				{
 					if (oracle != npc)
 					{
@@ -997,63 +1505,65 @@ public class CrystalCaverns extends InstanceScript
 					}
 				}
 				
-				((CCWorld) tmpworld).OracleTriggered[npc.getId() - 32275] = true;
+				tmpworld.getParameters().getObject("OracleTriggered", boolean[].class)[npcId - 32275] = true;
 			}
 		}
-		else if (npc.isInvul() && (npc.getId() == BAYLOR) && (skill.getId() == 2360) && (caster != null))
+		else if (npc.isInvul() && (npcId == BAYLOR) && (skillId == 2360) && (caster != null))
 		{
 			if (caster.getParty() == null)
 			{
 				return;
 			}
 			
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof CCWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				final CCWorld world = (CCWorld) tmpworld;
-				if (((world._dragonClawStart + DRAGONCLAWTIME) <= System.currentTimeMillis()) || (world._dragonClawNeed <= 0))
+				final StatSet params = world.getParameters();
+				final long currentTime = System.currentTimeMillis();
+				if (((params.getLong("_dragonClawStart", 0) + DRAGONCLAWTIME) <= currentTime) || (params.getInt("_dragonClawNeed", 0) <= 0))
 				{
-					world._dragonClawStart = System.currentTimeMillis();
-					world._dragonClawNeed = caster.getParty().getMemberCount() - 1;
+					world.setParameter("_dragonClawStart", currentTime);
+					world.setParameter("_dragonClawNeed", caster.getParty().getMemberCount() - 1);
 				}
 				else
 				{
-					world._dragonClawNeed--;
+					world.setParameter("_dragonClawNeed", params.getInt("_dragonClawNeed", 0) - 1);
 				}
 				
-				if (world._dragonClawNeed == 0)
+				if (params.getInt("_dragonClawNeed", 0) == 0)
 				{
 					npc.stopSkillEffects(SkillFinishType.SILENT, 5225);
 					npc.broadcastPacket(new MagicSkillUse(npc, npc, 5480, 1, 4000, 0));
-					if (world._raidStatus == 3)
+					if (params.getInt("_raidStatus", 0) == 3)
 					{
-						world._raidStatus++;
+						world.setParameter("_raidStatus", params.getInt("_raidStatus", 0) + 1);
 					}
 				}
 			}
 		}
-		else if (npc.isInvul() && (npc.getId() == TEARS) && (skill.getId() == 2369) && (caster != null))
+		else if (npc.isInvul() && (npcId == TEARS) && (skillId == 2369) && (caster != null))
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof CCWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				final CCWorld world = (CCWorld) tmpworld;
 				final Party party = caster.getParty();
 				if ((party == null) && !caster.isGM())
 				{
 					return;
 				}
-				else if (((world.dragonScaleStart + DRAGONSCALETIME) <= System.currentTimeMillis()) || (world.dragonScaleNeed <= 0))
+				
+				final StatSet params = world.getParameters();
+				if (((params.getLong("dragonScaleStart", 0) + DRAGONSCALETIME) <= System.currentTimeMillis()) || (params.getInt("dragonScaleNeed", 0) <= 0))
 				{
-					world.dragonScaleStart = System.currentTimeMillis();
-					world.dragonScaleNeed = ((party == null) && caster.isGM()) ? 0 : party != null ? (party.getMemberCount() - 1) : 100;
+					world.setParameter("dragonScaleStart", System.currentTimeMillis());
+					world.setParameter("dragonScaleNeed", ((party == null) && caster.isGM()) ? 0 : party != null ? (party.getMemberCount() - 1) : 100);
 				}
 				else
 				{
-					world.dragonScaleNeed--;
+					world.setParameter("dragonScaleNeed", params.getInt("dragonScaleNeed", 0) - 1);
 				}
 				
-				if ((world.dragonScaleNeed == 0) && (getRandom(100) < 80))
+				if ((params.getInt("dragonScaleNeed", 0) == 0) && (getRandom(100) < 80))
 				{
 					npc.setInvul(false);
 				}
@@ -1061,39 +1571,47 @@ public class CrystalCaverns extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * It checks for specific world conditions and triggers special effects like spawning copies or making the NPC invincible.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof CCWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final CCWorld world = (CCWorld) tmpworld;
 			if (world.getStatus() != 4)
 			{
 				// Lucky cheater, the code only kicks his/her ass out of the dungeon
 				teleportPlayer(attacker, new Location(149361, 172327, -945), 0);
-				world.removeAllowed(attacker);
 			}
-			else if (world.tears != npc)
+			else if (world.getParameters().getObject("tears", Npc.class) != npc)
 			{
 				return;
 			}
-			else if (!world.copys.isEmpty())
+			else if (!world.getParameters().getList("copys", Npc.class).isEmpty())
 			{
 				boolean notAOE = true;
-				if ((skill != null) && ((skill.getTargetType() == TargetType.AREA) || (skill.getTargetType() == TargetType.FRONT_AREA) || (skill.getTargetType() == TargetType.BEHIND_AREA) || (skill.getTargetType() == TargetType.AURA) || (skill.getTargetType() == TargetType.FRONT_AURA) || (skill.getTargetType() == TargetType.BEHIND_AURA)))
+				if ((skill != null) && (skill.getAffectScope() != AffectScope.SINGLE))
 				{
 					notAOE = false;
 				}
 				
 				if (notAOE)
 				{
-					for (Npc copy : world.copys)
+					final List<Npc> copys = world.getParameters().getList("copys", Npc.class);
+					for (Npc copy : copys)
 					{
 						copy.onDecay();
 					}
 					
-					world.copys.clear();
+					copys.clear();
 				}
 				return;
 			}
@@ -1116,7 +1634,9 @@ public class CrystalCaverns extends InstanceScript
 					stopAttack(attacker);
 				}
 				
-				final Creature target = npc.getAI().getAttackTarget();
+				final WorldObject aiTarget = npc.getAI().getTarget();
+				final Creature target = aiTarget == null ? null : aiTarget.asCreature();
+				final List<Npc> copys = world.getParameters().getList("copys", Npc.class);
 				for (int i = 0; i < 10; i++)
 				{
 					final Npc copy = addSpawn(TEARS_COPY, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0, false, attacker.getInstanceId());
@@ -1124,367 +1644,47 @@ public class CrystalCaverns extends InstanceScript
 					copy.asAttackable().addDamageHate(target, 0, 99999);
 					copy.getAI().setIntentionAttack(target);
 					copy.setCurrentHp(nowHp);
-					world.copys.add(copy);
+					copys.add(copy);
 				}
 			}
-			else if ((nowHp < (maxHp * 0.15)) && !world.isUsedInvulSkill && ((rand > 994) || (nowHp < (maxHp * 0.1))))
+			else if ((nowHp < (maxHp * 0.15)) && !world.getParameters().getBoolean("isUsedInvulSkill", false) && ((rand > 994) || (nowHp < (maxHp * 0.1))))
 			{
-				world.isUsedInvulSkill = true;
+				world.setParameter("isUsedInvulSkill", true);
 				npc.setInvul(true);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes casting a specific skill.<br>
+	 * It checks if the {@code Npc} is {@code BAYLOR} and the {@code Skill} ID is {@code 5225}.<br>
+	 * If both conditions are met, it increments the raid status in the {@code Instance}.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
 		if ((npc.getId() == BAYLOR) && (skill.getId() == 5225))
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof CCWorld)
+			final Instance tmpworld = npc.getInstanceWorld();
+			if ((tmpworld != null) && (tmpworld.getTemplateId() == TEMPLATE_ID))
 			{
-				((CCWorld) tmpworld)._raidStatus++;
+				tmpworld.setParameter("_raidStatus", tmpworld.getParameters().getInt("_raidStatus", 0) + 1);
 			}
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof CCWorld)
-		{
-			final CCWorld world = (CCWorld) tmpworld;
-			if (event.equalsIgnoreCase("TeleportOut"))
-			{
-				teleportPlayer(player, new Location(149413, 173078, -5014), 0);
-			}
-			else if (event.equalsIgnoreCase("TeleportParme"))
-			{
-				teleportPlayer(player, new Location(153689, 142226, -9750), world.getInstanceId());
-			}
-			else if (event.equalsIgnoreCase("Timer2") || event.equalsIgnoreCase("Timer3") || event.equalsIgnoreCase("Timer4") || event.equalsIgnoreCase("Timer5"))
-			{
-				if (player.getInstanceId() == world.getInstanceId())
-				{
-					teleportPlayer(player, new Location(144653, 152606, -12126), world.getInstanceId());
-					player.stopSkillEffects(SkillFinishType.REMOVED, 5239);
-					SkillData.getInstance().getSkill(5239, 1).applyEffects(player, player);
-					startQuestTimer("Timer2", 300000, npc, player);
-				}
-			}
-			else if (event.equalsIgnoreCase("Timer21") || event.equalsIgnoreCase("Timer31") || event.equalsIgnoreCase("Timer41") || event.equalsIgnoreCase("Timer51"))
-			{
-				InstanceManager.getInstance().getInstance(world.getInstanceId()).removeNpcs();
-				world.npcList2.clear();
-				runSteamRooms(world, STEAM1_SPAWNS, 22);
-				startQuestTimer("Timer21", 300000, npc, null);
-			}
-			
-			else if (event.equalsIgnoreCase("checkKechiAttack"))
-			{
-				if (npc.isInCombat())
-				{
-					startQuestTimer("spawnGuards", SPAWN[0], npc, null);
-					cancelQuestTimers("checkKechiAttack");
-					world.closeDoor(DOOR4);
-					world.closeDoor(DOOR3);
-				}
-				else
-				{
-					startQuestTimer("checkKechiAttack", 1000, npc, null);
-				}
-			}
-			else if (event.equalsIgnoreCase("spawnGuards"))
-			{
-				world.kechisHenchmanSpawn++;
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153622, 149699, -12131, 56890, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153609, 149622, -12131, 64023, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153606, 149428, -12131, 64541, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153601, 149534, -12131, 64901, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153620, 149354, -12131, 1164, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153637, 149776, -12131, 61733, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153638, 149292, -12131, 64071, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153647, 149857, -12131, 59402, false, 0, true, world.getInstanceId()));
-				world.guards.add(addSpawn(KECHIS_HENCHMAN, 153661, 149227, -12131, 65275, false, 0, true, world.getInstanceId()));
-				if (world.kechisHenchmanSpawn <= 5)
-				{
-					startQuestTimer("spawnGuards", SPAWN[world.kechisHenchmanSpawn], npc, null);
-				}
-				else
-				{
-					cancelQuestTimers("spawnGuards");
-				}
-			}
-			else if (event.equalsIgnoreCase("EmeraldSteam"))
-			{
-				runEmerald(world);
-				for (Npc oracle : world.oracle)
-				{
-					oracle.decayMe();
-				}
-			}
-			else if (event.equalsIgnoreCase("CoralGarden"))
-			{
-				runCoral(world);
-				for (Npc oracle : world.oracle)
-				{
-					oracle.decayMe();
-				}
-			}
-			else if (event.equalsIgnoreCase("spawn_oracle"))
-			{
-				addSpawn(32271, 153572, 142075, -9728, 10800, false, 0, false, world.getInstanceId());
-				addSpawn((getRandom(10) < 5 ? 29116 : 29117), npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 0, false, world.getInstanceId()); // Baylor's Chest
-				addSpawn(ORACLE_GUIDE_4, 153572, 142075, -12738, 10800, false, 0, false, world.getInstanceId());
-				cancelQuestTimer("baylor_despawn", npc, null);
-				cancelQuestTimers("baylor_skill");
-			}
-			else if (event.equalsIgnoreCase("baylorEffect0"))
-			{
-				npc.getAI().setIntentionIdle();
-				npc.broadcastSocialAction(1);
-				startQuestTimer("baylorCamera0", 11000, npc, null);
-				startQuestTimer("baylorEffect1", 19000, npc, null);
-			}
-			else if (event.equalsIgnoreCase("baylorCamera0"))
-			{
-				npc.broadcastPacket(new SpecialCamera(npc, 500, -45, 170, 5000, 9000, 0, 0, 1, 0, 0));
-			}
-			else if (event.equalsIgnoreCase("baylorEffect1"))
-			{
-				npc.broadcastPacket(new SpecialCamera(npc, 300, 0, 120, 2000, 5000, 0, 0, 1, 0, 0));
-				npc.broadcastSocialAction(3);
-				startQuestTimer("baylorEffect2", 4000, npc, null);
-			}
-			else if (event.equalsIgnoreCase("baylorEffect2"))
-			{
-				npc.broadcastPacket(new SpecialCamera(npc, 747, 0, 160, 2000, 3000, 0, 0, 1, 0, 0));
-				npc.broadcastPacket(new MagicSkillUse(npc, npc, 5402, 1, 2000, 0));
-				startQuestTimer("RaidStart", 2000, npc, null);
-			}
-			else if (event.equalsIgnoreCase("BaylorMinions"))
-			{
-				for (int i = 0; i < 10; i++)
-				{
-					final int radius = 300;
-					final int x = (int) (radius * Math.cos(i * 0.618));
-					final int y = (int) (radius * Math.sin(i * 0.618));
-					final Npc mob = addSpawn(29104, 153571 + x, 142075 + y, -12737, 0, false, 0, false, world.getInstanceId());
-					mob.getAI().setIntentionIdle();
-					world._animationMobs.add(mob);
-				}
-				
-				startQuestTimer("baylorEffect0", 200, npc, null);
-			}
-			else if (event.equalsIgnoreCase("RaidStart"))
-			{
-				world._camera.decayMe();
-				world._camera = null;
-				npc.setParalyzed(false);
-				for (Player p : world._raiders)
-				{
-					p.setParalyzed(false);
-					Throw(npc, p);
-					if (p.getSummon() != null)
-					{
-						Throw(npc, p.getSummon());
-					}
-				}
-				
-				world._raidStatus = 0;
-				for (Npc mob : world._animationMobs)
-				{
-					mob.doDie(mob);
-				}
-				
-				world._animationMobs.clear();
-				startQuestTimer("baylor_despawn", 60000, npc, null, true);
-				startQuestTimer("checkBaylorAttack", 1000, npc, null);
-			}
-			else if (event.equalsIgnoreCase("checkBaylorAttack"))
-			{
-				if (npc.isInCombat())
-				{
-					cancelQuestTimers("checkBaylorAttack");
-					startQuestTimer("baylor_alarm", 40000, npc, null);
-					startQuestTimer("baylor_skill", 5000, npc, null, true);
-					world._raidStatus++;
-				}
-				else
-				{
-					startQuestTimer("checkBaylorAttack", 1000, npc, null);
-				}
-			}
-			else if (event.equalsIgnoreCase("baylor_alarm"))
-			{
-				if (world._alarm == null)
-				{
-					final int[] spawnLoc = getRandomEntry(ALARMSPAWN);
-					npc.addSkill(SkillData.getInstance().getSkill(5244, 1));
-					npc.addSkill(SkillData.getInstance().getSkill(5245, 1));
-					world._alarm = addSpawn(ALARM, spawnLoc[0], spawnLoc[1], spawnLoc[2], 10800, false, 0, false, world.getInstanceId());
-					world._alarm.disableCoreAI(true);
-					world._alarm.setImmobilized(true);
-					world._alarm.broadcastPacket(new CreatureSay(world._alarm, ChatType.SHOUT, NpcStringId.AN_ALARM_HAS_BEEN_SET_OFF_EVERYBODY_WILL_BE_IN_DANGER_IF_THEY_ARE_NOT_TAKEN_CARE_OF_IMMEDIATELY));
-				}
-			}
-			else if (event.equalsIgnoreCase("baylor_skill"))
-			{
-				if (world._baylor == null)
-				{
-					cancelQuestTimers("baylor_skill");
-				}
-				else
-				{
-					final int maxHp = npc.getMaxHp();
-					final double nowHp = npc.getStatus().getCurrentHp();
-					final int rand = getRandom(100);
-					if ((nowHp < (maxHp * 0.2)) && (world._raidStatus < 3) && !npc.isAffectedBySkill(5224) && !npc.isAffectedBySkill(5225))
-					{
-						if ((nowHp < (maxHp * 0.15)) && (world._raidStatus == 2))
-						{
-							npc.doCast(SkillData.getInstance().getSkill(5225, 1));
-							npc.broadcastPacket(new CreatureSay(npc, ChatType.SHOUT, NpcStringId.DEMON_KING_BELETH_GIVE_ME_THE_POWER_AAAHH));
-						}
-						else if ((rand < 10) || (nowHp < (maxHp * 0.15)))
-						{
-							npc.doCast(SkillData.getInstance().getSkill(5225, 1));
-							npc.broadcastPacket(new CreatureSay(npc, ChatType.SHOUT, NpcStringId.DEMON_KING_BELETH_GIVE_ME_THE_POWER_AAAHH));
-							startQuestTimer("baylor_remove_invul", 30000, world._baylor, null);
-						}
-					}
-					else if ((nowHp < (maxHp * 0.3)) && (rand > 50) && !npc.isAffectedBySkill(5225) && !npc.isAffectedBySkill(5224))
-					{
-						npc.doCast(SkillData.getInstance().getSkill(5224, 1));
-					}
-					else if (rand < 33)
-					{
-						npc.setTarget(getRandomEntry(world._raiders));
-						npc.doCast(SkillData.getInstance().getSkill(5229, 1));
-					}
-				}
-			}
-			else if (event.equalsIgnoreCase("baylor_remove_invul"))
-			{
-				npc.stopSkillEffects(SkillFinishType.SILENT, 5225);
-			}
-			else if (event.equalsIgnoreCase("Baylor"))
-			{
-				world._baylor = addSpawn(29099, 153572, 142075, -12738, 10800, false, 0, false, world.getInstanceId());
-				world._baylor.setParalyzed(true);
-				world._camera = addSpawn(29120, 153273, 141400, -12738, 10800, false, 0, false, world.getInstanceId());
-				world._camera.broadcastPacket(new SpecialCamera(world._camera, 700, -45, 160, 500, 15200, 0, 0, 1, 0, 0));
-				startQuestTimer("baylorMinions", 2000, world._baylor, null);
-			}
-			else if (!event.endsWith("Food"))
-			{
-				return null;
-			}
-			else if (event.equalsIgnoreCase("autoFood"))
-			{
-				if (!world.crystalGolems.containsKey(npc))
-				{
-					world.crystalGolems.put(npc, new CrystalGolem());
-				}
-				
-				if ((world.getStatus() != 3) || !world.crystalGolems.containsKey(npc) || (world.crystalGolems.get(npc).foodItem != null) || world.crystalGolems.get(npc).isAtDestination)
-				{
-					return null;
-				}
-				
-				final CrystalGolem cryGolem = world.crystalGolems.get(npc);
-				final Item nearest = World.getNearestVisibleObjectInRange(npc, Item.class, 300, obj -> obj.getId() == CRYSTAL_FRAGMENT);
-				if (nearest != null)
-				{
-					cryGolem.foodItem = nearest;
-					startQuestTimer("getFood", 2000, npc, null);
-				}
-				else
-				{
-					if (getRandom(100) < 5)
-					{
-						npc.broadcastPacket(new CreatureSay(npc, ChatType.SHOUT, NpcStringId.AH_I_M_HUNGRY));
-					}
-					
-					startQuestTimer("autoFood", 2000, npc, null);
-				}
-				
-				return null;
-			}
-			else if (!world.crystalGolems.containsKey(npc) || world.crystalGolems.get(npc).isAtDestination)
-			{
-				return null;
-			}
-			else if (event.equalsIgnoreCase("backFood"))
-			{
-				if (npc.getAI().getIntention() == Intention.ACTIVE)
-				{
-					cancelQuestTimers("backFood");
-					npc.getAI().setIntentionIdle();
-					world.crystalGolems.get(npc).foodItem = null;
-					startQuestTimer("autoFood", 2000, npc, null);
-				}
-			}
-			else if (event.equalsIgnoreCase("reachFood"))
-			{
-				final CrystalGolem cryGolem = world.crystalGolems.get(npc);
-				int dx;
-				int dy;
-				if ((cryGolem.foodItem == null) || !cryGolem.foodItem.isSpawned())
-				{
-					npc.getAI().setIntentionMoveTo(cryGolem.oldLoc);
-					cancelQuestTimers("reachFood");
-					startQuestTimer("backFood", 2000, npc, null, true);
-					return null;
-				}
-				else if (npc.getAI().getIntention() == Intention.ACTIVE)
-				{
-					World.removeVisibleObject(cryGolem.foodItem, cryGolem.foodItem.getWorldRegion());
-					World.removeObject(cryGolem.foodItem);
-					npc.getAI().setIntentionIdle();
-					cryGolem.foodItem = null;
-					dx = npc.getX() - 142999;
-					dy = npc.getY() - 151671;
-					final int d1 = (dx * dx) + (dy * dy);
-					dx = npc.getX() - 139494;
-					dy = npc.getY() - 151668;
-					final int d2 = (dx * dx) + (dy * dy);
-					if ((d1 < 10000) || (d2 < 10000))
-					{
-						npc.broadcastPacket(new MagicSkillUse(npc, npc, 5441, 1, 1, 0));
-						cryGolem.isAtDestination = true;
-						world.correctGolems++;
-						if (world.correctGolems >= 2)
-						{
-							world.openDoor(24220026);
-							world.setStatus(4);
-						}
-					}
-					else
-					{
-						startQuestTimer("autoFood", 2000, npc, null);
-					}
-					
-					cancelQuestTimers("reachFood");
-				}
-				
-				return null;
-			}
-			else if (event.equalsIgnoreCase("getFood"))
-			{
-				final CrystalGolem cryGolem = world.crystalGolems.get(npc);
-				final Location newLoc = new Location(cryGolem.foodItem.getX(), cryGolem.foodItem.getY(), cryGolem.foodItem.getZ(), 0);
-				cryGolem.oldLoc = new Location(npc.getX(), npc.getY(), npc.getZ(), npc.getHeading());
-				npc.getAI().setIntentionMoveTo(newLoc);
-				startQuestTimer("reachFood", 2000, npc, null, true);
-				cancelQuestTimers("getFood");
-			}
-		}
-		
-		return null;
-	}
-	
+	/**
+	 * Distributes rewards to players who completed the instance.<br>
+	 * It checks for specific quest items and grants boss crystals.<br>
+	 * Players also receive a random seed based on drop rates.
+	 * @param player The {@code Player} receiving the rewards.
+	 * @param instanceId The unique identifier for the current instance.
+	 * @param bossCry The item ID of the crystal to be awarded.
+	 * @param isBaylor A boolean flag indicating if the Baylor condition applies.
+	 */
 	private void giveRewards(Player player, int instanceId, int bossCry, boolean isBaylor)
 	{
 		final int num = Math.max((int) RatesConfig.RATE_DEATH_DROP_CHANCE_MULTIPLIER, 1);
@@ -1531,17 +1731,25 @@ public class CrystalCaverns extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method updates the instance status and spawns new entities based on the current progress.<br>
+	 * It also manages rewards, quest timers, and specific boss mechanics.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Whether the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof CCWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final CCWorld world = (CCWorld) tmpworld;
-			if ((world.getStatus() == 2) && world.npcList1.containsKey(npc))
+			if ((world.getStatus() == 2) && world.getParameters().getMap("npcList1", Npc.class, Boolean.class).containsKey(npc))
 			{
-				world.npcList1.put(npc, true);
-				for (boolean isDead : world.npcList1.values())
+				final Map<Npc, Boolean> npcList1 = world.getParameters().getMap("npcList1", Npc.class, Boolean.class);
+				npcList1.put(npc, true);
+				for (boolean isDead : npcList1.values())
 				{
 					if (!isDead)
 					{
@@ -1550,23 +1758,24 @@ public class CrystalCaverns extends InstanceScript
 				}
 				
 				world.setStatus(3);
-				world.tears = addSpawn(TEARS, 144298, 154420, -11854, 32767, false, 0, false, world.getInstanceId()); // Tears
+				world.setParameter("tears", addSpawn(TEARS, 144298, 154420, -11854, 32767, false, 0, false, world.getId())); // Tears
 				final CrystalGolem crygolem1 = new CrystalGolem();
 				final CrystalGolem crygolem2 = new CrystalGolem();
-				world.crystalGolems.put(addSpawn(CRYSTALLINE_GOLEM, 140547, 151670, -11813, 32767, false, 0, false, world.getInstanceId()), crygolem1);
-				world.crystalGolems.put(addSpawn(CRYSTALLINE_GOLEM, 141941, 151684, -11813, 63371, false, 0, false, world.getInstanceId()), crygolem2);
-				for (Npc crygolem : world.crystalGolems.keySet())
+				final Map<Npc, CrystalGolem> crystalGolems = getCrystalGolems(world);
+				crystalGolems.put(addSpawn(CRYSTALLINE_GOLEM, 140547, 151670, -11813, 32767, false, 0, false, world.getId()), crygolem1);
+				crystalGolems.put(addSpawn(CRYSTALLINE_GOLEM, 141941, 151684, -11813, 63371, false, 0, false, world.getId()), crygolem2);
+				for (Npc crygolem : crystalGolems.keySet())
 				{
-					startQuestTimer("autoFood", 2000, crygolem, null);
+					startScriptTimer("autoFood", 2000, crygolem);
 				}
 			}
 			else if ((world.getStatus() == 4) && (npc.getId() == TEARS))
 			{
-				InstanceManager.getInstance().getInstance(world.getInstanceId()).setDuration(300000);
-				addSpawn(32280, 144312, 154420, -11855, 0, false, 0, false, world.getInstanceId());
+				world.setDuration(5);
+				addSpawn(32280, 144312, 154420, -11855, 0, false, 0, false, world.getId());
 				giveRewards(player, npc.getInstanceId(), CLEAR_CRYSTAL, false);
 			}
-			else if ((world.getStatus() == 2) && world.keyKeepers.contains(npc))
+			else if ((world.getStatus() == 2) && world.getParameters().getList("keyKeepers", Npc.class).contains(npc))
 			{
 				if (npc.getId() == GATEKEEPER_LOHAN)
 				{
@@ -1582,23 +1791,23 @@ public class CrystalCaverns extends InstanceScript
 					{
 						for (Player partyMember : party.getMembers())
 						{
-							if (partyMember.getInstanceId() == world.getInstanceId())
+							if (partyMember.getInstanceId() == world.getId())
 							{
 								SkillData.getInstance().getSkill(5239, 1).applyEffects(partyMember, partyMember);
-								startQuestTimer("Timer2", 300000, npc, partyMember);
+								startScriptTimer("Timer2", 300000, npc, partyMember);
 							}
 						}
 					}
 					else
 					{
 						SkillData.getInstance().getSkill(5239, 1).applyEffects(player, player);
-						startQuestTimer("Timer2", 300000, npc, player);
+						startScriptTimer("Timer2", 300000, npc, player);
 					}
 					
-					startQuestTimer("Timer21", 300000, npc, null);
+					startScriptTimer("Timer21", 300000, npc);
 				}
 				
-				for (Npc gk : world.keyKeepers)
+				for (Npc gk : world.getParameters().getList("keyKeepers", Npc.class))
 				{
 					if (gk != npc)
 					{
@@ -1611,7 +1820,7 @@ public class CrystalCaverns extends InstanceScript
 				if (checkKillProgress(0, npc, world))
 				{
 					world.setStatus(4);
-					addSpawn(TOURMALINE, 148202, 144791, -12235, 0, false, 0, false, world.getInstanceId());
+					addSpawn(TOURMALINE, 148202, 144791, -12235, 0, false, 0, false, world.getId());
 				}
 				else
 				{
@@ -1623,7 +1832,7 @@ public class CrystalCaverns extends InstanceScript
 				if (npc.getId() == TOURMALINE)
 				{
 					world.setStatus(5);
-					addSpawn(TEROD, 147777, 146780, -12281, 0, false, 0, false, world.getInstanceId());
+					addSpawn(TEROD, 147777, 146780, -12281, 0, false, 0, false, world.getId());
 				}
 			}
 			else if (world.getStatus() == 5)
@@ -1631,7 +1840,7 @@ public class CrystalCaverns extends InstanceScript
 				if (npc.getId() == TEROD)
 				{
 					world.setStatus(6);
-					addSpawn(TOURMALINE, 143694, 142659, -11882, 0, false, 0, false, world.getInstanceId());
+					addSpawn(TOURMALINE, 143694, 142659, -11882, 0, false, 0, false, world.getId());
 				}
 			}
 			else if (world.getStatus() == 6)
@@ -1639,7 +1848,7 @@ public class CrystalCaverns extends InstanceScript
 				if (npc.getId() == TOURMALINE)
 				{
 					world.setStatus(7);
-					addSpawn(DOLPH, 142054, 143288, -11825, 0, false, 0, false, world.getInstanceId());
+					addSpawn(DOLPH, 142054, 143288, -11825, 0, false, 0, false, world.getId());
 				}
 			}
 			else if (world.getStatus() == 7)
@@ -1649,23 +1858,25 @@ public class CrystalCaverns extends InstanceScript
 					world.setStatus(8);
 					
 					// first door opener trap
-					final Npc trap = addTrap(DOOR_OPENING_TRAP[0], DOOR_OPENING_TRAP[1], DOOR_OPENING_TRAP[2], DOOR_OPENING_TRAP[3], DOOR_OPENING_TRAP[4], world.getInstanceId());
+					final Npc trap = addTrap(DOOR_OPENING_TRAP[0], DOOR_OPENING_TRAP[1], DOOR_OPENING_TRAP[2], DOOR_OPENING_TRAP[3], DOOR_OPENING_TRAP[4], world.getId());
 					trap.broadcastSay(ChatType.NPC_SHOUT, NpcStringId.YOU_HAVE_FINALLY_COME_HERE_BUT_YOU_WILL_NOT_BE_ABLE_TO_FIND_THE_SECRET_ROOM);
 				}
 			}
 			else if (world.getStatus() == 8)
 			{
+				final int[] roomsStatus = world.getParameters().getObject("roomsStatus", int[].class);
 				for (int i = 0; i < 4; i++)
 				{
-					if ((world.roomsStatus[i] == 1) && checkKillProgress(i + 1, npc, world))
+					if ((roomsStatus[i] == 1) && checkKillProgress(i + 1, npc, world))
 					{
-						world.roomsStatus[i] = 2;
+						roomsStatus[i] = 2;
 					}
 					
-					if (world.roomsStatus[i] == 2)
+					if (roomsStatus[i] == 2)
 					{
-						world.cleanedRooms++;
-						if (world.cleanedRooms == 21)
+						final int cleanedRooms = world.getParameters().getInt("cleanedRooms", 0) + 1;
+						world.setParameter("cleanedRooms", cleanedRooms);
+						if (cleanedRooms == 21)
 						{
 							runDarnel(world);
 						}
@@ -1676,24 +1887,25 @@ public class CrystalCaverns extends InstanceScript
 			{
 				if (npc.getId() == 22416)
 				{
-					for (Npc oracle : world.oracles.keySet())
+					final Map<Npc, Npc> oracles = getOracles(world);
+					for (Npc oracle : oracles.keySet())
 					{
-						if (world.oracles.get(oracle) == npc)
+						if (oracles.get(oracle) == npc)
 						{
-							world.oracles.put(oracle, null);
+							oracles.put(oracle, null);
 						}
 					}
 				}
 				
 				if (checkKillProgress(0, npc, world))
 				{
-					world.npcList2.clear();
+					getNpcList2(world).clear();
 					int[][] oracleOrder;
 					switch (world.getStatus())
 					{
 						case 22:
 						{
-							world.closeDoor(DOOR6);
+							world.openCloseDoor(DOOR6, false);
 							oracleOrder = ordreOracle1;
 							break;
 						}
@@ -1719,17 +1931,17 @@ public class CrystalCaverns extends InstanceScript
 								}
 							}
 							
-							cancelQuestTimers("Timer5");
-							cancelQuestTimers("Timer51");
-							world.openDoor(DOOR3);
-							world.openDoor(DOOR4);
-							final Npc kechi = addSpawn(KECHI, 154069, 149525, -12158, 51165, false, 0, false, world.getInstanceId());
-							startQuestTimer("checkKechiAttack", 1000, kechi, null);
+							cancelScriptTimers("Timer5");
+							cancelScriptTimers("Timer51");
+							world.openCloseDoor(DOOR3, true);
+							world.openCloseDoor(DOOR4, true);
+							final Npc kechi = addSpawn(KECHI, 154069, 149525, -12158, 51165, false, 0, false, world.getId());
+							startScriptTimer("checkKechiAttack", 1000, kechi);
 							return;
 						}
 						default:
 						{
-							LOGGER.warning("CrystalCavern-SteamCorridor: status " + world.getStatus() + " error. OracleOrder not found in " + world.getInstanceId());
+							LOGGER.warning("CrystalCavern-SteamCorridor: status " + world.getStatus() + " error. OracleOrder not found in " + world.getId());
 							return;
 						}
 					}
@@ -1739,18 +1951,18 @@ public class CrystalCaverns extends InstanceScript
 			}
 			else if (((world.getStatus() == 9) && (npc.getId() == DARNEL)) || ((world.getStatus() == 26) && (npc.getId() == KECHI)))
 			{
-				InstanceManager.getInstance().getInstance(world.getInstanceId()).setDuration(300000);
+				world.setDuration(5);
 				int bossCry;
 				if (npc.getId() == KECHI)
 				{
 					bossCry = RED_CRYSTAL;
-					cancelQuestTimers("spawnGuards");
-					addSpawn(32280, 154077, 149527, -12159, 0, false, 0, false, world.getInstanceId());
+					cancelScriptTimers("spawnGuards");
+					addSpawn(32280, 154077, 149527, -12159, 0, false, 0, false, world.getId());
 				}
 				else if (npc.getId() == DARNEL)
 				{
 					bossCry = BLUE_CRYSTAL;
-					addSpawn(32280, 152761, 145950, -12588, 0, false, 0, false, world.getInstanceId());
+					addSpawn(32280, 152761, 145950, -12588, 0, false, 0, false, world.getId());
 				}
 				else
 				{
@@ -1763,31 +1975,39 @@ public class CrystalCaverns extends InstanceScript
 			
 			if (npc.getId() == ALARM)
 			{
-				world._alarm = null;
-				if (world._baylor != null)
+				world.setParameter("_alarm", null);
+				final Npc baylor = world.getParameters().getObject("_baylor", Npc.class);
+				if (baylor != null)
 				{
-					world._baylor.removeSkill(5244);
-					world._baylor.removeSkill(5245);
+					baylor.removeSkill(5244);
+					baylor.removeSkill(5245);
 					
-					if ((world._baylor.getMaxHp() * 0.3) < world._baylor.getStatus().getCurrentHp())
+					if ((baylor.getMaxHp() * 0.3) < baylor.getStatus().getCurrentHp())
 					{
-						startQuestTimer("baylor_alarm", 40000, world._baylor, null);
+						startScriptTimer("baylor_alarm", 40000, baylor);
 					}
 				}
 			}
 			else if (npc.getId() == BAYLOR)
 			{
 				world.setStatus(31);
-				world._baylor = null;
+				world.setParameter("_baylor", null);
 				npc.broadcastPacket(new PlaySound(1, "BS01_D", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-				final Instance baylorInstance = InstanceManager.getInstance().getInstance(npc.getInstanceId());
-				baylorInstance.setDuration(300000);
-				startQuestTimer("spawn_oracle", 1000, npc, null);
+				world.setDuration(5);
+				startScriptTimer("spawn_oracle", 1000, npc);
 				giveRewards(player, npc.getInstanceId(), -1, true);
 			}
 		}
 	}
 	
+	/**
+	 * Handles interactions when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method manages instance entry, teleportation logic, and quest progression.<br>
+	 * It checks specific conditions for different NPC IDs like guides or triggers.
+	 * @param npc The {@code Npc} that the player is interacting with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} message to be displayed, or {@code null} if no message is sent.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -1800,12 +2020,12 @@ public class CrystalCaverns extends InstanceScript
 		
 		if (npcId == ORACLE_GUIDE_1)
 		{
-			final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+			final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 			if (world != null)
 			{
 				if (world.getTemplateId() == TEMPLATE_ID)
 				{
-					onEnterInstance(player, world, false);
+					onEnter(player, world, false);
 					return null;
 				}
 				
@@ -1815,35 +2035,20 @@ public class CrystalCaverns extends InstanceScript
 			
 			if (checkConditions(player))
 			{
-				final InstanceWorld instance = new CCWorld(System.currentTimeMillis() + 5400000);
-				instance.setInstance(InstanceManager.getInstance().createDynamicInstance(TEMPLATE_ID));
-				InstanceManager.getInstance().addWorld(instance);
-				onEnterInstance(player, instance, true);
-				
-				final Instance inst = InstanceManager.getInstance().getInstance(instance.getInstanceId());
-				if (inst.getReenterType() == InstanceReenterType.ON_ENTER)
-				{
-					handleReenterTime(instance);
-				}
-				
-				if (inst.isRemoveBuffEnabled())
-				{
-					handleRemoveBuffs(instance);
-				}
+				enterInstance(player, npc, TEMPLATE_ID);
 			}
 			
 			return null;
 		}
 		
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof CCWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final CCWorld world = (CCWorld) tmpworld;
 			if (npcId == CRYSTALLINE_GOLEM)
 			{
 				return null;
 			}
-			else if ((npc.getId() >= 32275) && (npc.getId() <= 32277) && world.OracleTriggered[npc.getId() - 32275])
+			else if ((npc.getId() >= 32275) && (npc.getId() <= 32277) && world.getParameters().getObject("OracleTriggered", boolean[].class)[npc.getId() - 32275])
 			{
 				boolean doTeleport = false;
 				Location loc = null;
@@ -1859,17 +2064,17 @@ public class CrystalCaverns extends InstanceScript
 						}
 						
 						loc = new Location(147529, 152587, -12169);
-						cancelQuestTimers("Timer2");
-						cancelQuestTimers("Timer21");
+						cancelScriptTimers("Timer2");
+						cancelScriptTimers("Timer21");
 						if (party != null)
 						{
 							for (Player partyMember : party.getMembers())
 							{
-								if (partyMember.getInstanceId() == world.getInstanceId())
+								if (partyMember.getInstanceId() == world.getId())
 								{
 									partyMember.stopSkillEffects(SkillFinishType.REMOVED, 5239);
 									SkillData.getInstance().getSkill(5239, 2).applyEffects(partyMember, partyMember);
-									startQuestTimer("Timer3", 600000, npc, partyMember);
+									startScriptTimer("Timer3", 600000, npc, partyMember);
 								}
 							}
 						}
@@ -1877,10 +2082,10 @@ public class CrystalCaverns extends InstanceScript
 						{
 							player.stopSkillEffects(SkillFinishType.REMOVED, 5239);
 							SkillData.getInstance().getSkill(5239, 2).applyEffects(player, player);
-							startQuestTimer("Timer3", 600000, npc, player);
+							startScriptTimer("Timer3", 600000, npc, player);
 						}
 						
-						startQuestTimer("Timer31", 600000, npc, null);
+						startScriptTimer("Timer31", 600000, npc);
 						break;
 					}
 					case 32276:
@@ -1891,17 +2096,17 @@ public class CrystalCaverns extends InstanceScript
 						}
 						
 						loc = new Location(150194, 152610, -12169);
-						cancelQuestTimers("Timer3");
-						cancelQuestTimers("Timer31");
+						cancelScriptTimers("Timer3");
+						cancelScriptTimers("Timer31");
 						if (party != null)
 						{
 							for (Player partyMember : party.getMembers())
 							{
-								if (partyMember.getInstanceId() == world.getInstanceId())
+								if (partyMember.getInstanceId() == world.getId())
 								{
 									partyMember.stopSkillEffects(SkillFinishType.REMOVED, 5239);
 									SkillData.getInstance().getSkill(5239, 4).applyEffects(partyMember, partyMember);
-									startQuestTimer("Timer4", 1200000, npc, partyMember);
+									startScriptTimer("Timer4", 1200000, npc, partyMember);
 								}
 							}
 						}
@@ -1909,10 +2114,10 @@ public class CrystalCaverns extends InstanceScript
 						{
 							player.stopSkillEffects(SkillFinishType.REMOVED, 5239);
 							SkillData.getInstance().getSkill(5239, 4).applyEffects(player, player);
-							startQuestTimer("Timer4", 1200000, npc, player);
+							startScriptTimer("Timer4", 1200000, npc, player);
 						}
 						
-						startQuestTimer("Timer41", 1200000, npc, null);
+						startScriptTimer("Timer41", 1200000, npc);
 						break;
 					}
 					case 32277:
@@ -1923,17 +2128,17 @@ public class CrystalCaverns extends InstanceScript
 						}
 						
 						loc = new Location(149743, 149986, -12141);
-						cancelQuestTimers("Timer4");
-						cancelQuestTimers("Timer41");
+						cancelScriptTimers("Timer4");
+						cancelScriptTimers("Timer41");
 						if (party != null)
 						{
 							for (Player partyMember : party.getMembers())
 							{
-								if (partyMember.getInstanceId() == world.getInstanceId())
+								if (partyMember.getInstanceId() == world.getId())
 								{
 									partyMember.stopSkillEffects(SkillFinishType.REMOVED, 5239);
 									SkillData.getInstance().getSkill(5239, 3).applyEffects(partyMember, partyMember);
-									startQuestTimer("Timer5", 900000, npc, partyMember);
+									startScriptTimer("Timer5", 900000, npc, partyMember);
 								}
 							}
 						}
@@ -1941,10 +2146,10 @@ public class CrystalCaverns extends InstanceScript
 						{
 							player.stopSkillEffects(SkillFinishType.REMOVED, 5239);
 							SkillData.getInstance().getSkill(5239, 3).applyEffects(player, player);
-							startQuestTimer("Timer5", 900000, npc, player);
+							startScriptTimer("Timer5", 900000, npc, player);
 						}
 						
-						startQuestTimer("Timer51", 900000, npc, null);
+						startScriptTimer("Timer51", 900000, npc);
 						break;
 					}
 					default:
@@ -1978,11 +2183,12 @@ public class CrystalCaverns extends InstanceScript
 			{
 				if ((world.getStatus() < 30) && checkBaylorConditions(player))
 				{
-					world._raiders.clear();
+					final List<Player> raiders = world.getParameters().getList("_raiders", Player.class);
+					raiders.clear();
 					final Party party = player.getParty();
 					if (party == null)
 					{
-						world._raiders.add(player);
+						raiders.add(player);
 					}
 					else
 					{
@@ -1990,7 +2196,7 @@ public class CrystalCaverns extends InstanceScript
 						{
 							// int rnd = getRandom(100);
 							// partyMember.destroyItemByItemId(ItemProcessType.QUEST, (rnd < 33 ? BLUE_CRYSTAL:(rnd < 67 ? RED_CRYSTAL:CLEAR_CRYSTAL)), 1, partyMember, true); Crystals are no longer beign cunsumed while entering to Baylor Lair.
-							world._raiders.add(partyMember);
+							raiders.add(partyMember);
 						}
 					}
 				}
@@ -2000,24 +2206,23 @@ public class CrystalCaverns extends InstanceScript
 				}
 				
 				world.setStatus(30);
-				final long time = world.endTime - System.currentTimeMillis();
-				final Instance baylorInstance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-				baylorInstance.setDuration((int) time);
+				world.setDuration((int) TimeUnit.MILLISECONDS.toMinutes(world.getEndTime() - System.currentTimeMillis()));
 				
 				final int radius = 150;
 				int i = 0;
-				final int members = world._raiders.size();
-				for (Player p : world._raiders)
+				final List<Player> raiders = world.getParameters().getList("_raiders", Player.class);
+				final int members = raiders.size();
+				for (Player p : raiders)
 				{
 					final int x = (int) (radius * Math.cos((i * 2 * Math.PI) / members));
 					final int y = (int) (radius * Math.sin((i++ * 2 * Math.PI) / members));
 					p.teleToLocation(new Location(153571 + x, 142075 + y, -12737));
-					p.setInstanceId(world.getInstanceId());
+					p.setInstanceById(world.getId());
 					final Summon pet = p.getSummon();
 					if (pet != null)
 					{
 						pet.teleToLocation(new Location(153571 + x, 142075 + y, -12737), true);
-						pet.setInstanceId(world.getInstanceId());
+						pet.setInstanceById(world.getId());
 						pet.broadcastPacket(new ValidateLocation(pet));
 					}
 					
@@ -2025,7 +2230,7 @@ public class CrystalCaverns extends InstanceScript
 					p.broadcastPacket(new ValidateLocation(p));
 				}
 				
-				startQuestTimer("Baylor", 30000, npc, null);
+				startScriptTimer("Baylor", 30000, npc);
 			}
 			else if ((npc.getId() == ORACLE_GUIDE_4) && (world.getStatus() == 31))
 			{
@@ -2036,20 +2241,26 @@ public class CrystalCaverns extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the logic that occurs when a {@code Trap} is triggered by a {@code Creature}.<br>
+	 * This method checks the specific {@code TrapAction} and updates the world state accordingly.
+	 * @param trap The {@code Trap} object that was activated.
+	 * @param trigger The {@code Creature} that caused the trap to fire.
+	 * @param action The type of {@code TrapAction} performed.
+	 */
 	@Override
 	public void onTrapAction(Trap trap, Creature trigger, TrapAction action)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(trap);
-		if (tmpworld instanceof CCWorld)
+		final Instance world = trap.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final CCWorld world = (CCWorld) tmpworld;
 			switch (action)
 			{
 				case TRAP_DISARMED:
 				{
 					if (trap.getId() == DOOR_OPENING_TRAP[0])
 					{
-						world.openDoor(24220001);
+						world.openCloseDoor(24220001, true);
 						runEmeraldRooms(world, ROOM1_SPAWNS, 1);
 					}
 					break;
@@ -2058,20 +2269,27 @@ public class CrystalCaverns extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a player and triggers room progression.<br>
+	 * It can open doors and spawn mobs based on the zone ID.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer())
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(creature);
-			if (tmpworld instanceof CCWorld)
+			final Instance world = creature.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				final CCWorld world = (CCWorld) tmpworld;
 				if (world.getStatus() == 8)
 				{
 					int room;
 					int[][] spawns;
-					switch (zone.getId())
+					final int zoneId = zone.getId();
+					switch (zoneId)
 					{
 						case 20105:
 						{
@@ -2097,7 +2315,7 @@ public class CrystalCaverns extends InstanceScript
 						}
 					}
 					
-					for (Door door : InstanceManager.getInstance().getInstance(world.getInstanceId()).getDoors())
+					for (Door door : world.getDoors())
 					{
 						if (door.getId() == (room + 24220000))
 						{
@@ -2111,14 +2329,14 @@ public class CrystalCaverns extends InstanceScript
 								return;
 							}
 							
-							if (world.roomsStatus[zone.getId() - 20104] == 0)
+							if (world.getParameters().getObject("roomsStatus", int[].class)[zoneId - 20104] == 0)
 							{
 								runEmeraldRooms(world, spawns, room);
 							}
 							
 							door.openMe();
 							takeItems(creature.asPlayer(), SECRET_KEY, 1);
-							world.openedDoors.put(door, creature.asPlayer());
+							world.getParameters().getMap("openedDoors", Door.class, Player.class).put(door, creature.asPlayer());
 							break;
 						}
 					}
@@ -2127,15 +2345,21 @@ public class CrystalCaverns extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player} and handles door logic for specific zones.<br>
+	 * If the conditions are met, it closes the door associated with that zone.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 * @param zone The {@code ZoneType} being exited by the creature.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer())
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(creature);
-			if (tmpworld instanceof CCWorld)
+			final Instance world = creature.getInstanceWorld();
+			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				final CCWorld world = (CCWorld) tmpworld;
 				if (world.getStatus() == 8)
 				{
 					int doorId;
@@ -2162,14 +2386,15 @@ public class CrystalCaverns extends InstanceScript
 						}
 					}
 					
-					for (Door door : InstanceManager.getInstance().getInstance(world.getInstanceId()).getDoors())
+					for (Door door : world.getDoors())
 					{
 						if (door.getId() == doorId)
 						{
-							if (door.isOpen() && (world.openedDoors.get(door) == creature))
+							final Map<Door, Player> openedDoors = world.getParameters().getMap("openedDoors", Door.class, Player.class);
+							if (door.isOpen() && (openedDoors.get(door) == creature))
 							{
 								door.closeMe();
-								world.openedDoors.remove(door);
+								openedDoors.remove(door);
 							}
 							break;
 						}
@@ -2179,6 +2404,11 @@ public class CrystalCaverns extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CrystalCaverns} class.<br>
+	 * It initializes a new instance of the {@code CrystalCaverns} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CrystalCaverns();

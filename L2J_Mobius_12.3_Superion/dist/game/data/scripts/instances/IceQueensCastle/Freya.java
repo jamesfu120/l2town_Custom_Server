@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class handles the script logic for the {@code Freya} boss encounter within the Ice Queen's Castle instance.<br>
+ * It manages the progression of the fight and interacts with players to trigger specific events.
  * @author Tanatos
  * @URL https://www.youtube.com/watch?v=3l9JuxM5lk0&t
  * @URL https://l2central.info/main/locations/instance_zones/party/ice_queen_castle/
@@ -85,6 +87,11 @@ public class Freya extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 323;
 	
+	/**
+	 * Initializes the {@code Freya} instance script.<br>
+	 * Sets up the starting NPC and various interaction IDs.<br>
+	 * Configures attack, kill, and spell finished triggers.
+	 */
 	public Freya()
 	{
 		super(TEMPLATE_ID);
@@ -94,6 +101,14 @@ public class Freya extends InstanceScript
 		addSpellFinishedId(HUGE_ICICLE, WINTER_CRYSTAL, FREYA_STAND);
 	}
 	
+	/**
+	 * Handles various events and script logic for the Freya instance.<br>
+	 * It manages movie playback, NPC spawning, and boss mechanics based on the provided event string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the current action.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} value or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -142,21 +157,38 @@ public class Freya extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("movie_opening", 5000, null, player);
+					startScriptTimer("movie_opening", 5000, player);
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles various timer events for the Freya instance.<br>
+	 * It manages movie playback, NPC spawning, and boss mechanics based on the provided event string.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "movie_opening":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(1);
 				playMovie(world, Movie.SC_BOSS_FREYA_OPENING);
-				startQuestTimer("check_status", 53500, null, player);
+				startScriptTimer("check_status", 53500, player);
 				break;
 			}
 			case "movie_freya_waiting":
@@ -164,11 +196,11 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				playMovie(world, Movie.SC_BOSS_FREYA_PHASECH_A);
-				startQuestTimer("movie_glakias", 13100, null, player);
+				startScriptTimer("movie_glakias", 13100, player);
 				break;
 			}
 			case "movie_glakias":
@@ -176,7 +208,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(2);
@@ -187,7 +219,7 @@ public class Freya extends InstanceScript
 				}
 				
 				playMovie(world, Movie.SC_ICE_HEAVYKNIGHT_SPAWN);
-				startQuestTimer("check_status", 10000, null, player);
+				startScriptTimer("check_status", 10000, player);
 				break;
 			}
 			case "movie_last_freya":
@@ -195,7 +227,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.setStatus(3);
@@ -213,7 +245,7 @@ public class Freya extends InstanceScript
 				
 				world.getAliveNpcs(HUGE_ICICLE).forEach(Creature::deleteMe);
 				playMovie(world, Movie.SC_BOSS_FREYA_PHASECH_B);
-				startQuestTimer("check_status", 21500, null, player);
+				startScriptTimer("check_status", 21500, player);
 				break;
 			}
 			case "movie_ending":
@@ -221,7 +253,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				playMovie(world, Movie.SC_BOSS_FREYA_ENDING_A);
@@ -232,7 +264,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 1)
@@ -243,7 +275,7 @@ public class Freya extends InstanceScript
 					}
 					
 					addSpawn(ICE_WALL, player.getX(), player.getY(), player.getZ() + 20, 0, false, 10000, false, world.getId());
-					startQuestTimer("ice_hurricane_cast", 1000, null, player);
+					startScriptTimer("ice_hurricane_cast", 1000, player);
 				}
 				break;
 			}
@@ -252,7 +284,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 2)
@@ -262,10 +294,10 @@ public class Freya extends InstanceScript
 					world.spawnGroup("ICICLES_2");
 					world.spawnGroup("ICICLES_3");
 					world.spawnGroup("ICICLES_4");
-					startQuestTimer("ice_bolts_1", 1000, null, player);
-					startQuestTimer("ice_bolts_2", 1000, null, player);
-					startQuestTimer("ice_bolts_3", 7000, null, player);
-					startQuestTimer("ice_bolts_4", 7000, null, player);
+					startScriptTimer("ice_bolts_1", 1000, player);
+					startScriptTimer("ice_bolts_2", 1000, player);
+					startScriptTimer("ice_bolts_3", 7000, player);
+					startScriptTimer("ice_bolts_4", 7000, player);
 				}
 				break;
 			}
@@ -274,7 +306,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 2)
@@ -304,7 +336,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 2)
@@ -334,7 +366,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 2)
@@ -364,7 +396,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 2)
@@ -394,7 +426,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 2)
@@ -408,7 +440,7 @@ public class Freya extends InstanceScript
 					}
 					else
 					{
-						startQuestTimer("frosty_command", 1000, null, player);
+						startScriptTimer("frosty_command", 1000, player);
 					}
 				}
 				break;
@@ -418,7 +450,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() < 4)
@@ -429,7 +461,7 @@ public class Freya extends InstanceScript
 					}
 					
 					addSpawn(ICE_WALL, player.getX(), player.getY(), player.getZ() + 20, 0, false, 10000, false, world.getId());
-					startQuestTimer("freezing_hurricane_cast", 1000, null, player);
+					startScriptTimer("freezing_hurricane_cast", 1000, player);
 				}
 				break;
 			}
@@ -438,7 +470,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() < 4)
@@ -449,7 +481,7 @@ public class Freya extends InstanceScript
 					}
 					
 					addSpawn(ICE_WALL, player.getX(), player.getY(), player.getZ() + 20, 0, false, 10000, false, world.getId());
-					startQuestTimer("freezing_blizzard_cast", 1000, null, player);
+					startScriptTimer("freezing_blizzard_cast", 1000, player);
 				}
 				break;
 			}
@@ -458,7 +490,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 1)
@@ -468,10 +500,9 @@ public class Freya extends InstanceScript
 						if (wall != null)
 						{
 							wall.doCast(ICE_HURRICANE.getSkill());
-							
 						}
 					});
-					startQuestTimer("freya_rage", 12000, null, player);
+					startScriptTimer("freya_rage", 12000, player);
 				}
 				break;
 			}
@@ -480,7 +511,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 3)
@@ -490,10 +521,9 @@ public class Freya extends InstanceScript
 						if (wall != null)
 						{
 							wall.doCast(FREEZING_HURRICANE.getSkill());
-							
 						}
 					});
-					startQuestTimer("freezing_hurricane", 20000, null, player);
+					startScriptTimer("freezing_hurricane", 20000, player);
 				}
 				break;
 			}
@@ -502,7 +532,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 3)
@@ -512,10 +542,9 @@ public class Freya extends InstanceScript
 						if (wall != null)
 						{
 							wall.doCast(FREEZING_BLIZARD.getSkill());
-							
 						}
 					});
-					startQuestTimer("freezing_blizzard", 30000, null, player);
+					startScriptTimer("freezing_blizzard", 30000, player);
 				}
 				break;
 			}
@@ -524,7 +553,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if ((world.getStatus() == 3) && (world.getAliveNpcCount(WINTER_CRYSTAL) > 0))
@@ -539,7 +568,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 3)
@@ -555,13 +584,13 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == 3)
 				{
 					world.spawnGroup("WINTER_CRYSTAL");
-					startQuestTimer("eternal_blizzard", 1000, null, player);
+					startScriptTimer("eternal_blizzard", 1000, player);
 				}
 				break;
 			}
@@ -570,7 +599,7 @@ public class Freya extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -595,7 +624,7 @@ public class Freya extends InstanceScript
 							world.spawnGroup("FREYA_STAGE_2");
 							world.spawnGroup("KANNAS_KNIGHTS");
 							showOnScreenMsg(world, NpcStringId.GLAKIAS_LOYALTY_TO_THE_ICE_QUEEN_WILL_INCREASE_IN_5_MINUTES, ExShowScreenMessage.TOP_CENTER, 10000, true);
-							startQuestTimer("frosty_command", 300000, null, player);
+							startScriptTimer("frosty_command", 300000, player);
 							world.getParameters().set("GLAKIAS_SPAWNED", true);
 							world.getParameters().set("FREYA_SPAWNED", false);
 						}
@@ -603,7 +632,6 @@ public class Freya extends InstanceScript
 					}
 					case 3:
 					{
-						
 						final boolean freyaSpawned = world.getParameters().getBoolean("FREYA_SPAWNED", false);
 						if (!freyaSpawned)
 						{
@@ -616,10 +644,18 @@ public class Freya extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages special events, quest timers, and skill casting based on the NPC's health.<br>
+	 * It checks specific conditions for different NPCs like {@code FREYA_THRONE}, {@code GLAKIAS}, and {@code FREYA_STAND}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the NPC.
+	 * @param isSummon Indicates if the attack comes from a summoned unit.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -633,15 +669,17 @@ public class Freya extends InstanceScript
 					final Creature mostHated = npc.asAttackable().getMostHated();
 					final boolean freya90 = world.getParameters().getBoolean("FREYA_90", false);
 					final boolean freya80 = world.getParameters().getBoolean("FREYA_80", false);
-					if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.9)) && !freya90)
+					final double currentHp = npc.getCurrentHp();
+					final long maxHp = npc.getMaxHp();
+					if ((currentHp <= (maxHp * 0.9)) && !freya90)
 					{
 						showOnScreenMsg(world, NpcStringId.FEEL_THE_POWER_OF_MY_RAGE, ExShowScreenMessage.TOP_CENTER, 10000, true);
-						startQuestTimer("freya_rage", 100, null, attacker);
+						startScriptTimer("freya_rage", 100, attacker);
 						world.getParameters().set("FREYA_90", true);
 					}
-					else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.8)) && !freya80)
+					else if ((currentHp <= (maxHp * 0.8)) && !freya80)
 					{
-						startQuestTimer("movie_freya_waiting", 100, null, attacker);
+						startScriptTimer("movie_freya_waiting", 100, attacker);
 						world.getParameters().set("FREYA_80", true);
 					}
 					else
@@ -670,14 +708,16 @@ public class Freya extends InstanceScript
 					final Creature mostHated = npc.asAttackable().getMostHated();
 					final boolean glakias50 = world.getParameters().getBoolean("GLAKIAS_50", false);
 					final boolean glakias5 = world.getParameters().getBoolean("GLAKIAS_5", false);
-					if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)) && !glakias50)
+					final double currentHp = npc.getCurrentHp();
+					final long maxHp = npc.getMaxHp();
+					if ((currentHp <= (maxHp * 0.5)) && !glakias50)
 					{
-						startQuestTimer("glakias_rage", 100, null, attacker);
+						startScriptTimer("glakias_rage", 100, attacker);
 						world.getParameters().set("GLAKIAS_50", true);
 					}
-					else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.05)) && !glakias5)
+					else if ((currentHp <= (maxHp * 0.05)) && !glakias5)
 					{
-						startQuestTimer("movie_last_freya", 100, null, attacker);
+						startScriptTimer("movie_last_freya", 100, attacker);
 						world.getParameters().set("GLAKIAS_5", true);
 					}
 					else
@@ -719,7 +759,6 @@ public class Freya extends InstanceScript
 								npc.setTarget(mostHated);
 								npc.doCast(FREEZING_MASS_CHAIN.getSkill());
 							}
-							
 						}
 					}
 					break;
@@ -730,27 +769,29 @@ public class Freya extends InstanceScript
 					final boolean freya70 = world.getParameters().getBoolean("FREYA_70", false);
 					final boolean freya50 = world.getParameters().getBoolean("FREYA_50", false);
 					final boolean freya5 = world.getParameters().getBoolean("FREYA_5", false);
-					if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.9)) && !freya70)
+					final double currentHp = npc.getCurrentHp();
+					final long maxHp = npc.getMaxHp();
+					if ((currentHp <= (maxHp * 0.9)) && !freya70)
 					{
-						startQuestTimer("freezing_hurricane", 1000, null, attacker);
-						startQuestTimer("freezing_blizzard", 5000, null, attacker);
+						startScriptTimer("freezing_hurricane", 1000, attacker);
+						startScriptTimer("freezing_blizzard", 5000, attacker);
 						world.getParameters().set("FREYA_70", true);
 					}
-					else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)) && !freya50)
+					else if ((currentHp <= (maxHp * 0.5)) && !freya50)
 					{
-						startQuestTimer("summon_winter_crystal", 100, null, attacker);
+						startScriptTimer("summon_winter_crystal", 100, attacker);
 						showOnScreenMsg(world, NpcStringId.THE_ICE_QUEEN_S_POWER_WILL_BRING_YOU_THE_UNBEARABLE_SUFFERING, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.getParameters().set("FREYA_50", true);
 					}
-					else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.05)) && !freya5)
+					else if ((currentHp <= (maxHp * 0.05)) && !freya5)
 					{
-						startQuestTimer("summon_winter_crystal", 100, null, attacker);
+						startScriptTimer("summon_winter_crystal", 100, attacker);
 						showOnScreenMsg(world, NpcStringId.ENOUGH_FACE_YOU_DEATH_AND_HER_NAME_IS_THE_ICE_QUEEN, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.getParameters().set("FREYA_5", true);
 					}
-					else if (npc.getCurrentHp() <= (npc.getMaxHp() * 0.01))
+					else if (currentHp <= (maxHp * 0.01))
 					{
-						startQuestTimer("final_freezing_burst", 100, null, attacker);
+						startScriptTimer("final_freezing_burst", 100, attacker);
 					}
 					else
 					{
@@ -783,6 +824,14 @@ public class Freya extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic that occurs after a skill is finished.<br>
+	 * This method checks the {@code npc} ID and the {@code skill} used.<br>
+	 * It triggers specific effects or events based on the instance status.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object representing the finished ability.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -804,8 +853,9 @@ public class Freya extends InstanceScript
 					if ((skill.getId() == ETERNAL_BLIZZARD.getSkillId()) && (world.getStatus() == 3))
 					{
 						npc.setDisplayEffect(3);
-						world.getNpc(WINTER_CRYSTAL).doDie(npc);
-						world.getNpc(FREYA_STAND).setCurrentHp(world.getNpc(FREYA_STAND).getMaxHp() * 0.70);
+						final Npc freyaStand = world.getNpc(FREYA_STAND);
+						freyaStand.doDie(npc);
+						freyaStand.setCurrentHp(freyaStand.getMaxHp() * 0.70);
 						for (Player member : world.getPlayers())
 						{
 							member.doDie(member);
@@ -817,7 +867,8 @@ public class Freya extends InstanceScript
 				{
 					if ((skill.getId() == FINAL_FREEZING.getSkillId()) && (world.getStatus() == 3))
 					{
-						world.getNpc(FREYA_STAND).setCurrentHp(world.getNpc(FREYA_STAND).getMaxHp() * 0.20);
+						final Npc freyaStand = world.getNpc(FREYA_STAND);
+						freyaStand.setCurrentHp(freyaStand.getMaxHp() * 0.20);
 						npc.doCast(FINAL_FREEZING_DISPLAY.getSkill());
 						for (Player member : world.getPlayers())
 						{
@@ -830,6 +881,14 @@ public class Freya extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks if the defeated NPC is the final boss.<br>
+	 * It rewards players and finishes the instance if requirements are met.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -848,7 +907,7 @@ public class Freya extends InstanceScript
 					}
 				}
 				
-				startQuestTimer("movie_ending", 100, null, killer);
+				startScriptTimer("movie_ending", 100, killer);
 				
 				for (Player member : world.getPlayers())
 				{
@@ -907,6 +966,11 @@ public class Freya extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Freya} class.<br>
+	 * It initializes a new instance of the {@code Freya} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Freya();

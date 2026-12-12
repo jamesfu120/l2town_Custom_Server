@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the current inventory weight information to the client.<br>
+ * It is used to update the user interface with the player's load status.
  * @author Sdw
  */
 public class ExUserInfoInvenWeight extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExUserInfoInvenWeight} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExUserInfoInvenWeight(Player player)
 	{
 		_player = player;

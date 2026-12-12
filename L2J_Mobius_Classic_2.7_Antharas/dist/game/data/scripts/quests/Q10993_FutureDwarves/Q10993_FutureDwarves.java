@@ -33,7 +33,7 @@ import quests.Q10999_LoserPriest3.Q10999_LoserPriest3;
 
 /**
  * Future: Dwarves (10993)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q10993_FutureDwarves extends Quest
 {
@@ -81,6 +81,11 @@ public class Q10993_FutureDwarves extends Quest
 			}
 			case "a_scavenger.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2, true);
 				htmltext = event;
@@ -88,6 +93,11 @@ public class Q10993_FutureDwarves extends Quest
 			}
 			case "a_artisan.html": // Custom html
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(3, true);
 				htmltext = event;

@@ -24,11 +24,8 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Changes the access level of a player at the login server.
- * <ul>
- * <li>Opcode: 0x04.</li>
- * <li>Payload: access (int), player (String).</li>
- * </ul>
+ * This class handles the packet to change a player's access level on the login server.<br>
+ * It uses opcode {@code 0x04} and contains an {@code int} for the access level and a {@code String} for the player name.
  * @author BazookaRpm
  */
 public class ChangeAccessLevel extends SimpleWritablePacket
@@ -41,8 +38,10 @@ public class ChangeAccessLevel extends SimpleWritablePacket
 	private final int _access;
 	
 	/**
-	 * @param player player name
-	 * @param access new access level
+	 * Updates the permission level for a specific player.<br>
+	 * This method sets the new access value for the provided name.
+	 * @param player The name of the player to update.
+	 * @param access The new integer value for the access level.
 	 */
 	public ChangeAccessLevel(String player, int access)
 	{
@@ -51,7 +50,8 @@ public class ChangeAccessLevel extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, access and player.
+	 * Writes the packet data to the network stream.<br>
+	 * This method serializes the {@code OPCODE}, {@code _access}, and {@code _player} fields.
 	 */
 	@Override
 	public void write()

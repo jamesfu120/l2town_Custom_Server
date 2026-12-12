@@ -25,8 +25,19 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.entity.zone.type.TownZone;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
+/**
+ * Manages the lifecycle and data of all town zones within the game world.<br>
+ * This class handles the registration and retrieval of {@code TownZone} instances.
+ */
 public class TownManager
 {
+	/**
+	 * Retrieves the castle ID associated with a specific town.<br>
+	 * This method maps a {@code townId} to its corresponding castle number.<br>
+	 * It returns {@code 0} if no castle is found for the given ID.
+	 * @param townId The unique identifier of the town.
+	 * @return The integer ID of the castle or 0 if none exists.
+	 */
 	public static int getTownCastle(int townId)
 	{
 		switch (townId)
@@ -66,6 +77,13 @@ public class TownManager
 		}
 	}
 	
+	/**
+	 * Checks if a town contains a castle that is currently under siege.<br>
+	 * This method retrieves the castle associated with the given {@code townId}.<br>
+	 * It returns {@code true} only if the castle exists and a siege is active.
+	 * @param townId The unique identifier of the town to check.
+	 * @return {@code true} if the town's castle is in a siege, otherwise {@code false}.
+	 */
 	public static boolean townHasCastleInSiege(int townId)
 	{
 		final int castleIndex = getTownCastle(townId);
@@ -81,11 +99,25 @@ public class TownManager
 		return false;
 	}
 	
+	/**
+	 * Checks if a castle is currently in siege at the given coordinates.<br>
+	 * This method identifies the map region and verifies its siege status.
+	 * @param x The x-coordinate of the location.
+	 * @param y The y-coordinate of the location.
+	 * @return {@code true} if a castle in that area is under siege, otherwise {@code false}.
+	 */
 	public static boolean townHasCastleInSiege(int x, int y)
 	{
 		return townHasCastleInSiege(MapRegionData.getInstance().getMapRegionLocId(x, y));
 	}
 	
+	/**
+	 * Retrieves a {@code TownZone} based on its unique identifier.<br>
+	 * This method searches through all active zones to find a match.<br>
+	 * It returns {@code null} if no town is found with the given ID.
+	 * @param townId The unique ID of the town to retrieve.
+	 * @return The corresponding {@code TownZone} object or {@code null}.
+	 */
 	public static TownZone getTown(int townId)
 	{
 		for (TownZone temp : ZoneManager.getInstance().getAllZones(TownZone.class))
@@ -100,11 +132,13 @@ public class TownManager
 	}
 	
 	/**
-	 * Returns the town at that position (if any)
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @return
+	 * Finds the {@code TownZone} at a specific location.<br>
+	 * It checks all zones at the given coordinates.<br>
+	 * Returns {@code null} if no town is found.
+	 * @param x The x-coordinate of the location.
+	 * @param y The y-coordinate of the location.
+	 * @param z The z-coordinate of the location.
+	 * @return The {@code TownZone} at the coordinates, or {@code null}.
 	 */
 	public static TownZone getTown(int x, int y, int z)
 	{

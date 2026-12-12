@@ -44,6 +44,9 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the ranking system for various game activities.<br>
+ * This class handles the logic for tracking and updating player positions in leaderboards.<br>
+ * It provides methods to retrieve, update, and synchronize rank data across the server.
  * @author NviX
  */
 public class RankManager
@@ -123,11 +126,20 @@ public class RankManager
 		}
 	}
 	
+	/**
+	 * Initializes a new instance of the {@code RankManager}.<br>
+	 * This constructor starts a background task to update ranks periodically.
+	 */
 	protected RankManager()
 	{
 		ThreadPool.scheduleAtFixedRate(this::update, 0, 1800000);
 	}
 	
+	/**
+	 * Refreshes all ranking data from the database.<br>
+	 * This method updates global, race, class, and olympiad ranks.<br>
+	 * It also synchronizes snapshot lists and clears internal caches.
+	 */
 	private synchronized void update()
 	{
 		// The snapshot aliased the main map that was then cleared (no rank change ever showed) and the lists stayed empty while reloading.
@@ -381,6 +393,14 @@ public class RankManager
 		_raceConsultingRankCache.clear();
 	}
 	
+	/**
+	 * Loads the ranking for a specific character based on their class.<br>
+	 * This method queries the database to determine the position of the character.<br>
+	 * The result is stored in the provided {@code StatSet}.
+	 * @param charId The unique identifier of the character.
+	 * @param classId The identifier of the character's class.
+	 * @param stats The {@code StatSet} where the rank will be saved.
+	 */
 	private void loadClassRank(int charId, int classId, StatSet stats)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -412,6 +432,14 @@ public class RankManager
 		}
 	}
 	
+	/**
+	 * Loads the race ranking for a specific character.<br>
+	 * It queries the database to find the position of the character within their race.<br>
+	 * The result is stored in the provided {@code StatSet}.
+	 * @param charId The unique identifier of the character.
+	 * @param race The race identifier used for ranking.
+	 * @param stats The {@code StatSet} where the rank will be saved.
+	 */
 	private void loadRaceRank(int charId, int race, StatSet stats)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -443,6 +471,11 @@ public class RankManager
 		}
 	}
 	
+	/**
+	 * Loads the top rank name for a specific character from the database.<br>
+	 * It retrieves the value associated with {@code PlayerVariables.CONQUEST_NAME}.
+	 * @param charId The unique identifier of the character to load data for.
+	 */
 	private void loadConquestTopRank(int charId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -463,61 +496,122 @@ public class RankManager
 		}
 	}
 	
+	/**
+	 * Retrieves the current ranking list of players.<br>
+	 * The data is stored in a {@code Map} where the key is the character ID.
+	 * @return A {@code Map} containing character IDs and their corresponding {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getRankList()
 	{
 		return _mainList;
 	}
 	
+	/**
+	 * Retrieves the current list of snapshots.<br>
+	 * This method returns a map containing snapshot data.
+	 * @return A {@code Map} where the key is an {@code Integer} and the value is a {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getSnapshotList()
 	{
 		return _snapshotList;
 	}
 	
+	/**
+	 * Retrieves the current ranking list for Olympiad.<br>
+	 * The results are stored in a {@code Map}.
+	 * @return A {@code Map} where the key is the character ID and the value is the {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getOlyRankList()
 	{
 		return _mainOlyList;
 	}
 	
+	/**
+	 * Retrieves the current snapshot of Olympiad rankings.<br>
+	 * This method returns a map containing rank data for various heroes.
+	 * @return A {@code Map} where the key is an {@code Integer} and the value is a {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getSnapshotOlyList()
 	{
 		return _snapshotOlyList;
 	}
 	
+	/**
+	 * Retrieves the current list of hero information snapshots.<br>
+	 * This method returns a collection of {@code HeroInfo} objects.
+	 * @return A {@code Collection} containing all snapshot hero data.
+	 */
 	public Collection<HeroInfo> getSnapshotHeroList()
 	{
 		return _snapshotHeroList;
 	}
 	
+	/**
+	 * Retrieves the current ranking list for PvP.<br>
+	 * The data is stored in a {@code Map} where the key is the rank position.
+	 * @return A {@code Map} containing the rank positions and their corresponding {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getPvpRankList()
 	{
 		return _mainPvpList;
 	}
 	
+	/**
+	 * Retrieves the current snapshot of the PvP rankings.<br>
+	 * This method returns a pre-calculated map of ranks to avoid frequent database queries.
+	 * @return A {@code Map} where the key is the rank and the value is the corresponding {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getSnapshotPvpRankList()
 	{
 		return _snapshotPvpList;
 	}
 	
+	/**
+	 * Retrieves the current ranking list for the conquest system.<br>
+	 * The data is returned as a map where the key is the rank position.
+	 * @return A {@code Map<Integer, StatSet>} containing the rankings.
+	 */
 	public Map<Integer, StatSet> getCurrentConquestRankList()
 	{
 		return _currentConquestList;
 	}
 	
+	/**
+	 * Retrieves the current snapshot of the conquest rankings.<br>
+	 * This method returns a pre-calculated list of ranks for performance.
+	 * @return A {@code Map} where the key is the character ID and the value is the {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getSnapshotCurrentConquestRankList()
 	{
 		return _snapshotCurrentConquestList;
 	}
 	
+	/**
+	 * Retrieves the ranking list from the previous conquest.<br>
+	 * This method returns a map of character IDs to their corresponding {@code StatSet}.
+	 * @return A {@code Map} containing the rankings for the previous conquest.
+	 */
 	public Map<Integer, StatSet> getPreviousConquestRankList()
 	{
 		return _previousConquestList;
 	}
 	
+	/**
+	 * Retrieves the snapshot of the previous conquest rank list.<br>
+	 * This method returns a map containing character IDs and their corresponding statistics.
+	 * @return A {@code Map} where the key is an {@code Integer} character ID and the value is a {@code StatSet}.
+	 */
 	public Map<Integer, StatSet> getSnapshotPreviousConquestRankList()
 	{
 		return _snapshotPreviousConquestList;
 	}
 	
+	/**
+	 * Retrieves the global rank of a specific player in the current conquest.<br>
+	 * It searches through the {@code _currentConquestList} for the player's unique ID.
+	 * @param player The {@code Player} object to check.
+	 * @return The integer rank of the player, or 0 if they are not ranked.
+	 */
 	public int getPlayerConquestGlobalRank(Player player)
 	{
 		final int objectId = player.getObjectId();
@@ -533,6 +627,14 @@ public class RankManager
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the global rank of a specific player.<br>
+	 * This method checks if the {@code Player} belongs to the correct category.<br>
+	 * It returns the cached rank or searches the main list for the position.<br>
+	 * If no rank is found, it returns {@code 0}.
+	 * @param player The {@code Player} object to check.
+	 * @return The global rank of the player as an {@code int}.
+	 */
 	public int getPlayerGlobalRank(Player player)
 	{
 		if (!player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
@@ -562,6 +664,14 @@ public class RankManager
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the rank of a player within their specific race.<br>
+	 * This method checks if the {@code Player} belongs to the sixth class group.<br>
+	 * It returns the cached rank or calculates it from the main list.<br>
+	 * If no rank is found, it returns {@code 0}.
+	 * @param player The {@code Player} object to check.
+	 * @return The integer rank of the player or {@code 0} if not ranked.
+	 */
 	public int getPlayerRaceRank(Player player)
 	{
 		if (!player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
@@ -590,6 +700,13 @@ public class RankManager
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the class rank for a specific player.<br>
+	 * This method checks if the {@code Player} belongs to the sixth class group.<br>
+	 * It returns the rank from the main list or {@code 0} if not found.
+	 * @param player The {@code Player} object to check.
+	 * @return The integer rank of the player's class, or {@code 0} if they are not ranked.
+	 */
 	public int getPlayerClassRank(Player player)
 	{
 		if (!player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
@@ -609,11 +726,20 @@ public class RankManager
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the name of the top ranked player in conquest.
+	 * @return The {@code String} name of the highest ranked conquest player.
+	 */
 	public String getConquestTopRankName()
 	{
 		return _conquestTopRankName;
 	}
 	
+	/**
+	 * Provides the global instance of the {@code RankManager}.<br>
+	 * This method follows the singleton pattern to ensure only one manager exists.
+	 * @return The single instance of {@code RankManager}.
+	 */
 	public static RankManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

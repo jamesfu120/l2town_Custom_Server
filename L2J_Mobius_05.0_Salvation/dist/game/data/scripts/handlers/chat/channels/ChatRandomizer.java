@@ -23,10 +23,20 @@ package handlers.chat.channels;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
+ * This class handles the randomization of chat messages.<br>
+ * It provides logic to modify or select random content for specific channels.<br>
+ * Use {@code ChatRandomizer} when you need to inject non-deterministic text into the chat system.
  * @author Mobius
  */
 class ChatRandomizer
 {
+	/**
+	 * This method takes a string and replaces its characters with random ones.<br>
+	 * It preserves the general structure of lowercase letters, uppercase letters, and basic punctuation.<br>
+	 * Other characters are replaced by symbols from a specific range.
+	 * @param text The original {@code String} to be randomized.
+	 * @return A new {@code String} containing the randomized characters.
+	 */
 	static String randomize(String text)
 	{
 		final StringBuilder textOut = new StringBuilder();

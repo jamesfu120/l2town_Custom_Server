@@ -21,8 +21,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a special birthday popup.<br>
+ * It handles the visual notification for player birthdays.
  * @author Gnat
- **/
+ */
 public class ExBirthdayPopup extends ServerPacket
 {
 	@Override

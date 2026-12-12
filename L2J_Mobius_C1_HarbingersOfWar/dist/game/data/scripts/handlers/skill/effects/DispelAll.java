@@ -26,7 +26,7 @@ import java.util.List;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.custom.CancelReturnConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
@@ -35,34 +35,64 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dispel All effect implementation.
+ * This class handles the {@code DispelAll} effect.<br>
+ * It removes all active buffs and debuffs from a target creature.
  * @author UnAfraid, Naker
  */
 public class DispelAll extends AbstractEffect
 {
-	public DispelAll(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code DispelAll} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public DispelAll(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns the {@code DISPEL} constant from the {@code EffectType} enum.
+	 * @return The {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DISPEL;
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect happens immediately.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when this effect starts.<br>
+	 * It removes all active effects from the target creature.<br>
+	 * Depending on configuration, it may also reschedule removed skills after a delay.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected == null)
 		{
 			return;
+		}
+		
+		// Dispel magic also removes the target's cubics.
+		if (effected.isPlayer())
+		{
+			effected.asPlayer().getCubicList().stopAll();
 		}
 		
 		if (!CancelReturnConfig.CANCEL_RETURN_ON)
@@ -96,12 +126,13 @@ public class DispelAll extends AbstractEffect
 				return;
 			}
 			
-			if (effected.isPlayer() && !effected.asPlayer().isOnline())
+			final boolean isPlayer = effected.isPlayer();
+			if (isPlayer && !effected.asPlayer().isOnline())
 			{
 				return;
 			}
 			
-			if (!effected.isPlayer() && !effected.isMonster())
+			if (!isPlayer && !effected.isMonster())
 			{
 				return;
 			}

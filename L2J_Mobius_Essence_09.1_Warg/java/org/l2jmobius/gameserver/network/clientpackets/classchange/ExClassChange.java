@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerCl
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client packet for an extended class change request.<br>
+ * This class processes requests when a player attempts to change their character class.
  * @author Galagard
  */
 public class ExClassChange extends ClientPacket

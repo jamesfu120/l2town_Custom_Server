@@ -25,13 +25,18 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to register a new shortcut.<br>
+ * It maps a specific {@code Item} instance to a shortcut slot for the player.
+ */
 public class ShortcutRegister extends ServerPacket
 {
 	private final Shortcut _shortcut;
 	
 	/**
-	 * Register new skill shortcut
-	 * @param shortcut
+	 * Creates a new {@code ShortcutRegister} packet.<br>
+	 * This method registers a specific skill shortcut for the player.
+	 * @param shortcut The {@code Shortcut} object to be registered.
 	 */
 	public ShortcutRegister(Shortcut shortcut)
 	{
@@ -51,16 +56,16 @@ public class ShortcutRegister extends ServerPacket
 				buffer.writeInt(_shortcut.getId());
 				buffer.writeInt(_shortcut.getCharacterType());
 				buffer.writeInt(_shortcut.getSharedReuseGroup());
-				buffer.writeInt(0); // unknown
-				buffer.writeInt(0); // unknown
-				buffer.writeInt(0); // item augment id
+				buffer.writeInt(0); // Unknown.
+				buffer.writeInt(0); // Unknown.
+				buffer.writeInt(0); // Item augment id.
 				break;
 			}
 			case SKILL:
 			{
 				buffer.writeInt(_shortcut.getId());
 				buffer.writeInt(_shortcut.getLevel());
-				buffer.writeByte(0); // C5
+				buffer.writeByte(0); // C5.
 				buffer.writeInt(_shortcut.getCharacterType());
 				break;
 			}
@@ -71,6 +76,7 @@ public class ShortcutRegister extends ServerPacket
 			{
 				buffer.writeInt(_shortcut.getId());
 				buffer.writeInt(_shortcut.getCharacterType());
+				break;
 			}
 		}
 	}

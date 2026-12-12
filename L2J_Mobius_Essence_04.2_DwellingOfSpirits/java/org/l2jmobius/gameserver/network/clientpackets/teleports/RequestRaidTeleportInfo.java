@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExRaidTeleportInfo;
 
 /**
+ * This packet is sent by the client to request information about a raid teleport.<br>
+ * It allows the server to provide necessary details for the player to initiate a teleport.
  * @author Norvox
  */
 public class RequestRaidTeleportInfo extends ClientPacket

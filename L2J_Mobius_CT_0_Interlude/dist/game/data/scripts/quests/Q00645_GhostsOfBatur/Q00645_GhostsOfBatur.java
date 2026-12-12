@@ -20,16 +20,20 @@
  */
 package quests.Q00645_GhostsOfBatur;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.commons.util.StringUtil;
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Ghosts of Batur (645)
+ */
 public class Q00645_GhostsOfBatur extends Quest
 {
 	// NPC
@@ -37,6 +41,22 @@ public class Q00645_GhostsOfBatur extends Quest
 	
 	// Item
 	private static final int CURSED_GRAVE_GOODS = 8089;
+	private static final int GOODS_COUNT = 180;
+	
+	// Monsters and their chance out of 1000 of dropping Cursed Grave Goods
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
+	{
+		MOBS.put(22007, 828); // Ghost of a Soldier
+		MOBS.put(22009, 922); // Ghost of a Loyal Vassal
+		MOBS.put(22010, 984); // Ghost of a General
+		MOBS.put(22011, 1000); // Ghost of a Batur Chief
+		MOBS.put(22012, 1000); // Ghost of a Batur Chief
+		MOBS.put(22013, 1000); // Ghost of a Morek Chief
+		MOBS.put(22014, 1000); // Ghost of a Morek Chief
+		MOBS.put(22015, 1000); // Ghost of a Turka Chief
+		MOBS.put(22016, 1000); // Ghost of a Turka Chief
+	}
 	
 	// Rewards
 	private static final int[][] REWARDS =
@@ -56,7 +76,7 @@ public class Q00645_GhostsOfBatur extends Quest
 		super(645, "Ghosts of Batur");
 		addStartNpc(KARUDA);
 		addTalkId(KARUDA);
-		addKillId(22007, 22009, 22010, 22011, 22012, 22013, 22014, 22015, 22016);
+		addKillId(MOBS.keySet());
 	}
 	
 	@Override
@@ -69,11 +89,11 @@ public class Q00645_GhostsOfBatur extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32017-03.htm"))
+		if (event.equals("32017-03.htm") && st.isCreated() && (player.getLevel() >= 23))
 		{
 			st.startQuest();
 		}
-		else if (StringUtil.isNumeric(event))
+		else if (StringUtil.isNumeric(event) && st.isCond(2) && (Integer.parseInt(event) >= 0) && (Integer.parseInt(event) < 6))
 		{
 			htmltext = "32017-07.htm";
 			takeItems(player, CURSED_GRAVE_GOODS, -1);
@@ -121,19 +141,24 @@ public class Q00645_GhostsOfBatur extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final Player player = getRandomPartyMember(killer, 1);
-		if ((player != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false) && (getRandom(100) < 75))
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		if ((qs == null) || (getRandom(1000) >= MOBS.get(npc.getId())))
 		{
-			final QuestState qs = getQuestState(player, false);
-			giveItems(killer, CURSED_GRAVE_GOODS, 1);
-			if (qs.isCond(1) && (getQuestItemsCount(killer, CURSED_GRAVE_GOODS) >= 500))
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			return;
+		}
+		
+		final Player player = qs.getPlayer();
+		final int count = ((npc.getId() >= 22011) && (getRandom(1000) < 125)) ? 2 : 1;
+		final int owned = getQuestItemsCount(player, CURSED_GRAVE_GOODS);
+		if ((owned + count) >= GOODS_COUNT)
+		{
+			giveItems(player, CURSED_GRAVE_GOODS, GOODS_COUNT - owned);
+			qs.setCond(2, true);
+		}
+		else
+		{
+			giveItems(player, CURSED_GRAVE_GOODS, count);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

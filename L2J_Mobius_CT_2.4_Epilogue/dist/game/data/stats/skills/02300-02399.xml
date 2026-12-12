@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2300" levels="1" name="Hair Style Change Potion">
+	<skill id="2300" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -10,11 +10,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>2</value>
+				<value fromLevel="1" toLevel="1">2</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2301" levels="1" name="Hair Style Change Potion">
+	<skill id="2301" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -24,11 +24,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>3</value>
+				<value fromLevel="1" toLevel="1">3</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2302" levels="1" name="Hair Style Change Potion">
+	<skill id="2302" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -38,11 +38,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>4</value>
+				<value fromLevel="1" toLevel="1">4</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2303" levels="1" name="Hair Style Change Potion">
+	<skill id="2303" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -50,16 +50,18 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>8676</itemConsumeId> <!-- Hair Style Change Potion - F (Event) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="1518">
-			<player sex="1" />
+		<conditions>
+			<condition name="CheckSex">
+				<isFemale>true</isFemale>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>5</value>
+				<value fromLevel="1" toLevel="1">5</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2304" levels="1" name="Hair Style Change Potion">
+	<skill id="2304" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -67,16 +69,18 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>8677</itemConsumeId> <!-- Hair Style Change Potion - G (Event) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="1518">
-			<player sex="1" />
+		<conditions>
+			<condition name="CheckSex">
+				<isFemale>true</isFemale>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>6</value>
+				<value fromLevel="1" toLevel="1">6</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2305" levels="1" name="Primeval Potion">
+	<skill id="2305" toLevel="1" name="Primeval Potion">
 		<!-- Improves resistance to various poisons and anesthetics that originate on the Primeval Isle. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -91,33 +95,45 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2306" levels="3" name="Red Primeval Crystal">
-		<table name="#amount">50000 100000 200000</table>
-		<table name="#itemConsumeId">8954 8955 8956</table>
+	<skill id="2306" toLevel="3" name="Red Primeval Crystal">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8954</value>
+			<value level="2">8955</value>
+			<value level="3">8956</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="76;85" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>76</minLevel>
+				<maxLevel>85</maxLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="GiveSp">
-				<sp>#amount</sp>
+				<sp>
+					<value level="1">50000</value>
+					<value level="2">100000</value>
+					<value level="3">200000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2307" levels="1" name="Remove Petrification Scroll">
+	<skill id="2307" toLevel="1" name="Remove Petrification Scroll">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="1902">
-			<player levelRange="61;85" />
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>61</minLevel>
+				<maxLevel>85</maxLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -126,16 +142,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2308" levels="36" name="Event Item">
+	<skill id="2308" toLevel="36" name="Event Item">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -421,16 +437,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2309" levels="1" name="Pig Chest">
+	<skill id="2309" toLevel="1" name="Pig Chest">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -443,7 +459,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2310" levels="1" name="Scroll of Guidance - Event Use">
+	<skill id="2310" toLevel="1" name="Scroll of Guidance - Event Use">
 		<!-- Increases Accuracy. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -457,12 +473,14 @@
 		<itemConsumeId>9146</itemConsumeId> <!-- Scroll of Guidance (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2311" levels="1" name="Scroll of Death Whisper - Event Use">
+	<skill id="2311" toLevel="1" name="Scroll of Death Whisper - Event Use">
 		<!-- Increases critical attack power. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -476,12 +494,14 @@
 		<itemConsumeId>9147</itemConsumeId> <!-- Scroll of Death Whisper (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2312" levels="1" name="Scroll of Focus - Event Use">
+	<skill id="2312" toLevel="1" name="Scroll of Focus - Event Use">
 		<!-- Increases critical attack rate. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -495,12 +515,14 @@
 		<itemConsumeId>9148</itemConsumeId> <!-- Scroll of Focus (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2313" levels="1" name="Scroll of Acumen - Event Use">
+	<skill id="2313" toLevel="1" name="Scroll of Acumen - Event Use">
 		<!-- Increases Casting Spd. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -514,12 +536,14 @@
 		<itemConsumeId>9149</itemConsumeId> <!-- Scroll of Acumen (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2314" levels="1" name="Scroll of Haste - Event Use">
+	<skill id="2314" toLevel="1" name="Scroll of Haste - Event Use">
 		<!-- Increases Atk. Spd. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -533,12 +557,14 @@
 		<itemConsumeId>9150</itemConsumeId> <!-- Scroll of Haste (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2315" levels="1" name="Scroll of Agility - Event Use">
+	<skill id="2315" toLevel="1" name="Scroll of Agility - Event Use">
 		<!-- Increases Evasion. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -552,12 +578,14 @@
 		<itemConsumeId>9151</itemConsumeId> <!-- Scroll of Agility (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2316" levels="1" name="Scroll of Empower - Event Use">
+	<skill id="2316" toLevel="1" name="Scroll of Empower - Event Use">
 		<!-- Increases M. Atk. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -571,12 +599,14 @@
 		<itemConsumeId>9152</itemConsumeId> <!-- Scroll of Empower (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2317" levels="1" name="Scroll of Might - Event Use">
+	<skill id="2317" toLevel="1" name="Scroll of Might - Event Use">
 		<!-- Increases P. Atk. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -590,12 +620,14 @@
 		<itemConsumeId>9153</itemConsumeId> <!-- Scroll of Might (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2318" levels="1" name="Scroll of Wind Walk - Event Use">
+	<skill id="2318" toLevel="1" name="Scroll of Wind Walk - Event Use">
 		<!-- Increases Speed. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -609,12 +641,14 @@
 		<itemConsumeId>9154</itemConsumeId> <!-- Scroll of Wind Walk (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2319" levels="1" name="Scroll of Shield - Event Use">
+	<skill id="2319" toLevel="1" name="Scroll of Shield - Event Use">
 		<!-- Increases P. Def. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -628,12 +662,14 @@
 		<itemConsumeId>9155</itemConsumeId> <!-- Scroll of Shield (Event) -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2320" levels="1" name="Blessed Scroll of Escape - Event Use">
+	<skill id="2320" toLevel="1" name="Blessed Scroll of Escape - Event Use">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
@@ -641,13 +677,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9156</itemConsumeId> <!-- Blessed Scroll of Escape (Event) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -655,7 +699,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2321" levels="1" name="Blessed Scroll of Resurrection - Event Use">
+	<skill id="2321" toLevel="1" name="Blessed Scroll of Resurrection - Event Use">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
@@ -667,7 +711,7 @@
 		<itemConsumeId>9157</itemConsumeId> <!-- Blessed Scroll of Resurrection (Event) -->
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -675,9 +719,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2322" levels="1" name="Chest Key - For Events Only">
+	<skill id="2322" toLevel="1" name="Chest Key - For Events Only">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -687,25 +731,29 @@
 		<itemConsumeId>9205</itemConsumeId> <!-- Alchemist's Chest Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="109">
-			<target npcId="13036" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>13036</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenChest" />
 		</effects>
 	</skill>
-	<skill id="2323" levels="1" name="Red Sage's Stone">
+	<skill id="2323" toLevel="1" name="Red Sage's Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9171</itemConsumeId> <!-- Red Philosopher's Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -753,18 +801,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2324" levels="1" name="Blue Sage's Stone">
+	<skill id="2324" toLevel="1" name="Blue Sage's Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9172</itemConsumeId> <!-- Blue Philosopher's Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -812,18 +860,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2325" levels="1" name="Orange Sage's Stone">
+	<skill id="2325" toLevel="1" name="Orange Sage's Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9173</itemConsumeId> <!-- Orange Philosopher's Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -871,18 +919,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2326" levels="1" name="Black Sage's Stone">
+	<skill id="2326" toLevel="1" name="Black Sage's Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9174</itemConsumeId> <!-- Black Philosopher's Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -930,18 +978,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2327" levels="1" name="White Sage's Stone">
+	<skill id="2327" toLevel="1" name="White Sage's Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9175</itemConsumeId> <!-- White Philosopher's Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -989,18 +1037,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2328" levels="1" name="Green Sage's Stone">
+	<skill id="2328" toLevel="1" name="Green Sage's Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9176</itemConsumeId> <!-- Green Philosopher's Stone -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1048,43 +1096,43 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2329" levels="4" name="Fire Energy">
+	<skill id="2329" toLevel="4" name="Fire Energy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2330" levels="4" name="Water Energy">
+	<skill id="2330" toLevel="4" name="Water Energy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2331" levels="4" name="Wind Energy">
+	<skill id="2331" toLevel="4" name="Wind Energy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2332" levels="4" name="Earth Energy">
+	<skill id="2332" toLevel="4" name="Earth Energy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2333" levels="4" name="Divine Energy">
+	<skill id="2333" toLevel="4" name="Divine Energy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2334" levels="4" name="Dark Energy">
+	<skill id="2334" toLevel="4" name="Dark Energy">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2335" levels="1" name="Fire Resist Potion">
+	<skill id="2335" toLevel="1" name="Fire Resist Potion">
 		<!-- Resistance to the element of fire is increased. -->
 		<icon>icon.etc_fire_potion_i00</icon>
 		<operateType>A2</operateType>
@@ -1096,12 +1144,14 @@
 		<magicLevel>76</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">30</add>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2336" levels="1" name="Water Resist Potion">
+	<skill id="2336" toLevel="1" name="Water Resist Potion">
 		<!-- Resistance to the element of water is increased. -->
 		<icon>icon.etc_water_potion_i00</icon>
 		<operateType>A2</operateType>
@@ -1113,12 +1163,14 @@
 		<magicLevel>76</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">30</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2337" levels="1" name="Wind Resist Potion">
+	<skill id="2337" toLevel="1" name="Wind Resist Potion">
 		<!-- Resistance to the element of wind is increased. -->
 		<icon>icon.etc_wind_potion_i00</icon>
 		<operateType>A2</operateType>
@@ -1130,12 +1182,14 @@
 		<magicLevel>76</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">30</add>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2338" levels="1" name="Earth Resist Potion">
+	<skill id="2338" toLevel="1" name="Earth Resist Potion">
 		<!-- Resistance to the element of earth is increased. -->
 		<icon>icon.etc_earth_potion_i00</icon>
 		<operateType>A2</operateType>
@@ -1147,12 +1201,14 @@
 		<magicLevel>76</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">30</add>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2339" levels="1" name="Holy Resist Potion">
+	<skill id="2339" toLevel="1" name="Holy Resist Potion">
 		<!-- Increases the resistance to holy element. -->
 		<icon>icon.etc_holy_potion_i00</icon>
 		<operateType>A2</operateType>
@@ -1164,12 +1220,14 @@
 		<magicLevel>76</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">30</add>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2340" levels="1" name="Unholy Resist Potion">
+	<skill id="2340" toLevel="1" name="Unholy Resist Potion">
 		<!-- Increases the resistance to dark element. -->
 		<icon>icon.etc_unholy_potion_i00</icon>
 		<operateType>A2</operateType>
@@ -1181,12 +1239,14 @@
 		<magicLevel>76</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">30</add>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>30</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2341" levels="1" name="Caravan's Secret Medicine">
+	<skill id="2341" toLevel="1" name="Caravan's Secret Medicine">
 		<!-- Immune to desert heat. -->
 		<icon>icon.etc_lesser_potion_red_i00</icon>
 		<operateType>A2</operateType>
@@ -1200,9 +1260,9 @@
 			<effect name="Buff" />
 		</effects>
 	</skill>
-	<skill id="2342" levels="1" name="Ballista Bomb">
+	<skill id="2342" toLevel="1" name="Ballista Bomb">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>150</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>5000</hitTime>
@@ -1210,14 +1270,38 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9688</itemConsumeId> <!-- Ballista Bomb -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<target npcId="35685,35723,35754,35792,35823,35854,35892,35923,35961,35999,36030,36068,36106,36137,36168,36206,36244,36282,36313,36351,36389" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>35685</item>
+					<item>35723</item>
+					<item>35754</item>
+					<item>35792</item>
+					<item>35823</item>
+					<item>35854</item>
+					<item>35892</item>
+					<item>35923</item>
+					<item>35961</item>
+					<item>35999</item>
+					<item>36030</item>
+					<item>36068</item>
+					<item>36106</item>
+					<item>36137</item>
+					<item>36168</item>
+					<item>36206</item>
+					<item>36244</item>
+					<item>36282</item>
+					<item>36313</item>
+					<item>36351</item>
+					<item>36389</item>
+				</npcIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2343" levels="1" name="Gate Key of Kamael">
+	<skill id="2343" toLevel="1" name="Gate Key of Kamael">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1226,8 +1310,12 @@
 		<itemConsumeId>9703</itemConsumeId> <!-- Gate Key: Kamael -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200002" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200002</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1236,10 +1324,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2344" levels="1" name="Gate Key of Records">
+	<skill id="2344" toLevel="1" name="Gate Key of Records">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1248,8 +1336,12 @@
 		<itemConsumeId>9704</itemConsumeId> <!-- Gate Key: Archives -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200005" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200005</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1258,10 +1350,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2345" levels="1" name="Gate Key of Observation">
+	<skill id="2345" toLevel="1" name="Gate Key of Observation">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1270,8 +1362,12 @@
 		<itemConsumeId>9705</itemConsumeId> <!-- Gate Key: Observation -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200009" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200009</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1280,10 +1376,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2346" levels="1" name="Gate Key of Specula">
+	<skill id="2346" toLevel="1" name="Gate Key of Specula">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1292,8 +1388,12 @@
 		<itemConsumeId>9706</itemConsumeId> <!-- Gate Key: Spicula -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200003" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200003</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1302,10 +1402,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2347" levels="1" name="Enuma Elish Key">
+	<skill id="2347" toLevel="1" name="Enuma Elish Key">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1314,8 +1414,12 @@
 		<itemConsumeId>9707</itemConsumeId> <!-- Gate Key: Harkilgamed -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200007" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200007</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1324,10 +1428,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2348" levels="1" name="Prahnah Key">
+	<skill id="2348" toLevel="1" name="Prahnah Key">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1336,8 +1440,12 @@
 		<itemConsumeId>9708</itemConsumeId> <!-- Gate Key: Rodenpicula -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200008" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200008</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1346,10 +1454,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2349" levels="1" name="Gate Key of Arvitaire">
+	<skill id="2349" toLevel="1" name="Gate Key of Arvitaire">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1358,8 +1466,12 @@
 		<itemConsumeId>9709</itemConsumeId> <!-- Gate Key: Arviterre -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200010" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200010</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1368,10 +1480,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2350" levels="1" name="Leopold Key">
+	<skill id="2350" toLevel="1" name="Leopold Key">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1380,8 +1492,12 @@
 		<itemConsumeId>9710</itemConsumeId> <!-- Gate Key: Katenar -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200006" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200006</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1390,10 +1506,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2351" levels="1" name="Gate Key of Prediction">
+	<skill id="2351" toLevel="1" name="Gate Key of Prediction">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1402,8 +1518,12 @@
 		<itemConsumeId>9711</itemConsumeId> <!-- Gate Key: Prediction -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200011" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200011</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1412,10 +1532,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2352" levels="1" name="Gate Key of Nornil">
+	<skill id="2352" toLevel="1" name="Gate Key of Nornil">
 		<afterEffectId>1</afterEffectId> <!-- Hack to keep doors opened -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>200</castRange>
 		<effectPoint>-1</effectPoint>
 		<hitTime>500</hitTime>
@@ -1424,8 +1544,12 @@
 		<itemConsumeId>9712</itemConsumeId> <!-- Gate Key: Massive Cavern -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="16200012" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>16200012</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1434,7 +1558,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2353" levels="1" name="Nornil's Power">
+	<skill id="2353" toLevel="1" name="Nornil's Power">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<affectRange>600</affectRange>
@@ -1442,19 +1566,23 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>9713</itemConsumeId> <!-- Nornil's Power -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player instanceId="11" />
-				<player insideZoneId="2353" />
-			</and>
+		<conditions>
+			<condition name="OpInstantzone">
+				<instanceId>11</instanceId>
+			</condition>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2353</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="DetectHiddenObjects" />
 		</effects>
 	</skill>
-	<skill id="2354" levels="1" name="Gate Key of Darkness">
+	<skill id="2354" toLevel="1" name="Gate Key of Darkness">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1464,8 +1592,12 @@
 		<itemConsumeId>9685</itemConsumeId> <!-- Gate Key: Darkness -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="20260001" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>20260001</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1474,9 +1606,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2355" levels="1" name="Gate Key of Destruction">
+	<skill id="2355" toLevel="1" name="Gate Key of Destruction">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1486,8 +1618,12 @@
 		<itemConsumeId>9686</itemConsumeId> <!-- Gate Key: Destruction -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="20260006" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>20260006</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1496,9 +1632,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2356" levels="1" name="Gate Key of Blood">
+	<skill id="2356" toLevel="1" name="Gate Key of Blood">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1508,8 +1644,12 @@
 		<itemConsumeId>9687</itemConsumeId> <!-- Gate Key: Blood -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="20260002" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>20260002</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1518,7 +1658,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2357" levels="1" name="Fiery Demon Blood">
+	<skill id="2357" toLevel="1" name="Fiery Demon Blood">
 		<!-- Fiery Demon Blood -->
 		<icon>icon.etc_lesser_potion_red_i00</icon>
 		<operateType>A2</operateType>
@@ -1535,9 +1675,9 @@
 			<effect name="Buff" />
 		</effects>
 	</skill>
-	<skill id="2358" levels="1" name="Holy Water">
+	<skill id="2358" toLevel="1" name="Holy Water">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1546,9 +1686,9 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2359" levels="1" name="Magic Bottle">
+	<skill id="2359" toLevel="1" name="Magic Bottle">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1557,9 +1697,9 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="2360" levels="1" name="Water Dragon Claw">
+	<skill id="2360" toLevel="1" name="Water Dragon Claw">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>150</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1568,23 +1708,27 @@
 		<itemConsumeId>9700</itemConsumeId> <!-- Water Dragon Claw -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player flyMounted="false" />
-				<target npcId="29099" />
-			</and>
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>29099</item>
+				</npcIds>
+			</condition>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2361" levels="1" name="Evolving Wolf's Food">
+	<skill id="2361" toLevel="1" name="Evolving Wolf's Food">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<feed>1100</feed>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2362" levels="1" name="Prison Gate Key">
+	<skill id="2362" toLevel="1" name="Prison Gate Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1594,8 +1738,19 @@
 		<itemConsumeId>10015</itemConsumeId> <!-- Prison Gate Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="24220009,24220011,24220012,24220014,24220015,24220016,24220017,24220019" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>24220009</item>
+					<item>24220011</item>
+					<item>24220012</item>
+					<item>24220014</item>
+					<item>24220015</item>
+					<item>24220016</item>
+					<item>24220017</item>
+					<item>24220019</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1604,9 +1759,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2363" levels="1" name="Underground Warehouse Key">
+	<skill id="2363" toLevel="1" name="Underground Warehouse Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1616,8 +1771,12 @@
 		<itemConsumeId>10016</itemConsumeId> <!-- Underground Warehouse Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="24220040" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>24220040</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1626,7 +1785,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2364" levels="1" name="Blessed Scroll of Fortress Return">
+	<skill id="2364" toLevel="1" name="Blessed Scroll of Fortress Return">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
@@ -1634,14 +1793,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10130</itemConsumeId> <!-- Blessed Scroll of Escape: Fortress -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<player fort="-1" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -1649,7 +1815,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2365" levels="1" name="Scroll of Fortress Return">
+	<skill id="2365" toLevel="1" name="Scroll of Fortress Return">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -1657,13 +1823,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10129</itemConsumeId> <!-- Scroll of Escape: Fortress -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -1671,9 +1845,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2366" levels="1" name="Blue Coral Key">
+	<skill id="2366" toLevel="1" name="Blue Coral Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1683,8 +1857,12 @@
 		<itemConsumeId>9698</itemConsumeId> <!-- Blue Coral Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="24220020" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>24220020</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1693,9 +1871,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2367" levels="1" name="Red Coral Key">
+	<skill id="2367" toLevel="1" name="Red Coral Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1705,8 +1883,12 @@
 		<itemConsumeId>9699</itemConsumeId> <!-- Red Coral Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="24220022" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>24220022</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="OpenDoor">
@@ -1715,9 +1897,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2368" levels="1" name="Spirit of the Lake">
+	<skill id="2368" toLevel="1" name="Spirit of the Lake">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>1100</effectRange>
@@ -1727,8 +1909,12 @@
 		<itemConsumeId>9689</itemConsumeId> <!-- Spirit of the Lake -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1500</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="18482" />
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>18482</item>
+				</npcIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="HealPercent">
@@ -1736,9 +1922,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2369" levels="1" name="Water Dragon Scale">
+	<skill id="2369" toLevel="1" name="Water Dragon Scale">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>150</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1747,14 +1933,18 @@
 		<itemConsumeId>9691</itemConsumeId> <!-- Water Dragon Scale -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player flyMounted="false" />
-				<target npcId="25534" />
-			</and>
+		<conditions>
+			<condition name="OpTargetNpc">
+				<npcIds>
+					<item>25534</item>
+				</npcIds>
+			</condition>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2370" levels="1" name="Scroll of Transformation - Pig">
+	<skill id="2370" toLevel="1" name="Scroll of Transformation - Pig">
 		<!-- Transform into a cute pig. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1768,7 +1958,7 @@
 		<itemConsumeId>9897</itemConsumeId> <!-- Scroll of Transformation - Pig -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1776,7 +1966,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2371" levels="1" name="Transform Sealbook - Onyx Beast">
+	<skill id="2371" toLevel="1" name="Transform Sealbook - Onyx Beast">
 		<!-- Transform into an Onyx Beast. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1790,7 +1980,7 @@
 		<itemConsumeId>10131</itemConsumeId> <!-- Onyx Beast Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1798,7 +1988,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2372" levels="1" name="Transform Sealbook - Death Blader">
+	<skill id="2372" toLevel="1" name="Transform Sealbook - Death Blader">
 		<!-- Transform into a Death Blader. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1812,7 +2002,7 @@
 		<itemConsumeId>10132</itemConsumeId> <!-- Death Blader Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1820,7 +2010,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2373" levels="1" name="Transform Sealbook - Grail Apostle">
+	<skill id="2373" toLevel="1" name="Transform Sealbook - Grail Apostle">
 		<!-- Transform into an Apostle Grail. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
@@ -1834,7 +2024,7 @@
 		<itemConsumeId>10133</itemConsumeId> <!-- Grail Apostle Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1842,7 +2032,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2374" levels="1" name="Transform Sealbook - Unicorn">
+	<skill id="2374" toLevel="1" name="Transform Sealbook - Unicorn">
 		<!-- Transform into a Unicorn. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
@@ -1856,7 +2046,7 @@
 		<itemConsumeId>10134</itemConsumeId> <!-- Unicorn Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1864,7 +2054,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2375" levels="1" name="Transform Sealbook - Lilim Knight">
+	<skill id="2375" toLevel="1" name="Transform Sealbook - Lilim Knight">
 		<!-- Transform into a Lilim Knight. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
@@ -1878,7 +2068,7 @@
 		<itemConsumeId>10135</itemConsumeId> <!-- Lilim Knight Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1886,7 +2076,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2376" levels="1" name="Transform Sealbook - Golem Guardian">
+	<skill id="2376" toLevel="1" name="Transform Sealbook - Golem Guardian">
 		<!-- Transform into a Golem Guardian. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
@@ -1900,7 +2090,7 @@
 		<itemConsumeId>10136</itemConsumeId> <!-- Golem Guardian Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1908,7 +2098,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2377" levels="1" name="Transform Sealbook - Inferno Drake">
+	<skill id="2377" toLevel="1" name="Transform Sealbook - Inferno Drake">
 		<!-- Transform into an Inferno Drake. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
@@ -1922,7 +2112,7 @@
 		<itemConsumeId>10137</itemConsumeId> <!-- Inferno Drake Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1930,7 +2120,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2378" levels="1" name="Transform Sealbook - Dragon Bomber">
+	<skill id="2378" toLevel="1" name="Transform Sealbook - Dragon Bomber">
 		<!-- Transform into a Dragon Bomber. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
@@ -1944,7 +2134,7 @@
 		<itemConsumeId>10138</itemConsumeId> <!-- Dragon Bomber Transform Scroll -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1952,7 +2142,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2379" levels="1" name="Wind">
+	<skill id="2379" toLevel="1" name="Wind">
 		<!-- Condition increases speed. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -1963,12 +2153,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2380" levels="1" name="Shield">
+	<skill id="2380" toLevel="1" name="Shield">
 		<!-- Increases P. Def. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -1979,12 +2171,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2381" levels="1" name="Magic Barrier">
+	<skill id="2381" toLevel="1" name="Magic Barrier">
 		<!-- Condition increases magic resistance. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -1995,12 +2189,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.23</mul>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>23</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2382" levels="1" name="Bless Shield">
+	<skill id="2382" toLevel="1" name="Bless Shield">
 		<!-- Condition increases shield defense power. Effect 6. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2011,12 +2207,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.35</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2383" levels="1" name="Haste">
+	<skill id="2383" toLevel="1" name="Haste">
 		<!-- Increases Attack Speed. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2027,12 +2225,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2384" levels="1" name="Acumen">
+	<skill id="2384" toLevel="1" name="Acumen">
 		<!-- Condition increases Cast Speed. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2043,12 +2243,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.15</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2385" levels="1" name="Empower">
+	<skill id="2385" toLevel="1" name="Empower">
 		<!-- Condition increases M. Atk. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2059,12 +2261,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.55</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>55</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2386" levels="1" name="Divine Power">
+	<skill id="2386" toLevel="1" name="Divine Power">
 		<!-- Increases Recovery Magic. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2075,12 +2279,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="healEffect">100</add>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2387" levels="1" name="Might">
+	<skill id="2387" toLevel="1" name="Might">
 		<!-- Increases P. Atk. Effect 3. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2091,12 +2297,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2388" levels="1" name="Focus">
+	<skill id="2388" toLevel="1" name="Focus">
 		<!-- Increases the success rate of critical attacks. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2107,12 +2315,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.15</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2389" levels="1" name="Guidance">
+	<skill id="2389" toLevel="1" name="Guidance">
 		<!-- Increases Accuracy. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2123,12 +2333,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">2</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2390" levels="1" name="Berserker Spirit">
+	<skill id="2390" toLevel="1" name="Berserker Spirit">
 		<!-- Decreases P. Def./magic resistance/evasion and increases P. Atk/M Atk/attack speed/cast speed/speed. Effect 2. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2139,19 +2351,49 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.16</mul>
-				<mul stat="pAtk">1.08</mul>
-				<mul stat="mDef">0.84</mul>
-				<mul stat="pDef">0.92</mul>
-				<mul stat="mAtkSpd">1.08</mul>
-				<mul stat="pAtkSpd">1.08</mul>
-				<add stat="runSpd">8</add>
-				<sub stat="rEvas">4</sub>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>-16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>8</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>-4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2391" levels="1" name="Clarity">
+	<skill id="2391" toLevel="1" name="Clarity">
 		<!-- Decreases MP consumption. Effect 1. -->
 		<icon>icon.etc_scroll_white_i00</icon>
 		<operateType>A2</operateType>
@@ -2162,26 +2404,44 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicalMpConsumeRate">0.96</mul>
-				<mul stat="physicalMpConsumeRate">0.9</mul>
-				<mul stat="danceMpConsumeRate">0.9</mul>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2392" levels="1" name="Blessed Scroll of Battlefield Escape">
+	<skill id="2392" toLevel="1" name="Blessed Scroll of Battlefield Escape">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -2189,7 +2449,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2393" levels="1" name="Blessed Scroll of Battlefield Resurrection">
+	<skill id="2393" toLevel="1" name="Blessed Scroll of Battlefield Resurrection">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
@@ -2201,7 +2461,7 @@
 		<itemConsumeId>10150</itemConsumeId> <!-- Battleground Blessed Scroll of Resurrection -->
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -2209,7 +2469,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2394" levels="1" name="Scroll of Battlefield Transformation">
+	<skill id="2394" toLevel="1" name="Scroll of Battlefield Transformation">
 		<!-- Transform into a Pixy. -->
 		<icon>icon.etc_trans_4f_s_b_01</icon>
 		<operateType>A2</operateType>
@@ -2223,7 +2483,7 @@
 		<itemConsumeId>10151</itemConsumeId> <!-- Battleground Transform Spell -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -2231,17 +2491,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2395" levels="1" name="Lesser Battlefield Healing Potion">
+	<skill id="2395" toLevel="1" name="Lesser Battlefield Healing Potion">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player SiegeZone="126" />
-				<player level="52" />
-			</and>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>52</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Heal">
@@ -2249,7 +2508,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2396" levels="1" name="Mental Potion">
+	<skill id="2396" toLevel="1" name="Mental Potion">
 		<!-- Increases resistance to Hold, Sleep, and Mental attacks. Effect 1. -->
 		<icon>icon.etc_lesser_potion_yellow_i00</icon>
 		<operateType>A2</operateType>
@@ -2267,7 +2526,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2397" levels="1" name="Medusa Potion">
+	<skill id="2397" toLevel="1" name="Medusa Potion">
 		<!-- Petrifies others so you don't receive physical/magical damage. Effect 1. -->
 		<icon>icon.etc_lesser_potion_yellow_i00</icon>
 		<operateType>A2</operateType>
@@ -2282,7 +2541,7 @@
 			<effect name="Petrification" />
 		</effects>
 	</skill>
-	<skill id="2398" levels="1" name="Instant Haste Potion">
+	<skill id="2398" toLevel="1" name="Instant Haste Potion">
 		<!-- Greatly increases speed. Effect 2. -->
 		<icon>icon.etc_lesser_potion_yellow_i00</icon>
 		<operateType>A2</operateType>
@@ -2293,16 +2552,18 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">66</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>66</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2399" levels="1" name="Capture Rope">
+	<skill id="2399" toLevel="1" name="Capture Rope">
 		<!-- Instantly puts an enemy into hold. Targets will not receive any additional hold attack while the effect lasts. -->
 		<icon>icon.etc_braided_hemp_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>7</abnormalTime>
 		<abnormalType>ROOT_PHYSICALLY</abnormalType>
@@ -2318,6 +2579,7 @@
 		<itemConsumeId>10159</itemConsumeId> <!-- Capture Rope -->
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>75</magicLevel>
+		<mpConsume>25</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>

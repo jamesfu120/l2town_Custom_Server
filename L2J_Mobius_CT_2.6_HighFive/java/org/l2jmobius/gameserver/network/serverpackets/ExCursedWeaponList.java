@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of cursed weapons.<br>
+ * It allows the game client to update its internal data regarding available cursed items.
  * @author -Wooden-
  */
 public class ExCursedWeaponList extends ServerPacket
 {
 	private final List<Integer> _cursedWeaponIds;
 	
+	/**
+	 * Creates a new {@code ExCursedWeaponList} object.<br>
+	 * This constructor initializes the list of cursed weapon IDs.
+	 * @param cursedWeaponIds A {@code List} of {@code Integer} values representing the weapon IDs.
+	 */
 	public ExCursedWeaponList(List<Integer> cursedWeaponIds)
 	{
 		_cursedWeaponIds = cursedWeaponIds;

@@ -408,6 +408,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39450" level="1" /> <!-- Golden Pig's Extra Pass: Kartia's Labyrinth Lv. 85 (Party) -->
 		</skills>
@@ -422,6 +423,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39451" level="1" /> <!-- Golden Pig's Extra Pass: Kartia's Labyrinth Lv. 90 (Party) -->
 		</skills>
@@ -436,6 +438,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39452" level="1" /> <!-- Golden Pig's Extra Pass: Kartia's Labyrinth Lv. 95 (Party) -->
 		</skills>
@@ -450,6 +453,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39453" level="1" /> <!-- Golden Pig's Extra Pass: Emperor's Labyrinth -->
 		</skills>
@@ -465,6 +469,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39454" level="1" /> <!-- Golden Pig's Extra Pass: Nightmare Kamaloka -->
 		</skills>
@@ -479,6 +484,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39455" level="1" /> <!-- Golden Pig's Extra Pass: Embryo Command Post -->
 		</skills>
@@ -493,6 +499,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39456" level="1" /> <!-- Golden Pig's Extra Pass: Altar of Shillien -->
 		</skills>
@@ -507,6 +514,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39457" level="1" /> <!-- Golden Pig's Extra Pass: Fallen Emperor's Throne -->
 		</skills>
@@ -521,6 +529,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39458" level="1" /> <!-- Golden Pig's Extra Pass: Hall of Etina -->
 		</skills>
@@ -535,6 +544,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39459" level="1" /> <!-- Golden Pig's Extra Pass: Krofin's Nest -->
 		</skills>
@@ -551,6 +561,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="360" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35363" level="1" /> <!-- Anakim's Protection Rune -->
 		</skills>
@@ -565,6 +576,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80545" name="Snow's Plea for Help - Fairy Settlement" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Fairy Settlement. Required level: 85-95. Double-click to accept. Can only be used once a day. -->
@@ -576,6 +588,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80546" name="Snow's Plea for Help - Isle of Souls" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters on the Isle of Souls. Required level: 90-99. Double-click to accept. Can only be used once a day. -->
@@ -587,6 +600,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80547" name="Snow's Plea for Help - Seal of Shillien" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Seal of Shillien. Required level: 90-99. Double-click to accept. Can only be used once a day. -->
@@ -598,6 +612,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80548" name="Snow's Plea for Help - Monsters from Three Areas" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Cemetery, the Pagan Temple and the Blazing Swamp. Required level: 95-101. Double-click to accept. Can only be used once a day. -->
@@ -609,6 +624,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80549" name="Snow's Plea for Help - Raider's Crossroads" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Raider's Crossroads. Required level: 95-101. Double-click to accept. Can only be used once a day. -->
@@ -620,6 +636,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80550" name="Snow's Plea for Help - Silent Valley" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Silent Valley. Required level: 95-101. Double-click to accept. Can only be used once a day. -->
@@ -631,6 +648,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80551" name="Snow's Plea for Help - Hellbound" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters on Hellbound. Required level: 97-103. Double-click to accept. Can only be used once a day. -->
@@ -642,6 +660,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80552" name="Snow's Plea for Help - Enchanted Valley" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Enchanted Valley. Required level: 100+. Double-click to accept. Can only be used once a day. -->
@@ -653,6 +672,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80553" name="Snow's Plea for Help - Giant's Cave" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Giant's Cave. Required level: 100+. Double-click to accept. Can only be used once a day. -->
@@ -664,6 +684,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80554" name="Snow's Plea for Help - Garden of Spirits" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Garden of Spirits. Required level: 100+. Double-click to accept. Can only be used once a day. -->
@@ -675,6 +696,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80555" name="Snow's Plea for Help - Atelia Fortress" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Atelia Fortress. Required level: 100+. Double-click to accept. Can only be used once a day. -->
@@ -686,6 +708,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80556" name="Snow's Plea for Help - Superion" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in Superion. Required level: 100+. Double-click to accept. Can only be used once a day. -->
@@ -697,6 +720,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80557" name="Snow's Plea for Help - Shadow of the Mother Tree" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Shadow of the Mother Tree. Required level: 103+. Double-click to accept. Can only be used once a day. -->
@@ -708,6 +732,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80558" name="Snow's Plea for Help - Atelia Refinery" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Atelia Refinery. Required level: 103+. Double-click to accept. Can only be used once a day. -->
@@ -719,6 +744,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80559" name="Snow's Plea for Help - Sea of Spores" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Sea of Spores. Required level: 106+. Double-click to accept. Can only be used once a day. -->
@@ -730,6 +756,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80560" name="Snow's Plea for Help - Field of Silence" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Field of Silence. Required level: 106+. Double-click to accept. Can only be used once a day. -->
@@ -741,6 +768,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80561" name="Snow's Plea for Help - Field of Whispers" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Field of Whispers. Required level: 108+. Double-click to accept. Can only be used once a day. -->
@@ -752,6 +780,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80562" name="Snow's Plea for Help - Kartia's Labyrinth Lv. 95 (Party)" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Kalios in Kartia's Labyrinth (Lv. 95, party). Required level: 95-105. Double-click to accept. Can only be used twice a day. -->
@@ -763,6 +792,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80563" name="Snow's Plea for Help - Crystal Prison (Baylor)" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Warden Baylor in the Crystal Prison. Required level: 97+. Double-click to accept. Can only be used twice a day. -->
@@ -774,6 +804,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80564" name="Snow's Plea for Help - Nightmare Kamaloka" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Kimara in Nightmare Kamaloka. Required level: 99+. Double-click to accept. Can only be used twice a day. -->
@@ -785,6 +816,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80565" name="Snow's Plea for Help - Embryo Command Post" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Burnstein in the Embryo Command Post. Required level: 100+. Double-click to accept. Can only be used twice a day. -->
@@ -796,6 +828,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80566" name="Snow's Plea for Help - Altar of Shillien" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Maliss and Isadora at the Altar of Shillien. Required level: 103+. Double-click to accept. Can only be used twice a day. -->
@@ -807,6 +840,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80567" name="Snow's Plea for Help - Fallen Emperor's Throne" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Helios at the Fallen Emperor's Throne. Required level: 103+. Double-click to accept. Can only be used twice a day. -->
@@ -818,6 +852,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80568" name="Snow's Plea - Hall of Etina" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Etis van Etina. Required level: 104+. Double-click to accept. Can only be used twice a day. -->
@@ -829,6 +864,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80569" name="Snow's Plea for Help - Krofin's Nest" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in Krofin's Nest. Required level: 107+. Double-click to accept. Can only be used twice a day. -->
@@ -840,6 +876,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80570" name="Snow's Plea for Help - Altar of Evil" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters at the Altar of Evil and in the Bloody Swampland. -->
@@ -850,6 +887,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80571" name="Snow's Plea for Help - Fairy Settlement" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Fairy Settlement. -->
@@ -860,6 +898,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80572" name="Snow's Plea for Help - Isle of Souls" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters on the Isle of Souls. -->
@@ -870,6 +909,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80573" name="Snow's Plea for Help - Seal of Shillien" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters at the Seal of Shillien. -->
@@ -880,6 +920,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80574" name="Snow's Plea for Help - Monsters from Three Areas" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters at the Cemetery, in the Pagan Temple and the Blazing Swamp. -->
@@ -890,6 +931,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80575" name="Snow's Plea for Help - Raider's Crossroads" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters at the Raider's Crossroads. -->
@@ -900,6 +942,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80576" name="Snow's Plea for Help - Silent Valley" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Silent Valley. -->
@@ -910,6 +953,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80577" name="Snow's Plea for Help - Hellbound" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters on Hellbound. -->
@@ -920,6 +964,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80578" name="Snow's Plea for Help - Enchanted Valley" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Enchanted Valley. -->
@@ -930,6 +975,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80579" name="Snow's Plea for Help - Giant's Cave" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Giant's Cave. -->
@@ -940,6 +986,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80580" name="Snow's Plea for Help - Garden of Spirits" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Garden of Spirits. -->
@@ -950,6 +997,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80581" name="Snow's Plea for Help - Atelia Fortress" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Atelia Fortress. -->
@@ -960,6 +1008,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80582" name="Snow's Plea for Help - Superion" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in Superion. -->
@@ -970,6 +1019,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80583" name="Snow's Plea for Help - Shadow of the Mother Tree" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Shadow of the Mother Tree. -->
@@ -980,6 +1030,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80584" name="Snow's Plea for Help - Atelia Refinery" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Atelia Refinery. -->
@@ -990,6 +1041,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80585" name="Snow's Plea for Help - Sea of Spores" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Sea of Spores. -->
@@ -1000,6 +1052,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80586" name="Snow's Plea for Help - Field of Silence" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Field of Silence. -->
@@ -1010,6 +1063,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80587" name="Snow's Plea for Help - Field of Whispers" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat powerful monsters in the Field of Whispers. -->
@@ -1020,6 +1074,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80588" name="Snow's Plea for Help - Kartia's Labyrinth Lv. 95 (Party)" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Kalios in Kartia's Labyrinth (Lv. 95, party). -->
@@ -1030,6 +1085,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80589" name="Snow's Plea for Help - Crystal Prison (Baylor)" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Baylor in the Crystal Prison. -->
@@ -1040,6 +1096,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80590" name="Snow's Plea for Help - Nightmare Kamaloka" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Kimara in Nightmare Kamaloka. -->
@@ -1050,6 +1107,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80591" name="Snow's Plea for Help - Embryo Command Post" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Burnstein at the Embryo Command Post. -->
@@ -1060,6 +1118,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80592" name="Snow's Plea for Help - Altar of Shillien" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Maliss and Isadora at the Altar of Shillien. -->
@@ -1070,6 +1129,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80593" name="Snow's Plea for Help - Fallen Emperor's Throne" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Helios at the Fallen Emperor's Throne. -->
@@ -1080,6 +1140,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80594" name="Snow's Plea - Hall of Etina" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Etis van Etina. -->
@@ -1090,6 +1151,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80595" name="Snow's Plea for Help - Krofin's Nest" type="EtcItem">
 		<!-- An anniversary request from Sno calling on you to defeat Queen Krosha in Krofin's Nest. -->
@@ -1100,6 +1162,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80596" name="Anniversary Coin" additionalName="Event" type="EtcItem">
 		<!-- An event coin for Lineage II Anniversary. -->

@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.EnchantSkillLearn;
 
 /**
+ * This class handles the loading and parsing of enchantment skill tree data from XML files.<br>
+ * It provides the necessary structure for defining how skills are unlocked within the enchantment system.
  * @author Mobius
  */
 public class EnchantSkillTreeData implements IXmlReader
@@ -45,11 +47,19 @@ public class EnchantSkillTreeData implements IXmlReader
 	
 	private final List<EnchantSkillLearn> _enchantSkillTrees = new ArrayList<>();
 	
+	/**
+	 * Initializes a new instance of {@code EnchantSkillTreeData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected EnchantSkillTreeData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the enchantment skill tree data from the configuration file.<br>
+	 * This method clears existing data before parsing the XML file.
+	 */
 	@Override
 	public void load()
 	{
@@ -57,6 +67,12 @@ public class EnchantSkillTreeData implements IXmlReader
 		parseDatapackFile("data/EnchantSkillTreeData.xml");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load enchant skill data.<br>
+	 * This method reads the XML structure and populates the internal list of skills.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the loaded XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -97,6 +113,13 @@ public class EnchantSkillTreeData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _enchantSkillTrees.size() + " enchant skills.");
 	}
 	
+	/**
+	 * Retrieves the list of enchant skills a player can currently learn.<br>
+	 * The player must be at least level {@code 76} to see any results.<br>
+	 * It checks which skills from the tree meet the required minimum levels based on the player's known skills.
+	 * @param player The {@code Player} object to check for skill requirements.
+	 * @return A {@code List} of {@code EnchantSkillLearn} objects that are available to the player.
+	 */
 	public List<EnchantSkillLearn> getAvailableEnchantSkills(Player player)
 	{
 		if (player.getLevel() < 76)
@@ -115,7 +138,7 @@ public class EnchantSkillTreeData implements IXmlReader
 			{
 				if (skill.getId() == skillLearn.getId())
 				{
-					if (skill.getLevel() == skillLearn.getMinSkillLevel())
+					if ((skill.getSubLevel() > 0 ? skill.getSubLevel() : skill.getLevel()) == skillLearn.getMinSkillLevel())
 					{
 						// This is the next level of a skill that we know.
 						result.add(skillLearn);
@@ -128,6 +151,14 @@ public class EnchantSkillTreeData implements IXmlReader
 		return result;
 	}
 	
+	/**
+	 * Calculates the SP cost for a specific skill.<br>
+	 * This method checks if the player meets the level requirements.<br>
+	 * It returns a default value if no matching skill is found.
+	 * @param player The {@code Player} object to check.
+	 * @param skill The {@code Skill} object to calculate the cost for.
+	 * @return The SP cost as an {@code int}.
+	 */
 	public int getSkillSpCost(Player player, Skill skill)
 	{
 		int skillCost = 100000000;
@@ -138,7 +169,7 @@ public class EnchantSkillTreeData implements IXmlReader
 				continue;
 			}
 			
-			if (enchantSkillLearn.getLevel() != skill.getLevel())
+			if (enchantSkillLearn.getLevel() != (skill.getSubLevel() > 0 ? skill.getSubLevel() : skill.getLevel()))
 			{
 				continue;
 			}
@@ -154,6 +185,15 @@ public class EnchantSkillTreeData implements IXmlReader
 		return skillCost;
 	}
 	
+	/**
+	 * Calculates the experience cost for a specific skill.<br>
+	 * This method checks if the {@code Player} meets the level requirements.<br>
+	 * It returns the experience value from the matching {@code EnchantSkillLearn} data.<br>
+	 * If no match is found, it returns a default high value.
+	 * @param player The {@code Player} object to check for requirements.
+	 * @param skill The {@code Skill} being queried for its cost.
+	 * @return The experience cost as an {@code int}.
+	 */
 	public int getSkillExpCost(Player player, Skill skill)
 	{
 		int skillCost = 100000000;
@@ -164,7 +204,7 @@ public class EnchantSkillTreeData implements IXmlReader
 				continue;
 			}
 			
-			if (enchantSkillLearn.getLevel() != skill.getLevel())
+			if (enchantSkillLearn.getLevel() != (skill.getSubLevel() > 0 ? skill.getSubLevel() : skill.getLevel()))
 			{
 				continue;
 			}
@@ -180,6 +220,14 @@ public class EnchantSkillTreeData implements IXmlReader
 		return skillCost;
 	}
 	
+	/**
+	 * Retrieves the specific learning rate for a skill.<br>
+	 * This method checks if the {@code Skill} belongs to an available enchantment tree for the {@code Player}.<br>
+	 * It returns the rate associated with that specific skill level.
+	 * @param player The {@code Player} who is attempting to learn the skill.
+	 * @param skill The {@code Skill} being checked for its learning rate.
+	 * @return The learning rate as a {@code byte}, or 0 if no rate is found.
+	 */
 	public byte getSkillRate(Player player, Skill skill)
 	{
 		for (EnchantSkillLearn enchantSkillLearn : getAvailableEnchantSkills(player))
@@ -189,7 +237,7 @@ public class EnchantSkillTreeData implements IXmlReader
 				continue;
 			}
 			
-			if (enchantSkillLearn.getLevel() != skill.getLevel())
+			if (enchantSkillLearn.getLevel() != (skill.getSubLevel() > 0 ? skill.getSubLevel() : skill.getLevel()))
 			{
 				continue;
 			}
@@ -200,6 +248,11 @@ public class EnchantSkillTreeData implements IXmlReader
 		return 0;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code EnchantSkillTreeData}.<br>
+	 * Use this method to get the global data for enchantment skills.
+	 * @return The single instance of {@code EnchantSkillTreeData}.
+	 */
 	public static EnchantSkillTreeData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the conquerable hall siege related configurations.
+ * This class loads all configuration settings related to conquerable hall sieges.<br>
+ * It provides the necessary data for managing siege mechanics within these specific areas.
  * @author Mobius
  */
 public class ConquerableHallSiegeConfig
@@ -39,6 +40,11 @@ public class ConquerableHallSiegeConfig
 	public static int CHS_FAME_AMOUNT;
 	public static int CHS_FAME_FREQUENCY;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static variables in {@code ConquerableHallSiegeConfig}.<br>
+	 * It uses a default value if a setting is missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CONQUERABLE_HALL_SIEGE_CONFIG_FILE);

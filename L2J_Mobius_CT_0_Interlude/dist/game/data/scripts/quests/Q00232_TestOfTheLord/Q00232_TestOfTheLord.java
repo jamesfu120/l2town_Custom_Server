@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Lord (232)
+ */
 public class Q00232_TestOfTheLord extends Quest
 {
 	// NPCs
@@ -77,7 +80,6 @@ public class Q00232_TestOfTheLord extends Quest
 	
 	// Rewards
 	private static final int MARK_LORD = 3390;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	// Misc
 	private static Npc _firstOrc; // Used to avoid to spawn multiple instances.
@@ -105,42 +107,61 @@ public class Q00232_TestOfTheLord extends Quest
 		{
 			case "30565-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ORDEAL_NECKLACE, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30565-05b.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30565-08.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SWORD_INTO_SKULL, AXE_OF_CEREMONY, MONSTEREYE_WOODCARVING, HANDIWORK_SPIDER_BROOCH, ORDEAL_NECKLACE, HUGE_ORC_FANG))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, SWORD_INTO_SKULL, 1);
-				takeItems(player, AXE_OF_CEREMONY, 1);
-				takeItems(player, MONSTEREYE_WOODCARVING, 1);
-				takeItems(player, HANDIWORK_SPIDER_BROOCH, 1);
-				takeItems(player, ORDEAL_NECKLACE, 1);
-				takeItems(player, HUGE_ORC_FANG, 1);
+				takeItems(player, SWORD_INTO_SKULL, -1);
+				takeItems(player, AXE_OF_CEREMONY, -1);
+				takeItems(player, MONSTEREYE_WOODCARVING, -1);
+				takeItems(player, HANDIWORK_SPIDER_BROOCH, -1);
+				takeItems(player, ORDEAL_NECKLACE, -1);
+				takeItems(player, HUGE_ORC_FANG, -1);
 				giveItems(player, BEAR_FANG_NECKLACE, 1);
 				break;
 			}
 			case "30566-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, VARKEES_CHARM))
+				{
+					break;
+				}
+				
 				giveItems(player, VARKEES_CHARM, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 			case "30567-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, TANTUS_CHARM))
+				{
+					break;
+				}
+				
 				giveItems(player, TANTUS_CHARM, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 			case "30558-02.htm":
 			{
+				if (!st.isStarted() || (getQuestItemsCount(player, 57) < 1000) || hasQuestItems(player, NERUGA_AXE_BLADE))
+				{
+					break;
+				}
+				
 				takeItems(player, 57, 1000);
 				giveItems(player, NERUGA_AXE_BLADE, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -148,32 +169,57 @@ public class Q00232_TestOfTheLord extends Quest
 			}
 			case "30568-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, HATOS_CHARM))
+				{
+					break;
+				}
+				
 				giveItems(player, HATOS_CHARM, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 			case "30641-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, TAKUNA_CHARM))
+				{
+					break;
+				}
+				
 				giveItems(player, TAKUNA_CHARM, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 			case "30642-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, CHIANTA_CHARM))
+				{
+					break;
+				}
+				
 				giveItems(player, CHIANTA_CHARM, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 			case "30643-02.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
-				startQuestTimer("f_orc_despawn", 10000, null, player, false);
+				startScriptTimer("f_orc_despawn", 10000, player, false);
 				break;
 			}
 			case "30649-04.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, BEAR_FANG_NECKLACE))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, BEAR_FANG_NECKLACE, 1);
+				takeItems(player, BEAR_FANG_NECKLACE, -1);
 				giveItems(player, MARTANKUS_CHARM, 1);
 				break;
 			}
@@ -185,6 +231,16 @@ public class Q00232_TestOfTheLord extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "f_orc_despawn":
 			{
 				if (_firstOrc != null)
@@ -195,8 +251,6 @@ public class Q00232_TestOfTheLord extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -312,8 +366,8 @@ public class Q00232_TestOfTheLord extends Quest
 							{
 								htmltext = "30567-04.htm";
 								takeItems(player, BONE_ARROW, 1000);
-								takeItems(player, NERUGA_AXE_BLADE, 1);
-								takeItems(player, TANTUS_CHARM, 1);
+								takeItems(player, NERUGA_AXE_BLADE, -1);
+								takeItems(player, TANTUS_CHARM, -1);
 								giveItems(player, AXE_OF_CEREMONY, 1);
 								
 								if (hasQuestItems(player, SWORD_INTO_SKULL, MONSTEREYE_WOODCARVING, HANDIWORK_SPIDER_BROOCH, ORDEAL_NECKLACE, HUGE_ORC_FANG))
@@ -370,8 +424,8 @@ public class Q00232_TestOfTheLord extends Quest
 							if (hasQuestItems(player, URUTU_BLADE) && (getQuestItemsCount(player, TIMAK_ORC_SKULL) >= 10))
 							{
 								htmltext = "30568-04.htm";
-								takeItems(player, HATOS_CHARM, 1);
-								takeItems(player, URUTU_BLADE, 1);
+								takeItems(player, HATOS_CHARM, -1);
+								takeItems(player, URUTU_BLADE, -1);
 								takeItems(player, TIMAK_ORC_SKULL, -1);
 								giveItems(player, SWORD_INTO_SKULL, 1);
 								
@@ -426,7 +480,7 @@ public class Q00232_TestOfTheLord extends Quest
 						else if (hasQuestItems(player, SUMARIS_LETTER))
 						{
 							htmltext = "30510-01.htm";
-							takeItems(player, SUMARIS_LETTER, 1);
+							takeItems(player, SUMARIS_LETTER, -1);
 							giveItems(player, URUTU_BLADE, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
@@ -445,7 +499,7 @@ public class Q00232_TestOfTheLord extends Quest
 								htmltext = "30641-04.htm";
 								takeItems(player, MARSH_SPIDER_FEELER, -1);
 								takeItems(player, MARSH_SPIDER_FEET, -1);
-								takeItems(player, TAKUNA_CHARM, 1);
+								takeItems(player, TAKUNA_CHARM, -1);
 								giveItems(player, HANDIWORK_SPIDER_BROOCH, 1);
 								
 								if (hasQuestItems(player, SWORD_INTO_SKULL, AXE_OF_CEREMONY, MONSTEREYE_WOODCARVING, ORDEAL_NECKLACE, HUGE_ORC_FANG))
@@ -480,7 +534,7 @@ public class Q00232_TestOfTheLord extends Quest
 							{
 								htmltext = "30642-04.htm";
 								takeItems(player, MONSTEREYE_CORNEA, -1);
-								takeItems(player, CHIANTA_CHARM, 1);
+								takeItems(player, CHIANTA_CHARM, -1);
 								giveItems(player, MONSTEREYE_WOODCARVING, 1);
 								
 								if (hasQuestItems(player, SWORD_INTO_SKULL, AXE_OF_CEREMONY, HANDIWORK_SPIDER_BROOCH, ORDEAL_NECKLACE, HUGE_ORC_FANG))
@@ -525,7 +579,7 @@ public class Q00232_TestOfTheLord extends Quest
 						{
 							htmltext = "30565-11.htm";
 							
-							takeItems(player, IMMORTAL_FLAME, 1);
+							takeItems(player, IMMORTAL_FLAME, -1);
 							giveItems(player, MARK_LORD, 1);
 							addExpAndSp(player, 92955, 16250);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -548,9 +602,9 @@ public class Q00232_TestOfTheLord extends Quest
 							htmltext = "30649-06.htm";
 							st.setCond(6, true);
 							
-							takeItems(player, MARTANKUS_CHARM, 1);
-							takeItems(player, RAGNA_ORC_HEAD, 1);
-							takeItems(player, RAGNA_CHIEF_NOTICE, 1);
+							takeItems(player, MARTANKUS_CHARM, -1);
+							takeItems(player, RAGNA_ORC_HEAD, -1);
+							takeItems(player, RAGNA_CHIEF_NOTICE, -1);
 							giveItems(player, IMMORTAL_FLAME, 1);
 						}
 						else if (cond == 6)

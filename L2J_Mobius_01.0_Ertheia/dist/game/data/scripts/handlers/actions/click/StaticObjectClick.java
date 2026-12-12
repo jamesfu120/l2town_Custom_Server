@@ -29,13 +29,27 @@ import org.l2jmobius.gameserver.entity.actor.instance.StaticObject;
 import org.l2jmobius.gameserver.handler.IActionClickHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the interaction when a player clicks on a {@code StaticObject}.<br>
+ * It processes the click event to trigger appropriate actions or display messages.<br>
+ * This class implements the {@code IActionClickHandler} interface.
+ */
 public class StaticObjectClick implements IActionClickHandler
 {
+	/**
+	 * Handles the logic when a {@code Player} interacts with a {@code WorldObject}.<br>
+	 * This method updates the player's target and processes specific actions based on the object type.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction was triggered by a click.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
 		final StaticObject staticObject = (StaticObject) target;
-		if (staticObject.getType() < 0)
+		final int objectType = staticObject.getType();
+		if (objectType < 0)
 		{
 			LOGGER.info("StaticObject: StaticObject with invalid type! StaticObjectId: " + staticObject.getId());
 		}
@@ -54,7 +68,7 @@ public class StaticObjectClick implements IActionClickHandler
 				// Notify the Player AI with INTERACT.
 				player.getAI().setIntentionInteract(staticObject);
 			}
-			else if (staticObject.getType() == 2)
+			else if (objectType == 2)
 			{
 				final String filename = (staticObject.getId() == 24230101) ? "data/html/signboard/tomb_of_crystalgolem.htm" : "data/html/signboard/pvp_signboard.htm";
 				final String content = HtmCache.getInstance().getHtm(player, filename);
@@ -71,7 +85,7 @@ public class StaticObjectClick implements IActionClickHandler
 				
 				player.sendPacket(html);
 			}
-			else if (staticObject.getType() == 0)
+			else if (objectType == 0)
 			{
 				player.sendPacket(staticObject.getMap());
 			}
@@ -80,6 +94,11 @@ public class StaticObjectClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance for this object.<br>
+	 * This method returns a constant value from {@code InstanceType}.
+	 * @return the {@code InstanceType} associated with this action.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

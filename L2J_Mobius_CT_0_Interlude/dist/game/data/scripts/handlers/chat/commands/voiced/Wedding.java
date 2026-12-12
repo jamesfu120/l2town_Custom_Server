@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.config.custom.WeddingConfig;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerAction;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
@@ -38,15 +39,16 @@ import org.l2jmobius.gameserver.managers.CoupleManager;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SetupGauge;
-import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Wedding voiced commands handler.
+ * Handles voiced commands related to the wedding system.<br>
+ * This class processes specific voice inputs to trigger wedding-related actions and effects.
  * @author evill33t
  */
 public class Wedding implements IVoicedCommandHandler
@@ -59,6 +61,14 @@ public class Wedding implements IVoicedCommandHandler
 		"gotolove"
 	};
 	
+	/**
+	 * Processes voiced commands for wedding-related actions.<br>
+	 * This method checks the {@code command} string and calls the appropriate logic.
+	 * @param command The name of the voiced command to execute.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @param params Additional parameters provided with the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -83,14 +93,21 @@ public class Wedding implements IVoicedCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Ends the current marriage or engagement for the specified player.<br>
+	 * This method handles adena costs and notifies the partner if they are online.<br>
+	 * It removes the couple data from the {@code CoupleManager}.
+	 * @param activeChar The {@code Player} who is initiating the divorce.
+	 * @return {@code true} if the divorce was successful, or {@code false} if the player has no partner.
+	 */
 	public boolean divorce(Player activeChar)
 	{
-		if (activeChar.getPartnerId() == 0)
+		final int partnerId = activeChar.getPartnerId();
+		if (partnerId == 0)
 		{
 			return false;
 		}
 		
-		final int partnerId = activeChar.getPartnerId();
 		final int coupleId = activeChar.getCoupleId();
 		int adenaAmount = 0;
 		if (activeChar.isMarried())
@@ -128,14 +145,22 @@ public class Wedding implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Sends an engagement request to the targeted player.<br>
+	 * Validates that both players are friends and not already in a relationship.<br>
+	 * If successful, it sends a confirmation dialog to the target.
+	 * @param activeChar The {@code Player} who is initiating the engagement request.
+	 * @return {@code true} if the request was successfully sent; {@code false} otherwise.
+	 */
 	public boolean engage(Player activeChar)
 	{
-		if (activeChar.getTarget() == null)
+		final WorldObject target = activeChar.getTarget();
+		if (target == null)
 		{
 			activeChar.sendMessage("You have no one targeted.");
 			return false;
 		}
-		else if (!activeChar.getTarget().isPlayer())
+		else if (!target.isPlayer())
 		{
 			activeChar.sendMessage("You can only ask another player to engage you.");
 			return false;
@@ -174,10 +199,11 @@ public class Wedding implements IVoicedCommandHandler
 			return false;
 		}
 		
-		final Player ptarget = activeChar.getTarget().asPlayer();
+		final Player ptarget = target.asPlayer();
 		
 		// check if player target himself
-		if (ptarget.getObjectId() == activeChar.getObjectId())
+		final int activeCharObjectId = activeChar.getObjectId();
+		if (ptarget.getObjectId() == activeCharObjectId)
 		{
 			activeChar.sendMessage("Is there something wrong with you, are you trying to go out with youself?");
 			return false;
@@ -218,7 +244,7 @@ public class Wedding implements IVoicedCommandHandler
 			while (rset.next())
 			{
 				objectId = rset.getInt("friendId");
-				if (objectId == activeChar.getObjectId())
+				if (objectId == activeCharObjectId)
 				{
 					foundOnFriendList = true;
 				}
@@ -237,7 +263,7 @@ public class Wedding implements IVoicedCommandHandler
 			return false;
 		}
 		
-		ptarget.setEngageRequest(true, activeChar.getObjectId());
+		ptarget.setEngageRequest(true, activeCharObjectId);
 		ptarget.addAction(PlayerAction.USER_ENGAGE);
 		
 		final ConfirmDlg dlg = new ConfirmDlg(activeChar.getName() + " is asking to engage you. Do you want to start a new relationship?");
@@ -246,6 +272,14 @@ public class Wedding implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Teleports the player to their married partner.<br>
+	 * Checks all requirements like marriage status and online presence.<br>
+	 * Deducts the required fee from the player's Adena.<br>
+	 * Starts a teleport animation and moves the player after a delay.
+	 * @param activeChar The {@code Player} who is initiating the teleport.
+	 * @return {@code true} if the teleport was successfully started, {@code false} otherwise.
+	 */
 	public boolean goToLove(Player activeChar)
 	{
 		final int teleportTimer = WeddingConfig.WEDDING_TELEPORT_DURATION * 1000;
@@ -262,7 +296,8 @@ public class Wedding implements IVoicedCommandHandler
 			return false;
 		}
 		
-		if (activeChar.getPartnerId() == 0)
+		final int partnerId = activeChar.getPartnerId();
+		if (partnerId == 0)
 		{
 			activeChar.sendMessage("Couldn't find your fiance in the Database - Inform a Gamemaster.");
 			LOGGER.severe("Married but couldn't find parter for " + activeChar.getName());
@@ -311,13 +346,14 @@ public class Wedding implements IVoicedCommandHandler
 			return false;
 		}
 		
-		if (activeChar.inObserverMode())
+		if (activeChar.getObserverMode().isActive())
 		{
 			activeChar.sendMessage("You are in the observation.");
 			return false;
 		}
 		
-		if ((SiegeManager.getInstance().getSiege(activeChar) != null) && SiegeManager.getInstance().getSiege(activeChar).isInProgress())
+		final Siege siege = SiegeManager.getInstance().getSiege(activeChar);
+		if ((siege != null) && siege.isInProgress())
 		{
 			activeChar.sendMessage("You are in a siege, you cannot go to your partner.");
 			return false;
@@ -341,7 +377,7 @@ public class Wedding implements IVoicedCommandHandler
 			return false;
 		}
 		
-		final Player partner = World.getPlayer(activeChar.getPartnerId());
+		final Player partner = World.getPlayer(partnerId);
 		
 		if ((partner == null) || !partner.isOnline())
 		{
@@ -403,13 +439,14 @@ public class Wedding implements IVoicedCommandHandler
 			return false;
 		}
 		
-		if (partner.inObserverMode())
+		if (partner.getObserverMode().isActive())
 		{
 			activeChar.sendMessage("Your partner is in the observation.");
 			return false;
 		}
 		
-		if ((SiegeManager.getInstance().getSiege(partner) != null) && SiegeManager.getInstance().getSiege(partner).isInProgress())
+		final Siege partnerSiege = SiegeManager.getInstance().getSiege(partner);
+		if ((partnerSiege != null) && partnerSiege.isInProgress())
 		{
 			activeChar.sendMessage("Your partner is in a siege, you cannot go to your partner.");
 			return false;
@@ -417,7 +454,8 @@ public class Wedding implements IVoicedCommandHandler
 		
 		if (partner.isIn7sDungeon() && !activeChar.isIn7sDungeon())
 		{
-			final int playerCabal = SevenSigns.getInstance().getPlayerCabal(activeChar.getObjectId());
+			final int objectId = activeChar.getObjectId();
+			final int playerCabal = SevenSigns.getInstance().getPlayerCabal(objectId);
 			final boolean isSealValidationPeriod = SevenSigns.getInstance().isSealValidationPeriod();
 			final int compWinner = SevenSigns.getInstance().getCabalHighestScore();
 			
@@ -466,9 +504,9 @@ public class Wedding implements IVoicedCommandHandler
 		final EscapeFinalizer ef = new EscapeFinalizer(activeChar, partner.getLocation(), partner.isIn7sDungeon());
 		
 		// continue execution later
-		activeChar.setSkillCast(ThreadPool.schedule(ef, teleportTimer));
-		activeChar.forceIsCasting(GameTimeTaskManager.getInstance().getGameTicks() + (teleportTimer / GameTimeTaskManager.MILLIS_IN_TICK));
-		
+		// activeChar.setSkillCast(ThreadPool.schedule(ef, teleportTimer));
+		// activeChar.forceIsCasting(GameTimeTaskManager.getInstance().getGameTicks() + (teleportTimer / GameTimeTaskManager.MILLIS_IN_TICK));
+		ThreadPool.schedule(ef, teleportTimer);
 		return true;
 	}
 	
@@ -501,7 +539,6 @@ public class Wedding implements IVoicedCommandHandler
 			
 			_player.setIn7sDungeon(_to7sDungeon);
 			_player.enableAllSkills();
-			_player.setCastingNow(false);
 			
 			try
 			{
@@ -514,6 +551,11 @@ public class Wedding implements IVoicedCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all valid strings for wedding actions.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

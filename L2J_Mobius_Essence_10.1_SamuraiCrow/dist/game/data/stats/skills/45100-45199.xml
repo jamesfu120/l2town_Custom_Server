@@ -183,9 +183,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -951,7 +951,11 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -991,7 +995,11 @@
 		<effectPoint>0</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1026,7 +1034,11 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1148,7 +1160,11 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1308,7 +1324,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+			<value level="4">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1394,7 +1415,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1406,9 +1431,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">20</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">2</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -1434,7 +1459,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1589,7 +1618,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+			<value level="4">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1691,9 +1725,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -1870,7 +1904,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1910,7 +1948,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1950,7 +1992,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2076,7 +2122,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+			<value level="4">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2162,7 +2213,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2174,9 +2229,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2202,7 +2257,11 @@
 		<effectRange>900</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">5</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -2462,6 +2521,7 @@
 			<value level="4">78</value>
 			<value level="5">85</value>
 		</magicLevel>
+		<trait>PSYCHIC</trait>
 		<effects>
 			<effect name="DefenceCriticalDamage">
 				<amount>
@@ -2544,9 +2604,9 @@
 			<value level="7">66</value>
 			<value level="8">70</value>
 			<value level="9">74</value>
-			<value level="10">77</value>
-			<value level="11">78</value>
-			<value level="12">80</value>
+			<value level="10">75</value>
+			<value level="11">76</value>
+			<value level="12">77</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
@@ -2981,10 +3041,10 @@
 			<value level="9">66</value>
 			<value level="10">70</value>
 			<value level="11">72</value>
-			<value level="12">74</value>
-			<value level="13">76</value>
-			<value level="14">78</value>
-			<value level="15">80</value>
+			<value level="12">73</value>
+			<value level="13">74</value>
+			<value level="14">75</value>
+			<value level="15">76</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
@@ -3154,14 +3214,14 @@
 			<value level="8">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">33</value>
-			<value level="2">40</value>
-			<value level="3">48</value>
-			<value level="4">55</value>
-			<value level="5">59</value>
-			<value level="6">63</value>
-			<value level="7">66</value>
-			<value level="8">70</value>
+			<value level="1">29</value>
+			<value level="2">36</value>
+			<value level="3">43</value>
+			<value level="4">49</value>
+			<value level="5">53</value>
+			<value level="6">56</value>
+			<value level="7">59</value>
+			<value level="8">63</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
@@ -3245,19 +3305,33 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">33</value>
-			<value level="2">38</value>
-			<value level="3">44</value>
-			<value level="4">49</value>
-			<value level="5">55</value>
-			<value level="6">59</value>
-			<value level="7">62</value>
-			<value level="8">65</value>
-			<value level="9">71</value>
-			<value level="10">74</value>
-			<value level="11">77</value>
-			<value level="12">80</value>
+			<value level="1">27</value>
+			<value level="2">31</value>
+			<value level="3">36</value>
+			<value level="4">40</value>
+			<value level="5">42</value>
+			<value level="6">45</value>
+			<value level="7">47</value>
+			<value level="8">50</value>
+			<value level="9">54</value>
+			<value level="10">56</value>
+			<value level="11">58</value>
+			<value level="12">60</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+			<value level="4">9</value>
+			<value level="5">13</value>
+			<value level="6">14</value>
+			<value level="7">15</value>
+			<value level="8">15</value>
+			<value level="9">17</value>
+			<value level="10">18</value>
+			<value level="11">19</value>
+			<value level="12">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -3336,32 +3410,32 @@
 			<value level="12">94</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">26</value>
-			<value level="2">30</value>
-			<value level="3">35</value>
-			<value level="4">39</value>
-			<value level="5">44</value>
-			<value level="6">47</value>
-			<value level="7">50</value>
-			<value level="8">52</value>
-			<value level="9">57</value>
-			<value level="10">59</value>
-			<value level="11">62</value>
-			<value level="12">64</value>
+			<value level="1">27</value>
+			<value level="2">31</value>
+			<value level="3">36</value>
+			<value level="4">40</value>
+			<value level="5">42</value>
+			<value level="6">45</value>
+			<value level="7">47</value>
+			<value level="8">50</value>
+			<value level="9">54</value>
+			<value level="10">56</value>
+			<value level="11">58</value>
+			<value level="12">60</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">7</value>
-			<value level="2">8</value>
-			<value level="3">9</value>
-			<value level="4">10</value>
-			<value level="5">11</value>
-			<value level="6">12</value>
-			<value level="7">12</value>
-			<value level="8">13</value>
-			<value level="9">14</value>
-			<value level="10">15</value>
-			<value level="11">15</value>
-			<value level="12">16</value>
+			<value level="1">6</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+			<value level="4">9</value>
+			<value level="5">13</value>
+			<value level="6">14</value>
+			<value level="7">15</value>
+			<value level="8">15</value>
+			<value level="9">17</value>
+			<value level="10">18</value>
+			<value level="11">19</value>
+			<value level="12">20</value>
 		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<reuseDelayGroup>45163</reuseDelayGroup>
@@ -4175,6 +4249,7 @@
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<reuseDelay>10000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="DefenceTrait" fromLevel="1" toLevel="1">
 				<BOW>-10</BOW>
@@ -4621,7 +4696,7 @@
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
 		<itemConsumeCount>
-			<value level="1">3</value>
+			<value level="1">1</value>
 			<value level="2">10</value>
 			<value level="3">20</value>
 			<value level="4">20</value>
@@ -4639,8 +4714,8 @@
 				<power>
 					<value level="1">36</value>
 					<value level="2">55</value>
-					<value level="3">73</value>
-					<value level="3">102</value>
+					<value level="3">85</value>
+					<value level="4">140</value>
 				</power>
 				<ticks>
 					<value level="1">15</value> <!-- 9.9 sec -->
@@ -5150,6 +5225,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -5241,6 +5317,11 @@
 			<value level="3">3031</value>
 		</itemConsumeId>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">85</value>
+			<value level="3">88</value>
+		</magicLevel>
 		<mpConsume>70</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
@@ -5366,9 +5447,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">50</value>
-					<value level="2">50</value>
-					<value level="3">50</value>
+					<value level="1">5</value>
+					<value level="2">5</value>
+					<value level="3">5</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -5461,38 +5542,24 @@
 		<!-- Level 2: The Grand Master's power has pushed you beyond the limits of your class. Applies to your guardian as well. -->
 		<icon>icon.skill19428</icon>
 		<operateType>A2</operateType>
-		<targetType>TARGET</targetType>
+		<isMagic>4</isMagic>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>600</abnormalTime>
+		<abnormalTime>960</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
 		<abnormalVisualEffect>U_ER_WI_WINDHIDE_AVE</abnormalVisualEffect>
+		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
-		<effectPoint>0</effectPoint>
-		<isMagic>4</isMagic>
-		<magicLevel>
-			<value level="1">20</value>
-			<value level="2">60</value>
-		</magicLevel>
 		<effects>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>3</existingSkillId> <!-- Power Strike -->
-				<replacementSkillId>45199</replacementSkillId> <!-- Not used - Transcendent Power Strike -->
+			<effect name="BlockAbnormalSlot">
+				<slot>TRANSFORM</slot>
 			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>16</existingSkillId> <!-- Mortal Blow -->
-				<replacementSkillId>45200</replacementSkillId> <!-- Not used - Transcendent Mortal Blow -->
+			<effect name="AdditionalPotionHp">
+				<amount>50</amount>
+				<mode>DIFF</mode>
 			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>56</existingSkillId> <!-- Power Shot -->
-				<replacementSkillId>45201</replacementSkillId> <!-- Not used - Transcendent Power Shot -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>29</existingSkillId> <!-- Iron Punch -->
-				<replacementSkillId>45202</replacementSkillId> <!-- Transcendent Iron Punch -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>261</existingSkillId> <!-- Slashing Blade -->
-				<replacementSkillId>45204</replacementSkillId> <!-- Transcendent Slashing Blade -->
+			<effect name="MpVampiricAttack">
+				<amount>3</amount>
+				<chance>50</chance>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>19</existingSkillId> <!-- Double Shot -->
@@ -5501,6 +5568,10 @@
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>190</existingSkillId> <!-- Fatal Strike -->
 				<replacementSkillId>45206</replacementSkillId> <!-- Transcendent Fatal Strike -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>261</existingSkillId> <!-- Slashing Blade -->
+				<replacementSkillId>45204</replacementSkillId> <!-- Transcendent Slashing Blade -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>263</existingSkillId> <!-- Deadly Blow -->
@@ -5515,12 +5586,20 @@
 				<replacementSkillId>45209</replacementSkillId> <!-- Transcendent Hurricane Assault -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>284</existingSkillId> <!-- Hurricane Assault -->
+				<replacementSkillId>88125</replacementSkillId> <!-- Transcendent Double Hurricane Assault -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>343</existingSkillId> <!-- Lethal Shot -->
 				<replacementSkillId>45210</replacementSkillId> <!-- Transcendent Lethal Shot -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>344</existingSkillId> <!-- Lethal Blow -->
 				<replacementSkillId>45211</replacementSkillId> <!-- Transcendent Lethal Blow -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>348</existingSkillId> <!-- Spoil Crush -->
+				<replacementSkillId>45268</replacementSkillId> <!-- Transcendent Spoil Crush -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>400</existingSkillId> <!-- Aqua Strike -->
@@ -5531,16 +5610,36 @@
 				<replacementSkillId>45213</replacementSkillId> <!-- Transcendent Abyss Strike -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>777</existingSkillId> <!-- Demolition Impact -->
+				<replacementSkillId>45266</replacementSkillId> <!-- Transcendent Demolition Impact -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>921</existingSkillId> <!-- Spike Thrust -->
+				<replacementSkillId>47998</replacementSkillId> <!-- Transcendent Spike Thrust -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>984</existingSkillId> <!-- Shield Strike -->
 				<replacementSkillId>45215</replacementSkillId> <!-- Transcendent Shield Strike -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1632</existingSkillId> <!-- Deadly Strike -->
-				<replacementSkillId>45216</replacementSkillId> <!-- Transcendent Deadly Strike -->
+				<existingSkillId>1028</existingSkillId> <!-- Might of Heaven -->
+				<replacementSkillId>45224</replacementSkillId> <!-- Transcendent Might of Heaven -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45187</existingSkillId> <!-- Guard Crush -->
-				<replacementSkillId>45217</replacementSkillId> <!-- Transcendent Guard Crush -->
+				<existingSkillId>1148</existingSkillId> <!-- Death Spike -->
+				<replacementSkillId>45231</replacementSkillId> <!-- Transcendent Death Spike -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>1175</existingSkillId> <!-- Aqua Swirl -->
+				<replacementSkillId>45222</replacementSkillId> <!-- Transcendent Aqua Swirl -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>1178</existingSkillId> <!-- Twister -->
+				<replacementSkillId>45223</replacementSkillId> <!-- Transcendent Twister -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>1220</existingSkillId> <!-- Blaze -->
+				<replacementSkillId>45221</replacementSkillId> <!-- Transcendent Blaze -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>1230</existingSkillId> <!-- Prominence -->
@@ -5555,28 +5654,8 @@
 				<replacementSkillId>45220</replacementSkillId> <!-- Transcendent Hurricane -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1220</existingSkillId> <!-- Blaze -->
-				<replacementSkillId>45221</replacementSkillId> <!-- Transcendent Blaze -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1175</existingSkillId> <!-- Aqua Swirl -->
-				<replacementSkillId>45222</replacementSkillId> <!-- Transcendent Aqua Swirl -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1178</existingSkillId> <!-- Twister -->
-				<replacementSkillId>45223</replacementSkillId> <!-- Transcendent Twister -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1028</existingSkillId> <!-- Might of Heaven -->
-				<replacementSkillId>45224</replacementSkillId> <!-- Transcendent Might of Heaven -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1245</existingSkillId> <!-- Not used - Steal Essence -->
-				<replacementSkillId>45225</replacementSkillId> <!-- Not used - Transcendent Steal Essence -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45155</existingSkillId> <!-- Soul Impulse -->
-				<replacementSkillId>45227</replacementSkillId> <!-- Transcendent Soul Impulse -->
+				<existingSkillId>1632</existingSkillId> <!-- Deadly Rhythm -->
+				<replacementSkillId>45216</replacementSkillId> <!-- Transcendent Deadly Rhythm -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>45161</existingSkillId> <!-- Soul Piercing -->
@@ -5587,132 +5666,16 @@
 				<replacementSkillId>45229</replacementSkillId> <!-- Transcendent Soul Spark -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45168</existingSkillId> <!-- Twin Shot -->
-				<replacementSkillId>45230</replacementSkillId> <!-- Transcendent Twin Shot -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1148</existingSkillId> <!-- Death Spike -->
-				<replacementSkillId>45231</replacementSkillId> <!-- Transcendent Death Spike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1031</existingSkillId> <!-- Divine Strike -->
-				<replacementSkillId>45261</replacementSkillId> <!-- Transcendent Divine Strike -->
+				<existingSkillId>45187</existingSkillId> <!-- Guard Crush -->
+				<replacementSkillId>45217</replacementSkillId> <!-- Transcendent Guard Crush -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>45241</existingSkillId> <!-- Divine Beam -->
 				<replacementSkillId>45262</replacementSkillId> <!-- Transcendent Divine Beam -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1090</existingSkillId> <!-- Not used - Life Drain -->
-				<replacementSkillId>45265</replacementSkillId> <!-- Not used - Transcendent Life Drain -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>777</existingSkillId> <!-- Demolition Impact -->
-				<replacementSkillId>45266</replacementSkillId> <!-- Transcendent Demolition Impact -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>45249</existingSkillId> <!-- Earth Tremor -->
 				<replacementSkillId>45267</replacementSkillId> <!-- Transcendent Earth Tremor -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>348</existingSkillId> <!-- Spoil Crush -->
-				<replacementSkillId>45268</replacementSkillId> <!-- Transcendent Spoil Crush -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45303</existingSkillId> <!-- Wipeout -->
-				<replacementSkillId>45360</replacementSkillId> <!-- Transcendent Flame Wipeout -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>36</existingSkillId> <!-- Vortex -->
-				<replacementSkillId>45386</replacementSkillId> <!-- Transcendent Vortex -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45402</existingSkillId> <!-- Frantic Pace -->
-				<replacementSkillId>45397</replacementSkillId> <!-- Transcendent Frantic Pace -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47011</existingSkillId> <!-- Freezing Wound -->
-				<replacementSkillId>47015</replacementSkillId> <!-- Transcendent Freezing Wound -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47002</existingSkillId> <!-- Dual Blow -->
-				<replacementSkillId>47095</replacementSkillId> <!-- Transcendent Triple Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47279</existingSkillId> <!-- Knight's Assault -->
-				<replacementSkillId>47434</replacementSkillId> <!-- Transcendent Knight's Assault -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45377</existingSkillId> <!-- Ethereal Strike -->
-				<replacementSkillId>47435</replacementSkillId> <!-- Transcendent Ethereal Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45378</existingSkillId> <!-- Flame Explosion -->
-				<replacementSkillId>47436</replacementSkillId> <!-- Transcendent Flame Explosion -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45379</existingSkillId> <!-- Mystic Explosion -->
-				<replacementSkillId>47437</replacementSkillId> <!-- Transcendent Mystic Explosion -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45380</existingSkillId> <!-- Thunder Explosion -->
-				<replacementSkillId>47438</replacementSkillId> <!-- Transcendent Thunder Explosion -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45381</existingSkillId> <!-- Void Explosion -->
-				<replacementSkillId>47439</replacementSkillId> <!-- Transcendent Void Explosion -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45301</existingSkillId> <!-- Punishment -->
-				<replacementSkillId>47470</replacementSkillId> <!-- Transcendent Punishment -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47801</existingSkillId> <!-- Piercing -->
-				<replacementSkillId>47891</replacementSkillId> <!-- Transcendent Piercing -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47802</existingSkillId> <!-- Amazing Piercing -->
-				<replacementSkillId>47892</replacementSkillId> <!-- Transcendent Amazing Piercing -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47805</existingSkillId> <!-- Wild Scratch -->
-				<replacementSkillId>47893</replacementSkillId> <!-- Transcendent Spectral Scratch -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47806</existingSkillId> <!-- Shadow Scratch -->
-				<replacementSkillId>47893</replacementSkillId> <!-- Transcendent Spectral Scratch -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>921</existingSkillId> <!-- Spike Thrust -->
-				<replacementSkillId>47998</replacementSkillId> <!-- Transcendent Spike Thrust -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87006</existingSkillId> <!-- Fatal Crush -->
-				<replacementSkillId>87018</replacementSkillId> <!-- Transcendent Fatal Crush -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87301</existingSkillId> <!-- Blow -->
-				<replacementSkillId>87316</replacementSkillId> <!-- Transcendent Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87801</existingSkillId> <!-- Sacral Strike -->
-				<replacementSkillId>87831</replacementSkillId> <!-- Transcendent Sacral Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87701</existingSkillId> <!-- Fire Sphere -->
-				<replacementSkillId>87776</replacementSkillId> <!-- Transcendent Fire Sphere -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87702</existingSkillId> <!-- Ice Sphere -->
-				<replacementSkillId>87777</replacementSkillId> <!-- Transcendent Ice Sphere -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87951</existingSkillId> <!-- Noblesse Sacral Strike -->
-				<replacementSkillId>87831</replacementSkillId> <!-- Transcendent Sacral Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87954</existingSkillId> <!-- Noblesse Purify -->
-				<replacementSkillId>87834</replacementSkillId> <!-- Transcendent Purify -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>45281</existingSkillId> <!-- Trophy Thief -->
@@ -5723,239 +5686,12 @@
 				<replacementSkillId>45289</replacementSkillId> <!-- Transcendent Flame Bloody Strike -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45438</existingSkillId> <!-- Not used - Shining Beam -->
-				<replacementSkillId>45527</replacementSkillId> <!-- Transcendent Shining Beam -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45444</existingSkillId> <!-- Sea Beam -->
-				<replacementSkillId>45528</replacementSkillId> <!-- Transcendent Sea Beam -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45445</existingSkillId> <!-- Dark Beam -->
-				<replacementSkillId>45529</replacementSkillId> <!-- Transcendent Dark Beam -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47341</existingSkillId> <!-- Dark Blow -->
-				<replacementSkillId>45563</replacementSkillId> <!-- Transcendent Dark Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87011</existingSkillId> <!-- Essential Divine Beam -->
-				<replacementSkillId>45564</replacementSkillId> <!-- Transcendent Essential Divine Beam -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47222</existingSkillId> <!-- Not used - Hero's Attack -->
-				<replacementSkillId>47239</replacementSkillId> <!-- Not used - Transcendent Hero's Attack -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47471</existingSkillId> <!-- Demolition Formula -->
-				<replacementSkillId>47481</replacementSkillId> <!-- Transcendent Demolition Formula -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47525</existingSkillId> <!-- Frost Wipeout -->
-				<replacementSkillId>47517</replacementSkillId> <!-- Transcendent Frost Wipeout -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47531</existingSkillId> <!-- Lightning Wipeout -->
-				<replacementSkillId>47518</replacementSkillId> <!-- Transcendent Lightning Wipeout -->
-			</effect>
-			<effect name="BlockAbnormalSlot">
-				<slot>TRANSFORM</slot>
-			</effect>
-			<effect name="AdditionalPotionHp">
-				<amount>50</amount>
-				<mode>DIFF</mode>
-			</effect>
-			<effect name="MpVampiricAttack">
-				<amount>3</amount>
-				<chance>50</chance>
-			</effect>
-		</effects>
-	</skill>
-	<skill id="45198" toLevel="2" name="Grand Master's Transcendent Blessing">
-		<!-- Level 1: The Grand Master's power has pushed you beyond the limits of your class. HP Recovery Potions' Effect +50. With a certain chance, absorbs 3% of inflicted damage as MP. Applies to your guardian as well. Note!. You cannot consume Light Souls and Shadow Souls. -->
-		<!-- Level 2: The Grand Master's power has pushed you beyond the limits of your class. Applies to your guardian as well. Note!. You cannot consume Light Souls and Shadow Souls. -->
-		<icon>icon.skill_kamael_shadowside</icon>
-		<operateType>A2</operateType>
-		<targetType>TARGET</targetType>
-		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>600</abnormalTime>
-		<abnormalType>KAMAEL_TRANSFORM</abnormalType>
-		<abnormalVisualEffect>KAMAEL_BLACK_TRANSFORM;LONG_RAPIER_BLACK_AVE;BLACK_STANCE_AVE</abnormalVisualEffect>
-		<affectScope>SINGLE</affectScope>
-		<effectPoint>0</effectPoint>
-		<isMagic>4</isMagic>
-		<magicLevel>
-			<value level="1">20</value>
-			<value level="2">60</value>
-		</magicLevel>
-		<effects>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>3</existingSkillId> <!-- Power Strike -->
-				<replacementSkillId>45199</replacementSkillId> <!-- Not used - Transcendent Power Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>16</existingSkillId> <!-- Mortal Blow -->
-				<replacementSkillId>45200</replacementSkillId> <!-- Not used - Transcendent Mortal Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>56</existingSkillId> <!-- Power Shot -->
-				<replacementSkillId>45201</replacementSkillId> <!-- Not used - Transcendent Power Shot -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>29</existingSkillId> <!-- Iron Punch -->
-				<replacementSkillId>45202</replacementSkillId> <!-- Transcendent Iron Punch -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>261</existingSkillId> <!-- Slashing Blade -->
-				<replacementSkillId>45204</replacementSkillId> <!-- Transcendent Slashing Blade -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>19</existingSkillId> <!-- Double Shot -->
-				<replacementSkillId>45205</replacementSkillId> <!-- Transcendent Double Shot -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>190</existingSkillId> <!-- Fatal Strike -->
-				<replacementSkillId>45206</replacementSkillId> <!-- Transcendent Fatal Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>263</existingSkillId> <!-- Deadly Blow -->
-				<replacementSkillId>45207</replacementSkillId> <!-- Transcendent Deadly Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>280</existingSkillId> <!-- Burning Fist -->
-				<replacementSkillId>45208</replacementSkillId> <!-- Transcendent Burning Fist -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>284</existingSkillId> <!-- Hurricane Assault -->
-				<replacementSkillId>45209</replacementSkillId> <!-- Transcendent Hurricane Assault -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>343</existingSkillId> <!-- Lethal Shot -->
-				<replacementSkillId>45210</replacementSkillId> <!-- Transcendent Lethal Shot -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>344</existingSkillId> <!-- Lethal Blow -->
-				<replacementSkillId>45211</replacementSkillId> <!-- Transcendent Lethal Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>400</existingSkillId> <!-- Aqua Strike -->
-				<replacementSkillId>45212</replacementSkillId> <!-- Transcendent Aqua Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>401</existingSkillId> <!-- Abyss Strike -->
-				<replacementSkillId>45213</replacementSkillId> <!-- Transcendent Abyss Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>984</existingSkillId> <!-- Shield Strike -->
-				<replacementSkillId>45215</replacementSkillId> <!-- Transcendent Shield Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1632</existingSkillId> <!-- Deadly Strike -->
-				<replacementSkillId>45216</replacementSkillId> <!-- Transcendent Deadly Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45187</existingSkillId> <!-- Guard Crush -->
-				<replacementSkillId>45217</replacementSkillId> <!-- Transcendent Guard Crush -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1230</existingSkillId> <!-- Prominence -->
-				<replacementSkillId>45218</replacementSkillId> <!-- Transcendent Prominence -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1235</existingSkillId> <!-- Hydro Blast -->
-				<replacementSkillId>45219</replacementSkillId> <!-- Transcendent Hydro Blast -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1239</existingSkillId> <!-- Hurricane -->
-				<replacementSkillId>45220</replacementSkillId> <!-- Transcendent Hurricane -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1220</existingSkillId> <!-- Blaze -->
-				<replacementSkillId>45221</replacementSkillId> <!-- Transcendent Blaze -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1175</existingSkillId> <!-- Aqua Swirl -->
-				<replacementSkillId>45222</replacementSkillId> <!-- Transcendent Aqua Swirl -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1178</existingSkillId> <!-- Twister -->
-				<replacementSkillId>45223</replacementSkillId> <!-- Transcendent Twister -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1028</existingSkillId> <!-- Might of Heaven -->
-				<replacementSkillId>45224</replacementSkillId> <!-- Transcendent Might of Heaven -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1245</existingSkillId> <!-- Not used - Steal Essence -->
-				<replacementSkillId>45225</replacementSkillId> <!-- Not used - Transcendent Steal Essence -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45155</existingSkillId> <!-- Soul Impulse -->
-				<replacementSkillId>45227</replacementSkillId> <!-- Transcendent Soul Impulse -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45161</existingSkillId> <!-- Soul Piercing -->
-				<replacementSkillId>45228</replacementSkillId> <!-- Transcendent Soul Piercing -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45163</existingSkillId> <!-- Soul Spark -->
-				<replacementSkillId>45229</replacementSkillId> <!-- Transcendent Soul Spark -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45168</existingSkillId> <!-- Twin Shot -->
-				<replacementSkillId>45230</replacementSkillId> <!-- Transcendent Twin Shot -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1148</existingSkillId> <!-- Death Spike -->
-				<replacementSkillId>45231</replacementSkillId> <!-- Transcendent Death Spike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1031</existingSkillId> <!-- Divine Strike -->
-				<replacementSkillId>45261</replacementSkillId> <!-- Transcendent Divine Strike -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45241</existingSkillId> <!-- Divine Beam -->
-				<replacementSkillId>45262</replacementSkillId> <!-- Transcendent Divine Beam -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>1090</existingSkillId> <!-- Not used - Life Drain -->
-				<replacementSkillId>45265</replacementSkillId> <!-- Not used - Transcendent Life Drain -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>777</existingSkillId> <!-- Demolition Impact -->
-				<replacementSkillId>45266</replacementSkillId> <!-- Transcendent Demolition Impact -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45249</existingSkillId> <!-- Earth Tremor -->
-				<replacementSkillId>45267</replacementSkillId> <!-- Transcendent Earth Tremor -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>348</existingSkillId> <!-- Spoil Crush -->
-				<replacementSkillId>45268</replacementSkillId> <!-- Transcendent Spoil Crush -->
+				<existingSkillId>45301</existingSkillId> <!-- Punishment -->
+				<replacementSkillId>47470</replacementSkillId> <!-- Transcendent Punishment -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>45303</existingSkillId> <!-- Wipeout -->
 				<replacementSkillId>45360</replacementSkillId> <!-- Transcendent Flame Wipeout -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>36</existingSkillId> <!-- Vortex -->
-				<replacementSkillId>45386</replacementSkillId> <!-- Transcendent Vortex -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45402</existingSkillId> <!-- Frantic Pace -->
-				<replacementSkillId>45397</replacementSkillId> <!-- Transcendent Frantic Pace -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47011</existingSkillId> <!-- Freezing Wound -->
-				<replacementSkillId>47015</replacementSkillId> <!-- Transcendent Freezing Wound -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87301</existingSkillId> <!-- Blow -->
-				<replacementSkillId>87316</replacementSkillId> <!-- Transcendent Blow -->
-			</effect>
-			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>47279</existingSkillId> <!-- Knight's Assault -->
-				<replacementSkillId>47434</replacementSkillId> <!-- Transcendent Knight's Assault -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>45377</existingSkillId> <!-- Ethereal Strike -->
@@ -5978,8 +5714,112 @@
 				<replacementSkillId>47439</replacementSkillId> <!-- Transcendent Void Explosion -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>45301</existingSkillId> <!-- Punishment -->
-				<replacementSkillId>47470</replacementSkillId> <!-- Transcendent Punishment -->
+				<existingSkillId>45402</existingSkillId> <!-- Frantic Pace -->
+				<replacementSkillId>89060</replacementSkillId> <!-- Transcendent Rapid Frantic Pace -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45402</existingSkillId> <!-- Frantic Pace -->
+				<replacementSkillId>89059</replacementSkillId> <!-- Transcendent Rapid Frantic Pace -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45424</existingSkillId> <!-- Burning Assault -->
+				<replacementSkillId>88121</replacementSkillId> <!-- Transcendent Burning Assault -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47002</existingSkillId> <!-- Dual Blow -->
+				<replacementSkillId>47095</replacementSkillId> <!-- Transcendent Triple Blow -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47005</existingSkillId> <!-- Triple Blow -->
+				<replacementSkillId>47095</replacementSkillId> <!-- Transcendent Triple Blow -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47011</existingSkillId> <!-- Freezing Wound -->
+				<replacementSkillId>47015</replacementSkillId> <!-- Transcendent Freezing Wound -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47279</existingSkillId> <!-- Knight's Assault -->
+				<replacementSkillId>47434</replacementSkillId> <!-- Transcendent Knight's Assault -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47341</existingSkillId> <!-- Dark Blow -->
+				<replacementSkillId>45563</replacementSkillId> <!-- Transcendent Dark Blow -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47382</existingSkillId> <!-- Legendary Lethal Shot -->
+				<replacementSkillId>45210</replacementSkillId> <!-- Transcendent Lethal Shot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47386</existingSkillId> <!-- Legendary Lethal Shot -->
+				<replacementSkillId>45210</replacementSkillId> <!-- Transcendent Lethal Shot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47390</existingSkillId> <!-- Legendary Lethal Shot -->
+				<replacementSkillId>45210</replacementSkillId> <!-- Transcendent Lethal Shot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47471</existingSkillId> <!-- Demolition Formula -->
+				<replacementSkillId>47481</replacementSkillId> <!-- Transcendent Demolition Formula -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47515</existingSkillId> <!-- Wipeout -->
+				<replacementSkillId>47517</replacementSkillId> <!-- Transcendent Frost Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47516</existingSkillId> <!-- Wipeout -->
+				<replacementSkillId>47518</replacementSkillId> <!-- Transcendent Lightning Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47519</existingSkillId> <!-- Flame Wipeout -->
+				<replacementSkillId>45360</replacementSkillId> <!-- Transcendent Flame Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47520</existingSkillId> <!-- Flame Wipeout -->
+				<replacementSkillId>45360</replacementSkillId> <!-- Transcendent Flame Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47521</existingSkillId> <!-- Flame Wipeout -->
+				<replacementSkillId>45360</replacementSkillId> <!-- Transcendent Flame Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47523</existingSkillId> <!-- Flame Wipeout -->
+				<replacementSkillId>45360</replacementSkillId> <!-- Transcendent Flame Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47525</existingSkillId> <!-- Frost Wipeout -->
+				<replacementSkillId>47517</replacementSkillId> <!-- Transcendent Frost Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47526</existingSkillId> <!-- Frost Wipeout -->
+				<replacementSkillId>47517</replacementSkillId> <!-- Transcendent Frost Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47527</existingSkillId> <!-- Frost Wipeout -->
+				<replacementSkillId>47517</replacementSkillId> <!-- Transcendent Frost Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47529</existingSkillId> <!-- Frost Wipeout -->
+				<replacementSkillId>47517</replacementSkillId> <!-- Transcendent Frost Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47531</existingSkillId> <!-- Lightning Wipeout -->
+				<replacementSkillId>47518</replacementSkillId> <!-- Transcendent Lightning Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47532</existingSkillId> <!-- Lightning Wipeout -->
+				<replacementSkillId>47518</replacementSkillId> <!-- Transcendent Lightning Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47533</existingSkillId> <!-- Lightning Wipeout -->
+				<replacementSkillId>47518</replacementSkillId> <!-- Transcendent Lightning Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47535</existingSkillId> <!-- Lightning Wipeout -->
+				<replacementSkillId>47518</replacementSkillId> <!-- Transcendent Lightning Wipeout -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47602</existingSkillId> <!-- Triple Shot -->
+				<replacementSkillId>88090</replacementSkillId> <!-- Transcendent Triple Shot -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>47801</existingSkillId> <!-- Piercing -->
@@ -5998,20 +5838,76 @@
 				<replacementSkillId>47893</replacementSkillId> <!-- Transcendent Spectral Scratch -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>921</existingSkillId> <!-- Spike Thrust -->
-				<replacementSkillId>47998</replacementSkillId> <!-- Transcendent Spike Thrust -->
+				<existingSkillId>47930</existingSkillId> <!-- Blade Punishment -->
+				<replacementSkillId>88693</replacementSkillId> <!-- Transcendent Blade Punishment -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47931</existingSkillId> <!-- Blade Punishment: Slash -->
+				<replacementSkillId>88693</replacementSkillId> <!-- Transcendent Blade Punishment -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49002</existingSkillId> <!-- Magic Missile -->
+				<replacementSkillId>1049002</replacementSkillId> <!-- Transcendent Magic Missile -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49012</existingSkillId> <!-- Breaking Blaster -->
+				<replacementSkillId>1049012</replacementSkillId> <!-- Transcendent Breaking Blaster -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49022</existingSkillId> <!-- Dire Claw -->
+				<replacementSkillId>1049022</replacementSkillId> <!-- Transcendent Dire Claw -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49032</existingSkillId> <!-- Horn Thrust -->
+				<replacementSkillId>1049032</replacementSkillId> <!-- Transcendent Horn Thrust -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49042</existingSkillId> <!-- Arrow Feather -->
+				<replacementSkillId>1049042</replacementSkillId> <!-- Transcendent Arrow Feather -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49052</existingSkillId> <!-- Crippling Bite -->
+				<replacementSkillId>1049052</replacementSkillId> <!-- Transcendent Crippling Bite -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49063</existingSkillId> <!-- Fox Fire -->
+				<replacementSkillId>1049063</replacementSkillId> <!-- Transcendent Fox Fire -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49075</existingSkillId> <!-- Spear Howl -->
+				<replacementSkillId>1049075</replacementSkillId> <!-- Transcendent Spear Howl -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49082</existingSkillId> <!-- Mace Attack -->
+				<replacementSkillId>1049082</replacementSkillId> <!-- Transcendent Mace Attack -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49168</existingSkillId> <!-- Whip Crack -->
+				<replacementSkillId>1049168</replacementSkillId> <!-- Transcendent Whip Crack -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>87006</existingSkillId> <!-- Fatal Crush -->
 				<replacementSkillId>87018</replacementSkillId> <!-- Transcendent Fatal Crush -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87801</existingSkillId> <!-- Sacral Strike -->
-				<replacementSkillId>87831</replacementSkillId> <!-- Transcendent Sacral Strike -->
+				<existingSkillId>87009</existingSkillId> <!-- Essential Fatal Crush -->
+				<replacementSkillId>87018</replacementSkillId> <!-- Transcendent Fatal Crush -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87804</existingSkillId> <!-- Purify -->
-				<replacementSkillId>87834</replacementSkillId> <!-- Transcendent Purify -->
+				<existingSkillId>87059</existingSkillId> <!-- Mystic Explosion: Relict -->
+				<replacementSkillId>87060</replacementSkillId> <!-- Transcendent Mystic Explosion: Relict -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>87301</existingSkillId> <!-- Blow -->
+				<replacementSkillId>87316</replacementSkillId> <!-- Transcendent Blow -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>87310</existingSkillId> <!-- Enhanced Blow -->
+				<replacementSkillId>87316</replacementSkillId> <!-- Transcendent Blow -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>87319</existingSkillId> <!-- Relentless Attack -->
+				<replacementSkillId>88087</replacementSkillId> <!-- Transcendent Relentless Attack -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>87701</existingSkillId> <!-- Fire Sphere -->
@@ -6022,13 +5918,92 @@
 				<replacementSkillId>87777</replacementSkillId> <!-- Transcendent Ice Sphere -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
-				<existingSkillId>87951</existingSkillId> <!-- Noblesse Sacral Strike -->
+				<existingSkillId>87711</existingSkillId> <!-- Flaming Fire Sphere -->
+				<replacementSkillId>87776</replacementSkillId> <!-- Transcendent Fire Sphere -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>87712</existingSkillId> <!-- Frosty Ice Sphere -->
+				<replacementSkillId>87777</replacementSkillId> <!-- Transcendent Ice Sphere -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>87801</existingSkillId> <!-- Sacral Strike -->
 				<replacementSkillId>87831</replacementSkillId> <!-- Transcendent Sacral Strike -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>87804</existingSkillId> <!-- Purify -->
+				<replacementSkillId>87834</replacementSkillId> <!-- Transcendent Purify -->
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>87954</existingSkillId> <!-- Noblesse Purify -->
 				<replacementSkillId>87834</replacementSkillId> <!-- Transcendent Purify -->
 			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88009</existingSkillId> <!-- Templar's Assault -->
+				<replacementSkillId>88051</replacementSkillId> <!-- Transcendent Templar's Assault -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88010</existingSkillId> <!-- Templar's Assault -->
+				<replacementSkillId>88052</replacementSkillId> <!-- Transcendent Templar's Assault -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88201</existingSkillId> <!-- Elemental Strike -->
+				<replacementSkillId>88261</replacementSkillId> <!-- Transcendent Elemental Strike -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88211</existingSkillId> <!-- Elemental Strike -->
+				<replacementSkillId>88261</replacementSkillId> <!-- Transcendent Elemental Strike -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88279</existingSkillId> <!-- Elemental Discharge -->
+				<replacementSkillId>88264</replacementSkillId> <!-- Transcendent Elemental Discharge -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88550</existingSkillId> <!-- Rose Attack -->
+				<replacementSkillId>88613</replacementSkillId> <!-- Transcendent Bleeding Rose Attack -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88553</existingSkillId> <!-- Bleeding Rose Attack -->
+				<replacementSkillId>88613</replacementSkillId> <!-- Transcendent Bleeding Rose Attack -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88653</existingSkillId> <!-- Greater Wind Shot -->
+				<replacementSkillId>88667</replacementSkillId> <!-- Transcendent Greater Wind Shot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88682</existingSkillId> <!-- Inferno Strike -->
+				<replacementSkillId>88362</replacementSkillId> <!-- Transcendent Inferno Strike -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>89101</existingSkillId> <!-- Single Flash -->
+				<replacementSkillId>89124</replacementSkillId> <!-- Transcendent Double Flash -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>89102</existingSkillId> <!-- Double Flash -->
+				<replacementSkillId>89124</replacementSkillId> <!-- Transcendent Double Flash -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>89221</existingSkillId> <!-- Thunder Explosion: Mastery -->
+				<replacementSkillId>89224</replacementSkillId> <!-- Transcendent Thunder Explosion: Mastery -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>89222</existingSkillId> <!-- Void Explosion: Mastery -->
+				<replacementSkillId>89225</replacementSkillId> <!-- Transcendent Void Explosion: Mastery -->
+			</effect>
+		</effects>
+	</skill>
+	<skill id="45198" toLevel="2" name="Grand Master's Transcendent Blessing">
+		<!-- Level 1: The Grand Master's power has pushed you beyond the limits of your class. HP Recovery Potions' Effect +50. With a certain chance, absorbs 3% of inflicted damage as MP. Applies to your guardian as well. Note!. You cannot consume Light Souls and Shadow Souls. -->
+		<!-- Level 2: The Grand Master's power has pushed you beyond the limits of your class. Applies to your guardian as well. Note!. You cannot consume Light Souls and Shadow Souls. -->
+		<icon>icon.skill_kamael_shadowside</icon>
+		<operateType>A2</operateType>
+		<isMagic>4</isMagic>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>960</abnormalTime>
+		<abnormalType>KAMAEL_TRANSFORM</abnormalType>
+		<abnormalVisualEffect>KAMAEL_BLACK_TRANSFORM;LONG_RAPIER_BLACK_AVE;BLACK_STANCE_AVE</abnormalVisualEffect>
+		<targetType>TARGET</targetType>
+		<affectScope>SINGLE</affectScope>
+		<effects>
 			<effect name="BlockAbnormalSlot">
 				<slot>TRANSFORM</slot>
 			</effect>
@@ -6039,6 +6014,82 @@
 			<effect name="MpVampiricAttack">
 				<amount>3</amount>
 				<chance>50</chance>
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>477</existingSkillId> <!-- Soul Smash -->
+				<replacementSkillId>88091</replacementSkillId> <!-- Transcendent Soul Smash -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45155</existingSkillId> <!-- Soul Impulse -->
+				<replacementSkillId>45227</replacementSkillId> <!-- Transcendent Soul Impulse -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45164</existingSkillId> <!-- Ultimate Soul Spark -->
+				<replacementSkillId>45229</replacementSkillId> <!-- Transcendent Soul Spark -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45168</existingSkillId> <!-- Twin Shot -->
+				<replacementSkillId>45230</replacementSkillId> <!-- Transcendent Twin Shot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45170</existingSkillId> <!-- Multishot -->
+				<replacementSkillId>88092</replacementSkillId> <!-- Transcendent Multishot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45366</existingSkillId> <!-- Amazing Soul Smash -->
+				<replacementSkillId>88091</replacementSkillId> <!-- Transcendent Soul Smash -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47394</existingSkillId> <!-- Legendary Twin Shot -->
+				<replacementSkillId>45230</replacementSkillId> <!-- Transcendent Twin Shot -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47738</existingSkillId> <!-- Thunder Soul Spark -->
+				<replacementSkillId>45229</replacementSkillId> <!-- Transcendent Soul Spark -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47739</existingSkillId> <!-- Ultimate Thunder Soul Spark -->
+				<replacementSkillId>45229</replacementSkillId> <!-- Transcendent Soul Spark -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49002</existingSkillId> <!-- Magic Missile -->
+				<replacementSkillId>1049002</replacementSkillId> <!-- Transcendent Magic Missile -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49012</existingSkillId> <!-- Breaking Blaster -->
+				<replacementSkillId>1049012</replacementSkillId> <!-- Transcendent Breaking Blaster -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49022</existingSkillId> <!-- Dire Claw -->
+				<replacementSkillId>1049022</replacementSkillId> <!-- Transcendent Dire Claw -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49032</existingSkillId> <!-- Horn Thrust -->
+				<replacementSkillId>1049032</replacementSkillId> <!-- Transcendent Horn Thrust -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49042</existingSkillId> <!-- Arrow Feather -->
+				<replacementSkillId>1049042</replacementSkillId> <!-- Transcendent Arrow Feather -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49052</existingSkillId> <!-- Crippling Bite -->
+				<replacementSkillId>1049052</replacementSkillId> <!-- Transcendent Crippling Bite -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49063</existingSkillId> <!-- Fox Fire -->
+				<replacementSkillId>1049063</replacementSkillId> <!-- Transcendent Fox Fire -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49075</existingSkillId> <!-- Spear Howl -->
+				<replacementSkillId>1049075</replacementSkillId> <!-- Transcendent Spear Howl -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49082</existingSkillId> <!-- Mace Attack -->
+				<replacementSkillId>1049082</replacementSkillId> <!-- Transcendent Mace Attack -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>49168</existingSkillId> <!-- Whip Crack -->
+				<replacementSkillId>1049168</replacementSkillId> <!-- Transcendent Whip Crack -->
 			</effect>
 		</effects>
 	</skill>

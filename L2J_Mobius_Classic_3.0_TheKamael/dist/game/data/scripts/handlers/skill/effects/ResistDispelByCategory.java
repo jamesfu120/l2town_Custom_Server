@@ -24,6 +24,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for resisting dispel effects based on a specific category.<br>
+ * It allows {@code Creature} objects to ignore certain types of dispels defined by {@code DispelSlotType}.<br>
+ * It works by checking if an effect belongs to a restricted category before applying it.
  * @author Sdw
  */
 public class ResistDispelByCategory extends AbstractEffect
@@ -31,12 +34,23 @@ public class ResistDispelByCategory extends AbstractEffect
 	private final DispelSlotType _slot;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code ResistDispelByCategory} effect.<br>
+	 * This constructor initializes the dispel amount and slot type from a set of parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ResistDispelByCategory(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 		_slot = params.getEnum("slot", DispelSlotType.class, DispelSlotType.BUFF);
 	}
 	
+	/**
+	 * Applies a multiplier to the target's resistance based on the effect amount.<br>
+	 * This method updates the stats of the {@code effected} creature.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

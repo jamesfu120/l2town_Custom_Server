@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.data.xml.RecipeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeItemMakeInfo;
 
+/**
+ * This packet is sent by the client to request information about crafting a specific recipe.<br>
+ * It allows the server to process and return the necessary details for item creation.
+ */
 public class RequestRecipeItemMakeInfo extends ClientPacket
 {
 	private int _id;

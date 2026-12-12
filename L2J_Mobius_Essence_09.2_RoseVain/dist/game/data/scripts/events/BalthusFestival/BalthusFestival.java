@@ -31,6 +31,7 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.managers.events.BalthusEventManager;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
@@ -44,6 +45,8 @@ import org.l2jmobius.gameserver.network.serverpackets.balthusevent.ExBalthusEven
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle for the {@code BalthusFestival} event.<br>
+ * This class handles event data loading from XML and processes various game mechanics during the festival.
  * @author Index
  */
 public class BalthusFestival extends LongTimeEvent implements IXmlReader
@@ -54,6 +57,10 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 	// Misc
 	private static final SchedulingPattern CRON_PATTERN = new SchedulingPattern("30 6 * * *");
 	
+	/**
+	 * Initializes a new instance of the {@code BalthusFestival} class.<br>
+	 * This constructor sets up the initial NPC IDs and triggers the data loading process.
+	 */
 	public BalthusFestival()
 	{
 		addStartNpc(SIBI);
@@ -62,12 +69,23 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		load();
 	}
 	
+	/**
+	 * Loads the festival reward data from the configuration file.<br>
+	 * This method initializes the necessary rewards for the {@code BalthusFestival}.
+	 */
 	@Override
 	public synchronized void load()
 	{
 		parseDatapackFile("data/scripts/events/BalthusFestival/rewards.xml");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to configure event settings.<br>
+	 * This method reads rewards and global configurations from an XML file.<br>
+	 * It populates the {@code BalthusEventManager} with data from the {@code list} nodes.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source of the configuration document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -110,6 +128,15 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		manager.init();
 	}
 	
+	/**
+	 * Handles specific logic for Balthus Festival events.<br>
+	 * Checks if the event is active before processing any actions.<br>
+	 * Manages rewards, item exchanges, and player notifications based on the event name.
+	 * @param event The unique identifier or name of the event being triggered.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance interacting with the event.
+	 * @return A string representing the HTML content to display, or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -147,12 +174,13 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 					return "34262-3.htm";
 				}
 				
-				if ((manager.getDailySupplyFeeItem() != null) && (player.getInventory().getInventoryItemCount(manager.getDailySupplyFeeItem().getId(), -1) < manager.getDailySupplyFeeItem().getCount()))
+				final ItemHolder dailySupplyFeeItem = manager.getDailySupplyFeeItem();
+				if ((dailySupplyFeeItem != null) && (player.getInventory().getInventoryItemCount(dailySupplyFeeItem.getId(), -1) < dailySupplyFeeItem.getCount()))
 				{
 					return "34262-2.htm";
 				}
 				
-				if ((manager.getDailySupplyFeeItem() != null) && !player.destroyItem(ItemProcessType.FEE, player.getInventory().getItemByItemId(manager.getDailySupplyFeeItem().getId()).getObjectId(), manager.getDailySupplyFeeItem().getCount(), npc, true))
+				if ((dailySupplyFeeItem != null) && !player.destroyItem(ItemProcessType.FEE, player.getInventory().getItemByItemId(dailySupplyFeeItem.getId()).getObjectId(), dailySupplyFeeItem.getCount(), npc, true))
 				{
 					return "34262-2.htm";
 				}
@@ -163,9 +191,16 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It sends a specific HTML message to the player based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Returns {@code null} after sending the packet.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -173,6 +208,12 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Handles logic when a player logs into the game.<br>
+	 * This method checks if the event is active and updates player buffs.<br>
+	 * It also registers the player in the {@code BalthusEventManager}.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -191,6 +232,11 @@ public class BalthusFestival extends LongTimeEvent implements IXmlReader
 		player.sendPacket(new ExBalthusEvent(player));
 	}
 	
+	/**
+	 * This is the entry point for the {@code BalthusFestival} class.<br>
+	 * It initializes a new instance of the festival manager.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BalthusFestival();

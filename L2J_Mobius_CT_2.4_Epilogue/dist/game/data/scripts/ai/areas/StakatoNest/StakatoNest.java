@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Stakato Nest AI.
+ * Defines the artificial intelligence behavior for the {@code StakatoNest} area.<br>
+ * This class handles the logic for NPCs and monsters within this specific zone.
  * @author Gnacik, Mobius
  */
 public class StakatoNest extends Script
@@ -96,6 +97,10 @@ public class StakatoNest extends Script
 	// Subordinate skill
 	private static final SkillHolder DEVOUR_SUBORDINATE = new SkillHolder(4484, 1);
 	
+	/**
+	 * Private constructor for the {@code StakatoNest} class.<br>
+	 * This constructor initializes the script with specific attack and skill IDs.
+	 */
 	private StakatoNest()
 	{
 		addAttackId(STAKATO_LEADER);
@@ -103,12 +108,20 @@ public class StakatoNest extends Script
 		addKillId(STAKATO_NURSE, STAKATO_BABY, STAKATO_MALE, STAKATO_FEMALE, STAKATO_CHIEF);
 	}
 	
+	/**
+	 * Handles specific events for the {@code StakatoNest} script.<br>
+	 * This method manages NPC transformations based on triggered events.<br>
+	 * It checks if the {@code Npc} is alive and not {@code null}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc == null) || (player == null) || npc.isDead())
 		{
-			return null;
+			return;
 		}
 		
 		int npcId = 0;
@@ -133,10 +146,17 @@ public class StakatoNest extends Script
 			addAttackDesire(spawned, player);
 			npc.deleteMe();
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method checks if the {@code Npc} should perform a cannibalistic action.<br>
+	 * It may cause the {@code Npc} to abort its current action to devour a nearby minion.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param attacker The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -160,6 +180,13 @@ public class StakatoNest extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed.<br>
+	 * This method executes specific rewards or spawns based on the type of {@code Npc} defeated.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -184,7 +211,7 @@ public class StakatoNest extends Script
 				final Monster monster = npc.asMonster().getLeader();
 				if ((monster != null) && !monster.isDead())
 				{
-					startQuestTimer("nurse_change", 5000, monster, killer);
+					startScriptTimer("nurse_change", 5000, monster, killer);
 				}
 				break;
 			}
@@ -207,7 +234,7 @@ public class StakatoNest extends Script
 				final Monster monster = npc.asMonster().getLeader();
 				if ((monster != null) && !monster.isDead())
 				{
-					startQuestTimer("male_change", 5000, monster, killer);
+					startScriptTimer("male_change", 5000, monster, killer);
 				}
 				break;
 			}
@@ -230,6 +257,15 @@ public class StakatoNest extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a skill being used.<br>
+	 * This method checks if the {@code Skill} is the growth accelerator and triggers a specific spawn.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used by the player.
+	 * @param targets A list of {@code WorldObject} objects targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill was cast by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -241,6 +277,13 @@ public class StakatoNest extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the given {@code Npc} has any active minions.<br>
+	 * It returns the first living minion found in the list.<br>
+	 * If no minions are spawned or all are dead, it returns {@code null}.
+	 * @param npc The {@code Npc} to check for minions.
+	 * @return The first active {@code Monster} minion, or {@code null} if none exist.
+	 */
 	private static Monster checkMinion(Npc npc)
 	{
 		final Monster monster = npc.asMonster();
@@ -262,11 +305,22 @@ public class StakatoNest extends Script
 		return null;
 	}
 	
+	/**
+	 * Rewards the {@code Player} with a cocoon item from an {@code Npc}.<br>
+	 * The reward is determined by a random chance.
+	 * @param player The {@code Player} receiving the item.
+	 * @param npc The {@code Npc} providing the reward.
+	 */
 	private void giveCocoon(Player player, Npc npc)
 	{
 		player.addItem(ItemProcessType.REWARD, ((getRandom(100) > 80) ? LARGE_COCOON : SMALL_COCOON), 1, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code StakatoNest} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new StakatoNest();

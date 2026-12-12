@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a target creature is currently affected by a specific skill.<br>
+ * This condition validates the presence of a {@code BuffInfo} associated with a {@code Skill}.
  * @author Mobius
  */
 public class OpAffectedBySkillSkillCondition implements ISkillCondition
@@ -35,12 +37,25 @@ public class OpAffectedBySkillSkillCondition implements ISkillCondition
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new condition to check if an entity is affected by a specific skill.<br>
+	 * This constructor extracts the required skill data from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the {@code skillId} and {@code skillLevel}.
+	 */
 	public OpAffectedBySkillSkillCondition(StatSet params)
 	{
 		_skillId = params.getInt("skillId", -1);
 		_skillLevel = params.getInt("skillLevel", -1);
 	}
 	
+	/**
+	 * Checks if the {@code caster} is currently affected by a specific skill.<br>
+	 * It verifies if the skill exists and meets the required level.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object being targeted.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

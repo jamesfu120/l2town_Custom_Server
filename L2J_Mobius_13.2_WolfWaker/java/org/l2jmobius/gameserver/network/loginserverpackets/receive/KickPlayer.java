@@ -22,10 +22,20 @@ package org.l2jmobius.gameserver.network.loginserverpackets.receive;
 
 import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 
+/**
+ * Handles the packet received when a player is kicked from the server.<br>
+ * This class processes the request to disconnect a specific user.<br>
+ * It extends {@code SimpleReadablePacket} to handle incoming data.
+ */
 public class KickPlayer extends SimpleReadablePacket
 {
 	private final String _account;
 	
+	/**
+	 * This constructor initializes a new {@code KickPlayer} packet.<br>
+	 * It processes the decrypted data to extract the account information.
+	 * @param decrypt The raw byte array containing the encrypted packet data.
+	 */
 	public KickPlayer(byte[] decrypt)
 	{
 		super(decrypt);
@@ -34,6 +44,11 @@ public class KickPlayer extends SimpleReadablePacket
 		_account = readString();
 	}
 	
+	/**
+	 * Retrieves the account name from the packet.<br>
+	 * This method returns the unique identifier for the user.
+	 * @return The {@code String} representing the account name.
+	 */
 	public String getAccount()
 	{
 		return _account;

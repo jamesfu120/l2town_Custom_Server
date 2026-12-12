@@ -25,12 +25,18 @@ import org.l2jmobius.loginserver.enums.LoginFailReason;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * Format: d d: the failure reason
+ * This packet is sent to the client when a login attempt fails.<br>
+ * It contains a double value representing the error code and another for the specific failure reason.
  */
 public class LoginFail extends LoginServerPacket
 {
 	private final LoginFailReason _reason;
 	
+	/**
+	 * Creates a new {@code LoginFail} packet.<br>
+	 * This object stores the specific reason why a login attempt failed.
+	 * @param reason The {@code LoginFailReason} that explains the failure.
+	 */
 	public LoginFail(LoginFailReason reason)
 	{
 		_reason = reason;

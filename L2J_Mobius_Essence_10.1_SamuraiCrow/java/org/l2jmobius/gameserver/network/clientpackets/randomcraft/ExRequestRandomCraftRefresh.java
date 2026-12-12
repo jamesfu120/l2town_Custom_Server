@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.PlayerRandomCraft;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to refresh the random crafting interface.<br>
+ * This packet triggers a reload of the available items and options for the player.
  * @author Mode
  */
 public class ExRequestRandomCraftRefresh extends ClientPacket

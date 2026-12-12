@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Rogue (403)
+ */
 public class Q00403_PathOfTheRogue extends Quest
 {
 	// NPCs
@@ -88,12 +91,22 @@ public class Q00403_PathOfTheRogue extends Quest
 			}
 			case "30379-06.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.FIGHTER) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, BEZIQUE_LETTER, 1);
 				break;
 			}
 			case "30425-05.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, NETI_BOW, 1);
 				giveItems(player, NETI_DAGGER, 1);
@@ -136,7 +149,7 @@ public class Q00403_PathOfTheRogue extends Quest
 						{
 							htmltext = "30379-08.htm";
 							st.setCond(5, true);
-							takeItems(player, HORSESHOE_OF_LIGHT, 1);
+							takeItems(player, HORSESHOE_OF_LIGHT, -1);
 							giveItems(player, MOST_WANTED_LIST, 1);
 						}
 						else if (cond == 5)

@@ -85,6 +85,11 @@ public class Q00137_TempleChampionPart1 extends Quest
 		{
 			case "30070-02.htm":
 			{
+				if (!qs.isCreated() || !canStartQuest(player))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -109,7 +114,7 @@ public class Q00137_TempleChampionPart1 extends Quest
 			}
 			case "30070-16.html":
 			{
-				if (qs.isCond(3) && (hasQuestItems(player, EXECUTOR) && hasQuestItems(player, MISSIONARY)))
+				if (qs.isCond(3))
 				{
 					if (player.getLevel() >= MIN_LEVEL)
 					{

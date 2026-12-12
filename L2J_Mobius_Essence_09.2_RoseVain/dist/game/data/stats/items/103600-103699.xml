@@ -435,7 +435,7 @@
 		<set name="icon" val="icon.aka_manaf_cutter_1" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="144" />
@@ -455,7 +455,7 @@
 		<set name="icon" val="icon.aka_manaf_shaper_1" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="DAGGER" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="106" />
@@ -559,7 +559,7 @@
 		<set name="icon" val="icon.aka_manaf_onehand_blunt_1" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="172" />
@@ -579,7 +579,7 @@
 		<set name="icon" val="icon.aka_manaf_onehand_magic_blunt_1" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="172" />
@@ -658,6 +658,9 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50498" level="1" /> <!-- Aden's Pistols -->
+		</skills>
 	</item>
 	<item id="103649" name="Fafurion - Ancient Sword" additionalName="Not available" type="Weapon">
 		<!-- An original appearance-modifying item. -->
@@ -684,7 +687,7 @@
 		<set name="icon" val="icon.aka_manaf_onehane_magic_sword_1" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="RAPIER" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="144" />
@@ -856,6 +859,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40601" level="1" /> <!-- Orbis Temple's Time Stone -->
+		</skills>
 	</item>
 	<item id="103661" name="Orbis Temple's Time Stone" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Orbis Temple - World Hunting Zone -->
@@ -868,6 +874,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40602" level="1" /> <!-- Orbis Temple's Time Stone (Sealed) -->
+		</skills>
 	</item>
 	<item id="103662" name="Orbis Temple's Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Orbis Temple - World Hunting Zone -->
@@ -880,6 +889,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40603" level="1" /> <!-- Orbis Temple's Time Stone (Time-limited) (Sealed) -->
+		</skills>
 	</item>
 	<item id="103663" name="Master's Doll Summon Coupon (Common - Legendary) - 11-time (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to summon 11 dolls from <font color=DDDDDD>common</font> to <font color=F00FFF>legendary</font> grade. -->

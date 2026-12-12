@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Keen Claws (264)
+ */
 public class Q00264_KeenClaws extends Quest
 {
 	// Item
@@ -59,7 +62,7 @@ public class Q00264_KeenClaws extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30136-03.htm"))
+		if (event.equals("30136-03.htm") && st.isCreated() && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 		}

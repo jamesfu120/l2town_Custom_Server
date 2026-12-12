@@ -1,16 +1,16 @@
 /*
  * Copyright (c) 2013 L2jMobius
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be
  * included in all copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -25,9 +25,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Adapted from FirstTeam Interlude
+ * Under The Shadow Of The Ivory Tower (343)
+ * @author Mobius
  */
 public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 {
@@ -38,10 +40,10 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 	private static final int TRUMPIN = 30935;
 	private static final int[] MONSTERS =
 	{
-		20563,
-		20564,
-		20565,
-		20566
+		20563, // Manashen Gargoyle
+		20564, // Enchanted Monster Eye
+		20565, // Enchanted Stone Golem
+		20566, // Enchanted Iron Golem
 	};
 	
 	// Items
@@ -49,19 +51,31 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 	private static final int ECTOPLASM = 4365;
 	
 	// Misc
-	private static final int CHANCE = 50;
-	private static final int[] ALLOWED_CLASSES =
+	private static final int MIN_LEVEL = 40;
+	private static final int ORB_PRICE = 120;
+	private static final int MAX_GAMES = 25;
+	private static final int[] WIZARDS =
 	{
-		11,
-		12,
-		13,
-		14,
-		26,
-		27,
-		28,
-		39,
-		40,
-		41
+		10, // Mystic
+		11, // Wizard
+		12, // Sorcerer
+		13, // Necromancer
+		14, // Warlock
+		25, // Elven Mystic
+		26, // Elven Wizard
+		27, // Spellsinger
+		28, // Elemental Summoner
+		38, // Dark Mystic
+		39, // Dark Wizard
+		40, // Spellhowler
+		41, // Phantom Summoner
+		94, // Archmage
+		95, // Soultaker
+		96, // Arcana Lord
+		103, // Mystic Muse
+		104, // Elemental Master
+		110, // Storm Screamer
+		111, // Spectral Master
 	};
 	
 	public Q00343_UnderTheShadowOfTheIvoryTower()
@@ -76,299 +90,277 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		if ((st == null) || !isWizard(player))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		final int random1 = getRandom(3);
-		final int random2 = getRandom(2);
-		final int orbs = getQuestItemsCount(player, ORB);
+		String htmltext = event;
 		switch (event)
 		{
-			case "30834-03.htm":
+			case "30834-04.htm":
+			case "30834-04a.htm":
 			{
-				st.startQuest();
+				if (!st.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					htmltext = null;
+				}
 				break;
 			}
-			case "30834-08.htm":
+			case "accept":
 			{
-				if (orbs > 0)
+				if (!st.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					giveAdena(player, orbs * 125, true);
-					takeItems(player, ORB, -1);
+					return null;
+				}
+				
+				st.startQuest();
+				st.set("games", "0");
+				htmltext = "30834-05.htm";
+				break;
+			}
+			case "sell":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				final int orbs = getQuestItemsCount(player, ORB);
+				if (orbs < 1)
+				{
+					htmltext = "30834-08a.htm";
+					break;
+				}
+				
+				takeItems(player, ORB, -1);
+				giveAdena(player, orbs * ORB_PRICE, true);
+				htmltext = "30834-08.htm";
+				break;
+			}
+			case "quit":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				st.exitQuest(true, true);
+				htmltext = "30834-11.htm";
+				break;
+			}
+			case "give":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				if (!hasQuestItems(player, ECTOPLASM))
+				{
+					htmltext = "30835-02.htm";
+					break;
+				}
+				
+				takeItems(player, ECTOPLASM, 1);
+				giveIcarusReward(player);
+				htmltext = "30835-03.htm";
+				break;
+			}
+			case "play":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				if (st.getInt("games") >= MAX_GAMES)
+				{
+					htmltext = "30934-05.htm";
+				}
+				else if (getQuestItemsCount(player, ORB) < 10)
+				{
+					htmltext = "30934-06.htm";
 				}
 				else
 				{
-					htmltext = "30834-08.htm";
+					// Both sides bet ten orbs, the bet is kept until a hand is shown.
+					takeItems(player, ORB, 10);
+					st.set("hand", "3");
+					htmltext = "30934-07.htm";
 				}
+				break;
+			}
+			case "start":
+			{
+				if (!st.isStarted() || (st.getInt("hand") != 3))
+				{
+					return null;
+				}
+				
+				// Marsha gives her hand away now and then, every such round counts towards running her out of orbs.
+				final int chance = getRandom(100);
+				final int hint = getRandom(3);
+				final String suffix = String.valueOf((char) ('a' + hint));
+				if (chance < 20)
+				{
+					st.set("games", String.valueOf(st.getInt("games") + 4));
+					st.set("hand", String.valueOf(hint));
+					htmltext = "30934-08" + suffix + ".htm";
+				}
+				else if (chance < 50)
+				{
+					st.set("games", String.valueOf(st.getInt("games") + 4));
+					st.set("hand", String.valueOf(getRandomBoolean() ? hint : ((hint + 1) % 3)));
+					htmltext = "30934-09" + suffix + ".htm";
+				}
+				else
+				{
+					st.set("hand", String.valueOf(getRandom(3)));
+					htmltext = "30934-10.htm";
+				}
+				break;
+			}
+			case "scissors":
+			case "rock":
+			case "paper":
+			{
+				final int hand = st.getInt("hand");
+				if (!st.isStarted() || (hand > 2))
+				{
+					return null;
+				}
+				
+				// Marsha: 0 scissors, 1 rock, 2 paper. A tie returns the bet, a win pays both bets.
+				final int choice = "scissors".equals(event) ? 0 : ("rock".equals(event) ? 1 : 2);
+				final int page = 11 + choice;
+				if (hand == choice)
+				{
+					giveItems(player, ORB, 10);
+				}
+				else if (hand == ((choice + 2) % 3))
+				{
+					giveItems(player, ORB, 20);
+				}
+				
+				st.set("hand", "4");
+				htmltext = "30934-" + page + String.valueOf((char) ('a' + hand)) + ".htm";
+				break;
+			}
+			case "flip":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				if (getQuestItemsCount(player, ORB) < 10)
+				{
+					htmltext = "30935-03.htm";
+					break;
+				}
+				
+				st.set("coin", String.valueOf(getRandom(2)));
+				htmltext = "30935-04.htm";
+				break;
+			}
+			case "heads":
+			case "tails":
+			{
+				final int coin = st.getInt("coin");
+				if (!st.isStarted() || (coin > 1) || !st.isSet("coin"))
+				{
+					return null;
+				}
+				
+				if (getQuestItemsCount(player, ORB) < 10)
+				{
+					htmltext = "30935-03.htm";
+					break;
+				}
+				
+				// Heads is 0, tails is 1. Every call needs a new toss.
+				st.set("coin", "2");
+				final boolean heads = "heads".equals(event);
+				if (coin != (heads ? 0 : 1))
+				{
+					takeItems(player, ORB, 10);
+					st.set("streak", "0");
+					htmltext = heads ? "30935-06.htm" : "30935-07.htm";
+					break;
+				}
+				
+				final int streak = st.getInt("streak");
+				final String base = heads ? "30935-05" : "30935-08";
+				if (streak >= 4)
+				{
+					giveItems(player, ORB, 310);
+					st.set("streak", "0");
+					htmltext = base + "d.htm";
+				}
+				else
+				{
+					st.set("streak", String.valueOf(streak + 1));
+					htmltext = base + ((streak == 0) ? "" : String.valueOf((char) ('a' + (streak - 1)))) + ".htm";
+				}
+				break;
+			}
+			case "collect":
+			{
+				final int streak = st.getInt("streak");
+				if (!st.isStarted() || (streak < 1))
+				{
+					return null;
+				}
+				
+				final int[] prizes =
+				{
+					10,
+					30,
+					70,
+					150
+				};
+				giveItems(player, ORB, prizes[streak - 1]);
+				st.set("streak", "0");
+				st.set("coin", "2");
+				htmltext = "30935-09" + ((streak == 1) ? "" : String.valueOf((char) ('a' + (streak - 2)))) + ".htm";
+				break;
+			}
+			case "again":
+			{
+				if (!st.isStarted())
+				{
+					return null;
+				}
+				
+				st.set("streak", "0");
+				htmltext = "30935-10.htm";
 				break;
 			}
 			case "30834-09.htm":
+			case "30834-09a.htm":
+			case "30834-09b.htm":
+			case "30834-10.htm":
+			case "30834-11a.htm":
+			case "30834-06a.htm":
+			case "30835-04.htm":
+			case "30835-05.htm":
+			case "30934-03a.htm":
+			case "30935-01.htm":
+			case "30935-01a.htm":
+			case "30935-01b.htm":
+			case "30935-02a.htm":
 			{
-				st.exitQuest(true, true);
-				break;
-			}
-			case "30934-02.htm":
-			case "30934-03.htm":
-			{
-				if (orbs < 10)
+				if (!st.isStarted())
 				{
-					htmltext = "noorbs.htm";
-				}
-				else if ("30934-03.htm".equals(event))
-				{
-					if (orbs >= 10)
-					{
-						takeItems(player, ORB, 10);
-						st.set("playing", "1");
-					}
-					else
-					{
-						htmltext = "noorbs.htm";
-					}
+					return null;
 				}
 				break;
 			}
-			case "30934-04.htm":
+			default:
 			{
-				if (st.getInt("playing") > 0)
-				{
-					switch (random1)
-					{
-						case 0:
-						{
-							htmltext = "30934-05.htm";
-							giveItems(player, ORB, 10);
-							break;
-						}
-						case 1:
-						{
-							htmltext = "30934-06.htm";
-							break;
-						}
-						default:
-						{
-							htmltext = "30934-04.htm";
-							giveItems(player, ORB, 20);
-							break;
-						}
-					}
-					
-					st.unset("playing");
-				}
-				else
-				{
-					htmltext = "Player is cheating";
-					takeItems(player, ORB, -1);
-					st.exitQuest(true);
-				}
-				break;
-			}
-			case "30934-05.htm":
-			{
-				if (st.getInt("playing") > 0)
-				{
-					switch (random1)
-					{
-						case 0:
-						{
-							htmltext = "30934-04.htm";
-							giveItems(player, ORB, 20);
-							break;
-						}
-						case 1:
-						{
-							htmltext = "30934-05.htm";
-							giveItems(player, ORB, 10);
-							break;
-						}
-						default:
-						{
-							htmltext = "30934-06.htm";
-							break;
-						}
-					}
-					
-					st.unset("playing");
-				}
-				else
-				{
-					htmltext = "Player is cheating";
-					takeItems(player, ORB, -1);
-					st.exitQuest(true);
-				}
-				break;
-			}
-			case "30934-06.htm":
-			{
-				if (st.getInt("playing") > 0)
-				{
-					switch (random1)
-					{
-						case 0:
-						{
-							htmltext = "30934-04.htm";
-							giveItems(player, ORB, 20);
-							break;
-						}
-						case 1:
-						{
-							htmltext = "30934-06.htm";
-							break;
-						}
-						default:
-						{
-							htmltext = "30934-05.htm";
-							giveItems(player, ORB, 10);
-							break;
-						}
-					}
-					
-					st.unset("playing");
-				}
-				else
-				{
-					htmltext = "Player is cheating";
-					takeItems(player, ORB, -1);
-					st.exitQuest(true);
-				}
-				break;
-			}
-			case "30935-02.htm":
-			case "30935-03.htm":
-			{
-				st.unset("toss");
-				if (orbs < 10)
-				{
-					htmltext = "noorbs.htm";
-				}
-				break;
-			}
-			case "30935-05.htm":
-			{
-				if (orbs >= 10)
-				{
-					if (random2 == 0)
-					{
-						final int toss = st.getInt("toss");
-						if (toss == 4)
-						{
-							st.unset("toss");
-							giveItems(player, ORB, 150);
-							htmltext = "30935-07.htm";
-						}
-						else
-						{
-							st.set("toss", String.valueOf(toss + 1));
-							htmltext = "30935-04.htm";
-						}
-					}
-					else
-					{
-						st.unset("toss");
-						takeItems(player, ORB, 10);
-					}
-				}
-				else
-				{
-					htmltext = "noorbs.htm";
-				}
-				break;
-			}
-			case "30935-06.htm":
-			{
-				if (orbs >= 10)
-				{
-					final int toss = st.getInt("toss");
-					st.unset("toss");
-					switch (toss)
-					{
-						case 1:
-						{
-							giveItems(player, ORB, 10);
-							break;
-						}
-						case 2:
-						{
-							giveItems(player, ORB, 30);
-							break;
-						}
-						case 3:
-						{
-							giveItems(player, ORB, 70);
-							break;
-						}
-						case 4:
-						{
-							giveItems(player, ORB, 150);
-							break;
-						}
-					}
-				}
-				else
-				{
-					htmltext = "noorbs.htm";
-				}
-				break;
-			}
-			case "30835-02.htm":
-			{
-				if (getQuestItemsCount(player, ECTOPLASM) > 0)
-				{
-					takeItems(player, ECTOPLASM, 1);
-					final int random3 = getRandom(1000);
-					if (random3 <= 119)
-					{
-						giveItems(player, 955, 1);
-					}
-					else if (random3 <= 169)
-					{
-						giveItems(player, 951, 1);
-					}
-					else if (random3 <= 329)
-					{
-						giveItems(player, 2511, (getRandom(200) + 401));
-					}
-					else if (random3 <= 559)
-					{
-						giveItems(player, 2510, (getRandom(200) + 401));
-					}
-					else if (random3 <= 561)
-					{
-						giveItems(player, 316, 1);
-					}
-					else if (random3 <= 578)
-					{
-						giveItems(player, 630, 1);
-					}
-					else if (random3 <= 579)
-					{
-						giveItems(player, 188, 1);
-					}
-					else if (random3 <= 581)
-					{
-						giveItems(player, 885, 1);
-					}
-					else if (random3 <= 582)
-					{
-						giveItems(player, 103, 1);
-					}
-					else if (random3 <= 584)
-					{
-						giveItems(player, 917, 1);
-					}
-					else
-					{
-						giveItems(player, 736, 1);
-					}
-				}
-				else
-				{
-					htmltext = "30835-03.htm";
-				}
+				htmltext = null;
 				break;
 			}
 		}
@@ -379,52 +371,64 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState st = getQuestState(player, true);
-		
+		String htmltext = getNoQuestMsg(player);
 		switch (npc.getId())
 		{
 			case CEMA:
 			{
-				if (!st.isStarted())
+				if (st.isCreated())
 				{
-					for (int classId : ALLOWED_CLASSES)
+					if (!isWizard(player))
 					{
-						if ((st.getPlayer().getPlayerClass().getId() == classId) && (st.getPlayer().getLevel() >= 40))
-						{
-							htmltext = "30834-01.htm";
-						}
+						htmltext = "30834-01.htm";
 					}
-					
-					if (!"30834-01.htm".equals(htmltext))
+					else
 					{
-						htmltext = "30834-07.htm";
-						st.exitQuest(true);
+						htmltext = (player.getLevel() < MIN_LEVEL) ? "30834-02.htm" : "30834-03.htm";
 					}
 				}
-				else if (getQuestItemsCount(player, ORB) > 0)
+				else if (st.isStarted())
 				{
-					htmltext = "30834-06.htm";
-				}
-				else
-				{
-					htmltext = "30834-05.htm";
+					htmltext = hasQuestItems(player, ORB) ? "30834-07.htm" : "30834-06.htm";
 				}
 				break;
 			}
 			case ICARUS:
 			{
-				htmltext = "30835-01.htm";
+				if (st.isStarted() && isWizard(player))
+				{
+					htmltext = "30835-01.htm";
+				}
 				break;
 			}
 			case MARSHA:
 			{
-				htmltext = "30934-01.htm";
+				if (st.isStarted() && isWizard(player))
+				{
+					if (st.getInt("games") == 0)
+					{
+						st.set("games", "1");
+						htmltext = "30934-03.htm";
+					}
+					else
+					{
+						htmltext = "30934-04.htm";
+					}
+				}
 				break;
 			}
 			case TRUMPIN:
 			{
-				htmltext = "30935-01.htm";
+				if (st.isStarted() && isWizard(player))
+				{
+					st.set("streak", "0");
+					htmltext = "30935-01.htm";
+				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -435,16 +439,84 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		// Nebulite answers only to wizards, the orb goes to a random party member on the quest.
+		final Player member = getRandomPartyMember(player, 1);
+		if ((member == null) || !isWizard(member) || getRandomBoolean())
 		{
 			return;
 		}
 		
-		if (getRandom(100) < CHANCE)
+		giveItems(member, ORB, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		
+		// Now and then Marsha finds new orbs to bet with.
+		final QuestState st = getQuestState(member, false);
+		final int games = st.getInt("games");
+		if ((games > 1) && (getRandom(100) < 10))
 		{
-			giveItems(player, ORB, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			st.set("games", String.valueOf(games - 1));
 		}
+	}
+	
+	/**
+	 * Gives the reward Lich King Icarus hands out for a bottle of Ectoplasm Liqueur.
+	 * @param player the player receiving the reward
+	 */
+	private void giveIcarusReward(Player player)
+	{
+		final int chance = getRandom(1000);
+		if (chance < 120)
+		{
+			giveItems(player, 955, 1); // Scroll: Enchant Weapon (Grade D)
+		}
+		else if (chance < 170)
+		{
+			giveItems(player, 951, 1); // Scroll: Enchant Weapon (Grade C)
+		}
+		else if (chance < 330)
+		{
+			giveItems(player, 2511, getRandom(200) + 401); // Spiritshot: C-grade
+		}
+		else if (chance < 560)
+		{
+			giveItems(player, 2510, getRandom(200) + 401); // Spiritshot: D-grade
+		}
+		else if (chance < 562)
+		{
+			giveItems(player, 316, 1); // Blood of Saints
+		}
+		else if (chance < 579)
+		{
+			giveItems(player, 630, 1); // Square Shield
+		}
+		else if (chance < 580)
+		{
+			giveItems(player, 188, 1); // Ghost Staff
+		}
+		else if (chance < 582)
+		{
+			giveItems(player, 885, 1); // Ring of Ages
+		}
+		else if (chance < 583)
+		{
+			giveItems(player, 103, 1); // Tower Shield
+		}
+		else if (chance < 585)
+		{
+			giveItems(player, 917, 1); // Necklace of Mermaid
+		}
+		else
+		{
+			giveItems(player, 736, 1); // Scroll of Escape
+		}
+	}
+	
+	/**
+	 * @param player the player to check
+	 * @return {@code true} if the player is a wizard class, the only ones the nebulite answers to
+	 */
+	private static boolean isWizard(Player player)
+	{
+		return ArrayUtil.contains(WIZARDS, player.getPlayerClass().getId());
 	}
 }

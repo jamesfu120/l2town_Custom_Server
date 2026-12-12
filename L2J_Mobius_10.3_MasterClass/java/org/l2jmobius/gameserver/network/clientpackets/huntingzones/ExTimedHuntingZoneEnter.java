@@ -36,6 +36,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneEnter;
 
 /**
+ * Handles the client-side packet for entering a timed hunting zone.<br>
+ * This packet is sent to the player when they successfully enter a {@code TimedHuntingZone}.<br>
+ * It ensures the client UI and state are updated correctly upon entry.
  * @author Mobius
  */
 public class ExTimedHuntingZoneEnter extends ClientPacket
@@ -118,7 +121,8 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			return;
 		}
 		
-		if ((player.getLevel() < holder.getMinLevel()) || (player.getLevel() > holder.getMaxLevel()))
+		final int playerLevel = player.getLevel();
+		if ((playerLevel < holder.getMinLevel()) || (playerLevel > holder.getMaxLevel()))
 		{
 			player.sendMessage("Your level does not correspond the zone equivalent.");
 			return;
@@ -131,9 +135,10 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			return;
 		}
 		
+		final boolean useWorldPrefix = holder.useWorldPrefix();
 		if (player.isMounted())
 		{
-			if (holder.useWorldPrefix())
+			if (useWorldPrefix)
 			{
 				player.sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_TO_THE_WORLD_HUNTING_ZONE_WHILE_RIDING_A_MOUNT);
 			}
@@ -144,7 +149,7 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			return;
 		}
 		
-		if (holder.useWorldPrefix())
+		if (useWorldPrefix)
 		{
 			if (player.isCursedWeaponEquipped())
 			{
@@ -164,7 +169,8 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 		
 		if (endTime > currentTime)
 		{
-			if (holder.getEntryItemId() == Inventory.ADENA_ID)
+			final int entryItemId = holder.getEntryItemId();
+			if (entryItemId == Inventory.ADENA_ID)
 			{
 				if (player.getAdena() >= holder.getEntryFee())
 				{
@@ -176,7 +182,7 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 					return;
 				}
 			}
-			else if (!player.destroyItemByItemId(ItemProcessType.FEE, holder.getEntryItemId(), holder.getEntryFee(), player, true))
+			else if (!player.destroyItemByItemId(ItemProcessType.FEE, entryItemId, holder.getEntryFee(), player, true))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_REQUIRED_ITEMS);
 				return;
@@ -193,7 +199,7 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			
 			if (instanceId == 0)
 			{
-				if (holder.useWorldPrefix())
+				if (useWorldPrefix)
 				{
 					player.sendPacket(SystemMessageId.YOU_LL_BE_TAKEN_TO_THE_WORLD_HUNTING_ZONE_IN_3_SEC);
 					player.stopMove(null);
@@ -206,7 +212,7 @@ public class ExTimedHuntingZoneEnter extends ClientPacket
 			}
 			else // Instanced zones.
 			{
-				if (holder.useWorldPrefix())
+				if (useWorldPrefix)
 				{
 					player.sendPacket(SystemMessageId.YOU_LL_BE_TAKEN_TO_THE_WORLD_HUNTING_ZONE_IN_3_SEC);
 					player.stopMove(null);

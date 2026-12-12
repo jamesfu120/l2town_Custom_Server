@@ -577,6 +577,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40592" level="1" /> <!-- Scroll: Boost Attack (Time-limited) -->
+		</skills>
 	</item>
 	<item id="102728" name="Scroll: Boost Defense (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect> P. Def. +200 M. Def. +200 All received Critical Damage -50 Acquired XP/ SP +10% Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -588,6 +591,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40593" level="1" /> <!-- Scroll: Boost Defense (Time-limited) -->
+		</skills>
 	</item>
 	<item id="102729" name="Water Dragon's Canyon's Time Stone" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone> Water Dragon's Canyon - World Hunting Zone -->
@@ -600,6 +606,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40588" level="1" /> <!-- Fafurion's Underwater Canyon's Time Stone -->
+		</skills>
 	</item>
 	<item id="102730" name="Water Dragon's Canyon's Time Stone" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone> Water Dragon's Canyon - World Hunting Zone -->
@@ -612,6 +621,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40589" level="1" /> <!-- Fafurion's Underwater Canyon's Time Stone -->
+		</skills>
 	</item>
 	<item id="102731" name="Water Dragon's Canyon's Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone> Water Dragon's Canyon - World Hunting Zone -->
@@ -624,6 +636,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40590" level="1" /> <!-- Fafurion's Underwater Canyon's Time Stone -->
+		</skills>
 	</item>
 	<item id="102732" name="Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect> STR +1 INT +1 Atk. Spd. +100 Casting Spd. +100 Speed +5 P. Skill Power +5% M. Skill Power +5% Duration: 20 min. Cooldown: 1 min. -->
@@ -635,6 +650,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40595" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="102733" name="Package: Heroic Doll Summon Coupon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of beauty items.<br>
+ * It contains data used to populate the beauty shop interface for the player.
  * @author Sdw
  */
 public class ExBeautyItemList extends ServerPacket
@@ -43,6 +45,12 @@ public class ExBeautyItemList extends ServerPacket
 	private final BeautyData _beautyData;
 	private final Map<Integer, List<BeautyItem>> _colorData = new HashMap<>();
 	
+	/**
+	 * Creates a new {@code ExBeautyItemList} for a specific player.<br>
+	 * This constructor initializes the beauty data based on the player's race and sex.<br>
+	 * It also populates the color data map from the available hair items.
+	 * @param player The {@code Player} object used to determine the correct beauty data.
+	 */
 	public ExBeautyItemList(Player player)
 	{
 		_beautyData = BeautyShopData.getInstance().getBeautyData(player.getRace(), player.getAppearance().getSexType());

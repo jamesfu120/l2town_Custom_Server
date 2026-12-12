@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * @version $Revision: 1.1.2.1.2.4 $ $Date: 2005/03/27 15:29:30 $
+ * This packet informs the client that the player character can no longer move.<br>
+ * It is typically sent when a player is stunned, rooted, or otherwise immobilized.
  */
 public class CannotMoveAnymore extends ClientPacket
 {

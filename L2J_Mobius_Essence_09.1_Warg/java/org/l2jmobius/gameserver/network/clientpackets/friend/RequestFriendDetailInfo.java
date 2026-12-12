@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.friend.ExFriendDetailInfo;
 
 /**
+ * This packet is sent by the client to request detailed information about a specific friend.<br>
+ * It allows the server to identify which player's details are being requested.
  * @author Sdw
  */
 public class RequestFriendDetailInfo extends ClientPacket

@@ -1000,6 +1000,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18108" level="1" /> <!-- Extra Pass: Kartia's Labyrinth Lv. 85 (Solo) -->
 		</skills>
@@ -1014,6 +1015,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18109" level="1" /> <!-- Extra Pass: Kartia's Labyrinth Lv. 85 (Party) -->
 		</skills>
@@ -1028,6 +1030,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18110" level="1" /> <!-- Extra Pass: Fortuna -->
 		</skills>
@@ -1042,6 +1045,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18111" level="1" /> <!-- Extra Pass: Nornil's Garden -->
 		</skills>
@@ -1056,6 +1060,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18112" level="1" /> <!-- Extra Pass: Octavis (Normal) -->
 		</skills>
@@ -1071,6 +1076,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>

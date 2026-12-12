@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Character template.
+ * This class serves as a data template for creatures in the game.<br>
+ * It defines the base attributes and properties used to initialize {@code Creature} instances.
  * @author Zoey76
  */
 public class CreatureTemplate extends ListenersContainer
@@ -49,11 +50,22 @@ public class CreatureTemplate extends ListenersContainer
 	/** The creature's race. */
 	private Race _race;
 	
+	/**
+	 * Creates a new {@code CreatureTemplate} using the provided statistics.<br>
+	 * This constructor initializes the template by applying all values from the {@code StatSet}.
+	 * @param set The {@code StatSet} containing the base stats for this creature.
+	 */
 	public CreatureTemplate(StatSet set)
 	{
 		set(set);
 	}
 	
+	/**
+	 * Populates the base statistics of this template from a {@code StatSet}.<br>
+	 * This method maps values like strength, defense, and speeds to internal variables.<br>
+	 * It also initializes collision geometry and attack types.
+	 * @param set The {@code StatSet} containing the data to apply.
+	 */
 	public void set(StatSet set)
 	{
 		// Base stats
@@ -95,13 +107,14 @@ public class CreatureTemplate extends ListenersContainer
 		_baseValues.put(Stat.SHIELD_DEFENCE_RATE, set.getDouble("baseShldRate", 0));
 		_baseValues.put(Stat.CRITICAL_RATE, set.getDouble("baseCritRate", 4));
 		_baseValues.put(Stat.MAGIC_CRITICAL_RATE, set.getDouble("baseMCritRate", 5));
+		_baseValues.put(Stat.ACCURACY_COMBAT, set.getDouble("accuracy", 0));
+		_baseValues.put(Stat.EVASION_RATE, set.getDouble("evasion", 0));
 		_baseValues.put(Stat.CRITICAL_RATE_SKILL, set.getDouble("basePSkillCritRate", 5));
 		
 		// Breath under water
 		_baseValues.put(Stat.BREATH, set.getDouble("baseBreath", 100));
 		
-		// Elemental Attributes
-		// Attack
+		// Elemental attributes attack.
 		_baseValues.put(Stat.FIRE_POWER, set.getDouble("baseFire", 0));
 		_baseValues.put(Stat.WIND_POWER, set.getDouble("baseWind", 0));
 		_baseValues.put(Stat.WATER_POWER, set.getDouble("baseWater", 0));
@@ -145,7 +158,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseSTR
+	 * Retrieves the base Strength value for this creature.<br>
+	 * It looks up the {@code Stat.STAT_STR} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base Strength stat.
 	 */
 	public int getBaseSTR()
 	{
@@ -154,7 +170,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseCON
+	 * Retrieves the base Constitution value for this creature.<br>
+	 * This value is stored in the {@code _baseValues} map.<br>
+	 * It returns 0 if no value is found.
+	 * @return The integer value of the base Constitution stat.
 	 */
 	public int getBaseCON()
 	{
@@ -163,7 +182,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseDEX
+	 * Retrieves the base Dexterity value for this creature.<br>
+	 * It looks up the {@code Stat.STAT_DEX} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base Dexterity stat.
 	 */
 	public int getBaseDEX()
 	{
@@ -172,7 +194,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseINT
+	 * Retrieves the base intelligence value for this creature.<br>
+	 * It looks up the {@code Stat.STAT_INT} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base intelligence stat.
 	 */
 	public int getBaseINT()
 	{
@@ -181,7 +206,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseWIT
+	 * Retrieves the base Wisdom value for this creature.<br>
+	 * It looks up the {@code Stat.STAT_WIT} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base Wisdom stat.
 	 */
 	public int getBaseWIT()
 	{
@@ -190,7 +218,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMEN
+	 * Retrieves the base Menas (MEN) stat for this creature.<br>
+	 * It looks up the value in the {@code _baseValues} map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base MEN stat.
 	 */
 	public int getBaseMEN()
 	{
@@ -199,7 +230,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseLUC
+	 * Retrieves the base Luck value for this creature.<br>
+	 * It looks up the {@code Stat.STAT_LUC} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base Luck stat.
 	 */
 	public int getBaseLUC()
 	{
@@ -208,7 +242,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseCHA
+	 * Retrieves the base Charisma value for this creature.<br>
+	 * It looks up the value in the {@code _baseValues} map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base Charisma stat.
 	 */
 	public int getBaseCHA()
 	{
@@ -217,7 +254,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseHpMax
+	 * Retrieves the base maximum health of the creature.<br>
+	 * This value is fetched from the {@code Stat.MAX_HP} entry in the internal stats map.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The base maximum health as a {@code float}.
 	 */
 	public float getBaseHpMax()
 	{
@@ -226,7 +266,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseCpMax
+	 * Retrieves the base maximum CP for this creature.<br>
+	 * This value is fetched from the {@code Stat.MAX_CP} entry in the internal stats map.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The base maximum CP as a {@code float}.
 	 */
 	public float getBaseCpMax()
 	{
@@ -235,7 +278,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMpMax
+	 * Retrieves the base maximum mana for this creature.<br>
+	 * It looks up the {@code Stat.MAX_MP} value from the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The base maximum mana as a {@code float}.
 	 */
 	public float getBaseMpMax()
 	{
@@ -244,7 +290,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseHpReg
+	 * Retrieves the base health regeneration rate.<br>
+	 * This value is fetched from the {@code Stat.REGENERATE_HP_RATE} entry.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The base health regeneration rate as a {@code float}.
 	 */
 	public float getBaseHpReg()
 	{
@@ -253,7 +302,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMpReg
+	 * Retrieves the base Mana Point regeneration rate.<br>
+	 * This value is fetched from the {@code Stat.REGENERATE_MP_RATE} entry.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The base MP regeneration rate as a {@code float}.
 	 */
 	public float getBaseMpReg()
 	{
@@ -262,7 +314,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseFire
+	 * Retrieves the base fire power of the creature.<br>
+	 * This value is fetched from the {@code _baseValues} map using the {@code Stat.FIRE_POWER} key.<br>
+	 * If no value exists, it returns {@code 0}.
+	 * @return The integer value of the base fire power.
 	 */
 	public int getBaseFire()
 	{
@@ -271,7 +326,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseWind
+	 * Retrieves the base wind power of the creature.<br>
+	 * This value is taken from the {@code Stat.WIND_POWER} entry in the internal stats map.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The integer value of the base wind power.
 	 */
 	public int getBaseWind()
 	{
@@ -280,7 +338,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseWater
+	 * Retrieves the base water power of the creature.<br>
+	 * This value is taken from the {@code Stat.WATER_POWER} entry in the internal stats map.<br>
+	 * If no value exists, it returns 0.
+	 * @return The integer value of the base water power.
 	 */
 	public int getBaseWater()
 	{
@@ -289,7 +350,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseEarth
+	 * Retrieves the base Earth power value for this creature.<br>
+	 * It looks up the {@code Stat.EARTH_POWER} in the internal stats map.<br>
+	 * If no value is found, it returns 0.
+	 * @return The integer value of the base Earth power.
 	 */
 	public int getBaseEarth()
 	{
@@ -298,7 +362,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseHoly
+	 * Retrieves the base holy power value for this creature.<br>
+	 * It looks up the {@code Stat.HOLY_POWER} in the internal stats map.<br>
+	 * If no value is found, it returns 0.
+	 * @return The integer value of the base holy power.
 	 */
 	public int getBaseHoly()
 	{
@@ -307,7 +374,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseDark
+	 * Retrieves the base dark power value for this creature.<br>
+	 * It looks up the {@code Stat.DARK_POWER} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base dark power.
 	 */
 	public int getBaseDark()
 	{
@@ -316,7 +386,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseFireRes
+	 * Retrieves the base fire resistance value.<br>
+	 * This value is stored in the {@code _baseValues} map.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The base fire resistance as a {@code double}.
 	 */
 	public double getBaseFireRes()
 	{
@@ -325,7 +398,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseWindRes
+	 * Retrieves the base wind resistance value for this creature.<br>
+	 * It looks up the {@code Stat.WIND_RES} in the internal stats map.<br>
+	 * Returns 0 if no value is found.
+	 * @return The base wind resistance as a {@code double}.
 	 */
 	public double getBaseWindRes()
 	{
@@ -334,7 +410,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseWaterRes
+	 * Retrieves the base water resistance value for this creature.<br>
+	 * It looks up the {@code Stat.WATER_RES} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The base water resistance as a {@code double}.
 	 */
 	public double getBaseWaterRes()
 	{
@@ -343,7 +422,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseEarthRes
+	 * Retrieves the base earth resistance value for this creature.<br>
+	 * It looks up the {@code Stat.EARTH_RES} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The base earth resistance as a {@code double}.
 	 */
 	public double getBaseEarthRes()
 	{
@@ -352,7 +434,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseHolyRes
+	 * Retrieves the base holy resistance value.<br>
+	 * This value is fetched from the {@code Stat} map.<br>
+	 * It returns {@code 0} if no value is found.
+	 * @return The base holy resistance as a {@code double}.
 	 */
 	public double getBaseHolyRes()
 	{
@@ -361,7 +446,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseDarkRes
+	 * Retrieves the base dark resistance value for this creature.<br>
+	 * It looks up the {@code DARK_RES} stat in the internal map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The base dark resistance as a {@code double}.
 	 */
 	public double getBaseDarkRes()
 	{
@@ -370,7 +458,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the _baseElementRes
+	 * Retrieves the base element resistance value.<br>
+	 * This method looks up the {@code Stat.BASE_ATTRIBUTE_RES} from the internal map.<br>
+	 * It returns a default value of {@code 0} if no value is found.
+	 * @return The base element resistance as a {@code double}.
 	 */
 	public double getBaseElementRes()
 	{
@@ -379,7 +470,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the basePAtk
+	 * Retrieves the base physical attack value.<br>
+	 * This method looks up the {@code Stat.PHYSICAL_ATTACK} in the internal stats map.<br>
+	 * It returns 0 if no value is found.
+	 * @return The integer value of the base physical attack.
 	 */
 	public int getBasePAtk()
 	{
@@ -388,7 +482,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMAtk
+	 * Retrieves the base magic attack value for this creature.<br>
+	 * It looks up the {@code Stat.MAGIC_ATTACK} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base magic attack.
 	 */
 	public int getBaseMAtk()
 	{
@@ -397,7 +494,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the basePDef
+	 * Retrieves the base physical defense value for this creature.<br>
+	 * It looks up the {@code Stat.PHYSICAL_DEFENCE} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base physical defense.
 	 */
 	public int getBasePDef()
 	{
@@ -406,7 +506,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMDef
+	 * Retrieves the base magical defense value for this creature.<br>
+	 * It looks up the {@code Stat.MAGICAL_DEFENCE} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base magical defense.
 	 */
 	public int getBaseMDef()
 	{
@@ -415,7 +518,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the basePAtkSpd
+	 * Retrieves the base physical attack speed of the creature.<br>
+	 * This value is pulled from the {@code Stat.PHYSICAL_ATTACK_SPEED} entry in the internal stats map.<br>
+	 * It returns 0 if no value is defined for this stat.
+	 * @return The integer value of the base physical attack speed.
 	 */
 	public int getBasePAtkSpd()
 	{
@@ -424,7 +530,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMAtkSpd
+	 * Retrieves the base magic attack speed of the creature.<br>
+	 * This value is fetched from the {@code Stat.MAGIC_ATTACK_SPEED} entry.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The integer value of the base magic attack speed.
 	 */
 	public int getBaseMAtkSpd()
 	{
@@ -433,7 +542,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the random damage
+	 * Calculates the random damage value for this creature.<br>
+	 * It retrieves the value from the {@code Stat.RANDOM_DAMAGE} entry.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the random damage or {@code 0} if not set.
 	 */
 	public int getRandomDamage()
 	{
@@ -442,7 +554,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseShldDef
+	 * Retrieves the base shield defense value.<br>
+	 * This method looks up the {@code SHIELD_DEFENCE} stat in the internal map.<br>
+	 * It returns 0 if no value is found.
+	 * @return The integer value of the base shield defense.
 	 */
 	public int getBaseShldDef()
 	{
@@ -451,7 +566,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseShldRate
+	 * Retrieves the base shield defense rate.<br>
+	 * This value is stored in the {@code _baseValues} map.<br>
+	 * It returns {@code 0} if no value is found.
+	 * @return The integer value of the base shield defense rate.
 	 */
 	public int getBaseShldRate()
 	{
@@ -460,7 +578,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseCritRate
+	 * Retrieves the base critical rate for this creature.<br>
+	 * This value is fetched from the {@code _baseValues} map.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The integer value of the base critical rate.
 	 */
 	public int getBaseCritRate()
 	{
@@ -469,7 +590,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseMCritRate
+	 * Retrieves the base magic critical rate for this creature.<br>
+	 * It looks up the {@code MAGIC_CRITICAL_RATE} value from the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base magic critical rate.
 	 */
 	public int getBaseMCritRate()
 	{
@@ -478,7 +602,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the basePSkillCritRate
+	 * Retrieves the base critical rate for skills.<br>
+	 * This value is fetched from the {@code Stat.CRITICAL_RATE_SKILL} entry.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The integer value of the skill critical rate.
 	 */
 	public int getPSkillCriticalRate()
 	{
@@ -487,7 +614,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseBreath
+	 * Retrieves the base breath value for this creature.<br>
+	 * It looks up the {@code Stat.BREATH} in the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base breath stat.
 	 */
 	public int getBaseBreath()
 	{
@@ -496,7 +626,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return base abnormal resist by basic property type.
+	 * Retrieves the base physical abnormal resistance value.<br>
+	 * This method looks up the {@code Stat.ABNORMAL_RESIST_PHYSICAL} in the base values map.<br>
+	 * It returns 0 if no value is defined for this stat.
+	 * @return The integer value of the base physical abnormal resistance.
 	 */
 	public int getBaseAbnormalResistPhysical()
 	{
@@ -505,7 +638,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return base abnormal resist by basic property type.
+	 * Retrieves the base magical abnormal resistance value.<br>
+	 * This value is fetched from the {@code _baseValues} map.<br>
+	 * It returns {@code 0} if no value is defined.
+	 * @return The integer value of the magical abnormal resistance.
 	 */
 	public int getBaseAbnormalResistMagical()
 	{
@@ -514,7 +650,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the collisionRadius
+	 * Returns the collision radius of the creature.<br>
+	 * This value is used to determine the physical size for collisions.
+	 * @return The integer value of {@code _collisionRadius}.
 	 */
 	public int getCollisionRadius()
 	{
@@ -522,7 +660,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the collisionHeight
+	 * Retrieves the collision height of the creature.<br>
+	 * This value is used for physical interactions in the game world.
+	 * @return The {@code int} value representing the collision height.
 	 */
 	public int getCollisionHeight()
 	{
@@ -530,7 +670,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the fCollisionRadius
+	 * Returns the collision radius of the creature.<br>
+	 * This value is used for client-side information.
+	 * @return The {@code float} value of the collision radius.
 	 */
 	public float getFCollisionRadius()
 	{
@@ -538,7 +680,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the fCollisionHeight
+	 * Returns the collision height of the creature.<br>
+	 * This value is used for physical interactions in the game world.
+	 * @return The {@code float} value representing the collision height.
 	 */
 	public float getFCollisionHeight()
 	{
@@ -546,7 +690,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the base attack type (Sword, Fist, Blunt, etc..)
+	 * Retrieves the primary attack category for this creature.<br>
+	 * This value determines how the creature interacts with different weapon types.
+	 * @return the {@code WeaponType} of the base attack.
 	 */
 	public WeaponType getBaseAttackType()
 	{
@@ -554,8 +700,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Sets base attack type.
-	 * @param type
+	 * Sets the primary attack category for this creature.<br>
+	 * This value determines how the creature interacts with different weapon types.
+	 * @param type The {@code WeaponType} to assign as the base attack type.
 	 */
 	public void setBaseAttackType(WeaponType type)
 	{
@@ -563,7 +710,10 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @return the baseAtkRange
+	 * Retrieves the base physical attack range for this creature.<br>
+	 * It looks up the {@code Stat.PHYSICAL_ATTACK_RANGE} value from the internal stats map.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @return The integer value of the base physical attack range.
 	 */
 	public int getBaseAttackRange()
 	{
@@ -572,8 +722,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Overridden in NpcTemplate
-	 * @return the characters skills
+	 * Retrieves the skills associated with this template.<br>
+	 * This method returns an empty map if no skills are defined.
+	 * @return A {@code Map} where the key is an {@code Integer} and the value is a {@code Skill}.
 	 */
 	public Map<Integer, Skill> getSkills()
 	{
@@ -581,8 +732,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Gets the craeture's race.
-	 * @return the race
+	 * Retrieves the race of the creature.<br>
+	 * This method returns the {@code Race} associated with this template.
+	 * @return the {@code Race} of the creature.
 	 */
 	public Race getRace()
 	{
@@ -590,8 +742,9 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * Sets the creature's race.
-	 * @param race the race
+	 * Sets the race of the creature.<br>
+	 * This updates the {@code _race} field with a new value.
+	 * @param race The {@code Race} to assign to this template.
 	 */
 	public void setRace(Race race)
 	{
@@ -599,9 +752,11 @@ public class CreatureTemplate extends ListenersContainer
 	}
 	
 	/**
-	 * @param stat
-	 * @param defaultValue
-	 * @return
+	 * Retrieves the base value for a specific {@code Stat}.<br>
+	 * If no value is found, it returns the provided {@code defaultValue}.
+	 * @param stat The {@code Stat} type to look up.
+	 * @param defaultValue The value to return if the {@code Stat} is not present.
+	 * @return The base value of the requested {@code Stat} or the {@code defaultValue}.
 	 */
 	public double getBaseValue(Stat stat, double defaultValue)
 	{

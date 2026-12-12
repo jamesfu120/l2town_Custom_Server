@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.StopMoveInVehicle;
 
 /**
+ * This packet informs the client that a player can no longer move while inside a vehicle.<br>
+ * It is typically sent to synchronize movement states between the server and the client.
  * @author Maktakien
  */
 public class CannotMoveAnymoreInVehicle extends ClientPacket

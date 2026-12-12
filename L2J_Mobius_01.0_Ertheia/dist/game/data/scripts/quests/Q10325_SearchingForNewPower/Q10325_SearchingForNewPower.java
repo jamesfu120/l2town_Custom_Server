@@ -23,7 +23,6 @@ package quests.Q10325_SearchingForNewPower;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -45,12 +44,13 @@ public class Q10325_SearchingForNewPower extends Quest
 	private static final int KINCAID = 32159;
 	private static final int XONIA = 32144;
 	
-	// Items
-	private static final ItemHolder SPIRITSHOTS = new ItemHolder(2509, 1000);
-	private static final ItemHolder SOULSHOTS = new ItemHolder(1835, 1000);
-	
 	// Misc
 	private static final int MAX_LEVEL = 20;
+	
+	// Rewards
+	private static final int EXP_REWARD = 4654;
+	private static final int SP_REWARD = 5;
+	private static final int ADENA_REWARD = 12000;
 	
 	public Q10325_SearchingForNewPower()
 	{
@@ -71,7 +71,7 @@ public class Q10325_SearchingForNewPower extends Quest
 		}
 		
 		String htmltext = null;
-		if (event.equals("check_race"))
+		if (event.equals("check_race") && qs.isCreated())
 		{
 			switch (player.getRace())
 			{
@@ -156,17 +156,8 @@ public class Q10325_SearchingForNewPower extends Quest
 					{
 						if (qs.isCond(8))
 						{
-							if (player.isMageClass())
-							{
-								giveItems(player, SPIRITSHOTS);
-							}
-							else
-							{
-								giveItems(player, SOULSHOTS);
-							}
-							
-							addExpAndSp(player, 4654, 5);
-							giveAdena(player, 120, true);
+							giveAdena(player, ADENA_REWARD, true);
+							addExpAndSp(player, EXP_REWARD, SP_REWARD);
 							qs.exitQuest(false, true);
 							htmltext = "32980-04.html";
 							break;

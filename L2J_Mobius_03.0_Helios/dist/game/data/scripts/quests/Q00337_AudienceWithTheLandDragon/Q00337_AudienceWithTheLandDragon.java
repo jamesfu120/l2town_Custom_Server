@@ -28,9 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Audience with the Land Dragon (337)
+ * Audience With The Land Dragon (337)
  * @URL https://l2wiki.com/Audience_with_the_Land_Dragon
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00337_AudienceWithTheLandDragon extends Quest
 {
@@ -86,9 +86,9 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 	private static boolean jewel1 = false;
 	private static boolean jewel2 = false;
 	private static boolean jewel3 = false;
-	// @formatter:off
 	private static final int[][] DROPS_ON_KILL =
 	{
+		// @formatter:off
 		{SACRIFICE_OF_THE_SACRIFICED, 1, 1, 50, REMAINS_OF_SACRIFIED},
 		{HARIT_LIZARDMAN_ZEALOT, 1, 2, 50, TOTEM_OF_LAND_DRAGON},
 		{KRANROT, 1, 3, 50, KRANROT_SKIN},
@@ -103,8 +103,8 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 		{ABYSSAL_JEWEL_1, 2, 5, FIRST_FRAGMENT_OF_ABYSS_JEWEL, 20, JEWEL_GUARDIAN_MARA},
 		{ABYSSAL_JEWEL_2, 2, 6, SECOND_FRAGMENT_OF_ABYSS_JEWEL, 20, JEWEL_GUARDIAN_MUSFEL},
 		{ABYSSAL_JEWEL_3, 4, 7, THIRD_FRAGMENT_OF_ABYSS_JEWEL, 3, JEWEL_GUARDIAN_PYTON}
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	public Q00337_AudienceWithTheLandDragon()
 	{
@@ -138,6 +138,11 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 			}
 			case "30753-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set("drop1", "1");
 				qs.set("drop2", "1");
@@ -149,6 +154,11 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 			}
 			case "30753-08.html":
 			{
+				if (!qs.isCond(1) || (getQuestItemsCount(player, MARK_OF_WATCHMAN) < 4))
+				{
+					break;
+				}
+				
 				qs.set("drop5", "2");
 				qs.set("drop6", "2");
 				takeItems(player, MARK_OF_WATCHMAN, 4);
@@ -161,7 +171,7 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 				if (hasQuestItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL))
 				{
 					takeItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL, 1);
-					takeItems(player, HERALD_OF_SLAYER, 1);
+					takeItems(player, HERALD_OF_SLAYER, -1);
 					giveItems(player, PORTAL_STONE, 1);
 					qs.exitQuest(true, true);
 					htmltext = event;
@@ -200,7 +210,7 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 				}
 				else if (qs.isCond(2) && (getQuestItemsCount(player, MARK_OF_WATCHMAN) >= 2))
 				{
-					takeItems(player, FEATHER_OF_GABRIELLE, 1);
+					takeItems(player, FEATHER_OF_GABRIELLE, -1);
 					takeItems(player, MARK_OF_WATCHMAN, 1);
 					giveItems(player, HERALD_OF_SLAYER, 1);
 					qs.setCond(3, true);

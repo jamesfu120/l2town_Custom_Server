@@ -136,6 +136,7 @@
 									<xs:enumeration value="NoStoreZone" />
 									<xs:enumeration value="NoSummonFriendZone" />
 									<xs:enumeration value="NoPvPZone" />
+									<xs:enumeration value="OnlyPveZone" />
 									<xs:enumeration value="NpcSpawnTerritory" />
 									<xs:enumeration value="OlympiadStadiumZone" />
 									<xs:enumeration value="PeaceZone" />

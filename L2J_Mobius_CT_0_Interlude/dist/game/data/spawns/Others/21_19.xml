@@ -1,15 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="21_19">
-		<npc id="27017" x="34357" y="36004" z="-3624" heading="51333" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34630" y="35928" z="-3632" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34721" y="35472" z="-3624" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34721" y="36156" z="-3640" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34721" y="36308" z="-3648" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34812" y="36156" z="-3664" heading="50841" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34994" y="35244" z="-3624" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34994" y="35928" z="-3632" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27017" x="34994" y="36156" z="-3672" heading="0" respawnDelay="30" /> <!-- Plague Zombie -->
-		<npc id="27060" x="36910" y="61471" z="-3616" heading="0" respawnDelay="180" /> <!-- Kracha -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren01_qm2019_02">
+		<territories>
+			<territory name="oren01_qm2019_02" minZ="-3776" maxZ="-3376">
+				<node x="34528" y="61768" />
+				<node x="37484" y="60576" />
+				<node x="38256" y="62488" />
+				<node x="37548" y="64008" />
+				<node x="35840" y="64156" />
+				<node x="34440" y="63312" />
+			</territory>
+		</territories>
+		<npc id="27060" count="1" respawnTime="180sec" /> <!-- Kracha -->
+	</spawn>
+	<spawn name="oren01_qm2119_01">
+		<territories>
+			<territory name="oren01_qm2119_01" minZ="-3764" maxZ="-3544">
+				<node x="34084" y="35788" />
+				<node x="35328" y="34940" />
+				<node x="35904" y="35860" />
+				<node x="34640" y="36460" />
+			</territory>
+		</territories>
+		<npc id="27017" count="9" respawnTime="180sec" /> <!-- Plague Zombie -->
 	</spawn>
 </list>

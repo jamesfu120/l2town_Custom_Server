@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send seed setting information to the client.<br>
+ * It provides details regarding {@code SeedProduction} for a specific {@code Seed}.
  * @author l3x
  */
 public class ExShowSeedSetting extends ServerPacket
@@ -37,6 +39,12 @@ public class ExShowSeedSetting extends ServerPacket
 	private final Map<Integer, SeedProduction> _current = new HashMap<>();
 	private final Map<Integer, SeedProduction> _next = new HashMap<>();
 	
+	/**
+	 * Creates a new {@code ExShowSeedSetting} packet for a specific manor.<br>
+	 * This constructor retrieves the current and next seed production data.<br>
+	 * It uses the provided {@code manorId} to fetch information from {@code CastleManorManager}.
+	 * @param manorId The unique identifier of the manor.
+	 */
 	public ExShowSeedSetting(int manorId)
 	{
 		final CastleManorManager manor = CastleManorManager.getInstance();
@@ -68,7 +76,8 @@ public class ExShowSeedSetting extends ServerPacket
 		buffer.writeInt(_seeds.size()); // size
 		for (Seed s : _seeds)
 		{
-			buffer.writeInt(s.getSeedId()); // seed id
+			final int seedId = s.getSeedId(); // seed id
+			buffer.writeInt(seedId); // seed id
 			buffer.writeInt(s.getLevel()); // level
 			buffer.writeByte(1);
 			buffer.writeInt(s.getReward(1)); // reward 1 id
@@ -80,9 +89,9 @@ public class ExShowSeedSetting extends ServerPacket
 			buffer.writeInt((int) s.getSeedMaxPrice()); // max seed price
 			
 			// Current period
-			if (_current.containsKey(s.getSeedId()))
+			if (_current.containsKey(seedId))
 			{
-				final SeedProduction sp = _current.get(s.getSeedId());
+				final SeedProduction sp = _current.get(seedId);
 				buffer.writeLong(sp.getStartAmount()); // sales
 				buffer.writeLong(sp.getPrice()); // price
 			}
@@ -93,9 +102,9 @@ public class ExShowSeedSetting extends ServerPacket
 			}
 			
 			// Next period
-			if (_next.containsKey(s.getSeedId()))
+			if (_next.containsKey(seedId))
 			{
-				final SeedProduction sp = _next.get(s.getSeedId());
+				final SeedProduction sp = _next.get(seedId);
 				buffer.writeLong(sp.getStartAmount()); // sales
 				buffer.writeLong(sp.getPrice()); // price
 			}

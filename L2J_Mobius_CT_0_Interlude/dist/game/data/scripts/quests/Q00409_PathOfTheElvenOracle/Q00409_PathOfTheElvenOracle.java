@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path of the Elven Oracle (409)
+ */
 public class Q00409_PathOfTheElvenOracle extends Quest
 {
 	// NPCs
@@ -67,12 +70,22 @@ public class Q00409_PathOfTheElvenOracle extends Quest
 		{
 			case "30293-05.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.ELVEN_MAGE) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, CRYSTAL_MEDALLION, 1);
 				break;
 			}
 			case "spawn_lizards":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				addSpawn(27032, -92319, 154235, -3284, 2000, false, 0);
 				addSpawn(27033, -92361, 154190, -3284, 2000, false, 0);
@@ -139,10 +152,10 @@ public class Q00409_PathOfTheElvenOracle extends Quest
 						else if (cond == 7)
 						{
 							htmltext = "30293-08.htm";
-							takeItems(player, ALLANA_DIARY, 1);
-							takeItems(player, CRYSTAL_MEDALLION, 1);
-							takeItems(player, LIZARD_CAPTAIN_ORDER, 1);
-							takeItems(player, SWINDLER_MONEY, 1);
+							takeItems(player, ALLANA_DIARY, -1);
+							takeItems(player, CRYSTAL_MEDALLION, -1);
+							takeItems(player, LIZARD_CAPTAIN_ORDER, -1);
+							takeItems(player, SWINDLER_MONEY, -1);
 							giveItems(player, LEAF_OF_ORACLE, 1);
 							addExpAndSp(player, 3200, 1130);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

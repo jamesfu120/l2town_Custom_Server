@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player successfully boards a {@code Shuttle}.<br>
+ * It synchronizes the player's state with the shuttle instance.
  * @author UnAfraid
  */
 public class ExShuttleGetOn extends ServerPacket
@@ -33,6 +35,13 @@ public class ExShuttleGetOn extends ServerPacket
 	private final int _shuttleObjectId;
 	private final Location _pos;
 	
+	/**
+	 * This method handles the logic for a player boarding a {@code Shuttle}.<br>
+	 * It captures the unique IDs of both entities.<br>
+	 * It also records the specific position where the player entered the vehicle.
+	 * @param player The {@code Player} who is entering the shuttle.
+	 * @param shuttle The {@code Shuttle} being boarded by the player.
+	 */
 	public ExShuttleGetOn(Player player, Shuttle shuttle)
 	{
 		_playerObjectId = player.getObjectId();

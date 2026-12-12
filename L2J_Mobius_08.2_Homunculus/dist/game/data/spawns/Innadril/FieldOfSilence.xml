@@ -1,5 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="h_innadril03_2223_008d" minZ="-3891" maxZ="-3491">
+				<node x="80487" y="190250" />
+				<node x="80637" y="190250" />
+				<node x="80812" y="189946" />
+				<node x="80737" y="189816" />
+			</territory>
+		</territories>
+		<npc id="24520" count="1" respawnTime="24sec" chaseRange="900" /> <!-- Krotania -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril03_2223_014e" minZ="-3884" maxZ="-3484">
+				<node x="93404" y="187835" />
+				<node x="93479" y="187965" />
+				<node x="93829" y="187965" />
+				<node x="93904" y="187835" />
+			</territory>
+		</territories>
+		<npc id="24520" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Krotania -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril03_2223_015b" minZ="-3884" maxZ="-3484">
+				<node x="89922" y="187503" />
+				<node x="89847" y="187373" />
+				<node x="89497" y="187373" />
+				<node x="89422" y="187503" />
+			</territory>
+		</territories>
+		<npc id="24520" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Krotania -->
+	</spawn>
 	<spawn name="FieldOfSilence">
 		<group>
 			<npc id="34480" x="95016" y="170984" z="-3673" heading="7131" respawnTime="60sec" /> <!-- Heddy - Reed Field Ranger -->
@@ -257,7 +290,6 @@
 			<npc id="24522" x="89480" y="186152" z="-3690" heading="11094" respawnTime="60sec" chaseRange="900" /> <!-- Spiz Krophy -->
 			<npc id="24523" x="89480" y="186152" z="-3690" heading="11094" respawnTime="60sec" chaseRange="900" /> <!-- Krotany - Emperor of Field of Silence -->
 			<npc id="24517" x="93407" y="187732" z="-3728" heading="10313" respawnTime="60sec" chaseRange="900" /> <!-- Kropiora -->
-			<npc id="24520" x="93480" y="187848" z="-3721" heading="10313" respawnTime="60sec" chaseRange="900" /> <!-- Krotania -->
 			<npc id="24521" x="93480" y="187848" z="-3721" heading="10313" respawnTime="60sec" chaseRange="900" /> <!-- Krophy -->
 			<npc id="24522" x="93480" y="187848" z="-3721" heading="10313" respawnTime="60sec" chaseRange="900" /> <!-- Spiz Krophy -->
 			<npc id="24523" x="93480" y="187848" z="-3721" heading="10313" respawnTime="60sec" chaseRange="900" /> <!-- Krotany - Emperor of Field of Silence -->
@@ -502,7 +534,6 @@
 			<npc id="24522" x="89352" y="192008" z="-3659" heading="24838" respawnTime="60sec" chaseRange="900" /> <!-- Spiz Krophy -->
 			<npc id="24523" x="89352" y="192008" z="-3659" heading="24838" respawnTime="60sec" chaseRange="900" /> <!-- Krotany - Emperor of Field of Silence -->
 			<npc id="24517" x="80760" y="189928" z="-3672" heading="30049" respawnTime="60sec" chaseRange="900" /> <!-- Kropiora -->
-			<npc id="24520" x="80760" y="189928" z="-3672" heading="30049" respawnTime="60sec" chaseRange="900" /> <!-- Krotania -->
 			<npc id="24521" x="80760" y="189928" z="-3672" heading="30049" respawnTime="60sec" chaseRange="900" /> <!-- Krophy -->
 			<npc id="24522" x="80760" y="189928" z="-3672" heading="30049" respawnTime="60sec" chaseRange="900" /> <!-- Spiz Krophy -->
 			<npc id="24523" x="80760" y="189928" z="-3672" heading="30049" respawnTime="60sec" chaseRange="900" /> <!-- Krotany - Emperor of Field of Silence -->
@@ -537,7 +568,6 @@
 			<npc id="24522" x="87032" y="185912" z="-3772" heading="25429" respawnTime="60sec" chaseRange="900" /> <!-- Spiz Krophy -->
 			<npc id="24523" x="87032" y="185912" z="-3772" heading="25429" respawnTime="60sec" chaseRange="900" /> <!-- Krotany - Emperor of Field of Silence -->
 			<npc id="24517" x="89528" y="187448" z="-3772" heading="2960" respawnTime="60sec" chaseRange="900" /> <!-- Kropiora -->
-			<npc id="24520" x="89528" y="187448" z="-3772" heading="2960" respawnTime="60sec" chaseRange="900" /> <!-- Krotania -->
 			<npc id="24521" x="89528" y="187448" z="-3772" heading="2960" respawnTime="60sec" chaseRange="900" /> <!-- Krophy -->
 			<npc id="24522" x="89528" y="187448" z="-3772" heading="2960" respawnTime="60sec" chaseRange="900" /> <!-- Spiz Krophy -->
 			<npc id="24523" x="89729" y="187534" z="-3772" heading="4200" respawnTime="60sec" chaseRange="900" /> <!-- Krotany - Emperor of Field of Silence -->

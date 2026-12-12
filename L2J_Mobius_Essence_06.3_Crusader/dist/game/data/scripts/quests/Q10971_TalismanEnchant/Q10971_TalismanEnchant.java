@@ -76,6 +76,11 @@ public class Q10971_TalismanEnchant extends Quest
 			}
 			case "30332-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(47));
 				

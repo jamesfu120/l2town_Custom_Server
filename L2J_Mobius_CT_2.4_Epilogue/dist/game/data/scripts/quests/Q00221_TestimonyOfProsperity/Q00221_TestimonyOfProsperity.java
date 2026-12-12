@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00221_TestimonyOfProsperity;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Testimony Of Prosperity (221)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00221_TestimonyOfProsperity extends Quest
 {
@@ -166,12 +170,12 @@ public class Q00221_TestimonyOfProsperity extends Quest
 			}
 			case "30104-08.html":
 			{
-				takeItems(player, RING_OF_TESTIMONY_1ST, 1);
+				takeItems(player, RING_OF_TESTIMONY_1ST, -1);
 				giveItems(player, RING_OF_TESTIMONY_2ND, 1);
-				takeItems(player, OLD_ACCOUNT_BOOK, 1);
-				takeItems(player, BLESSED_SEED, 1);
-				takeItems(player, EMILYS_RECIPE, 1);
-				takeItems(player, LILITHS_ELVEN_WAFER, 1);
+				takeItems(player, OLD_ACCOUNT_BOOK, -1);
+				takeItems(player, BLESSED_SEED, -1);
+				takeItems(player, EMILYS_RECIPE, -1);
+				takeItems(player, LILITHS_ELVEN_WAFER, -1);
 				giveItems(player, PARMANS_LETTER, 1);
 				qs.setCond(4, true);
 				htmltext = event;
@@ -208,7 +212,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 				if (hasQuestItems(player, CRYSTAL_BROOCH))
 				{
 					giveItems(player, LILITHS_ELVEN_WAFER, 1);
-					takeItems(player, CRYSTAL_BROOCH, 1);
+					takeItems(player, CRYSTAL_BROOCH, -1);
 					if (hasQuestItems(player, OLD_ACCOUNT_BOOK, BLESSED_SEED, EMILYS_RECIPE))
 					{
 						qs.setCond(2, true);
@@ -245,7 +249,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 				{
 					takeItems(player, ADENA, 5000);
 					giveItems(player, RECEIPT_OF_CONTRIBUTION_3RD, 1);
-					takeItems(player, PROCURATION_OF_TOROCCO, 1);
+					takeItems(player, PROCURATION_OF_TOROCCO, -1);
 					htmltext = "30534-03b.html";
 				}
 				break;
@@ -272,7 +276,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 				if (hasQuestItems(player, MANDRAGORA_BOUGUET))
 				{
 					giveItems(player, EMILYS_RECIPE, 1);
-					takeItems(player, MANDRAGORA_BOUGUET, 1);
+					takeItems(player, MANDRAGORA_BOUGUET, -1);
 					if (hasQuestItems(player, OLD_ACCOUNT_BOOK, BLESSED_SEED, LILITHS_ELVEN_WAFER))
 					{
 						qs.setCond(2, true);
@@ -293,7 +297,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 			{
 				if (hasQuestItems(player, CLAY_DOUGH))
 				{
-					takeItems(player, CLAY_DOUGH, 1);
+					takeItems(player, CLAY_DOUGH, -1);
 					giveItems(player, PATTERN_OF_KEYHOLE, 1);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -306,7 +310,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 				{
 					takeItems(player, KEY_OF_TITAN, 1);
 					giveItems(player, MAPHR_TABLET_FRAGMENT, 1);
-					takeItems(player, NIKOLAS_LIST, 1);
+					takeItems(player, NIKOLAS_LIST, -1);
 					takeItems(player, RECIPE_TITAN_KEY, 1);
 					takeItems(player, STAKATO_SHELL, -1);
 					takeItems(player, TOAD_LORD_SAC, -1);
@@ -337,7 +341,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					if (hasQuestItems(killer, RING_OF_TESTIMONY_1ST, BRIGHTS_LIST) && !hasQuestItems(killer, EMILYS_RECIPE) && (getQuestItemsCount(killer, MANDRAGORA_PETAL) < 20))
 					{
 						giveItems(killer, MANDRAGORA_PETAL, 1);
-						if (getQuestItemsCount(killer, MANDRAGORA_PETAL) == 20)
+						if (getQuestItemsCount(killer, MANDRAGORA_PETAL) >= 20)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -356,7 +360,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					if (hasQuestItems(killer, RING_OF_TESTIMONY_2ND, NIKOLAS_LIST) && !hasAtLeastOneQuestItem(killer, CLAY_DOUGH, PATTERN_OF_KEYHOLE) && (getQuestItemsCount(killer, STAKATO_SHELL) < 20))
 					{
 						giveItems(killer, STAKATO_SHELL, 1);
-						if (getQuestItemsCount(killer, STAKATO_SHELL) == 20)
+						if (getQuestItemsCount(killer, STAKATO_SHELL) >= 20)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if ((getQuestItemsCount(killer, TOAD_LORD_SAC) >= 10) && (getQuestItemsCount(killer, MARSH_SPIDER_THORN) >= 10))
@@ -376,7 +380,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					if (hasQuestItems(killer, RING_OF_TESTIMONY_1ST, BRIGHTS_LIST) && !hasQuestItems(killer, EMILYS_RECIPE) && (getQuestItemsCount(killer, CRIMSON_MOSS) < 10))
 					{
 						giveItems(killer, CRIMSON_MOSS, 1);
-						if (getQuestItemsCount(killer, CRIMSON_MOSS) == 10)
+						if (getQuestItemsCount(killer, CRIMSON_MOSS) >= 10)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -392,7 +396,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					if (hasQuestItems(killer, RING_OF_TESTIMONY_2ND, NIKOLAS_LIST) && !hasAtLeastOneQuestItem(killer, CLAY_DOUGH, PATTERN_OF_KEYHOLE) && (getQuestItemsCount(killer, TOAD_LORD_SAC) < 10))
 					{
 						giveItems(killer, TOAD_LORD_SAC, 1);
-						if (getQuestItemsCount(killer, TOAD_LORD_SAC) == 10)
+						if (getQuestItemsCount(killer, TOAD_LORD_SAC) >= 10)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if ((getQuestItemsCount(killer, STAKATO_SHELL) >= 20) && (getQuestItemsCount(killer, MARSH_SPIDER_THORN) >= 10))
@@ -412,7 +416,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					if (hasQuestItems(killer, RING_OF_TESTIMONY_2ND, NIKOLAS_LIST) && !hasAtLeastOneQuestItem(killer, CLAY_DOUGH, PATTERN_OF_KEYHOLE) && (getQuestItemsCount(killer, MARSH_SPIDER_THORN) < 10))
 					{
 						giveItems(killer, MARSH_SPIDER_THORN, 1);
-						if (getQuestItemsCount(killer, MARSH_SPIDER_THORN) == 10)
+						if (getQuestItemsCount(killer, MARSH_SPIDER_THORN) >= 10)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if ((getQuestItemsCount(killer, STAKATO_SHELL) >= 20) && (getQuestItemsCount(killer, TOAD_LORD_SAC) >= 10))
@@ -497,7 +501,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 						{
 							giveAdena(player, 217682, true);
 							giveItems(player, MARK_OF_PROSPERITY, 1);
-							addExpAndSp(player, 1199958, 80080);
+							addExpAndSp(player, 599979, 40040);
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
 							htmltext = "30104-13.html";
@@ -563,7 +567,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 							}
 							else
 							{
-								takeItems(player, BRIGHTS_LIST, 1);
+								takeItems(player, BRIGHTS_LIST, -1);
 								takeItems(player, MANDRAGORA_PETAL, -1);
 								takeItems(player, CRIMSON_MOSS, -1);
 								giveItems(player, MANDRAGORA_BOUGUET, 1);
@@ -630,12 +634,12 @@ public class Q00221_TestimonyOfProsperity extends Quest
 							if (hasQuestItems(player, RECEIPT_OF_CONTRIBUTION_1ST, RECEIPT_OF_CONTRIBUTION_2ND, RECEIPT_OF_CONTRIBUTION_3RD, RECEIPT_OF_CONTRIBUTION_4TH, RECEIPT_OF_CONTRIBUTION_5TH))
 							{
 								giveItems(player, OLD_ACCOUNT_BOOK, 1);
-								takeItems(player, COLLECTION_LICENSE, 1);
-								takeItems(player, RECEIPT_OF_CONTRIBUTION_1ST, 1);
-								takeItems(player, RECEIPT_OF_CONTRIBUTION_2ND, 1);
-								takeItems(player, RECEIPT_OF_CONTRIBUTION_3RD, 1);
-								takeItems(player, RECEIPT_OF_CONTRIBUTION_4TH, 1);
-								takeItems(player, RECEIPT_OF_CONTRIBUTION_5TH, 1);
+								takeItems(player, COLLECTION_LICENSE, -1);
+								takeItems(player, RECEIPT_OF_CONTRIBUTION_1ST, -1);
+								takeItems(player, RECEIPT_OF_CONTRIBUTION_2ND, -1);
+								takeItems(player, RECEIPT_OF_CONTRIBUTION_3RD, -1);
+								takeItems(player, RECEIPT_OF_CONTRIBUTION_4TH, -1);
+								takeItems(player, RECEIPT_OF_CONTRIBUTION_5TH, -1);
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 								if (hasQuestItems(player, BLESSED_SEED, EMILYS_RECIPE, LILITHS_ELVEN_WAFER))
 								{
@@ -666,7 +670,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					{
 						if (hasQuestItems(player, LOCKIRINS_1ST_NOTICE) && !hasAtLeastOneQuestItem(player, CONTRIBUTION_OF_SHARI, RECEIPT_OF_CONTRIBUTION_1ST))
 						{
-							takeItems(player, LOCKIRINS_1ST_NOTICE, 1);
+							takeItems(player, LOCKIRINS_1ST_NOTICE, -1);
 							htmltext = "30532-01.html";
 						}
 						else if (!hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_1ST, CONTRIBUTION_OF_SHARI, LOCKIRINS_1ST_NOTICE))
@@ -675,7 +679,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 						}
 						else if (hasQuestItems(player, CONTRIBUTION_OF_SHARI) && !hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_1ST, LOCKIRINS_1ST_NOTICE))
 						{
-							takeItems(player, CONTRIBUTION_OF_SHARI, 1);
+							takeItems(player, CONTRIBUTION_OF_SHARI, -1);
 							giveItems(player, RECEIPT_OF_CONTRIBUTION_1ST, 1);
 							htmltext = "30532-03.html";
 						}
@@ -692,7 +696,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					{
 						if (hasQuestItems(player, LOCKIRINS_2ND_NOTICE) && !hasQuestItems(player, RECEIPT_OF_CONTRIBUTION_2ND) && ((getQuestItemsCount(player, CONTRIBUTION_OF_MION) + getQuestItemsCount(player, CONTRIBUTION_OF_MARYSE)) < 2))
 						{
-							takeItems(player, LOCKIRINS_2ND_NOTICE, 1);
+							takeItems(player, LOCKIRINS_2ND_NOTICE, -1);
 							htmltext = "30533-01.html";
 						}
 						else if (!hasAtLeastOneQuestItem(player, LOCKIRINS_2ND_NOTICE, RECEIPT_OF_CONTRIBUTION_2ND) && ((getQuestItemsCount(player, CONTRIBUTION_OF_MION) + getQuestItemsCount(player, CONTRIBUTION_OF_MARYSE)) < 2))
@@ -701,8 +705,8 @@ public class Q00221_TestimonyOfProsperity extends Quest
 						}
 						else if (!hasAtLeastOneQuestItem(player, LOCKIRINS_2ND_NOTICE, RECEIPT_OF_CONTRIBUTION_2ND) && hasQuestItems(player, CONTRIBUTION_OF_MION, CONTRIBUTION_OF_MARYSE))
 						{
-							takeItems(player, CONTRIBUTION_OF_MION, 1);
-							takeItems(player, CONTRIBUTION_OF_MARYSE, 1);
+							takeItems(player, CONTRIBUTION_OF_MION, -1);
+							takeItems(player, CONTRIBUTION_OF_MARYSE, -1);
 							giveItems(player, RECEIPT_OF_CONTRIBUTION_2ND, 1);
 							htmltext = "30533-03.html";
 						}
@@ -719,7 +723,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					{
 						if (hasQuestItems(player, LOCKIRINS_3RD_NOTICE) && !hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_3RD, PROCURATION_OF_TOROCCO))
 						{
-							takeItems(player, LOCKIRINS_3RD_NOTICE, 1);
+							takeItems(player, LOCKIRINS_3RD_NOTICE, -1);
 							htmltext = "30534-01.html";
 						}
 						else if (!hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_3RD, PROCURATION_OF_TOROCCO, LOCKIRINS_3RD_NOTICE))
@@ -743,7 +747,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					{
 						if (hasQuestItems(player, LOCKIRINS_4TH_NOTICE) && !hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_4TH, RECEIPT_OF_BOLTER))
 						{
-							takeItems(player, LOCKIRINS_4TH_NOTICE, 1);
+							takeItems(player, LOCKIRINS_4TH_NOTICE, -1);
 							htmltext = "30535-01.html";
 						}
 						else if (!hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_4TH, RECEIPT_OF_BOLTER, LOCKIRINS_4TH_NOTICE))
@@ -752,7 +756,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 						}
 						else if (hasQuestItems(player, RECEIPT_OF_BOLTER) && !hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_4TH, LOCKIRINS_4TH_NOTICE))
 						{
-							takeItems(player, RECEIPT_OF_BOLTER, 1);
+							takeItems(player, RECEIPT_OF_BOLTER, -1);
 							giveItems(player, RECEIPT_OF_CONTRIBUTION_4TH, 1);
 							htmltext = "30535-03.html";
 						}
@@ -769,7 +773,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					{
 						if (hasQuestItems(player, LOCKIRINS_5TH_NOTICE) && !hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_5TH, CONTRIBUTION_OF_TOMA))
 						{
-							takeItems(player, LOCKIRINS_5TH_NOTICE, 1);
+							takeItems(player, LOCKIRINS_5TH_NOTICE, -1);
 							htmltext = "30536-01.html";
 						}
 						else if (!hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_5TH, CONTRIBUTION_OF_TOMA, LOCKIRINS_5TH_NOTICE))
@@ -778,7 +782,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 						}
 						else if (hasQuestItems(player, CONTRIBUTION_OF_TOMA) && !hasAtLeastOneQuestItem(player, RECEIPT_OF_CONTRIBUTION_5TH, LOCKIRINS_5TH_NOTICE))
 						{
-							takeItems(player, CONTRIBUTION_OF_TOMA, 1);
+							takeItems(player, CONTRIBUTION_OF_TOMA, -1);
 							giveItems(player, RECEIPT_OF_CONTRIBUTION_5TH, 1);
 							htmltext = "30536-03.html";
 						}
@@ -808,7 +812,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 							{
 								takeItems(player, ANIMAL_SKIN, 10);
 								giveItems(player, CONTRIBUTION_OF_MARYSE, 1);
-								takeItems(player, MARYSES_REQUEST, 1);
+								takeItems(player, MARYSES_REQUEST, -1);
 								htmltext = "30553-03.html";
 							}
 						}
@@ -910,7 +914,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 					{
 						if (!hasAtLeastOneQuestItem(player, CLAY_DOUGH, PATTERN_OF_KEYHOLE, NIKOLAS_LIST, MAPHR_TABLET_FRAGMENT))
 						{
-							takeItems(player, PARMANS_LETTER, 1);
+							takeItems(player, PARMANS_LETTER, -1);
 							htmltext = "30621-01.html";
 						}
 						else if (hasQuestItems(player, CLAY_DOUGH) && !hasAtLeastOneQuestItem(player, PATTERN_OF_KEYHOLE, NIKOLAS_LIST, MAPHR_TABLET_FRAGMENT))
@@ -920,7 +924,7 @@ public class Q00221_TestimonyOfProsperity extends Quest
 						else if (hasQuestItems(player, PATTERN_OF_KEYHOLE) && !hasAtLeastOneQuestItem(player, CLAY_DOUGH, NIKOLAS_LIST, MAPHR_TABLET_FRAGMENT))
 						{
 							giveItems(player, RECIPE_TITAN_KEY, 1);
-							takeItems(player, PATTERN_OF_KEYHOLE, 1);
+							takeItems(player, PATTERN_OF_KEYHOLE, -1);
 							giveItems(player, NIKOLAS_LIST, 1);
 							qs.setCond(7, true);
 							htmltext = "30621-06.html";

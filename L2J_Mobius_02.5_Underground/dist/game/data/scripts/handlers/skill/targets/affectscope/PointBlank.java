@@ -34,11 +34,20 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * Point Blank affect scope implementation. Gathers targets in specific radius except initial target.
+ * This class handles the {@code PointBlank} affect scope.<br>
+ * It gathers all targets within a specific radius while excluding the initial target.
  * @author Nik
  */
 public class PointBlank implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by the skill and performs an action on each.<br>
+	 * This method handles range, visibility, and target limits based on the {@code Skill} configuration.
+	 * @param creature The {@code Creature} casting the skill.
+	 * @param target The primary {@code WorldObject} target of the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -112,6 +121,11 @@ public class PointBlank implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific scope type for this handler.<br>
+	 * This method identifies the effect as {@code POINT_BLANK}.
+	 * @return The {@code AffectScope} enum value representing the point blank range.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

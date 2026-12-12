@@ -27,6 +27,13 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Represents a collection of {@code costume} items associated with a specific {@code skill}.<br>
+ * This class stores the unique identifier and the set of available costumes for a given mechanic.
+ * @param id The collection id.
+ * @param skill The associated {@code Skill}.
+ * @param costumes The available {@code Costume} items.
+ */
 public record CostumeCollection(int id, Skill skill, Set<?> costumes)
 {
 }

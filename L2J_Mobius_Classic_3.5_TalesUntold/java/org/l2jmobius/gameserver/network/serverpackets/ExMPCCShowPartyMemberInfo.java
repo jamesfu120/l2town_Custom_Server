@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display information about party members.<br>
+ * It provides details regarding the current {@code Party} composition to the player.
  * @author chris_00
  */
 public class ExMPCCShowPartyMemberInfo extends ServerPacket
 {
 	private final Party _party;
 	
+	/**
+	 * This constructor initializes the packet with a specific {@code Party}.<br>
+	 * It stores the {@code party} object for use during packet processing.
+	 * @param party The {@code Party} to be included in this packet.
+	 */
 	public ExMPCCShowPartyMemberInfo(Party party)
 	{
 		_party = party;

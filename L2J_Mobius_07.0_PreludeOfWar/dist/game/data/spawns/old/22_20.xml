@@ -1,5 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren21_2220_rrug05" minZ="-3568" maxZ="-2968">
+				<node x="91070" y="92840" />
+				<node x="86774" y="94622" />
+				<node x="86165" y="93839" />
+				<node x="85237" y="94836" />
+				<node x="83887" y="93863" />
+				<node x="84716" y="93221" />
+				<node x="85714" y="92670" />
+				<node x="86767" y="90828" />
+				<node x="90862" y="90747" />
+				<node x="91384" y="91633" />
+				<node x="92561" y="92566" />
+				<node x="92346" y="93226" />
+			</territory>
+		</territories>
+		<npc id="18868" count="1" respawnTime="10sec" respawnRandom="5sec" /> <!-- Vitality Plant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_qm2220_04" minZ="-3496" maxZ="-3096">
+				<node x="82892" y="86896" />
+				<node x="83512" y="86424" />
+				<node x="85716" y="88811" />
+				<node x="85387" y="89905" />
+				<node x="83340" y="88824" />
+			</territory>
+		</territories>
+		<npc id="20780" count="4" respawnTime="30sec" respawnRandom="5sec" /> <!-- Bloody Axe's Escort -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren21_qm2220_05" minZ="-3556" maxZ="-3256">
+				<node x="82832" y="92484" />
+				<node x="82672" y="91491" />
+				<node x="85020" y="91044" />
+				<node x="84858" y="92012" />
+			</territory>
+		</territories>
+		<npc id="20780" count="3" respawnTime="30sec" respawnRandom="5sec" /> <!-- Bloody Axe's Escort -->
+	</spawn>
 	<spawn name="22_20">
 		<group>
 			<npc id="20577" x="94897" y="75596" z="-3512" heading="37092" respawnTime="60sec" /> <!-- Leto Lizardman -->
@@ -22,16 +64,8 @@
 			<npc id="20581" x="95343" y="75885" z="-3512" heading="45782" respawnTime="60sec" /> <!-- Leto Lizardman Shaman -->
 			<npc id="20582" x="98014" y="76639" z="-3552" heading="18442" respawnTime="60sec" /> <!-- Leto Lizardman Overlord -->
 			<npc id="20582" x="95425" y="78724" z="-3512" heading="22665" respawnTime="60sec" /> <!-- Leto Lizardman Overlord -->
-			<npc id="20780" x="83021" y="91920" z="-3472" heading="43462" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="20780" x="83767" y="91980" z="-3536" heading="26127" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="20780" x="84449" y="91167" z="-3528" heading="48710" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
 			<npc id="20780" x="83395" y="91302" z="-3408" heading="33521" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="20780" x="83419" y="87630" z="-3320" heading="34921" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="20780" x="83392" y="86801" z="-3224" heading="45417" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="20780" x="84831" y="87958" z="-3232" heading="61740" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
 			<npc id="20780" x="84308" y="89510" z="-3376" heading="27811" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="20780" x="85294" y="88944" z="-3296" heading="54807" respawnTime="30sec" /> <!-- Bloody Axe's Escort -->
-			<npc id="18868" x="86918" y="90951" z="-3208" respawnTime="60sec" /> <!-- Vitality Plant -->
 			<npc id="32740" x="94874" y="83585" z="-3416" heading="29836" respawnTime="60sec" /> <!-- Batracos - Gatekeeper -->
 			<npc id="32741" x="86486" y="86105" z="-2880" heading="51036" respawnTime="60sec" /> <!-- Ankumi - Researcher -->
 			<npc id="32742" x="86351" y="85797" z="-2872" heading="64112" respawnTime="60sec" /> <!-- Laki - Investigator -->

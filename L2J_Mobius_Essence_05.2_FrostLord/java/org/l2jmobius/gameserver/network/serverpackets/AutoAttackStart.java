@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client that a character has started an auto-attack.<br>
+ * It is used to synchronize the combat state between the server and the client.
+ */
 public class AutoAttackStart extends ServerPacket
 {
 	private final int _targetObjId;
 	
+	/**
+	 * This constructor initializes a new {@code AutoAttackStart} packet.<br>
+	 * It sets the ID of the target object to be attacked.
+	 * @param targetId The unique identifier of the target object.
+	 */
 	public AutoAttackStart(int targetId)
 	{
 		_targetObjId = targetId;
@@ -40,6 +49,12 @@ public class AutoAttackStart extends ServerPacket
 		buffer.writeInt(_targetObjId);
 	}
 	
+	/**
+	 * Checks if the packet can be dropped by the server.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

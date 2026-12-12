@@ -103,6 +103,11 @@ public class Q00781_UtilizeTheDarknessSeedOfAnnihilation extends Quest
 			}
 			case "clemis_q0781_04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -201,7 +206,7 @@ public class Q00781_UtilizeTheDarknessSeedOfAnnihilation extends Quest
 					qs.setCond(2, true);
 				}
 				
-				if ((getQuestItemsCount(killer, SOUL_STONE_DUST) == MAX_COUNT) && qs.isCond(2))
+				if ((getQuestItemsCount(killer, SOUL_STONE_DUST) >= MAX_COUNT) && qs.isCond(2))
 				{
 					qs.setCond(3, true);
 				}

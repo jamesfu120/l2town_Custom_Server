@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.conditions.ICondition;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if an NPC meets a specific level requirement.<br>
+ * This {@code NpcLevelCondition} evaluates the level of a {@code Creature} against a target value.
  * @author Sdw
  */
 public class NpcLevelCondition implements ICondition
@@ -29,15 +31,32 @@ public class NpcLevelCondition implements ICondition
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Creates a new {@code NpcLevelCondition} using the provided statistics.<br>
+	 * This constructor extracts level requirements from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing {@code minLevel} and {@code maxLevel} values.
+	 */
 	public NpcLevelCondition(StatSet params)
 	{
 		_minLevel = params.getInt("minLevel");
 		_maxLevel = params.getInt("maxLevel");
 	}
 	
+	/**
+	 * Checks if a {@code WorldObject} is an NPC within a specific level range.<br>
+	 * This method verifies the level of the creature associated with the object.
+	 * @param creature The {@code Creature} performing the check.
+	 * @param object The {@code WorldObject} to be validated.
+	 * @return {@code true} if the object is an NPC and its level is between {@code _minLevel} and {@code _maxLevel}, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Creature creature, WorldObject object)
 	{
-		return object.isNpc() && (object.asCreature().getLevel() >= _minLevel) && (object.asCreature().getLevel() < _maxLevel);
+		if (object.isNpc())
+		{
+			return (object.asCreature().getLevel() >= _minLevel) && (object.asCreature().getLevel() < _maxLevel);
+		}
+		
+		return false;
 	}
 }

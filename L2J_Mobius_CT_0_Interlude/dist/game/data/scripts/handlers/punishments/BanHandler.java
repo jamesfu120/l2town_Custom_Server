@@ -28,11 +28,18 @@ import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 import org.l2jmobius.gameserver.network.serverpackets.ServerClose;
 
 /**
- * This class handles ban punishment.
+ * This class manages the logic for applying ban punishments to players.<br>
+ * It ensures that banned accounts are restricted from accessing the game world.
  * @author UnAfraid
  */
 public class BanHandler implements IPunishmentHandler
 {
+	/**
+	 * Starts the punishment process for a specific task.<br>
+	 * This method identifies affected players based on the {@code PunishmentTask} data.<br>
+	 * It applies the ban to characters, accounts, IP addresses, or hardware IDs.
+	 * @param task The {@code PunishmentTask} containing the details of the punishment.
+	 */
 	@Override
 	public void onStart(PunishmentTask task)
 	{
@@ -94,6 +101,11 @@ public class BanHandler implements IPunishmentHandler
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code PunishmentTask} finishes.<br>
+	 * It currently performs no actions.
+	 * @param task The {@code PunishmentTask} that has ended.
+	 */
 	@Override
 	public void onEnd(PunishmentTask task)
 	{
@@ -101,14 +113,21 @@ public class BanHandler implements IPunishmentHandler
 	}
 	
 	/**
-	 * Applies all punishment effects from the player.
-	 * @param player
+	 * This method applies the ban to a specific {@code Player}.<br>
+	 * It disconnects the player from the game world.<br>
+	 * The disconnection uses the {@code LeaveWorld.STATIC_PACKET}.
+	 * @param player The {@code Player} object to be disconnected.
 	 */
 	private void applyToPlayer(Player player)
 	{
 		Disconnection.of(player).storeAndDeleteWith(ServerClose.STATIC_PACKET);
 	}
 	
+	/**
+	 * Retrieves the type of punishment associated with this handler.<br>
+	 * This method returns a constant value from {@code PunishmentType}.
+	 * @return The {@code PunishmentType} for this handler.
+	 */
 	@Override
 	public PunishmentType getType()
 	{

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Egg Delivery (621)
+ */
 public class Q00621_EggDelivery extends Quest
 {
 	// NPCs
@@ -43,7 +46,7 @@ public class Q00621_EggDelivery extends Quest
 	private static final int FEE_OF_BOILED_EGG = 7196;
 	
 	// Rewards
-	private static final int HASTE_POTION = 1062;
+	private static final int HASTE_POTION = 734;
 	private static final int[] RECIPES =
 	{
 		6847,
@@ -73,12 +76,22 @@ public class Q00621_EggDelivery extends Quest
 		{
 			case "31521-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 68))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, BOILED_EGGS, 5);
 				break;
 			}
 			case "31543-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, BOILED_EGGS))
+				{
+					break;
+				}
+				
 				st.setCond(2);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, BOILED_EGGS, 1);
@@ -87,6 +100,11 @@ public class Q00621_EggDelivery extends Quest
 			}
 			case "31544-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, BOILED_EGGS))
+				{
+					break;
+				}
+				
 				st.setCond(3);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, BOILED_EGGS, 1);
@@ -95,6 +113,11 @@ public class Q00621_EggDelivery extends Quest
 			}
 			case "31545-02.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, BOILED_EGGS))
+				{
+					break;
+				}
+				
 				st.setCond(4);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, BOILED_EGGS, 1);
@@ -103,6 +126,11 @@ public class Q00621_EggDelivery extends Quest
 			}
 			case "31546-02.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, BOILED_EGGS))
+				{
+					break;
+				}
+				
 				st.setCond(5);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, BOILED_EGGS, 1);
@@ -111,6 +139,11 @@ public class Q00621_EggDelivery extends Quest
 			}
 			case "31547-02.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, BOILED_EGGS))
+				{
+					break;
+				}
+				
 				st.setCond(6);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, BOILED_EGGS, 1);
@@ -128,12 +161,17 @@ public class Q00621_EggDelivery extends Quest
 				else
 				{
 					st.setCond(7, true);
-					takeItems(player, FEE_OF_BOILED_EGG, 5);
+					takeItems(player, FEE_OF_BOILED_EGG, -1);
 				}
 				break;
 			}
 			case "31584-02.htm":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				if (getRandom(5) < 1)
 				{
 					rewardItems(player, RECIPES[getRandom(3)], 1);
@@ -188,7 +226,7 @@ public class Q00621_EggDelivery extends Quest
 					}
 					case PULIN:
 					{
-						if ((cond == 1) && (getQuestItemsCount(player, BOILED_EGGS) == 5))
+						if ((cond == 1) && (getQuestItemsCount(player, BOILED_EGGS) >= 5))
 						{
 							htmltext = "31543-01.htm";
 						}
@@ -200,7 +238,7 @@ public class Q00621_EggDelivery extends Quest
 					}
 					case NAFF:
 					{
-						if ((cond == 2) && (getQuestItemsCount(player, BOILED_EGGS) == 4))
+						if ((cond == 2) && (getQuestItemsCount(player, BOILED_EGGS) >= 4))
 						{
 							htmltext = "31544-01.htm";
 						}
@@ -212,7 +250,7 @@ public class Q00621_EggDelivery extends Quest
 					}
 					case CROCUS:
 					{
-						if ((cond == 3) && (getQuestItemsCount(player, BOILED_EGGS) == 3))
+						if ((cond == 3) && (getQuestItemsCount(player, BOILED_EGGS) >= 3))
 						{
 							htmltext = "31545-01.htm";
 						}
@@ -224,7 +262,7 @@ public class Q00621_EggDelivery extends Quest
 					}
 					case KUBER:
 					{
-						if ((cond == 4) && (getQuestItemsCount(player, BOILED_EGGS) == 2))
+						if ((cond == 4) && (getQuestItemsCount(player, BOILED_EGGS) >= 2))
 						{
 							htmltext = "31546-01.htm";
 						}
@@ -236,7 +274,7 @@ public class Q00621_EggDelivery extends Quest
 					}
 					case BEOLIN:
 					{
-						if ((cond == 5) && (getQuestItemsCount(player, BOILED_EGGS) == 1))
+						if ((cond == 5) && (getQuestItemsCount(player, BOILED_EGGS) >= 1))
 						{
 							htmltext = "31547-01.htm";
 						}

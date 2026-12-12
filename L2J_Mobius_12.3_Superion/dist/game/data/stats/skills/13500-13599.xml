@@ -150,17 +150,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
 				<amount>-100</amount>
@@ -235,6 +232,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
@@ -265,12 +263,13 @@
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -349,13 +348,12 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<TURN_STONE>50</TURN_STONE>
-				<KNOCKBACK>40</KNOCKBACK>
-				<KNOCKDOWN>40</KNOCKDOWN>
+				<PETRIFICATION>50</PETRIFICATION>
+				<CONFUSION>40</CONFUSION>
 				<PULL>40</PULL>
 			</effect>
 			<effect name="AttackTrait">
-				<TURN_STONE>50</TURN_STONE>
+				<PETRIFICATION>50</PETRIFICATION>
 				<PULL>40</PULL>
 			</effect>
 			<effect name="CriticalDamage">
@@ -408,15 +406,13 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<TURN_STONE>50</TURN_STONE>
-				<KNOCKBACK>40</KNOCKBACK>
-				<KNOCKDOWN>40</KNOCKDOWN>
+				<PETRIFICATION>50</PETRIFICATION>
+				<CONFUSION>40</CONFUSION>
 				<PULL>40</PULL>
 			</effect>
 			<effect name="AttackTrait">
-				<TURN_STONE>50</TURN_STONE>
-				<KNOCKBACK>40</KNOCKBACK>
-				<KNOCKDOWN>40</KNOCKDOWN>
+				<PETRIFICATION>50</PETRIFICATION>
+				<CONFUSION>40</CONFUSION>
 				<PULL>40</PULL>
 			</effect>
 			<effect name="CriticalDamage">
@@ -481,8 +477,7 @@
 				<dispel>KNOCKDOWN,9</dispel>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>40</KNOCKBACK>
-				<KNOCKDOWN>40</KNOCKDOWN>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -650,7 +645,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalDamage">
@@ -725,7 +720,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>1</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalDamage">
@@ -792,9 +787,8 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>25</HOLD>
-				<SHOCK>25</SHOCK>
-				<DERANGEMENT>25</DERANGEMENT>
+				<OBSTRUCTION>25</OBSTRUCTION>
+				<CONFUSION>25</CONFUSION>
 			</effect>
 			<effect name="CriticalDamage">
 				<amount>15</amount>
@@ -832,18 +826,14 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>20</BLEED>
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>20</DERANGEMENT>
-				<PARALYZE>20</PARALYZE>
-				<SLEEP>20</SLEEP>
+				<INFECTION>20</INFECTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>20</BLEED>
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>20</DERANGEMENT>
-				<PARALYZE>20</PARALYZE>
-				<SLEEP>20</SLEEP>
+				<INFECTION>20</INFECTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="DamageShield">
 				<amount>5</amount>
@@ -950,8 +940,7 @@
 		<staticReuse>true</staticReuse>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1977,17 +1966,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -2081,41 +2067,125 @@
 		<magicLevel>3</magicLevel>
 		<effects>
 			<effect name="AttackAttribute">
-				<amount>50</amount>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="AttackAttribute">
-				<amount>50</amount>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="AttackAttribute">
-				<amount>50</amount>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="AttackAttribute">
-				<amount>50</amount>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
 				<attribute>EARTH</attribute>
 			</effect>
 			<effect name="AttackAttribute">
-				<amount>50</amount>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="AttackAttribute">
-				<amount>50</amount>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
 				<attribute>DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLUNT>3</BLUNT>
-				<SWORD>3</SWORD>
-				<DUAL>3</DUAL>
-				<ANCIENTSWORD>3</ANCIENTSWORD>
-				<DAGGER>3</DAGGER>
-				<RAPIER>3</RAPIER>
-				<DUALFIST>3</DUALFIST>
-				<DUALDAGGER>3</DUALDAGGER>
-				<BOW>3</BOW>
-				<CROSSBOW>3</CROSSBOW>
-				<TWOHANDCROSSBOW>3</TWOHANDCROSSBOW>
+				<BLUNT>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</BLUNT>
+				<SWORD>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</SWORD>
+				<DUAL>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</DUAL>
+				<ANCIENTSWORD>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</ANCIENTSWORD>
+				<DAGGER>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</DAGGER>
+				<RAPIER>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</RAPIER>
+				<DUALFIST>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</DUALFIST>
+				<DUALDAGGER>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</DUALDAGGER>
+				<BOW>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</BOW>
+				<CROSSBOW>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</CROSSBOW>
+				<TWOHANDCROSSBOW>
+					<value level="1">3</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</TWOHANDCROSSBOW>
+			</effect>
+			<effect name="PveMagicalSkillDefenceBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDefenceBonus">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">3</value>
+					<value level="3">7</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -2172,10 +2242,10 @@
 			</effect>
 			<effect name="DamageShieldResist">
 				<amount>
-					<value level="1">1</value>
-					<value level="2">1</value>
-					<value level="3">2</value>
-					<value level="4">3</value>
+					<value level="1">6</value>
+					<value level="2">6</value>
+					<value level="3">14</value>
+					<value level="4">20</value>
 				</amount>
 			</effect>
 			<effect name="DefenceAttribute">
@@ -2260,6 +2330,15 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceMagicCriticalRate">
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">0</value>
+					<value level="4">15</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefencePhysicalSkillCriticalRate">
 				<amount>
 					<value level="1">0</value>
 					<value level="2">0</value>

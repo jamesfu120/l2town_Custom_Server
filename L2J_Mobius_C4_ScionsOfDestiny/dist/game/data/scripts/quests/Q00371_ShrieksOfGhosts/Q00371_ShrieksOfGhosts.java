@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Shrieks of Ghosts (371)
+ */
 public class Q00371_ShrieksOfGhosts extends Quest
 {
 	private static class DropInfo
@@ -59,6 +62,9 @@ public class Q00371_ShrieksOfGhosts extends Quest
 	private static final int REVA = 30867;
 	private static final int PATRIN = 30929;
 	
+	// Monster
+	private static final int HALLATES_COMMANDER = 20824;
+	
 	// Item
 	private static final int URN = 5903;
 	private static final int PORCELAIN = 6002;
@@ -67,9 +73,9 @@ public class Q00371_ShrieksOfGhosts extends Quest
 	private static final Map<Integer, DropInfo> MOBS = new HashMap<>();
 	static
 	{
-		MOBS.put(20818, new DropInfo(350, 400)); // hallates_warrior
-		MOBS.put(20820, new DropInfo(583, 673)); // hallates_knight
-		MOBS.put(20824, new DropInfo(458, 538)); // hallates_commander
+		MOBS.put(20818, new DropInfo(380, 430)); // hallates_warrior
+		MOBS.put(20820, new DropInfo(480, 560)); // hallates_knight
+		MOBS.put(HALLATES_COMMANDER, new DropInfo(500, 580));
 	}
 	
 	public Q00371_ShrieksOfGhosts()
@@ -95,6 +101,11 @@ public class Q00371_ShrieksOfGhosts extends Quest
 		{
 			case "30867-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 59))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -120,6 +131,11 @@ public class Q00371_ShrieksOfGhosts extends Quest
 			}
 			case "30867-10.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -210,13 +226,15 @@ public class Q00371_ShrieksOfGhosts extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		// The warrior and knight drop for a random party member, the commander only for its killer.
+		final int npcId = npc.getId();
+		final QuestState qs = (npcId == HALLATES_COMMANDER) ? getQuestState(killer, false) : getRandomPartyMemberState(killer, -1, 1, npc);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
 		{
 			return;
 		}
 		
-		final DropInfo info = MOBS.get(npc.getId());
+		final DropInfo info = MOBS.get(npcId);
 		final int random = getRandom(1000);
 		if (random < info.getFirstChance())
 		{

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="VarkaSilenos">
-		<group>
-			<!-- Varka's Chief Horus -->
-			<npc id="27503" x="105551" y="-43047" z="-1727" respawnTime="120sec" />
-		</group>
+	<spawn>
+		<territories>
+			<territory name="godard28_mb2316_02" minZ="-1840" maxZ="-1240">
+				<node x="104936" y="-43276" />
+				<node x="105696" y="-43808" />
+				<node x="106428" y="-42924" />
+				<node x="106132" y="-42488" />
+				<node x="105076" y="-42480" />
+			</territory>
+		</territories>
+		<npc id="27503" count="1" respawnTime="5min" />
 	</spawn>
 </list>

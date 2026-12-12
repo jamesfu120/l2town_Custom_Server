@@ -26,12 +26,14 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.holders.MissionLevelHolder;
 import org.l2jmobius.gameserver.data.xml.MissionLevel;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.MissionLevelPlayerDataHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.MissionLevelDataHolder;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of rewards to the client for specific mission levels.<br>
+ * It is used to inform the player about what they can earn as they progress through daily missions.
  * @author Index
  */
 public class ExMissionLevelRewardList extends ServerPacket
@@ -40,11 +42,17 @@ public class ExMissionLevelRewardList extends ServerPacket
 	private final int _month;
 	private final int _maxNormalLevel;
 	private final MissionLevelHolder _holder;
-	private final MissionLevelPlayerDataHolder _info;
+	private final MissionLevelDataHolder _info;
 	private final List<Integer> _collectedNormalRewards;
 	private final List<Integer> _collectedKeyRewards;
 	private final List<Integer> _collectedBonusRewards;
 	
+	/**
+	 * Creates a new reward list for the current mission season.<br>
+	 * This constructor initializes data based on the provided {@code Player}.<br>
+	 * It retrieves progress and rewards from the player's mission data.
+	 * @param player The {@code Player} whose mission progress will be used.
+	 */
 	public ExMissionLevelRewardList(Player player)
 	{
 		final MissionLevel missionData = MissionLevel.getInstance();
@@ -64,7 +72,8 @@ public class ExMissionLevelRewardList extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_MISSION_LEVEL_REWARD_LIST.writeId(this, buffer);
-		if (_info.getCurrentLevel() == 0)
+		final int currentLevel = _info.getCurrentLevel();
+		if (currentLevel == 0)
 		{
 			buffer.writeInt(1); // 0 -> does not work, -1 -> game crushed
 			buffer.writeInt(3); // Type
@@ -76,7 +85,7 @@ public class ExMissionLevelRewardList extends ServerPacket
 			sendAvailableRewardsList(buffer, _info);
 		}
 		
-		buffer.writeInt(_info.getCurrentLevel()); // Level
+		buffer.writeInt(currentLevel); // Level
 		buffer.writeInt(getPercent(_info)); // PointPercent
 		buffer.writeInt(_year); // SeasonYear
 		buffer.writeInt(_month); // SeasonMonth
@@ -86,7 +95,7 @@ public class ExMissionLevelRewardList extends ServerPacket
 			boolean check = false;
 			for (int level = _maxNormalLevel; level <= _holder.getMaxLevel(); level++)
 			{
-				if ((level <= _info.getCurrentLevel()) && !_collectedBonusRewards.contains(level))
+				if ((level <= currentLevel) && !_collectedBonusRewards.contains(level))
 				{
 					check = true;
 					break;
@@ -111,7 +120,14 @@ public class ExMissionLevelRewardList extends ServerPacket
 		buffer.writeByte(0); // 464 - AccountLevelJumped
 	}
 	
-	private int getAvailableRewards(MissionLevelPlayerDataHolder info)
+	/**
+	 * Calculates the number of rewards a player is eligible to claim.<br>
+	 * It checks normal, key, and bonus rewards based on the current level.<br>
+	 * The method ensures that already collected rewards are not counted twice.
+	 * @param info The {@code MissionLevelDataHolder} containing the player's progress.
+	 * @return The total count of available rewards as an {@code int}.
+	 */
+	private int getAvailableRewards(MissionLevelDataHolder info)
 	{
 		int availableRewards = 0;
 		for (int level : _holder.getNormalRewards().keySet())
@@ -158,12 +174,19 @@ public class ExMissionLevelRewardList extends ServerPacket
 		return availableRewards;
 	}
 	
-	private int getTotalRewards(MissionLevelPlayerDataHolder info)
+	/**
+	 * Calculates the total number of rewards earned based on the player's current level.<br>
+	 * This includes normal, key, and bonus rewards.
+	 * @param info The {@code MissionLevelDataHolder} containing the player's progress.
+	 * @return The total count of rewards collected.
+	 */
+	private int getTotalRewards(MissionLevelDataHolder info)
 	{
 		int totalRewards = 0;
+		final int currentLevel = info.getCurrentLevel();
 		for (int level : _holder.getNormalRewards().keySet())
 		{
-			if (level <= info.getCurrentLevel())
+			if (level <= currentLevel)
 			{
 				totalRewards++;
 			}
@@ -171,28 +194,32 @@ public class ExMissionLevelRewardList extends ServerPacket
 		
 		for (int level : _holder.getKeyRewards().keySet())
 		{
-			if (level <= info.getCurrentLevel())
+			if (level <= currentLevel)
 			{
 				totalRewards++;
 			}
 		}
 		
-		if (_holder.getBonusRewardByLevelUp() && info.getCollectedSpecialReward() && _holder.getBonusRewardIsAvailable() && (_maxNormalLevel <= info.getCurrentLevel()))
+		final boolean collectedSpecialReward = info.getCollectedSpecialReward();
+		final boolean bonusRewardIsAvailable = _holder.getBonusRewardIsAvailable();
+		final boolean maxNormalLevelLeqCurrentLevel = (_maxNormalLevel <= currentLevel);
+		
+		if (_holder.getBonusRewardByLevelUp() && collectedSpecialReward && bonusRewardIsAvailable && (maxNormalLevelLeqCurrentLevel))
 		{
 			for (int level = _maxNormalLevel; level <= _holder.getMaxLevel(); level++)
 			{
-				if (level <= info.getCurrentLevel())
+				if (level <= currentLevel)
 				{
 					totalRewards++;
 					break;
 				}
 			}
 		}
-		else if (info.getCollectedSpecialReward() && _holder.getBonusRewardIsAvailable() && (_maxNormalLevel <= info.getCurrentLevel()))
+		else if (collectedSpecialReward && bonusRewardIsAvailable && (maxNormalLevelLeqCurrentLevel))
 		{
 			totalRewards++;
 		}
-		else if (_maxNormalLevel <= info.getCurrentLevel())
+		else if (maxNormalLevelLeqCurrentLevel)
 		{
 			totalRewards++;
 		}
@@ -200,17 +227,32 @@ public class ExMissionLevelRewardList extends ServerPacket
 		return totalRewards;
 	}
 	
-	private int getPercent(MissionLevelPlayerDataHolder info)
+	/**
+	 * Calculates the completion percentage of the current mission level.<br>
+	 * It compares the player's current experience against the required amount.<br>
+	 * If the player has reached the maximum level, it returns {@code 100}.
+	 * @param info The data holder containing the player's current progress.
+	 * @return The completion percentage as an {@code int}.
+	 */
+	private int getPercent(MissionLevelDataHolder info)
 	{
-		if (info.getCurrentLevel() >= _holder.getMaxLevel())
+		final int currentLevel = info.getCurrentLevel();
+		if (currentLevel >= _holder.getMaxLevel())
 		{
 			return 100;
 		}
 		
-		return (int) (((double) info.getCurrentEXP() / (double) _holder.getXPForSpecifiedLevel(info.getCurrentLevel())) * 100.0);
+		return (int) (((double) info.getCurrentEXP() / (double) _holder.getXPForSpecifiedLevel(currentLevel)) * 100.0);
 	}
 	
-	private void sendAvailableRewardsList(WriteBuffer buffer, MissionLevelPlayerDataHolder info)
+	/**
+	 * Writes the list of available rewards to the provided buffer.<br>
+	 * This method processes normal, key, and bonus rewards based on player progress.<br>
+	 * It checks which rewards are unlocked and whether they have been collected.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing packet data.
+	 * @param info The {@code MissionLevelDataHolder} containing current player mission stats.
+	 */
+	private void sendAvailableRewardsList(WriteBuffer buffer, MissionLevelDataHolder info)
 	{
 		buffer.writeInt(getTotalRewards(info)); // PkMissionLevelReward
 		for (int level : _holder.getNormalRewards().keySet())
@@ -233,13 +275,17 @@ public class ExMissionLevelRewardList extends ServerPacket
 			}
 		}
 		
-		if (_holder.getBonusRewardByLevelUp() && info.getCollectedSpecialReward() && _holder.getBonusRewardIsAvailable() && (_maxNormalLevel <= info.getCurrentLevel()))
+		final boolean collectedSpecialReward = info.getCollectedSpecialReward();
+		final boolean bonusRewardIsAvailable = _holder.getBonusRewardIsAvailable();
+		final int currentLevel = info.getCurrentLevel();
+		
+		if (_holder.getBonusRewardByLevelUp() && collectedSpecialReward && bonusRewardIsAvailable && (_maxNormalLevel <= currentLevel))
 		{
 			buffer.writeInt(3); // Type
 			int sendLevel = 0;
 			for (int level = _maxNormalLevel; level <= _holder.getMaxLevel(); level++)
 			{
-				if ((level <= info.getCurrentLevel()) && !_collectedBonusRewards.contains(level))
+				if ((level <= currentLevel) && !_collectedBonusRewards.contains(level))
 				{
 					sendLevel = level;
 					break;
@@ -249,17 +295,17 @@ public class ExMissionLevelRewardList extends ServerPacket
 			buffer.writeInt(sendLevel == 0 ? _holder.getMaxLevel() : sendLevel); // Level
 			buffer.writeInt(2); // State
 		}
-		else if (info.getCollectedSpecialReward() && _holder.getBonusRewardIsAvailable() && (_maxNormalLevel <= info.getCurrentLevel()))
+		else if (collectedSpecialReward && bonusRewardIsAvailable && (_maxNormalLevel <= currentLevel))
 		{
 			buffer.writeInt(3); // Type
 			buffer.writeInt(_holder.getMaxLevel()); // Level
 			buffer.writeInt(2); // State
 		}
-		else if (_maxNormalLevel <= info.getCurrentLevel())
+		else if (_maxNormalLevel <= currentLevel)
 		{
 			buffer.writeInt(3); // Type
 			buffer.writeInt(_holder.getMaxLevel()); // Level
-			buffer.writeInt(!info.getCollectedSpecialReward()); // State
+			buffer.writeInt(!collectedSpecialReward); // State
 		}
 	}
 }

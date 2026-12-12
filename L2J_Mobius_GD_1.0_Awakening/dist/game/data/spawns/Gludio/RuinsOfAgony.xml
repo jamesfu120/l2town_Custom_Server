@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_01" minZ="-3624" maxZ="-2624">
+				<node x="-57608" y="109044" />
+				<node x="-55716" y="110580" />
+				<node x="-56884" y="112668" />
+				<node x="-59680" y="114636" />
+			</territory>
+		</territories>
+		<npc id="20029" count="4" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="4" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="4" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="5" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_04" minZ="-3352" maxZ="-2752">
+				<node x="-59964" y="118248" />
+				<node x="-58064" y="117172" />
+				<node x="-55832" y="117392" />
+				<node x="-54700" y="118968" />
+				<node x="-55880" y="121344" />
+				<node x="-58400" y="120148" />
+			</territory>
+		</territories>
+		<npc id="20045" count="3" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="5" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="7" respawnTime="10sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="3" respawnTime="15sec" /> <!-- Raging Spartoi -->
+		<npc id="23096" count="5" respawnTime="15sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_06" minZ="-3476" maxZ="-2276">
+				<node x="-45072" y="121967" />
+				<node x="-46004" y="123595" />
+				<node x="-48479" y="123507" />
+				<node x="-49696" y="122204" />
+				<node x="-50340" y="121052" />
+				<node x="-44783" y="120487" />
+			</territory>
+		</territories>
+		<npc id="20026" count="10" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="7" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_07" minZ="-3240" maxZ="-2740">
+				<node x="-58976" y="114212" />
+				<node x="-57276" y="113004" />
+				<node x="-55848" y="117172" />
+				<node x="-57904" y="116944" />
+			</territory>
+		</territories>
+		<npc id="20054" count="7" respawnTime="10sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="3" respawnTime="15sec" /> <!-- Raging Spartoi -->
+		<npc id="23096" count="5" respawnTime="15sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_08" minZ="-3460" maxZ="-2860">
+				<node x="-55664" y="110652" />
+				<node x="-52788" y="113300" />
+				<node x="-53408" y="116096" />
+				<node x="-55380" y="116924" />
+				<node x="-56848" y="112736" />
+			</territory>
+		</territories>
+		<npc id="20035" count="7" respawnTime="15sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="7" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="8" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_09" minZ="-3116" maxZ="-2316">
+				<node x="-54512" y="119172" />
+				<node x="-50608" y="120916" />
+				<node x="-49872" y="122300" />
+				<node x="-54396" y="123420" />
+				<node x="-55684" y="121412" />
+			</territory>
+		</territories>
+		<npc id="20035" count="5" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20051" count="5" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="8" respawnTime="10sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="3" respawnTime="15sec" /> <!-- Raging Spartoi -->
+		<npc id="23096" count="5" respawnTime="15sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_10" minZ="-3588" maxZ="-2888">
+				<node x="-47004" y="118892" />
+				<node x="-48176" y="119592" />
+				<node x="-51196" y="119760" />
+				<node x="-53944" y="118720" />
+				<node x="-54516" y="117404" />
+				<node x="-51172" y="114832" />
+				<node x="-49348" y="115996" />
+			</territory>
+		</territories>
+		<npc id="20035" count="6" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="5" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="6" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_11" minZ="-3360" maxZ="-2760">
+				<node x="-40196" y="114100" />
+				<node x="-39552" y="116424" />
+				<node x="-41060" y="116628" />
+				<node x="-41992" y="115664" />
+				<node x="-41544" y="114172" />
+			</territory>
+		</territories>
+		<npc id="20026" count="1" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20035" count="2" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_12" minZ="-3264" maxZ="-2564">
+				<node x="-42252" y="112108" />
+				<node x="-41404" y="111832" />
+				<node x="-39668" y="112164" />
+				<node x="-39496" y="113244" />
+				<node x="-40056" y="113980" />
+				<node x="-41532" y="114016" />
+			</territory>
+		</territories>
+		<npc id="20026" count="5" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="4" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="6" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_13" minZ="-3484" maxZ="-2784">
+				<node x="-41408" y="109252" />
+				<node x="-39020" y="110144" />
+				<node x="-38564" y="110992" />
+				<node x="-39324" y="111660" />
+				<node x="-41320" y="111292" />
+				<node x="-41952" y="110260" />
+			</territory>
+		</territories>
+		<npc id="20054" count="5" respawnTime="8sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="4" respawnTime="15sec" /> <!-- Raging Spartoi -->
+		<npc id="23096" count="3" respawnTime="15sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_14" minZ="-3588" maxZ="-2688">
+				<node x="-41988" y="107264" />
+				<node x="-41556" y="109164" />
+				<node x="-42000" y="110264" />
+				<node x="-43836" y="109956" />
+				<node x="-45292" y="108788" />
+				<node x="-44856" y="107092" />
+				<node x="-43116" y="106228" />
+			</territory>
+		</territories>
+		<npc id="20054" count="8" respawnTime="10sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="4" respawnTime="15sec" /> <!-- Raging Spartoi -->
+		<npc id="23096" count="3" respawnTime="15sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_15" minZ="-3552" maxZ="-2952">
+				<node x="-50364" y="105700" />
+				<node x="-47616" y="105636" />
+				<node x="-46108" y="106512" />
+				<node x="-46868" y="107656" />
+				<node x="-50056" y="106592" />
+			</territory>
+		</territories>
+		<npc id="20054" count="8" respawnTime="10sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="4" respawnTime="15sec" /> <!-- Raging Spartoi -->
+		<npc id="23096" count="5" respawnTime="15sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_16" minZ="-3580" maxZ="-2680">
+				<node x="-56664" y="108292" />
+				<node x="-54872" y="110188" />
+				<node x="-54772" y="111252" />
+				<node x="-57360" y="109112" />
+			</territory>
+		</territories>
+		<npc id="20026" count="7" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="5" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_17" minZ="-3908" maxZ="-3108">
+				<node x="-53136" y="107048" />
+				<node x="-53440" y="108652" />
+				<node x="-54884" y="109444" />
+				<node x="-56156" y="107888" />
+				<node x="-54964" y="106360" />
+			</territory>
+		</territories>
+		<npc id="20026" count="6" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="5" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_18" minZ="-3904" maxZ="-3104">
+				<node x="-50652" y="108232" />
+				<node x="-49872" y="108764" />
+				<node x="-51068" y="110468" />
+				<node x="-53220" y="108716" />
+				<node x="-52928" y="107652" />
+			</territory>
+		</territories>
+		<npc id="20026" count="5" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="4" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="4" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="4" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="5" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_19" minZ="-3940" maxZ="-3140">
+				<node x="-49036" y="107564" />
+				<node x="-47264" y="108572" />
+				<node x="-47472" y="109268" />
+				<node x="-49844" y="108692" />
+				<node x="-50484" y="107956" />
+			</territory>
+		</territories>
+		<npc id="20054" count="6" respawnTime="10sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="4" respawnTime="15sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_20" minZ="-3728" maxZ="-2928">
+				<node x="-54388" y="109864" />
+				<node x="-53188" y="109056" />
+				<node x="-51140" y="110628" />
+				<node x="-52684" y="112604" />
+				<node x="-53948" y="111556" />
+			</territory>
+		</territories>
+		<npc id="20026" count="6" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="3" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="5" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="4" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="5" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_21" minZ="-3832" maxZ="-3032">
+				<node x="-47712" y="109316" />
+				<node x="-47352" y="110868" />
+				<node x="-47492" y="112276" />
+				<node x="-49736" y="114724" />
+				<node x="-52576" y="112616" />
+				<node x="-49760" y="108872" />
+			</territory>
+		</territories>
+		<npc id="20035" count="8" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="5" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="6" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="10" respawnTime="8sec" /> <!-- Ruin Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_22" minZ="-3952" maxZ="-3152">
+				<node x="-47112" y="108788" />
+				<node x="-46156" y="108736" />
+				<node x="-43584" y="110680" />
+				<node x="-44032" y="113848" />
+				<node x="-44700" y="114560" />
+				<node x="-47088" y="112264" />
+			</territory>
+		</territories>
+		<npc id="20035" count="7" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="5" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="6" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="8" respawnTime="8sec" /> <!-- Ruin Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_23" minZ="-3852" maxZ="-3052">
+				<node x="-47376" y="112452" />
+				<node x="-44880" y="114740" />
+				<node x="-44532" y="115632" />
+				<node x="-45368" y="117448" />
+				<node x="-46620" y="118436" />
+				<node x="-48760" y="116536" />
+				<node x="-49688" y="114780" />
+			</territory>
+		</territories>
+		<npc id="20035" count="7" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="6" respawnTime="15sec" /> <!-- Skeleton Scout -->
+		<npc id="20051" count="8" respawnTime="8sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="6" respawnTime="8sec" /> <!-- Ruin Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_24" minZ="-3688" maxZ="-2888">
+				<node x="-43640" y="112812" />
+				<node x="-42912" y="112592" />
+				<node x="-42320" y="113188" />
+				<node x="-42204" y="114508" />
+				<node x="-42948" y="115320" />
+				<node x="-43776" y="114704" />
+			</territory>
+		</territories>
+		<npc id="20026" count="4" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="3" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+		<npc id="20035" count="5" respawnTime="8sec" /> <!-- Skeleton Tracker -->
+		<npc id="20045" count="4" respawnTime="15sec" /> <!-- Skeleton Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_25" minZ="-3804" maxZ="-3004">
+				<node x="-42628" y="116652" />
+				<node x="-42116" y="117772" />
+				<node x="-42176" y="119248" />
+				<node x="-43272" y="119640" />
+				<node x="-44216" y="119016" />
+				<node x="-44996" y="117440" />
+				<node x="-44696" y="116268" />
+				<node x="-43764" y="115772" />
+			</territory>
+		</territories>
+		<npc id="20026" count="10" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="8" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_26" minZ="-3680" maxZ="-2880">
+				<node x="-46472" y="118532" />
+				<node x="-45280" y="117552" />
+				<node x="-44816" y="119936" />
+				<node x="-46324" y="120536" />
+			</territory>
+		</territories>
+		<npc id="20026" count="8" respawnTime="7sec" /> <!-- Ruin Zombie -->
+		<npc id="20029" count="8" respawnTime="10sec" /> <!-- Ruin Zombie Leader -->
+	</spawn>
+	<spawn name="RuinsOfAgony">
+		<group>
+			<npc id="20035" x="-56289" y="109956" z="-3192" heading="61375" respawnTime="60sec" /> <!-- Skeleton Tracker -->
+			<npc id="20035" x="-50531" y="123012" z="-2824" heading="13110" respawnTime="60sec" /> <!-- Skeleton Tracker -->
+			<npc id="20035" x="-39702" y="113618" z="-3080" heading="56764" respawnTime="60sec" /> <!-- Skeleton Tracker -->
+			<npc id="20060" x="-56270" y="121418" z="-2984" heading="29169" respawnTime="60sec" /> <!-- Raging Spartoi -->
+			<npc id="20060" x="-58798" y="116632" z="-3112" heading="42825" respawnTime="60sec" /> <!-- Raging Spartoi -->
+			<npc id="20060" x="-56488" y="111362" z="-3192" heading="49851" respawnTime="60sec" /> <!-- Raging Spartoi -->
+			<npc id="20062" x="-50260" y="122588" z="-2808" heading="63331" respawnTime="60sec" /> <!-- Tumran Bugbear -->
+			<npc id="23096" x="-50778" y="122891" z="-2824" heading="22137" respawnTime="60sec" /> <!-- Tumran Bugbear -->
+			<npc id="27451" x="-45983" y="115541" z="-3552" heading="18664" respawnTime="60sec" /> <!-- Kanilov -->
+			<npc id="30409" x="-53760" y="110720" z="-3584" respawnTime="60sec" /> <!-- Earth Snake -->
+			<npc id="33086" x="-41248" y="122848" z="-2912" respawnTime="60sec" /> <!-- Teleport Device -->
+			<npc id="33177" x="-41277" y="123031" z="-2912" heading="41720" respawnTime="60sec" /> <!-- Kallesin -->
+			<npc id="33425" x="-40491" y="122901" z="-2912" heading="31188" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33425" x="-42612" y="120326" z="-3472" heading="27832" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-40619" y="122876" z="-2912" heading="3280" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-40874" y="122730" z="-2912" heading="60432" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-40737" y="122742" z="-2912" heading="28348" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-40562" y="122849" z="-2912" heading="14700" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-40543" y="122970" z="-2912" heading="51108" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-42648" y="120358" z="-3464" heading="1000" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-41170" y="123097" z="-2912" heading="59492" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-42419" y="123572" z="-2864" heading="59264" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33426" x="-42377" y="123496" z="-2856" heading="19540" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33509" x="-46099" y="109405" z="-3808" heading="26248" respawnTime="60sec" /> <!-- Zenath -->
+			<npc id="33427" x="-42322" y="123773" z="-2885" heading="-3952" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33427" x="-40158" y="123730" z="-2894" heading="-29044" respawnTime="60sec" /> <!-- Guard -->
+		</group>
+	</spawn>
+</list>

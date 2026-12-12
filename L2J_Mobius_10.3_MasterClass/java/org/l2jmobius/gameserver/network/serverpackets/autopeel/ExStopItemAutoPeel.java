@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to stop the automatic peeling of an item.<br>
+ * It informs the game client that the {@code autopeel} action has been terminated.
  * @author Mobius
  */
 public class ExStopItemAutoPeel extends ServerPacket
 {
 	private final boolean _result;
 	
+	/**
+	 * Creates a new {@code ExStopItemAutoPeel} packet.<br>
+	 * This constructor sets the success status of the auto-peel action.
+	 * @param result The boolean value indicating if the operation succeeded.
+	 */
 	public ExStopItemAutoPeel(boolean result)
 	{
 		_result = result;

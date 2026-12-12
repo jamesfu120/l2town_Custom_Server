@@ -142,7 +142,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>BUGBEAR</clan>
 			</clanList>
@@ -767,7 +767,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="100450" /> <!-- Bloodthirsty Blood Sword - One-handed Sword -->
+		<equipment rhand="100450" chest="96089" /> <!-- Bloodthirsty Blood Sword - One-handed Sword / Aden Cloak -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="9777777" hpRegen="10.5" mp="18000" mpRegen="3.6" />
 			<speed>

@@ -22,6 +22,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * This annotation is used to associate specific identifiers with methods.<br>
+ * It helps the system map internal logic to unique {@code Id} values during event processing.
  * @author UnAfraid
  */
 @Retention(RetentionPolicy.RUNTIME)

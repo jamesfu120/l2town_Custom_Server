@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00142_FallenAngelRequestOfDawn;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Fallen Angel - Request of Dawn (142)
- * @author Nono
+ * @author Nonom, Mobius
  */
 public class Q00142_FallenAngelRequestOfDawn extends Quest
 {
@@ -61,7 +65,6 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 	private static final int FALLEN_ANGEL_BLOOD = 10353;
 	
 	// Misc
-	private static final int MAX_REWARD_LEVEL = 43;
 	private static final int FRAGMENT_COUNT = 30;
 	private boolean isAngelSpawned = false;
 	
@@ -83,7 +86,7 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
+		String htmltext = null;
 		switch (event)
 		{
 			case "30894-02.html":
@@ -94,59 +97,72 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 			case "30612-06.html":
 			case "30612-07.html":
 			{
+				htmltext = event;
 				break;
 			}
 			case "30894-01.html":
 			{
-				qs.startQuest();
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30894-03.html":
 			{
-				giveItems(player, CRYPTOGRAM_OF_THE_ANGEL_SEARCH, 1);
-				qs.setCond(2, true);
+				if (qs.isCond(1))
+				{
+					giveItems(player, CRYPTOGRAM_OF_THE_ANGEL_SEARCH, 1);
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30289-05.html":
 			{
-				qs.unset("talk");
-				qs.setCond(3, true);
+				if (qs.isCond(2))
+				{
+					qs.unset("talk");
+					qs.setCond(3, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30612-05.html":
 			{
-				qs.set("talk", "2");
+				if (qs.isCond(3))
+				{
+					qs.set("talk", "2");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30612-08.html":
 			{
-				qs.unset("talk");
-				qs.setCond(4, true);
+				if (qs.isCond(3))
+				{
+					qs.unset("talk");
+					qs.setCond(4, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "32368-04.html":
 			{
-				if (isAngelSpawned)
+				if (qs.isCond(5))
 				{
-					return "32368-03.html";
+					if (isAngelSpawned)
+					{
+						htmltext = "32368-03.html";
+						break;
+					}
+					
+					addSpawn(FALLEN_ANGEL, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 120000);
+					isAngelSpawned = true;
+					startScriptTimer("despawn", 120000, player);
+					htmltext = event;
 				}
-				
-				addSpawn(FALLEN_ANGEL, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 120000);
-				isAngelSpawned = true;
-				startQuestTimer("despawn", 120000, null, player);
-				break;
-			}
-			case "despawn":
-			{
-				if (isAngelSpawned)
-				{
-					isAngelSpawned = false;
-				}
-				break;
-			}
-			default:
-			{
-				htmltext = null;
 				break;
 			}
 		}
@@ -155,38 +171,17 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs;
-		if (npc.getId() == FALLEN_ANGEL)
+		switch (event)
 		{
-			qs = getQuestState(player, false);
-			if (qs.isCond(5))
+			case "despawn":
 			{
-				giveItems(player, FALLEN_ANGEL_BLOOD, 1);
-				qs.setCond(6, true);
-				isAngelSpawned = false;
-			}
-		}
-		else
-		{
-			final Player member = getRandomPartyMember(player, 4);
-			if (member != null)
-			{
-				qs = getQuestState(member, false);
-				if (getRandom(1000) < MOBS.get(npc.getId()))
+				if (isAngelSpawned)
 				{
-					giveItems(player, PROPHECY_FRAGMENT, 1);
-					if (getQuestItemsCount(player, PROPHECY_FRAGMENT) >= FRAGMENT_COUNT)
-					{
-						takeItems(player, PROPHECY_FRAGMENT, -1);
-						qs.setCond(5, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					isAngelSpawned = false;
 				}
+				break;
 			}
 		}
 	}
@@ -194,9 +189,8 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState qs = getQuestState(player, true);
-		
+		String htmltext = getNoQuestMsg(player);
 		switch (npc.getId())
 		{
 			case NATOOLS:
@@ -263,10 +257,6 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 						case 6:
 						{
 							giveAdena(player, 92676, true);
-							if (player.getLevel() <= MAX_REWARD_LEVEL)
-							{
-								addExpAndSp(player, 223036, 13091);
-							}
 							
 							qs.exitQuest(false, true);
 							htmltext = "30289-07.html";
@@ -290,11 +280,12 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 						}
 						case 3:
 						{
-							if (qs.getInt("talk") == 1)
+							final int talk = qs.getInt("talk");
+							if (talk == 1)
 							{
 								htmltext = "30612-03.html";
 							}
-							else if (qs.getInt("talk") == 2)
+							else if (talk == 2)
 							{
 								htmltext = "30612-06.html";
 							}
@@ -344,5 +335,43 @@ public class Q00142_FallenAngelRequestOfDawn extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final int npcId = npc.getId();
+		final QuestState qs;
+		if (npcId == FALLEN_ANGEL)
+		{
+			qs = getQuestState(player, false);
+			if (qs.isCond(5))
+			{
+				giveItems(player, FALLEN_ANGEL_BLOOD, 1);
+				qs.setCond(6, true);
+				isAngelSpawned = false;
+			}
+		}
+		else
+		{
+			final Player member = getRandomPartyMember(player, 4);
+			if (member != null)
+			{
+				qs = getQuestState(member, false);
+				if (getRandom(1000) < MOBS.get(npcId))
+				{
+					giveItems(member, PROPHECY_FRAGMENT, 1);
+					if (getQuestItemsCount(member, PROPHECY_FRAGMENT) >= FRAGMENT_COUNT)
+					{
+						takeItems(member, PROPHECY_FRAGMENT, -1);
+						qs.setCond(5, true);
+					}
+					else
+					{
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+				}
+			}
+		}
 	}
 }

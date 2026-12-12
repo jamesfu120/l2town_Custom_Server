@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCastingType;
 import org.l2jmobius.gameserver.network.NpcStringId;
@@ -57,7 +57,7 @@ import quests.Q10334_ChamberOfProphecies.Q10334_ChamberOfProphecies;
 public class ChamberOfProphecies extends InstanceScript
 {
 	private static final Logger LOGGER = Logger.getLogger(ChamberOfProphecies.class.getName());
-
+	
 	private enum RoomState
 	{
 		ROOM1_COMBAT(0),
@@ -67,19 +67,19 @@ public class ChamberOfProphecies extends InstanceScript
 		ROOM3_BOSS(4),
 		CHOICE_PHASE(5),
 		FINAL_PHASE(6);
-
+		
 		private final int value;
-
+		
 		RoomState(int value)
 		{
 			this.value = value;
 		}
-
+		
 		int getValue()
 		{
 			return value;
 		}
-
+		
 		static RoomState fromInt(int value)
 		{
 			for (RoomState state : values())
@@ -92,19 +92,19 @@ public class ChamberOfProphecies extends InstanceScript
 			return null;
 		}
 	}
-
+	
 	// NPCs
 	private static final int KAIN_VAN_HALTER = 31639;
 	private static final int GRAIL = 33996;
 	private static final int MYSTERIOUS_WIZARD = 31522;
-
+	
 	// Helper NPCs
 	private static final int HELPER_VAN_HALTER = 33999;
 	private static final int HELPER_FERIN = 34001;
-
+	
 	// Boss
 	private static final int MAKKUM = 19571;
-
+	
 	// Misc
 	private static final int DOOR_2 = 17230102;
 	private static final int DOOR_3 = 17230103;
@@ -117,7 +117,7 @@ public class ChamberOfProphecies extends InstanceScript
 	private static final int SPAWN_OFFSET = 120;
 	private static final int HEAL_SKILL_ID = 14901;
 	private static final int HEAL_SKILL_LEVEL = 1;
-
+	
 	/**
 	 * Initializes the {@code ChamberOfProphecies} instance script.<br>
 	 * This constructor sets up the starting NPCs and their associated dialogue IDs.
@@ -129,188 +129,7 @@ public class ChamberOfProphecies extends InstanceScript
 		addFirstTalkId(KAIN_VAN_HALTER, GRAIL);
 		addTalkId(KAIN_VAN_HALTER, GRAIL, MYSTERIOUS_WIZARD);
 	}
-
-	private boolean changeInstanceStatus(Instance world, RoomState newState)
-	{
-		final RoomState current = RoomState.fromInt(world.getStatus());
-		if (current == null)
-		{
-			return false;
-		}
-		final int nextOrdinal = current.ordinal() + 1;
-		if (newState.ordinal() != nextOrdinal)
-		{
-			return false;
-		}
-		world.setStatus(newState.getValue());
-		return true;
-	}
-
-	private RoomState getState(Instance world)
-	{
-		return RoomState.fromInt(world.getStatus());
-	}
-
-	@Override
-	protected void onEnter(Player player, Instance instance, boolean isFirstEntry)
-	{
-		if (!isFirstEntry)
-		{
-			final RoomState enterState = getState(instance);
-			if ((enterState != null) && (enterState.ordinal() <= RoomState.ROOM3_BOSS.ordinal()))
-			{
-				cancelAllHelperTimers(instance.getNpc(HELPER_VAN_HALTER), instance.getNpc(HELPER_FERIN), player);
-				deleteAllNpcs(instance, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
-				instance.despawnGroup("wof_room2");
-				instance.despawnGroup("wof_room2_1");
-				instance.despawnGroup("wof_room3");
-				instance.despawnGroup("wof_room3_2");
-				instance.despawnGroup("wof_room4");
-
-				final boolean isRoom3 = ((enterState == RoomState.ROOM3_SPAWNED) || (enterState == RoomState.ROOM3_BOSS));
-				if (isRoom3)
-				{
-					instance.openCloseDoor(DOOR_2, true);
-					instance.openCloseDoor(DOOR_3, enterState == RoomState.ROOM3_SPAWNED);
-					instance.openCloseDoor(DOOR_4, false);
-					instance.setStatus(RoomState.ROOM3_SPAWNED.getValue());
-					player.teleToLocation(THIRD_ROOM_LOC, instance);
-					instance.spawnGroup("wof_room3");
-				}
-				else
-				{
-					instance.openCloseDoor(DOOR_2, enterState != RoomState.ROOM1_COMBAT);
-					instance.openCloseDoor(DOOR_3, false);
-					instance.openCloseDoor(DOOR_4, false);
-					instance.setStatus(RoomState.ROOM1_COMBAT.getValue());
-					player.teleToLocation(FIRST_ROOM_LOC, instance);
-				}
-
-				final Npc vanHalter = addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, instance.getId());
-				final Npc ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, instance.getId());
-				initHelperNpc(vanHalter, player);
-				initHelperNpc(ferin, player);
-				startHelperTimers(vanHalter, ferin, player);
-				startCombatMonitoring(vanHalter, player);
-			}
-			else if (enterState == RoomState.CHOICE_PHASE)
-			{
-				cancelAllHelperTimers(instance.getNpc(HELPER_VAN_HALTER), instance.getNpc(HELPER_FERIN), player);
-				deleteAllNpcs(instance, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
-
-				if (instance.getNpc(MAKKUM) == null)
-				{
-					instance.openCloseDoor(DOOR_4, false);
-					player.teleToLocation(FOURTH_ROOM_LOC, instance);
-				}
-				else
-				{
-					instance.openCloseDoor(DOOR_4, true);
-					final Npc existingGrail = instance.getNpc(GRAIL);
-					if (existingGrail == null)
-					{
-						instance.spawnGroup("q10753_16_instance_grail");
-					}
-					player.teleToLocation(THIRD_ROOM_LOC, instance);
-
-					final Npc vanHalter = addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, instance.getId());
-					final Npc ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, instance.getId());
-					initHelperNpc(vanHalter, player);
-					startQuestTimer("ATTACK2", 200, vanHalter, player, false);
-
-					if (ferin != null)
-					{
-						ferin.setRunning();
-						ferin.setTarget(vanHalter);
-						ferin.getAI().setIntentionFollow(vanHalter);
-					}
-					startQuestTimer("CLOSE", 0, null, player);
-				}
-			}
-			else if (enterState == RoomState.FINAL_PHASE)
-			{
-				cancelAllHelperTimers(instance.getNpc(HELPER_VAN_HALTER), instance.getNpc(HELPER_FERIN), player);
-				player.teleToLocation(FOURTH_ROOM_LOC, instance);
-			}
-			else
-			{
-				teleportPlayerIn(player, instance);
-			}
-		}
-		else
-		{
-			teleportPlayerIn(player, instance);
-		}
-	}
-
-	private static void deleteAllNpcs(Instance world, int... npcIds)
-	{
-		for (int npcId : npcIds)
-		{
-			for (Npc npc : world.getNpcs(npcId))
-			{
-				npc.deleteMe();
-			}
-		}
-	}
-
-	private void cancelAllHelperTimers(Npc vanHalter, Npc ferin, Player player)
-	{
-		if (vanHalter != null)
-		{
-			cancelQuestTimer("FOLLOW", vanHalter, player);
-			cancelQuestTimer("CHECK_STATUS", vanHalter, player);
-			cancelQuestTimer("ATTACK", vanHalter, player);
-			cancelQuestTimer("ATTACK1", vanHalter, player);
-			cancelQuestTimer("ATTACK2", vanHalter, player);
-		}
-		if (ferin != null)
-		{
-			cancelQuestTimer("FOLLOW", ferin, player);
-			cancelQuestTimer("HEAL_CHECK", ferin, player);
-			cancelQuestTimer("BROADCAST_TEXT", ferin, player);
-		}
-	}
-
-	private void initHelperNpc(Npc npc, Player player)
-	{
-		npc.setRunning();
-		if (npc.asAttackable() != null)
-		{
-			npc.asAttackable().setCanReturnToSpawnPoint(false);
-		}
-		npc.setTarget(player);
-		npc.getAI().setIntentionFollow(player);
-	}
-
-	private void startHelperTimers(Npc vanHalter, Npc ferin, Player player)
-	{
-		if (vanHalter != null)
-		{
-			startQuestTimer("FOLLOW", 200, vanHalter, player, false);
-			startQuestTimer("ATTACK", 500, vanHalter, player, false);
-		}
-		if (ferin != null)
-		{
-			startQuestTimer("FOLLOW", 200, ferin, player, false);
-			startQuestTimer("HEAL_CHECK", 5000, ferin, player);
-			startQuestTimer("BROADCAST_TEXT", 12000, ferin, player);
-		}
-	}
-
-	private void startCombatMonitoring(Npc npc, Player player)
-	{
-		startQuestTimer("CHECK_STATUS", 7000, npc, player);
-	}
-
-	private static Location getOffsetLocation(Player player, int offset)
-	{
-		final double headingRad = Math.toRadians(player.getHeading() / (65535.0 / 360.0));
-		final double perpX = -Math.sin(headingRad);
-		final double perpY = Math.cos(headingRad);
-		return new Location((int) (player.getX() + (perpX * offset)), (int) (player.getY() + (perpY * offset)), player.getZ(), player.getHeading());
-	}
-
+	
 	/**
 	 * Handles various events within the Chamber of Prophecies instance.<br>
 	 * It manages quest progression, NPC behaviors, and world state changes.
@@ -340,7 +159,7 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					return null;
 				}
-
+				
 				world.openCloseDoor(DOOR_4, false);
 				world.broadcastPacket(ExShowUsm.USM_Q015_E);
 				world.despawnGroup("q10753_16_instance_grail");
@@ -371,10 +190,10 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					return null;
 				}
-
+				
 				world.spawnGroup("q10753_16_instance_halter_2");
 				changeInstanceStatus(world, RoomState.FINAL_PHASE);
-				startQuestTimer("DESPAWN_WIZARD", 2000, npc, player);
+				startScriptTimer("DESPAWN_WIZARD", 2000, npc, player);
 				htmltext = event;
 				break;
 			}
@@ -394,10 +213,10 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					return null;
 				}
-
+				
 				cancelAllHelperTimers(world.getNpc(HELPER_VAN_HALTER), world.getNpc(HELPER_FERIN), player);
 				deleteAllNpcs(world, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
-
+				
 				final RoomState teleportState = getState(world);
 				if ((teleportState != null) && (teleportState.ordinal() < RoomState.ROOM3_SPAWNED.ordinal()))
 				{
@@ -407,15 +226,15 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					player.teleToLocation(THIRD_ROOM_LOC);
 				}
-
+				
 				addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, world.getId());
 				addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, world.getId());
-
+				
 				if ((getState(world) == RoomState.ROOM1_COMBAT) && world.getAliveNpcs(Monster.class).isEmpty())
 				{
 					world.spawnGroup("wof_room1");
 				}
-
+				
 				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
 				final Npc ferin = world.getNpc(HELPER_FERIN);
 				if (vanHalter != null)
@@ -427,7 +246,7 @@ public class ChamberOfProphecies extends InstanceScript
 					initHelperNpc(ferin, player);
 				}
 				startHelperTimers(vanHalter, ferin, player);
-
+				
 				if (vanHalter != null)
 				{
 					startCombatMonitoring(vanHalter, player);
@@ -441,7 +260,7 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					return null;
 				}
-
+				
 				final RoomState statusState = getState(world);
 				if ((statusState != null) && (statusState.ordinal() < RoomState.CHOICE_PHASE.ordinal()))
 				{
@@ -453,22 +272,57 @@ public class ChamberOfProphecies extends InstanceScript
 				}
 				break;
 			}
+			case "exit":
+			{
+				final QuestState questState = getQuestState(player);
+				if (questState != null)
+				{
+					questState.setCond(QuestCondType.DONE);
+					ScriptManager.getInstance().getScript(questState.getQuestName()).notifyEvent("COMPLETE", null, player);
+				}
+				
+				final Instance exitWorld = player.getInstanceWorld();
+				if (isInInstance(exitWorld))
+				{
+					cancelAllHelperTimers(exitWorld.getNpc(HELPER_VAN_HALTER), exitWorld.getNpc(HELPER_FERIN), player);
+				}
+				startScriptTimer("finish", 3000, npc, player);
+				player.sendPacket(new SystemMessage(SystemMessageId.THE_INSTANCE_ZONE_EXPIRES_IN_S1_MIN_AFTER_THAT_YOU_WILL_BE_TELEPORTED_OUTSIDE).addInt(1));
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timer events within the Chamber of Prophecies instance.<br>
+	 * It drives helper movement, combat monitoring, dialogue sequences and door handling.
+	 * @param event The unique identifier for the timer event to execute.
+	 * @param npc The {@code Npc} object involved in the current event.
+	 * @param player The {@code Player} object interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "CHECK_STATUS":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				final Npc ferin = world.getNpc(HELPER_FERIN);
 				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
 				final RoomState state = getState(world);
 				if (state == null)
 				{
-					return null;
+					return;
 				}
-
+				
 				if (!world.getAliveNpcs(Monster.class).isEmpty())
 				{
 					if ((state == RoomState.ROOM1_COMBAT) || (state == RoomState.ROOM2_SPAWNED) || (state == RoomState.ROOM2_COMBAT) || (state == RoomState.ROOM3_SPAWNED) || (state == RoomState.ROOM3_BOSS))
@@ -477,16 +331,16 @@ public class ChamberOfProphecies extends InstanceScript
 					}
 					break;
 				}
-
+				
 				switch (state)
 				{
 					case ROOM1_COMBAT:
 					{
-						cancelQuestTimer("SEY2", ferin, player);
-						cancelQuestTimer("SEY_KAIN", vanHalter, player);
-						startQuestTimer("SEY2", 14000, ferin, player);
-						startQuestTimer("SEY_KAIN", 24000, vanHalter, player);
-						startQuestTimer("OPEN_DOOR1", 5000, npc, player);
+						cancelScriptTimer("SEY2", ferin, player);
+						cancelScriptTimer("SEY_KAIN", vanHalter, player);
+						startScriptTimer("SEY2", 14000, ferin, player);
+						startScriptTimer("SEY_KAIN", 24000, vanHalter, player);
+						startScriptTimer("OPEN_DOOR1", 5000, npc, player);
 						break;
 					}
 					case ROOM2_SPAWNED:
@@ -498,9 +352,8 @@ public class ChamberOfProphecies extends InstanceScript
 					}
 					case ROOM2_COMBAT:
 					{
-						cancelQuestTimer("SEY3", ferin, player);
-						startQuestTimer("SEY3", 8000, ferin, player);
-						startQuestTimer("OPEN_DOOR2", 5000, npc, player);
+						startScriptTimer("SEY3", 8000, ferin, player);
+						startScriptTimer("OPEN_DOOR2", 5000, npc, player);
 						break;
 					}
 					case ROOM3_SPAWNED:
@@ -508,7 +361,7 @@ public class ChamberOfProphecies extends InstanceScript
 						changeInstanceStatus(world, RoomState.ROOM3_BOSS);
 						world.spawnGroup("wof_room3_2");
 						world.openCloseDoor(DOOR_3, false);
-						startQuestTimer("SEY_KAIN_1", 5000, vanHalter, player);
+						startScriptTimer("SEY_KAIN_1", 5000, vanHalter, player);
 						startCombatMonitoring(npc, player);
 						break;
 					}
@@ -516,16 +369,16 @@ public class ChamberOfProphecies extends InstanceScript
 					{
 						changeInstanceStatus(world, RoomState.CHOICE_PHASE);
 						world.spawnGroup("wof_room4");
-						cancelQuestTimer("FOLLOW", vanHalter, player);
-						cancelQuestTimer("ATTACK", vanHalter, player);
-						cancelQuestTimer("ATTACK1", vanHalter, player);
-						cancelQuestTimer("ATTACK2", vanHalter, player);
+						cancelScriptTimer("FOLLOW", vanHalter, player);
+						cancelScriptTimer("ATTACK", vanHalter, player);
+						cancelScriptTimer("ATTACK1", vanHalter, player);
+						cancelScriptTimer("ATTACK2", vanHalter, player);
 						if (vanHalter != null)
 						{
 							vanHalter.getAI().setIntentionIdle();
 						}
-						cancelQuestTimer("FOLLOW", ferin, player);
-						cancelQuestTimer("HEAL_CHECK", ferin, player);
+						cancelScriptTimer("FOLLOW", ferin, player);
+						cancelScriptTimer("HEAL_CHECK", ferin, player);
 						if ((ferin != null) && (vanHalter != null))
 						{
 							ferin.setRunning();
@@ -537,8 +390,8 @@ public class ChamberOfProphecies extends InstanceScript
 						{
 							makkum.setInvul(true);
 						}
-						startQuestTimer("SEY_KAIN_2", 3000, vanHalter, player);
-						startQuestTimer("SEY4", 7000, ferin, player);
+						startScriptTimer("SEY_KAIN_2", 3000, vanHalter, player);
+						startScriptTimer("SEY4", 7000, ferin, player);
 						break;
 					}
 					default:
@@ -569,7 +422,7 @@ public class ChamberOfProphecies extends InstanceScript
 						npc.setTarget(player);
 						npc.getAI().setIntentionFollow(player);
 					}
-					startQuestTimer("FOLLOW", 2000, npc, player, false);
+					startScriptTimer("FOLLOW", 2000, npc, player, false);
 				}
 				break;
 			}
@@ -580,9 +433,9 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world) || (npc == null))
 				{
-					return null;
+					return;
 				}
-
+				
 				npc.setRunning();
 				final boolean monstersAlive = !world.getAliveNpcs(Monster.class).isEmpty();
 				if (npc.getId() == HELPER_FERIN)
@@ -615,7 +468,7 @@ public class ChamberOfProphecies extends InstanceScript
 				}
 				if (monstersAlive)
 				{
-					startQuestTimer(event, 500, npc, player, false);
+					startScriptTimer(event, 500, npc, player, false);
 				}
 				break;
 			}
@@ -624,9 +477,9 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				changeInstanceStatus(world, RoomState.ROOM2_SPAWNED);
 				world.openCloseDoor(DOOR_2, true);
 				world.spawnGroup("wof_room2");
@@ -638,13 +491,13 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
-				cancelQuestTimer("ATTACK", vanHalter, player);
-				cancelQuestTimer("ATTACK1", vanHalter, player);
-				startQuestTimer("ATTACK2", 200, vanHalter, player, true);
+				cancelScriptTimer("ATTACK", vanHalter, player);
+				cancelScriptTimer("ATTACK1", vanHalter, player);
+				startScriptTimer("ATTACK2", 200, vanHalter, player, true);
 				changeInstanceStatus(world, RoomState.ROOM3_SPAWNED);
 				world.spawnGroup("wof_room3");
 				world.openCloseDoor(DOOR_3, true);
@@ -679,7 +532,7 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GISELLE_WAS_SUCH_A_SWEET_CHILD));
 					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_1", 0, 0, 0, 0, 0));
-					startQuestTimer("ATTACK1", 200, npc, player, true);
+					startScriptTimer("ATTACK1", 200, npc, player, true);
 				}
 				break;
 			}
@@ -697,7 +550,7 @@ public class ChamberOfProphecies extends InstanceScript
 				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.SUCH_MONSTERS_IN_A_PLACE_LIKE_THIS_UNBELIEVABLE));
-					startQuestTimer("ATTACK2", 200, npc, player, true);
+					startScriptTimer("ATTACK2", 200, npc, player, true);
 				}
 				break;
 			}
@@ -707,7 +560,7 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_S_THE_MONSTER_THAT_ATTACKED_FAERON_YOU_RE_OUTMATCHED_HERE_GO_AHEAD_I_LL_CATCH_UP));
 					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_6", 0, 0, 0, 0, 0));
-					startQuestTimer("SEY_KAIN_3", 7000, npc, player);
+					startScriptTimer("SEY_KAIN_3", 7000, npc, player);
 				}
 				break;
 			}
@@ -717,8 +570,8 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GO_NOW_KAIN_CAN_HANDLE_THIS));
 				}
-
-				startQuestTimer("REST", 5000, npc, player);
+				
+				startScriptTimer("REST", 5000, npc, player);
 				break;
 			}
 			case "SEY_KAIN_3":
@@ -726,9 +579,8 @@ public class ChamberOfProphecies extends InstanceScript
 				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.LEAVE_THIS_TO_ME_GO));
-					cancelQuestTimer("ATTACK2", npc, player);
-					startQuestTimer("ATTACK2", 200, npc, player, false);
-					startQuestTimer("SEY_KAIN_4", 1000, npc, player);
+					startScriptTimer("ATTACK2", 200, npc, player, false);
+					startScriptTimer("SEY_KAIN_4", 1000, npc, player);
 				}
 				break;
 			}
@@ -737,7 +589,7 @@ public class ChamberOfProphecies extends InstanceScript
 				if ((npc != null) && (npc.getId() == HELPER_FERIN))
 				{
 					npc.getAI().setIntentionIdle();
-					cancelQuestTimer("BROADCAST_TEXT", npc, player);
+					cancelScriptTimer("BROADCAST_TEXT", npc, player);
 				}
 				break;
 			}
@@ -746,13 +598,13 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				world.spawnGroup("q10753_16_instance_grail");
 				showOnScreenMsg(player, NpcStringId.LEAVE_THIS_PLACE_TO_KAIN_GO_TO_THE_NEXT_ROOM, ExShowScreenMessage.TOP_CENTER, 6000);
 				world.openCloseDoor(DOOR_4, true);
-				startQuestTimer("CLOSE", 0, null, player);
+				startScriptTimer("CLOSE", 0, player);
 				break;
 			}
 			case "CLOSE":
@@ -760,9 +612,9 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				final Npc grail = world.getNpc(GRAIL);
 				if (grail == null)
 				{
@@ -777,7 +629,7 @@ public class ChamberOfProphecies extends InstanceScript
 				}
 				else
 				{
-					startQuestTimer("CLOSE", 3000, npc, player);
+					startScriptTimer("CLOSE", 3000, npc, player);
 				}
 				break;
 			}
@@ -786,9 +638,9 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				world.despawnGroup("q10753_16_instance_wizard");
 				break;
 			}
@@ -799,7 +651,7 @@ public class ChamberOfProphecies extends InstanceScript
 				{
 					break;
 				}
-
+				
 				Npc ferin = world.getNpc(HELPER_FERIN);
 				if ((ferin == null) || ferin.isDead())
 				{
@@ -816,17 +668,17 @@ public class ChamberOfProphecies extends InstanceScript
 					}
 					if (ferin != null)
 					{
-						startQuestTimer("HEAL_CHECK", 5000, ferin, player);
+						startScriptTimer("HEAL_CHECK", 5000, ferin, player);
 					}
 					break;
 				}
-
+				
 				if (player.isDead() || !player.isOnline())
 				{
-					startQuestTimer("HEAL_CHECK", 5000, ferin, player);
+					startScriptTimer("HEAL_CHECK", 5000, ferin, player);
 					break;
 				}
-
+				
 				if (player.getCurrentHpPercent() < 80)
 				{
 					final Skill healSkill = SkillData.getInstance().getSkill(HEAL_SKILL_ID, HEAL_SKILL_LEVEL);
@@ -835,12 +687,12 @@ public class ChamberOfProphecies extends InstanceScript
 						if (!GeoEngine.getInstance().canSeeTarget(ferin, player))
 						{
 							LOGGER.info("[HEAL_CHECK] Geodata blocked, respawning Ferin for " + player.getName());
-							cancelQuestTimer("FOLLOW", ferin, player);
-							cancelQuestTimer("HEAL_CHECK", ferin, player);
+							cancelScriptTimer("FOLLOW", ferin, player);
+							cancelScriptTimer("HEAL_CHECK", ferin, player);
 							deleteAllNpcs(world, HELPER_FERIN);
 							ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, world.getId());
 							initHelperNpc(ferin, player);
-							startQuestTimer("FOLLOW", 200, ferin, player, false);
+							startScriptTimer("FOLLOW", 200, ferin, player, false);
 						}
 						ferin.setTarget(player);
 						ferin.removeSkillCaster(SkillCastingType.NORMAL);
@@ -848,7 +700,7 @@ public class ChamberOfProphecies extends InstanceScript
 						ferin.broadcastPacket(new NpcSay(ferin.getObjectId(), ChatType.NPC_GENERAL, HELPER_FERIN, NpcStringId.DID_SOMEONE_CRY_MEDIC_HERE_BE_HEALED));
 					}
 				}
-				startQuestTimer("HEAL_CHECK", 5000, ferin, player);
+				startScriptTimer("HEAL_CHECK", 5000, ferin, player);
 				break;
 			}
 			case "SEY_KAIN_REENTRY":
@@ -865,27 +717,9 @@ public class ChamberOfProphecies extends InstanceScript
 					final boolean monstersAlive = !world.getAliveNpcs(Monster.class).isEmpty();
 					if (monstersAlive)
 					{
-						startQuestTimer("SEY_KAIN_REENTRY", 10000, npc, player);
+						startScriptTimer("SEY_KAIN_REENTRY", 10000, npc, player);
 					}
 				}
-				break;
-			}
-			case "exit":
-			{
-				final QuestState questState = getQuestState(player);
-				if (questState != null)
-				{
-					questState.setCond(QuestCondType.DONE);
-					ScriptManager.getInstance().getScript(questState.getQuestName()).notifyEvent("COMPLETE", null, player);
-				}
-
-				final Instance exitWorld = player.getInstanceWorld();
-				if (isInInstance(exitWorld))
-				{
-					cancelAllHelperTimers(exitWorld.getNpc(HELPER_VAN_HALTER), exitWorld.getNpc(HELPER_FERIN), player);
-				}
-				startQuestTimer("finish", 3000, npc, player);
-				player.sendPacket(new SystemMessage(SystemMessageId.THE_INSTANCE_ZONE_EXPIRES_IN_S1_MIN_AFTER_THAT_YOU_WILL_BE_TELEPORTED_OUTSIDE).addInt(1));
 				break;
 			}
 			case "finish":
@@ -893,17 +727,196 @@ public class ChamberOfProphecies extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
-
+				
 				world.finishInstance(0);
 				break;
 			}
 		}
-
-		return htmltext;
 	}
-
+	
+	private boolean changeInstanceStatus(Instance world, RoomState newState)
+	{
+		final RoomState current = RoomState.fromInt(world.getStatus());
+		if (current == null)
+		{
+			return false;
+		}
+		final int nextOrdinal = current.ordinal() + 1;
+		if (newState.ordinal() != nextOrdinal)
+		{
+			return false;
+		}
+		world.setStatus(newState.getValue());
+		return true;
+	}
+	
+	private RoomState getState(Instance world)
+	{
+		return RoomState.fromInt(world.getStatus());
+	}
+	
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean isFirstEntry)
+	{
+		if (!isFirstEntry)
+		{
+			final RoomState enterState = getState(instance);
+			if ((enterState != null) && (enterState.ordinal() <= RoomState.ROOM3_BOSS.ordinal()))
+			{
+				cancelAllHelperTimers(instance.getNpc(HELPER_VAN_HALTER), instance.getNpc(HELPER_FERIN), player);
+				deleteAllNpcs(instance, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
+				instance.despawnGroup("wof_room2");
+				instance.despawnGroup("wof_room2_1");
+				instance.despawnGroup("wof_room3");
+				instance.despawnGroup("wof_room3_2");
+				instance.despawnGroup("wof_room4");
+				
+				final boolean isRoom3 = ((enterState == RoomState.ROOM3_SPAWNED) || (enterState == RoomState.ROOM3_BOSS));
+				if (isRoom3)
+				{
+					instance.openCloseDoor(DOOR_2, true);
+					instance.openCloseDoor(DOOR_3, enterState == RoomState.ROOM3_SPAWNED);
+					instance.openCloseDoor(DOOR_4, false);
+					instance.setStatus(RoomState.ROOM3_SPAWNED.getValue());
+					player.teleToLocation(THIRD_ROOM_LOC, instance);
+					instance.spawnGroup("wof_room3");
+				}
+				else
+				{
+					instance.openCloseDoor(DOOR_2, enterState != RoomState.ROOM1_COMBAT);
+					instance.openCloseDoor(DOOR_3, false);
+					instance.openCloseDoor(DOOR_4, false);
+					instance.setStatus(RoomState.ROOM1_COMBAT.getValue());
+					player.teleToLocation(FIRST_ROOM_LOC, instance);
+				}
+				
+				final Npc vanHalter = addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, instance.getId());
+				final Npc ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, instance.getId());
+				initHelperNpc(vanHalter, player);
+				initHelperNpc(ferin, player);
+				startHelperTimers(vanHalter, ferin, player);
+				startCombatMonitoring(vanHalter, player);
+			}
+			else if (enterState == RoomState.CHOICE_PHASE)
+			{
+				cancelAllHelperTimers(instance.getNpc(HELPER_VAN_HALTER), instance.getNpc(HELPER_FERIN), player);
+				deleteAllNpcs(instance, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
+				
+				if (instance.getNpc(MAKKUM) == null)
+				{
+					instance.openCloseDoor(DOOR_4, false);
+					player.teleToLocation(FOURTH_ROOM_LOC, instance);
+				}
+				else
+				{
+					instance.openCloseDoor(DOOR_4, true);
+					final Npc existingGrail = instance.getNpc(GRAIL);
+					if (existingGrail == null)
+					{
+						instance.spawnGroup("q10753_16_instance_grail");
+					}
+					player.teleToLocation(THIRD_ROOM_LOC, instance);
+					
+					final Npc vanHalter = addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, instance.getId());
+					final Npc ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, instance.getId());
+					initHelperNpc(vanHalter, player);
+					startScriptTimer("ATTACK2", 200, vanHalter, player, false);
+					
+					if (ferin != null)
+					{
+						ferin.setRunning();
+						ferin.setTarget(vanHalter);
+						ferin.getAI().setIntentionFollow(vanHalter);
+					}
+					startScriptTimer("CLOSE", 0, player);
+				}
+			}
+			else if (enterState == RoomState.FINAL_PHASE)
+			{
+				cancelAllHelperTimers(instance.getNpc(HELPER_VAN_HALTER), instance.getNpc(HELPER_FERIN), player);
+				player.teleToLocation(FOURTH_ROOM_LOC, instance);
+			}
+			else
+			{
+				teleportPlayerIn(player, instance);
+			}
+		}
+		else
+		{
+			teleportPlayerIn(player, instance);
+		}
+	}
+	
+	private static void deleteAllNpcs(Instance world, int... npcIds)
+	{
+		for (int npcId : npcIds)
+		{
+			for (Npc npc : world.getNpcs(npcId))
+			{
+				npc.deleteMe();
+			}
+		}
+	}
+	
+	private void cancelAllHelperTimers(Npc vanHalter, Npc ferin, Player player)
+	{
+		if (vanHalter != null)
+		{
+			cancelScriptTimer("FOLLOW", vanHalter, player);
+			cancelScriptTimer("CHECK_STATUS", vanHalter, player);
+			cancelScriptTimer("ATTACK", vanHalter, player);
+			cancelScriptTimer("ATTACK1", vanHalter, player);
+			cancelScriptTimer("ATTACK2", vanHalter, player);
+		}
+		if (ferin != null)
+		{
+			cancelScriptTimer("FOLLOW", ferin, player);
+			cancelScriptTimer("HEAL_CHECK", ferin, player);
+			cancelScriptTimer("BROADCAST_TEXT", ferin, player);
+		}
+	}
+	
+	private void initHelperNpc(Npc npc, Player player)
+	{
+		npc.setRunning();
+		if (npc.asAttackable() != null)
+		{
+			npc.asAttackable().setCanReturnToSpawnPoint(false);
+		}
+		npc.setTarget(player);
+		npc.getAI().setIntentionFollow(player);
+	}
+	
+	private void startHelperTimers(Npc vanHalter, Npc ferin, Player player)
+	{
+		if (vanHalter != null)
+		{
+			startScriptTimer("FOLLOW", 200, vanHalter, player, false);
+			startScriptTimer("ATTACK", 500, vanHalter, player, false);
+		}
+		if (ferin != null)
+		{
+			startScriptTimer("FOLLOW", 200, ferin, player, false);
+			startScriptTimer("HEAL_CHECK", 5000, ferin, player);
+			startScriptTimer("BROADCAST_TEXT", 12000, ferin, player);
+		}
+	}
+	
+	private void startCombatMonitoring(Npc npc, Player player)
+	{
+		startScriptTimer("CHECK_STATUS", 7000, npc, player);
+	}
+	
+	private static Location getOffsetLocation(Player player, int offset)
+	{
+		final double headingRad = Math.toRadians(player.getHeading() / (65535.0 / 360.0));
+		final double perpX = -Math.sin(headingRad);
+		final double perpY = Math.cos(headingRad);
+		return new Location((int) (player.getX() + (perpX * offset)), (int) (player.getY() + (perpY * offset)), player.getZ(), player.getHeading());
+	}
+	
 	/**
 	 * Handles the dialogue shown when a player talks to an {@code Npc} for the first time.<br>
 	 * It checks the current quest state and returns the appropriate HTML file path based on the NPC ID.
@@ -933,10 +946,10 @@ public class ChamberOfProphecies extends InstanceScript
 				break;
 			}
 		}
-
+		
 		return htmltext;
 	}
-
+	
 	/**
 	 * Retrieves the active quest state for a specific {@code Player}.<br>
 	 * It checks multiple related quests in order.<br>
@@ -960,10 +973,10 @@ public class ChamberOfProphecies extends InstanceScript
 				return questState;
 			}
 		}
-
+		
 		return null;
 	}
-
+	
 	/**
 	 * This is the entry point for the {@code ChamberOfProphecies} class.<br>
 	 * It initializes a new instance of the class.

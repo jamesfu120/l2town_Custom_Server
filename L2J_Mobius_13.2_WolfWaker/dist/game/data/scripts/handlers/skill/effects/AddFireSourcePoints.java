@@ -33,19 +33,40 @@ import org.l2jmobius.gameserver.util.StatSet;
 /*
  * @author CostyKiller
  */
+/**
+ * This class handles the logic for adding fire source points to a target.<br>
+ * It is triggered as an effect of a {@code Skill}.
+ */
 public class AddFireSourcePoints extends AbstractEffect
 {
-	
+	/**
+	 * Adds fire source points to a target.<br>
+	 * This effect uses the provided {@code StatSet} for configuration.
+	 * @param params The {@code StatSet} containing the necessary values.
+	 */
 	public AddFireSourcePoints(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect logic for a skill.<br>
+	 * This method checks if the target is playable and attempts to grant fire source points based on a random chance.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

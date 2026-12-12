@@ -1189,6 +1189,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40596" level="1" /> <!-- Ironheart Fortress' Time Stone -->
+		</skills>
 	</item>
 	<item id="102879" name="Ironheart Fortress' Time Stone" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Ironheart Fortress - World hunting zone. <font color=ff6666>Note!</font>. Required level: 90+. - Cooldown: 10 sec. -->
@@ -1201,6 +1204,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40597" level="1" /> <!-- Ironheart Fortress' Time Stone -->
+		</skills>
 	</item>
 	<item id="102880" name="Ironheart Fortress' Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Ironheart Fortress - World hunting zone. <font color=ff6666>Note!</font>. Required level: 90+. - Cooldown: 10 sec. -->
@@ -1213,6 +1219,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40598" level="1" /> <!-- Ironheart Fortress' Time Stone -->
+		</skills>
 	</item>
 	<item id="102881" name="NPC Shadow shooter" additionalName="Not available" type="Weapon">
 		<!-- The item is not available. -->

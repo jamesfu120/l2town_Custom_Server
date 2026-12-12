@@ -23,13 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Appearing Packet Handler
- * <p>
- * <p>
- * 0000: 30
- * <p>
- * <p>
- * @version $Revision: 1.3.4.4 $ $Date: 2005/03/29 23:15:33 $
+ * Handles the {@code Appearing} packet sent by the client.<br>
+ * This packet is used to notify the server that a player has appeared in the game world.
  */
 public class Appearing extends ClientPacket
 {

@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the loading and parsing of pet skills from XML configuration files.<br>
+ * It maps data to {@code Skill} objects for use by {@link org.l2jmobius.gameserver.entity.actor.Summon} entities.
  * @author Mobius
  */
 public class PetSkillData implements IXmlReader
@@ -44,11 +46,20 @@ public class PetSkillData implements IXmlReader
 	private static final Logger LOGGER = Logger.getLogger(PetSkillData.class.getName());
 	private final Map<Integer, Map<Long, SkillHolder>> _skillTrees = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code PetSkillData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected PetSkillData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the pet skill data from the configuration file.<br>
+	 * This method clears existing data and parses {@code data/PetSkillData.xml}.<br>
+	 * It logs the total number of skills loaded into the {@code _skillTrees} map.
+	 */
 	@Override
 	public void load()
 	{
@@ -57,6 +68,13 @@ public class PetSkillData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _skillTrees.size() + " skills.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the internal skill trees.<br>
+	 * This method reads XML data from a specific file structure.<br>
+	 * It maps skills to their respective NPCs based on the attributes found in the file.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -94,32 +112,39 @@ public class PetSkillData implements IXmlReader
 	}
 	
 	/**
-	 * Determines the highest available skill level for a specified skill ID based on the pet's level.
-	 * @param pet the {@link Summon} pet whose available skill level is being checked.
-	 * @param skillId the ID of the skill to retrieve the available level for.
-	 * @return the highest available level for the specified skill ID, or 0 if the pet has no skills assigned.
+	 * Calculates the current level of a specific skill for a given pet.<br>
+	 * This method checks the pet's skill tree and applies the correct leveling logic.<br>
+	 * It considers both the pet's level and any existing skill levels.
+	 * @param pet The {@code Summon} object representing the pet.
+	 * @param skillId The unique identifier for the skill to check.
+	 * @return The calculated level of the skill as an {@code int}.
 	 */
 	public int getAvailableLevel(Summon pet, int skillId)
 	{
 		int level = 0;
-		if (!_skillTrees.containsKey(pet.getId()))
+		final int petId = pet.getId();
+		final Map<Long, SkillHolder> skillTree = _skillTrees.get(petId);
+		if (skillTree == null)
 		{
-			// LOGGER.warning(getClass().getSimpleName() + ": Pet id " + pet.getId() + " does not have any skills assigned.");
+			// LOGGER.warning(getClass().getSimpleName() + ": Pet id " + petId + " does not have any skills assigned.");
 			return level;
 		}
 		
-		for (SkillHolder skillHolder : _skillTrees.get(pet.getId()).values())
+		for (SkillHolder skillHolder : skillTree.values())
 		{
-			if (skillHolder.getSkillId() != skillId)
+			final int skillHolderId = skillHolder.getSkillId();
+			if (skillHolderId != skillId)
 			{
 				continue;
 			}
 			
-			if (skillHolder.getSkillLevel() == 0)
+			final int skillHolderLevel = skillHolder.getSkillLevel();
+			final int petLevel = pet.getLevel();
+			if (skillHolderLevel == 0)
 			{
-				if (pet.getLevel() < 70)
+				if (petLevel < 70)
 				{
-					level = pet.getLevel() / 10;
+					level = petLevel / 10;
 					if (level <= 0)
 					{
 						level = 1;
@@ -127,20 +152,20 @@ public class PetSkillData implements IXmlReader
 				}
 				else
 				{
-					level = 7 + ((pet.getLevel() - 70) / 5);
+					level = 7 + ((petLevel - 70) / 5);
 				}
 				
 				// formula usable for skill that have 10 or more skill levels
-				final int maxLevel = SkillData.getInstance().getMaxLevel(skillHolder.getSkillId());
+				final int maxLevel = SkillData.getInstance().getMaxLevel(skillHolderId);
 				if (level > maxLevel)
 				{
 					level = maxLevel;
 				}
 				break;
 			}
-			else if ((1 <= pet.getLevel()) && (skillHolder.getSkillLevel() > level))
+			else if ((1 <= petLevel) && (skillHolderLevel > level))
 			{
-				level = skillHolder.getSkillLevel();
+				level = skillHolderLevel;
 			}
 		}
 		
@@ -148,46 +173,54 @@ public class PetSkillData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a list of available skill IDs for a specified pet.
-	 * @param pet the {@link Summon} pet whose available skill IDs are being retrieved.
-	 * @return a {@link List} of skill IDs available for the given pet, or an empty list if no skills are assigned.
+	 * Retrieves a list of all skills available to a specific pet.<br>
+	 * This method checks the internal skill tree for the given {@code Summon}.<br>
+	 * It returns an empty list if no skills are assigned.
+	 * @param pet The {@code Summon} object to check for skills.
+	 * @return A {@code List} of unique skill IDs available to the pet.
 	 */
 	public List<Integer> getAvailableSkills(Summon pet)
 	{
 		final List<Integer> skillIds = new ArrayList<>();
-		if (!_skillTrees.containsKey(pet.getId()))
+		final int petId = pet.getId();
+		final Map<Long, SkillHolder> skillTree = _skillTrees.get(petId);
+		if (skillTree == null)
 		{
-			// LOGGER.warning(getClass().getSimpleName() + ": Pet id " + pet.getId() + " does not have any skills assigned.");
+			// LOGGER.warning(getClass().getSimpleName() + ": Pet id " + petId + " does not have any skills assigned.");
 			return skillIds;
 		}
 		
-		for (SkillHolder skillHolder : _skillTrees.get(pet.getId()).values())
+		for (SkillHolder skillHolder : skillTree.values())
 		{
-			if (skillIds.contains(skillHolder.getSkillId()))
+			final Integer skillHolderId = skillHolder.getSkillId();
+			if (skillIds.contains(skillHolderId))
 			{
 				continue;
 			}
 			
-			skillIds.add(skillHolder.getSkillId());
+			skillIds.add(skillHolderId);
 		}
 		
 		return skillIds;
 	}
 	
 	/**
-	 * Retrieves a list of known skills for a specified pet.
-	 * @param pet the {@link Summon} pet whose known skills are being retrieved.
-	 * @return a {@link List} of {@link Skill} objects known by the given pet, or an empty list if the pet has no skills.
+	 * Retrieves all skills known by a specific pet.<br>
+	 * This method looks up the skill tree associated with the {@code Summon}.<br>
+	 * It returns an empty list if no skills are found.
+	 * @param pet The {@code Summon} object to check for skills.
+	 * @return A {@code List} of {@code Skill} objects known by the pet.
 	 */
 	public List<Skill> getKnownSkills(Summon pet)
 	{
 		final List<Skill> skills = new ArrayList<>();
-		if (!_skillTrees.containsKey(pet.getId()))
+		final Map<Long, SkillHolder> skillTree = _skillTrees.get(pet.getId());
+		if (skillTree == null)
 		{
 			return skills;
 		}
 		
-		for (SkillHolder skillHolder : _skillTrees.get(pet.getId()).values())
+		for (SkillHolder skillHolder : skillTree.values())
 		{
 			final Skill skill = skillHolder.getSkill();
 			if (skills.contains(skill))
@@ -202,19 +235,21 @@ public class PetSkillData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a specific known skill for a pet by skill ID.
-	 * @param pet the {@link Summon} pet whose known skill is being retrieved.
-	 * @param skillId the ID of the skill to retrieve.
-	 * @return the {@link Skill} object corresponding to the specified skill ID, or {@code null} if the skill is not known by the pet.
+	 * Retrieves a specific {@code Skill} for a given {@code Summon}.<br>
+	 * It searches the pet's known skills based on the provided ID.
+	 * @param pet The {@code Summon} entity to check.
+	 * @param skillId The unique identifier of the skill.
+	 * @return The {@code Skill} object if found, or {@code null} otherwise.
 	 */
 	public Skill getKnownSkill(Summon pet, int skillId)
 	{
-		if (!_skillTrees.containsKey(pet.getId()))
+		final Map<Long, SkillHolder> skillTree = _skillTrees.get(pet.getId());
+		if (skillTree == null)
 		{
 			return null;
 		}
 		
-		for (SkillHolder skillHolder : _skillTrees.get(pet.getId()).values())
+		for (SkillHolder skillHolder : skillTree.values())
 		{
 			if (skillHolder.getSkillId() == skillId)
 			{
@@ -225,6 +260,11 @@ public class PetSkillData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code PetSkillData}.<br>
+	 * This method provides a global access point to the pet skill data.
+	 * @return The single instance of {@code PetSkillData}.
+	 */
 	public static PetSkillData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

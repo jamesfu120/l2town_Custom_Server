@@ -16,19 +16,18 @@
  */
 package quests.Q10742_AFurryFriend;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 /**
  * A Furry Friend (10742)
@@ -83,6 +82,11 @@ public class Q10742_AFurryFriend extends Quest
 			}
 			case "33952-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set("cave", getRandom(3));
 				showOnScreenMsg(player, NpcStringId.FOLLOW_RICKY, ExShowScreenMessage.TOP_CENTER, 10000);
@@ -114,7 +118,7 @@ public class Q10742_AFurryFriend extends Quest
 						ricky.setTitle(player.getName());
 						ricky.setRunning();
 						ricky.getAI().setIntentionFollow(player);
-						startQuestTimer("CHECK_RICKY_DISTANCE", 2500, ricky, player);
+						startScriptTimer("CHECK_RICKY_DISTANCE", 2500, ricky, player);
 					}
 					else // Already have Ricky
 					{
@@ -123,11 +127,33 @@ public class Q10742_AFurryFriend extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.startsWith("DELETE_"))
+		{
+			npc.deleteMe();
+			return;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "CHECK_RICKY_DISTANCE":
 			{
 				if (player == null)
 				{
-					startQuestTimer("DESPAWN_RICKY", 2000, npc, null);
+					startScriptTimer("DESPAWN_RICKY", 2000, npc);
 				}
 				else if ((npc != null) && !npc.isDecayed())
 				{
@@ -142,11 +168,11 @@ public class Q10742_AFurryFriend extends Quest
 						if (distanceToRicky > 650)
 						{
 							player.sendPacket(new ExSendUIEvent(player, false, false, 0, 0, NpcStringId.REMAINING_TIME));
-							startQuestTimer("DESPAWN_RICKY", 1000, npc, player);
+							startScriptTimer("DESPAWN_RICKY", 1000, npc, player);
 						}
 						else
 						{
-							startQuestTimer("CHECK_RICKY_DISTANCE", 2500, npc, player);
+							startScriptTimer("CHECK_RICKY_DISTANCE", 2500, npc, player);
 						}
 					}
 					else
@@ -157,11 +183,11 @@ public class Q10742_AFurryFriend extends Quest
 							qs.setCond(2, true);
 							player.sendPacket(new ExSendUIEvent(player, false, false, 0, 0, NpcStringId.REMAINING_TIME));
 							showOnScreenMsg(player, NpcStringId.RICKY_HAS_FOUND_LEIRA, ExShowScreenMessage.MIDDLE_CENTER, 10000);
-							startQuestTimer("DESPAWN_RICKY", 1000, npc, player);
+							startScriptTimer("DESPAWN_RICKY", 1000, npc, player);
 						}
 						else
 						{
-							startQuestTimer("CHECK_RICKY_DISTANCE", 2500, npc, player);
+							startScriptTimer("CHECK_RICKY_DISTANCE", 2500, npc, player);
 						}
 					}
 				}
@@ -175,9 +201,11 @@ public class Q10742_AFurryFriend extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -230,7 +258,7 @@ public class Q10742_AFurryFriend extends Quest
 	@Override
 	public void onRouteFinished(Npc npc)
 	{
-		WalkingManager.getInstance().cancelMoving(npc);
-		ThreadPool.schedule(npc::deleteMe, 1000);
+		WalkingTaskManager.getInstance().cancelMoving(npc);
+		startScriptTimer("DELETE_" + npc.getObjectId(), 1000, npc);
 	}
 }

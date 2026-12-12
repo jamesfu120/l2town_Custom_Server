@@ -17,17 +17,31 @@
 package org.l2jmobius.gameserver.mechanics.clientstrings;
 
 /**
+ * This class serves as a container for {@code Builder} objects.<br>
+ * It helps manage and organize various builder instances within the client strings system.
  * @author Forsaiken
  */
 public class BuilderContainer extends Builder
 {
 	private final Builder[] _builders;
 	
+	/**
+	 * Creates a new {@code BuilderContainer} instance.<br>
+	 * This constructor initializes the container with an array of {@code Builder} objects.
+	 * @param builders An array of {@code Builder} objects to store in the container.
+	 */
 	BuilderContainer(Builder[] builders)
 	{
 		_builders = builders;
 	}
 	
+	/**
+	 * Converts the container content into a string representation.<br>
+	 * This method accepts a single {@code Object} as an argument.<br>
+	 * It wraps the input and calls the varargs version of this method.
+	 * @param param The object to be included in the resulting string.
+	 * @return A formatted string containing the provided object.
+	 */
 	@Override
 	public String toString(Object param)
 	{
@@ -37,6 +51,13 @@ public class BuilderContainer extends Builder
 		});
 	}
 	
+	/**
+	 * Converts the container contents into a single string.<br>
+	 * It combines the results of all {@code Builder} objects in reverse order.<br>
+	 * If parameters are provided, they are used to populate specific builders based on their index.
+	 * @param params A variable number of objects used to fill builder values.
+	 * @return The concatenated string representation of all builders.
+	 */
 	@Override
 	public String toString(Object... params)
 	{
@@ -78,6 +99,11 @@ public class BuilderContainer extends Builder
 		return sb.toString();
 	}
 	
+	/**
+	 * Returns the index of this item.<br>
+	 * This method currently always returns {@code -1}.
+	 * @return The current index as an {@code int}.
+	 */
 	@Override
 	public int getIndex()
 	{

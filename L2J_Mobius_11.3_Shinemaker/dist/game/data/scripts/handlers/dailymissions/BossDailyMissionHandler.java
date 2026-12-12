@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnAttackableK
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to defeating bosses.<br>
+ * It listens for {@code OnAttackableKill} events to track progress for specific boss targets.
  * @author UnAfraid
  */
 public class BossDailyMissionHandler extends AbstractDailyMissionHandler
@@ -45,6 +47,11 @@ public class BossDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _maxLevel;
 	private final Set<Integer> _ids = new HashSet<>();
 	
+	/**
+	 * Initializes the handler for boss daily missions.<br>
+	 * This constructor sets up the required completion amount from the provided data.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission configuration.
+	 */
 	public BossDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -66,12 +73,24 @@ public class BossDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Initializes the handler for boss daily missions.<br>
+	 * This method registers a listener to track monster kills.<br>
+	 * It uses {@code EventType.ON_ATTACKABLE_KILL} to trigger progress updates.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Monsters().addListener(new ConsumerEventListener(this, EventType.ON_ATTACKABLE_KILL, (OnAttackableKill event) -> onAttackableKill(event), this));
 	}
 	
+	/**
+	 * Checks if the boss daily mission is ready for the player.<br>
+	 * It verifies if the player has met the required progress amount.<br>
+	 * The method returns {@code true} if the status is set to {@code AVAILABLE}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -99,6 +118,12 @@ public class BossDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player kills an attackable target.<br>
+	 * This method checks if the monster is a raid boss.<br>
+	 * It updates progress for the attacker or nearby party members.
+	 * @param event The {@code OnAttackableKill} event containing the attacker and the target.
+	 */
 	private void onAttackableKill(OnAttackableKill event)
 	{
 		final Attackable monster = event.getTarget();
@@ -133,6 +158,12 @@ public class BossDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a player's daily mission.<br>
+	 * It checks if the player has met the required amount to unlock the mission.<br>
+	 * The status is updated and saved if the goal is reached.
+	 * @param player The {@code Player} whose progress needs to be processed.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);
@@ -147,6 +178,13 @@ public class BossDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Verifies if the player's level is within the allowed range.<br>
+	 * It checks if the {@code Player} object is not {@code null}.<br>
+	 * The check ensures the level is between {@code _minLevel} and {@code _maxLevel}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the level is valid, otherwise {@code false}.
+	 */
 	private boolean checkPlayerLevel(Player player)
 	{
 		if (player == null)
@@ -157,6 +195,13 @@ public class BossDailyMissionHandler extends AbstractDailyMissionHandler
 		return ((player.getLevel() >= _minLevel)) || (player.getLevel() <= _maxLevel);
 	}
 	
+	/**
+	 * Verifies if the player has completed a specific required mission.<br>
+	 * It checks if the mission entry exists and matches the required ID.<br>
+	 * It also ensures the current status is {@code DailyMissionStatus.COMPLETED}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		final DailyMissionPlayerEntry missionEntry = getPlayerEntry(player.getObjectId(), false);

@@ -36,17 +36,30 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 import org.l2jmobius.gameserver.util.GMAudit;
 
+/**
+ * Handles administrative commands sent by players with appropriate permissions.<br>
+ * This class processes various {@code String} inputs to execute server-side actions.
+ */
 public class AdminCommandHandler implements IHandler<IAdminCommandHandler, String>
 {
 	private static final Logger LOGGER = Logger.getLogger(AdminCommandHandler.class.getName());
 	
 	private final Map<String, IAdminCommandHandler> _datatable;
 	
+	/**
+	 * Initializes the {@code _datatable} map.<br>
+	 * This constructor prepares the handler registry for use.
+	 */
 	protected AdminCommandHandler()
 	{
 		_datatable = new HashMap<>();
 	}
 	
+	/**
+	 * Registers a new command handler into the system.<br>
+	 * This method adds all commands from the provided {@code IAdminCommandHandler} to the internal map.
+	 * @param handler The {@code IAdminCommandHandler} instance to register.
+	 */
 	@Override
 	public void registerHandler(IAdminCommandHandler handler)
 	{
@@ -56,6 +69,12 @@ public class AdminCommandHandler implements IHandler<IAdminCommandHandler, Strin
 		}
 	}
 	
+	/**
+	 * Removes all commands associated with a specific handler.<br>
+	 * This method updates the internal {@code _datatable}.<br>
+	 * It ensures that no duplicate commands remain for the removed handler.
+	 * @param handler The {@code IAdminCommandHandler} to be removed from the system.
+	 */
 	@Override
 	public synchronized void removeHandler(IAdminCommandHandler handler)
 	{
@@ -66,7 +85,11 @@ public class AdminCommandHandler implements IHandler<IAdminCommandHandler, Strin
 	}
 	
 	/**
-	 * WARNING: Please use {@link #onCommand(Player, String, boolean)} instead.
+	 * Retrieves the handler associated with a specific command.<br>
+	 * This method extracts the first word from the input string to find the correct key.<br>
+	 * It returns {@code null} if no matching handler is found.
+	 * @param adminCommand The full command string provided by the user.
+	 * @return The {@code IAdminCommandHandler} instance for the command, or {@code null}.
 	 */
 	@Override
 	public IAdminCommandHandler getHandler(String adminCommand)
@@ -80,6 +103,14 @@ public class AdminCommandHandler implements IHandler<IAdminCommandHandler, Strin
 		return _datatable.get(command);
 	}
 	
+	/**
+	 * Processes an admin command sent by a {@code Player}.<br>
+	 * This method checks for permissions and executes the command in a separate thread.<br>
+	 * It can also trigger a confirmation dialog if required.
+	 * @param player The {@code Player} who is executing the command.
+	 * @param fullCommand The complete command string sent by the user.
+	 * @param useConfirm A boolean indicating whether to check for a confirmation prompt.
+	 */
 	public void onCommand(Player player, String fullCommand, boolean useConfirm)
 	{
 		if (!player.isGM())
@@ -145,12 +176,23 @@ public class AdminCommandHandler implements IHandler<IAdminCommandHandler, Strin
 		}
 	}
 	
+	/**
+	 * Returns the total number of registered handlers.<br>
+	 * This count includes all commands currently stored in the {@code _datatable}.
+	 * @return The number of active admin command handlers.
+	 */
 	@Override
 	public int size()
 	{
 		return _datatable.size();
 	}
 	
+	/**
+	 * Provides the global instance of the {@code AdminCommandHandler}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the command handler from anywhere in the code.
+	 * @return The single instance of {@code AdminCommandHandler}.
+	 */
 	public static AdminCommandHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -25,8 +25,8 @@ import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.events.ClanDungeonRankingManager;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the clan dungeon ranking list to the client.<br>
+ * It contains data retrieved from the {@code ClanDungeonRankingManager}.
  * @author Serenitty
  */
 public class ExDungeonRankingList extends ServerPacket
@@ -43,6 +45,13 @@ public class ExDungeonRankingList extends ServerPacket
 	private final int _rankingscope;
 	private final int _rankingId;
 	
+	/**
+	 * Creates a new {@code ExDungeonRankingList} packet.<br>
+	 * This constructor initializes the ranking data based on the provided parameters.
+	 * @param season The current season number.
+	 * @param scope The scope of the rankings.
+	 * @param rankingid The unique identifier for the ranking.
+	 */
 	public ExDungeonRankingList(int season, int scope, int rankingid)
 	{
 		_currentSeason = season;
@@ -65,11 +74,11 @@ public class ExDungeonRankingList extends ServerPacket
 		{
 			final int playerObjectId = entry.getKey();
 			final int score = entry.getValue();
-			final String playerName = CharInfoTable.getInstance().getNameById(playerObjectId);
-			final int playerClass = CharInfoTable.getInstance().getClassIdById(playerObjectId);
-			final int level = CharInfoTable.getInstance().getLevelById(playerObjectId);
-			final int race = CharInfoTable.getInstance().getRacelById(playerObjectId);
-			final int pledgeClan = CharInfoTable.getInstance().getClanIdById(playerObjectId);
+			final String playerName = PlayerInfoTable.getInstance().getNameById(playerObjectId);
+			final int playerClass = PlayerInfoTable.getInstance().getClassIdById(playerObjectId);
+			final int level = PlayerInfoTable.getInstance().getLevelById(playerObjectId);
+			final int race = PlayerInfoTable.getInstance().getRaceById(playerObjectId);
+			final int pledgeClan = PlayerInfoTable.getInstance().getClanIdById(playerObjectId);
 			final Clan clan = ClanTable.getInstance().getClan(pledgeClan);
 			
 			buffer.writeSizedString(playerName);

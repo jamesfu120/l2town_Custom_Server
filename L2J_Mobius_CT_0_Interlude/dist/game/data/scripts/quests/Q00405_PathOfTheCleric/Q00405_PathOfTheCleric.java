@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Cleric (405)
+ */
 public class Q00405_PathOfTheCleric extends Quest
 {
 	// NPCs
@@ -73,7 +76,7 @@ public class Q00405_PathOfTheCleric extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30022-05.htm"))
+		if (event.equals("30022-05.htm") && st.isCreated() && (player.getPlayerClass() == PlayerClass.MAGE) && (player.getLevel() >= 19))
 		{
 			st.startQuest();
 			giveItems(player, LETTER_OF_ORDER_1, 1);
@@ -125,10 +128,10 @@ public class Q00405_PathOfTheCleric extends Quest
 						{
 							htmltext = "30022-08.htm";
 							st.setCond(3, true);
-							takeItems(player, BOOK_OF_PRAGA, 1);
-							takeItems(player, BOOK_OF_VIVYAN, 1);
+							takeItems(player, BOOK_OF_PRAGA, -1);
+							takeItems(player, BOOK_OF_VIVYAN, -1);
 							takeItems(player, BOOK_OF_SIMPLON, 3);
-							takeItems(player, LETTER_OF_ORDER_1, 1);
+							takeItems(player, LETTER_OF_ORDER_1, -1);
 							giveItems(player, LETTER_OF_ORDER_2, 1);
 						}
 						else if ((cond > 2) && (cond < 6))
@@ -138,8 +141,8 @@ public class Q00405_PathOfTheCleric extends Quest
 						else if (cond == 6)
 						{
 							htmltext = "30022-09.htm";
-							takeItems(player, LETTER_OF_ORDER_2, 1);
-							takeItems(player, LIONEL_COVENANT, 1);
+							takeItems(player, LETTER_OF_ORDER_2, -1);
+							takeItems(player, LIONEL_COVENANT, -1);
 							giveItems(player, MARK_OF_FATE, 1);
 							addExpAndSp(player, 3200, 5610);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -178,8 +181,8 @@ public class Q00405_PathOfTheCleric extends Quest
 							else if (hasQuestItems(player, PENDANT_OF_MOTHER))
 							{
 								htmltext = "30333-03.htm";
-								takeItems(player, NECKLACE_OF_MOTHER, 1);
-								takeItems(player, PENDANT_OF_MOTHER, 1);
+								takeItems(player, NECKLACE_OF_MOTHER, -1);
+								takeItems(player, PENDANT_OF_MOTHER, -1);
 								giveItems(player, BOOK_OF_PRAGA, 1);
 								
 								if (hasQuestItems(player, BOOK_OF_VIVYAN))
@@ -240,7 +243,7 @@ public class Q00405_PathOfTheCleric extends Quest
 						{
 							htmltext = "30408-04.htm";
 							st.setCond(6, true);
-							takeItems(player, CERTIFICATE_OF_GALLINT, 1);
+							takeItems(player, CERTIFICATE_OF_GALLINT, -1);
 							giveItems(player, LIONEL_COVENANT, 1);
 						}
 						else if (cond == 6)
@@ -255,7 +258,7 @@ public class Q00405_PathOfTheCleric extends Quest
 						{
 							htmltext = "30017-01.htm";
 							st.setCond(5, true);
-							takeItems(player, LIONEL_BOOK, 1);
+							takeItems(player, LIONEL_BOOK, -1);
 							giveItems(player, CERTIFICATE_OF_GALLINT, 1);
 						}
 						else if (cond > 4)

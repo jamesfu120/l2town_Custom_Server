@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsActiveInfo;
 
 /**
+ * This packet is sent by the client to request information about active relics.<br>
+ * It allows the server to identify which relics are currently enabled for a {@code Player}.
  * @author CostyKiller
  */
 public class RequestRelicsActive extends ClientPacket
@@ -54,7 +56,7 @@ public class RequestRelicsActive extends ClientPacket
 			return;
 		}
 		
-		for (PlayerRelicData relic : player.getRelics())
+		for (PlayerRelicData relic : player.getRelicList().getRelics())
 		{
 			if ((relic.getRelicId() == _relicId) && (relic.getRelicIndex() == 0))
 			{

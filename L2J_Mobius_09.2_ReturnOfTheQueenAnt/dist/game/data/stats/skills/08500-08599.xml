@@ -60,7 +60,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>15</SHOCK>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -72,7 +72,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>15</SLEEP>
+				<STUPOR>15</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -84,7 +84,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>15</HOLD>
+				<OBSTRUCTION>15</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -96,7 +96,7 @@
 		<magicLevel>55</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>15</PARALYZE>
+				<CONFUSION>15</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -558,7 +558,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -574,10 +574,10 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
+				<INFECTION>10</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -593,11 +593,11 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -613,12 +613,12 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -634,12 +634,12 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>1</amount>
@@ -659,12 +659,12 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>1</amount>
@@ -688,12 +688,12 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>1</amount>
@@ -721,12 +721,12 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
-				<HOLD>10</HOLD>
+				<INFECTION>10</INFECTION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>1</amount>
@@ -815,8 +815,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>30</mpConsume>
-		<mpInitialConsume>7</mpInitialConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">
@@ -880,8 +880,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>30</mpConsume>
-		<mpInitialConsume>7</mpInitialConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageReceived">
@@ -957,8 +957,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>30</mpConsume>
-		<mpInitialConsume>7</mpInitialConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageReceived">
@@ -992,8 +992,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -1092,17 +1092,13 @@
 			<effect name="BuffBlock" />
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="HpRegen">
 				<amount>-100</amount>
@@ -1117,7 +1113,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="DamOverTime">
 				<power>50</power>
@@ -1303,7 +1299,7 @@
 		<magicLevel>77</magicLevel>
 		<mpConsume>53</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>TURN_STONE</trait>
+		<trait>PETRIFICATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1325,24 +1321,20 @@
 			<effect name="BuffBlock" />
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="HpRegen">
 				<amount>-100</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<TURN_STONE>100</TURN_STONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -1452,7 +1444,7 @@
 		<magicLevel>81</magicLevel>
 		<mpConsume>35</mpConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1478,7 +1470,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>36</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<effects>
 			<effect name="DamOverTime">
 				<power>50</power>
@@ -1894,10 +1886,9 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>66</mpConsume>
-		<mpInitialConsume>17</mpInitialConsume>
+		<mpInitialConsume>83</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -1935,7 +1926,7 @@
 		<magicLevel>81</magicLevel>
 		<mpConsume>87</mpConsume>
 		<reuseDelay>75000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear">
@@ -2166,7 +2157,7 @@
 		<mpConsume>35</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2506,8 +2497,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpInitialConsume>72</mpInitialConsume>
 		<mpPerChanneling>72</mpPerChanneling>
 		<reuseDelay>900000</reuseDelay>
 		<channelingEffects>
@@ -2703,8 +2693,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpInitialConsume>72</mpInitialConsume>
 		<mpPerChanneling>72</mpPerChanneling>
 		<reuseDelay>900000</reuseDelay>
 		<channelingEffects>
@@ -2811,8 +2800,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>48</mpConsume>
-		<mpInitialConsume>12</mpInitialConsume>
+		<mpConsume>30</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -2846,8 +2835,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -2913,8 +2902,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>48</mpConsume>
-		<mpInitialConsume>12</mpInitialConsume>
+		<mpConsume>30</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -2940,8 +2929,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>48</mpConsume>
-		<mpInitialConsume>12</mpInitialConsume>
+		<mpConsume>30</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -2988,17 +2977,13 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -3055,8 +3040,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -3147,8 +3132,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>58</mpConsume>
-		<mpInitialConsume>14</mpInitialConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -3270,7 +3255,7 @@
 		<magicLevel>79</magicLevel>
 		<mpConsume>54</mpConsume>
 		<reuseDelay>150000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />

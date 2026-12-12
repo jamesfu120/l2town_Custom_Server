@@ -137,6 +137,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 			}
 			case "30587-06.htm":
 			{
+				if (!qs.isCreated() || (player.getPlayerClass() != PlayerClass.ORC_FIGHTER) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, POMEGRANATE, 1);
 				htmltext = event;
@@ -146,7 +151,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 			{
 				if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER))
 				{
-					takeItems(player, ROSHEEKS_LETTER, 1);
+					takeItems(player, ROSHEEKS_LETTER, -1);
 					giveItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION, 1);
 					qs.setCond(9);
 					htmltext = event;
@@ -157,7 +162,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 			{
 				if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER))
 				{
-					takeItems(player, ROSHEEKS_LETTER, 1);
+					takeItems(player, ROSHEEKS_LETTER, -1);
 					qs.setMemoState(2);
 					qs.setCond(14);
 					htmltext = event;
@@ -288,7 +293,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					{
 						if (ItemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -310,7 +315,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					{
 						if (ItemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -332,7 +337,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					{
 						if (ItemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -354,7 +359,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					{
 						if (ItemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -374,9 +379,9 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				{
 					if (hasQuestItems(killer, LEATHER_POUCH_3RD))
 					{
-						if (getQuestItemsCount(killer, SCARLET_SALAMANDER_SCALE) == 4)
+						if (getQuestItemsCount(killer, SCARLET_SALAMANDER_SCALE) >= 4)
 						{
-							takeItems(killer, LEATHER_POUCH_3RD, 1);
+							takeItems(killer, LEATHER_POUCH_3RD, -1);
 							giveItems(killer, LEATHER_POUCH_3RD_FULL, 1);
 							takeItems(killer, SCARLET_SALAMANDER_SCALE, -1);
 							qs.setCond(7, true);
@@ -409,9 +414,9 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				{
 					if (hasQuestItems(killer, LEATHER_POUCH_2ND))
 					{
-						if (getQuestItemsCount(killer, KASHA_BLADE_SPIDER_TALON) == 4)
+						if (getQuestItemsCount(killer, KASHA_BLADE_SPIDER_TALON) >= 4)
 						{
-							takeItems(killer, LEATHER_POUCH_2ND, 1);
+							takeItems(killer, LEATHER_POUCH_2ND, -1);
 							giveItems(killer, LEATHER_POUCH_2ND_FULL, 1);
 							takeItems(killer, KASHA_BLADE_SPIDER_TALON, -1);
 							qs.setCond(5, true);
@@ -425,7 +430,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					else if (qs.isMemoState(3) && (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) < 6) && (getRandom(100) < 70))
 					{
 						giveItems(killer, KASHA_SPIDERS_TOOTH, 1);
-						if (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) == 6)
+						if (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) >= 6)
 						{
 							qs.setCond(16, true);
 						}
@@ -440,9 +445,9 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				{
 					if (hasQuestItems(killer, LEATHER_POUCH_1ST))
 					{
-						if (getQuestItemsCount(killer, KASHA_BEAR_CLAW) == 4)
+						if (getQuestItemsCount(killer, KASHA_BEAR_CLAW) >= 4)
 						{
-							takeItems(killer, LEATHER_POUCH_1ST, 1);
+							takeItems(killer, LEATHER_POUCH_1ST, -1);
 							giveItems(killer, LEATHER_POUCH_1ST_FULL, 1);
 							takeItems(killer, KASHA_BEAR_CLAW, -1);
 							qs.setCond(3, true);
@@ -528,7 +533,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				{
 					if (hasQuestItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION))
 					{
-						takeItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION, 1);
+						takeItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION, -1);
 						giveItems(player, FIG, 1);
 						qs.setCond(10);
 						htmltext = "30501-01.html";
@@ -568,7 +573,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				{
 					if (hasQuestItems(player, POMEGRANATE))
 					{
-						takeItems(player, POMEGRANATE, 1);
+						takeItems(player, POMEGRANATE, -1);
 						giveItems(player, LEATHER_POUCH_1ST, 1);
 						qs.setCond(2);
 						htmltext = "30590-01.html";
@@ -580,7 +585,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					else if (!hasQuestItems(player, LEATHER_POUCH_1ST) && hasQuestItems(player, LEATHER_POUCH_1ST_FULL))
 					{
 						giveItems(player, LEATHER_POUCH_2ND, 1);
-						takeItems(player, LEATHER_POUCH_1ST_FULL, 1);
+						takeItems(player, LEATHER_POUCH_1ST_FULL, -1);
 						qs.setCond(4);
 						htmltext = "30590-03.html";
 					}
@@ -591,7 +596,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					else if (!hasQuestItems(player, LEATHER_POUCH_2ND) && hasQuestItems(player, LEATHER_POUCH_2ND_FULL))
 					{
 						giveItems(player, LEATHER_POUCH_3RD, 1);
-						takeItems(player, LEATHER_POUCH_2ND_FULL, 1);
+						takeItems(player, LEATHER_POUCH_2ND_FULL, -1);
 						qs.setCond(6);
 						htmltext = "30590-05.html";
 					}
@@ -601,7 +606,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					}
 					else if (!hasQuestItems(player, LEATHER_POUCH_3RD) && hasQuestItems(player, LEATHER_POUCH_3RD_FULL))
 					{
-						takeItems(player, LEATHER_POUCH_3RD_FULL, 1);
+						takeItems(player, LEATHER_POUCH_3RD_FULL, -1);
 						giveItems(player, FIERY_SPIRIT_SCROLL, 1);
 						giveItems(player, ROSHEEKS_LETTER, 1);
 						qs.setCond(8);
@@ -621,7 +626,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				{
 					if (hasQuestItems(player, FIG))
 					{
-						takeItems(player, FIG, 1);
+						takeItems(player, FIG, -1);
 						giveItems(player, LEATHER_POUCH_4TF, 1);
 						qs.setCond(11);
 						htmltext = "30591-01.html";
@@ -632,7 +637,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					}
 					else if (!hasQuestItems(player, LEATHER_POUCH_4TF) && hasQuestItems(player, LEATHER_POUCH_4TF_FULL))
 					{
-						takeItems(player, LEATHER_POUCH_4TF_FULL, 1);
+						takeItems(player, LEATHER_POUCH_4TF_FULL, -1);
 						giveItems(player, IRON_WILL_SCROLL, 1);
 						giveItems(player, TORUKUS_LETTER, 1);
 						qs.setCond(13);

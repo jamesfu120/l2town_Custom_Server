@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 import org.l2jmobius.gameserver.network.serverpackets.RestartResponse;
 
 /**
+ * Handles a request from the client to restart the game server.<br>
+ * This packet triggers the necessary shutdown procedures and notifies the user of the pending restart.
  * @author Mobius
  */
 public class RequestRestart extends ClientPacket
@@ -118,8 +120,10 @@ public class RequestRestart extends ClientPacket
 		client.sendPacket(RestartResponse.TRUE);
 		
 		// Send character list.
-		final CharSelectionInfo cl = new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1);
-		client.sendPacket(new CharSelectionInfo(client.getAccountName(), client.getSessionId().playOkID1));
+		final String accountName = client.getAccountName();
+		final int playOkID1 = client.getSessionId().playOkID1;
+		final CharSelectionInfo cl = new CharSelectionInfo(accountName, playOkID1);
+		client.sendPacket(new CharSelectionInfo(accountName, playOkID1));
 		client.setCharSelection(cl.getCharInfo());
 	}
 }

@@ -87,6 +87,11 @@ public class Q00429_PoorExcuseForGiants extends Quest
 			}
 			case "StartMission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(1, true);
 				htmltext = "34369-02.htm"; // no kill htm

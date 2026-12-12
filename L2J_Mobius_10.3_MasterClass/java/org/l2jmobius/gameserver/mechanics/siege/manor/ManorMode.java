@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.siege.manor;
 
 /**
+ * Defines the different operational modes for the {@code Manor} siege mechanic.<br>
+ * This enum is used to determine specific rules and behaviors during a manor event.
  * @author malyelfik
  */
 public enum ManorMode

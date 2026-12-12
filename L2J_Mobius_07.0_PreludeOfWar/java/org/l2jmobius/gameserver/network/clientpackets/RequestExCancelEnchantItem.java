@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.request.EnchantItemRequest;
 import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
 
 /**
+ * Handles the client request to cancel an active item enchantment.<br>
+ * This packet is processed when a player chooses to stop an ongoing {@code EnchantItemRequest}.
  * @author KenM
  */
 public class RequestExCancelEnchantItem extends ClientPacket

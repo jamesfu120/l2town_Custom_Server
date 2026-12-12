@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about an extended hero book to the client.<br>
+ * It is used by {@code HeroBookManager} to synchronize specific book data.
  * @author Index
  */
 public class ExHeroBookInfo extends ServerPacket
@@ -35,6 +37,11 @@ public class ExHeroBookInfo extends ServerPacket
 	private final int _level;
 	private final int _points;
 	
+	/**
+	 * Creates a new {@code ExHeroBookInfo} packet from a hero book holder.<br>
+	 * This constructor initializes the level and points based on the current state of the holder.
+	 * @param holder The {@code HeroBookInfoHolder} containing the data to be sent to the client.
+	 */
 	public ExHeroBookInfo(HeroBookInfoHolder holder)
 	{
 		_level = holder.getCurrentLevel();

@@ -222,6 +222,11 @@
 		<icon>icon.skill0768</icon>
 		<operateType>A1</operateType>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>
+			<value level="1">5</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">36</value>
 			<value level="2">38</value>
@@ -234,6 +239,11 @@
 		<icon>icon.skill0769</icon>
 		<operateType>A1</operateType>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>
+			<value level="1">5</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">36</value>
 			<value level="2">38</value>
@@ -246,6 +256,11 @@
 		<icon>icon.skill0770</icon>
 		<operateType>A1</operateType>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>
+			<value level="1">5</value>
+			<value level="2">10</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">36</value>
 			<value level="2">38</value>
@@ -260,6 +275,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-2000</effectPoint>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>100</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
@@ -271,6 +288,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-2000</effectPoint>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>100</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
@@ -282,6 +301,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-2000</effectPoint>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>15</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>100</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
@@ -495,7 +516,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>3</lvlBonusRate>
 		<magicLevel>76</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>100</distance>

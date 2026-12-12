@@ -8,6 +8,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46644" name="Red Libra Supplies Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -21,6 +22,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49488" min="1" max="1" chance="20" /> <!-- Hero's Top-grade HP Replenishing Potion - Sealed -->
 			<item id="49487" min="1" max="1" chance="20" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->
@@ -41,6 +43,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49488" min="2" max="2" chance="16.66667" /> <!-- Hero's Top-grade HP Replenishing Potion - Sealed -->
 			<item id="49487" min="1" max="1" chance="16.66667" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->
@@ -62,6 +65,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49488" min="3" max="3" chance="14.28571" /> <!-- Hero's Top-grade HP Replenishing Potion - Sealed -->
 			<item id="49487" min="1" max="1" chance="14.28571" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->
@@ -84,6 +88,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49488" min="4" max="4" chance="12.5" /> <!-- Hero's Top-grade HP Replenishing Potion - Sealed -->
 			<item id="49487" min="1" max="1" chance="12.5" /> <!-- Soulshot Ticket (Tradable within account) - Sealed -->

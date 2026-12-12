@@ -20,13 +20,20 @@
  */
 package quests.Q00421_LittleWingsBigAdventure;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Level;
 
+import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.data.holders.PetLevelData;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -66,21 +73,16 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 	private static final SkillHolder DRYAD_ROOT = new SkillHolder(1201, 33);
 	private static final SkillHolder VICIOUS_POISON = new SkillHolder(4243, 1);
 	
-	// Rewards
-	private static final int DRAGON_BUGLE_OF_WIND = 4422;
-	private static final int DRAGON_BUGLE_OF_STAR = 4423;
-	private static final int DRAGON_BUGLE_OF_TWILIGHT = 4424;
-	
 	// Misc
 	private static final int MIN_PLAYER_LEVEL = 45;
 	private static final int MIN_HACHLING_LEVEL = 55;
 	private static final Map<Integer, NpcData> NPC_DATA = new HashMap<>();
 	static
 	{
-		NPC_DATA.put(TREE_OF_WIND, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_WIND, 2, 1, 27)); // retail min hits is 270
-		NPC_DATA.put(TREE_OF_STAR, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_A_STAR, 4, 2, 40)); // retail min hits is 400
-		NPC_DATA.put(TREE_OF_TWILIGHT, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_DUSK, 8, 4, 15)); // retail min hits is 150
-		NPC_DATA.put(TREE_OF_ABYSS, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_THE_ABYSS, 16, 8, 27)); // retail min hits is 270
+		NPC_DATA.put(TREE_OF_WIND, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_WIND, 2, 1, 270, 3));
+		NPC_DATA.put(TREE_OF_STAR, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_A_STAR, 4, 2, 400, 2));
+		NPC_DATA.put(TREE_OF_TWILIGHT, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_DUSK, 8, 4, 150, 2));
+		NPC_DATA.put(TREE_OF_ABYSS, new NpcData(NpcStringId.HEY_YOU_VE_ALREADY_DRUNK_THE_ESSENCE_OF_THE_ABYSS, 16, 8, 270, 2));
 	}
 	
 	public Q00421_LittleWingsBigAdventure()
@@ -96,16 +98,6 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN_GUARDIAN".equals(event))
-		{
-			if (npc != null)
-			{
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		String htmltext = null;
 		if (qs == null)
@@ -119,7 +111,7 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 			{
 				if (qs.isCreated())
 				{
-					if (getQuestItemsCount(player, DRAGONFLUTE_OF_WIND, DRAGONFLUTE_OF_STAR, DRAGONFLUTE_OF_TWILIGHT) == 1)
+					if (getQuestItemsCount(player, DRAGONFLUTE_OF_WIND, DRAGONFLUTE_OF_STAR, DRAGONFLUTE_OF_TWILIGHT) >= 1)
 					{
 						final Item flute = getFlute(player);
 						if (flute.getEnchantLevel() < MIN_HACHLING_LEVEL)
@@ -189,6 +181,18 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN_GUARDIAN".equals(event))
+		{
+			if (npc != null)
+			{
+				npc.deleteMe();
+			}
+		}
 	}
 	
 	@Override
@@ -338,27 +342,30 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 									{
 										// TODO what if the hatchling has items in his inventory?
 										// Should they be transfered to the strider or given to the player?
-										switch (flute.getId())
+										// The strider takes over the hatchling's pet record, keeping its name, level and experience.
+										final int level = flute.getEnchantLevel();
+										final int bugleId = flute.getId() + 922;
+										final Item bugle = talker.addItem(ItemProcessType.QUEST, bugleId, 1, level, npc, true);
+										final PetLevelData striderData = PetData.getInstance().getPetLevelData(PetData.getInstance().getPetDataHolderByItemId(bugleId).getNpcId(), level);
+										if ((bugle != null) && (striderData != null))
 										{
-											case DRAGONFLUTE_OF_WIND:
+											try (Connection con = DatabaseFactory.getConnection();
+												PreparedStatement ps = con.prepareStatement("UPDATE pets SET item_obj_id=?, curHp=?, curMp=?, fed=? WHERE item_obj_id=?"))
 											{
-												takeItems(talker, DRAGONFLUTE_OF_WIND, -1);
-												giveItems(talker, DRAGON_BUGLE_OF_WIND, 1);
-												break;
+												ps.setInt(1, bugle.getObjectId());
+												ps.setDouble(2, striderData.getPetMaxHP());
+												ps.setDouble(3, striderData.getPetMaxMP());
+												ps.setInt(4, striderData.getPetMaxFeed());
+												ps.setInt(5, flute.getObjectId());
+												ps.execute();
 											}
-											case DRAGONFLUTE_OF_STAR:
+											catch (Exception e)
 											{
-												takeItems(talker, DRAGONFLUTE_OF_STAR, -1);
-												giveItems(talker, DRAGON_BUGLE_OF_STAR, 1);
-												break;
-											}
-											case DRAGONFLUTE_OF_TWILIGHT:
-											{
-												takeItems(talker, DRAGONFLUTE_OF_TWILIGHT, -1);
-												giveItems(talker, DRAGON_BUGLE_OF_TWILIGHT, 1);
-												break;
+												LOGGER.log(Level.WARNING, "Could not pass the hatchling record of " + talker + " to the strider: " + e.getMessage(), e);
 											}
 										}
+										
+										takeItems(talker, flute.getId(), -1);
 										
 										qs.exitQuest(true, true);
 										htmltext = "30747-16.html";
@@ -405,7 +412,7 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 								npc.doCast(DRYAD_ROOT.getSkill());
 							}
 						}
-						else if (getRandom(100) < 6) // Retail is < 2
+						else if (getRandom(100) < data.leafChance)
 						{
 							if (hasQuestItems(attacker, FAIRY_LEAF))
 							{
@@ -467,14 +474,16 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 			for (int i = 0; i < 20; i++)
 			{
 				final Npc guardian = addSpawn(SOUL_OF_TREE_GUARDIAN, npc);
-				startQuestTimer("DESPAWN_GUARDIAN", 300000, guardian, null);
+				startScriptTimer("DESPAWN_GUARDIAN", 300000, guardian);
+				
+				// Retail arms the guardian it just spawned, the tree itself is already dead.
 				if (i == 0)
 				{
-					npc.setTarget(killer);
-					npc.doCast(VICIOUS_POISON.getSkill());
+					guardian.setTarget(killer);
+					guardian.doCast(VICIOUS_POISON.getSkill());
 				}
 				
-				npc.getAI().setIntentionAttack(killer);
+				guardian.getAI().setIntentionAttack(killer);
 			}
 		}
 	}
@@ -504,13 +513,15 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 		public int memoStateMod;
 		public int memoStateValue;
 		public int minHits;
+		public int leafChance;
 		
-		public NpcData(NpcStringId message, int memoStateMod, int memoStateValue, int minHits)
+		public NpcData(NpcStringId message, int memoStateMod, int memoStateValue, int minHits, int leafChance)
 		{
 			this.message = message;
 			this.memoStateMod = memoStateMod;
 			this.memoStateValue = memoStateValue;
 			this.minHits = minHits;
+			this.leafChance = leafChance;
 		}
 	}
 }

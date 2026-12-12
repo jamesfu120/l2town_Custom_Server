@@ -30,9 +30,12 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDamageDealt;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDamageReceived;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDeath;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureHpChange;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureKilled;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSee;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillFinishCast;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillUse;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleport;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleported;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureZoneEnter;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureZoneExit;
@@ -98,6 +101,11 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.inventory.
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.trap.OnTrapAction;
 import org.l2jmobius.gameserver.mechanics.events.holders.clan.OnClanWarFinish;
 import org.l2jmobius.gameserver.mechanics.events.holders.clan.OnClanWarStart;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceCreated;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceDestroy;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceEnter;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceLeave;
+import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStatusChange;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemBypassEvent;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemCreate;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemTalk;
@@ -106,10 +114,14 @@ import org.l2jmobius.gameserver.mechanics.events.holders.sieges.castle.OnCastleS
 import org.l2jmobius.gameserver.mechanics.events.holders.sieges.castle.OnCastleSiegeOwnerChange;
 import org.l2jmobius.gameserver.mechanics.events.holders.sieges.castle.OnCastleSiegeStart;
 import org.l2jmobius.gameserver.mechanics.events.returns.ChatFilterReturn;
+import org.l2jmobius.gameserver.mechanics.events.returns.LocationReturn;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * This enum defines the various types of game events available in the system.<br>
+ * It serves as a registry for identifying specific actions such as creature movements, player interactions, and server state changes.<br>
+ * These constants are used to categorize {@code IBaseEvent} instances throughout the mechanics engine.
  * @author UnAfraid, Mobius
  */
 public enum EventType
@@ -134,11 +146,14 @@ public enum EventType
 	ON_CREATURE_ATTACK_AVOID(OnCreatureAttackAvoid.class, void.class, void.class),
 	ON_CREATURE_ATTACKED(OnCreatureAttacked.class, void.class, TerminateReturn.class),
 	ON_CREATURE_DAMAGE_RECEIVED(OnCreatureDamageReceived.class, void.class),
+	ON_CREATURE_HP_CHANGE(OnCreatureHpChange.class, void.class),
 	ON_CREATURE_DAMAGE_DEALT(OnCreatureDamageDealt.class, void.class),
 	ON_CREATURE_DEATH(OnCreatureDeath.class, void.class),
 	ON_CREATURE_KILLED(OnCreatureKilled.class, void.class, TerminateReturn.class),
 	ON_CREATURE_SEE(OnCreatureSee.class, void.class),
 	ON_CREATURE_SKILL_USE(OnCreatureSkillUse.class, void.class, TerminateReturn.class),
+	ON_CREATURE_SKILL_FINISH_CAST(OnCreatureSkillFinishCast.class, void.class),
+	ON_CREATURE_TELEPORT(OnCreatureTeleport.class, void.class, LocationReturn.class),
 	ON_CREATURE_TELEPORTED(OnCreatureTeleported.class, void.class),
 	ON_CREATURE_ZONE_ENTER(OnCreatureZoneEnter.class, void.class),
 	ON_CREATURE_ZONE_EXIT(OnCreatureZoneExit.class, void.class),
@@ -227,6 +242,13 @@ public enum EventType
 	// Trap events
 	ON_TRAP_ACTION(OnTrapAction.class, void.class),
 	
+	// Instance events
+	ON_INSTANCE_CREATED(OnInstanceCreated.class, void.class),
+	ON_INSTANCE_DESTROY(OnInstanceDestroy.class, void.class),
+	ON_INSTANCE_ENTER(OnInstanceEnter.class, void.class),
+	ON_INSTANCE_LEAVE(OnInstanceLeave.class, void.class),
+	ON_INSTANCE_STATUS_CHANGE(OnInstanceStatusChange.class, void.class),
+	
 	// Server events
 	ON_SERVER_START(OnServerStart.class, void.class),
 	ON_DAY_NIGHT_CHANGE(OnDayNightChange.class, void.class),
@@ -235,27 +257,55 @@ public enum EventType
 	private final Class<? extends IBaseEvent> _eventClass;
 	private final Class<?>[] _returnClass;
 	
+	/**
+	 * Creates a new {@code EventType} instance.<br>
+	 * This method defines the primary event class and its associated return types.
+	 * @param eventClass The specific {@code IBaseEvent} subclass that this type represents.
+	 * @param returnClasss A variable number of classes that can be returned by this event.
+	 */
 	EventType(Class<? extends IBaseEvent> eventClass, Class<?>... returnClasss)
 	{
 		_eventClass = eventClass;
 		_returnClass = returnClasss;
 	}
 	
+	/**
+	 * Retrieves the specific event class associated with this object.<br>
+	 * This class must be a subclass of {@code IBaseEvent}.
+	 * @return The {@code Class} representing the event type.
+	 */
 	public Class<? extends IBaseEvent> getEventClass()
 	{
 		return _eventClass;
 	}
 	
+	/**
+	 * Retrieves the classes that are returned by this event.<br>
+	 * This method provides access to the {@code Class<?>[]} array associated with the event.
+	 * @return an array of {@code Class<?>} objects representing the return types.
+	 */
 	public Class<?>[] getReturnClasses()
 	{
 		return _returnClass;
 	}
 	
+	/**
+	 * Checks if the provided class matches the registered event class.<br>
+	 * This method compares the {@code clazz} parameter with the internal event type.
+	 * @param clazz The class to check.
+	 * @return {@code true} if the class matches, otherwise {@code false}.
+	 */
 	public boolean isEventClass(Class<?> clazz)
 	{
 		return _eventClass == clazz;
 	}
 	
+	/**
+	 * Checks if the provided class is registered as a return class.<br>
+	 * This method verifies if {@code clazz} exists within the internal collection of return classes.
+	 * @param clazz The class to check.
+	 * @return {@code true} if the class is a return class, otherwise {@code false}.
+	 */
 	public boolean isReturnClass(Class<?> clazz)
 	{
 		return ArrayUtil.contains(_returnClass, clazz);

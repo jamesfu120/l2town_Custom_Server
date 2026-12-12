@@ -52,7 +52,7 @@ import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
 import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmentType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
-import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceInfoHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AttendanceProgress;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Couple;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
@@ -72,6 +72,7 @@ import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
 import org.l2jmobius.gameserver.managers.PetitionManager;
+import org.l2jmobius.gameserver.managers.PinSecurityManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.managers.ServerRestartManager;
 import org.l2jmobius.gameserver.managers.SiegeManager;
@@ -141,13 +142,9 @@ import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftInfo;
 import org.l2jmobius.gameserver.network.serverpackets.settings.ExItemAnnounceSetting;
 
 /**
- * Enter World Packet Handler
- * <p>
- * <p>
- * 0000: 03
- * <p>
- * packet format rev87 bddddbdcccccccccccccccccccc
- * <p>
+ * Handles the packet sent by a client when it enters the game world.<br>
+ * This class processes the initial synchronization and data loading for a player joining the server.<br>
+ * It ensures that all necessary world information is correctly initialized for the {@code Player}.
  */
 public class EnterWorld extends ClientPacket
 {
@@ -499,7 +496,7 @@ public class EnterWorld extends ClientPacket
 		player.sendPacket(new L2FriendList(player));
 		SystemMessage sm = new SystemMessage(SystemMessageId.YOUR_FRIEND_S1_JUST_LOGGED_IN);
 		sm.addString(player.getName());
-		for (int id : player.getFriendList())
+		for (int id : player.getFriends().getIds())
 		{
 			final WorldObject obj = World.findObject(id);
 			if (obj != null)
@@ -650,7 +647,7 @@ public class EnterWorld extends ClientPacket
 			player.sendPacket(new ExShowScreenMessage(ScreenWelcomeMessageConfig.WELCOME_MESSAGE_TEXT, ScreenWelcomeMessageConfig.WELCOME_MESSAGE_TIME));
 		}
 		
-		if (!player.getPremiumItemList().isEmpty())
+		if (!player.getPremiumItemList().getItems().isEmpty())
 		{
 			player.sendPacket(ExNotifyPremiumItem.STATIC_PACKET);
 		}
@@ -737,7 +734,7 @@ public class EnterWorld extends ClientPacket
 			ThreadPool.schedule(() ->
 			{
 				// Check if player can receive reward today.
-				final AttendanceInfoHolder attendanceInfo = player.getAttendanceInfo();
+				final AttendanceProgress attendanceInfo = player.getAttendance().getProgress();
 				if (attendanceInfo.isRewardAvailable())
 				{
 					final int lastRewardIndex = attendanceInfo.getRewardIndex() + 1;
@@ -852,6 +849,7 @@ public class EnterWorld extends ClientPacket
 		
 		// EnterWorld has finished.
 		player.setEnteredWorld();
+		PinSecurityManager.getInstance().onEnterWorld(player);
 		
 		// Wedding checks.
 		if (WeddingConfig.ALLOW_WEDDING)
@@ -899,6 +897,12 @@ public class EnterWorld extends ClientPacket
 		player.getVariables().remove(PlayerVariables.LAST_HUNTING_ZONE_ID);
 	}
 	
+	/**
+	 * Sends a notification to all online members of a player's clan.<br>
+	 * This method checks if the {@code Player} belongs to a clan.<br>
+	 * It updates the member list and broadcasts a login message.
+	 * @param player The {@code Player} who just logged into the game.
+	 */
 	private void notifyClanMembers(Player player)
 	{
 		final Clan clan = player.getClan();
@@ -913,6 +917,12 @@ public class EnterWorld extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Sends a login notification to a player's sponsor or apprentice.<br>
+	 * This method checks if the {@code Player} has an associated mentor relationship.<br>
+	 * It sends a {@code SystemMessage} to the related party if they are currently online.
+	 * @param player The {@code Player} who is logging in.
+	 */
 	private void notifySponsorOrApprentice(Player player)
 	{
 		if (player.getSponsor() != 0)

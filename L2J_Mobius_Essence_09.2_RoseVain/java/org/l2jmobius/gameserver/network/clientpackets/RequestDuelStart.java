@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
@@ -28,8 +32,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExDuelAskStart;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format:(ch) Sd
- * @author -Wooden-
+ * This packet is sent by the client to request the start of a duel.<br>
+ * It handles the initial request from a {@code Player} to begin a combat encounter.
+ * @author -Wooden-, BazookaRpm
  */
 public class RequestDuelStart extends ClientPacket
 {
@@ -43,15 +48,18 @@ public class RequestDuelStart extends ClientPacket
 		_partyDuel = readInt();
 	}
 	
+	/**
+	 * Sends a notification to a player that their duel request was declined.<br>
+	 * This method handles the response for a declined challenge.
+	 * @param player The {@code Player} who sent the initial request.
+	 * @param name The name of the player who declined the duel.
+	 */
 	private void scheduleDeny(Player player, String name)
 	{
-		if (player != null)
-		{
-			final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_DECLINED_YOUR_CHALLENGE_TO_A_DUEL);
-			sm.addString(name);
-			player.sendPacket(sm);
-			player.onTransactionResponse();
-		}
+		final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_DECLINED_YOUR_CHALLENGE_TO_A_DUEL);
+		sm.addString(name);
+		player.sendPacket(sm);
+		player.onTransactionResponse();
 	}
 	
 	@Override
@@ -149,14 +157,14 @@ public class RequestDuelStart extends ClientPacket
 				return;
 			}
 			// Target may not be of the same party.
-			else if (player.getParty().containsPlayer(targetChar))
+			else if (party.containsPlayer(targetChar))
 			{
 				player.sendMessage("This player is a member of your own party.");
 				return;
 			}
 			
 			// Check if every player is ready for a duel.
-			for (Player temp : player.getParty().getMembers())
+			for (Player temp : party.getMembers())
 			{
 				if (!temp.canDuel())
 				{
@@ -165,14 +173,9 @@ public class RequestDuelStart extends ClientPacket
 				}
 			}
 			
-			Player partyLeader = null; // snatch party leader of targetChar's party
-			for (Player temp : targetChar.getParty().getMembers())
+			final Party targetParty = targetChar.getParty();
+			for (Player temp : targetParty.getMembers())
 			{
-				if (partyLeader == null)
-				{
-					partyLeader = temp;
-				}
-				
 				if (!temp.canDuel())
 				{
 					player.sendPacket(SystemMessageId.THE_OPPOSING_PARTY_IS_CURRENTLY_UNABLE_TO_ACCEPT_A_CHALLENGE_TO_A_DUEL);
@@ -181,18 +184,20 @@ public class RequestDuelStart extends ClientPacket
 			}
 			
 			// Send request to targetChar's party leader.
+			final Player partyLeader = targetParty.getLeader();
 			if (partyLeader != null)
 			{
 				if (!partyLeader.isProcessingRequest())
 				{
 					player.onTransactionRequest(partyLeader);
-					partyLeader.sendPacket(new ExDuelAskStart(player.getName(), _partyDuel));
+					final String playerName = player.getName();
+					partyLeader.sendPacket(new ExDuelAskStart(playerName, _partyDuel));
 					SystemMessage msg = new SystemMessage(SystemMessageId.C1_S_PARTY_HAS_BEEN_CHALLENGED_TO_A_DUEL);
 					msg.addString(partyLeader.getName());
 					player.sendPacket(msg);
 					
 					msg = new SystemMessage(SystemMessageId.C1_S_PARTY_HAS_CHALLENGED_YOUR_PARTY_TO_A_DUEL);
-					msg.addString(player.getName());
+					msg.addString(playerName);
 					targetChar.sendPacket(msg);
 				}
 				else
@@ -203,19 +208,19 @@ public class RequestDuelStart extends ClientPacket
 				}
 			}
 		}
-		else
-		// 1vs1 duel
+		else // 1vs1 duel
 		{
 			if (!targetChar.isProcessingRequest())
 			{
 				player.onTransactionRequest(targetChar);
-				targetChar.sendPacket(new ExDuelAskStart(player.getName(), _partyDuel));
+				final String playerName = player.getName();
+				targetChar.sendPacket(new ExDuelAskStart(playerName, _partyDuel));
 				SystemMessage msg = new SystemMessage(SystemMessageId.C1_HAS_BEEN_CHALLENGED_TO_A_DUEL);
 				msg.addString(targetChar.getName());
 				player.sendPacket(msg);
 				
 				msg = new SystemMessage(SystemMessageId.C1_HAS_CHALLENGED_YOU_TO_A_DUEL);
-				msg.addString(player.getName());
+				msg.addString(playerName);
 				targetChar.sendPacket(msg);
 			}
 			else

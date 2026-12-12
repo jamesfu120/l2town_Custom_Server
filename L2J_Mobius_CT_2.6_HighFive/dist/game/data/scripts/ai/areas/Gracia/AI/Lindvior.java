@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
- * Lindvior Scene AI.
+ * This class handles the artificial intelligence for the {@code Lindvior} scene.<br>
+ * It manages specific behaviors and scripts for NPCs within this area.
  * @author nonom
  */
 public class Lindvior extends Script
@@ -51,13 +52,24 @@ public class Lindvior extends Script
 	private static boolean ALT_MODE = false;
 	private static int ALT_MODE_MIN = 60; // schedule delay in minutes if ALT_MODE enabled
 	
+	/**
+	 * Initializes the {@code Lindvior} script.<br>
+	 * This constructor schedules the next visit for the scene.
+	 */
 	public Lindvior()
 	{
 		scheduleNextLindviorVisit();
 	}
 	
+	/**
+	 * Handles specific events for the Lindvior scene.<br>
+	 * This method processes NPC dialogue and triggers cinematic movies based on the event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -82,7 +94,8 @@ public class Lindvior extends Script
 				{
 					World.forEachVisibleObjectInRange(npc, Player.class, 4000, pl ->
 					{
-						if ((pl.getZ() >= 1100) && (pl.getZ() <= 3100))
+						final int z = pl.getZ();
+						if ((z >= 1100) && (z <= 3100))
 						{
 							playMovie(pl, Movie.SC_LINDVIOR);
 						}
@@ -108,24 +121,33 @@ public class Lindvior extends Script
 					break;
 				}
 				
-				startQuestTimer("tomaris_shout1", 1000, tomaris, null);
-				startQuestTimer("artius_shout", 60000, artius, null);
-				startQuestTimer("tomaris_shout2", 90000, tomaris, null);
-				startQuestTimer("lindvior_scene", 120000, camera, null);
+				startScriptTimer("tomaris_shout1", 1000, tomaris);
+				startScriptTimer("artius_shout", 60000, artius);
+				startScriptTimer("tomaris_shout2", 90000, tomaris);
+				startScriptTimer("lindvior_scene", 120000, camera);
 				scheduleNextLindviorVisit();
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Schedules the next visit for the Lindvior scene.<br>
+	 * It calculates the time delay based on the current {@code ALT_MODE} status.<br>
+	 * The method then starts a quest timer to trigger the event.
+	 */
 	public void scheduleNextLindviorVisit()
 	{
 		final long delay = (ALT_MODE) ? ALT_MODE_MIN * 60000 : scheduleNextLindviorDate();
-		startQuestTimer("start", delay, null, null);
+		startScriptTimer("start", delay);
 	}
 	
+	/**
+	 * Calculates the time remaining until the next Lindvior event.<br>
+	 * This method determines the correct day and time based on the server schedule.<br>
+	 * It returns the difference in milliseconds between now and the next occurrence.
+	 * @return The number of milliseconds until the next scheduled date.
+	 */
 	protected long scheduleNextLindviorDate()
 	{
 		final GregorianCalendar date = new GregorianCalendar();

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send a list of mentors to the client.<br>
+ * It contains information about available mentors for the mentoring system.
  * @author UnAfraid
  */
 public class ExMentorList extends ServerPacket
@@ -37,6 +39,12 @@ public class ExMentorList extends ServerPacket
 	private final int _type;
 	private final Collection<Mentee> _mentees;
 	
+	/**
+	 * Creates a new {@code ExMentorList} packet for a specific player.<br>
+	 * This constructor determines the mentor status and populates the mentee list based on the {@code Player}.<br>
+	 * It sets the internal {@code _type} value depending on whether the player is a mentor, a mentee, or in a specific category.
+	 * @param player The {@code Player} object used to determine the mentoring data.
+	 */
 	public ExMentorList(Player player)
 	{
 		if (player.isMentor())

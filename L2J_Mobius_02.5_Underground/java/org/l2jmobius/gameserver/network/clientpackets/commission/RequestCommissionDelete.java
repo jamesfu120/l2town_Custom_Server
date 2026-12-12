@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommission;
 
 /**
+ * This packet is sent by the client to request the deletion of a commission.<br>
+ * It allows a player to remove an active commission from their list.
  * @author NosBit
  */
 public class RequestCommissionDelete extends ClientPacket

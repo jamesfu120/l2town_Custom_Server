@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.adenadistribution.ExDivideAdenaCancel;
 
 /**
+ * This packet is sent by the client to cancel a pending adena distribution request.<br>
+ * It informs the server that the player no longer wishes to proceed with the {@code AdenaDistributionRequest}.
  * @author Sdw
  */
 public class RequestDivideAdenaCancel extends ClientPacket

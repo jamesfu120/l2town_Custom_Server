@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.combination;
 
 /**
+ * Defines the different types of items used in the combination system.<br>
+ * This enum helps categorize items to determine how they interact during crafting processes.
  * @author UnAfraid
  */
 public enum CombinationItemType

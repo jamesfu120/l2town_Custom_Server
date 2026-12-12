@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00188_SealRemoval;
 
@@ -28,7 +32,7 @@ import quests.Q00187_NikolasHeart.Q00187_NikolasHeart;
 
 /**
  * Seal Removal (188)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00188_SealRemoval extends Quest
 {
@@ -65,7 +69,7 @@ public class Q00188_SealRemoval extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30673-03.htm":
+			case "researcher_lorain_q0188_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -76,7 +80,7 @@ public class Q00188_SealRemoval extends Quest
 				}
 				break;
 			}
-			case "30621-02.html":
+			case "maestro_nikola_q0188_02.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -84,7 +88,7 @@ public class Q00188_SealRemoval extends Quest
 				}
 				break;
 			}
-			case "30621-03.html":
+			case "maestro_nikola_q0188_03.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -94,7 +98,7 @@ public class Q00188_SealRemoval extends Quest
 				}
 				break;
 			}
-			case "30621-04.html":
+			case "maestro_nikola_q0188_04.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -102,7 +106,7 @@ public class Q00188_SealRemoval extends Quest
 				}
 				break;
 			}
-			case "30970-02.html":
+			case "dorothy_the_locksmith_q0188_02.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -110,7 +114,7 @@ public class Q00188_SealRemoval extends Quest
 				}
 				break;
 			}
-			case "30970-03.html":
+			case "dorothy_the_locksmith_q0188_03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -145,7 +149,7 @@ public class Q00188_SealRemoval extends Quest
 				final QuestState q187 = player.getQuestState(Q00187_NikolasHeart.class.getSimpleName());
 				if (((q184 != null) && q184.isCompleted()) || ((q185 != null) && q185.isCompleted() && (q186 == null) && (q187 == null)))
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "30673-01.htm" : "30673-02.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "researcher_lorain_q0188_01.htm" : "researcher_lorain_q0188_02.htm";
 				}
 			}
 		}
@@ -155,18 +159,18 @@ public class Q00188_SealRemoval extends Quest
 			{
 				case RESEARCHER_LORAIN:
 				{
-					htmltext = "30673-04.html";
+					htmltext = "researcher_lorain_q0188_04.html";
 					break;
 				}
 				case MAESTRO_NIKOLA:
 				{
 					if (qs.isMemoState(1))
 					{
-						htmltext = "30621-01.html";
+						htmltext = "maestro_nikola_q0188_01.html";
 					}
 					else if (qs.isMemoState(2))
 					{
-						htmltext = "30621-05.html";
+						htmltext = "maestro_nikola_q0188_05.html";
 					}
 					break;
 				}
@@ -174,7 +178,7 @@ public class Q00188_SealRemoval extends Quest
 				{
 					if (qs.isMemoState(2))
 					{
-						htmltext = "30970-01.html";
+						htmltext = "dorothy_the_locksmith_q0188_01.html";
 					}
 					break;
 				}

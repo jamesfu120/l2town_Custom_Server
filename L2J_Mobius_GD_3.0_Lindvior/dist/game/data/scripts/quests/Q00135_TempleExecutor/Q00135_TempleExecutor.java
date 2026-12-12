@@ -1,0 +1,398 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package quests.Q00135_TempleExecutor;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.script.State;
+
+/**
+ * Temple Executor (135)
+ * @author malyelfik, Mobius
+ */
+public class Q00135_TempleExecutor extends Quest
+{
+	// NPCs
+	private static final int SHEGFIELD = 30068;
+	private static final int PANO = 30078;
+	private static final int ALEX = 30291;
+	private static final int SONIN = 31773;
+	
+	// Items
+	private static final int STOLEN_CARGO = 10328;
+	private static final int HATE_CRYSTAL = 10329;
+	private static final int OLD_TREASURE_MAP = 10330;
+	private static final int SONINS_CREDENTIALS = 10331;
+	private static final int PANOS_CREDENTIALS = 10332;
+	private static final int ALEXS_CREDENTIALS = 10333;
+	private static final int BADGE_TEMPLE_EXECUTOR = 10334;
+	
+	// Monsters
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
+	{
+		MOBS.put(20781, 439); // Delu Lizardman Shaman
+		MOBS.put(21104, 439); // Delu Lizardman Supplier
+		MOBS.put(21105, 504); // Delu Lizardman Special Agent
+		MOBS.put(21106, 423); // Cursed Seer
+		MOBS.put(21107, 902); // Delu Lizardman Commander
+	}
+	
+	// Misc
+	private static final int MIN_LEVEL = 35;
+	private static final int ITEM_COUNT = 10;
+	
+	public Q00135_TempleExecutor()
+	{
+		super(135);
+		addStartNpc(SHEGFIELD);
+		addTalkId(SHEGFIELD, ALEX, SONIN, PANO);
+		addKillId(MOBS.keySet());
+		registerQuestItems(STOLEN_CARGO, HATE_CRYSTAL, OLD_TREASURE_MAP, SONINS_CREDENTIALS, PANOS_CREDENTIALS, ALEXS_CREDENTIALS);
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "30291-02a.html":
+			case "30291-04.html":
+			case "30291-05.html":
+			case "30291-06.html":
+			case "30068-08.html":
+			case "30068-09.html":
+			case "30068-10.html":
+			{
+				htmltext = event;
+				break;
+			}
+			case "30068-03.htm":
+			{
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
+			}
+			case "30068-04.html":
+			{
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30291-07.html":
+			{
+				if (qs.isCond(2))
+				{
+					qs.unset("talk");
+					qs.setCond(3, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "30068-11.html":
+			{
+				if (qs.isCond(5))
+				{
+					giveItems(player, BADGE_TEMPLE_EXECUTOR, 1);
+					giveAdena(player, 16924, true);
+					
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (npc.getId())
+		{
+			case SHEGFIELD:
+			{
+				switch (qs.getState())
+				{
+					case State.CREATED:
+					{
+						htmltext = (player.getLevel() >= MIN_LEVEL) ? "30068-01.htm" : "30068-02.htm";
+						break;
+					}
+					case State.STARTED:
+					{
+						switch (qs.getCond())
+						{
+							case 1: // 1
+							{
+								qs.setCond(2, true);
+								htmltext = "30068-04.html";
+								break;
+							}
+							case 2: // 2, 3
+							case 3: // 4
+							{
+								htmltext = "30068-05.html";
+								break;
+							}
+							case 4: // 5
+							{
+								htmltext = "30068-06.html";
+								break;
+							}
+							case 5:
+							{
+								if (qs.isSet("talk"))
+								{
+									htmltext = "30068-08.html";
+								}
+								else if (hasQuestItems(player, PANOS_CREDENTIALS, SONINS_CREDENTIALS, ALEXS_CREDENTIALS))
+								{
+									takeItems(player, SONINS_CREDENTIALS, -1);
+									takeItems(player, PANOS_CREDENTIALS, -1);
+									takeItems(player, ALEXS_CREDENTIALS, -1);
+									qs.set("talk", "1");
+									htmltext = "30068-07.html";
+								}
+								else
+								{
+									htmltext = "30068-06.html";
+								}
+								break;
+							}
+						}
+						break;
+					}
+					case State.COMPLETED:
+					{
+						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+				}
+				break;
+			}
+			case ALEX:
+			{
+				if (qs.isStarted())
+				{
+					switch (qs.getCond())
+					{
+						case 1:
+						{
+							htmltext = "30291-01.html";
+							break;
+						}
+						case 2:
+						{
+							if (qs.isSet("talk"))
+							{
+								htmltext = "30291-03.html";
+							}
+							else
+							{
+								qs.set("talk", "1");
+								htmltext = "30291-02.html";
+							}
+							break;
+						}
+						case 3:
+						{
+							htmltext = "30291-08.html"; // 4
+							break;
+						}
+						case 4:
+						{
+							if (hasQuestItems(player, PANOS_CREDENTIALS, SONINS_CREDENTIALS))
+							{
+								if (getQuestItemsCount(player, OLD_TREASURE_MAP) < ITEM_COUNT)
+								{
+									return htmltext;
+								}
+								
+								qs.setCond(5, true);
+								takeItems(player, OLD_TREASURE_MAP, -1);
+								giveItems(player, ALEXS_CREDENTIALS, 1);
+								htmltext = "30291-10.html";
+							}
+							else
+							{
+								htmltext = "30291-09.html";
+							}
+							break;
+						}
+						case 5:
+						{
+							htmltext = "30291-11.html";
+							break;
+						}
+					}
+				}
+				break;
+			}
+			case PANO:
+			{
+				if (qs.isStarted())
+				{
+					switch (qs.getCond())
+					{
+						case 1:
+						{
+							htmltext = "30078-01.html";
+							break;
+						}
+						case 2:
+						{
+							htmltext = "30078-02.html";
+							break;
+						}
+						case 3:
+						{
+							htmltext = "30078-03.html";
+							break;
+						}
+						case 4:
+						{
+							if (!qs.isSet("Pano"))
+							{
+								if (getQuestItemsCount(player, HATE_CRYSTAL) < ITEM_COUNT)
+								{
+									return htmltext;
+								}
+								
+								takeItems(player, HATE_CRYSTAL, -1);
+								giveItems(player, PANOS_CREDENTIALS, 1);
+								qs.set("Pano", "1");
+								htmltext = "30078-04.html";
+							}
+							break;
+						}
+						case 5:
+						{
+							htmltext = "30078-05.html";
+							break;
+						}
+					}
+				}
+				break;
+			}
+			case SONIN:
+			{
+				if (qs.isStarted())
+				{
+					switch (qs.getCond())
+					{
+						case 1:
+						{
+							htmltext = "31773-01.html";
+							break;
+						}
+						case 2:
+						{
+							htmltext = "31773-02.html";
+							break;
+						}
+						case 3:
+						{
+							htmltext = "31773-03.html";
+							break;
+						}
+						case 4:
+						{
+							if (!qs.isSet("Sonin"))
+							{
+								if (getQuestItemsCount(player, STOLEN_CARGO) < ITEM_COUNT)
+								{
+									return htmltext;
+								}
+								
+								takeItems(player, STOLEN_CARGO, -1);
+								giveItems(player, SONINS_CREDENTIALS, 1);
+								qs.set("Sonin", "1");
+								htmltext = "31773-04.html";
+							}
+							break;
+						}
+						case 5:
+						{
+							htmltext = "31773-05.html";
+							break;
+						}
+					}
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 3);
+		if (member == null)
+		{
+			return;
+		}
+		
+		if (getRandom(1000) < MOBS.get(npc.getId()))
+		{
+			if (getQuestItemsCount(player, STOLEN_CARGO) < ITEM_COUNT)
+			{
+				giveItems(player, STOLEN_CARGO, 1);
+			}
+			else if (getQuestItemsCount(player, HATE_CRYSTAL) < ITEM_COUNT)
+			{
+				giveItems(player, HATE_CRYSTAL, 1);
+			}
+			else
+			{
+				giveItems(player, OLD_TREASURE_MAP, 1);
+			}
+			
+			if ((getQuestItemsCount(player, STOLEN_CARGO) >= ITEM_COUNT) && (getQuestItemsCount(player, HATE_CRYSTAL) >= ITEM_COUNT) && (getQuestItemsCount(player, OLD_TREASURE_MAP) >= ITEM_COUNT))
+			{
+				getQuestState(member, false).setCond(4, true);
+			}
+		}
+	}
+}

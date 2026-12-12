@@ -88,6 +88,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -540,6 +541,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -742,6 +744,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1226,8 +1229,9 @@
 				<weaponType>
 					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
+					<item>POLE</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2141,7 +2145,6 @@
 			<value level="15">80</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
-		<trait>DEATH</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2252,11 +2255,11 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DEATH</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2463,6 +2466,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
+		<trait>BOSS</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2726,6 +2730,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
+		<trait>BOSS</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2859,11 +2864,10 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>RAPIER</item>
+					<item>POLE</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -3195,6 +3199,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -5506,7 +5511,6 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -6900,7 +6904,7 @@
 		</mpConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>10000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
 				<amount>
@@ -7461,6 +7465,7 @@
 		<!-- Cannot move while stunned for 3 sec. -->
 		<icon>icon.skill0793</icon>
 		<operateType>A1</operateType>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="45255" toLevel="35" name="Freezing Strike">
 		<!-- Level 1: Speed -20%. -->
@@ -7552,7 +7557,45 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">30</value>
+			<value level="2">33</value>
+			<value level="3">36</value>
+			<value level="4">38</value>
+			<value level="5">40</value>
+			<value level="6">42</value>
+			<value level="7">44</value>
+			<value level="8">46</value>
+			<value level="9">48</value>
+			<value level="10">50</value>
+			<value level="11">51</value>
+			<value level="12">52</value>
+			<value level="13">53</value>
+			<value level="14">54</value>
+			<value level="15">55</value>
+			<value level="16">56</value>
+			<value level="17">57</value>
+			<value level="18">58</value>
+			<value level="19">59</value>
+			<value level="20">60</value>
+			<value level="21">62</value>
+			<value level="22">64</value>
+			<value level="23">66</value>
+			<value level="24">68</value>
+			<value level="25">70</value>
+			<value level="26">72</value>
+			<value level="27">74</value>
+			<value level="28">76</value>
+			<value level="29">78</value>
+			<value level="30">80</value>
+			<value level="31">82</value>
+			<value level="32">84</value>
+			<value level="33">86</value>
+			<value level="34">88</value>
+			<value level="35">90</value>
+		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -7750,6 +7793,73 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">23</value>
+			<value level="3">26</value>
+			<value level="4">28</value>
+			<value level="5">30</value>
+			<value level="6">31</value>
+			<value level="7">32</value>
+			<value level="8">33</value>
+			<value level="9">34</value>
+			<value level="10">35</value>
+			<value level="11">36</value>
+			<value level="12">37</value>
+			<value level="13">38</value>
+			<value level="14">39</value>
+			<value level="15">40</value>
+			<value level="16">41</value>
+			<value level="17">42</value>
+			<value level="18">43</value>
+			<value level="19">44</value>
+			<value level="20">45</value>
+			<value level="21">46</value>
+			<value level="22">47</value>
+			<value level="23">48</value>
+			<value level="24">49</value>
+			<value level="25">50</value>
+			<value level="26">51</value>
+			<value level="27">52</value>
+			<value level="28">53</value>
+			<value level="29">54</value>
+			<value level="30">55</value>
+			<value level="31">56</value>
+			<value level="32">57</value>
+			<value level="33">58</value>
+			<value level="34">59</value>
+			<value level="35">60</value>
+			<value level="36">61</value>
+			<value level="37">62</value>
+			<value level="38">63</value>
+			<value level="39">64</value>
+			<value level="40">65</value>
+			<value level="41">66</value>
+			<value level="42">67</value>
+			<value level="43">68</value>
+			<value level="44">69</value>
+			<value level="45">70</value>
+			<value level="46">71</value>
+			<value level="47">72</value>
+			<value level="48">73</value>
+			<value level="49">74</value>
+			<value level="50">75</value>
+			<value level="51">76</value>
+			<value level="52">77</value>
+			<value level="53">78</value>
+			<value level="54">79</value>
+			<value level="55">80</value>
+			<value level="56">81</value>
+			<value level="57">82</value>
+			<value level="58">83</value>
+			<value level="59">84</value>
+			<value level="60">85</value>
+			<value level="61">86</value>
+			<value level="62">87</value>
+			<value level="63">88</value>
+			<value level="64">89</value>
+			<value level="65">90</value>
+		</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
@@ -8535,6 +8645,7 @@
 			<value level="35">13</value>
 		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>

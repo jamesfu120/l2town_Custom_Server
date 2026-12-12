@@ -21,206 +21,60 @@
 package org.l2jmobius.gameserver.geoengine.pathfinding;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Set;
 
 import org.l2jmobius.gameserver.config.GeoEngineConfig;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.WorldObject;
+import org.l2jmobius.gameserver.entity.WorldRegion;
+import org.l2jmobius.gameserver.entity.actor.instance.Door;
+import org.l2jmobius.gameserver.entity.actor.instance.Fence;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 
 /**
- * Entry point for pathfinding.<br>
- * Buffers are owned per-thread via {@link ThreadLocal} - no shared pool, no locks.<br>
- * Each thread lazily allocates one {@link NodeBuffer} per configured size class on first use; subsequent calls of compatible size reuse the same instance via {@link NodeBuffer#free()}.
+ * Pathfinding entry point: the pathnode search when PathFinding is 1 or 3 and world.pn is loaded, the geodata cell search otherwise.<br>
+ * Both share the waypoint post-filter and the door and fence blockers.
  * @author Mobius
  */
-public class PathFinding
+public abstract class PathFinding
 {
-	private static final Logger LOGGER = Logger.getLogger(PathFinding.class.getName());
-	
-	private final int[] _sizeClasses;
-	private final ThreadLocal<NodeBuffer[]> _tlBuffers;
-	
-	protected PathFinding()
-	{
-		try
-		{
-			final String[] array = GeoEngineConfig.PATHFIND_BUFFERS.split(";");
-			final int[] parsed = new int[array.length];
-			for (int i = 0; i < array.length; i++)
-			{
-				final String[] args = array[i].split("x");
-				if (args.length < 1)
-				{
-					throw new Exception("Invalid buffer definition: " + array[i]);
-				}
-				
-				parsed[i] = Integer.parseInt(args[0]);
-			}
-			
-			Arrays.sort(parsed);
-			_sizeClasses = parsed;
-			_tlBuffers = ThreadLocal.withInitial(() -> new NodeBuffer[_sizeClasses.length]);
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "CellPathFinding: Problem during buffer init: " + e.getMessage(), e);
-			throw new Error("CellPathFinding: load aborted");
-		}
-	}
+	/** Height a fence blocks above and below its own Z coordinate, matching the fence check of {@code FenceData}. */
+	private static final int FENCE_MAX_Z_DIFF = 100;
 	
 	/**
-	 * Converts a geodata position to a pathnode position.
-	 * @param geoPos the geodata position
-	 * @return the corresponding pathnode position
+	 * Finds a world-coordinate path between two points, applying post-filtering when enabled.
+	 * @param x The start X coordinate.
+	 * @param y The start Y coordinate.
+	 * @param z The start Z coordinate.
+	 * @param tx The target X coordinate.
+	 * @param ty The target Y coordinate.
+	 * @param tz The target Z coordinate.
+	 * @param instance The {@code Instance} to path within.
+	 * @param playable {@code true} for playable-character moves.
+	 * @return The path as a {@code List} of {@code GeoLocation}, or {@code null} if none is found.
 	 */
-	public short getNodePos(int geoPos)
-	{
-		return (short) (geoPos >> 3);
-	}
+	public abstract List<GeoLocation> findPath(int x, int y, int z, int tx, int ty, int tz, Instance instance, boolean playable);
 	
 	/**
-	 * Converts a node position to a pathnode block position.
-	 * @param nodePos the node position
-	 * @return the pathnode block position (range: 0 to 255)
+	 * @return The longest straight distance a search is asked to cover, in world units.
 	 */
-	public short getNodeBlock(int nodePos)
-	{
-		return (short) (nodePos % 256);
-	}
+	public abstract int getMaxPathDistance();
 	
 	/**
-	 * Retrieves the X region of a node position.
-	 * @param nodePos the node position
-	 * @return the X region
+	 * Removes waypoints reachable by a direct move, repeating up to the configured pass limit.
+	 * @param initialPath The unfiltered list of {@code GeoLocation} points.
+	 * @param startX The start X coordinate.
+	 * @param startY The start Y coordinate.
+	 * @param startZ The start Z coordinate.
+	 * @param instance The {@code Instance} to path within.
+	 * @param playable {@code true} to apply playable-character filtering.
+	 * @return The filtered list of {@code GeoLocation} points.
 	 */
-	public byte getRegionX(int nodePos)
+	protected List<GeoLocation> applyPostFiltering(List<GeoLocation> initialPath, int startX, int startY, int startZ, Instance instance, boolean playable)
 	{
-		return (byte) ((nodePos >> 8) + World.TILE_X_MIN);
-	}
-	
-	/**
-	 * Retrieves the Y region of a node position.
-	 * @param nodePos the node position
-	 * @return the Y region
-	 */
-	public byte getRegionY(int nodePos)
-	{
-		return (byte) ((nodePos >> 8) + World.TILE_Y_MIN);
-	}
-	
-	/**
-	 * Calculates the region offset based on region X and Y.
-	 * @param rx the X region
-	 * @param ry the Y region
-	 * @return the region offset
-	 */
-	public short getRegionOffset(byte rx, byte ry)
-	{
-		return (short) ((rx << 5) + ry);
-	}
-	
-	/**
-	 * Converts a pathnode X coordinate to a world X coordinate.
-	 * @param nodeX the pathnode X coordinate
-	 * @return the corresponding world X coordinate
-	 */
-	public int calculateWorldX(short nodeX)
-	{
-		return World.WORLD_X_MIN + (nodeX * 128) + 48;
-	}
-	
-	/**
-	 * Converts a pathnode Y coordinate to a world Y coordinate.
-	 * @param nodeY the pathnode Y coordinate
-	 * @return the corresponding world Y coordinate
-	 */
-	public int calculateWorldY(short nodeY)
-	{
-		return World.WORLD_Y_MIN + (nodeY * 128) + 48;
-	}
-	
-	/**
-	 * Finds a path between two world positions considering geodata and an instance.
-	 * @param x the starting X coordinate
-	 * @param y the starting Y coordinate
-	 * @param z the starting Z coordinate
-	 * @param tx the target X coordinate
-	 * @param ty the target Y coordinate
-	 * @param tz the target Z coordinate
-	 * @param instance the instance to consider for pathfinding
-	 * @param playable whether the pathfinding is for a playable character
-	 * @return a list of pathnodes forming the path, or {@code null} if no path is found
-	 */
-	public List<GeoLocation> findPath(int x, int y, int z, int tx, int ty, int tz, Instance instance, boolean playable)
-	{
-		final GeoEngine geoEngine = GeoEngine.getInstance();
-		if (!geoEngine.hasGeo(x, y))
-		{
-			return null;
-		}
-		
-		if (!geoEngine.hasGeo(tx, ty))
-		{
-			return null;
-		}
-		
-		final int gx = GeoEngine.getGeoX(x);
-		final int gy = GeoEngine.getGeoY(y);
-		final int gtx = GeoEngine.getGeoX(tx);
-		final int gty = GeoEngine.getGeoY(ty);
-		final NodeBuffer buffer = alloc(64 + (2 * Math.max(Math.abs(gx - gtx), Math.abs(gy - gty))));
-		if (buffer == null)
-		{
-			return null;
-		}
-		
-		final int gz = geoEngine.getHeight(x, y, z);
-		final int gtz = geoEngine.getHeight(tx, ty, tz);
-		List<GeoLocation> path;
-		try
-		{
-			path = buffer.findPath(gx, gy, gz, gtx, gty, gtz);
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "CellPathFinding: Problem finding path: " + e.getMessage(), e);
-			return null;
-		}
-		finally
-		{
-			buffer.free();
-		}
-		
-		if (path == null)
-		{
-			return null;
-		}
-		
-		if ((path.size() < 3) || (GeoEngineConfig.MAX_POSTFILTER_PASSES <= 0))
-		{
-			return path;
-		}
-		
-		return applyPostFiltering(path, x, y, z, instance, playable);
-	}
-	
-	/**
-	 * Apply post-filtering to remove unnecessary waypoints. Enhanced version with better logic and configurable iterations.
-	 * @param initialPath the initial path to optimize
-	 * @param startX starting world X coordinate
-	 * @param startY starting world Y coordinate
-	 * @param startZ starting world Z coordinate
-	 * @param instance the instance to consider for pathfinding
-	 * @param playable whether the pathfinding is for a playable character
-	 * @return optimized path
-	 */
-	private List<GeoLocation> applyPostFiltering(List<GeoLocation> initialPath, int startX, int startY, int startZ, Instance instance, boolean playable)
-	{
-		final GeoEngine geoEngine = GeoEngine.getInstance();
 		List<GeoLocation> path = initialPath;
 		
 		int pass = 0;
@@ -239,8 +93,8 @@ public class PathFinding
 				final GeoLocation current = path.get(i);
 				final GeoLocation next = path.get(i + 1);
 				
-				// Check if we can move directly to the next waypoint.
-				if (geoEngine.canMoveToTarget(currentX, currentY, currentZ, next.getX(), next.getY(), next.getZ(), instance))
+				// Check if we can move directly to the next waypoint with enough wall clearance.
+				if (canSkipWaypoint(currentX, currentY, currentZ, next, instance))
 				{
 					// Skip current waypoint.
 					changed = true;
@@ -269,31 +123,162 @@ public class PathFinding
 	}
 	
 	/**
-	 * Returns a per-thread buffer whose map size is at least {@code size}. Lazily allocates one buffer per size class per thread; never blocks.
-	 * @param size the minimum map size required
-	 * @return a usable buffer, or {@code null} when {@code size} exceeds the largest configured class
+	 * Checks whether a waypoint can be removed by moving straight to the next one without grazing a wall.<br>
+	 * Besides the direct line, two lines shifted sideways by one geo cell must also be walkable,<br>
+	 * keeping the smoothed path far enough from corners for the client collision radius.
+	 * @param fromX The segment start world X coordinate.
+	 * @param fromY The segment start world Y coordinate.
+	 * @param fromZ The segment start world Z coordinate.
+	 * @param next The following waypoint as a {@code GeoLocation}.
+	 * @param instance The {@code Instance} to path within.
+	 * @return {@code true} if the intermediate waypoint can be skipped, {@code false} otherwise.
 	 */
-	private NodeBuffer alloc(int size)
+	private boolean canSkipWaypoint(int fromX, int fromY, int fromZ, GeoLocation next, Instance instance)
 	{
-		final NodeBuffer[] perThread = _tlBuffers.get();
-		for (int i = 0; i < _sizeClasses.length; i++)
+		if (!GeoEngine.getInstance().canMoveToTarget(fromX, fromY, fromZ, next.getX(), next.getY(), next.getZ(), instance))
 		{
-			if (_sizeClasses[i] >= size)
+			return false;
+		}
+		
+		final int dx = next.getX() - fromX;
+		final int dy = next.getY() - fromY;
+		final double length = Math.sqrt((dx * dx) + (dy * dy));
+		if (length < 1)
+		{
+			return true;
+		}
+		
+		// Perpendicular offset of one geo cell (16 world units).
+		final int offsetX = (int) Math.round((-dy / length) * 16);
+		final int offsetY = (int) Math.round((dx / length) * 16);
+		return GeoEngine.getInstance().canMoveToTarget(fromX + offsetX, fromY + offsetY, fromZ, next.getX() + offsetX, next.getY() + offsetY, next.getZ(), instance) //
+			&& GeoEngine.getInstance().canMoveToTarget(fromX - offsetX, fromY - offsetY, fromZ, next.getX() - offsetX, next.getY() - offsetY, next.getZ(), instance);
+	}
+	
+	/**
+	 * Collects the closed doors and fences of the square window a search covers around the start and target cells.
+	 * @param gx The start geo X coordinate.
+	 * @param gy The start geo Y coordinate.
+	 * @param gtx The target geo X coordinate.
+	 * @param gty The target geo Y coordinate.
+	 * @param mapSize The window side in geo cells.
+	 * @param instance The {@code Instance} to path within.
+	 * @return The blockers inside the window, or {@code null} when there are none.
+	 */
+	protected List<PathBlocker> collectBlockers(int gx, int gy, int gtx, int gty, int mapSize, Instance instance)
+	{
+		// The window is the one NodeBuffer centers on the start and target cells.
+		final int baseGeoX = gx + ((gtx - gx - mapSize) / 2);
+		final int baseGeoY = gy + ((gty - gy - mapSize) / 2);
+		final int minX = GeoEngine.getWorldX(baseGeoX);
+		final int minY = GeoEngine.getWorldY(baseGeoY);
+		final int maxX = GeoEngine.getWorldX(baseGeoX + mapSize);
+		final int maxY = GeoEngine.getWorldY(baseGeoY + mapSize);
+		final int instanceId = instance == null ? 0 : instance.getId();
+		final int regionXMin = minX >> World.SHIFT_BY;
+		final int regionXMax = maxX >> World.SHIFT_BY;
+		final int regionYMin = minY >> World.SHIFT_BY;
+		final int regionYMax = maxY >> World.SHIFT_BY;
+		
+		List<PathBlocker> blockers = null;
+		Set<WorldObject> visited = null;
+		for (int regionX = regionXMin; regionX <= regionXMax; regionX++)
+		{
+			for (int regionY = regionYMin; regionY <= regionYMax; regionY++)
 			{
-				NodeBuffer buffer = perThread[i];
-				if (buffer == null)
+				final int worldX = regionX << World.SHIFT_BY;
+				final int worldY = regionY << World.SHIFT_BY;
+				
+				final WorldRegion region = World.getRegion(worldX, worldY);
+				if (region == null)
 				{
-					buffer = new NodeBuffer(_sizeClasses[i]);
-					perThread[i] = buffer;
+					continue;
 				}
 				
-				return buffer;
+				for (Door door : region.getDoors())
+				{
+					if (door.isOpen() || door.isDead() || !door.checkCollision() || (door.getInstanceWorld() != instance) || (door.getX(0) == 0))
+					{
+						continue;
+					}
+					
+					if (visited == null)
+					{
+						visited = new HashSet<>();
+					}
+					
+					if (!visited.add(door))
+					{
+						continue;
+					}
+					
+					final PathBlocker blocker = new PathBlocker(door.getTemplate().getNodeX(), door.getTemplate().getNodeY(), door.getZMin(), door.getZMax());
+					if (blocker.isWithin(minX, minY, maxX, maxY))
+					{
+						if (blockers == null)
+						{
+							blockers = new ArrayList<>();
+						}
+						
+						blockers.add(blocker);
+					}
+				}
+				
+				for (Fence fence : region.getFences())
+				{
+					if (!fence.getState().isGeodataEnabled() || (fence.getInstanceId() != instanceId))
+					{
+						continue;
+					}
+					
+					if (visited == null)
+					{
+						visited = new HashSet<>();
+					}
+					
+					if (!visited.add(fence))
+					{
+						continue;
+					}
+					
+					final int fenceMinX = fence.getXMin();
+					final int fenceMaxX = fence.getXMax();
+					final int fenceMinY = fence.getYMin();
+					final int fenceMaxY = fence.getYMax();
+					final int fenceZ = fence.getZ();
+					final PathBlocker blocker = new PathBlocker(new int[]
+					{
+						fenceMinX,
+						fenceMaxX,
+						fenceMaxX,
+						fenceMinX
+					}, new int[]
+					{
+						fenceMinY,
+						fenceMinY,
+						fenceMaxY,
+						fenceMaxY
+					}, fenceZ - FENCE_MAX_Z_DIFF, fenceZ + FENCE_MAX_Z_DIFF);
+					if (blocker.isWithin(minX, minY, maxX, maxY))
+					{
+						if (blockers == null)
+						{
+							blockers = new ArrayList<>();
+						}
+						
+						blockers.add(blocker);
+					}
+				}
 			}
 		}
 		
-		return null;
+		return blockers;
 	}
 	
+	/**
+	 * Retrieves the active pathfinding: the pathnode search when PathFinding is 1 or 3 and world.pn is loaded, the geodata cell search otherwise.
+	 * @return The active {@code PathFinding}.
+	 */
 	public static PathFinding getInstance()
 	{
 		return SingletonHolder.INSTANCE;
@@ -301,6 +286,6 @@ public class PathFinding
 	
 	private static class SingletonHolder
 	{
-		protected static final PathFinding INSTANCE = new PathFinding();
+		protected static final PathFinding INSTANCE = (((GeoEngineConfig.PATHFINDING == 1) || (GeoEngineConfig.PATHFINDING == 3)) && NodePathFinding.getInstance().isLoaded()) ? NodePathFinding.getInstance() : CellPathFinding.getInstance();
 	}
 }

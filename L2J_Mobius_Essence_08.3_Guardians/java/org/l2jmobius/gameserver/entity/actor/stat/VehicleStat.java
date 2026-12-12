@@ -22,32 +22,62 @@ package org.l2jmobius.gameserver.entity.actor.stat;
 
 import org.l2jmobius.gameserver.entity.actor.Vehicle;
 
+/**
+ * Represents the statistics specific to a {@code Vehicle} entity.<br>
+ * This class handles attributes that define how vehicles behave in the game world.
+ */
 public class VehicleStat extends CreatureStat
 {
 	private float _moveSpeed = 0;
 	private int _rotationSpeed = 0;
 	
+	/**
+	 * Creates a new {@code VehicleStat} instance.<br>
+	 * This constructor initializes the stats for a specific vehicle.<br>
+	 * It uses the provided {@code Vehicle} to set up the base data.
+	 * @param activeChar The {@code Vehicle} object associated with these statistics.
+	 */
 	public VehicleStat(Vehicle activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the current movement speed of the vehicle.<br>
+	 * This value is used to determine how fast the entity moves.
+	 * @return The move speed as a {@code double}.
+	 */
 	@Override
 	public double getMoveSpeed()
 	{
 		return _moveSpeed;
 	}
 	
+	/**
+	 * Sets the movement speed of the vehicle.<br>
+	 * This updates the internal {@code _moveSpeed} value.
+	 * @param speed The new movement speed to apply.
+	 */
 	public void setMoveSpeed(float speed)
 	{
 		_moveSpeed = speed;
 	}
 	
+	/**
+	 * Retrieves the current rotation speed of the vehicle.<br>
+	 * This value determines how fast the vehicle turns.
+	 * @return The rotation speed as a {@code double}.
+	 */
 	public double getRotationSpeed()
 	{
 		return _rotationSpeed;
 	}
 	
+	/**
+	 * Sets the rotation speed for the vehicle.<br>
+	 * This value determines how fast the vehicle turns.
+	 * @param speed The new rotation speed to apply.
+	 */
 	public void setRotationSpeed(int speed)
 	{
 		_rotationSpeed = speed;

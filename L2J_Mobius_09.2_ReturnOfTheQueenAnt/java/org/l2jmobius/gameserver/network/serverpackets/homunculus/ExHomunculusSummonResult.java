@@ -26,10 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to provide the result of an {@code ExHomunculus} summon attempt.<br>
+ * It informs the player whether the summon was successful or failed.
+ */
 public class ExHomunculusSummonResult extends ServerPacket
 {
 	private final int _success;
 	
+	/**
+	 * Creates a new instance of {@code ExHomunculusSummonResult}.<br>
+	 * This constructor sets the result status for summoning a homunculus.
+	 * @param success The integer value representing the success state.
+	 */
 	public ExHomunculusSummonResult(int success)
 	{
 		_success = success;

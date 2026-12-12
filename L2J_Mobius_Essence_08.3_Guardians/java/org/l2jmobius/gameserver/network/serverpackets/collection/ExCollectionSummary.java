@@ -31,12 +31,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a summary of the player's collection data to the client.<br>
+ * It is used to update the user interface with current collection progress.
  * @author Mobius
  */
 public class ExCollectionSummary extends ServerPacket
 {
 	private final Collection<CollectionDataHolder> _collections;
 	
+	/**
+	 * Creates a new summary of all available collections.<br>
+	 * This constructor initializes the collection data for a specific player.
+	 * @param player The {@code Player} object associated with this summary.
+	 */
 	public ExCollectionSummary(Player player)
 	{
 		_collections = CollectionData.getInstance().getCollections();

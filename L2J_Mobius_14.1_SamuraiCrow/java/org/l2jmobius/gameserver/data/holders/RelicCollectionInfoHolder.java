@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class acts as a data holder for information regarding a player's relic collection.<br>
+ * It stores the necessary state to manage and retrieve collected relics within the game.
  * @author Brado
  */
 public class RelicCollectionInfoHolder
@@ -29,8 +31,10 @@ public class RelicCollectionInfoHolder
 	private final int _enchant;
 	
 	/**
-	 * @param id
-	 * @param enchant
+	 * Creates a new instance of {@code RelicCollectionInfoHolder}.<br>
+	 * This constructor initializes the relic data.
+	 * @param id The unique identifier for the relic.
+	 * @param enchant The enchantment level of the relic.
 	 */
 	public RelicCollectionInfoHolder(int id, int enchant)
 	{
@@ -38,11 +42,21 @@ public class RelicCollectionInfoHolder
 		_enchant = enchant;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the relic.<br>
+	 * This value is stored in the {@code _id} field.
+	 * @return The {@code int} ID of the relic.
+	 */
 	public int getRelicId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the current enchantment level of the relic.<br>
+	 * This value is stored in the {@code _enchant} field.
+	 * @return The integer value representing the enchantment level.
+	 */
 	public int getEnchantLevel()
 	{
 		return _enchant;

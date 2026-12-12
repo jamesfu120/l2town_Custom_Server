@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchangeItemList;
 
 /**
+ * This packet is sent to the client to provide a list of items available in the World Exchange.<br>
+ * It contains data necessary for the client to display the exchange inventory correctly.
  * @author Index
  */
 public class ExWorldExchangeItemList extends ClientPacket

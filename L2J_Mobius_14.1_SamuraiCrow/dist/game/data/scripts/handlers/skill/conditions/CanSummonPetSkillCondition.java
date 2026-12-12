@@ -17,7 +17,7 @@
 package handlers.skill.conditions;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
-import org.l2jmobius.gameserver.data.sql.CharSummonTable;
+import org.l2jmobius.gameserver.data.sql.SummonInfoTable;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -28,14 +28,30 @@ import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player meets the requirements to use a summon skill.<br>
+ * It verifies that the player is allowed to summon a pet based on current game rules.
  * @author Sdw
  */
 public class CanSummonPetSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code CanSummonPetSkillCondition}.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required stats.
+	 */
 	public CanSummonPetSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method validates various conditions such as protection status, active trades, and movement states.<br>
+	 * It ensures that pets cannot be summoned during combat or while in restricted areas.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -46,7 +62,7 @@ public class CanSummonPetSkillCondition implements ISkillCondition
 		}
 		
 		boolean canSummon = true;
-		if (PlayerConfig.RESTORE_PET_ON_RECONNECT && CharSummonTable.getInstance().getPets().containsKey(player.getObjectId()))
+		if (PlayerConfig.RESTORE_PET_ON_RECONNECT && SummonInfoTable.getInstance().getPets().containsKey(player.getObjectId()))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_SUMMON_MULTIPLE_PETS_AT_THE_SAME_TIME);
 			canSummon = false;
@@ -71,7 +87,7 @@ public class CanSummonPetSkillCondition implements ISkillCondition
 			player.sendPacket(SystemMessageId.YOU_CANNOT_SUMMON_A_SERVITOR_WHILE_MOUNTED);
 			canSummon = false;
 		}
-		else if (player.isFlyingMounted() || player.isMounted() || player.inObserverMode() || player.isTeleporting())
+		else if (player.isFlyingMounted() || player.isMounted() || player.getObserverMode().isActive() || player.isTeleporting())
 		{
 			canSummon = false;
 		}

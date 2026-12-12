@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.enums;
 
 /**
+ * Defines the different types of shots used by projectiles and weapons.<br>
+ * This enumeration helps determine how specific items behave during combat.
  * @author UnAfraid, Mobius
  */
 public enum ShotType
@@ -34,11 +36,20 @@ public enum ShotType
 	
 	private final int _mask;
 	
+	/**
+	 * Private constructor for the {@code ShotType} enum.<br>
+	 * It initializes the internal {@code _mask} value based on the ordinal position.
+	 */
 	private ShotType()
 	{
 		_mask = 1 << ordinal();
 	}
 	
+	/**
+	 * Retrieves the bitmask associated with this {@code ShotType}.<br>
+	 * This value is used to identify specific types of shots.
+	 * @return The integer mask for the current shot type.
+	 */
 	public int getMask()
 	{
 		return _mask;

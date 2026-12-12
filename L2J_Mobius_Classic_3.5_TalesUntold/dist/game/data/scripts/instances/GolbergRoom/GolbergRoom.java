@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class handles the logic for the {@code GolbergRoom} instance.<br>
+ * It manages the specific behaviors and scripts required for this room.
  * @author RobikBobik, Mobius
  * @NOTE: Party instance retail like work.
  * @TODO: Golberg skills
@@ -133,6 +135,11 @@ public class GolbergRoom extends InstanceScript
 	private static final ItemHolder REWARD_10KK_ADENA = new ItemHolder(Inventory.ADENA_ID, 10000000);
 	private static final ItemHolder REWARD_1KK_ADENA = new ItemHolder(Inventory.ADENA_ID, 1000000);
 	
+	/**
+	 * Initializes the {@code GolbergRoom} instance script.<br>
+	 * Sets up the starting NPC and killable targets.<br>
+	 * Configures the leave conditions for the room.
+	 */
 	public GolbergRoom()
 	{
 		super(TEMPLATE_ID);
@@ -141,6 +148,14 @@ public class GolbergRoom extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles various script events for the Golberg room instance.<br>
+	 * It manages entry requirements, NPC movements, and treasure spawning logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the current event.
+	 * @param player The {@code Player} triggering the event.
+	 * @return A {@code String} representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -174,17 +189,34 @@ public class GolbergRoom extends InstanceScript
 						member.teleToLocation(player, 10, world);
 					}
 					
-					startQuestTimer("GOLBERG_MOVE", 5000, world.getNpc(GOLBERG), player);
+					startScriptTimer("GOLBERG_MOVE", 5000, world.getNpc(GOLBERG), player);
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events of the Golberg room instance.<br>
+	 * It manages the NPC movements, the story texts and the treasure spawning.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "GOLBERG_MOVE":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (world != null)
 				{
 					player.sendPacket(new ExShowScreenMessage("Rats have become kings while I've been dormant.", 5000));
-					startQuestTimer("NEXT_TEXT", 7000, world.getNpc(GOLBERG), player);
+					startScriptTimer("NEXT_TEXT", 7000, world.getNpc(GOLBERG), player);
 				}
 				
 				npc.moveToLocation(11711, -86508, -10928, 0);
@@ -196,7 +228,7 @@ public class GolbergRoom extends InstanceScript
 				if (world != null)
 				{
 					player.sendPacket(new ExShowScreenMessage("Zaken or whatever is going wild all over the southern sea.", 5000));
-					startQuestTimer("NEXT_TEXT_2", 7000, world.getNpc(GOLBERG), player);
+					startScriptTimer("NEXT_TEXT_2", 7000, world.getNpc(GOLBERG), player);
 				}
 				break;
 			}
@@ -214,7 +246,7 @@ public class GolbergRoom extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (world == null)
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getParameters().getInt("treasureCounter", 0) == 0)
@@ -227,7 +259,7 @@ public class GolbergRoom extends InstanceScript
 					if (world.getParameters().getInt("treasureCounter", 0) <= 27)
 					{
 						addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-						startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+						startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 						world.getParameters().increaseInt("treasureCounter", 1);
 					}
 				}
@@ -240,7 +272,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 1)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -250,7 +282,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 2)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -260,7 +292,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 4)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -270,7 +302,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 7)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -280,7 +312,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 10)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -290,7 +322,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 13)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -300,7 +332,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 16)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -310,7 +342,7 @@ public class GolbergRoom extends InstanceScript
 							if (world.getParameters().getInt("treasureCounter", 0) <= 27)
 							{
 								addSpawn(GOLBERG_TREASURE_CHEST, 11708 + getRandom(-1000, 1000), -86505 + getRandom(-1000, 1000), -10928, 0, true, -1, true, player.getInstanceId());
-								startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+								startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 								world.getParameters().increaseInt("treasureCounter", 1);
 							}
 							break;
@@ -320,10 +352,16 @@ public class GolbergRoom extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It rewards the player with various items based on the NPC type.<br>
+	 * If the boss is killed, it starts a quest timer and finishes the instance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the NPC was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -331,7 +369,7 @@ public class GolbergRoom extends InstanceScript
 		{
 			case GOLBERG:
 			{
-				startQuestTimer("SPAWN_TRESURE", 1000, npc, player);
+				startScriptTimer("SPAWN_TRESURE", 1000, npc, player);
 				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
@@ -683,6 +721,11 @@ public class GolbergRoom extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code GolbergRoom} class.<br>
+	 * It initializes a new instance of the {@code GolbergRoom} object.
+	 * @param args A list of command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GolbergRoom();

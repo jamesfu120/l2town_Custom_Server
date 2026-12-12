@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player is disconnected from a castle during an dethrone event.<br>
+ * It handles the necessary network communication to notify the client of this specific disconnection state.
  * @author CostyKiller
  */
 public class ExDethroneDisconnectCastle extends ServerPacket
 {
 	private final boolean _connected;
 	
+	/**
+	 * This method creates a new {@code ExDethroneDisconnectCastle} packet.<br>
+	 * It sets the connection status for the castle dethroning event.
+	 * @param connected The connection status of the player.
+	 */
 	public ExDethroneDisconnectCastle(boolean connected)
 	{
 		_connected = connected;

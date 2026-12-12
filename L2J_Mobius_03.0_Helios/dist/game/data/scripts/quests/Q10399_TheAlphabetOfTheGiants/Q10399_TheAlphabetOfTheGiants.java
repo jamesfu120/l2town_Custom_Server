@@ -78,6 +78,11 @@ public class Q10399_TheAlphabetOfTheGiants extends Quest
 			}
 			case "33846-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

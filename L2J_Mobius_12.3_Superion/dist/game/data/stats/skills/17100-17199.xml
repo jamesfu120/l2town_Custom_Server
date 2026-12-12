@@ -1124,7 +1124,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>40</amount>
+				<amount>4</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceCriticalDamage">
@@ -1480,7 +1480,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">
@@ -1594,7 +1594,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">
@@ -1732,7 +1732,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1754,7 +1754,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1776,7 +1776,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>5</BLEED>
+				<INFECTION>5</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1798,7 +1798,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1820,7 +1820,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>

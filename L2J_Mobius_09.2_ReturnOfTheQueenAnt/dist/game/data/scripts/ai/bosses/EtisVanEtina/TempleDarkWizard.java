@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code TempleDarkWizard} boss.<br>
+ * It handles the logic for combat actions and skill usage during encounters.
  * @author NviX
  */
 public class TempleDarkWizard extends Script
@@ -42,14 +44,27 @@ public class TempleDarkWizard extends Script
 	private static final SkillHolder DARK_BREAKER = new SkillHolder(32289, 1);
 	private static final SkillHolder VAMPIRIC_FORCE = new SkillHolder(32294, 1);
 	
+	/**
+	 * Private constructor for the {@code TempleDarkWizard} class.<br>
+	 * This constructor initializes the required attack and spell IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private TempleDarkWizard()
 	{
 		addAttackId(TEMPLE_DARK_WIZARD);
 		addSpellFinishedId(TEMPLE_DARK_WIZARD);
 	}
 	
+	/**
+	 * Handles specific timer events for the {@code TempleDarkWizard} script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"}.<br>
+	 * If so, it calls the {@code manageSkills} method on the {@code npc}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -62,10 +77,18 @@ public class TempleDarkWizard extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on the current health of the {@code Npc}.<br>
+	 * It also triggers skill management for the specific boss.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, which may be {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -96,11 +119,27 @@ public class TempleDarkWizard extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method recalculates behavior based on the last attack.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt during the attack.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for the {@code Npc} based on an attack.<br>
+	 * This method calculates a new aggro value and assigns it to the correct quest variable.<br>
+	 * It identifies which creature should be targeted based on current values.
+	 * @param attacker The {@code Creature} that performed the attack.
+	 * @param npc The {@code Npc} whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt during the attack.
+	 * @param aggro The current aggro value of the {@code Npc}.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -123,12 +162,26 @@ public class TempleDarkWizard extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It handles the logic that occurs immediately after the skill ends.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill.<br>
+	 * The method updates quest variables based on nearby targets.<br>
+	 * It selects between {@code VAMPIRIC_FORCE} and {@code DARK_BREAKER} to use.
+	 * @param npc The {@code Npc} instance that will perform the actions.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -175,6 +228,11 @@ public class TempleDarkWizard extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code TempleDarkWizard} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TempleDarkWizard();

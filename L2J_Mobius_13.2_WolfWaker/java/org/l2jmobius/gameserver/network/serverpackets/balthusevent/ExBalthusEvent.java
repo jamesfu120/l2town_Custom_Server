@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
- * Consolation prize changing in SysTextures/ui6.ugx file "RewardClip.as" -> configUI -> this.tokenItemID = 49783;
+ * This packet handles the data for the Balthus event.<br>
+ * It is used to send information regarding consolation prizes and rewards to the client.
  * @author Index
  */
 public class ExBalthusEvent extends ServerPacket
@@ -43,6 +44,12 @@ public class ExBalthusEvent extends ServerPacket
 	private final boolean _isRunning;
 	private final int _hour;
 	
+	/**
+	 * Creates a new {@code ExBalthusEvent} for a specific player.<br>
+	 * This constructor initializes the event data from the {@code BalthusEventManager}.<br>
+	 * It sets up values like current progress, reward items, and participant status.
+	 * @param player The {@code Player} object used to fetch personal variables.
+	 */
 	public ExBalthusEvent(Player player)
 	{
 		final BalthusEventManager manager = BalthusEventManager.getInstance();

@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.managers.MatchingRoomManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ListPartyWaiting;
 
+/**
+ * This packet is sent by the client to request specific configuration settings for a party match.<br>
+ * It allows the player to define their preferences before entering a {@code CommandChannelMatchingRoom}.
+ */
 public class RequestPartyMatchConfig extends ClientPacket
 {
 	private int _page;
@@ -48,6 +52,12 @@ public class RequestPartyMatchConfig extends ClientPacket
 	{
 		final Player player = getPlayer();
 		if (player == null)
+		{
+			return;
+		}
+		
+		// A cursed weapon owner cannot use party matching.
+		if (player.isCursedWeaponEquipped())
 		{
 			return;
 		}

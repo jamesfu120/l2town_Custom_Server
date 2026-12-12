@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectEnchantReset;
 
 /**
+ * This packet is sent by the client to request a reset of the dye effect enchantment.<br>
+ * It allows players to clear specific visual effects applied via dyes.
  * @author CostyKiller
  */
 public class RequestDyeEffectEnchantReset extends ClientPacket

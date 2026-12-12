@@ -25,9 +25,11 @@ import java.util.List;
 
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the custom champion monster related configurations.
+ * This class loads all the custom champion monster related configurations.<br>
+ * It provides access to data defined in the configuration files for these specific entities.
  * @author Mobius
  */
 public class ChampionMonstersConfig
@@ -58,6 +60,11 @@ public class ChampionMonstersConfig
 	public static boolean CHAMPION_ENABLE_VITALITY;
 	public static boolean CHAMPION_ENABLE_IN_INSTANCES;
 	
+	/**
+	 * Loads the champion monster configurations from the configuration file.<br>
+	 * This method populates all static fields with values defined in {@code CHAMPION_MONSTERS_CONFIG_FILE}.<br>
+	 * It also clears and repopulates the {@code CHAMPION_REWARD_ITEMS} list.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CHAMPION_MONSTERS_CONFIG_FILE);
@@ -81,14 +88,7 @@ public class ChampionMonstersConfig
 		CHAMPION_REWARD_HIGHER_LEVEL_ITEM_CHANCE = config.getInt("ChampionRewardHigherLvlItemChance", 0);
 		
 		CHAMPION_REWARD_ITEMS.clear();
-		for (String s : config.getString("ChampionRewardItems", "4356,10").split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CHAMPION_REWARD_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CHAMPION_REWARD_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ChampionRewardItems", "4356,10"));
 		
 		CHAMPION_ENABLE_VITALITY = config.getBoolean("ChampionEnableVitality", false);
 		CHAMPION_ENABLE_IN_INSTANCES = config.getBoolean("ChampionEnableInInstances", false);

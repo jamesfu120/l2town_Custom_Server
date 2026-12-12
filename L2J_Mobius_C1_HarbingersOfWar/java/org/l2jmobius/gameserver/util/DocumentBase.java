@@ -42,8 +42,6 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerState;
-import org.l2jmobius.gameserver.entity.actor.templates.DoorTemplate;
-import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.type.ArmorType;
@@ -61,11 +59,8 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerActiveSkillI
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerAgathionId;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCallPc;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanCreateBase;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanCreateOutpost;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanEscape;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanResurrect;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSummon;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSummonSiegeGolem;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSweep;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanTakeCastle;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCharges;
@@ -75,7 +70,6 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCloakStatus;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCp;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerElementSeed;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerElementSeeds;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerGrade;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerHasCastle;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerHasClanHall;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerHasPet;
@@ -84,8 +78,8 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerInsideZoneId
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerInstanceId;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerInvSize;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsClanLeader;
+import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsInCombat;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsPvpFlagged;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsRidingStrider;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerLevel;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerLevelRange;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerMp;
@@ -102,7 +96,6 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerVehicleMount
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerWeight;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionSiegeZone;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionSlotItemId;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionTargetAbnormal;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionTargetActiveEffectId;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionTargetActiveSkillId;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionTargetAggro;
@@ -121,7 +114,6 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionUsingItemType;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionUsingSkill;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionUsingSlotType;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionWithSkill;
-import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.EffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -130,22 +122,29 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.mechanics.stats.functions.FuncTemplate;
 
 /**
+ * Base class for handling and parsing XML documents.
  * @author mkizub, Mobius
  */
 public abstract class DocumentBase
 {
 	protected final Logger LOGGER = Logger.getLogger(getClass().getName());
 	
-	private static final Set<String> IGNORED_ELEMENTS = Set.of("param", "conditions", "effect", "add", "sub", "mul", "div", "set", "share", "enchant", "enchanthp");
-	
 	private final File _file;
 	protected final Map<String, String[]> _tables = new HashMap<>();
 	
+	/**
+	 * Initializes a new {@code DocumentBase} bound to the given file.
+	 * @param pFile the {@code File} to load data from
+	 */
 	protected DocumentBase(File pFile)
 	{
 		_file = pFile;
 	}
 	
+	/**
+	 * Reads and parses the XML file into a {@code Document}, delegating to {@code parseDocument}.
+	 * @return the parsed {@code Document}, or {@code null} on error
+	 */
 	public Document parse()
 	{
 		Document document = null;
@@ -173,21 +172,40 @@ public abstract class DocumentBase
 	
 	protected abstract String getTableValue(String name, int idx);
 	
+	/**
+	 * Clears all entries from the internal table collection.
+	 */
 	protected void resetTable()
 	{
 		_tables.clear();
 	}
 	
+	/**
+	 * Registers a data table under the given name.
+	 * @param name the unique table identifier
+	 * @param table the string values for this table
+	 */
 	protected void setTable(String name, String[] table)
 	{
 		_tables.put(name, table);
 	}
 	
+	/**
+	 * Parses a node against the given template using a {@code null} effect scope.
+	 * @param node the XML {@code Node} to process
+	 * @param template the reference object receiving parsed data
+	 */
 	protected void parseTemplate(Node node, Object template)
 	{
 		parseTemplate(node, template, null);
 	}
 	
+	/**
+	 * Parses a node to extract conditions and arithmetic functions, applying them to the template within the given scope.
+	 * @param node the {@code Node} containing the data to parse
+	 * @param template the {@code Object} that receives the parsed data
+	 * @param effectScope the {@code EffectScope} providing effect context
+	 */
 	protected void parseTemplate(Node node, Object template, EffectScope effectScope)
 	{
 		Condition condition = null;
@@ -208,9 +226,10 @@ public abstract class DocumentBase
 			}
 			else if ((condition != null) && (msgId != null))
 			{
-				condition.setMessageId(Integer.decode(getValue(msgId.getNodeValue(), null)));
+				final String msgIdVal = msgId.getNodeValue();
+				condition.setMessageId(Integer.decode(getValue(msgIdVal, null)));
 				final Node addName = n.getAttributes().getNamedItem("addName");
-				if ((addName != null) && (Integer.decode(getValue(msgId.getNodeValue(), null)) > 0))
+				if ((addName != null) && (Integer.decode(getValue(msgIdVal, null)) > 0))
 				{
 					condition.addName();
 				}
@@ -225,22 +244,11 @@ public abstract class DocumentBase
 			
 			switch (name)
 			{
-				case "effect":
-				{
-					if (template instanceof AbstractEffect)
-					{
-						throw new RuntimeException("Nested effects");
-					}
-					
-					attachEffect(n, template, condition, effectScope);
-					break;
-				}
 				case "add":
 				case "sub":
 				case "mul":
 				case "div":
 				case "set":
-				case "share":
 				case "enchant":
 				case "enchanthp":
 				{
@@ -261,51 +269,32 @@ public abstract class DocumentBase
 		}
 	}
 	
+	/**
+	 * Parses node attributes into a {@code FuncTemplate} and attaches it to the template, which must be an {@code ItemTemplate}.
+	 * @param n the XML {@code Node} holding the stat data
+	 * @param template the object being processed, which must be an {@code ItemTemplate}
+	 * @param functionName the function name to associate with the stat
+	 * @param attachCond the condition required to attach the function
+	 */
 	protected void attachFunc(Node n, Object template, String functionName, Condition attachCond)
 	{
-		final NamedNodeMap attrs = n.getAttributes();
-		final Node statNode = attrs.getNamedItem("stat");
-		if (statNode == null)
-		{
-			return;
-		}
-		
-		final Stat stat = Stat.valueOfXml(statNode.getNodeValue());
+		final Stat stat = Stat.valueOfXml(n.getAttributes().getNamedItem("stat").getNodeValue());
 		int order = -1;
-		final Node orderNode = attrs.getNamedItem("order");
+		final Node orderNode = n.getAttributes().getNamedItem("order");
 		if (orderNode != null)
 		{
 			order = Integer.parseInt(orderNode.getNodeValue());
 		}
 		
-		// Hybrid logic for capturing the value.
-		String valueString = null;
-		final Node valAttr = attrs.getNamedItem("val");
-		if (valAttr != null)
+		final String valueString = n.getAttributes().getNamedItem("val").getNodeValue();
+		double value;
+		if (valueString.charAt(0) == '#')
 		{
-			valueString = valAttr.getNodeValue();
+			value = Double.parseDouble(getTableValue(valueString));
 		}
 		else
 		{
-			for (Node child = n.getFirstChild(); child != null; child = child.getNextSibling())
-			{
-				if ((child.getNodeType() == Node.ELEMENT_NODE) && "value".equalsIgnoreCase(child.getNodeName()))
-				{
-					valueString = child.getTextContent().trim();
-					break;
-				}
-			}
-			
-			if ((valueString == null) || valueString.isEmpty())
-			{
-				valueString = n.getTextContent().trim();
-			}
-		}
-		
-		double value = 0;
-		if ((valueString != null) && !valueString.isEmpty())
-		{
-			value = valueString.charAt(0) == '#' ? Double.parseDouble(getTableValue(valueString)) : Double.parseDouble(valueString);
+			value = Double.parseDouble(valueString);
 		}
 		
 		final Condition applyCond = parseCondition(n.getFirstChild(), template);
@@ -314,19 +303,18 @@ public abstract class DocumentBase
 		{
 			((ItemTemplate) template).attach(ft);
 		}
-		else if (template instanceof AbstractEffect)
+		else
 		{
-			((AbstractEffect) template).attach(ft);
+			throw new RuntimeException("Attaching stat to a non-effect template [" + template + "]!!!");
 		}
 	}
 	
 	/**
-	 * Process the alternative stats format for "share", "enchant", and "enchanthp" tags where stats are defined as element nodes.<br>
-	 * For example: &lt;enchant&gt;&lt;pDef&gt;0&lt;/pDef&gt;&lt;/enchant&gt; instead of &lt;enchant stat="pDef" val="0" /&gt;
-	 * @param n the node containing stat elements
-	 * @param template the template to attach stats to
-	 * @param functionName the function name ("share", "enchant" or "enchanthp")
-	 * @param attachCond the condition for attachment
+	 * Parses each child element as a stat and attaches a {@code FuncTemplate} to the template, which must be an {@code ItemTemplate}.
+	 * @param n the XML node containing the stat definitions
+	 * @param template the object being parsed, expected to be an {@code ItemTemplate}
+	 * @param functionName the function name to associate with the stats
+	 * @param attachCond the condition required to attach the function
 	 */
 	protected void processAlternativeFuncFormat(Node n, Object template, String functionName, Condition attachCond)
 	{
@@ -339,7 +327,6 @@ public abstract class DocumentBase
 			{
 				// The element name is the stat name.
 				String statName = statNode.getNodeName();
-				
 				// The element content is the value.
 				String valueString = statNode.getTextContent().trim();
 				
@@ -371,13 +358,9 @@ public abstract class DocumentBase
 					{
 						((ItemTemplate) template).attach(ft);
 					}
-					else if (template instanceof AbstractEffect)
-					{
-						((AbstractEffect) template).attach(ft);
-					}
 					else
 					{
-						throw new RuntimeException("Attaching stat to a non-effect template!!!");
+						throw new RuntimeException("Attaching stat to a non-effect template [" + template + "]!!!");
 					}
 				}
 				catch (NumberFormatException e)
@@ -399,339 +382,72 @@ public abstract class DocumentBase
 		}
 	}
 	
-	protected void attachEffect(Node n, Object template, Condition attachCond)
-	{
-		attachEffect(n, template, attachCond, null);
-	}
-	
-	protected void attachEffect(Node n, Object template, Condition attachCond, EffectScope effectScope)
-	{
-		final NamedNodeMap attrs = n.getAttributes();
-		final StatSet set = new StatSet();
-		for (int i = 0; i < attrs.getLength(); i++)
-		{
-			final Node att = attrs.item(i);
-			set.set(att.getNodeName(), getValue(att.getNodeValue(), template));
-		}
-		
-		final StatSet parameters = parseParameters(n.getFirstChild(), template);
-		final Condition applyCond = parseCondition(n.getFirstChild(), template);
-		if (template instanceof ItemTemplate)
-		{
-			set.set("id", ((ItemTemplate) template).getId());
-		}
-		else if (template instanceof NpcTemplate)
-		{
-			set.set("id", ((NpcTemplate) template).getId());
-		}
-		else if (template instanceof DoorTemplate)
-		{
-			set.set("id", ((DoorTemplate) template).getId());
-		}
-		
-		// Process <items> for RestorationRandom effects.
-		if ("RestorationRandom".equals(set.getString("name")))
-		{
-			Node itemsNode = null;
-			for (Node child = n.getFirstChild(); child != null; child = child.getNextSibling())
-			{
-				if ((child.getNodeType() == Node.ELEMENT_NODE) && "items".equals(child.getNodeName()))
-				{
-					itemsNode = child;
-					break;
-				}
-			}
-			
-			if (itemsNode != null)
-			{
-				// Find first element child to determine format.
-				Node firstChild = itemsNode.getFirstChild();
-				while ((firstChild != null) && (firstChild.getNodeType() != Node.ELEMENT_NODE))
-				{
-					firstChild = firstChild.getNextSibling();
-				}
-				
-				// Check if we have level-based format.
-				if ((firstChild != null) && "value".equals(firstChild.getNodeName()))
-				{
-					// Apparently this can only be a Skill.
-					final Skill skill = (Skill) template;
-					
-					// Complex format with multiple level support.
-					for (Node valueNode = itemsNode.getFirstChild(); valueNode != null; valueNode = valueNode.getNextSibling())
-					{
-						if ((valueNode.getNodeType() == Node.ELEMENT_NODE) && "value".equals(valueNode.getNodeName()))
-						{
-							final NamedNodeMap valueAttrs = valueNode.getAttributes();
-							final Node levelAttr = valueAttrs.getNamedItem("level");
-							final int level = levelAttr != null ? Integer.parseInt(levelAttr.getNodeValue()) : 1;
-							if (skill.getLevel() != level)
-							{
-								continue;
-							}
-							
-							// Process all item nodes (with chance attribute).
-							final List<StatSet> items = new ArrayList<>();
-							for (Node itemNode = valueNode.getFirstChild(); itemNode != null; itemNode = itemNode.getNextSibling())
-							{
-								if ((itemNode.getNodeType() == Node.ELEMENT_NODE) && "item".equals(itemNode.getNodeName()))
-								{
-									parseItemNode(itemNode, items);
-								}
-							}
-							
-							parameters.set("items", items);
-						}
-					}
-				}
-				else // Simple format (single level).
-				{
-					// Process all item nodes (with chance attribute).
-					final List<StatSet> items = new ArrayList<>();
-					for (Node itemNode = itemsNode.getFirstChild(); itemNode != null; itemNode = itemNode.getNextSibling())
-					{
-						if ((itemNode.getNodeType() == Node.ELEMENT_NODE) && "item".equals(itemNode.getNodeName()))
-						{
-							parseItemNode(itemNode, items);
-						}
-					}
-					
-					parameters.set("items", items);
-				}
-			}
-		}
-		
-		final AbstractEffect effect = AbstractEffect.createEffect(attachCond, applyCond, set, parameters);
-		parseTemplate(n, effect);
-		
-		if (template instanceof ItemTemplate)
-		{
-			LOGGER.severe("Item " + template + " with effects!!!");
-		}
-		else if (template instanceof Skill)
-		{
-			final Skill skill = (Skill) template;
-			if (effectScope != null)
-			{
-				skill.addEffect(effectScope, effect);
-			}
-			else if (skill.isPassive())
-			{
-				skill.addEffect(EffectScope.PASSIVE, effect);
-			}
-			else
-			{
-				skill.addEffect(EffectScope.GENERAL, effect);
-			}
-		}
-	}
-	
 	/**
-	 * Parses an item node from RestorationRandom effect XML and adds it to the items list.
-	 * @param itemNode the node containing item information
-	 * @param items the list to add parsed item data to
+	 * Parses a node into the matching {@code Condition} by dispatching on its element name.
+	 * @param node the XML {@code Node} containing the condition data
+	 * @param template the context object used while parsing
+	 * @return the parsed {@code Condition}, or {@code null} if none matches
 	 */
-	private void parseItemNode(Node itemNode, List<StatSet> items)
-	{
-		final StatSet group = new StatSet();
-		final NamedNodeMap attrs = itemNode.getAttributes();
-		final Node chanceNode = attrs.getNamedItem("chance");
-		float chance = chanceNode != null ? Float.parseFloat(chanceNode.getNodeValue()) : 100f;
-		group.set(".chance", chance);
-		
-		// Process inner item nodes.
-		final List<StatSet> innerItems = new ArrayList<>();
-		for (Node innerNode = itemNode.getFirstChild(); innerNode != null; innerNode = innerNode.getNextSibling())
-		{
-			if ((innerNode.getNodeType() == Node.ELEMENT_NODE) && "item".equals(innerNode.getNodeName()))
-			{
-				final NamedNodeMap itemAttrs = innerNode.getAttributes();
-				
-				// Get item ID (required).
-				final Node idNode = itemAttrs.getNamedItem("id");
-				if (idNode == null)
-				{
-					LOGGER.warning("Missing item ID in RestorationRandom effect");
-					continue;
-				}
-				
-				final int id = Integer.parseInt(idNode.getNodeValue());
-				if (id <= 0)
-				{
-					LOGGER.warning("Invalid item ID found in RestorationRandom effect: " + id);
-					continue;
-				}
-				
-				// Get other attributes with defaults.
-				final Node countNode = itemAttrs.getNamedItem("count");
-				final Node minEnchantNode = itemAttrs.getNamedItem("minEnchant");
-				final Node maxEnchantNode = itemAttrs.getNamedItem("maxEnchant");
-				
-				final StatSet itemData = new StatSet();
-				itemData.set(".id", id);
-				itemData.set(".count", countNode != null ? Long.parseLong(countNode.getNodeValue()) : 1L);
-				itemData.set(".minEnchant", minEnchantNode != null ? Integer.parseInt(minEnchantNode.getNodeValue()) : 0);
-				itemData.set(".maxEnchant", maxEnchantNode != null ? Integer.parseInt(maxEnchantNode.getNodeValue()) : 0);
-				
-				innerItems.add(itemData);
-			}
-		}
-		
-		group.set(".", innerItems);
-		items.add(group);
-	}
-	
-	/**
-	 * Parse effect's parameters.
-	 * @param node the node to start the parsing
-	 * @param template the effect template
-	 * @return the list of parameters if any, {@code null} otherwise
-	 */
-	private StatSet parseParameters(Node node, Object template)
-	{
-		StatSet parameters = null;
-		Node n;
-		
-		// First pass: Process <param> tags (traditional format).
-		n = node;
-		while (n != null)
-		{
-			// Parse all parameters.
-			if ((n.getNodeType() == Node.ELEMENT_NODE) && "param".equals(n.getNodeName()))
-			{
-				if (parameters == null)
-				{
-					parameters = new StatSet();
-				}
-				
-				final NamedNodeMap params = n.getAttributes();
-				for (int i = 0; i < params.getLength(); i++)
-				{
-					final Node att = params.item(i);
-					parameters.set(att.getNodeName(), getValue(att.getNodeValue(), template));
-				}
-			}
-			
-			n = n.getNextSibling();
-		}
-		
-		// Second pass: Process direct named elements as parameters.
-		n = node;
-		
-		// Define elements to ignore (these have special handling elsewhere).
-		while (n != null)
-		{
-			if ((n.getNodeType() == Node.ELEMENT_NODE) && !IGNORED_ELEMENTS.contains(n.getNodeName().toLowerCase()))
-			{
-				if (parameters == null)
-				{
-					parameters = new StatSet();
-				}
-				
-				// Extract parameter name (element name) and value (element content).
-				final String name = n.getNodeName();
-				
-				// Check if this element contains level-specific values.
-				if (hasLevelSpecificValues(n))
-				{
-					// Parse level-specific values into a map.
-					final Map<Integer, String> levelValues = parseLevelSpecificValues(n, template);
-					
-					// Resolve to current level's value if template is a Skill.
-					if (template instanceof Skill)
-					{
-						final Skill skill = (Skill) template;
-						final String resolvedValue = levelValues.get(skill.getLevel());
-						if (resolvedValue != null)
-						{
-							parameters.set(name, resolvedValue);
-						}
-					}
-					else if (template instanceof Integer)
-					{
-						// Support for Integer template (level-based parsing).
-						final String resolvedValue = levelValues.get(((Integer) template).intValue());
-						if (resolvedValue != null)
-						{
-							parameters.set(name, resolvedValue);
-						}
-					}
-					else
-					{
-						// If no level info, store the entire map (for backward compatibility).
-						parameters.set(name, levelValues);
-					}
-				}
-				else if (hasOnlyTextContent(n))
-				{
-					// Single value for all levels (no child elements, just text).
-					final String value = n.getTextContent().trim();
-					parameters.set(name, getValue(value, template));
-				}
-				// else: has other child elements, skip it (not a simple parameter).
-			}
-			
-			n = n.getNextSibling();
-		}
-		
-		return parameters == null ? StatSet.EMPTY_STATSET : parameters;
-	}
-	
 	protected Condition parseCondition(Node node, Object template)
 	{
 		Node n = node;
-		
-		// It skips over text nodes and the <value> tag to focus on the actual condition.
-		while (n != null)
+		while ((n != null) && (n.getNodeType() != Node.ELEMENT_NODE))
 		{
-			if ((n.getNodeType() == Node.ELEMENT_NODE) && !"value".equalsIgnoreCase(n.getNodeName()))
-			{
-				break;
-			}
-			
 			n = n.getNextSibling();
 		}
 		
-		if (n == null)
+		Condition condition = null;
+		if (n != null)
 		{
-			return null;
+			switch (n.getNodeName().toLowerCase())
+			{
+				case "and":
+				{
+					condition = parseLogicAnd(n, template);
+					break;
+				}
+				case "or":
+				{
+					condition = parseLogicOr(n, template);
+					break;
+				}
+				case "not":
+				{
+					condition = parseLogicNot(n, template);
+					break;
+				}
+				case "player":
+				{
+					condition = parsePlayerCondition(n, template);
+					break;
+				}
+				case "target":
+				{
+					condition = parseTargetCondition(n, template);
+					break;
+				}
+				case "using":
+				{
+					condition = parseUsingCondition(n);
+					break;
+				}
+				case "game":
+				{
+					condition = parseGameCondition(n);
+					break;
+				}
+			}
 		}
 		
-		switch (n.getNodeName().toLowerCase())
-		{
-			case "and":
-			{
-				return parseLogicAnd(n, template);
-			}
-			case "or":
-			{
-				return parseLogicOr(n, template);
-			}
-			case "not":
-			{
-				return parseLogicNot(n, template);
-			}
-			case "player":
-			{
-				return parsePlayerCondition(n, template);
-			}
-			case "target":
-			{
-				return parseTargetCondition(n, template);
-			}
-			case "using":
-			{
-				return parseUsingCondition(n);
-			}
-			case "game":
-			{
-				return parseGameCondition(n);
-			}
-		}
-		
-		return null;
+		return condition;
 	}
 	
+	/**
+	 * Parses an {@code <and>} node into a {@code ConditionLogicAnd} aggregating its child conditions.
+	 * @param node the XML {@code Node} containing the logic conditions
+	 * @param template the context object used while parsing
+	 * @return the resulting {@code ConditionLogicAnd}
+	 */
 	protected Condition parseLogicAnd(Node node, Object template)
 	{
 		final ConditionLogicAnd cond = new ConditionLogicAnd();
@@ -752,6 +468,12 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses an {@code <or>} node into a {@code ConditionLogicOr} aggregating its child conditions.
+	 * @param node the XML {@code Node} representing the logic group
+	 * @param template the context object used while parsing
+	 * @return the resulting {@code ConditionLogicOr}
+	 */
 	protected Condition parseLogicOr(Node node, Object template)
 	{
 		final ConditionLogicOr cond = new ConditionLogicOr();
@@ -772,6 +494,12 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Wraps the first child element condition in a {@code ConditionLogicNot}.
+	 * @param node the {@code Node} containing the logic definition
+	 * @param template the context object used while parsing
+	 * @return the resulting {@code ConditionLogicNot}, or {@code null} if no child element exists
+	 */
 	protected Condition parseLogicNot(Node node, Object template)
 	{
 		Node n = node;
@@ -787,6 +515,12 @@ public abstract class DocumentBase
 		return null;
 	}
 	
+	/**
+	 * Parses a {@code <player>} node attributes into a combined {@code Condition}.
+	 * @param n the XML {@code Node} containing the condition data
+	 * @param template the context object used to resolve node values
+	 * @return the parsed player {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parsePlayerCondition(Node n, Object template)
 	{
 		Condition cond = null;
@@ -889,34 +623,22 @@ public abstract class DocumentBase
 					cond = joinAnd(cond, new ConditionPlayerIsPvpFlagged(val));
 					break;
 				}
-				case "isridingstrider":
-				{
-					final boolean val = Boolean.parseBoolean(a.getNodeValue());
-					cond = joinAnd(cond, new ConditionPlayerIsRidingStrider(val));
-					break;
-				}
 				case "hp":
 				{
-					final int hp = Integer.decode(getValue(a.getNodeValue(), null));
+					final int hp = Integer.decode(getValue(a.getNodeValue(), template));
 					cond = joinAnd(cond, new ConditionPlayerHp(hp));
 					break;
 				}
 				case "mp":
 				{
-					final int mp = Integer.decode(getValue(a.getNodeValue(), null));
+					final int mp = Integer.decode(getValue(a.getNodeValue(), template));
 					cond = joinAnd(cond, new ConditionPlayerMp(mp));
 					break;
 				}
 				case "cp":
 				{
-					final int cp = Integer.decode(getValue(a.getNodeValue(), null));
+					final int cp = Integer.decode(getValue(a.getNodeValue(), template));
 					cond = joinAnd(cond, new ConditionPlayerCp(cp));
-					break;
-				}
-				case "grade":
-				{
-					final int expIndex = Integer.decode(getValue(a.getNodeValue(), template));
-					cond = joinAnd(cond, new ConditionPlayerGrade(expIndex));
 					break;
 				}
 				case "pkcount":
@@ -974,7 +696,7 @@ public abstract class DocumentBase
 					while (st.hasMoreTokens())
 					{
 						final String item = st.nextToken().trim();
-						array.add(Integer.decode(getValue(item, null)));
+						array.add(Integer.decode(getValue(item, template)));
 					}
 					
 					cond = joinAnd(cond, new ConditionPlayerHasClanHall(array));
@@ -1033,7 +755,7 @@ public abstract class DocumentBase
 					while (st.hasMoreTokens())
 					{
 						final String item = st.nextToken().trim();
-						array.add(Integer.decode(getValue(item, null)));
+						array.add(Integer.decode(getValue(item, template)));
 					}
 					
 					cond = joinAnd(cond, new ConditionPlayerClassIdRestriction(array));
@@ -1052,7 +774,7 @@ public abstract class DocumentBase
 					while (st.hasMoreTokens())
 					{
 						final String item = st.nextToken().trim();
-						set.add(Integer.decode(getValue(item, null)));
+						set.add(Integer.decode(getValue(item, template)));
 					}
 					
 					cond = joinAnd(cond, new ConditionPlayerInstanceId(set));
@@ -1077,7 +799,7 @@ public abstract class DocumentBase
 					while (st.hasMoreTokens())
 					{
 						final String item = st.nextToken().trim();
-						array.add(Integer.decode(getValue(item, null)));
+						array.add(Integer.decode(getValue(item, template)));
 					}
 					
 					cond = joinAnd(cond, new ConditionPlayerHasPet(array));
@@ -1124,11 +846,6 @@ public abstract class DocumentBase
 					cond = joinAnd(cond, new ConditionPlayerCanCreateBase(Boolean.parseBoolean(a.getNodeValue())));
 					break;
 				}
-				case "cancreateoutpost":
-				{
-					cond = joinAnd(cond, new ConditionPlayerCanCreateOutpost(Boolean.parseBoolean(a.getNodeValue())));
-					break;
-				}
 				case "canescape":
 				{
 					cond = joinAnd(cond, new ConditionPlayerCanEscape(Boolean.parseBoolean(a.getNodeValue())));
@@ -1137,16 +854,6 @@ public abstract class DocumentBase
 				case "canresurrect":
 				{
 					cond = joinAnd(cond, new ConditionPlayerCanResurrect(Boolean.parseBoolean(a.getNodeValue())));
-					break;
-				}
-				case "cansummon":
-				{
-					cond = joinAnd(cond, new ConditionPlayerCanSummon(Boolean.parseBoolean(a.getNodeValue())));
-					break;
-				}
-				case "cansummonsiegegolem":
-				{
-					cond = joinAnd(cond, new ConditionPlayerCanSummonSiegeGolem(Boolean.parseBoolean(a.getNodeValue())));
 					break;
 				}
 				case "cansweep":
@@ -1166,7 +873,7 @@ public abstract class DocumentBase
 					while (st.hasMoreTokens())
 					{
 						final String item = st.nextToken().trim();
-						set.add(Integer.decode(getValue(item, null)));
+						set.add(Integer.decode(getValue(item, template)));
 					}
 					
 					cond = joinAnd(cond, new ConditionPlayerInsideZoneId(set));
@@ -1192,10 +899,15 @@ public abstract class DocumentBase
 					final Set<CategoryType> array = new HashSet<>(values.length);
 					for (String value : values)
 					{
-						array.add(CategoryType.valueOf(getValue(value, null)));
+						array.add(CategoryType.valueOf(getValue(value, template)));
 					}
 					
 					cond = joinAnd(cond, new ConditionCategoryType(array));
+					break;
+				}
+				case "incombat":
+				{
+					cond = joinAnd(cond, new ConditionPlayerIsInCombat(Boolean.parseBoolean(a.getNodeValue())));
 					break;
 				}
 				case "elementseed":
@@ -1223,6 +935,12 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a {@code <target>} node attributes into a combined {@code Condition}.
+	 * @param n the {@code Node} containing the condition attributes
+	 * @param template the context object used to resolve node values
+	 * @return the parsed target {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parseTargetCondition(Node n, Object template)
 	{
 		Condition cond = null;
@@ -1256,8 +974,8 @@ public abstract class DocumentBase
 					if (range.length == 2)
 					{
 						final int[] lvlRange = new int[2];
-						lvlRange[0] = Integer.decode(getValue(a.getNodeValue(), template).split(";")[0]);
-						lvlRange[1] = Integer.decode(getValue(a.getNodeValue(), template).split(";")[1]);
+						lvlRange[0] = Integer.decode(range[0]);
+						lvlRange[1] = Integer.decode(range[1]);
 						cond = joinAnd(cond, new ConditionTargetLevelRange(lvlRange));
 					}
 					break;
@@ -1294,8 +1012,9 @@ public abstract class DocumentBase
 				case "active_effect_id_lvl":
 				{
 					final String val = getValue(a.getNodeValue(), template);
-					final int effect_id = Integer.decode(getValue(val.split(",")[0], template));
-					final int effect_lvl = Integer.decode(getValue(val.split(",")[1], template));
+					final String[] parts = val.split(",");
+					final int effect_id = Integer.decode(getValue(parts[0], template));
+					final int effect_lvl = Integer.decode(getValue(parts[1], template));
 					cond = joinAnd(cond, new ConditionTargetActiveEffectId(effect_id, effect_lvl));
 					break;
 				}
@@ -1308,15 +1027,10 @@ public abstract class DocumentBase
 				case "active_skill_id_lvl":
 				{
 					final String val = getValue(a.getNodeValue(), template);
-					final int skill_id = Integer.decode(getValue(val.split(",")[0], template));
-					final int skill_lvl = Integer.decode(getValue(val.split(",")[1], template));
+					final String[] parts = val.split(",");
+					final int skill_id = Integer.decode(getValue(parts[0], template));
+					final int skill_lvl = Integer.decode(getValue(parts[1], template));
 					cond = joinAnd(cond, new ConditionTargetActiveSkillId(skill_id, skill_lvl));
-					break;
-				}
-				case "abnormal":
-				{
-					final int abnormalId = Integer.decode(getValue(a.getNodeValue(), template));
-					cond = joinAnd(cond, new ConditionTargetAbnormal(abnormalId));
 					break;
 				}
 				case "mindistance":
@@ -1415,6 +1129,11 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a {@code <using>} node attributes into a combined {@code Condition}.
+	 * @param n the {@code Node} containing the condition data
+	 * @return the parsed {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parseUsingCondition(Node n)
 	{
 		Condition cond = null;
@@ -1511,6 +1230,11 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a {@code <game>} node attributes into a combined {@code Condition}.
+	 * @param n the {@code Node} containing the condition data
+	 * @return the parsed {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parseGameCondition(Node n)
 	{
 		Condition cond = null;
@@ -1518,19 +1242,20 @@ public abstract class DocumentBase
 		for (int i = 0; i < attrs.getLength(); i++)
 		{
 			final Node a = attrs.item(i);
-			if ("skill".equalsIgnoreCase(a.getNodeName()))
+			final String nodeName = a.getNodeName();
+			if ("skill".equalsIgnoreCase(nodeName))
 			{
 				final boolean val = Boolean.parseBoolean(a.getNodeValue());
 				cond = joinAnd(cond, new ConditionWithSkill(val));
 			}
 			
-			if ("night".equalsIgnoreCase(a.getNodeName()))
+			if ("night".equalsIgnoreCase(nodeName))
 			{
 				final boolean val = Boolean.parseBoolean(a.getNodeValue());
 				cond = joinAnd(cond, new ConditionGameTime(val));
 			}
 			
-			if ("chance".equalsIgnoreCase(a.getNodeName()))
+			if ("chance".equalsIgnoreCase(nodeName))
 			{
 				final int val = Integer.decode(getValue(a.getNodeValue(), null));
 				cond = joinAnd(cond, new ConditionGameChance(val));
@@ -1545,6 +1270,10 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a table node and stores its tokenized data, requiring the name to start with {@code #}.
+	 * @param n the {@code Node} containing the table information
+	 */
 	protected void parseTable(Node n)
 	{
 		final NamedNodeMap attrs = n.getAttributes();
@@ -1564,35 +1293,17 @@ public abstract class DocumentBase
 		setTable(name, array.toArray(new String[0]));
 	}
 	
+	/**
+	 * Parses the name and value attributes of a node into the given {@code StatSet}, resolving table or numeric values by level.
+	 * @param n the XML {@code Node} containing the attribute data
+	 * @param set the {@code StatSet} receiving the parsed value
+	 * @param level the level used to resolve specific values
+	 */
 	protected void parseBeanSet(Node n, StatSet set, Integer level)
 	{
-		final NamedNodeMap attrs = n.getAttributes();
-		final Node nameNode = attrs.getNamedItem("name");
-		if (nameNode == null)
-		{
-			return;
-		}
-		
-		final String name = nameNode.getNodeValue().trim();
-		String value;
-		
-		// Try the 'val' attribute (old), otherwise get the text from the tag (new).
-		final Node valNode = attrs.getNamedItem("val");
-		if (valNode != null)
-		{
-			value = valNode.getNodeValue().trim();
-		}
-		else
-		{
-			value = n.getTextContent().trim();
-		}
-		
-		if (value.isEmpty())
-		{
-			return;
-		}
-		
-		final char ch = value.charAt(0);
+		final String name = n.getAttributes().getNamedItem("name").getNodeValue().trim();
+		final String value = n.getAttributes().getNamedItem("val").getNodeValue().trim();
+		final char ch = value.isEmpty() ? ' ' : value.charAt(0);
 		if ((ch == '#') || (ch == '-') || Character.isDigit(ch))
 		{
 			set.set(name, getValue(value, level));
@@ -1604,110 +1315,34 @@ public abstract class DocumentBase
 	}
 	
 	/**
-	 * Parse an XML element with its value directly inside the element Example: <reuseDelay>3000</reuseDelay>
-	 * @param n the XML node to parse
-	 * @param set the StatSet to store the data into
-	 * @param level the current level
+	 * Parses a node element name and text content into the given {@code StatSet}, resolving table or numeric values by level.
+	 * @param n the XML {@code Node} to parse
+	 * @param set the {@code StatSet} receiving the result
+	 * @param level the level used to resolve specific values
 	 */
 	protected void parseElementValue(Node n, StatSet set, Integer level)
 	{
+		final String name = n.getNodeName().trim();
+		
+		// The value is the text content of the node.
 		final String value = n.getTextContent().trim();
-		if (value.isEmpty())
-		{
-			return;
-		}
-		
-		// If the tag is <enchant1 name="power">, the stat is 'power'.
-		final Node nameAttr = n.getAttributes().getNamedItem("name");
-		final String statName = (nameAttr != null) ? nameAttr.getNodeValue().trim() : n.getNodeName().trim();
-		
-		final char ch = value.charAt(0);
+		final char ch = value.isEmpty() ? ' ' : value.charAt(0);
 		if ((ch == '#') || (ch == '-') || Character.isDigit(ch))
 		{
-			set.set(statName, getValue(value, level));
+			set.set(name, getValue(value, level));
 		}
 		else
 		{
-			set.set(statName, value);
+			set.set(name, value);
 		}
 	}
 	
 	/**
-	 * Check if a node contains only text content (no element children).
-	 * @param node the node to check
-	 * @return true if the node has only text content
+	 * Resolves a {@code #}-prefixed table reference using the template, or returns the raw value otherwise.
+	 * @param value the string value to process
+	 * @param template the object determining the table index or context
+	 * @return the resolved table value or the original string
 	 */
-	protected boolean hasOnlyTextContent(Node node)
-	{
-		Node child = node.getFirstChild();
-		while (child != null)
-		{
-			if (child.getNodeType() == Node.ELEMENT_NODE)
-			{
-				return false; // Has element children.
-			}
-			
-			child = child.getNextSibling();
-		}
-		
-		return true;
-	}
-	
-	/**
-	 * Check if a node contains level-specific value elements.
-	 * @param node the node to check
-	 * @return true if the node has child elements with level attributes
-	 */
-	protected boolean hasLevelSpecificValues(Node node)
-	{
-		Node child = node.getFirstChild();
-		while (child != null)
-		{
-			if ((child.getNodeType() == Node.ELEMENT_NODE) && "value".equals(child.getNodeName()))
-			{
-				final NamedNodeMap attributes = child.getAttributes();
-				if ((attributes != null) && (attributes.getNamedItem("level") != null))
-				{
-					return true;
-				}
-			}
-			
-			child = child.getNextSibling();
-		}
-		
-		return false;
-	}
-	
-	/**
-	 * Parse level-specific values from a parameter node.
-	 * @param node the parameter node containing value elements
-	 * @param template the effect template
-	 * @return a map of level to value
-	 */
-	protected Map<Integer, String> parseLevelSpecificValues(Node node, Object template)
-	{
-		final Map<Integer, String> levelValues = new HashMap<>();
-		Node child = node.getFirstChild();
-		while (child != null)
-		{
-			if ((child.getNodeType() == Node.ELEMENT_NODE) && "value".equals(child.getNodeName()))
-			{
-				final NamedNodeMap attributes = child.getAttributes();
-				final Node levelAttr = attributes.getNamedItem("level");
-				if (levelAttr != null)
-				{
-					final int level = Integer.parseInt(levelAttr.getNodeValue());
-					final String value = child.getTextContent().trim();
-					levelValues.put(level, getValue(value, template));
-				}
-			}
-			
-			child = child.getNextSibling();
-		}
-		
-		return levelValues;
-	}
-	
 	protected String getValue(String value, Object template)
 	{
 		// Is it a table?
@@ -1730,6 +1365,12 @@ public abstract class DocumentBase
 		return value;
 	}
 	
+	/**
+	 * Combines two conditions with logical AND, reusing an existing {@code ConditionLogicAnd} when possible.
+	 * @param cond the first condition
+	 * @param c the second condition
+	 * @return the combined {@code Condition}
+	 */
 	protected Condition joinAnd(Condition cond, Condition c)
 	{
 		if (cond == null)

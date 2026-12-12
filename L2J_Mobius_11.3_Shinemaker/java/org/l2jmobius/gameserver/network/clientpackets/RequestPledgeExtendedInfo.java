@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
- * Format: (c) S S: pledge name?
+ * This packet is sent by the client to request extended information about a specific pledge.<br>
+ * It contains the {@code pledgeName} as part of the request data.
  * @author -Wooden-
  */
 public class RequestPledgeExtendedInfo extends ClientPacket

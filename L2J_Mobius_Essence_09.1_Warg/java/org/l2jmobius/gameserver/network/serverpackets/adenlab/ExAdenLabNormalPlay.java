@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the normal play state for the {@code ExAdenLab} instance.<br>
+ * It is sent to the client to synchronize the game environment during standard gameplay.
  * @author SaltyMike
  */
 public class ExAdenLabNormalPlay extends ServerPacket
@@ -34,6 +36,14 @@ public class ExAdenLabNormalPlay extends ServerPacket
 	private final int _pageIndex;
 	private final int _result;
 	
+	/**
+	 * This method creates a new {@code ExAdenLabNormalPlay} packet.<br>
+	 * It initializes the data for a normal play action in the Aden Lab.<br>
+	 * The packet contains information about the boss, the slot, and the result.
+	 * @param bossId The unique identifier of the boss.
+	 * @param currentSlot The index of the current slot being accessed.
+	 * @param result The outcome value of the action.
+	 */
 	public ExAdenLabNormalPlay(int bossId, int currentSlot, byte result)
 	{
 		_bossId = bossId;

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.holders.ClientHardwareInfoHolder;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the admin command for viewing or managing hardware identifiers.<br>
+ * This class allows administrators to identify specific clients using {@code ClientHardwareInfoHolder}.
  * @author Mobius
  */
 public class AdminHwid implements IAdminCommandHandler
@@ -38,6 +40,14 @@ public class AdminHwid implements IAdminCommandHandler
 		"admin_hwinfo"
 	};
 	
+	/**
+	 * Processes an admin command sent by a player.<br>
+	 * This method checks the target of the {@code activeChar}.<br>
+	 * It sends hardware information to the administrator if a valid target is found.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The player who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -76,6 +86,11 @@ public class AdminHwid implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

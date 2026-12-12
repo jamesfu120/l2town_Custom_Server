@@ -206,6 +206,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>4000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15523" toLevel="1" name="Accelerate">
 		<!-- Increases Speed. -->
@@ -288,6 +289,7 @@
 		<mpConsume>10</mpConsume>
 		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>SLEEP</trait>
 	</skill>
 	<skill id="15531" toLevel="1" name="Hold">
 		<!-- Holds the target. -->
@@ -301,6 +303,7 @@
 		<mpConsume>10</mpConsume>
 		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>HOLD</trait>
 	</skill>
 	<skill id="15532" toLevel="1" name="Pupil Focus">
 		<!-- Emits power from the eyes for powerful damage. -->
@@ -323,6 +326,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15534" toLevel="1" name="Mutilate Body">
 		<!-- Cuts enemy for powerful damage. -->
@@ -421,6 +425,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15544" toLevel="1" name="Rush Attack">
 		<!-- Powerful rush attack on enemy. -->
@@ -547,6 +552,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="15557" toLevel="1" name="Crane Strike">
 		<!-- Decreases target's Atk. Spd. by 10%. -->
@@ -581,6 +587,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15561" toLevel="1" name="Connected Drain">
 		<!-- Bleeding for 5 sec. -->
@@ -593,6 +600,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15562" toLevel="1" name="Lethal Edge">
 		<!-- Instantly kills a party member. -->
@@ -634,7 +642,6 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DISARM</trait>
 	</skill>
 	<skill id="15567" toLevel="1" name="Aerial Yoke">
 		<!-- Aerial Yoke. -->
@@ -858,6 +865,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="15592" toLevel="1" name="Dark Wind Armor">
 		<!-- Reflects a part of received damage. -->
@@ -892,6 +900,7 @@
 		<effectPoint>-574</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="15596" toLevel="1" name="Presentation - Lindvior's Takeoff">
 		<!-- Lindvior takes off. -->

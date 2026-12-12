@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client to begin a rotation animation.<br>
+ * It is used by {@code StartRotation} to synchronize visual movements between the server and the client.
  * @author Mobius
  */
 public class StartRotation extends ServerPacket
@@ -34,11 +36,26 @@ public class StartRotation extends ServerPacket
 	private final int _side;
 	private final int _speed;
 	
+	/**
+	 * This method initializes a new {@code StartRotation} packet.<br>
+	 * It sets the rotation for a specific object.<br>
+	 * The side and speed are set to default values automatically.
+	 * @param objectId The unique identifier of the object to rotate.
+	 * @param heading The direction in which the object should face.
+	 */
 	public StartRotation(int objectId, int heading)
 	{
 		this(objectId, heading, heading < 32767 ? 1 : 0, 65535);
 	}
 	
+	/**
+	 * Starts a rotation for a specific game object.<br>
+	 * This method initializes the rotation data for the client.
+	 * @param objectId The unique identifier of the object.
+	 * @param heading The direction in which the object faces.
+	 * @param side The side orientation of the object.
+	 * @param speed The velocity of the rotation.
+	 */
 	public StartRotation(int objectId, int heading, int side, int speed)
 	{
 		_objectId = objectId;

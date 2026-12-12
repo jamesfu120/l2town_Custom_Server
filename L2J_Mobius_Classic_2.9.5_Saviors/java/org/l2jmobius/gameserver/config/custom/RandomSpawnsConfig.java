@@ -26,7 +26,8 @@ import java.util.Set;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom random spawn related configurations.
+ * This class loads all the custom random spawn related configurations.<br>
+ * It provides access to settings for managing randomized entity spawns in the game world.
  * @author Mobius
  */
 public class RandomSpawnsConfig
@@ -40,6 +41,11 @@ public class RandomSpawnsConfig
 	public static int MOB_MIN_SPAWN_RANGE;
 	public static Set<Integer> MOBS_LIST_NOT_RANDOM;
 	
+	/**
+	 * Loads the custom random spawn configurations from the configuration file.<br>
+	 * This method populates the static fields of {@code RandomSpawnsConfig}.<br>
+	 * It reads values for monster spawn ranges and excluded IDs.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(RANDOM_SPAWNS_CONFIG_FILE);

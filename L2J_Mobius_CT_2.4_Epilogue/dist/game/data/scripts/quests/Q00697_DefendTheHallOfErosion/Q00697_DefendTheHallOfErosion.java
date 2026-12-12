@@ -25,12 +25,22 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Defend the Hall of Erosion (697)
+ * @author Mobius
+ */
 public class Q00697_DefendTheHallOfErosion extends Quest
 {
+	// NPC
 	private static final int TEPIOS = 32603;
+	
+	// Item
 	private static final int VESPER_STONE = 14052;
+	
+	// Misc
+	private static final int MIN_LEVEL = 80;
+	private static final int DEFENCE_STAGE = 5;
 	
 	public Q00697_DefendTheHallOfErosion()
 	{
@@ -42,64 +52,55 @@ public class Q00697_DefendTheHallOfErosion extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState qs = player.getQuestState(getName());
-		if (qs == null)
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equalsIgnoreCase("32603-03.html"))
+		final boolean briefing = event.equals("32603-02.html");
+		if (!briefing && !event.equals("32603-03.html"))
 		{
-			qs.startQuest();
+			return null;
 		}
 		
-		return htmltext;
+		// Tepios only sends anyone in while the seed is being defended.
+		if (SeedOfInfinityManager.getCurrentStage() != DEFENCE_STAGE)
+		{
+			return "32603-00a.html";
+		}
+		
+		if (briefing)
+		{
+			return event;
+		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				if (player.getLevel() < 75)
-				{
-					htmltext = "32603-00.html";
-					qs.exitQuest(true);
-					break;
-				}
-				
-				if (SeedOfInfinityManager.getCurrentStage() != 4)
-				{
-					htmltext = "32603-00a.html";
-					qs.exitQuest(true);
-					break;
-				}
-				
-				htmltext = "32603-01.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1) && (qs.getInt("defenceDone") == 0))
-				{
-					htmltext = "32603-04.html";
-				}
-				else if (qs.isCond(1) && (qs.getInt("defenceDone") != 0))
-				{
-					giveItems(player, VESPER_STONE, getRandom(12, 20));
-					qs.unset("defenceDone");
-					qs.exitQuest(true);
-					htmltext = "32603-05.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32603-01.htm" : "32603-00.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted() || !qs.isCond(1))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (qs.getInt("defenceDone") == 0)
+		{
+			return "32603-04.html";
+		}
+		
+		// Two reward bands, the smaller one a shade more likely.
+		giveItems(player, VESPER_STONE, (getRandom(1000) < 542 ? 14 : 18) + getRandom(5));
+		qs.exitQuest(true, true);
+		return "32603-05.html";
 	}
 }

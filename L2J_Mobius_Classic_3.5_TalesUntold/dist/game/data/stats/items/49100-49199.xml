@@ -10,6 +10,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49101" name="Teleport: Giran" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to Town of Giran. Cooldown: 60 minutes. -->
@@ -21,6 +22,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49102" name="Teleport: Oren" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to Town of Oren. Cooldown: 60 minutes. -->
@@ -32,6 +34,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49103" name="Teleport: Ivory Tower" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to Ivory Tower. Cooldown: 60 minutes. -->
@@ -43,6 +46,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49104" name="Teleport: Hunter's Village" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to Hunter's Village. Cooldown: 60 minutes. -->
@@ -54,6 +58,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49105" name="Teleport: Entrance to Cruma Tower" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to the Entrance to Cruma Tower. Cooldown: 60 minutes. -->
@@ -65,6 +70,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49106" name="Teleport: Entrance to Dragon Valley" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to the Entrance to Dragon Valley. Cooldown: 60 minutes. -->
@@ -76,6 +82,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49107" name="Teleport: Dragon Valley Bridge" type="EtcItem">
 		<!-- Magic stone, used to teleport the character to Dragon Valley Bridge. Cooldown: 60 minutes. -->
@@ -87,6 +94,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49108" name="Beauty Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -95,6 +103,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="5234" min="1" max="1" chance="33.34" /> <!-- Mysterious Potion -->
 			<item id="49021" min="1" max="1" chance="33.33" /> <!-- Facelifting Potion Pack - Event -->
@@ -108,6 +117,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49023" min="1" max="1" chance="33.34" /> <!-- Scroll: Empower - Event -->
 			<item id="49024" min="1" max="1" chance="33.33" /> <!-- Scroll: Might - Event -->
@@ -122,6 +132,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32012" level="1" /> <!-- High-grade Dye Chest -->
 		</skills>
@@ -134,6 +145,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32013" level="1" /> <!-- Dye Chest -->
 		</skills>
@@ -145,6 +157,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32014" level="1" /> <!-- Staff Chest -->
 		</skills>
@@ -156,6 +169,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32015" level="1" /> <!-- Fist Weapon Chest -->
 		</skills>
@@ -167,6 +181,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32016" level="1" /> <!-- Spear Chest -->
 		</skills>
@@ -178,6 +193,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32017" level="1" /> <!-- Blunt Weapon Chest -->
 		</skills>
@@ -189,6 +205,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32018" level="1" /> <!-- Dagger Chest -->
 		</skills>
@@ -200,6 +217,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32019" level="1" /> <!-- One-handed Sword Chest -->
 		</skills>
@@ -211,6 +229,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32020" level="1" /> <!-- Bow Chest -->
 		</skills>
@@ -355,6 +374,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49130" name="Summon Scroll: Byo" type="EtcItem">
 		<!-- Double-click the item to summon Piero. Summoned Piero names a random number from 1 to 6. If your number is bigger than Piero's, you can receive the Adena. -->
@@ -365,6 +385,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49131" name="Magic Number Cube" type="EtcItem">
 		<!-- A Magic Number Cube that will allow you to participate in the gift giveaway. Use it on Captive Tulio, which is summoned at 9 AM and 9 PM in the Elven Village and Dark Elf Village to participate in the gift giveaway. -->
@@ -375,6 +396,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49132" name="Membership Card" additionalName="11th Sale" type="EtcItem">
 		<!-- Membership Card given to VIP members of the 11th Sale. When in inventory, you can receive the 11th Anniversary buffs and coins from the 11th NPC. -->
@@ -384,6 +406,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49133" name="Venetian Fleece - Low Level" additionalName="15-day" type="EtcItem">
 		<!-- A 15-day item. When in inventory, your XP and SP gain is increased by 22%. Can be used only by characters whose level is less than 40. This item will be removed after the event is over. -->
@@ -471,6 +494,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49133" min="1" max="1" chance="100" /> <!-- Venetian Fleece - Low Level - 15-day -->
 		</capsuled_items>
@@ -488,6 +512,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49136" min="1" max="1" chance="100" /> <!-- Venetian Fleece - High Level - 15-day -->
 		</capsuled_items>
@@ -505,6 +530,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49134" min="1" max="1" chance="100" /> <!-- Dual Candle Sword (15-day) -->
 		</capsuled_items>

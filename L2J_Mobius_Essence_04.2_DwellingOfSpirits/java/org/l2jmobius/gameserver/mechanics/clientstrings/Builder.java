@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * This class serves as a base builder for constructing {@code ClientString} objects.<br>
+ * It provides a structured way to define and assemble various client-side string properties.
  * @author Forsaiken, Zoey76
  */
 public abstract class Builder
@@ -30,6 +32,13 @@ public abstract class Builder
 	
 	public abstract int getIndex();
 	
+	/**
+	 * Creates a new {@code Builder} instance from a raw string.<br>
+	 * This method parses the input text to identify components.<br>
+	 * It handles both plain text and special parameters.
+	 * @param text The raw string to be parsed into builders.
+	 * @return A new {@code Builder} object representing the parsed content.
+	 */
 	public static Builder newBuilder(String text)
 	{
 		final List<Builder> builders = new ArrayList<>();

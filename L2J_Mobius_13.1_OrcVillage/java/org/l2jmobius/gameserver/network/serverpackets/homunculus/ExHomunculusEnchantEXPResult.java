@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an enhanced homunculus enchantment.<br>
+ * It contains information regarding the experience gained or lost during the process.
  * @author NviX
  */
 public class ExHomunculusEnchantEXPResult extends ServerPacket
@@ -34,6 +36,12 @@ public class ExHomunculusEnchantEXPResult extends ServerPacket
 	private final boolean _success;
 	private final boolean _newLevel;
 	
+	/**
+	 * Creates a result packet for an ex-homunculus enchantment.<br>
+	 * This constructor initializes the success status and level change state.
+	 * @param success Indicates if the enchantment was successful.
+	 * @param newLevel Indicates if the homunculus reached a new level.
+	 */
 	public ExHomunculusEnchantEXPResult(boolean success, boolean newLevel)
 	{
 		_success = success;

@@ -23,24 +23,34 @@ package org.l2jmobius.gameserver.ai;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This class manages AI of Playable.<br>
- * PlayableAI :
- * <li>SummonAI</li>
- * <li>PlayerAI</li>
+ * This class manages the artificial intelligence for {@code Playable} entities.<br>
+ * It serves as a base for specific behaviors such as {@code SummonAI} and {@code PlayerAI}.
  * @author JIV, Mobius
  */
 public abstract class PlayableAI extends CreatureAI
 {
+	/**
+	 * Initializes a new instance of {@code PlayableAI}.<br>
+	 * This constructor links the AI to a specific {@code Playable} entity.
+	 * @param playable The {@code Playable} object that this AI will control.
+	 */
 	protected PlayableAI(Playable playable)
 	{
 		super(playable);
 	}
 	
+	/**
+	 * Sets the target for an attack action.<br>
+	 * This method validates if the {@code target} is a valid objective based on level, reputation, and protection buffs.<br>
+	 * If the target is invalid, it sends an error message to the player.
+	 * @param target The {@code WorldObject} to be attacked.
+	 */
 	@Override
 	public void setIntentionAttack(WorldObject target)
 	{
@@ -48,77 +58,86 @@ public abstract class PlayableAI extends CreatureAI
 		{
 			final Player player = _actor.asPlayer();
 			final Player targetPlayer = target.asPlayer();
-			if ((player != null) && (targetPlayer != null))
+			final int playerLevel = player.getLevel();
+			final int targetPlayerLevel = targetPlayer.getLevel();
+			
+			if (targetPlayer.isProtectionBlessingAffected() && ((playerLevel - targetPlayerLevel) >= 10) && (player.getKarma() > 0) && !(target.isInsideZone(ZoneId.PVP)))
 			{
-				if (targetPlayer.isProtectionBlessingAffected() && ((player.getLevel() - targetPlayer.getLevel()) >= 10) && (player.getKarma() > 0) && !(target.isInsideZone(ZoneId.PVP)))
-				{
-					// If attacker have karma and have level >= 10 than his target and target have Newbie Protection Buff.
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
-				
-				if (player.isProtectionBlessingAffected() && ((targetPlayer.getLevel() - player.getLevel()) >= 10) && (targetPlayer.getKarma() > 0) && !(target.isInsideZone(ZoneId.PVP)))
-				{
-					// If target have karma and have level >= 10 than his target and actor have Newbie Protection Buff.
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
-				
-				if (targetPlayer.isCursedWeaponEquipped() && (player.getLevel() <= 20))
-				{
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
-				
-				if (player.isCursedWeaponEquipped() && (targetPlayer.getLevel() <= 20))
-				{
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
+				// If attacker have karma and have level >= 10 than his target and target have Newbie Protection Buff.
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
+			}
+			
+			if (player.isProtectionBlessingAffected() && ((targetPlayerLevel - playerLevel) >= 10) && (targetPlayer.getKarma() > 0) && !(target.isInsideZone(ZoneId.PVP)))
+			{
+				// If target have karma and have level >= 10 than his target and actor have Newbie Protection Buff.
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
+			}
+			
+			if (targetPlayer.isCursedWeaponEquipped() && (playerLevel <= 20))
+			{
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
+			}
+			
+			if (player.isCursedWeaponEquipped() && (targetPlayerLevel <= 20))
+			{
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
 			}
 		}
 		
 		super.setIntentionAttack(target);
 	}
 	
+	/**
+	 * Sets the current casting intention for the actor.<br>
+	 * This method validates if the target is valid based on level and protection rules.<br>
+	 * It prevents certain actions against players with Newbie Protection or specific weapon restrictions.
+	 * @param skill The {@code Skill} to be cast.
+	 * @param target The {@code WorldObject} being targeted.
+	 * @param item The {@code Item} used for the cast, if any.
+	 * @param forceUse Set to {@code true} to force the use of the skill.
+	 * @param dontMove Set to {@code true} to prevent movement during the cast.
+	 */
 	@Override
-	public void setIntentionCast(Skill skill, WorldObject target)
+	public void setIntentionCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove)
 	{
-		if ((target != null) && (target.isPlayable()) && (skill != null) && skill.hasNegativeEffect())
+		if ((target != null) && (target.isPlayable()) && skill.hasNegativeEffect())
 		{
 			final Player player = _actor.asPlayer();
 			final Player targetPlayer = target.asPlayer();
-			if ((player != null) && (targetPlayer != null))
+			final int playerLevel = player.getLevel();
+			final int targetPlayerLevel = targetPlayer.getLevel();
+			if (targetPlayer.isProtectionBlessingAffected() && ((playerLevel - targetPlayerLevel) >= 10) && (player.getKarma() > 0) && !target.isInsideZone(ZoneId.PVP))
 			{
-				if (targetPlayer.isProtectionBlessingAffected() && ((player.getLevel() - targetPlayer.getLevel()) >= 10) && (player.getKarma() > 0) && !target.isInsideZone(ZoneId.PVP))
-				{
-					// If attacker have karma and have level >= 10 than his target and target have Newbie Protection Buff.
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
-				
-				if (player.isProtectionBlessingAffected() && ((targetPlayer.getLevel() - player.getLevel()) >= 10) && (targetPlayer.getKarma() > 0) && !target.isInsideZone(ZoneId.PVP))
-				{
-					// If target have karma and have level >= 10 than his target and actor have Newbie Protection Buff.
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
-				
-				if (targetPlayer.isCursedWeaponEquipped() && ((player.getLevel() <= 20) || (targetPlayer.getLevel() <= 20)))
-				{
-					player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
-					clientActionFailed();
-					return;
-				}
+				// If attacker have karma and have level >= 10 than his target and target have Newbie Protection Buff.
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
+			}
+			
+			if (player.isProtectionBlessingAffected() && ((targetPlayerLevel - playerLevel) >= 10) && (targetPlayer.getKarma() > 0) && !target.isInsideZone(ZoneId.PVP))
+			{
+				// If target have karma and have level >= 10 than his target and actor have Newbie Protection Buff.
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
+			}
+			
+			if (targetPlayer.isCursedWeaponEquipped() && ((playerLevel <= 20) || (targetPlayerLevel <= 20)))
+			{
+				player.sendPacket(SystemMessageId.THAT_IS_AN_INCORRECT_TARGET);
+				clientActionFailed();
+				return;
 			}
 		}
 		
-		super.setIntentionCast(skill, target);
+		super.setIntentionCast(skill, target, item, forceUse, dontMove);
 	}
 }

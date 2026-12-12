@@ -26,18 +26,31 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the behavior for a broken ballista object within the Ventus Temple instance.<br>
+ * It handles specific interactions and logic triggered by players when they encounter this entity.
  * @author Index
  */
 public class BrokenBallista extends Script
 {
 	private static final int BROKEN_BALLISTA_NPC_ID = 18675;
 	
+	/**
+	 * This is a private constructor for the {@code BrokenBallista} class.<br>
+	 * It initializes the required spawn and talk IDs.<br>
+	 * This method should not be called directly from outside this class.
+	 */
 	private BrokenBallista()
 	{
 		addSpawnId(BROKEN_BALLISTA_NPC_ID);
 		addFirstTalkId(BROKEN_BALLISTA_NPC_ID);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is in the correct instance zone.<br>
+	 * If the zone status is set to shoot, it enables a random animation for the NPC.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -53,6 +66,14 @@ public class BrokenBallista extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the current instance is in the correct state.<br>
+	 * It transitions the instance status and updates targetable states if conditions are met.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return The result of the {@code super.onFirstTalk(npc, player)} call.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -77,6 +98,11 @@ public class BrokenBallista extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code BrokenBallista} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BrokenBallista();

@@ -26,7 +26,8 @@ import java.util.Set;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the development related configurations.
+ * This class loads all development-related configurations.<br>
+ * It provides settings used specifically for the development environment of the server.
  * @author Mobius
  */
 public class DevelopmentConfig
@@ -47,6 +48,11 @@ public class DevelopmentConfig
 	public static boolean DEBUG_UNKNOWN_PACKETS;
 	public static Set<String> EXCLUDED_DEBUG_PACKETS;
 	
+	/**
+	 * Loads the development configuration settings from a file.<br>
+	 * This method populates all static fields in {@code DevelopmentConfig}.<br>
+	 * It reads values from the default configuration path.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(DEVELOPMENT_CONFIG_FILE);

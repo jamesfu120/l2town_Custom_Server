@@ -244,7 +244,7 @@
 		<operateType>A2</operateType>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
-	<skill id="18017" toLevel="1" name="Fortune Pocket Lv. 1">
+	<skill id="18017" toLevel="2" name="Fortune Pocket Lv. 1">
 		<!-- Use to obtain 400,000 XP. Can combine 2 Lv. 1 pouches. Below Lv. 85 only. -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -253,17 +253,23 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>39629</itemConsumeId> <!-- Fortune Pocket - Stage 1 -->
+		<itemConsumeId>
+			<value level="1">39629</value>
+			<value level="2">45650</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="GiveXp">
-				<xp>400000</xp>
+				<xp>
+					<value level="1">40</value>
+					<value level="2">400000</value>
+				</xp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="18018" toLevel="1" name="Fortune Pocket Lv. 2">
+	<skill id="18018" toLevel="2" name="Fortune Pocket Lv. 2">
 		<!-- Use to obtain 1,600,000 XP. Can combine 2 Lv. 2 pouches. Below Lv. 85 only. -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -272,13 +278,19 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>39630</itemConsumeId> <!-- Fortune Pocket - Stage 2 -->
+		<itemConsumeId>
+			<value level="1">39630</value>
+			<value level="2">45651</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="GiveXp">
-				<xp>1600000</xp>
+				<xp>
+					<value level="1">160</value>
+					<value level="2">1600000</value>
+				</xp>
 			</effect>
 		</effects>
 	</skill>
@@ -291,7 +303,7 @@
 		<hitCancelTime>0</hitCancelTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>39631</itemConsumeId> <!-- Fortune Pocket - Stage 3 -->
+		<itemConsumeId>45652</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>5000</reuseDelay>
@@ -360,7 +372,7 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>80000</sp>
+				<sp>8</sp>
 			</effect>
 		</effects>
 	</skill>

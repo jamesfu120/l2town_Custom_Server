@@ -32,13 +32,9 @@ import java.util.logging.Logger;
 import org.l2jmobius.loginserver.config.LoginConfig;
 
 /**
- * Listens for incoming login connections and applies basic IP based flood protection.<br>
- * Maintains per address connection state and delegates accepted sockets to subclasses.
- * <ul>
- * <li>Binds a server socket on a configured address and port.</li>
- * <li>Tracks connection count and timestamps per remote IP.</li>
- * <li>Uses {@link LoginConfig} limits to mitigate abusive connection patterns.</li>
- * </ul>
+ * Listens for incoming login connections and applies basic IP-based flood protection.<br>
+ * This class maintains connection states per address and delegates accepted sockets to subclasses.<br>
+ * It uses limits from {@code LoginConfig} to mitigate abusive connection patterns.
  * @author BazookaRpm
  */
 public abstract class FloodProtectorListener extends Thread
@@ -55,10 +51,12 @@ public abstract class FloodProtectorListener extends Thread
 	private final ServerSocket _serverSocket;
 	
 	/**
-	 * Creates a new flood protector listener bound to the given IP and port.
-	 * @param listenIp The IP address to bind, or "*" to listen on all interfaces.
-	 * @param port The TCP port to listen on.
-	 * @throws IOException If the socket cannot be created or bound.
+	 * Initializes a new {@code FloodProtectorListener} instance.<br>
+	 * This constructor binds the server to a specific network address and port.<br>
+	 * It sets up the underlying {@code ServerSocket} for incoming connections.
+	 * @param listenIp The IP address to bind to, or use {@code "*"} to listen on all interfaces.
+	 * @param port The port number to open for listening.
+	 * @throws IOException If an error occurs while creating the server socket.
 	 */
 	public FloodProtectorListener(String listenIp, int port) throws IOException
 	{
@@ -74,9 +72,6 @@ public abstract class FloodProtectorListener extends Thread
 		}
 	}
 	
-	/**
-	 * Accepts incoming connections and applies flood protection rules.
-	 */
 	@Override
 	public void run()
 	{
@@ -97,9 +92,10 @@ public abstract class FloodProtectorListener extends Thread
 					{
 						foreignConnection.connectionNumber += 1;
 						
-						if (((foreignConnection.connectionNumber > LoginConfig.FAST_CONNECTION_LIMIT) && ((System.currentTimeMillis() - foreignConnection.lastConnection) < LoginConfig.NORMAL_CONNECTION_TIME)) || ((System.currentTimeMillis() - foreignConnection.lastConnection) < LoginConfig.FAST_CONNECTION_TIME) || (foreignConnection.connectionNumber > LoginConfig.MAX_CONNECTION_PER_IP))
+						final long currentTime = System.currentTimeMillis();
+						if (((foreignConnection.connectionNumber > LoginConfig.FAST_CONNECTION_LIMIT) && ((currentTime - foreignConnection.lastConnection) < LoginConfig.NORMAL_CONNECTION_TIME)) || ((currentTime - foreignConnection.lastConnection) < LoginConfig.FAST_CONNECTION_TIME) || (foreignConnection.connectionNumber > LoginConfig.MAX_CONNECTION_PER_IP))
 						{
-							foreignConnection.lastConnection = System.currentTimeMillis();
+							foreignConnection.lastConnection = currentTime;
 							clientSocket.close();
 							foreignConnection.connectionNumber -= 1;
 							
@@ -119,7 +115,7 @@ public abstract class FloodProtectorListener extends Thread
 							LOGGER.info("Address " + clientAddress + " is no longer considered as flooding.");
 						}
 						
-						foreignConnection.lastConnection = System.currentTimeMillis();
+						foreignConnection.lastConnection = currentTime;
 					}
 					else
 					{
@@ -182,9 +178,11 @@ public abstract class FloodProtectorListener extends Thread
 	public abstract void addClient(Socket socket);
 	
 	/**
-	 * Decrements and optionally removes flood protection entry for the given IP.<br>
-	 * Should be called when the session or socket associated with the given address is closed.
-	 * @param ip The remote IP address.
+	 * Removes or updates the flood protection status for a specific IP address.<br>
+	 * This method checks if {@code LoginConfig.FLOOD_PROTECTION} is enabled first.<br>
+	 * It decrements the connection count for the provided {@code ip}.<br>
+	 * If the count reaches zero, it removes the entry from the internal map.
+	 * @param ip The IP address to update or remove.
 	 */
 	public void removeFloodProtection(String ip)
 	{
@@ -211,7 +209,9 @@ public abstract class FloodProtectorListener extends Thread
 	}
 	
 	/**
-	 * Closes the listening socket.
+	 * Closes the server socket used for listening to connections.<br>
+	 * This method handles any {@code IOException} that occurs during closing.<br>
+	 * It logs a warning if an error happens while shutting down.
 	 */
 	public void close()
 	{

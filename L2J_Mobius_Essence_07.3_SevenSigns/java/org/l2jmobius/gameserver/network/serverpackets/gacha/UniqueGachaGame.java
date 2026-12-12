@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * Handles the network communication for the {@code UniqueGacha} game system.<br>
+ * This packet is used to synchronize gacha results between the server and the client.
+ */
 public class UniqueGachaGame extends ServerPacket
 {
 	public static final int FAILURE = 0;
@@ -42,6 +46,15 @@ public class UniqueGachaGame extends ServerPacket
 	private final int _currencyCount;
 	private final int _guaranteedReward;
 	
+	/**
+	 * Creates a new {@code UniqueGachaGame} packet.<br>
+	 * This constructor initializes the game results and rewards for a player.<br>
+	 * It also updates the currency count and guaranteed reward steps from the manager.
+	 * @param success The result of the gacha attempt, such as {@code 1} for success or {@code 0} for failure.
+	 * @param player The {@code Player} who performed the action.
+	 * @param rewards A {@code List} of {@code GachaItemHolder} objects to be given as prizes.
+	 * @param rare A boolean indicating if the reward is considered a rare item.
+	 */
 	public UniqueGachaGame(int success, Player player, List<GachaItemHolder> rewards, boolean rare)
 	{
 		_success = success;
@@ -62,8 +75,7 @@ public class UniqueGachaGame extends ServerPacket
 		buffer.writeInt(_currencyCount); // amount // int
 		buffer.writeInt(_guaranteedReward); // guaranty // int
 		
-		// 0 - yellow
-		// 1 - purple
+		// Zero is yellow and one is purple.
 		buffer.writeByte(_rare ? 1 : 0); // rank // char
 		buffer.writeInt(_rewards.size()); // size // int
 		for (GachaItemHolder item : _rewards)

@@ -45,6 +45,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="144000" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70203" name="Refined Romantic Chapeau: Yellow" additionalName="33-day" type="Armor">
 		<!-- Uses 2 hair accessory slots. <Active skills>. 1. Holiday Hat: Resurrects a dead party member, restoring them 100% XP. 1 Spirit Ore is required. Cooldown: 30 min. 2. Holiday Hat's Overwhelming Power: For 60 min., acquired XP/ SP +5%. Cooldown: 60 min. 3. Side Effect: Makes character's head bigger for 10 min. Cooldown: 30 min. -->
@@ -59,6 +60,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="47520" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70204" name="Feather of Blessing" type="EtcItem">
 		<!-- Blessed feather that allows to resurrect right in the place of death. -->
@@ -68,6 +70,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70205" name="Sniper's Mysterious Package (No-grade)" type="EtcItem">
 		<!-- Double-click to obtain 2500 Soulshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -80,6 +83,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70206" name="Mystic's Mysterious Package (No-grade)" type="EtcItem">
 		<!-- Double-click to obtain 500 Blessed Spiritshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -92,6 +96,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70207" name="Sniper's Mysterious Package (D-grade)" type="EtcItem">
 		<!-- Double-click to obtain 2500 Soulshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -104,6 +109,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70208" name="Mystic's Mysterious Package (D-grade)" type="EtcItem">
 		<!-- Double-click to obtain 500 Blessed Spiritshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -116,6 +122,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70209" name="Sniper's Mysterious Package (C-grade)" type="EtcItem">
 		<!-- Double-click to obtain 2500 Soulshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -128,6 +135,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70210" name="Mystic's Mysterious Package (C-grade)" type="EtcItem">
 		<!-- Double-click to obtain 500 Blessed Spiritshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -140,6 +148,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70211" name="Wondrous Cubic" additionalName="General" type="EtcItem">
 		<!-- A cubic which you can use for 30 days, once a day. Open it to obtain various items. -->
@@ -149,6 +158,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70212" name="Wondrous Cubic" additionalName="Enhanced" type="EtcItem">
 		<!-- A cubic which you can use for 30 days, once a day. Open it to obtain various items. -->
@@ -158,6 +168,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70213" name="Refined Romantic Gold Chapeau Box" type="EtcItem">
 		<!-- Double-click to obtain Refined Romantic Chapeau: Gold (100-day). -->
@@ -169,6 +180,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70214" name="Refined Romantic Yellow Chapeau Box" type="EtcItem">
 		<!-- Double-click to obtain Refined Romantic Chapeau: Yellow (33-day). -->
@@ -180,6 +192,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70215" name="XP Rune Chest - 100%" type="EtcItem">
 		<!-- Double-click to obtain XP Rune - 100%. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. Can be shared within account through Dimensional Merchant. -->

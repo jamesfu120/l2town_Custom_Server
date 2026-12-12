@@ -22,6 +22,8 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.CubicData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.entity.actor.templates.CubicTemplate;
 import org.l2jmobius.gameserver.entity.cubic.Cubic;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -32,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoCubic;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Cubic effect implementation.
+ * Handles the logic for the {@code SummonCubic} skill effect.<br>
+ * This class manages the spawning and behavior of a {@code Cubic} entity.
  * @author Zoey76
  */
 public class SummonCubic extends AbstractEffect
@@ -42,23 +45,47 @@ public class SummonCubic extends AbstractEffect
 	private final int _cubicId;
 	private final int _cubicLvl;
 	
+	/**
+	 * Creates a new instance of the {@code SummonCubic} effect.<br>
+	 * This constructor initializes the cubic ID and level from the provided data.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public SummonCubic(StatSet params)
 	{
 		_cubicId = params.getInt("cubicId", -1);
 		_cubicLvl = params.getInt("cubicLvl", 0);
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the cubic.<br>
+	 * This value is used to identify which specific cubic was summoned.
+	 * @return The {@code int} ID of the cubic.
+	 */
 	public int getCubicId()
 	{
 		return _cubicId;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of summoning a cubic.<br>
+	 * This method validates the target and handles cubic replacement or removal.<br>
+	 * It creates a new {@code Cubic} for the player if requirements are met.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -74,18 +101,20 @@ public class SummonCubic extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		if (player.inObserverMode())
+		final ObserverMode observerMode = player.getObserverMode();
+		if (observerMode.isActive())
 		{
 			return;
 		}
 		
-		if (player.inObserverMode() || player.isMounted())
+		if (observerMode.isActive() || player.isMounted())
 		{
 			return;
 		}
 		
 		// If cubic is already present, it's replaced.
-		final Cubic cubic = player.getCubicById(_cubicId);
+		final CubicList cubicList = player.getCubicList();
+		final Cubic cubic = cubicList.getById(_cubicId);
 		if (cubic != null)
 		{
 			if (cubic.getTemplate().getLevel() > _cubicLvl)
@@ -103,10 +132,10 @@ public class SummonCubic extends AbstractEffect
 			final double allowedCubicCount = player.getStat().getValue(Stat.MAX_CUBIC, 1);
 			
 			// Extra cubics are removed, one by one, randomly.
-			final int currentCubicCount = player.getCubics().size();
+			final int currentCubicCount = cubicList.size();
 			if (currentCubicCount >= allowedCubicCount)
 			{
-				player.getCubics().values().stream().skip((int) (currentCubicCount * Rnd.nextDouble())).findAny().get().deactivate();
+				cubicList.getCubics().values().stream().skip((int) (currentCubicCount * Rnd.nextDouble())).findAny().get().deactivate();
 			}
 		}
 		
@@ -118,7 +147,7 @@ public class SummonCubic extends AbstractEffect
 		}
 		
 		// Adding a new cubic.
-		player.addCubic(new Cubic(player, effector.asPlayer(), template));
+		cubicList.add(new Cubic(player, effector.asPlayer(), template));
 		player.sendPacket(new ExUserInfoCubic(player));
 		player.broadcastCharInfo();
 	}

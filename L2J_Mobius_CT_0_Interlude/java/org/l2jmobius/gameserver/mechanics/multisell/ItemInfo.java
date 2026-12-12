@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.multisell;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * This class holds the data required for a {@code multisell} operation.<br>
+ * It stores information about specific items involved in the transaction.
  * @author DS
  */
 public class ItemInfo
@@ -26,23 +28,43 @@ public class ItemInfo
 	private final int _enchantLevel;
 	private final int _augmentId;
 	
+	/**
+	 * Creates a new {@code ItemInfo} instance from an existing {@code Item}.<br>
+	 * This constructor extracts the enchantment level and augmentation ID from the provided object.
+	 * @param item The {@code Item} to use for initialization.
+	 */
 	public ItemInfo(Item item)
 	{
 		_enchantLevel = item.getEnchantLevel();
 		_augmentId = item.getAugmentation() != null ? item.getAugmentation().getAugmentationId() : 0;
 	}
 	
+	/**
+	 * Creates a new {@code ItemInfo} instance.<br>
+	 * Sets the enchantment level for the item.
+	 * @param enchantLevel The integer value of the enchantment level.
+	 */
 	public ItemInfo(int enchantLevel)
 	{
 		_enchantLevel = enchantLevel;
 		_augmentId = 0;
 	}
 	
+	/**
+	 * Retrieves the current enchantment level of the item.<br>
+	 * This value is stored in the {@code _enchantLevel} field.
+	 * @return The integer value representing the enchantment level.
+	 */
 	public int getEnchantLevel()
 	{
 		return _enchantLevel;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item augment.<br>
+	 * This value is used to identify which specific augment is applied.
+	 * @return The {@code int} ID of the augment.
+	 */
 	public int getAugmentId()
 	{
 		return _augmentId;

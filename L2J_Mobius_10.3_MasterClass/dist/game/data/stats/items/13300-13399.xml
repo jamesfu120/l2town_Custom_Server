@@ -23,6 +23,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2610" level="1" /> <!-- My Teleport Book Lv. 1 - Event -->
 		</skills>
@@ -39,6 +40,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="13303" name="Pet Necklace: White Weasel - Event" type="EtcItem">
 		<!-- Item that allows you to summon a minion who temporarily casts warrior support magic. -->

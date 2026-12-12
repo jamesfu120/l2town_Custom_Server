@@ -141,6 +141,11 @@ public class Q00403_PathOfTheRogue extends Quest
 			}
 			case "30379-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, BEZIQUES_LETTER, 1);
 				htmltext = event;
@@ -157,7 +162,7 @@ public class Q00403_PathOfTheRogue extends Quest
 			{
 				if (hasQuestItems(player, BEZIQUES_LETTER))
 				{
-					takeItems(player, BEZIQUES_LETTER, 1);
+					takeItems(player, BEZIQUES_LETTER, -1);
 					if (!hasQuestItems(player, NETIS_BOW))
 					{
 						giveItems(player, NETIS_BOW, 1);
@@ -302,7 +307,7 @@ public class Q00403_PathOfTheRogue extends Quest
 					{
 						takeItems(player, NETIS_BOW, 1);
 						takeItems(player, NETIS_DAGGER, 1);
-						takeItems(player, MOST_WANTED_LIST, 1);
+						takeItems(player, MOST_WANTED_LIST, -1);
 						takeItems(player, STOLEN_JEWELRY, 1);
 						takeItems(player, STOLEN_TOMES, 1);
 						takeItems(player, STOLEN_RING, 1);
@@ -332,7 +337,7 @@ public class Q00403_PathOfTheRogue extends Quest
 					}
 					else if (hasQuestItems(player, HORSESHOE_OF_LIGHT))
 					{
-						takeItems(player, HORSESHOE_OF_LIGHT, 1);
+						takeItems(player, HORSESHOE_OF_LIGHT, -1);
 						giveItems(player, MOST_WANTED_LIST, 1);
 						qs.setCond(5, true);
 						htmltext = "30379-08.html";

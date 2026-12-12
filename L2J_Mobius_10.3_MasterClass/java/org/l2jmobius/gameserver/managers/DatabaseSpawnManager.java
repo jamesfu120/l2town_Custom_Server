@@ -46,7 +46,8 @@ import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Database spawn manager.
+ * Manages the loading and handling of NPC spawns from the database.<br>
+ * This class coordinates how {@code Spawn} data is retrieved and processed into the game world.
  * @author godson, UnAfraid
  */
 public class DatabaseSpawnManager
@@ -59,7 +60,8 @@ public class DatabaseSpawnManager
 	protected final Map<Integer, ScheduledFuture<?>> _schedules = new ConcurrentHashMap<>();
 	
 	/**
-	 * Instantiates a new raid npc spawn manager.
+	 * Initializes a new instance of the {@code DatabaseSpawnManager}.<br>
+	 * This constructor automatically calls the {@code load()} method.
 	 */
 	protected DatabaseSpawnManager()
 	{
@@ -67,7 +69,9 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Load.
+	 * Loads all NPC spawn data from the database.<br>
+	 * This method clears existing data and populates the manager with records from the {@code npc_respawns} table.<br>
+	 * It validates templates and initializes respawn schedules for each entry.
 	 */
 	public void load()
 	{
@@ -184,6 +188,12 @@ public class DatabaseSpawnManager
 		}
 	}
 	
+	/**
+	 * Handles the logic for spawning an NPC into the game world.<br>
+	 * It initializes the NPC status and stores its initial stats in the database records.<br>
+	 * This method also removes the pending schedule for the given ID.
+	 * @param npcId The unique identifier of the NPC to spawn.
+	 */
 	private void scheduleSpawn(int npcId)
 	{
 		final Npc npc = _spawns.get(npcId).doSpawn();
@@ -204,13 +214,16 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Update status.
-	 * @param npc the npc
-	 * @param isNpcDead the is npc dead
+	 * Updates the status and respawn data for a specific {@code Npc}.<br>
+	 * If {@code isNpcDead} is {@code true}, it calculates the next respawn time.<br>
+	 * If {@code isNpcDead} is {@code false}, it updates the current health and mana.
+	 * @param npc The {@code Npc} object to update.
+	 * @param isNpcDead A boolean indicating if the NPC has died.
 	 */
 	public void updateStatus(Npc npc, boolean isNpcDead)
 	{
-		final StatSet info = _storedInfo.get(npc.getId());
+		final Integer npcId = npc.getId();
+		final StatSet info = _storedInfo.get(npcId);
 		if (info == null)
 		{
 			return;
@@ -220,7 +233,8 @@ public class DatabaseSpawnManager
 		{
 			npc.setDBStatus(RaidBossStatus.DEAD);
 			
-			final SchedulingPattern respawnPattern = npc.getSpawn().getRespawnPattern();
+			final Spawn spawn = npc.getSpawn();
+			final SchedulingPattern respawnPattern = spawn.getRespawnPattern();
 			final int respawnMinDelay;
 			final int respawnMaxDelay;
 			final int respawnDelay;
@@ -234,8 +248,8 @@ public class DatabaseSpawnManager
 			}
 			else
 			{
-				respawnMinDelay = (int) (npc.getSpawn().getRespawnMinDelay() * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER);
-				respawnMaxDelay = (int) (npc.getSpawn().getRespawnMaxDelay() * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER);
+				respawnMinDelay = (int) (spawn.getRespawnMinDelay() * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER);
+				respawnMaxDelay = (int) (spawn.getRespawnMaxDelay() * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER);
 				respawnDelay = Rnd.get(respawnMinDelay, respawnMaxDelay);
 				respawnTime = System.currentTimeMillis() + respawnDelay;
 			}
@@ -243,10 +257,10 @@ public class DatabaseSpawnManager
 			info.set("currentHP", npc.getMaxHp());
 			info.set("currentMP", npc.getMaxMp());
 			info.set("respawnTime", respawnTime);
-			if ((!_schedules.containsKey(npc.getId()) && ((respawnMinDelay > 0) || (respawnMaxDelay > 0))) || (respawnPattern != null))
+			if ((!_schedules.containsKey(npcId) && ((respawnMinDelay > 0) || (respawnMaxDelay > 0))) || (respawnPattern != null))
 			{
 				LOGGER.info(getClass().getSimpleName() + ": Updated " + npc.getName() + " respawn time to " + TimeUtil.getDateTimeString(respawnTime));
-				_schedules.put(npc.getId(), ThreadPool.schedule(() -> scheduleSpawn(npc.getId()), respawnDelay));
+				_schedules.put(npcId, ThreadPool.schedule(() -> scheduleSpawn(npcId), respawnDelay));
 				updateDb();
 			}
 		}
@@ -259,16 +273,19 @@ public class DatabaseSpawnManager
 			info.set("respawnTime", 0);
 		}
 		
-		_storedInfo.put(npc.getId(), info);
+		_storedInfo.put(npcId, info);
 	}
 	
 	/**
-	 * Adds the new spawn.
-	 * @param spawn the spawn dat
-	 * @param respawnTime the respawn time
-	 * @param currentHP the current hp
-	 * @param currentMP the current mp
-	 * @param storeInDb the store in db
+	 * Adds a new spawn to the manager and handles its initial state.<br>
+	 * It checks if the NPC is already active before proceeding.<br>
+	 * If the respawn time has passed, it spawns the {@code Npc} immediately.<br>
+	 * Otherwise, it schedules the spawn for a future time.
+	 * @param spawn The {@code Spawn} object containing the location and ID data.
+	 * @param respawnTime The timestamp when the NPC should be allowed to spawn.
+	 * @param currentHP The health value to set for the NPC.
+	 * @param currentMP The mana value to set for the NPC.
+	 * @param storeInDb Set to {@code true} to save the spawn data into the database.
 	 */
 	public void addNewSpawn(Spawn spawn, long respawnTime, double currentHP, double currentMP, boolean storeInDb)
 	{
@@ -277,12 +294,12 @@ public class DatabaseSpawnManager
 			return;
 		}
 		
-		if (_spawns.containsKey(spawn.getId()))
+		final int npcId = spawn.getId();
+		if (_spawns.containsKey(npcId))
 		{
 			return;
 		}
 		
-		final int npcId = spawn.getId();
 		final long time = System.currentTimeMillis();
 		SpawnTable.getInstance().addSpawn(spawn);
 		if ((respawnTime == 0) || (time > respawnTime))
@@ -320,7 +337,7 @@ public class DatabaseSpawnManager
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("INSERT INTO npc_respawns (id, x, y, z, heading, respawnTime, currentHp, currentMp) VALUES(?, ?, ?, ?, ?, ?, ?, ?)"))
 			{
-				statement.setInt(1, spawn.getId());
+				statement.setInt(1, npcId);
 				statement.setInt(2, spawn.getX());
 				statement.setInt(3, spawn.getY());
 				statement.setInt(4, spawn.getZ());
@@ -338,6 +355,14 @@ public class DatabaseSpawnManager
 		}
 	}
 	
+	/**
+	 * Adds a new spawn to the manager and creates the corresponding {@code Npc}.<br>
+	 * This method registers the spawn data and initializes its status.<br>
+	 * If {@code storeInDb} is {@code true}, it saves the initial stats to the database.
+	 * @param spawn The {@code Spawn} object containing the location and ID of the new NPC.
+	 * @param storeInDb A boolean indicating whether to save the new NPC data to the database.
+	 * @return The newly created {@code Npc} object, or {@code null} if the provided spawn is {@code null}.
+	 */
 	public Npc addNewSpawn(Spawn spawn, boolean storeInDb)
 	{
 		if (spawn == null)
@@ -363,8 +388,10 @@ public class DatabaseSpawnManager
 		npc.setDBStatus(RaidBossStatus.ALIVE);
 		
 		final StatSet info = new StatSet();
-		info.set("currentHP", npc.getMaxHp());
-		info.set("currentMP", npc.getMaxMp());
+		final int maxHp = npc.getMaxHp();
+		final int maxMp = npc.getMaxMp();
+		info.set("currentHP", maxHp);
+		info.set("currentMP", maxMp);
 		info.set("respawnTime", 0);
 		_npcs.put(npcId, npc);
 		_storedInfo.put(npcId, info);
@@ -376,14 +403,14 @@ public class DatabaseSpawnManager
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("INSERT INTO npc_respawns (id, x, y, z, heading, respawnTime, currentHp, currentMp) VALUES(?, ?, ?, ?, ?, ?, ?, ?)"))
 			{
-				statement.setInt(1, spawn.getId());
+				statement.setInt(1, npcId);
 				statement.setInt(2, spawn.getX());
 				statement.setInt(3, spawn.getY());
 				statement.setInt(4, spawn.getZ());
 				statement.setInt(5, spawn.getHeading());
 				statement.setLong(6, 0);
-				statement.setDouble(7, npc.getMaxHp());
-				statement.setDouble(8, npc.getMaxMp());
+				statement.setDouble(7, maxHp);
+				statement.setDouble(8, maxMp);
 				statement.execute();
 			}
 			catch (Exception e)
@@ -397,9 +424,11 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Delete spawn.
-	 * @param spawn the spawn dat
-	 * @param updateDb the update db
+	 * Removes a specific spawn from the manager and memory.<br>
+	 * This method clears all associated data for the given {@code Spawn}.<br>
+	 * It also cancels any active scheduled tasks for this ID.
+	 * @param spawn The {@code Spawn} object to be removed.
+	 * @param updateDb Set to {@code true} to remove the entry from the database as well.
 	 */
 	public void deleteSpawn(Spawn spawn, boolean updateDb)
 	{
@@ -438,7 +467,9 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Update database.
+	 * Updates the current status of all NPCs in the database.<br>
+	 * This method synchronizes the {@code _storedInfo} and {@code _npcs} maps with the {@code npc_respawns} table.<br>
+	 * It handles updating health, mana, and respawn times for each NPC.
 	 */
 	private void updateDb()
 	{
@@ -472,9 +503,10 @@ public class DatabaseSpawnManager
 				
 				try
 				{
+					final boolean npcDead = npc.isDead();
 					statement.setLong(1, info.getLong("respawnTime"));
-					statement.setDouble(2, npc.isDead() ? npc.getMaxHp() : info.getDouble("currentHP"));
-					statement.setDouble(3, npc.isDead() ? npc.getMaxMp() : info.getDouble("currentMP"));
+					statement.setDouble(2, npcDead ? npc.getMaxHp() : info.getDouble("currentHP"));
+					statement.setDouble(3, npcDead ? npc.getMaxMp() : info.getDouble("currentMP"));
 					statement.setInt(4, npcId);
 					statement.executeUpdate();
 					statement.clearParameters();
@@ -492,8 +524,10 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the all npc status.
-	 * @return the all npc status
+	 * Retrieves the status of all currently loaded NPCs.<br>
+	 * Each entry shows the NPC name followed by its database status.<br>
+	 * Returns a list of strings or "None" if no NPCs exist.
+	 * @return An array of {@code String} containing NPC statuses.
 	 */
 	public String[] getAllNpcsStatus()
 	{
@@ -514,9 +548,11 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the npc status.
-	 * @param npcId the npc id
-	 * @return the raid npc status
+	 * Retrieves the current status of a specific NPC.<br>
+	 * It returns a formatted string containing the name and database status.<br>
+	 * If no NPCs are loaded, it returns a default message.
+	 * @param npcId The unique identifier for the NPC to check.
+	 * @return A {@code String} describing the NPC's current state.
 	 */
 	public String getNpcsStatus(int npcId)
 	{
@@ -537,9 +573,10 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the raid npc status.
-	 * @param npcId the npc id
-	 * @return the raid npc status
+	 * Retrieves the current status of a raid boss based on its unique ID.<br>
+	 * It checks if the NPC is currently active, scheduled to spawn, or undefined.
+	 * @param npcId The unique identifier for the NPC.
+	 * @return The {@code RaidBossStatus} associated with the given {@code npcId}.
 	 */
 	public RaidBossStatus getStatus(int npcId)
 	{
@@ -559,9 +596,10 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the valid template.
-	 * @param npcId the npc id
-	 * @return the valid template
+	 * Retrieves the {@code NpcTemplate} for a specific NPC ID.<br>
+	 * This method fetches data from the global {@code NpcData} instance.
+	 * @param npcId The unique identifier of the NPC to look up.
+	 * @return The {@code NpcTemplate} associated with the provided ID.
 	 */
 	public NpcTemplate getValidTemplate(int npcId)
 	{
@@ -569,8 +607,11 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Notify spawn night npc.
-	 * @param npc the npc
+	 * Notifies the system that a new night NPC has spawned.<br>
+	 * This method initializes the {@code StatSet} for the NPC.<br>
+	 * It sets the status to {@code RaidBossStatus.ALIVE}.<br>
+	 * The NPC is then added to the internal tracking maps.
+	 * @param npc The {@code Npc} instance that was spawned.
 	 */
 	public void notifySpawnNightNpc(Npc npc)
 	{
@@ -580,14 +621,16 @@ public class DatabaseSpawnManager
 		info.set("respawnTime", 0);
 		npc.setDBStatus(RaidBossStatus.ALIVE);
 		
-		_storedInfo.put(npc.getId(), info);
-		_npcs.put(npc.getId(), npc);
+		final int npcId = npc.getId();
+		_storedInfo.put(npcId, info);
+		_npcs.put(npcId, npc);
 	}
 	
 	/**
-	 * Checks if the npc is defined.
-	 * @param npcId the npc id
-	 * @return {@code true} if is defined
+	 * Checks if a specific NPC exists in the spawn map.<br>
+	 * This method verifies if the provided {@code npcId} is currently registered.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return {@code true} if the NPC is defined, {@code false} otherwise.
 	 */
 	public boolean isDefined(int npcId)
 	{
@@ -595,9 +638,10 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets a specific NPC by id.
-	 * @param id The id of the NPC.
-	 * @return the Npc
+	 * Retrieves an {@code Npc} object based on its unique identifier.<br>
+	 * This method looks up the NPC in the internal map.
+	 * @param id The unique ID of the NPC to find.
+	 * @return The {@code Npc} associated with the given ID, or {@code null} if not found.
 	 */
 	public Npc getNpc(int id)
 	{
@@ -605,8 +649,9 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the npcs.
-	 * @return the npcs
+	 * Retrieves all currently active {@code Npc} objects.<br>
+	 * The map uses the unique NPC ID as the key.
+	 * @return A {@code Map} containing all loaded {@code Npc} instances.
 	 */
 	public Map<Integer, Npc> getNpcs()
 	{
@@ -614,8 +659,8 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the spawns.
-	 * @return the spawns
+	 * Retrieves all active spawns from the manager.
+	 * @return A {@code Map} where the key is the NPC ID and the value is the {@code Spawn} object.
 	 */
 	public Map<Integer, Spawn> getSpawns()
 	{
@@ -623,8 +668,9 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the stored info.
-	 * @return the stored info
+	 * Retrieves the map of stored information.<br>
+	 * This map contains {@code StatSet} objects indexed by their unique IDs.
+	 * @return a {@code Map<Integer, StatSet>} containing all stored data.
 	 */
 	public Map<Integer, StatSet> getStoredInfo()
 	{
@@ -632,7 +678,9 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Saves and clears the raid npces status, including all schedules.
+	 * Performs a full cleanup of the manager's internal data.<br>
+	 * This method updates the database and clears all active maps.<br>
+	 * It also cancels all pending scheduled tasks.
 	 */
 	public void cleanUp()
 	{
@@ -652,8 +700,9 @@ public class DatabaseSpawnManager
 	}
 	
 	/**
-	 * Gets the single instance of DatabaseSpawnManager.
-	 * @return single instance of DatabaseSpawnManager
+	 * Retrieves the singleton instance of the {@code DatabaseSpawnManager}.<br>
+	 * This ensures that only one manager handles database spawns throughout the application.
+	 * @return The active {@code DatabaseSpawnManager} instance.
 	 */
 	public static DatabaseSpawnManager getInstance()
 	{

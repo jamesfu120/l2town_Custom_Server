@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00232_TestOfTheLord;
 
@@ -30,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The Lord (232)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00232_TestOfTheLord extends Quest
 {
@@ -156,12 +160,12 @@ public class Q00232_TestOfTheLord extends Quest
 			{
 				if (hasQuestItems(player, HUGE_ORC_FANG))
 				{
-					takeItems(player, ORDEAL_NECKLACE, 1);
-					takeItems(player, HUGE_ORC_FANG, 1);
-					takeItems(player, SWORD_INTO_SKULL, 1);
-					takeItems(player, AXE_OF_CEREMONY, 1);
-					takeItems(player, HANDIWORK_SPIDER_BROOCH, 1);
-					takeItems(player, MONSTER_EYE_WOODCARVING, 1);
+					takeItems(player, ORDEAL_NECKLACE, -1);
+					takeItems(player, HUGE_ORC_FANG, -1);
+					takeItems(player, SWORD_INTO_SKULL, -1);
+					takeItems(player, AXE_OF_CEREMONY, -1);
+					takeItems(player, HANDIWORK_SPIDER_BROOCH, -1);
+					takeItems(player, MONSTER_EYE_WOODCARVING, -1);
 					giveItems(player, BEAR_FANG_NECKLACE, 1);
 					qs.setCond(3, true);
 					htmltext = event;
@@ -212,7 +216,7 @@ public class Q00232_TestOfTheLord extends Quest
 			{
 				if (hasQuestItems(player, BEAR_FANG_NECKLACE))
 				{
-					takeItems(player, BEAR_FANG_NECKLACE, 1);
+					takeItems(player, BEAR_FANG_NECKLACE, -1);
 					giveItems(player, MARTANKUS_CHARM, 1);
 					qs.setCond(4, true);
 					htmltext = event;
@@ -405,7 +409,7 @@ public class Q00232_TestOfTheLord extends Quest
 					{
 						giveAdena(player, 161806, true);
 						giveItems(player, MARK_OF_LORD, 1);
-						addExpAndSp(player, 894888, 61408);
+						addExpAndSp(player, 447444, 30704);
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
 						htmltext = "30565-11.html";
@@ -416,7 +420,7 @@ public class Q00232_TestOfTheLord extends Quest
 				{
 					if (hasQuestItems(player, ORDEAL_NECKLACE, HATOS_CHARM, SUMARIS_LETTER) && !hasAtLeastOneQuestItem(player, SWORD_INTO_SKULL, URUTU_BLADE))
 					{
-						takeItems(player, SUMARIS_LETTER, 1);
+						takeItems(player, SUMARIS_LETTER, -1);
 						giveItems(player, URUTU_BLADE, 1);
 						htmltext = "30510-01.html";
 					}
@@ -445,7 +449,7 @@ public class Q00232_TestOfTheLord extends Quest
 						}
 						else
 						{
-							takeItems(player, MANAKIAS_ORDERS, 1);
+							takeItems(player, MANAKIAS_ORDERS, -1);
 							takeItems(player, BREKA_ORC_FANG, -1);
 							giveItems(player, MANAKIAS_AMULET, 1);
 							htmltext = "30515-03.html";
@@ -517,8 +521,8 @@ public class Q00232_TestOfTheLord extends Quest
 					}
 					else if (hasQuestItems(player, ORDEAL_NECKLACE, VARKEES_CHARM, MANAKIAS_AMULET) && !hasQuestItems(player, HUGE_ORC_FANG))
 					{
-						takeItems(player, VARKEES_CHARM, 1);
-						takeItems(player, MANAKIAS_AMULET, 1);
+						takeItems(player, VARKEES_CHARM, -1);
+						takeItems(player, MANAKIAS_AMULET, -1);
 						giveItems(player, HUGE_ORC_FANG, 1);
 						if (hasQuestItems(player, AXE_OF_CEREMONY, SWORD_INTO_SKULL, HANDIWORK_SPIDER_BROOCH, MONSTER_EYE_WOODCARVING))
 						{
@@ -548,8 +552,8 @@ public class Q00232_TestOfTheLord extends Quest
 						else
 						{
 							takeItems(player, BONE_ARROW, 1000);
-							takeItems(player, TANTUS_CHARM, 1);
-							takeItems(player, NERUGA_AXE_BLADE, 1);
+							takeItems(player, TANTUS_CHARM, -1);
+							takeItems(player, NERUGA_AXE_BLADE, -1);
 							giveItems(player, AXE_OF_CEREMONY, 1);
 							if (hasQuestItems(player, HUGE_ORC_FANG, SWORD_INTO_SKULL, HANDIWORK_SPIDER_BROOCH, MONSTER_EYE_WOODCARVING))
 							{
@@ -575,8 +579,8 @@ public class Q00232_TestOfTheLord extends Quest
 					{
 						if (hasQuestItems(player, URUTU_BLADE) && (getQuestItemsCount(player, TIMAK_ORC_SKULL) >= 10))
 						{
-							takeItems(player, HATOS_CHARM, 1);
-							takeItems(player, URUTU_BLADE, 1);
+							takeItems(player, HATOS_CHARM, -1);
+							takeItems(player, URUTU_BLADE, -1);
 							takeItems(player, TIMAK_ORC_SKULL, -1);
 							giveItems(player, SWORD_INTO_SKULL, 1);
 							if (hasQuestItems(player, HUGE_ORC_FANG, AXE_OF_CEREMONY, HANDIWORK_SPIDER_BROOCH, MONSTER_EYE_WOODCARVING))
@@ -607,7 +611,7 @@ public class Q00232_TestOfTheLord extends Quest
 					{
 						if ((getQuestItemsCount(player, MARSH_SPIDER_FEELER) >= 10) && (getQuestItemsCount(player, MARSH_SPIDER_FEET) >= 10))
 						{
-							takeItems(player, TAKUNA_CHARM, 1);
+							takeItems(player, TAKUNA_CHARM, -1);
 							takeItems(player, MARSH_SPIDER_FEELER, -1);
 							takeItems(player, MARSH_SPIDER_FEET, -1);
 							giveItems(player, HANDIWORK_SPIDER_BROOCH, 1);
@@ -643,7 +647,7 @@ public class Q00232_TestOfTheLord extends Quest
 						}
 						else
 						{
-							takeItems(player, CHIANTA_CHARM, 1);
+							takeItems(player, CHIANTA_CHARM, -1);
 							takeItems(player, ENCHANTED_MONSTER_CORNEA, -1);
 							giveItems(player, MONSTER_EYE_WOODCARVING, 1);
 							if (hasQuestItems(player, HUGE_ORC_FANG, AXE_OF_CEREMONY, SWORD_INTO_SKULL, HANDIWORK_SPIDER_BROOCH))
@@ -681,9 +685,9 @@ public class Q00232_TestOfTheLord extends Quest
 					}
 					else if (hasQuestItems(player, MARTANKUS_CHARM, RAGNA_CHIEF_NOTICE, RAGNA_ORC_HEAD))
 					{
-						takeItems(player, MARTANKUS_CHARM, 1);
-						takeItems(player, RAGNA_ORC_HEAD, 1);
-						takeItems(player, RAGNA_CHIEF_NOTICE, 1);
+						takeItems(player, MARTANKUS_CHARM, -1);
+						takeItems(player, RAGNA_ORC_HEAD, -1);
+						takeItems(player, RAGNA_CHIEF_NOTICE, -1);
 						giveItems(player, IMMORTAL_FLAME, 1);
 						qs.setCond(6, true);
 						htmltext = "30649-06.html";

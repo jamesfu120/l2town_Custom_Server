@@ -35,6 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritEvolution;
 
 /**
+ * Handles the client request to evolve an {@code ElementalSpirit}.<br>
+ * This packet processes the evolution logic for a player's spirit.<br>
+ * It validates requirements and updates the player's spirit data accordingly.
  * @author JoeAlisson
  */
 public class ExElementalSpiritEvolution extends ClientPacket
@@ -76,6 +79,13 @@ public class ExElementalSpiritEvolution extends ClientPacket
 		player.sendPacket(new ElementalSpiritEvolution(player, _type, canEvolve));
 	}
 	
+	/**
+	 * Verifies if the player can evolve a specific spirit.<br>
+	 * This method checks for store mode, battle status, and required materials.
+	 * @param player The {@code Player} attempting the evolution.
+	 * @param spirit The {@code ElementalSpirit} to be evolved.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	private boolean checkConditions(Player player, ElementalSpirit spirit)
 	{
 		if (player.isInStoreMode())
@@ -105,6 +115,14 @@ public class ExElementalSpiritEvolution extends ClientPacket
 		return true;
 	}
 	
+	/**
+	 * Checks if the {@code Player} has enough items to evolve an {@code ElementalSpirit}.<br>
+	 * It blocks the inventory during the check to prevent concurrent modifications.<br>
+	 * If all required items are present, it destroys them from the player's inventory.
+	 * @param player The {@code Player} who is attempting the evolution.
+	 * @param spirit The {@code ElementalSpirit} being evolved.
+	 * @return {@code true} if the items were successfully consumed, or {@code false} otherwise.
+	 */
 	private boolean consumeEvolveItems(Player player, ElementalSpirit spirit)
 	{
 		final PlayerInventory inventory = player.getInventory();

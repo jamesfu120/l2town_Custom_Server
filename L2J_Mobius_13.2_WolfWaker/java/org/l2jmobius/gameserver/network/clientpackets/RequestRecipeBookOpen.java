@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeBookItemList;
 
+/**
+ * This packet is sent by the client to request opening the recipe book.<br>
+ * It triggers the server to provide the player with available crafting recipes.
+ */
 public class RequestRecipeBookOpen extends ClientPacket
 {
 	private boolean _isDwarvenCraft;

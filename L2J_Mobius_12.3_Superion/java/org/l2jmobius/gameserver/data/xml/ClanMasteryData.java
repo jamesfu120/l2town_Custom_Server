@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of clan mastery data from XML files.<br>
+ * It populates {@code ClanMasteryHolder} objects with skill requirements and rewards.
  * @author Mobius
  */
 public class ClanMasteryData implements IXmlReader
@@ -42,11 +44,20 @@ public class ClanMasteryData implements IXmlReader
 	
 	private final Map<Integer, ClanMasteryHolder> _clanMasteryData = new HashMap<>();
 	
+	/**
+	 * This is the default constructor for {@code ClanMasteryData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
+	 */
 	protected ClanMasteryData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the clan mastery data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of loaded entries to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -55,6 +66,13 @@ public class ClanMasteryData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _clanMasteryData.size() + " clan masteries.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the clan mastery data.<br>
+	 * This method reads XML nodes and creates new {@code ClanMasteryHolder} objects.<br>
+	 * It validates that all required skills exist before adding them to the internal map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -118,16 +136,32 @@ public class ClanMasteryData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves all loaded clan masteries.<br>
+	 * This method returns the collection of {@code ClanMasteryHolder} objects.
+	 * @return A {@code Collection} containing all {@code ClanMasteryHolder} instances.
+	 */
 	public Collection<ClanMasteryHolder> getMasteries()
 	{
 		return _clanMasteryData.values();
 	}
 	
+	/**
+	 * Retrieves a specific clan mastery based on its unique identifier.<br>
+	 * This method looks up the data in the internal map.
+	 * @param id The unique ID of the clan mastery to retrieve.
+	 * @return The {@code ClanMasteryHolder} associated with the given {@code id}, or {@code null} if not found.
+	 */
 	public ClanMasteryHolder getClanMastery(int id)
 	{
 		return _clanMasteryData.get(id);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code ClanMasteryData}.<br>
+	 * Use this method to retrieve the global data holder.
+	 * @return The single instance of {@code ClanMasteryData}.
+	 */
 	public static ClanMasteryData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.fishing;
 
+/**
+ * Defines the different ways a fishing action can conclude.<br>
+ * This enum is used to determine how the server handles the end of a fishing attempt.
+ */
 public enum FishingEndType
 {
 	PLAYER_STOP,

@@ -12,6 +12,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="736" min="1" max="1" chance="100" /> <!-- Scroll of Escape -->
 			<item id="29651" min="3" max="3" chance="100" /> <!-- Healing Potion - Event -->
@@ -30,6 +31,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="737" min="1" max="1" chance="100" /> <!-- Scroll of Resurrection -->
 			<item id="29651" min="3" max="3" chance="100" /> <!-- Healing Potion - Event -->
@@ -48,6 +50,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="736" min="1" max="1" chance="100" /> <!-- Scroll of Escape -->
 			<item id="737" min="1" max="1" chance="100" /> <!-- Scroll of Resurrection -->
@@ -67,6 +70,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="736" min="1" max="1" chance="100" /> <!-- Scroll of Escape -->
 			<item id="737" min="1" max="1" chance="100" /> <!-- Scroll of Resurrection -->
@@ -86,6 +90,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1538" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Escape -->
 			<item id="29652" min="3" max="3" chance="100" /> <!-- Major Healing Potion - Event -->
@@ -104,6 +109,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3936" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Resurrection -->
 			<item id="29652" min="3" max="3" chance="100" /> <!-- Major Healing Potion - Event -->
@@ -122,6 +128,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1538" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Escape -->
 			<item id="3936" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Resurrection -->
@@ -142,6 +149,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="1" /> <!-- XP/SP Scroll -->
 		</skills>
@@ -157,6 +165,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="3" /> <!-- XP/SP Scroll - Medium -->
 		</skills>
@@ -172,6 +181,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="4" /> <!-- XP/SP Scroll - High -->
 		</skills>
@@ -189,6 +199,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55003" level="1" /> <!-- 1st Class Buff Scroll -->
 		</skills>
@@ -206,6 +217,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55004" level="2" /> <!-- 2nd Class Buff Scroll -->
 		</skills>
@@ -218,6 +230,7 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29014" name="Scroll: Dance of Fire" type="EtcItem">
 		<!-- Grants the effect of the Dance of Fire. For 10 min. P. Critical Damage +35%. Does not stack with the Dance of Fire. -->
@@ -230,6 +243,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55700" level="1" /> <!-- Scroll: Dance of Fire -->
 		</skills>
@@ -242,6 +256,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29016" name="Scroll: Enchant Armor (D-grade)" type="EtcItem">
 		<!-- P. Def. +1 for D-grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. -->
@@ -251,6 +269,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29017" name="Scroll: Enchant Weapon (C-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. +4 for C-grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. P. Atk. +5 for two-handed swords, two-handed blunts, dual swords, and two-handed fist weapons. P. Atk. +8 for bows. M. Atk. +3 for all weapons. Starting at +4, P. Atk./ M. Atk. bonus is doubled. -->
@@ -260,6 +282,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29018" name="Scroll: Enchant Armor (C-grade)" type="EtcItem">
 		<!-- P. Def. +1 for C-grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. -->
@@ -269,6 +295,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29019" name="Blessed Scroll: Enchant Weapon (D-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. +4 for D-grade one-handed swords, one-handed blunts, daggers and spears. P. Atk. +5 for two-handed swords, two-handed blunts, dual swords, and two-handed fist weapons. P. Atk. +8 for bows. M. Atk. +3 for all weapons. Starting from +4 and above, Atk./ M. Atk. bonus is doubled. If enchanting fails, the item will not be crystallized but the enchant value will be reset to 0. -->
@@ -278,6 +308,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="BLESS_ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29020" name="Blessed Scroll: Enchant Armor (D-grade)" type="EtcItem">
 		<!-- P. Def. +1 for D-grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. HP gradually increases with each enchant level starting from +4. If enchanting fails, the item will not be crystallized but the enchant value will be reset to 0. -->
@@ -287,6 +321,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29021" name="Blessed Scroll: Enchant Weapon (C-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. +4 for C-grade one-handed swords, one-handed blunts, daggers and spears. P. Atk. +5 for two-handed swords, two-handed blunts, dual swords, and two-handed fist weapons. P. Atk. +8 for bows. M. Atk. +3 for all weapons. Starting from +4 and above, Atk./ M. Atk. bonus is doubled. If enchanting fails, the item will not be crystallized but the enchant value will be reset to 0. -->
@@ -296,6 +334,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="BLESS_ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29022" name="Blessed Scroll: Enchant Armor (C-grade)" type="EtcItem">
 		<!-- P. Def. +1 for C-grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. HP gradually increases with each enchant level starting from +4. If enchanting fails, the item will not be crystallized but the enchant value will be reset to 0. -->
@@ -305,6 +347,10 @@
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29023" name="Mysterious No-grade Soulshot" type="EtcItem">
 		<!-- Increases weapon's physical power. Used with No-grade weapons. Take it to the Dimensional Merchant to exchange for a new Soulshot. -->
@@ -315,6 +361,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9293" level="1" /> <!-- Mysterious Soulshot (No-grade) -->
 		</skills>
@@ -328,6 +375,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="BlessedSpiritShot" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9300" level="1" /> <!-- Blessed Spiritshot (No-grade) -->
 		</skills>
@@ -342,6 +390,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9294" level="1" /> <!-- Mysterious Soulshot (D-grade) -->
 		</skills>
@@ -356,6 +405,7 @@
 		<set name="handler" val="BlessedSpiritShot" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9301" level="1" /> <!-- Mysterious Blessed Spiritshot (D-grade) -->
 		</skills>
@@ -370,6 +420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9295" level="1" /> <!-- Mysterious Soulshot (C-grade) -->
 		</skills>
@@ -384,6 +435,7 @@
 		<set name="handler" val="BlessedSpiritShot" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9302" level="1" /> <!-- Mysterious Blessed Spiritshot (C-grade) -->
 		</skills>
@@ -396,6 +448,7 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29030" name="Blessed Scroll of Resurrection" type="EtcItem">
 		<!-- Magic scroll that resurrects a dead character and restores his or her XP completely. -->
@@ -405,6 +458,7 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29031" name="Quick Healing Potion" type="EtcItem">
 		<!-- Magic potion that instantly restores HP. Instant effect with no cooldown. Cannot be used when HP is full. -->
@@ -416,6 +470,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55015" level="1" /> <!-- Quick Healing Potion -->
 		</skills>
@@ -433,6 +488,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55016" level="1" /> <!-- Major Quick Healing Potion -->
 		</skills>
@@ -449,6 +505,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29034" name="Adventurer Hat - Event" type="Armor">
 		<!-- 2nd month Hair Accessory. -->
@@ -462,6 +519,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29035" name="Adventurer Hat - Event" type="Armor">
 		<!-- 3rd month Hair Accessory. -->
@@ -475,6 +533,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29036" name="Refined Romantic Chapeau: Red" type="Armor">
 		<!-- Uses 2 hair accessory slots. -->
@@ -488,6 +547,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29037" name="Refined Angel Ring" type="Armor">
 		<!-- Refined angel's ring. Occupies 2 hair accessory slots. -->
@@ -501,6 +561,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29038" name="Refined Wizard Hat" type="Armor">
 		<!-- Refined wizard's hat. Occupies 2 hair accessory slots. -->
@@ -514,6 +575,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29039" name="Laborer Hat" type="Armor">
 		<!-- Laborer's hat. -->
@@ -527,6 +589,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29040" name="Top Hat" type="Armor">
 		<!-- A hat that belonged to a mysterious magician. Occupies 2 hair accessory slots. -->
@@ -539,6 +602,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29041" name="Vigilante Hat" type="Armor">
 		<!-- Vigilante Hat -->
@@ -552,6 +616,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29042" name="Adventurer Hat - Event" type="Armor">
 		<!-- 10th month Hair Accessory. -->
@@ -565,6 +630,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29043" name="Adventurer Hat - Event" type="Armor">
 		<!-- 11th month Hair Accessory. -->
@@ -578,6 +644,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29044" name="Adventurer Hat - Event" type="Armor">
 		<!-- 12th month Hair Accessory. -->
@@ -591,6 +658,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29045" name="Adventurer Hat - Event" type="Armor">
 		<!-- 1st month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -603,6 +671,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29046" name="Adventurer Hat - Event" type="Armor">
 		<!-- 2nd month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -615,6 +684,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29047" name="Adventurer Hat - Event" type="Armor">
 		<!-- 3rd month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -627,6 +697,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29048" name="Refined Romantic Chapeau: Red" type="Armor">
 		<!-- Uses 2 hair accessory slots. -->
@@ -639,6 +710,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29049" name="Refined Angel Ring" type="Armor">
 		<!-- Refined angel's ring. Occupies 2 hair accessory slots. -->
@@ -651,6 +723,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29050" name="Adventurer Hat - Event" type="Armor">
 		<!-- 6th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -663,6 +736,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29051" name="Adventurer Hat - Event" type="Armor">
 		<!-- 7th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -675,6 +749,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29052" name="Adventurer Hat - Event" type="Armor">
 		<!-- 8th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -687,6 +762,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29053" name="Adventurer Hat - Event" type="Armor">
 		<!-- 9th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -699,6 +775,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29054" name="Adventurer Hat - Event" type="Armor">
 		<!-- 10th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -711,6 +788,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29055" name="Adventurer Hat - Event" type="Armor">
 		<!-- 11th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -723,6 +801,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29056" name="Adventurer Hat - Event" type="Armor">
 		<!-- 12th month Hair Accessory. 30-day item. Allows to use special skill. -->
@@ -735,6 +814,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29057" name="Agathion - Virgo" type="Armor">
 		<!-- Summons Virgo. -->
@@ -748,6 +828,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29058" name="Agathion - Virgo" type="Armor">
 		<!-- Summons Virgo. 30-day item. Allows to use special skill. -->
@@ -760,6 +841,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29059" name="Agathion - Capricorn" type="Armor">
 		<!-- Summons Capricorn. -->
@@ -773,6 +855,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29060" name="Agathion - Capricorn" type="Armor">
 		<!-- Summons Capricorn. 30-day item. Allows to use special skill. -->
@@ -785,6 +868,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29061" name="Agathion - Libra" type="Armor">
 		<!-- Summons Libra. -->
@@ -798,6 +882,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29062" name="Agathion - Libra" type="Armor">
 		<!-- Summons Libra. 30-day item. Allows to use special skill. -->
@@ -810,6 +895,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29063" name="Agathion - Aries" type="Armor">
 		<!-- Summons Aries. -->
@@ -823,6 +909,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29064" name="Agathion - Aries" type="Armor">
 		<!-- Summons Aries. 30-day item. Allows to use special skill. -->
@@ -835,6 +922,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29065" name="Agathion - Taurus" type="Armor">
 		<!-- Summons Taurus. -->
@@ -848,6 +936,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29066" name="Agathion - Taurus" type="Armor">
 		<!-- Summons Taurus. 30-day item. Allows to use special skill. -->
@@ -860,6 +949,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29067" name="Agathion - Leo" type="Armor">
 		<!-- Summons Leo. -->
@@ -873,6 +963,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29068" name="Agathion - Leo" type="Armor">
 		<!-- Summons Leo. 30-day item. Allows to use special skill. -->
@@ -885,6 +976,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29069" name="Agathion - Gemini" type="Armor">
 		<!-- Summons Gemini. -->
@@ -898,6 +990,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29070" name="Agathion - Gemini" type="Armor">
 		<!-- Summons Gemini. 30-day item. Allows to use special skill. -->
@@ -910,6 +1003,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29071" name="Agathion - Scorpio" type="Armor">
 		<!-- Summons Scorpio. -->
@@ -923,6 +1017,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29072" name="Agathion - Scorpio" type="Armor">
 		<!-- Summons Scorpio. 30-day item. Allows to use special skill. -->
@@ -935,6 +1030,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29073" name="Agathion - Aquarius" type="Armor">
 		<!-- Summons Aquarius. -->
@@ -948,6 +1044,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29074" name="Agathion - Aquarius" type="Armor">
 		<!-- Summons Aquarius. 30-day item. Allows to use special skill. -->
@@ -960,6 +1057,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29075" name="Agathion - Pisces" type="Armor">
 		<!-- Summons Pisces. -->
@@ -973,6 +1071,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29076" name="Agathion - Pisces" type="Armor">
 		<!-- Summons Pisces. 30-day item. Allows to use special skill. -->
@@ -985,6 +1084,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29077" name="Agathion - Sagittarius" type="Armor">
 		<!-- Summons Sagittarius. -->
@@ -998,6 +1098,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29078" name="Agathion - Sagittarius" type="Armor">
 		<!-- Summons Sagittarius. 30-day item. Allows to use special skill. -->
@@ -1010,6 +1111,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29079" name="Agathion - Cancer" type="Armor">
 		<!-- Summons Cancer. -->
@@ -1023,6 +1125,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29080" name="Agathion - Cancer" type="Armor">
 		<!-- Summons Cancer. 30-day item. Allows to use special skill. -->
@@ -1035,6 +1138,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29081" name="Premium Dye of STR (STR + 1 CON - 1)" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1043,6 +1147,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29082" name="Premium Dye of STR (STR + 1 DEX - 1)" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1051,6 +1156,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29083" name="Premium Dye of CON (CON + 1 STR - 1)" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameter. Can be used after the 1st class transfer. -->
@@ -1059,6 +1165,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29084" name="Premium Dye of CON (CON + 1 DEX - 1)" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameter. Can be used after the 1st class transfer. -->
@@ -1067,6 +1174,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29085" name="Premium Dye of DEX (DEX + 1 STR - 1)" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1075,6 +1183,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29086" name="Premium Dye of DEX (DEX + 1 CON - 1)" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1083,6 +1192,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29087" name="Premium Dye of INT (INT + 1 MEN - 1)" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1091,6 +1201,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29088" name="Premium Dye of INT (INT + 1 WIT - 1)" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1099,6 +1210,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29089" name="Premium Dye of MEN (MEN + 1 INT - 1)" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1107,6 +1219,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29090" name="Premium Dye of MEN (MEN + 1 WIT - 1)" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1115,6 +1228,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29091" name="Premium Dye of WIT (WIT + 1 INT - 1)" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1123,6 +1237,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29092" name="Premium Dye of WIT (WIT + 1 MEN - 1)" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1131,6 +1246,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29093" name="Premium Dye of STR (STR + 2 CON - 2)" type="EtcItem">
 		<!-- Greater dye of STR. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. For all 1st classes. -->
@@ -1139,6 +1255,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29094" name="Premium Dye of STR (STR + 2 DEX - 2)" type="EtcItem">
 		<!-- Greater dye of STR. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. For all 1st classes. -->
@@ -1147,6 +1264,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29095" name="Premium Dye of CON (CON + 2 STR - 2)" type="EtcItem">
 		<!-- Greater dye of CON. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1155,6 +1273,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29096" name="Premium Dye of CON (CON + 2 DEX - 2)" type="EtcItem">
 		<!-- Greater dye of CON. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1163,6 +1282,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29097" name="Premium Dye of DEX (DEX + 2 STR - 2)" type="EtcItem">
 		<!-- Greater dye of DEX. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1171,6 +1291,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29098" name="Premium Dye of DEX (DEX + 2 CON - 2)" type="EtcItem">
 		<!-- Greater dye of DEX. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1179,6 +1300,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29099" name="Premium Dye of INT (INT + 2 MEN - 2)" type="EtcItem">
 		<!-- Greater dye of INT. Take 10 units of this magical dye to any Symbol Maker to obtain a symbol that boosts parameters. Can be used after the 1st class transfer. -->
@@ -1187,5 +1309,6 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

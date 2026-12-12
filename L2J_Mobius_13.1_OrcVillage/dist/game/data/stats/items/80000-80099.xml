@@ -184,6 +184,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80017" name="Red Mask of Victory" additionalName="2018" type="Armor">
 		<!-- An event head accessory. Additional effects are applied when equipped along with Knight's/ Wizard's/ Warrior's Circlet enchanted to +7. Equipped in 1 head accessory slot. M. Def. +6%, Debuff Resistance +7%, P. Atk./ M. Atk./ P. Def. +1%. -->
@@ -237,6 +238,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39401" level="1" /> <!-- White Potion -->
 		</skills>
@@ -268,8 +270,8 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="35266" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80022" name="Paulina's Helios Cutter" type="Weapon">
@@ -298,8 +300,8 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80023" name="Paulina's Helios Slasher" type="Weapon">
@@ -328,8 +330,8 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80024" name="Paulina's Helios Avenger" type="Weapon">
@@ -358,8 +360,8 @@
 			<stat type="randomDamage">20</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80025" name="Paulina's Helios Fighter" type="Weapon">
@@ -390,8 +392,8 @@
 			<stat type="pAtkRange">80</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80026" name="Paulina's Helios Stormer" type="Weapon">
@@ -422,9 +424,9 @@
 			<stat type="pAtkRange">80</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
 			<skill id="3599" level="1" /> <!-- Polearm of Multiattack -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80027" name="Paulina's Helios Thrower" type="Weapon">
@@ -456,8 +458,8 @@
 			<stat type="pAtkRange">500</stat>
 		</stats>
 		<skills>
-			<skill id="35266" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80028" name="Paulina's Helios Guardian" type="Weapon">
@@ -489,8 +491,8 @@
 			<stat type="pAtkRange">500</stat>
 		</stats>
 		<skills>
-			<skill id="35266" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80029" name="Paulina's Helios Buster" type="Weapon">
@@ -520,8 +522,8 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 		<skills>
-			<skill id="35268" level="1" /> <!-- Paulina's Blessing - Magic -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80030" name="Paulina's Helios Caster" type="Weapon">
@@ -553,8 +555,8 @@
 			<stat type="pAtkRange">500</stat>
 		</stats>
 		<skills>
-			<skill id="35268" level="1" /> <!-- Paulina's Blessing - Magic -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80031" name="Paulina's Helios Retributer" type="Weapon">
@@ -586,8 +588,8 @@
 			<stat type="pAtkRange">80</stat>
 		</stats>
 		<skills>
-			<skill id="35269" level="1" /> <!-- Paulina's Blessing - Magic -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80032" name="Paulina's Helios Dual Swords" type="Weapon">
@@ -617,8 +619,8 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80033" name="Paulina's Helios Dual Daggers" type="Weapon">
@@ -649,8 +651,8 @@
 			<stat type="pAtkRange">80</stat>
 		</stats>
 		<skills>
-			<skill id="35266" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80034" name="Paulina's Helios Dual Blunt Weapon" type="Weapon">
@@ -681,8 +683,8 @@
 			<stat type="pAtkRange">80</stat>
 		</stats>
 		<skills>
-			<skill id="35267" level="1" /> <!-- Paulina's Blessing - Combat -->
 			<skill id="13847" level="1" /> <!-- Unique Effect: PvE Damage Up -->
+			<skill id="36614" level="1" /> <!-- Paulina's Battle Support -->
 		</skills>
 	</item>
 	<item id="80035" name="Paulina's Eternal Helmet" additionalName="Heavy armor" type="Armor">
@@ -789,6 +791,7 @@
 		<!-- 1 common soul crystal and 1 special soul crystal can be inserted. Cannot be enchanted or crystallized. -->
 		<set name="icon" val="icon.bm_polyne_R99_1_heavy_shield" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R" />
 		<set name="material" val="DAMASCUS" />
@@ -1212,6 +1215,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1228,6 +1232,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1244,6 +1249,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39766" level="1" /> <!-- Fever Melody - Wondrous Cocktail -->
 			<skill id="39411" level="1" /> <!-- Attribute Resistance - Emperor's Special Cocktail -->
@@ -1263,6 +1269,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39405" level="1" /> <!-- Challenger's Scroll of Growth -->
 		</skills>
@@ -1278,6 +1285,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39406" level="1" /> <!-- Emperor's Extra Pass: Altar of Shillien -->
 		</skills>

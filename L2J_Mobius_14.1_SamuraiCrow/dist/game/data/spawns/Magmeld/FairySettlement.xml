@@ -1194,16 +1194,6 @@
 		</territories>
 		<npc id="32915" respawnTime="90sec" respawnRandom="30sec" /> <!-- Wisp -->
 	</spawn>
-	<spawn name="2620_fieldraid_omega_golemm2">
-		<territories>
-			<territory name="2620_fieldraid_omega_golem" minZ="-221" maxZ="279">
-				<node x="199287" y="84317" />
-				<node x="199792" y="84249" />
-				<node x="199883" y="84774" />
-				<node x="199362" y="84894" />
-			</territory>
-		</territories>
-	</spawn>
 	<spawn name="magmeld02_2620_w16_nm1">
 		<territories>
 			<territory name="magmeld02_2620_w16_n" minZ="612" maxZ="812">
@@ -2197,18 +2187,6 @@
 		<npc id="32920" x="225424" y="81440" z="856" respawnTime="90sec" respawnRandom="30sec" /> <!-- Large Cocoon -->
 		<npc id="32920" x="225060" y="81588" z="928" respawnTime="90sec" respawnRandom="30sec" /> <!-- Large Cocoon -->
 		<npc id="32920" x="225344" y="81856" z="888" respawnTime="90sec" respawnRandom="30sec" /> <!-- Large Cocoon -->
-	</spawn>
-	<spawn name="magmeld02_2620_04_nm1">
-		<territories>
-			<territory name="magmeld02_2620_04_n" minZ="468" maxZ="1068">
-				<node x="208176" y="78404" />
-				<node x="208112" y="78820" />
-				<node x="207372" y="79268" />
-				<node x="206700" y="78856" />
-				<node x="207348" y="78516" />
-				<node x="207452" y="78116" />
-			</territory>
-		</territories>
 	</spawn>
 	<spawn name="magmeld02_2620_w4_nm1">
 		<territories>

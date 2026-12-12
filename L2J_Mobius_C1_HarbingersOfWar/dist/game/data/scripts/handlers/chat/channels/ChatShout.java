@@ -29,7 +29,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Shout chat handler.
+ * Handles the logic for shout chat messages.<br>
+ * This class processes broadcast messages sent by players to all other users.<br>
+ * It ensures that {@code ChatShout} messages are distributed correctly across the game world.
  * @author durgus
  */
 public class ChatShout implements IChatHandler
@@ -39,6 +41,15 @@ public class ChatShout implements IChatHandler
 		ChatType.SHOUT,
 	};
 	
+	/**
+	 * Handles the processing of shout chat messages.<br>
+	 * This method checks for bans, jail status, and level requirements before broadcasting text.<br>
+	 * It determines which players should receive the message based on global chat settings and faction rules.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The target of the message, if any.
+	 * @param text The content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -54,14 +65,15 @@ public class ChatShout implements IChatHandler
 			return;
 		}
 		
-		if ((activeChar.getLevel() < GeneralConfig.MINIMUM_CHAT_LEVEL) && !activeChar.isGM())
+		final boolean isGm = activeChar.isGM();
+		if ((activeChar.getLevel() < GeneralConfig.MINIMUM_CHAT_LEVEL) && !isGm)
 		{
 			activeChar.sendMessage("Players can Shout after Lv. " + GeneralConfig.MINIMUM_CHAT_LEVEL + ".");
 			return;
 		}
 		
 		final CreatureSay cs = new CreatureSay(activeChar, type, activeChar.getName(), text);
-		if ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.ON) || ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.GM) && activeChar.isGM()))
+		if ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.ON) || ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.GM) && isGm))
 		{
 			final int region = MapRegionData.getInstance().getMapRegionLocId(activeChar);
 			for (Player player : World.getPlayers())
@@ -91,7 +103,7 @@ public class ChatShout implements IChatHandler
 		}
 		else if (GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.GLOBAL)
 		{
-			if (!activeChar.isGM() && !activeChar.getClient().getFloodProtectors().canUseGlobalChat())
+			if (!isGm && !activeChar.getClient().getFloodProtectors().canUseGlobalChat())
 			{
 				activeChar.sendMessage("Do not spam shout channel.");
 				return;
@@ -124,6 +136,11 @@ public class ChatShout implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of chat types handled by this class.<br>
+	 * This method returns all valid {@code ChatType} values for shout messages.
+	 * @return An array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

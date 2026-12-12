@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Party chat handler.
+ * This class handles messages sent within a party chat channel.<br>
+ * It manages the logic for broadcasting party-specific communications to members.
  * @author durgus
  */
 public class ChatParty implements IChatHandler
@@ -34,6 +35,14 @@ public class ChatParty implements IChatHandler
 		ChatType.PARTY,
 	};
 	
+	/**
+	 * Handles chat messages sent by a {@code Player}.<br>
+	 * It checks if the player is in a party and not banned before broadcasting.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the recipient or target.
+	 * @param text The content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -58,6 +67,11 @@ public class ChatParty implements IChatHandler
 		activeChar.getParty().broadcastCreatureSay(new CreatureSay(activeChar, type, activeChar.getName(), text), activeChar);
 	}
 	
+	/**
+	 * Retrieves the list of chat types supported by this handler.<br>
+	 * This method returns a static array of {@code ChatType}.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

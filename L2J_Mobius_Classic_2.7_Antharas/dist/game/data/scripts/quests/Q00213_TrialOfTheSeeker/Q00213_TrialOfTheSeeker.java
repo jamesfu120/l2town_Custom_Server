@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00213_TrialOfTheSeeker;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Trial Of The Seeker (213)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00213_TrialOfTheSeeker extends Quest
 {
@@ -143,7 +147,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			{
 				if (hasQuestItems(player, DUFNERS_LETTER))
 				{
-					takeItems(player, DUFNERS_LETTER, 1);
+					takeItems(player, DUFNERS_LETTER, -1);
 					giveItems(player, TERRYS_1ST_ORDER, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -154,9 +158,9 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			{
 				if (hasQuestItems(player, TERRYS_1ST_ORDER))
 				{
-					takeItems(player, TERRYS_1ST_ORDER, 1);
+					takeItems(player, TERRYS_1ST_ORDER, -1);
 					giveItems(player, TERRYS_2ND_ORDER, 1);
-					takeItems(player, MYSTERIOUS_SPIRIT_ORE, 1);
+					takeItems(player, MYSTERIOUS_SPIRIT_ORE, -1);
 					qs.setCond(4, true);
 					htmltext = event;
 				}
@@ -164,12 +168,17 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			}
 			case "30064-10.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				giveItems(player, TERRYS_LETTER, 1);
-				takeItems(player, OL_MAHUM_SPIRIT_ORE, 1);
-				takeItems(player, TUREK_SPIRIT_ORE, 1);
-				takeItems(player, ANT_SPIRIT_ORE, 1);
-				takeItems(player, TURAK_BUGBEAR_SPIRIT_ORE, 1);
-				takeItems(player, TERRYS_2ND_ORDER, 1);
+				takeItems(player, OL_MAHUM_SPIRIT_ORE, -1);
+				takeItems(player, TUREK_SPIRIT_ORE, -1);
+				takeItems(player, ANT_SPIRIT_ORE, -1);
+				takeItems(player, TURAK_BUGBEAR_SPIRIT_ORE, -1);
+				takeItems(player, TERRYS_2ND_ORDER, -1);
 				giveItems(player, TERRY_BOX, 1);
 				qs.setCond(6, true);
 				htmltext = event;
@@ -179,7 +188,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			{
 				if (hasQuestItems(player, ANALYSIS_RESULT))
 				{
-					takeItems(player, ANALYSIS_RESULT, 1);
+					takeItems(player, ANALYSIS_RESULT, -1);
 					giveItems(player, LIST_OF_HOST, 1);
 					qs.setCond(15, true);
 					htmltext = event;
@@ -190,7 +199,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			{
 				if (hasQuestItems(player, TERRYS_LETTER))
 				{
-					takeItems(player, TERRYS_LETTER, 1);
+					takeItems(player, TERRYS_LETTER, -1);
 					giveItems(player, VIKTORS_LETTER, 1);
 					qs.setCond(7, true);
 					htmltext = event;
@@ -199,10 +208,16 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			}
 			case "30684-11.html":
 			{
-				takeItems(player, TERRYS_LETTER, 1);
-				takeItems(player, TERRY_BOX, 1);
-				takeItems(player, HAWKEYES_LETTER, 1);
-				takeItems(player, VIKTORS_LETTER, 1);
+				// Reached at step 6 by naming Hawkeye right away, or at step 8 after asking him.
+				if (!qs.isCond(6) && !qs.isCond(8))
+				{
+					break;
+				}
+				
+				takeItems(player, TERRYS_LETTER, -1);
+				takeItems(player, TERRY_BOX, -1);
+				takeItems(player, HAWKEYES_LETTER, -1);
+				takeItems(player, VIKTORS_LETTER, -1);
 				giveItems(player, VIKTORS_REQUEST, 1);
 				qs.setCond(9, true);
 				htmltext = event;
@@ -210,7 +225,12 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			}
 			case "30684-15.html":
 			{
-				takeItems(player, VIKTORS_REQUEST, 1);
+				if (!qs.isCond(10) || !hasQuestItems(player, VIKTORS_REQUEST))
+				{
+					break;
+				}
+				
+				takeItems(player, VIKTORS_REQUEST, -1);
 				takeItems(player, MEDUSA_SCALES, -1);
 				giveItems(player, SHILENS_SPIRIT_ORE, 1);
 				giveItems(player, ANALYSIS_REQUEST, 1);
@@ -220,8 +240,13 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			}
 			case "30715-02.html":
 			{
-				takeItems(player, SHILENS_SPIRIT_ORE, 1);
-				takeItems(player, ANALYSIS_REQUEST, 1);
+				if (!qs.isCond(11) || !hasQuestItems(player, SHILENS_SPIRIT_ORE, ANALYSIS_REQUEST))
+				{
+					break;
+				}
+				
+				takeItems(player, SHILENS_SPIRIT_ORE, -1);
+				takeItems(player, ANALYSIS_REQUEST, -1);
 				giveItems(player, MARINAS_LETTER, 1);
 				qs.setCond(12, true);
 				htmltext = event;
@@ -229,7 +254,12 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			}
 			case "30715-05.html":
 			{
-				takeItems(player, EXPERIMENT_TOOLS, 1);
+				if (!qs.isCond(13) || !hasQuestItems(player, EXPERIMENT_TOOLS))
+				{
+					break;
+				}
+				
+				takeItems(player, EXPERIMENT_TOOLS, -1);
 				giveItems(player, ANALYSIS_RESULT, 1);
 				qs.setCond(14, true);
 				htmltext = event;
@@ -279,7 +309,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 					if (hasQuestItems(killer, VIKTORS_REQUEST) && (getQuestItemsCount(killer, MEDUSA_SCALES) < 10))
 					{
 						giveItems(killer, MEDUSA_SCALES, 1);
-						if (getQuestItemsCount(killer, MEDUSA_SCALES) == 10)
+						if (getQuestItemsCount(killer, MEDUSA_SCALES) >= 10)
 						{
 							qs.setCond(10, true);
 						}
@@ -466,7 +496,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 					}
 					else if (hasQuestItems(player, VIKTORS_LETTER))
 					{
-						takeItems(player, VIKTORS_LETTER, 1);
+						takeItems(player, VIKTORS_LETTER, -1);
 						giveItems(player, HAWKEYES_LETTER, 1);
 						qs.setCond(8, true);
 						htmltext = "30064-12.html";
@@ -505,11 +535,11 @@ public class Q00213_TrialOfTheSeeker extends Quest
 						}
 						else
 						{
-							takeItems(player, LIST_OF_HOST, 1);
-							takeItems(player, ABYSS_SPIRIT_ORE1, 1);
-							takeItems(player, ABYSS_SPIRIT_ORE2, 1);
-							takeItems(player, ABYSS_SPIRIT_ORE3, 1);
-							takeItems(player, ABYSS_SPIRIT_ORE4, 1);
+							takeItems(player, LIST_OF_HOST, -1);
+							takeItems(player, ABYSS_SPIRIT_ORE1, -1);
+							takeItems(player, ABYSS_SPIRIT_ORE2, -1);
+							takeItems(player, ABYSS_SPIRIT_ORE3, -1);
+							takeItems(player, ABYSS_SPIRIT_ORE4, -1);
 							giveItems(player, TERRYS_REPORT, 1);
 							qs.setCond(17, true);
 							htmltext = "30064-23.html";
@@ -525,7 +555,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 				{
 					if (hasQuestItems(player, MARINAS_LETTER))
 					{
-						takeItems(player, MARINAS_LETTER, 1);
+						takeItems(player, MARINAS_LETTER, -1);
 						giveItems(player, EXPERIMENT_TOOLS, 1);
 						qs.setCond(13, true);
 						htmltext = "30526-01.html";

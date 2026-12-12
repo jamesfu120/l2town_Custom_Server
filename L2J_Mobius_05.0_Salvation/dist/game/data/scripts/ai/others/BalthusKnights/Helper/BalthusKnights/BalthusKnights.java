@@ -20,16 +20,17 @@
  */
 package ai.others.BalthusKnights.Helper.BalthusKnights;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Balthus Knights AI
+ * This class defines the artificial intelligence behavior for {@code BalthusKnights}.<br>
+ * It handles the logic and actions performed by these specific NPCs in the game world.
  * @author Kazumi
  */
 public final class BalthusKnights extends Script
@@ -41,11 +42,53 @@ public final class BalthusKnights extends Script
 	private static final int HATCHLING = 24090;
 	private static final int GEM_DRAGON_ANTHARAS = 24091;
 	
+	/**
+	 * Initializes the {@code BalthusKnights} script.<br>
+	 * Registers the spawn ID for the knight NPC.
+	 */
 	public BalthusKnights()
 	{
 		addSpawnId(BALTHUS_KNIGHT);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ATTACK_NEARBY_START":
+			{
+				World.forEachVisibleObjectInRange(npc, Monster.class, 200, mob ->
+				{
+					if ((mob != null) && (!mob.isDead()) && ((mob.getId() == HATCHLING) || (mob.getId() == GEM_DRAGON_ANTHARAS)))
+					{
+						npc.asAttackable().addDamageHate(mob, 0, 999);
+						addAttackDesire(npc, mob);
+					}
+				});
+				break;
+			}
+			case "ATTACK_NEARBY_LATE":
+			{
+				World.forEachVisibleObjectInRange(npc, Monster.class, 60, mob ->
+				{
+					if ((mob != null) && (!mob.isDead()) && ((mob.getId() == HATCHLING) || (mob.getId() == GEM_DRAGON_ANTHARAS)))
+					{
+						npc.asAttackable().addDamageHate(mob, 0, 999);
+						addAttackDesire(npc, mob);
+					}
+				});
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles special logic for specific instance types.<br>
+	 * It sets the NPC to invulnerable and schedules monster spawning or hate updates.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -58,39 +101,26 @@ public final class BalthusKnights extends Script
 				{
 					npc.setInvul(true);
 					addSpawn((Rnd.get(2) == 1) ? GEM_DRAGON_ANTHARAS : HATCHLING, npc.getX(), npc.getY(), npc.getZ(), 0, true, 0, false, instance.getId());
-					ThreadPool.schedule(() ->
-					{
-						World.forEachVisibleObjectInRange(npc, Monster.class, 200, mob ->
-						{
-							if ((mob != null) && (!mob.isDead()) && ((mob.getId() == HATCHLING) || (mob.getId() == GEM_DRAGON_ANTHARAS)))
-							{
-								npc.asAttackable().addDamageHate(mob, 0, 999);
-								addAttackDesire(npc, mob);
-							}
-						});
-					}, 2000); // 2 sec
+					// Two seconds before the knight attacks nearby hatchlings.
+					startScriptTimer("ATTACK_NEARBY_START", 2000, npc);
 					break;
 				}
 				case 3:
 				{
 					npc.setInvul(true);
-					ThreadPool.schedule(() ->
-					{
-						World.forEachVisibleObjectInRange(npc, Monster.class, 60, mob ->
-						{
-							if ((mob != null) && (!mob.isDead()) && ((mob.getId() == HATCHLING) || (mob.getId() == GEM_DRAGON_ANTHARAS)))
-							{
-								npc.asAttackable().addDamageHate(mob, 0, 999);
-								addAttackDesire(npc, mob);
-							}
-						});
-					}, 2000); // 2 sec
+					// Two seconds before the knight attacks nearby hatchlings.
+					startScriptTimer("ATTACK_NEARBY_LATE", 2000, npc);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code BalthusKnights} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BalthusKnights();

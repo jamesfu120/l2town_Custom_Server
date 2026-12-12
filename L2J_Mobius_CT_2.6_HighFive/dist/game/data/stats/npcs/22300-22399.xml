@@ -512,10 +512,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5312" level="4" /> <!-- NPC(party) -Magic Single Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5314" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
 			<minions name="Privates">
@@ -869,8 +871,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="10" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4561" level="10" /> <!-- NPC Fire Burn - Magic -->
 		</parameters>
@@ -962,10 +966,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5317" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Water -->
 			<skill name="Skill02_ID" id="5318" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Water -->
 		</parameters>
@@ -1237,6 +1243,12 @@
 			<param name="AttackRange" value="2" />
 			<param name="MoveArounding" value="0" />
 			<param name="Skill01_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5333" level="4" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5310" level="4" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -1492,10 +1504,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_Type" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
@@ -1670,6 +1684,9 @@
 					<item id="9674" min="4" max="12" chance="26.8263" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="4.2922" /> <!-- Holy Stone -->
 				</group>
+				<group chance="72.0999984741211">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="960" min="1" max="1" chance="1.1241" /> <!-- Scroll: Enchant Armor (S-Grade) -->
@@ -1697,8 +1714,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<param name="FieldCycle" value="1" />
 			<param name="FieldCycle_Condition" value="0" />
@@ -1781,6 +1800,9 @@
 					<item id="9674" min="3" max="9" chance="23.0332" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="2.764" /> <!-- Holy Stone -->
 					<item id="1344" min="900" max="2700" chance="4.7987" /> <!-- Mithril Arrow -->
+				</group>
+				<group chance="72.0999984741211">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -1872,6 +1894,9 @@
 					<item id="10484" min="1" max="1" chance="0.626" /> <!-- Mid-Grade Life Stone - Level 82 -->
 					<item id="10485" min="1" max="1" chance="0.0626" /> <!-- High-Grade Life Stone - Level 82 -->
 					<item id="10486" min="1" max="1" chance="0.0124" /> <!-- Top-Grade Life Stone - Level 82 -->
+				</group>
+				<group chance="11.25">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -1966,6 +1991,9 @@
 					<item id="10486" min="1" max="1" chance="0.0022" /> <!-- Top-Grade Life Stone - Level 82 -->
 					<item id="1344" min="10" max="30" chance="79.2269" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="11.609999656677246">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="4044" min="1" max="1" chance="7.5435" /> <!-- Thons -->
@@ -2058,6 +2086,9 @@
 					<item id="9674" min="1" max="1" chance="35.8825" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="0.7175" /> <!-- Holy Stone -->
 				</group>
+				<group chance="28.489999771118164">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6901" min="1" max="1" chance="0.5552" /> <!-- Recipe: Shining Arrow (100%) -->
@@ -2082,6 +2113,7 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="100" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="100" />
@@ -2090,6 +2122,7 @@
 			<param name="Threshold_Level_Min" value="1" />
 			<param name="Threshold_Level_Max" value="1" />
 			<param name="FieldCycle_Quantity" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill04_Probablity" value="1000" />
 			<param name="Skill04_Check_Dist" value="1" />
 			<param name="Skill04_Dist_Min" value="40" />
@@ -2162,6 +2195,9 @@
 					<item id="9674" min="1" max="1" chance="22.7428" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="0.4549" /> <!-- Holy Stone -->
 					<item id="1344" min="40" max="120" chance="17.7677" /> <!-- Mithril Arrow -->
+				</group>
+				<group chance="25.540000915527344">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -2250,6 +2286,9 @@
 					<item id="4044" min="16" max="48" chance="12.15" /> <!-- Thons -->
 					<item id="959" min="1" max="1" chance="0.4666" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="4" max="12" chance="10.3679" /> <!-- Holy Stone -->
+				</group>
+				<group chance="86.95999908447266">
+					<item id="9599" min="14" max="44" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -2345,6 +2384,9 @@
 					<item id="9674" min="25" max="75" chance="6.9538" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="6.9539" /> <!-- Holy Stone -->
 				</group>
+				<group chance="70.54000091552734">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6705" min="1" max="1" chance="76.6903" /> <!-- Sealed Imperial Crusader Shield Part -->
@@ -2369,6 +2411,7 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
@@ -2378,6 +2421,7 @@
 			<param name="Threshold_Level_Min" value="1" />
 			<param name="Threshold_Level_Max" value="1" />
 			<param name="FieldCycle_Quantity" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5331" level="4" /> <!-- NPC HP Drain -->
 			<skill name="Skill02_ID" id="5311" level="4" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -2442,6 +2486,9 @@
 					<item id="10486" min="1" max="1" chance="0.0072" /> <!-- Top-Grade Life Stone - Level 82 -->
 					<item id="9674" min="1" max="3" chance="41.208" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="1.6483" /> <!-- Holy Stone -->
+				</group>
+				<group chance="57.0099983215332">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -2528,6 +2575,9 @@
 					<item id="9551" min="1" max="1" chance="8.2222" /> <!-- Holy Stone -->
 					<item id="1344" min="360" max="1080" chance="35.6868" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="72.83999633789062">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6707" min="1" max="1" chance="28.1342" /> <!-- Sealed Draconic Leather Armor Part -->
@@ -2610,6 +2660,9 @@
 					<item id="9574" min="1" max="1" chance="0.6273" /> <!-- Mid-Grade Life Stone - Level 80 -->
 					<item id="9575" min="1" max="1" chance="0.0627" /> <!-- High-Grade Life Stone - Level 80 -->
 					<item id="9576" min="1" max="1" chance="0.0127" /> <!-- Top-Grade Life Stone - Level 80 -->
+				</group>
+				<group chance="17.920000076293945">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -2701,6 +2754,9 @@
 					<item id="9549" min="1" max="1" chance="1.4886" /> <!-- Wind Stone -->
 					<item id="1344" min="240" max="720" chance="9.6912" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="56.02000045776367">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="1885" min="1" max="3" chance="90.9782" /> <!-- High-Grade Suede -->
@@ -2785,6 +2841,9 @@
 					<item id="959" min="1" max="1" chance="0.0137" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="10012" min="4" max="12" chance="8.5451" /> <!-- Scorpion Poison Stinger -->
 					<item id="9549" min="1" max="1" chance="2.7343" /> <!-- Wind Stone -->
+				</group>
+				<group chance="57.43000030517578">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -2878,6 +2937,9 @@
 					<item id="9549" min="1" max="1" chance="0.5043" /> <!-- Wind Stone -->
 					<item id="1344" min="30" max="90" chance="26.266" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="38.11000061035156">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="960" min="1" max="1" chance="0.2971" /> <!-- Scroll: Enchant Armor (S-Grade) -->
@@ -2902,9 +2964,11 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="100" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="100" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill04_Probablity" value="1000" />
@@ -2980,6 +3044,9 @@
 					<item id="4040" min="1" max="1" chance="2.5003" /> <!-- Mold Lubricant -->
 					<item id="6901" min="1" max="1" chance="0.125" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9549" min="1" max="1" chance="1.0001" /> <!-- Wind Stone -->
+				</group>
+				<group chance="35.720001220703125">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3065,6 +3132,9 @@
 					<item id="960" min="1" max="1" chance="0.1037" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="9676" min="1" max="1" chance="17.2761" /> <!-- Mark of Betrayal -->
 				</group>
+				<group chance="18.489999771118164">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="1885" min="1" max="1" chance="45.044" /> <!-- High-Grade Suede -->
@@ -3088,11 +3158,13 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
 			<param name="FieldCycle" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5286" level="4" /> <!-- NPC(party) - Physical Single Long Range Attack - Wind -->
 			<skill name="Skill02_ID" id="5382" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Wind -->
 		</parameters>
@@ -3157,6 +3229,9 @@
 					<item id="9630" min="1" max="1" chance="2.8455" /> <!-- Orichalcum -->
 					<item id="6901" min="1" max="1" chance="0.5406" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9549" min="1" max="1" chance="4.3253" /> <!-- Wind Stone -->
+				</group>
+				<group chance="55.63999938964844">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3248,6 +3323,9 @@
 					<item id="9684" min="1" max="1" chance="11.609" /> <!-- Native Treasure -->
 					<item id="9551" min="1" max="1" chance="9.2873" /> <!-- Holy Stone -->
 				</group>
+				<group chance="70.80000305175781">
+					<item id="9599" min="4" max="12" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="8717" min="1" max="1" chance="26.7916" /> <!-- Tiphon's Spear Edge -->
@@ -3334,6 +3412,9 @@
 					<item id="9551" min="1" max="1" chance="0.4523" /> <!-- Holy Stone -->
 					<item id="1344" min="10" max="30" chance="70.6673" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="12.210000038146973">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="4041" min="1" max="1" chance="2.0698" /> <!-- Mold Hardener -->
@@ -3356,12 +3437,18 @@
 			<param name="Aggressive_Time" value="5" />
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="FieldCycle" value="1" />
 			<param name="FieldCycle_Condition" value="0" />
 			<param name="Threshold_Level_Min" value="3" />
 			<param name="Threshold_Level_Max" value="3" />
 			<param name="FieldCycle_Quantity" value="3" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4629" level="10" /> <!-- NPC MR - HP Drain -->
 			<skill name="Skill02_ID" id="5265" level="10" /> <!-- NPC - Soul Emission -->
 		</parameters>
@@ -3422,6 +3509,9 @@
 					<item id="6901" min="1" max="1" chance="0.0332" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9674" min="1" max="1" chance="13.2935" /> <!-- Darion's Badge -->
 					<item id="9551" min="1" max="1" chance="0.2657" /> <!-- Holy Stone -->
+				</group>
+				<group chance="9.829999923706055">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3512,6 +3602,9 @@
 					<item id="9551" min="1" max="1" chance="0.8704" /> <!-- Holy Stone -->
 					<item id="1344" min="40" max="120" chance="34.0001" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="51.880001068115234">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="959" min="1" max="1" chance="0.0607" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
@@ -3535,6 +3628,7 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
@@ -3544,6 +3638,7 @@
 			<param name="Threshold_Level_Min" value="5" />
 			<param name="Threshold_Level_Max" value="5" />
 			<param name="FieldCycle_Quantity" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="4" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5330" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
 		</parameters>
@@ -3607,6 +3702,9 @@
 					<item id="1867" min="1" max="3" chance="25.599" /> <!-- Animal Skin -->
 					<item id="960" min="1" max="1" chance="0.023" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="0.4609" /> <!-- Holy Stone -->
+				</group>
+				<group chance="16.329999923706055">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3705,6 +3803,9 @@
 					<item id="9551" min="1" max="1" chance="4.434" /> <!-- Holy Stone -->
 					<item id="1344" min="240" max="720" chance="28.8675" /> <!-- Mithril Arrow -->
 				</group>
+				<group chance="59.77000045776367">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6901" min="1" max="1" chance="4.659" /> <!-- Recipe: Shining Arrow (100%) -->
@@ -3791,6 +3892,9 @@
 					<item id="4042" min="1" max="1" chance="6.229" /> <!-- Enria -->
 					<item id="959" min="1" max="1" chance="0.0149" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="2.9899" /> <!-- Holy Stone -->
+				</group>
+				<group chance="56.959999084472656">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3881,6 +3985,9 @@
 					<item id="960" min="1" max="1" chance="0.4207" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="9549" min="1" max="1" chance="8.4142" /> <!-- Wind Stone -->
 					<item id="1344" min="300" max="900" chance="43.8238" /> <!-- Mithril Arrow -->
+				</group>
+				<group chance="61.29999923706055">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3974,6 +4081,9 @@
 					<item id="9629" min="1" max="1" chance="3.1606" /> <!-- Adamantine -->
 					<item id="6901" min="1" max="1" chance="0.7269" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="5.8155" /> <!-- Holy Stone -->
+				</group>
+				<group chance="63.72999954223633">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -4074,6 +4184,9 @@
 					<item id="10486" min="1" max="1" chance="0.0184" /> <!-- Top-Grade Life Stone - Level 82 -->
 					<item id="9548" min="1" max="1" chance="4.2339" /> <!-- Earth Stone -->
 				</group>
+				<group chance="63.72999954223633">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="1895" min="1" max="29" chance="94.6253" /> <!-- Metallic Fiber -->
@@ -4167,6 +4280,9 @@
 					<item id="960" min="1" max="1" chance="0.3301" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="9546" min="1" max="1" chance="6.6027" /> <!-- Fire Stone -->
 				</group>
+				<group chance="61.560001373291016">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6694" min="1" max="1" chance="10.5598" /> <!-- Saint Spear Blade -->
@@ -4258,6 +4374,9 @@
 					<item id="6901" min="1" max="1" chance="3.1961" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="25.5684" /> <!-- Holy Stone -->
 				</group>
+				<group chance="88.41999816894531">
+					<item id="9599" min="6" max="18" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="960" min="1" max="1" chance="8.2712" /> <!-- Scroll: Enchant Armor (S-Grade) -->
@@ -4343,6 +4462,9 @@
 					<item id="14169" min="1" max="1" chance="0.0025" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="0.8422" /> <!-- Holy Stone -->
 				</group>
+				<group chance="59.25">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6696" min="1" max="1" chance="2.5354" /> <!-- Heavens Divider Edge -->
@@ -4422,6 +4544,9 @@
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="FieldCycle" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5298" level="4" /> <!-- NPC(party) - Physical Single Long Range Attack - Dark -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -4477,11 +4602,13 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
 			<param name="FieldCycle" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5389" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5372" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -4600,6 +4727,9 @@
 					<item id="960" min="1" max="1" chance="0.1222" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="2.4449" /> <!-- Holy Stone -->
 				</group>
+				<group chance="37.02000045776367">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6701" min="1" max="1" chance="3.8411" /> <!-- Sealed Imperial Crusader Breastplate Part -->
@@ -4694,6 +4824,9 @@
 					<item id="9551" min="1" max="1" chance="2.0701" /> <!-- Holy Stone -->
 					<item id="1345" min="50" max="150" chance="34.502" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="53.83000183105469">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="5550" min="1" max="1" chance="27.9723" /> <!-- Durable Metal Plate -->
@@ -4785,6 +4918,12 @@
 					<item id="4042" min="1" max="1" chance="24.7827" /> <!-- Enria -->
 					<item id="959" min="1" max="1" chance="0.0595" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="11.8956" /> <!-- Holy Stone -->
+				</group>
+				<group chance="50">
+					<item id="9714" min="1" max="1" chance="100" /> <!-- Key of the Evil Eye -->
+				</group>
+				<group chance="67.86000061035156">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -4880,6 +5019,9 @@
 					<item id="8702" min="1" max="1" chance="0.3601" /> <!-- Recipe: Shyeed's Bow (60%) -->
 					<item id="9551" min="1" max="1" chance="20.3408" /> <!-- Holy Stone -->
 					<item id="1345" min="2100" max="6300" chance="8.0719" /> <!-- Shining Arrow -->
+				</group>
+				<group chance="80.30999755859375">
+					<item id="9599" min="6" max="20" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -4979,6 +5121,9 @@
 					<item id="6861" min="1" max="1" chance="1.2813" /> <!-- Recipe: Sealed Imperial Crusader Shield (60%) -->
 					<item id="9551" min="1" max="1" chance="5.7812" /> <!-- Holy Stone -->
 				</group>
+				<group chance="20">
+					<item id="9685" min="1" max="1" chance="100" /> <!-- Gate Key: Darkness -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6705" min="1" max="1" chance="81.3293" /> <!-- Sealed Imperial Crusader Shield Part -->
@@ -5004,10 +5149,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<param name="FieldCycle" value="1" />
 			<param name="Threshold_Level_Min" value="10" />
@@ -5082,6 +5229,9 @@
 					<item id="959" min="1" max="1" chance="0.0144" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="13100" min="1" max="1" chance="0.6395" /> <!-- Recipe - Sealed Arcana Sigil (60%) -->
 					<item id="9551" min="1" max="1" chance="2.8854" /> <!-- Holy Stone -->
+				</group>
+				<group chance="3">
+					<item id="9685" min="1" max="1" chance="100" /> <!-- Gate Key: Darkness -->
 				</group>
 			</drop>
 			<spoil>
@@ -5168,6 +5318,9 @@
 					<item id="14168" min="1" max="1" chance="0.103" /> <!-- High-Grade Life Stone - Level 84 -->
 					<item id="14169" min="1" max="1" chance="0.0206" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="6893" min="1" max="1" chance="0.0874" /> <!-- Recipe: Saint Spear (60%) -->
+				</group>
+				<group chance="10">
+					<item id="9685" min="1" max="1" chance="100" /> <!-- Gate Key: Darkness -->
 				</group>
 			</drop>
 			<spoil>
@@ -5280,12 +5433,14 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
 			<param name="FieldCycle" value="1" />
 			<param name="Threshold_Level_Min" value="10" />
 			<param name="Threshold_Level_Max" value="11" />
 			<param name="FieldCycle_Quantity" value="10" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="5" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5371" level="4" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -5474,10 +5629,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<param name="FieldCycle" value="1" />
 			<param name="Threshold_Level_Min" value="10" />
@@ -5553,6 +5710,9 @@
 					<item id="6901" min="1" max="1" chance="0.2661" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="8692" min="1" max="1" chance="0.0377" /> <!-- Recipe: Sword of Ipos (60%) -->
 					<item id="9551" min="1" max="1" chance="2.1288" /> <!-- Holy Stone -->
+				</group>
+				<group chance="50">
+					<item id="9687" min="1" max="1" chance="100" /> <!-- Gate Key: Blood -->
 				</group>
 			</drop>
 			<spoil>
@@ -5650,6 +5810,9 @@
 				</group>
 				<group chance="20.0">
 					<item id="9686" min="1" max="1" chance="100" /> <!-- Gate Key: Destruction -->
+				</group>
+				<group chance="100">
+					<item id="9849" min="1" max="1" chance="100" /> <!-- Fiery Demon Blood -->
 				</group>
 			</drop>
 			<spoil>
@@ -5766,6 +5929,7 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
@@ -5774,6 +5938,7 @@
 			<param name="Threshold_Level_Min" value="10" />
 			<param name="Threshold_Level_Max" value="11" />
 			<param name="FieldCycle_Quantity" value="15" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5393" level="5" /> <!-- NPC MP Burn -->
 			<skill name="Skill02_ID" id="5391" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
 			<skill name="Skill03_ID" id="4657" level="10" /> <!-- Hold -->
@@ -5841,6 +6006,9 @@
 					<item id="6881" min="1" max="1" chance="0.0597" /> <!-- Recipe: Forgotten Blade (60%) -->
 					<item id="9551" min="1" max="1" chance="4.661" /> <!-- Holy Stone -->
 					<item id="1344" min="240" max="720" chance="30.3453" /> <!-- Mithril Arrow -->
+				</group>
+				<group chance="100">
+					<item id="9849" min="1" max="1" chance="100" /> <!-- Fiery Demon Blood -->
 				</group>
 			</drop>
 			<spoil>
@@ -5935,6 +6103,9 @@
 					<item id="960" min="1" max="1" chance="0.0704" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="1345" min="40" max="120" chance="29.3374" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="44.349998474121094">
+					<item id="9599" min="1" max="2" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15654" min="1" max="1" chance="2.6714" /> <!-- Sealed Moirai Gauntlet Piece -->
@@ -5969,6 +6140,7 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
@@ -5977,6 +6149,7 @@
 			<param name="Threshold_Level_Min" value="10" />
 			<param name="Threshold_Level_Max" value="11" />
 			<param name="FieldCycle_Quantity" value="15" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5372" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 			<skill name="Skill03_ID" id="4657" level="9" /> <!-- Hold -->
@@ -6044,6 +6217,9 @@
 					<item id="959" min="1" max="1" chance="0.023" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="400" max="1200" chance="9.5921" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="46.459999084472656">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15654" min="1" max="1" chance="7.4628" /> <!-- Sealed Moirai Gauntlet Piece -->
@@ -6078,10 +6254,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<param name="FieldCycle" value="1" />
 			<param name="Threshold_Level_Min" value="10" />
@@ -6150,6 +6328,9 @@
 					<item id="9630" min="1" max="1" chance="7.1061" /> <!-- Orichalcum -->
 					<item id="9629" min="1" max="1" chance="5.8703" /> <!-- Adamantine -->
 					<item id="9551" min="1" max="1" chance="10.8012" /> <!-- Holy Stone -->
+				</group>
+				<group chance="65.56999969482422">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -6252,6 +6433,9 @@
 					<item id="4041" min="1" max="1" chance="29.1202" /> <!-- Mold Hardener -->
 					<item id="9551" min="1" max="1" chance="26.7905" /> <!-- Holy Stone -->
 				</group>
+				<group chance="74.58000183105469">
+					<item id="9599" min="7" max="21" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15772" min="1" max="3" chance="70.1627" /> <!-- Sealed Moirai Ring Gem -->
@@ -6341,6 +6525,9 @@
 					<item id="4043" min="2" max="6" chance="45.1734" /> <!-- Asofe -->
 					<item id="9551" min="4" max="12" chance="6.0231" /> <!-- Holy Stone -->
 				</group>
+				<group chance="89.97000122070312">
+					<item id="9599" min="9" max="25" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10398" min="1" max="1" chance="9.5841" /> <!-- Icarus Disperser Piece -->
@@ -6423,6 +6610,9 @@
 					<item id="9551" min="1" max="1" chance="8.9761" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.4489" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="75.76000213623047">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10397" min="1" max="1" chance="1.0851" /> <!-- Icarus Sawsword Piece -->
@@ -6451,10 +6641,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5311" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -6523,6 +6715,9 @@
 					<item id="4040" min="1" max="1" chance="14.0871" /> <!-- Mold Lubricant -->
 					<item id="9551" min="1" max="1" chance="5.6349" /> <!-- Holy Stone -->
 				</group>
+				<group chance="56.04999923706055">
+					<item id="9599" min="1" max="4" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15645" min="1" max="1" chance="4.8618" /> <!-- Sealed Moirai Helmet Piece -->
@@ -6554,10 +6749,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<skill name="Skill01_ID" id="5389" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5372" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
@@ -6627,6 +6824,9 @@
 					<item id="959" min="1" max="1" chance="0.1292" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="3080" max="9240" chance="6.9924" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="80.0199966430664">
+					<item id="9599" min="9" max="27" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10404" min="1" max="1" chance="7.1976" /> <!-- Icarus Hall Piece -->
@@ -6652,6 +6852,12 @@
 			<param name="Party_Type" value="1" />
 			<param name="Party_Loyalty" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5328" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5371" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -6711,6 +6917,9 @@
 					<item id="9551" min="1" max="1" chance="54.8624" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="2.7431" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="61.220001220703125">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10405" min="1" max="1" chance="1.5296" /> <!-- Icarus Spitter Piece -->
@@ -6735,6 +6944,12 @@
 			<param name="Party_Type" value="1" />
 			<param name="Party_Loyalty" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5389" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5310" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -6804,6 +7019,9 @@
 					<item id="4042" min="1" max="1" chance="13.7964" /> <!-- Enria -->
 					<item id="9551" min="1" max="1" chance="6.6223" /> <!-- Holy Stone -->
 					<item id="959" min="1" max="1" chance="0.033" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+				</group>
+				<group chance="60.349998474121094">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -6903,6 +7121,9 @@
 					<item id="9551" min="1" max="1" chance="6.3984" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.32" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="46.20000076293945">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15649" min="1" max="1" chance="1.7341" /> <!-- Sealed Moirai Leather Breastplate Piece -->
@@ -6989,6 +7210,9 @@
 					<item id="9630" min="1" max="1" chance="1.9107" /> <!-- Orichalcum -->
 					<item id="9629" min="1" max="1" chance="1.5784" /> <!-- Adamantine -->
 					<item id="9551" min="1" max="1" chance="2.9044" /> <!-- Holy Stone -->
+				</group>
+				<group chance="48.5099983215332">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -7078,6 +7302,9 @@
 					<item id="959" min="1" max="1" chance="0.0387" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="280" max="840" chance="23.0396" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="86.69999694824219">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15649" min="1" max="1" chance="13.0176" /> <!-- Sealed Moirai Leather Breastplate Piece -->
@@ -7104,10 +7331,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5372" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 			<skill name="Skill03_ID" id="4657" level="9" /> <!-- Hold -->
@@ -7172,6 +7401,9 @@
 					<item id="9551" min="1" max="1" chance="5.8409" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.292" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="55.38999938964844">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15650" min="1" max="1" chance="8.3173" /> <!-- Sealed Moirai Tunic Piece -->
@@ -7200,10 +7432,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5372" level="3" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 			<skill name="Skill03_ID" id="4657" level="9" /> <!-- Hold -->
@@ -7267,6 +7501,9 @@
 					<item id="9628" min="1" max="1" chance="8.8398" /> <!-- Leonard -->
 					<item id="9630" min="1" max="1" chance="5.932" /> <!-- Orichalcum -->
 					<item id="9551" min="1" max="1" chance="9.0165" /> <!-- Holy Stone -->
+				</group>
+				<group chance="55.38999938964844">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -7368,6 +7605,9 @@
 					<item id="14169" min="1" max="1" chance="0.03" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="9.9642" /> <!-- Holy Stone -->
 					<item id="959" min="1" max="1" chance="0.0501" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+				</group>
+				<group chance="77.58999633789062">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -7471,6 +7711,9 @@
 					<item id="9551" min="1" max="1" chance="14.9782" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.7489" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="77.58999633789062">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15645" min="1" max="1" chance="14.6836" /> <!-- Sealed Moirai Helmet Piece -->
@@ -7572,6 +7815,9 @@
 					<item id="1868" min="126" max="378" chance="15.3014" /> <!-- Thread -->
 					<item id="9551" min="1" max="1" chance="15.4238" /> <!-- Holy Stone -->
 				</group>
+				<group chance="79.08000183105469">
+					<item id="9599" min="9" max="27" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10397" min="1" max="1" chance="1.8781" /> <!-- Icarus Sawsword Piece -->
@@ -7658,6 +7904,9 @@
 					<item id="9551" min="1" max="1" chance="9.0125" /> <!-- Holy Stone -->
 					<item id="959" min="1" max="1" chance="0.0451" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 				</group>
+				<group chance="79.37999725341797">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10404" min="1" max="1" chance="1.1767" /> <!-- Icarus Hall Piece -->
@@ -7736,6 +7985,9 @@
 					<item id="14169" min="1" max="1" chance="0.0193" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="6.3984" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.32" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+				</group>
+				<group chance="41.779998779296875">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -7820,6 +8072,9 @@
 					<item id="6901" min="1" max="1" chance="1.1145" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="8.9161" /> <!-- Holy Stone -->
 				</group>
+				<group chance="75.88999938964844">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6701" min="1" max="1" chance="31.4955" /> <!-- Sealed Imperial Crusader Breastplate Part -->
@@ -7845,10 +8100,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5390" level="5" /> <!-- NPC(party) -Magic Range Long Range DD - Holy -->
 			<skill name="Skill02_ID" id="5391" level="5" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
 			<skill name="MagicAfterTeleport01" id="5389" level="2" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
@@ -7913,6 +8170,9 @@
 					<item id="4041" min="1" max="1" chance="10.5942" /> <!-- Mold Hardener -->
 					<item id="959" min="1" max="1" chance="0.0487" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="9.7466" /> <!-- Holy Stone -->
+				</group>
+				<group chance="89.68000030517578">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -8015,6 +8275,9 @@
 					<item id="14169" min="1" max="1" chance="0.0285" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="9.4686" /> <!-- Holy Stone -->
 				</group>
+				<group chance="76.47000122070312">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6703" min="1" max="3" chance="63.65" /> <!-- Sealed Imperial Crusader Gauntlets Design -->
@@ -8082,6 +8345,9 @@
 					<item id="4040" min="1" max="1" chance="1.1466" /> <!-- Mold Lubricant -->
 					<item id="6901" min="1" max="1" chance="0.0573" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="0.4586" /> <!-- Holy Stone -->
+				</group>
+				<group chance="10.579999923706055">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -8169,6 +8435,9 @@
 					<item id="9629" min="1" max="1" chance="1.5782" /> <!-- Adamantine -->
 					<item id="959" min="1" max="1" chance="0.0145" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="2.9039" /> <!-- Holy Stone -->
+				</group>
+				<group chance="53.77000045776367">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>

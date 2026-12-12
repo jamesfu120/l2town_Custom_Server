@@ -26,24 +26,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Take Castle effect implementation.
+ * This class handles the logic for the {@code TakeCastle} skill effect.<br>
+ * It manages the transition of castle ownership between different sides.
  * @author Adry_85, St3eT
  */
 public class TakeCastle extends AbstractEffect
 {
 	private final CastleSide _side;
 	
+	/**
+	 * Creates a new {@code TakeCastle} effect.<br>
+	 * This constructor initializes the castle side from the provided parameters.
+	 * @param params The {@code StatSet} containing the required configuration data.
+	 */
 	public TakeCastle(StatSet params)
 	{
 		_side = params.getEnum("side", CastleSide.class);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of taking a castle.<br>
+	 * This method checks if the {@code effector} is a player.<br>
+	 * It then engraves the castle side onto the {@code effected} creature.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

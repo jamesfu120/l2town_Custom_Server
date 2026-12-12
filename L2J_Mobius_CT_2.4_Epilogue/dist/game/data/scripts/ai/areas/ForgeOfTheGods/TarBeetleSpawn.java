@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.util.PolygonTerritory;
 
 /**
- * Tar Beetle zone spawn
+ * Handles the spawning logic for Tar Beetles within the Forge of the Gods area.<br>
+ * This class manages specific spawn points and distribution rules for these mobs.
  * @author malyelfik
  */
 public class TarBeetleSpawn implements IXmlReader
@@ -46,11 +47,20 @@ public class TarBeetleSpawn implements IXmlReader
 	private ScheduledFuture<?> spawnTask;
 	private ScheduledFuture<?> shotTask;
 	
+	/**
+	 * Creates a new instance of the {@code TarBeetleSpawn} class.<br>
+	 * This constructor automatically calls the {@code load()} method to initialize data.
+	 */
 	public TarBeetleSpawn()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the spawn data from the XML file.<br>
+	 * It initializes the {@code zones} list and starts the scheduled tasks for spawning.<br>
+	 * This method should be called during the server startup sequence.
+	 */
 	@Override
 	public void load()
 	{
@@ -62,6 +72,12 @@ public class TarBeetleSpawn implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML data from a {@code Document} to populate spawn zones.<br>
+	 * This method reads coordinates and NPC counts from the provided file structure.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -88,13 +104,14 @@ public class TarBeetleSpawn implements IXmlReader
 								for (Node c = b.getFirstChild(); c != null; c = c.getNextSibling())
 								{
 									attrs = c.getAttributes();
-									if (c.getNodeName().equals("point"))
+									final String cName = c.getNodeName();
+									if (cName.equals("point"))
 									{
 										final int x = parseInteger(attrs, "x");
 										final int y = parseInteger(attrs, "y");
 										zone.add(x, y, minZ, maxZ, 0);
 									}
-									else if (c.getNodeName().equals("bannedZone"))
+									else if (cName.equals("bannedZone"))
 									{
 										final Zone bannedZone = new Zone();
 										final int bMinZ = parseInteger(attrs, "minZ");
@@ -125,6 +142,11 @@ public class TarBeetleSpawn implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Stops all active tasks for this spawn zone.<br>
+	 * Cancels the {@code spawnTask} and {@code shotTask}.<br>
+	 * Unloads all individual zones and clears the list.
+	 */
 	public void unload()
 	{
 		if (spawnTask != null)
@@ -141,6 +163,12 @@ public class TarBeetleSpawn implements IXmlReader
 		zones.clear();
 	}
 	
+	/**
+	 * Removes a beetle from the active spawn zones.<br>
+	 * This method identifies the correct zone using a variable.<br>
+	 * It then deletes the {@code Npc} from the game world.
+	 * @param npc The {@code Npc} instance to be removed.
+	 */
 	public void removeBeetle(Npc npc)
 	{
 		zones.get(npc.getVariables().getInt("zoneIndex", 0)).removeSpawn(npc);

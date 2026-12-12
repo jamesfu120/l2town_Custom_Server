@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items that can be bought or sold from an NPC.<br>
+ * It contains the necessary data for the client to display the merchant's inventory.
  * @author ShanSoft
  */
 public class ExBuySellList extends AbstractItemPacket
@@ -34,6 +36,13 @@ public class ExBuySellList extends AbstractItemPacket
 	private Collection<Item> _refundList = null;
 	private final boolean _done;
 	
+	/**
+	 * Creates a new {@code ExBuySellList} for a specific player.<br>
+	 * This constructor populates the list of sellable items from the player's inventory.<br>
+	 * It also checks if the player has any refund items available.
+	 * @param player The {@code Player} whose inventory is being processed.
+	 * @param done A boolean flag indicating whether the transaction process is finished.
+	 */
 	public ExBuySellList(Player player, boolean done)
 	{
 		_sellList = player.getInventory().getAvailableItems(false, false, false);

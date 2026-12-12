@@ -21,5 +21,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<skills>
+			<skill id="39062" level="1" /> <!-- Black Mask Teleport -->
+			<skill id="35009" level="1" /> <!-- Black Mask Power -->
+		</skills>
 	</item>
 </list>

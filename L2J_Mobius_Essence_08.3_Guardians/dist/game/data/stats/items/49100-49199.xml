@@ -11,6 +11,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32039" level="1" /> <!-- Scroll of Escape: Floran -->
 		</skills>
@@ -26,6 +27,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32040" level="1" /> <!-- Scroll of Escape: Giran -->
 		</skills>
@@ -41,6 +43,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32041" level="1" /> <!-- Scroll of Escape: Oren -->
 		</skills>
@@ -56,6 +59,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32042" level="1" /> <!-- Scroll of Escape: Ivory Tower -->
 		</skills>
@@ -71,6 +75,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32043" level="1" /> <!-- Scroll of Escape: Hunters' Village -->
 		</skills>
@@ -86,6 +91,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32044" level="1" /> <!-- Scroll of Escape: Entrance to Cruma Tower -->
 		</skills>
@@ -101,6 +107,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32045" level="1" /> <!-- Teleport Stone: Entrance to Dragon Valley -->
 		</skills>
@@ -116,6 +123,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32046" level="1" /> <!-- Scroll of Escape: Dragon Valley Bridge -->
 		</skills>
@@ -127,6 +135,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="5234" min="1" max="1" chance="33.34" /> <!-- Mysterious Potion -->
 			<item id="49021" min="1" max="1" chance="33.33" /> <!-- Facelifting Potion Pack -->
@@ -140,6 +149,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49023" min="1" max="1" chance="33.34" /> <!-- Scroll: Empower -->
 			<item id="49024" min="1" max="1" chance="33.33" /> <!-- Scroll: Might -->
@@ -154,6 +164,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32012" level="1" /> <!-- High-Quality Dye Chest -->
 		</skills>
@@ -166,6 +177,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32013" level="1" /> <!-- Dye Pack -->
 		</skills>
@@ -177,6 +189,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32014" level="1" /> <!-- Staff Pack -->
 		</skills>
@@ -188,6 +201,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32015" level="1" /> <!-- Fist Weapon Pack -->
 		</skills>
@@ -199,6 +213,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32016" level="1" /> <!-- Spear Weapon Pack -->
 		</skills>
@@ -210,6 +225,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32017" level="1" /> <!-- Blunt Weapon Pack -->
 		</skills>
@@ -221,6 +237,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32018" level="1" /> <!-- Dagger Pack -->
 		</skills>
@@ -232,6 +249,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32019" level="1" /> <!-- One-handed Sword Pack -->
 		</skills>
@@ -243,6 +261,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32020" level="1" /> <!-- Bow Pack -->
 		</skills>
@@ -405,6 +424,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49130" name="Scroll: Summon Piero" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to summon Piero. The summoned Piero chooses a random number from 1 to 6. If your number is larger than Piero's, you obtain some adena. -->
@@ -416,6 +436,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18448" level="1" /> <!-- Scroll: Summon Piero -->
 		</skills>
@@ -430,6 +451,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18449" level="1" /> <!-- Magic Number Cube -->
 		</skills>
@@ -442,6 +464,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49133" name="Venus' Rune - Low Level" additionalName="15-day" type="EtcItem">
 		<!-- Available for 15 d. When in inventory, acquired XP/ SP while hunting +22%. Required level: 1-40. -->
@@ -529,6 +552,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49133" min="1" max="1" chance="100" /> <!-- Venus' Rune - Low Level - 15-day -->
 		</capsuled_items>
@@ -546,6 +570,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49136" min="1" max="1" chance="100" /> <!-- Venus' Rune - High Level - 15-day -->
 		</capsuled_items>
@@ -563,6 +588,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49134" min="1" max="1" chance="100" /> <!-- Dual Swords 11 - 15-day -->
 		</capsuled_items>

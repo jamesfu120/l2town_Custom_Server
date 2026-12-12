@@ -142,7 +142,6 @@
 				<SHOCK>
 					<value level="4">10</value>
 					<value level="5">15</value>
-					<value level="6">20</value>
 				</SHOCK>
 			</effect>
 		</effects>
@@ -461,7 +460,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>

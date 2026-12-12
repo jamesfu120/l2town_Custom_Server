@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.data.holders.AttendanceItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of attendance reward data from XML files.<br>
+ * It maps configuration values to {@code AttendanceRewardsConfig} for use in the game server.
  * @author Mobius
  */
 public class AttendanceRewardData implements IXmlReader
@@ -41,11 +43,21 @@ public class AttendanceRewardData implements IXmlReader
 	private final List<AttendanceItemHolder> _rewards = new ArrayList<>();
 	private int _rewardsCount = 0;
 	
+	/**
+	 * Initializes a new instance of {@code AttendanceRewardData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by the game server.
+	 */
 	protected AttendanceRewardData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the attendance reward data from the configuration file.<br>
+	 * This method checks if rewards are enabled in {@code AttendanceRewardsConfig}.<br>
+	 * It clears existing rewards and parses the XML file if enabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -62,6 +74,13 @@ public class AttendanceRewardData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the reward list.<br>
+	 * This method reads items from the XML file and validates their IDs.<br>
+	 * Valid rewards are added to the internal collection.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -87,16 +106,32 @@ public class AttendanceRewardData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the list of all attendance rewards.<br>
+	 * This method returns the internal collection of {@code AttendanceItemHolder} objects.
+	 * @return a {@code List} containing all loaded {@code AttendanceItemHolder} items.
+	 */
 	public List<AttendanceItemHolder> getRewards()
 	{
 		return _rewards;
 	}
 	
+	/**
+	 * Retrieves the total number of rewards.<br>
+	 * This value represents the size of the reward list.
+	 * @return The count of rewards as an {@code int}.
+	 */
 	public int getRewardsCount()
 	{
 		return _rewardsCount;
 	}
 	
+	/**
+	 * Retrieves the global instance of {@code AttendanceRewardData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access the loaded attendance reward data from anywhere in the code.
+	 * @return The single instance of {@code AttendanceRewardData}.
+	 */
 	public static AttendanceRewardData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

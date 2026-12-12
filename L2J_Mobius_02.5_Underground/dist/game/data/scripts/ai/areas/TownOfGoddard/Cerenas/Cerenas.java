@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q10369_NoblesseSoulTesting.Q10369_NoblesseSoulTesting;
 
 /**
- * Cerenas AI.
+ * This class handles the artificial intelligence for the {@code Cerenas} NPC.<br>
+ * It defines the behaviors and logic specific to this entity within its area.
  * @author Gladicek
  */
 public class Cerenas extends Script
@@ -35,12 +36,25 @@ public class Cerenas extends Script
 	// Item
 	private static final int NOBLESSE_TIARA = 7694;
 	
+	/**
+	 * Private constructor for the {@code Cerenas} class.<br>
+	 * This constructor initializes the NPC and talk ID settings.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Cerenas()
 	{
 		addStartNpc(CERENAS);
 		addTalkId(CERENAS);
 	}
 	
+	/**
+	 * Handles specific interactions for the {@code Cerenas} NPC.<br>
+	 * It checks quest progress and gives items based on the event type.
+	 * @param event The name of the action triggered by the player.
+	 * @param npc The {@code Npc} instance performing the action.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The filename of the HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -68,6 +82,11 @@ public class Cerenas extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Cerenas} class.<br>
+	 * It initializes a new instance of the {@code Cerenas} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Cerenas();

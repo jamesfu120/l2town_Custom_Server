@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class represents a skill that is bound to an item.<br>
+ * It extends {@code SkillHolder} to provide specific functionality for items that grant skills.
  * @author UnAfraid, Mobius
  */
 public class ItemSkillHolder extends SkillHolder
@@ -32,6 +34,16 @@ public class ItemSkillHolder extends SkillHolder
 	private final int _chance;
 	private final int _value;
 	
+	/**
+	 * Creates a new {@code ItemSkillHolder} instance.<br>
+	 * This constructor initializes the skill properties and item-specific values.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The primary level of the skill.
+	 * @param skillSubLevel The secondary sub-level of the skill.
+	 * @param type The {@code ItemSkillType} associated with this item skill.
+	 * @param chance The probability chance for the skill to trigger.
+	 * @param value The numerical value assigned to the skill effect.
+	 */
 	public ItemSkillHolder(int skillId, int skillLevel, int skillSubLevel, ItemSkillType type, int chance, int value)
 	{
 		super(skillId, skillLevel, skillSubLevel);
@@ -40,16 +52,31 @@ public class ItemSkillHolder extends SkillHolder
 		_value = value;
 	}
 	
+	/**
+	 * Retrieves the skill type associated with this item.<br>
+	 * This method returns the {@code ItemSkillType} assigned to the holder.
+	 * @return the {@code ItemSkillType} of the item skill.
+	 */
 	public ItemSkillType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the activation chance for this item skill.<br>
+	 * The value represents the probability of the skill triggering.
+	 * @return the {@code int} chance value.
+	 */
 	public int getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Retrieves the numerical value associated with this item skill.<br>
+	 * This value is used to determine the strength of the skill effect.
+	 * @return The {@code int} value of the skill.
+	 */
 	public int getValue()
 	{
 		return _value;

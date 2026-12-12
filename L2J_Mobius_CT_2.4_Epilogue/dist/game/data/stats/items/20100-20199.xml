@@ -12,6 +12,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="time" val="1440" />
 		<skills>
 			<skill id="21014" level="1" /> <!-- Scissors -->
@@ -57,6 +58,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="480" />
@@ -75,6 +77,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="480" />
@@ -93,6 +96,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="480" />
@@ -111,6 +115,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="480" />
@@ -128,6 +133,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="time" val="720" />
 	</item>
 	<item id="20108" type="EtcItem" name="Santa Claus' Weapon Exchange Ticket - 12-hour limited period">
@@ -139,6 +145,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="time" val="720" />
 	</item>
 	<item id="20109" type="Weapon" name="Sword of Revolution (Event) - 4-hour limited period">
@@ -158,6 +165,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -188,6 +196,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -218,6 +227,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -249,6 +259,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -280,6 +291,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -311,6 +323,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -342,6 +355,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -373,6 +387,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -406,6 +421,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -437,6 +453,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -469,6 +486,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -499,6 +517,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -534,6 +553,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -569,6 +589,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -603,6 +624,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -633,6 +655,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -663,6 +686,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -694,6 +718,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -725,6 +750,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -756,6 +782,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -787,6 +814,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -818,6 +846,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -851,6 +880,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -882,6 +912,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -914,6 +945,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -945,6 +977,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -980,6 +1013,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1015,6 +1049,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1049,6 +1084,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1079,6 +1115,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1109,6 +1146,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1140,6 +1178,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1171,6 +1210,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1202,6 +1242,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1233,6 +1274,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1264,6 +1306,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1297,6 +1340,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1328,6 +1372,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1360,6 +1405,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1391,6 +1437,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1426,6 +1473,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1461,6 +1509,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1495,6 +1544,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1526,6 +1576,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1557,6 +1608,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1589,6 +1641,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1621,6 +1674,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1653,6 +1707,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1685,6 +1740,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1717,6 +1773,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1751,6 +1808,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1783,6 +1841,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1816,6 +1875,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1848,6 +1908,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1884,6 +1945,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1920,6 +1982,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -1955,6 +2018,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -1986,6 +2050,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2017,6 +2082,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2049,6 +2115,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2081,6 +2148,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2113,6 +2181,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2145,6 +2214,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2177,6 +2247,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2211,6 +2282,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2243,6 +2315,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2276,6 +2349,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<stats>
@@ -2308,6 +2382,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -2344,6 +2419,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">
@@ -2380,6 +2456,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="240" />
 		<conditions msgId="1518">

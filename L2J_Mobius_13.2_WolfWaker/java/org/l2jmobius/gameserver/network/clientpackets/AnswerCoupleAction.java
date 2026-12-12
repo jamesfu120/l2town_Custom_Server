@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Handles the client response for a couple action request.<br>
+ * This packet processes the interaction between two players when they perform a social action together.
  * @author JIV
  */
 public class AnswerCoupleAction extends ClientPacket
@@ -51,39 +53,47 @@ public class AnswerCoupleAction extends ClientPacket
 			return;
 		}
 		
-		if ((target.getMultiSocialTarget() != player.getObjectId()) || (target.getMultiSociaAction() != _actionId))
+		final int objectId = player.getObjectId();
+		if ((target.getMultiSocialTarget() != objectId) || (target.getMultiSociaAction() != _actionId))
 		{
 			return;
 		}
 		
-		if (_answer == 0) // cancel
+		switch (_answer)
 		{
-			target.sendPacket(SystemMessageId.THE_COUPLE_ACTION_REQUEST_HAS_BEEN_DENIED);
-		}
-		else if (_answer == 1) // approve
-		{
-			final int distance = (int) player.calculateDistance2D(target);
-			if ((distance > 125) || (distance < 15) || (player.getObjectId() == target.getObjectId()))
+			case 0: // Cancel.
 			{
-				player.sendPacket(SystemMessageId.THE_REQUEST_CANNOT_BE_COMPLETED_BECAUSE_THE_TARGET_DOES_NOT_MEET_LOCATION_REQUIREMENTS);
-				target.sendPacket(SystemMessageId.THE_REQUEST_CANNOT_BE_COMPLETED_BECAUSE_THE_TARGET_DOES_NOT_MEET_LOCATION_REQUIREMENTS);
-				return;
+				target.sendPacket(SystemMessageId.THE_COUPLE_ACTION_REQUEST_HAS_BEEN_DENIED);
+				break;
 			}
-			
-			int heading = LocationUtil.calculateHeadingFrom(player, target);
-			player.broadcastPacket(new ExRotation(player.getObjectId(), heading));
-			player.setHeading(heading);
-			heading = LocationUtil.calculateHeadingFrom(target, player);
-			target.setHeading(heading);
-			target.broadcastPacket(new ExRotation(target.getObjectId(), heading));
-			player.broadcastPacket(new SocialAction(player.getObjectId(), _actionId));
-			target.broadcastPacket(new SocialAction(_objectId, _actionId));
-		}
-		else if (_answer == -1) // refused
-		{
-			final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_SET_TO_REFUSE_COUPLE_ACTIONS_AND_CANNOT_BE_REQUESTED_FOR_A_COUPLE_ACTION);
-			sm.addPcName(player);
-			target.sendPacket(sm);
+			case 1: // Approve.
+			{
+				final int distance = (int) player.calculateDistance2D(target);
+				final int targetObjectId = target.getObjectId();
+				if ((distance > 125) || (distance < 15) || (objectId == targetObjectId))
+				{
+					player.sendPacket(SystemMessageId.THE_REQUEST_CANNOT_BE_COMPLETED_BECAUSE_THE_TARGET_DOES_NOT_MEET_LOCATION_REQUIREMENTS);
+					target.sendPacket(SystemMessageId.THE_REQUEST_CANNOT_BE_COMPLETED_BECAUSE_THE_TARGET_DOES_NOT_MEET_LOCATION_REQUIREMENTS);
+					return;
+				}
+				
+				int heading = LocationUtil.calculateHeadingFrom(player, target);
+				player.broadcastPacket(new ExRotation(objectId, heading));
+				player.setHeading(heading);
+				heading = LocationUtil.calculateHeadingFrom(target, player);
+				target.setHeading(heading);
+				target.broadcastPacket(new ExRotation(targetObjectId, heading));
+				player.broadcastPacket(new SocialAction(objectId, _actionId));
+				target.broadcastPacket(new SocialAction(_objectId, _actionId));
+				break;
+			}
+			case -1: // Refused.
+			{
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_SET_TO_REFUSE_COUPLE_ACTIONS_AND_CANNOT_BE_REQUESTED_FOR_A_COUPLE_ACTION);
+				sm.addPcName(player);
+				target.sendPacket(sm);
+				break;
+			}
 		}
 		
 		target.setMultiSocialAction(0, 0);

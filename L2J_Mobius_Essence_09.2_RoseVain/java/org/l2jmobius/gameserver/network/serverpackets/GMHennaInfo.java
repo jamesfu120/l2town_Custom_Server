@@ -25,13 +25,15 @@ import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.HennaPoten;
 import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * This server packet sends the player's henna information using the Game Master's UI.
+ * This packet sends a player's henna information to the client.<br>
+ * It is specifically used for displaying data within the Game Master's UI.
  * @author Mobius
  */
 public class GMHennaInfo extends ServerPacket
@@ -39,10 +41,15 @@ public class GMHennaInfo extends ServerPacket
 	private final Player _player;
 	private final List<HennaPoten> _hennas = new ArrayList<>();
 	
+	/**
+	 * This constructor initializes the packet with a specific player's henna data.<br>
+	 * It collects all non-null {@code HennaPoten} items from the {@code Player}.
+	 * @param player The {@code Player} whose henna information will be sent.
+	 */
 	public GMHennaInfo(Player player)
 	{
 		_player = player;
-		for (HennaPoten henna : _player.getHennaPotenList())
+		for (HennaPoten henna : _player.getHennaList().getPotenList())
 		{
 			if (henna != null)
 			{
@@ -55,12 +62,13 @@ public class GMHennaInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.GM_HENNA_INFO.writeId(this, buffer);
-		buffer.writeShort(_player.getHennaValue(BaseStat.INT)); // equip INT
-		buffer.writeShort(_player.getHennaValue(BaseStat.STR)); // equip STR
-		buffer.writeShort(_player.getHennaValue(BaseStat.CON)); // equip CON
-		buffer.writeShort(_player.getHennaValue(BaseStat.MEN)); // equip MEN
-		buffer.writeShort(_player.getHennaValue(BaseStat.DEX)); // equip DEX
-		buffer.writeShort(_player.getHennaValue(BaseStat.WIT)); // equip WIT
+		final HennaList hennas = _player.getHennaList();
+		buffer.writeShort(hennas.getValue(BaseStat.INT)); // equip INT
+		buffer.writeShort(hennas.getValue(BaseStat.STR)); // equip STR
+		buffer.writeShort(hennas.getValue(BaseStat.CON)); // equip CON
+		buffer.writeShort(hennas.getValue(BaseStat.MEN)); // equip MEN
+		buffer.writeShort(hennas.getValue(BaseStat.DEX)); // equip DEX
+		buffer.writeShort(hennas.getValue(BaseStat.WIT)); // equip WIT
 		buffer.writeShort(0); // equip LUC
 		buffer.writeShort(0); // equip CHA
 		buffer.writeInt(3); // Slots

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about a player's subclass to the client.<br>
+ * It is used to synchronize subclass data such as type and specific details.
  * @author Sdw
  */
 public class ExSubjobInfo extends ServerPacket
@@ -37,6 +39,13 @@ public class ExSubjobInfo extends ServerPacket
 	private final int _type;
 	private final List<SubInfo> _subs;
 	
+	/**
+	 * Creates a new {@code ExSubjobInfo} packet for a specific player.<br>
+	 * This constructor initializes the class, race, and subclass information.<br>
+	 * It populates the list of sub-information based on the player's current data.
+	 * @param player The {@code Player} object to retrieve data from.
+	 * @param type The {@code SubclassInfoType} used to determine the packet type.
+	 */
 	public ExSubjobInfo(Player player, SubclassInfoType type)
 	{
 		_currClassId = player.getPlayerClass().getId();

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="30500" level="70" type="VillageMasterOrc" name="Osborn" title="High Prefect">
+	<npc id="30500" level="70" type="Folk" name="Osborn" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -114,7 +114,7 @@
 			<height normal="29" />
 		</collision>
 	</npc>
-	<npc id="30503" level="70" type="VillageMasterDwarf" name="Rikadio" title="Warehouse Chief">
+	<npc id="30503" level="70" type="Folk" name="Rikadio" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -152,7 +152,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="30504" level="70" type="VillageMasterDwarf" name="Mendio" title="Head Blacksmith">
+	<npc id="30504" level="70" type="Folk" name="Mendio" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -190,7 +190,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="30505" level="70" type="VillageMasterOrc" name="Drikus" title="High Prefect">
+	<npc id="30505" level="70" type="Folk" name="Drikus" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -304,7 +304,7 @@
 			<height normal="29" />
 		</collision>
 	</npc>
-	<npc id="30508" level="70" type="VillageMasterOrc" name="Castor" title="High Prefect">
+	<npc id="30508" level="70" type="Folk" name="Castor" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -418,7 +418,7 @@
 			<height normal="29" />
 		</collision>
 	</npc>
-	<npc id="30511" level="70" type="VillageMasterDwarf" name="Gesto" title="Warehouse Chief">
+	<npc id="30511" level="70" type="Folk" name="Gesto" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -457,7 +457,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="30512" level="70" type="VillageMasterDwarf" name="Kusto" title="Head Blacksmith">
+	<npc id="30512" level="70" type="Folk" name="Kusto" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -496,7 +496,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="30513" level="70" type="VillageMasterOrc" name="Penatus" title="High Prefect">
+	<npc id="30513" level="70" type="Folk" name="Penatus" title="High Prefect">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -763,7 +763,7 @@
 			<height normal="18" />
 		</collision>
 	</npc>
-	<npc id="30520" level="70" type="VillageMasterDwarf" name="Reed" title="Warehouse Chief">
+	<npc id="30520" level="70" type="Folk" name="Reed" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -953,7 +953,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="30525" level="70" type="VillageMasterDwarf" name="Bronk" title="Head Blacksmith">
+	<npc id="30525" level="70" type="Folk" name="Bronk" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1078,7 +1078,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -1116,7 +1116,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -1154,7 +1154,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2493,7 +2493,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="30565" level="70" type="VillageMasterOrc" name="Kakai" title="Pa'agrio Lord">
+	<npc id="30565" level="70" type="Folk" name="Kakai" title="Pa'agrio Lord">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -2809,7 +2809,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2847,7 +2847,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -3578,7 +3578,7 @@
 			<height normal="25.5" />
 		</collision>
 	</npc>
-	<npc id="30594" level="70" type="VillageMasterDwarf" name="Ranspo" title="Warehouse Chief">
+	<npc id="30594" level="70" type="Folk" name="Ranspo" title="Warehouse Chief">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -3616,7 +3616,7 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
-	<npc id="30595" level="70" type="VillageMasterDwarf" name="Opix" title="Head Blacksmith">
+	<npc id="30595" level="70" type="Folk" name="Opix" title="Head Blacksmith">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="85" />

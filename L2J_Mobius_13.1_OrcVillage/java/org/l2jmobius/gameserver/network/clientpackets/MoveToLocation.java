@@ -45,6 +45,10 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.sayune.ExFlyMove;
 import org.l2jmobius.gameserver.network.serverpackets.sayune.ExFlyMoveBroadcast;
 
+/**
+ * Handles a request from the client to move a player to a specific {@code Location}.<br>
+ * This packet processes movement logic and validates the destination coordinates.
+ */
 public class MoveToLocation extends ClientPacket
 {
 	private int _targetX;
@@ -105,9 +109,10 @@ public class MoveToLocation extends ClientPacket
 		}
 		
 		// Check for possible door logout and move over exploit. Also checked at ValidatePosition.
-		if (DoorData.getInstance().checkIfDoorsBetween(player.getLastServerPosition(), player.getLocation(), player.getInstanceWorld()))
+		final Location lastServerPosition = player.getLastServerPosition();
+		if (DoorData.getInstance().checkIfDoorsBetween(lastServerPosition, player.getLocation(), player.getInstanceWorld()))
 		{
-			player.stopMove(player.getLastServerPosition());
+			player.stopMove(lastServerPosition);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
@@ -128,20 +133,22 @@ public class MoveToLocation extends ClientPacket
 		}
 		else // 0
 		{
-			if (!PlayerConfig.ENABLE_KEYBOARD_MOVEMENT && !player.inObserverMode())
+			if (!PlayerConfig.ENABLE_KEYBOARD_MOVEMENT && !player.getObserverMode().isActive())
 			{
 				return;
 			}
 			
-			final int dx = _originX - player.getX();
-			final int dy = _originY - player.getY();
+			final int playerX = player.getX();
+			final int playerY = player.getY();
+			final int dx = _originX - playerX;
+			final int dy = _originY - playerY;
 			if (((dx * dx) + (dy * dy)) < 1000000) // 1000 distance ^2
 			{
 				player.setSyncedXYZ(_originX, _originY, _originZ);
 			}
 			
 			player.setCursorKeyMovement(true);
-			player.setLastServerPosition(player.getX(), player.getY(), player.getZ());
+			player.setLastServerPosition(playerX, playerY, player.getZ());
 		}
 		
 		final AdminTeleportType teleMode = player.getTeleMode();

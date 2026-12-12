@@ -27,8 +27,16 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to provide a list of available PvP books.<br>
+ * It contains the necessary data for the client to display these items in the user interface.
+ */
 public class PvpBookList extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code PvpBookList} packet.<br>
+	 * This constructor initializes the object for sending to the client.
+	 */
 	public PvpBookList()
 	{
 	}

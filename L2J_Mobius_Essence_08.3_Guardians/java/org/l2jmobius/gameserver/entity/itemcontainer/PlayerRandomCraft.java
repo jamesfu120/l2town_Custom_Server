@@ -47,6 +47,9 @@ import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftRandomM
 import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftRandomRefresh;
 
 /**
+ * Handles the logic for players interacting with random crafting systems.<br>
+ * This class manages requests to create, refresh, and view random craft rewards.<br>
+ * It processes {@code RandomCraftRequest} objects and updates player inventory data.
  * @author Mode
  */
 public class PlayerRandomCraft
@@ -63,11 +66,21 @@ public class PlayerRandomCraft
 	private int _craftPoints = 0;
 	private boolean _isSayhaRoll = false;
 	
+	/**
+	 * Creates a new instance of {@code PlayerRandomCraft}.<br>
+	 * This constructor initializes the craft data for a specific player.
+	 * @param player The {@code Player} object associated with this craft.
+	 */
 	public PlayerRandomCraft(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Loads the random craft data from the database.<br>
+	 * This method retrieves points and items for the current {@code Player}.<br>
+	 * If no record exists, it calls {@code storeNew()} to initialize the data.
+	 */
 	public void restore()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -110,6 +123,11 @@ public class PlayerRandomCraft
 		}
 	}
 	
+	/**
+	 * Saves the current random craft data to the database.<br>
+	 * This method updates all points and reward items for the player.<br>
+	 * It handles the persistence of up to 5 reward slots.
+	 */
 	public void store()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -146,6 +164,11 @@ public class PlayerRandomCraft
 		}
 	}
 	
+	/**
+	 * Saves a new {@code RandomCraft} entry into the database.<br>
+	 * This method initializes all values to their default states.<br>
+	 * It uses the current player's object ID and craft points.
+	 */
 	public void storeNew()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -171,6 +194,11 @@ public class PlayerRandomCraft
 		}
 	}
 	
+	/**
+	 * Refreshes the random craft rewards for the player.<br>
+	 * This method checks if the player has enough {@code fullCraftPoints} and pays the required fee.<br>
+	 * It updates the reward list and sends the necessary packets to the client.
+	 */
 	public void refresh()
 	{
 		if (_player.hasItemRequest() || _player.hasRequest(RandomCraftRequest.class))
@@ -225,6 +253,12 @@ public class PlayerRandomCraft
 		_player.removeRequest(RandomCraftRequest.class);
 	}
 	
+	/**
+	 * Generates a new random reward item for the crafting process.<br>
+	 * It ensures that the selected reward is not already present in the current list.<br>
+	 * Returns {@code null} if no data is available.
+	 * @return A unique {@code RandomCraftRewardItemHolder} or {@code null}.
+	 */
 	private RandomCraftRewardItemHolder getNewReward()
 	{
 		if (RandomCraftData.getInstance().isEmpty())
@@ -249,6 +283,12 @@ public class PlayerRandomCraft
 		return result;
 	}
 	
+	/**
+	 * Executes the random craft action for the player.<br>
+	 * This method checks if the player is eligible to perform a craft.<br>
+	 * It deducts the required fee and grants a random reward item from the list.<br>
+	 * The result is then sent to the player as a network packet.
+	 */
 	public void make()
 	{
 		if (_player.hasItemRequest() || _player.hasRequest(RandomCraftRequest.class) || (_rewardList.size() < 5) || _rewardList.contains(null))
@@ -279,21 +319,43 @@ public class PlayerRandomCraft
 		_player.removeRequest(RandomCraftRequest.class);
 	}
 	
+	/**
+	 * Retrieves the list of rewards for a random craft.<br>
+	 * This method returns all {@code RandomCraftRewardItemHolder} objects associated with the current craft.
+	 * @return A {@code List} containing the reward items.
+	 */
 	public List<RandomCraftRewardItemHolder> getRewards()
 	{
 		return _rewardList;
 	}
 	
+	/**
+	 * Retrieves the current amount of full craft points.<br>
+	 * This value represents the total points available for crafting.
+	 * @return The number of {@code int} full craft points.
+	 */
 	public int getFullCraftPoints()
 	{
 		return _fullCraftPoints;
 	}
 	
+	/**
+	 * Adds a specific amount of full craft points to the player.<br>
+	 * This method updates the internal point balance without broadcasting the change.
+	 * @param value The number of points to add.
+	 */
 	public void addFullCraftPoints(int value)
 	{
 		addFullCraftPoints(value, false);
 	}
 	
+	/**
+	 * Adds a specific amount of full craft points to the player.<br>
+	 * This method updates the internal point total and handles potential overflows.<br>
+	 * It also manages the Sayha roll status based on the added value.
+	 * @param value The number of points to add.
+	 * @param broadcast Whether to send a packet update to the player if {@code true}.
+	 */
 	public void addFullCraftPoints(int value, boolean broadcast)
 	{
 		_fullCraftPoints = Math.min(_fullCraftPoints + value, MAX_FULL_CRAFT_POINTS);
@@ -313,12 +375,23 @@ public class PlayerRandomCraft
 		}
 	}
 	
+	/**
+	 * Subtracts a specific amount from the player's full craft points.<br>
+	 * This method updates the internal point balance and sends an update packet to the {@code Player}.
+	 * @param value The amount of points to remove.
+	 */
 	public void removeFullCraftPoints(int value)
 	{
 		_fullCraftPoints -= value;
 		_player.sendPacket(new ExCraftInfo(_player));
 	}
 	
+	/**
+	 * Adds a specific amount of points to the crafting gauge.<br>
+	 * This method updates the current craft points and handles overflow into full craft points.<br>
+	 * It also sends a notification message to the player.
+	 * @param value The number of points to add.
+	 */
 	public void addCraftPoints(int value)
 	{
 		if ((_craftPoints - 1) < MAX_CRAFT_POINTS)
@@ -342,21 +415,41 @@ public class PlayerRandomCraft
 		_player.sendPacket(new ExCraftInfo(_player));
 	}
 	
+	/**
+	 * Retrieves the current amount of craft points.<br>
+	 * This value represents the available points for crafting.
+	 * @return the current number of {@code craftPoints}.
+	 */
 	public int getCraftPoints()
 	{
 		return _craftPoints;
 	}
 	
+	/**
+	 * Sets whether the current craft is a Sayha roll.<br>
+	 * This updates the {@code _isSayhaRoll} flag for the player's random craft.
+	 * @param value The boolean value to set for the Sayha roll status.
+	 */
 	public void setIsSayhaRoll(boolean value)
 	{
 		_isSayhaRoll = value;
 	}
 	
+	/**
+	 * Checks if the current random craft is a Sayha roll.
+	 * @return {@code true} if it is a Sayha roll, {@code false} otherwise.
+	 */
 	public boolean isSayhaRoll()
 	{
 		return _isSayhaRoll;
 	}
 	
+	/**
+	 * Calculates the number of locked items in the reward list.<br>
+	 * It iterates through all {@code RandomCraftRewardItemHolder} objects.<br>
+	 * It counts how many of these holders have their locked status set to {@code true}.
+	 * @return The total count of locked slots.
+	 */
 	public int getLockedSlotCount()
 	{
 		int count = 0;

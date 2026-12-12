@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a vehicle has successfully started.<br>
+ * It informs the player that they can now operate the vehicle.
  * @author Kerberos
  */
 public class VehicleStarted extends ServerPacket
@@ -30,8 +32,11 @@ public class VehicleStarted extends ServerPacket
 	private final int _state;
 	
 	/**
-	 * @param boat
-	 * @param state
+	 * This constructor initializes a new {@code VehicleStarted} packet.<br>
+	 * It sets the object ID from the provided {@code Creature}.<br>
+	 * It also stores the current vehicle state.
+	 * @param boat The {@code Creature} representing the boat.
+	 * @param state The integer value representing the current state.
 	 */
 	public VehicleStarted(Creature boat, int state)
 	{

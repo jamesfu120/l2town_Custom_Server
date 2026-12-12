@@ -28,14 +28,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target is currently outside of a peace zone.<br>
+ * This condition prevents skills from being used against players in protected areas.
  * @author Liamxroy
  */
 public class OpNotInPeacezoneSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if an area is not a peace zone.<br>
+	 * This constructor initializes the condition using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpNotInPeacezoneSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition returns {@code false} if the {@code caster} is currently inside a peace zone.<br>
+	 * It ensures that combat actions cannot be performed in protected areas.
+	 * @param caster The creature attempting to cast the skill.
+	 * @param skill The skill being used.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the caster is outside a peace zone, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

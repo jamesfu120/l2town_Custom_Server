@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.mechanics.buylist.Product;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send a list of available products to the client.<br>
+ * It contains data for {@code ProductList} objects to populate the buy list interface.
+ */
 public class BuyList extends ServerPacket
 {
 	private final int _listId;
@@ -36,6 +40,13 @@ public class BuyList extends ServerPacket
 	private final long _money;
 	private double _taxRate = 0;
 	
+	/**
+	 * Creates a new {@code BuyList} packet.<br>
+	 * This constructor initializes the list with products, money, and tax rates.
+	 * @param list The {@code BuyListHolder} containing the items to display.
+	 * @param currentMoney The amount of money currently held by the player.
+	 * @param taxRate The percentage of tax applied to purchases.
+	 */
 	public BuyList(BuyListHolder list, long currentMoney, double taxRate)
 	{
 		_listId = list.getListId();
@@ -56,8 +67,9 @@ public class BuyList extends ServerPacket
 		{
 			if ((product.getCount() > 0) || !product.hasLimitedStock())
 			{
-				buffer.writeInt(product.getItemId());
-				buffer.writeInt(product.getItemId());
+				final int itemId = product.getItemId();
+				buffer.writeInt(itemId);
+				buffer.writeInt(itemId);
 				buffer.writeInt(0);
 				buffer.writeLong(product.getCount() < 0 ? 0 : product.getCount());
 				buffer.writeShort(product.getItem().getType2());
@@ -80,7 +92,7 @@ public class BuyList extends ServerPacket
 				buffer.writeShort(0);
 				buffer.writeShort(0);
 				buffer.writeShort(0);
-				if ((product.getItemId() >= 3960) && (product.getItemId() <= 4026))
+				if ((itemId >= 3960) && (itemId <= 4026))
 				{
 					buffer.writeLong((long) (product.getPrice() * RatesConfig.RATE_SIEGE_GUARDS_PRICE * (1 + _taxRate)));
 				}

@@ -56,6 +56,7 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionLogicNot;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionLogicOr;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionMinDistance;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionMinimumVitalityPoints;
+import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerAcademy;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerActiveEffectId;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerActiveSkillId;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerAgathionId;
@@ -66,7 +67,6 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanRefuelAir
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanResurrect;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSummonPet;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSummonServitor;
-import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSummonSiegeGolem;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSweep;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanSwitchSubclass;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerCanTakeCastle;
@@ -96,6 +96,7 @@ import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerInvSize;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsClanLeader;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsHero;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsInCombat;
+import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsNoble;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsOnSide;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerIsPvpFlagged;
 import org.l2jmobius.gameserver.mechanics.conditions.ConditionPlayerLandingZone;
@@ -147,6 +148,7 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.mechanics.stats.functions.FuncTemplate;
 
 /**
+ * Base class for handling and parsing XML documents.
  * @author mkizub, Mobius
  */
 public abstract class DocumentBase
@@ -156,11 +158,19 @@ public abstract class DocumentBase
 	private final File _file;
 	protected final Map<String, String[]> _tables = new HashMap<>();
 	
+	/**
+	 * Initializes a new {@code DocumentBase} bound to the given file.
+	 * @param pFile the {@code File} to load data from
+	 */
 	protected DocumentBase(File pFile)
 	{
 		_file = pFile;
 	}
 	
+	/**
+	 * Reads and parses the XML file into a {@code Document}, delegating to {@code parseDocument}.
+	 * @return the parsed {@code Document}, or {@code null} on error
+	 */
 	public Document parse()
 	{
 		Document document = null;
@@ -188,21 +198,40 @@ public abstract class DocumentBase
 	
 	protected abstract String getTableValue(String name, int idx);
 	
+	/**
+	 * Clears all entries from the internal table collection.
+	 */
 	protected void resetTable()
 	{
 		_tables.clear();
 	}
 	
+	/**
+	 * Registers a data table under the given name.
+	 * @param name the unique table identifier
+	 * @param table the string values for this table
+	 */
 	protected void setTable(String name, String[] table)
 	{
 		_tables.put(name, table);
 	}
 	
+	/**
+	 * Parses a node against the given template using a {@code null} effect scope.
+	 * @param node the XML {@code Node} to process
+	 * @param template the reference object receiving parsed data
+	 */
 	protected void parseTemplate(Node node, Object template)
 	{
 		parseTemplate(node, template, null);
 	}
 	
+	/**
+	 * Parses a node to extract conditions and arithmetic functions, applying them to the template within the given scope.
+	 * @param node the {@code Node} containing the data to parse
+	 * @param template the {@code Object} that receives the parsed data
+	 * @param effectScope the {@code EffectScope} providing effect context
+	 */
 	protected void parseTemplate(Node node, Object template, EffectScope effectScope)
 	{
 		Condition condition = null;
@@ -223,9 +252,10 @@ public abstract class DocumentBase
 			}
 			else if ((condition != null) && (msgId != null))
 			{
-				condition.setMessageId(Integer.decode(getValue(msgId.getNodeValue(), null)));
+				final String msgIdVal = msgId.getNodeValue();
+				condition.setMessageId(Integer.decode(getValue(msgIdVal, null)));
 				final Node addName = n.getAttributes().getNamedItem("addName");
-				if ((addName != null) && (Integer.decode(getValue(msgId.getNodeValue(), null)) > 0))
+				if ((addName != null) && (Integer.decode(getValue(msgIdVal, null)) > 0))
 				{
 					condition.addName();
 				}
@@ -265,6 +295,13 @@ public abstract class DocumentBase
 		}
 	}
 	
+	/**
+	 * Parses node attributes into a {@code FuncTemplate} and attaches it to the template, which must be an {@code ItemTemplate}.
+	 * @param n the XML {@code Node} holding the stat data
+	 * @param template the object being processed, which must be an {@code ItemTemplate}
+	 * @param functionName the function name to associate with the stat
+	 * @param attachCond the condition required to attach the function
+	 */
 	protected void attachFunc(Node n, Object template, String functionName, Condition attachCond)
 	{
 		final Stat stat = Stat.valueOfXml(n.getAttributes().getNamedItem("stat").getNodeValue());
@@ -299,12 +336,11 @@ public abstract class DocumentBase
 	}
 	
 	/**
-	 * Process the alternative stats format for "share", "enchant", and "enchanthp" tags where stats are defined as element nodes.<br>
-	 * For example: &lt;enchant&gt;&lt;pDef&gt;0&lt;/pDef&gt;&lt;/enchant&gt; instead of &lt;enchant stat="pDef" val="0" /&gt;
-	 * @param n the node containing stat elements
-	 * @param template the template to attach stats to
-	 * @param functionName the function name ("share", "enchant" or "enchanthp")
-	 * @param attachCond the condition for attachment
+	 * Parses each child element as a stat and attaches a {@code FuncTemplate} to the template, which must be an {@code ItemTemplate}.
+	 * @param n the XML node containing the stat definitions
+	 * @param template the object being parsed, expected to be an {@code ItemTemplate}
+	 * @param functionName the function name to associate with the stats
+	 * @param attachCond the condition required to attach the function
 	 */
 	protected void processAlternativeFuncFormat(Node n, Object template, String functionName, Condition attachCond)
 	{
@@ -372,6 +408,12 @@ public abstract class DocumentBase
 		}
 	}
 	
+	/**
+	 * Parses a node into the matching {@code Condition} by dispatching on its element name.
+	 * @param node the XML {@code Node} containing the condition data
+	 * @param template the context object used while parsing
+	 * @return the parsed {@code Condition}, or {@code null} if none matches
+	 */
 	protected Condition parseCondition(Node node, Object template)
 	{
 		Node n = node;
@@ -426,6 +468,12 @@ public abstract class DocumentBase
 		return condition;
 	}
 	
+	/**
+	 * Parses an {@code <and>} node into a {@code ConditionLogicAnd} aggregating its child conditions.
+	 * @param node the XML {@code Node} containing the logic conditions
+	 * @param template the context object used while parsing
+	 * @return the resulting {@code ConditionLogicAnd}
+	 */
 	protected Condition parseLogicAnd(Node node, Object template)
 	{
 		final ConditionLogicAnd cond = new ConditionLogicAnd();
@@ -446,6 +494,12 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses an {@code <or>} node into a {@code ConditionLogicOr} aggregating its child conditions.
+	 * @param node the XML {@code Node} representing the logic group
+	 * @param template the context object used while parsing
+	 * @return the resulting {@code ConditionLogicOr}
+	 */
 	protected Condition parseLogicOr(Node node, Object template)
 	{
 		final ConditionLogicOr cond = new ConditionLogicOr();
@@ -466,6 +520,12 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Wraps the first child element condition in a {@code ConditionLogicNot}.
+	 * @param node the {@code Node} containing the logic definition
+	 * @param template the context object used while parsing
+	 * @return the resulting {@code ConditionLogicNot}, or {@code null} if no child element exists
+	 */
 	protected Condition parseLogicNot(Node node, Object template)
 	{
 		Node n = node;
@@ -481,6 +541,12 @@ public abstract class DocumentBase
 		return null;
 	}
 	
+	/**
+	 * Parses a {@code <player>} node attributes into a combined {@code Condition}.
+	 * @param n the XML {@code Node} containing the condition data
+	 * @param template the context object used to resolve node values
+	 * @return the parsed player {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parsePlayerCondition(Node n, Object template)
 	{
 		Condition cond = null;
@@ -583,6 +649,12 @@ public abstract class DocumentBase
 					cond = joinAnd(cond, new ConditionPlayerIsHero(val));
 					break;
 				}
+				case "isnoble":
+				{
+					final boolean val = Boolean.parseBoolean(a.getNodeValue());
+					cond = joinAnd(cond, new ConditionPlayerIsNoble(val));
+					break;
+				}
 				case "ispvpflagged":
 				{
 					final boolean val = Boolean.parseBoolean(a.getNodeValue());
@@ -659,6 +731,11 @@ public abstract class DocumentBase
 				{
 					final boolean val = Boolean.parseBoolean(a.getNodeValue());
 					cond = joinAnd(cond, new ConditionPlayerIsClanLeader(val));
+					break;
+				}
+				case "academy":
+				{
+					cond = joinAnd(cond, new ConditionPlayerAcademy(getStatSet().getInt("item_id", 0)));
 					break;
 				}
 				case "pledgeclass":
@@ -912,11 +989,6 @@ public abstract class DocumentBase
 					cond = joinAnd(cond, new ConditionPlayerHasFreeTeleportBookmarkSlots(Integer.parseInt(a.getNodeValue())));
 					break;
 				}
-				case "cansummonsiegegolem":
-				{
-					cond = joinAnd(cond, new ConditionPlayerCanSummonSiegeGolem(Boolean.parseBoolean(a.getNodeValue())));
-					break;
-				}
 				case "cansweep":
 				{
 					cond = joinAnd(cond, new ConditionPlayerCanSweep(Boolean.parseBoolean(a.getNodeValue())));
@@ -1018,6 +1090,12 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a {@code <target>} node attributes into a combined {@code Condition}.
+	 * @param n the {@code Node} containing the condition attributes
+	 * @param template the context object used to resolve node values
+	 * @return the parsed target {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parseTargetCondition(Node n, Object template)
 	{
 		Condition cond = null;
@@ -1051,8 +1129,8 @@ public abstract class DocumentBase
 					if (range.length == 2)
 					{
 						final int[] lvlRange = new int[2];
-						lvlRange[0] = Integer.decode(getValue(a.getNodeValue(), template).split(";")[0]);
-						lvlRange[1] = Integer.decode(getValue(a.getNodeValue(), template).split(";")[1]);
+						lvlRange[0] = Integer.decode(range[0]);
+						lvlRange[1] = Integer.decode(range[1]);
 						cond = joinAnd(cond, new ConditionTargetLevelRange(lvlRange));
 					}
 					break;
@@ -1094,8 +1172,9 @@ public abstract class DocumentBase
 				case "active_effect_id_lvl":
 				{
 					final String val = getValue(a.getNodeValue(), template);
-					final int effect_id = Integer.decode(getValue(val.split(",")[0], template));
-					final int effect_lvl = Integer.decode(getValue(val.split(",")[1], template));
+					final String[] parts = val.split(",");
+					final int effect_id = Integer.decode(getValue(parts[0], template));
+					final int effect_lvl = Integer.decode(getValue(parts[1], template));
 					cond = joinAnd(cond, new ConditionTargetActiveEffectId(effect_id, effect_lvl));
 					break;
 				}
@@ -1108,8 +1187,9 @@ public abstract class DocumentBase
 				case "active_skill_id_lvl":
 				{
 					final String val = getValue(a.getNodeValue(), template);
-					final int skill_id = Integer.decode(getValue(val.split(",")[0], template));
-					final int skill_lvl = Integer.decode(getValue(val.split(",")[1], template));
+					final String[] parts = val.split(",");
+					final int skill_id = Integer.decode(getValue(parts[0], template));
+					final int skill_lvl = Integer.decode(getValue(parts[1], template));
 					cond = joinAnd(cond, new ConditionTargetActiveSkillId(skill_id, skill_lvl));
 					break;
 				}
@@ -1220,6 +1300,11 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a {@code <using>} node attributes into a combined {@code Condition}.
+	 * @param n the {@code Node} containing the condition data
+	 * @return the parsed {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parseUsingCondition(Node n)
 	{
 		Condition cond = null;
@@ -1322,6 +1407,11 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a {@code <game>} node attributes into a combined {@code Condition}.
+	 * @param n the {@code Node} containing the condition data
+	 * @return the parsed {@code Condition}, or {@code null} if unrecognized
+	 */
 	protected Condition parseGameCondition(Node n)
 	{
 		Condition cond = null;
@@ -1329,19 +1419,20 @@ public abstract class DocumentBase
 		for (int i = 0; i < attrs.getLength(); i++)
 		{
 			final Node a = attrs.item(i);
-			if ("skill".equalsIgnoreCase(a.getNodeName()))
+			final String nodeName = a.getNodeName();
+			if ("skill".equalsIgnoreCase(nodeName))
 			{
 				final boolean val = Boolean.parseBoolean(a.getNodeValue());
 				cond = joinAnd(cond, new ConditionWithSkill(val));
 			}
 			
-			if ("night".equalsIgnoreCase(a.getNodeName()))
+			if ("night".equalsIgnoreCase(nodeName))
 			{
 				final boolean val = Boolean.parseBoolean(a.getNodeValue());
 				cond = joinAnd(cond, new ConditionGameTime(val));
 			}
 			
-			if ("chance".equalsIgnoreCase(a.getNodeName()))
+			if ("chance".equalsIgnoreCase(nodeName))
 			{
 				final int val = Integer.decode(getValue(a.getNodeValue(), null));
 				cond = joinAnd(cond, new ConditionGameChance(val));
@@ -1356,6 +1447,10 @@ public abstract class DocumentBase
 		return cond;
 	}
 	
+	/**
+	 * Parses a table node and stores its tokenized data, requiring the name to start with {@code #}.
+	 * @param n the {@code Node} containing the table information
+	 */
 	protected void parseTable(Node n)
 	{
 		final NamedNodeMap attrs = n.getAttributes();
@@ -1375,6 +1470,12 @@ public abstract class DocumentBase
 		setTable(name, array.toArray(new String[0]));
 	}
 	
+	/**
+	 * Parses the name and value attributes of a node into the given {@code StatSet}, resolving table or numeric values by level.
+	 * @param n the XML {@code Node} containing the attribute data
+	 * @param set the {@code StatSet} receiving the parsed value
+	 * @param level the level used to resolve specific values
+	 */
 	protected void parseBeanSet(Node n, StatSet set, Integer level)
 	{
 		final String name = n.getAttributes().getNamedItem("name").getNodeValue().trim();
@@ -1391,10 +1492,10 @@ public abstract class DocumentBase
 	}
 	
 	/**
-	 * Parse an XML element with its value directly inside the element Example: <reuseDelay>3000</reuseDelay>
-	 * @param n the XML node to parse
-	 * @param set the StatSet to store the data into
-	 * @param level the current level
+	 * Parses a node element name and text content into the given {@code StatSet}, resolving table or numeric values by level.
+	 * @param n the XML {@code Node} to parse
+	 * @param set the {@code StatSet} receiving the result
+	 * @param level the level used to resolve specific values
 	 */
 	protected void parseElementValue(Node n, StatSet set, Integer level)
 	{
@@ -1413,6 +1514,12 @@ public abstract class DocumentBase
 		}
 	}
 	
+	/**
+	 * Resolves a {@code #}-prefixed table reference using the template, or returns the raw value otherwise.
+	 * @param value the string value to process
+	 * @param template the object determining the table index or context
+	 * @return the resolved table value or the original string
+	 */
 	protected String getValue(String value, Object template)
 	{
 		// Is it a table?
@@ -1435,6 +1542,12 @@ public abstract class DocumentBase
 		return value;
 	}
 	
+	/**
+	 * Combines two conditions with logical AND, reusing an existing {@code ConditionLogicAnd} when possible.
+	 * @param cond the first condition
+	 * @param c the second condition
+	 * @return the combined {@code Condition}
+	 */
 	protected Condition joinAnd(Condition cond, Condition c)
 	{
 		if (cond == null)

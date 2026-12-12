@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * In The Forgotten Village (633)
+ */
 public class Q00633_InTheForgottenVillage extends Quest
 {
 	// NPCs
@@ -78,7 +81,7 @@ public class Q00633_InTheForgottenVillage extends Quest
 	public Q00633_InTheForgottenVillage()
 	{
 		super(633, "In the Forgotten Village");
-		registerQuestItems(RIB_BONE, ZOMBIE_LIVER);
+		registerQuestItems(RIB_BONE);
 		addStartNpc(MINA);
 		addTalkId(MINA);
 		addKillId(MOBS.keySet());
@@ -99,11 +102,21 @@ public class Q00633_InTheForgottenVillage extends Quest
 		{
 			case "31388-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 65))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31388-10.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, RIB_BONE, -1);
 				st.exitQuest(true, true);
 				break;

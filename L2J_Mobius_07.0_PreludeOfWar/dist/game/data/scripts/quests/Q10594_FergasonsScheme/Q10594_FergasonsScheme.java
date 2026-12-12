@@ -39,7 +39,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Fergason's Scheme (10594)
- * @author Kazumi
+ * @author Kazumi, Mobius
  */
 public final class Q10594_FergasonsScheme extends Quest
 {
@@ -107,6 +107,11 @@ public final class Q10594_FergasonsScheme extends Quest
 			}
 			case "maestro_ferguson_q10594_05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -120,6 +125,11 @@ public final class Q10594_FergasonsScheme extends Quest
 			}
 			case "sofa_aku_q10594_02.htm":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (qs.isCond(3))
 				{
 					qs.setCond(4);

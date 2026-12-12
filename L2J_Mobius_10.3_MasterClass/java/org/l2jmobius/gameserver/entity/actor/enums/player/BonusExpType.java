@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of experience point bonuses available to players.<br>
+ * This enumeration is used to categorize various sources of {@code exp} multipliers.
  * @author Mobius
  */
 public enum BonusExpType
@@ -31,11 +33,21 @@ public enum BonusExpType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of {@code BonusExpType}.<br>
+	 * This constructor assigns the unique identifier to the enum constant.
+	 * @param id The unique integer ID for this bonus type.
+	 */
 	private BonusExpType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this {@code BonusExpType}.<br>
+	 * This value is used to identify the specific type of bonus.
+	 * @return The integer ID associated with the enum constant.
+	 */
 	public int getId()
 	{
 		return _id;

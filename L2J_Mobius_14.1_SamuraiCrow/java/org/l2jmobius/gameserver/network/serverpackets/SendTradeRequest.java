@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to initiate a trade request.<br>
+ * It informs the player that another character has requested to trade with them.
+ */
 public class SendTradeRequest extends ServerPacket
 {
 	private final int _senderId;
 	private final int _senderLevel;
 	
+	/**
+	 * Creates a new {@code SendTradeRequest} packet.<br>
+	 * This constructor initializes the request with the sender's identity and level.
+	 * @param senderId The unique identifier of the player sending the trade request.
+	 * @param senderLevel The current level of the player sending the trade request.
+	 */
 	public SendTradeRequest(int senderId, int senderLevel)
 	{
 		_senderId = senderId;

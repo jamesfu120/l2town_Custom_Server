@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result of a timed hunting zone charge attempt.<br>
+ * It is sent by the server to confirm whether the action was successful or failed.
  * @author NasSeKa
  */
 public class TimedHuntingZoneChargeResult extends ServerPacket
@@ -35,6 +37,14 @@ public class TimedHuntingZoneChargeResult extends ServerPacket
 	private final int _refillTime;
 	private final int _chargeTime;
 	
+	/**
+	 * Creates a new {@code TimedHuntingZoneChargeResult} packet.<br>
+	 * This packet sends the updated status of a hunting zone to the client.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 * @param remainTime The amount of time left in the current charge.
+	 * @param refillTime The total time required to fully recharge the zone.
+	 * @param chargeTime The current progress of the charging process.
+	 */
 	public TimedHuntingZoneChargeResult(int zoneId, int remainTime, int refillTime, int chargeTime)
 	{
 		_zoneId = zoneId;

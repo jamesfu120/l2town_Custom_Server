@@ -140,6 +140,7 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
+		<magicLevel>99</magicLevel>
 		<mpConsume>24</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
@@ -201,7 +202,8 @@
 		<hitTime>8000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>270</mpConsume>
+		<mpConsume>215</mpConsume>
+		<mpInitialConsume>55</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -277,7 +279,8 @@
 		<hitTime>8000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
@@ -327,7 +330,8 @@
 		<hitTime>8000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="MagicalDefence">
@@ -376,7 +380,8 @@
 		<hitTime>8000</hitTime>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>332</mpConsume>
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -472,7 +477,8 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>332</mpConsume>
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="BlockAbnormalSlot">
@@ -547,7 +553,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>101</magicLevel>
-		<mpConsume>46</mpConsume>
+		<mpConsume>37</mpConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 		<effects>
 			<effect name="MagicMpCost">
@@ -595,7 +602,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>101</magicLevel>
-		<mpConsume>243</mpConsume>
+		<mpConsume>195</mpConsume>
+		<mpInitialConsume>48</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 		<effects>
 			<effect name="Summon">
@@ -636,7 +644,8 @@
 		<effectPoint>867</effectPoint>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>43</mpConsume>
+		<mpConsume>35</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="19212" toLevel="1" name="Shillien Protection">
@@ -684,7 +693,8 @@
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>46</mpConsume>
+		<mpConsume>37</mpConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -709,7 +719,7 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
-		<mpConsume>117</mpConsume>
+		<mpInitialConsume>117</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -735,7 +745,7 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
-		<mpConsume>117</mpConsume>
+		<mpInitialConsume>117</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -761,7 +771,7 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
-		<mpConsume>117</mpConsume>
+		<mpInitialConsume>117</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -787,7 +797,7 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
-		<mpConsume>117</mpConsume>
+		<mpInitialConsume>117</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -813,7 +823,7 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
-		<mpConsume>128</mpConsume>
+		<mpInitialConsume>128</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -839,7 +849,7 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Crystal (R-Grade) -->
-		<mpConsume>128</mpConsume>
+		<mpInitialConsume>128</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -899,7 +909,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>77</mpConsume>
+		<mpConsume>70</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpHaveSummon" />
@@ -1313,7 +1324,8 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="DefenceTrait">
@@ -1414,7 +1426,8 @@
 		<hitTime>8000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="MagicalAttack">
@@ -1467,7 +1480,8 @@
 		<hitTime>8000</hitTime>
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ores -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2414,9 +2428,9 @@
 		<effects>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">40</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">4</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2746,8 +2760,7 @@
 			<value level="5">5</value>
 			<value level="6">6</value>
 			<value level="7">7</value>
-			<value level="7">8</value>
-			<value level="8">8</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+			<value level="8">8</value>
 		</abnormalLevel>
 		<abnormalTime>5</abnormalTime>
 		<abnormalType>COUNTER_FLIP</abnormalType>
@@ -2818,8 +2831,7 @@
 			<value level="5">5</value>
 			<value level="6">6</value>
 			<value level="7">7</value>
-			<value level="7">8</value>
-			<value level="8">8</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+			<value level="8">8</value>
 		</abnormalLevel>
 		<abnormalTime>5</abnormalTime>
 		<abnormalType>KNOCKDOWN</abnormalType>

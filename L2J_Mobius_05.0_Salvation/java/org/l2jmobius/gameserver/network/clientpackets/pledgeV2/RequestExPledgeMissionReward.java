@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMissionIn
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMissionRewardCount;
 
 /**
+ * This packet is sent by the client to request rewards for completed pledge missions.<br>
+ * It triggers the server to process and distribute the appropriate rewards to the {@code Player}.
  * @author Mobius
  */
 public class RequestExPledgeMissionReward extends ClientPacket

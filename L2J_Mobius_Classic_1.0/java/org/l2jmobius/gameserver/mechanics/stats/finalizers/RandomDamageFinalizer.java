@@ -23,10 +23,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class applies a random multiplier to the final damage value of an actor.<br>
+ * It implements {@code IStatFunction} to modify stats during the calculation phase.
  * @author UnAfraid
  */
 public class RandomDamageFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final value for a specific {@code Stat}.<br>
+	 * This method uses the weapon base value if it is available.<br>
+	 * It returns the default value if no base value exists.
+	 * @param creature The {@code Creature} being processed.
+	 * @param base The {@code OptionalDouble} representing the base value.
+	 * @param stat The {@code Stat} type to calculate.
+	 * @return The calculated double value for the statistic.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{

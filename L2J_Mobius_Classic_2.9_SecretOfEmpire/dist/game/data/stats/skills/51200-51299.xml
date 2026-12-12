@@ -503,16 +503,17 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>900</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
-		<reuseDelay>60000</reuseDelay>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
+		<reuseDelay>120000</reuseDelay>
 		<trait>DISARM</trait>
 		<effects>
 			<effect name="Disarm">
@@ -546,16 +547,17 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>900</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
-		<reuseDelay>60000</reuseDelay>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
+		<reuseDelay>120000</reuseDelay>
 		<effects>
 			<effect name="Disarmor">
 			</effect>
@@ -596,7 +598,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>205</mpConsume>
+		<mpConsume>164</mpConsume>
+		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<effects>
 			<effect name="SkillTurningOverTime">

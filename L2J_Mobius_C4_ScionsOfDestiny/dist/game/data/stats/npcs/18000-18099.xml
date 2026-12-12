@@ -330,6 +330,49 @@
 				<clan>MALRUK</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="14720" max="29888" chance="70" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="1895" min="1" max="1" chance="23.0769" /> <!-- Metallic Fiber -->
+				</group>
+				<group chance="100">
+					<item id="4988" min="1" max="1" chance="0.5349" /> <!-- Recipe: Blue Wolf Stockings (60%) -->
+				</group>
+				<group chance="100">
+					<item id="4043" min="1" max="1" chance="2.5209" /> <!-- Asofe -->
+				</group>
+				<group chance="100">
+					<item id="4042" min="1" max="1" chance="1.4778" /> <!-- Enria -->
+				</group>
+				<group chance="100">
+					<item id="4040" min="1" max="1" chance="1.4151" /> <!-- Mold Lubricant -->
+				</group>
+				<group chance="100">
+					<item id="4401" min="1" max="1" chance="0.1617" /> <!-- Green Dimension Stone -->
+				</group>
+				<group chance="100">
+					<item id="5489" min="1" max="1" chance="1.7442" /> <!-- Sealed Tallum Stockings Fabric -->
+				</group>
+				<group chance="100">
+					<item id="5485" min="1" max="1" chance="1.095" /> <!-- Sealed Tallum Tunic Texture -->
+				</group>
+				<group chance="100">
+					<item id="5486" min="1" max="1" chance="0.7713" /> <!-- Sealed Dark Crystal Robe Fabric -->
+				</group>
+				<group chance="100">
+					<item id="5305" min="1" max="1" chance="0.0249" /> <!-- Sealed Tallum Stockings -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1895" min="3" max="15" chance="100" /> <!-- Metallic Fiber -->
+				<item id="1895" min="1" max="5" chance="48" /> <!-- Metallic Fiber -->
+				<item id="5479" min="3" max="3" chance="42.1056" /> <!-- Sealed Tallum Leather Armor Pattern -->
+				<item id="1807" min="1" max="1" chance="34.146" /> <!-- Recipe: Soulshot: A Grade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="40" />
@@ -372,6 +415,46 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="17272" max="35136" chance="70" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="1873" min="1" max="1" chance="37.5" /> <!-- Silver Nugget -->
+				</group>
+				<group chance="100">
+					<item id="1868" min="3" max="9" chance="30" /> <!-- Thread -->
+				</group>
+				<group chance="100">
+					<item id="1895" min="1" max="1" chance="24.9999" /> <!-- Metallic Fiber -->
+				</group>
+				<group chance="100">
+					<item id="1876" min="1" max="1" chance="18.75" /> <!-- Mithril Ore -->
+				</group>
+				<group chance="100">
+					<item id="5006" min="1" max="1" chance="0.0642" /> <!-- Recipe: Bellion Cestus (60%) -->
+				</group>
+				<group chance="100">
+					<item id="5494" min="1" max="1" chance="3.1251" /> <!-- Sealed Dark Crystal Shield Fragment -->
+				</group>
+				<group chance="100">
+					<item id="4042" min="1" max="1" chance="1.695" /> <!-- Enria -->
+				</group>
+				<group chance="100">
+					<item id="5525" min="1" max="1" chance="2.586" /> <!-- Sealed Dark Crystal Helmet Design -->
+				</group>
+				<group chance="100">
+					<item id="5526" min="1" max="1" chance="2.5641" /> <!-- Sealed Tallum Helm Design -->
+				</group>
+				<group chance="100">
+					<item id="5289" min="1" max="1" chance="0.0129" /> <!-- Sealed Dark Crystal Helmet -->
+				</group>
+				<group chance="100">
+					<item id="5292" min="1" max="1" chance="0.0384" /> <!-- Sealed Dark Crystal Shield -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" grown="30" />
 			<height normal="90" grown="109" />
@@ -454,6 +537,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="173" max="347" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="21" />
@@ -875,6 +965,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="305" max="611" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14" />
 			<height normal="22" grown="26.4" />
@@ -1296,6 +1393,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="486" max="972" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="21.5" />
@@ -1718,6 +1822,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="721" max="1443" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="21.5" />
@@ -2140,6 +2251,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="902" max="1804" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -2156,7 +2274,7 @@
 		<acquire exp="7899" sp="955" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.0906" />
-			<attack physical="2225.9562" magical="705.7121259456" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="2225.9562" magical="705.7121259456" random="10" critical="8" accuracy="4" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="314.4751494" magical="224.12052" evasion="14" />
 			<speed>
 				<walk ground="45" />
@@ -2191,7 +2309,7 @@
 		<acquire exp="7301" sp="862" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="210.933802353999" evasion="2" />
 			<speed>
 				<walk ground="36" />
@@ -2239,7 +2357,7 @@
 		<acquire exp="8732" sp="1031" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="798.57199695" magical="635.688655236" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="798.57199695" magical="635.688655236" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="295.972125" magical="210.933802353999" evasion="12" />
 			<speed>
 				<walk ground="10" />
@@ -2287,7 +2405,7 @@
 		<acquire exp="10119" sp="1239" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -2458,7 +2576,7 @@
 		<acquire exp="9351" sp="1144" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="1045.99572" magical="742.0569674364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1045.99572" magical="742.0569674364" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.7902964" magical="230.674836" evasion="5" />
 			<speed>
 				<walk ground="33" />
@@ -2562,6 +2680,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="173" max="347" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="21" />
@@ -2984,6 +3109,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="305" max="611" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14" />
 			<height normal="22" grown="26.4" />
@@ -3406,6 +3538,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="486" max="972" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="21.5" />
@@ -3828,6 +3967,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="721" max="1443" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="21.5" />

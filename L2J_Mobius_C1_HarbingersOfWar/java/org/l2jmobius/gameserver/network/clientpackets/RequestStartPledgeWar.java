@@ -27,8 +27,13 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.StartPledgeWar;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the client request to initiate a pledge war.<br>
+ * This packet is processed by the server to validate and start the {@code ClanWar} for a specific clan.
+ */
 public class RequestStartPledgeWar extends ClientPacket
 {
 	private String _pledgeName;
@@ -74,11 +79,21 @@ public class RequestStartPledgeWar extends ClientPacket
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
-		else if ((playerClan.getAllyId() == clan.getAllyId()) && (playerClan.getAllyId() != 0))
+		else if (clan == playerClan)
 		{
-			player.sendMessage("A declaration of Clan War against an allied clan can't be made.");
+			player.sendMessage("The target for declaration is wrong.");
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
+		}
+		else if ((playerClan.getAllyId() == clan.getAllyId()) && (playerClan.getAllyId() != 0))
+		{
+			final int playerClanAllyId = playerClan.getAllyId();
+			if ((playerClanAllyId == clan.getAllyId()) && (playerClanAllyId != 0))
+			{
+				player.sendMessage("A declaration of Clan War against an allied clan can't be made.");
+				player.sendPacket(ActionFailed.STATIC_PACKET);
+				return;
+			}
 		}
 		else if ((clan.getLevel() < 3) || (clan.getMembersCount() < PlayerConfig.ALT_CLAN_MEMBERS_FOR_WAR))
 		{
@@ -86,7 +101,7 @@ public class RequestStartPledgeWar extends ClientPacket
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
-		else if (playerClan.isAtWarWith(clan.getId()))
+		else if (playerClan.isAtClanWarWith(clan.getId()))
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_ALREADY_BEEN_AT_WAR_WITH_THE_S1_CLAN_5_DAYS_MUST_PASS_BEFORE_YOU_CAN_DECLARE_WAR_AGAIN);
 			sm.addString(clan.getName());
@@ -95,15 +110,47 @@ public class RequestStartPledgeWar extends ClientPacket
 			return;
 		}
 		
-		ClanTable.getInstance().storeClanWars(player.getClanId(), clan.getId());
-		for (Player member : playerClan.getOnlineMembers(0))
+		// No clan war declarations while the alliance fights an alliance war.
+		if ((playerClan.getAllyId() != 0) && (ClanTable.getInstance().getAllyWarCount(playerClan.getAllyId()) > 0))
 		{
-			member.broadcastUserInfo();
+			player.sendPacket(SystemMessageId.YOU_MAY_NOT_MAKE_A_DECLARATION_OF_WAR_DURING_AN_ALLIANCE_BATTLE);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
 		}
 		
-		for (Player member : clan.getOnlineMembers(0))
+		if (playerClan.getWarList().size() >= ClanTable.MAX_CLAN_WARS)
 		{
-			member.broadcastUserInfo();
+			player.sendPacket(SystemMessageId.YOU_CANNOT_PROCLAIM_WAR_YOU_ARE_AT_WAR_WITH_ANOTHER_CLAN);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
 		}
+		
+		if (clan.getWarList().size() >= ClanTable.MAX_CLAN_WARS)
+		{
+			player.sendPacket(SystemMessageId.THE_OTHER_CLAN_IS_CURRENTLY_AT_WAR);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		// A clan war needs the consent of the enemy clan leader.
+		final Player leader = clan.getLeader().getPlayer();
+		if (leader == null)
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_IS_NOT_LOGGED_IN);
+			sm.addString(clan.getLeaderName());
+			player.sendPacket(sm);
+			return;
+		}
+		
+		if (leader.isProcessingRequest())
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_IS_BUSY_PLEASE_TRY_AGAIN_LATER);
+			sm.addString(leader.getName());
+			player.sendPacket(sm);
+			return;
+		}
+		
+		player.onTransactionRequest(leader);
+		leader.sendPacket(new StartPledgeWar(playerClan.getName(), player.getName()));
 	}
 }

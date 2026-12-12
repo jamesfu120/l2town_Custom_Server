@@ -35,12 +35,15 @@ import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RelicGrade;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the exchange of relics between players.<br>
+ * This packet is sent to the client to notify them of a successful relic trade.
  * @author CostyKiller
  */
 public class ExRelicsExchange extends ServerPacket
@@ -50,6 +53,13 @@ public class ExRelicsExchange extends ServerPacket
 	private int _relicId;
 	private boolean _success;
 	
+	/**
+	 * Creates a new {@code ExRelicsExchange} packet.<br>
+	 * This packet handles the exchange of relics for a specific player.
+	 * @param player The {@code Player} who is performing the exchange.
+	 * @param index The position or index of the relic in the UI.
+	 * @param relicId The unique identifier of the relic to be exchanged.
+	 */
 	public ExRelicsExchange(Player player, int index, int relicId)
 	{
 		_player = player;
@@ -63,7 +73,8 @@ public class ExRelicsExchange extends ServerPacket
 	{
 		ServerPackets.EX_RELICS_EXCHANGE.writeId(this, buffer);
 		
-		final PlayerRelicData pendingRelic = _player.getPendingRelic(_index, _relicId);
+		final RelicList relicList = _player.getRelicList();
+		final PlayerRelicData pendingRelic = relicList.getPendingRelic(_index, _relicId);
 		int maxAttempts = 0;
 		int attemptsRemaining = 0;
 		if (pendingRelic != null)
@@ -81,12 +92,13 @@ public class ExRelicsExchange extends ServerPacket
 					final int feeIndex = Math.min(usedAttempts, feeList.size() - 1);
 					final ItemHolder fee = feeList.get(feeIndex);
 					final int obtainedRelicId = getRandomRelicId(_relicId, grade);
-					if ((obtainedRelicId != 0) && _player.replacePendingRelic(pendingRelic, obtainedRelicId, fee, usedAttempts))
+					if ((obtainedRelicId != 0) && relicList.replacePendingRelic(pendingRelic, obtainedRelicId, fee, usedAttempts))
 					{
 						_relicId = obtainedRelicId;
 						attemptsRemaining--;
 						_success = true;
 					}
+					
 					if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 					{
 						_player.sendMessage("Replace fee index: " + feeIndex + ", item: " + fee.getId() + " x" + fee.getCount());
@@ -104,10 +116,12 @@ public class ExRelicsExchange extends ServerPacket
 	}
 	
 	/**
-	 * Picks a replacement relic for the given grade using the configured replaceData chances. Rolls against failChance / successCommonChance / successShiningChance to determine which type pool to draw from, then does a weighted pick by summonChance.
-	 * @param currentRelicId
-	 * @param grade
-	 * @return
+	 * Selects a random relic ID based on the provided grade and current relic.<br>
+	 * It filters out disabled IDs from coupons and determines if the result is shining or common.<br>
+	 * The method uses weighted probabilities to pick a new relic from the available pool.
+	 * @param currentRelicId The ID of the relic currently being replaced.
+	 * @param grade The {@code RelicGrade} used to determine the loot pool and chances.
+	 * @return The randomly selected relic ID or the original ID if no other options exist.
 	 */
 	private int getRandomRelicId(int currentRelicId, RelicGrade grade)
 	{

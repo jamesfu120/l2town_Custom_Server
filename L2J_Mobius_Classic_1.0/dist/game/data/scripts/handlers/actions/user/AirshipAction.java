@@ -22,11 +22,20 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.managers.AirShipManager;
 
 /**
- * Airship Action player action handler.
+ * This class handles user actions related to the airship.<br>
+ * It manages how players interact with {@code AirShipManager} entities.
  * @author Nik
  */
 public class AirshipAction implements IActionUserHandler
 {
+	/**
+	 * Handles player actions while they are interacting with an airship.<br>
+	 * This method processes steering, canceling control, viewing maps, and exiting the ship.
+	 * @param player The {@code Player} performing the action.
+	 * @param data The {@code ActionDataHolder} containing specific action details.
+	 * @param ctrlPressed Indicates if the {@code Ctrl} key is being held down.
+	 * @param shiftPressed Indicates if the {@code Shift} key is being held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -71,6 +80,7 @@ public class AirshipAction implements IActionUserHandler
 				{
 					player.getAirShip().oustPlayer(player);
 				}
+				break;
 			}
 		}
 	}

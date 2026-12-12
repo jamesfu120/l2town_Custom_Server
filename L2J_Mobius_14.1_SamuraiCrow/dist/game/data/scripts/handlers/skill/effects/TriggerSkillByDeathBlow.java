@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger Skill By Death Blow effect implementation.
+ * Handles the logic for triggering a skill when a creature receives a killing blow.<br>
+ * This {@code TriggerSkillByDeathBlow} effect listens for death events to execute specific mechanics.
  * @author Sdw
  */
 public class TriggerSkillByDeathBlow extends AbstractEffect
@@ -47,6 +48,12 @@ public class TriggerSkillByDeathBlow extends AbstractEffect
 	private final TargetType _targetType;
 	private final InstanceType _attackerType;
 	
+	/**
+	 * Initializes a new effect that triggers a skill upon a death blow.<br>
+	 * This constructor extracts all necessary configuration from the {@code StatSet}.<br>
+	 * It sets values for levels, chance, and target types.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public TriggerSkillByDeathBlow(StatSet params)
 	{
 		_minAttackerLevel = params.getInt("minAttackerLevel", 1);
@@ -57,6 +64,12 @@ public class TriggerSkillByDeathBlow extends AbstractEffect
 		_attackerType = params.getEnum("attackerType", InstanceType.class, InstanceType.Creature);
 	}
 	
+	/**
+	 * Handles the logic when a creature receives damage.<br>
+	 * This method checks if the damage dealt is a killing blow and triggers a skill based on specific conditions.<br>
+	 * It validates the attacker level, instance type, and a random chance before executing the effect.
+	 * @param event The {@code OnCreatureDamageReceived} event containing details about the damage dealt.
+	 */
 	private void onDamageReceivedEvent(OnCreatureDamageReceived event)
 	{
 		if (event.getDamage() < event.getTarget().getCurrentHp())
@@ -74,7 +87,8 @@ public class TriggerSkillByDeathBlow extends AbstractEffect
 			return;
 		}
 		
-		if ((event.getAttacker().getLevel() < _minAttackerLevel) || (event.getAttacker().getLevel() > _maxAttackerLevel))
+		final int attackerLevel = event.getAttacker().getLevel();
+		if ((attackerLevel < _minAttackerLevel) || (attackerLevel > _maxAttackerLevel))
 		{
 			return;
 		}
@@ -101,12 +115,29 @@ public class TriggerSkillByDeathBlow extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect finishes.<br>
+	 * It removes the damage listener from the {@code effected} creature.<br>
+	 * This ensures that the effect no longer tracks damage events for this target.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_DAMAGE_RECEIVED, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It attaches a damage listener to the {@code effected} creature.<br>
+	 * The listener triggers the logic defined in {@code onDamageReceivedEvent}.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

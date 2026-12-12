@@ -24,15 +24,34 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import quests.Q00500_BrothersBoundInChains.Q00500_BrothersBoundInChains;
+import quests.Q00504_CompetitionForTheBanditStronghold.Q00504_CompetitionForTheBanditStronghold;
 import quests.Q00511_AwlUnderFoot.Q00511_AwlUnderFoot;
 import quests.Q00512_BladeUnderFoot.Q00512_BladeUnderFoot;
+import quests.Q00655_AGrandPlanForTamingWildBeasts.Q00655_AGrandPlanForTamingWildBeasts;
+import quests.Q00691_AttackBeginAllianceBaseDefense2.Q00691_AttackBeginAllianceBaseDefense2;
+import quests.Q00693_DefenseProtectingMilitaryPower1.Q00693_DefenseProtectingMilitaryPower1;
+import quests.Q00698_SupportDefenseBatteryCraftingSupport3.Q00698_SupportDefenseBatteryCraftingSupport3;
+import quests.Q00705_SupportDefenseBatteryCannonballCrafting1.Q00705_SupportDefenseBatteryCannonballCrafting1;
+import quests.Q00706_SupportDefenseBatteryCannonballCrafting2.Q00706_SupportDefenseBatteryCannonballCrafting2;
+import quests.Q00708_AttackNeutralizeEmbryo1.Q00708_AttackNeutralizeEmbryo1;
+import quests.Q00709_AttackNeutralizeEmbryo2.Q00709_AttackNeutralizeEmbryo2;
+import quests.Q00710_AttackNeutralizeEmbryo3.Q00710_AttackNeutralizeEmbryo3;
+import quests.Q00711_DefenseAllOutBattle1.Q00711_DefenseAllOutBattle1;
+import quests.Q00712_DefenseAllOutBattle2.Q00712_DefenseAllOutBattle2;
+import quests.Q00714_SupportInstallingDefenseBattery1.Q00714_SupportInstallingDefenseBattery1;
+import quests.Q00717_AttackEliminateEmbryoCaptain1.Q00717_AttackEliminateEmbryoCaptain1;
+import quests.Q00720_DefenseEliminateEmbryoCaptain1.Q00720_DefenseEliminateEmbryoCaptain1;
+import quests.Q00721_DefenseEliminateEmbryoCaptain2.Q00721_DefenseEliminateEmbryoCaptain2;
 import quests.Q00726_LightWithinTheDarkness.Q00726_LightWithinTheDarkness;
 import quests.Q00727_HopeWithinTheDarkness.Q00727_HopeWithinTheDarkness;
 import quests.Q00833_DevilsTreasureTauti.Q00833_DevilsTreasureTauti;
+import quests.Q00834_AgainstDragonclaw.Q00834_AgainstDragonclaw;
 import quests.Q00835_PitiableMelisa.Q00835_PitiableMelisa;
+import quests.Q00861_KainsChoice.Q00861_KainsChoice;
 import quests.Q00933_TombRaiders.Q00933_TombRaiders;
 import quests.Q00937_ToReviveTheFishingGuild.Q00937_ToReviveTheFishingGuild;
 import quests.Q00938_TheFishermansOtherHobby.Q00938_TheFishermansOtherHobby;
+import quests.Q01901_StormIsleFurtiveDeal.Q01901_StormIsleFurtiveDeal;
 import quests.Q10423_EmbryoStrongholdRaid.Q10423_EmbryoStrongholdRaid;
 import quests.Q10454_FinalEmbryoApostle.Q10454_FinalEmbryoApostle;
 import quests.Q10507_ObtainingNewPower.Q10507_ObtainingNewPower;
@@ -45,6 +64,8 @@ import quests.Q10579_ContainingTheAttributePower.Q10579_ContainingTheAttributePo
 import quests.Q10589_WhereFatesIntersect.Q10589_WhereFatesIntersect;
 import quests.Q10590_ReawakenedFate.Q10590_ReawakenedFate;
 import quests.Q10591_NobleMaterial.Q10591_NobleMaterial;
+import quests.Q10595_TheDimensionalWarpPart8.Q10595_TheDimensionalWarpPart8;
+import quests.Q10596_TheDimensionalWarpPart9.Q10596_TheDimensionalWarpPart9;
 import quests.Q10801_TheDimensionalWarpPart1.Q10801_TheDimensionalWarpPart1;
 import quests.Q10802_TheDimensionalWarpPart2.Q10802_TheDimensionalWarpPart2;
 import quests.Q10803_TheDimensionalWarpPart3.Q10803_TheDimensionalWarpPart3;
@@ -67,17 +88,12 @@ import quests.Q11024_PathOfDestinyBeginning.Q11024_PathOfDestinyBeginning;
 import quests.Q11025_PathOfDestinyProving.Q11025_PathOfDestinyProving;
 import quests.Q11026_PathOfDestinyConviction.Q11026_PathOfDestinyConviction;
 import quests.Q11027_PathOfDestinyOvercome.Q11027_PathOfDestinyOvercome;
-import quests.not_done.Q00504_CompetitionForTheBanditStronghold;
-import quests.not_done.Q00655_AGrandPlanForTamingWildBeasts;
 import quests.not_done.Q00836_RequestFromTheBlackbirdClan;
 import quests.not_done.Q00837_RequestFromTheGiantTrackers;
 import quests.not_done.Q00838_RequestFromTheMotherTreeGuardians;
 import quests.not_done.Q00839_RequestFromTheUnworldlyVisitors;
 import quests.not_done.Q00840_RequestFromTheKingdomsRoyalGuard;
 import quests.not_done.Q01900_StormIsleSecretSpot;
-import quests.not_done.Q01901_StormIsleFurtiveDeal;
-import quests.not_done.Q10595_TheDimensionalWarpPart8;
-import quests.not_done.Q10596_TheDimensionalWarpPart9;
 
 /**
  * @author NosBit, Mobius
@@ -89,24 +105,40 @@ public class QuestMasterHandler
 	private static final Class<?>[] QUESTS =
 	{
 		Q00500_BrothersBoundInChains.class,
-		Q00504_CompetitionForTheBanditStronghold.class, // TODO: Not done.
+		Q00504_CompetitionForTheBanditStronghold.class,
 		Q00511_AwlUnderFoot.class,
 		Q00512_BladeUnderFoot.class,
-		Q00655_AGrandPlanForTamingWildBeasts.class, // TODO: Not done.
+		Q00655_AGrandPlanForTamingWildBeasts.class,
+		Q00691_AttackBeginAllianceBaseDefense2.class,
+		Q00693_DefenseProtectingMilitaryPower1.class,
+		Q00698_SupportDefenseBatteryCraftingSupport3.class,
+		Q00705_SupportDefenseBatteryCannonballCrafting1.class,
+		Q00706_SupportDefenseBatteryCannonballCrafting2.class,
+		Q00708_AttackNeutralizeEmbryo1.class,
+		Q00709_AttackNeutralizeEmbryo2.class,
+		Q00710_AttackNeutralizeEmbryo3.class,
+		Q00711_DefenseAllOutBattle1.class,
+		Q00712_DefenseAllOutBattle2.class,
+		Q00714_SupportInstallingDefenseBattery1.class,
+		Q00717_AttackEliminateEmbryoCaptain1.class,
+		Q00720_DefenseEliminateEmbryoCaptain1.class,
+		Q00721_DefenseEliminateEmbryoCaptain2.class,
 		Q00726_LightWithinTheDarkness.class,
 		Q00727_HopeWithinTheDarkness.class,
 		Q00833_DevilsTreasureTauti.class,
+		Q00834_AgainstDragonclaw.class,
 		Q00835_PitiableMelisa.class,
 		Q00836_RequestFromTheBlackbirdClan.class, // TODO: Not done.
 		Q00837_RequestFromTheGiantTrackers.class, // TODO: Not done.
 		Q00838_RequestFromTheMotherTreeGuardians.class, // TODO: Not done.
 		Q00839_RequestFromTheUnworldlyVisitors.class, // TODO: Not done.
 		Q00840_RequestFromTheKingdomsRoyalGuard.class, // TODO: Not done.
+		Q00861_KainsChoice.class,
 		Q00933_TombRaiders.class,
 		Q00937_ToReviveTheFishingGuild.class,
 		Q00938_TheFishermansOtherHobby.class,
 		Q01900_StormIsleSecretSpot.class, // TODO: Not done.
-		Q01901_StormIsleFurtiveDeal.class, // TODO: Not done.
+		Q01901_StormIsleFurtiveDeal.class,
 		Q10423_EmbryoStrongholdRaid.class,
 		Q10454_FinalEmbryoApostle.class,
 		Q10507_ObtainingNewPower.class,
@@ -119,8 +151,8 @@ public class QuestMasterHandler
 		Q10589_WhereFatesIntersect.class,
 		Q10590_ReawakenedFate.class,
 		Q10591_NobleMaterial.class,
-		Q10595_TheDimensionalWarpPart8.class, // TODO: Not done.
-		Q10596_TheDimensionalWarpPart9.class, // TODO: Not done.
+		Q10595_TheDimensionalWarpPart8.class,
+		Q10596_TheDimensionalWarpPart9.class,
 		Q10801_TheDimensionalWarpPart1.class,
 		Q10802_TheDimensionalWarpPart2.class,
 		Q10803_TheDimensionalWarpPart3.class,

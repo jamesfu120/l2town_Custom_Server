@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a damage pop-up.<br>
+ * It provides visual feedback for specific combat actions or events.
  * @author Meliodas
  */
 public class ExDamagePopUp extends ServerPacket
@@ -56,6 +58,14 @@ public class ExDamagePopUp extends ServerPacket
 	private final int _damage;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code ExDamagePopUp} packet.<br>
+	 * This packet displays damage numbers or status effects on the client screen.
+	 * @param caster The unique ID of the character who performed the action.
+	 * @param target The unique ID of the character receiving the effect.
+	 * @param damage The amount of damage dealt or value to display.
+	 * @param type The specific category of the pop-up effect.
+	 */
 	public ExDamagePopUp(int caster, int target, int damage, byte type)
 	{
 		_caster = caster;

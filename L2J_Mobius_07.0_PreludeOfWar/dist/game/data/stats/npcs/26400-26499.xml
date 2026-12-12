@@ -6,14 +6,78 @@
 		<acquire exp="57856472640" sp="52068096" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="7869187.652985" hpRegen="9.5" mp="88540.925" mpRegen="3.3" />
-			<attack physical="65855" magical="56801" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="6269" magical="3641" />
+			<attack physical="65855" magical="56801" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="6269" magical="3641" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="35327" min="1" max="1" chance="1.79" /> <!-- Helios Shaper Fragment -->
+					<item id="35328" min="1" max="1" chance="1.79" /> <!-- Helios Cutter Fragment -->
+					<item id="35329" min="1" max="1" chance="1.79" /> <!-- Helios Slasher Fragment -->
+					<item id="35330" min="1" max="1" chance="1.79" /> <!-- Helios Avenger Fragment -->
+					<item id="35331" min="1" max="1" chance="1.79" /> <!-- Helios Fighter Fragment -->
+					<item id="35332" min="1" max="1" chance="1.79" /> <!-- Helios Stormer Fragment -->
+					<item id="35333" min="1" max="1" chance="1.79" /> <!-- Helios Thrower Fragment -->
+					<item id="35334" min="1" max="1" chance="1.79" /> <!-- Helios Shooter Fragment -->
+					<item id="35335" min="1" max="1" chance="1.79" /> <!-- Helios Buster Fragment -->
+					<item id="35336" min="1" max="1" chance="1.79" /> <!-- Helios Caster Fragment -->
+					<item id="35337" min="1" max="1" chance="1.79" /> <!-- Helios Retributer Fragment -->
+					<item id="35338" min="1" max="1" chance="4.72" /> <!-- Eternal Helmet Ingredient -->
+					<item id="35339" min="1" max="1" chance="4.72" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="35340" min="1" max="1" chance="4.72" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="35341" min="1" max="1" chance="4.73" /> <!-- Eternal Gauntlet Ingredient -->
+					<item id="35342" min="1" max="1" chance="4.73" /> <!-- Eternal Boot Ingredient -->
+					<item id="35343" min="1" max="1" chance="4.73" /> <!-- Eternal Shield Ingredient -->
+					<item id="35344" min="1" max="1" chance="4.72" /> <!-- Eternal Leather Helmet Ingredient -->
+					<item id="35345" min="1" max="1" chance="4.72" /> <!-- Eternal Leather Armor Ingredient -->
+					<item id="35346" min="1" max="1" chance="4.72" /> <!-- Eternal Leather Legging Ingredient -->
+					<item id="35347" min="1" max="1" chance="4.73" /> <!-- Eternal Leather Glove Ingredient -->
+					<item id="35348" min="1" max="1" chance="4.73" /> <!-- Eternal Leather Boot Ingredient -->
+					<item id="35349" min="1" max="1" chance="4.72" /> <!-- Eternal Circlet Ingredient -->
+					<item id="35350" min="1" max="1" chance="4.72" /> <!-- Eternal Tunic Ingredient -->
+					<item id="35351" min="1" max="1" chance="4.72" /> <!-- Eternal Stocking Ingredient -->
+					<item id="35352" min="1" max="1" chance="4.72" /> <!-- Eternal Glove Ingredient -->
+					<item id="35353" min="1" max="1" chance="4.73" /> <!-- Eternal Shoe Ingredient -->
+					<item id="35354" min="1" max="1" chance="4.73" /> <!-- Eternal Sigil Ingredient -->
+				</group>
+				<group chance="1">
+					<item id="35451" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Shaper (60%) -->
+					<item id="35452" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Cutter (60%) -->
+					<item id="35453" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Slasher (60%) -->
+					<item id="35454" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Avenger (60%) -->
+					<item id="35455" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Fighter (60%) -->
+					<item id="35456" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Stormer (60%) -->
+					<item id="35457" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Thrower (60%) -->
+					<item id="35458" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Shooter (60%) -->
+					<item id="35459" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Buster (60%) -->
+					<item id="35460" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Caster (60%) -->
+					<item id="35461" min="1" max="1" chance="1.79" /> <!-- Recipe:  Helios Retributer (60%) -->
+					<item id="35462" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="35463" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="35464" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+					<item id="35465" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+					<item id="35466" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Boots (60%) -->
+					<item id="35467" min="1" max="1" chance="4.73" /> <!-- Recipe: Eternal Shield (60%) -->
+					<item id="35468" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+					<item id="35469" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+					<item id="35470" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Leather Leggings (60%) -->
+					<item id="35471" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+					<item id="35472" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+					<item id="35473" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Circlet (60%) -->
+					<item id="35474" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Tunic (60%) -->
+					<item id="35475" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Stockings (60%) -->
+					<item id="35476" min="1" max="1" chance="4.72" /> <!-- Recipe:  Eternal Gloves (60%) -->
+					<item id="35477" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Shoes (60%) -->
+					<item id="35478" min="1" max="1" chance="4.73" /> <!-- Recipe:  Eternal Sigil (60%) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42" />
 			<height normal="136.2" />
@@ -24,67 +88,6 @@
 			<skill id="32416" level="1" /> <!-- Etis van Etina -->
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="48586" min="1" max="1" chance="5.056" /> <!-- Scroll Fragment: Enchant Savior's Mask -->
-				<item id="35341" min="1" max="1" chance="0.75" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="35338" min="1" max="1" chance="0.75" /> <!-- Eternal Helmet Ingredient -->
-				<item id="35339" min="1" max="1" chance="0.75" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="35340" min="1" max="1" chance="0.75" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="35346" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Legging Ingredient -->
-				<item id="35342" min="1" max="1" chance="0.75" /> <!-- Eternal Boot Ingredient -->
-				<item id="35343" min="1" max="1" chance="0.75" /> <!-- Eternal Shield Ingredient -->
-				<item id="35344" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Helmet Ingredient -->
-				<item id="35347" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Glove Ingredient -->
-				<item id="35345" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Armor Ingredient -->
-				<item id="35349" min="1" max="1" chance="0.75" /> <!-- Eternal Circlet Ingredient -->
-				<item id="35350" min="1" max="1" chance="0.75" /> <!-- Eternal Tunic Ingredient -->
-				<item id="35351" min="1" max="1" chance="0.75" /> <!-- Eternal Stocking Ingredient -->
-				<item id="35348" min="1" max="1" chance="0.75" /> <!-- Eternal Leather Boot Ingredient -->
-				<item id="35352" min="1" max="1" chance="0.75" /> <!-- Eternal Glove Ingredient -->
-				<item id="35353" min="1" max="1" chance="0.75" /> <!-- Eternal Shoe Ingredient -->
-				<item id="35354" min="1" max="1" chance="0.75" /> <!-- Eternal Sigil Ingredient -->
-				<item id="35332" min="1" max="1" chance="0.3" /> <!-- Helios Stormer Fragment -->
-				<item id="35327" min="1" max="1" chance="0.3" /> <!-- Helios Shaper Fragment -->
-				<item id="35328" min="1" max="1" chance="0.3" /> <!-- Helios Cutter Fragment -->
-				<item id="35329" min="1" max="1" chance="0.3" /> <!-- Helios Slasher Fragment -->
-				<item id="35330" min="1" max="1" chance="0.3" /> <!-- Helios Avenger Fragment -->
-				<item id="35331" min="1" max="1" chance="0.3" /> <!-- Helios Fighter Fragment -->
-				<item id="35333" min="1" max="1" chance="0.3" /> <!-- Helios Thrower Fragment -->
-				<item id="35334" min="1" max="1" chance="0.3" /> <!-- Helios Shooter Fragment -->
-				<item id="35335" min="1" max="1" chance="0.3" /> <!-- Helios Buster Fragment -->
-				<item id="35336" min="1" max="1" chance="0.3" /> <!-- Helios Caster Fragment -->
-				<item id="35337" min="1" max="1" chance="0.3" /> <!-- Helios Retributer Fragment -->
-				<item id="35470" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Leggings (60%) -->
-				<item id="35469" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Armor (60%) -->
-				<item id="35468" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Helmet (60%) -->
-				<item id="35467" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Shield (60%) -->
-				<item id="35466" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Boots (60%) -->
-				<item id="35471" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Gloves (60%) -->
-				<item id="35472" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Leather Boots (60%) -->
-				<item id="35473" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Circlet (60%) -->
-				<item id="35474" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Tunic (60%) -->
-				<item id="35476" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Gloves (60%) -->
-				<item id="35477" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Shoes (60%) -->
-				<item id="35478" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Sigil (60%) -->
-				<item id="35465" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-				<item id="35475" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Stockings (60%) -->
-				<item id="35464" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Gaiters (60%) -->
-				<item id="35452" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Cutter (60%) -->
-				<item id="35453" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Slasher (60%) -->
-				<item id="35454" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Avenger (60%) -->
-				<item id="35455" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Fighter (60%) -->
-				<item id="35456" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Stormer (60%) -->
-				<item id="35457" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Thrower (60%) -->
-				<item id="35458" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Shooter (60%) -->
-				<item id="35459" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Buster (60%) -->
-				<item id="35460" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Caster (60%) -->
-				<item id="35461" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Retributer (60%) -->
-				<item id="35462" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Helmet (60%) -->
-				<item id="35463" min="1" max="1" chance="0.03" /> <!-- Recipe: Eternal Breastplate (60%) -->
-				<item id="35451" min="1" max="1" chance="0.03" /> <!-- Recipe: Helios Shaper (60%) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26401" level="85" type="Folk" name="Zigatan" title="Raid Boss">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -96,10 +99,73 @@
 				<walk ground="30" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="140000000" max="180000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="45" />
@@ -115,10 +181,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="168000000" max="216000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="59.4" />
@@ -134,10 +263,77 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="210000000" max="270000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="3">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal Lv. 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal Lv. 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal Lv. 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal Lv. 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal Lv. 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="44" />
 			<height normal="78" />
@@ -154,7 +350,7 @@
 				<walk ground="60" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -173,7 +369,7 @@
 				<walk ground="40" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -192,10 +388,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="160000000" max="200000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42.5" />
 			<height normal="82" />
@@ -211,10 +470,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="192000000" max="240000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="23.8" />
 			<height normal="68.4" />
@@ -230,10 +552,77 @@
 				<walk ground="34" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="240000000" max="300000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="4">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal Lv. 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal Lv. 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal Lv. 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal Lv. 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal Lv. 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="54" />
 			<height normal="77.5" />
@@ -249,8 +638,8 @@
 				<walk ground="60" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -269,8 +658,8 @@
 				<walk ground="60" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -288,10 +677,73 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="160000000" max="200000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="50" />
@@ -307,10 +759,73 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="192000000" max="240000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="39" />
@@ -326,10 +841,77 @@
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="240000000" max="300000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="4">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal Lv. 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal Lv. 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal Lv. 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal Lv. 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal Lv. 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="54.5" />
@@ -346,8 +928,8 @@
 				<walk ground="60" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -366,8 +948,8 @@
 				<walk ground="60" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -385,10 +967,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="160000000" max="200000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="130" />
 			<height normal="69.8" />
@@ -404,10 +1049,73 @@
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="192000000" max="240000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="55" />
 			<height normal="84" />
@@ -423,10 +1131,77 @@
 				<walk ground="80" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="240000000" max="300000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="4">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal Lv. 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal Lv. 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal Lv. 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal Lv. 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal Lv. 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22.5" />
 			<height normal="76.5" />
@@ -442,8 +1217,8 @@
 				<walk ground="38" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -462,8 +1237,8 @@
 				<walk ground="45" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -481,10 +1256,73 @@
 				<walk ground="40" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="180000000" max="220000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17697" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant STR Dye - STR +5 -->
+					<item id="17698" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant DEX Dye - DEX +5 -->
+					<item id="17699" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant CON Dye - CON +5 -->
+					<item id="17700" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Giant INT Dye - INT +5 -->
+					<item id="17701" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant WIT Dye - Wit +5 -->
+					<item id="17702" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Giant MEN Dye - Men +5 -->
+				</group>
+				<group chance="15">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="240" max="360" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46446" min="1" max="1" chance="12" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="12" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="12" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="12" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="12" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="6" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="6" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="6" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="6" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="6" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="2" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="2" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="2" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="2" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="2" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="32" />
 			<height normal="51" />
@@ -500,10 +1338,73 @@
 				<walk ground="55" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="216000000" max="264000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="1" max="2" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17703" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient STR Dye - STR +5/ Fire Resistance +25 -->
+					<item id="17704" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient DEX Dye - DEX +5/ Earth Resistance +25 -->
+					<item id="17705" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient CON Dye - CON +5/ Dark Resistance +25 -->
+					<item id="17706" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Ancient INT Dye - INT +5/ Water Resistance +25 -->
+					<item id="17707" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient WIT Dye - WIT +5/ Wind Resistance +25 -->
+					<item id="17708" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Ancient MEN Dye - MEN +5/ Holy Resistance +25 -->
+				</group>
+				<group chance="20">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="960" max="1440" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46447" min="1" max="1" chance="13" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="13" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="13" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="13" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="13" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+					<item id="46448" min="1" max="1" chance="6.5" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="6.5" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="6.5" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="6.5" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="6.5" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="0.5" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="0.5" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="0.5" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="0.5" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="0.5" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="45.5" />
@@ -519,10 +1420,77 @@
 				<walk ground="55" />
 				<run ground="300" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="270000000" max="330000000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="35079" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
+					<item id="35080" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Breastplate - Heavy Armor -->
+					<item id="35081" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gaiters - Heavy Armor -->
+					<item id="35082" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gauntlets - Heavy Armor -->
+					<item id="35083" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Boots - Heavy Armor -->
+					<item id="35085" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
+					<item id="35086" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
+					<item id="35087" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Leggings - Light Armor -->
+					<item id="35088" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Gloves - Light Armor -->
+					<item id="35089" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Leather Boots - Light Armor -->
+					<item id="35090" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Circlet - Robe -->
+					<item id="35091" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Tunic - Robe -->
+					<item id="35092" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Stockings - Robe -->
+					<item id="35093" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Gloves - Robe -->
+					<item id="35094" min="1" max="1" chance="5.88" /> <!-- Bloody Eternal Shoes - Robe -->
+					<item id="17435" min="1" max="1" chance="5.88" /> <!-- Eternal Shield - Heavy Armor -->
+					<item id="17446" min="1" max="1" chance="5.92" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="100">
+					<item id="17526" min="2" max="3" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17527" min="3" max="5" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="17709" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary STR Dye - STR +5/ DEX +1/ Fire Resistance +25 -->
+					<item id="17710" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary DEX Dye - DEX +5/ CON +1/ Earth Resistance +25 -->
+					<item id="17711" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary CON Dye - CON +5/ STR +1/ Dark Resistance +25 -->
+					<item id="17712" min="1" max="3" chance="16.66" /> <!-- Lv. 5 Legendary INT Dye - INT +5/ WIT +1/ Water Resistance +25 -->
+					<item id="17713" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary WIT Dye - WIT +5/ MEN +1/ Wind Resistance +25 -->
+					<item id="17714" min="1" max="3" chance="16.68" /> <!-- Lv. 5 Legendary MEN Dye - MEN +5/ INT +1/ Holy Resistance +25 -->
+				</group>
+				<group chance="25">
+					<item id="45932" min="1" max="1" chance="100" /> <!-- Top-grade Spirit Stone -->
+				</group>
+				<group chance="5">
+					<item id="35566" min="1" max="1" chance="10" /> <!-- Dark Weapon Enhancement Stone -->
+					<item id="35567" min="5" max="9" chance="90" /> <!-- Dark Armor Enhancement Stone -->
+				</group>
+				<group chance="100">
+					<item id="80336" min="1920" max="2880" chance="100" /> <!-- Giant Monster's Mark -->
+				</group>
+				<group chance="100">
+					<item id="46448" min="1" max="1" chance="18.8" /> <!-- Kain's Soul Crystal Lv. 5 -->
+					<item id="46463" min="1" max="1" chance="18.8" /> <!-- Mermoden's Soul Crystal Lv. 5 -->
+					<item id="46478" min="1" max="1" chance="18.8" /> <!-- Leona's Soul Crystal Lv. 5 -->
+					<item id="46493" min="1" max="1" chance="18.8" /> <!-- Pantheon's Soul Crystal Lv. 5 -->
+					<item id="46508" min="1" max="1" chance="18.8" /> <!-- Lionel's Soul Crystal Lv. 5 -->
+					<item id="46449" min="1" max="1" chance="1" /> <!-- Kain's Soul Crystal Lv. 6 -->
+					<item id="46464" min="1" max="1" chance="1" /> <!-- Mermoden's Soul Crystal Lv. 6 -->
+					<item id="46479" min="1" max="1" chance="1" /> <!-- Leona's Soul Crystal Lv. 6 -->
+					<item id="46494" min="1" max="1" chance="1" /> <!-- Pantheon's Soul Crystal Lv. 6 -->
+					<item id="46509" min="1" max="1" chance="1" /> <!-- Lionel's Soul Crystal Lv. 6 -->
+					<item id="46450" min="1" max="1" chance="0.2" /> <!-- Kain's Soul Crystal Lv. 7 -->
+					<item id="46465" min="1" max="1" chance="0.2" /> <!-- Mermoden's Soul Crystal Lv. 7 -->
+					<item id="46480" min="1" max="1" chance="0.2" /> <!-- Leona's Soul Crystal Lv. 7 -->
+					<item id="46495" min="1" max="1" chance="0.2" /> <!-- Pantheon's Soul Crystal Lv. 7 -->
+					<item id="46510" min="1" max="1" chance="0.2" /> <!-- Lionel's Soul Crystal Lv. 7 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="32" />
 			<height normal="50.5" />
@@ -538,8 +1506,8 @@
 				<walk ground="55" />
 				<run ground="230" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -558,8 +1526,8 @@
 				<walk ground="55" />
 				<run ground="220" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="8" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -577,8 +1545,8 @@
 				<walk ground="54" />
 				<run ground="40" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -596,8 +1564,8 @@
 				<walk ground="120" />
 				<run ground="270" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="-11" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -611,14 +1579,65 @@
 		<acquire exp="3332257463808" sp="2999031659" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="240004230.66992" hpRegen="453.2459686" mp="86023.581" mpRegen="3.3" />
-			<attack physical="306855.9531" magical="220061.8201" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="35576.70557" magical="17365.14602" />
+			<attack physical="306855.9531" magical="220061.8201" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="35576.70557" magical="17365.14602" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="0.8" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="0.8" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="0.8" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="0.8" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="0.8" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="0.8" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="0.8" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="0.8" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="0.8" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="0.8" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="0.8" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="91.2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="92.2" />
@@ -631,47 +1650,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="90.52" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="39738" min="1" max="1" chance="50.15" /> <!-- Rune Stone -->
-				<item id="45931" min="3" max="3" chance="50.04" /> <!-- High-grade Spirit Stone -->
-				<item id="48620" min="1" max="1" chance="34.22" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="34.04" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48621" min="1" max="1" chance="32.75" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="46489" min="1" max="1" chance="10.45" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="10.37" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="10.28" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.567" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.441" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46475" min="1" max="1" chance="7.265" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46505" min="1" max="1" chance="7.217" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.178" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.553" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.503" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46476" min="1" max="1" chance="3.487" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46506" min="1" max="1" chance="3.47" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.385" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.359" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.347" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="38043" min="1" max="1" chance="0.75" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="0.75" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="0.75" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="38046" min="1" max="1" chance="0.75" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="0.75" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="0.75" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="38049" min="1" max="1" chance="0.75" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="0.75" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="0.75" /> <!-- Helios Buster Crafting Pack -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="38052" min="1" max="1" chance="0.75" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="0.75" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26432" level="106" type="RaidBoss" name="Avenger Graff">
 		<race>UNDEAD</race>
@@ -679,14 +1657,65 @@
 		<acquire exp="3332257463808" sp="2999031659" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="240004230.66992" hpRegen="453.2459686" mp="86023.581" mpRegen="3.3" />
-			<attack physical="306855.9531" magical="220061.8201" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="35576.70557" magical="17365.14602" />
+			<attack physical="306855.9531" magical="220061.8201" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="35576.70557" magical="17365.14602" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="0.8" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="0.8" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="0.8" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="0.8" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="0.8" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="0.8" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="0.8" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="0.8" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="0.8" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="0.8" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="0.8" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="91.2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="85.4" />
@@ -699,62 +1728,73 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="91.325" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="45931" min="3" max="3" chance="51.25" /> <!-- High-grade Spirit Stone -->
-				<item id="39738" min="1" max="1" chance="50.73" /> <!-- Rune Stone -->
-				<item id="48621" min="1" max="1" chance="35.52" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="33.65" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="31.88" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="46474" min="1" max="1" chance="11.16" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46489" min="1" max="1" chance="11.01" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="10.49" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.535" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.489" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.255" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.174" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.171" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.509" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.432" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46491" min="1" max="1" chance="3.455" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46476" min="1" max="1" chance="3.455" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46506" min="1" max="1" chance="3.426" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.2795" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.2795" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="38046" min="1" max="1" chance="0.75" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="38045" min="1" max="1" chance="0.75" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="0.75" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="0.75" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="0.75" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="0.75" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="38049" min="1" max="1" chance="0.75" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="0.75" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="0.75" /> <!-- Helios Buster Crafting Pack -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="38052" min="1" max="1" chance="0.75" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="0.75" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26433" level="116" type="RaidBoss" name="Demon Venoma">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
+		<equipment rhand="8203" lhand="8203" /> <!-- Monster Only (Venom Sword) / Monster Only (Venom Sword) -->
 		<acquire exp="4583834285184" sp="4125450760" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="147352470.80583" hpRegen="543.0227337" mp="98179.66" mpRegen="3.6" />
-			<attack physical="367636.4933" magical="263650.599" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="42623.567" magical="20804.75" />
+			<attack physical="367636.4933" magical="263650.599" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="42623.567" magical="20804.75" evasion="28" />
 			<speed>
 				<walk ground="79" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.1" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.1" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.1" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.1" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.1" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.1" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.1" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.1" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.1" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.1" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.1" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="87.9" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="56" />
@@ -767,47 +1807,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="72.76" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="39738" min="1" max="1" chance="51.04" /> <!-- Rune Stone -->
-				<item id="45931" min="3" max="3" chance="50.86" /> <!-- High-grade Spirit Stone -->
-				<item id="48622" min="1" max="1" chance="33.92" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48621" min="1" max="1" chance="32.63" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="32.21" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="46489" min="1" max="1" chance="11.16" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="10.81" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.518" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.456" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.188" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.17" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.166" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.512" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.489" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46506" min="1" max="1" chance="3.455" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.439" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46476" min="1" max="1" chance="3.408" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="38048" min="1" max="1" chance="2.453" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="2.452" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="2.425" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="2.402" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="2.394" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="2.39" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="2.38" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="2.377" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="2.37" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="46461" min="1" max="1" chance="2.359" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="38052" min="1" max="1" chance="2.364" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="2.343" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="46446" min="1" max="1" chance="2.307" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26434" level="116" type="RaidBoss" name="Fiend Sarboth">
 		<race>DEMONIC</race>
@@ -815,14 +1814,65 @@
 		<acquire exp="4583834285184" sp="4125450760" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="147352470.80583" hpRegen="543.0227337" mp="98179.66" mpRegen="3.6" />
-			<attack physical="367636.4933" magical="263650.599" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="42623.567" magical="20804.75" />
+			<attack physical="367636.4933" magical="263650.599" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="42623.567" magical="20804.75" evasion="28" />
 			<speed>
 				<walk ground="45" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.1" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.1" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.1" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.1" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.1" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.1" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.1" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.1" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.1" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.1" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.1" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="87.9" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="68" />
@@ -835,47 +1885,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="74.96" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="45931" min="3" max="3" chance="50.73" /> <!-- High-grade Spirit Stone -->
-				<item id="39738" min="1" max="1" chance="50.71" /> <!-- Rune Stone -->
-				<item id="48621" min="1" max="1" chance="34.88" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="34.4" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="33.85" /> <!-- R99 Robe Crafting Pack -->
-				<item id="46474" min="1" max="1" chance="11.34" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="10.95" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46489" min="1" max="1" chance="10.32" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.513" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.513" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.25" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.247" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.145" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.57" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.496" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46476" min="1" max="1" chance="3.485" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.457" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46506" min="1" max="1" chance="3.394" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="38049" min="1" max="1" chance="2.437" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="2.422" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="2.416" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="2.398" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="2.383" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="2.381" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="2.38" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="2.361" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="2.359" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="46461" min="1" max="1" chance="2.343" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="38046" min="1" max="1" chance="2.351" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="2.344" /> <!-- Helios Caster Crafting Pack -->
-				<item id="46446" min="1" max="1" chance="2.3035" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26435" level="108" type="RaidBoss" name="Watcher Tristan">
 		<race>DRAGON</race>
@@ -883,14 +1892,65 @@
 		<acquire exp="3557421649152" sp="3201679471" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="217701032.10752" hpRegen="470.5528213" mp="88542.547" mpRegen="3.3" />
-			<attack physical="318573.0144" magical="228464.7134" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="36935.17502" magical="18028.22092" />
+			<attack physical="318573.0144" magical="228464.7134" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="36935.17502" magical="18028.22092" evasion="28" />
 			<speed>
 				<walk ground="70" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.1" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.1" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.1" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.1" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.1" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.1" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.1" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.1" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.1" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.1" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.1" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="87.9" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="36" />
 			<height normal="71.4" />
@@ -903,47 +1963,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="83.35" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="39738" min="1" max="1" chance="49.77" /> <!-- Rune Stone -->
-				<item id="45931" min="3" max="3" chance="49.06" /> <!-- High-grade Spirit Stone -->
-				<item id="48621" min="1" max="1" chance="33.91" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="31.75" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="31.63" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="46489" min="1" max="1" chance="11.24" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="11.2" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="10.38" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.532" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.47" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.225" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.194" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.136" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.509" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.434" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46476" min="1" max="1" chance="3.412" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.391" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46506" min="1" max="1" chance="3.382" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.3875" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.3825" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="38048" min="1" max="1" chance="1.17" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="1.15" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="1.148" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="1.145" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="1.135" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="1.101" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="1.096" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="1.091" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="1.061" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="1.056" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="1.035" /> <!-- Helios Caster Crafting Pack -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26436" level="108" type="RaidBoss" name="Watcher Setheth">
 		<race>DRAGON</race>
@@ -951,14 +1970,65 @@
 		<acquire exp="3557421649152" sp="3201679471" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="217701032.10752" hpRegen="470.5528213" mp="88542.547" mpRegen="3.3" />
-			<attack physical="318573.0144" magical="228464.7134" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="36935.17502" magical="18028.22092" />
+			<attack physical="318573.0144" magical="228464.7134" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="36935.17502" magical="18028.22092" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.1" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.1" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.1" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.1" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.1" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.1" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.1" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.1" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.1" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.1" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.1" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="87.9" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25.5" />
 			<height normal="67.5" />
@@ -971,47 +2041,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="80.03" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="45931" min="3" max="3" chance="50.83" /> <!-- High-grade Spirit Stone -->
-				<item id="39738" min="1" max="1" chance="49.43" /> <!-- Rune Stone -->
-				<item id="48621" min="1" max="1" chance="35.63" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="32.54" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="31.37" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="46504" min="1" max="1" chance="11.33" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="11.06" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46489" min="1" max="1" chance="10.45" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.519" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.493" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.203" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.158" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.134" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.527" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.472" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46506" min="1" max="1" chance="3.456" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.448" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46476" min="1" max="1" chance="3.415" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.359" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.2665" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="38053" min="1" max="1" chance="1.16" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="1.159" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="1.131" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="1.12" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="1.116" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="1.11" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="1.092" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="1.085" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="1.079" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="1.04" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="1.038" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26437" level="114" type="RaidBoss" name="Berserker Zetahl">
 		<race>HUMANOID</race>
@@ -1019,14 +2048,65 @@
 		<acquire exp="4308330575808" sp="3877497477" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="162454985.36911" hpRegen="524.4188804" mp="95735.306" mpRegen="3.6" />
-			<attack physical="355041.3385" magical="254617.9807" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="41163.29188" magical="20091.98331" />
+			<attack physical="355041.3385" magical="254617.9807" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="41163.29188" magical="20091.98331" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.4" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.4" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.4" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.4" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.4" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.4" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.4" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.4" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.4" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.4" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.4" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="84.6" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="40.8" />
@@ -1039,47 +2119,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="78.675" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="45931" min="3" max="3" chance="50.03" /> <!-- High-grade Spirit Stone -->
-				<item id="39738" min="1" max="1" chance="48.93" /> <!-- Rune Stone -->
-				<item id="48622" min="1" max="1" chance="34.29" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="33.41" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="48621" min="1" max="1" chance="32.37" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="46489" min="1" max="1" chance="10.77" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="10.68" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="10.38" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.531" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.439" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.196" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.173" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.17" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.458" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.439" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46506" min="1" max="1" chance="3.5" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46476" min="1" max="1" chance="3.433" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.375" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.2955" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="38049" min="1" max="1" chance="2.168" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="2.156" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="2.152" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="2.151" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="2.146" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="2.137" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="2.12" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="2.118" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="2.104" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="2.101" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="2.09" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26438" level="114" type="RaidBoss" name="Berserker Tabris">
 		<race>HUMANOID</race>
@@ -1087,14 +2126,65 @@
 		<acquire exp="4308330575808" sp="3877497477" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="162454985.36911" hpRegen="524.4188804" mp="95735.306" mpRegen="3.6" />
-			<attack physical="355041.3385" magical="254617.9807" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="41163.29188" magical="20091.98331" />
+			<attack physical="355041.3385" magical="254617.9807" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="41163.29188" magical="20091.98331" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.4" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.4" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.4" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.4" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.4" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.4" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.4" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.4" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.4" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.4" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.4" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="84.6" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="54.5" />
@@ -1107,47 +2197,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="77.75" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="45931" min="3" max="3" chance="50.92" /> <!-- High-grade Spirit Stone -->
-				<item id="39738" min="1" max="1" chance="49.84" /> <!-- Rune Stone -->
-				<item id="48621" min="1" max="1" chance="34.87" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="32.87" /> <!-- R99 Robe Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="31.42" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="46474" min="1" max="1" chance="11.15" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46504" min="1" max="1" chance="11.02" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46489" min="1" max="1" chance="10.34" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.458" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.447" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46475" min="1" max="1" chance="7.235" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46505" min="1" max="1" chance="7.219" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.179" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.55" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.485" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46506" min="1" max="1" chance="3.439" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.419" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46476" min="1" max="1" chance="3.409" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.331" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.2875" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="38045" min="1" max="1" chance="2.143" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="2.141" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="2.12" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="2.089" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="2.084" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="2.08" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="2.078" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="2.068" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="2.051" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="2.037" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="2.03" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26439" level="112" type="RaidBoss" name="Ferocious Valac">
 		<race>DEMONIC</race>
@@ -1155,14 +2204,65 @@
 		<acquire exp="4044498296832" sp="3640048402" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="179115608.24732" hpRegen="506.1392772" mp="93288.519" mpRegen="3.6" />
-			<attack physical="342665.7071" magical="245742.7937" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="39728.46818" magical="19391.63956" />
+			<attack physical="342665.7071" magical="245742.7937" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="39728.46818" magical="19391.63956" evasion="28" />
 			<speed>
 				<walk ground="34" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.8" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.8" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.8" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.8" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.8" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.8" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.8" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.8" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.8" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.8" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.8" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="80.2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="54" />
 			<height normal="77.5" />
@@ -1175,47 +2275,6 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="74.82" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="45931" min="3" max="3" chance="51.09" /> <!-- High-grade Spirit Stone -->
-				<item id="39738" min="1" max="1" chance="49.14" /> <!-- Rune Stone -->
-				<item id="48621" min="1" max="1" chance="35.12" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="34.04" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="32.73" /> <!-- R99 Robe Crafting Pack -->
-				<item id="46504" min="1" max="1" chance="11.31" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46489" min="1" max="1" chance="10.68" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="10.28" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.557" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.466" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.269" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.25" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.167" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.529" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.529" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46476" min="1" max="1" chance="3.479" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46506" min="1" max="1" chance="3.435" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.412" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.367" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.2795" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="38046" min="1" max="1" chance="1.863" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="1.838" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="1.823" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="1.809" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="1.778" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="1.777" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="38045" min="1" max="1" chance="1.77" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="1.768" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="1.761" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="1.76" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="1.751" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="26440" level="112" type="RaidBoss" name="Arrogant Lebruum">
 		<race>DEMONIC</race>
@@ -1223,14 +2282,65 @@
 		<acquire exp="4044498296832" sp="3640048402" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="179115608.24732" hpRegen="506.1392772" mp="93288.519" mpRegen="3.6" />
-			<attack physical="342665.7071" magical="245742.7937" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="39728.46818" magical="19391.63956" />
+			<attack physical="342665.7071" magical="245742.7937" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="39728.46818" magical="19391.63956" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="300" />
 			</speed>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="48620" min="1" max="1" chance="33" /> <!-- R99 Heavy Armor Crafting Pack -->
+					<item id="48621" min="1" max="1" chance="34" /> <!-- R99 Light Armor Crafting Pack -->
+					<item id="48622" min="1" max="1" chance="33" /> <!-- R99 Robe Crafting Pack -->
+				</group>
+				<group chance="100">
+					<item id="38043" min="1" max="1" chance="1.8" /> <!-- Helios Shaper Crafting Pack -->
+					<item id="38044" min="1" max="1" chance="1.8" /> <!-- Helios Cutter Crafting Pack -->
+					<item id="38045" min="1" max="1" chance="1.8" /> <!-- Helios Slasher Crafting Pack -->
+					<item id="38046" min="1" max="1" chance="1.8" /> <!-- Helios Avenger Crafting Pack -->
+					<item id="38047" min="1" max="1" chance="1.8" /> <!-- Helios Fighter Crafting Pack -->
+					<item id="38048" min="1" max="1" chance="1.8" /> <!-- Helios Stormer Crafting Pack -->
+					<item id="38049" min="1" max="1" chance="1.8" /> <!-- Helios Thrower Crafting Pack -->
+					<item id="38050" min="1" max="1" chance="1.8" /> <!-- Helios Shooter Crafting Pack -->
+					<item id="38051" min="1" max="1" chance="1.8" /> <!-- Helios Buster Crafting Pack -->
+					<item id="38052" min="1" max="1" chance="1.8" /> <!-- Helios Caster Crafting Pack -->
+					<item id="38053" min="1" max="1" chance="1.8" /> <!-- Helios Retributer Crafting Pack -->
+					<item id="19447" min="1" max="1" chance="80.2" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="45931" min="3" max="3" chance="25" /> <!-- High-grade Spirit Stone -->
+					<item id="47983" min="2" max="2" chance="25" /> <!-- Brooch Spirit Stone -->
+					<item id="48215" min="2" max="2" chance="25" /> <!-- Circlet Spirit Stone -->
+					<item id="39738" min="1" max="1" chance="25" /> <!-- Rune Stone -->
+				</group>
+				<group chance="100">
+					<item id="46444" min="1" max="1" chance="8.5" /> <!-- Kain's Soul Crystal Lv. 1 -->
+					<item id="46459" min="1" max="1" chance="8.5" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
+					<item id="46474" min="1" max="1" chance="10.8" /> <!-- Leona's Soul Crystal Lv. 1 -->
+					<item id="46489" min="1" max="1" chance="10.8" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
+					<item id="46504" min="1" max="1" chance="10.8" /> <!-- Lionel's Soul Crystal Lv. 1 -->
+					<item id="46445" min="1" max="1" chance="5.5" /> <!-- Kain's Soul Crystal Lv. 2 -->
+					<item id="46460" min="1" max="1" chance="5.5" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
+					<item id="46475" min="1" max="1" chance="7.2" /> <!-- Leona's Soul Crystal Lv. 2 -->
+					<item id="46490" min="1" max="1" chance="7.2" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
+					<item id="46505" min="1" max="1" chance="7.2" /> <!-- Lionel's Soul Crystal Lv. 2 -->
+					<item id="46446" min="1" max="1" chance="2.325" /> <!-- Kain's Soul Crystal Lv. 3 -->
+					<item id="46461" min="1" max="1" chance="2.325" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
+					<item id="46476" min="1" max="1" chance="3.45" /> <!-- Leona's Soul Crystal Lv. 3 -->
+					<item id="46491" min="1" max="1" chance="3.45" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
+					<item id="46506" min="1" max="1" chance="3.45" /> <!-- Lionel's Soul Crystal Lv. 3 -->
+					<item id="46447" min="1" max="1" chance="0.465" /> <!-- Kain's Soul Crystal Lv. 4 -->
+					<item id="46462" min="1" max="1" chance="0.465" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
+					<item id="46477" min="1" max="1" chance="0.69" /> <!-- Leona's Soul Crystal Lv. 4 -->
+					<item id="46492" min="1" max="1" chance="0.69" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
+					<item id="46507" min="1" max="1" chance="0.69" /> <!-- Lionel's Soul Crystal Lv. 4 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="40" />
 			<height normal="84.197" />
@@ -1243,46 +2353,5 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflection Attack Resistance -->
 			<skill id="32908" level="1" /> <!-- Critical Atk. Shield -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<item id="19447" min="1" max="1" chance="74.72" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
-				<item id="39738" min="1" max="1" chance="49.63" /> <!-- Rune Stone -->
-				<item id="45931" min="3" max="3" chance="49.08" /> <!-- High-grade Spirit Stone -->
-				<item id="48621" min="1" max="1" chance="34.66" /> <!-- R99 Light Armor Crafting Pack -->
-				<item id="48620" min="1" max="1" chance="31.93" /> <!-- R99 Heavy Armor Crafting Pack -->
-				<item id="48622" min="1" max="1" chance="31.6" /> <!-- R99 Robe Crafting Pack -->
-				<item id="46504" min="1" max="1" chance="10.43" /> <!-- Lionel's Soul Crystal Lv. 1 -->
-				<item id="46474" min="1" max="1" chance="10.36" /> <!-- Leona's Soul Crystal Lv. 1 -->
-				<item id="46489" min="1" max="1" chance="10.33" /> <!-- Pantheon's Soul Crystal Lv. 1 -->
-				<item id="46444" min="1" max="1" chance="8.569" /> <!-- Kain's Soul Crystal Lv. 1 -->
-				<item id="46459" min="1" max="1" chance="8.441" /> <!-- Mermoden's Soul Crystal Lv. 1 -->
-				<item id="46505" min="1" max="1" chance="7.239" /> <!-- Lionel's Soul Crystal Lv. 2 -->
-				<item id="46490" min="1" max="1" chance="7.238" /> <!-- Pantheon's Soul Crystal Lv. 2 -->
-				<item id="46475" min="1" max="1" chance="7.225" /> <!-- Leona's Soul Crystal Lv. 2 -->
-				<item id="46460" min="1" max="1" chance="5.524" /> <!-- Mermoden's Soul Crystal Lv. 2 -->
-				<item id="46445" min="1" max="1" chance="5.502" /> <!-- Kain's Soul Crystal Lv. 2 -->
-				<item id="46476" min="1" max="1" chance="3.519" /> <!-- Leona's Soul Crystal Lv. 3 -->
-				<item id="46506" min="1" max="1" chance="3.496" /> <!-- Lionel's Soul Crystal Lv. 3 -->
-				<item id="46491" min="1" max="1" chance="3.441" /> <!-- Pantheon's Soul Crystal Lv. 3 -->
-				<item id="46461" min="1" max="1" chance="2.31" /> <!-- Mermoden's Soul Crystal Lv. 3 -->
-				<item id="46446" min="1" max="1" chance="2.3055" /> <!-- Kain's Soul Crystal Lv. 3 -->
-				<item id="38045" min="1" max="1" chance="1.869" /> <!-- Helios Slasher Crafting Pack -->
-				<item id="38052" min="1" max="1" chance="1.845" /> <!-- Helios Caster Crafting Pack -->
-				<item id="38046" min="1" max="1" chance="1.84" /> <!-- Helios Avenger Crafting Pack -->
-				<item id="38048" min="1" max="1" chance="1.825" /> <!-- Helios Stormer Crafting Pack -->
-				<item id="38047" min="1" max="1" chance="1.824" /> <!-- Helios Fighter Crafting Pack -->
-				<item id="38044" min="1" max="1" chance="1.784" /> <!-- Helios Cutter Crafting Pack -->
-				<item id="38053" min="1" max="1" chance="1.767" /> <!-- Helios Retributer Crafting Pack -->
-				<item id="38043" min="1" max="1" chance="1.759" /> <!-- Helios Shaper Crafting Pack -->
-				<item id="38049" min="1" max="1" chance="1.748" /> <!-- Helios Thrower Crafting Pack -->
-				<item id="38051" min="1" max="1" chance="1.742" /> <!-- Helios Buster Crafting Pack -->
-				<item id="38050" min="1" max="1" chance="1.737" /> <!-- Helios Shooter Crafting Pack -->
-				<item id="46492" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal Lv. 4 -->
-				<item id="46507" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal Lv. 4 -->
-				<item id="46477" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal Lv. 4 -->
-				<item id="46462" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal Lv. 4 -->
-				<item id="46447" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal Lv. 4 -->
-			</drop>
-		</dropLists>
 	</npc>
 </list>

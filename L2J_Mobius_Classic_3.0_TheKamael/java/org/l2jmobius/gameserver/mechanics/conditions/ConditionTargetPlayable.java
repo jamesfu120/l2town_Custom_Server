@@ -21,10 +21,21 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class checks if a target is a playable entity.<br>
+ * It verifies that the target belongs to the {@code Creature} type or is an {@code ItemTemplate}.
  * @author DS
  */
 public class ConditionTargetPlayable extends Condition
 {
+	/**
+	 * Checks if the target creature is playable.<br>
+	 * This method returns {@code true} only if the {@code effected} creature is not {@code null} and satisfies the playability check.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being targeted by the action.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the target is playable, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

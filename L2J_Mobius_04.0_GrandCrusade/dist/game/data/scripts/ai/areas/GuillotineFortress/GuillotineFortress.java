@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Guillotine Fortress AI.
+ * This class handles the artificial intelligence for the {@code GuillotineFortress} area.<br>
+ * It defines the behaviors and logic for NPCs within this specific zone.
  * @author Gigi
  */
 public class GuillotineFortress extends Script
@@ -59,12 +60,26 @@ public class GuillotineFortress extends Script
 	private static final int PROOF_OF_SURVIVAL = 34898;
 	private static final int SCALDISECT_THE_FURIOUS = 23212;
 	
+	/**
+	 * Initializes the {@code GuillotineFortress} script.<br>
+	 * Registers all monster IDs for attack and kill events.
+	 */
 	public GuillotineFortress()
 	{
 		addAttackId(MONSTERS);
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * It manages the Chaos Shield status based on the NPC's health.<br>
+	 * It also handles special item consumption and spawning events.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt.
+	 * @param isPet Whether the attacker is a pet.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isPet, Skill skill)
 	{
@@ -97,6 +112,14 @@ public class GuillotineFortress extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles rewards for the player who dealt the killing blow.<br>
+	 * There is a small chance to grant a special item.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -106,6 +129,11 @@ public class GuillotineFortress extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GuillotineFortress} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new GuillotineFortress();

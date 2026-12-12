@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
+ * This packet is sent to the client when a character has been successfully selected.<br>
+ * It informs the {@code GameClient} that the login process for the specific character is complete.
  * @author Mobius
  */
 public class CharSelected extends ServerPacket
@@ -34,6 +36,12 @@ public class CharSelected extends ServerPacket
 	private final Player _player;
 	private final int _sessionId;
 	
+	/**
+	 * This constructor initializes a new {@code CharSelected} packet.<br>
+	 * It stores the specific {@code Player} and their unique {@code sessionId}.
+	 * @param player The {@code Player} object associated with this selection.
+	 * @param sessionId The unique identifier for the current session.
+	 */
 	public CharSelected(Player player, int sessionId)
 	{
 		_player = player;

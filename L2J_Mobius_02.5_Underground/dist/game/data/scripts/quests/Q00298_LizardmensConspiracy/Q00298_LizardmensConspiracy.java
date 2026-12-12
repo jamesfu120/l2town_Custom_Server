@@ -78,6 +78,11 @@ public class Q00298_LizardmensConspiracy extends Quest
 		{
 			case "30333-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, PATROLS_REPORT, 1);
 				htmltext = event;

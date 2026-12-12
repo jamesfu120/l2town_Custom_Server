@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00295_DreamingOfTheSkies;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Dreaming of the Skies (295)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00295_DreamingOfTheSkies extends Quest
 {
@@ -57,13 +61,57 @@ public class Q00295_DreamingOfTheSkies extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCreated() && event.equals("30536-03.htm"))
+		if ((qs == null) || !event.equals("30536-03.htm"))
 		{
-			qs.startQuest();
-			return event;
+			return null;
 		}
 		
-		return null;
+		// Retail only ever offers this from the page it serves at the level gate.
+		if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+		{
+			return null;
+		}
+		
+		qs.startQuest();
+		return event;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		final QuestState qs = getQuestState(talker, true);
+		if (qs.isCreated())
+		{
+			return (talker.getLevel() >= MIN_LEVEL) ? "30536-02.htm" : "30536-01.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		if (!qs.isCond(2))
+		{
+			return "30536-04.html";
+		}
+		
+		// Retail hands the ring over once and settles in adena on every later run, paying the sp either way.
+		final String htmltext;
+		if (hasQuestItems(talker, RING_OF_FIREFLY))
+		{
+			giveAdena(talker, 2400, true);
+			htmltext = "30536-06.html";
+		}
+		else
+		{
+			giveItems(talker, RING_OF_FIREFLY, 1);
+			htmltext = "30536-05.html";
+		}
+		
+		addExpAndSp(talker, 0, 500);
+		takeItems(talker, FLOATING_STONE, -1);
+		qs.exitQuest(true, true);
+		return htmltext;
 	}
 	
 	@Override
@@ -74,41 +122,5 @@ public class Q00295_DreamingOfTheSkies extends Quest
 		{
 			qs.setCond(2);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player talker)
-	{
-		final QuestState qs = getQuestState(talker, true);
-		String html = getNoQuestMsg(talker);
-		if (qs.isCreated())
-		{
-			html = (talker.getLevel() >= MIN_LEVEL) ? "30536-02.htm" : "30536-01.htm";
-		}
-		else if (qs.isStarted())
-		{
-			if (qs.isCond(2))
-			{
-				if (hasQuestItems(talker, RING_OF_FIREFLY))
-				{
-					giveAdena(talker, 2400, true);
-					html = "30536-06.html";
-				}
-				else
-				{
-					giveItems(talker, RING_OF_FIREFLY, 1);
-					html = "30536-05.html";
-				}
-				
-				takeItems(talker, FLOATING_STONE, -1);
-				qs.exitQuest(true, true);
-			}
-			else
-			{
-				html = "30536-04.html";
-			}
-		}
-		
-		return html;
 	}
 }

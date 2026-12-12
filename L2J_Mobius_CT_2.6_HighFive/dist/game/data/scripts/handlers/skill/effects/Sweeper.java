@@ -23,30 +23,49 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Sweeper effect implementation.
+ * This class handles the {@code Sweeper} effect implementation.<br>
+ * It defines how the sweeper mechanic behaves within the game world.
  * @author Zoey76
  */
 public class Sweeper extends AbstractEffect
 {
-	public Sweeper(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code Sweeper} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Sweeper(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when a sweeper effect begins.<br>
+	 * It checks if the player can loot items from the target monster.<br>
+	 * If successful, it distributes the swept items to the player or their party.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} who is affected by the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effector == null) || (effected == null) || !effector.isPlayer() || !effected.isAttackable())
 		{
@@ -68,15 +87,15 @@ public class Sweeper extends AbstractEffect
 		final Collection<ItemHolder> items = monster.takeSweep();
 		if (items != null)
 		{
-			for (ItemHolder item : items)
+			for (ItemHolder sweepedItem : items)
 			{
 				if (player.isInParty())
 				{
-					player.getParty().distributeItem(player, item, true, monster);
+					player.getParty().distributeItem(player, sweepedItem, true, monster);
 				}
 				else
 				{
-					player.addItem(ItemProcessType.SWEEP, item, effected, true);
+					player.addItem(ItemProcessType.SWEEP, sweepedItem, effected, true);
 				}
 			}
 		}

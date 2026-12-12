@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00036_MakeASewingKit;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Make a Sewing Kit (36)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00036_MakeASewingKit extends Quest
 {
@@ -74,6 +78,11 @@ public class Q00036_MakeASewingKit extends Quest
 			}
 			case "30847-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					return null;
+				}
+				
 				if (getQuestItemsCount(player, ENCHANTED_IRON) < IRON_COUNT)
 				{
 					return getNoQuestMsg(player);
@@ -85,6 +94,11 @@ public class Q00036_MakeASewingKit extends Quest
 			}
 			case "30847-09.html":
 			{
+				if (!qs.isCond(3))
+				{
+					return null;
+				}
+				
 				if ((getQuestItemsCount(player, ARTISANS_FRAME) >= COUNT) && (getQuestItemsCount(player, ORIHARUKON) >= COUNT))
 				{
 					takeItems(player, ARTISANS_FRAME, 10);
@@ -106,24 +120,6 @@ public class Q00036_MakeASewingKit extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 1);
-		if ((member != null) && getRandomBoolean())
-		{
-			giveItems(player, ENCHANTED_IRON, 1);
-			if (getQuestItemsCount(player, ENCHANTED_IRON) >= IRON_COUNT)
-			{
-				getQuestState(member, false).setCond(2, true);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
 	}
 	
 	@Override
@@ -168,5 +164,25 @@ public class Q00036_MakeASewingKit extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 1);
+		if ((member == null) || !getRandomBoolean())
+		{
+			return;
+		}
+		
+		giveItems(member, ENCHANTED_IRON, 1);
+		if (getQuestItemsCount(member, ENCHANTED_IRON) >= IRON_COUNT)
+		{
+			getQuestState(member, false).setCond(2, true);
+		}
+		else
+		{
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

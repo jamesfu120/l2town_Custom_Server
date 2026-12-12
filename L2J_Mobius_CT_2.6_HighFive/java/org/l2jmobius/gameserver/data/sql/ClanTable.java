@@ -44,6 +44,7 @@ import org.l2jmobius.gameserver.entity.clan.ClanPrivileges;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.residences.ClanHallAuction;
 import org.l2jmobius.gameserver.managers.CHSiegeManager;
+import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.ClanHallAuctionManager;
 import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.managers.FortSiegeManager;
@@ -55,6 +56,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.clan.OnPla
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.clan.OnPlayerClanDestroy;
 import org.l2jmobius.gameserver.mechanics.events.holders.clan.OnClanWarFinish;
 import org.l2jmobius.gameserver.mechanics.events.holders.clan.OnClanWarStart;
+import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.siege.FortSiege;
 import org.l2jmobius.gameserver.mechanics.siege.Siege;
@@ -66,13 +68,21 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListUpdate
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * This class loads the clan related data.
+ * This class handles the loading and management of all clan-related data from the database.<br>
+ * It provides access to persistent information for clans, members, and associated structures.
  */
 public class ClanTable
 {
 	private static final Logger LOGGER = Logger.getLogger(ClanTable.class.getName());
-	private final Map<Integer, Clan> _clans = new ConcurrentHashMap<>();
 	
+	private final Map<Integer, Clan> _clans = new ConcurrentHashMap<>();
+	private final Map<String, Clan> _clansByName = new ConcurrentHashMap<>();
+	
+	/**
+	 * Initializes the {@code ClanTable} by loading data from the database.<br>
+	 * It populates the clan list and sets up background tasks for rank updates.<br>
+	 * This constructor also initializes community board data if enabled in configuration.
+	 */
 	protected ClanTable()
 	{
 		// Forums has to be loaded before clan data, because of last forum id used should have also memo included.
@@ -102,6 +112,13 @@ public class ClanTable
 		{
 			final Clan clan = new Clan(cid);
 			_clans.put(cid, clan);
+			
+			final String name = clan.getName();
+			if (name != null)
+			{
+				_clansByName.putIfAbsent(name.toLowerCase(), clan);
+			}
+			
 			if (clan.getDissolvingExpiryTime() != 0)
 			{
 				scheduleRemoveClan(clan.getId());
@@ -116,8 +133,8 @@ public class ClanTable
 	}
 	
 	/**
-	 * Gets the clans.
-	 * @return the clans
+	 * Retrieves all clans currently stored in the system.
+	 * @return a {@code Collection} of {@code Clan} objects.
 	 */
 	public Collection<Clan> getClans()
 	{
@@ -125,8 +142,9 @@ public class ClanTable
 	}
 	
 	/**
-	 * Gets the clan count.
-	 * @return the clan count
+	 * Retrieves the total number of clans currently in the system.<br>
+	 * This method returns the size of the internal clan collection.
+	 * @return The total count of clans as an {@code int}.
 	 */
 	public int getClanCount()
 	{
@@ -134,32 +152,39 @@ public class ClanTable
 	}
 	
 	/**
-	 * @param clanId
-	 * @return
+	 * Retrieves a {@code Clan} object based on its unique identifier.<br>
+	 * This method looks up the clan in the internal data map.
+	 * @param clanId The unique ID of the clan to retrieve.
+	 * @return The {@code Clan} associated with the provided ID, or {@code null} if not found.
 	 */
 	public Clan getClan(int clanId)
 	{
 		return _clans.get(clanId);
 	}
 	
+	/**
+	 * Retrieves a {@code Clan} object based on its name.<br>
+	 * The search is case-insensitive.
+	 * @param clanName The name of the clan to find.
+	 * @return The matching {@code Clan} object, or {@code null} if not found.
+	 */
 	public Clan getClanByName(String clanName)
 	{
-		for (Clan clan : _clans.values())
+		if (clanName == null)
 		{
-			if (clan.getName().equalsIgnoreCase(clanName))
-			{
-				return clan;
-			}
+			return null;
 		}
 		
-		return null;
+		return _clansByName.get(clanName.toLowerCase());
 	}
 	
 	/**
-	 * Creates a new clan and store clan info to database
-	 * @param player
-	 * @param clanName
-	 * @return NULL if clan with same name already exists
+	 * Creates a new {@code Clan} for the specified player.<br>
+	 * This method validates the player level, existing membership, and name requirements.<br>
+	 * It also checks if the clan name is unique before saving to the database.
+	 * @param player The {@code Player} attempting to create the clan.
+	 * @param clanName The desired name for the new clan.
+	 * @return The created {@code Clan} object, or {@code null} if creation fails.
 	 */
 	public Clan createClan(Player player, String clanName)
 	{
@@ -186,28 +211,30 @@ public class ClanTable
 			return null;
 		}
 		
-		if (!StringUtil.isAlphaNumeric(clanName) || (2 > clanName.length()))
+		final int clanNameLength = clanName.length();
+		if (!StringUtil.isAlphaNumeric(clanName) || (2 > clanNameLength))
 		{
 			player.sendPacket(SystemMessageId.CLAN_NAME_IS_INVALID);
 			return null;
 		}
 		
-		if (16 < clanName.length())
+		if (16 < clanNameLength)
 		{
 			player.sendPacket(SystemMessageId.CLAN_NAME_S_LENGTH_IS_INCORRECT);
 			return null;
 		}
 		
-		if (null != getClanByName(clanName))
+		final Clan clan = new Clan(IdManager.getInstance().getNextId(), clanName);
+		if (_clansByName.putIfAbsent(clanName.toLowerCase(), clan) != null)
 		{
-			// Clan name is already taken.
+			// Clan name is already taken (atomic check + claim).
+			IdManager.getInstance().releaseId(clan.getId());
 			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_ALREADY_EXISTS);
 			sm.addString(clanName);
 			player.sendPacket(sm);
 			return null;
 		}
 		
-		final Clan clan = new Clan(IdManager.getInstance().getNextId(), clanName);
 		final ClanMember leader = new ClanMember(clan, player);
 		clan.setLeader(leader);
 		leader.setPlayer(player);
@@ -221,14 +248,14 @@ public class ClanTable
 		
 		_clans.put(clan.getId(), clan);
 		
-		// should be update packet only
+		// Should be update packet only.
 		player.sendPacket(new PledgeShowInfoUpdate(clan));
 		player.sendPacket(new PledgeShowMemberListAll(clan, player));
 		player.updateUserInfo();
 		player.sendPacket(new PledgeShowMemberListUpdate(player));
 		player.sendPacket(SystemMessageId.YOUR_CLAN_HAS_BEEN_CREATED);
 		
-		// Notify to scripts
+		// Notify to scripts.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_CLAN_CREATE))
 		{
 			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerClanCreate(player, clan));
@@ -237,6 +264,12 @@ public class ClanTable
 		return clan;
 	}
 	
+	/**
+	 * Removes a clan from the game and deletes its data.<br>
+	 * This method handles all cleanup tasks including members, items, and database records.<br>
+	 * It also notifies online members of the dispersal.
+	 * @param clanId The unique identifier of the clan to be destroyed.
+	 */
 	public synchronized void destroyClan(int clanId)
 	{
 		final Clan clan = getClan(clanId);
@@ -246,12 +279,28 @@ public class ClanTable
 		}
 		
 		clan.broadcastToOnlineMembers(new SystemMessage(SystemMessageId.CLAN_HAS_DISPERSED));
+		
+		// The wars are deleted from the database below; forget them in memory as well.
+		for (Clan other : getClans())
+		{
+			other.deleteEnemyClan(clan);
+			other.deleteAttackerClan(clan);
+		}
 		final int castleId = clan.getCastleId();
 		if (castleId == 0)
 		{
 			for (Siege siege : SiegeManager.getInstance().getSieges())
 			{
 				siege.removeSiegeClan(clan);
+			}
+		}
+		else
+		{
+			// A disbanded clan must not keep its castle (removeOwner also clears circlets and residential skills).
+			final Castle castle = CastleManager.getInstance().getCastleById(castleId);
+			if ((castle != null) && (castle.getOwnerId() == clanId))
+			{
+				castle.removeOwner(clan);
 			}
 		}
 		
@@ -280,7 +329,7 @@ public class ClanTable
 		}
 		
 		final ClanMember leaderMember = clan.getLeader();
-		clan.getWarehouse().destroyAllItems(ItemProcessType.DESTROY, leaderMember == null ? null : clan.getLeader().getPlayer(), null);
+		clan.getWarehouse().destroyAllItems(ItemProcessType.DESTROY, leaderMember == null ? null : leaderMember.getPlayer(), null);
 		
 		for (ClanMember member : clan.getMembers())
 		{
@@ -288,6 +337,12 @@ public class ClanTable
 		}
 		
 		_clans.remove(clanId);
+		final String name = clan.getName();
+		if (name != null)
+		{
+			_clansByName.remove(name.toLowerCase(), clan);
+		}
+		
 		IdManager.getInstance().releaseId(clanId);
 		
 		try (Connection con = DatabaseFactory.getConnection())
@@ -361,34 +416,50 @@ public class ClanTable
 			LOGGER.log(Level.SEVERE, getClass().getSimpleName() + ": Error removing clan from DB.", e);
 		}
 		
-		// Notify to scripts
+		// Notify to scripts.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_CLAN_DESTROY))
 		{
 			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerClanDestroy(leaderMember, clan));
 		}
 	}
 	
+	/**
+	 * Schedules the removal of a clan after a specific delay.<br>
+	 * This method checks if the clan exists and calculates the remaining time until it should be destroyed.<br>
+	 * It uses a {@code ThreadPool} to execute the {@code destroyClan} action automatically.
+	 * @param clanId The unique identifier of the clan to be removed.
+	 */
 	public void scheduleRemoveClan(int clanId)
 	{
+		final Clan clan = getClan(clanId);
+		if (clan == null)
+		{
+			return;
+		}
+		
+		final long delay = Math.max(clan.getDissolvingExpiryTime() - System.currentTimeMillis(), 300000);
 		ThreadPool.schedule(() ->
 		{
-			if (getClan(clanId) == null)
-			{
-				return;
-			}
-			
-			if (getClan(clanId).getDissolvingExpiryTime() != 0)
+			final Clan c = getClan(clanId);
+			if ((c != null) && (c.getDissolvingExpiryTime() != 0))
 			{
 				destroyClan(clanId);
 			}
-		}, Math.max(getClan(clanId).getDissolvingExpiryTime() - System.currentTimeMillis(), 300000));
+		}, delay);
 	}
 	
+	/**
+	 * Checks if any clan has a specific ally name assigned.<br>
+	 * This method iterates through all clans to find a match.
+	 * @param allyName The name of the ally to search for.
+	 * @return {@code true} if a matching ally name is found, otherwise {@code false}.
+	 */
 	public boolean isAllyExists(String allyName)
 	{
 		for (Clan clan : _clans.values())
 		{
-			if ((clan.getAllyName() != null) && clan.getAllyName().equalsIgnoreCase(allyName))
+			final String clanAllyName = clan.getAllyName();
+			if ((clanAllyName != null) && clanAllyName.equalsIgnoreCase(allyName))
 			{
 				return true;
 			}
@@ -397,6 +468,13 @@ public class ClanTable
 		return false;
 	}
 	
+	/**
+	 * This method initiates a war between two clans.<br>
+	 * It updates the clan statuses and notifies all online members.<br>
+	 * The war data is saved to the database with default peace values.
+	 * @param clanId1 The unique identifier for the first clan.
+	 * @param clanId2 The unique identifier for the second clan.
+	 */
 	public void storeClanWars(int clanId1, int clanId2)
 	{
 		final Clan clan1 = getClan(clanId1);
@@ -440,28 +518,37 @@ public class ClanTable
 		clan2.broadcastToOnlineMembers(msg);
 	}
 	
+	/**
+	 * Removes the war record between two specific clans.<br>
+	 * This method updates both {@code Clan} objects and deletes the entry from the database.<br>
+	 * It also triggers a broadcast to notify players of the status change.
+	 * @param clanId1 The unique identifier for the first clan.
+	 * @param clanId2 The unique identifier for the second clan.
+	 */
 	public void deleteClanWars(int clanId1, int clanId2)
 	{
 		final Clan clan1 = getClan(clanId1);
 		final Clan clan2 = getClan(clanId2);
 		
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_CLAN_WAR_FINISH))
+		if ((clan1 != null) && (clan2 != null))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnClanWarFinish(clan1, clan2));
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_CLAN_WAR_FINISH))
+			{
+				EventDispatcher.getInstance().notifyEventAsync(new OnClanWarFinish(clan1, clan2));
+			}
+			
+			clan1.deleteEnemyClan(clan2);
+			clan2.deleteAttackerClan(clan1);
+			clan1.broadcastClanStatus();
+			clan2.broadcastClanStatus();
 		}
 		
-		clan1.deleteEnemyClan(clan2);
-		clan2.deleteAttackerClan(clan1);
-		clan1.broadcastClanStatus();
-		clan2.broadcastClanStatus();
-		
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("DELETE FROM clan_wars WHERE (clan1=? AND clan2=?) OR (clan2=? AND clan1=?)"))
+			PreparedStatement ps = con.prepareStatement("DELETE FROM clan_wars WHERE clan1=? AND clan2=?"))
 		{
+			// Only this declaration ends, a war the other clan declared stays as a one-sided war.
 			ps.setInt(1, clanId1);
 			ps.setInt(2, clanId2);
-			ps.setInt(3, clanId1);
-			ps.setInt(4, clanId2);
 			ps.execute();
 		}
 		catch (Exception e)
@@ -469,15 +556,25 @@ public class ClanTable
 			LOGGER.log(Level.SEVERE, getClass().getSimpleName() + ": Error removing clan wars data.", e);
 		}
 		
-		// SystemMessage msg = new SystemMessage(SystemMessageId.WAR_WITH_THE_S1_CLAN_HAS_ENDED);
-		SystemMessage msg = new SystemMessage(SystemMessageId.THE_WAR_AGAINST_S1_CLAN_HAS_BEEN_STOPPED);
-		msg.addString(clan2.getName());
-		clan1.broadcastToOnlineMembers(msg);
-		msg = new SystemMessage(SystemMessageId.THE_CLAN_S1_HAS_DECIDED_TO_STOP_THE_WAR);
-		msg.addString(clan1.getName());
-		clan2.broadcastToOnlineMembers(msg);
+		if ((clan1 != null) && (clan2 != null))
+		{
+			// SystemMessage msg = new SystemMessage(SystemMessageId.WAR_WITH_THE_S1_CLAN_HAS_ENDED);
+			SystemMessage msg = new SystemMessage(SystemMessageId.THE_WAR_AGAINST_S1_CLAN_HAS_BEEN_STOPPED);
+			msg.addString(clan2.getName());
+			clan1.broadcastToOnlineMembers(msg);
+			msg = new SystemMessage(SystemMessageId.THE_CLAN_S1_HAS_DECIDED_TO_STOP_THE_WAR);
+			msg.addString(clan1.getName());
+			clan2.broadcastToOnlineMembers(msg);
+		}
 	}
 	
+	/**
+	 * Checks if {@code clan1} should surrender to {@code clan2}.<br>
+	 * This happens if all members of {@code clan1} except one want peace.<br>
+	 * If the condition is met, it removes both clans as enemies and deletes their war status.
+	 * @param clan1 The clan that may perform the surrender.
+	 * @param clan2 The clan that will receive the surrender.
+	 */
 	public void checkSurrender(Clan clan1, Clan clan2)
 	{
 		int count = 0;
@@ -497,6 +594,11 @@ public class ClanTable
 		}
 	}
 	
+	/**
+	 * Loads all historical clan war records from the database.<br>
+	 * It populates the {@code ClanWar} objects for each clan.<br>
+	 * This method ensures that previous war data is available in memory.
+	 */
 	private void restoreClanWars()
 	{
 		Clan clan1;
@@ -507,12 +609,14 @@ public class ClanTable
 		{
 			while (rset.next())
 			{
-				clan1 = getClan(rset.getInt("clan1"));
-				clan2 = getClan(rset.getInt("clan2"));
+				final int id = rset.getInt("clan1");
+				final int id2 = rset.getInt("clan2");
+				clan1 = getClan(id);
+				clan2 = getClan(id2);
 				if ((clan1 != null) && (clan2 != null))
 				{
-					clan1.setEnemyClan(rset.getInt("clan2"));
-					clan2.setAttackerClan(rset.getInt("clan1"));
+					clan1.setEnemyClan(id2);
+					clan2.setAttackerClan(id);
 				}
 				else
 				{
@@ -527,7 +631,9 @@ public class ClanTable
 	}
 	
 	/**
-	 * Check for nonexistent alliances
+	 * Validates that every clan has a valid alliance association.<br>
+	 * It checks if the ally ID belongs to an existing clan in the system.<br>
+	 * If the ally does not exist, it resets the clan's alliance data and updates the database.
 	 */
 	private void allianceCheck()
 	{
@@ -545,6 +651,13 @@ public class ClanTable
 		}
 	}
 	
+	/**
+	 * Retrieves a list of all clans belonging to a specific alliance.<br>
+	 * This method filters the existing clans based on the provided {@code allianceId}.<br>
+	 * If the {@code allianceId} is 0, it returns an empty list.
+	 * @param allianceId The unique identifier for the alliance.
+	 * @return A {@code List} of {@code Clan} objects that are part of the specified alliance.
+	 */
 	public List<Clan> getClanAllies(int allianceId)
 	{
 		final List<Clan> clanAllies = new ArrayList<>();
@@ -562,6 +675,11 @@ public class ClanTable
 		return clanAllies;
 	}
 	
+	/**
+	 * Shuts down the current database operations.<br>
+	 * This method saves all active {@code Clan} data to the database.<br>
+	 * It ensures that clan variables and war records are persisted.
+	 */
 	public void shutdown()
 	{
 		for (Clan clan : _clans.values())
@@ -570,14 +688,70 @@ public class ClanTable
 		}
 	}
 	
+	/**
+	 * Updates the rank of every {@code Clan} in the system.<br>
+	 * Clans with a level lower than {@code 3} are assigned a rank of {@code 0}.<br>
+	 * Other clans are ranked based on their level and reputation score.<br>
+	 * Tied clans share the highest rank within their group.
+	 */
 	private void updateClanRanks()
 	{
+		// O(n log n) bulk rank pass; preserves tie semantics of getClanRank
+		// (clans with equal level + equal reputation share the highest position in their tie group).
+		final List<Clan> qualified = new ArrayList<>(_clans.size());
 		for (Clan clan : _clans.values())
 		{
-			clan.setRank(getClanRank(clan));
+			if (clan.getLevel() < 3)
+			{
+				clan.setRank(0);
+			}
+			else
+			{
+				qualified.add(clan);
+			}
+		}
+		
+		qualified.sort((a, b) ->
+		{
+			final int levelDiff = b.getLevel() - a.getLevel();
+			if (levelDiff != 0)
+			{
+				return levelDiff;
+			}
+			
+			return b.getReputationScore() - a.getReputationScore();
+		});
+		
+		int i = 0;
+		final int n = qualified.size();
+		while (i < n)
+		{
+			final Clan currentClan = qualified.get(i);
+			final int groupLevel = currentClan.getLevel();
+			final int groupRep = currentClan.getReputationScore();
+			int j = i + 1;
+			while ((j < n) && (qualified.get(j).getLevel() == groupLevel) && (qualified.get(j).getReputationScore() == groupRep))
+			{
+				j++;
+			}
+			
+			// Ties share the highest rank in the group (= j, the 1-based position of the last tied member).
+			for (int k = i; k < j; k++)
+			{
+				qualified.get(k).setRank(j);
+			}
+			
+			i = j;
 		}
 	}
 	
+	/**
+	 * Retrieves the numerical rank of a specific {@code Clan}.<br>
+	 * The rank is determined by comparing levels and reputation scores.<br>
+	 * Clans with a level lower than 3 are assigned a rank of 0.
+	 * @param clan The {@code Clan} object to check.
+	 * @return The calculated rank as an {@code int}.
+	 */
 	public int getClanRank(Clan clan)
 	{
 		if (clan.getLevel() < 3)
@@ -585,10 +759,12 @@ public class ClanTable
 			return 0;
 		}
 		
+		final int clanLevel = clan.getLevel();
+		final int clanReputationScore = clan.getReputationScore();
 		int rank = 1;
 		for (Clan c : _clans.values())
 		{
-			if ((clan != c) && ((clan.getLevel() < c.getLevel()) || ((clan.getLevel() == c.getLevel()) && (clan.getReputationScore() <= c.getReputationScore()))))
+			if ((clan != c) && ((clanLevel < c.getLevel()) || ((clanLevel == c.getLevel()) && (clanReputationScore <= c.getReputationScore()))))
 			{
 				rank++;
 			}
@@ -597,6 +773,11 @@ public class ClanTable
 		return rank;
 	}
 	
+	/**
+	 * Provides the singleton instance of the {@code ClanTable} class.<br>
+	 * Use this method to access the global clan data manager.
+	 * @return The singleton instance of {@code ClanTable}.
+	 */
 	public static ClanTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;

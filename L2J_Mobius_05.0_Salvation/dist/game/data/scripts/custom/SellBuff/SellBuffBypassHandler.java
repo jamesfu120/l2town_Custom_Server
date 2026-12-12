@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Sell Buffs bypass commands.
+ * This class handles bypass commands related to the {@code SellBuff} system.<br>
+ * It allows players to interact with specific script actions via bypass messages.
  * @author St3eT
  */
 public class SellBuffBypassHandler implements IBypassHandler
@@ -53,6 +54,11 @@ public class SellBuffBypassHandler implements IBypassHandler
 		"sellbuffstop",
 	};
 	
+	/**
+	 * Private constructor for the {@code SellBuffBypassHandler} class.<br>
+	 * This constructor registers the handler if it is enabled in the configuration.<br>
+	 * It prevents other classes from creating new instances of this handler.
+	 */
 	private SellBuffBypassHandler()
 	{
 		if (SellBuffsConfig.SELLBUFF_ENABLED)
@@ -61,6 +67,15 @@ public class SellBuffBypassHandler implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Processes a command sent by a {@code Player}.<br>
+	 * This method handles the logic for specific bypass commands.<br>
+	 * It checks if the command is valid and executes the corresponding action.
+	 * @param command The raw command string provided by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param target The {@code Creature} that was targeted, if any.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -86,6 +101,14 @@ public class SellBuffBypassHandler implements IBypassHandler
 		return onCommand(cmd, player, params.toString());
 	}
 	
+	/**
+	 * Processes bypass commands for the sell buffs system.<br>
+	 * It handles actions like adding, editing, and starting buff sales.
+	 * @param command The name of the command to execute.
+	 * @param player The {@code Player} who sent the command.
+	 * @param params The additional parameters provided with the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	private boolean onCommand(String command, Player player, String params)
 	{
 		if (!SellBuffsConfig.SELLBUFF_ENABLED)
@@ -410,12 +433,22 @@ public class SellBuffBypassHandler implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available bypass commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * This is the entry point for the {@code SellBuffBypassHandler} class.<br>
+	 * It initializes a new instance of the handler to start the application.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SellBuffBypassHandler();

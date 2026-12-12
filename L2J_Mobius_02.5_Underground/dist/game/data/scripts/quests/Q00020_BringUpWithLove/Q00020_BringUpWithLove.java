@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00020_BringUpWithLove;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Bring Up With Love (20)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00020_BringUpWithLove extends Quest
 {
@@ -32,7 +36,9 @@ public class Q00020_BringUpWithLove extends Quest
 	private static final int TUNATUN = 31537;
 	
 	// Items
+	private static final int INNOCENCE_JEWEL_OLD = 7185;
 	private static final int WATER_CRYSTAL = 9553;
+	private static final int BEAST_HANDLERS_WHIP = 15473;
 	private static final int INNOCENCE_JEWEL = 15533;
 	
 	// Misc
@@ -57,32 +63,51 @@ public class Q00020_BringUpWithLove extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "31537-02.htm":
 			case "31537-03.htm":
-			case "31537-04.htm":
-			case "31537-05.htm":
 			case "31537-06.htm":
 			case "31537-07.htm":
 			case "31537-08.htm":
 			case "31537-09.htm":
 			case "31537-10.htm":
+			case "31537-11.htm":
 			case "31537-12.htm":
+			case "31537-13.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "31537-11.html":
+			case "31537-04.htm":
 			{
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					if (hasQuestItems(player, BEAST_HANDLERS_WHIP))
+					{
+						htmltext = "31537-05.htm";
+					}
+					else
+					{
+						giveItems(player, BEAST_HANDLERS_WHIP, 1);
+						htmltext = event;
+					}
+				}
 				break;
 			}
-			case "31537-16.html":
+			case "31537-14.html":
 			{
-				if (qs.isCond(2) && hasQuestItems(player, INNOCENCE_JEWEL))
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
+			}
+			case "31537-17.html":
+			{
+				if (qs.isStarted() && (hasQuestItems(player, INNOCENCE_JEWEL) || hasQuestItems(player, INNOCENCE_JEWEL_OLD)))
 				{
 					giveItems(player, WATER_CRYSTAL, 1);
 					takeItems(player, INNOCENCE_JEWEL, -1);
+					takeItems(player, INNOCENCE_JEWEL_OLD, -1);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -107,24 +132,12 @@ public class Q00020_BringUpWithLove extends Quest
 			}
 			case State.CREATED:
 			{
-				htmltext = player.getLevel() >= MIN_LEVEL ? "31537-01.htm" : "31537-13.html";
+				htmltext = player.getLevel() >= MIN_LEVEL ? "31537-01.htm" : "31537-02.html";
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "31537-14.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = !hasQuestItems(player, INNOCENCE_JEWEL) ? "31537-14.html" : "31537-15.html";
-						break;
-					}
-				}
+				htmltext = (hasQuestItems(player, INNOCENCE_JEWEL) || hasQuestItems(player, INNOCENCE_JEWEL_OLD)) ? "31537-16.html" : "31537-15.html";
 				break;
 			}
 		}
@@ -135,7 +148,7 @@ public class Q00020_BringUpWithLove extends Quest
 	public static void checkJewelOfInnocence(Player player)
 	{
 		final QuestState qs = player.getQuestState(Q00020_BringUpWithLove.class.getSimpleName());
-		if ((qs != null) && qs.isCond(1) && !hasQuestItems(player, INNOCENCE_JEWEL) && (getRandom(100) < 5))
+		if ((qs != null) && qs.isCond(1) && !hasQuestItems(player, INNOCENCE_JEWEL) && !hasQuestItems(player, INNOCENCE_JEWEL_OLD) && (getRandom(100) < 5))
 		{
 			giveItems(player, INNOCENCE_JEWEL, 1);
 			qs.setCond(2, true);

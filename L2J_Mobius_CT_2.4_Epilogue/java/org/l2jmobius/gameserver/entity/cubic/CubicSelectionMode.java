@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.cubic;
 
 /**
- * Cubic skill selection mode loaded from XML.
+ * Defines the different modes for cubic skill selection.<br>
+ * These modes are loaded from an {@code XML} configuration file.
  * @author BazookaRpm
  */
 public enum CubicSelectionMode

@@ -97,6 +97,11 @@ public class Q10989_DangerousPredators extends Quest
 			}
 			case "30601-02.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -132,7 +137,6 @@ public class Q10989_DangerousPredators extends Quest
 				qs.set(KILL_COUNT_VAR, killCount);
 				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				sendNpcLogList(killer);
-				
 			}
 			else
 			{

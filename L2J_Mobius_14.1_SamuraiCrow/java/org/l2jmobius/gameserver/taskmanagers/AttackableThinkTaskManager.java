@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.ai.CreatureAI;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 
 /**
+ * Manages the AI thinking tasks for all {@code Attackable} entities.<br>
+ * It handles the distribution of AI logic updates across multiple threads to improve server performance.
  * @author Mobius
  */
 public class AttackableThinkTaskManager
@@ -37,6 +39,11 @@ public class AttackableThinkTaskManager
 	private static final int POOL_SIZE = 1000;
 	private static final int TASK_DELAY = 1000;
 	
+	/**
+	 * Initializes a new instance of the {@code AttackableThinkTaskManager}.<br>
+	 * This constructor is protected to restrict direct instantiation.<br>
+	 * Use {@code getInstance} instead.
+	 */
 	protected AttackableThinkTaskManager()
 	{
 	}
@@ -84,6 +91,12 @@ public class AttackableThinkTaskManager
 		}
 	}
 	
+	/**
+	 * Adds an {@code Attackable} entity to the task manager.<br>
+	 * This method ensures the entity is placed into a pool for processing.<br>
+	 * If all pools are full, it creates a new pool and schedules a task.
+	 * @param attackable The {@code Attackable} entity to add.
+	 */
 	public synchronized void add(Attackable attackable)
 	{
 		for (Set<Attackable> pool : POOLS)
@@ -109,6 +122,12 @@ public class AttackableThinkTaskManager
 		POOLS.add(pool);
 	}
 	
+	/**
+	 * Removes the specified {@code Attackable} from all internal pools.<br>
+	 * This method searches through every pool to find and delete the target.<br>
+	 * It stops searching as soon as the object is successfully removed.
+	 * @param attackable The {@code Attackable} entity to be removed.
+	 */
 	public void remove(Attackable attackable)
 	{
 		for (Set<Attackable> pool : POOLS)
@@ -120,6 +139,12 @@ public class AttackableThinkTaskManager
 		}
 	}
 	
+	/**
+	 * Provides the global instance of the {@code AttackableThinkTaskManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.<br>
+	 * This follows the singleton pattern.
+	 * @return The single instance of {@code AttackableThinkTaskManager}.
+	 */
 	public static AttackableThinkTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

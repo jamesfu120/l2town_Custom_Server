@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Shards of Golem (152)
+ */
 public class Q00152_ShardsOfGolem extends Quest
 {
 	// NPCs
@@ -64,15 +67,15 @@ public class Q00152_ShardsOfGolem extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30035-02.htm"))
+		if (event.equals("30035-02.htm") && st.isCreated() && (player.getLevel() >= 10))
 		{
 			st.startQuest();
 			giveItems(player, HARRIS_RECEIPT_1, 1);
 		}
-		else if (event.equals("30283-02.htm"))
+		else if (event.equals("30283-02.htm") && st.isCond(1) && hasQuestItems(player, HARRIS_RECEIPT_1))
 		{
 			st.setCond(2, true);
-			takeItems(player, HARRIS_RECEIPT_1, 1);
+			takeItems(player, HARRIS_RECEIPT_1, -1);
 			giveItems(player, HARRIS_RECEIPT_2, 1);
 		}
 		
@@ -106,8 +109,8 @@ public class Q00152_ShardsOfGolem extends Quest
 						else if (cond == 4)
 						{
 							htmltext = "30035-04.htm";
-							takeItems(player, HARRIS_RECEIPT_2, 1);
-							takeItems(player, TOOL_BOX, 1);
+							takeItems(player, HARRIS_RECEIPT_2, -1);
+							takeItems(player, TOOL_BOX, -1);
 							giveItems(player, WOODEN_BREASTPLATE, 1);
 							addExpAndSp(player, 5000, 0);
 							st.exitQuest(false, true);

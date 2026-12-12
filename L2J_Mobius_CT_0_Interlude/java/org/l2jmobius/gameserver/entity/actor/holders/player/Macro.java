@@ -22,6 +22,9 @@ package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 import java.util.List;
 
+/**
+ * Represents a sequence of automated actions a player can run as a macro.
+ */
 public class Macro
 {
 	private int _id;
@@ -32,13 +35,13 @@ public class Macro
 	private final List<MacroCmd> _commands;
 	
 	/**
-	 * Constructor for macros.
-	 * @param id the macro ID
-	 * @param icon the icon ID
-	 * @param name the macro name
-	 * @param descr the macro description
-	 * @param acronym the macro acronym
-	 * @param list the macro command list
+	 * Creates a macro with the given id, icon, name, description, acronym and commands.
+	 * @param id The macro id.
+	 * @param icon The icon id.
+	 * @param name The macro name.
+	 * @param descr The macro description.
+	 * @param acronym The macro acronym.
+	 * @param list The {@code MacroCmd} objects to execute.
 	 */
 	public Macro(int id, int icon, String name, String descr, String acronym, List<MacroCmd> list)
 	{
@@ -51,8 +54,8 @@ public class Macro
 	}
 	
 	/**
-	 * Gets the macro ID.
-	 * @return the macro ID
+	 * Retrieves the macro id.
+	 * @return The id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -60,8 +63,8 @@ public class Macro
 	}
 	
 	/**
-	 * Sets the macro ID.
-	 * @param id the macro ID
+	 * Sets the macro id.
+	 * @param id The new id.
 	 */
 	public void setId(int id)
 	{
@@ -69,8 +72,8 @@ public class Macro
 	}
 	
 	/**
-	 * Gets the macro icon ID.
-	 * @return the icon
+	 * Retrieves the icon id.
+	 * @return The icon id as an {@code int}.
 	 */
 	public int getIcon()
 	{
@@ -78,8 +81,8 @@ public class Macro
 	}
 	
 	/**
-	 * Gets the macro name.
-	 * @return the name
+	 * Retrieves the macro name.
+	 * @return The name as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -87,8 +90,8 @@ public class Macro
 	}
 	
 	/**
-	 * Gets the macro description.
-	 * @return the description
+	 * Retrieves the macro description.
+	 * @return The description as a {@code String}.
 	 */
 	public String getDescr()
 	{
@@ -96,8 +99,8 @@ public class Macro
 	}
 	
 	/**
-	 * Gets the macro acronym.
-	 * @return the acronym
+	 * Retrieves the macro acronym.
+	 * @return The acronym as a {@code String}.
 	 */
 	public String getAcronym()
 	{
@@ -105,8 +108,8 @@ public class Macro
 	}
 	
 	/**
-	 * Gets the macro command list.
-	 * @return the macro command list
+	 * Retrieves the macro commands.
+	 * @return A {@code List} of {@code MacroCmd} objects.
 	 */
 	public List<MacroCmd> getCommands()
 	{

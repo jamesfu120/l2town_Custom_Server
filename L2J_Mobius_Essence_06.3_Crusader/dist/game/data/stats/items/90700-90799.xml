@@ -11,6 +11,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90540" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 7 -->
 			<item id="90560" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 7 -->
@@ -33,6 +34,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90541" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 8 -->
 			<item id="90561" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 8 -->
@@ -55,6 +57,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90542" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 9 -->
 			<item id="90562" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 9 -->
@@ -77,6 +80,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90543" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 10 -->
 			<item id="90563" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 10 -->
@@ -99,6 +103,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90544" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 11 -->
 			<item id="90564" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 11 -->
@@ -121,6 +126,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90545" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 12 -->
 			<item id="90565" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 12 -->
@@ -143,6 +149,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90546" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 13 -->
 			<item id="90566" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 13 -->
@@ -165,6 +172,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90547" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 14 -->
 			<item id="90567" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 14 -->
@@ -187,6 +195,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90548" min="1" max="1" chance="12" /> <!-- Sigel's Soul Crystal Lv. 15 -->
 			<item id="90568" min="1" max="1" chance="13" /> <!-- Tyrr's Soul Crystal Lv. 15 -->
@@ -209,6 +218,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90549" min="1" max="1" chance="12" /> <!-- Sigel's Rune Lv. 16 - Not Available -->
 			<item id="90569" min="1" max="1" chance="13" /> <!-- Tyrr's Rune Lv. 16 - Not Available -->
@@ -231,6 +241,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90550" min="1" max="1" chance="12" /> <!-- Sigel's Rune Lv. 17 - Not Available -->
 			<item id="90570" min="1" max="1" chance="13" /> <!-- Tyrr's Rune Lv. 17 - Not Available -->
@@ -253,6 +264,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90551" min="1" max="1" chance="12" /> <!-- Sigel's Rune Lv. 18 - Not Available -->
 			<item id="90571" min="1" max="1" chance="13" /> <!-- Tyrr's Rune Lv. 18 - Not Available -->
@@ -275,6 +287,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90552" min="1" max="1" chance="12" /> <!-- Sigel's Rune Lv. 19 - Not Available -->
 			<item id="90572" min="1" max="1" chance="13" /> <!-- Tyrr's Rune Lv. 19 - Not Available -->
@@ -297,6 +310,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90553" min="1" max="1" chance="12" /> <!-- Sigel's Rune Lv. 20 - Not Available -->
 			<item id="90573" min="1" max="1" chance="13" /> <!-- Tyrr's Rune Lv. 20 - Not Available -->
@@ -316,6 +330,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90715" name="Soul Crystal Lv. 2 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -325,6 +340,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90716" name="Soul Crystal Lv. 3 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -334,6 +350,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90717" name="Soul Crystal Lv. 4 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -343,6 +360,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90718" name="Soul Crystal Lv. 5 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -352,6 +370,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90719" name="Soul Crystal Lv. 6 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -361,6 +380,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90720" name="Soul Crystal Lv. 7 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -370,6 +390,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90721" name="Soul Crystal Lv. 8 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -379,6 +400,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90722" name="Soul Crystal Lv. 9 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -388,6 +410,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90723" name="Soul Crystal Lv. 10 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -397,6 +420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90724" name="Soul Crystal Lv. 11 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -406,6 +430,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90725" name="Soul Crystal Lv. 12 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -415,6 +440,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90726" name="Soul Crystal Lv. 13 Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to a grocer or a proficient blacksmith to get a soul crystal. -->
@@ -424,6 +450,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90727" name="Banana Sweets" additionalName="Sealed" type="EtcItem">
 		<!-- For 5 min., Acquired XP/ SP +50%, P. Atk. +15%, M. Atk. +23%, P./ M. Def. +15%, Atk. Spd./ Casting Spd. +10%, Speed +10, HP/ MP Recovery Rate +30%. The effect remains after death, but disappears after logout. -->
@@ -433,6 +460,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90728" name="Fresh Monkey Bait" additionalName="Sealed" type="EtcItem">
 		<!-- A fishing bait for catching a Tuna. Gives a small chance to get Flower Sweets and Pumpkin Sweets. -->
@@ -484,6 +512,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90733" name="Eigis Ein Orders" type="EtcItem">
 		<!-- Orders received from Eigis Ein of the Warrior Guild of Giran. Meet Agent of the Devil's Isle Fethin in Giran Harbor, and he will tell you your next task. -->
@@ -495,6 +524,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90734" name="Spiteful Soul Skull" type="EtcItem">
 		<!-- Skull found while exploring the Heap of Bones of the Devil's Isle. Take it, along with other remains, to Pirate Spirit who can be found near the entrance to the Devil's Isle. -->
@@ -506,6 +536,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90735" name="Spiteful Soul Rib Bone" type="EtcItem">
 		<!-- Rib Bone found while exploring the Heap of Bones of the Devil's Isle. Take it, along with other remains, to Pirate Spirit who can be found near the entrance to the Devil's Isle. -->
@@ -517,6 +548,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90736" name="Spiteful Soul Arm Bone" type="EtcItem">
 		<!-- Arm Bone found while exploring the Heap of Bones of the Devil's Isle. Take it, along with other remains, to Pirate Spirit who can be found near the entrance to the Devil's Isle. -->
@@ -528,6 +560,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90737" name="Spiteful Soul Thigh Bone" type="EtcItem">
 		<!-- Thigh Bone found while exploring the Heap of Bones of the Devil's Isle. Take it, along with other remains, to Pirate Spirit who can be found near the entrance to the Devil's Isle. -->
@@ -539,6 +572,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90738" name="Vengeful Spirit's Note" type="EtcItem">
 		<!-- Letter, shrouded in the mystery of the Devil's Isle. It was given to you by Pirate Spirit as his thanks for gathering all what's left of his mortal body. Take the letter to Nikia, an Agent of the Devil's Isle. You can find him at the entrance to the Devil's Isle. -->
@@ -550,6 +584,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90739" name="Vengeful Spirit's Note" type="EtcItem">
 		<!-- Letter, shrouded in the mystery of the Devil's Isle. It was given to you by Pirate Spirit as his thanks for gathering all what's left of his mortal body. Take the letter to Eigis Ein of the Warrior Guild of Giran. -->
@@ -561,6 +596,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90740" name="Eigis Ein Orders" type="EtcItem">
 		<!-- Orders of Eigis Ein. Take it to Nikia, an Agent of the Devil's Isle. You can find him at the entrance to the Devil's Isle. -->
@@ -572,6 +608,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90741" name="Eigis Ein Orders" type="EtcItem">
 		<!-- Orders of Eigis Ein. Take it to Garom, an Agent of the Devil's Isle. You can find him at the entrance to the Devil's Isle. -->
@@ -583,6 +620,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90742" name="Sombrie's Proof" type="EtcItem">
 		<!-- Proof of Sombrie, Zaken's Minion that you have met on the Devil's Isle. Take it, along with other Subordinates' proofs, to Agent of Devil's Isle Garom. -->
@@ -594,6 +632,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90743" name="Rissuos' Proof" type="EtcItem">
 		<!-- Proof of Rissuos, Zaken's Minion, that you have met on the Devil's Isle. Take it, along with other Subordinates' proofs, to Agent of the Devil's Isle Garom. -->
@@ -605,6 +644,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90744" name="Gallu's Proof" type="EtcItem">
 		<!-- Proof of Gallu, Zaken's Minion that you have met on the Devil's Isle. Take it, along with other Subordinates' proofs, to Agent of the Devil's Isle Garom. -->
@@ -616,6 +656,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90745" name="Kukoni's Proof" type="EtcItem">
 		<!-- Proof of Kukoni, Zaken's Minion, that you have met on the Devil's Isle. Take it, along with other Subordinates' proofs, to Agent of the Devil's Isle Garom. -->
@@ -627,6 +668,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90746" name="Zaken's Relic" type="EtcItem">
 		<!-- A Chest with Zaken's Relic received for your help to Zaken's Minions that you have met on the Devil's Isle. It might prove to be useful to Agent of the Devil's Isle Garom. Go to him. -->
@@ -638,6 +680,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90747" name="Zaken's Relic - original" type="EtcItem">
 		<!-- The true Zaken's Relic received from Zaken's Minions. It might shed some light on the mystery of his whereabouts. -->
@@ -649,6 +692,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90748" name="Zaken's Relic - imitation" type="EtcItem">
 		<!-- A false Zaken's Relic received from Zaken's Minions. It won't shed any light on the mystery of his whereabouts, but it might prove to be useful for something else. -->
@@ -660,6 +704,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90749" name="Unfinished Zaken Tracking Device" type="EtcItem">
 		<!-- Zaken Tracking Device. Doesn't work. To understand the cause, take it Eigis Ein at the Warrior Guild of Giran. -->
@@ -671,6 +716,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90750" name="Vanor Silenos Totem" type="EtcItem">
 		<!-- A Totem obtained after slaying Vanor Silenos on the Plains of Glory. Take it to Magister Kaiena of Dark Elf Guild of the Ivory Tower. -->
@@ -682,6 +728,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90751" name="Monster Blood" type="EtcItem">
 		<!-- Blood obtained after slaying monsters on the War-Torn Plains. Take it to Magister Kaiena of Dark Elf Guild of the Ivory Tower. -->
@@ -693,6 +740,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90752" name="Zaken Tracking Device" type="EtcItem">
 		<!-- Finished Zaken Tracking Device. Take it to Eigis Ein of the Warrior Guild of Giran. -->
@@ -704,6 +752,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90753" name="Zaken Tracking Device" type="EtcItem">
 		<!-- Zaken Tracking Device. Take it and kill Zaken. -->
@@ -715,6 +764,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90754" name="Zaken's Blood" type="EtcItem">
 		<!-- Blood obtained after killing the Pirate King Zaken. Take it to Eigis Ein of the Warrior Guild of Giran. -->
@@ -726,6 +776,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90755" name="Pirate's Treasure Map Piece" additionalName="Sealed" type="EtcItem">
 		<!-- A piece of map obtained from killed pirates of the Devil's Isle. It's quite possible that pieces like this form a whole map. Collect 25 of such pieces and take them to Agent of the Devil's Isle Garom to get a complete Pirate Map. -->
@@ -737,6 +788,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90756" name="Pirate's Treasure Map" additionalName="Sealed" type="EtcItem">
 		<!-- A Treasure Map that leads into the depths of the Devil's Isle. Double-click to view. -->
@@ -748,6 +800,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90757" name="Map with a Mark" additionalName="Sealed" type="EtcItem">
 		<!-- This Map marks the place on the Devil's Isle where treasures are hidden. -->
@@ -759,6 +812,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90758" name="Pirate Potion" type="EtcItem">
 		<!-- A Potion that cheered up Pirates on long voyages. Fuddles the mind. Bring it to Zaken's Minion Sombrie. -->
@@ -770,6 +824,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90759" name="Pirate Steak" type="EtcItem">
 		<!-- Steaks that Pirates carried around with them. It might serve as a long-awaited meal for someone. Bring Steaks to Zaken's Minion Rissuos. -->
@@ -781,6 +836,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90760" name="Energy of Frost" type="EtcItem">
 		<!-- An item that emits icy energy. Collected from the killed Pirates who were put under an excruciating curse. Bring it to Zaken's Minion Gallu. -->
@@ -792,6 +848,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90761" name="Pirate Skull" type="EtcItem">
 		<!-- A Skull obtained after the death of a Pirate. It's not yet clear how it might be useful, but bring it to Zaken's Minion Kukoni still. -->
@@ -803,6 +860,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90762" name="Pirate's Treasure Chest" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -814,6 +872,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39294" level="1" /> <!-- Pirate's Treasure Chest -->
 		</skills>
@@ -876,6 +935,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90767" name="Zaken's Earring Lv. 1" additionalName="7-day" type="Armor">
 		<!-- <Properties>. MP Consumption -2%. Received Healing +4%. HP Recovery Rate +10%. Max MP +22. Infection Atk. Rate and Resistance +10%. Shock Atk. Rate and Resistance +5%. Silence Atk. Rate and Resistance +5%. Fear Atk. Rate and Resistance +5%. Available for 7 d. Effects of two identical earrings do not stack. Cannot be enchanted. -->
@@ -905,12 +965,13 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90769" name="Teddy Bear Hat" additionalName="Sealed" type="Armor">
 		<!-- A funny bear-shaped head accessory. Can be used for teleportation to your Clan Hall. Cooldown: 1 h. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_bear_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -922,7 +983,7 @@
 		<!-- A funny piggy-shaped head accessory. Can be used for teleportation to your Clan Hall. Cooldown: 1 h. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_pig_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -934,7 +995,7 @@
 		<!-- A funny frog-shaped head accessory. Can be used for teleportation to your Clan Hall. Cooldown: 1 h. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_frog_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -946,7 +1007,7 @@
 		<!-- A funny fish-shaped head accessory. Can be used for teleportation to your Clan Hall. Cooldown: 1 h. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_fish_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -958,7 +1019,7 @@
 		<!-- A funny chicken-shaped head accessory. Can be used for teleportation to your Clan Hall. Cooldown: 1 h. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_chicken_cap2_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
@@ -1253,6 +1314,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55715" level="1" /> <!-- Chef's Fish Stew Box -->
 		</skills>
@@ -1279,6 +1341,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90767" min="1" max="1" chance="100" /> <!-- Zaken's Earring Lv. 1 - 7-day -->
 		</capsuled_items>
@@ -1297,6 +1360,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90774" min="1" max="1" chance="100" /> <!-- +3 Fire Dragon Pendant - 7-day -->
 		</capsuled_items>
@@ -1315,6 +1379,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90775" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 3 - 7-day -->
 		</capsuled_items>
@@ -1333,6 +1398,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90776" min="1" max="1" chance="100" /> <!-- +4 Fire Dragon Pendant - 7-day -->
 		</capsuled_items>
@@ -1351,6 +1417,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90777" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 4 - 7-day -->
 		</capsuled_items>

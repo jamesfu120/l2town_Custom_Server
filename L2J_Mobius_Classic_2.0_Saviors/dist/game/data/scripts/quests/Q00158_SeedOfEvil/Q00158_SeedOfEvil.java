@@ -60,7 +60,7 @@ public class Q00158_SeedOfEvil extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30031-03.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("30031-03.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.groups.matching;
 
 /**
+ * This class stores the historical data for {@code MatchingRoom} instances.<br>
+ * It allows the system to track and retrieve past matching sessions.
  * @author Mobius
  */
 public class MatchingRoomHistory
@@ -28,17 +30,33 @@ public class MatchingRoomHistory
 	private final String _title;
 	private final String _leader;
 	
+	/**
+	 * Creates a new instance of {@code MatchingRoomHistory}.<br>
+	 * This constructor initializes the room details.
+	 * @param title The name of the matching room.
+	 * @param leader The name of the room leader.
+	 */
 	public MatchingRoomHistory(String title, String leader)
 	{
 		_title = title;
 		_leader = leader;
 	}
 	
+	/**
+	 * Retrieves the title of the matching room.<br>
+	 * This method returns the name assigned to the history record.
+	 * @return The {@code String} title of the room.
+	 */
 	public String getTitle()
 	{
 		return _title;
 	}
 	
+	/**
+	 * Retrieves the name of the room leader.<br>
+	 * This method returns the {@code String} value stored in the private field.
+	 * @return The name of the leader as a {@code String}.
+	 */
 	public String getLeader()
 	{
 		return _leader;

@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.network.serverpackets.ManagePledgePower;
 
+/**
+ * This packet is sent by the client to request a change in pledge power.<br>
+ * It allows players to manage their influence within a {@code Clan}.
+ */
 public class RequestPledgePower extends ClientPacket
 {
 	private int _rank;
@@ -64,11 +68,8 @@ public class RequestPledgePower extends ClientPacket
 				// The rights below cannot be bestowed upon Academy members:
 				// Join a clan or be dismissed.
 				// Title management, crest management, master management, level management,
-				// bulletin board administration
-				// Clan war, right to dismiss, set functions
-				// Auction, manage taxes, attack/defend registration, mercenary management
-				// => Leaves only ACCESS_WAREHOUSE, HALL_OPEN_DOOR, CASTLE_OPEN_DOOR?
-				_privs &= ClanAccess.ACCESS_WAREHOUSE.getMask() | ClanAccess.HALL_OPEN_DOOR.getMask() | ClanAccess.CASTLE_OPEN_DOOR.getMask();
+				// Bulletin board administration, clan war rights, dismissal permissions, set functions, auction settings, tax management, siege registration and mercenary systems are removed, leaving the warehouse and the use of the clan hall and castle.
+				_privs &= ClanAccess.ACCESS_WAREHOUSE.getMask() | ClanAccess.HALL_OPEN_DOOR.getMask() | ClanAccess.HALL_FUNCTIONS.getMask() | ClanAccess.CASTLE_OPEN_DOOR.getMask() | ClanAccess.CASTLE_FUNCTIONS.getMask();
 			}
 			
 			clan.setRankPrivs(_rank, _privs);

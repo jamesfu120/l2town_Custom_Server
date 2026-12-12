@@ -22,15 +22,17 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
-import org.l2jmobius.gameserver.data.xml.VariationData;
+import org.l2jmobius.gameserver.data.xml.AugmentationData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
-import org.l2jmobius.gameserver.network.serverpackets.ExPutItemResultForVariationCancel;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.AbstractRefinePacket;
+import org.l2jmobius.gameserver.network.serverpackets.augmentation.ExPutItemResultForVariationCancel;
 
 /**
- * Format(ch) d
+ * This packet is sent by the client to confirm the cancellation of an item.<br>
+ * It handles the request to stop a specific action involving an {@code Item}.
  * @author -Wooden-, JankisLT
  */
 public class RequestConfirmCancelItem extends ClientPacket
@@ -76,7 +78,7 @@ public class RequestConfirmCancelItem extends ClientPacket
 			return;
 		}
 		
-		final long price = VariationData.getInstance().getCancelFee(item.getId(), item.getAugmentation().getMineralId());
+		final long price = AugmentationData.getInstance().getCancelFee(item.getId(), item.getAugmentation().getMineralId());
 		if (price < 0)
 		{
 			player.sendPacket(SystemMessageId.THIS_IS_NOT_A_SUITABLE_ITEM);

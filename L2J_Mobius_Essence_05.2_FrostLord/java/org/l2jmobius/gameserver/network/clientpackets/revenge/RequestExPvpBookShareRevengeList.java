@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.revenge.ExPvpBookShareRevengeList;
 
 /**
+ * This packet is sent by the client to request a list of revenge entries from an {@code ExPvpBookShare}.<br>
+ * It allows the player to view shared revenge data provided by other users.
  * @author Mobius
  */
 public class RequestExPvpBookShareRevengeList extends ClientPacket

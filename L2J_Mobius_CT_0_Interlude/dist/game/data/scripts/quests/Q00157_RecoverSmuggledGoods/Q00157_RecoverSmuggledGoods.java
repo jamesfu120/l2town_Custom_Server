@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Recover Smuggled Goods (157)
+ */
 public class Q00157_RecoverSmuggledGoods extends Quest
 {
 	// Item
@@ -54,7 +57,7 @@ public class Q00157_RecoverSmuggledGoods extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30005-05.htm"))
+		if (event.equals("30005-05.htm") && st.isCreated() && (player.getLevel() >= 5))
 		{
 			st.startQuest();
 		}

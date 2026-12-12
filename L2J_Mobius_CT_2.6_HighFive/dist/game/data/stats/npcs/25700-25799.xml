@@ -72,6 +72,12 @@
 	<npc id="25701" level="84" type="RaidBoss" name="Anais" title="Master of Splendor">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="6324" level="1" /> <!-- Divine Strike -->
 			<skill name="Skill02_ID" id="6323" level="1" /> <!-- Divine Bolt -->
 			<skill name="Skill03_ID" id="6325" level="1" /> <!-- Divine Nova -->
@@ -604,6 +610,11 @@
 				<item id="15766" min="1" max="1" chance="9.23254659736633" /> <!-- Sealed Moirai Ring -->
 				<item id="15767" min="1" max="1" chance="6.15429096498108" /> <!-- Sealed Moirai Earring -->
 				<item id="15768" min="1" max="1" chance="4.61586324331665" /> <!-- Sealed Moirai Necklace -->
+				<item id="10216" min="1" max="1" chance="0.489099530037046" /> <!-- Icarus Disperser -->
+				<item id="10215" min="1" max="1" chance="0.489099530037046" /> <!-- Icarus Sawsword -->
+				<item id="10217" min="1" max="1" chance="0.489099530037046" /> <!-- Icarus Spirit -->
+				<item id="6577" min="1" max="1" chance="2.39999790080261" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+				<item id="6578" min="1" max="1" chance="16.3333013545685" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -988,6 +999,12 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="6821" level="1" /> <!-- P. Def. Decrease -->
 			<skill name="Skill02_ID" id="6821" level="1" /> <!-- P. Def. Decrease -->
 			<skill name="Skill03_ID" id="6822" level="1" /> <!-- P. Def. Decrease -->
@@ -1116,6 +1133,12 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<param name="Skill03_Probablity" value="1111" />
 			<skill name="Skill01_ID" id="6829" level="1" /> <!-- Vampiric Attack -->
 			<skill name="Skill02_ID" id="6829" level="1" /> <!-- Vampiric Attack -->
@@ -1188,6 +1211,9 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill02_ID" id="6833" level="1" /> <!-- Power Strike -->
 		</parameters>
 		<race>DRAGON</race>
@@ -1466,15 +1492,15 @@
 		<acquire raidPoints="213" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3902308.59665528" hpRegen="556.482123682282" mp="18468.0" mpRegen="500" />
-			<attack physical="15345.2612622437" magical="23259.5421477133" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.129926" magical="529.48" evasion="-18" />
+			<attack physical="15345.2612622437" magical="23259.5421477133" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1876.129926" magical="529.48" evasion="0" />
 			<attribute>
-				<attack type="EARTH" value="300" />
+				<attack type="FIRE" value="300" />
 				<defence fire="250" water="250" wind="250" earth="250" holy="220" dark="300" default="260" />
 			</attribute>
 			<speed>
-				<walk ground="54" />
-				<run ground="150" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
 		<status undying="false" />
@@ -1530,15 +1556,15 @@
 		<acquire raidPoints="213" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3902308.59665528" hpRegen="556.482123682282" mp="18468.0" mpRegen="500" />
-			<attack physical="15345.2612622437" magical="23259.5421477133" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.129926" magical="529.48" evasion="-18" />
+			<attack physical="15345.2612622437" magical="23259.5421477133" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1876.129926" magical="529.48" evasion="0" />
 			<attribute>
-				<attack type="EARTH" value="300" />
+				<attack type="FIRE" value="300" />
 				<defence fire="250" water="250" wind="220" earth="300" holy="250" dark="250" default="260" />
 			</attribute>
 			<speed>
-				<walk ground="180" />
-				<run ground="180" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 			<hitTime>900</hitTime>
 		</stats>
@@ -1591,15 +1617,15 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3902308.59665528" hpRegen="556.482123682282" mp="18468.0" mpRegen="500" />
-			<attack physical="11508.9459466828" magical="14537.2138423208" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.129926" magical="529.48" evasion="-18" />
+			<attack physical="11508.9459466828" magical="14537.2138423208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1876.129926" magical="529.48" evasion="0" />
 			<attribute>
-				<attack type="EARTH" value="300" />
+				<attack type="FIRE" value="300" />
 				<defence fire="250" water="250" wind="220" earth="300" holy="250" dark="250" default="260" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="250" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 			<hitTime>450</hitTime>
 		</stats>
@@ -1630,6 +1656,11 @@
 		<corpseTime>14</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai aggroRange="1000" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<item id="17266" min="1" max="1" chance="20" /> <!-- Will of Antharas -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="50" />
 			<height normal="84" />
@@ -1978,14 +2009,14 @@
 		<acquire exp="2690117" sp="69902" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="40330.259723" hpRegen="17.534747" mp="231.96" mpRegen="1.5" />
-			<attack physical="62.85328" magical="3.96218" attackSpeed="253" range="40" />
-			<defence physical="286.94928" magical="139.98" />
+			<attack physical="62.85328" magical="3.96218" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="286.94928" magical="139.98" evasion="-18" shield="383" shieldRate="20" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 			<speed>
-				<walk ground="50" />
-				<run ground="170" />
+				<walk ground="81" />
+				<run ground="275" />
 			</speed>
 		</stats>
 		<skillList>
@@ -2015,6 +2046,7 @@
 				<item id="126" min="1" max="1" chance="6.7691868545" /> <!-- Artisan's Sword -->
 				<item id="128" min="1" max="1" chance="6.7691868545" /> <!-- Knight's Sword -->
 				<item id="2021" min="3" max="9" chance="35.291952582" /> <!-- Spinebone Sword Blade -->
+				<item id="22229" min="1" max="1" chance="1.2259999513626099" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2024,12 +2056,13 @@
 	</npc>
 	<npc id="25736" level="22" type="Monster" name="Kutus' Guard" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="7" /> <!-- rhand: Apprentice's Rod -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4185.613808" hpRegen="17.157688" mp="218.52" mpRegen="1.5" />
-			<attack physical="154.1203" magical="25.8557" attackSpeed="253" range="40" />
-			<defence physical="138.98541" magical="135.6" />
+			<attack physical="154.1203" magical="25.8557" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="138.98541" magical="135.6" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2060,12 +2093,13 @@
 	</npc>
 	<npc id="25737" level="22" type="Monster" name="Kutus' Pawn" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="123" /> <!-- rhand: Saber -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6247.184788" hpRegen="17.157688" mp="218.52" mpRegen="1.5" />
-			<attack physical="231.18622" magical="58.17787" attackSpeed="253" range="40" />
-			<defence physical="138.98541" magical="135.6" />
+			<attack physical="231.18622" magical="58.17787" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="138.98541" magical="135.6" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2109,8 +2143,8 @@
 		<acquire exp="2690117" sp="69902" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="40330.259723" hpRegen="17.534747" mp="231.96" mpRegen="1.5" />
-			<attack physical="62.85328" magical="3.96218" attackSpeed="253" range="40" />
-			<defence physical="286.94928" magical="139.98" />
+			<attack physical="62.85328" magical="3.96218" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="286.94928" magical="139.98" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2155,6 +2189,7 @@
 				<item id="185" min="1" max="1" chance="3.3845948" /> <!-- Staff of Mana -->
 				<item id="2022" min="4" max="12" chance="16.3267484" /> <!-- Mace of Judgment Head -->
 				<item id="2023" min="2" max="4" chance="34.6364932" /> <!-- Conjuror's Staff Head -->
+				<item id="22229" min="1" max="1" chance="1.2259999513626099" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2164,12 +2199,13 @@
 	</npc>
 	<npc id="25739" level="22" type="Monster" name="Sharuk's Minion" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3123.592394" hpRegen="17.157688" mp="218.52" mpRegen="1.5" />
-			<attack physical="115.59311" magical="14.54447" attackSpeed="253" range="40" />
-			<defence physical="138.98541" magical="135.6" />
+			<attack physical="115.59311" magical="14.54447" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="138.98541" magical="135.6" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2198,12 +2234,13 @@
 	</npc>
 	<npc id="25740" level="22" type="Monster" name="Sharuk's Marksman" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="2507" /> <!-- rhand: Lizardspear -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4185.613808" hpRegen="17.157688" mp="218.52" mpRegen="1.5" />
-			<attack physical="115.59311" magical="14.54447" attackSpeed="253" range="1100" />
-			<defence physical="138.98541" magical="135.6" />
+			<attack physical="115.59311" magical="14.54447" random="10" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="138.98541" magical="135.6" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2246,8 +2283,8 @@
 		<acquire exp="2646357" sp="60367" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="37886.485367" hpRegen="16.826966" mp="205.2" mpRegen="1.5" />
-			<attack physical="53.12758" magical="3.16861" attackSpeed="253" range="40" />
-			<defence physical="269.19177" magical="131.32" />
+			<attack physical="53.12758" magical="3.16861" random="10" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="269.19177" magical="131.32" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2277,6 +2314,7 @@
 				<item id="605" min="4" max="12" chance="25.6556773338" /> <!-- Leather Gauntlets -->
 				<item id="1123" min="8" max="22" chance="13.6830226662" /> <!-- Blue Buckskin Boots -->
 				<item id="222" min="1" max="1" chance="31.812" /> <!-- Poniard Dagger -->
+				<item id="22229" min="1" max="1" chance="1.152400016784668" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2286,12 +2324,13 @@
 	</npc>
 	<npc id="25742" level="20" type="Monster" name="Sukar Wererat Guard" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="216" /> <!-- rhand: Dirk -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5895.549772" hpRegen="16.540032" mp="192.0" mpRegen="1.2" />
-			<attack physical="195.30066" magical="38.1182" attackSpeed="253" range="40" />
-			<defence physical="130.30574" magical="127.14" />
+			<attack physical="195.30066" magical="38.1182" random="10" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="130.30574" magical="127.14" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2321,12 +2360,13 @@
 	</npc>
 	<npc id="25743" level="20" type="Monster" name="Sukar Wererat Priest" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="179" /> <!-- rhand: Mace of Prayer -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5895.549772" hpRegen="16.540032" mp="192.0" mpRegen="1.2" />
-			<attack physical="97.65033" magical="9.52955" attackSpeed="253" range="40" />
-			<defence physical="130.30574" magical="127.14" />
+			<attack physical="97.65033" magical="9.52955" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="130.30574" magical="127.14" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2371,8 +2411,8 @@
 		<acquire exp="1589296" sp="122871" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="56644.139929" hpRegen="24.086233" mp="259.2" mpRegen="1.5" />
-			<attack physical="138.03739" magical="16.13317" attackSpeed="253" range="40" />
-			<defence physical="305.50599" magical="149.04" />
+			<attack physical="138.03739" magical="16.13317" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="305.50599" magical="149.04" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2409,6 +2449,7 @@
 				<item id="157" min="1" max="1" chance="12.3684743895" /> <!-- Spiked Club -->
 				<item id="186" min="1" max="1" chance="12.3684743895" /> <!-- Staff of Magic -->
 				<item id="2027" min="12" max="36" chance="25.097551221" /> <!-- Spiked Club Head -->
+				<item id="22229" min="1" max="1" chance="2.0167999267578125" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2418,11 +2459,12 @@
 	</npc>
 	<npc id="25745" level="24" type="Monster" name="Ikuntai's Servitor" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8725.562981" hpRegen="23.437467" mp="245.52" mpRegen="1.5" />
-			<attack physical="253.59237" magical="59.18346" attackSpeed="253" range="40" />
-			<defence physical="148.06379" magical="144.46" />
+			<attack physical="253.59237" magical="59.18346" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="148.06379" magical="144.46" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />
@@ -2456,12 +2498,13 @@
 	</npc>
 	<npc id="25746" level="24" type="Monster" name="Ikuntai's Pawn" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="299" /> <!-- rhand: Orcish Poleaxe -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4362.78149" hpRegen="23.437467" mp="245.52" mpRegen="1.5" />
-			<attack physical="253.59237" magical="59.18346" attackSpeed="253" range="40" />
-			<defence physical="148.06379" magical="144.46" />
+			<attack physical="253.59237" magical="59.18346" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="148.06379" magical="144.46" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2502,17 +2545,18 @@
 			<skill name="PhysicalSpecial_b" id="4741" level="2" /> <!-- BOSS Strike -->
 		</parameters>
 		<acquire exp="2541012" sp="79280" />
+		<race>UNDEAD</race>
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="43316.308536" hpRegen="18.438531" mp="259.2" mpRegen="1.5" />
-			<attack physical="74.22232" magical="4.67967" attackSpeed="253" range="40" />
-			<defence physical="305.50599" magical="149.04" />
+			<attack physical="74.22232" magical="4.67967" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="305.50599" magical="149.04" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="190" />
+				<walk ground="15" />
+				<run ground="15" />
 			</speed>
 		</stats>
 		<skillList>
@@ -2543,6 +2587,7 @@
 				<item id="130" min="1" max="1" chance="3.951247916" /> <!-- Elven Sword -->
 				<item id="144" min="1" max="1" chance="5.333555656" /> <!-- Sword of Occult -->
 				<item id="2026" min="3" max="9" chance="29.46514494" /> <!-- Two-Handed Sword Edge -->
+				<item id="22229" min="1" max="1" chance="1.288599967956543" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2552,12 +2597,13 @@
 	</npc>
 	<npc id="25748" level="24" type="Monster" name="Evil Spirit Archer" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4475.706738" hpRegen="17.96077" mp="245.52" mpRegen="1.5" />
-			<attack physical="136.64091" magical="17.20301" attackSpeed="253" range="1100" />
-			<defence physical="148.06379" magical="144.46" />
+			<attack physical="136.64091" magical="17.20301" random="10" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="148.06379" magical="144.46" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2590,12 +2636,13 @@
 	</npc>
 	<npc id="25749" level="24" type="Monster" name="Evil Spirit Warrior" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="946" /> <!-- rhand: Skeleton Dagger -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3340.079655" hpRegen="17.96077" mp="245.52" mpRegen="1.5" />
-			<attack physical="136.64091" magical="17.20301" attackSpeed="253" range="40" />
-			<defence physical="148.06379" magical="144.46" />
+			<attack physical="136.64091" magical="17.20301" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="148.06379" magical="144.46" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2640,8 +2687,8 @@
 		<acquire exp="3041766" sp="59634" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="36847.186075" hpRegen="16.540032" mp="192.0" mpRegen="1.2" />
-			<attack physical="48.82516" magical="2.38239" attackSpeed="253" range="40" />
-			<defence physical="260.61147" magical="127.14" />
+			<attack physical="48.82516" magical="2.38239" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="260.61147" magical="127.14" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2678,6 +2725,7 @@
 				<item id="156" min="1" max="1" chance="17.1845494821" /> <!-- Hand Axe -->
 				<item id="167" min="1" max="1" chance="17.1845494821" /> <!-- Scalpel -->
 				<item id="178" min="1" max="1" chance="17.1846010358" /> <!-- Bone Staff -->
+				<item id="22229" min="1" max="1" chance="1.1871999502182007" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2687,11 +2735,12 @@
 	</npc>
 	<npc id="25751" level="19" type="Monster" name="Ferkel's Warrior" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5747.152315" hpRegen="16.294366" mp="183.28" mpRegen="1.2" />
-			<attack physical="179.4779" magical="33.83233" attackSpeed="253" range="40" />
-			<defence physical="126.11457" magical="123.04" />
+			<attack physical="179.4779" magical="33.83233" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="126.11457" magical="123.04" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2726,11 +2775,12 @@
 	</npc>
 	<npc id="25752" level="19" type="Monster" name="Ferkel's Priest" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5747.152315" hpRegen="16.294366" mp="183.28" mpRegen="1.2" />
-			<attack physical="89.73895" magical="8.45808" attackSpeed="253" range="40" />
-			<defence physical="126.11457" magical="123.04" />
+			<attack physical="89.73895" magical="8.45808" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="126.11457" magical="123.04" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2779,8 +2829,8 @@
 		<acquire exp="1912395" sp="144137" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="138899.136909" hpRegen="66.98598" mp="402.6" mpRegen="1.8" />
-			<attack physical="327.3913" magical="51.71999" attackSpeed="253" range="40" />
-			<defence physical="410.18844" magical="200.1" />
+			<attack physical="327.3913" magical="51.71999" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="410.18844" magical="200.1" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -2827,6 +2877,8 @@
 				<item id="2050" min="7" max="21" chance="7.5734585472" /> <!-- Ghost Staff Head -->
 				<item id="2051" min="12" max="36" chance="4.4178608448" /> <!-- Staff of Life Shaft -->
 				<item id="2058" min="3" max="9" chance="16.6660361088" /> <!-- Atuba Mace Head -->
+				<item id="22227" min="1" max="1" chance="0.2784024775028229" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
+				<item id="22229" min="1" max="1" chance="0.8840975165367126" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2851,8 +2903,8 @@
 		<acquire exp="1912395" sp="144137" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="69449.568455" hpRegen="26.794392" mp="402.6" mpRegen="1.8" />
-			<attack physical="163.69565" magical="12.93" attackSpeed="253" range="40" />
-			<defence physical="410.18844" magical="200.1" />
+			<attack physical="163.69565" magical="12.93" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="410.18844" magical="200.1" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />
@@ -2888,6 +2940,8 @@
 				<item id="1953" min="12" max="36" chance="53.801106453" /> <!-- Sage's Rag Lining -->
 				<item id="262" min="1" max="1" chance="8.7192585431" /> <!-- Scallop Jamadhr -->
 				<item id="2053" min="12" max="36" chance="20.8326414569" /> <!-- Scallop Jamadhr Edge -->
+				<item id="22227" min="1" max="1" chance="0.2784024775028229" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
+				<item id="22229" min="1" max="1" chance="0.8840975165367126" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -2897,11 +2951,12 @@
 	</npc>
 	<npc id="25755" level="34" type="Monster" name="Sword of Shadar" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>FAIRY</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="10526.667869" hpRegen="25.612831" mp="387.72" mpRegen="1.8" />
-			<attack physical="606.9712" magical="192.64979" attackSpeed="253" range="40" />
-			<defence physical="199.4229" magical="194.58" />
+			<attack physical="606.9712" magical="192.64979" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="199.4229" magical="194.58" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="53" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -2931,11 +2986,12 @@
 	</npc>
 	<npc id="25756" level="34" type="Monster" name="Whip of Shadar" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5263.333934" hpRegen="25.612831" mp="387.72" mpRegen="1.8" />
-			<attack physical="303.4856" magical="48.16245" attackSpeed="253" range="40" />
-			<defence physical="199.4229" magical="194.58" />
+			<attack physical="303.4856" magical="48.16245" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="199.4229" magical="194.58" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />
@@ -2981,8 +3037,8 @@
 		<acquire exp="1912395" sp="144137" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="69449.568455" hpRegen="26.794392" mp="402.6" mpRegen="1.8" />
-			<attack physical="163.69565" magical="12.93" attackSpeed="253" range="40" />
-			<defence physical="410.18844" magical="200.1" />
+			<attack physical="163.69565" magical="12.93" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="410.18844" magical="200.1" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-83" dark="53" />
@@ -3026,6 +3082,8 @@
 				<item id="2933" min="46" max="136" chance="8.2405644802" /> <!-- Sage's Worn Gloves Lining -->
 				<item id="225" min="1" max="1" chance="8.7192549621" /> <!-- Mithril Dagger -->
 				<item id="2052" min="12" max="36" chance="21.8498450379" /> <!-- Mithril Dagger Blade -->
+				<item id="22227" min="1" max="1" chance="0.2784024775028229" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
+				<item id="22229" min="1" max="1" chance="0.8840975165367126" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3035,11 +3093,12 @@
 	</npc>
 	<npc id="25758" level="34" type="Monster" name="Soul Slasher" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7052.867472" hpRegen="25.612831" mp="387.72" mpRegen="1.8" />
-			<attack physical="404.63735" magical="85.61838" attackSpeed="253" range="40" />
-			<defence physical="199.4229" magical="194.58" />
+			<attack physical="404.63735" magical="85.61838" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="199.4229" magical="194.58" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3072,11 +3131,12 @@
 	</npc>
 	<npc id="25759" level="34" type="Monster" name="Soul Strainer" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="10526.667869" hpRegen="25.612831" mp="387.72" mpRegen="1.8" />
-			<attack physical="606.9712" magical="192.64979" attackSpeed="253" range="40" />
-			<defence physical="199.4229" magical="194.58" />
+			<attack physical="606.9712" magical="192.64979" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="199.4229" magical="194.58" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3122,8 +3182,8 @@
 		<acquire exp="2735033" sp="394692" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="221100.024975" hpRegen="72.964382" mp="1036.8" mpRegen="2.4" />
-			<attack physical="785.17745" magical="133.51196" attackSpeed="253" range="40" />
-			<defence physical="742.95024" magical="362.44" />
+			<attack physical="785.17745" magical="133.51196" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="742.95024" magical="362.44" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3167,6 +3227,8 @@
 				<item id="4115" min="12" max="36" chance="21.267616839" /> <!-- Lance Blade -->
 				<item id="8176" min="1" max="2" chance="73" /> <!-- Destruction Tombstone -->
 				<item id="9814" min="1" max="4" chance="85" /> <!-- Memento Mori -->
+				<item id="22223" min="1" max="1" chance="0.0759638100862503" /> <!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
+				<item id="22225" min="1" max="1" chance="0.21983619034290314" /> <!-- Scroll: Enchant Weapon of Destruction (B-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3176,12 +3238,13 @@
 	</npc>
 	<npc id="25761" level="59" type="Monster" name="Ishka's Elite Officer" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="946" lhand="945" /> <!-- rhand: Skeleton Dagger lhand: Skeleton Buckler -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34433.217541" hpRegen="71.371054" mp="1007.0" mpRegen="2.4" />
-			<attack physical="2995.10104" magical="1962.16762" attackSpeed="253" range="40" />
-			<defence physical="364.2239" magical="355.36" />
+			<attack physical="2995.10104" magical="1962.16762" random="10" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="364.2239" magical="355.36" evasion="-18" shield="486" shieldRate="20" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3216,12 +3279,13 @@
 	</npc>
 	<npc id="25762" level="59" type="Monster" name="Ishka's Elite Soldier" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="150" lhand="103" /> <!-- rhand: Elemental Sword lhand: Tower Shield -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34433.217541" hpRegen="71.371054" mp="1007.0" mpRegen="2.4" />
-			<attack physical="2995.10104" magical="1962.16762" attackSpeed="253" range="40" />
-			<defence physical="364.2239" magical="355.36" />
+			<attack physical="2995.10104" magical="1962.16762" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="364.2239" magical="355.36" evasion="-18" shield="486" shieldRate="20" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3269,8 +3333,8 @@
 		<acquire exp="2684275" sp="381459" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="215207.609633" hpRegen="71.371054" mp="1007.0" mpRegen="2.4" />
-			<attack physical="748.77526" magical="122.63548" attackSpeed="253" range="40" />
-			<defence physical="728.44779" magical="355.36" />
+			<attack physical="748.77526" magical="122.63548" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="728.44779" magical="355.36" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />
@@ -3300,20 +3364,22 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="5290" min="1" max="1" chance="5.261408262" /> <!-- Sealed Dark Crystal Gloves -->
-				<item id="5291" min="1" max="1" chance="5.261408262" /> <!-- Sealed Dark Crystal Boots -->
-				<item id="5295" min="1" max="1" chance="5.261408262" /> <!-- Sealed Tallum Gloves -->
-				<item id="5296" min="1" max="1" chance="5.261408262" /> <!-- Sealed Tallum Boots -->
-				<item id="5496" min="116" max="346" chance="2.3764658181" /> <!-- Sealed Dark Crystal Boots Lining -->
-				<item id="5497" min="23" max="67" chance="12.1993670769" /> <!-- Sealed Tallum Boots Lining -->
-				<item id="5508" min="60" max="180" chance="4.5746837958" /> <!-- Sealed Dark Crystal Gloves Design -->
-				<item id="5509" min="16" max="48" chance="17.1551502612" /> <!-- Sealed Tallum Gloves Design -->
-				<item id="80" min="1" max="1" chance="0.996451008" /> <!-- Tallum Blade -->
-				<item id="150" min="1" max="1" chance="0.996451008" /> <!-- Elemental Sword -->
-				<item id="5547" min="8" max="22" chance="15.931506108" /> <!-- Elemental Sword Edge -->
-				<item id="5548" min="4" max="12" chance="29.871591876" /> <!-- Tallum Blade Edge -->
+				<item id="5290" min="1" max="1" chance="4.271144390106201" /> <!-- Sealed Dark Crystal Gloves -->
+				<item id="5291" min="1" max="1" chance="4.271144390106201" /> <!-- Sealed Dark Crystal Boots -->
+				<item id="5295" min="1" max="1" chance="4.271144390106201" /> <!-- Sealed Tallum Gloves -->
+				<item id="5296" min="1" max="1" chance="4.271144390106201" /> <!-- Sealed Tallum Boots -->
+				<item id="5497" min="23" max="67" chance="9.903183937072754" /> <!-- Sealed Tallum Boots Lining -->
+				<item id="5508" min="60" max="180" chance="3.7136690616607666" /> <!-- Sealed Dark Crystal Gloves Design -->
+				<item id="5509" min="16" max="48" chance="13.926275253295898" /> <!-- Sealed Tallum Gloves Design -->
+				<item id="80" min="1" max="1" chance="0.8089065551757812" /> <!-- Tallum Blade -->
+				<item id="150" min="1" max="1" chance="0.8089065551757812" /> <!-- Elemental Sword -->
+				<item id="5547" min="8" max="22" chance="12.932998657226562" /> <!-- Elemental Sword Edge -->
+				<item id="5548" min="4" max="12" chance="24.249387741088867" /> <!-- Tallum Blade Edge -->
 				<item id="8176" min="1" max="2" chance="70" /> <!-- Destruction Tombstone -->
 				<item id="9814" min="1" max="4" chance="83" /> <!-- Memento Mori -->
+				<item id="5496" min="11" max="31" chance="21.22099494934082" /> <!-- Sealed Dark Crystal Boots Lining -->
+				<item id="22223" min="1" max="1" chance="0.07403774559497833" /> <!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
+				<item id="22225" min="1" max="1" chance="0.2142622470855713" /> <!-- Scroll: Enchant Weapon of Destruction (B-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3323,11 +3389,12 @@
 	</npc>
 	<npc id="25764" level="58" type="Monster" name="Kuri's Wife" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33456.124134" hpRegen="69.690691" mp="977.4" mpRegen="2.4" />
-			<attack physical="1426.04441" magical="460.01277" attackSpeed="253" range="40" />
-			<defence physical="356.99144" magical="348.3" />
+			<attack physical="1426.04441" magical="460.01277" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="356.99144" magical="348.3" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />
@@ -3361,12 +3428,13 @@
 	</npc>
 	<npc id="25765" level="58" type="Monster" name="Devil Blader of Chaos" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="1472" /> <!-- rhand: Dreadbane -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="16728.062067" hpRegen="69.690691" mp="977.4" mpRegen="2.4" />
-			<attack physical="1426.04441" magical="460.01277" attackSpeed="253" range="40" />
-			<defence physical="356.99144" magical="348.3" />
+			<attack physical="1426.04441" magical="460.01277" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="356.99144" magical="348.3" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3410,8 +3478,8 @@
 		<acquire exp="2735033" sp="394692" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="442200.04995" hpRegen="182.410956" mp="1036.8" mpRegen="2.4" />
-			<attack physical="1570.3549" magical="534.04783" attackSpeed="253" range="40" />
-			<defence physical="742.95024" magical="362.44" />
+			<attack physical="1570.3549" magical="534.04783" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="742.95024" magical="362.44" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3442,18 +3510,19 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="5289" min="1" max="1" chance="4.628581449" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5292" min="1" max="1" chance="6.61370802" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="5294" min="1" max="1" chance="4.628581449" /> <!-- Sealed Tallum Helmet -->
-				<item id="5494" min="40" max="120" chance="8.116970994" /> <!-- Sealed Dark Crystal Shield Fragment -->
-				<item id="5525" min="9" max="27" chance="26.553206085" /> <!-- Sealed Dark Crystal Helmet Design -->
-				<item id="5526" min="14" max="42" chance="17.069952003" /> <!-- Sealed Tallum Helm Design -->
-				<item id="212" min="1" max="1" chance="0.986914242" /> <!-- Dasparion's Staff -->
-				<item id="2504" min="1" max="1" chance="0.986914242" /> <!-- Meteor Shower -->
-				<item id="5532" min="8" max="22" chance="15.639495858" /> <!-- Meteor Shower Head -->
-				<item id="5543" min="4" max="12" chance="29.600675658" /> <!-- Dasparion's Staff Head -->
+				<item id="5289" min="1" max="1" chance="3.892352819442749" /> <!-- Sealed Dark Crystal Helmet -->
+				<item id="5292" min="1" max="1" chance="5.561722278594971" /> <!-- Sealed Dark Crystal Shield -->
+				<item id="5294" min="1" max="1" chance="3.892352819442749" /> <!-- Sealed Tallum Helmet -->
+				<item id="5494" min="40" max="120" chance="6.825874328613281" /> <!-- Sealed Dark Crystal Shield Fragment -->
+				<item id="5525" min="9" max="27" chance="22.32961654663086" /> <!-- Sealed Dark Crystal Helmet Design -->
+				<item id="5526" min="14" max="42" chance="14.354781150817871" /> <!-- Sealed Tallum Helm Design -->
+				<item id="212" min="1" max="1" chance="0.829932689666748" /> <!-- Dasparion's Staff -->
+				<item id="2504" min="1" max="1" chance="0.829932689666748" /> <!-- Meteor Shower -->
+				<item id="5532" min="8" max="22" chance="13.151830673217773" /> <!-- Meteor Shower Head -->
+				<item id="5543" min="4" max="12" chance="24.892303466796875" /> <!-- Dasparion's Staff Head -->
 				<item id="8176" min="1" max="2" chance="72" /> <!-- Destruction Tombstone -->
 				<item id="9815" min="1" max="4" chance="85" /> <!-- Dragon Heart -->
+				<item id="22223" min="1" max="1" chance="0.15189999341964722" /> <!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3477,8 +3546,8 @@
 		<acquire exp="2389767" sp="281312" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="155046.064475" hpRegen="53.854634" mp="747.8" mpRegen="2.1" />
-			<attack physical="458.48043" magical="56.52768" attackSpeed="253" range="40" />
-			<defence physical="600.71532" magical="293.06" />
+			<attack physical="458.48043" magical="56.52768" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="600.71532" magical="293.06" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3517,6 +3586,8 @@
 				<item id="4106" min="8" max="22" chance="17.31428229" /> <!-- Sprite's Staff Head -->
 				<item id="8176" min="1" max="1" chance="85" /> <!-- Destruction Tombstone -->
 				<item id="9814" min="1" max="3" chance="85" /> <!-- Memento Mori -->
+				<item id="22225" min="1" max="1" chance="0.1733909249305725" /> <!-- Scroll: Enchant Weapon of Destruction (B-Grade) - Event -->
+				<item id="22227" min="1" max="1" chance="0.4249090850353241" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3526,12 +3597,13 @@
 	</npc>
 	<npc id="25768" level="49" type="Monster" name="Gato's Marksman" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="273" /> <!-- rhand: Composite Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="15873.75728" hpRegen="51.719311" mp="720.0" mpRegen="2.1" />
-			<attack physical="862.56672" magical="207.71039" attackSpeed="253" range="1100" />
-			<defence physical="293.49453" magical="286.36" />
+			<attack physical="862.56672" magical="207.71039" random="10" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="293.49453" magical="286.36" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3561,12 +3633,13 @@
 	</npc>
 	<npc id="25769" level="49" type="Monster" name="Gato's Champion" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="69" /> <!-- rhand: Bastard Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="11846.087522" hpRegen="51.719311" mp="720.0" mpRegen="2.1" />
-			<attack physical="862.56672" magical="207.71039" attackSpeed="253" range="40" />
-			<defence physical="293.49453" magical="286.36" />
+			<attack physical="862.56672" magical="207.71039" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="293.49453" magical="286.36" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3598,7 +3671,7 @@
 		<parameters>
 			<minions name="Privates">
 				<npc id="25771" count="3" respawnTime="360" weightPoint="1" /> <!-- Ketra Marksman -->
-				<npc id="25772" count="2" respawnTime="360" weightPoint="1" /> <!-- Ketra Raider -->
+				<npc id="25772" count="1" respawnTime="360" weightPoint="1" /> <!-- Ketra Raider -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4746" level="4" /> <!-- Stun -->
@@ -3609,8 +3682,8 @@
 		<acquire exp="2328069" sp="284981" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="148076.094027" hpRegen="51.719311" mp="720.0" mpRegen="2.1" />
-			<attack physical="431.28336" magical="51.9276" attackSpeed="253" range="40" />
-			<defence physical="586.98906" magical="286.36" />
+			<attack physical="431.28336" magical="51.9276" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="586.98906" magical="286.36" evasion="-14" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3647,6 +3720,8 @@
 				<item id="2121" min="3" max="9" chance="72.5814147828" /> <!-- Eminence Bow Shaft -->
 				<item id="8176" min="1" max="1" chance="87" /> <!-- Destruction Tombstone -->
 				<item id="9814" min="1" max="3" chance="87" /> <!-- Memento Mori -->
+				<item id="22225" min="1" max="1" chance="0.1779119074344635" /> <!-- Scroll: Enchant Weapon of Destruction (B-Grade) - Event -->
+				<item id="22227" min="1" max="1" chance="0.43598809838294983" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3656,12 +3731,13 @@
 	</npc>
 	<npc id="25771" level="48" type="Monster" name="Ketra Marksman" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="279" /> <!-- rhand: Reinforced Long Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="15133.574434" hpRegen="49.588364" mp="692.4" mpRegen="2.1" />
-			<attack physical="810.39881" magical="191.37493" attackSpeed="253" range="1100" />
-			<defence physical="286.69205" magical="279.72" />
+			<attack physical="810.39881" magical="191.37493" random="50" accuracy="9" attackSpeed="253" range="1100" />
+			<defence physical="286.69205" magical="279.72" evasion="-15" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3691,12 +3767,13 @@
 	</npc>
 	<npc id="25772" level="48" type="Monster" name="Ketra Raider" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="128" /> <!-- rhand: Knight's Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="11293.712264" hpRegen="49.588364" mp="692.4" mpRegen="2.1" />
-			<attack physical="810.39881" magical="191.37493" attackSpeed="253" range="40" />
-			<defence physical="286.69205" magical="279.72" />
+			<attack physical="810.39881" magical="191.37493" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="286.69205" magical="279.72" evasion="-15" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3738,8 +3815,8 @@
 		<acquire exp="2085510" sp="229987" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="121183.101254" hpRegen="43.342559" mp="610.8" mpRegen="2.1" />
-			<attack physical="333.67447" magical="35.73201" attackSpeed="253" range="40" />
-			<defence physical="533.36238" magical="260.2" />
+			<attack physical="333.67447" magical="35.73201" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="533.36238" magical="260.2" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3776,6 +3853,7 @@
 				<item id="2107" min="8" max="22" chance="14.7333270175" /> <!-- Dark Screamer Edge -->
 				<item id="8176" min="1" max="1" chance="75" /> <!-- Destruction Tombstone -->
 				<item id="9816" min="1" max="3" chance="75" /> <!-- Earth Egg -->
+				<item id="22227" min="1" max="1" chance="0.7469000220298767" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3785,12 +3863,13 @@
 	</npc>
 	<npc id="25774" level="44" type="Monster" name="Beacon's Shooter" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="279" /> <!-- rhand: Reinforced Long Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="12313.398435" hpRegen="41.347042" mp="584.0" mpRegen="2.1" />
-			<attack physical="624.12426" magical="130.5309" attackSpeed="253" range="1100" />
-			<defence physical="260.15328" magical="253.82" />
+			<attack physical="624.12426" magical="130.5309" random="10" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="260.15328" magical="253.82" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3823,12 +3902,13 @@
 	</npc>
 	<npc id="25775" level="44" type="Monster" name="Beacon's Warrior" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="150" /> <!-- rhand: Elemental Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="9189.10331" hpRegen="41.347042" mp="584.0" mpRegen="2.1" />
-			<attack physical="624.12426" magical="130.5309" attackSpeed="253" range="40" />
-			<defence physical="260.15328" magical="253.82" />
+			<attack physical="624.12426" magical="130.5309" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="260.15328" magical="253.82" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -3876,8 +3956,8 @@
 		<acquire exp="1976893" sp="206038" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="108760.132419" hpRegen="39.411275" mp="557.4" mpRegen="2.1" />
-			<attack physical="291.5444" magical="29.76552" attackSpeed="253" range="40" />
-			<defence physical="507.40251" magical="247.54" />
+			<attack physical="291.5444" magical="29.76552" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="507.40251" magical="247.54" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3912,6 +3992,7 @@
 				<item id="2088" min="12" max="36" chance="22.0235294168" /> <!-- Horn of Glory Fragment -->
 				<item id="8176" min="1" max="1" chance="70" /> <!-- Destruction Tombstone -->
 				<item id="9816" min="1" max="2" chance="89" /> <!-- Earth Egg -->
+				<item id="22227" min="1" max="1" chance="0.6905999779701233" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -3921,12 +4002,13 @@
 	</npc>
 	<npc id="25777" level="42" type="Monster" name="Panathen's Knight" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="5130" /> <!-- rhand: Nos Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="16462.952785" hpRegen="37.54353" mp="531.0" mpRegen="2.1" />
-			<attack physical="1088.40749" magical="433.04587" attackSpeed="253" range="40" />
-			<defence physical="247.3277" magical="241.32" />
+			<attack physical="1088.40749" magical="433.04587" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="247.3277" magical="241.32" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -3956,12 +4038,13 @@
 	</npc>
 	<npc id="25778" level="42" type="Monster" name="Panathen's Protectors" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="5127" /> <!-- rhand: Dailaon Knife -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="8231.476393" hpRegen="37.54353" mp="531.0" mpRegen="2.1" />
-			<attack physical="544.20375" magical="108.26147" attackSpeed="253" range="1100" />
-			<defence physical="247.3277" magical="241.32" />
+			<attack physical="544.20375" magical="108.26147" random="10" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="247.3277" magical="241.32" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4003,8 +4086,8 @@
 		<acquire exp="2541012" sp="79280" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="43316.308536" hpRegen="18.438531" mp="259.2" mpRegen="1.5" />
-			<attack physical="74.22232" magical="4.67967" attackSpeed="253" range="40" />
-			<defence physical="305.50599" magical="149.04" />
+			<attack physical="74.22232" magical="4.67967" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="305.50599" magical="149.04" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4035,6 +4118,7 @@
 				<item id="628" min="4" max="12" chance="17.9129664216" /> <!-- Hoplon -->
 				<item id="278" min="1" max="1" chance="11.853637999" /> <!-- Gastraphetes -->
 				<item id="2029" min="12" max="36" chance="21.901062001" /> <!-- Gastraphetes Shaft -->
+				<item id="22229" min="1" max="1" chance="1.288599967956543" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4044,11 +4128,12 @@
 	</npc>
 	<npc id="25780" level="24" type="Monster" name="Freki's Vampire Bat" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6680.15931" hpRegen="17.96077" mp="245.52" mpRegen="1.5" />
-			<attack physical="273.28181" magical="68.81204" attackSpeed="253" range="40" />
-			<defence physical="148.06379" magical="144.46" />
+			<attack physical="273.28181" magical="68.81204" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="148.06379" magical="144.46" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4078,11 +4163,12 @@
 	</npc>
 	<npc id="25781" level="24" type="Monster" name="Freki's Wild Bear" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6680.15931" hpRegen="17.96077" mp="245.52" mpRegen="1.5" />
-			<attack physical="273.28181" magical="68.81204" attackSpeed="253" range="40" />
-			<defence physical="148.06379" magical="144.46" />
+			<attack physical="273.28181" magical="68.81204" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="148.06379" magical="144.46" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4125,15 +4211,15 @@
 		<acquire exp="1988451" sp="173127" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="86871.349292" hpRegen="32.411747" mp="463.32" mpRegen="1.8" />
-			<attack physical="219.96935" magical="17.29939" attackSpeed="253" range="40" />
-			<defence physical="457.40256" magical="223.14" />
+			<attack physical="219.96935" magical="17.29939" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="457.40256" magical="223.14" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="80" />
 			</attribute>
 			<speed>
-				<walk ground="50" />
-				<run ground="190" />
+				<walk ground="88" />
+				<run ground="170" />
 			</speed>
 		</stats>
 		<skillList>
@@ -4180,6 +4266,7 @@
 				<item id="2062" min="5" max="15" chance="17.675802781" /> <!-- Scythe Edge -->
 				<item id="2075" min="9" max="27" chance="9.819925703" /> <!-- Orcish Glaive Blade -->
 				<item id="2076" min="2" max="6" chance="44.1895069525" /> <!-- Body Slasher Blade -->
+				<item id="22227" min="1" max="1" chance="0.6226000189781189" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4189,18 +4276,19 @@
 	</npc>
 	<npc id="25783" level="38" type="Monster" name="Nellis' Follower" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="13134.248391" hpRegen="30.872687" mp="447.96" mpRegen="1.8" />
-			<attack physical="818.21687" magical="258.36304" attackSpeed="253" range="40" />
-			<defence physical="222.66431" magical="217.24" />
+			<attack physical="818.21687" magical="258.36304" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="222.66431" magical="217.24" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="103" />
 			</attribute>
 			<speed>
-				<walk ground="80" />
-				<run ground="190" />
+				<walk ground="48" />
+				<run ground="170" />
 			</speed>
 		</stats>
 		<skillList>
@@ -4240,14 +4328,14 @@
 		<acquire exp="1932589" sp="153693" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="77592.657061" hpRegen="29.423287" mp="432.72" mpRegen="1.8" />
-			<attack physical="190.06221" magical="15.06832" attackSpeed="253" range="40" />
-			<defence physical="433.43274" magical="211.44" />
+			<attack physical="190.06221" magical="15.06832" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="433.43274" magical="211.44" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 			<speed>
-				<walk ground="50" />
-				<run ground="190" />
+				<walk ground="88" />
+				<run ground="132" />
 			</speed>
 		</stats>
 		<skillList>
@@ -4274,6 +4362,7 @@
 				<item id="2935" min="24" max="72" chance="22.9434634473" /> <!-- Reinforced Mithril Gaiters Fragment -->
 				<item id="281" min="1" max="1" chance="7.0503761262" /> <!-- Crystallized Ice Bow -->
 				<item id="2074" min="12" max="36" chance="18.3398238738" /> <!-- Crystallized Ice Bow Shaft -->
+				<item id="22227" min="1" max="1" chance="0.5723000168800354" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4283,18 +4372,19 @@
 	</npc>
 	<npc id="25785" level="36" type="Monster" name="Rayito's Henchman" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="123" lhand="19" /> <!-- rhand: Saber lhand: Small Shield -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="11740.947836" hpRegen="28.064045" mp="417.6" mpRegen="1.8" />
-			<attack physical="705.82255" magical="224.63892" attackSpeed="253" range="40" />
-			<defence physical="210.85917" magical="205.74" />
+			<attack physical="705.82255" magical="224.63892" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="210.85917" magical="205.74" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 			<speed>
-				<walk ground="50" />
-				<run ground="190" />
+				<walk ground="88" />
+				<run ground="132" />
 			</speed>
 		</stats>
 		<skillList>
@@ -4318,18 +4408,19 @@
 	</npc>
 	<npc id="25786" level="36" type="Monster" name="Rayito's Henchman" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="66" lhand="102" /> <!-- rhand: Gladius lhand: Round Shield -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7866.43505" hpRegen="28.064045" mp="417.6" mpRegen="1.8" />
-			<attack physical="470.5366" magical="99.83515" attackSpeed="253" range="40" />
-			<defence physical="210.85917" magical="205.74" />
+			<attack physical="470.5366" magical="99.83515" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="210.85917" magical="205.74" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
 			<speed>
-				<walk ground="30" />
-				<run ground="190" />
+				<walk ground="88" />
+				<run ground="132" />
 			</speed>
 		</stats>
 		<skillList>
@@ -4368,8 +4459,8 @@
 		<acquire exp="3775961" sp="557272" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="300327.053711" hpRegen="92.338763" mp="1674.8" mpRegen="3" />
-			<attack physical="1445.33275" magical="280.52214" attackSpeed="253" range="40" />
-			<defence physical="1024.125" magical="499.6" />
+			<attack physical="1445.33275" magical="280.52214" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4400,6 +4491,7 @@
 				<item id="6707" min="12" max="36" chance="21.62115241" /> <!-- Sealed Draconic Leather Armor Part -->
 				<item id="6367" min="1" max="1" chance="0.7347704126" /> <!-- Angel Slayer -->
 				<item id="6691" min="3" max="9" chance="56.5930295874" /> <!-- Angel Slayer Blade -->
+				<item id="22221" min="1" max="1" chance="0.03849999979138374" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4409,12 +4501,13 @@
 	</npc>
 	<npc id="25788" level="79" type="Monster" name="Scout of Hekaton" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="288" /> <!-- rhand: Carnage Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31866.802014" hpRegen="91.493086" mp="1641.0" mpRegen="3" />
-			<attack physical="2848.82203" magical="1105.91357" attackSpeed="253" range="1100" />
-			<defence physical="505.60512" magical="493.3" />
+			<attack physical="2848.82203" magical="1105.91357" random="10" accuracy="0" attackSpeed="253" range="1100" />
+			<defence physical="505.60512" magical="493.3" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4443,12 +4536,13 @@
 	</npc>
 	<npc id="25789" level="79" type="Monster" name="Servant of Hekaton" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="79" /> <!-- rhand: Sword of Damascus -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23781.195533" hpRegen="91.493086" mp="1641.0" mpRegen="3" />
-			<attack physical="2848.82203" magical="1105.91357" attackSpeed="253" range="40" />
-			<defence physical="505.60512" magical="493.3" />
+			<attack physical="2848.82203" magical="1105.91357" random="10" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="505.60512" magical="493.3" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4493,8 +4587,8 @@
 		<acquire exp="3775961" sp="557272" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="300327.053711" hpRegen="92.338763" mp="1674.8" mpRegen="3" />
-			<attack physical="1445.33275" magical="280.52214" attackSpeed="253" range="40" />
-			<defence physical="1024.125" magical="499.6" />
+			<attack physical="1445.33275" magical="280.52214" random="50" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4529,6 +4623,7 @@
 				<item id="6702" min="4" max="12" chance="44.861199764" /> <!-- Sealed Imperial Crusader Gaiters Pattern -->
 				<item id="6367" min="1" max="1" chance="0.7347704126" /> <!-- Angel Slayer -->
 				<item id="6691" min="3" max="9" chance="56.5930295874" /> <!-- Angel Slayer Blade -->
+				<item id="22221" min="1" max="1" chance="0.03849999979138374" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4538,12 +4633,13 @@
 	</npc>
 	<npc id="25791" level="79" type="Monster" name="Shadith's Royal Guard Captain" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="142" lhand="6918" /> <!-- rhand: Keshanberk lhand: Monster Only (Shield of Silenos) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="47562.391065" hpRegen="91.493086" mp="1641.0" mpRegen="3" />
-			<attack physical="5697.64406" magical="4423.65426" attackSpeed="253" range="40" />
-			<defence physical="505.60512" magical="493.3" />
+			<attack physical="5697.64406" magical="4423.65426" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="505.60512" magical="493.3" evasion="-18" shield="674" shieldRate="20" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4573,12 +4669,13 @@
 	</npc>
 	<npc id="25792" level="79" type="Monster" name="Shadith's Sentinel" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="2504" /> <!-- rhand: Meteor Shower -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23781.195533" hpRegen="91.493086" mp="1641.0" mpRegen="3" />
-			<attack physical="2848.82203" magical="1105.91357" attackSpeed="253" range="40" />
-			<defence physical="505.60512" magical="493.3" />
+			<attack physical="2848.82203" magical="1105.91357" random="10" accuracy="0" attackSpeed="253" range="40" />
+			<defence physical="505.60512" magical="493.3" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4607,18 +4704,19 @@
 	</npc>
 	<npc id="25793" level="72" type="RaidBoss" name="Doom Blade Tanatos" title="Lord of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<acquire exp="5140647" sp="827123" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="766919.841979" hpRegen="299.923216" mp="1410.0" mpRegen="3" />
-			<attack physical="4561.13269" magical="3254.54886" attackSpeed="253" range="40" />
-			<defence physical="916.07841" magical="446.9" />
+			<attack physical="4561.13269" magical="3254.54886" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="916.07841" magical="446.9" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-83" dark="53" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
+				<walk ground="100" />
 				<run ground="180" />
 			</speed>
 		</stats>
@@ -4658,6 +4756,8 @@
 				<item id="8176" min="1" max="4" chance="82" /> <!-- Destruction Tombstone -->
 				<item id="8619" min="1" max="1" chance="54" /> <!-- Ancient Book: Divine Inspiration (Original Language Version) -->
 				<item id="9814" min="3" max="7" chance="82" /> <!-- Memento Mori -->
+				<item id="22221" min="1" max="1" chance="0.02735104225575924" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
+				<item id="22223" min="1" max="1" chance="0.14484895765781403" /> <!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4682,8 +4782,8 @@
 		<acquire exp="5231148" sp="864099" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="397437.25144" hpRegen="123.21629" mp="1507.8" mpRegen="3" />
-			<attack physical="2451.22348" magical="868.87603" attackSpeed="253" range="40" />
-			<defence physical="957.73869" magical="467.22" />
+			<attack physical="2451.22348" magical="868.87603" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="957.73869" magical="467.22" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />
@@ -4729,6 +4829,7 @@
 				<item id="6713" min="46" max="136" chance="3.9340480946" /> <!-- Sealed Major Arcana Boots Design -->
 				<item id="6371" min="1" max="1" chance="1.0583905527" /> <!-- Demon Splinter -->
 				<item id="6695" min="12" max="36" chance="19.9953094473" /> <!-- Demon Splinter Blade -->
+				<item id="22221" min="1" max="1" chance="0.05550000071525574" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4738,12 +4839,13 @@
 	</npc>
 	<npc id="25795" level="74" type="Monster" name="Taliadon" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="1472" /> <!-- rhand: Dreadbane -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="62863.348225" hpRegen="122.142751" mp="1475.0" mpRegen="3" />
-			<attack physical="9587.96075" magical="13630.35538" attackSpeed="253" range="40" />
-			<defence physical="471.98981" magical="460.5" />
+			<attack physical="9587.96075" magical="13630.35538" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="471.98981" magical="460.5" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -4776,12 +4878,13 @@
 	</npc>
 	<npc id="25796" level="74" type="Monster" name="Vemsk" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="142" /> <!-- rhand: Keshanberk -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31431.674113" hpRegen="122.142751" mp="1475.0" mpRegen="3" />
-			<attack physical="4793.98038" magical="3407.58884" attackSpeed="253" range="40" />
-			<defence physical="471.98981" magical="460.5" />
+			<attack physical="4793.98038" magical="3407.58884" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="471.98981" magical="460.5" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-32" dark="53" />
@@ -4828,8 +4931,8 @@
 		<acquire exp="4596479" sp="802604" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="373386.071242" hpRegen="117.684362" mp="1345.8" mpRegen="2.7" />
-			<attack physical="2154.88112" magical="717.40387" attackSpeed="253" range="40" />
-			<defence physical="887.74791" magical="433.08" />
+			<attack physical="2154.88112" magical="717.40387" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="887.74791" magical="433.08" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4867,6 +4970,8 @@
 				<item id="8176" min="1" max="4" chance="82" /> <!-- Destruction Tombstone -->
 				<item id="8619" min="1" max="1" chance="52" /> <!-- Ancient Book: Divine Inspiration (Original Language Version) -->
 				<item id="9815" min="3" max="7" chance="81" /> <!-- Dragon Heart -->
+				<item id="22221" min="1" max="1" chance="0.02706514298915863" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
+				<item id="22223" min="1" max="1" chance="0.14333485066890717" /> <!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4876,11 +4981,12 @@
 	</npc>
 	<npc id="25798" level="69" type="Monster" name="Wyvern of Marsh" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="39454.502253" hpRegen="116.468584" mp="1314.0" mpRegen="2.7" />
-			<attack physical="5571.20004" magical="4930.48367" attackSpeed="253" range="40" />
-			<defence physical="436.72595" magical="426.1" />
+			<attack physical="5571.20004" magical="4930.48367" random="30" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="436.72595" magical="426.1" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -4911,11 +5017,12 @@
 	</npc>
 	<npc id="25799" level="69" type="Monster" name="Succubus of Marsh" title="Follower of Destruction">
 		<!-- TODO: Must be confirmed -->
+		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="58887.316796" hpRegen="116.468584" mp="1314.0" mpRegen="2.7" />
-			<attack physical="4178.50449" magical="2773.51841" attackSpeed="253" range="40" />
-			<defence physical="436.72595" magical="426.1" />
+			<attack physical="4178.50449" magical="2773.51841" random="10" accuracy="4.75" attackSpeed="253" range="40" />
+			<defence physical="436.72595" magical="426.1" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="20" />
 				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="189" />

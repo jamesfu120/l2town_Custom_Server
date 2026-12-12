@@ -193,7 +193,7 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="10" />
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8527" /> <!-- rhand: For Monsters Only (Reinforced Bow) -->
 		<acquire exp="1032" sp="53" />
@@ -579,7 +579,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="2" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8530" /> <!-- rhand: For Monsters Only (Squire's Sword) -->
 		<acquire exp="1340" sp="72" />
@@ -750,7 +750,7 @@
 			<skill name="SelfBuff3" id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
 			<skill name="SelfBuff4" id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8532" /> <!-- rhand: For Monsters Only (Spinebone Sword) -->
 		<acquire exp="1404" sp="78" />
@@ -827,7 +827,7 @@
 			<!-- <skill name="SelfBuff" id="4028" level="2" /> --> <!-- NPC Might -->
 			<skill name="PhysicalSpecial" id="4032" level="2" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8532" /> <!-- rhand: For Monsters Only (Spinebone Sword) -->
 		<acquire exp="1449" sp="81" />
@@ -892,9 +892,6 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 			<param name="AreaName" value="21_14_batur_grudge" />
-			<param name="ShoutMsg1" value="1000514" />
-			<param name="ShoutMsg2" value="1000515" />
-			<param name="ShoutMsg4" value="1000145" />
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
 			<param name="SpiritShot" value="100" />
@@ -902,7 +899,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8533" /> <!-- rhand: For Monsters Only (Crimson Sword) -->
 		<acquire exp="1515" sp="87" />
@@ -960,9 +957,6 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 			<param name="AreaName" value="21_14_batur_grudge2" />
-			<param name="ShoutMsg1" value="1000514" />
-			<param name="ShoutMsg2" value="1000515" />
-			<param name="ShoutMsg4" value="1000145" />
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
 			<param name="SpiritShot" value="100" />
@@ -970,7 +964,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8533" /> <!-- rhand: For Monsters Only (Crimson Sword) -->
 		<acquire exp="1515" sp="87" />
@@ -1028,9 +1022,6 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 			<param name="AreaName" value="21_14_morek_grudge" />
-			<param name="ShoutMsg1" value="1000514" />
-			<param name="ShoutMsg2" value="1000516" />
-			<param name="ShoutMsg4" value="1000145" />
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
 			<param name="SpiritShot" value="100" />
@@ -1038,7 +1029,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8533" /> <!-- rhand: For Monsters Only (Crimson Sword) -->
 		<acquire exp="1515" sp="87" />
@@ -1097,9 +1088,6 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 			<param name="AreaName" value="21_14_morek_grudge2" />
-			<param name="ShoutMsg1" value="1000514" />
-			<param name="ShoutMsg2" value="1000516" />
-			<param name="ShoutMsg4" value="1000145" />
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
 			<param name="SpiritShot" value="100" />
@@ -1107,7 +1095,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8533" /> <!-- rhand: For Monsters Only (Crimson Sword) -->
 		<acquire exp="1515" sp="87" />
@@ -1161,9 +1149,6 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 			<param name="AreaName" value="21_14_turka_gudege" />
-			<param name="ShoutMsg1" value="1000514" />
-			<param name="ShoutMsg2" value="1000517" />
-			<param name="ShoutMsg4" value="1000145" />
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
 			<param name="SpiritShot" value="100" />
@@ -1171,7 +1156,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8533" /> <!-- rhand: For Monsters Only (Crimson Sword) -->
 		<acquire exp="1515" sp="87" />
@@ -1227,9 +1212,6 @@
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
 			<param name="AreaName" value="21_14_turka_gudege2" />
-			<param name="ShoutMsg1" value="1000514" />
-			<param name="ShoutMsg2" value="1000517" />
-			<param name="ShoutMsg4" value="1000145" />
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
 			<param name="SpiritShot" value="100" />
@@ -1237,7 +1219,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8533" /> <!-- rhand: For Monsters Only (Crimson Sword) -->
 		<acquire exp="1515" sp="87" />
@@ -2198,7 +2180,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="966.57792" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="156.55035" magical="114.55675" />
+			<defence physical="156.55035" magical="114.55675" shield="56" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
 				<run ground="145" />
@@ -2363,7 +2345,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DDMagic" id="4100" level="4" /> <!-- NPC Prominence -->
 		</parameters>
-		<race>UNDEAD</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8530" /> <!-- rhand: For Monsters Only (Squire's Sword) -->
 		<acquire exp="5074" sp="328" />
@@ -6542,7 +6524,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2199" sp="173" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6616,7 +6598,7 @@
 				<npc id="22079" count="3" respawnTime="0" weightPoint="1" />
 			</minions>
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2185" sp="174" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6801,7 +6783,7 @@
 			<skill name="W_LongRangeDDMagic" id="4137" level="5" /> <!-- Hydro Screw -->
 			<skill name="W_ShortRangeDDMagic" id="4160" level="5" /> <!-- NPC Aura Burn - Magic -->
 			<minions name="Privates">
-				<npc id="22081" count="3" respawnTime="0" weightPoint="1" />
+				<npc id="22081" count="2" respawnTime="0" weightPoint="1" />
 			</minions>
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -6912,7 +6894,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="5" /> <!-- NPC Strike -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2260" sp="182" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -6986,10 +6968,10 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="5" /> <!-- NPC Strike -->
 			<minions name="Privates">
-				<npc id="22083" count="3" respawnTime="0" weightPoint="1" />
+				<npc id="22083" count="2" respawnTime="0" weightPoint="1" />
 			</minions>
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2448" sp="201" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7067,7 +7049,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="Buff" id="4074" level="2" /> <!-- NPC Haste -->
 		</parameters>
-		<race>CONSTRUCT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="4519" sp="365" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7163,7 +7145,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="22085" count="3" max="3" respawnTime="0" />
+				<npc id="22085" count="2" respawnTime="0" />
 			</minions>
 			<param name="SoulShot" value="200" />
 			<param name="SoulShotRate" value="5" />
@@ -7173,7 +7155,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="5" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="MagicHeal" id="4065" level="5" /> <!-- NPC Heal -->
 		</parameters>
-		<race>CONSTRUCT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="4896" sp="402" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7840,7 +7822,7 @@
 			<skill name="PhysicalSpecial1" id="4032" level="5" /> <!-- NPC Strike -->
 			<skill name="PhysicalSpecial2" id="4073" level="5" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="5522" sp="479" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -7910,7 +7892,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="5254" sp="462" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -8382,7 +8364,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="32695" sp="2720" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

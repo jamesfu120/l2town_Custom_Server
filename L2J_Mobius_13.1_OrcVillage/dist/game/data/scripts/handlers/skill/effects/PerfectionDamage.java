@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Perfection damage effect implementation.
+ * Handles the perfection damage effect for skills.<br>
+ * This class manages how perfect hits are calculated and applied to targets.
  * @author Atronic
  */
 public class PerfectionDamage extends AbstractEffect
@@ -58,6 +59,11 @@ public class PerfectionDamage extends AbstractEffect
 	private final double _perfectionRate;
 	private final double _perfectionMod;
 	
+	/**
+	 * Creates a new {@code PerfectionDamage} effect using the provided statistics.<br>
+	 * This constructor initializes all damage modifiers and rates from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public PerfectionDamage(StatSet params)
 	{
 		_pAtkMod = params.getDouble("pAtkMod", 1.0);
@@ -83,24 +89,52 @@ public class PerfectionDamage extends AbstractEffect
 		_perfectionMod = params.getDouble("perfectionMod", 1.0);
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code skill} bypasses the evasion of the {@code effected} creature.<br>
+	 * It returns {@code true} if the attack is successful and {@code false} otherwise.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used to perform the action.
+	 * @return {@code true} if the effect succeeds, {@code false} if it fails.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing physical attack damage.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.PHYSICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the perfection damage effect to a target.<br>
+	 * This method calculates and executes the attack based on perfection rates and stats.<br>
+	 * It handles special cases like fake death, overhits, and critical strikes.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -121,7 +155,8 @@ public class PerfectionDamage extends AbstractEffect
 		
 		final int perfectionChance = Rnd.get(100);
 		double attack;
-		if ((_perfectionRate > 1.0) && (perfectionChance <= (_perfectionRate * (1 + (effector.getStat().getValue(Stat.PERFECTION_RATE, 0) / 100)))))
+		final double perfectionRateVal = effector.getStat().getValue(Stat.PERFECTION_RATE, 0);
+		if ((_perfectionRate > 1.0) && (perfectionChance <= (_perfectionRate * (1 + (perfectionRateVal / 100)))))
 		{
 			attack = effector.getPAtk() * (_perfectionMod + (effector.getStat().getValue(Stat.PERFECTION_POWER, 0) / 100.0));
 		}
@@ -145,7 +180,7 @@ public class PerfectionDamage extends AbstractEffect
 		
 		double baseMod;
 		final boolean critical = Formulas.calcCrit(_criticalChance, effector, effected, skill);
-		if ((_perfectionRate > 1.0) && (perfectionChance <= (_perfectionRate * (1 + (effector.getStat().getValue(Stat.PERFECTION_RATE, 0) / 100)))))
+		if ((_perfectionRate > 1.0) && (perfectionChance <= (_perfectionRate * (1 + (perfectionRateVal / 100)))))
 		{
 			if (critical) // When perfection is triggered with a critical hit the perfection damage is reduced . Totally guessed the number based on retail.
 			{
@@ -172,20 +207,19 @@ public class PerfectionDamage extends AbstractEffect
 		SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAKES_A_MARVELLOUS_STRIKE);
 		sm.addString(effector.getName());
 		
-		if (critical && (perfectionChance >= (_perfectionRate * (1 + (effector.getStat().getValue(Stat.PERFECTION_RATE, 0) / 100)))))
+		if (critical && (perfectionChance >= (_perfectionRate * (1 + (perfectionRateVal / 100)))))
 		{
 			damage *= 2;
 			effector.doAttack(damage, effected, skill, false, false, true, false);
 		}
-		else if (critical && (perfectionChance <= (_perfectionRate * (1 + (effector.getStat().getValue(Stat.PERFECTION_RATE, 0) / 100)))))
+		else if (critical && (perfectionChance <= (_perfectionRate * (1 + (perfectionRateVal / 100)))))
 		{
-			
 			damage *= 2;
 			effector.doAttack(damage, effected, skill, false, false, true, false);
 			effector.sendPacket(sm);
 			effector.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.PERFECTION));
 		}
-		else if (perfectionChance <= (_perfectionRate * (1 + (effector.getStat().getValue(Stat.PERFECTION_RATE, 0) / 100))))
+		else if (perfectionChance <= (_perfectionRate * (1 + (perfectionRateVal / 100))))
 		{
 			effector.doAttack(damage, effected, skill, false, false, false, false);
 			effector.sendPacket(sm);

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00266_PleasOfPixies;
 
@@ -28,11 +32,10 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Pleas of Pixies (266)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00266_PleasOfPixies extends Quest
 {
@@ -42,14 +45,18 @@ public class Q00266_PleasOfPixies extends Quest
 	// Items
 	private static final int PREDATORS_FANG = 1334;
 	
-	// Monsters
-	private static final Map<Integer, List<ItemHolder>> MONSTERS = new HashMap<>();
+	// Monsters. Retail spreads these two over the party, the red keltirs go to the killer alone.
+	private static final int ELDER_RED_KELTIR = 20537;
+	private static final int GRAY_WOLF = 20525;
+	
+	// Monster id to fang tiers, tested in order against one roll out of 10.
+	private static final Map<Integer, List<FangDrop>> MONSTERS = new HashMap<>();
 	static
 	{
-		MONSTERS.put(20537, Arrays.asList(new ItemHolder(10, 2))); // Elder Red Keltir
-		MONSTERS.put(20525, Arrays.asList(new ItemHolder(5, 2), new ItemHolder(10, 3))); // Gray Wolf
-		MONSTERS.put(20534, Arrays.asList(new ItemHolder(6, 1))); // Red Keltir
-		MONSTERS.put(20530, Arrays.asList(new ItemHolder(8, 1))); // Young Red Keltir
+		MONSTERS.put(ELDER_RED_KELTIR, Arrays.asList(new FangDrop(10, 2)));
+		MONSTERS.put(GRAY_WOLF, Arrays.asList(new FangDrop(5, 2), new FangDrop(10, 3)));
+		MONSTERS.put(20534, Arrays.asList(new FangDrop(6, 1))); // Red Keltir
+		MONSTERS.put(20530, Arrays.asList(new FangDrop(8, 1))); // Young Red Keltir
 	}
 	
 	// Rewards
@@ -64,6 +71,7 @@ public class Q00266_PleasOfPixies extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 3;
+	private static final int REQUIRED_FANGS = 100;
 	
 	public Q00266_PleasOfPixies()
 	{
@@ -77,108 +85,121 @@ public class Q00266_PleasOfPixies extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("31852-04.htm"))
+		if (!event.equals("31852-04.htm") || (player.getRace() != Race.ELF) || (player.getLevel() < MIN_LEVEL))
 		{
-			qs.startQuest();
-			return event;
+			return null;
 		}
 		
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1))
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCreated())
 		{
-			final int chance = getRandom(10);
-			for (ItemHolder mob : MONSTERS.get(npc.getId()))
-			{
-				if (chance < mob.getId())
-				{
-					if (giveItemRandomly(killer, npc, PREDATORS_FANG, mob.getCount(), 100, 1, true))
-					{
-						qs.setCond(2);
-					}
-					break;
-				}
-			}
+			return null;
 		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.ELF)
 			{
-				if (player.getRace() != Race.ELF)
-				{
-					htmltext = "31852-01.htm";
-				}
-				else if (player.getLevel() < MIN_LEVEL)
-				{
-					htmltext = "31852-02.htm";
-				}
-				else
-				{
-					htmltext = "31852-03.htm";
-				}
-				break;
+				return "31852-01.htm";
 			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "31852-05.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, PREDATORS_FANG) >= 100)
-						{
-							final int chance = getRandom(100);
-							int reward;
-							if (chance < 2)
-							{
-								reward = 0;
-								playSound(player, QuestSound.ITEMSOUND_QUEST_JACKPOT);
-							}
-							else if (chance < 20)
-							{
-								reward = 1;
-							}
-							else if (chance < 45)
-							{
-								reward = 2;
-							}
-							else
-							{
-								reward = 3;
-							}
-							
-							for (ItemHolder item : REWARDS.get(reward))
-							{
-								rewardItems(player, item);
-							}
-							
-							qs.exitQuest(true, true);
-							htmltext = "31852-06.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
+			
+			return (player.getLevel() >= MIN_LEVEL) ? "31852-03.htm" : "31852-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// Retail keys the turn-in on the fang count alone, not on the cond.
+		if (getQuestItemsCount(player, PREDATORS_FANG) < REQUIRED_FANGS)
+		{
+			return "31852-05.html";
+		}
+		
+		final int chance = getRandom(100);
+		final int reward;
+		if (chance < 2)
+		{
+			reward = 0;
+			playSound(player, QuestSound.ITEMSOUND_QUEST_JACKPOT);
+		}
+		else if (chance < 20)
+		{
+			reward = 1;
+		}
+		else if (chance < 45)
+		{
+			reward = 2;
+		}
+		else
+		{
+			reward = 3;
+		}
+		
+		for (ItemHolder item : REWARDS.get(reward))
+		{
+			rewardItems(player, item);
+		}
+		
+		qs.exitQuest(true, true);
+		return "31852-06.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail spreads the elder keltir and gray wolf drops over the party, the red keltirs go to the killer alone.
+		final int npcId = npc.getId();
+		final QuestState qs = ((npcId == ELDER_RED_KELTIR) || (npcId == GRAY_WOLF)) ? getRandomPartyMemberState(killer, 1, 1, npc) : getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(1))
+		{
+			return;
+		}
+		
+		final int chance = getRandom(10);
+		for (FangDrop drop : MONSTERS.get(npcId))
+		{
+			if (chance >= drop.getChance())
+			{
+				continue;
+			}
+			
+			if (giveItemRandomly(qs.getPlayer(), npc, PREDATORS_FANG, drop.getCount(), REQUIRED_FANGS, 1, true))
+			{
+				qs.setCond(2);
+			}
+			break;
+		}
+	}
+	
+	private static class FangDrop
+	{
+		private final int _chance;
+		private final int _count;
+		
+		public FangDrop(int chance, int count)
+		{
+			_chance = chance;
+			_count = count;
+		}
+		
+		public int getChance()
+		{
+			return _chance;
+		}
+		
+		public int getCount()
+		{
+			return _count;
+		}
 	}
 }

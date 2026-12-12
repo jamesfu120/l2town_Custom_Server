@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
- * Valakas Loot Manager AI System: Auto-Loot Rule: Command Channel (CC)
+ * Manages the loot distribution logic for the {@code Valakas} boss.<br>
+ * This class handles specific auto-loot rules for players on a {@code CommandChannel}.
  * @author Notorion
  */
 public class ValakasLootManager extends Script
@@ -61,6 +62,11 @@ public class ValakasLootManager extends Script
 	
 	private final Map<Integer, Long> _damageMap = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code ValakasLootManager} script.<br>
+	 * Registers necessary IDs for attack, kill, and spawn events.<br>
+	 * Loads drop data and scans for existing bosses.
+	 */
 	public ValakasLootManager()
 	{
 		addAttackId(VALAKAS_ID);
@@ -72,6 +78,10 @@ public class ValakasLootManager extends Script
 		LOGGER.info("ValakasLootManager: Loaded. Target: " + VALAKAS_ID);
 	}
 	
+	/**
+	 * Searches the world for an active Valakas boss.<br>
+	 * If a living boss is found, it triggers the drop hijacking logic.
+	 */
 	private void scanForExistingValakas()
 	{
 		for (WorldObject obj : World.getVisibleObjects())
@@ -84,6 +94,11 @@ public class ValakasLootManager extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a new {@code Npc} enters the world.<br>
+	 * It initializes the loot manager and clears previous damage data.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -91,6 +106,11 @@ public class ValakasLootManager extends Script
 		_damageMap.clear();
 	}
 	
+	/**
+	 * Loads the loot data for the Valakas boss.<br>
+	 * It captures the drops from the {@code NpcTemplate} and removes them from the game world.<br>
+	 * This ensures that items are handled by this manager instead of dropping on the ground.
+	 */
 	private void loadAndHijackDrops()
 	{
 		if (_dropsLoaded && !_storedDrops.isEmpty())
@@ -121,6 +141,14 @@ public class ValakasLootManager extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It updates the total damage dealt by the attacker.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in this instance.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -132,6 +160,14 @@ public class ValakasLootManager extends Script
 		_damageMap.merge(attacker.getObjectId(), (long) damage, Long::sum);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method determines the winner based on damage ranking and Command Channel requirements.<br>
+	 * It rewards the leader of a valid Command Channel with the loot.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -156,13 +192,14 @@ public class ValakasLootManager extends Script
 				final CommandChannel cc = party.getCommandChannel();
 				
 				// Check Minimum Size of the CC.
-				if (cc.getMemberCount() >= MIN_CC_MEMBERS)
+				final int memberCount = cc.getMemberCount();
+				if (memberCount >= MIN_CC_MEMBERS)
 				{
 					validWinner = candidate; // Valid Winner.
 					break;
 				}
 				
-				// LOGGER.info("Leader's CC " + candidate.getName() + " ignored. Members: " + cc.getMemberCount() + " (Minimum: " + MIN_CC_MEMBERS + ")");
+				// LOGGER.info("Leader's CC " + candidate.getName() + " ignored. Members: " + memberCount + " (Minimum: " + MIN_CC_MEMBERS + ")");
 			}
 		}
 		
@@ -171,10 +208,11 @@ public class ValakasLootManager extends Script
 			final CommandChannel cc = validWinner.getParty().getCommandChannel();
 			final Player ccLeader = cc.getLeader(); // The drop always goes to the CC Leader.
 			
-			LOGGER.info("Valakas auto-loot: " + ccLeader.getName() + " (Membros: " + cc.getMemberCount() + ")");
+			final String ccLeaderName = ccLeader.getName();
+			LOGGER.info("Valakas auto-loot: " + ccLeaderName + " (Membros: " + cc.getMemberCount() + ")");
 			
 			// 3. Official Message on Screen.
-			sendScreenMessage(npc, ccLeader.getName());
+			sendScreenMessage(npc, ccLeaderName);
 			
 			// 4. Assign items directly to the Command Channel (CC) Leader's inventory.
 			giveAutoLootDrops(npc, ccLeader);
@@ -187,6 +225,13 @@ public class ValakasLootManager extends Script
 		_damageMap.clear();
 	}
 	
+	/**
+	 * Sends a screen message to players who participated in the fight.<br>
+	 * It broadcasts that the winner's command channel has looting rights.<br>
+	 * The message is sent to all damage dealers and nearby spectators.
+	 * @param npc The {@code Npc} instance used to determine nearby players.
+	 * @param winnerName The name of the player who won the fight.
+	 */
 	private void sendScreenMessage(Npc npc, String winnerName)
 	{
 		// Message: "# $s1's Command Channel has looting rights.".
@@ -215,6 +260,13 @@ public class ValakasLootManager extends Script
 		}
 	}
 	
+	/**
+	 * Distributes loot items from a defeated {@code Npc} to the specified {@code Player}.<br>
+	 * This method checks all stored drop groups and calculates probabilities for each item.<br>
+	 * Items are added directly to the owner's inventory if they pass the random chance check.
+	 * @param npc The {@code Npc} that was killed and contained the loot.
+	 * @param owner The {@code Player} who will receive the auto-loot items.
+	 */
 	private void giveAutoLootDrops(Npc npc, Player owner)
 	{
 		if (_storedDrops.isEmpty())
@@ -226,7 +278,8 @@ public class ValakasLootManager extends Script
 		for (DropGroupHolder group : _storedDrops)
 		{
 			// Probability of drop assigned to the group.
-			if ((group.getChance() > 0) && (Rnd.get(100.0) > group.getChance()))
+			final double groupChance = group.getChance();
+			if ((groupChance > 0) && (Rnd.get(100.0) > groupChance))
 			{
 				continue;
 			}
@@ -248,6 +301,12 @@ public class ValakasLootManager extends Script
 		LOGGER.info("Items successfully assigned to Command Channel (CC) Leader (" + owner.getName() + "): " + totalGiven);
 	}
 	
+	/**
+	 * Calculates the ranking of players based on total group damage.<br>
+	 * It aggregates damage for each party and identifies the ultimate leader.<br>
+	 * The resulting list is sorted from highest to lowest damage.
+	 * @return A {@code List} of {@code Player} objects ranked by their group's total damage.
+	 */
 	private List<Player> calculateRanking()
 	{
 		final Map<Integer, Long> groupDamage = new ConcurrentHashMap<>();
@@ -263,8 +322,9 @@ public class ValakasLootManager extends Script
 			}
 			
 			final Player leader = getUltimateLeader(player);
-			groupDamage.merge(leader.getObjectId(), entry.getValue(), Long::sum);
-			leaderObjects.putIfAbsent(leader.getObjectId(), leader);
+			final int objectId = leader.getObjectId();
+			groupDamage.merge(objectId, entry.getValue(), Long::sum);
+			leaderObjects.putIfAbsent(objectId, leader);
 		}
 		
 		if (groupDamage.isEmpty())
@@ -284,6 +344,13 @@ public class ValakasLootManager extends Script
 		return rankedLeaders;
 	}
 	
+	/**
+	 * Finds the leader of a {@code Player} to aggregate damage.<br>
+	 * Returns the party leader if the {@code Player} is in a party.<br>
+	 * Otherwise, it returns the {@code Player} themselves.
+	 * @param player The {@code Player} to check for leadership.
+	 * @return The leader of the party or the {@code Player} if no party exists.
+	 */
 	private Player getUltimateLeader(Player player)
 	{
 		// Retrieve Party Leader to aggregate damage.
@@ -296,6 +363,11 @@ public class ValakasLootManager extends Script
 		return player;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ValakasLootManager} class.<br>
+	 * It initializes a new instance of the manager to start the loot system.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ValakasLootManager();

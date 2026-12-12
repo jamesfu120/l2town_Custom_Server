@@ -23,27 +23,53 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.OlympiadConfig;
 
 /**
+ * This class handles the logic for olympiad games that are restricted to specific classes.<br>
+ * It extends {@code OlympiadGameNormal} to provide specialized behavior for these events.
  * @author DS
  */
 public class OlympiadGameClassed extends OlympiadGameNormal
 {
+	/**
+	 * Creates a new instance of {@code OlympiadGameClassed}.<br>
+	 * This constructor initializes the game with specific participants.
+	 * @param id The unique identifier for the game.
+	 * @param opponents An array of {@code Participant} objects competing in the game.
+	 */
 	private OlympiadGameClassed(int id, Participant[] opponents)
 	{
 		super(id, opponents);
 	}
 	
+	/**
+	 * Returns the type of competition for this game.<br>
+	 * This method identifies the specific category of the olympiad.
+	 * @return the {@code CompetitionType} associated with this game.
+	 */
 	@Override
 	public CompetitionType getType()
 	{
 		return CompetitionType.CLASSED;
 	}
 	
+	/**
+	 * Returns the divider value for classed olympiads.<br>
+	 * This value is retrieved from {@code OlympiadConfig}.
+	 * @return the integer divider used for calculations.
+	 */
 	@Override
 	protected int getDivider()
 	{
 		return OlympiadConfig.OLYMPIAD_DIVIDER_CLASSED;
 	}
 	
+	/**
+	 * Creates a new {@code OlympiadGameClassed} instance based on the provided data.<br>
+	 * This method selects a valid set of participants from the list to form a game.<br>
+	 * It returns {@code null} if no valid matches can be formed.
+	 * @param id The unique identifier for the game.
+	 * @param classList A list containing sets of participant IDs.
+	 * @return A new {@code OlympiadGameClassed} object or {@code null}.
+	 */
 	protected static OlympiadGameClassed createGame(int id, List<Set<Integer>> classList)
 	{
 		if ((classList == null) || classList.isEmpty())
@@ -75,9 +101,10 @@ public class OlympiadGameClassed extends OlympiadGameNormal
 		return null;
 	}
 	
-	/*
-	 * (non-Javadoc)
-	 * @see org.l2jmobius.gameserver.mechanics.olympiad.AbstractOlympiadGame#validateRound3Winner(org.l2jmobius.gameserver.mechanics.olympiad.OlympiadStadium)
+	/**
+	 * Validates the winner for the third round of the olympiad.<br>
+	 * This method checks the {@code OlympiadStadium} to ensure the results are correct.
+	 * @param stadium The {@code OlympiadStadium} object containing the current game state.
 	 */
 	@Override
 	protected void validateRound3Winner(OlympiadStadium stadium)

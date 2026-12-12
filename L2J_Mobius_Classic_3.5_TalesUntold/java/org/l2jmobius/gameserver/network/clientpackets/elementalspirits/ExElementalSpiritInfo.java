@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritInfo;
 
 /**
+ * This packet handles the transmission of extended information regarding {@code ElementalSpirit} entities.<br>
+ * It allows the client to receive detailed data that is not included in standard spirit packets.
  * @author JoeAlisson
  */
 public class ExElementalSpiritInfo extends ClientPacket

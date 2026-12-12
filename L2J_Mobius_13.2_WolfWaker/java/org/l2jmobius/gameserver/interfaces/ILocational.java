@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.Position;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Object world location storage interface.
+ * This interface defines the methods for storing and retrieving an object's world location.<br>
+ * It allows entities to manage their {@code Position} data within the game world.
  * @author xban1x
  */
 public interface ILocational
@@ -56,8 +57,10 @@ public interface ILocational
 	ILocational getLocation();
 	
 	/**
-	 * @param to
-	 * @return the heading to the target specified
+	 * Calculates the heading required to face a specific location.<br>
+	 * This method uses the current coordinates of this object and the target's coordinates.
+	 * @param to The {@code ILocational} destination to calculate the heading toward.
+	 * @return The calculated heading as an {@code int}.
 	 */
 	default int calculateHeadingTo(ILocational to)
 	{
@@ -65,8 +68,10 @@ public interface ILocational
 	}
 	
 	/**
-	 * @param target
-	 * @return {@code true} if this location is in front of the target location based on the game's concept of position.
+	 * Checks if the {@code target} is located in front of this object.<br>
+	 * Returns {@code false} if the {@code target} is {@code null}.
+	 * @param target The location to check against.
+	 * @return {@code true} if the target is in front, otherwise {@code false}.
 	 */
 	default boolean isInFrontOf(ILocational target)
 	{
@@ -79,8 +84,10 @@ public interface ILocational
 	}
 	
 	/**
-	 * @param target
-	 * @return {@code true} if this location is in one of the sides of the target location based on the game's concept of position.
+	 * Checks if this object is positioned to the side of a target.<br>
+	 * It compares the relative position between {@code this} and the {@code target}.
+	 * @param target The location to check against.
+	 * @return {@code true} if the object is on the side, {@code false} otherwise.
 	 */
 	default boolean isOnSideOf(ILocational target)
 	{
@@ -93,8 +100,10 @@ public interface ILocational
 	}
 	
 	/**
-	 * @param target
-	 * @return {@code true} if this location is behind the target location based on the game's concept of position.
+	 * Checks if the {@code target} is located behind this object.<br>
+	 * It compares the relative position of the two objects.
+	 * @param target The {@code ILocational} object to check against.
+	 * @return {@code true} if the target is behind, {@code false} otherwise.
 	 */
 	default boolean isBehind(ILocational target)
 	{

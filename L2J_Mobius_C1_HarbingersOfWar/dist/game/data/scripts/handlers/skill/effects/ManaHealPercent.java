@@ -17,41 +17,62 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Heal Percent effect implementation.
+ * This class handles the logic for a mana healing effect based on a percentage.<br>
+ * It calculates and applies the heal amount to a {@code Creature} based on their current mana.
  * @author UnAfraid
  */
 public class ManaHealPercent extends AbstractEffect
 {
 	private final double _power;
 	
-	public ManaHealPercent(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ManaHealPercent(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MANAHEAL_PERCENT;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method returns {@code true} for this specific effect type.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It calculates and applies a mana heal to the {@code effected} creature.<br>
+	 * The healing amount is based on the {@code _power} value of this effect.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the mana heal.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || effected.isDead() || effected.isDoor())
 		{

@@ -151,7 +151,7 @@
 		<castRange>100</castRange>
 		<coolTime>500</coolTime>
 		<hitTime>120000</hitTime>
-		<mpConsume>10</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="18515" toLevel="3" name="Weakened Defense">
@@ -198,7 +198,7 @@
 		<castRange>100</castRange>
 		<coolTime>500</coolTime>
 		<hitTime>120000</hitTime>
-		<mpConsume>10</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
 	<skill id="18517" toLevel="1" name="Top-grade Love Potion - Party">
@@ -897,7 +897,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalAttackRange">
@@ -1208,7 +1208,8 @@
 		<hitTime>700</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-3</specialLevel>
 		<conditions>

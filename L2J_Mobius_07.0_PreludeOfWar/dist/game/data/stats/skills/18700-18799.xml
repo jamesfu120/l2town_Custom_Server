@@ -1104,6 +1104,7 @@
 	<skill id="18731" toLevel="1" name="Activate Protection Battery">
 		<icon>icon.skill0246</icon>
 		<operateType>A1</operateType>
+		<targetType>TARGET</targetType>
 		<castRange>100</castRange>
 		<hitTime>180000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -1404,20 +1405,10 @@
 				<items>
 					<item chance="100">
 						<item id="17430" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Helmet - Heavy armor -->
-					</item>
-					<item chance="100">
 						<item id="17431" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Breastplate - Heavy armor -->
-					</item>
-					<item chance="100">
 						<item id="17432" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Gaiters - Heavy armor -->
-					</item>
-					<item chance="100">
 						<item id="17433" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Gauntlets - Heavy armor -->
-					</item>
-					<item chance="100">
 						<item id="17434" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Boots - Heavy armor -->
-					</item>
-					<item chance="100">
 						<item id="17435" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Shield -->
 					</item>
 				</items>
@@ -1426,17 +1417,9 @@
 				<items>
 					<item chance="100">
 						<item id="17436" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Leather Helmet - Light armor -->
-					</item>
-					<item chance="100">
 						<item id="17437" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Leather Armor - Light armor -->
-					</item>
-					<item chance="100">
 						<item id="17438" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Leather Leggings - Light armor -->
-					</item>
-					<item chance="100">
 						<item id="17439" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Leather Gloves - Light armor -->
-					</item>
-					<item chance="100">
 						<item id="17440" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Leather Boots - Light armor -->
 					</item>
 				</items>
@@ -1445,20 +1428,10 @@
 				<items>
 					<item chance="100">
 						<item id="17441" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Circlet - Robe -->
-					</item>
-					<item chance="100">
 						<item id="17442" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Tunic - Robe -->
-					</item>
-					<item chance="100">
 						<item id="17443" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Stockings - Robe -->
-					</item>
-					<item chance="100">
 						<item id="17444" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Gloves - Robe -->
-					</item>
-					<item chance="100">
 						<item id="17445" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Shoes - Robe -->
-					</item>
-					<item chance="100">
 						<item id="17446" count="1" minEnchant="8" maxEnchant="8" /> <!-- Eternal Sigil -->
 					</item>
 				</items>

@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Tell Chat Handler.
+ * Handles the logic for private whisper messages between players.<br>
+ * This class processes incoming {@code ChatType} requests to ensure only the intended recipient receives the message.
  * @author durgus
  */
 public class ChatWhisper implements IChatHandler
@@ -41,6 +42,15 @@ public class ChatWhisper implements IChatHandler
 		ChatType.WHISPER
 	};
 	
+	/**
+	 * Handles the logic for sending a whisper message between players.<br>
+	 * This method checks for bans, jail status, and faction restrictions before delivering the text.<br>
+	 * It also manages interactions with fake players and handles silence modes.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is initiating the chat.
+	 * @param target The name of the player intended to receive the message.
+	 * @param text The content of the message to be sent.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -64,11 +74,11 @@ public class ChatWhisper implements IChatHandler
 		
 		if (FakePlayersConfig.FAKE_PLAYERS_ENABLED && (FakePlayerData.getInstance().getProperName(target) != null))
 		{
+			final String name = FakePlayerData.getInstance().getProperName(target);
 			if (FakePlayerData.getInstance().isTalkable(target))
 			{
 				if (FakePlayersConfig.FAKE_PLAYER_CHAT)
 				{
-					final String name = FakePlayerData.getInstance().getProperName(target);
 					activeChar.sendPacket(new CreatureSay(activeChar, type, "->" + name, text));
 					FakePlayerChatManager.getInstance().manageChat(activeChar, name, text);
 				}
@@ -133,6 +143,11 @@ public class ChatWhisper implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types for this handler.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing all valid {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.managers.HandysBlockCheckerManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * Format: chdd d: Arena d: Team
+ * Handles a request from the client to change teams within an ExCube game.<br>
+ * It processes the {@code Arena} and {@code Team} identifiers provided in the packet.
  * @author mrTJO
  */
 public class RequestExCubeGameChangeTeam extends ClientPacket
@@ -64,8 +65,7 @@ public class RequestExCubeGameChangeTeam extends ClientPacket
 			{
 				final int team = HandysBlockCheckerManager.getInstance().getHolder(_arena).getPlayerTeam(player);
 				
-				// client sends two times this packet if click on exit
-				// client did not send this packet on restart
+				// The client sends this packet twice if they click exit, but does not send it on restart.
 				if (team > -1)
 				{
 					HandysBlockCheckerManager.getInstance().removePlayer(player, _arena, team);

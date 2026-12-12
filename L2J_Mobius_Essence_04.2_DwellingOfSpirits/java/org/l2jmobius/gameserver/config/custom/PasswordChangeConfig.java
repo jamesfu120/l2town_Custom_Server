@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom password change related configurations.
+ * This class loads all the custom password change related configurations.<br>
+ * It provides access to settings used by the {@code PasswordChange} system.
  * @author Mobius
  */
 public class PasswordChangeConfig
@@ -34,6 +35,11 @@ public class PasswordChangeConfig
 	// Constants
 	public static boolean ALLOW_CHANGE_PASSWORD;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * It updates the {@code ALLOW_CHANGE_PASSWORD} variable.<br>
+	 * This method reads values using a {@code ConfigReader}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PASSWORD_CHANGE_CONFIG_FILE);

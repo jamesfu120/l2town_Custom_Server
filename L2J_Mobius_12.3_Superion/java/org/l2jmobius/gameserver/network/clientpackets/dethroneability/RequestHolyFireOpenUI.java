@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethroneability.ExHolyFireOpenUI;
 
 /**
+ * This packet is sent by the client to request opening the Holy Fire user interface.<br>
+ * It allows the player to interact with specific dethroneability mechanics.
  * @author CostyKiller
  */
 public class RequestHolyFireOpenUI extends ClientPacket

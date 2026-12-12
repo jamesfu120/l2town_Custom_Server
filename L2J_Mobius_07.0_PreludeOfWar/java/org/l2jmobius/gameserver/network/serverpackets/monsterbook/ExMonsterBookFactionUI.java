@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the UI data for the monster book faction system.<br>
+ * It sends necessary information to the client to display faction-related content.
  * @author Mobius
  */
 public class ExMonsterBookFactionUI extends ServerPacket

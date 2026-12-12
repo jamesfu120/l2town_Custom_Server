@@ -24,6 +24,8 @@ import java.util.logging.Logger;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.data.holders.ArmorSet;
+import org.l2jmobius.gameserver.data.xml.ArmorSetData;
 import org.l2jmobius.gameserver.data.xml.EnchantItemData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
@@ -31,9 +33,11 @@ import org.l2jmobius.gameserver.entity.item.enchant.EnchantResultType;
 import org.l2jmobius.gameserver.entity.item.enchant.EnchantScroll;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
@@ -41,6 +45,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to enchant an item.<br>
+ * This packet triggers the enchantment process for a specific {@code Item} instance.<br>
+ * It validates the requirements and processes the result based on the provided scroll or support items.
  * @author Mobius
  */
 public class RequestEnchantItem extends ClientPacket
@@ -222,6 +229,25 @@ public class RequestEnchantItem extends ClientPacket
 						{
 							// Add skills bestowed from +4 armor.
 							player.addSkill(enchant4Skill, false);
+							player.sendSkillList();
+						}
+					}
+					
+					if (item.isArmor() && (item.getEnchantLevel() == 6) && item.isEquipped())
+					{
+						// Completing a worn +6 set gives the set enchant skill at once.
+						final Item chestItem = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_CHEST);
+						final ArmorSet armorSet = chestItem == null ? null : ArmorSetData.getInstance().getSet(chestItem.getId());
+						if ((armorSet != null) && armorSet.isEnchanted6(player))
+						{
+							for (SkillHolder holder : armorSet.getEnchant6skillId())
+							{
+								if (holder.getSkill() != null)
+								{
+									player.addSkill(holder.getSkill(), false);
+								}
+							}
+							
 							player.sendSkillList();
 						}
 					}

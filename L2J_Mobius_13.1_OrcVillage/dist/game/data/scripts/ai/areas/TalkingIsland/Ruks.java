@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Ruks AI.
+ * This class defines the artificial intelligence behavior for the {@code Ruks} NPC.<br>
+ * It handles the specific logic and actions performed by this entity within the Talking Island area.
  * @author St3eT
  */
 public class Ruks extends Script
@@ -31,29 +32,48 @@ public class Ruks extends Script
 	// NPC
 	private static final int RUKS = 33207;
 	
+	/**
+	 * Private constructor for the {@code Ruks} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Ruks()
 	{
 		addSpawnId(RUKS);
 	}
 	
+	/**
+	 * Handles specific timer events triggered by the {@code Ruks} script.<br>
+	 * It processes logic for NPC interactions and quest timers.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SHOUT"))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, getRandomBoolean() ? NpcStringId.THE_SEVEN_SIGNS_ENDED : NpcStringId.WE_NEED_TO_FIND_HER_WEAKNESS);
-			startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Ruks} class.<br>
+	 * It initializes a new instance of the {@code Ruks} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Ruks();

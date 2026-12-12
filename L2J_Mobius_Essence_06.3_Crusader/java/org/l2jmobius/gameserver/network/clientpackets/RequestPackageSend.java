@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
+ * This class handles the request to send a package from one player to another.<br>
+ * It validates the action and processes the transfer of items between {@code ItemContainer} objects.
  * @author -Wooden-, UnAfraid, mrTJO
  */
 public class RequestPackageSend extends ClientPacket

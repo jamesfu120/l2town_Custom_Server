@@ -26,23 +26,31 @@ import java.util.Map;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.item.enchant.attribute.AttributeHolder;
 import org.l2jmobius.gameserver.entity.item.enums.WorldExchangeItemStatusType;
 import org.l2jmobius.gameserver.entity.item.holders.WorldExchangeHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.WorldExchangeManager;
 import org.l2jmobius.gameserver.mechanics.ensoul.EnsoulOption;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of items that have been settled in the {@code WorldExchange}.<br>
+ * It contains the final details for each item processed during the exchange transaction.
  * @author Index, Mobius
  */
 public class WorldExchangeSettleList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code WorldExchangeSettleList} packet for a specific player.<br>
+	 * This packet is used to send settlement information to the client.
+	 * @param player The {@code Player} who will receive this packet.
+	 */
 	public WorldExchangeSettleList(Player player)
 	{
 		_player = player;
@@ -62,20 +70,23 @@ public class WorldExchangeSettleList extends ServerPacket
 			return;
 		}
 		
-		buffer.writeInt(holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED).size());
-		for (WorldExchangeHolder holder : holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED))
+		final List<WorldExchangeHolder> registeredHolders = holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED);
+		buffer.writeInt(registeredHolders.size());
+		for (WorldExchangeHolder holder : registeredHolders)
 		{
 			getItemInfo(buffer, holder);
 		}
 		
-		buffer.writeInt(holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD).size());
-		for (WorldExchangeHolder holder : holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD))
+		final List<WorldExchangeHolder> soldHolders = holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD);
+		buffer.writeInt(soldHolders.size());
+		for (WorldExchangeHolder holder : soldHolders)
 		{
 			getItemInfo(buffer, holder);
 		}
 		
-		buffer.writeInt(holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_OUT_TIME).size());
-		for (WorldExchangeHolder holder : holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_OUT_TIME))
+		final List<WorldExchangeHolder> outTimeHolders = holders.get(WorldExchangeItemStatusType.WORLD_EXCHANGE_OUT_TIME);
+		buffer.writeInt(outTimeHolders.size());
+		for (WorldExchangeHolder holder : outTimeHolders)
 		{
 			getItemInfo(buffer, holder);
 		}
@@ -83,6 +94,13 @@ public class WorldExchangeSettleList extends ServerPacket
 		buffer.writeInt(0); // 493
 	}
 	
+	/**
+	 * Writes the details of a specific item to the provided buffer.<br>
+	 * This method extracts data from the {@code WorldExchangeHolder} and populates it into the {@code WriteBuffer}.<br>
+	 * It includes information such as IDs, counts, enchantments, attributes, and soul options.
+	 * @param buffer The {@code WriteBuffer} used to store the serialized item data.
+	 * @param holder The {@code WorldExchangeHolder} containing the source item and exchange details.
+	 */
 	private void getItemInfo(WriteBuffer buffer, WorldExchangeHolder holder)
 	{
 		buffer.writeLong(holder.getWorldExchangeId());
@@ -94,7 +112,7 @@ public class WorldExchangeSettleList extends ServerPacket
 		buffer.writeLong(item.getCount());
 		buffer.writeInt(item.getEnchantLevel() < 1 ? 0 : item.getEnchantLevel());
 		
-		final VariationInstance augment = item.getAugmentation();
+		final AugmentationInstance augment = item.getAugmentation();
 		if (augment != null)
 		{
 			buffer.writeInt(augment.getOption1Id());
@@ -109,8 +127,9 @@ public class WorldExchangeSettleList extends ServerPacket
 		}
 		
 		buffer.writeInt(-1); // IntensiveItemClassID
-		buffer.writeShort(item.getAttackAttribute() != null ? item.getAttackAttribute().getType().getClientId() : 0);
-		buffer.writeShort(item.getAttackAttribute() != null ? item.getAttackAttribute().getValue() : 0);
+		final AttributeHolder attr = item.getAttackAttribute();
+		buffer.writeShort(attr != null ? attr.getType().getClientId() : 0);
+		buffer.writeShort(attr != null ? attr.getValue() : 0);
 		buffer.writeShort(item.getDefenceAttribute(AttributeType.FIRE));
 		buffer.writeShort(item.getDefenceAttribute(AttributeType.WATER));
 		buffer.writeShort(item.getDefenceAttribute(AttributeType.WIND));

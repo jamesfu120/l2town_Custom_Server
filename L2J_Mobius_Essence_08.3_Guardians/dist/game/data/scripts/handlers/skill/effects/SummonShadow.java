@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for summoning a {@code Shadow} entity.<br>
+ * This effect is triggered when a skill creates a shadow companion.
  * @author Liamxroy
  */
 public class SummonShadow extends AbstractEffect
@@ -42,24 +44,48 @@ public class SummonShadow extends AbstractEffect
 	private final int _despawnDelay;
 	private final int _npcId;
 	
+	/**
+	 * Creates a new shadow summon effect.<br>
+	 * This constructor initializes the required NPC data from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values like {@code npcId} and {@code despawnDelay}.
+	 */
 	public SummonShadow(StatSet params)
 	{
 		_despawnDelay = params.getInt("despawnDelay", 10000);
 		_npcId = params.getInt("npcId", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this action.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_NPC;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of summoning a shadow.<br>
+	 * This method checks if the player is eligible to summon and spawns the shadow at their location.<br>
+	 * It also removes any existing shadows of the same type before spawning a new one.
+	 * @param effector The {@code Creature} who casts the skill.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00158_SeedOfEvil;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * Seed of Evil (158)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00158_SeedOfEvil extends Quest
 {
@@ -58,13 +62,51 @@ public class Q00158_SeedOfEvil extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30031-03.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("quilt_q0309_04.htm"))
 		{
 			qs.startQuest();
 			return event;
 		}
 		
 		return null;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "quilt_q0309_03.htm" : "quilt_q0309_02.html";
+				break;
+			}
+			case State.STARTED:
+			{
+				if (qs.isCond(1))
+				{
+					htmltext = "quilt_q0309_05.html";
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, CLAY_TABLET))
+				{
+					giveItems(player, ENCHANT_ARMOR_D, 1);
+					addExpAndSp(player, 17818, 927);
+					giveAdena(player, 1495, true);
+					qs.exitQuest(false, true);
+					htmltext = "quilt_q0309_06.html";
+				}
+				break;
+			}
+			case State.COMPLETED:
+			{
+				htmltext = getAlreadyCompletedMsg(player);
+				break;
+			}
+		}
+		
+		return htmltext;
 	}
 	
 	@Override
@@ -81,50 +123,12 @@ public class Q00158_SeedOfEvil extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && !hasQuestItems(killer, CLAY_TABLET))
+		if ((qs != null) && qs.isStarted() && !hasQuestItems(killer, CLAY_TABLET))
 		{
 			giveItems(killer, CLAY_TABLET, 1);
 			qs.setCond(2, true);
 		}
 		
 		npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.THE_POWER_OF_LORD_BELETH_RULES_THE_WHOLE_WORLD));
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30031-02.htm" : "30031-01.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1))
-				{
-					htmltext = "30031-04.html";
-				}
-				else if (qs.isCond(2) && hasQuestItems(player, CLAY_TABLET))
-				{
-					giveItems(player, ENCHANT_ARMOR_D, 1);
-					addExpAndSp(player, 17818, 927);
-					giveAdena(player, 1495, true);
-					qs.exitQuest(false, true);
-					htmltext = "30031-05.html";
-				}
-				break;
-			}
-			case State.COMPLETED:
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

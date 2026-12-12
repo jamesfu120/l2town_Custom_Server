@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a percentage-based defense bonus for dragon weapons.<br>
+ * This effect modifies the character's stats based on specific weapon properties.
  * @author Mobius
  */
 public class DragonWeaponDefence extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code DragonWeaponDefence} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public DragonWeaponDefence(StatSet params)
 	{
 		super(params, Stat.DRAGON_WEAPON_DEFENCE);

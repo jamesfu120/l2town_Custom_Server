@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} provides an answer to a dialogue.<br>
+ * It holds the necessary data for processing player interactions with NPCs or other entities.
  * @author UnAfraid
  */
 public class OnPlayerDlgAnswer implements IBaseEvent
@@ -30,6 +32,14 @@ public class OnPlayerDlgAnswer implements IBaseEvent
 	private final int _answer;
 	private final int _requesterId;
 	
+	/**
+	 * Creates a new {@code OnPlayerDlgAnswer} event.<br>
+	 * This method initializes the data for a player's dialogue response.
+	 * @param player The {@code Player} who provided the answer.
+	 * @param messageId The unique identifier of the dialogue message.
+	 * @param answer The specific choice selected by the player.
+	 * @param requesterId The ID of the entity that requested the dialogue.
+	 */
 	public OnPlayerDlgAnswer(Player player, int messageId, int answer, int requesterId)
 	{
 		_player = player;
@@ -38,26 +48,51 @@ public class OnPlayerDlgAnswer implements IBaseEvent
 		_requesterId = requesterId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the dialog answer.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the message.<br>
+	 * This ID corresponds to the specific dialogue being answered.
+	 * @return The {@code int} value of the message ID.
+	 */
 	public int getMessageId()
 	{
 		return _messageId;
 	}
 	
+	/**
+	 * Retrieves the answer provided by the player.<br>
+	 * This value corresponds to the specific choice made in a dialogue.
+	 * @return The {@code int} value of the selected answer.
+	 */
 	public int getAnswer()
 	{
 		return _answer;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the player who requested this action.<br>
+	 * This ID is used to identify the original sender of the dialogue request.
+	 * @return The {@code int} ID of the requester.
+	 */
 	public int getRequesterId()
 	{
 		return _requesterId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

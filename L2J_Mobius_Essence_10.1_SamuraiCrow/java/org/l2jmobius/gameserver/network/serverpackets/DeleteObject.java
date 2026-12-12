@@ -26,20 +26,35 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client to remove a specific {@code WorldObject} from its local view.<br>
+ * It is used by the server to synchronize object deletions across all connected clients.
  * @author Mobius
  */
 public class DeleteObject extends ServerPacket
 {
 	private final int _objectId;
+	private final boolean _disappear;
 	
+	/**
+	 * Creates a new {@code DeleteObject} packet for a specific object.<br>
+	 * This method extracts the ID and monster status from the provided {@code WorldObject}.
+	 * @param obj The {@code WorldObject} to be removed from the game world.
+	 */
 	public DeleteObject(WorldObject obj)
 	{
 		_objectId = obj.getObjectId();
+		_disappear = obj.isMonster() && !obj.isFakePlayer();
 	}
 	
+	/**
+	 * This packet removes an object from the game world.<br>
+	 * It sets the disappearance flag to {@code true}.
+	 * @param objectId The unique identifier of the object to delete.
+	 */
 	public DeleteObject(int objectId)
 	{
 		_objectId = objectId;
+		_disappear = true;
 	}
 	
 	@Override
@@ -47,6 +62,6 @@ public class DeleteObject extends ServerPacket
 	{
 		ServerPackets.DELETE_OBJECT.writeId(this, buffer);
 		buffer.writeInt(_objectId);
-		buffer.writeByte(1); // C2 - If the object is mounted, with 0 it will be dismounted, with 1 it will disappear.
+		buffer.writeByte(_disappear); // C2 - If the object is mounted, with 0 it will be dismounted, with 1 it will disappear.
 	}
 }

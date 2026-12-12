@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47201" name="Flower Bud Sample" type="EtcItem">
 		<!-- A sample of Flower Bud. The Mother Tree Guardians need this sample. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47202" name="Material for Giants Deterioration Protection Potion" type="EtcItem">
 		<!-- A material necessary for the production of the Giants Deterioration Protection Potion. -->
@@ -27,6 +29,7 @@
 		<set name="price" val="200000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47203" name="Material for Giants Lightning Protection Potion" type="EtcItem">
 		<!-- A material necessary for the production of the Giants Lightning Protection Potion. -->
@@ -35,6 +38,7 @@
 		<set name="price" val="200000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47204" name="Particle Dissolver Component" type="EtcItem">
 		<!-- A component necessary in putting together the Particle Dissolver. -->
@@ -42,6 +46,7 @@
 		<set name="price" val="200000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47205" name="Academy's STR Dye (STR +1)" type="EtcItem">
 		<!-- Academy's STR Dye. Take 1 unit to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes. -->
@@ -121,6 +126,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47213" name="Histie's Reward Box" type="EtcItem">
 		<!-- A reward received after helping Histie to defeat the Giants at Superion. Double-click to use. -->
@@ -133,6 +139,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18617" level="1" /> <!-- Histie's Gift -->
 		</skills>
@@ -245,6 +252,7 @@
 		<set name="price" val="278000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47220" name="Red Pirate Garment" type="Armor">
 		<set name="icon" val="icon.pirate_red_change" />
@@ -424,6 +432,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="1" /> <!-- Scroll of Escape: Blackbird Campsite -->
 		</skills>
@@ -438,6 +447,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="2" /> <!-- Scroll of Escape: Enchanted Valley -->
 		</skills>
@@ -452,6 +462,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="3" /> <!-- Scroll of Escape: Giant's Cave -->
 		</skills>
@@ -466,6 +477,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="4" /> <!-- Scroll of Escape: Hellbound -->
 		</skills>
@@ -480,6 +492,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="5" /> <!-- Scroll of Escape: Blazing Swamp -->
 		</skills>
@@ -494,6 +507,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="6" /> <!-- Scroll of Escape: Raider's Crossroads -->
 		</skills>
@@ -508,6 +522,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="7" /> <!-- Scroll of Escape: Land of Chaos -->
 		</skills>
@@ -522,6 +537,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="8" /> <!-- Scroll of Escape: Gainak -->
 		</skills>
@@ -536,6 +552,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="9" /> <!-- Scroll of Escape: Cemetery -->
 		</skills>
@@ -550,6 +567,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18618" level="10" /> <!-- Scroll of Escape: Pagan Temple -->
 		</skills>
@@ -657,6 +675,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16757" level="2" /> <!-- Giants' Stone -->
 		</skills>
@@ -669,6 +688,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16757" level="4" /> <!-- Giants' Powerstone -->
 		</skills>
@@ -682,6 +702,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47252" name="Supply Box - Kingdom's Royal Guard" type="EtcItem">
 		<!-- Receive a Supply Box - Kingdom's Royal Guard as a reward. Complete a quest with high level to increase your chances of obtaining an Advanced Supply Box. -->
@@ -692,6 +713,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47253" name="Supply Box - Mother Tree Guardians" type="EtcItem">
 		<!-- Receive a Supply Box - Mother Tree Guardians as a reward. Complete a quest with high level to increase your chances of obtaining an Advanced Supply Box. -->
@@ -702,6 +724,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47254" name="Supply Box - Unworldly Visitors" type="EtcItem">
 		<!-- Receive a Supply Box - Unworldly Visitors as a reward. Complete a quest with high level to increase your chances of obtaining an Advanced Supply Box. -->
@@ -712,6 +735,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47255" name="Supply Box - Giant Trackers" type="EtcItem">
 		<!-- Receive a Supply Box - Giant Trackers as a reward. Complete a quest with high level to increase your chances of obtaining an Advanced Supply Box. -->
@@ -722,6 +746,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47256" name="Demon Crystal" type="EtcItem">
 		<!-- Required for crafting and upgrading Blackbird Clan's Talisman. -->
@@ -731,6 +756,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47257" name="Life Crystal" type="EtcItem">
 		<!-- Required for crafting and upgrading Mother Tree Guardians' Talisman. -->
@@ -740,6 +766,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47258" name="Blood Crystal" type="EtcItem">
 		<!-- Required for crafting and upgrading Kingdom's Royal Guards' Talisman. -->
@@ -749,6 +776,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47259" name="Wind Crystal" type="EtcItem">
 		<!-- Required for crafting and upgrading Unworldly Visitors' Talisman. -->
@@ -758,6 +786,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47260" name="Giant's Crystal" type="EtcItem">
 		<!-- Required for crafting and upgrading Giant Trackers' Talisman. -->
@@ -767,6 +796,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47261" name="Blackbird Clan Talisman Lv. 1" type="Armor">
 		<!-- A talisman that can be equipped only by those who have gained acceptance from the Blackbird Clan. Damage from demons -1%. -->

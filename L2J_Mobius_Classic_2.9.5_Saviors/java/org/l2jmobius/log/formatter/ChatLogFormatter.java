@@ -28,15 +28,24 @@ import java.util.logging.LogRecord;
 
 import org.l2jmobius.commons.util.StringUtil;
 
+/**
+ * Formats chat messages for log files.
+ */
 public class ChatLogFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd MMM H:mm:ss");
 	
+	/**
+	 * Formats a chat log record, prefixing a timestamp and appending parameters before the message.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{
 		final Object[] params = record.getParameters();
-		final StringBuilder output = new StringBuilder(30 + record.getMessage().length() + (params != null ? 10 * params.length : 0));
+		final String message = record.getMessage();
+		final StringBuilder output = new StringBuilder(30 + message.length() + (params != null ? 10 * params.length : 0));
 		StringUtil.append(output, "[", _dateFormat.format(Instant.ofEpochMilli(record.getMillis()).atZone(ZoneId.systemDefault())), "] ");
 		
 		if (params != null)
@@ -47,7 +56,7 @@ public class ChatLogFormatter extends Formatter
 			}
 		}
 		
-		StringUtil.append(output, record.getMessage(), System.lineSeparator());
+		StringUtil.append(output, message, System.lineSeparator());
 		
 		return output.toString();
 	}

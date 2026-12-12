@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client that a magic skill has been canceled.<br>
+ * It is used to synchronize the UI and animation states when a spell is interrupted.
+ */
 public class MagicSkillCanceled extends ServerPacket
 {
 	private final int _objectId;
 	
+	/**
+	 * This constructor initializes a new {@code MagicSkillCanceled} packet.<br>
+	 * It sets the unique identifier for the affected object.
+	 * @param objectId The unique ID of the object whose skill was canceled.
+	 */
 	public MagicSkillCanceled(int objectId)
 	{
 		_objectId = objectId;

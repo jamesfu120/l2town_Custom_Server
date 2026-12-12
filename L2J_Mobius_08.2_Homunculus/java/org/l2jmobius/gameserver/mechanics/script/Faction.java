@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.mechanics.script;
 
 /**
+ * Factions available within the game world, each with per-level point thresholds.
  * @author Mobius
  */
 public enum Faction
@@ -37,22 +38,40 @@ public enum Faction
 	private int _id;
 	private int[] _points;
 	
+	/**
+	 * Creates a faction with its id and per-level point thresholds.
+	 * @param id The faction id.
+	 * @param points The point requirement for each successive level.
+	 */
 	private Faction(int id, int... points)
 	{
 		_id = id;
 		_points = points;
 	}
 	
+	/**
+	 * Retrieves the faction id.
+	 * @return The id as an {@code int}.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the number of defined levels.
+	 * @return The level count as an {@code int}.
+	 */
 	public int getLevelCount()
 	{
 		return _points.length;
 	}
 	
+	/**
+	 * Retrieves the point requirement for the given level, clamping out-of-range values.
+	 * @param level The level index.
+	 * @return {@code 0} if negative, the highest threshold if it exceeds the maximum, otherwise the points for that level.
+	 */
 	public int getPointsOfLevel(int level)
 	{
 		if (level < 0)

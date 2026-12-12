@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the {@code ExBrGamePoint} data sent from the server to the client.<br>
+ * It is used to synchronize game point information for specific game mechanics.
  * @author Mobius
  */
 public class ExBrGamePoint extends ServerPacket
@@ -34,6 +36,12 @@ public class ExBrGamePoint extends ServerPacket
 	private final int _playerObj;
 	private long _points;
 	
+	/**
+	 * Creates a new {@code ExBrGamePoint} packet for a specific player.<br>
+	 * This constructor initializes the point value based on the server configuration.<br>
+	 * It checks if the points should come from the player's balance or an inventory item.
+	 * @param player The {@code Player} object used to retrieve the point data.
+	 */
 	public ExBrGamePoint(Player player)
 	{
 		_playerObj = player.getObjectId();

@@ -7,7 +7,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17780.38" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="2028.42347637464" magical="1385.15027788047" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="480.656" magical="351.72320128" />
+			<defence physical="480.656" magical="351.72320128" evasion="-14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="120" />
@@ -50,7 +50,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="53341.77" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="2028.42347637464" magical="1385.15027788047" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="480.656" magical="351.72320128" />
+			<defence physical="480.656" magical="351.72320128" evasion="-14" />
 			<speed>
 				<walk ground="39" />
 				<run ground="120" />
@@ -103,7 +103,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35561.39" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="2212.82561059052" magical="1511.07303041506" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="-14" />
 			<speed>
 				<walk ground="26" />
 				<run ground="120" />
@@ -150,7 +150,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="18107.6" hpRegen="7.5" mp="1789.914" mpRegen="2.7" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="416.64968576" magical="304.88616576" />
+			<defence physical="416.64968576" magical="304.88616576" evasion="-14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="80" />
@@ -193,7 +193,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17780.38" hpRegen="8.5" mp="2227.484" mpRegen="3" />
 			<attack physical="1844.02134215877" magical="1259.22752534588" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="436.96" magical="319.7483648" />
+			<defence physical="436.96" magical="319.7483648" evasion="-14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="80" />
@@ -239,7 +239,7 @@
 		</parameters>
 		<race>DRAGON</race>
 		<sex>MALE</sex>
-		<equipment rhand="94661" /> <!-- Dragontroop Soldier Sword -->
+		<equipment rhand="94661" lhand="94662" /> <!-- For monsters_Dragontroop Soldier Sword / For monsters_Dragontroop Soldier Shield -->
 		<acquire exp="1083" sp="9" attributeExp="1173" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="17725.32" hpRegen="17" mp="2614.5" mpRegen="6" />
@@ -266,7 +266,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="22" />
 			<height normal="42" />
@@ -323,7 +323,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="25" />
 			<height normal="46.5" />
@@ -387,7 +387,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="30" />
 			<height normal="55" />
@@ -436,7 +436,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="19.6" />
 			<height normal="36.2" />
@@ -496,7 +496,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="25" />
 			<height normal="34.5" />
@@ -549,7 +549,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="29" />
 			<height normal="49.9" />
@@ -610,7 +610,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="19.2" />
 			<height normal="27.4" />
@@ -659,7 +659,7 @@
 			<skill id="5620" level="3" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
 		<status attackable="true" />
-		<ai isAggressive="true" aggroRange="350" />
+		<ai isAggressive="true" aggroRange="300" />
 		<collision>
 			<radius normal="28" />
 			<height normal="53.5" />

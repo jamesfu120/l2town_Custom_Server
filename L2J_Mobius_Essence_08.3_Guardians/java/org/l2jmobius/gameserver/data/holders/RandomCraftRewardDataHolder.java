@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class holds the data for rewards obtained from random crafting.<br>
+ * It serves as a container to store and manage reward information within the {@code RandomCraftRewardDataHolder} object.
  * @author Mode
  */
 public class RandomCraftRewardDataHolder
@@ -30,6 +32,14 @@ public class RandomCraftRewardDataHolder
 	private final double _chance;
 	private final boolean _announce;
 	
+	/**
+	 * Creates a new {@code RandomCraftRewardDataHolder} object.<br>
+	 * This constructor initializes the reward data for a random crafting event.
+	 * @param itemId The unique identifier for the item to be rewarded.
+	 * @param count The amount of the item to give to the player.
+	 * @param chance The probability of this specific reward being selected.
+	 * @param announce Whether to broadcast the reward to other players.
+	 */
 	public RandomCraftRewardDataHolder(int itemId, long count, double chance, boolean announce)
 	{
 		_itemId = itemId;
@@ -38,21 +48,42 @@ public class RandomCraftRewardDataHolder
 		_announce = announce;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value corresponds to the {@code itemId} field.
+	 * @return The integer ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the total quantity of the item.<br>
+	 * This value represents how many items are awarded.
+	 * @return The number of items as a {@code long}.
+	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the probability of this reward being granted.<br>
+	 * The value represents a percentage chance.
+	 * @return The {@code double} value representing the chance.
+	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Checks if the reward should be announced to other players.<br>
+	 * Returns {@code true} if an announcement is enabled.<br>
+	 * Returns {@code false} if no announcement should occur.
+	 * @return The announcement status as a {@code boolean}.
+	 */
 	public boolean isAnnounce()
 	{
 		return _announce;

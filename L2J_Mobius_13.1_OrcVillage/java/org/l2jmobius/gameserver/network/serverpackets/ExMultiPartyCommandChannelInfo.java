@@ -25,12 +25,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about the multi-party command channel.<br>
+ * It is used to synchronize data regarding {@code Party} members within a specific {@code CommandChannel}.
  * @author chris_00
  */
 public class ExMultiPartyCommandChannelInfo extends ServerPacket
 {
 	private final CommandChannel _channel;
 	
+	/**
+	 * Creates a new {@code ExMultiPartyCommandChannelInfo} object.<br>
+	 * This constructor initializes the packet with a specific {@code CommandChannel}.<br>
+	 * The provided {@code channel} parameter must not be {@code null}.
+	 * @param channel The {@code CommandChannel} to associate with this packet.
+	 */
 	public ExMultiPartyCommandChannelInfo(CommandChannel channel)
 	{
 		Objects.requireNonNull(channel);

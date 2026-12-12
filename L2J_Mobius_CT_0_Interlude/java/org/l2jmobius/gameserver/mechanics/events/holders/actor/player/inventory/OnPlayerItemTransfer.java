@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} moves an {@code Item} between containers.<br>
+ * It provides the necessary data for handling inventory transfers within the game mechanics.
  * @author UnAfraid
  */
 public class OnPlayerItemTransfer implements IBaseEvent
@@ -31,6 +33,13 @@ public class OnPlayerItemTransfer implements IBaseEvent
 	private final Item _item;
 	private final ItemContainer _container;
 	
+	/**
+	 * Creates a new {@code OnPlayerItemTransfer} event.<br>
+	 * This constructor initializes the event with the involved entities.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param item The {@code Item} being moved.
+	 * @param container The {@code ItemContainer} where the item is being placed.
+	 */
 	public OnPlayerItemTransfer(Player player, Item item, ItemContainer container)
 	{
 		_player = player;
@@ -38,21 +47,40 @@ public class OnPlayerItemTransfer implements IBaseEvent
 		_container = container;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who performed the item transfer.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this transfer event.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemContainer} associated with this event.<br>
+	 * This is the container where the item was moved to or from.
+	 * @return the {@code ItemContainer} object.
+	 */
 	public ItemContainer getContainer()
 	{
 		return _container;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the transfer.
+	 * @return The {@code EventType} for player item transfers.
+	 */
 	@Override
 	public EventType getType()
 	{

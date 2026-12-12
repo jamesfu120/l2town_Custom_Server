@@ -27,16 +27,35 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
+ * This class handles skill targets for a player's pet.<br>
+ * It identifies the specific pet owned by a {@code Creature} when a skill is cast.
  * @author Mobius
  */
 public class OwnerPet implements ITargetTypeHandler
 {
+	/**
+	 * Returns the specific target type for this handler.<br>
+	 * This method identifies which {@code TargetType} is associated with the owner's pet.
+	 * @return The {@code TargetType} enum value.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.OWNER_PET;
 	}
 	
+	/**
+	 * Retrieves the target object for a specific skill action.<br>
+	 * This method identifies which {@code WorldObject} should be affected.<br>
+	 * It returns the player performing the action as the target.
+	 * @param creature The {@code Creature} who is initiating the action.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to bypass normal usage requirements.
+	 * @param dontMove Whether to prevent the character from moving during the action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return The {@code WorldObject} representing the target.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

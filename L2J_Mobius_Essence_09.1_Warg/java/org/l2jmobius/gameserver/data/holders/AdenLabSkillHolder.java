@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class acts as a data holder for skills specific to the Aden Lab.<br>
+ * It stores and manages skill-related information used within this specific game zone.
  * @author SaltyMike
  */
 public class AdenLabSkillHolder
@@ -28,31 +30,61 @@ public class AdenLabSkillHolder
 	private int _id;
 	private int _lvl;
 	
+	/**
+	 * Creates a new instance of {@code AdenLabSkillHolder}.<br>
+	 * This constructor initializes the object with default values.
+	 */
 	public AdenLabSkillHolder()
 	{
 	}
 	
+	/**
+	 * Creates a new {@code AdenLabSkillHolder} instance.<br>
+	 * This constructor initializes the skill ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The current level of the skill.
+	 */
 	public AdenLabSkillHolder(int id, int lvl)
 	{
 		_id = id;
 		_lvl = lvl;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this skill.<br>
+	 * This value is stored in the {@code _id} field.
+	 * @return The integer ID of the skill.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the current level of the skill.<br>
+	 * This value is stored in the {@code _lvl} field.
+	 * @return The integer level of the skill.
+	 */
 	public int getLvl()
 	{
 		return _lvl;
 	}
 	
+	/**
+	 * Sets the unique identifier for this {@code AdenLabSkillHolder}.<br>
+	 * This value is used to identify a specific skill.
+	 * @param id The new integer ID to assign.
+	 */
 	public void setId(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Sets the level of the skill.<br>
+	 * This updates the {@code _lvl} field with a new value.
+	 * @param lvl The new level to assign to the skill.
+	 */
 	public void setLvl(int lvl)
 	{
 		_lvl = lvl;

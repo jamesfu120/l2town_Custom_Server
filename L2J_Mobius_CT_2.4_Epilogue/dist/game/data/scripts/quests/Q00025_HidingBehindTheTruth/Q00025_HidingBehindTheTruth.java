@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00025_HidingBehindTheTruth;
 
@@ -26,6 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
@@ -33,7 +38,7 @@ import quests.Q00024_InhabitantsOfTheForestOfTheDead.Q00024_InhabitantsOfTheFore
 
 /**
  * Hiding Behind the Truth (25)
- * @author Joxit
+ * @author Joxit, Mobius
  */
 public class Q00025_HidingBehindTheTruth extends Quest
 {
@@ -85,6 +90,11 @@ public class Q00025_HidingBehindTheTruth extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
 		String htmltext = getNoQuestMsg(player);
 		switch (event)
 		{
@@ -255,16 +265,17 @@ public class Q00025_HidingBehindTheTruth extends Quest
 				}
 				break;
 			}
-			case "31533-04.html":
+			case "31533-05.html":
 			{
-				if (qs.getMemoStateEx(npc.getId()) != 0)
+				final int npcId = npc.getId();
+				if (qs.getMemoStateEx(npcId) != 0)
 				{
 					htmltext = "31533-03.html";
 				}
 				else if (getRandom(60) > qs.getMemoStateEx(1))
 				{
 					qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 20);
-					qs.setMemoStateEx(npc.getId(), 1);
+					qs.setMemoStateEx(npcId, 1);
 					htmltext = "31533-03.html";
 				}
 				else
@@ -275,42 +286,44 @@ public class Q00025_HidingBehindTheTruth extends Quest
 				}
 				break;
 			}
-			case "31533-05.html":
+			case "31533-07.html":
 			{
 				if (qs.isMemoState(8))
 				{
 					if (!hasQuestItems(player, TOTEM_DOLL3))
 					{
-						final int brokenDeskOwner = npc.getVariables().getInt("Q00025", 0);
+						final NpcVariables deskVariables = npc.getVariables();
+						final int objectId = player.getObjectId();
+						final int brokenDeskOwner = deskVariables.getInt("Q00025", 0);
 						if (brokenDeskOwner == 0)
 						{
-							npc.getVariables().set("Q00025", player.getObjectId());
+							deskVariables.set("Q00025", objectId);
 							final Npc triyol = addSpawn(TRIOL_PAWN, TRIOL_PAWN_LOC.get(npc.getId()), true, 0);
 							triyol.getVariables().set("Q00025", npc);
-							triyol.setScriptValue(player.getObjectId());
-							startQuestTimer("SAY_TRIYOL", 500, triyol, player);
-							startQuestTimer("DESPAWN_TRIYOL", 120000, triyol, player);
+							triyol.setScriptValue(objectId);
+							startScriptTimer("SAY_TRIYOL", 500, triyol, player);
+							startScriptTimer("DESPAWN_TRIYOL", 120000, triyol, player);
 							triyol.getAI().setIntentionAttack(player);
 							htmltext = event;
 							qs.setCond(7);
 						}
-						else if (brokenDeskOwner == player.getObjectId())
+						else if (brokenDeskOwner == objectId)
 						{
-							htmltext = "31533-06.html";
+							htmltext = "31533-08.html";
 						}
 						else
 						{
-							htmltext = "31533-07.html";
+							htmltext = "31533-09.html";
 						}
 					}
 					else
 					{
-						htmltext = "31533-08.html";
+						htmltext = "31533-10.html";
 					}
 				}
 				break;
 			}
-			case "31533-09.html":
+			case "31533-11.html":
 			{
 				if (qs.isMemoState(8) && hasQuestItems(player, TOTEM_DOLL3, GEMSTONE_KEY))
 				{
@@ -320,22 +333,6 @@ public class Q00025_HidingBehindTheTruth extends Quest
 					qs.setCond(9);
 					htmltext = event;
 				}
-				break;
-			}
-			case "SAY_TRIYOL":
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.GENERAL, npc.getId(), "That box was sealed by my master, " + player.getName() + "! Don't touch it!"));
-				break;
-			}
-			case "DESPAWN_TRIYOL":
-			{
-				final Npc brokenDesk = npc.getVariables().getObject("Q00025", Npc.class);
-				if (brokenDesk != null)
-				{
-					brokenDesk.getVariables().set("Q00025", 0);
-				}
-				
-				npc.deleteMe();
 				break;
 			}
 			case "31532-02.html":
@@ -414,16 +411,10 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			{
 				if (qs.isMemoState(11))
 				{
-					final Npc box = addSpawn(COFFIN, COFFIN_LOC, true, 0);
-					startQuestTimer("DESPAWN_BOX", 20000, box, player);
+					startScriptTimer("DESPAWN_BOX", 20000, addSpawn(COFFIN, COFFIN_LOC, true, 0), player);
 					qs.setCond(12, true);
 					htmltext = event;
 				}
-				break;
-			}
-			case "DESPAWN_BOX":
-			{
-				npc.deleteMe();
 				break;
 			}
 		}
@@ -432,17 +423,17 @@ public class Q00025_HidingBehindTheTruth extends Quest
 	}
 	
 	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		if (npc.getCurrentHp() <= (0.30 * npc.getMaxHp()))
+		switch (event)
 		{
-			final QuestState qs = getQuestState(attacker, false);
-			if (qs.isMemoState(8) && !hasQuestItems(attacker, TOTEM_DOLL3) && (attacker.getObjectId() == npc.getScriptValue()))
+			case "SAY_TRIYOL":
 			{
-				giveItems(attacker, TOTEM_DOLL3, 1);
-				qs.setCond(8, true);
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.GENERAL, npc.getId(), "You've ended my immortal life! You're protected by the feudal lord, aren't you?"));
-				
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.GENERAL, npc.getId(), "That box was sealed by my master, " + player.getName() + "! Don't touch it!"));
+				return;
+			}
+			case "DESPAWN_TRIYOL":
+			{
 				final Npc brokenDesk = npc.getVariables().getObject("Q00025", Npc.class);
 				if (brokenDesk != null)
 				{
@@ -450,6 +441,12 @@ public class Q00025_HidingBehindTheTruth extends Quest
 				}
 				
 				npc.deleteMe();
+				return;
+			}
+			case "DESPAWN_BOX":
+			{
+				npc.deleteMe();
+				return;
 			}
 		}
 	}
@@ -458,12 +455,14 @@ public class Q00025_HidingBehindTheTruth extends Quest
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
+		final int npcId = npc.getId();
+		final int memoState = qs.getMemoState();
 		String htmltext = getNoQuestMsg(talker);
 		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
-				if (npc.getId() == PRIEST_BENEDICT)
+				if (npcId == PRIEST_BENEDICT)
 				{
 					final QuestState q24 = talker.getQuestState(Q00024_InhabitantsOfTheForestOfTheDead.class.getSimpleName());
 					if ((q24 != null) && q24.isCompleted() && (talker.getLevel() >= MIN_LEVEL))
@@ -479,28 +478,23 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			}
 			case State.STARTED:
 			{
-				switch (npc.getId())
+				switch (npcId)
 				{
 					case PRIEST_BENEDICT:
 					{
-						switch (qs.getMemoState())
+						if (memoState == 1)
 						{
-							case 1:
-							{
-								htmltext = "31349-03a.html";
-								break;
-							}
-							case 2:
-							{
-								htmltext = "31349-11.html";
-								break;
-							}
+							htmltext = "31349-03a.html";
+						}
+						else if (memoState == 2)
+						{
+							htmltext = "31349-11.html";
 						}
 						break;
 					}
 					case MYSTERIOUS_WIZARD:
 					{
-						switch (qs.getMemoState())
+						switch (memoState)
 						{
 							case 1:
 							{
@@ -560,7 +554,7 @@ public class Q00025_HidingBehindTheTruth extends Quest
 							}
 							default:
 							{
-								if ((qs.getMemoState() % 100) == 7)
+								if ((memoState % 100) == 7)
 								{
 									htmltext = "31522-05.html";
 								}
@@ -571,7 +565,7 @@ public class Q00025_HidingBehindTheTruth extends Quest
 					}
 					case HIGH_PRIEST_AGRIPEL:
 					{
-						switch (qs.getMemoState())
+						switch (memoState)
 						{
 							case 2:
 							{
@@ -623,23 +617,23 @@ public class Q00025_HidingBehindTheTruth extends Quest
 					case BROKEN_BOOKSHELF3:
 					case BROKEN_BOOKSHELF4:
 					{
-						if ((qs.getMemoState() % 100) == 7)
+						if ((memoState % 100) == 7)
 						{
 							htmltext = "31533-01.html";
 						}
-						else if ((qs.getMemoState() % 100) >= 9)
+						else if ((memoState % 100) >= 9)
 						{
 							htmltext = "31533-02.html";
 						}
-						else if (qs.isMemoState(8))
+						else if (memoState == 8)
 						{
-							htmltext = "31533-04.html";
+							htmltext = "31533-05.html";
 						}
 						break;
 					}
 					case MAID_OF_LIDIA:
 					{
-						switch (qs.getMemoState())
+						switch (memoState)
 						{
 							case 9:
 							{
@@ -708,28 +702,22 @@ public class Q00025_HidingBehindTheTruth extends Quest
 					}
 					case TOMBSTONE:
 					{
-						switch (qs.getMemoState())
+						if (memoState == 11)
 						{
-							case 11:
-							{
-								htmltext = "31531-01.html";
-								break;
-							}
-							case 12:
-							{
-								htmltext = "31531-03.html";
-								break;
-							}
+							htmltext = "31531-01.html";
+						}
+						else if (memoState == 12)
+						{
+							htmltext = "31531-03.html";
 						}
 						break;
 					}
 					case COFFIN:
 					{
-						if (qs.isMemoState(11))
+						if (memoState == 11)
 						{
 							giveItems(talker, LIDAS_DRESS, 1);
-							cancelQuestTimer("DESPAWN_BOX", npc, talker);
-							startQuestTimer("DESPAWN_BOX", 3000, npc, talker);
+							startScriptTimer("DESPAWN_BOX", 3000, npc, talker);
 							qs.setMemoState(12);
 							qs.setCond(13, true);
 							htmltext = "31536-01.html";
@@ -741,7 +729,7 @@ public class Q00025_HidingBehindTheTruth extends Quest
 			}
 			case State.COMPLETED:
 			{
-				if (npc.getId() == PRIEST_BENEDICT)
+				if (npcId == PRIEST_BENEDICT)
 				{
 					htmltext = getAlreadyCompletedMsg(talker);
 				}
@@ -750,5 +738,31 @@ public class Q00025_HidingBehindTheTruth extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		if (npc.getCurrentHp() > (0.30 * npc.getMaxHp()))
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(attacker, false);
+		if ((qs != null) && qs.isMemoState(8) && !hasQuestItems(attacker, TOTEM_DOLL3) && (attacker.getObjectId() == npc.getScriptValue()))
+		{
+			giveItems(attacker, TOTEM_DOLL3, 1);
+			playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			qs.setCond(8);
+			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.GENERAL, npc.getId(), "You've ended my immortal life! You're protected by the feudal lord, aren't you?"));
+			
+			final Npc brokenDesk = npc.getVariables().getObject("Q00025", Npc.class);
+			if (brokenDesk != null)
+			{
+				brokenDesk.getVariables().set("Q00025", 0);
+			}
+			
+			npc.deleteMe();
+		}
 	}
 }

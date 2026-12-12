@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.events.returns;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This class handles the return data for chat filtering events.<br>
+ * It provides information about messages that were processed by the filter system.
  * @author UnAfraid
  */
 public class ChatFilterReturn extends AbstractEventReturn
@@ -26,6 +28,14 @@ public class ChatFilterReturn extends AbstractEventReturn
 	private final String _filteredText;
 	private final ChatType _chatType;
 	
+	/**
+	 * Creates a new {@code ChatFilterReturn} object.<br>
+	 * This constructor initializes the filter results and behavior flags.
+	 * @param filteredText The text that remains after filtering.
+	 * @param newChatType The new {@code ChatType} to assign to the message.
+	 * @param override Whether to override existing values.
+	 * @param abort Whether to stop processing if a filter is triggered.
+	 */
 	public ChatFilterReturn(String filteredText, ChatType newChatType, boolean override, boolean abort)
 	{
 		super(override, abort);
@@ -33,11 +43,21 @@ public class ChatFilterReturn extends AbstractEventReturn
 		_chatType = newChatType;
 	}
 	
+	/**
+	 * Retrieves the text that was processed by the filter.<br>
+	 * This method returns the final string content.
+	 * @return The filtered {@code String} value.
+	 */
 	public String getFilteredText()
 	{
 		return _filteredText;
 	}
 	
+	/**
+	 * Retrieves the chat type associated with this event.<br>
+	 * This is used to identify how the message should be handled.
+	 * @return the {@code ChatType} of the filtered message.
+	 */
 	public ChatType getChatType()
 	{
 		return _chatType;

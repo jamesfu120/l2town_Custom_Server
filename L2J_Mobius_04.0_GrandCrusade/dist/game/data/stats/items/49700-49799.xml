@@ -11,6 +11,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_questitem" val="false" />
 		<set name="is_depositable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49798" name="Cheer Pom Poms" additionalName="Event" type="Weapon">
 		<!-- A cheering tool issued to commemorate the 12th anniversary of Lineage II. Hold on to your dreams, as the day will come when they are realized. Equip to enable the Firecracker skill. -->

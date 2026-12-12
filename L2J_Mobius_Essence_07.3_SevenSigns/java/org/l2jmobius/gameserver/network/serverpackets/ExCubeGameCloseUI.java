@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Close Minigame Waiting List
+ * This packet is used to close the minigame waiting list UI.<br>
+ * It informs the client to hide the {@code ExCubeGame} queue interface.
  * @author mrTJO
  */
 public class ExCubeGameCloseUI extends ServerPacket
 {
 	public static final ExCubeGameCloseUI STATIC_PACKET = new ExCubeGameCloseUI();
 	
+	/**
+	 * Private constructor for the {@code ExCubeGameCloseUI} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET}.
+	 */
 	private ExCubeGameCloseUI()
 	{
 	}

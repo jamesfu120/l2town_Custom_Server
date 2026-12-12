@@ -27,7 +27,7 @@
 			<stat level="1">
 				<set name="exp" val="0" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="13" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="508" />
 				<set name="soulshot_count" val="1" />
@@ -41,12 +41,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="5.45866426485439" />
+				<set name="mattack_on_ride" val="5.45866426485439" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="2">
 				<set name="exp" val="7" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="13" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="492" />
 				<set name="soulshot_count" val="1" />
@@ -60,12 +63,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="5.93854683758884" />
+				<set name="mattack_on_ride" val="5.93854683758884" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="3">
 				<set name="exp" val="42" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="13" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="608" />
 				<set name="soulshot_count" val="1" />
@@ -79,12 +85,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="6.45552315956981" />
+				<set name="mattack_on_ride" val="6.45552315956981" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="4">
 				<set name="exp" val="140" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="13" />
+				<set name="consume_meal_in_battle" val="6" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="756" />
 				<set name="soulshot_count" val="1" />
@@ -98,12 +107,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="7.01194760738821" />
+				<set name="mattack_on_ride" val="7.01194760738821" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="5">
 				<set name="exp" val="357" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_battle" val="7" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="932" />
 				<set name="soulshot_count" val="1" />
@@ -117,12 +129,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="7.6102756048229" />
+				<set name="mattack_on_ride" val="7.6102756048229" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="6">
 				<set name="exp" val="769" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_battle" val="9" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1124" />
 				<set name="soulshot_count" val="1" />
@@ -136,12 +151,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="8.25306351485553" />
+				<set name="mattack_on_ride" val="8.25306351485553" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="7">
 				<set name="exp" val="1481" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_battle" val="10" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1200" />
 				<set name="soulshot_count" val="1" />
@@ -155,12 +173,15 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="8.94296804305048" />
+				<set name="mattack_on_ride" val="8.94296804305048" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="8">
 				<set name="exp" val="2629" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_battle" val="12" />
 				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1336" />
 				<set name="soulshot_count" val="1" />
@@ -174,13 +195,16 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="9.68274511085911" />
+				<set name="mattack_on_ride" val="9.68274511085911" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="9">
 				<set name="exp" val="4388" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="12" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1432" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -193,13 +217,16 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="10.4752481571265" />
+				<set name="mattack_on_ride" val="10.4752481571265" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="10">
 				<set name="exp" val="6980" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1492" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -212,6 +239,9 @@
 				<set name="org_hp_regen" val="2" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="11.3234258260914" />
+				<set name="mattack_on_ride" val="11.3234258260914" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="11">
@@ -231,6 +261,9 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="12.230319000503" />
+				<set name="mattack_on_ride" val="12.230319000503" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="12">
@@ -250,6 +283,9 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="13.1990571391567" />
+				<set name="mattack_on_ride" val="13.1990571391567" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="13">
@@ -269,6 +305,9 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="14.232853879203" />
+				<set name="mattack_on_ride" val="14.232853879203" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="14">
@@ -288,12 +327,15 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="15.3350018650334" />
+				<set name="mattack_on_ride" val="15.3350018650334" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="15">
 				<set name="exp" val="39618" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="16" />
+				<set name="consume_meal_in_battle" val="15" />
 				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1608" />
 				<set name="soulshot_count" val="1" />
@@ -307,13 +349,16 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="16.5088667674135" />
+				<set name="mattack_on_ride" val="16.5088667674135" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="16">
 				<set name="exp" val="51729" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1548" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -326,13 +371,16 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="17.7578804588452" />
+				<set name="mattack_on_ride" val="17.7578804588452" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="17">
 				<set name="exp" val="67878" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1512" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -345,13 +393,16 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="19.0855333139051" />
+				<set name="mattack_on_ride" val="19.0855333139051" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="18">
 				<set name="exp" val="87835" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1464" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -364,13 +415,16 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="20.4953656065509" />
+				<set name="mattack_on_ride" val="20.4953656065509" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="19">
 				<set name="exp" val="112262" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1456" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -383,13 +437,16 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="21.9909579801179" />
+				<set name="mattack_on_ride" val="21.9909579801179" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="20">
 				<set name="exp" val="141904" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
 				<set name="max_meal" val="1460" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -402,12 +459,15 @@
 				<set name="org_hp_regen" val="3" />
 				<set name="org_mp_regen" val="1" />
 				<set name="speed_on_ride" val="0" walk="130" run="130" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="23.5759209699509" />
+				<set name="mattack_on_ride" val="23.5759209699509" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="21">
 				<set name="exp" val="177595" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
+				<set name="consume_meal_in_battle" val="16" />
 				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1908" />
 				<set name="soulshot_count" val="1" />
@@ -421,12 +481,15 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="25.2538835633486" />
+				<set name="mattack_on_ride" val="25.2538835633486" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="22">
 				<set name="exp" val="212623" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
+				<set name="consume_meal_in_battle" val="16" />
 				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1912" />
 				<set name="soulshot_count" val="1" />
@@ -440,12 +503,15 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="27.0284807867191" />
+				<set name="mattack_on_ride" val="27.0284807867191" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="23">
 				<set name="exp" val="350264" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
+				<set name="consume_meal_in_battle" val="16" />
 				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1804" />
 				<set name="soulshot_count" val="1" />
@@ -459,13 +525,16 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="28.9033403155764" />
+				<set name="mattack_on_ride" val="28.9033403155764" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="24">
 				<set name="exp" val="466190" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="17" />
+				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1900" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -478,13 +547,16 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="30.8820681092162" />
+				<set name="mattack_on_ride" val="30.8820681092162" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="25">
 				<set name="exp" val="596387" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="18" />
+				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1896" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -497,13 +569,16 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="32.9682330785941" />
+				<set name="mattack_on_ride" val="32.9682330785941" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="26">
 				<set name="exp" val="741894" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="18" />
+				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1896" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -516,13 +591,16 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="35.1653508030666" />
+				<set name="mattack_on_ride" val="35.1653508030666" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="27">
 				<set name="exp" val="903774" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="18" />
+				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1844" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -535,13 +613,16 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="37.4768663192165" />
+				<set name="mattack_on_ride" val="37.4768663192165" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="28">
 				<set name="exp" val="1083117" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
+				<set name="consume_meal_in_battle" val="18" />
+				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1856" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -554,12 +635,15 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="39.9061360129339" />
+				<set name="mattack_on_ride" val="39.9061360129339" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="29">
 				<set name="exp" val="1281033" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
+				<set name="consume_meal_in_battle" val="18" />
 				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1848" />
 				<set name="soulshot_count" val="1" />
@@ -573,12 +657,15 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="42.456408654235" />
+				<set name="mattack_on_ride" val="42.456408654235" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="30">
 				<set name="exp" val="1498658" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
+				<set name="consume_meal_in_battle" val="18" />
 				<set name="consume_meal_in_normal" val="3" />
 				<set name="max_meal" val="1880" />
 				<set name="soulshot_count" val="1" />
@@ -592,13 +679,16 @@
 				<set name="org_hp_regen" val="4" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="45.1308056229085" />
+				<set name="mattack_on_ride" val="45.1308056229085" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="31">
 				<set name="exp" val="1737148" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="22" />
+				<set name="consume_meal_in_normal" val="4" />
 				<set name="max_meal" val="2384" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -611,13 +701,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="47.9323003819506" />
+				<set name="mattack_on_ride" val="47.9323003819506" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="32">
 				<set name="exp" val="1997679" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="15" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="22" />
+				<set name="consume_meal_in_normal" val="4" />
 				<set name="max_meal" val="2376" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -630,13 +723,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="50.8636972648137" />
+				<set name="mattack_on_ride" val="50.8636972648137" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="33">
 				<set name="exp" val="2281450" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="16" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="23" />
+				<set name="consume_meal_in_normal" val="4" />
 				<set name="max_meal" val="2416" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -649,13 +745,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="53.9276096516917" />
+				<set name="mattack_on_ride" val="53.9276096516917" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="34">
 				<set name="exp" val="2589677" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="16" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="24" />
+				<set name="consume_meal_in_normal" val="4" />
 				<set name="max_meal" val="2452" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -668,13 +767,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="57.1264376193237" />
+				<set name="mattack_on_ride" val="57.1264376193237" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="35">
 				<set name="exp" val="2923598" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="17" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="24" />
+				<set name="consume_meal_in_normal" val="4" />
 				<set name="max_meal" val="2488" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -687,13 +789,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="60.4623451580457" />
+				<set name="mattack_on_ride" val="60.4623451580457" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="36">
 				<set name="exp" val="3284467" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="17" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="24" />
+				<set name="consume_meal_in_normal" val="4" />
 				<set name="max_meal" val="2524" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -706,13 +811,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="63.9372370589689" />
+				<set name="mattack_on_ride" val="63.9372370589689" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="37">
 				<set name="exp" val="3673557" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="18" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="25" />
+				<set name="consume_meal_in_normal" val="5" />
 				<set name="max_meal" val="2516" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -725,13 +833,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="67.5527355831368" />
+				<set name="mattack_on_ride" val="67.5527355831368" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="38">
 				<set name="exp" val="4092158" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="18" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="26" />
+				<set name="consume_meal_in_normal" val="5" />
 				<set name="max_meal" val="2548" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -744,13 +855,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="140" run="140" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="71.3101570332098" />
+				<set name="mattack_on_ride" val="71.3101570332098" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="39">
 				<set name="exp" val="4541577" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="19" />
-				<set name="consume_meal_in_normal" val="3" />
+				<set name="consume_meal_in_battle" val="26" />
+				<set name="consume_meal_in_normal" val="5" />
 				<set name="max_meal" val="2584" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
@@ -763,13 +877,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="75.2104883565653" />
+				<set name="mattack_on_ride" val="75.2104883565653" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="40">
 				<set name="exp" val="5023138" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="20" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="27" />
+				<set name="consume_meal_in_normal" val="5" />
 				<set name="max_meal" val="2576" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -782,13 +899,16 @@
 				<set name="org_hp_regen" val="5" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="79.2543639165741" />
+				<set name="mattack_on_ride" val="79.2543639165741" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="41">
 				<set name="exp" val="5538179" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="21" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="30" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3156" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -801,13 +921,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="83.4420425761353" />
+				<set name="mattack_on_ride" val="83.4420425761353" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="42">
 				<set name="exp" val="6088054" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="22" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="31" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3200" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -820,13 +943,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="87.7733852442095" />
+				<set name="mattack_on_ride" val="87.7733852442095" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="43">
 				<set name="exp" val="6674132" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="23" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="32" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3244" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -839,13 +965,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="92.2478330419995" />
+				<set name="mattack_on_ride" val="92.2478330419995" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="44">
 				<set name="exp" val="7297797" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="24" />
-				<set name="consume_meal_in_normal" val="4" />
+				<set name="consume_meal_in_battle" val="32" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3244" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -858,13 +987,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="96.8643862504773" />
+				<set name="mattack_on_ride" val="96.8643862504773" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="45">
 				<set name="exp" val="7960445" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="26" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="33" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3292" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -877,13 +1009,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="101.621584205062" />
+				<set name="mattack_on_ride" val="101.621584205062" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="46">
 				<set name="exp" val="8663488" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="27" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="34" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3332" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -896,13 +1031,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="106.51748630632" />
+				<set name="mattack_on_ride" val="106.51748630632" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="47">
 				<set name="exp" val="9408349" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="29" />
-				<set name="consume_meal_in_normal" val="5" />
+				<set name="consume_meal_in_battle" val="34" />
+				<set name="consume_meal_in_normal" val="6" />
 				<set name="max_meal" val="3328" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -915,13 +1053,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="111.549654317482" />
+				<set name="mattack_on_ride" val="111.549654317482" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="48">
 				<set name="exp" val="10196465" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="31" />
-				<set name="consume_meal_in_normal" val="6" />
+				<set name="consume_meal_in_battle" val="35" />
+				<set name="consume_meal_in_normal" val="7" />
 				<set name="max_meal" val="3368" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -934,13 +1075,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="116.71513612033" />
+				<set name="mattack_on_ride" val="116.71513612033" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="49">
 				<set name="exp" val="11029284" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="33" />
-				<set name="consume_meal_in_normal" val="6" />
+				<set name="consume_meal_in_battle" val="36" />
+				<set name="consume_meal_in_normal" val="7" />
 				<set name="max_meal" val="3376" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -953,12 +1097,15 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="122.010451100398" />
+				<set name="mattack_on_ride" val="122.010451100398" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="50">
 				<set name="exp" val="11908268" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="35" />
+				<set name="consume_meal_in_battle" val="36" />
 				<set name="consume_meal_in_normal" val="7" />
 				<set name="max_meal" val="3416" />
 				<set name="soulshot_count" val="2" />
@@ -972,13 +1119,16 @@
 				<set name="org_hp_regen" val="6" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="127.431577330585" />
+				<set name="mattack_on_ride" val="127.431577330585" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="51">
 				<set name="exp" val="13298199" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="37" />
-				<set name="consume_meal_in_normal" val="7" />
+				<set name="consume_meal_in_battle" val="40" />
+				<set name="consume_meal_in_normal" val="8" />
 				<set name="max_meal" val="4084" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -991,12 +1141,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="132.973940718913" />
+				<set name="mattack_on_ride" val="132.973940718913" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="52">
 				<set name="exp" val="14761810" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="40" />
+				<set name="consume_meal_in_battle" val="41" />
 				<set name="consume_meal_in_normal" val="8" />
 				<set name="max_meal" val="4132" />
 				<set name="soulshot_count" val="2" />
@@ -1010,6 +1163,9 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="138.63240628142" />
+				<set name="mattack_on_ride" val="138.63240628142" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="53">
@@ -1029,13 +1185,16 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="144.401271694919" />
+				<set name="mattack_on_ride" val="144.401271694919" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="54">
 				<set name="exp" val="17919061" />
 				<set name="get_exp_type" val="77" />
-				<set name="consume_meal_in_battle" val="45" />
-				<set name="consume_meal_in_normal" val="9" />
+				<set name="consume_meal_in_battle" val="42" />
+				<set name="consume_meal_in_normal" val="8" />
 				<set name="max_meal" val="4200" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1048,12 +1207,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="145" run="145" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="150.274263276581" />
+				<set name="mattack_on_ride" val="150.274263276581" />
 			</stat>
 			<stat level="55">
 				<set name="exp" val="19617231" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="48" />
-				<set name="consume_meal_in_normal" val="9" />
+				<set name="consume_meal_in_battle" val="44" />
+				<set name="consume_meal_in_normal" val="8" />
 				<set name="max_meal" val="4208" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1066,12 +1228,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="152" run="152" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="156.244534528007" />
+				<set name="mattack_on_ride" val="156.244534528007" />
 			</stat>
 			<stat level="56">
 				<set name="exp" val="21991783" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="50" />
-				<set name="consume_meal_in_normal" val="10" />
+				<set name="consume_meal_in_battle" val="44" />
+				<set name="consume_meal_in_normal" val="8" />
 				<set name="max_meal" val="4264" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1084,12 +1249,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="152" run="152" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="162.304667370666" />
+				<set name="mattack_on_ride" val="162.304667370666" />
 			</stat>
 			<stat level="57">
 				<set name="exp" val="24479731" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="53" />
-				<set name="consume_meal_in_normal" val="10" />
+				<set name="consume_meal_in_battle" val="45" />
+				<set name="consume_meal_in_normal" val="9" />
 				<set name="max_meal" val="4316" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1102,12 +1270,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="154" run="154" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="168.446676187261" />
+				<set name="mattack_on_ride" val="168.446676187261" />
 			</stat>
 			<stat level="58">
 				<set name="exp" val="27084166" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="56" />
-				<set name="consume_meal_in_normal" val="11" />
+				<set name="consume_meal_in_battle" val="46" />
+				<set name="consume_meal_in_normal" val="9" />
 				<set name="max_meal" val="4328" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1120,12 +1291,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="154" run="154" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="174.662014769844" />
+				<set name="mattack_on_ride" val="174.662014769844" />
 			</stat>
 			<stat level="59">
 				<set name="exp" val="29808197" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="59" />
-				<set name="consume_meal_in_normal" val="11" />
+				<set name="consume_meal_in_battle" val="46" />
+				<set name="consume_meal_in_normal" val="9" />
 				<set name="max_meal" val="4384" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1138,12 +1312,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="156" run="156" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="180.94158626032" />
+				<set name="mattack_on_ride" val="180.94158626032" />
 			</stat>
 			<stat level="60">
 				<set name="exp" val="32654950" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="61" />
-				<set name="consume_meal_in_normal" val="12" />
+				<set name="consume_meal_in_battle" val="47" />
+				<set name="consume_meal_in_normal" val="9" />
 				<set name="max_meal" val="4392" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1156,12 +1333,15 @@
 				<set name="org_hp_regen" val="7" />
 				<set name="org_mp_regen" val="2" />
 				<set name="speed_on_ride" val="0" walk="156" run="156" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="187.275756152493" />
+				<set name="mattack_on_ride" val="187.275756152493" />
 			</stat>
 			<stat level="61">
 				<set name="exp" val="37113882" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="64" />
-				<set name="consume_meal_in_normal" val="12" />
+				<set name="consume_meal_in_battle" val="52" />
+				<set name="consume_meal_in_normal" val="10" />
 				<set name="max_meal" val="5164" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1174,12 +1354,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="156" run="156" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="193.654368407047" />
+				<set name="mattack_on_ride" val="193.654368407047" />
 			</stat>
 			<stat level="62">
 				<set name="exp" val="41766357" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="67" />
-				<set name="consume_meal_in_normal" val="13" />
+				<set name="consume_meal_in_battle" val="53" />
+				<set name="consume_meal_in_normal" val="10" />
 				<set name="max_meal" val="5232" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1192,12 +1375,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="158" run="158" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="200.066764711916" />
+				<set name="mattack_on_ride" val="200.066764711916" />
 			</stat>
 			<stat level="63">
 				<set name="exp" val="46617143" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="70" />
-				<set name="consume_meal_in_normal" val="14" />
+				<set name="consume_meal_in_battle" val="54" />
+				<set name="consume_meal_in_normal" val="10" />
 				<set name="max_meal" val="5300" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1210,12 +1396,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="158" run="158" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="206.501806900577" />
+				<set name="mattack_on_ride" val="206.501806900577" />
 			</stat>
 			<stat level="64">
 				<set name="exp" val="51671033" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="72" />
-				<set name="consume_meal_in_normal" val="14" />
+				<set name="consume_meal_in_battle" val="55" />
+				<set name="consume_meal_in_normal" val="11" />
 				<set name="max_meal" val="5328" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1228,12 +1417,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="158" run="158" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="212.947902519905" />
+				<set name="mattack_on_ride" val="212.947902519905" />
 			</stat>
 			<stat level="65">
 				<set name="exp" val="56932842" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="75" />
-				<set name="consume_meal_in_normal" val="15" />
+				<set name="consume_meal_in_battle" val="56" />
+				<set name="consume_meal_in_normal" val="11" />
 				<set name="max_meal" val="5400" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1246,12 +1438,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="161" run="161" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="219.393033517602" />
+				<set name="mattack_on_ride" val="219.393033517602" />
 			</stat>
 			<stat level="66">
 				<set name="exp" val="64232264" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="78" />
-				<set name="consume_meal_in_normal" val="15" />
+				<set name="consume_meal_in_battle" val="56" />
+				<set name="consume_meal_in_normal" val="11" />
 				<set name="max_meal" val="5472" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1264,12 +1459,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="161" run="161" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="225.824787996982" />
+				<set name="mattack_on_ride" val="225.824787996982" />
 			</stat>
 			<stat level="67">
 				<set name="exp" val="71821844" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="82" />
-				<set name="consume_meal_in_normal" val="16" />
+				<set name="consume_meal_in_battle" val="58" />
+				<set name="consume_meal_in_normal" val="11" />
 				<set name="max_meal" val="5544" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1282,12 +1480,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="161" run="161" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="232.230394964205" />
+				<set name="mattack_on_ride" val="232.230394964205" />
 			</stat>
 			<stat level="68">
 				<set name="exp" val="79708094" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="85" />
-				<set name="consume_meal_in_normal" val="17" />
+				<set name="consume_meal_in_battle" val="58" />
+				<set name="consume_meal_in_normal" val="11" />
 				<set name="max_meal" val="5576" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1300,12 +1501,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="163" run="163" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="238.596761970102" />
+				<set name="mattack_on_ride" val="238.596761970102" />
 			</stat>
 			<stat level="69">
 				<set name="exp" val="87897553" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="88" />
-				<set name="consume_meal_in_normal" val="17" />
+				<set name="consume_meal_in_battle" val="60" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="5648" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1318,12 +1522,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="163" run="163" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="244.910515525779" />
+				<set name="mattack_on_ride" val="244.910515525779" />
 			</stat>
 			<stat level="70">
 				<set name="exp" val="96396787" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="92" />
-				<set name="consume_meal_in_normal" val="18" />
+				<set name="consume_meal_in_battle" val="60" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="5728" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1336,12 +1543,15 @@
 				<set name="org_hp_regen" val="8" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="163" run="163" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="251.158044148248" />
+				<set name="mattack_on_ride" val="251.158044148248" />
 			</stat>
 			<stat level="71">
 				<set name="exp" val="105212391" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="96" />
-				<set name="consume_meal_in_normal" val="19" />
+				<set name="consume_meal_in_battle" val="60" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="5948" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1354,12 +1564,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="165" run="165" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="257.325543869864" />
+				<set name="mattack_on_ride" val="257.325543869864" />
 			</stat>
 			<stat level="72">
 				<set name="exp" val="116635633" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="99" />
-				<set name="consume_meal_in_normal" val="19" />
+				<set name="consume_meal_in_battle" val="61" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="6028" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1372,12 +1585,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="165" run="165" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="263.399066023314" />
+				<set name="mattack_on_ride" val="263.399066023314" />
 			</stat>
 			<stat level="73">
 				<set name="exp" val="130837978" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="103" />
-				<set name="consume_meal_in_normal" val="20" />
+				<set name="consume_meal_in_battle" val="62" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="6116" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1390,12 +1606,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="167" run="167" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="269.364567092694" />
+				<set name="mattack_on_ride" val="269.364567092694" />
 			</stat>
 			<stat level="74">
 				<set name="exp" val="147995918" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="107" />
-				<set name="consume_meal_in_normal" val="21" />
+				<set name="consume_meal_in_battle" val="63" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="6200" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1408,12 +1627,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="167" run="167" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="275.207960400913" />
+				<set name="mattack_on_ride" val="275.207960400913" />
 			</stat>
 			<stat level="75">
 				<set name="exp" val="168290997" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="110" />
-				<set name="consume_meal_in_normal" val="22" />
+				<set name="consume_meal_in_battle" val="64" />
+				<set name="consume_meal_in_normal" val="12" />
 				<set name="max_meal" val="6288" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1426,12 +1648,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="170" run="170" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="280.915169384593" />
+				<set name="mattack_on_ride" val="280.915169384593" />
 			</stat>
 			<stat level="76">
 				<set name="exp" val="191909837" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="113" />
-				<set name="consume_meal_in_normal" val="22" />
+				<set name="consume_meal_in_battle" val="65" />
+				<set name="consume_meal_in_normal" val="13" />
 				<set name="max_meal" val="6376" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1444,12 +1669,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="170" run="170" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="286.472182189874" />
+				<set name="mattack_on_ride" val="286.472182189874" />
 			</stat>
 			<stat level="77">
 				<set name="exp" val="224471019" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="115" />
-				<set name="consume_meal_in_normal" val="23" />
+				<set name="consume_meal_in_battle" val="66" />
+				<set name="consume_meal_in_normal" val="13" />
 				<set name="max_meal" val="6468" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1462,12 +1690,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="170" run="170" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="291.8651073064" />
+				<set name="mattack_on_ride" val="291.8651073064" />
 			</stat>
 			<stat level="78">
 				<set name="exp" val="260926132" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="117" />
-				<set name="consume_meal_in_normal" val="23" />
+				<set name="consume_meal_in_battle" val="67" />
+				<set name="consume_meal_in_normal" val="13" />
 				<set name="max_meal" val="6556" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1480,12 +1711,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="170" run="170" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="297.080229942342" />
+				<set name="mattack_on_ride" val="297.080229942342" />
 			</stat>
 			<stat level="79">
 				<set name="exp" val="301480548" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="119" />
-				<set name="consume_meal_in_normal" val="23" />
+				<set name="consume_meal_in_battle" val="68" />
+				<set name="consume_meal_in_normal" val="13" />
 				<set name="max_meal" val="6656" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1498,12 +1732,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="172" run="172" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="302.104068830831" />
+				<set name="mattack_on_ride" val="302.104068830831" />
 			</stat>
 			<stat level="80">
 				<set name="exp" val="346344812" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="120" />
-				<set name="consume_meal_in_normal" val="24" />
+				<set name="consume_meal_in_battle" val="70" />
+				<set name="consume_meal_in_normal" val="14" />
 				<set name="max_meal" val="6748" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1516,12 +1753,15 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="172" run="172" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="306.923433147801" />
+				<set name="mattack_on_ride" val="306.923433147801" />
 			</stat>
 			<stat level="81">
 				<set name="exp" val="396620117" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="121" />
-				<set name="consume_meal_in_normal" val="25" />
+				<set name="consume_meal_in_battle" val="53" />
+				<set name="consume_meal_in_normal" val="10" />
 				<set name="max_meal" val="6882" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1534,12 +1774,15 @@
 				<set name="org_hp_regen" val="10" />
 				<set name="org_mp_regen" val="4" />
 				<set name="speed_on_ride" val="0" walk="172" run="172" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="311.525479213059" />
+				<set name="mattack_on_ride" val="311.525479213059" />
 			</stat>
 			<stat level="82">
 				<set name="exp" val="454751961" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="122" />
-				<set name="consume_meal_in_normal" val="26" />
+				<set name="consume_meal_in_battle" val="71" />
+				<set name="consume_meal_in_normal" val="15" />
 				<set name="max_meal" val="7019" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1552,12 +1795,15 @@
 				<set name="org_hp_regen" val="10" />
 				<set name="org_mp_regen" val="4" />
 				<set name="speed_on_ride" val="0" walk="175" run="175" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="315.89776664061" />
+				<set name="mattack_on_ride" val="315.89776664061" />
 			</stat>
 			<stat level="83">
 				<set name="exp" val="508150311" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="123" />
-				<set name="consume_meal_in_normal" val="27" />
+				<set name="consume_meal_in_battle" val="72" />
+				<set name="consume_meal_in_normal" val="16" />
 				<set name="max_meal" val="7159" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1570,12 +1816,15 @@
 				<set name="org_hp_regen" val="10" />
 				<set name="org_mp_regen" val="4" />
 				<set name="speed_on_ride" val="0" walk="175" run="175" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="320.028313600928" />
+				<set name="mattack_on_ride" val="320.028313600928" />
 			</stat>
 			<stat level="84">
 				<set name="exp" val="563887656" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="124" />
-				<set name="consume_meal_in_normal" val="28" />
+				<set name="consume_meal_in_battle" val="72" />
+				<set name="consume_meal_in_normal" val="16" />
 				<set name="max_meal" val="7302" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1588,12 +1837,15 @@
 				<set name="org_hp_regen" val="10" />
 				<set name="org_mp_regen" val="4" />
 				<set name="speed_on_ride" val="0" walk="175" run="175" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="323.905650857042" />
+				<set name="mattack_on_ride" val="323.905650857042" />
 			</stat>
 			<stat level="85">
 				<set name="exp" val="621711490" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="125" />
-				<set name="consume_meal_in_normal" val="29" />
+				<set name="consume_meal_in_battle" val="73" />
+				<set name="consume_meal_in_normal" val="17" />
 				<set name="max_meal" val="7448" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1606,12 +1858,15 @@
 				<set name="org_hp_regen" val="10" />
 				<set name="org_mp_regen" val="4" />
 				<set name="speed_on_ride" val="0" walk="175" run="175" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="327.518874238154" />
+				<set name="mattack_on_ride" val="327.518874238154" />
 			</stat>
 			<stat level="86">
 				<set name="exp" val="681994146" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="126" />
-				<set name="consume_meal_in_normal" val="30" />
+				<set name="consume_meal_in_battle" val="74" />
+				<set name="consume_meal_in_normal" val="18" />
 				<set name="max_meal" val="7596" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1624,13 +1879,16 @@
 				<set name="org_hp_regen" val="10" />
 				<set name="org_mp_regen" val="4" />
 				<set name="speed_on_ride" val="0" walk="175" run="175" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="330.857695218959" />
+				<set name="mattack_on_ride" val="330.857695218959" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="87">
 				<set name="exp" val="744465897" />
 				<set name="get_exp_type" val="84" />
-				<set name="consume_meal_in_battle" val="127" />
-				<set name="consume_meal_in_normal" val="31" />
+				<set name="consume_meal_in_battle" val="74" />
+				<set name="consume_meal_in_normal" val="18" />
 				<set name="max_meal" val="7747" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
@@ -1643,6 +1901,9 @@
 				<set name="org_hp_regen" val="9" />
 				<set name="org_mp_regen" val="3" />
 				<set name="speed_on_ride" val="0" walk="175" run="175" slowSwim="70" fastSwim="70" />
+				<set name="attack_speed_on_ride" val="350" />
+				<set name="pattack_on_ride" val="333.912489279929" />
+				<set name="mattack_on_ride" val="333.912489279929" />
 			</stat>
 		</stats>
 	</pet>

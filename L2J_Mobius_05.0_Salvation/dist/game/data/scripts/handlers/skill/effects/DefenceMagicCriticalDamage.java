@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the calculation for magic critical damage against a target's defense.<br>
+ * This effect modifies how {@code Stat} values are applied during magical critical hits.
  * @author Sdw
  */
 public class DefenceMagicCriticalDamage extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code DefenceMagicCriticalDamage}.<br>
+	 * This effect handles the magic critical damage defense stat.<br>
+	 * It uses the provided statistics to initialize the effect.
+	 * @param params The {@code StatSet} containing the required values for this effect.
+	 */
 	public DefenceMagicCriticalDamage(StatSet params)
 	{
 		super(params, Stat.DEFENCE_MAGIC_CRITICAL_DAMAGE, Stat.DEFENCE_MAGIC_CRITICAL_DAMAGE_ADD);

@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Elrokian Hunter's Proof (111)
+ */
 public class Q00111_ElrokianHuntersProof extends Quest
 {
 	// NPCs
@@ -51,22 +54,19 @@ public class Q00111_ElrokianHuntersProof extends Quest
 	private static final Map<Integer, ItemChanceHolder> MOBS_DROP_CHANCES = new HashMap<>();
 	static
 	{
-		MOBS_DROP_CHANCES.put(22196, new ItemChanceHolder(DIARY_FRAGMENT, 0.51, 4)); // velociraptor_leader
-		MOBS_DROP_CHANCES.put(22197, new ItemChanceHolder(DIARY_FRAGMENT, 0.51, 4)); // velociraptor
-		MOBS_DROP_CHANCES.put(22198, new ItemChanceHolder(DIARY_FRAGMENT, 0.51, 4)); // velociraptor_s
-		MOBS_DROP_CHANCES.put(22218, new ItemChanceHolder(DIARY_FRAGMENT, 0.25, 4)); // velociraptor_n
-		MOBS_DROP_CHANCES.put(22200, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.66, 11)); // ornithomimus_leader
-		MOBS_DROP_CHANCES.put(22201, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.33, 11)); // ornithomimus
-		MOBS_DROP_CHANCES.put(22202, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.66, 11)); // ornithomimus_s
-		MOBS_DROP_CHANCES.put(22219, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.33, 11)); // ornithomimus_n
-		MOBS_DROP_CHANCES.put(22203, new ItemChanceHolder(DEINONYCHUS_BONE, 0.65, 11)); // deinonychus_leader
-		MOBS_DROP_CHANCES.put(22204, new ItemChanceHolder(DEINONYCHUS_BONE, 0.32, 11)); // deinonychus
-		MOBS_DROP_CHANCES.put(22205, new ItemChanceHolder(DEINONYCHUS_BONE, 0.66, 11)); // deinonychus_s
-		MOBS_DROP_CHANCES.put(22220, new ItemChanceHolder(DEINONYCHUS_BONE, 0.32, 11)); // deinonychus_n
-		MOBS_DROP_CHANCES.put(22208, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.50, 11)); // pachycephalosaurus_ldr
-		MOBS_DROP_CHANCES.put(22209, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.50, 11)); // pachycephalosaurus
-		MOBS_DROP_CHANCES.put(22210, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.50, 11)); // pachycephalosaurus_s
-		MOBS_DROP_CHANCES.put(22221, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.49, 11)); // pachycephalosaurus_n
+		MOBS_DROP_CHANCES.put(22197, new ItemChanceHolder(DIARY_FRAGMENT, 0.5, 4)); // velociraptor1
+		MOBS_DROP_CHANCES.put(22198, new ItemChanceHolder(DIARY_FRAGMENT, 0.5, 4)); // velociraptor2
+		MOBS_DROP_CHANCES.put(22218, new ItemChanceHolder(DIARY_FRAGMENT, 0.5, 4)); // velociraptor3
+		MOBS_DROP_CHANCES.put(22201, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.5, 11)); // ornithomimus1
+		MOBS_DROP_CHANCES.put(22202, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.5, 11)); // ornithomimus2
+		MOBS_DROP_CHANCES.put(22219, new ItemChanceHolder(ORNITHOMINUS_CLAW, 0.5, 11)); // ornithomimus3
+		MOBS_DROP_CHANCES.put(22204, new ItemChanceHolder(DEINONYCHUS_BONE, 0.5, 11)); // deinonychus1
+		MOBS_DROP_CHANCES.put(22205, new ItemChanceHolder(DEINONYCHUS_BONE, 0.5, 11)); // deinonychus2
+		MOBS_DROP_CHANCES.put(22220, new ItemChanceHolder(DEINONYCHUS_BONE, 0.5, 11)); // deinonychus3
+		MOBS_DROP_CHANCES.put(22208, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.5, 11)); // pachycephalosaurus
+		MOBS_DROP_CHANCES.put(22209, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.5, 11)); // pachycephalosaurus1
+		MOBS_DROP_CHANCES.put(22210, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.5, 11)); // pachycephalosaurus2
+		MOBS_DROP_CHANCES.put(22221, new ItemChanceHolder(PACHYCEPHALOSAURUS_SKIN, 0.5, 11)); // pachycephalosaurus3
 	}
 	
 	public Q00111_ElrokianHuntersProof()
@@ -92,21 +92,41 @@ public class Q00111_ElrokianHuntersProof extends Quest
 		{
 			case "32113-002.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 75))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32115-002.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "32113-009.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
 			case "32113-018.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				takeItems(player, DIARY_FRAGMENT, -1);
 				giveItems(player, EXPEDITION_MEMBERS_LETTER, 1);
@@ -114,28 +134,53 @@ public class Q00111_ElrokianHuntersProof extends Quest
 			}
 			case "32116-003.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, EXPEDITION_MEMBERS_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(7);
 				playSound(player, QuestSound.ETCSOUND_ELROKI_SONG_FULL);
 				break;
 			}
 			case "32116-005.htm":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				break;
 			}
 			case "32115-004.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				break;
 			}
 			case "32115-006.htm":
 			{
+				if (!st.isCond(9))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
 				break;
 			}
 			case "32116-007.htm":
 			{
-				takeItems(player, PRACTICE_ELROKIAN_TRAP, 1);
+				if (!st.isCond(12) || !hasQuestItems(player, PRACTICE_ELROKIAN_TRAP))
+				{
+					break;
+				}
+				
+				takeItems(player, PRACTICE_ELROKIAN_TRAP, -1);
 				giveItems(player, 8763, 1);
 				giveItems(player, 8764, 100);
 				giveAdena(player, 1022636, true);
@@ -224,7 +269,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 							takeItems(player, DEINONYCHUS_BONE, -1);
 							takeItems(player, ORNITHOMINUS_CLAW, -1);
 							takeItems(player, PACHYCEPHALOSAURUS_SKIN, -1);
-							giveItems(player, PRACTICE_ELROKIAN_TRAP, 1);
+							giveItems(player, PRACTICE_ELROKIAN_TRAP, 3);
 						}
 						break;
 					}
@@ -237,7 +282,7 @@ public class Q00111_ElrokianHuntersProof extends Quest
 						else if (cond == 6)
 						{
 							htmltext = "32116-001.htm";
-							takeItems(player, EXPEDITION_MEMBERS_LETTER, 1);
+							takeItems(player, EXPEDITION_MEMBERS_LETTER, -1);
 						}
 						else if (cond == 7)
 						{

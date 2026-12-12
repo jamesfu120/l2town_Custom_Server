@@ -20,44 +20,43 @@
  */
 package quests.Q10371_GraspThyPower;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
+import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10370_MenacingTimes.Q10370_MenacingTimes;
 
 /**
  * Grasp Thy Power (10371)
  * @URL https://l2wiki.com/Grasp_Thy_Power
- * @author Gigi
+ * @author Gigi, Trevor The Third, Mobius
  */
 public class Q10371_GraspThyPower extends Quest
 {
 	// NPCs
 	private static final int GERKENSHTEIN = 33648;
-	
-	// Monster's
 	private static final int SUCCUBUS_SOLDIER = 23181;
 	private static final int SUCCUBUS_WARRIOR = 23182;
 	private static final int SUCCUBUS_ARCHER = 23183;
 	private static final int SUCCUBUS_SHAMAN = 23184;
 	private static final int BLOODY_SUCCUBUS = 23185;
 	
-	// Items
-	private static final ItemHolder ADENA = new ItemHolder(57, 484990);
-	
-	// Reward
-	private static final int EXP_REWARD = 22641900;
-	private static final int SP_REWARD = 5434;
-	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 81;
+	
+	// Rewards
+	private static final int EXP_REWARD = 22641900;
+	private static final int SP_REWARD = 5434;
+	private static final int ADENA_REWARD = 484990;
 	
 	public Q10371_GraspThyPower()
 	{
@@ -65,8 +64,9 @@ public class Q10371_GraspThyPower extends Quest
 		addStartNpc(GERKENSHTEIN);
 		addTalkId(GERKENSHTEIN);
 		addKillId(SUCCUBUS_SOLDIER, SUCCUBUS_WARRIOR, SUCCUBUS_ARCHER, SUCCUBUS_SHAMAN, BLOODY_SUCCUBUS);
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "no_level.html");
-		addCondCompletedQuest(Q10370_MenacingTimes.class.getSimpleName(), "restriction.html");
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "conditions.htm");
+		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "conditions.htm");
+		addCondCompletedQuest(Q10370_MenacingTimes.class.getSimpleName(), "conditions.htm");
 	}
 	
 	@Override
@@ -90,14 +90,29 @@ public class Q10371_GraspThyPower extends Quest
 			}
 			case "33648-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoStateEx(SUCCUBUS_SOLDIER, 0);
+				qs.setMemoStateEx(SUCCUBUS_WARRIOR, 0);
+				qs.setMemoStateEx(SUCCUBUS_ARCHER, 0);
+				qs.setMemoStateEx(SUCCUBUS_SHAMAN, 0);
+				qs.setMemoStateEx(BLOODY_SUCCUBUS, 0);
 				htmltext = event;
 				break;
 			}
 			case "33648-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
+				giveAdena(player, ADENA_REWARD, true);
 				addExpAndSp(player, EXP_REWARD, SP_REWARD);
-				giveItems(player, ADENA);
 				qs.exitQuest(false, true);
 				htmltext = event;
 				break;
@@ -110,23 +125,26 @@ public class Q10371_GraspThyPower extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		if ((qs.isCreated()) && player.isInCategory(CategoryType.FOURTH_CLASS_GROUP))
+		final QuestState qs = getQuestState(player, true);
+		
+		switch (qs.getState())
 		{
-			htmltext = "33648-01.htm";
-		}
-		else if (qs.isCond(1))
-		{
-			htmltext = "33648-05.html";
-		}
-		else if (qs.isCond(2))
-		{
-			htmltext = "33648-06.html";
-		}
-		else if (qs.isCompleted())
-		{
-			htmltext = "complete.htm";
+			case State.CREATED:
+			{
+				htmltext = "33648-01.htm";
+				break;
+			}
+			case State.STARTED:
+			{
+				htmltext = (qs.isCond(1)) ? "33648-05.htm" : "33648-06.html";
+				break;
+			}
+			case State.COMPLETED:
+			{
+				htmltext = "complete.html";
+				break;
+			}
 		}
 		
 		return htmltext;
@@ -135,80 +153,91 @@ public class Q10371_GraspThyPower extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if (qs != null)
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(1))
 		{
 			switch (npc.getId())
 			{
 				case SUCCUBUS_SOLDIER:
 				{
-					int kills = qs.getInt(Integer.toString(SUCCUBUS_SOLDIER));
-					if (kills < 12)
+					final int killedSuccubusSoldier = qs.getMemoStateEx(SUCCUBUS_SOLDIER);
+					if (killedSuccubusSoldier < 12)
 					{
-						kills++;
-						qs.set(Integer.toString(SUCCUBUS_SOLDIER), kills);
+						qs.setMemoStateEx(SUCCUBUS_SOLDIER, killedSuccubusSoldier + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case SUCCUBUS_WARRIOR:
 				{
-					int kills = qs.getInt(Integer.toString(SUCCUBUS_WARRIOR));
-					if (kills < 12)
+					final int killedSuccubusWarrior = qs.getMemoStateEx(SUCCUBUS_WARRIOR);
+					if (killedSuccubusWarrior < 12)
 					{
-						kills++;
-						qs.set(Integer.toString(SUCCUBUS_WARRIOR), kills);
+						qs.setMemoStateEx(SUCCUBUS_WARRIOR, killedSuccubusWarrior + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case SUCCUBUS_ARCHER:
 				{
-					int kills = qs.getInt(Integer.toString(SUCCUBUS_ARCHER));
-					if (kills < 8)
+					final int killedSuccubusArcher = qs.getMemoStateEx(SUCCUBUS_ARCHER);
+					if (killedSuccubusArcher < 8)
 					{
-						kills++;
-						qs.set(Integer.toString(SUCCUBUS_ARCHER), kills);
+						qs.setMemoStateEx(SUCCUBUS_ARCHER, killedSuccubusArcher + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case SUCCUBUS_SHAMAN:
 				{
-					int kills = qs.getInt(Integer.toString(SUCCUBUS_SHAMAN));
-					if (kills < 8)
+					final int killedSuccubusShaman = qs.getMemoStateEx(SUCCUBUS_SHAMAN);
+					if (killedSuccubusShaman < 8)
 					{
-						kills++;
-						qs.set(Integer.toString(SUCCUBUS_SHAMAN), kills);
+						qs.setMemoStateEx(SUCCUBUS_SHAMAN, killedSuccubusShaman + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case BLOODY_SUCCUBUS:
 				{
-					int kills = qs.getInt(Integer.toString(BLOODY_SUCCUBUS));
-					if (kills < 5)
+					final int killedBloodySuccubus = qs.getMemoStateEx(BLOODY_SUCCUBUS);
+					if (killedBloodySuccubus < 5)
 					{
-						kills++;
-						qs.set(Integer.toString(BLOODY_SUCCUBUS), kills);
+						qs.setMemoStateEx(BLOODY_SUCCUBUS, killedBloodySuccubus + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 			
-			final ExQuestNpcLogList log = new ExQuestNpcLogList(getId());
-			log.addNpc(SUCCUBUS_SOLDIER, qs.getInt(Integer.toString(SUCCUBUS_SOLDIER)));
-			log.addNpc(SUCCUBUS_WARRIOR, qs.getInt(Integer.toString(SUCCUBUS_WARRIOR)));
-			log.addNpc(SUCCUBUS_ARCHER, qs.getInt(Integer.toString(SUCCUBUS_ARCHER)));
-			log.addNpc(SUCCUBUS_SHAMAN, qs.getInt(Integer.toString(SUCCUBUS_SHAMAN)));
-			log.addNpc(BLOODY_SUCCUBUS, qs.getInt(Integer.toString(BLOODY_SUCCUBUS)));
-			qs.getPlayer().sendPacket(log);
+			final int killedSuccubusSoldiers = qs.getMemoStateEx(SUCCUBUS_SOLDIER);
+			final int killedSuccubusWarriors = qs.getMemoStateEx(SUCCUBUS_WARRIOR);
+			final int killedSuccubusArchers = qs.getMemoStateEx(SUCCUBUS_ARCHER);
+			final int killedSuccubusShamans = qs.getMemoStateEx(SUCCUBUS_SHAMAN);
+			final int killedBloodySuccubuses = qs.getMemoStateEx(BLOODY_SUCCUBUS);
 			
-			if ((qs.getInt(Integer.toString(SUCCUBUS_SOLDIER)) >= 12) && (qs.getInt(Integer.toString(SUCCUBUS_WARRIOR)) >= 12) && (qs.getInt(Integer.toString(SUCCUBUS_ARCHER)) >= 8) && (qs.getInt(Integer.toString(SUCCUBUS_SHAMAN)) >= 8) && (qs.getInt(Integer.toString(BLOODY_SUCCUBUS)) >= 5))
+			if ((killedSuccubusSoldiers == 12) && (killedSuccubusWarriors == 12) && (killedSuccubusArchers == 8) && (killedSuccubusShamans == 8) && (killedBloodySuccubuses == 5))
 			{
 				qs.setCond(2, true);
 			}
 		}
+	}
+	
+	@Override
+	public Set<NpcLogListHolder> getNpcLogList(Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs != null) && qs.isCond(1))
+		{
+			final Set<NpcLogListHolder> npcLogList = new HashSet<>(5);
+			npcLogList.add(new NpcLogListHolder(SUCCUBUS_SOLDIER, false, qs.getMemoStateEx(SUCCUBUS_SOLDIER)));
+			npcLogList.add(new NpcLogListHolder(SUCCUBUS_WARRIOR, false, qs.getMemoStateEx(SUCCUBUS_WARRIOR)));
+			npcLogList.add(new NpcLogListHolder(SUCCUBUS_ARCHER, false, qs.getMemoStateEx(SUCCUBUS_ARCHER)));
+			npcLogList.add(new NpcLogListHolder(SUCCUBUS_SHAMAN, false, qs.getMemoStateEx(SUCCUBUS_SHAMAN)));
+			npcLogList.add(new NpcLogListHolder(BLOODY_SUCCUBUS, false, qs.getMemoStateEx(BLOODY_SUCCUBUS)));
+			return npcLogList;
+		}
+		
+		return super.getNpcLogList(player);
 	}
 }

@@ -219,7 +219,7 @@
 		<mpConsume>100</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>110000</power>
@@ -340,7 +340,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5000</power>
@@ -372,7 +372,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>6000</power>
@@ -387,7 +387,7 @@
 		<operateType>A1</operateType>
 		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
-		<castRange>300</castRange>
+		<castRange>800</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>900</effectRange>
@@ -405,7 +405,7 @@
 		<operateType>A1</operateType>
 		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
-		<castRange>300</castRange>
+		<castRange>800</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>900</effectRange>
@@ -448,6 +448,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="29620" toLevel="1" name="Rush">
 		<!-- Rushes towards the enemy inflicting P. damage. -->
@@ -482,7 +483,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5000</power>
@@ -559,7 +560,7 @@
 		<magicLevel>115</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -590,6 +591,7 @@
 		<magicLevel>115</magicLevel>
 		<reuseDelay>45000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -704,10 +706,7 @@
 		<!-- Level 10: Acquired XP/ SP +10% -->
 		<icon>icon.skilltransform4</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<affectScope>SINGLE</affectScope>
 		<abnormalTime>-1</abnormalTime>
-		<isMagic>4</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
 		<effects>
@@ -754,10 +753,7 @@
 		<!-- Level 10: Weapon P./ M. Atk. +50. -->
 		<icon>icon.skilltransform2</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<affectScope>SINGLE</affectScope>
 		<abnormalTime>-1</abnormalTime>
-		<isMagic>4</isMagic>
 		<effects>
 			<effect name="WeaponBonusPhysicalAttack">
 				<amount>
@@ -802,10 +798,7 @@
 		<!-- Level 10: P./ M. Def. +10%. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<affectScope>SINGLE</affectScope>
 		<abnormalTime>-1</abnormalTime>
-		<isMagic>4</isMagic>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>
@@ -847,10 +840,7 @@
 		<!-- Level 5: All stats +3 -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<affectScope>SINGLE</affectScope>
 		<abnormalTime>-1</abnormalTime>
-		<isMagic>4</isMagic>
 		<effects>
 			<effect name="StatUp">
 				<amount>
@@ -1476,6 +1466,7 @@
 		<mpConsume>100</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>200000</power>
@@ -1636,9 +1627,14 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
-		<reuseDelay>1000</reuseDelay>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>4</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>60893</itemConsumeId> <!-- Illusory Equipment Points - 10 -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="IllusoryPoints">
+			<effect name="AddIllusoryPoints">
 				<amount>10</amount>
 			</effect>
 		</effects>
@@ -1648,11 +1644,15 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
-		<reuseDelay>1000</reuseDelay>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>4</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>60894</itemConsumeId> <!-- Illusory Equipment Points Coupon -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="IllusoryPoints">
+			<effect name="AddIllusoryMaxPoints">
 				<amount>100</amount>
-				<maxPoints>true</maxPoints>
 			</effect>
 		</effects>
 	</skill>
@@ -2167,9 +2167,14 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
-		<reuseDelay>1000</reuseDelay>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>4</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>60909</itemConsumeId> <!-- Illusory Equipment Points - 30 -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="IllusoryPoints">
+			<effect name="AddIllusoryPoints">
 				<amount>30</amount>
 			</effect>
 		</effects>

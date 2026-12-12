@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client that the auto-fishing feature is available.<br>
+ * It is used to enable the corresponding UI elements for the player.
  * @author bit
  */
 public class ExAutoFishAvailable extends ServerPacket
@@ -31,6 +33,11 @@ public class ExAutoFishAvailable extends ServerPacket
 	
 	private final boolean _available;
 	
+	/**
+	 * Creates a new instance of {@code ExAutoFishAvailable}.<br>
+	 * Sets the availability status for the auto-fishing feature.
+	 * @param available The boolean value indicating if the feature is enabled.
+	 */
 	private ExAutoFishAvailable(boolean available)
 	{
 		_available = available;

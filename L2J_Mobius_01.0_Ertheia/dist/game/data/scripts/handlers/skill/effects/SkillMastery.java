@@ -24,17 +24,31 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for skill mastery effects in the game.<br>
+ * This class manages how specific skills interact with player stats and progression.<br>
+ * It extends {@code AbstractEffect} to apply these mechanics to a {@code Creature}.
  * @author Sdw
  */
 public class SkillMastery extends AbstractEffect
 {
 	private final Double _stat;
 	
+	/**
+	 * Creates a new {@code SkillMastery} effect.<br>
+	 * This constructor initializes the mastery based on provided statistics.
+	 * @param params The {@code StatSet} containing the required configuration data.
+	 */
 	public SkillMastery(StatSet params)
 	{
 		_stat = Double.valueOf(params.getEnum("stat", BaseStat.class, BaseStat.STR).ordinal());
 	}
 	
+	/**
+	 * Applies a stat boost to a specific creature.<br>
+	 * This method increases the {@code Stat.SKILL_MASTERY} value of the target.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

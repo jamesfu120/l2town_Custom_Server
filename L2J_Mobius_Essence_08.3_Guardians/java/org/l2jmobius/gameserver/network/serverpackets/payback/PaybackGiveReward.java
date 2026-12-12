@@ -25,12 +25,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to notify it of a reward being granted.<br>
+ * It handles the visual and data updates for receiving items or currency during a payback event.
+ */
 public class PaybackGiveReward extends ServerPacket
 {
 	private final boolean _status;
 	private final int _eventID;
 	private final int _index;
 	
+	/**
+	 * Creates a new {@code PaybackGiveReward} packet.<br>
+	 * This packet handles reward distribution for specific events.
+	 * @param status The success status of the operation.
+	 * @param eventID The unique identifier for the event.
+	 * @param index The position or index of the reward.
+	 */
 	public PaybackGiveReward(boolean status, int eventID, int index)
 	{
 		_status = status;

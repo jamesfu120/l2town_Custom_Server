@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of resistance against soulshot skills.<br>
+ * This effect modifies the character's stats to reduce damage from specific skill types.
  * @author Mobius
  */
 public class SoulshotResistance extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code SoulshotResistance} effect.<br>
+	 * This constructor initializes the resistance based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public SoulshotResistance(StatSet params)
 	{
 		super(params, Stat.SOULSHOT_RESISTANCE);

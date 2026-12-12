@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionSlotItemType.
+ * Represents a specific type of item required within an inventory slot to satisfy a condition.<br>
+ * This class is used to define requirements for {@code Skill} mechanics based on held items.
  * @author mkizub
  */
 public class ConditionSlotItemType extends ConditionInventory
@@ -30,9 +31,10 @@ public class ConditionSlotItemType extends ConditionInventory
 	private final int _mask;
 	
 	/**
-	 * Instantiates a new condition slot item type.
-	 * @param slot the slot
-	 * @param mask the mask
+	 * Creates a new instance of {@code ConditionSlotItemType}.<br>
+	 * This constructor initializes the slot and the bitmask.
+	 * @param slot The index of the inventory slot.
+	 * @param mask The bitmask used to filter items.
 	 */
 	public ConditionSlotItemType(int slot, int mask)
 	{
@@ -40,6 +42,17 @@ public class ConditionSlotItemType extends ConditionInventory
 		_mask = mask;
 	}
 	
+	/**
+	 * Checks if the effector meets specific item requirements.<br>
+	 * This method verifies that the {@code effector} is a player.<br>
+	 * It also checks if an item exists in the correct slot.<br>
+	 * Finally, it validates the item mask against the required bitmask.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The template of the item involved.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

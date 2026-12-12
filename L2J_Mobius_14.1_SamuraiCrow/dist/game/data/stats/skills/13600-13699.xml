@@ -182,7 +182,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -197,7 +197,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -207,7 +207,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -294,7 +294,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -304,7 +304,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>10</HOLD>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -314,7 +314,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>10</BLEED>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -324,7 +324,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>10</PARALYZE>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -334,7 +334,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -349,7 +349,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>10</BLEED>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -359,7 +359,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -369,7 +369,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -379,7 +379,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>10</SHOCK>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -394,7 +394,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -419,7 +419,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -439,7 +439,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -449,7 +449,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -459,7 +459,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1185,10 +1185,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>40</SHOCK>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>40</SHOCK>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1210,10 +1210,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>40</HOLD>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>40</HOLD>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1235,10 +1235,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>40</BLEED>
+				<INFECTION>40</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>40</BLEED>
+				<INFECTION>40</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1260,10 +1260,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>40</PARALYZE>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>40</PARALYZE>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1285,10 +1285,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>40</DERANGEMENT>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>40</DERANGEMENT>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1310,10 +1310,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>40</SLEEP>
+				<STUPOR>40</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>40</SLEEP>
+				<STUPOR>40</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1335,10 +1335,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>40</POISON>
+				<INFECTION>40</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>40</POISON>
+				<INFECTION>40</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1360,16 +1360,16 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKBACK>40</KNOCKBACK>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>40</KNOCKBACK>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>40</KNOCKDOWN>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>40</KNOCKDOWN>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1391,10 +1391,10 @@
 				<chance>100</chance>
 			</effect>
 			<effect name="AttackTrait">
-				<AIRBIND>40</AIRBIND>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>40</AIRBIND>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>

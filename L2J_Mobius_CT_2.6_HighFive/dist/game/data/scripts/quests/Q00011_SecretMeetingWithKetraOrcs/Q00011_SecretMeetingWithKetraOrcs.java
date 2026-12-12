@@ -27,9 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Secret Meeting With Ketra Orcs (11)<br>
- * Original Jython script by Emperorc.
- * @author nonom
+ * Secret Meeting With Ketra Orcs (11)
+ * @author Mobius
  */
 public class Q00011_SecretMeetingWithKetraOrcs extends Quest
 {
@@ -52,45 +51,58 @@ public class Q00011_SecretMeetingWithKetraOrcs extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
 			case "31296-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 74))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "31256-02.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isStarted() || !qs.isCond(1))
 				{
-					qs.setCond(2, true);
-					giveItems(player, BOX, 1);
+					return null;
 				}
+				
+				qs.setCond(2, true);
+				giveItems(player, BOX, 1);
 				break;
 			}
 			case "31371-02.html":
 			{
-				if (qs.isCond(2) && hasQuestItems(player, BOX))
+				if (!qs.isStarted() || !qs.isCond(2))
 				{
-					addExpAndSp(player, 233125, 18142);
-					qs.exitQuest(false, true);
+					return null;
 				}
-				else
+				
+				if (!hasQuestItems(player, BOX))
 				{
-					htmltext = "31371-03.html";
+					return "31371-03.html";
 				}
+				
+				addExpAndSp(player, 82045, 6047);
+				qs.exitQuest(false, true);
 				break;
+			}
+			default:
+			{
+				return null;
 			}
 		}
 		
-		return htmltext;
+		return event;
 	}
 	
 	@Override

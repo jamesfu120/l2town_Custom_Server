@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAskJoinPartyRoom;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format: (ch) S
+ * This packet is sent by the client to request joining a specific party room.<br>
+ * It contains the {@code (ch)} character and the {@code S} string identifier.
  * @author -Wooden-, Tryskell
  */
 public class RequestAskJoinPartyRoom extends ClientPacket

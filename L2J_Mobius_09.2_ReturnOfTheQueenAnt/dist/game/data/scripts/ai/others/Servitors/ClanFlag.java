@@ -27,9 +27,11 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for {@code ClanFlag} objects in the game world.<br>
+ * It manages interactions between players, NPCs, and clans regarding flag ownership.<br>
+ * It extends the {@code Script} class to provide specific behaviors for these entities.
  * @author Mobius
  */
 public class ClanFlag extends Script
@@ -41,20 +43,38 @@ public class ClanFlag extends Script
 	private static final SkillHolder BUFF = new SkillHolder(15095, 1);
 	private static final SkillHolder DEBUFF = new SkillHolder(15096, 1);
 	
+	/**
+	 * Private constructor for the {@code ClanFlag} class.<br>
+	 * This constructor registers the {@code CLAN_FLAG} spawn ID.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private ClanFlag()
 	{
 		addSpawnId(CLAN_FLAG);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} is first created.<br>
+	 * It initializes the timers for the script.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		getTimers().addTimer("END_OF_LIFE", 1800000, npc, null);
-		getTimers().addTimer("SKILL_CAST", 1000, npc, null);
+		startScriptTimer("END_OF_LIFE", 1800000, npc);
+		startScriptTimer("SKILL_CAST", 1000, npc);
 	}
 	
+	/**
+	 * Handles periodic events for the {@code ClanFlag} script.<br>
+	 * This method processes logic based on specific timer event names.<br>
+	 * It manages buff and debuff applications between clans.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -83,23 +103,28 @@ public class ClanFlag extends Script
 								}
 							}
 						});
-						getTimers().addTimer("SKILL_CAST", 3000, npc, null);
+						startScriptTimer("SKILL_CAST", 3000, npc);
 						return;
 					}
 				}
 				
-				getTimers().addTimer("END_OF_LIFE", 100, npc, null);
+				startScriptTimer("END_OF_LIFE", 100, npc);
 				break;
 			}
 			case "END_OF_LIFE":
 			{
-				getTimers().cancelTimer("SKILL_CAST", npc, null);
+				cancelScriptTimer("SKILL_CAST", npc);
 				npc.deleteMe();
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ClanFlag} script.<br>
+	 * It initializes a new instance of the {@code ClanFlag} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanFlag();

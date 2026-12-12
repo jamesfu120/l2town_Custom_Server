@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Artisan (418)
+ */
 public class Q00418_PathOfTheArtisan extends Quest
 {
 	// NPCs
@@ -91,39 +94,64 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30527-06.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.DWARVEN_FIGHTER) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, SILVERA_RING, 1);
 				break;
 			}
 			case "30527-08a.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SILVERA_RING))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, BOOGLE_RATMAN_LEADER_TOOTH, -1);
 				takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
-				takeItems(player, SILVERA_RING, 1);
+				takeItems(player, SILVERA_RING, -1);
 				giveItems(player, FIRST_PASS_CERTIFICATE, 1);
 				break;
 			}
 			case "30527-08b.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SILVERA_RING))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				takeItems(player, BOOGLE_RATMAN_LEADER_TOOTH, -1);
 				takeItems(player, BOOGLE_RATMAN_TOOTH, -1);
-				takeItems(player, SILVERA_RING, 1);
+				takeItems(player, SILVERA_RING, -1);
 				break;
 			}
 			case "30317-04.htm":
 			case "30317-07.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, FIRST_PASS_CERTIFICATE))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				giveItems(player, KLUTO_LETTER, 1);
 				break;
 			}
 			case "30317-10.htm":
 			{
-				takeItems(player, FIRST_PASS_CERTIFICATE, 1);
-				takeItems(player, SECOND_PASS_CERTIFICATE, 1);
-				takeItems(player, SECRET_BOX, 1);
+				if (!st.isCond(7) || !hasQuestItems(player, FIRST_PASS_CERTIFICATE, SECOND_PASS_CERTIFICATE, SECRET_BOX))
+				{
+					break;
+				}
+				
+				takeItems(player, FIRST_PASS_CERTIFICATE, -1);
+				takeItems(player, SECOND_PASS_CERTIFICATE, -1);
+				takeItems(player, SECRET_BOX, -1);
 				giveItems(player, FINAL_PASS_CERTIFICATE, 1);
 				addExpAndSp(player, 3200, 6980);
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -136,9 +164,14 @@ public class Q00418_PathOfTheArtisan extends Quest
 			case "31963-10.htm":
 			case "31956-04.htm":
 			{
-				takeItems(player, FIRST_PASS_CERTIFICATE, 1);
-				takeItems(player, SECOND_PASS_CERTIFICATE, 1);
-				takeItems(player, SECRET_BOX, 1);
+				if (!st.isCond(12) || !hasQuestItems(player, FIRST_PASS_CERTIFICATE, SECOND_PASS_CERTIFICATE, SECRET_BOX))
+				{
+					break;
+				}
+				
+				takeItems(player, FIRST_PASS_CERTIFICATE, -1);
+				takeItems(player, SECOND_PASS_CERTIFICATE, -1);
+				takeItems(player, SECRET_BOX, -1);
 				giveItems(player, FINAL_PASS_CERTIFICATE, 1);
 				addExpAndSp(player, 3200, 3490);
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -147,6 +180,11 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30298-03.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, KLUTO_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				takeItems(player, KLUTO_LETTER, -1);
 				giveItems(player, FOOTPRINT_OF_THIEF, 1);
@@ -154,6 +192,11 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "30298-06.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, FOOTPRINT_OF_THIEF, STOLEN_SECRET_BOX))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				takeItems(player, FOOTPRINT_OF_THIEF, -1);
 				takeItems(player, STOLEN_SECRET_BOX, -1);
@@ -163,21 +206,41 @@ public class Q00418_PathOfTheArtisan extends Quest
 			}
 			case "32052-06.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				break;
 			}
 			case "31963-04.htm":
 			{
+				if (!st.isCond(9))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
 				break;
 			}
 			case "31963-05.htm":
 			{
+				if (!st.isCond(10))
+				{
+					break;
+				}
+				
 				st.setCond(11, true);
 				break;
 			}
 			case "31963-07.htm":
 			{
+				if (!st.isCond(11))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
 				break;
 			}

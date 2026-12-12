@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Healer(226)
+ */
 public class Q00226_TestOfTheHealer extends Quest
 {
 	// NPCs
@@ -69,7 +72,6 @@ public class Q00226_TestOfTheHealer extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_HEALER = 2820;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	// Misc
 	private Npc _tatoma;
@@ -98,32 +100,41 @@ public class Q00226_TestOfTheHealer extends Quest
 		{
 			case "30473-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, REPORT_OF_PERRIN, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30473-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30473-09.htm":
 			{
-				takeItems(player, GOLDEN_STATUE, 1);
+				if (!st.isStarted() || !hasQuestItems(player, GOLDEN_STATUE))
+				{
+					break;
+				}
+				
+				takeItems(player, GOLDEN_STATUE, -1);
 				giveItems(player, MARK_OF_HEALER, 1);
-				addExpAndSp(player, 134839, 50000);
+				addExpAndSp(player, 37000, 4500);
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 				st.exitQuest(false, true);
 				break;
 			}
 			case "30428-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				if (_tatoma == null)
 				{
 					_tatoma = addSpawn(TATOMA, -93254, 147559, -2679, 0, false, 0);
-					startQuestTimer("tatoma_despawn", 200000, null, player, false);
+					startScriptTimer("tatoma_despawn", 200000, player, false);
 				}
 				break;
 			}
@@ -148,53 +159,81 @@ public class Q00226_TestOfTheHealer extends Quest
 			}
 			case "30658-07.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				break;
 			}
 			case "30660-03.htm":
 			{
+				if (!st.isCond(7) || !hasQuestItems(player, PICTURE_OF_WINDY))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
-				takeItems(player, PICTURE_OF_WINDY, 1);
+				takeItems(player, PICTURE_OF_WINDY, -1);
 				giveItems(player, WINDY_PEBBLES, 1);
 				break;
 			}
 			case "30674-02.htm":
 			{
+				if (!st.isCond(10) || !hasQuestItems(player, ORDER_OF_SORIUS))
+				{
+					break;
+				}
+				
 				st.setCond(11, true);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_BEFORE_BATTLE);
-				takeItems(player, ORDER_OF_SORIUS, 1);
+				takeItems(player, ORDER_OF_SORIUS, -1);
 				if (_letoLeader == null)
 				{
 					_letoLeader = addSpawn(LETO_LIZARDMAN_LEADER, -97441, 106585, -3405, 0, false, 0);
-					startQuestTimer("leto_leader_despawn", 200000, null, player, false);
+					startScriptTimer("leto_leader_despawn", 200000, player, false);
 				}
 				break;
 			}
 			case "30665-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, SECRET_LETTER_1, SECRET_LETTER_2, SECRET_LETTER_3, SECRET_LETTER_4))
+				{
+					break;
+				}
+				
 				st.setCond(22, true);
-				takeItems(player, SECRET_LETTER_1, 1);
-				takeItems(player, SECRET_LETTER_2, 1);
-				takeItems(player, SECRET_LETTER_3, 1);
-				takeItems(player, SECRET_LETTER_4, 1);
+				takeItems(player, SECRET_LETTER_1, -1);
+				takeItems(player, SECRET_LETTER_2, -1);
+				takeItems(player, SECRET_LETTER_3, -1);
+				takeItems(player, SECRET_LETTER_4, -1);
 				giveItems(player, KRISTINA_LETTER, 1);
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "tatoma_despawn":
 			{
 				_tatoma.deleteMe();
 				_tatoma = null;
-				return null;
+				break;
 			}
 			case "leto_leader_despawn":
 			{
 				_letoLeader.deleteMe();
 				_letoLeader = null;
-				return null;
+				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -238,7 +277,7 @@ public class Q00226_TestOfTheHealer extends Quest
 							{
 								htmltext = "30473-06.htm";
 								giveItems(player, MARK_OF_HEALER, 1);
-								addExpAndSp(player, 118304, 26250);
+								addExpAndSp(player, 32000, 4100);
 								player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 								st.exitQuest(false, true);
 							}
@@ -259,7 +298,7 @@ public class Q00226_TestOfTheHealer extends Quest
 						{
 							htmltext = "30428-03.htm";
 							st.setCond(4, true);
-							takeItems(player, REPORT_OF_PERRIN, 1);
+							takeItems(player, REPORT_OF_PERRIN, -1);
 						}
 						else
 						{
@@ -309,7 +348,7 @@ public class Q00226_TestOfTheHealer extends Quest
 						{
 							htmltext = "30658-06.htm";
 							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							takeItems(player, WINDY_PEBBLES, 1);
+							takeItems(player, WINDY_PEBBLES, -1);
 							giveItems(player, GOLDEN_STATUE, 1);
 						}
 						else if (cond > 8)
@@ -346,7 +385,7 @@ public class Q00226_TestOfTheHealer extends Quest
 						{
 							htmltext = "30327-03.htm";
 							st.setCond(23, true);
-							takeItems(player, KRISTINA_LETTER, 1);
+							takeItems(player, KRISTINA_LETTER, -1);
 						}
 						else if (cond == 23)
 						{
@@ -366,7 +405,7 @@ public class Q00226_TestOfTheHealer extends Quest
 							if (_letoLeader == null)
 							{
 								_letoLeader = addSpawn(LETO_LIZARDMAN_LEADER, -97441, 106585, -3405, 0, false, 0);
-								startQuestTimer("leto_leader_despawn", 200000, null, player, false);
+								startScriptTimer("leto_leader_despawn", 200000, player, false);
 							}
 						}
 						else if (cond == 12)
@@ -504,7 +543,7 @@ public class Q00226_TestOfTheHealer extends Quest
 				}
 				
 				_tatoma = null;
-				cancelQuestTimer("tatoma_despawn", null, player);
+				cancelScriptTimer("tatoma_despawn", player);
 				break;
 			}
 			case LETO_LIZARDMAN_LEADER:
@@ -516,7 +555,7 @@ public class Q00226_TestOfTheHealer extends Quest
 				}
 				
 				_letoLeader = null;
-				cancelQuestTimer("leto_leader_despawn", null, player);
+				cancelScriptTimer("leto_leader_despawn", player);
 				break;
 			}
 			case LETO_LIZARDMAN_ASSASSIN:

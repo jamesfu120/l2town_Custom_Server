@@ -36,6 +36,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to enchant an item with a specific attribute.<br>
+ * This packet processes the logic for applying extra attributes to items.<br>
+ * It validates the request and sends back the result to the player.
  * @author Mobius
  */
 public class RequestExEnchantItemAttribute extends ClientPacket
@@ -145,13 +148,14 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 		AttributeType elementToAdd = ElementalAttributeData.getInstance().getItemElement(stoneId);
 		
 		// Armors have the opposite element.
-		if (item.isArmor())
+		final boolean itemIsArmor = item.isArmor();
+		if (itemIsArmor)
 		{
 			elementToAdd = elementToAdd.getOpposite();
 		}
 		
 		final AttributeHolder oldElement = item.getAttribute(elementToAdd);
-		if ((item.isWeapon() && (oldElement != null) && (oldElement.getType() != elementToAdd) && (oldElement.getType() != AttributeType.NONE)) || (item.isArmor() && (item.getAttribute(elementToAdd) == null) && (item.getAttributes() != null) && (item.getAttributes().size() >= 3)))
+		if ((item.isWeapon() && (oldElement != null) && (oldElement.getType() != elementToAdd) && (oldElement.getType() != AttributeType.NONE)) || (itemIsArmor && (item.getAttribute(elementToAdd) == null) && (item.getAttributes() != null) && (item.getAttributes().size() >= 3)))
 		{
 			player.sendPacket(SystemMessageId.ANOTHER_ELEMENTAL_POWER_HAS_ALREADY_BEEN_ADDED_THIS_ELEMENTAL_POWER_CANNOT_BE_ADDED);
 			player.removeRequest(request.getClass());
@@ -162,7 +166,7 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 		final AttributeType opositeElement = elementToAdd.getOpposite();
 		final int limit = getLimit(item, stoneId);
 		int powerToAdd = getPowerToAdd(stoneId, elementValue, item);
-		if (item.isArmor() && (item.getAttributes() != null))
+		if (itemIsArmor && (item.getAttributes() != null))
 		{
 			// Can't add opposite element.
 			for (AttributeHolder attribute : item.getAttributes())
@@ -216,14 +220,14 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 		player.destroyItem(ItemProcessType.FEE, stone, usedStones, player, true);
 		final AttributeHolder newElement = item.getAttribute(elementToAdd);
 		final int newValue = newElement != null ? newElement.getValue() : 0;
-		final AttributeType realElement = item.isArmor() ? opositeElement : elementToAdd;
+		final AttributeType realElement = itemIsArmor ? opositeElement : elementToAdd;
 		final InventoryUpdate iu = new InventoryUpdate();
 		if (successfulAttempts > 0)
 		{
 			SystemMessage sm;
 			if (item.getEnchantLevel() == 0)
 			{
-				if (item.isArmor())
+				if (itemIsArmor)
 				{
 					sm = new SystemMessage(SystemMessageId.THE_S2_S_ATTRIBUTE_WAS_SUCCESSFULLY_BESTOWED_ON_S1_AND_RESISTANCE_TO_S3_WAS_INCREASED);
 				}
@@ -234,14 +238,14 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 				
 				sm.addItemName(item);
 				sm.addAttribute(realElement.getClientId());
-				if (item.isArmor())
+				if (itemIsArmor)
 				{
 					sm.addAttribute(realElement.getOpposite().getClientId());
 				}
 			}
 			else
 			{
-				if (item.isArmor())
+				if (itemIsArmor)
 				{
 					sm = new SystemMessage(SystemMessageId.S3_POWER_HAS_BEEN_ADDED_TO_S1_S2_S4_RESISTANCE_IS_INCREASED);
 				}
@@ -253,7 +257,7 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 				sm.addInt(item.getEnchantLevel());
 				sm.addItemName(item);
 				sm.addAttribute(realElement.getClientId());
-				if (item.isArmor())
+				if (itemIsArmor)
 				{
 					sm.addAttribute(realElement.getOpposite().getClientId());
 				}
@@ -292,12 +296,23 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 		player.sendInventoryUpdate(iu);
 	}
 	
+	/**
+	 * Adds an elemental attribute to a specific item.<br>
+	 * This method calculates the new power value based on the stone used.<br>
+	 * It checks if the addition is successful and updates the item attributes accordingly.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param stone The {@code Item} being used as an enchantment stone.
+	 * @param item The target {@code Item} to receive the attribute.
+	 * @param elementToAdd The {@code AttributeType} of the element to add.
+	 * @return Returns {@code 1} if the operation succeeded, {@code 0} if it failed, or {@code -1} if the action was cancelled.
+	 */
 	private int addElement(Player player, Item stone, Item item, AttributeType elementToAdd)
 	{
+		final int stoneId = stone.getId();
 		final AttributeHolder oldElement = item.getAttribute(elementToAdd);
 		final int elementValue = oldElement == null ? 0 : oldElement.getValue();
-		final int limit = getLimit(item, stone.getId());
-		int powerToAdd = getPowerToAdd(stone.getId(), elementValue, item);
+		final int limit = getLimit(item, stoneId);
+		int powerToAdd = getPowerToAdd(stoneId, elementValue, item);
 		int newPower = elementValue + powerToAdd;
 		if (newPower > limit)
 		{
@@ -310,7 +325,7 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 			return -1;
 		}
 		
-		final boolean success = ElementalAttributeData.getInstance().isSuccess(item, stone.getId());
+		final boolean success = ElementalAttributeData.getInstance().isSuccess(item, stoneId);
 		if (success)
 		{
 			item.setAttribute(new AttributeHolder(elementToAdd, newPower), false);
@@ -319,6 +334,13 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 		return success ? 1 : 0;
 	}
 	
+	/**
+	 * Calculates the maximum limit for an elemental attribute.<br>
+	 * This value depends on the item type and the specific stone used.
+	 * @param item The {@code Item} being modified.
+	 * @param sotneId The unique identifier for the stone.
+	 * @return The calculated limit as an {@code int}.
+	 */
 	public int getLimit(Item item, int sotneId)
 	{
 		final ElementalItemHolder elementItem = ElementalAttributeData.getInstance().getItemElemental(sotneId);
@@ -335,13 +357,23 @@ public class RequestExEnchantItemAttribute extends ClientPacket
 		return ElementalAttributeData.ARMOR_VALUES[elementItem.getType().getMaxLevel()];
 	}
 	
+	/**
+	 * Calculates the power value to add based on a stone and an item.<br>
+	 * It checks for elemental data associated with the {@code stoneId}.<br>
+	 * If no specific power is found, it returns bonuses based on the item type.
+	 * @param stoneId The unique identifier of the stone.
+	 * @param oldValue The current value of the attribute.
+	 * @param item The {@code Item} being modified.
+	 * @return The calculated power to add as an {@code int}.
+	 */
 	public int getPowerToAdd(int stoneId, int oldValue, Item item)
 	{
 		if (ElementalAttributeData.getInstance().getItemElement(stoneId) != AttributeType.NONE)
 		{
-			if (ElementalAttributeData.getInstance().getItemElemental(stoneId).getPower() > 0)
+			final int elementalPower = ElementalAttributeData.getInstance().getItemElemental(stoneId).getPower();
+			if (elementalPower > 0)
 			{
-				return ElementalAttributeData.getInstance().getItemElemental(stoneId).getPower();
+				return elementalPower;
 			}
 			
 			if (item.isWeapon())

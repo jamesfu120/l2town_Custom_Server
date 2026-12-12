@@ -1054,6 +1054,7 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="PhysicalAttack">
@@ -4120,6 +4121,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>180000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>SLEEP</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
@@ -4183,6 +4185,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>300000</reuseDelay>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -4212,6 +4215,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>180000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="Fear" />
@@ -4879,16 +4883,16 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">40</value>
-					<value level="3">60</value>
-					<value level="4">70</value>
-					<value level="5">80</value>
-					<value level="6">100</value>
-					<value level="7">100</value>
-					<value level="8">100</value>
-					<value level="9">100</value>
-					<value level="10">100</value>
+					<value level="1">1</value>
+					<value level="2">4</value>
+					<value level="3">6</value>
+					<value level="4">7</value>
+					<value level="5">8</value>
+					<value level="6">10</value>
+					<value level="7">10</value>
+					<value level="8">10</value>
+					<value level="9">10</value>
+					<value level="10">10</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -5746,7 +5750,7 @@
 					<value level="9">9</value>
 					<value level="10">10</value>
 					<value level="11">11</value>
-					<value level="11">12</value>
+					<value level="12">12</value>
 					<value level="13">13</value>
 					<value level="14">14</value>
 					<value level="15">15</value>
@@ -5775,7 +5779,7 @@
 					<value level="9">9</value>
 					<value level="10">10</value>
 					<value level="11">11</value>
-					<value level="11">12</value>
+					<value level="12">12</value>
 					<value level="13">13</value>
 					<value level="14">14</value>
 					<value level="15">15</value>
@@ -5793,7 +5797,6 @@
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>
-					<value fromLevel="1" toLevel="4">0</value>
 					<value level="5">10</value>
 					<value level="6">20</value>
 					<value level="7">30</value>
@@ -5801,7 +5804,7 @@
 					<value level="9">70</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">240</value>
@@ -5820,7 +5823,6 @@
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
-					<value fromLevel="1" toLevel="4">0</value>
 					<value level="5">10</value>
 					<value level="6">20</value>
 					<value level="7">30</value>
@@ -5828,7 +5830,7 @@
 					<value level="9">70</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">240</value>
@@ -5847,10 +5849,9 @@
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
-					<value fromLevel="1" toLevel="9">0</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">240</value>
@@ -5869,10 +5870,9 @@
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
-					<value fromLevel="1" toLevel="9">0</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">240</value>
@@ -6086,7 +6086,6 @@
 					<value level="8">8</value>
 					<value level="9">9</value>
 					<value level="10">10</value>
-					<value level="11">10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -6210,7 +6209,6 @@
 					<value level="8">8</value>
 					<value level="9">9</value>
 					<value level="10">10</value>
-					<value level="11">10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -6444,7 +6442,6 @@
 					<value level="8">8</value>
 					<value level="9">9</value>
 					<value level="10">10</value>
-					<value level="11">10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -6604,7 +6601,6 @@
 					<value level="8">8</value>
 					<value level="9">9</value>
 					<value level="10">10</value>
-					<value level="11">10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>

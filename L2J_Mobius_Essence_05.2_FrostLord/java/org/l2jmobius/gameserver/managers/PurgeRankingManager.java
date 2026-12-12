@@ -37,7 +37,7 @@ import java.util.stream.Collectors;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerPurgeHolder;
@@ -49,6 +49,9 @@ import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationS
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the ranking system for player purges.<br>
+ * This class handles the calculation and retrieval of purge statistics from the database.<br>
+ * It provides data used to display rankings in the game interface.
  * @author Berezkin Nikolay
  */
 public class PurgeRankingManager
@@ -59,6 +62,11 @@ public class PurgeRankingManager
 	private static final String RESTORE_SUBJUGATION = "SELECT *, `points` + `keys` * 1000000 as `total` FROM `character_purge` WHERE `category`=? ORDER BY `total` DESC";
 	private static final String DELETE_SUBJUGATION = "DELETE FROM character_purge WHERE charId=? and category=?";
 	
+	/**
+	 * Initializes the {@code PurgeRankingManager}.<br>
+	 * It updates the rankings from the database immediately.<br>
+	 * It also schedules a recurring task to refresh the data every 5 minutes.
+	 */
 	public PurgeRankingManager()
 	{
 		updateRankingFromDB();
@@ -72,6 +80,11 @@ public class PurgeRankingManager
 		ThreadPool.scheduleAtFixedRate(this::updateRankingFromDB, (nextDate - Calendar.getInstance().get(Calendar.MINUTE)) > 0 ? (long) (nextDate - Calendar.getInstance().get(Calendar.MINUTE)) * 60 * 1000 : (long) ((nextDate + 60) - Calendar.getInstance().get(Calendar.MINUTE)) * 60 * 1000, 300000);
 	}
 	
+	/**
+	 * This method updates the purge rankings from the database.<br>
+	 * It handles weekly reward distribution for top players.<br>
+	 * It clears and restores the internal ranking data.
+	 */
 	private void updateRankingFromDB()
 	{
 		// Weekly rewards.
@@ -81,12 +94,13 @@ public class PurgeRankingManager
 			GlobalVariablesManager.getInstance().set(GlobalVariablesManager.PURGE_REWARD_TIME, System.currentTimeMillis());
 			for (int category = 1; category <= 7; category++)
 			{
-				if (getTop5(category) != null)
+				final Map<String, Integer> top5 = getTop5(category);
+				if (top5 != null)
 				{
 					int counter = 0;
-					for (Entry<String, Integer> purgeData : getTop5(category).entrySet())
+					for (Entry<String, Integer> purgeData : top5.entrySet())
 					{
-						final int charId = CharInfoTable.getInstance().getIdByName(purgeData.getKey());
+						final int charId = PlayerInfoTable.getInstance().getIdByName(purgeData.getKey());
 						final MailMessage msg = new MailMessage(charId, GeneralConfig.SUBJUGATION_TOPIC_HEADER, GeneralConfig.SUBJUGATION_TOPIC_BODY, MailType.PURGE_REWARD);
 						final Mail attachment = msg.createAttachments();
 						int reward;
@@ -177,6 +191,12 @@ public class PurgeRankingManager
 		}
 	}
 	
+	/**
+	 * Restores the ranking data for a specific category from the database.<br>
+	 * This method populates the internal ranking map using the {@code RESTORE_SUBJUGATION} query.<br>
+	 * It handles potential database errors by logging a severe error message.
+	 * @param category The unique identifier for the ranking category to restore.
+	 */
 	private void restoreByCategories(int category)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -206,6 +226,12 @@ public class PurgeRankingManager
 		}
 	}
 	
+	/**
+	 * Retrieves the top 5 players for a specific category.<br>
+	 * The results are sorted by points in descending order.
+	 * @param category The unique identifier for the ranking category.
+	 * @return A {@code Map<String, Integer>} containing player names and their corresponding scores.
+	 */
 	public Map<String, Integer> getTop5(int category)
 	{
 		Map<String, Integer> top5 = new HashMap<>();
@@ -224,7 +250,7 @@ public class PurgeRankingManager
 					continue;
 				}
 				
-				final String charName = CharInfoTable.getInstance().getNameById(ss.getInt("charId"));
+				final String charName = PlayerInfoTable.getInstance().getNameById(ss.getInt("charId"));
 				final int points = ss.getInt("points");
 				top5.put(charName, points);
 			}
@@ -236,6 +262,13 @@ public class PurgeRankingManager
 		return top5.entrySet().stream().sorted(Entry.<String, Integer> comparingByValue().reversed()).collect(Collectors.toMap(Entry::getKey, Entry::getValue, (_, e2) -> e2, LinkedHashMap::new));
 	}
 	
+	/**
+	 * Retrieves the rating and points for a specific player in a given category.<br>
+	 * If the player or category is not found, it returns a {@code SimpleEntry} with values of 0.
+	 * @param category The unique identifier for the ranking category.
+	 * @param charId The unique identifier for the character.
+	 * @return A {@code SimpleEntry} containing the rank and points.
+	 */
 	public SimpleEntry<Integer, Integer> getPlayerRating(int category, int charId)
 	{
 		if (_ranking.get(category) == null)
@@ -246,17 +279,23 @@ public class PurgeRankingManager
 		final Optional<Entry<Integer, StatSet>> player = _ranking.get(category).entrySet().stream().filter(it -> it.getValue().getInt("charId") == charId).findFirst();
 		if (player.isPresent())
 		{
-			if (player.get().getValue() == null)
+			final Entry<Integer, StatSet> entry = player.get();
+			if (entry.getValue() == null)
 			{
 				return new SimpleEntry<>(0, 0);
 			}
 			
-			return new SimpleEntry<>(player.get().getKey(), player.get().getValue().getInt("points"));
+			return new SimpleEntry<>(entry.getKey(), entry.getValue().getInt("points"));
 		}
 		
 		return new SimpleEntry<>(0, 0);
 	}
 	
+	/**
+	 * Provides the global instance of the {@code PurgeRankingManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The single instance of {@code PurgeRankingManager}.
+	 */
 	public static PurgeRankingManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

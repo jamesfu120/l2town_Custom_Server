@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.olympiad.CompetitionType;
 
 /**
+ * This class holds the data for an olympiad match result event.<br>
+ * It is triggered when a competition concludes to provide information about the winners and participants.
  * @author UnAfraid
  */
 public class OnOlympiadMatchResult implements IBaseEvent
@@ -30,6 +32,14 @@ public class OnOlympiadMatchResult implements IBaseEvent
 	private final Player _loser;
 	private final CompetitionType _type;
 	
+	/**
+	 * Creates a new {@code OnOlympiadMatchResult} object.<br>
+	 * This constructor stores the results of an olympiad match.<br>
+	 * It records who won, who lost, and the specific competition type.
+	 * @param winner The {@code Player} who won the match.
+	 * @param looser The {@code Player} who lost the match.
+	 * @param type The {@code CompetitionType} of the olympiad.
+	 */
 	public OnOlympiadMatchResult(Player winner, Player looser, CompetitionType type)
 	{
 		_winner = winner;
@@ -37,21 +47,40 @@ public class OnOlympiadMatchResult implements IBaseEvent
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the winner of the olympiad match.<br>
+	 * This method returns the {@code Player} who won the competition.
+	 * @return the winning {@code Player} object.
+	 */
 	public Player getWinner()
 	{
 		return _winner;
 	}
 	
+	/**
+	 * Retrieves the player who lost the olympiad match.
+	 * @return the {@code Player} object representing the loser.
+	 */
 	public Player getLoser()
 	{
 		return _loser;
 	}
 	
+	/**
+	 * Retrieves the type of competition for this match result.<br>
+	 * This method returns the {@code CompetitionType} associated with the event.
+	 * @return the {@code CompetitionType} of the match.
+	 */
 	public CompetitionType getCompetitionType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this result.
+	 */
 	@Override
 	public EventType getType()
 	{

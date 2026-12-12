@@ -410,6 +410,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36950" min="1" max="1" chance="100" /> <!-- Welcome Guide -->
 			<item id="36021" min="1" max="1" chance="100" /> <!-- Returning Hero's Potion Pack -->
@@ -427,6 +428,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="FatedSupportBox" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9996" level="1" /> <!-- Destiny Pack -->
 		</skills>
@@ -443,6 +445,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37243" min="1" max="1" chance="100" /> <!-- Steel Yaksa Mace (60-day) -->
 			<item id="37244" min="1" max="1" chance="100" /> <!-- Steel Saber*Sword of Revolution (60-day) -->
@@ -470,6 +473,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37224" min="2" max="2" chance="100" /> <!-- Steel Moonstone Earring (60-day) -->
 			<item id="37226" min="2" max="2" chance="100" /> <!-- Steel Aquastone Ring (60-day) -->
@@ -497,6 +501,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37224" min="2" max="2" chance="100" /> <!-- Steel Moonstone Earring (60-day) -->
 			<item id="37226" min="2" max="2" chance="100" /> <!-- Steel Aquastone Ring (60-day) -->
@@ -527,6 +532,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37224" min="2" max="2" chance="100" /> <!-- Steel Moonstone Earring (60-day) -->
 			<item id="37226" min="2" max="2" chance="100" /> <!-- Steel Aquastone Ring (60-day) -->
@@ -557,6 +563,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37224" min="2" max="2" chance="100" /> <!-- Steel Moonstone Earring (60-day) -->
 			<item id="37226" min="2" max="2" chance="100" /> <!-- Steel Aquastone Ring (60-day) -->
@@ -587,6 +594,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37224" min="2" max="2" chance="100" /> <!-- Steel Moonstone Earring (60-day) -->
 			<item id="37226" min="2" max="2" chance="100" /> <!-- Steel Aquastone Ring (60-day) -->
@@ -621,6 +629,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37224" min="2" max="2" chance="100" /> <!-- Steel Moonstone Earring (60-day) -->
 			<item id="37226" min="2" max="2" chance="100" /> <!-- Steel Aquastone Ring (60-day) -->
@@ -654,6 +663,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -684,6 +694,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -712,6 +723,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -742,6 +754,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -771,6 +784,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -800,6 +814,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -833,6 +848,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37227" min="2" max="2" chance="100" /> <!-- Steel Adamantite Earring (60-day) -->
 			<item id="37229" min="2" max="2" chance="100" /> <!-- Steel Adamantite Ring (60-day) -->
@@ -867,6 +883,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -897,6 +914,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -925,6 +943,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -955,6 +974,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -985,6 +1005,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -1015,6 +1036,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -1050,6 +1072,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37230" min="2" max="2" chance="100" /> <!-- Steel Phoenix Earring (60-day) -->
 			<item id="37232" min="2" max="2" chance="100" /> <!-- Steel Phoenix Ring (60-day) -->
@@ -1084,6 +1107,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1115,6 +1139,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1143,6 +1168,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1174,6 +1200,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1203,6 +1230,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1232,6 +1260,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1267,6 +1296,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37233" min="2" max="2" chance="100" /> <!-- Steel Tateossian Earring (60-day) -->
 			<item id="37235" min="2" max="2" chance="100" /> <!-- Steel Tateossian Ring (60-day) -->
@@ -1302,6 +1332,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1333,6 +1364,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1362,6 +1394,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1393,6 +1426,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1423,6 +1457,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1453,6 +1488,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1489,6 +1525,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37236" min="2" max="2" chance="100" /> <!-- Steel Dynasty Earring (60-day) -->
 			<item id="37238" min="2" max="2" chance="100" /> <!-- Steel Dynasty Ring (60-day) -->
@@ -1525,6 +1562,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1556,6 +1594,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1594,6 +1633,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1622,6 +1662,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1650,6 +1691,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1680,6 +1722,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1716,6 +1759,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1747,6 +1791,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37239" min="2" max="2" chance="100" /> <!-- Steel Immortal Earring (30-day) -->
 			<item id="37241" min="2" max="2" chance="100" /> <!-- Steel Immortal Ring (30-day) -->
@@ -1785,6 +1830,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37359" name="Clan Reward" type="EtcItem">
 		<!-- A reward for those who have donated the most in the clan's growth. Double-click to obtain Beora's Ancient Energy (1 pc.). -->
@@ -1795,6 +1841,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1808,6 +1855,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="3" max="3" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1821,6 +1869,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="4" max="4" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1834,6 +1883,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="5" max="5" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1847,6 +1897,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="6" max="6" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1860,6 +1911,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="6" max="6" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1873,6 +1925,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="7" max="7" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1886,6 +1939,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="7" max="7" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1899,6 +1953,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="8" max="8" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1912,6 +1967,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="10" max="10" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1925,6 +1981,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="12" max="12" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1938,6 +1995,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="13" max="13" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1951,6 +2009,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="14" max="14" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1964,6 +2023,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="15" max="15" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1978,6 +2038,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37374" name="Chaos Pomander" type="EtcItem">
 		<!-- Required for learning the Revelation skills through the Monk of Chaos at the Tomb of Souls. -->
@@ -1990,6 +2051,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37375" name="Chaos Pomander (Dual Class)" type="EtcItem">
 		<!-- Required for learning the Revelation skills through the Monk of Chaos at the Tomb of Souls (dual class only). -->
@@ -2002,6 +2064,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37376" name="Steel Draconic Bow (60-day)" type="Weapon">
 		<!-- Draconic Bow with limited ability enhancement (enchantment, soul crystal enhancement and augmenting). 60 days. -->
@@ -2296,6 +2359,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9997" level="1" /> <!-- Steel Door Guild Low-grade Reward Pack -->
 		</skills>
@@ -2312,6 +2376,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9998" level="1" /> <!-- Steel Door Guild Mid-grade Reward Box -->
 		</skills>
@@ -2328,6 +2393,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9999" level="1" /> <!-- Steel Door Guild High-grade Reward Box -->
 		</skills>
@@ -2344,6 +2410,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="10000" level="1" /> <!-- Steel Door Guild Top-grade Reward Box -->
 		</skills>
@@ -2359,6 +2426,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17000" level="1" /> <!-- SP Scroll: 1000 -->
 		</skills>
@@ -2372,6 +2440,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37422" min="1" max="1" chance="6.25" /> <!-- Appearance Stone: Emerald Weapon - Crossbow -->
 			<item id="37418" min="1" max="1" chance="6.25" /> <!-- Appearance Stone: Emerald Weapon - Two-handed Sword -->
@@ -2401,6 +2470,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17047" level="1" /> <!-- Remove Trick -->
 		</skills>
@@ -2414,6 +2484,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17045" level="1" /> <!-- Black Anvil Guild's Dimensional Chest -->
 		</skills>
@@ -2427,6 +2498,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17046" level="1" /> <!-- Dimensional Castle Lord's Support Box -->
 		</skills>

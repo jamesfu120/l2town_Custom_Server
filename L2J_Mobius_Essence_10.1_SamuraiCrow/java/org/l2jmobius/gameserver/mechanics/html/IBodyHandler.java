@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.html;
 import java.util.Collection;
 
 /**
+ * Defines a functional interface for handling the body content of an {@code HTML} element.<br>
+ * It allows for custom logic to be applied when processing specific parts of the game's web-based UI.
  * @author UnAfraid
  * @param <T>
  */
@@ -27,6 +29,17 @@ public interface IBodyHandler<T>
 {
 	void apply(int pages, T type, StringBuilder sb);
 	
+	/**
+	 * This method processes a collection of elements to build an HTML body.<br>
+	 * It skips the initial items based on the {@code start} index.<br>
+	 * It limits the total number of processed items using {@code elementsPerPage}.<br>
+	 * The results are appended to the provided {@code StringBuilder}.
+	 * @param elements The collection of items to process.
+	 * @param pages The total number of pages for pagination.
+	 * @param start The index at which to begin processing elements.
+	 * @param elementsPerPage The maximum number of elements to include in one page.
+	 * @param sb The {@code StringBuilder} where the output will be stored.
+	 */
 	default void create(Collection<T> elements, int pages, int start, int elementsPerPage, StringBuilder sb)
 	{
 		int i = 0;

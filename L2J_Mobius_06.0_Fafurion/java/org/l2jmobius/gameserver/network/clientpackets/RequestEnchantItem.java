@@ -49,6 +49,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to enchant an item.<br>
+ * This packet triggers the enchantment process for a specific {@code Item} instance.<br>
+ * It validates the requirements and processes the result based on the provided scroll or support items.
  * @author Mobius
  */
 public class RequestEnchantItem extends ClientPacket
@@ -216,7 +219,7 @@ public class RequestEnchantItem extends ClientPacket
 					{
 						if (supportTemplate != null)
 						{
-							item.setEnchantLevel(Math.min(item.getEnchantLevel() + Rnd.get(supportTemplate.getRandomEnchantMin(), supportTemplate.getRandomEnchantMax()), supportTemplate.getMaxEnchantLevel()));
+							item.setEnchantLevel(Math.min(item.getEnchantLevel() + supportTemplate.getRandomEnchantValue(), supportTemplate.getMaxEnchantLevel()));
 						}
 						else
 						{
@@ -283,6 +286,9 @@ public class RequestEnchantItem extends ClientPacket
 									player.sendSkillList();
 								}
 							});
+							
+							// Set skills that need a higher enchant apply at once, without a re-equip.
+							player.getInventory().refreshArmorSets(item);
 						}
 						
 						player.broadcastUserInfo(); // Update user info.
@@ -355,8 +361,14 @@ public class RequestEnchantItem extends ClientPacket
 							// Blessed enchant: Enchant value down by 1.
 							if (scrollTemplate.isBlessedDown() || ((supportTemplate != null) && supportTemplate.isDown()))
 							{
-								player.sendMessage("The enchant value is decreased by 1.");
-								item.setEnchantLevel(item.getEnchantLevel() - 1);
+								// A down type support takes away its own amount, anything else lowers the value by 1.
+								final int decrease = ((supportTemplate != null) && supportTemplate.isDown()) ? supportTemplate.getFailDecrease() : 1;
+								if (decrease == 1)
+								{
+									player.sendMessage("The enchant value is decreased by 1.");
+								}
+								
+								item.setEnchantLevel(Math.max(0, item.getEnchantLevel() - decrease));
 							}
 							else // Blessed enchant: Clear enchant value.
 							{

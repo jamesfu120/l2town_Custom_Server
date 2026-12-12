@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code ExAcquireSkill} request.<br>
+ * It informs the player whether they successfully learned a new skill or if the action failed.
  * @author Mobius
  */
 public class ExAcquireSkillResult extends ServerPacket
@@ -35,6 +37,14 @@ public class ExAcquireSkillResult extends ServerPacket
 	private final boolean _success;
 	private final SystemMessageId _message;
 	
+	/**
+	 * Creates a new {@code ExAcquireSkillResult} packet.<br>
+	 * This packet informs the client about the result of an attempt to acquire a skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being acquired.
+	 * @param success A boolean indicating if the acquisition was successful.
+	 * @param message The {@code SystemMessageId} to display to the player.
+	 */
 	public ExAcquireSkillResult(int skillId, int skillLevel, boolean success, SystemMessageId message)
 	{
 		_skillId = skillId;

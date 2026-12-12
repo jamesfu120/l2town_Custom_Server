@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to move an entity to a specific location on an airship.<br>
+ * It is used to synchronize position updates for entities traveling on moving platforms.
+ */
 public class ExMoveToLocationAirShip extends ServerPacket
 {
 	private final int _objId;
@@ -35,6 +39,11 @@ public class ExMoveToLocationAirShip extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * Creates a new packet to move an entity to an airship location.<br>
+	 * This method extracts the current and destination coordinates from the provided {@code Creature}.
+	 * @param creature The {@code Creature} whose position data will be used for this packet.
+	 */
 	public ExMoveToLocationAirShip(Creature creature)
 	{
 		_objId = creature.getObjectId();

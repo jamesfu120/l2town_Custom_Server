@@ -11,6 +11,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="10649" name="Feather of Blessing" type="EtcItem">
 		<!-- Blessed feather that allows to resurrect right in the place of death. -->
@@ -20,6 +21,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="allow_self_resurrection" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="10650" name="Scroll of Escape (Novice)" additionalName="Sealed" type="EtcItem">
 		<!-- A magic scroll that can teleport you to the nearest village. Only for new players. -->

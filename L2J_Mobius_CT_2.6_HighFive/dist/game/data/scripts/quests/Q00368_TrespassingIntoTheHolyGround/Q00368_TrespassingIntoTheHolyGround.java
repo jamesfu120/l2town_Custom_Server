@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00368_TrespassingIntoTheHolyGround;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Trespassing into the Holy Ground (368)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00368_TrespassingIntoTheHolyGround extends Quest
 {
@@ -70,22 +74,50 @@ public class Q00368_TrespassingIntoTheHolyGround extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30926-02.htm":
+			case "priestess_restina_q0368_03.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30926-05.html":
+			case "priestess_restina_q0368_06.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
-			case "30926-06.html":
+			case "priestess_restina_q0368_07.html":
 			{
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = ((player.getLevel() >= MIN_LEVEL) ? "priestess_restina_q0368_01.htm" : "priestess_restina_q0368_02.html");
+		}
+		else if (qs.isStarted())
+		{
+			if (hasQuestItems(player, BLADE_STAKATO_FANG))
+			{
+				final long count = getQuestItemsCount(player, BLADE_STAKATO_FANG);
+				final long bonus = (count >= 10 ? 9450 : 2000);
+				giveAdena(player, (count * 250) + bonus, true);
+				takeItems(player, BLADE_STAKATO_FANG, -1);
+				htmltext = "priestess_restina_q0368_05.html";
+			}
+			else
+			{
+				htmltext = "priestess_restina_q0368_04.html";
 			}
 		}
 		
@@ -114,35 +146,8 @@ public class Q00368_TrespassingIntoTheHolyGround extends Quest
 		final QuestState qs = getRandomPartyMemberState(player, -1, i, npc);
 		if (qs != null)
 		{
-			giveItemRandomly(player, npc, BLADE_STAKATO_FANG, 1, 0, MOBS.get(npc.getId()), true);
+			// The fang belongs to whoever the draw picked, not to the killer.
+			giveItemRandomly(qs.getPlayer(), npc, BLADE_STAKATO_FANG, 1, 0, MOBS.get(npc.getId()), true);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = ((player.getLevel() >= MIN_LEVEL) ? "30926-01.htm" : "30926-03.html");
-		}
-		else if (qs.isStarted())
-		{
-			if (hasQuestItems(player, BLADE_STAKATO_FANG))
-			{
-				final long count = getQuestItemsCount(player, BLADE_STAKATO_FANG);
-				final long bonus = (count >= 10 ? 9450 : 2000);
-				giveAdena(player, (count * 250) + bonus, true);
-				takeItems(player, BLADE_STAKATO_FANG, -1);
-				htmltext = "30926-04.html";
-			}
-			else
-			{
-				htmltext = "30926-07.html";
-			}
-		}
-		
-		return htmltext;
 	}
 }

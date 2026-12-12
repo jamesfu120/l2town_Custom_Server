@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren31_2217_09" minZ="-3568" maxZ="-2968">
+				<node x="93964" y="-12092" />
+				<node x="98096" y="-12536" />
+				<node x="98072" y="-6692" />
+				<node x="96400" y="-7184" />
+				<node x="95248" y="-7928" />
+				<node x="93428" y="-10528" />
+			</territory>
+		</territories>
+		<npc id="20576" count="1" respawnTime="75sec" respawnRandom="5sec" /> <!-- Oel Mahum Shaman -->
+	</spawn>
 	<spawn name="UnknownMonsterSpawns">
 		<group>
 			<npc id="20205" x="32603" y="141374" z="-3208" heading="11975" respawnTime="24sec" /> <!-- Dire Wolf -->
@@ -23,7 +36,6 @@
 			<npc id="20574" x="93738" y="-59" z="-3723" heading="32085" respawnTime="41sec" /> <!-- Elder Tarlk Basilisk -->
 			<npc id="20574" x="94648" y="-130" z="-3721" heading="31193" respawnTime="41sec" /> <!-- Elder Tarlk Basilisk -->
 			<npc id="20574" x="98844" y="76" z="-3671" heading="12035" respawnTime="41sec" /> <!-- Elder Tarlk Basilisk -->
-			<npc id="20576" x="98065" y="-10676" z="-3258" heading="52866" respawnTime="41sec" /> <!-- Oel Mahum Shaman -->
 			<npc id="20576" x="98204" y="-6796" z="-3341" heading="38339" respawnTime="41sec" /> <!-- Oel Mahum Shaman -->
 			<npc id="20576" x="98261" y="-11738" z="-3246" heading="51636" respawnTime="41sec" /> <!-- Oel Mahum Shaman -->
 			<npc id="20576" x="98270" y="-12685" z="-3181" heading="34115" respawnTime="41sec" /> <!-- Oel Mahum Shaman -->

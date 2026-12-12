@@ -20,8 +20,10 @@
  */
 package org.l2jmobius.gameserver.util;
 
+import java.util.Arrays;
+
 /**
- * Utility class for providing prime numbers optimized for hash table resizing.
+ * Provides precomputed primes for sizing hash-table capacities.
  * @author Mobius
  */
 public class PrimeCapacityAllocator
@@ -278,10 +280,10 @@ public class PrimeCapacityAllocator
 	private static final int LARGEST_PRIME = PRECOMPUTED_PRIMES[PRECOMPUTED_PRIMES.length - 1];
 	
 	/**
-	 * Retrieves the next prime number greater than or equal to the specified input.
-	 * @param number the input number for which the next prime is required
-	 * @return the smallest prime number greater than the input
-	 * @throws IllegalArgumentException if the input exceeds the largest precomputed prime
+	 * Returns the smallest precomputed prime strictly greater than the given value, or the smallest prime if below it.
+	 * @param number the size or threshold to exceed
+	 * @return the next prime capacity
+	 * @throws IllegalArgumentException if the value is at or above the largest precomputed prime
 	 */
 	public static int nextCapacity(int number)
 	{
@@ -297,17 +299,15 @@ public class PrimeCapacityAllocator
 			throw new IllegalArgumentException("Input exceeds the largest precomputed prime.");
 		}
 		
-		// Iterate through the array to find the next larger prime.
-		for (int i = 0; i < PRECOMPUTED_PRIMES.length; i++)
+		// Binary search the sorted array for the smallest prime strictly greater than the input.
+		final int index = Arrays.binarySearch(PRECOMPUTED_PRIMES, number);
+		if (index >= 0)
 		{
-			final int currentPrime = PRECOMPUTED_PRIMES[i];
-			if (currentPrime > number)
-			{
-				return currentPrime; // Return the next prime.
-			}
+			// Exact match: the next strictly larger prime is the following element.
+			return PRECOMPUTED_PRIMES[index + 1];
 		}
 		
-		// Fallback (this shouldn't happen because of earlier checks).
-		return LARGEST_PRIME;
+		// No match: the insertion point is the first prime greater than the input.
+		return PRECOMPUTED_PRIMES[-index - 1];
 	}
 }

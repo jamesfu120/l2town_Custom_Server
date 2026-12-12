@@ -20,6 +20,8 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.crossevent;
 
+import java.util.List;
+
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.CrossEventHolder;
@@ -32,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventInf
 import org.l2jmobius.gameserver.network.serverpackets.crossevent.ExCrossEventNormalReward;
 
 /**
+ * Handles the client request to claim a normal reward from a Cross Event.<br>
+ * This packet triggers the logic to grant items or rewards to the {@code Player}.<br>
+ * It interacts with the {@code CrossEventManager} to process the reward distribution.
  * @author Smoto
  */
 public class RequestCrossEventNormalReward extends ClientPacket
@@ -55,7 +60,7 @@ public class RequestCrossEventNormalReward extends ClientPacket
 		}
 		
 		// A full board made getRandomCell recurse forever and fewer than 16 rewards (event off) threw, both after the ticket was taken.
-		if ((CrossEventManager.getInstance().getGameTickets(player) == 0) || (CrossEventManager.getInstance().getRegularRewardsList().size() < 16) || (player.getCrossEventCells().size() >= 16))
+		if ((CrossEventManager.getInstance().getGameTickets(player) == 0) || (CrossEventManager.getInstance().getRegularRewardsList().size() < 16) || (player.getCrossEventProgress().getCells().size() >= 16))
 		{
 			return;
 		}
@@ -67,10 +72,11 @@ public class RequestCrossEventNormalReward extends ClientPacket
 		
 		getRandomCell(player);
 		
-		if (_regularReward.cellAmount() > 0)
+		final int cellAmount = _regularReward.cellAmount();
+		if (cellAmount > 0)
 		{
-			final ItemHolder reward = new ItemHolder(_regularReward.cellReward(), _regularReward.cellAmount());
-			player.sendPacket(new ExCrossEventNormalReward(_vertical, _horizontal, _regularReward.cellAmount()));
+			final ItemHolder reward = new ItemHolder(_regularReward.cellReward(), cellAmount);
+			player.sendPacket(new ExCrossEventNormalReward(_vertical, _horizontal, cellAmount));
 			player.sendPacket(new ExCrossEventInfo(player));
 			player.addItem(ItemProcessType.REWARD, reward, player, true);
 		}
@@ -78,6 +84,13 @@ public class RequestCrossEventNormalReward extends ClientPacket
 		CrossEventManager.getInstance().checkAdvancedRewardAvailable(player);
 	}
 	
+	/**
+	 * Selects a random cell for the player's cross event.<br>
+	 * It checks if the selected cell is already occupied by the {@code Player}.<br>
+	 * If the cell is taken, it repeats the selection process.<br>
+	 * Otherwise, it adds the new cell to the player's collection.
+	 * @param player The {@code Player} who will receive the new cell.
+	 */
 	private void getRandomCell(Player player)
 	{
 		final int randomCell = Rnd.get(0, 15);
@@ -181,9 +194,14 @@ public class RequestCrossEventNormalReward extends ClientPacket
 				_horizontal = 3;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		
-		for (CrossEventHolder cell : player.getCrossEventCells())
+		final List<CrossEventHolder> crossEventCells = player.getCrossEventProgress().getCells();
+		for (CrossEventHolder cell : crossEventCells)
 		{
 			if (cell.cellId() == randomCell)
 			{
@@ -192,6 +210,6 @@ public class RequestCrossEventNormalReward extends ClientPacket
 			}
 		}
 		
-		player.getCrossEventCells().add(new CrossEventHolder(randomCell, _horizontal, _vertical));
+		crossEventCells.add(new CrossEventHolder(randomCell, _horizontal, _vertical));
 	}
 }

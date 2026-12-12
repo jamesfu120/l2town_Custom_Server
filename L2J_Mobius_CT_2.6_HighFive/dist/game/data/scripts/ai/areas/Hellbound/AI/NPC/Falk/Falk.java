@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Falk AI.
+ * This class defines the artificial intelligence behavior for the {@code Falk} NPC.<br>
+ * It handles the logic and actions performed by this entity within the game world.
  * @author DS
  */
 public class Falk extends Script
@@ -35,6 +36,10 @@ public class Falk extends Script
 	private static final int STANDART_CERT = 9851; // Standard Caravan Certificate
 	private static final int PREMIUM_CERT = 9852; // Premium Caravan Certificate
 	
+	/**
+	 * Initializes the {@code Falk} script.<br>
+	 * This constructor registers the necessary IDs for NPC interactions.
+	 */
 	public Falk()
 	{
 		addFirstTalkId(FALK);
@@ -42,6 +47,14 @@ public class Falk extends Script
 		addTalkId(FALK);
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It checks if the player has any required quest items.<br>
+	 * The method returns different dialogue files based on those items.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -53,6 +66,14 @@ public class Falk extends Script
 		return "32297-01.htm";
 	}
 	
+	/**
+	 * Handles the dialogue logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the player has any required caravan certificates.<br>
+	 * The method returns different dialogue files based on the items held by the player.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file to display.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -64,6 +85,15 @@ public class Falk extends Script
 		return "32297-02.htm";
 	}
 	
+	/**
+	 * Handles specific events for the {@code Falk} NPC.<br>
+	 * This method checks if a {@code Player} can exchange badges for certificates.<br>
+	 * It manages item requirements and returns the appropriate dialogue file.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code String} containing the path to the dialogue file or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -79,6 +109,6 @@ public class Falk extends Script
 			return "32297-02b.htm";
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 }

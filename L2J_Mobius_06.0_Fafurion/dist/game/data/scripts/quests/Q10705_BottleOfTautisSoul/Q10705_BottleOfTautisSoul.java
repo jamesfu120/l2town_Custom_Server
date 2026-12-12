@@ -76,6 +76,11 @@ public class Q10705_BottleOfTautisSoul extends Quest
 			}
 			case "33681-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

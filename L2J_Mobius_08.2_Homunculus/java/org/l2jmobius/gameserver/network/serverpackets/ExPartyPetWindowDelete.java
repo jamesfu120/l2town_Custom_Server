@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to remove a pet from the {@code ExPartyPetWindow}.<br>
+ * It handles the visual update when a pet is deleted or removed from the party window.
  * @author Mobius
  */
 public class ExPartyPetWindowDelete extends ServerPacket
 {
 	private final Summon _summon;
 	
+	/**
+	 * This constructor initializes the {@code ExPartyPetWindowDelete} packet.<br>
+	 * It sets the specific {@code Summon} to be removed from the client window.
+	 * @param summon The {@code Summon} object that should be deleted.
+	 */
 	public ExPartyPetWindowDelete(Summon summon)
 	{
 		_summon = summon;

@@ -24,18 +24,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Player Call Pc condition implementation.
+ * This class implements the {@code PlayerCallPc} condition.<br>
+ * It checks if a player has successfully called another player character.<br>
+ * Use this condition to verify specific player-to-player interaction requirements.
  * @author Adry_85
  */
 public class ConditionPlayerCallPc extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new instance of {@code ConditionPlayerCallPc}.<br>
+	 * This constructor sets the required condition state.
+	 * @param value The boolean value to be used for this condition.
+	 */
 	public ConditionPlayerCallPc(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is allowed to call a player.<br>
+	 * This method validates various restrictions like death, olympiad mode, and zone limits.
+	 * @param effector The creature performing the action.
+	 * @param effected The target creature being affected.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -55,7 +71,7 @@ public class ConditionPlayerCallPc extends Condition
 			player.sendPacket(SystemMessageId.YOU_MAY_NOT_SUMMON_FROM_YOUR_CURRENT_LOCATION);
 			canCallPlayer = false;
 		}
-		else if (player.inObserverMode())
+		else if (player.getObserverMode().isActive())
 		{
 			canCallPlayer = false;
 		}

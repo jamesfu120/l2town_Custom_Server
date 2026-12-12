@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeContributionRank;
 
 /**
+ * This packet is sent by the client to request the contribution rank of a {@code Clan}.<br>
+ * It allows the player to view how much they have contributed to their pledge.<br>
+ * The server responds with an {@code ExPledgeContributionRank} packet.
  * @author Mobius
  */
 public class RequestExPledgeContributionRank extends ClientPacket

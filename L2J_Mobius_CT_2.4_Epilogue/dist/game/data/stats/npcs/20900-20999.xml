@@ -2135,9 +2135,9 @@
 			<param name="MoveAroundSocial1" value="50" />
 			<param name="MoveAroundSocial2" value="60" />
 			<minions name="Privates">
-				<npc id="20936" count="1" respawnTime="300" weightPoint="1" />
-				<npc id="20937" count="1" respawnTime="300" weightPoint="1" />
-				<npc id="20938" count="1" respawnTime="300" weightPoint="1" />
+				<npc id="20936" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="20937" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="20938" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -4352,7 +4352,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
-			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="50" critical="1" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -4502,7 +4502,7 @@
 		<acquire exp="31160" sp="3114" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2632.19636" hpRegen="8.5" mp="1475.0" mpRegen="3" />
-			<attack physical="773.81598" magical="528.41601" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="773.81598" magical="528.41601" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="314.65987" magical="230.25444" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -4611,7 +4611,7 @@
 		<acquire exp="22942" sp="2360" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2758.05923328" hpRegen="8.5" mp="1540.8" mpRegen="3" />
-			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -4922,7 +4922,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="50" />
+			<radius normal="21" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -4944,7 +4944,7 @@
 		<acquire exp="22599" sp="2237" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2586.66898" hpRegen="8.5" mp="1442.4" mpRegen="3" />
-			<attack physical="752.73928" magical="514.02335" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="752.73928" magical="514.02335" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="310.02959" magical="226.8662" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -5033,7 +5033,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="50" />
+			<radius normal="21" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -5055,7 +5055,7 @@
 		<acquire exp="23854" sp="2420" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -5140,7 +5140,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="50" />
+			<radius normal="21" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -5253,7 +5253,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="50" />
+			<radius normal="21" />
 			<height normal="44" />
 		</collision>
 	</npc>
@@ -5364,7 +5364,7 @@
 			</spoil>
 		</dropLists>
 		<collision>
-			<radius normal="50" />
+			<radius normal="21" />
 			<height normal="44" />
 		</collision>
 	</npc>

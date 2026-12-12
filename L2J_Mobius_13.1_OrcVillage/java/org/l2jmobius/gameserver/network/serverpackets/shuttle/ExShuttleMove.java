@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to update the position of a {@code Shuttle}.<br>
+ * It handles the movement synchronization for shuttle entities in the game world.
  * @author UnAfraid
  */
 public class ExShuttleMove extends ServerPacket
@@ -32,6 +34,14 @@ public class ExShuttleMove extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * Creates a new {@code ExShuttleMove} packet.<br>
+	 * This packet updates the position of a specific {@code Shuttle}.
+	 * @param shuttle The {@code Shuttle} instance to move.
+	 * @param x The new X coordinate.
+	 * @param y The new Y coordinate.
+	 * @param z The new Z coordinate.
+	 */
 	public ExShuttleMove(Shuttle shuttle, int x, int y, int z)
 	{
 		_shuttle = shuttle;

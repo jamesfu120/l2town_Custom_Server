@@ -8,6 +8,7 @@
 		<set name="price" val="360000" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5127" name="Dailaon Knife" additionalName="Not Available" type="Weapon">
 		<!-- The item is not available. -->
@@ -416,6 +417,7 @@
 		<set name="weight" val="10" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="price" val="100" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5153" name="Recipe: Compressed Package: D-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: D-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -430,6 +432,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5154" name="Recipe: Compressed Package: C-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: C-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -444,6 +447,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5155" name="Recipe: Compressed Package: B-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: B-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -458,6 +462,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5156" name="Recipe: Compressed Package: A-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: A-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -472,6 +477,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5158" name="Recipe: Compressed Package: D-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: D-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -486,6 +492,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5159" name="Recipe: Compressed Package: C-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: C-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -500,6 +507,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5160" name="Recipe: Compressed Package: B-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: B-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -514,6 +522,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5161" name="Recipe: Compressed Package: A-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: A-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -528,6 +537,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5163" name="Recipe: Compressed Package: Blessed D-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: Blessed D-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -542,6 +552,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5164" name="Recipe: Compressed Package: Blessed C-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: Blessed C-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -556,6 +567,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5165" name="Recipe: Compressed Package: Blessed B-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: Blessed B-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -570,6 +582,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5166" name="Recipe: Compressed Package: Blessed A-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Compressed Package: Blessed A-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -584,6 +597,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5192" name="D-grade Magic Rope" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -594,6 +608,7 @@
 		<set name="price" val="100" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5193" name="C-grade Magic Rope" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -604,6 +619,7 @@
 		<set name="price" val="150" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5194" name="B-grade Magic Rope" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -614,6 +630,7 @@
 		<set name="price" val="250" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5195" name="A-grade Magic Rope" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->
@@ -624,6 +641,7 @@
 		<set name="price" val="400" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5196" name="Magic Rope (S-grade)" type="EtcItem">
 		<!-- Rope that has magical power. It is made by weaving strips of lizard leather together. Using this rope to tie an item will reduce its weight so that it will be easier to carry. -->

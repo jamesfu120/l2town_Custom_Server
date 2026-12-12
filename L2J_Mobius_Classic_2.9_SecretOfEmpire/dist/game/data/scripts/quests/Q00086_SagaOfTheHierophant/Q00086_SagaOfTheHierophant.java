@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Hierophant (86)
  * @author QuangNguyen
  */
 public class Q00086_SagaOfTheHierophant extends Quest

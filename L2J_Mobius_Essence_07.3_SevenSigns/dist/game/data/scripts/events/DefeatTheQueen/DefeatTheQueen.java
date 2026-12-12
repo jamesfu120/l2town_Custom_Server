@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * Handles the logic for the "Defeat The Queen" world event.<br>
+ * This class manages the progression and mechanics of the encounter.
  * @author Mobius
  */
 public class DefeatTheQueen extends LongTimeEvent
@@ -45,6 +47,10 @@ public class DefeatTheQueen extends LongTimeEvent
 	// Misc
 	private static final int MIN_LEVEL = 65;
 	
+	/**
+	 * Initializes the {@code DefeatTheQueen} event.<br>
+	 * Registers the starting NPCs and their associated talk IDs.
+	 */
 	private DefeatTheQueen()
 	{
 		addStartNpc(ANTRI, JIO);
@@ -52,6 +58,15 @@ public class DefeatTheQueen extends LongTimeEvent
 		addTalkId(ANTRI, JIO);
 	}
 	
+	/**
+	 * Handles specific logic for different event types.<br>
+	 * This method checks if the event is active before processing.<br>
+	 * It manages teleportation, instance exits, and skill triggers.
+	 * @param event The unique identifier for the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} who triggered the action.
+	 * @return A {@code String} representing the result or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -96,10 +111,18 @@ public class DefeatTheQueen extends LongTimeEvent
 		return null;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks the {@code Npc} ID, instance status, and the {@code Player} level to select the output.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == JIO)
+		final int npcId = npc.getId();
+		if (npcId == JIO)
 		{
 			if (npc.isInInstance())
 			{
@@ -112,9 +135,14 @@ public class DefeatTheQueen extends LongTimeEvent
 			}
 		}
 		
-		return npc.getId() + ".htm";
+		return npcId + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DefeatTheQueen} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DefeatTheQueen();

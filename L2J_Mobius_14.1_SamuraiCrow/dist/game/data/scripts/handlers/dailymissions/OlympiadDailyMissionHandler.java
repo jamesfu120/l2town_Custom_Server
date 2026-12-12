@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.olympiad.OnOlympiadMatc
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to {@code Olympiad} events.<br>
+ * It listens for match results and updates the player's mission progress accordingly.
  * @author UnAfraid
  */
 public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
@@ -41,6 +43,11 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 	private final boolean _winOnly;
 	private final int _requiredMissionCompleteId;
 	
+	/**
+	 * Initializes a new instance of the {@code OlympiadDailyMissionHandler}.<br>
+	 * It sets up the required completion amount and win conditions from the provided data.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission configuration.
+	 */
 	public OlympiadDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -52,15 +59,25 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		_amount = holder.getRequiredCompletions();
 		_winOnly = holder.getParams().getBoolean("winOnly", false);
 		_requiredMissionCompleteId = holder.getRequiredMissionCompleteId();
-		
 	}
 	
+	/**
+	 * Initializes the handler for olympiad daily missions.<br>
+	 * This method registers the necessary event listeners to track match results.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_OLYMPIAD_MATCH_RESULT, (OnOlympiadMatchResult event) -> onOlympiadMatchResult(event), this));
 	}
 	
+	/**
+	 * Checks if the Olympiad daily mission is ready for the player.<br>
+	 * It verifies if the required progress has been met.<br>
+	 * The method returns {@code true} if the mission status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -88,21 +105,28 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for updating daily missions after an Olympiad match.<br>
+	 * It checks if players have met the required progress to complete their goals.<br>
+	 * This method updates both winners and losers depending on the mission configuration.
+	 * @param event The {@code OnOlympiadMatchResult} containing the match outcome.
+	 */
 	private void onOlympiadMatchResult(OnOlympiadMatchResult event)
 	{
 		if ((event.getWinner() != null) && checkPlayerLevel(event.getWinner().getPlayer()))
 		{
 			// Check clan only for specific missions
+			final Player winnerPlayer = event.getWinner().getPlayer();
 			if ((_missionId == 2107) || (_missionId == 2108))
 			{
-				if (checkClan(event.getWinner().getPlayer()))
+				if (checkClan(winnerPlayer))
 				{
-					processPlayerProgress(event.getWinner().getPlayer());
+					processPlayerProgress(winnerPlayer);
 				}
 			}
 			else
 			{
-				processPlayerProgress(event.getWinner().getPlayer());
+				processPlayerProgress(winnerPlayer);
 			}
 		}
 		
@@ -119,9 +143,15 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 				storePlayerEntry(loserEntry);
 			}
 		}
-		
 	}
 	
+	/**
+	 * Verifies if the {@code Player} meets the level requirements.<br>
+	 * It checks if the player's level is within the allowed range.<br>
+	 * Returns {@code false} if the {@code Player} object is {@code null}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the level is valid, otherwise {@code false}.
+	 */
 	private boolean checkPlayerLevel(Player player)
 	{
 		if (player == null)
@@ -132,6 +162,13 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		return ((player.getLevel() >= _minLevel)) || (player.getLevel() <= _maxLevel);
 	}
 	
+	/**
+	 * Verifies if the player meets the required clan requirements.<br>
+	 * It checks if the player belongs to a {@code Clan}.<br>
+	 * It also validates the clan level and mastery level.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	private boolean checkClan(Player player)
 	{
 		if (player == null)
@@ -149,6 +186,13 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		return ((clan.getLevel() >= _minClanLevel) && (clanMastery >= _minClanMasteryLevel));
 	}
 	
+	/**
+	 * Checks if the player has completed a specific prerequisite mission.<br>
+	 * It verifies that the required mission ID matches the reward ID of the current entry.<br>
+	 * The status must also be set to {@code DailyMissionStatus.COMPLETED}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		if (player == null)
@@ -160,6 +204,12 @@ public class OlympiadDailyMissionHandler extends AbstractDailyMissionHandler
 		return (missionEntry != null) && (_requiredMissionCompleteId != 0) && (missionEntry.getRewardId() == _requiredMissionCompleteId) && (getStatus(player) == DailyMissionStatus.COMPLETED.getClientId());
 	}
 	
+	/**
+	 * Updates the progress for a specific player's daily mission.<br>
+	 * This method checks if the player meets all requirements to participate.<br>
+	 * It increases the progress amount and updates the status if the goal is met.
+	 * @param player The {@code Player} object to process.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);

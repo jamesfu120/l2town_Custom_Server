@@ -36,23 +36,44 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the visual and mechanical effects for the {@code ShadowBlast} skill.<br>
+ * This class manages how the effect interacts with {@code Creature} entities in the game world.
  * @author Liamxroy
  */
 public class ShadowBlast extends AbstractEffect
 {
 	private final SkillHolder _triggerSkill;
 	
+	/**
+	 * Creates a new {@code ShadowBlast} effect.<br>
+	 * This constructor initializes the skill to be triggered.
+	 * @param params The {@code StatSet} containing the required skill data.
+	 */
 	public ShadowBlast(StatSet params)
 	{
 		_triggerSkill = new SkillHolder(params.getInt("skillId", 0), params.getInt("skillLevel", 0));
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers an instant effect for a specific skill.<br>
+	 * This method checks if the {@code effector} has any active {@code Shadow} summons.<br>
+	 * If a valid summon is found, it triggers the skill and removes the summon.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} to be triggered.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

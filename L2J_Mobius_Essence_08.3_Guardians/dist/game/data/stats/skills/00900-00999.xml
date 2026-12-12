@@ -252,8 +252,6 @@
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
 		<affectScope>RANGE</affectScope>
-		<attributeType>DARK</attributeType>
-		<attributeValue>20</attributeValue>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>400</castRange>
 		<effectPoint>
@@ -279,7 +277,7 @@
 			<value level="6">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">72</value>
+			<value level="1">73</value>
 			<value level="2">73</value>
 			<value level="3">74</value>
 			<value level="4">74</value>
@@ -619,7 +617,7 @@
 			<value level="6">85</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">72</value>
+			<value level="1">73</value>
 			<value level="2">73</value>
 			<value level="3">74</value>
 			<value level="4">74</value>
@@ -863,6 +861,8 @@
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1500</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
+		<itemConsumeCount>4</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>74</magicLevel>
 		<mpConsume>50</mpConsume>
@@ -899,7 +899,7 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>62</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>60</mpConsume>
 		<reuseDelay>1</reuseDelay>
 		<effects>
 			<effect name="ManaDamOverTime">
@@ -932,7 +932,12 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
-		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">0</value>
+			<value level="2">1</value>
+			<value level="3">2</value>
+			<value level="4">2</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1037,6 +1042,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 			<condition name="OpEnergyMax">
@@ -1332,10 +1338,10 @@
 			<value level="14">69</value>
 			<value level="15">70</value>
 			<value level="16">72</value>
-			<value level="17">74</value>
-			<value level="18">76</value>
-			<value level="19">78</value>
-			<value level="20">80</value>
+			<value level="17">73</value>
+			<value level="18">74</value>
+			<value level="19">75</value>
+			<value level="20">76</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
@@ -1672,6 +1678,10 @@
 				<criticalChance>30</criticalChance>
 				<chanceBoost>600</chanceBoost>
 				<overHit>true</overHit>
+			</effect>
+			<effect name="Lethal">
+				<fullLethal>0.1</fullLethal>
+				<halfLethal>8</halfLethal>
 			</effect>
 		</effects>
 	</skill>
@@ -3489,7 +3499,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3511,7 +3522,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3533,7 +3545,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -4212,6 +4225,7 @@
 		</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -4258,6 +4272,7 @@
 		</mpConsume>
 		<reuseDelay>40000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>HATE</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -4681,6 +4696,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -4894,6 +4910,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -4934,6 +4951,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -5234,7 +5252,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>55</mpConsume>
+		<mpConsume>79</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<trait>DISARM</trait>
 		<conditions>

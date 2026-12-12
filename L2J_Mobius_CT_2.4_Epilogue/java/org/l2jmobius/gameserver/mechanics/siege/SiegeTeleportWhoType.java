@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.siege;
 
+/**
+ * Defines the types of entities that can be affected by siege teleportation.<br>
+ * This enum is used to categorize who is eligible for specific siege mechanics.
+ */
 public enum SiegeTeleportWhoType
 {
 	Attacker,

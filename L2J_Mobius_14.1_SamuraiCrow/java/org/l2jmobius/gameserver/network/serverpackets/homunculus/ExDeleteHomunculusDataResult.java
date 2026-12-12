@@ -27,10 +27,17 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm the result of a homunculus data deletion.<br>
+ * It informs the player whether the operation was successful or failed.
  * @author NviX
  */
 public class ExDeleteHomunculusDataResult extends ServerPacket
 {
+	/**
+	 * Creates a new instance of {@code ExDeleteHomunculusDataResult}.<br>
+	 * This packet is used to confirm the deletion of homunculus data.<br>
+	 * It provides an empty result object for the server to populate.
+	 */
 	public ExDeleteHomunculusDataResult()
 	{
 	}

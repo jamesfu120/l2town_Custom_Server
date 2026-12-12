@@ -1,35 +1,38 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10292_SevenSignsGirlOfDoubt;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00198_SevenSignsEmbryo.Q00198_SevenSignsEmbryo;
 
 /**
  * Seven Signs, Girl of Doubt (10292)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q10292_SevenSignsGirlOfDoubt extends Quest
 {
@@ -44,7 +47,9 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 81;
-	private boolean isBusy = false;
+	
+	// Variables
+	private static final String I_QUEST1 = "I_QUEST1";
 	
 	// Monster
 	private static final int CREATURE_OF_THE_DUSK1 = 27422;
@@ -63,11 +68,10 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 	{
 		super(10292);
 		addStartNpc(WOOD);
+		addSpawnId(ELCADIA);
 		addTalkId(WOOD, FRANZ, ELCADIA, HARDIN);
 		addKillId(MOBS);
 		addKillId(CREATURE_OF_THE_DUSK1, CREATURE_OF_THE_DUSK2);
-		addCondMinLevel(MIN_LEVEL, "32593-03.htm");
-		addCondCompletedQuest(Q00198_SevenSignsEmbryo.class.getSimpleName(), "32593-03.htm");
 		registerQuestItems(ELCADIAS_MARK.getId());
 	}
 	
@@ -83,33 +87,47 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 		String htmltext = null;
 		switch (event)
 		{
+			case "32593-02.htm":
 			case "32593-04.htm":
-			case "32593-06.htm":
 			{
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					htmltext = event;
+				}
 				break;
 			}
-			case "32593-05.htm":
+			case "32593-03.htm":
 			{
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					qs.startQuest();
+					qs.setMemoState(1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "32597-02.html":
-			case "32597-06.html":
+			case "32597-04.html":
 			{
-				htmltext = event;
+				if (qs.isMemoState(1))
+				{
+					htmltext = event;
+				}
 				break;
 			}
-			case "32597-07.html":
+			case "32597-03.html":
 			{
-				qs.setCond(2, true);
-				htmltext = event;
+				if (qs.isMemoState(1))
+				{
+					qs.setMemoState(2);
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "32784-02.html":
 			{
-				if (qs.isCond(2))
+				if (qs.isMemoState(2))
 				{
 					htmltext = event;
 				}
@@ -117,73 +135,78 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 			}
 			case "32784-03.html":
 			{
-				if (qs.isCond(2))
+				if (qs.isMemoState(2))
 				{
+					qs.setMemoState(3);
 					qs.setCond(3, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "32784-05.html":
+			{
+				if (qs.isMemoState(4))
+				{
 					htmltext = event;
 				}
 				break;
 			}
 			case "32784-06.html":
 			{
-				if (qs.isCond(4) && hasItem(player, ELCADIAS_MARK))
+				if (qs.isMemoState(4))
 				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					htmltext = event;
-				}
-				break;
-			}
-			case "32784-08.html":
-			{
-				if (qs.isCond(4) && hasItem(player, ELCADIAS_MARK))
-				{
-					takeItem(player, ELCADIAS_MARK);
+					qs.setMemoState(5);
 					qs.setCond(5, true);
-					htmltext = event;
-				}
-				break;
-			}
-			case "32784-12.html":
-			case "32784-13.html":
-			{
-				if (qs.isCond(6))
-				{
-					htmltext = event;
-				}
-				break;
-			}
-			case "32784-14.html":
-			{
-				if (qs.isCond(6))
-				{
-					qs.setCond(7, true);
 					htmltext = event;
 				}
 				break;
 			}
 			case "SPAWN":
 			{
-				if (qs.isCond(5))
+				if (!qs.isMemoState(5))
 				{
-					isBusy = true;
-					final Npc creature1 = addSpawn(CREATURE_OF_THE_DUSK1, 89440, -238016, -9632, 335, false, 0, false, player.getInstanceId());
-					creature1.setRandomWalking(true);
-					final Npc creature2 = addSpawn(CREATURE_OF_THE_DUSK2, 89524, -238131, -9632, 56, false, 0, false, player.getInstanceId());
-					creature2.setRandomWalking(true);
-					ThreadPool.schedule(() ->
-					{
-						creature1.deleteMe();
-						creature2.deleteMe();
-						qs.unset("ex");
-						isBusy = false;
-					}, 60000);
+					break;
+				}
+				
+				final StatSet variables = npc.getVariables();
+				if (variables.getBoolean(I_QUEST1, false))
+				{
+					htmltext = "32784-07.html";
+					break;
+				}
+				
+				qs.set("killCount", 0);
+				variables.set(I_QUEST1, true);
+				
+				final int instanceId = player.getInstanceId();
+				addSpawn(CREATURE_OF_THE_DUSK1, 89440, -238016, -9632, getRandom(360), false, 0, false, instanceId);
+				addSpawn(CREATURE_OF_THE_DUSK2, 89524, -238131, -9632, getRandom(360), false, 0, false, instanceId);
+				break;
+			}
+			case "32784-11.html":
+			case "32784-12.html":
+			{
+				if (qs.isMemoState(6))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "32784-13.html":
+			{
+				if (qs.isMemoState(6))
+				{
+					qs.setMemoState(7);
+					qs.setCond(7, true);
+					htmltext = event;
 				}
 				break;
 			}
 			case "30832-02.html":
 			{
-				if (qs.isCond(7))
+				if (qs.isMemoState(7))
 				{
+					qs.setMemoState(8);
 					qs.setCond(8, true);
 					htmltext = event;
 				}
@@ -191,7 +214,7 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 			}
 			case "30832-03.html":
 			{
-				if (qs.isCond(8))
+				if (qs.isMemoState(8))
 				{
 					htmltext = event;
 				}
@@ -205,27 +228,36 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
 		if (ArrayUtil.contains(MOBS, npc.getId()))
 		{
-			final QuestState qs = getRandomPartyMemberState(player, 3, 3, npc);
-			if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, ELCADIAS_MARK.getId(), 1, ELCADIAS_MARK.getCount(), 1, true))
+			if (giveItemRandomly(qs.getPlayer(), npc, ELCADIAS_MARK.getId(), 1, ELCADIAS_MARK.getCount(), 0.7, true) && qs.isMemoState(3))
 			{
 				qs.setCond(4, true);
 			}
+			
+			return;
 		}
-		else
+		
+		// Both creatures of the dusk have to fall before Elcadia will speak again.
+		final int killCount = qs.getInt("killCount") + 1;
+		qs.set("killCount", killCount);
+		if (killCount == 2)
 		{
-			final QuestState qs = getQuestState(player, false);
-			if ((qs != null) && qs.isCond(5))
-			{
-				final int value = qs.getInt("ex") + 1;
-				qs.set("ex", value);
-				if (value == 2)
-				{
-					qs.setCond(6, true);
-				}
-			}
+			qs.setMemoState(6);
+			qs.setCond(6);
 		}
+	}
+	
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		npc.getVariables().set(I_QUEST1, false);
 	}
 	
 	@Override
@@ -233,112 +265,128 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (qs.isCompleted())
 		{
-			case WOOD:
+			if (npc.getId() == WOOD)
 			{
-				if (qs.isCompleted())
-				{
-					htmltext = "32593-02.html";
-				}
-				else if (qs.isCreated())
-				{
-					htmltext = "32593-01.htm";
-				}
-				else if (qs.isStarted())
-				{
-					htmltext = "32593-07.html";
-				}
-				break;
+				htmltext = "32593-05.html";
 			}
-			case FRANZ:
+		}
+		else if (qs.isCreated())
+		{
+			htmltext = canStart(player) ? "32593-01.htm" : "32593-06.htm";
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
 			{
-				if (qs.isCond(1))
+				case WOOD:
 				{
-					htmltext = "32597-01.html";
+					if (qs.isMemoState(1) || qs.isMemoState(3))
+					{
+						htmltext = "32593-07.html";
+					}
+					break;
 				}
-				else if (qs.isCond(2))
+				case FRANZ:
 				{
-					htmltext = "32597-03.html";
+					final int memoState = qs.getMemoState();
+					if (memoState == 1)
+					{
+						htmltext = "32597-01.html";
+					}
+					else if ((memoState >= 2) && (memoState < 7))
+					{
+						htmltext = "32597-05.html";
+					}
+					else if (memoState == 7)
+					{
+						htmltext = "32597-06.html";
+					}
+					break;
 				}
-				break;
-			}
-			case ELCADIA:
-			{
-				switch (qs.getCond())
+				case ELCADIA:
 				{
-					case 2:
+					switch (qs.getMemoState())
 					{
-						htmltext = "32784-01.html";
-						break;
-					}
-					case 3:
-					{
-						htmltext = "32784-04.html";
-						break;
-					}
-					case 4:
-					{
-						if (hasItem(player, ELCADIAS_MARK))
+						case 2:
 						{
-							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							htmltext = "32784-05.html";
+							htmltext = "32784-01.html";
+							break;
 						}
-						break;
-					}
-					case 5:
-					{
-						if (isBusy)
+						case 3:
 						{
-							htmltext = "32784-17.html";
+							if (!hasItem(player, ELCADIAS_MARK))
+							{
+								htmltext = "32784-03.html";
+							}
+							else
+							{
+								takeItem(player, ELCADIAS_MARK);
+								qs.setMemoState(4);
+								qs.setCond(4, true);
+								htmltext = "32784-04.html";
+							}
+							break;
 						}
-						else
+						case 4:
 						{
-							htmltext = "32784-07.html";
+							htmltext = "32784-08.html";
+							break;
 						}
-						break;
-					}
-					case 6:
-					{
-						htmltext = "32784-11.html";
-						break;
-					}
-					case 7:
-					{
-						htmltext = "32784-15.html";
-						break;
-					}
-					case 8:
-					{
-						if (player.isSubClassActive())
+						case 5:
 						{
-							htmltext = "32784-18.html";
+							htmltext = "32784-09.html";
+							break;
 						}
-						else
+						case 6:
 						{
-							addExpAndSp(player, 10000000, 1000000);
-							qs.exitQuest(false, true);
-							htmltext = "32784-16.html";
+							htmltext = "32784-10.html";
+							break;
 						}
-						break;
+						case 7:
+						{
+							htmltext = "32784-14.html";
+							break;
+						}
+						case 8:
+						{
+							if (player.isSubClassActive())
+							{
+								htmltext = "32784-15.html";
+							}
+							else
+							{
+								addExpAndSp(player, 10000000, 2400);
+								qs.exitQuest(false, true);
+								htmltext = "32784-16.html";
+							}
+							break;
+						}
 					}
+					break;
 				}
-				break;
-			}
-			case HARDIN:
-			{
-				if (qs.isCond(7))
+				case HARDIN:
 				{
-					htmltext = "30832-01.html";
+					if (qs.isMemoState(7))
+					{
+						htmltext = "30832-01.html";
+					}
+					else if (qs.isMemoState(8))
+					{
+						htmltext = "30832-03.html";
+					}
+					break;
 				}
-				else if (qs.isCond(8))
-				{
-					htmltext = "30832-04.html";
-				}
-				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q00198_SevenSignsEmbryo.class.getSimpleName());
+		return (player.getLevel() >= MIN_LEVEL) && (previous != null) && previous.isCompleted();
 	}
 }

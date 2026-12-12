@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for modifying a player's world chat points.<br>
+ * It extends {@code AbstractStatEffect} to apply changes to specific character statistics.
  * @author Nik
  */
 public class WorldChatPoints extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code WorldChatPoints} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the initial values.
+	 */
 	public WorldChatPoints(StatSet params)
 	{
 		super(params, Stat.WORLD_CHAT_POINTS);

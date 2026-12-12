@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a new {@code Instance} is created.<br>
+ * It holds the necessary data for systems to respond to instance creation.<br>
+ * It implements the {@code IBaseEvent} interface.
  * @author malyelfik
  */
 public class OnInstanceCreated implements IBaseEvent
@@ -29,22 +32,44 @@ public class OnInstanceCreated implements IBaseEvent
 	private final Instance _instance;
 	private final Player _creator;
 	
+	/**
+	 * This constructor initializes a new {@code OnInstanceCreated} event.<br>
+	 * It stores the specific {@code Instance} that was created.<br>
+	 * It also records the {@code Player} who performed the creation.
+	 * @param instance The {@code Instance} object that was just initialized.
+	 * @param creator The {@code Player} responsible for creating the instance.
+	 */
 	public OnInstanceCreated(Instance instance, Player creator)
 	{
 		_instance = instance;
 		_creator = creator;
 	}
 	
+	/**
+	 * Retrieves the {@code Instance} associated with this event.<br>
+	 * This method returns the world instance that was created.
+	 * @return The {@code Instance} object.
+	 */
 	public Instance getInstanceWorld()
 	{
 		return _instance;
 	}
 	
+	/**
+	 * Retrieves the player who created this instance.<br>
+	 * This method returns the {@code Player} object associated with the creation event.
+	 * @return the {@code Player} who created the instance.
+	 */
 	public Player getCreator()
 	{
 		return _creator;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this instance.
+	 */
 	@Override
 	public EventType getType()
 	{

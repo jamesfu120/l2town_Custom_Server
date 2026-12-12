@@ -52,10 +52,9 @@
 				<dispel>POISON,9;ROOT_MAGICALLY,9;ROOT_PHYSICALLY,9;BLEEDING,9;STUN,9</dispel>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>100</POISON>
-				<BLEED>100</BLEED>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<INFECTION>100</INFECTION>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1072,8 +1071,7 @@
 		<effectPoint>532</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic>
-		<mpConsume>8</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>

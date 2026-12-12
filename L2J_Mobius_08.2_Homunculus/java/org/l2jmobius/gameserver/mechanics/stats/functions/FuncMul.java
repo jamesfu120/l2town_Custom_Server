@@ -22,20 +22,42 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * Returns the initial value plus the function value, if the condition are met.
+ * This class calculates a stat value by adding a functional multiplier to an initial value.<br>
+ * The calculation is only performed if the specified {@code Condition} is met.
  * @author Zoey76
  */
 public class FuncMul extends AbstractFunction
 {
+	/**
+	 * Creates a new {@code FuncMul} instance.<br>
+	 * This function multiplies a stat by a specific value.<br>
+	 * The calculation only occurs if the provided condition is met.
+	 * @param stat The {@code Stat} type to be modified.
+	 * @param order The priority order of this function.
+	 * @param owner The object that owns this function.
+	 * @param value The multiplier value to apply.
+	 * @param applyCond The {@code Condition} required for the calculation to trigger.
+	 */
 	public FuncMul(Stat stat, int order, Object owner, double value, Condition applyCond)
 	{
 		super(stat, order, owner, value, applyCond);
 	}
 	
+	/**
+	 * Calculates the final value based on a multiplier.<br>
+	 * It checks if the {@code Condition} is met before applying the change.<br>
+	 * If the condition fails, it returns the original value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param initVal The base value before modification.
+	 * @return The resulting double value after calculation.
+	 */
 	@Override
 	public double calc(Creature effector, Creature effected, Skill skill, double initVal)
 	{
-		if ((getApplyCond() == null) || getApplyCond().test(effector, effected, skill))
+		final Condition applyCond = getApplyCond();
+		if ((applyCond == null) || applyCond.test(effector, effected, skill))
 		{
 			return initVal * getValue();
 		}

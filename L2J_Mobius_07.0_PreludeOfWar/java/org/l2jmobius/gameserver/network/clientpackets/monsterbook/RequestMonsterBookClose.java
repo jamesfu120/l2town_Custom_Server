@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.monsterbook.ExMonsterBookCloseForce;
 
 /**
+ * This packet is sent by the client to request closing the monster book UI.<br>
+ * It handles the communication required to transition the interface from an open to a closed state.
  * @author Mobius
  */
 public class RequestMonsterBookClose extends ClientPacket

@@ -1,167 +1,728 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="oren_t20_20_001">
+		<territories>
+			<territory name="oren_t20_20_001" minZ="-3840" maxZ="-3440">
+				<node x="13636" y="65736" />
+				<node x="28592" y="65720" />
+				<node x="27424" y="67188" />
+				<node x="22572" y="68368" />
+				<node x="17384" y="68064" />
+			</territory>
+		</territories>
+		<npc id="20509" count="7" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+		<npc id="20472" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_002">
+		<territories>
+			<territory name="oren_t20_20_002" minZ="-3764" maxZ="-3464">
+				<node x="5816" y="65688" />
+				<node x="13484" y="65696" />
+				<node x="13424" y="66192" />
+				<node x="7980" y="67652" />
+				<node x="5712" y="67008" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_003">
+		<territories>
+			<territory name="oren_t20_20_003" minZ="-3788" maxZ="-3438">
+				<node x="228" y="65764" />
+				<node x="4992" y="65764" />
+				<node x="4908" y="66984" />
+				<node x="252" y="69300" />
+			</territory>
+		</territories>
+		<npc id="20036" count="4" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="3" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_004">
+		<territories>
+			<territory name="oren_t20_20_004" minZ="-3772" maxZ="-3372">
+				<node x="30936" y="68400" />
+				<node x="32380" y="67800" />
+				<node x="32432" y="71664" />
+				<node x="30404" y="70596" />
+			</territory>
+		</territories>
+		<npc id="20336" count="3" respawnTime="15sec" /> <!-- Green Dryad -->
+		<npc id="20509" count="3" respawnTime="15sec" /> <!-- Spore Fungus -->
+	</spawn>
+	<spawn name="oren_t20_20_005">
+		<territories>
+			<territory name="oren_t20_20_005" minZ="-3684" maxZ="-3284">
+				<node x="29820" y="79456" />
+				<node x="32440" y="76268" />
+				<node x="32412" y="81272" />
+				<node x="29724" y="81400" />
+			</territory>
+		</territories>
+		<npc id="20509" count="3" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+	</spawn>
+	<spawn name="oren_t20_20_006">
+		<territories>
+			<territory name="oren_t20_20_006" minZ="-3676" maxZ="-3276">
+				<node x="29428" y="81588" />
+				<node x="32428" y="81444" />
+				<node x="32364" y="86680" />
+				<node x="28432" y="88772" />
+				<node x="27508" y="87692" />
+			</territory>
+		</territories>
+		<npc id="20509" count="5" respawnTime="15sec" /> <!-- Spore Fungus -->
+		<npc id="20471" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter -->
+		<npc id="20473" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+	</spawn>
+	<spawn name="oren_t20_20_007">
+		<territories>
+			<territory name="oren_t20_20_007" minZ="-3616" maxZ="-3016">
+				<node x="20668" y="70756" />
+				<node x="29480" y="68980" />
+				<node x="28100" y="70560" />
+				<node x="21388" y="71220" />
+			</territory>
+		</territories>
+		<npc id="20473" count="3" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Lieutenant -->
+		<npc id="20472" count="4" respawnTime="15sec" /> <!-- Kaboo Orc Fighter Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_008">
+		<territories>
+			<territory name="oren_t20_20_008" minZ="-3744" maxZ="-3144">
+				<node x="13320" y="68172" />
+				<node x="17672" y="69400" />
+				<node x="20728" y="71060" />
+				<node x="16548" y="71396" />
+				<node x="12556" y="69508" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_009">
+		<territories>
+			<territory name="oren_t20_20_009" minZ="-3756" maxZ="-3156">
+				<node x="10292" y="68548" />
+				<node x="13092" y="68196" />
+				<node x="11008" y="71124" />
+				<node x="7848" y="71476" />
+				<node x="8144" y="69812" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_011">
+		<territories>
+			<territory name="oren_t20_20_011" minZ="-3544" maxZ="-3144">
+				<node x="5284" y="69892" />
+				<node x="7920" y="69816" />
+				<node x="6924" y="72840" />
+				<node x="5580" y="72576" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20036" count="2" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="2" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_012">
+		<territories>
+			<territory name="oren_t20_20_012" minZ="-3688" maxZ="-3288">
+				<node x="3324" y="79844" />
+				<node x="6012" y="79188" />
+				<node x="6968" y="84092" />
+				<node x="4468" y="85236" />
+			</territory>
+		</territories>
+		<npc id="20460" count="2" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="3" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="2" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_013">
+		<territories>
+			<territory name="oren_t20_20_013" minZ="-3784" maxZ="-3234">
+				<node x="7052" y="84260" />
+				<node x="11008" y="86876" />
+				<node x="10440" y="89424" />
+				<node x="7652" y="89144" />
+				<node x="5320" y="87632" />
+				<node x="4480" y="85388" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20466" count="3" respawnTime="15sec" /> <!-- Pincer Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_014">
+		<territories>
+			<territory name="oren_t20_20_014" minZ="-3860" maxZ="-3460">
+				<node x="11624" y="86488" />
+				<node x="16148" y="86108" />
+				<node x="15904" y="88268" />
+				<node x="13180" y="89524" />
+				<node x="11064" y="89116" />
+			</territory>
+		</territories>
+		<npc id="20019" count="3" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="3" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_015">
+		<territories>
+			<territory name="oren_t20_20_015" minZ="-3804" maxZ="-3254">
+				<node x="19512" y="83080" />
+				<node x="23548" y="82332" />
+				<node x="26768" y="85656" />
+				<node x="22376" y="88024" />
+				<node x="16176" y="88128" />
+				<node x="16360" y="85980" />
+			</territory>
+		</territories>
+		<npc id="20013" count="9" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="9" respawnTime="15sec" /> <!-- Dryad Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_016">
+		<territories>
+			<territory name="oren_t20_20_016" minZ="-3256" maxZ="-2956">
+				<node x="20896" y="78548" />
+				<node x="25376" y="78200" />
+				<node x="25136" y="79868" />
+				<node x="23476" y="82264" />
+				<node x="19632" y="82924" />
+				<node x="19316" y="80172" />
+			</territory>
+		</territories>
+		<npc id="20013" count="6" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="6" respawnTime="15sec" /> <!-- Dryad Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_017">
+		<territories>
+			<territory name="oren_t20_20_017" minZ="-3752" maxZ="-3452">
+				<node x="28044" y="89564" />
+				<node x="32436" y="87724" />
+				<node x="32380" y="90120" />
+				<node x="28664" y="92004" />
+				<node x="27468" y="91660" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="3" respawnTime="15sec" /> <!-- Dryad Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_018">
+		<territories>
+			<territory name="oren_t20_20_018" minZ="-3844" maxZ="-3444">
+				<node x="19340" y="89072" />
+				<node x="25728" y="88332" />
+				<node x="27864" y="89612" />
+				<node x="26780" y="92668" />
+				<node x="19196" y="92048" />
+			</territory>
+		</territories>
+		<npc id="20013" count="5" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="5" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="5" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_019">
+		<territories>
+			<territory name="oren_t20_20_019" minZ="-3892" maxZ="-3492">
+				<node x="14424" y="89996" />
+				<node x="19188" y="89060" />
+				<node x="19080" y="92008" />
+				<node x="17700" y="93148" />
+				<node x="14284" y="92804" />
+				<node x="12488" y="91372" />
+			</territory>
+		</territories>
+		<npc id="20019" count="4" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="4" respawnTime="15sec" /> <!-- Crimson Spider -->
+		<npc id="20308" count="4" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_020">
+		<territories>
+			<territory name="oren_t20_20_020" minZ="-3812" maxZ="-3412">
+				<node x="3760" y="88832" />
+				<node x="10360" y="90604" />
+				<node x="9544" y="92648" />
+				<node x="7212" y="93512" />
+				<node x="3288" y="91792" />
+			</territory>
+		</territories>
+		<npc id="20308" count="3" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20036" count="6" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="5" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_021">
+		<territories>
+			<territory name="oren_t20_20_021" minZ="-3880" maxZ="-3530">
+				<node x="108" y="75536" />
+				<node x="3240" y="74880" />
+				<node x="3496" y="75844" />
+				<node x="2704" y="79348" />
+				<node x="312" y="78192" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20036" count="3" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="2" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_022">
+		<territories>
+			<territory name="oren_t20_20_022" minZ="-3796" maxZ="-3396">
+				<node x="3616" y="69804" />
+				<node x="4420" y="70008" />
+				<node x="2476" y="73328" />
+				<node x="1112" y="74544" />
+				<node x="236" y="74600" />
+				<node x="488" y="72560" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+		<npc id="20036" count="3" respawnTime="15sec" /> <!-- Lirein -->
+		<npc id="20044" count="2" respawnTime="15sec" /> <!-- Lirein Elder -->
+	</spawn>
+	<spawn name="oren_t20_20_23">
+		<territories>
+			<territory name="oren_t20_20_23" minZ="-3640" maxZ="-3240">
+				<node x="28824" y="84432" />
+				<node x="30156" y="84048" />
+				<node x="30728" y="85700" />
+				<node x="29668" y="87104" />
+				<node x="28212" y="86856" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn name="oren_t20_20_024">
+		<territories>
+			<territory name="oren_t20_20_024" minZ="-3608" maxZ="-3308">
+				<node x="21780" y="84888" />
+				<node x="23336" y="83724" />
+				<node x="24360" y="86004" />
+				<node x="22560" y="87440" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_025">
+		<territories>
+			<territory name="oren_t20_20_025" minZ="-3720" maxZ="-3420">
+				<node x="17424" y="85964" />
+				<node x="19064" y="84936" />
+				<node x="20340" y="86032" />
+				<node x="18892" y="87940" />
+				<node x="16912" y="87336" />
+			</territory>
+		</territories>
+		<npc id="20460" count="3" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_001">
+		<npc id="20372" x="25335" y="74961" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="25580" y="74764" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+		<npc id="20372" x="25580" y="75164" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="24976" y="74972" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+		<npc id="20372" x="24736" y="74768" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="24688" y="75168" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_002">
+		<npc id="20464" x="24014" y="76158" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="24321" y="76152" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20504" x="24176" y="76543" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20464" x="24030" y="76886" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="24337" y="76878" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20504" x="24190" y="77286" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20464" x="24007" y="77577" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="24314" y="77572" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_003">
+		<npc id="20372" x="25040" y="76131" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="25173" y="75883" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+		<npc id="20372" x="25432" y="76147" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="25536" y="75890" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_004">
+		<npc id="20372" x="25034" y="78290" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="25167" y="78042" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+		<npc id="20372" x="25430" y="78311" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="25534" y="78054" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_005">
+		<npc id="20372" x="22563" y="76146" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="22696" y="75898" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+		<npc id="20372" x="22959" y="76167" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="23063" y="75910" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_006">
+		<npc id="20372" x="22789" y="77926" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="22922" y="77678" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+		<npc id="20372" x="23185" y="77947" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20373" x="23289" y="77690" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Warrior Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_007">
+		<npc id="20504" x="24016" y="78976" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="24272" y="78976" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="24016" y="79200" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="24272" y="79216" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_008">
+		<npc id="20464" x="23820" y="80712" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="24158" y="80567" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20504" x="24177" y="80820" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20464" x="24193" y="81124" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="24545" y="80717" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20504" x="24544" y="80990" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20464" x="23821" y="80971" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_009">
+		<npc id="20464" x="25360" y="81504" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="25712" y="81488" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20464" x="25496" y="81728" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="25840" y="81728" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_010">
+		<npc id="20372" x="22113" y="78932" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20464" x="22430" y="78793" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="22424" y="79120" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20372" x="22284" y="79448" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20464" x="22854" y="78935" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="22855" y="79247" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20372" x="21912" y="79187" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_011">
+		<npc id="20504" x="22208" y="80752" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="22448" y="80736" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="22192" y="80960" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="22448" y="80960" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_012">
+		<npc id="20372" x="21024" y="80272" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20464" x="21472" y="80256" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="20886" y="80704" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20372" x="21232" y="80672" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20464" x="21600" y="80672" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="20884" y="81005" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+		<npc id="20372" x="21230" y="80973" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Baraq Orc Fighter -->
+		<npc id="20464" x="21598" y="80973" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton -->
+		<npc id="20463" x="21232" y="81360" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dungeon Skeleton Archer -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_013">
+		<npc id="20504" x="20817" y="79342" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="20457" y="79334" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="20700" y="79536" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20504" x="20336" y="79552" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_014">
+		<npc id="20371" x="21232" y="76976" z="-4295" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="21232" y="76688" z="-4295" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="21229" y="77222" z="-4292" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="21490" y="76810" z="-4295" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="21504" y="77072" z="-4295" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="20992" y="76848" z="-4295" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="20976" y="77104" z="-4295" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_015">
+		<npc id="20504" x="19136" y="76576" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20371" x="19135" y="76805" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20504" x="19135" y="77070" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20371" x="19143" y="77336" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20504" x="19715" y="76652" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20371" x="19717" y="77315" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20504" x="18630" y="77323" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20371" x="18623" y="76609" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20504" x="19696" y="76974" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20371" x="18624" y="76967" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_016">
+		<npc id="20033" x="20128" y="75664" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20033" x="20440" y="75826" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20033" x="20144" y="76015" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20033" x="20400" y="76160" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_017">
+		<npc id="20033" x="18407" y="75776" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20033" x="18794" y="75776" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20033" x="18523" y="75568" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20033" x="18912" y="75552" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_018">
+		<npc id="20504" x="19232" y="78624" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="19232" y="79072" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="19232" y="79455" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="19232" y="79840" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="19584" y="78816" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="19600" y="79280" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="19600" y="79744" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="18912" y="79648" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="18880" y="79184" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="18880" y="78608" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_019">
+		<npc id="20371" x="17344" y="81104" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20033" x="17638" y="81112" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="18048" y="81106" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20033" x="18464" y="81104" z="-4359" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="17853" y="80760" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20033" x="18403" y="80767" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="17430" y="81427" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20033" x="17887" y="81425" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="18349" y="81426" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20033" x="17417" y="80774" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_020">
+		<npc id="20345" x="18304" y="81840" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="18402" y="82112" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="18672" y="81840" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="18752" y="82064" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_021">
+		<npc id="20504" x="16454" y="76585" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="16459" y="76807" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="16452" y="77070" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="16450" y="77386" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="17047" y="76589" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="17054" y="77342" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="15923" y="76599" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="15906" y="77358" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20504" x="17022" y="76966" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dread Soldier -->
+		<npc id="20345" x="15898" y="76965" z="-4391" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_022">
+		<npc id="20371" x="15984" y="76224" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="15600" y="76224" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="16000" y="75936" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20371" x="15584" y="75936" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_023">
+		<npc id="20371" x="16303" y="78563" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20345" x="16637" y="78565" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20033" x="16944" y="78560" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="16438" y="78826" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20345" x="16793" y="78814" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20033" x="16428" y="79436" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="16804" y="79423" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20345" x="16277" y="79671" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20033" x="16612" y="79673" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20371" x="16918" y="79667" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20345" x="16540" y="79123" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20033" x="16915" y="79110" z="-4423" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_024">
+		<npc id="20040" x="14858" y="80361" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="15248" y="80344" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="15024" y="80640" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="14800" y="80944" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="15216" y="80944" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="15024" y="81280" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="14784" y="81504" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="15232" y="81504" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_025">
+		<npc id="20040" x="13968" y="76160" z="-4135" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="13792" y="76336" z="-4135" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="13728" y="76672" z="-4135" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="13792" y="77024" z="-4135" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="13936" y="77232" z="-4135" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_026">
+		<npc id="20345" x="12821" y="76184" z="-4231" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="13083" y="76176" z="-4231" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="12840" y="77120" z="-4231" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="13082" y="77120" z="-4231" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="12656" y="76672" z="-4279" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="13040" y="76672" z="-4279" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+		<npc id="20345" x="13360" y="76672" z="-4279" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dark Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_027">
+		<npc id="20351" x="11872" y="76432" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="12272" y="76418" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="11871" y="76697" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="12271" y="76683" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="11862" y="76976" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="12262" y="76962" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_028">
+		<npc id="20033" x="12455" y="75579" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20047" x="12928" y="75568" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20033" x="12624" y="75296" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Shade Horror -->
+		<npc id="20047" x="13104" y="75280" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_029">
+		<npc id="20040" x="12432" y="77681" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20371" x="12784" y="77680" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+		<npc id="20040" x="12528" y="77920" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20371" x="12928" y="77920" z="-4183" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Mist Terror -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_030">
+		<npc id="20040" x="12602" y="80211" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="12913" y="80216" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="13241" y="80212" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="13664" y="80202" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20040" x="14014" y="80209" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_031">
+		<npc id="20351" x="12144" y="80800" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="11762" y="80816" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="11744" y="81072" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20351" x="12112" y="81056" z="-4087" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_32">
+		<npc id="20040" x="13316" y="77696" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="13664" y="77689" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20351" x="13315" y="78017" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20040" x="13663" y="78010" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="13355" y="78389" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20351" x="13703" y="78382" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20040" x="13347" y="78736" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+		<npc id="20047" x="13695" y="78729" z="-4103" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20351" x="13346" y="79072" z="-4103" heading="-88" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20040" x="13694" y="79062" z="-4103" heading="-88" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_033">
+		<npc id="20047" x="11056" y="79696" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20047" x="11056" y="79136" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20047" x="11056" y="78656" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20047" x="11040" y="78240" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20047" x="11056" y="77664" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+		<npc id="20047" x="11056" y="77184" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Sukar Wererat Leader -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_034">
+		<npc id="20351" x="10688" y="81776" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20353" x="10656" y="82256" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+		<npc id="20351" x="10400" y="82032" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20353" x="10896" y="82016" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_035">
+		<npc id="20351" x="10688" y="74592" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20353" x="10688" y="75088" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+		<npc id="20351" x="10944" y="74832" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Tracker -->
+		<npc id="20353" x="10400" y="74848" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_036">
+		<npc id="20353" x="9648" y="76752" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+		<npc id="20352" x="9648" y="77216" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Slayer -->
+		<npc id="20353" x="9392" y="76992" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+		<npc id="20352" x="9920" y="76992" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Slayer -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_037">
+		<npc id="20353" x="9648" y="79632" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+		<npc id="20352" x="9648" y="80112" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Slayer -->
+		<npc id="20353" x="9904" y="79872" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Beholder -->
+		<npc id="20352" x="9376" y="79888" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Dre Vanul Slayer -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_038">
+		<npc id="20492" x="9632" y="78176" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="9648" y="78704" z="-3815" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="9942" y="78135" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="10176" y="78127" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="9939" y="78400" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="10173" y="78392" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="9938" y="78684" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="10172" y="78676" z="-3847" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+	</spawn>
+	<spawn name="oren_t20_20_dg_039">
+		<npc id="27021" x="9008" y="78416" z="-3735" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak -->
+		<npc id="20492" x="9136" y="78352" z="-3735" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+		<npc id="20492" x="9136" y="78496" z="-3735" heading="0" respawnTime="60sec" respawnRandom="15sec" /> <!-- Kirunak's Guards -->
+	</spawn>
+	<spawn name="quest_20_20_005">
+		<npc id="27020" x="14016" y="80192" z="-4080" heading="0" respawnTime="300sec" /> <!-- Varool Foulclaw -->
+	</spawn>
+	<spawn name="quest_0306_003">
+		<territories>
+			<territory name="quest_0306_003" minZ="-3684" maxZ="-3284">
+				<node x="29820" y="79456" />
+				<node x="32440" y="76268" />
+				<node x="32412" y="81272" />
+				<node x="29724" y="81400" />
+			</territory>
+		</territories>
+		<npc id="27061" count="1" respawnTime="180sec" /> <!-- Batoh -->
+	</spawn>
+	<spawn name="quest_030919_20_20_001">
+		<territories>
+			<territory name="quest_030919_20_20_001" minZ="-3728" maxZ="-3328">
+				<node x="28568" y="90100" />
+				<node x="29416" y="89636" />
+				<node x="29936" y="90672" />
+				<node x="29448" y="91072" />
+				<node x="28664" y="91000" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="180sec" /> <!-- Unicorn Of Eva -->
+	</spawn>
+	<spawn name="quest_030919_20_20_002">
+		<territories>
+			<territory name="quest_030919_20_20_002" minZ="-3704" maxZ="-3304">
+				<node x="23700" y="90308" />
+				<node x="24860" y="90184" />
+				<node x="24856" y="91824" />
+				<node x="23980" y="91820" />
+				<node x="23284" y="90976" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="180sec" /> <!-- Unicorn Of Eva -->
+	</spawn>
+	<spawn name="quest_030919_20_20_003">
+		<territories>
+			<territory name="quest_030919_20_20_003" minZ="-3728" maxZ="-3328">
+				<node x="19380" y="89384" />
+				<node x="20880" y="89472" />
+				<node x="20996" y="90672" />
+				<node x="19508" y="90844" />
+				<node x="18820" y="90256" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="180sec" /> <!-- Unicorn Of Eva -->
+	</spawn>
+	<spawn name="quest_030919_20_20_004">
+		<territories>
+			<territory name="quest_030919_20_20_004" minZ="-3744" maxZ="-3344">
+				<node x="12844" y="91264" />
+				<node x="14216" y="90948" />
+				<node x="14252" y="92448" />
+				<node x="12916" y="92152" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="180sec" /> <!-- Unicorn Of Eva -->
+	</spawn>
+	<spawn name="quest_030919_20_20_005">
+		<territories>
+			<territory name="quest_030919_20_20_005" minZ="-3704" maxZ="-3304">
+				<node x="6796" y="92460" />
+				<node x="8280" y="91244" />
+				<node x="9340" y="92424" />
+				<node x="7660" y="93068" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="180sec" /> <!-- Unicorn Of Eva -->
+	</spawn>
+	<spawn name="quest_030919_20_20_006">
+		<territories>
+			<territory name="quest_030919_20_20_006" minZ="-3680" maxZ="-3280">
+				<node x="3408" y="89580" />
+				<node x="4332" y="88988" />
+				<node x="5124" y="89688" />
+				<node x="3836" y="90244" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="180sec" /> <!-- Unicorn Of Eva -->
+	</spawn>
+	<spawn name="quest_030919_20_20_007">
+		<territories>
+			<territory name="quest_030919_20_20_007" minZ="-3695" maxZ="-3495">
+				<node x="17832" y="86087" />
+				<node x="18032" y="86087" />
+				<node x="18032" y="86287" />
+				<node x="17832" y="86287" />
+			</territory>
+		</territories>
+		<npc id="27106" count="1" respawnTime="180sec" /> <!-- Unicorn Phantasm -->
+	</spawn>
 	<spawn name="20_20">
-		<npc id="20033" x="12283" y="77057" z="-4176" heading="31557" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="12952" y="76414" z="-4224" heading="15911" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="13027" y="76997" z="-4224" heading="45409" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="13269" y="76705" z="-4272" heading="64140" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="13460" y="76204" z="-4312" heading="0" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="15025" y="79130" z="-4288" heading="0" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="15038" y="77910" z="-4096" heading="16851" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="16554" y="79590" z="-4416" heading="6470" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="16755" y="79334" z="-4416" heading="63686" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="16838" y="78652" z="-4416" heading="51851" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="18549" y="75586" z="-4384" heading="39103" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="18706" y="75503" z="-4384" heading="0" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="18785" y="75772" z="-4384" heading="7160" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="18826" y="75558" z="-4384" heading="60929" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="19253" y="79620" z="-4352" heading="13482" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="19508" y="79042" z="-4384" heading="15944" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="20195" y="76146" z="-4409" heading="0" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20033" x="20448" y="76146" z="-4409" heading="0" respawnDelay="71" /> <!-- Shade Horror -->
-		<npc id="20040" x="12423" y="77752" z="-4176" heading="8192" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="12481" y="75537" z="-4176" heading="11395" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="12508" y="75636" z="-4176" heading="13607" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="12841" y="77986" z="-4176" heading="5127" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="12960" y="80023" z="-4085" heading="54094" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13082" y="80270" z="-4080" heading="37358" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13369" y="76324" z="-4176" heading="4882" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13374" y="78042" z="-4096" heading="48297" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13386" y="78292" z="-4096" heading="22453" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13425" y="78663" z="-4096" heading="27670" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13444" y="77110" z="-4176" heading="20386" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="13515" y="80316" z="-4080" heading="6942" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="14717" y="80754" z="-4096" heading="0" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="14880" y="80976" z="-4096" heading="11421" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20040" x="15226" y="81157" z="-4096" heading="16384" respawnDelay="71" /> <!-- Sukar Wererat -->
-		<npc id="20047" x="12773" y="80179" z="-4080" heading="19587" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13152" y="78425" z="-4096" heading="65204" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13329" y="80170" z="-4080" heading="3955" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13569" y="78468" z="-4096" heading="48960" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13660" y="79110" z="-4096" heading="13154" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13686" y="78295" z="-4096" heading="55354" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13720" y="76692" z="-4128" heading="34181" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="13970" y="76396" z="-4170" heading="0" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="14785" y="80498" z="-4096" heading="0" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="15030" y="80870" z="-4096" heading="50043" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20047" x="15157" y="80551" z="-4094" heading="50774" respawnDelay="71" /> <!-- Sukar Wererat Leader -->
-		<npc id="20345" x="15620" y="75977" z="-4416" heading="34132" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="15761" y="76006" z="-4439" heading="0" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="15844" y="76103" z="-4416" heading="27289" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="15926" y="75972" z="-4416" heading="1808" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="16435" y="77202" z="-4416" heading="613" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="16443" y="78913" z="-4416" heading="58866" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="16535" y="79139" z="-4416" heading="409" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="16607" y="78719" z="-4416" heading="56294" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="16979" y="76963" z="-4384" heading="0" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="17414" y="81144" z="-4352" heading="35456" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="18247" y="81110" z="-4352" heading="62792" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="18259" y="81932" z="-4384" heading="36677" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="18666" y="81964" z="-4384" heading="54852" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="18934" y="78645" z="-4384" heading="0" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="18986" y="79464" z="-4384" heading="41508" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="20094" y="75612" z="-4409" heading="0" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20345" x="20195" y="75790" z="-4409" heading="0" respawnDelay="71" /> <!-- Dark Terror -->
-		<npc id="20351" x="10471" y="82240" z="-3840" heading="19104" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="10680" y="76367" z="-3840" heading="13365" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="10858" y="74700" z="-3840" heading="2177" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="10878" y="81889" z="-3840" heading="43647" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="10886" y="82240" z="-3840" heading="65110" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="11613" y="80750" z="-4116" heading="0" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="11613" y="81106" z="-4116" heading="0" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="11815" y="81106" z="-4116" heading="0" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="11860" y="76359" z="-4176" heading="0" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12110" y="77055" z="-4176" heading="766" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12116" y="80928" z="-4116" heading="0" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12178" y="76605" z="-4176" heading="2059" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12376" y="76378" z="-4176" heading="64735" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12528" y="75327" z="-4176" heading="48276" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12671" y="77895" z="-4176" heading="27161" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12794" y="77771" z="-4176" heading="61160" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="12884" y="75276" z="-4176" heading="64051" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20351" x="13085" y="75600" z="-4176" heading="10593" respawnDelay="71" /> <!-- Dre Vanul Tracker -->
-		<npc id="20353" x="10563" y="74968" z="-3840" heading="56835" respawnDelay="71" /> <!-- Dre Vanul Beholder -->
-		<npc id="20353" x="10572" y="74720" z="-3840" heading="10036" respawnDelay="71" /> <!-- Dre Vanul Beholder -->
-		<npc id="20353" x="10582" y="81824" z="-3840" heading="24297" respawnDelay="71" /> <!-- Dre Vanul Beholder -->
-		<npc id="20353" x="10667" y="80669" z="-3840" heading="50819" respawnDelay="71" /> <!-- Dre Vanul Beholder -->
-		<npc id="20353" x="10701" y="75782" z="-3840" heading="16858" respawnDelay="71" /> <!-- Dre Vanul Beholder -->
-		<npc id="20371" x="16091" y="76999" z="-4384" heading="218" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="16479" y="76761" z="-4416" heading="2924" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="17779" y="81057" z="-4352" heading="63095" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="17900" y="81297" z="-4357" heading="26008" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="18336" y="82095" z="-4384" heading="30520" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="18593" y="82084" z="-4384" heading="177" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="18995" y="76944" z="-4416" heading="64290" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="19163" y="76772" z="-4416" heading="5474" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="19545" y="76942" z="-4384" heading="65427" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20371" x="21223" y="76977" z="-4287" heading="17091" respawnDelay="71" /> <!-- Mist Terror -->
-		<npc id="20372" x="22705" y="75955" z="-4096" heading="37848" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="22786" y="77727" z="-4096" heading="46981" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="23112" y="77715" z="-4096" heading="43610" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="24307" y="76494" z="-4096" heading="13291" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="24895" y="75054" z="-4096" heading="30658" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25073" y="78270" z="-4096" heading="34425" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25144" y="74939" z="-4096" heading="36056" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25180" y="76016" z="-4096" heading="32210" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25191" y="78010" z="-4096" heading="53595" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25375" y="76008" z="-4096" heading="4392" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25435" y="78328" z="-4096" heading="19520" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25469" y="75045" z="-4096" heading="24515" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20372" x="25506" y="78099" z="-4096" heading="31778" respawnDelay="71" /> <!-- Baraq Orc Fighter -->
-		<npc id="20373" x="22597" y="76102" z="-4096" heading="31905" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20373" x="22783" y="77952" z="-4096" heading="30316" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20373" x="22862" y="76080" z="-4096" heading="7014" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20373" x="23236" y="77926" z="-4096" heading="4467" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20373" x="24018" y="77103" z="-4096" heading="33029" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20373" x="24257" y="77109" z="-4096" heading="21089" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20373" x="25316" y="76126" z="-4096" heading="7094" respawnDelay="71" /> <!-- Baraq Orc Warrior Leader -->
-		<npc id="20463" x="20382" y="79594" z="-4096" heading="31370" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20463" x="21182" y="80879" z="-4096" heading="48477" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20463" x="21234" y="78875" z="-4096" heading="16291" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20463" x="22479" y="79145" z="-4096" heading="38996" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20463" x="24161" y="77465" z="-4096" heading="16868" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20463" x="24324" y="76292" z="-4096" heading="12469" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20463" x="24526" y="80970" z="-4096" heading="39859" respawnDelay="71" /> <!-- Dungeon Skeleton Archer -->
-		<npc id="20464" x="20374" y="79427" z="-4096" heading="58087" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="21322" y="80468" z="-4096" heading="52206" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="21607" y="80852" z="-4096" heading="33453" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="22194" y="78918" z="-4096" heading="58211" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="22323" y="80872" z="-4096" heading="15049" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="22523" y="79330" z="-4096" heading="6183" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="23692" y="80866" z="-4096" heading="32373" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="24099" y="78901" z="-4096" heading="0" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="24164" y="79132" z="-4096" heading="17583" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="24177" y="76704" z="-4096" heading="53107" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="24203" y="75985" z="-4096" heading="14005" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="24505" y="80827" z="-4096" heading="26809" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="25347" y="81714" z="-4096" heading="47612" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20464" x="25802" y="81520" z="-4096" heading="63022" respawnDelay="71" /> <!-- Dungeon Skeleton -->
-		<npc id="20504" x="15947" y="77130" z="-4384" heading="549" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="16083" y="76647" z="-4384" heading="991" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="17240" y="80760" z="-4384" heading="0" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="17558" y="81388" z="-4384" heading="0" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="18743" y="76991" z="-4384" heading="2059" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="18755" y="77340" z="-4384" heading="64337" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="19150" y="77170" z="-4409" heading="2366" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="19151" y="78882" z="-4352" heading="57724" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="19568" y="78811" z="-4384" heading="0" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="21167" y="81214" z="-4096" heading="15651" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="22177" y="79204" z="-4096" heading="29325" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="22885" y="79118" z="-4096" heading="5637" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="24177" y="80545" z="-4096" heading="48487" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="24350" y="80898" z="-4096" heading="59579" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="25471" y="81590" z="-4096" heading="7038" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="20504" x="25726" y="81682" z="-4096" heading="500" respawnDelay="71" /> <!-- Dread Soldier -->
-		<npc id="27020" x="13734" y="80168" z="-4080" heading="45370" respawnDelay="300" /> <!-- Varool Foulclaw -->
-		<npc id="27021" x="8837" y="78441" z="-3727" heading="545" respawnDelay="20" /> <!-- Kirunak -->
-		<npc id="27061" x="31884" y="80876" z="-3456" heading="0" respawnDelay="180" /> <!-- Batoh -->
-		<npc id="27077" x="4683" y="89484" z="-3464" heading="26897" respawnDelay="180" /> <!-- Unicorn Of Eva -->
-		<npc id="27077" x="8731" y="92320" z="-3424" heading="14932" respawnDelay="180" /> <!-- Unicorn Of Eva -->
-		<npc id="27077" x="13684" y="91323" z="-3656" heading="0" respawnDelay="180" /> <!-- Unicorn Of Eva -->
-		<npc id="27077" x="19252" y="89676" z="-3576" heading="0" respawnDelay="180" /> <!-- Unicorn Of Eva -->
-		<npc id="27077" x="24454" y="91742" z="-3664" heading="0" respawnDelay="180" /> <!-- Unicorn Of Eva -->
-		<npc id="27077" x="28772" y="90417" z="-3624" heading="0" respawnDelay="180" /> <!-- Unicorn Of Eva -->
-		<npc id="27106" x="18022" y="86177" z="-3608" heading="0" respawnDelay="180" /> <!-- Unicorn Phantasm -->
-		<npc id="30639" x="17925" y="86183" z="-3608" heading="8192" respawnDelay="60" /> <!-- Celestiel -->
+		<npc id="30639" x="17925" y="86183" z="-3608" heading="8192" respawnTime="60sec" /> <!-- Celestiel -->
 	</spawn>
 </list>

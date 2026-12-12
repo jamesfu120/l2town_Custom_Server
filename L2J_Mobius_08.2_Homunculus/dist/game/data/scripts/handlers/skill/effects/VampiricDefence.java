@@ -24,10 +24,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effect for {@code VampiricDefence}.<br>
+ * This class calculates a percentage of damage taken to be converted into health.<br>
+ * It extends {@code AbstractStatPercentEffect} to apply this mechanic.
  * @author NasSeKa
  */
 public class VampiricDefence extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code VampiricDefence} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies the changes to the {@code Stat.ABSORB_DAMAGE_DEFENCE} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public VampiricDefence(StatSet params)
 	{
 		super(params, Stat.ABSORB_DAMAGE_DEFENCE);

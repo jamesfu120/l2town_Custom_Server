@@ -29,7 +29,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.ArrayUtil;
 
+/**
+ * Gather the Flames (617)
+ */
 public class Q00617_GatherTheFlames extends Quest
 {
 	// NPCs
@@ -106,7 +110,7 @@ public class Q00617_GatherTheFlames extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31539-03.htm") || event.equals("31271-03.htm"))
+		if ((event.equals("31539-03.htm") || event.equals("31271-03.htm")) && st.isCreated() && (player.getLevel() >= 74))
 		{
 			st.startQuest();
 		}
@@ -119,12 +123,12 @@ public class Q00617_GatherTheFlames extends Quest
 				giveItems(player, getRandomEntry(REWARD), 1);
 			}
 		}
-		else if (event.equals("31539-08.htm"))
+		else if (event.equals("31539-08.htm") && st.isStarted())
 		{
 			takeItems(player, TORCH, -1);
 			st.exitQuest(true, true);
 		}
-		else if (StringUtil.isNumeric(event))
+		else if (StringUtil.isNumeric(event) && st.isStarted() && ArrayUtil.contains(REWARD, Integer.parseInt(event)))
 		{
 			if (getQuestItemsCount(player, TORCH) >= 1200)
 			{

@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * This class manages all chest.
+ * Represents a chest entity within the game world.<br>
+ * This class handles the logic for interacting with and opening chests.<br>
+ * It extends {@code Monster} to manage its presence as an interactable object.
  * @author Julian
  */
 public class Chest extends Monster
@@ -47,8 +49,10 @@ public class Chest extends Monster
 	private volatile boolean _specialDrop;
 	
 	/**
-	 * Creates a chest.
-	 * @param template the chest NPC template
+	 * Creates a new {@code Chest} instance.<br>
+	 * This constructor initializes the chest using a provided template.<br>
+	 * It sets the default behavior for chests in the game world.
+	 * @param template The {@code NpcTemplate} used to define the chest properties.
 	 */
 	public Chest(NpcTemplate template)
 	{
@@ -59,6 +63,12 @@ public class Chest extends Monster
 		_specialDrop = false;
 	}
 	
+	/**
+	 * This method is called when the {@code Chest} entity is first created.<br>
+	 * It initializes the internal state of the chest.<br>
+	 * It sets the {@code _specialDrop} flag to {@code false}.<br>
+	 * It ensures that the chest rewards experience points.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -71,28 +81,50 @@ public class Chest extends Monster
 	}
 	
 	/**
-	 * @return {@code true} if this chest is a box (can be opened with a key and explodes when hit), {@code false} if it is a mimic.
+	 * Checks if this chest is a real box.<br>
+	 * Real boxes can be opened with a key or explode when hit.<br>
+	 * Other chests are considered mimics.
+	 * @return {@code true} if the chest is a real box, {@code false} otherwise.
 	 */
 	public boolean isBox()
 	{
 		return _isBox;
 	}
 	
+	/**
+	 * Checks if the chest has been interacted with.
+	 * @return {@code true} if the interaction has occurred, {@code false} otherwise.
+	 */
 	public synchronized boolean isInteracted()
 	{
 		return _isInteracted;
 	}
 	
+	/**
+	 * Marks the chest as having been interacted with.<br>
+	 * Sets the {@code _isInteracted} flag to {@code true}.
+	 */
 	public synchronized void setInteracted()
 	{
 		_isInteracted = true;
 	}
 	
+	/**
+	 * Enables the special drop flag for this chest.<br>
+	 * Sets the {@code _specialDrop} field to {@code true}.
+	 */
 	public synchronized void setSpecialDrop()
 	{
 		_specialDrop = true;
 	}
 	
+	/**
+	 * Handles the logic for dropping items from a chest.<br>
+	 * This method determines which {@code NpcData} template to use based on specific ID ranges.<br>
+	 * It then calls the parent class method to perform the actual drop.
+	 * @param npcTemplate The template of the NPC being interacted with.
+	 * @param lastAttacker The creature that last attacked the chest.
+	 */
 	@Override
 	public void doItemDrop(NpcTemplate npcTemplate, Creature lastAttacker)
 	{
@@ -103,29 +135,47 @@ public class Chest extends Monster
 			{
 				id += 3536;
 			}
-			else if ((id == 18287) || (id == 18288))
+			else
 			{
-				id = 21671;
-			}
-			else if ((id == 18289) || (id == 18290))
-			{
-				id = 21694;
-			}
-			else if ((id == 18291) || (id == 18292))
-			{
-				id = 21717;
-			}
-			else if ((id == 18293) || (id == 18294))
-			{
-				id = 21740;
-			}
-			else if ((id == 18295) || (id == 18296))
-			{
-				id = 21763;
-			}
-			else if ((id == 18297) || (id == 18298))
-			{
-				id = 21786;
+				switch (id)
+				{
+					case 18287:
+					case 18288:
+					{
+						id = 21671;
+						break;
+					}
+					case 18289:
+					case 18290:
+					{
+						id = 21694;
+						break;
+					}
+					case 18291:
+					case 18292:
+					{
+						id = 21717;
+						break;
+					}
+					case 18293:
+					case 18294:
+					{
+						id = 21740;
+						break;
+					}
+					case 18295:
+					case 18296:
+					{
+						id = 21763;
+						break;
+					}
+					case 18297:
+					case 18298:
+					{
+						id = 21786;
+						break;
+					}
+				}
 			}
 		}
 		
@@ -133,8 +183,9 @@ public class Chest extends Monster
 	}
 	
 	/**
-	 * Makes the chest explode by casting Treasure Bomb (skill 4143) on itself.<br>
-	 * The skill is an area effect centered on the chest, so it must target self - otherwise a distant attacker would be out of cast range and the chest would never explode.
+	 * Triggers a treasure bomb effect on the chest.<br>
+	 * This method calculates a skill level based on the current {@code level}.<br>
+	 * It then casts a specific skill if it exists in {@code SkillData}.
 	 */
 	public void treasureBomb()
 	{
@@ -147,6 +198,11 @@ public class Chest extends Monster
 		}
 	}
 	
+	/**
+	 * Checks if the movement of this chest is currently disabled.<br>
+	 * This method returns {@code true} if the entity is a box or if its parent class disables movement.
+	 * @return {@code true} if movement is disabled, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isMovementDisabled()
 	{
@@ -154,6 +210,11 @@ public class Chest extends Monster
 		return _isBox || super.isMovementDisabled();
 	}
 	
+	/**
+	 * Checks if the chest plays random animations.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the chest has a random animation, otherwise {@code false}.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{

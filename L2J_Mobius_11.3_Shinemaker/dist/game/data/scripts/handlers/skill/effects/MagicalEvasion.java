@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code MagicalEvasion} skill effect.<br>
+ * This class manages how magical evasion is applied to a character's stats.
  * @author Sdw
  */
 public class MagicalEvasion extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicalEvasion} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalEvasion(StatSet params)
 	{
 		super(params, Stat.MAGIC_EVASION_RATE);

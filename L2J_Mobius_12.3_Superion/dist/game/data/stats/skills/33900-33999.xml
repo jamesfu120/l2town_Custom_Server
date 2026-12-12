@@ -56,7 +56,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>127</magicLevel>
 		<reuseDelay>21000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>60900000</power>
@@ -113,7 +113,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>128</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>DANGER_ZONE</trait>
 		<effects>
 			<effect name="PullBack">
 				<speed>600</speed>
@@ -132,6 +132,7 @@
 		<icon>icon.skill33916</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33920" toLevel="1" name="Multiple Arrows">
 		<!-- A Dragon Peltast skill. Focuses on a target at the front and inflicts a long range attack. -->
@@ -168,6 +169,10 @@
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
 		<mpConsume>1</mpConsume>
+		<trait>
+			<value level="1">DEBILITATION</value>
+			<value level="2">NONE</value>
+		</trait>
 	</skill>
 	<skill id="33923" toLevel="1" name="Shriek">
 		<!-- Attacks an enemy at the front. -->

@@ -18,7 +18,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>252</mpConsume>
+		<mpConsume>201</mpConsume>
+		<mpInitialConsume>51</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="HealOverTime">
@@ -43,7 +44,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>252</mpConsume>
+		<mpConsume>201</mpConsume>
+		<mpInitialConsume>51</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
 			<condition name="OpResurrection" />
@@ -67,7 +69,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>59</mpConsume>
+		<mpConsume>47</mpConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
@@ -132,7 +135,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -206,7 +210,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -287,7 +292,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -364,7 +370,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>73</mpConsume>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -444,7 +451,8 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>109</mpConsume>
+		<mpConsume>87</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>
@@ -540,8 +548,8 @@
 		<itemConsumeId>1461</itemConsumeId> <!-- Crystal (A-Grade) -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>117</mpConsume>
-		<mpInitialConsume>28</mpInitialConsume>
+		<mpConsume>116</mpConsume>
+		<mpInitialConsume>29</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -660,7 +668,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>127</mpConsume>
+		<mpConsume>101</mpConsume>
+		<mpInitialConsume>26</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -2855,7 +2864,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>88</mpConsume>
+		<mpConsume>80</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>

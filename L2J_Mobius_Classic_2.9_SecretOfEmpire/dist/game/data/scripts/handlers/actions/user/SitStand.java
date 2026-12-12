@@ -20,6 +20,7 @@ import org.l2jmobius.gameserver.ai.Action;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.ai.NextAction;
 import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
+import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.MountType;
@@ -29,11 +30,21 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.network.serverpackets.ChairSit;
 
 /**
- * Sit/Stand player action handler.
+ * Handles the logic for players performing sit and stand actions.<br>
+ * This class manages state changes when a {@code Player} interacts with chairs or stands up.
  * @author UnAfraid
  */
 public class SitStand implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for a player attempting to sit or stand.<br>
+	 * It checks if the {@code Player} is currently moving or in a specific state.<br>
+	 * If the player is moving, it schedules the action for when they arrive at their destination.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing details about the action.
+	 * @param ctrlPressed True if the {@code Ctrl} key is held down, false otherwise.
+	 * @param shiftPressed True if the {@code Shift} key is held down, false otherwise.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -53,10 +64,11 @@ public class SitStand implements IActionUserHandler
 	}
 	
 	/**
-	 * Use the sit action.
-	 * @param player the player trying to sit
-	 * @param target the target to sit, throne, bench or chair
-	 * @return {@code true} if the player can sit, {@code false} otherwise
+	 * Checks if the player can sit on a target or toggle their sitting state.<br>
+	 * This method handles chair interactions and basic sit/stand logic.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @return {@code true} if the action was successfully processed, {@code false} otherwise.
 	 */
 	private boolean useSit(Player player, WorldObject target)
 	{
@@ -65,11 +77,13 @@ public class SitStand implements IActionUserHandler
 			return false;
 		}
 		
-		if (!player.isSitting() && (target instanceof StaticObject) && (((StaticObject) target).getType() == 1) && player.isInsideRadius2D(target, StaticObject.INTERACTION_DISTANCE))
+		if (!player.isSitting() && (target instanceof StaticObject) && (((StaticObject) target).getType() == 1) && player.isInsideRadius2D(target, StaticObject.INTERACTION_DISTANCE) && !isThroneTaken(target))
 		{
-			final ChairSit cs = new ChairSit(player, target.getId());
+			final int throneId = target.getId();
+			final ChairSit cs = new ChairSit(player, throneId);
 			player.sendPacket(cs);
 			player.sitDown();
+			player.setThroneId(throneId);
 			player.broadcastPacket(cs);
 			return true;
 		}
@@ -88,5 +102,24 @@ public class SitStand implements IActionUserHandler
 		}
 		
 		return true;
+	}
+	
+	/**
+	 * Checks whether a seated player already holds the throne; a later sitter then sits down beside it.
+	 * @param throne The throne static object.
+	 * @return {@code true} if a seated player holds the throne.
+	 */
+	private static boolean isThroneTaken(WorldObject throne)
+	{
+		final int throneId = throne.getId();
+		for (Player sitter : World.getVisibleObjectsInRange(throne, Player.class, StaticObject.INTERACTION_DISTANCE))
+		{
+			if (sitter.isSitting() && (sitter.getThroneId() == throneId))
+			{
+				return true;
+			}
+		}
+		
+		return false;
 	}
 }

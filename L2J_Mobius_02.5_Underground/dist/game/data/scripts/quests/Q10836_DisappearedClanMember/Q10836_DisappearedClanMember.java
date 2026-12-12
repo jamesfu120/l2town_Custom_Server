@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Disappeared Clan Member (10836)
  * @URL https://l2wiki.com/Disappeared_Clan_Member
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10836_DisappearedClanMember extends Quest
 {
@@ -85,12 +85,22 @@ public class Q10836_DisappearedClanMember extends Quest
 			}
 			case "34057-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34057-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, EAR, 5);
 				giveItems(player, ELEXIR_OF_LIFE_R, 10);
 				giveItems(player, ELEXIR_OF_MIND_R, 10);

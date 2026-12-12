@@ -15,6 +15,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -46,6 +47,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -78,6 +80,7 @@
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5678</stat>
 			<stat type="mAtk">1257</stat>
@@ -111,6 +114,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -143,6 +147,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -177,6 +182,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2809</stat>
 			<stat type="mAtk">1843</stat>
@@ -210,6 +216,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2523</stat>
 			<stat type="mAtk">1257</stat>
@@ -243,6 +250,7 @@
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5678</stat>
 			<stat type="mAtk">1257</stat>
@@ -275,6 +283,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -307,6 +316,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -339,6 +349,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -371,6 +382,7 @@
 		<set name="reuse_delay" val="1350" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5113</stat>
 			<stat type="mAtk">1257</stat>
@@ -403,6 +415,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -949,6 +962,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36568" min="1" max="1" chance="100" /> <!-- Friendship Cube (30-day) - Event -->
 			<item id="36569" min="2" max="2" chance="100" /> <!-- Yum Yum Candy Gift Box - Event -->
@@ -964,6 +978,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36568" min="1" max="1" chance="100" /> <!-- Friendship Cube (30-day) - Event -->
 			<item id="36570" min="2" max="2" chance="100" /> <!-- Nom Nom Candy Gift Box - Event -->
@@ -980,6 +995,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36569" name="Yum Yum Candy Gift Box" additionalName="Event" type="EtcItem">
 		<!-- Lineage II L2 Together is even better with friends! Double-click to obtain a Yum Yum Candy (30-day) that increases additional XP/SP by 15%. Cannot be exchanged once open. A Nom Nom Candy Gift Box is included in the gift coupon provided when you paid for your account. Can be exchanged and stored in a private warehouse. -->
@@ -991,6 +1007,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36571" min="1" max="1" chance="100" /> <!-- Yum Yum Candy (30-day) - Event -->
 		</capsuled_items>
@@ -1005,6 +1022,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36572" min="1" max="1" chance="100" /> <!-- Nom Nom Candy (30-day) - Event -->
 		</capsuled_items>
@@ -1020,6 +1038,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9834" level="1" /> <!-- Yum Yum Candy -->
 		</skills>
@@ -1035,6 +1054,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9835" level="1" /> <!-- Nom Nom Candy -->
 		</skills>

@@ -2526,6 +2526,7 @@
 				<item id="959" min="1" max="1" chance="2.39706521844482" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 				<item id="960" min="1" max="1" chance="23.9707057190475" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				<item id="6577" min="1" max="1" chance="0.399528714607239" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+				<item id="21973" min="1" max="1" chance="0.25" /> <!-- Mardil's Fan -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -4073,7 +4074,7 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="25479" count="1" respawnTime="360" weightPoint="1" /> <!-- Hisilrome's Servitor -->
+				<npc id="25479" count="3" respawnTime="360" weightPoint="1" /> <!-- Hisilrome's Servitor -->
 				<npc id="25480" count="1" respawnTime="360" weightPoint="1" /> <!-- Hisilrome's Page -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
@@ -4815,7 +4816,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai clanHelpRange="300" isAggressive="false" />
+		<ai type="ARCHER" clanHelpRange="300" isAggressive="false" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />

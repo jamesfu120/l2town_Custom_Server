@@ -32,11 +32,20 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the logic for the Mercenary Ticket item.<br>
+ * This class manages how players interact with and use these tickets within the game.
+ */
 public class MercTicket implements IItemHandler
 {
 	/**
-	 * handler for using mercenary tickets. Things to do: 1) Check constraints: 1.a) Tickets may only be used in a castle 1.b) Only specific tickets may be used in each castle (different tickets for each castle) 1.c) only the owner of that castle may use them 1.d) tickets cannot be used during siege
-	 * 1.e) Check if max number of tickets has been reached 1.f) Check if max number of tickets from this ticket's TYPE has been reached 2) If allowed, call the MercTicketManager to add the item and spawn in the world 3) Remove the item from the person's inventory
+	 * Handles the logic for using a mercenary ticket.<br>
+	 * This method checks if the player has the correct permissions and location requirements.<br>
+	 * It validates the castle ownership and distance between mercenaries before confirming placement.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used by the actor.
+	 * @param forceUse A boolean indicating if the action should be forced.
+	 * @return {@code true} if the usage is successful and continues, {@code false} otherwise.
 	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
@@ -56,7 +65,7 @@ public class MercTicket implements IItemHandler
 			castleId = castle.getResidenceId();
 		}
 		
-		// add check that certain tickets can only be placed in certain castles
+		// Add check that certain tickets can only be placed in certain castles.
 		if (MercTicketManager.getInstance().getTicketCastleId(itemId) != castleId)
 		{
 			player.sendPacket(SystemMessageId.MERCENARIES_CANNOT_BE_POSITIONED_HERE);
@@ -73,7 +82,7 @@ public class MercTicket implements IItemHandler
 			return false;
 		}
 		
-		// Checking Seven Signs Quest Period
+		// Checking Seven Signs Quest Period.
 		if (SevenSigns.getInstance().getCurrentPeriod() != SevenSigns.PERIOD_SEAL_VALIDATION)
 		{
 			// LOGGER.warning("Someone has tried to spawn a guardian during Quest Event Period of The Seven Signs.");
@@ -81,7 +90,7 @@ public class MercTicket implements IItemHandler
 			return false;
 		}
 		
-		// Checking the Seal of Strife status
+		// Checking the Seal of Strife status.
 		switch (SevenSigns.getInstance().getSealOwner(SevenSigns.SEAL_STRIFE))
 		{
 			case SevenSigns.CABAL_NULL:
@@ -108,14 +117,18 @@ public class MercTicket implements IItemHandler
 			{
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		
-		if (MercTicketManager.getInstance().isAtCasleLimit(item.getId()))
+		if (MercTicketManager.getInstance().isAtCasleLimit(itemId))
 		{
 			player.sendPacket(SystemMessageId.THIS_MERCENARY_CANNOT_BE_POSITIONED_ANYMORE);
 			return false;
 		}
-		else if (MercTicketManager.getInstance().isAtTypeLimit(item.getId()))
+		else if (MercTicketManager.getInstance().isAtTypeLimit(itemId))
 		{
 			player.sendPacket(SystemMessageId.THIS_MERCENARY_CANNOT_BE_POSITIONED_ANYMORE);
 			return false;
@@ -126,10 +139,10 @@ public class MercTicket implements IItemHandler
 			return false;
 		}
 		
-		MercTicketManager.getInstance().addTicket(item.getId(), player);
+		MercTicketManager.getInstance().addTicket(itemId, player);
 		player.destroyItem(ItemProcessType.NONE, item.getObjectId(), 1, null, false); // Remove item from char's inventory.
 		final SystemMessage sm = new SystemMessage(SystemMessageId.PLACE_S1_IN_THE_CURRENT_LOCATION_AND_DIRECTION_DO_YOU_WISH_TO_CONTINUE);
-		sm.addItemName(item.getId());
+		sm.addItemName(itemId);
 		player.sendPacket(sm);
 		return true;
 	}

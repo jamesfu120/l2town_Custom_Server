@@ -33,21 +33,41 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Convert Item effect implementation.
+ * This class handles the logic for converting an item into another type.<br>
+ * It is used as a skill effect to modify items within a player's inventory.
  * @author Zoey76
  */
 public class ConvertItem extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code ConvertItem} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public ConvertItem(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of converting a weapon for a player.<br>
+	 * This method checks if the target is a living player with an active weapon.<br>
+	 * It replaces the current weapon with a new one while preserving enchantments and attributes.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

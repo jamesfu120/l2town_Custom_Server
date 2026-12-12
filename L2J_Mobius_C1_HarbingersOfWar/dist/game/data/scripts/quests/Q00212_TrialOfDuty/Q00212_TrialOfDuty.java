@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial of Duty (212)
+ */
 public class Q00212_TrialOfDuty extends Quest
 {
 	// NPCs
@@ -59,7 +62,6 @@ public class Q00212_TrialOfDuty extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_DUTY = 2633;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00212_TrialOfDuty()
 	{
@@ -80,20 +82,14 @@ public class Q00212_TrialOfDuty extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30109-04.htm"))
+		if (event.equals("30109-04.htm") && st.isCreated() && (player.getLevel() >= 35))
 		{
 			st.startQuest();
-			if (!player.getVariables().getBoolean("secondClassChange35", false))
-			{
-				htmltext = "30109-04a.htm";
-				giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-				player.getVariables().set("secondClassChange35", true);
-			}
 		}
-		else if (event.equals("30116-05.htm"))
+		else if (event.equals("30116-05.htm") && st.isCond(13) && hasQuestItems(player, TEAR_OF_LOYALTY))
 		{
 			st.setCond(14, true);
-			takeItems(player, TEAR_OF_LOYALTY, 1);
+			takeItems(player, TEAR_OF_LOYALTY, -1);
 		}
 		
 		return htmltext;
@@ -133,9 +129,9 @@ public class Q00212_TrialOfDuty extends Quest
 						if (cond == 18)
 						{
 							htmltext = "30109-05.htm";
-							takeItems(player, LETTER_OF_DUSTIN, 1);
+							takeItems(player, LETTER_OF_DUSTIN, -1);
 							giveItems(player, MARK_OF_DUTY, 1);
-							addExpAndSp(player, 79832, 3750);
+							addExpAndSp(player, 21500, 2600);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -161,7 +157,7 @@ public class Q00212_TrialOfDuty extends Quest
 						{
 							htmltext = "30653-03.htm";
 							st.setCond(4, true);
-							takeItems(player, KNIGHTS_TEAR, 1);
+							takeItems(player, KNIGHTS_TEAR, -1);
 							takeItems(player, OLD_KNIGHT_SWORD, 1);
 						}
 						else if (cond > 3)
@@ -195,7 +191,7 @@ public class Q00212_TrialOfDuty extends Quest
 						{
 							htmltext = "30654-05.htm";
 							st.setCond(10, true);
-							takeItems(player, TEAR_OF_CONFESSION, 1);
+							takeItems(player, TEAR_OF_CONFESSION, -1);
 						}
 						else if (cond > 9)
 						{
@@ -209,8 +205,8 @@ public class Q00212_TrialOfDuty extends Quest
 						{
 							htmltext = "30656-01.htm";
 							st.setCond(9, true);
-							takeItems(player, MIRROR_OF_ORPIC, 1);
-							takeItems(player, REPORT_PIECE_2, 1);
+							takeItems(player, MIRROR_OF_ORPIC, -1);
+							takeItems(player, REPORT_PIECE_2, -1);
 							giveItems(player, TEAR_OF_CONFESSION, 1);
 							
 							// Despawn the spirit.
@@ -263,9 +259,9 @@ public class Q00212_TrialOfDuty extends Quest
 						{
 							htmltext = "30116-07.htm";
 							st.setCond(16, true);
-							takeItems(player, ATHEBALDT_SKULL, 1);
-							takeItems(player, ATHEBALDT_RIBS, 1);
-							takeItems(player, ATHEBALDT_SHIN, 1);
+							takeItems(player, ATHEBALDT_SKULL, -1);
+							takeItems(player, ATHEBALDT_RIBS, -1);
+							takeItems(player, ATHEBALDT_SHIN, -1);
 							giveItems(player, SAINTS_ASHES_URN, 1);
 						}
 						else if (cond == 16)
@@ -276,7 +272,7 @@ public class Q00212_TrialOfDuty extends Quest
 						{
 							htmltext = "30116-08.htm";
 							st.setCond(18, true);
-							takeItems(player, LETTER_OF_WINDAWOOD, 1);
+							takeItems(player, LETTER_OF_WINDAWOOD, -1);
 							giveItems(player, LETTER_OF_DUSTIN, 1);
 						}
 						else if (cond == 18)
@@ -291,7 +287,7 @@ public class Q00212_TrialOfDuty extends Quest
 						{
 							htmltext = "30311-01.htm";
 							st.setCond(17, true);
-							takeItems(player, SAINTS_ASHES_URN, 1);
+							takeItems(player, SAINTS_ASHES_URN, -1);
 							giveItems(player, LETTER_OF_WINDAWOOD, 1);
 						}
 						else if (cond > 16)

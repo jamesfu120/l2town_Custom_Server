@@ -29,17 +29,29 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet contains a list of probabilities for items that can be changed during an enchantment.<br>
+ * It is used to inform the client about potential outcomes when interacting with enchanted targets.
  * @author Serenitty
  */
 public class ExChangedEnchantTargetItemProbList extends ServerPacket
 {
 	private final List<EnchantProbInfo> _probList;
 	
+	/**
+	 * Creates a new {@code ExChangedEnchantTargetItemProbList} packet.<br>
+	 * This constructor initializes the list of enchantment probabilities.
+	 * @param probList The list of {@code EnchantProbInfo} objects to include in the packet.
+	 */
 	public ExChangedEnchantTargetItemProbList(List<EnchantProbInfo> probList)
 	{
 		_probList = probList;
 	}
 	
+	/**
+	 * Creates a new packet containing a single enchantment probability.<br>
+	 * This constructor wraps the provided {@code EnchantProbInfo} into a list.
+	 * @param probInfo The {@code EnchantProbInfo} to be included in the list.
+	 */
 	public ExChangedEnchantTargetItemProbList(EnchantProbInfo probInfo)
 	{
 		_probList = new ArrayList<>();

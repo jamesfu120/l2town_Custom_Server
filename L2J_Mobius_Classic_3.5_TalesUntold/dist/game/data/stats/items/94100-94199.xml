@@ -222,6 +222,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="BLESS_ENCHT_AM" /> <!-- BLESS_ENCHT_AM -->
 		<set name="handler" val="BlessingScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40214" level="1" /> <!-- Blessing Scroll -->
 		</skills>
@@ -234,6 +235,7 @@
 		<set name="price" val="2000000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94186" name="Life Stone Lv. 2 - Weapon" type="EtcItem">
 		<!-- Can augment weapon when used. Augmentation Fee: Adena -->
@@ -243,6 +245,7 @@
 		<set name="price" val="6000000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94187" name="Life Stone Lv. 1 - Armor" type="EtcItem">
 		<!-- Can augment armor when used. Augmentation Fee: Adena -->
@@ -252,6 +255,7 @@
 		<set name="price" val="900000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94188" name="Life Stone Lv. 2 - Armor" type="EtcItem">
 		<!-- Can augment armor when used. Augmentation Fee: Adena -->
@@ -261,6 +265,7 @@
 		<set name="price" val="1800000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94189" name="Life Stone Lv. 1 - Hair Accessory" type="EtcItem">
 		<!-- Not in use -->
@@ -270,6 +275,7 @@
 		<set name="price" val="2000000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94190" name="Life Stone Lv. 2 - Hair Accessory" type="EtcItem">
 		<!-- Not in use -->
@@ -279,6 +285,7 @@
 		<set name="price" val="6000000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94191" name="New Year's fortune - Small Luck" additionalName="Event" type="EtcItem">
 		<!-- . Year of the Rat New Year's fortune - Small Luck. Double-click to obtain XP/SP Gain +50% for 20 minutes. Collect 5 New Year's fortune - Small Luck and exchange for 1 New Year's fortune - Medium Luck through Fortune Teller Mouse. -->
@@ -290,6 +297,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94192" name="New Year's fortune - Medium Luck" additionalName="Event" type="EtcItem">
 		<!-- . Year of the Rat New Year's fortune - Medium Luck. Double-click to obtain STR, DEX, INT, CON, MEN, WIT +1, HP +500 for 20 minutes. Collect 5 New Year's fortune - Medium Luck and exchange for 1 New Year's fortune - Great Luck through Fortune Teller Mouse. -->
@@ -301,6 +309,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94193" name="New Year's fortune - Great Luck" additionalName="Event" type="EtcItem">
 		<!-- . Year of the Rat New Year's fortune - Great Luck. Double-click to obtain STR, DEX, INT, CON, MEN, WIT +3, MP +300, P. Def., M. Def. +200, Critical Damage -5%, P. Atk., M. Atk. +200 for 20 minutes. -->
@@ -312,6 +321,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94194" name="Small Little Bell" additionalName="Event" type="EtcItem">
 		<!-- . Little bell obtained from catching brown mice. Exchange for rewards through Fortune Teller Mouse. -->
@@ -321,6 +331,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94195" name="Big Little Bell" additionalName="Event" type="EtcItem">
 		<!-- . Big little bell obtained from catching pink mice. Exchange for rewards through Fortune Teller Mouse. -->
@@ -330,6 +341,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94196" name="Lucky Pouch of the Year of the Rat" additionalName="Event" type="EtcItem">
 		<!-- . Fortune Teller Mouse's treasure pouch. Double-click to obtain one of the following: S-grade weapon, S-grade armor, Advanced Stable Scroll: Enchant Weapon (S-grade), Advanced Stable Scroll: Enchant Armor (S-grade), Queen Ant's Ring Lv. 1, Baium's Ring Lv. 1, or a rare item. -->
@@ -341,5 +353,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

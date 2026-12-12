@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Spectral Dancer (96)
  * @author QuangNguyen
  */
 public class Q00096_SagaOfTheSpectralDancer extends Quest

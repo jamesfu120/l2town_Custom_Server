@@ -27,16 +27,16 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Head-on Crash (588)
  * @URL https://l2wiki.com/Head-on_Crash
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00588_HeadOnCrash extends Quest
 {
@@ -74,15 +74,25 @@ public class Q00588_HeadOnCrash extends Quest
 		{
 			case "33796-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33796-05.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveAdena(player, 587070, true);
 				addExpAndSp(player, 1193302530L, 1193280);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

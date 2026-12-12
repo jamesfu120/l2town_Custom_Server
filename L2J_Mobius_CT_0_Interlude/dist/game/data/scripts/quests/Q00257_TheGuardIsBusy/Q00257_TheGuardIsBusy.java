@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * The Guard is Busy (257)
+ */
 public class Q00257_TheGuardIsBusy extends Quest
 {
 	// Items
@@ -62,14 +65,14 @@ public class Q00257_TheGuardIsBusy extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30039-03.htm"))
+		if (event.equals("30039-03.htm") && st.isCreated() && (player.getLevel() >= 6))
 		{
 			st.startQuest();
 			giveItems(player, GLUDIO_LORD_MARK, 1);
 		}
-		else if (event.equals("30039-05.htm"))
+		else if (event.equals("30039-05.htm") && st.isStarted() && hasQuestItems(player, GLUDIO_LORD_MARK))
 		{
-			takeItems(player, GLUDIO_LORD_MARK, 1);
+			takeItems(player, GLUDIO_LORD_MARK, -1);
 			st.exitQuest(true, true);
 		}
 		

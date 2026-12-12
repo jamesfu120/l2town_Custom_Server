@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.MountType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.handler.ItemHandler;
 
 /**
- * Task dedicated for feeding player's pet.
+ * This task handles the logic for feeding a player's pet.<br>
+ * It processes the interaction between the {@code Player} and their pet entity.
  * @author UnAfraid
  */
 public class PetFeedTask implements Runnable
@@ -38,6 +39,11 @@ public class PetFeedTask implements Runnable
 	
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to handle feeding a pet.<br>
+	 * This constructor initializes the task with a specific {@code Player}.
+	 * @param player The {@code Player} who owns the pet being fed.
+	 */
 	public PetFeedTask(Player player)
 	{
 		_player = player;
@@ -48,16 +54,19 @@ public class PetFeedTask implements Runnable
 	{
 		try
 		{
-			if (!_player.isMounted() || (_player.getMountNpcId() == 0) || (PetDataTable.getInstance().getPetData(_player.getMountNpcId()) == null))
+			final int mountNpcId = _player.getMountNpcId();
+			if (!_player.isMounted() || (mountNpcId == 0) || (PetData.getInstance().getPetData(mountNpcId) == null))
 			{
 				_player.stopFeed();
 				return;
 			}
 			
-			if (_player.getCurrentFeed() > _player.getFeedConsume())
+			final int currentFeed = _player.getCurrentFeed();
+			final int feedConsume = _player.getFeedConsume();
+			if (currentFeed > feedConsume)
 			{
 				// eat
-				_player.setCurrentFeed(_player.getCurrentFeed() - _player.getFeedConsume());
+				_player.setCurrentFeed(currentFeed - feedConsume);
 			}
 			else
 			{
@@ -78,7 +87,7 @@ public class PetFeedTask implements Runnable
 				return;
 			}
 			
-			final Set<Integer> foodIds = PetDataTable.getInstance().getPetData(_player.getMountNpcId()).getFood();
+			final Set<Integer> foodIds = PetData.getInstance().getPetData(mountNpcId).getFood();
 			if (foodIds.isEmpty())
 			{
 				return;

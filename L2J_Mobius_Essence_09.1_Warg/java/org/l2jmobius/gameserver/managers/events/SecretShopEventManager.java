@@ -56,6 +56,8 @@ import org.l2jmobius.gameserver.network.serverpackets.secretshop.ExFestivalBmInf
 import org.l2jmobius.gameserver.network.serverpackets.secretshop.ExFestivalBmTopItemInfo;
 
 /**
+ * Manages the logic and lifecycle of secret shop events within the game world.<br>
+ * This class handles event scheduling, item distribution, and client notifications for secret shop activities.
  * @author Serenitty
  */
 public class SecretShopEventManager
@@ -87,10 +89,24 @@ public class SecretShopEventManager
 	private ScheduledFuture<?> _startTask = null;
 	private ScheduledFuture<?> _endTask = null;
 	
+	/**
+	 * Constructs a new instance of the {@code SecretShopEventManager}.<br>
+	 * This constructor initializes the manager for handling secret shop events.
+	 */
 	protected SecretShopEventManager()
 	{
 	}
 	
+	/**
+	 * Initializes the event with reward data and time constraints.<br>
+	 * Sets up the required parameters for the secret shop manager.
+	 * @param rewardData A map containing the rewards associated with each game ID.
+	 * @param ticketId The unique identifier for the event ticket.
+	 * @param startHour The hour when the event begins.
+	 * @param startMinute The minute when the event begins.
+	 * @param endHour The hour when the event ends.
+	 * @param endMinute The minute when the event ends.
+	 */
 	public void init(Map<Integer, List<SecretShopRewardHolder>> rewardData, int ticketId, int startHour, int startMinute, int endHour, int endMinute)
 	{
 		_rewardData = rewardData;
@@ -101,6 +117,11 @@ public class SecretShopEventManager
 		_endMinute = endMinute;
 	}
 	
+	/**
+	 * Initializes the event logic and starts background tasks.<br>
+	 * This method sets the exchange status to {@code true}.<br>
+	 * It schedules periodic updates and a final stop task.
+	 */
 	private void start()
 	{
 		if (!_isEventPeriod)
@@ -108,7 +129,8 @@ public class SecretShopEventManager
 			return;
 		}
 		
-		LOGGER.warning(getClass().getSimpleName() + ": Started!");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.warning(simpleName + ": Started!");
 		_exchangeEnabled = true;
 		_endTime = getNextEndTime();
 		_startTime = 0;
@@ -130,10 +152,16 @@ public class SecretShopEventManager
 			_endTask = null;
 		}
 		
-		LOGGER.warning(getClass().getSimpleName() + ": Scheduled end in " + _endTime + " ms.");
+		LOGGER.warning(simpleName + ": Scheduled end in " + _endTime + " ms.");
 		ThreadPool.schedule(this::stop, _endTime);
 	}
 	
+	/**
+	 * Stops the current event and prepares for the next scheduled session.<br>
+	 * It resets the exchange status and clears active reward amounts.<br>
+	 * This method also cancels any active update or end tasks.<br>
+	 * Finally, it schedules the {@code start} method to run after a delay.
+	 */
 	private void stop()
 	{
 		_exchangeEnabled = false;
@@ -165,6 +193,12 @@ public class SecretShopEventManager
 		ThreadPool.schedule(this::start, _startTime);
 	}
 	
+	/**
+	 * Activates the secret shop event.<br>
+	 * Checks if rewards are available before starting.<br>
+	 * Cancels any existing scheduled tasks for this manager.<br>
+	 * Starts the event immediately or schedules it for the next period.
+	 */
 	public void startEvent()
 	{
 		if (_rewardData.isEmpty())
@@ -173,7 +207,8 @@ public class SecretShopEventManager
 		}
 		
 		_isEventPeriod = true;
-		LOGGER.warning(getClass().getSimpleName() + ": Activated");
+		final String className = getClass().getSimpleName();
+		LOGGER.warning(className + ": Activated");
 		if (_startTask != null)
 		{
 			_startTask.cancel(false);
@@ -201,16 +236,27 @@ public class SecretShopEventManager
 		else
 		{
 			_startTime = getNextStartTime();
-			LOGGER.warning(getClass().getSimpleName() + ": Scheduled start in " + _startTime + " ms.");
+			LOGGER.warning(className + ": Scheduled start in " + _startTime + " ms.");
 			_startTask = ThreadPool.schedule(this::start, _startTime);
 		}
 	}
 	
+	/**
+	 * Stops the current event. <br>
+	 * Sets the {@code _isEventPeriod} flag to {@code false}.
+	 */
 	public void stopEvent()
 	{
 		_isEventPeriod = false;
 	}
 	
+	/**
+	 * Allows a {@code Player} to exchange tickets for rewards.<br>
+	 * This method checks if the event is active and if the player has enough tickets.<br>
+	 * It then selects a reward based on random chances and updates the inventory.<br>
+	 * If a top grade reward is won, it broadcasts an announcement to all players.
+	 * @param player The {@code Player} attempting to exchange tickets.
+	 */
 	public synchronized void exchange(Player player)
 	{
 		if (!_isEventPeriod || !hasAvailableRewards())
@@ -276,6 +322,13 @@ public class SecretShopEventManager
 		show(player, true);
 	}
 	
+	/**
+	 * Updates the event information for a specific player.<br>
+	 * This method sends packets to show or hide rewards based on the {@code show} flag.<br>
+	 * It also manages which players are currently being tracked for updates.
+	 * @param player The {@code Player} who will receive the update.
+	 * @param show Set to {@code true} to display information, or {@code false} to hide it.
+	 */
 	public void show(Player player, boolean show)
 	{
 		if (!_isEventPeriod)
@@ -300,6 +353,12 @@ public class SecretShopEventManager
 		}
 	}
 	
+	/**
+	 * Sends a reward mail to all online members of the player's clan.<br>
+	 * This method checks if the {@code Player} and their {@code Clan} are not null.<br>
+	 * It then iterates through all online members to trigger the {@code sendMail} method.
+	 * @param player The {@code Player} whose clan rewards should be distributed.
+	 */
 	private void sendClanReward(Player player)
 	{
 		if (player != null)
@@ -319,6 +378,12 @@ public class SecretShopEventManager
 		}
 	}
 	
+	/**
+	 * Sends a reward mail to the specified player.<br>
+	 * This method notifies clan members about a shared prize.<br>
+	 * It includes an additional item as an attachment.
+	 * @param player The {@code Player} who will receive the mail.
+	 */
 	private void sendMail(Player player)
 	{
 		final MailMessage message = new MailMessage(player.getObjectId(), "Secret Shop Clan Reward", "Your clan member won one of the main prize of the event. All (online) clan members receive an additional reward.", MailType.REGULAR);
@@ -327,6 +392,12 @@ public class SecretShopEventManager
 		MailManager.getInstance().sendMessage(message);
 	}
 	
+	/**
+	 * Initializes the active rewards for a specific game.<br>
+	 * This method separates rewards into top and standard categories.<br>
+	 * It shuffles the top rewards and selects 3 to be active.
+	 * @param currentGame The unique identifier for the current game.
+	 */
 	private void initRewards(int currentGame)
 	{
 		_activeRewards = new ArrayList<>();
@@ -351,6 +422,7 @@ public class SecretShopEventManager
 				default:
 				{
 					LOGGER.warning(getClass().getSimpleName() + ": Incorrect reward grade " + reward._grade);
+					break;
 				}
 			}
 		}
@@ -361,6 +433,12 @@ public class SecretShopEventManager
 		_activeRewards.addAll(rewards);
 	}
 	
+	/**
+	 * Updates the event information for all players in the update list.<br>
+	 * It removes offline or detached players from {@code LIST_TO_UPDATE}.<br>
+	 * It sends the latest rewards to online players using {@code sendInfo}.<br>
+	 * It also sends a packet containing sorted rewards via {@code ExFestivalBmAllItemInfo}.
+	 */
 	private void updateInfo()
 	{
 		final Iterator<Player> iterator = LIST_TO_UPDATE.iterator();
@@ -380,6 +458,12 @@ public class SecretShopEventManager
 		}
 	}
 	
+	/**
+	 * Sends the current event information to a specific player.<br>
+	 * This method checks if the event is active before sending the packet.<br>
+	 * It provides details about rewards and timing to the {@code Player}.
+	 * @param player The {@code Player} who will receive the information.
+	 */
 	public void sendInfo(Player player)
 	{
 		if (!_isEventPeriod || (player == null))
@@ -390,6 +474,11 @@ public class SecretShopEventManager
 		player.sendPacket(new ExFestivalBmTopItemInfo(_exchangeEnabled ? getNextEndTime() : getNextStartTime(), _exchangeEnabled, _activeRewards));
 	}
 	
+	/**
+	 * Sends the event information to all online players.<br>
+	 * This method checks if the event is currently active before broadcasting.<br>
+	 * It uses {@code World.broadcastToAllOnlinePlayers} to send the data.
+	 */
 	private void broadcastInfo()
 	{
 		if (!_isEventPeriod)
@@ -400,6 +489,11 @@ public class SecretShopEventManager
 		World.broadcastToAllOnlinePlayers(new ExFestivalBmTopItemInfo(_exchangeEnabled ? getNextEndTime() : getNextStartTime(), _exchangeEnabled, _activeRewards));
 	}
 	
+	/**
+	 * Retrieves a sorted list of active rewards.<br>
+	 * The rewards are ordered by their unique ID.
+	 * @return A {@code List} of {@code SecretShopRewardHolder} objects sorted by ID.
+	 */
 	private List<SecretShopRewardHolder> getSortedRewards()
 	{
 		final List<SecretShopRewardHolder> showRewards = new ArrayList<>(_activeRewards);
@@ -407,6 +501,12 @@ public class SecretShopEventManager
 		return showRewards;
 	}
 	
+	/**
+	 * Calculates the time remaining until the next event start.<br>
+	 * It checks if the current time is past the scheduled start hour and minute.<br>
+	 * If it is, it calculates the time for the following day.
+	 * @return The number of milliseconds until the event starts.
+	 */
 	private long getNextStartTime()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -424,6 +524,12 @@ public class SecretShopEventManager
 		return Math.max(0, calendar.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Calculates the remaining time until the event ends.<br>
+	 * It returns the difference in milliseconds between the current time and the scheduled end time.<br>
+	 * If the exchange is disabled, it returns 0.
+	 * @return The number of milliseconds remaining until the event ends.
+	 */
 	private long getNextEndTime()
 	{
 		if (!_exchangeEnabled)
@@ -440,6 +546,11 @@ public class SecretShopEventManager
 		return Math.max(0, endTime.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Checks if the current time falls within the active exchange window.<br>
+	 * This method verifies that the event is active and the current hour and minute are between the start and end times.
+	 * @return {@code true} if the current time is within the allowed period, {@code false} otherwise.
+	 */
 	private boolean isExchangePeriod()
 	{
 		if (!_isEventPeriod)
@@ -453,11 +564,21 @@ public class SecretShopEventManager
 		return ((currentHour > _startHour) || ((currentHour == _startHour) && (currentMinute >= _startMinute))) && ((currentHour < _endHour) || ((currentHour == _endHour) && (currentMinute < _endMinute)));
 	}
 	
+	/**
+	 * Checks if there are any rewards currently available for exchange.<br>
+	 * It scans the active reward list to see if at least one item is ready.
+	 * @return {@code true} if any rewards can be claimed, {@code false} otherwise.
+	 */
 	private boolean hasAvailableRewards()
 	{
 		return _activeRewards.stream().anyMatch(SecretShopRewardHolder::hasAvailableReward);
 	}
 	
+	/**
+	 * Checks if all top-grade rewards have been claimed.<br>
+	 * It iterates through the active rewards to see if any top-grade items still have a positive amount.
+	 * @return {@code true} if no top-grade rewards remain, {@code false} otherwise.
+	 */
 	private boolean noTopGradeRewardsRemaining()
 	{
 		for (SecretShopRewardHolder reward : _activeRewards)
@@ -471,11 +592,21 @@ public class SecretShopEventManager
 		return true;
 	}
 	
+	/**
+	 * Checks if the current time falls within the active event period.
+	 * @return {@code true} if the event is currently active, {@code false} otherwise.
+	 */
 	public boolean isEventPeriod()
 	{
 		return _isEventPeriod;
 	}
 	
+	/**
+	 * Adds a ticket to the queue for a specific player.<br>
+	 * This method ensures that the {@code PlayerTicketData} is initialized.<br>
+	 * It triggers the processing of the player's queue if it is not already running.
+	 * @param player The {@code Player} who will receive the tickets.
+	 */
 	public void addTickets(Player player)
 	{
 		final PlayerTicketData playerData = PLAYER_REWARD_QUEUES.computeIfAbsent(player.getObjectId(), _ -> new PlayerTicketData());
@@ -488,6 +619,13 @@ public class SecretShopEventManager
 		}
 	}
 	
+	/**
+	 * Processes the queue of ticket tasks for a specific player.<br>
+	 * This method runs asynchronously in a separate thread.<br>
+	 * It checks if the inventory has enough space before calling {@code exchange}.<br>
+	 * The processing flag is reset to {@code false} once all tasks are finished.
+	 * @param playerData The data object containing the player's ticket queue and status flags.
+	 */
 	private void processPlayerQueue(PlayerTicketData playerData)
 	{
 		ThreadPool.execute(() ->
@@ -498,13 +636,14 @@ public class SecretShopEventManager
 				final TicketTask task = queue.poll();
 				if (task != null)
 				{
-					if (!task.getPlayer().isInventoryUnder80(false))
+					final Player player = task.getPlayer();
+					if (!player.isInventoryUnder80(false))
 					{
-						task.getPlayer().sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
+						player.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 						continue;
 					}
 					
-					exchange(task.getPlayer());
+					exchange(player);
 				}
 				
 				try
@@ -643,6 +782,11 @@ public class SecretShopEventManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code SecretShopEventManager}.<br>
+	 * This provides a global access point to manage secret shop events.
+	 * @return The active {@code SecretShopEventManager} instance.
+	 */
 	public static SecretShopEventManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

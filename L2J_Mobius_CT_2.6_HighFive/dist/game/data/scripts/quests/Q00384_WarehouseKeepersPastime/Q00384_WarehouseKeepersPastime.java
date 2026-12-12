@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00384_WarehouseKeepersPastime;
 
@@ -32,8 +36,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Warehouse Keeper's Pastime (384)
- * @author Zealar
- * @since 2.6.0.0
+ * @author Zealar, Mobius
  */
 public class Q00384_WarehouseKeepersPastime extends Quest
 {
@@ -96,52 +99,8 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 		super(384);
 		addStartNpc(CLIFF);
 		addTalkId(CLIFF, WAREHOUSE_CHIEF_BAXT);
-		addKillId(WAREHOUSE_CHIEF_BAXT, DUST_WIND, INNERSEN, CLIFF, CONGERER, CARINKAIN, CONNABI, HUNTER_GARGOYLE, NIGHTMARE_GUIDE, DRAGON_BEARER_WARRIOR, DRAGON_BEARER_CHIEF, DUST_WIND_HOLD, WEIRD_DRAKE, THUNDER_WYRM_HOLD, CADEINE, CONGERER_LORD, DRAGON_BEARER_ARCHER, NIGHTMARE_LORD, SANHIDRO, GIANT_MONSTEREYE, BARTAL, HUNTER_GARGOYLE_HOLD, ROT_GOLEM, GRAVE_GUARD, TULBEN, NIGHTMARE_KEEPER, LUMINUN, THUNDER_WYRM);
+		addKillId(DUST_WIND, INNERSEN, CONGERER, CARINKAIN, CONNABI, HUNTER_GARGOYLE, NIGHTMARE_GUIDE, DRAGON_BEARER_WARRIOR, DRAGON_BEARER_CHIEF, DUST_WIND_HOLD, WEIRD_DRAKE, THUNDER_WYRM_HOLD, CADEINE, CONGERER_LORD, DRAGON_BEARER_ARCHER, NIGHTMARE_LORD, SANHIDRO, GIANT_MONSTEREYE, BARTAL, HUNTER_GARGOYLE_HOLD, ROT_GOLEM, GRAVE_GUARD, TULBEN, NIGHTMARE_KEEPER, LUMINUN, THUNDER_WYRM);
 		registerQuestItems(Q_IRONGATE_MEDAL);
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case CLIFF:
-			{
-				if (qs.isCreated())
-				{
-					if (player.getLevel() >= 40)
-					{
-						return "30182-01.htm";
-					}
-					
-					return "30182-04.html";
-				}
-				
-				if (getQuestItemsCount(player, Q_IRONGATE_MEDAL) < 10)
-				{
-					return "30182-06.html";
-				}
-				
-				return "30182-07.html";
-			}
-			case WAREHOUSE_CHIEF_BAXT:
-			{
-				if (qs.getMemoState() > 0)
-				{
-					if (getQuestItemsCount(player, Q_IRONGATE_MEDAL) < 10)
-					{
-						return "30685-06.html";
-					}
-					
-					return "30685-07.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -347,7 +306,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	private String takeHtml(Player player, QuestState qs, int num, int npcId)
@@ -696,6 +655,50 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final String htmltext = getNoQuestMsg(player);
+		switch (npc.getId())
+		{
+			case CLIFF:
+			{
+				if (qs.isCreated())
+				{
+					if (player.getLevel() >= 40)
+					{
+						return "30182-01.htm";
+					}
+					
+					return "30182-04.html";
+				}
+				
+				if (getQuestItemsCount(player, Q_IRONGATE_MEDAL) < 10)
+				{
+					return "30182-06.html";
+				}
+				
+				return "30182-07.html";
+			}
+			case WAREHOUSE_CHIEF_BAXT:
+			{
+				if (qs.getMemoState() > 0)
+				{
+					if (getQuestItemsCount(player, Q_IRONGATE_MEDAL) < 10)
+					{
+						return "30685-06.html";
+					}
+					
+					return "30685-07.html";
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getRandomPlayerFromParty(killer, npc);
@@ -809,7 +812,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case DRAGON_BEARER_WARRIOR:
 				{
-					if (getRandom(100) < 39)
+					if (getRandom(1000) < 358)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -825,10 +828,8 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case CONGERER_LORD:
 				{
-					if (getRandom(1000) < 802)
-					{
-						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
-					}
+					// Retail rolls this one out of 100 against 802, so the medal always drops.
+					giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					break;
 				}
 				case CONGERER:
@@ -927,16 +928,16 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 		
 		if (player.isInParty())
 		{
-			player.getParty().getMembers().forEach(pm ->
+			for (Player member : player.getParty().getMembers())
 			{
-				final QuestState qss = getQuestState(pm, false);
-				if ((qss != null) && qss.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, pm, true))
+				final QuestState memberQuestState = getQuestState(member, false);
+				if ((memberQuestState != null) && memberQuestState.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
 				{
-					candidates.add(qss);
+					candidates.add(memberQuestState);
 				}
-			});
+			}
 		}
 		
-		return candidates.isEmpty() ? null : candidates.get(getRandom(candidates.size()));
+		return getRandomEntry(candidates);
 	}
 }

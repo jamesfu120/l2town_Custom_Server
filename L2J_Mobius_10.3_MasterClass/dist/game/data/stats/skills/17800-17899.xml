@@ -207,7 +207,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>500</amount>
+				<amount>50</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
@@ -250,7 +250,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>500</amount>
+				<amount>50</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
@@ -293,7 +293,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>500</amount>
+				<amount>50</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
@@ -465,7 +465,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>500</amount>
+				<amount>50</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="AttackTrait">
@@ -3890,7 +3890,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>1000000</sp>
+				<sp>100</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -3908,7 +3908,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>5000000</sp>
+				<sp>500</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -3926,7 +3926,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>10000000</sp>
+				<sp>1000</sp>
 			</effect>
 		</effects>
 	</skill>

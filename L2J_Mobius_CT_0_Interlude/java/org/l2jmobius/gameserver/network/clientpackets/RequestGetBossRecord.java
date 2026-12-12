@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.serverpackets.ExGetBossRecord;
 
 /**
- * Format: (ch) d
+ * This packet is sent by the client to request boss record information.<br>
+ * It contains a {@code char} identifier and a {@code double} value.
  * @author -Wooden-
  */
 public class RequestGetBossRecord extends ClientPacket
@@ -51,8 +52,9 @@ public class RequestGetBossRecord extends ClientPacket
 			PacketLogger.info("C5: RequestGetBossRecord: d: " + _bossId + " ActiveChar: " + player); // should be always 0, log it if is not 0 for furture research
 		}
 		
-		final int points = RaidBossPointsManager.getInstance().getPointsByOwnerId(player.getObjectId());
-		final int ranking = RaidBossPointsManager.getInstance().calculateRanking(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final int points = RaidBossPointsManager.getInstance().getPointsByOwnerId(objectId);
+		final int ranking = RaidBossPointsManager.getInstance().calculateRanking(objectId);
 		final Map<Integer, Integer> list = RaidBossPointsManager.getInstance().getList(player);
 		
 		// trigger packet

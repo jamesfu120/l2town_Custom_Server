@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the AI behavior for the NPC {@code Eubina} in the Garden of Spirits.<br>
+ * It handles specific interactions and logic for this character within the game world.
  * @author Mobius
  */
 public class Eubina extends Script
@@ -37,12 +39,25 @@ public class Eubina extends Script
 	// Teleport
 	private static final Location BLACKBIRD_CAMPSITE = new Location(-48354, 69435, -3081);
 	
+	/**
+	 * Private constructor for the {@code Eubina} class.<br>
+	 * This constructor initializes the script IDs.<br>
+	 * It registers both first talk and regular talk IDs.
+	 */
 	private Eubina()
 	{
 		addFirstTalkId(EUBINA);
 		addTalkId(EUBINA);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Eubina} script.<br>
+	 * It processes logic based on the provided event name and entity states.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the script.
+	 * @return A string containing HTML text or null if no message is returned.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -66,12 +81,24 @@ public class Eubina extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The filename of the dialogue script.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34238.html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Eubina} class.<br>
+	 * It initializes a new instance of the {@code Eubina} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Eubina();

@@ -12,6 +12,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">18</stat>
 		</stats>
@@ -28,6 +29,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">20</stat>
 		</stats>
@@ -45,6 +47,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="144000" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70203" name="Refined Romantic Chapeau: Yellow" additionalName="33-day" type="Armor">
 		<!-- Occupies 2 hair accessory slots. <Active Skills>. 1. Holiday Hat: Resurrects dead characters, restoring 100% XP. 1 Spirit Ore is required. Cooldown: 30 min. 2 Holiday Hat Overwhelming Power: Acquired XP/ SP +5% for 60 min. Cooldown: 60 min. 3. Side Effect: Makes character's head bigger for 10 min. Cooldown: 30 min. -->
@@ -59,6 +62,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="47520" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70204" name="Feather of Blessing" type="EtcItem">
 		<!-- Dimensional item. Blessed feather that allows to resurrect right in the place of death. -->
@@ -68,6 +72,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70205" name="Sniper's Mysterious Package (No-grade)" type="EtcItem">
 		<!-- Double-click to obtain 834 Soulshots, 6 XP/ SP Scrolls (30%), and 6 1st Class Buff Scrolls. -->
@@ -81,6 +86,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91927" min="2500" max="2500" chance="100" /> <!-- Soulshot -->
 			<item id="29011" min="6" max="6" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -99,6 +105,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91930" min="500" max="500" chance="100" /> <!-- Blessed Spiritshot -->
 			<item id="29011" min="6" max="6" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -117,6 +124,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91927" min="2500" max="2500" chance="100" /> <!-- Soulshot -->
 			<item id="29011" min="6" max="6" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -135,6 +143,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91930" min="500" max="500" chance="100" /> <!-- Blessed Spiritshot -->
 			<item id="29011" min="6" max="6" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -153,6 +162,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91927" min="2500" max="2500" chance="100" /> <!-- Soulshot -->
 			<item id="29011" min="6" max="6" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -171,6 +181,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91930" min="500" max="500" chance="100" /> <!-- Blessed Spiritshot -->
 			<item id="29011" min="6" max="6" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -185,6 +196,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70212" name="Wondrous Cubic" additionalName="Enhanced" type="EtcItem">
 		<!-- A cubic which you can use for 30 days, once a day. Open it to obtain various items. -->
@@ -194,6 +206,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70213" name="Refined Romantic Gold Chapeau Box" type="EtcItem">
 		<!-- Double-click to obtain a Refined Romantic Chapeau: Gold (100-day). -->
@@ -208,6 +221,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70213" min="1" max="1" chance="100" /> <!-- Refined Romantic Gold Chapeau Box -->
 		</capsuled_items>
@@ -225,6 +239,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70214" min="1" max="1" chance="100" /> <!-- Refined Romantic Yellow Chapeau Box -->
 		</capsuled_items>
@@ -1113,6 +1128,7 @@
 	<item id="70294" name="Talisman of Border +1" type="Armor">
 		<!-- Can be enhanced up to Lv. 5 by combining it with the talisman of the same level by Veruti in Giran. With each level, new effects are added. Using an Enchant Scroll, you can make new, special effects appear. Effects do not stack if two identical Talismans are used. <Note>. When combining with other Talismans, their enchantment is reset -->
 		<set name="icon" val="icon.bm_magic_square_talisman" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_sellable" val="false" />
@@ -1120,6 +1136,7 @@
 	<item id="70295" name="Talisman of Border +2" type="Armor">
 		<!-- Can be enhanced up to Lv. 5 by combining it with the talisman of the same level by Veruti in Giran. With each level, new effects are added. Using an Enchant Scroll, you can make new, special effects appear. Effects do not stack if two identical Talismans are used. <Note>. When combining with other Talismans, their enchantment is reset -->
 		<set name="icon" val="icon.bm_magic_square_talisman" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_sellable" val="false" />
@@ -1127,6 +1144,7 @@
 	<item id="70296" name="Talisman of Border +3" type="Armor">
 		<!-- Can be enhanced up to Lv. 5 by combining it with the talisman of the same level by Veruti in Giran. With each level, new effects are added. Using an Enchant Scroll, you can make new, special effects appear. Effects do not stack if two identical Talismans are used. <Note>. When combining with other Talismans, their enchantment is reset -->
 		<set name="icon" val="icon.bm_magic_square_talisman" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_sellable" val="false" />
@@ -1134,6 +1152,7 @@
 	<item id="70297" name="Talisman of Border +4" type="Armor">
 		<!-- Can be enhanced up to Lv. 5 by combining it with the talisman of the same level by Veruti in Giran. With each level, new effects are added. Using an Enchant Scroll, you can make new, special effects appear. Effects do not stack if two identical Talismans are used. <Note>. When combining with other Talismans, their enchantment is reset -->
 		<set name="icon" val="icon.bm_magic_square_talisman" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -1143,6 +1162,7 @@
 	<item id="70298" name="Talisman of Border +5" type="Armor">
 		<!-- Can be enhanced up to Lv. 5 by combining it with the talisman of the same level by Veruti in Giran. With each level, new effects are added. Using an Enchant Scroll, you can make new, special effects appear. Effects do not stack if two identical Talismans are used. <Note>. When combining with other Talismans, their enchantment is reset -->
 		<set name="icon" val="icon.bm_magic_square_talisman" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />

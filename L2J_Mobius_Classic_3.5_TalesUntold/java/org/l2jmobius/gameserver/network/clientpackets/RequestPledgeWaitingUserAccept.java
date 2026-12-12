@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAll;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to accept a pending pledge invitation.<br>
+ * This packet processes the transition of a user into a {@code Clan} status.<br>
+ * It triggers necessary updates for both the sender and the receiver.
  * @author Sdw
  */
 public class RequestPledgeWaitingUserAccept extends ClientPacket

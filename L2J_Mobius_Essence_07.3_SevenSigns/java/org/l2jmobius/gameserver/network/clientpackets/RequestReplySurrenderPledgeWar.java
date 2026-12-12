@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
+/**
+ * Handles the client request to surrender a pledge war.<br>
+ * This packet processes the logic for ending an active pledge war session.
+ */
 public class RequestReplySurrenderPledgeWar extends ClientPacket
 {
 	private String _reqName;

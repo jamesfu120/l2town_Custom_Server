@@ -32,9 +32,12 @@ import org.l2jmobius.gameserver.mechanics.events.Containers;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerAugment;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 
 /**
+ * Handles the logic for daily missions related to item augmentations.<br>
+ * It listens for {@code OnPlayerAugment} events to track player progress.<br>
+ * This class updates the {@code DailyMissionDataHolder} when an augmentation is performed.
  * @author CostyKiller
  */
 public class AugmentationDailyMissionHandler extends AbstractDailyMissionHandler
@@ -45,6 +48,12 @@ public class AugmentationDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _maxLevel;
 	private final Set<Integer> _mineralIds = new HashSet<>();
 	
+	/**
+	 * Initializes the handler with data from a {@code DailyMissionDataHolder}.<br>
+	 * It sets up mission requirements like amount and level ranges.<br>
+	 * It also parses specific mineral IDs if they are provided.
+	 * @param holder The data container for the daily mission.
+	 */
 	public AugmentationDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -66,12 +75,24 @@ public class AugmentationDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Initializes the handler for augmentation daily missions.<br>
+	 * This method registers a listener to track player augmentation events.<br>
+	 * It uses {@code Containers.Global()} to monitor these actions.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_AUGMENT, (OnPlayerAugment event) -> onPlayerAugment(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is currently available for a specific player.<br>
+	 * It verifies the status of the {@code DailyMissionPlayerEntry}.<br>
+	 * The method returns {@code true} if the mission is ready to be completed.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -99,36 +120,60 @@ public class AugmentationDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for when a player performs an augmentation.<br>
+	 * It checks if the player meets the required level range.<br>
+	 * It verifies if the specific mineral requirements are met before updating progress.
+	 * @param event The {@code OnPlayerAugment} event containing the player and item data.
+	 */
 	private void onPlayerAugment(OnPlayerAugment event)
 	{
 		final Player player = event.getPlayer();
-		if ((player.getLevel() < _minLevel) || (player.getLevel() > _maxLevel))
+		final int playerLevel = player.getLevel();
+		if ((playerLevel < _minLevel) || (playerLevel > _maxLevel))
 		{
 			return;
 		}
 		
-		// Only missions with specific augment stones
-		if ((_missionId == 3055) || (_missionId == 3056) || (_missionId == 3057))
+		// Only missions with specific augment stones.
+		switch (_missionId)
 		{
-			// Check if used item has been augmented with specified stones
-			final VariationInstance augmentation = event.getItem().getAugmentation();
-			if (augmentation != null)
+			case 3055:
+			case 3056:
+			case 3057:
 			{
-				for (int mineralId : _mineralIds)
+				// Check if used item has been augmented with specified stones.
+				final AugmentationInstance augmentation = event.getItem().getAugmentation();
+				if (augmentation != null)
 				{
-					if ((augmentation.getMineralId() == mineralId) && player.getInventory().getItemByItemId(event.getItem().getId()).isAugmented())
+					for (int mineralId : _mineralIds)
 					{
-						processPlayerProgress(player);
+						if ((augmentation.getMineralId() == mineralId) && player.getInventory().getItemByItemId(event.getItem().getId()).isAugmented())
+						{
+							processPlayerProgress(player);
+						}
 					}
 				}
+				break;
 			}
-		}
-		else if (_mineralIds.isEmpty())
-		{
-			processPlayerProgress(player);
+			default:
+			{
+				if (_mineralIds.isEmpty())
+				{
+					processPlayerProgress(player);
+				}
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * Updates the progress for a player's daily mission.<br>
+	 * It checks if the current status is {@code NOT_AVAILABLE}.<br>
+	 * If the progress meets the required amount, it changes the status to {@code AVAILABLE}.<br>
+	 * The updated entry is then saved to the database.
+	 * @param player The {@code Player} object to process.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);

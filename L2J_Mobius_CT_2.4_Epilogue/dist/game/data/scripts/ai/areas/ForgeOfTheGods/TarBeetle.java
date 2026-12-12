@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Tar Beetle AI
+ * Defines the artificial intelligence behavior for the {@code TarBeetle} NPC.<br>
+ * This script handles how the creature interacts with players and its environment within the Forge of the Gods area.
  * @author nonom, malyelfik
  */
 public class TarBeetle extends Script
@@ -47,12 +48,25 @@ public class TarBeetle extends Script
 	
 	private static final TarBeetleSpawn spawn = new TarBeetleSpawn();
 	
+	/**
+	 * Private constructor for the {@code TarBeetle} class.<br>
+	 * This constructor initializes the required script IDs.<br>
+	 * It registers the aggro range and spell finished events.
+	 */
 	private TarBeetle()
 	{
 		addAggroRangeEnterId(TAR_BEETLE);
 		addSpellFinishedId(TAR_BEETLE);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} enters the aggro range of a {@code Player}.<br>
+	 * It checks if the {@code Npc} has a specific script value and applies skills based on the player's buff level.<br>
+	 * The {@code Npc} will target the {@code Player} and cast a skill if it is not disabled.
+	 * @param npc The {@code Npc} entity that entered the range.
+	 * @param player The {@code Player} who triggered the aggro.
+	 * @param isSummon A boolean indicating if the {@code Npc} was summoned.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -72,6 +86,14 @@ public class TarBeetle extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes casting a skill.<br>
+	 * It checks if the skill used was {@code TAR_SPITE}.<br>
+	 * It updates the internal script value or removes the beetle if conditions are met.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} object representing the finished ability.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -89,6 +111,10 @@ public class TarBeetle extends Script
 		}
 	}
 	
+	/**
+	 * Unloads the {@code TarBeetle} script and its associated spawn logic.<br>
+	 * This method cleans up resources used by this entity.
+	 */
 	@Override
 	public void unload()
 	{
@@ -96,6 +122,11 @@ public class TarBeetle extends Script
 		super.unload();
 	}
 	
+	/**
+	 * This is the entry point for the {@code TarBeetle} class.<br>
+	 * It initializes a new instance of the {@code TarBeetle} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TarBeetle();

@@ -28,6 +28,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.communitybbs.Manager.PostBBSManager;
 
 /**
+ * Represents a single post within the community bulletin board system.<br>
+ * This class holds all data related to a user's submission, such as content and metadata.
  * @author Maktakien
  */
 public class Post
@@ -131,12 +133,14 @@ public class Post
 	private final Collection<CPost> _post;
 	
 	/**
-	 * @param postOwner
-	 * @param postOwnerId
-	 * @param date
-	 * @param tid
-	 * @param postForumId
-	 * @param txt
+	 * Creates a new {@code Post} object and saves it to the database.<br>
+	 * This constructor initializes all required fields for a forum post.
+	 * @param postOwner The name of the user who created the post.
+	 * @param postOwnerId The unique identifier of the user who created the post.
+	 * @param date The timestamp when the post was created.
+	 * @param tid The unique identifier for the topic this post belongs to.
+	 * @param postForumId The unique identifier for the forum where the post is located.
+	 * @param txt The actual content text of the post.
 	 */
 	public Post(String postOwner, int postOwnerId, long date, int tid, int postForumId, String txt)
 	{
@@ -153,6 +157,12 @@ public class Post
 		insertindb(cp);
 	}
 	
+	/**
+	 * Saves a new post record into the database.<br>
+	 * This method uses a {@code PreparedStatement} to execute an {@code INSERT} query.<br>
+	 * It handles any exceptions by logging a warning message.
+	 * @param cp The {@code CPost} object containing the data to be saved.
+	 */
 	private void insertindb(CPost cp)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -173,12 +183,23 @@ public class Post
 		}
 	}
 	
+	/**
+	 * Creates a new {@code Post} object based on a specific topic.<br>
+	 * This constructor initializes the post data by loading it from the provided {@code Topic}.
+	 * @param t The {@code Topic} used to load the post information.
+	 */
 	public Post(Topic t)
 	{
 		_post = ConcurrentHashMap.newKeySet();
 		load(t);
 	}
 	
+	/**
+	 * Retrieves a specific post from the internal list.<br>
+	 * It searches for the post at the given index.
+	 * @param id The zero-based index of the post to retrieve.
+	 * @return The {@code CPost} object if found, or {@code null} if it does not exist.
+	 */
 	public CPost getCPost(int id)
 	{
 		int i = 0;
@@ -193,6 +214,12 @@ public class Post
 		return null;
 	}
 	
+	/**
+	 * Deletes the current post from the database.<br>
+	 * This method removes all posts associated with a specific {@code Topic}.<br>
+	 * It also updates the {@code PostBBSManager} instance.
+	 * @param t The {@code Topic} object used to identify which posts to delete.
+	 */
 	public void deleteMe(Topic t)
 	{
 		PostBBSManager.getInstance().delPostByTopic(t);
@@ -209,13 +236,21 @@ public class Post
 		}
 	}
 	
+	/**
+	 * Loads all posts associated with a specific {@code Topic} from the database.<br>
+	 * It retrieves records based on the forum and topic IDs.<br>
+	 * Each retrieved post is added to the internal collection.
+	 * @param t The {@code Topic} object containing the required IDs for loading.
+	 */
 	private void load(Topic t)
 	{
+		final int forumId = t.getForumID();
+		final int id = t.getID();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM posts WHERE post_forum_id=? AND post_topic_id=? ORDER BY post_id ASC"))
 		{
-			ps.setInt(1, t.getForumID());
-			ps.setInt(2, t.getID());
+			ps.setInt(1, forumId);
+			ps.setInt(2, id);
 			try (ResultSet rs = ps.executeQuery())
 			{
 				while (rs.next())
@@ -234,10 +269,16 @@ public class Post
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, "Data error on Post " + t.getForumID() + "/" + t.getID() + " : " + e.getMessage(), e);
+			LOGGER.log(Level.WARNING, "Data error on Post " + forumId + "/" + id + " : " + e.getMessage(), e);
 		}
 	}
 	
+	/**
+	 * Updates the text of a specific post in the database.<br>
+	 * This method retrieves the post data using the provided ID.<br>
+	 * It then saves the current text to the database table.
+	 * @param i The unique identifier for the post to be updated.
+	 */
 	public void updateText(int i)
 	{
 		try (Connection con = DatabaseFactory.getConnection();

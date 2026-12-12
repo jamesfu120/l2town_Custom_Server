@@ -26,18 +26,21 @@ import org.l2jmobius.commons.network.Client;
 import org.l2jmobius.commons.network.Connection;
 
 /**
- * {@link CompletionHandler} for async scatter-write operations.<br>
- * Invoked by the NIO framework when a {@link Connection#write()} completes (fully or partially).<br>
- * <ul>
- * <li>Negative result -> peer disconnected; disconnect the client.</li>
- * <li>Partial write -> call {@link Client#resumeSend} so the remaining bytes are retried.</li>
- * <li>Full write -> call {@link Client#finishWriting} to release buffers and send the next queued packet.</li>
- * </ul>
+ * This class serves as a {@code CompletionHandler} for asynchronous scatter-write operations.<br>
+ * It is invoked by the NIO framework when a {@code Connection#write()} operation completes.<br>
+ * The handler manages client disconnections, partial writes via {@code Client#resumeSend}, and full writes via {@code Client#finishWriting}.
  * @param <T> the client type associated with this handler
  * @author JoeAlisson, Mobius
  */
 public class WriteHandler<T extends Client<Connection<T>>> implements CompletionHandler<Long, T>
 {
+	/**
+	 * Handles the completion of an asynchronous write operation.<br>
+	 * This method processes the result of a network write for a specific client.<br>
+	 * It determines if the write was successful, partial, or failed based on the {@code result}.
+	 * @param result The number of bytes written to the connection.
+	 * @param client The {@code Client} instance associated with this operation.
+	 */
 	@Override
 	public void completed(Long result, T client)
 	{
@@ -68,6 +71,13 @@ public class WriteHandler<T extends Client<Connection<T>>> implements Completion
 		}
 	}
 	
+	/**
+	 * This method is called when an asynchronous write operation fails.<br>
+	 * It handles the error by disconnecting the associated {@code client}.<br>
+	 * The {@code client} must not be {@code null}.
+	 * @param e the exception that caused the failure
+	 * @param client the client instance to disconnect
+	 */
 	@Override
 	public void failed(Throwable e, T client)
 	{

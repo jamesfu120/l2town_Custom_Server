@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a special birthday popup.<br>
+ * It handles the visual notification for player birthdays.
  * @author Gnacik
- **/
+ */
 public class ExBirthdayPopup extends ServerPacket
 {
 	public static final ExBirthdayPopup STATIC_PACKET = new ExBirthdayPopup();
 	
+	/**
+	 * Private constructor for the {@code ExBirthdayPopup} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExBirthdayPopup.STATIC_PACKET} to access the shared instance.
+	 */
 	private ExBirthdayPopup()
 	{
 	}

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00355_FamilyHonor;
 
@@ -28,32 +32,10 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Family Honor (355)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00355_FamilyHonor extends Quest
 {
-	private static class DropInfo
-	{
-		public int _firstChance;
-		public int _secondChance;
-		
-		public DropInfo(int firstChance, int secondChance)
-		{
-			_firstChance = firstChance;
-			_secondChance = secondChance;
-		}
-		
-		public int getFirstChance()
-		{
-			return _firstChance;
-		}
-		
-		public int getSecondChance()
-		{
-			return _secondChance;
-		}
-	}
-	
 	// NPCs
 	private static final int GALIBREDO = 30181;
 	private static final int PATRIN = 30929;
@@ -191,27 +173,6 @@ public class Q00355_FamilyHonor extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			return;
-		}
-		
-		final DropInfo info = MOBS.get(npc.getId());
-		final int random = getRandom(1000);
-		if (random < info.getFirstChance())
-		{
-			giveItemRandomly(killer, npc, GALFREDO_ROMERS_BUST, 1, 0, 1, true);
-		}
-		else if (random < info.getSecondChance())
-		{
-			giveItemRandomly(killer, npc, SCULPTOR_BERONA, 1, 0, 1, true);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -240,5 +201,50 @@ public class Q00355_FamilyHonor extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail rolls once for every party member, the killer included, with no extra weight for the killer.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final Player rewarded = qs.getPlayer();
+		final DropInfo info = MOBS.get(npc.getId());
+		final int random = getRandom(1000);
+		if (random < info.getFirstChance())
+		{
+			giveItemRandomly(rewarded, npc, GALFREDO_ROMERS_BUST, 1, 0, 1, true);
+		}
+		else if (random < info.getSecondChance())
+		{
+			giveItemRandomly(rewarded, npc, SCULPTOR_BERONA, 1, 0, 1, true);
+		}
+	}
+	
+	private static class DropInfo
+	{
+		public int _firstChance;
+		public int _secondChance;
+		
+		public DropInfo(int firstChance, int secondChance)
+		{
+			_firstChance = firstChance;
+			_secondChance = secondChance;
+		}
+		
+		public int getFirstChance()
+		{
+			return _firstChance;
+		}
+		
+		public int getSecondChance()
+		{
+			return _secondChance;
+		}
 	}
 }

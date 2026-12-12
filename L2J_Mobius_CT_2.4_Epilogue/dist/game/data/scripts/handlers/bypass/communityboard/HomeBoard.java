@@ -47,9 +47,11 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IParseBoardHandler;
+import org.l2jmobius.gameserver.managers.AuctionHouseManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
 import org.l2jmobius.gameserver.managers.PremiumManager;
 import org.l2jmobius.gameserver.mechanics.buylist.BuyListHolder;
@@ -60,7 +62,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.ShowBoard;
 
 /**
- * Home board.
+ * Handles the logic for the home board in the community board system.<br>
+ * This class manages how players interact with and view the main board content.
  * @author Zoey76, Mobius
  */
 public class HomeBoard implements IParseBoardHandler
@@ -86,7 +89,8 @@ public class HomeBoard implements IParseBoardHandler
 		CommunityBoardConfig.COMMUNITYBOARD_ENABLE_TELEPORTS ? "_bbsteleport" : null,
 		CommunityBoardConfig.COMMUNITYBOARD_ENABLE_BUFFS ? "_bbsbuff" : null,
 		CommunityBoardConfig.COMMUNITYBOARD_ENABLE_HEAL ? "_bbsheal" : null,
-		CommunityBoardConfig.COMMUNITYBOARD_ENABLE_DELEVEL ? "_bbsdelevel" : null
+		CommunityBoardConfig.COMMUNITYBOARD_ENABLE_DELEVEL ? "_bbsdelevel" : null,
+		CommunityBoardConfig.COMMUNITYBOARD_ENABLE_AUCTION ? "_bbs_auction" : null
 	};
 	
 	private static final BiPredicate<String, Player> COMBAT_CHECK = (command, player) ->
@@ -101,11 +105,16 @@ public class HomeBoard implements IParseBoardHandler
 			}
 		}
 		
-		return commandCheck && (player.isCastingNow() || player.isCastingSimultaneouslyNow() || player.isInCombat() || player.isInDuel() || player.isInOlympiadMode() || player.isInsideZone(ZoneId.SIEGE) || player.isInsideZone(ZoneId.PVP) || (player.getPvpFlag() > 0) || player.isAlikeDead() || player.isOnEvent() || player.isInStoreMode());
+		return commandCheck && (player.isCastingNow() || player.isInCombat() || player.isInDuel() || player.isInOlympiadMode() || player.isInsideZone(ZoneId.SIEGE) || player.isInsideZone(ZoneId.PVP) || (player.getPvpFlag() > 0) || player.isAlikeDead() || player.isOnEvent() || player.isInStoreMode());
 	};
 	
 	private static final Predicate<Player> KARMA_CHECK = player -> CommunityBoardConfig.COMMUNITYBOARD_KARMA_DISABLED && (player.getKarma() > 0);
 	
+	/**
+	 * Retrieves the list of all available commands.<br>
+	 * This includes both standard and custom commands.
+	 * @return an array of {@code String} objects containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -115,6 +124,14 @@ public class HomeBoard implements IParseBoardHandler
 		return commands.stream().filter(Objects::nonNull).toArray(String[]::new);
 	}
 	
+	/**
+	 * Processes bypass commands for the Community Board system.<br>
+	 * Validates player requirements such as karma, zone status, and combat state.<br>
+	 * Handles various actions including teleportation, healing, buffs, and multisell.
+	 * @param command The raw command string sent by the player.
+	 * @param player The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was successfully handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -161,7 +178,7 @@ public class HomeBoard implements IParseBoardHandler
 		{
 			final String customPath = CommunityBoardConfig.CUSTOM_CB_ENABLED ? "Custom/" : "";
 			final String path = command.replace("_bbstop;", "");
-			if (!path.isEmpty() && path.endsWith(".html"))
+			if (!path.isEmpty() && path.endsWith(".html") && !path.contains(".."))
 			{
 				returnHtml = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/" + customPath + path);
 			}
@@ -208,7 +225,7 @@ public class HomeBoard implements IParseBoardHandler
 				player.sendPacket(new ShowBoard());
 				player.destroyItemByItemId(ItemProcessType.FEE, CommunityBoardConfig.COMMUNITYBOARD_CURRENCY, CommunityBoardConfig.COMMUNITYBOARD_TELEPORT_PRICE, player, true);
 				player.setIn7sDungeon(false);
-				player.setInstanceId(0);
+				player.setInstanceById(0);
 				player.teleToLocation(CommunityBoardConfig.COMMUNITY_AVAILABLE_TELEPORTS.get(teleBuypass), 0);
 				ThreadPool.schedule(player::enableAllSkills, 3000);
 			}
@@ -219,13 +236,18 @@ public class HomeBoard implements IParseBoardHandler
 			final String[] buypassOptions = fullBypass.split(";");
 			final int buffCount = buypassOptions.length - 1;
 			final String page = buypassOptions[buffCount];
-			if (player.getInventory().getInventoryItemCount(CommunityBoardConfig.COMMUNITYBOARD_CURRENCY, -1) < (CommunityBoardConfig.COMMUNITYBOARD_BUFF_PRICE * buffCount))
+			final long buffPrice = (long) CommunityBoardConfig.COMMUNITYBOARD_BUFF_PRICE * buffCount;
+			if (buffPrice > Inventory.MAX_ADENA)
+			{
+				player.sendMessage("Too many buffs!");
+			}
+			else if (player.getInventory().getInventoryItemCount(CommunityBoardConfig.COMMUNITYBOARD_CURRENCY, -1) < buffPrice)
 			{
 				player.sendMessage("Not enough currency!");
 			}
 			else
 			{
-				player.destroyItemByItemId(ItemProcessType.FEE, CommunityBoardConfig.COMMUNITYBOARD_CURRENCY, CommunityBoardConfig.COMMUNITYBOARD_BUFF_PRICE * buffCount, player, true);
+				player.destroyItemByItemId(ItemProcessType.FEE, CommunityBoardConfig.COMMUNITYBOARD_CURRENCY, buffPrice, player, true);
 				final Summon pet = player.getSummon();
 				final List<Creature> targets = new ArrayList<>(4);
 				targets.add(player);
@@ -237,7 +259,14 @@ public class HomeBoard implements IParseBoardHandler
 				for (int i = 0; i < buffCount; i++)
 				{
 					final Skill skill = SkillData.getInstance().getSkill(Integer.parseInt(buypassOptions[i].split(",")[0]), Integer.parseInt(buypassOptions[i].split(",")[1]));
-					if (!CommunityBoardConfig.COMMUNITY_AVAILABLE_BUFFS.contains(skill.getId()))
+					if (skill == null)
+					{
+						continue;
+					}
+					
+					// Validate both the skill id and (when restricted) its level. Allowed level -1 means any level is permitted.
+					final Integer allowedLevel = CommunityBoardConfig.COMMUNITY_AVAILABLE_BUFFS.get(skill.getId());
+					if ((allowedLevel == null) || ((allowedLevel != -1) && (skill.getLevel() != allowedLevel)))
 					{
 						continue;
 					}
@@ -330,6 +359,27 @@ public class HomeBoard implements IParseBoardHandler
 				returnHtml = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/Custom/premium/thankyou.html");
 			}
 		}
+		else if (command.startsWith("_bbs_auction"))
+		{
+			CommunityBoardHandler.getInstance().addBypass(player, "Auction House", command);
+			final String content = AuctionHouseManager.getInstance().processBypass(player, command);
+			CommunityBoardHandler.separateAndSend(content, player);
+			
+			if (command.contains(";search "))
+			{
+				String searchInput = command.substring(command.indexOf(";search ") + 8);
+				if (searchInput.contains(";"))
+				{
+					searchInput = searchInput.substring(0, searchInput.indexOf(";"));
+				}
+				
+				CommunityBoardHandler.separateAndSend(content, player);
+			}
+			else
+			{
+				CommunityBoardHandler.separateAndSend(content, player);
+			}
+		}
 		
 		if (returnHtml != null)
 		{
@@ -345,9 +395,11 @@ public class HomeBoard implements IParseBoardHandler
 	}
 	
 	/**
-	 * Gets the Favorite links for the given player.
-	 * @param player the player
-	 * @return the favorite links count
+	 * Retrieves the total number of favorites for a specific player.<br>
+	 * This method queries the database to fetch the count.<br>
+	 * It returns 0 if an error occurs during the database operation.
+	 * @param player The {@code Player} object whose favorite count is being retrieved.
+	 * @return The integer count of favorites.
 	 */
 	private static int getFavoriteCount(Player player)
 	{
@@ -373,9 +425,10 @@ public class HomeBoard implements IParseBoardHandler
 	}
 	
 	/**
-	 * Gets the registered regions count for the given player.
-	 * @param player the player
-	 * @return the registered regions count
+	 * Calculates the total number of regions for a specific player.<br>
+	 * This method is currently a placeholder and always returns {@code 0}.
+	 * @param player The {@code Player} object to check.
+	 * @return The count of regions as an {@code int}.
 	 */
 	private static int getRegionCount(Player player)
 	{

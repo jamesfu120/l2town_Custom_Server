@@ -38,7 +38,7 @@ import quests.Q10537_KamaelDisarray.Q10537_KamaelDisarray;
 /**
  * Energy Supply Cutoff Plan (10539)
  * @URL https://l2wiki.com/Energy_Supply_Cutoff_Plan
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10539_EnergySupplyCutoffPlan extends Quest
 {
@@ -87,12 +87,22 @@ public class Q10539_EnergySupplyCutoffPlan extends Quest
 			}
 			case "34237-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34237-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, RUNE_STONE, 1); // Rune Stone
 				addExpAndSp(player, 11073888000L, 26577180);
 				qs.exitQuest(false, true);

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00234_FatesWhisper;
 
@@ -22,6 +26,7 @@ import java.util.List;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -32,7 +37,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Fate's Whisper (234)
- * @author Zealar
+ * @author Zealar, Mobius
  */
 public class Q00234_FatesWhisper extends Quest
 {
@@ -105,6 +110,7 @@ public class Q00234_FatesWhisper extends Quest
 	private static final int DEMONS_SWORD_CRT_BLEED = 4780;
 	private static final int DEMONS_SWORD_CRT_POISON = 4781;
 	private static final int DEMONS_SWORD_MIGHTMOTAL = 4782;
+	private static final int DEMONS_SWORD_CRT_DAMAGE = 6359;
 	private static final int BELLION_CESTUS = 268;
 	private static final int BELLION_CESTUS_CRT_DRAIN = 4804;
 	private static final int BELLION_CESTUS_CRT_POISON = 4805;
@@ -159,464 +165,71 @@ public class Q00234_FatesWhisper extends Quest
 	}
 	
 	@Override
-	public void onSpawn(Npc npc)
-	{
-		switch (npc.getId())
-		{
-			case COFFER_OF_THE_DEAD:
-			{
-				startQuestTimer("23401", 1000 * 120, npc, null);
-				break;
-			}
-			case CHEST_OF_KERNON:
-			{
-				startQuestTimer("23402", 1000 * 120, npc, null);
-				break;
-			}
-			case CHEST_OF_HALLATE:
-			{
-				startQuestTimer("23403", 1000 * 120, npc, null);
-				break;
-			}
-			case CHEST_OF_GOLKONDA:
-			{
-				startQuestTimer("23404", 1000 * 120, npc, null);
-				break;
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case ZENKIN:
-			{
-				switch (qs.getMemoState())
-				{
-					case 6:
-					{
-						return "30178-01.html";
-					}
-					case 7:
-					{
-						return "30178-03.html";
-					}
-					case 8:
-					{
-						return "30178-04.html";
-					}
-				}
-				break;
-			}
-			case CLIFF:
-			{
-				if (qs.isMemoState(4) && !hasQuestItems(player, Q_INFERNIUM_VARNISH))
-				{
-					return "30182-01.html";
-				}
-				
-				if (qs.isMemoState(4) && hasQuestItems(player, Q_INFERNIUM_VARNISH))
-				{
-					return "30182-05.html";
-				}
-				
-				if (qs.getMemoState() >= 5)
-				{
-					return "30182-06.html";
-				}
-				break;
-			}
-			case MASTER_KASPAR:
-			{
-				if (qs.isMemoState(7))
-				{
-					return "30833-01.html";
-				}
-				
-				final long bloodyFabricCount = getQuestItemsCount(player, Q_BLOODY_FABRIC_Q0234);
-				final long whiteFabricCount = getQuestItemsCount(player, Q_WHITE_FABRIC_Q0234);
-				final long whiteBloodyFabricCount = bloodyFabricCount + whiteFabricCount;
-				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (whiteBloodyFabricCount <= 0))
-				{
-					return "30833-03.html";
-				}
-				
-				if (qs.isMemoState(8) && hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (whiteBloodyFabricCount <= 0))
-				{
-					giveItems(player, Q_MAESTRO_REORINS_MOLD, 1);
-					takeItems(player, Q_RED_PIPETTE_KNIFE, 1);
-					qs.setMemoState(9);
-					qs.setCond(10, true);
-					qs.showQuestionMark(234);
-					return "30833-04.html";
-				}
-				
-				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (bloodyFabricCount < 30) && (whiteBloodyFabricCount >= 30))
-				{
-					return "30833-03c.html";
-				}
-				
-				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (bloodyFabricCount >= 30) && (whiteBloodyFabricCount >= 30))
-				{
-					giveItems(player, Q_MAESTRO_REORINS_MOLD, 1);
-					takeItems(player, Q_BLOODY_FABRIC_Q0234, -1);
-					qs.setMemoState(9);
-					qs.setCond(10, true);
-					qs.showQuestionMark(234);
-					return "30833-03d.html";
-				}
-				
-				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (whiteBloodyFabricCount < 30) && (whiteBloodyFabricCount > 0))
-				{
-					giveItems(player, Q_WHITE_FABRIC_Q0234, 30 - whiteFabricCount);
-					takeItems(player, Q_BLOODY_FABRIC_Q0234, -1);
-					return "30833-03e.html";
-				}
-				
-				if (qs.getMemoState() >= 9)
-				{
-					return "30833-05.html";
-				}
-				break;
-			}
-			case HEAD_BLACKSMITH_FERRIS:
-			{
-				if (qs.isMemoState(5))
-				{
-					if (hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
-					{
-						return "30847-02.html";
-					}
-					
-					giveItems(player, Q_MAESTRO_REORINS_HAMMER, 1);
-					return "30847-01.html";
-				}
-				
-				if (qs.getMemoState() >= 6)
-				{
-					return "30847-03.html";
-				}
-				break;
-			}
-			case MAESTRO_LEORIN:
-			{
-				if (qs.isCreated() && (player.getLevel() >= 75))
-				{
-					return "31002-01.htm";
-				}
-				
-				if (qs.isCreated() && (player.getLevel() < 75))
-				{
-					return "31002-01a.htm";
-				}
-				
-				if (qs.isCompleted())
-				{
-					return getAlreadyCompletedMsg(player);
-				}
-				
-				if (qs.isMemoState(1) && !hasQuestItems(player, Q_REIRIAS_SOULORB))
-				{
-					return "31002-09.html";
-				}
-				
-				if (qs.isMemoState(1) && hasQuestItems(player, Q_REIRIAS_SOULORB))
-				{
-					return "31002-10.html";
-				}
-				
-				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_1, Q_INFERNIUM_SCEPTER_2, Q_INFERNIUM_SCEPTER_3))
-				{
-					return "31002-12.html";
-				}
-				
-				if (qs.isMemoState(2) && hasQuestItems(player, Q_INFERNIUM_SCEPTER_1, Q_INFERNIUM_SCEPTER_2, Q_INFERNIUM_SCEPTER_3))
-				{
-					return "31002-13.html";
-				}
-				
-				if (qs.isMemoState(4) && !hasQuestItems(player, Q_INFERNIUM_VARNISH))
-				{
-					return "31002-15.html";
-				}
-				
-				if (qs.isMemoState(4) && hasQuestItems(player, Q_INFERNIUM_VARNISH))
-				{
-					return "31002-16.html";
-				}
-				
-				if (qs.isMemoState(5) && !hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
-				{
-					return "31002-18.html";
-				}
-				
-				if (qs.isMemoState(5) && hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
-				{
-					return "31002-19.html";
-				}
-				
-				if ((qs.getMemoState() < 9) && (qs.getMemoState() >= 6))
-				{
-					return "31002-21.html";
-				}
-				
-				if (qs.isMemoState(9) && hasQuestItems(player, Q_MAESTRO_REORINS_MOLD))
-				{
-					return "31002-22.html";
-				}
-				
-				if (qs.isMemoState(10) && (getQuestItemsCount(player, CRYSTAL_B) < 984))
-				{
-					return "31002-24.html";
-				}
-				
-				if (qs.isMemoState(10) && (getQuestItemsCount(player, CRYSTAL_B) >= 984))
-				{
-					return "31002-25.html";
-				}
-				
-				switch (qs.getMemoState())
-				{
-					case 11:
-					{
-						if (hasAtLeastOneQuestItem(player, SWORD_OF_DAMASCUS, SWORD_OF_DAMASCUS_FOCUS, SWORD_OF_DAMASCUS_CRT_DAMAGE, SWORD_OF_DAMASCUS_HASTE))
-						{
-							return "31002-35.html";
-						}
-						
-						return "31002-35a.html";
-					}
-					case 12:
-					{
-						if (hasAtLeastOneQuestItem(player, HAZARD_BOW_GUIDENCE, HAZARD_BOW_QUICKRECOVERY, HAZARD_BOW_CHEAPSHOT, HAZARD_BOW))
-						{
-							return "31002-36.html";
-						}
-						
-						return "31002-36a.html";
-					}
-					case 13:
-					{
-						if (hasAtLeastOneQuestItem(player, LANCIA_ANGER, LANCIA_CRT_STUN, LANCIA_LONGBLOW, LANCIA))
-						{
-							return "31002-37.html";
-						}
-						
-						return "31002-37a.html";
-					}
-					case 14:
-					{
-						if (hasAtLeastOneQuestItem(player, ART_OF_BATTLE_AXE_HEALTH, ART_OF_BATTLE_AXE_RSK_FOCUS, ART_OF_BATTLE_AXE_HASTE, ART_OF_BATTLE_AXE))
-						{
-							return "31002-38.html";
-						}
-						
-						return "31002-38a.html";
-					}
-					case 15:
-					{
-						if (hasAtLeastOneQuestItem(player, STAFF_OF_EVIL_SPRIT_MAGICFOCUS, STAFF_OF_EVIL_SPRIT_MAGICBLESSTHEBODY, STAFF_OF_EVIL_SPRIT_MAGICPOISON, STAFF_OF_EVIL_SPRIT))
-						{
-							return "31002-39.html";
-						}
-						
-						return "31002-39a.html";
-					}
-					case 16:
-					{
-						if (hasAtLeastOneQuestItem(player, DEMONS_SWORD_CRT_BLEED, DEMONS_SWORD_CRT_POISON, DEMONS_SWORD_MIGHTMOTAL, DEMONS_SWORD))
-						{
-							return "31002-40.html";
-						}
-						
-						return "31002-40a.html";
-					}
-					case 17:
-					{
-						if (hasAtLeastOneQuestItem(player, BELLION_CESTUS_CRT_DRAIN, BELLION_CESTUS_CRT_POISON, BELLION_CESTUS_RSK_HASTE, BELLION_CESTUS))
-						{
-							return "31002-41.html";
-						}
-						
-						return "31002-41a.html";
-					}
-					case 18:
-					{
-						if (hasAtLeastOneQuestItem(player, DEADMANS_GLORY_ANGER, DEADMANS_GLORY_HEALTH, DEADMANS_GLORY_HASTE, DEADMANS_GLORY))
-						{
-							return "31002-42.html";
-						}
-						
-						return "31002-42a.html";
-					}
-					case 19:
-					{
-						if (hasAtLeastOneQuestItem(player, SAMURAI_LONGSWORD_SAMURAI_LONGSWORD))
-						{
-							return "31002-43.html";
-						}
-						
-						return "31002-43a.html";
-					}
-					case 41:
-					{
-						if (hasAtLeastOneQuestItem(player, GUARDIANS_SWORD, GUARDIANS_SWORD_CRT_DRAIN, GUARDIANS_SWORD_HEALTH, GUARDIANS_SWORD_CRT_BLEED))
-						{
-							return "31002-43b.html";
-						}
-						
-						return "31002-43c.html";
-					}
-					case 42:
-					{
-						if (hasAtLeastOneQuestItem(player, TEARS_OF_WIZARD, TEARS_OF_WIZARD_ACUMEN, TEARS_OF_WIZARD_MAGICPOWER, TEARS_OF_WIZARD_UPDOWN))
-						{
-							return "31002-43d.html";
-						}
-						
-						return "31002-43e.html";
-					}
-					case 43:
-					{
-						if (hasAtLeastOneQuestItem(player, STAR_BUSTER, STAR_BUSTER_HEALTH, STAR_BUSTER_HASTE, STAR_BUSTER_RSK_FOCUS))
-						{
-							return "31002-43f.html";
-						}
-						
-						return "31002-43g.html";
-					}
-					case 44:
-					{
-						if (hasAtLeastOneQuestItem(player, BONE_OF_KAIM_VANUL, BONE_OF_KAIM_VANUL_MANAUP, BONE_OF_KAIM_VANUL_MAGICSILENCE, BONE_OF_KAIM_VANUL_UPDOWN))
-						{
-							return "31002-43h.html";
-						}
-						
-						return "31002-43i.html";
-					}
-				}
-				break;
-			}
-			case COFFER_OF_THE_DEAD:
-			{
-				if (qs.isMemoState(1) && !hasQuestItems(player, Q_REIRIAS_SOULORB))
-				{
-					giveItems(player, Q_REIRIAS_SOULORB, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					return "31027-01.html";
-				}
-				
-				if ((qs.getMemoState() > 1) || hasQuestItems(player, Q_REIRIAS_SOULORB))
-				{
-					return "31027-02.html";
-				}
-				break;
-			}
-			case CHEST_OF_KERNON:
-			{
-				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_1))
-				{
-					giveItems(player, Q_INFERNIUM_SCEPTER_1, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					return "31028-01.html";
-				}
-				
-				if ((qs.getMemoState() != 2) || hasQuestItems(player, Q_INFERNIUM_SCEPTER_1))
-				{
-					return "31028-02.html";
-				}
-				break;
-			}
-			case CHEST_OF_GOLKONDA:
-			{
-				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_2))
-				{
-					giveItems(player, Q_INFERNIUM_SCEPTER_2, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					return "31029-01.html";
-				}
-				
-				if ((qs.getMemoState() != 2) || hasQuestItems(player, Q_INFERNIUM_SCEPTER_2))
-				{
-					return "31029-02.html";
-				}
-				break;
-			}
-			case CHEST_OF_HALLATE:
-			{
-				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_3))
-				{
-					giveItems(player, Q_INFERNIUM_SCEPTER_3, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					return "31030-01.html";
-				}
-				
-				if ((qs.getMemoState() != 2) || hasQuestItems(player, Q_INFERNIUM_SCEPTER_3))
-				{
-					return "31030-02.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (player == null)
-		{
-			if (event.equals("23401") || event.equals("23402") || event.equals("23403") || event.equals("23404"))
-			{
-				npc.decayMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
 			return null;
 		}
 		
-		final String htmltext = null;
-		if (event.equals("QUEST_ACCEPTED"))
+		switch (event)
 		{
-			qs.setMemoState(1);
-			qs.startQuest();
-			qs.showQuestionMark(234);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
-			return "31002-06.html";
+			case "QUEST_ACCEPTED":
+			{
+				if (qs.isCreated() && (player.getLevel() >= 75))
+				{
+					qs.setMemoState(1);
+					qs.startQuest();
+					qs.showQuestionMark(234);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
+					return "31002-06.html";
+				}
+				
+				return null;
+			}
+			// Maestro Reorin's ordinary greeting pages, reached by a plain html link.
+			case "31002-001.html":
+			case "31002-002.html":
+			case "31002-003.html":
+			case "31002-004.html":
+			case "31002-005.html":
+			case "31002-006.html":
+			case "31002-07.html":
+			case "31002-08.html":
+			case "31002-09a.html":
+			case "31002-11a.html":
+			case "31002-25a.html":
+			case "31002-25b.html":
+			case "31002-25c.html":
+			case "31002-25d.html":
+			case "31002-25e.html":
+			case "31002-25f.html":
+			case "31002-25g.html":
+			case "31002-25h.html":
+			case "31002-25i.html":
+			case "31002-25j.html":
+			case "31002-25k.html":
+			case "31002-25l.html":
+			case "31002-25m.html":
+			case "31002-25n.html":
+			{
+				return event;
+			}
 		}
 		
-		if (event.contains(".htm"))
-		{
-			return event;
-		}
-		
-		final int npcId = npc.getId();
 		final int eventID = Integer.parseInt(event);
-		
-		switch (npcId)
+		switch (npc.getId())
 		{
 			case ZENKIN:
 			{
-				switch (eventID)
+				if ((eventID == 1) && qs.isMemoState(6))
 				{
-					case 1:
-					{
-						qs.setMemoState(7);
-						qs.setCond(6);
-						qs.showQuestionMark(234);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30178-02.html";
-					}
+					qs.setMemoState(7);
+					qs.setCond(6);
+					qs.showQuestionMark(234);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+					return "30178-02.html";
 				}
 				break;
 			}
@@ -700,7 +313,7 @@ public class Q00234_FatesWhisper extends Quest
 					}
 					case 4:
 					{
-						if (!qs.isCompleted() && (player.getLevel() >= 75))
+						if (qs.isCreated() && (player.getLevel() >= 75))
 						{
 							return "31002-05.html";
 						}
@@ -710,7 +323,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (qs.isMemoState(1) && hasQuestItems(player, Q_REIRIAS_SOULORB))
 						{
-							takeItems(player, Q_REIRIAS_SOULORB, 1);
+							takeItems(player, Q_REIRIAS_SOULORB, -1);
 							qs.setMemoState(2);
 							qs.setCond(2, true);
 							qs.showQuestionMark(234);
@@ -736,7 +349,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (qs.isMemoState(4) && hasQuestItems(player, Q_INFERNIUM_VARNISH))
 						{
-							takeItems(player, Q_INFERNIUM_VARNISH, 1);
+							takeItems(player, Q_INFERNIUM_VARNISH, -1);
 							qs.setMemoState(5);
 							qs.setCond(4, true);
 							qs.showQuestionMark(234);
@@ -748,7 +361,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (qs.isMemoState(5) && hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
 						{
-							takeItems(player, Q_MAESTRO_REORINS_HAMMER, 1);
+							takeItems(player, Q_MAESTRO_REORINS_HAMMER, -1);
 							qs.setMemoState(6);
 							qs.setCond(5, true);
 							qs.showQuestionMark(234);
@@ -760,7 +373,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (qs.isMemoState(9) && hasQuestItems(player, Q_MAESTRO_REORINS_MOLD))
 						{
-							takeItems(player, Q_MAESTRO_REORINS_MOLD, 1);
+							takeItems(player, Q_MAESTRO_REORINS_MOLD, -1);
 							qs.setMemoState(10);
 							qs.setCond(11, true);
 							qs.showQuestionMark(234);
@@ -1089,105 +702,441 @@ public class Q00234_FatesWhisper extends Quest
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
-	private boolean calculateReward(QuestState qs, Player player, int reward)
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		switch (qs.getMemoState())
+		if (event.equals("23401") || event.equals("23402") || event.equals("23403") || event.equals("23404"))
 		{
-			case 11:
+			npc.decayMe();
+		}
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		switch (npc.getId())
+		{
+			case ZENKIN:
 			{
-				return getReward(qs, player, SWORD_OF_DAMASCUS, SWORD_OF_DAMASCUS_FOCUS, SWORD_OF_DAMASCUS_CRT_DAMAGE, SWORD_OF_DAMASCUS_HASTE, reward);
+				if (qs.isMemoState(6))
+				{
+					return "30178-01.html";
+				}
+				
+				if (qs.isMemoState(7))
+				{
+					return "30178-03.html";
+				}
+				
+				if (qs.getMemoState() >= 8)
+				{
+					return "30178-04.html";
+				}
+				break;
 			}
-			case 12:
+			case CLIFF:
 			{
-				return getReward(qs, player, HAZARD_BOW, HAZARD_BOW_GUIDENCE, HAZARD_BOW_QUICKRECOVERY, HAZARD_BOW_CHEAPSHOT, reward);
+				if (qs.isMemoState(4) && !hasQuestItems(player, Q_INFERNIUM_VARNISH))
+				{
+					return "30182-01.html";
+				}
+				
+				if (qs.isMemoState(4) && hasQuestItems(player, Q_INFERNIUM_VARNISH))
+				{
+					return "30182-05.html";
+				}
+				
+				if (qs.getMemoState() >= 5)
+				{
+					return "30182-06.html";
+				}
+				break;
 			}
-			case 13:
+			case MASTER_KASPAR:
 			{
-				return getReward(qs, player, LANCIA, LANCIA_ANGER, LANCIA_CRT_STUN, LANCIA_LONGBLOW, reward);
+				if (qs.isMemoState(7))
+				{
+					return "30833-01.html";
+				}
+				
+				final long bloodyFabricCount = getQuestItemsCount(player, Q_BLOODY_FABRIC_Q0234);
+				final long whiteFabricCount = getQuestItemsCount(player, Q_WHITE_FABRIC_Q0234);
+				final long whiteBloodyFabricCount = bloodyFabricCount + whiteFabricCount;
+				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (whiteBloodyFabricCount <= 0))
+				{
+					return "30833-03.html";
+				}
+				
+				if (qs.isMemoState(8) && hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (whiteBloodyFabricCount <= 0))
+				{
+					giveItems(player, Q_MAESTRO_REORINS_MOLD, 1);
+					takeItems(player, Q_RED_PIPETTE_KNIFE, -1);
+					qs.setMemoState(9);
+					qs.setCond(10, true);
+					qs.showQuestionMark(234);
+					return "30833-04.html";
+				}
+				
+				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (bloodyFabricCount < 30) && (whiteBloodyFabricCount >= 30))
+				{
+					return "30833-03c.html";
+				}
+				
+				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (bloodyFabricCount >= 30) && (whiteBloodyFabricCount >= 30))
+				{
+					giveItems(player, Q_MAESTRO_REORINS_MOLD, 1);
+					takeItems(player, Q_BLOODY_FABRIC_Q0234, -1);
+					qs.setMemoState(9);
+					qs.setCond(10, true);
+					qs.showQuestionMark(234);
+					return "30833-03d.html";
+				}
+				
+				if (qs.isMemoState(8) && !hasQuestItems(player, Q_RED_PIPETTE_KNIFE) && (whiteBloodyFabricCount < 30) && (whiteBloodyFabricCount > 0))
+				{
+					giveItems(player, Q_WHITE_FABRIC_Q0234, 30 - whiteFabricCount);
+					takeItems(player, Q_BLOODY_FABRIC_Q0234, -1);
+					return "30833-03e.html";
+				}
+				
+				if (qs.getMemoState() >= 9)
+				{
+					return "30833-05.html";
+				}
+				break;
 			}
-			case 14:
+			case HEAD_BLACKSMITH_FERRIS:
 			{
-				return getReward(qs, player, ART_OF_BATTLE_AXE, ART_OF_BATTLE_AXE_HEALTH, ART_OF_BATTLE_AXE_RSK_FOCUS, ART_OF_BATTLE_AXE_HASTE, reward);
+				if (qs.isMemoState(5))
+				{
+					if (hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
+					{
+						return "30847-02.html";
+					}
+					
+					giveItems(player, Q_MAESTRO_REORINS_HAMMER, 1);
+					return "30847-01.html";
+				}
+				
+				if (qs.getMemoState() >= 6)
+				{
+					return "30847-03.html";
+				}
+				break;
 			}
-			case 15:
+			case MAESTRO_LEORIN:
 			{
-				return getReward(qs, player, STAFF_OF_EVIL_SPRIT, STAFF_OF_EVIL_SPRIT_MAGICFOCUS, STAFF_OF_EVIL_SPRIT_MAGICBLESSTHEBODY, STAFF_OF_EVIL_SPRIT_MAGICPOISON, reward);
+				if (qs.isCreated())
+				{
+					return player.getLevel() >= 75 ? "31002-01.htm" : "31002-01a.htm";
+				}
+				
+				if (qs.isCompleted())
+				{
+					return getAlreadyCompletedMsg(player);
+				}
+				
+				if (qs.isMemoState(1) && !hasQuestItems(player, Q_REIRIAS_SOULORB))
+				{
+					return "31002-09.html";
+				}
+				
+				if (qs.isMemoState(1) && hasQuestItems(player, Q_REIRIAS_SOULORB))
+				{
+					return "31002-10.html";
+				}
+				
+				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_1, Q_INFERNIUM_SCEPTER_2, Q_INFERNIUM_SCEPTER_3))
+				{
+					return "31002-12.html";
+				}
+				
+				if (qs.isMemoState(2) && hasQuestItems(player, Q_INFERNIUM_SCEPTER_1, Q_INFERNIUM_SCEPTER_2, Q_INFERNIUM_SCEPTER_3))
+				{
+					return "31002-13.html";
+				}
+				
+				if (qs.isMemoState(4) && !hasQuestItems(player, Q_INFERNIUM_VARNISH))
+				{
+					return "31002-15.html";
+				}
+				
+				if (qs.isMemoState(4) && hasQuestItems(player, Q_INFERNIUM_VARNISH))
+				{
+					return "31002-16.html";
+				}
+				
+				if (qs.isMemoState(5) && !hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
+				{
+					return "31002-18.html";
+				}
+				
+				if (qs.isMemoState(5) && hasQuestItems(player, Q_MAESTRO_REORINS_HAMMER))
+				{
+					return "31002-19.html";
+				}
+				
+				final int memoState = qs.getMemoState();
+				if ((memoState < 9) && (memoState >= 6))
+				{
+					return "31002-21.html";
+				}
+				
+				if ((memoState == 9) && hasQuestItems(player, Q_MAESTRO_REORINS_MOLD))
+				{
+					return "31002-22.html";
+				}
+				
+				if (memoState == 10)
+				{
+					return getQuestItemsCount(player, CRYSTAL_B) < 984 ? "31002-24.html" : "31002-25.html";
+				}
+				
+				switch (memoState)
+				{
+					case 11:
+					{
+						if (hasAtLeastOneQuestItem(player, SWORD_OF_DAMASCUS, SWORD_OF_DAMASCUS_FOCUS, SWORD_OF_DAMASCUS_CRT_DAMAGE, SWORD_OF_DAMASCUS_HASTE))
+						{
+							return "31002-35.html";
+						}
+						
+						return "31002-35a.html";
+					}
+					case 12:
+					{
+						if (hasAtLeastOneQuestItem(player, HAZARD_BOW_GUIDENCE, HAZARD_BOW_QUICKRECOVERY, HAZARD_BOW_CHEAPSHOT, HAZARD_BOW))
+						{
+							return "31002-36.html";
+						}
+						
+						return "31002-36a.html";
+					}
+					case 13:
+					{
+						if (hasAtLeastOneQuestItem(player, LANCIA_ANGER, LANCIA_CRT_STUN, LANCIA_LONGBLOW, LANCIA))
+						{
+							return "31002-37.html";
+						}
+						
+						return "31002-37a.html";
+					}
+					case 14:
+					{
+						if (hasAtLeastOneQuestItem(player, ART_OF_BATTLE_AXE_HEALTH, ART_OF_BATTLE_AXE_RSK_FOCUS, ART_OF_BATTLE_AXE_HASTE, ART_OF_BATTLE_AXE))
+						{
+							return "31002-38.html";
+						}
+						
+						return "31002-38a.html";
+					}
+					case 15:
+					{
+						if (hasAtLeastOneQuestItem(player, STAFF_OF_EVIL_SPRIT_MAGICFOCUS, STAFF_OF_EVIL_SPRIT_MAGICBLESSTHEBODY, STAFF_OF_EVIL_SPRIT_MAGICPOISON, STAFF_OF_EVIL_SPRIT))
+						{
+							return "31002-39.html";
+						}
+						
+						return "31002-39a.html";
+					}
+					case 16:
+					{
+						if (hasAtLeastOneQuestItem(player, DEMONS_SWORD_CRT_BLEED, DEMONS_SWORD_CRT_POISON, DEMONS_SWORD_MIGHTMOTAL, DEMONS_SWORD, DEMONS_SWORD_CRT_DAMAGE))
+						{
+							return "31002-40.html";
+						}
+						
+						return "31002-40a.html";
+					}
+					case 17:
+					{
+						if (hasAtLeastOneQuestItem(player, BELLION_CESTUS_CRT_DRAIN, BELLION_CESTUS_CRT_POISON, BELLION_CESTUS_RSK_HASTE, BELLION_CESTUS))
+						{
+							return "31002-41.html";
+						}
+						
+						return "31002-41a.html";
+					}
+					case 18:
+					{
+						if (hasAtLeastOneQuestItem(player, DEADMANS_GLORY_ANGER, DEADMANS_GLORY_HEALTH, DEADMANS_GLORY_HASTE, DEADMANS_GLORY))
+						{
+							return "31002-42.html";
+						}
+						
+						return "31002-42a.html";
+					}
+					case 19:
+					{
+						if (hasAtLeastOneQuestItem(player, SAMURAI_LONGSWORD_SAMURAI_LONGSWORD))
+						{
+							return "31002-43.html";
+						}
+						
+						return "31002-43a.html";
+					}
+					case 41:
+					{
+						if (hasAtLeastOneQuestItem(player, GUARDIANS_SWORD, GUARDIANS_SWORD_CRT_DRAIN, GUARDIANS_SWORD_HEALTH, GUARDIANS_SWORD_CRT_BLEED))
+						{
+							return "31002-43b.html";
+						}
+						
+						return "31002-43c.html";
+					}
+					case 42:
+					{
+						if (hasAtLeastOneQuestItem(player, TEARS_OF_WIZARD, TEARS_OF_WIZARD_ACUMEN, TEARS_OF_WIZARD_MAGICPOWER, TEARS_OF_WIZARD_UPDOWN))
+						{
+							return "31002-43d.html";
+						}
+						
+						return "31002-43e.html";
+					}
+					case 43:
+					{
+						if (hasAtLeastOneQuestItem(player, STAR_BUSTER, STAR_BUSTER_HEALTH, STAR_BUSTER_HASTE, STAR_BUSTER_RSK_FOCUS))
+						{
+							return "31002-43f.html";
+						}
+						
+						return "31002-43g.html";
+					}
+					case 44:
+					{
+						if (hasAtLeastOneQuestItem(player, BONE_OF_KAIM_VANUL, BONE_OF_KAIM_VANUL_MANAUP, BONE_OF_KAIM_VANUL_MAGICSILENCE, BONE_OF_KAIM_VANUL_UPDOWN))
+						{
+							return "31002-43h.html";
+						}
+						
+						return "31002-43i.html";
+					}
+				}
+				break;
 			}
-			case 16:
+			case COFFER_OF_THE_DEAD:
 			{
-				return getReward(qs, player, DEMONS_SWORD, DEMONS_SWORD_CRT_BLEED, DEMONS_SWORD_CRT_POISON, DEMONS_SWORD_MIGHTMOTAL, reward);
+				if (qs.isMemoState(1) && !hasQuestItems(player, Q_REIRIAS_SOULORB))
+				{
+					giveItems(player, Q_REIRIAS_SOULORB, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					return "31027-01.html";
+				}
+				
+				if (qs.isStarted() && ((qs.getMemoState() > 1) || hasQuestItems(player, Q_REIRIAS_SOULORB)))
+				{
+					return "31027-02.html";
+				}
+				break;
 			}
-			case 17:
+			case CHEST_OF_KERNON:
 			{
-				return getReward(qs, player, BELLION_CESTUS, BELLION_CESTUS_CRT_DRAIN, BELLION_CESTUS_CRT_POISON, BELLION_CESTUS_RSK_HASTE, reward);
+				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_1))
+				{
+					giveItems(player, Q_INFERNIUM_SCEPTER_1, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					return "31028-01.html";
+				}
+				
+				if (qs.isStarted() && ((qs.getMemoState() != 2) || hasQuestItems(player, Q_INFERNIUM_SCEPTER_1)))
+				{
+					return "31028-02.html";
+				}
+				break;
 			}
-			case 18:
+			case CHEST_OF_GOLKONDA:
 			{
-				return getReward(qs, player, DEADMANS_GLORY, DEADMANS_GLORY_ANGER, DEADMANS_GLORY_HEALTH, DEADMANS_GLORY_HASTE, reward);
+				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_2))
+				{
+					giveItems(player, Q_INFERNIUM_SCEPTER_2, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					return "31029-01.html";
+				}
+				
+				if (qs.isStarted() && ((qs.getMemoState() != 2) || hasQuestItems(player, Q_INFERNIUM_SCEPTER_2)))
+				{
+					return "31029-02.html";
+				}
+				break;
 			}
-			case 19:
+			case CHEST_OF_HALLATE:
 			{
-				return getReward(qs, player, SAMURAI_LONGSWORD_SAMURAI_LONGSWORD, 0, 0, 0, reward);
-			}
-			case 41:
-			{
-				return getReward(qs, player, GUARDIANS_SWORD, GUARDIANS_SWORD_CRT_DRAIN, GUARDIANS_SWORD_HEALTH, GUARDIANS_SWORD_CRT_BLEED, reward);
-			}
-			case 42:
-			{
-				return getReward(qs, player, TEARS_OF_WIZARD, TEARS_OF_WIZARD_ACUMEN, TEARS_OF_WIZARD_MAGICPOWER, TEARS_OF_WIZARD_UPDOWN, reward);
-			}
-			case 43:
-			{
-				return getReward(qs, player, STAR_BUSTER, STAR_BUSTER_HEALTH, STAR_BUSTER_HASTE, STAR_BUSTER_RSK_FOCUS, reward);
-			}
-			case 44:
-			{
-				return getReward(qs, player, BONE_OF_KAIM_VANUL, BONE_OF_KAIM_VANUL_MANAUP, BONE_OF_KAIM_VANUL_MAGICSILENCE, BONE_OF_KAIM_VANUL_UPDOWN, reward);
+				if (qs.isMemoState(2) && !hasQuestItems(player, Q_INFERNIUM_SCEPTER_3))
+				{
+					giveItems(player, Q_INFERNIUM_SCEPTER_3, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					return "31030-01.html";
+				}
+				
+				if (qs.isStarted() && ((qs.getMemoState() != 2) || hasQuestItems(player, Q_INFERNIUM_SCEPTER_3)))
+				{
+					return "31030-02.html";
+				}
+				break;
 			}
 		}
 		
-		return false;
+		return getNoQuestMsg(player);
 	}
 	
-	private boolean getReward(QuestState qs, Player player, int item1, int item2, int item3, int item4, int reward)
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if (hasAtLeastOneQuestItem(player, item1, item2, item3, item4))
+		final QuestState qs = getQuestState(attacker, false);
+		if ((qs == null) || !qs.isStarted())
 		{
-			giveItems(player, reward, 1);
-			giveItems(player, Q_STAR_OF_DESTINY, 1);
-			if (hasQuestItems(player, item1))
-			{
-				takeItems(player, item1, 1);
-			}
-			else if (hasQuestItems(player, item2))
-			{
-				takeItems(player, item2, 1);
-			}
-			else if (hasQuestItems(player, item3))
-			{
-				takeItems(player, item3, 1);
-			}
-			else if (hasQuestItems(player, item4))
-			{
-				takeItems(player, item4, 1);
-			}
-			
-			qs.exitQuest(false, true);
-			player.broadcastSocialAction(3);
-			return true;
+			return;
 		}
 		
-		return false;
+		final Weapon weapon = attacker.getActiveWeaponItem();
+		if ((weapon == null) || (weapon.getId() != Q_PIPETTE_KNIFE))
+		{
+			return;
+		}
+		
+		takeItems(attacker, Q_PIPETTE_KNIFE, 1);
+		giveItems(attacker, Q_RED_PIPETTE_KNIFE, 1);
+		playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.GENERAL, npc.getId(), NpcStringId.WHO_DARES_TO_TRY_AND_STEAL_MY_NOBLE_BLOOD));
+	}
+	
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		switch (npc.getId())
+		{
+			case COFFER_OF_THE_DEAD:
+			{
+				startScriptTimer("23401", 1000 * 120, npc);
+				break;
+			}
+			case CHEST_OF_KERNON:
+			{
+				startScriptTimer("23402", 1000 * 120, npc);
+				break;
+			}
+			case CHEST_OF_GOLKONDA:
+			{
+				startScriptTimer("23403", 1000 * 120, npc);
+				break;
+			}
+			case CHEST_OF_HALLATE:
+			{
+				startScriptTimer("23404", 1000 * 120, npc);
+				break;
+			}
+		}
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case DOMB_DEATH_CABRIO:
 			{
@@ -1212,51 +1161,126 @@ public class Q00234_FatesWhisper extends Quest
 		}
 		
 		final QuestState qs = getRandomPlayerFromParty(killer, npc, 8);
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (npc.getId())
+			return;
+		}
+		
+		switch (npcId)
+		{
+			case PLATINUM_TRIBE_GRUNT:
+			case PLATINUM_TRIBE_ARCHER:
+			case PLATINUM_TRIBE_WARRIOR:
+			case PLATINUM_TRIBE_SHAMAN:
+			case PLATINUM_TRIBE_LORD:
+			case GUARDIAN_ANGEL:
+			case SEAL_ANGEL:
+			case SEAL_ANGEL_R:
 			{
-				case PLATINUM_TRIBE_GRUNT:
-				case PLATINUM_TRIBE_ARCHER:
-				case PLATINUM_TRIBE_WARRIOR:
-				case PLATINUM_TRIBE_SHAMAN:
-				case PLATINUM_TRIBE_LORD:
-				case GUARDIAN_ANGEL:
-				case SEAL_ANGEL:
-				case SEAL_ANGEL_R:
+				final Player member = qs.getPlayer();
+				if (member == null)
 				{
-					final Player member = qs.getPlayer();
-					if (member != null)
-					{
-						takeItems(member, Q_WHITE_FABRIC_Q0234, 1);
-						giveItems(member, Q_BLOODY_FABRIC_Q0234, 1);
-						if (getQuestItemsCount(member, Q_BLOODY_FABRIC_Q0234) >= 30)
-						{
-							qs.setCond(9, true);
-							qs.showQuestionMark(234);
-						}
-						else
-						{
-							playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
 					break;
 				}
+				
+				takeItems(member, Q_WHITE_FABRIC_Q0234, 1);
+				giveItems(member, Q_BLOODY_FABRIC_Q0234, 1);
+				if (getQuestItemsCount(member, Q_BLOODY_FABRIC_Q0234) >= 30)
+				{
+					qs.setCond(9, true);
+					qs.showQuestionMark(234);
+				}
+				else
+				{
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				break;
 			}
 		}
 	}
 	
-	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	private boolean calculateReward(QuestState qs, Player player, int reward)
 	{
-		final QuestState qs = getQuestState(attacker, false);
-		if ((qs != null) && (attacker.getActiveWeaponItem() != null) && (attacker.getActiveWeaponItem().getId() == Q_PIPETTE_KNIFE))
+		switch (qs.getMemoState())
 		{
-			takeItems(attacker, Q_PIPETTE_KNIFE, 1);
-			giveItems(attacker, Q_RED_PIPETTE_KNIFE, 1);
-			playSound(attacker, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.GENERAL, npc.getId(), NpcStringId.WHO_DARES_TO_TRY_AND_STEAL_MY_NOBLE_BLOOD));
+			case 11:
+			{
+				return getReward(qs, player, reward, SWORD_OF_DAMASCUS, SWORD_OF_DAMASCUS_FOCUS, SWORD_OF_DAMASCUS_CRT_DAMAGE, SWORD_OF_DAMASCUS_HASTE);
+			}
+			case 12:
+			{
+				return getReward(qs, player, reward, HAZARD_BOW, HAZARD_BOW_GUIDENCE, HAZARD_BOW_QUICKRECOVERY, HAZARD_BOW_CHEAPSHOT);
+			}
+			case 13:
+			{
+				return getReward(qs, player, reward, LANCIA, LANCIA_ANGER, LANCIA_CRT_STUN, LANCIA_LONGBLOW);
+			}
+			case 14:
+			{
+				return getReward(qs, player, reward, ART_OF_BATTLE_AXE, ART_OF_BATTLE_AXE_HEALTH, ART_OF_BATTLE_AXE_RSK_FOCUS, ART_OF_BATTLE_AXE_HASTE);
+			}
+			case 15:
+			{
+				return getReward(qs, player, reward, STAFF_OF_EVIL_SPRIT, STAFF_OF_EVIL_SPRIT_MAGICFOCUS, STAFF_OF_EVIL_SPRIT_MAGICBLESSTHEBODY, STAFF_OF_EVIL_SPRIT_MAGICPOISON);
+			}
+			case 16:
+			{
+				return getReward(qs, player, reward, DEMONS_SWORD, DEMONS_SWORD_CRT_BLEED, DEMONS_SWORD_CRT_POISON, DEMONS_SWORD_MIGHTMOTAL, DEMONS_SWORD_CRT_DAMAGE);
+			}
+			case 17:
+			{
+				return getReward(qs, player, reward, BELLION_CESTUS, BELLION_CESTUS_CRT_DRAIN, BELLION_CESTUS_CRT_POISON, BELLION_CESTUS_RSK_HASTE);
+			}
+			case 18:
+			{
+				return getReward(qs, player, reward, DEADMANS_GLORY, DEADMANS_GLORY_ANGER, DEADMANS_GLORY_HEALTH, DEADMANS_GLORY_HASTE);
+			}
+			case 19:
+			{
+				return getReward(qs, player, reward, SAMURAI_LONGSWORD_SAMURAI_LONGSWORD);
+			}
+			case 41:
+			{
+				return getReward(qs, player, reward, GUARDIANS_SWORD, GUARDIANS_SWORD_CRT_DRAIN, GUARDIANS_SWORD_HEALTH, GUARDIANS_SWORD_CRT_BLEED);
+			}
+			case 42:
+			{
+				return getReward(qs, player, reward, TEARS_OF_WIZARD, TEARS_OF_WIZARD_ACUMEN, TEARS_OF_WIZARD_MAGICPOWER, TEARS_OF_WIZARD_UPDOWN);
+			}
+			case 43:
+			{
+				return getReward(qs, player, reward, STAR_BUSTER, STAR_BUSTER_HEALTH, STAR_BUSTER_HASTE, STAR_BUSTER_RSK_FOCUS);
+			}
+			case 44:
+			{
+				return getReward(qs, player, reward, BONE_OF_KAIM_VANUL, BONE_OF_KAIM_VANUL_MANAUP, BONE_OF_KAIM_VANUL_MAGICSILENCE, BONE_OF_KAIM_VANUL_UPDOWN);
+			}
 		}
+		
+		return false;
+	}
+	
+	private boolean getReward(QuestState qs, Player player, int reward, int... items)
+	{
+		if (!hasAtLeastOneQuestItem(player, items))
+		{
+			return false;
+		}
+		
+		giveItems(player, reward, 1);
+		giveItems(player, Q_STAR_OF_DESTINY, 1);
+		for (int item : items)
+		{
+			if (hasQuestItems(player, item))
+			{
+				takeItems(player, item, 1);
+				break;
+			}
+		}
+		
+		qs.exitQuest(false, true);
+		player.broadcastSocialAction(3);
+		return true;
 	}
 	
 	private QuestState getRandomPlayerFromParty(Player player, Npc npc, int memoState)
@@ -1270,14 +1294,14 @@ public class Q00234_FatesWhisper extends Quest
 		
 		if (player.isInParty())
 		{
-			player.getParty().getMembers().forEach(pm ->
+			for (Player member : player.getParty().getMembers())
 			{
-				final QuestState qs2 = getQuestState(pm, false);
-				if ((qs2 != null) && qs2.isStarted() && (qs2.getMemoState() == memoState) && hasQuestItems(player, Q_WHITE_FABRIC_Q0234) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, pm, true))
+				final QuestState memberState = getQuestState(member, false);
+				if ((memberState != null) && memberState.isStarted() && (memberState.getMemoState() == memoState) && hasQuestItems(member, Q_WHITE_FABRIC_Q0234) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
 				{
-					candidates.add(qs2);
+					candidates.add(memberState);
 				}
-			});
+			}
 		}
 		
 		return getRandomEntry(candidates);

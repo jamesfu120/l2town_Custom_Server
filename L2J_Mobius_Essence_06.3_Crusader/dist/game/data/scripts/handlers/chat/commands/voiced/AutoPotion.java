@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.taskmanagers.AutoPotionTaskManager;
 
 /**
+ * Handles the {@code /autopotion} voiced command for players.<br>
+ * This class allows users to toggle their automatic potion usage settings via voice chat.
  * @author Mobius, Gigi
  */
 public class AutoPotion implements IVoicedCommandHandler
@@ -38,6 +40,15 @@ public class AutoPotion implements IVoicedCommandHandler
 		"potionoff"
 	};
 	
+	/**
+	 * Processes voiced commands for the auto potion system.<br>
+	 * Checks if the player meets the required level and configuration settings.<br>
+	 * Enables or disables the auto potion task for the specified character.
+	 * @param command The string command sent by the player.
+	 * @param activeChar The {@code Player} who issued the command.
+	 * @param target The target of the command, if applicable.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String target)
 	{
@@ -73,6 +84,11 @@ public class AutoPotion implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voice commands.<br>
+	 * This method returns all valid strings for {@code AutoPotion}.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

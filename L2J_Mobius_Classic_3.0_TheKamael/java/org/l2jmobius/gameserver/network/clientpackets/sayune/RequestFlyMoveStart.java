@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to initiate movement within a {@code SayuneZone}.<br>
+ * This packet triggers the transition into the flying state for the player.
  * @author UnAfraid
  */
 public class RequestFlyMoveStart extends ClientPacket
@@ -66,14 +68,15 @@ public class RequestFlyMoveStart extends ClientPacket
 		}
 		
 		final SayuneZone zone = ZoneManager.getInstance().getZone(player, SayuneZone.class);
-		if (zone.getMapId() == -1)
+		final int mapId = zone.getMapId();
+		if (mapId == -1)
 		{
 			player.sendMessage("That zone is not supported yet!");
 			PacketLogger.warning(getClass().getSimpleName() + ": " + player + " Requested sayune on zone with no map id set");
 			return;
 		}
 		
-		final SayuneEntry map = SayuneData.getInstance().getMap(zone.getMapId());
+		final SayuneEntry map = SayuneData.getInstance().getMap(mapId);
 		if (map == null)
 		{
 			player.sendMessage("This zone is not handled yet!!");

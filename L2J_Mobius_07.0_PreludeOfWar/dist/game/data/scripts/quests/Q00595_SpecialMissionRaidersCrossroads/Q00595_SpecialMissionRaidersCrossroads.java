@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Special Mission: Raider's Crossroads (595)
  * @URL https://l2wiki.com/Special_Mission:_Raider%27s_Crossroads
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00595_SpecialMissionRaidersCrossroads extends Quest
 {
@@ -84,36 +84,66 @@ public class Q00595_SpecialMissionRaidersCrossroads extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-08.html": // PENNY
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "31340-03.html": // MATHIAS
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "33840-03.html": // BRUENER
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
 			}
 			case "33840-05.html": // BRUENER
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				giveItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, 1);
 				htmltext = event;
 				break;
 			}
 			case "usescroll":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				// TODO: force player to use item SCROLL_OF_ESCAPE_TOWN_OF_ADEN
 				player.teleToLocation(TOWN_OF_ADEN); // Town of Aden near Npc Penny - temp solution
 				takeItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, -1); // remove SOE - temp solution
@@ -121,11 +151,16 @@ public class Q00595_SpecialMissionRaidersCrossroads extends Quest
 			}
 			case "34413-10.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveItems(player, SCROLL_OF_ESCAPE_RAIDERS_CROSSROADS, 1);
 				addExpAndSp(player, 2692129950L, 5384220);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 250); // add FP points to ADVENTURE_GUILD Faction
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -228,7 +263,7 @@ public class Q00595_SpecialMissionRaidersCrossroads extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

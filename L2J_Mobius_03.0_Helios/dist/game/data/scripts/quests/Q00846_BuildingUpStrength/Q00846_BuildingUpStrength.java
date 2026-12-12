@@ -36,13 +36,13 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLo
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+import quests.Q00840_RequestFromTheKingdomsRoyalGuard.Q00840_RequestFromTheKingdomsRoyalGuard;
 import quests.Q10845_BloodyBattleRescueTheSmiths.Q10845_BloodyBattleRescueTheSmiths;
-import quests.not_done.Q00840_RequestFromTheKingdomsRoyalGuard;
 
 /**
  * Building up Strength (846)
@@ -100,6 +100,11 @@ public final class Q00846_BuildingUpStrength extends Quest
 			}
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.KINGDOM_ROYAL_GUARDS) >= 3) && (player.getFactionLevel(Faction.KINGDOM_ROYAL_GUARDS) < 7))
 				{
@@ -540,7 +545,7 @@ public final class Q00846_BuildingUpStrength extends Quest
 							qs840.notifyEvent("NOTIFY_QUEST_DONE", npc, player);
 						}
 						
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						giveItems(player, SUPPLY_BOX_BASIC, 1);
 						addExpAndSp(player, 7262301690L, 1429400);
 						addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 100);
@@ -559,7 +564,7 @@ public final class Q00846_BuildingUpStrength extends Quest
 								qs840.notifyEvent("NOTIFY_QUEST_DONE", npc, player);
 							}
 							
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							takeItems(player, FACTION_AMITY_TOKEN, 1);
 							giveItems(player, SUPPLY_BOX_BASIC, 1);
 							addExpAndSp(player, 7262301690L * 2, 17429400 * 2);
@@ -581,7 +586,7 @@ public final class Q00846_BuildingUpStrength extends Quest
 							qs840.notifyEvent("NOTIFY_QUEST_DONE", npc, player);
 						}
 						
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						giveItems(player, SUPPLY_BOX_INTERMEDIATE, 1);
 						addExpAndSp(player, 14524603380L, 34858800);
 						addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 200);
@@ -600,7 +605,7 @@ public final class Q00846_BuildingUpStrength extends Quest
 								qs840.notifyEvent("NOTIFY_QUEST_DONE", npc, player);
 							}
 							
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							takeItems(player, FACTION_AMITY_TOKEN, 1);
 							giveItems(player, SUPPLY_BOX_INTERMEDIATE, 1);
 							addExpAndSp(player, 14524603380L * 2, 34858800 * 2);
@@ -622,7 +627,7 @@ public final class Q00846_BuildingUpStrength extends Quest
 							qs840.notifyEvent("NOTIFY_QUEST_DONE", npc, player);
 						}
 						
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						giveItems(player, SUPPLY_BOX_ADVANCED, 1);
 						addExpAndSp(player, 21786905070L, 52288200);
 						addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 300);
@@ -641,7 +646,7 @@ public final class Q00846_BuildingUpStrength extends Quest
 								qs840.notifyEvent("NOTIFY_QUEST_DONE", npc, player);
 							}
 							
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							takeItems(player, FACTION_AMITY_TOKEN, 1);
 							giveItems(player, SUPPLY_BOX_ADVANCED, 1);
 							addExpAndSp(player, 21786905070L * 2, 52288200 * 2);

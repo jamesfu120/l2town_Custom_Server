@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of an accuracy bonus to a character.<br>
+ * It modifies the {@code Stat} value associated with accuracy.<br>
+ * Use this effect when a skill or item provides a temporary increase to hit rates.
  * @author Atronic
  */
 public class AccuracyBonus extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code AccuracyBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this bonus.
+	 */
 	public AccuracyBonus(StatSet params)
 	{
 		super(params, Stat.ACCURACY_BONUS);

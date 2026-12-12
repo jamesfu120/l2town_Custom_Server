@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This class serves as a base for managing collections of {@code Player} entities.<br>
+ * It provides common functionality for handling groups of players within the game world.
  * @author Battlecruiser
  */
 public abstract class AbstractPlayerGroup
@@ -39,7 +41,10 @@ public abstract class AbstractPlayerGroup
 	public abstract List<Player> getMembers();
 	
 	/**
-	 * @return a list of object IDs of the members of this group
+	 * Retrieves the unique object IDs of all members in this group.<br>
+	 * This method iterates through every {@code Player} in the group.<br>
+	 * It collects their individual IDs into a list.
+	 * @return a {@code List<Integer>} containing the object IDs of all members.
 	 */
 	public List<Integer> getMembersObjectId()
 	{
@@ -65,7 +70,9 @@ public abstract class AbstractPlayerGroup
 	public abstract void setLeader(Player leader);
 	
 	/**
-	 * @return the leader's object ID
+	 * Retrieves the unique object ID of the group leader.<br>
+	 * Returns {@code 0} if no leader exists.
+	 * @return The {@code int} object ID of the leader, or {@code 0} if null.
 	 */
 	public int getLeaderObjectId()
 	{
@@ -79,9 +86,11 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check if a given player is the leader of this group.
-	 * @param player the player to check
-	 * @return {@code true} if the specified player is the leader of this group, {@code false} otherwise
+	 * Checks if a specific {@code Player} is the leader of this group.<br>
+	 * It returns {@code false} if the {@code player} is {@code null}.<br>
+	 * It also returns {@code false} if the group has no leader.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the {@code player} is the leader, otherwise {@code false}.
 	 */
 	public boolean isLeader(Player player)
 	{
@@ -100,7 +109,9 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return the count of all players in this group
+	 * Gets the total number of members in this group.<br>
+	 * It returns the size of the member list.
+	 * @return The count of players currently in the group.
 	 */
 	public int getMemberCount()
 	{
@@ -113,8 +124,9 @@ public abstract class AbstractPlayerGroup
 	public abstract int getLevel();
 	
 	/**
-	 * Broadcast a packet to every member of this group.
-	 * @param packet the packet to broadcast
+	 * Sends a packet to every member of this group.<br>
+	 * It iterates through all members and calls {@code sendPacket} on each non-null player.
+	 * @param packet The {@code ServerPacket} to be sent to the members.
 	 */
 	public void broadcastPacket(ServerPacket packet)
 	{
@@ -130,8 +142,10 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * Broadcast a system message to this group.
-	 * @param message the system message to broadcast
+	 * Sends a system message to all members of the group.<br>
+	 * This method creates a new {@code SystemMessage} using the provided ID.<br>
+	 * It then uses {@code broadcastPacket} to deliver it to everyone.
+	 * @param message The unique identifier for the system message to be sent.
 	 */
 	public void broadcastMessage(SystemMessageId message)
 	{
@@ -139,14 +153,21 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * Broadcast a text message to this group.
-	 * @param text to broadcast
+	 * Sends a text message to all members of the group.<br>
+	 * This method wraps the {@code text} in a {@code SystemMessage}.
+	 * @param text The content of the message to be sent.
 	 */
 	public void broadcastString(String text)
 	{
 		broadcastPacket(new SystemMessage(text));
 	}
 	
+	/**
+	 * Sends a {@code CreatureSay} packet to all members of the group.<br>
+	 * It skips players who have blocked the {@code broadcaster}.
+	 * @param msg The {@code CreatureSay} packet to send.
+	 * @param broadcaster The {@code Player} who is sending the message.
+	 */
 	public void broadcastCreatureSay(CreatureSay msg, Player broadcaster)
 	{
 		forEachMember(m ->
@@ -161,9 +182,11 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * Check if this group contains a given player.
-	 * @param player the player to check
-	 * @return {@code true} if this group contains the specified player, {@code false} otherwise
+	 * Checks if a specific {@code Player} is part of this group.<br>
+	 * It returns {@code true} if the player is found in the member list.<br>
+	 * It returns {@code false} otherwise.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player is a member, {@code false} otherwise.
 	 */
 	public boolean containsPlayer(Player player)
 	{
@@ -171,7 +194,9 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * @return a random member of this group
+	 * Selects a random member from the current group.<br>
+	 * It picks one {@code Player} from the list of all members.
+	 * @return a random {@code Player} object.
 	 */
 	public Player getRandomPlayer()
 	{
@@ -179,10 +204,12 @@ public abstract class AbstractPlayerGroup
 	}
 	
 	/**
-	 * Iterates over the group and executes procedure on each member
-	 * @param procedure the prodecure to be executed on each member.<br>
-	 *            If executing the procedure on a member returns {@code true}, the loop continues to the next member, otherwise it breaks the loop
-	 * @return {@code true} if the procedure executed correctly, {@code false} if the loop was broken prematurely
+	 * Performs an action on every member of the group.<br>
+	 * It applies the provided {@code procedure} to each {@code Player}.<br>
+	 * The method stops and returns {@code false} if any procedure returns {@code false}.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param procedure A function to apply to each member.
+	 * @return {@code true} if all procedures succeeded, or {@code false} otherwise.
 	 */
 	public boolean forEachMember(Function<Player, Boolean> procedure)
 	{

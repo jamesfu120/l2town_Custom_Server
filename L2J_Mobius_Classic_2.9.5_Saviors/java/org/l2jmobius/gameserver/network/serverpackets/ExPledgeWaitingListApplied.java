@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player has been successfully added to a clan's pledge waiting list.<br>
+ * It informs the user that their application for joining the {@code Clan} is now being processed.
  * @author Sdw
  */
 public class ExPledgeWaitingListApplied extends ServerPacket
@@ -32,6 +34,12 @@ public class ExPledgeWaitingListApplied extends ServerPacket
 	private final PledgeApplicantInfo _pledgePlayerRecruitInfo;
 	private final PledgeRecruitInfo _pledgeRecruitInfo;
 	
+	/**
+	 * This packet is sent when a player applies to join a clan.<br>
+	 * It retrieves the application and clan information from {@code ClanEntryManager}.
+	 * @param clanId The unique identifier of the clan.
+	 * @param playerId The unique identifier of the player.
+	 */
 	public ExPledgeWaitingListApplied(int clanId, int playerId)
 	{
 		_pledgePlayerRecruitInfo = ClanEntryManager.getInstance().getPlayerApplication(clanId, playerId);

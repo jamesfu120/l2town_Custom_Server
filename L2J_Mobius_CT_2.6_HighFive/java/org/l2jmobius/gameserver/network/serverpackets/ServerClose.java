@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to initiate a connection closure.<br>
+ * It informs the {@code GameClient} that the server is closing the session.
  * @author devScarlet, mrTJO
  */
 public class ServerClose extends ServerPacket
 {
 	public static final ServerClose STATIC_PACKET = new ServerClose();
 	
+	/**
+	 * This is a private constructor for the {@code ServerClose} class.<br>
+	 * It prevents other classes from creating new instances of this packet.<br>
+	 * The {@code STATIC_PACKET} instance should be used instead.
+	 */
 	private ServerClose()
 	{
 	}

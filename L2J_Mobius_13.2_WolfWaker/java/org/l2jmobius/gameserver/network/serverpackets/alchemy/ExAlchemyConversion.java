@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the results of an extended alchemy conversion.<br>
+ * It informs the client about the outcome of the transformation process.
  * @author Sdw
  */
 public class ExAlchemyConversion extends ServerPacket
@@ -29,6 +31,12 @@ public class ExAlchemyConversion extends ServerPacket
 	private final int _successCount;
 	private final int _failureCount;
 	
+	/**
+	 * Creates a new {@code ExAlchemyConversion} packet.<br>
+	 * This constructor initializes the counts for successful and failed conversions.
+	 * @param successCount The number of successful conversions.
+	 * @param failureCount The number of failed conversions.
+	 */
 	public ExAlchemyConversion(int successCount, int failureCount)
 	{
 		_successCount = successCount;

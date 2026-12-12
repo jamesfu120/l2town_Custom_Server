@@ -18,52 +18,74 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give Recommendation effect implementation.
+ * This class handles the logic for applying a recommendation effect.<br>
+ * It manages how recommendations are granted to players within the game.
  * @author NosBit
  */
 public class GiveRecommendation extends AbstractEffect
 {
 	private final int _amount;
 	
-	public GiveRecommendation(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code GiveRecommendation} effect.<br>
+	 * This constructor initializes the conditions and statistics for the effect.<br>
+	 * It also extracts the amount from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public GiveRecommendation(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_amount = params.getInt("amount", 0);
 		if (_amount == 0)
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": amount parameter is missing or set to 0. id:" + set.getInt("id", -1));
+			LOGGER.warning(getClass().getSimpleName() + ": amount parameter is missing or set to 0. id:" + params.getInt("id", -1));
 		}
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It grants recommendations to the {@code effected} creature if it is a {@code Player}.<br>
+	 * The amount given is capped at a maximum of 255 total recommendations.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		final Player target = (effected != null) && effected.isPlayer() ? effected.asPlayer() : null;
 		if (target != null)
 		{
 			int recommendationsGiven = _amount;
-			if ((target.getRecomHave() + _amount) >= 255)
+			final Recommendations recommendations = target.getRecommendations();
+			final int recomHave = recommendations.getHave();
+			if ((recomHave + _amount) >= 255)
 			{
-				recommendationsGiven = 255 - target.getRecomHave();
+				recommendationsGiven = 255 - recomHave;
 			}
 			
 			if (recommendationsGiven > 0)
 			{
-				target.setRecomHave(target.getRecomHave() + recommendationsGiven);
+				recommendations.setHave(recomHave + recommendationsGiven);
 				target.sendMessage("You obtained " + recommendationsGiven + " Recommendation(s).");
 				target.updateUserInfo();
 			}

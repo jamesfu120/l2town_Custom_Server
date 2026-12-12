@@ -1,26 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10285_MeetingSirra;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
-import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -32,7 +35,7 @@ import quests.Q10284_AcquisitionOfDivineSword.Q10284_AcquisitionOfDivineSword;
 
 /**
  * Meeting Sirra (10285)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q10285_MeetingSirra extends Quest
 {
@@ -43,9 +46,6 @@ public class Q10285_MeetingSirra extends Quest
 	private static final int KEGOR = 32761;
 	private static final int SIRRA = 32762;
 	private static final int JINIA2 = 32781;
-	
-	// Misc
-	private static final int MIN_LEVEL = 82;
 	
 	// Locations
 	private static final Location EXIT_LOC = new Location(113793, -109342, -845, 0);
@@ -72,14 +72,20 @@ public class Q10285_MeetingSirra extends Quest
 		{
 			case "32020-02.htm":
 			{
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32020-03.htm":
 			{
-				qs.startQuest();
-				qs.setMemoState(1);
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					qs.startQuest();
+					qs.setMemoState(1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "32760-02.html":
@@ -138,9 +144,13 @@ public class Q10285_MeetingSirra extends Quest
 				{
 					qs.unset("ex");
 					qs.setMemoState(2);
-					final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-					world.removeAllowed(player);
-					player.setInstanceId(0);
+					
+					final Instance world = player.getInstanceWorld();
+					if (world != null)
+					{
+						world.finishInstance(0);
+					}
+					
 					htmltext = event;
 				}
 				break;
@@ -199,7 +209,7 @@ public class Q10285_MeetingSirra extends Quest
 			}
 			case "TELEPORT":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (qs.isMemoState(2))
 				{
 					player.teleToLocation(FREYA_LOC, 0);
 				}
@@ -213,7 +223,7 @@ public class Q10285_MeetingSirra extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		QuestState qs = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		switch (qs.getState())
 		{
@@ -229,8 +239,7 @@ public class Q10285_MeetingSirra extends Quest
 			{
 				if (npc.getId() == RAFFORTY)
 				{
-					qs = player.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
-					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "32020-01.htm" : "32020-04.htm";
+					htmltext = canStart(player) ? "32020-01.htm" : "32020-04.htm";
 				}
 				break;
 			}
@@ -244,7 +253,7 @@ public class Q10285_MeetingSirra extends Quest
 						{
 							case 1:
 							{
-								htmltext = (player.getLevel() >= MIN_LEVEL) ? "32020-06.html" : "32020-09.html";
+								htmltext = "32020-06.html";
 								break;
 							}
 							case 2:
@@ -371,5 +380,11 @@ public class Q10285_MeetingSirra extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
+		return (player.getLevel() >= 82) && (previous != null) && previous.isCompleted();
 	}
 }

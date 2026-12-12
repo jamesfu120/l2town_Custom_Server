@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.serverpackets.GetOffVehicle;
 import org.l2jmobius.gameserver.network.serverpackets.StopMoveInVehicle;
 
 /**
+ * Handles the request from a client to exit a vehicle.<br>
+ * This packet is processed by the server to detach the {@code Player} from their current transport.
  * @author Maktakien
  */
 public class RequestGetOffVehicle extends ClientPacket

@@ -25,21 +25,32 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerCloakStatus.
+ * This class checks if a player is currently using a cloak.<br>
+ * It evaluates the {@code Creature} status to determine if the cloak effect is active.
  */
 public class ConditionPlayerCloakStatus extends Condition
 {
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player cloak status.
-	 * @param value the value
+	 * Creates a new instance of {@code ConditionPlayerCloakStatus}.<br>
+	 * This constructor sets the internal state for the cloak status.
+	 * @param value The boolean state to assign to this condition.
 	 */
 	public ConditionPlayerCloakStatus(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the cloak status requirement.<br>
+	 * This method verifies if the {@code effector} is a player and matches the required state.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the check.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

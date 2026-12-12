@@ -1,55 +1,65 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00637_ThroughOnceMore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Through the Gate Once More (637)<br>
- * Original Jython script by BiTi! and DrLecter.
- * @author DS
+ * Through the Gate Once More (637)
+ * @author Mobius
  */
 public class Q00637_ThroughOnceMore extends Quest
 {
 	private static final int FLAURON = 32010;
-	private static final int[] MOBS =
+	
+	// The chance out of 100 of the heart dropping.
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
 	{
-		21565,
-		21566,
-		21567
-	};
+		MOBS.put(21565, 84); // Bone Animator
+		MOBS.put(21566, 92); // Skull Animator
+		MOBS.put(21567, 100); // Bone Slayer
+	}
 	private static final int VISITOR_MARK = 8064;
 	private static final int FADED_MARK = 8065;
 	private static final int NECRO_HEART = 8066;
+	private static final int SCROLL_OF_ESCAPE_PAGAN_TEMPLE = 8273;
 	private static final int MARK = 8067;
 	
-	private static final double DROP_CHANCE = 90;
+	private static final int MIN_LEVEL = 73;
+	private static final int REQUIRED_HEART_COUNT = 10;
 	
 	public Q00637_ThroughOnceMore()
 	{
 		super(637, "Through the Gate Once More");
 		addStartNpc(FLAURON);
 		addTalkId(FLAURON);
-		addKillId(MOBS);
+		addKillId(MOBS.keySet());
 		registerQuestItems(NECRO_HEART);
 	}
 	
@@ -62,98 +72,99 @@ public class Q00637_ThroughOnceMore extends Quest
 			return null;
 		}
 		
-		if ("32010-03.htm".equals(event))
+		switch (event)
 		{
-			qs.startQuest();
-		}
-		else if ("32010-10.htm".equals(event))
-		{
-			qs.exitQuest(true);
-		}
-		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && (qs.getState() == State.STARTED))
-		{
-			final long count = getQuestItemsCount(player, NECRO_HEART);
-			if (count < 10)
+			case "32010-03.htm":
 			{
-				int chance = (int) DROP_CHANCE;
-				int numItems = chance / 100;
-				chance = chance % 100;
-				if (getRandom(100) < chance)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasQuestItems(player, FADED_MARK) || hasQuestItems(player, MARK))
 				{
-					numItems++;
+					return null;
 				}
 				
-				if (numItems > 0)
-				{
-					if ((count + numItems) >= 10)
-					{
-						numItems = 10 - (int) count;
-						qs.setCond(2, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					
-					giveItems(player, NECRO_HEART, numItems);
-				}
+				qs.startQuest();
+				return event;
+			}
+			case "32010-10.htm":
+			{
+				qs.exitQuest(true);
+				return event;
+			}
+			case "32010-06.htm":
+			case "32010-07.htm":
+			case "32010-08.htm":
+			case "32010-09.htm":
+			{
+				return event;
 			}
 		}
+		
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		final byte id = qs.getState();
-		if (id == State.CREATED)
+		if (qs.isCreated())
 		{
-			if (player.getLevel() > 72)
+			if (hasQuestItems(player, MARK))
 			{
-				if (hasQuestItems(player, FADED_MARK))
-				{
-					return "32010-02.htm";
-				}
-				
-				if (hasQuestItems(player, VISITOR_MARK))
-				{
-					qs.exitQuest(true);
-					return "32010-01a.htm";
-				}
-				
-				if (hasQuestItems(player, MARK))
-				{
-					qs.exitQuest(true);
-					return "32010-0.htm";
-				}
+				return "32010-0.htm";
 			}
 			
-			qs.exitQuest(true);
+			if (hasQuestItems(player, FADED_MARK))
+			{
+				return (player.getLevel() >= MIN_LEVEL) ? "32010-02.htm" : "32010-01b.htm";
+			}
+			
+			if (hasQuestItems(player, VISITOR_MARK))
+			{
+				return "32010-01a.htm";
+			}
+			
 			return "32010-01.htm";
 		}
-		else if (id == State.STARTED)
+		
+		if (qs.isStarted())
 		{
-			if ((qs.isCond(2)) && (getQuestItemsCount(player, NECRO_HEART) == 10))
+			if (!qs.isCond(2) || (getQuestItemsCount(player, NECRO_HEART) < REQUIRED_HEART_COUNT))
 			{
-				takeItems(player, NECRO_HEART, 10);
-				takeItems(player, FADED_MARK, 1);
-				giveItems(player, MARK, 1);
-				giveItems(player, 8273, 10);
-				qs.exitQuest(true, true);
-				return "32010-05.htm";
+				return "32010-04.htm";
 			}
 			
-			return "32010-04.htm";
+			takeItems(player, NECRO_HEART, REQUIRED_HEART_COUNT);
+			takeItems(player, FADED_MARK, 1);
+			giveItems(player, MARK, 1);
+			giveItems(player, SCROLL_OF_ESCAPE_PAGAN_TEMPLE, 10);
+			qs.exitQuest(true, true);
+			return "32010-05.htm";
 		}
 		
 		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return;
+		}
+		
+		final long count = getQuestItemsCount(player, NECRO_HEART);
+		if ((count >= REQUIRED_HEART_COUNT) || (getRandom(100) >= MOBS.get(npc.getId())))
+		{
+			return;
+		}
+		
+		giveItems(player, NECRO_HEART, 1);
+		if ((count + 1) < REQUIRED_HEART_COUNT)
+		{
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
+		}
+		
+		qs.setCond(2, true);
 	}
 }

@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet updates the client on a player's movement to a specific location while they are inside an airship.<br>
+ * It ensures that the visual position of the {@code Player} is synchronized correctly during aerial transport.
+ */
 public class ExMoveToLocationInAirShip extends ServerPacket
 {
 	private final int _objectId;
@@ -33,6 +37,12 @@ public class ExMoveToLocationInAirShip extends ServerPacket
 	private final Location _destination;
 	private final int _heading;
 	
+	/**
+	 * Creates a new {@code ExMoveToLocationInAirShip} packet for a specific player.<br>
+	 * This method captures the current position and heading of the player's airship.<br>
+	 * It uses the data from the provided {@code Player} object to populate the packet fields.
+	 * @param player The {@code Player} instance used to gather movement data.
+	 */
 	public ExMoveToLocationInAirShip(Player player)
 	{
 		_objectId = player.getObjectId();

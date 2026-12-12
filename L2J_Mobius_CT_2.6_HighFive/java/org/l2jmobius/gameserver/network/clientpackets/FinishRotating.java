@@ -22,8 +22,13 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.AirShip;
 import org.l2jmobius.gameserver.network.serverpackets.StopRotation;
 
+/**
+ * This packet is sent to the client to signal that a rotation animation has finished.<br>
+ * It informs the client to stop any ongoing rotation logic for the character.
+ */
 public class FinishRotating extends ClientPacket
 {
 	private int _degree;
@@ -51,8 +56,9 @@ public class FinishRotating extends ClientPacket
 		
 		if (player.isInAirShip() && player.getAirShip().isCaptain(player))
 		{
-			player.getAirShip().setHeading(_degree);
-			player.getAirShip().broadcastPacket(new StopRotation(player.getAirShip().getObjectId(), _degree, 0));
+			final AirShip airShip = player.getAirShip();
+			airShip.setHeading(_degree);
+			airShip.broadcastPacket(new StopRotation(airShip.getObjectId(), _degree, 0));
 		}
 		else
 		{

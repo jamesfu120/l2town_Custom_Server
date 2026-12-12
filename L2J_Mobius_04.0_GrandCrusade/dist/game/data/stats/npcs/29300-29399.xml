@@ -6,10 +6,10 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="231808530.029399" hpRegen="7.5" mp="47100.3996003996" mpRegen="2.7" />
 			<attack physical="283321.38673753" magical="145629.72566948" critical="4" attackSpeed="253" range="40" />
-			<defence physical="14719.6808510638" magical="12800.4973749655" />
+			<defence physical="14719.6808510638" magical="12800.4973749655" evasion="28" />
 			<attribute>
-				<attack type="DARK" value="450" />
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
+				<attack type="DARK" value="350" />
+				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
 			</attribute>
 			<speed>
 				<walk ground="63" />
@@ -121,10 +121,10 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="168928" hpRegen="7.5" mp="2355" mpRegen="2.7" />
-			<attack physical="34698.673564342" magical="11614.211485465" critical="4" attackSpeed="253" range="40" />
+			<attack physical="34698.673564342" magical="11614.211485465" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="1872.4946037619" magical="1243.0937820887" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="50" />
@@ -146,10 +146,10 @@
 		<equipment rhand="15302" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="168928" hpRegen="7.5" mp="2355" mpRegen="2.7" />
-			<attack physical="34698.673564342" magical="11614.211485465" critical="4" attackSpeed="253" range="40" />
+			<attack physical="34698.673564342" magical="11614.211485465" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="1872.4946037619" magical="1243.0937820887" />
 			<attribute>
-				<defence fire="150" water="150" wind="150" earth="150" holy="100" dark="200" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="45" />
@@ -174,11 +174,11 @@
 				<walk ground="40" />
 				<run ground="180" />
 			</speed>
-			<attack physical="2247422.68041237" magical="916616.487631411" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
-			<defence physical="89896.9072164948" magical="44948.608092938" />
+			<attack physical="2247422.68041237" magical="916616.487631411" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="89896.9072164948" magical="44948.608092938" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="700" />
-				<defence fire="650" water="650" wind="600" earth="650" holy="650" dark="650" />
+				<attack type="EARTH" value="450" />
+				<defence fire="550" water="550" wind="500" earth="550" holy="550" dark="550" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 		</stats>
@@ -191,7 +191,7 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflect Attack Resistance -->
 			<skill id="16746" level="2" /> <!-- Helios -->
 		</skillList>
-		<ai clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai clanHelpRange="1000" aggroRange="2000" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -207,16 +207,16 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="247524303.233935" hpRegen="1842.10526315789" mp="51696.3036963037" mpRegen="1944.44444444444" />
 			<attribute>
-				<attack type="EARTH" value="700" />
-				<defence fire="650" water="650" wind="600" earth="650" holy="650" dark="650" />
+				<attack type="EARTH" value="450" />
+				<defence fire="550" water="550" wind="500" earth="550" holy="550" dark="550" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
 			</speed>
-			<attack physical="2247422.68041237" magical="916616.487631411" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
-			<defence physical="89896.9072164948" magical="44948.608092938" />
+			<attack physical="2247422.68041237" magical="916616.487631411" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="89896.9072164948" magical="44948.608092938" evasion="28" />
 		</stats>
 		<status canMove="false" />
 		<skillList>
@@ -227,7 +227,7 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflect Attack Resistance -->
 			<skill id="16746" level="2" /> <!-- Helios -->
 		</skillList>
-		<ai clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai clanHelpRange="1000" aggroRange="2000" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -244,16 +244,16 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="247524303.233935" hpRegen="444.7141361" mp="51696.3036963037" mpRegen="3.3" />
 			<attribute>
-				<attack type="EARTH" value="700" />
-				<defence fire="650" water="650" wind="600" earth="650" holy="650" dark="650" />
+				<attack type="EARTH" value="450" />
+				<defence fire="550" water="550" wind="500" earth="550" holy="550" dark="550" />
 			</attribute>
 			<abnormalResist physical="230" magical="230" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
 			</speed>
-			<attack physical="2247422.68041237" magical="916616.487631411" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
-			<defence physical="89896.9072164948" magical="44948.608092938" />
+			<attack physical="2247422.68041237" magical="916616.487631411" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="89896.9072164948" magical="44948.608092938" evasion="28" />
 		</stats>
 		<status canMove="false" />
 		<skillList>
@@ -264,7 +264,7 @@
 			<skill id="14804" level="10" /> <!-- Damage Reflect Attack Resistance -->
 			<skill id="16746" level="2" /> <!-- Helios -->
 		</skillList>
-		<ai clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai clanHelpRange="1000" aggroRange="2000" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -367,11 +367,11 @@
 		<race>ETC</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="600826" hpRegen="10.5" mp="25848" mpRegen="3.6" />
-			<attack physical="2247422.68041237" magical="1047877.97512483" critical="4" attackSpeed="253" range="40" />
-			<defence physical="89896.9072164948" magical="44948.4536082474" />
+			<attack physical="2247422.68041237" magical="1047877.97512483" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="89896.9072164948" magical="44948.4536082474" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="450" />
-				<defence fire="450" water="450" wind="450" earth="400" holy="450" dark="450" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="1" />
@@ -394,11 +394,11 @@
 		<race>ETC</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="168928" hpRegen="10.5" mp="2355" mpRegen="3.6" />
-			<attack physical="2247422.68041237" magical="1047877.97512483" critical="4" attackSpeed="253" range="40" />
-			<defence physical="89896.9072164948" magical="44948.4536082474" />
+			<attack physical="2247422.68041237" magical="1047877.97512483" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="89896.9072164948" magical="44948.4536082474" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="450" />
-				<defence fire="450" water="450" wind="450" earth="400" holy="450" dark="450" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="10" />
@@ -421,11 +421,11 @@
 		<race>ETC</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="168928" hpRegen="10.5" mp="2355" mpRegen="3.6" />
-			<attack physical="2247422.68041237" magical="1047877.97512483" critical="4" attackSpeed="253" range="40" />
-			<defence physical="89896.9072164948" magical="44948.4536082474" />
+			<attack physical="2247422.68041237" magical="1047877.97512483" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="89896.9072164948" magical="44948.4536082474" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="450" />
-				<defence fire="450" water="450" wind="450" earth="400" holy="450" dark="450" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<speed>
 				<walk ground="10" />
@@ -452,11 +452,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2403304.04624277" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="2247422.68041237" magical="1047877.97512483" critical="4" attackSpeed="253" range="900" type="BOW" distance="10" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="2247422.68041237" magical="1047877.97512483" random="20" critical="1" accuracy="9" attackSpeed="253" range="900" type="BOW" distance="10" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="650" />
-				<defence fire="650" water="650" wind="650" earth="600" holy="650" dark="650" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -473,7 +473,7 @@
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 			<skill id="16547" level="10" /> <!-- Danger Zone Attack Resistance -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -488,11 +488,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2403304.04624277" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="2247422.68041237" magical="1047877.97512483" critical="4" attackSpeed="253" range="40" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="2247422.68041237" magical="1047877.97512483" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="650" />
-				<defence fire="650" water="650" wind="650" earth="600" holy="650" dark="650" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -510,7 +510,7 @@
 			<skill id="16547" level="10" /> <!-- Danger Zone Attack Resistance -->
 			<skill id="16635" level="1" /> <!-- Enuma Elish Shot -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -525,11 +525,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3004130.05780347" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="3034021.00066487" magical="1886180.30036932" critical="4" attackSpeed="253" range="40" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="3034021.00066487" magical="1886180.30036932" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="650" />
-				<defence fire="650" water="650" wind="650" earth="600" holy="650" dark="650" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -552,7 +552,7 @@
 			<skill id="16666" level="1" /> <!-- Royal Armor Destruction -->
 			<skill id="16667" level="1" /> <!-- Royal Ride the Lightning -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -568,11 +568,11 @@
 		<equipment rhand="47163" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3004130.05780347" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="3034021.00066487" magical="1886180.30036932" critical="8" attackSpeed="253" range="900" type="BOW" distance="10" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="3034021.00066487" magical="1886180.30036932" random="5" critical="8" accuracy="0" attackSpeed="253" range="900" type="BOW" distance="10" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="650" />
-				<defence fire="650" water="650" wind="650" earth="600" holy="650" dark="650" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -594,7 +594,7 @@
 			<skill id="16660" level="1" /> <!-- Royal Multi Shot -->
 			<skill id="16661" level="1" /> <!-- Royal Stun Shot -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -609,11 +609,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3004130.05780347" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="3034021.00066487" magical="1886180.30036932" critical="4" attackSpeed="253" range="40" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="3034021.00066487" magical="1886180.30036932" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="650" />
-				<defence fire="650" water="650" wind="650" earth="600" holy="650" dark="650" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -637,7 +637,7 @@
 			<skill id="16672" level="1" /> <!-- Royal Super Magic Barrier Weakness -->
 			<skill id="16673" level="1" /> <!-- Royal Super Lightning Field -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -652,11 +652,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="3004130.05780347" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="3034021.00066487" magical="1886180.30036932" critical="4" attackSpeed="253" range="40" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="3034021.00066487" magical="1886180.30036932" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="650" />
-				<defence fire="650" water="650" wind="650" earth="600" holy="650" dark="650" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -678,7 +678,7 @@
 			<skill id="16657" level="1" /> <!-- Royal Aggression Aura -->
 			<skill id="16658" level="1" /> <!-- Royal Chain Strike -->
 		</skillList>
-		<ai clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -693,11 +693,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="60082600" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="3034021.00066487" magical="1886180.30036932" critical="4" attackSpeed="253" range="40" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="3034021.00066487" magical="1886180.30036932" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="600" />
-				<defence fire="600" water="600" wind="550" earth="600" holy="600" dark="600" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -710,7 +710,7 @@
 			<skill id="4416" level="11" /> <!-- Giants -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -725,11 +725,11 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="60082600" hpRegen="7.5" mp="25848.1848184818" mpRegen="2.7" />
-			<attack physical="3034021.00066487" magical="1886180.30036932" critical="4" attackSpeed="253" range="40" />
-			<defence physical="33711.8556701031" magical="16855.8402231976" />
+			<attack physical="3034021.00066487" magical="1886180.30036932" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="33711.8556701031" magical="16855.8402231976" evasion="28" />
 			<attribute>
-				<attack type="EARTH" value="600" />
-				<defence fire="600" water="600" wind="550" earth="600" holy="600" dark="600" />
+				<attack type="EARTH" value="400" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 			<speed>
@@ -742,7 +742,7 @@
 			<skill id="4416" level="11" /> <!-- Giants -->
 			<skill id="5465" level="1" /> <!-- Earth Attack -->
 		</skillList>
-		<ai type="BALANCED" clanHelpRange="1000" aggroRange="1000" isAggressive="true">
+		<ai type="BALANCED" clanHelpRange="1000" aggroRange="450" isAggressive="true">
 			<clanList>
 				<clan>HELIOS</clan>
 			</clanList>
@@ -759,14 +759,14 @@
 			<vitals hp="209461939.101218" hpRegen="10.5" mp="47100.3996003996" mpRegen="3.6" />
 			<attribute>
 				<attack type="WIND" value="450" />
-				<defence fire="450" water="450" wind="450" earth="400" holy="450" dark="450" />
+				<defence fire="550" water="550" wind="550" earth="500" holy="550" dark="550" />
 			</attribute>
 			<speed>
 				<walk ground="100" />
 				<run ground="270" />
 			</speed>
-			<attack physical="2207253.88601036" magical="885090.699493963" critical="4" attackSpeed="253" range="40" />
-			<defence physical="132435.233160622" magical="66217.7201037305" />
+			<attack physical="2207253.88601036" magical="885090.699493963" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="132435.233160622" magical="66217.7201037305" evasion="10" />
 		</stats>
 		<status attackable="false" />
 		<skillList>

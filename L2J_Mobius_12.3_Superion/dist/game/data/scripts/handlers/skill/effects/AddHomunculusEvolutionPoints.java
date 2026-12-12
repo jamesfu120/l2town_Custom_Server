@@ -31,24 +31,45 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPoi
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Item Effect: Increase Homunculus evolution points permanently.
+ * This class handles the permanent increase of Homunculus evolution points.<br>
+ * It is triggered as an item effect to modify a player's progression stats.
  * @author Tanatos
  */
 public class AddHomunculusEvolutionPoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This constructor initializes the effect with specific point values.<br>
+	 * It extracts the evolution amount from the provided {@code StatSet}.<br>
+	 * The default value is set to {@code 0} if no amount is found.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public AddHomunculusEvolutionPoints(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target creature.<br>
+	 * This method checks if the target is a {@code Player}.<br>
+	 * It adds evolution points and sends notification packets.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with this effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

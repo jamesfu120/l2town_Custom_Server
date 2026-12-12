@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.logging.Logger;
@@ -39,7 +40,7 @@ import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.config.FeatureConfig;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.custom.FactionSystemConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -54,6 +55,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * Represents the global game world environment.<br>
+ * It manages the lifecycle and interactions of {@code Creature}, {@code Player}, and other actors.<br>
+ * This class serves as the primary container for spatial data and world-wide state.
+ */
 public class World
 {
 	private static final Logger LOGGER = Logger.getLogger(World.class.getName());
@@ -84,19 +90,13 @@ public class World
 	public static final int WORLD_X_MAX = ((TILE_X_MAX - TILE_ZERO_COORD_X) + 1) * TILE_SIZE;
 	public static final int WORLD_Y_MAX = ((TILE_Y_MAX - TILE_ZERO_COORD_Y) + 1) * TILE_SIZE;
 	
-	/** Z coordinate limits */
-	public static final int WORLD_Z_MIN = -16000;
-	public static final int WORLD_Z_MAX = 16000;
-	public static final int Z_REGION_SIZE = 2000;
-	
 	/** Calculated offset used so top left region is 0,0 */
 	public static final int OFFSET_X = Math.abs(WORLD_X_MIN >> SHIFT_BY);
 	public static final int OFFSET_Y = Math.abs(WORLD_Y_MIN >> SHIFT_BY);
 	
 	/** Number of regions. */
-	private static final int REGIONS_X = (WORLD_X_MAX >> SHIFT_BY) + OFFSET_X;
-	private static final int REGIONS_Y = (WORLD_Y_MAX >> SHIFT_BY) + OFFSET_Y;
-	private static final int REGIONS_Z = (Math.abs(WORLD_Z_MIN) + Math.abs(WORLD_Z_MAX)) / Z_REGION_SIZE;
+	public static final int REGIONS_X = (WORLD_X_MAX >> SHIFT_BY) + OFFSET_X;
+	public static final int REGIONS_Y = (WORLD_Y_MAX >> SHIFT_BY) + OFFSET_Y;
 	
 	/** Map containing all the players in game. */
 	private static final Map<Integer, Player> _allPlayers = new ConcurrentHashMap<>();
@@ -117,57 +117,26 @@ public class World
 	private static final Set<Player> _pkPlayers = ConcurrentHashMap.newKeySet(30);
 	private static final AtomicInteger _lastPkTime = new AtomicInteger((int) System.currentTimeMillis() / 1000);
 	
-	private static final WorldRegion[][][] _worldRegions = new WorldRegion[REGIONS_X + 1][REGIONS_Y + 1][REGIONS_Z];
+	/** Lazily populated region grid, flattened as (x * (REGIONS_Y + 1)) + y. */
+	private static final AtomicReferenceArray<WorldRegion> _worldRegions = new AtomicReferenceArray<>((REGIONS_X + 1) * (REGIONS_Y + 1));
 	
 	private static long _nextPrivateStoreUpdate = 0;
 	
+	/**
+	 * Private constructor for the {@code World} class.<br>
+	 * This prevents direct instantiation of the world instance.
+	 */
 	private World()
 	{
 	}
 	
+	/**
+	 * Initializes the world region grid.<br>
+	 * {@code WorldRegion} instances are not created here.<br>
+	 * They are created on demand, the first time a coordinate resolves to them.
+	 */
 	public static void init()
 	{
-		// Initialize regions.
-		for (int x = 0; x <= REGIONS_X; x++)
-		{
-			for (int y = 0; y <= REGIONS_Y; y++)
-			{
-				for (int z = 0; z < REGIONS_Z; z++)
-				{
-					_worldRegions[x][y][z] = new WorldRegion(x, y, z);
-				}
-			}
-		}
-		
-		// Set surrounding regions.
-		for (int rx = 0; rx <= REGIONS_X; rx++)
-		{
-			for (int ry = 0; ry <= REGIONS_Y; ry++)
-			{
-				for (int rz = 0; rz < REGIONS_Z; rz++)
-				{
-					final List<WorldRegion> surroundingRegions = new ArrayList<>();
-					for (int sx = rx - 1; sx <= (rx + 1); sx++)
-					{
-						for (int sy = ry - 1; sy <= (ry + 1); sy++)
-						{
-							for (int sz = rz - 1; sz <= (rz + 1); sz++)
-							{
-								if (((sx >= 0) && (sx < REGIONS_X) && (sy >= 0) && (sy < REGIONS_Y) && (sz >= 0) && (sz < REGIONS_Z)))
-								{
-									surroundingRegions.add(_worldRegions[sx][sy][sz]);
-								}
-							}
-						}
-					}
-					
-					WorldRegion[] regionArray = new WorldRegion[surroundingRegions.size()];
-					regionArray = surroundingRegions.toArray(regionArray);
-					_worldRegions[rx][ry][rz].setSurroundingRegions(regionArray);
-				}
-			}
-		}
-		
 		// When GUI is enabled World is called early. So we need to skip this log.
 		if (!InterfaceConfig.ENABLE_GUI)
 		{
@@ -176,18 +145,15 @@ public class World
 	}
 	
 	/**
-	 * Adds an object to the world.<br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Withdraw an item from the warehouse, create an item</li>
-	 * <li>Spawn a Creature (PC, NPC, Pet)</li>
-	 * </ul>
-	 * @param object
+	 * Adds a {@code WorldObject} to the world.<br>
+	 * This method registers the object in the global collection.<br>
+	 * If the object is a {@code Player}, it handles faction registration and checks for duplicates.
+	 * @param object The {@code WorldObject} to add to the world.
 	 */
 	public static void addObject(WorldObject object)
 	{
-		_allObjects.putIfAbsent(object.getObjectId(), object);
+		final Integer objectId = object.getObjectId();
+		_allObjects.putIfAbsent(objectId, object);
 		
 		// if (_allObjects.putIfAbsent(object.getObjectId(), object) != null)
 		// {
@@ -202,7 +168,7 @@ public class World
 				return;
 			}
 			
-			final Player existingPlayer = _allPlayers.putIfAbsent(object.getObjectId(), newPlayer);
+			final Player existingPlayer = _allPlayers.putIfAbsent(objectId, newPlayer);
 			if (existingPlayer != null)
 			{
 				Disconnection.of(existingPlayer).storeAndDeleteWith(LeaveWorld.STATIC_PACKET);
@@ -217,19 +183,15 @@ public class World
 	}
 	
 	/**
-	 * Removes an object from the world.<br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Delete item from inventory, transfer Item from inventory to warehouse</li>
-	 * <li>Crystallize item</li>
-	 * <li>Remove NPC/PC/Pet from the world</li>
-	 * </ul>
-	 * @param object the object to remove
+	 * Removes a specific object from the world.<br>
+	 * This method updates internal collections for objects, players, and factions.<br>
+	 * It skips removal if the {@code Player} is currently teleporting.
+	 * @param object The {@code WorldObject} to be removed.
 	 */
 	public static void removeObject(WorldObject object)
 	{
-		_allObjects.remove(object.getObjectId());
+		final Integer objectId = object.getObjectId();
+		_allObjects.remove(objectId);
 		if (object.isPlayer())
 		{
 			final Player player = object.asPlayer();
@@ -238,77 +200,99 @@ public class World
 				return;
 			}
 			
-			_allPlayers.remove(object.getObjectId());
+			_allPlayers.remove(objectId);
 			
 			if (FactionSystemConfig.FACTION_SYSTEM_ENABLED)
 			{
 				if (player.isGood())
 				{
-					_allGoodPlayers.remove(player.getObjectId());
+					_allGoodPlayers.remove(objectId);
 				}
 				else if (player.isEvil())
 				{
-					_allEvilPlayers.remove(player.getObjectId());
+					_allEvilPlayers.remove(objectId);
 				}
 			}
 		}
 	}
 	
 	/**
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Client packets : Action, AttackRequest, RequestJoinParty, RequestJoinPledge...</li>
-	 * </ul>
-	 * @param objectId Identifier of the WorldObject
-	 * @return the WorldObject object that belongs to an ID or null if no object found.
+	 * Retrieves a {@code WorldObject} from the world using its unique ID.<br>
+	 * This method searches the internal object map for the specified identifier.
+	 * @param objectId The unique identification number of the object to find.
+	 * @return The {@code WorldObject} associated with the ID, or {@code null} if not found.
 	 */
 	public static WorldObject findObject(int objectId)
 	{
 		return _allObjects.get(objectId);
 	}
 	
+	/**
+	 * Retrieves all objects currently visible in the world.<br>
+	 * This method returns a collection of {@code WorldObject} instances.
+	 * @return A {@code Collection} containing all visible {@code WorldObject}s.
+	 */
 	public static Collection<WorldObject> getVisibleObjects()
 	{
 		return _allObjects.values();
 	}
 	
 	/**
-	 * Get the count of all visible objects in world.
-	 * @return count off all World objects
+	 * Returns the total number of visible objects.<br>
+	 * This count is based on the current size of the internal object collection.
+	 * @return The total count of visible {@code WorldObject} instances.
 	 */
 	public static int getVisibleObjectsCount()
 	{
 		return _allObjects.size();
 	}
 	
+	/**
+	 * Retrieves all players currently in the world.
+	 * @return a {@code Collection} of {@code Player} objects.
+	 */
 	public static Collection<Player> getPlayers()
 	{
 		return _allPlayers.values();
 	}
 	
+	/**
+	 * Retrieves all players who are classified as good.<br>
+	 * This method returns a collection of {@code Player} objects.
+	 * @return A {@code Collection} containing all good {@code Player} instances.
+	 */
 	public static Collection<Player> getAllGoodPlayers()
 	{
 		return _allGoodPlayers.values();
 	}
 	
+	/**
+	 * Retrieves all players who are currently classified as evil.<br>
+	 * This method returns a collection of {@code Player} objects.
+	 * @return A {@code Collection} containing all evil {@code Player} instances.
+	 */
 	public static Collection<Player> getAllEvilPlayers()
 	{
 		return _allEvilPlayers.values();
 	}
 	
 	/**
-	 * <b>If you have access to player objectId use {@link #getPlayer(int playerObjId)}</b>
-	 * @param name Name of the player to get Instance
-	 * @return the player instance corresponding to the given name.
+	 * Retrieves a {@code Player} object based on their name.<br>
+	 * This method looks up the unique ID associated with the provided {@code name}.<br>
+	 * It then returns the corresponding {@code Player} instance.
+	 * @param name The name of the player to find.
+	 * @return The {@code Player} matching the given name, or {@code null} if not found.
 	 */
 	public static Player getPlayer(String name)
 	{
-		return getPlayer(CharInfoTable.getInstance().getIdByName(name));
+		return getPlayer(PlayerInfoTable.getInstance().getIdByName(name));
 	}
 	
 	/**
-	 * @param objectId of the player to get Instance
-	 * @return the player instance corresponding to the given object ID.
+	 * Retrieves a {@code Player} based on their unique object ID.<br>
+	 * This method looks up the player in the internal collection.
+	 * @param objectId The unique identifier of the player to find.
+	 * @return The {@code Player} associated with the given {@code objectId}, or {@code null} if not found.
 	 */
 	public static Player getPlayer(int objectId)
 	{
@@ -316,14 +300,22 @@ public class World
 	}
 	
 	/**
-	 * @param ownerId ID of the owner
-	 * @return the pet instance from the given ownerId.
+	 * Retrieves the {@code Pet} associated with a specific owner.<br>
+	 * This method looks up the pet using the provided unique identifier.
+	 * @param ownerId The unique ID of the player who owns the pet.
+	 * @return The {@code Pet} object belonging to the owner, or {@code null} if none exists.
 	 */
 	public static Pet getPet(int ownerId)
 	{
 		return _petsInstance.get(ownerId);
 	}
 	
+	/**
+	 * Retrieves a list of players currently in store sell or buy mode.<br>
+	 * This method updates the internal cache based on {@code GeneralConfig.STORE_REVIEW_CACHE_TIME}.<br>
+	 * It filters all active players to find those who have enabled trading modes.
+	 * @return A {@code Collection} of {@code Player} objects currently in store mode.
+	 */
 	public static synchronized Collection<Player> getSellingOrBuyingPlayers()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -344,10 +336,11 @@ public class World
 	}
 	
 	/**
-	 * Add the given pet instance from the given ownerId.
-	 * @param ownerId ID of the owner
-	 * @param pet Pet of the pet
-	 * @return
+	 * Registers a {@code Pet} to a specific owner.<br>
+	 * This method stores the pet in the internal registry using the provided {@code ownerId}.
+	 * @param ownerId The unique identifier of the player who owns the pet.
+	 * @param pet The {@code Pet} object to be added.
+	 * @return The previous {@code Pet} associated with this {@code ownerId}, or {@code null} if there was no mapping.
 	 */
 	public static Pet addPet(int ownerId, Pet pet)
 	{
@@ -355,8 +348,9 @@ public class World
 	}
 	
 	/**
-	 * Remove the given pet instance.
-	 * @param ownerId ID of the owner
+	 * Removes the pet associated with a specific owner.<br>
+	 * This method updates the internal storage by removing the entry for the given ID.
+	 * @param ownerId The unique identifier of the player who owns the pet.
 	 */
 	public static void removePet(int ownerId)
 	{
@@ -364,9 +358,11 @@ public class World
 	}
 	
 	/**
-	 * This operation is quite heave as it iterates all world visible objects.
-	 * @param npcId the id of the NPC to find.
-	 * @return the first NPC found corresponding to the given id.
+	 * Retrieves an {@code Npc} object based on its unique identifier.<br>
+	 * This method searches through all visible objects in the world.<br>
+	 * It returns the matching {@code Npc} if found.
+	 * @param npcId The unique ID of the NPC to find.
+	 * @return The corresponding {@code Npc} object, or {@code null} if no match is found.
 	 */
 	public static Npc getNpc(int npcId)
 	{
@@ -382,20 +378,11 @@ public class World
 	}
 	
 	/**
-	 * Add a WorldObject in the world. <b><u>Concept</u>:</b> WorldObject (including Player) are identified in <b>_visibleObjects</b> of his current WorldRegion and in <b>_knownObjects</b> of other surrounding Creatures<br>
-	 * Player are identified in <b>_allPlayers</b> of World, in <b>_allPlayers</b> of his current WorldRegion and in <b>_knownPlayer</b> of other surrounding Creatures <b><u> Actions</u>:</b>
-	 * <li>Add the WorldObject object in _allPlayers* of World</li>
-	 * <li>Add the WorldObject object in _gmList** of GmListTable</li>
-	 * <li>Add object in _knownObjects and _knownPlayer* of all surrounding WorldRegion Creatures</li>
-	 * <li>If object is a Creature, add all surrounding WorldObject in its _knownObjects and all surrounding Player in its _knownPlayer</li><br>
-	 * <i>* only if object is a Player</i><br>
-	 * <i>** only if object is a GM Player</i> <font color=#FF0000><b><u>Caution</u>: This method DOESN'T ADD the object in _visibleObjects and _allPlayers* of WorldRegion (need synchronisation)</b></font><br>
-	 * <font color=#FF0000><b><u>Caution</u>: This method DOESN'T ADD the object to _allObjects and _allPlayers* of World (need synchronisation)</b></font> <b><u> Example of use</u>:</b>
-	 * <li>Drop an Item</li>
-	 * <li>Spawn a Creature</li>
-	 * <li>Apply Death Penalty of a Player</li><br>
-	 * @param object L2object to add in the world
-	 * @param newRegion WorldRegion in wich the object will be add (not used)
+	 * Adds a {@code WorldObject} to the visible objects of a new region.<br>
+	 * This method updates visibility for players and creatures in the area.<br>
+	 * It ensures that relevant information is sent to nearby entities.
+	 * @param object The {@code WorldObject} to be added.
+	 * @param newRegion The {@code WorldRegion} where the object is being placed.
 	 */
 	public static void addVisibleObject(WorldObject object, WorldRegion newRegion)
 	{
@@ -442,6 +429,12 @@ public class World
 		});
 	}
 	
+	/**
+	 * Registers a {@code Player} into the world's faction tracking system.<br>
+	 * This method checks if the {@code Player} is good or evil.<br>
+	 * It then adds them to the appropriate internal collection based on their status.
+	 * @param player The {@code Player} object to be added to the world factions.
+	 */
 	public static void addFactionPlayerToWorld(Player player)
 	{
 		if (player.isGood())
@@ -455,18 +448,11 @@ public class World
 	}
 	
 	/**
-	 * Remove a WorldObject from the world. <b><u>Concept</u>:</b> WorldObject (including Player) are identified in <b>_visibleObjects</b> of his current WorldRegion and in <b>_knownObjects</b> of other surrounding Creatures<br>
-	 * Player are identified in <b>_allPlayers</b> of World, in <b>_allPlayers</b> of his current WorldRegion and in <b>_knownPlayer</b> of other surrounding Creatures <b><u> Actions</u>:</b>
-	 * <li>Remove the WorldObject object from _allPlayers* of World</li>
-	 * <li>Remove the WorldObject object from _visibleObjects and _allPlayers* of WorldRegion</li>
-	 * <li>Remove the WorldObject object from _gmList** of GmListTable</li>
-	 * <li>Remove object from _knownObjects and _knownPlayer* of all surrounding WorldRegion Creatures</li>
-	 * <li>If object is a Creature, remove all WorldObject from its _knownObjects and all Player from its _knownPlayer</li> <font color=#FF0000><b><u>Caution</u>: This method DOESN'T REMOVE the object from _allObjects of World</b></font> <i>* only if object is a Player</i><br>
-	 * <i>** only if object is a GM Player</i> <b><u> Example of use</u>:</b>
-	 * <li>Pickup an Item</li>
-	 * <li>Decay a Creature</li><br>
-	 * @param object L2object to remove from the world
-	 * @param oldRegion WorldRegion in which the object was before removing
+	 * Removes an object from the visible list of a specific region.<br>
+	 * This method also updates surrounding regions to clear visibility and targets.<br>
+	 * It ensures that players receive packets to remove the hidden objects from their view.
+	 * @param object The {@code WorldObject} to be removed from visibility.
+	 * @param oldRegion The {@code WorldRegion} where the object is currently located.
 	 */
 	public static void removeVisibleObject(WorldObject object, WorldRegion oldRegion)
 	{
@@ -537,6 +523,14 @@ public class World
 		}
 	}
 	
+	/**
+	 * Moves an object to a new region.<br>
+	 * This method updates the visibility of objects between regions.<br>
+	 * It handles AI notifications and target clearing for creatures.<br>
+	 * It also manages network packets for players to hide or show objects.
+	 * @param object The {@code WorldObject} to move.
+	 * @param newRegion The {@code WorldRegion} to move the object into.
+	 */
 	public static void switchRegion(WorldObject object, WorldRegion newRegion)
 	{
 		final WorldRegion oldRegion = object.getWorldRegion();
@@ -669,14 +663,11 @@ public class World
 	}
 	
 	/**
-	 * Collects every visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that share its instance world. The reference object itself is excluded.
-	 * <p>
-	 * If the caller does not need a materialized {@link List}, prefer {@link #forEachVisibleObject(WorldObject, Class, Consumer)} to avoid {@link ArrayList} allocation, resizes and population overhead, or {@link #getFirstVisibleObject(WorldObject, Class)} /
-	 * {@link #forFirstVisibleObject(WorldObject, Class, Consumer)} when a single match is enough.
-	 * @param <T> the {@link WorldObject} subtype to collect
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @return a freshly allocated {@link List} of matches; empty when {@code object} is {@code null} or has no region
+	 * Collects all visible objects of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @return A {@code List} of matching objects; empty if none are found.
 	 */
 	public static <T extends WorldObject> List<T> getVisibleObjects(WorldObject object, Class<T> clazz)
 	{
@@ -716,15 +707,12 @@ public class World
 	}
 	
 	/**
-	 * Collects every visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that share its instance world and lie within {@code range} 3D-distance from it. The reference object itself is excluded.
-	 * <p>
-	 * If the caller does not need a materialized {@link List}, prefer {@link #forEachVisibleObjectInRange(WorldObject, Class, int, Consumer)} to avoid {@link ArrayList} allocation, resizes and population overhead, or {@link #getFirstVisibleObjectInRange(WorldObject, Class, int)} /
-	 * {@link #forFirstVisibleObjectInRange(WorldObject, Class, int, Consumer)} when a single match is enough.
-	 * @param <T> the {@link WorldObject} subtype to collect
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @return a freshly allocated {@link List} of matches; empty when {@code object} is {@code null} or has no region
+	 * Collects all visible objects of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @return A {@code List} of matching objects; empty if none are found.
 	 */
 	public static <T extends WorldObject> List<T> getVisibleObjectsInRange(WorldObject object, Class<T> clazz, int range)
 	{
@@ -764,15 +752,12 @@ public class World
 	}
 	
 	/**
-	 * Collects every visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that share its instance world and satisfy {@code predicate}. The reference object itself is excluded.
-	 * <p>
-	 * If the caller does not need a materialized {@link List}, prefer {@link #forEachVisibleObject(WorldObject, Class, Consumer)} (testing the predicate inline) to avoid {@link ArrayList} allocation, resizes and population overhead, or {@link #getFirstVisibleObject(WorldObject, Class, Predicate)} /
-	 * {@link #forFirstVisibleObject(WorldObject, Class, Predicate, Consumer)} when a single match is enough.
-	 * @param <T> the {@link WorldObject} subtype to collect
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @return a freshly allocated {@link List} of matches; empty when {@code object} is {@code null} or has no region
+	 * Collects all visible objects of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return A {@code List} of matching objects; empty if none are found.
 	 */
 	public static <T extends WorldObject> List<T> getVisibleObjects(WorldObject object, Class<T> clazz, Predicate<T> predicate)
 	{
@@ -816,16 +801,13 @@ public class World
 	}
 	
 	/**
-	 * Collects every visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that share its instance world, lie within {@code range} 3D-distance from it and satisfy {@code predicate}. The reference object itself is excluded.
-	 * <p>
-	 * If the caller does not need a materialized {@link List}, prefer {@link #forEachVisibleObjectInRange(WorldObject, Class, int, Consumer)} (testing the predicate inline) to avoid {@link ArrayList} allocation, resizes and population overhead, or
-	 * {@link #getFirstVisibleObjectInRange(WorldObject, Class, int, Predicate)} / {@link #forFirstVisibleObjectInRange(WorldObject, Class, int, Predicate, Consumer)} when a single match is enough.
-	 * @param <T> the {@link WorldObject} subtype to collect
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @return a freshly allocated {@link List} of matches; empty when {@code object} is {@code null} or has no region
+	 * Collects all visible objects of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return A {@code List} of matching objects; empty if none are found.
 	 */
 	public static <T extends WorldObject> List<T> getVisibleObjectsInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate)
 	{
@@ -869,11 +851,11 @@ public class World
 	}
 	
 	/**
-	 * Applies {@code c} to every visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that share its instance world. The reference object itself is skipped. Returns silently when {@code object} is {@code null} or has no region.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param c action invoked for each matching object
+	 * Performs an action on every visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param c The operation to perform on each matching object.
 	 */
 	public static <T extends WorldObject> void forEachVisibleObject(WorldObject object, Class<T> clazz, Consumer<T> c)
 	{
@@ -910,13 +892,12 @@ public class World
 	}
 	
 	/**
-	 * Applies {@code c} to every visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that share its instance world and lie within {@code range} 3D-distance from it. The reference object itself is skipped. Returns silently when {@code object} is {@code null}
-	 * or has no region.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param c action invoked for each matching object
+	 * Performs an action on every visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param c The operation to perform on each matching object.
 	 */
 	public static <T extends WorldObject> void forEachVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Consumer<T> c)
 	{
@@ -953,13 +934,11 @@ public class World
 	}
 	
 	/**
-	 * Returns the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The reference object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @return the first matching object, or {@code null}
+	 * Finds the first visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @return The first matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getFirstVisibleObject(WorldObject object, Class<T> clazz)
 	{
@@ -998,15 +977,12 @@ public class World
 	}
 	
 	/**
-	 * Returns the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world and lies within {@code range} 3D-distance from it, or {@code null} if none is found (also when {@code object} is {@code null} or has no
-	 * region). The reference object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match within range.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @return the first matching object, or {@code null}
+	 * Finds the first visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @return The first matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getFirstVisibleObjectInRange(WorldObject object, Class<T> clazz, int range)
 	{
@@ -1045,15 +1021,12 @@ public class World
 	}
 	
 	/**
-	 * Returns the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world and satisfies {@code predicate}, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The reference
-	 * object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @return the first matching object, or {@code null}
+	 * Finds the first visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return The first matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getFirstVisibleObject(WorldObject object, Class<T> clazz, Predicate<T> predicate)
 	{
@@ -1096,16 +1069,13 @@ public class World
 	}
 	
 	/**
-	 * Returns the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world, lies within {@code range} 3D-distance from it and satisfies {@code predicate}, or {@code null} if none is found (also when {@code object}
-	 * is {@code null} or has no region). The reference object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match within range.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @return the first matching object, or {@code null}
+	 * Finds the first visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return The first matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getFirstVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate)
 	{
@@ -1148,14 +1118,11 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world, then returns. Does nothing if no match is found, or if {@code object} is {@code null} or has no region. The reference
-	 * object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match. Prefer this over {@link #getFirstVisibleObject(WorldObject, Class)} when the hit can be acted on inline without a {@code null} check.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param action action invoked at most once, on the first matching object
+	 * Performs an action on the first visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forFirstVisibleObject(WorldObject object, Class<T> clazz, Consumer<T> action)
 	{
@@ -1193,15 +1160,12 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world and lies within {@code range} 3D-distance from it, then returns. Does nothing if no match is found, or if {@code object}
-	 * is {@code null} or has no region. The reference object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match within range. Prefer this over {@link #getFirstVisibleObjectInRange(WorldObject, Class, int)} when the hit can be acted on inline without a {@code null} check.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param action action invoked at most once, on the first matching object
+	 * Performs an action on the first visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forFirstVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Consumer<T> action)
 	{
@@ -1239,15 +1203,12 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world and satisfies {@code predicate}, then returns. Does nothing if no match is found, or if {@code object} is {@code null} or
-	 * has no region. The reference object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match. Prefer this over {@link #getFirstVisibleObject(WorldObject, Class, Predicate)} when the hit can be acted on inline without a {@code null} check.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @param action action invoked at most once, on the first matching object
+	 * Performs an action on the first visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forFirstVisibleObject(WorldObject object, Class<T> clazz, Predicate<T> predicate, Consumer<T> action)
 	{
@@ -1289,16 +1250,13 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the first visible {@link WorldObject} of type {@code T} encountered in the reference object's surrounding regions that shares its instance world, lies within {@code range} 3D-distance from it and satisfies {@code predicate}, then returns. Does nothing if no match is
-	 * found, or if {@code object} is {@code null} or has no region. The reference object itself is skipped.
-	 * <p>
-	 * "First" is the first hit in region iteration order, not the closest match within range. Prefer this over {@link #getFirstVisibleObjectInRange(WorldObject, Class, int, Predicate)} when the hit can be acted on inline without a {@code null} check.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @param action action invoked at most once, on the first matching object
+	 * Performs an action on the first visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forFirstVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate, Consumer<T> action)
 	{
@@ -1340,14 +1298,11 @@ public class World
 	}
 	
 	/**
-	 * Returns the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The reference object itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #getFirstVisibleObject(WorldObject, Class)} unless the actual closest match is required - the simple {@code getFirst*} variant can
-	 * short-circuit on the first hit while this method must inspect every candidate.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @return the nearest matching object, or {@code null}
+	 * Finds the closest visible object of the given type to {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @return The nearest matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getNearestVisibleObject(WorldObject object, Class<T> clazz)
 	{
@@ -1393,16 +1348,12 @@ public class World
 	}
 	
 	/**
-	 * Returns the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and lies within {@code range} 3D-distance from it, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The
-	 * reference object itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #getFirstVisibleObjectInRange(WorldObject, Class, int)} unless the actual closest match is required - the simple {@code getFirst*}
-	 * variant can short-circuit on the first hit while this method must inspect every candidate within range.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @return the nearest matching object, or {@code null}
+	 * Finds the closest visible object of the given type to {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @return The nearest matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getNearestVisibleObjectInRange(WorldObject object, Class<T> clazz, int range)
 	{
@@ -1448,16 +1399,12 @@ public class World
 	}
 	
 	/**
-	 * Returns the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and satisfies {@code predicate}, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The reference object
-	 * itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #getFirstVisibleObject(WorldObject, Class, Predicate)} unless the actual closest match is required - the simple {@code getFirst*}
-	 * variant can short-circuit on the first hit while this method must inspect every candidate.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @return the nearest matching object, or {@code null}
+	 * Finds the closest visible object of the given type to {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return The nearest matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getNearestVisibleObject(WorldObject object, Class<T> clazz, Predicate<T> predicate)
 	{
@@ -1507,17 +1454,13 @@ public class World
 	}
 	
 	/**
-	 * Returns the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, lies within {@code range} 3D-distance from it and satisfies {@code predicate}, or {@code null} if none is found (also when {@code object} is {@code
-	 * null} or has no region). The reference object itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #getFirstVisibleObjectInRange(WorldObject, Class, int, Predicate)} unless the actual closest match is required - the simple {@code
-	 * getFirst*} variant can short-circuit on the first hit while this method must inspect every candidate within range.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @return the nearest matching object, or {@code null}
+	 * Finds the closest visible object of the given type to {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return The nearest matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getNearestVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate)
 	{
@@ -1567,15 +1510,11 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, then returns. Does nothing if no match is found, or if {@code object} is {@code null} or has no region. The reference object itself
-	 * is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #forFirstVisibleObject(WorldObject, Class, Consumer)} unless the actual closest match is required - the simple {@code forFirst*}
-	 * variant can short-circuit on the first hit while this method must inspect every candidate.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param action action invoked at most once, on the nearest matching object
+	 * Performs an action on the closest visible object of the given type to {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forNearestVisibleObject(WorldObject object, Class<T> clazz, Consumer<T> action)
 	{
@@ -1624,16 +1563,12 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and lies within {@code range} 3D-distance from it, then returns. Does nothing if no match is found, or if {@code object} is
-	 * {@code null} or has no region. The reference object itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #forFirstVisibleObjectInRange(WorldObject, Class, int, Consumer)} unless the actual closest match is required - the simple {@code
-	 * forFirst*} variant can short-circuit on the first hit while this method must inspect every candidate within range.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param action action invoked at most once, on the nearest matching object
+	 * Performs an action on the closest visible object of the given type to {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forNearestVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Consumer<T> action)
 	{
@@ -1682,16 +1617,12 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and satisfies {@code predicate}, then returns. Does nothing if no match is found, or if {@code object} is {@code null} or has no
-	 * region. The reference object itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #forFirstVisibleObject(WorldObject, Class, Predicate, Consumer)} unless the actual closest match is required - the simple {@code
-	 * forFirst*} variant can short-circuit on the first hit while this method must inspect every candidate.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @param action action invoked at most once, on the nearest matching object
+	 * Performs an action on the closest visible object of the given type to {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forNearestVisibleObject(WorldObject object, Class<T> clazz, Predicate<T> predicate, Consumer<T> action)
 	{
@@ -1744,17 +1675,13 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on the nearest visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, lies within {@code range} 3D-distance from it and satisfies {@code predicate}, then returns. Does nothing if no match is found, or
-	 * if {@code object} is {@code null} or has no region. The reference object itself is skipped.
-	 * <p>
-	 * "Nearest" is computed by 3D distance to {@code object} via a single-pass scan that tracks the best candidate, with no {@link ArrayList} allocation. Prefer {@link #forFirstVisibleObjectInRange(WorldObject, Class, int, Predicate, Consumer)} unless the actual closest match is required - the
-	 * simple {@code forFirst*} variant can short-circuit on the first hit while this method must inspect every candidate within range.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @param action action invoked at most once, on the nearest matching object
+	 * Performs an action on the closest visible object of the given type to {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forNearestVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate, Consumer<T> action)
 	{
@@ -1807,14 +1734,11 @@ public class World
 	}
 	
 	/**
-	 * Returns a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The reference object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #getFirstVisibleObject(WorldObject, Class)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform randomness over all matching
-	 * candidates is required.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @return a uniformly-random matching object, or {@code null}
+	 * Selects a random visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @return A randomly selected matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getRandomVisibleObject(WorldObject object, Class<T> clazz)
 	{
@@ -1859,16 +1783,12 @@ public class World
 	}
 	
 	/**
-	 * Returns a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and lies within {@code range} 3D-distance from it, or {@code null} if none is found (also when {@code object} is {@code null} or has no
-	 * region). The reference object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #getFirstVisibleObjectInRange(WorldObject, Class, int)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform randomness over all
-	 * matching candidates within range is required.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @return a uniformly-random matching object, or {@code null}
+	 * Selects a random visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @return A randomly selected matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getRandomVisibleObjectInRange(WorldObject object, Class<T> clazz, int range)
 	{
@@ -1913,16 +1833,12 @@ public class World
 	}
 	
 	/**
-	 * Returns a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and satisfies {@code predicate}, or {@code null} if none is found (also when {@code object} is {@code null} or has no region). The reference
-	 * object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #getFirstVisibleObject(WorldObject, Class, Predicate)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform randomness over all
-	 * matching candidates is required.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @return a uniformly-random matching object, or {@code null}
+	 * Selects a random visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return A randomly selected matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getRandomVisibleObject(WorldObject object, Class<T> clazz, Predicate<T> predicate)
 	{
@@ -1977,17 +1893,13 @@ public class World
 	}
 	
 	/**
-	 * Returns a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, lies within {@code range} 3D-distance from it and satisfies {@code predicate}, or {@code null} if none is found (also when {@code object} is
-	 * {@code null} or has no region). The reference object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #getFirstVisibleObjectInRange(WorldObject, Class, int, Predicate)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform
-	 * randomness over all matching candidates within range is required.
-	 * @param <T> the {@link WorldObject} subtype to return
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @return a uniformly-random matching object, or {@code null}
+	 * Selects a random visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @return A randomly selected matching object, or {@code null} if none are found.
 	 */
 	public static <T extends WorldObject> T getRandomVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate)
 	{
@@ -2042,15 +1954,11 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world. Does nothing if no match is found, or if {@code object} is {@code null} or has no region. The reference object itself is
-	 * skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #forFirstVisibleObject(WorldObject, Class, Consumer)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform randomness is
-	 * required.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param action action invoked at most once, on the randomly-selected matching object
+	 * Performs an action on a random visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forRandomVisibleObject(WorldObject object, Class<T> clazz, Consumer<T> action)
 	{
@@ -2106,16 +2014,12 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and lies within {@code range} 3D-distance from it. Does nothing if no match is found, or if {@code object} is {@code null} or
-	 * has no region. The reference object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #forFirstVisibleObjectInRange(WorldObject, Class, int, Consumer)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform
-	 * randomness over all matching candidates within range is required.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param action action invoked at most once, on the randomly-selected matching object
+	 * Performs an action on a random visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forRandomVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Consumer<T> action)
 	{
@@ -2171,16 +2075,12 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world and satisfies {@code predicate}. Does nothing if no match is found, or if {@code object} is {@code null} or has no region.
-	 * The reference object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #forFirstVisibleObject(WorldObject, Class, Predicate, Consumer)} when first-in-iteration-order is acceptable; this method's full scan is only needed when uniform randomness
-	 * is required.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz}
-	 * @param action action invoked at most once, on the randomly-selected matching object
+	 * Performs an action on a random visible object of the given type around {@code object}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forRandomVisibleObject(WorldObject object, Class<T> clazz, Predicate<T> predicate, Consumer<T> action)
 	{
@@ -2239,18 +2139,13 @@ public class World
 	}
 	
 	/**
-	 * Invokes {@code action} on a uniformly-random visible {@link WorldObject} of type {@code T} in the reference object's surrounding regions that shares its instance world, lies within {@code range} 3D-distance from it and satisfies {@code predicate}. Does nothing if no match is found, or if
-	 * {@code
-	 * object} is {@code null} or has no region. The reference object itself is skipped.
-	 * <p>
-	 * Uses single-pass reservoir sampling (Algorithm R with k=1) - no {@link ArrayList} allocation, O(1) memory. Prefer {@link #forFirstVisibleObjectInRange(WorldObject, Class, int, Predicate, Consumer)} when first-in-iteration-order is acceptable; this method's full scan is only needed when
-	 * uniform randomness over all matching candidates within range is required.
-	 * @param <T> the {@link WorldObject} subtype to consume
-	 * @param object the reference object whose surrounding regions are scanned
-	 * @param clazz the type filter
-	 * @param range the maximum inclusive 3D distance from {@code object}
-	 * @param predicate additional filter applied to each candidate already matching {@code clazz} and within range
-	 * @param action action invoked at most once, on the randomly-selected matching object
+	 * Performs an action on a random visible object of the given type around {@code object} within {@code range}.
+	 * @param <T> The type of {@code WorldObject} to search for.
+	 * @param object The reference {@code WorldObject} that defines the search origin.
+	 * @param clazz The class of {@code WorldObject} to match.
+	 * @param range The maximum distance from {@code object}.
+	 * @param predicate The condition each candidate must satisfy.
+	 * @param action The operation to perform on the matching object.
 	 */
 	public static <T extends WorldObject> void forRandomVisibleObjectInRange(WorldObject object, Class<T> clazz, int range, Predicate<T> predicate, Consumer<T> action)
 	{
@@ -2309,10 +2204,9 @@ public class World
 	}
 	
 	/**
-	 * Sends a packet to every other player visible from the given object's surrounding regions, sharing the same instance world.<br>
-	 * The source object itself is excluded from the broadcast.
-	 * @param object the reference WorldObject whose surrounding regions define the broadcast area
-	 * @param packet the ServerPacket to send to each nearby player
+	 * Sends a packet to all players who can see {@code object}.
+	 * @param object The {@code WorldObject} used to determine the broadcast area.
+	 * @param packet The {@code ServerPacket} to be sent to the players.
 	 */
 	public static void broadcastToVisiblePlayers(WorldObject object, ServerPacket packet)
 	{
@@ -2347,18 +2241,23 @@ public class World
 						continue;
 					}
 					
-					nearby.asPlayer().sendPacket(packet);
+					final Player nearbyPlayer = nearby.asPlayer();
+					if (!object.isVisibleFor(nearbyPlayer))
+					{
+						continue;
+					}
+					
+					nearbyPlayer.sendPacket(packet);
 				}
 			}
 		}
 	}
 	
 	/**
-	 * Sends a packet to every other player visible from the given object's surrounding regions, sharing the same instance world and within the specified range.<br>
-	 * The source object itself is excluded from the broadcast.
-	 * @param object the reference WorldObject whose surrounding regions define the broadcast area
-	 * @param packet the ServerPacket to send to each nearby player
-	 * @param range the maximum 3D distance from the object at which a player will receive the packet
+	 * Sends a packet to all players who can see {@code object} within {@code range}.
+	 * @param object The source {@code WorldObject} used to determine the broadcast location.
+	 * @param packet The {@code ServerPacket} to be sent to the players.
+	 * @param range The maximum distance for the broadcast.
 	 */
 	public static void broadcastToVisiblePlayersInRange(WorldObject object, ServerPacket packet, int range)
 	{
@@ -2393,16 +2292,22 @@ public class World
 						continue;
 					}
 					
-					nearby.asPlayer().sendPacket(packet);
+					final Player nearbyPlayer = nearby.asPlayer();
+					if (!object.isVisibleFor(nearbyPlayer))
+					{
+						continue;
+					}
+					
+					nearbyPlayer.sendPacket(packet);
 				}
 			}
 		}
 	}
 	
 	/**
-	 * Sends a packet to the given object (if it is a player) and to every other player visible from its surrounding regions, sharing the same instance world.
-	 * @param object the reference WorldObject whose surrounding regions define the broadcast area
-	 * @param packet the ServerPacket to send to the object and each nearby player
+	 * Sends a packet to {@code object} and all players who can see it.
+	 * @param object The {@code WorldObject} associated with the action.
+	 * @param packet The {@code ServerPacket} to be broadcasted.
 	 */
 	public static void broadcastToSelfAndVisiblePlayers(WorldObject object, ServerPacket packet)
 	{
@@ -2437,17 +2342,23 @@ public class World
 						continue;
 					}
 					
-					nearby.asPlayer().sendPacket(packet);
+					final Player nearbyPlayer = nearby.asPlayer();
+					if ((nearby != object) && !object.isVisibleFor(nearbyPlayer))
+					{
+						continue;
+					}
+					
+					nearbyPlayer.sendPacket(packet);
 				}
 			}
 		}
 	}
 	
 	/**
-	 * Sends a packet to the given object (if it is a player) and to every other player visible from its surrounding regions, sharing the same instance world and within the specified range.
-	 * @param object the reference WorldObject whose surrounding regions define the broadcast area
-	 * @param packet the ServerPacket to send to the object and each nearby player
-	 * @param range the maximum 3D distance from the object at which a player will receive the packet
+	 * Sends a packet to {@code object} and all players who can see it within {@code range}.
+	 * @param object The {@code WorldObject} used as the center point for the broadcast.
+	 * @param packet The {@code ServerPacket} to be sent to the players.
+	 * @param range The maximum distance to check for visible players.
 	 */
 	public static void broadcastToSelfAndVisiblePlayersInRange(WorldObject object, ServerPacket packet, int range)
 	{
@@ -2482,15 +2393,23 @@ public class World
 						continue;
 					}
 					
-					nearby.asPlayer().sendPacket(packet);
+					final Player nearbyPlayer = nearby.asPlayer();
+					if ((nearby != object) && !object.isVisibleFor(nearbyPlayer))
+					{
+						continue;
+					}
+					
+					nearbyPlayer.sendPacket(packet);
 				}
 			}
 		}
 	}
 	
 	/**
-	 * Sends a packet to every online player currently registered in the world, regardless of instance or location.
-	 * @param packet the ServerPacket to send to all online players
+	 * Sends a {@code ServerPacket} to every online player.<br>
+	 * This method ensures that all active players receive the specified packet.<br>
+	 * It iterates through the internal collection of all players.
+	 * @param packet The {@code ServerPacket} to be sent to all online players.
 	 */
 	public static void broadcastToAllOnlinePlayers(ServerPacket packet)
 	{
@@ -2506,8 +2425,9 @@ public class World
 	}
 	
 	/**
-	 * Broadcasts a non-critical announcement chat message to every online player.
-	 * @param text the text to be sent as a regular announcement
+	 * Sends a message to every player currently online.<br>
+	 * This method handles the distribution of text across all active connections.
+	 * @param text The content of the message to be sent.
 	 */
 	public static void broadcastToAllOnlinePlayers(String text)
 	{
@@ -2515,9 +2435,10 @@ public class World
 	}
 	
 	/**
-	 * Broadcasts an announcement chat message to every online player, optionally as a critical announcement.
-	 * @param text the text to be sent as an announcement
-	 * @param isCritical {@code true} to send as a CRITICAL_ANNOUNCE chat type, {@code false} to send as a regular ANNOUNCEMENT
+	 * Sends a message to every player currently online.<br>
+	 * The message appears as an announcement or a critical alert.
+	 * @param text The content of the message to be sent.
+	 * @param isCritical Set to {@code true} for a critical announcement, or {@code false} for a standard one.
 	 */
 	public static void broadcastToAllOnlinePlayers(String text, boolean isCritical)
 	{
@@ -2525,8 +2446,10 @@ public class World
 	}
 	
 	/**
-	 * Broadcasts an on-screen message to every online player for a default duration of 10 seconds.
-	 * @param text the text to display on each player's screen
+	 * Sends a message to every online player currently on the screen.<br>
+	 * The message is displayed as an {@code ExShowScreenMessage}.<br>
+	 * It remains visible for 10000 milliseconds.
+	 * @param text The content of the message to display.
 	 */
 	public static void broadcastToAllOnlinePlayersOnScreen(String text)
 	{
@@ -2534,71 +2457,83 @@ public class World
 	}
 	
 	/**
-	 * Calculate the current WorldRegions of the object according to its position (x,y). <b><u>Example of use</u>:</b>
-	 * <li>Set position of a new WorldObject (drop, spawn...)</li>
-	 * <li>Update position of a WorldObject after a movement</li><br>
-	 * @param object the object
-	 * @return
+	 * Retrieves the world's region grid.<br>
+	 * The returned {@code AtomicReferenceArray} stores all {@code WorldRegion} instances using the world's flattened region index.<br>
+	 * Regions are created lazily and may contain {@code null} entries until first accessed.
+	 * @return The {@code AtomicReferenceArray} containing all world regions.
 	 */
-	public static WorldRegion getRegion(WorldObject object)
-	{
-		try
-		{
-			final int z = object.getZ();
-			final int regionZ = calculateRegionZ(z);
-			return _worldRegions[(object.getX() >> SHIFT_BY) + OFFSET_X][(object.getY() >> SHIFT_BY) + OFFSET_Y][regionZ];
-		}
-		catch (ArrayIndexOutOfBoundsException e) // Precaution. Moved at invalid region?
-		{
-			disposeOutOfBoundsObject(object);
-			return null;
-		}
-	}
-	
-	public static WorldRegion getRegion(int x, int y, int z)
-	{
-		try
-		{
-			final int regionZ = calculateRegionZ(z);
-			return _worldRegions[(x >> SHIFT_BY) + OFFSET_X][(y >> SHIFT_BY) + OFFSET_Y][regionZ];
-		}
-		catch (ArrayIndexOutOfBoundsException e)
-		{
-			LOGGER.warning(World.class.getSimpleName() + ": Incorrect world region X: " + ((x >> SHIFT_BY) + OFFSET_X) + " Y: " + ((y >> SHIFT_BY) + OFFSET_Y) + " Z: " + calculateRegionZ(z));
-			return null;
-		}
-	}
-	
-	/**
-	 * Calculate the region Z index based on Z coordinate
-	 * @param z The Z coordinate
-	 * @return The region Z index (0-3)
-	 */
-	private static int calculateRegionZ(int z)
-	{
-		// Handle values outside the normal range.
-		if (z < WORLD_Z_MIN)
-		{
-			return 0; // Bottom region.
-		}
-		if (z > WORLD_Z_MAX)
-		{
-			return REGIONS_Z - 1; // Top region.
-		}
-		
-		// Calculate the region Z index (0-based).
-		return (z - WORLD_Z_MIN) / Z_REGION_SIZE;
-	}
-	
-	/**
-	 * Returns the whole 3d array containing the world regions used by ZoneData.java to setup zones inside the world regions
-	 * @return
-	 */
-	public static WorldRegion[][][] getWorldRegions()
+	public static AtomicReferenceArray<WorldRegion> getWorldRegions()
 	{
 		return _worldRegions;
 	}
 	
+	/**
+	 * Finds the {@code WorldRegion} associated with a specific {@code WorldObject}.<br>
+	 * It calculates the coordinates based on the object's position.<br>
+	 * If the object is outside of valid bounds, it is disposed and returns {@code null}.
+	 * @param object The {@code WorldObject} to check.
+	 * @return The corresponding {@code WorldRegion}, or {@code null} if not found.
+	 */
+	public static WorldRegion getRegion(WorldObject object)
+	{
+		final int regionX = (object.getX() >> SHIFT_BY) + OFFSET_X;
+		final int regionY = (object.getY() >> SHIFT_BY) + OFFSET_Y;
+		if ((regionX < 0) || (regionX > REGIONS_X) || (regionY < 0) || (regionY > REGIONS_Y)) // Precaution. Moved at invalid region?
+		{
+			disposeOutOfBoundsObject(object);
+			return null;
+		}
+		
+		final int index = (regionX * (REGIONS_Y + 1)) + regionY;
+		WorldRegion region = _worldRegions.get(index);
+		if (region == null)
+		{
+			final WorldRegion newRegion = new WorldRegion(regionX, regionY);
+			final WorldRegion existingRegion = _worldRegions.compareAndExchange(index, null, newRegion);
+			region = existingRegion == null ? newRegion : existingRegion;
+		}
+		
+		region.getSurroundingRegions(); // Link the surrounding regions once, so callers always receive a fully linked region.
+		return region;
+	}
+	
+	/**
+	 * Retrieves the {@code WorldRegion} at the specified coordinates.<br>
+	 * This method calculates the region based on the provided {@code x} and {@code y} values.<br>
+	 * It returns {@code null} if the coordinates are outside the valid world boundaries.
+	 * @param x The horizontal coordinate.
+	 * @param y The vertical coordinate.
+	 * @return The {@code WorldRegion} at the location, or {@code null} if not found.
+	 */
+	public static WorldRegion getRegion(int x, int y)
+	{
+		final int regionX = (x >> SHIFT_BY) + OFFSET_X;
+		final int regionY = (y >> SHIFT_BY) + OFFSET_Y;
+		if ((regionX < 0) || (regionX > REGIONS_X) || (regionY < 0) || (regionY > REGIONS_Y))
+		{
+			LOGGER.warning(World.class.getSimpleName() + ": Incorrect world region X: " + regionX + " Y: " + regionY);
+			return null;
+		}
+		
+		final int index = (regionX * (REGIONS_Y + 1)) + regionY;
+		WorldRegion region = _worldRegions.get(index);
+		if (region == null)
+		{
+			final WorldRegion newRegion = new WorldRegion(regionX, regionY);
+			final WorldRegion existingRegion = _worldRegions.compareAndExchange(index, null, newRegion);
+			region = existingRegion == null ? newRegion : existingRegion;
+		}
+		
+		region.getSurroundingRegions(); // Link the surrounding regions once, so callers always receive a fully linked region.
+		return region;
+	}
+	
+	/**
+	 * Removes an object that has moved outside of the valid game boundaries.<br>
+	 * This method handles specific cleanup for players, summons, and NPCs.<br>
+	 * It ensures the object is removed from the world tracking system.
+	 * @param object The {@code WorldObject} to be disposed.
+	 */
 	public static synchronized void disposeOutOfBoundsObject(WorldObject object)
 	{
 		if (object.isPlayer())
@@ -2630,43 +2565,72 @@ public class World
 				object.asCreature().deleteMe();
 			}
 			
-			if (object.getWorldRegion() != null)
+			final WorldRegion worldRegion = object.getWorldRegion();
+			if (worldRegion != null)
 			{
-				object.getWorldRegion().removeVisibleObject(object);
+				worldRegion.removeVisibleObject(object);
 			}
 		}
 	}
 	
+	/**
+	 * Increments the party counter.
+	 */
 	public static void incrementParty()
 	{
 		_partyNumber.incrementAndGet();
 	}
 	
+	/**
+	 * Decrements the party counter.
+	 */
 	public static void decrementParty()
 	{
 		_partyNumber.decrementAndGet();
 	}
 	
+	/**
+	 * Increments the party member counter.
+	 */
 	public static void incrementPartyMember()
 	{
 		_memberInPartyNumber.incrementAndGet();
 	}
 	
+	/**
+	 * Decrements the party member counter.
+	 */
 	public static void decrementPartyMember()
 	{
 		_memberInPartyNumber.decrementAndGet();
 	}
 	
+	/**
+	 * Retrieves the current number of parties.<br>
+	 * This method returns the value stored in the {@code _partyNumber} atomic integer.
+	 * @return The total count of parties as an {@code int}.
+	 */
 	public static int getPartyCount()
 	{
 		return _partyNumber.get();
 	}
 	
+	/**
+	 * Retrieves the current number of members in a party.<br>
+	 * This method returns the value stored in the {@code _memberInPartyNumber} counter.
+	 * @return The total count of party members as an {@code int}.
+	 */
 	public static int getPartyMemberCount()
 	{
 		return _memberInPartyNumber.get();
 	}
 	
+	/**
+	 * Adds a {@code Player} to the list of top players.<br>
+	 * This method manages the size of the player list by removing the player with the fewest kills if the limit is exceeded.<br>
+	 * It updates the last update time to the current system time in seconds.
+	 * @param player The {@code Player} to be added to the collection.
+	 */
 	public static synchronized void addPkPlayer(Player player)
 	{
 		if (_pkPlayers.size() > 29)
@@ -2675,10 +2639,11 @@ public class World
 			int lowestPkCount = Integer.MAX_VALUE;
 			for (Player pk : _pkPlayers)
 			{
-				if (pk.getPkKills() < lowestPkCount)
+				final int pkKills = pk.getPkKills();
+				if (pkKills < lowestPkCount)
 				{
 					lowestPk = pk;
-					lowestPkCount = pk.getPkKills();
+					lowestPkCount = pkKills;
 				}
 			}
 			
@@ -2696,12 +2661,22 @@ public class World
 		_lastPkTime.set((int) System.currentTimeMillis() / 1000);
 	}
 	
+	/**
+	 * Removes a specific {@code Player} from the PK players list.<br>
+	 * This method also updates the last PK time to the current timestamp.
+	 * @param player The {@code Player} object to remove.
+	 */
 	public static void removePkPlayer(Player player)
 	{
 		_pkPlayers.remove(player);
 		_lastPkTime.set((int) System.currentTimeMillis() / 1000);
 	}
 	
+	/**
+	 * Retrieves the set of players who are currently on the PK penalty list.<br>
+	 * This method returns an empty {@code Set} if the PK penalty feature is disabled.
+	 * @return a {@code Set} of {@code Player} objects on the penalty list.
+	 */
 	public static Set<Player> getPkPlayers()
 	{
 		if (!FeatureConfig.PK_PENALTY_LIST)
@@ -2712,13 +2687,20 @@ public class World
 		return _pkPlayers;
 	}
 	
+	/**
+	 * Retrieves the timestamp of the last Player Kill (PK).<br>
+	 * This value is stored in an {@code AtomicInteger}.
+	 * @return The time of the last PK event as an {@code int}.
+	 */
 	public static int getLastPkTime()
 	{
 		return _lastPkTime.get();
 	}
 	
 	/**
-	 * @return the current instance of World
+	 * Retrieves the singleton instance of the {@code World} class.<br>
+	 * This method provides global access to the game world data.
+	 * @return The single {@code World} instance.
 	 */
 	public static World getInstance()
 	{

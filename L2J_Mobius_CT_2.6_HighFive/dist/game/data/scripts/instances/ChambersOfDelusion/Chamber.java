@@ -17,18 +17,15 @@
 package instances.ChambersOfDelusion;
 
 import java.util.Calendar;
-import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
-import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -40,9 +37,11 @@ import org.l2jmobius.gameserver.network.serverpackets.Earthquake;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Chambers of Delusion superclass.
+ * Serves as the base class for all chambers within the Chambers of Delusion instance.<br>
+ * It provides core functionality inherited from {@code InstanceScript} to manage chamber-specific logic.
  * @author GKR
  */
 public abstract class Chamber extends InstanceScript
@@ -80,8 +79,19 @@ public abstract class Chamber extends InstanceScript
 	// Misc
 	private static final String RETURN = Chamber.class.getSimpleName() + "_return";
 	
+	/**
+	 * Initializes a new {@code Chamber} instance with specific IDs.<br>
+	 * This constructor sets up the required NPCs and their associated interaction IDs.
+	 * @param instanceId The unique identifier for this instance.
+	 * @param entranceGKId The ID of the gatekeeper at the entrance.
+	 * @param roomGKFirstId The starting ID of the room gatekeepers.
+	 * @param roomGKLastId The ending ID of the room gatekeepers.
+	 * @param aenkinelId The ID of the Aenkinel NPC.
+	 * @param boxId The ID of the box object.
+	 */
 	protected Chamber(int instanceId, int entranceGKId, int roomGKFirstId, int roomGKLastId, int aenkinelId, int boxId)
 	{
+		super(instanceId);
 		INSTANCEID = instanceId;
 		ENTRANCE_GATEKEEPER = entranceGKId;
 		ROOM_GATEKEEPER_FIRST = roomGKFirstId;
@@ -103,17 +113,36 @@ public abstract class Chamber extends InstanceScript
 		addEventReceivedId(BOX);
 	}
 	
+	/**
+	 * Checks if the current instance is a big chamber.<br>
+	 * It returns {@code true} if the {@code INSTANCEID} is either {@code 131} or {@code 132}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the instance is a big chamber, {@code false} otherwise.
+	 */
 	private boolean isBigChamber()
 	{
 		return ((INSTANCEID == 131) || (INSTANCEID == 132));
 	}
 	
-	private boolean isBossRoom(InstanceWorld world)
+	/**
+	 * Checks if the current room is the boss room.<br>
+	 * It compares the current room index to the last available point.
+	 * @param world The {@code Instance} to check.
+	 * @return {@code true} if it is the boss room, {@code false} otherwise.
+	 */
+	private boolean isBossRoom(Instance world)
 	{
 		return (world.getParameters().getInt("currentRoom", 0) == (ROOM_ENTER_POINTS.length - 1));
 	}
 	
-	@Override
+	/**
+	 * Verifies if the {@code Player} meets all requirements to enter the instance.<br>
+	 * Checks if the player is in a party and is the leader.<br>
+	 * Validates that all members are at least level 80.<br>
+	 * Ensures all members are within range and not on cooldown.
+	 * @param player The {@code Player} attempting to enter.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	protected boolean checkConditions(Player player)
 	{
 		final Party party = player.getParty();
@@ -149,7 +178,7 @@ public abstract class Chamber extends InstanceScript
 			
 			if (isBigChamber())
 			{
-				final long reentertime = InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), INSTANCEID);
+				final long reentertime = InstanceManager.getInstance().getInstanceTime(partyMember, INSTANCEID);
 				if (System.currentTimeMillis() < reentertime)
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
@@ -163,7 +192,13 @@ public abstract class Chamber extends InstanceScript
 		return true;
 	}
 	
-	private void markRestriction(InstanceWorld world)
+	/**
+	 * Restricts the instance from being re-entered by players.<br>
+	 * This method calculates the next available entry time based on a reset schedule.<br>
+	 * It sends a system message to all online players in the world and updates their instance timers.
+	 * @param world The {@code Instance} object to apply restrictions to.
+	 */
+	private void markRestriction(Instance world)
 	{
 		if (world != null)
 		{
@@ -176,26 +211,21 @@ public abstract class Chamber extends InstanceScript
 				reenter.add(Calendar.DAY_OF_WEEK, 1);
 			}
 			
-			final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_POSSIBLE_ENTRY_TIME_BY_USING_THE_COMMAND_INSTANCEZONE);
-			sm.addString(InstanceManager.getInstance().getInstanceIdName(world.getTemplateId()));
-			
-			// set instance reenter time for all allowed players
-			for (Player player : world.getAllowed())
-			{
-				if ((player != null) && player.isOnline())
-				{
-					InstanceManager.getInstance().setInstanceTime(player.getObjectId(), world.getTemplateId(), reenter.getTimeInMillis());
-					player.sendPacket(sm);
-				}
-			}
+			// Set instance reenter time for all allowed players.
+			world.setReenterTime(reenter.getTimeInMillis());
 		}
 	}
 	
-	protected void changeRoom(InstanceWorld world)
+	/**
+	 * Teleports all party members to a new room within the instance.<br>
+	 * This method handles logic for choosing the next room based on chamber type and time limits.<br>
+	 * It also updates the current room parameter and schedules future changes if applicable.
+	 * @param world The {@code Instance} where the change occurs.
+	 */
+	protected void changeRoom(Instance world)
 	{
 		final Party party = world.getParameters().getObject("PartyInside", Party.class);
-		final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-		if ((party == null) || (instance == null))
+		if (party == null)
 		{
 			return;
 		}
@@ -208,7 +238,7 @@ public abstract class Chamber extends InstanceScript
 		
 		int newRoom = world.getParameters().getInt("currentRoom", 0);
 		// Teleport to raid room 10 min or lesser before instance end time for Tower and Square Chambers
-		if (isBigChamber() && ((instance.getInstanceEndTime() - System.currentTimeMillis()) < 600000))
+		if (isBigChamber() && ((world.getEndTime() - System.currentTimeMillis()) < 600000))
 		{
 			newRoom = ROOM_ENTER_POINTS.length - 1;
 		}
@@ -219,7 +249,8 @@ public abstract class Chamber extends InstanceScript
 		}
 		else
 		{
-			while (newRoom == world.getParameters().getInt("currentRoom", 0)) // otherwise teleport to another room, except current
+			final int currentRoom = world.getParameters().getInt("currentRoom", 0);
+			while (newRoom == currentRoom) // Otherwise teleport to another room, except current.
 			{
 				newRoom = getRandom(ROOM_ENTER_POINTS.length);
 			}
@@ -227,10 +258,11 @@ public abstract class Chamber extends InstanceScript
 		
 		for (Player partyMember : party.getMembers())
 		{
-			if (world.getInstanceId() == partyMember.getInstanceId())
+			final int instanceId = world.getId();
+			if (instanceId == partyMember.getInstanceId())
 			{
 				partyMember.getAI().setIntentionIdle();
-				teleportPlayer(partyMember, ROOM_ENTER_POINTS[newRoom], world.getInstanceId());
+				teleportPlayer(partyMember, ROOM_ENTER_POINTS[newRoom], instanceId);
 			}
 		}
 		
@@ -239,12 +271,13 @@ public abstract class Chamber extends InstanceScript
 		// Do not schedule room change for Square and Tower Chambers, if raid room is reached
 		if (isBigChamber() && isBossRoom(world))
 		{
-			instance.setDuration((int) ((instance.getInstanceEndTime() - System.currentTimeMillis()) + 1200000)); // Add 20 min to instance time if raid room is reached
-			for (Npc npc : instance.getNpcs())
+			world.setDuration((int) TimeUnit.MILLISECONDS.toMinutes(world.getEndTime() - System.currentTimeMillis()) + 20); // Add 20 min to instance time if raid room is reached
+			for (Npc npc : world.getNpcs())
 			{
-				if (npc.getId() == ROOM_GATEKEEPER_LAST)
+				final int npcId = npc.getId();
+				if (npcId == ROOM_GATEKEEPER_LAST)
 				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.TWENTY_MINUTES_ARE_ADDED_TO_THE_REMAINING_TIME_IN_THE_INSTANT_ZONE));
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npcId, NpcStringId.TWENTY_MINUTES_ARE_ADDED_TO_THE_REMAINING_TIME_IN_THE_INSTANT_ZONE));
 				}
 			}
 		}
@@ -254,7 +287,14 @@ public abstract class Chamber extends InstanceScript
 		}
 	}
 	
-	private void enter(InstanceWorld world)
+	/**
+	 * Handles the logic for players entering a new area.<br>
+	 * It removes items from members and gives them to the leader.<br>
+	 * It also saves locations and updates instance permissions.<br>
+	 * Finally, it calls {@code changeRoom} to move the party.
+	 * @param world The {@code Instance} where the action occurs.
+	 */
+	private void enter(Instance world)
 	{
 		final Party party = world.getParameters().getObject("PartyInside", Party.class);
 		if (party == null)
@@ -277,14 +317,20 @@ public abstract class Chamber extends InstanceScript
 			// Save location for teleport back into main hall
 			partyMember.getVariables().set(RETURN, partyMember.getX() + ";" + partyMember.getY() + ";" + partyMember.getZ());
 			
-			partyMember.setInstanceId(world.getInstanceId());
+			partyMember.setInstanceById(world.getId());
 			world.addAllowed(partyMember);
 		}
 		
 		changeRoom(world);
 	}
 	
-	protected void earthQuake(InstanceWorld world)
+	/**
+	 * Triggers an earthquake effect for players in the instance.<br>
+	 * It checks if a {@code Party} exists within the world parameters.<br>
+	 * If found, it sends an {@code Earthquake} packet to each member currently in this instance.
+	 * @param world The {@code Instance} where the earthquake occurs.
+	 */
+	protected void earthQuake(Instance world)
 	{
 		final Party party = world.getParameters().getObject("PartyInside", Party.class);
 		if (party == null)
@@ -294,28 +340,43 @@ public abstract class Chamber extends InstanceScript
 		
 		for (Player partyMember : party.getMembers())
 		{
-			if (world.getInstanceId() == partyMember.getInstanceId())
+			if (world.getId() == partyMember.getInstanceId())
 			{
 				partyMember.sendPacket(new Earthquake(partyMember.getX(), partyMember.getY(), partyMember.getZ(), 20, 10));
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} enters the instance.<br>
+	 * If it is the first entrance, it initializes party data and tasks.<br>
+	 * Otherwise, it teleports the player to the next room.
+	 * @param player The {@code Player} entering the instance.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param firstEntrance A boolean indicating if this is the first time the player enters.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance world, boolean firstEntrance)
 	{
 		if (firstEntrance)
 		{
 			world.setParameter("PartyInside", player.getParty());
-			world.setParameter("banishTask", ThreadPool.scheduleAtFixedRate(new BanishTask(world), 60000, 60000));
+			final StatSet params = new StatSet();
+			params.set("world", world);
+			startScriptTimer("BANISH_" + world.getId(), params, 60000, 60000, null, player);
 			enter(world);
 		}
 		else
 		{
-			teleportPlayer(player, ROOM_ENTER_POINTS[world.getParameters().getInt("currentRoom", 0)], world.getInstanceId());
+			teleportPlayer(player, ROOM_ENTER_POINTS[world.getParameters().getInt("currentRoom", 0)], world.getId());
 		}
 	}
 	
+	/**
+	 * Handles the logic for a {@code Player} leaving an instance.<br>
+	 * It teleports the player to the exit location or a saved return point.
+	 * @param player The {@code Player} who is exiting the instance.
+	 */
 	protected void exitInstance(Player player)
 	{
 		if ((player == null) || !player.isOnline() || !player.isInInstance())
@@ -324,7 +385,7 @@ public abstract class Chamber extends InstanceScript
 		}
 		
 		final Instance instance = InstanceManager.getInstance().getInstance(player.getInstanceId());
-		final Location ret = instance.getExitLoc();
+		final Location ret = instance.getExitLocation(player);
 		final String returnPoint = player.getVariables().getString(RETURN, null);
 		if (returnPoint != null)
 		{
@@ -346,18 +407,21 @@ public abstract class Chamber extends InstanceScript
 		}
 		
 		teleportPlayer(player, ret, 0);
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-		if (world != null)
-		{
-			world.removeAllowed(player);
-		}
 	}
 	
+	/**
+	 * Handles specific events triggered by an {@code Npc}.<br>
+	 * This method processes logic for room changes, exiting the instance, and party checks.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who initiated the action.
+	 * @return A string containing HTML text for the player or an empty string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = "";
-		final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
+		final Instance world = npc.getInstanceWorld();
 		if ((player != null) && (world != null) && (npc.getId() >= ROOM_GATEKEEPER_FIRST) && (npc.getId() <= ROOM_GATEKEEPER_LAST))
 		{
 			final Party party = player.getParty();
@@ -397,8 +461,6 @@ public abstract class Chamber extends InstanceScript
 					}
 					else
 					{
-						final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-						
 						stopRoomChangeTask(world);
 						stopBanishTask(world);
 						
@@ -407,7 +469,7 @@ public abstract class Chamber extends InstanceScript
 							exitInstance(partyMember);
 						}
 						
-						instance.setEmptyDestroyTime(0);
+						world.finishInstance(0);
 					}
 					break;
 				}
@@ -415,7 +477,8 @@ public abstract class Chamber extends InstanceScript
 				{
 					if ((party != null) && (party == world.getParameters().getObject("PartyInside", Party.class)))
 					{
-						teleportPlayer(player, ROOM_ENTER_POINTS[world.getParameters().getInt("currentRoom", 0)], world.getInstanceId(), false);
+						final int currentRoom = world.getParameters().getInt("currentRoom", 0);
+						teleportPlayer(player, ROOM_ENTER_POINTS[currentRoom], world.getId(), false);
 					}
 					break;
 				}
@@ -425,6 +488,58 @@ public abstract class Chamber extends InstanceScript
 		return htmltext;
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("BANISH_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			final Instance instance = InstanceManager.getInstance().getInstance(world.getId());
+			if ((instance == null) || ((instance.getEndTime() - System.currentTimeMillis()) < 60000))
+			{
+				cancelScriptTimers("BANISH_" + world.getId());
+			}
+			else
+			{
+				for (Player pl : instance.getPlayers())
+				{
+					if ((pl != null) && pl.isOnline())
+					{
+						final Party party = world.getParameters().getObject("PartyInside", Party.class);
+						if ((party == null) || !pl.isInParty() || (party != pl.getParty()))
+						{
+							exitInstance(pl);
+						}
+					}
+				}
+			}
+		}
+		else if (event.startsWith("ROOM_CHANGE_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			try
+			{
+				earthQuake(world);
+				Thread.sleep(5000);
+				changeRoom(world);
+			}
+			catch (Exception e)
+			{
+				LOGGER.log(Level.WARNING, getClass().getSimpleName() + " ChangeRoomTask exception : " + e.getMessage(), e);
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic when a player or pet attacks an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is near death and triggers special rewards.<br>
+	 * Rewards are granted based on random chances if the {@code Npc} has less than 10% health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isPet Whether the attack was performed by a pet.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet, Skill skill)
 	{
@@ -463,6 +578,15 @@ public abstract class Chamber extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific events received between two {@code Npc} entities.<br>
+	 * This method processes logic for custom event names like lucky or dream fire.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The {@code Npc} that initiated the event.
+	 * @param receiver The {@code Npc} that will react to the event.
+	 * @param reference The {@code WorldObject} associated with this interaction.
+	 * @return Returns {@code null} after processing the event.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -485,20 +609,25 @@ public abstract class Chamber extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles instance logic such as updating timers or spawning new objects.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isPet Indicates if the kill was performed by a pet instead of the player.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		if (world != null)
 		{
-			final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
-			
 			if (isBigChamber())
 			{
 				markRestriction(world); // Set reenter restriction
-				if ((instance.getInstanceEndTime() - System.currentTimeMillis()) > 300000)
+				if ((world.getEndTime() - System.currentTimeMillis()) > 300000)
 				{
-					instance.setDuration(300000); // Finish instance in 5 minutes
+					world.setDuration(5); // Finish instance in 5 minutes
 				}
 			}
 			else
@@ -507,10 +636,18 @@ public abstract class Chamber extends InstanceScript
 				scheduleRoomChange(world, true);
 			}
 			
-			instance.spawnGroup("boxes");
+			world.spawnGroup("boxes");
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Skill} finishes casting.<br>
+	 * It checks if the {@code Npc} is the {@code BOX} and the skill ID matches specific values.<br>
+	 * If conditions are met, it causes the {@code Npc} to die.
+	 * @param npc The {@code Npc} that performed or was affected by the skill.
+	 * @param player The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -520,6 +657,13 @@ public abstract class Chamber extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the player meets requirements to enter the instance.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A string containing the dialogue response.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -528,108 +672,58 @@ public abstract class Chamber extends InstanceScript
 		
 		if ((npcId == ENTRANCE_GATEKEEPER) && checkConditions(player))
 		{
-			enterInstance(player, INSTANCEID);
+			enterInstance(player, npc, INSTANCEID);
 		}
 		
 		return "";
 	}
 	
-	protected Party getPartyInside(InstanceWorld world)
+	/**
+	 * Retrieves the {@code Party} object associated with the instance.<br>
+	 * This method looks for a parameter named {@code PartyInside} in the {@code Instance}.
+	 * @param world The {@code Instance} to check for the party.
+	 * @return The {@code Party} object if it exists, otherwise {@code null}.
+	 */
+	protected Party getPartyInside(Instance world)
 	{
 		return world.getParameters().getObject("PartyInside", Party.class);
 	}
 	
-	protected void scheduleRoomChange(InstanceWorld world, boolean bossRoom)
+	/**
+	 * Schedules the next room change for a specific instance world.<br>
+	 * It calculates the delay based on whether the current area is a boss room.<br>
+	 * The task runs as a script timer.
+	 * @param world The {@code Instance} where the change will occur.
+	 * @param bossRoom A boolean indicating if the current room is a boss room.
+	 */
+	protected void scheduleRoomChange(Instance world, boolean bossRoom)
 	{
-		final Instance instance = InstanceManager.getInstance().getInstance(world.getInstanceId());
 		final long nextInterval = bossRoom ? 60000 : (ROOM_CHANGE_INTERVAL + getRandom(ROOM_CHANGE_RANDOM_TIME)) * 1000;
 		
 		// Schedule next room change only if remaining time is enough
-		if ((instance.getInstanceEndTime() - System.currentTimeMillis()) > nextInterval)
+		if ((world.getEndTime() - System.currentTimeMillis()) > nextInterval)
 		{
-			world.setParameter("roomChangeTask", ThreadPool.schedule(new ChangeRoomTask(world), nextInterval - 5000));
+			final StatSet params = new StatSet();
+			params.set("world", world);
+			startScriptTimer("ROOM_CHANGE_" + world.getId(), params, nextInterval - 5000, null, world.getFirstPlayer());
 		}
 	}
 	
-	protected void stopBanishTask(InstanceWorld world)
+	/**
+	 * Stops the active banish task for a specific world.
+	 * @param world The {@code Instance} where the task should be stopped.
+	 */
+	protected void stopBanishTask(Instance world)
 	{
-		final ScheduledFuture<?> banishTask = world.getParameters().getObject("banishTask", ScheduledFuture.class);
-		if (banishTask != null)
-		{
-			banishTask.cancel(true);
-		}
+		cancelScriptTimers("BANISH_" + world.getId());
 	}
 	
-	protected void stopRoomChangeTask(InstanceWorld world)
+	/**
+	 * Stops the scheduled room change task for a specific world.
+	 * @param world The {@code Instance} where the task should be stopped.
+	 */
+	protected void stopRoomChangeTask(Instance world)
 	{
-		final ScheduledFuture<?> roomChangeTask = world.getParameters().getObject("roomChangeTask", ScheduledFuture.class);
-		if (roomChangeTask != null)
-		{
-			roomChangeTask.cancel(true);
-		}
-	}
-	
-	protected class BanishTask implements Runnable
-	{
-		final InstanceWorld _world;
-		
-		public BanishTask(InstanceWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			final Instance instance = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-			if ((instance == null) || ((instance.getInstanceEndTime() - System.currentTimeMillis()) < 60000))
-			{
-				final ScheduledFuture<?> banishTask = _world.getParameters().getObject("banishTask", ScheduledFuture.class);
-				if (banishTask != null)
-				{
-					banishTask.cancel(true);
-				}
-			}
-			else
-			{
-				for (int objId : instance.getPlayers())
-				{
-					final Player pl = World.getPlayer(objId);
-					if ((pl != null) && pl.isOnline())
-					{
-						final Party party = _world.getParameters().getObject("PartyInside", Party.class);
-						if ((party == null) || !pl.isInParty() || (party != pl.getParty()))
-						{
-							exitInstance(pl);
-						}
-					}
-				}
-			}
-		}
-	}
-	
-	protected class ChangeRoomTask implements Runnable
-	{
-		final InstanceWorld _world;
-		
-		public ChangeRoomTask(InstanceWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				earthQuake(_world);
-				Thread.sleep(5000);
-				changeRoom(_world);
-			}
-			catch (Exception e)
-			{
-				LOGGER.log(Level.WARNING, getClass().getSimpleName() + " ChangeRoomTask exception : " + e.getMessage(), e);
-			}
-		}
+		cancelScriptTimers("ROOM_CHANGE_" + world.getId());
 	}
 }

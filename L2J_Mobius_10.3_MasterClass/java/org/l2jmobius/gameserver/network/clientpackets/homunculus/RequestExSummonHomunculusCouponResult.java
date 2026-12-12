@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculu
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExSummonHomunculusCouponResult;
 
 /**
+ * This packet handles the result of a request to summon a homunculus using a coupon.<br>
+ * It informs the client whether the summoning process was successful or failed.
  * @author NasSeKa, Manax
  */
 public class RequestExSummonHomunculusCouponResult extends ClientPacket

@@ -18,7 +18,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>5</SLEEP>
+				<STUPOR>5</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -40,7 +40,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -62,8 +62,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>5</KNOCKBACK>
-				<KNOCKDOWN>5</KNOCKDOWN>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -85,7 +84,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<AIRBIND>5</AIRBIND>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -200,7 +199,21 @@
 		<!-- You can obtain Hero's Energy if you obtain enough XP. -->
 		<icon>icon.etc_raid_d_i02</icon>
 		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>86400</abnormalTime>
+		<abnormalType>EXP_BOTTLE</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>4</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<effects>
+			<effect name="GiveItemByExp">
+				<exp>1000000000</exp>
+				<itemId>37885</itemId> <!-- Hero's Energy -->
+			</effect>
+		</effects>
 	</skill>
 	<skill id="17220" toLevel="1" name="Valiant Scroll">
 		<!-- For 30 min., P. Atk. +10%, M. Atk. +21%, P. Def. +15%, M. Def. +15%, Max HP/ MP/ CP +15%. Does not disappear after death. -->
@@ -427,6 +440,196 @@
 	<skill id="17262" toLevel="1" name="Leona's Gift">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>37823</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="0.5">
+						<item id="36389" count="1" /> <!-- Giant's Scroll: Enchant R-grade Armor -->
+					</item>
+					<item chance="0.1">
+						<item id="36386" count="1" /> <!-- Giant's Scroll: Enchant R-grade Weapon -->
+					</item>
+					<item chance="20">
+						<item id="19440" count="1" /> <!-- Jewel -->
+					</item>
+					<item chance="0.05">
+						<item id="17430" count="1" /> <!-- Eternal Helmet - Heavy armor -->
+					</item>
+					<item chance="0.05">
+						<item id="17431" count="1" /> <!-- Eternal Breastplate - Heavy armor -->
+					</item>
+					<item chance="0.05">
+						<item id="17432" count="1" /> <!-- Eternal Gaiters - Heavy armor -->
+					</item>
+					<item chance="0.3">
+						<item id="17433" count="1" /> <!-- Eternal Gauntlets - Heavy armor -->
+					</item>
+					<item chance="0.3">
+						<item id="17434" count="1" /> <!-- Eternal Boots - Heavy armor -->
+					</item>
+					<item chance="0.3">
+						<item id="17435" count="1" /> <!-- Eternal Shield -->
+					</item>
+					<item chance="0.05">
+						<item id="17436" count="1" /> <!-- Eternal Leather Helmet - Light armor -->
+					</item>
+					<item chance="0.05">
+						<item id="17437" count="1" /> <!-- Eternal Leather Armor - Light armor -->
+					</item>
+					<item chance="0.05">
+						<item id="17438" count="1" /> <!-- Eternal Leather Leggings - Light armor -->
+					</item>
+					<item chance="0.3">
+						<item id="17439" count="1" /> <!-- Eternal Leather Gloves - Light armor -->
+					</item>
+					<item chance="0.3">
+						<item id="17440" count="1" /> <!-- Eternal Leather Boots - Light armor -->
+					</item>
+					<item chance="0.05">
+						<item id="17441" count="1" /> <!-- Eternal Circlet - Robe -->
+					</item>
+					<item chance="0.05">
+						<item id="17442" count="1" /> <!-- Eternal Tunic - Robe -->
+					</item>
+					<item chance="0.05">
+						<item id="17443" count="1" /> <!-- Eternal Stockings - Robe -->
+					</item>
+					<item chance="0.3">
+						<item id="17444" count="1" /> <!-- Eternal Gloves - Robe -->
+					</item>
+					<item chance="0.3">
+						<item id="17445" count="1" /> <!-- Eternal Shoes - Robe -->
+					</item>
+					<item chance="0.3">
+						<item id="17446" count="1" /> <!-- Eternal Sigil -->
+					</item>
+					<item chance="0.05">
+						<item id="17382" count="1" /> <!-- Specter Shaper -->
+					</item>
+					<item chance="0.05">
+						<item id="17383" count="1" /> <!-- Specter Cutter -->
+					</item>
+					<item chance="0.05">
+						<item id="17384" count="1" /> <!-- Specter Slasher -->
+					</item>
+					<item chance="0.05">
+						<item id="17385" count="1" /> <!-- Specter Avenger -->
+					</item>
+					<item chance="0.05">
+						<item id="17386" count="1" /> <!-- Specter Fighter -->
+					</item>
+					<item chance="0.05">
+						<item id="17387" count="1" /> <!-- Specter Stormer -->
+					</item>
+					<item chance="0.05">
+						<item id="17388" count="1" /> <!-- Specter Thrower -->
+					</item>
+					<item chance="0.05">
+						<item id="17389" count="1" /> <!-- Specter Guardian -->
+					</item>
+					<item chance="0.05">
+						<item id="17390" count="1" /> <!-- Specter Buster -->
+					</item>
+					<item chance="0.05">
+						<item id="17391" count="1" /> <!-- Specter Caster -->
+					</item>
+					<item chance="0.05">
+						<item id="17392" count="1" /> <!-- Specter Retributer -->
+					</item>
+					<item chance="0.2">
+						<item id="17396" count="1" /> <!-- Seraph Helmet - Heavy armor -->
+					</item>
+					<item chance="0.2">
+						<item id="17397" count="1" /> <!-- Seraph Breastplate - Heavy armor -->
+					</item>
+					<item chance="0.2">
+						<item id="17398" count="1" /> <!-- Seraph Gaiters - Heavy armor -->
+					</item>
+					<item chance="0.75">
+						<item id="17399" count="1" /> <!-- Seraph Gauntlets - Heavy armor -->
+					</item>
+					<item chance="0.75">
+						<item id="17400" count="1" /> <!-- Seraph Boots - Heavy armor -->
+					</item>
+					<item chance="0.75">
+						<item id="17401" count="1" /> <!-- Seraph Shield -->
+					</item>
+					<item chance="0.2">
+						<item id="17402" count="1" /> <!-- Seraph Leather Helmet - Light armor -->
+					</item>
+					<item chance="0.2">
+						<item id="17403" count="1" /> <!-- Seraph Leather Armor - Light armor -->
+					</item>
+					<item chance="0.2">
+						<item id="17404" count="1" /> <!-- Seraph Leather Leggings - Light armor -->
+					</item>
+					<item chance="0.75">
+						<item id="17405" count="1" /> <!-- Seraph Leather Gloves - Light armor -->
+					</item>
+					<item chance="0.75">
+						<item id="17406" count="1" /> <!-- Seraph Leather Boots - Light armor -->
+					</item>
+					<item chance="0.2">
+						<item id="17407" count="1" /> <!-- Seraph Circlet - Robe -->
+					</item>
+					<item chance="0.2">
+						<item id="17408" count="1" /> <!-- Seraph Tunic - Robe -->
+					</item>
+					<item chance="0.2">
+						<item id="17409" count="1" /> <!-- Seraph Stockings - Robe -->
+					</item>
+					<item chance="0.75">
+						<item id="17410" count="1" /> <!-- Seraph Gloves - Robe -->
+					</item>
+					<item chance="0.75">
+						<item id="17411" count="1" /> <!-- Seraph Shoes - Robe -->
+					</item>
+					<item chance="0.75">
+						<item id="17412" count="1" /> <!-- Seraph Sigil -->
+					</item>
+					<item chance="1.2">
+						<item id="17709" count="1" /> <!-- Legendary STR Dye Lv. 5 - STR +5, DEX +1, Fire Resistance +25 -->
+					</item>
+					<item chance="1.2">
+						<item id="17710" count="1" /> <!-- Legendary DEX Dye Lv. 5 - DEX +5, CON +1, Earth Resistance +25 -->
+					</item>
+					<item chance="1.2">
+						<item id="17711" count="1" /> <!-- Legendary CON Dye Lv. 5 - CON +5, STR +1, Dark Resistance +25 -->
+					</item>
+					<item chance="1.2">
+						<item id="17712" count="1" /> <!-- Legendary INT Dye Lv. 5 - INT +5, WIT +1, Water Resistance +25 -->
+					</item>
+					<item chance="1.2">
+						<item id="17713" count="1" /> <!-- Legendary WIT Dye Lv. 5 - WIT +5, MEN +1, Wind Resistance +25 -->
+					</item>
+					<item chance="1.2">
+						<item id="17714" count="1" /> <!-- Legendary MEN Dye Lv. 5 - MEN +5, INT +1, Holy Resistance +25 -->
+					</item>
+					<item chance="0.05">
+						<item id="37772" count="1" /> <!-- Scroll of Blessing: R99-grade Weapon -->
+					</item>
+					<item chance="0.2">
+						<item id="37781" count="1" /> <!-- Scroll of Blessing: R99-grade Armor -->
+					</item>
+					<item chance="60.75">
+						<item id="3936" count="1" /> <!-- Blessed Scroll of Resurrection -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="17263" toLevel="1" name="Hero's Quick HP Replenishing Potion">
 		<icon>icon.skill0000</icon>

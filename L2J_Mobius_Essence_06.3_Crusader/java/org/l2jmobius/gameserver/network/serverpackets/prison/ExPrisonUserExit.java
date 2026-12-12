@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a user exits the prison system.<br>
+ * It handles the synchronization of the player's state after leaving the prison area.
  * @author Fakee
  */
 public class ExPrisonUserExit extends ServerPacket

@@ -121,7 +121,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>
@@ -151,7 +152,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>
@@ -215,7 +217,8 @@
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -310,7 +313,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>64</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>PARALYZE</trait>
 		<effects>
@@ -437,7 +441,8 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<mpPerChanneling>15</mpPerChanneling>
 		<reuseDelay>120000</reuseDelay>
 	</skill>
@@ -527,7 +532,8 @@
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -1314,7 +1320,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1770,7 +1777,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>
@@ -1857,7 +1865,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>
@@ -1920,7 +1929,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>98</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<trait>HOLD</trait>
 		<effects>

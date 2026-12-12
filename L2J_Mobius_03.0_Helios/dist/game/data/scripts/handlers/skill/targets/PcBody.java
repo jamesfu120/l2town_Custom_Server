@@ -19,26 +19,45 @@ package handlers.skill.targets;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Playable;
-import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
+import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target dead player or pet.
+ * This class handles targets for skills that affect a dead {@code Playable} entity.<br>
+ * It specifically allows targeting the bodies of deceased players or pets.
  * @author Nik
  */
 public class PcBody implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.PC_BODY} constant.
+	 * @return The {@code TargetType} enum value for this specific handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.PC_BODY;
 	}
 	
+	/**
+	 * Validates and retrieves a target for a specific skill.<br>
+	 * This method checks if the selected target is a dead player or pet.<br>
+	 * It also verifies resurrection requirements, distance, and line of sight.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being cast.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether the creature is prevented from moving toward the target.
+	 * @param sendMessage Whether to send feedback messages to the player.
+	 * @return The validated {@code WorldObject} as a target, or {@code null} if invalid.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -78,12 +97,14 @@ public class PcBody implements ITargetTypeHandler
 					return null;
 				}
 				
-				// check target is not in a active siege zone
-				if (target.isPlayer() && target.isInsideZone(ZoneId.SIEGE))
+				// Check the siege rules when the target lies on an active siege battlefield.
+				final Siege siege = target.isPlayer() && (skill.getId() != 2393) ? SiegeManager.getInstance().getSiege(target) : null; // Blessed Scroll of Battlefield Resurrection
+				final SystemMessageId refusal = (siege != null) && siege.isInProgress() ? siege.getResurrectionRefusal(target.asPlayer()) : null;
+				if (refusal != null)
 				{
 					if (sendMessage)
 					{
-						creature.sendPacket(SystemMessageId.IT_IS_NOT_POSSIBLE_TO_RESURRECT_IN_BATTLEGROUNDS_WHERE_A_SIEGE_WAR_IS_TAKING_PLACE);
+						creature.sendPacket(refusal);
 					}
 					
 					return null;

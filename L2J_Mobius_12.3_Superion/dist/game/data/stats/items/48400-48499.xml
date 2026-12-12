@@ -9,6 +9,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39193" level="1" /> <!-- Item Seal Scroll -->
 		</skills>
@@ -23,6 +24,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39194" level="1" /> <!-- Scroll: Release Item Seal -->
 		</skills>
@@ -35,6 +37,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48403" name="Test_Count Items 2" type="EtcItem">
 		<!-- Specified Usage Count Item -->
@@ -44,6 +47,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48404" name="Test_Count Items 3" type="EtcItem">
 		<!-- Specified Usage Count Item -->
@@ -53,6 +57,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48405" name="Blackish Scarab" type="Weapon">
 		<!-- Changes a shield's appearance to that of Blackish Scarab. -->
@@ -114,6 +119,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39187" level="19" /> <!-- Appearance Stone: Blackish Scarab (30-day) -->
 		</skills>
@@ -127,6 +133,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39187" level="20" /> <!-- Appearance Stone: Scarlet Scarab (30-day) -->
 		</skills>
@@ -140,6 +147,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39187" level="21" /> <!-- Appearance Stone: Gold Scarab (30-day) -->
 		</skills>
@@ -157,6 +165,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48401" min="10" max="10" chance="100" /> <!-- Scroll: Release Item Seal - 15-min. -->
 		</capsuled_items>
@@ -211,6 +220,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39190" level="1" /> <!-- GM Lassana's Present Box -->
 		</skills>
@@ -311,6 +321,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48423" min="1" max="1" chance="25" /> <!-- Talisman of Wind Pack - P. Skill Critical Damage -->
 			<item id="48424" min="1" max="1" chance="25" /> <!-- Talisman of Wind Pack - M. Skill Critical Damage -->
@@ -332,6 +343,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48427" min="1" max="1" chance="100" /> <!-- Talisman of Wind - P. Skill Critical Damage - 30-day -->
 		</capsuled_items>
@@ -347,6 +359,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48428" min="1" max="1" chance="100" /> <!-- Talisman of Wind - M. Skill Critical Damage - 30-day -->
 		</capsuled_items>
@@ -362,6 +375,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48429" min="1" max="1" chance="100" /> <!-- Talisman of Wind - Defense - 30-day -->
 		</capsuled_items>
@@ -377,6 +391,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48430" min="1" max="1" chance="100" /> <!-- Talisman of Wind - Debuff Resistance - 30-day -->
 		</capsuled_items>
@@ -840,6 +855,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48455" min="1" max="1" chance="6.6" /> <!-- Fortress Talisman Pack - Vitality -->
 			<item id="48456" min="1" max="1" chance="6.6" /> <!-- Fortress Talisman Pack - P. Skill Power -->
@@ -870,6 +886,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48439" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Vitality - 15-day -->
 		</capsuled_items>
@@ -883,6 +900,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48440" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Skill Power - 15-day -->
 		</capsuled_items>
@@ -896,6 +914,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48441" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Skill Power - 15-day -->
 		</capsuled_items>
@@ -909,6 +928,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48442" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Atk. - 15-day -->
 		</capsuled_items>
@@ -922,6 +942,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48443" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Atk. - 15-day -->
 		</capsuled_items>
@@ -935,6 +956,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48444" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Def. - 15-day -->
 		</capsuled_items>
@@ -948,6 +970,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48445" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Def. - 15-day -->
 		</capsuled_items>
@@ -961,6 +984,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48446" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Atk. Spd. - 15-day -->
 		</capsuled_items>
@@ -974,6 +998,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48447" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Casting Spd. - 15-day -->
 		</capsuled_items>
@@ -987,6 +1012,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48448" min="1" max="1" chance="100" /> <!-- Fortress Talisman - P. Accuracy - 15-day -->
 		</capsuled_items>
@@ -1000,6 +1026,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48449" min="1" max="1" chance="100" /> <!-- Fortress Talisman - M. Accuracy - 15-day -->
 		</capsuled_items>
@@ -1013,6 +1040,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48450" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Shield Defense - 15-day -->
 		</capsuled_items>
@@ -1026,6 +1054,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48451" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Max HP - 15-day -->
 		</capsuled_items>
@@ -1039,6 +1068,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48452" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Max MP - 15-day -->
 		</capsuled_items>
@@ -1052,6 +1082,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48453" min="1" max="1" chance="100" /> <!-- Fortress Talisman - Speed - 15-day -->
 		</capsuled_items>
@@ -1066,6 +1097,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38855" min="1" max="1" chance="100" /> <!-- Ruby Lv. 1 -->
 			<item id="36094" min="45" max="45" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -1083,6 +1115,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38927" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 1 -->
 			<item id="36094" min="45" max="45" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -1096,6 +1129,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48473" name="Night Goblin's Coin (500) Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain 500 Night Goblin's Coins. -->
@@ -1108,6 +1142,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48472" min="500" max="500" chance="100" /> <!-- Einhasad's Golden Coin -->
 		</capsuled_items>
@@ -1123,6 +1158,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48472" min="800" max="800" chance="100" /> <!-- Einhasad's Golden Coin -->
 		</capsuled_items>
@@ -1138,6 +1174,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48472" min="2000" max="2000" chance="100" /> <!-- Einhasad's Golden Coin -->
 		</capsuled_items>
@@ -1152,6 +1189,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39195" level="1" /> <!-- Dark/ Bloody Helios Enhancement Stone Box -->
 		</skills>
@@ -1164,6 +1202,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48478" name="Knights' Basic Supplies" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Beora's Ancient Energy (1 pc.) and PA Points Coupon (720 Points). Also, there is a chance to obtain one of the following items: PA - Enhanced Rosy Seduction, Freya's Art of Seduction, Freya's Art of Seduction - Barrier, Freya's Art of Seduction - XP. -->
@@ -1175,6 +1214,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39196" level="1" /> <!-- Knights' Basic Supplies -->
 		</skills>
@@ -1190,6 +1230,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant R-grade Weapon -->
 			<item id="17527" min="1" max="1" chance="100" /> <!-- Scroll: Enchant R-grade Armor -->
@@ -1204,6 +1245,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37718" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Shiny Elemental Shirt -->
 		</capsuled_items>
@@ -1220,6 +1262,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46193" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Physical Reflect Shirt -->
 		</capsuled_items>
@@ -1236,6 +1279,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46194" min="1" max="1" chance="100" minEnchant="8" maxEnchant="8" /> <!-- Magical Reflect Shirt -->
 		</capsuled_items>
@@ -1319,7 +1363,7 @@
 		<skills>
 			<skill id="27789" level="1" /> <!-- Sayha's Grace -->
 			<skill id="27790" level="1" /> <!-- Sayha's Encouragement -->
-			<skill id="27787" level="6" /> <!-- Sayha's Talisman -->
+			<skill id="13970" level="6" /> <!-- Sayha's Talisman -->
 		</skills>
 	</item>
 	<item id="48487" name="Merlot's Promise" type="EtcItem">
@@ -1355,6 +1399,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35100" level="2" /> <!-- Herphah's Teleport Scroll -->
 		</skills>
@@ -1370,6 +1415,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39200" level="1" /> <!-- Merlot's Gift -->
 		</skills>
@@ -1399,6 +1445,30 @@
 		</stats>
 		<skills>
 			<skill id="35182" level="1" /> <!-- Dragon Skin Shirt -->
+			<skill id="35185" level="1" /> <!-- Dragon Skin Shirt: Enchant Effect -->
+			<skill id="35185" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Skin Shirt: Enchant Effect -->
+			<skill id="35185" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Skin Shirt: Enchant Effect -->
+			<skill id="35185" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Skin Shirt: Enchant Effect -->
+			<skill id="35185" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Skin Shirt: Enchant Effect -->
+			<skill id="35185" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Skin Shirt: Enchant Effect -->
+			<skill id="35188" level="1" /> <!-- Dragon Rage -->
+			<skill id="35188" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rage -->
+			<skill id="35188" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rage -->
+			<skill id="35188" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rage -->
+			<skill id="35188" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rage -->
+			<skill id="35188" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rage -->
+			<skill id="35189" level="1" /> <!-- Dragon Scale -->
+			<skill id="35189" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Scale -->
+			<skill id="35189" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Scale -->
+			<skill id="35189" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Scale -->
+			<skill id="35189" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Scale -->
+			<skill id="35189" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Scale -->
+			<skill id="35190" level="1" /> <!-- Dragon Rise -->
+			<skill id="35190" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rise -->
+			<skill id="35190" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rise -->
+			<skill id="35190" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rise -->
+			<skill id="35190" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rise -->
+			<skill id="35190" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rise -->
 		</skills>
 	</item>
 	<item id="48492" name="Dragon Leather Shirt" type="Armor">
@@ -1426,6 +1496,30 @@
 		</stats>
 		<skills>
 			<skill id="35183" level="1" /> <!-- Dragon Leather Shirt -->
+			<skill id="35186" level="1" /> <!-- Dragon Leather Shirt: Enchant Effect -->
+			<skill id="35186" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Leather Shirt: Enchant Effect -->
+			<skill id="35186" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Leather Shirt: Enchant Effect -->
+			<skill id="35186" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Leather Shirt: Enchant Effect -->
+			<skill id="35186" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Leather Shirt: Enchant Effect -->
+			<skill id="35186" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Leather Shirt: Enchant Effect -->
+			<skill id="35188" level="1" /> <!-- Dragon Rage -->
+			<skill id="35188" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rage -->
+			<skill id="35188" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rage -->
+			<skill id="35188" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rage -->
+			<skill id="35188" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rage -->
+			<skill id="35188" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rage -->
+			<skill id="35189" level="1" /> <!-- Dragon Scale -->
+			<skill id="35189" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Scale -->
+			<skill id="35189" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Scale -->
+			<skill id="35189" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Scale -->
+			<skill id="35189" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Scale -->
+			<skill id="35189" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Scale -->
+			<skill id="35190" level="1" /> <!-- Dragon Rise -->
+			<skill id="35190" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rise -->
+			<skill id="35190" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rise -->
+			<skill id="35190" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rise -->
+			<skill id="35190" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rise -->
+			<skill id="35190" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rise -->
 		</skills>
 	</item>
 	<item id="48493" name="Dragon Rind Leather Shirt" type="Armor">
@@ -1453,6 +1547,50 @@
 			<skill id="35184" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rind Leather Shirt -->
 			<skill id="35184" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rind Leather Shirt -->
 			<skill id="35184" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rind Leather Shirt -->
+			<skill id="35187" level="1" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35187" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Dragon Rind Leather Shirt: Enchant Effect -->
+			<skill id="35188" level="1" /> <!-- Dragon Rage -->
+			<skill id="35188" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rage -->
+			<skill id="35188" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rage -->
+			<skill id="35188" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rage -->
+			<skill id="35188" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rage -->
+			<skill id="35188" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rage -->
+			<skill id="35188" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dragon Rage -->
+			<skill id="35188" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dragon Rage -->
+			<skill id="35188" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Dragon Rage -->
+			<skill id="35188" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Dragon Rage -->
+			<skill id="35188" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Dragon Rage -->
+			<skill id="35189" level="1" /> <!-- Dragon Scale -->
+			<skill id="35189" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Scale -->
+			<skill id="35189" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Scale -->
+			<skill id="35189" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Scale -->
+			<skill id="35189" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Scale -->
+			<skill id="35189" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Scale -->
+			<skill id="35189" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dragon Scale -->
+			<skill id="35189" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dragon Scale -->
+			<skill id="35189" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Dragon Scale -->
+			<skill id="35189" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Dragon Scale -->
+			<skill id="35189" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Dragon Scale -->
+			<skill id="35190" level="1" /> <!-- Dragon Rise -->
+			<skill id="35190" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dragon Rise -->
+			<skill id="35190" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dragon Rise -->
+			<skill id="35190" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dragon Rise -->
+			<skill id="35190" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dragon Rise -->
+			<skill id="35190" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dragon Rise -->
+			<skill id="35190" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dragon Rise -->
+			<skill id="35190" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dragon Rise -->
+			<skill id="35190" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Dragon Rise -->
+			<skill id="35190" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Dragon Rise -->
+			<skill id="35190" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Dragon Rise -->
 		</skills>
 	</item>
 	<item id="48494" name="Mysterious Dragon Slayer" type="Weapon">
@@ -1468,6 +1606,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">282</stat>
 			<stat type="mAtk">114</stat>
@@ -1484,6 +1623,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48496" name="Radiant Rind Upgrade Stone" type="EtcItem">
 		<!-- This item can no longer be used. Talk to the Game Assistant in any town to exchange it for Crystals of Dawn. -->
@@ -1492,6 +1632,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48497" name="Glowing Dragon's Attribute Potion" additionalName="EXP" type="EtcItem">
 		<!-- When used, Attribute Attack +70, Attribute Resistance +70, acquired XP/ SP +30% for 30 min. The effect remains after death. Cooldown: 5 min. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
@@ -1522,6 +1663,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39203" level="1" /> <!-- Blessed Scroll: Enchant Dragon Leather Shirt -->
 		</skills>
@@ -1534,6 +1676,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39201" level="1" /> <!-- Dragon's Relic -->
 		</skills>

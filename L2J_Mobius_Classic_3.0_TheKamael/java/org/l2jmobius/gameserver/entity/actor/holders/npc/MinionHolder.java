@@ -22,7 +22,8 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class hold info needed for minions spawns<br>
+ * This class holds the necessary information required for spawning minions.<br>
+ * It serves as a data container for minion-related properties.
  * @author Zealar
  */
 public class MinionHolder
@@ -33,6 +34,11 @@ public class MinionHolder
 	private final long _respawnTime;
 	private final int _weightPoint;
 	
+	/**
+	 * Creates a new {@code MinionHolder} instance using data from a {@code StatSet}.<br>
+	 * This constructor initializes all internal fields like ID, count, and respawn time.
+	 * @param set The {@code StatSet} containing the configuration values.
+	 */
 	public MinionHolder(StatSet set)
 	{
 		_id = set.getInt("id");
@@ -43,12 +49,13 @@ public class MinionHolder
 	}
 	
 	/**
-	 * Constructs a minion holder.
-	 * @param id the id
-	 * @param count the count
-	 * @param max the max count
-	 * @param respawnTime the respawn time
-	 * @param weightPoint the weight point
+	 * Creates a new {@code MinionHolder} instance.<br>
+	 * This constructor initializes the minion data with specific values.
+	 * @param id The unique identifier for the minion.
+	 * @param count The current number of minions available.
+	 * @param max The maximum allowed number of minions.
+	 * @param respawnTime The time in milliseconds before a minion can respawn.
+	 * @param weightPoint The weight used for determining spawn priority.
 	 */
 	public MinionHolder(int id, int count, int max, long respawnTime, int weightPoint)
 	{
@@ -60,7 +67,9 @@ public class MinionHolder
 	}
 	
 	/**
-	 * @return the Identifier of the Minion to spawn.
+	 * Returns the unique identifier for this minion.<br>
+	 * This value is used to identify specific minion types.
+	 * @return The {@code int} ID of the minion.
 	 */
 	public int getId()
 	{
@@ -68,7 +77,10 @@ public class MinionHolder
 	}
 	
 	/**
-	 * @return the count of the Minions to spawn.
+	 * Retrieves the current count of minions.<br>
+	 * This method returns a random value between {@code _count} and {@code _max} if {@code _max} is greater than {@code _count}.<br>
+	 * Otherwise, it returns the exact value of {@code _count}.
+	 * @return The number of minions to spawn.
 	 */
 	public int getCount()
 	{
@@ -81,7 +93,9 @@ public class MinionHolder
 	}
 	
 	/**
-	 * @return the respawn time of the Minions.
+	 * Returns the time required for a minion to respawn.<br>
+	 * This value is stored in milliseconds.
+	 * @return The respawn time as a {@code long}.
 	 */
 	public long getRespawnTime()
 	{
@@ -89,7 +103,9 @@ public class MinionHolder
 	}
 	
 	/**
-	 * @return the weight point of the Minion.
+	 * Retrieves the weight point for this minion.<br>
+	 * This value determines the spawn priority of the entity.
+	 * @return The current {@code int} weight point.
 	 */
 	public int getWeightPoint()
 	{

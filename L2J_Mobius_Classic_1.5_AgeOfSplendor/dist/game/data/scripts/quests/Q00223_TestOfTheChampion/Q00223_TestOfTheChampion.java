@@ -122,7 +122,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, MASONS_LETTER))
 				{
-					takeItems(player, MASONS_LETTER, 1);
+					takeItems(player, MASONS_LETTER, -1);
 					giveItems(player, ASCALONS_2ND_LETTER, 1);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -133,7 +133,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, GROOTS_LETTER))
 				{
-					takeItems(player, GROOTS_LETTER, 1);
+					takeItems(player, GROOTS_LETTER, -1);
 					giveItems(player, ASCALONS_3RD_LETTER, 1);
 					qs.setCond(9, true);
 					htmltext = event;
@@ -144,7 +144,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, ASCALONS_2ND_LETTER))
 				{
-					takeItems(player, ASCALONS_2ND_LETTER, 1);
+					takeItems(player, ASCALONS_2ND_LETTER, -1);
 					giveItems(player, WHITE_ROSE_INSIGNIA, 1);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -155,7 +155,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, ASCALONS_3RD_LETTER))
 				{
-					takeItems(player, ASCALONS_3RD_LETTER, 1);
+					takeItems(player, ASCALONS_3RD_LETTER, -1);
 					giveItems(player, MOUENS_1ST_ORDER, 1);
 					qs.setCond(10, true);
 					htmltext = event;
@@ -166,7 +166,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (getQuestItemsCount(player, ROAD_RATMAN_HEAD) >= 10)
 				{
-					takeItems(player, MOUENS_1ST_ORDER, 1);
+					takeItems(player, MOUENS_1ST_ORDER, -1);
 					giveItems(player, MOUENS_2ND_ORDER, 1);
 					takeItems(player, ROAD_RATMAN_HEAD, -1);
 					qs.setCond(12, true);
@@ -178,7 +178,7 @@ public class Q00223_TestOfTheChampion extends Quest
 			{
 				if (hasQuestItems(player, ASCALONS_1ST_LETTER))
 				{
-					takeItems(player, ASCALONS_1ST_LETTER, 1);
+					takeItems(player, ASCALONS_1ST_LETTER, -1);
 					giveItems(player, IRON_ROSE_RING, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -512,7 +512,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					{
 						if ((getQuestItemsCount(player, HARPYS_EGG) >= 30) && (getQuestItemsCount(player, MEDUSA_VENOM) >= 30) && (getQuestItemsCount(player, WINDSUS_BILE) >= 30))
 						{
-							takeItems(player, WHITE_ROSE_INSIGNIA, 1);
+							takeItems(player, WHITE_ROSE_INSIGNIA, -1);
 							giveItems(player, GROOTS_LETTER, 1);
 							takeItems(player, HARPYS_EGG, -1);
 							takeItems(player, MEDUSA_VENOM, -1);
@@ -560,7 +560,7 @@ public class Q00223_TestOfTheChampion extends Quest
 						}
 						else
 						{
-							takeItems(player, MOUENS_2ND_ORDER, 1);
+							takeItems(player, MOUENS_2ND_ORDER, -1);
 							giveItems(player, MOUENS_LETTER, 1);
 							takeItems(player, LETO_LIZARDMAN_FANG, -1);
 							qs.setCond(14, true);
@@ -588,7 +588,7 @@ public class Q00223_TestOfTheChampion extends Quest
 						else
 						{
 							giveItems(player, MASONS_LETTER, 1);
-							takeItems(player, IRON_ROSE_RING, 1);
+							takeItems(player, IRON_ROSE_RING, -1);
 							takeItems(player, BLOODY_AXE_HEAD, -1);
 							qs.setCond(4, true);
 							htmltext = "30625-05.html";

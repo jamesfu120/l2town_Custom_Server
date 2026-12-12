@@ -23,27 +23,57 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Flag effect implementation.
+ * This class handles the {@code Flag} effect implementation.<br>
+ * It defines how the flag mechanic behaves when applied to an entity.
  * @author BiggBoss
  */
 public class Flag extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code Flag} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Flag(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It returns {@code true} only if the {@code effected} creature is not {@code null}.<br>
+	 * The target must also be a player character.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (effected != null) && effected.isPlayer();
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It updates the PvP flag for the target creature.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} who received the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used to trigger the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.updatePvPFlag(1);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the PvP flag from the affected player.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

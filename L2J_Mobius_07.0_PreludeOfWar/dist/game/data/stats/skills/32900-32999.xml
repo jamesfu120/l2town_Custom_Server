@@ -43,6 +43,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32904" toLevel="1" name="Mass Fear">
 		<!-- The target is feared and flees. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -56,6 +57,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32905" toLevel="1" name="Critical Slasher">
 		<icon>icon.skill16636</icon>
@@ -225,7 +227,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- Fix: Retail Missed -->
 				<power>28833</power>
@@ -299,7 +301,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<nextAction>ATTACK</nextAction>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- Fix: Retail Missed -->
 				<power>28833</power>

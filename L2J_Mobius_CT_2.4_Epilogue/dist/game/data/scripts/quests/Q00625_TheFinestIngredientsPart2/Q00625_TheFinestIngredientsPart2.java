@@ -24,6 +24,7 @@ import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -36,7 +37,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * The Finest Ingredients Part - 2 (625)
- * @author Janiko
+ * @author Mobius
  */
 public class Q00625_TheFinestIngredientsPart2 extends Quest
 {
@@ -82,16 +83,6 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (event.equals("NPC_TALK"))
-		{
-			if (isBumbalumpSpawned())
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Oooh!"));
-			}
-			
-			return null;
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		String htmltext = null;
 		if (qs == null)
@@ -103,7 +94,7 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 		{
 			case "31521-04.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && hasItem(player, SOY_SOURCE_JAR))
 				{
 					qs.startQuest();
 					takeItem(player, SOY_SOURCE_JAR);
@@ -121,27 +112,27 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 						final int random = getRandom(1000);
 						if (random < 167)
 						{
-							rewardItems(player, GREATER_DYE_OF_STR_1);
+							giveItems(player, GREATER_DYE_OF_STR_1);
 						}
 						else if (random < 334)
 						{
-							rewardItems(player, GREATER_DYE_OF_STR_2);
+							giveItems(player, GREATER_DYE_OF_STR_2);
 						}
 						else if (random < 501)
 						{
-							rewardItems(player, GREATER_DYE_OF_CON_1);
+							giveItems(player, GREATER_DYE_OF_CON_1);
 						}
 						else if (random < 668)
 						{
-							rewardItems(player, GREATER_DYE_OF_CON_2);
+							giveItems(player, GREATER_DYE_OF_CON_2);
 						}
 						else if (random < 835)
 						{
-							rewardItems(player, GREATER_DYE_OF_DEX_1);
+							giveItems(player, GREATER_DYE_OF_DEX_1);
 						}
-						else if (random < 1000)
+						else
 						{
-							rewardItems(player, GREATER_DYE_OF_DEX_2);
+							giveItems(player, GREATER_DYE_OF_DEX_2);
 						}
 						
 						qs.exitQuest(true, true);
@@ -201,96 +192,103 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("NPC_TALK"))
+		{
+			if (isBumbalumpSpawned())
+			{
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "Oooh!"));
+			}
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
 		String htmltext = getNoQuestMsg(talker);
-		switch (npc.getId())
+		if (npc.getId() == JEREMY)
 		{
-			case JEREMY:
+			if (qs.isCreated())
 			{
-				if (qs.isCreated())
+				if (talker.getLevel() >= MIN_LEVEL)
 				{
-					if (talker.getLevel() >= MIN_LEVEL)
-					{
-						htmltext = hasItem(talker, SOY_SOURCE_JAR) ? "31521-01.htm" : "31521-02.htm";
-					}
-					else
-					{
-						htmltext = "31521-03.htm";
-					}
+					htmltext = hasItem(talker, SOY_SOURCE_JAR) ? "31521-01.htm" : "31521-02.htm";
 				}
-				else if (qs.isStarted())
+				else
 				{
-					switch (qs.getCond())
-					{
-						case 1:
-						{
-							htmltext = "31521-05.html";
-							break;
-						}
-						case 2:
-						{
-							htmltext = "31521-06.html";
-							break;
-						}
-						case 3:
-						{
-							htmltext = "31521-07.html";
-							break;
-						}
-					}
+					htmltext = "31521-03.htm";
 				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(talker);
-				}
-				break;
 			}
-			case YETIS_TABLE:
+			else if (qs.isStarted())
 			{
 				switch (qs.getCond())
 				{
 					case 1:
 					{
-						if (!isBumbalumpSpawned())
-						{
-							htmltext = "31542-01.html";
-						}
-						else
-						{
-							htmltext = "31542-05.html";
-						}
+						htmltext = "31521-05.html";
 						break;
 					}
 					case 2:
 					{
-						if (!isBumbalumpSpawned())
-						{
-							if (hasItem(talker, FOOD_FOR_BUMBALUMP))
-							{
-								takeItem(talker, FOOD_FOR_BUMBALUMP);
-								addSpawn(ICICLE_EMPEROR_BUMBALUMP, ICICLE_EMPEROR_BUMBALUMP_LOC);
-								htmltext = "31542-02.html";
-							}
-							else
-							{
-								htmltext = "31542-04.html";
-							}
-						}
-						else
-						{
-							htmltext = "31542-03.html";
-						}
+						htmltext = "31521-06.html";
 						break;
 					}
 					case 3:
 					{
-						htmltext = "31542-05.html";
+						htmltext = "31521-07.html";
 						break;
 					}
 				}
-				break;
+			}
+			else if (qs.isCompleted())
+			{
+				htmltext = getAlreadyCompletedMsg(talker);
+			}
+		}
+		else
+		{
+			switch (qs.getCond())
+			{
+				case 1:
+				{
+					if (!isBumbalumpSpawned())
+					{
+						htmltext = "31542-01.html";
+					}
+					else
+					{
+						htmltext = "31542-05.html";
+					}
+					break;
+				}
+				case 2:
+				{
+					if (!isBumbalumpSpawned())
+					{
+						if (hasItem(talker, FOOD_FOR_BUMBALUMP))
+						{
+							takeItem(talker, FOOD_FOR_BUMBALUMP);
+							addSpawn(ICICLE_EMPEROR_BUMBALUMP, ICICLE_EMPEROR_BUMBALUMP_LOC);
+							htmltext = "31542-02.html";
+						}
+						else
+						{
+							htmltext = "31542-04.html";
+						}
+					}
+					else
+					{
+						htmltext = "31542-03.html";
+					}
+					break;
+				}
+				case 3:
+				{
+					htmltext = "31542-05.html";
+					break;
+				}
 			}
 		}
 		
@@ -298,9 +296,24 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	}
 	
 	@Override
+	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCond(2) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, true))
+		{
+			return;
+		}
+		
+		// Retail burns the spare dish of anyone who still carries one.
+		takeItem(player, FOOD_FOR_BUMBALUMP);
+		giveItems(player, SPECIAL_YETI_MEAT);
+		qs.setCond(3, true);
+	}
+	
+	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_TALK", 1000 * 1200, npc, null);
+		startScriptTimer("NPC_TALK", 1000 * 1200, npc);
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), "I smell something delicious..."));
 	}
 	
@@ -309,30 +322,24 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	{
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 		
-		final int respawnMinDelay = (int) (43200000 * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER);
-		final int respawnMaxDelay = (int) (129600000 * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER);
-		final int respawnDelay = getRandom(respawnMinDelay, respawnMaxDelay);
-		GlobalVariablesManager.getInstance().set(ICICLE_EMPEROR_BUMBALUMP_RESPAWN_TIME, System.currentTimeMillis() + respawnDelay);
-	}
-	
-	@Override
-	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(2) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, true))
-		{
-			qs.setCond(3, true);
-			giveItems(player, SPECIAL_YETI_MEAT);
-		}
+		GlobalVariablesManager.getInstance().set(ICICLE_EMPEROR_BUMBALUMP_RESPAWN_TIME, System.currentTimeMillis() + getRandom((int) (43200000 * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER), (int) (129600000 * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER)));
 	}
 	
 	private static boolean isBumbalumpSpawned()
 	{
-		if (System.currentTimeMillis() > GlobalVariablesManager.getInstance().getLong(ICICLE_EMPEROR_BUMBALUMP_RESPAWN_TIME, 0))
+		if (System.currentTimeMillis() <= GlobalVariablesManager.getInstance().getLong(ICICLE_EMPEROR_BUMBALUMP_RESPAWN_TIME, 0))
 		{
-			return World.getVisibleObjects().stream().anyMatch(object -> object.getId() == ICICLE_EMPEROR_BUMBALUMP);
+			return true;
 		}
 		
-		return true;
+		for (WorldObject object : World.getVisibleObjects())
+		{
+			if (object.getId() == ICICLE_EMPEROR_BUMBALUMP)
+			{
+				return true;
+			}
+		}
+		
+		return false;
 	}
 }

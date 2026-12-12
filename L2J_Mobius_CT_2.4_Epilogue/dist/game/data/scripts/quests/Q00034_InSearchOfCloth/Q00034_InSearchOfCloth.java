@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00034_InSearchOfCloth;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * In Search of Cloth (34)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00034_InSearchOfCloth extends Quest
 {
@@ -77,29 +81,49 @@ public class Q00034_InSearchOfCloth extends Quest
 		{
 			case "30088-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "30294-02.html":
 			{
+				if (qs.getCond() != 1)
+				{
+					return null;
+				}
+				
 				qs.setCond(2, true);
 				break;
 			}
 			case "30088-06.html":
 			{
+				if (qs.getCond() != 2)
+				{
+					return null;
+				}
+				
 				qs.setCond(3, true);
 				break;
 			}
 			case "30165-02.html":
 			{
+				if (qs.getCond() != 3)
+				{
+					return null;
+				}
+				
 				qs.setCond(4, true);
 				break;
 			}
 			case "30165-05.html":
 			{
-				if (getQuestItemsCount(player, SPINNERET) < SPINNERET_COUNT)
+				if ((qs.getCond() != 5) || (getQuestItemsCount(player, SPINNERET) < SPINNERET_COUNT))
 				{
-					return getNoQuestMsg(player);
+					return null;
 				}
 				
 				takeItems(player, SPINNERET, SPINNERET_COUNT);
@@ -109,9 +133,14 @@ public class Q00034_InSearchOfCloth extends Quest
 			}
 			case "30088-10.html":
 			{
+				if (qs.getCond() != 6)
+				{
+					return null;
+				}
+				
 				if ((getQuestItemsCount(player, SUEDE) >= SUEDE_COUNT) && (getQuestItemsCount(player, THREAD) >= THREAD_COUNT) && hasQuestItems(player, SKEIN_OF_YARN))
 				{
-					takeItems(player, SKEIN_OF_YARN, 1);
+					takeItems(player, SKEIN_OF_YARN, -1);
 					takeItems(player, SUEDE, SUEDE_COUNT);
 					takeItems(player, THREAD, THREAD_COUNT);
 					giveItems(player, MYSTERIOUS_CLOTH, 1);
@@ -131,25 +160,6 @@ public class Q00034_InSearchOfCloth extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 4);
-		if ((member != null) && getRandomBoolean())
-		{
-			final QuestState qs = getQuestState(member, false);
-			giveItems(player, SPINNERET, 1);
-			if (getQuestItemsCount(player, SPINNERET) >= SPINNERET_COUNT)
-			{
-				qs.setCond(5, true);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
 	}
 	
 	@Override
@@ -189,7 +199,10 @@ public class Q00034_InSearchOfCloth extends Quest
 							}
 							case 6:
 							{
-								htmltext = ((getQuestItemsCount(player, SUEDE) >= SUEDE_COUNT) && (getQuestItemsCount(player, THREAD) >= THREAD_COUNT)) ? "30088-08.html" : "30088-09.html";
+								if (hasQuestItems(player, SKEIN_OF_YARN))
+								{
+									htmltext = ((getQuestItemsCount(player, SUEDE) >= SUEDE_COUNT) && (getQuestItemsCount(player, THREAD) >= THREAD_COUNT)) ? "30088-08.html" : "30088-09.html";
+								}
 								break;
 							}
 						}
@@ -207,18 +220,14 @@ public class Q00034_InSearchOfCloth extends Quest
 			{
 				if (qs.isStarted())
 				{
-					switch (qs.getCond())
+					final int cond = qs.getCond();
+					if (cond == 1)
 					{
-						case 1:
-						{
-							htmltext = "30294-01.html";
-							break;
-						}
-						case 2:
-						{
-							htmltext = "30294-03.html";
-							break;
-						}
+						htmltext = "30294-01.html";
+					}
+					else if (cond == 2)
+					{
+						htmltext = "30294-03.html";
 					}
 				}
 				break;
@@ -241,7 +250,7 @@ public class Q00034_InSearchOfCloth extends Quest
 						}
 						case 5:
 						{
-							htmltext = "30165-04.html";
+							htmltext = (getQuestItemsCount(player, SPINNERET) >= SPINNERET_COUNT) ? "30165-04.html" : "30165-03.html";
 							break;
 						}
 						case 6:
@@ -256,5 +265,25 @@ public class Q00034_InSearchOfCloth extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 4);
+		if ((member == null) || !getRandomBoolean())
+		{
+			return;
+		}
+		
+		giveItems(member, SPINNERET, 1);
+		if (getQuestItemsCount(member, SPINNERET) >= SPINNERET_COUNT)
+		{
+			getQuestState(member, false).setCond(5, true);
+		}
+		else
+		{
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

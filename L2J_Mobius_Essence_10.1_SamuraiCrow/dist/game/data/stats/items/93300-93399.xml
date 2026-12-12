@@ -77,6 +77,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93301" min="1" max="1" chance="100" /> <!-- Cloak of Protection - Sealed -->
 			<item id="93302" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Cloak - Sealed -->
@@ -93,6 +94,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93296" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -108,6 +110,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93297" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 2 - Sealed -->
 		</capsuled_items>
@@ -123,6 +126,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93298" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -138,6 +142,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93299" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -153,6 +158,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93300" min="1" max="1" chance="100" /> <!-- Einhasad's Pendant Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -170,6 +176,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91912" min="100" max="100" chance="16.666667" /> <!-- HP Potion -->
 			<item id="98611" min="1" max="1" chance="16.666667" /> <!-- Scroll: Enchant Ornaments - Sealed -->
@@ -192,6 +199,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91912" min="100" max="100" chance="16.666667" /> <!-- HP Potion -->
 			<item id="98611" min="1" max="1" chance="16.666667" /> <!-- Scroll: Enchant Ornaments - Sealed -->
@@ -214,6 +222,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91912" min="100" max="100" chance="14.285714" /> <!-- HP Potion -->
 			<item id="98611" min="3" max="3" chance="14.285714" /> <!-- Scroll: Enchant Ornaments - Sealed -->
@@ -237,6 +246,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91912" min="100" max="100" chance="12.5" /> <!-- HP Potion -->
 			<item id="98611" min="5" max="5" chance="12.5" /> <!-- Scroll: Enchant Ornaments - Sealed -->
@@ -261,6 +271,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91912" min="200" max="200" chance="10" /> <!-- HP Potion -->
 			<item id="92400" min="1" max="1" chance="10" /> <!-- Forgotten Garden's Time Stone - Sealed -->
@@ -282,6 +293,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93315" name="Leather Armor of Lightning" type="Armor">
 		<!-- Leather armor imbued with the energy of lightning. -->
@@ -312,9 +324,9 @@
 			<skill id="50345" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Leather Armor of Lightning -->
 			<skill id="50345" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Leather Armor of Lightning -->
 			<skill id="83216" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
-			<skill id="83149" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 6 Item Effect -->
-			<skill id="83150" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 7 Item Effect -->
-			<skill id="83151" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 8 Item Effect -->
+			<skill id="83125" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 6 Item Effect -->
+			<skill id="83126" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 7 Item Effect -->
+			<skill id="83127" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 8 Item Effect -->
 		</skills>
 	</item>
 	<item id="93316" name="Leather Leggings of Lightning" type="Armor">
@@ -345,7 +357,7 @@
 			<skill id="50348" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Leather Leggings of Lightning -->
 			<skill id="50348" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Leather Leggings of Lightning -->
 			<skill id="50348" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Leather Leggings of Lightning -->
-			<skill id="83216" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
+			<skill id="83218" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Lower Armor -->
 			<skill id="83149" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 6 Item Effect -->
 			<skill id="83150" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 7 Item Effect -->
 			<skill id="83151" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 8 Item Effect -->
@@ -382,9 +394,9 @@
 			<skill id="50345" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Leather Armor of Lightning -->
 			<skill id="50345" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Leather Armor of Lightning -->
 			<skill id="83216" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
-			<skill id="83149" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 6 Item Effect -->
-			<skill id="83150" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 7 Item Effect -->
-			<skill id="83151" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 8 Item Effect -->
+			<skill id="83125" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 6 Item Effect -->
+			<skill id="83126" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 7 Item Effect -->
+			<skill id="83127" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Upper Armor (Heavy/ Light) - 8 Item Effect -->
 		</skills>
 	</item>
 	<item id="93318" name="Leather Leggings of Lightning" additionalName="Sealed" type="Armor">
@@ -417,7 +429,7 @@
 			<skill id="50348" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Leather Leggings of Lightning -->
 			<skill id="50348" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Leather Leggings of Lightning -->
 			<skill id="50348" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Leather Leggings of Lightning -->
-			<skill id="83216" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Upper Armor -->
+			<skill id="83218" level="3" type="ON_BLESSING" /> <!-- Blessing Effect: Lower Armor -->
 			<skill id="83149" level="1" type="ON_BLESSING" type_value="6" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 6 Item Effect -->
 			<skill id="83150" level="1" type="ON_BLESSING" type_value="7" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 7 Item Effect -->
 			<skill id="83151" level="1" type="ON_BLESSING" type_value="8" /> <!-- Awoken A-grade Lower Armor (Heavy/ Light) - 8 Item Effect -->
@@ -434,6 +446,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40115" level="1" /> <!-- Scroll of Escape: Quartermaster Mathorn -->
 		</skills>
@@ -447,6 +460,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93321" name="Energy Rune" additionalName="1-day" type="EtcItem">
 		<!-- Available for 1 d. When in inventory, recovers Sayha's Grace points. -->
@@ -457,6 +471,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
 		<set name="time" val="1440" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50147" level="1" /> <!-- Energy Rune -->
 		</skills>
@@ -473,6 +488,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="2" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="95812" min="1" max="1" chance="100" /> <!-- Hardin's Soul Crystal Lv. 10 -->
 			<item id="91145" min="1" max="1" chance="2.083333" /> <!-- Venir's Talisman Lv. 24 - Sealed -->
@@ -532,6 +548,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93324" name="Black Ticket" type="EtcItem">
 		<!-- Can be exchanged for various items through the Game Assistant. -->
@@ -540,6 +557,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93325" name="Giran Seal Pack" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -551,6 +569,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93326" name="Improved Scroll Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -563,6 +582,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93255" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Weapon -->
 			<item id="93256" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor -->
@@ -581,6 +601,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93139" min="1" max="1" chance="50" /> <!-- Ice Crystal Breastplate -->
 			<item id="93140" min="1" max="1" chance="50" /> <!-- Ice Crystal Gaiters -->
@@ -599,6 +620,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="5" max="5" chance="3.571429" /> <!-- Sayha's Blessing - Sealed -->
 			<item id="91780" min="10" max="10" chance="3.571429" /> <!-- Old Battle Scroll - Sealed -->
@@ -657,6 +679,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" chance="100" /> <!-- Talisman of Authority - Sealed -->
 			<item id="98611" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Ornaments - Sealed -->
@@ -732,6 +755,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Talisman of Authority - Sealed -->
 		</capsuled_items>
@@ -747,6 +771,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Talisman of Authority - Sealed -->
 		</capsuled_items>
@@ -782,6 +807,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40118" level="1" /> <!-- Scroll of Escape: Antharas' Lair Interior -->
 		</skills>
@@ -796,6 +822,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93338" name="High-grade Red Lantern - 1st Place (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- XP +12,000,000, SP +32,400. -->
@@ -1036,6 +1063,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93397" min="1" max="1" chance="50" /> <!-- Package: Deton's Request Lv. 2 (Time-limited) -->
 			<item id="90907" min="7" max="7" chance="50" /> <!-- Soulshot Ticket - Sealed -->
@@ -1054,6 +1082,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93398" min="1" max="1" chance="50" /> <!-- Package: Deton's Request Lv. 3 (Time-limited) -->
 			<item id="90907" min="10" max="10" chance="50" /> <!-- Soulshot Ticket - Sealed -->
@@ -1072,6 +1101,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93399" min="1" max="1" chance="50" /> <!-- Package: Deton's Request Lv. 4 (Time-limited) -->
 			<item id="90907" min="15" max="15" chance="50" /> <!-- Soulshot Ticket - Sealed -->
@@ -1090,6 +1120,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93400" min="1" max="1" chance="33.33333" /> <!-- Package: Deton's Request Lv. 5 (Time-limited) -->
 			<item id="90907" min="20" max="20" chance="33.33333" /> <!-- Soulshot Ticket - Sealed -->
@@ -1109,6 +1140,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93401" min="1" max="1" chance="20" /> <!-- Package: Deton's Request Lv. 6 (Time-limited) -->
 			<item id="93397" min="1" max="1" chance="20" /> <!-- Package: Deton's Request Lv. 2 (Time-limited) -->
@@ -1130,6 +1162,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93402" min="1" max="1" chance="14.28571" /> <!-- Package: Deton's Request Lv. 7 (Time-limited) -->
 			<item id="93397" min="1" max="1" chance="14.28571" /> <!-- Package: Deton's Request Lv. 2 (Time-limited) -->
@@ -1153,6 +1186,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93403" min="1" max="1" chance="12.5" /> <!-- Package: Deton's Request Lv. 8 (Time-limited) -->
 			<item id="93398" min="1" max="1" chance="12.5" /> <!-- Package: Deton's Request Lv. 3 (Time-limited) -->
@@ -1177,6 +1211,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93404" min="1" max="1" chance="12.5" /> <!-- Package: Deton's Request Lv. 9 (Time-limited) -->
 			<item id="93399" min="1" max="1" chance="12.5" /> <!-- Package: Deton's Request Lv. 4 (Time-limited) -->
@@ -1201,6 +1236,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93405" min="1" max="1" chance="12.5" /> <!-- Package: Deton's Request Lv. 10 (Time-limited) -->
 			<item id="93400" min="1" max="1" chance="12.5" /> <!-- Package: Deton's Request Lv. 5 (Time-limited) -->
@@ -1225,6 +1261,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49683" min="1" max="1" chance="20" /> <!-- Talisman of Baium -->
 			<item id="93401" min="1" max="1" chance="20" /> <!-- Package: Deton's Request Lv. 6 (Time-limited) -->
@@ -1243,6 +1280,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40117" level="1" /> <!-- Summon Deton -->
 		</skills>
@@ -1257,6 +1295,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="PEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="1000" max="1000" chance="100" /> <!-- L-Coin -->
 		</capsuled_items>
@@ -1272,6 +1311,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40129" level="1" /> <!-- Stone: Enchant A-grade Weapon - Event -->
 		</skills>
@@ -1287,6 +1327,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40130" level="1" /> <!-- Stone: Enchant A-grade Armor - Event -->
 		</skills>
@@ -1320,6 +1361,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91911" min="5" max="5" chance="25" /> <!-- Sayha's Buff Scroll - Sealed -->
 			<item id="90907" min="5" max="5" chance="25" /> <!-- Soulshot Ticket - Sealed -->
@@ -1340,6 +1382,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91911" min="7" max="7" chance="25" /> <!-- Sayha's Buff Scroll - Sealed -->
 			<item id="90907" min="10" max="10" chance="25" /> <!-- Soulshot Ticket - Sealed -->
@@ -1360,6 +1403,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91911" min="10" max="10" chance="11.11111" /> <!-- Sayha's Buff Scroll - Sealed -->
 			<item id="90907" min="30" max="30" chance="11.11111" /> <!-- Soulshot Ticket - Sealed -->
@@ -1383,6 +1427,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93301" min="10" max="10" chance="100" /> <!-- Cloak of Protection - Sealed -->
 		</capsuled_items>
@@ -1398,6 +1443,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93128" min="10" max="10" chance="100" /> <!-- Agathion Ignis - Sealed -->
 		</capsuled_items>
@@ -1413,6 +1459,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93129" min="10" max="10" chance="100" /> <!-- Agathion Nebula - Sealed -->
 		</capsuled_items>
@@ -1428,6 +1475,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93130" min="10" max="10" chance="100" /> <!-- Agathion Procella - Sealed -->
 		</capsuled_items>
@@ -1443,6 +1491,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93131" min="10" max="10" chance="100" /> <!-- Agathion Petram - Sealed -->
 		</capsuled_items>
@@ -1458,6 +1507,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93132" min="10" max="10" chance="100" /> <!-- Agathion Joy - Sealed -->
 		</capsuled_items>
@@ -1473,6 +1523,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91864" min="10" max="10" chance="100" /> <!-- Dragon Belt Pack - Sealed -->
 		</capsuled_items>
@@ -1488,6 +1539,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91767" min="10" max="10" chance="100" /> <!-- Enchant Kit: Talisman of Aden - Sealed -->
 		</capsuled_items>
@@ -1503,6 +1555,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92020" min="10" max="10" chance="100" /> <!-- Enchant Kit: Talisman of Eva - Sealed -->
 		</capsuled_items>
@@ -1515,6 +1568,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -1525,6 +1579,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93385" name="Spellbook: Frozen Field" type="EtcItem">
 		<!-- A spellbook for learning the Frozen Field skill. <Class>. Death Knight (Elf). <Skill effect>. A cone of frost damages a certain area and freezes the enemies. The amount of inflicted damage depends on your P. Atk. -->
@@ -1532,6 +1587,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93386" name="Spellbook: Lightning Storm" type="EtcItem">
 		<!-- A spellbook for learning the Lightning Storm skill. <Class>. Death Knight (Dark Elf). <Skill effect>. A lightning storm damages a certain area. The amount of inflicted damage depends on character's P. Atk. -->
@@ -1539,6 +1595,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93387" name="Spellbook: Ultimate Death Knight Transformation" type="EtcItem">
 		<!-- A spellbook for learning the Ultimate Death Knight skill. <Class>. Death Knight (all races). <Skill effect>. Increases P. Atk. Increases P. Def. Increases Critical Damage for basic attacks and P. skills. Increases Atk. Spd. Increases Speed. Increases Resistance to All Weapons. Increases Holy Resistance. Decreases Received Healing penalty. -->
@@ -1546,6 +1603,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93388" name="Spellbook: Death Guard" type="EtcItem">
 		<!-- A spellbook for learning the Death Guard skill. <Class>. Death Messenger (all races). <Skill effect>. Decreases received damage. Increases P./ M. Def. With a certain chance, creates a barrier when hit. When the barrier is created, Max HP is increased and HP is momentarily recovered. -->
@@ -1553,6 +1611,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93389" name="Spellbook: Call of Flame" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Call of Flame skill. <Class>. Death Messenger (Human). <Skill effect>. The sword is set aflame. With a certain chance, decreases the enemy's HP and P./ M. Def. on attack. -->
@@ -1560,6 +1619,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93390" name="Spellbook: Call of Frost" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Call of Frost skill. <Class>. Death Messenger (Elf). <Skill effect>. The sword is imbued with the frost energy. With a certain chance, decreases the enemy's Atk. Spd., Casting Spd. and Speed on attack. -->
@@ -1567,6 +1627,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93391" name="Spellbook: Call of Lightning" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Call of Lightning skill. <Class>. Death Messenger (Dark Elf). <Skill effect>. The sword is imbued with the lightning energy. With a certain chance, temporarily makes the enemy unable to attack. -->
@@ -1574,6 +1635,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93392" name="Spellbook: Bone Cage" type="EtcItem">
 		<!-- A spellbook for learning the Bone Cage skill. <Class>. Death Messenger (all races). <Skill effect>. Puts the enemy into the bone cage. The imprisoned enemies cannot be attacked as well as they cannot move and recover. An additional effect depends on the character's race. -->
@@ -1581,6 +1643,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93393" name="Kit: 10 Reinforced Jewel Boxes" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1593,6 +1656,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92034" min="10" max="10" chance="100" /> <!-- Reinforced Jewelry Box -->
 		</capsuled_items>
@@ -1608,6 +1672,7 @@
 		<set name="etcitem_type" val="GIANT_ENCHT_ATTR_INC_PROP_ENCHT_WP" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40132" level="1" /> <!-- Improved Stone: Enchant A-grade Weapon - Event -->
 		</skills>
@@ -1623,6 +1688,7 @@
 		<set name="etcitem_type" val="GIANT_ENCHT_ATTR_INC_PROP_ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40133" level="1" /> <!-- Improved Stone: Enchant A-grade Armor - Event -->
 		</skills>
@@ -1636,6 +1702,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93346" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 1 (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -1649,6 +1716,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93347" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 2 (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -1662,6 +1730,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93348" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 3 (Time-limited) - Sealed -->
 		</capsuled_items>
@@ -1675,6 +1744,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93349" min="1" max="1" chance="100" /> <!-- Deton's Request Lv. 4 (Time-limited) - Sealed -->
 		</capsuled_items>

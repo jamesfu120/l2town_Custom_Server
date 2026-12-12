@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.loginserver.enums;
 
+/**
+ * Represents the possible outcomes of a login attempt.<br>
+ * This enum is used to communicate success or failure states to the client.
+ */
 public enum LoginResult
 {
 	INVALID_PASSWORD,

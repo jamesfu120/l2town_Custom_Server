@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.classchange.ExRequestClassChangeUi;
 
 /**
+ * Handles the client request to verify a character's class change.<br>
+ * This packet ensures that all requirements for changing a {@code PlayerClass} are met.<br>
+ * It validates the current state of the player and any associated quest progress.
  * @author Mobius
  */
 public class ExRequestClassChangeVerifying extends ClientPacket
@@ -91,6 +94,13 @@ public class ExRequestClassChangeVerifying extends ClientPacket
 		player.sendPacket(ExRequestClassChangeUi.STATIC_PACKET);
 	}
 	
+	/**
+	 * Verifies if the {@code Player} has completed the required tutorial.<br>
+	 * This check is skipped if tutorials are disabled in the configuration.<br>
+	 * It checks for the completion of a specific quest state.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the requirements are met, {@code false} otherwise.
+	 */
 	private boolean firstClassCheck(Player player)
 	{
 		if (PlayerConfig.DISABLE_TUTORIAL)
@@ -102,6 +112,13 @@ public class ExRequestClassChangeVerifying extends ClientPacket
 		return (qs != null) && qs.isCompleted();
 	}
 	
+	/**
+	 * Performs the second validation check for a class change.<br>
+	 * It checks if the player has completed the required quest.<br>
+	 * This check is skipped if tutorials are disabled in {@code PlayerConfig}.
+	 * @param player The {@code Player} object to validate.
+	 * @return {@code true} if the requirements are met, {@code false} otherwise.
+	 */
 	private boolean secondClassCheck(Player player)
 	{
 		if (PlayerConfig.DISABLE_TUTORIAL)
@@ -113,6 +130,13 @@ public class ExRequestClassChangeVerifying extends ClientPacket
 		return (qs != null) && qs.isCompleted();
 	}
 	
+	/**
+	 * Verifies if the {@code Player} has completed a specific quest.<br>
+	 * This check is skipped if tutorials are disabled in {@code PlayerConfig}.<br>
+	 * It checks for the completion of the "Q11026_PathOfDestinyConviction" quest.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	private boolean thirdClassCheck(Player player)
 	{
 		if (PlayerConfig.DISABLE_TUTORIAL)
@@ -124,6 +148,13 @@ public class ExRequestClassChangeVerifying extends ClientPacket
 		return (qs != null) && qs.isCompleted();
 	}
 	
+	/**
+	 * Verifies if the {@code Player} has completed a specific quest.<br>
+	 * This check is skipped if tutorials are disabled in {@code PlayerConfig}.<br>
+	 * It checks for the completion of the "Q11027_PathOfDestinyOvercome" quest.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the requirements are met, otherwise {@code false}.
+	 */
 	private boolean fourthClassCheck(Player player)
 	{
 		if (PlayerConfig.DISABLE_TUTORIAL)

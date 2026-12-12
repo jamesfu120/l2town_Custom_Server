@@ -27,15 +27,30 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of a creature's maximum beast points.<br>
+ * It applies changes to the {@code Stat.BEAST_POINTS} stat for affected entities.
  * @author Mobius
  */
 public class ModifyBeastPointsMax extends AbstractStatAddEffect
 {
+	/**
+	 * This constructor initializes the effect with specific stat modifications.<br>
+	 * It uses the provided {@code StatSet} to define how beast points are adjusted.<br>
+	 * The modification is applied to the {@code Stat.BEAST_POINTS_ADD} stat.
+	 * @param params The set of statistics to be modified.
+	 */
 	public ModifyBeastPointsMax(StatSet params)
 	{
 		super(params, Stat.BEAST_POINTS_ADD);
 	}
 	
+	/**
+	 * Applies a beast point increase to the target creature.<br>
+	 * This method updates the player's maximum beast points and current values.<br>
+	 * It checks if the {@code effected} entity is a valid {@code Player}.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

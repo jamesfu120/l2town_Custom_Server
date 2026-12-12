@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
 /**
+ * Defines the different types of competitions available in the Olympiad system.<br>
+ * This enum is used to categorize and identify specific competition modes.
  * @author DS
  */
 public enum CompetitionType
@@ -27,11 +29,21 @@ public enum CompetitionType
 	
 	private final String _name;
 	
+	/**
+	 * Creates a new {@code CompetitionType} instance.<br>
+	 * Sets the internal name of the competition type.
+	 * @param name The string value to assign as the name.
+	 */
 	CompetitionType(String name)
 	{
 		_name = name;
 	}
 	
+	/**
+	 * Returns the internal name of the {@code CompetitionType}.<br>
+	 * This is useful for identifying the type in a human-readable format.
+	 * @return The string representation of the competition type.
+	 */
 	@Override
 	public String toString()
 	{

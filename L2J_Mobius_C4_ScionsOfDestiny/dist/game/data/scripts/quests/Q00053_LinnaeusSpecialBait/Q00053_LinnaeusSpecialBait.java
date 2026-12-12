@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Linnaeus Special Bait (53)
+ */
 public class Q00053_LinnaeusSpecialBait extends Quest
 {
 	// Item
@@ -54,11 +57,11 @@ public class Q00053_LinnaeusSpecialBait extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31577-03.htm"))
+		if (event.equals("31577-03.htm") && st.isCreated() && (player.getLevel() >= 60))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31577-07.htm"))
+		else if (event.equals("31577-07.htm") && st.isCond(2) && hasQuestItems(player, CRIMSON_DRAKE_HEART))
 		{
 			htmltext = "31577-06.htm";
 			takeItems(player, CRIMSON_DRAKE_HEART, -1);
@@ -84,7 +87,7 @@ public class Q00053_LinnaeusSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (getQuestItemsCount(player, CRIMSON_DRAKE_HEART) == 100) ? "31577-04.htm" : "31577-05.htm";
+				htmltext = (getQuestItemsCount(player, CRIMSON_DRAKE_HEART) >= 100) ? "31577-04.htm" : "31577-05.htm";
 				break;
 			}
 			case State.COMPLETED:

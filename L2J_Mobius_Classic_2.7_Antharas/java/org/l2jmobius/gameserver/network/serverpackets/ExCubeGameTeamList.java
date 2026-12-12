@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of the game team list to the client.<br>
+ * It contains information about all teams currently active in the {@code ExCube} game mode.
  * @author mrTJO
  */
 public class ExCubeGameTeamList extends ServerPacket
@@ -36,10 +38,12 @@ public class ExCubeGameTeamList extends ServerPacket
 	private final int _roomNumber;
 	
 	/**
-	 * Show Minigame Waiting List to Player
-	 * @param redPlayers Red Players List
-	 * @param bluePlayers Blue Players List
-	 * @param roomNumber Arena/Room ID
+	 * Creates a new {@code ExCubeGameTeamList} packet.<br>
+	 * This packet displays the waiting list for a minigame.<br>
+	 * It stores the players for both teams and the room identifier.
+	 * @param redPlayers The list of players on the red team.
+	 * @param bluePlayers The list of players on the blue team.
+	 * @param roomNumber The unique ID of the arena or room.
 	 */
 	public ExCubeGameTeamList(List<Player> redPlayers, List<Player> bluePlayers, int roomNumber)
 	{

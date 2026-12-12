@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * A Dark Twilight (626)
+ */
 public class Q00626_ADarkTwilight extends Quest
 {
 	// NPC
@@ -81,17 +84,22 @@ public class Q00626_ADarkTwilight extends Quest
 		{
 			case "31517-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "reward1":
 			{
-				if (getQuestItemsCount(player, BLOOD_OF_SAINT) == 300)
+				if (getQuestItemsCount(player, BLOOD_OF_SAINT) >= 300)
 				{
 					htmltext = "31517-07.htm";
 					takeItems(player, BLOOD_OF_SAINT, 300);
 					addExpAndSp(player, 162773, 12500);
-					st.exitQuest(false, true);
+					st.exitQuest(true, true);
 				}
 				else
 				{
@@ -101,12 +109,12 @@ public class Q00626_ADarkTwilight extends Quest
 			}
 			case "reward2":
 			{
-				if (getQuestItemsCount(player, BLOOD_OF_SAINT) == 300)
+				if (getQuestItemsCount(player, BLOOD_OF_SAINT) >= 300)
 				{
 					htmltext = "31517-07.htm";
 					takeItems(player, BLOOD_OF_SAINT, 300);
 					giveAdena(player, 100000, true);
-					st.exitQuest(false, true);
+					st.exitQuest(true, true);
 				}
 				else
 				{
@@ -158,7 +166,14 @@ public class Q00626_ADarkTwilight extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
+		// The blood goes to a random party member who is on the step.
+		final Player member = getRandomPartyMember(player, 1);
+		if (member == null)
+		{
+			return;
+		}
+		
+		final QuestState st = getQuestState(member, false);
 		if ((st == null) || !st.isCond(1))
 		{
 			return;
@@ -166,10 +181,10 @@ public class Q00626_ADarkTwilight extends Quest
 		
 		if (getRandom(1000000) < CHANCES.get(npc.getId()))
 		{
-			giveItems(player, BLOOD_OF_SAINT, 1);
-			if (getQuestItemsCount(player, BLOOD_OF_SAINT) < 300)
+			giveItems(member, BLOOD_OF_SAINT, 1);
+			if (getQuestItemsCount(member, BLOOD_OF_SAINT) < 300)
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 			else
 			{

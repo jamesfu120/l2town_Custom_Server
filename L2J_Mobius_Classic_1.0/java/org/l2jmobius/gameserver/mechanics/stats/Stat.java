@@ -1,21 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.stats;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.OptionalDouble;
 import java.util.function.DoubleBinaryOperator;
@@ -54,8 +60,8 @@ import org.l2jmobius.gameserver.mechanics.stats.finalizers.VampiricChanceFinaliz
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * Enum of basic stats.
- * @author mkizub
+ * Basic in-game statistics registry identifying attribute and mechanic types.
+ * @author mkizub, Mobius
  */
 public enum Stat
 {
@@ -311,21 +317,43 @@ public enum Stat
 	private final Double _resetAddValue;
 	private final Double _resetMulValue;
 	
+	/**
+	 * Returns the XML name of this stat.
+	 * @return the XML name string
+	 */
 	public String getValue()
 	{
 		return _value;
 	}
 	
+	/**
+	 * Constructs a stat backed by the given XML name using default finalizer and math functions.
+	 * @param xmlString XML name identifying this stat
+	 */
 	Stat(String xmlString)
 	{
 		this(xmlString, Stat::defaultValue, MathUtil::add, MathUtil::mul, 0, 1);
 	}
 	
+	/**
+	 * Constructs a stat with the given XML name and value finalizer using default math functions.
+	 * @param xmlString XML name identifying this stat
+	 * @param valueFinalizer function that finalizes this stat value
+	 */
 	Stat(String xmlString, IStatFunction valueFinalizer)
 	{
 		this(xmlString, valueFinalizer, MathUtil::add, MathUtil::mul, 0, 1);
 	}
 	
+	/**
+	 * Constructs a stat with the given XML name, finalizer, add/multiply operators and reset baselines.
+	 * @param xmlString XML name identifying this stat
+	 * @param valueFinalizer function that finalizes this stat value
+	 * @param addFunction operator combining additive modifiers
+	 * @param mulFunction operator combining multiplicative modifiers
+	 * @param resetAddValue additive baseline applied on reset
+	 * @param resetMulValue multiplicative baseline applied on reset
+	 */
 	Stat(String xmlString, IStatFunction valueFinalizer, DoubleBinaryOperator addFunction, DoubleBinaryOperator mulFunction, double resetAddValue, double resetMulValue)
 	{
 		_value = xmlString;
@@ -336,24 +364,37 @@ public enum Stat
 		_resetMulValue = resetMulValue;
 	}
 	
-	public static Stat valueOfXml(String name)
+	private static final Map<String, Stat> BY_XML_NAME = new HashMap<>(values().length);
+	static
 	{
-		String internName = name.intern();
 		for (Stat s : values())
 		{
-			if (s.getValue().equals(internName))
-			{
-				return s;
-			}
+			BY_XML_NAME.put(s.getValue(), s);
 		}
-		
-		throw new NoSuchElementException("Unknown name '" + internName + "' for enum " + Stat.class.getSimpleName());
 	}
 	
 	/**
-	 * @param creature
-	 * @param baseValue
-	 * @return the final value
+	 * Returns the stat registered under the given XML name.
+	 * @param name XML name to look up
+	 * @return the matching stat
+	 * @throws NoSuchElementException if no stat matches the name
+	 */
+	public static Stat valueOfXml(String name)
+	{
+		final String internName = name.intern();
+		final Stat stat = BY_XML_NAME.get(internName);
+		if (stat == null)
+		{
+			throw new NoSuchElementException("Unknown name '" + internName + "' for enum " + Stat.class.getSimpleName());
+		}
+		return stat;
+	}
+	
+	/**
+	 * Finalizes this stat for the given creature, falling back to the default value on error.
+	 * @param creature creature to compute the stat for
+	 * @param baseValue optional base value
+	 * @return the finalized stat value
 	 */
 	public double finalize(Creature creature, OptionalDouble baseValue)
 	{
@@ -368,31 +409,64 @@ public enum Stat
 		}
 	}
 	
+	/**
+	 * Applies this stat add operator to combine the given values.
+	 * @param oldValue current accumulated value
+	 * @param value value to add
+	 * @return the combined result
+	 */
 	public double functionAdd(double oldValue, double value)
 	{
 		return _addFunction.applyAsDouble(oldValue, value);
 	}
 	
+	/**
+	 * Applies this stat multiply operator to combine the given values.
+	 * @param oldValue current accumulated value
+	 * @param value multiplier to apply
+	 * @return the combined result
+	 */
 	public double functionMul(double oldValue, double value)
 	{
 		return _mulFunction.applyAsDouble(oldValue, value);
 	}
 	
+	/**
+	 * Returns the additive baseline applied on reset.
+	 * @return the reset add value
+	 */
 	public Double getResetAddValue()
 	{
 		return _resetAddValue;
 	}
 	
+	/**
+	 * Returns the multiplicative baseline applied on reset.
+	 * @return the reset multiply value
+	 */
 	public Double getResetMulValue()
 	{
 		return _resetMulValue;
 	}
 	
+	/**
+	 * Computes the weapon base value of the given stat for the creature via its finalizer.
+	 * @param creature creature to compute the value for
+	 * @param stat stat whose weapon base value is computed
+	 * @return the weapon base value
+	 */
 	public static double weaponBaseValue(Creature creature, Stat stat)
 	{
 		return stat._valueFinalizer.calcWeaponBaseValue(creature, stat);
 	}
 	
+	/**
+	 * Computes the default stat value, using the base when present or move-type contribution otherwise.
+	 * @param creature creature to compute the stat for
+	 * @param base optional base value
+	 * @param stat stat being computed
+	 * @return the default stat value
+	 */
 	public static double defaultValue(Creature creature, OptionalDouble base, Stat stat)
 	{
 		final double mul = creature.getStat().getMulValue(stat);
@@ -400,6 +474,13 @@ public enum Stat
 		return base.isPresent() ? defaultValue(creature, stat, base.getAsDouble()) : mul * (add + creature.getStat().getMoveTypeValue(stat, creature.getMoveType()));
 	}
 	
+	/**
+	 * Computes the default stat value by applying multiplier, addition and move-type contribution to the base.
+	 * @param creature creature to compute the stat for
+	 * @param stat stat being computed
+	 * @param baseValue base value before modifiers
+	 * @return the default stat value
+	 */
 	public static double defaultValue(Creature creature, Stat stat, double baseValue)
 	{
 		final double mul = creature.getStat().getMulValue(stat);

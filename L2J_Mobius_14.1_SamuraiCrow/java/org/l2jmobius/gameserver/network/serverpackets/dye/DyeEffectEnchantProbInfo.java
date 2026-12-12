@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the probability of applying an enchantment effect to a dye.<br>
+ * It is sent to the client to display relevant success rates for dyeing items.
  * @author CostyKiller
  */
 public class DyeEffectEnchantProbInfo extends ServerPacket
@@ -34,6 +36,12 @@ public class DyeEffectEnchantProbInfo extends ServerPacket
 	private final int _category;
 	private final int _slotId;
 	
+	/**
+	 * Creates a new {@code DyeEffectEnchantProbInfo} object.<br>
+	 * This constructor initializes the dye effect data for a specific item.
+	 * @param category The category of the dye effect.
+	 * @param slotId The unique identifier for the item slot.
+	 */
 	public DyeEffectEnchantProbInfo(int category, int slotId)
 	{
 		_category = category;

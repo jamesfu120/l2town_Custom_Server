@@ -30,9 +30,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerFi
 import org.l2jmobius.gameserver.mechanics.fishing.FishingEndReason;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -98,6 +98,11 @@ public class Q00938_TheFishermansOtherHobby extends Quest
 			}
 			case "Guild-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -109,7 +114,7 @@ public class Q00938_TheFishermansOtherHobby extends Quest
 					takeItems(player, NIMBLE_FISH, NIMBLE_FISH_NEEDED);
 					giveItems(player, SANTIAGOS_REEL_FRAGMENT, 2);
 					addFactionPoints(player, Faction.FISHING_GUILD, 100);
-					qs.exitQuest(QuestType.REPEATABLE, true);
+					qs.exitQuest(QuestFinishType.REPEATABLE, true);
 					htmltext = event;
 				}
 				break;

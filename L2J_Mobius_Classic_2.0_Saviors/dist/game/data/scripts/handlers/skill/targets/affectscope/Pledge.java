@@ -32,10 +32,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
+ * Handles the logic for {@code AffectScope} targets associated with a pledge.<br>
+ * This class determines how effects are applied to pledged entities within the game world.
  * @author Nik
  */
 public class Pledge implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all affected objects based on the skill's scope.<br>
+	 * This method applies a specific action to each valid target found.<br>
+	 * It filters targets by range, limit, and clan membership.
+	 * @param creature The {@code Creature} who is casting the skill.
+	 * @param target The primary {@code WorldObject} being targeted.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -99,6 +110,11 @@ public class Pledge implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value representing the pledge type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of probabilities for creating homunculi to the client.<br>
+ * It contains data used by {@code HomunculusCreationData} to determine success rates.
  * @author Index
  */
 public class ExHomunculusCreateProbabilityList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * This constructor initializes a new {@code ExHomunculusCreateProbabilityList} packet.<br>
+	 * It stores the {@code Player} who will receive the data.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExHomunculusCreateProbabilityList(Player player)
 	{
 		_player = player;
@@ -54,9 +61,10 @@ public class ExHomunculusCreateProbabilityList extends ServerPacket
 		{
 			for (Double[] homunculusChance : HomunculusCreationData.getInstance().getDefaultTemplate().getCreationChance())
 			{
-				if (HomunculusData.getInstance().getTemplate(homunculusChance[0].intValue()).getType() == type)
+				final int chanceId = homunculusChance[0].intValue();
+				if (HomunculusData.getInstance().getTemplate(chanceId).getType() == type)
 				{
-					buffer.writeInt(homunculusChance[0].intValue());
+					buffer.writeInt(chanceId);
 					buffer.writeInt((int) (homunculusChance[1] * 1000000));
 				}
 			}

@@ -24,17 +24,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target siege artefact.
+ * This class handles the logic for targeting a siege artefact.<br>
+ * It allows skills to interact specifically with {@code WorldObject} instances that represent holy items.
  * @author Nik
  */
 public class HolyThing implements ITargetTypeHandler
 {
+	/**
+	 * Returns the specific {@code TargetType} for this handler.<br>
+	 * This identifies the target category used by the skill.
+	 * @return The {@code TargetType} enum value associated with this class.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.HOLYTHING;
 	}
 	
+	/**
+	 * Determines the valid target for a specific skill.<br>
+	 * It checks if the current target of the {@code creature} is an artefact.<br>
+	 * If the target is invalid, it may send a system message to the player.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether to prevent the creature from moving.
+	 * @param sendMessage Whether to send a message if the target is invalid.
+	 * @return The valid {@code WorldObject} target, or {@code null} if no valid target exists.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

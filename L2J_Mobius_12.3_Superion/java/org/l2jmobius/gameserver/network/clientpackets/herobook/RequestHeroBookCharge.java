@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookCharge;
 import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookInfo;
 
 /**
+ * This packet is sent by the client to request a charge for a hero book.<br>
+ * It triggers the server to process the charging logic via {@code HeroBookManager}.
  * @author Index
  */
 public class RequestHeroBookCharge extends ClientPacket

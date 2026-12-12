@@ -33,12 +33,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet containing extended user view information.<br>
+ * It is used to synchronize specific player data with the client.
  * @author Mobius
  */
 public class ExUserViewInfoParameter extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExUserViewInfoParameter} object.<br>
+	 * This constructor initializes the packet with specific player data.
+	 * @param player The {@code Player} instance to associate with this packet.
+	 */
 	public ExUserViewInfoParameter(Player player)
 	{
 		_player = player;
@@ -55,22 +62,21 @@ public class ExUserViewInfoParameter extends ServerPacket
 		// Number of parameters.
 		buffer.writeInt(185);
 		
-		// XXX Attack Section
-		// P. Atk. (%)
+		// Attack section percentage.
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getPAtk() / PlayerConfig.MAX_PATK) * 100);
 		
 		// P. Atk. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getPAtk());
+		buffer.writeInt((int) stat.getAdd(Stat.PHYSICAL_ATTACK));
 		
 		// M. Atk. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((_player.getMAtk() / PlayerConfig.MAX_MATK) * 100);
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGIC_ATTACK) - 1) * 10000));
 		
 		// M. Atk. (num)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getMAtk());
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_ATTACK));
 		
 		// Soulshot Damage - Activation
 		buffer.writeShort(index++);
@@ -78,7 +84,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Spiritshot Damage - Activation
 		buffer.writeShort(index++);
-		buffer.writeInt((_player.isChargedShot(ShotType.BLESSED_SPIRITSHOTS) || _player.isChargedShot(ShotType.SPIRITSHOTS)) ? (10000 + (_player.getActiveShappireJewel() != null ? (int) _player.getActiveShappireJewel().getBonus() * 1000 : 0)) : 0);
+		buffer.writeInt((_player.isChargedShot(ShotType.BLESSED_SPIRITSHOTS) || _player.isChargedShot(ShotType.SPIRITSHOTS)) ? (10000 + (_player.getActiveSapphireJewel() != null ? (int) _player.getActiveSapphireJewel().getBonus() * 1000 : 0)) : 0);
 		
 		// Soulshot Damage - Enchanted Weapons
 		buffer.writeShort(index++);
@@ -90,23 +96,23 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Soulshot Damage - Misc.
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getActiveRubyJewel() != null ? (int) _player.getActiveRubyJewel().getBonus() * 1000 : 0);
+		buffer.writeInt((int) ((stat.getValue(Stat.SHOTS_BONUS) - 1) * 10000));
 		
 		// Spiritshot Damage - Misc.
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getActiveShappireJewel() != null ? (int) _player.getActiveShappireJewel().getBonus() * 1000 : 0);
+		buffer.writeInt((int) ((stat.getValue(Stat.SHOTS_BONUS) - 1) * 10000));
 		
 		// Basic PvP Damage
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PVP_PHYSICAL_ATTACK_DAMAGE) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVP_PHYSICAL_ATTACK_DAMAGE, 100) - 100) * 100));
 		
 		// P. Skill Damage in PvP
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PVP_PHYSICAL_SKILL_DAMAGE) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVP_PHYSICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
 		// M. Skill Damage in PvP
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PVP_MAGICAL_SKILL_DAMAGE) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVP_MAGICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
 		// Inflicted PvP Damage
 		buffer.writeShort(index++);
@@ -118,15 +124,15 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Basic PvE Damage
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PVE_PHYSICAL_ATTACK_DAMAGE) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVE_PHYSICAL_ATTACK_DAMAGE, 100) - 100) * 100));
 		
 		// P. Skill Damage in PvE
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PVE_PHYSICAL_SKILL_DAMAGE) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVE_PHYSICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
 		// M. Skill Damage in PvE
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PVE_MAGICAL_SKILL_DAMAGE) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVE_MAGICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
 		// PvE Damage
 		buffer.writeShort(index++);
@@ -138,15 +144,15 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Basic Power
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.AUTO_ATTACK_DAMAGE_BONUS));
+		buffer.writeInt(0);
 		
 		// P. Skill Power
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.PHYSICAL_SKILL_POWER) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.PHYSICAL_SKILL_POWER, 100) - 100) * 100));
 		
 		// M. Skill Power
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.MAGICAL_SKILL_POWER) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.MAGICAL_SKILL_POWER, 100) - 100) * 100));
 		
 		// AoE Skill Damage
 		buffer.writeShort(index++);
@@ -192,22 +198,21 @@ public class ExUserViewInfoParameter extends ServerPacket
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.PISTOLS) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// XXX Defense Section
-		// P. Def. (%)
+		// Defense Section P defense percentage.
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getTemplate().getBasePDef() / _player.getPDef()) * 100);
 		
 		// P. Def. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getPDef());
+		buffer.writeInt((int) stat.getAdd(Stat.PHYSICAL_DEFENCE));
 		
 		// M. Def. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((_player.getTemplate().getBaseMDef() / _player.getMDef()) * 100);
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGICAL_DEFENCE) - 1) * 10000));
 		
 		// M. Def. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getMDef());
+		buffer.writeInt((int) stat.getAdd(Stat.MAGICAL_DEFENCE));
 		
 		// Soulshot Damage Resistance
 		buffer.writeShort(index++);
@@ -235,7 +240,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// PvP Damage Decrease
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVP_PHYSICAL_ATTACK_DEFENCE));
+		buffer.writeInt(0);
 		
 		// Received basic PvE Damage
 		buffer.writeShort(index++);
@@ -255,7 +260,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// PvE Damage Decrease
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVE_PHYSICAL_ATTACK_DEFENCE));
+		buffer.writeInt(0);
 		
 		// Received basic damage power
 		buffer.writeShort(index++);
@@ -324,7 +329,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Shield Defence Rate
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getShldDef());
+		buffer.writeInt((int) ((stat.getMul(Stat.SHIELD_DEFENCE_RATE) - 1) * 10000));
 		
 		// M. Damage Resistance (%)
 		buffer.writeShort(index++);
@@ -354,22 +359,21 @@ public class ExUserViewInfoParameter extends ServerPacket
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// XXX Accuracy Section
-		// P. Accuracy (%)
+		// Accuracy section P shows accuracy as a percentage.
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.ACCURACY_COMBAT));
+		buffer.writeInt(0);
 		
 		// P. Accuracy (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getAccuracy());
+		buffer.writeInt((int) stat.getAdd(Stat.ACCURACY_COMBAT));
 		
 		// M. Accuracy (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.ACCURACY_MAGIC));
+		buffer.writeInt(0);
 		
 		// M. Accuracy (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getMagicAccuracy());
+		buffer.writeInt((int) stat.getAdd(Stat.ACCURACY_MAGIC));
 		
 		// Vital Point Attack Rate (%)
 		buffer.writeShort(index++);
@@ -379,14 +383,13 @@ public class ExUserViewInfoParameter extends ServerPacket
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// XXX Evasion Section
-		// P. Evasion (%)
+		// Evasion section percentage.
 		buffer.writeShort(index++);
 		buffer.writeInt(((_player.getEvasionRate() * 100) / PlayerConfig.MAX_EVASION));
 		
 		// P. Evasion (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getEvasionRate());
+		buffer.writeInt((int) stat.getAdd(Stat.EVASION_RATE));
 		
 		// M. Evasion (%)
 		buffer.writeShort(index++);
@@ -394,7 +397,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// M. Evasion (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getMagicEvasionRate());
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_EVASION_RATE));
 		
 		// Received Vital Point Attack Rate (%)
 		buffer.writeShort(index++);
@@ -412,43 +415,41 @@ public class ExUserViewInfoParameter extends ServerPacket
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// XXX Speed Section
-		// Atk. Spd. (%)
+		// Increase speed by X% in the attack section.
 		buffer.writeShort(index++);
 		buffer.writeInt(((_player.getPAtkSpd() * 100) / PlayerConfig.MAX_PATK_SPEED));
 		
 		// Atk. Spd. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getPAtkSpd());
+		buffer.writeInt((int) stat.getAdd(Stat.PHYSICAL_ATTACK_SPEED));
 		
 		// Casting Spd. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((_player.getMAtkSpd() * 100) / PlayerConfig.MAX_MATK_SPEED);
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGIC_ATTACK_SPEED) - 1) * 10000));
 		
 		// Casting Spd. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getMAtkSpd());
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_ATTACK_SPEED));
 		
 		// Speed (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) ((_player.getMoveSpeed() * 100) / PlayerConfig.MAX_RUN_SPEED));
+		buffer.writeInt((int) ((stat.getMul(Stat.RUN_SPEED) - 1) * 10000));
 		
 		// Speed (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getMoveSpeed());
+		buffer.writeInt((int) stat.getAdd(Stat.RUN_SPEED));
 		
-		// XXX Critical Rate Section
-		// Basic Critical Rate (%)
+		// This is the basic critical rate percentage for the critical rate section.
 		buffer.writeShort(index++);
 		buffer.writeInt(stat.getCriticalHit());
 		
 		// Basic Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getCriticalHit());
+		buffer.writeInt((int) stat.getAdd(Stat.CRITICAL_RATE));
 		
 		// P. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getMul(Stat.CRITICAL_RATE_SKILL) - 1) * 10000));
 		
 		// P. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
@@ -456,15 +457,15 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// M. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGIC_CRITICAL_RATE) - 1) * 10000));
 		
 		// M. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_CRITICAL_RATE));
 		
 		// Received basic Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_CRITICAL_RATE, 100) - 100) * 100 * -1));
 		
 		// Received basic Critical Rate (num.)
 		buffer.writeShort(index++);
@@ -472,7 +473,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Received P. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE, 100) - 100) * 100 * -1));
 		
 		// Received P. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
@@ -480,14 +481,13 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// Received M. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE, 100) - 100) * 100 * -1));
 		
 		// Received M. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// XXX Critical Damage Section
-		// Basic Critical Damage (%)
+		// Critical damage section basic critical damage percentage.
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.CRITICAL_DAMAGE) * 100);
 		
@@ -535,8 +535,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// XXX Recovery Section
-		// HP ReCovery Potions' Effect (%)
+		// Recovery section for HP recovery potions' effect percentage.
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.ADDITIONAL_POTION_HP) * 100);
 		
@@ -546,7 +545,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// MP Recovery Potions' Effect (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getValue(Stat.ADDITIONAL_POTION_MP) * 100);
+		buffer.writeInt((int) ((stat.getValue(Stat.ADDITIONAL_POTION_MP, 100) - 100) * 100));
 		
 		// MP Recovery Potions' Effect (num.)
 		buffer.writeShort(index++);
@@ -554,11 +553,11 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// HP Recovery Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getHpRegen());
+		buffer.writeInt(0);
 		
 		// HP Recovery Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getHpRegen());
+		buffer.writeInt((int) stat.getAdd(Stat.REGENERATE_HP_RATE));
 		
 		// HP Recovery Rate while standing (%)
 		buffer.writeShort(index++);
@@ -594,11 +593,11 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// MP Recovery Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getMpRegen());
+		buffer.writeInt(0);
 		
 		// MP Recovery Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getMpRegen());
+		buffer.writeInt((int) stat.getAdd(Stat.REGENERATE_MP_RATE));
 		
 		// MP Recovery Rate while standing (%)
 		buffer.writeShort(index++);
@@ -634,7 +633,7 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// CP Recovery Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(stat.getCpRegen());
+		buffer.writeInt(0);
 		
 		// CP Recovery Rate (num.)
 		buffer.writeShort(index++);
@@ -672,27 +671,25 @@ public class ExUserViewInfoParameter extends ServerPacket
 		buffer.writeShort(index++);
 		buffer.writeInt(_player.isRunning() ? stat.getCpRegen() : 0);
 		
-		// XXX Skill Cooldown Section
-		// P. Skill Cooldown (%)
+		// Skill cooldown percentage section for skill cooldown.
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getReuseTypeValue(1) * 100);
 		
 		// M. Skill Cooldown (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getReuseTypeValue(2) * 100);
+		buffer.writeInt((int) ((stat.getReuseTypeValue(1) - 1) * 10000));
 		
 		// Song/ Dance Cooldown (%)
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getReuseTypeValue(3) * 100);
 		
-		// XXX MP Consumption Section
-		// P. Skill MP Consumption Decrease (%)
+		// The skill MP consumption decrease percentage for the XXX MP Consumption section.
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getMpConsumeTypeValue(1) * 100);
 		
 		// M. Skill MP Consumption Decrease (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getMpConsumeTypeValue(2) * 100);
+		buffer.writeInt((int) ((stat.getMpConsumeTypeValue(1) - 1) * 10000));
 		
 		// Song/ Dance MP Consumption Decrease (%)
 		buffer.writeShort(index++);
@@ -700,18 +697,17 @@ public class ExUserViewInfoParameter extends ServerPacket
 		
 		// P. Skill MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getMpConsumeTypeValue(1) * 100);
+		buffer.writeInt(0);
 		
 		// M. Skill MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) stat.getMpConsumeTypeValue(2) * 100);
+		buffer.writeInt(0);
 		
 		// Song/ Dance MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getMpConsumeTypeValue(3) * 100);
 		
-		// XXX Anomalies Section
-		// Buff Cancel Resistance Bonus (%)
+		// Anomalies section buff cancel resistance bonus (%).
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.RESIST_DISPEL_BUFF) * 100);
 		
@@ -806,15 +802,5 @@ public class ExUserViewInfoParameter extends ServerPacket
 		// Infection Resistance (%)
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getDefenceTrait(TraitType.INFECTION) * 100);
-	}
-	
-	private int calcPercentBonus(PlayerStat stat, Stat statType)
-	{
-		return (int) Math.round((stat.getMul(statType) - 1.0) * 10000.0);
-	}
-	
-	private int calcInvertedPercentBonus(PlayerStat stat, Stat statType)
-	{
-		return (int) Math.round((1.0 - stat.getMul(statType)) * 10000.0);
 	}
 }

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a skill within the {@code cubic} system.<br>
+ * This class handles the logic and conditions required for executing specific skills.
  * @author UnAfraid
  */
 public class CubicSkill extends SkillHolder implements ICubicConditionHolder
@@ -37,6 +39,12 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 	private final List<ICubicCondition> _conditions = new ArrayList<>();
 	private final boolean _targetDebuff;
 	
+	/**
+	 * Creates a new {@code CubicSkill} instance using the provided data.<br>
+	 * This constructor initializes all skill properties from a {@code StatSet}.<br>
+	 * It sets default values if specific keys are missing in the set.
+	 * @param set The {@code StatSet} containing the skill configuration data.
+	 */
 	public CubicSkill(StatSet set)
 	{
 		super(set.getInt("id"), set.getInt("level"));
@@ -47,31 +55,66 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 		_targetDebuff = set.getBoolean("targetDebuff", false);
 	}
 	
+	/**
+	 * Retrieves the trigger rate for this {@code CubicSkill}.<br>
+	 * This value determines how often the skill is activated.
+	 * @return The current trigger rate as an {@code int}.
+	 */
 	public int getTriggerRate()
 	{
 		return _triggerRate;
 	}
 	
+	/**
+	 * Retrieves the success rate of this {@code CubicSkill}.<br>
+	 * This value determines how often the skill succeeds.
+	 * @return The success rate as an {@code int}.
+	 */
 	public int getSuccessRate()
 	{
 		return _successRate;
 	}
 	
+	/**
+	 * Checks if this skill can be used on static objects.<br>
+	 * Returns {@code true} if it is allowed.<br>
+	 * Returns {@code false} otherwise.
+	 * @return the status of whether the skill works on static objects.
+	 */
 	public boolean canUseOnStaticObjects()
 	{
 		return _canUseOnStaticObjects;
 	}
 	
+	/**
+	 * Retrieves the target type for this {@code CubicSkill}.<br>
+	 * This determines what kind of entity can be targeted.
+	 * @return the {@code CubicTargetType} associated with this skill.
+	 */
 	public CubicTargetType getTargetType()
 	{
 		return _targetType;
 	}
 	
+	/**
+	 * Checks if this skill is designed to target a debuff.<br>
+	 * Returns {@code true} if the skill targets a debuff.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The status of whether the skill targets a debuff.
+	 */
 	public boolean isTargetingDebuff()
 	{
 		return _targetDebuff;
 	}
 	
+	/**
+	 * Checks if all requirements for using a {@code Cubic} skill are met.<br>
+	 * It verifies the target's status and evaluates every registered condition.
+	 * @param cubic The {@code Cubic} object associated with the skill.
+	 * @param owner The {@code Creature} who is attempting to use the skill.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if all conditions pass, otherwise {@code false}.
+	 */
 	@Override
 	public boolean validateConditions(Cubic cubic, Creature owner, WorldObject target)
 	{
@@ -96,12 +139,22 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 		return true;
 	}
 	
+	/**
+	 * Adds a new condition to the skill.<br>
+	 * This method stores the provided {@code ICubicCondition} in the internal list.
+	 * @param condition The {@code ICubicCondition} to be added.
+	 */
 	@Override
 	public void addCondition(ICubicCondition condition)
 	{
 		_conditions.add(condition);
 	}
 	
+	/**
+	 * Returns a string representation of the {@code CubicSkill}.<br>
+	 * This includes details like ID, level, and rates.
+	 * @return A formatted string containing all skill properties.
+	 */
 	@Override
 	public String toString()
 	{

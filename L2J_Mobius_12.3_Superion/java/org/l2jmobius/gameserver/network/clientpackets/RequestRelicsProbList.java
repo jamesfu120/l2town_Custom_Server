@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.RelicsProbList;
 
 /**
+ * This packet is sent by the client to request a list of relic probabilities.<br>
+ * It allows the server to provide the necessary data for displaying loot chances.
  * @author Mobius
  */
 public class RequestRelicsProbList extends ClientPacket

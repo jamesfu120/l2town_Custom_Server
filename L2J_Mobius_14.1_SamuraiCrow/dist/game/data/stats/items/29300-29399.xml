@@ -13,7 +13,6 @@
 		<set name="enchant_limit" val="7" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="28253" level="1" /> <!-- Seven Deadly Sins - Merlin -->
 			<skill id="28253" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Seven Deadly Sins - Merlin -->
 			<skill id="28253" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Seven Deadly Sins - Merlin -->
 			<skill id="28253" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Seven Deadly Sins - Merlin -->
@@ -21,6 +20,22 @@
 			<skill id="28253" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Seven Deadly Sins - Merlin -->
 			<skill id="28253" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Seven Deadly Sins - Merlin -->
 			<skill id="28253" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Seven Deadly Sins - Merlin -->
+			<skill id="28262" level="1" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Sin of Gluttony -->
+			<skill id="28262" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Sin of Gluttony -->
+			<skill id="28271" level="1" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Morning Star Aldan Power -->
+			<skill id="28271" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Morning Star Aldan Power -->
 		</skills>
 	</item>
 	<item id="29301" name="Agathion Gowther Charm" additionalName="Lv. 3" type="Armor">
@@ -36,7 +51,6 @@
 		<set name="enchant_limit" val="7" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="28254" level="1" /> <!-- Seven Deadly Sins - Gowther -->
 			<skill id="28254" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Seven Deadly Sins - Gowther -->
 			<skill id="28254" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Seven Deadly Sins - Gowther -->
 			<skill id="28254" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Seven Deadly Sins - Gowther -->
@@ -44,6 +58,22 @@
 			<skill id="28254" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Seven Deadly Sins - Gowther -->
 			<skill id="28254" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Seven Deadly Sins - Gowther -->
 			<skill id="28254" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Seven Deadly Sins - Gowther -->
+			<skill id="28263" level="1" /> <!-- Sin of Lust -->
+			<skill id="28263" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Sin of Lust -->
+			<skill id="28263" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Sin of Lust -->
+			<skill id="28263" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Sin of Lust -->
+			<skill id="28263" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Sin of Lust -->
+			<skill id="28263" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Sin of Lust -->
+			<skill id="28263" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Sin of Lust -->
+			<skill id="28263" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Sin of Lust -->
+			<skill id="28272" level="1" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Twin Bow Herritt Power -->
+			<skill id="28272" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Twin Bow Herritt Power -->
 		</skills>
 	</item>
 	<item id="29302" name="Escanor Agathion Charm" additionalName="Lv. 3" type="Armor">
@@ -59,7 +89,6 @@
 		<set name="enchant_limit" val="7" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="28255" level="1" /> <!-- Seven Deadly Sins - Escanor -->
 			<skill id="28255" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Seven Deadly Sins - Escanor -->
 			<skill id="28255" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Seven Deadly Sins - Escanor -->
 			<skill id="28255" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Seven Deadly Sins - Escanor -->
@@ -67,6 +96,22 @@
 			<skill id="28255" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Seven Deadly Sins - Escanor -->
 			<skill id="28255" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Seven Deadly Sins - Escanor -->
 			<skill id="28255" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Seven Deadly Sins - Escanor -->
+			<skill id="28264" level="1" /> <!-- Sin of Pride -->
+			<skill id="28264" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Sin of Pride -->
+			<skill id="28264" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Sin of Pride -->
+			<skill id="28264" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Sin of Pride -->
+			<skill id="28264" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Sin of Pride -->
+			<skill id="28264" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Sin of Pride -->
+			<skill id="28264" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Sin of Pride -->
+			<skill id="28264" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Sin of Pride -->
+			<skill id="28273" level="1" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Divine Axe Rhitta Power -->
+			<skill id="28273" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Divine Axe Rhitta Power -->
 		</skills>
 	</item>
 	<item id="29303" name="Seven Deadly Sins Agathion's Book of Growth" type="EtcItem">
@@ -1434,7 +1479,6 @@
 		<set name="time" val="10080" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="28249" level="1" /> <!-- Seven Deadly Sins - Hawk -->
 			<skill id="28249" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Seven Deadly Sins - Hawk -->
 			<skill id="28249" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Seven Deadly Sins - Hawk -->
 			<skill id="28249" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Seven Deadly Sins - Hawk -->

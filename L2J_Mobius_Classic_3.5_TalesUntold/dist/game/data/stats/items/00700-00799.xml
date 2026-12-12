@@ -11,6 +11,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="702" name="Wolf Pelt" type="EtcItem">
 		<!-- Gather forty wolf pelts and take them to Trader Lector of the weapons and armor shop. -->
@@ -23,6 +24,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="703" name="Giant Spider's Poison Sac" type="EtcItem">
 		<!-- Giant Spider's Poison Sacs obtained from the dead giant spider. Take this to Priest Yohanes. -->
@@ -35,6 +37,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="704" name="Fever Medicine" type="EtcItem">
 		<!-- Medicine concocted by Priest Yohanes for the students who are ill with fever. Take this to Elias. -->
@@ -47,6 +50,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="706" name="Basilisk's Claw" type="EtcItem">
 		<!-- Basilisk's claw. -->
@@ -59,6 +63,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="707" name="Spore Sac" type="EtcItem">
 		<!-- Sac obtained from the spore fungus. Gather 10 of these and take them to Trader Vollodos. -->
@@ -71,6 +76,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="708" name="Sylph Headband" type="EtcItem">
 		<!-- A Sylph Headband -->
@@ -83,6 +89,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="709" name="Leather Shirt" type="Armor">
 		<set name="icon" val="icon.armor_leather_shirt_i00" />
@@ -499,6 +506,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="740" name="Broken Blade Bottom" type="EtcItem">
 		<!-- Take this, and the upper portion of the blade to Blacksmith Altran. -->
@@ -511,6 +519,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="741" name="Broken Blade Top" type="EtcItem">
 		<!-- Take this, and the lower portion of the blade to Blacksmith Altran. -->
@@ -523,6 +532,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="742" name="Altran's Note" type="EtcItem">
 		<!-- Letter requesting the handle of the sword from Roien. Take this to Grand Master Roien of Sedrick's Training Hall. -->
@@ -535,6 +545,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="743" name="Sword of Sentinel" type="Weapon">
 		<!-- Steel blade issued to those fighters that have been acknowledged as protectors of the woods. -->
@@ -596,6 +607,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="746" name="Alberius' List" type="EtcItem">
 		<!-- Deliver the medicine to Sentinel Berros, Sentinel Veltress, Sentinel Rayen, and Sentinel Gartrandell. -->
@@ -608,6 +620,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="747" name="Wand of Adept" type="Weapon">
 		<!-- The wand presented to those who have finished their studies at the school of magic. -->
@@ -673,6 +686,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="751" name="Cracked Kinship Crystal" type="EtcItem">
 		<set name="icon" val="icon.item_canuse07" />
@@ -684,6 +698,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="752" name="Orc Amulet" type="EtcItem">
 		<!-- Amulet that the Orcs carry for magical purposes. Take this to Captain Gilbert. -->
@@ -696,6 +711,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="753" name="Silverleaf Brooch" type="EtcItem">
 		<set name="icon" val="icon.item_normal12" />
@@ -707,6 +723,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="754" name="Red Sunset Staff" type="Weapon">
 		<!-- Staff used by warriors belonging to the Red Sunset clan. -->
@@ -745,5 +762,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_01" minZ="-2488" maxZ="-1988">
+				<node x="146148" y="-112748" />
+				<node x="147924" y="-112696" />
+				<node x="147564" y="-111388" />
+				<node x="146972" y="-111108" />
+				<node x="145772" y="-112308" />
+			</territory>
+		</territories>
+		<npc id="21318" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_02" minZ="-2360" maxZ="-1860">
+				<node x="148212" y="-113316" />
+				<node x="149316" y="-112468" />
+				<node x="149532" y="-112220" />
+				<node x="149800" y="-111640" />
+				<node x="149640" y="-110584" />
+				<node x="147560" y="-111304" />
+			</territory>
+		</territories>
+		<npc id="21315" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Buffalo -->
+		<npc id="21318" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21320" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_03" minZ="-2152" maxZ="-1652">
+				<node x="148652" y="-114284" />
+				<node x="150500" y="-114412" />
+				<node x="150688" y="-113200" />
+				<node x="149388" y="-113392" />
+				<node x="148860" y="-112880" />
+				<node x="148160" y="-113692" />
+			</territory>
+		</territories>
+		<npc id="21315" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Buffalo -->
+		<npc id="21318" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21320" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_04" minZ="-2368" maxZ="-1868">
+				<node x="149968" y="-113176" />
+				<node x="150888" y="-113268" />
+				<node x="151508" y="-112100" />
+				<node x="150792" y="-111656" />
+				<node x="151360" y="-111128" />
+				<node x="149712" y="-110352" />
+				<node x="149800" y="-112448" />
+			</territory>
+		</territories>
+		<npc id="21318" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21320" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_05" minZ="-1852" maxZ="-1252">
+				<node x="151344" y="-116188" />
+				<node x="151764" y="-116200" />
+				<node x="152752" y="-115520" />
+				<node x="151960" y="-114572" />
+				<node x="150932" y="-114628" />
+				<node x="150020" y="-114932" />
+				<node x="150128" y="-115316" />
+				<node x="149788" y="-115868" />
+				<node x="150064" y="-116080" />
+				<node x="150764" y="-116256" />
+				<node x="151304" y="-115824" />
+			</territory>
+		</territories>
+		<npc id="21314" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatchling -->
+		<npc id="21316" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Flava -->
+		<npc id="21320" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+		<npc id="21322" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatch -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_06" minZ="-1700" maxZ="-1500">
+				<node x="152764" y="-115500" />
+				<node x="153556" y="-115824" />
+				<node x="154696" y="-114488" />
+				<node x="153500" y="-113484" />
+				<node x="152984" y="-113640" />
+				<node x="152240" y="-112744" />
+				<node x="152032" y="-114452" />
+			</territory>
+		</territories>
+		<npc id="21315" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Buffalo -->
+		<npc id="21317" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Atroxspawn -->
+		<npc id="21319" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21323" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Grendel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_07" minZ="-1976" maxZ="-1476">
+				<node x="154044" y="-117024" />
+				<node x="155684" y="-117636" />
+				<node x="158172" y="-117288" />
+				<node x="158876" y="-116500" />
+				<node x="158508" y="-115996" />
+				<node x="157408" y="-116664" />
+				<node x="156808" y="-116364" />
+				<node x="156616" y="-115328" />
+				<node x="154780" y="-114516" />
+				<node x="153620" y="-115816" />
+			</territory>
+		</territories>
+		<npc id="21316" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Flava -->
+		<npc id="21320" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_08" minZ="-2048" maxZ="-1548">
+				<node x="154904" y="-114396" />
+				<node x="156584" y="-115220" />
+				<node x="157688" y="-114036" />
+				<node x="159012" y="-114868" />
+				<node x="159080" y="-113844" />
+				<node x="157596" y="-113064" />
+				<node x="156428" y="-112948" />
+				<node x="155552" y="-112332" />
+				<node x="154264" y="-112268" />
+				<node x="154172" y="-113752" />
+			</territory>
+		</territories>
+		<npc id="21318" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21319" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21322" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatch -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_09" minZ="-2872" maxZ="-2372">
+				<node x="153760" y="-110816" />
+				<node x="155792" y="-110832" />
+				<node x="156468" y="-110284" />
+				<node x="156468" y="-109152" />
+				<node x="154576" y="-107076" />
+				<node x="153092" y="-107508" />
+			</territory>
+		</territories>
+		<npc id="21314" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatchling -->
+		<npc id="21318" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21319" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21321" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Atrox -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_10" minZ="-3064" maxZ="-2564">
+				<node x="154584" y="-106952" />
+				<node x="155300" y="-107552" />
+				<node x="155544" y="-106424" />
+				<node x="154572" y="-105540" />
+				<node x="155100" y="-103904" />
+				<node x="153616" y="-103080" />
+				<node x="151128" y="-103388" />
+				<node x="151496" y="-107464" />
+			</territory>
+		</territories>
+		<npc id="21314" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatchling -->
+		<npc id="21317" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Atroxspawn -->
+		<npc id="21319" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21323" count="4" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Grendel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_12" minZ="-2824" maxZ="-2324">
+				<node x="156352" y="-108632" />
+				<node x="158836" y="-108988" />
+				<node x="159972" y="-107356" />
+				<node x="159124" y="-105612" />
+				<node x="157468" y="-104760" />
+				<node x="156928" y="-106276" />
+				<node x="155652" y="-106524" />
+			</territory>
+		</territories>
+		<npc id="21315" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Buffalo -->
+		<npc id="21316" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Flava -->
+		<npc id="21320" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+		<npc id="21322" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatch -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_13" minZ="-2860" maxZ="-2260">
+				<node x="149184" y="-110044" />
+				<node x="150072" y="-109768" />
+				<node x="149644" y="-108308" />
+				<node x="148948" y="-107956" />
+				<node x="147852" y="-108612" />
+			</territory>
+		</territories>
+		<npc id="21315" count="1" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Buffalo -->
+		<npc id="21318" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21320" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_14" minZ="-3632" maxZ="-3132">
+				<node x="144404" y="-112400" />
+				<node x="145684" y="-110716" />
+				<node x="145744" y="-108632" />
+				<node x="142792" y="-108508" />
+				<node x="142496" y="-110660" />
+				<node x="143176" y="-111644" />
+			</territory>
+		</territories>
+		<npc id="21314" count="5" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatchling -->
+		<npc id="21316" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Flava -->
+		<npc id="21320" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Yeti -->
+		<npc id="21321" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Atrox -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_15" minZ="-3868" maxZ="-3368">
+				<node x="139792" y="-108988" />
+				<node x="142692" y="-108480" />
+				<node x="142988" y="-106536" />
+				<node x="141468" y="-105676" />
+				<node x="139844" y="-106452" />
+				<node x="138704" y="-108304" />
+			</territory>
+		</territories>
+		<npc id="21315" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Buffalo -->
+		<npc id="21319" count="4" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21323" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Grendel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_16" minZ="-3712" maxZ="-3212">
+				<node x="142800" y="-108420" />
+				<node x="145712" y="-108572" />
+				<node x="146220" y="-106984" />
+				<node x="147036" y="-106264" />
+				<node x="146296" y="-105784" />
+				<node x="144684" y="-105540" />
+				<node x="143668" y="-106404" />
+				<node x="143532" y="-107292" />
+				<node x="142940" y="-107328" />
+			</territory>
+		</territories>
+		<npc id="21318" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21319" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21321" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Atrox -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="godard05_2414_17" minZ="-3712" maxZ="-3212">
+				<node x="141268" y="-105468" />
+				<node x="143512" y="-106480" />
+				<node x="144600" y="-105412" />
+				<node x="144892" y="-103528" />
+				<node x="146628" y="-103424" />
+				<node x="145040" y="-102572" />
+				<node x="143720" y="-102740" />
+				<node x="142660" y="-102336" />
+				<node x="140980" y="-103360" />
+			</territory>
+		</territories>
+		<npc id="21314" count="4" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatchling -->
+		<npc id="21318" count="2" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Antelope -->
+		<npc id="21319" count="3" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Nepenthes -->
+		<npc id="21322" count="4" respawnTime="70sec" respawnRandom="40sec" /> <!-- Hot Springs Bandersnatch -->
+	</spawn>
+	<spawn name="24_14">
+		<group>
+			<npc id="32007" x="140968" y="-123600" z="-1904" heading="18000" respawnTime="60sec" /> <!-- Galba -->
+			<npc id="35601" x="141152" y="-124272" z="-1864" heading="10000" respawnTime="60sec" /> <!-- Gatekeeper -->
+			<npc id="35602" x="140704" y="-124020" z="-1904" heading="34000" respawnTime="60sec" /> <!-- Gatekeeper -->
+			<npc id="35602" x="140732" y="-123796" z="-1904" heading="2000" respawnTime="60sec" /> <!-- Gatekeeper -->
+			<npc id="35603" x="152924" y="-126604" z="-2304" heading="33000" respawnTime="60sec" /> <!-- Entrance Manager -->
+			<npc id="35604" x="143944" y="-119196" z="-2136" heading="1000" respawnTime="60sec" /> <!-- Herald -->
+			<npc id="35605" x="140824" y="-124844" z="-1764" heading="10000" respawnTime="60sec" /> <!-- Angout -->
+			<npc id="31624" x="149404" y="-112468" z="-2064" heading="24000" respawnTime="60sec" /> <!-- Donath -->
+			<npc id="31626" x="149312" y="-112484" z="-2064" heading="11000" respawnTime="60sec" /> <!-- Duncan -->
+			<npc id="31602" x="157248" y="-109168" z="-2648" heading="49000" respawnTime="60sec" /> <!-- Sharona Artemia -->
+			<npc id="31623" x="157216" y="-109328" z="-2664" respawnTime="60sec" /> <!-- Bavarin -->
+			<npc id="31547" x="147504" y="-113296" z="-2112" heading="6000" respawnTime="60sec" /> <!-- Beolin -->
+			<npc id="31546" x="141632" y="-109424" z="-3584" respawnTime="60sec" /> <!-- Kuber -->
+			<npc id="31545" x="140656" y="-105488" z="-3632" heading="49000" respawnTime="60sec" /> <!-- Crocus -->
+			<npc id="31544" x="155616" y="-105696" z="-2752" heading="49000" respawnTime="60sec" /> <!-- Naff -->
+			<npc id="31543" x="157648" y="-115360" z="-1904" heading="33000" respawnTime="60sec" /> <!-- Pulin -->
+			<npc id="31521" x="149520" y="-112704" z="-2064" heading="10000" respawnTime="60sec" /> <!-- Jeremy -->
+			<npc id="31697" x="149568" y="-112768" z="-2064" heading="8000" respawnTime="60sec" /> <!-- Eindarkner -->
+			<npc id="31627" x="145232" y="-104736" z="-3680" respawnTime="60sec" /> <!-- Mist -->
+			<npc id="31628" x="145043" y="-104577" z="-3664" heading="58000" respawnTime="60sec" /> <!-- Lilly -->
+			<npc id="21315" x="145011" y="-113313" z="-2552" heading="61739" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="148840" y="-114412" z="-2052" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="150146" y="-114415" z="-1880" heading="43768" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="153272" y="-115824" z="-1600" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="155909" y="-118371" z="-1344" heading="18940" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="153951" y="-123090" z="-2424" heading="53383" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="156158" y="-109577" z="-2656" heading="33782" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="149510" y="-110018" z="-2392" heading="12416" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21315" x="139794" y="-108988" z="-3752" respawnTime="70sec" /> <!-- Hot Springs Buffalo -->
+			<npc id="21318" x="149142" y="-114590" z="-2052" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="155350" y="-115434" z="-1584" heading="26186" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="157156" y="-114631" z="-1872" heading="6021" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="157382" y="-116828" z="-1776" heading="29145" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="154295" y="-111010" z="-2772" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="153281" y="-110677" z="-2632" heading="7606" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="142645" y="-107794" z="-3472" heading="9478" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="142484" y="-107205" z="-3464" heading="19046" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="142561" y="-106480" z="-3464" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21318" x="141687" y="-106328" z="-3552" heading="1102" respawnTime="70sec" /> <!-- Hot Springs Antelope -->
+			<npc id="21320" x="144507" y="-114236" z="-2608" heading="49753" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="149093" y="-112762" z="-2260" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="149344" y="-114590" z="-2052" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="151228" y="-111900" z="-2312" heading="2463" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="153212" y="-114285" z="-1624" heading="2481" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="150696" y="-121284" z="-2336" heading="28019" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="152301" y="-122116" z="-2384" heading="27996" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="21320" x="157069" y="-105216" z="-2744" heading="60208" respawnTime="70sec" /> <!-- Hot Springs Yeti -->
+			<npc id="31622" x="149760" y="-112928" z="-2064" heading="29000" respawnTime="60sec" /> <!-- Keats -->
+			<npc id="21321" x="153438" y="-121735" z="-2352" heading="28469" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="155457" y="-121061" z="-2304" heading="44466" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="155076" y="-122668" z="-2352" heading="45294" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="154460" y="-117280" z="-1876" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="154194" y="-110832" z="-2772" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="154899" y="-111010" z="-2772" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="141756" y="-107756" z="-3536" heading="39641" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21321" x="141835" y="-108399" z="-3568" heading="26057" respawnTime="70sec" /> <!-- Hot Springs Atrox -->
+			<npc id="21317" x="154684" y="-113220" z="-1616" heading="19867" respawnTime="70sec" /> <!-- Hot Springs Atroxspawn -->
+			<npc id="21317" x="157071" y="-106704" z="-2680" heading="52699" respawnTime="70sec" /> <!-- Hot Springs Atroxspawn -->
+			<npc id="21317" x="139995" y="-108988" z="-3728" respawnTime="70sec" /> <!-- Hot Springs Atroxspawn -->
+			<npc id="21317" x="138484" y="-108612" z="-3808" heading="35819" respawnTime="70sec" /> <!-- Hot Springs Atroxspawn -->
+			<npc id="21317" x="140398" y="-109344" z="-3664" respawnTime="70sec" /> <!-- Hot Springs Atroxspawn -->
+			<npc id="21319" x="156244" y="-115236" z="-1752" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="154626" y="-114884" z="-1544" heading="20294" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="156048" y="-116342" z="-1656" heading="57518" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="154914" y="-116128" z="-1504" heading="48686" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="154496" y="-111010" z="-2772" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="156418" y="-107261" z="-2640" heading="38120" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="155807" y="-106820" z="-2688" heading="18682" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="155029" y="-107552" z="-2964" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="144810" y="-109196" z="-3472" heading="35109" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21319" x="143164" y="-106480" z="-3448" respawnTime="70sec" /> <!-- Hot Springs Nepenthes -->
+			<npc id="21323" x="152572" y="-116563" z="-1568" heading="37163" respawnTime="70sec" /> <!-- Hot Springs Grendel -->
+			<npc id="21323" x="141356" y="-105506" z="-3624" respawnTime="70sec" /> <!-- Hot Springs Grendel -->
+			<npc id="21314" x="149832" y="-116552" z="-1304" heading="44120" respawnTime="70sec" /> <!-- Hot Springs Bandersnatchling -->
+			<npc id="21314" x="154457" y="-115663" z="-1480" heading="7078" respawnTime="70sec" /> <!-- Hot Springs Bandersnatchling -->
+			<npc id="21314" x="156827" y="-116383" z="-1824" heading="24806" respawnTime="70sec" /> <!-- Hot Springs Bandersnatchling -->
+			<npc id="21314" x="155520" y="-114750" z="-1608" heading="28046" respawnTime="70sec" /> <!-- Hot Springs Bandersnatchling -->
+			<npc id="21314" x="140632" y="-106355" z="-3624" heading="31095" respawnTime="70sec" /> <!-- Hot Springs Bandersnatchling -->
+			<npc id="21316" x="150566" y="-117658" z="-1320" heading="53862" respawnTime="70sec" /> <!-- Hot Springs Flava -->
+			<npc id="21316" x="155909" y="-118371" z="-1344" heading="18940" respawnTime="70sec" /> <!-- Hot Springs Flava -->
+			<npc id="21316" x="156935" y="-108880" z="-2664" heading="62920" respawnTime="70sec" /> <!-- Hot Springs Flava -->
+			<npc id="21316" x="155626" y="-108735" z="-2632" heading="64323" respawnTime="70sec" /> <!-- Hot Springs Flava -->
+			<npc id="21316" x="145015" y="-111693" z="-3360" heading="60512" respawnTime="70sec" /> <!-- Hot Springs Flava -->
+			<npc id="21316" x="144993" y="-108313" z="-3448" heading="34643" respawnTime="70sec" /> <!-- Hot Springs Flava -->
+			<npc id="21322" x="152459" y="-114218" z="-1608" heading="10884" respawnTime="70sec" /> <!-- Hot Springs Bandersnatch -->
+			<npc id="21322" x="158163" y="-117132" z="-1688" heading="28296" respawnTime="70sec" /> <!-- Hot Springs Bandersnatch -->
+			<npc id="21322" x="156571" y="-110084" z="-2664" heading="55443" respawnTime="70sec" /> <!-- Hot Springs Bandersnatch -->
+			<npc id="21322" x="144188" y="-106713" z="-3496" heading="59504" respawnTime="70sec" /> <!-- Hot Springs Bandersnatch -->
+			<npc id="27482" x="150859" y="-112816" z="-2160" respawnTime="60sec" /> <!-- One Who Eats Prophecies -->
+			<npc id="27482" x="150801" y="-112709" z="-2184" respawnTime="60sec" /> <!-- One Who Eats Prophecies -->
+			<npc id="27484" x="153186" y="-112951" z="-1648" respawnTime="60sec" /> <!-- -->
+			<npc id="27484" x="155675" y="-105701" z="-2752" respawnTime="60sec" /> <!-- -->
+			
+		</group>
+	</spawn>
+</list>

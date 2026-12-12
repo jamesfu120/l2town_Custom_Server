@@ -718,7 +718,7 @@
 		<!-- A circlet imbued with the power of the clan. Can be enchanted with Scroll: Enchant Clan Equipment. Max enchant value: +10. <font color=EEAA22>Available only to clan members.</font> -->
 		<set name="icon" val="icon.accessory_flame_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair2" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1222,6 +1222,12 @@
 			<skill id="50513" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Sigil of Protection -->
 			<skill id="50513" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Sigil of Protection -->
 			<skill id="50513" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Sigil of Protection -->
+			<skill id="82177" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82189" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Shield/ Sigil of Protection - 6 Item Effect -->
+			<skill id="82190" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Shield/ Sigil of Protection - 7 Item Effect -->
+			<skill id="82191" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Shield/ Sigil of Protection - 8 Item Effect -->
+			<skill id="82192" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Shield/ Sigil of Protection - 9 Item Effect -->
+			<skill id="82193" level="1" type="ON_BLESSING" type_value="10" /> <!-- Common A-grade Shield/ Sigil of Protection - 10 Item Effect -->
 		</skills>
 	</item>
 	<item id="95664" name="Sigil of Protection" additionalName="Sealed" type="Armor">
@@ -1256,6 +1262,12 @@
 			<skill id="50513" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Sigil of Protection -->
 			<skill id="50513" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Sigil of Protection -->
 			<skill id="50513" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Sigil of Protection -->
+			<skill id="82177" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82189" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Shield/ Sigil of Protection - 6 Item Effect -->
+			<skill id="82190" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Shield/ Sigil of Protection - 7 Item Effect -->
+			<skill id="82191" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Shield/ Sigil of Protection - 8 Item Effect -->
+			<skill id="82192" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Shield/ Sigil of Protection - 9 Item Effect -->
+			<skill id="82193" level="1" type="ON_BLESSING" type_value="10" /> <!-- Common A-grade Shield/ Sigil of Protection - 10 Item Effect -->
 		</skills>
 	</item>
 	<item id="95665" name="Shield of Protection" type="Armor">
@@ -1286,6 +1298,12 @@
 			<skill id="50509" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Shield of Protection -->
 			<skill id="50509" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Shield of Protection -->
 			<skill id="50509" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Shield of Protection -->
+			<skill id="82177" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82189" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Shield/ Sigil of Protection - 6 Item Effect -->
+			<skill id="82190" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Shield/ Sigil of Protection - 7 Item Effect -->
+			<skill id="82191" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Shield/ Sigil of Protection - 8 Item Effect -->
+			<skill id="82192" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Shield/ Sigil of Protection - 9 Item Effect -->
+			<skill id="82193" level="1" type="ON_BLESSING" type_value="10" /> <!-- Common A-grade Shield/ Sigil of Protection - 10 Item Effect -->
 		</skills>
 	</item>
 	<item id="95666" name="Shield of Protection" additionalName="Sealed" type="Armor">
@@ -1320,6 +1338,12 @@
 			<skill id="50509" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Shield of Protection -->
 			<skill id="50509" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Shield of Protection -->
 			<skill id="50509" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Shield of Protection -->
+			<skill id="82177" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82189" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Shield/ Sigil of Protection - 6 Item Effect -->
+			<skill id="82190" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Shield/ Sigil of Protection - 7 Item Effect -->
+			<skill id="82191" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Shield/ Sigil of Protection - 8 Item Effect -->
+			<skill id="82192" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Shield/ Sigil of Protection - 9 Item Effect -->
+			<skill id="82193" level="1" type="ON_BLESSING" type_value="10" /> <!-- Common A-grade Shield/ Sigil of Protection - 10 Item Effect -->
 		</skills>
 	</item>
 	<item id="95667" name="Package: Sigil of Protection" additionalName="Sealed" type="EtcItem">

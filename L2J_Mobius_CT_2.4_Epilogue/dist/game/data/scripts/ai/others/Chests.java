@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Chest AI implementation.
+ * This class provides the AI implementation for {@code Chest} objects.<br>
+ * It handles the logic for how chests behave within the game world.
  * @author Fulminus
  */
 public class Chests extends Script
@@ -56,12 +57,26 @@ public class Chests extends Script
 	// Chance for a chest to actually be a BOX (as opposed to being a mimic).
 	private static final int IS_BOX = 40;
 	
+	/**
+	 * Initializes the {@code Chests} script.<br>
+	 * Registers the treasure chest IDs for attack and skill visibility.
+	 */
 	private Chests()
 	{
 		addAttackId(TREASURE_CHESTS);
 		addSkillSeeId(TREASURE_CHESTS);
 	}
 	
+	/**
+	 * Handles the logic when an NPC is targeted by a skill.<br>
+	 * This method checks if the target is a {@code Chest}.<br>
+	 * It triggers a treasure bomb if a box is forced open by an offensive skill.
+	 * @param npc The NPC being targeted by the skill.
+	 * @param caster The player who cast the skill.
+	 * @param skill The skill that was used.
+	 * @param targets A list of objects targeted by the skill.
+	 * @param isSummon Indicates if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -128,6 +143,15 @@ public class Chests extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an entity attacks a chest.<br>
+	 * This method checks if the {@code Npc} is a {@code Chest}.<br>
+	 * It triggers a treasure bomb for boxes on their first interaction.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the target.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -162,6 +186,11 @@ public class Chests extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Chests} class.<br>
+	 * It initializes a new instance of the {@code Chests} object.
+	 * @param args A list of command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Chests();

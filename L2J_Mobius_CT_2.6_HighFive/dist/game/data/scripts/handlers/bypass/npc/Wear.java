@@ -32,6 +32,10 @@ import org.l2jmobius.gameserver.mechanics.buylist.BuyListHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ShopPreviewList;
 
+/**
+ * Handles the bypass command for NPCs that allow players to try on equipment.<br>
+ * It manages the logic for displaying items from a {@code ProductList} and updating the player's preview.
+ */
 public class Wear implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -39,6 +43,15 @@ public class Wear implements IBypassHandler
 		"Wear"
 	};
 	
+	/**
+	 * Handles the {@code Wear} command for NPCs.<br>
+	 * This method opens a wear window if the target is an NPC and the config allows it.<br>
+	 * It parses an integer value from the command string to determine the wear amount.
+	 * @param command The full command string sent by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param target The {@code Creature} being targeted by the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -73,6 +86,13 @@ public class Wear implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Displays the wear window to a specific {@code Player}.<br>
+	 * This method fetches the product list based on the provided {@code value}.<br>
+	 * It also blocks the inventory while showing the preview.
+	 * @param player The {@code Player} who will see the window.
+	 * @param value The unique identifier for the buy list to display.
+	 */
 	private void showWearWindow(Player player, int value)
 	{
 		final BuyListHolder buyList = BuyListData.getInstance().getBuyList(value);
@@ -88,6 +108,11 @@ public class Wear implements IBypassHandler
 		player.sendPacket(new ShopPreviewList(buyList, player.getAdena(), player.getExpertiseLevel()));
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all available command strings.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.blessing.ExBlessOptionPutItem;
 
 /**
+ * Handles the client request to place an item into a blessing option.<br>
+ * This packet is sent when a player interacts with a blessing option to deposit an {@code Item}.
  * @author Horus
  */
 public class RequestBlessOptionPutItem extends ClientPacket

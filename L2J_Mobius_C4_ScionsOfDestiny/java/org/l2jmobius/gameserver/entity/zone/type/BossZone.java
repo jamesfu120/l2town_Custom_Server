@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 
 /**
+ * Represents a specific zone type dedicated to boss encounters.<br>
+ * It handles the unique behaviors and settings required for boss-related areas.
  * @author DaRkRaGe
  */
 public class BossZone extends ZoneType
@@ -48,13 +50,11 @@ public class BossZone extends ZoneType
 	
 	public class Settings extends AbstractZoneSettings
 	{
-		// track the times that players got disconnected. Players are allowed
-		// to log back into the zone as long as their log-out was within _timeInvade time...
+		// Track player disconnection times and allow them to log back into the zone if their logout occurred within the _timeInvade period.
 		// <player objectId, expiration time in milliseconds>
 		private final Map<Integer, Long> _playerAllowedReEntryTimes = new ConcurrentHashMap<>();
 		
-		// track the players admitted to the zone who should be allowed back in
-		// after reboot/server downtime (outside of their control), within 30 of server restart
+		// Track players admitted to the zone who should be allowed back in within 30 seconds of a server restart caused by downtime outside of their control.
 		private final List<Integer> _playersAllowed = new CopyOnWriteArrayList<>();
 		
 		private final List<Creature> _raidList = new CopyOnWriteArrayList<>();
@@ -87,6 +87,11 @@ public class BossZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Creates a new {@code BossZone} instance with a specific identifier.<br>
+	 * This constructor initializes the zone settings and registers it with the {@code GrandBossManager}.
+	 * @param id The unique identification number for this boss zone.
+	 */
 	public BossZone(int id)
 	{
 		super(id);
@@ -101,12 +106,24 @@ public class BossZone extends ZoneType
 		GrandBossManager.getInstance().addZone(this);
 	}
 	
+	/**
+	 * Retrieves the configuration settings for this boss zone.<br>
+	 * This method returns an instance of the {@code Settings} class.
+	 * @return the {@code Settings} object associated with this zone.
+	 */
 	@Override
 	public Settings getSettings()
 	{
 		return (Settings) super.getSettings();
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * This method updates internal values like {@code InvadeTime} or coordinates.<br>
+	 * If the name is not recognized, it passes the value to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -133,13 +150,11 @@ public class BossZone extends ZoneType
 	}
 	
 	/**
-	 * Boss zones have special behaviors for player characters.<br>
-	 * Players are automatically teleported out when the attempt to enter these zones, except if the time at which they enter the zone is prior to the entry expiration time set for that player.<br>
-	 * Entry expiration times are set by any one of the following:<br>
-	 * 1) A player logs out while in a zone (Expiration gets set to logoutTime + _timeInvade)<br>
-	 * 2) An external source (such as a quest or AI of NPC) set up the player for entry.<br>
-	 * There exists one more case in which the player will be allowed to enter.<br>
-	 * That is if the server recently rebooted (boot-up time more recent than currentTime - _timeInvade) AND the player was in the zone prior to reboot.
+	 * Handles logic when a {@code Creature} enters the boss zone.<br>
+	 * It checks if the player is allowed to enter based on specific rules.<br>
+	 * Players who are not permitted will be teleported out of the zone.<br>
+	 * Summons are automatically removed if they enter illegally.
+	 * @param creature The {@code Creature} entering the zone.
 	 */
 	@Override
 	protected void onEnter(Creature creature)
@@ -154,11 +169,11 @@ public class BossZone extends ZoneType
 			
 			// if player has been (previously) cleared by npc/ai for entry and the zone is
 			// set to receive players (aka not waiting for boss to respawn)
-			if (getSettings().getPlayersAllowed().contains(player.getObjectId()))
+			final int objectId = player.getObjectId();
+			if (getSettings().getPlayersAllowed().contains(objectId))
 			{
-				// Get the information about this player's last logout-exit from
-				// this zone.
-				final Long expirationTime = getSettings().getPlayerAllowedReEntryTimes().get(player.getObjectId());
+				// Get the information about this player's last logout exit from this zone.
+				final Long expirationTime = getSettings().getPlayerAllowedReEntryTimes().get(objectId);
 				
 				// with legal entries, do nothing.
 				if (expirationTime == null) // legal null expirationTime entries
@@ -171,14 +186,14 @@ public class BossZone extends ZoneType
 				else
 				{
 					// legal non-null logoutTime entries
-					getSettings().getPlayerAllowedReEntryTimes().remove(player.getObjectId());
+					getSettings().getPlayerAllowedReEntryTimes().remove(objectId);
 					if (expirationTime.longValue() > System.currentTimeMillis())
 					{
 						return;
 					}
 				}
 				
-				getSettings().getPlayersAllowed().remove(getSettings().getPlayersAllowed().indexOf(player.getObjectId()));
+				getSettings().getPlayersAllowed().remove(getSettings().getPlayersAllowed().indexOf(objectId));
 			}
 			
 			// teleport out all players who attempt "illegal" (re-)entry
@@ -201,8 +216,7 @@ public class BossZone extends ZoneType
 					return;
 				}
 				
-				// remove summon and teleport out owner
-				// who attempt "illegal" (re-)entry
+				// Remove the summon and teleport out any owner attempting an illegal re-entry.
 				if ((_oustLoc[0] != 0) && (_oustLoc[1] != 0) && (_oustLoc[2] != 0))
 				{
 					player.teleToLocation(_oustLoc[0], _oustLoc[1], _oustLoc[2]);
@@ -217,6 +231,12 @@ public class BossZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves the zone.<br>
+	 * It updates re-entry permissions for players and manages raid boss positions.<br>
+	 * If no playable characters remain, it may trigger bosses to return home.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -228,21 +248,21 @@ public class BossZone extends ZoneType
 				return;
 			}
 			
-			// If the player just got disconnected/logged out, store the dc time so that
-			// decisions can be made later about allowing or not the player to log into the zone.
-			if (!player.isOnline() && getSettings().getPlayersAllowed().contains(player.getObjectId()))
+			// Store the disconnect time if the player logs out to determine whether they should be allowed back into the zone later.
+			final int objectId = player.getObjectId();
+			if (!player.isOnline() && getSettings().getPlayersAllowed().contains(objectId))
 			{
 				// mark the time that the player left the zone
-				getSettings().getPlayerAllowedReEntryTimes().put(player.getObjectId(), System.currentTimeMillis() + _timeInvade);
+				getSettings().getPlayerAllowedReEntryTimes().put(objectId, System.currentTimeMillis() + _timeInvade);
 			}
 			else
 			{
-				if (getSettings().getPlayersAllowed().contains(player.getObjectId()))
+				if (getSettings().getPlayersAllowed().contains(objectId))
 				{
-					getSettings().getPlayersAllowed().remove(getSettings().getPlayersAllowed().indexOf(player.getObjectId()));
+					getSettings().getPlayersAllowed().remove(getSettings().getPlayersAllowed().indexOf(objectId));
 				}
 				
-				getSettings().getPlayerAllowedReEntryTimes().remove(player.getObjectId());
+				getSettings().getPlayerAllowedReEntryTimes().remove(objectId);
 			}
 		}
 		
@@ -292,6 +312,11 @@ public class BossZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Enables or disables this boss zone.<br>
+	 * If the state changes, all current players are removed from the zone.
+	 * @param flag The new enabled state to set.
+	 */
 	@Override
 	public void setEnabled(boolean flag)
 	{
@@ -303,25 +328,49 @@ public class BossZone extends ZoneType
 		super.setEnabled(flag);
 	}
 	
+	/**
+	 * Retrieves the invasion time for this boss zone.<br>
+	 * This value determines how long players can remain in the zone during an event.
+	 * @return The current invasion time as an {@code int}.
+	 */
 	public int getTimeInvade()
 	{
 		return _timeInvade;
 	}
 	
+	/**
+	 * Updates the list of players who are allowed to enter this zone.<br>
+	 * If the provided {@code List<Integer>} is {@code null}, no changes occur.<br>
+	 * This method clears the existing list before adding the new values.
+	 * @param players The list of player IDs to allow into the zone.
+	 */
 	public void setAllowedPlayers(List<Integer> players)
 	{
 		if (players != null)
 		{
-			getSettings().getPlayersAllowed().clear();
-			getSettings().getPlayersAllowed().addAll(players);
+			final List<Integer> playersAllowed = getSettings().getPlayersAllowed();
+			playersAllowed.clear();
+			playersAllowed.addAll(players);
 		}
 	}
 	
+	/**
+	 * Retrieves the list of players allowed to re-enter the zone.<br>
+	 * This method accesses the internal settings of the {@code BossZone}.
+	 * @return a {@code List} of player IDs.
+	 */
 	public List<Integer> getAllowedPlayers()
 	{
 		return getSettings().getPlayersAllowed();
 	}
 	
+	/**
+	 * Checks if a {@code Player} is permitted to stay in the zone.<br>
+	 * Returns {@code true} if the player is a GM or is on the allowed list.<br>
+	 * If not allowed, the player is teleported out of the zone and returns {@code false}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is allowed, otherwise {@code false}.
+	 */
 	public boolean isPlayerAllowed(Player player)
 	{
 		if (player.isGM() || getSettings().getPlayersAllowed().contains(player.getObjectId()))
@@ -342,8 +391,10 @@ public class BossZone extends ZoneType
 	}
 	
 	/**
-	 * Some GrandBosses send all players in zone to a specific part of the zone, rather than just removing them all. If this is the case, this command should be used. If this is no the case, then use oustAllPlayers().
-	 * @param loc
+	 * Moves all online players currently inside this zone to a new location.<br>
+	 * It iterates through all creatures and checks if they are active {@code Player} objects.<br>
+	 * If the player is online, it calls {@code teleToLocation} on them.
+	 * @param loc The destination {@code Location} where players will be moved.
 	 */
 	public void movePlayersTo(Location loc)
 	{
@@ -361,8 +412,9 @@ public class BossZone extends ZoneType
 	}
 	
 	/**
-	 * Occasionally, all players need to be sent out of the zone (for example, if the players are just running around without fighting for too long, or if all players die, etc). This call sends all online players to town and marks offline players to be teleported (by clearing their relog expiration
-	 * times) when they log back in (no real need for off-line teleport).
+	 * Removes all players from the current zone.<br>
+	 * Teleports online players to a specific location or the town.<br>
+	 * Clears all allowed re-entry data in the settings.
 	 */
 	@Override
 	public void oustAllPlayers()
@@ -396,9 +448,11 @@ public class BossZone extends ZoneType
 	}
 	
 	/**
-	 * This function is to be used by external sources, such as quests and AI in order to allow a player for entry into the zone for some time. Naturally if the player does not enter within the allowed time, he/she will be teleported out again...
-	 * @param player reference to the player we wish to allow
-	 * @param durationInSec amount of time in seconds during which entry is valid.
+	 * Grants a {@code Player} permission to re-enter the zone.<br>
+	 * This method adds the player to the allowed list.<br>
+	 * It also sets an expiration time based on the provided duration.
+	 * @param player The {@code Player} object to grant entry to.
+	 * @param durationInSec The number of seconds for which entry is allowed.
 	 */
 	public void allowPlayerEntry(Player player, int durationInSec)
 	{
@@ -407,14 +461,21 @@ public class BossZone extends ZoneType
 			return;
 		}
 		
-		if (!getSettings().getPlayersAllowed().contains(player.getObjectId()))
+		final int objectId = player.getObjectId();
+		if (!getSettings().getPlayersAllowed().contains(objectId))
 		{
-			getSettings().getPlayersAllowed().add(player.getObjectId());
+			getSettings().getPlayersAllowed().add(objectId);
 		}
 		
-		getSettings().getPlayerAllowedReEntryTimes().put(player.getObjectId(), System.currentTimeMillis() + (durationInSec * 1000));
+		getSettings().getPlayerAllowedReEntryTimes().put(objectId, System.currentTimeMillis() + (durationInSec * 1000));
 	}
 	
+	/**
+	 * Removes a {@code Player} from the allowed list.<br>
+	 * This method clears the player's entry permissions and re-entry times.<br>
+	 * It does not affect players with GM status.
+	 * @param player The {@code Player} to be removed from the zone settings.
+	 */
 	public void removePlayer(Player player)
 	{
 		if (player.isGM())
@@ -422,8 +483,9 @@ public class BossZone extends ZoneType
 			return;
 		}
 		
-		getSettings().getPlayersAllowed().remove(Integer.valueOf(player.getObjectId()));
-		getSettings().getPlayerAllowedReEntryTimes().remove(player.getObjectId());
+		final int objectId = player.getObjectId();
+		getSettings().getPlayersAllowed().remove(Integer.valueOf(objectId));
+		getSettings().getPlayerAllowedReEntryTimes().remove(objectId);
 	}
 	
 	// public void updateKnownList(Npc npc)

@@ -28,8 +28,22 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ChooseInventoryItem;
 
+/**
+ * This class handles the logic for using enchantment scrolls.<br>
+ * It processes {@code EnchantItemRequest} actions to apply effects to items.<br>
+ * It manages interactions between {@code Player} entities and their inventory.
+ */
 public class EnchantScrolls implements IItemHandler
 {
+	/**
+	 * Handles the logic for when a player uses an item.<br>
+	 * It checks if the user is allowed to use the item based on their current state.<br>
+	 * If successful, it initiates the enchantment request process.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the action should be forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

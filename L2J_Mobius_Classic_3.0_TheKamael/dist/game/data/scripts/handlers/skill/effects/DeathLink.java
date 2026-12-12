@@ -27,13 +27,20 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Death Link effect implementation.
+ * This class handles the logic for the {@code DeathLink} skill effect.<br>
+ * It manages how the link behaves between entities when triggered.
  * @author Adry_85
  */
 public class DeathLink extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code DeathLink} effect.<br>
+	 * This constructor initializes the effect using the provided configuration.<br>
+	 * It extracts the {@code power} value from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public DeathLink(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -44,24 +51,51 @@ public class DeathLink extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} fails to evade the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the effect hits, and {@code false} if it is evaded.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DEATH_LINK;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a {@code DeathLink}.<br>
+	 * This method calculates damage and applies it to the target.<br>
+	 * It also handles specific logic for fake death states.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

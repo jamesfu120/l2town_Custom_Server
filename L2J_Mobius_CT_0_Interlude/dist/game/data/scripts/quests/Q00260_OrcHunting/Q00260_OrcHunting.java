@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * Orc Hunting (260)
+ */
 public class Q00260_OrcHunting extends Quest
 {
 	// NPC
@@ -71,11 +74,11 @@ public class Q00260_OrcHunting extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30221-03.htm"))
+		if (event.equals("30221-03.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 6))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30221-06.htm"))
+		else if (event.equals("30221-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

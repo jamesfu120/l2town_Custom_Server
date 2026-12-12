@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.FormatUtil;
 
 /**
- * Admin Prime Points manage admin commands.
+ * This class handles the logic for {@code AdminPrimePoints} commands.<br>
+ * It allows administrators to manage and interact with prime points within the game.
  * @author St3eT
  */
 public class AdminPrimePoints implements IAdminCommandHandler
@@ -38,6 +39,13 @@ public class AdminPrimePoints implements IAdminCommandHandler
 		"admin_primepoints",
 	};
 	
+	/**
+	 * Processes admin commands related to Prime Points.<br>
+	 * This method handles setting, increasing, decreasing, or rewarding points to players.
+	 * @param command The full command string entered by the administrator.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -77,14 +85,15 @@ public class AdminPrimePoints implements IAdminCommandHandler
 					}
 					case "increase":
 					{
-						if (target.getPrimePoints() == Integer.MAX_VALUE)
+						final int primePoints = target.getPrimePoints();
+						if (primePoints == Integer.MAX_VALUE)
 						{
 							showMenuHtml(activeChar);
 							activeChar.sendMessage(target.getName() + " already have max count of Prime Points!");
 							return false;
 						}
 						
-						int primeCount = Math.min((target.getPrimePoints() + value), Integer.MAX_VALUE);
+						int primeCount = Math.min((primePoints + value), Integer.MAX_VALUE);
 						if (primeCount < 0)
 						{
 							primeCount = Integer.MAX_VALUE;
@@ -97,14 +106,15 @@ public class AdminPrimePoints implements IAdminCommandHandler
 					}
 					case "decrease":
 					{
-						if (target.getPrimePoints() == 0)
+						final int primePoints = target.getPrimePoints();
+						if (primePoints == 0)
 						{
 							showMenuHtml(activeChar);
 							activeChar.sendMessage(target.getName() + " already have min count of Prime Points!");
 							return false;
 						}
 						
-						final int primeCount = Math.max(target.getPrimePoints() - value, 0);
+						final int primeCount = Math.max(primePoints - value, 0);
 						target.setPrimePoints(primeCount);
 						target.sendMessage("Admin decreased your Prime Point(s) by " + value + "!");
 						activeChar.sendSysMessage("You decreased Prime Point(s) of " + target.getName() + " by " + value);
@@ -142,6 +152,14 @@ public class AdminPrimePoints implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Increases the prime points for all online players in a list.<br>
+	 * It checks if the player is currently online and not at the maximum limit.<br>
+	 * The method ensures the new value stays within valid integer bounds.
+	 * @param playerList The collection of {@code Player} objects to process.
+	 * @param value The amount of points to add to each player.
+	 * @return The total number of players who received the point increase.
+	 */
 	private int increaseForAll(Collection<Player> playerList, int value)
 	{
 		int counter = 0;
@@ -149,12 +167,13 @@ public class AdminPrimePoints implements IAdminCommandHandler
 		{
 			if ((temp != null) && (temp.isOnlineInt() == 1))
 			{
-				if (temp.getPrimePoints() == Integer.MAX_VALUE)
+				final int primePoints = temp.getPrimePoints();
+				if (primePoints == Integer.MAX_VALUE)
 				{
 					continue;
 				}
 				
-				int primeCount = Math.min((temp.getPrimePoints() + value), Integer.MAX_VALUE);
+				int primeCount = Math.min((primePoints + value), Integer.MAX_VALUE);
 				if (primeCount < 0)
 				{
 					primeCount = Integer.MAX_VALUE;
@@ -169,6 +188,12 @@ public class AdminPrimePoints implements IAdminCommandHandler
 		return counter;
 	}
 	
+	/**
+	 * Finds the player currently targeted by the active character.<br>
+	 * If no target exists, it returns the {@code activeChar} itself.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return The {@code Player} being targeted or the {@code activeChar}.
+	 */
 	private Player getTarget(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -176,6 +201,13 @@ public class AdminPrimePoints implements IAdminCommandHandler
 		return targetPlayer != null ? targetPlayer : activeChar;
 	}
 	
+	/**
+	 * Displays the admin prime points menu to a player.<br>
+	 * This method fetches the HTML template from {@code HtmCache}.<br>
+	 * It replaces placeholders with the target's name and point count.<br>
+	 * The final message is sent as a packet to the {@code activeChar}.
+	 * @param activeChar The {@code Player} who will receive the menu.
+	 */
 	private void showMenuHtml(Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -187,6 +219,11 @@ public class AdminPrimePoints implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns the internal {@code ADMIN_COMMANDS} array.
+	 * @return An array of {@code String} objects containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

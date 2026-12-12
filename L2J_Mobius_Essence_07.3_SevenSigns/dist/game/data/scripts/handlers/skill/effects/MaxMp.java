@@ -24,12 +24,20 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the modification of a creature's maximum MP stat.<br>
+ * This effect applies changes to the {@code Stat} value associated with maximum mana.
  * @author Sdw
  */
 public class MaxMp extends AbstractStatEffect
 {
 	private final boolean _heal;
 	
+	/**
+	 * Creates a new {@code MaxMp} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It sets the target stat to {@code Stat.MAX_MP}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MaxMp(StatSet params)
 	{
 		super(params, Stat.MAX_MP);
@@ -37,6 +45,15 @@ public class MaxMp extends AbstractStatEffect
 		_heal = params.getBoolean("heal", false);
 	}
 	
+	/**
+	 * Applies a continuous instant effect to a target creature.<br>
+	 * This method handles the logic for healing or modifying MP based on the defined mode.<br>
+	 * The action is scheduled to occur after a short delay.
+	 * @param effector The {@code Creature} who performs the skill.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{

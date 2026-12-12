@@ -35,7 +35,7 @@ import quests.Q10542_SearchingForNewPower.Q10542_SearchingForNewPower;
 /**
  * Shedding Weight (10543)
  * @URL https://l2wiki.com/Shedding_Weight
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10543_SheddingWeight extends Quest
 {
@@ -87,6 +87,11 @@ public class Q10543_SheddingWeight extends Quest
 			}
 			case "32974-03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);
@@ -97,6 +102,11 @@ public class Q10543_SheddingWeight extends Quest
 			}
 			case "30005-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, APPRENTICE_ADVENTURERS_STAFF, 1);
 				giveItems(player, APPRENTICE_ADVENTURERS_BONE_CLUB, 1);
 				giveItems(player, APPRENTICE_ADVENTURERS_KNIFE, 1);

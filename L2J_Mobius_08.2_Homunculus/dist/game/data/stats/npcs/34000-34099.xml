@@ -3087,7 +3087,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="36.48" />
 				<run ground="190" />
@@ -3126,7 +3126,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4043" magical="1637" />
+			<defence physical="4043" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -3165,7 +3165,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="430668" magical="90519" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="3517" magical="1637" />
+			<defence physical="3517" magical="1637" evasion="28" />
 			<speed>
 				<walk ground="30" />
 				<run ground="190" />
@@ -3204,7 +3204,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="190" />
@@ -3242,7 +3242,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="512263" hpRegen="11.4" mp="25074" mpRegen="30" />
 			<attack physical="947471" magical="90519" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2829" magical="2129" />
+			<defence physical="2829" magical="2129" evasion="28" />
 			<speed>
 				<walk ground="28" />
 				<run ground="190" />

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to communicate the outcome of an enchantment attempt.<br>
+ * It contains information regarding whether the process succeeded or failed.
  * @author Mobius
  */
 public class EnchantResult extends ServerPacket
@@ -43,6 +45,15 @@ public class EnchantResult extends ServerPacket
 	private final int _enchantLevel;
 	private final int[] _enchantOptions;
 	
+	/**
+	 * Creates a new {@code EnchantResult} packet.<br>
+	 * This constructor initializes all fields for an enchantment outcome.
+	 * @param result The status of the enchantment, such as {@code SUCCESS} or {@code FAIL}.
+	 * @param crystal The amount of crystals used in the process.
+	 * @param count The quantity of items affected.
+	 * @param enchantLevel The level reached after the enchantment.
+	 * @param options An array containing specific enchantment details.
+	 */
 	public EnchantResult(int result, int crystal, int count, int enchantLevel, int[] options)
 	{
 		_result = result;
@@ -52,11 +63,24 @@ public class EnchantResult extends ServerPacket
 		_enchantOptions = options;
 	}
 	
+	/**
+	 * Creates a new {@code EnchantResult} packet.<br>
+	 * This constructor uses default values for the enchant level and options.
+	 * @param result The outcome of the enchantment process.
+	 * @param crystal The amount of crystal used or remaining.
+	 * @param count The number of items affected.
+	 */
 	public EnchantResult(int result, int crystal, int count)
 	{
 		this(result, crystal, count, 0, Item.DEFAULT_ENCHANT_OPTIONS);
 	}
 	
+	/**
+	 * Creates a new {@code EnchantResult} packet.<br>
+	 * This constructor uses the enchantment level and options from the provided {@code Item}.
+	 * @param result The outcome of the enchantment attempt.
+	 * @param item The {@code Item} used to determine the current enchantment details.
+	 */
 	public EnchantResult(int result, Item item)
 	{
 		this(result, 0, 0, item.getEnchantLevel(), item.getEnchantOptions());

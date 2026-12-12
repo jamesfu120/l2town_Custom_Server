@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.clan.enums.CrestType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Format : chdb c (id) 0xD0 h (subid) 0x11 d data size b raw data (picture i think ;) )
+ * Handles the client request to set a large pledge crest.<br>
+ * This packet processes the raw data provided by the client to update the clan's visual representation.
  * @author -Wooden-
  */
 public class RequestExSetPledgeCrestLarge extends ClientPacket
@@ -107,5 +108,4 @@ public class RequestExSetPledgeCrestLarge extends ClientPacket
 			}
 		}
 	}
-	
 }

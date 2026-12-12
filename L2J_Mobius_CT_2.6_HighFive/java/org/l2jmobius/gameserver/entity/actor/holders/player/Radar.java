@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.RadarControl;
 
 /**
+ * Manages the radar state and visibility for a {@code Player}.<br>
+ * It handles how entities are displayed on the player's radar interface.
  * @author dalrond
  */
 public class Radar
@@ -30,12 +32,25 @@ public class Radar
 	private final Player _player;
 	private final Set<RadarMarker> _markers = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Creates a new {@code Radar} instance for a specific player.<br>
+	 * This object manages the radar markers associated with that player.
+	 * @param player The {@code Player} who will own this radar.
+	 */
 	public Radar(Player player)
 	{
 		_player = player;
 	}
 	
 	// Add a marker to player's radar.
+	/**
+	 * Adds a new marker to the player's radar.<br>
+	 * This method creates a {@code RadarMarker} at the specified coordinates.<br>
+	 * It also sends update packets to the {@code Player}.
+	 * @param x The x-coordinate of the marker.
+	 * @param y The y-coordinate of the marker.
+	 * @param z The z-coordinate of the marker.
+	 */
 	public void addMarker(int x, int y, int z)
 	{
 		final RadarMarker newMarker = new RadarMarker(x, y, z);
@@ -45,6 +60,14 @@ public class Radar
 	}
 	
 	// Remove a marker from player's radar.
+	/**
+	 * Removes a specific marker from the player's radar.<br>
+	 * This method checks for a marker at the given coordinates.<br>
+	 * It also sends a {@code RadarControl} packet to update the client.
+	 * @param x The x-coordinate of the marker to remove.
+	 * @param y The y-coordinate of the marker to remove.
+	 * @param z The z-coordinate of the marker to remove.
+	 */
 	public void removeMarker(int x, int y, int z)
 	{
 		for (RadarMarker rm : _markers)
@@ -58,6 +81,11 @@ public class Radar
 		_player.sendPacket(new RadarControl(1, 1, x, y, z));
 	}
 	
+	/**
+	 * Removes all markers from the current radar.<br>
+	 * This method sends a {@code RadarControl} packet to the {@code Player} for each marker removed.<br>
+	 * It then clears the internal set of markers.
+	 */
 	public void removeAllMarkers()
 	{
 		for (RadarMarker tempMarker : _markers)
@@ -68,6 +96,11 @@ public class Radar
 		_markers.clear();
 	}
 	
+	/**
+	 * This method synchronizes the radar markers with the client.<br>
+	 * It sends a {@code RadarControl} packet for every marker in the {@code _markers} set.<br>
+	 * The player's current coordinates are also sent to update their position.
+	 */
 	public void loadMarkers()
 	{
 		_player.sendPacket(new RadarControl(2, 2, _player.getX(), _player.getY(), _player.getZ()));

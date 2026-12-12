@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Creature} is teleported.<br>
+ * It holds the necessary data for handling teleportation logic within the game mechanics.
  * @author UnAfraid
  */
 public class OnCreatureTeleported implements IBaseEvent
 {
 	private final Creature _creature;
 	
+	/**
+	 * Creates a new {@code OnCreatureTeleported} event instance.<br>
+	 * This method initializes the event with a specific {@code Creature}.
+	 * @param creature The {@code Creature} that was teleported.
+	 */
 	public OnCreatureTeleported(Creature creature)
 	{
 		_creature = creature;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} associated with this event.<br>
+	 * This method returns the entity that was teleported.
+	 * @return the {@code Creature} object.
+	 */
 	public Creature getCreature()
 	{
 		return _creature;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

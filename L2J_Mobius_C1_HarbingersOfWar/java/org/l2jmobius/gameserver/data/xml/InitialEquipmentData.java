@@ -27,39 +27,49 @@ import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.item.holders.InitialEquipment;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class holds the Initial Equipment information.<br>
- * What items get each newly created character and if this item is equipped upon creation (<b>Requires the item to be equippable</b>).
+ * This class handles the loading of initial equipment data from XML files.<br>
+ * It maps specific items to different {@code PlayerClass} types for new characters.<br>
+ * The loaded data is used to populate the {@code InitialEquipment} of a player.
  * @author Zoey76
  */
 public class InitialEquipmentData implements IXmlReader
 {
 	private final Map<PlayerClass, List<InitialEquipment>> _classEquipmentList = new EnumMap<>(PlayerClass.class);
 	
-	private static final String NORMAL = "data/stats/players/initialEquipment.xml";
-	private static final String EVENT = "data/stats/initialEquipmentEvent.xml";
-	
 	/**
-	 * Instantiates a new initial equipment data.
+	 * This is the default constructor for {@code InitialEquipmentData}.<br>
+	 * It initializes the data by calling the {@code load()} method.
 	 */
 	protected InitialEquipmentData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the initial equipment data from the XML file.<br>
+	 * This method clears existing data before parsing the configuration.<br>
+	 * It logs a message once the loading process is complete.
+	 */
 	@Override
 	public void load()
 	{
 		_classEquipmentList.clear();
-		parseDatapackFile(PlayerConfig.INITIAL_EQUIPMENT_EVENT ? EVENT : NORMAL);
+		parseDatapackFile("data/stats/players/initialEquipment.xml");
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _classEquipmentList.size() + " initial equipment data.");
 	}
 	
+	/**
+	 * This method reads data from an XML file to populate the initial equipment list.<br>
+	 * It iterates through all classes and their corresponding items in the {@code Document}.<br>
+	 * The parsed information is stored in the internal class equipment map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -79,8 +89,9 @@ public class InitialEquipmentData implements IXmlReader
 	}
 	
 	/**
-	 * Parses the equipment.
-	 * @param d parse an initial equipment and add it to {@link #_classEquipmentList}
+	 * Parses the equipment data for a specific player class from an XML node.<br>
+	 * It extracts item attributes and stores them in the internal list.
+	 * @param d The {@code Node} containing the class information and items.
 	 */
 	private void parseEquipment(Node d)
 	{
@@ -107,9 +118,10 @@ public class InitialEquipmentData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the equipment list.
-	 * @param cId the class Id for the required initial equipment.
-	 * @return the initial equipment for the given class Id.
+	 * Retrieves the list of initial equipment for a specific player class.<br>
+	 * This method looks up the items assigned to the provided {@code PlayerClass}.
+	 * @param cId The {@code PlayerClass} used to identify the character type.
+	 * @return A {@code List} of {@code InitialEquipment} objects associated with the class.
 	 */
 	public List<InitialEquipment> getEquipmentList(PlayerClass cId)
 	{
@@ -117,9 +129,10 @@ public class InitialEquipmentData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the equipment list.
-	 * @param cId the class Id for the required initial equipment.
-	 * @return the initial equipment for the given class Id.
+	 * Retrieves the list of initial equipment for a specific character class.<br>
+	 * It uses the provided {@code cId} to find the correct class mapping.
+	 * @param cId The unique identifier for the player class.
+	 * @return A {@code List} of {@code InitialEquipment} objects assigned to that class.
 	 */
 	public List<InitialEquipment> getEquipmentList(int cId)
 	{
@@ -127,8 +140,9 @@ public class InitialEquipmentData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of InitialEquipmentData.
-	 * @return single instance of InitialEquipmentData
+	 * Retrieves the singleton instance of {@code InitialEquipmentData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code InitialEquipmentData}.
 	 */
 	public static InitialEquipmentData getInstance()
 	{

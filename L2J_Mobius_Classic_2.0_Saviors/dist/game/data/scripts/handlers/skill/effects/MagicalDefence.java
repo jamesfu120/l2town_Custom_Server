@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of the {@code MagicalDefence} stat effect.<br>
+ * It modifies the character's defensive capabilities against magical damage.
  * @author Sdw
  */
 public class MagicalDefence extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicalDefence} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalDefence(StatSet params)
 	{
 		super(params, Stat.MAGICAL_DEFENCE);

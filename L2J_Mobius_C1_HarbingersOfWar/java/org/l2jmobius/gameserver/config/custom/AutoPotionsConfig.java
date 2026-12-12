@@ -24,9 +24,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the custom auto potions related configurations.
+ * This class loads all the custom auto potions related configurations.<br>
+ * It provides access to settings for automated potion usage within the game server.
  * @author Mobius
  */
 public class AutoPotionsConfig
@@ -47,6 +49,11 @@ public class AutoPotionsConfig
 	public static Set<Integer> AUTO_HP_ITEM_IDS = new HashSet<>();
 	public static Set<Integer> AUTO_MP_ITEM_IDS = new HashSet<>();
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static fields in {@code AutoPotionsConfig}.<br>
+	 * It reads values for potion usage and percentages.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(AUTO_POTIONS_CONFIG_FILE);
@@ -59,22 +66,10 @@ public class AutoPotionsConfig
 		AUTO_HP_PERCENTAGE = config.getInt("AutoHpPercentage", 70);
 		AUTO_MP_PERCENTAGE = config.getInt("AutoMpPercentage", 70);
 		
-		AUTO_CP_ITEM_IDS.clear();
-		for (String s : config.getString("AutoCpItemIds", "0").split(","))
-		{
-			AUTO_CP_ITEM_IDS.add(Integer.parseInt(s));
-		}
+		AUTO_CP_ITEM_IDS = ItemHolderParser.parseItemIds(config, "AutoCpItemIds", "0");
 		
-		AUTO_HP_ITEM_IDS.clear();
-		for (String s : config.getString("AutoHpItemIds", "0").split(","))
-		{
-			AUTO_HP_ITEM_IDS.add(Integer.parseInt(s));
-		}
+		AUTO_HP_ITEM_IDS = ItemHolderParser.parseItemIds(config, "AutoHpItemIds", "0");
 		
-		AUTO_MP_ITEM_IDS.clear();
-		for (String s : config.getString("AutoMpItemIds", "0").split(","))
-		{
-			AUTO_MP_ITEM_IDS.add(Integer.parseInt(s));
-		}
+		AUTO_MP_ITEM_IDS = ItemHolderParser.parseItemIds(config, "AutoMpItemIds", "0");
 	}
 }

@@ -47,15 +47,8 @@ import org.l2jmobius.loginserver.network.gameserverpackets.send.LoginServerFail;
 import org.l2jmobius.loginserver.network.gameserverpackets.send.RequestCharacters;
 
 /**
- * Handles connection and communication between login server and game server.<br>
- * Manages authentication, packet exchange and player account tracking for a single game server connection.
- * <ul>
- * <li>RSA key exchange for secure communication</li>
- * <li>Blowfish encryption setup for packet encryption</li>
- * <li>Game server authentication and registration</li>
- * <li>Continuous packet processing and forwarding</li>
- * <li>Player account management and tracking</li>
- * </ul>
+ * Handles the connection and communication between the login server and a single game server.<br>
+ * This class manages authentication, packet exchange, and player account tracking for each active connection.
  * @author -Wooden-, KenM, Mobius
  */
 public class GameServerThread extends Thread
@@ -88,9 +81,10 @@ public class GameServerThread extends Thread
 	private GameServerState _loginConnectionState = GameServerState.CONNECTED;
 	
 	/**
-	 * Constructs a new GameServerThread for handling communication with a game server.<br>
-	 * Initializes the network streams, RSA key pair and Blowfish encryption. The thread automatically starts upon construction.
-	 * @param socket the TCP socket connection to the game server
+	 * Initializes a new {@code GameServerThread} for a specific connection.<br>
+	 * This constructor sets up the network streams and encryption keys.<br>
+	 * It also starts the thread automatically.
+	 * @param socket The {@code Socket} object representing the connection to the game server.
 	 */
 	public GameServerThread(Socket socket)
 	{
@@ -125,10 +119,6 @@ public class GameServerThread extends Thread
 		start();
 	}
 	
-	/**
-	 * Main thread execution method that handles the game server connection lifecycle.<br>
-	 * Processes incoming packets continuously until connection is terminated.
-	 */
 	@Override
 	public void run()
 	{
@@ -169,6 +159,14 @@ public class GameServerThread extends Thread
 					break;
 				}
 				
+				// Reject lengths that cannot hold an encrypted packet (Blowfish works on whole 8 byte blocks).
+				final int dataLength = packetLength - PACKET_HEADER_SIZE;
+				if ((dataLength < 8) || ((dataLength % 8) != 0))
+				{
+					LOGGER.warning("Invalid packet length " + packetLength + " received from game server (" + _connectionIpAddress + "). Closing connection.");
+					break;
+				}
+				
 				// Allocate buffer for packet data (excluding header).
 				final byte[] packetData = new byte[packetLength - PACKET_HEADER_SIZE];
 				int totalBytesReceived = 0;
@@ -184,9 +182,10 @@ public class GameServerThread extends Thread
 				}
 				
 				// Validate that we received the complete packet.
-				if (totalBytesReceived != (packetLength - PACKET_HEADER_SIZE))
+				final int expectedLength = packetLength - PACKET_HEADER_SIZE;
+				if (totalBytesReceived != expectedLength)
 				{
-					LOGGER.warning("Incomplete packet received from game server. Expected " + (packetLength - PACKET_HEADER_SIZE) + " bytes, got " + totalBytesReceived + ". Closing connection.");
+					LOGGER.warning("Incomplete packet received from game server. Expected " + expectedLength + " bytes, got " + totalBytesReceived + ". Closing connection.");
 					break;
 				}
 				
@@ -208,7 +207,8 @@ public class GameServerThread extends Thread
 		catch (IOException e)
 		{
 			// Log connection loss with server identification.
-			final String serverIdentification = getServerId() != -1 ? "[" + getServerId() + "] " + GameServerTable.getInstance().getServerNameById(getServerId()) : "(" + _connectionIpAddress + ")";
+			final int serverId = getServerId();
+			final String serverIdentification = serverId != -1 ? "[" + serverId + "] " + GameServerTable.getInstance().getServerNameById(serverId) : "(" + _connectionIpAddress + ")";
 			final String connectionLostMessage = "GameServer " + serverIdentification + ": Connection lost - " + e.getMessage();
 			LOGGER.info(connectionLostMessage);
 		}
@@ -223,7 +223,8 @@ public class GameServerThread extends Thread
 					_gameServerInfo.setDown();
 				}
 				
-				LOGGER.info("Server [" + getServerId() + "] " + GameServerTable.getInstance().getServerNameById(getServerId()) + " is now marked as disconnected.");
+				final int serverId = getServerId();
+				LOGGER.info("Server [" + serverId + "] " + GameServerTable.getInstance().getServerNameById(serverId) + " is now marked as disconnected.");
 			}
 			
 			// Remove this game server from active connections and cleanup flood protection.
@@ -233,9 +234,10 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Checks if a specific account is currently logged into this game server.
-	 * @param accountName the account name to check
-	 * @return true if the account is logged into this game server, false otherwise
+	 * Checks if a specific account is currently connected to this game server.<br>
+	 * This method looks up the {@code accountName} in the internal tracking set.
+	 * @param accountName The name of the account to check.
+	 * @return {@code true} if the account exists on this server, {@code false} otherwise.
 	 */
 	public boolean hasAccountOnGameServer(String accountName)
 	{
@@ -243,8 +245,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Returns the current number of players logged into this game server.
-	 * @return the count of active player accounts on this game server
+	 * Retrieves the current number of players on this game server.<br>
+	 * This method counts the entries in the internal account set.
+	 * @return The total count of accounts currently on the game server as an {@code int}.
 	 */
 	public int getPlayerCount()
 	{
@@ -252,18 +255,13 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Attaches GameServerInfo to this thread and configures the game server settings.<br>
-	 * This method completes the game server registration process by:
-	 * <ul>
-	 * <li>Linking the GameServerInfo object to this thread</li>
-	 * <li>Setting the server's network configuration (port and hosts)</li>
-	 * <li>Configuring player capacity limits</li>
-	 * <li>Marking the server as authenticated and ready to accept players</li>
-	 * </ul>
-	 * @param gameServerInfo the GameServerInfo object to attach
-	 * @param port the port number the game server is listening on
-	 * @param hosts array of host addresses (pairs of host and subnet)
-	 * @param maxPlayers maximum number of players the server can accommodate
+	 * Links the current thread to a specific {@code GameServerInfo} object.<br>
+	 * This method configures the network settings and player capacity for the server.<br>
+	 * It also marks the server as authenticated.
+	 * @param gameServerInfo The {@code GameServerInfo} object to associate with this thread.
+	 * @param port The network port used by the game server.
+	 * @param hosts An array of hostnames or IP addresses for the server.
+	 * @param maxPlayers The maximum number of players allowed on the server.
 	 */
 	public void attachGameServerInfo(GameServerInfo gameServerInfo, int port, String[] hosts, int maxPlayers)
 	{
@@ -281,9 +279,10 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Forces the connection to close immediately and sends a failure reason to the game server.<br>
-	 * This method is used when the game server needs to be disconnected due to violations such as IP banning, authentication failures, or other security issues.
-	 * @param reasonCode the reason code for the disconnection (from LoginServerFail constants)
+	 * Closes the connection to the game server immediately.<br>
+	 * This method sends a {@code LoginServerFail} packet before closing the socket.<br>
+	 * It handles any {@code IOException} that occurs during the closure process.
+	 * @param reasonCode The integer code representing the reason for the forced closure.
 	 */
 	public void forceClose(int reasonCode)
 	{
@@ -302,22 +301,20 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Checks if the specified IP address is banned from connecting as a game server.<br>
-	 * This method can be extended to implement IP-based access control.
-	 * @param ipAddress the IP address to check
-	 * @return true if the IP address is banned, false otherwise
+	 * Checks if the provided IP address is on the banned list.<br>
+	 * @param ipAddress The IP address to check.
+	 * @return {@code true} if the IP is banned, otherwise {@code false}.
 	 */
 	public static boolean isBannedGameserverIP(String ipAddress)
 	{
-		// TODO: Implement IP banning logic here.
-		// This could check against a database table, configuration file, or in-memory cache.
-		return false;
+		return LoginController.getInstance().isBannedAddress(ipAddress);
 	}
 	
 	/**
-	 * Sends a packet to the connected game server with proper encryption and checksums.<br>
-	 * The packet is automatically encrypted using Blowfish cipher and padded to the required block size. A checksum is appended for integrity verification.
-	 * @param packet the packet to send to the game server
+	 * Sends a network packet to the connected game server.<br>
+	 * This method handles padding, checksum calculation, and encryption.<br>
+	 * It ensures thread-safe transmission over the output stream.
+	 * @param packet The {@code SimpleWritablePacket} to be sent.
 	 */
 	public void sendPacket(SimpleWritablePacket packet)
 	{
@@ -379,9 +376,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Sends a kick command to the game server to disconnect a specific player.<br>
-	 * This is typically used when a player violates login server policies or when administrative action is required.
-	 * @param accountName the account name of the player to kick
+	 * Disconnects a specific player from the game server.<br>
+	 * This method sends a {@code KickPlayer} packet to the target user.
+	 * @param accountName The name of the account to be kicked.
 	 */
 	public void kickPlayer(String accountName)
 	{
@@ -389,9 +386,10 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Requests character information for a specific account from the game server.<br>
-	 * This is used during the login process to retrieve character list data.
-	 * @param accountName the account name to request character data for
+	 * Sends a request to the game server for character data.<br>
+	 * This method uses the {@code accountName} to identify the user.<br>
+	 * It creates and sends a new {@code RequestCharacters} packet.
+	 * @param accountName The name of the account to request characters for.
 	 */
 	public void requestCharacters(String accountName)
 	{
@@ -399,10 +397,10 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Sends a password change response to the game server for a specific character.<br>
-	 * This notifies the game server about the result of a password change operation.
-	 * @param characterName the name of the character whose password was changed
-	 * @param responseMessage the message to send back to the client
+	 * Sends a password change result to the game server.<br>
+	 * This method creates and sends a {@code ChangePasswordResponse} packet.
+	 * @param characterName The name of the character attempting to change the password.
+	 * @param responseMessage The message to display to the user regarding the result.
 	 */
 	public void changePasswordResponse(String characterName, String responseMessage)
 	{
@@ -410,13 +408,15 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Configures the game server's host addresses and subnets.<br>
-	 * Updates the server's network configuration and logs the changes for monitoring. Host addresses are provided in pairs (host, subnet mask).
-	 * @param hosts array of host addresses in pairs (host1, subnet1, host2, subnet2, ...)
+	 * Updates the list of game server host addresses.<br>
+	 * This method clears existing addresses and processes new pairs from the provided array.<br>
+	 * Each pair consists of a hostname followed by a subnet.
+	 * @param hosts An array of strings containing host and subnet pairs.
 	 */
 	public void setGameHosts(String[] hosts)
 	{
-		LOGGER.info("Updated Gameserver [" + getServerId() + "] " + GameServerTable.getInstance().getServerNameById(getServerId()) + " IP's:");
+		final int serverId = getServerId();
+		LOGGER.info("Updated Gameserver [" + serverId + "] " + GameServerTable.getInstance().getServerNameById(serverId) + " IP's:");
 		
 		// Clear existing server addresses.
 		_gameServerInfo.clearServerAddresses();
@@ -442,8 +442,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Checks if this game server thread is authenticated and ready to handle players.
-	 * @return true if the game server is authenticated, false otherwise
+	 * Checks if the game server is currently authenticated.<br>
+	 * This method returns {@code true} only if the game server information exists and is authenticated.
+	 * @return {@code true} if the server is authenticated, {@code false} otherwise.
 	 */
 	public boolean isAuthed()
 	{
@@ -456,9 +457,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Sets the GameServerInfo object for this thread.<br>
-	 * This establishes the link between the thread and server configuration.
-	 * @param gameServerInfo the GameServerInfo object to associate with this thread
+	 * Updates the internal game server information.<br>
+	 * This method assigns a new {@code GameServerInfo} object to the current instance.
+	 * @param gameServerInfo The {@code GameServerInfo} data to set.
 	 */
 	public void setGameServerInfo(GameServerInfo gameServerInfo)
 	{
@@ -466,8 +467,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Returns the GameServerInfo object associated with this thread.
-	 * @return the GameServerInfo object, or null if not set
+	 * Retrieves the current information for this game server.<br>
+	 * This method returns the {@code GameServerInfo} object associated with this instance.
+	 * @return The {@code GameServerInfo} of the current game server.
 	 */
 	public GameServerInfo getGameServerInfo()
 	{
@@ -475,8 +477,8 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Returns the IP address of the connected game server.
-	 * @return the connection IP address as a string
+	 * Retrieves the IP address of the current connection.
+	 * @return The {@code String} representing the connection IP address.
 	 */
 	public String getConnectionIpAddress()
 	{
@@ -484,8 +486,10 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Returns the unique server ID of this game server.
-	 * @return the server ID, or -1 if not assigned
+	 * Retrieves the unique identifier for this game server.<br>
+	 * It returns the ID from {@code GameServerInfo}.<br>
+	 * If no information is available, it returns -1.
+	 * @return The integer ID of the server or -1 if not set.
 	 */
 	public int getServerId()
 	{
@@ -498,8 +502,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Returns the RSA private key used for decrypting session keys from the game server.
-	 * @return the RSA private key
+	 * Retrieves the private RSA key.<br>
+	 * This key is used for secure communication.
+	 * @return the {@code RSAPrivateKey} object.
 	 */
 	public RSAPrivateKey getPrivateKey()
 	{
@@ -507,9 +512,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Updates the Blowfish cipher used for packet encryption.<br>
-	 * This is typically called after the initial key exchange to use the session key.
-	 * @param blowfishCipher the new Blowfish cipher to use
+	 * Sets the {@code NewCrypt} instance used for BlowFish encryption.<br>
+	 * This method updates the internal cipher object.
+	 * @param blowfishCipher The {@code NewCrypt} object to use for encryption.
 	 */
 	public void setBlowFish(NewCrypt blowfishCipher)
 	{
@@ -517,9 +522,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Adds an account to the set of players logged into this game server.<br>
-	 * Also removes the account from the login server's authenticated client list to prevent duplicate logins.
-	 * @param accountName the account name to add
+	 * Adds a specific account to the list of active accounts on this game server.<br>
+	 * This method also removes any existing authenticated login clients for that account.
+	 * @param accountName The name of the account to add.
 	 */
 	public void addAccountOnGameServer(String accountName)
 	{
@@ -528,9 +533,10 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Removes an account from the set of players logged into this game server.<br>
-	 * Also cleans up the account from the login server's authenticated client list.
-	 * @param accountName the account name to remove
+	 * Removes an account from the current game server.<br>
+	 * This method updates the internal tracking of active accounts.<br>
+	 * It also notifies the {@code LoginController} to remove the authenticated client.
+	 * @param accountName The name of the account to remove.
 	 */
 	public void removeAccountOnGameServer(String accountName)
 	{
@@ -539,8 +545,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Returns the current connection state of this game server.
-	 * @return the current GameServerState
+	 * Retrieves the current connection state of the game server.<br>
+	 * This is used to check if the login server is connected properly.
+	 * @return The current {@code GameServerState}.
 	 */
 	public GameServerState getLoginConnectionState()
 	{
@@ -548,9 +555,9 @@ public class GameServerThread extends Thread
 	}
 	
 	/**
-	 * Sets the connection state of this game server.<br>
-	 * This is used to track the authentication and registration progress.
-	 * @param state the new connection state
+	 * Updates the current connection status of the game server.<br>
+	 * This method sets the internal {@code _loginConnectionState} variable.
+	 * @param state The new {@code GameServerState} to apply.
 	 */
 	public void setLoginConnectionState(GameServerState state)
 	{

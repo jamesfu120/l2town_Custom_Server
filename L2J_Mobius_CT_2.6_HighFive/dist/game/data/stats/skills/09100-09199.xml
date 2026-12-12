@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="9100" levels="1" name="Vesper Weapon Box">
+	<skill id="9100" toLevel="1" name="Vesper Weapon Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -8,11 +8,11 @@
 		<itemConsumeId>17069</itemConsumeId> <!-- Vesper Weapon Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -63,7 +63,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9101" levels="1" name="Icarus Weapon Box">
+	<skill id="9101" toLevel="1" name="Icarus Weapon Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -71,11 +71,11 @@
 		<itemConsumeId>17070</itemConsumeId> <!-- Icarus Weapon Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -120,7 +120,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9102" levels="1" name="Dynasty Weapon Box">
+	<skill id="9102" toLevel="1" name="Dynasty Weapon Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -128,11 +128,11 @@
 		<itemConsumeId>17071</itemConsumeId> <!-- Dynasty Weapon Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -183,7 +183,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9103" levels="1" name="Box of Vesper Armor">
+	<skill id="9103" toLevel="1" name="Box of Vesper Armor">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -191,11 +191,11 @@
 		<itemConsumeId>17072</itemConsumeId> <!-- Vesper Armor Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -255,7 +255,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9104" levels="1" name="Box of Moirai Armor">
+	<skill id="9104" toLevel="1" name="Box of Moirai Armor">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -263,11 +263,11 @@
 		<itemConsumeId>17073</itemConsumeId> <!-- Moirai Armor Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -327,7 +327,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9105" levels="1" name="Box of Dynasty Armor">
+	<skill id="9105" toLevel="1" name="Box of Dynasty Armor">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -335,11 +335,11 @@
 		<itemConsumeId>17074</itemConsumeId> <!-- Dynasty Armor Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -399,7 +399,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9106" levels="1" name="Soul Crystal Box - Level 14">
+	<skill id="9106" toLevel="1" name="Soul Crystal Box - Level 14">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -407,11 +407,11 @@
 		<itemConsumeId>17075</itemConsumeId> <!-- Soul Crystal - Stage 14 Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -429,7 +429,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9107" levels="1" name="Soul Crystal Box - Level 15">
+	<skill id="9107" toLevel="1" name="Soul Crystal Box - Level 15">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -437,11 +437,11 @@
 		<itemConsumeId>17076</itemConsumeId> <!-- Soul Crystal - Stage 15 Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -459,7 +459,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9108" levels="1" name="Soul Crystal Box - Level 16">
+	<skill id="9108" toLevel="1" name="Soul Crystal Box - Level 16">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -467,11 +467,11 @@
 		<itemConsumeId>17077</itemConsumeId> <!-- Soul Crystal - Stage 16 Box - Event -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -489,7 +489,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9109" levels="1" name="Box of Facelift Potions">
+	<skill id="9109" toLevel="1" name="Box of Facelift Potions">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -497,11 +497,11 @@
 		<itemConsumeId>17078</itemConsumeId> <!-- Potion Box of Mask Type -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -522,7 +522,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9110" levels="1" name="Box of Haircolor Change Potions">
+	<skill id="9110" toLevel="1" name="Box of Haircolor Change Potions">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -530,11 +530,11 @@
 		<itemConsumeId>17079</itemConsumeId> <!-- Potion Box of Hair Color -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -558,7 +558,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9111" levels="1" name="Box of Hairstyle Change Potions">
+	<skill id="9111" toLevel="1" name="Box of Hairstyle Change Potions">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -566,11 +566,11 @@
 		<itemConsumeId>17080</itemConsumeId> <!-- Potion Box of Hair Style -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -603,7 +603,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9112" levels="1" name="Box of Gold Apiga">
+	<skill id="9112" toLevel="1" name="Box of Gold Apiga">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -611,11 +611,11 @@
 		<itemConsumeId>17081</itemConsumeId> <!-- Golden Apigas Box -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -645,7 +645,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9113" levels="1" name="Vitality Potion">
+	<skill id="9113" toLevel="1" name="Vitality Potion">
 		<!-- Maintains the current Vitality for 10 minutes. -->
 		<icon>icon.etc_lesser_potion_blue_i00</icon>
 		<operateType>A2</operateType>
@@ -661,7 +661,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 	</skill>
-	<skill id="9114" levels="1" name="Nevit's Voice">
+	<skill id="9114" toLevel="1" name="Nevit's Voice">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -675,7 +675,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9115" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9115" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -685,14 +685,12 @@
 		<abnormalType>VOTE</abnormalType>
 		<abnormalVisualEffect>VP_KEEP</abnormalVisualEffect>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>17095</itemConsumeId> <!-- Nevit's Hourglass - 1 hour - 1~19 -->
 		<magicLevel>-1</magicLevel>
 		<effects>
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9116" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9116" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -709,7 +707,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9117" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9117" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -726,7 +724,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9118" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9118" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -743,7 +741,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9119" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9119" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -760,7 +758,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9120" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9120" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -777,7 +775,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9121" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9121" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -794,7 +792,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9122" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9122" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -811,7 +809,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9123" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9123" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -828,7 +826,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9124" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9124" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -845,7 +843,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9125" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9125" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -862,7 +860,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9126" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9126" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -879,7 +877,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9127" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9127" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -896,7 +894,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9128" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9128" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -913,7 +911,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9129" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9129" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -930,7 +928,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9130" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9130" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -947,7 +945,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9131" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9131" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -964,7 +962,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9132" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9132" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -981,7 +979,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9133" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9133" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -998,7 +996,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9134" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9134" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1015,7 +1013,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9135" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9135" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1032,7 +1030,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9136" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9136" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1049,7 +1047,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9137" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9137" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1066,7 +1064,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9138" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9138" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1083,7 +1081,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9139" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9139" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1100,7 +1098,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9140" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9140" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1117,7 +1115,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9141" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9141" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1134,7 +1132,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9142" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9142" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1151,7 +1149,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9143" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9143" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1168,7 +1166,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9144" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9144" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1185,7 +1183,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9145" levels="1" name="Nevit's Hourglass - 1 hour">
+	<skill id="9145" toLevel="1" name="Nevit's Hourglass - 1 hour">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1202,7 +1200,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9146" levels="1" name="Nevit's Hourglass - 1.5 hour">
+	<skill id="9146" toLevel="1" name="Nevit's Hourglass - 1.5 hour">
 		<!-- Increases Nevit's blessing by 1.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1219,7 +1217,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9147" levels="1" name="Nevit's Hourglass - 2 hour">
+	<skill id="9147" toLevel="1" name="Nevit's Hourglass - 2 hour">
 		<!-- Increases Nevit's blessing by 2 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1236,7 +1234,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9148" levels="1" name="Nevit's Hourglass - 2.5 hour">
+	<skill id="9148" toLevel="1" name="Nevit's Hourglass - 2.5 hour">
 		<!-- Increases Nevit's blessing by 2.5 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1253,7 +1251,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9149" levels="1" name="Nevit's Hourglass - 3 hour">
+	<skill id="9149" toLevel="1" name="Nevit's Hourglass - 3 hour">
 		<!-- Increases Nevit's blessing by 3 hour. -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1270,11 +1268,11 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9150" levels="1" name="Freesia Bouquet - Event">
+	<skill id="9150" toLevel="1" name="Freesia Bouquet - Event">
 		<!-- Bouquet of freesia flowers, which stand for "Innocence. -->
 		<icon>icon.etc_flower_bouquet_i02</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1284,11 +1282,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9151" levels="1" name="Baby's Breath Bouquet - Event">
+	<skill id="9151" toLevel="1" name="Baby's Breath Bouquet - Event">
 		<!-- Bouquet of baby's breath flowers, which stand for "Sorrow. -->
 		<icon>icon.etc_flower_bouquet_i03</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1298,11 +1296,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9152" levels="1" name="Pink Lady - Event">
+	<skill id="9152" toLevel="1" name="Pink Lady - Event">
 		<!-- This cocktail drink was first made in London, England in 1912, as a tribute to the leading heroine in the play "Pink Lady," which was a great hit at the time. -->
 		<icon>icon.etc_fruit_cocktail_i02</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1312,11 +1310,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9153" levels="1" name="June Bug - Event">
+	<skill id="9153" toLevel="1" name="June Bug - Event">
 		<!-- This fragrant and refreshing cocktail is named after the insects of June that fly in search of nectar-filled flowers. -->
 		<icon>icon.etc_fruit_cocktail_i03</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1326,11 +1324,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9154" levels="1" name="Soft Cheese Cake - Event">
+	<skill id="9154" toLevel="1" name="Soft Cheese Cake - Event">
 		<!-- Highest-quality cheese cake that is fluffy, soft, and not too sweet. -->
 		<icon>icon.etc_herb_of_cheesecake</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1340,11 +1338,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9155" levels="1" name="Freshly-Baked Baguette - Event">
+	<skill id="9155" toLevel="1" name="Freshly-Baked Baguette - Event">
 		<!-- This freshly-baked baguette is soft and delicious, unlike the regular hard baguette. -->
 		<icon>icon.etc_herb_of_baguette</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1354,11 +1352,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9156" levels="1" name="Sweet Cream-filled Bread - Event">
+	<skill id="9156" toLevel="1" name="Sweet Cream-filled Bread - Event">
 		<!-- Cream bread filled with soft custard made with egg yolks rather than butter cream or whipped cream. -->
 		<icon>icon.etc_herb_of_cream</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1368,11 +1366,11 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9157" levels="1" name="White Day Candy - Event">
+	<skill id="9157" toLevel="1" name="White Day Candy - Event">
 		<!-- Cute candy that someone would be very happy to receive as a gift. -->
 		<icon>icon.etc_whiteday_candy_i00</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>500</castRange>
 		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
@@ -1382,7 +1380,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
-	<skill id="9158" levels="1" name="Freya's Gift">
+	<skill id="9158" toLevel="1" name="Freya's Gift">
 		<!-- Gift box containing Freya's heart. Cannot be traded or dropped. -->
 		<icon>icon.etc_pi_gift_box_i04</icon>
 		<operateType>A1</operateType>
@@ -1392,11 +1390,11 @@
 		<itemConsumeId>17138</itemConsumeId> <!-- Freya's Gift -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1429,7 +1427,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9159" levels="1" name="Transformation Scroll - Anakim">
+	<skill id="9159" toLevel="1" name="Transformation Scroll - Anakim">
 		<!-- Transform into Anakim. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1445,7 +1443,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1453,7 +1451,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9160" levels="1" name="Transformation Scroll - Zaken">
+	<skill id="9160" toLevel="1" name="Transformation Scroll - Zaken">
 		<!-- Transform into Zaken. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -1469,7 +1467,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1477,7 +1475,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9161" levels="1" name="Vesper's Mighty Power">
+	<skill id="9161" toLevel="1" name="Vesper's Mighty Power">
 		<!-- Increase Physical Attack by 15%, Magical Attack by 20%, and Speed by 10 for 10 minutes. -->
 		<icon>icon.weapon_vesper_slasher_i00</icon>
 		<operateType>A2</operateType>
@@ -1493,14 +1491,24 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
-				<mul stat="mAtk">1.2</mul>
-				<add stat="runSpd">10</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9162" levels="1" name="Vesper's Critical Attack Power">
+	<skill id="9162" toLevel="1" name="Vesper's Critical Attack Power">
 		<!-- Increase Physical Critical Attack Rate by 15, Magic Critical Attack Rate by 2, and Speed by 10 for 10 minutes. Recovers 5% of the standard short-range physical damage inflicted on the enemy as HP. -->
 		<icon>icon.weapon_vesper_caster_i00</icon>
 		<operateType>A2</operateType>
@@ -1516,15 +1524,29 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="critRate">15</add>
-				<add stat="mCritRate">2</add>
-				<add stat="runSpd">10</add>
-				<add stat="absorbDam">5</add>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9163" levels="1" name="Invincible Vesper">
+	<skill id="9163" toLevel="1" name="Invincible Vesper">
 		<!-- Increase Max. Attack Speed by 20%, Magic Speed by 20%, and Speed by 20 for 10 minutes. -->
 		<icon>icon.weapon_dual_sword_i00</icon>
 		<operateType>A2</operateType>
@@ -1540,14 +1562,24 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<add stat="runSpd">20</add>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9164" levels="1" name="Special Gift of April Fool's Day - Event">
+	<skill id="9164" toLevel="1" name="Special Gift of April Fool's Day - Event">
 		<!-- The special box of good luck given to the luckiest guy on April Fool's Day. What will be inside? -->
 		<icon>icon.etc_pi_gift_box_i04</icon>
 		<operateType>A1</operateType>
@@ -1557,11 +1589,11 @@
 		<itemConsumeId>17161</itemConsumeId> <!-- Special Gift of April Fool's Day (Event) -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1621,7 +1653,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9165" levels="1" name="Energy of Sprout">
+	<skill id="9165" toLevel="1" name="Energy of Sprout">
 		<!-- For 1 hour, receives help from the Energy of Sprout to increase Max MP by 20%, MP recovery bonus by 20%, HP recovery bonus by 20%, the chance of prominent damage occurring through magic damage by 2, the power of critical attacks by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and Resistance to de-buffs by 10%. Decreases Speed by 20% and MP consumption needed for skill use by 5%. -->
 		<icon>icon.etc_leaf_green_i00</icon>
 		<operateType>A2</operateType>
@@ -1634,7 +1666,7 @@
 		<itemConsumeId>17163</itemConsumeId> <!-- Event - Energy of Sprout -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="9166" levels="1" name="Vitality Replenishing Herb Tea">
+	<skill id="9166" toLevel="1" name="Vitality Replenishing Herb Tea">
 		<!-- Recovers Vitality upon acquiring Exp. points for 30 minutes. -->
 		<icon>icon.etc_hot_spring_nectar_i00</icon>
 		<operateType>A2</operateType>
@@ -1650,41 +1682,41 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 	</skill>
-	<skill id="9167" levels="1" name="Nevit's Hourglass - 1 hour(s)">
+	<skill id="9167" toLevel="1" name="Nevit's Hourglass - 1 hour(s)">
 		<!-- Increases Nevit's blessing by 1 hour. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9168" levels="1" name="Nevit's Hourglass - 1.5 hour(s)">
+	<skill id="9168" toLevel="1" name="Nevit's Hourglass - 1.5 hour(s)">
 		<!-- Increases Nevit's blessing by 1.5 hour(s). -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9169" levels="1" name="Nevit's Hourglass - 2 hour(s)">
+	<skill id="9169" toLevel="1" name="Nevit's Hourglass - 2 hour(s)">
 		<!-- Increases Nevit's blessing by 2 hour(s). -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9170" levels="1" name="Nevit's Hourglass - 2.5 hour(s)">
+	<skill id="9170" toLevel="1" name="Nevit's Hourglass - 2.5 hour(s)">
 		<!-- Increases Nevit's blessing by 2.5 hour(s). -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9171" levels="1" name="Nevit's Hourglass - 3 hour(s)">
+	<skill id="9171" toLevel="1" name="Nevit's Hourglass - 3 hour(s)">
 		<!-- Increases Nevit's blessing by 3 hour(s). -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9172" levels="1" name="Nevit's Hourglass - 4 hour(s)">
+	<skill id="9172" toLevel="1" name="Nevit's Hourglass - 4 hour(s)">
 		<!-- Increases Nevit's blessing by 4 hour(s). -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9173" levels="1" name="Nevit's Voice">
+	<skill id="9173" toLevel="1" name="Nevit's Voice">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9174" levels="1" name="500,000 SP scroll">
+	<skill id="9174" toLevel="1" name="500,000 SP scroll">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
@@ -1699,7 +1731,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9175" levels="1" name="1,000,000 SP scroll">
+	<skill id="9175" toLevel="1" name="1,000,000 SP scroll">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<blockedInOlympiad>true</blockedInOlympiad>
@@ -1714,11 +1746,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9176" levels="1" name="Provided gift of cheers">
+	<skill id="9176" toLevel="1" name="Provided gift of cheers">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9177" levels="1" name="Olympiad Reward Box">
+	<skill id="9177" toLevel="1" name="Olympiad Reward Box">
 		<icon>icon.etc_pi_gift_box_i04</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1727,11 +1759,11 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>17169</itemConsumeId> <!-- Olympiad Treasure Chest -->
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1771,11 +1803,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9178" levels="1" name="Theodric's Box">
+	<skill id="9178" toLevel="1" name="Theodric's Box">
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9179" levels="1" name="Antharas's Blood Crystal">
+	<skill id="9179" toLevel="1" name="Antharas's Blood Crystal">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<affectLimit>50-50</affectLimit>
@@ -1788,7 +1820,7 @@
 		<itemConsumeId>17268</itemConsumeId> <!-- Antharas Blood Crystal -->
 		<reuseDelay>3600000</reuseDelay>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -1796,23 +1828,27 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9180" levels="2" name="10,000,000 SP scroll">
-		<table name="#amount">5000000 10000000</table>
-		<table name="#itemConsumeId">17276 17277</table>
+	<skill id="9180" toLevel="2" name="10,000,000 SP scroll">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">17276</value>
+			<value level="2">17277</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>#amount</sp>
+				<sp>
+					<value level="1">5000000</value>
+					<value level="2">100000000</value>
+				</sp>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="9181" levels="1" name="Nevit's Hourglass - 4 hour(s)">
+	<skill id="9181" toLevel="1" name="Nevit's Hourglass - 4 hour(s)">
 		<!-- Increases Nevit's blessing by 4 hour(s). -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1828,7 +1864,7 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9182" levels="1" name="Nevit's Hourglass - 4 hour(s)">
+	<skill id="9182" toLevel="1" name="Nevit's Hourglass - 4 hour(s)">
 		<!-- Increases Nevit's blessing by 4 hour(s). -->
 		<icon>icon.etc_dragons_blood_i03</icon>
 		<operateType>A2</operateType>
@@ -1844,12 +1880,12 @@
 			<effect name="NevitsHourglass" />
 		</effects>
 	</skill>
-	<skill id="9183" levels="1" name="Freya's Refreshing Breeze - 4 hour(s)">
+	<skill id="9183" toLevel="1" name="Freya's Refreshing Breeze - 4 hour(s)">
 		<!-- For 4 hours, recovers Vitality when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="9184" levels="1" name="Freya's Refreshing Breeze - 4 hour(s)">
+	<skill id="9184" toLevel="1" name="Freya's Refreshing Breeze - 4 hour(s)">
 		<!-- For 4 hours, recovers Vitality when Exp. is acquired through hunting. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>

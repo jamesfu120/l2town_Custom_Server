@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of damage to multiple targets within a specific area.<br>
+ * This class extends {@code AbstractStatAddEffect} to modify stats for area-of-effect calculations.
  * @author Sdw
  */
 public class AreaDamage extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code AreaDamage} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.DAMAGE_ZONE_VULN} stat.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public AreaDamage(StatSet params)
 	{
 		super(params, Stat.DAMAGE_ZONE_VULN);

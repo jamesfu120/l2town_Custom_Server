@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
+/**
+ * This class handles the logic for {@code Relics} within the siege system.<br>
+ * It manages interactions and behaviors related to these specific items during gameplay.
+ */
 public class Relics extends Script
 {
 	// NPCs
@@ -41,12 +45,24 @@ public class Relics extends Script
 	// Zone
 	private static final SiegeZone GIRAN_SIEGE_ZONE = ZoneManager.getInstance().getZoneByName("giran_castle_battlefield_territory", SiegeZone.class);
 	
+	/**
+	 * Initializes the {@code Relics} script.<br>
+	 * This constructor registers specific NPC IDs for spawning and killing.<br>
+	 * It sets up the logic for artifacts and relics in the siege zone.
+	 */
 	public Relics()
 	{
 		addKillId(RELIC_GIRAN, RELIC_GODDART);
 		addSpawnId(ARTIFACT_GIRAN, ARTIFACT_GODDART_1, ARTIFACT_GODDART_2);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the state of the spawned entity.<br>
+	 * The NPC will not decay and its core AI is disabled.<br>
+	 * The NPC is also set to be immobilized.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -55,6 +71,13 @@ public class Relics extends Script
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning new artifacts based on which relic was destroyed.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -71,6 +94,11 @@ public class Relics extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Relics} class.<br>
+	 * It initializes a new instance of the {@code Relics} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Relics();

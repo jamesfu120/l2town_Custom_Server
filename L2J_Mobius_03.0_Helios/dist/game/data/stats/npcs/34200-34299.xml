@@ -723,6 +723,26 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
+	<npc id="34267" level="85" type="Folk" name="Arcturus" title="Hunter Guild Leader">
+		<!-- AUTO GENERATED NPC TODO: FIX IT -->
+		<race>ETC</race>
+		<sex>FEMALE</sex>
+		<equipment rhand="17418" />
+		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
+			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
+			<speed>
+				<walk ground="50" />
+				<run ground="120" />
+			</speed>
+			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" />
+		</stats>
+		<status attackable="false" />
+		<collision>
+			<radius normal="8" />
+			<height normal="25" />
+		</collision>
+	</npc>
 	<!-- Custom NPC for Dimension Makkum instance -->
 	<npc id="34290" displayId="34265" level="85" type="Folk" name="Piore" usingServerSideName="true" title="Dimensional Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->

@@ -57,6 +57,7 @@
 		<coolTime>500</coolTime>
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>85</magicLevel>
 		<mpConsume>70</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<conditions>
@@ -834,25 +835,6 @@
 		<icon>icon.s_straw_training</icon>
 		<operateType>P</operateType>
 		<effects>
-			<effect name="DefenceTrait">
-				<!-- Individual traits for the four advertised status resistance groups. -->
-				<BLEED>30</BLEED>
-				<POISON>30</POISON>
-				<HOLD>30</HOLD>
-				<DISARM>30</DISARM>
-				<AGGRESSION>30</AGGRESSION>
-				<HATE>30</HATE>
-				<PHYSICAL_BLOCKADE>30</PHYSICAL_BLOCKADE>
-				<DEPORT>30</DEPORT>
-				<SLEEP>30</SLEEP>
-				<CHANGEBODY>30</CHANGEBODY>
-				<DERANGEMENT>30</DERANGEMENT>
-				<SHOCK>30</SHOCK>
-				<PARALYZE>30</PARALYZE>
-				<AIRBIND>30</AIRBIND>
-				<KNOCKBACK>30</KNOCKBACK>
-				<KNOCKDOWN>30</KNOCKDOWN>
-			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
 					<value level="1">40</value>
@@ -877,6 +859,12 @@
 			<effect name="DefenceAttribute">
 				<amount>40</amount>
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
+			</effect>
+			<effect name="DefenceTrait">
+				<CONFUSION>30</CONFUSION>
+				<STUPOR>30</STUPOR>
+				<OBSTRUCTION>30</OBSTRUCTION>
+				<INFECTION>30</INFECTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>
@@ -1123,6 +1111,17 @@
 		<effectRange>400</effectRange>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">85</value>
+			<value level="3">100</value>
+			<value level="4">103</value>
+			<value level="5">106</value>
+			<value level="6">109</value>
+			<value level="7">112</value>
+			<value level="8">115</value>
+			<value level="9">119</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">10</value>
 			<value level="2">62</value>
@@ -1135,6 +1134,7 @@
 			<value level="9">76</value>
 		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1639,6 +1639,12 @@
 		<isMagic>0</isMagic>
 		<itemConsumeCount>3</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">105</value>
+			<value level="3">111</value>
+			<value level="4">117</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">110</value>
 			<value level="2">121</value>
@@ -1646,6 +1652,7 @@
 			<value level="4">135</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1778,6 +1785,12 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>3</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">104</value>
+			<value level="3">110</value>
+			<value level="4">116</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">110</value>
 			<value level="2">121</value>
@@ -1785,6 +1798,7 @@
 			<value level="4">135</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1925,6 +1939,12 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>3</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">108</value>
+			<value level="3">114</value>
+			<value level="4">120</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">594</value>
 			<value level="2">623</value>
@@ -1932,6 +1952,7 @@
 			<value level="4">686</value>
 		</mpConsume>
 		<reuseDelay>90000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2166,6 +2187,17 @@
 		<effectRange>800</effectRange>
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">1</value>
+			<value level="2">85</value>
+			<value level="3">100</value>
+			<value level="4">103</value>
+			<value level="5">106</value>
+			<value level="6">109</value>
+			<value level="7">112</value>
+			<value level="8">115</value>
+			<value level="9">119</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">2</value>
 			<value level="2">62</value>
@@ -2178,6 +2210,7 @@
 			<value level="9">76</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2339,6 +2372,13 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">105</value>
+			<value level="3">110</value>
+			<value level="4">115</value>
+			<value level="5">120</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">123</value>
 			<value level="2">127</value>
@@ -2347,6 +2387,7 @@
 			<value level="5">139</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3090,108 +3131,54 @@
 				<max>20</max>
 			</effect>
 			<effect name="DefenceTrait">
-				<AGGRESSION>
+				<DEBILITATION>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</AGGRESSION>
-				<AIRBIND>
+				</DEBILITATION>
+				<CONFUSION>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</AIRBIND>
-				<BLEED>
+				</CONFUSION>
+				<OBSTRUCTION>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</BLEED>
-				<CHANGEBODY>
+				</OBSTRUCTION>
+				<STUPOR>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</CHANGEBODY>
-				<DEPORT>
+				</STUPOR>
+				<INFECTION>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</DEPORT>
-				<DERANGEMENT>
+				</INFECTION>
+				<PETRIFICATION>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</DERANGEMENT>
-				<DISARM>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</DISARM>
-				<HOLD>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</HOLD>
-				<KNOCKBACK>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</KNOCKDOWN>
-				<PARALYZE>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</PARALYZE>
-				<POISON>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</POISON>
+				</PETRIFICATION>
 				<PULL>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
 				</PULL>
-				<SHOCK>
+				<DANGER_ZONE>
 					<value level="1">100</value>
 					<value level="2">150</value>
 					<value level="3">200</value>
 					<value level="4">300</value>
-				</SHOCK>
-				<SLEEP>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</SLEEP>
-				<TURN_STONE>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</TURN_STONE>
-				<ZONE>
-					<value level="1">100</value>
-					<value level="2">150</value>
-					<value level="3">200</value>
-					<value level="4">300</value>
-				</ZONE>
+				</DANGER_ZONE>
 			</effect>
 			<effect name="PhysicalAttack" fromLevel="1" toLevel="4" fromSubLevel="1001" toSubLevel="1020">
 				<amount>
@@ -3730,6 +3717,7 @@
 			<value level="9">76</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3785,6 +3773,7 @@
 			<value level="5">139</value>
 		</mpConsume>
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>

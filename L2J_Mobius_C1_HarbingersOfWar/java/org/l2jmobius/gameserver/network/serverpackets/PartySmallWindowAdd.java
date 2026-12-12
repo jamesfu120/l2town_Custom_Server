@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client to add a new member to the small party window.<br>
+ * It is used when a player joins an existing {@code Party}.
  * @author Mobius
  */
 public class PartySmallWindowAdd extends ServerPacket
 {
 	private final Player _member;
 	
+	/**
+	 * This packet adds a new member to the party small window.<br>
+	 * It identifies which {@code Player} should be displayed in the UI.
+	 * @param member The {@code Player} object to add to the window.
+	 */
 	public PartySmallWindowAdd(Player member)
 	{
 		_member = member;

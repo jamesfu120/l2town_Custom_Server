@@ -74,6 +74,11 @@ public class Q10302_UnsettlingShadowAndRumors extends Quest
 			}
 			case "32898-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.FormatUtil;
 
 /**
- * Admin PC Points manage admin commands.
+ * This class handles administrative commands related to PC Cafe points.<br>
+ * It allows administrators to manage and modify point values for players.
  */
 public class AdminPcCafePoints implements IAdminCommandHandler
 {
@@ -43,6 +44,14 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 		"admin_pccafepoints",
 	};
 	
+	/**
+	 * Processes admin commands related to PC Cafe points.<br>
+	 * This method handles setting, increasing, decreasing, and rewarding points for players.<br>
+	 * It validates the input values and sends feedback messages to both the administrator and the target player.
+	 * @param command The full command string entered by the administrator.
+	 * @param activeChar The {@code Player} object of the administrator executing the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} if the input was invalid.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -95,14 +104,15 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 					}
 					case "increase":
 					{
-						if (target.getPcCafePoints() == PremiumSystemConfig.PC_CAFE_MAX_POINTS)
+						final int pcCafePoints = target.getPcCafePoints();
+						if (pcCafePoints == PremiumSystemConfig.PC_CAFE_MAX_POINTS)
 						{
 							showMenuHtml(activeChar);
 							activeChar.sendMessage(target.getName() + " already have max count of PC points!");
 							return false;
 						}
 						
-						int pcCafeCount = Math.min(target.getPcCafePoints() + value, PremiumSystemConfig.PC_CAFE_MAX_POINTS);
+						int pcCafeCount = Math.min(pcCafePoints + value, PremiumSystemConfig.PC_CAFE_MAX_POINTS);
 						if (pcCafeCount < 0)
 						{
 							pcCafeCount = PremiumSystemConfig.PC_CAFE_MAX_POINTS;
@@ -116,18 +126,19 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 					}
 					case "decrease":
 					{
-						if (target.getPcCafePoints() == 0)
+						final int pcCafePoints = target.getPcCafePoints();
+						if (pcCafePoints == 0)
 						{
 							showMenuHtml(activeChar);
 							activeChar.sendMessage(target.getName() + " already have min count of PC points!");
 							return false;
 						}
 						
-						final int pcCafeCount = Math.max(target.getPcCafePoints() - value, 0);
+						final int pcCafeCount = Math.max(pcCafePoints - value, 0);
 						target.setPcCafePoints(pcCafeCount);
 						target.sendMessage("Admin decreased your PC Cafe point(s) by " + value + "!");
 						activeChar.sendSysMessage("You decreased PC Cafe point(s) of " + target.getName() + " by " + value);
-						target.sendPacket(new ExPCCafePointInfo(target.getPcCafePoints(), -value, 1));
+						target.sendPacket(new ExPCCafePointInfo(pcCafePoints, -value, 1));
 						break;
 					}
 					case "rewardOnline":
@@ -162,6 +173,14 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Increases the PC Cafe points for all players in a list.<br>
+	 * It checks if the player is online and not at the maximum limit.<br>
+	 * The method handles negative values by setting points to {@code Integer.MAX_VALUE}.
+	 * @param playerList The collection of {@code Player} objects to update.
+	 * @param value The amount to add to each player's points.
+	 * @return The total number of players who received the point increase.
+	 */
 	private int increaseForAll(Collection<Player> playerList, int value)
 	{
 		int counter = 0;
@@ -169,12 +188,13 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 		{
 			if ((temp != null) && (temp.isOnlineInt() == 1))
 			{
-				if (temp.getPcCafePoints() == Integer.MAX_VALUE)
+				final int pcCafePoints = temp.getPcCafePoints();
+				if (pcCafePoints == Integer.MAX_VALUE)
 				{
 					continue;
 				}
 				
-				int pcCafeCount = Math.min(temp.getPcCafePoints() + value, Integer.MAX_VALUE);
+				int pcCafeCount = Math.min(pcCafePoints + value, Integer.MAX_VALUE);
 				if (pcCafeCount < 0)
 				{
 					pcCafeCount = Integer.MAX_VALUE;
@@ -190,6 +210,13 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 		return counter;
 	}
 	
+	/**
+	 * Finds the target player for a specific character.<br>
+	 * It checks if the {@code activeChar} has a target object.<br>
+	 * If no valid target is found, it returns the {@code activeChar} itself.
+	 * @param activeChar The player who is executing the command.
+	 * @return The target {@code Player} or the {@code activeChar} if no target exists.
+	 */
 	private Player getTarget(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -197,6 +224,13 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 		return targetPlayer != null ? targetPlayer : activeChar;
 	}
 	
+	/**
+	 * Displays the PC Cafe Points menu to a player.<br>
+	 * This method fetches the HTML from {@code HtmCache}.<br>
+	 * It replaces placeholders with the target's name and points.<br>
+	 * The final message is sent to the {@code activeChar} as an {@code NpcHtmlMessage}.
+	 * @param activeChar The player who will receive the menu.
+	 */
 	private void showMenuHtml(Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -208,6 +242,11 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

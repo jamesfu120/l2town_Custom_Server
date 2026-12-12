@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.teleports.ExRaidTeleportInfo;
 
 /**
+ * Handles the client-side packet for teleporting a player to a specific raid position.<br>
+ * This packet is used to update the player's location based on {@code RaidTeleportListData}.
  * @author Norvox
  */
 public class ExTeleportToRaidPosition extends ClientPacket
@@ -91,7 +93,7 @@ public class ExTeleportToRaidPosition extends ClientPacket
 		
 		// Players should not be able to teleport if in combat, or in a special location.
 		// Also the prison, store, fishing and movie checks of ExRequestTeleport: a prisoner could leave the labyrinth here.
-		if (player.isCastingNow() || player.isInCombat() || player.isImmobilized() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.inObserverMode() || player.isInTraingCamp() || player.isInTimedHuntingZone() || player.isPrisoner() || player.isInStoreMode() || player.isFishing() || (player.getMovieHolder() != null))
+		if (player.isCastingNow() || player.isInCombat() || player.isImmobilized() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.getObserverMode().isActive() || player.isInTraingCamp() || player.isInTimedHuntingZone() || player.isPrisoner() || player.isInStoreMode() || player.isFishing() || (player.getMovieHolder() != null))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_RIGHT_NOW);
 			return;

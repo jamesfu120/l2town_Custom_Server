@@ -23,14 +23,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a creature possesses the required skill to perform a summon.<br>
+ * This condition is used to validate whether an actor can execute specific summoning abilities.
  * @author UnAfraid
  */
 public class OpHaveSummonSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if a player has a summon skill.<br>
+	 * It uses the provided {@code StatSet} to define the required criteria.
+	 * @param params The {@code StatSet} containing the necessary requirements.
+	 */
 	public OpHaveSummonSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method verifies if the {@code caster} currently has any active summons.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being attempted.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the {@code caster} has summons, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

@@ -24,13 +24,15 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.AskJoinPledge;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.4.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to join a specific pledge.<br>
+ * This packet is processed by the server to validate and execute the joining logic.
  */
 public class RequestJoinPledge extends ClientPacket
 {
@@ -44,6 +46,13 @@ public class RequestJoinPledge extends ClientPacket
 		_pledgeType = readInt();
 	}
 	
+	/**
+	 * Sends a denial message to the player.<br>
+	 * This happens when an invitation is cancelled.<br>
+	 * The message includes the name of the clan.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param name The name of the clan to include in the message.
+	 */
 	private void scheduleDeny(Player player, String name)
 	{
 		if (player != null)
@@ -100,6 +109,14 @@ public class RequestJoinPledge extends ClientPacket
 			return;
 		}
 		
+		if (BlockList.isBlocked(target, player))
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_ADDED_YOU_TO_THEIR_IGNORE_LIST);
+			sm.addString(target.getAppearance().getVisibleName());
+			player.sendPacket(sm);
+			return;
+		}
+		
 		if (!clan.checkClanJoinCondition(player, target, _pledgeType))
 		{
 			return;
@@ -114,6 +131,11 @@ public class RequestJoinPledge extends ClientPacket
 		target.sendPacket(new AskJoinPledge(player, pledgeName));
 	}
 	
+	/**
+	 * Retrieves the type of pledge requested.<br>
+	 * This value is used to identify which pledge a player wants to join.
+	 * @return The {@code int} value representing the pledge type.
+	 */
 	public int getPledgeType()
 	{
 		return _pledgeType;

@@ -19,6 +19,7 @@ package quests.Q00072_SagaOfTheSwordMuse;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Sword Muse (72)
  * @author Emperorc
  */
 public class Q00072_SagaOfTheSwordMuse extends AbstractSagaQuest

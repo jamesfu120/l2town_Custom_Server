@@ -1353,18 +1353,17 @@
 			<item id="81874" count="1" /> <!-- Heavenly Talisman Safe Pack - Event -->
 		</items>
 	</reward>
-	<!--
 	<reward id="10003" category="5" name="Hunt at Lurin's Secret Workshop" requiredCompletion="1" isMainClassOnly="true" isDualClassOnly="false" isOneTime="false">
-		Defeat Archlord Lurin at Lurin's Secret Workshop. - Can be completed once a day. - Reset daily at 6:30.
+		<!-- Defeat Archlord Lurin at Lurin's Secret Workshop. - Can be completed once a day. - Reset daily at 6:30. -->
 		<handler name="monster">
-			<param name="minLevel">105</param>
+			<param name="ids">8306,8307,8308,8309</param> <!-- Archlord Lurin, one per instance tier -->
+			<param name="minLevel">0</param> <!-- The ids decide it, a level band would refuse the lower tiers -->
 		</handler>
 		<items>
-			<item id="-200" count="10" /> Clan Reputation
-			<item id="60909" count="1" /> Illusory Equipment Points - 30
+			<item id="-200" count="10" /> <!-- Clan Reputation -->
+			<item id="60893" count="10" /> <!-- Illusory Equipment Points - 10 -->
 		</items>
 	</reward>
-	-->
 	<reward id="60000" category="1" name="Hunt Lv. 101+ monsters" requiredCompletion="800" isOneTime="false">
 		<!-- Kill 800 monsters in any hunting zone. (A monster kill counts only when XP is gained from it.) -->
 		<handler name="monster">

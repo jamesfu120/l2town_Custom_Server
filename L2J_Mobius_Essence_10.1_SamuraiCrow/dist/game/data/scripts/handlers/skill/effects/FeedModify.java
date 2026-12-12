@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of a character's {@code Stat} values.<br>
+ * It allows for dynamic changes to specific attributes during skill effects.
  * @author Geremy
  */
 public class FeedModify extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code FeedModify} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public FeedModify(StatSet params)
 	{
 		super(params, Stat.FEED_MODIFY);

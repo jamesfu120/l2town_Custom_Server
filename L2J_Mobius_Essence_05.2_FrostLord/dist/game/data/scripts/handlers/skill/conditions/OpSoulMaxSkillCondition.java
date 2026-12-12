@@ -25,17 +25,33 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the character's {@code maxSkill} stat is greater than or equal to a specific value.<br>
+ * This condition is used to verify skill requirements based on the {@code Stat} system.
  * @author UnAfraid
  */
 public class OpSoulMaxSkillCondition implements ISkillCondition
 {
 	private final SoulType _type;
 	
+	/**
+	 * Creates a new {@code OpSoulMaxSkillCondition} instance.<br>
+	 * It uses the provided statistics to define the condition requirements.
+	 * @param params The {@code StatSet} containing the required stats.
+	 */
 	public OpSoulMaxSkillCondition(StatSet params)
 	{
 		_type = params.getEnum("type", SoulType.class, SoulType.LIGHT);
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill}.<br>
+	 * This method verifies that the player is playable.<br>
+	 * It also checks if the current charged souls are below the maximum limit.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} being targeted.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

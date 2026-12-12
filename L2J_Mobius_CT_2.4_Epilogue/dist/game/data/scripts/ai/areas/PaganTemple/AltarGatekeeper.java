@@ -25,8 +25,9 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Altar Gatekeeper retail door-state announcer for Pagan Temple altar 3rd floor (32051).<br>
- * Four instances spawn simultaneously when the altar doors open; only the first one shouts the retail NCSoft message to keep the burst from quadrupling the chat.
+ * This class handles the door-state announcement for the Pagan Temple altar on the 3rd floor ({@code 32051}).<br>
+ * It ensures that only one instance of the {@code AltarGatekeeper} shouts the retail message to prevent chat spam.<br>
+ * When the doors open, four instances spawn simultaneously but only the first one triggers the announcement.
  * @author Altur
  */
 public class AltarGatekeeper extends Script
@@ -36,11 +37,21 @@ public class AltarGatekeeper extends Script
 	
 	private static volatile long _lastShoutAt;
 	
+	/**
+	 * Private constructor for the {@code AltarGatekeeper} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private AltarGatekeeper()
 	{
 		addSpawnId(ALTAR_GATEKEEPER);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if enough time has passed since the last shout.<br>
+	 * If the cooldown has expired, it broadcasts a message to all players.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -54,6 +65,11 @@ public class AltarGatekeeper extends Script
 		npc.broadcastSay(ChatType.NPC_GENERAL, "The door to the 3rd floor of the altar is now open.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code AltarGatekeeper} script.<br>
+	 * It initializes a new instance of the {@code AltarGatekeeper} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AltarGatekeeper();

@@ -26,12 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * <p>
- * Format: (c) d
- * <ul>
- * <li>d: Unknown</li>
- * </ul>
- * </p>
+ * This packet is sent by the client to request the cancellation of an active petition.<br>
+ * It allows a player to stop a pending action managed by the {@code PetitionManager}.
  * @author -Wooden-, TempyIncursion
  */
 public class RequestPetitionCancel extends ClientPacket

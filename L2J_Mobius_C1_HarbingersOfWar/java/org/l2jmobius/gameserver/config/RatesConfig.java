@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.npc.DropType;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropHolder;
 
 /**
- * This class loads all the rates related configurations.
+ * This class loads all the rate-related configurations for the game server.<br>
+ * It provides a centralized way to access various multipliers and drop rates.
  * @author Mobius
  */
 public class RatesConfig
@@ -47,6 +48,10 @@ public class RatesConfig
 	public static float RATE_SP;
 	public static float RATE_PARTY_XP;
 	public static float RATE_PARTY_SP;
+	public static float RATE_INSTANCE_XP;
+	public static float RATE_INSTANCE_SP;
+	public static float RATE_INSTANCE_PARTY_XP;
+	public static float RATE_INSTANCE_PARTY_SP;
 	public static float RATE_EXTRACTABLE;
 	public static float QUEST_ITEM_DROP_AMOUNT_MULTIPLIER;
 	public static float RATE_QUEST_REWARD;
@@ -105,6 +110,11 @@ public class RatesConfig
 	public static int BOSS_DROP_MAX_LEVEL;
 	public static List<DropHolder> BOSS_DROP_LIST = new ArrayList<>();
 	
+	/**
+	 * Loads all game rates from the configuration file.<br>
+	 * This method populates static variables with values from {@code Rates.ini}.<br>
+	 * It handles default values and specific logic for instance and karma rates.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(RATES_CONFIG_FILE);
@@ -112,6 +122,26 @@ public class RatesConfig
 		RATE_SP = config.getFloat("RateSp", 1);
 		RATE_PARTY_XP = config.getFloat("RatePartyXp", 1);
 		RATE_PARTY_SP = config.getFloat("RatePartySp", 1);
+		RATE_INSTANCE_XP = config.getFloat("RateInstanceXp", -1);
+		if (RATE_INSTANCE_XP < 0)
+		{
+			RATE_INSTANCE_XP = RATE_XP;
+		}
+		RATE_INSTANCE_SP = config.getFloat("RateInstanceSp", -1);
+		if (RATE_INSTANCE_SP < 0)
+		{
+			RATE_INSTANCE_SP = RATE_SP;
+		}
+		RATE_INSTANCE_PARTY_XP = config.getFloat("RateInstancePartyXp", -1);
+		if (RATE_INSTANCE_PARTY_XP < 0)
+		{
+			RATE_INSTANCE_PARTY_XP = RATE_PARTY_XP;
+		}
+		RATE_INSTANCE_PARTY_SP = config.getFloat("RateInstancePartySp", -1);
+		if (RATE_INSTANCE_PARTY_SP < 0)
+		{
+			RATE_INSTANCE_PARTY_SP = RATE_PARTY_SP;
+		}
 		RATE_EXTRACTABLE = config.getFloat("RateExtractable", 1);
 		QUEST_ITEM_DROP_AMOUNT_MULTIPLIER = config.getFloat("QuestItemDropAmountMultiplier", 1);
 		RATE_QUEST_REWARD = config.getFloat("RateQuestReward", 1);
@@ -231,7 +261,8 @@ public class RatesConfig
 			{
 				continue;
 			}
-			BOSS_DROP_LIST.add(new DropHolder(DropType.DROP, Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1]), Integer.parseInt(s.split(",")[2]), (Double.parseDouble(s.split(",")[3]))));
+			final String[] split = s.split(",");
+			BOSS_DROP_LIST.add(new DropHolder(DropType.DROP, Integer.parseInt(split[0]), Integer.parseInt(split[1]), Integer.parseInt(split[2]), (Double.parseDouble(split[3]))));
 		}
 	}
 }

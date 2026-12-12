@@ -49,6 +49,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
+ * Handles the logic for character birthday events.<br>
+ * This script manages rewards and notifications for players on their special day.<br>
+ * It interacts with {@code PlayerInfoTable} to check dates and uses {@code MailManager} to send gifts.
  * @author Gnacik, Mobius
  */
 public class CharacterBirthday extends Script
@@ -84,6 +87,10 @@ public class CharacterBirthday extends Script
 	// Misc
 	private static boolean HAS_SPAWNED = false;
 	
+	/**
+	 * Initializes the {@code CharacterBirthday} script.<br>
+	 * Registers the required NPCs and talk IDs for the event.
+	 */
 	private CharacterBirthday()
 	{
 		addStartNpc(ALEGRIA);
@@ -96,19 +103,20 @@ public class CharacterBirthday extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the birthday script.<br>
+	 * It processes actions like changing items or despawning the {@code Npc}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = "";
 		final QuestState st = getQuestState(player, false);
 		htmltext = event;
-		if (event.equalsIgnoreCase("despawn_npc"))
-		{
-			npc.doDie(player);
-			HAS_SPAWNED = false;
-			htmltext = null;
-		}
-		
 		if (event.equalsIgnoreCase("receive_reward"))
 		{
 			final Calendar now = Calendar.getInstance();
@@ -149,6 +157,31 @@ public class CharacterBirthday extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific timer events for the birthday script.<br>
+	 * It despawns the {@code Npc} of a birthday spawn when its timer ends.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the timer.
+	 * @param player The {@code Player} associated with the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("despawn_npc"))
+		{
+			npc.doDie(player);
+			HAS_SPAWNED = false;
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the player is too close or if there are enough active spawns.<br>
+	 * If conditions are met, it spawns a new entity and increments the spawn count.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A string representing the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -163,7 +196,7 @@ public class CharacterBirthday extends Script
 			player.sendPacket(new PlaySound(1, "HB01", 0, 0, 0, 0, 0));
 			final Npc spawned = addSpawn(32600, player.getX() + 10, player.getY() + 10, player.getZ() + 20, 0, false, 0, true);
 			st.setState(State.STARTED);
-			startQuestTimer("despawn_npc", 60000, spawned, null);
+			startScriptTimer("despawn_npc", 60000, spawned);
 			HAS_SPAWNED = true;
 		}
 		else
@@ -174,14 +207,22 @@ public class CharacterBirthday extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if today is the player's birthday to determine which dialogue to show.
+	 * @param npc The {@code Npc} that the player is interacting with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file containing the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		String htmltext = "";
-		QuestState st = player.getQuestState(getName());
+		final String name = getName();
+		QuestState st = player.getQuestState(name);
 		if (st == null)
 		{
-			final Quest q = ScriptManager.getInstance().getScript(getName());
+			final Quest q = ScriptManager.getInstance().getScript(name);
 			st = q.newQuestState(player);
 		}
 		
@@ -197,6 +238,12 @@ public class CharacterBirthday extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic for processing birthday rewards during a daily reset.<br>
+	 * This method checks all dates from the last 24 hours to identify birthdays.<br>
+	 * It ensures that players receive their gifts even if they were offline.
+	 * @param event The {@code OnDailyReset} event object containing reset data.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -226,6 +273,11 @@ public class CharacterBirthday extends Script
 		LOGGER.info(getClass().getSimpleName() + " " + birthdayGiftCount + " gifts sent.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code CharacterBirthday} script.<br>
+	 * It initializes a new instance of the class to start the process.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CharacterBirthday();

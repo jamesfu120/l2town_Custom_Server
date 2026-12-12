@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -77,7 +77,7 @@ public final class Q00667_HowToCoverShilensEyes extends Quest
 		
 		String htmltext = null;
 		
-		if ("quest_accept".equals(event))
+		if ("quest_accept".equals(event) && qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (player.getFactionLevel(Faction.HUNTERS_GUILD) >= 1))
 		{
 			qs.startQuest();
 			switch (npc.getId())
@@ -186,7 +186,7 @@ public final class Q00667_HowToCoverShilensEyes extends Quest
 				{
 					if (qs.getCond() == 2)
 					{
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						addFactionPoints(player, Faction.HUNTERS_GUILD, REWARD);
 						showHtmlFile(player, npc.getId() == ARCTURUS ? "hunter_leader_arcturus_q0667_08.htm" : "union_member_colin_q0667_08.htm");
 					}
@@ -198,7 +198,7 @@ public final class Q00667_HowToCoverShilensEyes extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							takeItems(player, FACTION_AMITY_TOKEN, 1);
 							addFactionPoints(player, Faction.HUNTERS_GUILD, REWARD * 2);
 							showHtmlFile(player, npc.getId() == ARCTURUS ? "hunter_leader_arcturus_q0667_08.htm" : "union_member_colin_q0667_08.htm");

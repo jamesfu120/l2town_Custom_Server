@@ -24,17 +24,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target Outpost npc (36590).
+ * Handles the targeting logic for the Outpost NPC.<br>
+ * This class specifically targets the NPC with ID {@code 36590}.
  * @author Nik
  */
 public class AdvanceBase implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the specific {@code TargetType} associated with this handler.<br>
+	 * This method identifies which target type this class is responsible for handling.
+	 * @return The {@code TargetType} enum value for this handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.ADVANCE_BASE;
 	}
 	
+	/**
+	 * Determines the valid target for a specific skill action.<br>
+	 * It checks if the current target is the correct NPC and is alive.<br>
+	 * Returns {@code null} if the target is invalid.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the player.
+	 * @param skill The {@code Skill} being used.
+	 * @param forceUse Whether to ignore certain restrictions when using the skill.
+	 * @param dontMove Whether to prevent the creature from moving during the action.
+	 * @param sendMessage Whether to send a system message if the target is invalid.
+	 * @return The validated {@code WorldObject} or {@code null}.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

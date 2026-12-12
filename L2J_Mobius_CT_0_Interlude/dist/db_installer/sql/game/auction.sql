@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS `auction` (
   `startingBid` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   `currentBid` BIGINT UNSIGNED NOT NULL DEFAULT 0,
   `endDate` bigint(13) unsigned NOT NULL DEFAULT '0',
+  `description` varchar(255) NOT NULL DEFAULT '',
   PRIMARY KEY (`itemType`,`itemId`,`itemObjectId`),
   KEY `id` (`id`)
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

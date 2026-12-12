@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.mechanics.effects;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 
 /**
- * Effect tick task.
+ * This class handles the periodic execution of effects that occur over time.<br>
+ * It manages the logic for ticking specific mechanics on a scheduled basis.
  * @author Zoey76
  */
 public class EffectTickTask implements Runnable
@@ -28,9 +29,10 @@ public class EffectTickTask implements Runnable
 	private final AbstractEffect _effect;
 	
 	/**
-	 * EffectTickTask constructor.
-	 * @param info the buff info
-	 * @param effect the effect
+	 * Creates a new {@code EffectTickTask} instance.<br>
+	 * This constructor initializes the task with specific buff and effect data.
+	 * @param info The {@code BuffInfo} associated with this effect tick.
+	 * @param effect The {@code AbstractEffect} to be processed during the tick.
 	 */
 	public EffectTickTask(BuffInfo info, AbstractEffect effect)
 	{
@@ -39,8 +41,9 @@ public class EffectTickTask implements Runnable
 	}
 	
 	/**
-	 * Gets the buff info.
-	 * @return the buff info
+	 * Retrieves the {@code BuffInfo} associated with this task.<br>
+	 * This method returns the internal information for the effect.
+	 * @return the {@code BuffInfo} object.
 	 */
 	public BuffInfo getBuffInfo()
 	{
@@ -48,8 +51,9 @@ public class EffectTickTask implements Runnable
 	}
 	
 	/**
-	 * Gets the effect.
-	 * @return the effect
+	 * Retrieves the {@code AbstractEffect} associated with this task.<br>
+	 * This method returns the internal effect object used by the tick.
+	 * @return the {@code AbstractEffect} instance.
 	 */
 	public AbstractEffect getEffect()
 	{

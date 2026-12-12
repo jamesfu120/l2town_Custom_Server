@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExConfirmAddingContact;
 
 /**
- * Format: (ch)S S: Character Name
+ * Handles a request from the client to add a specific character to their contact list.<br>
+ * The packet contains the name of the character to be added.
  * @author UnAfraid, mrTJO
  */
 public class RequestExAddContactToContactList extends ClientPacket

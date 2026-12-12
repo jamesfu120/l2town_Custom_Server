@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Open Door effect implementation.
+ * This class handles the logic for the {@code OpenDoor} skill effect.<br>
+ * It allows a player to interact with and open a {@code Door} object in the game world.
  * @author Adry_85
  */
 public class OpenDoor extends AbstractEffect
@@ -34,18 +35,37 @@ public class OpenDoor extends AbstractEffect
 	private final int _chance;
 	private final boolean _isItem;
 	
+	/**
+	 * Creates a new {@code OpenDoor} effect instance.<br>
+	 * This constructor initializes the chance and item status from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public OpenDoor(StatSet params)
 	{
 		_chance = params.getInt("chance", 0);
 		_isItem = params.getBoolean("isItem", false);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the logic to attempt opening a door.<br>
+	 * This method checks if the target is a valid door and handles the success or failure of the action.<br>
+	 * It sends appropriate system messages based on the result.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} or object being targeted.
+	 * @param skill The {@code Skill} used to attempt the action.
+	 * @param item The {@code Item} involved in the interaction, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

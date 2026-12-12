@@ -72,6 +72,11 @@ public class Q10464_BePreparedForAnything extends Quest
 			}
 			case "33864-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, MAGIC_PIN, 1);
 				htmltext = event;

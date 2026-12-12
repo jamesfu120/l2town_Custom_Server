@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Ominous News (122)
+ */
 public class Q00122_OminousNews extends Quest
 {
 	// NPCs
@@ -49,11 +52,11 @@ public class Q00122_OminousNews extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31979-03.htm"))
+		if (event.equals("31979-03.htm") && st.isCreated() && (player.getLevel() >= 20))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("32017-02.htm"))
+		else if (event.equals("32017-02.htm") && st.isCond(1))
 		{
 			giveAdena(player, 1695, true);
 			st.exitQuest(false, true);

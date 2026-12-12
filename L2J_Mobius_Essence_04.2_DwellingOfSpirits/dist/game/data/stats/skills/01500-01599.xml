@@ -270,8 +270,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>30</mpConsume>
-		<mpInitialConsume>7</mpInitialConsume>
+		<mpConsume>29</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalAttack">
@@ -562,7 +562,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>79</magicLevel>
-		<mpConsume>68</mpConsume>
+		<mpConsume>70</mpConsume>
 		<mpInitialConsume>17</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<soulMaxConsumeCount>5</soulMaxConsumeCount>
@@ -604,8 +604,8 @@
 			<value level="2">80</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">50</value>
-			<value level="2">60</value>
+			<value level="1">22</value>
+			<value level="2">25</value>
 		</mpConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
@@ -679,8 +679,9 @@
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
 				<attackerType>Creature</attackerType>
+				<allowWeapons>RAPIER</allowWeapons>
 				<minDamage>10</minDamage>
-				<chance>50</chance>
+				<chance>20</chance>
 				<targetType>ENEMY</targetType>
 				<skillId>45165</skillId> <!-- Soul Strike -->
 				<skillLevel>
@@ -711,7 +712,7 @@
 					<value level="9">9</value>
 					<value level="10">10</value>
 				</skillLevel>
-				<chance>20</chance>
+				<chance>30</chance>
 				<targetType>ENEMY</targetType>
 			</effect>
 			<effect name="TriggerSkillByMagicType">
@@ -729,7 +730,7 @@
 					<value level="9">9</value>
 					<value level="10">10</value>
 				</skillLevel>
-				<chance>20</chance>
+				<chance>40</chance>
 				<targetType>ENEMY</targetType>
 			</effect>
 		</effects>
@@ -750,7 +751,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>70</magicLevel>
-		<mpConsume>52</mpConsume>
+		<mpConsume>48</mpConsume>
 		<mpInitialConsume>17</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -1482,46 +1483,46 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">31</value>
-			<value level="2">31</value>
-			<value level="3">32</value>
-			<value level="4">33</value>
-			<value level="5">34</value>
+			<value level="2">32</value>
+			<value level="3">33</value>
+			<value level="4">34</value>
+			<value level="5">35</value>
 			<value level="6">35</value>
-			<value level="7">35</value>
-			<value level="8">36</value>
-			<value level="9">37</value>
-			<value level="10">38</value>
+			<value level="7">36</value>
+			<value level="8">37</value>
+			<value level="9">38</value>
+			<value level="10">39</value>
 			<value level="11">39</value>
-			<value level="12">39</value>
-			<value level="13">40</value>
-			<value level="14">41</value>
-			<value level="15">42</value>
-			<value level="16">43</value>
+			<value level="12">40</value>
+			<value level="13">41</value>
+			<value level="14">42</value>
+			<value level="15">43</value>
+			<value level="16">44</value>
 			<value level="17">44</value>
-			<value level="18">44</value>
-			<value level="19">45</value>
-			<value level="20">46</value>
-			<value level="21">47</value>
+			<value level="18">45</value>
+			<value level="19">46</value>
+			<value level="20">47</value>
+			<value level="21">48</value>
 			<value level="22">48</value>
-			<value level="23">48</value>
-			<value level="24">49</value>
-			<value level="25">50</value>
+			<value level="23">49</value>
+			<value level="24">50</value>
+			<value level="25">51</value>
 			<value level="26">51</value>
-			<value level="27">51</value>
-			<value level="28">52</value>
+			<value level="27">52</value>
+			<value level="28">53</value>
 			<value level="29">53</value>
-			<value level="30">53</value>
-			<value level="31">54</value>
+			<value level="30">54</value>
+			<value level="31">55</value>
 			<value level="32">55</value>
-			<value level="33">55</value>
+			<value level="33">56</value>
 			<value level="34">56</value>
-			<value level="35">56</value>
-			<value level="36">57</value>
+			<value level="35">57</value>
+			<value level="36">58</value>
 			<value level="37">58</value>
 			<value level="38">58</value>
-			<value level="39">58</value>
+			<value level="39">59</value>
 			<value level="40">59</value>
-			<value level="41">59</value>
+			<value level="41">60</value>
 			<value level="42">60</value>
 		</mpConsume>
 		<mpInitialConsume>
@@ -2323,7 +2324,7 @@
 		<affectLimit>50-50</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>1</effectPoint>
 		<hitTime>2500</hitTime>
@@ -2350,6 +2351,7 @@
 		<abnormalLevel>
 			<value level="1">1</value>
 			<value level="2">2</value>
+			<value level="3">3</value>
 		</abnormalLevel>
 		<abnormalTime>2400</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
@@ -2371,6 +2373,7 @@
 				<amount>
 					<value level="1">20</value>
 					<value level="2">33</value>
+					<value level="3">33</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -3157,11 +3160,11 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value>
-					<value level="4">40</value>
-					<value level="5">40</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
+					<value level="5">4</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -3192,7 +3195,7 @@
 			<value level="3">62</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">20</value>
+			<value level="1">22</value>
 			<value level="2">28</value>
 			<value level="3">31</value>
 		</mpConsume>
@@ -3287,7 +3290,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>64</mpConsume>
+		<mpConsume>67</mpConsume>
 		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
@@ -3806,6 +3809,10 @@
 				<chanceBoost>600</chanceBoost>
 				<overHit>true</overHit>
 			</effect>
+			<effect name="Lethal">
+				<fullLethal>0.1</fullLethal>
+				<halfLethal>8</halfLethal>
+			</effect>
 			<effect name="Spoil" />
 		</effects>
 	</skill>
@@ -3888,8 +3895,8 @@
 			<value level="2">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">50</value>
+			<value level="1">154</value>
+			<value level="2">188</value>
 		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
@@ -4123,9 +4130,9 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>

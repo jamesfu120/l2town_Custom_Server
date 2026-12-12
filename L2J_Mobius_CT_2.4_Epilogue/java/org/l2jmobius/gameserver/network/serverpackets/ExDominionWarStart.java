@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to clients to notify them that an Ex Dominion War has started.<br>
+ * It handles the initial synchronization for the war event.
  * @author JIV
  */
 public class ExDominionWarStart extends ServerPacket
@@ -31,6 +33,11 @@ public class ExDominionWarStart extends ServerPacket
 	private final int _terId;
 	private final boolean _isDisguised;
 	
+	/**
+	 * This packet notifies a player that an Ex Dominion War is starting.<br>
+	 * It initializes the required territory and disguise data for the client.
+	 * @param player The {@code Player} instance receiving the notification.
+	 */
 	public ExDominionWarStart(Player player)
 	{
 		_objId = player.getObjectId();

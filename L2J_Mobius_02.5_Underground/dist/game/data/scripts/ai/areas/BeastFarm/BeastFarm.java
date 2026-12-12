@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.areas.BeastFarm;
 
@@ -36,11 +40,12 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcInfo;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 import quests.Q00020_BringUpWithLove.Q00020_BringUpWithLove;
+import quests.Q00655_AGrandPlanForTamingWildBeasts.Q00655_AGrandPlanForTamingWildBeasts;
 
 /**
- * Growth-capable mobs: Polymorphing upon successful feeding.<br>
- * Updated to Freya.
- * @author Fulminus, Gigiikun
+ * Manages the logic for growth-capable mobs in the beast farm area.<br>
+ * These mobs can polymorph into new forms upon successful feeding.
+ * @author Fulminus, Gigiikun, Altur
  */
 public class BeastFarm extends Script
 {
@@ -107,6 +112,11 @@ public class BeastFarm extends Script
 	private static List<TamedBeastSkillHolder> TAMED_BEAST_DATA = new ArrayList<>();
 	private final Map<Integer, Integer> _feedInfo = new ConcurrentHashMap<>();
 	
+	/**
+	 * Private constructor for the {@code BeastFarm} class.<br>
+	 * This constructor initializes the growth data and skill holders.<br>
+	 * It prevents direct instantiation of this script.
+	 */
 	private BeastFarm()
 	{
 		addSkillSeeId(FEEDABLE_BEASTS);
@@ -227,19 +237,30 @@ public class BeastFarm extends Script
 		TAMED_BEAST_DATA.add(new TamedBeastSkillHolder("%name% of Vigor", new SkillHolder(6431, 1), new SkillHolder(6666, 1)));
 	}
 	
+	/**
+	 * Handles the evolution of an {@code Npc} after it is fed.<br>
+	 * It removes the old entity and spawns a new one based on the provided ID.<br>
+	 * If the new ID is a tamed beast, it initializes special skills and names.<br>
+	 * Otherwise, it creates a hostile {@code Attackable} entity that targets the player.
+	 * @param npc The current {@code Npc} being replaced.
+	 * @param player The {@code Player} who fed the previous entity.
+	 * @param nextNpcId The ID of the new {@code Npc} to spawn.
+	 * @param food The amount of food used for the evolution.
+	 */
 	public void spawnNext(Npc npc, Player player, int nextNpcId, int food)
 	{
-		// remove the feedinfo of the mob that got despawned, if any
-		if (_feedInfo.containsKey(npc.getObjectId()) && (_feedInfo.get(npc.getObjectId()) == player.getObjectId()))
+		// Remove the feedinfo of the mob that got despawned, if any.
+		final int objectId = npc.getObjectId();
+		final int playerObjectId = player.getObjectId();
+		if (_feedInfo.containsKey(objectId) && (_feedInfo.get(objectId) == playerObjectId))
 		{
-			_feedInfo.remove(npc.getObjectId());
+			_feedInfo.remove(objectId);
 		}
 		
-		// despawn the old mob
+		// Despawn the old mob.
 		npc.deleteMe();
 		
-		// if this is finally a trained mob, then despawn any other trained mobs that the
-		// player might have and initialize the Tamed Beast.
+		// If this is finally a trained mob, then despawn any other trained mobs that the player might have and initialize the Tamed Beast.
 		if (ArrayUtil.contains(TAMED_BEASTS, nextNpcId))
 		{
 			final TamedBeast nextNpc = new TamedBeast(nextNpcId, player, food, npc.getX(), npc.getY(), npc.getZ(), true);
@@ -280,15 +301,15 @@ public class BeastFarm extends Script
 			}
 			
 			Q00020_BringUpWithLove.checkJewelOfInnocence(player);
+			Q00655_AGrandPlanForTamingWildBeasts.checkCrystalOfPurity(player);
 		}
 		else
 		{
-			// if not trained, the newly spawned mob will automatically be agro against its feeder
-			// (what happened to "never bite the hand that feeds you" anyway?!)
+			// If not trained, the newly spawned mob will automatically be agro against its feeder (what happened to "never bite the hand that feeds you" anyway?!).
 			final Attackable nextNpc = addSpawn(nextNpcId, npc).asAttackable();
 			
-			// register the player in the feedinfo for the mob that just spawned
-			_feedInfo.put(nextNpc.getObjectId(), player.getObjectId());
+			// Register the player in the feedinfo for the mob that just spawned.
+			_feedInfo.put(nextNpc.getObjectId(), playerObjectId);
 			nextNpc.setRunning();
 			nextNpc.addDamageHate(player, 0, 99999);
 			nextNpc.getAI().setIntentionAttack(player);
@@ -296,27 +317,36 @@ public class BeastFarm extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a player uses a skill on an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is a feedable beast and processes growth.<br>
+	 * It validates the {@code Skill} used and updates the beast's level or state.
+	 * @param npc The {@code Npc} being targeted by the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} that was executed.
+	 * @param targets A {@code Collection} of {@code WorldObject} entities affected by the skill.
+	 * @param isSummon A boolean indicating if the action is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
-		// this behavior is only run when the target of skill is the passed npc (chest)
-		// i.e. when the player is attempting to open the chest using a skill
+		// This behavior is only run when the target of skill is the passed npc (chest) i.e. when the player is attempting to open the chest using a skill.
 		if (!targets.contains(npc))
 		{
 			return;
 		}
 		
-		// gather some values on local variables
+		// Gather some values on local variables.
 		final int npcId = npc.getId();
 		final int skillId = skill.getId();
 		
-		// check if the npc and skills used are valid for this script. Exit if invalid.
+		// Check if the npc and skills used are valid for this script. Exit if invalid.
 		if (!ArrayUtil.contains(FEEDABLE_BEASTS, npcId) || ((skillId != SKILL_GOLDEN_SPICE) && (skillId != SKILL_CRYSTAL_SPICE) && (skillId != SKILL_BLESSED_GOLDEN_SPICE) && (skillId != SKILL_BLESSED_CRYSTAL_SPICE) && (skillId != SKILL_SGRADE_GOLDEN_SPICE) && (skillId != SKILL_SGRADE_CRYSTAL_SPICE)))
 		{
 			return;
 		}
 		
-		// first gather some values on local variables
+		// First gather some values on local variables.
 		final int objectId = npc.getObjectId();
 		int growthLevel = 3; // if a mob is in FEEDABLE_BEASTS but not in _GrowthCapableMobs, then it's at max growth (3)
 		final GrowthCapableMob growthData = GROWTH_CAPABLE_MOBS.get(npcId);
@@ -325,29 +355,36 @@ public class BeastFarm extends Script
 			growthLevel = growthData.getGrowthLevel();
 		}
 		
-		// prevent exploit which allows 2 players to simultaneously raise the same 0-growth beast
-		// If the mob is at 0th level (when it still listens to all feeders) lock it to the first feeder!
+		// Prevent an exploit where two players simultaneously raise the same zero-growth beast by locking it to the first feeder when the mob is at level zero.
 		if ((growthLevel == 0) && _feedInfo.containsKey(objectId))
 		{
 			return;
 		}
 		
-		_feedInfo.put(objectId, caster.getObjectId());
+		final int casterObjectId = caster.getObjectId();
+		_feedInfo.put(objectId, casterObjectId);
 		
-		// display the social action of the beast eating the food.
+		// Display the social action of the beast eating the food.
 		npc.broadcastSocialAction(2);
 		
 		int food = 0;
-		if ((skillId == SKILL_GOLDEN_SPICE) || (skillId == SKILL_BLESSED_GOLDEN_SPICE))
+		switch (skillId)
 		{
-			food = GOLDEN_SPICE;
-		}
-		else if ((skillId == SKILL_CRYSTAL_SPICE) || (skillId == SKILL_BLESSED_CRYSTAL_SPICE))
-		{
-			food = CRYSTAL_SPICE;
+			case SKILL_GOLDEN_SPICE:
+			case SKILL_BLESSED_GOLDEN_SPICE:
+			{
+				food = GOLDEN_SPICE;
+				break;
+			}
+			case SKILL_CRYSTAL_SPICE:
+			case SKILL_BLESSED_CRYSTAL_SPICE:
+			{
+				food = CRYSTAL_SPICE;
+				break;
+			}
 		}
 		
-		// if this pet can't grow, it's all done.
+		// If this pet can't grow, it's all done.
 		final GrowthCapableMob growthData2 = GROWTH_CAPABLE_MOBS.get(npcId);
 		if (growthData2 != null)
 		{
@@ -364,10 +401,10 @@ public class BeastFarm extends Script
 				}
 				return;
 			}
-			else if ((growthLevel > 0) && (_feedInfo.get(objectId) != caster.getObjectId()))
+			else if ((growthLevel > 0) && (_feedInfo.get(objectId) != casterObjectId))
 			{
-				// check if this is the same player as the one who raised it from growth 0.
-				// if no, then do not allow a chance to raise the pet (food gets consumed but has no effect).
+				// Check if this is the same player as the one who raised it from growth 0.
+				// If not, then do not allow a chance to raise the pet (food gets consumed but has no effect).
 				return;
 			}
 			
@@ -380,17 +417,25 @@ public class BeastFarm extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It removes the feeding information for that specific {@code Npc}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was a summon action.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		// remove the feedinfo of the mob that got killed, if any
-		if (_feedInfo.containsKey(npc.getObjectId()))
+		// Remove the feedinfo of the mob that got killed, if any.
+		final int objectId = npc.getObjectId();
+		if (_feedInfo.containsKey(objectId))
 		{
-			_feedInfo.remove(npc.getObjectId());
+			_feedInfo.remove(objectId);
 		}
 	}
 	
-	// all mobs that grow by eating
+	// All mobs that grow by eating.
 	private static class GrowthCapableMob
 	{
 		private final int _chance;
@@ -478,6 +523,11 @@ public class BeastFarm extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code BeastFarm} class.<br>
+	 * It initializes a new instance of the {@code BeastFarm} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new BeastFarm();

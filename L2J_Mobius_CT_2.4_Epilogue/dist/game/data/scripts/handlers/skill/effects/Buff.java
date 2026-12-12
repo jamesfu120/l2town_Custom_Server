@@ -17,31 +17,50 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Buff effect implementation.
+ * This class provides the base implementation for buff effects in the game.<br>
+ * It handles how status effects are applied to a {@code Creature}.
  * @author mkizub
  */
 public class Buff extends AbstractEffect
 {
-	public Buff(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Buff} effect.<br>
+	 * This constructor initializes the buff with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Buff(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Returns the type of this effect.<br>
+	 * This method identifies the effect as a {@code BUFF}.
+	 * @return The {@code EffectType} associated with this buff.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.BUFF;
 	}
 	
+	/**
+	 * Determines if the effect should trigger based on the action time.<br>
+	 * This method checks if the {@code Skill} is a passive or toggle type.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is passive or toggle, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		return skill.isPassive() || skill.isToggle();
 	}

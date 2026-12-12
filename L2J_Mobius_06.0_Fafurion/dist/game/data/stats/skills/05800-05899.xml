@@ -34,7 +34,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5802" toLevel="1" name="Stun">
@@ -90,10 +91,15 @@
 			<value level="3">80</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">69</value>
-			<value level="2">72</value>
-			<value level="3">73</value>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
 	<skill id="5804" toLevel="3" name="Fireball">
@@ -120,10 +126,15 @@
 			<value level="3">80</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">65</value>
-			<value level="2">69</value>
-			<value level="3">73</value>
+			<value level="1">52</value>
+			<value level="2">55</value>
+			<value level="3">58</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">15</value>
+		</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5805" toLevel="1" name="Air Assault">
@@ -162,7 +173,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="5807" toLevel="1" name="Self-destruction">
@@ -196,7 +208,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>74</magicLevel>
-		<mpConsume>103</mpConsume>
+		<mpConsume>82</mpConsume>
+		<mpInitialConsume>21</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5809" toLevel="1" name="Dark Blood">
@@ -214,7 +227,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5810" toLevel="1" name="Decrease Speed">
@@ -242,7 +256,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>69</mpConsume>
+		<mpConsume>55</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="5811" toLevel="1" name="Sonic Bomb">
@@ -278,7 +293,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>72</mpConsume>
+		<mpConsume>57</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
 	<skill id="5813" toLevel="1" name="Sand Ball">
@@ -296,7 +312,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>74</magicLevel>
-		<mpConsume>103</mpConsume>
+		<mpConsume>82</mpConsume>
+		<mpInitialConsume>21</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="5814" toLevel="3" name="Self-destruction">
@@ -484,12 +501,8 @@
 			<value level="2">84</value>
 			<value level="3">85</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">59</value>
-			<value level="2">60</value>
-			<value level="3">60</value>
-		</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -525,22 +538,8 @@
 			<value level="5">83</value>
 			<value level="6">85</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">55</value>
-			<value level="2">56</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">60</value>
-		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">14</value>
-			<value level="2">14</value>
-			<value level="3">15</value>
-			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
-		</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -583,22 +582,8 @@
 			<value level="5">83</value>
 			<value level="6">85</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">55</value>
-			<value level="2">56</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">60</value>
-		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">14</value>
-			<value level="2">14</value>
-			<value level="3">15</value>
-			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
-		</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>1500</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -641,22 +626,8 @@
 			<value level="5">83</value>
 			<value level="6">85</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">55</value>
-			<value level="2">56</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">60</value>
-		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">14</value>
-			<value level="2">14</value>
-			<value level="3">15</value>
-			<value level="4">15</value>
-			<value level="5">15</value>
-			<value level="6">15</value>
-		</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>1500</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -682,7 +653,7 @@
 		<hitTime>1800</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>165</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -703,7 +674,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>165</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<trait>BLEED</trait>
 		<effects>
@@ -736,7 +707,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="TargetMe" />
@@ -760,8 +731,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>36</mpConsume>
-		<mpInitialConsume>9</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -789,8 +760,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>36</mpConsume>
-		<mpInitialConsume>9</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -812,8 +783,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>104</mpConsume>
-		<mpInitialConsume>26</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
@@ -840,8 +811,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>207</mpConsume>
-		<mpInitialConsume>52</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -865,7 +836,7 @@
 		<hitTime>1800</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>165</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -884,7 +855,7 @@
 		<hitTime>1800</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>165</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -908,8 +879,8 @@
 		<hitTime>2600</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>60</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -935,8 +906,8 @@
 		<hitTime>2600</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>60</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -962,8 +933,8 @@
 		<hitTime>2120</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>60</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -991,7 +962,7 @@
 		<hitTime>2120</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>149</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -1022,7 +993,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>42</mpConsume>
+		<mpConsume>1</mpConsume>
 		<reuseDelay>6000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>
@@ -1044,8 +1015,8 @@
 		<hitTime>6000</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>239</mpConsume>
-		<mpInitialConsume>60</mpInitialConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>834</power>
@@ -1504,7 +1475,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<trait>DERANGEMENT</trait>
 	</skill>
@@ -1527,7 +1499,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<trait>DERANGEMENT</trait>
 	</skill>
@@ -1607,9 +1580,20 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="5865" toLevel="1" name="Valakas Berserk">
 		<!-- Valakas is in a berserk state with increased P. Atk. -->
@@ -1628,12 +1612,17 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>75</mpConsume>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
-				<amount>50</amount>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>-20</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -2666,7 +2655,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>145</mpConsume>
+		<mpConsume>116</mpConsume>
+		<mpInitialConsume>29</mpInitialConsume>
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2735,7 +2725,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>150</mpConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="Speed">
@@ -2784,7 +2775,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>149</mpConsume>
+		<mpConsume>119</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 	</skill>
 	<skill id="5897" toLevel="1" name="Spike of Anchor">
 		<!-- P. Def., M. Def., Evasion, and Speed are decreased. -->
@@ -2806,7 +2798,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>81</magicLevel>
-		<mpConsume>70</mpConsume>
+		<mpConsume>56</mpConsume>
+		<mpInitialConsume>14</mpInitialConsume>
 		<effects>
 			<effect name="Speed">
 				<amount>-10</amount>
@@ -2853,9 +2846,10 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>
-			<value level="1">140</value>
-			<value level="2">150</value>
+			<value level="1">110</value>
+			<value level="2">120</value>
 		</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<effects>
 			<effect name="Speed">
 				<amount>-20</amount>
@@ -2894,7 +2888,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>224</mpConsume>
+		<mpConsume>179</mpConsume>
+		<mpInitialConsume>45</mpInitialConsume>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>3000</power>

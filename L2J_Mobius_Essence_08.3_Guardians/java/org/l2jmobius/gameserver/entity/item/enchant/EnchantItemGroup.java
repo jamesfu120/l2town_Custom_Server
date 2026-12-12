@@ -23,6 +23,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.gameserver.data.holders.RangeChanceHolder;
 
 /**
+ * This class represents a collection of enchantments that are grouped together.<br>
+ * It is used to manage multiple {@code Enchant} objects as a single unit.
  * @author UnAfraid
  */
 public class EnchantItemGroup
@@ -32,13 +34,20 @@ public class EnchantItemGroup
 	private final String _name;
 	private int _maximumEnchant = -1;
 	
+	/**
+	 * Creates a new {@code EnchantItemGroup} instance.<br>
+	 * Sets the unique name for this group.
+	 * @param name The name to assign to the group.
+	 */
 	public EnchantItemGroup(String name)
 	{
 		_name = name;
 	}
 	
 	/**
-	 * @return name of current enchant item group.
+	 * Returns the name of this {@code EnchantItemGroup}.<br>
+	 * This value was set during object creation.
+	 * @return The name as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -46,7 +55,9 @@ public class EnchantItemGroup
 	}
 	
 	/**
-	 * @param holder
+	 * Adds a new chance to the current group.<br>
+	 * This method stores the {@code RangeChanceHolder} in the internal list.
+	 * @param holder The {@code RangeChanceHolder} object to add.
 	 */
 	public void addChance(RangeChanceHolder holder)
 	{
@@ -54,8 +65,12 @@ public class EnchantItemGroup
 	}
 	
 	/**
-	 * @param index
-	 * @return chance for success rate for current enchant item group.
+	 * Retrieves the chance value for a specific enchantment level.<br>
+	 * It searches through the list of {@code RangeChanceHolder} objects.<br>
+	 * If no matching range is found, it returns the last available chance.<br>
+	 * Returns -1 if the group contains no chances.
+	 * @param index The enchantment level to check.
+	 * @return The chance value as a {@code double}.
 	 */
 	public double getChance(int index)
 	{
@@ -77,7 +92,10 @@ public class EnchantItemGroup
 	}
 	
 	/**
-	 * @return the maximum enchant level for current enchant item group.
+	 * Retrieves the highest possible enchantment level for this group.<br>
+	 * It calculates the maximum value based on all added {@code RangeChanceHolder} objects.<br>
+	 * If no chances are defined, it returns a default value.
+	 * @return The maximum enchantment level as an {@code int}.
 	 */
 	public int getMaximumEnchant()
 	{
@@ -85,9 +103,10 @@ public class EnchantItemGroup
 		{
 			for (RangeChanceHolder holder : _chances)
 			{
-				if ((holder.getChance() > 0) && (holder.getMax() > _maximumEnchant))
+				final int max = holder.getMax();
+				if ((holder.getChance() > 0) && (max > _maximumEnchant))
 				{
-					_maximumEnchant = holder.getMax();
+					_maximumEnchant = max;
 				}
 			}
 			

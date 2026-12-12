@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneDistrictOccupationInfo;
 
 /**
+ * This packet is sent by the client to request information about district occupations.<br>
+ * It allows the client to retrieve data regarding {@code ExDethroneDistrictOccupationInfo}.
  * @author CostyKiller
  */
 public class RequestExDethroneDistrictOccupationInfo extends ClientPacket

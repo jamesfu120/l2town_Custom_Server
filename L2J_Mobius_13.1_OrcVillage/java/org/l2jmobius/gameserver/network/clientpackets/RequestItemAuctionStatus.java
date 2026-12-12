@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExItemAuctionStatus;
 
 /**
+ * This packet is sent by the client to request the current auction status of an item.<br>
+ * It allows the server to provide information about whether an item is currently listed for sale.
  * @author Index
  */
 public class RequestItemAuctionStatus extends ClientPacket

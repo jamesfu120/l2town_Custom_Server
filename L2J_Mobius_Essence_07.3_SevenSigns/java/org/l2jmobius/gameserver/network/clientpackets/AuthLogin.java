@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.LoginServerThread.SessionKey;
 import org.l2jmobius.gameserver.network.GameClient;
 
 /**
- * @version $Revision: 1.9.2.3.2.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the authentication and login process for a client connecting to the server.<br>
+ * This packet is used to verify user credentials and establish a valid session.
  */
 public class AuthLogin extends ClientPacket
 {

@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
 /**
+ * This packet is sent to the client to display a list of outgoing mail messages.<br>
+ * It contains the data required to populate the "Sent" tab in the mail interface.
  * @author Migi, DS
  */
 public class ExShowSentPostList extends ServerPacket
 {
 	private final List<MailMessage> _outbox;
 	
+	/**
+	 * Creates a new {@code ExShowSentPostList} packet.<br>
+	 * It retrieves the list of sent mail messages for a specific player.
+	 * @param objectId The unique identifier of the player.
+	 */
 	public ExShowSentPostList(int objectId)
 	{
 		_outbox = MailManager.getInstance().getOutbox(objectId);

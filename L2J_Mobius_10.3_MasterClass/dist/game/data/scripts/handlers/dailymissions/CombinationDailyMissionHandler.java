@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemCombination;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * This class handles daily missions that require players to combine specific items.<br>
+ * It listens for {@code OnItemCombination} events to track and complete these objectives.
  * @author CostyKiller
  */
 public class CombinationDailyMissionHandler extends AbstractDailyMissionHandler
@@ -45,6 +47,11 @@ public class CombinationDailyMissionHandler extends AbstractDailyMissionHandler
 	private final Set<Integer> _itemIds = new HashSet<>();
 	private final int _itemId;
 	
+	/**
+	 * Initializes the handler with data from a {@code DailyMissionDataHolder}.<br>
+	 * This constructor sets up requirements like item IDs and level limits.
+	 * @param holder The holder containing the mission configuration data.
+	 */
 	public CombinationDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -71,12 +78,23 @@ public class CombinationDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Initializes the handler for combination missions.<br>
+	 * This method registers a listener to detect item combinations.<br>
+	 * It uses {@code EventType.ON_ITEM_COMBINATION} to trigger logic.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_ITEM_COMBINATION, (OnItemCombination event) -> onItemCombination(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is currently available for a specific player.<br>
+	 * It verifies the player's progress and current status.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is ready, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -104,6 +122,13 @@ public class CombinationDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for when a player combines items.<br>
+	 * It checks if the player meets the level requirements.<br>
+	 * It verifies if the combined item matches the required IDs.<br>
+	 * If all conditions are met, it updates the player progress.
+	 * @param event The {@code OnItemCombination} event containing the player and item details.
+	 */
 	private void onItemCombination(OnItemCombination event)
 	{
 		final Player player = event.getPlayer();
@@ -132,6 +157,12 @@ public class CombinationDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a specific player's daily mission.<br>
+	 * This method checks if the player has met the required amount to unlock the mission.<br>
+	 * It updates the {@code DailyMissionStatus} and saves the data if necessary.
+	 * @param player The {@code Player} object to process.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);
@@ -146,6 +177,13 @@ public class CombinationDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Checks if the player has completed a specific required mission.<br>
+	 * This method verifies that the mission entry exists and matches the required ID.<br>
+	 * It also ensures the current status is {@code DailyMissionStatus.COMPLETED}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		final DailyMissionPlayerEntry missionEntry = getPlayerEntry(player.getObjectId(), false);

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExUISetting;
 
 /**
+ * This class handles the client request to map specific keys to actions.<br>
+ * It allows the game client to synchronize input bindings with the server.
  * @author mrTJO
  */
 public class RequestKeyMapping extends ClientPacket

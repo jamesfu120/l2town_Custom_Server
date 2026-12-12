@@ -20,8 +20,8 @@
  */
 package ai.others.MysteriousSteward;
 
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -71,8 +71,8 @@ public class MysteriousSteward extends Script
 				String message = "There is no Greatest Clan selected for this month yet.";
 				if (heroId > 0)
 				{
-					final String heroName = CharInfoTable.getInstance().getNameById(heroId);
-					final int clanId = CharInfoTable.getInstance().getClanIdById(heroId);
+					final String heroName = PlayerInfoTable.getInstance().getNameById(heroId);
+					final int clanId = PlayerInfoTable.getInstance().getClanIdById(heroId);
 					final Clan clan = clanId > 0 ? ClanTable.getInstance().getClan(clanId) : null;
 					if ((heroName != null) && (clan != null))
 					{

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.cubic.Cubic;
 
 /**
+ * This class handles conditions related to the {@code hp} of a {@link org.l2jmobius.gameserver.entity.actor.Creature}.<br>
+ * It allows for checking and evaluating health-based requirements within the {@code Cubic} system.
  * @author UnAfraid
  */
 public class HpCondition implements ICubicCondition
@@ -28,12 +30,27 @@ public class HpCondition implements ICubicCondition
 	private final HpConditionType _type;
 	private final int _hpPer;
 	
+	/**
+	 * Creates a new {@code HpCondition} object.<br>
+	 * This constructor initializes the condition with a specific type and health value.
+	 * @param type The {@code HpConditionType} to be used for this condition.
+	 * @param hpPer The amount of health points per unit for this condition.
+	 */
 	public HpCondition(HpConditionType type, int hpPer)
 	{
 		_type = type;
 		_hpPer = hpPer;
 	}
 	
+	/**
+	 * Checks if the target meets a specific health percentage requirement.<br>
+	 * This method evaluates whether the current HP of a {@code Creature} or door is greater than or less than a defined value.<br>
+	 * It returns {@code false} if the target is not a valid entity.
+	 * @param cubic The {@code Cubic} object being processed.
+	 * @param owner The {@code Creature} that owns the condition.
+	 * @param target The {@code WorldObject} to check against the health requirement.
+	 * @return {@code true} if the health condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Cubic cubic, Creature owner, WorldObject target)
 	{
@@ -56,6 +73,11 @@ public class HpCondition implements ICubicCondition
 		return false;
 	}
 	
+	/**
+	 * Returns a human-readable string representation of this condition.<br>
+	 * It includes the class name and the {@code _hpPer} value.
+	 * @return A string describing the condition.
+	 */
 	@Override
 	public String toString()
 	{

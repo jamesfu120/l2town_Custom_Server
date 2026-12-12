@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different scopes available for player rankings.<br>
+ * This enum determines how ranking data is filtered and displayed to users.
  * @author Berezkin Nikolay
  */
 public enum RankingScope
@@ -32,11 +34,21 @@ public enum RankingScope
 	
 	final private int _id;
 	
+	/**
+	 * Creates a new instance of {@code RankingScope}.<br>
+	 * This constructor assigns an internal identifier to the scope.
+	 * @param id The unique integer value for this scope.
+	 */
 	private RankingScope(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the unique identifier for this {@code RankingScope}.<br>
+	 * This value is used to distinguish between different ranking types.
+	 * @return The integer ID of the scope.
+	 */
 	public int getId()
 	{
 		return _id;

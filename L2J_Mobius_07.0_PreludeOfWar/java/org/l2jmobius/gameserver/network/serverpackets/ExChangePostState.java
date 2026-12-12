@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to update the state of an exchange post.<br>
+ * It informs the player about changes made to a specific trade listing.
  * @author Migi
  */
 public class ExChangePostState extends ServerPacket
@@ -29,6 +31,13 @@ public class ExChangePostState extends ServerPacket
 	private final int[] _changedMsgIds;
 	private final int _changeId;
 	
+	/**
+	 * Creates a new {@code ExChangePostState} packet.<br>
+	 * This constructor initializes the state of an exchange post update.
+	 * @param receivedBoard The status of whether the board was received.
+	 * @param changedMsgIds An array of IDs for the messages that were changed.
+	 * @param changeId The unique identifier for this specific change.
+	 */
 	public ExChangePostState(boolean receivedBoard, int[] changedMsgIds, int changeId)
 	{
 		_receivedBoard = receivedBoard;
@@ -36,6 +45,14 @@ public class ExChangePostState extends ServerPacket
 		_changeId = changeId;
 	}
 	
+	/**
+	 * Creates a new {@code ExChangePostState} packet.<br>
+	 * This constructor handles cases where only one message ID is changed.<br>
+	 * It initializes the internal state for the exchange process.
+	 * @param receivedBoard The status of the board reception.
+	 * @param changedMsgId The unique identifier for the modified message.
+	 * @param changeId The unique identifier for the specific change.
+	 */
 	public ExChangePostState(boolean receivedBoard, int changedMsgId, int changeId)
 	{
 		_receivedBoard = receivedBoard;

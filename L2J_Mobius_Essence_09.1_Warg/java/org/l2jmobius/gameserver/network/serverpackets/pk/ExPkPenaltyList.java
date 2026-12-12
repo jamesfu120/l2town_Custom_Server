@@ -31,19 +31,29 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send a list of penalties to the client.<br>
+ * It contains information regarding various restrictions applied to a player.
  * @author Mobius
  */
 public class ExPkPenaltyList extends ServerPacket
 {
+	/** The client reads each character name into a buffer of this many characters. */
+	private static final int NAME_FIELD_LENGTH = 24;
+	
 	private final int _lastPkTime;
 	private final List<PlayerHolder> _players = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExPkPenaltyList} packet.<br>
+	 * This constructor initializes the list of players currently in PK mode.<br>
+	 * It also captures the last recorded PK time from the {@code World}.
+	 */
 	public ExPkPenaltyList()
 	{
 		_lastPkTime = World.getLastPkTime();
 		for (Player player : World.getPkPlayers())
 		{
-			_players.add(new PlayerHolder(player.getObjectId(), String.format("%1$-" + 23 + "s", player.getName()), player.getLevel(), player.getPlayerClass().getId()));
+			_players.add(new PlayerHolder(player.getObjectId(), player.getName(), player.getLevel(), player.getPlayerClass().getId()));
 		}
 	}
 	
@@ -56,7 +66,7 @@ public class ExPkPenaltyList extends ServerPacket
 		for (PlayerHolder holder : _players)
 		{
 			buffer.writeInt(holder.getObjectId());
-			buffer.writeString(holder.getName());
+			writeFixedString(holder.getName(), NAME_FIELD_LENGTH, buffer);
 			buffer.writeInt(holder.getLevel());
 			buffer.writeInt(holder.getClassId());
 		}

@@ -32,7 +32,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.ConquestConfig;
 
 /**
- * Point data parser.
+ * This class parses point data for the {@code Conquest} system.<br>
+ * It handles the loading of configuration data from XML files.
  * @author Zoey76, CostyKiller
  */
 public class ConquestPointData implements IXmlReader
@@ -40,6 +41,11 @@ public class ConquestPointData implements IXmlReader
 	private final Map<Integer, int[]> _pointsInfo = new HashMap<>();
 	private final Map<Integer, int[]> _pvpPointsInfo = new HashMap<>();
 	
+	/**
+	 * Creates a new instance of the {@code ConquestPointData} class.<br>
+	 * This constructor checks if the conquest system is enabled in {@code ConquestConfig}.<br>
+	 * If it is enabled, it automatically calls the {@code load()} method to initialize data.
+	 */
 	public ConquestPointData()
 	{
 		if (ConquestConfig.CONQUEST_SYSTEM_ENABLED)
@@ -48,6 +54,11 @@ public class ConquestPointData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the conquest point data from the configuration file.<br>
+	 * This method clears existing maps and parses the XML file.<br>
+	 * It logs the number of rewards loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -55,10 +66,18 @@ public class ConquestPointData implements IXmlReader
 		_pvpPointsInfo.clear();
 		parseDatapackFile("data/scripts/ai/areas/Conquest/conquestPoints.xml");
 		printSection("Conquest");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _pointsInfo.size() + " conquest points reward data.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _pvpPointsInfo.size() + " conquest pvp points reward data.");
+		
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Loaded " + _pointsInfo.size() + " conquest points reward data.");
+		LOGGER.info(className + ": Loaded " + _pvpPointsInfo.size() + " conquest pvp points reward data.");
 	}
 	
+	/**
+	 * Prints a formatted header to the log.<br>
+	 * The header includes the provided {@code section} name.<br>
+	 * It pads the string with dashes to reach a specific length.
+	 * @param section The name of the section to display in the logs.
+	 */
 	private void printSection(String section)
 	{
 		String s = "=[ " + section + " ]";
@@ -70,6 +89,13 @@ public class ConquestPointData implements IXmlReader
 		LOGGER.info(s);
 	}
 	
+	/**
+	 * Parses the XML content from a file into point data.<br>
+	 * This method iterates through all list elements in the {@code Document}.<br>
+	 * It calls {@code parsePoint} for each entry found.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -86,12 +112,15 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Parses the point.
-	 * @param d the node to parse
+	 * Parses a specific XML node to extract point data.<br>
+	 * It handles both {@code npc} and {@code player} tags.<br>
+	 * Data is stored in internal maps based on the unique identifier.
+	 * @param d The {@code Node} to be parsed.
 	 */
 	private void parsePoint(Node d)
 	{
-		if ("npc".equals(d.getNodeName()))
+		final String nodeName = d.getNodeName();
+		if ("npc".equals(nodeName))
 		{
 			final NamedNodeMap attrs = d.getAttributes();
 			Node att = attrs.getNamedItem("id");
@@ -131,7 +160,7 @@ public class ConquestPointData implements IXmlReader
 			});
 		}
 		
-		if ("player".equals(d.getNodeName()))
+		if ("player".equals(nodeName))
 		{
 			final NamedNodeMap attrs = d.getAttributes();
 			Node att = attrs.getNamedItem("level");
@@ -169,8 +198,9 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets all the points data.
-	 * @return the points data
+	 * Retrieves the map of point information.<br>
+	 * This method returns all points data loaded from the configuration.
+	 * @return a {@code Map<Integer, int[]>} containing the point information.
 	 */
 	public Map<Integer, int[]> getPointsInfo()
 	{
@@ -178,8 +208,9 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets all the pvp points data.
-	 * @return the pvp points data
+	 * Retrieves the information for PVP points.<br>
+	 * This map contains point data associated with specific levels.
+	 * @return a {@code Map<Integer, int[]>} containing the PVP points info.
 	 */
 	public Map<Integer, int[]> getPvpPointsInfo()
 	{
@@ -187,9 +218,10 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the personal points amount for an specific NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the personal points amount for an specific NPC ID
+	 * Retrieves the personal points for a specific NPC.<br>
+	 * This value is fetched from the internal point information map.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The amount of personal points as an {@code int}.
 	 */
 	public int getPersonalPointsAmount(int npcId)
 	{
@@ -197,9 +229,10 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the server points amount for the given NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the server points amount for the given NPC ID
+	 * Retrieves the total server points for a specific NPC.<br>
+	 * This value is stored in the internal point information map.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return The amount of server points associated with the given {@code npcId}.
 	 */
 	public int getServerPointsAmount(int npcId)
 	{
@@ -207,9 +240,10 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the zone points amount for the given NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the zone points for the given NPC ID
+	 * Retrieves the total zone points for a specific NPC.<br>
+	 * This value is stored in the third index of the {@code _pointsInfo} map.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The amount of zone points as an {@code int}.
 	 */
 	public int getZonePointsAmount(int npcId)
 	{
@@ -217,9 +251,10 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the zone id for the given NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the zone id for the given NPC ID
+	 * Retrieves the zone identifier for a specific NPC.<br>
+	 * This method looks up the data associated with the provided {@code npcId}.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The integer ID of the zone where the NPC is located.
 	 */
 	public int getZoneId(int npcId)
 	{
@@ -227,9 +262,10 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the personal points amount for an specific PLAYER LEVEL.
-	 * @param level the player level
-	 * @return the personal points amount for an specific player level
+	 * Retrieves the amount of personal PVP points for a specific level.<br>
+	 * This value is fetched from the internal {@code _pvpPointsInfo} map.
+	 * @param level The level used to look up the point data.
+	 * @return The number of personal PVP points as an {@code int}.
 	 */
 	public int getPvpPersonalPointsAmount(int level)
 	{
@@ -237,9 +273,10 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the server points amount for the given PLAYER LEVEL.
-	 * @param level the player level
-	 * @return the server points amount for an specific player level
+	 * Retrieves the amount of PVP server points for a specific level.<br>
+	 * This value is fetched from the internal {@code _pvpPointsInfo} map.
+	 * @param level The character level to check.
+	 * @return The number of PVP server points as an {@code int}.
 	 */
 	public int getPvpServerPointsAmount(int level)
 	{
@@ -247,15 +284,21 @@ public class ConquestPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the coins amount for PLAYER LEVEL
-	 * @param level the player level
-	 * @return the bloody coins amount for an specific player level
+	 * Retrieves the amount of coins for a specific level.<br>
+	 * This value is pulled from the {@code _pvpPointsInfo} map.
+	 * @param level The level to check for coin amounts.
+	 * @return The number of coins associated with the given {@code level}.
 	 */
 	public int getCoinsAmount(int level)
 	{
 		return _pvpPointsInfo.get(level)[2];
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ConquestPointData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code ConquestPointData}.
+	 */
 	public static ConquestPointData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

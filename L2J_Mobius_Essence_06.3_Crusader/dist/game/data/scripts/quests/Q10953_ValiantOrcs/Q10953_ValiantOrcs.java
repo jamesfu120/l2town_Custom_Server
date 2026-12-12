@@ -104,6 +104,11 @@ public class Q10953_ValiantOrcs extends Quest
 			}
 			case "30602-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

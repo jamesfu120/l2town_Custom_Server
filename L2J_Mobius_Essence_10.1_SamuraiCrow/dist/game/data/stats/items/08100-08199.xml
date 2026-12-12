@@ -1549,7 +1549,7 @@
 		<!-- A plumed hat with wide flaps. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_archer_hat_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1559,7 +1559,8 @@
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
 		<set name="is_sellable" val="false" />
 		<skills>
-			<skill id="39312" level="1" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="39312" level="1" type="ON_ENCHANT" type_value="5" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="50564" level="1" /> <!-- Head Accessory: Enchant Effect -->
 			<skill id="50564" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Head Accessory: Enchant Effect +1 -->
 			<skill id="50564" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Head Accessory: Enchant Effect +2 -->
 			<skill id="50564" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Head Accessory: Enchant Effect +3 -->
@@ -1576,7 +1577,7 @@
 		<!-- Large goggles for eye protection. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.accessory_dwarf_goggle_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1586,7 +1587,8 @@
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
 		<set name="is_sellable" val="false" />
 		<skills>
-			<skill id="39312" level="1" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="39312" level="1" type="ON_ENCHANT" type_value="5" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="50564" level="1" /> <!-- Head Accessory: Enchant Effect -->
 			<skill id="50564" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Head Accessory: Enchant Effect +1 -->
 			<skill id="50564" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Head Accessory: Enchant Effect +2 -->
 			<skill id="50564" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Head Accessory: Enchant Effect +3 -->
@@ -1614,7 +1616,8 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<skills>
-			<skill id="39312" level="1" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="39312" level="1" type="ON_ENCHANT" type_value="5" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="50564" level="1" /> <!-- Head Accessory: Enchant Effect -->
 			<skill id="50564" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Head Accessory: Enchant Effect +1 -->
 			<skill id="50564" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Head Accessory: Enchant Effect +2 -->
 			<skill id="50564" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Head Accessory: Enchant Effect +3 -->
@@ -1641,7 +1644,8 @@
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
 		<set name="is_sellable" val="false" />
 		<skills>
-			<skill id="39312" level="1" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="39312" level="1" type="ON_ENCHANT" type_value="5" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="50564" level="1" /> <!-- Head Accessory: Enchant Effect -->
 			<skill id="50564" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Head Accessory: Enchant Effect +1 -->
 			<skill id="50564" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Head Accessory: Enchant Effect +2 -->
 			<skill id="50564" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Head Accessory: Enchant Effect +3 -->
@@ -1668,7 +1672,8 @@
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
 		<set name="is_sellable" val="false" />
 		<skills>
-			<skill id="39312" level="1" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="39312" level="1" type="ON_ENCHANT" type_value="5" /> <!-- Not used - Head Accessory: Enchant Effect -->
+			<skill id="50564" level="1" /> <!-- Head Accessory: Enchant Effect -->
 			<skill id="50564" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Head Accessory: Enchant Effect +1 -->
 			<skill id="50564" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Head Accessory: Enchant Effect +2 -->
 			<skill id="50564" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Head Accessory: Enchant Effect +3 -->

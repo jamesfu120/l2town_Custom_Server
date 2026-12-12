@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillList;
 
 /**
+ * This packet is sent by the client to request a change in the active ability preset.<br>
+ * It allows the player to switch between different sets of pre-configured skills.
  * @author Atronic
  */
 public class RequestChangeAbilityPreset extends ClientPacket

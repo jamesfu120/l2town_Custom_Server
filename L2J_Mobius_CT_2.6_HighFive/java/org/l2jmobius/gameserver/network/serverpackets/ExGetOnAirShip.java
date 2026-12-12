@@ -27,12 +27,23 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to provide information about a creature currently on an airship.<br>
+ * It allows the client to synchronize the position and state of entities associated with an airship.
+ */
 public class ExGetOnAirShip extends ServerPacket
 {
 	private final int _playerId;
 	private final int _airShipId;
 	private final Location _pos;
 	
+	/**
+	 * This method initializes a packet to send airship information.<br>
+	 * It captures the current position of the {@code Player}.<br>
+	 * It stores the unique IDs for both the {@code Player} and the {@code Creature}.
+	 * @param player The {@code Player} who is currently on the ship.
+	 * @param ship The {@code Creature} representing the airship.
+	 */
 	public ExGetOnAirShip(Player player, Creature ship)
 	{
 		_playerId = player.getObjectId();

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available seeds for purchase.<br>
+ * It contains data required to populate the seed selection interface.
  * @author Mobius
  */
 public class BuyListSeed extends ServerPacket
@@ -38,6 +40,13 @@ public class BuyListSeed extends ServerPacket
 	private final long _money;
 	private final List<SeedProduction> _list = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code BuyListSeed} packet.<br>
+	 * This method initializes the seed production list for a specific castle.<br>
+	 * It filters out items with zero amount or price.
+	 * @param currentMoney The amount of money currently held by the player.
+	 * @param castleId The unique identifier for the castle manor.
+	 */
 	public BuyListSeed(long currentMoney, int castleId)
 	{
 		_money = currentMoney;
@@ -64,8 +73,9 @@ public class BuyListSeed extends ServerPacket
 			for (SeedProduction s : _list)
 			{
 				buffer.writeByte(0); // mask item 0 to print minimum item information
-				buffer.writeInt(s.getId()); // ObjectId
-				buffer.writeInt(s.getId()); // ItemId
+				final int id = s.getId();
+				buffer.writeInt(id); // ObjectId
+				buffer.writeInt(id); // ItemId
 				buffer.writeByte(0xFF); // T1
 				buffer.writeLong(s.getAmount()); // Quantity
 				buffer.writeByte(5); // Item Type 2 : 00-weapon, 01-shield/armor, 02-ring/earring/necklace, 03-questitem, 04-adena, 05-item

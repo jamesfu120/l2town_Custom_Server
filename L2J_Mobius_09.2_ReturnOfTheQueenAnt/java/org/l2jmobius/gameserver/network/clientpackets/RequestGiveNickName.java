@@ -21,12 +21,19 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles a request from the client to assign a nickname to a specific player.<br>
+ * This packet is typically used by clan members with sufficient {@code ClanAccess} permissions.
+ */
 public class RequestGiveNickName extends ClientPacket
 {
+	private static final int MAX_TITLE_LENGTH = 16;
+	
 	private String _target;
 	private String _title;
 	
@@ -46,6 +53,12 @@ public class RequestGiveNickName extends ClientPacket
 			return;
 		}
 		
+		if (_title.length() > MAX_TITLE_LENGTH)
+		{
+			player.sendPacket(SystemMessageId.THE_ALLOWED_LENGTH_FOR_A_TITLE_EXCEEDED);
+			return;
+		}
+		
 		// Noblesse can bestow a title to themselves.
 		if ((player.getNobleLevel() > 0) && _target.equalsIgnoreCase(player.getName()))
 		{
@@ -62,13 +75,14 @@ public class RequestGiveNickName extends ClientPacket
 				return;
 			}
 			
-			if (player.getClan().getLevel() < 3)
+			final Clan clan = player.getClan();
+			if (clan.getLevel() < 3)
 			{
 				player.sendPacket(SystemMessageId.THE_CLAN_MUST_BE_LEVEL_3_OR_ABOVE_TO_GRANT_A_TITLE);
 				return;
 			}
 			
-			final ClanMember member1 = player.getClan().getClanMember(_target);
+			final ClanMember member1 = clan.getClanMember(_target);
 			if (member1 != null)
 			{
 				final Player member = member1.getPlayer();

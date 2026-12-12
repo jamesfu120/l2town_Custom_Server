@@ -25,30 +25,58 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Target Cancel effect implementation.
+ * This class handles the {@code TargetCancel} effect.<br>
+ * It is responsible for canceling a target's current action or state.
  * @author -Nemesiss-, Adry_85
  */
 public class TargetCancel extends AbstractEffect
 {
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code TargetCancel} effect.<br>
+	 * It initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing configuration values.
+	 */
 	public TargetCancel(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect successfully applies to a target.<br>
+	 * It checks if the {@code effected} creature is currently invincible.<br>
+	 * It then calculates the success based on the defined chance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !(effected.hasAbnormalType(AbnormalType.ABNORMAL_INVINCIBILITY) || effected.hasAbnormalType(AbnormalType.INVINCIBILITY_SPECIAL) || effected.hasAbnormalType(AbnormalType.INVINCIBILITY)) && Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect to a target creature immediately.<br>
+	 * This method clears the target and stops any active actions.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

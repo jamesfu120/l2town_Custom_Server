@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding the vitality effect to the client.<br>
+ * It is used by {@code ExVitalityEffectInfo} to synchronize visual effects with the game state.
  * @author Sdw
  */
 public class ExVitalityEffectInfo extends ServerPacket
@@ -31,6 +33,12 @@ public class ExVitalityEffectInfo extends ServerPacket
 	private final int _vitalityItemsRemaining;
 	private final int _points;
 	
+	/**
+	 * Creates a new {@code ExVitalityEffectInfo} packet for a specific player.<br>
+	 * This constructor calculates the vitality bonus, remaining items, and current points.<br>
+	 * It uses data from the {@code Player} object to populate the packet fields.
+	 * @param player The {@code Player} instance used to gather vitality statistics.
+	 */
 	public ExVitalityEffectInfo(Player player)
 	{
 		_points = player.getVitalityPoints();

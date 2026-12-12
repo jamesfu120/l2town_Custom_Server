@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet notifies the client about an alarm regarding the pledge waiting list.<br>
+ * It is used to inform players when a specific condition in the {@code ExPledgeWaitingList} has been met.
  * @author Sdw
  */
 public class ExPledgeWaitingListAlarm extends ServerPacket

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Underground Coliseum teleport AI
+ * This class handles the artificial intelligence for NPCs that teleport players to the Underground Coliseum.<br>
+ * It manages the logic required to trigger and execute the teleportation script.
  * @author malyelfik
  */
 public class TeleportToUndergroundColiseum extends Script
@@ -83,6 +84,10 @@ public class TeleportToUndergroundColiseum extends Script
 		}
 	};
 	
+	/**
+	 * Initializes the script with required NPCs and talk IDs.<br>
+	 * This sets up the starting points for the underground coliseum teleportation.
+	 */
 	private TeleportToUndergroundColiseum()
 	{
 		addStartNpc(MANAGERS);
@@ -91,6 +96,14 @@ public class TeleportToUndergroundColiseum extends Script
 		addTalkId(COLISEUM_HELPER, PADDIES);
 	}
 	
+	/**
+	 * Handles specific events triggered by the script.<br>
+	 * It processes teleport requests based on the event string.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity who triggered the event.
+	 * @return A {@code String} representing the next event or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -111,6 +124,14 @@ public class TeleportToUndergroundColiseum extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the teleportation logic when a player talks to an {@code Npc}.<br>
+	 * It checks if the {@code npc} is a manager or a helper.<br>
+	 * The {@code player} is then moved to a random location based on that type.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -126,6 +147,11 @@ public class TeleportToUndergroundColiseum extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code TeleportToUndergroundColiseum} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TeleportToUndergroundColiseum();

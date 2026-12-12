@@ -25,11 +25,14 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.mechanics.options.Options;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the admin command for augmenting items.<br>
+ * This class allows administrators to modify item properties using {@code Options}.<br>
+ * It processes requests to apply specific augmentations to an {@code Item} instance.
  * @author Mobius
  */
 public class AdminAugment implements IAdminCommandHandler
@@ -39,6 +42,14 @@ public class AdminAugment implements IAdminCommandHandler
 		"admin_augment"
 	};
 	
+	/**
+	 * Processes the admin augment command to modify an item's augmentation.<br>
+	 * It checks if the target is a {@code Player} and validates the provided IDs.<br>
+	 * The method updates the item augmentation based on the specified slot and option.
+	 * @param command The full command string containing the item ID, slot, and option ID.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the augmentation was successfully applied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -88,35 +99,40 @@ public class AdminAugment implements IAdminCommandHandler
 		
 		final boolean firstSlot = !splitCommand[2].equals("2");
 		final Options option = OptionData.getInstance().getOptions(optionId);
-		final VariationInstance newVariation;
+		final AugmentationInstance newAugmentation;
 		if (item.isAugmented())
 		{
-			final VariationInstance oldVariation = item.getAugmentation();
+			final AugmentationInstance oldAugmentation = item.getAugmentation();
 			if (firstSlot)
 			{
-				newVariation = new VariationInstance(0, option, OptionData.getInstance().getOptions(oldVariation.getOption2Id()));
+				newAugmentation = new AugmentationInstance(0, option, OptionData.getInstance().getOptions(oldAugmentation.getOption2Id()));
 			}
 			else
 			{
-				newVariation = new VariationInstance(0, OptionData.getInstance().getOptions(oldVariation.getOption1Id()), option);
+				newAugmentation = new AugmentationInstance(0, OptionData.getInstance().getOptions(oldAugmentation.getOption1Id()), option);
 			}
 			
 			item.removeAugmentation();
 		}
 		else if (firstSlot)
 		{
-			newVariation = new VariationInstance(0, option, null);
+			newAugmentation = new AugmentationInstance(0, option, null);
 		}
 		else
 		{
-			newVariation = new VariationInstance(0, null, option);
+			newAugmentation = new AugmentationInstance(0, null, option);
 		}
 		
-		item.setAugmentation(newVariation, true);
+		item.setAugmentation(newAugmentation, true);
 		player.sendItemList();
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings registered for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

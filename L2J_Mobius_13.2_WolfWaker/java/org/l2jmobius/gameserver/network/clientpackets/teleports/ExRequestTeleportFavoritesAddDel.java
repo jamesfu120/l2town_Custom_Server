@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to add or remove favorite teleport locations.<br>
+ * This packet updates the player's saved favorites list in their variables.
  * @author Mobius
  */
 public class ExRequestTeleportFavoritesAddDel extends ClientPacket
@@ -53,7 +55,8 @@ public class ExRequestTeleportFavoritesAddDel extends ClientPacket
 			return;
 		}
 		
-		if (TeleportListData.getInstance().getTeleport(_teleportId) == null)
+		final Object teleportData = TeleportListData.getInstance().getTeleport(_teleportId);
+		if (teleportData == null)
 		{
 			PacketLogger.warning("No registered teleport location for id: " + _teleportId);
 			return;
@@ -62,14 +65,7 @@ public class ExRequestTeleportFavoritesAddDel extends ClientPacket
 		final List<Integer> favorites = new ArrayList<>();
 		for (int id : player.getVariables().getIntegerList(PlayerVariables.FAVORITE_TELEPORTS))
 		{
-			if (TeleportListData.getInstance().getTeleport(id) == null)
-			{
-				PacketLogger.warning("No registered teleport location for id: " + id);
-			}
-			else
-			{
-				favorites.add(id);
-			}
+			favorites.add(id);
 		}
 		
 		if (_enable)

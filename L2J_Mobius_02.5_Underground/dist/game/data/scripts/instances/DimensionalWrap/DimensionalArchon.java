@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Dimensional Archon AI
+ * This class handles the artificial intelligence for the {@code DimensionalArchon} NPC.<br>
+ * It defines the behaviors and actions performed by this entity within the game world.
  * @author Gigi
  * @date 2018-09-08 - [18:09:02]
  */
@@ -49,30 +50,50 @@ public class DimensionalArchon extends Script
 		NpcStringId.YOU_WILL_NEED_TO_SURPASS_ME_EVENTUALLY_BUT_DON_T_FORGET_KNOWING_HOW_TO_FLEE_IS_AN_IMPORTANT_PART_OF_BATTLE
 	};
 	
+	/**
+	 * Initializes the {@code DimensionalArchon} script.<br>
+	 * This constructor registers the required spawn IDs for the archon entities.
+	 */
 	public DimensionalArchon()
 	{
 		super();
 		addSpawnId(DEMINSIONAL_ARCHON, UNWORDLY_ARCHON, ABYSSAL_ARCHON);
 	}
 	
+	/**
+	 * Handles specific timer events for the {@code DimensionalArchon} script.<br>
+	 * This method processes logic such as NPC shouts based on triggered events.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SHOUT"))
 		{
 			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), getRandomEntry(ARCHON_MSG)));
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It triggers a summon animation for the entity.<br>
+	 * It also starts a specific quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setShowSummonAnimation(true);
-		startQuestTimer("NPC_SHOUT", 2000, npc, null);
+		startScriptTimer("NPC_SHOUT", 2000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code DimensionalArchon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DimensionalArchon();

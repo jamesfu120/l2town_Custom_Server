@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExListMpccWaiting;
 
 /**
+ * This packet is sent by the client to request a waiting list for an Expiration List.<br>
+ * It allows the player to view players currently in the queue.
  * @author Sdw
  */
 public class RequestExListMpccWaiting extends ClientPacket

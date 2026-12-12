@@ -301,9 +301,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="price" val="10000000" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>

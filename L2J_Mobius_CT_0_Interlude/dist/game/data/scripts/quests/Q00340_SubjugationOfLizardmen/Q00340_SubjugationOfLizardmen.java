@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Subjugation Of Lizardmen (340)
+ */
 public class Q00340_SubjugationOfLizardmen extends Quest
 {
 	// NPCs
@@ -64,23 +67,43 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 		{
 			case "30385-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 17))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30385-07.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				takeItems(player, CARGO, -1);
 				break;
 			}
 			case "30385-09.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, CARGO))
+				{
+					break;
+				}
+				
 				takeItems(player, CARGO, -1);
 				giveAdena(player, 4090, true);
 				break;
 			}
 			case "30385-10.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, CARGO, -1);
 				giveAdena(player, 4090, true);
 				st.exitQuest(true);
@@ -88,16 +111,31 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 			}
 			case "30375-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "30037-02.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "30989-02.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				giveItems(player, TOTEM, 1);
 				break;
@@ -219,38 +257,19 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
-		{
-			return;
-		}
-		
 		switch (npc.getId())
 		{
 			case 20008:
-			{
-				if (st.isCond(1) && (getQuestItemsCount(player, CARGO) < 30) && (getRandom(100) < 50))
-				{
-					giveItems(player, CARGO, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				break;
-			}
 			case 20010:
-			{
-				if (st.isCond(1) && (getQuestItemsCount(player, CARGO) < 30) && (getRandom(100) < 52))
-				{
-					giveItems(player, CARGO, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				break;
-			}
 			case 20014:
 			{
-				if (st.isCond(1) && (getQuestItemsCount(player, CARGO) < 30) && (getRandom(100) < 55))
+				// Quest items go to a random party member at the matching step.
+				final Player member = getRandomPartyMember(player, 1);
+				final int chance = (npc.getId() == 20008) ? 50 : ((npc.getId() == 20010) ? 52 : 55);
+				if ((member != null) && (getQuestItemsCount(member, CARGO) < 30) && (getRandom(100) < chance))
 				{
-					giveItems(player, CARGO, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(member, CARGO, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}
@@ -258,25 +277,32 @@ public class Q00340_SubjugationOfLizardmen extends Quest
 			case 20027:
 			case 20030:
 			{
-				if (st.isCond(3))
+				final Player member = getRandomPartyMember(player, 3);
+				if (member == null)
 				{
-					// The rosary only starts dropping once the holy symbol is held, and never replaces it.
-					if (!hasQuestItems(player, HOLY) && (getRandom(100) < 10))
-					{
-						giveItems(player, HOLY, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					else if (hasQuestItems(player, HOLY) && !hasQuestItems(player, ROSARY) && (getRandom(100) < 10))
-					{
-						giveItems(player, ROSARY, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					break;
+				}
+				
+				// The rosary only starts dropping once the holy symbol is held, and never replaces it.
+				if (!hasQuestItems(member, HOLY) && (getRandom(100) < 10))
+				{
+					giveItems(member, HOLY, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				else if (hasQuestItems(member, HOLY) && !hasQuestItems(member, ROSARY) && (getRandom(100) < 10))
+				{
+					giveItems(member, ROSARY, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}
 			case 25146:
 			{
-				addSpawn(CHEST, npc, false, 30000);
+				// The chest of Bifrons appears for a party with someone on the quest.
+				if (getRandomPartyMemberState(player, State.STARTED) != null)
+				{
+					addSpawn(CHEST, npc, false, 30000);
+				}
 				break;
 			}
 		}

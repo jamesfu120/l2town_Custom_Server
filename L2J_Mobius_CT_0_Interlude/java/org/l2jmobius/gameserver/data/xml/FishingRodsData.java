@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.fishing.FishingRod;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class holds the Fishing Rods information.
+ * This class holds the configuration data for all fishing rods.<br>
+ * It parses and stores rod attributes from XML files into {@code FishingRod} objects.
  * @author nonom
  */
 public class FishingRodsData implements IXmlReader
@@ -41,13 +42,19 @@ public class FishingRodsData implements IXmlReader
 	private final Map<Integer, FishingRod> _fishingRods = new HashMap<>();
 	
 	/**
-	 * Instantiates a new fishing rods data.
+	 * Initializes the {@code FishingRodsData} object.<br>
+	 * This constructor calls the {@code load()} method to populate data.
 	 */
 	protected FishingRodsData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the fishing rod data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of rods loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -56,6 +63,13 @@ public class FishingRodsData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _fishingRods.size() + " fishing rods.");
 	}
 	
+	/**
+	 * Parses the XML content from a file to populate the fishing rod data.<br>
+	 * It iterates through all {@code fishingRod} entries in the provided {@code Document}.<br>
+	 * Each entry is converted into a {@code FishingRod} object and stored in the internal map.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -84,9 +98,10 @@ public class FishingRodsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the fishing rod.
-	 * @param itemId the item id
-	 * @return A fishing Rod by Item Id
+	 * Retrieves a {@code FishingRod} object based on its unique ID.<br>
+	 * This method looks up the data in the internal map.
+	 * @param itemId The unique identifier for the fishing rod.
+	 * @return The corresponding {@code FishingRod} object, or {@code null} if not found.
 	 */
 	public FishingRod getFishingRod(int itemId)
 	{
@@ -94,8 +109,9 @@ public class FishingRodsData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of FishingRodsData.
-	 * @return single instance of FishingRodsData
+	 * Provides access to the singleton instance of {@code FishingRodsData}.<br>
+	 * Use this method to get the global data container for fishing rods.
+	 * @return The single instance of {@code FishingRodsData}.
 	 */
 	public static FishingRodsData getInstance()
 	{

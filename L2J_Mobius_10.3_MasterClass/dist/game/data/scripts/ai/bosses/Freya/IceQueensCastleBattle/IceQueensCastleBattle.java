@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.bosses.Freya.IceQueensCastleBattle;
 
@@ -48,8 +52,9 @@ import org.l2jmobius.gameserver.taskmanagers.DecayTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Ice Queen's Castle (Normal Battle) instance zone.
- * @author St3eT
+ * Manages the logic for the Ice Queen's Castle (Normal Battle) instance zone.<br>
+ * This class handles the script execution and mechanics for this specific battle environment.
+ * @author St3eT, Mobius
  */
 public class IceQueensCastleBattle extends InstanceScript
 {
@@ -144,6 +149,11 @@ public class IceQueensCastleBattle extends InstanceScript
 		23140216,
 	};
 	
+	/**
+	 * Initializes the {@code IceQueensCastleBattle} instance script.<br>
+	 * This constructor sets up the required NPCs and interaction IDs.<br>
+	 * It configures the starting conditions for both easy and hard modes.
+	 */
 	public IceQueensCastleBattle()
 	{
 		super(TEMPLATE_ID_EASY, TEMPLATE_ID_HARD);
@@ -155,6 +165,14 @@ public class IceQueensCastleBattle extends InstanceScript
 		addSpellFinishedId(GLACIER, BREATH);
 	}
 	
+	/**
+	 * Handles various game events for the Ice Queens Castle Battle.<br>
+	 * It manages instance transitions, stage progression, and boss behaviors.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity associated with the event.
+	 * @param player The {@code Player} who triggered the action.
+	 * @return The original event string if it is a specific HTML file, otherwise null.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -191,7 +209,7 @@ public class IceQueensCastleBattle extends InstanceScript
 								}
 							}
 							
-							startQuestTimer("STAGE_1_MOVIE", 60000, control, null);
+							startScriptTimer("STAGE_1_MOVIE", 60000, control);
 							world.setParameter("controller", control);
 						}
 						break;
@@ -206,36 +224,12 @@ public class IceQueensCastleBattle extends InstanceScript
 						world.getNpc(SUPP_KEGOR).deleteMe();
 						freya.decayMe();
 						manageMovie(world, Movie.SC_BOSS_FREYA_ENDING_B);
-						cancelQuestTimer("FINISH_WORLD", controller, null);
-						startQuestTimer("FINISH_WORLD", 58500, controller, null);
+						startScriptTimer("FINISH_WORLD", 58500, controller);
 						break;
 					}
 					case "18851-01.html":
 					{
 						return event;
-					}
-					case "STAGE_1_MOVIE":
-					{
-						world.setStatus(1);
-						world.openCloseDoor(DOOR_ID, false);
-						manageMovie(world, Movie.SC_BOSS_FREYA_OPENING);
-						startQuestTimer("STAGE_1_START", 53500, controller, null);
-						break;
-					}
-					case "STAGE_1_START":
-					{
-						final GrandBoss frey = (GrandBoss) addSpawn(FREYA_THRONE, FREYA_SPAWN, false, 0, true, world.getId());
-						frey.setUndying(true);
-						manageScreenMsg(world, NpcStringId.BEGIN_STAGE_1);
-						startQuestTimer("CAST_BLIZZARD", 50000, controller, null);
-						startQuestTimer("STAGE_1_SPAWN", 2000, frey, null);
-						world.setParameter("freya", frey);
-						break;
-					}
-					case "STAGE_1_SPAWN":
-					{
-						notifyEvent("START_SPAWN", controller, null);
-						break;
 					}
 					case "STAGE_1_FINISH":
 					{
@@ -245,198 +239,14 @@ public class IceQueensCastleBattle extends InstanceScript
 							freya.deleteMe();
 							manageDespawnMinions(world);
 							manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_A);
-							startQuestTimer("STAGE_1_PAUSE", 24100 - 1000, controller, null);
-						}
-						break;
-					}
-					case "STAGE_1_PAUSE":
-					{
-						final GrandBoss frey = (GrandBoss) addSpawn(FREYA_SPELLING, FREYA_SPELLING_SPAWN, false, 0, true, world.getId());
-						frey.setInvul(true);
-						frey.setRandomWalking(false);
-						frey.disableCoreAI(true);
-						manageTimer(world, 60, NpcStringId.TIME_UNTIL_THE_NEXT_BATTLE);
-						world.setStatus(2);
-						world.setParameter("freya", frey);
-						startQuestTimer("STAGE_2_START", 60000, controller, null);
-						break;
-					}
-					case "STAGE_2_START":
-					{
-						world.setParameter("canSpawnMobs", true);
-						notifyEvent("START_SPAWN", controller, null);
-						manageScreenMsg(world, NpcStringId.BEGIN_STAGE_2);
-						
-						if (isHard(world))
-						{
-							startQuestTimer("STAGE_2_FAILED", 360000, controller, null);
-							manageTimer(world, 360, NpcStringId.BATTLE_END_LIMIT_TIME);
-							controller.getVariables().set("TIMER_END", System.currentTimeMillis() + 360000);
+							startScriptTimer("STAGE_1_PAUSE", 24100 - 1000, controller);
 						}
 						break;
 					}
 					case "STAGE_2_MOVIE":
 					{
 						manageMovie(world, Movie.SC_ICE_HEAVYKNIGHT_SPAWN);
-						startQuestTimer("STAGE_2_GLAKIAS", 7000, controller, null);
-						break;
-					}
-					case "STAGE_2_GLAKIAS":
-					{
-						final boolean isHardMode = isHard(world);
-						for (Location loc : STATUES_LOC)
-						{
-							if (loc.getZ() == -10960)
-							{
-								final Npc statue = addSpawn(INVISIBLE_NPC, loc, false, 0, false, world.getId());
-								startQuestTimer("SPAWN_KNIGHT", 5000, statue, null);
-							}
-						}
-						
-						final RaidBoss glakias = (RaidBoss) addSpawn((isHardMode ? GLAKIAS_HARD : GLAKIAS_EASY), GLAKIAS_SPAWN, false, 0, true, world.getId());
-						startQuestTimer("LEADER_DELAY", 5000, glakias, null);
-						
-						if (isHardMode)
-						{
-							startQuestTimer("SHOW_GLAKIAS_TIMER", 3000, controller, null);
-						}
-						break;
-					}
-					case "STAGE_2_FAILED":
-					{
-						manageMovie(world, Movie.SC_BOSS_FREYA_DEFEAT);
-						startQuestTimer("STAGE_2_FAILED2", 22000, npc, null);
-						break;
-					}
-					case "STAGE_2_FAILED2":
-					{
-						world.destroy();
-						break;
-					}
-					case "STAGE_3_MOVIE":
-					{
-						freya.deleteMe();
-						manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_B);
-						startQuestTimer("STAGE_3_START", 21500, controller, null);
-						break;
-					}
-					case "STAGE_3_START":
-					{
-						final boolean isHardMode = isHard(world);
-						for (Player players : world.getPlayers())
-						{
-							players.broadcastPacket(ExChangeClientEffectInfo.STATIC_FREYA_DESTROYED);
-							for (int emmiterId : EMMITERS)
-							{
-								players.sendPacket(new OnEventTrigger(emmiterId, true));
-							}
-						}
-						
-						final GrandBoss frey = (GrandBoss) addSpawn((isHardMode ? FREYA_STAND_HARD : FREYA_STAND_EASY), FREYA_SPAWN, false, 0, true, world.getId());
-						world.setStatus(4);
-						world.setParameter("canSpawnMobs", true);
-						world.setParameter("freya", frey);
-						controller.getVariables().set("FREYA_MOVE", 0);
-						notifyEvent("START_SPAWN", controller, null);
-						startQuestTimer("START_MOVE", 10000, controller, null);
-						startQuestTimer("CAST_BLIZZARD", 50000, controller, null);
-						manageScreenMsg(world, NpcStringId.BEGIN_STAGE_3);
-						
-						if (isHardMode)
-						{
-							frey.doCast(FREYA_ANGER.getSkill());
-							startQuestTimer("FREYA_BUFF", 15000, controller, null);
-						}
-						break;
-					}
-					case "FREYA_BUFF":
-					{
-						freya.doCast(FREYA_BUFF.getSkill());
-						startQuestTimer("FREYA_BUFF", 15000, controller, null);
-						break;
-					}
-					case "START_MOVE":
-					{
-						if (npc.getVariables().getInt("FREYA_MOVE") == 0)
-						{
-							controller.getVariables().set("FREYA_MOVE", 1);
-							if (!freya.isInCombat())
-							{
-								freya.setRunning();
-								freya.getAI().setIntentionMoveTo(MIDDLE_POINT);
-							}
-						}
-						break;
-					}
-					case "CAST_BLIZZARD":
-					{
-						final boolean isHardMode = isHard(world);
-						if (!freya.isInvul())
-						{
-							final int manaBurnUse = controller.getVariables().getInt("MANA_BURN_USE", 0);
-							if (isHardMode && (manaBurnUse < 4) && (freya.getCurrentHp() < (freya.getMaxHp() * (0.8 - (0.2 * manaBurnUse)))))
-							{
-								controller.getVariables().set("MANA_BURN_USE", manaBurnUse + 1);
-								freya.doCast(BLIZZARD_FORCE.getSkill());
-								startQuestTimer("MANA_BURN", 7000, controller, null);
-								manageScreenMsg(world, NpcStringId.MAGIC_POWER_SO_STRONG_THAT_IT_COULD_MAKE_YOU_LOSE_YOUR_MIND_CAN_BE_FELT_FROM_SOMEWHERE);
-							}
-							else
-							{
-								final Skill skill = (isHardMode ? BLIZZARD_HARD.getSkill() : BLIZZARD_EASY.getSkill());
-								freya.doCast(skill);
-								manageScreenMsg(world, NpcStringId.STRONG_MAGIC_POWER_CAN_BE_FELT_FROM_SOMEWHERE);
-							}
-						}
-						
-						final int time = (isHardMode ? getRandom(35, 40) : getRandom(55, 60)) * 1000;
-						startQuestTimer("CAST_BLIZZARD", time, controller, null);
-						
-						for (Npc minion : world.getNpcs(BREATH, GLACIER, KNIGHT_EASY, KNIGHT_HARD))
-						{
-							if ((minion != null) && !minion.isDead() && !minion.isInCombat())
-							{
-								manageRandomAttack(world, minion);
-							}
-						}
-						break;
-					}
-					case "SPAWN_SUPPORT":
-					{
-						for (Player players : world.getPlayers())
-						{
-							players.setInvul(false);
-						}
-						
-						freya.setInvul(false);
-						freya.disableCoreAI(false);
-						manageScreenMsg(world, NpcStringId.BEGIN_STAGE_4);
-						
-						final FriendlyNpc jinia = (FriendlyNpc) addSpawn(SUPP_JINIA, SUPP_JINIA_SPAWN, false, 0, true, world.getId());
-						jinia.setRunning();
-						jinia.setInvul(true);
-						jinia.setCanReturnToSpawnPoint(false);
-						jinia.reduceCurrentHp(1, freya, null); // TODO: Find better way for attack
-						freya.reduceCurrentHp(1, jinia, null);
-						
-						final FriendlyNpc kegor = (FriendlyNpc) addSpawn(SUPP_KEGOR, SUPP_KEGOR_SPAWN, false, 0, true, world.getId());
-						kegor.setRunning();
-						kegor.setInvul(true);
-						kegor.setCanReturnToSpawnPoint(false);
-						kegor.reduceCurrentHp(1, freya, null); // TODO: Find better way for attack
-						freya.reduceCurrentHp(1, kegor, null);
-						
-						startQuestTimer("GIVE_SUPPORT", 1000, controller, null);
-						break;
-					}
-					case "GIVE_SUPPORT":
-					{
-						if (params.getBoolean("isSupportActive", false))
-						{
-							world.getNpc(SUPP_JINIA).doCast(JINIA_SUPPORT.getSkill());
-							world.getNpc(SUPP_KEGOR).doCast(KEGOR_SUPPORT.getSkill());
-							startQuestTimer("GIVE_SUPPORT", 25000, controller, null);
-						}
+						startScriptTimer("STAGE_2_GLAKIAS", 7000, controller);
 						break;
 					}
 					case "START_SPAWN":
@@ -452,7 +262,7 @@ public class IceQueensCastleBattle extends InstanceScript
 							knight.disableCoreAI(true);
 							knight.setDisplayEffect(1);
 							knight.getSpawn().setLocation(loc);
-							startQuestTimer("ICE_RUPTURE", getRandom(2, 5) * 1000, knight, null);
+							startScriptTimer("ICE_RUPTURE", getRandom(2, 5) * 1000, knight);
 						}
 						
 						for (int i = 0; i < world.getStatus(); i++)
@@ -463,65 +273,12 @@ public class IceQueensCastleBattle extends InstanceScript
 					}
 					case "SPAWN_KNIGHT":
 					{
-						if (params.getBoolean("canSpawnMobs", true))
-						{
-							final boolean isHardMode = isHard(world);
-							final Location loc = new Location(MIDDLE_POINT.getX() + getRandom(-1000, 1000), MIDDLE_POINT.getY() + getRandom(-1000, 1000), MIDDLE_POINT.getZ());
-							final Attackable knight = addSpawn(isHardMode ? KNIGHT_HARD : KNIGHT_EASY, npc.getLocation(), false, 0, false, world.getId()).asAttackable();
-							knight.getVariables().set("SPAWNED_NPC", npc);
-							knight.disableCoreAI(true);
-							knight.setImmobilized(true);
-							knight.setDisplayEffect(1);
-							knight.getSpawn().setLocation(loc);
-							
-							final int time = (isHardMode ? getRandom(5, 10) : getRandom(15, 20)) * 1000;
-							startQuestTimer("ICE_RUPTURE", time, knight, null);
-						}
+						spawnKnight(world, npc);
 						break;
 					}
 					case "SPAWN_GLACIER":
 					{
-						if (params.getBoolean("canSpawnMobs", true))
-						{
-							final Location loc = new Location(MIDDLE_POINT.getX() + getRandom(-1000, 1000), MIDDLE_POINT.getY() + getRandom(-1000, 1000), MIDDLE_POINT.getZ());
-							final Attackable glacier = addSpawn(GLACIER, loc, false, 0, false, world.getId()).asAttackable();
-							glacier.setDisplayEffect(1);
-							glacier.disableCoreAI(true);
-							glacier.setImmobilized(true);
-							startQuestTimer("CHANGE_STATE", 1400, glacier, null);
-						}
-						break;
-					}
-					case "ICE_RUPTURE":
-					{
-						if (npc.isCoreAIDisabled())
-						{
-							npc.disableCoreAI(false);
-							npc.setImmobilized(false);
-							npc.setDisplayEffect(2);
-							manageRandomAttack(world, npc);
-						}
-						break;
-					}
-					case "FIND_TARGET":
-					{
-						manageRandomAttack(world, npc);
-						break;
-					}
-					case "CHANGE_STATE":
-					{
-						npc.setDisplayEffect(2);
-						startQuestTimer("CAST_SKILL", 20000, npc, null);
-						break;
-					}
-					case "CAST_SKILL":
-					{
-						if (npc.isScriptValue(0) && !npc.isDead())
-						{
-							npc.setTarget(npc);
-							npc.doCast(ICE_STONE.getSkill());
-							npc.setScriptValue(1);
-						}
+						spawnGlacier(world);
 						break;
 					}
 					case "SUICIDE":
@@ -531,172 +288,471 @@ public class IceQueensCastleBattle extends InstanceScript
 						npc.doDie(null);
 						break;
 					}
-					case "BLIZZARD":
-					{
-						npc.getVariables().set("SUICIDE_COUNT", npc.getVariables().getInt("SUICIDE_COUNT") + 1);
-						
-						if (npc.getVariables().getInt("SUICIDE_ON") == 0)
-						{
-							if (npc.getVariables().getInt("SUICIDE_COUNT") == 2)
-							{
-								startQuestTimer("ELEMENTAL_SUICIDE", 20000, npc, null);
-							}
-							else
-							{
-								if (SkillCaster.checkUseConditions(npc, BLIZZARD_BREATH.getSkill()))
-								{
-									npc.setTarget(npc);
-									npc.doCast(BLIZZARD_BREATH.getSkill());
-								}
-								
-								startQuestTimer("BLIZZARD", 20000, npc, null);
-							}
-						}
-						break;
-					}
-					case "ELEMENTAL_SUICIDE":
-					{
-						npc.setTarget(npc);
-						npc.doCast(SUICIDE_BREATH.getSkill());
-						break;
-					}
-					case "ELEMENTAL_KILLED":
-					{
-						if (npc.getVariables().getInt("SUICIDE_ON") == 1)
-						{
-							npc.setTarget(npc);
-							npc.doCast(SUICIDE_BREATH.getSkill());
-						}
-						break;
-					}
-					case "FINISH_WORLD":
-					{
-						if (freya != null)
-						{
-							freya.decayMe();
-						}
-						
-						for (Player players : world.getPlayers())
-						{
-							players.broadcastPacket(ExChangeClientEffectInfo.STATIC_FREYA_DEFAULT);
-						}
-						
-						world.destroy();
-						break;
-					}
-					case "LEADER_RANGEBUFF":
-					{
-						if (SkillCaster.checkUseConditions(npc, SELF_RANGE_BUFF.getSkill()))
-						{
-							npc.setTarget(npc);
-							npc.doCast(SELF_RANGE_BUFF.getSkill());
-						}
-						else
-						{
-							startQuestTimer("LEADER_RANGEBUFF", 30000, npc, null);
-						}
-						break;
-					}
-					case "LEADER_RANDOMIZE":
-					{
-						final Attackable mob = npc.asAttackable();
-						mob.clearAggroList();
-						
-						World.forEachVisibleObjectInRange(npc, Player.class, 1000, characters -> mob.addDamageHate(characters, 0, getRandom(10000, 20000)));
-						startQuestTimer("LEADER_RANDOMIZE", 25000, npc, null);
-						break;
-					}
-					case "LEADER_DASH":
-					{
-						final Creature mostHated = npc.asAttackable().getMostHated();
-						if (getRandomBoolean() && !npc.isCastingNow(SkillCaster::isAnyNormalType) && (mostHated != null) && !mostHated.isDead() && (npc.calculateDistance3D(mostHated) < 1000))
-						{
-							npc.setTarget(mostHated);
-							npc.doCast(LEADER_RUSH.getSkill());
-						}
-						
-						startQuestTimer("LEADER_DASH", 10000, npc, null);
-						break;
-					}
-					case "LEADER_DESTROY":
-					{
-						final Attackable mob = npc.asAttackable();
-						if (npc.getVariables().getInt("OFF_SHOUT") == 0)
-						{
-							manageScreenMsg(world, NpcStringId.THE_SPACE_FEELS_LIKE_ITS_GRADUALLY_STARTING_TO_SHAKE);
-							
-							switch (getRandom(4))
-							{
-								case 0:
-								{
-									npc.broadcastSay(ChatType.SHOUT, NpcStringId.GUARD_KILL_THE_INTRUDERS);
-									break;
-								}
-								case 1:
-								{
-									npc.broadcastSay(ChatType.SHOUT, NpcStringId.MY_KNIGHTS_SHOW_YOUR_LOYALTY);
-									break;
-								}
-								case 2:
-								{
-									npc.broadcastSay(ChatType.SHOUT, NpcStringId.I_CAN_TAKE_IT_NO_LONGER);
-									break;
-								}
-								case 3:
-								{
-									npc.broadcastSay(ChatType.SHOUT, NpcStringId.ARCHER_HEED_MY_CALL);
-									for (int i = 0; i < 3; i++)
-									{
-										final Attackable breath = addSpawn(BREATH, npc.getLocation(), true, 0, false, world.getId()).asAttackable();
-										breath.setRunning();
-										breath.addDamageHate(mob.getMostHated(), 0, 999);
-										breath.getAI().setIntentionAttack(mob.getMostHated());
-										startQuestTimer("BLIZZARD", 20000, breath, null);
-									}
-									break;
-								}
-							}
-						}
-						break;
-					}
-					case "LEADER_DELAY":
-					{
-						if (npc.getVariables().getInt("DELAY_VAL") == 0)
-						{
-							npc.getVariables().set("DELAY_VAL", 1);
-						}
-						break;
-					}
-					case "SHOW_GLAKIAS_TIMER":
-					{
-						final int time = (int) ((controller.getVariables().getLong("TIMER_END", 0) - System.currentTimeMillis()) / 1000);
-						manageTimer(world, time, NpcStringId.BATTLE_END_LIMIT_TIME);
-						break;
-					}
-					case "MANA_BURN":
-					{
-						world.getPlayers().forEach(temp -> temp.setCurrentMp(0, true));
-						break;
-					}
 				}
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timers of the Ice Queens Castle Battle.<br>
+	 * It manages the stages of the battle, the knights, the glaciers and the boss abilities.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} entity associated with the timer.
+	 * @param player The {@code Player} associated with the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			final StatSet worldParams = world.getParameters();
+			final Npc controller = worldParams.getObject("controller", Npc.class);
+			final Npc freya = worldParams.getObject("freya", Npc.class);
+			switch (event)
+			{
+				case "STAGE_1_MOVIE":
+				{
+					world.setStatus(1);
+					world.openCloseDoor(DOOR_ID, false);
+					manageMovie(world, Movie.SC_BOSS_FREYA_OPENING);
+					startScriptTimer("STAGE_1_START", 53500, controller);
+					break;
+				}
+				case "STAGE_1_START":
+				{
+					final GrandBoss frey = (GrandBoss) addSpawn(FREYA_THRONE, FREYA_SPAWN, false, 0, true, world.getId());
+					frey.setUndying(true);
+					manageScreenMsg(world, NpcStringId.BEGIN_STAGE_1);
+					startScriptTimer("CAST_BLIZZARD", 50000, controller);
+					startScriptTimer("STAGE_1_SPAWN", 2000, frey);
+					world.setParameter("freya", frey);
+					break;
+				}
+				case "STAGE_1_SPAWN":
+				{
+					notifyEvent("START_SPAWN", controller, null);
+					break;
+				}
+				case "STAGE_1_PAUSE":
+				{
+					final GrandBoss frey = (GrandBoss) addSpawn(FREYA_SPELLING, FREYA_SPELLING_SPAWN, false, 0, true, world.getId());
+					frey.setInvul(true);
+					frey.setRandomWalking(false);
+					frey.disableCoreAI(true);
+					manageTimer(world, 60, NpcStringId.TIME_UNTIL_THE_NEXT_BATTLE);
+					world.setStatus(2);
+					world.setParameter("freya", frey);
+					startScriptTimer("STAGE_2_START", 60000, controller);
+					break;
+				}
+				case "STAGE_2_START":
+				{
+					world.setParameter("canSpawnMobs", true);
+					notifyEvent("START_SPAWN", controller, null);
+					manageScreenMsg(world, NpcStringId.BEGIN_STAGE_2);
+					
+					if (isHard(world))
+					{
+						startScriptTimer("STAGE_2_FAILED", 360000, controller);
+						manageTimer(world, 360, NpcStringId.BATTLE_END_LIMIT_TIME);
+						controller.getVariables().set("TIMER_END", System.currentTimeMillis() + 360000);
+					}
+					break;
+				}
+				case "STAGE_2_GLAKIAS":
+				{
+					final boolean isHardMode = isHard(world);
+					for (Location loc : STATUES_LOC)
+					{
+						if (loc.getZ() == -10960)
+						{
+							final Npc statue = addSpawn(INVISIBLE_NPC, loc, false, 0, false, world.getId());
+							startScriptTimer("SPAWN_KNIGHT", 5000, statue);
+						}
+					}
+					
+					final RaidBoss glakias = (RaidBoss) addSpawn((isHardMode ? GLAKIAS_HARD : GLAKIAS_EASY), GLAKIAS_SPAWN, false, 0, true, world.getId());
+					startScriptTimer("LEADER_DELAY", 5000, glakias);
+					
+					if (isHardMode)
+					{
+						startScriptTimer("SHOW_GLAKIAS_TIMER", 3000, controller);
+					}
+					break;
+				}
+				case "STAGE_2_FAILED":
+				{
+					manageMovie(world, Movie.SC_BOSS_FREYA_DEFEAT);
+					startScriptTimer("STAGE_2_FAILED2", 22000, npc);
+					break;
+				}
+				case "STAGE_2_FAILED2":
+				{
+					world.destroy();
+					break;
+				}
+				case "STAGE_3_MOVIE":
+				{
+					freya.deleteMe();
+					manageMovie(world, Movie.SC_BOSS_FREYA_PHASECH_B);
+					startScriptTimer("STAGE_3_START", 21500, controller);
+					break;
+				}
+				case "STAGE_3_START":
+				{
+					final boolean isHardMode = isHard(world);
+					for (Player players : world.getPlayers())
+					{
+						players.broadcastPacket(ExChangeClientEffectInfo.STATIC_FREYA_DESTROYED);
+						for (int emmiterId : EMMITERS)
+						{
+							players.sendPacket(new OnEventTrigger(emmiterId, true));
+						}
+					}
+					
+					final GrandBoss frey = (GrandBoss) addSpawn((isHardMode ? FREYA_STAND_HARD : FREYA_STAND_EASY), FREYA_SPAWN, false, 0, true, world.getId());
+					world.setStatus(4);
+					world.setParameter("canSpawnMobs", true);
+					world.setParameter("freya", frey);
+					controller.getVariables().set("FREYA_MOVE", 0);
+					notifyEvent("START_SPAWN", controller, null);
+					startScriptTimer("START_MOVE", 10000, controller);
+					startScriptTimer("CAST_BLIZZARD", 50000, controller);
+					manageScreenMsg(world, NpcStringId.BEGIN_STAGE_3);
+					
+					if (isHardMode)
+					{
+						frey.doCast(FREYA_ANGER.getSkill());
+						startScriptTimer("FREYA_BUFF", 15000, controller);
+					}
+					break;
+				}
+				case "FREYA_BUFF":
+				{
+					freya.doCast(FREYA_BUFF.getSkill());
+					startScriptTimer("FREYA_BUFF", 15000, controller);
+					break;
+				}
+				case "START_MOVE":
+				{
+					if (npc.getVariables().getInt("FREYA_MOVE") == 0)
+					{
+						controller.getVariables().set("FREYA_MOVE", 1);
+						if (!freya.isInCombat())
+						{
+							freya.setRunning();
+							freya.getAI().setIntentionMoveTo(MIDDLE_POINT);
+						}
+					}
+					break;
+				}
+				case "CAST_BLIZZARD":
+				{
+					final boolean isHardMode = isHard(world);
+					if (!freya.isInvul())
+					{
+						final int manaBurnUse = controller.getVariables().getInt("MANA_BURN_USE", 0);
+						if (isHardMode && (manaBurnUse < 4) && (freya.getCurrentHp() < (freya.getMaxHp() * (0.8 - (0.2 * manaBurnUse)))))
+						{
+							controller.getVariables().set("MANA_BURN_USE", manaBurnUse + 1);
+							freya.doCast(BLIZZARD_FORCE.getSkill());
+							startScriptTimer("MANA_BURN", 7000, controller);
+							manageScreenMsg(world, NpcStringId.MAGIC_POWER_SO_STRONG_THAT_IT_COULD_MAKE_YOU_LOSE_YOUR_MIND_CAN_BE_FELT_FROM_SOMEWHERE);
+						}
+						else
+						{
+							final Skill skill = (isHardMode ? BLIZZARD_HARD.getSkill() : BLIZZARD_EASY.getSkill());
+							freya.doCast(skill);
+							manageScreenMsg(world, NpcStringId.STRONG_MAGIC_POWER_CAN_BE_FELT_FROM_SOMEWHERE);
+						}
+					}
+					
+					final int time = (isHardMode ? getRandom(35, 40) : getRandom(55, 60)) * 1000;
+					startScriptTimer("CAST_BLIZZARD", time, controller);
+					
+					for (Npc minion : world.getNpcs(BREATH, GLACIER, KNIGHT_EASY, KNIGHT_HARD))
+					{
+						if ((minion != null) && !minion.isDead() && !minion.isInCombat())
+						{
+							manageRandomAttack(world, minion);
+						}
+					}
+					break;
+				}
+				case "SPAWN_SUPPORT":
+				{
+					for (Player players : world.getPlayers())
+					{
+						players.setInvul(false);
+					}
+					
+					freya.setInvul(false);
+					freya.disableCoreAI(false);
+					manageScreenMsg(world, NpcStringId.BEGIN_STAGE_4);
+					
+					final FriendlyNpc jinia = (FriendlyNpc) addSpawn(SUPP_JINIA, SUPP_JINIA_SPAWN, false, 0, true, world.getId());
+					jinia.setRunning();
+					jinia.setInvul(true);
+					jinia.setCanReturnToSpawnPoint(false);
+					jinia.reduceCurrentHp(1, freya, null); // TODO: Find better way for attack
+					freya.reduceCurrentHp(1, jinia, null);
+					
+					final FriendlyNpc kegor = (FriendlyNpc) addSpawn(SUPP_KEGOR, SUPP_KEGOR_SPAWN, false, 0, true, world.getId());
+					kegor.setRunning();
+					kegor.setInvul(true);
+					kegor.setCanReturnToSpawnPoint(false);
+					kegor.reduceCurrentHp(1, freya, null); // TODO: Find better way for attack
+					freya.reduceCurrentHp(1, kegor, null);
+					
+					startScriptTimer("GIVE_SUPPORT", 1000, controller);
+					break;
+				}
+				case "GIVE_SUPPORT":
+				{
+					if (worldParams.getBoolean("isSupportActive", false))
+					{
+						final Npc supportJinia = world.getNpc(SUPP_JINIA);
+						final Npc supportKegor = world.getNpc(SUPP_KEGOR);
+						final Skill jiniaSkill = JINIA_SUPPORT.getSkill();
+						final Skill kegorSkill = KEGOR_SUPPORT.getSkill();
+						supportJinia.doCast(jiniaSkill);
+						supportKegor.doCast(kegorSkill);
+						
+						// The supporters are friendly NPCs, so their not-friend buffs reach nobody through the cast; give them to the players in range.
+						for (Player member : world.getPlayers())
+						{
+							if (member.isInsideRadius3D(supportJinia, jiniaSkill.getAffectRange()))
+							{
+								jiniaSkill.applyEffects(supportJinia, member);
+							}
+							
+							if (member.isInsideRadius3D(supportKegor, kegorSkill.getAffectRange()))
+							{
+								kegorSkill.applyEffects(supportKegor, member);
+							}
+						}
+						
+						startScriptTimer("GIVE_SUPPORT", 25000, controller);
+					}
+					break;
+				}
+				case "SPAWN_KNIGHT":
+				{
+					spawnKnight(world, npc);
+					break;
+				}
+				case "SPAWN_GLACIER":
+				{
+					spawnGlacier(world);
+					break;
+				}
+				case "ICE_RUPTURE":
+				{
+					if (npc.isCoreAIDisabled())
+					{
+						npc.disableCoreAI(false);
+						npc.setImmobilized(false);
+						npc.setDisplayEffect(2);
+						manageRandomAttack(world, npc);
+					}
+					break;
+				}
+				case "FIND_TARGET":
+				{
+					manageRandomAttack(world, npc);
+					break;
+				}
+				case "CHANGE_STATE":
+				{
+					npc.setDisplayEffect(2);
+					startScriptTimer("CAST_SKILL", 20000, npc);
+					break;
+				}
+				case "CAST_SKILL":
+				{
+					if (npc.isScriptValue(0) && !npc.isDead())
+					{
+						npc.setTarget(npc);
+						npc.doCast(ICE_STONE.getSkill());
+						npc.setScriptValue(1);
+					}
+					break;
+				}
+				case "BLIZZARD":
+				{
+					npc.getVariables().set("SUICIDE_COUNT", npc.getVariables().getInt("SUICIDE_COUNT") + 1);
+					
+					if (npc.getVariables().getInt("SUICIDE_ON") == 0)
+					{
+						if (npc.getVariables().getInt("SUICIDE_COUNT") == 2)
+						{
+							startScriptTimer("ELEMENTAL_SUICIDE", 20000, npc);
+						}
+						else
+						{
+							if (SkillCaster.checkUseConditions(npc, BLIZZARD_BREATH.getSkill()))
+							{
+								npc.setTarget(npc);
+								npc.doCast(BLIZZARD_BREATH.getSkill());
+							}
+							
+							startScriptTimer("BLIZZARD", 20000, npc);
+						}
+					}
+					break;
+				}
+				case "ELEMENTAL_SUICIDE":
+				{
+					npc.setTarget(npc);
+					npc.doCast(SUICIDE_BREATH.getSkill());
+					break;
+				}
+				case "ELEMENTAL_KILLED":
+				{
+					if (npc.getVariables().getInt("SUICIDE_ON") == 1)
+					{
+						npc.setTarget(npc);
+						npc.doCast(SUICIDE_BREATH.getSkill());
+					}
+					break;
+				}
+				case "FINISH_WORLD":
+				{
+					if (freya != null)
+					{
+						freya.decayMe();
+					}
+					
+					for (Player players : world.getPlayers())
+					{
+						players.broadcastPacket(ExChangeClientEffectInfo.STATIC_FREYA_DEFAULT);
+					}
+					
+					world.destroy();
+					break;
+				}
+				case "LEADER_RANGEBUFF":
+				{
+					if (SkillCaster.checkUseConditions(npc, SELF_RANGE_BUFF.getSkill()))
+					{
+						npc.setTarget(npc);
+						npc.doCast(SELF_RANGE_BUFF.getSkill());
+					}
+					else
+					{
+						startScriptTimer("LEADER_RANGEBUFF", 30000, npc);
+					}
+					break;
+				}
+				case "LEADER_RANDOMIZE":
+				{
+					final Attackable mob = npc.asAttackable();
+					mob.clearAggroList();
+					
+					World.forEachVisibleObjectInRange(npc, Player.class, 1000, characters -> mob.addDamageHate(characters, 0, getRandom(10000, 20000)));
+					startScriptTimer("LEADER_RANDOMIZE", 25000, npc);
+					break;
+				}
+				case "LEADER_DASH":
+				{
+					final Creature mostHated = npc.asAttackable().getMostHated();
+					if (getRandomBoolean() && !npc.isCastingNow(SkillCaster::isAnyNormalType) && (mostHated != null) && !mostHated.isDead() && (npc.calculateDistance3D(mostHated) < 1000))
+					{
+						npc.setTarget(mostHated);
+						npc.doCast(LEADER_RUSH.getSkill());
+					}
+					
+					startScriptTimer("LEADER_DASH", 10000, npc);
+					break;
+				}
+				case "LEADER_DESTROY":
+				{
+					final Attackable mob = npc.asAttackable();
+					if (npc.getVariables().getInt("OFF_SHOUT") == 0)
+					{
+						manageScreenMsg(world, NpcStringId.THE_SPACE_FEELS_LIKE_ITS_GRADUALLY_STARTING_TO_SHAKE);
+						
+						switch (getRandom(4))
+						{
+							case 0:
+							{
+								npc.broadcastSay(ChatType.SHOUT, NpcStringId.GUARD_KILL_THE_INTRUDERS);
+								break;
+							}
+							case 1:
+							{
+								npc.broadcastSay(ChatType.SHOUT, NpcStringId.MY_KNIGHTS_SHOW_YOUR_LOYALTY);
+								break;
+							}
+							case 2:
+							{
+								npc.broadcastSay(ChatType.SHOUT, NpcStringId.I_CAN_TAKE_IT_NO_LONGER);
+								break;
+							}
+							case 3:
+							{
+								npc.broadcastSay(ChatType.SHOUT, NpcStringId.ARCHER_HEED_MY_CALL);
+								for (int i = 0; i < 3; i++)
+								{
+									final Attackable breath = addSpawn(BREATH, npc.getLocation(), true, 0, false, world.getId()).asAttackable();
+									breath.setRunning();
+									breath.addDamageHate(mob.getMostHated(), 0, 999);
+									breath.getAI().setIntentionAttack(mob.getMostHated());
+									startScriptTimer("BLIZZARD", 20000, breath);
+								}
+								break;
+							}
+						}
+					}
+					break;
+				}
+				case "LEADER_DELAY":
+				{
+					if (npc.getVariables().getInt("DELAY_VAL") == 0)
+					{
+						npc.getVariables().set("DELAY_VAL", 1);
+					}
+					break;
+				}
+				case "SHOW_GLAKIAS_TIMER":
+				{
+					final int time = (int) ((controller.getVariables().getLong("TIMER_END", 0) - System.currentTimeMillis()) / 1000);
+					manageTimer(world, time, NpcStringId.BATTLE_END_LIMIT_TIME);
+					break;
+				}
+				case "MANA_BURN":
+				{
+					world.getPlayers().forEach(temp -> temp.setCurrentMp(0, true));
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks specific conditions based on the NPC ID and world parameters.<br>
+	 * Returns a dialogue file path or {@code null} if the interaction is blocked.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} representing the HTML dialogue file, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			if (npc.getId() == SUPP_JINIA)
+			final int npcId = npc.getId();
+			if (npcId == SUPP_JINIA)
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return null;
 			}
-			else if (npc.getId() == SUPP_KEGOR)
+			else if (npcId == SUPP_KEGOR)
 			{
 				if (world.getParameters().getBoolean("isSupportActive", false))
 				{
@@ -712,6 +768,16 @@ public class IceQueensCastleBattle extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages specific boss behaviors, skill casting, and state transitions based on the attacker.<br>
+	 * It checks for conditions like health thresholds and mount types to trigger unique abilities.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summoned unit.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -739,7 +805,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					if (npc.getCurrentHp() < (npc.getMaxHp() * 0.02))
 					{
 						notifyEvent("STAGE_1_FINISH", controller, null);
-						cancelQuestTimer("CAST_BLIZZARD", controller, null);
+						cancelScriptTimer("CAST_BLIZZARD", controller);
 					}
 					else
 					{
@@ -822,7 +888,7 @@ public class IceQueensCastleBattle extends InstanceScript
 						}
 						
 						manageMovie(world, Movie.SC_BOSS_KEGOR_INTRUSION);
-						startQuestTimer("SPAWN_SUPPORT", 27000, controller, null);
+						startScriptTimer("SPAWN_SUPPORT", 27000, controller);
 					}
 					
 					if ((attacker.getMountType() == MountType.STRIDER) && !attacker.isAffectedBySkill(ANTI_STRIDER.getSkillId()) && !npc.isCastingNow(SkillCaster::isAnyNormalType) && !npc.isSkillDisabled(ANTI_STRIDER.getSkill()))
@@ -899,7 +965,7 @@ public class IceQueensCastleBattle extends InstanceScript
 					if ((npc.getCurrentHp() < (npc.getMaxHp() / 20)) && (npc.getVariables().getInt("SUICIDE_ON", 0) == 0))
 					{
 						npc.getVariables().set("SUICIDE_ON", 1);
-						startQuestTimer("ELEMENTAL_KILLED", 1000, npc, null);
+						startScriptTimer("ELEMENTAL_KILLED", 1000, npc);
 					}
 					break;
 				}
@@ -912,7 +978,7 @@ public class IceQueensCastleBattle extends InstanceScript
 						npc.disableCoreAI(false);
 						npc.setImmobilized(false);
 						npc.setDisplayEffect(2);
-						cancelQuestTimer("ICE_RUPTURE", npc, null);
+						cancelScriptTimer("ICE_RUPTURE", npc);
 					}
 					break;
 				}
@@ -942,10 +1008,10 @@ public class IceQueensCastleBattle extends InstanceScript
 						if (npc.getVariables().getInt("TIMER_ON") == 0)
 						{
 							npc.getVariables().set("TIMER_ON", 1);
-							startQuestTimer("LEADER_RANGEBUFF", getRandom(5, 30) * 1000, npc, null);
-							startQuestTimer("LEADER_RANDOMIZE", 25000, npc, null);
-							startQuestTimer("LEADER_DASH", 5000, npc, null);
-							startQuestTimer("LEADER_DESTROY", 60000, npc, null);
+							startScriptTimer("LEADER_RANGEBUFF", getRandom(5, 30) * 1000, npc);
+							startScriptTimer("LEADER_RANDOMIZE", 25000, npc);
+							startScriptTimer("LEADER_DASH", 5000, npc);
+							startScriptTimer("LEADER_DESTROY", 60000, npc);
 						}
 						
 						if (getRandom(10000) < 2500)
@@ -1003,6 +1069,14 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic after a spell is completed.<br>
+	 * It checks the {@code npc} ID and the specific {@code skill} used.<br>
+	 * It triggers special effects like spawning breath attacks or killing NPCs.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was affected by the spell.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -1029,7 +1103,7 @@ public class IceQueensCastleBattle extends InstanceScript
 								manageRandomAttack(world, breath);
 							}
 							
-							startQuestTimer("BLIZZARD", 20000, breath, null);
+							startScriptTimer("BLIZZARD", 20000, breath);
 						}
 						
 						notifyEvent("SUICIDE", npc, null);
@@ -1048,6 +1122,14 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic triggered when an {@code Npc} is killed.<br>
+	 * It executes specific actions based on the unique ID of the defeated {@code Npc}.<br>
+	 * These actions include updating quest timers, moving entities, and playing movies.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -1063,8 +1145,8 @@ public class IceQueensCastleBattle extends InstanceScript
 				{
 					manageDespawnMinions(world);
 					manageTimer(world, 60, NpcStringId.TIME_UNTIL_THE_NEXT_BATTLE);
-					cancelQuestTimer("STAGE_2_FAILED", controller, null);
-					startQuestTimer("STAGE_3_MOVIE", 60000, controller, null);
+					cancelScriptTimer("STAGE_2_FAILED", controller);
+					startScriptTimer("STAGE_3_MOVIE", 60000, controller);
 					break;
 				}
 				case FREYA_STAND_EASY:
@@ -1088,10 +1170,10 @@ public class IceQueensCastleBattle extends InstanceScript
 					manageDespawnMinions(world);
 					world.finishInstance();
 					DecayTaskManager.getInstance().cancel(npc);
-					cancelQuestTimer("GIVE_SUPPORT", controller, null);
-					cancelQuestTimer("CAST_BLIZZARD", controller, null);
-					cancelQuestTimer("FREYA_BUFF", controller, null);
-					startQuestTimer("FINISH_WORLD", 300000, controller, null);
+					cancelScriptTimer("GIVE_SUPPORT", controller);
+					cancelScriptTimer("CAST_BLIZZARD", controller);
+					cancelScriptTimer("FREYA_BUFF", controller);
+					startScriptTimer("FINISH_WORLD", 300000, controller);
 					break;
 				}
 				case KNIGHT_EASY:
@@ -1128,19 +1210,27 @@ public class IceQueensCastleBattle extends InstanceScript
 					if (spawnedBy != null)
 					{
 						final int time = (isHard(world) ? getRandom(30, 60) : getRandom(50, 60)) * 1000;
-						startQuestTimer("SPAWN_KNIGHT", time, spawnedBy, null);
+						startScriptTimer("SPAWN_KNIGHT", time, spawnedBy);
 					}
 					break;
 				}
 				case GLACIER:
 				{
-					startQuestTimer("SPAWN_GLACIER", getRandom(30, 60) * 1000, controller, null);
+					startScriptTimer("SPAWN_GLACIER", getRandom(30, 60) * 1000, controller);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It handles the initial logic for entering the area.<br>
+	 * If {@code firstEnter} is {@code true}, it triggers specific visual effects.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the player's first time entering.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -1156,6 +1246,44 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 	}
 	
+	private void spawnKnight(Instance world, Npc npc)
+	{
+		if (world.getParameters().getBoolean("canSpawnMobs", true))
+		{
+			final boolean isHardMode = isHard(world);
+			final Location loc = new Location(MIDDLE_POINT.getX() + getRandom(-1000, 1000), MIDDLE_POINT.getY() + getRandom(-1000, 1000), MIDDLE_POINT.getZ());
+			final Attackable knight = addSpawn(isHardMode ? KNIGHT_HARD : KNIGHT_EASY, npc.getLocation(), false, 0, false, world.getId()).asAttackable();
+			knight.getVariables().set("SPAWNED_NPC", npc);
+			knight.disableCoreAI(true);
+			knight.setImmobilized(true);
+			knight.setDisplayEffect(1);
+			knight.getSpawn().setLocation(loc);
+			
+			final int time = (isHardMode ? getRandom(5, 10) : getRandom(15, 20)) * 1000;
+			startScriptTimer("ICE_RUPTURE", time, knight);
+		}
+	}
+	
+	private void spawnGlacier(Instance world)
+	{
+		if (world.getParameters().getBoolean("canSpawnMobs", true))
+		{
+			final Location loc = new Location(MIDDLE_POINT.getX() + getRandom(-1000, 1000), MIDDLE_POINT.getY() + getRandom(-1000, 1000), MIDDLE_POINT.getZ());
+			final Attackable glacier = addSpawn(GLACIER, loc, false, 0, false, world.getId()).asAttackable();
+			glacier.setDisplayEffect(1);
+			glacier.disableCoreAI(true);
+			glacier.setImmobilized(true);
+			startScriptTimer("CHANGE_STATE", 1400, glacier);
+		}
+	}
+	
+	/**
+	 * Handles the logic for selecting a random target for the {@code Npc}.<br>
+	 * It picks a living player from the {@code Instance} and makes the {@code Npc} attack them.<br>
+	 * If no players are found, it starts a quest timer to find a target.
+	 * @param world The current {@code Instance} where the action takes place.
+	 * @param mob The {@code Npc} that will perform the random attack.
+	 */
 	private void manageRandomAttack(Instance world, Npc mob)
 	{
 		final List<Player> players = world.getPlayers().stream().filter(p -> !p.isDead() && !p.isInvisible()).toList();
@@ -1170,10 +1298,15 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 		else
 		{
-			startQuestTimer("FIND_TARGET", 10000, mob, null);
+			startScriptTimer("FIND_TARGET", 10000, mob);
 		}
 	}
 	
+	/**
+	 * Disables the spawning of new mobs in the instance.<br>
+	 * Iterates through specific monster types and removes them from the world.
+	 * @param world The {@code Instance} where minions will be managed.
+	 */
 	private void manageDespawnMinions(Instance world)
 	{
 		world.setParameter("canSpawnMobs", false);
@@ -1183,11 +1316,24 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Checks if the current instance is set to hard mode.<br>
+	 * It compares the template ID of the {@code Instance} with a predefined constant.
+	 * @param world The {@code Instance} object to check.
+	 * @return {@code true} if the instance is in hard mode, {@code false} otherwise.
+	 */
 	private boolean isHard(Instance world)
 	{
 		return world.getTemplateId() == TEMPLATE_ID_HARD;
 	}
 	
+	/**
+	 * Sends a UI event to all players in the instance.<br>
+	 * This method uses the provided {@code time} and {@code npcStringId} to update the client interface.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param time The duration or timestamp for the UI event.
+	 * @param npcStringId The unique identifier for the NPC string associated with the event.
+	 */
 	private void manageTimer(Instance world, int time, NpcStringId npcStringId)
 	{
 		for (Player p : world.getPlayers())
@@ -1196,17 +1342,35 @@ public class IceQueensCastleBattle extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Displays a specific message on the screen for all players in the instance.<br>
+	 * The message is positioned at the top center and lasts for 6000 milliseconds.
+	 * @param world The {@code Instance} where the message will be displayed.
+	 * @param stringId The {@code NpcStringId} representing the text to show.
+	 */
 	private void manageScreenMsg(Instance world, NpcStringId stringId)
 	{
 		showOnScreenMsg(world, stringId, ExShowScreenMessage.TOP_CENTER, 6000);
 	}
 	
+	/**
+	 * Handles the playback of a specific cinematic movie.<br>
+	 * It finds all {@code Player} objects near the controller and plays the movie for them.
+	 * @param world The current {@code Instance} where the action occurs.
+	 * @param movie The {@code Movie} to be played.
+	 */
 	private void manageMovie(Instance world, Movie movie)
 	{
 		final Npc controller = world.getParameters().getObject("controller", Npc.class);
 		playMovie(World.getVisibleObjectsInRange(controller, Player.class, 8000), movie);
 	}
 	
+	/**
+	 * Retrieves a list of invisible {@code Npc} objects from the instance.<br>
+	 * This method excludes the main controller from the returned list.
+	 * @param world The {@code Instance} where the NPCs are located.
+	 * @return A {@code List} of {@code Npc} objects that are currently invisible.
+	 */
 	private List<Npc> getKnightStatues(Instance world)
 	{
 		final Npc controller = world.getParameters().getObject("controller", Npc.class);
@@ -1215,6 +1379,11 @@ public class IceQueensCastleBattle extends InstanceScript
 		return invis;
 	}
 	
+	/**
+	 * This is the entry point for the application.<br>
+	 * It initializes a new instance of {@code IceQueensCastleBattle}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new IceQueensCastleBattle();

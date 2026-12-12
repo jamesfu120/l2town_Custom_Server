@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.instance.Adventurer;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowQuestInfo;
 
+/**
+ * Handles the bypass request to display a list of available quests.<br>
+ * This class processes the {@code ExShowQuestInfo} packet and provides relevant quest data to the player.
+ */
 public class QuestList implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -33,6 +37,15 @@ public class QuestList implements IBypassHandler
 		"questlist"
 	};
 	
+	/**
+	 * Handles the command to display a list of quests.<br>
+	 * This method checks if the {@code target} is an {@code Adventurer}.<br>
+	 * If valid, it sends a quest information packet to the {@code player}.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} that was targeted by the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -45,6 +58,11 @@ public class QuestList implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

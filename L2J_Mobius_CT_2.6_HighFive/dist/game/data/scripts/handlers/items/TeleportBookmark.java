@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Teleport Bookmark Slot Handler
+ * Handles the logic for {@code TeleportBookmark} items.<br>
+ * This class manages how players interact with teleport bookmarks to move between locations.
  * @author ShanSoft
  */
 public class TeleportBookmark implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * This method checks if the user is a {@code Player} and has available slots.<br>
+	 * It consumes the item to increase the player's bookmark slot count.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use action is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -40,14 +50,15 @@ public class TeleportBookmark implements IItemHandler
 		}
 		
 		final Player player = playable.asPlayer();
-		if (player.getBookmarkSlot() >= 9)
+		final int bookmarkSlot = player.getBookmarkSlot();
+		if (bookmarkSlot >= 9)
 		{
 			player.sendPacket(SystemMessageId.YOUR_NUMBER_OF_MY_TELEPORTS_SLOTS_HAS_REACHED_ITS_MAXIMUM_LIMIT);
 			return false;
 		}
 		
 		player.destroyItem(ItemProcessType.NONE, item.getObjectId(), 1, null, false);
-		player.setBookmarkSlot(player.getBookmarkSlot() + 3);
+		player.setBookmarkSlot(bookmarkSlot + 3);
 		player.sendPacket(SystemMessageId.THE_NUMBER_OF_MY_TELEPORTS_SLOTS_HAS_BEEN_INCREASED);
 		
 		final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_DISAPPEARED);

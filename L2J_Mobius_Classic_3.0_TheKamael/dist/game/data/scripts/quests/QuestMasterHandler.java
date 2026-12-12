@@ -42,10 +42,21 @@ import quests.Q00369_CollectorOfJewels.Q00369_CollectorOfJewels;
 import quests.Q00370_AnElderSowsSeeds.Q00370_AnElderSowsSeeds;
 import quests.Q00500_BrothersBoundInChains.Q00500_BrothersBoundInChains;
 import quests.Q00662_AGameOfCards.Q00662_AGameOfCards;
+import quests.Q00664_QuarrelsTime.Q00664_QuarrelsTime;
+import quests.Q00910_RequestFromTheRedLibraGuildLv1.Q00910_RequestFromTheRedLibraGuildLv1;
+import quests.Q00911_RequestFromTheRedLibraGuildLv2.Q00911_RequestFromTheRedLibraGuildLv2;
+import quests.Q00912_RequestFromTheRedLibraGuildLv3.Q00912_RequestFromTheRedLibraGuildLv3;
+import quests.Q00913_RequestFromTheRedLibraGuildLv4.Q00913_RequestFromTheRedLibraGuildLv4;
+import quests.Q00914_RequestFromTheRedLibraGuildLv5.Q00914_RequestFromTheRedLibraGuildLv5;
 import quests.Q00933_ExploringTheWestWingOfTheDungeonOfAbyss.Q00933_ExploringTheWestWingOfTheDungeonOfAbyss;
 import quests.Q00935_ExploringTheEastWingOfTheDungeonOfAbyss.Q00935_ExploringTheEastWingOfTheDungeonOfAbyss;
 import quests.Q10673_SagaOfLegend.Q10673_SagaOfLegend;
+import quests.Q10861_MonsterArenaTheBirthOfAWarrior.Q10861_MonsterArenaTheBirthOfAWarrior;
 import quests.Q10866_PunitiveOperationOnTheDevilIsle.Q10866_PunitiveOperationOnTheDevilIsle;
+import quests.Q10867_GoneMissing.Q10867_GoneMissing;
+import quests.Q10868_TheDarkSideOfPower.Q10868_TheDarkSideOfPower;
+import quests.Q10870_UnfinishedDevice.Q10870_UnfinishedDevice;
+import quests.Q10871_DeathToThePirateKing.Q10871_DeathToThePirateKing;
 import quests.Q10961_EffectiveTraining.Q10961_EffectiveTraining;
 import quests.Q10962_NewHorizons.Q10962_NewHorizons;
 import quests.Q10963_ExploringTheAntNest.Q10963_ExploringTheAntNest;
@@ -64,21 +75,10 @@ import quests.Q10988_Conspiracy.Q10988_Conspiracy;
 import quests.Q10989_DangerousPredators.Q10989_DangerousPredators;
 import quests.Q10990_PoisonExtraction.Q10990_PoisonExtraction;
 import quests.not_done.Q00630_PirateTreasureHunt;
-import quests.not_done.Q00664_QuarrelsTime;
-import quests.not_done.Q00910_RequestFromTheRedLibraGuildLv1;
-import quests.not_done.Q00911_RequestFromTheRedLibraGuildLv2;
-import quests.not_done.Q00912_RequestFromTheRedLibraGuildLv3;
-import quests.not_done.Q00913_RequestFromTheRedLibraGuildLv4;
-import quests.not_done.Q00914_RequestFromTheRedLibraGuildLv5;
-import quests.not_done.Q10861_MonsterArenaTheBirthOfAWarrior;
 import quests.not_done.Q10862_MonsterArenaChallenge10Battles;
 import quests.not_done.Q10863_MonsterArenaNewChallenge15Battles;
 import quests.not_done.Q10864_MonsterArenaBraveWarrior25Battles;
 import quests.not_done.Q10865_MonsterArenaLastCall40Battles;
-import quests.not_done.Q10867_GoneMissing;
-import quests.not_done.Q10868_TheDarkSideOfPower;
-import quests.not_done.Q10870_UnfinishedDevice;
-import quests.not_done.Q10871_DeathToThePirateKing;
 
 /**
  * @author NosBit, Mobius
@@ -109,25 +109,25 @@ public class QuestMasterHandler
 		Q00500_BrothersBoundInChains.class,
 		Q00630_PirateTreasureHunt.class, // TODO: Not done.
 		Q00662_AGameOfCards.class,
-		Q00664_QuarrelsTime.class, // TODO: Not done.
-		Q00910_RequestFromTheRedLibraGuildLv1.class, // TODO: Not done.
-		Q00911_RequestFromTheRedLibraGuildLv2.class, // TODO: Not done.
-		Q00912_RequestFromTheRedLibraGuildLv3.class, // TODO: Not done.
-		Q00913_RequestFromTheRedLibraGuildLv4.class, // TODO: Not done.
-		Q00914_RequestFromTheRedLibraGuildLv5.class, // TODO: Not done.
+		Q00664_QuarrelsTime.class,
+		Q00910_RequestFromTheRedLibraGuildLv1.class,
+		Q00911_RequestFromTheRedLibraGuildLv2.class,
+		Q00912_RequestFromTheRedLibraGuildLv3.class,
+		Q00913_RequestFromTheRedLibraGuildLv4.class,
+		Q00914_RequestFromTheRedLibraGuildLv5.class,
 		Q00933_ExploringTheWestWingOfTheDungeonOfAbyss.class,
 		Q00935_ExploringTheEastWingOfTheDungeonOfAbyss.class,
 		Q10673_SagaOfLegend.class,
-		Q10861_MonsterArenaTheBirthOfAWarrior.class, // TODO: Not done.
+		Q10861_MonsterArenaTheBirthOfAWarrior.class,
 		Q10862_MonsterArenaChallenge10Battles.class, // TODO: Not done.
 		Q10863_MonsterArenaNewChallenge15Battles.class, // TODO: Not done.
 		Q10864_MonsterArenaBraveWarrior25Battles.class, // TODO: Not done.
 		Q10865_MonsterArenaLastCall40Battles.class, // TODO: Not done.
 		Q10866_PunitiveOperationOnTheDevilIsle.class,
-		Q10867_GoneMissing.class, // TODO: Not done.
-		Q10868_TheDarkSideOfPower.class, // TODO: Not done.
-		Q10870_UnfinishedDevice.class, // TODO: Not done.
-		Q10871_DeathToThePirateKing.class, // TODO: Not done.
+		Q10867_GoneMissing.class,
+		Q10868_TheDarkSideOfPower.class,
+		Q10870_UnfinishedDevice.class,
+		Q10871_DeathToThePirateKing.class,
 		Q10961_EffectiveTraining.class,
 		Q10962_NewHorizons.class,
 		Q10963_ExploringTheAntNest.class,

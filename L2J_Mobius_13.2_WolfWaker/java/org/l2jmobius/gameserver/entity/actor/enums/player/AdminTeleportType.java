@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of teleportation actions available to administrators.<br>
+ * This enum is used to categorize how a player is moved within the game world.
  * @author UnAfraid, Mobius
  */
 public enum AdminTeleportType

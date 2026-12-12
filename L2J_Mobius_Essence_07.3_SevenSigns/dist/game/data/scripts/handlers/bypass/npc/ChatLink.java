@@ -28,6 +28,11 @@ import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcFirstTalk;
 
+/**
+ * Handles the logic for chat links triggered by {@code Npc} interactions.<br>
+ * This class processes specific bypass commands when a player interacts with an NPC.<br>
+ * It ensures that linked content is correctly delivered to the {@code Player}.
+ */
 public class ChatLink implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -35,6 +40,15 @@ public class ChatLink implements IBypassHandler
 		"Chat"
 	};
 	
+	/**
+	 * Handles the execution of a specific command for an NPC.<br>
+	 * This method checks if the target is an {@code Npc}.<br>
+	 * It triggers a first talk event or opens a chat window based on the input.
+	 * @param command The raw command string provided by the player.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -66,6 +80,11 @@ public class ChatLink implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

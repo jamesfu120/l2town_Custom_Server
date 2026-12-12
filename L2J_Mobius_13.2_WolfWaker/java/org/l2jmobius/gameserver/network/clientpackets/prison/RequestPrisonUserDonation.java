@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserDonation;
 
 /**
+ * Handles a request from the client to donate items or currency to another player within the prison.<br>
+ * This packet initiates the donation process between two {@code Player} entities.
  * @author Fakee
  */
 public class RequestPrisonUserDonation extends ClientPacket

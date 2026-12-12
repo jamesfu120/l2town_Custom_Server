@@ -87,6 +87,11 @@ public class Q10780_AWeakenedBarrier extends Quest
 			}
 			case "33845-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

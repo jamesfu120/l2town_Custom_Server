@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import quests.Q10555_ChargeAtAntharas.Q10555_ChargeAtAntharas;
 
 /**
- * Antharas Nest instance zone.
+ * Defines the logic and behavior for the {@code AntharasNest} instance zone.<br>
+ * This class handles the script execution for players entering this specific area.
  * @author Kazumi
  */
 public final class AntharasNest extends InstanceScript
@@ -56,11 +57,23 @@ public final class AntharasNest extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 271;
 	
+	/**
+	 * Initializes a new {@code AntharasNest} instance.<br>
+	 * This constructor sets the template ID to {@code 271}.
+	 */
 	public AntharasNest()
 	{
 		super(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles specific events within the Antharas Nest instance.<br>
+	 * It manages quest progress, monster spawning, and timed sequences for boss appearances.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing HTML text, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -80,16 +93,17 @@ public final class AntharasNest extends InstanceScript
 		{
 			final Instance instance = player.getInstanceWorld();
 			final Npc stig = instance.getNpc(STIG_MACH_FRIEND);
+			final int instanceId = instance.getId();
 			instance.setStatus(1);
 			if (stig != null)
 			{
 				if (getRandomBoolean())
 				{
-					addSpawn(GEM_DRAGON_ANTHARAS, 171654, 191155, -11536, 0, false, 0, false, instance.getId());
+					addSpawn(GEM_DRAGON_ANTHARAS, 171654, 191155, -11536, 0, false, 0, false, instanceId);
 				}
 				else
 				{
-					addSpawn(GEM_DRAGON_ANTHARAS, 171562, 190791, -11536, 0, false, 0, false, instance.getId());
+					addSpawn(GEM_DRAGON_ANTHARAS, 171562, 190791, -11536, 0, false, 0, false, instanceId);
 				}
 			}
 		}
@@ -97,15 +111,16 @@ public final class AntharasNest extends InstanceScript
 		{
 			final Instance instance = player.getInstanceWorld();
 			final Npc stig = instance.getNpc(STIG_MACH_FRIEND);
+			final int instanceId = instance.getId();
 			if ((stig != null) && instance.isStatus(1))
 			{
 				if (getRandomBoolean())
 				{
-					addSpawn(GEM_DRAGON_ANTHARAS, 171654, 191155, -11536, 0, false, 0, false, instance.getId());
+					addSpawn(GEM_DRAGON_ANTHARAS, 171654, 191155, -11536, 0, false, 0, false, instanceId);
 				}
 				else
 				{
-					addSpawn(GEM_DRAGON_ANTHARAS, 171562, 190791, -11536, 0, false, 0, false, instance.getId());
+					addSpawn(GEM_DRAGON_ANTHARAS, 171562, 190791, -11536, 0, false, 0, false, instanceId);
 				}
 			}
 		}
@@ -113,52 +128,15 @@ public final class AntharasNest extends InstanceScript
 		{
 			final Instance instance = player.getInstanceWorld();
 			final Npc stig = instance.getNpc(STIG_MACH_FRIEND);
+			final int instanceId = instance.getId();
 			if (stig != null)
 			{
 				instance.setStatus(2);
-				instance.getAliveNpcs(HATCHLING, GEM_DRAGON_ANTHARAS).forEach(dragon -> addSpawn(HATCHLING_BOMBER, dragon.getX(), dragon.getY(), dragon.getZ(), 0, false, 0, false, instance.getId()));
-				instance.getAliveNpcs(HATCHLING, GEM_DRAGON_ANTHARAS).forEach(dragon -> addSpawn(CYCLONE, dragon.getX(), dragon.getY(), dragon.getZ(), 0, false, 0, false, instance.getId()));
+				instance.getAliveNpcs(HATCHLING, GEM_DRAGON_ANTHARAS).forEach(dragon -> addSpawn(HATCHLING_BOMBER, dragon.getX(), dragon.getY(), dragon.getZ(), 0, false, 0, false, instanceId));
+				instance.getAliveNpcs(HATCHLING, GEM_DRAGON_ANTHARAS).forEach(dragon -> addSpawn(CYCLONE, dragon.getX(), dragon.getY(), dragon.getZ(), 0, false, 0, false, instanceId));
 				instance.getAliveNpcs(HATCHLING, GEM_DRAGON_ANTHARAS).forEach(dragon -> dragon.deleteMe());
 				stig.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_TAKE_US_LIGHTLY);
-				getTimers().addTimer("ANTHARAS_INIT_TASK_1", 3000L, it1 ->
-				{
-					stig.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHAT_IN_THE_WORLD_ARE_YOU_DOING);
-					instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.doCast(PowerBomberSkill.getSkill()));
-					instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.decayMe());
-					instance.getAliveNpcs(BALTHUS_KNIGHT).forEach(knight -> knight.decayMe());
-					getTimers().addTimer("ANTHARAS_INIT_TASK_2", 1000L, it2 ->
-					{
-						instance.getAliveNpcs(CYCLONE).forEach(cyclone -> cyclone.deleteMe());
-						getTimers().addTimer("ANTHARAS_INIT_TASK_3", 7000L, it3 ->
-						{
-							for (Npc antharas : instance.spawnGroup("balthus_anta_2523_01m1"))
-							{
-								antharas.setRandomWalking(false);
-								antharas.asAttackable().setCanReturnToSpawnPoint(false);
-								getTimers().addTimer("ANTHARAS_MOVE_TASK", 4000L, mt1 ->
-								{
-									final Location loc = instance.getTemplateParameters().getLocation("middlePointRoom");
-									antharas.setRunning();
-									addMoveToDesire(antharas, loc, 23);
-								});
-							}
-							
-							showOnScreenMsg(instance, NpcStringId.ANTHARAS_HAS_APPEARED, ExShowScreenMessage.TOP_CENTER, 10000, false);
-							getTimers().addTimer("ANTHARAS_INIT_TASK_4", 4000L, it4 ->
-							{
-								getTimers().addTimer("ANTHARAS_INIT_TASK_5", 7000L, it5 ->
-								{
-									instance.setStatus(3);
-									instance.spawnGroup("balthus_anta_2523_02m3");
-									getTimers().addTimer("ANTHARAS_INIT_TASK_6", 1000L, it6 ->
-									{
-										stig.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.AT_LAST_ANTHARAS_IS_HERE);
-									});
-								});
-							});
-						});
-					});
-				});
+				startScriptTimer("ANTHARAS_INIT_TASK_1", 3000L, stig);
 			}
 		}
 		
@@ -166,12 +144,88 @@ public final class AntharasNest extends InstanceScript
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ANTHARAS_INIT_TASK_1":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHAT_IN_THE_WORLD_ARE_YOU_DOING);
+				instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.doCast(PowerBomberSkill.getSkill()));
+				instance.getAliveNpcs(HATCHLING_BOMBER).forEach(bomber -> bomber.decayMe());
+				instance.getAliveNpcs(BALTHUS_KNIGHT).forEach(knight -> knight.decayMe());
+				startScriptTimer("ANTHARAS_INIT_TASK_2", 1000L, npc);
+				break;
+			}
+			case "ANTHARAS_INIT_TASK_2":
+			{
+				npc.getInstanceWorld().getAliveNpcs(CYCLONE).forEach(cyclone -> cyclone.deleteMe());
+				startScriptTimer("ANTHARAS_INIT_TASK_3", 7000L, npc);
+				break;
+			}
+			case "ANTHARAS_INIT_TASK_3":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				for (Npc antharas : instance.spawnGroup("balthus_anta_2523_01m1"))
+				{
+					antharas.setRandomWalking(false);
+					antharas.asAttackable().setCanReturnToSpawnPoint(false);
+					startScriptTimer("ANTHARAS_MOVE_TASK", 4000L, antharas);
+				}
+				
+				showOnScreenMsg(instance, NpcStringId.ANTHARAS_HAS_APPEARED, ExShowScreenMessage.TOP_CENTER, 10000, false);
+				startScriptTimer("ANTHARAS_INIT_TASK_4", 4000L, npc);
+				break;
+			}
+			case "ANTHARAS_MOVE_TASK":
+			{
+				final Location loc = npc.getInstanceWorld().getTemplateParameters().getLocation("middlePointRoom");
+				npc.setRunning();
+				addMoveToDesire(npc, loc, 23);
+				break;
+			}
+			case "ANTHARAS_INIT_TASK_4":
+			{
+				startScriptTimer("ANTHARAS_INIT_TASK_5", 7000L, npc);
+				break;
+			}
+			case "ANTHARAS_INIT_TASK_5":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				instance.setStatus(3);
+				instance.spawnGroup("balthus_anta_2523_02m3");
+				startScriptTimer("ANTHARAS_INIT_TASK_6", 1000L, npc);
+				break;
+			}
+			case "ANTHARAS_INIT_TASK_6":
+			{
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.AT_LAST_ANTHARAS_IS_HERE);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It displays a specific screen message to the player.<br>
+	 * It then calls the superclass implementation of {@code onEnter}.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the first time the player has entered.
+	 */
+	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
 		showOnScreenMsg(player, NpcStringId.GO_UP_THE_STAIRS_TO_THE_2ND_FLOOR_AND_NTALK_TO_BALTHUS_KNIGHT_CAPTAIN_STIG_MACH, ExShowScreenMessage.TOP_CENTER, 10000, false);
 		super.onEnter(player, instance, firstEnter);
 	}
 	
+	/**
+	 * This is the entry point for the {@code AntharasNest} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new AntharasNest();

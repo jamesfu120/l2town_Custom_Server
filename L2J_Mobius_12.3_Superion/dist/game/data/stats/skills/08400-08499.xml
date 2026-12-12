@@ -18,9 +18,9 @@
 				<!-- Resistance to earth attributes +5 -->
 				<!-- Increases Accuracy by 4 -->
 				<!-- Increases Speed by 7 -->
-				<BLEED>50</BLEED>
-				<SLEEP>50</SLEEP>
-				<HOLD>50</HOLD>
+				<INFECTION>50</INFECTION>
+				<STUPOR>50</STUPOR>
+				<OBSTRUCTION>50</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -83,7 +83,7 @@
 				<!-- Resistance to earth attributes +5 -->
 				<!-- Increases Critical Damage by 182 -->
 				<!-- Increases Max MP by 360 -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -145,7 +145,7 @@
 				<!-- Resistance to earth attributes +5 -->
 				<!-- Increases Speed by 7 -->
 				<!-- Increases Max MP by 92 -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -202,9 +202,9 @@
 				<!-- Resistance to water attributes +5 -->
 				<!-- Resistance to wind attributes +5 -->
 				<!-- Resistance to earth attributes +5 -->
-				<BLEED>50</BLEED>
-				<SLEEP>50</SLEEP>
-				<HOLD>50</HOLD>
+				<INFECTION>50</INFECTION>
+				<STUPOR>50</STUPOR>
+				<OBSTRUCTION>50</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="VampiricAttack">
@@ -261,7 +261,7 @@
 				<!-- Resistance to water attributes +5 -->
 				<!-- Resistance to wind attributes +5 -->
 				<!-- Resistance to earth attributes +5 -->
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -316,7 +316,7 @@
 				<!-- Increases Speed by 7 -->
 				<!-- Increases Max MP by 97 -->
 				<!-- Decreases MP consumption for magic skills by 3% -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -379,7 +379,7 @@
 				<skillLevel>1</skillLevel>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -451,7 +451,7 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<HOLD>50</HOLD>
+				<OBSTRUCTION>50</OBSTRUCTION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -522,7 +522,7 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -593,9 +593,9 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<HOLD>50</HOLD>
-				<BLEED>50</BLEED>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<INFECTION>50</INFECTION>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -682,7 +682,7 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -768,7 +768,7 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -849,9 +849,9 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<HOLD>50</HOLD>
-				<BLEED>50</BLEED>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<INFECTION>50</INFECTION>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="VampiricAttack">
@@ -932,7 +932,7 @@
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
 				<!-- During PvP, damage received decreased -->
-				<PARALYZE>50</PARALYZE>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="PhysicalAttack">
@@ -998,7 +998,7 @@
 				<skillLevel>1</skillLevel>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>50</SHOCK>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="EnableCloak" />
 			<effect name="MagicalAttack">
@@ -1121,7 +1121,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>1.25</amount>
@@ -1145,7 +1145,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>4.26</amount>
@@ -1181,7 +1181,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>2.08</amount>
@@ -1205,7 +1205,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.83</amount>
@@ -1229,7 +1229,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.83</amount>
@@ -1266,7 +1266,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>1.25</amount>
@@ -1290,7 +1290,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>4.26</amount>
@@ -1314,7 +1314,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>2.08</amount>
@@ -1338,7 +1338,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.83</amount>
@@ -1362,7 +1362,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.83</amount>
@@ -1386,7 +1386,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.62</amount>
@@ -1408,7 +1408,7 @@
 			<effect name="DefenceTrait">
 				<!-- M. Atk. +8.11% -->
 				<!-- Cast. Spd. +15% -->
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>8.11</amount>
@@ -1444,7 +1444,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>1.03</amount>
@@ -1464,7 +1464,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.41</amount>
@@ -1484,7 +1484,7 @@
 		<magicLevel>82</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.41</amount>
@@ -1517,8 +1517,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>10.5</SLEEP>
-				<HOLD>10.5</HOLD>
+				<STUPOR>10.5</STUPOR>
+				<OBSTRUCTION>10.5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.62</amount>
@@ -1542,8 +1542,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>28</SLEEP>
-				<HOLD>28</HOLD>
+				<STUPOR>28</STUPOR>
+				<OBSTRUCTION>28</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>5.57</amount>
@@ -1567,8 +1567,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>18</SLEEP>
-				<HOLD>18</HOLD>
+				<STUPOR>18</STUPOR>
+				<OBSTRUCTION>18</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>1.03</amount>
@@ -1592,8 +1592,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<HOLD>7</HOLD>
+				<STUPOR>7</STUPOR>
+				<OBSTRUCTION>7</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.41</amount>
@@ -1617,8 +1617,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<HOLD>7</HOLD>
+				<STUPOR>7</STUPOR>
+				<OBSTRUCTION>7</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.41</amount>
@@ -1780,7 +1780,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7.5</SHOCK>
+				<CONFUSION>7.5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.41</amount>
@@ -1804,7 +1804,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>20</SHOCK>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>8.47</amount>
@@ -1832,7 +1832,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>12.5</SHOCK>
+				<CONFUSION>12.5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.67999999999999</amount>
@@ -1856,7 +1856,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.27</amount>
@@ -1880,7 +1880,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.27</amount>
@@ -1917,7 +1917,7 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7.62</BLEED>
+				<INFECTION>7.62</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1929,7 +1929,7 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>6</POISON>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1954,8 +1954,8 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>5</SLEEP>
-				<HOLD>5</HOLD>
+				<STUPOR>5</STUPOR>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1980,7 +1980,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>4.76</SHOCK>
+				<CONFUSION>4.76</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2004,11 +2004,9 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>20</BLEED>
-				<SHOCK>15</SHOCK>
-				<DERANGEMENT>10</DERANGEMENT>
-				<PARALYZE>15</PARALYZE>
-				<SLEEP>15</SLEEP>
+				<INFECTION>20</INFECTION>
+				<CONFUSION>15</CONFUSION>
+				<STUPOR>15</STUPOR>
 			</effect>
 			<effect name="DamageShield">
 				<amount>4</amount>
@@ -2045,11 +2043,9 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>25</BLEED>
-				<SHOCK>20</SHOCK>
-				<DERANGEMENT>10</DERANGEMENT>
-				<PARALYZE>20</PARALYZE>
-				<SLEEP>20</SLEEP>
+				<INFECTION>25</INFECTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="DamageShield">
 				<amount>4</amount>
@@ -2394,8 +2390,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>10.5</SLEEP>
-				<HOLD>10.5</HOLD>
+				<STUPOR>10.5</STUPOR>
+				<OBSTRUCTION>10.5</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.62</amount>
@@ -2419,8 +2415,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>18</SLEEP>
-				<HOLD>18</HOLD>
+				<STUPOR>18</STUPOR>
+				<OBSTRUCTION>18</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>1.03</amount>
@@ -2444,8 +2440,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<HOLD>7</HOLD>
+				<STUPOR>7</STUPOR>
+				<OBSTRUCTION>7</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.41</amount>
@@ -2469,8 +2465,8 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<HOLD>7</HOLD>
+				<STUPOR>7</STUPOR>
+				<OBSTRUCTION>7</OBSTRUCTION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>0.41</amount>
@@ -2594,7 +2590,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7.5</SHOCK>
+				<CONFUSION>7.5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.41</amount>
@@ -2618,7 +2614,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>12.5</SHOCK>
+				<CONFUSION>12.5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.67999999999999</amount>
@@ -2642,7 +2638,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.27</amount>
@@ -2666,7 +2662,7 @@
 		<magicLevel>85</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>0.27</amount>

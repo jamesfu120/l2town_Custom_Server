@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExCursedWeaponLocation;
 import org.l2jmobius.gameserver.network.serverpackets.ExCursedWeaponLocation.CursedWeaponInfo;
 
 /**
- * Format: (ch)
+ * This packet is sent by the client to request the current location of a {@code CursedWeapon}.<br>
+ * It allows the client to synchronize the position of cursed items in the game world.
  * @author -Wooden-, Notorion
  */
 public class RequestCursedWeaponLocation extends ClientPacket
@@ -73,19 +74,20 @@ public class RequestCursedWeaponLocation extends ClientPacket
 			player.sendPacket(new ExCursedWeaponLocation(list));
 		}
 		
-		// Send ID
-		// Check Zariche Box
-		if (!CursedWeaponsManager.getInstance().getZaricheBoxLocs().isEmpty())
+		// Send the ID check to the Zariche box.
+		final List<Location> zaricheBoxLocs = CursedWeaponsManager.getInstance().getZaricheBoxLocs();
+		if (!zaricheBoxLocs.isEmpty())
 		{
 			// Use ID 24370 (Chest)
-			player.sendPacket(new ExActivatedCursedTreasureBoxLocation(24370, CursedWeaponsManager.getInstance().getZaricheBoxLocs()));
+			player.sendPacket(new ExActivatedCursedTreasureBoxLocation(24370, zaricheBoxLocs));
 		}
 		
 		// Check Akamanah Box
-		if (!CursedWeaponsManager.getInstance().getAkamanahBoxLocs().isEmpty())
+		final List<Location> akamanahBoxLocs = CursedWeaponsManager.getInstance().getAkamanahBoxLocs();
+		if (!akamanahBoxLocs.isEmpty())
 		{
 			// Use ID 24371 (Chest)
-			player.sendPacket(new ExActivatedCursedTreasureBoxLocation(24371, CursedWeaponsManager.getInstance().getAkamanahBoxLocs()));
+			player.sendPacket(new ExActivatedCursedTreasureBoxLocation(24371, akamanahBoxLocs));
 		}
 	}
 }

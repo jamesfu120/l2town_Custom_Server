@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the experience rate modification effect for the {@code MagicLamp} skill.<br>
+ * It applies a percentage change to the player's experience gain based on active effects.
  * @author Mobius
  */
 public class MagicLampExpRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code MagicLampExpRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MagicLampExpRate(StatSet params)
 	{
 		super(params, Stat.MAGIC_LAMP_EXP_RATE);

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantTwoFail;
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantTwoOK;
 
 /**
+ * Handles the client request to push a second item into an enchantment process.<br>
+ * This packet is used when a player attempts to combine two items for a new enchantment.
  * @author Mobius
  */
 public class RequestNewEnchantPushTwo extends ClientPacket

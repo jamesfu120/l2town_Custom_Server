@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Assassin (411)
+ */
 public class Q00411_PathOfTheAssassin extends Quest
 {
 	// NPCs
@@ -89,15 +92,25 @@ public class Q00411_PathOfTheAssassin extends Quest
 			}
 			case "30419-05.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, SHILEN_CALL))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, SHILEN_CALL, 1);
+				takeItems(player, SHILEN_CALL, -1);
 				giveItems(player, ARKENIA_LETTER, 1);
 				break;
 			}
 			case "30382-03.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, ARKENIA_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, ARKENIA_LETTER, 1);
+				takeItems(player, ARKENIA_LETTER, -1);
 				giveItems(player, LEIKAN_NOTE, 1);
 				break;
 			}
@@ -149,7 +162,7 @@ public class Q00411_PathOfTheAssassin extends Quest
 						else if (cond == 7)
 						{
 							htmltext = "30416-06.htm";
-							takeItems(player, ARKENIA_RECOMMENDATION, 1);
+							takeItems(player, ARKENIA_RECOMMENDATION, -1);
 							giveItems(player, IRON_HEART, 1);
 							addExpAndSp(player, 3200, 3930);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

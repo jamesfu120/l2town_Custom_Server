@@ -351,7 +351,7 @@
 		<!-- When enchanted, increases Attribute Attack, Attribute Resistance, Max HP/ MP/ CP, P./ M. Def., P./ M. Atk., P./ M. Skill Power, Critical Damage for basic attacks and P./ M. skills. <Enchanting>. Use Scroll: Enchant Mask. Can be augmented. -->
 		<set name="icon" val="icon.serenia_mask" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair2" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="enchant_enabled" val="true" />

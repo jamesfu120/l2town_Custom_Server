@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Damage Over Time Percent effect implementation.
+ * This class implements a damage over time effect based on a percentage.<br>
+ * It calculates periodic damage as a portion of the target's stats.
  * @author Adry_85
  */
 public class DamOverTimePercent extends AbstractEffect
@@ -33,6 +34,12 @@ public class DamOverTimePercent extends AbstractEffect
 	private final boolean _canKill;
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code DamOverTimePercent} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the damage power, tick count, and whether the effect can kill the target.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public DamOverTimePercent(StatSet params)
 	{
 		_canKill = params.getBoolean("canKill", false);
@@ -45,12 +52,28 @@ public class DamOverTimePercent extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DMG_OVER_TIME_PERCENT;
 	}
 	
+	/**
+	 * This method handles the periodic damage logic for a Damage Over Time effect.<br>
+	 * It calculates damage based on the current health of the {@code effected} creature.<br>
+	 * It ensures that non-lethal skills do not kill the target by capping the damage.<br>
+	 * The method returns whether the skill is currently active as a toggle.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the damage.
+	 * @param skill The {@code Skill} object used to cast the effect.
+	 * @param item The {@code Item} associated with the action, if any.
+	 * @return {@code true} if the skill is a toggle and remains active, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

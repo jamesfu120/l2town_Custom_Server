@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Audience With The Land Dragon (337)
+ */
 public class Q00337_AudienceWithTheLandDragon extends Quest
 {
 	// NPCs
@@ -82,9 +85,9 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 	private static boolean _jewel1 = false;
 	private static boolean _jewel2 = false;
 	private static boolean _jewel3 = false;
-	// @formatter:off
 	private static final int[][] DROPS_ON_KILL =
 	{
+		// @formatter:off
 		// 0..npcId, 1..cond, 2..cond2, 3..chance, 4..itemId
 		{SACRIFICE_OF_THE_SACRIFICED, 1, 1, REMAINS_OF_SACRIFIED},
 		{HARIT_LIZARDMAN_ZEALOT, 1, 2, TOTEM_OF_LAND_DRAGON},
@@ -101,8 +104,8 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 		{ABYSSAL_JEWEL_1, 2, 5, FIRST_FRAGMENT_OF_ABYSS_JEWEL, 20, JEWEL_GUARDIAN_MARA},
 		{ABYSSAL_JEWEL_2, 2, 6, SECOND_FRAGMENT_OF_ABYSS_JEWEL, 20, JEWEL_GUARDIAN_MUSFEL},
 		{ABYSSAL_JEWEL_3, 4, 7, THIRD_FRAGMENT_OF_ABYSS_JEWEL, 3, JEWEL_GUARDIAN_PYTON},
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	public Q00337_AudienceWithTheLandDragon()
 	{
@@ -131,6 +134,11 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 		{
 			case "30753-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 50))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("drop1", "1");
 				st.set("drop2", "1");
@@ -160,7 +168,7 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 				if (hasQuestItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL))
 				{
 					takeItems(player, THIRD_FRAGMENT_OF_ABYSS_JEWEL, 1);
-					takeItems(player, HERALD_OF_SLAYER, 1);
+					takeItems(player, HERALD_OF_SLAYER, -1);
 					giveItems(player, PORTAL_STONE, 1);
 					st.exitQuest(true, true);
 				}
@@ -209,7 +217,7 @@ public class Q00337_AudienceWithTheLandDragon extends Quest
 							{
 								htmltext = "30753-11.htm";
 								st.setCond(3, true);
-								takeItems(player, FEATHER_OF_GABRIELLE, 1);
+								takeItems(player, FEATHER_OF_GABRIELLE, -1);
 								takeItems(player, MARK_OF_WATCHMAN, 1);
 								giveItems(player, HERALD_OF_SLAYER, 1);
 							}

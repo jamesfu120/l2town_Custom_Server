@@ -89,32 +89,6 @@ public class Q00065_CertifiedSoulBreaker extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN_5".equals(event))
-		{
-			if (npc != null)
-			{
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		else if ("DESPAWN_70".equals(event))
-		{
-			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-			{
-				npc0.getVariables().set("SPAWNED", false);
-				if (c0 != null)
-				{
-					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.S1_I_WILL_BE_BACK_SOON_STAY_THERE_AND_DON_T_YOU_DARE_WANDER_OFF).addStringParameter(c0.getAppearance().getVisibleName()));
-				}
-			}
-			
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -297,6 +271,33 @@ public class Q00065_CertifiedSoulBreaker extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN_5".equals(event))
+		{
+			if (npc != null)
+			{
+				npc.deleteMe();
+			}
+		}
+		else if ("DESPAWN_70".equals(event))
+		{
+			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
+			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			{
+				npc0.getVariables().set("SPAWNED", false);
+				if (c0 != null)
+				{
+					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.S1_I_WILL_BE_BACK_SOON_STAY_THERE_AND_DON_T_YOU_DARE_WANDER_OFF).addStringParameter(c0.getAppearance().getVisibleName()));
+				}
+			}
+			
+			npc.deleteMe();
+		}
 	}
 	
 	@Override
@@ -734,7 +735,7 @@ public class Q00065_CertifiedSoulBreaker extends Quest
 	{
 		if (npc.getId() == SUSPICIOUS_MAN)
 		{
-			startQuestTimer("DESPAWN_5", 5000, npc, null);
+			startScriptTimer("DESPAWN_5", 5000, npc);
 			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.DRATS_HOW_COULD_I_BE_SO_WRONG));
 			npc.setRunning();
 			npc.getAI().setIntentionMoveTo(MOVE_TO);
@@ -742,7 +743,7 @@ public class Q00065_CertifiedSoulBreaker extends Quest
 		else if (npc.getId() == GUARDIAN_ANGEL)
 		{
 			final Player c0 = npc.getVariables().getObject("player0", Player.class);
-			startQuestTimer("DESPAWN_70", 70000, npc, null);
+			startScriptTimer("DESPAWN_70", 70000, npc);
 			if (c0 != null)
 			{
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.S1_STEP_BACK_FROM_THE_CONFOUNDED_BOX_I_WILL_TAKE_IT_MYSELF).addStringParameter(c0.getAppearance().getVisibleName()));

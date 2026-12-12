@@ -35,19 +35,30 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the parsing of XML data for items craftable in the Limit Shop.<br>
+ * It maps configuration values to {@code LimitShopProductHolder} objects for use in the game server.
  * @author Mobius, Norvox
  */
 public class LimitShopCraftData implements IXmlReader
 {
-	private static final Logger LOGGER = Logger.getLogger(LimitShopData.class.getName());
+	private static final Logger LOGGER = Logger.getLogger(LimitShopCraftData.class.getName());
 	
 	private final List<LimitShopProductHolder> _products = new ArrayList<>();
 	
+	/**
+	 * Initializes a new instance of the {@code LimitShopCraftData} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected LimitShopCraftData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the craft data from the XML file.<br>
+	 * It clears existing products and parses {@code data/LimitShopCraft.xml}.<br>
+	 * Logs a message indicating how many items were loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -64,6 +75,13 @@ public class LimitShopCraftData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load craft data from a file.<br>
+	 * It iterates through the XML nodes to populate product information.<br>
+	 * This method handles ingredient requirements and production results.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -351,6 +369,12 @@ public class LimitShopCraftData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves a specific product from the list based on its unique identifier.<br>
+	 * This method searches through all loaded products to find a match.
+	 * @param id The unique integer ID of the product to find.
+	 * @return The matching {@code LimitShopProductHolder} object, or {@code null} if no match is found.
+	 */
 	public LimitShopProductHolder getProduct(int id)
 	{
 		for (LimitShopProductHolder product : _products)
@@ -364,11 +388,21 @@ public class LimitShopCraftData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Retrieves the list of all products from the limit shop.<br>
+	 * This method returns the internal collection of {@code LimitShopProductHolder} objects.
+	 * @return a {@code List} containing all {@code LimitShopProductHolder} instances.
+	 */
 	public List<LimitShopProductHolder> getProducts()
 	{
 		return _products;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code LimitShopCraftData}.<br>
+	 * This method provides a global access point to the shared data.
+	 * @return The single instance of {@code LimitShopCraftData}.
+	 */
 	public static LimitShopCraftData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

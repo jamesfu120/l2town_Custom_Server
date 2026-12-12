@@ -20,17 +20,25 @@ import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.PremiumItemList;
 import org.l2jmobius.gameserver.entity.item.holders.PremiumItem;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to retrieve a list of premium items.<br>
+ * It allows the game client to display available premium content to the player.
  * @author Gnacik
  */
 public class ExGetPremiumItemList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * This constructor initializes the packet for a specific player.<br>
+	 * It retrieves the premium item list from the {@code Player} object.
+	 * @param player The {@code Player} who is requesting their premium items.
+	 */
 	public ExGetPremiumItemList(Player player)
 	{
 		_player = player;
@@ -40,8 +48,9 @@ public class ExGetPremiumItemList extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_GET_PREMIUM_ITEM_LIST.writeId(this, buffer);
-		buffer.writeInt(_player.getPremiumItemList().size());
-		for (Entry<Integer, PremiumItem> entry : _player.getPremiumItemList().entrySet())
+		final PremiumItemList premiumItemList = _player.getPremiumItemList();
+		buffer.writeInt(premiumItemList.getItems().size());
+		for (Entry<Integer, PremiumItem> entry : premiumItemList.getItems().entrySet())
 		{
 			final PremiumItem item = entry.getValue();
 			buffer.writeInt(entry.getKey());

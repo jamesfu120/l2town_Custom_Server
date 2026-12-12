@@ -181,6 +181,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39904" level="1" /> <!-- 21st Anniversary Chestnut Cookie -->
+		</skills>
 	</item>
 	<item id="83412" name="Chestnut Scroll" additionalName="Event" type="EtcItem">
 		<!-- Lets you collect Chestnuts from the Miraculous Chestnut Tree in Giran's garden. If you are lucky, you will be able to get Golden Chestnut. Note!. Duration: 30 sec. Can only be used on the Miraculous Chestnut Tree in Giran's garden. Chestnuts, Rotten Chestnuts, and Golden Chestnuts obtained with Chestnut Scroll can be exchanged for various rewards through the special sections of the event craft. <Acquisition>. 1. Completing daily event clan missions. 2. Killing a boss in the daily solo/ party instance zone. -->
@@ -192,6 +195,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39903" level="1" /> <!-- Chestnut Scroll -->
+		</skills>
 	</item>
 	<item id="83413" name="Raw Chestnut" additionalName="Event" type="EtcItem">
 		<!-- A chestnut from the Miraculous Chestnut Tree. It is very prickly, so be careful while handling it!. Double-click to obtain Chestnut. -->
@@ -939,7 +945,6 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="handler" val="RelicSummonCoupon" />
 	</item>
 	<item id="83456" name="Supply Coupon" type="EtcItem">
 		<!-- Can be exchanged for the following items (at choice). <Items for exchange>. Freya's Ice Rose. Glowing Dragon's Attribute Potion. Honey Dark Beer. Nevit's Shining Gold Hourglass. Freya's Scroll of Storm. Wondrous Cocktail. Freya's Royal Ice Rose. Glowing Royal Dragon's Attribute Potion. Royal Honey Dark Beer. Nevit's Shining Royal Gold Hourglass -->
@@ -960,6 +965,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39906" level="1" /> <!-- Tower of Insolence's Time Stone -->
+		</skills>
 	</item>
 	<item id="83458" name="Challenge Pack: Enhanced Rune Stone" additionalName="Event" type="EtcItem">
 		<!-- When used, there is a low chance to obtain Enhanced Rune Stone. Success rate:. Enhanced Rune Stone (1 pc.) - 1%. Aether (500 pcs.) - 99% -->
@@ -1363,6 +1371,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="time" val="14400" />
+		<skills>
+			<skill id="18717" level="20" /> <!-- Superior Ruby Lv. 10 -->
+		</skills>
 	</item>
 	<item id="83487" name="Superior Sapphire Lv. 10" additionalName="10-day" type="Armor">
 		<!-- Spiritshot/ Blessed Spiritshot damage +23%, M. Atk. +30%. Effects of two identical jewels do not stack -->
@@ -1377,6 +1388,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="time" val="14400" />
+		<skills>
+			<skill id="18719" level="20" /> <!-- Superior Sapphire Lv. 10 -->
+		</skills>
 	</item>
 	<item id="83488" name="Superior Red Cat's Eye Lv. 10" additionalName="10-day" type="Armor">
 		<!-- Critical Damage for basic attacks +25%, P. Skill Critical Damage +25%, Power of basic attacks and P. skills +10%. Effects of two identical jewels do not stack -->
@@ -1391,6 +1405,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="time" val="14400" />
+		<skills>
+			<skill id="18713" level="20" /> <!-- Superior Red Cat's Eye Lv. 10 -->
+		</skills>
 	</item>
 	<item id="83489" name="Superior Blue Cat's Eye Lv. 10" additionalName="10-day" type="Armor">
 		<!-- M. Skill Critical Damage +25%, M. Skill Power +10%. Effects of two identical jewels do not stack -->
@@ -1405,6 +1422,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="time" val="14400" />
+		<skills>
+			<skill id="18714" level="20" /> <!-- Superior Blue Cat's Eye Lv. 10 -->
+		</skills>
 	</item>
 	<item id="83490" name="Christmas Snowball" additionalName="Event" type="EtcItem">
 		<!-- Happy New Year!. <How to use>. Throw this Snowball at Santa Claus to get New Year gifts. -->
@@ -1417,6 +1437,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39907" level="1" /> <!-- Christmas Snowball -->
+		</skills>
 	</item>
 	<item id="83491" name="Blue Snake's Rune" additionalName="Event" type="EtcItem">
 		<!-- A rune filled with the energy of Blue Snake, the symbol of 2025. Acquired XP/ SP +20%. With a certain chance, summons Blue Snake with a reward on killing a common monster. <Blue Snake's rewards>. Mutant Stakato Crog's Unidentified Fang. Unidentified Stakato Tooth. Stakato Queen's Unidentified Heart. Selenite. Tales of Aden. Blue Snake's Scroll -->
@@ -1427,6 +1450,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="39908" level="1" /> <!-- Blue Snake's Rune -->
+		</skills>
 	</item>
 	<item id="83492" name="Blue Snake's Coin" additionalName="Event" type="EtcItem">
 		<!-- A coin filled with the energy of Blue Snake, the symbol of 2025. <How to use>. Can be exchanged for various items through Blue Snake or used as a material for the event craft. -->
@@ -1552,6 +1578,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="1" /> <!-- Faded Legendary Orc Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="83498" name="Faded Legendary Orc Rune" additionalName="Lv. 2" type="EtcItem">
 		<!-- A special rune revered by all of the Orc tribes. A legendary rune can be enhanced with Scarlet Crystals that started to appear after the whole Aden has been shrouded in the Scarlet Aura. Many think that it has something to do with the returning of Akkan. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +6. Weapon M. Atk. +6. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -1563,6 +1592,9 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="2" /> <!-- Faded Legendary Orc Rune - Lv. 2 -->
+		</skills>
 	</item>
 	<item id="83499" name="Faded Legendary Orc Rune" additionalName="Lv. 3" type="EtcItem">
 		<!-- A special rune revered by all of the Orc tribes. A legendary rune can be enhanced with Scarlet Crystals that started to appear after the whole Aden has been shrouded in the Scarlet Aura. Many think that it has something to do with the returning of Akkan. <font color=ff6666><When in inventory></font>. Weapon P. Atk. +9. Weapon M. Atk. +9. <font color=EEAA22><Enhancement></font>. Compound with Scarlet Crystals. -->
@@ -1574,5 +1606,8 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="39910" level="3" /> <!-- Faded Legendary Orc Rune - Lv. 3 -->
+		</skills>
 	</item>
 </list>

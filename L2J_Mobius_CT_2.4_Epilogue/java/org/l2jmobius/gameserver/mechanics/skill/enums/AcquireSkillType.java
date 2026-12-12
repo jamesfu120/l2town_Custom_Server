@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
- * Learning skill types.
+ * Defines the different methods used to acquire skills.<br>
+ * This enum categorizes how a character can learn new abilities within the game.
  * @author Zoey76
  */
 public enum AcquireSkillType
@@ -31,6 +32,12 @@ public enum AcquireSkillType
 	SUBCLASS,
 	COLLECT;
 	
+	/**
+	 * Retrieves an {@code AcquireSkillType} using its index.<br>
+	 * This method returns the value located at the specified position in the enum array.
+	 * @param id The index of the skill type to retrieve.
+	 * @return The {@code AcquireSkillType} corresponding to the provided {@code id}.
+	 */
 	public static AcquireSkillType getAcquireSkillType(int id)
 	{
 		return values()[id];

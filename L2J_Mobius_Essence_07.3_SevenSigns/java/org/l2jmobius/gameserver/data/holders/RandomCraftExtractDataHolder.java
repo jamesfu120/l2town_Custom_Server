@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class serves as a data holder for {@code RandomCraftExtract} information.<br>
+ * It stores the necessary properties required to process random crafting extractions.
  * @author Mobius
  */
 public class RandomCraftExtractDataHolder
@@ -28,17 +30,33 @@ public class RandomCraftExtractDataHolder
 	private final long _points;
 	private final long _fee;
 	
+	/**
+	 * Creates a new instance of {@code RandomCraftExtractDataHolder}.<br>
+	 * This constructor initializes the required data fields.
+	 * @param points The amount of points to assign.
+	 * @param fee The cost fee to assign.
+	 */
 	public RandomCraftExtractDataHolder(long points, long fee)
 	{
 		_points = points;
 		_fee = fee;
 	}
 	
+	/**
+	 * Retrieves the total points for this extraction.<br>
+	 * This value is stored in the {@code RandomCraftExtractDataHolder} object.
+	 * @return The number of points as a {@code long}.
+	 */
 	public long getPoints()
 	{
 		return _points;
 	}
 	
+	/**
+	 * Retrieves the extraction fee.<br>
+	 * This value is stored in the {@code RandomCraftExtractDataHolder}.
+	 * @return The fee as a {@code long}.
+	 */
 	public long getFee()
 	{
 		return _fee;

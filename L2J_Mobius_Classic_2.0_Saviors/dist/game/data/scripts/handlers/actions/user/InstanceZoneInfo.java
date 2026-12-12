@@ -22,11 +22,20 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ExInzoneWaiting;
 
 /**
- * Instance Zone Info player action handler.
+ * This class handles the user action for retrieving information about an instance zone.<br>
+ * It processes requests to display details regarding specific instance areas.
  * @author St3eT
  */
 public class InstanceZoneInfo implements IActionUserHandler
 {
+	/**
+	 * Handles the action when a {@code Player} interacts with an instance zone.<br>
+	 * This method sends a waiting packet to the player.
+	 * @param player The {@code Player} who performed the action.
+	 * @param data The {@code ActionDataHolder} containing information about the action.
+	 * @param ctrlPressed True if the {@code Ctrl} key was held down, false otherwise.
+	 * @param shiftPressed True if the {@code Shift} key was held down, false otherwise.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

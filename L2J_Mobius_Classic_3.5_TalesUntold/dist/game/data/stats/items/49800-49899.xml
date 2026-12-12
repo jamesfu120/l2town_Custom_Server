@@ -11,6 +11,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49783" min="200" max="200" chance="100" /> <!-- Oriana's Coin -->
 		</capsuled_items>
@@ -67,6 +68,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49805" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -78,6 +80,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49806" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -89,6 +92,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49807" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -100,6 +104,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49808" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -111,6 +116,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49809" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -122,6 +128,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49810" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -133,6 +140,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49811" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -144,6 +152,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49812" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -155,6 +164,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49813" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -166,6 +176,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49814" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -177,6 +188,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49815" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -188,6 +200,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49816" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -199,6 +212,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49817" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -210,6 +224,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49818" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -221,6 +236,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49819" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -232,6 +248,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49820" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -243,6 +260,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49821" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -254,6 +272,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49822" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -265,6 +284,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49823" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -276,6 +296,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49824" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -287,6 +308,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49825" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -298,6 +320,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49826" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -309,6 +332,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49827" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -320,6 +344,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49828" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -331,6 +356,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49829" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -342,6 +368,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49830" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -353,6 +380,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49831" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -364,6 +392,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49832" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -375,6 +404,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49833" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -386,6 +416,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49834" name="Ice Crystal Fragment" type="EtcItem">
 		<!-- A crystal which emits freezing energy. -->
@@ -397,6 +428,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49835" name="Food Sack" type="EtcItem">
 		<!-- Food for the poor. It is well-packed, so that all the contents remain inside. -->
@@ -408,6 +440,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49836" name="Food Sack" type="EtcItem">
 		<!-- Food for the poor. It is well-packed, so that all the contents remain inside. -->
@@ -419,6 +452,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49837" name="Food Sack" type="EtcItem">
 		<!-- Food for the poor. It is well-packed, so that all the contents remain inside. -->
@@ -430,6 +464,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49838" name="Food Sack" type="EtcItem">
 		<!-- Food for the poor. It is well-packed, so that all the contents remain inside. -->
@@ -441,6 +476,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49839" name="Rifken's Dish" type="EtcItem">
 		<!-- A dish cooked by Rifken. -->
@@ -452,6 +488,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49840" name="Rifken's Recipe Book" type="EtcItem">
 		<!-- A book containing secret recipes of Rifken. -->
@@ -463,6 +500,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49841" name="Bitter Cold Vodka" type="EtcItem">
 		<!-- A legendary beverage produced by combining fire and ice. Cold in the mouth, it gives a burning sensation in your stomach. -->
@@ -474,6 +512,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49842" name="Bitter Cold Vodka" type="EtcItem">
 		<!-- A legendary beverage produced by combining fire and ice. Cold in the mouth, it gives a burning sensation in your stomach. -->
@@ -485,6 +524,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49843" name="Bitter Cold Vodka" type="EtcItem">
 		<!-- A legendary beverage produced by combining fire and ice. Cold in the mouth, it gives a burning sensation in your stomach. -->
@@ -496,6 +536,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49844" name="Sayha's Blessing Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -507,6 +548,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39186" level="1" /> <!-- Sayha's Blessing Chest -->
 		</skills>
@@ -572,6 +614,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49467" min="1" max="1" chance="100" minEnchant="10" maxEnchant="10" /> <!-- Fire Dragon Pendant -->
 		</capsuled_items>
@@ -585,6 +628,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49850" name="Ornament Supply Box (A-grade)" type="EtcItem">
 		<!-- Double-click to get an A-grade Ornament. -->
@@ -596,6 +640,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39187" level="1" /> <!-- Ornament Supply Box (A-grade) -->
 		</skills>
@@ -627,6 +672,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49853" name="Secret Book of Baggins' Enchantments - V" type="EtcItem">
 		<!-- Prevents the Talisman of Insolence from degrading to Lv. 3 in case of a failed enchantment to Lv. 5 using the Secret Method of Beggins. -->
@@ -636,6 +682,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49854" name="Melissa's MP Recovery Potion" type="EtcItem">
 		<!-- Instantly recovers MP. -->
@@ -663,6 +710,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49856" name="Sayha's Silver Gift" type="EtcItem">
 		<!-- Double-click to obtain 1 random item. -->
@@ -676,6 +724,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49847" min="1" max="1" chance="3.703704" /> <!-- Enhanced Sayha's Golden Light Blessing -->
 			<item id="948" min="1" max="1" chance="3.703704" /> <!-- Scroll: Enchant Armor (B-grade) - Exchangeable -->
@@ -718,6 +767,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10649" min="1" max="1" chance="7.692307" /> <!-- Feather of Blessing - Exchangeable -->
 			<item id="49854" min="3" max="3" chance="7.692307" /> <!-- Maliss's MP Recovery Potion - Exchangeable -->
@@ -744,6 +794,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49844" min="1" max="1" chance="100" /> <!-- Sayha's Blessing Chest -->
 			<item id="49851" min="1" max="1" chance="100" /> <!-- Sayha's Storm Lv. 1 - Exchangeable -->
@@ -761,6 +812,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49860" name="Hero's Wondrous Cubic" additionalName="7-day" type="EtcItem">
 		<!-- A 1-day item. Available at level 20 or higher. Double-click the Cube to receive one of the following items: Ticket for Soulshot, Scroll of Mood Melody, Warrior's Major HP Potion, Warrior's Quick HP Potion, Angel Cat's Blessing, Greater Scroll of Resurrection, Parts of Enchantment Scrolls Chest, Fishing Kit Box, Box of Scroll of Escape to the Base, Blade Spirit, or Weapon Exchange Coupon (can be used only once a day). -->
@@ -773,6 +825,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39199" level="1" /> <!-- Hero's Wondrous Cubic - 7 days -->
 		</skills>
@@ -783,6 +836,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="2" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49862" name="Bracelet of Border Chest" type="EtcItem">
 		<!-- Double-click to obtain the following items. -->
@@ -795,6 +849,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49703" min="1" max="1" chance="100" /> <!-- Talisman Bracelet Lv. 4 -->
 		</capsuled_items>
@@ -805,6 +860,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49864" name="Best Dye of STR (STR + 1 DEX - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -812,6 +868,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49865" name="Best Dye of CON (CON + 1 STR - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -819,6 +876,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49866" name="Best Dye of CON (CON + 1 DEX - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -826,6 +884,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49867" name="Best Dye of DEX (DEX + 1 STR - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -833,6 +892,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49868" name="Best Dye of DEX (DEX + 1 CON - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -840,6 +900,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49869" name="Best Dye of INT (INT + 1 MEN - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -847,6 +908,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49870" name="Best Dye of INT (INT + 1 WIT - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -854,6 +916,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49871" name="Best Dye of MEN (MEN + 1 INT - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -861,6 +924,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49872" name="Best Dye of MEN (MEN + 1 WIT - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -868,6 +932,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49873" name="Best Dye of WIT (WIT + 1 INT - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -875,6 +940,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49874" name="Greater Dye of WIT (Wit + 1 Men - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -882,6 +948,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49875" name="Best Dye of STR (STR + 1 CON - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -889,6 +956,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49876" name="Best Dye of STR (STR + 1 DEX - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -896,6 +964,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49877" name="Best Dye of CON (CON + 1 STR - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -903,6 +972,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49878" name="Best Dye of CON (CON + 1 DEX - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -910,6 +980,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49879" name="Best Dye of DEX (DEX + 1 STR - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -917,6 +988,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49880" name="Best Dye of DEX (DEX + 1 CON - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -924,6 +996,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49881" name="Best Dye of INT (INT + 1 MEN - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -931,6 +1004,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49882" name="Best Dye of INT (INT + 1 WIT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -938,6 +1012,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49883" name="Best Dye of MEN (MEN + 1 INT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -945,6 +1020,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49884" name="Best Dye of MEN (MEN + 1 WIT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -952,6 +1028,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49885" name="Best Dye of WIT (WIT + 1 INT - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -959,6 +1036,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49886" name="Best Dye of WIT (WIT + 1 MEN - 2)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -966,6 +1044,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49887" name="Best Dye of STR (STR + 1 CON - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -973,6 +1052,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49888" name="Best Dye of STR (STR + 1 DEX - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -980,6 +1060,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49889" name="Best Dye of CON (CON + 1 STR - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -987,6 +1068,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49890" name="Best Dye of CON (CON + 1 DEX - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of CON. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -994,6 +1076,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49891" name="Best Dye of DEX (DEX + 1 STR - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1001,6 +1084,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49892" name="Best Dye of DEX (DEX + 1 CON - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of DEX. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1008,6 +1092,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49893" name="Best Dye of INT (INT + 1 MEN - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1015,6 +1100,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49894" name="Best Dye of INT (INT + 1 WIT - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of INT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1022,6 +1108,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49895" name="Best Dye of MEN (MEN + 1 INT - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1029,6 +1116,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49896" name="Best Dye of MEN (MEN + 1 WIT - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of MEN. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1036,6 +1124,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49897" name="Best Dye of WIT (WIT + 1 INT - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1043,6 +1132,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49898" name="Best Dye of WIT (WIT + 1 MEN - 1)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of WIT. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1050,6 +1140,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49899" name="Best Dye of STR (STR + 2 CON - 3)" additionalName="3rd Class Transfer" type="EtcItem">
 		<!-- Dye of STR. Take 10 units of this magical dye to the symbol maker in town and you will receive a symbol that boosts your abilities. All 3rd Class Transfer classes. -->
@@ -1057,5 +1148,6 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="150" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

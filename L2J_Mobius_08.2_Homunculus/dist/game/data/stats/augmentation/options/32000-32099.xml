@@ -4,8 +4,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<BLEED>6</BLEED>
+				<CONFUSION>6</CONFUSION>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -13,8 +13,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<PARALYZE>6</PARALYZE>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -22,8 +21,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<DERANGEMENT>6</DERANGEMENT>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -31,8 +29,8 @@
 		<!-- Confusion/ Stupor Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<SLEEP>6</SLEEP>
+				<CONFUSION>6</CONFUSION>
+				<STUPOR>6</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -40,8 +38,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<POISON>6</POISON>
+				<CONFUSION>6</CONFUSION>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -49,9 +47,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -59,8 +55,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
-				<AIRBIND>6</AIRBIND>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -68,7 +63,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>6</SHOCK>
+				<CONFUSION>6</CONFUSION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -81,8 +76,8 @@
 		<!-- Obstruction/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<BLEED>6</BLEED>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -90,8 +85,8 @@
 		<!-- Confusion/ Obstruction Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<PARALYZE>6</PARALYZE>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -99,8 +94,8 @@
 		<!-- Confusion/ Obstruction Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<DERANGEMENT>6</DERANGEMENT>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -108,8 +103,8 @@
 		<!-- Stupor/ Obstruction Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<SLEEP>6</SLEEP>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<STUPOR>6</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -117,8 +112,8 @@
 		<!-- Obstruction/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<POISON>6</POISON>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -126,9 +121,8 @@
 		<!-- Confusion/ Obstruction Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -136,8 +130,8 @@
 		<!-- Confusion/ Obstruction Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
-				<AIRBIND>6</AIRBIND>
+				<OBSTRUCTION>6</OBSTRUCTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -145,7 +139,7 @@
 		<!-- Confusion/ Obstruction Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>6</HOLD>
+				<OBSTRUCTION>6</OBSTRUCTION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -158,8 +152,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
-				<PARALYZE>6</PARALYZE>
+				<INFECTION>6</INFECTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -167,8 +161,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
-				<DERANGEMENT>6</DERANGEMENT>
+				<INFECTION>6</INFECTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -176,8 +170,8 @@
 		<!-- Stupor/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
-				<SLEEP>6</SLEEP>
+				<INFECTION>6</INFECTION>
+				<STUPOR>6</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -185,8 +179,7 @@
 		<!-- Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
-				<POISON>6</POISON>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -194,9 +187,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<INFECTION>6</INFECTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -204,8 +196,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
-				<AIRBIND>6</AIRBIND>
+				<INFECTION>6</INFECTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -213,7 +205,7 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>6</BLEED>
+				<INFECTION>6</INFECTION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -226,8 +218,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
-				<DERANGEMENT>6</DERANGEMENT>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -235,8 +226,8 @@
 		<!-- Confusion/ Stupor Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
-				<SLEEP>6</SLEEP>
+				<CONFUSION>6</CONFUSION>
+				<STUPOR>6</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -244,8 +235,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
-				<POISON>6</POISON>
+				<CONFUSION>6</CONFUSION>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -253,9 +244,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -263,8 +252,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
-				<AIRBIND>6</AIRBIND>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -272,7 +260,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>6</PARALYZE>
+				<CONFUSION>6</CONFUSION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -285,8 +273,8 @@
 		<!-- Confusion/ Stupor Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>6</DERANGEMENT>
-				<SLEEP>6</SLEEP>
+				<CONFUSION>6</CONFUSION>
+				<STUPOR>6</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -294,8 +282,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>6</DERANGEMENT>
-				<POISON>6</POISON>
+				<CONFUSION>6</CONFUSION>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -303,9 +291,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>6</DERANGEMENT>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -313,8 +299,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>6</DERANGEMENT>
-				<AIRBIND>6</AIRBIND>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -322,7 +307,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>6</DERANGEMENT>
+				<CONFUSION>6</CONFUSION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -335,8 +320,8 @@
 		<!-- Stupor/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>6</SLEEP>
-				<POISON>6</POISON>
+				<STUPOR>6</STUPOR>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -344,9 +329,8 @@
 		<!-- Confusion/ Stupor Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>6</SLEEP>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<STUPOR>6</STUPOR>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -354,8 +338,8 @@
 		<!-- Confusion/ Stupor Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>6</SLEEP>
-				<AIRBIND>6</AIRBIND>
+				<STUPOR>6</STUPOR>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -363,7 +347,7 @@
 		<!-- Confusion/ Stupor Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>6</SLEEP>
+				<STUPOR>6</STUPOR>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -375,9 +359,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>6</POISON>
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<INFECTION>6</INFECTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -385,8 +368,8 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>6</POISON>
-				<AIRBIND>6</AIRBIND>
+				<INFECTION>6</INFECTION>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -394,7 +377,7 @@
 		<!-- Confusion/ Infection Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>6</POISON>
+				<INFECTION>6</INFECTION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -406,9 +389,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
-				<AIRBIND>6</AIRBIND>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -416,8 +397,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<CONFUSION>6</CONFUSION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -430,7 +410,7 @@
 		<!-- Confusion Resistance +6% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<AIRBIND>6</AIRBIND>
+				<CONFUSION>6</CONFUSION>
 				<PULL>6</PULL>
 			</effect>
 		</effects>
@@ -447,8 +427,8 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<HOLD>7</HOLD>
+				<CONFUSION>7</CONFUSION>
+				<OBSTRUCTION>7</OBSTRUCTION>
 			</effect>
 		</effects>
 	</option>
@@ -456,8 +436,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<BLEED>7</BLEED>
+				<CONFUSION>7</CONFUSION>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -465,8 +445,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<PARALYZE>7</PARALYZE>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -474,8 +453,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<DERANGEMENT>7</DERANGEMENT>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -483,8 +461,8 @@
 		<!-- Confusion/ Stupor Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<SLEEP>7</SLEEP>
+				<CONFUSION>7</CONFUSION>
+				<STUPOR>7</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -492,8 +470,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<POISON>7</POISON>
+				<CONFUSION>7</CONFUSION>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -501,9 +479,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -511,8 +487,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
-				<AIRBIND>7</AIRBIND>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -520,7 +495,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>7</SHOCK>
+				<CONFUSION>7</CONFUSION>
 				<PULL>7</PULL>
 			</effect>
 		</effects>
@@ -533,8 +508,8 @@
 		<!-- Obstruction/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<BLEED>7</BLEED>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -542,8 +517,8 @@
 		<!-- Confusion/ Obstruction Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<PARALYZE>7</PARALYZE>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -551,8 +526,8 @@
 		<!-- Confusion/ Obstruction Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<DERANGEMENT>7</DERANGEMENT>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -560,8 +535,8 @@
 		<!-- Stupor/ Obstruction Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<SLEEP>7</SLEEP>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<STUPOR>7</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -569,8 +544,8 @@
 		<!-- Obstruction/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<POISON>7</POISON>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -578,9 +553,8 @@
 		<!-- Confusion/ Obstruction Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -588,8 +562,8 @@
 		<!-- Confusion/ Obstruction Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
-				<AIRBIND>7</AIRBIND>
+				<OBSTRUCTION>7</OBSTRUCTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -597,7 +571,7 @@
 		<!-- Confusion/ Obstruction Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>7</HOLD>
+				<OBSTRUCTION>7</OBSTRUCTION>
 				<PULL>7</PULL>
 			</effect>
 		</effects>
@@ -610,8 +584,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
-				<PARALYZE>7</PARALYZE>
+				<INFECTION>7</INFECTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -619,8 +593,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
-				<DERANGEMENT>7</DERANGEMENT>
+				<INFECTION>7</INFECTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -628,8 +602,8 @@
 		<!-- Stupor/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
-				<SLEEP>7</SLEEP>
+				<INFECTION>7</INFECTION>
+				<STUPOR>7</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -637,8 +611,7 @@
 		<!-- Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
-				<POISON>7</POISON>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -646,9 +619,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<INFECTION>7</INFECTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -656,8 +628,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
-				<AIRBIND>7</AIRBIND>
+				<INFECTION>7</INFECTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -665,7 +637,7 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7</BLEED>
+				<INFECTION>7</INFECTION>
 				<PULL>7</PULL>
 			</effect>
 		</effects>
@@ -678,8 +650,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>7</PARALYZE>
-				<DERANGEMENT>7</DERANGEMENT>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -687,8 +658,8 @@
 		<!-- Confusion/ Stupor Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>7</PARALYZE>
-				<SLEEP>7</SLEEP>
+				<CONFUSION>7</CONFUSION>
+				<STUPOR>7</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -696,8 +667,8 @@
 		<!-- Infection/ Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>7</PARALYZE>
-				<POISON>7</POISON>
+				<CONFUSION>7</CONFUSION>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -705,9 +676,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>7</PARALYZE>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -715,8 +684,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>7</PARALYZE>
-				<AIRBIND>7</AIRBIND>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -724,7 +692,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>7</PARALYZE>
+				<CONFUSION>7</CONFUSION>
 				<PULL>7</PULL>
 			</effect>
 		</effects>
@@ -737,8 +705,8 @@
 		<!-- Confusion/ Stupor Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>7</DERANGEMENT>
-				<SLEEP>7</SLEEP>
+				<CONFUSION>7</CONFUSION>
+				<STUPOR>7</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -746,8 +714,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>7</DERANGEMENT>
-				<POISON>7</POISON>
+				<CONFUSION>7</CONFUSION>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -755,9 +723,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>7</DERANGEMENT>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -765,8 +731,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>7</DERANGEMENT>
-				<AIRBIND>7</AIRBIND>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -774,7 +739,7 @@
 		<!-- Confusion Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>7</DERANGEMENT>
+				<CONFUSION>7</CONFUSION>
 				<PULL>7</PULL>
 			</effect>
 		</effects>
@@ -787,8 +752,8 @@
 		<!-- Stupor/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<POISON>7</POISON>
+				<STUPOR>7</STUPOR>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -796,9 +761,8 @@
 		<!-- Confusion/ Stupor Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<STUPOR>7</STUPOR>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -806,8 +770,8 @@
 		<!-- Confusion/ Stupor Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
-				<AIRBIND>7</AIRBIND>
+				<STUPOR>7</STUPOR>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -815,7 +779,7 @@
 		<!-- Confusion/ Stupor Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>7</SLEEP>
+				<STUPOR>7</STUPOR>
 				<PULL>7</PULL>
 			</effect>
 		</effects>
@@ -828,9 +792,8 @@
 		<!-- Confusion/ Infection Resistance +7% -->
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>7</POISON>
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<INFECTION>7</INFECTION>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>

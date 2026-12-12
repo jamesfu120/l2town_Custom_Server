@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package instances.PailakaDevilsLegacy;
 
@@ -33,8 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import quests.Q00129_PailakaDevilsLegacy.Q00129_PailakaDevilsLegacy;
 
 /**
- * Pailaka Devil's Legacy Instance zone.
- * @author St3eT
+ * This class defines the logic and behavior for the {@code PailakaDevilsLegacy} instance zone.<br>
+ * It handles the specific mechanics and scripts required for this dungeon.
+ * @author St3eT, Mobius
  */
 public class PailakaDevilsLegacy extends InstanceScript
 {
@@ -76,6 +81,11 @@ public class PailakaDevilsLegacy extends InstanceScript
 	private static final int TIGRESS_LEVEL1 = 14916;
 	private static final int TIGRESS_LEVEL2 = 14917;
 	
+	/**
+	 * Initializes the {@code PailakaDevilsLegacy} instance script.<br>
+	 * This constructor sets up required IDs for NPCs, items, and zones.<br>
+	 * It registers specific behaviors like talking, attacking, and spawning.
+	 */
 	public PailakaDevilsLegacy()
 	{
 		super(TEMPLATE_ID);
@@ -88,6 +98,155 @@ public class PailakaDevilsLegacy extends InstanceScript
 		addMoveFinishedId(LEMATAN);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method processes the instance entry bypass.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A {@code null} value after processing the event.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("enter"))
+		{
+			enterInstance(player, npc, TEMPLATE_ID);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events triggered within the instance.<br>
+	 * This method processes actions like teleporting, spawning followers, and deleting NPCs.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			switch (event)
+			{
+				case "FOLLOWER_CAST":
+				{
+					if (!npc.isDead())
+					{
+						for (Npc follower : world.getNpcs(FOLLOWERS))
+						{
+							follower.setTarget(npc);
+							follower.doCast(ENERGY.getSkill());
+						}
+						
+						startScriptTimer("FOLLOWER_CAST", 15000, npc);
+					}
+					break;
+				}
+				case "LEMATAN_GROUND_SKILLS":
+				{
+					if (npc.isDead() || !npc.isScriptValue(0))
+					{
+						break;
+					}
+					
+					// Water Cannon lands on three attacks in ten, the core AI swings on the rest.
+					final Creature groundTarget = npc.asAttackable().getMostHated();
+					if ((groundTarget != null) && (getRandom(100) < 30))
+					{
+						npc.setTarget(groundTarget);
+						npc.doCast(WATER_CANNON.getSkill());
+					}
+					
+					startScriptTimer("LEMATAN_GROUND_SKILLS", 5000, npc);
+					break;
+				}
+				case "LEMATAN_SHIP_SKILLS":
+				{
+					if (npc.isDead())
+					{
+						break;
+					}
+					
+					// He fights only on the deck, so a target that has drawn away drags him back aboard.
+					final Creature shipTarget = npc.asAttackable().getMostHated();
+					if ((shipTarget != null) && (npc.calculateDistance3D(shipTarget) > 800))
+					{
+						npc.teleToLocation(LEMATAN_PORT);
+					}
+					
+					// Power of Rage buffs Lematan himself and is rolled before the attack skills.
+					if (getRandom(100) < 10)
+					{
+						npc.setTarget(npc);
+						npc.doCast(POWER_OF_RAGE.getSkill());
+					}
+					
+					// Half the ticks cast, and that cast is an even split between the two ship skills.
+					if ((shipTarget != null) && (getRandom(100) < 50))
+					{
+						final SkillHolder skill = getRandom(2) == 0 ? WHIRLPOOL : TRIPLE_SWORD;
+						npc.setTarget(shipTarget);
+						npc.doCast(skill.getSkill());
+					}
+					
+					startScriptTimer("LEMATAN_SHIP_SKILLS", 15000, npc);
+					break;
+				}
+				case "LEMATAN_MOVE_RETRY":
+				{
+					if (!npc.isDead() && npc.isScriptValue(1))
+					{
+						npc.setRunning();
+						npc.getAI().setIntentionMoveTo(LEMATAN_PORT_POINT);
+						startScriptTimer("LEMATAN_MOVE_RETRY", 5000, npc);
+					}
+					break;
+				}
+				case "LEMATAN_TELEPORT":
+				{
+					if (npc.isDead())
+					{
+						break;
+					}
+					
+					npc.asAttackable().clearAggroList();
+					npc.disableCoreAI(false);
+					npc.teleToLocation(LEMATAN_PORT);
+					npc.getVariables().set("ON_SHIP", 1);
+					npc.getSpawn().setLocation(LEMATAN_PORT);
+					npc.setTarget(npc);
+					npc.doCast(SUMMON_PRESENTATION.getSkill());
+					world.spawnGroup("followers");
+					startScriptTimer("FOLLOWER_CAST", 4000, npc);
+					startScriptTimer("LEMATAN_SHIP_SKILLS", 10, npc);
+					break;
+				}
+				case "TELEPORT":
+				{
+					player.teleToLocation(TELEPORT);
+					break;
+				}
+				case "DELETE":
+				{
+					npc.deleteMe();
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It handles specific logic for the first time a player joins.<br>
+	 * It checks quest conditions and displays the appropriate HTML file.
+	 * @param player The {@code Player} who entered the zone.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -107,130 +266,14 @@ public class PailakaDevilsLegacy extends InstanceScript
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (event.equals("enter"))
-		{
-			enterInstance(player, npc, TEMPLATE_ID);
-		}
-		else
-		{
-			final Instance world = npc.getInstanceWorld();
-			if (world != null)
-			{
-				switch (event)
-				{
-					case "FOLLOWER_CAST":
-					{
-						if (!npc.isDead())
-						{
-							for (Npc follower : world.getNpcs(FOLLOWERS))
-							{
-								follower.setTarget(npc);
-								follower.doCast(ENERGY.getSkill());
-							}
-							
-							startQuestTimer("FOLLOWER_CAST", 15000, npc, null);
-						}
-						break;
-					}
-					case "LEMATAN_GROUND_SKILLS":
-					{
-						if (npc.isDead() || !npc.isScriptValue(0))
-						{
-							break;
-						}
-						
-						// Water Cannon lands on three attacks in ten, the core AI swings on the rest.
-						final Creature groundTarget = npc.asAttackable().getMostHated();
-						if ((groundTarget != null) && (getRandom(100) < 30))
-						{
-							npc.setTarget(groundTarget);
-							npc.doCast(WATER_CANNON.getSkill());
-						}
-						
-						startQuestTimer("LEMATAN_GROUND_SKILLS", 5000, npc, null);
-						break;
-					}
-					case "LEMATAN_SHIP_SKILLS":
-					{
-						if (npc.isDead())
-						{
-							break;
-						}
-						
-						// He fights only on the deck, so a target that has drawn away drags him back aboard.
-						final Creature shipTarget = npc.asAttackable().getMostHated();
-						if ((shipTarget != null) && (npc.calculateDistance3D(shipTarget) > 800))
-						{
-							npc.teleToLocation(LEMATAN_PORT);
-						}
-						
-						// Power of Rage buffs Lematan himself and is rolled before the attack skills.
-						if (getRandom(100) < 10)
-						{
-							npc.setTarget(npc);
-							npc.doCast(POWER_OF_RAGE.getSkill());
-						}
-						
-						// Half the ticks cast, and that cast is an even split between the two ship skills.
-						if ((shipTarget != null) && (getRandom(100) < 50))
-						{
-							final SkillHolder skill = getRandom(2) == 0 ? WHIRLPOOL : TRIPLE_SWORD;
-							npc.setTarget(shipTarget);
-							npc.doCast(skill.getSkill());
-						}
-						
-						startQuestTimer("LEMATAN_SHIP_SKILLS", 15000, npc, null);
-						break;
-					}
-					case "LEMATAN_MOVE_RETRY":
-					{
-						if (!npc.isDead() && npc.isScriptValue(1))
-						{
-							npc.setRunning();
-							npc.getAI().setIntentionMoveTo(LEMATAN_PORT_POINT);
-							startQuestTimer("LEMATAN_MOVE_RETRY", 5000, npc, null);
-						}
-						break;
-					}
-					case "LEMATAN_TELEPORT":
-					{
-						if (npc.isDead())
-						{
-							break;
-						}
-						
-						npc.asAttackable().clearAggroList();
-						npc.disableCoreAI(false);
-						npc.teleToLocation(LEMATAN_PORT);
-						npc.getVariables().set("ON_SHIP", 1);
-						npc.getSpawn().setLocation(LEMATAN_PORT);
-						npc.setTarget(npc);
-						npc.doCast(SUMMON_PRESENTATION.getSkill());
-						world.spawnGroup("followers");
-						startQuestTimer("FOLLOWER_CAST", 4000, npc, null);
-						startQuestTimer("LEMATAN_SHIP_SKILLS", 10, npc, null);
-						break;
-					}
-					case "TELEPORT":
-					{
-						player.teleToLocation(TELEPORT);
-						break;
-					}
-					case "DELETE":
-					{
-						npc.deleteMe();
-						break;
-					}
-				}
-			}
-		}
-		
-		return null;
-	}
-	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific behaviors for different NPC types based on damage and state.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -243,23 +286,23 @@ public class PailakaDevilsLegacy extends InstanceScript
 				{
 					if ((damage > 0) && npc.isScriptValue(0))
 					{
+						// The blast itself is the skill, it reaches players as well.
 						World.forEachVisibleObjectInRange(npc, Monster.class, 600, monster ->
 						{
 							monster.addDamageHate(npc, 0, 999);
 							monster.getAI().setIntentionAttack(npc);
-							monster.reduceCurrentHp(500 + getRandom(0, 200), npc, BOOM.getSkill());
 						});
 						npc.doCast(BOOM.getSkill());
 						npc.setScriptValue(1);
-						startQuestTimer("DELETE", 2000, npc, null);
+						startScriptTimer("DELETE", 2000, npc);
 					}
 					break;
 				}
 				case LEMATAN:
 				{
-					if (npc.isScriptValue(0) && (getQuestTimer("LEMATAN_GROUND_SKILLS", npc, null) == null))
+					if (npc.isScriptValue(0) && (!hasScriptTimer("LEMATAN_GROUND_SKILLS", npc)))
 					{
-						startQuestTimer("LEMATAN_GROUND_SKILLS", 1000, npc, null);
+						startScriptTimer("LEMATAN_GROUND_SKILLS", 1000, npc);
 					}
 					
 					if (npc.isScriptValue(0) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.5)))
@@ -268,7 +311,7 @@ public class PailakaDevilsLegacy extends InstanceScript
 						npc.setScriptValue(1);
 						npc.setRunning();
 						npc.getAI().setIntentionMoveTo(LEMATAN_PORT_POINT);
-						startQuestTimer("LEMATAN_MOVE_RETRY", 5000, npc, null);
+						startScriptTimer("LEMATAN_MOVE_RETRY", 5000, npc);
 					}
 					break;
 				}
@@ -312,7 +355,7 @@ public class PailakaDevilsLegacy extends InstanceScript
 						}
 						
 						npc.setScriptValue(1);
-						startQuestTimer("DELETE", 3000, npc, attacker);
+						startScriptTimer("DELETE", 3000, npc, attacker);
 					}
 					break;
 				}
@@ -320,6 +363,13 @@ public class PailakaDevilsLegacy extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles the logic for spawning new entities after a kill.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Whether the killing entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -331,6 +381,13 @@ public class PailakaDevilsLegacy extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific zone.<br>
+	 * This method checks if the creature is an online player in the correct instance.<br>
+	 * If conditions are met, it starts a quest timer for the teleport event.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} of the entered area.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -339,11 +396,18 @@ public class PailakaDevilsLegacy extends InstanceScript
 			final Instance world = creature.getInstanceWorld();
 			if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 			{
-				startQuestTimer("TELEPORT", 1000, world.getNpc(LEMATAN), creature.asPlayer());
+				startScriptTimer("TELEPORT", 1000, world.getNpc(LEMATAN), creature.asPlayer());
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific zone.<br>
+	 * This method checks if the creature is a {@code Player} with an active summon.<br>
+	 * It automatically unsummons specific Tigress summons upon exit.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 * @param zone The {@code ZoneType} being exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -351,7 +415,8 @@ public class PailakaDevilsLegacy extends InstanceScript
 		{
 			World.forEachVisibleObject(creature, Summon.class, summon ->
 			{
-				if ((summon.getTemplate().getId() == TIGRESS_LEVEL1) || (summon.getTemplate().getId() == TIGRESS_LEVEL2))
+				final int templateId = summon.getTemplate().getId();
+				if ((templateId == TIGRESS_LEVEL1) || (templateId == TIGRESS_LEVEL2))
 				{
 					summon.unSummon(creature.asPlayer());
 				}
@@ -359,6 +424,12 @@ public class PailakaDevilsLegacy extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes moving.<br>
+	 * It checks whether the {@code Npc} is running to the pier.<br>
+	 * If true, it shows the teleport cast and starts a quest timer.
+	 * @param npc The {@code Npc} that finished its movement.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -366,10 +437,16 @@ public class PailakaDevilsLegacy extends InstanceScript
 		{
 			npc.setScriptValue(2);
 			npc.broadcastPacket(new MagicSkillUse(npc, npc, AV_TELEPORT.getSkillId(), AV_TELEPORT.getSkillLevel(), 2000, 0));
-			startQuestTimer("LEMATAN_TELEPORT", 2000, npc, null);
+			startScriptTimer("LEMATAN_TELEPORT", 2000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It disables the core AI of the NPC.<br>
+	 * It also sets the NPC to be immobilized.
+	 * @param npc The {@code Npc} object that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -377,6 +454,11 @@ public class PailakaDevilsLegacy extends InstanceScript
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PailakaDevilsLegacy} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new PailakaDevilsLegacy();

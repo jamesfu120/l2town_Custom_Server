@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the player's own record data for an {@code ExPVPMatch} to the client.<br>
+ * It is used to update the user interface with specific match statistics.
  * @author Mobius
  */
 public class ExPVPMatchCCMyRecord extends ServerPacket
 {
 	private final int _points;
 	
+	/**
+	 * Creates a new instance of {@code ExPVPMatchCCMyRecord}.<br>
+	 * This constructor initializes the record with a specific score.
+	 * @param points The number of points to assign to this record.
+	 */
 	public ExPVPMatchCCMyRecord(int points)
 	{
 		_points = points;

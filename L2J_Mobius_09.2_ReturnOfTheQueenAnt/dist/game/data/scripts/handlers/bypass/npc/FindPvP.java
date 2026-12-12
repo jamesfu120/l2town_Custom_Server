@@ -36,7 +36,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Based on Tenkai pvpzone.
+ * Handles the {@code /findpvp} bypass command to locate nearby PvP zones.<br>
+ * This class identifies valid zones based on the {@code FindPvpConfig} settings.<br>
+ * It provides players with information about available areas for combat.
  * @author Mobius
  */
 public class FindPvP implements IBypassHandler
@@ -46,6 +48,16 @@ public class FindPvP implements IBypassHandler
 		"FindPvP"
 	};
 	
+	/**
+	 * Handles the command to teleport a player to an active PvP location.<br>
+	 * It checks if the target is an NPC and if the feature is enabled.<br>
+	 * The method finds the player with the most visible PvP flags.<br>
+	 * It prevents teleportation if the player's clan already outnumbers the destination.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who issued the command.
+	 * @param target The {@code Creature} NPC that triggered the command.
+	 * @return {@code false} if the command was processed, or {@code true} if it failed due to clan restrictions.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -146,6 +158,11 @@ public class FindPvP implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all strings that can be processed by {@code onCommand}.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

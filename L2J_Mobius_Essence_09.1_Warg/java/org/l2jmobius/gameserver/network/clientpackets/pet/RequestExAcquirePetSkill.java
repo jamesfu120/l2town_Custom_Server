@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pet.ExAcquirePetSkillResul
 import org.l2jmobius.gameserver.network.serverpackets.pet.ExPetSkillList;
 
 /**
+ * This packet is sent by the client to request the acquisition of a specific pet skill.<br>
+ * It allows a {@code Player} to learn new abilities for their {@code Pet}.
  * @author Berezkin Nikolay, Liamxroy
  */
 public class RequestExAcquirePetSkill extends ClientPacket

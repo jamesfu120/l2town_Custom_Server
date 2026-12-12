@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the enchantment information for new henna items.<br>
+ * It sends specific potency data to the client when an item is enchanted.
  * @author Index, Serenitty
  */
 public class NewHennaPotenEnchant extends ServerPacket
@@ -38,6 +40,17 @@ public class NewHennaPotenEnchant extends ServerPacket
 	private final int _activeStep;
 	private final boolean _success;
 	
+	/**
+	 * Creates a new {@code NewHennaPotenEnchant} packet.<br>
+	 * This packet sends enchantment results to the client.
+	 * @param slotId The unique identifier for the item slot.
+	 * @param enchantStep The current step of the enchantment process.
+	 * @param enchantExp The experience points gained from the enchantment.
+	 * @param dailyStep The current progress step for the daily limit.
+	 * @param dailyCount The total count of daily attempts used.
+	 * @param activeStep The currently active step in the sequence.
+	 * @param success A boolean indicating if the enchantment was successful.
+	 */
 	public NewHennaPotenEnchant(int slotId, int enchantStep, int enchantExp, int dailyStep, int dailyCount, int activeStep, boolean success)
 	{
 		_slotId = slotId;

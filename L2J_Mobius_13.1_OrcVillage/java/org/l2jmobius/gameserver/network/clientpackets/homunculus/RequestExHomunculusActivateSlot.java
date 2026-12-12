@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.data.xml.HomunculusSlotData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusSlotTemplate;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.PacketLogger;
@@ -38,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPoi
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * Handles the client request to activate a specific homunculus slot.<br>
+ * This packet triggers the logic required to initialize a homunculus based on its assigned slot data.
  * @author Manax
  */
 public class RequestExHomunculusActivateSlot extends ClientPacket
@@ -79,7 +82,8 @@ public class RequestExHomunculusActivateSlot extends ClientPacket
 		final List<ItemHolder> fee = template.getPrice();
 		for (ItemHolder feeHolder : fee)
 		{
-			if ((player.getInventory().getItemByItemId(feeHolder.getId()) == null) || ((player.getInventory().getItemByItemId(feeHolder.getId()) != null) && (player.getInventory().getItemByItemId(feeHolder.getId()).getCount() < feeHolder.getCount())))
+			final Item item = player.getInventory().getItemByItemId(feeHolder.getId());
+			if ((item == null) || (item.getCount() < feeHolder.getCount()))
 			{
 				player.sendPacket(new ExActivateHomunculusResult(false));
 				return;

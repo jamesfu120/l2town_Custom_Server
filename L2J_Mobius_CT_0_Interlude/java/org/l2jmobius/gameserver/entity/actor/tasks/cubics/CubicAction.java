@@ -21,13 +21,15 @@
 package org.l2jmobius.gameserver.entity.actor.tasks.cubics;
 
 import java.util.Collections;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
+import org.l2jmobius.gameserver.entity.actor.templates.CubicTemplate;
 import org.l2jmobius.gameserver.entity.cubic.CubicSkill;
 import org.l2jmobius.gameserver.entity.cubic.CubicTargetType;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -36,8 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * Executes offensive and mixed cubic actions.<br>
- * Supports template-level and skill-level target routing.
+ * This class handles the execution of offensive and mixed actions for {@code Cubic} entities.<br>
+ * It supports both template-level and skill-level target routing.
  * @author UnAfraid, Mobius
  */
 public class CubicAction implements Runnable
@@ -45,9 +47,14 @@ public class CubicAction implements Runnable
 	private static final Logger LOGGER = Logger.getLogger(CubicAction.class.getName());
 	
 	private final Cubic _cubic;
-	private final AtomicInteger _currentCount = new AtomicInteger();
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code CubicAction} instance.<br>
+	 * This constructor initializes the action with a specific {@code Cubic} and success rate.
+	 * @param cubic The {@code Cubic} object associated with this action.
+	 * @param chance The probability chance for the action to occur.
+	 */
 	public CubicAction(Cubic cubic, int chance)
 	{
 		_cubic = cubic;
@@ -62,20 +69,22 @@ public class CubicAction implements Runnable
 			return;
 		}
 		
-		if (_cubic.getOwner().isDead() || !_cubic.getOwner().isOnline())
+		final Player owner = _cubic.getOwner();
+		final CubicList cubicList = owner.getCubicList();
+		if (owner.isDead() || !owner.isOnline())
 		{
-			_cubic.getOwner().removeCubic(_cubic.getId());
-			_cubic.getOwner().broadcastUserInfo();
+			cubicList.remove(_cubic.getId());
+			owner.broadcastUserInfo();
 			return;
 		}
 		
 		try
 		{
-			if (!AttackStanceTaskManager.getInstance().hasAttackStanceTask(_cubic.getOwner()))
+			if (!AttackStanceTaskManager.getInstance().hasAttackStanceTask(owner))
 			{
-				if (_cubic.getOwner().hasSummon())
+				if (owner.hasSummon())
 				{
-					if (!AttackStanceTaskManager.getInstance().hasAttackStanceTask(_cubic.getOwner().getSummon()))
+					if (!AttackStanceTaskManager.getInstance().hasAttackStanceTask(owner.getSummon()))
 					{
 						_cubic.stopAction();
 						return;
@@ -88,20 +97,23 @@ public class CubicAction implements Runnable
 				}
 			}
 			
-			if ((_cubic.getCubicMaxCount() > -1) && (_currentCount.get() >= _cubic.getCubicMaxCount()))
+			// A cubic that spent its uses keeps acting until its duration ends, only slower.
+			if (_cubic.isCountExhausted())
 			{
-				_cubic.stopAction();
-				if ((_cubic.getTemplate() != null) && (_cubic.getTemplate().getUseUp() > 0))
+				final CubicTemplate template = _cubic.getTemplate();
+				if ((template != null) && (template.getUseUp() > 0))
 				{
-					_cubic.getOwner().removeCubic(_cubic.getId());
-					_cubic.getOwner().broadcastUserInfo();
+					cubicList.remove(_cubic.getId());
+					owner.broadcastUserInfo();
+					return;
 				}
-				return;
+				
+				_cubic.slowAction();
 			}
 			
 			if (tryUsePrioritySkill())
 			{
-				_currentCount.incrementAndGet();
+				_cubic.incrementCurrentCount();
 				return;
 			}
 			
@@ -112,15 +124,21 @@ public class CubicAction implements Runnable
 			
 			if (tryUseSkill(_cubic.getCubicSkill()))
 			{
-				_currentCount.incrementAndGet();
+				_cubic.incrementCurrentCount();
 			}
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.SEVERE, "Cubic action failed. cubicId: " + _cubic.getId() + " ownerId: " + _cubic.getOwner().getObjectId(), e);
+			LOGGER.log(Level.SEVERE, "Cubic action failed. cubicId: " + _cubic.getId() + " ownerId: " + owner.getObjectId(), e);
 		}
 	}
 	
+	/**
+	 * Checks if any priority skills can be used.<br>
+	 * It iterates through all skills associated with the {@code Cubic}.<br>
+	 * It attempts to execute each skill marked as a priority.
+	 * @return {@code true} if a priority skill was successfully used, otherwise {@code false}.
+	 */
 	private boolean tryUsePrioritySkill()
 	{
 		for (CubicSkill cubicSkill : _cubic.getCubicSkills())
@@ -134,6 +152,13 @@ public class CubicAction implements Runnable
 		return false;
 	}
 	
+	/**
+	 * Attempts to execute a specific {@code CubicSkill}.<br>
+	 * It validates the skill requirements and finds a valid target.<br>
+	 * If all conditions are met, it activates the skill.
+	 * @param cubicSkill The {@code CubicSkill} to attempt using.
+	 * @return {@code true} if the skill was successfully activated, otherwise {@code false}.
+	 */
 	private boolean tryUseSkill(CubicSkill cubicSkill)
 	{
 		if (cubicSkill == null)
@@ -153,7 +178,8 @@ public class CubicAction implements Runnable
 			return false;
 		}
 		
-		if ((_cubic.getTemplate() != null) && !_cubic.getTemplate().validateConditions(_cubic, _cubic.getOwner(), target))
+		final CubicTemplate template = _cubic.getTemplate();
+		if ((template != null) && !template.validateConditions(_cubic, _cubic.getOwner(), target))
 		{
 			return false;
 		}
@@ -167,6 +193,13 @@ public class CubicAction implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Determines the target creature for a specific cubic skill.<br>
+	 * It checks the target type from either the template or the skill itself.<br>
+	 * The method handles different logic for healing, master, and standard targets.
+	 * @param cubicSkill The {@code CubicSkill} being used to resolve the target.
+	 * @return The resulting {@code Creature} target or {@code null}.
+	 */
 	private Creature resolveTarget(CubicSkill cubicSkill)
 	{
 		CubicTargetType targetType = _cubic.getTemplate() != null ? _cubic.getTemplate().getTargetType() : CubicTargetType.TARGET;
@@ -184,8 +217,9 @@ public class CubicAction implements Runnable
 			}
 			case MASTER:
 			{
-				_cubic.setTarget(_cubic.getOwner());
-				return _cubic.getOwner();
+				final Creature owner = _cubic.getOwner();
+				_cubic.setTarget(owner);
+				return owner;
 			}
 			case TARGET:
 			default:
@@ -200,9 +234,17 @@ public class CubicAction implements Runnable
 		}
 	}
 	
+	/**
+	 * Activates a specific skill on a target creature.<br>
+	 * This method broadcasts the skill packet to the owner and target.<br>
+	 * It determines the correct cubic action based on the {@code Skill} effect types.
+	 * @param skill The {@code Skill} object to be activated.
+	 * @param target The {@code Creature} that will receive the skill.
+	 */
 	private void activateSkill(Skill skill, Creature target)
 	{
-		_cubic.getOwner().broadcastSkillPacket(new MagicSkillUse(_cubic.getOwner(), target, skill.getId(), skill.getLevel(), 0, 0), target);
+		final Player owner = _cubic.getOwner();
+		owner.broadcastSkillPacket(new MagicSkillUse(owner, target, skill.getId(), skill.getLevel(), 0, 0), target);
 		if (skill.isContinuous())
 		{
 			_cubic.useCubicContinuous(skill, Collections.singletonList(target));

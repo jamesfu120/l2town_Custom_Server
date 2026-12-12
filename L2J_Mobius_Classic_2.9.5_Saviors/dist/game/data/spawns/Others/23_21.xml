@@ -1,5 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran_t23_21_001" minZ="-3792" maxZ="-2892">
+				<node x="98452" y="98468" />
+				<node x="102768" y="98364" />
+				<node x="106036" y="102044" />
+				<node x="102576" y="104760" />
+				<node x="98416" y="103876" />
+			</territory>
+		</territories>
+		<npc id="20551" count="4" respawnTime="60sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="19" respawnTime="60sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="16" respawnTime="60sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t23_21_002" minZ="-3468" maxZ="-2568">
+				<node x="98468" y="103936" />
+				<node x="102604" y="104820" />
+				<node x="103348" y="107740" />
+				<node x="100532" y="106436" />
+			</territory>
+		</territories>
+		<npc id="20551" count="3" respawnTime="60sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="3" respawnTime="60sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="4" respawnTime="60sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t23_21_003" minZ="-3752" maxZ="-2252">
+				<node x="106124" y="102020" />
+				<node x="107960" y="102040" />
+				<node x="109540" y="103428" />
+				<node x="107276" y="105240" />
+				<node x="104996" y="102864" />
+			</territory>
+		</territories>
+		<npc id="20551" count="1" respawnTime="60sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="1" respawnTime="60sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="1" respawnTime="60sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t23_21_018" minZ="-3640" maxZ="-1840">
+				<node x="115908" y="126036" />
+				<node x="118848" y="126412" />
+				<node x="120344" y="127988" />
+				<node x="120256" y="130788" />
+				<node x="110888" y="130776" />
+			</territory>
+		</territories>
+		<npc id="20145" count="4" respawnTime="60sec" /> <!-- Harpy -->
+		<npc id="20176" count="3" respawnTime="60sec" /> <!-- Wyrm -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t23_21_021" minZ="-3452" maxZ="-2452">
+				<node x="115864" y="128252" />
+				<node x="118060" y="127236" />
+				<node x="118624" y="128300" />
+				<node x="118240" y="129848" />
+				<node x="116976" y="129780" />
+			</territory>
+		</territories>
+		<npc id="20176" count="1" respawnTime="60sec" /> <!-- Wyrm -->
+	</spawn>
 	<spawn name="23_21">
 		<group>
 			<npc id="20248" x="98710" y="128977" z="-2637" heading="6677" respawnTime="60sec" /> <!-- Turak Bugbear -->
@@ -44,8 +110,6 @@
 			<npc id="20176" x="113629" y="130988" z="-2981" heading="38511" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20249" x="113044" y="130608" z="-2967" heading="38917" respawnTime="60sec" /> <!-- Turak Bugbear Warrior -->
 			<npc id="20248" x="113003" y="130580" z="-2966" heading="38917" respawnTime="60sec" /> <!-- Turak Bugbear -->
-			<npc id="20145" x="112962" y="130553" z="-2966" heading="38917" respawnTime="60sec" /> <!-- Harpy -->
-			<npc id="20176" x="112673" y="130360" z="-2962" heading="38917" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20249" x="110040" y="131028" z="-3091" heading="37382" respawnTime="60sec" /> <!-- Turak Bugbear Warrior -->
 			<npc id="20248" x="109996" y="131007" z="-3093" heading="37382" respawnTime="60sec" /> <!-- Turak Bugbear -->
 			<npc id="20145" x="109951" y="130986" z="-3095" heading="37382" respawnTime="60sec" /> <!-- Harpy -->
@@ -70,88 +134,37 @@
 			<npc id="20176" x="105732" y="130131" z="-3016" heading="19256" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20249" x="117288" y="130594" z="-3401" heading="54169" respawnTime="60sec" /> <!-- Turak Bugbear Warrior -->
 			<npc id="20248" x="117311" y="130550" z="-3398" heading="54169" respawnTime="60sec" /> <!-- Turak Bugbear -->
-			<npc id="20145" x="117334" y="130506" z="-3395" heading="54169" respawnTime="60sec" /> <!-- Harpy -->
-			<npc id="20176" x="117380" y="130419" z="-3389" heading="54169" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20249" x="117441" y="129476" z="-3215" heading="43190" respawnTime="60sec" /> <!-- Turak Bugbear Warrior -->
 			<npc id="20248" x="117441" y="129476" z="-3215" heading="43190" respawnTime="60sec" /> <!-- Turak Bugbear -->
-			<npc id="20145" x="117415" y="129436" z="-3202" heading="43190" respawnTime="60sec" /> <!-- Harpy -->
-			<npc id="20176" x="117287" y="129234" z="-3137" heading="43190" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20248" x="116308" y="128637" z="-2925" heading="22987" respawnTime="60sec" /> <!-- Turak Bugbear -->
 			<npc id="20249" x="116308" y="128637" z="-2925" heading="22987" respawnTime="60sec" /> <!-- Turak Bugbear Warrior -->
-			<npc id="20145" x="116251" y="128714" z="-2949" heading="22987" respawnTime="60sec" /> <!-- Harpy -->
-			<npc id="20176" x="116193" y="128790" z="-2973" heading="22987" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20550" x="98534" y="98553" z="-3671" heading="48832" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20550" x="100264" y="98440" z="-3730" heading="29992" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="99825" y="98520" z="-3703" heading="30928" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20552" x="99773" y="98810" z="-3694" heading="8191" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="100181" y="99079" z="-3701" heading="3617" respawnTime="60sec" /> <!-- Windsus -->
-			<npc id="20552" x="100368" y="99141" z="-3704" heading="2042" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="100853" y="99073" z="-3698" heading="63238" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="101318" y="98912" z="-3644" heading="62488" respawnTime="60sec" /> <!-- Guardian Basilisk -->
-			<npc id="20552" x="101460" y="98871" z="-3625" heading="62536" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="101696" y="99001" z="-3610" heading="24703" respawnTime="60sec" /> <!-- Windsus -->
-			<npc id="20552" x="101854" y="99063" z="-3594" heading="64989" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="102332" y="99075" z="-3516" heading="3149" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="102584" y="99144" z="-3494" heading="3149" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="102776" y="99192" z="-3447" heading="1913" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="102776" y="99192" z="-3447" heading="1913" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="102578" y="99638" z="-3518" heading="20234" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20552" x="102649" y="100000" z="-3543" heading="6845" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="102615" y="100403" z="-3556" heading="22567" respawnTime="60sec" /> <!-- Windsus -->
-			<npc id="20552" x="102544" y="100469" z="-3559" heading="27264" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="102179" y="100803" z="-3568" heading="24402" respawnTime="60sec" /> <!-- Windsus -->
-			<npc id="20552" x="102160" y="100848" z="-3568" heading="20584" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="101898" y="101264" z="-3566" heading="23324" respawnTime="60sec" /> <!-- Windsus -->
-			<npc id="20552" x="101836" y="101342" z="-3564" heading="23324" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="101445" y="101641" z="-3552" heading="27536" respawnTime="60sec" /> <!-- Windsus -->
-			<npc id="20552" x="101269" y="101734" z="-3543" heading="27770" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="100870" y="102020" z="-3504" heading="21150" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="100728" y="102536" z="-3442" heading="16752" respawnTime="60sec" /> <!-- Guardian Basilisk -->
-			<npc id="20552" x="100736" y="102634" z="-3432" heading="15455" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="100863" y="103089" z="-3395" heading="7567" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="101223" y="103424" z="-3401" heading="6693" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="101638" y="103690" z="-3422" heading="5496" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20552" x="102057" y="103603" z="-3465" heading="62325" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="102431" y="103306" z="-3512" heading="56567" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="102667" y="102875" z="-3539" heading="53437" respawnTime="60sec" /> <!-- Guardian Basilisk -->
-			<npc id="20552" x="102725" y="102738" z="-3548" heading="53437" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="102519" y="102289" z="-3552" heading="43410" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="102044" y="102232" z="-3544" heading="32651" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="101545" y="102399" z="-3510" heading="25419" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="101203" y="102683" z="-3464" heading="25643" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="101150" y="102909" z="-3440" heading="16238" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="101387" y="103209" z="-3444" heading="4686" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="101838" y="103405" z="-3478" heading="4272" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="101983" y="103859" z="-3450" heading="14002" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="102243" y="104261" z="-3434" heading="8718" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="102408" y="104446" z="-3429" heading="8718" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="102507" y="104850" z="-3385" heading="22586" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="102104" y="104864" z="-3337" heading="36959" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="101733" y="104675" z="-3295" heading="38713" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="101326" y="104392" z="-3285" heading="38932" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="101046" y="104183" z="-3275" heading="40008" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="100615" y="103992" z="-3236" heading="29936" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="100236" y="104045" z="-3169" heading="43898" respawnTime="60sec" /> <!-- Guardian Basilisk -->
-			<npc id="20552" x="100272" y="103611" z="-3248" heading="49534" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="99924" y="103325" z="-3266" heading="32356" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="99507" y="103558" z="-3182" heading="23901" respawnTime="60sec" /> <!-- Guardian Basilisk -->
-			<npc id="20552" x="99299" y="103760" z="-3114" heading="24886" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="99088" y="104163" z="-2990" heading="18067" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="99198" y="104527" z="-2913" heading="7776" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="99661" y="104797" z="-2922" heading="3754" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="100097" y="105022" z="-2955" heading="5408" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="100561" y="105496" z="-2962" heading="11890" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="100630" y="105956" z="-2892" heading="19727" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="100352" y="106333" z="-2737" heading="21936" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="100519" y="106621" z="-2703" heading="5357" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20552" x="100608" y="106661" z="-2714" heading="4533" respawnTime="60sec" /> <!-- Fettered Soul -->
 			<npc id="20553" x="100945" y="106919" z="-2740" heading="2630" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20552" x="101178" y="106982" z="-2777" heading="1749" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="101626" y="106845" z="-2876" heading="60686" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="102049" y="106746" z="-2965" heading="53996" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="102339" y="106369" z="-3078" heading="57369" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="102622" y="105936" z="-3199" heading="57228" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="102622" y="105936" z="-3199" heading="57228" respawnTime="60sec" /> <!-- Fettered Soul -->
 			<npc id="20553" x="102981" y="105607" z="-3282" heading="58417" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="103315" y="105254" z="-3360" heading="55261" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20552" x="103544" y="104826" z="-3436" heading="54827" respawnTime="60sec" /> <!-- Fettered Soul -->
@@ -205,21 +218,14 @@
 			<npc id="20553" x="103263" y="107768" z="-3052" heading="35237" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="102875" y="107560" z="-3006" heading="39115" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="102468" y="107275" z="-2972" heading="39754" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="102538" y="106330" z="-3126" heading="49661" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="102579" y="105337" z="-3287" heading="58838" respawnTime="60sec" /> <!-- Fettered Soul -->
 			<npc id="20553" x="102949" y="105018" z="-3357" heading="57547" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="103316" y="104624" z="-3423" heading="56698" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="103641" y="104256" z="-3483" heading="56718" respawnTime="60sec" /> <!-- Wyrm -->
 			<npc id="20551" x="103817" y="103861" z="-3539" heading="42737" respawnTime="60sec" /> <!-- Road Scavenger -->
-			<npc id="20552" x="103967" y="102986" z="-3621" heading="377" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="104395" y="103179" z="-3636" heading="7885" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="104759" y="103515" z="-3636" heading="62799" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="105237" y="103431" z="-3546" heading="64458" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20552" x="105455" y="103329" z="-3542" heading="60991" respawnTime="60sec" /> <!-- Fettered Soul -->
-			<npc id="20553" x="105929" y="103282" z="-3471" heading="2603" respawnTime="60sec" /> <!-- Windsus -->
 			<npc id="20550" x="106393" y="103384" z="-3342" heading="2215" respawnTime="60sec" /> <!-- Guardian Basilisk -->
 			<npc id="20176" x="106903" y="103423" z="-3193" heading="4678" respawnTime="60sec" /> <!-- Wyrm -->
-			<npc id="20551" x="107337" y="103497" z="-3066" heading="64941" respawnTime="60sec" /> <!-- Road Scavenger -->
 		</group>
 	</spawn>
 </list>

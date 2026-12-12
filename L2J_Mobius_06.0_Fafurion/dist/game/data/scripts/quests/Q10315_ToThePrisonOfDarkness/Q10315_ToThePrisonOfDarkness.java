@@ -32,7 +32,7 @@ import quests.Q10311_PeacefulDaysAreOver.Q10311_PeacefulDaysAreOver;
 /**
  * To the Prison of Darkness (10315)
  * @URL https://l2wiki.com/To_the_Prison_of_Darkness
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10315_ToThePrisonOfDarkness extends Quest
 {
@@ -75,13 +75,23 @@ public class Q10315_ToThePrisonOfDarkness extends Quest
 			}
 			case "32893-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32946-03.html":
 			{
-				giveAdena(player, 279513, false);
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				giveAdena(player, 10062360, false);
 				giveItems(player, EWR, 1);
 				addExpAndSp(player, 4038093, 969);
 				qs.exitQuest(false, true);

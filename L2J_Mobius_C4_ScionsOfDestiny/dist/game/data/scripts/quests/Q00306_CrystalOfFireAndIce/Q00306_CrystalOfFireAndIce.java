@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Crystals of Fire and Ice (306)
+ */
 public class Q00306_CrystalOfFireAndIce extends Quest
 {
 	// Items
@@ -65,11 +68,11 @@ public class Q00306_CrystalOfFireAndIce extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30004-03.htm"))
+		if (event.equals("30004-03.htm") && st.isCreated() && (player.getLevel() >= 17))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30004-06.htm"))
+		else if (event.equals("30004-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

@@ -23,12 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Mode:
- * <ul>
- * <li>0 - add</li>
- * <li>1 - modify</li>
- * <li>2 - quit</li>
- * </ul>
+ * This packet handles the management of members within a party room.<br>
+ * It supports three modes: {@code 0} to add, {@code 1} to modify, and {@code 2} to quit.
  * @author Gnacik
  */
 public class ExManagePartyRoomMember extends ServerPacket
@@ -37,6 +33,14 @@ public class ExManagePartyRoomMember extends ServerPacket
 	private final PartyMatchRoom _room;
 	private final int _mode;
 	
+	/**
+	 * Creates a new {@code ExManagePartyRoomMember} packet.<br>
+	 * This packet handles actions for members in a party match room.<br>
+	 * It supports adding, modifying, or quitting members.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param room The {@code PartyMatchRoom} where the action takes place.
+	 * @param mode The operation type: 0 for add, 1 for modify, and 2 for quit.
+	 */
 	public ExManagePartyRoomMember(Player player, PartyMatchRoom room, int mode)
 	{
 		_player = player;

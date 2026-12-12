@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code Breath} skill effect.<br>
+ * This class manages how the effect modifies character stats over time.
  * @author Sdw
  */
 public class Breath extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of the {@code Breath} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public Breath(StatSet params)
 	{
 		super(params, Stat.BREATH);

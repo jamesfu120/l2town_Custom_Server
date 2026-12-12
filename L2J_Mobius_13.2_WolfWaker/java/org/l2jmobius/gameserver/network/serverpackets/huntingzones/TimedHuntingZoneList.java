@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of active timed hunting zones to the client.<br>
+ * It allows players to see which areas currently have active time-limited events.
  * @author Mobius
  */
 public class TimedHuntingZoneList extends ServerPacket
@@ -42,6 +44,11 @@ public class TimedHuntingZoneList extends ServerPacket
 	private final boolean _isInTimedHuntingZone;
 	final List<TimedHuntingZoneHolder> _timedHuntingZoneList;
 	
+	/**
+	 * Creates a new {@code TimedHuntingZoneList} packet for a specific player.<br>
+	 * This constructor initializes the player data and checks if they are currently in a timed hunting zone.
+	 * @param player The {@code Player} object to associate with this packet.
+	 */
 	public TimedHuntingZoneList(Player player)
 	{
 		_player = player;
@@ -58,9 +65,10 @@ public class TimedHuntingZoneList extends ServerPacket
 		buffer.writeInt(_timedHuntingZoneList.size()); // zone count
 		for (TimedHuntingZoneHolder holder : _timedHuntingZoneList)
 		{
-			buffer.writeInt(holder.getEntryFee() != 0); // required item count
+			final int entryFee = holder.getEntryFee();
+			buffer.writeInt(entryFee != 0); // required item count
 			buffer.writeInt(holder.getEntryItemId());
-			buffer.writeLong(holder.getEntryFee());
+			buffer.writeLong(entryFee);
 			buffer.writeInt(!holder.isWeekly()); // reset cycle
 			buffer.writeInt(holder.getZoneId());
 			buffer.writeInt(holder.getMinLevel());

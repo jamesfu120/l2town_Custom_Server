@@ -33,8 +33,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerSu
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerUnsummonAgathion;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
@@ -87,17 +87,6 @@ public class Q00500_BrothersBoundInChains extends Quest
 		
 		switch (event)
 		{
-			case "buff":
-			{
-				if ((player != null) && (player.getAgathionId() == SIN_EATER))
-				{
-					final Skill skill = SkillData.getInstance().getSkill(HOUR_OF_PENITENCE, 1); // Hour of Penitence
-					skill.activateSkill(player, player);
-					startQuestTimer("buff", 270000, null, player); // Rebuff every 4min30 (retail like)
-				}
-				
-				return null;
-			}
 			case "30981-02.htm":
 			case "30981-03.htm":
 			{
@@ -118,6 +107,11 @@ public class Q00500_BrothersBoundInChains extends Quest
 			}
 			case "30981-06.htm":
 			{
+				if (!qs.isCreated() || (player.getPkKills() == 0) || (player.getReputation() < 0))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -127,7 +121,7 @@ public class Q00500_BrothersBoundInChains extends Quest
 				{
 					takeItems(player, CRUMBS_OF_PENITENCE, -1);
 					player.setPkKills(Math.max(0, player.getPkKills() - getRandom(1, 10)));
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 				}
 				else
 				{
@@ -144,6 +138,36 @@ public class Q00500_BrothersBoundInChains extends Quest
 		}
 		
 		return event;
+	}
+	
+	/**
+	 * Handles the Hour of Penitence buff timer.
+	 * @param event The timer name.
+	 * @param npc The timer NPC.
+	 * @param player The timer player.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "buff":
+			{
+				if (getQuestState(player, false) == null)
+				{
+					return;
+				}
+				
+				if ((player != null) && (player.getAgathionId() == SIN_EATER))
+				{
+					final Skill skill = SkillData.getInstance().getSkill(HOUR_OF_PENITENCE, 1); // Hour of Penitence
+					skill.activateSkill(player, player);
+					startScriptTimer("buff", 270000, player); // Rebuff every 4min30 (retail like)
+				}
+				
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -209,7 +233,7 @@ public class Q00500_BrothersBoundInChains extends Quest
 			return;
 		}
 		
-		startQuestTimer("buff", 2500, null, player);
+		startScriptTimer("buff", 2500, player);
 	}
 	
 	private void onPlayerUnsummonAgathion(OnPlayerUnsummonAgathion event)
@@ -231,7 +255,7 @@ public class Q00500_BrothersBoundInChains extends Quest
 			return;
 		}
 		
-		cancelQuestTimer("buff", null, player);
+		cancelScriptTimer("buff", player);
 		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, HOUR_OF_PENITENCE);
 	}
 	

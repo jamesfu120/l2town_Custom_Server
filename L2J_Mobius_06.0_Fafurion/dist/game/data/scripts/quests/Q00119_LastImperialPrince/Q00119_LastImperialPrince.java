@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00119_LastImperialPrince;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Last Imperial Prince (119)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00119_LastImperialPrince extends Quest
 {
@@ -57,25 +61,30 @@ public class Q00119_LastImperialPrince extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "31453-02.htm":
-			case "31453-03.htm":
-			case "31453-10.html":
+			case "printessa_spirit_q0119_04.htm":
+			case "printessa_spirit_q0119_05.htm":
+			case "printessa_spirit_q0119_09.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "31453-04.html":
+			case "printessa_spirit_q0119_06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "31453-11.html":
+			case "printessa_spirit_q0119_10.html":
 			{
 				if (qs.isCond(2))
 				{
-					giveAdena(player, 150292, true);
-					addExpAndSp(player, 902439, 90067);
+					giveAdena(player, 407970, true);
+					addExpAndSp(player, 1919448, 460);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -83,10 +92,10 @@ public class Q00119_LastImperialPrince extends Quest
 			}
 			case "brooch":
 			{
-				htmltext = hasQuestItems(player, ANTIQUE_BROOCH) ? "32009-02.html" : "32009-03.html";
+				htmltext = hasQuestItems(player, ANTIQUE_BROOCH) ? "frintessa_nurse_q0119_02.html" : "frintessa_nurse_q0119_02a.html";
 				break;
 			}
-			case "32009-04.html":
+			case "frintessa_nurse_q0119_03.html":
 			{
 				if (qs.isCond(1) && hasQuestItems(player, ANTIQUE_BROOCH))
 				{
@@ -111,45 +120,46 @@ public class Q00119_LastImperialPrince extends Quest
 			{
 				if (npc.getId() == NAMELESS_SPIRIT)
 				{
-					htmltext = "31453-06.html";
+					htmltext = "printessa_spirit_q0119_03.html";
 				}
 				break;
 			}
 			case State.CREATED:
 			{
-				htmltext = ((player.getLevel() >= MIN_LEVEL) && hasQuestItems(player, ANTIQUE_BROOCH)) ? "31453-01.htm" : "31453-05.html";
+				htmltext = ((player.getLevel() >= MIN_LEVEL) && hasQuestItems(player, ANTIQUE_BROOCH)) ? "printessa_spirit_q0119_01.htm" : "printessa_spirit_q0119_02.html";
 				break;
 			}
 			case State.STARTED:
 			{
-				if (npc.getId() == NAMELESS_SPIRIT)
+				final int npcId = npc.getId();
+				if (npcId == NAMELESS_SPIRIT)
 				{
 					if (qs.isCond(1))
 					{
 						if (hasQuestItems(player, ANTIQUE_BROOCH))
 						{
-							htmltext = "31453-07.html";
+							htmltext = "printessa_spirit_q0119_07.html";
 						}
 						else
 						{
-							htmltext = "31453-08.html";
-							qs.exitQuest(false, true);
+							htmltext = "printessa_spirit_q0119_07a.html";
+							qs.exitQuest(true, true);
 						}
 					}
 					else if (qs.isCond(2))
 					{
-						htmltext = "31453-09.html";
+						htmltext = "printessa_spirit_q0119_08.html";
 					}
 				}
-				else if (npc.getId() == DEVORIN)
+				else if (npcId == DEVORIN)
 				{
 					if (qs.isCond(1))
 					{
-						htmltext = "32009-01.html";
+						htmltext = "frintessa_nurse_q0119_01.html";
 					}
 					else if (qs.isCond(2))
 					{
-						htmltext = "32009-05.html";
+						htmltext = "frintessa_nurse_q0119_04.html";
 					}
 				}
 				break;

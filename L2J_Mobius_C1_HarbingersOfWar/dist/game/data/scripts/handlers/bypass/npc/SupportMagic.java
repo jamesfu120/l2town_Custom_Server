@@ -27,9 +27,12 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
+ * Handles the logic for NPCs that perform support magic actions.<br>
+ * This class manages how specific {@code Npc} entities cast skills to assist players.
  * @author Mobius
  */
 public class SupportMagic implements IBypassHandler
@@ -43,6 +46,15 @@ public class SupportMagic implements IBypassHandler
 	private static final int LOWEST_LEVEL = 8;
 	private static final int HIGHEST_LEVEL = 24;
 	
+	/**
+	 * Handles the support magic command for players interacting with an {@code Npc}.<br>
+	 * It checks the player level and class to apply specific buffs.<br>
+	 * Returns {@code true} if the command was processed successfully.
+	 * @param command The name of the command sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was handled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -77,13 +89,13 @@ public class SupportMagic implements IBypassHandler
 				return false;
 			}
 			
-			if ((player.getLevel() >= 8) && (player.getLevel() <= 24))
+			if ((level >= 8) && (level <= 24))
 			{
 				SkillData.getInstance().getSkill(1204, 1).applyEffects(npc, player); // WindWalk
 				player.sendPacket(new MagicSkillUse(npc, player, 1204, 1, 0, 0));
 			}
 			
-			if ((player.getLevel() >= 11) && (player.getLevel() <= 24))
+			if ((level >= 11) && (level <= 24))
 			{
 				SkillData.getInstance().getSkill(1040, 1).applyEffects(npc, player); // Shield
 				player.sendPacket(new MagicSkillUse(npc, player, 1040, 1, 0, 0));
@@ -91,25 +103,25 @@ public class SupportMagic implements IBypassHandler
 			
 			if (player.isInCategory(CategoryType.BEGINNER_MAGE))
 			{
-				if ((player.getLevel() >= 12) && (player.getLevel() <= 23))
+				if ((level >= 12) && (level <= 23))
 				{
 					SkillData.getInstance().getSkill(1048, 1).applyEffects(npc, player); // Bless the Soul
 					player.sendPacket(new MagicSkillUse(npc, player, 1048, 1, 0, 0));
 				}
 				
-				if ((player.getLevel() >= 13) && (player.getLevel() <= 22))
+				if ((level >= 13) && (level <= 22))
 				{
 					SkillData.getInstance().getSkill(1085, 1).applyEffects(npc, player); // Acumen
 					player.sendPacket(new MagicSkillUse(npc, player, 1085, 1, 0, 0));
 				}
 				
-				if ((player.getLevel() >= 14) && (player.getLevel() <= 21))
+				if ((level >= 14) && (level <= 21))
 				{
 					SkillData.getInstance().getSkill(1078, 1).applyEffects(npc, player); // Concentration
 					player.sendPacket(new MagicSkillUse(npc, player, 1078, 1, 0, 0));
 				}
 				
-				if ((player.getLevel() >= 15) && (player.getLevel() <= 20))
+				if ((level >= 15) && (level <= 20))
 				{
 					SkillData.getInstance().getSkill(1059, 1).applyEffects(npc, player); // Empower
 					player.sendPacket(new MagicSkillUse(npc, player, 1059, 1, 0, 0));
@@ -117,40 +129,45 @@ public class SupportMagic implements IBypassHandler
 			}
 			else
 			{
-				if ((player.getLevel() >= 12) && (player.getLevel() <= 23))
+				if ((level >= 12) && (level <= 23))
 				{
 					SkillData.getInstance().getSkill(1045, 1).applyEffects(npc, player); // Bless the Body
 					player.sendPacket(new MagicSkillUse(npc, player, 1045, 1, 0, 0));
 				}
 				
-				if ((player.getLevel() >= 13) && (player.getLevel() <= 22))
+				if ((level >= 13) && (level <= 22))
 				{
 					SkillData.getInstance().getSkill(1068, 1).applyEffects(npc, player); // Might
 					player.sendPacket(new MagicSkillUse(npc, player, 1068, 1, 0, 0));
 				}
 				
-				if ((player.getLevel() >= 14) && (player.getLevel() <= 21))
+				if ((level >= 14) && (level <= 21))
 				{
 					SkillData.getInstance().getSkill(1044, 1).applyEffects(npc, player); // Regeneration
 					player.sendPacket(new MagicSkillUse(npc, player, 1044, 1, 0, 0));
 				}
 				
-				if ((player.getLevel() >= 15) && (player.getLevel() <= 20))
+				if ((level >= 15) && (level <= 20))
 				{
 					SkillData.getInstance().getSkill(1086, 1).applyEffects(npc, player); // Haste
 					player.sendPacket(new MagicSkillUse(npc, player, 1086, 1, 0, 0));
 				}
 			}
 			
-			if ((player.getLevel() >= 16) && (player.getLevel() <= 19))
+			if ((level >= 16) && (level <= 19))
 			{
-				SkillData.getInstance().getSkill(67, 1).applyEffects(npc, player); // Life Cubic
+				SkillCaster.triggerCast(player, player, SkillData.getInstance().getSkill(4338, 1)); // Life Cubic
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

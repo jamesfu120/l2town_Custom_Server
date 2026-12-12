@@ -1,24 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.conditions;
 
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
@@ -29,14 +34,26 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Sdw
+ * Skill condition allowing a Siege Golem summon only during a siege the casters clan is attacking.
+ * @author Sdw, Mobius
  */
 public class CanSummonSiegeGolemSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a {@code CanSummonSiegeGolemSkillCondition} from the given parameters.
+	 * @param params The {@code StatSet} of condition parameters.
+	 */
 	public CanSummonSiegeGolemSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks whether the caster may summon a Siege Golem, requiring an alive clan member at a castle or fort siege their clan is attacking.
+	 * @param caster The {@code Creature} casting the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted.
+	 * @return {@code true} if the summon is allowed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -69,9 +86,20 @@ public class CanSummonSiegeGolemSkillCondition implements ISkillCondition
 			player.sendPacket(SystemMessageId.INVALID_TARGET);
 			canSummonSiegeGolem = false;
 		}
-		else if ((player.getClanId() != 0) && (((castle != null) && (castle.getSiege().getAttackerClan(player.getClanId()) == null)) || ((fort != null) && (fort.getSiege().getAttackerClan(player.getClanId()) == null))))
+		else
 		{
-			player.sendPacket(SystemMessageId.INVALID_TARGET);
+			final int clanId = player.getClanId();
+			if ((clanId != 0) && (((castle != null) && (castle.getSiege().getAttackerClan(clanId) == null)) || ((fort != null) && (fort.getSiege().getAttackerClan(clanId) == null))))
+			{
+				player.sendPacket(SystemMessageId.INVALID_TARGET);
+				canSummonSiegeGolem = false;
+			}
+		}
+		
+		// Siege weapons are summoned outside the castle walls.
+		if (canSummonSiegeGolem && player.isInsideZone(ZoneId.CASTLE))
+		{
+			player.sendPacket(SystemMessageId.YOU_MAY_NOT_SUMMON_FROM_YOUR_CURRENT_LOCATION);
 			canSummonSiegeGolem = false;
 		}
 		

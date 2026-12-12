@@ -21,7 +21,9 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionLogicOr.
+ * This class represents a logical OR condition for game mechanics.<br>
+ * It evaluates to {@code true} if any of its child conditions are met.<br>
+ * Use this to group multiple requirements where only one needs to be satisfied.
  * @author mkizub
  */
 public class ConditionLogicOr extends Condition
@@ -30,8 +32,10 @@ public class ConditionLogicOr extends Condition
 	public Condition[] conditions = _emptyConditions;
 	
 	/**
-	 * Adds the.
-	 * @param condition the condition
+	 * Adds a new {@code Condition} to the list of conditions.<br>
+	 * This method ignores the request if the provided {@code condition} is {@code null}.<br>
+	 * It also links the current listener to the new {@code Condition}.
+	 * @param condition The {@code Condition} to be added.
 	 */
 	public void add(Condition condition)
 	{
@@ -52,6 +56,12 @@ public class ConditionLogicOr extends Condition
 		conditions = tmp;
 	}
 	
+	/**
+	 * Sets the listener for this condition.<br>
+	 * This method also updates the listeners for all nested conditions.<br>
+	 * If {@code null} is passed, it removes the listener from all components.
+	 * @param listener The {@code ConditionListener} to assign.
+	 */
 	@Override
 	void setListener(ConditionListener listener)
 	{
@@ -73,6 +83,17 @@ public class ConditionLogicOr extends Condition
 		super.setListener(listener);
 	}
 	
+	/**
+	 * Checks if any of the registered conditions are met.<br>
+	 * It iterates through all conditions in the list.<br>
+	 * If at least one condition returns {@code true}, the method returns {@code true}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if any condition is satisfied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

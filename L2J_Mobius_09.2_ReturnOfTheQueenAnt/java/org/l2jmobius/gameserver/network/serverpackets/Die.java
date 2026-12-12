@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a {@code Creature} dies.<br>
+ * It contains information regarding the death event for synchronization.
  * @author Mobius
  */
 public class Die extends ServerPacket
@@ -43,6 +45,12 @@ public class Die extends ServerPacket
 	private int _flags = 0;
 	private int _delayFeather = 0;
 	
+	/**
+	 * Creates a new {@code Die} packet for a specific creature.<br>
+	 * This constructor calculates the death destination and resurrection status based on the {@code Creature}.<br>
+	 * It determines if the entity should return to a village, clan hall, castle, or fortress.
+	 * @param creature The {@code Creature} that has died.
+	 */
 	public Die(Creature creature)
 	{
 		_objectId = creature.getObjectId();

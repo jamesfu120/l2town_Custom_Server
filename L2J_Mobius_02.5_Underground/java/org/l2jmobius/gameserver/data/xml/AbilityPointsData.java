@@ -29,18 +29,31 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.data.holders.RangeAbilityPointsHolder;
 
 /**
+ * This class handles the loading and parsing of ability point data from XML files.<br>
+ * It maps configuration values into {@code RangeAbilityPointsHolder} objects for use in the game server.
  * @author UnAfraid
  */
 public class AbilityPointsData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(AbilityPointsData.class.getName());
+	
 	private final List<RangeAbilityPointsHolder> _points = new ArrayList<>();
 	
+	/**
+	 * This is a protected constructor for the {@code AbilityPointsData} class.<br>
+	 * It initializes the data by calling the {@code load()} method.<br>
+	 * Use this constructor only when creating internal instances of the data.
+	 */
 	protected AbilityPointsData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the ability points data from the configuration file.<br>
+	 * This method clears existing data before parsing the XML file.<br>
+	 * It logs the total number of range fees loaded to the logger.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -49,6 +62,13 @@ public class AbilityPointsData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _points.size() + " range fees.");
 	}
 	
+	/**
+	 * Parses the XML data from a {@code Document} object.<br>
+	 * This method populates the internal list of ability points.<br>
+	 * It reads values from the file structure provided by the {@code File} parameter.
+	 * @param document The {@code Document} containing the XML content to parse.
+	 * @param file The {@code File} associated with the parsed data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -71,6 +91,12 @@ public class AbilityPointsData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Finds the correct {@code RangeAbilityPointsHolder} for a specific point value.<br>
+	 * It searches through all loaded holders to find one that contains the given points.
+	 * @param points The number of points to check.
+	 * @return The matching {@code RangeAbilityPointsHolder} or {@code null} if no range is found.
+	 */
 	public RangeAbilityPointsHolder getHolder(int points)
 	{
 		for (RangeAbilityPointsHolder holder : _points)
@@ -84,6 +110,14 @@ public class AbilityPointsData implements IXmlReader
 		return null;
 	}
 	
+	/**
+	 * Calculates the cost for a specific amount of ability points.<br>
+	 * This method determines the price based on the provided {@code value}.<br>
+	 * It looks up the corresponding data in the internal list.<br>
+	 * If no specific data is found, it returns a default fallback price.
+	 * @param value The current number of ability points.
+	 * @return The cost as a {@code long} value.
+	 */
 	public long getPrice(int value)
 	{
 		final int points = value + 1; // for next point
@@ -103,6 +137,11 @@ public class AbilityPointsData implements IXmlReader
 		return holder.getSP();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code AbilityPointsData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code AbilityPointsData}.
+	 */
 	public static AbilityPointsData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

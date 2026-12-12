@@ -28,28 +28,54 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Physical Mute effect implementation.
+ * This class handles the {@code PhysicalMute} effect.<br>
+ * It prevents a target from performing physical actions while the effect is active.
  * @author -Nemesiss-, Mobius
  */
 public class PhysicalMute extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code PhysicalMute} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public PhysicalMute(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.PSYCHICAL_MUTED}.
+	 * @return The long value representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.PSYCHICAL_MUTED.getMask();
 	}
 	
+	/**
+	 * Checks if the effect can be applied to the target.<br>
+	 * Raid bosses are immune, checked here so that the effect flag is not applied to them either.
+	 * @param effector The {@code Creature} casting the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
-		// Raids are immune, checked here so that the effect flag is not applied to them either.
 		return (effected != null) && !effected.isRaid();
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * If valid, it notifies the target that their actions are muted.
+	 * @param effector The {@code Creature} who triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 * @param item The {@code Item} used to apply the effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

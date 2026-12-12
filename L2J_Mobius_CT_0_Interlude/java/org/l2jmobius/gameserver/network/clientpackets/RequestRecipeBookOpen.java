@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.RecipeManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * This packet is sent by the client to request opening the recipe book.<br>
+ * It triggers the server to provide the player with available crafting recipes.
+ */
 public class RequestRecipeBookOpen extends ClientPacket
 {
 	private boolean _isDwarvenCraft;
@@ -43,7 +47,7 @@ public class RequestRecipeBookOpen extends ClientPacket
 			return;
 		}
 		
-		if (player.isCastingNow() || player.isCastingSimultaneouslyNow())
+		if (player.isCastingNow())
 		{
 			player.sendPacket(SystemMessageId.A_RECIPE_BOOK_MAY_NOT_BE_USED_WHILE_USING_A_SKILL);
 			return;

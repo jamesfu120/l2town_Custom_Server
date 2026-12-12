@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to put player to stand up.
+ * This task is responsible for making a {@code Player} character stand up.<br>
+ * It handles the transition from a crouching or lying state to a standing position.
  * @author UnAfraid
  */
 public class StandUpTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to make a player stand up.<br>
+	 * This constructor initializes the task with a specific {@code Player}.
+	 * @param player The {@code Player} who will perform the stand up action.
+	 */
 	public StandUpTask(Player player)
 	{
 		_player = player;

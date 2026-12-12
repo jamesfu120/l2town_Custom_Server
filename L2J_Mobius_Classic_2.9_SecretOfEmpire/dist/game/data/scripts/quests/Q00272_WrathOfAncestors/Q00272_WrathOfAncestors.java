@@ -60,7 +60,7 @@ public class Q00272_WrathOfAncestors extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30572-04.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("30572-04.htm") && qs.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.type;
 
 /**
- * Crystal Type enumerated.
+ * This enum defines the different types of crystals available in the game.<br>
+ * It is used to categorize crystal items throughout the server.
  * @author Adry_85
  */
 public enum CrystalType
@@ -36,6 +37,14 @@ public enum CrystalType
 	private final int _crystalEnchantBonusArmor;
 	private final int _crystalEnchantBonusWeapon;
 	
+	/**
+	 * Creates a new {@code CrystalType} instance.<br>
+	 * This constructor initializes the properties of the crystal.
+	 * @param level The numerical level of the crystal.
+	 * @param crystalId The unique identification number for the crystal.
+	 * @param crystalEnchantBonusArmor The amount of armor bonus provided by the enchantment.
+	 * @param crystalEnchantBonusWeapon The amount of weapon bonus provided by the enchantment.
+	 */
 	CrystalType(int level, int crystalId, int crystalEnchantBonusArmor, int crystalEnchantBonusWeapon)
 	{
 		_level = level;
@@ -45,8 +54,9 @@ public enum CrystalType
 	}
 	
 	/**
-	 * Gets the crystal type ID.
-	 * @return the crystal type ID
+	 * Retrieves the level of this {@code CrystalType}.<br>
+	 * This value represents the numerical rank of the crystal.
+	 * @return The integer level associated with this crystal.
 	 */
 	public int getLevel()
 	{
@@ -54,29 +64,52 @@ public enum CrystalType
 	}
 	
 	/**
-	 * Gets the item ID of the crystal.
-	 * @return the item ID of the crystal
+	 * Retrieves the unique identification number for this {@code CrystalType}.<br>
+	 * This value corresponds to the internal ID used by the game engine.
+	 * @return The integer ID of the crystal.
 	 */
 	public int getCrystalId()
 	{
 		return _crystalId;
 	}
 	
+	/**
+	 * Retrieves the armor bonus provided by this crystal type.<br>
+	 * This value is used during the enchantment process.
+	 * @return the amount of bonus armor as an {@code int}.
+	 */
 	public int getCrystalEnchantBonusArmor()
 	{
 		return _crystalEnchantBonusArmor;
 	}
 	
+	/**
+	 * Retrieves the weapon enchantment bonus for this {@code CrystalType}.<br>
+	 * This value represents the specific power boost applied to weapons.
+	 * @return The integer value of the weapon enchantment bonus.
+	 */
 	public int getCrystalEnchantBonusWeapon()
 	{
 		return _crystalEnchantBonusWeapon;
 	}
 	
+	/**
+	 * Checks if this crystal has a higher level than another.<br>
+	 * It compares the {@code _level} value of two {@code CrystalType} objects.
+	 * @param crystalType The other crystal to compare against.
+	 * @return {@code true} if this crystal's level is strictly greater than the provided crystal, otherwise {@code false}.
+	 */
 	public boolean isGreater(CrystalType crystalType)
 	{
 		return getLevel() > crystalType.getLevel();
 	}
 	
+	/**
+	 * Checks if this crystal type has a lower level than another.<br>
+	 * It compares the {@code _level} value of two {@code CrystalType} constants.
+	 * @param crystalType The other {@code CrystalType} to compare against.
+	 * @return {@code true} if this crystal's level is strictly less than the provided type, {@code false} otherwise.
+	 */
 	public boolean isLesser(CrystalType crystalType)
 	{
 		return getLevel() < crystalType.getLevel();

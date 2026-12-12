@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Testimony Of Fate (219)
+ */
 public class Q00219_TestimonyOfFate extends Quest
 {
 	// NPCs
@@ -137,25 +140,34 @@ public class Q00219_TestimonyOfFate extends Quest
 		{
 			case "30476-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 37) || (player.getPlayerClass().level() != 1))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, KAIRA_LETTER, 1);
-				if (!player.getVariables().getBoolean("secondClassChange37", false))
-				{
-					htmltext = "30476-05a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_37.get(player.getRace().ordinal()));
-					player.getVariables().set("secondClassChange37", true);
-				}
 				break;
 			}
 			case "30114-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ALDER_SKULL_2))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
-				takeItems(player, ALDER_SKULL_2, 1);
+				takeItems(player, ALDER_SKULL_2, -1);
 				giveItems(player, ALDER_RECEIPT, 1);
 				break;
 			}
 			case "30476-12.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				if (player.getLevel() < 38)
 				{
 					htmltext = "30476-13.htm";
@@ -165,36 +177,56 @@ public class Q00219_TestimonyOfFate extends Quest
 				else
 				{
 					st.setCond(15, true);
-					takeItems(player, REVELATIONS_MANUSCRIPT, 1);
+					takeItems(player, REVELATIONS_MANUSCRIPT, -1);
 					giveItems(player, KAIRA_RECOMMENDATION, 1);
 				}
 				break;
 			}
 			case "30419-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, THIFIELL_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(17, true);
-				takeItems(player, THIFIELL_LETTER, 1);
+				takeItems(player, THIFIELL_LETTER, -1);
 				giveItems(player, ARKENIA_NOTE, 1);
 				break;
 			}
 			case "31845-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ARKENIA_NOTE) || hasQuestItems(player, PIXY_GARNET))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, PIXY_GARNET, 1);
 				break;
 			}
 			case "31850-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ARKENIA_NOTE) || hasQuestItems(player, BLIGHT_TREANT_SEED))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, BLIGHT_TREANT_SEED, 1);
 				break;
 			}
 			case "30419-05.htm":
 			{
+				if (!st.isCond(17) || !hasQuestItems(player, ARKENIA_NOTE, BLIGHT_TREANT_SAP, RED_FAIRY_DUST))
+				{
+					break;
+				}
+				
 				st.setCond(18, true);
-				takeItems(player, ARKENIA_NOTE, 1);
-				takeItems(player, BLIGHT_TREANT_SAP, 1);
-				takeItems(player, RED_FAIRY_DUST, 1);
+				takeItems(player, ARKENIA_NOTE, -1);
+				takeItems(player, BLIGHT_TREANT_SAP, -1);
+				takeItems(player, RED_FAIRY_DUST, -1);
 				giveItems(player, ARKENIA_LETTER, 1);
 				break;
 			}
@@ -250,7 +282,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30476-09.htm";
 							st.setCond(10, true);
-							takeItems(player, ALDER_SKULL_1, 1);
+							takeItems(player, ALDER_SKULL_1, -1);
 							addSpawn(ALDER_SPIRIT, player, false, 0);
 						}
 						else if ((cond > 9) && (cond < 13))
@@ -271,8 +303,8 @@ public class Q00219_TestimonyOfFate extends Quest
 							{
 								htmltext = "30476-12.htm";
 								st.setCond(15, true);
-								takeItems(player, KAIRA_INSTRUCTIONS, 1);
-								takeItems(player, REVELATIONS_MANUSCRIPT, 1);
+								takeItems(player, KAIRA_INSTRUCTIONS, -1);
+								takeItems(player, REVELATIONS_MANUSCRIPT, -1);
 								giveItems(player, KAIRA_RECOMMENDATION, 1);
 							}
 						}
@@ -292,7 +324,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30614-01.htm";
 							st.setCond(2, true);
-							takeItems(player, KAIRA_LETTER, 1);
+							takeItems(player, KAIRA_LETTER, -1);
 							giveItems(player, METHEUS_FUNERAL_JAR, 1);
 						}
 						else if (cond == 2)
@@ -304,7 +336,7 @@ public class Q00219_TestimonyOfFate extends Quest
 							htmltext = "30614-03.htm";
 							st.setCond(4);
 							st.setCond(5, true);
-							takeItems(player, KASANDRA_REMAINS, 1);
+							takeItems(player, KASANDRA_REMAINS, -1);
 							giveItems(player, HERBALISM_TEXTBOOK, 1);
 						}
 						else if ((cond > 3) && (cond < 8))
@@ -315,7 +347,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30614-05.htm";
 							st.setCond(9, true);
-							takeItems(player, BELLADONNA, 1);
+							takeItems(player, BELLADONNA, -1);
 							giveItems(player, ALDER_SKULL_1, 1);
 						}
 						else if (cond > 8)
@@ -330,7 +362,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30463-01.htm";
 							st.setCond(6, true);
-							takeItems(player, HERBALISM_TEXTBOOK, 1);
+							takeItems(player, HERBALISM_TEXTBOOK, -1);
 							giveItems(player, IXIA_LIST, 1);
 						}
 						else if (cond == 6)
@@ -341,7 +373,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30463-03.htm";
 							st.setCond(8, true);
-							takeItems(player, IXIA_LIST, 1);
+							takeItems(player, IXIA_LIST, -1);
 							takeItems(player, DEAD_SEEKER_DUNG, -1);
 							takeItems(player, MARSH_SPIDER_FLUIDS, -1);
 							takeItems(player, MEDUSA_ICHOR, -1);
@@ -392,7 +424,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30210-01.htm";
 							st.setCond(13, true);
-							takeItems(player, ALDER_RECEIPT, 1);
+							takeItems(player, ALDER_RECEIPT, -1);
 							giveItems(player, REVELATIONS_MANUSCRIPT, 1);
 						}
 						else if (cond > 12)
@@ -407,7 +439,7 @@ public class Q00219_TestimonyOfFate extends Quest
 						{
 							htmltext = "30358-01.htm";
 							st.setCond(16, true);
-							takeItems(player, KAIRA_RECOMMENDATION, 1);
+							takeItems(player, KAIRA_RECOMMENDATION, -1);
 							giveItems(player, PALUS_CHARM, 1);
 							giveItems(player, THIFIELL_LETTER, 1);
 						}
@@ -422,10 +454,11 @@ public class Q00219_TestimonyOfFate extends Quest
 						else if (cond == 18)
 						{
 							htmltext = "30358-04.htm";
-							takeItems(player, PALUS_CHARM, 1);
-							takeItems(player, ARKENIA_LETTER, 1);
+							takeItems(player, PALUS_CHARM, -1);
+							takeItems(player, ARKENIA_LETTER, -1);
 							giveItems(player, MARK_OF_FATE, 1);
 							addExpAndSp(player, 68183, 1750);
+							giveItems(player, DIMENSIONAL_DIAMOND, 16);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -461,7 +494,7 @@ public class Q00219_TestimonyOfFate extends Quest
 									takeItems(player, GRANDIS_SKULL, -1);
 									takeItems(player, KARUL_BUGBEAR_SKULL, -1);
 									takeItems(player, LETO_OVERLORD_SKULL, -1);
-									takeItems(player, PIXY_GARNET, 1);
+									takeItems(player, PIXY_GARNET, -1);
 									giveItems(player, RED_FAIRY_DUST, 1);
 								}
 								else
@@ -495,7 +528,7 @@ public class Q00219_TestimonyOfFate extends Quest
 									htmltext = "31850-04.htm";
 									playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 									takeItems(player, BLACK_WILLOW_LEAF, 1);
-									takeItems(player, BLIGHT_TREANT_SEED, 1);
+									takeItems(player, BLIGHT_TREANT_SEED, -1);
 									giveItems(player, BLIGHT_TREANT_SAP, 1);
 								}
 								else
@@ -549,7 +582,7 @@ public class Q00219_TestimonyOfFate extends Quest
 				if (st.isCond(2))
 				{
 					st.setCond(3, true);
-					takeItems(player, METHEUS_FUNERAL_JAR, 1);
+					takeItems(player, METHEUS_FUNERAL_JAR, -1);
 					giveItems(player, KASANDRA_REMAINS, 1);
 				}
 				break;

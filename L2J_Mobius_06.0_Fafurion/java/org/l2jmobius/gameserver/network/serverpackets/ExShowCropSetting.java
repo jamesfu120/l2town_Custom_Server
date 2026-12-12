@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send crop setting information to the client.<br>
+ * It provides details regarding {@code Seed} and {@code CropProcure} configurations.
  * @author l3x
  */
 public class ExShowCropSetting extends ServerPacket
@@ -37,6 +39,12 @@ public class ExShowCropSetting extends ServerPacket
 	private final Map<Integer, CropProcure> _current = new HashMap<>();
 	private final Map<Integer, CropProcure> _next = new HashMap<>();
 	
+	/**
+	 * Creates a new {@code ExShowCropSetting} object for a specific manor.<br>
+	 * This constructor initializes the current and next crop data based on the provided ID.<br>
+	 * It retrieves all seeds associated with the manor from {@code CastleManorManager}.
+	 * @param manorId The unique identifier of the manor.
+	 */
 	public ExShowCropSetting(int manorId)
 	{
 		final CastleManorManager manor = CastleManorManager.getInstance();
@@ -68,7 +76,8 @@ public class ExShowCropSetting extends ServerPacket
 		buffer.writeInt(_seeds.size()); // size
 		for (Seed s : _seeds)
 		{
-			buffer.writeInt(s.getCropId()); // crop id
+			final int cropId = s.getCropId();
+			buffer.writeInt(cropId); // crop id
 			buffer.writeInt(s.getLevel()); // seed level
 			buffer.writeByte(1);
 			buffer.writeInt(s.getReward(1)); // reward 1 id
@@ -80,9 +89,9 @@ public class ExShowCropSetting extends ServerPacket
 			buffer.writeInt((int) s.getCropMaxPrice()); // max crop price
 			
 			// Current period
-			if (_current.containsKey(s.getCropId()))
+			if (_current.containsKey(cropId))
 			{
-				final CropProcure cp = _current.get(s.getCropId());
+				final CropProcure cp = _current.get(cropId);
 				buffer.writeLong(cp.getStartAmount()); // buy
 				buffer.writeLong(cp.getPrice()); // price
 				buffer.writeByte(cp.getReward()); // reward
@@ -95,9 +104,9 @@ public class ExShowCropSetting extends ServerPacket
 			}
 			
 			// Next period
-			if (_next.containsKey(s.getCropId()))
+			if (_next.containsKey(cropId))
 			{
-				final CropProcure cp = _next.get(s.getCropId());
+				final CropProcure cp = _next.get(cropId);
 				buffer.writeLong(cp.getStartAmount()); // buy
 				buffer.writeLong(cp.getPrice()); // price
 				buffer.writeByte(cp.getReward()); // reward

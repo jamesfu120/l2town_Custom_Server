@@ -59,12 +59,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ShortBuffStatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadSpelledInfo;
 
 /**
- * Effect lists.<br>
- * Holds all the buff infos that are affecting a creature.<br>
- * Manages the logic that controls whether a buff is added, remove, replaced or set inactive.<br>
- * Uses maps with skill ID as key and buff info DTO as value to avoid iterations.<br>
- * Uses Double-Checked Locking to avoid useless initialization and synchronization issues and overhead.<br>
- * Methods may resemble List interface, although it doesn't implement such interface.
+ * Holds all the buff information affecting a {@code Creature}.<br>
+ * Manages logic for adding, removing, replacing, or deactivating buffs.<br>
+ * Uses maps with skill IDs as keys to optimize lookups and avoid unnecessary iterations.
  * @author Zoey76, Mobius
  */
 public class EffectList
@@ -105,8 +102,9 @@ public class EffectList
 	private final AtomicBoolean _updateAbnormalStatus = new AtomicBoolean();
 	
 	/**
-	 * Constructor for effect list.
-	 * @param owner the creature that owns this effect list
+	 * Creates a new {@code EffectList} for a specific creature.<br>
+	 * This constructor initializes the list with the provided {@code Creature} as its owner.
+	 * @param owner The {@code Creature} that will own this effect list.
 	 */
 	public EffectList(Creature owner)
 	{
@@ -114,8 +112,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets passive effects.
-	 * @return an unmodifiable set containing all passives.
+	 * Retrieves the set of passive effects for this entity.<br>
+	 * The returned set is unmodifiable to prevent direct changes.
+	 * @return a {@code Set} of {@code BuffInfo} objects representing passive effects.
 	 */
 	public Set<BuffInfo> getPassives()
 	{
@@ -123,8 +122,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets option effects.
-	 * @return an unmodifiable set containing all options.
+	 * Retrieves the set of active options for this creature.<br>
+	 * The returned set is unmodifiable to prevent direct changes.
+	 * @return a {@code Set} of {@code BuffInfo} objects representing the current options.
 	 */
 	public Set<BuffInfo> getOptions()
 	{
@@ -132,8 +132,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets all the active effects on this effect list.
-	 * @return an unmodifiable set containing all the active effects on this effect list
+	 * Retrieves the collection of active effects.<br>
+	 * This method returns an unmodifiable view of the internal effect list.
+	 * @return a {@code Collection} of {@code BuffInfo} objects.
 	 */
 	public Collection<BuffInfo> getEffects()
 	{
@@ -141,8 +142,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets all the active positive effects on this effect list.
-	 * @return all the buffs on this effect list
+	 * Retrieves a list of all active buffs for the creature.<br>
+	 * This method filters the active effects to include only those with a buff type.
+	 * @return A {@code List} containing all {@code BuffInfo} objects that are classified as buffs.
 	 */
 	public List<BuffInfo> getBuffs()
 	{
@@ -159,8 +161,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets all the active positive effects on this effect list.
-	 * @return all the dances songs on this effect list
+	 * Retrieves a list of all active dance effects.<br>
+	 * This method filters the active buffs to find those with a dance type.
+	 * @return A {@code List} of {@code BuffInfo} objects representing dances.
 	 */
 	public List<BuffInfo> getDances()
 	{
@@ -177,8 +180,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets all the active negative effects on this effect list.
-	 * @return all the debuffs on this effect list
+	 * Retrieves a list of all active debuffs.<br>
+	 * This method filters the active effects to find those with a debuff type.
+	 * @return A {@code List} containing all {@code BuffInfo} objects that are classified as debuffs.
 	 */
 	public List<BuffInfo> getDebuffs()
 	{
@@ -195,9 +199,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Verifies if this effect list contains the given skill ID.
-	 * @param skillId the skill ID to verify
-	 * @return {@code true} if the skill ID is present in the effect list (includes active and passive effects), {@code false} otherwise
+	 * Checks if the creature is currently affected by a specific skill.<br>
+	 * This method searches through both active and passive buffs.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @return {@code true} if the skill is found, otherwise {@code false}.
 	 */
 	public boolean isAffectedBySkill(int skillId)
 	{
@@ -221,9 +226,11 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the first {@code BuffInfo} found in this effect list.
-	 * @param skillId the skill ID
-	 * @return {@code BuffInfo} of the first active or passive effect found.
+	 * Retrieves the {@code BuffInfo} associated with a specific skill ID.<br>
+	 * This method searches through both active and passive buffs.<br>
+	 * It returns the first matching buff found or {@code null} if no match exists.
+	 * @param skillId The unique identifier of the skill to search for.
+	 * @return The {@code BuffInfo} object, or {@code null} if not found.
 	 */
 	public BuffInfo getBuffInfoBySkillId(int skillId)
 	{
@@ -247,9 +254,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Check if any active {@code BuffInfo} of this {@code AbnormalType} exists.
-	 * @param type the abnormal skill type
-	 * @return {@code true} if there is any {@code BuffInfo} matching the specified {@code AbnormalType}, {@code false} otherwise
+	 * Checks if the creature has a specific abnormal type.<br>
+	 * This method looks for the {@code AbnormalType} in the current effects.
+	 * @param type The {@code AbnormalType} to check for.
+	 * @return {@code true} if the type is present, otherwise {@code false}.
 	 */
 	public boolean hasAbnormalType(AbnormalType type)
 	{
@@ -257,9 +265,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Check if any active {@code BuffInfo} of this {@code AbnormalType} exists.
-	 * @param types the abnormal skill type
-	 * @return {@code true} if there is any {@code BuffInfo} matching one of the specified {@code AbnormalType}s, {@code false} otherwise
+	 * Checks if any of the provided types exist in the stacked effects.<br>
+	 * It iterates through all current abnormal types to find a match.
+	 * @param types The collection of {@code AbnormalType} values to check.
+	 * @return {@code true} if at least one matching type is found, otherwise {@code false}.
 	 */
 	public boolean hasAbnormalType(Collection<AbnormalType> types)
 	{
@@ -275,9 +284,12 @@ public class EffectList
 	}
 	
 	/**
-	 * @param type the {@code AbnormalType} to match for.
-	 * @param filter any additional filters to match for once a {@code BuffInfo} of this {@code AbnormalType} is found.
-	 * @return {@code true} if there is any {@code BuffInfo} matching the specified {@code AbnormalType} and given filter, {@code false} otherwise
+	 * Checks if the creature has a specific {@code AbnormalType} that matches a given condition.<br>
+	 * This method first verifies if any active buff is of the requested type.<br>
+	 * It then iterates through all active buffs to see if any satisfy both the type and the {@code filter}.
+	 * @param type The {@code AbnormalType} to search for.
+	 * @param filter A {@code Predicate} used to further filter the matching {@code BuffInfo} objects.
+	 * @return {@code true} if a matching buff is found, otherwise {@code false}.
 	 */
 	public boolean hasAbnormalType(AbnormalType type, Predicate<BuffInfo> filter)
 	{
@@ -296,10 +308,12 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the first {@code BuffInfo} found by the given {@code AbnormalType}.<br>
-	 * <font color="red">There are some cases where there are multiple {@code BuffInfo} per single {@code AbnormalType}</font>.
-	 * @param type the abnormal skill type
-	 * @return the {@code BuffInfo} if it's present, {@code null} otherwise
+	 * Retrieves the first active buff that matches a specific abnormal type.<br>
+	 * This method checks if the creature is affected by the given {@code AbnormalType}.<br>
+	 * It iterates through all active buffs and returns the first one it finds.<br>
+	 * Returns {@code null} if no matching buff exists.
+	 * @param type The {@code AbnormalType} to search for.
+	 * @return The first matching {@code BuffInfo} or {@code null}.
 	 */
 	public BuffInfo getFirstBuffInfoByAbnormalType(AbnormalType type)
 	{
@@ -318,8 +332,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Adds {@code AbnormalType}s to the blocked buff slot set.
-	 * @param blockedAbnormalTypes the blocked buff slot set to add
+	 * Adds specific types of abnormal effects to the blocked list.<br>
+	 * These types will be ignored by the system during processing.
+	 * @param blockedAbnormalTypes The set of {@code AbnormalType} values to block.
 	 */
 	public void addBlockedAbnormalTypes(Set<AbnormalType> blockedAbnormalTypes)
 	{
@@ -327,9 +342,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Removes {@code AbnormalType}s from the blocked buff slot set.
-	 * @param blockedBuffSlots the blocked buff slot set to remove
-	 * @return {@code true} if the blocked buff slots set has been modified, {@code false} otherwise
+	 * Removes specific abnormal types from the blocked list.<br>
+	 * This method updates the internal set of restricted {@code AbnormalType} values.
+	 * @param blockedBuffSlots The set of {@code AbnormalType} values to remove.
+	 * @return {@code true} if at least one element was removed, {@code false} otherwise.
 	 */
 	public boolean removeBlockedAbnormalTypes(Set<AbnormalType> blockedBuffSlots)
 	{
@@ -337,8 +353,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets all the blocked {@code AbnormalType}s for this creature effect list.
-	 * @return the current blocked {@code AbnormalType}s set in unmodifiable view.
+	 * Retrieves the set of blocked abnormal types.<br>
+	 * This method returns an unmodifiable view of the internal collection.
+	 * @return a {@code Set} containing all {@code AbnormalType} entries that are currently blocked.
 	 */
 	public Set<AbnormalType> getBlockedAbnormalTypes()
 	{
@@ -346,8 +363,11 @@ public class EffectList
 	}
 	
 	/**
-	 * Sets the Short Buff data and sends an update if the effected is a player.
-	 * @param info the {@code BuffInfo}
+	 * Updates the short buff status for a player.<br>
+	 * This method sends a packet to the player to notify them of changes.<br>
+	 * If the provided {@code BuffInfo} is {@code null}, it resets the short buff.<br>
+	 * Otherwise, it sends the updated skill details and remaining time.
+	 * @param info The {@code BuffInfo} object containing the new status data.
 	 */
 	public void shortBuffStatusUpdate(BuffInfo info)
 	{
@@ -366,9 +386,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the buffs count without including the hidden buffs (after getting an Herb buff).<br>
-	 * Prevents initialization.
-	 * @return the number of buffs in this creature effect list
+	 * Retrieves the current number of active buffs.<br>
+	 * This calculation subtracts hidden buffs from the total buff count.<br>
+	 * It returns 0 if there are no active buffs.
+	 * @return The total number of visible active buffs as an {@code int}.
 	 */
 	public int getBuffCount()
 	{
@@ -376,9 +397,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the Songs/Dances count.<br>
-	 * Prevents initialization.
-	 * @return the number of Songs/Dances in this creature effect list
+	 * Retrieves the current number of active dances.<br>
+	 * This method returns the value stored in the {@code _danceCount} variable.
+	 * @return The total count of dances as an {@code int}.
 	 */
 	public int getDanceCount()
 	{
@@ -386,9 +407,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the triggered buffs count.<br>
-	 * Prevents initialization.
-	 * @return the number of triggered buffs in this creature effect list
+	 * Returns the total number of triggered buffs.<br>
+	 * This count represents how many active effects have been triggered.
+	 * @return The current count of triggered buffs as an {@code int}.
 	 */
 	public int getTriggeredBuffCount()
 	{
@@ -396,9 +417,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the toggled skills count.<br>
-	 * Prevents initialization.
-	 * @return the number of toggle skills in this creature effect list
+	 * Retrieves the current number of active toggle effects.<br>
+	 * This count is stored in an {@code AtomicInteger}.
+	 * @return The total number of toggle effects currently active.
 	 */
 	public int getToggleCount()
 	{
@@ -406,9 +427,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the debuff skills count.<br>
-	 * Prevents initialization.
-	 * @return the number of debuff effects in this creature effect list
+	 * Retrieves the current number of active debuffs.<br>
+	 * This method returns the count stored in the {@code _debuffCount} variable.
+	 * @return The total number of debuffs currently affecting the creature.
 	 */
 	public int getDebuffCount()
 	{
@@ -416,8 +437,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the hidden buff count.
-	 * @return the number of hidden buffs
+	 * Retrieves the total number of hidden buffs currently active.<br>
+	 * This count includes effects that are not visible to other players.
+	 * @return The number of hidden buffs as an {@code int}.
 	 */
 	public int getHiddenBuffsCount()
 	{
@@ -425,9 +447,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all effects in this effect list.<br>
-	 * Stops all the effects, clear the effect lists and updates the effect flags and icons.
-	 * @param broadcast {@code true} to broadcast update packets, {@code false} otherwise.
+	 * Stops all active effects on the creature.<br>
+	 * This method removes effects that are not marked as irreplaceable.
+	 * @param broadcast Set to {@code true} to notify other players of these changes.
 	 */
 	public void stopAllEffects(boolean broadcast)
 	{
@@ -435,7 +457,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Stops all effects in this effect list except those that last through death.
+	 * Stops all active effects on the creature.<br>
+	 * It preserves effects that are configured to stay after death.<br>
+	 * This method checks the {@code isStayAfterDeath} property of each skill.
 	 */
 	public void stopAllEffectsExceptThoseThatLastThroughDeath()
 	{
@@ -443,11 +467,11 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all active, passive and option effects in this effect list without excluding anything,<br>
-	 * like necessary toggles, irreplaceable buffs or effects that last through death.<br>
-	 * Stops all the effects, clear the effect lists and updates the effect flags and icons.
-	 * @param update set to true to update the effect flags and icons.
-	 * @param broadcast {@code true} to broadcast update packets, {@code false} otherwise.
+	 * Stops all active effects for the creature without any exclusions.<br>
+	 * This method removes all buffs from the active, passive, and option lists.<br>
+	 * It optionally updates stats and broadcasts changes to other players.
+	 * @param update Determines if the creature's stats and effect flags should be updated.
+	 * @param broadcast Determines if the change should be sent to other clients.
 	 */
 	public void stopAllEffectsWithoutExclusions(boolean update, boolean broadcast)
 	{
@@ -474,28 +498,46 @@ public class EffectList
 	}
 	
 	/**
-	 * Stops all active toggle skills.
+	 * Stops all active toggle effects for the creature.<br>
+	 * This method checks if any toggle buffs are currently active.<br>
+	 * It removes them if they are not marked as irreplaceable.
 	 */
 	public void stopAllToggles()
 	{
 		if (_toggleCount.get() > 0)
 		{
-			stopEffects(b -> b.getSkill().isToggle() && !b.getSkill().isIrreplaceableBuff(), true, true);
-		}
-	}
-	
-	public void stopAllTogglesOfGroup(int toggleGroup)
-	{
-		if (_toggleCount.get() > 0)
-		{
-			stopEffects(b -> b.getSkill().isToggle() && (b.getSkill().getToggleGroupId() == toggleGroup), true, true);
+			stopEffects(b ->
+			{
+				final Skill bSkill = b.getSkill();
+				return bSkill.isToggle() && !bSkill.isIrreplaceableBuff();
+			}, true, true);
 		}
 	}
 	
 	/**
-	 * Stops all active dances/songs skills.
-	 * @param update set to true to update the effect flags and icons
-	 * @param broadcast {@code true} to broadcast update packets if updating, {@code false} otherwise.
+	 * Stops all active effects belonging to a specific toggle group.<br>
+	 * This method checks if any toggles are currently active.<br>
+	 * It then removes effects that match the provided {@code toggleGroup}.
+	 * @param toggleGroup The unique identifier for the group of toggles to stop.
+	 */
+	public void stopAllTogglesOfGroup(int toggleGroup)
+	{
+		if (_toggleCount.get() > 0)
+		{
+			stopEffects(b ->
+			{
+				final Skill bSkill = b.getSkill();
+				return bSkill.isToggle() && (bSkill.getToggleGroupId() == toggleGroup);
+			}, true, true);
+		}
+	}
+	
+	/**
+	 * Removes all passive effects from the creature.<br>
+	 * If {@code update} is {@code true}, it refreshes the stats and icons.<br>
+	 * If {@code broadcast} is {@code true}, these changes are sent to other players.
+	 * @param update Whether to refresh the internal effect list and statistics.
+	 * @param broadcast Whether to notify other clients of the change.
 	 */
 	public void stopAllPassives(boolean update, boolean broadcast)
 	{
@@ -512,9 +554,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Stops all active dances/songs skills.
-	 * @param update set to true to update the effect flags and icons
-	 * @param broadcast {@code true} to broadcast update packets if updating, {@code false} otherwise.
+	 * Removes all active options from the creature.<br>
+	 * If {@code update} is {@code true}, it refreshes the stats and icons.
+	 * @param update Determines if the effect list should be updated after removal.
+	 * @param broadcast Determines if the update should be sent to other players.
 	 */
 	public void stopAllOptions(boolean update, boolean broadcast)
 	{
@@ -531,8 +574,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Exit all effects having a specified flag.
-	 * @param effectFlag the flag of the effect to stop
+	 * Stops all active effects that match the specified {@code EffectFlag}.<br>
+	 * This method checks if the current entity is affected by the flag.<br>
+	 * If a match is found, it removes the corresponding buff and updates the effect list.
+	 * @param effectFlag The {@code EffectFlag} used to identify which effects to remove.
 	 */
 	public void stopEffects(EffectFlag effectFlag)
 	{
@@ -560,14 +605,11 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all effects created by a specific skill ID.<br>
-	 * Removes the effects from the effect list.<br>
-	 * Removes the stats from the creature.<br>
-	 * Updates the effect flags and icons.<br>
-	 * Presents overload:<br>
-	 * {@link #stopSkillEffects(SkillFinishType, Skill)}
-	 * @param type determines the system message that will be sent.
-	 * @param skillId the skill ID
+	 * Stops the effects of a specific skill for the creature.<br>
+	 * This method finds the buff information using {@code skillId}.<br>
+	 * If the effect exists, it is removed based on the provided {@code type}.
+	 * @param type The category or type of the skill finish to process.
+	 * @param skillId The unique identifier of the skill to stop.
 	 */
 	public void stopSkillEffects(SkillFinishType type, int skillId)
 	{
@@ -579,14 +621,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all effects created by a specific skill.<br>
-	 * Removes the effects from the effect list.<br>
-	 * Removes the stats from the creature.<br>
-	 * Updates the effect flags and icons.<br>
-	 * Presents overload:<br>
-	 * {@link #stopSkillEffects(SkillFinishType, int)}
-	 * @param type determines the system message that will be sent.
-	 * @param skill the skill
+	 * Stops the effects of a specific skill based on the provided type.<br>
+	 * This method removes active instances of the skill from the creature.
+	 * @param type The category or condition for stopping the effect.
+	 * @param skill The {@code Skill} object containing the ID to be stopped.
 	 */
 	public void stopSkillEffects(SkillFinishType type, Skill skill)
 	{
@@ -594,10 +632,12 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all effects created by a specific skill {@code AbnormalType}.<br>
-	 * <font color="red">This function should not be used recursively, because it updates on every execute.</font>
-	 * @param type the skill {@code AbnormalType}
-	 * @return {@code true} if there was any {@code BuffInfo} with the given {@code AbnormalType}, {@code false} otherwise
+	 * Stops all active effects that match a specific {@code AbnormalType}.<br>
+	 * This method checks if the creature is currently affected by the given type.<br>
+	 * If it is, it removes those effects and returns {@code true}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param type The {@code AbnormalType} to filter for when stopping effects.
+	 * @return {@code true} if any matching effects were stopped, otherwise {@code false}.
 	 */
 	public boolean stopEffects(AbnormalType type)
 	{
@@ -611,9 +651,11 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all effects created by a specific skill {@code AbnormalType}s.
-	 * @param types the skill {@code AbnormalType}s to be checked and removed.
-	 * @return {@code true} if there was any {@code BuffInfo} with one of the given {@code AbnormalType}s, {@code false} otherwise
+	 * Stops all active effects that match the specified abnormal types.<br>
+	 * This method checks if any of the provided types are currently active.<br>
+	 * If they are, it removes them from the creature.
+	 * @param types The collection of {@code AbnormalType} to stop.
+	 * @return {@code true} if any matching effects were stopped, otherwise {@code false}.
 	 */
 	public boolean stopEffects(Collection<AbnormalType> types)
 	{
@@ -627,10 +669,12 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all effects matched by a specific filter.
-	 * @param filter any filter to apply when selecting which {@code BuffInfo}s to be removed.
-	 * @param update update effect flags and icons after the operation finishes.
-	 * @param broadcast {@code true} to broadcast update packets if updating, {@code false} otherwise.
+	 * Removes active effects based on a specific filter.<br>
+	 * This method checks all active buffs against the provided {@code Predicate}.<br>
+	 * It optionally updates stats and broadcasts changes to other players.
+	 * @param filter The condition used to determine which {@code BuffInfo} objects to remove.
+	 * @param update Whether to refresh the entity's statistics and effect flags after removal.
+	 * @param broadcast Whether to send a network packet to notify other players of the change.
 	 */
 	public void stopEffects(Predicate<BuffInfo> filter, boolean update, boolean broadcast)
 	{
@@ -653,8 +697,8 @@ public class EffectList
 	}
 	
 	/**
-	 * Exits all buffs effects of the skills with "removedOnAnyAction" set.<br>
-	 * Called on any action except movement (attack, cast).
+	 * Stops specific effects that are configured to be removed on any action.<br>
+	 * This method checks if there are any buffs marked for removal and clears them.
 	 */
 	public void stopEffectsOnAction()
 	{
@@ -664,6 +708,11 @@ public class EffectList
 		}
 	}
 	
+	/**
+	 * Stops all effects that are configured to be removed when the creature takes damage.<br>
+	 * This method checks if any buffs have the {@code isRemovedOnDamage} property set to {@code true}.<br>
+	 * It then removes those specific effects from the creature.
+	 */
 	public void stopEffectsOnDamage()
 	{
 		if (_hasBuffsRemovedOnDamage.get() > 0)
@@ -673,9 +722,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Checks if a given effect limitation is exceeded.
-	 * @param buffTypes the {@code SkillBuffType} of the skill.
-	 * @return {@code true} if the current effect count for any of the given types is greater than the limit, {@code false} otherwise.
+	 * Checks if the current number of active effects exceeds the allowed limits.<br>
+	 * It evaluates specific types like triggers, dances, debuffs, and buffs.
+	 * @param buffTypes The types of buffs to check for limit violations.
+	 * @return {@code true} if any of the specified types exceed their maximum limit; {@code false} otherwise.
 	 */
 	private boolean isLimitExceeded(SkillBuffType... buffTypes)
 	{
@@ -723,9 +773,12 @@ public class EffectList
 	}
 	
 	/**
-	 * @param info the {@code BuffInfo} whose buff category will be increased/decreased in count.
-	 * @param increase {@code true} to increase the category count of this {@code BuffInfo}, {@code false} to decrease.
-	 * @return the new count of the given {@code BuffInfo}'s category.
+	 * Updates the internal counters for various buff types and properties.<br>
+	 * This method increments or decrements counts based on the {@code increase} flag.<br>
+	 * It handles hidden buffs, action-based removals, damage-based removals, and specific skill types.
+	 * @param info The {@code BuffInfo} object to process.
+	 * @param increase A boolean indicating whether to increment or decrement the counts.
+	 * @return The new count of the specific buff type, or 0 if no specific type matches.
 	 */
 	private int increaseDecreaseCount(BuffInfo info, boolean increase)
 	{
@@ -796,9 +849,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Removes a set of effects from this effect list.<br>
-	 * <font color="red">Does NOT update effect icons and flags. </font>
-	 * @param info the effects to remove
+	 * Removes a specific buff from the creature.<br>
+	 * This method handles the removal logic for {@code BuffInfo}.
+	 * @param info The {@code BuffInfo} object to be removed.
 	 */
 	private void remove(BuffInfo info)
 	{
@@ -806,11 +859,13 @@ public class EffectList
 	}
 	
 	/**
-	 * Removes a set of effects from this effect list.
-	 * @param info the effects to remove
-	 * @param type determines the system message that will be sent.
-	 * @param update {@code true} if effect flags and icons should be updated after this removal, {@code false} otherwise.
-	 * @param broadcast {@code true} to broadcast update packets if updating, {@code false} otherwise.
+	 * Removes a specific buff from the owner.<br>
+	 * This method handles options, passives, and active effects differently based on their type.<br>
+	 * It can also trigger an update of the effect list if requested.
+	 * @param info The {@code BuffInfo} object to be removed.
+	 * @param type The {@code SkillFinishType} indicating how the buff ends.
+	 * @param update Whether to refresh the effect list after removal.
+	 * @param broadcast Whether to send the update to other players.
 	 */
 	public void remove(BuffInfo info, SkillFinishType type, boolean update, boolean broadcast)
 	{
@@ -846,6 +901,13 @@ public class EffectList
 		}
 	}
 	
+	/**
+	 * Removes an active buff from the creature.<br>
+	 * This method stops all effects associated with the buff.<br>
+	 * It also updates the buff count and handles short buff status.
+	 * @param info The {@code BuffInfo} object to be removed.
+	 * @param type The {@code SkillFinishType} indicating how the skill ended.
+	 */
 	private void removeActive(BuffInfo info, SkillFinishType type)
 	{
 		if (!_actives.isEmpty())
@@ -872,6 +934,12 @@ public class EffectList
 		}
 	}
 	
+	/**
+	 * Removes a specific passive effect from the creature.<br>
+	 * This method also stops all effects associated with the provided {@code SkillFinishType}.
+	 * @param info The {@code BuffInfo} object to be removed.
+	 * @param type The {@code SkillFinishType} used to stop related effects.
+	 */
 	private void removePassive(BuffInfo info, SkillFinishType type)
 	{
 		if (!_passives.isEmpty())
@@ -881,6 +949,12 @@ public class EffectList
 		}
 	}
 	
+	/**
+	 * Removes a specific buff from the options list.<br>
+	 * This method also stops all effects associated with the provided {@code SkillFinishType}.
+	 * @param info The {@code BuffInfo} object to be removed.
+	 * @param type The {@code SkillFinishType} used to stop the effects.
+	 */
 	private void removeOption(BuffInfo info, SkillFinishType type)
 	{
 		if (!_options.isEmpty())
@@ -891,8 +965,11 @@ public class EffectList
 	}
 	
 	/**
-	 * Adds a set of effects to this effect list.
-	 * @param info the {@code BuffInfo}
+	 * Adds a new buff or effect to the creature.<br>
+	 * This method checks if the target is alive before applying active skills.<br>
+	 * It categorizes the {@code BuffInfo} as an option, passive, or active effect.<br>
+	 * The internal effect list is updated after the addition.
+	 * @param info The {@code BuffInfo} object to be added.
 	 */
 	public void add(BuffInfo info)
 	{
@@ -929,17 +1006,27 @@ public class EffectList
 		updateEffectList(true);
 	}
 	
+	/**
+	 * Adds an active buff to the creature.<br>
+	 * This method validates if the buff can be applied based on death status, blocked types, and stacking rules.<br>
+	 * It handles overriding existing effects of the same abnormal type or skill ID.<br>
+	 * Finally, it updates the buff count and initializes the effect.
+	 * @param info The {@code BuffInfo} object containing the details of the buff to add.
+	 */
 	private void addActive(BuffInfo info)
 	{
 		final Skill skill = info.getSkill();
+		final Creature effected = info.getEffected();
+		final Creature effector = info.getEffector();
 		
 		// Cannot add active buff to dead creature. Even in retail if you are dead with Lv. 3 Shillien's Breath, it will disappear instead of going 1 level down.
-		if (info.getEffected().isDead() && !skill.isStayAfterDeath())
+		if (effected.isDead() && !skill.isStayAfterDeath())
 		{
 			return;
 		}
 		
-		if ((_blockedAbnormalTypes != null) && _blockedAbnormalTypes.contains(skill.getAbnormalType()))
+		final AbnormalType abnormalType = skill.getAbnormalType();
+		if ((_blockedAbnormalTypes != null) && _blockedAbnormalTypes.contains(abnormalType))
 		{
 			return;
 		}
@@ -947,45 +1034,47 @@ public class EffectList
 		// Fix for stacking trigger skills.
 		if (skill.isTriggeredSkill())
 		{
-			final BuffInfo triggerInfo = info.getEffected().getEffectList().getBuffInfoBySkillId(skill.getId());
+			final BuffInfo triggerInfo = effected.getEffectList().getBuffInfoBySkillId(skill.getId());
 			if ((triggerInfo != null) && (triggerInfo.getSkill().getLevel() >= skill.getLevel()))
 			{
 				return;
 			}
 		}
 		
-		if (info.getEffector() != null)
+		if (effector != null)
 		{
 			// Check for debuffs against target.
-			if ((info.getEffector() != info.getEffected()) && skill.hasNegativeEffect())
+			if ((effector != effected) && skill.hasNegativeEffect())
 			{
 				// Check if effected is debuff blocked.
-				if ((info.getEffected().isDebuffBlocked() || (info.getEffector().isGM() && !info.getEffector().getAccessLevel().canGiveDamage())))
+				if ((effected.isDebuffBlocked() || (effector.isGM() && !effector.getAccessLevel().canGiveDamage())))
 				{
 					return;
 				}
 				
-				if (info.getEffector().isPlayer() && info.getEffected().isPlayer() && info.getEffected().isAffected(EffectFlag.DUELIST_FURY) && !info.getEffector().isAffected(EffectFlag.DUELIST_FURY))
+				if (effector.isPlayer() && effected.isPlayer() && effected.isAffected(EffectFlag.DUELIST_FURY) && !effector.isAffected(EffectFlag.DUELIST_FURY))
 				{
 					return;
 				}
 			}
 			
 			// Check if buff skills are blocked.
-			if (info.getEffected().isBuffBlocked() && !skill.hasNegativeEffect())
+			if (effected.isBuffBlocked() && !skill.hasNegativeEffect())
 			{
 				return;
 			}
 		}
 		
 		// Servitor gets buffs only from its summoner. (Age of Magic 439)
-		if (!info.getSkill().isDebuff() && info.getEffected().isServitor() && !info.getEffector().hasServitor(info.getEffected().getObjectId()))
+		final boolean isDebuff = skill.isDebuff();
+		final boolean isServitor = effected.isServitor();
+		if (!isDebuff && isServitor && !info.getEffector().hasServitor(effected.getObjectId()))
 		{
 			return;
 		}
 		
 		// Manage effect stacking.
-		if (hasAbnormalType(skill.getAbnormalType()))
+		if (hasAbnormalType(abnormalType))
 		{
 			for (BuffInfo existingInfo : _actives)
 			{
@@ -993,13 +1082,19 @@ public class EffectList
 				
 				// Check if existing effect should be removed due to stack.
 				// Effects with no abnormal don't stack if their ID is the same. Effects of the same abnormal type don't stack.
-				if ((skill.getAbnormalType().isNone() && (existingSkill.getId() == skill.getId())) || (!skill.getAbnormalType().isNone() && (existingSkill.getAbnormalType() == skill.getAbnormalType())))
+				if ((abnormalType.isNone() && (existingSkill.getId() == skill.getId())) || (!abnormalType.isNone() && (existingSkill.getAbnormalType() == abnormalType)))
 				{
 					// Check if there is subordination abnormal. Skills with subordination abnormal stack with each other, unless the caster is the same.
 					if (!skill.getSubordinationAbnormalType().isNone() && (skill.getSubordinationAbnormalType() == existingSkill.getSubordinationAbnormalType()) //
 						&& ((info.getEffectorObjectId() == 0) || (existingInfo.getEffectorObjectId() == 0) || (info.getEffectorObjectId() != existingInfo.getEffectorObjectId())))
 					{
 						continue;
+					}
+					
+					// At the same abnormal level a buff cannot replace a debuff.
+					if (PlayerConfig.DEBUFF_OVERRIDES_BUFF && !skill.isDebuff() && existingSkill.isDebuff() && (skill.getAbnormalLevel() == existingSkill.getAbnormalLevel()))
+					{
+						return;
 					}
 					
 					// The effect we are adding overrides the existing effect. Delete or disable the existing effect.
@@ -1033,7 +1128,8 @@ public class EffectList
 		increaseDecreaseCount(info, true);
 		
 		// Check if any effect limit is exceeded.
-		if (isLimitExceeded(SkillBuffType.values()))
+		final SkillBuffType[] values = SkillBuffType.values();
+		if (isLimitExceeded(values))
 		{
 			// Check for each category.
 			for (BuffInfo existingInfo : _actives)
@@ -1044,7 +1140,7 @@ public class EffectList
 				}
 				
 				// Break further loops if there is no any other limit exceeding.
-				if (!isLimitExceeded(SkillBuffType.values()))
+				if (!isLimitExceeded(values))
 				{
 					break;
 				}
@@ -1059,6 +1155,12 @@ public class EffectList
 		info.initializeEffects();
 	}
 	
+	/**
+	 * Adds a passive effect to the creature.<br>
+	 * This method removes any existing passive with the same skill ID before adding the new one.<br>
+	 * It also initializes the effects for the provided {@code BuffInfo}.
+	 * @param info The {@code BuffInfo} object containing the passive data.
+	 */
 	private void addPassive(BuffInfo info)
 	{
 		final Skill skill = info.getSkill();
@@ -1085,6 +1187,12 @@ public class EffectList
 		info.initializeEffects();
 	}
 	
+	/**
+	 * Adds a new option to the current set of options.<br>
+	 * This method removes any existing options with the same ID before adding the new one.<br>
+	 * It also initializes the effects for the provided {@code BuffInfo}.
+	 * @param info The {@code BuffInfo} object containing the option to be added.
+	 */
 	private void addOption(BuffInfo info)
 	{
 		if (info.getOption() != null)
@@ -1107,9 +1215,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Update effect icons.<br>
-	 * Prevents initialization.
-	 * @param partyOnly {@code true} only party icons need to be updated.
+	 * Updates the visual effect icons for the owner of this object.<br>
+	 * This method schedules a task to broadcast buff and status information.<br>
+	 * It handles updates for players, summons, parties, and olympiad observers.
+	 * @param partyOnly If {@code true}, only sends updates to members of the same party.
 	 */
 	public void updateEffectIcons(boolean partyOnly)
 	{
@@ -1135,7 +1244,8 @@ public class EffectList
 						{
 							if ((info != null) && info.isInUse())
 							{
-								if (info.getSkill().isHealingPotionSkill())
+								final boolean isHealingPotionSkill = info.getSkill().isHealingPotionSkill();
+								if (isHealingPotionSkill)
 								{
 									shortBuffStatusUpdate(info);
 								}
@@ -1145,7 +1255,9 @@ public class EffectList
 									{
 										asu.addSkill(info);
 									}
-									if ((ps != null) && !info.getSkill().isToggle())
+									
+									final boolean isToggle = info.getSkill().isToggle();
+									if ((ps != null) && !isToggle)
 									{
 										ps.addSkill(info);
 									}
@@ -1177,13 +1289,12 @@ public class EffectList
 						}
 					}
 					
-					// Send icon update to all olympiad observers.
 					if (os != null)
 					{
 						final OlympiadGameTask game = OlympiadGameManager.getInstance().getOlympiadTask(player.getOlympiadGameId());
 						if ((game != null) && game.isBattleStarted())
 						{
-							game.getStadium().broadcastPacketToObservers(os);
+							game.getStadium().broadcastPacket(os);
 						}
 					}
 				}
@@ -1210,8 +1321,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Gets the currently applied abnormal visual effects.
-	 * @return the abnormal visual effects
+	 * Retrieves the set of current abnormal visual effects.<br>
+	 * This method returns all active {@code AbnormalVisualEffect} objects for this entity.
+	 * @return a {@code Set} containing the current {@code AbnormalVisualEffect} instances.
 	 */
 	public Set<AbnormalVisualEffect> getCurrentAbnormalVisualEffects()
 	{
@@ -1219,9 +1331,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Checks if the creature has the abnormal visual effect.
-	 * @param ave the abnormal visual effect
-	 * @return {@code true} if the creature has the abnormal visual effect, {@code false} otherwise
+	 * Checks if the creature has a specific abnormal visual effect.<br>
+	 * This method verifies if the provided {@code AbnormalVisualEffect} is present in the current list.
+	 * @param ave The {@code AbnormalVisualEffect} to check for.
+	 * @return {@code true} if the effect exists, otherwise {@code false}.
 	 */
 	public boolean hasAbnormalVisualEffect(AbnormalVisualEffect ave)
 	{
@@ -1229,8 +1342,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Adds the abnormal visual and sends packet for updating them in client.
-	 * @param aves the abnormal visual effects
+	 * Starts one or more abnormal visual effects for the owner.<br>
+	 * This method adds each provided effect to the internal collection.<br>
+	 * It then triggers an update on the {@code _owner}.
+	 * @param aves The array of {@code AbnormalVisualEffect} objects to start.
 	 */
 	public void startAbnormalVisualEffect(AbnormalVisualEffect... aves)
 	{
@@ -1243,8 +1358,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Removes the abnormal visual and sends packet for updating them in client.
-	 * @param aves the abnormal visual effects
+	 * Stops specific abnormal visual effects for the owner.<br>
+	 * This method removes the provided effects from the internal collection.<br>
+	 * It then updates the owner's abnormal visual effects state.
+	 * @param aves The array of {@code AbnormalVisualEffect} objects to remove.
 	 */
 	public void stopAbnormalVisualEffect(AbnormalVisualEffect... aves)
 	{
@@ -1257,9 +1374,9 @@ public class EffectList
 	}
 	
 	/**
-	 * Updates the effect list by recalculating effect flags, abnormal types, and visual effects.<br>
-	 * This method internally calls {@link #updateEffectList(boolean)} with {@code true}<br>
-	 * to ensure that updates are broadcasted to observing players.
+	 * Updates the internal list of active effects for the creature.<br>
+	 * This method refreshes the current status of all buffs and debuffs.<br>
+	 * It synchronizes the data with the underlying effect system.
 	 */
 	public void updateEffectList()
 	{
@@ -1267,10 +1384,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Updates the effect list by recalculating effect flags, abnormal types, and visual effects.<br>
-	 * This method allows control over whether the updates are broadcasted to observing players.
-	 * @param broadcast If {@code true}, update packets are sent to observing players;<br>
-	 *            if {@code false}, no packets are sent.
+	 * Updates the effect flags and recalculates stats for the owner.<br>
+	 * This method processes active and passive buffs to determine current effects.<br>
+	 * It also handles hidden buff logic and abnormal visual effects.
+	 * @param broadcast Determines if changes should be sent to the client.
 	 */
 	private void updateEffectList(boolean broadcast)
 	{
@@ -1286,17 +1403,18 @@ public class EffectList
 			if ((info != null) && info.isDisplayedForEffected())
 			{
 				final Skill skill = info.getSkill();
+				final AbnormalType skillAbnormalType = skill.getAbnormalType();
 				
 				// Handle hidden buffs. Check if there was such abnormal before so we can continue.
-				if ((_hiddenBuffs.get() > 0) && _stackedEffects.contains(skill.getAbnormalType()))
+				if ((_hiddenBuffs.get() > 0) && _stackedEffects.contains(skillAbnormalType))
 				{
 					// If incoming buff is not hidden, remove any hidden buffs with its abnormal type.
 					if (info.isInUse())
 					{
-						unhideBuffs.removeIf(b -> b.isAbnormalType(skill.getAbnormalType()));
+						unhideBuffs.removeIf(b -> b.isAbnormalType(skillAbnormalType));
 					}
 					// If this incoming buff is hidden and its first of its abnormal, or it removes any previous hidden buff with the same or lower abnormal level and add this instead.
-					else if (!abnormalTypeFlags.contains(skill.getAbnormalType()) || unhideBuffs.removeIf(b -> (b.isAbnormalType(skill.getAbnormalType())) && (b.getSkill().getAbnormalLevel() <= skill.getAbnormalLevel())))
+					else if (!abnormalTypeFlags.contains(skillAbnormalType) || unhideBuffs.removeIf(b -> (b.isAbnormalType(skillAbnormalType)) && (b.getSkill().getAbnormalLevel() <= skill.getAbnormalLevel())))
 					{
 						unhideBuffs.add(info);
 					}
@@ -1309,7 +1427,7 @@ public class EffectList
 				}
 				
 				// Add the AbnormalType flag.
-				abnormalTypeFlags.add(skill.getAbnormalType());
+				abnormalTypeFlags.add(skillAbnormalType);
 				
 				// Add AbnormalVisualEffect flag.
 				if (skill.hasAbnormalVisualEffects())
@@ -1370,6 +1488,10 @@ public class EffectList
 		
 		// Recalculate all stats
 		_owner.getStat().recalculateStats(broadcast);
+		if (broadcast && _owner.isPlayer())
+		{
+			_owner.asPlayer().scheduleEffectUserInfoUpdate();
+		}
 		
 		if (broadcast)
 		{
@@ -1386,9 +1508,10 @@ public class EffectList
 	}
 	
 	/**
-	 * Check if target is affected with special buff
-	 * @param flag of special buff
-	 * @return boolean true if affected
+	 * Checks if a specific effect flag is currently active.<br>
+	 * This method compares the internal bitmask against the provided {@code EffectFlag}.
+	 * @param flag The {@code EffectFlag} to check for.
+	 * @return {@code true} if the flag is set, otherwise {@code false}.
 	 */
 	public boolean isAffected(EffectFlag flag)
 	{

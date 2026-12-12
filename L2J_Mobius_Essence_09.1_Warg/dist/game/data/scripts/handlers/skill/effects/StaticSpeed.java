@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a static speed bonus to a character.<br>
+ * This effect modifies the {@code Stat} value directly without any scaling factors.
  * @author Liamxroy
  */
 public class StaticSpeed extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code StaticSpeed} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public StaticSpeed(StatSet params)
 	{
 		super(params, Stat.STATIC_SPEED);

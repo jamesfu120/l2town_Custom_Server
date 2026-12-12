@@ -25,19 +25,36 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class handles the synchronization of inventory changes between the server and the client.<br>
+ * It ensures that the player's inventory is updated correctly when items are added, removed, or moved.
  * @author Advi
  */
 public class InventoryUpdate extends AbstractInventoryUpdate
 {
+	/**
+	 * Creates a new instance of {@code InventoryUpdate}.<br>
+	 * This constructor initializes the packet with default values.
+	 */
 	public InventoryUpdate()
 	{
 	}
 	
+	/**
+	 * Creates a new {@code InventoryUpdate} for a specific item.<br>
+	 * This constructor initializes the update using the provided {@code Item}.
+	 * @param item The {@code Item} to be updated in the inventory.
+	 */
 	public InventoryUpdate(Item item)
 	{
 		super(item);
 	}
 	
+	/**
+	 * This constructor creates a new {@code InventoryUpdate} object.<br>
+	 * It initializes the update with a list of items.<br>
+	 * Use this when multiple items need to be updated at once.
+	 * @param items The list of {@code ItemInfo} objects to include in the update.
+	 */
 	public InventoryUpdate(List<ItemInfo> items)
 	{
 		super(items);

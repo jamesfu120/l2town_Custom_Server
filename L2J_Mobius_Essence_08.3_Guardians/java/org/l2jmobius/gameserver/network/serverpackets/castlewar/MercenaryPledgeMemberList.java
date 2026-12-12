@@ -32,12 +32,22 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends a list of players who have pledged to a mercenary group.<br>
+ * It is used to update the client on which members are currently active in the pledge.
+ */
 public class MercenaryPledgeMemberList extends ServerPacket
 {
 	private final int _castleId;
 	private final int _clanId;
 	private final Map<Integer, MercenaryPledgeHolder> _mercenaries;
 	
+	/**
+	 * Creates a new {@code MercenaryPledgeMemberList} packet.<br>
+	 * This constructor initializes the list of mercenaries for a specific clan and castle.
+	 * @param castleId The unique identifier for the castle.
+	 * @param clanId The unique identifier for the clan.
+	 */
 	public MercenaryPledgeMemberList(int castleId, int clanId)
 	{
 		_castleId = castleId;

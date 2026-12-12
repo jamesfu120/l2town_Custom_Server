@@ -27,14 +27,12 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 import quests.Q00242_PossessorOfAPreciousSoul2.Q00242_PossessorOfAPreciousSoul2;
 
 /**
- * Possessor Of A PreciousSoul part 3 (246)<br>
- * Original Jython script by disKret.
+ * Possessor Of A PreciousSoul part 3 (246)
  * @author nonom
  */
 public class Q00246_PossessorOfAPreciousSoul3 extends Quest
@@ -65,9 +63,13 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 	private static final int RELIC_BOX = 7594;
 	private static final int FRAGMENTS = 21725;
 	
-	// Rewards
-	private static final int CHANCE_FOR_DROP = 30;
-	private static final int CHANCE_FOR_DROP_FRAGMENTS = 60;
+	// Misc
+	private static final int MIN_LEVEL = 65;
+	private static final int FRAGMENT_COUNT = 100;
+	
+	// Retail rolls every drop out of 1000.
+	private static final int CHANCE_FOR_DROP = 200;
+	private static final int CHANCE_FOR_DROP_FRAGMENTS = 774;
 	
 	public Q00246_PossessorOfAPreciousSoul3()
 	{
@@ -85,7 +87,7 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 		final QuestState st = getQuestState(player, false);
 		if (st == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		if (!player.isSubClassActive())
@@ -93,14 +95,17 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 			return "no_sub.html";
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31740-4.html":
 			{
-				if (st.isCreated())
+				final QuestState q242 = player.getQuestState(Q00242_PossessorOfAPreciousSoul2.class.getSimpleName());
+				if (st.isCreated() && (player.getLevel() >= MIN_LEVEL) && (q242 != null) && q242.isCompleted() && hasQuestItems(player, CARADINE_LETTER))
 				{
 					takeItems(player, CARADINE_LETTER, -1);
 					st.startQuest();
+					htmltext = event;
 				}
 				break;
 			}
@@ -111,6 +116,7 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 					st.set("awaitsWaterbinder", "1");
 					st.set("awaitsEvergreen", "1");
 					st.setCond(2, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -118,20 +124,22 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 			{
 				if (st.isCond(3) && hasQuestItems(player, WATERBINDER) && hasQuestItems(player, EVERGREEN))
 				{
-					takeItems(player, WATERBINDER, 1);
-					takeItems(player, EVERGREEN, 1);
+					takeItems(player, WATERBINDER, -1);
+					takeItems(player, EVERGREEN, -1);
 					st.setCond(4, true);
+					htmltext = event;
 				}
 				break;
 			}
 			case "31741-9.html":
 			{
-				if (st.isCond(5) && (hasQuestItems(player, RAIN_SONG) || (getQuestItemsCount(player, FRAGMENTS) >= 100)))
+				if (st.isCond(5) && (hasQuestItems(player, RAIN_SONG) || (getQuestItemsCount(player, FRAGMENTS) >= FRAGMENT_COUNT)))
 				{
 					takeItems(player, RAIN_SONG, -1);
 					takeItems(player, FRAGMENTS, -1);
 					giveItems(player, RELIC_BOX, 1);
 					st.setCond(6, true);
+					htmltext = event;
 				}
 				else
 				{
@@ -147,12 +155,111 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 					giveItems(player, CARADINE_LETTER_LAST, 1);
 					addExpAndSp(player, 719843, 0);
 					st.exitQuest(false, true);
+					htmltext = event;
 				}
 				break;
 			}
 		}
 		
-		return event;
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, true);
+		if (st.isStarted() && !player.isSubClassActive())
+		{
+			return "no_sub.html";
+		}
+		
+		String htmltext = getNoQuestMsg(player);
+		
+		switch (npc.getId())
+		{
+			case CARADINE:
+			{
+				if (st.isCreated())
+				{
+					final QuestState qs = player.getQuestState(Q00242_PossessorOfAPreciousSoul2.class.getSimpleName());
+					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "31740-1.htm" : "31740-2.html";
+				}
+				else if (st.isStarted())
+				{
+					htmltext = "31740-5.html";
+				}
+				break;
+			}
+			case OSSIAN:
+			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
+				switch (st.getCond())
+				{
+					case 1:
+					{
+						htmltext = "31741-1.html";
+						break;
+					}
+					case 2:
+					{
+						htmltext = "31741-4.html";
+						break;
+					}
+					case 3:
+					{
+						if (hasQuestItems(player, WATERBINDER) && hasQuestItems(player, EVERGREEN))
+						{
+							htmltext = "31741-3.html";
+						}
+						break;
+					}
+					case 4:
+					{
+						htmltext = "31741-8.html";
+						break;
+					}
+					case 5:
+					{
+						if (hasQuestItems(player, RAIN_SONG) || (getQuestItemsCount(player, FRAGMENTS) >= FRAGMENT_COUNT))
+						{
+							htmltext = "31741-7.html";
+						}
+						else
+						{
+							htmltext = "31741-8.html";
+						}
+						break;
+					}
+					case 6:
+					{
+						if (getQuestItemsCount(player, RELIC_BOX) >= 1)
+						{
+							htmltext = "31741-11.html";
+						}
+						break;
+					}
+				}
+				break;
+			}
+			case LADD:
+			{
+				if (st.isCond(6))
+				{
+					htmltext = "30721-1.html";
+				}
+				else if (st.isCompleted())
+				{
+					htmltext = getAlreadyCompletedMsg(player);
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
 	}
 	
 	@Override
@@ -160,27 +267,29 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 	{
 		final Player partyMember;
 		final QuestState st;
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case PILGRIM_OF_SPLENDOR:
 			{
 				partyMember = getRandomPartyMember(player, "awaitsWaterbinder", "1");
-				if (partyMember != null)
+				if (partyMember == null)
 				{
-					st = getQuestState(partyMember, false);
-					final int chance = getRandom(100);
-					if (st.isCond(2) && !hasQuestItems(partyMember, WATERBINDER) && (chance < CHANCE_FOR_DROP))
+					break;
+				}
+				
+				st = getQuestState(partyMember, false);
+				if (st.isCond(2) && !hasQuestItems(partyMember, WATERBINDER) && (getRandom(1000) < CHANCE_FOR_DROP))
+				{
+					giveItems(partyMember, WATERBINDER, 1);
+					st.unset("awaitsWaterbinder");
+					if (hasQuestItems(partyMember, EVERGREEN))
 					{
-						giveItems(partyMember, WATERBINDER, 1);
-						st.unset("awaitsWaterbinder");
-						if (hasQuestItems(partyMember, EVERGREEN))
-						{
-							st.setCond(3, true);
-						}
-						else
-						{
-							playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
+						st.setCond(3, true);
+					}
+					else
+					{
+						playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 				}
 				break;
@@ -188,22 +297,23 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 			case JUDGE_OF_SPLENDOR:
 			{
 				partyMember = getRandomPartyMember(player, "awaitsEvergreen", "1");
-				if (partyMember != null)
+				if (partyMember == null)
 				{
-					st = getQuestState(partyMember, false);
-					final long chance = getRandom(100);
-					if (st.isCond(2) && !hasQuestItems(partyMember, EVERGREEN) && (chance < CHANCE_FOR_DROP))
+					break;
+				}
+				
+				st = getQuestState(partyMember, false);
+				if (st.isCond(2) && !hasQuestItems(partyMember, EVERGREEN) && (getRandom(1000) < CHANCE_FOR_DROP))
+				{
+					giveItems(partyMember, EVERGREEN, 1);
+					st.unset("awaitsEvergreen");
+					if (hasQuestItems(partyMember, WATERBINDER))
 					{
-						giveItems(partyMember, EVERGREEN, 1);
-						st.unset("awaitsEvergreen");
-						if (hasQuestItems(partyMember, WATERBINDER))
-						{
-							st.setCond(3, true);
-						}
-						else
-						{
-							playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
+						st.setCond(3, true);
+					}
+					else
+					{
+						playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 				}
 				break;
@@ -212,7 +322,7 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 			{
 				QuestState pst;
 				final Party party = player.getParty();
-				if ((party != null) && !party.getMembers().isEmpty())
+				if (party != null)
 				{
 					for (Player member : party.getMembers())
 					{
@@ -242,139 +352,28 @@ public class Q00246_PossessorOfAPreciousSoul3 extends Quest
 			}
 			default:
 			{
-				st = player.getQuestState(getName());
-				if (st == null)
+				if (!ArrayUtil.contains(MOBS, npcId))
 				{
 					return;
 				}
 				
-				if (ArrayUtil.contains(MOBS, npc.getId()) && (getQuestItemsCount(player, FRAGMENTS) < 100) && (st.isCond(4)) && (getRandom(100) < CHANCE_FOR_DROP_FRAGMENTS))
+				partyMember = getRandomPartyMember(player, 4);
+				if ((partyMember == null) || (getQuestItemsCount(partyMember, FRAGMENTS) >= FRAGMENT_COUNT) || (getRandom(1000) >= CHANCE_FOR_DROP_FRAGMENTS))
 				{
-					giveItems(player, FRAGMENTS, 1);
-					if (getQuestItemsCount(player, FRAGMENTS) < 100)
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					else
-					{
-						st.setCond(5, true);
-					}
+					return;
+				}
+				
+				giveItems(partyMember, FRAGMENTS, 1);
+				if (getQuestItemsCount(partyMember, FRAGMENTS) < FRAGMENT_COUNT)
+				{
+					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				else
+				{
+					getQuestState(partyMember, false).setCond(5, true);
 				}
 				break;
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState st = getQuestState(player, true);
-		if (st.isStarted() && !player.isSubClassActive())
-		{
-			return "no_sub.html";
-		}
-		
-		String htmltext = getNoQuestMsg(player);
-		
-		switch (npc.getId())
-		{
-			case CARADINE:
-			{
-				switch (st.getState())
-				{
-					case State.CREATED:
-					{
-						final QuestState qs = player.getQuestState(Q00242_PossessorOfAPreciousSoul2.class.getSimpleName());
-						htmltext = ((player.getLevel() >= 65) && (qs != null) && qs.isCompleted()) ? "31740-1.htm" : "31740-2.html";
-						break;
-					}
-					case State.STARTED:
-					{
-						htmltext = "31740-5.html";
-						break;
-					}
-				}
-				break;
-			}
-			case OSSIAN:
-			{
-				switch (st.getState())
-				{
-					case State.STARTED:
-					{
-						switch (st.getCond())
-						{
-							case 1:
-							{
-								htmltext = "31741-1.html";
-								break;
-							}
-							case 2:
-							{
-								htmltext = "31741-4.html";
-								break;
-							}
-							case 3:
-							{
-								if (hasQuestItems(player, WATERBINDER) && hasQuestItems(player, EVERGREEN))
-								{
-									htmltext = "31741-3.html";
-								}
-								break;
-							}
-							case 4:
-							{
-								htmltext = "31741-8.html";
-								break;
-							}
-							case 5:
-							{
-								if (hasQuestItems(player, RAIN_SONG) || (getQuestItemsCount(player, FRAGMENTS) >= 100))
-								{
-									htmltext = "31741-7.html";
-								}
-								else
-								{
-									htmltext = "31741-8.html";
-								}
-								break;
-							}
-							case 6:
-							{
-								if (getQuestItemsCount(player, RELIC_BOX) == 1)
-								{
-									htmltext = "31741-11.html";
-								}
-								break;
-							}
-						}
-						break;
-					}
-				}
-				break;
-			}
-			case LADD:
-			{
-				switch (st.getState())
-				{
-					case State.STARTED:
-					{
-						if (st.isCond(6))
-						{
-							htmltext = "30721-1.html";
-						}
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = getAlreadyCompletedMsg(player);
-						break;
-					}
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

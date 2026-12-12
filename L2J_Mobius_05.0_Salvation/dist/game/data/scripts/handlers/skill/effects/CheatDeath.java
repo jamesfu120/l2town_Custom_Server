@@ -36,6 +36,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the cheat death mechanic.<br>
+ * This effect prevents a {@code Player} from dying immediately upon reaching zero health.<br>
+ * It manages the transition between life and death states for affected entities.
  * @author Mobius
  */
 public class CheatDeath extends AbstractEffect
@@ -49,6 +52,12 @@ public class CheatDeath extends AbstractEffect
 	private final boolean _removed;
 	private final List<SkillHolder> _triggerSkill;
 	
+	/**
+	 * Creates a new {@code CheatDeath} effect using the provided parameters.<br>
+	 * This constructor initializes all health, mana, and cp values from the {@code StatSet}.<br>
+	 * It also configures trigger skills and removal status.
+	 * @param params The {@code StatSet} containing configuration data for the effect.
+	 */
 	public CheatDeath(StatSet params)
 	{
 		_hpFixed = params.getInt("hp", -1);
@@ -84,18 +93,42 @@ public class CheatDeath extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It registers a listener to handle cheat death events for the target creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 * @param item The {@code Item} associated with the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_PLAYER_CHEAT_DEATH, (OnPlayerCheatDeath event) -> onPlayerCheatDeath(event.getPlayer(), skill), this));
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the cheat death listener from the {@code effected} creature.<br>
+	 * This ensures the listener is cleaned up properly.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_PLAYER_CHEAT_DEATH, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * Handles the logic when a player survives a fatal blow.<br>
+	 * It restores health, mana, and cp based on fixed values or percentages.<br>
+	 * This method also triggers additional skills if they are defined in the effect.<br>
+	 * If the effect is marked for removal, it stops the skill effects for non-passive skills.
+	 * @param player The {@code Player} who survived the cheat death.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	private void onPlayerCheatDeath(Player player, Skill skill)
 	{
 		if (_hpFixed > 0)

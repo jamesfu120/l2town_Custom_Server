@@ -24,15 +24,22 @@ import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcuts;
+import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.replacement.SkillReplacementList;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutRegister;
 import org.l2jmobius.gameserver.network.serverpackets.autoplay.ExActivateAutoShortcut;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
+ * Handles the client request to register a new shortcut.<br>
+ * This packet allows a {@code Player} to save an item or action to their shortcuts list.
  * @author Mobius, JankisLT
  */
 public class RequestShortcutReg extends ClientPacket
@@ -75,6 +82,20 @@ public class RequestShortcutReg extends ClientPacket
 			return;
 		}
 		
+		// A visual transform sends final IDs back, and the shortcut has to be saved under the skill the player knows.
+		final Transform transformation = player.getTransformation();
+		if ((_type == ShortcutType.SKILL) && (transformation != null) && transformation.isVisualOnly())
+		{
+			final SkillReplacementList replacementList = player.getSkillReplacementListIfPresent();
+			final Skill knownSkill = (replacementList != null) ? replacementList.findKnownSkillByResolvedId(_id) : null;
+			if (knownSkill != null)
+			{
+				_id = knownSkill.getId();
+				_level = knownSkill.getDisplayLevel();
+				_subLevel = knownSkill.getSubLevel();
+			}
+		}
+		
 		// Auto play checks.
 		if ((_page == 22) || (_page == 24)) // Consumables.
 		{
@@ -95,6 +116,7 @@ public class RequestShortcutReg extends ClientPacket
 			{
 				if (_type != ShortcutType.MACRO)
 				{
+					player.sendPacket(SystemMessageId.MACRO_USE_ONLY);
 					return;
 				}
 			}
@@ -132,18 +154,19 @@ public class RequestShortcutReg extends ClientPacket
 			// Remove auto used ids.
 			if (removed)
 			{
+				final int oldShortcutId = oldShortcut.getId();
 				switch (oldShortcut.getType())
 				{
 					case SKILL:
 					{
-						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcut.getId());
-						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcut.getId());
+						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcutId);
+						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcutId);
 						break;
 					}
 					case ITEM:
 					{
 						// Shortcut id is the object id, auto use holds item ids; a gone item is dropped by the task itself.
-						final Item oldItem = player.getInventory().getItemByObjectId(oldShortcut.getId());
+						final Item oldItem = player.getInventory().getItemByObjectId(oldShortcutId);
 						if (oldItem == null)
 						{
 							break;
@@ -160,7 +183,7 @@ public class RequestShortcutReg extends ClientPacket
 					}
 					case ACTION:
 					{
-						AutoUseTaskManager.getInstance().removeAutoAction(player, oldShortcut.getId());
+						AutoUseTaskManager.getInstance().removeAutoAction(player, oldShortcutId);
 						break;
 					}
 				}
@@ -177,11 +200,12 @@ public class RequestShortcutReg extends ClientPacket
 		player.sendSkillList();
 		
 		// When id is not auto used, deactivate auto shortcuts. Item shortcuts carry the object id, auto use holds item ids.
-		boolean autoUsed = player.getAutoUseSettings().isAutoSkill(_id);
+		final AutoUseSettingsHolder autoUseSettings = player.getAutoUseSettings();
+		boolean autoUsed = autoUseSettings.isAutoSkill(_id);
 		if (_type == ShortcutType.ITEM)
 		{
 			final Item newItem = player.getInventory().getItemByObjectId(_id);
-			autoUsed = (newItem != null) && (player.getAutoUseSettings().getAutoSupplyItems().contains(newItem.getId()) || (player.getAutoUseSettings().getAutoPotionItem() == newItem.getId()) || (player.getAutoUseSettings().getAutoPetPotionItem() == newItem.getId()));
+			autoUsed = (newItem != null) && (autoUseSettings.getAutoSupplyItems().contains(newItem.getId()) || (autoUseSettings.getAutoPotionItem() == newItem.getId()) || (autoUseSettings.getAutoPetPotionItem() == newItem.getId()));
 		}
 		if (!autoUsed)
 		{

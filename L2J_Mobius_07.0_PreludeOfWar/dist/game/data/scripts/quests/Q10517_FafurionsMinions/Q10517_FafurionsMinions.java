@@ -35,9 +35,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSele
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10516_UnveiledFafurionTemple.Q10516_UnveiledFafurionTemple;
@@ -99,7 +99,7 @@ public final class Q10517_FafurionsMinions extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "rupicia_q10517_05.htm";
@@ -177,7 +177,7 @@ public final class Q10517_FafurionsMinions extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							giveItems(player, SUPERIOR_CODEX_CHAPTER_1, 1);
 							addExpAndSp(player, 333371214000L, 333371160);
 							showHtmlFile(player, "rupicia_q10517_08.htm", npc);

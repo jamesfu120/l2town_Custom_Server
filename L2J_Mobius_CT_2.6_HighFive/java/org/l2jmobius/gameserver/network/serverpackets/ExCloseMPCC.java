@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Close the CommandChannel Information window
+ * Closes the CommandChannel Information window for the client.<br>
+ * This packet is sent to handle the UI interaction of closing specific information displays.
  * @author chris_00
  */
 public class ExCloseMPCC extends ServerPacket

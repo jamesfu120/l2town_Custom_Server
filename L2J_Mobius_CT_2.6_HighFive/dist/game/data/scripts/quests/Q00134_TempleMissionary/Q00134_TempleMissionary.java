@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00134_TempleMissionary;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Temple Missionary (134)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00134_TempleMissionary extends Quest
 {
@@ -82,94 +86,73 @@ public class Q00134_TempleMissionary extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
+		String htmltext = null;
 		switch (event)
 		{
 			case "30067-05.html":
 			case "30067-09.html":
 			case "31418-07.html":
 			{
+				htmltext = event;
 				break;
 			}
 			case "30067-03.htm":
 			{
-				qs.startQuest();
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30067-06.html":
 			{
-				qs.setCond(2, true);
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "31418-03.html":
 			{
-				qs.setCond(3, true);
+				if (qs.isCond(2))
+				{
+					qs.setCond(3, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "31418-08.html":
 			{
-				qs.setCond(5, true);
-				giveItems(player, ROUKES_REPOT, 1);
-				qs.unset("talk");
+				if (qs.isCond(4))
+				{
+					qs.setCond(5, true);
+					giveItems(player, ROUKES_REPOT, 1);
+					qs.unset("talk");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30067-10.html":
 			{
-				giveItems(player, BADGE_TEMPLE_MISSIONARY, 1);
-				giveAdena(player, 15100, true);
-				if (player.getLevel() < MAX_REWARD_LEVEL)
+				if (qs.isCond(5))
 				{
-					addExpAndSp(player, 30000, 2000);
+					giveItems(player, BADGE_TEMPLE_MISSIONARY, 1);
+					giveAdena(player, 15100, true);
+					if (player.getLevel() < MAX_REWARD_LEVEL)
+					{
+						addExpAndSp(player, 30000, 2000);
+					}
+					
+					qs.exitQuest(false, true);
+					htmltext = event;
 				}
-				
-				qs.exitQuest(false, true);
-				break;
-			}
-			default:
-			{
-				htmltext = null;
 				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 3);
-		if (member == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(member, false);
-		if (npc.getId() == CRUMA_MARSHLANDS_TRAITOR)
-		{
-			giveItems(player, GIANTS_TECHNOLOGY_REPORT, 1);
-			if (getQuestItemsCount(player, GIANTS_TECHNOLOGY_REPORT) >= REPORT_COUNT)
-			{
-				qs.setCond(4, true);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-		else if (hasQuestItems(player, GIANTS_EXPERIMENTAL_TOOL))
-		{
-			takeItems(player, GIANTS_EXPERIMENTAL_TOOL, 1);
-			if (getRandom(100) != 0)
-			{
-				addSpawn(CRUMA_MARSHLANDS_TRAITOR, npc.getX() + 20, npc.getY() + 20, npc.getZ(), npc.getHeading(), false, 60000);
-			}
-		}
-		else if (getRandom(100) < MOBS.get(npc.getId()))
-		{
-			giveItems(player, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
 	}
 	
 	@Override
@@ -247,13 +230,14 @@ public class Q00134_TempleMissionary extends Quest
 						}
 						case 3:
 						{
-							if ((getQuestItemsCount(player, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT) < FRAGMENT_COUNT) && (getQuestItemsCount(player, GIANTS_TECHNOLOGY_REPORT) < REPORT_COUNT))
+							final long fragmentCount = getQuestItemsCount(player, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT);
+							if ((fragmentCount < FRAGMENT_COUNT) && (getQuestItemsCount(player, GIANTS_TECHNOLOGY_REPORT) < REPORT_COUNT))
 							{
 								htmltext = "31418-04.html";
 							}
-							else if (getQuestItemsCount(player, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT) >= FRAGMENT_COUNT)
+							else if (fragmentCount >= FRAGMENT_COUNT)
 							{
-								final int count = (int) (getQuestItemsCount(player, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT) / 10);
+								final int count = (int) (fragmentCount / 10);
 								takeItems(player, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT, count * 10);
 								giveItems(player, GIANTS_EXPERIMENTAL_TOOL, count);
 								htmltext = "31418-05.html";
@@ -288,5 +272,42 @@ public class Q00134_TempleMissionary extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 3);
+		if (member == null)
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		if (npcId == CRUMA_MARSHLANDS_TRAITOR)
+		{
+			giveItems(member, GIANTS_TECHNOLOGY_REPORT, 1);
+			if (getQuestItemsCount(member, GIANTS_TECHNOLOGY_REPORT) >= REPORT_COUNT)
+			{
+				getQuestState(member, false).setCond(4, true);
+			}
+			else
+			{
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
+		else if (hasQuestItems(member, GIANTS_EXPERIMENTAL_TOOL))
+		{
+			takeItems(member, GIANTS_EXPERIMENTAL_TOOL, 1);
+			if (getRandom(100) != 0)
+			{
+				addSpawn(CRUMA_MARSHLANDS_TRAITOR, npc.getX() + 20, npc.getY() + 20, npc.getZ(), npc.getHeading(), false, 60000);
+			}
+		}
+		else if (getRandom(100) < MOBS.get(npcId))
+		{
+			giveItems(member, GIANTS_EXPERIMENTAL_TOOL_FRAGMENT, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

@@ -22,6 +22,7 @@ package org.l2jmobius.gameserver.network.serverpackets.newhenna;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.entity.item.henna.HennaPoten;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -29,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of {@code Henna} items to the client.<br>
+ * It is used to display available henna patterns and their potentials.
  * @author Index, Serenitty
  */
 public class NewHennaList extends ServerPacket
@@ -37,13 +40,29 @@ public class NewHennaList extends ServerPacket
 	private final int _dailyStep;
 	private final int _dailyCount;
 	private final int _availableSlots;
+	private final int[] _privateSteps;
+	private final int[] _privateCounts;
 	
+	/**
+	 * Creates a new {@code NewHennaList} packet for a specific player.<br>
+	 * This constructor initializes the packet with the player's henna data.<br>
+	 * It retrieves daily steps, counts, and available slots from the {@code Player}.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public NewHennaList(Player player)
 	{
-		_dailyStep = player.getDyePotentialDailyStep();
-		_dailyCount = player.getDyePotentialDailyCount();
-		_hennaId = player.getHennaPotenList();
-		_availableSlots = player.getAvailableHennaSlots();
+		final HennaList hennas = player.getHennaList();
+		_dailyStep = hennas.getDyePotentialDailyStep();
+		_dailyCount = hennas.getDyePotentialDailyCount();
+		_hennaId = hennas.getPotenList();
+		_availableSlots = hennas.getAvailableSlots();
+		_privateSteps = new int[_hennaId.length];
+		_privateCounts = new int[_hennaId.length];
+		for (int i = 1; i <= _hennaId.length; i++)
+		{
+			_privateSteps[i - 1] = hennas.getDyePotentialPrivateStep(i);
+			_privateCounts[i - 1] = hennas.getDyePotentialPrivateCount(i);
+		}
 	}
 	
 	@Override
@@ -63,8 +82,8 @@ public class NewHennaList extends ServerPacket
 			buffer.writeShort(hennaPoten.getEnchantLevel());
 			buffer.writeInt(hennaPoten.getEnchantExp());
 			buffer.writeShort(hennaPoten.getActiveStep());
-			buffer.writeShort(_dailyStep);
-			buffer.writeShort(_dailyCount);
+			buffer.writeShort(_privateSteps[i - 1]);
+			buffer.writeShort(_privateCounts[i - 1]);
 		}
 	}
 }

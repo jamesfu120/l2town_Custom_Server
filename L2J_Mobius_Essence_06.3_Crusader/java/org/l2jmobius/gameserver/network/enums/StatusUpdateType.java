@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.enums;
 
@@ -21,7 +25,8 @@ import java.util.function.Function;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
- * @author UnAfraid
+ * Status update types identifying how a {@code Creature} state change is reported to clients.
+ * @author UnAfraid, Mobius
  */
 public enum StatusUpdateType
 {
@@ -64,17 +69,31 @@ public enum StatusUpdateType
 	private final int _clientId;
 	private final Function<Creature, Integer> _valueSupplier;
 	
+	/**
+	 * Binds a network identifier to a value-supplier function for this status update type.
+	 * @param clientId network identifier for this status update
+	 * @param valueSupplier {@code Function} that reads the numeric value from a {@code Creature}
+	 */
 	StatusUpdateType(int clientId, Function<Creature, Integer> valueSupplier)
 	{
 		_clientId = clientId;
 		_valueSupplier = valueSupplier;
 	}
 	
+	/**
+	 * Returns the network identifier of this status update type.
+	 * @return the {@code int} client identifier
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
+	/**
+	 * Reads the value for the given creature via the supplier function.
+	 * @param creature the {@code Creature} to read from
+	 * @return the value as a {@code long}
+	 */
 	public int getValue(Creature creature)
 	{
 		return _valueSupplier.apply(creature).intValue();

@@ -25,22 +25,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class handles the event triggered when a {@code Player} learns an Elemental Spirit.<br>
+ * It manages the logic associated with acquiring new spirit abilities.
  * @author JoeAlisson
  */
 public class OnElementalSpiritLearn implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code OnElementalSpiritLearn} event instance.<br>
+	 * This method initializes the event with a specific {@code Player}.
+	 * @param player The {@code Player} who learned the elemental spirit.
+	 */
 	public OnElementalSpiritLearn(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

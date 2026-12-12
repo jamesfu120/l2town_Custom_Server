@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.data.enums.LampType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class acts as a data container for {@code MagicLamp} information.<br>
+ * It stores various attributes and properties related to different types of magic lamps.
  * @author L2CCCP, Serenitty
  */
 public class MagicLampDataHolder
@@ -35,6 +37,11 @@ public class MagicLampDataHolder
 	private final int _fromLevel;
 	private final int _toLevel;
 	
+	/**
+	 * Creates a new {@code MagicLampDataHolder} instance.<br>
+	 * This constructor initializes the lamp data using values from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MagicLampDataHolder(StatSet params)
 	{
 		_type = params.getEnum("type", LampType.class);
@@ -45,31 +52,61 @@ public class MagicLampDataHolder
 		_toLevel = params.getInt("maxLevel");
 	}
 	
+	/**
+	 * Retrieves the type of the magic lamp.<br>
+	 * This method returns the {@code LampType} associated with this holder.
+	 * @return the {@code LampType} of the lamp.
+	 */
 	public LampType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the experience points for the magic lamp.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The current experience amount.
+	 */
 	public long getExp()
 	{
 		return _exp;
 	}
 	
+	/**
+	 * Retrieves the current SP value.<br>
+	 * This value represents the soul points associated with the lamp.
+	 * @return The amount of SP as a {@code long}.
+	 */
 	public long getSp()
 	{
 		return _sp;
 	}
 	
+	/**
+	 * Retrieves the success chance for this lamp.<br>
+	 * The value is returned as a {@code double}.
+	 * @return the current chance value.
+	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Retrieves the starting level for this magic lamp.<br>
+	 * This value represents the minimum level required to use the item.
+	 * @return The starting level as an {@code int}.
+	 */
 	public int getFromLevel()
 	{
 		return _fromLevel;
 	}
 	
+	/**
+	 * Retrieves the maximum level for this magic lamp.<br>
+	 * This value represents the upper limit of the level range.
+	 * @return The {@code int} value representing the to-level.
+	 */
 	public int getToLevel()
 	{
 		return _toLevel;

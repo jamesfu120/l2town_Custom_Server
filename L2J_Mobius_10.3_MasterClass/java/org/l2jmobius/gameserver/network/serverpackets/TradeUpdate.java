@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
+ * This packet updates the client on changes occurring within a trade window.<br>
+ * It synchronizes item movements and status updates between players.
  * @author Mobius
  */
 public class TradeUpdate extends AbstractItemPacket
@@ -36,6 +38,15 @@ public class TradeUpdate extends AbstractItemPacket
 	private final long _newCount;
 	private final long _count;
 	
+	/**
+	 * Creates a new {@code TradeUpdate} packet.<br>
+	 * This updates the trade window for a specific player.<br>
+	 * It calculates the remaining count based on the inventory.
+	 * @param sendType The type of update to send.
+	 * @param player The {@code Player} receiving the update.
+	 * @param item The {@code TradeItem} being updated.
+	 * @param count The amount of the item in the trade.
+	 */
 	public TradeUpdate(int sendType, Player player, TradeItem item, long count)
 	{
 		_sendType = sendType;

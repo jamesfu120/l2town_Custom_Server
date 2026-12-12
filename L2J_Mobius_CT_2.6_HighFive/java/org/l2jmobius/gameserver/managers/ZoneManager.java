@@ -55,6 +55,7 @@ import org.l2jmobius.gameserver.entity.zone.type.ArenaZone;
 import org.l2jmobius.gameserver.entity.zone.type.BossZone;
 import org.l2jmobius.gameserver.entity.zone.type.CastleZone;
 import org.l2jmobius.gameserver.entity.zone.type.ClanHallZone;
+import org.l2jmobius.gameserver.entity.zone.type.CleftZone;
 import org.l2jmobius.gameserver.entity.zone.type.ConditionZone;
 import org.l2jmobius.gameserver.entity.zone.type.DamageZone;
 import org.l2jmobius.gameserver.entity.zone.type.DerbyTrackZone;
@@ -70,7 +71,6 @@ import org.l2jmobius.gameserver.entity.zone.type.NoLandingZone;
 import org.l2jmobius.gameserver.entity.zone.type.NoRestartZone;
 import org.l2jmobius.gameserver.entity.zone.type.NoStoreZone;
 import org.l2jmobius.gameserver.entity.zone.type.NoSummonFriendZone;
-import org.l2jmobius.gameserver.entity.zone.type.NpcSpawnTerritory;
 import org.l2jmobius.gameserver.entity.zone.type.OlympiadStadiumZone;
 import org.l2jmobius.gameserver.entity.zone.type.PeaceZone;
 import org.l2jmobius.gameserver.entity.zone.type.ResidenceHallTeleportZone;
@@ -80,13 +80,15 @@ import org.l2jmobius.gameserver.entity.zone.type.RespawnZone;
 import org.l2jmobius.gameserver.entity.zone.type.ScriptZone;
 import org.l2jmobius.gameserver.entity.zone.type.SiegableHallZone;
 import org.l2jmobius.gameserver.entity.zone.type.SiegeZone;
+import org.l2jmobius.gameserver.entity.zone.type.SpawnTerritory;
 import org.l2jmobius.gameserver.entity.zone.type.SwampZone;
+import org.l2jmobius.gameserver.entity.zone.type.TaxZone;
 import org.l2jmobius.gameserver.entity.zone.type.TownZone;
 import org.l2jmobius.gameserver.entity.zone.type.WaterZone;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 
 /**
- * This class manages the zones.
+ * Loads zone definitions from XML and manages all active game zones.
  * @author durgus, Mobius
  */
 public class ZoneManager implements IXmlReader
@@ -100,14 +102,14 @@ public class ZoneManager implements IXmlReader
 	private static final int OFFSET_Y = Math.abs(World.WORLD_Y_MIN >> SHIFT_BY);
 	
 	private final Map<Class<? extends ZoneType>, ConcurrentHashMap<Integer, ? extends ZoneType>> _classZones = new ConcurrentHashMap<>();
-	private final Map<String, NpcSpawnTerritory> _spawnTerritories = new ConcurrentHashMap<>();
+	private final Map<String, SpawnTerritory> _spawnTerritories = new ConcurrentHashMap<>();
 	private final AtomicInteger _lastDynamicId = new AtomicInteger(300000);
 	private List<Item> _debugItems;
 	
 	private final ZoneRegion[][] _zoneRegions = new ZoneRegion[(World.WORLD_X_MAX >> SHIFT_BY) + OFFSET_X + 1][(World.WORLD_Y_MAX >> SHIFT_BY) + OFFSET_Y + 1];
 	
 	/**
-	 * Instantiates a new zone manager.
+	 * Builds the grid of {@code ZoneRegion} objects and triggers the initial load of all zones.
 	 */
 	protected ZoneManager()
 	{
@@ -125,7 +127,7 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Reload.
+	 * Unloads and reloads all zones, revalidates every creature, and clears the cached {@code SETTINGS}.
 	 */
 	public void reload()
 	{
@@ -137,9 +139,10 @@ public class ZoneManager implements IXmlReader
 		{
 			for (ZoneType zone : map.values())
 			{
-				if (zone.getSettings() != null)
+				final AbstractZoneSettings settings = zone.getSettings();
+				if (settings != null)
 				{
-					SETTINGS.put(zone.getName(), zone.getSettings());
+					SETTINGS.put(zone.getName(), settings);
 				}
 			}
 		}
@@ -172,6 +175,11 @@ public class ZoneManager implements IXmlReader
 		SETTINGS.clear();
 	}
 	
+	/**
+	 * Parses zone definitions from an XML document, building each zone shape and registering it into intersecting world regions.
+	 * @param document The {@code Document} containing the zone XML.
+	 * @param file The source {@code File}.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -342,7 +350,7 @@ public class ZoneManager implements IXmlReader
 						// No further parameters needed, if NpcSpawnTerritory is loading.
 						if (zoneType.equalsIgnoreCase("NpcSpawnTerritory"))
 						{
-							_spawnTerritories.put(zoneName, new NpcSpawnTerritory(zoneName, zoneForm));
+							_spawnTerritories.put(zoneName, new SpawnTerritory(zoneName, zoneForm));
 							continue;
 						}
 						
@@ -403,8 +411,7 @@ public class ZoneManager implements IXmlReader
 						
 						addZone(zoneId, temp);
 						
-						// Register the zone into any world region it
-						// intersects with...
+						// Register the zone into every world region it intersects with.
 						// currently 11136 test for each zone :>
 						for (int x = 0; x < _zoneRegions.length; x++)
 						{
@@ -426,6 +433,9 @@ public class ZoneManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Clears existing zones, registers the known zone-class maps, and parses all zone data from the datapack.
+	 */
 	@Override
 	public void load()
 	{
@@ -434,6 +444,7 @@ public class ZoneManager implements IXmlReader
 		_classZones.put(BossZone.class, new ConcurrentHashMap<>());
 		_classZones.put(CastleZone.class, new ConcurrentHashMap<>());
 		_classZones.put(ClanHallZone.class, new ConcurrentHashMap<>());
+		_classZones.put(CleftZone.class, new ConcurrentHashMap<>());
 		_classZones.put(ConditionZone.class, new ConcurrentHashMap<>());
 		_classZones.put(DamageZone.class, new ConcurrentHashMap<>());
 		_classZones.put(DerbyTrackZone.class, new ConcurrentHashMap<>());
@@ -459,18 +470,21 @@ public class ZoneManager implements IXmlReader
 		_classZones.put(SiegableHallZone.class, new ConcurrentHashMap<>());
 		_classZones.put(SiegeZone.class, new ConcurrentHashMap<>());
 		_classZones.put(SwampZone.class, new ConcurrentHashMap<>());
+		_classZones.put(TaxZone.class, new ConcurrentHashMap<>());
 		_classZones.put(TownZone.class, new ConcurrentHashMap<>());
 		_classZones.put(WaterZone.class, new ConcurrentHashMap<>());
 		_spawnTerritories.clear();
 		parseDatapackDirectory("data/zones", false);
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _classZones.size() + " zone classes and " + getSize() + " zones.");
+		
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _classZones.size() + " zone classes and " + getSize() + " zones.");
 		final OptionalInt maxId = _classZones.values().stream().flatMap(map -> map.keySet().stream()).mapToInt(Integer.class::cast).filter(value -> value < 300000).max();
-		LOGGER.info(getClass().getSimpleName() + ": Last static id " + maxId.getAsInt() + ".");
+		LOGGER.info(simpleName + ": Last static id " + maxId.getAsInt() + ".");
 	}
 	
 	/**
-	 * Gets the size.
-	 * @return the size
+	 * Retrieves the total number of zones across all class maps.
+	 * @return The total zone count as an {@code int}.
 	 */
 	public int getSize()
 	{
@@ -484,9 +498,9 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Check id.
-	 * @param id the id
-	 * @return true, if successful
+	 * Checks whether a zone with the given id exists in any class map.
+	 * @param id The zone id to check.
+	 * @return {@code true} if found, {@code false} otherwise.
 	 */
 	private boolean checkId(int id)
 	{
@@ -502,10 +516,10 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Add new zone.
-	 * @param <T> the generic type
-	 * @param id the id
-	 * @param zone the zone
+	 * Registers a zone into the class map keyed by its runtime type.
+	 * @param <T> The zone subtype.
+	 * @param id The zone id.
+	 * @param zone The {@code ZoneType} to add.
 	 */
 	@SuppressWarnings("unchecked")
 	private <T extends ZoneType> void addZone(Integer id, T zone)
@@ -521,10 +535,10 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Return all zones by class type.
-	 * @param <T> the generic type
-	 * @param zoneType Zone class
-	 * @return Collection of zones
+	 * Retrieves all zones of the given type.
+	 * @param <T> The zone subtype.
+	 * @param zoneType The {@code Class} of the zone type.
+	 * @return A {@code Collection} of all zones of that type.
 	 */
 	@SuppressWarnings("unchecked")
 	public <T extends ZoneType> Collection<T> getAllZones(Class<T> zoneType)
@@ -533,10 +547,9 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Get zone by ID.
-	 * @param id the id
-	 * @return the zone by id
-	 * @see #getZoneById(int, Class)
+	 * Retrieves the first zone matching the given id across all class maps.
+	 * @param id The zone id.
+	 * @return The matching {@code ZoneType}, or {@code null} if none.
 	 */
 	public ZoneType getZoneById(int id)
 	{
@@ -553,9 +566,9 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Get zone by name.
-	 * @param name the zone name
-	 * @return the zone by name
+	 * Retrieves the first zone matching the given name across all class maps.
+	 * @param name The zone name.
+	 * @return The matching {@code ZoneType}, or {@code null} if none.
 	 */
 	public ZoneType getZoneByName(String name)
 	{
@@ -563,7 +576,8 @@ public class ZoneManager implements IXmlReader
 		{
 			for (ZoneType zone : map.values())
 			{
-				if ((zone.getName() != null) && zone.getName().equals(name))
+				final String zName = zone.getName();
+				if ((zName != null) && zName.equals(name))
 				{
 					return zone;
 				}
@@ -574,11 +588,11 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Get zone by ID and zone class.
-	 * @param <T> the generic type
-	 * @param id the id
-	 * @param zoneType the zone type
-	 * @return zone
+	 * Retrieves the zone of the given type with the given id.
+	 * @param <T> The zone subtype.
+	 * @param id The zone id.
+	 * @param zoneType The {@code Class} of the zone type.
+	 * @return The matching zone, or {@code null} if none.
 	 */
 	@SuppressWarnings("unchecked")
 	public <T extends ZoneType> T getZoneById(int id, Class<T> zoneType)
@@ -587,11 +601,11 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Get zone by name.
-	 * @param <T> the generic type
-	 * @param name the zone name
-	 * @param zoneType the zone type
-	 * @return
+	 * Retrieves the zone of the given type with the given name.
+	 * @param <T> The zone subtype.
+	 * @param name The zone name.
+	 * @param zoneType The {@code Class} of the zone type.
+	 * @return The matching zone, or {@code null} if none.
 	 */
 	@SuppressWarnings("unchecked")
 	public <T extends ZoneType> T getZoneByName(String name, Class<T> zoneType)
@@ -601,7 +615,8 @@ public class ZoneManager implements IXmlReader
 		{
 			for (ZoneType zone : zones.values())
 			{
-				if ((zone.getName() != null) && zone.getName().equals(name))
+				final String zoneName = zone.getName();
+				if ((zoneName != null) && zoneName.equals(name))
 				{
 					return (T) zone;
 				}
@@ -612,9 +627,9 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Returns all zones from where the object is located.
-	 * @param locational the locational
-	 * @return zones
+	 * Retrieves all zones at the coordinates of the given location.
+	 * @param locational The location to check.
+	 * @return A {@code List} of zones at the location.
 	 */
 	public List<ZoneType> getZones(ILocational locational)
 	{
@@ -622,11 +637,11 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the zone.
-	 * @param <T> the generic type
-	 * @param locational the locational
-	 * @param type the type
-	 * @return zone from where the object is located by type
+	 * Retrieves the zone of the given type at the given location.
+	 * @param <T> The zone subtype.
+	 * @param locational The location to check.
+	 * @param type The {@code Class} of the zone type.
+	 * @return The matching zone, or {@code null} if the location is {@code null} or none matches.
 	 */
 	public <T extends ZoneType> T getZone(ILocational locational, Class<T> type)
 	{
@@ -639,10 +654,10 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Returns all zones from given coordinates (plane).
-	 * @param x the x
-	 * @param y the y
-	 * @return zones
+	 * Retrieves all zones containing the given point.
+	 * @param x The X coordinate.
+	 * @param y The Y coordinate.
+	 * @return A {@code List} of zones at the coordinates.
 	 */
 	public List<ZoneType> getZones(int x, int y)
 	{
@@ -665,11 +680,11 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Returns all zones from given coordinates.
-	 * @param x the x
-	 * @param y the y
-	 * @param z the z
-	 * @return zones
+	 * Retrieves all zones containing the given point.
+	 * @param x The X coordinate.
+	 * @param y The Y coordinate.
+	 * @param z The Z coordinate.
+	 * @return A {@code List} of zones at the coordinates.
 	 */
 	public List<ZoneType> getZones(int x, int y, int z)
 	{
@@ -692,13 +707,13 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the zone.
-	 * @param <T> the generic type
-	 * @param x the x
-	 * @param y the y
-	 * @param z the z
-	 * @param type the type
-	 * @return zone from given coordinates
+	 * Retrieves the first zone of the given type containing the given point.
+	 * @param <T> The zone subtype.
+	 * @param x The X coordinate.
+	 * @param y The Y coordinate.
+	 * @param z The Z coordinate.
+	 * @param type The {@code Class} of the zone type.
+	 * @return The matching zone, or {@code null} if none.
 	 */
 	@SuppressWarnings("unchecked")
 	public <T extends ZoneType> T getZone(int x, int y, int z, Class<T> type)
@@ -721,44 +736,24 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Addition of new spawn territory, if not already exists.
-	 * @param name name of territory to search.
-	 * @param zone NpcSpawnTerritory zone of territory.
+	 * Retrieves the spawn territory with the given name.
+	 * @param name The territory name.
+	 * @return The matching {@code SpawnTerritory}, or {@code null} if none.
 	 */
-	public void addSpawnTerritory(String name, NpcSpawnTerritory zone)
-	{
-		_spawnTerritories.putIfAbsent(name, zone);
-	}
-	
-	/**
-	 * Check if spawn territory exists.
-	 * @param name name of territory to search.
-	 * @return true, if spawn territory exists.
-	 */
-	public boolean spawnTerritoryExists(String name)
-	{
-		return _spawnTerritories.containsKey(name);
-	}
-	
-	/**
-	 * Get spawm territory by name
-	 * @param name name of territory to search
-	 * @return link to zone form
-	 */
-	public NpcSpawnTerritory getSpawnTerritory(String name)
+	public SpawnTerritory getSpawnTerritory(String name)
 	{
 		return _spawnTerritories.get(name);
 	}
 	
 	/**
-	 * Returns all spawm territories from where the object is located
-	 * @param object
-	 * @return zones
+	 * Retrieves all spawn territories containing the given object.
+	 * @param object The {@code WorldObject} to check.
+	 * @return A {@code List} of containing {@code SpawnTerritory} objects.
 	 */
-	public List<NpcSpawnTerritory> getSpawnTerritories(WorldObject object)
+	public List<SpawnTerritory> getSpawnTerritories(WorldObject object)
 	{
-		final List<NpcSpawnTerritory> temp = new ArrayList<>();
-		for (NpcSpawnTerritory territory : _spawnTerritories.values())
+		final List<SpawnTerritory> temp = new ArrayList<>();
+		for (SpawnTerritory territory : _spawnTerritories.values())
 		{
 			if (territory.isInsideZone(object.getX(), object.getY(), object.getZ()))
 			{
@@ -770,9 +765,9 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the arena.
-	 * @param creature the creature
-	 * @return the arena
+	 * Retrieves the {@code ArenaZone} containing the given creature.
+	 * @param creature The {@code Creature} to locate.
+	 * @return The containing {@code ArenaZone}, or {@code null} if none.
 	 */
 	public ArenaZone getArena(Creature creature)
 	{
@@ -793,9 +788,9 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the olympiad stadium.
-	 * @param creature the creature
-	 * @return the olympiad stadium
+	 * Retrieves the {@code OlympiadStadiumZone} containing the given creature.
+	 * @param creature The {@code Creature} to locate.
+	 * @return The containing {@code OlympiadStadiumZone}, or {@code null} if none or the creature is {@code null}.
 	 */
 	public OlympiadStadiumZone getOlympiadStadium(Creature creature)
 	{
@@ -816,11 +811,11 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * For testing purposes only.
-	 * @param <T> the generic type
-	 * @param obj the obj
-	 * @param type the type
-	 * @return the closest zone
+	 * Retrieves the zone of the given type closest to the given object.
+	 * @param <T> The zone subtype.
+	 * @param obj The {@code WorldObject} reference.
+	 * @param type The {@code Class} of the zone type.
+	 * @return The closest matching zone, or {@code null} if none.
 	 */
 	@SuppressWarnings("unchecked")
 	public <T extends ZoneType> T getClosestZone(WorldObject obj, Class<T> type)
@@ -844,8 +839,8 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * General storage for debug items used for visualizing zones.
-	 * @return list of items
+	 * Retrieves the debug item list, initializing it on first access.
+	 * @return The {@code List} of debug {@code Item} objects.
 	 */
 	public List<Item> getDebugItems()
 	{
@@ -858,7 +853,7 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Remove all debug items from l2world.
+	 * Decays every debug item and clears the debug item list.
 	 */
 	public synchronized void clearDebugItems()
 	{
@@ -876,6 +871,12 @@ public class ZoneManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code ZoneRegion} for the given coordinates.
+	 * @param x The X coordinate.
+	 * @param y The Y coordinate.
+	 * @return The {@code ZoneRegion}, or {@code null} if outside the map bounds.
+	 */
 	public ZoneRegion getRegion(int x, int y)
 	{
 		try
@@ -889,15 +890,20 @@ public class ZoneManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code ZoneRegion} at the coordinates of the given location.
+	 * @param point The {@code ILocational} to check.
+	 * @return The {@code ZoneRegion} at those coordinates.
+	 */
 	public ZoneRegion getRegion(ILocational point)
 	{
 		return getRegion(point.getX(), point.getY());
 	}
 	
 	/**
-	 * Gets the settings.
-	 * @param name the name
-	 * @return the settings
+	 * Retrieves the cached settings for the named zone.
+	 * @param name The zone name.
+	 * @return The {@code AbstractZoneSettings}, or {@code null} if none.
 	 */
 	public static AbstractZoneSettings getSettings(String name)
 	{
@@ -905,8 +911,8 @@ public class ZoneManager implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of ZoneManager.
-	 * @return single instance of ZoneManager
+	 * Retrieves the singleton {@code ZoneManager} instance.
+	 * @return The single {@code ZoneManager} instance.
 	 */
 	public static ZoneManager getInstance()
 	{

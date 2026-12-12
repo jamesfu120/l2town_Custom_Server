@@ -28,10 +28,11 @@ import java.util.StringTokenizer;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.cache.HtmCache;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IParseBoardHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -39,13 +40,14 @@ import org.l2jmobius.gameserver.network.serverpackets.FriendList;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Friends board.
+ * Handles the logic for the friends community board.<br>
+ * This class manages how players interact with the friends-specific board content.
  * @author Skache
  */
 public class FriendsBoard implements IParseBoardHandler
 {
-	private static final String FRIENDLIST_DELETE_BUTTON = "<br>\n<table><tr><td width=10></td><td>Are you sure you want to delete all friends from your Friends List?</td><td width=20></td><td><button value=\"OK\" action=\"bypass _friend;delall\" back=\"l2ui_ch3.smallbutton2_down\" width=65 height=20 fore=\"l2ui_ch3.smallbutton2\"></td><td><button value=\"Cancel\" action=\"bypass _friendlist\" back=\"l2ui_ch3.smallbutton2_down\" width=65 height=20 fore=\"l2ui_ch3.smallbutton2\"></td></tr></table>";
-	private static final String BLOCKLIST_DELETE_BUTTON = "<br>\n<table><tr><td width=10></td><td>Are you sure you want to delete all players from your Block List?</td><td width=20></td><td><button value=\"OK\" action=\"bypass _block;delall\" back=\"l2ui_ch3.smallbutton2_down\" width=65 height=20 fore=\"l2ui_ch3.smallbutton2\"></td><td><button value=\"Cancel\" action=\"bypass _friendblocklist\" back=\"l2ui_ch3.smallbutton2_down\" width=65 height=20 fore=\"l2ui_ch3.smallbutton2\"></td></tr></table>";
+	private static final String FRIENDLIST_DELETE_BUTTON = "<br>\n<table><tr><td width=10></td><td>Are you sure you want to delete all friends from your Friends List?</td><td width=20></td><td><button value=\"OK\" action=\"bypass _friend;delall\" back=\"L2UI_CH3.Button.bigbutton2_down\" width=65 height=20 fore=\"L2UI_CH3.Button.bigbutton2\"></td><td><button value=\"Cancel\" action=\"bypass _friendlist\" back=\"L2UI_CH3.Button.bigbutton2_down\" width=65 height=20 fore=\"L2UI_CH3.Button.bigbutton2\"></td></tr></table>";
+	private static final String BLOCKLIST_DELETE_BUTTON = "<br>\n<table><tr><td width=10></td><td>Are you sure you want to delete all players from your Block List?</td><td width=20></td><td><button value=\"OK\" action=\"bypass _block;delall\" back=\"L2UI_CH3.Button.bigbutton2_down\" width=65 height=20 fore=\"L2UI_CH3.Button.bigbutton2\"></td><td><button value=\"Cancel\" action=\"bypass _friendblocklist\" back=\"L2UI_CH3.Button.bigbutton2_down\" width=65 height=20 fore=\"L2UI_CH3.Button.bigbutton2\"></td></tr></table>";
 	
 	private static final String[] COMMANDS =
 	{
@@ -55,6 +57,14 @@ public class FriendsBoard implements IParseBoardHandler
 		"_block"
 	};
 	
+	/**
+	 * Processes a command sent by a {@code Player}.<br>
+	 * It handles the {@code _friendlist} and {@code _friendblocklist} commands.<br>
+	 * The method sends the corresponding HTML content to the player.
+	 * @param command The string name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -73,6 +83,7 @@ public class FriendsBoard implements IParseBoardHandler
 			final StringTokenizer st = new StringTokenizer(command, ";");
 			st.nextToken();
 			final String action = st.nextToken();
+			final Friends friends = player.getFriends();
 			if (action.equals("select"))
 			{
 				player.selectFriend((st.hasMoreTokens()) ? Integer.parseInt(st.nextToken()) : 0);
@@ -88,8 +99,9 @@ public class FriendsBoard implements IParseBoardHandler
 				try (Connection con = DatabaseFactory.getConnection())
 				{
 					final PreparedStatement statement = con.prepareStatement("DELETE FROM character_friends WHERE char_id = ? OR friend_id = ?");
-					statement.setInt(1, player.getObjectId());
-					statement.setInt(2, player.getObjectId());
+					final int objectId = player.getObjectId();
+					statement.setInt(1, objectId);
+					statement.setInt(2, objectId);
 					statement.execute();
 					statement.close();
 				}
@@ -98,19 +110,20 @@ public class FriendsBoard implements IParseBoardHandler
 					LOG.warning("could not delete friends objectid: " + e);
 				}
 				
-				for (int friendId : player.getFriendList())
+				for (int friendId : friends.getIds())
 				{
 					final Player friend = World.getPlayer(friendId);
 					if (friend != null)
 					{
-						friend.getFriendList().remove(Integer.valueOf(friend.getObjectId()));
-						friend.getSelectedFriendList().remove(Integer.valueOf(friend.getObjectId()));
+						final int friendObjectId = friend.getObjectId();
+						friends.remove(friendObjectId);
+						friend.getSelectedFriendList().remove(Integer.valueOf(friendObjectId));
 						
 						friend.sendPacket(new FriendList(friend));
 					}
 				}
 				
-				player.getFriendList().clear();
+				friends.clear();
 				player.getSelectedFriendList().clear();
 				showFriendsList(player, false);
 				player.sendMessage("You have cleared your friend list.");
@@ -127,25 +140,26 @@ public class FriendsBoard implements IParseBoardHandler
 					for (int friendId : player.getSelectedFriendList())
 					{
 						final PreparedStatement statement = con.prepareStatement("DELETE FROM character_friends WHERE (charId = ? AND friendId = ?) OR (charId = ? AND friendId = ?)");
-						statement.setInt(1, player.getObjectId());
+						final int objectId = player.getObjectId();
+						statement.setInt(1, objectId);
 						statement.setInt(2, friendId);
 						statement.setInt(3, friendId);
-						statement.setInt(4, player.getObjectId());
+						statement.setInt(4, objectId);
 						statement.execute();
 						statement.close();
 						
-						final String name = CharInfoTable.getInstance().getNameById(friendId);
+						final String name = PlayerInfoTable.getInstance().getNameById(friendId);
 						final Player friend = World.getPlayer(friendId);
 						if (friend != null)
 						{
-							friend.getFriendList().remove(Integer.valueOf(friend.getObjectId()));
+							friends.remove(friend.getObjectId());
 							friend.sendPacket(new FriendList(friend));
 						}
 						
 						final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_BEEN_DELETED_FROM_YOUR_FRIENDS_LIST);
 						sm.addString(name);
 						player.sendPacket(sm);
-						player.getFriendList().remove(Integer.valueOf(friendId));
+						friends.remove(friendId);
 					}
 				}
 				catch (Exception e)
@@ -216,6 +230,13 @@ public class FriendsBoard implements IParseBoardHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the friends list to a specific {@code Player}.<br>
+	 * It builds an HTML string containing all friends and selected friends.<br>
+	 * The method also handles showing or hiding the deletion confirmation button.
+	 * @param player The {@code Player} who will view the friends list.
+	 * @param delMsg A boolean that determines if the delete message should be shown.
+	 */
 	private void showFriendsList(Player player, boolean delMsg)
 	{
 		String html = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/friends/friends_list.html");
@@ -224,7 +245,7 @@ public class FriendsBoard implements IParseBoardHandler
 			return;
 		}
 		
-		final List<Integer> list = new ArrayList<>(player.getFriendList());
+		final List<Integer> list = new ArrayList<>(player.getFriends().getIds());
 		final List<Integer> slist = new ArrayList<>(player.getSelectedFriendList());
 		
 		final StringBuilder friendListHtml = new StringBuilder();
@@ -236,7 +257,7 @@ public class FriendsBoard implements IParseBoardHandler
 				continue;
 			}
 			
-			final String friendName = CharInfoTable.getInstance().getNameById(id);
+			final String friendName = PlayerInfoTable.getInstance().getNameById(id);
 			if (friendName == null)
 			{
 				continue;
@@ -258,7 +279,7 @@ public class FriendsBoard implements IParseBoardHandler
 		
 		for (Integer id : slist)
 		{
-			final String friendName = CharInfoTable.getInstance().getNameById(id);
+			final String friendName = PlayerInfoTable.getInstance().getNameById(id);
 			if (friendName == null)
 			{
 				continue;
@@ -279,6 +300,13 @@ public class FriendsBoard implements IParseBoardHandler
 		CommunityBoardHandler.separateAndSend(html, player);
 	}
 	
+	/**
+	 * Displays the blocked players list to a specific {@code Player}.<br>
+	 * It generates HTML content showing both blocked and selected players.<br>
+	 * The method also handles the display of a deletion confirmation message.
+	 * @param player The {@code Player} who will view the block list.
+	 * @param delMsg A boolean that determines if the delete button should be shown.
+	 */
 	private void showBlockList(Player player, boolean delMsg)
 	{
 		String html = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/friends/friends_block_list.html");
@@ -299,7 +327,7 @@ public class FriendsBoard implements IParseBoardHandler
 				continue;
 			}
 			
-			final String blockName = CharInfoTable.getInstance().getNameById(id);
+			final String blockName = PlayerInfoTable.getInstance().getNameById(id);
 			if (blockName == null)
 			{
 				continue;
@@ -319,7 +347,7 @@ public class FriendsBoard implements IParseBoardHandler
 		
 		for (Integer id : slist)
 		{
-			final String blockName = CharInfoTable.getInstance().getNameById(id);
+			final String blockName = PlayerInfoTable.getInstance().getNameById(id);
 			if (blockName == null)
 			{
 				continue;
@@ -338,6 +366,13 @@ public class FriendsBoard implements IParseBoardHandler
 		CommunityBoardHandler.separateAndSend(html, player);
 	}
 	
+	/**
+	 * Displays the mail writing interface for selected friends.<br>
+	 * It retrieves the HTML template from {@code HtmCache}.<br>
+	 * The method replaces the {@code %list%} placeholder with names of selected friends.<br>
+	 * Finally, it sends the formatted message to the {@code Player}.
+	 * @param player The {@code Player} who will view the mail writing interface.
+	 */
 	public static void showMailWrite(Player player)
 	{
 		String html = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/friends/friend-mail.html");
@@ -349,7 +384,7 @@ public class FriendsBoard implements IParseBoardHandler
 		final StringBuilder sb = new StringBuilder();
 		for (int id : player.getSelectedFriendList())
 		{
-			final String friendName = CharInfoTable.getInstance().getNameById(id);
+			final String friendName = PlayerInfoTable.getInstance().getNameById(id);
 			if (friendName == null)
 			{
 				continue;
@@ -367,6 +402,18 @@ public class FriendsBoard implements IParseBoardHandler
 		CommunityBoardHandler.separateAndSend(html, player);
 	}
 	
+	/**
+	 * Processes a command to send mail via the community board.<br>
+	 * This method checks if {@code arg1} is equal to {@code "mail"}.<br>
+	 * It then sends a message using the provided arguments and returns {@code false}.
+	 * @param player The {@code Player} who is sending the command.
+	 * @param arg1 The first argument used to identify the action type.
+	 * @param arg2 The second argument for the mail command.
+	 * @param arg3 The third argument for the mail command.
+	 * @param arg4 The fourth argument for the mail command.
+	 * @param arg5 The fifth argument for the mail command.
+	 * @return Always returns {@code false}.
+	 */
 	public boolean writeCommunityBoardCommand(Player player, String arg1, String arg2, String arg3, String arg4, String arg5)
 	{
 		if (arg1.equals("mail"))
@@ -378,6 +425,11 @@ public class FriendsBoard implements IParseBoardHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this board.<br>
+	 * These are the strings that {@code onCommand} will check against.
+	 * @return a {@code String[]} containing all supported command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

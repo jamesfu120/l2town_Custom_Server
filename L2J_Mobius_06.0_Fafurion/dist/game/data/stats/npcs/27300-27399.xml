@@ -960,7 +960,7 @@
 		<equipment rhand="6722" /> <!-- Monster Only (Ahrimanes) -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2830.94803254192" hpRegen="8.5" mp="1580.67614291202" mpRegen="3" />
-			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="399.33014354067" magical="211.876738960873" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1228,7 +1228,7 @@
 		<equipment rhand="6722" /> <!-- Monster Only (Ahrimanes) -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2830.94803254192" hpRegen="8.5" mp="1580.67614291202" mpRegen="3" />
-			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="399.33014354067" magical="211.876738960873" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1335,7 +1335,7 @@
 		<equipment rhand="69" /> <!-- Bastard Sword -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="342.586750788644" hpRegen="2.5" mp="192.214111922141" mpRegen="1.2" />
-			<attack physical="61.9266055045872" magical="31.688209507759" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="61.9266055045872" magical="31.688209507759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="87.1559633027523" magical="63.989523575675" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1669,8 +1669,8 @@
 	<npc id="27346" level="79" type="Monster" name="Shilen's Evil Thoughts">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27399" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="27402" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="27399" count="1" respawnTime="360" weightPoint="1" /> <!-- Shilen's Evil Thoughts -->
+				<npc id="27402" count="1" respawnTime="360" weightPoint="1" /> <!-- Shilen's Evil Thoughts -->
 			</minions>
 			<param name="MoveAroundSocial" value="150" />
 			<param name="MoveAroundSocial1" value="150" />
@@ -2000,17 +2000,6 @@
 			<radius normal="11" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6034" max="14063" chance="70" /> <!-- Adena -->
-				<item id="36563" min="1" max="1" chance="1.531" /> <!-- Synthetic Cokes -->
-				<item id="37724" min="1" max="1" chance="0.075" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="10.98" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="3.15" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27357" level="86" type="Monster" name="Lilim Priest">
 		<parameters>
@@ -2052,17 +2041,6 @@
 			<radius normal="8" />
 			<height normal="30.6" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="3431" max="7996" chance="70" /> <!-- Adena -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="3.628" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.007" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="45930" min="1" max="1" chance="0.3" /> <!-- Mid-grade Spirit Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27358" level="87" type="Monster" name="Lilim Knight">
 		<parameters>
@@ -2107,17 +2085,6 @@
 			<radius normal="11" />
 			<height normal="45" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6437" max="15020" chance="70" /> <!-- Adena -->
-				<item id="19440" min="1" max="1" chance="1.233" /> <!-- Gemstone (R-grade) -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="7.127" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="2.153" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27359" level="87" type="Monster" name="Lilim Slayer">
 		<parameters>
@@ -2155,17 +2122,6 @@
 			<radius normal="13" />
 			<height normal="44" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6437" max="15020" chance="70" /> <!-- Adena -->
-				<item id="36563" min="1" max="1" chance="2.286" /> <!-- Synthetic Cokes -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="7.148" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="2.043" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27360" level="88" type="Monster" name="Lilim Great Magus">
 		<parameters>
@@ -2207,17 +2163,6 @@
 			<radius normal="10" />
 			<height normal="37.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5569" max="13008" chance="70" /> <!-- Adena -->
-				<item id="19440" min="1" max="1" chance="0.975" /> <!-- Gemstone (R-grade) -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="6.167" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.838" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27361" level="89" type="Monster" name="Lilim Royal Knight">
 		<parameters>
@@ -2262,17 +2207,6 @@
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4516" max="10527" chance="70" /> <!-- Adena -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="4.793" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.383" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="45930" min="1" max="1" chance="0.3" /> <!-- Mid-grade Spirit Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27362" level="61" type="Monster" name="Lilim Butcher">
 		<parameters>
@@ -2432,17 +2366,6 @@
 			<radius normal="11" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6034" max="14063" chance="70" /> <!-- Adena -->
-				<item id="36563" min="1" max="1" chance="1.531" /> <!-- Synthetic Cokes -->
-				<item id="37724" min="1" max="1" chance="0.075" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="10.98" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="3.15" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27366" level="86" type="Monster" name="Lilim Priest">
 		<parameters>
@@ -2484,17 +2407,6 @@
 			<radius normal="8" />
 			<height normal="30.6" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="3431" max="7996" chance="70" /> <!-- Adena -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="3.628" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.007" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="45930" min="1" max="1" chance="0.3" /> <!-- Mid-grade Spirit Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27367" level="87" type="Monster" name="Lilim Knight">
 		<parameters>
@@ -2539,17 +2451,6 @@
 			<radius normal="11" />
 			<height normal="45" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6437" max="15020" chance="70" /> <!-- Adena -->
-				<item id="19440" min="1" max="1" chance="1.233" /> <!-- Gemstone (R-grade) -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="7.127" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="2.153" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27368" level="87" type="Monster" name="Lilim Slayer">
 		<parameters>
@@ -2587,17 +2488,6 @@
 			<radius normal="13" />
 			<height normal="44" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6437" max="15020" chance="70" /> <!-- Adena -->
-				<item id="36563" min="1" max="1" chance="2.286" /> <!-- Synthetic Cokes -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="7.148" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="2.043" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27369" level="88" type="Monster" name="Lilim Great Magus">
 		<parameters>
@@ -2639,17 +2529,6 @@
 			<radius normal="10" />
 			<height normal="37.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5569" max="13008" chance="70" /> <!-- Adena -->
-				<item id="19440" min="1" max="1" chance="0.975" /> <!-- Gemstone (R-grade) -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="6.167" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.838" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27370" level="89" type="Monster" name="Lilim Royal Knight">
 		<parameters>
@@ -2694,17 +2573,6 @@
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4516" max="10527" chance="70" /> <!-- Adena -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="4.793" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.383" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="45930" min="1" max="1" chance="0.3" /> <!-- Mid-grade Spirit Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27371" level="79" type="Monster" name="Lilim Butcher">
 		<parameters>
@@ -2760,6 +2628,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />
@@ -3002,17 +2876,6 @@
 			<radius normal="11" />
 			<height normal="45" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6437" max="15020" chance="70" /> <!-- Adena -->
-				<item id="19440" min="1" max="1" chance="1.233" /> <!-- Gemstone (R-grade) -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="7.127" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="2.153" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27377" level="87" type="Monster" name="Lilim Slayer">
 		<parameters>
@@ -3060,17 +2923,6 @@
 			<radius normal="13" />
 			<height normal="44" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6437" max="15020" chance="70" /> <!-- Adena -->
-				<item id="36563" min="1" max="1" chance="2.286" /> <!-- Synthetic Cokes -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="7.148" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="2.043" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27378" level="88" type="Monster" name="Lilim Great Magus">
 		<parameters>
@@ -3082,6 +2934,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />
@@ -3124,17 +2982,6 @@
 			<radius normal="10" />
 			<height normal="37.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5569" max="13008" chance="70" /> <!-- Adena -->
-				<item id="19440" min="1" max="1" chance="0.975" /> <!-- Gemstone (R-grade) -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="6.167" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.838" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27379" level="89" type="Monster" name="Lilim Royal Knight">
 		<parameters>
@@ -3185,17 +3032,6 @@
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4516" max="10527" chance="70" /> <!-- Adena -->
-				<item id="37724" min="1" max="1" chance="0.3" /> <!-- Shilen's Energy -->
-			</drop>
-			<spoil>
-				<item id="36558" min="1" max="1" chance="4.793" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36553" min="1" max="1" chance="1.383" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="45930" min="1" max="1" chance="0.3" /> <!-- Mid-grade Spirit Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="27380" level="76" type="Monster" name="Reckless Water Spirit" title="Quest Monster">
 		<parameters>
@@ -3438,20 +3274,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="31" grown="38" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="16" max="36" chance="70" /> <!-- Adena -->
-				<item id="4609" min="1" max="1" chance="0.03" /> <!-- Greater MEN Dye <Men +3 Int -3> -->
-				<item id="45929" min="1" max="4" chance="0.003" /> <!-- Spirit Stone -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="8.535" /> <!-- Thread -->
-				<item id="36880" min="1" max="1" chance="9" /> <!-- Recipe: Thread - Downgrade -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27394" level="51" type="Monster" name="Shilen's Evil Thoughts">
 		<parameters>

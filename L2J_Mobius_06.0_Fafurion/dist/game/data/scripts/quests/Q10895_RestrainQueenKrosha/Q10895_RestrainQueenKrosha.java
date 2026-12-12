@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -69,7 +69,7 @@ public final class Q10895_RestrainQueenKrosha extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "lionel_hunter_q10895_05.htm";
@@ -151,7 +151,7 @@ public final class Q10895_RestrainQueenKrosha extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							giveItems(player, Inventory.ADENA_ID, 7_896_960L);
 							addExpAndSp(player, 121694659380L, 121694580);
 							showHtmlFile(player, "lionel_hunter_q10895_08.htm", npc);

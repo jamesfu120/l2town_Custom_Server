@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom merchant zero sell price related configurations.
+ * This class loads all the custom merchant zero sell price related configurations.<br>
+ * It allows for defining specific items that have a {@code 0} sell price at merchants.
  * @author Mobius
  */
 public class MerchantZeroSellPriceConfig
@@ -34,6 +35,11 @@ public class MerchantZeroSellPriceConfig
 	// Constants
 	public static boolean MERCHANT_ZERO_SELL_PRICE;
 	
+	/**
+	 * Loads the custom merchant zero sell price configuration.<br>
+	 * This method reads values from the {@code MERCHANT_ZERO_SELL_PRICE_CONFIG_FILE}.<br>
+	 * It updates the {@code MERCHANT_ZERO_SELL_PRICE} constant.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(MERCHANT_ZERO_SELL_PRICE_CONFIG_FILE);

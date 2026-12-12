@@ -132,6 +132,11 @@ public class Q10880_TheLastOneStanding extends Quest
 			}
 			case "34055-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_5))
 				{
 					qs.startQuest();

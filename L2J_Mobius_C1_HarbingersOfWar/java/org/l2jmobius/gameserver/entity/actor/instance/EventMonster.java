@@ -20,13 +20,14 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
 /**
+ * Represents a monster that is part of a specific game event.<br>
+ * This class extends {@code Monster} to provide specialized behavior for temporary activities.
  * @author Gnacik
  */
 public class EventMonster extends Monster
 {
 	// Block offensive skills usage on event mobs.
-	// mainly for AoE skills, disallow kill many event mobs
-	// with one skill
+	// Mainly for AoE skills, this prevents killing many event mobs with a single skill.
 	public boolean block_skill_attack = false;
 	
 	// Event mobs should drop items to ground.
@@ -35,8 +36,10 @@ public class EventMonster extends Monster
 	public boolean drop_on_ground = false;
 	
 	/**
-	 * Creates an event monster.
-	 * @param template the event monster NPC template
+	 * Creates a new {@code EventMonster} instance.<br>
+	 * This constructor initializes the monster using a provided template.<br>
+	 * It automatically sets the {@code InstanceType} to {@code EventMob}.
+	 * @param template The {@code NpcTemplate} used to define the monster's properties.
 	 */
 	public EventMonster(NpcTemplate template)
 	{
@@ -44,21 +47,41 @@ public class EventMonster extends Monster
 		setInstanceType(InstanceType.EventMob);
 	}
 	
+	/**
+	 * Sets whether offensive skills are blocked for this event monster.<br>
+	 * This is primarily used to prevent players from killing multiple mobs with one area of effect skill.
+	 * @param value {@code true} to block skills, {@code false} to allow them.
+	 */
 	public void eventSetBlockOffensiveSkills(boolean value)
 	{
 		block_skill_attack = value;
 	}
 	
+	/**
+	 * Sets whether the monster drops items on the ground.<br>
+	 * This updates the {@code drop_on_ground} field.
+	 * @param value The boolean value to set for dropping items.
+	 */
 	public void eventSetDropOnGround(boolean value)
 	{
 		drop_on_ground = value;
 	}
 	
+	/**
+	 * Checks if the monster is allowed to drop items on the ground.<br>
+	 * This value determines whether loot appears in the world after a kill.
+	 * @return {@code true} if items drop on the ground, {@code false} otherwise.
+	 */
 	public boolean eventDropOnGround()
 	{
 		return drop_on_ground;
 	}
 	
+	/**
+	 * Checks if offensive skills are blocked for this event monster.<br>
+	 * This is used to prevent players from killing multiple mobs with one skill.
+	 * @return {@code true} if skills are blocked, {@code false} otherwise.
+	 */
 	public boolean eventSkillAttackBlocked()
 	{
 		return block_skill_attack;

@@ -51,6 +51,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import quests.Q10590_ReawakenedFate.Q10590_ReawakenedFate;
 
 /**
+ * This class defines the script logic for the NPC {@code Joachim}.<br>
+ * It handles interactions such as menu selections and quest-related mechanics.<br>
+ * The script manages specific behaviors for players within the Aden area.
  * @author Mobius
  */
 public class Joachim extends Script
@@ -88,6 +91,10 @@ public class Joachim extends Script
 		DUAL_CLASS_LIST.addAll(Arrays.asList(PlayerClass.AEORE_CARDINAL, PlayerClass.AEORE_EVA_SAINT, PlayerClass.AEORE_SHILLIEN_SAINT));
 	}
 	
+	/**
+	 * Initializes the {@code Joachim} NPC data.<br>
+	 * Registers the starting NPC, talk ID, and first talk ID for {@code JOACHIM}.
+	 */
 	private Joachim()
 	{
 		addStartNpc(JOACHIM);
@@ -95,6 +102,15 @@ public class Joachim extends Script
 		addFirstTalkId(JOACHIM);
 	}
 	
+	/**
+	 * Handles specific events for the NPC interaction.<br>
+	 * It determines which HTML file to display based on player progress and dual class status.<br>
+	 * It also generates dynamic buttons for selecting dual classes based on the event type.
+	 * @param event The identifier of the event or the name of the HTML file.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the next HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -143,7 +159,8 @@ public class Joachim extends Script
 				{
 					if (dualClasses != null)
 					{
-						sb.append("<button value=\"" + ClassListData.getInstance().getClass(dualClasses.getId()).getClassName() + "\" action=\"bypass -h menu_select?ask=1&reply=" + dualClasses.getId() + "\" width=\"200\" height=\"31\" back=\"L2UI_CT1.HtmlWnd_DF_Awake_Down\" fore=\"L2UI_CT1.HtmlWnd_DF_Awake\"><br>");
+						final int dualClassesId = dualClasses.getId();
+						sb.append("<button value=\"" + ClassListData.getInstance().getClass(dualClassesId).getClassName() + "\" action=\"bypass -h menu_select?ask=1&reply=" + dualClassesId + "\" width=\"200\" height=\"31\" back=\"L2UI_CT1.HtmlWnd_DF_Awake_Down\" fore=\"L2UI_CT1.HtmlWnd_DF_Awake\"><br>");
 					}
 				}
 				
@@ -156,12 +173,28 @@ public class Joachim extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Returns the HTML file to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method handles the initial interaction logic between the two entities.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be loaded.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34513.html";
 	}
 	
+	/**
+	 * Retrieves the HTML content for a specific NPC interaction.<br>
+	 * This method loads the text from a file and creates an {@code NpcHtmlMessage}.<br>
+	 * It returns {@code null} if the requested file cannot be found.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param fileName The name of the HTML file to load.
+	 * @return An {@code NpcHtmlMessage} object containing the loaded text, or {@code null}.
+	 */
 	private NpcHtmlMessage getNpcHtmlMessage(Player player, Npc npc, String fileName)
 	{
 		final String text = getHtm(player, fileName);
@@ -177,6 +210,14 @@ public class Joachim extends Script
 		return html;
 	}
 	
+	/**
+	 * Retrieves a list of available dual classes for a specific player.<br>
+	 * It filters out the player's current base and dual classes.<br>
+	 * If a category is provided, it only includes classes within that category.
+	 * @param player The {@code Player} object to check.
+	 * @param cType The {@code CategoryType} to filter by, or {@code null} for all categories.
+	 * @return A {@code List} of {@code PlayerClass} objects matching the criteria.
+	 */
 	private List<PlayerClass> getDualClasses(Player player, CategoryType cType)
 	{
 		final List<PlayerClass> tempList = new ArrayList<>();
@@ -184,7 +225,8 @@ public class Joachim extends Script
 		final int dualClassId = player.getPlayerClass().getId();
 		for (PlayerClass temp : DUAL_CLASS_LIST)
 		{
-			if ((temp.getId() != baseClassId) && (temp.getId() != dualClassId) && ((cType == null) || CategoryData.getInstance().isInCategory(cType, temp.getId())))
+			final int tempId = temp.getId();
+			if ((tempId != baseClassId) && (tempId != dualClassId) && ((cType == null) || CategoryData.getInstance().isInCategory(cType, tempId)))
 			{
 				tempList.add(temp);
 			}
@@ -193,6 +235,12 @@ public class Joachim extends Script
 		return tempList;
 	}
 	
+	/**
+	 * Handles the logic when a player selects an option from an NPC menu.<br>
+	 * This method specifically manages the reawaken process for changing dual classes.<br>
+	 * It validates the player state and grants rewards upon success.
+	 * @param event The {@code OnNpcMenuSelect} event containing the interaction details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(JOACHIM)
@@ -223,7 +271,7 @@ public class Joachim extends Script
 					player.abortCast();
 					player.stopAllEffectsExceptThoseThatLastThroughDeath();
 					player.stopAllEffects();
-					player.stopCubics();
+					player.getCubicList().stopAll();
 					player.setActiveClass(1);
 					player.sendPacket(new ExSubjobInfo(player, SubclassInfoType.CLASS_CHANGED));
 					player.sendPacket(getNpcHtmlMessage(player, npc, "34513-07.html"));
@@ -243,11 +291,23 @@ public class Joachim extends Script
 		}
 	}
 	
+	/**
+	 * Retrieves the unique ID of a power item for a specific player.<br>
+	 * It checks which category the {@code Player} belongs to and returns the corresponding value.<br>
+	 * If no matching category is found, it returns 0.
+	 * @param player The {@code Player} object to check.
+	 * @return The integer ID of the power item or 0 if none exists.
+	 */
 	private int getPowerItemId(Player player)
 	{
 		return POWER_ITEMS.entrySet().stream().filter(e -> player.isInCategory(e.getKey())).mapToInt(Entry::getValue).findFirst().orElse(0);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Joachim} class.<br>
+	 * It initializes a new instance of the {@code Joachim} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Joachim();

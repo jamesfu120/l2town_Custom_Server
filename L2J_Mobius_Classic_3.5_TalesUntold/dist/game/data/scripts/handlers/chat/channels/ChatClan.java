@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Clan chat handler
+ * This class handles the logic for clan-specific chat messages.<br>
+ * It processes incoming {@code ChatType} requests to ensure only members of a specific clan can communicate within that channel.
  * @author durgus
  */
 public class ChatClan implements IChatHandler
@@ -37,6 +38,16 @@ public class ChatClan implements IChatHandler
 		ChatType.CLAN,
 	};
 	
+	/**
+	 * Processes a chat message sent by a player.<br>
+	 * This method checks for clan membership and chat restrictions before broadcasting the message.<br>
+	 * It also handles location sharing costs if required.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The recipient of the message, if any.
+	 * @param text The content of the chat message.
+	 * @param shareLocation Whether the player wants to share their location.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -66,7 +77,7 @@ public class ChatClan implements IChatHandler
 				return;
 			}
 			
-			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.inObserverMode() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
+			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.getObserverMode().isActive() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
 			{
 				activeChar.sendPacket(SystemMessageId.THE_SELECTED_SHARE_LOCATION_MESSAGE_CANNOT_BE_USED_BECAUSE_THE_CONDITIONS_HAVE_NOT_BEEN_MET);
 				return;
@@ -78,6 +89,11 @@ public class ChatClan implements IChatHandler
 		activeChar.getClan().broadcastCSToOnlineMembers(new CreatureSay(activeChar, type, activeChar.getName(), text, shareLocation), activeChar);
 	}
 	
+	/**
+	 * Retrieves the list of chat types supported by this handler.<br>
+	 * This method returns a static array of {@code ChatType}.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

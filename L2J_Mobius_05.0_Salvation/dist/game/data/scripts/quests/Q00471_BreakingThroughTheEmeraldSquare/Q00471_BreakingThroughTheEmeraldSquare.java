@@ -24,13 +24,13 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  * @URL https://l2wiki.com/Breaking_through_the_Emerald_Square
  */
 public class Q00471_BreakingThroughTheEmeraldSquare extends Quest
@@ -70,13 +70,23 @@ public class Q00471_BreakingThroughTheEmeraldSquare extends Quest
 		{
 			case "33044-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "33044-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					return null;
+				}
+				
 				giveItems(player, CERTIFICATE, 8);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				break;
 			}
 		}

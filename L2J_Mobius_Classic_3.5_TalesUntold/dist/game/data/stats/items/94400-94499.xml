@@ -8,6 +8,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94424" name="Life Stone - Accessory" additionalName="Event" type="EtcItem">
 		<!-- Can augment A-grade or higher regular accessories and Boss, Spirit, Insolence, and Dragon World accessories. Augmentation Fee: Adena -->
@@ -19,6 +20,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94447" name="April's Daily Gift Box" additionalName="For Aden" type="EtcItem">
 		<!-- Use to obtain the following items. <Guaranteed>. April's Gift Box: 1. <Can be used once a day>. <Can be used a total of 14 times> -->
@@ -30,6 +32,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="86400000" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94481" name="Clan XP" type="EtcItem">
 		<!-- Obtain Clan XP as reward. -->
@@ -40,5 +43,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

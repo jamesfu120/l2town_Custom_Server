@@ -24,8 +24,21 @@ import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the logic for {@code Elixir} items.<br>
+ * This class manages how players interact with and consume these specific items.
+ */
 public class Elixir extends ItemSkills
 {
+	/**
+	 * Handles the logic when an entity tries to use an item.<br>
+	 * This method checks if the {@code playable} actor is a player.<br>
+	 * It prevents non-player entities from using the item.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

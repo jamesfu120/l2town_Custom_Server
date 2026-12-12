@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="dion15_2122_01" minZ="-3401" maxZ="-2401">
+				<node x="32971" y="135013" />
+				<node x="37333" y="134255" />
+				<node x="38373" y="136115" />
+				<node x="33005" y="143452" />
+			</territory>
+		</territories>
+		<npc id="20205" count="5" respawnTime="24sec" /> <!-- Dire Wolf -->
+		<npc id="20266" count="4" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="dion15_2122_02" minZ="-3567" maxZ="-2667">
+				<node x="37534" y="134310" />
+				<node x="42190" y="133128" />
+				<node x="44103" y="134234" />
+				<node x="38581" y="136035" />
+			</territory>
+		</territories>
+		<npc id="20266" count="1" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="dion15_2122_03s" minZ="-3341" maxZ="-2741">
+				<node x="33268" y="136204" />
+				<node x="35377" y="135291" />
+				<node x="35754" y="137587" />
+				<node x="33163" y="140018" />
+			</territory>
+		</territories>
+		<npc id="20266" count="1" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+	</spawn>
+	<spawn name="21_22">
+		<group>
+			<npc id="20265" x="34709" y="133380" z="-2968" heading="59577" respawnTime="24sec" /> <!-- Monster Eye Searcher -->
+			<npc id="20266" x="33924" y="134785" z="-3080" heading="6470" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+			<npc id="20266" x="39655" y="133128" z="-3464" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+			<npc id="20266" x="38973" y="132581" z="-3264" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+			<npc id="20266" x="39979" y="132362" z="-3416" respawnTime="24sec" /> <!-- Monster Eye Gazer -->
+			<npc id="30979" x="50693" y="158674" z="368" respawnTime="60sec" /> <!-- Holy Ark of Secrecy 3 -->
+			<npc id="20205" x="39454" y="133128" z="-3432" respawnTime="24sec" /> <!-- Dire Wolf -->
+			<npc id="20205" x="39253" y="133484" z="-3424" respawnTime="24sec" /> <!-- Dire Wolf -->
+			<npc id="20205" x="34011" y="134255" z="-3128" respawnTime="24sec" /> <!-- Dire Wolf -->
+			<npc id="20205" x="34615" y="134611" z="-3064" respawnTime="24sec" /> <!-- Dire Wolf -->
+		</group>
+	</spawn>
+</list>

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Star Stones AI.
+ * Handles the artificial intelligence for {@code StarStones}.<br>
+ * This class defines the behaviors and logic for these specific entities in the game world.
  * @author Gigiikun
  */
 public class StarStones extends Script
@@ -41,11 +42,26 @@ public class StarStones extends Script
 	
 	private static final int COLLECTION_RATE = 1;
 	
+	/**
+	 * Initializes the {@code StarStones} script.<br>
+	 * This constructor registers the required mob IDs for skill detection.
+	 */
 	public StarStones()
 	{
 		addSkillSeeId(MOBS);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a specific skill being used.<br>
+	 * This method processes rewards for the {@code 932} skill based on the NPC type.<br>
+	 * It determines if the {@code Player} receives an item or a failure message.<br>
+	 * The target {@code Npc} is removed from the world after the process completes.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param caster The {@code Player} who used the skill.
+	 * @param skill The {@code Skill} object being executed.
+	 * @param targets A list of {@code WorldObject} entities targeted by the skill.
+	 * @param isSummon A boolean indicating if the skill is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{

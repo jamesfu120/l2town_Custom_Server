@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
@@ -28,11 +32,15 @@ import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
+import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
+import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * @author UnAfraid, Nos
+ * This packet is sent to the client when a {@code Creature} dies.<br>
+ * It contains information regarding the death event for synchronization.
+ * @author UnAfraid, Nos, Mobius
  */
 public class Die extends ServerPacket
 {
@@ -44,10 +52,17 @@ public class Die extends ServerPacket
 	private final boolean _isSweepable;
 	private boolean _useFeather;
 	private boolean _toFortress;
+	private int _featherLockTime;
 	private boolean _hideAnimation;
 	private List<Integer> _items = null;
 	private boolean _itemsEnabled;
 	
+	/**
+	 * Creates a new {@code Die} packet for a specific creature.<br>
+	 * This constructor calculates the death destination and resurrection status based on the {@code Creature}.<br>
+	 * It determines if the entity should return to a village, clan hall, castle, or fortress.
+	 * @param creature The {@code Creature} that has died.
+	 */
 	public Die(Creature creature)
 	{
 		_objectId = creature.getObjectId();
@@ -76,16 +91,31 @@ public class Die extends ServerPacket
 			_toOutpost = ((siegeClan != null) && !isInCastleDefense && !isInFortDefense && !siegeClan.getFlag().isEmpty());
 			_useFeather = creature.getAccessLevel().allowFixedRes() || creature.getInventory().haveItemForSelfResurrection();
 			_toFortress = ((clan != null) && (clan.getFortId() > 0)) || isInFortDefense;
+			
+			final BuffInfo featherLock = creature.getEffectList().getBuffInfoBySkillId(CommonSkill.FEATHER_OF_BLESSING.getId());
+			_featherLockTime = featherLock == null ? 0 : featherLock.getTime();
 		}
 		
 		_isSweepable = creature.isAttackable() && creature.isSweepActive();
 	}
 	
+	/**
+	 * Sets whether the death animation should be hidden.<br>
+	 * Use {@code true} to hide the animation.<br>
+	 * Use {@code false} to show the animation.
+	 * @param value The boolean state for hiding the animation.
+	 */
 	public void setHideAnimation(boolean value)
 	{
 		_hideAnimation = value;
 	}
 	
+	/**
+	 * Adds an item to the list of dropped items.<br>
+	 * This method ensures the {@code _items} list is initialized if it is null.<br>
+	 * It will throw an {@code IndexOutOfBoundsException} if there are already 8 items.
+	 * @param itemId The unique identifier of the item to add.
+	 */
 	public void addItem(int itemId)
 	{
 		if (_items == null)
@@ -103,11 +133,21 @@ public class Die extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Retrieves the list of items associated with this {@code Die} packet.<br>
+	 * If no items are set, it returns an empty {@code List}.
+	 * @return a {@code List<Integer>} containing the item IDs.
+	 */
 	public List<Integer> getItems()
 	{
 		return _items != null ? _items : Collections.emptyList();
 	}
 	
+	/**
+	 * Sets whether items are enabled for this packet.<br>
+	 * This updates the {@code _itemsEnabled} field.
+	 * @param value The boolean state to set.
+	 */
 	public void setItemsEnabled(boolean value)
 	{
 		_itemsEnabled = value;
@@ -125,7 +165,7 @@ public class Die extends ServerPacket
 		buffer.writeInt(_isSweepable);
 		buffer.writeInt(_useFeather);
 		buffer.writeInt(_toFortress);
-		buffer.writeInt(0); // Disables use Feather button for X seconds
+		buffer.writeInt(_featherLockTime); // Disables use Feather button for X seconds
 		buffer.writeInt(0); // Adventure's Song
 		buffer.writeByte(_hideAnimation);
 		buffer.writeInt(_itemsEnabled);

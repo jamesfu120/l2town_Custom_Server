@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides basic information about a {@code HuntPass} to the client.<br>
+ * It is used to display simplified details regarding the pass status.
  * @author Serenitty
  */
 public class HuntPassSimpleInfo extends ServerPacket
 {
 	private final HuntPass _huntPassInfo;
 	
+	/**
+	 * Creates a new {@code HuntPassSimpleInfo} packet for a specific player.<br>
+	 * This constructor retrieves the {@code HuntPass} data from the provided {@code Player}.
+	 * @param player The {@code Player} object used to fetch the hunt pass information.
+	 */
 	public HuntPassSimpleInfo(Player player)
 	{
 		_huntPassInfo = player.getHuntPass();

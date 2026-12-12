@@ -157,7 +157,7 @@
 		<skill skillName="Guidance" skillId="1240" skillLevel="3" getLevel="56" levelUpSp="118000" learnedByNpc="true" />
 		<skill skillName="Death Whisper" skillId="1242" skillLevel="3" getLevel="56" levelUpSp="118000" learnedByNpc="true" />
 		<skill skillName="Mental Shield" skillId="1035" skillLevel="4" getLevel="56" levelUpSp="118000" learnedByNpc="true" />
-		<skill skillName="Mana Burn" skillId="1398" skillLevel="1" getLevel="56" levelUpSp="118000" learnedByNpc="true">
+		<skill skillName="Mana Burn" skillId="1398" skillLevel="1" getLevel="56" levelUpSp="125000" learnedByNpc="true">
 			<item id="8398" count="1" /> <!-- Spellbook: Mana Burn -->
 		</skill>
 		<skill skillName="Erase" skillId="1395" skillLevel="1" getLevel="56" levelUpSp="118000" learnedByNpc="true">
@@ -215,7 +215,7 @@
 		<skill skillName="Dryad Root" skillId="1201" skillLevel="26" getLevel="60" levelUpSp="200000" learnedByNpc="true" />
 		<skill skillName="Wind Shackle" skillId="1206" skillLevel="12" getLevel="60" levelUpSp="200000" learnedByNpc="true" />
 		<skill skillName="Concentration" skillId="1078" skillLevel="5" getLevel="60" levelUpSp="200000" learnedByNpc="true" />
-		<skill skillName="Mana Burn" skillId="1398" skillLevel="3" getLevel="60" levelUpSp="200000" learnedByNpc="true" />
+		<skill skillName="Mana Burn" skillId="1398" skillLevel="3" getLevel="60" levelUpSp="214000" learnedByNpc="true" />
 		<skill skillName="Erase" skillId="1395" skillLevel="3" getLevel="60" levelUpSp="200000" learnedByNpc="true" />
 		<skill skillName="Invocation" skillId="1430" skillLevel="2" getLevel="60" levelUpSp="200000" learnedByNpc="true" />
 
@@ -259,7 +259,7 @@
 		<skill skillName="Fast HP Recovery" skillId="212" skillLevel="5" getLevel="64" levelUpSp="370000" learnedByNpc="true" />
 		<skill skillName="Dryad Root" skillId="1201" skillLevel="28" getLevel="64" levelUpSp="370000" learnedByNpc="true" />
 		<skill skillName="Wind Shackle" skillId="1206" skillLevel="14" getLevel="64" levelUpSp="370000" learnedByNpc="true" />
-		<skill skillName="Mana Burn" skillId="1398" skillLevel="5" getLevel="64" levelUpSp="370000" learnedByNpc="true" />
+		<skill skillName="Mana Burn" skillId="1398" skillLevel="5" getLevel="64" levelUpSp="400000" learnedByNpc="true" />
 		<skill skillName="Erase" skillId="1395" skillLevel="5" getLevel="64" levelUpSp="370000" learnedByNpc="true" />
 		<skill skillName="Invocation" skillId="1430" skillLevel="3" getLevel="64" levelUpSp="370000" learnedByNpc="true" />
 
@@ -302,7 +302,7 @@
 		<skill skillName="Dryad Root" skillId="1201" skillLevel="30" getLevel="68" levelUpSp="550000" learnedByNpc="true" />
 		<skill skillName="Wind Shackle" skillId="1206" skillLevel="16" getLevel="68" levelUpSp="550000" learnedByNpc="true" />
 		<skill skillName="Concentration" skillId="1078" skillLevel="6" getLevel="68" levelUpSp="550000" learnedByNpc="true" />
-		<skill skillName="Mana Burn" skillId="1398" skillLevel="7" getLevel="68" levelUpSp="550000" learnedByNpc="true" />
+		<skill skillName="Mana Burn" skillId="1398" skillLevel="7" getLevel="68" levelUpSp="590000" learnedByNpc="true" />
 		<skill skillName="Erase" skillId="1395" skillLevel="7" getLevel="68" levelUpSp="550000" learnedByNpc="true" />
 		<skill skillName="Invocation" skillId="1430" skillLevel="4" getLevel="68" levelUpSp="550000" learnedByNpc="true" />
 
@@ -344,7 +344,7 @@
 		<skill skillName="Dryad Root" skillId="1201" skillLevel="32" getLevel="72" levelUpSp="1070000" learnedByNpc="true" />
 		<skill skillName="Wind Shackle" skillId="1206" skillLevel="18" getLevel="72" levelUpSp="1070000" learnedByNpc="true" />
 		<skill skillName="Vampiric Rage" skillId="1268" skillLevel="4" getLevel="72" levelUpSp="1070000" learnedByNpc="true" />
-		<skill skillName="Mana Burn" skillId="1398" skillLevel="9" getLevel="72" levelUpSp="1070000" learnedByNpc="true" />
+		<skill skillName="Mana Burn" skillId="1398" skillLevel="9" getLevel="72" levelUpSp="1150000" learnedByNpc="true" />
 		<skill skillName="Erase" skillId="1395" skillLevel="9" getLevel="72" levelUpSp="1070000" learnedByNpc="true" />
 		<skill skillName="Invocation" skillId="1430" skillLevel="5" getLevel="72" levelUpSp="1070000" learnedByNpc="true" />
 

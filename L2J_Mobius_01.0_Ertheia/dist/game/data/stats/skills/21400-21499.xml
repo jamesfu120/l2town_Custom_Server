@@ -1072,7 +1072,7 @@
 		<effectPoint>532</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic>
-		<mpConsume>10</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">

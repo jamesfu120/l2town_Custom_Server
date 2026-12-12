@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.RaidBoss;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
+ * Manages the server's behavior during a planned restart.<br>
+ * It ensures that active game events and entities are handled safely before the {@code Shutdown} occurs.
  * @author Mobius
  */
 public class PrecautionaryRestartManager
@@ -48,8 +50,13 @@ public class PrecautionaryRestartManager
 	private static final String SYSTEM_CPU_LOAD_VAR = "SystemCpuLoad";
 	private static final String PROCESS_CPU_LOAD_VAR = "ProcessCpuLoad";
 	
-	private static boolean _restarting = false;
+	private static volatile boolean _restarting = false;
 	
+	/**
+	 * Initializes the {@code PrecautionaryRestartManager}.<br>
+	 * This constructor sets up a scheduled task to monitor system resources.<br>
+	 * It checks for high CPU or memory usage to trigger a safe server restart.
+	 */
 	protected PrecautionaryRestartManager()
 	{
 		ThreadPool.scheduleAtFixedRate(() ->
@@ -86,6 +93,13 @@ public class PrecautionaryRestartManager
 		}, ServerConfig.PRECAUTIONARY_RESTART_DELAY, ServerConfig.PRECAUTIONARY_RESTART_DELAY);
 	}
 	
+	/**
+	 * Retrieves the CPU load from the operating system.<br>
+	 * It uses the provided variable name to fetch the specific metric.<br>
+	 * If the value is unavailable or an error occurs, it returns {@code 0}.
+	 * @param var The name of the attribute to retrieve.
+	 * @return The calculated CPU load as a {@code double}.
+	 */
 	private static double getCpuLoad(String var)
 	{
 		try
@@ -118,6 +132,11 @@ public class PrecautionaryRestartManager
 		return 0;
 	}
 	
+	/**
+	 * Calculates the current memory usage of the Java process.<br>
+	 * It returns the percentage of memory used relative to the maximum available memory.
+	 * @return The memory load as a {@code double} value between 0.0 and 100.0.
+	 */
 	private static double getProcessRamLoad()
 	{
 		final Runtime runTime = Runtime.getRuntime();
@@ -126,6 +145,11 @@ public class PrecautionaryRestartManager
 		return (usedMemory * 100) / totalMemory;
 	}
 	
+	/**
+	 * Checks if the server is currently busy with important activities.<br>
+	 * It looks for active sieges, olympiads, events, or boss fights.
+	 * @return {@code true} if any major activity is in progress, {@code false} otherwise.
+	 */
 	private boolean serverBizzy()
 	{
 		for (Castle castle : CastleManager.getInstance().getCastles())
@@ -138,7 +162,7 @@ public class PrecautionaryRestartManager
 		
 		for (Player player : World.getPlayers())
 		{
-			if ((player == null) || player.isInOfflineMode())
+			if ((player == null) || player.getOfflineMode().isEnabled())
 			{
 				continue;
 			}
@@ -163,16 +187,31 @@ public class PrecautionaryRestartManager
 		return false;
 	}
 	
+	/**
+	 * Enables the precautionary restart process.<br>
+	 * This method sets the {@code _restarting} flag to {@code true}.<br>
+	 * It signals that the server should begin its shutdown sequence.
+	 */
 	public void restartEnabled()
 	{
 		_restarting = true;
 	}
 	
+	/**
+	 * Cancels the current precautionary restart process.<br>
+	 * This method sets the {@code _restarting} flag to {@code false}.<br>
+	 * Use this when a restart should no longer occur.
+	 */
 	public void restartAborted()
 	{
 		_restarting = false;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code PrecautionaryRestartManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The active {@code PrecautionaryRestartManager} instance.
+	 */
 	public static PrecautionaryRestartManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

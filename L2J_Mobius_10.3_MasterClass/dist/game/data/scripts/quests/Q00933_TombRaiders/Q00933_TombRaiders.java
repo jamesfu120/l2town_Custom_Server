@@ -32,9 +32,9 @@ import org.l2jmobius.gameserver.entity.zone.type.ScriptZone;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
@@ -88,6 +88,11 @@ public class Q00933_TombRaiders extends Quest
 		{
 			case "34552-02.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				
@@ -99,7 +104,7 @@ public class Q00933_TombRaiders extends Quest
 				{
 					addExpAndSp(player, 1035012697, 931511);
 					giveItems(player, BENUSTA_REWARD_BOX, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				break;
@@ -150,7 +155,7 @@ public class Q00933_TombRaiders extends Quest
 					}
 					else
 					{
-						htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+						htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					}
 				}
 				break;

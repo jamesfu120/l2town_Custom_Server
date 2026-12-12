@@ -36,6 +36,7 @@ import org.l2jmobius.gameserver.data.holders.SellBuffHolder;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.OfflineMode;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.item.recipe.ManufactureItem;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
@@ -44,9 +45,15 @@ import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
+import org.l2jmobius.gameserver.network.holders.TradeList;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 import org.l2jmobius.gameserver.network.serverpackets.ServerClose;
 
+/**
+ * Handles the database operations for offline trading systems.<br>
+ * This class manages saving and loading trade data to the SQL database.<br>
+ * It ensures that player trades remain persistent when they are not online.
+ */
 public class OfflineTraderTable
 {
 	private static final Logger LOGGER = Logger.getLogger(OfflineTraderTable.class.getName());
@@ -62,10 +69,20 @@ public class OfflineTraderTable
 	private static final String LOAD_OFFLINE_STATUS = "SELECT * FROM character_offline_trade";
 	private static final String LOAD_OFFLINE_ITEMS = "SELECT * FROM character_offline_trade_items WHERE `charId`=?";
 	
+	/**
+	 * Initializes a new instance of the {@code OfflineTraderTable}.<br>
+	 * This constructor is used to set up the internal state for managing offline traders.
+	 */
 	protected OfflineTraderTable()
 	{
 	}
 	
+	/**
+	 * Saves the status of players who are currently in store mode but disconnected.<br>
+	 * This method clears existing offline data and persists current trade lists to the database.<br>
+	 * It checks for various store types including buy, sell, and manufacture modes.<br>
+	 * Only saves data if the corresponding configuration settings are enabled.
+	 */
 	public void storeOffliners()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -82,12 +99,14 @@ public class OfflineTraderTable
 				{
 					if (pc.isInStoreMode() && ((pc.getClient() == null) || pc.getClient().isDetached()))
 					{
-						stm3.setInt(1, pc.getObjectId()); // Char Id
-						stm3.setLong(2, pc.getOfflineStartTime());
-						stm3.setInt(3, pc.isSellingBuffs() ? PrivateStoreType.SELL_BUFFS.getId() : pc.getPrivateStoreType().getId()); // store type
+						final int pcId = pc.getObjectId();
+						stm3.setInt(1, pcId); // Char Id
+						stm3.setLong(2, pc.getOfflineMode().getShopStartTime());
+						final PrivateStoreType privateStoreType = pc.getPrivateStoreType();
+						stm3.setInt(3, pc.isSellingBuffs() ? PrivateStoreType.SELL_BUFFS.getId() : privateStoreType.getId()); // store type
 						String title = null;
 						
-						switch (pc.getPrivateStoreType())
+						switch (privateStoreType)
 						{
 							case BUY:
 							{
@@ -96,10 +115,11 @@ public class OfflineTraderTable
 									continue;
 								}
 								
-								title = pc.getBuyList().getTitle();
-								for (TradeItem i : pc.getBuyList().getItems())
+								final TradeList buyList = pc.getBuyList();
+								title = buyList.getTitle();
+								for (TradeItem i : buyList.getItems())
 								{
-									stmItems.setInt(1, pc.getObjectId());
+									stmItems.setInt(1, pcId);
 									stmItems.setInt(2, i.getItem().getId());
 									stmItems.setLong(3, i.getCount());
 									stmItems.setLong(4, i.getPrice());
@@ -116,12 +136,13 @@ public class OfflineTraderTable
 									continue;
 								}
 								
-								title = pc.getSellList().getTitle();
+								final TradeList sellList = pc.getSellList();
+								title = sellList.getTitle();
 								if (pc.isSellingBuffs())
 								{
 									for (SellBuffHolder holder : pc.getSellingBuffs())
 									{
-										stmItems.setInt(1, pc.getObjectId());
+										stmItems.setInt(1, pcId);
 										stmItems.setInt(2, holder.getSkillId());
 										stmItems.setLong(3, 0);
 										stmItems.setLong(4, holder.getPrice());
@@ -131,9 +152,9 @@ public class OfflineTraderTable
 								}
 								else
 								{
-									for (TradeItem i : pc.getSellList().getItems())
+									for (TradeItem i : sellList.getItems())
 									{
-										stmItems.setInt(1, pc.getObjectId());
+										stmItems.setInt(1, pcId);
 										stmItems.setInt(2, i.getObjectId());
 										stmItems.setLong(3, i.getCount());
 										stmItems.setLong(4, i.getPrice());
@@ -151,9 +172,9 @@ public class OfflineTraderTable
 								}
 								
 								title = pc.getStoreName();
-								for (ManufactureItem i : pc.getManufactureItems().values())
+								for (ManufactureItem i : pc.getRecipeBook().getShopItems().values())
 								{
-									stmItems.setInt(1, pc.getObjectId());
+									stmItems.setInt(1, pcId);
 									stmItems.setInt(2, i.getRecipeId());
 									stmItems.setLong(3, 0);
 									stmItems.setLong(4, i.getCost());
@@ -172,7 +193,8 @@ public class OfflineTraderTable
 				}
 				catch (Exception e)
 				{
-					LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while saving offline trader: " + pc.getObjectId() + " " + e, e);
+					final int pcId = pc.getObjectId();
+					LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while saving offline trader: " + pcId + " " + e, e);
 				}
 			}
 			
@@ -184,9 +206,16 @@ public class OfflineTraderTable
 		}
 	}
 	
+	/**
+	 * Loads all offline traders from the database into the game world.<br>
+	 * This method checks for expired trades based on {@code OfflineTradeConfig.OFFLINE_MAX_DAYS}.<br>
+	 * It restores player data, items, and store types for each valid trader.<br>
+	 * The total count of loaded traders is updated in {@code World.OFFLINE_TRADE_COUNT}.
+	 */
 	public void restoreOfflineTraders()
 	{
-		LOGGER.info(getClass().getSimpleName() + ": Loading offline traders...");
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Loading offline traders...");
 		int nTraders = 0;
 		try (Connection con = DatabaseFactory.getConnection();
 			Statement stm = con.createStatement();
@@ -216,7 +245,7 @@ public class OfflineTraderTable
 				final PrivateStoreType type = isSellBuff ? PrivateStoreType.PACKAGE_SELL : PrivateStoreType.findById(typeId);
 				if (type == null)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": PrivateStoreType with id " + rs.getInt("type") + " could not be found.");
+					LOGGER.warning(className + ": PrivateStoreType with id " + rs.getInt("type") + " could not be found.");
 					continue;
 				}
 				
@@ -231,7 +260,7 @@ public class OfflineTraderTable
 				{
 					player = Player.load(rs.getInt("charId"));
 					player.setOnlineStatus(true, false);
-					player.setOfflineStartTime(time);
+					player.getOfflineMode().setShopStartTime(time);
 					
 					if (isSellBuff)
 					{
@@ -248,21 +277,23 @@ public class OfflineTraderTable
 							{
 								case BUY:
 								{
+									final TradeList buyList = player.getBuyList();
 									while (items.next())
 									{
-										if (player.getBuyList().addItemByItemId(items.getInt(2), items.getLong(3), items.getLong(4)) == null)
+										if (buyList.addItemByItemId(items.getInt(2), items.getLong(3), items.getLong(4)) == null)
 										{
 											continue;
 											// throw new NullPointerException();
 										}
 									}
 									
-									player.getBuyList().setTitle(rs.getString("title"));
+									buyList.setTitle(rs.getString("title"));
 									break;
 								}
 								case SELL:
 								case PACKAGE_SELL:
 								{
+									final TradeList sellList = player.getSellList();
 									if (player.isSellingBuffs())
 									{
 										while (items.next())
@@ -274,7 +305,7 @@ public class OfflineTraderTable
 									{
 										while (items.next())
 										{
-											if (player.getSellList().addItem(items.getInt(2), items.getLong(3), items.getLong(4)) == null)
+											if (sellList.addItem(items.getInt(2), items.getLong(3), items.getLong(4)) == null)
 											{
 												continue;
 												// throw new NullPointerException();
@@ -282,15 +313,15 @@ public class OfflineTraderTable
 										}
 									}
 									
-									player.getSellList().setTitle(rs.getString("title"));
-									player.getSellList().setPackaged(type == PrivateStoreType.PACKAGE_SELL);
+									sellList.setTitle(rs.getString("title"));
+									sellList.setPackaged(type == PrivateStoreType.PACKAGE_SELL);
 									break;
 								}
 								case MANUFACTURE:
 								{
 									while (items.next())
 									{
-										player.getManufactureItems().put(items.getInt(2), new ManufactureItem(items.getInt(2), items.getLong(4)));
+										player.getRecipeBook().getShopItems().put(items.getInt(2), new ManufactureItem(items.getInt(2), items.getLong(4)));
 									}
 									
 									player.setStoreName(rs.getString("title"));
@@ -319,7 +350,7 @@ public class OfflineTraderTable
 				}
 				catch (Exception e)
 				{
-					LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error loading trader: " + player, e);
+					LOGGER.log(Level.WARNING, className + ": Error loading trader: " + player, e);
 					if (player != null)
 					{
 						Disconnection.of(player).storeAndDeleteWith(LeaveWorld.STATIC_PACKET);
@@ -328,7 +359,7 @@ public class OfflineTraderTable
 			}
 			
 			World.OFFLINE_TRADE_COUNT = nTraders;
-			LOGGER.info(getClass().getSimpleName() + ": Loaded " + nTraders + " offline traders.");
+			LOGGER.info(className + ": Loaded " + nTraders + " offline traders.");
 			
 			if (!OfflineTradeConfig.STORE_OFFLINE_TRADE_IN_REALTIME)
 			{
@@ -341,10 +372,18 @@ public class OfflineTraderTable
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while loading offline traders: ", e);
+			LOGGER.log(Level.WARNING, className + ": Error while loading offline traders: ", e);
 		}
 	}
 	
+	/**
+	 * Handles the database synchronization for an offline trader transaction.<br>
+	 * This method updates or clears trade data based on the transaction status.<br>
+	 * It saves items and store details if the player is disconnected.
+	 * @param trader The {@code Player} performing the transaction.
+	 * @param finished Indicates if the transaction has been completed.
+	 * @param firstCall Indicates if this is the initial call for the transaction.
+	 */
 	public synchronized void onTransaction(Player trader, boolean finished, boolean firstCall)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -354,13 +393,14 @@ public class OfflineTraderTable
 			PreparedStatement stm4 = con.prepareStatement(SAVE_OFFLINE_STATUS))
 		{
 			String title = null;
-			stm1.setInt(1, trader.getObjectId()); // Char Id
+			final int traderId = trader.getObjectId();
+			stm1.setInt(1, traderId); // Char Id
 			stm1.execute();
 			
 			// Trade is done - clear info.
 			if (finished)
 			{
-				stm2.setInt(1, trader.getObjectId()); // Char Id
+				stm2.setInt(1, traderId); // Char Id
 				stm2.execute();
 			}
 			else
@@ -373,14 +413,15 @@ public class OfflineTraderTable
 						{
 							case BUY:
 							{
+								final TradeList buyList = trader.getBuyList();
 								if (firstCall)
 								{
-									title = trader.getBuyList().getTitle();
+									title = buyList.getTitle();
 								}
 								
-								for (TradeItem i : trader.getBuyList().getItems())
+								for (TradeItem i : buyList.getItems())
 								{
-									stm3.setInt(1, trader.getObjectId());
+									stm3.setInt(1, traderId);
 									stm3.setInt(2, i.getItem().getId());
 									stm3.setLong(3, i.getCount());
 									stm3.setLong(4, i.getPrice());
@@ -392,16 +433,17 @@ public class OfflineTraderTable
 							case SELL:
 							case PACKAGE_SELL:
 							{
+								final TradeList sellList = trader.getSellList();
 								if (firstCall)
 								{
-									title = trader.getSellList().getTitle();
+									title = sellList.getTitle();
 								}
 								
 								if (trader.isSellingBuffs())
 								{
 									for (SellBuffHolder holder : trader.getSellingBuffs())
 									{
-										stm3.setInt(1, trader.getObjectId());
+										stm3.setInt(1, traderId);
 										stm3.setInt(2, holder.getSkillId());
 										stm3.setLong(3, 0);
 										stm3.setLong(4, holder.getPrice());
@@ -411,9 +453,9 @@ public class OfflineTraderTable
 								}
 								else
 								{
-									for (TradeItem i : trader.getSellList().getItems())
+									for (TradeItem i : sellList.getItems())
 									{
-										stm3.setInt(1, trader.getObjectId());
+										stm3.setInt(1, traderId);
 										stm3.setInt(2, i.getObjectId());
 										stm3.setLong(3, i.getCount());
 										stm3.setLong(4, i.getPrice());
@@ -430,9 +472,9 @@ public class OfflineTraderTable
 									title = trader.getStoreName();
 								}
 								
-								for (ManufactureItem i : trader.getManufactureItems().values())
+								for (ManufactureItem i : trader.getRecipeBook().getShopItems().values())
 								{
-									stm3.setInt(1, trader.getObjectId());
+									stm3.setInt(1, traderId);
 									stm3.setInt(2, i.getRecipeId());
 									stm3.setLong(3, 0);
 									stm3.setLong(4, i.getCost());
@@ -445,8 +487,8 @@ public class OfflineTraderTable
 						
 						if (firstCall)
 						{
-							stm4.setInt(1, trader.getObjectId()); // Char Id
-							stm4.setLong(2, trader.getOfflineStartTime());
+							stm4.setInt(1, traderId); // Char Id
+							stm4.setLong(2, trader.getOfflineMode().getShopStartTime());
 							stm4.setInt(3, trader.isSellingBuffs() ? PrivateStoreType.SELL_BUFFS.getId() : trader.getPrivateStoreType().getId()); // store type
 							stm4.setString(4, title);
 							stm4.executeUpdate();
@@ -456,7 +498,7 @@ public class OfflineTraderTable
 				}
 				catch (Exception e)
 				{
-					LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while saving offline trader: " + trader.getObjectId() + " " + e, e);
+					LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while saving offline trader: " + traderId + " " + e, e);
 				}
 			}
 		}
@@ -466,6 +508,12 @@ public class OfflineTraderTable
 		}
 	}
 	
+	/**
+	 * Removes an offline trader from the database.<br>
+	 * This method updates the {@code World.OFFLINE_TRADE_COUNT}.<br>
+	 * It clears all items and player data associated with the ID.
+	 * @param traderObjId The unique identifier of the trader to remove.
+	 */
 	public synchronized void removeTrader(int traderObjId)
 	{
 		World.OFFLINE_TRADE_COUNT--;
@@ -487,9 +535,11 @@ public class OfflineTraderTable
 	}
 	
 	/**
-	 * Check whether player is able to enter offline mode.
-	 * @param player the player to be check.
-	 * @return {@code true} if the player is allowed to remain as off-line shop.
+	 * Checks if the {@code Player} is allowed to enter offline mode.<br>
+	 * This method validates the player's current status and configuration settings.<br>
+	 * It ensures the player is not in a restricted state like an olympiad or jail.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player can enter offline mode, {@code false} otherwise.
 	 */
 	private boolean offlineMode(Player player)
 	{
@@ -536,9 +586,11 @@ public class OfflineTraderTable
 	}
 	
 	/**
-	 * Manages the disconnection process of offline traders.
-	 * @param player
-	 * @return {@code true} when player entered offline mode, otherwise {@code false}
+	 * Transitions a {@code Player} into offline mode.<br>
+	 * This method handles disconnecting the client and updating player status.<br>
+	 * It also manages pets, servitors, and trade data for the offline state.
+	 * @param player The {@code Player} entering offline mode.
+	 * @return {@code true} if the player successfully entered offline mode, {@code false} otherwise.
 	 */
 	public boolean enteredOfflineMode(Player player)
 	{
@@ -588,9 +640,10 @@ public class OfflineTraderTable
 			player.broadcastUserInfo();
 		}
 		
-		if (player.getOfflineStartTime() == 0)
+		final OfflineMode playerOfflineMode = player.getOfflineMode();
+		if (playerOfflineMode.getShopStartTime() == 0)
 		{
-			player.setOfflineStartTime(System.currentTimeMillis());
+			playerOfflineMode.setShopStartTime(System.currentTimeMillis());
 		}
 		
 		// Store trade on exit, if realtime saving is enabled.
@@ -611,8 +664,9 @@ public class OfflineTraderTable
 	}
 	
 	/**
-	 * Gets the single instance of OfflineTradersTable.
-	 * @return single instance of OfflineTradersTable
+	 * Retrieves the singleton instance of the {@code OfflineTraderTable}.<br>
+	 * This method provides global access to the offline trader data manager.
+	 * @return The active {@code OfflineTraderTable} instance.
 	 */
 	public static OfflineTraderTable getInstance()
 	{

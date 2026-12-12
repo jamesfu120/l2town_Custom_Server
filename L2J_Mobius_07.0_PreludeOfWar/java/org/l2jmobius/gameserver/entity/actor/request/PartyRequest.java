@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 
 /**
+ * Handles requests related to party management actions.<br>
+ * This class processes interactions between {@code Player} entities and {@code Party} groups.
  * @author UnAfraid
  */
 public class PartyRequest extends AbstractRequest
@@ -29,6 +31,14 @@ public class PartyRequest extends AbstractRequest
 	private final Player _targetPlayer;
 	private final Party _party;
 	
+	/**
+	 * Creates a new {@code PartyRequest} object.<br>
+	 * This request is used when a player wants to join or interact with a {@code Party}.<br>
+	 * It requires the initiating player, the target player, and the specific party.
+	 * @param player The player who is sending the request.
+	 * @param targetPlayer The player who is being targeted by the request.
+	 * @param party The {@code Party} associated with this request.
+	 */
 	public PartyRequest(Player player, Player targetPlayer, Party party)
 	{
 		super(player);
@@ -38,22 +48,42 @@ public class PartyRequest extends AbstractRequest
 		_party = party;
 	}
 	
+	/**
+	 * Retrieves the player who is the target of this request.
+	 * @return the {@code Player} object representing the target.
+	 */
 	public Player getTargetPlayer()
 	{
 		return _targetPlayer;
 	}
 	
+	/**
+	 * Retrieves the {@code Party} associated with this request.<br>
+	 * This method returns the party that was passed during construction.
+	 * @return the {@code Party} object.
+	 */
 	public Party getParty()
 	{
 		return _party;
 	}
 	
+	/**
+	 * Checks if the request is currently using a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code false} regardless of the input.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{
 		return false;
 	}
 	
+	/**
+	 * This method is called when the request expires.<br>
+	 * It removes this request from both the player and the target player.<br>
+	 * The {@code Player} objects will no longer see this specific request.
+	 */
 	@Override
 	public void onTimeout()
 	{

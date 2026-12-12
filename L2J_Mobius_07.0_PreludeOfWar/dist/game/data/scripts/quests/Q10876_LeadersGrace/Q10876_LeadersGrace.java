@@ -82,6 +82,11 @@ public class Q10876_LeadersGrace extends Quest
 			}
 			case "34138-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_4))
 				{
 					qs.startQuest();

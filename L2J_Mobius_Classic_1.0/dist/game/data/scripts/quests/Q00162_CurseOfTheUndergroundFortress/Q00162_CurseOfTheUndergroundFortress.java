@@ -84,6 +84,11 @@ public class Q00162_CurseOfTheUndergroundFortress extends Quest
 				}
 				case "30147-04.htm":
 				{
+					if (!qs.isCreated() || (player.getRace() == Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;

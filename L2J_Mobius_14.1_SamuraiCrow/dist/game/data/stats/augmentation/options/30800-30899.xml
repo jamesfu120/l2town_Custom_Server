@@ -4,7 +4,7 @@
 		<!-- Stupor Atk. Rate +20 -->
 		<effects>
 			<effect name="AttackTrait">
-				<SLEEP>20</SLEEP>
+				<STUPOR>20</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -12,7 +12,7 @@
 		<!-- Infection Atk. Rate +2 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>2</POISON>
+				<INFECTION>2</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -20,7 +20,7 @@
 		<!-- Infection Atk. Rate +3 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>3</POISON>
+				<INFECTION>3</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -28,7 +28,7 @@
 		<!-- Infection Atk. Rate +4 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>4</POISON>
+				<INFECTION>4</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -36,7 +36,7 @@
 		<!-- Infection Atk. Rate +5 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -44,7 +44,7 @@
 		<!-- Infection Atk. Rate +6 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>6</POISON>
+				<INFECTION>6</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -52,7 +52,7 @@
 		<!-- Infection Atk. Rate +7 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>7</POISON>
+				<INFECTION>7</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -60,7 +60,7 @@
 		<!-- Infection Atk. Rate +8 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>8</POISON>
+				<INFECTION>8</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -68,7 +68,7 @@
 		<!-- Infection Atk. Rate +10 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>10</POISON>
+				<INFECTION>10</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -76,7 +76,7 @@
 		<!-- Infection Atk. Rate +20 -->
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -84,8 +84,7 @@
 		<!-- Confusion Atk. Rate +2 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>2</KNOCKBACK>
-				<KNOCKDOWN>2</KNOCKDOWN>
+				<CONFUSION>2</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -93,8 +92,7 @@
 		<!-- Confusion Atk. Rate +3 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>3</KNOCKBACK>
-				<KNOCKDOWN>3</KNOCKDOWN>
+				<CONFUSION>3</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -102,8 +100,7 @@
 		<!-- Confusion Atk. Rate +4 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>4</KNOCKBACK>
-				<KNOCKDOWN>4</KNOCKDOWN>
+				<CONFUSION>4</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -111,8 +108,7 @@
 		<!-- Confusion Atk. Rate +5 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>5</KNOCKBACK>
-				<KNOCKDOWN>5</KNOCKDOWN>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -120,8 +116,7 @@
 		<!-- Confusion Atk. Rate +6 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>6</KNOCKBACK>
-				<KNOCKDOWN>6</KNOCKDOWN>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -129,8 +124,7 @@
 		<!-- Confusion Atk. Rate +7 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>7</KNOCKBACK>
-				<KNOCKDOWN>7</KNOCKDOWN>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -138,8 +132,7 @@
 		<!-- Confusion Atk. Rate +8 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>8</KNOCKBACK>
-				<KNOCKDOWN>8</KNOCKDOWN>
+				<CONFUSION>8</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -147,8 +140,7 @@
 		<!-- Confusion Atk. Rate +10 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>10</KNOCKBACK>
-				<KNOCKDOWN>10</KNOCKDOWN>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -156,8 +148,7 @@
 		<!-- Confusion Atk. Rate +20 -->
 		<effects>
 			<effect name="AttackTrait">
-				<KNOCKBACK>20</KNOCKBACK>
-				<KNOCKDOWN>20</KNOCKDOWN>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -165,7 +156,7 @@
 		<!-- Confusion Atk. Rate +2 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>2</AIRBIND>
+				<CONFUSION>2</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -173,7 +164,7 @@
 		<!-- Confusion Atk. Rate +3 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>3</AIRBIND>
+				<CONFUSION>3</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -181,7 +172,7 @@
 		<!-- Confusion Atk. Rate +4 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>4</AIRBIND>
+				<CONFUSION>4</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -189,7 +180,7 @@
 		<!-- Confusion Atk. Rate +5 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>5</AIRBIND>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -197,7 +188,7 @@
 		<!-- Confusion Atk. Rate +6 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>6</AIRBIND>
+				<CONFUSION>6</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -205,7 +196,7 @@
 		<!-- Confusion Atk. Rate +7 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>7</AIRBIND>
+				<CONFUSION>7</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -213,7 +204,7 @@
 		<!-- Confusion Atk. Rate +8 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>8</AIRBIND>
+				<CONFUSION>8</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -221,7 +212,7 @@
 		<!-- Confusion Atk. Rate +10 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>10</AIRBIND>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -229,7 +220,7 @@
 		<!-- Confusion Atk. Rate +20 -->
 		<effects>
 			<effect name="AttackTrait">
-				<AIRBIND>20</AIRBIND>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</option>

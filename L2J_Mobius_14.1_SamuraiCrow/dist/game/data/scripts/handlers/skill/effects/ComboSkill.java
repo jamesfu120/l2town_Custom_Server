@@ -32,7 +32,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Combo Skill effect implementation.
+ * This class handles the logic for combo skill effects.<br>
+ * It manages how skills interact when used in a sequence.<br>
+ * It extends {@code AbstractEffect} to provide specific behavior for these mechanics.
  * @author Prink
  */
 public class ComboSkill extends AbstractEffect
@@ -43,6 +45,12 @@ public class ComboSkill extends AbstractEffect
 	private final String _mode;
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code ComboSkill} instance.<br>
+	 * This constructor initializes the skill properties from a {@code StatSet}.<br>
+	 * It sets values for skills, modes, and chances.
+	 * @param params The {@code StatSet} containing all required configuration data.
+	 */
 	public ComboSkill(StatSet params)
 	{
 		_skill = new SkillHolder(params.getInt("skillId"), params.getInt("skillLevel", 1), params.getInt("skillSubLevel", 0));
@@ -52,12 +60,26 @@ public class ComboSkill extends AbstractEffect
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers a combo skill effect based on specific conditions.<br>
+	 * This method checks if the target is affected by required skills and handles random chances.<br>
+	 * It then executes the resulting skill cast either immediately or after a delay.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} currently being used by the player.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -75,7 +97,9 @@ public class ComboSkill extends AbstractEffect
 			}
 			case "TRIPLE":
 			{
-				if (((!effected.isAffectedBySkill(_checkSkill) && !effected.isAffectedBySkill(_checkSkill2))) || (!effected.isAffectedBySkill(_checkSkill) && effected.isAffectedBySkill(_checkSkill2)) || (effected.isAffectedBySkill(_checkSkill) && !effected.isAffectedBySkill(_checkSkill2)))
+				final boolean affected = effected.isAffectedBySkill(_checkSkill);
+				final boolean affected2 = effected.isAffectedBySkill(_checkSkill2);
+				if (((!affected && !affected2) || (!affected && affected2) || (affected && !affected2)))
 				{
 					return;
 				}
@@ -93,8 +117,8 @@ public class ComboSkill extends AbstractEffect
 			return;
 		}
 		
-		// Prevent infinite loop.
-		if ((skill.getId() == triggerSkill.getId()) && (skill.getLevel() == triggerSkill.getLevel()))
+		final int triggerSkillLevel = triggerSkill.getLevel();
+		if ((skill.getId() == triggerSkill.getId()) && (skill.getLevel() == triggerSkillLevel))
 		{
 			return;
 		}
@@ -107,7 +131,7 @@ public class ComboSkill extends AbstractEffect
 				return;
 			}
 			
-			effector.broadcastSkillPacket(new MagicSkillUse(effector, effected, triggerSkill.getDisplayId(), triggerSkill.getLevel(), hitTime, 0), effected);
+			effector.broadcastSkillPacket(new MagicSkillUse(effector, effected, triggerSkill.getDisplayId(), triggerSkillLevel, hitTime, 0), effected);
 			ThreadPool.schedule(() -> SkillCaster.triggerCast(effector, effected, triggerSkill), hitTime);
 		}
 		else

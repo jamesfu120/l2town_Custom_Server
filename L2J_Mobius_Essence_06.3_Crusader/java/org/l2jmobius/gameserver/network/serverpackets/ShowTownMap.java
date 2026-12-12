@@ -24,12 +24,24 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display a town map.<br>
+ * It provides the necessary data for the client to render the specific map area.
+ */
 public class ShowTownMap extends ServerPacket
 {
 	private final String _texture;
 	private final int _x;
 	private final int _y;
 	
+	/**
+	 * Creates a new {@code ShowTownMap} packet.<br>
+	 * This packet displays a town map to the client.<br>
+	 * It sets the texture and coordinates for the map.
+	 * @param texture The name of the texture to display.
+	 * @param x The horizontal coordinate on the map.
+	 * @param y The vertical coordinate on the map.
+	 */
 	public ShowTownMap(String texture, int x, int y)
 	{
 		_texture = texture;

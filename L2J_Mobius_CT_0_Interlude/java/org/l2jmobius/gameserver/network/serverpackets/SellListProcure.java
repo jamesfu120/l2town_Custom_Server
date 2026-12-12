@@ -32,11 +32,23 @@ import org.l2jmobius.gameserver.mechanics.siege.manor.CropProcure;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles the processing of items sold through a procurement list.<br>
+ * It updates the player's inventory and manages {@code CropProcure} data.<br>
+ * The {@code SellListProcure} class is used to synchronize these changes with the client.
+ */
 public class SellListProcure extends ServerPacket
 {
 	private final int _money;
 	private final Map<Item, Integer> _sellList = new HashMap<>();
 	
+	/**
+	 * This constructor initializes the {@code SellListProcure} packet.<br>
+	 * It calculates the player's current money and identifies available crops.<br>
+	 * The list is populated based on the items found in the player's inventory.
+	 * @param player The {@code Player} who is sending the request.
+	 * @param castleId The unique identifier for the castle.
+	 */
 	public SellListProcure(Player player, int castleId)
 	{
 		_money = player.getAdena();

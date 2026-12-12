@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} picks up an {@code Item}.<br>
+ * It holds the necessary data for handling inventory updates during this action.
  * @author UnAfraid
  */
 public class OnPlayerItemPickup implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerItemPickup implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes the event with a specific player and item.<br>
+	 * It is used when a {@code Player} picks up an {@code Item}.
+	 * @param player The {@code Player} who picked up the item.
+	 * @param item The {@code Item} that was collected.
+	 */
 	public OnPlayerItemPickup(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who picked up an item.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} that was picked up.<br>
+	 * This method returns the item associated with this event.
+	 * @return The {@code Item} instance.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the pickup action.
+	 * @return The {@code EventType} for player item pickup.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a creature has enough light points to use a specific skill.<br>
+ * This condition validates the required {@code StatSet} values before execution.
  * @author Mobius
  */
 public class LightPointsSkillCondition implements ISkillCondition
@@ -34,12 +36,25 @@ public class LightPointsSkillCondition implements ISkillCondition
 	private final int _amount;
 	private final boolean _less;
 	
+	/**
+	 * Creates a new condition based on light points.<br>
+	 * This constructor initializes the required amount and comparison type.
+	 * @param params The {@code StatSet} containing "amount" and "less" values.
+	 */
 	public LightPointsSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
 		_less = params.getBoolean("less", false);
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the light point requirements for a skill.<br>
+	 * It compares the player's current light points against a specific amount.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the light point condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

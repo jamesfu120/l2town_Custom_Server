@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the {@code ExDethrone} event to the client.<br>
+ * It is used to synchronize server-side state with the game client during this specific activity.
  * @author CostyKiller
  */
 public class ExDethroneServerInfo extends ServerPacket
@@ -36,6 +38,14 @@ public class ExDethroneServerInfo extends ServerPacket
 	private final boolean _adenCastleOwner;
 	private final boolean _connected;
 	
+	/**
+	 * Creates a new {@code ExDethroneServerInfo} packet.<br>
+	 * This constructor initializes the server status data for the client.
+	 * @param serverPoints The current number of points on the server.
+	 * @param serverSoulOrbs The current amount of soul orbs available.
+	 * @param adenCastleOwner Indicates if the castle is currently owned by Aden.
+	 * @param connected Indicates whether the connection is active.
+	 */
 	public ExDethroneServerInfo(long serverPoints, long serverSoulOrbs, boolean adenCastleOwner, boolean connected)
 	{
 		_serverPoints = serverPoints;
@@ -79,9 +89,7 @@ public class ExDethroneServerInfo extends ServerPacket
 		buffer.writeInt(ServerConfig.SERVER_ID); // server id 4
 		buffer.writeLong(_serverSoulOrbs); // server score 4
 		
-		// Connection List Array
-		// this number must match the number of server in both arrays
-		// number of servers from soul orb status array that can be connected (0 - no connections available, connecting to conquest button is grey (disabled)
+		// The connection list array size must match the number of servers in both arrays, where the count comes from the Soul Orb status array of connectable servers (0 means no connections are available and the Connect to Conquest button is disabled).
 		buffer.writeInt(1); // array size
 		// buffer.writeInt(_bConnected ? 1 : 0); // connection status on/off for server id 1
 		// buffer.writeInt(_bConnected ? 2 : 0); // connection status on/off for server id 2

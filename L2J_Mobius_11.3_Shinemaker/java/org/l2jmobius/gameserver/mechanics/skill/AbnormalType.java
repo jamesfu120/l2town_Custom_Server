@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.mechanics.skill;
 import java.util.logging.Logger;
 
 /**
- * Abnormal type enumerate.
+ * This class is an enumeration of different abnormal status types.<br>
+ * It defines the various states that can be applied to characters within the game mechanics.
  * @author Zoey76, Mobius
  */
 public enum AbnormalType
@@ -145,6 +146,7 @@ public enum AbnormalType
 	MAPHRS_RING(-1),
 	MARK_DEBUF_A(-1),
 	MARK_DEBUF_B(-1),
+	GRAVITY_SPACE(-1),
 	MARK_DEBUF_C(-1),
 	MARK_DEBUF_D(-1),
 	MARK_OF_LUMI(-1),
@@ -238,6 +240,7 @@ public enum AbnormalType
 	VP_KEEP(-1),
 	VP_MENTOR_RUNE(-1),
 	VP_UP(-1),
+	WARRIOR_DEBUFF1(-1),
 	WEAKENED_DEATH_PENALTY(-1),
 	WEAPON_MASTER_SPECIAL(-1),
 	WIND_BLEND(-1),
@@ -633,15 +636,21 @@ public enum AbnormalType
 	
 	protected static final Logger LOGGER = Logger.getLogger(AbnormalType.class.getName());
 	
+	/**
+	 * Creates a new {@code AbnormalType} instance.<br>
+	 * This constructor assigns the unique identifier to the internal field.
+	 * @param clientId The unique ID for this abnormal type.
+	 */
 	AbnormalType(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
 	/**
-	 * Get the enumerate for the given String.
-	 * @param type the abnormal type to get
-	 * @return the abnormal type
+	 * Converts a string representation into its corresponding {@code AbnormalType}.<br>
+	 * If the provided string is invalid, it returns {@code AbnormalType#NONE}.
+	 * @param type The name of the abnormal type as a string.
+	 * @return The matching {@code AbnormalType} or {@code NONE} if not found.
 	 */
 	public static AbnormalType getAbnormalType(String type)
 	{
@@ -656,14 +665,19 @@ public enum AbnormalType
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this abnormal type.<br>
+	 * This value was provided during the construction of the {@code AbnormalType}.
+	 * @return The integer ID associated with this type.
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
 	/**
-	 * Verify if this enumerate is default.
-	 * @return {@code true} if this enumerate is none, {@code false} otherwise
+	 * Checks if the current abnormal type is {@code NONE}.
+	 * @return {@code true} if the type is {@code NONE}, otherwise {@code false}.
 	 */
 	public boolean isNone()
 	{

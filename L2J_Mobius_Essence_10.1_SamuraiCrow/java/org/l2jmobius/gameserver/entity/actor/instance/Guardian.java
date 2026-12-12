@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.CreatureFollowTaskManager;
 
 /**
+ * Represents a {@code Guardian} entity within the game world.<br>
+ * This class handles the specific behaviors and logic for this type of {@code Attackable} actor.
  * @author Liamxroy
  */
 public class Guardian extends Attackable
@@ -46,6 +48,14 @@ public class Guardian extends Attackable
 	private ScheduledFuture<?> _attackTask = null;
 	private Creature _attackTarget = null;
 	
+	/**
+	 * Creates a new {@code Guardian} instance.<br>
+	 * This constructor initializes the guardian with its owner and template.<br>
+	 * It sets up the initial position, team, and starts the attack task.
+	 * @param template The {@code NpcTemplate} used to define the guardian's stats.
+	 * @param owner The {@code Player} who owns this guardian.
+	 * @param isClone Set to {@code true} if the guardian should share an object ID with the owner.
+	 */
 	public Guardian(NpcTemplate template, Player owner, boolean isClone)
 	{
 		super(template);
@@ -67,6 +77,11 @@ public class Guardian extends Attackable
 	 * @Override protected CreatureAI initAI() { //return new GuardianAI(this); }
 	 */
 	
+	/**
+	 * This method is called when the {@code Guardian} is first created in the world.<br>
+	 * It initializes the summoner relationship and applies relevant skills from the owner.<br>
+	 * If no summoner is found, the entity will be deleted.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -100,12 +115,19 @@ public class Guardian extends Attackable
 		}
 	}
 	
+	/**
+	 * Updates the behavior of the guardian regarding its summoner.<br>
+	 * This method sets the target to the owner and adjusts the AI intention.<br>
+	 * If {@code followSummoner} is {@code true}, the guardian will move toward the summoner.<br>
+	 * If {@code followSummoner} is {@code false}, it may switch to an idle state.
+	 * @param followSummoner Determines whether the guardian should follow its summoner.
+	 */
 	public void followSummoner(boolean followSummoner)
 	{
 		final Player summoner = getSummoner().asPlayer();
 		setTarget(summoner);
 		
-		if (!summoner.isOnline() && !summoner.isOfflinePlay())
+		if (!summoner.isOnline() && !summoner.getOfflineMode().isPlayRunning())
 		{
 			deleteMe();
 			return;
@@ -130,6 +152,10 @@ public class Guardian extends Attackable
 		broadcastMoveToLocation(true);
 	}
 	
+	/**
+	 * Stops the current attack task for this {@code Guardian}.<br>
+	 * It cancels the active {@code ScheduledFuture} and clears the {@code _attackTarget}.
+	 */
 	public void stopAttackTask()
 	{
 		if ((_attackTask != null) && !_attackTask.isCancelled() && !_attackTask.isDone())
@@ -140,15 +166,25 @@ public class Guardian extends Attackable
 		}
 	}
 	
+	/**
+	 * Starts the periodic combat logic for this entity.<br>
+	 * It stops any existing task before scheduling a new one.<br>
+	 * The {@code thinkCombat} method runs every {@code 1000} milliseconds.
+	 */
 	public void startAttackTask()
 	{
 		stopAttackTask();
 		_attackTask = ThreadPool.scheduleAtFixedRate(this::thinkCombat, 1000, 1000);
 	}
 	
+	/**
+	 * Handles the combat logic for the {@code Guardian}.<br>
+	 * Checks if the summoner is online and manages target selection.<br>
+	 * Determines whether to attack a target or follow the summoner based on distance.
+	 */
 	private void thinkCombat()
 	{
-		if (!getSummoner().asPlayer().isOnline() && !getSummoner().asPlayer().isOfflinePlay())
+		if (!getSummoner().asPlayer().isOnline() && !getSummoner().asPlayer().getOfflineMode().isPlayRunning())
 		{
 			deleteMe();
 			return;
@@ -197,24 +233,57 @@ public class Guardian extends Attackable
 		}
 	}
 	
+	/**
+	 * Retrieves the PvP flag for this guardian.<br>
+	 * If the guardian has a summoner, it returns the summoner's flag.<br>
+	 * Otherwise, it returns {@code 0}.
+	 * @return The PvP flag as a {@code byte}.
+	 */
 	@Override
 	public byte getPvpFlag()
 	{
-		return getSummoner() != null ? getSummoner().getPvpFlag() : 0;
+		final Creature summoner = getSummoner();
+		return summoner != null ? summoner.getPvpFlag() : 0;
 	}
 	
+	/**
+	 * Retrieves the team associated with this guardian.<br>
+	 * If there is no summoner, it returns {@code Team.NONE}.
+	 * @return the {@code Team} of the summoner or {@code Team.NONE} if null
+	 */
 	@Override
 	public Team getTeam()
 	{
-		return getSummoner() != null ? getSummoner().getTeam() : Team.NONE;
+		final Creature summoner = getSummoner();
+		return summoner != null ? summoner.getTeam() : Team.NONE;
 	}
 	
+	/**
+	 * Checks if the creature can be attacked by a specific attacker.<br>
+	 * This method delegates the check to the summoner if one exists.<br>
+	 * Otherwise, it uses the default behavior of the {@code Attackable} class.
+	 * @param attacker The {@code Creature} attempting to perform an attack.
+	 * @return {@code true} if the creature can be attacked, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
-		return (getSummoner() != null) ? getSummoner().isAutoAttackable(attacker) : super.isAutoAttackable(attacker);
+		final Creature summoner = getSummoner();
+		if (summoner != null)
+		{
+			return summoner.isAutoAttackable(attacker);
+		}
+		
+		return super.isAutoAttackable(attacker);
 	}
 	
+	/**
+	 * Reduces the current health of this entity based on the provided damage.<br>
+	 * It also sends a system message to the summoner if specific conditions are met.
+	 * @param damage The amount of damage to subtract from the health.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void reduceCurrentHp(double damage, Creature attacker, Skill skill)
 	{
@@ -231,12 +300,24 @@ public class Guardian extends Attackable
 		}
 	}
 	
+	/**
+	 * Converts the current entity into a {@code Player} object.<br>
+	 * This method returns the owner if it is a player.<br>
+	 * If the entity has a summoner, it returns that summoner as a {@code Player}.
+	 * @return The {@code Player} associated with this entity.
+	 */
 	@Override
 	public Player asPlayer()
 	{
 		return getSummoner() != null ? getSummoner().asPlayer() : super.asPlayer();
 	}
 	
+	/**
+	 * Removes this entity from the summoner's list.<br>
+	 * Stops any active attack tasks.<br>
+	 * Calls the parent {@code deleteMe()} method to finalize removal.
+	 * @return {@code true} if the deletion was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean deleteMe()
 	{
@@ -252,6 +333,12 @@ public class Guardian extends Attackable
 		super.onDecay();
 	}
 	
+	/**
+	 * Sends a {@code ServerPacket} to the summoner.<br>
+	 * This method checks if the guardian has an active summoner.<br>
+	 * If a summoner exists, it forwards the packet to them.
+	 * @param packet The {@code ServerPacket} to be sent.
+	 */
 	@Override
 	public void sendPacket(ServerPacket packet)
 	{
@@ -261,6 +348,12 @@ public class Guardian extends Attackable
 		}
 	}
 	
+	/**
+	 * Sends a system message to the summoner.<br>
+	 * This method checks if the entity has a valid summoner.<br>
+	 * If a summoner exists, it calls {@code sendPacket(SystemMessageId)} on that summoner.
+	 * @param id The unique identifier for the system message to be sent.
+	 */
 	@Override
 	public void sendPacket(SystemMessageId id)
 	{
@@ -270,6 +363,11 @@ public class Guardian extends Attackable
 		}
 	}
 	
+	/**
+	 * Returns a string representation of the {@code Guardian}.<br>
+	 * This includes the base information and the summoner name.
+	 * @return A string describing the current {@code Guardian} instance.
+	 */
 	@Override
 	public String toString()
 	{

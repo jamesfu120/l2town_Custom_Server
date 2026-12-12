@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of bonus raid points to a character.<br>
+ * This effect modifies the {@code Stat} values associated with raid points.<br>
+ * It extends {@code AbstractStatPercentEffect} to provide percentage-based scaling.
  * @author Mobius
  */
 public class BonusRaidPoints extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code BonusRaidPoints} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public BonusRaidPoints(StatSet params)
 	{
 		super(params, Stat.BONUS_RAID_POINTS);

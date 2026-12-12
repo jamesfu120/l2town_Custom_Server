@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Messiah Castle Outer Fort.
+ * This class handles the logic for the Messiah Castle Outer Fort instance.<br>
+ * It manages the scripts and events occurring within this specific zone.
  * @author Tanatos
  */
 public class MessiahOuter extends InstanceScript
@@ -237,6 +238,12 @@ public class MessiahOuter extends InstanceScript
 	private static final int COND_LEVEL = 100;
 	final Set<Integer> bossSet = new HashSet<>();
 	
+	/**
+	 * Initializes the {@code MessiahOuter} instance script.<br>
+	 * This constructor sets up all required NPCs and spawn points.<br>
+	 * It registers specific events for talking, attacking, and killing.<br>
+	 * It also defines which zones trigger specific scripts.
+	 */
 	public MessiahOuter()
 	{
 		super(TEMPLATE_ID);
@@ -253,17 +260,15 @@ public class MessiahOuter extends InstanceScript
 		addEnterZoneId(DEVIANNE_1, DEVIANNE_2, DEVIANNE_3, ELIKIA_1, ELIKIA_2, ELIKIA_3, SPORCHA_1, SPORCHA_2, SPORCHA_3, LEONA_1, LEONA_2, LEONA_3);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance instance, Player player)
-	{
-		instance.getParameters().getInt("ALIVE_RAIDS", 12);
-		
-		for (int boss : BOSSES)
-		{
-			bossSet.add(boss);
-		}
-	}
-	
+	/**
+	 * Handles specific events for the Messiah Outer instance.<br>
+	 * This method processes logic for entering the instance and teleporting players.<br>
+	 * It also manages internal instance parameters like soldier shouts.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} triggering the event.
+	 * @return A string containing HTML text if a condition is not met, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -332,9 +337,51 @@ public class MessiahOuter extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timers of the Messiah Outer instance.<br>
+	 * It allows the guards of a Sayune to shout again once the shout timer has run out.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} involved in the timer.
+	 * @param player The {@code Player} involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("soldierShoutRefresh"))
+		{
+			final Instance instance = npc.getInstanceWorld();
+			if (isInInstance(instance))
+			{
+				instance.getParameters().set("SOLDIER_SHOUT", false);
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the required parameters and sets up the boss list.
+	 * @param instance The {@code Instance} object being created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance instance, Player player)
+	{
+		instance.getParameters().getInt("ALIVE_RAIDS", 12);
+		
+		for (int boss : BOSSES)
+		{
+			bossSet.add(boss);
+		}
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is spawned in the instance.<br>
+	 * It triggers specific messages and broadcasts based on the NPC's ID.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -350,7 +397,7 @@ public class MessiahOuter extends InstanceScript
 					{
 						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WE_LL_GUARD_THIS_PLACE_USE_THIS_SAYUNE_TO_TELEPORT_TO_THE_NEXT_AREA);
 						instance.getParameters().set("SOLDIER_SHOUT", true);
-						startQuestTimer("soldierShoutRefresh", 5000, npc, null);
+						startScriptTimer("soldierShoutRefresh", 5000, npc);
 					}
 					break;
 				}
@@ -546,6 +593,15 @@ public class MessiahOuter extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It manages special behaviors like spawning reinforcements or casting specific skills based on NPC health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack comes from a summoned unit.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -1151,13 +1207,21 @@ public class MessiahOuter extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method triggers specific events like spawning new groups or finishing the instance.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
 		{
-			switch (npc.getId())
+			final int npcId = npc.getId();
+			switch (npcId)
 			{
 				case SIEGE_TANK:
 				case MAGIC_CANNON:
@@ -1177,7 +1241,7 @@ public class MessiahOuter extends InstanceScript
 				}
 			}
 			
-			if (ArrayUtil.contains(BOSSES, npc.getId()))
+			if (ArrayUtil.contains(BOSSES, npcId))
 			{
 				final int zoneId = killer.getVariables().getInt("CURRENT_ZONE", 0);
 				switch (zoneId)
@@ -1272,6 +1336,14 @@ public class MessiahOuter extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Determines the dialogue text to display when a player talks to an {@code Npc} for the first time.<br>
+	 * If the interaction occurs inside an instance, it returns the HTML file associated with the NPC ID.<br>
+	 * Otherwise, it returns {@code null}.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -1285,6 +1357,12 @@ public class MessiahOuter extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method updates the current zone ID for players.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The type of the zone being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -1295,6 +1373,11 @@ public class MessiahOuter extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code MessiahOuter} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new MessiahOuter();

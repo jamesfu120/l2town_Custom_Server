@@ -23,6 +23,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.HennaRemoveList;
 
+/**
+ * This packet is sent by the client to request the removal of a list of henna.<br>
+ * It allows the player to clear specific cosmetic markings from their character.
+ */
 public class RequestHennaRemoveList extends ClientPacket
 {
 	@Override

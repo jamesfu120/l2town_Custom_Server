@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class holds the data required for a resurrection action triggered by a payment.<br>
+ * It stores information related to the transaction and the target player.
  * @author Index
  */
 public class ResurrectByPaymentHolder
@@ -29,6 +31,13 @@ public class ResurrectByPaymentHolder
 	private final int _amount;
 	private final double _resurrectPercent;
 	
+	/**
+	 * Creates a new {@code ResurrectByPaymentHolder} object.<br>
+	 * This constructor initializes the resurrection settings.
+	 * @param time The duration of the effect in seconds.
+	 * @param amount The quantity of currency required for payment.
+	 * @param percent The percentage of health to restore upon resurrection.
+	 */
 	public ResurrectByPaymentHolder(int time, int amount, double percent)
 	{
 		_time = time;
@@ -36,16 +45,31 @@ public class ResurrectByPaymentHolder
 		_resurrectPercent = percent;
 	}
 	
+	/**
+	 * Retrieves the resurrection time.<br>
+	 * This value is stored in the {@code ResurrectByPaymentHolder} instance.
+	 * @return The current time as an {@code int}.
+	 */
 	public int getTime()
 	{
 		return _time;
 	}
 	
+	/**
+	 * Retrieves the total amount associated with this holder.<br>
+	 * This value is stored as an {@code int}.
+	 * @return The current amount.
+	 */
 	public int getAmount()
 	{
 		return _amount;
 	}
 	
+	/**
+	 * Returns the percentage of resurrection.<br>
+	 * This value is stored in the {@code ResurrectByPaymentHolder} instance.
+	 * @return The resurrection percentage as a {@code double}.
+	 */
 	public double getResurrectPercent()
 	{
 		return _resurrectPercent;

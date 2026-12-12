@@ -21,11 +21,18 @@ import org.l2jmobius.loginserver.GameServerThread;
 import org.l2jmobius.loginserver.controller.LoginController;
 
 /**
- * Thanks to mochitto.
+ * Handles the response sent back to the client containing character information.<br>
+ * This packet is processed by {@code ReplyCharacters} to update the user's view of available characters.
  * @author mrTJO
  */
 public class ReplyCharacters extends SimpleReadablePacket
 {
+	/**
+	 * This constructor initializes a new {@code ReplyCharacters} packet.<br>
+	 * It processes the decrypted data to update character information on the server.
+	 * @param decrypt The raw byte array containing the encrypted packet data.
+	 * @param server The {@code GameServerThread} instance used to identify the target server.
+	 */
 	public ReplyCharacters(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);

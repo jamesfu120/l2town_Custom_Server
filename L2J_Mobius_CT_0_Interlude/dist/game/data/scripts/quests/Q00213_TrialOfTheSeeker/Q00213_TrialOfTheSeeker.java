@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Trial Of The Seeker (213)
+ */
 public class Q00213_TrialOfTheSeeker extends Quest
 {
 	// NPCs
@@ -105,81 +108,116 @@ public class Q00213_TrialOfTheSeeker extends Quest
 		{
 			case "30106-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 35))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, DUFNER_LETTER, 1);
-				if (!player.getVariables().getBoolean("secondClassChange35", false))
-				{
-					htmltext = "30106-05a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_35.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange35", true);
-				}
 				break;
 			}
 			case "30064-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, DUFNER_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, DUFNER_LETTER, 1);
+				takeItems(player, DUFNER_LETTER, -1);
 				giveItems(player, TERRY_ORDER_1, 1);
 				break;
 			}
 			case "30064-06.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, MYSTERIOUS_RUNESTONE, TERRY_ORDER_1))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, MYSTERIOUS_RUNESTONE, 1);
-				takeItems(player, TERRY_ORDER_1, 1);
+				takeItems(player, MYSTERIOUS_RUNESTONE, -1);
+				takeItems(player, TERRY_ORDER_1, -1);
 				giveItems(player, TERRY_ORDER_2, 1);
 				break;
 			}
 			case "30064-10.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, ANT_RUNESTONE, OL_MAHUM_RUNESTONE, TURAK_BUGBEAR_RUNESTONE, TUREK_RUNESTONE, TERRY_ORDER_2))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, ANT_RUNESTONE, 1);
-				takeItems(player, OL_MAHUM_RUNESTONE, 1);
-				takeItems(player, TURAK_BUGBEAR_RUNESTONE, 1);
-				takeItems(player, TUREK_RUNESTONE, 1);
-				takeItems(player, TERRY_ORDER_2, 1);
+				takeItems(player, ANT_RUNESTONE, -1);
+				takeItems(player, OL_MAHUM_RUNESTONE, -1);
+				takeItems(player, TURAK_BUGBEAR_RUNESTONE, -1);
+				takeItems(player, TUREK_RUNESTONE, -1);
+				takeItems(player, TERRY_ORDER_2, -1);
 				giveItems(player, TERRY_BOX, 1);
 				giveItems(player, TERRY_LETTER, 1);
 				break;
 			}
 			case "30064-18.htm":
 			{
+				if (!st.isCond(14) || !hasQuestItems(player, ANALYSIS_RESULT))
+				{
+					break;
+				}
+				
 				if (player.getLevel() < 36)
 				{
 					htmltext = "30064-17.htm";
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					takeItems(player, ANALYSIS_RESULT, 1);
+					takeItems(player, ANALYSIS_RESULT, -1);
 					giveItems(player, TERRY_ORDER_3, 1);
 				}
 				else
 				{
 					st.setCond(16, true);
-					takeItems(player, ANALYSIS_RESULT, 1);
+					takeItems(player, ANALYSIS_RESULT, -1);
 					giveItems(player, LIST_OF_HOST, 1);
 				}
 				break;
 			}
 			case "30684-05.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, TERRY_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
-				takeItems(player, TERRY_LETTER, 1);
+				takeItems(player, TERRY_LETTER, -1);
 				giveItems(player, VIKTOR_LETTER, 1);
 				break;
 			}
 			case "30684-11.htm":
 			{
+				// Reached at step 6 by naming Hawkeye right away, or at step 8 after asking him, Terry's box is held on both paths.
+				if ((!st.isCond(6) && !st.isCond(8)) || !hasQuestItems(player, TERRY_BOX))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
-				takeItems(player, TERRY_LETTER, 1);
-				takeItems(player, TERRY_BOX, 1);
-				takeItems(player, HAWKEYE_LETTER, 1);
-				takeItems(player, VIKTOR_LETTER, 1);
+				takeItems(player, TERRY_LETTER, -1);
+				takeItems(player, TERRY_BOX, -1);
+				takeItems(player, HAWKEYE_LETTER, -1);
+				takeItems(player, VIKTOR_LETTER, -1);
 				giveItems(player, VIKTOR_REQUEST, 1);
 				break;
 			}
 			case "30684-15.htm":
 			{
+				if (!st.isCond(10) || !hasQuestItems(player, VIKTOR_REQUEST) || (getQuestItemsCount(player, MEDUSA_SCALES) < 10))
+				{
+					break;
+				}
+				
 				st.setCond(11, true);
-				takeItems(player, VIKTOR_REQUEST, 1);
+				takeItems(player, VIKTOR_REQUEST, -1);
 				takeItems(player, MEDUSA_SCALES, 10);
 				giveItems(player, ANALYSIS_REQUEST, 1);
 				giveItems(player, SHILEN_RUNESTONE, 1);
@@ -187,16 +225,26 @@ public class Q00213_TrialOfTheSeeker extends Quest
 			}
 			case "30715-02.htm":
 			{
+				if (!st.isCond(11) || !hasQuestItems(player, SHILEN_RUNESTONE, ANALYSIS_REQUEST))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
-				takeItems(player, SHILEN_RUNESTONE, 1);
-				takeItems(player, ANALYSIS_REQUEST, 1);
+				takeItems(player, SHILEN_RUNESTONE, -1);
+				takeItems(player, ANALYSIS_REQUEST, -1);
 				giveItems(player, MARINA_LETTER, 1);
 				break;
 			}
 			case "30715-05.htm":
 			{
+				if (!st.isCond(13) || !hasQuestItems(player, EXPERIMENT_TOOLS))
+				{
+					break;
+				}
+				
 				st.setCond(14, true);
-				takeItems(player, EXPERIMENT_TOOLS, 1);
+				takeItems(player, EXPERIMENT_TOOLS, -1);
 				giveItems(player, ANALYSIS_RESULT, 1);
 				break;
 			}
@@ -245,9 +293,10 @@ public class Q00213_TrialOfTheSeeker extends Quest
 							else
 							{
 								htmltext = "30106-08.htm";
-								takeItems(player, TERRY_REPORT, 1);
+								takeItems(player, TERRY_REPORT, -1);
 								giveItems(player, MARK_OF_SEEKER, 1);
 								addExpAndSp(player, 72126, 11000);
+								giveItems(player, DIMENSIONAL_DIAMOND, 8);
 								player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 								st.exitQuest(false, true);
 							}
@@ -284,7 +333,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 						{
 							htmltext = "30064-12.htm";
 							st.setCond(8, true);
-							takeItems(player, VIKTOR_LETTER, 1);
+							takeItems(player, VIKTOR_LETTER, -1);
 							giveItems(player, HAWKEYE_LETTER, 1);
 						}
 						else if (cond == 8)
@@ -309,7 +358,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 							{
 								htmltext = "30064-21.htm";
 								st.setCond(15, true);
-								takeItems(player, TERRY_ORDER_3, 1);
+								takeItems(player, TERRY_ORDER_3, -1);
 								giveItems(player, LIST_OF_HOST, 1);
 							}
 						}
@@ -323,7 +372,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 							{
 								htmltext = "30064-23.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								takeItems(player, LIST_OF_HOST, 1);
+								takeItems(player, LIST_OF_HOST, -1);
 								takeItems(player, ABYSS_RUNESTONE_1, 1);
 								takeItems(player, ABYSS_RUNESTONE_2, 1);
 								takeItems(player, ABYSS_RUNESTONE_3, 1);
@@ -395,7 +444,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 						{
 							htmltext = "30526-01.htm";
 							st.setCond(13, true);
-							takeItems(player, MARINA_LETTER, 1);
+							takeItems(player, MARINA_LETTER, -1);
 							giveItems(player, EXPERIMENT_TOOLS, 1);
 						}
 						else if (cond == 13)

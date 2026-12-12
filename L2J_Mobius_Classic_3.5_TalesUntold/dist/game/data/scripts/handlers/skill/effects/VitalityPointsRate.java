@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the percentage modification of the {@code Vitality} stat.<br>
+ * It allows for scaling vitality points based on a specific rate.
  * @author Sdw
  */
 public class VitalityPointsRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code VitalityPointsRate} effect.<br>
+	 * This constructor initializes the rate based on the provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public VitalityPointsRate(StatSet params)
 	{
 		super(params, Stat.VITALITY_CONSUME_RATE);

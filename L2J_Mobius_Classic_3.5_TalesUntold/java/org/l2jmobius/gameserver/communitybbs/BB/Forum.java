@@ -34,6 +34,11 @@ import org.l2jmobius.gameserver.communitybbs.TopicConstructorType;
 import org.l2jmobius.gameserver.communitybbs.Manager.ForumsBBSManager;
 import org.l2jmobius.gameserver.communitybbs.Manager.TopicBBSManager;
 
+/**
+ * Represents a forum category within the community bulletin board system.<br>
+ * This class manages the collection of topics associated with a specific forum.<br>
+ * It provides methods to handle data retrieval and organization for the {@code ForumsBBSManager}.
+ */
 public class Forum
 {
 	private static final Logger LOGGER = Logger.getLogger(Forum.class.getName());
@@ -63,9 +68,10 @@ public class Forum
 	private boolean _loaded = false;
 	
 	/**
-	 * Creates new instance of Forum. When you create new forum, use {@link org.l2jmobius.gameserver.communitybbs.Manager.ForumsBBSManager#addForum(org.l2jmobius.gameserver.communitybbs.BB.Forum)} to add forum to the forums manager.
-	 * @param forumId
-	 * @param fParent
+	 * Creates a new instance of the {@code Forum} class.<br>
+	 * This constructor initializes the forum with its unique identifier and parent reference.
+	 * @param forumId The unique identification number for this forum.
+	 * @param fParent The {@code Forum} object that acts as the parent of this forum.
 	 */
 	public Forum(int forumId, Forum fParent)
 	{
@@ -75,11 +81,13 @@ public class Forum
 	}
 	
 	/**
-	 * @param name
-	 * @param parent
-	 * @param type
-	 * @param perm
-	 * @param ownerId
+	 * Creates a new {@code Forum} instance and adds it to the manager.<br>
+	 * This constructor initializes all forum properties and sets up parent-child relationships.
+	 * @param name The display name of the forum.
+	 * @param parent The {@code Forum} object that acts as the parent.
+	 * @param type The category type of the forum.
+	 * @param perm The access permission level for the forum.
+	 * @param ownerId The unique identifier of the forum owner.
 	 */
 	public Forum(String name, Forum parent, int type, int perm, int ownerId)
 	{
@@ -96,6 +104,11 @@ public class Forum
 		_loaded = true;
 	}
 	
+	/**
+	 * Loads the forum data from the database.<br>
+	 * This method retrieves the forum details and all associated topics.<br>
+	 * It populates the internal fields and the {@code _topic} map.
+	 */
 	private void load()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -128,10 +141,11 @@ public class Forum
 				while (rs.next())
 				{
 					final Topic t = new Topic(TopicConstructorType.RESTORE, rs.getInt("topic_id"), rs.getInt("topic_forum_id"), rs.getString("topic_name"), rs.getLong("topic_date"), rs.getString("topic_ownername"), rs.getInt("topic_ownerid"), rs.getInt("topic_type"), rs.getInt("topic_reply"));
-					_topic.put(t.getID(), t);
-					if (t.getID() > TopicBBSManager.getInstance().getMaxID(this))
+					final Integer topicId = t.getID();
+					_topic.put(topicId, t);
+					if (topicId > TopicBBSManager.getInstance().getMaxID(this))
 					{
-						TopicBBSManager.getInstance().setMaxID(t.getID(), this);
+						TopicBBSManager.getInstance().setMaxID(topicId, this);
 					}
 				}
 			}
@@ -142,6 +156,11 @@ public class Forum
 		}
 	}
 	
+	/**
+	 * Retrieves all child forums from the database.<br>
+	 * It populates the {@code _children} collection with new {@code Forum} objects.<br>
+	 * Each found forum is registered with the {@code ForumsBBSManager}.
+	 */
 	private void getChildren()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -164,18 +183,35 @@ public class Forum
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of topics in this forum.<br>
+	 * This method calls {@code vload()} to refresh the data before counting.
+	 * @return The size of the topic collection as an {@code int}.
+	 */
 	public int getTopicSize()
 	{
 		vload();
 		return _topic.size();
 	}
 	
+	/**
+	 * Retrieves a {@code Topic} based on the provided ID.<br>
+	 * This method reloads data from the database before searching.
+	 * @param j The unique identifier of the topic to retrieve.
+	 * @return The {@code Topic} object associated with the ID, or {@code null} if not found.
+	 */
 	public Topic getTopic(int j)
 	{
 		vload();
 		return _topic.get(j);
 	}
 	
+	/**
+	 * Adds a new {@code Topic} to this forum.<br>
+	 * This method calls {@code vload()} before saving the topic.<br>
+	 * The topic is stored in the internal map using its unique ID.
+	 * @param t The {@code Topic} object to be added.
+	 */
 	public void addTopic(Topic t)
 	{
 		vload();
@@ -183,19 +219,30 @@ public class Forum
 	}
 	
 	/**
-	 * @return the forum Id
+	 * Retrieves the unique identifier for this forum.
+	 * @return The {@code int} value of the forum ID.
 	 */
 	public int getID()
 	{
 		return _forumId;
 	}
 	
+	/**
+	 * Retrieves the name of the forum.<br>
+	 * This method calls {@code vload()} before returning the value.
+	 * @return The name of the forum as a {@code String}.
+	 */
 	public String getName()
 	{
 		vload();
 		return _forumName;
 	}
 	
+	/**
+	 * Retrieves the type of the forum.<br>
+	 * This method calls {@code vload()} before returning the value.
+	 * @return The integer value representing the forum type.
+	 */
 	public int getType()
 	{
 		vload();
@@ -203,8 +250,11 @@ public class Forum
 	}
 	
 	/**
-	 * @param name the forum name
-	 * @return the forum for the given name
+	 * Searches for a child {@code Forum} by its name.<br>
+	 * This method returns the first matching child found in the collection.<br>
+	 * It returns {@code null} if no match is found.
+	 * @param name The name of the forum to search for.
+	 * @return The matching {@code Forum} object or {@code null}.
 	 */
 	public Forum getChildByName(String name)
 	{
@@ -221,13 +271,20 @@ public class Forum
 	}
 	
 	/**
-	 * @param id
+	 * Removes a topic from the internal collection.<br>
+	 * This method uses the provided {@code id} to locate and delete the entry.
+	 * @param id The unique identifier of the topic to remove.
 	 */
 	public void rmTopicByID(int id)
 	{
 		_topic.remove(id);
 	}
 	
+	/**
+	 * Saves the current {@code Forum} data into the database.<br>
+	 * This method executes an {@code INSERT} query for the forums table.<br>
+	 * It handles any exceptions by logging a warning message.
+	 */
 	public void insertIntoDb()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -248,6 +305,11 @@ public class Forum
 		}
 	}
 	
+	/**
+	 * Verifies if the forum data is loaded into memory.<br>
+	 * It calls {@code load()} and {@code getChildren()} if the {@code _loaded} flag is {@code false}.<br>
+	 * This ensures that all necessary data is available for use.
+	 */
 	public void vload()
 	{
 		if (!_loaded)

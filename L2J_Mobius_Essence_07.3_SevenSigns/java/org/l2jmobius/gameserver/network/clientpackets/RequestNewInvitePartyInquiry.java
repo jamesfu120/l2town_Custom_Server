@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ChatBroadcastType;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -35,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExRequestNewInvitePartyInq
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This packet is sent by the client to request information about a new party invitation.<br>
+ * It allows the server to process and validate an incoming invite request for a {@code Party}.
  * @author Serenitty
  */
 public class RequestNewInvitePartyInquiry extends ClientPacket
@@ -118,6 +121,7 @@ public class RequestNewInvitePartyInquiry extends ClientPacket
 			return;
 		}
 		
+		// Only these types; the switch form returned for exactly these, so no inquiry was ever sent.
 		if ((_sayType != ChatType.GENERAL) && (_sayType != ChatType.TRADE) && (_sayType != ChatType.SHOUT) && (_sayType != ChatType.CLAN) && (_sayType != ChatType.ALLIANCE))
 		{
 			return;
@@ -148,11 +152,12 @@ public class RequestNewInvitePartyInquiry extends ClientPacket
 			}
 		}
 		
+		final ObserverMode observerMode = player.getObserverMode();
 		switch (_sayType)
 		{
 			case SHOUT:
 			{
-				if (player.inObserverMode())
+				if (observerMode.isActive())
 				{
 					player.sendPacket(SystemMessageId.YOU_CANNOT_CHAT_WHILE_IN_THE_SPECTATOR_MODE);
 					return;
@@ -169,7 +174,7 @@ public class RequestNewInvitePartyInquiry extends ClientPacket
 			}
 			case TRADE:
 			{
-				if (player.inObserverMode())
+				if (observerMode.isActive())
 				{
 					player.sendPacket(SystemMessageId.YOU_CANNOT_CHAT_WHILE_IN_THE_SPECTATOR_MODE);
 					return;
@@ -186,7 +191,7 @@ public class RequestNewInvitePartyInquiry extends ClientPacket
 			}
 			case GENERAL:
 			{
-				if (player.inObserverMode())
+				if (observerMode.isActive())
 				{
 					player.sendPacket(SystemMessageId.YOU_CANNOT_CHAT_WHILE_IN_THE_SPECTATOR_MODE);
 					return;
@@ -194,7 +199,15 @@ public class RequestNewInvitePartyInquiry extends ClientPacket
 				
 				final ExRequestNewInvitePartyInquiry msg = new ExRequestNewInvitePartyInquiry(player, _reqType, _sayType);
 				player.sendPacket(msg);
-				World.forEachVisibleObjectInRange(player, Player.class, PlayerConfig.ALT_PARTY_RANGE, nearby -> nearby.sendPacket(msg));
+				World.forEachVisibleObjectInRange(player, Player.class, PlayerConfig.ALT_PARTY_RANGE, nearby ->
+				{
+					if (!player.isVisibleFor(nearby))
+					{
+						return;
+					}
+					
+					nearby.sendPacket(msg);
+				});
 				break;
 			}
 			case CLAN:
@@ -211,21 +224,27 @@ public class RequestNewInvitePartyInquiry extends ClientPacket
 			}
 			case ALLIANCE:
 			{
-				if ((player.getClan() == null) || ((player.getClan() != null) && (player.getClan().getAllyId() == 0)))
+				final Clan clan = player.getClan();
+				if (clan == null)
 				{
 					player.sendPacket(SystemMessageId.YOU_ARE_NOT_IN_AN_ALLIANCE);
 					return;
 				}
 				
-				player.getClan().broadcastToOnlineAllyMembers(new ExRequestNewInvitePartyInquiry(player, _reqType, _sayType));
+				if (clan.getAllyId() == 0)
+				{
+					player.sendPacket(SystemMessageId.YOU_ARE_NOT_IN_AN_ALLIANCE);
+					return;
+				}
+				
+				clan.broadcastToOnlineAllyMembers(new ExRequestNewInvitePartyInquiry(player, _reqType, _sayType));
 				break;
 			}
 		}
 	}
 	
 	/**
-	 * Sends like shout or trade chat: same region and instance for ON (GM only for GM), everyone for GLOBAL, nobody for OFF.
-	 * It went to every online player, past the chat mode and the receivers' block lists.
+	 * Sends like shout or trade chat: same region and instance for ON (GM only for GM), everyone for GLOBAL, nobody for OFF. It went to every online player, past the chat mode and the receivers' block lists.
 	 * @param player the sender
 	 * @param msg the inquiry packet
 	 * @param mode the chat broadcast mode of that channel

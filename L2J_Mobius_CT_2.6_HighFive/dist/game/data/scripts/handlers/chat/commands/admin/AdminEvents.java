@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.mechanics.script.Event;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * This class handles administrative commands related to game events.<br>
+ * It allows administrators to trigger specific {@code Event} actions or manage {@code Quest} states via the chat system.
+ */
 public class AdminEvents implements IAdminCommandHandler
 {
 	private static final String[] ADMIN_COMMANDS =
@@ -41,12 +45,25 @@ public class AdminEvents implements IAdminCommandHandler
 		"admin_event_bypass"
 	};
 	
+	/**
+	 * Retrieves the list of available admin event commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes administrative commands related to game events.<br>
+	 * This method handles starting, stopping, and bypassing specific events.<br>
+	 * It also provides access to an event management menu.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -149,6 +166,13 @@ public class AdminEvents implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Displays the admin event menu to a player.<br>
+	 * It generates an {@code NpcHtmlMessage} containing all active events.<br>
+	 * The list is built by iterating through scripts in the {@code ScriptManager}.<br>
+	 * This method sends the final HTML packet to the specified character.
+	 * @param activeChar The {@code Player} who will receive the menu.
+	 */
 	private void showMenu(Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();
@@ -158,7 +182,8 @@ public class AdminEvents implements IAdminCommandHandler
 		{
 			if (event instanceof Event)
 			{
-				cList.append("<tr><td><font color=\"LEVEL\">" + event.getName() + ":</font></td><br><td><button value=\"Start\" action=\"bypass -h admin_event_start_menu " + event.getName() + "\" width=80 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td><td><button value=\"Stop\" action=\"bypass -h admin_event_stop_menu " + event.getName() + "\" width=80 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
+				final String name = event.getName();
+				cList.append("<tr><td><font color=\"LEVEL\">" + name + ":</font></td><br><td><button value=\"Start\" action=\"bypass -h admin_event_start_menu " + name + "\" width=80 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td><td><button value=\"Stop\" action=\"bypass -h admin_event_stop_menu " + name + "\" width=80 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>");
 			}
 		}
 		

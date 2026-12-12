@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the different types of {@code Sayune} entities available in the game.<br>
+ * This enumeration is used to categorize and identify specific {@code Sayune} variants.
  * @author Sdw
  */
 public enum SayuneType

@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to measure the network latency between the server and the client.<br>
+ * It allows the {@code GameClient} to calculate the round-trip time for a stable connection.
  * @author Mobius
  */
 public class NetPing extends ServerPacket
 {
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code NetPing} packet.<br>
+	 * This packet is used to synchronize the server and client clocks.
+	 * @param time The current server time in milliseconds.
+	 */
 	public NetPing(int time)
 	{
 		_time = time;

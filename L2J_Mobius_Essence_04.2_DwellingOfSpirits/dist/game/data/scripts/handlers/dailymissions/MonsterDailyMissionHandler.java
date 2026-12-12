@@ -40,7 +40,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnAttackableK
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
- * @author Mobius
+ * Handles the logic for daily missions related to killing monsters.<br>
+ * It tracks progress and updates {@code DailyMissionDataHolder} when a player kills an {@code Attackable} entity.
+ * @author Mobius, Norvox
  */
 public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 {
@@ -50,6 +52,11 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 	private final Set<Integer> _ids = new HashSet<>();
 	private final ElementalSpiritType _element;
 	
+	/**
+	 * Initializes the handler with specific mission data.<br>
+	 * This constructor sets up requirements like amount, level range, and monster IDs.
+	 * @param holder The {@code DailyMissionDataHolder} containing the configuration for this mission.
+	 */
 	public MonsterDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -71,12 +78,23 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Initializes the monster daily mission handler.<br>
+	 * This method registers a listener for {@code ON_ATTACKABLE_KILL} events.<br>
+	 * It allows the system to track when players kill monsters.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Monsters().addListener(new ConsumerEventListener(this, EventType.ON_ATTACKABLE_KILL, (OnAttackableKill event) -> onAttackableKill(event), this));
 	}
 	
+	/**
+	 * Checks if the monster daily mission is available for a specific player.<br>
+	 * It verifies if the player has met the required progress to unlock the mission.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is currently available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -104,6 +122,12 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player kills an attackable monster.<br>
+	 * It checks if the monster is part of the allowed IDs and level range.<br>
+	 * Progress is awarded to the attacker or nearby party members.
+	 * @param event The {@code OnAttackableKill} event containing the attacker and target.
+	 */
 	private void onAttackableKill(OnAttackableKill event)
 	{
 		final Attackable monster = event.getTarget();
@@ -143,6 +167,12 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a player's daily mission.<br>
+	 * It checks if the player has met the required amount to unlock the mission.<br>
+	 * The status is updated to {@code DailyMissionStatus.AVAILABLE} if successful.
+	 * @param player The {@code Player} whose progress needs to be processed.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);
@@ -151,9 +181,13 @@ public class MonsterDailyMissionHandler extends AbstractDailyMissionHandler
 			if (entry.increaseProgress() >= _amount)
 			{
 				entry.setStatus(DailyMissionStatus.AVAILABLE);
+				storePlayerEntry(entry);
 			}
-			
-			storePlayerEntry(entry);
+			else
+			{
+				// A kill only moves a counter, so it can wait for the batch write.
+				storePlayerEntryAsync(entry);
+			}
 		}
 	}
 }

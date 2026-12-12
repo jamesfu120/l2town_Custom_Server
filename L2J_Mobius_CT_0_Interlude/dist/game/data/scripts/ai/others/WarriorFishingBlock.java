@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Warrior Fishing Block AI.
+ * This class handles the artificial intelligence for the Warrior Fishing Block.<br>
+ * It defines the behavior of this specific NPC script.
  * @author Zoey76
  */
 public class WarriorFishingBlock extends Script
@@ -65,6 +66,10 @@ public class WarriorFishingBlock extends Script
 	private static final int CHANCE_TO_SHOUT_ON_ATTACK = 33;
 	private static final int DESPAWN_TIME = 50; // 50 seconds to despawn
 	
+	/**
+	 * Initializes the {@code WarriorFishingBlock} script.<br>
+	 * This constructor registers all required monster IDs for attack, kill, and spawn events.
+	 */
 	public WarriorFishingBlock()
 	{
 		addAttackId(MONSTERS);
@@ -72,8 +77,15 @@ public class WarriorFishingBlock extends Script
 		addSpawnId(MONSTERS);
 	}
 	
+	/**
+	 * Handles specific events for the warrior fishing block.<br>
+	 * It processes logic for spawning and despawning behaviors.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -92,7 +104,7 @@ public class WarriorFishingBlock extends Script
 					npc.getAI().notifyActionAttacked(target);
 					npc.addAttackerToAttackByList(target);
 					
-					startQuestTimer("DESPAWN", DESPAWN_TIME * 1000, npc, target);
+					startScriptTimer("DESPAWN", DESPAWN_TIME * 1000, npc, target);
 				}
 				break;
 			}
@@ -102,10 +114,16 @@ public class WarriorFishingBlock extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It may trigger a random dialogue message based on a specific chance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -115,21 +133,39 @@ public class WarriorFishingBlock extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * It broadcasts a random message and cancels the despawn timer.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(NPC_STRINGS_ON_KILL));
-		cancelQuestTimer("DESPAWN", npc, killer);
+		cancelScriptTimer("DESPAWN", npc, killer);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It cancels existing quest timers for the NPC.<br>
+	 * It starts a new {@code SPAWN} quest timer for 2000 milliseconds.
+	 * @param npc The {@code Npc} instance that just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		cancelQuestTimer("SPAWN", npc, null);
-		cancelQuestTimer("DESPAWN", npc, null);
-		startQuestTimer("SPAWN", 2000, npc, null);
+		cancelScriptTimer("SPAWN", npc);
+		cancelScriptTimer("DESPAWN", npc);
+		startScriptTimer("SPAWN", 2000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code WarriorFishingBlock} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new WarriorFishingBlock();

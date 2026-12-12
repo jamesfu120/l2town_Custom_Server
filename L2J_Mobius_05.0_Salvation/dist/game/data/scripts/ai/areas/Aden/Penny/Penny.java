@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Aden Faction Npc AI
+ * This class defines the artificial intelligence behavior for NPCs in the {@code Aden} faction.<br>
+ * It handles specific actions and logic for characters located within the {@code Penny} area.
  * @author NightBR
  * @date 2019-03-27
  */
@@ -43,6 +44,10 @@ public class Penny extends Script
 		"Npcdialog1.peny_ep50_greeting_9"
 	};
 	
+	/**
+	 * Private constructor for the {@code Penny} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Penny()
 	{
 		addStartNpc(PENNY);
@@ -50,6 +55,14 @@ public class Penny extends Script
 		addFirstTalkId(PENNY);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Penny} NPC.<br>
+	 * This method processes interactions like medals or reputation changes.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} response or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -70,6 +83,13 @@ public class Penny extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the interaction when a player talks to this {@code Npc} for the first time.<br>
+	 * It plays a random voice sound and returns the dialogue file.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -77,6 +97,11 @@ public class Penny extends Script
 		return "34413.html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Penny} class.<br>
+	 * It initializes a new instance of the {@code Penny} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Penny();

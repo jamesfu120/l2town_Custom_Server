@@ -22,6 +22,9 @@ import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowFortressSiegeInfo;
 
 /**
+ * This packet is sent by the client to request information about a fortress siege.<br>
+ * It allows the server to identify which {@code Fort} the player wants to view.<br>
+ * The server responds with an {@link org.l2jmobius.gameserver.network.serverpackets.ExShowFortressSiegeInfo} packet.
  * @author KenM
  */
 public class RequestFortressSiegeInfo extends ClientPacket

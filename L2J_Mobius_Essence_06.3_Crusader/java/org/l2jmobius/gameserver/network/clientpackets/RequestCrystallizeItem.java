@@ -45,6 +45,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to crystallize an item.<br>
+ * This packet initiates the process of converting a specific {@code Item} into its crystal form based on server configurations.
  * @author Mobius
  */
 public class RequestCrystallizeItem extends ClientPacket
@@ -122,7 +124,8 @@ public class RequestCrystallizeItem extends ClientPacket
 			return;
 		}
 		
-		if (!itemToRemove.getTemplate().isCrystallizable() || (itemToRemove.getTemplate().getCrystalCount() <= 0) || (itemToRemove.getTemplate().getCrystalType() == CrystalType.NONE))
+		final ItemTemplate template = itemToRemove.getTemplate();
+		if (!template.isCrystallizable() || (template.getCrystalCount() <= 0) || (template.getCrystalType() == CrystalType.NONE))
 		{
 			player.sendPacket(SystemMessageId.THIS_ITEM_CANNOT_BE_CRYSTALLIZED);
 			return;
@@ -137,7 +140,7 @@ public class RequestCrystallizeItem extends ClientPacket
 		// Check if the char can crystallize items and return if false;
 		boolean canCrystallize = true;
 		
-		switch (itemToRemove.getTemplate().getCrystalTypePlus())
+		switch (template.getCrystalTypePlus())
 		{
 			case D:
 			{
@@ -270,7 +273,7 @@ public class RequestCrystallizeItem extends ClientPacket
 		
 		// remove from inventory
 		final Item removedItem = player.getInventory().destroyItem(ItemProcessType.DESTROY, _objectId, _count, player, null);
-		if (removedItem == null) // Crystals were given even when nothing was destroyed.
+		if (removedItem == null)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			player.setInCrystallize(false);

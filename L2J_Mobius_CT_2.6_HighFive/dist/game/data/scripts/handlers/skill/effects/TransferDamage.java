@@ -17,22 +17,34 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Transfer Damage effect implementation.
+ * This class implements the {@code TransferDamage} effect.<br>
+ * It handles the logic for transferring damage between entities during a skill execution.
  * @author UnAfraid
  */
 public class TransferDamage extends AbstractEffect
 {
-	public TransferDamage(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code TransferDamage} effect.<br>
+	 * This constructor initializes the damage transfer logic with specific conditions and stats.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TransferDamage(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It clears the transfer damage target if the affected creature is playable and the effector is a player.
+	 * @param effector The {@code Creature} who initiated the effect.
+	 * @param effected The {@code Creature} who received the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -42,8 +54,17 @@ public class TransferDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effected} creature is playable and the {@code effector} is a player.<br>
+	 * If both conditions are met, it sets the transfer damage target for the {@code effected} creature.
+	 * @param effector The creature that initiated the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayable() && effector.isPlayer())
 		{

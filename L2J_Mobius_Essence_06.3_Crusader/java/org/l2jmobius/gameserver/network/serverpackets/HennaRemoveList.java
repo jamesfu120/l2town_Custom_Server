@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to remove a list of {@code Henna} items.<br>
+ * It informs the game client that specific henna effects should be cleared from the player.
  * @author Mobius
  */
 public class HennaRemoveList extends ServerPacket
@@ -33,6 +35,11 @@ public class HennaRemoveList extends ServerPacket
 	@SuppressWarnings("unused")
 	private final Player _player;
 	
+	/**
+	 * This packet removes the list of {@code Henna} items from a player.<br>
+	 * It is sent to the client to update the UI.
+	 * @param player The {@code Player} instance for whom the henna list is being removed.
+	 */
 	public HennaRemoveList(Player player)
 	{
 		_player = player;

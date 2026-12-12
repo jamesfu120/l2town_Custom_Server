@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.instance.AirShip;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends information about an {@code AirShip} to the client.<br>
+ * It is used to synchronize airship data with the game world.
+ */
 public class ExAirShipInfo extends ServerPacket
 {
 	// Store some parameters, because they can be changed during broadcast.
@@ -38,6 +42,12 @@ public class ExAirShipInfo extends ServerPacket
 	private final int _captain;
 	private final int _helm;
 	
+	/**
+	 * Creates a new {@code ExAirShipInfo} packet.<br>
+	 * This constructor initializes the packet with data from an {@code AirShip}.<br>
+	 * It captures the current position, heading, and stats of the ship.
+	 * @param ship The {@code AirShip} object to extract information from.
+	 */
 	public ExAirShipInfo(AirShip ship)
 	{
 		_ship = ship;

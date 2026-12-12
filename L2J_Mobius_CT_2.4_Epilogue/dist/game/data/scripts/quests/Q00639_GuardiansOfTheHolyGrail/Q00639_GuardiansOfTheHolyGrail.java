@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Guardians of the Holy Grail (639)<br>
+ * NOTE: This quest is no longer available since Freya(CT2.5)
+ */
 public class Q00639_GuardiansOfTheHolyGrail extends Quest
 {
 	// NPCs
@@ -56,9 +60,9 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 		CHANCES.put(22130, 850000);
 		CHANCES.put(22131, 920000);
 		CHANCES.put(22132, 580000);
-		CHANCES.put(22133, 930000);
-		CHANCES.put(22134, 230000);
-		CHANCES.put(22135, 580000);
+		CHANCES.put(22133, 230000);
+		CHANCES.put(22134, 580000);
+		CHANCES.put(22135, 930000);
 	}
 	
 	public Q00639_GuardiansOfTheHolyGrail()
@@ -121,7 +125,7 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 			case "32008-09.html":
 			{
 				qs.setCond(4, true);
-				takeItems(player, HOLY_WATER_BOTTLE, 1);
+				takeItems(player, HOLY_WATER_BOTTLE, -1);
 				htmltext = event;
 				break;
 			}
@@ -156,7 +160,7 @@ public class Q00639_GuardiansOfTheHolyGrail extends Quest
 			case "32028-02.html":
 			{
 				qs.setCond(3, true);
-				takeItems(player, WATER_BOTTLE, 1);
+				takeItems(player, WATER_BOTTLE, -1);
 				giveItems(player, HOLY_WATER_BOTTLE, 1);
 				htmltext = event;
 				break;

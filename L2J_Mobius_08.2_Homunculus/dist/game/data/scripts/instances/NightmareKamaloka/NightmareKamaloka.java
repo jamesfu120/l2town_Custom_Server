@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Nightmare Kamaloka instance zone.
+ * This class defines the logic and behavior for the {@code NightmareKamaloka} instance zone.<br>
+ * It handles the specific scripts and mechanics required for this dungeon.
  * @author St3eT
  */
 public class NightmareKamaloka extends InstanceScript
@@ -57,6 +58,11 @@ public class NightmareKamaloka extends InstanceScript
 	}
 	private static final int TEMPLATE_ID = 258;
 	
+	/**
+	 * Initializes the {@code NightmareKamaloka} instance script.<br>
+	 * This constructor sets up the required NPCs and IDs for the zone.<br>
+	 * It registers the starting NPC and defines spawn behaviors.
+	 */
 	public NightmareKamaloka()
 	{
 		super(TEMPLATE_ID);
@@ -66,6 +72,14 @@ public class NightmareKamaloka extends InstanceScript
 		addKillId(BOSS_MAP.keySet());
 	}
 	
+	/**
+	 * Handles specific events for the Nightmare Kamaloka instance.<br>
+	 * It manages entry requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if the action was blocked.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -122,6 +136,23 @@ public class NightmareKamaloka extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Nightmare Kamaloka instance.<br>
+	 * It manages the boss spawning.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "SPAWN_BOSSES":
 			{
 				final Instance instance = npc.getInstanceWorld();
@@ -132,26 +163,45 @@ public class NightmareKamaloka extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is the specific invisible entity.<br>
+	 * If it matches, it starts a quest timer to spawn bosses.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance) && (npc.getId() == INVISIBLE_NPC))
 		{
-			startQuestTimer("SPAWN_BOSSES", 10000, npc, null);
+			startScriptTimer("SPAWN_BOSSES", 10000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the initial party member count in the {@code Instance} parameters.<br>
+	 * If the {@code Player} is not in a party, it defaults to 1.
+	 * @param instance The {@code Instance} being created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
 		instance.getParameters().set("INITIAL_PARTY_MEMBERS", player.getParty() != null ? player.getParty().getMemberCount() : 1);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method checks if the kill occurred inside an instance.<br>
+	 * It determines whether to open a new door or finish the instance based on the NPC ID.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Whether the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -182,6 +232,11 @@ public class NightmareKamaloka extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code NightmareKamaloka} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new NightmareKamaloka();

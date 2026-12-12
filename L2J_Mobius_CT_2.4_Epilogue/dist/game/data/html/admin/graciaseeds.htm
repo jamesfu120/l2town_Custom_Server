@@ -12,10 +12,10 @@
 Seed of Infinity:<br>
 <table width=270 border=0 bgcolor="444444">
 <tr><td>Seed State</td><td>%soistage%</td></tr>
-<tr><td>Twin kill counts</td><td>%twinkills%</td></tr>
 <tr><td>Cohemenes kill counts</td><td>%cohemeneskills%</td></tr>
 <tr><td>Ekimus kill counts</td><td>%ekimuskills%</td></tr>
-<tr><td>Next State change time</td><td>%soitime%</td></tr>
+<tr><td>Erosion defences</td><td>%hoedefcount%</td></tr>
+<tr><td>Seed closes at</td><td>%soitime%</td></tr>
 </table><br>
 <table width=270 border=0 bgcolor="444444">
 <tr>
@@ -25,19 +25,26 @@ Seed of Infinity:<br>
 <td><button value="4" action="bypass -h admin_set_soistage 4" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
 <td><button value="5" action="bypass -h admin_set_soistage 5" width=45 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
 </tr>
+</table>
+<table width=270 border=0>
+<tr>
+<td><combobox width=80 var=soicounter list="cohemenes;ekimus;hoedef"></td>
+<td><edit var="soicount" width=50 type=number></td>
+<td><button value="Set count" action="bypass -h admin_set_soicount $soicounter $soicount" width=75 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+</tr>
 </table><br>
 Seed of Destruction:<br>
 <table width=270 border=0 bgcolor="444444">
 <tr><td>Seed State</td><td>%sodstage%</td></tr>
 <tr><td>Tiat kill counts</td><td>%sodtiatkill%</td></tr>
-<tr><td>Next State change time</td><td>%sodtime%</td></tr>
+<tr><td>Last state change</td><td>%sodlastchange%</td></tr>
+<tr><td>Next state change</td><td>%sodtime%</td></tr>
 </table><br>
 <table width=270 border=0 bgcolor="444444">
 <tr>
 <td><button value="Kill Tiat" action="bypass -h admin_kill_tiat" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
 <td><button value="State 1" action="bypass -h admin_set_sodstate 1" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
 <td><button value="State 2" action="bypass -h admin_set_sodstate 2" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
-<td><button value="State 3" action="bypass -h admin_set_sodstate 3" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
 </tr>
 </table>
 </body></html>

@@ -48,6 +48,7 @@
 	<admin command="buff" description="Apply a specific buff to the target player." accessLevel="100" />
 	<admin command="getbuffs" description="View active buffs on the target player." accessLevel="100" />
 	<admin command="getbuffs_ps" description="View passive buffs on the target player." accessLevel="100" />
+	<admin command="getbuffs_items" description="View passive skills that come from the target player's items." accessLevel="100" />
 	<admin command="stopbuff" description="Stop a specific buff to the target player." accessLevel="100" />
 	<admin command="stopallbuffs" description="Stop all buffs." accessLevel="100" confirmDlg="true" />
 	<admin command="viewblockedeffects" description="View blocked effect types/slots for target." accessLevel="100" />
@@ -56,6 +57,13 @@
 	<admin command="areacancel" description="Remove all buffs in that area." accessLevel="100" />
 	<admin command="removereuse" description="Remove reuse of the skills." accessLevel="100" />
 	<admin command="switch_gm_buffs" description="Toggle between GM aura and regular GM buffs." accessLevel="100" />
+
+	<!-- ADMIN CALENDAR -->
+	<admin command="calendar" description="Calendar rewards menu." accessLevel="100" />
+	<admin command="calendar_list" description="Calendar rewards progress list." accessLevel="100" />
+	<admin command="calendar_info" description="Calendar rewards checklist of a character or account." accessLevel="100" />
+	<admin command="calendar_reset" description="Reset the calendar rewards progress of a character or account." accessLevel="100" confirmDlg="true" />
+	<admin command="calendar_reset_all" description="Reset the calendar rewards progress of everyone." accessLevel="100" confirmDlg="true" />
 
 	<!-- ADMIN CAMERA -->
 	<admin command="cam" description="Triggers a cinematic camera effect." accessLevel="100" />
@@ -372,6 +380,14 @@
 	<admin command="instancezone" description="Check player instancezone." accessLevel="100" />
 	<admin command="instancezone_clear" description="Clear instancezone." accessLevel="100" />
 
+	<!-- ADMIN INVENTORY -->
+	<admin command="inventory" description="Shows items from target inventory." accessLevel="100" />
+	<admin command="show_inv" description="Shows items from target inventory." accessLevel="100" />
+	<admin command="delete_item" description="Removes the selected item from target inventory." accessLevel="100" />
+	<admin command="add_item_count" description="Adds the input count to selected item count in target inventory" accessLevel="100" />
+	<admin command="item_count_inc" description="Increases the selected item count in target inventory" accessLevel="100" />
+	<admin command="item_count_dec" description="Decreases the selected item count in target inventory" accessLevel="100" />
+
 	<!-- ADMIN INVUL -->
 	<admin command="invul" description="Set invulnerability for the admin character." accessLevel="30" />
 	<admin command="setinvul" description="Set invulnerability for a target player." accessLevel="100" />
@@ -422,6 +438,8 @@
 
 	<!-- ADMIN FAKE PLAYERS -->
 	<admin command="fakechat" description="Send a fake chat message appearing to come from a fake player." accessLevel="100" />
+	<admin command="spawnfake" description="Spawns a random fake player at your location." accessLevel="100" />
+	<admin command="fakeinfo" description="Shows the targeted fake player's equipment." accessLevel="100" />
 
 	<!-- ADMIN ONLINE -->
 	<admin command="online" description="Display a list of all currently online players." accessLevel="100" />
@@ -452,6 +470,10 @@
 
 	<!-- ADMIN PC CAFE POINTS -->
 	<admin command="pccafepoints" description="Opens PC Cafe Points Manager." accessLevel="100" />
+
+	<!-- ADMIN FREE LOOK -->
+	<admin command="freecam" description="Enables the player to fly the camera around freely." accessLevel="30" />
+	<admin command="freelook" description="Enables the player to fly the camera around freely." accessLevel="30" />
 
 	<!-- ADMIN PRIME POINTS -->
 	<admin command="primepoints" description="Manage prime points." accessLevel="100" />
@@ -653,4 +675,5 @@
 	<admin command="removefence" description="Removes the selected fence." accessLevel="100" />
 	<admin command="listfence" description="List of all fances." accessLevel="100" />
 	<admin command="gofence" description="Teleports you to the selected fence's location." accessLevel="100" />
+	<admin command="replacement_info" description="Lists the active skill replacements." accessLevel="100" />
 </list>

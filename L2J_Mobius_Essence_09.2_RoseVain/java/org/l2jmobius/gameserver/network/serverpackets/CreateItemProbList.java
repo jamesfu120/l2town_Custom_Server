@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items and their associated probabilities to the client.<br>
+ * It is typically used for displaying loot tables or drop chances in the game UI.
  * @author Smoto
  */
 public class CreateItemProbList extends ServerPacket
@@ -40,6 +42,12 @@ public class CreateItemProbList extends ServerPacket
 	private final List<ExtractableProduct> _guaranteedItems;
 	private final List<ExtractableProduct> _randomItems;
 	
+	/**
+	 * Creates a new packet containing the extraction results for an item.<br>
+	 * This method identifies which items are guaranteed and which are random based on their drop chances.<br>
+	 * It only processes valid {@code EtcItem} templates.
+	 * @param itemId The unique identifier of the item to process.
+	 */
 	public CreateItemProbList(int itemId)
 	{
 		_itemId = itemId;

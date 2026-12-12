@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of available skills to the client.<br>
+ * It is used to populate the pledge skill interface for the player.
  * @author Mobius
  */
 public class PledgeSkillList extends ServerPacket
@@ -50,6 +52,11 @@ public class PledgeSkillList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code PledgeSkillList} for a specific clan.<br>
+	 * This constructor populates the skill lists from the provided {@code Clan}.
+	 * @param clan The {@code Clan} object used to retrieve skills.
+	 */
 	public PledgeSkillList(Clan clan)
 	{
 		_skills = clan.getAllSkills();

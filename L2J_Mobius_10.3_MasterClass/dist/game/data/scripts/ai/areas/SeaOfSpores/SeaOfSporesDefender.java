@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * Handles the AI behavior for defenders located in the {@code SeaOfSpores} area.<br>
+ * This script manages how these NPCs interact with players and other entities.
  * @author Notorion
  */
 public class SeaOfSporesDefender extends Script
@@ -43,12 +45,22 @@ public class SeaOfSporesDefender extends Script
 	private static final Map<Npc, Long> TALK_COOLDOWN = new ConcurrentHashMap<>();
 	private static final long COOLDOWN_TIME = 60000; // 1 minute
 	
+	/**
+	 * Private constructor for the {@code SeaOfSporesDefender} class.<br>
+	 * This constructor initializes the script by registering spawn and attack IDs.
+	 */
 	private SeaOfSporesDefender()
 	{
 		addSpawnId(FUNGUS_DEFENDER);
 		addAttackId(FUNGUS_DEFENDER, FUNGUS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles special logic for the {@code FUNGUS_DEFENDER} entity.<br>
+	 * It sets invulnerability and spawns surrounding minions.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -76,13 +88,22 @@ public class SeaOfSporesDefender extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It heals specific types of NPCs and triggers dialogue.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt to the NPC.
+	 * @param isSummon Whether the attack was performed by a summoned entity.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if ((npc.getId() == FUNGUS_DEFENDER) || (npc.getId() == FUNGUS))
+		final int npcId = npc.getId();
+		if ((npcId == FUNGUS_DEFENDER) || (npcId == FUNGUS))
 		{
 			npc.setCurrentHp(npc.getMaxHp());
-			if ((npc.getId() == FUNGUS_DEFENDER) && npc.isInCombat())
+			if ((npcId == FUNGUS_DEFENDER) && npc.isInCombat())
 			{
 				final long currentTime = System.currentTimeMillis();
 				final long lastTalkTime = TALK_COOLDOWN.getOrDefault(npc, 0L);
@@ -95,6 +116,11 @@ public class SeaOfSporesDefender extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SeaOfSporesDefender} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SeaOfSporesDefender();

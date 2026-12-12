@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of chat broadcasts available for players.<br>
+ * This enum is used to categorize messages sent across various communication channels.
  * @author Mobius
  */
 public enum ChatBroadcastType

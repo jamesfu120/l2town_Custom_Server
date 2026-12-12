@@ -35,8 +35,10 @@ import org.l2jmobius.gameserver.data.xml.CollectionData;
 import org.l2jmobius.gameserver.data.xml.OptionData;
 import org.l2jmobius.gameserver.data.xml.RelicCollectionData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CollectionList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerCollectionData;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicCollectionData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.item.holders.ItemEnchantHolder;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.mechanics.options.Options;
@@ -50,7 +52,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCollectionC
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCollectionInfo;
 
 /**
- * Admin Collections Menu
+ * This class handles the admin command for viewing and managing collections.<br>
+ * It allows administrators to interact with collection data through a dedicated menu.
  * @author CostyKiller
  */
 public class AdminCollections implements IAdminCommandHandler
@@ -61,11 +64,23 @@ public class AdminCollections implements IAdminCommandHandler
 		"admin_collection_add",
 		"admin_collection_remove",
 		"admin_collection_switch",
-		"admin_collection_type_switch"
+		"admin_collection_type_switch",
+		"admin_collection_addall_type",
+		"admin_collection_addall_category",
+		"admin_collection_removeall_type",
+		"admin_collection_removeall_category"
 	};
 	
 	private static final int ITEMS_PER_PAGE = 3;
 	
+	/**
+	 * Processes administrative commands related to player collections.<br>
+	 * This method handles adding, removing, and viewing collection data for a targeted {@code Player}.<br>
+	 * It validates the target and parses command arguments to update database records and send packets.
+	 * @param command The raw command string entered by the administrator.
+	 * @param activeChar The {@code Player} object of the administrator executing the command.
+	 * @return {@code true} if the command was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -77,6 +92,8 @@ public class AdminCollections implements IAdminCommandHandler
 		
 		Player target = activeChar.getTarget().asPlayer();
 		
+		final CollectionList collectionList = target.getCollectionList();
+		final RelicList relicList = target.getRelicList();
 		if (command.startsWith("admin_collections_menu"))
 		{
 			StringTokenizer st = new StringTokenizer(command, " ");
@@ -105,6 +122,210 @@ public class AdminCollections implements IAdminCommandHandler
 			int category = st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : 1;
 			
 			showCollectionsMenu(activeChar, target, type, category, 0);
+		}
+		else if (command.startsWith("admin_collection_addall_type"))
+		{
+			StringTokenizer st = new StringTokenizer(command, " ");
+			st.nextToken(); // skip command
+			
+			if (st.countTokens() < 3)
+			{
+				activeChar.sendMessage("Usage: //collection_addall_type <type> <category> <page>");
+				return false;
+			}
+			
+			int type = Integer.parseInt(st.nextToken());
+			int category = Integer.parseInt(st.nextToken());
+			int page = Integer.parseInt(st.nextToken());
+			
+			int addedCount = 0;
+			
+			if (type == 1) // Collections
+			{
+				for (CollectionDataHolder collection : CollectionData.getInstance().getCollections())
+				{
+					final int collectionId = collection.getCollectionId();
+					if (!collectionList.isComplete(collectionId))
+					{
+						for (ItemEnchantHolder item : collection.getItems())
+						{
+							final int itemIndex = item.getIndex();
+							boolean indexExists = collectionList.getCollections().stream().anyMatch(col -> (col.getCollectionId() == collectionId) && (col.getIndex() == itemIndex));
+							if (!indexExists)
+							{
+								collectionList.add(new PlayerCollectionData(collectionId, item.getId(), item.getIndex()));
+							}
+						}
+						
+						target.sendPacket(new ExCollectionComplete(collectionId));
+						target.sendPacket(new SystemMessage(SystemMessageId.S1_COLLECTION_IS_COMPLETE).addString(collection.getName()));
+						
+						final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+						if (options != null)
+						{
+							options.apply(target);
+						}
+						
+						addedCount++;
+					}
+				}
+				collectionList.store();
+				
+				if (category == 7)
+				{
+					target.sendPacket(new ExCollectionActiveEvent());
+				}
+				else
+				{
+					target.sendPacket(new ExCollectionInfo(target, category));
+				}
+			}
+			else if (type == 2) // Relic Collections
+			{
+				for (RelicCollectionDataHolder collection : RelicCollectionData.getInstance().getRelicCollections())
+				{
+					final int collectionId = collection.getCollectionId();
+					if (!relicList.isCompleteCollection(collectionId))
+					{
+						int index = 0;
+						for (RelicCollectionInfoHolder relic : collection.getRelics())
+						{
+							final int relicId = relic.getRelicId();
+							final boolean alreadyRegistered = relicList.getCollections().stream().anyMatch(rc -> (rc.getRelicCollectionId() == collectionId) && (rc.getRelicId() == relicId));
+							if (!alreadyRegistered)
+							{
+								relicList.getCollections().add(new PlayerRelicCollectionData(collectionId, relic.getRelicId(), relic.getEnchantLevel(), index));
+							}
+							index++;
+						}
+						
+						target.sendPacket(new ExRelicsCollectionCompleteAnnounce(collectionId));
+						
+						if (relicList.isCompleteCollection(collectionId))
+						{
+							final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+							if (options != null)
+							{
+								options.apply(target);
+							}
+						}
+						
+						addedCount++;
+					}
+				}
+				relicList.storeCollections();
+				target.sendPacket(new ExRelicsCollectionInfo(target));
+			}
+			
+			activeChar.sendMessage("Added " + addedCount + " missing collection(s) to " + target.getName());
+			if (activeChar != target)
+			{
+				target.sendMessage("Admin added " + addedCount + " collection(s) to you.");
+			}
+			
+			showCollectionsMenu(activeChar, target, type, category, page);
+		}
+		else if (command.startsWith("admin_collection_addall_category"))
+		{
+			StringTokenizer st = new StringTokenizer(command, " ");
+			st.nextToken(); // skip command
+			
+			if (st.countTokens() < 3)
+			{
+				activeChar.sendMessage("Usage: //collection_addall_category <type> <category> <page>");
+				return false;
+			}
+			
+			int type = Integer.parseInt(st.nextToken());
+			int category = Integer.parseInt(st.nextToken());
+			int page = Integer.parseInt(st.nextToken());
+			
+			int addedCount = 0;
+			
+			if (type == 1) // Collections
+			{
+				for (CollectionDataHolder collection : CollectionData.getInstance().getCollectionsByTabId(category))
+				{
+					final int collectionId = collection.getCollectionId();
+					if (!collectionList.isComplete(collectionId))
+					{
+						for (ItemEnchantHolder item : collection.getItems())
+						{
+							final int itemIndex = item.getIndex();
+							boolean indexExists = collectionList.getCollections().stream().anyMatch(col -> (col.getCollectionId() == collectionId) && (col.getIndex() == itemIndex));
+							if (!indexExists)
+							{
+								collectionList.add(new PlayerCollectionData(collectionId, item.getId(), item.getIndex()));
+							}
+						}
+						
+						target.sendPacket(new ExCollectionComplete(collectionId));
+						target.sendPacket(new SystemMessage(SystemMessageId.S1_COLLECTION_IS_COMPLETE).addString(collection.getName()));
+						
+						final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+						if (options != null)
+						{
+							options.apply(target);
+						}
+						
+						addedCount++;
+					}
+				}
+				collectionList.store();
+				
+				if (category == 7)
+				{
+					target.sendPacket(new ExCollectionActiveEvent());
+				}
+				else
+				{
+					target.sendPacket(new ExCollectionInfo(target, category));
+				}
+			}
+			else if (type == 2) // Relic Collections
+			{
+				for (RelicCollectionDataHolder collection : RelicCollectionData.getInstance().getRelicCategory(category))
+				{
+					final int collectionId = collection.getCollectionId();
+					if (!relicList.isCompleteCollection(collectionId))
+					{
+						int index = 0;
+						for (RelicCollectionInfoHolder relic : collection.getRelics())
+						{
+							final int relicId = relic.getRelicId();
+							final boolean alreadyRegistered = relicList.getCollections().stream().anyMatch(rc -> (rc.getRelicCollectionId() == collectionId) && (rc.getRelicId() == relicId));
+							if (!alreadyRegistered)
+							{
+								relicList.getCollections().add(new PlayerRelicCollectionData(collectionId, relic.getRelicId(), relic.getEnchantLevel(), index));
+							}
+							index++;
+						}
+						
+						target.sendPacket(new ExRelicsCollectionCompleteAnnounce(collectionId));
+						
+						if (relicList.isCompleteCollection(collectionId))
+						{
+							final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+							if (options != null)
+							{
+								options.apply(target);
+							}
+						}
+						
+						addedCount++;
+					}
+				}
+				relicList.storeCollections();
+				target.sendPacket(new ExRelicsCollectionInfo(target));
+			}
+			
+			activeChar.sendMessage("Added " + addedCount + " missing collection(s) from Category " + category + " to " + target.getName());
+			if (activeChar != target)
+			{
+				target.sendMessage("Admin added " + addedCount + " collection(s) to you.");
+			}
+			
+			showCollectionsMenu(activeChar, target, type, category, page);
 		}
 		else if (command.startsWith("admin_collection_add"))
 		{
@@ -136,15 +357,15 @@ public class AdminCollections implements IAdminCommandHandler
 				{
 					// Check if this collection+index combination already exists
 					final int itemIndex = item.getIndex();
-					boolean indexExists = target.getCollections().stream().anyMatch(col -> (col.getCollectionId() == id) && (col.getIndex() == itemIndex));
+					boolean indexExists = collectionList.getCollections().stream().anyMatch(col -> (col.getCollectionId() == id) && (col.getIndex() == itemIndex));
 					
 					// Only add if this specific index doesn't exist for this collection
 					if (!indexExists)
 					{
-						target.getCollections().add(new PlayerCollectionData(id, item.getId(), item.getIndex()));
+						collectionList.add(new PlayerCollectionData(id, item.getId(), item.getIndex()));
 					}
 				}
-				target.storeCollections();
+				collectionList.store();
 				
 				// Update client
 				if (category == 7)
@@ -183,14 +404,14 @@ public class AdminCollections implements IAdminCommandHandler
 				for (RelicCollectionInfoHolder relic : collection.getRelics())
 				{
 					final int relicId = relic.getRelicId();
-					final boolean alreadyRegistered = target.getRelicCollections().stream().anyMatch(rc -> (rc.getRelicCollectionId() == id) && (rc.getRelicId() == relicId));
+					final boolean alreadyRegistered = relicList.getCollections().stream().anyMatch(rc -> (rc.getRelicCollectionId() == id) && (rc.getRelicId() == relicId));
 					if (!alreadyRegistered)
 					{
-						target.getRelicCollections().add(new PlayerRelicCollectionData(id, relic.getRelicId(), relic.getEnchantLevel(), index));
+						relicList.getCollections().add(new PlayerRelicCollectionData(id, relic.getRelicId(), relic.getEnchantLevel(), index));
 					}
 					index++;
 				}
-				target.storeRelicCollections();
+				relicList.storeCollections();
 				
 				// Update client.
 				target.sendPacket(new ExRelicsCollectionInfo(target));
@@ -198,7 +419,7 @@ public class AdminCollections implements IAdminCommandHandler
 				target.sendPacket(new ExRelicsCollectionCompleteAnnounce(id));
 				
 				// Apply collection option if complete.
-				if (target.isCompleteRelicCollection(id))
+				if (relicList.isCompleteCollection(id))
 				{
 					final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
 					if (options != null)
@@ -213,6 +434,142 @@ public class AdminCollections implements IAdminCommandHandler
 			if (activeChar != target)
 			{
 				target.sendMessage("Admin added a collection to you.");
+			}
+			
+			showCollectionsMenu(activeChar, target, type, category, page);
+		}
+		else if (command.startsWith("admin_collection_removeall_type"))
+		{
+			StringTokenizer st = new StringTokenizer(command, " ");
+			st.nextToken(); // skip command
+			
+			if (st.countTokens() < 3)
+			{
+				activeChar.sendMessage("Usage: //collection_removeall_type <type> <category> <page>");
+				return false;
+			}
+			
+			int type = Integer.parseInt(st.nextToken());
+			int category = Integer.parseInt(st.nextToken());
+			int page = Integer.parseInt(st.nextToken());
+			
+			int removedCount = 0;
+			
+			if (type == 1) // Collections
+			{
+				for (CollectionDataHolder collection : CollectionData.getInstance().getCollections())
+				{
+					if (collectionList.isComplete(collection.getCollectionId()))
+					{
+						final int collectionId = collection.getCollectionId();
+						collectionList.removeById(collectionId);
+						
+						final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+						if (options != null)
+						{
+							options.remove(target);
+						}
+						
+						removedCount++;
+					}
+				}
+				collectionList.store();
+				target.sendPacket(new ExCollectionInfo(target, category));
+			}
+			else if (type == 2) // Relic Collections
+			{
+				for (RelicCollectionDataHolder collection : RelicCollectionData.getInstance().getRelicCollections())
+				{
+					if (relicList.isCompleteCollection(collection.getCollectionId()))
+					{
+						final int collectionId = collection.getCollectionId();
+						relicList.removeCollectionById(collectionId);
+						
+						final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+						if (options != null)
+						{
+							options.remove(target);
+						}
+						
+						removedCount++;
+					}
+				}
+				relicList.storeCollections();
+				target.sendPacket(new ExRelicsCollectionInfo(target));
+			}
+			
+			activeChar.sendMessage("Removed " + removedCount + " completed collection(s) from " + target.getName());
+			if (activeChar != target)
+			{
+				target.sendMessage("Admin removed " + removedCount + " collection(s) from you.");
+			}
+			
+			showCollectionsMenu(activeChar, target, type, category, page);
+		}
+		else if (command.startsWith("admin_collection_removeall_category"))
+		{
+			StringTokenizer st = new StringTokenizer(command, " ");
+			st.nextToken(); // skip command
+			
+			if (st.countTokens() < 3)
+			{
+				activeChar.sendMessage("Usage: //collection_removeall_category <type> <category> <page>");
+				return false;
+			}
+			
+			int type = Integer.parseInt(st.nextToken());
+			int category = Integer.parseInt(st.nextToken());
+			int page = Integer.parseInt(st.nextToken());
+			
+			int removedCount = 0;
+			
+			if (type == 1) // Collections
+			{
+				for (CollectionDataHolder collection : CollectionData.getInstance().getCollectionsByTabId(category))
+				{
+					if (collectionList.isComplete(collection.getCollectionId()))
+					{
+						final int collectionId = collection.getCollectionId();
+						collectionList.removeById(collectionId);
+						
+						final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+						if (options != null)
+						{
+							options.remove(target);
+						}
+						
+						removedCount++;
+					}
+				}
+				collectionList.store();
+				target.sendPacket(new ExCollectionInfo(target, category));
+			}
+			else if (type == 2) // Relic Collections
+			{
+				for (RelicCollectionDataHolder collection : RelicCollectionData.getInstance().getRelicCategory(category))
+				{
+					if (relicList.isCompleteCollection(collection.getCollectionId()))
+					{
+						final int collectionId = collection.getCollectionId();
+						relicList.removeCollectionById(collectionId);
+						
+						final Options options = OptionData.getInstance().getOptions(collection.getOptionId());
+						if (options != null)
+						{
+							options.remove(target);
+						}
+						
+						removedCount++;
+					}
+				}
+				relicList.storeCollections();
+				target.sendPacket(new ExRelicsCollectionInfo(target));
+			}
+			
+			activeChar.sendMessage("Removed " + removedCount + " completed collection(s) from Category " + category + " for " + target.getName());
+			if (activeChar != target)
+			{
+				target.sendMessage("Admin removed " + removedCount + " collection(s) from you.");
 			}
 			
 			showCollectionsMenu(activeChar, target, type, category, page);
@@ -262,7 +619,7 @@ public class AdminCollections implements IAdminCommandHandler
 				}
 				
 				// Update cached collections
-				target.getCollections().removeIf(col -> col.getCollectionId() == id);
+				collectionList.removeById(id);
 				
 				// Send update packet
 				target.sendPacket(new ExCollectionInfo(target, category));
@@ -302,7 +659,7 @@ public class AdminCollections implements IAdminCommandHandler
 				}
 				
 				// Update cached collections
-				target.getRelicCollections().removeIf(rc -> rc.getRelicCollectionId() == id);
+				relicList.removeCollectionById(id);
 				
 				// Send update packet
 				target.sendPacket(new ExRelicsCollectionInfo(target));
@@ -327,12 +684,14 @@ public class AdminCollections implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show collections menu to admin with enhanced UI
-	 * @param activeChar
-	 * @param target
-	 * @param type
-	 * @param category
-	 * @param page
+	 * Displays the collections management menu to an administrator.<br>
+	 * This method builds a custom HTML message for the {@code activeChar}.<br>
+	 * It populates the template with buttons and statistics based on the provided filters.
+	 * @param activeChar The player who will receive the menu packet.
+	 * @param target The player whose collection data is being viewed.
+	 * @param type The specific collection type to display.
+	 * @param category The specific category within that type.
+	 * @param page The current page number for navigation.
 	 */
 	private void showCollectionsMenu(Player activeChar, Player target, int type, int category, int page)
 	{
@@ -342,17 +701,19 @@ public class AdminCollections implements IAdminCommandHandler
 		content = content.replace("%typeButtons%", generateTypeButtons(type, category, page));
 		content = content.replace("%categoryButtons%", generateCategoryButtons(type, category, page));
 		content = content.replace("%collections%", generateCollectionsSection(target, type, category, page));
-		content = content.replace("%statistics%", generateStatistics(target, type));
+		content = content.replace("%statistics%", generateStatistics(target, type, category, page));
 		
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, content));
 	}
 	
 	/**
-	 * Generate type switch buttons (Common/Relic)
-	 * @param currentType
-	 * @param category
-	 * @param page
-	 * @return
+	 * Generates the HTML for buttons to switch between collection types.<br>
+	 * It creates a table containing buttons for Common and Relic collections.<br>
+	 * The button styles change based on the current selection.
+	 * @param currentType The ID of the currently selected collection type.
+	 * @param category The current category index.
+	 * @param page The current page number.
+	 * @return A string containing the HTML table with buttons.
 	 */
 	private String generateTypeButtons(int currentType, int category, int page)
 	{
@@ -378,11 +739,13 @@ public class AdminCollections implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Generate category filter buttons
-	 * @param type
-	 * @param currentCategory
-	 * @param page
-	 * @return
+	 * Generates the HTML for category selection buttons.<br>
+	 * It creates a table of buttons based on the maximum categories allowed for a specific type.<br>
+	 * The active button is styled differently to indicate the current selection.
+	 * @param type The type of collection being viewed.
+	 * @param currentCategory The index of the currently selected category.
+	 * @param page The current page number.
+	 * @return A string containing the HTML table for the buttons.
 	 */
 	private String generateCategoryButtons(int type, int currentCategory, int page)
 	{
@@ -408,12 +771,14 @@ public class AdminCollections implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Generate collections list with pagination
-	 * @param target
-	 * @param type
-	 * @param category
-	 * @param page
-	 * @return
+	 * Generates an HTML table representing a list of collections for the admin menu.<br>
+	 * It handles both standard and relic collection types based on the provided parameters.<br>
+	 * The method includes logic for pagination, status colors, and action buttons.
+	 * @param target The {@code Player} whose collection progress is being checked.
+	 * @param type The category type where {@code 1} represents standard collections.
+	 * @param category The specific ID of the category to display.
+	 * @param page The current page index for pagination.
+	 * @return A {@code String} containing the generated HTML content.
 	 */
 	private String generateCollectionsSection(Player target, int type, int category, int page)
 	{
@@ -442,16 +807,43 @@ public class AdminCollections implements IAdminCommandHandler
 		}
 		
 		final int totalCollections = collections.size();
-		final int totalPages = Math.ceilDiv(totalCollections, ITEMS_PER_PAGE);
+		final int totalPages = (int) Math.ceil((double) totalCollections / ITEMS_PER_PAGE);
 		final int startIndex = page * ITEMS_PER_PAGE;
 		final int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, totalCollections);
+		
+		boolean categoryAllComplete = totalCollections > 0;
+		final CollectionList collectionList = target.getCollectionList();
+		final RelicList relicList = target.getRelicList();
+		for (Object obj : collections)
+		{
+			boolean thisComplete;
+			if (type == 1)
+			{
+				thisComplete = collectionList.isComplete(((CollectionDataHolder) obj).getCollectionId());
+			}
+			else
+			{
+				thisComplete = relicList.isCompleteCollection(((RelicCollectionDataHolder) obj).getCollectionId());
+			}
+			
+			if (!thisComplete)
+			{
+				categoryAllComplete = false;
+				break;
+			}
+		}
+		
+		String categoryButtonValue = categoryAllComplete ? "Remove All" : "Add All";
+		String categoryButtonAction = categoryAllComplete ? "admin_collection_removeall_category" : "admin_collection_addall_category";
 		
 		html.append("<table width=270 bgcolor=282828 cellpadding=2 cellspacing=1>");
 		
 		// Header
 		html.append("<tr>");
-		html.append("<td align=center>");
-		html.append("<center><font color=\"LEVEL\">").append(typeName).append(" (Category ").append(category).append(")</font></center>");
+		html.append("<td width=190 align=left> <font color=\"LEVEL\">").append(typeName).append(" (Category ").append(category).append(")</font></td>");
+		html.append("<td></td>");
+		html.append("<td width=80 align=center>");
+		html.append("<button value=\"").append(categoryButtonValue).append("\" action=\"bypass -h ").append(categoryButtonAction).append(' ').append(type).append(' ').append(category).append(' ').append(page).append("\" width=65 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
 		html.append("</td>");
 		html.append("</tr>");
 		
@@ -467,14 +859,14 @@ public class AdminCollections implements IAdminCommandHandler
 				CollectionDataHolder collection = (CollectionDataHolder) collections.get(i);
 				collectionId = collection.getCollectionId();
 				collectionName = sanitizeHtmlText(collection.getName());
-				hasCollection = target.isCompleteCollection(collectionId);
+				hasCollection = collectionList.isComplete(collectionId);
 			}
 			else
 			{
 				RelicCollectionDataHolder collection = (RelicCollectionDataHolder) collections.get(i);
 				collectionId = collection.getCollectionId();
 				collectionName = sanitizeHtmlText(collection.getName());
-				hasCollection = target.isCompleteRelicCollection(collectionId);
+				hasCollection = relicList.isCompleteCollection(collectionId);
 			}
 			
 			// Fallback to ID if name is empty after sanitization
@@ -492,7 +884,7 @@ public class AdminCollections implements IAdminCommandHandler
 			
 			html.append("<tr bgcolor=").append(bgColor).append('>');
 			html.append("<td width=110 align=left> ").append(collectionName).append("</td>");
-			html.append("<td width=60 align=center><font color=\"").append(statusColor).append("\">").append(statusText).append("</font></td>");
+			html.append("<td width=70 align=center><font color=\"").append(statusColor).append("\">").append(statusText).append("</font></td>");
 			html.append("<td width=45 align=center>");
 			html.append("<button value=\"").append(buttonValue).append("\" ");
 			html.append("action=\"bypass -h admin_collection_").append(action).append(' ');
@@ -554,12 +946,16 @@ public class AdminCollections implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Generate statistics section
-	 * @param target
-	 * @param type
-	 * @return
+	 * Generates an HTML table showing the completion progress of a player's collections.<br>
+	 * It calculates the percentage of completed items based on the specified type.<br>
+	 * The text color changes dynamically depending on the progress reached.
+	 * @param target The {@code Player} whose statistics will be calculated.
+	 * @param type The category of collection to check, where {@code 1} represents standard collections.
+	 * @param category
+	 * @param page
+	 * @return A {@code String} containing the HTML table for display.
 	 */
-	private String generateStatistics(Player target, int type)
+	private String generateStatistics(Player target, int type, int category, int page)
 	{
 		StringBuilder html = new StringBuilder();
 		
@@ -572,7 +968,7 @@ public class AdminCollections implements IAdminCommandHandler
 			total = allCollections.size();
 			for (CollectionDataHolder collection : allCollections)
 			{
-				if (target.isCompleteCollection(collection.getCollectionId()))
+				if (target.getCollectionList().isComplete(collection.getCollectionId()))
 				{
 					completed++;
 				}
@@ -584,7 +980,7 @@ public class AdminCollections implements IAdminCommandHandler
 			total = allCollections.size();
 			for (RelicCollectionDataHolder collection : allCollections)
 			{
-				if (target.isCompleteRelicCollection(collection.getCollectionId()))
+				if (target.getRelicList().isCompleteCollection(collection.getCollectionId()))
 				{
 					completed++;
 				}
@@ -594,16 +990,28 @@ public class AdminCollections implements IAdminCommandHandler
 		int percentage = total > 0 ? (completed * 100) / total : 0;
 		String color = percentage >= 75 ? "4EE44E" : percentage >= 50 ? "FFD700" : percentage >= 25 ? "FFA500" : "FF6B6B";
 		
+		boolean allComplete = (total > 0) && (completed == total);
+		String buttonValue = allComplete ? "Remove All" : "Add All";
+		String buttonAction = allComplete ? "admin_collection_removeall_type" : "admin_collection_addall_type";
+		
 		html.append("<table width=270 bgcolor=282828 cellpadding=3>");
 		html.append("<tr>");
-		html.append("<td width=135 align=center>Completed: <font color=\"").append(color).append("\">").append(completed).append('/').append(total).append("</font></td>");
-		html.append("<td width=135 align=center>Progress: <font color=\"").append(color).append("\">").append(percentage).append("%</font></td>");
+		html.append("<td width=120 align=center>Completed: <font color=\"").append(color).append("\">").append(completed).append("/").append(total).append("</font></td>");
+		html.append("<td width=95 align=center>Progress: <font color=\"").append(color).append("\">").append(percentage).append("%</font></td>");
+		html.append("<td width=80 align=center>");
+		html.append("<button value=\"").append(buttonValue).append("\" action=\"bypass -h ").append(buttonAction).append(' ').append(type).append(' ').append(category).append(' ').append(page).append("\" width=65 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+		html.append("</td>");
 		html.append("</tr>");
 		html.append("</table>");
 		
 		return html.toString();
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns a static array of command strings.
+	 * @return an array of {@code String} containing all registered commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -611,9 +1019,11 @@ public class AdminCollections implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Sanitize text for HTML display by removing problematic characters
-	 * @param text
-	 * @return
+	 * Cleans the input string to make it safe for HTML display.<br>
+	 * It replaces special characters and removes invisible control characters.<br>
+	 * The method returns an empty string if the input is {@code null} or empty.
+	 * @param text The raw string to be sanitized.
+	 * @return The cleaned and trimmed string.
 	 */
 	private String sanitizeHtmlText(String text)
 	{
@@ -638,9 +1048,11 @@ public class AdminCollections implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Sanitize text for console messages (no HTML encoding needed)
-	 * @param text
-	 * @return
+	 * Cleans the input string by removing hidden or problematic characters.<br>
+	 * It handles {@code null} and empty inputs safely.<br>
+	 * The result is trimmed of leading and trailing whitespace.
+	 * @param text The raw string to be cleaned.
+	 * @return A sanitized version of the input string or an empty string if the input was null or empty.
 	 */
 	private String sanitizeText(String text)
 	{

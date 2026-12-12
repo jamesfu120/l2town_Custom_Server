@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send the dominion registry information to a client.<br>
+ * It allows players to view the list of territories and their current status.
  * @author GodKratos
  */
 public class ExShowDominionRegistry extends ServerPacket
@@ -41,6 +43,13 @@ public class ExShowDominionRegistry extends ServerPacket
 	private int _warTime = (int) (System.currentTimeMillis() / 1000);
 	private final int _currentTime = (int) (System.currentTimeMillis() / 1000);
 	
+	/**
+	 * Creates a new {@code ExShowDominionRegistry} packet.<br>
+	 * This method initializes the registry data for a specific castle.<br>
+	 * It checks if the player's clan or mercenary status is registered for the territory.
+	 * @param castleId The unique identifier of the castle.
+	 * @param player The {@code Player} object who will receive this packet.
+	 */
 	public ExShowDominionRegistry(int castleId, Player player)
 	{
 		_castleId = castleId;
@@ -69,7 +78,8 @@ public class ExShowDominionRegistry extends ServerPacket
 	{
 		ServerPackets.EX_SHOW_DOMINION_REGISTRY.writeId(this, buffer);
 		buffer.writeInt(MINID + _castleId); // Current Territory Id
-		if (TerritoryWarManager.getInstance().getTerritory(_castleId) == null)
+		final Territory territory = TerritoryWarManager.getInstance().getTerritory(_castleId);
+		if (territory == null)
 		{
 			// something is wrong
 			buffer.writeString("No Owner"); // Owners Clan
@@ -78,7 +88,7 @@ public class ExShowDominionRegistry extends ServerPacket
 		}
 		else
 		{
-			final Clan clan = TerritoryWarManager.getInstance().getTerritory(_castleId).getOwnerClan();
+			final Clan clan = territory.getOwnerClan();
 			if (clan == null)
 			{
 				// something is wrong
@@ -106,8 +116,9 @@ public class ExShowDominionRegistry extends ServerPacket
 		for (Territory t : territoryList)
 		{
 			buffer.writeInt(t.getTerritoryId()); // Territory Id
-			buffer.writeInt(t.getOwnedWardIds().size()); // Emblem Count
-			for (int i : t.getOwnedWardIds())
+			final List<Integer> ownedWardIds = t.getOwnedWardIds();
+			buffer.writeInt(ownedWardIds.size()); // Emblem Count
+			for (int i : ownedWardIds)
 			{
 				buffer.writeInt(i); // Emblem ID - should be in for loop for emblem count
 			}

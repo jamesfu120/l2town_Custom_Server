@@ -7,6 +7,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90901" name="Agathion Bracelet - Lv. 1" additionalName="15-day" type="Armor">
 		<!-- A 15-day item. When worn, 2 Agathion slots are activated. -->
@@ -68,6 +69,7 @@
 		<set name="time" val="86400" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90887" min="1" max="1" chance="100" /> <!-- Agathion Bracelet Lv. 3 - 60-day -->
 			<item id="90894" min="1" max="1" chance="100" /> <!-- Agathion Aries - 60 days -->
@@ -85,6 +87,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90885" min="1" max="1" chance="100" /> <!-- Agathion Bracelet - Singer and Dancer - 30 days -->
 		</capsuled_items>
@@ -101,6 +104,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90886" min="1" max="1" chance="100" /> <!-- Agathion Bracelet - Singer and Dancer - 90 days -->
 		</capsuled_items>
@@ -113,6 +117,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90908" name="Agathion Box: Rudolph" additionalName="2 hours" type="EtcItem">
 		<!-- Double-click to obtain 1 Rudolph Agathion (2 hours). <Note>. The items obtained from the box cannot be moved freely. Keep this in mind before opening the box. -->
@@ -125,6 +130,7 @@
 		<set name="time" val="120" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90909" min="1" max="1" chance="100" /> <!-- Agathion Rudolph - 2 hours -->
 		</capsuled_items>
@@ -155,6 +161,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90911" name="Battle Box Lv. 1" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -166,6 +173,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51038" level="1" /> <!-- Battle Box Lv. 1 -->
 		</skills>
@@ -180,6 +188,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51039" level="1" /> <!-- Battle Box Lv. 2 -->
 		</skills>
@@ -194,6 +203,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51040" level="1" /> <!-- Battle Box Lv. 3 -->
 		</skills>
@@ -208,6 +218,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51041" level="1" /> <!-- Battle Box Lv. 4 -->
 		</skills>
@@ -224,6 +235,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="729" min="1" max="1" chance="16.66" /> <!-- Scroll: Enchant Weapon (A-grade) - Exchangeable -->
 			<item id="730" min="1" max="1" chance="16.66" /> <!-- Scroll: Enchant Armor (A-grade) - Exchangeable -->
@@ -242,6 +254,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90917" name="XP Scroll: 10,000,000" type="EtcItem">
 		<!-- XP +10,000,000. -->
@@ -320,6 +333,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39359" level="1" /> <!-- Shining Jewelry Box -->
 		</skills>
@@ -331,6 +345,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90924" name="Aquamarine" additionalName="Lv. 1" type="Armor">
 		<!-- When using a skill after equipping, there is a chance of recovering 12 MP. If identical Gems are equipped, only the effect of the highest level Gem is applied. -->
@@ -409,6 +424,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="27440" level="1" /> <!-- Gem - Cat's Eye -->
+		</skills>
 	</item>
 	<item id="90930" name="Cat's Eye" additionalName="Lv. 2" type="Armor">
 		<!-- P./M. Critical Damage +4%. If identical Gems are equipped, only the effect of the highest level Gem is applied. -->
@@ -422,6 +440,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="27440" level="2" /> <!-- Gem - Cat's Eye -->
+		</skills>
 	</item>
 	<item id="90931" name="Cat's Eye" additionalName="Lv. 3" type="Armor">
 		<!-- P./M. Critical Damage +6%. If identical Gems are equipped, only the effect of the highest level Gem is applied. -->
@@ -435,6 +456,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="27440" level="3" /> <!-- Gem - Cat's Eye -->
+		</skills>
 	</item>
 	<item id="90932" name="Cat's Eye" additionalName="Lv. 4" type="Armor">
 		<!-- P./M. Critical Damage +8%. If identical Gems are equipped, only the effect of the highest level Gem is applied. -->
@@ -448,6 +472,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="27440" level="4" /> <!-- Gem - Cat's Eye -->
+		</skills>
 	</item>
 	<item id="90933" name="Cat's Eye" additionalName="Lv. 5" type="Armor">
 		<!-- When equipped, P./M. Critical Damage +15%. If identical Gems are equipped, only the effect of the highest level Gem is applied. Returns a Greater Gem when combined with the Gem Energy. -->
@@ -461,6 +488,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="27440" level="5" /> <!-- Gem - Cat's Eye -->
+		</skills>
 	</item>
 	<item id="90934" name="Brooch" additionalName="Lv. 3" type="Armor">
 		<!-- Activates 4 jewel slots when equipped. Inventory Slot +12. Can combine 2 Brooches of the same level. -->
@@ -486,6 +516,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39360" level="1" /> <!-- Greater Jewel Box -->
 		</skills>
@@ -500,6 +531,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90924" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 1 -->
 		</capsuled_items>
@@ -514,6 +546,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90926" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 3 -->
 		</capsuled_items>
@@ -528,6 +561,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90927" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 4 -->
 		</capsuled_items>
@@ -542,6 +576,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90928" min="1" max="1" chance="100" /> <!-- Aquamarine Lv. 5 -->
 		</capsuled_items>
@@ -556,6 +591,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90929" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv 1 -->
 		</capsuled_items>
@@ -570,6 +606,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90931" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv 3 -->
 		</capsuled_items>
@@ -584,6 +621,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90932" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv 4 -->
 		</capsuled_items>
@@ -598,6 +636,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90933" min="1" max="1" chance="100" /> <!-- Cat's Eye Lv 5 -->
 		</capsuled_items>
@@ -609,6 +648,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90945" name="Low-grade XP Scroll Ticket" type="EtcItem">
 		<!-- If you take this item to Leo and Rush, you can get 10,000,000 XP. -->
@@ -618,6 +658,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90946" name="Mid-grade XP Scroll Ticket" type="EtcItem">
 		<!-- If you take this item to Leo and Rush, you can get 50,000,000 XP. -->
@@ -627,6 +668,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90947" name="High-grade XP Scroll Ticket" type="EtcItem">
 		<!-- If you take this item to Leo and Rush, you can get 100,000,000 XP. -->
@@ -636,6 +678,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90948" name="Lucky Charm" additionalName="30-day" type="EtcItem">
 		<!-- A 30-day item. When stored in the inventory, XP/item drop chance -20% upon death. Cannot be used by chaotic characters. -->
@@ -648,6 +691,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1518">
 			<player chaotic="false" />
 		</conditions>
@@ -686,7 +730,7 @@
 			<stat type="mDef">75</stat>
 		</stats>
 		<skills>
-			<skill id="50443" level="3" /> <!-- Baium's Ring -->
+			<skill id="3561" level="14" /> <!-- Damaged Baium's Ring -->
 		</skills>
 	</item>
 	<item id="90951" name="Angler's Fishing Box" type="EtcItem">
@@ -698,6 +742,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39362" level="1" /> <!-- Angler's Fishing Box -->
 		</skills>
@@ -711,6 +756,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39364" level="1" /> <!-- Angler's Gold Box -->
 		</skills>
@@ -724,6 +770,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39363" level="1" /> <!-- Angler's Silver Box -->
 		</skills>
@@ -829,6 +876,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39368" level="1" /> <!-- Weapon Supply Box +15 (A-grade) -->
 		</skills>
@@ -880,6 +928,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51051" level="1" /> <!-- Sealed Doll of Border Box -->
 		</skills>
@@ -895,6 +944,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1518">
 			<player chaotic="false" />
 		</conditions>
@@ -911,6 +961,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51052" level="1" /> <!-- Raid Lucky Charm Box -->
 		</skills>
@@ -924,6 +975,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90968" name="GM Repi Gift Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -936,6 +988,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51053" level="1" /> <!-- GM Repi Gift Box -->
 		</skills>
@@ -977,6 +1030,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51054" level="1" /> <!-- High-grade Shining Pendant Polish Box -->
 		</skills>
@@ -989,6 +1043,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51057" level="1" /> <!-- Weapon Supply Box +8 (A-grade) -->
 		</skills>
@@ -1017,6 +1072,7 @@
 		<set name="time" val="10080" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90977" min="1" max="1" chance="100" /> <!-- Doll of Border - Baium - 7-day -->
 		</capsuled_items>
@@ -1032,6 +1088,7 @@
 		<set name="time" val="10080" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90978" min="1" max="1" chance="100" /> <!-- Sealed Doll of Border - Queen Ant - 7-day -->
 		</capsuled_items>
@@ -1048,6 +1105,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90979" min="1" max="1" chance="100" /> <!-- Doll of Border - Orfen - 7-day -->
 		</capsuled_items>
@@ -1180,6 +1238,9 @@
 		<stats>
 			<stat type="pDef">14</stat>
 		</stats>
+		<skills>
+			<skill id="35046" level="1" /> <!-- Earth Dragon Belt -->
+		</skills>
 	</item>
 	<item id="90986" name="Lucky Cube of Growth" additionalName="30-day" type="EtcItem">
 		<!-- A 30-day item. Double-click to obtain 900 Silver Bait and Savior's Scroll of Growth (can be used only once a day). Intended for level 20 or higher. -->
@@ -1192,6 +1253,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90987" name="Savior's Earring" type="Armor">
 		<!-- XP and SP gain +2%, Max MP +20, when equipped. The effect does not stack if two identical earrings are equipped. -->
@@ -1233,6 +1295,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51060" level="1" /> <!-- Savior's Earring Box -->
 		</skills>
@@ -1335,6 +1398,7 @@
 		<set name="material" val="PAPER" />
 		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51063" level="1" /> <!-- Balthus Knights Matte Varnish -->
 		</skills>
@@ -1375,6 +1439,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90993" min="1" max="1" chance="100" /> <!-- Damaged Antharas' Earring -->
 			<item id="90995" min="1" max="1" chance="100" /> <!-- Balthus Knights Varnish -->

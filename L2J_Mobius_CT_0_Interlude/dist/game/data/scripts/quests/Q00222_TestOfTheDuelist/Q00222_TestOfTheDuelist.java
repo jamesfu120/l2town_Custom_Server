@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Duelist (222)
+ */
 public class Q00222_TestOfTheDuelist extends Quest
 {
 	// NPC
@@ -76,7 +79,6 @@ public class Q00222_TestOfTheDuelist extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_DUELIST = 2762;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00222_TestOfTheDuelist()
 	{
@@ -109,6 +111,11 @@ public class Q00222_TestOfTheDuelist extends Quest
 			}
 			case "30623-07.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.setCond(2);
 				giveItems(player, ORDER_GLUDIO, 1);
@@ -116,12 +123,6 @@ public class Q00222_TestOfTheDuelist extends Quest
 				giveItems(player, ORDER_GIRAN, 1);
 				giveItems(player, ORDER_OREN, 1);
 				giveItems(player, ORDER_ADEN, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30623-07a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30623-16.htm":
@@ -130,11 +131,11 @@ public class Q00222_TestOfTheDuelist extends Quest
 				{
 					st.setCond(4, true);
 					
-					takeItems(player, ORDER_GLUDIO, 1);
-					takeItems(player, ORDER_DION, 1);
-					takeItems(player, ORDER_GIRAN, 1);
-					takeItems(player, ORDER_OREN, 1);
-					takeItems(player, ORDER_ADEN, 1);
+					takeItems(player, ORDER_GLUDIO, -1);
+					takeItems(player, ORDER_DION, -1);
+					takeItems(player, ORDER_GIRAN, -1);
+					takeItems(player, ORDER_OREN, -1);
+					takeItems(player, ORDER_ADEN, -1);
 					
 					takeItems(player, PUNCHER_SHARD, -1);
 					takeItems(player, NOBLE_ANT_FEELER, -1);
@@ -199,7 +200,7 @@ public class Q00222_TestOfTheDuelist extends Quest
 				else if (cond == 5)
 				{
 					htmltext = "30623-18.htm";
-					takeItems(player, FINAL_ORDER, 1);
+					takeItems(player, FINAL_ORDER, -1);
 					takeItems(player, EXCURO_SKIN, -1);
 					takeItems(player, KRATOR_SHARD, -1);
 					takeItems(player, GRANDIS_SKIN, -1);

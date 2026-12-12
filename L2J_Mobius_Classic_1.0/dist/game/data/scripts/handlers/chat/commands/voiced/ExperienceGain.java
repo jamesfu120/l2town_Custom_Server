@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 
 /**
+ * Handles the voiced command for granting experience points to a player.<br>
+ * This class processes requests to modify a {@code Player}'s experience level.
  * @author xban1x, Mobius
  */
 public class ExperienceGain implements IVoicedCommandHandler
@@ -34,6 +36,15 @@ public class ExperienceGain implements IVoicedCommandHandler
 		"expon",
 	};
 	
+	/**
+	 * Handles voice commands to toggle experience gain.<br>
+	 * It checks if the {@code command} is {@code expoff} or {@code expon}.<br>
+	 * The method updates player variables and sends a confirmation message.
+	 * @param command The name of the command entered by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param params Additional parameters provided with the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String params)
 	{
@@ -59,6 +70,11 @@ public class ExperienceGain implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voice commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

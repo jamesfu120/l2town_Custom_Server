@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00044_HelpTheSon;
 
@@ -24,9 +28,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Help The Son! (44)<br>
- * Original Jython script by zerghase.
- * @author malyelfik
+ * Help The Son! (44)
+ * @author malyelfik, Mobius
  */
 public class Q00044_HelpTheSon extends Quest
 {
@@ -73,7 +76,11 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case "30827-03.html":
 			{
-				if (hasQuestItems(player, WORK_HAMMER))
+				if (!qs.isCond(1))
+				{
+					htmltext = null;
+				}
+				else if (hasQuestItems(player, WORK_HAMMER))
 				{
 					takeItems(player, WORK_HAMMER, 1);
 					qs.setCond(2, true);
@@ -86,9 +93,13 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case "30827-06.html":
 			{
-				if (getQuestItemsCount(player, GEMSTONE_FRAGMENT) == 30)
+				if (!qs.isCond(3))
 				{
-					takeItems(player, GEMSTONE_FRAGMENT, -1);
+					htmltext = null;
+				}
+				else if (getQuestItemsCount(player, GEMSTONE_FRAGMENT) >= 30)
+				{
+					takeItems(player, GEMSTONE_FRAGMENT, 30);
 					giveItems(player, GEMSTONE, 1);
 					qs.setCond(4, true);
 				}
@@ -100,7 +111,11 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case "30505-02.html":
 			{
-				if (hasQuestItems(player, GEMSTONE))
+				if (!qs.isCond(4))
+				{
+					htmltext = null;
+				}
+				else if (hasQuestItems(player, GEMSTONE))
 				{
 					takeItems(player, GEMSTONE, -1);
 					qs.setCond(5, true);
@@ -113,31 +128,24 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case "30827-09.html":
 			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+					break;
+				}
+				
 				giveItems(player, PET_TICKET, 1);
 				qs.exitQuest(false, true);
+				break;
+			}
+			default:
+			{
+				htmltext = null;
 				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(2))
-		{
-			giveItems(player, GEMSTONE_FRAGMENT, 1);
-			if (getQuestItemsCount(player, GEMSTONE_FRAGMENT) == 30)
-			{
-				qs.setCond(3, true);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
 	}
 	
 	@Override
@@ -172,7 +180,7 @@ public class Q00044_HelpTheSon extends Quest
 							}
 							case 3:
 							{
-								htmltext = "30827-05.html";
+								htmltext = (getQuestItemsCount(player, GEMSTONE_FRAGMENT) >= 30) ? "30827-05.html" : "30827-04.html";
 								break;
 							}
 							case 4:
@@ -198,20 +206,25 @@ public class Q00044_HelpTheSon extends Quest
 			}
 			case DRIKUS:
 			{
-				if (qs.isStarted())
+				if (!qs.isStarted())
 				{
-					switch (qs.getCond())
+					break;
+				}
+				
+				switch (qs.getCond())
+				{
+					case 4:
 					{
-						case 4:
+						if (hasQuestItems(player, GEMSTONE))
 						{
 							htmltext = "30505-01.html";
-							break;
 						}
-						case 5:
-						{
-							htmltext = "30505-03.html";
-							break;
-						}
+						break;
+					}
+					case 5:
+					{
+						htmltext = "30505-03.html";
+						break;
 					}
 				}
 				break;
@@ -219,5 +232,26 @@ public class Q00044_HelpTheSon extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, 2, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player looter = qs.getPlayer();
+		giveItems(looter, GEMSTONE_FRAGMENT, 1);
+		if (getQuestItemsCount(looter, GEMSTONE_FRAGMENT) >= 30)
+		{
+			qs.setCond(3, true);
+		}
+		else
+		{
+			playSound(looter, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

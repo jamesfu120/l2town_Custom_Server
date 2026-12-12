@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request a pledge bonus reward.<br>
+ * It handles the logic for granting rewards based on {@code ClanRewardType}.
  * @author UnAfraid
  */
 public class RequestPledgeBonusReward extends ClientPacket
@@ -58,64 +60,67 @@ public class RequestPledgeBonusReward extends ClientPacket
 		
 		final Clan clan = player.getClan();
 		final ClanRewardType type = ClanRewardType.values()[_type];
-		PacketLogger.info("Processing reward type: " + type + " for player: " + player.getName() + " in clan: " + clan.getName());
+		final String playerName = player.getName();
+		final String clanName = clan.getName();
+		PacketLogger.info("Processing reward type: " + type + " for player: " + playerName + " in clan: " + clanName);
 		
 		final ClanMember member = clan.getClanMember(player.getObjectId());
-		PacketLogger.info("Attempting to claim reward for player: " + player.getName());
+		PacketLogger.info("Attempting to claim reward for player: " + playerName);
 		
 		if (member == null)
 		{
-			PacketLogger.info("Clan member not found for player: " + player.getName());
+			PacketLogger.info("Clan member not found for player: " + playerName);
 			return;
 		}
 		
-		PacketLogger.info("Member found: " + member.getName() + " in clan: " + clan.getName());
+		PacketLogger.info("Member found: " + member.getName() + " in clan: " + clanName);
 		
 		if (clan.canClaimBonusReward(player, type))
 		{
-			PacketLogger.info("Player: " + player.getName() + " is eligible to claim reward for type: " + type);
+			PacketLogger.info("Player: " + playerName + " is eligible to claim reward for type: " + type);
 			
 			final ClanRewardBonus bonus = type.getAvailableBonus(clan);
 			if (bonus != null)
 			{
-				PacketLogger.info("Bonus available for player: " + player.getName() + " - Bonus Level: " + bonus.getLevel());
+				PacketLogger.info("Bonus available for player: " + playerName + " - Bonus Level: " + bonus.getLevel());
 				
 				final ItemHolder itemReward = bonus.getItemReward();
 				final SkillHolder skillReward = bonus.getSkillReward();
 				
 				if (skillReward != null)
 				{
-					PacketLogger.info("Granting skill reward: " + skillReward.getSkill().getName() + " to player: " + player.getName());
+					PacketLogger.info("Granting skill reward: " + skillReward.getSkill().getName() + " to player: " + playerName);
 					skillReward.getSkill().activateSkill(player, player);
 				}
 				else
 				{
-					PacketLogger.info("No skill reward available for player: " + player.getName());
+					PacketLogger.info("No skill reward available for player: " + playerName);
 				}
 				
 				if (itemReward != null)
 				{
-					PacketLogger.info("Granting item reward: " + itemReward.getId() + " (count: " + itemReward.getCount() + ") to player: " + player.getName());
-					player.addItem(ItemProcessType.REWARD, itemReward.getId(), itemReward.getCount(), player, true);
+					final int itemRewardId = itemReward.getId();
+					final long itemCount = itemReward.getCount();
+					PacketLogger.info("Granting item reward: " + itemRewardId + " (count: " + itemCount + ") to player: " + playerName);
+					player.addItem(ItemProcessType.REWARD, itemRewardId, itemCount, player, true);
 				}
 				else
 				{
-					PacketLogger.info("No item reward available for player: " + player.getName());
+					PacketLogger.info("No item reward available for player: " + playerName);
 				}
 				
 				member.setRewardClaimed(type);
-				PacketLogger.info("Player: " + player.getName() + " has successfully claimed the reward for type: " + type);
+				PacketLogger.info("Player: " + playerName + " has successfully claimed the reward for type: " + type);
 			}
 			else
 			{
-				PacketLogger.warning("Player: " + player.getName() + " is attempting to claim reward but no bonus available for type: " + type + " in clan: " + clan.getName());
+				PacketLogger.warning("Player: " + playerName + " is attempting to claim reward but no bonus available for type: " + type + " in clan: " + clanName);
 			}
 		}
 		else
 		{
-			PacketLogger.warning("Player: " + player.getName() + " cannot claim the reward for type: " + type + ". Condition not met.");
-			PacketLogger.info("Player details - Clan: " + clan.getName() + ", Type: " + type + ", Can claim: " + clan.canClaimBonusReward(player, type));
+			PacketLogger.warning("Player: " + playerName + " cannot claim the reward for type: " + type + ". Condition not met.");
+			PacketLogger.info("Player details - Clan: " + clanName + ", Type: " + type + ", Can claim: " + clan.canClaimBonusReward(player, type));
 		}
-		
 	}
 }

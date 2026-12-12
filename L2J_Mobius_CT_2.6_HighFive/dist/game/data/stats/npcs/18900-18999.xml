@@ -381,15 +381,16 @@
 					<item id="15658" min="1" max="1" chance="16.6224" /> <!-- Sealed Moirai Leather Boots Piece -->
 					<item id="15659" min="1" max="1" chance="16.6228" /> <!-- Sealed Moirai Shoes Piece -->
 				</group>
-				<group chance="4.810500144958496">
-					<item id="1879" min="1" max="1" chance="60.3191" /> <!-- Cokes -->
-					<item id="1885" min="1" max="1" chance="30.1595" /> <!-- High-Grade Suede -->
-					<item id="9628" min="1" max="1" chance="2.8385" /> <!-- Leonard -->
-					<item id="9630" min="1" max="1" chance="1.9048" /> <!-- Orichalcum -->
-					<item id="9629" min="1" max="1" chance="1.5735" /> <!-- Adamantine -->
-					<item id="10483" min="1" max="1" chance="2.5133" /> <!-- Life Stone - Level 82 -->
-					<item id="10484" min="1" max="1" chance="0.6283" /> <!-- Mid-Grade Life Stone - Level 82 -->
-					<item id="10485" min="1" max="1" chance="0.063" /> <!-- High-Grade Life Stone - Level 82 -->
+				<group chance="4.872099876403809">
+					<item id="1879" min="1" max="1" chance="59.556800842285156" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="29.77829933166504" /> <!-- High-Grade Suede -->
+					<item id="9628" min="1" max="1" chance="2.8025999069213867" /> <!-- Leonard -->
+					<item id="9630" min="1" max="1" chance="1.8806999921798706" /> <!-- Orichalcum -->
+					<item id="9629" min="1" max="1" chance="1.5535999536514282" /> <!-- Adamantine -->
+					<item id="10483" min="1" max="1" chance="2.4814999103546143" /> <!-- Life Stone - Level 82 -->
+					<item id="10484" min="1" max="1" chance="0.6204000115394592" /> <!-- Mid-Grade Life Stone - Level 82 -->
+					<item id="10485" min="1" max="1" chance="0.062199998646974564" /> <!-- High-Grade Life Stone - Level 82 -->
+					<item id="6622" min="1" max="1" chance="1.263800024986267" /> <!-- Giant's Codex -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -504,15 +505,16 @@
 					<item id="15693" min="1" max="1" chance="27.1569" /> <!-- Sealed Moirai Shield Piece -->
 					<item id="15692" min="1" max="1" chance="27.1569" /> <!-- Sealed Moirai Sigil Piece -->
 				</group>
-				<group chance="5.081299781799316">
-					<item id="1879" min="1" max="1" chance="60.3191" /> <!-- Cokes -->
-					<item id="1885" min="1" max="1" chance="30.1595" /> <!-- High-Grade Suede -->
-					<item id="9628" min="1" max="1" chance="2.8385" /> <!-- Leonard -->
-					<item id="9630" min="1" max="1" chance="1.9048" /> <!-- Orichalcum -->
-					<item id="9629" min="1" max="1" chance="1.5735" /> <!-- Adamantine -->
-					<item id="10483" min="1" max="1" chance="2.5133" /> <!-- Life Stone - Level 82 -->
-					<item id="10484" min="1" max="1" chance="0.6283" /> <!-- Mid-Grade Life Stone - Level 82 -->
-					<item id="10485" min="1" max="1" chance="0.063" /> <!-- High-Grade Life Stone - Level 82 -->
+				<group chance="5.146299839019775">
+					<item id="1879" min="1" max="1" chance="59.556800842285156" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="29.77829933166504" /> <!-- High-Grade Suede -->
+					<item id="9628" min="1" max="1" chance="2.8025999069213867" /> <!-- Leonard -->
+					<item id="9630" min="1" max="1" chance="1.8806999921798706" /> <!-- Orichalcum -->
+					<item id="9629" min="1" max="1" chance="1.5535999536514282" /> <!-- Adamantine -->
+					<item id="10483" min="1" max="1" chance="2.4814999103546143" /> <!-- Life Stone - Level 82 -->
+					<item id="10484" min="1" max="1" chance="0.6204000115394592" /> <!-- Mid-Grade Life Stone - Level 82 -->
+					<item id="10485" min="1" max="1" chance="0.062199998646974564" /> <!-- High-Grade Life Stone - Level 82 -->
+					<item id="6622" min="1" max="1" chance="1.263800024986267" /> <!-- Giant's Codex -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -1421,7 +1423,7 @@
 			<height normal="13" />
 		</collision>
 	</npc>
-	<npc id="18926" level="85" type="QuestGuard" name="Mercenary Archer" title="Jinia Guild">
+	<npc id="18926" level="85" type="FriendlyNpc" name="Mercenary Archer" title="Jinia Guild">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<skill name="Skill01_ID" id="4032" level="9" /> <!-- NPC Strike -->
@@ -2078,18 +2080,18 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4039" hpRegen="9" mp="1812" mpRegen="3" />
-			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="40" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="70" dark="150" />
 			</attribute>
 			<speed>
-				<walk ground="54" />
-				<run ground="180" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
 		<status showName="false" />
-		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+		<ai type="BALANCED" aggroRange="600" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2191,20 +2193,21 @@
 	</npc>
 	<npc id="18952" level="80" type="Monster" name="Solina's Guardian">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2222,20 +2225,21 @@
 	</npc>
 	<npc id="18953" level="80" type="Monster" name="Solina's Guardian">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2253,20 +2257,21 @@
 	</npc>
 	<npc id="18954" level="80" type="Monster" name="Solina's Guardian">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2284,20 +2289,21 @@
 	</npc>
 	<npc id="18955" level="80" type="Monster" name="Solina's Guardian">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2315,20 +2321,21 @@
 	</npc>
 	<npc id="18956" level="80" type="Monster" name="Guardian of the Tomb">
 		<!-- TODO: Must be confirmed -->
+		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2345,20 +2352,21 @@
 	</npc>
 	<npc id="18957" level="80" type="Monster" name="Guardian of the Tomb">
 		<!-- TODO: Must be confirmed -->
+		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2375,20 +2383,21 @@
 	</npc>
 	<npc id="18958" level="80" type="Monster" name="Guardian of the Tomb">
 		<!-- TODO: Must be confirmed -->
+		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2405,20 +2414,21 @@
 	</npc>
 	<npc id="18959" level="80" type="Monster" name="Guardian of the Tomb">
 		<!-- TODO: Must be confirmed -->
+		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
 			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="150" dark="70" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="30" />
+				<run ground="200" />
 			</speed>
 		</stats>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="500" clanHelpRange="300">
 			<clanList>
 				<clan>SSQ</clan>
 			</clanList>
@@ -2636,64 +2646,171 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="18969" level="80" type="Folk" name="Magma Drake Mother">
-		<!-- TODO: Must be confirmed -->
+	<npc id="18969" level="83" type="Monster" name="Magma Drake Mother">
+		<!-- Event version of 22835, see ai/areas/DragonValley/DragonValleyParades.xml -->
+		<race>DRAGON</race>
 		<sex>MALE</sex>
-		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
-			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
-			<defence physical="500" magical="500" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3835.59060587002" hpRegen="8.5" mp="1777.4" mpRegen="3" />
+			<attack physical="1099.42361669366" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="140" wind="170" earth="170" holy="170" dark="170" default="180" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="57" />
+				<run ground="300" />
 			</speed>
+			<hitTime>480</hitTime>
 		</stats>
+		<status undying="false" noSleepMode="true" canBeSown="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="12" /> <!-- HP Increase (4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="17" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="5" /> <!-- Very Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>4</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="1.4829">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				</group>
+				<group chance="1.4829">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6577" min="1" max="1" chance="0.3926" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+				<item id="6578" min="1" max="1" chance="2.6174" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
-			<radius normal="25" />
-			<height normal="35" />
+			<radius normal="29" />
+			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="18970" level="80" type="Folk" name="Magma Drake Hatchling">
-		<!-- TODO: Must be confirmed -->
+	<npc id="18970" level="83" type="Monster" name="Magma Drake Hatchling">
+		<!-- Event version of 22836, see ai/areas/DragonValley/DragonValleyParades.xml -->
+		<race>DRAGON</race>
 		<sex>MALE</sex>
-		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
-			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
-			<defence physical="500" magical="500" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3835.59060587002" hpRegen="8.5" mp="1777.4" mpRegen="3" />
+			<attack physical="1099.42361669366" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="140" wind="170" earth="170" holy="170" dark="170" default="180" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="57" />
+				<run ground="300" />
 			</speed>
+			<hitTime>480</hitTime>
 		</stats>
+		<status undying="false" noSleepMode="true" canBeSown="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="8" /> <!-- HP Increase (1/4x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="6" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="5" /> <!-- Very Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.25</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.555899977684021">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				</group>
+				<group chance="0.555899977684021">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6577" min="1" max="1" chance="0.1472" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+				<item id="6578" min="1" max="1" chance="0.9815" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
-			<radius normal="25" />
-			<height normal="35" />
+			<radius normal="18" />
+			<height normal="15.5" />
 		</collision>
 	</npc>
-	<npc id="18971" level="80" type="Folk" name="Gem Dragon Hatchling">
-		<!-- TODO: Must be confirmed -->
+	<npc id="18971" level="83" type="Monster" name="Gem Dragon Hatchling">
+		<!-- Event version of 22837, see ai/areas/DragonValley/DragonValleyParades.xml -->
+		<race>DRAGON</race>
 		<sex>MALE</sex>
-		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
-			<vitals hp="2444" mp="2444.0" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
-			<defence physical="500" magical="500" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3835.59060587002" hpRegen="8.5" mp="1777.4" mpRegen="3" />
+			<attack physical="1099.42361669366" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" />
 			<attribute>
-				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+				<attack type="WATER" value="200" />
+				<defence fire="140" water="200" wind="170" earth="170" holy="170" dark="170" default="180" />
 			</attribute>
 			<speed>
-				<walk ground="60" />
-				<run ground="160" />
+				<walk ground="100" />
+				<run ground="300" />
 			</speed>
 		</stats>
+		<status undying="false" noSleepMode="true" canBeSown="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="9" /> <!-- HP Increase (1/2x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="6" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="5" /> <!-- Very Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="5463" level="1" /> <!-- Water Attacks -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>0.5</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.7413">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				</group>
+				<group chance="0.7413">
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6577" min="1" max="1" chance="0.1963" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+				<item id="6578" min="1" max="1" chance="1.3087" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
-			<radius normal="25" />
-			<height normal="35" />
+			<radius normal="16" />
+			<height normal="16.5" />
 		</collision>
 	</npc>
 </list>

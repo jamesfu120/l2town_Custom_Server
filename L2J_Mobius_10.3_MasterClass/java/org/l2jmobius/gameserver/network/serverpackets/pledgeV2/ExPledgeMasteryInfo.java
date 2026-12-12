@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet provides information about the mastery levels of a {@code Clan}.<br>
+ * It is used to synchronize pledge mastery data between the server and the client.
  * @author Mobius
  */
 public class ExPledgeMasteryInfo extends AbstractItemPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPledgeMasteryInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExPledgeMasteryInfo(Player player)
 	{
 		_player = player;

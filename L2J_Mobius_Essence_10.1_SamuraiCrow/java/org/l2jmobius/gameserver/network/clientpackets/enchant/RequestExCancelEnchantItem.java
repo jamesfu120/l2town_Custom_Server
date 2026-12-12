@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.EnchantResult;
 
 /**
+ * This packet is sent by the client to cancel an ongoing enchantment process.<br>
+ * It allows a {@code Player} to stop the enchantment of an item before it completes.
  * @author KenM
  */
 public class RequestExCancelEnchantItem extends ClientPacket

@@ -807,6 +807,7 @@
 	<item id="105151" name="Not available - Samurai Base Armor" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Samurai Armor's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -816,6 +817,7 @@
 	<item id="105152" name="Not Available - Samurai's Armor of Protection" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Samurai Armor's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -825,6 +827,7 @@
 	<item id="105153" name="Not available - Samurai Common Armor" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Samurai Armor's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -834,6 +837,7 @@
 	<item id="105154" name="Not available - Worthy Samurai Transformation" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Worthy Samurai Armor's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -843,6 +847,7 @@
 	<item id="105155" name="Not available - Samurai Common Cloak" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Samurai's Cloak's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -855,6 +860,7 @@
 	<item id="105156" name="Not available - Samurai Heavenly Cloak" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Samurai's Cloak's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -867,6 +873,7 @@
 	<item id="105157" name="Not available - Samurai Cloak of Protection" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Samurai's Cloak's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -879,6 +886,7 @@
 	<item id="105158" name="Not available - Worthy Samurai Cloak" additionalName="Not available" type="Armor">
 		<!-- An item for crafting Worthy Samurai Cloak's resources. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />

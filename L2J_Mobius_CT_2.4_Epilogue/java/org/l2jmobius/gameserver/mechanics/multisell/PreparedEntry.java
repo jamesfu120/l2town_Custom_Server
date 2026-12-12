@@ -23,12 +23,24 @@ import java.util.ArrayList;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * Represents an item entry that has been prepared for a multi-sell transaction.<br>
+ * It holds the necessary data to process multiple items as a single unit.
  * @author DS
  */
 public class PreparedEntry extends Entry
 {
 	private long _taxAmount = 0;
 	
+	/**
+	 * Creates a new {@code PreparedEntry} based on a template and an item.<br>
+	 * This constructor calculates the required ingredients and products for a craft.<br>
+	 * It handles tax calculations and enchantment preservation logic.
+	 * @param template The base {@code Entry} used as a blueprint.
+	 * @param item The specific {@code Item} instance to use for enchantment data.
+	 * @param applyTaxes Set to {@code true} to include taxes in the adena calculation.
+	 * @param maintainEnchantment Set to {@code true} to preserve enchantments from the source item.
+	 * @param taxRate The multiplier used to calculate the tax amount.
+	 */
 	public PreparedEntry(Entry template, Item item, boolean applyTaxes, boolean maintainEnchantment, double taxRate)
 	{
 		_entryId = template.getEntryId() * 100000;
@@ -106,6 +118,11 @@ public class PreparedEntry extends Entry
 		}
 	}
 	
+	/**
+	 * Retrieves the total tax amount for this entry.<br>
+	 * This value is calculated based on the {@code taxRate}.
+	 * @return The tax amount as a {@code long}.
+	 */
 	@Override
 	public long getTaxAmount()
 	{

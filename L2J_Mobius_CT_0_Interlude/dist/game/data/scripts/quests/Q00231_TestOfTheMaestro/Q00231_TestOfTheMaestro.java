@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Maestro (231)
+ */
 public class Q00231_TestOfTheMaestro extends Quest
 {
 	// NPCs
@@ -70,7 +73,6 @@ public class Q00231_TestOfTheMaestro extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_MAESTRO = 2867;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00231_TestOfTheMaestro()
 	{
@@ -95,13 +97,12 @@ public class Q00231_TestOfTheMaestro extends Quest
 		{
 			case "30531-04.htm":
 			{
-				st.startQuest();
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
+				if (!st.isCreated() || (player.getLevel() < 39))
 				{
-					htmltext = "30531-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
+					break;
 				}
+				
+				st.startQuest();
 				break;
 			}
 			case "30533-02.htm":
@@ -111,30 +112,60 @@ public class Q00231_TestOfTheMaestro extends Quest
 			}
 			case "30671-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, PAINT_OF_KAMURU))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, PAINT_OF_KAMURU, 1);
 				break;
 			}
 			case "TELEPORT":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, PAINT_OF_TELEPORT_DEVICE))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, PAINT_OF_TELEPORT_DEVICE, 1);
+				takeItems(player, PAINT_OF_TELEPORT_DEVICE, -1);
 				giveItems(player, BROKEN_TELEPORT_DEVICE, 1);
 				player.teleToLocation(140352, -194133, -3146);
-				startQuestTimer("spawn_bugbears", 5000, null, player, false);
+				startScriptTimer("spawn_bugbears", 5000, player, false);
 				break;
 			}
 			case "30673-04.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, INGREDIENTS_OF_ANTIDOTE))
+				{
+					break;
+				}
+				
 				st.set("fCond", "2");
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				takeItems(player, BLOOD_OF_LEECH, -1);
-				takeItems(player, INGREDIENTS_OF_ANTIDOTE, 1);
+				takeItems(player, INGREDIENTS_OF_ANTIDOTE, -1);
 				takeItems(player, MARSH_SPIDER_WEB, -1);
 				takeItems(player, STINGER_WASP_NEEDLE, -1);
 				giveItems(player, REPORT_OF_KRUMA, 1);
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "spawn_bugbears":
 			{
 				final Attackable bugbear1 = addSpawn(KING_BUGBEAR, 140333, -194153, -3138, 0, false, 200000).asAttackable();
@@ -146,11 +177,9 @@ public class Q00231_TestOfTheMaestro extends Quest
 				final Attackable bugbear3 = addSpawn(KING_BUGBEAR, 140304, -194082, -3157, 0, false, 200000).asAttackable();
 				bugbear3.addDamageHate(player, 0, 999);
 				bugbear3.getAI().setIntentionAttack(player);
-				return null;
+				return;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -191,11 +220,11 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else if (cond == 2)
 						{
 							htmltext = "30531-06.htm";
-							takeItems(player, RECOMMENDATION_OF_ARIN, 1);
-							takeItems(player, RECOMMENDATION_OF_BALANKI, 1);
-							takeItems(player, RECOMMENDATION_OF_FILAUR, 1);
+							takeItems(player, RECOMMENDATION_OF_ARIN, -1);
+							takeItems(player, RECOMMENDATION_OF_BALANKI, -1);
+							takeItems(player, RECOMMENDATION_OF_FILAUR, -1);
 							giveItems(player, MARK_OF_MAESTRO, 1);
-							addExpAndSp(player, 46000, 5900);
+							addExpAndSp(player, 154499, 37500);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -226,7 +255,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						{
 							htmltext = "30533-04.htm";
 							st.set("bCond", "3");
-							takeItems(player, LETTER_OF_SOLDER_DETACHMENT, 1);
+							takeItems(player, LETTER_OF_SOLDER_DETACHMENT, -1);
 							giveItems(player, RECOMMENDATION_OF_BALANKI, 1);
 							
 							if (hasQuestItems(player, RECOMMENDATION_OF_ARIN, RECOMMENDATION_OF_FILAUR))
@@ -263,7 +292,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 								st.set("bCond", "2");
 								playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 								takeItems(player, NECKLACE_OF_KAMURU, 1);
-								takeItems(player, PAINT_OF_KAMURU, 1);
+								takeItems(player, PAINT_OF_KAMURU, -1);
 								giveItems(player, LETTER_OF_SOLDER_DETACHMENT, 1);
 							}
 						}
@@ -327,7 +356,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 								htmltext = "30556-06.htm";
 								st.set("aCond", "2");
 								playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								takeItems(player, BROKEN_TELEPORT_DEVICE, 1);
+								takeItems(player, BROKEN_TELEPORT_DEVICE, -1);
 								giveItems(player, TELEPORT_DEVICE, 5);
 							}
 						}
@@ -355,7 +384,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						{
 							htmltext = "30535-03.htm";
 							st.set("fCond", "3");
-							takeItems(player, REPORT_OF_KRUMA, 1);
+							takeItems(player, REPORT_OF_KRUMA, -1);
 							giveItems(player, RECOMMENDATION_OF_FILAUR, 1);
 							
 							if (hasQuestItems(player, RECOMMENDATION_OF_BALANKI, RECOMMENDATION_OF_ARIN))
@@ -384,7 +413,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 								{
 									htmltext = "30673-01.htm";
 									playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-									takeItems(player, ARCHITECTURE_OF_KRUMA, 1);
+									takeItems(player, ARCHITECTURE_OF_KRUMA, -1);
 									giveItems(player, INGREDIENTS_OF_ANTIDOTE, 1);
 								}
 								else if ((getQuestItemsCount(player, STINGER_WASP_NEEDLE) < 10) || (getQuestItemsCount(player, MARSH_SPIDER_WEB) < 10) || (getQuestItemsCount(player, BLOOD_OF_LEECH) < 10))

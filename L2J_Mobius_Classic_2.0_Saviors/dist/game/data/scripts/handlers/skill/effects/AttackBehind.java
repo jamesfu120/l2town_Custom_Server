@@ -21,14 +21,27 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for applying an attack from behind effect.<br>
+ * This class modifies combat behavior when a target is struck from their rear.<br>
+ * It extends {@code AbstractEffect} to integrate with the game's skill system.
  * @author Nik
  */
 public class AttackBehind extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code AttackBehind} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AttackBehind(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the specific {@code EffectFlag} associated with this class.
+	 * @return The {@code long} value representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

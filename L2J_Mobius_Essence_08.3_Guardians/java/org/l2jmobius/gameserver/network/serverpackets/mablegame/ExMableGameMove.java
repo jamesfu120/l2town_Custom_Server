@@ -25,12 +25,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet handles movement updates for the Mable Game mini-game.<br>
+ * It synchronizes character positions between the server and the client.
+ */
 public class ExMableGameMove extends ServerPacket
 {
 	private final int _moveDelta;
 	private final int _resultCellId;
 	private final int _resultCellType;
 	
+	/**
+	 * Creates a new {@code ExMableGameMove} packet.<br>
+	 * This packet handles movement updates for the game client.
+	 * @param moveDelta The amount of movement change.
+	 * @param resultCellId The unique identifier for the resulting cell.
+	 * @param resultCellType The type of the resulting cell.
+	 */
 	public ExMableGameMove(int moveDelta, int resultCellId, int resultCellType)
 	{
 		_moveDelta = moveDelta;

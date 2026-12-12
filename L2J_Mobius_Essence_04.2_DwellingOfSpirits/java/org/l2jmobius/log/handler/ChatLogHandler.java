@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for chat messages.
+ */
 public class ChatLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for processing chat logs.
+	 * @throws IOException if an error occurs during initialization
+	 */
 	public ChatLogHandler() throws IOException
 	{
 		super();

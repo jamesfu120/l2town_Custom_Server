@@ -28,8 +28,12 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.sieges.OnCastleSiegeStart;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for daily missions related to castle sieges.<br>
+ * It manages mission progress and rewards based on {@code SiegeClan} activities.<br>
+ * This class extends {@code AbstractDailyMissionHandler} to process specific siege events.
  * @author UnAfraid
  */
 public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
@@ -37,19 +41,36 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Initializes the handler with specific mission data.<br>
+	 * It sets the minimum and maximum level requirements from the {@code DailyMissionDataHolder}.
+	 * @param holder The data container for this daily mission.
+	 */
 	public SiegeDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
-		_minLevel = holder.getParams().getInt("minLevel", 0);
-		_maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
+		final StatSet params = holder.getParams();
+		_minLevel = params.getInt("minLevel", 0);
+		_maxLevel = params.getInt("maxLevel", Integer.MAX_VALUE);
 	}
 	
+	/**
+	 * Initializes the handler for siege daily missions.<br>
+	 * This method registers a listener for the {@code ON_CASTLE_SIEGE_START} event.<br>
+	 * It ensures that the system can respond when a castle siege begins.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_CASTLE_SIEGE_START, (OnCastleSiegeStart event) -> onSiegeStart(event), this));
 	}
 	
+	/**
+	 * Checks if the siege daily mission is available for a specific player.<br>
+	 * It verifies that the player has an active entry with the {@code AVAILABLE} status.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -68,12 +89,24 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * This method is triggered when a castle siege begins.<br>
+	 * It identifies all clans participating in the siege.<br>
+	 * It then processes each clan to update daily missions.
+	 * @param event The {@code OnCastleSiegeStart} event containing siege data.
+	 */
 	private void onSiegeStart(OnCastleSiegeStart event)
 	{
 		event.getSiege().getAttackerClans().forEach(this::processSiegeClan);
 		event.getSiege().getDefenderClans().forEach(this::processSiegeClan);
 	}
 	
+	/**
+	 * Processes the {@code SiegeClan} to update daily missions for its members.<br>
+	 * It checks if each online member is within the required level range.<br>
+	 * Valid members will have their mission status set to {@code AVAILABLE}.
+	 * @param siegeClan The {@code SiegeClan} object containing the clan ID.
+	 */
 	private void processSiegeClan(SiegeClan siegeClan)
 	{
 		final Clan clan = ClanTable.getInstance().getClan(siegeClan.getClanId());
@@ -81,7 +114,8 @@ public class SiegeDailyMissionHandler extends AbstractDailyMissionHandler
 		{
 			clan.getOnlineMembers(0).forEach(player ->
 			{
-				if ((player.getLevel() < _minLevel) || (player.getLevel() > _maxLevel))
+				final int playerLevel = player.getLevel();
+				if ((playerLevel < _minLevel) || (playerLevel > _maxLevel))
 				{
 					return;
 				}

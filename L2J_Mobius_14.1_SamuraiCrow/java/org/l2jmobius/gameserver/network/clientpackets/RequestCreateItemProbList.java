@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.CreateItemProbList;
 
 /**
+ * This packet is sent by the client to request a list of item probabilities.<br>
+ * It allows the server to process requests for generating items based on specific probability tables.
  * @author Mobius
  */
 public class RequestCreateItemProbList extends ClientPacket

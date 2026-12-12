@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical damage MP effect.
+ * Handles the application of magical damage based on the target's {@code mp} stat.<br>
+ * This effect is used to calculate and apply damage for specific skills.
  * @author Adry_85
  */
 public class MagicalDamageMp extends AbstractEffect
@@ -38,6 +39,12 @@ public class MagicalDamageMp extends AbstractEffect
 	private final boolean _critical;
 	private final double _criticalLimit;
 	
+	/**
+	 * Creates a new instance of {@code MagicalDamageMp}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts power, critical status, and critical limits.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public MagicalDamageMp(StatSet params)
 	{
 		_power = params.getDouble("power");
@@ -50,6 +57,15 @@ public class MagicalDamageMp extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the magical damage effect can be successfully applied.<br>
+	 * It checks for MP blocks and specific duelist fury conditions.<br>
+	 * It also validates if the magic hit is successful based on formulas.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @return {@code true} if the effect succeeds, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
@@ -58,19 +74,21 @@ public class MagicalDamageMp extends AbstractEffect
 			return false;
 		}
 		
-		if (effector.isPlayer() && effected.isPlayer() && effected.isAffected(EffectFlag.DUELIST_FURY) && !effector.isAffected(EffectFlag.DUELIST_FURY))
+		final boolean effectorIsPlayer = effector.isPlayer();
+		final boolean effectedIsPlayer = effected.isPlayer();
+		if (effectorIsPlayer && effectedIsPlayer && effected.isAffected(EffectFlag.DUELIST_FURY) && !effector.isAffected(EffectFlag.DUELIST_FURY))
 		{
 			return false;
 		}
 		
 		if (!Formulas.calcMagicAffected(effector, effected, skill))
 		{
-			if (effector.isPlayer())
+			if (effectorIsPlayer)
 			{
 				effector.sendPacket(SystemMessageId.YOUR_ATTACK_HAS_FAILED);
 			}
 			
-			if (effected.isPlayer())
+			if (effectedIsPlayer)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_RESISTED_C2_S_DRAIN);
 				sm.addString(effected.getName());
@@ -84,18 +102,37 @@ public class MagicalDamageMp extends AbstractEffect
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if this effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the magical damage effect to a target immediately.<br>
+	 * This method calculates and reduces the mana of the {@code effected} creature.<br>
+	 * It also sends system messages to both players if applicable.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -28,12 +28,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends the history of unique items obtained from a gacha system to the client.<br>
+ * It allows players to view their previous successful pulls in the user interface.
+ */
 public class UniqueGachaHistory extends ServerPacket
 {
 	private static final int SHORT_PACKET_SIZE = 2 + 1 + 4 + 8;
 	
 	private final List<GachaItemTimeStampHolder> _items;
 	
+	/**
+	 * Creates a new {@code UniqueGachaHistory} packet.<br>
+	 * This constructor initializes the history with a list of items.
+	 * @param items The list of {@code GachaItemTimeStampHolder} objects to include in the history.
+	 */
 	public UniqueGachaHistory(List<GachaItemTimeStampHolder> items)
 	{
 		_items = items;

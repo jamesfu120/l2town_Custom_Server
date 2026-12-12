@@ -23,10 +23,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ShowCalculator;
 
 /**
+ * Handles the logic for the calculator item.<br>
+ * It processes interactions between players and the {@code Item} instance.<br>
+ * This class manages sending the {@code ShowCalculator} packet to the client.
  * @author Zoey76
  */
 public class Calculator implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a player before opening the calculator.<br>
+	 * If successful, it sends a {@code ShowCalculator} packet to the player.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse Whether the use action is forced by the system.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

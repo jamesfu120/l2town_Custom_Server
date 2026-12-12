@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.creature;
 
 /**
+ * Defines the different types of animations or states for opening a door.<br>
+ * This enum is used by {@code Creature} objects to determine how they interact with doors.
  * @author St3eT
  */
 public enum DoorOpenType

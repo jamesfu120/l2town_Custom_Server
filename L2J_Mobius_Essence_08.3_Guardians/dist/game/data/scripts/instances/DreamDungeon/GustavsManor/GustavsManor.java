@@ -22,7 +22,6 @@ package instances.DreamDungeon.GustavsManor;
 
 import java.util.List;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,10 +30,13 @@ import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStat
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import instances.DreamDungeon.CatGuildsLair.CatGuildsLair;
 
 /**
+ * This class handles the logic and scripts for the {@code GustavsManor} instance.<br>
+ * It manages world events, NPC behaviors, and player interactions within this specific dungeon.
  * @author Index
  */
 public class GustavsManor extends InstanceScript
@@ -74,6 +76,12 @@ public class GustavsManor extends InstanceScript
 		21170004,
 	};
 	
+	/**
+	 * This is a private constructor for the {@code GustavsManor} class.<br>
+	 * It initializes the instance with the correct {@code INSTANCE_ID}.<br>
+	 * It registers specific monster IDs to be tracked by the script.<br>
+	 * It sets up the status change listener for this instance.
+	 */
 	private GustavsManor()
 	{
 		super(INSTANCE_ID);
@@ -82,6 +90,28 @@ public class GustavsManor extends InstanceScript
 		setInstanceStatusChangeId(this::onInstanceStatusChange, INSTANCE_ID);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("CLEAR_MONSTERS_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			for (Npc monster : instance.getNpcs(MONSTERS))
+			{
+				monster.getSpawn().stopRespawn();
+				monster.doDie(null);
+			}
+			
+			instance.spawnGroup("GustavNPC_3").forEach(n -> n.getSpawn().stopRespawn());
+		}
+	}
+	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method updates the world state based on the current progress.<br>
+	 * It manages spawning, despawning, and door states for different stages.
+	 * @param event The {@code OnInstanceStatusChange} object containing the new status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -113,16 +143,9 @@ public class GustavsManor extends InstanceScript
 			{
 				instance.getParameters().remove(DREAM_WATCHER_COUNTER);
 				instance.broadcastPacket(new ExShowScreenMessage(NpcStringId.HERE_IS_MY_HORSIE_LET_S_TAKE_A_BREAK, ExShowScreenMessage.TOP_CENTER, 10000, true));
-				ThreadPool.schedule(() ->
-				{
-					for (Npc npc : instance.getNpcs(MONSTERS))
-					{
-						npc.getSpawn().stopRespawn();
-						npc.doDie(null);
-					}
-					
-					instance.spawnGroup("GustavNPC_3").forEach(n -> n.getSpawn().stopRespawn());
-				}, 10000);
+				final StatSet params = new StatSet();
+				params.set("instance", instance);
+				startScriptTimer("CLEAR_MONSTERS_" + instance.getId(), params, 10000, null, instance.getFirstPlayer());
 				break;
 			}
 			case BOSS_FIGHT:
@@ -141,6 +164,12 @@ public class GustavsManor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns the boss for the current instance.<br>
+	 * It selects a random boss type based on a boolean check.<br>
+	 * A screen message is shown to all players before spawning.
+	 * @param instance The {@code Instance} where the boss will be spawned.
+	 */
 	private void spawnBoss(Instance instance)
 	{
 		final boolean random = Rnd.nextBoolean();
@@ -154,6 +183,12 @@ public class GustavsManor extends InstanceScript
 		instance.spawnGroup(bossTemplate).forEach(n -> n.getSpawn().stopRespawn());
 	}
 	
+	/**
+	 * Sets the titles for monsters within the instance.<br>
+	 * This method handles title assignment based on whether random monsters are enabled.
+	 * @param instance The {@code Instance} object where titles will be set.
+	 * @param randomMonsters A boolean flag to determine if random selection is used.
+	 */
 	private void setRandomTitles(Instance instance, boolean randomMonsters)
 	{
 		if (randomMonsters)
@@ -179,6 +214,14 @@ public class GustavsManor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the instance status based on which monster died.<br>
+	 * It handles specific logic for dream watchers and boss encounters.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the killed entity was a summoned unit.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -216,7 +259,8 @@ public class GustavsManor extends InstanceScript
 					break;
 				}
 				
-				if ((npc.getTitleString() == null) || !npc.getTitleString().equals(DREAM_WATCHER))
+				final NpcStringId titleString = npc.getTitleString();
+				if ((titleString == null) || !titleString.equals(DREAM_WATCHER))
 				{
 					return;
 				}
@@ -249,7 +293,8 @@ public class GustavsManor extends InstanceScript
 			}
 			case BOSS_FIGHT:
 			{
-				if ((npc.getTemplate().getId() == GUSTAV) || (npc.getTemplate().getId() == GUSTAV_STEWARD))
+				final int templateId = npc.getTemplate().getId();
+				if ((templateId == GUSTAV) || (templateId == GUSTAV_STEWARD))
 				{
 					if (!CatGuildsLair.calculateChanceForCatLair(instance))
 					{
@@ -261,6 +306,11 @@ public class GustavsManor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code GustavsManor} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GustavsManor();

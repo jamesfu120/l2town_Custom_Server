@@ -26,6 +26,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -123,6 +124,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -273,6 +275,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -359,6 +362,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -516,6 +520,11 @@
 			<value level="1">0</value>
 			<value level="2">200</value>
 		</effectPoint>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>50</mpConsume>
 	</skill>
 	<skill id="87114" toLevel="2" name="Not used - Song of Wind">
@@ -534,6 +543,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -566,6 +580,11 @@
 			<value level="2">200</value>
 		</effectPoint>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -618,6 +637,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -647,6 +671,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -676,6 +705,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1314,6 +1348,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1401,6 +1436,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1475,6 +1511,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1493,6 +1534,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1511,6 +1557,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1540,6 +1591,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1569,6 +1625,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1602,6 +1663,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1638,6 +1704,11 @@
 			<value level="2">200</value>
 		</effectPoint>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<effects>
@@ -1689,6 +1760,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1721,6 +1797,11 @@
 			<value level="2">200</value>
 		</effectPoint>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1761,6 +1842,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1790,6 +1876,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1826,6 +1917,11 @@
 		</effectPoint>
 		<hitTime>2500</hitTime>
 		<isMagic>3</isMagic>
+		<itemConsumeCount>
+			<value level="1">10</value>
+			<value level="2">0</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>50</mpConsume>
 		<reuseDelay>10000</reuseDelay>
@@ -1997,6 +2093,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2452,6 +2549,8 @@
 		<hpConsume>0</hpConsume>
 		<isDebuff>true</isDebuff>
 		<isMagic>0</isMagic>
+		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>0</mpConsume>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>

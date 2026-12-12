@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookInfo;
 
 /**
- * Admin Tales of Hero Menu
+ * Handles the admin command for opening the Tales of Hero menu.<br>
+ * This class allows administrators to access specific hero-related information and menus.
  * @author CostyKiller
  */
 public class AdminTales implements IAdminCommandHandler
@@ -43,6 +44,13 @@ public class AdminTales implements IAdminCommandHandler
 		"admin_tales_set"
 	};
 	
+	/**
+	 * Processes admin commands for managing Tales of Hero progress.<br>
+	 * This method handles viewing, setting, and modifying levels for a target player.
+	 * @param command The command string entered by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -177,10 +185,12 @@ public class AdminTales implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Generate HTML section for a tale type
-	 * @param target
-	 * @param category
-	 * @return
+	 * Generates an HTML string for a specific Tales of Hero category.<br>
+	 * This method builds a table containing the current level and control buttons.<br>
+	 * It determines the max level based on whether the category is 1 or not.
+	 * @param target The {@code Player} whose progress will be displayed.
+	 * @param category The integer ID of the hero book category to display.
+	 * @return A string containing the formatted HTML for the section.
 	 */
 	private String generateTaleSection(Player target, int category)
 	{
@@ -232,9 +242,11 @@ public class AdminTales implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Show tales menu to admin
-	 * @param activeChar
-	 * @param target
+	 * Displays the Tales of Hero menu to an administrator.<br>
+	 * This method fetches the HTML template and replaces placeholders with target data.<br>
+	 * It then sends the final message to the {@code activeChar}.
+	 * @param activeChar The player who is executing the command.
+	 * @param target The player whose tales will be displayed.
 	 */
 	private void showTalesMenu(Player activeChar, Player target)
 	{
@@ -247,6 +259,11 @@ public class AdminTales implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, content));
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

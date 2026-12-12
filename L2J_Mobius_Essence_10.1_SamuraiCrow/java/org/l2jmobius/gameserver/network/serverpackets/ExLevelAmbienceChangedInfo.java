@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client that the ambient environment of a level has changed.<br>
+ * It is used to synchronize visual or atmospheric updates between the server and the player.
  * @author Lonely
  */
 public class ExLevelAmbienceChangedInfo extends ServerPacket
@@ -35,12 +37,24 @@ public class ExLevelAmbienceChangedInfo extends ServerPacket
 	private final int _packetType;
 	private final Collection<Integer> _changedLevelAmbienceList;
 	
+	/**
+	 * This constructor creates a new {@code ExLevelAmbienceChangedInfo} object.<br>
+	 * It initializes the packet with a single changed ambience ID.
+	 * @param packetType The type of the network packet.
+	 * @param changedLevelAmbienceId The unique identifier for the changed level ambience.
+	 */
 	public ExLevelAmbienceChangedInfo(int packetType, int changedLevelAmbienceId)
 	{
 		_packetType = packetType;
 		_changedLevelAmbienceList = Collections.singleton(changedLevelAmbienceId);
 	}
 	
+	/**
+	 * Creates a new {@code ExLevelAmbienceChangedInfo} object.<br>
+	 * This constructor initializes the packet with specific ambience data.
+	 * @param packetType The unique identifier for this packet type.
+	 * @param changedLevelAmbienceList A collection of IDs representing the changed level ambiances.
+	 */
 	public ExLevelAmbienceChangedInfo(int packetType, Collection<Integer> changedLevelAmbienceList)
 	{
 		_packetType = packetType;

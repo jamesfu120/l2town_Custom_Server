@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.Ex2ndPasswordVerify;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
+ * Handles the authentication process for secondary passwords.<br>
+ * It verifies user credentials against the database and manages the associated network packets.
  * @author mrTJO
  */
 public class SecondaryPasswordAuth
@@ -53,13 +55,16 @@ public class SecondaryPasswordAuth
 	private static final String VAR_WTE = "secauth_wte";
 	
 	private static final String SELECT_PASSWORD = "SELECT var, value FROM account_gsdata WHERE account_name=? AND var LIKE 'secauth_%'";
-	private static final String INSERT_PASSWORD = "INSERT INTO account_gsdata VALUES (?, ?, ?)";
+	private static final String INSERT_PASSWORD = "INSERT INTO account_gsdata VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE value=?";
 	private static final String UPDATE_PASSWORD = "UPDATE account_gsdata SET value=? WHERE account_name=? AND var=?";
 	
 	private static final String INSERT_ATTEMPT = "INSERT INTO account_gsdata VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE value=?";
 	
 	/**
-	 * @param activeClient
+	 * Initializes a new instance of the {@code SecondaryPasswordAuth} class.<br>
+	 * It sets up the initial state for the authentication process.<br>
+	 * This constructor also triggers the loading of the password from the database.
+	 * @param activeClient The {@code GameClient} currently performing the authentication.
 	 */
 	public SecondaryPasswordAuth(GameClient activeClient)
 	{
@@ -70,6 +75,11 @@ public class SecondaryPasswordAuth
 		loadPassword();
 	}
 	
+	/**
+	 * Loads the secondary password and wrong attempt count from the database.<br>
+	 * It retrieves data for the current account using {@code _activeClient}.<br>
+	 * If an error occurs, it logs a severe message.
+	 */
 	private void loadPassword()
 	{
 		String var = null;
@@ -101,6 +111,13 @@ public class SecondaryPasswordAuth
 		}
 	}
 	
+	/**
+	 * Saves the provided secondary password to the database.<br>
+	 * This method validates the input and checks if a password already exists.<br>
+	 * It disconnects the client if a conflict is detected.
+	 * @param value The plain text password to be saved.
+	 * @return {@code true} if the password was successfully saved, {@code false} otherwise.
+	 */
 	public boolean savePassword(String value)
 	{
 		if (passwordExist())
@@ -123,6 +140,7 @@ public class SecondaryPasswordAuth
 			statement.setString(1, _activeClient.getAccountName());
 			statement.setString(2, VAR_PWD);
 			statement.setString(3, password);
+			statement.setString(4, password);
 			statement.execute();
 		}
 		catch (Exception e)
@@ -135,6 +153,14 @@ public class SecondaryPasswordAuth
 		return true;
 	}
 	
+	/**
+	 * Records the number of failed login attempts in the database.<br>
+	 * This method updates the {@code secauth_wte} variable for the current account.<br>
+	 * It returns {@code true} if the operation succeeds.<br>
+	 * It returns {@code false} if a database error occurs.
+	 * @param attempts The number of failed attempts to save.
+	 * @return {@code true} if successful, {@code false} otherwise.
+	 */
 	public boolean insertWrongAttempt(int attempts)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -155,6 +181,14 @@ public class SecondaryPasswordAuth
 		return true;
 	}
 	
+	/**
+	 * Updates the secondary password for the current account.<br>
+	 * This method verifies the old password and validates the new one before saving it to the database.<br>
+	 * It returns {@code false} if any validation fails or an error occurs.
+	 * @param oldPassword The current secondary password used for verification.
+	 * @param newPassword The new secondary password to be set.
+	 * @return {@code true} if the password was successfully changed, otherwise {@code false}.
+	 */
 	public boolean changePassword(String oldPassword, String newPassword)
 	{
 		if (!passwordExist())
@@ -195,24 +229,35 @@ public class SecondaryPasswordAuth
 		return true;
 	}
 	
+	/**
+	 * Verifies the provided password against the stored value.<br>
+	 * It handles failed attempts and potential account bans.
+	 * @param value The plain text password to check.
+	 * @param skipAuth If {@code true}, it skips updating the authentication status.
+	 * @return {@code true} if the password is correct, {@code false} otherwise.
+	 */
 	public boolean checkPassword(String value, boolean skipAuth)
 	{
 		final String password = cryptPassword(value);
 		if (!password.equals(_password))
 		{
 			_wrongAttempts++;
-			if (_wrongAttempts < SecondaryAuthData.getInstance().getMaxAttempts())
+			final int maxAttempts = SecondaryAuthData.getInstance().getMaxAttempts();
+			if (_wrongAttempts < maxAttempts)
 			{
 				_activeClient.sendPacket(new Ex2ndPasswordVerify(Ex2ndPasswordVerify.PASSWORD_WRONG, _wrongAttempts));
 				insertWrongAttempt(_wrongAttempts);
 			}
 			else
 			{
-				LoginServerThread.getInstance().sendTempBan(_activeClient.getAccountName(), _activeClient.getIp(), SecondaryAuthData.getInstance().getBanTime());
-				LoginServerThread.getInstance().sendMail(_activeClient.getAccountName(), "SATempBan", _activeClient.getIp(), Integer.toString(SecondaryAuthData.getInstance().getMaxAttempts()), Long.toString(SecondaryAuthData.getInstance().getBanTime()), SecondaryAuthData.getInstance().getRecoveryLink());
-				LOGGER.warning(_activeClient.getAccountName() + " - (" + _activeClient.getIp() + ") has inputted the wrong password " + _wrongAttempts + " times in row.");
+				final String accountName = _activeClient.getAccountName();
+				final String ip = _activeClient.getIp();
+				final int banTime = SecondaryAuthData.getInstance().getBanTime();
+				LoginServerThread.getInstance().sendTempBan(accountName, ip, banTime);
+				LoginServerThread.getInstance().sendMail(accountName, "SATempBan", ip, Integer.toString(maxAttempts), Long.toString(banTime), SecondaryAuthData.getInstance().getRecoveryLink());
+				LOGGER.warning(accountName + " - (" + ip + ") has inputted the wrong password " + _wrongAttempts + " times in row.");
 				insertWrongAttempt(0);
-				_activeClient.close(new Ex2ndPasswordVerify(Ex2ndPasswordVerify.PASSWORD_BAN, SecondaryAuthData.getInstance().getMaxAttempts()));
+				_activeClient.close(new Ex2ndPasswordVerify(Ex2ndPasswordVerify.PASSWORD_BAN, maxAttempts));
 			}
 			
 			return false;
@@ -228,11 +273,21 @@ public class SecondaryPasswordAuth
 		return true;
 	}
 	
+	/**
+	 * Checks if a secondary password has been set for the account.<br>
+	 * It verifies if the {@code _password} field is not {@code null}.
+	 * @return {@code true} if a password exists, {@code false} otherwise.
+	 */
 	public boolean passwordExist()
 	{
 		return _password != null;
 	}
 	
+	/**
+	 * Opens the secondary password dialog for the player.<br>
+	 * It checks if a password exists to determine which prompt to send.<br>
+	 * The method sends an {@code Ex2ndPasswordCheck} packet to the {@code _activeClient}.
+	 */
 	public void openDialog()
 	{
 		if (passwordExist())
@@ -245,11 +300,24 @@ public class SecondaryPasswordAuth
 		}
 	}
 	
+	/**
+	 * Checks if the secondary authentication was successful.<br>
+	 * Returns {@code true} if the user is authenticated.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the authentication status.
+	 */
 	public boolean isAuthed()
 	{
 		return _authed;
 	}
 	
+	/**
+	 * Encrypts a plain text password using the {@code SHA} algorithm.<br>
+	 * The result is returned as a {@code Base64} encoded string.<br>
+	 * Returns {@code null} if the hashing algorithm is not found.
+	 * @param password The plain text password to encrypt.
+	 * @return The encrypted password string or {@code null}.
+	 */
 	private String cryptPassword(String password)
 	{
 		try
@@ -267,6 +335,14 @@ public class SecondaryPasswordAuth
 		return null;
 	}
 	
+	/**
+	 * Checks if the provided password meets the security requirements.<br>
+	 * The password must contain only numbers.<br>
+	 * The length must be between 6 and 8 characters inclusive.<br>
+	 * It also checks if the password is in the forbidden list.
+	 * @param password The password string to validate.
+	 * @return {@code true} if the password is valid, otherwise {@code false}.
+	 */
 	private boolean validatePassword(String password)
 	{
 		if (!StringUtil.isNumeric(password))
@@ -274,7 +350,8 @@ public class SecondaryPasswordAuth
 			return false;
 		}
 		
-		if ((password.length() < 6) || (password.length() > 8))
+		final int length = password.length();
+		if ((length < 6) || (length > 8))
 		{
 			return false;
 		}

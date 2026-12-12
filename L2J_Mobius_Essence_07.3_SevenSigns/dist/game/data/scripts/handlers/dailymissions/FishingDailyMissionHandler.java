@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener
 import org.l2jmobius.gameserver.mechanics.fishing.FishingEndReason;
 
 /**
+ * Handles the logic for daily missions related to fishing activities.<br>
+ * It listens for {@code OnPlayerFishing} events to track and update player progress.
  * @author UnAfraid
  */
 public class FishingDailyMissionHandler extends AbstractDailyMissionHandler
@@ -36,6 +38,11 @@ public class FishingDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Initializes the handler with data from a {@code DailyMissionDataHolder}.<br>
+	 * It sets the required amount and level limits for the fishing mission.
+	 * @param holder The holder containing the specific mission configuration.
+	 */
 	public FishingDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -44,12 +51,23 @@ public class FishingDailyMissionHandler extends AbstractDailyMissionHandler
 		_maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
 	}
 	
+	/**
+	 * Initializes the handler by registering necessary event listeners.<br>
+	 * This method sets up the {@code ON_PLAYER_FISHING} event to track player actions.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_FISHING, (OnPlayerFishing event) -> onPlayerFishing(event), this));
 	}
 	
+	/**
+	 * Checks if the fishing daily mission is ready for the player.<br>
+	 * It verifies the current status of the mission in the {@code DailyMissionPlayerEntry}.<br>
+	 * The method returns {@code true} if the mission is currently active.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -77,6 +95,12 @@ public class FishingDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player finishes fishing.<br>
+	 * It checks if the player meets the required level range.<br>
+	 * If the fish is caught successfully, it updates the mission progress.
+	 * @param event The {@code OnPlayerFishing} event containing the player and fishing details.
+	 */
 	private void onPlayerFishing(OnPlayerFishing event)
 	{
 		final Player player = event.getPlayer();

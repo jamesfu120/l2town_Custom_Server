@@ -1332,6 +1332,11 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
 		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>5627</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="6265" toLevel="1" name="Smokescreen">
 		<icon>icon.skill0000</icon>

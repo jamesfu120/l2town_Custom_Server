@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client that a homunculus is ready.<br>
+ * It is used to synchronize the state of the homunculus with the game client.
  * @author Mobius
  */
 public class ExHomunculusReady extends ServerPacket
 {
 	private final boolean _enabled;
 	
+	/**
+	 * This constructor initializes the {@code ExHomunculusReady} packet.<br>
+	 * It sets whether the homunculus feature is active.
+	 * @param enabled The status of the homunculus feature. Use {@code true} to enable or {@code false} to disable.
+	 */
 	public ExHomunculusReady(boolean enabled)
 	{
 		_enabled = enabled;

@@ -23,8 +23,8 @@ package quests.Q00754_AssistingTheRebelForces;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
 
 /**
@@ -70,7 +70,7 @@ public class Q00754_AssistingTheRebelForces extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equals("quest_accpted.htm"))
+		if (event.equals("quest_accpted.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			qs.set(Integer.toString(KUNDA_GUARDIAN), 0);
@@ -108,7 +108,7 @@ public class Q00754_AssistingTheRebelForces extends Quest
 					addExpAndSp(player, 570676680, 261024840);
 					giveItems(player, REBEL_SUPPLY_BOX, 1);
 					giveItems(player, MARK_OF_RESISTANCE, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = "sofa_sizraku_q0754_08.html";
 				}
 				else if (qs.isCompleted())
@@ -124,7 +124,7 @@ public class Q00754_AssistingTheRebelForces extends Quest
 					qs.getPlayer().addExpAndSp(570676680, 261024840);
 					giveItems(player, REBEL_SUPPLY_BOX, 1);
 					giveItems(player, MARK_OF_RESISTANCE, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = "sofa_sizraku_q0754_08.html";
 				}
 				break;

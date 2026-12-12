@@ -23,27 +23,47 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Recovery effect implementation.
+ * This class handles the recovery effect logic.<br>
+ * It manages how health or other resources are restored to a {@code Creature}.
  * @author Kerberos
  */
 public class Recovery extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code Recovery} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the recovery values.
+	 */
 	public Recovery(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect to a target creature.<br>
+	 * This method handles specific logic for players who are affected by the skill.<br>
+	 * It reduces the {@code Shilens Breath} debuff if applicable.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayer())
 		{
-			effected.asPlayer().decreaseShilensBreathDebuff();
+			effected.asPlayer().getDeathPenalty().decrease();
 		}
 	}
 }

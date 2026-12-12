@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the specific AI behavior and logic for the {@code Rosammy} NPC.<br>
+ * This script manages interactions within the SoulTracker area of the Dungeon of Abyss.
  * @author QuangNguyen
  */
 public class Rosammy extends Script
@@ -50,6 +52,10 @@ public class Rosammy extends Script
 		LOCATIONS.put("4", new Location(146945, 26764, -2200)); // Return to Aden
 	}
 	
+	/**
+	 * Private constructor for the {@code Rosammy} class.<br>
+	 * This constructor initializes the script with required NPC and talk IDs.
+	 */
 	private Rosammy()
 	{
 		addStartNpc(SOUL_TRACKER_ROSAMMY);
@@ -57,12 +63,27 @@ public class Rosammy extends Script
 		addFirstTalkId(SOUL_TRACKER_ROSAMMY);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles specific events for the Rosammy NPC.<br>
+	 * This method manages teleportation and quest checks based on the provided event ID.
+	 * @param event The unique identifier for the action to perform.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display or a success message.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -106,9 +127,14 @@ public class Rosammy extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rosammy} script.<br>
+	 * It initializes a new instance of the {@code Rosammy} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Rosammy();

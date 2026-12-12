@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Rise and Fall of the Elroki Tribe (643)
+ */
 public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 {
 	// NPCs
@@ -42,7 +45,7 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 		registerQuestItems(BONES);
 		addStartNpc(SINGSING);
 		addTalkId(SINGSING, KARAKAWEI);
-		addKillId(22208, 22209, 22210, 22211, 22212, 22213, 22221, 22222, 22226, 22227);
+		addKillId(22208, 22209, 22210, 22211, 22212, 22213, 22221, 22222);
 	}
 	
 	@Override
@@ -59,6 +62,11 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 		{
 			case "32106-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 75))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -71,6 +79,11 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 			}
 			case "32106-09.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -80,7 +93,9 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 				if (count >= 300)
 				{
 					takeItems(player, BONES, 300);
-					rewardItems(player, getRandom(8712, 8722), 5);
+					// The first piece is twice as likely as each of the others.
+					final int chance = getRandom(120);
+					rewardItems(player, (chance < 20) ? 8712 : (8712 + ((chance - 10) / 10)), 5);
 				}
 				else
 				{
@@ -137,10 +152,10 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 			return;
 		}
 		
-		if (getRandom(100) < 75)
+		if (getRandom(100) < 52)
 		{
 			final Player partyMember = st.getPlayer();
-			giveItems(partyMember, BONES, 1);
+			giveItems(partyMember, BONES, 2);
 			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}

@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27601" name="Scroll of Blessing: R99-grade Armor" type="EtcItem">
 		<!-- There is a high chance that Head Blacksmith whom you can find in any town will exchange standard Eternal equipment for Blessed equipment. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27602" name="Abundance Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Talisman of Abundance, Energy of Seven Signs, Antharas' Earring, Talisman of Lilith, Talisman of Anakim, Baium's Soul Ring, Valakas' Necklace, Bottle of Antharas' Soul, Bottle of Valakas' Soul, Baium's Ring, Octavis' Ring, Bottle of Queen Ant's Soul, Istina's Earring, Queen Ant's Ring, Istina's Necklace, Bottle of Orfen's Soul, Octavis' Earring, Istina's Earring, Octavis' Necklace, Immortal Scroll Chapter 1, Superior Giant's Codex - Mastery Chapter 1, Superior Giant's Codex Chapter 1, Lv. 5 Legendary Dye Pack, Elcyum (2 pcs.), Superior Giant's Codex - Discipline Chapter 1, Giant's Energy (10 pcs.), Orfen's Earring, Elcyum Crystal (8 pcs.), Heavy Air Stone, R-grade Gemstone (40 pcs.), Fortune Pocket Lv. 5 (5 pcs.). -->
@@ -27,6 +29,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27617" level="1" /> <!-- Abundance Box -->
 		</skills>
@@ -43,6 +46,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27618" level="1" /> <!-- Daily Mission Reward Chest -->
 		</skills>
@@ -54,6 +58,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46569" min="2" max="2" chance="100" /> <!-- Soul Crystal Coupon Lv. 5 -->
 			<item id="19440" min="5601" max="5601" chance="100" /> <!-- Jewel -->
@@ -66,6 +71,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9675" level="1" /> <!-- Double Crystal Enhancement Reward: Helios Box -->
 		</skills>
@@ -77,6 +83,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9676" level="1" /> <!-- Double Crystal Enhancement Reward: Helios Box -->
 		</skills>
@@ -88,6 +95,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9677" level="1" /> <!-- Double Crystal Enhancement Reward: Helios Box -->
 		</skills>
@@ -100,6 +108,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27619" level="1" /> <!-- Card Pouch -->
 		</skills>
@@ -242,6 +251,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="26293" min="1" max="1" chance="100" /> <!-- Agathion Summon Bracelet - Matryoshka - 7-day -->
 		</capsuled_items>
@@ -255,6 +265,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="26295" min="1" max="1" chance="100" /> <!-- Agathion Summon Bracelet - Matryoshka - 30-day -->
 		</capsuled_items>
@@ -268,6 +279,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="26292" min="1" max="1" chance="100" /> <!-- Agathion Summon Bracelet - Minion Eye - 7-day -->
 		</capsuled_items>
@@ -281,6 +293,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="26294" min="1" max="1" chance="100" /> <!-- Agathion Summon Bracelet - Minion Eye - 30-day -->
 		</capsuled_items>
@@ -307,6 +320,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="1000" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -329,6 +343,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="1440" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -365,6 +380,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -401,6 +417,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="40320" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -454,6 +471,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27642" name="Heine Exclusive Bait (90-94)" type="EtcItem">
 		<!-- A fishing bait. Can be used to obtain Heine's Treasure Chest. Required level: 90-94. -->
@@ -465,6 +483,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27643" name="Heine Exclusive Bait (95-98)" type="EtcItem">
 		<!-- A fishing bait. Can be used to obtain Heine's Treasure Chest. Required level: 95-98. -->
@@ -476,6 +495,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27644" name="Heine Exclusive Bait (99+)" type="EtcItem">
 		<!-- A fishing bait. Can be used to obtain Heine's Treasure Chest. Required level: 99+. -->
@@ -487,6 +507,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27645" name="Heine Exclusive Bait Coupon" type="EtcItem">
 		<!-- Can be exchanged for Heine Exclusive Bait of your choice through the Fishing Guildsmen in any town. -->
@@ -494,6 +515,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27646" name="Exclusive Reward Chest" type="EtcItem">
 		<!-- Double-click to obtain 1 random item. -->
@@ -604,6 +626,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27651" name="Heine Exclusive Bait (90-94)" type="EtcItem">
 		<!-- A fishing bait. Can be used to obtain Heine's Treasure Chest. Required level: 90-94. -->
@@ -615,6 +638,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27652" name="Heine Exclusive Bait (95-98)" type="EtcItem">
 		<!-- A fishing bait. Can be used to obtain Heine's Treasure Chest. Required level: 95-98. -->
@@ -626,6 +650,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27653" name="Heine Exclusive Bait (99+)" type="EtcItem">
 		<!-- A fishing bait. Can be used to obtain Heine's Treasure Chest. Required level: 99+. -->
@@ -637,6 +662,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27654" name="Heine Exclusive Bait Coupon" type="EtcItem">
 		<!-- Can be exchanged for Heine Exclusive Bait of your choice through the Fishing Guildsmen in any town. -->
@@ -644,6 +670,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27655" name="Exclusive Reward Chest" type="EtcItem">
 		<!-- Double-click to obtain 1 random item. -->
@@ -804,6 +831,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="27593" min="5" max="50" chance="95" /> <!-- Daily Coin -->
 			<item id="27585" min="1" max="1" chance="5" /> <!-- Franco's Special Supplies - Common -->
@@ -821,6 +849,7 @@
 		<set name="weight" val="150" />
 		<set name="time" val="10080" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>
@@ -840,6 +869,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>
@@ -855,6 +885,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="27667" name="Freya's Luxury Shopping Bag" type="EtcItem">
 		<!-- Double-click to obtain a Freya's Frozen Scroll, Freya's Art of Seduction, and Freya's Gift Box. -->
@@ -940,6 +971,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MinimumVitalityPoints="35000" />
 		</conditions>

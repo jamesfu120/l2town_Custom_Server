@@ -78,6 +78,11 @@ public class Q10787_ASpyMission extends Quest
 			}
 			case "33867-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -100,7 +105,7 @@ public class Q10787_ASpyMission extends Quest
 						}
 					});
 					// @formatter:on
-					getTimers().addTimer("DESPAWN", 1000, npc, null);
+					startScriptTimer("DESPAWN", 1000, npc);
 				}
 				break;
 			}

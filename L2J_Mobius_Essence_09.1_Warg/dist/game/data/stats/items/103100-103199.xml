@@ -892,6 +892,7 @@
 		<set name="material" val="STEEL" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="103178" name="Package: Scroll: Boost Attack/ Defense and XP Scroll (5 pcs.) (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -945,6 +946,7 @@
 		<set name="material" val="STEEL" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="103183" name="Not Available - Heavenly Cloak (Warg)" additionalName="Not available" type="Armor">

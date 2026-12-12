@@ -20,6 +20,8 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
+ * This packet handles the verification of the user's agreement to the terms of service.<br>
+ * It is sent by {@code LoginServer} to ensure the client has accepted the necessary legal requirements.
  * @author UnAfraid
  */
 public class PIAgreementCheck extends LoginServerPacket
@@ -27,6 +29,12 @@ public class PIAgreementCheck extends LoginServerPacket
 	private final int _accountId;
 	private final int _status;
 	
+	/**
+	 * Creates a new {@code PIAgreementCheck} packet.<br>
+	 * This constructor initializes the agreement check for a specific user.
+	 * @param accountId The unique identifier for the account.
+	 * @param status The current status of the agreement.
+	 */
 	public PIAgreementCheck(int accountId, int status)
 	{
 		_accountId = accountId;

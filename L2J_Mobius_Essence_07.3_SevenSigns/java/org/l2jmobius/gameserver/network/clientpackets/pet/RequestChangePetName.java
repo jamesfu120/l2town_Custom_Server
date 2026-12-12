@@ -20,17 +20,32 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.pet;
 
-import org.l2jmobius.gameserver.data.sql.PetNameTable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import org.l2jmobius.commons.database.DatabaseFactory;
+import org.l2jmobius.commons.util.StringUtil;
+import org.l2jmobius.gameserver.config.ServerConfig;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
- * @version $Revision: 1.3.4.4 $ $Date: 2005/04/06 16:13:48 $
+ * Handles a request from the client to change the name of a pet.<br>
+ * This packet processes the new name provided by the player and updates it in the database.
  */
 public class RequestChangePetName extends ClientPacket
 {
+	private static final Logger LOGGER = Logger.getLogger(RequestChangePetName.class.getName());
+	
+	private static final String CHECK_PET_NAME = "SELECT p.name FROM pets p JOIN items i ON p.item_obj_id = i.object_id WHERE p.name=? AND i.item_id=?";
+	
 	private String _name;
 	
 	@Override
@@ -60,26 +75,47 @@ public class RequestChangePetName extends ClientPacket
 			return;
 		}
 		
-		if ((pet.getName() != null) && !pet.getName().isEmpty())
+		final String petName = pet.getName();
+		if ((petName != null) && !petName.isEmpty())
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_SET_THE_NAME_OF_THE_PET);
 			return;
 		}
 		
-		if (PetNameTable.getInstance().doesPetNameExist(_name, pet.getTemplate().getId()))
+		boolean nameExists = false;
+		final int petItemId = PetData.getInstance().getPetItemsByNpc(pet.getTemplate().getId());
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(CHECK_PET_NAME))
+		{
+			ps.setString(1, _name);
+			ps.setInt(2, petItemId);
+			
+			try (ResultSet rs = ps.executeQuery())
+			{
+				nameExists = rs.next();
+			}
+		}
+		catch (SQLException e)
+		{
+			LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Could not check existing pet name: " + e.getMessage(), e);
+		}
+		
+		if (nameExists)
 		{
 			player.sendPacket(SystemMessageId.THIS_IS_ALREADY_IN_USE_BY_ANOTHER_PET);
 			return;
 		}
 		
-		if ((_name.length() < 3) || (_name.length() > 16))
+		final int nameLength = _name.length();
+		if ((nameLength < 3) || (nameLength > 16))
 		{
 			// player.sendPacket(SystemMessageId.YOUR_PET_S_NAME_CAN_BE_UP_TO_8_CHARACTERS_IN_LENGTH);
 			player.sendMessage("Your pet's name can be up to 16 characters in length.");
 			return;
 		}
 		
-		if (!PetNameTable.getInstance().isValidPetName(_name))
+		// Only allow alphanumeric names.
+		if (!StringUtil.isAlphaNumeric(_name) || !ServerConfig.PET_NAME_TEMPLATE_PATTERN.matcher(_name).matches())
 		{
 			player.sendPacket(SystemMessageId.AN_INVALID_CHARACTER_IS_INCLUDED_IN_THE_PET_S_NAME);
 			return;

@@ -188,6 +188,11 @@ public class Q10753_WindsOfFateChoices extends Quest
 			case "33943-04.html":
 			case "33942-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				giveItems(player, PROPHECY_MACHINE, 1);
 				qs.startQuest();
 				htmltext = event;
@@ -273,16 +278,11 @@ public class Q10753_WindsOfFateChoices extends Quest
 						addSpawn(ATHREAS_BOX, loc, false, 180000);
 					}
 					
-					startQuestTimer("despawn", 180000, npc, player);
+					startScriptTimer("despawn", 180000, npc, player);
 					qs.setCond(9);
 				}
 				
 				htmltext = event;
-				break;
-			}
-			case "despawn":
-			{
-				npc.setScriptValue(0);
 				break;
 			}
 			case "open":
@@ -425,6 +425,20 @@ public class Q10753_WindsOfFateChoices extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		if (event.equals("despawn"))
+		{
+			npc.setScriptValue(0);
+		}
 	}
 	
 	@Override

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00174_SupplyCheck;
 
@@ -27,11 +31,13 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Supply Check (174)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00174_SupplyCheck extends Quest
 {
 	// NPCs
+	private static final int CASCA = 32139;
+	private static final int ERINU = 32164;
 	private static final int NIKA = 32167;
 	private static final int BENIS = 32170;
 	private static final int MARCELA = 32173;
@@ -39,6 +45,8 @@ public class Q00174_SupplyCheck extends Quest
 	// Items
 	private static final int WAREHOUSE_MANIFEST = 9792;
 	private static final int GROCERY_STORE_MANIFEST = 9793;
+	private static final int WEAPON_SHOP_MANIFEST = 9794;
+	private static final int SUPPLY_REPORT = 9795;
 	private static final int[] REWARD =
 	{
 		23, // Wooden Breastplate
@@ -56,26 +64,21 @@ public class Q00174_SupplyCheck extends Quest
 	{
 		super(174, "Supply Check");
 		addStartNpc(MARCELA);
-		addTalkId(MARCELA, BENIS, NIKA);
-		registerQuestItems(WAREHOUSE_MANIFEST, GROCERY_STORE_MANIFEST);
+		addTalkId(MARCELA, BENIS, NIKA, ERINU, CASCA);
+		registerQuestItems(WAREHOUSE_MANIFEST, GROCERY_STORE_MANIFEST, WEAPON_SHOP_MANIFEST, SUPPLY_REPORT);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		if ((qs == null) || !event.equals("zerstorer_morsell_q0174_04.html") || !qs.isCreated())
 		{
 			return null;
 		}
 		
-		if (event.equalsIgnoreCase("32173-03.htm"))
-		{
-			qs.startQuest();
-			return event;
-		}
-		
-		return null;
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
@@ -91,7 +94,7 @@ public class Q00174_SupplyCheck extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? "32173-01.htm" : "32173-02.htm";
+						htmltext = (player.getLevel() >= MIN_LEVEL) ? "zerstorer_morsell_q0174_01.html" : "zerstorer_morsell_q0174_02.html";
 						break;
 					}
 					case State.STARTED:
@@ -100,22 +103,56 @@ public class Q00174_SupplyCheck extends Quest
 						{
 							case 1:
 							{
-								htmltext = "32173-04.html";
+								htmltext = "zerstorer_morsell_q0174_05.html";
 								break;
 							}
 							case 2:
 							{
-								qs.setCond(3, true);
-								takeItems(player, WAREHOUSE_MANIFEST, -1);
-								htmltext = "32173-05.html";
+								if (hasQuestItems(player, WAREHOUSE_MANIFEST))
+								{
+									takeItems(player, WAREHOUSE_MANIFEST, -1);
+									qs.setCond(3, true);
+									htmltext = "zerstorer_morsell_q0174_06.html";
+								}
 								break;
 							}
 							case 3:
 							{
-								htmltext = "32173-06.html";
+								htmltext = "zerstorer_morsell_q0174_07.html";
 								break;
 							}
 							case 4:
+							{
+								if (hasQuestItems(player, GROCERY_STORE_MANIFEST))
+								{
+									takeItems(player, GROCERY_STORE_MANIFEST, -1);
+									qs.setCond(5, true);
+									htmltext = "zerstorer_morsell_q0174_08.html";
+								}
+								break;
+							}
+							case 5:
+							{
+								htmltext = "zerstorer_morsell_q0174_09.html";
+								break;
+							}
+							case 6:
+							{
+								if (hasQuestItems(player, WEAPON_SHOP_MANIFEST))
+								{
+									takeItems(player, WEAPON_SHOP_MANIFEST, -1);
+									giveItems(player, SUPPLY_REPORT, 1);
+									qs.setCond(7, true);
+									htmltext = "zerstorer_morsell_q0174_10.html";
+								}
+								break;
+							}
+							case 7:
+							{
+								htmltext = "zerstorer_morsell_q0174_11.html";
+								break;
+							}
+							case 8:
 							{
 								for (int itemId : REWARD)
 								{
@@ -144,7 +181,7 @@ public class Q00174_SupplyCheck extends Quest
 								addExpAndSp(player, 5672, 446);
 								giveAdena(player, 2466, true);
 								qs.exitQuest(false, true);
-								htmltext = "32173-07.html";
+								htmltext = "zerstorer_morsell_q0174_12.html";
 								break;
 							}
 						}
@@ -160,56 +197,73 @@ public class Q00174_SupplyCheck extends Quest
 			}
 			case BENIS:
 			{
-				if (qs.isStarted())
+				if (qs.isCond(1))
 				{
-					switch (qs.getCond())
-					{
-						case 1:
-						{
-							qs.setCond(2, true);
-							giveItems(player, WAREHOUSE_MANIFEST, 1);
-							htmltext = "32170-01.html";
-							break;
-						}
-						case 2:
-						{
-							htmltext = "32170-02.html";
-							break;
-						}
-						default:
-						{
-							htmltext = "32170-03.html";
-							break;
-						}
-					}
+					giveItems(player, WAREHOUSE_MANIFEST, 1);
+					qs.setCond(2, true);
+					htmltext = "warehouse_keeper_benis_q0174_01.html";
+				}
+				else if (qs.isCond(2))
+				{
+					htmltext = "warehouse_keeper_benis_q0174_02.html";
+				}
+				else if (qs.isStarted())
+				{
+					htmltext = "warehouse_keeper_benis_q0174_03.html";
 				}
 				break;
 			}
 			case NIKA:
 			{
-				if (qs.isStarted())
+				if (qs.isCond(3))
 				{
-					switch (qs.getCond())
-					{
-						case 1:
-						case 2:
-						{
-							htmltext = "32167-01.html";
-							break;
-						}
-						case 3:
-						{
-							qs.setCond(4, true);
-							giveItems(player, GROCERY_STORE_MANIFEST, 1);
-							htmltext = "32167-02.html";
-							break;
-						}
-						case 4:
-						{
-							htmltext = "32167-03.html";
-							break;
-						}
-					}
+					giveItems(player, GROCERY_STORE_MANIFEST, 1);
+					qs.setCond(4, true);
+					htmltext = "trader_neagel_q0174_02.html";
+				}
+				else if (qs.isCond(4))
+				{
+					htmltext = "trader_neagel_q0174_03.html";
+				}
+				else
+				{
+					htmltext = qs.isStarted() ? "trader_neagel_q0174_04.html" : "trader_neagel_q0174_01.html";
+				}
+				break;
+			}
+			case ERINU:
+			{
+				if (qs.isCond(5))
+				{
+					giveItems(player, WEAPON_SHOP_MANIFEST, 1);
+					qs.setCond(6, true);
+					htmltext = "trader_erinu_q0174_02.html";
+				}
+				else if (qs.isCond(6))
+				{
+					htmltext = "trader_erinu_q0174_03.html";
+				}
+				else
+				{
+					htmltext = qs.isStarted() ? "trader_erinu_q0174_04.html" : "trader_erinu_q0174_01.html";
+				}
+				break;
+			}
+			case CASCA:
+			{
+				if (qs.isCond(7) && hasQuestItems(player, SUPPLY_REPORT))
+				{
+					takeItems(player, SUPPLY_REPORT, -1);
+					qs.setCond(8, true);
+					htmltext = "subelder_casca_q0174_02.html";
+				}
+				else if (qs.isCond(8))
+				{
+					htmltext = "subelder_casca_q0174_03.html";
+				}
+				else if (qs.isStarted())
+				{
+					htmltext = "subelder_casca_q0174_01.html";
 				}
 				break;
 			}

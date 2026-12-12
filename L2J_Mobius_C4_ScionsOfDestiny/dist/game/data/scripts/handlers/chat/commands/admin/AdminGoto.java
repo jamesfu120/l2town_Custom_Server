@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.handler.AdminCommandHandler;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
+ * Handles the admin command to teleport a player to a specific location.<br>
+ * This class allows administrators to move characters across the game world instantly.
  * @author Mobius
  */
 public class AdminGoto implements IAdminCommandHandler
@@ -129,6 +131,13 @@ public class AdminGoto implements IAdminCommandHandler
 		"admin_goto"
 	};
 	
+	/**
+	 * Processes the teleportation command for administrators.<br>
+	 * This method moves the player to a predefined location, another player, or an NPC.
+	 * @param command The full command string entered by the user.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -163,6 +172,11 @@ public class AdminGoto implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -1342,6 +1342,8 @@
 		<skills>
 			<skill id="50329" level="1" type="ON_EQUIP" /> <!-- Not used - Summon Agathion Petram -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="50324" level="9" /> <!-- +8 Agathion Petram -->
 		</skills>
 	</item>

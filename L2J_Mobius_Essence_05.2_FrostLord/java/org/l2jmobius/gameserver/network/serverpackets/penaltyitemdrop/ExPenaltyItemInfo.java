@@ -26,10 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet provides information about an extra penalty item dropped by a player.<br>
+ * It is used to synchronize specific penalty data with the {@code GameClient}.
+ */
 public class ExPenaltyItemInfo extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPenaltyItemInfo} object for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} instance associated with this penalty item information.
+	 */
 	public ExPenaltyItemInfo(Player player)
 	{
 		_player = player;

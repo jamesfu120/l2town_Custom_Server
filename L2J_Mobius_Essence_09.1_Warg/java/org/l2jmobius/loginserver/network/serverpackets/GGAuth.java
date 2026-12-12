@@ -24,12 +24,18 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * Format: d d: response
+ * Handles the authentication response sent from the server to the client.<br>
+ * This packet contains two {@code double} values representing the authentication result.
  */
 public class GGAuth extends LoginServerPacket
 {
 	private final int _response;
 	
+	/**
+	 * This constructor initializes a new {@code GGAuth} packet.<br>
+	 * It sets the internal response value based on the provided integer.
+	 * @param response The integer response to be sent to the client.
+	 */
 	public GGAuth(int response)
 	{
 		_response = response;

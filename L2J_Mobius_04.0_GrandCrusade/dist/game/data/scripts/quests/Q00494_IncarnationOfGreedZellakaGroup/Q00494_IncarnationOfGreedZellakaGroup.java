@@ -23,8 +23,8 @@ package quests.Q00494_IncarnationOfGreedZellakaGroup;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -65,14 +65,14 @@ public class Q00494_IncarnationOfGreedZellakaGroup extends Quest
 		}
 		
 		final String htmltext = event;
-		if (event.equals("33647-03.htm"))
+		if (event.equals("33647-03.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 		}
 		else if (event.equals("33647-06.html") && qs.isCond(2))
 		{
 			rewardItems(player, DIMENSION_KEEPER_BLUE_BOX, 1);
-			qs.exitQuest(QuestType.DAILY, true);
+			qs.exitQuest(QuestFinishType.DAILY, true);
 		}
 		
 		return htmltext;

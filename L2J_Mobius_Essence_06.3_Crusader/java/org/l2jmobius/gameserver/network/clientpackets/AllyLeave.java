@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the packet sent when an ally leaves a group or clan.<br>
+ * This class notifies the client that a specific player is no longer present in their party.
+ */
 public class AllyLeave extends ClientPacket
 {
 	@Override
@@ -54,13 +58,14 @@ public class AllyLeave extends ClientPacket
 		}
 		
 		final Clan clan = player.getClan();
-		if (clan.getAllyId() == 0)
+		final int allyId = clan.getAllyId();
+		if (allyId == 0)
 		{
 			player.sendPacket(SystemMessageId.YOU_ARE_NOT_IN_AN_ALLIANCE);
 			return;
 		}
 		
-		if (clan.getId() == clan.getAllyId())
+		if (clan.getId() == allyId)
 		{
 			player.sendPacket(SystemMessageId.ALLIANCE_LEADERS_CANNOT_WITHDRAW);
 			return;

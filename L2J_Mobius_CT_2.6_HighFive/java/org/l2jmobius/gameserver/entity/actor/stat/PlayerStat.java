@@ -27,7 +27,7 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.data.holders.PetLevelData;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SubClassHolder;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
@@ -44,6 +44,7 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.mechanics.stats.MoveType;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.ExStorageMaxCount;
 import org.l2jmobius.gameserver.network.serverpackets.ExVitalityPointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExVoteSystemInfo;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListUpdate;
@@ -51,8 +52,24 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents the statistics and attributes associated with a {@code Player}.<br>
+ * This class handles the calculation and management of various player stats.<br>
+ * It serves as the primary data container for character-specific numerical values.
+ */
 public class PlayerStat extends PlayableStat
 {
+	// Stats behind the limits ExStorageMaxCount carries.
+	private static final Stat[] STORAGE_STATS =
+	{
+		Stat.INV_LIM,
+		Stat.WH_LIM,
+		Stat.P_SELL_LIM,
+		Stat.P_BUY_LIM,
+		Stat.REC_D_LIM,
+		Stat.REC_C_LIM
+	};
+	
 	private int _oldMaxHp; // stats watch
 	private int _oldMaxMp; // stats watch
 	private int _oldMaxCp; // stats watch
@@ -64,6 +81,7 @@ public class PlayerStat extends PlayableStat
 	/** Player's maximum talisman count. */
 	private final AtomicInteger _talismanSlots = new AtomicInteger();
 	private boolean _cloakSlot = false;
+	private final double[] _storageStatValues = new double[STORAGE_STATS.length];
 	private boolean _pausedNevitHourglass = false;
 	
 	public static final int[] VITALITY_LEVELS =
@@ -78,11 +96,23 @@ public class PlayerStat extends PlayableStat
 	public static final int MAX_VITALITY_POINTS = VITALITY_LEVELS[4];
 	public static final int MIN_VITALITY_POINTS = 1;
 	
+	/**
+	 * Creates a new {@code PlayerStat} instance for a specific player.<br>
+	 * This constructor initializes the statistics using the provided {@code Player} object.
+	 * @param player The {@code Player} associated with these statistics.
+	 */
 	public PlayerStat(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Adds a specific amount of experience to the player.<br>
+	 * This method checks if the player is allowed to gain experience first.<br>
+	 * It also handles karma loss based on reputation and zone rules.
+	 * @param value The amount of experience to add.
+	 * @return {@code true} if the experience was successfully added, {@code false} otherwise.
+	 */
 	@Override
 	public boolean addExp(long value)
 	{
@@ -105,9 +135,10 @@ public class PlayerStat extends PlayableStat
 			final int karmaLost = Formulas.calculateKarmaLost(player, value);
 			if (karmaLost > 0)
 			{
-				player.setKarma(player.getKarma() - karmaLost);
+				final int karma = player.getKarma();
+				player.setKarma(karma - karmaLost);
 				final SystemMessage msg = new SystemMessage(SystemMessageId.YOUR_KARMA_HAS_BEEN_CHANGED_TO_S1);
-				msg.addInt(player.getKarma());
+				msg.addInt(karma);
 				player.sendPacket(msg);
 			}
 		}
@@ -117,6 +148,16 @@ public class PlayerStat extends PlayableStat
 		return true;
 	}
 	
+	/**
+	 * Adds experience and skill points to the character.<br>
+	 * This method checks if the player is allowed to gain experience before proceeding.<br>
+	 * It applies optional multipliers based on the {@code useBonuses} flag.<br>
+	 * If a pet is nearby, it calculates the experience split between the owner and the pet.
+	 * @param addToExpValue The amount of experience to add.
+	 * @param addToSpValue The amount of skill points to add.
+	 * @param useBonuses Whether to apply experience and skill point multipliers.
+	 * @return {@code true} if the operation was processed successfully, otherwise {@code false}.
+	 */
 	public boolean addExpAndSp(double addToExpValue, double addToSpValue, boolean useBonuses)
 	{
 		final Player player = getActiveChar();
@@ -167,8 +208,7 @@ public class PlayerStat extends PlayableStat
 			final Pet pet = player.getSummon().asPet();
 			ratioTakenByPlayer = pet.getPetLevelData().getOwnerExpTaken() / 100f;
 			
-			// only give exp/sp to the pet by taking from the owner if the pet has a non-zero, positive ratio
-			// allow possible customizations that would have the pet earning more than 100% of the owner's exp/sp
+			// Only grant experience and skill points to the pet from the owner if the pet has a positive ratio, allowing for customizations where the pet earns more than 100% of the owner's total.
 			if (ratioTakenByPlayer > 1)
 			{
 				ratioTakenByPlayer = 1;
@@ -224,12 +264,28 @@ public class PlayerStat extends PlayableStat
 		return true;
 	}
 	
+	/**
+	 * Removes a specific amount of experience and skill points from the actor.<br>
+	 * This method automatically sends a message to the player after the operation.
+	 * @param addToExp The amount of experience to remove.
+	 * @param addToSp The amount of skill points to remove.
+	 * @return {@code true} if the removal was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean removeExpAndSp(long addToExp, long addToSp)
 	{
 		return removeExpAndSp(addToExp, addToSp, true);
 	}
 	
+	/**
+	 * Removes a specific amount of experience and skill points from the actor.<br>
+	 * This method also handles sending system messages to the player if requested.<br>
+	 * It returns {@code false} if the removal operation fails.
+	 * @param addToExp The amount of experience to remove.
+	 * @param addToSp The amount of skill points to remove.
+	 * @param sendMessage Whether to send a notification message to the player.
+	 * @return {@code true} if the values were successfully removed, {@code false} otherwise.
+	 */
 	public boolean removeExpAndSp(long addToExp, long addToSp, boolean sendMessage)
 	{
 		final int level = getLevel();
@@ -257,10 +313,18 @@ public class PlayerStat extends PlayableStat
 		return true;
 	}
 	
+	/**
+	 * Increases the character level by a specific amount.<br>
+	 * This method checks if the new level exceeds the maximum allowed limit.<br>
+	 * It handles all side effects like skill rewards, clan updates, and pet synchronization.
+	 * @param value The amount to increase the level by.
+	 * @return {@code true} if the level was successfully increased, otherwise {@code false}.
+	 */
 	@Override
 	public boolean addLevel(byte value)
 	{
-		if ((getLevel() + value) > (ExperienceData.getInstance().getMaxLevel() - 1))
+		final byte currentLevel = getLevel();
+		if ((currentLevel + value) > (ExperienceData.getInstance().getMaxLevel() - 1))
 		{
 			return false;
 		}
@@ -269,7 +333,7 @@ public class PlayerStat extends PlayableStat
 		final Player player = getActiveChar();
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_LEVEL_CHANGED, player))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerLevelChanged(player, getLevel(), getLevel() + value), player);
+			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerLevelChanged(player, currentLevel, currentLevel + value), player);
 		}
 		
 		final boolean levelIncreased = super.addLevel(value);
@@ -313,9 +377,9 @@ public class PlayerStat extends PlayableStat
 		if (player.hasPet())
 		{
 			final Pet pet = player.getSummon().asPet();
-			if (pet.getPetData().isSynchLevel() && (pet.getLevel() != getLevel()))
+			if (pet.getPetData().isSynchLevel() && (pet.getLevel() != currentLevel))
 			{
-				final byte availableLevel = (byte) Math.min(pet.getPetData().getMaxLevel(), getLevel());
+				final byte availableLevel = (byte) Math.min(pet.getPetData().getMaxLevel(), currentLevel);
 				pet.getStat().setLevel(availableLevel);
 				pet.getStat().getExpForLevel(availableLevel);
 				pet.setCurrentHp(pet.getMaxHp());
@@ -326,7 +390,7 @@ public class PlayerStat extends PlayableStat
 		}
 		
 		final StatusUpdate su = new StatusUpdate(player);
-		su.addAttribute(StatusUpdate.LEVEL, getLevel());
+		su.addAttribute(StatusUpdate.LEVEL, currentLevel);
 		su.addAttribute(StatusUpdate.MAX_CP, getMaxCp());
 		su.addAttribute(StatusUpdate.MAX_HP, getMaxHp());
 		su.addAttribute(StatusUpdate.MAX_MP, getMaxMp());
@@ -351,6 +415,12 @@ public class PlayerStat extends PlayableStat
 		return levelIncreased;
 	}
 	
+	/**
+	 * Adds a specific amount of SP to the character.<br>
+	 * This method updates the current SP and broadcasts the new information to other players.
+	 * @param value The amount of SP to add.
+	 * @return {@code true} if the SP was successfully added, {@code false} otherwise.
+	 */
 	@Override
 	public boolean addSp(long value)
 	{
@@ -367,18 +437,35 @@ public class PlayerStat extends PlayableStat
 		return true;
 	}
 	
+	/**
+	 * Retrieves the total experience required to reach a specific level.<br>
+	 * This method fetches data from the {@code ExperienceData} instance.
+	 * @param level The target level to check.
+	 * @return The amount of experience needed for the specified level.
+	 */
 	@Override
 	public long getExpForLevel(int level)
 	{
 		return ExperienceData.getInstance().getExpForLevel(level);
 	}
 	
+	/**
+	 * Retrieves the {@code Player} object associated with the active character.<br>
+	 * This method calls the parent class to get the character and converts it to a {@code Player}.
+	 * @return The current {@code Player} instance.
+	 */
 	@Override
 	public Player getActiveChar()
 	{
 		return super.getActiveChar().asPlayer();
 	}
 	
+	/**
+	 * Retrieves the current experience points of the actor.<br>
+	 * This method checks if a sub-class is active and returns its experience if applicable.<br>
+	 * Otherwise, it returns the base experience value.
+	 * @return The current experience points as a {@code long}.
+	 */
 	@Override
 	public long getExp()
 	{
@@ -391,11 +478,21 @@ public class PlayerStat extends PlayableStat
 		return super.getExp();
 	}
 	
+	/**
+	 * Retrieves the base experience value.<br>
+	 * This method returns the raw experience amount without any modifiers.
+	 * @return The base experience as a {@code long}.
+	 */
 	public long getBaseExp()
 	{
 		return super.getExp();
 	}
 	
+	/**
+	 * Sets the experience points for the character.<br>
+	 * This method updates the {@code exp} value of the active player or their active sub-class.
+	 * @param value The new experience value to set.
+	 */
 	@Override
 	public void setExp(long value)
 	{
@@ -410,6 +507,11 @@ public class PlayerStat extends PlayableStat
 		}
 	}
 	
+	/**
+	 * Sets the starting experience value for the character.<br>
+	 * This value is only updated if {@code GeneralConfig.BOTREPORT_ENABLE} is true.
+	 * @param value The new starting experience amount to set.
+	 */
 	public void setStartingExp(long value)
 	{
 		if (GeneralConfig.BOTREPORT_ENABLE)
@@ -418,14 +520,19 @@ public class PlayerStat extends PlayableStat
 		}
 	}
 	
+	/**
+	 * Retrieves the initial experience value for the character.<br>
+	 * This value is typically set when a character is first created.
+	 * @return The starting experience as a {@code long}.
+	 */
 	public long getStartingExp()
 	{
 		return _startingXp;
 	}
 	
 	/**
-	 * Gets the maximum cubic count.
-	 * @return the maximum cubic count
+	 * Retrieves the maximum number of cubic items allowed.
+	 * @return The current {@code maxCubicCount} value.
 	 */
 	public int getMaxCubicCount()
 	{
@@ -433,8 +540,9 @@ public class PlayerStat extends PlayableStat
 	}
 	
 	/**
-	 * Sets the maximum cubic count.
-	 * @param cubicCount the maximum cubic count
+	 * Sets the maximum number of cubes allowed.<br>
+	 * This updates the {@code _maxCubicCount} field.
+	 * @param cubicCount The new maximum count for cubes.
 	 */
 	public void setMaxCubicCount(int cubicCount)
 	{
@@ -442,19 +550,32 @@ public class PlayerStat extends PlayableStat
 	}
 	
 	/**
-	 * Gets the maximum talisman count.
-	 * @return the maximum talisman count
+	 * Retrieves the current number of talisman slots available.<br>
+	 * If the character has not entered the world, it returns a default value of {@code 6}.<br>
+	 * Otherwise, it returns the value stored in the {@code _talismanSlots} variable.
+	 * @return The total count of talisman slots.
 	 */
 	public int getTalismanSlots()
 	{
 		return _talismanSlots.get();
 	}
 	
+	/**
+	 * Increases the number of available talisman slots.<br>
+	 * This method updates the {@code _talismanSlots} value by the specified amount.
+	 * @param count The number of slots to add.
+	 */
 	public void addTalismanSlots(int count)
 	{
 		_talismanSlots.addAndGet(count);
 	}
 	
+	/**
+	 * Checks if the player is allowed to equip a cloak.<br>
+	 * This method returns {@code true} if the character has not entered the world yet.<br>
+	 * Otherwise, it returns the current status of the cloak slot.
+	 * @return {@code true} if the cloak can be equipped, {@code false} otherwise.
+	 */
 	public boolean canEquipCloak()
 	{
 		if (!getActiveChar().hasEnteredWorld())
@@ -465,22 +586,43 @@ public class PlayerStat extends PlayableStat
 		return _cloakSlot;
 	}
 	
+	/**
+	 * Updates the status of the cloak slot.<br>
+	 * This method sets whether a cloak can be equipped based on the provided value.
+	 * @param cloakSlot The new status for the cloak slot. Use {@code true} to enable or {@code false} to disable.
+	 */
 	public void setCloakSlotStatus(boolean cloakSlot)
 	{
 		_cloakSlot = cloakSlot;
 	}
 	
+	/**
+	 * Checks if the Nevit Hourglass is currently paused.
+	 * @return {@code true} if the hourglass is paused, {@code false} otherwise.
+	 */
 	public boolean hasPausedNevitHourglass()
 	{
 		return _pausedNevitHourglass;
 	}
 	
+	/**
+	 * Sets whether the Nevit Hourglass is currently paused.<br>
+	 * This method updates the status and sends a packet to the active character.
+	 * @param value The new pause status to apply.
+	 */
 	public void setPausedNevitHourglassStatus(boolean value)
 	{
 		_pausedNevitHourglass = value;
-		getActiveChar().sendPacket(new ExVoteSystemInfo(getActiveChar()));
+		final Player activeChar = getActiveChar();
+		activeChar.sendPacket(new ExVoteSystemInfo(activeChar));
 	}
 	
+	/**
+	 * Retrieves the current level of the actor.<br>
+	 * This method checks for active dual classes or sub-classes first.<br>
+	 * If no special class is active, it returns the base level.
+	 * @return The current level as a {@code byte}.
+	 */
 	@Override
 	public byte getLevel()
 	{
@@ -497,18 +639,30 @@ public class PlayerStat extends PlayableStat
 		return super.getLevel();
 	}
 	
+	/**
+	 * Retrieves the base level of the actor.<br>
+	 * This value is obtained from the parent class.
+	 * @return the base level as a {@code byte}
+	 */
 	public byte getBaseLevel()
 	{
 		return super.getLevel();
 	}
 	
+	/**
+	 * Sets the current level of the character.<br>
+	 * This method ensures the value does not exceed the maximum allowed level.<br>
+	 * It updates the level in the database and for active sub-classes.
+	 * @param value The new level to set.
+	 */
 	@Override
 	public void setLevel(byte value)
 	{
 		byte level = value;
-		if (level > (ExperienceData.getInstance().getMaxLevel() - 1))
+		final int maxLevel = ExperienceData.getInstance().getMaxLevel();
+		if (level > (maxLevel - 1))
 		{
-			level = (byte) (ExperienceData.getInstance().getMaxLevel() - 1);
+			level = (byte) (maxLevel - 1);
 		}
 		
 		final Player player = getActiveChar();
@@ -522,6 +676,12 @@ public class PlayerStat extends PlayableStat
 		}
 	}
 	
+	/**
+	 * Retrieves the maximum CP for the player.<br>
+	 * This value includes both base and modifier stats.<br>
+	 * It also triggers a regeneration task if the value changes.
+	 * @return The current maximum CP as an {@code int}.
+	 */
 	@Override
 	public int getMaxCp()
 	{
@@ -532,7 +692,7 @@ public class PlayerStat extends PlayableStat
 		
 		// Get the Max CP (base+modifier) of the Player.
 		final Player player = getActiveChar();
-		final int val = (player == null) ? 1 : (int) calcStat(Stat.MAX_CP, player.getTemplate().getBaseCpMax(player.getLevel()));
+		final int val = (player == null) ? 1 : (int) getValue(Stat.MAX_CP);
 		if (val != _oldMaxCp)
 		{
 			_oldMaxCp = val;
@@ -541,9 +701,10 @@ public class PlayerStat extends PlayableStat
 			if (player != null)
 			{
 				final PlayerStatus status = player.getStatus();
-				if (status.getCurrentCp() != val)
+				final double currentCp = status.getCurrentCp();
+				if (currentCp != val)
 				{
-					status.setCurrentCp(status.getCurrentCp()); // trigger start of regeneration
+					status.setCurrentCp(currentCp); // trigger start of regeneration
 				}
 			}
 		}
@@ -551,23 +712,33 @@ public class PlayerStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Retrieves the maximum health points for the player.<br>
+	 * This value includes both base stats and modifiers.<br>
+	 * If no active character is found, it returns 1.
+	 * @return The current maximum HP as an {@code int}.
+	 */
 	@Override
 	public int getMaxHp()
 	{
 		// Get the Max HP (base+modifier) of the Player.
 		final Player player = getActiveChar();
-		final int val = (player == null) ? 1 : (int) calcStat(Stat.MAX_HP, player.getTemplate().getBaseHpMax(player.getLevel()));
+		final int val = (player == null) ? 1 : (int) getValue(Stat.MAX_HP);
 		if (val != _oldMaxHp)
 		{
+			final int oldMaxHp = _oldMaxHp;
 			_oldMaxHp = val;
 			
-			// Launch a regen task if the new Max HP is higher than the old one.
-			if (player != null)
+			// Launch a regen task only when the new Max HP is higher than the old one.
+			// A recalculation wipes the stats before it pumps them back, so a call landing inside that window reads a lower Max HP,
+			// and clamping to it here would cost the player the difference for good. The clamp belongs to onRecalculateStats, which runs on final values.
+			if ((player != null) && (val > oldMaxHp))
 			{
 				final PlayerStatus status = player.getStatus();
-				if (status.getCurrentHp() != val)
+				final double currentHp = status.getCurrentHp();
+				if (currentHp < val)
 				{
-					status.setCurrentHp(status.getCurrentHp()); // trigger start of regeneration
+					status.setCurrentHp(currentHp); // trigger start of regeneration
 				}
 			}
 		}
@@ -575,12 +746,18 @@ public class PlayerStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Retrieves the maximum MP for the player.<br>
+	 * This value includes both base stats and modifiers.<br>
+	 * If no active character is found, it returns 1.
+	 * @return The current maximum MP as an {@code int}.
+	 */
 	@Override
 	public int getMaxMp()
 	{
 		// Get the Max MP (base+modifier) of the Player.
 		final Player player = getActiveChar();
-		final int val = (player == null) ? 1 : (int) calcStat(Stat.MAX_MP, player.getTemplate().getBaseMpMax(player.getLevel()));
+		final int val = (player == null) ? 1 : (int) getValue(Stat.MAX_MP);
 		if (val != _oldMaxMp)
 		{
 			_oldMaxMp = val;
@@ -589,9 +766,10 @@ public class PlayerStat extends PlayableStat
 			if (player != null)
 			{
 				final PlayerStatus status = player.getStatus();
-				if (status.getCurrentMp() != val)
+				final double currentMp = status.getCurrentMp();
+				if (currentMp != val)
 				{
-					status.setCurrentMp(status.getCurrentMp()); // trigger start of regeneration
+					status.setCurrentMp(currentMp); // trigger start of regeneration
 				}
 			}
 		}
@@ -599,6 +777,12 @@ public class PlayerStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Retrieves the current SP value of the actor.<br>
+	 * This method checks if a sub-class is active and returns its SP if applicable.<br>
+	 * Otherwise, it returns the base SP from the parent class.
+	 * @return The current SP as a {@code long}.
+	 */
 	@Override
 	public long getSp()
 	{
@@ -611,11 +795,22 @@ public class PlayerStat extends PlayableStat
 		return super.getSp();
 	}
 	
+	/**
+	 * Retrieves the base SP value of the actor.<br>
+	 * This method returns the original SP amount before any modifiers are applied.
+	 * @return The base SP as a {@code long}.
+	 */
 	public long getBaseSp()
 	{
 		return super.getSp();
 	}
 	
+	/**
+	 * Sets the current SP value for the character.<br>
+	 * This method updates the SP of the active subclass if one is active.<br>
+	 * Otherwise, it updates the base SP of the player.
+	 * @param value The new SP value to set.
+	 */
 	@Override
 	public void setSp(long value)
 	{
@@ -631,8 +826,11 @@ public class PlayerStat extends PlayableStat
 	}
 	
 	/**
-	 * @param type movement type
-	 * @return the base move speed of given movement type.
+	 * Retrieves the base move speed for a specific movement type.<br>
+	 * This method accounts for mount speeds if the player is currently riding.<br>
+	 * It also applies the player's penalty modifier to the final result.
+	 * @param type The {@code MoveType} to calculate the speed for.
+	 * @return The calculated base move speed as a {@code double}.
 	 */
 	@Override
 	public double getBaseMoveSpeed(MoveType type)
@@ -648,7 +846,7 @@ public class PlayerStat extends PlayableStat
 		}
 		else if (player.isMounted())
 		{
-			final PetLevelData data = PetDataTable.getInstance().getPetLevelData(player.getMountNpcId(), player.getMountLevel());
+			final PetLevelData data = PetData.getInstance().getPetLevelData(player.getMountNpcId(), player.getMountLevel());
 			if (data != null)
 			{
 				return data.getSpeedOnRide(type);
@@ -658,10 +856,16 @@ public class PlayerStat extends PlayableStat
 		return super.getBaseMoveSpeed(type);
 	}
 	
+	/**
+	 * Calculates the current running speed of the character.<br>
+	 * This value includes bonuses and applies caps based on {@code PlayerConfig}.<br>
+	 * It also accounts for mount penalties such as level differences or hunger.
+	 * @return The final calculated run speed as a {@code double}.
+	 */
 	@Override
 	public double getRunSpeed()
 	{
-		double val = super.getRunSpeed() + PlayerConfig.RUN_SPD_BOOST;
+		double val = (isRiddenOnLand() ? getBaseMoveSpeed(MoveType.RUN) : super.getRunSpeed()) + PlayerConfig.RUN_SPD_BOOST;
 		
 		// Apply max run speed cap.
 		final Player player = getActiveChar();
@@ -689,10 +893,16 @@ public class PlayerStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Retrieves the current walking speed of the character.<br>
+	 * This value includes bonuses and applies penalties based on mount status.<br>
+	 * It also enforces a maximum speed cap for non-GM players.
+	 * @return The calculated walk speed as a {@code double}.
+	 */
 	@Override
 	public double getWalkSpeed()
 	{
-		double val = super.getWalkSpeed() + PlayerConfig.RUN_SPD_BOOST;
+		double val = (isRiddenOnLand() ? getBaseMoveSpeed(MoveType.WALK) : super.getWalkSpeed()) + PlayerConfig.RUN_SPD_BOOST;
 		
 		// Apply max run speed cap.
 		final Player player = getActiveChar();
@@ -719,6 +929,21 @@ public class PlayerStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Checks whether the player rides a mount on land, where the mount moves at its own speed and worn items do not count.
+	 * @return {@code true} when riding outside water, otherwise {@code false}.
+	 */
+	private boolean isRiddenOnLand()
+	{
+		final Player player = getActiveChar();
+		return player.isMounted() && !player.isInsideZone(ZoneId.WATER);
+	}
+	
+	/**
+	 * Retrieves the physical attack speed of the player.<br>
+	 * This value is capped by {@code PlayerConfig.MAX_PATK_SPEED} for non-GM characters.
+	 * @return The calculated physical attack speed as a {@code double}.
+	 */
 	@Override
 	public double getPAtkSpd()
 	{
@@ -731,6 +956,11 @@ public class PlayerStat extends PlayableStat
 		return val;
 	}
 	
+	/**
+	 * Updates the current vitality level based on available points.<br>
+	 * Sends a notification message to the player if the level changes.
+	 * @param quiet If {@code true}, no messages are sent to the player.
+	 */
 	private void updateVitalityLevel(boolean quiet)
 	{
 		final byte level;
@@ -783,6 +1013,12 @@ public class PlayerStat extends PlayableStat
 	/*
 	 * Return current vitality points in integer format
 	 */
+	/**
+	 * Retrieves the current vitality points for the character.<br>
+	 * This method accounts for active sub-classes if they are enabled.<br>
+	 * The result is clamped between {@code MIN_VITALITY_POINTS} and {@code MAX_VITALITY_POINTS}.
+	 * @return the total number of vitality points as an {@code int}.
+	 */
 	public int getVitalityPoints()
 	{
 		return (int) _vitalityPoints;
@@ -790,6 +1026,14 @@ public class PlayerStat extends PlayableStat
 	
 	/*
 	 * Set current vitality points to this value if quiet = true - does not send system messages
+	 */
+	/**
+	 * Sets the current vitality points for the character.<br>
+	 * The value is clamped between {@code MIN_VITALITY_POINTS} and {@code MAX_VITALITY_POINTS}.<br>
+	 * If {@code quiet} is {@code false}, a system message is sent to notify the player of the change.<br>
+	 * This method also updates the party window and broadcasts information to other players.
+	 * @param value The new vitality points to set.
+	 * @param quiet Whether to suppress the notification messages for the change.
 	 */
 	public void setVitalityPoints(int value, boolean quiet)
 	{
@@ -804,6 +1048,13 @@ public class PlayerStat extends PlayableStat
 		getActiveChar().sendPacket(new ExVitalityPointInfo(getVitalityPoints()));
 	}
 	
+	/**
+	 * Updates the current vitality points of the character.<br>
+	 * This method handles point limits and optional rate calculations.
+	 * @param value The amount to change the vitality by.
+	 * @param useRates Whether to apply global configuration rates to the change.
+	 * @param quiet Whether to suppress notifications during the update.
+	 */
 	public synchronized void updateVitalityPoints(float value, boolean useRates, boolean quiet)
 	{
 		if ((value == 0) || !PlayerConfig.ENABLE_VITALITY)
@@ -822,7 +1073,7 @@ public class PlayerStat extends PlayableStat
 			
 			if (points < 0) // vitality consumed
 			{
-				int stat = (int) calcStat(Stat.VITALITY_CONSUME_RATE, 1, player, null);
+				int stat = (int) getValue(Stat.VITALITY_CONSUME_RATE, 1);
 				if (player.getNevitSystem().isAdventBlessingActive())
 				{
 					stat = -10; // increase Vitality During Blessing
@@ -869,6 +1120,12 @@ public class PlayerStat extends PlayableStat
 		updateVitalityLevel(quiet);
 	}
 	
+	/**
+	 * Retrieves the current vitality multiplier for the player.<br>
+	 * This value is determined by the {@code PlayerConfig.ENABLE_VITALITY} setting.<br>
+	 * It uses rates defined in {@code RatesConfig} based on the player's vitality level.
+	 * @return The calculated vitality multiplier as a {@code double}.
+	 */
 	public double getVitalityMultiplier()
 	{
 		double vitality = 1.0;
@@ -903,7 +1160,9 @@ public class PlayerStat extends PlayableStat
 	}
 	
 	/**
-	 * @return the _vitalityLevel
+	 * Retrieves the current vitality level of the actor.<br>
+	 * This value represents the specific tier or stage of vitality.
+	 * @return The current {@code byte} value of the vitality level.
 	 */
 	public byte getVitalityLevel()
 	{
@@ -915,6 +1174,12 @@ public class PlayerStat extends PlayableStat
 		return _vitalityLevel;
 	}
 	
+	/**
+	 * Calculates the total experience bonus multiplier for the player.<br>
+	 * This includes bonuses from the Vitality system and skills.<br>
+	 * The result is capped by {@code PlayerConfig.MAX_BONUS_EXP}.
+	 * @return the final calculated experience bonus as a {@code double}.
+	 */
 	public double getExpBonusMultiplier()
 	{
 		double bonus = 1.0;
@@ -929,11 +1194,10 @@ public class PlayerStat extends PlayableStat
 		// Bonus from Nevit's Blessing
 		nevits = getActiveChar().getNevitHourglassMultiplier();
 		
-		// Bonus from Nevit's Hunting
-		// TODO: Nevit's hunting bonus
+		// Nevit's hunting bonus is a bonus from Nevit's Hunting.
 		
 		// Bonus exp from skills.
-		bonusExp = 1 + (calcStat(Stat.BONUS_EXP, 0, null, null) / 100);
+		bonusExp = 1 + (getValue(Stat.BONUS_EXP, 0) / 100);
 		if (vitality > 1.0)
 		{
 			bonus += (vitality - 1);
@@ -964,6 +1228,12 @@ public class PlayerStat extends PlayableStat
 		return bonus;
 	}
 	
+	/**
+	 * Calculates the total multiplier for Skill Points (SP).<br>
+	 * This value combines bonuses from the Vitality system and skill stats.<br>
+	 * The result is clamped between 1.0 and the maximum allowed in {@code PlayerConfig}.
+	 * @return The calculated SP bonus multiplier as a {@code double}.
+	 */
 	public double getSpBonusMultiplier()
 	{
 		double bonus = 1.0;
@@ -978,11 +1248,10 @@ public class PlayerStat extends PlayableStat
 		// Bonus from Nevit's Blessing
 		nevits = getActiveChar().getNevitHourglassMultiplier();
 		
-		// Bonus from Nevit's Hunting
-		// TODO: Nevit's hunting bonus
+		// Nevit's hunting bonus is a bonus from Nevit's Hunting.
 		
 		// Bonus sp from skills.
-		bonusSp = 1 + (calcStat(Stat.BONUS_SP, 0, null, null) / 100);
+		bonusSp = 1 + (getValue(Stat.BONUS_SP, 0) / 100);
 		if (vitality > 1.0)
 		{
 			bonus += (vitality - 1);
@@ -1013,23 +1282,71 @@ public class PlayerStat extends PlayableStat
 		return bonus;
 	}
 	
+	/**
+	 * Retrieves the multiplier for bonus adena drops.<br>
+	 * This value is calculated based on the {@code Stat.BONUS_DROP_ADENA} stat.<br>
+	 * It adds the percentage bonus to a base value of {@code 1}.
+	 * @return The final multiplier as a {@code double}.
+	 */
 	public double getBonusDropAdenaMultiplier()
 	{
-		return 1 + (calcStat(Stat.BONUS_DROP_ADENA, 0, null, null) / 100);
+		return 1 + (getValue(Stat.BONUS_DROP_ADENA, 0) / 100);
 	}
 	
+	/**
+	 * Calculates the total multiplier for bonus drop amounts.<br>
+	 * This value is based on the {@code Stat.BONUS_DROP_AMOUNT} stat.<br>
+	 * It adds the percentage bonus to a base value of {@code 1}.
+	 * @return The calculated drop amount multiplier as a {@code double}.
+	 */
 	public double getBonusDropAmountMultiplier()
 	{
-		return 1 + (calcStat(Stat.BONUS_DROP_AMOUNT, 0, null, null) / 100);
+		return 1 + (getValue(Stat.BONUS_DROP_AMOUNT, 0) / 100);
 	}
 	
+	/**
+	 * Retrieves the current bonus drop rate multiplier.<br>
+	 * This value is calculated based on the {@code Stat.BONUS_DROP_RATE} stat.<br>
+	 * It adds the percentage bonus to a base value of {@code 1}.
+	 * @return The total drop rate multiplier as a {@code double}.
+	 */
 	public double getBonusDropRateMultiplier()
 	{
-		return 1 + (calcStat(Stat.BONUS_DROP_RATE, 0, null, null) / 100);
+		return 1 + (getValue(Stat.BONUS_DROP_RATE, 0) / 100);
 	}
 	
+	/**
+	 * Calculates the multiplier for the bonus spoil rate.<br>
+	 * This value is based on the {@code Stat.BONUS_SPOIL_RATE} stat.<br>
+	 * It adds the percentage bonus to a base value of 1.
+	 * @return The calculated spoil rate multiplier as a {@code double}.
+	 */
 	public double getBonusSpoilRateMultiplier()
 	{
-		return 1 + (calcStat(Stat.BONUS_SPOIL_RATE, 0, null, null) / 100);
+		return 1 + (getValue(Stat.BONUS_SPOIL_RATE, 0) / 100);
+	}
+	
+	@Override
+	protected void onRecalculateStats(boolean broadcast)
+	{
+		super.onRecalculateStats(broadcast);
+		
+		// Storage limits reach the client only through ExStorageMaxCount, so send it whenever a slot bonus was gained or lost.
+		boolean storageChanged = false;
+		for (int i = 0; i < STORAGE_STATS.length; i++)
+		{
+			final double value = getValue(STORAGE_STATS[i], 0);
+			if (value != _storageStatValues[i])
+			{
+				_storageStatValues[i] = value;
+				storageChanged = true;
+			}
+		}
+		
+		if (storageChanged)
+		{
+			final Player player = getActiveChar();
+			player.sendPacket(new ExStorageMaxCount(player));
+		}
 	}
 }

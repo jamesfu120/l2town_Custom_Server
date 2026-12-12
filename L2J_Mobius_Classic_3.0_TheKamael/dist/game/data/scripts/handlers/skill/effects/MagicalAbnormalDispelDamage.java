@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical Abnormal-depending dispel damage effect implementation.
+ * Handles the calculation of dispel damage based on magical abnormal types.<br>
+ * This class implements a specific logic for applying damage when an effect is dispelled.
  * @author Nik
  */
 public class MagicalAbnormalDispelDamage extends AbstractEffect
@@ -36,6 +37,12 @@ public class MagicalAbnormalDispelDamage extends AbstractEffect
 	private final double _power;
 	private final AbnormalType _abnormalType;
 	
+	/**
+	 * Creates a new instance of the {@code MagicalAbnormalDispelDamage} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the power and the specific {@code AbnormalType} for the dispel logic.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public MagicalAbnormalDispelDamage(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -47,24 +54,51 @@ public class MagicalAbnormalDispelDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} fails to evade the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the effect hits, and {@code false} if it is evaded.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a magical dispel.<br>
+	 * This method removes an abnormal status and applies damage to the target.<br>
+	 * It handles special cases like fake death and spirit shots.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

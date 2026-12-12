@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * Seed of Evil (158)
+ */
 public class Q00158_SeedOfEvil extends Quest
 {
 	// Item
@@ -54,7 +57,7 @@ public class Q00158_SeedOfEvil extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30031-04.htm"))
+		if (event.equals("30031-04.htm") && st.isCreated() && (player.getLevel() >= 21))
 		{
 			st.startQuest();
 		}
@@ -84,7 +87,7 @@ public class Q00158_SeedOfEvil extends Quest
 				else
 				{
 					htmltext = "30031-06.htm";
-					takeItems(player, CLAY_TABLET, 1);
+					takeItems(player, CLAY_TABLET, -1);
 					giveItems(player, ENCHANT_ARMOR_D, 1);
 					st.exitQuest(false, true);
 				}

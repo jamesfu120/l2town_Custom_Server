@@ -27,6 +27,10 @@ import java.util.Map;
 import org.l2jmobius.gameserver.entity.item.enums.UpgradeDataType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemEnchantHolder;
 
+/**
+ * This class holds the data for normal equipment upgrades.<br>
+ * It manages the properties and states associated with standard item enhancements.
+ */
 public class EquipmentUpgradeNormalHolder
 {
 	private final int _id;
@@ -38,19 +42,18 @@ public class EquipmentUpgradeNormalHolder
 	private final Map<UpgradeDataType, List<ItemEnchantHolder>> _items = new HashMap<>();
 	
 	/**
-	 * @implNote Holder for "UpgradeNormal" equipment system; <list>
-	 *           <li>Final Holder will be have getter getItems which get UpgradeDataType;</li>
-	 *           <li>Don't forget to check in isHasCategory category type in getItems, for don`t get null or empty collections;</li> </list>
-	 * @param id Upgrade ID in DAT file; (yep, duplication);
-	 * @param type Upgrade type in DAT file (1 / 2 (used in classic);
-	 * @param commission Default Adena count, needed for make "Transformation";
-	 * @param chance Success chance of made "Transformation";
-	 * @param initialItem Item for upgrade; (cannot be empty)
-	 * @param materialItems Materials for upgrade; (can be empty)
-	 * @param onSuccessItems Items, which player gets if RND will be < chance (if win);
-	 * @param onFailureItems Items, which player gets if RND will be > chance (if lose);
-	 * @param chanceToReceiveBonusItems Chance to obtain additional reward on Success (if win);
-	 * @param bonusItems Bonus Items;
+	 * Creates a new instance of {@code EquipmentUpgradeNormalHolder}.<br>
+	 * This constructor initializes all data for a normal equipment upgrade.
+	 * @param id The unique ID from the DAT file.
+	 * @param type The upgrade type from the DAT file.
+	 * @param commission The default Adena cost required for the transformation.
+	 * @param chance The success probability of the transformation.
+	 * @param initialItem The base item to be upgraded.
+	 * @param materialItems The list of materials required for the upgrade.
+	 * @param onSuccessItems The items granted if the upgrade succeeds.
+	 * @param onFailureItems The items granted if the upgrade fails.
+	 * @param chanceToReceiveBonusItems The probability of receiving extra bonus items.
+	 * @param bonusItems The list of potential bonus items to receive.
 	 */
 	public EquipmentUpgradeNormalHolder(int id, int type, long commission, double chance, ItemEnchantHolder initialItem, List<ItemEnchantHolder> materialItems, List<ItemEnchantHolder> onSuccessItems, List<ItemEnchantHolder> onFailureItems, double chanceToReceiveBonusItems, List<ItemEnchantHolder> bonusItems)
 	{
@@ -77,41 +80,84 @@ public class EquipmentUpgradeNormalHolder
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this upgrade.<br>
+	 * This value corresponds to the ID defined in the DAT file.
+	 * @return The {@code int} identifier of the upgrade.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the type of the equipment upgrade.<br>
+	 * This value corresponds to the type defined in the DAT file.
+	 * @return The integer value representing the upgrade type.
+	 */
 	public int getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the commission cost for this upgrade.<br>
+	 * This value represents the default amount of Adena required.
+	 * @return The commission amount as a {@code long}.
+	 */
 	public long getCommission()
 	{
 		return _commission;
 	}
 	
+	/**
+	 * Retrieves the success chance for this upgrade.<br>
+	 * The value represents the probability of a successful transformation.
+	 * @return The success chance as a {@code double}.
+	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Retrieves the base item required for this upgrade.<br>
+	 * This method returns the {@code ItemEnchantHolder} associated with the initial item.
+	 * @return The {@code ItemEnchantHolder} of the initial item.
+	 */
 	public ItemEnchantHolder getInitialItem()
 	{
 		return _initialItem;
 	}
 	
+	/**
+	 * Retrieves the probability of receiving bonus items.<br>
+	 * This value represents a percentage chance for the upgrade process.
+	 * @return The success chance as a {@code double}.
+	 */
 	public double getChanceToReceiveBonusItems()
 	{
 		return _chanceToReceiveBonusItems;
 	}
 	
+	/**
+	 * Retrieves the list of items associated with a specific upgrade type.<br>
+	 * This method looks up the {@code UpgradeDataType} in the internal map.
+	 * @param upgradeDataType The type of upgrade to filter by.
+	 * @return A {@code List} of {@code ItemEnchantHolder} objects, or {@code null} if no items exist for that type.
+	 */
 	public List<ItemEnchantHolder> getItems(UpgradeDataType upgradeDataType)
 	{
 		return _items.get(upgradeDataType);
 	}
 	
+	/**
+	 * Checks if the upgrade holder contains a specific category.<br>
+	 * It returns {@code true} if the category exists in the items map.<br>
+	 * It returns {@code false} if the map is empty or does not contain the key.
+	 * @param upgradeDataType The {@code UpgradeDataType} to check for.
+	 * @return {@code true} if the category is present, otherwise {@code false}.
+	 */
 	public boolean isHasCategory(UpgradeDataType upgradeDataType)
 	{
 		if (_items.isEmpty())

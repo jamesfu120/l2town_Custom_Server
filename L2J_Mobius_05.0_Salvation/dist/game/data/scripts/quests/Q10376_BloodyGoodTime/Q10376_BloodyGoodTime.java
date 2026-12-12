@@ -24,7 +24,6 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -38,7 +37,7 @@ import quests.Q10375_SuccubusDisciples.Q10375_SuccubusDisciples;
 /**
  * Bloody Good Time (10376)
  * @URL https://l2wiki.com/Bloody_Good_Time
- * @author Gigi
+ * @author Gigi, Trevor The Third, Mobius
  */
 public class Q10376_BloodyGoodTime extends Quest
 {
@@ -47,7 +46,13 @@ public class Q10376_BloodyGoodTime extends Quest
 	private static final int CASCA = 32139;
 	private static final int AGNES = 31588;
 	private static final int ANDREI = 31292;
-	private static final int MOB_BLOODY_VEIN = 27481;
+	private static final int SUCCUBUS_LORD_BLOOD_THIRST = 27481;
+	
+	// Items
+	private static final int MAGIC_RUNE_CLIP = 32700;
+	
+	// Location
+	private static final Location RETURN_LOC = new Location(178648, -84903, -7216);
 	
 	// Misc
 	private static final int MIN_LEVEL = 80;
@@ -55,12 +60,7 @@ public class Q10376_BloodyGoodTime extends Quest
 	// Reward
 	private static final int EXP_REWARD = 121297500;
 	private static final int SP_REWARD = 29111;
-	
-	// Items
-	private static final ItemHolder REWARD_MAGIC_RUNE_CLIP = new ItemHolder(32700, 1);
-	
-	// Location
-	private static final Location RETURN_LOC = new Location(178648, -84903, -7216);
+	private static final int RUNE_CLIP_REWARD = 1;
 	
 	public Q10376_BloodyGoodTime()
 	{
@@ -68,9 +68,10 @@ public class Q10376_BloodyGoodTime extends Quest
 		addStartNpc(ZENYA);
 		addTalkId(ZENYA, CASCA, AGNES, ANDREI);
 		addFirstTalkId(CASCA);
-		addKillId(MOB_BLOODY_VEIN);
-		addCondMinLevel(MIN_LEVEL, "noLevel.html");
-		addCondCompletedQuest(Q10375_SuccubusDisciples.class.getSimpleName(), "restriction.html");
+		addKillId(SUCCUBUS_LORD_BLOOD_THIRST);
+		addCondMinLevel(MIN_LEVEL, "conditions.htm");
+		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "conditions.htm");
+		addCondCompletedQuest(Q10375_SuccubusDisciples.class.getSimpleName(), "conditions.htm");
 	}
 	
 	@Override
@@ -99,7 +100,14 @@ public class Q10376_BloodyGoodTime extends Quest
 			}
 			case "32140-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = "32140-06.html";
 				break;
 			}
@@ -137,9 +145,14 @@ public class Q10376_BloodyGoodTime extends Quest
 			}
 			case "31292-03.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
+				giveItems(player, MAGIC_RUNE_CLIP, RUNE_CLIP_REWARD);
 				addExpAndSp(player, EXP_REWARD, SP_REWARD);
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.WELL_DONE_I_WAS_RIGHT_TO_ENTRUST_THIS_TO_YOU));
-				giveItems(player, REWARD_MAGIC_RUNE_CLIP);
 				htmltext = event;
 				qs.exitQuest(false, true);
 			}
@@ -159,76 +172,81 @@ public class Q10376_BloodyGoodTime extends Quest
 			htmltext = getAlreadyCompletedMsg(player);
 		}
 		
-		switch (npc.getId())
+		switch (qs.getState())
 		{
-			case ZENYA:
+			case State.CREATED:
 			{
-				switch (qs.getState())
+				switch (npc.getId())
 				{
-					case State.CREATED:
+					case ZENYA:
 					{
-						if (player.isInCategory(CategoryType.FOURTH_CLASS_GROUP))
+						htmltext = "32140-01.htm";
+						break;
+					}
+				}
+				break;
+			}
+			case State.STARTED:
+			{
+				switch (npc.getId())
+				{
+					case ZENYA:
+					{
+						htmltext = "32140-07.html";
+						break;
+					}
+					case CASCA:
+					{
+						switch (qs.getCond())
 						{
-							return "32140-01.htm";
+							case 1:
+							{
+								htmltext = "32139-01.html";
+								break;
+							}
+							case 2:
+							{
+								htmltext = "32139-03.html";
+								break;
+							}
+							case 3:
+							{
+								htmltext = "32139-04.html";
+								break;
+							}
+							case 4:
+							{
+								htmltext = "32139-06.html";
+								break;
+							}
 						}
-						
-						return "32140-03.html";
 					}
-					case State.STARTED:
+					case AGNES:
 					{
-						return "32140-07.html";
+						if (qs.isCond(5))
+						{
+							htmltext = "31588-01.html";
+						}
+						else if (qs.isCond(6))
+						{
+							htmltext = "31588-03.html";
+						}
+						break;
 					}
-					case State.COMPLETED:
+					case ANDREI:
 					{
-						return "32140-05.htm";
+						if (qs.isCond(6))
+						{
+							htmltext = "31292-01.htm";
+						}
+						break;
 					}
 				}
 				break;
 			}
-			case CASCA:
+			case State.COMPLETED:
 			{
-				if (qs.isStarted())
-				{
-					if (qs.isCond(1))
-					{
-						return "32139-01.html";
-					}
-					else if (qs.isCond(2))
-					{
-						return "32139-03.html";
-					}
-					else if (qs.isCond(3))
-					{
-						return "32139-04.html";
-					}
-					else if (qs.isCond(4))
-					{
-						return "32139-06.html";
-					}
-				}
-				break;
-			}
-			case AGNES:
-			{
-				if (qs.isStarted())
-				{
-					if (qs.isCond(5))
-					{
-						htmltext = "31588-01.html";
-					}
-					else if (qs.isCond(6))
-					{
-						htmltext = "31588-03.html";
-					}
-				}
-				break;
-			}
-			case ANDREI:
-			{
-				if (qs.isStarted() && qs.isCond(6))
-				{
-					htmltext = "31292-01.htm";
-				}
+				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}

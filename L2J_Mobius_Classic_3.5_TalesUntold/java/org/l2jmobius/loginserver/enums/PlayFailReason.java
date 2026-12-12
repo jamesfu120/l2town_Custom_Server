@@ -20,6 +20,9 @@
  */
 package org.l2jmobius.loginserver.enums;
 
+/**
+ * Reasons entering the game world can fail, each mapped to a protocol error code.
+ */
 public enum PlayFailReason
 {
 	REASON_NO_MESSAGE(0x00),
@@ -64,11 +67,19 @@ public enum PlayFailReason
 	
 	private final int _code;
 	
+	/**
+	 * Maps an integer code to a play failure reason.
+	 * @param code numeric identifier for this reason
+	 */
 	PlayFailReason(int code)
 	{
 		_code = code;
 	}
 	
+	/**
+	 * Returns the numeric code for this play failure reason.
+	 * @return the associated integer code
+	 */
 	public int getCode()
 	{
 		return _code;

@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListDelete
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from a client to remove a specific member from a pledge.<br>
+ * This packet is used by clan leaders or officers to manage their pledge membership.
  */
 public class RequestOustPledgeMember extends ClientPacket
 {

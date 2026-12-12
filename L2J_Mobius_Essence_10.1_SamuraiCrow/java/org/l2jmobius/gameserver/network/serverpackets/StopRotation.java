@@ -24,12 +24,23 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet instructs the client to stop rotating a character.<br>
+ * It is used to synchronize rotation states between the server and the client.
+ */
 public class StopRotation extends ServerPacket
 {
 	private final int _objectId;
 	private final int _degree;
 	private final int _speed;
 	
+	/**
+	 * Stops the rotation of a specific game object.<br>
+	 * This packet updates the orientation and movement state.
+	 * @param objectId The unique identifier of the target object.
+	 * @param degree The final angle for the object's rotation.
+	 * @param speed The current rotation speed to be set to 0.
+	 */
 	public StopRotation(int objectId, int degree, int speed)
 	{
 		_objectId = objectId;

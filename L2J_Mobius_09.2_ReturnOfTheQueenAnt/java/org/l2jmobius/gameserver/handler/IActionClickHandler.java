@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 
+/**
+ * Defines the logic for handling interactions when a player clicks on an object in the game world.<br>
+ * This interface allows for custom behaviors to be triggered by {@code WorldObject} interactions.
+ */
 public interface IActionClickHandler
 {
 	Logger LOGGER = Logger.getLogger(IActionClickHandler.class.getName());

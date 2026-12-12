@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet contains information about a specific character in the extended ranking system.<br>
+ * It is used to send detailed statistics and data to the client for displaying rank details.
  * @author NviX
  */
 public class ExRankingCharInfo extends ServerPacket
@@ -40,6 +42,11 @@ public class ExRankingCharInfo extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExRankingCharInfo} packet for a specific player.<br>
+	 * This constructor initializes the required ranking data from the {@code RankManager}.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExRankingCharInfo(Player player)
 	{
 		_player = player;

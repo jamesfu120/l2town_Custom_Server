@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * This class handles the client request to record information about a specific object.<br>
+ * It is used by the server to process data sent from the client regarding {@code WorldObject} or {@code Creature} entities.
+ */
 public class RequestRecordInfo extends ClientPacket
 {
 	@Override
@@ -50,8 +54,7 @@ public class RequestRecordInfo extends ClientPacket
 				
 				if (object.isCreature())
 				{
-					// Update the state of the Creature object client side by sending Server->Client packet
-					// MoveToPawn/MoveToLocation and AutoAttackStart to the Player
+					// Update the creature's client-side state by sending the MoveToPawn, MoveToLocation, and AutoAttackStart packets from the server to the player.
 					final Creature creature = object.asCreature();
 					if (creature.hasAI())
 					{

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code MightyChaosGolem} boss.<br>
+ * It handles the logic for its actions, movements, and combat patterns during gameplay.
  * @author Tanatos
  */
 public class MightyChaosGolem extends Script
@@ -53,6 +55,11 @@ public class MightyChaosGolem extends Script
 	
 	private int _location;
 	
+	/**
+	 * Initializes the {@code MightyChaosGolem} script.<br>
+	 * This constructor schedules all required spawn events.<br>
+	 * It logs the scheduled spawn times to the server console.
+	 */
 	private MightyChaosGolem()
 	{
 		for (SpawnEvent event : SPAWN_EVENTS)
@@ -63,8 +70,16 @@ public class MightyChaosGolem extends Script
 		LOGGER.info("Mighty Chaos Golem will spawn at 13:00, 16:00 and 20:00.");
 	}
 	
+	/**
+	 * Handles specific events for the {@code MightyChaosGolem} script.<br>
+	 * This method checks if the provided {@code event} matches a known spawn trigger.<br>
+	 * If a match is found, it spawns a new boss at a random location and schedules the next event.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		for (SpawnEvent spawnEvent : SPAWN_EVENTS)
 		{
@@ -77,14 +92,18 @@ public class MightyChaosGolem extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Schedules a new entity to appear at a specific time.<br>
+	 * This method calculates the delay based on the {@code SpawnEvent} data.<br>
+	 * It then starts a quest timer to trigger the spawn.
+	 * @param spawnEvent The event containing the name and time for the spawn.
+	 */
 	private void scheduleSpawn(SpawnEvent spawnEvent)
 	{
 		final Calendar time = TimeUtil.getNextTime(spawnEvent.hour, spawnEvent.minute);
-		startQuestTimer(spawnEvent.name, time.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startScriptTimer(spawnEvent.name, time.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
 	private static class SpawnEvent
@@ -101,6 +120,11 @@ public class MightyChaosGolem extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code MightyChaosGolem} class.<br>
+	 * It initializes a new instance of the script to start the process.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new MightyChaosGolem();

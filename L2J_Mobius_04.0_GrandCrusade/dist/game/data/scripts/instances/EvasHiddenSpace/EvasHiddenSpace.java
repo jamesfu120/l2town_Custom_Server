@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10369_NoblesseSoulTesting.Q10369_NoblesseSoulTesting;
 
 /**
- * Eva's Hidden Space instance zone.
+ * Defines the logic and behavior for the {@code EvasHiddenSpace} instance zone.<br>
+ * This class handles the script execution for Eva's Hidden Space area.
  * @author Gladicek, St3eT
  */
 public class EvasHiddenSpace extends InstanceScript
@@ -37,6 +38,10 @@ public class EvasHiddenSpace extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 217;
 	
+	/**
+	 * Initializes the {@code EvasHiddenSpace} instance script.<br>
+	 * Sets up the required NPCs and talk IDs for the zone.
+	 */
 	public EvasHiddenSpace()
 	{
 		super(TEMPLATE_ID);
@@ -45,6 +50,14 @@ public class EvasHiddenSpace extends InstanceScript
 		addFirstTalkId(EVAS_AVATAR);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It manages entering and exiting the zone based on quest progress.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} containing the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -85,6 +98,11 @@ public class EvasHiddenSpace extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code EvasHiddenSpace} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new EvasHiddenSpace();

@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client about the current observation mode.<br>
+ * It is used to synchronize how entities are rendered or tracked by the player.
+ */
 public class ObservationMode extends ServerPacket
 {
 	private final Location _loc;
 	
+	/**
+	 * Creates a new {@code ObservationMode} packet.<br>
+	 * This constructor sets the location for the observation.
+	 * @param loc The {@code Location} where the observation occurs.
+	 */
 	public ObservationMode(Location loc)
 	{
 		_loc = loc;

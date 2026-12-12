@@ -405,7 +405,8 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1200</hitTime>
 		<isMagic>1</isMagic>
-		<mpConsume>30</mpConsume>
+		<mpConsume>25</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 	</skill>
 	<skill id="16357" toLevel="2" name="Dimensional Barrier">
 		<!-- Monster's P./M. Atk. and P./M. Def. increase. -->

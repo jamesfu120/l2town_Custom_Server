@@ -23,24 +23,39 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give SP effect implementation.
+ * Instant effect that grants SP to the effector when both it and the effected are alive players.
  * @author Adry_85
  */
 public class GiveSp extends AbstractEffect
 {
 	private final int _sp;
 	
+	/**
+	 * Creates a {@code GiveSp} effect reading the SP amount from the skill parameters.
+	 * @param params The {@code StatSet} of skill parameters.
+	 */
 	public GiveSp(StatSet params)
 	{
 		_sp = params.getInt("sp", 0);
 	}
 	
+	/**
+	 * Indicates whether this effect applies instantly.
+	 * @return {@code true} always.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Grants the configured SP to the effector when both it and the effected are players and the effected is alive.
+	 * @param effector The {@code Creature} applying the effect.
+	 * @param effected The {@code Creature} the effect is applied to.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

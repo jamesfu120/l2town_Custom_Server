@@ -20,7 +20,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="12" id="2130" />
 		<!-- Adena -->
-		<ingredient count="12000" id="57" />
+		<ingredient count="12000" id="57" isTaxIngredient="true" />
 		<!-- Shining Canine -->
 		<production count="1" id="3439" />
 	</item>
@@ -30,7 +30,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="16" id="2130" />
 		<!-- Adena -->
-		<ingredient count="16200" id="57" />
+		<ingredient count="16200" id="57" isTaxIngredient="true" />
 		<!-- Ghost Canine -->
 		<production count="1" id="3902" />
 	</item>
@@ -38,9 +38,9 @@
 		<!-- Ghost Canine -->
 		<ingredient count="1" id="3902" />
 		<!-- Gemstone D -->
-		<ingredient count="24" id="2130" />
+		<ingredient count="23" id="2130" />
 		<!-- Adena -->
-		<ingredient count="23400" id="57" />
+		<ingredient count="23400" id="57" isTaxIngredient="true" />
 		<!-- Mithril Canine -->
 		<production count="1" id="3903" />
 	</item>
@@ -50,7 +50,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="36" id="2130" />
 		<!-- Adena -->
-		<ingredient count="36000" id="57" />
+		<ingredient count="36000" id="57" isTaxIngredient="true" />
 		<!-- Sylvan Canine -->
 		<production count="1" id="3904" />
 	</item>
@@ -60,7 +60,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="48" id="2130" />
 		<!-- Adena -->
-		<ingredient count="48000" id="57" />
+		<ingredient count="48000" id="57" isTaxIngredient="true" />
 		<!-- Orikarukon Canine -->
 		<production count="1" id="3905" />
 	</item>
@@ -70,7 +70,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="66" id="2130" />
 		<!-- Adena -->
-		<ingredient count="66000" id="57" />
+		<ingredient count="76000" id="57" isTaxIngredient="true" />
 		<!-- Fang of Saltydog -->
 		<production count="1" id="3906" />
 	</item>
@@ -80,7 +80,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="60" id="2130" />
 		<!-- Adena -->
-		<ingredient count="60000" id="57" />
+		<ingredient count="60000" id="57" isTaxIngredient="true" />
 		<!-- Fang of Cerberus -->
 		<production count="1" id="3907" />
 	</item>
@@ -90,7 +90,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="24" id="2131" />
 		<!-- Adena -->
-		<ingredient count="72000" id="57" />
+		<ingredient count="72000" id="57" isTaxIngredient="true" />
 		<!-- Fang of Coyote -->
 		<production count="1" id="3908" />
 	</item>
@@ -100,7 +100,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="30" id="2131" />
 		<!-- Adena -->
-		<ingredient count="90000" id="57" />
+		<ingredient count="90000" id="57" isTaxIngredient="true" />
 		<!-- Crystallized Ice Canine -->
 		<production count="1" id="3909" />
 	</item>
@@ -110,7 +110,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="76" id="2131" />
 		<!-- Adena -->
-		<ingredient count="228000" id="57" />
+		<ingredient count="228000" id="57" isTaxIngredient="true" />
 		<!-- Fang of the Blue Wolf -->
 		<production count="1" id="3910" />
 	</item>
@@ -120,7 +120,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="80" id="2131" />
 		<!-- Adena -->
-		<ingredient count="240000" id="57" />
+		<ingredient count="240000" id="57" isTaxIngredient="true" />
 		<!-- Fang of Fenrir -->
 		<production count="1" id="3911" />
 	</item>
@@ -130,7 +130,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="66" id="2130" />
 		<!-- Adena -->
-		<ingredient count="66000" id="57" />
+		<ingredient count="66000" id="57" isTaxIngredient="true" />
 		<!-- Viperbite -->
 		<production count="1" id="3920" />
 	</item>
@@ -140,7 +140,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="66" id="2130" />
 		<!-- Adena -->
-		<ingredient count="66000" id="57" />
+		<ingredient count="66000" id="57" isTaxIngredient="true" />
 		<!-- Shadow Fang -->
 		<production count="1" id="3921" />
 	</item>
@@ -150,7 +150,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="30" id="2131" />
 		<!-- Adena -->
-		<ingredient count="90000" id="57" />
+		<ingredient count="90000" id="57" isTaxIngredient="true" />
 		<!-- Alya Fang -->
 		<production count="1" id="3922" />
 	</item>
@@ -160,7 +160,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="38" id="2131" />
 		<!-- Adena -->
-		<ingredient count="114000" id="57" />
+		<ingredient count="114000" id="57" isTaxIngredient="true" />
 		<!-- Torturer -->
 		<production count="1" id="3923" />
 	</item>
@@ -170,7 +170,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="68" id="2131" />
 		<!-- Adena -->
-		<ingredient count="204000" id="57" />
+		<ingredient count="204000" id="57" isTaxIngredient="true" />
 		<!-- Unuk Alhay Fang -->
 		<production count="1" id="3924" />
 	</item>
@@ -180,7 +180,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="100" id="2131" />
 		<!-- Adena -->
-		<ingredient count="300000" id="57" />
+		<ingredient count="300000" id="57" isTaxIngredient="true" />
 		<!-- Antiplague -->
 		<production count="1" id="3925" />
 	</item>
@@ -190,7 +190,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="42" id="2132" />
 		<!-- Adena -->
-		<ingredient count="420000" id="57" />
+		<ingredient count="420000" id="57" isTaxIngredient="true" />
 		<!-- Serpentine Grinder -->
 		<production count="1" id="5187" />
 	</item>
@@ -198,9 +198,9 @@
 		<!-- Serpentine Grinder -->
 		<ingredient count="1" id="5187" />
 		<!-- Gemstone B -->
-		<ingredient count="66" id="2132" />
+		<ingredient count="33" id="2132" />
 		<!-- Adena -->
-		<ingredient count="660000" id="57" />
+		<ingredient count="660000" id="57" isTaxIngredient="true" />
 		<!-- Fang of Dahak -->
 		<production count="1" id="5188" />
 	</item>
@@ -210,7 +210,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="90" id="2132" />
 		<!-- Adena -->
-		<ingredient count="900000" id="57" />
+		<ingredient count="900000" id="57" isTaxIngredient="true" />
 		<!-- Crimson Blood Fang -->
 		<production count="1" id="5189" />
 	</item>
@@ -220,7 +220,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="144" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1440000" id="57" />
+		<ingredient count="1440000" id="57" isTaxIngredient="true" />
 		<!-- Draconic Chopper -->
 		<production count="1" id="5190" />
 	</item>
@@ -230,7 +230,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="162" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1620000" id="57" />
+		<ingredient count="1620000" id="57" isTaxIngredient="true" />
 		<!-- Diabolic Grinder -->
 		<production count="1" id="5191" />
 	</item>
@@ -240,7 +240,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="42" id="2132" />
 		<!-- Adena -->
-		<ingredient count="420000" id="57" />
+		<ingredient count="420000" id="57" isTaxIngredient="true" />
 		<!-- Drake Horn -->
 		<production count="1" id="5177" />
 	</item>
@@ -250,7 +250,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="66" id="2132" />
 		<!-- Adena -->
-		<ingredient count="660000" id="57" />
+		<ingredient count="660000" id="57" isTaxIngredient="true" />
 		<!-- Assault Alicorn -->
 		<production count="1" id="5178" />
 	</item>
@@ -260,7 +260,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="90" id="2132" />
 		<!-- Adena -->
-		<ingredient count="900000" id="57" />
+		<ingredient count="900000" id="57" isTaxIngredient="true" />
 		<!-- Draconic Slicer -->
 		<production count="1" id="5179" />
 	</item>
@@ -270,7 +270,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="144" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1440000" id="57" />
+		<ingredient count="1440000" id="57" isTaxIngredient="true" />
 		<!-- Ohpdian Lance -->
 		<production count="1" id="5180" />
 	</item>
@@ -280,7 +280,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="162" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1620000" id="57" />
+		<ingredient count="1620000" id="57" isTaxIngredient="true" />
 		<!-- Diamond Drill -->
 		<production count="1" id="5181" />
 	</item>
@@ -290,7 +290,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="107" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1072000" id="57" />
+		<ingredient count="1072000" id="57" isTaxIngredient="true" />
 		<!-- Enchanted Wolf Fang -->
 		<production count="1" id="9656" />
 	</item>
@@ -298,9 +298,9 @@
 		<!-- Enchanted Wolf Fang -->
 		<ingredient count="1" id="9656" />
 		<!-- Gemstone B -->
-		<ingredient count="204" id="2132" />
+		<ingredient count="203" id="2132" />
 		<!-- Adena -->
-		<ingredient count="2035000" id="57" />
+		<ingredient count="2030000" id="57" isTaxIngredient="true" />
 		<!-- Enchanted Coyote Fang -->
 		<production count="1" id="9657" />
 	</item>
@@ -308,9 +308,9 @@
 		<!-- Enchanted Coyote Fang -->
 		<ingredient count="1" id="9657" />
 		<!-- Gemstone B -->
-		<ingredient count="387" id="2132" />
+		<ingredient count="386" id="2132" />
 		<!-- Adena -->
-		<ingredient count="3865000" id="57" />
+		<ingredient count="3860000" id="57" isTaxIngredient="true" />
 		<!-- Enchanted Saltydog Fang -->
 		<production count="1" id="9658" />
 	</item>
@@ -320,7 +320,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="546" id="2132" />
 		<!-- Adena -->
-		<ingredient count="5460000" id="57" />
+		<ingredient count="5460000" id="57" isTaxIngredient="true" />
 		<!-- Enchanted Cerberus Fang -->
 		<production count="1" id="9659" />
 	</item>
@@ -328,9 +328,9 @@
 		<!-- Enchanted Cerberus Fang -->
 		<ingredient count="1" id="9659" />
 		<!-- Gemstone B -->
-		<ingredient count="1079" id="2132" />
+		<ingredient count="2157" id="2132" />
 		<!-- Adena -->
-		<ingredient count="10785000" id="57" />
+		<ingredient count="10780000" id="57" isTaxIngredient="true" />
 		<!-- Orichalcum Fang -->
 		<production count="1" id="9660" />
 	</item>
@@ -338,9 +338,9 @@
 		<!-- Orichalcum Fang -->
 		<ingredient count="1" id="9660" />
 		<!-- Gemstone B -->
-		<ingredient count="2008" id="2132" />
+		<ingredient count="1078" id="2132" />
 		<!-- Adena -->
-		<ingredient count="20075000" id="57" />
+		<ingredient count="20070000" id="57" isTaxIngredient="true" />
 		<!-- Enchanted Fenrir Fang -->
 		<production count="1" id="9661" />
 	</item>
@@ -350,7 +350,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="7" id="2130" />
 		<!-- Adena -->
-		<ingredient count="6600" id="57" />
+		<ingredient count="6600" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Hide Armor -->
 		<production count="1" id="3891" />
 	</item>
@@ -358,9 +358,9 @@
 		<!-- Wolf's Hide Armor -->
 		<ingredient count="1" id="3891" />
 		<!-- Gemstone D -->
-		<ingredient count="9" id="2130" />
+		<ingredient count="8" id="2130" />
 		<!-- Adena -->
-		<ingredient count="8400" id="57" />
+		<ingredient count="8400" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Hard Leather Armor -->
 		<production count="1" id="3892" />
 	</item>
@@ -370,7 +370,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="14" id="2130" />
 		<!-- Adena -->
-		<ingredient count="13800" id="57" />
+		<ingredient count="13800" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Wooden Armor -->
 		<production count="1" id="3893" />
 	</item>
@@ -380,7 +380,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="19" id="2130" />
 		<!-- Adena -->
-		<ingredient count="19200" id="57" />
+		<ingredient count="19200" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Ring Mail -->
 		<production count="1" id="3894" />
 	</item>
@@ -390,7 +390,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="26" id="2130" />
 		<!-- Adena -->
-		<ingredient count="25800" id="57" />
+		<ingredient count="25800" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Bone Armor -->
 		<production count="1" id="3895" />
 	</item>
@@ -400,7 +400,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="42" id="2130" />
 		<!-- Adena -->
-		<ingredient count="42000" id="57" />
+		<ingredient count="42000" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Scale Mail -->
 		<production count="1" id="3896" />
 	</item>
@@ -410,7 +410,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="36" id="2130" />
 		<!-- Adena -->
-		<ingredient count="36000" id="57" />
+		<ingredient count="36000" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Bronze Armor -->
 		<production count="1" id="3897" />
 	</item>
@@ -420,7 +420,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="42" id="2130" />
 		<!-- Adena -->
-		<ingredient count="42000" id="57" />
+		<ingredient count="42000" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Plate Mail -->
 		<production count="1" id="3898" />
 	</item>
@@ -428,9 +428,9 @@
 		<!-- Wolf's Plate Mail -->
 		<ingredient count="1" id="3898" />
 		<!-- Gemstone C -->
-		<ingredient count="16" id="2131" />
+		<ingredient count="18" id="2131" />
 		<!-- Adena -->
-		<ingredient count="54000" id="57" />
+		<ingredient count="54000" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Steel Armor -->
 		<production count="1" id="3899" />
 	</item>
@@ -440,7 +440,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="44" id="2131" />
 		<!-- Adena -->
-		<ingredient count="132000" id="57" />
+		<ingredient count="132000" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Luxury Plate -->
 		<production count="1" id="3900" />
 	</item>
@@ -450,7 +450,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="60" id="2131" />
 		<!-- Adena -->
-		<ingredient count="180000" id="57" />
+		<ingredient count="180000" id="57" isTaxIngredient="true" />
 		<!-- Wolf's Mithril Armor -->
 		<production count="1" id="3901" />
 	</item>
@@ -460,7 +460,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="66" id="2130" />
 		<!-- Adena -->
-		<ingredient count="66000" id="57" />
+		<ingredient count="66000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Scale Mail -->
 		<production count="1" id="3913" />
 	</item>
@@ -470,7 +470,7 @@
 		<!-- Gemstone D -->
 		<ingredient count="66" id="2130" />
 		<!-- Adena -->
-		<ingredient count="66000" id="57" />
+		<ingredient count="66000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Brigandine -->
 		<production count="1" id="3914" />
 	</item>
@@ -480,7 +480,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="30" id="2131" />
 		<!-- Adena -->
-		<ingredient count="90000" id="57" />
+		<ingredient count="90000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Bronze Coat -->
 		<production count="1" id="3915" />
 	</item>
@@ -490,7 +490,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="38" id="2131" />
 		<!-- Adena -->
-		<ingredient count="114000" id="57" />
+		<ingredient count="114000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Steel Coat -->
 		<production count="1" id="3916" />
 	</item>
@@ -500,7 +500,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="68" id="2131" />
 		<!-- Adena -->
-		<ingredient count="204000" id="57" />
+		<ingredient count="204000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Shadowplate -->
 		<production count="1" id="3917" />
 	</item>
@@ -510,7 +510,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="100" id="2131" />
 		<!-- Adena -->
-		<ingredient count="300000" id="57" />
+		<ingredient count="300000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Mithril Coat -->
 		<production count="1" id="3918" />
 	</item>
@@ -520,7 +520,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="42" id="2132" />
 		<!-- Adena -->
-		<ingredient count="420000" id="57" />
+		<ingredient count="420000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Gorgon Coat -->
 		<production count="1" id="5182" />
 	</item>
@@ -530,7 +530,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="66" id="2132" />
 		<!-- Adena -->
-		<ingredient count="660000" id="57" />
+		<ingredient count="660000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Ophidian Plate -->
 		<production count="1" id="5183" />
 	</item>
@@ -540,7 +540,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="90" id="2132" />
 		<!-- Adena -->
-		<ingredient count="900000" id="57" />
+		<ingredient count="900000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Crimson Plate -->
 		<production count="1" id="5184" />
 	</item>
@@ -550,7 +550,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="144" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1440000" id="57" />
+		<ingredient count="1440000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Draconic Plate -->
 		<production count="1" id="5185" />
 	</item>
@@ -560,7 +560,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="162" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1620000" id="57" />
+		<ingredient count="1620000" id="57" isTaxIngredient="true" />
 		<!-- Hatchling's Inferno Plate -->
 		<production count="1" id="5186" />
 	</item>
@@ -570,7 +570,7 @@
 		<!-- Gemstone C -->
 		<ingredient count="140" id="2131" />
 		<!-- Adena -->
-		<ingredient count="420000" id="57" />
+		<ingredient count="420000" id="57" isTaxIngredient="true" />
 		<!-- Brigadine Panzer Coat -->
 		<production count="1" id="5171" />
 	</item>
@@ -580,7 +580,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="66" id="2132" />
 		<!-- Adena -->
-		<ingredient count="660000" id="57" />
+		<ingredient count="660000" id="57" isTaxIngredient="true" />
 		<!-- Draconic Panzer Coat -->
 		<production count="1" id="5172" />
 	</item>
@@ -590,7 +590,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="90" id="2132" />
 		<!-- Adena -->
-		<ingredient count="900000" id="57" />
+		<ingredient count="900000" id="57" isTaxIngredient="true" />
 		<!-- Blood Panzer Coat -->
 		<production count="1" id="5173" />
 	</item>
@@ -600,7 +600,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="144" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1440000" id="57" />
+		<ingredient count="1440000" id="57" isTaxIngredient="true" />
 		<!-- Ophidian Panzer Coat -->
 		<production count="1" id="5174" />
 	</item>
@@ -610,7 +610,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="162" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1620000" id="57" />
+		<ingredient count="1620000" id="57" isTaxIngredient="true" />
 		<!-- Inferno Panzer Coat -->
 		<production count="1" id="5175" />
 	</item>
@@ -620,7 +620,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="47" id="2132" />
 		<!-- Adena -->
-		<ingredient count="469000" id="57" />
+		<ingredient count="469000" id="57" isTaxIngredient="true" />
 		<!-- Great Wolf Scale Armor -->
 		<production count="1" id="9662" />
 	</item>
@@ -630,7 +630,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="113" id="2132" />
 		<!-- Adena -->
-		<ingredient count="1130000" id="57" />
+		<ingredient count="1130000" id="57" isTaxIngredient="true" />
 		<!-- Great Wolf Bronze Armor -->
 		<production count="1" id="9663" />
 	</item>
@@ -638,9 +638,9 @@
 		<!-- Great Wolf Bronze Armor -->
 		<ingredient count="1" id="9663" />
 		<!-- Gemstone B -->
-		<ingredient count="225" id="2132" />
+		<ingredient count="227" id="2132" />
 		<!-- Adena -->
-		<ingredient count="2275000" id="57" />
+		<ingredient count="2270000" id="57" isTaxIngredient="true" />
 		<!-- Great Wolf Plate Armor -->
 		<production count="1" id="9664" />
 	</item>
@@ -650,7 +650,7 @@
 		<!-- Gemstone B -->
 		<ingredient count="353" id="2132" />
 		<!-- Adena -->
-		<ingredient count="3530000" id="57" />
+		<ingredient count="3530000" id="57" isTaxIngredient="true" />
 		<!-- Great Wolf Mithril Armor -->
 		<production count="1" id="9665" />
 	</item>
@@ -658,9 +658,9 @@
 		<!-- Great Wolf Mithril Armor -->
 		<ingredient count="1" id="9665" />
 		<!-- Gemstone B -->
-		<ingredient count="759" id="2132" />
+		<ingredient count="758" id="2132" />
 		<!-- Adena -->
-		<ingredient count="7585000" id="57" />
+		<ingredient count="7580000" id="57" isTaxIngredient="true" />
 		<!-- Great Wolf Oriharukon Armor -->
 		<production count="1" id="9666" />
 	</item>
@@ -668,9 +668,9 @@
 		<!-- Great Wolf Oriharukon Armor -->
 		<ingredient count="1" id="9666" />
 		<!-- Gemstone B -->
-		<ingredient count="1602" id="2132" />
+		<ingredient count="1601" id="2132" />
 		<!-- Adena -->
-		<ingredient count="16015000" id="57" />
+		<ingredient count="16010000" id="57" isTaxIngredient="true" />
 		<!-- Great Wolf Orichalcum Armor -->
 		<production count="1" id="9667" />
 	</item>

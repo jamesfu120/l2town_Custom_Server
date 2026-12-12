@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.bosses.QueenShyeed;
 
@@ -26,8 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Queen Shyeed AI
- * @author malyelfik
+ * This class handles the artificial intelligence for the {@code QueenShyeed} boss.<br>
+ * It manages the boss's behaviors and interactions within the game world.
+ * @author malyelfik, Mobius
  */
 public class QueenShyeed extends Script
 {
@@ -40,18 +45,28 @@ public class QueenShyeed extends Script
 	private static final int RANDOM_RESPAWN = 43200000; // 12 h
 	
 	// Zones
-	// private static final EffectZone MOB_BUFF_ZONE = ZoneManager.getInstance().getZoneById(200103, EffectZone.class);
-	private static final EffectZone MOB_BUFF_DISPLAY_ZONE = ZoneManager.getInstance().getZoneById(200104, EffectZone.class);
-	private static final EffectZone PC_BUFF_ZONE = ZoneManager.getInstance().getZoneById(200105, EffectZone.class);
+	private static final EffectZone MOB_BUFF_ZONE = ZoneManager.getInstance().getZoneByName("22_16_stakato_mob_buff", EffectZone.class);
+	private static final EffectZone MOB_BUFF_DISPLAY_ZONE = ZoneManager.getInstance().getZoneByName("22_16_stakato_mob_buff_display", EffectZone.class);
+	private static final EffectZone PC_BUFF_ZONE = ZoneManager.getInstance().getZoneByName("22_16_stakato_pc_buff", EffectZone.class);
 	
+	/**
+	 * Private constructor for the {@code QueenShyeed} class.<br>
+	 * It initializes the NPC by adding its kill ID and spawning it.
+	 */
 	private QueenShyeed()
 	{
 		addKillId(SHYEED);
 		spawnShyeed();
 	}
 	
+	/**
+	 * Handles the respawn and despawn timers of the {@code QueenShyeed} script.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -70,10 +85,16 @@ public class QueenShyeed extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for restarting the respawn timer.<br>
+	 * It also enables specific zone effects and broadcasts a message.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was triggered by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -82,34 +103,51 @@ public class QueenShyeed extends Script
 		PC_BUFF_ZONE.setEnabled(true);
 	}
 	
+	/**
+	 * Handles the spawning logic for Queen Shyeed.<br>
+	 * Checks if the respawn timer has expired before creating the {@code Npc}.<br>
+	 * Updates the status of various {@code EffectZone} instances during spawn.
+	 */
 	private void spawnShyeed()
 	{
 		final long respawn = GlobalVariablesManager.getInstance().getLong("QueenShyeedRespawn", 0);
 		final long remain = respawn != 0 ? respawn - System.currentTimeMillis() : 0;
 		if (remain > 0)
 		{
-			startQuestTimer("respawn", remain, null, null);
+			PC_BUFF_ZONE.setEnabled(true);
+			startScriptTimer("respawn", remain);
 			return;
 		}
 		
 		final Npc npc = addSpawn(SHYEED, SHYEED_LOC, false, 0);
-		startQuestTimer("despawn", 10800000, npc, null);
+		startScriptTimer("despawn", 10800000, npc);
 		PC_BUFF_ZONE.setEnabled(false);
 		
-		// MOB_BUFF_ZONE.setEnabled(true);
+		MOB_BUFF_ZONE.setEnabled(true);
 		MOB_BUFF_DISPLAY_ZONE.setEnabled(true);
 	}
 	
+	/**
+	 * Initializes the timer for the next boss appearance.<br>
+	 * Calculates a random respawn time based on {@code RESPAWN} and {@code RANDOM_RESPAWN}.<br>
+	 * Updates the global variable {@code QueenShyeedRespawn} with the new timestamp.<br>
+	 * Disables the {@code MOB_BUFF_ZONE} and {@code MOB_BUFF_DISPLAY_ZONE} effects.
+	 */
 	private void startRespawn()
 	{
 		final int respawnTime = RESPAWN - getRandom(RANDOM_RESPAWN);
 		GlobalVariablesManager.getInstance().set("QueenShyeedRespawn", Long.toString(System.currentTimeMillis() + respawnTime));
-		startQuestTimer("respawn", respawnTime, null, null);
+		startScriptTimer("respawn", respawnTime);
 		
-		// MOB_BUFF_ZONE.setEnabled(false);
+		MOB_BUFF_ZONE.setEnabled(false);
 		MOB_BUFF_DISPLAY_ZONE.setEnabled(false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code QueenShyeed} class.<br>
+	 * It initializes a new instance of the {@code QueenShyeed} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new QueenShyeed();

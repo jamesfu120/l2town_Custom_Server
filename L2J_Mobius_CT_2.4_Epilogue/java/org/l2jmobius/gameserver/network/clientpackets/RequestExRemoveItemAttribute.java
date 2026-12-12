@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowBaseAttributeCancelWindow;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
+/**
+ * Handles a request from the client to remove an attribute from an enchanted item.<br>
+ * This packet is used when a player cancels or removes specific attributes from their equipment.
+ */
 public class RequestExRemoveItemAttribute extends ClientPacket
 {
 	private int _objectId;

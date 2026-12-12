@@ -28,12 +28,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet contains a list of unique items obtained from the gacha system.<br>
+ * It is sent to the client to update the inventory display with new rewards.
+ */
 public class UniqueGachaInvenItemList extends ServerPacket
 {
 	private final int _currPage;
 	private final int _maxPages;
 	private final List<Item> _items;
 	
+	/**
+	 * Creates a new {@code UniqueGachaInvenItemList} packet.<br>
+	 * This packet contains the list of items for a specific page in the gacha inventory.
+	 * @param currPage The current page number being displayed.
+	 * @param maxPages The total number of pages available.
+	 * @param items The list of {@code Item} objects to be sent to the client.
+	 */
 	public UniqueGachaInvenItemList(int currPage, int maxPages, List<Item> items)
 	{
 		_currPage = currPage;

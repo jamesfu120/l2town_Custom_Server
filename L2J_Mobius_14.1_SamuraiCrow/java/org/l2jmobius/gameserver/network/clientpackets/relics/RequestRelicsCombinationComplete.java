@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to notify the server that a relic combination process has finished.<br>
+ * It informs the server to finalize the results of the requested action.
  * @author CostyKiller, Mobius
  */
 public class RequestRelicsCombinationComplete extends ClientPacket

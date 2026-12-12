@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets.crossevent;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request specific data for a cross event.<br>
+ * It allows the server to provide necessary information to the player regarding active events.
  * @author Smoto
  */
 public class RequestCrossEventData extends ClientPacket

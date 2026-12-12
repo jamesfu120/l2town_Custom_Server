@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00628_HuntGoldenRam;
 
@@ -24,11 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Hunt of the Golden Ram Mercenary Force (628)
- * @author netvirus, Zoey76
+ * @author Mobius
  */
 public class Q00628_HuntGoldenRam extends Quest
 {
@@ -106,7 +109,7 @@ public class Q00628_HuntGoldenRam extends Quest
 			}
 			case "31554-08.html":
 			{
-				if (getQuestItemsCount(player, SPLINTER_STAKATO_CHITIN) >= REQUIRED_ITEM_COUNT)
+				if (qs.isCond(1) && (getQuestItemsCount(player, SPLINTER_STAKATO_CHITIN) >= REQUIRED_ITEM_COUNT))
 				{
 					giveItems(player, GOLDEN_RAM_BADGE_RECRUIT, 1);
 					takeItems(player, SPLINTER_STAKATO_CHITIN, -1);
@@ -128,6 +131,7 @@ public class Q00628_HuntGoldenRam extends Quest
 			{
 				if (qs.isStarted())
 				{
+					takeItems(player, -1, GOLDEN_RAM_BADGE_RECRUIT, GOLDEN_RAM_BADGE_SOLDIER);
 					qs.exitQuest(true, true);
 					htmltext = event;
 				}
@@ -139,85 +143,82 @@ public class Q00628_HuntGoldenRam extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
-		if ((qs != null) && !qs.isCond(3))
-		{
-			final ItemChanceHolder item = MOBS_DROP_CHANCES.get(npc.getId());
-			if (item.getCount() <= qs.getCond())
-			{
-				giveItemRandomly(qs.getPlayer(), npc, item.getId(), 1, REQUIRED_ITEM_COUNT, item.getChance(), true);
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			htmltext = ((player.getLevel() >= MIN_LEVEL) ? "31554-01.htm" : "31554-02.htm");
+		}
+		else if (qs.isStarted())
+		{
+			final long itemCountSplinter = getQuestItemsCount(player, SPLINTER_STAKATO_CHITIN);
+			switch (qs.getCond())
 			{
-				htmltext = ((player.getLevel() >= MIN_LEVEL) ? "31554-01.htm" : "31554-02.htm");
-				break;
-			}
-			case State.STARTED:
-			{
-				final long itemCountSplinter = getQuestItemsCount(player, SPLINTER_STAKATO_CHITIN);
-				final long itemCountNeedle = getQuestItemsCount(player, NEEDLE_STAKATO_CHITIN);
-				switch (qs.getCond())
+				case 1:
 				{
-					case 1:
-					{
-						htmltext = ((itemCountSplinter >= REQUIRED_ITEM_COUNT) ? "31554-07.html" : "31554-06.html");
-						break;
-					}
-					case 2:
-					{
-						if (hasQuestItems(player, GOLDEN_RAM_BADGE_RECRUIT))
-						{
-							if ((itemCountSplinter >= REQUIRED_ITEM_COUNT) && (itemCountNeedle >= REQUIRED_ITEM_COUNT))
-							{
-								takeItems(player, GOLDEN_RAM_BADGE_RECRUIT, -1);
-								takeItems(player, SPLINTER_STAKATO_CHITIN, -1);
-								takeItems(player, NEEDLE_STAKATO_CHITIN, -1);
-								giveItems(player, GOLDEN_RAM_BADGE_SOLDIER, 1);
-								qs.setCond(3, true);
-								htmltext = "31554-10.html";
-							}
-							else
-							{
-								htmltext = "31554-09.html";
-							}
-						}
-						else
-						{
-							qs.setCond(1);
-							htmltext = ((itemCountSplinter >= REQUIRED_ITEM_COUNT) ? "31554-07.html" : "31554-06.html");
-						}
-						break;
-					}
-					case 3:
-					{
-						if (hasQuestItems(player, GOLDEN_RAM_BADGE_SOLDIER))
-						{
-							htmltext = "31554-11.html";
-						}
-						else
-						{
-							qs.setCond(1);
-							htmltext = ((itemCountSplinter >= REQUIRED_ITEM_COUNT) ? "31554-07.html" : "31554-06.html");
-						}
-						break;
-					}
+					htmltext = ((itemCountSplinter >= REQUIRED_ITEM_COUNT) ? "31554-07.html" : "31554-06.html");
+					break;
 				}
-				break;
+				case 2:
+				{
+					if (hasQuestItems(player, GOLDEN_RAM_BADGE_RECRUIT))
+					{
+						if ((itemCountSplinter >= REQUIRED_ITEM_COUNT) && (getQuestItemsCount(player, NEEDLE_STAKATO_CHITIN) >= REQUIRED_ITEM_COUNT))
+						{
+							takeItems(player, GOLDEN_RAM_BADGE_RECRUIT, -1);
+							takeItems(player, SPLINTER_STAKATO_CHITIN, -1);
+							takeItems(player, NEEDLE_STAKATO_CHITIN, -1);
+							giveItems(player, GOLDEN_RAM_BADGE_SOLDIER, 1);
+							qs.setCond(3, true);
+							htmltext = "31554-10.html";
+						}
+						else
+						{
+							htmltext = "31554-09.html";
+						}
+					}
+					else
+					{
+						qs.setCond(1);
+						htmltext = ((itemCountSplinter >= REQUIRED_ITEM_COUNT) ? "31554-07.html" : "31554-06.html");
+					}
+					break;
+				}
+				case 3:
+				{
+					if (hasQuestItems(player, GOLDEN_RAM_BADGE_SOLDIER))
+					{
+						htmltext = "31554-11.html";
+					}
+					else
+					{
+						qs.setCond(1);
+						htmltext = ((itemCountSplinter >= REQUIRED_ITEM_COUNT) ? "31554-07.html" : "31554-06.html");
+					}
+					break;
+				}
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
+		if ((qs == null) || qs.isCond(3))
+		{
+			return;
+		}
+		
+		// The holder count doubles as the cond the chitin starts dropping at.
+		final ItemChanceHolder item = MOBS_DROP_CHANCES.get(npc.getId());
+		if (item.getCount() <= qs.getCond())
+		{
+			giveItemRandomly(qs.getPlayer(), npc, item.getId(), 1, REQUIRED_ITEM_COUNT, item.getChance(), true);
+		}
 	}
 }

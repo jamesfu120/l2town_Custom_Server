@@ -8,6 +8,7 @@
 		<set name="weight" val="10" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48301" name="Resolute Attack Scroll" type="EtcItem">
 		<!-- Special attack scroll that can be obtained with Clan Point Tokens. When used, nearby clan members' P./ M. Atk. +3%, P./ M. Skill Power +3%, and Acquired XP/ SP +5% for 30 min. Cannot be used together with Resolute Defense Scroll. Cannot be used in the Olympiad and the Ceremony of Chaos. -->
@@ -16,6 +17,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48302" name="Resolute Defense Scroll" type="EtcItem">
 		<!-- Special defense scroll that can be obtained with Clan Point Tokens. When used, nearby clan members' P./ M. Def. +5%, Debuff Resistance +5%, and Acquired XP/ SP +5% for 30 min. Cannot be used together with Resolute Attack Scroll. Cannot be used in the Olympiad and the Ceremony of Chaos. -->
@@ -24,6 +26,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48303" name="Resolute Raid Point Rune (2-hour) Box" type="EtcItem">
 		<!-- A special chest that can be obtained with Clan Point Tokens. Double-click to obtain Challenge Rune (2-hour) that increases Raid Points obtained by 100%. -->
@@ -35,6 +38,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48304" min="1" max="1" chance="100" /> <!-- Challenge Rune - Raid Points - 2-hour -->
 		</capsuled_items>
@@ -272,6 +276,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48317" name="Honey Vitality Beer" type="EtcItem">
 		<!-- Honey beer made from Mystic Tavern's special recipe. Recovers Vitality. For 10 min., CON/ MEN/ LUC/ CHA +1. Using another Honey Vitality Beer while its effect is active stacks it up to Lv. 3. Vitality item with no restrictions. Honey Vitality Beer Lv. 2: For 10 min., CON/ MEN/ LUC/ CHA +2, acquired XP +10%. Honey Vitality Beer Lv. 3: For 10 min, CON/ MEN/ LUC/ CHA +3, acquired XP +30%. Cannot be used in the Olympiad. -->
@@ -358,6 +363,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="28066" level="1" /> <!-- Ancient Book of Growth: Starlight Agathion -->
 		</skills>
@@ -687,6 +693,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48344" name="Kelbim's Geffelen Shulter Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Kelbim's Geffelen Shulter appearance for 30 days. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -697,6 +704,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48345" name="Superion Core Shard Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Superion Core Shard appearance for 30 days. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -707,6 +715,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48346" name="Istina Reflect Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Istina's Reflector appearance for 30 days. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -717,6 +726,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48347" name="Taiga Kite Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Taiga Kite Shield appearance for 30 days. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -727,6 +737,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48348" name="Tanta Tribe Skull Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Tanta Skull Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -737,6 +748,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48349" name="Rael Tribe Wrist Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Rael's Square Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -747,6 +759,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48350" name="Kunda's Battle Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Kunda's Battle Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -757,6 +770,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48351" name="Freya's Ice Flower Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Freya's Ice Flower Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -767,6 +781,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48352" name="Deathmask Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Deathmask Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -777,6 +792,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48353" name="Berserker's Crusader Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Berserker's Crusader Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -787,6 +803,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48354" name="Makkum's Cartwheel Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Makkum's Cartwheel for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -797,6 +814,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48355" name="Fallen Angel Shulter Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes shoulder guards' appearance to that of Fallen Angel Shulter for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -807,6 +825,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48356" name="Silver Scarab Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Silver Scarab for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -817,6 +836,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48357" name="Vampire Fang Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Vampire Fang Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -827,6 +847,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48358" name="Ice Shard Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Appearance Stone that gives a shield Ice Shard Shield appearance for 30 days. An appearance-modified item cannot be exchanged until it gets back to its original appearance. -->
@@ -837,6 +858,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48359" name="Angelus Shield Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes a shield's appearance to that of Angelus Shield for 30 d. An appearance-modified item cannot be exchanged until it gets back to its default appearance. -->
@@ -847,6 +869,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48360" name="Adventure Guild Support Box" type="EtcItem">
 		<!-- A support box received after completing the Adventure Guild faction missions. Double-click to obtain various items needed for growth. -->
@@ -915,6 +938,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48367" name="Thread of Fate" type="EtcItem">
 		<!-- The thread of fate that binds Nerupa, Lithra, and the Mother Tree together. It is normally not visible to the naked eye, but Nerupa's power allows for it to be seen. -->
@@ -926,6 +950,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48368" name="Nerupa Bud Petals" type="EtcItem">
 		<!-- Petals of the monsters born from Nerupa Buds. These are evidence of the impact of time regression. As Nerupa Bud Petals of the same shape contain different memories of time, Nerupa can read memories through these petals. -->
@@ -937,6 +962,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48369" name="Request - Wasteland West" type="EtcItem">
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Wasteland West. The request can be accepted by characters between Lv. 96-106. Double-click to receive the request. -->
@@ -948,6 +974,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48370" name="Request - Wasteland East" type="EtcItem">
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Wasteland East. The request can be accepted by characters between Lv. 96-106. Double-click to receive the request. -->
@@ -959,6 +986,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48371" name="Request - Forest of the Dead" type="EtcItem">
 		<!-- A request issued by the Hunter Guild to eliminate Giant Monsters in the Forest of the Dead. Characters of level 100+ can receive the request by double-clicking the item. -->
@@ -970,6 +998,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48372" name="Request - Swamp of Screams" type="EtcItem">
 		<!-- A request issued by the Hunter Guild to eliminate Giant Monsters in the Swamp of Screams. Characters of level 100+ can receive the request by double-clicking the item. -->
@@ -981,6 +1010,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48373" name="Request - Wasteland West" type="EtcItem">
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Wasteland West. -->
@@ -991,6 +1021,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48374" name="Request - Wasteland East" type="EtcItem">
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Wasteland East. -->
@@ -1001,6 +1032,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48375" name="Request - Forest of the Dead" type="EtcItem">
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Forest of the Dead. -->
@@ -1011,6 +1043,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48376" name="Request - Swamp of Screams" type="EtcItem">
 		<!-- A request from the Hunter Guild calling on you to defeat the giant monsters in the Swamp of Screams. -->
@@ -1021,6 +1054,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48377" name="Traces of Evil Spirit" type="EtcItem">
 		<!-- Items that Black Wizard Lapathia asked you to obtain from monsters in the Altar of Evil for a purification ritual. -->
@@ -1032,6 +1066,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48378" name="Monster Fragment" type="EtcItem">
 		<!-- Items that Black Wizard Lapathia asked you to obtain from monsters in the Altar of Evil for a memorial ritual for her perished kin. -->
@@ -1043,6 +1078,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48379" name="Putrefied Extract" type="EtcItem">
 		<!-- The extract that Grocer Vollodos asked you to collect by defeating bugs in the Bloody Swampland. -->
@@ -1054,6 +1090,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48380" name="Rotten Blood" type="EtcItem">
 		<!-- Blood that Grocer Vollodos asked you to collect by defeating demons and undead monsters in the Bloody Swampland. -->
@@ -1065,6 +1102,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48381" name="Traces of Mutation" type="EtcItem">
 		<!-- Traces obtained after defeating mutated fairies and satyrs in the Forest of Fairies. Take them to the Fairy Refugee. -->
@@ -1076,6 +1114,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48382" name="Cocoon Destroyer Shell" type="EtcItem">
 		<!-- Shells obtained after defeating Cocoon Destroyers in Kimerian's Forest. Take them to Nerupa. -->
@@ -1087,6 +1126,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48383" name="Control Module" type="EtcItem">
 		<!-- Control modules obtained after defeating the Control Golems on the Isle of Souls. Take them to Hesed of the Black Anvil Guild. -->
@@ -1098,6 +1138,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48384" name="Cannonball of Despair" type="EtcItem">
 		<!-- A cannonball that can be used with a cannon in the Prison of Darkness. When hit, it stuns Spezion and his clones for 10 sec., and removes the Invincibility buff for 1 min. -->
@@ -1107,6 +1148,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48385" name="Cannonball of Lunacy" type="EtcItem">
 		<!-- A cannonball that can be used with a cannon in the Prison of Darkness. When hit, it removes Spezion's Invincibility buff for 1 min. and causes Spezion's clones and minions to use the Crazed Immolation skill and self-destruct. -->
@@ -1116,6 +1158,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48386" name="Cannonball of Rage" type="EtcItem">
 		<!-- A cannonball that can be used with a cannon in the Prison of Darkness. When hit, it removes Spezion's Invincibility buff for 1 min. and inflicts Eroded Rage buff on Spezion's clones and minions for 30 sec. -->
@@ -1125,6 +1168,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48387" name="Ancient Zodiac Agathion's Book of Growth" additionalName="Event" type="EtcItem">
 		<!-- Required for upgrading Zodiac agathions. Increases the agathion's M. Def. When the agathion is enchanted to +4 and higher, enables its primary skills. The enchanting is safe up to +3, the maximum enchant value is +10. Starting from +1, the agathion's secondary skills are enhanced with each enchant value. The enchanting is random from +1 to +3. Cannot be used with agathions enchanted to +7 or higher. Enchant success rate for +1: 65%. Enchant success rate for +2: 30%. Enchant success rate for +3: 5%. -->
@@ -1137,6 +1181,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48388" name="Red Libra Kaliel's Energy Box" type="EtcItem">
 		<!-- Use to randomly obtain either Kaliel's Energy - Desire or the Energy of Longing. -->
@@ -1184,6 +1229,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="price" val="20000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48395" name="Burnstein's Pflicht Shield" type="Weapon">
 		<!-- Material item for crafting Burnstein's Pflicht (Responsibility) Shield appearance. -->
@@ -1210,6 +1256,7 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48397" name="Mother Tree Guardians Basic Treasure Chest" additionalName="Shadow of the Mother Tree" type="EtcItem">
 		<!-- A basic supply box received in exchange for helping the Mother Tree Guardians with their mission in Shadow of the Mother Tree. Double-click to view the item. -->

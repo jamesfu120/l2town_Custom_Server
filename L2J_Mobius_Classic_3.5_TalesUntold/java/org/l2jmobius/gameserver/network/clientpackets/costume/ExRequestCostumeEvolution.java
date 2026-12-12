@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.network.serverpackets.costume.ExCostumeEvolution
 import org.l2jmobius.gameserver.network.serverpackets.costume.ExSendCostumeList;
 
 /**
+ * Handles the client request to evolve a costume.<br>
+ * This packet triggers the evolution process for a specific {@code Costume}.<br>
+ * It communicates with the server to initiate the transformation of the player's equipment.
  * @author JoeAlisson
  */
 public class ExRequestCostumeEvolution extends ClientPacket
@@ -101,17 +104,33 @@ public class ExRequestCostumeEvolution extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Validates and updates a player's costume status.<br>
+	 * This method checks if the {@code CostumeTable} has an amount of 0 or less.<br>
+	 * If true, it removes the costume and its associated skill from the {@code Player}.<br>
+	 * It then refreshes the player's costume collection.
+	 * @param player The {@code Player} object to update.
+	 * @param costume The {@code CostumeTable} data to check.
+	 */
 	private void checkCostume(Player player, CostumeTable costume)
 	{
 		if ((costume != null) && (costume.getAmount() <= 0))
 		{
 			final Costumes costumes = Costumes.getInstance();
-			player.removeCostume(costume.getId());
-			player.removeSkill(costumes.getCostumeSkill(costume.getId()));
-			costumes.checkCostumeCollection(player, costume.getId());
+			final int costumeId = costume.getId();
+			player.removeCostume(costumeId);
+			player.removeSkill(costumes.getCostumeSkill(costumeId));
+			costumes.checkCostumeCollection(player, costumeId);
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} is allowed to evolve a specific {@code Costume}.<br>
+	 * It verifies the evolution fee and required materials.
+	 * @param player The {@code Player} attempting the evolution.
+	 * @param costume The {@code Costume} to be evolved.
+	 * @return {@code true} if the evolution is possible, otherwise {@code false}.
+	 */
 	private boolean canEvolve(Player player, Costume costume)
 	{
 		if ((costume == null) || (costume.evolutionFee() == 0))
@@ -121,13 +140,24 @@ public class ExRequestCostumeEvolution extends ClientPacket
 		}
 		else if (_materialAmount != costume.evolutionFee())
 		{
-			player.sendPacket(SystemMessageId.YOU_DON_T_HAVE_NECESSARY_ITEMS);
-			return false;
+			final int evolutionFee = costume.evolutionFee();
+			if (_materialAmount != evolutionFee)
+			{
+				player.sendPacket(SystemMessageId.YOU_DON_T_HAVE_NECESSARY_ITEMS);
+				return false;
+			}
 		}
 		
 		return Costumes.getInstance().checkCostumeAction(player);
 	}
 	
+	/**
+	 * This method checks if the {@code Player} has enough costumes to perform an evolution.<br>
+	 * It subtracts the required amounts from the player's inventory if successful.<br>
+	 * If any materials are missing, it sends a system message and returns {@code false}.
+	 * @param player The {@code Player} who is attempting to evolve a costume.
+	 * @return {@code true} if the costumes were successfully consumed, or {@code false} otherwise.
+	 */
 	private boolean consumeCostumesCost(Player player)
 	{
 		for (CostumeInfo material : _materials)

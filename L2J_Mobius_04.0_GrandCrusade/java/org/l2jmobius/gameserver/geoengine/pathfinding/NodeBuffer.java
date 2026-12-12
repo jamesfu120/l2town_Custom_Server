@@ -26,13 +26,10 @@ import java.util.List;
 
 import org.l2jmobius.gameserver.config.GeoEngineConfig;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.geoengine.geodata.Cell;
+import org.l2jmobius.gameserver.geoengine.regions.Region;
 
 /**
- * Data-oriented A* pathfinder.<br>
- * Cell state is held in parallel primitive arrays indexed by {@code cellIdx = (aY * mapSize) + aX}.<br>
- * The open list is a primitive indexed binary min-heap with O(log N) decrease-key; the closed-set and open-set are bit flags packed into {@link #_flags}.<br>
- * Free runs in O(touched), not O(mapSize^2). Buffers are owned by a single thread via ThreadLocal in {@link PathFinding} - no internal locking.
+ * A reusable A* search buffer backed by parallel primitive arrays; not thread-safe.
  * @author Mobius
  */
 public class NodeBuffer
@@ -48,6 +45,7 @@ public class NodeBuffer
 	
 	private final int _mapSize;
 	private final int _capacity;
+	private final int _maxIterations;
 	
 	// Scaled weight constants captured at construction.
 	private final int _wLow;
@@ -81,11 +79,17 @@ public class NodeBuffer
 	private int _targetX;
 	private int _targetY;
 	private int _targetZ;
+	private List<PathBlocker> _blockers;
 	
+	/**
+	 * Creates a {@code NodeBuffer} sized for a square map and loads the weight constants from config.
+	 * @param size The length of one side of the map.
+	 */
 	public NodeBuffer(int size)
 	{
 		_mapSize = size;
 		_capacity = size * size;
+		_maxIterations = Math.max(MAX_ITERATIONS, _capacity / 4);
 		_parent = new int[_capacity];
 		_gCost = new int[_capacity];
 		_hCost = new int[_capacity];
@@ -106,29 +110,35 @@ public class NodeBuffer
 		_diagonalStrategy = GeoEngineConfig.ADVANCED_DIAGONAL_STRATEGY;
 	}
 	
+	/**
+	 * Retrieves the side length of the map this buffer was sized for.
+	 * @return The map size as an {@code int}.
+	 */
 	public int getMapSize()
 	{
 		return _mapSize;
 	}
 	
 	/**
-	 * Runs A* from start to target in geo-cell space.<br>
-	 * Returns the path as a list of {@link GeoLocation} waypoints (in forward order, start exclusive, target inclusive), collapsing colinear runs into endpoints.
-	 * @param x the start geo X
-	 * @param y the start geo Y
-	 * @param z the start world Z
-	 * @param tx the target geo X
-	 * @param ty the target geo Y
-	 * @param tz the target world Z
-	 * @return the waypoint list, or {@code null} when no path exists within the iteration budget
+	 * Searches for an A* path from the start to the target coordinate.
+	 * @param x The start X coordinate.
+	 * @param y The start Y coordinate.
+	 * @param z The start Z coordinate.
+	 * @param tx The target X coordinate.
+	 * @param ty The target Y coordinate.
+	 * @param tz The target Z coordinate.
+	 * @param partial {@code true} to return a path to the reachable point closest to the target when the target itself cannot be reached.
+	 * @param blockers The doors and fences inside the search window, or {@code null} when there are none.
+	 * @return The path as a {@code List} of {@code GeoLocation}, or {@code null} if none is found.
 	 */
-	public List<GeoLocation> findPath(int x, int y, int z, int tx, int ty, int tz)
+	public List<GeoLocation> findPath(int x, int y, int z, int tx, int ty, int tz, boolean partial, List<PathBlocker> blockers)
 	{
 		_baseX = x + ((tx - x - _mapSize) / 2);
 		_baseY = y + ((ty - y - _mapSize) / 2);
 		_targetX = tx;
 		_targetY = ty;
 		_targetZ = tz;
+		_blockers = blockers;
 		
 		final int startIdx = cellIdx(x, y);
 		if (startIdx < 0)
@@ -141,11 +151,14 @@ public class NodeBuffer
 		_fCost[startIdx] = _hCost[startIdx];
 		heapPush(startIdx);
 		
-		for (int count = 0; count < MAX_ITERATIONS; count++)
+		int bestIdx = startIdx;
+		int bestH = _hCost[startIdx];
+		
+		for (int count = 0; count < _maxIterations; count++)
 		{
 			if (_heapSize == 0)
 			{
-				return null;
+				break;
 			}
 			
 			final int currIdx = heapPoll();
@@ -161,14 +174,26 @@ public class NodeBuffer
 				return constructPath(currIdx);
 			}
 			
+			if (_hCost[currIdx] < bestH)
+			{
+				bestH = _hCost[currIdx];
+				bestIdx = currIdx;
+			}
+			
 			expandNeighbors(currIdx, currX, currY, currZ);
+		}
+		
+		// Target not reached; optionally settle for the closest point the search did reach.
+		if (partial && (bestIdx != startIdx))
+		{
+			return constructPath(bestIdx);
 		}
 		
 		return null;
 	}
 	
 	/**
-	 * Resets touched cells and the heap so the buffer can be reused. Runs in O(touched) rather than O(mapSize^2).
+	 * Resets the buffer for reuse by clearing every touched cell and emptying the heap.
 	 */
 	public void free()
 	{
@@ -179,8 +204,15 @@ public class NodeBuffer
 		
 		_touchedCount = 0;
 		_heapSize = 0;
+		_blockers = null;
 	}
 	
+	/**
+	 * Converts a coordinate to its flat cell index, or {@code -1} if outside the map.
+	 * @param gx The X coordinate.
+	 * @param gy The Y coordinate.
+	 * @return The cell index, or {@code -1} if out of bounds.
+	 */
 	private int cellIdx(int gx, int gy)
 	{
 		final int aX = gx - _baseX;
@@ -198,23 +230,32 @@ public class NodeBuffer
 		return (aY * _mapSize) + aX;
 	}
 	
+	/**
+	 * Converts a flat cell index back to its X coordinate.
+	 * @param idx The flat cell index.
+	 * @return The X coordinate as an {@code int}.
+	 */
 	private int idxToX(int idx)
 	{
 		return _baseX + (idx % _mapSize);
 	}
 	
+	/**
+	 * Converts a flat cell index back to its Y coordinate.
+	 * @param idx The flat cell index.
+	 * @return The Y coordinate as an {@code int}.
+	 */
 	private int idxToY(int idx)
 	{
 		return _baseY + (idx / _mapSize);
 	}
 	
 	/**
-	 * Lazily initialises a cell on first contact and records it in the touched ledger.<br>
-	 * The NSWE bitmask and nearest Z are queried from the geo engine exactly once per cell per pathfind.
-	 * @param idx the cell index
-	 * @param gx the geo X coordinate of the cell
-	 * @param gy the geo Y coordinate of the cell
-	 * @param refZ the reference world Z used to resolve the nearest geo layer
+	 * Initializes a cell on first visit, caching its NSWE flags, height and heuristic cost.
+	 * @param idx The flat cell index.
+	 * @param gx The X coordinate.
+	 * @param gy The Y coordinate.
+	 * @param refZ The reference Z coordinate.
 	 */
 	private void touch(int idx, int gx, int gy, int refZ)
 	{
@@ -225,24 +266,24 @@ public class NodeBuffer
 		
 		final GeoEngine geo = GeoEngine.getInstance();
 		byte nswe = 0;
-		if (geo.checkNearestNswe(gx, gy, refZ, Cell.NSWE_NORTH))
+		if (geo.checkNearestNswe(gx, gy, refZ, Region.NSWE_NORTH))
 		{
-			nswe |= Cell.NSWE_NORTH;
+			nswe |= Region.NSWE_NORTH;
 		}
 		
-		if (geo.checkNearestNswe(gx, gy, refZ, Cell.NSWE_EAST))
+		if (geo.checkNearestNswe(gx, gy, refZ, Region.NSWE_EAST))
 		{
-			nswe |= Cell.NSWE_EAST;
+			nswe |= Region.NSWE_EAST;
 		}
 		
-		if (geo.checkNearestNswe(gx, gy, refZ, Cell.NSWE_SOUTH))
+		if (geo.checkNearestNswe(gx, gy, refZ, Region.NSWE_SOUTH))
 		{
-			nswe |= Cell.NSWE_SOUTH;
+			nswe |= Region.NSWE_SOUTH;
 		}
 		
-		if (geo.checkNearestNswe(gx, gy, refZ, Cell.NSWE_WEST))
+		if (geo.checkNearestNswe(gx, gy, refZ, Region.NSWE_WEST))
 		{
-			nswe |= Cell.NSWE_WEST;
+			nswe |= Region.NSWE_WEST;
 		}
 		
 		_nswe[idx] = nswe;
@@ -258,11 +299,10 @@ public class NodeBuffer
 	}
 	
 	/**
-	 * Octile heuristic in pre-scaled integer arithmetic - admissible for the 8-connected grid using {@code LOW_WEIGHT} as the per-step cost and {@code DIAGONAL_WEIGHT} as the diagonal cost.<br>
-	 * Z is folded into the neighbour weighting (see {@link #considerNeighbor}) rather than the heuristic to keep h consistent.
-	 * @param gx the geo X coordinate of the cell being scored
-	 * @param gy the geo Y coordinate of the cell being scored
-	 * @return the scaled heuristic cost to the target
+	 * Computes the octile-distance heuristic to the target.
+	 * @param gx The X coordinate.
+	 * @param gy The Y coordinate.
+	 * @return The heuristic cost as an {@code int}.
 	 */
 	private int computeH(int gx, int gy)
 	{
@@ -274,11 +314,11 @@ public class NodeBuffer
 	}
 	
 	/**
-	 * Discovers and relaxes all walkable neighbours of the current cell - four orthogonal neighbours always, plus the four diagonals when {@code ADVANCED_DIAGONAL_STRATEGY} is enabled and both flanking cells permit the diagonal.
-	 * @param currIdx the index of the current cell
-	 * @param x the geo X coordinate of the current cell
-	 * @param y the geo Y coordinate of the current cell
-	 * @param z the world Z of the current cell, used as reference for new touches
+	 * Considers the cardinal, and when enabled diagonal, neighbors reachable from the current cell.
+	 * @param currIdx The flat index of the current cell.
+	 * @param x The X coordinate of the current cell.
+	 * @param y The Y coordinate of the current cell.
+	 * @param z The Z coordinate of the current cell.
 	 */
 	private void expandNeighbors(int currIdx, int x, int y, int z)
 	{
@@ -293,22 +333,22 @@ public class NodeBuffer
 		int idxW = -1;
 		int idxN = -1;
 		
-		if ((nswe & Cell.NSWE_EAST) != 0)
+		if ((nswe & Region.NSWE_EAST) != 0)
 		{
 			idxE = considerNeighbor(currIdx, x + 1, y, z, false);
 		}
 		
-		if ((nswe & Cell.NSWE_SOUTH) != 0)
+		if ((nswe & Region.NSWE_SOUTH) != 0)
 		{
 			idxS = considerNeighbor(currIdx, x, y + 1, z, false);
 		}
 		
-		if ((nswe & Cell.NSWE_WEST) != 0)
+		if ((nswe & Region.NSWE_WEST) != 0)
 		{
 			idxW = considerNeighbor(currIdx, x - 1, y, z, false);
 		}
 		
-		if ((nswe & Cell.NSWE_NORTH) != 0)
+		if ((nswe & Region.NSWE_NORTH) != 0)
 		{
 			idxN = considerNeighbor(currIdx, x, y - 1, z, false);
 		}
@@ -318,35 +358,35 @@ public class NodeBuffer
 			return;
 		}
 		
-		if ((idxE >= 0) && (idxS >= 0) && ((_nswe[idxE] & Cell.NSWE_SOUTH) != 0) && ((_nswe[idxS] & Cell.NSWE_EAST) != 0))
+		if ((idxE >= 0) && (idxS >= 0) && ((_nswe[idxE] & Region.NSWE_SOUTH) != 0) && ((_nswe[idxS] & Region.NSWE_EAST) != 0))
 		{
 			considerNeighbor(currIdx, x + 1, y + 1, z, true);
 		}
 		
-		if ((idxS >= 0) && (idxW >= 0) && ((_nswe[idxW] & Cell.NSWE_SOUTH) != 0) && ((_nswe[idxS] & Cell.NSWE_WEST) != 0))
+		if ((idxS >= 0) && (idxW >= 0) && ((_nswe[idxW] & Region.NSWE_SOUTH) != 0) && ((_nswe[idxS] & Region.NSWE_WEST) != 0))
 		{
 			considerNeighbor(currIdx, x - 1, y + 1, z, true);
 		}
 		
-		if ((idxN >= 0) && (idxE >= 0) && ((_nswe[idxE] & Cell.NSWE_NORTH) != 0) && ((_nswe[idxN] & Cell.NSWE_EAST) != 0))
+		if ((idxN >= 0) && (idxE >= 0) && ((_nswe[idxE] & Region.NSWE_NORTH) != 0) && ((_nswe[idxN] & Region.NSWE_EAST) != 0))
 		{
 			considerNeighbor(currIdx, x + 1, y - 1, z, true);
 		}
 		
-		if ((idxN >= 0) && (idxW >= 0) && ((_nswe[idxW] & Cell.NSWE_NORTH) != 0) && ((_nswe[idxN] & Cell.NSWE_WEST) != 0))
+		if ((idxN >= 0) && (idxW >= 0) && ((_nswe[idxW] & Region.NSWE_NORTH) != 0) && ((_nswe[idxN] & Region.NSWE_WEST) != 0))
 		{
 			considerNeighbor(currIdx, x - 1, y - 1, z, true);
 		}
 	}
 	
 	/**
-	 * Relaxes a neighbouring cell against the current node - picks a movement weight from terrain (high for blocked/cliff, medium for adjacent-to-blocked, low or diagonal otherwise), then pushes or sifts up in the open heap when a better path is found.
-	 * @param parentIdx the index of the parent cell
-	 * @param nx the geo X coordinate of the neighbour
-	 * @param ny the geo Y coordinate of the neighbour
-	 * @param parentZ the world Z of the parent cell
-	 * @param diagonal whether this neighbour is reached via a diagonal step
-	 * @return the cell index of the neighbour, or {@code -1} if it falls outside the buffer
+	 * Relaxes a neighboring cell, updating its cost and heap position when a cheaper path is found.
+	 * @param parentIdx The flat index of the current cell.
+	 * @param nx The neighbor X coordinate.
+	 * @param ny The neighbor Y coordinate.
+	 * @param parentZ The Z coordinate of the current cell.
+	 * @param diagonal {@code true} if the step to the neighbor is diagonal.
+	 * @return The neighbor index, or {@code -1} if out of bounds.
 	 */
 	private int considerNeighbor(int parentIdx, int nx, int ny, int parentZ, boolean diagonal)
 	{
@@ -358,6 +398,13 @@ public class NodeBuffer
 		
 		touch(idx, nx, ny, parentZ);
 		
+		// Doors and fences are not part of geodata, so the step is tested against their outlines.
+		// The neighbor is reported as unusable, which also stops diagonals from cutting the same corner.
+		if ((_blockers != null) && isBlocked(idxToX(parentIdx), idxToY(parentIdx), parentZ, nx, ny, _z[idx]))
+		{
+			return -1;
+		}
+		
 		if ((_flags[idx] & FLAG_CLOSED) != 0)
 		{
 			return idx;
@@ -367,7 +414,7 @@ public class NodeBuffer
 		final int stepZ = Math.abs(neighborZ - parentZ);
 		
 		final int weight;
-		if (((_nswe[idx] & Cell.NSWE_ALL) != Cell.NSWE_ALL) || (stepZ > Z_STEP_LIMIT))
+		if (((_nswe[idx] & Region.NSWE_ALL) != Region.NSWE_ALL) || (stepZ > Z_STEP_LIMIT))
 		{
 			weight = _wHigh;
 		}
@@ -402,6 +449,13 @@ public class NodeBuffer
 		return idx;
 	}
 	
+	/**
+	 * Checks whether a cell is high weight due to being out of bounds, blocked or a steep step.
+	 * @param gx The X coordinate.
+	 * @param gy The Y coordinate.
+	 * @param refZ The reference Z coordinate.
+	 * @return {@code true} if the cell is high weight, {@code false} otherwise.
+	 */
 	private boolean isHighWeight(int gx, int gy, int refZ)
 	{
 		final int idx = cellIdx(gx, gy);
@@ -411,9 +465,40 @@ public class NodeBuffer
 		}
 		
 		touch(idx, gx, gy, refZ);
-		return ((_nswe[idx] & Cell.NSWE_ALL) != Cell.NSWE_ALL) || (Math.abs(_z[idx] - refZ) > Z_STEP_LIMIT);
+		return ((_nswe[idx] & Region.NSWE_ALL) != Region.NSWE_ALL) || (Math.abs(_z[idx] - refZ) > Z_STEP_LIMIT);
 	}
 	
+	/**
+	 * Checks whether the world segment of a cell step crosses a door or a fence.
+	 * @param fromGeoX The step start geo X coordinate.
+	 * @param fromGeoY The step start geo Y coordinate.
+	 * @param fromZ The step start world Z coordinate.
+	 * @param toGeoX The step end geo X coordinate.
+	 * @param toGeoY The step end geo Y coordinate.
+	 * @param toZ The step end world Z coordinate.
+	 * @return {@code true} if the step is blocked, {@code false} otherwise.
+	 */
+	private boolean isBlocked(int fromGeoX, int fromGeoY, int fromZ, int toGeoX, int toGeoY, int toZ)
+	{
+		final int fromX = GeoEngine.getWorldX(fromGeoX);
+		final int fromY = GeoEngine.getWorldY(fromGeoY);
+		final int toX = GeoEngine.getWorldX(toGeoX);
+		final int toY = GeoEngine.getWorldY(toGeoY);
+		for (int i = 0; i < _blockers.size(); i++)
+		{
+			if (_blockers.get(i).intersects(fromX, fromY, fromZ, toX, toY, toZ))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
+	 * Pushes a cell onto the open-set min-heap and marks it open.
+	 * @param idx The flat cell index to push.
+	 */
 	private void heapPush(int idx)
 	{
 		final int pos = _heapSize++;
@@ -423,6 +508,10 @@ public class NodeBuffer
 		heapSiftUp(pos);
 	}
 	
+	/**
+	 * Removes and returns the lowest-cost cell from the open-set min-heap.
+	 * @return The flat index of the polled cell.
+	 */
 	private int heapPoll()
 	{
 		final int root = _heap[0];
@@ -439,6 +528,10 @@ public class NodeBuffer
 		return root;
 	}
 	
+	/**
+	 * Restores the heap order by sifting an element toward the root.
+	 * @param startPos The heap position to sift up from.
+	 */
 	private void heapSiftUp(int startPos)
 	{
 		int pos = startPos;
@@ -464,6 +557,10 @@ public class NodeBuffer
 		_heapPos[idx] = pos;
 	}
 	
+	/**
+	 * Restores the heap order by sifting an element toward the leaves.
+	 * @param startPos The heap position to sift down from.
+	 */
 	private void heapSiftDown(int startPos)
 	{
 		int pos = startPos;
@@ -504,10 +601,9 @@ public class NodeBuffer
 	}
 	
 	/**
-	 * Walks the parent chain from the result cell backward, emitting a waypoint only when the movement direction changes.<br>
-	 * Build is forward-then-reverse instead of {@code ArrayList.addFirst}, which is O(N) per insert.
-	 * @param endIdx the cell index of the target node
-	 * @return the path as a list of {@link GeoLocation} waypoints in forward order
+	 * Rebuilds the path by walking parents from the target, collapsing collinear points.
+	 * @param endIdx The flat index of the target cell.
+	 * @return The path as a {@code List} of {@code GeoLocation}, ordered start to target.
 	 */
 	private List<GeoLocation> constructPath(int endIdx)
 	{

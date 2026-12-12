@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pet.PetItemList;
 
 /**
- * @version $Revision: 1.3.4.4 $ $Date: 2005/03/29 23:15:33 $
+ * This packet is sent by the client to request an item from a {@code Pet}.<br>
+ * It allows players to retrieve specific items stored within their pet's inventory.
  */
 public class RequestGetItemFromPet extends ClientPacket
 {
@@ -78,9 +79,10 @@ public class RequestGetItemFromPet extends ClientPacket
 			return;
 		}
 		
-		if (_amount > item.getCount())
+		final long itemCount = item.getCount();
+		if (_amount > itemCount)
 		{
-			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to get item with oid " + _objectId + " from pet but has invalid count " + _amount + " item count: " + item.getCount(), GeneralConfig.DEFAULT_PUNISH);
+			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to get item with oid " + _objectId + " from pet but has invalid count " + _amount + " item count: " + itemCount, GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
 		

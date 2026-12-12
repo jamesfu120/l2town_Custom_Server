@@ -93,6 +93,11 @@ public class Q11008_PreparationForDungeon extends Quest
 		{
 			case "30218-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

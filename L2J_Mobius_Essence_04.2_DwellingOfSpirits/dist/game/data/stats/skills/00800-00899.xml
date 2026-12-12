@@ -220,15 +220,15 @@
 			<value level="9">84</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">90</value>
-			<value level="2">90</value>
-			<value level="3">91</value>
-			<value level="4">93</value>
-			<value level="5">94</value>
-			<value level="6">94</value>
-			<value level="7">96</value>
-			<value level="8">97</value>
-			<value level="9">99</value>
+			<value level="1">41</value>
+			<value level="2">42</value>
+			<value level="3">43</value>
+			<value level="4">44</value>
+			<value level="5">46</value>
+			<value level="6">47</value>
+			<value level="7">48</value>
+			<value level="8">50</value>
+			<value level="9">50</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<conditions>
@@ -1573,8 +1573,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>24</mpConsume>
-		<mpInitialConsume>6</mpInitialConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 	</skill>
@@ -2191,7 +2190,6 @@
 		<mpConsume>25</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
-		<trait>DISARM</trait>
 		<effects>
 			<effect name="Disarm">
 			</effect>

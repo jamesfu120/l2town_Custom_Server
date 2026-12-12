@@ -25,11 +25,16 @@ import java.sql.PreparedStatement;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.FriendPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the client request to accept or decline a friend invitation.<br>
+ * This packet processes the user's response and updates the friendship status accordingly.
+ */
 public class RequestAnswerFriendInvite extends ClientPacket
 {
 	private int _response;
@@ -55,8 +60,13 @@ public class RequestAnswerFriendInvite extends ClientPacket
 			return;
 		}
 		
-		if (player.getFriendList().contains(requestor.getObjectId()) //
-			|| requestor.getFriendList().contains(player.getObjectId()))
+		final int objectId = requestor.getObjectId();
+		final int playerObjectId = player.getObjectId();
+		
+		final Friends friends = player.getFriends();
+		final Friends requestorFriends = requestor.getFriends();
+		if (friends.contains(objectId) //
+			|| requestorFriends.contains(playerObjectId))
 		{
 			requestor.sendPacket(SystemMessageId.THIS_PLAYER_IS_ALREADY_REGISTERED_ON_YOUR_FRIENDS_LIST);
 			return;
@@ -64,13 +74,26 @@ public class RequestAnswerFriendInvite extends ClientPacket
 		
 		if (_response == 1)
 		{
+			// Friend lists are limited to 128 names.
+			if (requestorFriends.getIds().size() >= 128)
+			{
+				requestor.sendPacket(SystemMessageId.YOU_CAN_ONLY_ENTER_UP_128_NAMES_IN_YOUR_FRIENDS_LIST);
+				return;
+			}
+			
+			if (friends.getIds().size() >= 128)
+			{
+				player.sendPacket(SystemMessageId.YOU_CAN_ONLY_ENTER_UP_128_NAMES_IN_YOUR_FRIENDS_LIST);
+				return;
+			}
+			
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("INSERT INTO character_friends (charId, friendId) VALUES (?, ?), (?, ?)"))
 			{
-				statement.setInt(1, requestor.getObjectId());
-				statement.setInt(2, player.getObjectId());
-				statement.setInt(3, player.getObjectId());
-				statement.setInt(4, requestor.getObjectId());
+				statement.setInt(1, objectId);
+				statement.setInt(2, playerObjectId);
+				statement.setInt(3, playerObjectId);
+				statement.setInt(4, objectId);
 				statement.execute();
 				SystemMessage msg = new SystemMessage(SystemMessageId.THAT_PERSON_HAS_BEEN_SUCCESSFULLY_ADDED_TO_YOUR_FRIEND_LIST);
 				requestor.sendPacket(msg);
@@ -79,17 +102,17 @@ public class RequestAnswerFriendInvite extends ClientPacket
 				msg = new SystemMessage(SystemMessageId.S1_HAS_BEEN_ADDED_TO_YOUR_FRIENDS_LIST);
 				msg.addString(player.getName());
 				requestor.sendPacket(msg);
-				requestor.getFriendList().add(player.getObjectId());
+				requestorFriends.add(playerObjectId);
 				
 				// has joined as friend.
 				msg = new SystemMessage(SystemMessageId.S1_HAS_JOINED_AS_A_FRIEND);
 				msg.addString(requestor.getName());
 				player.sendPacket(msg);
-				player.getFriendList().add(requestor.getObjectId());
+				friends.add(objectId);
 				
 				// Send notifications for both player in order to show them online
-				player.sendPacket(new FriendPacket(true, requestor.getObjectId()));
-				requestor.sendPacket(new FriendPacket(true, player.getObjectId()));
+				player.sendPacket(new FriendPacket(true, objectId));
+				requestor.sendPacket(new FriendPacket(true, playerObjectId));
 			}
 			catch (Exception e)
 			{

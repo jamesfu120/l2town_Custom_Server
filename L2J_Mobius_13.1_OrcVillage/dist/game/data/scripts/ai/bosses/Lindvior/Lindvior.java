@@ -21,11 +21,10 @@
 package ai.bosses.Lindvior;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.entity.Location;
@@ -62,8 +61,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SpecialCamera;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lindvior Boss
- * @author Gigi
+ * This class handles the AI logic and behaviors for the {@code Lindvior} boss.<br>
+ * It manages combat mechanics, special effects, and scripted events during encounters.
+ * @author Gigi, Mobius
  * @date 2017-07-11 - [17:42:53]
  *       <p>
  * @VIDEO - https://www.youtube.com/watch?v=VknjOjRO9Cw
@@ -154,15 +154,15 @@ public class Lindvior extends Script
 		new Location(46135, -28995, -1430, 43626),
 		new Location(47854, -24735, -1430, 14438)
 	};
-	// @formatter:off
 	private static final int[][] GENERATOR_TRIGERS =
 	{
+		// @formatter:off
 		{21170102, 21170103},
 		{21170104, 21170105},
 		{21170106, 21170107},
 		{21170108, 21170109}
+		// @formatter:on
 	};
-	// @formatter:on
 	private static final int[] LINDVIOR_SERVITOR =
 	{
 		25895,
@@ -184,15 +184,6 @@ public class Lindvior extends Script
 	};
 	
 	// Tasks
-	protected ScheduledFuture<?> _socialTask;
-	protected ScheduledFuture<?> _mobsSpawnTask;
-	protected ScheduledFuture<?> _collapseTask;
-	protected ScheduledFuture<?> _announceTask;
-	protected ScheduledFuture<?> _announceProtect;
-	protected ScheduledFuture<?> _skillCastTask;
-	protected ScheduledFuture<?> _LynDracoTask;
-	protected ScheduledFuture<?> _smallVortexesTask;
-	protected ScheduledFuture<?> _bigVortexesTask;
 	protected NoSummonFriendZone _zoneLair;
 	protected GrandBoss _lindvior = null;
 	private GrandBoss _lindviorForSpawn = null;
@@ -216,6 +207,20 @@ public class Lindvior extends Script
 		0
 	};
 	
+	// Object id of the player charging each generator (retail: only the first charger's hits count).
+	protected final int[] _chargers =
+	{
+		0,
+		0,
+		0,
+		0
+	};
+	
+	/**
+	 * Initializes the {@code Lindvior} boss instance.<br>
+	 * Registers all necessary event IDs and zone data.<br>
+	 * Checks the current status of the raid to handle spawning or quest timers.
+	 */
 	public Lindvior()
 	{
 		super();
@@ -238,7 +243,7 @@ public class Lindvior extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_lindvior", time, null, null);
+				startScriptTimer("unlock_lindvior", time);
 			}
 			else
 			{
@@ -255,54 +260,351 @@ public class Lindvior extends Script
 		}
 	}
 	
+	/**
+	 * Handles various game events for the Lindvior boss encounter.<br>
+	 * This method processes logic such as stage transitions, spawning mobs, and playing animations.<br>
+	 * It reacts to specific event strings to update the world state or trigger effects.
+	 * @param event The unique identifier of the event to process.
+	 * @param npc The {@code Npc} entity associated with the current action.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return Always returns {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "stage_1_activate_generator":
+			{
+				int index = npc.getScriptValue();
+				if (!hasFlag(_activeMask, 1 << index))
+				{
+					_activeMask |= 1 << index;
+					npc.setDisplayEffect(2);
+					sendEventTrigger(true, GENERATOR_TRIGERS[index]);
+					_zoneLair.getPlayersInside().forEach(p -> p.broadcastPacket(new Earthquake(p.getX(), p.getY(), p.getZ(), 20, 10)));
+					if (hasFlag(_activeMask, 0xf))
+					{
+						nextStage(2);
+					}
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific actions triggered by periodic timers.<br>
+	 * This method checks the {@code event} name to execute logic like NPC shouts.<br>
+	 * It can also schedule new timers for future execution.
+	 * @param event The unique identifier for the timer event.
+	 * @param params The {@code StatSet} holding the values passed when the timer started.
+	 * @param npc The {@code Npc} instance associated with the timer.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.equals("NPC_SHOUT") && !npc.isDead())
+		{
+			npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(GUARD_MSG));
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
+		}
+		
+		if (event.startsWith("DECAY_"))
+		{
+			npc.decayMe();
+		}
+		
+		switch (event)
+		{
+			case "unlock_lindvior":
+			{
+				_lindviorForSpawn = (GrandBoss) addSpawn(LINDVIOR_RAID, -126920, -234182, -15563, 0, false, 0);
+				GrandBossManager.getInstance().addBoss(_lindviorForSpawn);
+				GrandBossManager.getInstance().setStatus(LINDVIOR_RAID, ALIVE);
+				break;
+			}
+			case "show_shield_animation": // zone broadcast shield event triger
+			{
+				_zoneLair.getPlayersInside().forEach(p -> p.sendPacket(new OnEventTrigger(SECOND_STAGE_EVENT_TRIGGER, true)));
+				_guardSpawn.forEach(guard -> guard.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_GENERATOR_IS_CONNECTED_TO_THE_CANNON));
+				break;
+			}
+			case "show_movie": // zone broadcast Lindvior scene movie
+			{
+				_zoneLair.getPlayersInside().forEach(p -> playMovie(p, Movie.SC_LIND_OPENING));
+				startScriptTimer("spawnDummyLindvior", 23200);
+				break;
+			}
+			case "spawnDummyLindvior":
+			{
+				_lindviorfake = addSpawn(LINDVIOR_FAKE, CENTER_LOCATION, false, 0, false);
+				_lindviorfake.setTargetable(false);
+				final StatSet announceParams = new StatSet();
+				announceParams.set("message", NpcStringId.CHARGE_THE_CANNON_USING_THE_GENERATOR);
+				startScriptTimer("ANNOUNCE", announceParams, 40000, 20000, null, null);
+				break;
+			}
+			case "ANNOUNCE":
+			{
+				final NpcStringId message = params.getObject("message", NpcStringId.class);
+				_zoneLair.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "ANNOUNCE_PROTECT":
+			{
+				params.getList("playersInside", Player.class).forEach(p -> player.sendPacket(new ExShowScreenMessage(NpcStringId.PROTECT_THE_GENERATOR, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "MOBS_SPAWN_2":
+			case "MOBS_SPAWN_3":
+			case "MOBS_SPAWN_4":
+			case "MOBS_SPAWN_5":
+			case "MOBS_SPAWN_GROUND":
+			{
+				spawnServitor(2, 1000, _lindvior.getLocation(), LINDVIOR_SERVITOR);
+				break;
+			}
+			case "BIG_VORTEX":
+			{
+				spawnServitor(1, 300, _lindvior.getLocation(), NPC_ATTACKER_BIG_VORTEX);
+				break;
+			}
+			case "SKILL_REFLECT":
+			{
+				_lindvior.doCast(SKILL_REFLECT.getSkill());
+				break;
+			}
+			case "COLLAPSE_CLEAN":
+			{
+				clean();
+				break;
+			}
+			case "COLLAPSE_FAIL":
+			{
+				Fail(false);
+				break;
+			}
+			case "COLLAPSE_TIMEOUT":
+			{
+				Fail(true);
+				break;
+			}
+			case "SOCIAL":
+			{
+				nextStage(1);
+				break;
+			}
+			case "GENERATOR_RECHARGE":
+			{
+				_generatorSpawn.forEach(generators ->
+				{
+					int index = generators.getScriptValue();
+					if (!generators.isCastingNow() && (generators.getEffectList().getBuffInfoBySkillId(SKILL_RECHARGE_POSIBLE.getSkillId()) == null) && !hasFlag(_chargedMask, 1 << index))
+					{
+						// TODO Need core implemented combo skill packet.
+						// On this moment player automatic charge generator if distance generator and player <= 900
+						generators.doCast(SKILL_RECHARGE_POSIBLE.getSkill());
+						World.forEachVisibleObjectInRange(generators, Player.class, 900, p ->
+						{
+							p.getAI().setIntentionIdle();
+							p.setTarget(generators);
+							p.doCast(RECHARGE.getSkill());
+						});
+						_guardSpawn.forEach(guard ->
+						{
+							guard.setTarget(generators);
+							guard.doCast(RECHARGE.getSkill());
+							guard.setInvul(false);
+							if (!guard.isDead())
+							{
+								guard.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(GUARD_MSG_1));
+							}
+						});
+					}
+				});
+				break;
+			}
+			case "LYN_DRACO":
+			{
+				for (Location loc : LYN_DRACO_SPAWNS)
+				{
+					_LinDracoSpawn.add(addSpawn(LYN_DRACO_ATTACKER_GENERATORS, loc, true));
+				}
+				break;
+			}
+			case "SMALL_VORTEX":
+			{
+				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
+				{
+					addSpawn(NPC_ATTACKER_SMALL_VORTEX, loc, true, 60000);
+					addSpawn(LINDVIOR_SERVITOR[3], loc, true);
+				}
+				break;
+			}
+			case "GENERATOR_MONSTERS":
+			{
+				for (Location loc : ATTACKER_GENERATOR_SPAWNS)
+				{
+					if (getRandom(10) <= 5)
+					{
+						_monsterSpawn.add(addSpawn(NPC_ATTACKER_GENERATORS, loc, true));
+					}
+					else
+					{
+						_monsterSpawn.add(addSpawn(NPC_ATTACKER_GENERATORS_1, loc, true));
+					}
+				}
+				break;
+			}
+			case "lindvior2":
+			{
+				startScriptTimer("MOBS_SPAWN_2", 60000, 180000);
+				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
+				{
+					addSpawn(NPC_ATTACKER_SMALL_VORTEX, loc, true);
+					addSpawn(LINDVIOR_SERVITOR[0], loc, true);
+				}
+				
+				_status = 1;
+				break;
+			}
+			case "lindvior3":
+			{
+				startScriptTimer("MOBS_SPAWN_3", 60000, 180000);
+				spawnServitor(5, 2000, _lindvior.getLocation(), LINDVIOR_SERVITOR);
+				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
+				{
+					addSpawn(LINDVIOR_SERVITOR[2], loc, true);
+				}
+				
+				startScriptTimer("SKILL_REFLECT", 5000, 80000);
+				_status = 3;
+				break;
+			}
+			case "lindvior4":
+			{
+				startScriptTimer("MOBS_SPAWN_4", 60000, 180000);
+				if ((SpawnTable.getInstance().getSpawns(NPC_ATTACKER_BIG_VORTEX) != null) && (_vortex != null) && (_vortex.getId() == NPC_ATTACKER_SMALL_VORTEX))
+				{
+					_vortex.getSpawn().stopRespawn();
+					_vortex.deleteMe();
+				}
+				
+				_status = 4;
+				break;
+			}
+			case "lindvior5":
+			{
+				startScriptTimer("MOBS_SPAWN_5", 60000, 180000);
+				startScriptTimer("BIG_VORTEX", 1000);
+				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
+				{
+					addSpawn(NPC_ATTACKER_SMALL_VORTEX, loc, true);
+					addSpawn(LINDVIOR_SERVITOR[4], loc, true);
+					addSpawn(LINDVIOR_SERVITOR[3], loc, true);
+				}
+				
+				startScriptTimer("COLLAPSE_CLEAN", 600000);
+				_status = 6;
+				break;
+			}
+			case "start_charge":
+			{
+				startScriptTimer("GENERATOR_RECHARGE", 10000, 20000);
+				startScriptTimer("LYN_DRACO", 20000, 60000);
+				break;
+			}
+			case "stop_red_zone":
+			{
+				_zoneLair.broadcastPacket(new OnEventTrigger(RED_ZONE_EFFECT, false));
+				break;
+			}
+			case "attack_generator":
+			{
+				if ((npc != null) && !npc.isDead())
+				{
+					World.forEachVisibleObjectInRange(npc, FriendlyNpc.class, 3000, generator ->
+					{
+						if (generator.getId() == NPC_GENERATOR)
+						{
+							npc.setTarget(generator);
+							npc.getAI().setIntentionMoveTo(generator.getLocation());
+							if (npc.calculateDistance3D(generator) < 500)
+							{
+								npc.reduceCurrentHp(1, generator, null);
+								generator.reduceCurrentHp(1, npc, null);
+							}
+						}
+					});
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method validates if both entities are inside the boss zone.<br>
+	 * It manages phase transitions based on health percentages and triggers special effects or summons.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		// Anti BUGGERS
+		final String name = getName();
 		if (!_zoneLair.isInsideZone(attacker))
 		{
 			attacker.doDie(null);
-			LOGGER.warning(getName() + ": Character: " + attacker.getName() + " attacked: " + npc.getName() + " out of the boss zone!");
+			LOGGER.warning(name + ": Character: " + attacker.getName() + " attacked: " + npc.getName() + " out of the boss zone!");
 		}
 		
 		if (!_zoneLair.isInsideZone(npc))
 		{
 			npc.teleToLocation(CENTER_LOCATION, true);
-			LOGGER.warning(getName() + ": Character: " + attacker.getName() + " attacked: " + npc.getName() + " wich is out of the boss zone!");
+			LOGGER.warning(name + ": Character: " + attacker.getName() + " attacked: " + npc.getName() + " wich is out of the boss zone!");
 		}
 		
-		if ((npc.getId() == LINDVIOR_GROUND) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.80)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.70)))
+		final int npcId = npc.getId();
+		if ((npcId == LINDVIOR_GROUND) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.80)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.70)))
 		{
 			_stage = 1;
 			npc.deleteMe();
 			_lindvior = (GrandBoss) addSpawn(LINDVIOR_FLY, npc.getLocation(), false, 0, false);
 			_lindvior.setCurrentHp(_lindvior.getMaxHp() * 0.80);
-			startQuestTimer("lindvior2", 1000, null, null);
+			startScriptTimer("lindvior2", 1000);
 		}
-		else if ((npc.getId() == LINDVIOR_FLY) && (_stage == 1) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.70)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.50)))
+		else if ((npcId == LINDVIOR_FLY) && (_stage == 1) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.70)) && (npc.getCurrentHp() > (npc.getMaxHp() * 0.50)))
 		{
 			_stage = 2;
 			npc.deleteMe();
 			_lindvior = (GrandBoss) addSpawn(LINDVIOR_GROUND, npc.getLocation(), false, 0, false);
 			_lindvior.setCurrentHp(_lindvior.getMaxHp() * 0.70);
-			startQuestTimer("lindvior3", 1000, null, null);
+			startScriptTimer("lindvior3", 1000);
 		}
-		else if ((npc.getId() == LINDVIOR_GROUND) && (_stage == 2) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.50)))
+		else if ((npcId == LINDVIOR_GROUND) && (_stage == 2) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.50)))
 		{
 			_stage = 3;
 			npc.deleteMe();
 			_lindvior = (GrandBoss) addSpawn(LINDVIOR_FLY, npc.getLocation(), false, 0, false);
 			_lindvior.setCurrentHp(_lindvior.getMaxHp() * 0.50);
-			startQuestTimer("lindvior4", 1000, null, null);
+			startScriptTimer("lindvior4", 1000);
 		}
-		else if ((npc.getId() == LINDVIOR_FLY) && (_stage == 3) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.25)))
+		else if ((npcId == LINDVIOR_FLY) && (_stage == 3) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.25)))
 		{
 			_stage = 4;
 			npc.deleteMe();
 			_zoneLair.broadcastPacket(new ExShowScreenMessage(NpcStringId.LINDVIOR_HAS_LANDED, 2, 5000, true));
 			_lindvior = (GrandBoss) addSpawn(LINDVIOR_RAID, npc.getLocation(), false, 0, false);
 			_lindvior.setCurrentHp(_lindvior.getMaxHp() * 0.25);
-			startQuestTimer("lindvior5", 1000, null, null);
+			startScriptTimer("lindvior5", 1000);
 		}
 		
 		double percent = ((npc.getCurrentHp() - damage) / npc.getMaxHp()) * 100;
@@ -313,7 +615,7 @@ public class Lindvior extends Script
 				_zoneLair.broadcastPacket(new OnEventTrigger(RED_ZONE_EFFECT, true));
 				_zoneLair.getPlayersInside().forEach(p ->
 				{
-					startQuestTimer("stop_red_zone", 10000, _lindvior, p);
+					startScriptTimer("stop_red_zone", 10000, _lindvior, p);
 					p.broadcastPacket(new ExShowScreenMessage(NpcStringId.A_FEARSOME_POWER_EMANATES_FROM_LINDVIOR, ExShowScreenMessage.TOP_CENTER, 2000, true));
 				});
 			}
@@ -325,7 +627,7 @@ public class Lindvior extends Script
 		}
 		else if ((percent <= 75) && (_status == 1))
 		{
-			_bigVortexesTask = ThreadPool.schedule(() -> spawnServitor(1, 300, _lindvior.getLocation(), NPC_ATTACKER_BIG_VORTEX), 1000);
+			startScriptTimer("BIG_VORTEX", 1000);
 			for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
 			{
 				addSpawn(LINDVIOR_SERVITOR[1], loc, true);
@@ -344,22 +646,14 @@ public class Lindvior extends Script
 		}
 		else if ((percent <= 35) && (_status == 4))
 		{
-			_smallVortexesTask = ThreadPool.scheduleAtFixedRate(() ->
-			{
-				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
-				{
-					addSpawn(NPC_ATTACKER_SMALL_VORTEX, loc, true, 60000);
-					addSpawn(LINDVIOR_SERVITOR[3], loc, true);
-				}
-			}, 20000, 60000);
+			startScriptTimer("SMALL_VORTEX", 20000, 60000);
 			_status = 5;
 		}
 		else if (percent <= 20)
 		{
-			if ((_status == 5) && (_smallVortexesTask != null))
+			if ((_status == 5) && hasScriptTimer("SMALL_VORTEX"))
 			{
-				_smallVortexesTask.cancel(true);
-				_smallVortexesTask = null;
+				cancelScriptTimers("SMALL_VORTEX");
 			}
 			
 			if (_lindvior != null)
@@ -369,62 +663,39 @@ public class Lindvior extends Script
 		}
 	}
 	
+	/**
+	 * Resets the internal state of the boss.<br>
+	 * Cancels all active scheduled tasks.<br>
+	 * Removes specific entities and NPCs from the world.
+	 */
 	protected void clean()
 	{
 		_status = 0;
-		if (_socialTask != null)
-		{
-			_socialTask.cancel(false);
-			_socialTask = null;
-		}
+		cancelScriptTimers("SOCIAL");
 		
-		if (_announceTask != null)
-		{
-			_announceTask.cancel(false);
-			_announceTask = null;
-		}
+		cancelScriptTimers("ANNOUNCE");
 		
-		if (_announceProtect != null)
-		{
-			_announceProtect.cancel(false);
-			_announceProtect = null;
-		}
+		cancelScriptTimers("ANNOUNCE_PROTECT");
 		
-		if (_skillCastTask != null)
-		{
-			_skillCastTask.cancel(false);
-			_skillCastTask = null;
-		}
+		cancelScriptTimers("SKILL_REFLECT");
+		cancelScriptTimers("GENERATOR_RECHARGE");
 		
-		if (_LynDracoTask != null)
-		{
-			_LynDracoTask.cancel(false);
-			_LynDracoTask = null;
-		}
+		cancelScriptTimers("LYN_DRACO");
 		
-		if (_mobsSpawnTask != null)
-		{
-			_mobsSpawnTask.cancel(false);
-			_mobsSpawnTask = null;
-		}
+		cancelScriptTimers("MOBS_SPAWN_2");
+		cancelScriptTimers("MOBS_SPAWN_3");
+		cancelScriptTimers("MOBS_SPAWN_4");
+		cancelScriptTimers("MOBS_SPAWN_5");
+		cancelScriptTimers("MOBS_SPAWN_GROUND");
+		cancelScriptTimers("GENERATOR_MONSTERS");
 		
-		if (_collapseTask != null)
-		{
-			_collapseTask.cancel(false);
-			_collapseTask = null;
-		}
+		cancelScriptTimers("COLLAPSE_CLEAN");
+		cancelScriptTimers("COLLAPSE_FAIL");
+		cancelScriptTimers("COLLAPSE_TIMEOUT");
 		
-		if (_bigVortexesTask != null)
-		{
-			_bigVortexesTask.cancel(false);
-			_bigVortexesTask = null;
-		}
+		cancelScriptTimers("BIG_VORTEX");
 		
-		if (_smallVortexesTask != null)
-		{
-			_smallVortexesTask.cancel(false);
-			_smallVortexesTask = null;
-		}
+		cancelScriptTimers("SMALL_VORTEX");
 		
 		if (_lionel != null)
 		{
@@ -441,6 +712,12 @@ public class Lindvior extends Script
 		});
 	}
 	
+	/**
+	 * Handles the failure logic for the boss.<br>
+	 * It clears players from the lair and resets the raid status.<br>
+	 * If {@code clean} is {@code true}, it also calls the {@code clean()} method.
+	 * @param clean Determines whether to execute the {@code clean()} method before finishing.
+	 */
 	private void Fail(boolean clean)
 	{
 		if (clean)
@@ -450,13 +727,23 @@ public class Lindvior extends Script
 		
 		_zoneLair.oustAllPlayers();
 		_zoneLair.broadcastPacket(new OnEventTrigger(FIRST_STAGE_EVENT_TRIGGER, false));
-		cancelQuestTimers("attack_generator");
+		cancelScriptTimers("attack_generator");
 		if (GrandBossManager.getInstance().getStatus(LINDVIOR_RAID) != 3)
 		{
 			GrandBossManager.getInstance().setStatus(LINDVIOR_RAID, ALIVE);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} sees a skill cast by a {@code Player}.<br>
+	 * This method specifically manages the charging mechanics for the generator.<br>
+	 * It updates charge values and triggers stage transitions based on specific conditions.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A collection of {@code WorldObject} targets affected by the skill.
+	 * @param isSummon A boolean indicating if the skill was cast by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -467,19 +754,29 @@ public class Lindvior extends Script
 				int index = npc.getScriptValue();
 				if (!hasFlag(_chargedMask, 1 << index))
 				{
-					_chargedValues[index] += caster.isGM() ? (30 / 4) + 2 : (1 / 4) + 2;
+					// The first player to charge a generator owns it; only that player's hits count, 6 hits complete it.
+					final int casterId = caster.getObjectId();
+					if (_chargers[index] == 0)
+					{
+						_chargers[index] = casterId;
+					}
+					
+					if (_chargers[index] != casterId)
+					{
+						return;
+					}
+					
+					_chargedValues[index] += caster.isGM() ? 6 : 1;
 					_chargedValues[index] = Math.min(_chargedValues[index], 6);
 					
-					World.forEachVisibleObjectInRange(npc, Player.class, 3000, player ->
-					{
-						player.sendPacket(new ExShowScreenMessage(NpcStringId.S1_HAS_CHARGED_THE_CANNON, ExShowScreenMessage.TOP_CENTER, 10000, true, caster.getName()));
-						player.sendPacket(new ExSendUIEvent(player, ExSendUIEvent.TYPE_NORNIL, _chargedValues[index], 6, NpcStringId.CHARGING));
-					});
+					World.forEachVisibleObjectInRange(npc, Player.class, 3000, player -> player.sendPacket(new ExSendUIEvent(player, ExSendUIEvent.TYPE_NORNIL, _chargedValues[index], 6, NpcStringId.CHARGING)));
 					
 					if (_chargedValues[index] >= 6)
 					{
+						World.forEachVisibleObjectInRange(npc, Player.class, 3000, player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.S1_HAS_CHARGED_THE_CANNON, ExShowScreenMessage.TOP_CENTER, 10000, true, caster.getName())));
 						_chargedMask |= 1 << index;
 						_chargedValues[index] = 0;
+						_chargers[index] = 0;
 					}
 					
 					if (hasFlag(_chargedMask, 0xf))
@@ -491,6 +788,12 @@ public class Lindvior extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors based on the NPC ID.<br>
+	 * It handles logic for attackers, guards, and generators.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -501,13 +804,14 @@ public class Lindvior extends Script
 			{
 				World.forEachVisibleObjectInRange(npc, FriendlyNpc.class, 800, cha ->
 				{
-					if (cha.getId() == GENERATOR_GUARD)
+					final int chaId = cha.getId();
+					if (chaId == GENERATOR_GUARD)
 					{
 						npc.reduceCurrentHp(1, cha, null);
 						cha.reduceCurrentHp(1, npc, null);
 					}
 					
-					if (cha.getId() == NPC_GENERATOR)
+					if (chaId == NPC_GENERATOR)
 					{
 						npc.asAttackable().addDamageHate(cha, 500, 98);
 					}
@@ -517,12 +821,12 @@ public class Lindvior extends Script
 			case LYN_DRACO_ATTACKER_GENERATORS:
 			{
 				npc.asAttackable().setCanReturnToSpawnPoint(false);
-				startQuestTimer("attack_generator", 10000, npc, null, true);
+				startScriptTimer("attack_generator", 10000, npc, true);
 				break;
 			}
 			case GENERATOR_GUARD:
 			{
-				getTimers().addTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+				startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 				npc.setInvul(true);
 				break;
 			}
@@ -539,6 +843,12 @@ public class Lindvior extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} sees a {@code Creature}.<br>
+	 * It triggers the spawn task and removes the current NPC.
+	 * @param npc The {@code Npc} that spotted the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -547,6 +857,11 @@ public class Lindvior extends Script
 		npc.deleteMe();
 	}
 	
+	/**
+	 * Advances the boss encounter to a specific stage based on the provided task ID.<br>
+	 * It handles spawning generators, managing NPC behaviors, and triggering cinematic events.
+	 * @param taskId The unique identifier for the stage to transition into.
+	 */
 	private void nextStage(int taskId)
 	{
 		switch (taskId)
@@ -554,6 +869,8 @@ public class Lindvior extends Script
 			case 1: // Spawn Generators
 			{
 				_zoneLair.broadcastPacket(new OnEventTrigger(FIRST_STAGE_EVENT_TRIGGER, true));
+				Arrays.fill(_chargedValues, 0);
+				Arrays.fill(_chargers, 0);
 				int i = 0;
 				FriendlyNpc guard;
 				for (Location loc : CONTROL_GENERATOR_SPAWNS)
@@ -572,33 +889,18 @@ public class Lindvior extends Script
 					_guardSpawn.add(npc);
 				}
 				
-				_mobsSpawnTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					for (Location loc : ATTACKER_GENERATOR_SPAWNS)
-					{
-						if (getRandom(10) <= 5)
-						{
-							_monsterSpawn.add(addSpawn(NPC_ATTACKER_GENERATORS, loc, true));
-						}
-						else
-						{
-							_monsterSpawn.add(addSpawn(NPC_ATTACKER_GENERATORS_1, loc, true));
-						}
-					}
-				}, 30000, 80000);
+				startScriptTimer("GENERATOR_MONSTERS", 30000, 80000);
 				
 				_dummyLindvior = addSpawn(LINDVIOR_CAMERA, 45259, -27115, -638, 41325, false, 0, false);
-				_announceTask = ThreadPool.scheduleAtFixedRate(() -> _zoneLair.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_MUST_ACTIVATE_THE_4_GENERATORS, ExShowScreenMessage.TOP_CENTER, 7000, true))), 10000, 20000);
+				final StatSet announceParams = new StatSet();
+				announceParams.set("message", NpcStringId.YOU_MUST_ACTIVATE_THE_4_GENERATORS);
+				startScriptTimer("ANNOUNCE", announceParams, 10000, 20000, null, null);
 				_dummyLindvior.deleteMe();
 				break;
 			}
 			case 2: // After activation of 4 generators, we wait to be charged
 			{
-				if (_announceTask != null)
-				{
-					_announceTask.cancel(true);
-					_announceTask = null;
-				}
+				cancelScriptTimers("ANNOUNCE");
 				
 				_generatorSpawn.forEach(npc ->
 				{
@@ -607,54 +909,43 @@ public class Lindvior extends Script
 					npc.broadcastInfo();
 				});
 				
-				_zoneLair.getPlayersInside().forEach(player ->
+				final List<Player> playersInside = _zoneLair.getPlayersInside();
+				final StatSet protectParams = new StatSet();
+				protectParams.set("playersInside", playersInside);
+				playersInside.forEach(player ->
 				{
 					player.sendPacket(new OnEventTrigger(FIRST_STAGE_EVENT_TRIGGER, false));
-					cancelQuestTimers("NPC_SHOUT");
+					cancelScriptTimers("NPC_SHOUT");
 					_guardSpawn.forEach(guard -> guard.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ALL_4_GENERATORS_MUST_BE_ACTIVATED));
-					_announceProtect = ThreadPool.scheduleAtFixedRate(() -> _zoneLair.getPlayersInside().forEach(p -> player.sendPacket(new ExShowScreenMessage(NpcStringId.PROTECT_THE_GENERATOR, ExShowScreenMessage.TOP_CENTER, 7000, true))), 10000, 18000);
+					startScriptTimer("ANNOUNCE_PROTECT", protectParams, 10000, 18000, null, player);
 					_zoneLair.broadcastPacket(new SpecialCamera(_dummyLindvior, 3300, 200, 20, 11000, 10500, 0, 8, 1, 0, 0));
 					_dummyLindvior.setInvisible(true);
 					_dummyLindvior.deleteMe();
 					_generatorSpawn.forEach(npc -> npc.sendInfo(player));
-					startQuestTimer("show_movie", 13000, null, null);
-					startQuestTimer("start_charge", 35000, null, null);
-					startQuestTimer("show_shield_animation", 2000, null, null);
+					startScriptTimer("show_movie", 13000);
+					startScriptTimer("start_charge", 35000);
+					startScriptTimer("show_shield_animation", 2000);
 				});
 				break;
 			}
 			case 3: // After charging all the generators
 			{
 				_zoneLair.broadcastPacket(new OnEventTrigger(ALL_GENERATORS_CONNECTED_EFFECT, true));
-				if (_announceTask != null)
-				{
-					_announceTask.cancel(true);
-					_announceTask = null;
-				}
+				cancelScriptTimers("ANNOUNCE");
 				
-				if (_announceProtect != null)
-				{
-					_announceProtect.cancel(false);
-					_announceProtect = null;
-				}
+				cancelScriptTimers("ANNOUNCE_PROTECT");
 				
-				if (_skillCastTask != null)
-				{
-					_skillCastTask.cancel(true);
-					_skillCastTask = null;
-				}
+				cancelScriptTimers("SKILL_REFLECT");
+				cancelScriptTimers("GENERATOR_RECHARGE");
 				
-				if (_LynDracoTask != null)
-				{
-					_LynDracoTask.cancel(true);
-					_LynDracoTask = null;
-				}
+				cancelScriptTimers("LYN_DRACO");
 				
-				if (_mobsSpawnTask != null)
-				{
-					_mobsSpawnTask.cancel(true);
-					_mobsSpawnTask = null;
-				}
+				cancelScriptTimers("MOBS_SPAWN_2");
+				cancelScriptTimers("MOBS_SPAWN_3");
+				cancelScriptTimers("MOBS_SPAWN_4");
+				cancelScriptTimers("MOBS_SPAWN_5");
+				cancelScriptTimers("MOBS_SPAWN_GROUND");
+				cancelScriptTimers("GENERATOR_MONSTERS");
 				
 				_monsterSpawn.forEach(npc ->
 				{
@@ -684,7 +975,7 @@ public class Lindvior extends Script
 						npc.deleteMe();
 					}
 				});
-				cancelQuestTimers("attack_generator");
+				cancelScriptTimers("attack_generator");
 				_lindviorfake.setDead(true);
 				_lindviorfake.deleteMe();
 				GrandBossManager.getInstance().setStatus(LINDVIOR_RAID, FIGHTING);
@@ -694,193 +985,36 @@ public class Lindvior extends Script
 				_zoneLair.broadcastPacket(new SocialAction(_lindvior.getObjectId(), 1));
 				_zoneLair.getPlayersInside().forEach(_lindvior::sendInfo);
 				_zoneLair.broadcastPacket(new ExShowScreenMessage(NpcStringId.LINDVIOR_HAS_FALLEN_FROM_THE_SKY, ExShowScreenMessage.TOP_CENTER, 7000));
-				_mobsSpawnTask = ThreadPool.scheduleAtFixedRate(() -> spawnServitor(2, 1000, _lindvior.getLocation(), LINDVIOR_SERVITOR), 60000, 180000);
+				startScriptTimer("MOBS_SPAWN_GROUND", 60000, 180000);
 				break;
 			}
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		switch (event)
-		{
-			case "unlock_lindvior":
-			{
-				_lindviorForSpawn = (GrandBoss) addSpawn(LINDVIOR_RAID, -126920, -234182, -15563, 0, false, 0);
-				GrandBossManager.getInstance().addBoss(_lindviorForSpawn);
-				GrandBossManager.getInstance().setStatus(LINDVIOR_RAID, ALIVE);
-				break;
-			}
-			case "stage_1_activate_generator":
-			{
-				int index = npc.getScriptValue();
-				if (!hasFlag(_activeMask, 1 << index))
-				{
-					_activeMask |= 1 << index;
-					npc.setDisplayEffect(2);
-					sendEventTrigger(true, GENERATOR_TRIGERS[index]);
-					_zoneLair.getPlayersInside().forEach(p -> p.broadcastPacket(new Earthquake(p.getX(), p.getY(), p.getZ(), 20, 10)));
-					if (hasFlag(_activeMask, 0xf))
-					{
-						nextStage(2);
-					}
-				}
-				break;
-			}
-			case "show_shield_animation": // zone broadcast shield event triger
-			{
-				_zoneLair.getPlayersInside().forEach(p -> p.sendPacket(new OnEventTrigger(SECOND_STAGE_EVENT_TRIGGER, true)));
-				_guardSpawn.forEach(guard -> guard.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_GENERATOR_IS_CONNECTED_TO_THE_CANNON));
-				break;
-			}
-			case "show_movie": // zone broadcast Lindvior scene movie
-			{
-				_zoneLair.getPlayersInside().forEach(p -> playMovie(p, Movie.SC_LIND_OPENING));
-				startQuestTimer("spawnDummyLindvior", 23200, null, null);
-				break;
-			}
-			case "spawnDummyLindvior":
-			{
-				_lindviorfake = addSpawn(LINDVIOR_FAKE, CENTER_LOCATION, false, 0, false);
-				_lindviorfake.setTargetable(false);
-				_announceTask = ThreadPool.scheduleAtFixedRate(() -> _zoneLair.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.CHARGE_THE_CANNON_USING_THE_GENERATOR, ExShowScreenMessage.TOP_CENTER, 7000, true))), 40000, 20000);
-				break;
-			}
-			case "lindvior2":
-			{
-				_mobsSpawnTask = ThreadPool.scheduleAtFixedRate(() -> spawnServitor(2, 1000, _lindvior.getLocation(), LINDVIOR_SERVITOR), 60000, 180000);
-				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
-				{
-					addSpawn(NPC_ATTACKER_SMALL_VORTEX, loc, true);
-					addSpawn(LINDVIOR_SERVITOR[0], loc, true);
-				}
-				
-				_status = 1;
-				break;
-			}
-			case "lindvior3":
-			{
-				_mobsSpawnTask = ThreadPool.scheduleAtFixedRate(() -> spawnServitor(2, 1000, _lindvior.getLocation(), LINDVIOR_SERVITOR), 60000, 180000);
-				spawnServitor(5, 2000, _lindvior.getLocation(), LINDVIOR_SERVITOR);
-				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
-				{
-					addSpawn(LINDVIOR_SERVITOR[2], loc, true);
-				}
-				
-				_skillCastTask = ThreadPool.scheduleAtFixedRate(() -> _lindvior.doCast(SKILL_REFLECT.getSkill()), 5000, 80000);
-				_status = 3;
-				break;
-			}
-			case "lindvior4":
-			{
-				_mobsSpawnTask = ThreadPool.scheduleAtFixedRate(() -> spawnServitor(2, 1000, _lindvior.getLocation(), LINDVIOR_SERVITOR), 60000, 180000);
-				if ((SpawnTable.getInstance().getSpawns(NPC_ATTACKER_BIG_VORTEX) != null) && (_vortex != null) && (_vortex.getId() == NPC_ATTACKER_SMALL_VORTEX))
-				{
-					_vortex.getSpawn().stopRespawn();
-					_vortex.deleteMe();
-				}
-				
-				_status = 4;
-				break;
-			}
-			case "lindvior5":
-			{
-				_mobsSpawnTask = ThreadPool.scheduleAtFixedRate(() -> spawnServitor(2, 1000, _lindvior.getLocation(), LINDVIOR_SERVITOR), 60000, 180000);
-				_bigVortexesTask = ThreadPool.schedule(() -> spawnServitor(1, 300, _lindvior.getLocation(), NPC_ATTACKER_BIG_VORTEX), 1000);
-				for (Location loc : ATTACKER_SMALL_VORTEX_SPAWNS)
-				{
-					addSpawn(NPC_ATTACKER_SMALL_VORTEX, loc, true);
-					addSpawn(LINDVIOR_SERVITOR[4], loc, true);
-					addSpawn(LINDVIOR_SERVITOR[3], loc, true);
-				}
-				
-				_collapseTask = ThreadPool.schedule(Lindvior.this::clean, 600000);
-				_status = 6;
-				break;
-			}
-			case "start_charge":
-			{
-				_skillCastTask = ThreadPool.scheduleAtFixedRate(() -> _generatorSpawn.forEach(generators ->
-				{
-					int index = generators.getScriptValue();
-					if (!generators.isCastingNow() && (generators.getEffectList().getBuffInfoBySkillId(SKILL_RECHARGE_POSIBLE.getSkillId()) == null) && !hasFlag(_chargedMask, 1 << index))
-					{
-						// TODO Need core implemented combo skill packet.
-						// On this moment player automatic charge generator if distance generator and player <= 900
-						generators.doCast(SKILL_RECHARGE_POSIBLE.getSkill());
-						World.forEachVisibleObjectInRange(generators, Player.class, 900, p ->
-						{
-							p.getAI().setIntentionIdle();
-							p.setTarget(generators);
-							p.doCast(RECHARGE.getSkill());
-						});
-						_guardSpawn.forEach(guard ->
-						{
-							guard.setTarget(generators);
-							guard.doCast(RECHARGE.getSkill());
-							guard.setInvul(false);
-							if (!guard.isDead())
-							{
-								guard.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(GUARD_MSG_1));
-							}
-						});
-					}
-					
-				}), 10000, 20000);
-				_LynDracoTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					for (Location loc : LYN_DRACO_SPAWNS)
-					{
-						_LinDracoSpawn.add(addSpawn(LYN_DRACO_ATTACKER_GENERATORS, loc, true));
-					}
-				}, 20000, 60000);
-				break;
-			}
-			case "stop_red_zone":
-			{
-				_zoneLair.broadcastPacket(new OnEventTrigger(RED_ZONE_EFFECT, false));
-				break;
-			}
-			case "attack_generator":
-			{
-				if ((npc != null) && !npc.isDead())
-				{
-					World.forEachVisibleObjectInRange(npc, FriendlyNpc.class, 3000, generator ->
-					{
-						if (generator.getId() == NPC_GENERATOR)
-						{
-							npc.setTarget(generator);
-							npc.getAI().setIntentionMoveTo(generator.getLocation());
-							if (npc.calculateDistance3D(generator) < 500)
-							{
-								npc.reduceCurrentHp(1, generator, null);
-								generator.reduceCurrentHp(1, npc, null);
-							}
-						}
-					});
-				}
-				break;
-			}
-		}
-		
-		return null;
-	}
-	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for clearing the boss and resetting the zone.<br>
+	 * It also manages the respawn timer and broadcasts messages to players.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == LINDVIOR_RAID)
+		final int npcId = npc.getId();
+		if (npcId == LINDVIOR_RAID)
 		{
 			World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.HONORABLE_WARRIORS_HAVE_DRIVEN_OFF_LINDVIOR_THE_EVIL_WIND_DRAGON, ExShowScreenMessage.TOP_CENTER, 10000, true));
-			if (_mobsSpawnTask != null)
-			{
-				_mobsSpawnTask.cancel(true);
-				_mobsSpawnTask = null;
-			}
+			cancelScriptTimers("MOBS_SPAWN_2");
+			cancelScriptTimers("MOBS_SPAWN_3");
+			cancelScriptTimers("MOBS_SPAWN_4");
+			cancelScriptTimers("MOBS_SPAWN_5");
+			cancelScriptTimers("MOBS_SPAWN_GROUND");
+			cancelScriptTimers("GENERATOR_MONSTERS");
 			
 			_zoneLair.getCharactersInside().stream().filter(Creature::isNpc).forEach(Creature::deleteMe);
-			ThreadPool.schedule(npc::decayMe, 10000);
+			startScriptTimer("DECAY_" + npc.getObjectId(), 10000, npc);
 			_zoneLair.broadcastPacket(new OnEventTrigger(SECOND_STAGE_EVENT_TRIGGER, false));
 			_zoneLair.broadcastPacket(new OnEventTrigger(FIRST_STAGE_EVENT_TRIGGER, true));
 			_lionel.deleteMe();
@@ -893,16 +1027,24 @@ public class Lindvior extends Script
 			final StatSet info = GrandBossManager.getInstance().getStatSet(LINDVIOR_RAID);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(LINDVIOR_RAID, info);
-			startQuestTimer("unlock_lindvior", respawnTime, null, null);
+			startScriptTimer("unlock_lindvior", respawnTime);
 		}
-		else if (npc.getId() == NPC_GENERATOR)
+		else if (npcId == NPC_GENERATOR)
 		{
 			_zoneLair.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_GENERATOR_HAS_BEEN_DESTROYED, ExShowScreenMessage.TOP_CENTER, 5000, true));
 			clean();
-			_collapseTask = ThreadPool.schedule(() -> Fail(false), 20000);
+			startScriptTimer("COLLAPSE_FAIL", 20000);
 		}
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the {@code Npc} is a generator and returns specific HTML files accordingly.<br>
+	 * If it is not a generator, it calls the superclass implementation.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -914,35 +1056,43 @@ public class Lindvior extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method is triggered by zone transition events.
+	 * @param character The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature character, ZoneType zone)
 	{
-		if (_collapseTask != null)
-		{
-			_collapseTask.cancel(true);
-			_collapseTask = null;
-		}
+		cancelScriptTimers("COLLAPSE_CLEAN");
+		cancelScriptTimers("COLLAPSE_FAIL");
+		cancelScriptTimers("COLLAPSE_TIMEOUT");
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * It checks if there are any players remaining inside the zone.<br>
+	 * If the zone is empty, it schedules a task to fail the current boss state after 900 seconds.
+	 * @param character The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} that was exited.
+	 */
 	@Override
 	public void onExitZone(Creature character, ZoneType zone)
 	{
 		if (zone.getPlayersInside().isEmpty())
 		{
-			_collapseTask = ThreadPool.schedule(() -> Fail(true), 900000);
+			startScriptTimer("COLLAPSE_TIMEOUT", 900000);
 		}
 	}
 	
-	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
-	{
-		if (event.equals("NPC_SHOUT") && (npc != null) && !npc.isDead())
-		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(GUARD_MSG));
-			getTimers().addTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
-		}
-	}
-	
+	/**
+	 * Sends event trigger packets to all players in the zone.<br>
+	 * This method creates multiple {@code OnEventTrigger} packets based on the provided IDs.<br>
+	 * It then broadcasts each packet to the current lair zone.
+	 * @param status The status of the event trigger, such as {@code true} or {@code false}.
+	 * @param triggers A variable number of integer IDs representing the specific events to trigger.
+	 */
 	private void sendEventTrigger(boolean status, int... triggers)
 	{
 		final ServerPacket[] packets = new ServerPacket[triggers.length];
@@ -957,6 +1107,15 @@ public class Lindvior extends Script
 		}
 	}
 	
+	/**
+	 * Spawns a specific number of servitors at a location.<br>
+	 * The method calculates a random position within the given radius.<br>
+	 * It adds the new entities to the monster spawn list.
+	 * @param count The total number of servitors to spawn.
+	 * @param radius The distance from the center to randomize the spawn position.
+	 * @param loc The base {@code Location} where the servitors will appear.
+	 * @param npcIds The array of {@code int} IDs used to select the servitor types.
+	 */
 	private void spawnServitor(int count, int radius, Location loc, int... npcIds)
 	{
 		int x = loc.getX();
@@ -973,22 +1132,39 @@ public class Lindvior extends Script
 		}
 	}
 	
+	/**
+	 * Checks if a specific bitwise flag is present within a value.<br>
+	 * It performs a bitwise AND operation to verify the state.
+	 * @param value The integer value containing the flags.
+	 * @param flag The specific flag to check for.
+	 * @return {@code true} if all bits in {@code flag} are set in {@code value}, otherwise {@code false}.
+	 */
 	private static boolean hasFlag(int value, int flag)
 	{
 		return (value & flag) == flag;
 	}
 	
+	/**
+	 * Schedules the initial task for the Lindvior boss.<br>
+	 * This method starts a delayed execution of {@code nextStage(1)} after 3000 milliseconds.<br>
+	 * It ensures that only one social task is scheduled at a time.
+	 */
 	public void setLindviorSpawnTask()
 	{
 		synchronized (this)
 		{
-			if (_socialTask == null)
+			if (!hasScriptTimer("SOCIAL"))
 			{
-				_socialTask = ThreadPool.schedule(() -> nextStage(1), 3000);
+				startScriptTimer("SOCIAL", 3000);
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a creature receives damage.<br>
+	 * This method rewards players inside the lair with random items based on the current boss status.
+	 * @param event The {@code OnCreatureDamageReceived} event containing damage details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DAMAGE_RECEIVED)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(LINDVIOR_FLY)
@@ -1026,6 +1202,11 @@ public class Lindvior extends Script
 		});
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Lindvior} class.<br>
+	 * It initializes a new instance of the boss.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Lindvior();

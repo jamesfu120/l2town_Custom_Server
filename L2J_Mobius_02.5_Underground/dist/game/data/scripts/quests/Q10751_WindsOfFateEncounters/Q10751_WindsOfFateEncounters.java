@@ -128,6 +128,11 @@ public class Q10751_WindsOfFateEncounters extends Quest
 			}
 			case "33931-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.isMageClass())
 				{

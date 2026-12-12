@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExMPCCRoomInfo;
 
 /**
+ * Handles the client request to manage an {@code ExMPCCRoom}.<br>
+ * This packet allows players to interact with specific matching room types.<br>
+ * It processes requests related to joining or managing these rooms.
  * @author Sdw, JankisLT
  */
 public class RequestExManageMpccRoom extends ClientPacket

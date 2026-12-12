@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles a request from the client to change the player's nickname emote.<br>
+ * This packet is processed by {@code RequestChangeNicknameEmote} to update the character's display settings.
  * @author Serenitty
  */
 public class RequestChangeNicknameEmote extends ClientPacket
@@ -110,7 +112,5 @@ public class RequestChangeNicknameEmote extends ClientPacket
 		player.getAppearance().setTitleColor(COLORS[colorIndex]);
 		player.broadcastUserInfo();
 		player.sendPacket(SystemMessageId.YOUR_TITLE_HAS_BEEN_CHANGED);
-		
 	}
-	
 }

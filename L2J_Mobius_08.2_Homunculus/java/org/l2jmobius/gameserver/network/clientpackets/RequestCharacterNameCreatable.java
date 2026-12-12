@@ -18,11 +18,13 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.config.ServerConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.network.serverpackets.ExIsCharNameCreatable;
 
 /**
+ * This packet is sent by the client to check if a specific character name is available for creation.<br>
+ * It allows the game server to validate naming rules before a new character is registered.
  * @author UnAfraid
  */
 public class RequestCharacterNameCreatable extends ClientPacket
@@ -44,7 +46,7 @@ public class RequestCharacterNameCreatable extends ClientPacket
 	@Override
 	protected void runImpl()
 	{
-		final int charId = CharInfoTable.getInstance().getIdByName(_name);
+		final int charId = PlayerInfoTable.getInstance().getIdByName(_name);
 		int result;
 		if (!StringUtil.isAlphaNumeric(_name) || !isValidName(_name))
 		{
@@ -70,6 +72,12 @@ public class RequestCharacterNameCreatable extends ClientPacket
 		getClient().sendPacket(new ExIsCharNameCreatable(result));
 	}
 	
+	/**
+	 * Checks if a character name follows the allowed format.<br>
+	 * It validates the input against the server configuration pattern.
+	 * @param text The name string to validate.
+	 * @return {@code true} if the name is valid, {@code false} otherwise.
+	 */
 	private boolean isValidName(String text)
 	{
 		return ServerConfig.CHARNAME_TEMPLATE_PATTERN.matcher(text).matches();

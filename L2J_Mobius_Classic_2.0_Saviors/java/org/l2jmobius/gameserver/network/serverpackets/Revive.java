@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to handle the revival of a player character.<br>
+ * It informs the game client that an entity has returned to a playable state.
+ */
 public class Revive extends ServerPacket
 {
 	private final int _objectId;
 	
+	/**
+	 * This packet is sent to the client to revive a specific object.<br>
+	 * It extracts the unique ID from the provided {@code WorldObject}.
+	 * @param obj The {@code WorldObject} that needs to be revived.
+	 */
 	public Revive(WorldObject obj)
 	{
 		_objectId = obj.getObjectId();

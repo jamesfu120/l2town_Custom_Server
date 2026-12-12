@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.announce;
 
 /**
+ * Defines the core contract for all announcement types in the game.<br>
+ * It provides a standard way to handle and display messages to players.
  * @author UnAfraid
  */
 public interface IAnnouncement

@@ -25,22 +25,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} is loaded into the game world.<br>
+ * It serves as a data holder for information related to the player's initial loading state.
  * @author marciox25
  */
 public class OnPlayerLoad implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerLoad} event.<br>
+	 * It stores the {@code Player} object associated with the load event.
+	 * @param player The {@code Player} instance that is being loaded.
+	 */
 	public OnPlayerLoad(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

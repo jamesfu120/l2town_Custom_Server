@@ -65,6 +65,11 @@ public class Q00156_MillenniumLove extends Quest
 				}
 				case "30368-05.htm":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					if (player.getLevel() >= MIN_LEVEL)
 					{
 						qs.startQuest();
@@ -81,7 +86,7 @@ public class Q00156_MillenniumLove extends Quest
 				{
 					if (qs.isCond(1) && hasQuestItems(player, LILITHS_LETTER))
 					{
-						takeItems(player, LILITHS_LETTER, 1);
+						takeItems(player, LILITHS_LETTER, -1);
 						giveItems(player, THEONS_DIARY, 1);
 						qs.setCond(2, true);
 						htmltext = event;

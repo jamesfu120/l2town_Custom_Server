@@ -23,12 +23,8 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Issues a temporary ban for an account and/or IP at the login server.<br>
- * The ban expires at {@code now + minutes * 60000}.
- * <ul>
- * <li>Opcode: 0x0A.</li>
- * <li>Payload: account (String), ip (String), expireMillis (long), reserved (byte).</li>
- * </ul>
+ * Sends a packet to the login server to issue a temporary ban for an account and/or IP.<br>
+ * The ban is set to expire at {@code now + minutes * 60000}.
  * @author BazookaRpm
  */
 public class TempBan extends SimpleWritablePacket
@@ -43,9 +39,11 @@ public class TempBan extends SimpleWritablePacket
 	private final long _minutes;
 	
 	/**
-	 * @param accountName account name
-	 * @param ip ip address
-	 * @param time minutes duration
+	 * Creates a new {@code TempBan} packet.<br>
+	 * This packet handles temporary bans for specific accounts and IP addresses.
+	 * @param accountName The name of the account to ban.
+	 * @param ip The IP address associated with the ban.
+	 * @param time The duration of the ban in minutes.
 	 */
 	public TempBan(String accountName, String ip, long time)
 	{
@@ -55,7 +53,9 @@ public class TempBan extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, identifiers and expiration time.
+	 * Writes the packet data to the network stream.<br>
+	 * This method serializes the account name, IP address, and expiration time.<br>
+	 * It also includes the {@code OPCODE} and a reserved byte.
 	 */
 	@Override
 	public void write()

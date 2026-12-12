@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player combines items.<br>
+ * It holds the necessary data for processing item combination mechanics.
  * @author CostyKiller
  */
 public class OnItemCombination implements IBaseEvent
@@ -33,22 +35,43 @@ public class OnItemCombination implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code OnItemCombination} event.<br>
+	 * This constructor initializes the event with a specific player and item.
+	 * @param player The {@code Player} who performed the action.
+	 * @param item The {@code Item} involved in the combination.
+	 */
 	public OnItemCombination(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who performed the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was used in the combination.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns the specific {@code EventType} associated with item combinations.
+	 * @return the {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

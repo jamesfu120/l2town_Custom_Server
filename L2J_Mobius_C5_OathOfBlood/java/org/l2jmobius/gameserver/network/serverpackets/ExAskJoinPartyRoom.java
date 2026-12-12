@@ -1,0 +1,48 @@
+/*
+ * This file is part of the L2J Mobius project.
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+package org.l2jmobius.gameserver.network.serverpackets;
+
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.network.GameClient;
+import org.l2jmobius.gameserver.network.ServerPackets;
+
+/**
+ * This packet is sent to the client to request permission to join a specific party room.<br>
+ * It allows the server to handle requests for entering private or group areas.
+ * @author KenM
+ */
+public class ExAskJoinPartyRoom extends ServerPacket
+{
+	private final String _charName;
+	
+	/**
+	 * This packet is used to request joining a party room.<br>
+	 * It contains the name of the character requesting access.
+	 * @param charName The name of the character who wants to join the room.
+	 */
+	public ExAskJoinPartyRoom(String charName)
+	{
+		_charName = charName;
+	}
+	
+	@Override
+	public void writeImpl(GameClient client, WriteBuffer buffer)
+	{
+		ServerPackets.EX_ASK_JOIN_PARTY_ROOM.writeId(this, buffer);
+		buffer.writeString(_charName);
+	}
+}

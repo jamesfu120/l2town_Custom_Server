@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a specific {@code Npc} exists in the world.<br>
+ * This condition is used to verify the presence of an NPC before executing a {@code Skill}.
  * @author UnAfraid, Mobius
  */
 public class OpExistNpcSkillCondition implements ISkillCondition
@@ -39,6 +41,11 @@ public class OpExistNpcSkillCondition implements ISkillCondition
 	private final int _range;
 	private final boolean _isAround;
 	
+	/**
+	 * Creates a new condition to check for the existence of specific NPCs.<br>
+	 * This constructor initializes the required NPC IDs, range, and proximity settings.
+	 * @param params The {@code StatSet} containing all configuration values.
+	 */
 	public OpExistNpcSkillCondition(StatSet params)
 	{
 		_npcIds = params.getList("npcIds", Integer.class);
@@ -46,6 +53,15 @@ public class OpExistNpcSkillCondition implements ISkillCondition
 		_isAround = params.getBoolean("isAround");
 	}
 	
+	/**
+	 * Checks if the skill can be cast based on the presence of specific NPCs.<br>
+	 * It verifies if any NPC from a predefined list is within a certain range.<br>
+	 * The result depends on whether the condition requires an NPC to be nearby or not.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

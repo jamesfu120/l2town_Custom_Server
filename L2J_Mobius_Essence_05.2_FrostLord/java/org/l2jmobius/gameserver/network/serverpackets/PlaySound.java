@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet instructs the client to play a specific sound effect.<br>
+ * It is used by the server to trigger audio cues for players.
+ */
 public class PlaySound extends ServerPacket
 {
 	private final int _unknown1;
@@ -35,6 +39,11 @@ public class PlaySound extends ServerPacket
 	private final int _unknown7;
 	private final int _unknown8;
 	
+	/**
+	 * Creates a new {@code PlaySound} packet.<br>
+	 * This constructor initializes the sound file to be played.
+	 * @param soundFile The name of the sound file to play.
+	 */
 	public PlaySound(String soundFile)
 	{
 		_unknown1 = 0;
@@ -47,6 +56,17 @@ public class PlaySound extends ServerPacket
 		_unknown8 = 0;
 	}
 	
+	/**
+	 * Creates a new {@code PlaySound} packet.<br>
+	 * This constructor initializes the sound data for the client.
+	 * @param unknown1 The first unknown integer parameter.
+	 * @param soundFile The name of the sound file to play.
+	 * @param unknown3 The third unknown integer parameter.
+	 * @param unknown4 The fourth unknown integer parameter.
+	 * @param unknown5 The fifth unknown integer parameter.
+	 * @param unknown6 The sixth unknown integer parameter.
+	 * @param unknown7 The seventh unknown integer parameter.
+	 */
 	public PlaySound(int unknown1, String soundFile, int unknown3, int unknown4, int unknown5, int unknown6, int unknown7)
 	{
 		_unknown1 = unknown1;
@@ -59,6 +79,11 @@ public class PlaySound extends ServerPacket
 		_unknown8 = 0;
 	}
 	
+	/**
+	 * Retrieves the name of the sound file.<br>
+	 * This value is used to identify which audio clip to play.
+	 * @return The {@code String} name of the sound file.
+	 */
 	public String getSoundName()
 	{
 		return _soundFile;

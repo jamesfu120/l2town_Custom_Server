@@ -35,8 +35,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles following admin commands: - GM = turns GM mode on/off
- * @version $Revision: 1.1.2.1 $ $Date: 2005/03/15 21:32:48 $
+ * This class handles administrative commands related to combat calculations.<br>
+ * It specifically manages the {@code GM} command to toggle GM mode on or off.
  */
 public class AdminFightCalculator implements IAdminCommandHandler
 {
@@ -47,6 +47,13 @@ public class AdminFightCalculator implements IAdminCommandHandler
 		"admin_fcs",
 	};
 	
+	/**
+	 * Processes admin commands related to the fight calculator.<br>
+	 * This method identifies the command type and calls the appropriate handler.
+	 * @param command The raw command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -73,6 +80,13 @@ public class AdminFightCalculator implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Processes the initial parameters for the fight calculator command.<br>
+	 * It parses levels and mob IDs to display a selection menu or summary.<br>
+	 * The result is sent as an {@code NpcHtmlMessage} to the player.
+	 * @param params The raw string of arguments containing level and ID data.
+	 * @param activeChar The {@code Player} who executed the command.
+	 */
 	private void handleStart(String params, Player activeChar)
 	{
 		final StringTokenizer st = new StringTokenizer(params);
@@ -124,7 +138,9 @@ public class AdminFightCalculator implements IAdminCommandHandler
 		final String replyMSG;
 		if ((npc1 != null) && (npc2 != null))
 		{
-			replyMSG = "<html><title>Selected mobs to fight</title><body><table><tr><td>First</td><td>Second</td></tr><tr><td>level " + lvl1 + "</td><td>level " + lvl2 + "</td></tr><tr><td>id " + npc1.getId() + "</td><td>id " + npc2.getId() + "</td></tr><tr><td>" + npc1.getName() + "</td><td>" + npc2.getName() + "</td></tr></table><center><br><br><br><button value=\"OK\" action=\"bypass -h admin_fight_calculator_show " + npc1.getId() + " " + npc2.getId() + "\"  width=95 height=21 back=\"bigbutton_over\" fore=\"bigbutton\"></center></body></html>";
+			final int npc1Id = npc1.getId();
+			final int npc2Id = npc2.getId();
+			replyMSG = "<html><title>Selected mobs to fight</title><body><table><tr><td>First</td><td>Second</td></tr><tr><td>level " + lvl1 + "</td><td>level " + lvl2 + "</td></tr><tr><td>id " + npc1Id + "</td><td>id " + npc2Id + "</td></tr><tr><td>" + npc1.getName() + "</td><td>" + npc2.getName() + "</td></tr></table><center><br><br><br><button value=\"OK\" action=\"bypass -h admin_fight_calculator_show " + npc1Id + " " + npc2Id + "\"  width=95 height=21 back=\"bigbutton_over\" fore=\"bigbutton\"></center></body></html>";
 		}
 		else if ((lvl1 != 0) && (npc1 == null))
 		{
@@ -161,6 +177,13 @@ public class AdminFightCalculator implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Calculates and displays the combat statistics between two entities.<br>
+	 * It compares attack speed, hit chance, critical hits, damage, and regeneration.<br>
+	 * The results are sent to the player as an HTML message table.
+	 * @param params The IDs of the two monsters to compare or an empty string to use the target.
+	 * @param activeChar The player who executed the command.
+	 */
 	private void handleShow(String params, Player activeChar)
 	{
 		String trimmedParams = params.trim();
@@ -210,8 +233,8 @@ public class AdminFightCalculator implements IAdminCommandHandler
 		double dmg2 = 0;
 		
 		// ATTACK speed in milliseconds.
-		int sAtk1 = npc1.calculateTimeBetweenAttacks();
-		int sAtk2 = npc2.calculateTimeBetweenAttacks();
+		int sAtk1 = Formulas.calculateTimeBetweenAttacks(npc1.getStat().getPAtkSpd());
+		int sAtk2 = Formulas.calculateTimeBetweenAttacks(npc2.getStat().getPAtkSpd());
 		
 		// number of ATTACK per 100 seconds.
 		sAtk1 = 100000 / sAtk1;
@@ -359,6 +382,11 @@ public class AdminFightCalculator implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

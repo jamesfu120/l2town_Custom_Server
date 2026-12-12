@@ -26,27 +26,56 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Spoil effect implementation.
+ * This class handles the {@code Spoil} skill effect.<br>
+ * It manages the logic for applying loot drops to a target.<br>
+ * It is an implementation of {@code AbstractEffect}.
  * @author _drunk_, Ahmed, Zoey76
  */
 public class Spoil extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code Spoil} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public Spoil(StatSet params)
 	{
 	}
 	
+	/**
+	 * Determines if the skill effect succeeds.<br>
+	 * It uses the standard magic success formula.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcMagicSuccess(effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if this effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a spoil action.<br>
+	 * It checks if the target is a valid monster and has not been spoiled yet.<br>
+	 * If successful, it links the effector to the monster and notifies the AI.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

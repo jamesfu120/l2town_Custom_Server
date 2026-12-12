@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Handles the logic for the Crystal Prison instance script.<br>
+ * This class manages the progression and events within the boss encounter.<br>
+ * It coordinates interactions between {@code Player} entities and the environment.
  * @author St3eT, Tanatos
  * @URL https://www.youtube.com/watch?v=eZWDAvnykss
  */
@@ -57,6 +60,11 @@ public class CrystalPrison extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 320;
 	
+	/**
+	 * Initializes the {@code CrystalPrison} instance script.<br>
+	 * Sets up the starting NPCs and required IDs for events.<br>
+	 * Registers the specific enemies to be attacked or killed.
+	 */
 	public CrystalPrison()
 	{
 		super(TEMPLATE_ID);
@@ -66,6 +74,14 @@ public class CrystalPrison extends InstanceScript
 		addKillId(BAYLOR_105, BAYLOR_110, BAYLOR_115, BAYLOR_120);
 	}
 	
+	/**
+	 * Handles various script events for the Crystal Prison instance.<br>
+	 * It manages party entry requirements, difficulty selection, and NPC spawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} triggering the event.
+	 * @return A {@code String} representing the result or original event name, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -119,47 +135,7 @@ public class CrystalPrison extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("check_status", 10000, null, player);
-				}
-				break;
-			}
-			case "benusta_texts":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
-				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
-				{
-					switch (benustaText)
-					{
-						case 0:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 1);
-							break;
-						}
-						case 1:
-						{
-							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 2);
-							break;
-						}
-						case 2:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
-							world.getParameters().set("BENUSTA_TEXT", 0);
-							break;
-						}
-					}
+					startScriptTimer("check_status", 10000, player);
 				}
 				break;
 			}
@@ -219,12 +195,69 @@ public class CrystalPrison extends InstanceScript
 				world.setStatus(1);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Crystal Prison instance.<br>
+	 * It shows the Benusta texts while the difficulty is selected and spawns the Baylor once the instance is ready.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} triggering the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "benusta_texts":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
+				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
+				{
+					switch (benustaText)
+					{
+						case 0:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 1);
+							break;
+						}
+						case 1:
+						{
+							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 2);
+							break;
+						}
+						case 2:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
+							world.getParameters().set("BENUSTA_TEXT", 0);
+							break;
+						}
+					}
+				}
+				break;
+			}
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -236,8 +269,8 @@ public class CrystalPrison extends InstanceScript
 							world.spawnGroup("BENUSTA");
 						}
 						
-						startQuestTimer("benusta_texts", 5000, null, player);
-						startQuestTimer("check_status", 5000, null, player);
+						startScriptTimer("benusta_texts", 5000, player);
+						startScriptTimer("check_status", 5000, player);
 						break;
 					}
 					case 1:
@@ -303,10 +336,16 @@ public class CrystalPrison extends InstanceScript
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is in an instance and identifies their role or status.<br>
+	 * It returns different HTML files based on whether the player is a party leader or a GM.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the path to the dialogue file, or {@code null} if no dialogue should play.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -332,94 +371,114 @@ public class CrystalPrison extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles reward distribution and instance completion logic.<br>
+	 * Rewards are given to party members or administrators based on the specific boss defeated.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			final Party party = world.getFirstPlayer().getParty();
+			final Player firstPlayer = world.getFirstPlayer();
+			final Party party = firstPlayer != null ? firstPlayer.getParty() : null;
 			final Player randomPlayer = party != null ? party.getRandomPlayer() : null;
 			final int killedBaylor = world.getParameters().getInt("KILLED_BAYLOR", 0);
-			if ((npc.getId() == BAYLOR_105) && (killedBaylor == 1))
+			final int npcId = npc.getId();
+			if (killedBaylor == 1)
 			{
-				for (Player member : world.getPlayers())
+				switch (npcId)
 				{
-					if ((member.getParty() != null) || (member.isGM()))
+					case BAYLOR_105:
 					{
-						giveItems(member, BENUSTAS_REWARD_BOX_105);
+						for (Player member : world.getPlayers())
+						{
+							if ((member.getParty() != null) || (member.isGM()))
+							{
+								giveItems(member, BENUSTAS_REWARD_BOX_105);
+							}
+						}
+						
+						if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
+						{
+							if (randomPlayer.getParty() != null)
+							{
+								giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
+							}
+						}
+						
+						world.finishInstance();
+						break;
+					}
+					case BAYLOR_110:
+					{
+						for (Player member : world.getPlayers())
+						{
+							if ((member.getParty() != null) || (member.isGM()))
+							{
+								giveItems(member, BENUSTAS_REWARD_BOX_110);
+							}
+						}
+						
+						if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
+						{
+							if (randomPlayer.getParty() != null)
+							{
+								giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
+							}
+						}
+						
+						world.finishInstance();
+						break;
+					}
+					case BAYLOR_115:
+					{
+						for (Player member : world.getPlayers())
+						{
+							if ((member.getParty() != null) || (member.isGM()))
+							{
+								giveItems(member, BENUSTAS_REWARD_BOX_115);
+							}
+						}
+						
+						if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
+						{
+							if (randomPlayer.getParty() != null)
+							{
+								giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
+							}
+						}
+						
+						world.finishInstance();
+						break;
+					}
+					case BAYLOR_120:
+					{
+						for (Player member : world.getPlayers())
+						{
+							if ((member.getParty() != null) || (member.isGM()))
+							{
+								giveItems(member, BENUSTAS_REWARD_BOX_120);
+							}
+						}
+						
+						if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
+						{
+							if (randomPlayer.getParty() != null)
+							{
+								giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
+							}
+						}
+						
+						world.finishInstance();
+						break;
 					}
 				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
-			}
-			else if ((npc.getId() == BAYLOR_110) && (killedBaylor == 1))
-			{
-				for (Player member : world.getPlayers())
-				{
-					if ((member.getParty() != null) || (member.isGM()))
-					{
-						giveItems(member, BENUSTAS_REWARD_BOX_110);
-					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
-			}
-			else if ((npc.getId() == BAYLOR_115) && (killedBaylor == 1))
-			{
-				for (Player member : world.getPlayers())
-				{
-					if ((member.getParty() != null) || (member.isGM()))
-					{
-						giveItems(member, BENUSTAS_REWARD_BOX_115);
-					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
-			}
-			else if ((npc.getId() == BAYLOR_120) && (killedBaylor == 1))
-			{
-				for (Player member : world.getPlayers())
-				{
-					if ((member.getParty() != null) || (member.isGM()))
-					{
-						giveItems(member, BENUSTAS_REWARD_BOX_120);
-					}
-				}
-				
-				if ((randomPlayer != null) && (getRandom(100) < 80) && (world.getPlayersCount() == world.getParameters().getInt("INITIAL_PARTY_MEMBERS", 0)))
-				{
-					if (randomPlayer.getParty() != null)
-					{
-						giveItems(randomPlayer, BENUSTAS_SHINING_REWARD_BOX);
-					}
-				}
-				
-				world.finishInstance();
 			}
 			else
 			{
@@ -428,12 +487,24 @@ public class CrystalPrison extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when the instance is first created.<br>
+	 * It sets the initial party member count in the world parameters.<br>
+	 * If the {@code player} is not in a party, it defaults to 1.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param player The {@code Player} who triggered the instance creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance world, Player player)
 	{
 		world.getParameters().set("INITIAL_PARTY_MEMBERS", player.getParty() != null ? player.getParty().getMemberCount() : 1);
 	}
 	
+	/**
+	 * This is the entry point for the {@code CrystalPrison} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new CrystalPrison();

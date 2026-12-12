@@ -74,6 +74,11 @@ public class Q00001_LettersOfLove extends Quest
 			}
 			case "30048-06.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= MIN_LEVEL)
 				{
 					qs.startQuest();

@@ -28,17 +28,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target ground location. Returns yourself if your current skill's ground location meets the conditions.
+ * Handles targets based on a specific ground location.<br>
+ * It returns {@code null} or the player if the current skill's ground location meets the required conditions.
  * @author Nik
  */
 public class Ground implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.GROUND} value.
+	 * @return The {@code TargetType} enum constant for ground targets.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.GROUND;
 	}
 	
+	/**
+	 * Determines the valid target for a ground-based skill.<br>
+	 * This method checks if the player's current skill world position is valid based on distance, visibility, and zone restrictions.<br>
+	 * It returns the {@code Creature} if the location is valid or {@code null} otherwise.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being cast.
+	 * @param forceUse Whether to ignore certain restrictions.
+	 * @param dontMove If {@code true}, returns {@code null} if the player is too far from the target position.
+	 * @param sendMessage Whether to send a system message to the player on failure.
+	 * @return The {@code Creature} if the ground location is valid, or {@code null}.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -47,7 +65,10 @@ public class Ground implements ITargetTypeHandler
 			final Location worldPosition = creature.asPlayer().getCurrentSkillWorldPosition();
 			if (worldPosition != null)
 			{
-				if (dontMove && !creature.isInsideRadius2D(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), skill.getCastRange() + creature.getTemplate().getCollisionRadius()))
+				final int x = worldPosition.getX();
+				final int y = worldPosition.getY();
+				final int z = worldPosition.getZ();
+				if (dontMove && !creature.isInsideRadius2D(x, y, z, creature.getMagicalAttackRange(skill) + creature.getTemplate().getCollisionRadius()))
 				{
 					return null;
 				}
@@ -63,7 +84,7 @@ public class Ground implements ITargetTypeHandler
 				}
 				
 				final ZoneRegion zoneRegion = ZoneManager.getInstance().getRegion(creature);
-				if (skill.hasNegativeEffect() && !creature.isInInstance() && !zoneRegion.checkEffectRangeInsidePeaceZone(skill, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()))
+				if (skill.hasNegativeEffect() && !creature.isInInstance() && !zoneRegion.checkEffectRangeInsidePeaceZone(skill, x, y, z))
 				{
 					if (sendMessage)
 					{

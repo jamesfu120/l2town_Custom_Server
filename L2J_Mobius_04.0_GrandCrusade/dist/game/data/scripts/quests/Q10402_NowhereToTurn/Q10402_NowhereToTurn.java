@@ -83,6 +83,11 @@ public class Q10402_NowhereToTurn extends Quest
 			}
 			case "33865-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * This class holds the historical ranking data for a player.<br>
+ * It stores information used to track and display progress over time.
  * @author Serenitty
  */
 public class RankingHistoryDataHolder
@@ -29,6 +31,13 @@ public class RankingHistoryDataHolder
 	private final long _exp;
 	private final long _day;
 	
+	/**
+	 * Creates a new {@code RankingHistoryDataHolder} object.<br>
+	 * This constructor initializes the history data for a specific date.
+	 * @param day The day value to store.
+	 * @param rank The ranking position of the player.
+	 * @param exp The experience points earned by the player.
+	 */
 	public RankingHistoryDataHolder(long day, int rank, long exp)
 	{
 		_day = day;
@@ -36,16 +45,31 @@ public class RankingHistoryDataHolder
 		_exp = exp;
 	}
 	
+	/**
+	 * Retrieves the day associated with this ranking history.<br>
+	 * This value represents the specific day the data was recorded.
+	 * @return The day as a {@code long}.
+	 */
 	public long getDay()
 	{
 		return _day;
 	}
 	
+	/**
+	 * Retrieves the ranking position of the player.<br>
+	 * This value represents the numerical rank stored in the {@code RankingHistoryDataHolder}.
+	 * @return The integer rank of the player.
+	 */
 	public int getRank()
 	{
 		return _rank;
 	}
 	
+	/**
+	 * Retrieves the experience points for this ranking record.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The total experience points.
+	 */
 	public long getExp()
 	{
 		return _exp;

@@ -107,6 +107,11 @@ public class Q10298_TracesOfBattle extends Quest
 			}
 			case "30857-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 70))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, SOE_WAR_TORN_PLAINS);
 				htmltext = event;

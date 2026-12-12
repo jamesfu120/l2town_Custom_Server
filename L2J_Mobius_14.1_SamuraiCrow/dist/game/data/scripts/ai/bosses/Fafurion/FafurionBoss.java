@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class handles the artificial intelligence and behavior for the {@code Fafurion} boss.<br>
+ * It manages combat logic, skill usage, and state transitions for this specific NPC.
  * @author NviX
  */
 public class FafurionBoss extends Script
@@ -58,14 +60,25 @@ public class FafurionBoss extends Script
 	private static final SkillHolder FAFURION_FEAR = new SkillHolder(32717, 1);
 	private static final SkillHolder FAFURION_TIDAL_WAVE = new SkillHolder(32723, 1);
 	
+	/**
+	 * Private constructor for the {@code FafurionBoss} class.<br>
+	 * It initializes the attack and spell IDs for all boss stages.
+	 */
 	private FafurionBoss()
 	{
 		addAttackId(FAFURION_STAGE_1, FAFURION_STAGE_2, FAFURION_STAGE_3, FAFURION_STAGE_4, FAFURION_STAGE_5, FAFURION_STAGE_6, FAFURION_STAGE_7);
 		addSpellFinishedId(FAFURION_STAGE_1, FAFURION_STAGE_2, FAFURION_STAGE_3, FAFURION_STAGE_4, FAFURION_STAGE_5, FAFURION_STAGE_6, FAFURION_STAGE_7);
 	}
 	
+	/**
+	 * Handles specific events for the boss script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"} and calls the corresponding method.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -78,45 +91,65 @@ public class FafurionBoss extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an NPC is attacked by a player.<br>
+	 * This method updates AI parameters based on current health and damage.<br>
+	 * It also triggers skill management for specific boss stages.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of {@code int} damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		if ((npc.getId() == FAFURION_STAGE_1) || (npc.getId() == FAFURION_STAGE_2) || (npc.getId() == FAFURION_STAGE_3) || (npc.getId() == FAFURION_STAGE_4) || (npc.getId() == FAFURION_STAGE_5) || (npc.getId() == FAFURION_STAGE_6) || (npc.getId() == FAFURION_STAGE_7))
+		if (skill == null)
 		{
-			if (skill == null)
-			{
-				refreshAiParams(attacker, npc, (damage * 1000));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
-			{
-				refreshAiParams(attacker, npc, ((damage / 3) * 100));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
-			{
-				refreshAiParams(attacker, npc, (damage * 20));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
-			{
-				refreshAiParams(attacker, npc, (damage * 10));
-			}
-			else
-			{
-				refreshAiParams(attacker, npc, ((damage / 3) * 20));
-			}
-			
-			manageSkills(npc);
+			refreshAiParams(attacker, npc, (damage * 1000));
 		}
+		else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+		{
+			refreshAiParams(attacker, npc, ((damage / 3) * 100));
+		}
+		else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+		{
+			refreshAiParams(attacker, npc, (damage * 20));
+		}
+		else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+		{
+			refreshAiParams(attacker, npc, (damage * 10));
+		}
+		else
+		{
+			refreshAiParams(attacker, npc, ((damage / 3) * 20));
+		}
+		
+		manageSkills(npc);
 	}
 	
+	/**
+	 * Updates the AI parameters for a boss based on an attack.<br>
+	 * This method recalculates internal values using the attacker and damage amount.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} being targeted or acting.
+	 * @param damage The amount of {@code int} damage dealt.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat actions.<br>
+	 * This method recalculates aggro values and assigns the primary target.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt in the current action.
+	 * @param aggro The current base aggro value for the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -139,12 +172,26 @@ public class FafurionBoss extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} on a {@code Player} has finished.<br>
+	 * It starts a timer to manage the boss skills.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * This method handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is currently able to perform actions.<br>
+	 * The method selects a skill based on the current health of the {@code Npc} and random chance.<br>
+	 * If a valid skill is chosen, it sets the target and starts casting.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -174,7 +221,8 @@ public class FafurionBoss extends Script
 		if ((player != null) && !player.isDead())
 		{
 			int chance = getRandom(100);
-			if (npc.getCurrentHp() > (npc.getMaxHp() * 0.8))
+			final long maxHp = npc.getMaxHp();
+			if (npc.getCurrentHp() > (maxHp * 0.8))
 			{
 				if (chance < 30)
 				{
@@ -193,7 +241,7 @@ public class FafurionBoss extends Script
 					skillToCast = FAFURION_NORMAL_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() > (npc.getMaxHp() * 0.6))
+			else if (npc.getCurrentHp() > (maxHp * 0.6))
 			{
 				if (chance < 15)
 				{
@@ -220,7 +268,7 @@ public class FafurionBoss extends Script
 					skillToCast = FAFURION_NORMAL_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() > (npc.getMaxHp() * 0.3))
+			else if (npc.getCurrentHp() > (maxHp * 0.3))
 			{
 				if (chance < 5)
 				{
@@ -280,6 +328,11 @@ public class FafurionBoss extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code FafurionBoss} class.<br>
+	 * It initializes a new instance of the boss script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FafurionBoss();

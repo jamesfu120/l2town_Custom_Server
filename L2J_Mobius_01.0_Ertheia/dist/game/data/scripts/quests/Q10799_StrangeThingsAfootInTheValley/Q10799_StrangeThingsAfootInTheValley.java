@@ -99,6 +99,11 @@ public class Q10799_StrangeThingsAfootInTheValley extends Quest
 			}
 			case "33973-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

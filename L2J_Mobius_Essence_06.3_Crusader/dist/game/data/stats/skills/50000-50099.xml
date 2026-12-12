@@ -24,6 +24,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="50003" toLevel="2" name="Crescent Slash">
 		<!-- Deals a horizontal slashing blow with a sword. Inflicts bleeding. -->
@@ -45,7 +46,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>73</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -101,7 +102,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>73</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -161,7 +162,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>73</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -193,7 +194,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>73</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -316,6 +317,7 @@
 			<value level="12">23</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>PARALYZE</trait>
 	</skill>
 	<skill id="50013" toLevel="1" name="Hold">
 		<!-- Holds the target. -->
@@ -327,6 +329,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>136</mpConsume>
 		<reuseDelay>6000</reuseDelay>
+		<trait>HOLD</trait>
 	</skill>
 	<skill id="50014" toLevel="1" name="Holiday Blessing">
 		<!-- For 1 h., grants the following effects: Might, Shield, Haste, Empower, Acumen, Wind Walk, Vampiric Rage, Berserker Spirit, Focus, Death Whisper, Guidance, Clarity, Wild Magic, Concentration. Cannot be used with Scroll of Mood Melody. -->
@@ -367,6 +370,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>15000</reuseDelay>
+		<trait>KNOCKBACK</trait>
 	</skill>
 	<skill id="50018" toLevel="9" name="Mega Bomber">
 		<!-- Deals damage to the enemies in front and knocks them down. -->
@@ -379,6 +383,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>15000</reuseDelay>
+		<trait>KNOCKBACK</trait>
 	</skill>
 	<skill id="50019" toLevel="9" name="Giant Bombardier">
 		<!-- Deals damage to the enemies around and knocks them down. -->
@@ -390,6 +395,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>KNOCKBACK</trait>
 	</skill>
 	<skill id="50020" toLevel="1" name="Berserk">
 		<!-- Increases Atk. Spd. and P. Atk. -->
@@ -413,6 +419,7 @@
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<mpConsume>10</mpConsume>
+		<trait>ETC</trait>
 	</skill>
 	<skill id="50023" toLevel="20" name="Deadshot">
 		<icon>icon.skill0000</icon>
@@ -440,6 +447,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="50026" toLevel="20" name="Magic Strike">
 		<icon>icon.skill0000</icon>
@@ -476,6 +484,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="50030" toLevel="1" name="Dandy's Precise Swing">
 		<!-- Throws back the target and inflicts heavy physical damage. -->
@@ -494,6 +503,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>60000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="50032" toLevel="1" name="Blizzard">
 		<icon>icon.skill6274</icon>
@@ -529,6 +539,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
+		<trait>PARALYZE</trait>
 	</skill>
 	<skill id="50036" toLevel="5" name="Aqua Rage">
 		<!-- Level 1: Speed/ Atk. Spd./ Casting Spd. -20, received damage +10%. New debuffs add up. -->
@@ -704,6 +715,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>KNOCKBACK</trait>
 	</skill>
 	<skill id="50045" toLevel="2" name="Hurricane">
 		<!-- Level 1: Attacks nearby enemies with 214 power dealing magical damage. -->
@@ -936,6 +948,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="50058" toLevel="2" name="Stone Slide">
 		<!-- Level 1: Attacks nearby enemies with 10 000 power. -->
@@ -963,6 +976,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -980,6 +994,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>PARALYZE</trait>
 	</skill>
 	<skill id="50061" toLevel="2" name="Earth Life">
 		<!-- Continuously restores HP. -->
@@ -1037,6 +1052,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>5000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="50068" toLevel="1" name="Stone Crusher">
 		<!-- Deals damage to the targets around the boss. -->
@@ -1131,6 +1147,7 @@
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>5000</reuseDelay>
+		<trait>PARALYZE</trait>
 	</skill>
 	<skill id="50074" toLevel="1" name="Hurricane">
 		<!-- Affects the area. Deals a lot of damage. -->
@@ -1325,6 +1342,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>1800</hitTime>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>

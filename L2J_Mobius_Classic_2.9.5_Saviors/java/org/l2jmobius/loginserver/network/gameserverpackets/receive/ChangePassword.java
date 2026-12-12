@@ -38,13 +38,8 @@ import org.l2jmobius.loginserver.data.GameServerTable;
 import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
 
 /**
- * Handles password change requests coming from game servers.<br>
- * Performs credential verification and persists the updated password hash in the login database.
- * <ul>
- * <li>Resolves the session owner GameServerThread for the requested account.</li>
- * <li>Validates the provided current password hash against the stored value.</li>
- * <li>Updates the stored hash and replies with the result.</li>
- * </ul>
+ * Handles password change requests received from game servers.<br>
+ * This class verifies the current credentials and updates the stored password hash in the database. It resolves the session owner, validates the provided hash, and sends a response back to the requester.
  * @author BazookaRpm
  */
 public class ChangePassword extends SimpleReadablePacket
@@ -66,9 +61,10 @@ public class ChangePassword extends SimpleReadablePacket
 	private static final String MSG_CURRENT_PASSWORD_MISMATCH = "The typed current password doesn't match with your current one.";
 	
 	/**
-	 * Reads the password change request and updates the account password when validation succeeds.<br>
-	 * Sends the result back to the owning game server thread.
-	 * @param decrypt
+	 * Initializes a new {@code ChangePassword} packet.<br>
+	 * This constructor reads the encrypted data from the network buffer.<br>
+	 * It processes the login name, player name, and password details.
+	 * @param decrypt The raw byte array containing the decrypted packet data.
 	 */
 	public ChangePassword(byte[] decrypt)
 	{

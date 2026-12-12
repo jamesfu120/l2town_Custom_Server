@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet notifies the client about a premium item.<br>
+ * It is used to synchronize premium content information with the game client.
  * @author Gnacik
  */
 public class ExNotifyPremiumItem extends ServerPacket

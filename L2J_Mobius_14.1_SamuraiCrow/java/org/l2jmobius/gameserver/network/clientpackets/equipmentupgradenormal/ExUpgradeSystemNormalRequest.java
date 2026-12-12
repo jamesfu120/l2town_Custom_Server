@@ -41,6 +41,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgradenormal.ExUpgradeSystemNormalResult;
 
 /**
+ * Handles the request from a client to perform a normal equipment upgrade.<br>
+ * This packet processes the logic for upgrading an {@code Item} based on defined data.<br>
+ * It validates the player's actions and returns an {@code ExUpgradeSystemNormalResult}.
  * @author Index
  */
 public class ExUpgradeSystemNormalRequest extends ClientPacket
@@ -86,7 +89,8 @@ public class ExUpgradeSystemNormalRequest extends ClientPacket
 		}
 		
 		final Inventory inventory = player.getInventory();
-		if ((inventory.getItemByItemId(upgradeHolder.getInitialItem().getId()) == null) || (inventory.getInventoryItemCount(upgradeHolder.getInitialItem().getId(), -1) < upgradeHolder.getInitialItem().getCount()))
+		final ItemEnchantHolder initialItem = upgradeHolder.getInitialItem();
+		if ((inventory.getItemByItemId(initialItem.getId()) == null) || (inventory.getInventoryItemCount(initialItem.getId(), -1) < initialItem.getCount()))
 		{
 			player.sendPacket(ExUpgradeSystemNormalResult.FAIL);
 			return;
@@ -128,7 +132,12 @@ public class ExUpgradeSystemNormalRequest extends ClientPacket
 		}
 		
 		// Get materials.
-		player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true);
+		if (!player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true))
+		{
+			player.sendPacket(ExUpgradeSystemNormalResult.FAIL);
+			return;
+		}
+		
 		if (upgradeHolder.isHasCategory(UpgradeDataType.MATERIAL))
 		{
 			for (ItemHolder material : upgradeHolder.getItems(UpgradeDataType.MATERIAL))
@@ -202,6 +211,6 @@ public class ExUpgradeSystemNormalRequest extends ClientPacket
 		}
 		
 		// Why need map of item and count? because method "addItem" return item, and if it exists in result will be count of all items, not of obtained.
-		player.sendPacket(new ExUpgradeSystemNormalResult(1, _typeId, true, _resultItems, _bonusItems));
+		player.sendPacket(new ExUpgradeSystemNormalResult(1, _upgradeId, true, _resultItems, _bonusItems));
 	}
 }

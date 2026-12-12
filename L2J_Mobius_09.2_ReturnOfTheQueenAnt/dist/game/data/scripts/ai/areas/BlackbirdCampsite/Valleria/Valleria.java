@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Valleria AI.
+ * This class defines the artificial intelligence behavior for NPCs in the {@code Valleria} area.<br>
+ * It handles specific actions and logic for entities within this location.
  * @author CostyKiller
  */
 public class Valleria extends Script
@@ -43,6 +44,11 @@ public class Valleria extends Script
 	private static final int GRAND_MEDAL_POINTS = 1000;
 	private static final int MIN_LEVEL = 99;
 	
+	/**
+	 * Private constructor for the {@code Valleria} class.<br>
+	 * This constructor initializes the NPC IDs and script events.<br>
+	 * It prevents other classes from creating new instances of this class.
+	 */
 	private Valleria()
 	{
 		addStartNpc(VALLERIA);
@@ -50,6 +56,14 @@ public class Valleria extends Script
 		addTalkId(VALLERIA);
 	}
 	
+	/**
+	 * Handles various script events for the Valleria NPC.<br>
+	 * It processes medal exchanges and returns the appropriate HTML response.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display as a result.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -280,12 +294,24 @@ public class Valleria extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue to show.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34435.html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Valleria} class.<br>
+	 * It initializes a new instance of the {@code Valleria} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Valleria();

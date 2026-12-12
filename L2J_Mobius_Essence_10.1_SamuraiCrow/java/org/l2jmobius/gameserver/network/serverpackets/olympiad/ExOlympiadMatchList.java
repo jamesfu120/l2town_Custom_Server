@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send a list of active olympiad matches to the client.<br>
+ * It contains information about various {@code OlympiadGame} instances currently running on the server.
  * @author mrTJO
  */
 public class ExOlympiadMatchList extends ServerPacket
 {
 	private final List<OlympiadGameTask> _tasks = new ArrayList<>();
 	
+	/**
+	 * Initializes a new {@code ExOlympiadMatchList} packet.<br>
+	 * This constructor populates the list with active olympiad tasks.<br>
+	 * It only includes games that have started and are not yet finished.
+	 */
 	public ExOlympiadMatchList()
 	{
 		OlympiadGameTask task;

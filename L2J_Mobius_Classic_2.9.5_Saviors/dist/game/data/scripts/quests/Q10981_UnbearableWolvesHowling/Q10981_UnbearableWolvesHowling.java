@@ -96,6 +96,11 @@ public class Q10981_UnbearableWolvesHowling extends Quest
 			}
 			case "30598-02.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -131,7 +136,6 @@ public class Q10981_UnbearableWolvesHowling extends Quest
 				qs.set(KILL_COUNT_VAR, killCount);
 				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				sendNpcLogList(killer);
-				
 			}
 			else
 			{

@@ -21,7 +21,7 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="15385.49" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
 			<attack physical="1009.3950039" magical="719.599557852" random="10" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="373.969485" magical="261.022284" />
+			<defence physical="373.969485" magical="261.022284" evasion="2" />
 			<speed>
 				<walk ground="38" />
 				<run ground="150" />
@@ -71,6 +71,9 @@
 			<param name="Aggressive_Time" value="3" />
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -79,7 +82,7 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="15224.61" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
 			<attack physical="985.66600746" magical="699.2575207596" random="5" critical="8" accuracy="5" attackSpeed="253" type="BOW" range="100" distance="10" width="0" />
-			<defence physical="367.3536375" magical="253.534464" />
+			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="1" />
 				<run ground="1" />

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.ElementalSpiritType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the defense bonus provided by an {@code ElementalSpirit}.<br>
+ * This effect modifies the character's stats based on their current spirit type.
  * @author JoeAlisson
  */
 public class ElementalSpiritDefense extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ElementalSpiritDefense} effect.<br>
+	 * This constructor initializes the defense based on the provided stats.<br>
+	 * It retrieves the specific defense value from the {@code type} enum.
+	 * @param params The {@code StatSet} containing the required configuration data.
+	 */
 	public ElementalSpiritDefense(StatSet params)
 	{
 		super(params, params.getEnum("type", ElementalSpiritType.class).getDefenseStat());

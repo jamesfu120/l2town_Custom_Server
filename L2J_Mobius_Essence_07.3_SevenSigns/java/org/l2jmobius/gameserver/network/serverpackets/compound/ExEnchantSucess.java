@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it of a successful enchantment.<br>
+ * It contains the necessary data for {@code ExEnchantSucess} to update the UI.
  * @author NasSeKa
  */
 public class ExEnchantSucess extends ServerPacket
@@ -33,6 +35,12 @@ public class ExEnchantSucess extends ServerPacket
 	private final int _itemId;
 	private final int _enchantLevel;
 	
+	/**
+	 * This constructor creates a new {@code ExEnchantSucess} packet.<br>
+	 * It stores the item ID and the enchantment level for the client.
+	 * @param itemId The unique identifier of the item.
+	 * @param enchantLevel The level of the enchantment applied.
+	 */
 	public ExEnchantSucess(int itemId, int enchantLevel)
 	{
 		_itemId = itemId;

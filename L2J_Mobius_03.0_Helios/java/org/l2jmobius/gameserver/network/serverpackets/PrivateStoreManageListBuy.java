@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
+/**
+ * This packet handles the management of items available for purchase in a private store.<br>
+ * It is used to update or synchronize the list of buyable items for the client.
+ */
 public class PrivateStoreManageListBuy extends AbstractItemPacket
 {
 	private final int _objId;
@@ -36,6 +40,11 @@ public class PrivateStoreManageListBuy extends AbstractItemPacket
 	private final Collection<Item> _itemList;
 	private final Collection<TradeItem> _buyList;
 	
+	/**
+	 * This constructor initializes the packet for managing a private store buy list.<br>
+	 * It gathers the current items and currency from the {@code Player}.
+	 * @param player The {@code Player} instance providing the data.
+	 */
 	public PrivateStoreManageListBuy(Player player)
 	{
 		_objId = player.getObjectId();

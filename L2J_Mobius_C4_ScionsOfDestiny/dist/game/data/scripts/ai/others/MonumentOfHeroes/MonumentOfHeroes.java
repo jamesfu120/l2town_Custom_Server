@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Monument of Heroes AI.
+ * Handles the artificial intelligence for the {@code MonumentOfHeroes} NPC.<br>
+ * This class manages the behavior and logic associated with this specific monument script.
  * @author Adry_85, Skache
  */
 public class MonumentOfHeroes extends Script
@@ -60,6 +61,10 @@ public class MonumentOfHeroes extends Script
 		6621, // Infinity Spear
 	};
 	
+	/**
+	 * Private constructor for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes the NPC IDs if olympiads are enabled in the configuration.
+	 */
 	private MonumentOfHeroes()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -69,6 +74,14 @@ public class MonumentOfHeroes extends Script
 		}
 	}
 	
+	/**
+	 * Handles various events for the Monument of Heroes script.<br>
+	 * It processes rewards, hero lists, and item distribution based on player status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the monument.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -76,11 +89,12 @@ public class MonumentOfHeroes extends Script
 		{
 			case "HeroClaim":
 			{
-				if (Hero.getInstance().isHero(player.getObjectId()))
+				final int objectId = player.getObjectId();
+				if (Hero.getInstance().isHero(objectId))
 				{
 					return "already_hero_status.htm";
 				}
-				else if (!Hero.getInstance().isUnclaimedHero(player.getObjectId()))
+				else if (!Hero.getInstance().isUnclaimedHero(objectId))
 				{
 					return "no_hero_status.htm";
 				}
@@ -125,7 +139,7 @@ public class MonumentOfHeroes extends Script
 			default:
 			{
 				final int weaponId = Integer.parseInt(event);
-				if (ArrayUtil.contains(WEAPONS, weaponId))
+				if (player.isHero() && ArrayUtil.contains(WEAPONS, weaponId) && !hasAtLeastOneQuestItem(player, WEAPONS))
 				{
 					giveItems(player, weaponId, 1);
 				}
@@ -133,9 +147,14 @@ public class MonumentOfHeroes extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MonumentOfHeroes();

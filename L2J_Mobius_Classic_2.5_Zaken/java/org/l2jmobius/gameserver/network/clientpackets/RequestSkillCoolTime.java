@@ -23,6 +23,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
 
+/**
+ * This packet is sent by the client to request information about skill cooldowns.<br>
+ * It allows the client to synchronize its local state with the server's cooldown data.
+ */
 public class RequestSkillCoolTime extends ClientPacket
 {
 	@Override

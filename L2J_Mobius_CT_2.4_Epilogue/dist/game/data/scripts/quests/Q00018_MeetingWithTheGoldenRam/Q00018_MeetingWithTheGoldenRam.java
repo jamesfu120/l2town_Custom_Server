@@ -27,9 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Meeting With The Golden Ram (18)<br>
- * Original jython script by disKret.
- * @author nonom
+ * Meeting With The Golden Ram (18)
+ * @author nonom, Mobius
  */
 public class Q00018_MeetingWithTheGoldenRam extends Quest
 {
@@ -52,17 +51,22 @@ public class Q00018_MeetingWithTheGoldenRam extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = event;
 		switch (event)
 		{
 			case "31314-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
 				if (player.getLevel() >= 66)
 				{
 					qs.startQuest();
@@ -75,18 +79,30 @@ public class Q00018_MeetingWithTheGoldenRam extends Quest
 			}
 			case "31315-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2, true);
 				giveItems(player, BOX, 1);
 				break;
 			}
 			case "31555-02.html":
 			{
-				if (hasQuestItems(player, BOX))
+				if (!qs.isCond(2) || !hasQuestItems(player, BOX))
 				{
-					giveAdena(player, 40000, true);
-					addExpAndSp(player, 126668, 11731);
-					qs.exitQuest(false, true);
+					return null;
 				}
+				
+				giveAdena(player, 40000, true);
+				addExpAndSp(player, 126668, 11731);
+				qs.exitQuest(false, true);
+				break;
+			}
+			default:
+			{
+				htmltext = null;
 				break;
 			}
 		}
@@ -118,7 +134,7 @@ public class Q00018_MeetingWithTheGoldenRam extends Quest
 			}
 			case State.STARTED:
 			{
-				if (npcId == DONAL)
+				if ((npcId == DONAL) && qs.isCond(1))
 				{
 					htmltext = "31314-04.html";
 				}

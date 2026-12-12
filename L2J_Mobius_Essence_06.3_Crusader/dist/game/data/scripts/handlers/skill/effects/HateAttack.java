@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a percentage-based hate attack effect.<br>
+ * This class modifies stats based on a specific percentage defined in the skill data.
  * @author Sdw
  */
 public class HateAttack extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code HateAttack} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public HateAttack(StatSet params)
 	{
 		super(params, Stat.HATE_ATTACK);

@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class manages the caching of armor sets for players.<br>
+ * It provides quick access to {@code ArmorSetData} to optimize stat calculations.<br>
+ * It helps reduce overhead when retrieving equipment information from the database.
  * @author Sahar
  */
 public class PaperdollCache
@@ -43,11 +46,21 @@ public class PaperdollCache
 	private final Map<Stat, Double> _statValues = new ConcurrentHashMap<>();
 	private int _armorSetEnchant = -1;
 	
+	/**
+	 * Retrieves the set of items currently equipped on the paperdoll.<br>
+	 * This method returns a {@code Set} containing all {@code Item} objects.
+	 * @return A {@code Set} of {@code Item} objects.
+	 */
 	public Set<Item> getPaperdollItems()
 	{
 		return _paperdollItems;
 	}
 	
+	/**
+	 * Clears all currently stored statistics from the cache.<br>
+	 * This method empties both {@code _baseStatValues} and {@code _statValues}.<br>
+	 * It also calls {@code clearArmorSetEnchant} to reset enchantment data.
+	 */
 	public void clearCachedStats()
 	{
 		_baseStatValues.clear();
@@ -56,11 +69,24 @@ public class PaperdollCache
 		clearArmorSetEnchant();
 	}
 	
+	/**
+	 * Resets the cached armor set enchantment value.<br>
+	 * This method sets {@code _armorSetEnchant} to {@code -1}.<br>
+	 * Use this when the player's armor set is removed or changed.
+	 */
 	public void clearArmorSetEnchant()
 	{
 		_armorSetEnchant = -1;
 	}
 	
+	/**
+	 * Retrieves the base value for a specific {@code BaseStat}.<br>
+	 * This method calculates the total bonus from all active armor sets.<br>
+	 * It caches the result in {@code _baseStatValues} to improve performance.
+	 * @param player The {@code Player} who owns the items.
+	 * @param stat The specific {@code BaseStat} to calculate.
+	 * @return The calculated base value as a {@code double}.
+	 */
 	public double getBaseStatValue(Player player, BaseStat stat)
 	{
 		final Double baseStatValue = _baseStatValues.get(stat);
@@ -86,6 +112,13 @@ public class PaperdollCache
 		return value;
 	}
 	
+	/**
+	 * Retrieves the highest armor set enchantment for a specific player.<br>
+	 * This method checks all items currently on the player's paperdoll.<br>
+	 * It updates the internal cache if a new maximum value is found.
+	 * @param player The {@code Player} object to check for enchantments.
+	 * @return The highest enchantment level as an {@code int}.
+	 */
 	public int getArmorSetEnchant(Player player)
 	{
 		int armorSetEnchant = _armorSetEnchant;
@@ -111,6 +144,13 @@ public class PaperdollCache
 		return armorSetEnchant;
 	}
 	
+	/**
+	 * Retrieves the total value of a specific statistic.<br>
+	 * This method checks the cache before calculating the sum from all items in the paperdoll.<br>
+	 * It updates the internal cache if the value is not already present.
+	 * @param stat The {@code Stat} to retrieve.
+	 * @return The total calculated value as a {@code double}.
+	 */
 	public double getStats(Stat stat)
 	{
 		final Double statValue = _statValues.get(stat);

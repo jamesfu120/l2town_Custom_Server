@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00132_MatrasCuriosity;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Matras' Curiosity (132)
- * @author GKR, Gladicek
+ * @author GKR, Gladicek, Mobius
  */
 public class Q00132_MatrasCuriosity extends Quest
 {
@@ -61,21 +65,22 @@ public class Q00132_MatrasCuriosity extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		String htmltext = event;
-		if (event.equalsIgnoreCase("32245-03.htm") && (player.getLevel() >= 76) && !qs.isCompleted())
+		String htmltext = null;
+		if (event.equalsIgnoreCase("matras_q0132_03.htm") && (player.getLevel() >= 76) && !qs.isCompleted())
 		{
 			if (qs.isCreated())
 			{
 				qs.startQuest();
 				qs.set("rewarded_prince", "1");
 				qs.set("rewarded_ranku", "1");
+				htmltext = event;
 			}
 			else
 			{
-				htmltext = "32245-03a.htm";
+				htmltext = "matras_q0132_03a.htm";
 			}
 		}
-		else if (event.equalsIgnoreCase("32245-07.htm") && qs.isCond(3) && !qs.isCompleted())
+		else if (event.equalsIgnoreCase("matras_q0132_07.htm") && qs.isCond(3) && !qs.isCompleted())
 		{
 			giveAdena(player, 65884, true);
 			addExpAndSp(player, 50541, 5094);
@@ -86,6 +91,50 @@ public class Q00132_MatrasCuriosity extends Quest
 			giveItems(player, DARKNESS, 1);
 			giveItems(player, DIVINITY, 1);
 			qs.exitQuest(false, true);
+			htmltext = event;
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= 76) ? "matras_q0132_01.htm" : "matras_q0132_02.htm";
+		}
+		else if (qs.isCompleted())
+		{
+			htmltext = getAlreadyCompletedMsg(player);
+		}
+		else if (qs.isStarted())
+		{
+			switch (qs.getCond())
+			{
+				case 1:
+				case 2:
+				{
+					if (hasQuestItems(player, BLUEPRINT_RANKU) && hasQuestItems(player, BLUEPRINT_PRINCE))
+					{
+						takeItems(player, BLUEPRINT_RANKU, -1);
+						takeItems(player, BLUEPRINT_PRINCE, -1);
+						qs.setCond(3, true);
+						htmltext = "matras_q0132_05.htm";
+					}
+					else
+					{
+						htmltext = "matras_q0132_04.htm";
+					}
+					break;
+				}
+				case 3:
+				{
+					htmltext = "matras_q0132_06.htm";
+				}
+			}
 		}
 		
 		return htmltext;
@@ -136,48 +185,5 @@ public class Q00132_MatrasCuriosity extends Quest
 				break;
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = (player.getLevel() >= 76) ? "32245-01.htm" : "32245-02.htm";
-		}
-		else if (qs.isCompleted())
-		{
-			htmltext = getAlreadyCompletedMsg(player);
-		}
-		else if (qs.isStarted())
-		{
-			switch (qs.getCond())
-			{
-				case 1:
-				case 2:
-				{
-					if (hasQuestItems(player, BLUEPRINT_RANKU) && hasQuestItems(player, BLUEPRINT_PRINCE))
-					{
-						takeItems(player, BLUEPRINT_RANKU, -1);
-						takeItems(player, BLUEPRINT_PRINCE, -1);
-						qs.setCond(3, true);
-						htmltext = "32245-05.htm";
-					}
-					else
-					{
-						htmltext = "32245-04.htm";
-					}
-					break;
-				}
-				case 3:
-				{
-					htmltext = "32245-06.htm";
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

@@ -30,13 +30,23 @@ import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreManageListSell
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 
 /**
- * Open/Close private store player action handler.
+ * Handles the actions for opening and closing a {@code PrivateStore}.<br>
+ * This class manages user interactions with private stores in the game world.
  * @author Nik
  */
 public class PrivateStore implements IActionUserHandler
 {
 	private static final Logger LOGGER = Logger.getLogger(PrivateStore.class.getName());
 	
+	/**
+	 * Handles the logic for opening or closing a private store.<br>
+	 * This method checks if the {@code Player} is allowed to interact with stores.<br>
+	 * It updates the player's store type and sends the appropriate packets based on the action.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param data The {@code ActionDataHolder} containing the action details.
+	 * @param ctrlPressed The state of the {@code Ctrl} key.
+	 * @param shiftPressed The state of the {@code Shift} key.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -65,7 +75,8 @@ public class PrivateStore implements IActionUserHandler
 			case SELL_MANAGE:
 			case PACKAGE_SELL:
 			{
-				if ((player.getPrivateStoreType() == PrivateStoreType.SELL) || (player.getPrivateStoreType() == PrivateStoreType.SELL_MANAGE) || (player.getPrivateStoreType() == PrivateStoreType.PACKAGE_SELL))
+				final PrivateStoreType privateStoreType = player.getPrivateStoreType();
+				if ((privateStoreType == PrivateStoreType.SELL) || (privateStoreType == PrivateStoreType.SELL_MANAGE) || (privateStoreType == PrivateStoreType.PACKAGE_SELL))
 				{
 					player.setPrivateStoreType(PrivateStoreType.NONE);
 					player.getSellList().clear();
@@ -75,7 +86,8 @@ public class PrivateStore implements IActionUserHandler
 			case BUY:
 			case BUY_MANAGE:
 			{
-				if ((player.getPrivateStoreType() == PrivateStoreType.BUY) || (player.getPrivateStoreType() == PrivateStoreType.BUY_MANAGE))
+				final PrivateStoreType privateStoreType = player.getPrivateStoreType();
+				if ((privateStoreType == PrivateStoreType.BUY) || (privateStoreType == PrivateStoreType.BUY_MANAGE))
 				{
 					player.setPrivateStoreType(PrivateStoreType.NONE);
 				}
@@ -85,6 +97,7 @@ public class PrivateStore implements IActionUserHandler
 			{
 				player.setPrivateStoreType(PrivateStoreType.NONE);
 				player.broadcastUserInfo();
+				break;
 			}
 		}
 		
@@ -117,6 +130,7 @@ public class PrivateStore implements IActionUserHandler
 				case MANUFACTURE:
 				{
 					player.sendPacket(new RecipeShopManageList(player, true));
+					break;
 				}
 			}
 		}

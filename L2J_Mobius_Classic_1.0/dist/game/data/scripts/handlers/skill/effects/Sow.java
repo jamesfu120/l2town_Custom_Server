@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -31,21 +35,41 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Sow effect implementation.
- * @author Adry_85, l3x
+ * This class handles the logic for the {@code Sow} skill effect.<br>
+ * It manages how the effect interacts with entities and the game world.
+ * @author Adry_85, l3x, Mobius
  */
 public class Sow extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code Sow} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public Sow(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of sowing a seed.<br>
+	 * This method checks if the {@code effector} is a {@code Player} and the {@code effected} is a {@code Monster}.<br>
+	 * It validates the target's state before consuming the item and broadcasting the result.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -95,6 +119,15 @@ public class Sow extends AbstractEffect
 		target.getAI().setIntentionIdle();
 	}
 	
+	/**
+	 * Calculates the success rate of a sowing action.<br>
+	 * This method considers the levels of both creatures and the seed properties.<br>
+	 * It returns {@code true} if the random roll succeeds.
+	 * @param creature The creature performing the action.
+	 * @param target The creature being targeted.
+	 * @param seed The {@code Seed} object used for the calculation.
+	 * @return {@code true} if the action is successful, {@code false} otherwise.
+	 */
 	private static boolean calcSuccess(Creature creature, Creature target, Seed seed)
 	{
 		// TODO: check all the chances
@@ -129,7 +162,7 @@ public class Sow extends AbstractEffect
 		}
 		
 		// chance can't be less than 1%
-		Math.max(basicSuccess, 1);
+		basicSuccess = Math.max(basicSuccess, 1);
 		return Rnd.get(99) < basicSuccess;
 	}
 }

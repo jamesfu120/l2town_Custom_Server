@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * Handles the logic triggered when an {@code ElementalSpirit} is upgraded.<br>
+ * This event manages the transition and updates for the spirit entity.
  * @author JoeAlisson
  */
 public class OnElementalSpiritUpgrade implements IBaseEvent
@@ -33,22 +35,43 @@ public class OnElementalSpiritUpgrade implements IBaseEvent
 	private final ElementalSpirit _spirit;
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code OnElementalSpiritUpgrade} event.<br>
+	 * This method initializes the event with a specific player and their elemental spirit.
+	 * @param player The {@code Player} who owns the spirit.
+	 * @param spirit The {@code ElementalSpirit} that was upgraded.
+	 */
 	public OnElementalSpiritUpgrade(Player player, ElementalSpirit spirit)
 	{
 		_player = player;
 		_spirit = spirit;
 	}
 	
+	/**
+	 * Retrieves the {@code ElementalSpirit} associated with this event.<br>
+	 * This method returns the spirit object stored in the internal field.
+	 * @return the {@code ElementalSpirit} instance.
+	 */
 	public ElementalSpirit getSpirit()
 	{
 		return _spirit;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the upgrade.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this upgrade.
+	 */
 	@Override
 	public EventType getType()
 	{

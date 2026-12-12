@@ -18,7 +18,7 @@
 			<value level="3">98</value>
 		</magicLevel>
 		<staticReuse>true</staticReuse>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23401" toLevel="1" name="">
 		<icon>icon.skill5086</icon>
@@ -33,7 +33,7 @@
 		<hitCancelTime>0</hitCancelTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23402" toLevel="3" name="Tainted Power of Ancient Kartia's Labyrinth">
 		<!-- Consistently decreases HP. -->
@@ -377,13 +377,13 @@
 			<value level="3">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">211</value>
-			<value level="2">230</value>
+			<value level="1">213</value>
+			<value level="2">231</value>
 			<value level="3">252</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
+			<value level="1">51</value>
+			<value level="2">57</value>
 			<value level="3">63</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -420,13 +420,13 @@
 			<value level="3">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">211</value>
-			<value level="2">230</value>
+			<value level="1">213</value>
+			<value level="2">231</value>
 			<value level="3">252</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
+			<value level="1">51</value>
+			<value level="2">57</value>
 			<value level="3">63</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -463,13 +463,13 @@
 			<value level="3">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">211</value>
-			<value level="2">230</value>
+			<value level="1">213</value>
+			<value level="2">231</value>
 			<value level="3">252</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
+			<value level="1">51</value>
+			<value level="2">57</value>
 			<value level="3">63</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -506,13 +506,13 @@
 			<value level="3">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">211</value>
-			<value level="2">230</value>
+			<value level="1">213</value>
+			<value level="2">231</value>
 			<value level="3">252</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
+			<value level="1">51</value>
+			<value level="2">57</value>
 			<value level="3">63</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -549,13 +549,13 @@
 			<value level="3">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">211</value>
-			<value level="2">230</value>
+			<value level="1">213</value>
+			<value level="2">231</value>
 			<value level="3">252</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
+			<value level="1">51</value>
+			<value level="2">57</value>
 			<value level="3">63</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -593,13 +593,13 @@
 			<value level="3">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">211</value>
-			<value level="2">230</value>
+			<value level="1">213</value>
+			<value level="2">231</value>
 			<value level="3">252</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">53</value>
-			<value level="2">58</value>
+			<value level="1">51</value>
+			<value level="2">57</value>
 			<value level="3">63</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -1332,7 +1332,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23446" toLevel="1" name="Steregos' Authority">
 		<!-- For 10 sec., inflicts Infection, HP -110 per second, Speed -20%. -->
@@ -1356,7 +1356,7 @@
 		<magicLevel>95</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23447" toLevel="1" name="Ron's Authority">
 		<!-- Magic Resistance +20%. -->
@@ -1625,8 +1625,8 @@
 			<value level="2">90</value>
 			<value level="3">95</value>
 		</magicLevel>
-		<mpConsume>110</mpConsume>
-		<mpInitialConsume>28</mpInitialConsume>
+		<mpConsume>111</mpConsume>
+		<mpInitialConsume>27</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
 	<skill id="23456" toLevel="3" name="(Fairy of Life)">
@@ -1651,8 +1651,8 @@
 			<value level="2">90</value>
 			<value level="3">95</value>
 		</magicLevel>
-		<mpConsume>34</mpConsume>
-		<mpInitialConsume>9</mpInitialConsume>
+		<mpConsume>35</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1700,8 +1700,7 @@
 			<value level="2">90</value>
 			<value level="3">95</value>
 		</magicLevel>
-		<mpConsume>7</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 	</skill>
 	<skill id="23458" toLevel="1" name="(Second Wind)">
@@ -1834,7 +1833,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>84</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23463" toLevel="1" name="(Recoil Shot)">
 		<!-- Fires an arrow with 28,242 power knocking the target back. Chance of cancelling the enemy's target. Requires a bow or a crossbow. Critical. Over-hit. -->
@@ -1859,7 +1858,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>102</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23464" toLevel="1" name="(Tornado Shot)">
 		<icon>icon.skill10760</icon>
@@ -1902,7 +1901,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>98</mpConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23466" toLevel="1" name="(Heavy Arrow Rain)">
 		<icon>icon.skill10772</icon>
@@ -1948,7 +1947,7 @@
 		</magicLevel>
 		<mpConsume>59</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23468" toLevel="2" name="(Chain Blow)">
 		<icon>icon.skill10510</icon>
@@ -2012,10 +2011,10 @@
 			<value level="2">90</value>
 			<value level="3">90</value>
 		</magicLevel>
-		<mpConsume>163</mpConsume>
-		<mpInitialConsume>41</mpInitialConsume>
+		<mpConsume>168</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23471" toLevel="2" name="(Elemental Destruction)">
 		<icon>icon.skill11023</icon>
@@ -2067,7 +2066,7 @@
 		<mpConsume>169</mpConsume>
 		<mpInitialConsume>42</mpInitialConsume>
 		<reuseDelay>40000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23473" toLevel="2" name="(Unleash Hell)">
 		<!-- Level 1: Inflicts 1212 magic damage and inflicts Fear and Burn. Over-hit. -->
@@ -2093,10 +2092,10 @@
 			<value level="1">85</value>
 			<value level="2">90</value>
 		</magicLevel>
-		<mpConsume>398</mpConsume>
-		<mpInitialConsume>100</mpInitialConsume>
+		<mpConsume>399</mpConsume>
+		<mpInitialConsume>99</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23474" toLevel="2" name="(Mortal Blow)">
 		<icon>icon.skill11511</icon>
@@ -2259,7 +2258,7 @@
 		</magicLevel>
 		<mpConsume>38</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23478" toLevel="1" name="Protected Area">
 		<!-- The crystal protects from the Tainted Power of Ancient Kartia's Labyrinth. -->
@@ -2445,7 +2444,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">
@@ -2569,7 +2568,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">
@@ -2709,11 +2708,10 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>200</mpConsume>
-		<mpInitialConsume>50</mpInitialConsume>
+		<mpInitialConsume>250</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpBlink">
 				<direction>FRONT</direction>
@@ -2738,8 +2736,8 @@
 		<itemConsumeId>33766</itemConsumeId> <!-- Elixir of Blessing -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>121</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2828,8 +2826,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>121</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageReceived">
@@ -2838,7 +2836,7 @@
 				<skillId>11569</skillId> <!-- Critical Strike -->
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">
@@ -2887,7 +2885,7 @@
 				<skillId>11569</skillId> <!-- Critical Strike -->
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="CriticalDamage">
@@ -2926,8 +2924,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>121</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -3022,8 +3020,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>121</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="CriticalRate">
@@ -3035,7 +3033,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">
@@ -3095,7 +3093,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">

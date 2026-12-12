@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Represents a player who is currently being mentored by another player.<br>
+ * This class manages the relationship and data associated with the mentorship system.
  * @author UnAfraid
  */
 public class Mentee
@@ -39,12 +41,22 @@ public class Mentee
 	private int _classId;
 	private int _currentLevel;
 	
+	/**
+	 * Creates a new {@code Mentee} instance.<br>
+	 * This constructor sets the unique identifier and loads data from the database.
+	 * @param objectId The unique ID of the mentee.
+	 */
 	public Mentee(int objectId)
 	{
 		_objectId = objectId;
 		load();
 	}
 	
+	/**
+	 * Loads the character data for this {@code Mentee}.<br>
+	 * It retrieves information from the database if the player is offline.<br>
+	 * If the player is online, it updates the fields using the {@code Player} object.
+	 */
 	public void load()
 	{
 		final Player player = getPlayer();
@@ -77,51 +89,106 @@ public class Mentee
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code Mentee}.<br>
+	 * This ID is used to identify the object in the system.
+	 * @return The unique integer ID of the {@code Mentee}.
+	 */
 	public int getObjectId()
 	{
 		return _objectId;
 	}
 	
+	/**
+	 * Retrieves the name of the {@code Mentee}.<br>
+	 * This method returns the current name stored in the object.
+	 * @return The name as a {@code String}.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the current class ID of the mentee.<br>
+	 * This method updates the internal {@code _classId} if the player is online and has changed their class.
+	 * @return The integer ID of the mentee's class.
+	 */
 	public int getClassId()
 	{
-		if (isOnline() && (getPlayer().getPlayerClass().getId() != _classId))
+		if (isOnline())
 		{
-			_classId = getPlayer().getPlayerClass().getId();
+			final int classId = getPlayer().getPlayerClass().getId();
+			if (classId != _classId)
+			{
+				_classId = classId;
+			}
 		}
 		
 		return _classId;
 	}
 	
+	/**
+	 * Retrieves the current level of the mentee.<br>
+	 * This method updates the internal {@code _currentLevel} if the player is online.
+	 * @return The current level as an {@code int}.
+	 */
 	public int getLevel()
 	{
-		if (isOnline() && (getPlayer().getLevel() != _currentLevel))
+		if (isOnline())
 		{
-			_currentLevel = getPlayer().getLevel();
+			final int playerLevel = getPlayer().getLevel();
+			if (playerLevel != _currentLevel)
+			{
+				_currentLevel = playerLevel;
+			}
 		}
 		
 		return _currentLevel;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} object associated with this mentee.<br>
+	 * It uses the internal {@code _objectId} to find the player in the world.
+	 * @return the {@code Player} instance or {@code null} if not found.
+	 */
 	public Player getPlayer()
 	{
 		return World.getPlayer(_objectId);
 	}
 	
+	/**
+	 * Checks if the player associated with this {@code Mentee} is currently online.<br>
+	 * It verifies that the {@code Player} object is not {@code null}.<br>
+	 * It also checks if the player's online status is greater than {@code 0}.
+	 * @return {@code true} if the player is online, {@code false} otherwise.
+	 */
 	public boolean isOnline()
 	{
-		return (getPlayer() != null) && (getPlayer().isOnlineInt() > 0);
+		final Player player = getPlayer();
+		if (player != null)
+		{
+			return player.isOnlineInt() > 0;
+		}
+		
+		return false;
 	}
 	
+	/**
+	 * Checks if the player is currently online.<br>
+	 * It returns a specific integer status based on the connection state.
+	 * @return The online status as an {@code int}, or {@code 0} if the player is offline.
+	 */
 	public int isOnlineInt()
 	{
 		return isOnline() ? getPlayer().isOnlineInt() : 0;
 	}
 	
+	/**
+	 * Sends a network packet to the player associated with this {@code Mentee}.<br>
+	 * This method checks if the player is currently online before sending.
+	 * @param packet The {@code ServerPacket} to be sent.
+	 */
 	public void sendPacket(ServerPacket packet)
 	{
 		if (isOnline())

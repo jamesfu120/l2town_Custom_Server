@@ -23,9 +23,9 @@ package quests.Q00783_VestigeOfTheMagicPower;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
@@ -33,7 +33,7 @@ import quests.Q10455_ElikiasLetter.Q10455_ElikiasLetter;
 /**
  * Vestige of the Magic Power (783)
  * @URL https://l2wiki.com/Vestige_of_the_Magic_Power
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00783_VestigeOfTheMagicPower extends Quest
 {
@@ -92,19 +92,29 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 			}
 			case "31595-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31595-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, HIGH_GRADE_FRAGMENT_OF_CHAOS) >= 250) && (getQuestItemsCount(player, HIGH_GRADE_FRAGMENT_OF_CHAOS) < 500))
 				{
 					addExpAndSp(player, 3876316782L, 9303137);
 					giveItems(player, LEONAS_REWARD_BOX, 1);
 					takeItems(player, HIGH_GRADE_FRAGMENT_OF_CHAOS, -1);
 					giveItems(player, BLOODIED_DEMONIC_TOME, 1);
-					qs.exitQuest(QuestType.REPEATABLE, true);
+					qs.exitQuest(QuestFinishType.REPEATABLE, true);
 					htmltext = event;
 					break;
 				}
@@ -114,7 +124,7 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 					giveItems(player, LEONAS_REWARD_BOX, 2);
 					takeItems(player, HIGH_GRADE_FRAGMENT_OF_CHAOS, -1);
 					giveItems(player, BLOODIED_DEMONIC_TOME, 1);
-					qs.exitQuest(QuestType.REPEATABLE, true);
+					qs.exitQuest(QuestFinishType.REPEATABLE, true);
 					htmltext = event;
 					break;
 				}
@@ -124,7 +134,7 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 					giveItems(player, LEONAS_REWARD_BOX, 3);
 					takeItems(player, HIGH_GRADE_FRAGMENT_OF_CHAOS, -1);
 					giveItems(player, BLOODIED_DEMONIC_TOME, 1);
-					qs.exitQuest(QuestType.REPEATABLE, true);
+					qs.exitQuest(QuestFinishType.REPEATABLE, true);
 					htmltext = event;
 					break;
 				}
@@ -134,7 +144,7 @@ public class Q00783_VestigeOfTheMagicPower extends Quest
 					giveItems(player, LEONAS_REWARD_BOX, 4);
 					takeItems(player, HIGH_GRADE_FRAGMENT_OF_CHAOS, -1);
 					giveItems(player, BLOODIED_DEMONIC_TOME, 1);
-					qs.exitQuest(QuestType.REPEATABLE, true);
+					qs.exitQuest(QuestFinishType.REPEATABLE, true);
 					htmltext = event;
 					break;
 				}

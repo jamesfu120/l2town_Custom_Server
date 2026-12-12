@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 
 /**
+ * This task handles the notification logic when an {@code Attackable} entity is killed.<br>
+ * It checks for relevant quest progress and notifies players based on specific kill conditions.
  * @author xban1x
  */
 public class OnKillNotifyTask implements Runnable
@@ -30,6 +32,14 @@ public class OnKillNotifyTask implements Runnable
 	private final Player _killer;
 	private final boolean _isSummon;
 	
+	/**
+	 * Creates a new task to notify the system when an entity is killed.<br>
+	 * This task handles specific logic for quest progression and summon status.
+	 * @param attackable The {@code Attackable} entity that was defeated.
+	 * @param quest The {@code Quest} associated with this kill event.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the killed entity was a summon.
+	 */
 	public OnKillNotifyTask(Attackable attackable, Quest quest, Player killer, boolean isSummon)
 	{
 		_attackable = attackable;

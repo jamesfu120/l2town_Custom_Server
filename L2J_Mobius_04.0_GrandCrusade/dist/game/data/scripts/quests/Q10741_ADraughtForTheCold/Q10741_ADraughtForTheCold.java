@@ -77,6 +77,11 @@ public class Q10741_ADraughtForTheCold extends Quest
 			}
 			case "33951-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, EMPTY_HONEY_JAR, 10);
 				break;

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPartyRoomMember;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 
 /**
+ * This packet is sent by the client to request a list of available party matching rooms.<br>
+ * It allows the player to see current matchmaking options for parties.
  * @author Gnacik
  */
 public class RequestPartyMatchList extends ClientPacket

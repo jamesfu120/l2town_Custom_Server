@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to attach an item to a post.<br>
+ * This packet processes the logic for adding items to a specific post container.
  * @author Migi, DS, JankisLT
  */
 public class RequestPostAttachment extends ClientPacket
@@ -108,7 +110,8 @@ public class RequestPostAttachment extends ClientPacket
 			return;
 		}
 		
-		if (msg.getReceiverId() != player.getObjectId())
+		final int objectId = player.getObjectId();
+		if (msg.getReceiverId() != objectId)
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, player + " tried to get not own attachment!", GeneralConfig.DEFAULT_PUNISH);
 			return;
@@ -260,6 +263,6 @@ public class RequestPostAttachment extends ClientPacket
 		
 		player.sendPacket(new ExChangePostState(true, _msgId, MailMessage.READED));
 		player.sendPacket(SystemMessageId.MAIL_SUCCESSFULLY_RECEIVED);
-		player.sendPacket(new ExShowReceivedPostList(player.getObjectId()));
+		player.sendPacket(new ExShowReceivedPostList(objectId));
 	}
 }

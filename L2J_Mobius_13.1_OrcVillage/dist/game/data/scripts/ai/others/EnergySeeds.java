@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others;
 
@@ -22,7 +26,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -41,8 +44,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
- * Energy Seeds AI.
- * @author Gigiikun
+ * Handles the artificial intelligence for {@code EnergySeeds}.<br>
+ * This class defines the behaviors and logic for these specific entities.<br>
+ * It extends the base {@code Script} class to manage NPC actions.
+ * @author Gigiikun, Mobius
  */
 public class EnergySeeds extends Script
 {
@@ -73,6 +78,7 @@ public class EnergySeeds extends Script
 	
 	// Zone
 	private static final int SOD_ZONE = 60009;
+	private static final ZoneType SEED_OF_DESTRUCTION_ZONE = ZoneManager.getInstance().getZoneById(SOD_ZONE);
 	private static final Location SOD_EXIT_POINT = new Location(-248717, 250260, 4337);
 	
 	// Misc
@@ -91,6 +97,10 @@ public class EnergySeeds extends Script
 		ANNIHILATION_COKRAKON
 	}
 	
+	/**
+	 * Initializes the {@code EnergySeeds} script.<br>
+	 * This constructor registers all necessary event IDs and starts the AI logic.
+	 */
 	public EnergySeeds()
 	{
 		addKillId(SEED_IDS);
@@ -102,29 +112,14 @@ public class EnergySeeds extends Script
 		startAI();
 	}
 	
-	protected boolean isSeedActive(GraciaSeeds seed)
-	{
-		switch (seed)
-		{
-			case INFINITY:
-			{
-				return false;
-			}
-			case DESTRUCTION:
-			{
-				return GraciaSeedsManager.getInstance().getSoDState() == 2;
-			}
-			case ANNIHILATION_BISTAKON:
-			case ANNIHILATION_REPTILIKON:
-			case ANNIHILATION_COKRAKON:
-			{
-				return true;
-			}
-		}
-		
-		return true;
-	}
-	
+	/**
+	 * Handles specific script events for the energy seeds AI.<br>
+	 * It manages starting and stopping the Seed of Destruction AI.<br>
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -152,7 +147,7 @@ public class EnergySeeds extends Script
 				}
 			}
 			
-			for (Player ch : ZoneManager.getInstance().getZoneById(SOD_ZONE).getPlayersInside())
+			for (Player ch : SEED_OF_DESTRUCTION_ZONE.getPlayersInside())
 			{
 				if (ch != null)
 				{
@@ -162,21 +157,82 @@ public class EnergySeeds extends Script
 			
 			stopAI(GraciaSeeds.DESTRUCTION);
 		}
-		else if (event.equalsIgnoreCase("DeSpawnTask"))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the de-spawning task of the energy seeds monsters, which waits while the monster is in combat, and the respawn task of each energy seed location.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("DeSpawnTask"))
 		{
 			if (npc.isInCombat())
 			{
-				startQuestTimer("DeSpawnTask", 30000, npc, null);
+				startScriptTimer("DeSpawnTask", 30000, npc);
 			}
 			else
 			{
 				npc.deleteMe();
 			}
 		}
-		
-		return null;
+		else if (event.startsWith("RESPAWN_"))
+		{
+			final Integer spawnId = Integer.valueOf(event.substring("RESPAWN_".length())); // The map uses "Integer", not "int".
+			final ESSpawn spawn = _spawns.get(spawnId);
+			
+			// If the AI is inactive, do not spawn the NPC.
+			if (isSeedActive(spawn._seedId))
+			{
+				// Get a random NPC that should spawn at this location.
+				_spawnedNpcs.put(addSpawn(spawn._npcIds[getRandom(spawn._npcIds.length)], spawn._loc, false, 0), spawnId);
+			}
+		}
 	}
 	
+	/**
+	 * Checks if a specific seed is currently active.<br>
+	 * This method evaluates the state of different {@code GraciaSeeds}.<br>
+	 * It returns {@code false} for {@code INFINITY} and checks the manager for {@code DESTRUCTION}.
+	 * @param seed The {@code GraciaSeeds} type to check.
+	 * @return {@code true} if the seed is active, otherwise {@code false}.
+	 */
+	protected boolean isSeedActive(GraciaSeeds seed)
+	{
+		switch (seed)
+		{
+			case INFINITY:
+			{
+				return false;
+			}
+			case DESTRUCTION:
+			{
+				return GraciaSeedsManager.getInstance().getSoDState() == 2;
+			}
+			case ANNIHILATION_BISTAKON:
+			case ANNIHILATION_REPTILIKON:
+			case ANNIHILATION_COKRAKON:
+			{
+				return true;
+			}
+		}
+		
+		return true;
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It teleports the player if the NPC is a temporary teleporter.<br>
+	 * It sends a failure packet to the player regardless of the outcome.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return Returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -189,6 +245,16 @@ public class EnergySeeds extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@Npc} is hit by a specific skill.<br>
+	 * This method checks if the skill ID matches 5780 and if the target is the correct NPC.<br>
+	 * If conditions are met, it deletes the NPC and rewards the caster with items based on the seed type.
+	 * @param npc The {@Npc} instance that was targeted by the skill.
+	 * @param caster The {@Player} who cast the skill.
+	 * @param skill The {@Skill} object used to perform the action.
+	 * @param targets A {@Collection} of {@WorldObject} instances hit by the skill.
+	 * @param isSummon A boolean indicating if the skill was a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -262,6 +328,13 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles the logic for rescheduling spawns if applicable.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the action was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -272,6 +345,13 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a non-GM player in the Seed of Destruction zone.<br>
+	 * If conditions are met, it teleports the player to the exit point.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -286,6 +366,10 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Initializes the AI for all active energy seeds.<br>
+	 * This method iterates through all spawns and schedules a respawn if the seed is active.
+	 */
 	public void startAI()
 	{
 		// spawn all NPCs
@@ -298,6 +382,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Starts the AI for a specific seed type.<br>
+	 * This method schedules the respawn of all NPCs associated with the provided {@code GraciaSeeds}.
+	 * @param type The {@code GraciaSeeds} type to initialize.
+	 */
 	public void startAI(GraciaSeeds type)
 	{
 		// spawn all NPCs
@@ -310,6 +399,11 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Stops the AI for a specific type of seed.<br>
+	 * This method removes all NPCs associated with the provided {@code GraciaSeeds} type from the world.
+	 * @param type The {@code GraciaSeeds} type to stop.
+	 */
 	public void stopAI(GraciaSeeds type)
 	{
 		for (Entry<Npc, Integer> entry : _spawnedNpcs.entrySet())
@@ -321,6 +415,14 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Handles the collection event for energy seeds.<br>
+	 * This method may spawn a surprise monster based on the seed type.<br>
+	 * The spawned monster will target the player immediately.
+	 * @param player The {@code Player} who triggered the event.
+	 * @param seedEnergy The {@code Npc} representing the energy seed.
+	 * @param seedType The {@code GraciaSeeds} type of the seed being collected.
+	 */
 	public void seedCollectEvent(Player player, Npc seedEnergy, GraciaSeeds seedType)
 	{
 		if (player == null)
@@ -366,17 +468,28 @@ public class EnergySeeds extends Script
 		}
 	}
 	
+	/**
+	 * Spawns a surprise {@code Monster} at the location of an {@code Npc}.<br>
+	 * This method handles the creation and temporary timer for the mob.
+	 * @param energy The {@code Npc} used as the spawn point.
+	 * @param npcId The unique identifier for the monster to be spawned.
+	 * @return The newly created {@code Monster} instance.
+	 */
 	private Monster spawnSupriseMob(Npc energy, int npcId)
 	{
 		final Monster monster = addSpawn(npcId, energy, false, 30000, true, energy.getInstanceId()).asMonster();
-		startQuestTimer("DeSpawnTask", 30000, monster, null);
+		startScriptTimer("DeSpawnTask", 30000, monster);
 		return monster;
 	}
 	
+	/**
+	 * Populates the internal spawn map with predefined locations.<br>
+	 * This method registers various {@code ESSpawn} objects for the Seed of Destruction.<br>
+	 * It includes teleporters and multiple energy seed spawn points.
+	 */
 	private void addSpawnsToList()
 	{
-		// Seed of Destruction
-		// Temporary Teleporters
+		// Seed of Destruction temporary teleporters.
 		// @formatter:off
 		_spawns.put(1, new ESSpawn(1, GraciaSeeds.DESTRUCTION, new Location(-245790,220320,-12104), new int[]{TEMPORARY_TELEPORTER}));
 		_spawns.put(2, new ESSpawn(2, GraciaSeeds.DESTRUCTION, new Location(-249770,207300,-11952), new int[]{TEMPORARY_TELEPORTER}));
@@ -729,19 +842,15 @@ public class EnergySeeds extends Script
 		
 		public void scheduleRespawn(long waitTime)
 		{
-			ThreadPool.schedule(() ->
-			{
-				// if the AI is inactive, do not spawn the NPC
-				if (isSeedActive(_seedId))
-				{
-					// get a random NPC that should spawn at this location
-					final Integer spawnId = _spawnId; // the map uses "Integer", not "int"
-					_spawnedNpcs.put(addSpawn(_npcIds[getRandom(_npcIds.length)], _loc, false, 0), spawnId);
-				}
-			}, waitTime);
+			startScriptTimer("RESPAWN_" + _spawnId, waitTime);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EnergySeeds} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new EnergySeeds();

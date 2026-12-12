@@ -29,14 +29,31 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a specific flag is set for an operation within the skill system.<br>
+ * This condition allows skills to be gated by custom boolean flags.<br>
+ * It returns {@code true} if the required flag matches the expected value.
  * @author Sdw
  */
 public class OpCheckFlagSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpCheckFlagSkillCondition} using the provided stats.<br>
+	 * This condition checks for specific flag requirements based on the {@code StatSet}.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpCheckFlagSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the caster meets all requirements to use a specific skill.<br>
+	 * This method validates player status, clan leadership, and fort siege conditions.<br>
+	 * It also verifies that the target is a valid flag pole within range.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

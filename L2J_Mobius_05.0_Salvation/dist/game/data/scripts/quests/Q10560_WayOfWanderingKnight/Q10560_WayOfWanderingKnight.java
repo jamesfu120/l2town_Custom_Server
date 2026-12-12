@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
@@ -41,7 +41,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 /**
  * Way Of Wandering Knight (10560)
  * @URL https://l2wiki.com/Way_of_Wandering_Knight
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q10560_WayOfWanderingKnight extends Quest
 {
@@ -110,6 +110,11 @@ public class Q10560_WayOfWanderingKnight extends Quest
 			}
 			case "34362-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -130,12 +135,22 @@ public class Q10560_WayOfWanderingKnight extends Quest
 			}
 			case "34362-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34362-10.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				// Show Service/Help/Faction System page
 				player.sendPacket(new TutorialShowHtml(npc.getObjectId(), "..\\L2Text\\help_faction.htm", TutorialShowHtml.LARGE_WINDOW));
 				
@@ -146,12 +161,22 @@ public class Q10560_WayOfWanderingKnight extends Quest
 			}
 			case "34362-12.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
 			}
 			case "34362-14.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				if (player.getFactionLevel(Faction.ADVENTURE_GUILD) >= 1)
 				{
 					giveItems(player, SOUL_SHOT_GRADE_R, 1500);
@@ -159,7 +184,7 @@ public class Q10560_WayOfWanderingKnight extends Quest
 					giveItems(player, PA_ART_OF_SEDUCTION, 5);
 					giveItems(player, ELEMENTARY_SEED_BRACELET, 1);
 					addExpAndSp(player, EXP, SP);
-					qs.exitQuest(QuestType.ONE_TIME, true);
+					qs.exitQuest(QuestFinishType.ONE_TIME, true);
 					htmltext = event;
 				}
 				else
@@ -189,30 +214,55 @@ public class Q10560_WayOfWanderingKnight extends Quest
 			}
 			case "Wizard":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				htmltext = applyBuffs(npc, player, WIZARD.getSkill());
 				qs.setCond(3, true);
 				break;
 			}
 			case "Warrior":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				htmltext = applyBuffs(npc, player, WARRIOR.getSkill());
 				qs.setCond(3, true);
 				break;
 			}
 			case "Knight":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				htmltext = applyBuffs(npc, player, KNIGHT.getSkill());
 				qs.setCond(3, true);
 				break;
 			}
 			case "34413-02.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setCond(6, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-04.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				// TODO: we need to add reward % of amity points to factions in all faction quests
 				// check if reached level 1 with Adventurer's Guild Faction
 				if (player.getFactionLevel(Faction.ADVENTURE_GUILD) >= 1)

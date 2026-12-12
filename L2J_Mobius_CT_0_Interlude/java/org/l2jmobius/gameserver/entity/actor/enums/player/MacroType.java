@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
- * Macro type enumerated.
+ * Defines the different types of macros available to players.<br>
+ * This enumeration is used to categorize macro behaviors within the game server.
  * @author Zoey76
  */
 public enum MacroType

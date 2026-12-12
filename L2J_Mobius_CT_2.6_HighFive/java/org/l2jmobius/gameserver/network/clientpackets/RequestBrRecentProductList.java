@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrRecentProductList;
 
 /**
+ * This packet is sent by the client to request a list of recently purchased products.<br>
+ * It allows the server to respond with the {@code ExBrRecentProductList} data.
  * @author Mobius
  */
 public class RequestBrRecentProductList extends ClientPacket

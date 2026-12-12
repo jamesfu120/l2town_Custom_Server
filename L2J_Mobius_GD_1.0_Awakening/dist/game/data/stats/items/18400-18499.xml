@@ -1,0 +1,1754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="18400" name="R95 Special Talisman - MP Recovery" type="Armor">
+		<!-- MP recovery amount +0.70 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_mp_rg_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8739" level="1" /> <!-- R95 Special Talisman - MP Recovery -->
+		</skills>
+	</item>
+	<item id="18401" name="R99 Special Talisman - MP Recovery" type="Armor">
+		<!-- MP recovery amount +0.72 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_mp_rg_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8740" level="1" /> <!-- R99 Special Talisman - MP Recovery -->
+		</skills>
+	</item>
+	<item id="18402" name="R Special Talisman - Decreased MP Consumption Amount" type="Armor">
+		<!-- MP consumption -15% for the skills or magic skills used. -->
+		<set name="icon" val="icon.r_sp_talisman_mp_rd_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8741" level="1" /> <!-- R Special Talisman - Decrease MP Consumption -->
+		</skills>
+	</item>
+	<item id="18403" name="R85 Special Talisman - Heal Enhance {passive}" type="Armor">
+		<!-- HP recovery magic +75 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8742" level="1" /> <!-- R Special Talisman - Enhance Heal -->
+		</skills>
+	</item>
+	<item id="18404" name="R90 Special Talisman - Heal Enhance {passive}" type="Armor">
+		<!-- HP recovery magic +82 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8743" level="1" /> <!-- R90 Special Talisman - Enhance Heal -->
+		</skills>
+	</item>
+	<item id="18405" name="R95 Special Talisman - Heal Enhance {passive}" type="Armor">
+		<!-- HP recovery magic +90 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8744" level="1" /> <!-- R95 Special Talisman - Enhance Heal -->
+		</skills>
+	</item>
+	<item id="18406" name="R99 Special Talisman - Heal Enhance {passive}" type="Armor">
+		<!-- HP recovery magic +96 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8745" level="1" /> <!-- R99 Special Talisman - Enhance Heal -->
+		</skills>
+	</item>
+	<item id="18407" name="R85 Special Talisman - Heal Enhance {active}" type="Armor">
+		<!-- HP recovery magic +225 when used. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8746" level="1" /> <!-- R Special Talisman - Increase Heal Enhancement (active) -->
+		</skills>
+	</item>
+	<item id="18408" name="R90 Special Talisman - Heal Enhance {active}" type="Armor">
+		<!-- HP recovery magic +246 when used. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8747" level="1" /> <!-- R90 Special Talisman - Increase Heal Enhancement (active) -->
+		</skills>
+	</item>
+	<item id="18409" name="R95 Special Talisman - Heal Enhance {active}" type="Armor">
+		<!-- HP recovery magic +270 when used. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8748" level="1" /> <!-- R95 Special Talisman - Increase Heal Enhancement (active) -->
+		</skills>
+	</item>
+	<item id="18410" name="R99 Special Talisman - Heal Enhance {active}" type="Armor">
+		<!-- HP recovery magic +288 when used. -->
+		<set name="icon" val="icon.r85_sp_talisman_hl_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="60" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8749" level="1" /> <!-- R99 Special Talisman - Increase Heal Enhancement (active) -->
+		</skills>
+	</item>
+	<item id="18411" name="R85 Talisman - P. Atk. {passive}" type="Armor">
+		<!-- P. Atk. +37 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8608" level="1" /> <!-- R Talisman - P. Atk. -->
+		</skills>
+	</item>
+	<item id="18412" name="R90 Talisman - P. Atk. {passive}" type="Armor">
+		<!-- P. Atk. +43 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8609" level="1" /> <!-- R90 Talisman - P. Atk. -->
+		</skills>
+	</item>
+	<item id="18413" name="R95 Talisman - P. Atk. {passive}" type="Armor">
+		<!-- P. Atk. +52 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8610" level="1" /> <!-- R95 Talisman - P. Atk. -->
+		</skills>
+	</item>
+	<item id="18414" name="R99 Talisman - P. Atk. {passive}" type="Armor">
+		<!-- P. Atk. +60 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8611" level="1" /> <!-- R99 Talisman - P. Atk. -->
+		</skills>
+	</item>
+	<item id="18415" name="R85 Talisman - P. Def. {passive}" type="Armor">
+		<!-- P. Def. +38 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8612" level="1" /> <!-- R Talisman - P. Def. -->
+		</skills>
+	</item>
+	<item id="18416" name="R90 Talisman - P. Def. {passive}" type="Armor">
+		<!-- P. Def. +43 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8613" level="1" /> <!-- R90 Talisman - P. Def. -->
+		</skills>
+	</item>
+	<item id="18417" name="R95 Talisman - P. Def. {passive}" type="Armor">
+		<!-- P. Def. +49 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8614" level="1" /> <!-- R95 Talisman - P. Def. -->
+		</skills>
+	</item>
+	<item id="18418" name="R99 Talisman - P. Def. {passive}" type="Armor">
+		<!-- P. Def. +54 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8615" level="1" /> <!-- R99 Talisman - P. Def. -->
+		</skills>
+	</item>
+	<item id="18419" name="R85 Talisman - M. Atk. {passive}" type="Armor">
+		<!-- M. Atk. +37 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8616" level="1" /> <!-- R Talisman - M. Atk. -->
+		</skills>
+	</item>
+	<item id="18420" name="R90 Talisman - M. Atk. {passive}" type="Armor">
+		<!-- M. Atk. +46 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8617" level="1" /> <!-- R90 Talisman - M. Atk. -->
+		</skills>
+	</item>
+	<item id="18421" name="R95 Talisman - M. Atk. {passive}" type="Armor">
+		<!-- M. Atk. +56 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8618" level="1" /> <!-- R95 Talisman - M. Atk. -->
+		</skills>
+	</item>
+	<item id="18422" name="R99 Talisman - M. Atk. {passive}" type="Armor">
+		<!-- M. Atk. +66 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8619" level="1" /> <!-- R99 Talisman - M. Atk. -->
+		</skills>
+	</item>
+	<item id="18423" name="R85 Talisman - M. Def. {passive}" type="Armor">
+		<!-- M. Def. +21 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8620" level="1" /> <!-- R Talisman - M. Def. -->
+		</skills>
+	</item>
+	<item id="18424" name="R90 Talisman - M. Def. {passive}" type="Armor">
+		<!-- M. Def. +24 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8621" level="1" /> <!-- R90 Talisman - M. Def. -->
+		</skills>
+	</item>
+	<item id="18425" name="R95 Talisman - M. Def. {passive}" type="Armor">
+		<!-- M. Def. +28 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8622" level="1" /> <!-- R95 Talisman - M. Def. -->
+		</skills>
+	</item>
+	<item id="18426" name="R99 Talisman - M. Def. {passive}" type="Armor">
+		<!-- M. Def. +32 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8623" level="1" /> <!-- R99 Talisman - M. Def. -->
+		</skills>
+	</item>
+	<item id="18427" name="R85 Talisman - HP {passive}" type="Armor">
+		<!-- HP +219 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8624" level="1" /> <!-- R Talisman - Max HP -->
+		</skills>
+	</item>
+	<item id="18428" name="R90 Talisman - HP {passive}" type="Armor">
+		<!-- HP +246 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8625" level="1" /> <!-- R90 Talisman - Max HP -->
+		</skills>
+	</item>
+	<item id="18429" name="R95 Talisman - HP {passive}" type="Armor">
+		<!-- HP +277 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8626" level="1" /> <!-- R95 Talisman - Max HP -->
+		</skills>
+	</item>
+	<item id="18430" name="R99 Talisman - HP {passive}" type="Armor">
+		<!-- HP +305 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8627" level="1" /> <!-- R99 Talisman - Max HP -->
+		</skills>
+	</item>
+	<item id="18431" name="R85 Talisman - MP {passive}" type="Armor">
+		<!-- MP +109 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8628" level="1" /> <!-- R Talisman - Max MP -->
+		</skills>
+	</item>
+	<item id="18432" name="R90 Talisman - MP {passive}" type="Armor">
+		<!-- MP +119 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8629" level="1" /> <!-- R90 Talisman - Max MP -->
+		</skills>
+	</item>
+	<item id="18433" name="R95 Talisman - MP {passive}" type="Armor">
+		<!-- MP +130 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8630" level="1" /> <!-- R95 Talisman - Max MP -->
+		</skills>
+	</item>
+	<item id="18434" name="R99 Talisman - MP {passive}" type="Armor">
+		<!-- MP +139 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8631" level="1" /> <!-- R99 Talisman - Max MP -->
+		</skills>
+	</item>
+	<item id="18435" name="R85 Talisman - CP {passive}" type="Armor">
+		<!-- CP +99 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8632" level="1" /> <!-- R Talisman - Max CP -->
+		</skills>
+	</item>
+	<item id="18436" name="R90 Talisman - CP {passive}" type="Armor">
+		<!-- CP +108 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8633" level="1" /> <!-- R90 Talisman - Max CP -->
+		</skills>
+	</item>
+	<item id="18437" name="R95 Talisman - CP {passive}" type="Armor">
+		<!-- CP +116 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8634" level="1" /> <!-- R95 Talisman - Max CP -->
+		</skills>
+	</item>
+	<item id="18438" name="R99 Talisman - CP {passive}" type="Armor">
+		<!-- CP +124 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8635" level="1" /> <!-- R99 Talisman - Max CP -->
+		</skills>
+	</item>
+	<item id="18439" name="R85 Talisman - Critical {passive}" type="Armor">
+		<!-- Critical +135 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8636" level="1" /> <!-- R Talisman - Critical Damage -->
+		</skills>
+	</item>
+	<item id="18440" name="R90 Talisman - Critical {passive}" type="Armor">
+		<!-- Critical +142 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8637" level="1" /> <!-- R90 Talisman - Critical Damage -->
+		</skills>
+	</item>
+	<item id="18441" name="R95 Talisman - Critical {passive}" type="Armor">
+		<!-- Critical +149 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8638" level="1" /> <!-- R95 Talisman - Critical Damage -->
+		</skills>
+	</item>
+	<item id="18442" name="R99 Talisman - Critical {passive}" type="Armor">
+		<!-- Critical +155 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8639" level="1" /> <!-- R99 Talisman - Critical Damage -->
+		</skills>
+	</item>
+	<item id="18443" name="R85 Talisman - Critical Decrease {passive}" type="Armor">
+		<!-- When receiving critical attacks, -135 received damage amount when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8640" level="1" /> <!-- R Talisman - Critical Defense -->
+		</skills>
+	</item>
+	<item id="18444" name="R90 Talisman - Critical Decrease {passive}" type="Armor">
+		<!-- When receiving critical attacks, -142 received damage amount when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8641" level="1" /> <!-- R90 Talisman - Critical Defense -->
+		</skills>
+	</item>
+	<item id="18445" name="R95 Talisman - Critical Decrease {passive}" type="Armor">
+		<!-- When receiving critical attacks, -149 received damage amount when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8642" level="1" /> <!-- R95 Talisman - Critical Defense -->
+		</skills>
+	</item>
+	<item id="18446" name="R99 Talisman - Critical Decrease {passive}" type="Armor">
+		<!-- When receiving critical attacks, -155 received damage amount when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8643" level="1" /> <!-- R99 Talisman - Critical Defense -->
+		</skills>
+	</item>
+	<item id="18447" name="R Talisman - Magic Critical {passive}" type="Armor">
+		<!-- Magic Critical +2% when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_mc_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8644" level="1" /> <!-- R Talisman - M. Critical Rate -->
+		</skills>
+	</item>
+	<item id="18448" name="R Talisman - P. Accuracy {passive}" type="Armor">
+		<!-- Accuracy +2 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_ph_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8645" level="1" /> <!-- R Talisman - P. Accuracy -->
+		</skills>
+	</item>
+	<item id="18449" name="R Talisman - M. Accuracy {passive}" type="Armor">
+		<!-- Magic accuracy +2 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_mh_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8646" level="1" /> <!-- R Talisman - M. Accuracy -->
+		</skills>
+	</item>
+	<item id="18450" name="R Talisman - Evasion {passive}" type="Armor">
+		<!-- Evasion +2 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_pm_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8647" level="1" /> <!-- R Talisman - P. Evasion -->
+		</skills>
+	</item>
+	<item id="18451" name="R Talisman - Magic Evasion {passive}" type="Armor">
+		<!-- Magic Evasion +2 when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_mm_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8648" level="1" /> <!-- R Talisman - M. Evasion -->
+		</skills>
+	</item>
+	<item id="18452" name="R Talisman - Critical Rate {passive}" type="Armor">
+		<!-- Critical Rate +2% when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_cr_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8649" level="1" /> <!-- R Talisman - Physical Critical Rate -->
+		</skills>
+	</item>
+	<item id="18453" name="R Talisman - Critical Evasion {passive}" type="Armor">
+		<!-- The rate of receiving a physical critical attacks is -2% when equipped. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_cm_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="1" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8650" level="1" /> <!-- R Talisman - P. Critical Evasion -->
+		</skills>
+	</item>
+	<item id="18454" name="R85 Talisman - P. Atk. {active}" type="Armor">
+		<!-- Physical P. Atk. +111 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8651" level="1" /> <!-- R Talisman - P. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18455" name="R90 Talisman - P. Atk. {active}" type="Armor">
+		<!-- Physical P. Atk. +129 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8652" level="1" /> <!-- R90 Talisman - P. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18456" name="R95 Talisman - P. Atk. {active}" type="Armor">
+		<!-- Physical P. Atk. +156 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8653" level="1" /> <!-- R95 Talisman - P. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18457" name="R99 Talisman - P. Atk. {active}" type="Armor">
+		<!-- Physical P. Atk. +180 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pa_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8654" level="1" /> <!-- R99 Talisman - P. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18458" name="R85 Talisman - P. Def. {active}" type="Armor">
+		<!-- Physical P. Def. +114 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8655" level="1" /> <!-- R Talisman - P. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18459" name="R90 Talisman - P. Def. {active}" type="Armor">
+		<!-- Physical P. Def. +129 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8656" level="1" /> <!-- R90 Talisman - P. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18460" name="R95 Talisman - P. Def. {active}" type="Armor">
+		<!-- Physical P. Def. +147 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8657" level="1" /> <!-- R95 Talisman - P. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18461" name="R99 Talisman - P. Def. {active}" type="Armor">
+		<!-- Physical P. Def. +162 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_pd_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8658" level="1" /> <!-- R99 Talisman - P. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18462" name="R85 Talisman - M. Atk. {active}" type="Armor">
+		<!-- M. Atk. +111 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8659" level="1" /> <!-- R Talisman - M. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18463" name="R90 Talisman - M. Atk. {active}" type="Armor">
+		<!-- M. Atk. +138 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8660" level="1" /> <!-- R90 Talisman - M. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18464" name="R95 Talisman - M. Atk. {active}" type="Armor">
+		<!-- M. Atk. +168 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8661" level="1" /> <!-- R95 Talisman - M. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18465" name="R99 Talisman - M. Atk. {active}" type="Armor">
+		<!-- M. Atk. +198 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ma_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8662" level="1" /> <!-- R99 Talisman - M. Atk. (active) -->
+		</skills>
+	</item>
+	<item id="18466" name="R85 Talisman - M. Def. {active}" type="Armor">
+		<!-- M. Def. +63 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8663" level="1" /> <!-- R Talisman - M. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18467" name="R90 Talisman - M. Def. {active}" type="Armor">
+		<!-- M. Def. +72 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8664" level="1" /> <!-- R90 Talisman - M. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18468" name="R95 Talisman - M. Def. {active}" type="Armor">
+		<!-- M. Def. +84 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8665" level="1" /> <!-- R95 Talisman - M. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18469" name="R99 Talisman - M. Def. {active}" type="Armor">
+		<!-- M. Def. +96 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_md_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8666" level="1" /> <!-- R99 Talisman - M. Def. (active) -->
+		</skills>
+	</item>
+	<item id="18470" name="R85 Talisman - HP {active}" type="Armor">
+		<!-- HP +657 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8667" level="1" /> <!-- R Talisman - Max HP (active) -->
+		</skills>
+	</item>
+	<item id="18471" name="R90 Talisman - HP {active}" type="Armor">
+		<!-- HP +738 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8668" level="1" /> <!-- R90 Talisman - Max HP (active) -->
+		</skills>
+	</item>
+	<item id="18472" name="R95 Talisman - HP {active}" type="Armor">
+		<!-- HP +831 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8669" level="1" /> <!-- R95 Talisman - Max HP (active) -->
+		</skills>
+	</item>
+	<item id="18473" name="R99 Talisman - HP {active}" type="Armor">
+		<!-- HP +915 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_hp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8670" level="1" /> <!-- R99 Talisman - Max HP (active) -->
+		</skills>
+	</item>
+	<item id="18474" name="R85 Talisman - MP {active}" type="Armor">
+		<!-- MP +327 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8671" level="1" /> <!-- R Talisman - Max MP (active) -->
+		</skills>
+	</item>
+	<item id="18475" name="R90 Talisman - MP {active}" type="Armor">
+		<!-- MP +357 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8672" level="1" /> <!-- R90 Talisman - Max MP (active) -->
+		</skills>
+	</item>
+	<item id="18476" name="R95 Talisman - MP {active}" type="Armor">
+		<!-- MP +390 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8673" level="1" /> <!-- R95 Talisman - Max MP (active) -->
+		</skills>
+	</item>
+	<item id="18477" name="R99 Talisman - MP {active}" type="Armor">
+		<!-- MP +417 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_mp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8674" level="1" /> <!-- R99 Talisman - Max MP (active) -->
+		</skills>
+	</item>
+	<item id="18478" name="R85 Talisman - CP {active}" type="Armor">
+		<!-- CP +297 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8675" level="1" /> <!-- R Talisman - Max CP (active) -->
+		</skills>
+	</item>
+	<item id="18479" name="R90 Talisman - CP {active}" type="Armor">
+		<!-- CP +324 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8676" level="1" /> <!-- R90 Talisman - Max CP (active) -->
+		</skills>
+	</item>
+	<item id="18480" name="R95 Talisman - CP {active}" type="Armor">
+		<!-- CP +390 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8677" level="1" /> <!-- R95 Talisman - Max CP (active) -->
+		</skills>
+	</item>
+	<item id="18481" name="R99 Talisman - CP {active}" type="Armor">
+		<!-- CP +417 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_cp_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8678" level="1" /> <!-- R99 Talisman - Max CP (active) -->
+		</skills>
+	</item>
+	<item id="18482" name="R85 Talisman - Critical {active}" type="Armor">
+		<!-- Critical +405 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8679" level="1" /> <!-- R Talisman - Critical Damage (active) -->
+		</skills>
+	</item>
+	<item id="18483" name="R90 Talisman - Critical {active}" type="Armor">
+		<!-- Critical +426 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8680" level="1" /> <!-- R90 Talisman - Critical Damage (active) -->
+		</skills>
+	</item>
+	<item id="18484" name="R95 Talisman - Critical {active}" type="Armor">
+		<!-- Critical +447 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8681" level="1" /> <!-- R95 Talisman - Critical Damage (active) -->
+		</skills>
+	</item>
+	<item id="18485" name="R99 Talisman - Critical {active}" type="Armor">
+		<!-- Critical +465 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8682" level="1" /> <!-- R99 Talisman - Critical Damage (active) -->
+		</skills>
+	</item>
+	<item id="18486" name="R85 Talisman - Critical P. Def. {active}" type="Armor">
+		<!-- When receiving critical attacks, -405 received damage amount when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8683" level="1" /> <!-- R Talisman - Critical Defense (active) -->
+		</skills>
+	</item>
+	<item id="18487" name="R90 Talisman - Critical P. Def. {active}" type="Armor">
+		<!-- When receiving critical attacks, -426 received damage amount when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8684" level="1" /> <!-- R90 Talisman - Critical Defense (active) -->
+		</skills>
+	</item>
+	<item id="18488" name="R95 Talisman - Critical P. Def. {active}" type="Armor">
+		<!-- When receiving critical attacks, -447 received damage amount when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8685" level="1" /> <!-- R95 Talisman - Critical Defense (active) -->
+		</skills>
+	</item>
+	<item id="18489" name="R99 Talisman - Critical P. Def. {active}" type="Armor">
+		<!-- When receiving critical attacks, -465 received damage amount when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r85_talisman_ca_down_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8686" level="1" /> <!-- R99 Talisman - Critical Defense (active) -->
+		</skills>
+	</item>
+	<item id="18490" name="R Talisman - Magic Critical {passive}" type="Armor">
+		<!-- Magic Critical +4% when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_mc_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8687" level="1" /> <!-- R Talisman - M. Critical Rate (active) -->
+		</skills>
+	</item>
+	<item id="18491" name="R Talisman - P. Accuracy {active}" type="Armor">
+		<!-- Accuracy +4 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_ph_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8688" level="1" /> <!-- R Talisman - P. Accuracy (active) -->
+		</skills>
+	</item>
+	<item id="18492" name="R Talisman - M. Accuracy {active}" type="Armor">
+		<!-- Magic accuracy +4 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_mh_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8689" level="1" /> <!-- R Talisman - M. Accuracy (active) -->
+		</skills>
+	</item>
+	<item id="18493" name="R Talisman - Evasion {active}" type="Armor">
+		<!-- Evasion +4 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_pm_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8690" level="1" /> <!-- R Talisman - P. Evasion (active) -->
+		</skills>
+	</item>
+	<item id="18494" name="R Talisman - M. Evasion {active}" type="Armor">
+		<!-- M. Evasion +4 when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_mm_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8691" level="1" /> <!-- R Talisman - M. Evasion (active) -->
+		</skills>
+	</item>
+	<item id="18495" name="R Talisman - Critical Rate {active}" type="Armor">
+		<!-- Critical Rate +4% when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_cr_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8692" level="1" /> <!-- R Talisman - Physical Critical Rate (active) -->
+		</skills>
+	</item>
+	<item id="18496" name="R Talisman - Critical Evasion {active}" type="Armor">
+		<!-- The rate of receiving a physical critical attacks is -4% when used. Shadow weapon that cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.r_talisman_cm_up_active" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8693" level="1" /> <!-- R Talisman - P. Critical Evasion (active) -->
+		</skills>
+	</item>
+	<item id="18497" name="R85 Special Talisman - P. Def. {passive}" type="Armor">
+		<!-- Shield Defense + 414 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_sd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8694" level="1" /> <!-- R Special Talisman - Shield Defense -->
+		</skills>
+	</item>
+	<item id="18498" name="R90 Special Talisman - P. Def. {passive}" type="Armor">
+		<!-- Shield Defense + 457 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_sd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8695" level="1" /> <!-- R90 Special Talisman - Shield Defense -->
+		</skills>
+	</item>
+	<item id="18499" name="R95 Special Talisman - P. Def. {passive}" type="Armor">
+		<!-- Shield Defense + 505 when equipped. -->
+		<set name="icon" val="icon.r85_sp_talisman_sd_up_passive" />
+		<set name="default_action" val="EQUIP" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="bodypart" val="deco1" />
+		<set name="useSkillDisTime" val="6" />
+		<set name="equip_reuse_delay" val="30" />
+		<set name="duration" val="600" />
+		<set name="immediate_effect" val="true" />
+		<set name="weight" val="150" />
+		<set name="material" val="GOLD" />
+		<skills>
+			<skill id="8696" level="1" /> <!-- R95 Special Talisman - Shield Defense -->
+		</skills>
+	</item>
+</list>

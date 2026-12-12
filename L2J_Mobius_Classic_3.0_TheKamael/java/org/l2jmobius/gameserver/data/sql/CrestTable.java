@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.sql;
 
@@ -20,7 +24,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -34,8 +41,9 @@ import org.l2jmobius.gameserver.entity.clan.enums.Crest;
 import org.l2jmobius.gameserver.entity.clan.enums.CrestType;
 
 /**
- * Loads and saves crests from database.
- * @author NosBit
+ * This class handles the loading and saving of {@code Crest} data to and from the database.<br>
+ * It provides a structured way to manage clan crest information within the SQL tables.
+ * @author NosBit, Mobius
  */
 public class CrestTable
 {
@@ -44,33 +52,48 @@ public class CrestTable
 	private final Map<Integer, Crest> _crests = new ConcurrentHashMap<>();
 	private final AtomicInteger _nextId = new AtomicInteger(1);
 	
+	/**
+	 * Initializes a new instance of the {@code CrestTable} class.<br>
+	 * This constructor automatically calls the {@code load} method to populate data.
+	 */
 	protected CrestTable()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads crest data from the database into memory.<br>
+	 * This method clears existing data and populates the internal map.<br>
+	 * It also removes unused crests from the database to keep it clean.<br>
+	 * Finally, it validates that all clans have valid associated crest IDs.
+	 */
 	public synchronized void load()
 	{
 		_crests.clear();
-		final Set<Integer> crestsInUse = new HashSet<>();
-		for (Clan clan : ClanTable.getInstance().getClans())
+		final Collection<Clan> clans = ClanTable.getInstance().getClans();
+		final Set<Integer> crestsInUse = new HashSet<>(Math.max(16, clans.size() * 4));
+		for (Clan clan : clans)
 		{
-			if (clan.getCrestId() != 0)
+			final int crestId = clan.getCrestId();
+			if (crestId != 0)
 			{
-				crestsInUse.add(clan.getCrestId());
+				crestsInUse.add(crestId);
 			}
 			
-			if (clan.getCrestLargeId() != 0)
+			final int crestLargeId = clan.getCrestLargeId();
+			if (crestLargeId != 0)
 			{
-				crestsInUse.add(clan.getCrestLargeId());
+				crestsInUse.add(crestLargeId);
 			}
 			
-			if (clan.getAllyCrestId() != 0)
+			final int allyCrestId = clan.getAllyCrestId();
+			if (allyCrestId != 0)
 			{
-				crestsInUse.add(clan.getAllyCrestId());
+				crestsInUse.add(allyCrestId);
 			}
 		}
 		
+		final List<Integer> toDelete = new ArrayList<>();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("SELECT `crest_id`, `data`, `type` FROM `crests` ORDER BY `crest_id` DESC");
 			ResultSet rs = statement.executeQuery())
@@ -78,28 +101,29 @@ public class CrestTable
 			while (rs.next())
 			{
 				final int id = rs.getInt("crest_id");
-				if (_nextId.get() <= id)
+				int nextId = _nextId.get();
+				if (nextId <= id)
 				{
-					_nextId.set(id + 1);
+					nextId = id + 1;
+					_nextId.set(nextId);
 				}
 				
-				// Delete all unused crests except the last one we do not want to reuse.
-				// a crest id because client will display wrong crest if it is reused
-				if (!crestsInUse.contains(id) && (id != (_nextId.get() - 1)))
+				// Delete all unused crests except the last one we do not want to reuse a crest id because client will display wrong crest if it is reused.
+				if (!crestsInUse.contains(id) && (id != (nextId - 1)))
 				{
-					removeCrest(id);
+					toDelete.add(id);
 					continue;
 				}
 				
-				final byte[] data = rs.getBytes("data");
-				final CrestType crestType = CrestType.getById(rs.getInt("type"));
+				final int typeId = rs.getInt("type");
+				final CrestType crestType = CrestType.getById(typeId);
 				if (crestType != null)
 				{
-					_crests.put(id, new Crest(id, data, crestType));
+					_crests.put(id, new Crest(id, rs.getBytes("data"), crestType));
 				}
 				else
 				{
-					LOGGER.warning("Unknown crest type found in database. Type:" + rs.getInt("type"));
+					LOGGER.warning("Unknown crest type found in database. Type:" + typeId);
 				}
 			}
 		}
@@ -108,27 +132,48 @@ public class CrestTable
 			LOGGER.log(Level.WARNING, "There was an error while loading crests from database:", e);
 		}
 		
+		if (!toDelete.isEmpty())
+		{
+			try (Connection con = DatabaseFactory.getConnection();
+				PreparedStatement ps = con.prepareStatement("DELETE FROM `crests` WHERE `crest_id`=?"))
+			{
+				for (int crestId : toDelete)
+				{
+					ps.setInt(1, crestId);
+					ps.addBatch();
+				}
+				ps.executeBatch();
+			}
+			catch (SQLException e)
+			{
+				LOGGER.log(Level.WARNING, "There was an error while deleting unused crests from database:", e);
+			}
+		}
+		
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _crests.size() + " Crests.");
 		
-		for (Clan clan : ClanTable.getInstance().getClans())
+		for (Clan clan : clans)
 		{
-			if ((clan.getCrestId() != 0) && (getCrest(clan.getCrestId()) == null))
+			final int crestId = clan.getCrestId();
+			if ((crestId != 0) && (getCrest(crestId) == null))
 			{
-				LOGGER.info("Removing non-existent crest for clan " + clan.getName() + " [" + clan.getId() + "], crestId:" + clan.getCrestId());
+				LOGGER.info("Removing non-existent crest for clan " + clan.getName() + " [" + clan.getId() + "], crestId:" + crestId);
 				clan.setCrestId(0);
 				clan.changeClanCrest(0);
 			}
 			
-			if ((clan.getCrestLargeId() != 0) && (getCrest(clan.getCrestLargeId()) == null))
+			final int crestLargeId = clan.getCrestLargeId();
+			if ((crestLargeId != 0) && (getCrest(crestLargeId) == null))
 			{
-				LOGGER.info("Removing non-existent large crest for clan " + clan.getName() + " [" + clan.getId() + "], crestLargeId:" + clan.getCrestLargeId());
+				LOGGER.info("Removing non-existent large crest for clan " + clan.getName() + " [" + clan.getId() + "], crestLargeId:" + crestLargeId);
 				clan.setCrestLargeId(0);
 				clan.changeLargeCrest(0);
 			}
 			
-			if ((clan.getAllyCrestId() != 0) && (getCrest(clan.getAllyCrestId()) == null))
+			final int allyCrestId = clan.getAllyCrestId();
+			if ((allyCrestId != 0) && (getCrest(allyCrestId) == null))
 			{
-				LOGGER.info("Removing non-existent ally crest for clan " + clan.getName() + " [" + clan.getId() + "], allyCrestId:" + clan.getAllyCrestId());
+				LOGGER.info("Removing non-existent ally crest for clan " + clan.getName() + " [" + clan.getId() + "], allyCrestId:" + allyCrestId);
 				clan.setAllyCrestId(0);
 				clan.changeAllyCrest(0, true);
 			}
@@ -136,8 +181,10 @@ public class CrestTable
 	}
 	
 	/**
-	 * @param crestId The crest id
-	 * @return {@code Crest} if crest is found, {@code null} if crest was not found.
+	 * Retrieves a {@code Crest} object from the internal cache.<br>
+	 * This method uses the provided unique identifier to find the data.
+	 * @param crestId The unique ID of the crest to retrieve.
+	 * @return The {@code Crest} associated with the given ID, or {@code null} if not found.
 	 */
 	public Crest getCrest(int crestId)
 	{
@@ -145,10 +192,12 @@ public class CrestTable
 	}
 	
 	/**
-	 * Creates a {@code Crest} object and inserts it in database and cache.
-	 * @param data
-	 * @param crestType
-	 * @return {@code Crest} on success, {@code null} on failure.
+	 * Creates a new {@code Crest} and saves it to the database.<br>
+	 * The method generates a unique ID for the new entry.<br>
+	 * It adds the created object to the internal cache.
+	 * @param data The raw byte array representing the crest information.
+	 * @param crestType The type of the crest being created.
+	 * @return The newly created {@code Crest} object, or {@code null} if an error occurs.
 	 */
 	public Crest createCrest(byte[] data, CrestType crestType)
 	{
@@ -156,11 +205,12 @@ public class CrestTable
 			PreparedStatement statement = con.prepareStatement("INSERT INTO `crests`(`crest_id`, `data`, `type`) VALUES(?, ?, ?)"))
 		{
 			final Crest crest = new Crest(_nextId.getAndIncrement(), data, crestType);
-			statement.setInt(1, crest.getId());
+			final int crestId = crest.getId();
+			statement.setInt(1, crestId);
 			statement.setBytes(2, crest.getData());
 			statement.setInt(3, crest.getType().getId());
 			statement.executeUpdate();
-			_crests.put(crest.getId(), crest);
+			_crests.put(crestId, crest);
 			return crest;
 		}
 		catch (SQLException e)
@@ -172,15 +222,16 @@ public class CrestTable
 	}
 	
 	/**
-	 * Removes crest from database and cache.
-	 * @param crestId the id of crest to be removed.
+	 * Removes a specific crest from the internal cache.<br>
+	 * This method also deletes the record from the database.<br>
+	 * It prevents removing the last ID to maintain correct client indexing.
+	 * @param crestId The unique identifier of the crest to remove.
 	 */
 	public void removeCrest(int crestId)
 	{
 		_crests.remove(crestId);
 		
-		// avoid removing last crest id we do not want to lose index...
-		// Because client will display wrong crest if it is reused.
+		// Avoid removing last crest id we do not want to lose index because client will display wrong crest if it is reused.
 		if (crestId == (_nextId.get() - 1))
 		{
 			return;
@@ -199,13 +250,21 @@ public class CrestTable
 	}
 	
 	/**
-	 * @return The next crest id.
+	 * Retrieves the next available unique identifier for a {@code Crest}.<br>
+	 * This method increments the internal counter automatically.
+	 * @return The next integer ID to be assigned.
 	 */
 	public int getNextId()
 	{
 		return _nextId.getAndIncrement();
 	}
 	
+	/**
+	 * Provides the global instance of the {@code CrestTable} class.<br>
+	 * This method follows the singleton pattern to ensure only one instance exists.<br>
+	 * Use this method to access database operations for crests.
+	 * @return The single instance of {@code CrestTable}.
+	 */
 	public static CrestTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;

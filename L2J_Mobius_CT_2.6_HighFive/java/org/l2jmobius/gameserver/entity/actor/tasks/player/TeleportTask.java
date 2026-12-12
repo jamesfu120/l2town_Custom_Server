@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles the logic for teleporting a {@code Player} to a new location.<br>
+ * This task ensures the movement is processed correctly within the game world.
  * @author UnAfraid
  */
 public class TeleportTask implements Runnable
@@ -27,6 +29,12 @@ public class TeleportTask implements Runnable
 	private final Player _player;
 	private final Location _loc;
 	
+	/**
+	 * Creates a new task to teleport a player.<br>
+	 * This task stores the target destination for the movement.
+	 * @param player The {@code Player} who will be moved.
+	 * @param loc The {@code Location} where the player should land.
+	 */
 	public TeleportTask(Player player, Location loc)
 	{
 		_player = player;

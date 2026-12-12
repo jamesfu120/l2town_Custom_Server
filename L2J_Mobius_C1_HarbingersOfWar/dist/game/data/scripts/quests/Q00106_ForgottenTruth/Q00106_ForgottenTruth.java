@@ -20,7 +20,6 @@
  */
 package quests.Q00106_ForgottenTruth;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
@@ -28,15 +27,19 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Forgotten Truth (106)
+ * @author Mobius
+ */
 public class Q00106_ForgottenTruth extends Quest
 {
 	// NPCs
 	private static final int THIFIELL = 30358;
 	private static final int KARTIA = 30133;
+	
+	// Monster
+	private static final int TUMRAN_ORC_BRIGAND = 27070;
 	
 	// Items
 	private static final int ONYX_TALISMAN_1 = 984;
@@ -45,18 +48,11 @@ public class Q00106_ForgottenTruth extends Quest
 	private static final int ANCIENT_CLAY_TABLET = 987;
 	private static final int KARTIA_TRANSLATION = 988;
 	
-	// Rewards
-	private static final int SPIRITSHOT_NO_GRADE = 2509;
-	private static final int SOULSHOT_NO_GRADE = 1835;
+	// Reward
 	private static final int ELDRITCH_DAGGER = 989;
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
-	private static final int ECHO_BATTLE = 4412;
-	private static final int ECHO_LOVE = 4413;
-	private static final int ECHO_SOLITUDE = 4414;
-	private static final int ECHO_FEAST = 4415;
-	private static final int ECHO_CELEBRATION = 4416;
-	private static final int LESSER_HEALING_POTION = 1060;
+	
+	// Misc
+	private static final int MIN_LEVEL = 10;
 	
 	public Q00106_ForgottenTruth()
 	{
@@ -64,35 +60,40 @@ public class Q00106_ForgottenTruth extends Quest
 		registerQuestItems(ONYX_TALISMAN_1, ONYX_TALISMAN_2, ANCIENT_SCROLL, ANCIENT_CLAY_TABLET, KARTIA_TRANSLATION);
 		addStartNpc(THIFIELL);
 		addTalkId(THIFIELL, KARTIA);
-		addKillId(27070); // Tumran Orc Brigand
+		addKillId(TUMRAN_ORC_BRIGAND);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final QuestState st = player.getQuestState(getName());
-		final String htmltext = event;
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30358-05.htm"))
+		if (event.equals("30358-04.htm"))
 		{
-			st.startQuest();
-			giveItems(player, ONYX_TALISMAN_1, 1);
+			return event;
 		}
 		
-		return htmltext;
+		if (!event.equals("30358-05.htm") || !qs.isCreated() || (player.getRace() != Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+		{
+			return null;
+		}
+		
+		qs.startQuest();
+		giveItems(player, ONYX_TALISMAN_1, 1);
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
@@ -100,7 +101,7 @@ public class Q00106_ForgottenTruth extends Quest
 				{
 					htmltext = "30358-00.htm";
 				}
-				else if (player.getLevel() < 10)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30358-02.htm";
 				}
@@ -112,98 +113,46 @@ public class Q00106_ForgottenTruth extends Quest
 			}
 			case State.STARTED:
 			{
-				final int cond = st.getCond();
-				switch (npc.getId())
+				// Retail reads the carried items rather than the journal step, in this exact order.
+				if (npc.getId() == THIFIELL)
 				{
-					case THIFIELL:
+					if (hasQuestItems(player, KARTIA_TRANSLATION))
 					{
-						if (cond == 1)
-						{
-							htmltext = "30358-06.htm";
-						}
-						else if (cond == 2)
-						{
-							htmltext = "30358-06.htm";
-						}
-						else if (cond == 3)
-						{
-							htmltext = "30358-06.htm";
-						}
-						else if (cond == 4)
-						{
-							htmltext = "30358-07.htm";
-							takeItems(player, KARTIA_TRANSLATION, 1);
-							giveItems(player, ELDRITCH_DAGGER, 1);
-							giveItems(player, LESSER_HEALING_POTION, 100);
-							
-							if (player.isMageClass())
-							{
-								giveItems(player, SPIRITSHOT_NO_GRADE, 500);
-							}
-							else
-							{
-								giveItems(player, SOULSHOT_NO_GRADE, 1000);
-							}
-							
-							// Give newbie reward if player is eligible
-							if (player.isNewbie())
-							{
-								int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-								if (newPlayerRewardsReceived < 2)
-								{
-									st.showQuestionMark(26);
-									if (player.isMageClass())
-									{
-										st.playTutorialVoice("tutorial_voice_027");
-										// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-										player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-									}
-									else
-									{
-										st.playTutorialVoice("tutorial_voice_026");
-										// giveItems(player, SOULSHOT_FOR_BEGINNERS, 7000);
-										player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-									}
-								}
-							}
-							
-							giveItems(player, ECHO_BATTLE, 10);
-							giveItems(player, ECHO_LOVE, 10);
-							giveItems(player, ECHO_SOLITUDE, 10);
-							giveItems(player, ECHO_FEAST, 10);
-							giveItems(player, ECHO_CELEBRATION, 10);
-							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-							st.exitQuest(false, true);
-						}
-						break;
+						htmltext = "30358-07.htm";
+						takeItems(player, KARTIA_TRANSLATION, -1);
+						giveItems(player, ELDRITCH_DAGGER, 1);
+						qs.exitQuest(false, true);
 					}
-					case KARTIA:
+					else if (hasAtLeastOneQuestItem(player, ONYX_TALISMAN_1, ONYX_TALISMAN_2))
 					{
-						if (cond == 1)
-						{
-							htmltext = "30133-01.htm";
-							st.setCond(2, true);
-							takeItems(player, ONYX_TALISMAN_1, 1);
-							giveItems(player, ONYX_TALISMAN_2, 1);
-						}
-						else if (cond == 2)
-						{
-							htmltext = "30133-02.htm";
-						}
-						else if (cond == 3)
-						{
-							htmltext = "30133-03.htm";
-							st.setCond(4, true);
-							takeItems(player, ONYX_TALISMAN_2, 1);
-							takeItems(player, ANCIENT_SCROLL, 1);
-							takeItems(player, ANCIENT_CLAY_TABLET, 1);
-							giveItems(player, KARTIA_TRANSLATION, 1);
-						}
-						else if (cond == 4)
-						{
-							htmltext = "30133-04.htm";
-						}
-						break;
+						htmltext = "30358-06.htm";
+					}
+				}
+				else
+				{
+					if (hasQuestItems(player, ONYX_TALISMAN_1))
+					{
+						htmltext = "30133-01.htm";
+						qs.setCond(2, true);
+						takeItems(player, ONYX_TALISMAN_1, -1);
+						giveItems(player, ONYX_TALISMAN_2, 1);
+					}
+					else if (hasQuestItems(player, ANCIENT_SCROLL, ANCIENT_CLAY_TABLET))
+					{
+						htmltext = "30133-03.htm";
+						qs.setCond(4, true);
+						takeItems(player, ONYX_TALISMAN_2, -1);
+						takeItems(player, ANCIENT_SCROLL, -1);
+						takeItems(player, ANCIENT_CLAY_TABLET, -1);
+						giveItems(player, KARTIA_TRANSLATION, 1);
+					}
+					else if (hasQuestItems(player, ONYX_TALISMAN_2))
+					{
+						htmltext = "30133-02.htm";
+					}
+					else if (hasQuestItems(player, KARTIA_TRANSLATION))
+					{
+						htmltext = "30133-04.htm";
 					}
 				}
 				break;
@@ -222,18 +171,20 @@ public class Q00106_ForgottenTruth extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(2) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && (getRandom(100) < 20) && hasQuestItems(killer, ONYX_TALISMAN_2))
+		if ((qs == null) || !qs.isStarted() || !hasQuestItems(killer, ONYX_TALISMAN_2) || (getRandom(100) >= 20))
 		{
-			if (!hasQuestItems(killer, ANCIENT_SCROLL))
-			{
-				giveItems(killer, ANCIENT_SCROLL, 1);
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-			}
-			else if (!hasQuestItems(killer, ANCIENT_CLAY_TABLET))
-			{
-				qs.setCond(3, true);
-				giveItems(killer, ANCIENT_CLAY_TABLET, 1);
-			}
+			return;
+		}
+		
+		if (!hasQuestItems(killer, ANCIENT_SCROLL))
+		{
+			giveItems(killer, ANCIENT_SCROLL, 1);
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		}
+		else if (!hasQuestItems(killer, ANCIENT_CLAY_TABLET))
+		{
+			giveItems(killer, ANCIENT_CLAY_TABLET, 1);
+			qs.setCond(3, true);
 		}
 	}
 }

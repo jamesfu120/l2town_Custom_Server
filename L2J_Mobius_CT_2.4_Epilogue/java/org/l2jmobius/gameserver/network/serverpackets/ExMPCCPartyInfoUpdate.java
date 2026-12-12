@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the party information for a client.<br>
+ * It is used to synchronize party member data between the server and the game client.
  * @author chris_00
  */
 public class ExMPCCPartyInfoUpdate extends ServerPacket
@@ -32,8 +34,10 @@ public class ExMPCCPartyInfoUpdate extends ServerPacket
 	private final String _name;
 	
 	/**
-	 * @param party
-	 * @param mode 0 = Remove, 1 = Add
+	 * Updates the party information for a client.<br>
+	 * This method initializes the packet with leader details and member count.
+	 * @param party The {@code Party} object containing the data to send.
+	 * @param mode The update mode where {@code 0} is remove and {@code 1} is add.
 	 */
 	public ExMPCCPartyInfoUpdate(Party party, int mode)
 	{

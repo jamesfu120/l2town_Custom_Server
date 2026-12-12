@@ -21,12 +21,15 @@
 package org.l2jmobius.gameserver.network.clientpackets.newhenna;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.HennaPoten;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaPotenOpenslot;
 
 /**
+ * This packet is sent by the client to request opening a slot in a {@code HennaPoten} item.<br>
+ * It handles the logic for processing new henna potential slots.
  * @author Liamxroy, smo2015
  */
 public class RequestNewHennaPotenOpenslot extends ClientPacket
@@ -51,19 +54,21 @@ public class RequestNewHennaPotenOpenslot extends ClientPacket
 			return;
 		}
 		
-		final HennaPoten henna = player.getHennaPotenList()[_slotId - 1];
+		final HennaList hennas = player.getHennaList();
+		final HennaPoten henna = hennas.getPotenList()[_slotId - 1];
 		if ((_reqOpenSlotStep > 0) && (_reqOpenSlotStep < 31))
 		{
+			final int activeStep = henna.getActiveStep();
 			if ((henna.getUnlockSlot() + 1) == _reqOpenSlotStep)
 			{
 				henna.setUnlockSlot(_reqOpenSlotStep);
-				player.sendPacket(new NewHennaPotenOpenslot(true, _slotId, _reqOpenSlotStep, henna.getActiveStep()));
-				player.applyDyePotenSkills();
+				player.sendPacket(new NewHennaPotenOpenslot(true, _slotId, _reqOpenSlotStep, activeStep));
+				hennas.applyDyePotenSkills();
 			}
 			else
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
-				player.sendPacket(new NewHennaPotenOpenslot(false, _slotId, _reqOpenSlotStep, henna.getActiveStep()));
+				player.sendPacket(new NewHennaPotenOpenslot(false, _slotId, _reqOpenSlotStep, activeStep));
 			}
 		}
 	}

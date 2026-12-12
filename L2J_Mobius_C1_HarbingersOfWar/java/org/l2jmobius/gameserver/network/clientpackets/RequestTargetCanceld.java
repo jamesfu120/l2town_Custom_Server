@@ -21,9 +21,12 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * This packet is sent by the client to notify the server that a target has been canceled.<br>
+ * It triggers the removal of the current target from the player's selection.
  * @author Mobius
  */
 public class RequestTargetCanceld extends ClientPacket
@@ -48,7 +51,7 @@ public class RequestTargetCanceld extends ClientPacket
 			return;
 		}
 		
-		if (player.isCastingNow() && player.canAbortCast())
+		if (player.isCastingNow(SkillCaster::canAbortCast))
 		{
 			player.abortCast();
 		}

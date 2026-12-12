@@ -26,10 +26,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player enters an {@code ExDethrone} instance.<br>
+ * It handles the initial synchronization for entering the dethrone zone.
  * @author Lefteris
  */
 public class ExDethroneEnter extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code ExDethroneEnter} packet.<br>
+	 * This packet is used to notify the client about entering an dethrone event.
+	 */
 	public ExDethroneEnter()
 	{
 	}

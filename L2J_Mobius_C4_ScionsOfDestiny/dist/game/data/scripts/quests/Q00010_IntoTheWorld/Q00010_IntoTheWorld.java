@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Into the World (10)
+ */
 public class Q00010_IntoTheWorld extends Quest
 {
 	// Items
@@ -63,28 +66,53 @@ public class Q00010_IntoTheWorld extends Quest
 		{
 			case "30533-02.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.DWARF) || (player.getLevel() < 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30520-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, VERY_EXPENSIVE_NECKLACE, 1);
 				break;
 			}
 			case "30650-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, VERY_EXPENSIVE_NECKLACE))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, VERY_EXPENSIVE_NECKLACE, 1);
+				takeItems(player, VERY_EXPENSIVE_NECKLACE, -1);
 				break;
 			}
 			case "30520-04.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
 			case "30533-05.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				giveItems(player, SOE_GIRAN, 1);
 				rewardItems(player, MARK_OF_TRAVELER, 1);
 				st.exitQuest(false, true);

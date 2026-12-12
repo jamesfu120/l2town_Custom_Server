@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
+ * This class handles the loading and parsing of {@code TimedHuntingZoneData} from XML files.<br>
+ * It provides the data structure required to initialize {@link org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder} objects.
  * @author Mobius
  */
 public class TimedHuntingZoneData implements IXmlReader
@@ -43,11 +45,21 @@ public class TimedHuntingZoneData implements IXmlReader
 	
 	private final Map<Integer, TimedHuntingZoneHolder> _timedHuntingZoneData = new HashMap<>();
 	
+	/**
+	 * Creates a new instance of {@code TimedHuntingZoneData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the data required for timed hunting zones.
+	 */
 	protected TimedHuntingZoneData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the timed hunting zone data from the XML file.<br>
+	 * This method clears existing data before parsing the configuration.<br>
+	 * It logs a message indicating how many zones were loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
@@ -64,6 +76,13 @@ public class TimedHuntingZoneData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the hunting zone data.<br>
+	 * This method reads XML nodes and creates new {@code TimedHuntingZoneHolder} objects.<br>
+	 * It only processes zones where the enabled attribute is set to {@code true}.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -208,9 +227,10 @@ public class TimedHuntingZoneData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the hunting zone data for the specified zone ID.
-	 * @param zoneId the unique identifier of the hunting zone
-	 * @return the {@link TimedHuntingZoneHolder} associated with the given zone ID, or {@code null} if no data exists for the specified ID
+	 * Retrieves a specific hunting zone based on its unique ID.<br>
+	 * This method looks up the data in the internal map.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 * @return The {@code TimedHuntingZoneHolder} associated with the ID, or {@code null} if not found.
 	 */
 	public TimedHuntingZoneHolder getHuntingZone(int zoneId)
 	{
@@ -218,8 +238,9 @@ public class TimedHuntingZoneData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a collection of all available hunting zones.
-	 * @return a {@link Collection} containing all {@link TimedHuntingZoneHolder} instances representing each hunting zone
+	 * Retrieves all loaded hunting zones.<br>
+	 * This method returns a collection of every {@code TimedHuntingZoneHolder} in the data map.
+	 * @return A {@code Collection} containing all {@code TimedHuntingZoneHolder} objects.
 	 */
 	public Collection<TimedHuntingZoneHolder> getAllHuntingZones()
 	{
@@ -227,14 +248,21 @@ public class TimedHuntingZoneData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the total number of configured hunting zones.
-	 * @return the count of hunting zones available in the data
+	 * Returns the total number of hunting zones.<br>
+	 * This count is based on the internal data map.
+	 * @return The size of the {@code TimedHuntingZoneData} collection as an {@code int}.
 	 */
 	public int getSize()
 	{
 		return _timedHuntingZoneData.size();
 	}
 	
+	/**
+	 * Retrieves the global instance of {@code TimedHuntingZoneData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access hunting zone data from anywhere in the code.
+	 * @return The single instance of {@code TimedHuntingZoneData}.
+	 */
 	public static TimedHuntingZoneData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

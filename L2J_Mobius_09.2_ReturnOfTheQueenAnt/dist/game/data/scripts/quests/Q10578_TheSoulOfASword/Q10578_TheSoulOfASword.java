@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemSoulCrystalAdd;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 
@@ -37,7 +37,7 @@ import quests.Q10566_BestChoice.Q10566_BestChoice;
 /**
  * The Soul of a Sword (10578)
  * @URL https://l2wiki.com/The_Soul_of_a_Sword
- * @author NightBR
+ * @author NightBR, Mobius
  * @html by Werum
  */
 public class Q10578_TheSoulOfASword extends Quest
@@ -91,6 +91,11 @@ public class Q10578_TheSoulOfASword extends Quest
 			}
 			case "31316-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -104,6 +109,11 @@ public class Q10578_TheSoulOfASword extends Quest
 			}
 			case "31316-06.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				// show Service/Help/Buy Item page
 				player.sendPacket(new ExTutorialShowId(36));
 				
@@ -126,9 +136,14 @@ public class Q10578_TheSoulOfASword extends Quest
 			}
 			case "31316-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, XP, SP);
 				giveItems(player, CERTIFICATE_FROM_VINCENZ, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				htmltext = event;
 				break;
 			}

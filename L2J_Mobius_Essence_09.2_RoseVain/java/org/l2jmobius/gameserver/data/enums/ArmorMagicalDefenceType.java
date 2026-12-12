@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.enums;
 
 /**
+ * Defines the different types of magical defense properties for armor.<br>
+ * This enum is used to categorize how specific gear pieces mitigate magic damage.
  * @author Norvox
  */
 public enum ArmorMagicalDefenceType

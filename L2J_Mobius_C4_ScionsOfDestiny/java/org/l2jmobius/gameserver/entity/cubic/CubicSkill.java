@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.cubic;
 
@@ -28,9 +32,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cubic skill data loaded from XML.<br>
- * Stores target routing and optional execution conditions for a cubic skill.
- * @author UnAfraid
+ * Represents a skill within the {@code cubic} system.<br>
+ * This class handles the logic and conditions required for executing specific skills.
+ * @author UnAfraid, Mobius
  */
 public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 {
@@ -40,6 +44,12 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 	private final boolean _priority;
 	private final List<ICubicCondition> _conditions = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code CubicSkill} instance using the provided data.<br>
+	 * This constructor initializes all skill properties from a {@code StatSet}.<br>
+	 * It sets default values if specific keys are missing in the set.
+	 * @param set The {@code StatSet} containing the skill configuration data.
+	 */
 	public CubicSkill(StatSet set)
 	{
 		super(set.getInt("id"), set.getInt("level"));
@@ -49,21 +59,44 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 		_priority = set.getBoolean("priority", false);
 	}
 	
+	/**
+	 * Retrieves the trigger rate for this {@code CubicSkill}.<br>
+	 * This value determines how often the skill is activated.
+	 * @return The current trigger rate as an {@code int}.
+	 */
 	public int getTriggerRate()
 	{
 		return _triggerRate;
 	}
 	
+	/**
+	 * Retrieves the target type for this {@code CubicSkill}.<br>
+	 * This determines what kind of entity can be targeted.
+	 * @return the {@code CubicTargetType} associated with this skill.
+	 */
 	public CubicTargetType getTargetType()
 	{
 		return _targetType;
 	}
 	
+	/**
+	 * Checks if this skill is marked as a priority.<br>
+	 * This determines the order of execution for cubic skills.
+	 * @return {@code true} if the skill has priority, {@code false} otherwise.
+	 */
 	public boolean isPriority()
 	{
 		return _priority;
 	}
 	
+	/**
+	 * Checks if all requirements for using a {@code Cubic} skill are met.<br>
+	 * It verifies the target's status and evaluates every registered condition.
+	 * @param cubic The {@code Cubic} object associated with the skill.
+	 * @param owner The {@code Creature} who is attempting to use the skill.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if all conditions pass, otherwise {@code false}.
+	 */
 	@Override
 	public boolean validateConditions(Cubic cubic, Creature owner, WorldObject target)
 	{
@@ -93,6 +126,13 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 		return true;
 	}
 	
+	/**
+	 * Checks if the target has any debuffs that can be dispelled.<br>
+	 * This method returns {@code false} if the target is not a {@code Creature}.<br>
+	 * It iterates through all active debuffs on the creature.
+	 * @param target The {@code WorldObject} to check for debuffs.
+	 * @return {@code true} if at least one dispellable debuff exists, otherwise {@code false}.
+	 */
 	private boolean hasDispellableDebuff(WorldObject target)
 	{
 		if (!target.isCreature())
@@ -102,7 +142,7 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 		
 		for (BuffInfo info : target.asCreature().getEffectList().getDebuffs())
 		{
-			if (info.getSkill().canBeDispeled())
+			if (info.getSkill().canBeDispelled())
 			{
 				return true;
 			}
@@ -111,6 +151,11 @@ public class CubicSkill extends SkillHolder implements ICubicConditionHolder
 		return false;
 	}
 	
+	/**
+	 * Adds a new condition to the skill.<br>
+	 * This method stores the provided {@code ICubicCondition} in the internal list.
+	 * @param condition The {@code ICubicCondition} to be added.
+	 */
 	@Override
 	public void addCondition(ICubicCondition condition)
 	{

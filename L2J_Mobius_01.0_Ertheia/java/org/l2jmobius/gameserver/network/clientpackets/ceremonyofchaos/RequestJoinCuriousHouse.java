@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to join a Curious House.<br>
+ * This packet is used during the Ceremony of Chaos event.<br>
+ * It triggers the logic required for a player to enter the specific house area.
  * @author Mobius
  */
 public class RequestJoinCuriousHouse extends ClientPacket

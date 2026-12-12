@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code EliteWizard} boss.<br>
+ * It handles specific combat logic and skill usage patterns for this entity.
  * @author NviX
  */
 public class EliteWizard extends Script
@@ -42,14 +44,27 @@ public class EliteWizard extends Script
 	private static final SkillHolder WATER_ARROW = new SkillHolder(32740, 1);
 	private static final SkillHolder ARROW_FLUSH = new SkillHolder(32741, 1);
 	
+	/**
+	 * Private constructor for the {@code EliteWizard} class.<br>
+	 * This constructor initializes the required attack and spell IDs.<br>
+	 * It registers {@code ELITE_WIZARD} to the script's event handlers.
+	 */
 	private EliteWizard()
 	{
 		addAttackId(ELITE_WIZARD);
 		addSpellFinishedId(ELITE_WIZARD);
 	}
 	
+	/**
+	 * Handles specific events for the {@code EliteWizard} script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"}.<br>
+	 * If so, it calls the {@code manageSkills} method on the {@code npc}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -62,10 +77,18 @@ public class EliteWizard extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the AI parameters based on current health and damage.<br>
+	 * It also triggers skill management for the {@code EliteWizard} entity.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -96,11 +119,26 @@ public class EliteWizard extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method adjusts behavior based on the current attacker and damage dealt.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt in the last hit.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat data.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} that dealt damage.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt by the attacker.
+	 * @param aggro The current aggro value of the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -123,12 +161,27 @@ public class EliteWizard extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It handles the logic for what happens after the skill ends.<br>
+	 * It triggers a timer to manage the next set of skills.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill.<br>
+	 * The method updates quest variables based on nearby targets.<br>
+	 * It selects between {@code ARROW_FLUSH} and {@code WATER_ARROW} to use.
+	 * @param npc The {@code Npc} instance that will perform the actions.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -174,6 +227,11 @@ public class EliteWizard extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EliteWizard} class.<br>
+	 * It initializes a new instance of the {@code EliteWizard}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EliteWizard();

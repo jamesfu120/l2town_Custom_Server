@@ -1578,6 +1578,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17690" level="1" /> <!-- Rarra's Gift -->
 		</skills>
@@ -1589,6 +1590,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17689" level="1" /> <!-- Rarra's Luxury Gift -->
 		</skills>
@@ -1600,6 +1602,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38755" name="+7 Shiny Elemental Shirt Coupon" type="EtcItem">
 		<!-- Talk to a GM to receive +7 Shiny Elemental Shirt. -->
@@ -1608,6 +1611,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38756" name="Chaos Essence Pack" type="EtcItem">
 		<!-- Double-click to obtain a Chaos Essence (30-day). Open it to obtain a 30-day item that cannot be exchanged. -->
@@ -1617,6 +1621,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36949" min="1" max="1" chance="100" /> <!-- Chaos Essence - 30-day -->
 		</capsuled_items>
@@ -1686,6 +1691,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35562" min="3" max="3" chance="100" /> <!-- Destructive Energy -->
 		</capsuled_items>
@@ -1699,6 +1705,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35562" min="20" max="20" chance="100" /> <!-- Destructive Energy -->
 		</capsuled_items>
@@ -1712,6 +1719,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35562" min="100" max="100" chance="100" /> <!-- Destructive Energy -->
 		</capsuled_items>
@@ -1723,6 +1731,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13015" min="1" max="1" chance="100" /> <!-- My Teleport Book Lv. 1 -->
 			<item id="13016" min="10" max="10" chance="100" /> <!-- My Teleport Scroll -->
@@ -1738,6 +1747,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38750" min="1" max="1" chance="100" /> <!-- Rarra the Cat's Key Card -->
 			<item id="38752" min="1" max="1" chance="100" /> <!-- Rarra's Gift -->
@@ -1882,6 +1892,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">574</stat>
 			<stat type="mAtk">517</stat>
@@ -1911,6 +1922,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">798</stat>
 			<stat type="mAtk">690</stat>
@@ -1939,6 +1951,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1291</stat>
 			<stat type="mAtk">690</stat>
@@ -1969,6 +1982,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">524</stat>
 			<stat type="mAtk">690</stat>
@@ -1997,6 +2011,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">656</stat>
 			<stat type="mAtk">517</stat>
@@ -2025,6 +2040,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="BRONZE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">656</stat>
 			<stat type="mAtk">517</stat>
@@ -2055,6 +2071,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">798</stat>
 			<stat type="mAtk">517</stat>
@@ -2084,6 +2101,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">656</stat>
 			<stat type="mAtk">517</stat>
@@ -2113,6 +2131,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">798</stat>
 			<stat type="mAtk">517</stat>
@@ -2142,6 +2161,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">798</stat>
 			<stat type="mAtk">517</stat>
@@ -2170,6 +2190,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">574</stat>
 			<stat type="mAtk">517</stat>
@@ -2199,6 +2220,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">656</stat>
 			<stat type="mAtk">517</stat>
@@ -2227,6 +2249,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">798</stat>
 			<stat type="mAtk">690</stat>
@@ -2255,6 +2278,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1291</stat>
 			<stat type="mAtk">690</stat>
@@ -2285,6 +2309,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">524</stat>
 			<stat type="mAtk">690</stat>
@@ -2314,6 +2339,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">524</stat>
 			<stat type="mAtk">690</stat>
@@ -2344,6 +2370,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="WOOD" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">638</stat>
 			<stat type="mAtk">759</stat>
@@ -2374,6 +2401,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">574</stat>
 			<stat type="mAtk">517</stat>
@@ -2403,6 +2431,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1291</stat>
 			<stat type="mAtk">690</stat>
@@ -2432,6 +2461,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">798</stat>
 			<stat type="mAtk">690</stat>
@@ -2461,6 +2491,7 @@
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">524</stat>
 			<stat type="mAtk">690</stat>
@@ -2489,6 +2520,7 @@
 		<set name="bodypart" val="rhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">656</stat>
 			<stat type="mAtk">517</stat>
@@ -2517,6 +2549,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1163</stat>
 			<stat type="mAtk">517</stat>
@@ -2546,6 +2579,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">656</stat>
 			<stat type="mAtk">517</stat>
@@ -2576,6 +2610,7 @@
 		<set name="weight" val="500" />
 		<set name="time" val="60" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">673</stat>
 			<stat type="mAtk">1084</stat>

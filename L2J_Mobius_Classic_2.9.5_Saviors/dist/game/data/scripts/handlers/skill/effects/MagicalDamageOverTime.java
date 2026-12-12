@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * MagicalAttack-damage over time effect implementation.
+ * This class handles the application of magical attack damage over time.<br>
+ * It implements an {@code AbstractEffect} to deal periodic damage based on magical stats.
  * @author Nik
  */
 public class MagicalDamageOverTime extends AbstractEffect
@@ -34,6 +35,12 @@ public class MagicalDamageOverTime extends AbstractEffect
 	private final double _power;
 	private final boolean _canKill;
 	
+	/**
+	 * Creates a new instance of {@code MagicalDamageOverTime}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the damage power, tick count, and kill permission.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public MagicalDamageOverTime(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -46,12 +53,27 @@ public class MagicalDamageOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for magical damage over time.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_DMG_OVER_TIME;
 	}
 	
+	/**
+	 * This method handles the periodic damage logic for a magical damage over time effect.<br>
+	 * It calculates the damage based on the {@code effector} and {@code effected} stats.<br>
+	 * It ensures that the target is not killed if the skill configuration forbids it.
+	 * @param effector The creature casting or applying the effect.
+	 * @param effected The creature receiving the damage from the effect.
+	 * @param skill The {@code Skill} object associated with this effect.
+	 * @param item The {@code Item} used to trigger the skill, if any.
+	 * @return {@code true} if the skill is a toggle and should continue, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -66,24 +88,28 @@ public class MagicalDamageOverTime extends AbstractEffect
 		double damage = Formulas.calcMagicDam(creature, target, skill, creature.getMAtk(), _power, target.getMDef(), false, false, false); // In retail spiritshots change nothing.
 		damage *= getTicksMultiplier();
 		
-		if (damage >= (target.getCurrentHp() - 1))
+		if (target.getCurrentHp() > 0)
 		{
-			if (skill.isToggle())
+			final double currentHp = target.getCurrentHp();
+			if (damage >= (currentHp - 1))
 			{
-				target.sendPacket(SystemMessageId.YOUR_SKILL_HAS_BEEN_CANCELED_DUE_TO_LACK_OF_HP);
-				return false;
-			}
-			
-			// For DOT skills that will not kill effected player.
-			if (!_canKill)
-			{
-				// Fix for players dying by DOTs if HP < 1 since reduceCurrentHP method will kill them.
-				if (target.getCurrentHp() <= 1)
+				if (skill.isToggle())
 				{
-					return skill.isToggle();
+					target.sendPacket(SystemMessageId.YOUR_SKILL_HAS_BEEN_CANCELED_DUE_TO_LACK_OF_HP);
+					return false;
 				}
 				
-				damage = target.getCurrentHp() - 1;
+				// For DOT skills that will not kill effected player.
+				if (!_canKill)
+				{
+					// Fix for players dying by DOTs if HP < 1 since reduceCurrentHP method will kill them.
+					if (currentHp <= 1)
+					{
+						return skill.isToggle();
+					}
+					
+					damage = currentHp - 1;
+				}
 			}
 		}
 		

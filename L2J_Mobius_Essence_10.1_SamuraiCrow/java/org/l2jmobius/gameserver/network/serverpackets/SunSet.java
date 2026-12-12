@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to trigger a sunset event.<br>
+ * It informs the game client that the in-game time has reached nightfall.
+ */
 public class SunSet extends ServerPacket
 {
 	public static final SunSet STATIC_PACKET = new SunSet();
 	
+	/**
+	 * Private constructor for the {@code SunSet} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code SunSet.STATIC_PACKET} to access the shared instance.
+	 */
 	private SunSet()
 	{
 	}

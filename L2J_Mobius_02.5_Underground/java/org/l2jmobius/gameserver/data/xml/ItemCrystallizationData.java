@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 
 /**
+ * This class handles the loading and storage of crystallization data from XML files.<br>
+ * It defines how items are transformed or modified during the crystallization process.
  * @author UnAfraid
  */
 public class ItemCrystallizationData implements IXmlReader
@@ -48,11 +50,21 @@ public class ItemCrystallizationData implements IXmlReader
 	private final Map<CrystalType, Map<CrystallizationType, List<ItemChanceHolder>>> _crystallizationTemplates = new EnumMap<>(CrystalType.class);
 	private final Map<Integer, CrystallizationDataHolder> _items = new HashMap<>();
 	
+	/**
+	 * This is a protected constructor for the {@code ItemCrystallizationData} class.<br>
+	 * It automatically calls the {@code load()} method to initialize data.<br>
+	 * Use this constructor when creating an instance of {@code ItemCrystallizationData}.
+	 */
 	protected ItemCrystallizationData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the crystallization data from the configuration files.<br>
+	 * This method clears existing data and parses the required XML files.<br>
+	 * It then generates all necessary internal data structures.
+	 */
 	@Override
 	public void load()
 	{
@@ -64,13 +76,20 @@ public class ItemCrystallizationData implements IXmlReader
 		
 		_items.clear();
 		parseDatapackFile("data/CrystallizableItems.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _crystallizationTemplates.size() + " crystallization templates.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _items.size() + " pre-defined crystallizable items.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _crystallizationTemplates.size() + " crystallization templates.");
+		LOGGER.info(simpleName + ": Loaded " + _items.size() + " pre-defined crystallizable items.");
 		
 		// Generate remaining data.
 		generateCrystallizationData();
 	}
 	
+	/**
+	 * Parses the XML data from a {@code Document} to populate crystallization templates.<br>
+	 * This method reads both template and item definitions from the provided file structure.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source used for identifying the data being processed.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -86,8 +105,9 @@ public class ItemCrystallizationData implements IXmlReader
 						{
 							if ("crystallizable_template".equalsIgnoreCase(d.getNodeName()))
 							{
-								final CrystalType crystalType = parseEnum(d.getAttributes(), CrystalType.class, "crystalType");
-								final CrystallizationType crystallizationType = parseEnum(d.getAttributes(), CrystallizationType.class, "crystallizationType");
+								final NamedNodeMap dAttrs = d.getAttributes();
+								final CrystalType crystalType = parseEnum(dAttrs, CrystalType.class, "crystalType");
+								final CrystallizationType crystallizationType = parseEnum(dAttrs, CrystallizationType.class, "crystallizationType");
 								final List<ItemChanceHolder> crystallizeRewards = new ArrayList<>();
 								for (Node c = d.getFirstChild(); c != null; c = c.getNextSibling())
 								{
@@ -111,7 +131,8 @@ public class ItemCrystallizationData implements IXmlReader
 						{
 							if ("crystallizable_item".equalsIgnoreCase(d.getNodeName()))
 							{
-								final int id = parseInteger(d.getAttributes(), "id");
+								final NamedNodeMap dAttrs = d.getAttributes();
+								final int id = parseInteger(dAttrs, "id");
 								final List<ItemChanceHolder> crystallizeRewards = new ArrayList<>();
 								for (Node c = d.getFirstChild(); c != null; c = c.getNextSibling())
 								{
@@ -134,11 +155,24 @@ public class ItemCrystallizationData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Returns the total number of crystallization templates loaded.<br>
+	 * This count represents the size of the {@code _crystallizationTemplates} map.
+	 * @return The number of loaded templates as an {@code int}.
+	 */
 	public int getLoadedCrystallizationTemplateCount()
 	{
 		return _crystallizationTemplates.size();
 	}
 	
+	/**
+	 * Calculates the final reward list for an item crystallization.<br>
+	 * This method adjusts the drop chances and counts based on the crystal count of the {@code ItemTemplate}.<br>
+	 * It ensures that if a chance exceeds 100.0, both the chance and the count are scaled proportionally.
+	 * @param item The {@code ItemTemplate} being crystallized.
+	 * @param crystallizeRewards The base list of {@code ItemChanceHolder} rewards to process.
+	 * @return A new {@code List} containing the calculated {@code ItemChanceHolder} rewards, or {@code null} if the input list is null.
+	 */
 	private List<ItemChanceHolder> calculateCrystallizeRewards(ItemTemplate item, List<ItemChanceHolder> crystallizeRewards)
 	{
 		if (crystallizeRewards == null)
@@ -164,18 +198,28 @@ public class ItemCrystallizationData implements IXmlReader
 		return rewards;
 	}
 	
+	/**
+	 * Populates the internal item map with crystallization data.<br>
+	 * This method iterates through all items in {@code ItemData}.<br>
+	 * It identifies weapons and armor that are marked as crystallizable.<br>
+	 * New entries are added to the {@code _items} map based on existing templates.
+	 */
 	private void generateCrystallizationData()
 	{
 		final int previousCount = _items.size();
 		for (ItemTemplate item : ItemData.getInstance().getAllItems())
 		{
 			// Check if the data has not been generated.
-			if (((item instanceof Weapon) || (item instanceof Armor)) && item.isCrystallizable() && !_items.containsKey(item.getId()))
+			if (((item instanceof Weapon) || (item instanceof Armor)) && item.isCrystallizable())
 			{
-				final List<ItemChanceHolder> holder = _crystallizationTemplates.get(item.getCrystalType()).get((item instanceof Weapon) ? CrystallizationType.WEAPON : CrystallizationType.ARMOR);
-				if (holder != null)
+				final Integer itemId = item.getId();
+				if (!_items.containsKey(itemId))
 				{
-					_items.put(item.getId(), new CrystallizationDataHolder(item.getId(), calculateCrystallizeRewards(item, holder)));
+					final List<ItemChanceHolder> holder = _crystallizationTemplates.get(item.getCrystalType()).get((item instanceof Weapon) ? CrystallizationType.WEAPON : CrystallizationType.ARMOR);
+					if (holder != null)
+					{
+						_items.put(itemId, new CrystallizationDataHolder(itemId, calculateCrystallizeRewards(item, holder)));
+					}
 				}
 			}
 		}
@@ -183,15 +227,23 @@ public class ItemCrystallizationData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Generated " + (_items.size() - previousCount) + " crystallizable items from templates.");
 	}
 	
+	/**
+	 * Retrieves the list of possible rewards for a specific crystallization.<br>
+	 * This method looks up the template based on the provided crystal and type.
+	 * @param crystalType The type of crystal used for the process.
+	 * @param crystallizationType The specific category of crystallization.
+	 * @return A {@code List} of {@code ItemChanceHolder} objects representing the rewards.
+	 */
 	public List<ItemChanceHolder> getCrystallizationTemplate(CrystalType crystalType, CrystallizationType crystallizationType)
 	{
 		return _crystallizationTemplates.get(crystalType).get(crystallizationType);
 	}
 	
 	/**
-	 * @param itemId
-	 * @return {@code CrystallizationData} for unenchanted items (enchanted items just have different crystal count, but same rewards),<br>
-	 *         or {@code null} if there is no such data registered.
+	 * Retrieves the crystallization data for a specific item.<br>
+	 * This method looks up the data using the provided unique identifier.
+	 * @param itemId The unique ID of the item to look up.
+	 * @return The {@code CrystallizationDataHolder} associated with the item, or {@code null} if not found.
 	 */
 	public CrystallizationDataHolder getCrystallizationData(int itemId)
 	{
@@ -199,8 +251,11 @@ public class ItemCrystallizationData implements IXmlReader
 	}
 	
 	/**
-	 * @param item to calculate its worth in crystals.
-	 * @return List of {@code ItemChanceHolder} for the rewards with altered crystal count.
+	 * Retrieves the list of rewards for crystallizing a specific item.<br>
+	 * This method checks if the item has defined crystallization data.<br>
+	 * If no data exists, it returns a default crystal reward based on the item template.
+	 * @param item The {@code Item} instance to check for rewards.
+	 * @return A {@code List} of {@code ItemChanceHolder} objects containing the rewards.
 	 */
 	public List<ItemChanceHolder> getCrystallizationRewards(Item item)
 	{
@@ -238,8 +293,9 @@ public class ItemCrystallizationData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of ItemCrystalizationData.
-	 * @return single instance of ItemCrystalizationData
+	 * Retrieves the singleton instance of {@code ItemCrystallizationData}.<br>
+	 * This method provides a global access point to the crystallization data.
+	 * @return The single instance of {@code ItemCrystallizationData}.
 	 */
 	public static ItemCrystallizationData getInstance()
 	{

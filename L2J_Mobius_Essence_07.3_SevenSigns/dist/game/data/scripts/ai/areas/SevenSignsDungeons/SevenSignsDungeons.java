@@ -24,8 +24,8 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SpawnData;
 import org.l2jmobius.gameserver.data.xml.TeleportListData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -39,6 +39,9 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Manages the logic and mechanics for the Seven Signs Dungeons.<br>
+ * This class handles specific dungeon behaviors, spawns, and player interactions.<br>
+ * It serves as a primary script controller for this content area.
  * @author Mobius
  * @URL https://eu.4game.com/patchnotes/lineage2essence/440/
  */
@@ -81,11 +84,17 @@ public class SevenSignsDungeons extends Script
 	
 	private static boolean _active = false;
 	
+	/**
+	 * Private constructor for the {@code SevenSignsDungeons} class.<br>
+	 * This constructor initializes the dungeon NPCs and spawns.<br>
+	 * It registers all required IDs and schedules the next event.
+	 */
 	private SevenSignsDungeons()
 	{
-		addStartNpc(ZIGGURAT_SPAWNS.keySet());
-		addFirstTalkId(ZIGGURAT_SPAWNS.keySet());
-		addTalkId(ZIGGURAT_SPAWNS.keySet());
+		final Set<Integer> keySet = ZIGGURAT_SPAWNS.keySet();
+		addStartNpc(keySet);
+		addFirstTalkId(keySet);
+		addTalkId(keySet);
 		
 		for (Entry<Integer, Location> spawn : ZIGGURAT_SPAWNS.entrySet())
 		{
@@ -95,6 +104,14 @@ public class SevenSignsDungeons extends Script
 		scheduleNext();
 	}
 	
+	/**
+	 * Handles specific events triggered by the script.<br>
+	 * This method processes teleportation logic based on the provided event name.
+	 * @param event The name of the event to trigger, such as "ENTER" or "EXIT".
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance who will be moved by the teleport.
+	 * @return The original event string if it is "unavailable.html", otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -143,6 +160,56 @@ public class SevenSignsDungeons extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the scheduled timers of the dungeons.<br>
+	 * This method announces the dungeons, enables them and disables them when their time ends.
+	 * @param event The name of the timer triggered.
+	 * @param npc Always {@code null}.
+	 * @param player Always {@code null}.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ANNOUNCE":
+			{
+				announce();
+				break;
+			}
+			case "ANNOUNCE_TELEPORT":
+			{
+				World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.USE_TELEPORT_TO_GO_TO_A_SEVEN_SIGNS_DUNGEON, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				break;
+			}
+			case "ENABLE_DUNGEONS":
+			{
+				enableDungeons();
+				break;
+			}
+			case "DISABLE_DUNGEONS":
+			{
+				_active = false;
+				
+				PATRIOT_SPAWNS.getGroups().forEach(SpawnGroup::despawnAll);
+				FORBIDDEN_SPAWNS.getGroups().forEach(SpawnGroup::despawnAll);
+				WITCHES_SPAWNS.getGroups().forEach(SpawnGroup::despawnAll);
+				
+				scheduleNext();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML page to display based on the NPC ID.<br>
+	 * If the dungeon is active, it returns the active page.<br>
+	 * Otherwise, it returns the disabled or exit page.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A string representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -161,6 +228,11 @@ public class SevenSignsDungeons extends Script
 		}
 	}
 	
+	/**
+	 * Schedules the next daily announcement.<br>
+	 * This method calculates the time until 20:55 of the next day.<br>
+	 * It uses a script timer to trigger the {@code announce()} method.
+	 */
 	private void scheduleNext()
 	{
 		// Schedule daily at 20:55.
@@ -176,16 +248,27 @@ public class SevenSignsDungeons extends Script
 		
 		final long calendarTime = calendar.getTimeInMillis();
 		final long startDelay = Math.max(0, calendarTime - currentTime);
-		ThreadPool.schedule(() -> announce(), startDelay);
+		startScriptTimer("ANNOUNCE", startDelay);
 	}
 	
+	/**
+	 * Sends a global announcement to all online players.<br>
+	 * It notifies users about the upcoming monster spawns in the Seven Signs Dungeon.<br>
+	 * This method also schedules future messages and enables the dungeons after a delay.
+	 */
 	private void announce()
 	{
 		World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.IN_5_MINUTES_MONSTERS_WILL_APPEAR_IN_A_SEVEN_SIGNS_DUNGEON_YOU_HAVE_30_MINUTES_TO_KILL_THEM, ExShowScreenMessage.TOP_CENTER, 10000, true));
-		ThreadPool.schedule(() -> World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.USE_TELEPORT_TO_GO_TO_A_SEVEN_SIGNS_DUNGEON, ExShowScreenMessage.TOP_CENTER, 10000, true)), 16000);
-		ThreadPool.schedule(() -> enableDungeons(), 300000); // 5 minutes.
+		startScriptTimer("ANNOUNCE_TELEPORT", 16000);
+		// Five minutes.
+		startScriptTimer("ENABLE_DUNGEONS", 300000);
 	}
 	
+	/**
+	 * Activates the dungeon spawns and sets the active state to {@code true}.<br>
+	 * It triggers all spawn groups for Patriots, Forbidden, and Witches.<br>
+	 * A task is scheduled to disable these spawns after 30 minutes.
+	 */
 	private void enableDungeons()
 	{
 		_active = true;
@@ -194,19 +277,15 @@ public class SevenSignsDungeons extends Script
 		FORBIDDEN_SPAWNS.getGroups().forEach(SpawnGroup::spawnAll);
 		WITCHES_SPAWNS.getGroups().forEach(SpawnGroup::spawnAll);
 		
-		// Disable dungeons.
-		ThreadPool.schedule(() ->
-		{
-			_active = false;
-			
-			PATRIOT_SPAWNS.getGroups().forEach(SpawnGroup::despawnAll);
-			FORBIDDEN_SPAWNS.getGroups().forEach(SpawnGroup::despawnAll);
-			WITCHES_SPAWNS.getGroups().forEach(SpawnGroup::despawnAll);
-			
-			scheduleNext();
-		}, 1800000); // 30 minutes.
+		// Disable dungeons after thirty minutes.
+		startScriptTimer("DISABLE_DUNGEONS", 1800000);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SevenSignsDungeons} class.<br>
+	 * It initializes a new instance of the script to start the dungeon logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SevenSignsDungeons();

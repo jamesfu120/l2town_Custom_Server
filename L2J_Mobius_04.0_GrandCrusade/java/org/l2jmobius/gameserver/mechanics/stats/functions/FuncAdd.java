@@ -22,20 +22,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * Returns the initial value plus the function value, if the condition are met.
+ * This class calculates a stat value by adding a functional modifier to the base value.<br>
+ * It only applies this addition if all associated {@code Condition} objects are met.
  * @author Zoey76
  */
 public class FuncAdd extends AbstractFunction
 {
+	/**
+	 * Adds a specific value to a {@code Stat}.<br>
+	 * This calculation only occurs if the provided {@code Condition} is met.
+	 * @param stat The {@code Stat} type that this function modifies.
+	 * @param order The priority order of this calculation.
+	 * @param owner The object that owns this function.
+	 * @param value The numeric amount to add to the stat.
+	 * @param applyCond The {@code Condition} required for this addition to trigger.
+	 */
 	public FuncAdd(Stat stat, int order, Object owner, double value, Condition applyCond)
 	{
 		super(stat, order, owner, value, applyCond);
 	}
 	
+	/**
+	 * Calculates the final value of a stat based on a condition.<br>
+	 * It adds the function value to {@code initVal} if the condition is met.<br>
+	 * If the condition fails, it returns {@code initVal} unchanged.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param initVal The base value before applying this function.
+	 * @return The final calculated double value.
+	 */
 	@Override
 	public double calc(Creature effector, Creature effected, Skill skill, double initVal)
 	{
-		if ((getApplyCond() == null) || getApplyCond().test(effector, effected, skill))
+		final Condition applyCond = getApplyCond();
+		if ((applyCond == null) || applyCond.test(effector, effected, skill))
 		{
 			return initVal + getValue();
 		}

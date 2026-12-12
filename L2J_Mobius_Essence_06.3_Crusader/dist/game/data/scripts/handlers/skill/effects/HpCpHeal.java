@@ -38,13 +38,20 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * HpCpHeal effect implementation.
+ * This class handles the {@code HpCpHeal} effect.<br>
+ * It restores health and maximum health to a target creature.
  * @author Sdw, Mobius
  */
 public class HpCpHeal extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code HpCpHeal} effect.<br>
+	 * This constructor initializes the healing power from the provided stats.<br>
+	 * It ensures that the {@code power} key is used instead of {@code amount}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public HpCpHeal(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -55,18 +62,37 @@ public class HpCpHeal extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HEAL;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies an instant healing and CP recovery effect to a target.<br>
+	 * This method calculates the heal amount based on skill power, magic attack, and item bonuses.<br>
+	 * It handles critical heals, potion bonuses, and prevents overhealing.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the healing effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} involved in the action, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -100,8 +126,7 @@ public class HpCpHeal extends AbstractEffect
 		}
 		else
 		{
-			// no static bonus
-			// grade dynamic bonus
+			// No static bonus or dynamic bonus.
 			final Item weaponInst = effector.getActiveWeaponInstance();
 			if (weaponInst != null)
 			{
@@ -124,10 +149,12 @@ public class HpCpHeal extends AbstractEffect
 			{
 				amount *= 3;
 				effector.sendPacket(SystemMessageId.M_CRITICAL);
-				effector.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.CRITICAL_HEAL));
+				final int objectId = effector.getObjectId();
+				final int effectedObjectId = effected.getObjectId();
+				effector.sendPacket(new ExMagicAttackInfo(objectId, effectedObjectId, ExMagicAttackInfo.CRITICAL_HEAL));
 				if (effected.isPlayer() && (effected != effector))
 				{
-					effected.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.CRITICAL_HEAL));
+					effected.sendPacket(new ExMagicAttackInfo(objectId, effectedObjectId, ExMagicAttackInfo.CRITICAL_HEAL));
 				}
 			}
 		}
@@ -143,19 +170,20 @@ public class HpCpHeal extends AbstractEffect
 			additionalHp = effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0);
 			additionalCp = effected.getStat().getValue(Stat.ADDITIONAL_POTION_CP, 0);
 			
-			// Classic Potion Mastery
-			// TODO: Create an effect if more mastery skills are added.
+			// Create an effect if more mastery skills are added to Classic Potion Mastery.
 			amount *= 1 + (effected.getAffectedSkillLevel(CommonSkill.POTION_MASTERY.getId()) / 100);
 		}
 		
 		// Prevents overheal and negative amount.
-		final double healAmount = Math.max(Math.min(amount, effected.getMaxRecoverableHp() - effected.getCurrentHp()), 0);
+		final double currentHp = effected.getCurrentHp();
+		final int maxRecoverableHp = effected.getMaxRecoverableHp();
+		final double healAmount = Math.max(Math.min(amount, maxRecoverableHp - currentHp), 0);
 		if (healAmount != 0)
 		{
-			final double newHp = healAmount + effected.getCurrentHp();
-			if ((newHp + additionalHp) > effected.getMaxRecoverableHp())
+			final double newHp = healAmount + currentHp;
+			if ((newHp + additionalHp) > maxRecoverableHp)
 			{
-				additionalHp = Math.max(effected.getMaxRecoverableHp() - newHp, 0);
+				additionalHp = Math.max(maxRecoverableHp - newHp, 0);
 			}
 			
 			effected.setCurrentHp(newHp + additionalHp, false);
@@ -178,13 +206,15 @@ public class HpCpHeal extends AbstractEffect
 		// CP recovery.
 		if (effected.isPlayer())
 		{
-			amount = Math.max(Math.min(amount - healAmount, effected.getMaxRecoverableCp() - effected.getCurrentCp()), 0);
+			final double currentCp = effected.getCurrentCp();
+			final int maxRecoverableCp = effected.getMaxRecoverableCp();
+			amount = Math.max(Math.min(amount - healAmount, maxRecoverableCp - currentCp), 0);
 			if (amount != 0)
 			{
-				final double newCp = amount + effected.getCurrentCp();
-				if ((newCp + additionalCp) > effected.getMaxRecoverableCp())
+				final double newCp = amount + currentCp;
+				if ((newCp + additionalCp) > maxRecoverableCp)
 				{
-					additionalCp = Math.max(effected.getMaxRecoverableCp() - newCp, 0);
+					additionalCp = Math.max(maxRecoverableCp - newCp, 0);
 				}
 				
 				effected.setCurrentCp(newCp + additionalCp, false);

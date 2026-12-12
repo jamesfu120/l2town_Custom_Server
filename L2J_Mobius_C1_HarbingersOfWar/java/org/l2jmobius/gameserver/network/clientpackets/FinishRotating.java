@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.StopRotation;
 
+/**
+ * This packet is sent to the client to signal that a rotation animation has finished.<br>
+ * It informs the client to stop any ongoing rotation logic for the character.
+ */
 public class FinishRotating extends ClientPacket
 {
 	private int _degree;

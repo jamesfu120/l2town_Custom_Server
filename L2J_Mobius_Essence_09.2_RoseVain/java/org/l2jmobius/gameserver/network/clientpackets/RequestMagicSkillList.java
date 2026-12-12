@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
+ * This packet is sent by the client to request a list of available magic skills.<br>
+ * It allows the server to identify which skills should be displayed to the player.
  * @author UnAfraid
  */
 public class RequestMagicSkillList extends ClientPacket

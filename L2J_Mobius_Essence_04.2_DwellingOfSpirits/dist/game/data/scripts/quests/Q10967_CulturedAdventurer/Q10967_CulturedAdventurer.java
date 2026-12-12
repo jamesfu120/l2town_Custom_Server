@@ -96,6 +96,11 @@ public class Q10967_CulturedAdventurer extends Quest
 			}
 			case "30332-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

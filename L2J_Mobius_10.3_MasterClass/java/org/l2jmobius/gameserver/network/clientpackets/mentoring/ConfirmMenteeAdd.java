@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.mentoring.ExMentorList;
 
 /**
+ * Handles the client request to confirm adding a new mentee.<br>
+ * This packet processes the final step of the mentoring recruitment process.
  * @author Gnacik, UnAfraid
  */
 public class ConfirmMenteeAdd extends ClientPacket
@@ -75,11 +77,13 @@ public class ConfirmMenteeAdd extends ClientPacket
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement statement = con.prepareStatement("INSERT INTO character_mentees (charId, mentorId) VALUES (?, ?)"))
 			{
-				statement.setInt(1, mentee.getObjectId());
-				statement.setInt(2, mentor.getObjectId());
+				final int objectId = mentee.getObjectId();
+				final int mentorObjectId = mentor.getObjectId();
+				statement.setInt(1, objectId);
+				statement.setInt(2, mentorObjectId);
 				statement.execute();
 				
-				MentorManager.getInstance().addMentor(mentor.getObjectId(), mentee.getObjectId());
+				MentorManager.getInstance().addMentor(mentorObjectId, objectId);
 				
 				// Notify to scripts
 				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_MENTEE_ADD, mentor))
@@ -100,9 +104,11 @@ public class ConfirmMenteeAdd extends ClientPacket
 	}
 	
 	/**
-	 * @param mentor
-	 * @param mentee
-	 * @return
+	 * Checks if a {@code Player} can be added as a mentee to another {@code Player}.<br>
+	 * This method verifies all requirements including online status, levels, and mentor limits.
+	 * @param mentor The player who wants to add a new mentee.
+	 * @param mentee The player who wants to join the mentoring program.
+	 * @return {@code true} if the addition is valid, otherwise {@code false}.
 	 */
 	public static boolean validate(Player mentor, Player mentee)
 	{

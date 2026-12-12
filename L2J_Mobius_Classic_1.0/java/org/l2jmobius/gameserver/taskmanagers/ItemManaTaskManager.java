@@ -22,22 +22,29 @@ package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * Manages the periodic task of updating mana for items held by players.<br>
+ * It iterates through active items to ensure their mana values are correctly processed.
  * @author Mobius
  */
 public class ItemManaTaskManager implements Runnable
 {
 	private static final Map<Item, Long> ITEMS = new ConcurrentHashMap<>();
 	private static final int MANA_CONSUMPTION_RATE = 60000;
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
+	/**
+	 * Initializes a new instance of the {@code ItemManaTaskManager}.<br>
+	 * This constructor schedules the task to run at a fixed rate.<br>
+	 * It sets up the background thread for managing item mana.
+	 */
 	protected ItemManaTaskManager()
 	{
 		ThreadPool.scheduleAtFixedRate(this, 1000, 1000);
@@ -46,46 +53,61 @@ public class ItemManaTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		if (!ITEMS.isEmpty())
+		try
 		{
-			final long currentTime = System.currentTimeMillis();
-			final Iterator<Entry<Item, Long>> iterator = ITEMS.entrySet().iterator();
-			Entry<Item, Long> entry;
-			
-			while (iterator.hasNext())
+			if (!ITEMS.isEmpty())
 			{
-				entry = iterator.next();
-				if (currentTime > entry.getValue())
+				final long currentTime = System.currentTimeMillis();
+				final Iterator<Item> iterator = ITEMS.keySet().iterator();
+				Item item;
+				Long time;
+				
+				while (iterator.hasNext())
 				{
-					iterator.remove();
-					
-					final Item item = entry.getKey();
-					final Player player = item.asPlayer();
-					if ((player == null) || player.isInOfflineMode())
+					item = iterator.next();
+					time = ITEMS.get(item);
+					if ((time != null) && (currentTime > time.longValue()))
 					{
-						continue;
+						iterator.remove();
+						
+						final Player player = item.asPlayer();
+						if ((player == null) || player.getOfflineMode().isEnabled())
+						{
+							continue;
+						}
+						
+						// The task entry is gone, so clear the consuming flag and let the next equip schedule it again.
+						item.decreaseMana(true);
 					}
-					
-					item.decreaseMana(item.isEquipped());
 				}
 			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
+	/**
+	 * Adds an {@code Item} to the mana consumption tracking system.<br>
+	 * This method registers the item and sets its next consumption time.
+	 * @param item The {@code Item} instance to be added.
+	 */
 	public void add(Item item)
 	{
 		ITEMS.computeIfAbsent(item, k -> System.currentTimeMillis() + MANA_CONSUMPTION_RATE);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code ItemManaTaskManager}.<br>
+	 * Use this method to access the global manager for item mana tasks.
+	 * @return The active {@code ItemManaTaskManager} instance.
+	 */
 	public static ItemManaTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

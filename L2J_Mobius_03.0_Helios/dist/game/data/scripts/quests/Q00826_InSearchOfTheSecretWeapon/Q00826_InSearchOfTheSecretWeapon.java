@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -93,6 +93,11 @@ public class Q00826_InSearchOfTheSecretWeapon extends Quest
 			}
 			case "34095-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -103,7 +108,7 @@ public class Q00826_InSearchOfTheSecretWeapon extends Quest
 				{
 					takeItems(player, -1, ASHEN_CERTIFICATE);
 					rewardItems(player, SHADOW_WEAPON_COUPON, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

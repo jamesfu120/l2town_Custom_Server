@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to request a couple action.<br>
+ * It handles the communication for initiating specific dual-player interactions.
  * @author JIV
  */
 public class ExAskCoupleAction extends ServerPacket
@@ -28,6 +30,12 @@ public class ExAskCoupleAction extends ServerPacket
 	private final int _objectId;
 	private final int _actionId;
 	
+	/**
+	 * Creates a new {@code ExAskCoupleAction} packet.<br>
+	 * This packet is used to request a couple action from a specific character.
+	 * @param charObjId The unique identifier of the character object.
+	 * @param social The ID representing the specific social action.
+	 */
 	public ExAskCoupleAction(int charObjId, int social)
 	{
 		_objectId = charObjId;

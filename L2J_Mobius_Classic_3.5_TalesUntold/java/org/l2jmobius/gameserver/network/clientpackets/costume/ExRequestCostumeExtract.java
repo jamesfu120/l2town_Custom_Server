@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.costume.ExCostumeExtract;
 import org.l2jmobius.gameserver.network.serverpackets.costume.ExSendCostumeList;
 
 /**
+ * Handles the client request to extract a costume from an item.<br>
+ * This packet triggers the logic to remove a {@code Costume} and return it to the player's inventory.
  * @author JoeAlisson
  */
 public class ExRequestCostumeExtract extends ClientPacket
@@ -62,16 +64,17 @@ public class ExRequestCostumeExtract extends ClientPacket
 			return;
 		}
 		
-		var playerCostume = player.getCostume(id);
+		final CostumeTable playerCostume = player.getCostume(id);
 		Costume costume;
 		
-		var costumeEngine = Costumes.getInstance();
+		final Costumes costumeEngine = Costumes.getInstance();
 		if (canExtract(player, playerCostume) && consumeItemsCost(player, costume = costumeEngine.getCostume(id)))
 		{
 			playerCostume.reduceCount(amount);
 			player.sendPacket(new ExSendCostumeList(playerCostume));
-			player.sendPacket(ExCostumeExtract.success(playerCostume, costume.extractItem(), amount));
-			player.addItem(ItemProcessType.REWARD, costume.extractItem(), amount, null, true);
+			final int extractedItem = costume.extractItem();
+			player.sendPacket(ExCostumeExtract.success(playerCostume, extractedItem, amount));
+			player.addItem(ItemProcessType.REWARD, extractedItem, amount, null, true);
 			
 			if (playerCostume.getAmount() <= 0)
 			{
@@ -86,6 +89,13 @@ public class ExRequestCostumeExtract extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Checks if a player is allowed to extract a costume.<br>
+	 * It verifies the amount, inventory space, and action permissions.
+	 * @param player The {@code Player} attempting the extraction.
+	 * @param costume The {@code CostumeTable} being processed.
+	 * @return {@code true} if the extraction is possible, otherwise {@code false}.
+	 */
 	private boolean canExtract(Player player, CostumeTable costume)
 	{
 		if ((costume == null) || (costume.getAmount() < amount))
@@ -102,6 +112,13 @@ public class ExRequestCostumeExtract extends ClientPacket
 		return Costumes.getInstance().checkCostumeAction(player);
 	}
 	
+	/**
+	 * Checks if the {@code Player} has enough items to pay for a costume extraction.<br>
+	 * It blocks the inventory during the check and destroys the required items if successful.
+	 * @param player The {@code Player} attempting the extraction.
+	 * @param costume The {@code Costume} being extracted.
+	 * @return {@code true} if the items were successfully consumed, {@code false} otherwise.
+	 */
 	private boolean consumeItemsCost(Player player, Costume costume)
 	{
 		final Set<ItemHolder> extractCost = costume.extractCost();

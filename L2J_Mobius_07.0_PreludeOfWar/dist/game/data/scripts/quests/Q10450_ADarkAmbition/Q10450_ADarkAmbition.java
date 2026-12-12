@@ -71,6 +71,11 @@ public class Q10450_ADarkAmbition extends Quest
 			}
 			case "31340-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

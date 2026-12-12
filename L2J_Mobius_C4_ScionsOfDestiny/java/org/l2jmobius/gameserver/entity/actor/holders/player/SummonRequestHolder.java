@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This class holds the data required to process a summon request from a {@code Player}.<br>
+ * It stores temporary information needed to validate and execute the summoning action.
  * @author Mobius
  */
 public class SummonRequestHolder
@@ -31,17 +33,33 @@ public class SummonRequestHolder
 	private final Player _summoner;
 	private final Location _location;
 	
+	/**
+	 * Creates a new {@code SummonRequestHolder} for a specific player.<br>
+	 * This constructor also captures the current location of the {@code Player}.<br>
+	 * If the {@code Player} is {@code null}, the location will be set to {@code null}.
+	 * @param summoner The {@code Player} who is requesting the summon.
+	 */
 	public SummonRequestHolder(Player summoner)
 	{
 		_summoner = summoner;
 		_location = summoner == null ? null : new Location(summoner.getX(), summoner.getY(), summoner.getZ(), summoner.getHeading());
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who initiated the summon request.<br>
+	 * This method returns the owner of the current request.
+	 * @return The {@code Player} object representing the summoner.
+	 */
 	public Player getSummoner()
 	{
 		return _summoner;
 	}
 	
+	/**
+	 * Retrieves the location associated with this request.<br>
+	 * This method returns the {@code Location} where the summon was requested.
+	 * @return The {@code Location} of the request.
+	 */
 	public Location getLocation()
 	{
 		return _location;

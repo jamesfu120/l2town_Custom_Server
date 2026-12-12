@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Weaver Olf - Pins And Pouch Unseal AI.
+ * This class handles the artificial intelligence for the Weaver Olf NPC.<br>
+ * It specifically manages the logic for unsealing Pins and Pouches.
  * @author Gigiikun, Bloodshed, Adry_85
  */
 public class WeaverOlf extends Script
@@ -148,12 +149,25 @@ public class WeaverOlf extends Script
 		}
 	};
 	
+	/**
+	 * Private constructor for the {@code WeaverOlf} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private WeaverOlf()
 	{
 		addStartNpc(NPCs);
 		addTalkId(NPCs);
 	}
 	
+	/**
+	 * Handles specific events for unsealing items like pins and pouches.<br>
+	 * It checks if the {@code player} has the required quest items and enough adena.<br>
+	 * If successful, it removes items and gives a random result based on defined chances.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display or the original event name.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -184,7 +198,7 @@ public class WeaverOlf extends Script
 			}
 			else
 			{
-				return super.onEvent(event, npc, player);
+				return null;
 			}
 			
 			if (hasQuestItems(player, itemIds[0]))
@@ -225,18 +239,30 @@ public class WeaverOlf extends Script
 				return npc.getId() + "-no.htm";
 			}
 			
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		return event;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It returns the filename of the HTML dialogue to display.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code WeaverOlf} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new WeaverOlf();

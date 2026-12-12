@@ -31,21 +31,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Flip Block effect implementation.
+ * Handles the logic for the {@code FlipBlock} skill effect.<br>
+ * This class manages how blocks are flipped or manipulated in the game world.
  * @author Mobius
  */
 public class FlipBlock extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code FlipBlock} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public FlipBlock(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method checks if the target is a {@code Block} and updates its color based on the player's team.<br>
+	 * It only applies changes if the player belongs to an arena with specific team requirements.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} or object receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

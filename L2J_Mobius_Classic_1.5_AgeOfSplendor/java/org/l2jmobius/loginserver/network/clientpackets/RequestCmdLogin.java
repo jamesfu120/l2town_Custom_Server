@@ -38,6 +38,10 @@ import org.l2jmobius.loginserver.network.serverpackets.AccountKicked;
 import org.l2jmobius.loginserver.network.serverpackets.LoginOk;
 import org.l2jmobius.loginserver.network.serverpackets.ServerList;
 
+/**
+ * Handles the login request sent from the client to the server.<br>
+ * It processes credentials and initiates the authentication flow via {@code LoginController}.
+ */
 public class RequestCmdLogin extends LoginClientPacket
 {
 	private static final Logger LOGGER = Logger.getLogger(RequestCmdLogin.class.getName());
@@ -98,18 +102,19 @@ public class RequestCmdLogin extends LoginClientPacket
 		if (info == null)
 		{
 			// Account or password was wrong.
-			client.close(LoginFailReason.REASON_ACCESS_FAILED);
+			client.close(LoginFailReason.REASON_USER_OR_PASS_WRONG);
 			return;
 		}
 		
+		final String login = info.getLogin();
 		switch (lc.tryCheckinAccount(client, clientAddr, info))
 		{
 			case AUTH_SUCCESS:
 			{
-				client.setAccount(info.getLogin());
+				client.setAccount(login);
 				client.setConnectionState(ConnectionState.AUTHED_LOGIN);
-				client.setSessionKey(lc.assignSessionKeyToClient(info.getLogin(), client));
-				lc.getCharactersOnAccount(info.getLogin());
+				client.setSessionKey(lc.assignSessionKeyToClient(login, client));
+				lc.getCharactersOnAccount(login);
 				if (LoginConfig.SHOW_LICENCE)
 				{
 					client.sendPacket(new LoginOk(client.getSessionKey()));
@@ -132,12 +137,12 @@ public class RequestCmdLogin extends LoginClientPacket
 			}
 			case ALREADY_ON_LS:
 			{
-				final LoginClient oldClient = lc.getAuthedClient(info.getLogin());
+				final LoginClient oldClient = lc.getAuthedClient(login);
 				if (oldClient != null)
 				{
 					// Kick the other client.
 					oldClient.close(LoginFailReason.REASON_ACCOUNT_IN_USE);
-					lc.removeAuthedLoginClient(info.getLogin());
+					lc.removeAuthedLoginClient(login);
 				}
 				
 				// Also kick current client.
@@ -146,13 +151,13 @@ public class RequestCmdLogin extends LoginClientPacket
 			}
 			case ALREADY_ON_GS:
 			{
-				final GameServerInfo gsi = lc.getAccountOnGameServer(info.getLogin());
+				final GameServerInfo gsi = lc.getAccountOnGameServer(login);
 				if (gsi != null)
 				{
 					client.close(LoginFailReason.REASON_ACCOUNT_IN_USE);
 					if (gsi.isAuthed())
 					{
-						gsi.getGameServerThread().kickPlayer(info.getLogin());
+						gsi.getGameServerThread().kickPlayer(login);
 					}
 				}
 				break;

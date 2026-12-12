@@ -25,6 +25,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowBaseAttributeCancelWindow;
 
+/**
+ * Handles the logic for releasing an attribute from a {@code Creature}.<br>
+ * This handler is triggered when a player interacts with a specific NPC bypass.<br>
+ * It manages the removal of attributes and closes the associated window.
+ */
 public class ReleaseAttribute implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -32,6 +37,15 @@ public class ReleaseAttribute implements IBypassHandler
 		"ReleaseAttribute"
 	};
 	
+	/**
+	 * Handles the {@code ReleaseAttribute} command.<br>
+	 * Checks if the target is an NPC.<br>
+	 * Sends a cancellation window to the player if successful.
+	 * @param command The name of the command being executed.
+	 * @param player The player who sent the command.
+	 * @param target The creature targeted by the player.
+	 * @return {@code true} if the command was processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -44,6 +58,11 @@ public class ReleaseAttribute implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -19,9 +19,11 @@ package org.l2jmobius.gameserver.mechanics.events.holders.actor.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 
 /**
+ * This class represents an event triggered when a {@code Player} completes a quest.<br>
+ * It holds the necessary data to handle logic associated with quest completion.
  * @author UnAfraid
  */
 public class OnPlayerQuestComplete implements IBaseEvent
@@ -29,9 +31,17 @@ public class OnPlayerQuestComplete implements IBaseEvent
 	private final Player _player;
 	private final int _questId;
 	private final String _questName;
-	private final QuestType _questType;
+	private final QuestFinishType _questType;
 	
-	public OnPlayerQuestComplete(Player player, int questId, String questName, QuestType questType)
+	/**
+	 * Creates a new {@code OnPlayerQuestComplete} event.<br>
+	 * This method initializes the event with specific player and quest data.
+	 * @param player The {@code Player} who finished the quest.
+	 * @param questId The unique identifier for the completed quest.
+	 * @param questName The display name of the quest.
+	 * @param questType The category of the quest being completed.
+	 */
+	public OnPlayerQuestComplete(Player player, int questId, String questName, QuestFinishType questType)
 	{
 		_player = player;
 		_questId = questId;
@@ -39,26 +49,51 @@ public class OnPlayerQuestComplete implements IBaseEvent
 		_questType = questType;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who completed the quest.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the quest.<br>
+	 * This value corresponds to the {@code questId} provided during construction.
+	 * @return The integer ID of the completed quest.
+	 */
 	public int getQuestId()
 	{
 		return _questId;
 	}
 	
+	/**
+	 * Retrieves the name of the quest that was completed.<br>
+	 * This value is stored as a {@code String}.
+	 * @return The name of the quest.
+	 */
 	public String getQuestName()
 	{
 		return _questName;
 	}
 	
-	public QuestType getQuestType()
+	/**
+	 * Retrieves the type of quest associated with this event.<br>
+	 * This method returns the {@code QuestFinishType} assigned to the player.
+	 * @return the {@code QuestFinishType} of the completed quest.
+	 */
+	public QuestFinishType getQuestType()
 	{
 		return _questType;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with a quest completion.
+	 * @return The {@code EventType} for player quest completion.
+	 */
 	@Override
 	public EventType getType()
 	{

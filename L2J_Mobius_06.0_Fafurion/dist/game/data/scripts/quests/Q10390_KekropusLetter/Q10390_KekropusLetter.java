@@ -102,6 +102,11 @@ public class Q10390_KekropusLetter extends Quest
 			case "30158-04.htm":
 			case "30155-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new PlaySound(3, "Npcdialog1.kekrops_quest_1", 0, 0, 0, 0, 0));
 				htmltext = event;

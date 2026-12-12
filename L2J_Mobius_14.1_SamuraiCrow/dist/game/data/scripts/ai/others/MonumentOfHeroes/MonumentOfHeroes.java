@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Monument of Heroes AI.
+ * Handles the artificial intelligence for the {@code MonumentOfHeroes} NPC.<br>
+ * This class manages the behavior and logic associated with this specific monument script.
  * @author St3eT, Mobius
  */
 public class MonumentOfHeroes extends Script
@@ -91,6 +92,10 @@ public class MonumentOfHeroes extends Script
 		48567, // Legend's Infinity Dual Blunt Weapon (Dual Blunt Weapon)
 	};
 	
+	/**
+	 * Private constructor for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes the NPC IDs if olympiads are enabled in the configuration.
+	 */
 	private MonumentOfHeroes()
 	{
 		if (OlympiadConfig.OLYMPIAD_ENABLED)
@@ -101,6 +106,14 @@ public class MonumentOfHeroes extends Script
 		}
 	}
 	
+	/**
+	 * Handles various events for the Monument of Heroes script.<br>
+	 * It processes rewards, hero lists, and item distribution based on player status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the monument.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -327,7 +340,10 @@ public class MonumentOfHeroes extends Script
 			case "give_30405": // Infinity Dual Blunt Weapon (Dual Blunt Weapon)
 			{
 				final int weaponId = Integer.parseInt(event.replace("give_", ""));
-				giveItems(player, weaponId, 1);
+				if (Hero.getInstance().isHero(player.getObjectId()) && !hasAtLeastOneQuestItem(player, WEAPONS) && !hasAtLeastOneQuestItem(player, WEAPONS_LEGEND))
+				{
+					giveItems(player, weaponId, 1);
+				}
 				break;
 			}
 			case "give_48554": // Infinity Shaper (dagger)
@@ -346,7 +362,10 @@ public class MonumentOfHeroes extends Script
 			case "give_48567": // Infinity Dual Blunt Weapon (Dual Blunt Weapon)
 			{
 				final int weaponId = Integer.parseInt(event.replace("give_", ""));
-				giveItems(player, weaponId, 1);
+				if (player.isLegend() && !hasAtLeastOneQuestItem(player, WEAPONS) && !hasAtLeastOneQuestItem(player, WEAPONS_LEGEND))
+				{
+					giveItems(player, weaponId, 1);
+				}
 				break;
 			}
 		}
@@ -354,12 +373,26 @@ public class MonumentOfHeroes extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML page to show when a player talks to an NPC for the first time.<br>
+	 * It checks if the {@code Player} has the noble status.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string containing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return player.getNobleLevel() > 0 ? "MonumentOfHeroes-noblesse.html" : "MonumentOfHeroes-noNoblesse.html";
 	}
 	
+	/**
+	 * Retrieves the current rank of a player in their class leader board.<br>
+	 * This method checks the top 3 positions for the player's specific class.<br>
+	 * It returns -1 if the player is not ranked or if an error occurs.
+	 * @param player The {@code Player} object to check.
+	 * @return The rank as an integer from 1 to 3, or -1 if no rank is found.
+	 */
 	private int getOlympiadRank(Player player)
 	{
 		final List<String> names = Olympiad.getInstance().getClassLeaderBoard(player.getPlayerClass().getId());
@@ -381,6 +414,11 @@ public class MonumentOfHeroes extends Script
 		return -1;
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonumentOfHeroes} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MonumentOfHeroes();

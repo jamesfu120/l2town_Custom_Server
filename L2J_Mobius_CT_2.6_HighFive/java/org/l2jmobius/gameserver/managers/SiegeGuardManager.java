@@ -33,6 +33,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
+/**
+ * Manages the spawning and behavior of siege guards within castles.<br>
+ * This class handles the lifecycle of {@code Defender} entities during siege events.
+ */
 public class SiegeGuardManager
 {
 	private static final Logger LOGGER = Logger.getLogger(SiegeGuardManager.class.getName());
@@ -40,15 +44,22 @@ public class SiegeGuardManager
 	private final Castle _castle;
 	private final List<Spawn> _siegeGuardSpawn = new ArrayList<>();
 	
+	/**
+	 * Creates a new instance of {@code SiegeGuardManager}.<br>
+	 * This constructor initializes the manager with a specific {@code Castle}.
+	 * @param castle The {@code Castle} associated with this manager.
+	 */
 	public SiegeGuardManager(Castle castle)
 	{
 		_castle = castle;
 	}
 	
 	/**
-	 * Add guard.
-	 * @param player
-	 * @param npcId
+	 * Adds a new siege guard to the castle.<br>
+	 * This method uses the current position and heading of the {@code Player}.<br>
+	 * It will not perform any action if the {@code player} is {@code null}.
+	 * @param player The {@code Player} whose location will be used for the spawn.
+	 * @param npcId The unique identifier for the NPC to be spawned.
 	 */
 	public void addSiegeGuard(Player player, int npcId)
 	{
@@ -61,12 +72,13 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Add guard.
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param heading
-	 * @param npcId
+	 * Adds a new siege guard to the castle.<br>
+	 * This method saves the guard's position and orientation to the database.
+	 * @param x The X coordinate of the spawn location.
+	 * @param y The Y coordinate of the spawn location.
+	 * @param z The Z coordinate of the spawn location.
+	 * @param heading The direction the guard faces.
+	 * @param npcId The unique identifier for the NPC type.
 	 */
 	public void addSiegeGuard(int x, int y, int z, int heading, int npcId)
 	{
@@ -74,9 +86,11 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Hire merc.
-	 * @param player
-	 * @param npcId
+	 * This method hires a mercenary for a specific {@code Player}.<br>
+	 * It uses the current position and heading of the {@code Player} to spawn the NPC.<br>
+	 * If the {@code Player} is {@code null}, the method does nothing.
+	 * @param player The {@code Player} who is hiring the mercenary.
+	 * @param npcId The unique identifier for the NPC type to be hired.
 	 */
 	public void hireMerc(Player player, int npcId)
 	{
@@ -89,12 +103,13 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Hire merc.
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param heading
-	 * @param npcId
+	 * This method hires a mercenary at a specific location.<br>
+	 * It saves the new mercenary to the database with an active status.
+	 * @param x The X coordinate of the spawn point.
+	 * @param y The Y coordinate of the spawn point.
+	 * @param z The Z coordinate of the spawn point.
+	 * @param heading The direction the mercenary faces.
+	 * @param npcId The unique identifier for the NPC type.
 	 */
 	public void hireMerc(int x, int y, int z, int heading, int npcId)
 	{
@@ -102,11 +117,12 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Remove a single mercenary, identified by the npcId and location. Presumably, this is used when a castle lord picks up a previously dropped ticket
-	 * @param npcId
-	 * @param x
-	 * @param y
-	 * @param z
+	 * Removes a specific hired mercenary from the database.<br>
+	 * This method deletes the record based on its unique location and ID.
+	 * @param npcId The unique identifier of the NPC to remove.
+	 * @param x The X coordinate of the NPC.
+	 * @param y The Y coordinate of the NPC.
+	 * @param z The Z coordinate of the NPC.
 	 */
 	public void removeMerc(int npcId, int x, int y, int z)
 	{
@@ -126,7 +142,9 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Remove mercs.
+	 * Removes all hired siege guards from the database.<br>
+	 * This method targets records where {@code isHired} is equal to {@code 1}.<br>
+	 * It uses the {@code residenceId} of the current {@code Castle} to filter the deletion.
 	 */
 	public void removeMercs()
 	{
@@ -143,7 +161,9 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Spawn guards.
+	 * Spawns the siege guards for the current {@code Castle}.<br>
+	 * This method loads all saved spawns and initializes them.<br>
+	 * It checks if the castle is owned to determine hiring limits.
 	 */
 	public void spawnSiegeGuard()
 	{
@@ -180,7 +200,9 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Unspawn guards.
+	 * Removes all active siege guards from the game world.<br>
+	 * This method stops respawning for each spawn point in {@code _siegeGuardSpawn}.<br>
+	 * It deletes the last spawned entity and clears the internal list.
 	 */
 	public void unspawnSiegeGuard()
 	{
@@ -197,7 +219,9 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Load guards.
+	 * Loads the siege guards from the database.<br>
+	 * It fetches all records associated with the current {@code Castle}.<br>
+	 * The results are added to the internal {@code _siegeGuardSpawn} list.
 	 */
 	private void loadSiegeGuard()
 	{
@@ -228,13 +252,14 @@ public class SiegeGuardManager
 	}
 	
 	/**
-	 * Save guards.
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param heading
-	 * @param npcId
-	 * @param isHire
+	 * Saves a new siege guard to the database.<br>
+	 * This method inserts the guard's coordinates and properties into the {@code castle_siege_guards} table.
+	 * @param x The X coordinate of the guard.
+	 * @param y The Y coordinate of the guard.
+	 * @param z The Z coordinate of the guard.
+	 * @param heading The facing direction of the guard.
+	 * @param npcId The unique identifier for the NPC type.
+	 * @param isHire A flag indicating if the guard is hired.
 	 */
 	private void saveSiegeGuard(int x, int y, int z, int heading, int npcId, int isHire)
 	{
@@ -257,11 +282,21 @@ public class SiegeGuardManager
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Castle} associated with this manager.<br>
+	 * This method returns the current siege castle object.
+	 * @return The {@code Castle} instance.
+	 */
 	public Castle getCastle()
 	{
 		return _castle;
 	}
 	
+	/**
+	 * Retrieves the list of current siege guard spawn locations.<br>
+	 * This method returns all {@code Spawn} objects associated with the castle.
+	 * @return a {@code List} of {@code Spawn} objects.
+	 */
 	public List<Spawn> getSiegeGuardSpawn()
 	{
 		return _siegeGuardSpawn;

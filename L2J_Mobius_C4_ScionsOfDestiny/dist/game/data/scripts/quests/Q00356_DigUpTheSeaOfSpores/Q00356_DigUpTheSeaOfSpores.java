@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Dig Up the Sea of Spores! (356)
+ */
 public class Q00356_DigUpTheSeaOfSpores extends Quest
 {
 	// Items
@@ -60,11 +63,21 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 		{
 			case "30717-06.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 43))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30717-16.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, HERB_SPORE, -1);
 				takeItems(player, CARN_SPORE, -1);
 				giveAdena(player, 44000, true);
@@ -73,6 +86,11 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 			}
 			case "30717-14.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, HERB_SPORE, -1);
 				takeItems(player, CARN_SPORE, -1);
 				addExpAndSp(player, 35000, 2600);
@@ -81,12 +99,22 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 			}
 			case "30717-12.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, HERB_SPORE))
+				{
+					break;
+				}
+				
 				takeItems(player, HERB_SPORE, -1);
 				addExpAndSp(player, 24500, 0);
 				break;
 			}
 			case "30717-13.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, CARN_SPORE))
+				{
+					break;
+				}
+				
 				takeItems(player, CARN_SPORE, -1);
 				addExpAndSp(player, 0, 1820);
 				break;
@@ -137,7 +165,6 @@ public class Q00356_DigUpTheSeaOfSpores extends Quest
 				}
 				break;
 			}
-			
 		}
 		
 		return htmltext;

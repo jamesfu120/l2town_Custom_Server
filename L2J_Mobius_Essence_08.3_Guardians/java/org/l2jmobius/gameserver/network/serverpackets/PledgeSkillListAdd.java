@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to add a new skill to the pledge list.<br>
+ * It updates the user's available skills for their pledges.
  * @author -Wooden-
  */
 public class PledgeSkillListAdd extends ServerPacket
@@ -28,6 +30,12 @@ public class PledgeSkillListAdd extends ServerPacket
 	private final int _id;
 	private final int _level;
 	
+	/**
+	 * This constructor creates a new {@code PledgeSkillListAdd} packet.<br>
+	 * It initializes the skill ID and its corresponding level.
+	 * @param id The unique identifier for the pledge skill.
+	 * @param level The current level of the pledge skill.
+	 */
 	public PledgeSkillListAdd(int id, int level)
 	{
 		_id = id;

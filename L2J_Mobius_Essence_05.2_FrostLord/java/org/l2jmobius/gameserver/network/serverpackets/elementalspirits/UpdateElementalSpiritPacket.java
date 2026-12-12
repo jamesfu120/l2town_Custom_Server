@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.ElementalSpiritType;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ElementalSpirit;
 
 /**
+ * This packet is used to update the state of an {@code ElementalSpirit} for a player.<br>
+ * It handles synchronization between the server and the client regarding spirit data.
  * @author JoeAlisson
  */
 public abstract class UpdateElementalSpiritPacket extends AbstractElementalSpiritPacket
@@ -34,6 +36,13 @@ public abstract class UpdateElementalSpiritPacket extends AbstractElementalSpiri
 	private final byte _type;
 	private final boolean _update;
 	
+	/**
+	 * Updates the elemental spirit information for a specific player.<br>
+	 * This packet handles changes to the spirit state or visibility.
+	 * @param player The {@code Player} receiving the update.
+	 * @param type The {@code byte} identifier for the spirit type.
+	 * @param update A {@code boolean} indicating whether the update should be applied.
+	 */
 	UpdateElementalSpiritPacket(Player player, byte type, boolean update)
 	{
 		_player = player;
@@ -41,6 +50,12 @@ public abstract class UpdateElementalSpiritPacket extends AbstractElementalSpiri
 		_update = update;
 	}
 	
+	/**
+	 * Writes the update data to the provided {@code WriteBuffer}.<br>
+	 * This method handles the serialization of the update status and type.<br>
+	 * It also writes specific spirit information if an update is required.
+	 * @param buffer The {@code WriteBuffer} used to store the packet data.
+	 */
 	protected void writeUpdate(WriteBuffer buffer)
 	{
 		buffer.writeByte(_update);

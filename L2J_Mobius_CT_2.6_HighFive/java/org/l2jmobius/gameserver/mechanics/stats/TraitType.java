@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.stats;
 
 /**
+ * Defines the different types of traits available in the game.<br>
+ * This enum is used to categorize various character attributes and modifiers.
  * @author UnAfraid, NosBit
  */
 public enum TraitType
@@ -66,11 +68,21 @@ public enum TraitType
 	
 	private final int _type; // 1 = weapon, 2 = weakness, 3 = resistance
 	
+	/**
+	 * Creates a new {@code TraitType} instance with a specific category.<br>
+	 * The category determines if the trait is a weapon, weakness, or resistance.
+	 * @param type The integer value representing the trait category.
+	 */
 	TraitType(int type)
 	{
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the category value of this {@code TraitType}.<br>
+	 * The value represents whether it is a weapon, weakness, or resistance.
+	 * @return the integer type associated with this trait.
+	 */
 	public int getType()
 	{
 		return _type;

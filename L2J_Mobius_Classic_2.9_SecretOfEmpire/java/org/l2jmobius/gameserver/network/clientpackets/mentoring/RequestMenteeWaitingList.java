@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.mentoring.ListMenteeWaiting;
 
 /**
+ * This packet is sent by a client to request the list of players currently waiting for a mentor.<br>
+ * It allows a player to see who is seeking assistance in the mentoring system.
  * @author UnAfraid
  */
 public class RequestMenteeWaitingList extends ClientPacket

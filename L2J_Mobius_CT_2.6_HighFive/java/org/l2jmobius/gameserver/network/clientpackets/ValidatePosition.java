@@ -29,6 +29,11 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 
+/**
+ * This packet is sent by the client to request a validation of its current position.<br>
+ * The server uses this to verify that the {@code Player} is located in a valid area.<br>
+ * It helps prevent cheating by ensuring coordinates are consistent with the world map.
+ */
 public class ValidatePosition extends ClientPacket
 {
 	private int _x;
@@ -50,7 +55,7 @@ public class ValidatePosition extends ClientPacket
 	protected void runImpl()
 	{
 		final Player player = getPlayer();
-		if ((player == null) || player.isTeleporting() || player.inObserverMode() || player.isCastingNow())
+		if ((player == null) || player.isTeleporting() || player.getObserverMode().isActive() || player.isCastingNow())
 		{
 			return;
 		}
@@ -64,11 +69,6 @@ public class ValidatePosition extends ClientPacket
 		if (player.isInVehicle())
 		{
 			return;
-		}
-		
-		if (player.isFalling(_z))
-		{
-			return; // Disable validations during fall to avoid "jumping".
 		}
 		
 		// Abnormal z read from client.
@@ -94,7 +94,7 @@ public class ValidatePosition extends ClientPacket
 		final int dy = _y - realY;
 		final int dz = _z - realZ;
 		final double diffSq = ((dx * dx) + (dy * dy));
-		if (player.isFlying() || player.isInsideZone(ZoneId.WATER))
+		if (!player.isFreeLook() && (player.isFlying() || player.isInsideZone(ZoneId.WATER)))
 		{
 			player.setXYZ(realX, realY, _z);
 			if (diffSq > 90000)
@@ -137,12 +137,12 @@ public class ValidatePosition extends ClientPacket
 		player.setClientHeading(_heading); // No real need to validate heading.
 		
 		// Mobius: Check for possible door logout and move over exploit. Also checked at MoveToLocation.
-		if (!DoorData.getInstance().checkIfDoorsBetween(realX, realY, realZ, _x, _y, _z, player.getInstanceId(), false))
+		if (!DoorData.getInstance().checkIfDoorsBetween(realX, realY, realZ, _x, _y, _z, player.getInstanceWorld(), false))
 		{
 			player.setLastServerPosition(realX, realY, realZ);
 		}
 		
-		if (player.isCursorKeyMovement())
+		if (player.isCursorKeyMovement() && !player.isFreeLook())
 		{
 			// Use setSyncedXYZ so the active MoveData's xAccurate/yAccurate are updated alongside _location.
 			// Plain setXYZ would let the next MovementTaskManager tick snap the player back to the stale xAccurate / yAccurate that MovementTaskManager tracks independently of getX() / getY().

@@ -42,10 +42,21 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculu
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * Handles the logic for creating a new homunculus when a player uses a specific item.<br>
+ * This class processes the creation data and manages the resulting {@code Homunculus} entity.
  * @author Liamxroy, Mobius
  */
 public class CreateHomunculus implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a homunculus creation item.<br>
+	 * Checks if the user is a {@code Player} and has available slots.<br>
+	 * Determines the resulting homunculus based on the item type used.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} being consumed.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the homunculus was successfully created, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -64,7 +75,8 @@ public class CreateHomunculus implements IItemHandler
 		}
 		
 		double chance = 0.00;
-		switch (item.getId())
+		final int itemId = item.getId();
+		switch (itemId)
 		{
 			case 81808: // Common Homunculus' Hourglass
 			{
@@ -91,7 +103,7 @@ public class CreateHomunculus implements IItemHandler
 				ids.add(itemChances[0].intValue());
 			}
 			
-			if ((item.getId() == 81810 /* Top-grade Homunculus' Hourglass */) && (itemChances[1] != 7.00))
+			if ((itemId == 81810 /* Top-grade Homunculus' Hourglass */) && (itemChances[1] != 7.00))
 			{
 				ids.add(itemChances[0].intValue());
 			}

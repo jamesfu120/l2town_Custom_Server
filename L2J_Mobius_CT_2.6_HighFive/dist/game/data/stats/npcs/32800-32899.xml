@@ -62,10 +62,11 @@
 	</npc>
 	<npc id="32803" level="80" type="Folk" name="Relic Guardian">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -82,10 +83,11 @@
 	</npc>
 	<npc id="32804" level="80" type="Folk" name="Relic Watcher">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -102,10 +104,11 @@
 	</npc>
 	<npc id="32805" level="80" type="Folk" name="Relic Watcher">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -122,10 +125,11 @@
 	</npc>
 	<npc id="32806" level="80" type="Folk" name="Relic Watcher">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -142,10 +146,11 @@
 	</npc>
 	<npc id="32807" level="80" type="Folk" name="Relic Watcher">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -182,10 +187,11 @@
 	</npc>
 	<npc id="32809" level="80" type="Folk" name="Pile of Books">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -202,10 +208,11 @@
 	</npc>
 	<npc id="32810" level="80" type="Folk" name="Pile of Books">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -222,10 +229,11 @@
 	</npc>
 	<npc id="32811" level="80" type="Folk" name="Pile of Books">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -242,10 +250,11 @@
 	</npc>
 	<npc id="32812" level="80" type="Folk" name="Pile of Books">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -262,10 +271,11 @@
 	</npc>
 	<npc id="32813" level="80" type="Folk" name="Pile of Books">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -282,10 +292,11 @@
 	</npc>
 	<npc id="32814" level="80" type="Folk" name="Pile of Books">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -302,10 +313,11 @@
 	</npc>
 	<npc id="32815" level="80" type="Folk" name="Odd Globe">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -322,10 +334,11 @@
 	</npc>
 	<npc id="32816" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -342,10 +355,11 @@
 	</npc>
 	<npc id="32817" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -362,10 +376,11 @@
 	</npc>
 	<npc id="32818" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -382,10 +397,11 @@
 	</npc>
 	<npc id="32819" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -402,10 +418,11 @@
 	</npc>
 	<npc id="32820" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -422,10 +439,11 @@
 	</npc>
 	<npc id="32821" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -442,10 +460,11 @@
 	</npc>
 	<npc id="32822" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -462,10 +481,11 @@
 	</npc>
 	<npc id="32823" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -482,10 +502,11 @@
 	</npc>
 	<npc id="32824" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -502,10 +523,11 @@
 	</npc>
 	<npc id="32825" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -522,10 +544,11 @@
 	</npc>
 	<npc id="32826" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -542,10 +565,11 @@
 	</npc>
 	<npc id="32827" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -562,10 +586,11 @@
 	</npc>
 	<npc id="32828" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -582,10 +607,11 @@
 	</npc>
 	<npc id="32829" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -602,10 +628,11 @@
 	</npc>
 	<npc id="32830" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -622,10 +649,11 @@
 	</npc>
 	<npc id="32831" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -642,10 +670,11 @@
 	</npc>
 	<npc id="32832" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -662,10 +691,11 @@
 	</npc>
 	<npc id="32833" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -682,10 +712,11 @@
 	</npc>
 	<npc id="32834" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -702,10 +733,11 @@
 	</npc>
 	<npc id="32835" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -722,10 +754,11 @@
 	</npc>
 	<npc id="32836" level="80" type="Folk" name="Reading Desk">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -742,10 +775,11 @@
 	</npc>
 	<npc id="32837" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -762,10 +796,11 @@
 	</npc>
 	<npc id="32838" level="80" type="Folk" name="Powerful Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -782,10 +817,11 @@
 	</npc>
 	<npc id="32839" level="80" type="Folk" name="Powerful Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -802,10 +838,11 @@
 	</npc>
 	<npc id="32840" level="80" type="Folk" name="Powerful Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -822,10 +859,11 @@
 	</npc>
 	<npc id="32841" level="80" type="Folk" name="Powerful Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -842,10 +880,11 @@
 	</npc>
 	<npc id="32842" level="80" type="Folk" name="Teleport Control Device">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -862,10 +901,11 @@
 	</npc>
 	<npc id="32843" level="80" type="Folk" name="Tomb of the Saintess">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1142,10 +1182,11 @@
 	</npc>
 	<npc id="32857" level="80" type="Folk" name="Altar of Hallows">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1162,10 +1203,11 @@
 	</npc>
 	<npc id="32858" level="80" type="Folk" name="Altar of Hallows">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1182,10 +1224,11 @@
 	</npc>
 	<npc id="32859" level="80" type="Folk" name="Altar of Hallows">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1202,10 +1245,11 @@
 	</npc>
 	<npc id="32860" level="80" type="Folk" name="Altar of Hallows">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1222,10 +1266,11 @@
 	</npc>
 	<npc id="32861" level="80" type="Folk" name="Sophia" title="Library Director of Saints">
 		<!-- TODO: Must be confirmed -->
+		<race>ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1242,10 +1287,11 @@
 	</npc>
 	<npc id="32862" level="80" type="Folk" name="Gruff-looking Man">
 		<!-- TODO: Must be confirmed -->
+		<race>DARK_ELF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1262,10 +1308,11 @@
 	</npc>
 	<npc id="32863" level="80" type="Folk" name="Sophia" title="Library Director of Saints">
 		<!-- TODO: Must be confirmed -->
+		<race>ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1280,12 +1327,13 @@
 			<height normal="21.2" />
 		</collision>
 	</npc>
-	<npc id="32864" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32864" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1303,12 +1351,13 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32865" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32865" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1326,12 +1375,13 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32866" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32866" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1349,12 +1399,13 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32867" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32867" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1372,12 +1423,13 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32868" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32868" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1395,12 +1447,13 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32869" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32869" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1418,12 +1471,13 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="32870" level="80" type="Teleporter" name="Separated Soul">
+	<npc id="32870" level="80" type="Folk" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1443,10 +1497,11 @@
 	</npc>
 	<npc id="32871" level="80" type="Folk" name="Dragon Vortex">
 		<!-- TODO: Must be confirmed -->
+		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1504,10 +1559,11 @@
 	</npc>
 	<npc id="32874" level="80" type="Merchant" name="Lyann" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1527,10 +1583,11 @@
 	</npc>
 	<npc id="32875" level="80" type="Merchant" name="Tahoo" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1550,10 +1607,11 @@
 	</npc>
 	<npc id="32876" level="80" type="Merchant" name="Desian" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1573,10 +1631,11 @@
 	</npc>
 	<npc id="32877" level="80" type="Merchant" name="Plani" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1596,10 +1655,11 @@
 	</npc>
 	<npc id="32878" level="80" type="Merchant" name="Sparky" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1619,10 +1679,11 @@
 	</npc>
 	<npc id="32879" level="80" type="Merchant" name="Drawin" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1642,10 +1703,11 @@
 	</npc>
 	<npc id="32880" level="80" type="Merchant" name="Dolphren" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1665,10 +1727,11 @@
 	</npc>
 	<npc id="32881" level="80" type="Merchant" name="Denver" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1688,10 +1751,11 @@
 	</npc>
 	<npc id="32882" level="80" type="Merchant" name="Prouse" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1711,10 +1775,11 @@
 	</npc>
 	<npc id="32883" level="80" type="Merchant" name="Hedinger" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1734,10 +1799,11 @@
 	</npc>
 	<npc id="32884" level="80" type="Folk" name="Drake Lord">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1754,10 +1820,11 @@
 	</npc>
 	<npc id="32885" level="80" type="Folk" name="Behemoth Leader">
 		<!-- TODO: Must be confirmed -->
+		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1774,10 +1841,11 @@
 	</npc>
 	<npc id="32886" level="80" type="Folk" name="Dragon Beast">
 		<!-- TODO: Must be confirmed -->
+		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1794,10 +1862,11 @@
 	</npc>
 	<npc id="32887" level="80" type="Merchant" name="Metar" title="Recipe Merchant">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1817,10 +1886,11 @@
 	</npc>
 	<npc id="32888" level="80" type="Folk" name="Jude van Etina's Evil Thoughts" title="Solina's Disciple">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1857,10 +1927,11 @@
 	</npc>
 	<npc id="32890" level="80" type="Warehouse" name="Ruiman" title="Warehouse Keeper of the Valley">
 		<!-- TODO: Must be confirmed -->
+		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1880,10 +1951,11 @@
 	</npc>
 	<npc id="32891" level="80" type="Teleporter" name="Separated Soul">
 		<!-- TODO: Must be confirmed -->
+		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />

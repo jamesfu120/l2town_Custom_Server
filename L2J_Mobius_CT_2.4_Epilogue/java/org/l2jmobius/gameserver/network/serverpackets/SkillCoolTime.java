@@ -30,13 +30,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Skill Cool Time server packet implementation.
+ * This class handles the {@code SkillCoolTime} server packet.<br>
+ * It informs the client about the remaining cooldown time for a specific skill.
  * @author Mobius
  */
 public class SkillCoolTime extends ServerPacket
 {
 	private final List<TimeStamp> _reuseTimestamps = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code SkillCoolTime} packet for a specific player.<br>
+	 * This method identifies all active skill cooldowns that need to be broadcast.<br>
+	 * It filters out skills that are marked as not broadcastable in {@code SkillData}.
+	 * @param player The {@code Player} object used to retrieve the current skill timestamps.
+	 */
 	public SkillCoolTime(Player player)
 	{
 		for (TimeStamp ts : player.getSkillReuseTimeStamps().values())

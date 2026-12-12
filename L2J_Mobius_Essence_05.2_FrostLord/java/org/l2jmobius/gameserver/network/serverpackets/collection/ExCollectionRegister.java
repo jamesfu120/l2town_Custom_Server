@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the registration of an {@code ExCollection} for a player.<br>
+ * It informs the client about new collection data being added to their account.
  * @author Berezkin Nikolay
  */
 public class ExCollectionRegister extends ServerPacket
@@ -35,6 +37,13 @@ public class ExCollectionRegister extends ServerPacket
 	private final int _index;
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code ExCollectionRegister} packet.<br>
+	 * This packet registers an item within a specific collection.
+	 * @param collectionId The unique identifier for the collection.
+	 * @param index The position of the item in the collection.
+	 * @param item The {@code Item} instance to be registered.
+	 */
 	public ExCollectionRegister(int collectionId, int index, Item item)
 	{
 		_collectionId = collectionId;

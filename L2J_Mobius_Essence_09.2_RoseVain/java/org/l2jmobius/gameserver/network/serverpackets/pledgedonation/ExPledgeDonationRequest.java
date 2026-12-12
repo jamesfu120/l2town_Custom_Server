@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles requests for pledged donations from the client.<br>
+ * It allows the server to process and acknowledge donation actions.
  * @author Berezkin Nikolay
  */
 public class ExPledgeDonationRequest extends ServerPacket
@@ -34,6 +36,13 @@ public class ExPledgeDonationRequest extends ServerPacket
 	private final int _type;
 	private final int _curPoints;
 	
+	/**
+	 * Creates a new {@code ExPledgeDonationRequest} packet.<br>
+	 * This constructor initializes the donation status and point values.
+	 * @param success The result of the donation attempt.
+	 * @param type The specific category or ID of the donation.
+	 * @param curPoints The current amount of points available.
+	 */
 	public ExPledgeDonationRequest(boolean success, int type, int curPoints)
 	{
 		_success = success;

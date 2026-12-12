@@ -20,6 +20,8 @@ import org.l2jmobius.loginserver.config.LoginConfig;
 import org.l2jmobius.loginserver.network.serverpackets.PIAgreementCheck;
 
 /**
+ * This packet is sent by the client to request a check for Personal Information (PI) agreement.<br>
+ * It allows the server to verify if the user has accepted the necessary privacy terms.
  * @author UnAfraid
  */
 public class RequestPIAgreementCheck extends LoginClientPacket

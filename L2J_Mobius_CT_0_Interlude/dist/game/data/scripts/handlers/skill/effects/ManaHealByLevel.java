@@ -17,7 +17,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -27,34 +27,55 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Heal By Level effect implementation.
+ * This class implements the {@code ManaHealByLevel} effect.<br>
+ * It calculates and applies mana restoration based on the character's level.
  * @author UnAfraid
  */
 public class ManaHealByLevel extends AbstractEffect
 {
 	private final double _power;
 	
-	public ManaHealByLevel(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ManaHealByLevel(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
 	}
 	
+	/**
+	 * Retrieves the specific type of effect for this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} associated with this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MANAHEAL_BY_LEVEL;
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It calculates and applies mana restoration to the target.<br>
+	 * The amount depends on the level difference between the target and the skill.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || effected.isDead() || effected.isDoor() || effected.isInvul())
 		{
@@ -65,63 +86,84 @@ public class ManaHealByLevel extends AbstractEffect
 		
 		// Recharged MP influenced by difference between target level and skill level.
 		// If target is within 5 levels or lower then skill level there's no penalty.
-		amount = effected.calcStat(Stat.MANA_CHARGE, amount, null, null);
-		if (effected.getLevel() > skill.getMagicLevel())
+		amount = effected.getStat().getValue(Stat.MANA_CHARGE, amount);
+		final int effectedLevel = effected.getLevel();
+		final int skillMagicLevel = skill.getMagicLevel();
+		if (effectedLevel > skillMagicLevel)
 		{
-			final int levelDiff = effected.getLevel() - skill.getMagicLevel();
+			final int levelDiff = effectedLevel - skillMagicLevel;
 			
 			// If target is too high compared to skill level, the amount of recharged mp gradually decreases.
-			if (levelDiff == 6)
+			switch (levelDiff)
 			{
-				amount *= 0.9; // only 90% effective
-			}
-			else if (levelDiff == 7)
-			{
-				amount *= 0.8; // 80%
-			}
-			else if (levelDiff == 8)
-			{
-				amount *= 0.7; // 70%
-			}
-			else if (levelDiff == 9)
-			{
-				amount *= 0.6; // 60%
-			}
-			else if (levelDiff == 10)
-			{
-				amount *= 0.5; // 50%
-			}
-			else if (levelDiff == 11)
-			{
-				amount *= 0.4; // 40%
-			}
-			else if (levelDiff == 12)
-			{
-				amount *= 0.3; // 30%
-			}
-			else if (levelDiff == 13)
-			{
-				amount *= 0.2; // 20%
-			}
-			else if (levelDiff == 14)
-			{
-				amount *= 0.1; // 10%
-			}
-			else if (levelDiff >= 15)
-			{
-				amount = 0; // 0mp recharged
+				case 6:
+				{
+					amount *= 0.9; // Only 90% effective.
+					break;
+				}
+				case 7:
+				{
+					amount *= 0.8; // 80%.
+					break;
+				}
+				case 8:
+				{
+					amount *= 0.7; // 70%.
+					break;
+				}
+				case 9:
+				{
+					amount *= 0.6; // 60%.
+					break;
+				}
+				case 10:
+				{
+					amount *= 0.5; // 50%.
+					break;
+				}
+				case 11:
+				{
+					amount *= 0.4; // 40%.
+					break;
+				}
+				case 12:
+				{
+					amount *= 0.3; // 30%.
+					break;
+				}
+				case 13:
+				{
+					amount *= 0.2; // 20%.
+					break;
+				}
+				case 14:
+				{
+					amount *= 0.1; // 10%.
+					break;
+				}
+				default:
+				{
+					if (levelDiff >= 15)
+					{
+						amount = 0; // 0mp recharged.
+					}
+					break;
+				}
 			}
 		}
 		
 		// Prevents overheal and negative amount.
-		amount = Math.max(Math.min(amount, effected.getMaxRecoverableMp() - effected.getCurrentMp()), 0);
+		final double currentMp = effected.getCurrentMp();
+		amount = Math.max(Math.min(amount, effected.getMaxRecoverableMp() - currentMp), 0);
 		if (amount != 0)
 		{
-			effected.setCurrentMp(amount + effected.getCurrentMp());
+			effected.setCurrentMp(amount + currentMp);
 		}
 		
-		final SystemMessage sm = new SystemMessage(effector.getObjectId() != effected.getObjectId() ? SystemMessageId.S2_MP_HAS_BEEN_RESTORED_BY_S1 : SystemMessageId.S1_MP_HAS_BEEN_RESTORED);
-		if (effector.getObjectId() != effected.getObjectId())
+		final int objectId = effector.getObjectId();
+		final int effectedObjectId = effected.getObjectId();
+		final SystemMessage sm = new SystemMessage(objectId != effectedObjectId ? SystemMessageId.S2_MP_HAS_BEEN_RESTORED_BY_S1 : SystemMessageId.S1_MP_HAS_BEEN_RESTORED);
+		if (objectId != effectedObjectId)
 		{
 			sm.addString(effector.getName());
 		}

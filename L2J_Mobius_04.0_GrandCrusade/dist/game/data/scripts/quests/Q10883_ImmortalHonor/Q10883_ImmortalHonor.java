@@ -84,6 +84,11 @@ public class Q10883_ImmortalHonor extends Quest
 			}
 			case "32548-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_5))
 				{
 					qs.startQuest();

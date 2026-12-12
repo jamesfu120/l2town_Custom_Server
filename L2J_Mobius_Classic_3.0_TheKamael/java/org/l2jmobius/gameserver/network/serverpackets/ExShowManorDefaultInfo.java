@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the default information for a manor to the client.<br>
+ * It is used by {@code CastleManorManager} to initialize manor data.
  * @author l3x
  */
 public class ExShowManorDefaultInfo extends ServerPacket
@@ -32,6 +34,12 @@ public class ExShowManorDefaultInfo extends ServerPacket
 	private final List<Seed> _crops;
 	private final boolean _hideButtons;
 	
+	/**
+	 * Creates a new instance of {@code ExShowManorDefaultInfo}.<br>
+	 * This constructor initializes the crop data from the manager.<br>
+	 * It also sets whether buttons should be hidden in the UI.
+	 * @param hideButtons Set to {@code true} to hide buttons, or {@code false} to show them.
+	 */
 	public ExShowManorDefaultInfo(boolean hideButtons)
 	{
 		_crops = CastleManorManager.getInstance().getCrops();

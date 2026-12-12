@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of experience points gained by a {@code Creature}.<br>
+ * It allows for adjusting the amount of experience received based on specific skill effects.
  * @author Mobius
  */
 public class ExpModify extends AbstractStatAddEffect
@@ -34,6 +36,12 @@ public class ExpModify extends AbstractStatAddEffect
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Creates a new {@code ExpModify} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.BONUS_EXP} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public ExpModify(StatSet params)
 	{
 		super(params, Stat.BONUS_EXP);
@@ -41,6 +49,13 @@ public class ExpModify extends AbstractStatAddEffect
 		_maxLevel = params.getInt("maxLevel", -1);
 	}
 	
+	/**
+	 * Applies the experience modification to a {@code Creature}.<br>
+	 * It updates both active and passive bonus statistics.<br>
+	 * If the {@code Player} exists, it sends a stat update message.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} associated with this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

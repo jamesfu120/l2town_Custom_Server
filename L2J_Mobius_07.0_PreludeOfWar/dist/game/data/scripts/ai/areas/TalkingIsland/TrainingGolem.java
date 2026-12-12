@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Training Golem AI.
+ * This class defines the artificial intelligence behavior for the {@code TrainingGolem}.<br>
+ * It handles the logic for how this NPC interacts with players in its designated area.
  * @author Gladicek
  */
 public class TrainingGolem extends Script
@@ -28,17 +29,32 @@ public class TrainingGolem extends Script
 	// NPCs
 	private static final int TRAINING_GOLEM = 27532;
 	
+	/**
+	 * Private constructor for the {@code TrainingGolem} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the spawn ID for the training golem.
+	 */
 	private TrainingGolem()
 	{
 		addSpawnId(TRAINING_GOLEM);
 	}
 	
+	/**
+	 * This method is called when a new {@code Npc} enters the world.<br>
+	 * It sets the state of the {@code npc} to immobilized.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code TrainingGolem} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new TrainingGolem();

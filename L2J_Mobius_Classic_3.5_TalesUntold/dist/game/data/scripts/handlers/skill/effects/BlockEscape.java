@@ -21,15 +21,26 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Block escape effect implementation
+ * This class handles the logic for the block escape effect.<br>
+ * It defines how characters behave when they are affected by this specific skill mechanic.
  * @author UnAfraid
  */
 public class BlockEscape extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code BlockEscape} effect.<br>
+	 * It uses the provided statistics to initialize the effect properties.
+	 * @param params The {@code StatSet} containing the initial values for this effect.
+	 */
 	public BlockEscape(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for the effect flags.<br>
+	 * This method returns the specific flag associated with this effect.
+	 * @return The {@code long} value representing the effect mask.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

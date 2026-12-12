@@ -34,6 +34,7 @@
 		<operateType>A2</operateType>
 		<castRange>1800</castRange>
 		<effectPoint>2</effectPoint>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="15605" toLevel="1" name="Recharge Possible">
 		<!-- Recharge possible. -->
@@ -61,6 +62,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="15608" toLevel="7" name="Power Strike">
 		<!-- Deals a lot of physical damage to the target. -->
@@ -157,6 +159,7 @@
 		<effectPoint>-167</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15613" toLevel="7" name="Ranged Magic">
 		<!-- Powerful M. Atk. on enemy. -->
@@ -196,6 +199,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="15617" toLevel="7" name="Power Smash">
 		<!-- Deals a lot of physical damage to the target. -->
@@ -235,6 +239,7 @@
 		<effectPoint>-167</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15622" toLevel="7" name="Ranged Magic">
 		<!-- Powerful M. Atk. on enemy. -->
@@ -299,6 +304,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15632" toLevel="1" name="Vitality Recovery">
 		<!-- Recharge. -->
@@ -351,6 +357,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="15640" toLevel="1" name="Antharas' Explosive Rage">
 		<!-- Antharas' rage has reached its limit, distorting even the very land Antharas is standing on. -->
@@ -423,6 +430,7 @@
 		<effectPoint>-167</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15661" toLevel="1" name="Dark Buster">
 		<!-- Attacks enemies at the front with the power of darkness. -->
@@ -462,6 +470,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>AIRBIND</trait>
 	</skill>
 	<skill id="15665" toLevel="1" name="Presentation - Anakim/ Lilith">
 		<icon>icon.skill0000</icon>
@@ -560,6 +569,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>40</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>HOLD</trait>
 	</skill>
 	<skill id="15675" toLevel="1" name="Tribunal">
 		<!-- Inflicts physical damage on the enemy with 1010 Power added to P. Atk. and enemy's P. Critical Damage -20% for 30 sec. sec. when a sword or blunt weapon is used. Over-hit. -->
@@ -590,6 +600,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>SHOCK</trait>
 		<conditions>
 			<condition name="EquipShield" />
 		</conditions>
@@ -660,6 +671,7 @@
 			<value level="3">80</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="15683" toLevel="3" name="Front Drain">
 		<!-- Inflicts heavy physical damage on enemies in fron of your character. -->
@@ -730,6 +742,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="15689" toLevel="1" name="Mass Chain Snake">
 		<!-- Pulls nearby enemies to you. -->
@@ -742,6 +755,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="15690" toLevel="2" name="Vicious Defensive Strike">
 		<icon>icon.skill0000</icon>
@@ -784,6 +798,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>KNOCKBACK</trait>
 	</skill>
 	<skill id="15694" toLevel="1" name="Mighty Giant Bombardier">
 		<!-- Stuns enemies in the working range. -->
@@ -795,6 +810,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15695" toLevel="15" name="Hex">
 		<!-- For 30 sec., the enemy's P. Def. -23%. -->
@@ -817,6 +833,7 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>26</mpConsume>
 		<reuseDelay>6000</reuseDelay>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15697" toLevel="2" name="Giant Bombardier">
 		<!-- Knocks Down enemies in the working range. -->
@@ -828,5 +845,6 @@
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>KNOCKBACK</trait>
 	</skill>
 </list>

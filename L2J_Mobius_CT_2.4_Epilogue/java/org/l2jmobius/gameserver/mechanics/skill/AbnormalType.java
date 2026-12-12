@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.skill;
 
 /**
- * Abnormal type enumerate.
+ * This class is an enumeration of different abnormal status types.<br>
+ * It defines the various states that can be applied to characters within the game mechanics.
  * @author Zoey76, Mobius
  */
 public enum AbnormalType
@@ -365,9 +366,10 @@ public enum AbnormalType
 	WP_CHANGE_EVENT;
 	
 	/**
-	 * Get the enumerate for the given String.
-	 * @param type the abnormal type to get
-	 * @return the abnormal type
+	 * Converts a string representation into its corresponding {@code AbnormalType}.<br>
+	 * If the provided string is invalid, it returns {@code AbnormalType#NONE}.
+	 * @param type The name of the abnormal type as a string.
+	 * @return The matching {@code AbnormalType} or {@code NONE} if not found.
 	 */
 	public static AbnormalType getAbnormalType(String type)
 	{
@@ -382,8 +384,8 @@ public enum AbnormalType
 	}
 	
 	/**
-	 * Verify if this enumerate is default.
-	 * @return {@code true} if this enumerate is none, {@code false} otherwise
+	 * Checks if the current abnormal type is {@code NONE}.
+	 * @return {@code true} if the type is {@code NONE}, otherwise {@code false}.
 	 */
 	public boolean isNone()
 	{

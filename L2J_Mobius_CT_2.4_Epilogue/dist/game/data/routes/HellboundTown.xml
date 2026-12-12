@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/RouteData.xsd">
+	<!-- Hellbound Town routes for Patrols -->
+	<route name="castletownguard01" repeat="true" repeatStyle="random">
+		<target id="22360" spawnX="14840" spawnY="251949" spawnZ="-2009" /> <!-- Town Patrolman -->
+		<point X="14840" Y="251949" Z="-1992" delay="0" run="false" />
+		<point X="14679" Y="253399" Z="-2016" delay="0" run="false" />
+	</route>
+	<route name="castletownguard02" repeat="true" repeatStyle="random">
+		<target id="22360" spawnX="16082" spawnY="251790" spawnZ="-2000" /> <!-- Town Patrolman -->
+		<point X="16082" Y="251790" Z="-1992" delay="0" run="false" />
+		<point X="16388" Y="252456" Z="-2000" delay="0" run="false" />
+		<point X="16093" Y="254443" Z="-2064" delay="0" run="false" />
+	</route>
+	<route name="castletownguard03" repeat="true" repeatStyle="random">
+		<target id="22360" spawnX="16524" spawnY="255244" spawnZ="-2080" /> <!-- Town Patrolman -->
+		<point X="16524" Y="255244" Z="-2072" delay="0" run="false" />
+		<point X="17211" Y="256290" Z="-2064" delay="0" run="false" />
+		<point X="18805" Y="256302" Z="-2088" delay="0" run="false" />
+	</route>
+	<route name="castletownguard04" repeat="true" repeatStyle="random">
+		<target id="22360" spawnX="17670" spawnY="252256" spawnZ="-2022" /> <!-- Town Patrolman -->
+		<point X="17344" Y="251070" Z="-1952" delay="0" run="false" />
+		<point X="18708" Y="250659" Z="-1992" delay="0" run="false" />
+		<point X="19533" Y="250667" Z="-2016" delay="0" run="false" />
+	</route>
+</routes>

@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 
+/**
+ * This packet is sent by the client to request a list of managed recipe shops.<br>
+ * It allows the player to view and manage their specific shop listings.
+ */
 public class RequestRecipeShopManageList extends ClientPacket
 {
 	@Override

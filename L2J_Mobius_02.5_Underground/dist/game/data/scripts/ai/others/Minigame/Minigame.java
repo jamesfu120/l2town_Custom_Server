@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Monastery Minigame AI.
+ * Handles the artificial intelligence for the Monastery Minigame.<br>
+ * This {@code Class} manages the logic and behaviors required for minigame interactions.
  * @author nonom
  */
 public class Minigame extends Script
@@ -62,6 +63,10 @@ public class Minigame extends Script
 	
 	private final List<MinigameRoom> _rooms = new ArrayList<>(2);
 	
+	/**
+	 * Initializes the default settings for the minigame.<br>
+	 * This constructor registers the starting NPC and initial spawn data.
+	 */
 	private Minigame()
 	{
 		addStartNpc(SUMIEL);
@@ -70,6 +75,14 @@ public class Minigame extends Script
 		addSpawnId(SUMIEL, TREASURE_BOX);
 	}
 	
+	/**
+	 * Handles various game events for the Monastery minigame.<br>
+	 * It processes logic such as starting the game, teleporting players, and managing timers.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The original event string or a specific HTML file path if required.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -99,14 +112,42 @@ public class Minigame extends Script
 					room.getOrder()[i] = getRandom(8);
 				}
 				
-				cancelQuestTimer("hurry_up", npc, null);
-				cancelQuestTimer("hurry_up2", npc, null);
-				cancelQuestTimer("expire", npc, null);
-				startQuestTimer("hurry_up", 120000, npc, null);
-				startQuestTimer("expire", 190000, npc, null);
-				startQuestTimer("start", 1000, npc, null);
+				cancelScriptTimer("hurry_up", npc);
+				cancelScriptTimer("hurry_up2", npc);
+				cancelScriptTimer("expire", npc);
+				startScriptTimer("hurry_up", 120000, npc);
+				startScriptTimer("expire", 190000, npc);
+				startScriptTimer("start", 1000, npc);
 				return null;
 			}
+			case "teleport1":
+			{
+				player.teleToLocation(TELEPORT1, 0);
+				break;
+			}
+			case "teleport2":
+			{
+				player.teleToLocation(TELEPORT2, 0);
+				break;
+			}
+		}
+		
+		return event;
+	}
+	
+	/**
+	 * Handles the timers of the Monastery minigame.<br>
+	 * It processes the burners, the hurry up warnings, the end of the game and the removal of the npc.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} instance the timer runs on.
+	 * @param player The {@code Player} the timer runs for.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final MinigameRoom room = getRoomByManager(npc);
+		switch (event)
+		{
 			case "off":
 			{
 				if (npc.getId() == BURNER)
@@ -124,39 +165,30 @@ public class Minigame extends Script
 				}
 				break;
 			}
-			case "teleport1":
-			{
-				player.teleToLocation(TELEPORT1, 0);
-				break;
-			}
-			case "teleport2":
-			{
-				player.teleToLocation(TELEPORT2, 0);
-				break;
-			}
 			case "start":
 			{
 				room.burnThemAll();
-				startQuestTimer("off", 2000, npc, null); // It should be null to stop burnthemAll 2s after
-				startQuestTimer("timer", 4000, npc, null);
+				startScriptTimer("off", 2000, npc); // It should be null to stop burnthemAll 2s after
+				startScriptTimer("timer", 4000, npc);
 				break;
 			}
 			case "timer":
 			{
-				if (room.getCurrentPot() < 9)
+				final int currentPot = room.getCurrentPot();
+				if (currentPot < 9)
 				{
-					final Npc b = room.getBurners()[room.getOrder()[room.getCurrentPot()]];
+					final Npc b = room.getBurners()[room.getOrder()[currentPot]];
 					b.setDisplayEffect(1);
 					b.setWalking();
-					startQuestTimer("off", 2000, b, null); // Stopping burning each pot 2s after
-					startQuestTimer("timer", TIMER_INTERVAL * 1000, npc, null);
-					room.setCurrentPot(room.getCurrentPot() + 1);
+					startScriptTimer("off", 2000, b); // Stopping burning each pot 2s after
+					startScriptTimer("timer", TIMER_INTERVAL * 1000, npc);
+					room.setCurrentPot(currentPot + 1);
 				}
 				else
 				{
 					room.getManager().broadcastSay(ChatType.NPC_GENERAL, NpcStringId.NOW_LIGHT_THE_FURNACES_IN_THE_CORRECT_ORDER);
 					room.burnThemAll();
-					startQuestTimer("off", 2000, npc, null);
+					startScriptTimer("off", 2000, npc);
 					final ConsumerEventListener listener = new ConsumerEventListener(room.getParticipant(), EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast listenerEvent) -> onSkillUse(listenerEvent), room);
 					room.getParticipant().addListener(listener);
 					room.setCurrentPot(0);
@@ -166,13 +198,13 @@ public class Minigame extends Script
 			case "hurry_up":
 			{
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ONLY_1_MINUTE_LEFT);
-				startQuestTimer("hurry_up2", 60000, npc, null);
+				startScriptTimer("hurry_up2", 60000, npc);
 				break;
 			}
 			case "hurry_up2":
 			{
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.JUST_10_SECONDS_LEFT);
-				startQuestTimer("expire", 10000, npc, null);
+				startScriptTimer("expire", 10000, npc);
 				break;
 			}
 			case "expire":
@@ -181,9 +213,9 @@ public class Minigame extends Script
 			}
 			case "end":
 			{
-				cancelQuestTimer("expire", npc, null);
-				cancelQuestTimer("hurry_up", npc, null);
-				cancelQuestTimer("hurry_up2", npc, null);
+				cancelScriptTimer("expire", npc);
+				cancelScriptTimer("hurry_up", npc);
+				cancelScriptTimer("hurry_up2", npc);
 				room.getManager().setTarget(null);
 				room.setParticipant(null);
 				room.setStarted(false);
@@ -197,10 +229,16 @@ public class Minigame extends Script
 				break;
 			}
 		}
-		
-		return event;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the game state.<br>
+	 * The logic checks if the minigame has started and identifies the current target.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player talker)
 	{
@@ -238,6 +276,11 @@ public class Minigame extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the world.<br>
+	 * It initializes specific rooms or sets up timers based on the NPC ID.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -251,13 +294,18 @@ public class Minigame extends Script
 			case TREASURE_BOX:
 			{
 				npc.disableCoreAI(true);
-				cancelQuestTimer("afterthat", npc, null);
-				startQuestTimer("afterthat", 180000, npc, null);
+				startScriptTimer("afterthat", 180000, npc);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature finishes casting a skill.<br>
+	 * This method checks if the player used {@code SKILL_TORCH_LIGHT} on a burner.<br>
+	 * It updates the minigame progress or triggers rewards based on the correct sequence.
+	 * @param event The {@code OnCreatureSkillFinishCast} event containing caster and target details.
+	 */
 	public void onSkillUse(OnCreatureSkillFinishCast event)
 	{
 		final MinigameRoom room = getRoomByParticipant(event.getCaster().asPlayer());
@@ -272,14 +320,15 @@ public class Minigame extends Script
 				{
 					npc.doCast(TRIGGER_MIRAGE.getSkill());
 					final int pos = room.getBurnerPos(npc);
-					if (pos == room.getOrder()[room.getCurrentPot()])
+					final int currentPot = room.getCurrentPot();
+					if (pos == room.getOrder()[currentPot])
 					{
-						if (room.getCurrentPot() < 8)
+						if (currentPot < 8)
 						{
 							npc.setDisplayEffect(1);
 							npc.setWalking();
-							startQuestTimer("off", 2000, npc, null);
-							room.setCurrentPot(room.getCurrentPot() + 1);
+							startScriptTimer("off", 2000, npc);
+							room.setCurrentPot(currentPot + 1);
 						}
 						else
 						{
@@ -287,23 +336,23 @@ public class Minigame extends Script
 							room.getManager().broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THAT_S_IT_YOU_VE_DONE_IT);
 							room.setCurrentPot(0);
 							room.burnThemAll();
-							startQuestTimer("off", 2000, room.getManager(), null);
-							startQuestTimer("end", 4000, room.getManager(), null);
+							startScriptTimer("off", 2000, room.getManager());
+							startScriptTimer("end", 4000, room.getManager());
 						}
 					}
 					else if (room.getAttemptNumber() == MAX_ATTEMPTS)
 					{
 						room.getManager().broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_VE_FAILED_ANY_FURTHER_ATTEMPTS_WOULD_BE_WASTEFUL);
 						room.burnThemAll();
-						startQuestTimer("off", 2000, room.getManager(), null);
+						startScriptTimer("off", 2000, room.getManager());
 						room.getParticipant().removeListenerIf(EventType.ON_CREATURE_SKILL_USE, listener -> listener.getOwner() == room);
-						startQuestTimer("end", 4000, room.getManager(), null);
+						startScriptTimer("end", 4000, room.getManager());
 					}
 					else if (room.getAttemptNumber() < MAX_ATTEMPTS)
 					{
 						room.getManager().broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TOO_BAD_I_WILL_NOT_GIVE_UP_ON_THIS_THOUGH);
 						room.burnThemAll();
-						startQuestTimer("off", 2000, room.getManager(), null);
+						startScriptTimer("off", 2000, room.getManager());
 						room.setAttemptNumber(room.getAttemptNumber() + 1);
 					}
 				}
@@ -312,11 +361,11 @@ public class Minigame extends Script
 	}
 	
 	/**
-	 * Create and initialize a MinigameRoom<br>
-	 * It's loading the nearby pots around the game instructor NPC.<br>
-	 * TODO: Load the pot_number value from npc ai_params.
-	 * @param manager the NPC instructor
-	 * @return MinigameRoom
+	 * Initializes a new {@code MinigameRoom} instance.<br>
+	 * This method finds and prepares the required burners near the manager.<br>
+	 * It populates an array of {@code Npc} objects based on the {@code BURNER} ID.
+	 * @param manager The {@code Npc} acting as the room manager.
+	 * @return A new {@code MinigameRoom} containing the initialized burners.
 	 */
 	private MinigameRoom initRoom(Npc manager)
 	{
@@ -337,9 +386,11 @@ public class Minigame extends Script
 	}
 	
 	/**
-	 * Retrieve a MinigameRoom by game instructor
-	 * @param manager the NPC instructor
-	 * @return MinigameRoom
+	 * Finds a specific {@code MinigameRoom} based on its manager.<br>
+	 * It searches through the list of all active rooms.<br>
+	 * Returns {@code null} if no matching room is found.
+	 * @param manager The {@code Npc} acting as the manager for the room.
+	 * @return The corresponding {@code MinigameRoom} or {@code null}.
 	 */
 	private MinigameRoom getRoomByManager(Npc manager)
 	{
@@ -355,9 +406,10 @@ public class Minigame extends Script
 	}
 	
 	/**
-	 * Retrieve a MinigameRoom by participant
-	 * @param participant the Player participating
-	 * @return MinigameRoom
+	 * Finds the {@code MinigameRoom} associated with a specific player.<br>
+	 * It searches through all active rooms to find a match.
+	 * @param participant The {@code Player} to search for.
+	 * @return The matching {@code MinigameRoom} or {@code null} if no room is found.
 	 */
 	private MinigameRoom getRoomByParticipant(Player participant)
 	{
@@ -527,6 +579,11 @@ public class Minigame extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Minigame} class.<br>
+	 * It initializes a new instance of the minigame script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Minigame();

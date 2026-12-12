@@ -406,6 +406,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5312" level="4" />
 			<skill name="Skill02_ID" id="5314" level="4" />
 		</parameters>
@@ -708,6 +710,8 @@
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="10" />
 			<skill name="Skill02_ID" id="4561" level="10" />
 		</parameters>
@@ -789,6 +793,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5317" level="4" />
 			<skill name="Skill02_ID" id="5318" level="4" />
 		</parameters>
@@ -992,6 +998,12 @@
 			<param name="AttackRange" value="2" />
 			<param name="MoveArounding" value="0" />
 			<param name="Skill01_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5333" level="4" />
 			<skill name="Skill02_ID" id="5310" level="4" />
 		</parameters>
@@ -1206,6 +1218,8 @@
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="800" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5282" level="4" />
 			<skill name="Skill02_ID" id="5318" level="4" />
 			<skill name="Skill03_ID" id="4613" level="10" />

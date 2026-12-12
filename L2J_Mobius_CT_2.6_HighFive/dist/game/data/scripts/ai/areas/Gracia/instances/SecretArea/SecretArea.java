@@ -19,11 +19,12 @@ package ai.areas.Gracia.instances.SecretArea;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 
 /**
- * Secret Area in the Keucereus Fortress instance zone.
+ * Defines the logic for the secret area within the Keucereus Fortress instance zone.<br>
+ * This {@code SecretArea} class handles specific script behaviors for this location.
  * @author Gladicek
  */
 public class SecretArea extends InstanceScript
@@ -44,34 +45,56 @@ public class SecretArea extends InstanceScript
 	private static final int ENTER = 0;
 	private static final int EXIT = 1;
 	
+	/**
+	 * Initializes the {@code SecretArea} instance script.<br>
+	 * This constructor sets up the required NPCs and talk IDs for the area.
+	 */
 	public SecretArea()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(GINBY);
 		addTalkId(GINBY);
 		addTalkId(LELRIKIA);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It handles initial permissions and teleports the player to the starting location.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param firstEntrance A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance world, boolean firstEntrance)
 	{
 		if (firstEntrance)
 		{
 			world.addAllowed(player);
 		}
 		
-		teleportPlayer(player, TELEPORTS[ENTER], world.getInstanceId());
+		teleportPlayer(player, TELEPORTS[ENTER], world.getId());
 	}
 	
+	/**
+	 * Handles specific interactions between players and NPCs.<br>
+	 * This method processes events like entering or exiting the instance.<br>
+	 * It returns a message or an HTML file based on the action.
+	 * @param event The name of the event triggered by the player.
+	 * @param npc The {@code Npc} object involved in the interaction.
+	 * @param player The {@code Player} object performing the action.
+	 * @return A string containing the message or HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == GINBY) && event.equalsIgnoreCase("enter"))
+		final int npcId = npc.getId();
+		if ((npcId == GINBY) && event.equalsIgnoreCase("enter"))
 		{
-			enterInstance(player, TEMPLATE_ID);
+			enterInstance(player, npc, TEMPLATE_ID);
 			return "32566-01.html";
 		}
 		
-		if ((npc.getId() == LELRIKIA) && event.equalsIgnoreCase("exit"))
+		if ((npcId == LELRIKIA) && event.equalsIgnoreCase("exit"))
 		{
 			teleportPlayer(player, TELEPORTS[EXIT], 0);
 			return "32567-01.html";

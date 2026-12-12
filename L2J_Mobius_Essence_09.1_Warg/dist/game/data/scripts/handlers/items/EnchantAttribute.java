@@ -28,8 +28,21 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExChooseInventoryAttributeItem;
 
+/**
+ * Handles the logic for applying attributes to items via enchanting.<br>
+ * This class processes {@code EnchantItemAttributeRequest} and manages item modifications.
+ */
 public class EnchantAttribute implements IItemHandler
 {
+	/**
+	 * Handles the logic for when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a {@code Player} and not currently busy.<br>
+	 * If successful, it initiates an enchantment request.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A flag indicating if the action should be forced.
+	 * @return {@code true} if the action was successfully started, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

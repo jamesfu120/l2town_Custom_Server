@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 import quests.Q10285_MeetingSirra.Q10285_MeetingSirra;
 
 /**
- * Ice Queen's Castle instance zone.
+ * This class manages the logic for the Ice Queen's Castle instance zone.<br>
+ * It handles the specific scripts and mechanics required for this area.
  * @author Adry_85
  */
 public class IceQueensCastle extends InstanceScript
@@ -55,6 +56,10 @@ public class IceQueensCastle extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 137;
 	
+	/**
+	 * Initializes the {@code IceQueensCastle} instance script.<br>
+	 * Sets up the required NPCs and event triggers for the zone.
+	 */
 	public IceQueensCastle()
 	{
 		super(TEMPLATE_ID);
@@ -65,8 +70,15 @@ public class IceQueensCastle extends InstanceScript
 		addCreatureSeeId(BATTALION_LEADER, LEGIONNAIRE, MERCENARY_ARCHER);
 	}
 	
+	/**
+	 * Handles specific script events for the Ice Queen's Castle instance.<br>
+	 * This method processes logic for combat, movement, and quest progression.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -81,7 +93,7 @@ public class IceQueensCastle extends InstanceScript
 						npc.asAttackable().addDamageHate(mob, 0, 999999);
 					}
 				});
-				startQuestTimer("ATTACK_KNIGHT", 3000, npc, null);
+				startScriptTimer("ATTACK_KNIGHT", 3000, npc);
 				break;
 			}
 			case "TIMER_MOVING":
@@ -105,7 +117,7 @@ public class IceQueensCastle extends InstanceScript
 				if (npc != null)
 				{
 					playMovie(player, Movie.SC_BOSS_FREYA_FORCED_DEFEAT);
-					startQuestTimer("TIMER_PC_LEAVE", 24000, null, player);
+					startScriptTimer("TIMER_PC_LEAVE", 24000, player);
 					npc.deleteMe();
 				}
 				break;
@@ -122,10 +134,15 @@ public class IceQueensCastle extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method triggers the instance entry for the specified template.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The result of the super class {@code onTalk} method.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -133,13 +150,27 @@ public class IceQueensCastle extends InstanceScript
 		return super.onTalk(npc, talker);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It starts several quest timers for the specific {@code Npc}.<br>
+	 * The first timer is set for 60000 milliseconds.<br>
+	 * The second timer is set for 180000 milliseconds.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("TIMER_MOVING", 60000, npc, null);
-		startQuestTimer("TIMER_BLIZZARD", 180000, npc, null);
+		startScriptTimer("TIMER_MOVING", 60000, npc);
+		startScriptTimer("TIMER_BLIZZARD", 180000, npc);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method triggers specific actions if the creature is a {@code Player}.<br>
+	 * It updates script values and initiates combat against nearby knights.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -156,10 +187,18 @@ public class IceQueensCastle extends InstanceScript
 					npc.asAttackable().addDamageHate(mob, 0, 999999);
 				}
 			});
-			startQuestTimer("ATTACK_KNIGHT", 5000, npc, null);
+			startScriptTimer("ATTACK_KNIGHT", 5000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes casting a spell.<br>
+	 * It checks if the skill used is {@code ETHERNAL_BLIZZARD}.<br>
+	 * If true, it starts a quest timer for the first player in the instance.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -169,11 +208,16 @@ public class IceQueensCastle extends InstanceScript
 			final Player playerInside = world.getFirstPlayer();
 			if (playerInside != null)
 			{
-				startQuestTimer("TIMER_SCENE_21", 1000, npc, playerInside);
+				startScriptTimer("TIMER_SCENE_21", 1000, npc, playerInside);
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code IceQueensCastle} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new IceQueensCastle();

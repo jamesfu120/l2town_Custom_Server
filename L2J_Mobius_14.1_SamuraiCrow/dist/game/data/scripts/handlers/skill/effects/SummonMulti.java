@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * SummonMulti effect implementation.
+ * This class handles the {@code SummonMulti} effect.<br>
+ * It manages the logic for summoning multiple entities as part of a skill effect.
  * @author UnAfraid, Mobius
  */
 public class SummonMulti extends AbstractEffect
@@ -54,6 +55,13 @@ public class SummonMulti extends AbstractEffect
 	private final int _consumeItemInterval;
 	private final int _summonPoints;
 	
+	/**
+	 * Creates a new instance of the {@code SummonMulti} effect.<br>
+	 * This constructor initializes all required parameters from a {@code StatSet}.<br>
+	 * It sets values for the NPC ID, experience multiplier, and item consumption.<br>
+	 * It also configures the lifetime and summon points for the effect.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public SummonMulti(StatSet params)
 	{
 		_npcId = params.getInt("npcId", 0);
@@ -65,8 +73,9 @@ public class SummonMulti extends AbstractEffect
 		{
 			final List<Integer> summonerLevels = params.getIntegerList("summonerLevels");
 			final List<Integer> npcIds = params.getIntegerList("npcIds");
-			_levelTemplates = new LinkedHashMap<>(npcIds.size());
-			for (int i = 0; i < npcIds.size(); i++)
+			final int npcIdSize = npcIds.size();
+			_levelTemplates = new LinkedHashMap<>(npcIdSize);
+			for (int i = 0; i < npcIdSize; i++)
 			{
 				_levelTemplates.put(summonerLevels.get(i), npcIds.get(i));
 			}
@@ -75,22 +84,43 @@ public class SummonMulti extends AbstractEffect
 		_expMultiplier = params.getFloat("expMultiplier", 1);
 		_consumeItem = new ItemHolder(params.getInt("consumeItemId", 0), params.getInt("consumeItemCount", 1));
 		_consumeItemInterval = params.getInt("consumeItemInterval", 0);
-		_lifeTime = params.getInt("lifeTime", 3600) > 0 ? params.getInt("lifeTime", 3600) * 1000 : -1;
+		final int lifeTimeVal = params.getInt("lifeTime", 3600);
+		_lifeTime = lifeTimeVal > 0 ? lifeTimeVal * 1000 : -1;
 		_summonPoints = params.getInt("summonPoints", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant summon effect for a player.<br>
+	 * This method checks if the target is a {@code Player} and has enough summon points.<br>
+	 * It creates a new {@code Servitor} based on the provided template data.<br>
+	 * The summoned creature inherits specific buffs from the master.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the summon.
+	 * @param item The {@code Item} consumed by the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -143,13 +173,14 @@ public class SummonMulti extends AbstractEffect
 		summon.setItemConsumeInterval(consumeItemInterval);
 		
 		final int maxPetLevel = ExperienceData.getInstance().getMaxPetLevel();
-		if (summon.getLevel() >= maxPetLevel)
+		final int summonLevel = summon.getLevel();
+		if (summonLevel >= maxPetLevel)
 		{
 			summon.getStat().setExp(ExperienceData.getInstance().getExpForLevel(maxPetLevel - 1));
 		}
 		else
 		{
-			summon.getStat().setExp(ExperienceData.getInstance().getExpForLevel(summon.getLevel() % maxPetLevel));
+			summon.getStat().setExp(ExperienceData.getInstance().getExpForLevel(summonLevel % maxPetLevel));
 		}
 		
 		// Summons must have their master buffs upon spawn.

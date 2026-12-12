@@ -20,6 +20,9 @@
  */
 package org.l2jmobius.loginserver.enums;
 
+/**
+ * Reasons a login attempt can fail, each mapped to a protocol error code.
+ */
 public enum LoginFailReason
 {
 	REASON_NO_MESSAGE(0x00),
@@ -65,11 +68,19 @@ public enum LoginFailReason
 	
 	private final int _code;
 	
+	/**
+	 * Maps an integer code to a login failure reason.
+	 * @param code numeric identifier for this reason
+	 */
 	LoginFailReason(int code)
 	{
 		_code = code;
 	}
 	
+	/**
+	 * Returns the numeric code for this login failure reason.
+	 * @return the associated integer code
+	 */
 	public int getCode()
 	{
 		return _code;

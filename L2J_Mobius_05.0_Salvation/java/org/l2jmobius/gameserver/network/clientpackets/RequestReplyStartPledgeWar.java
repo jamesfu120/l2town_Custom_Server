@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.entity.clan.enums.ClanWarState;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @version $Revision: 1.4.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to initiate a pledge war.<br>
+ * This packet processes the transition of a {@code Clan} into a {@code ClanWar} state.
  */
 public class RequestReplyStartPledgeWar extends ClientPacket
 {

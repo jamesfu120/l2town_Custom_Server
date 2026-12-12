@@ -17,31 +17,51 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.enums.creature.DoorOpenType;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Detect Hidden Objects effect implementation.
+ * This class handles the logic for the {@code DetectHiddenObjects} skill effect.<br>
+ * It allows players to perceive objects that are otherwise hidden in the game world.
  * @author UnAfraid
  */
 public class DetectHiddenObjects extends AbstractEffect
 {
-	public DetectHiddenObjects(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code DetectHiddenObjects} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public DetectHiddenObjects(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effected} creature is a door.<br>
+	 * If it is a stealthy door, it reveals the door to other players.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that caused this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effected.isDoor())
 		{
@@ -52,7 +72,7 @@ public class DetectHiddenObjects extends AbstractEffect
 		if (door.getTemplate().isStealth())
 		{
 			door.setMeshIndex(1);
-			door.setTargetable(door.getTemplate().getOpenType() != 0);
+			door.setTargetable(door.getTemplate().getOpenType() != DoorOpenType.NONE);
 			door.broadcastStatusUpdate();
 		}
 	}

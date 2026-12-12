@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Bernarde AI.
+ * This class defines the artificial intelligence behavior for the {@code Bernarde} NPC.<br>
+ * It handles the specific logic and actions performed by this character within the game world.
  * @author DS
  */
 public class Bernarde extends Script
@@ -40,6 +41,11 @@ public class Bernarde extends Script
 	private static final int DARION_BADGE = 9674;
 	private static final int TREASURE = 9684;
 	
+	/**
+	 * Initializes the {@code Bernarde} script.<br>
+	 * This constructor registers the necessary IDs for NPC interactions.<br>
+	 * It sets up the initial talk and start events for the character.
+	 */
 	public Bernarde()
 	{
 		addFirstTalkId(BERNARDE);
@@ -47,6 +53,15 @@ public class Bernarde extends Script
 		addTalkId(BERNARDE);
 	}
 	
+	/**
+	 * Handles specific events for the Bernarde NPC.<br>
+	 * It processes interactions like trading items or checking quest progress.<br>
+	 * The method returns the name of the HTML file to display.
+	 * @param event The type of event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} representing the HTML file to show or the original event name.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -83,6 +98,13 @@ public class Bernarde extends Script
 		return event;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to this NPC for the first time.<br>
+	 * The selection depends on the current world level and whether the {@code Player} is transformed.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -112,6 +134,12 @@ public class Bernarde extends Script
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} is currently in a specific transformation.<br>
+	 * It verifies the player is transformed and matches the {@code NATIVE_TRANSFORM} ID.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player meets both conditions, otherwise {@code false}.
+	 */
 	private static boolean isTransformed(Player player)
 	{
 		return player.isTransformed() && (player.getTransformation().getId() == NATIVE_TRANSFORM);

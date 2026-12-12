@@ -67,7 +67,7 @@
 			<removeSkill id="217" /> <!-- Sword/Blunt Weapon Mastery -->
 		</skill>
 		<skill skillName="Superior Heavy Armor Mastery" skillId="11504" skillLevel="1" getLevel="85" levelUpSp="10000">
-			<removeSkill id="229" /> <!-- Fast Mana Recovery -->
+			<removeSkill id="232" /> <!-- Heavy Armor Mastery -->
 		</skill>
 		<skill skillName="Superior Mana Steal" skillId="11549" skillLevel="1" getLevel="85" levelUpSp="10000">
 			<removeSkill id="428" /> <!-- Inner Rhythm -->
@@ -85,7 +85,9 @@
 		<skill skillName="Superior HP Boost" skillId="11506" skillLevel="1" getLevel="85" levelUpSp="10000">
 			<removeSkill id="211" /> <!-- Boost HP -->
 		</skill>
-		<skill skillName="Superior Sixth Sense" skillId="11554" skillLevel="1" getLevel="85" levelUpSp="10000" />
+		<skill skillName="Superior Sixth Sense" skillId="11554" skillLevel="1" getLevel="85" levelUpSp="10000000">
+			<removeSkill id="766" /> <!-- Sixth Sense -->
+		</skill>
 		<skill skillName="Angel's Resurrection" skillId="11564" skillLevel="1" getLevel="85" levelUpSp="10000" />
 		<skill skillName="Divine Cancel" skillId="11536" skillLevel="1" getLevel="85" levelUpSp="10000">
 			<removeSkill id="1246" /> <!-- Seal of Silence -->

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
+ * Handles the request from a client to activate an automated shortcut.<br>
+ * This packet triggers the {@code AutoUseTaskManager} to begin executing actions associated with a specific {@code Shortcut}.
  * @author Mobius, JankisLT
  */
 public class ExRequestActivateAutoShortcut extends ClientPacket

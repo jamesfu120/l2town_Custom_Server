@@ -22,6 +22,10 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Handles the request from a client to close the Buy/Sell UI.<br>
+ * This packet informs the server that the player wants to exit the trading interface.
+ */
 public class RequestBuySellUIClose extends ClientPacket
 {
 	@Override

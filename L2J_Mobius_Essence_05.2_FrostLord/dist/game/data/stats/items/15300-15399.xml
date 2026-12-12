@@ -220,6 +220,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="15369" name="Copied Honey Watermelon Seed" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For the Giant Watermelon event. Double-click to summon Young Honey Watermelon. -->
@@ -230,5 +231,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

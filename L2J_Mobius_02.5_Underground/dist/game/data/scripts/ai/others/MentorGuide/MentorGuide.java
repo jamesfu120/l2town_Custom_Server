@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.MentorGuide;
 
@@ -23,6 +27,7 @@ import java.util.Objects;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -58,8 +63,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.mentoring.ExMentorList;
 
 /**
- * Mentor Guide AI.
- * @author Gnacik, UnAfraid
+ * This class handles the logic for the {@code MentorGuide} AI.<br>
+ * It manages interactions and behaviors related to the mentoring system.
+ * @author Gnacik, UnAfraid, Mobius
  */
 public class MentorGuide extends Script implements IXmlReader
 {
@@ -112,13 +118,25 @@ public class MentorGuide extends Script implements IXmlReader
 	private static final String MENTEE_REWARD_LV_VAR = "MENTEE_REWARD_LV";
 	private static final Map<Integer, Integer> MENTEE_COINS = new HashMap<>();
 	
+	/**
+	 * Loads the mentor coin data from the data file.<br>
+	 * This method parses {@code data/scripts/ai/others/MentorGuide/MentorCoins.xml}.<br>
+	 * It logs the total number of loaded items to the console.
+	 */
 	@Override
 	public void load()
 	{
-		parseDatapackFile("config/MentorCoins.xml");
+		parseDatapackFile("data/scripts/ai/others/MentorGuide/MentorCoins.xml");
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + MENTEE_COINS.size() + " mentee coins");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the mentee coin rewards.<br>
+	 * It looks for a {@code list} node containing {@code mentee} entries.<br>
+	 * The method maps levels to coins based on the attributes found in the XML.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -130,8 +148,9 @@ public class MentorGuide extends Script implements IXmlReader
 				{
 					if ("mentee".equalsIgnoreCase(d.getNodeName()))
 					{
-						final int level = parseInteger(d.getAttributes(), "level");
-						final int coins = parseInteger(d.getAttributes(), "coins");
+						final NamedNodeMap attributes = d.getAttributes();
+						final int level = parseInteger(attributes, "level");
+						final int coins = parseInteger(attributes, "coins");
 						MENTEE_COINS.put(level, coins);
 					}
 				}
@@ -139,6 +158,11 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Private constructor for the {@code MentorGuide} class.<br>
+	 * It initializes the necessary IDs and NPCs.<br>
+	 * It then calls the {@code load()} method to prepare the data.
+	 */
 	private MentorGuide()
 	{
 		addFirstTalkId(MENTOR_GUIDE);
@@ -147,6 +171,14 @@ public class MentorGuide extends Script implements IXmlReader
 		load();
 	}
 	
+	/**
+	 * Handles specific events triggered by an {@code Npc}.<br>
+	 * It processes item exchanges for mentees.
+	 * @param event The name or content of the event to process.
+	 * @param npc The {@code Npc} triggering the event.
+	 * @param player The {@code Player} involved in the interaction.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -162,12 +194,25 @@ public class MentorGuide extends Script implements IXmlReader
 			
 			htmltext = "33587-04.htm";
 		}
-		else if (event.startsWith("REMOVE_BUFFS"))
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timed buff removal, which stops the mentee buffs and sends the updated mentor list to the online mentees.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} triggering the event.
+	 * @param player The {@code Player} involved in the interaction.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.startsWith("REMOVE_BUFFS"))
 		{
-			final String[] params = event.split(" ");
-			if (StringUtil.isNumeric(params[1]))
+			final String[] parts = event.split(" ");
+			if (StringUtil.isNumeric(parts[1]))
 			{
-				final int objectId = Integer.parseInt(params[1]);
+				final int objectId = Integer.parseInt(parts[1]);
 				MentorManager.getInstance().getMentees(objectId).stream().filter(Objects::nonNull).filter(Mentee::isOnline).forEach(mentee ->
 				{
 					final Player menteePlayer = mentee.getPlayer();
@@ -179,20 +224,32 @@ public class MentorGuide extends Script implements IXmlReader
 						}
 					}
 					
-					mentee.sendPacket(new ExMentorList(mentee.getPlayer()));
+					mentee.sendPacket(new ExMentorList(menteePlayer));
 				});
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Returns the dialogue file for a player's first interaction with an {@code Npc}.<br>
+	 * This method is used to trigger the initial conversation between a mentor and a mentee.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who is initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "33587-01.htm";
 	}
 	
+	/**
+	 * This method is called when a new mentee is added to a mentor.<br>
+	 * It applies initial buffs to both the mentor and the mentee.<br>
+	 * It updates the mentor's list and handles skill assignments.<br>
+	 * Finally, it sends a reward mail to the new mentee.
+	 * @param event The {@code OnPlayerMenteeAdd} event containing the mentor and mentee data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_MENTEE_ADD)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onMenteeAdded(OnPlayerMenteeAdd event)
@@ -216,18 +273,25 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 		
 		// Update mentor list
-		event.getMentor().sendPacket(new ExMentorList(event.getMentor()));
+		final Player mentor = event.getMentor();
+		mentor.sendPacket(new ExMentorList(mentor));
 		
 		// Add the mentee skill
 		handleMenteeSkills(event.getMentee());
 		
 		// Give mentor's buffs only if he didn't had them.
-		handleMentorSkills(event.getMentor());
+		handleMentorSkills(mentor);
 		
 		// Send mail with the headphone
 		sendMail(event.getMentee().getObjectId(), MENTEE_ADDED_TITLE, MENTEE_ADDED_BODY, MENTEE_HEADPHONE, 1);
 	}
 	
+	/**
+	 * Handles the logic when a mentee's online status changes.<br>
+	 * This method applies or removes mentoring buffs based on whether the mentor is online.<br>
+	 * It also sends system messages and updates the mentor list for both parties.
+	 * @param event The {@code OnPlayerMenteeStatus} event containing the mentee information.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_MENTEE_STATUS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerMenteeStatus(OnPlayerMenteeStatus event)
@@ -281,10 +345,11 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 		else
 		{
-			final Mentee mentor = MentorManager.getInstance().getMentor(player.getObjectId());
+			final int objectId = player.getObjectId();
+			final Mentee mentor = MentorManager.getInstance().getMentor(objectId);
 			if ((mentor != null) && mentor.isOnline())
 			{
-				if (MentorManager.getInstance().isAllMenteesOffline(mentor.getObjectId(), player.getObjectId()))
+				if (MentorManager.getInstance().isAllMenteesOffline(mentor.getObjectId(), objectId))
 				{
 					MentorManager.getInstance().cancelAllMentoringBuffs(mentor.getPlayer());
 				}
@@ -295,6 +360,12 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player's mentor status changes.<br>
+	 * This method manages buff applications for both mentors and mentees based on online status.<br>
+	 * It also handles system messages and updates the mentor list for affected players.
+	 * @param event The {@code OnPlayerMentorStatus} event containing the mentor details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_MENTOR_STATUS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerMentorStatus(OnPlayerMentorStatus event)
@@ -303,8 +374,9 @@ public class MentorGuide extends Script implements IXmlReader
 		if (event.isMentorOnline())
 		{
 			// stop buffs removal task
-			cancelQuestTimer("REMOVE_BUFFS " + player.getObjectId(), null, null);
-			MentorManager.getInstance().getMentees(player.getObjectId()).stream().filter(Objects::nonNull).filter(Mentee::isOnline).forEach(mentee ->
+			final int objectId = player.getObjectId();
+			cancelScriptTimer("REMOVE_BUFFS " + objectId);
+			MentorManager.getInstance().getMentees(objectId).stream().filter(Objects::nonNull).filter(Mentee::isOnline).forEach(mentee ->
 			{
 				// @formatter:off
 				final long menteeBuffs = mentee.getPlayer().getEffectList().getEffects()
@@ -327,7 +399,7 @@ public class MentorGuide extends Script implements IXmlReader
 				mentee.sendPacket(new ExMentorList(mentee.getPlayer()));
 			});
 				
-			if (MentorManager.getInstance().hasOnlineMentees(player.getObjectId()))
+			if (MentorManager.getInstance().hasOnlineMentees(objectId))
 			{
 				// Starting buffs for Mentor
 				for (SkillHolder sk : MENTOR_BUFFS)
@@ -343,8 +415,9 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 		else
 		{
-			startQuestTimer("REMOVE_BUFFS " + player.getObjectId(), 5 * 60 * 1000, null, null);
-			MentorManager.getInstance().getMentees(player.getObjectId()).stream().filter(Objects::nonNull).filter(Mentee::isOnline).forEach(mentee ->
+			final int objectId = player.getObjectId();
+			startScriptTimer("REMOVE_BUFFS " + objectId, 5 * 60 * 1000);
+			MentorManager.getInstance().getMentees(objectId).stream().filter(Objects::nonNull).filter(Mentee::isOnline).forEach(mentee ->
 			{
 				mentee.sendPacket(new SystemMessage(SystemMessageId.YOUR_MENTOR_S1_HAS_DISCONNECTED).addString(player.getName()));
 				mentee.sendPacket(new ExMentorList(mentee.getPlayer()));
@@ -352,6 +425,12 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method handles logic when a player changes their profession.<br>
+	 * It updates skills for both mentors and mentees based on the new profession.<br>
+	 * It also checks if a mentee qualifies for graduate rewards.
+	 * @param event The {@code OnPlayerProfessionChange} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_PROFESSION_CHANGE)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onProfessionChange(OnPlayerProfessionChange event)
@@ -378,6 +457,13 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method is called when a player's level increases.<br>
+	 * It checks if the player is a mentee and handles rewards or graduation.<br>
+	 * If the player exceeds {@code MAX_LEVEL}, they are treated as a graduate.<br>
+	 * Otherwise, it notifies the mentor of the progress.
+	 * @param event The {@code OnPlayerLevelChanged} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onLevelIncreased(OnPlayerLevelChanged event)
@@ -405,6 +491,13 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles logic when a mentee leaves their mentor.<br>
+	 * This method removes the mentee skill from the player.<br>
+	 * It also checks if the mentor has any remaining mentees to remove mentor skills.<br>
+	 * Finally, it updates the UI for both players.
+	 * @param event The {@code OnPlayerMenteeLeft} event containing the involved players.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_MENTEE_LEFT)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onMenteeLeft(OnPlayerMenteeLeft event)
@@ -430,6 +523,13 @@ public class MentorGuide extends Script implements IXmlReader
 		player.sendPacket(new ExMentorList(player));
 	}
 	
+	/**
+	 * Handles the logic when a mentee is removed from a mentor.<br>
+	 * It removes specific skills from the player and updates their status.<br>
+	 * If the mentor has no mentees left, it also removes the mentor's harmony skills.<br>
+	 * Finally, it refreshes the mentor's list of mentees.
+	 * @param event The {@code OnPlayerMenteeRemove} event containing the mentor and mentee data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_MENTEE_REMOVE)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onMenteeRemove(OnPlayerMenteeRemove event)
@@ -458,6 +558,11 @@ public class MentorGuide extends Script implements IXmlReader
 		event.getMentor().sendPacket(new ExMentorList(mentor));
 	}
 	
+	/**
+	 * Checks if the {@code Player} has a specific mentee skill.<br>
+	 * Adds the skill to the player if it is currently missing.
+	 * @param player The {@code Player} object to check and update.
+	 */
 	private void handleMenteeSkills(Player player)
 	{
 		// Give mentee's buffs only if he didn't had them.
@@ -468,6 +573,12 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * This method grants specific mentor skills to a {@code Player}.<br>
+	 * It checks if the player already knows the skills before adding them.<br>
+	 * The skills are added only if they are currently missing from the player.
+	 * @param player The {@code Player} who will receive the mentor skills.
+	 */
 	private void handleMentorSkills(Player player)
 	{
 		// Give mentor's buffs only if he didn't had them.
@@ -480,18 +591,27 @@ public class MentorGuide extends Script implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Handles the logic when a mentee character graduates.<br>
+	 * This method removes mentoring buffs and ends the mentor relationship.<br>
+	 * It applies penalties to the mentor and sends graduation rewards to the player.<br>
+	 * The process also updates the status for both players in the game world.
+	 * @param player The {@code Player} who has reached graduation status.
+	 */
 	private void handleGraduateMentee(Player player)
 	{
 		MentorManager.getInstance().cancelAllMentoringBuffs(player);
-		final Mentee mentor = MentorManager.getInstance().getMentor(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final Mentee mentor = MentorManager.getInstance().getMentor(objectId);
 		if (mentor != null)
 		{
-			MentorManager.getInstance().setPenalty(mentor.getObjectId(), PlayerConfig.MENTOR_PENALTY_FOR_MENTEE_COMPLETE);
-			MentorManager.getInstance().deleteMentor(mentor.getObjectId(), player.getObjectId());
+			final int mentorObjectId = mentor.getObjectId();
+			MentorManager.getInstance().setPenalty(mentorObjectId, PlayerConfig.MENTOR_PENALTY_FOR_MENTEE_COMPLETE);
+			MentorManager.getInstance().deleteMentor(mentorObjectId, objectId);
 			if (mentor.isOnline())
 			{
 				mentor.sendPacket(new SystemMessage(SystemMessageId.S1_HAS_AWAKENED_AND_THE_MENTOR_MENTEE_RELATIONSHIP_HAS_ENDED_THE_MENTOR_CANNOT_OBTAIN_ANOTHER_MENTEE_FOR_ONE_DAY_AFTER_THE_MENTEE_S_GRADUATION).addPcName(player));
-				if (MentorManager.getInstance().isAllMenteesOffline(mentor.getObjectId(), player.getObjectId()))
+				if (MentorManager.getInstance().isAllMenteesOffline(mentorObjectId, objectId))
 				{
 					MentorManager.getInstance().cancelAllMentoringBuffs(mentor.getPlayer());
 				}
@@ -505,17 +625,21 @@ public class MentorGuide extends Script implements IXmlReader
 			// Clear mentee status
 			player.sendPacket(new ExMentorList(player));
 			player.sendPacket(new SystemMessage(SystemMessageId.YOUR_MENTOR_MENTEE_RELATIONSHIP_WITH_YOUR_MENTOR_S1_HAS_ENDED_AS_YOU_ARE_AN_AWAKENED_CHARACTER_OF_LV_85_OR_ABOVE_YOU_CAN_NO_LONGER_BE_PAIRED_WITH_A_MENTOR).addPcName(player));
-			sendMail(player.getObjectId(), MENTEE_GRADUATE_TITLE, MENTEE_GRADUATE_BODY, MENTEE_CERT, 1);
+			sendMail(objectId, MENTEE_GRADUATE_TITLE, MENTEE_GRADUATE_BODY, MENTEE_CERT, 1);
 		}
 	}
 	
 	/**
-	 * Verifies if player is mentee and if his current level should reward his mentor and if so sends a mail with reward.
-	 * @param player
+	 * Checks if the {@code Player} is eligible for a level-based reward.<br>
+	 * It verifies that the current level exists in the rewards map.<br>
+	 * It also ensures the player has not already received a reward for this level.<br>
+	 * If all conditions are met, it sends a mail to the mentor with the reward amount.
+	 * @param player The {@code Player} object to check for rewards.
 	 */
 	private void checkLevelForReward(Player player)
 	{
-		if (!MENTEE_COINS.containsKey(player.getLevel()))
+		final int playerLevel = player.getLevel();
+		if (!MENTEE_COINS.containsKey(playerLevel))
 		{
 			return;
 		}
@@ -526,14 +650,24 @@ public class MentorGuide extends Script implements IXmlReader
 			return;
 		}
 		
-		final int amount = MENTEE_COINS.get(player.getLevel());
-		if ((amount > 0) && (player.getVariables().getInt(MENTEE_REWARD_LV_VAR, 0) < player.getLevel()))
+		final int amount = MENTEE_COINS.get(playerLevel);
+		if ((amount > 0) && (player.getVariables().getInt(MENTEE_REWARD_LV_VAR, 0) < playerLevel))
 		{
-			player.getVariables().set(MENTEE_REWARD_LV_VAR, player.getLevel());
-			sendMail(mentor.getObjectId(), LEVEL_UP_TITLE, String.format(LEVEL_UP_BODY, player.getName(), player.getLevel()), MENTEE_MARK, amount);
+			player.getVariables().set(MENTEE_REWARD_LV_VAR, playerLevel);
+			sendMail(mentor.getObjectId(), LEVEL_UP_TITLE, String.format(LEVEL_UP_BODY, player.getName(), playerLevel), MENTEE_MARK, amount);
 		}
 	}
 	
+	/**
+	 * Sends a reward mail to a player.<br>
+	 * This method creates a {@code MailMessage} with specific content and attachments.<br>
+	 * It then uses the {@code MailManager} to deliver the message.
+	 * @param objectId The unique identifier for the recipient.
+	 * @param title The subject line of the mail.
+	 * @param body The main text content of the mail.
+	 * @param itemId The ID of the item to be included as a reward.
+	 * @param amount The quantity of the item to include in the mail.
+	 */
 	private void sendMail(int objectId, String title, String body, int itemId, long amount)
 	{
 		final MailMessage msg = new MailMessage(objectId, title, body, MailType.MENTOR_NPC);
@@ -542,6 +676,11 @@ public class MentorGuide extends Script implements IXmlReader
 		MailManager.getInstance().sendMessage(msg);
 	}
 	
+	/**
+	 * This is the entry point for the {@code MentorGuide} application.<br>
+	 * It initializes a new instance of the {@code MentorGuide} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MentorGuide();

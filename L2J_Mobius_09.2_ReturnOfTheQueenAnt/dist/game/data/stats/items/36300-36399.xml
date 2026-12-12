@@ -41,6 +41,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36309" name="Combat HP Replenishing Potion" type="EtcItem">
 		<!-- Restores 2,500 HP, and the remaining power restores CP. Battleground only. -->
@@ -310,6 +311,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9776" level="1" /> <!-- Freya's Refreshing Breeze (1-h.) -->
 		</skills>
@@ -327,6 +329,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9777" level="1" /> <!-- Pa'agrio's Warm Breeze (1-hour) -->
 		</skills>
@@ -345,6 +348,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9778" level="1" /> <!-- Sweet Chocolate (1-h.) -->
 		</skills>
@@ -363,6 +367,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9779" level="1" /> <!-- Returning Hero's Vitality Replenishing Juice -->
 		</skills>
@@ -381,6 +386,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9780" level="1" /> <!-- Pirate Elixir (1-h.) -->
 		</skills>
@@ -484,6 +490,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36340" name="Medal of Victory" additionalName="Event" type="EtcItem">
 		<!-- Medal used in the festival hosted by Amadeo Cadmus, the king of Aden. There are the Medal of Glory, the Medal of Victory and the Medal of Friendship. Event Manager Cocoring can exchange it for a Golden Chest for you. -->
@@ -492,6 +499,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36341" name="Medal of Friendship" additionalName="Event" type="EtcItem">
 		<!-- Medal used in the festival hosted by Amadeo Cadmus, the king of Aden. There are the Medal of Glory, the Medal of Victory and the Medal of Friendship. Event Manager Cocoring can exchange it for a Golden Chest for you. -->
@@ -500,6 +508,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36342" name="Agathion Bracelet" additionalName="Jr. Cocoring" type="Armor">
 		<!-- Bracelet received from Event Manager Cocoring. When you wear it, you can summon Agathion Jr. Cocoring. This agathion can take away one of the three medals (the Medal of Glory, the Medal of Victory and the Medal of Friendship) from a monster every hour for 5 h. after being summoned. Your Vitality recovers when stay in a Peaceful Zone wearing this bracelet. -->
@@ -579,6 +588,7 @@
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hair2" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36349" name="Bracelet of Glory: Glory" additionalName="Event" type="Armor">
 		<!-- A reward for the Aden Golden Medal Event. Unlocks 5 talisman slots when equipped. MP +216, STR +1, INT +1. -->
@@ -818,6 +828,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36395" min="1" max="1" chance="100" /> <!-- Golden Chest (Reward) -->
 		</capsuled_items>
@@ -828,6 +839,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36368" name="Treasure Chest" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Small Reward Box for your help in the reconstruction of Aden. -->
@@ -836,6 +848,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36369" name="Hero's Treasure Chest" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Reward Box for your great help in the reconstruction of Aden. -->
@@ -844,6 +857,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36370" name="Hair Accessory Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing hair accessory. -->
@@ -852,6 +866,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36371" name="Pendant Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing pendant that enchants a hair accessory. -->
@@ -860,6 +875,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36372" name="Double-click to obtain S-grade enchant scroll." additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Double-click to obtain S-grade enchant scroll. -->
@@ -868,6 +884,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36373" name="R-grade Enchant Scroll Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing R-grade enchant scroll. -->
@@ -876,6 +893,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36374" name="Attribute Stone Fragment Box" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing attribute stone. -->
@@ -884,6 +902,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36375" name="Ingredient Box" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing various materials required for item crafting. -->
@@ -892,6 +911,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36376" name="Hero's Enchant Stone Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Double-click to obtain Enchant Stone. -->
@@ -900,6 +920,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36377" name="Destruction Enchant Scroll Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing Enchant Scroll of Destruction. -->
@@ -908,6 +929,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36378" name="Hero's Giant Enchant Scroll Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing Giant's Enchant Scroll. -->
@@ -916,6 +938,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36379" name="Hero's Blessed Enchant Scroll Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing Hero's Blessed Enchant Scroll. -->
@@ -924,6 +947,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36380" name="Hero's Unbind Scroll Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Pack containing Unbind Scroll. -->
@@ -932,6 +956,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36381" name="Hero's Attribute Crystal Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing either an attribute crystal or a Super - 60/ 150 ore. -->
@@ -940,6 +965,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36382" name="PK Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing Scroll: PK. -->
@@ -948,6 +974,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36383" name="Reputation Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing Scroll: Reputation. -->
@@ -956,6 +983,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36384" name="Mysterious Shot Pack" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Mysterious R-grade Soulshots/ Spiritshots Box -->
@@ -964,6 +992,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36385" name="Kaliel's Energy Box" additionalName="Aden Reconstruction" type="EtcItem">
 		<!-- Box containing Kaliel's Energy. -->
@@ -972,6 +1001,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36386" name="Giant's Scroll: Enchant R-grade Weapon" type="EtcItem">
 		<!-- For R-grade weapons. P. Atk. +6 for one-handed swords/ blunts/ staffs, daggers, spears. P. Atk. +7 for two-handed swords/ blunts/ staffs, dual daggers, dual swords, fists, crossbows. P. Atk. +12 for bows. M. Atk. +5 for all weapons. Starting from +4, P./ M. Atk. bonus is greatly increased (more so in case of blessed weapons). The enchanting is random from +1 to +3. Cannot be used with weapons enchanted to +30 or higher. -->
@@ -1085,6 +1115,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36393" name="Returner's Soul" type="EtcItem">
 		<!-- Soul of those who resurrected and returned with Travis. Take this to the Aden Vanguard Quartermaster at the border of the Cemetery and the Seal of Shillien to get a reward. -->
@@ -1096,6 +1127,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36394" name="Praetorian's Supply Box" type="EtcItem">
 		<!-- Small reward received for killing those who resurrected and returned with Travis. Double-click to use it. Cannot be used in the Olympiad. -->
@@ -1111,6 +1143,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9823" level="1" /> <!-- Escort's Supply Box -->
 		</skills>
@@ -1121,6 +1154,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36396" name="Energy Drink Pack" type="EtcItem">
 		<!-- Each energy drink pack randomly contains 1 of 5 different energy drinks. Open the pack to receive 3 units of one energy drink. -->
@@ -1134,6 +1168,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36334" min="3" max="3" chance="20" /> <!-- Adrenaline Energy Drink - Event -->
 			<item id="36335" min="3" max="3" chance="20" /> <!-- Caffeine Energy Drink - Event -->
@@ -1150,6 +1185,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36398" name="Chest of Victory" type="EtcItem">
 		<!-- Chest of Victory given by Cocoring to celebrate the winning of the glorious silver medal. Double-click to receive a Medal of Glory/ Victory/ Friendship at a certain probability. -->
@@ -1159,6 +1195,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36399" name="Chest of Friendship" type="EtcItem">
 		<!-- Chest of Friendship given by Cocoring to celebrate the winning of the glorious gold medal. Double-click to receive a Medal of Glory/ Victory/ Friendship at a certain probability. -->
@@ -1168,5 +1205,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

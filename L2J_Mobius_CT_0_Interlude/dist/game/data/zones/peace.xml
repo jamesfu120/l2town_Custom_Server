@@ -494,7 +494,7 @@
 		<node X="50535" Y="189487" />
 		<node X="47639" Y="191052" />
 	</zone>
-	<zone name="giran_port3" type="PeaceZone" shape="NPoly" minZ="-3606" maxZ="-3106"> <!-- [21_23] -->
+	<zone name="giran_port3" type="PeaceZone" shape="NPoly" minZ="-3625" maxZ="-3106"> <!-- [21_23] -->
 		<node X="43935" Y="187891" />
 		<node X="45949" Y="186815" />
 		<node X="46215" Y="187346" />
@@ -675,19 +675,18 @@
 		<node X="-112720" Y="-248199" />
 		<node X="-116354" Y="-248217" />
 	</zone>
-	<zone name="primeval_peace1" type="PeaceZone" shape="NPoly" minZ="-4290" maxZ="-1290"> <!-- [20_17] -->
-		<node X="10408" Y="-27395" />
-		<node X="12065" Y="-25334" />
-		<node X="12223" Y="-23159" />
-		<node X="10424" Y="-22340" />
-		<node X="9566" Y="-23131" />
-		<node X="9290" Y="-24261" />
-	</zone>
-	<zone name=" primeval_peace2" type="PeaceZone" shape="NPoly" minZ="-4792" maxZ="208"> <!-- [20_17] -->
-		<node X="4850" Y="-4736" />
-		<node X="7294" Y="-4712" />
-		<node X="8529" Y="-820" />
-		<node X="3615" Y="-737" />
+	<zone name="primeval_isle_peace1" type="PeaceZone" shape="NPoly" minZ="-4000" maxZ="-3300"> <!-- [20_17] -->
+		<node X="4058" Y="-23388" />
+		<node X="5262" Y="-24888" />
+		<node X="9196" Y="-25427" />
+		<node X="11227" Y="-25677" />
+		<node X="11964" Y="-25048" />
+		<node X="12320" Y="-23600" />
+		<node X="11146" Y="-22678" />
+		<node X="9612" Y="-22964" />
+		<node X="8624" Y="-22785" />
+		<node X="7186" Y="-22644" />
+		<node X="3666" Y="-22831" />
 	</zone>
 	<zone name="space_of_dimension_peace1" type="PeaceZone" shape="NPoly" minZ="-6964" maxZ="-6064"> <!-- [16_12] -->
 		<node X="-115441" Y="-182134" />

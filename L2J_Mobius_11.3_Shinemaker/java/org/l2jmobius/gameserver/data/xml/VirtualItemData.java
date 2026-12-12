@@ -32,20 +32,26 @@ import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.data.holders.VirtualItemHolder;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author CostyKiller, Notorion
+ * This class handles the loading and parsing of virtual item data from XML files.<br>
+ * It maps configuration values to {@code VirtualItemHolder} objects for use in the game server.
+ * @author CostyKiller
  */
 public class VirtualItemData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(VirtualItemData.class.getName());
 	
 	private static final Map<Integer, VirtualItemHolder> VIRTUAL_ITEMS = new HashMap<>();
-	private static final Map<Integer, Map<Integer, VirtualItemHolder>> VIRTUAL_ITEM_STATS = new HashMap<>();
 	
+	/**
+	 * This is the default constructor for {@code VirtualItemData}.<br>
+	 * It initializes the data object and checks if illusory equipment is enabled.<br>
+	 * If enabled, it calls the {@code load()} method to populate the items.
+	 */
 	protected VirtualItemData()
 	{
 		if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
@@ -54,11 +60,16 @@ public class VirtualItemData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the virtual item data from the configuration files.<br>
+	 * This method clears existing data before parsing new values.<br>
+	 * It checks if {@code IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED} is true before loading.<br>
+	 * A log message is printed to indicate the number of items loaded or if the system is disabled.
+	 */
 	@Override
 	public void load()
 	{
 		VIRTUAL_ITEMS.clear();
-		VIRTUAL_ITEM_STATS.clear();
 		
 		if (IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_ENABLED)
 		{
@@ -75,6 +86,12 @@ public class VirtualItemData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load virtual items.<br>
+	 * It reads data from the XML file and populates the internal item map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -111,59 +128,41 @@ public class VirtualItemData implements IXmlReader
 								itemId = parseInteger(attrs, "itemId");
 								enchant = parseInteger(attrs, "enchant");
 								costVISPoint = parseInteger(attrs, "costVISPoint");
-								if (isValidVirtualStat(slot, itemId, enchant))
-								{
-									VIRTUAL_ITEM_STATS.computeIfAbsent(indexMain, k -> new HashMap<>()).put(indexSub, new VirtualItemHolder(indexMain, slot, indexSub, itemId, enchant, costVISPoint));
-								}
 							}
 						}
 						
-						if (isValidVirtualStat(slot, itemId, enchant))
+						final ItemTemplate itemTemplate = ItemData.getInstance().getTemplate(itemId);
+						if (itemTemplate != null)
 						{
 							final VirtualItemHolder template = new VirtualItemHolder(indexMain, slot, indexSub, itemId, enchant, costVISPoint);
 							VIRTUAL_ITEMS.put(indexMain, template);
 						}
 						else
 						{
-							LOGGER.warning(getClass().getSimpleName() + ": Could not find " + (slot == 0 ? "skill" : "item template") + " for id " + itemId);
+							LOGGER.warning(getClass().getSimpleName() + ": Could not find item template for id " + itemId);
 						}
 					}
 				}
 			}
 		}
-		
-		IllusoryEquipmentManager.getInstance().initEventLifecycle();
-	}
-	
-	private static boolean isValidVirtualStat(long slot, int id, int enchant)
-	{
-		if (slot == 0)
-		{
-			return SkillData.getInstance().getSkill(id, Math.max(1, enchant)) != null;
-		}
-		return ItemData.getInstance().getTemplate(id) != null;
 	}
 	
 	/**
-	 * Retrieves the virtual item ID associated with a specified virtual item index.
-	 * @param mainIndex the unique index of the virtual item to retrieve the item ID for
-	 * @return the virtual item ID, or {@code 0} if no virtual item is associated with the specified index
+	 * Retrieves a specific virtual item based on its index.<br>
+	 * This method looks up the data in the internal map.
+	 * @param mainIndex The unique identifier for the virtual item.
+	 * @return The {@code VirtualItemHolder} associated with the given index, or {@code null} if not found.
 	 */
 	public VirtualItemHolder getVirtualItem(int mainIndex)
 	{
 		return VIRTUAL_ITEMS.get(mainIndex);
 	}
 	
-	public VirtualItemHolder getVirtualItem(int mainIndex, int subIndex)
-	{
-		final Map<Integer, VirtualItemHolder> subs = VIRTUAL_ITEM_STATS.get(mainIndex);
-		return subs != null ? subs.get(subIndex) : null;
-	}
-	
 	/**
-	 * Retrieves the virtual item ID associated with a specified virtual item index.
-	 * @param mainIndex the unique index of the virtual item to retrieve the item ID for
-	 * @return the virtual item ID, or {@code 0} if no virtual item is associated with the specified index
+	 * Retrieves the unique item ID for a specific virtual item.<br>
+	 * This method looks up the item based on its provided index.
+	 * @param mainIndex The index of the virtual item to look up.
+	 * @return The {@code int} ID of the requested virtual item.
 	 */
 	public int getVirtualItemId(int mainIndex)
 	{
@@ -171,9 +170,10 @@ public class VirtualItemData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the virtual item enchant level associated with a specified virtual item ID.
-	 * @param mainIndex the unique ID of the virtual item to retrieve the enchant level for
-	 * @return the enchant level of the virtual item, or {@code 0} if no virtual item is associated with the specified ID
+	 * Retrieves the enchantment level of a virtual item.<br>
+	 * This method looks up the item using the provided index.
+	 * @param mainIndex The unique identifier for the virtual item.
+	 * @return The enchantment value of the requested item.
 	 */
 	public int getVirtualItemEnchant(int mainIndex)
 	{
@@ -181,14 +181,20 @@ public class VirtualItemData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a collection of all available virtual items data.
-	 * @return a collection of {@code RelicDataHolder} objects representing all virtual items
+	 * Retrieves all loaded virtual items.<br>
+	 * This method returns a collection of every {@code VirtualItemHolder} stored in the system.
+	 * @return A {@code Collection} containing all {@code VirtualItemHolder} objects.
 	 */
 	public Collection<VirtualItemHolder> getVirtualItems()
 	{
 		return VIRTUAL_ITEMS.values();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code VirtualItemData}.<br>
+	 * Use this method to access the global data manager.
+	 * @return The single instance of {@code VirtualItemData}.
+	 */
 	public static VirtualItemData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

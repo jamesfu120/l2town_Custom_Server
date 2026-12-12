@@ -23,14 +23,14 @@ package quests.Q00585_CantGoAgainstTheTime;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Can't Go Against the Time (585)
  * @URL https://l2wiki.com/Can%27t_Go_Against_the_Time
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00585_CantGoAgainstTheTime extends Quest
 {
@@ -98,15 +98,25 @@ public class Q00585_CantGoAgainstTheTime extends Quest
 			}
 			case "32921-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32921-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveAdena(player, 536520, true);
 				addExpAndSp(player, 429526470, 429510);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -148,7 +158,7 @@ public class Q00585_CantGoAgainstTheTime extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

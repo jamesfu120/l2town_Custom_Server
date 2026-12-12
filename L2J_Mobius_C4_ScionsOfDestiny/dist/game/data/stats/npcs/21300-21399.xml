@@ -1098,7 +1098,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4579" level="7" /> <!-- Bleed -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="30882" sp="3138" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -1174,7 +1174,7 @@
 			<skill name="Buff1" id="4074" level="2" /> <!-- NPC Haste -->
 			<skill name="Buff2" id="4096" level="3" /> <!-- NPC Hawkeye -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17218" sp="1772" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -1250,7 +1250,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="7" /> <!-- Stun -->
 			<skill name="PhysicalSpecial" id="4073" level="7" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="17942" sp="1846" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -1662,7 +1662,7 @@
 			<skill name="SelfRangeDDMagic" id="4072" level="8" /> <!-- Stun -->
 			<skill name="PhysicalSpecial" id="4073" level="8" /> <!-- Stun -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="18941" sp="1998" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -1806,7 +1806,7 @@
 			<skill name="Buff1" id="4074" level="2" /> <!-- NPC Haste -->
 			<skill name="Buff2" id="4099" level="2" /> <!-- NPC Berserk -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="22270" sp="2380" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -2029,7 +2029,7 @@
 			<param name="FriendShip5" value="7215" /> <!-- Mark of Ketra's Alliance - Level 5 -->
 			<skill name="PhysicalSpecial" id="4032" level="8" /> <!-- NPC Strike -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="18030" sp="1950" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -2101,7 +2101,7 @@
 			<param name="FriendShip5" value="7215" /> <!-- Mark of Ketra's Alliance - Level 5 -->
 			<skill name="PhysicalSpecial" id="4073" level="8" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="18030" sp="1950" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -2326,7 +2326,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="21329" level="79" type="Monster" name="Ketra Orc Shaman">
+	<npc id="21329" level="78" type="Monster" name="Ketra Orc Shaman">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -2352,7 +2352,7 @@
 		<acquire exp="19409" sp="2206" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="10" />
@@ -2423,7 +2423,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21330" level="79" type="Monster" name="Grazing Kookaburra">
+	<npc id="21330" level="78" type="Monster" name="Grazing Kookaburra">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="30" />
@@ -2435,12 +2435,12 @@
 			<param name="FriendShip5" value="7215" /> <!-- Mark of Ketra's Alliance - Level 5 -->
 			<skill name="PhysicalSpecial" id="4073" level="8" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="18500" sp="2102" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="20" />
@@ -2497,7 +2497,7 @@
 			<height normal="31" grown="38" />
 		</collision>
 	</npc>
-	<npc id="21331" level="80" type="Monster" name="Ketra Orc Warrior">
+	<npc id="21331" level="78" type="Monster" name="Ketra Orc Warrior">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2519,7 +2519,7 @@
 		<acquire exp="17690" sp="2088" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="36" />
@@ -2581,7 +2581,7 @@
 			<height normal="24" grown="28.8" />
 		</collision>
 	</npc>
-	<npc id="21332" level="80" type="Monster" name="Ketra Orc Lieutenant">
+	<npc id="21332" level="78" type="Monster" name="Ketra Orc Lieutenant">
 		<parameters>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="54" />
@@ -2605,7 +2605,7 @@
 		<acquire exp="19811" sp="2338" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="50" critical="1" accuracy="11" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="24" />
@@ -2666,7 +2666,7 @@
 			<height normal="38.5" grown="46.2" />
 		</collision>
 	</npc>
-	<npc id="21333" level="80" type="Monster" name="Grazing Windsus">
+	<npc id="21333" level="78" type="Monster" name="Grazing Windsus">
 		<parameters>
 			<param name="MoveAroundSocial" value="95" />
 			<param name="MoveAroundSocial1" value="95" />
@@ -2683,7 +2683,7 @@
 		<acquire exp="18967" sp="2266" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="35" />
@@ -2739,7 +2739,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="21334" level="80" type="Monster" name="Ketra Orc Medium">
+	<npc id="21334" level="78" type="Monster" name="Ketra Orc Medium">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -2766,7 +2766,7 @@
 		<acquire exp="28392" sp="3390" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="10" />
@@ -2825,7 +2825,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21335" level="80" type="Monster" name="Ketra Orc Elite Soldier">
+	<npc id="21335" level="78" type="Monster" name="Ketra Orc Elite Soldier">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2847,7 +2847,7 @@
 		<acquire exp="18299" sp="2212" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="45" />
@@ -2900,7 +2900,7 @@
 			<height normal="29" />
 		</collision>
 	</npc>
-	<npc id="21336" level="80" type="Monster" name="Ketra Orc White Captain">
+	<npc id="21336" level="78" type="Monster" name="Ketra Orc White Captain">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2924,7 +2924,7 @@
 		<acquire exp="21517" sp="2600" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="33" />
@@ -2987,7 +2987,7 @@
 			<height normal="28.8" />
 		</collision>
 	</npc>
-	<npc id="21337" level="80" type="Monster" name="Grazing Elder Buffalo">
+	<npc id="21337" level="78" type="Monster" name="Grazing Elder Buffalo">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="30" />
@@ -2999,12 +2999,12 @@
 			<param name="FriendShip5" value="7215" /> <!-- Mark of Ketra's Alliance - Level 5 -->
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="19915" sp="2434" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="20" />
@@ -3060,7 +3060,7 @@
 			<height normal="31" grown="38" />
 		</collision>
 	</npc>
-	<npc id="21338" level="80" type="Monster" name="Ketra Orc Seer">
+	<npc id="21338" level="78" type="Monster" name="Ketra Orc Seer">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -3086,7 +3086,7 @@
 		<acquire exp="26205" sp="3204" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="10" />
@@ -3152,7 +3152,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21339" level="80" type="Monster" name="Ketra Orc General">
+	<npc id="21339" level="78" type="Monster" name="Ketra Orc General">
 		<parameters>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="54" />
@@ -3175,7 +3175,7 @@
 		<acquire exp="19952" sp="2468" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="50" critical="1" accuracy="15" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="373.969485" magical="261.022284" evasion="2" />
 			<speed>
 				<walk ground="24" />
@@ -3236,7 +3236,7 @@
 			<height normal="46.2" />
 		</collision>
 	</npc>
-	<npc id="21340" level="80" type="Monster" name="Ketra Orc Battalion Commander">
+	<npc id="21340" level="78" type="Monster" name="Ketra Orc Battalion Commander">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="54" />
@@ -3259,7 +3259,7 @@
 		<acquire exp="19952" sp="2468" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="373.969485" magical="261.022284" evasion="2" shield="179" shieldRate="20" />
 			<speed>
 				<walk ground="27" />
@@ -3320,7 +3320,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="21341" level="80" type="Monster" name="Grazing Elder Kookaburra">
+	<npc id="21341" level="78" type="Monster" name="Grazing Elder Kookaburra">
 		<parameters>
 			<param name="MoveAroundSocial" value="72" />
 			<param name="MoveAroundSocial1" value="30" />
@@ -3332,12 +3332,12 @@
 			<param name="FriendShip5" value="7215" /> <!-- Mark of Ketra's Alliance - Level 5 -->
 			<skill name="PhysicalSpecial" id="4580" level="9" /> <!-- Decrease P. Atk. -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="20888" sp="2614" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="268.304676" evasion="7" />
 			<speed>
 				<walk ground="23" />
@@ -3396,7 +3396,7 @@
 			<height normal="26.4" />
 		</collision>
 	</npc>
-	<npc id="21342" level="80" type="Monster" name="Ketra Orc Grand Seer">
+	<npc id="21342" level="78" type="Monster" name="Ketra Orc Grand Seer">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -3423,7 +3423,7 @@
 		<acquire exp="27485" sp="3440" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="16" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="268.304676" evasion="7" />
 			<speed>
 				<walk ground="10" />
@@ -3483,7 +3483,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21343" level="80" type="Monster" name="Ketra Commander">
+	<npc id="21343" level="78" type="Monster" name="Ketra Commander">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="54" />
@@ -3508,7 +3508,7 @@
 		<acquire exp="31181" sp="3724" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="27" />
@@ -3562,7 +3562,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="21344" level="80" type="Monster" name="Ketra Elite Guard">
+	<npc id="21344" level="78" type="Monster" name="Ketra Elite Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -3582,7 +3582,7 @@
 		<acquire exp="21176" sp="2500" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="33" />
@@ -3638,7 +3638,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="21345" level="80" type="Monster" name="Ketra's Head Shaman">
+	<npc id="21345" level="78" type="Monster" name="Ketra's Head Shaman">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -3663,7 +3663,7 @@
 		<acquire exp="23500" sp="2942" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="16" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="268.304676" evasion="7" />
 			<speed>
 				<walk ground="10" />
@@ -3719,7 +3719,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21346" level="80" type="Monster" name="Ketra's Head Guard">
+	<npc id="21346" level="78" type="Monster" name="Ketra's Head Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="54" />
@@ -3739,7 +3739,7 @@
 		<acquire exp="23346" sp="2888" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="50" critical="1" accuracy="15" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="373.969485" magical="261.022284" evasion="2" />
 			<speed>
 				<walk ground="24" />
@@ -3795,7 +3795,7 @@
 			<height normal="38.5" grown="46.2" />
 		</collision>
 	</npc>
-	<npc id="21347" level="80" type="Monster" name="Ketra Prophet">
+	<npc id="21347" level="78" type="Monster" name="Ketra Prophet">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -3825,7 +3825,7 @@
 		<acquire exp="35703" sp="4578" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="50" critical="1" accuracy="18" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="410.87895" magical="295.9938" evasion="9" />
 			<speed>
 				<walk ground="10" />
@@ -3883,7 +3883,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="21348" level="80" type="Monster" name="Prophet's Guard">
+	<npc id="21348" level="78" type="Monster" name="Prophet's Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="54" />
@@ -3903,7 +3903,7 @@
 		<acquire exp="24471" sp="3100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="50" critical="1" accuracy="17" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="275.616036" evasion="8" />
 			<speed>
 				<walk ground="24" />
@@ -3954,7 +3954,7 @@
 			<height normal="38.5" grown="46.2" />
 		</collision>
 	</npc>
-	<npc id="21349" level="80" type="Monster" name="Prophet's Aide">
+	<npc id="21349" level="78" type="Monster" name="Prophet's Aide">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -3977,7 +3977,7 @@
 		<acquire exp="24851" sp="3148" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="50" critical="1" accuracy="17" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="275.616036" evasion="8" />
 			<speed>
 				<walk ground="10" />
@@ -4222,7 +4222,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="300">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
@@ -4422,7 +4422,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="21355" level="79" type="Monster" name="Varka Silenos Shaman">
+	<npc id="21355" level="78" type="Monster" name="Varka Silenos Shaman">
 		<parameters>
 			<param name="MoveAroundSocial" value="123" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -4447,7 +4447,7 @@
 		<acquire exp="18506" sp="2104" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -4504,7 +4504,7 @@
 			<height normal="39.5" />
 		</collision>
 	</npc>
-	<npc id="21356" level="79" type="Monster" name="Grazing Nepenthes">
+	<npc id="21356" level="78" type="Monster" name="Grazing Nepenthes">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -4523,7 +4523,7 @@
 		<acquire exp="18500" sp="2102" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="48" />
@@ -4544,7 +4544,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="1000" clanHelpRange="300">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
@@ -4579,7 +4579,7 @@
 			<height normal="43.5" />
 		</collision>
 	</npc>
-	<npc id="21357" level="80" type="Monster" name="Varka Silenos Priest">
+	<npc id="21357" level="78" type="Monster" name="Varka Silenos Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -4602,7 +4602,7 @@
 		<acquire exp="19539" sp="2306" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -4659,7 +4659,7 @@
 			<height normal="41.5" />
 		</collision>
 	</npc>
-	<npc id="21358" level="80" type="Monster" name="Varka Silenos Warrior">
+	<npc id="21358" level="78" type="Monster" name="Varka Silenos Warrior">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -4683,7 +4683,7 @@
 		<acquire exp="20479" sp="2418" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="34" />
@@ -4744,7 +4744,7 @@
 			<height normal="41" />
 		</collision>
 	</npc>
-	<npc id="21359" level="80" type="Monster" name="Grazing Bandersnatch">
+	<npc id="21359" level="78" type="Monster" name="Grazing Bandersnatch">
 		<parameters>
 			<param name="MoveAroundSocial" value="78" />
 			<param name="MoveAroundSocial1" value="78" />
@@ -4758,12 +4758,12 @@
 			<param name="SoulShotRate" value="30" />
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="18967" sp="2266" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="30" />
@@ -4782,7 +4782,7 @@
 			<skill id="4416" level="3" /> <!-- Beasts -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="300" clanHelpRange="300">
+		<ai aggroRange="1000" clanHelpRange="300">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
@@ -4817,7 +4817,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="21360" level="80" type="Monster" name="Varka Silenos Medium">
+	<npc id="21360" level="78" type="Monster" name="Varka Silenos Medium">
 		<parameters>
 			<param name="MoveAroundSocial" value="123" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -4843,7 +4843,7 @@
 		<acquire exp="30214" sp="3608" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -4901,7 +4901,7 @@
 			<height normal="39.5" />
 		</collision>
 	</npc>
-	<npc id="21361" level="80" type="Monster" name="Varka Silenos Magus">
+	<npc id="21361" level="78" type="Monster" name="Varka Silenos Magus">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -4924,7 +4924,7 @@
 		<acquire exp="18299" sp="2212" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -4980,7 +4980,7 @@
 			<height normal="55.2" />
 		</collision>
 	</npc>
-	<npc id="21362" level="80" type="Monster" name="Varka Silenos Officer">
+	<npc id="21362" level="78" type="Monster" name="Varka Silenos Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -5004,7 +5004,7 @@
 		<acquire exp="21517" sp="2600" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="25" />
@@ -5066,7 +5066,7 @@
 			<height normal="42.5" />
 		</collision>
 	</npc>
-	<npc id="21363" level="80" type="Monster" name="Grazing Flava">
+	<npc id="21363" level="78" type="Monster" name="Grazing Flava">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -5085,7 +5085,7 @@
 		<acquire exp="19915" sp="2434" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="30" />
@@ -5147,7 +5147,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="21364" level="80" type="Monster" name="Varka Silenos Seer">
+	<npc id="21364" level="78" type="Monster" name="Varka Silenos Seer">
 		<parameters>
 			<param name="MoveAroundSocial" value="123" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -5172,7 +5172,7 @@
 		<acquire exp="25234" sp="3086" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -5237,7 +5237,7 @@
 			<height normal="39.5" />
 		</collision>
 	</npc>
-	<npc id="21365" level="80" type="Monster" name="Varka Silenos Great Magus">
+	<npc id="21365" level="78" type="Monster" name="Varka Silenos Great Magus">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -5260,7 +5260,7 @@
 		<acquire exp="21912" sp="2710" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="34" />
@@ -5322,7 +5322,7 @@
 			<height normal="49.2" />
 		</collision>
 	</npc>
-	<npc id="21366" level="80" type="Monster" name="Varka Silenos General">
+	<npc id="21366" level="78" type="Monster" name="Varka Silenos General">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -5346,7 +5346,7 @@
 		<acquire exp="24180" sp="2992" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="25" />
@@ -5404,7 +5404,7 @@
 			<height normal="42.5" />
 		</collision>
 	</npc>
-	<npc id="21367" level="80" type="Monster" name="Grazing Elder Antelope">
+	<npc id="21367" level="78" type="Monster" name="Grazing Elder Antelope">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5423,7 +5423,7 @@
 		<acquire exp="20888" sp="2614" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="45" />
@@ -5477,7 +5477,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="21368" level="80" type="Monster" name="Varka Silenos Great Seer">
+	<npc id="21368" level="78" type="Monster" name="Varka Silenos Great Seer">
 		<parameters>
 			<param name="MoveAroundSocial" value="123" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -5503,7 +5503,7 @@
 		<acquire exp="32253" sp="4038" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -5561,7 +5561,7 @@
 			<height normal="39.5" />
 		</collision>
 	</npc>
-	<npc id="21369" level="80" type="Monster" name="Varka's Commander">
+	<npc id="21369" level="78" type="Monster" name="Varka's Commander">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -5587,7 +5587,7 @@
 		<acquire exp="30331" sp="3622" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="25" />
@@ -5643,7 +5643,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="21370" level="80" type="Monster" name="Varka's Elite Guard">
+	<npc id="21370" level="78" type="Monster" name="Varka's Elite Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -5663,7 +5663,7 @@
 		<acquire exp="21988" sp="2596" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="34" />
@@ -5720,7 +5720,7 @@
 			<height normal="41" />
 		</collision>
 	</npc>
-	<npc id="21371" level="80" type="Monster" name="Varka's Head Magus">
+	<npc id="21371" level="78" type="Monster" name="Varka's Head Magus">
 		<parameters>
 			<param name="MoveAroundSocial" value="123" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -5744,7 +5744,7 @@
 		<acquire exp="23500" sp="2942" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -5800,7 +5800,7 @@
 			<height normal="39.5" />
 		</collision>
 	</npc>
-	<npc id="21372" level="80" type="Monster" name="Varka's Head Guard">
+	<npc id="21372" level="78" type="Monster" name="Varka's Head Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -5820,7 +5820,7 @@
 		<acquire exp="23346" sp="2888" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" shield="179" shieldRate="20" />
 			<speed>
 				<walk ground="44" />
@@ -5876,7 +5876,7 @@
 			<height normal="38" />
 		</collision>
 	</npc>
-	<npc id="21373" level="80" type="Monster" name="Varka's Prophet">
+	<npc id="21373" level="78" type="Monster" name="Varka's Prophet">
 		<parameters>
 			<param name="MoveAroundSocial" value="123" />
 			<param name="MoveAroundSocial1" value="123" />
@@ -5904,7 +5904,7 @@
 		<acquire exp="34378" sp="4408" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -5961,7 +5961,7 @@
 			<height normal="47.5" />
 		</collision>
 	</npc>
-	<npc id="21374" level="80" type="Monster" name="Prophet Guard">
+	<npc id="21374" level="78" type="Monster" name="Prophet Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -5981,7 +5981,7 @@
 		<acquire exp="24471" sp="3100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" shield="183" shieldRate="20" />
 			<speed>
 				<walk ground="34" />
@@ -6031,7 +6031,7 @@
 			<height normal="41" />
 		</collision>
 	</npc>
-	<npc id="21375" level="80" type="Monster" name="Disciple of Prophet">
+	<npc id="21375" level="78" type="Monster" name="Disciple of Prophet">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -6052,7 +6052,7 @@
 		<acquire exp="23583" sp="2988" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
-			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="332.70061" magical="243.45587" />
 			<speed>
 				<walk ground="36" />
@@ -6115,7 +6115,7 @@
 			<skill name="PhysicalSpecial" id="4579" level="8" /> <!-- Bleed -->
 			<skill name="SelfExplosion" id="4614" level="8" /> <!-- NPC Death Bomb -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="35269" sp="3860" />
@@ -6187,7 +6187,7 @@
 			<skill name="PhysicalSpecial" id="4580" level="8" /> <!-- Decrease P. Atk. -->
 			<skill name="SelfExplosion" id="4614" level="8" /> <!-- NPC Death Bomb -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="148" /> <!-- rhand: Sword of Valhalla -->
 		<acquire exp="34521" sp="3775" />
@@ -6255,7 +6255,7 @@
 			<height normal="38" />
 		</collision>
 	</npc>
-	<npc id="21378" level="79" type="Monster" name="Scarlet Stakato Noble">
+	<npc id="21378" level="78" type="Monster" name="Scarlet Stakato Noble">
 		<parameters>
 			<param name="MoveAroundSocial" value="62" />
 			<param name="MoveAroundSocial1" value="62" />
@@ -6267,13 +6267,13 @@
 			<skill name="PhysicalSpecial" id="4581" level="8" /> <!-- Hold -->
 			<skill name="SelfExplosion" id="4614" level="8" /> <!-- NPC Death Bomb -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="235" /> <!-- rhand: Bloody Orchid -->
 		<acquire exp="47908" sp="5445" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="5" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="25" />
@@ -6329,7 +6329,7 @@
 			<height normal="39" />
 		</collision>
 	</npc>
-	<npc id="21379" level="79" type="Monster" name="Tepra Scorpion">
+	<npc id="21379" level="78" type="Monster" name="Tepra Scorpion">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -6345,7 +6345,7 @@
 		<acquire exp="34597" sp="3930" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="8" accuracy="1" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="37" />
@@ -6406,7 +6406,7 @@
 			<height normal="52.8" />
 		</collision>
 	</npc>
-	<npc id="21380" level="79" type="Monster" name="Tepra Scarab">
+	<npc id="21380" level="78" type="Monster" name="Tepra Scarab">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -6422,7 +6422,7 @@
 		<acquire exp="35275" sp="4010" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="45" />
@@ -6482,7 +6482,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="21381" level="80" type="Monster" name="Assassin Beetle">
+	<npc id="21381" level="78" type="Monster" name="Assassin Beetle">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -6501,7 +6501,7 @@
 		<acquire exp="39993" sp="4720" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" />
 			<speed>
 				<walk ground="45" />
@@ -6561,7 +6561,7 @@
 			<height normal="54.5" />
 		</collision>
 	</npc>
-	<npc id="21382" level="80" type="Monster" name="Mercenary of Destruction">
+	<npc id="21382" level="78" type="Monster" name="Mercenary of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="215" />
 			<param name="MoveAroundSocial1" value="215" />
@@ -6581,7 +6581,7 @@
 		<acquire exp="49338" sp="5825" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="40" />
@@ -6645,7 +6645,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="21383" level="80" type="Monster" name="Knight of Destruction">
+	<npc id="21383" level="78" type="Monster" name="Knight of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -6664,7 +6664,7 @@
 		<acquire exp="49414" sp="5835" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="5" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="80" />
@@ -6727,7 +6727,7 @@
 			<height normal="28.5" />
 		</collision>
 	</npc>
-	<npc id="21384" level="80" type="Monster" name="Necromancer of Destruction">
+	<npc id="21384" level="78" type="Monster" name="Necromancer of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="114" />
 			<param name="MoveAroundSocial1" value="114" />
@@ -6744,7 +6744,7 @@
 		<acquire exp="42375" sp="5060" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -6806,7 +6806,7 @@
 			<height normal="48" />
 		</collision>
 	</npc>
-	<npc id="21385" level="80" type="Monster" name="Lavastone Golem">
+	<npc id="21385" level="78" type="Monster" name="Lavastone Golem">
 		<parameters>
 			<param name="MoveAroundSocial" value="116" />
 			<param name="MoveAroundSocial1" value="116" />
@@ -6821,7 +6821,7 @@
 		<acquire exp="40805" sp="4875" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="23" />
@@ -6882,7 +6882,7 @@
 			<height normal="31" />
 		</collision>
 	</npc>
-	<npc id="21386" level="80" type="Monster" name="Magma Golem">
+	<npc id="21386" level="78" type="Monster" name="Magma Golem">
 		<parameters>
 			<param name="MoveAroundSocial" value="135" />
 			<param name="MoveAroundSocial1" value="135" />
@@ -6901,7 +6901,7 @@
 		<acquire exp="43604" sp="5205" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="239.180922" evasion="3" />
 			<speed>
 				<walk ground="13" />
@@ -6962,7 +6962,7 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="21387" level="80" type="Monster" name="Arimanes of Destruction">
+	<npc id="21387" level="78" type="Monster" name="Arimanes of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -6981,7 +6981,7 @@
 		<acquire exp="34764" sp="4200" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="10" critical="8" accuracy="0" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="DUAL" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="35" />
@@ -7044,7 +7044,7 @@
 			<height normal="57.75" grown="69" />
 		</collision>
 	</npc>
-	<npc id="21388" level="80" type="Monster" name="Iblis of Destruction">
+	<npc id="21388" level="78" type="Monster" name="Iblis of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -7060,7 +7060,7 @@
 		<acquire exp="52595" sp="6354" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="246.330714" evasion="4" />
 			<speed>
 				<walk ground="70" />
@@ -7126,7 +7126,7 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="21389" level="80" type="Monster" name="Balrog of Destruction">
+	<npc id="21389" level="78" type="Monster" name="Balrog of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -7144,7 +7144,7 @@
 		<acquire exp="56399" sp="6894" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="37" />
@@ -7207,7 +7207,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="21390" level="80" type="Monster" name="Ashuras of Destruction">
+	<npc id="21390" level="78" type="Monster" name="Ashuras of Destruction">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -7225,7 +7225,7 @@
 		<acquire exp="65068" sp="8052" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="373.969485" magical="261.022284" evasion="2" />
 			<speed>
 				<walk ground="41" />
@@ -7289,7 +7289,7 @@
 			<height normal="49" />
 		</collision>
 	</npc>
-	<npc id="21391" level="80" type="Monster" name="Lavasillisk">
+	<npc id="21391" level="78" type="Monster" name="Lavasillisk">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -7305,7 +7305,7 @@
 		<acquire exp="44980" sp="5496" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="35" />
@@ -7364,7 +7364,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="21392" level="80" type="Monster" name="Blazing Ifrit">
+	<npc id="21392" level="78" type="Monster" name="Blazing Ifrit">
 		<parameters>
 			<param name="MoveAroundSocial" value="124" />
 			<param name="MoveAroundSocial1" value="124" />
@@ -7384,7 +7384,7 @@
 		<acquire exp="64174" sp="7938" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="373.969485" magical="261.022284" evasion="2" />
 			<speed>
 				<walk ground="38" />
@@ -7449,7 +7449,7 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="21393" level="80" type="Monster" name="Magma Drake">
+	<npc id="21393" level="78" type="Monster" name="Magma Drake">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -7469,7 +7469,7 @@
 		<acquire exp="54150" sp="6780" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="7" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="268.304676" evasion="7" />
 			<speed>
 				<walk ground="57" />
@@ -7528,12 +7528,15 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="21394" level="79" type="Monster" name="Lavasaurus">
+	<npc id="21394" level="78" type="Monster" name="Lavasaurus">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="3" />
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -7541,7 +7544,7 @@
 		<acquire exp="43811" sp="4980" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
+			<attack physical="884.2525659" magical="609.868172336" random="10" critical="8" accuracy="1" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="340.4407808" magical="226.669315301277" evasion="1" />
 			<speed>
 				<walk ground="1" />
@@ -7601,12 +7604,15 @@
 			<height normal="75" />
 		</collision>
 	</npc>
-	<npc id="21395" level="80" type="Monster" name="Elder Lavasaurus">
+	<npc id="21395" level="78" type="Monster" name="Elder Lavasaurus">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="3" />
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -7614,7 +7620,7 @@
 		<acquire exp="55669" sp="6804" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
+			<attack physical="985.66600746" magical="699.2575207596" random="10" critical="8" accuracy="5" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="367.3536375" magical="253.534464" evasion="5" />
 			<speed>
 				<walk ground="1" />

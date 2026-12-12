@@ -28,14 +28,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player meets the requirements to cast a fishing skill.<br>
+ * This condition validates specific criteria for {@code Skill} execution related to fishing.
  * @author Mobius
  */
 public class OpFishingCastSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code OpFishingCastSkillCondition}.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpFishingCastSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition verifies if the player is currently in a fishing zone.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the caster is in a fishing zone, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

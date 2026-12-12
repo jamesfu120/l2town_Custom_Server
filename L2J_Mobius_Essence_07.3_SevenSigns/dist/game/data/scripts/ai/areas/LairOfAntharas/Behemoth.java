@@ -22,7 +22,6 @@ package ai.areas.LairOfAntharas;
 
 import java.util.Calendar;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -44,7 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Behemoth AI
+ * Handles the artificial intelligence for the {@code Behemoth} boss.<br>
+ * This class defines the behaviors and actions of the entity within the Lair of Antharas.
  * @URL https://l2central.info/essence/locations/special_zones/antharas_lair/
  */
 public class Behemoth extends Script
@@ -66,6 +66,11 @@ public class Behemoth extends Script
 	private long _lastBehemothAttackSkillTime;
 	private long _lastBehemothFearSkillTime;
 	
+	/**
+	 * Private constructor for the {@code Behemoth} class.<br>
+	 * This constructor initializes the AI behavior and schedules the spawn timer.<br>
+	 * It registers attack IDs and sets up a daily recurring task to trigger {@code onSpawn}.
+	 */
 	private Behemoth()
 	{
 		addKillId(BEHEMOTH, ULTIMATE_BEHEMOTH);
@@ -85,9 +90,35 @@ public class Behemoth extends Script
 		final long calendarTime = calendar.getTimeInMillis();
 		final long startDelay = Math.max(0, calendarTime - currentTime);
 		// LOGGER.info(getClass().getSimpleName() + ": Loaded: Behemoth will spawn at: " + startDelay);
-		ThreadPool.scheduleAtFixedRate(this::onSpawn, startDelay, 86400000); // 86400000 = 1 day
+		// One day between each spawn.
+		startScriptTimer("BEHEMOTH_SPAWN", startDelay, 86400000);
 	}
 	
+	/**
+	 * Handles the timers of the {@code Behemoth} script.<br>
+	 * It runs the daily Behemoth spawn.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} of the timer.
+	 * @param player The {@code Player} of the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "BEHEMOTH_SPAWN":
+			{
+				onSpawn();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic for spawning the Behemoth entity.<br>
+	 * Checks if any active spawns exist in the {@code SpawnTable}.<br>
+	 * Creates a new spawn and broadcasts visual effects if none are found.
+	 */
 	private void onSpawn()
 	{
 		boolean spawnStatus = false;
@@ -129,7 +160,7 @@ public class Behemoth extends Script
 						LOGGER.warning(getClass().getSimpleName() + ": Zone is not initialized properly!");
 					}
 					
-					startQuestTimer("CHECK_ATTACK", 60000, null, null);
+					startScriptTimer("CHECK_ATTACK", 60000);
 				}
 				catch (Exception e)
 				{
@@ -139,10 +170,21 @@ public class Behemoth extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for specific conditions like mount types and skill availability.<br>
+	 * It triggers special skills or behaviors based on the attack context.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summoned unit.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		if ((npc.getId() == BEHEMOTH) || (npc.getId() == ULTIMATE_BEHEMOTH))
+		final int npcId = npc.getId();
+		if ((npcId == BEHEMOTH) || (npcId == ULTIMATE_BEHEMOTH))
 		{
 			if ((attacker.getMountType() == MountType.STRIDER) && !attacker.isAffectedBySkill(ANTI_STRIDER.getSkillId()) && !npc.isSkillDisabled(ANTI_STRIDER.getSkill()))
 			{
@@ -154,6 +196,13 @@ public class Behemoth extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for casting skills on a specific {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast based on combat status.<br>
+	 * The method determines which skill to use based on cooldown timers.<br>
+	 * If conditions are met, it sets the intention to cast the selected skill.
+	 * @param npc The {@code Npc} instance to manage skills for.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow() || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -182,10 +231,19 @@ public class Behemoth extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed.<br>
+	 * This method may trigger the spawning of an Ultimate Behemoth.<br>
+	 * It also removes dead spawns from the database.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if ((npc.getId() == BEHEMOTH) && (getRandom(100) <= 15))
+		final int npcId = npc.getId();
+		if ((npcId == BEHEMOTH) && (getRandom(100) <= 15))
 		{
 			final NpcTemplate template = NpcData.getInstance().getTemplate(ULTIMATE_BEHEMOTH);
 			if (template != null)
@@ -216,7 +274,7 @@ public class Behemoth extends Script
 			}
 		}
 		
-		if (npc.getId() == ULTIMATE_BEHEMOTH)
+		if (npcId == ULTIMATE_BEHEMOTH)
 		{
 			for (Spawn spawn : SpawnTable.getInstance().getSpawns(ULTIMATE_BEHEMOTH))
 			{
@@ -231,6 +289,11 @@ public class Behemoth extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Behemoth} class.<br>
+	 * It initializes a new instance of the {@code Behemoth} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Behemoth();

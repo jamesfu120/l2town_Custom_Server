@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to return observation data.<br>
+ * It provides information regarding entities observed by the player.
+ */
 public class ObservationReturn extends ServerPacket
 {
 	private final Location _loc;
 	
+	/**
+	 * Creates a new {@code ObservationReturn} packet.<br>
+	 * This packet stores the location of an observation.
+	 * @param loc The {@code Location} to be sent to the client.
+	 */
 	public ObservationReturn(Location loc)
 	{
 		_loc = loc;

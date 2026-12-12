@@ -37,7 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillResult;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format (ch) dd c: (id) 0xD0 h: (subid) 0x32 d: skill id d: skill level
+ * Handles the client request to perform a safe enchantment skill.<br>
+ * This packet processes the {@code skillId} and {@code skillLevel} provided by the client.<br>
+ * It validates the requirements before executing the enchantment logic.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillSafe extends ClientPacket
@@ -86,7 +88,7 @@ public class RequestExEnchantSkillSafe extends ClientPacket
 			return;
 		}
 		
-		final Skill skill = SkillData.getInstance().getSkill(_skillId, _skillLevel);
+		final Skill skill = _skillLevel > 100 ? SkillData.getInstance().getSkill(_skillId, SkillData.getInstance().getMaxLevel(_skillId), _skillLevel) : SkillData.getInstance().getSkill(_skillId, _skillLevel);
 		if (skill == null)
 		{
 			return;
@@ -100,7 +102,8 @@ public class RequestExEnchantSkillSafe extends ClientPacket
 			return;
 		}
 		
-		final int beforeEnchantSkillLevel = player.getSkillLevel(_skillId);
+		final Skill knownBefore = player.getKnownSkill(_skillId);
+		final int beforeEnchantSkillLevel = knownBefore == null ? 0 : (knownBefore.getSubLevel() > 0 ? knownBefore.getSubLevel() : knownBefore.getLevel());
 		if (beforeEnchantSkillLevel != s.getMinSkillLevel(_skillLevel))
 		{
 			return;
@@ -166,7 +169,8 @@ public class RequestExEnchantSkillSafe extends ClientPacket
 			
 			player.updateUserInfo();
 			player.sendSkillList();
-			final int afterEnchantSkillLevel = player.getSkillLevel(_skillId);
+			final Skill knownAfter = player.getKnownSkill(_skillId);
+			final int afterEnchantSkillLevel = knownAfter == null ? 0 : (knownAfter.getSubLevel() > 0 ? knownAfter.getSubLevel() : knownAfter.getLevel());
 			player.sendPacket(new ExEnchantSkillInfo(_skillId, afterEnchantSkillLevel));
 			player.sendPacket(new ExEnchantSkillInfoDetail(1, _skillId, afterEnchantSkillLevel + 1, player));
 			player.updateShortcuts(_skillId, afterEnchantSkillLevel);

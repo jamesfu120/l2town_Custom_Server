@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.taskmanagers.SpawnGroupTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents a collection of spawn points that share common properties.<br>
+ * This class manages how multiple entities are grouped and handled within the game world.
  * @author UnAfraid, Mobius
  */
 public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<StatSet>
@@ -52,11 +54,24 @@ public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<Stat
 	private int _aliveOrReserved = 0;
 	private boolean _active = true;
 	
+	/**
+	 * Creates a new {@code SpawnGroup} using the provided {@code StatSet}.<br>
+	 * It extracts the name and default spawn status from the {@code StatSet}.
+	 * @param set The {@code StatSet} containing configuration data.
+	 */
 	public SpawnGroup(StatSet set)
 	{
 		this(set.getString("name", null), set.getBoolean("spawnByDefault", true), parseSelection(set), set.getInt("maximumNpc", 0));
 	}
 	
+	/**
+	 * Creates a new {@code SpawnGroup} with a specific name, default status and entry selection.<br>
+	 * This constructor initializes the internal group properties.
+	 * @param name The unique identifier for this group.
+	 * @param spawnByDefault Determines if the group should spawn by default. Use {@code true} to enable or {@code false} to disable.
+	 * @param selection The entry selection policy of the group.
+	 * @param maximumNpc The roll counter of the randomFill selection, {@code 0} when the group declares none.
+	 */
 	private SpawnGroup(String name, boolean spawnByDefault, SpawnSelection selection, int maximumNpc)
 	{
 		_name = name;
@@ -222,26 +237,50 @@ public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<Stat
 		}
 	}
 	
+	/**
+	 * Retrieves the name of this {@code SpawnGroup}.
+	 * @return The name as a {@code String}.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Checks if this group spawns by default.<br>
+	 * Returns {@code true} if it is enabled, and {@code false} otherwise.
+	 * @return the default spawning status of the group.
+	 */
 	public boolean isSpawningByDefault()
 	{
 		return _spawnByDefault;
 	}
 	
+	/**
+	 * Adds a new NPC spawn template to this group.<br>
+	 * The {@code template} is stored in the internal list of spawns.
+	 * @param template The {@code NpcSpawnTemplate} to be added.
+	 */
 	public void addSpawn(NpcSpawnTemplate template)
 	{
 		_spawns.add(template);
 	}
 	
+	/**
+	 * Retrieves the list of all NPC spawn templates. <br>
+	 * This method returns the internal collection of {@code NpcSpawnTemplate} objects.
+	 * @return a {@code List} containing all {@code NpcSpawnTemplate} entries.
+	 */
 	public List<NpcSpawnTemplate> getSpawns()
 	{
 		return _spawns;
 	}
 	
+	/**
+	 * Adds a new territory to the current group.<br>
+	 * This method initializes the internal list if it is {@code null}.
+	 * @param territory The {@code SpawnTerritory} object to add.
+	 */
 	@Override
 	public void addTerritory(SpawnTerritory territory)
 	{
@@ -253,12 +292,22 @@ public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<Stat
 		_territories.add(territory);
 	}
 	
+	/**
+	 * Retrieves the list of territories associated with this spawn group.<br>
+	 * Returns an empty list if no territories are defined.
+	 * @return a {@code List} of {@code SpawnTerritory} objects.
+	 */
 	@Override
 	public List<SpawnTerritory> getTerritories()
 	{
 		return _territories != null ? _territories : Collections.emptyList();
 	}
 	
+	/**
+	 * Adds a new territory to the list of banned areas.<br>
+	 * This method ensures the internal list is initialized before adding the data.
+	 * @param territory The {@code BannedSpawnTerritory} object to be added.
+	 */
 	@Override
 	public void addBannedTerritory(BannedSpawnTerritory territory)
 	{
@@ -270,24 +319,46 @@ public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<Stat
 		_bannedTerritories.add(territory);
 	}
 	
+	/**
+	 * Retrieves the list of territories where spawning is prohibited.<br>
+	 * Returns an empty {@code List} if no banned territories exist.
+	 * @return a {@code List} of {@code BannedSpawnTerritory} objects.
+	 */
 	@Override
 	public List<BannedSpawnTerritory> getBannedTerritories()
 	{
 		return _bannedTerritories != null ? _bannedTerritories : Collections.emptyList();
 	}
 	
+	/**
+	 * Retrieves the configuration parameters for this {@code SpawnGroup}.<br>
+	 * This method returns the internal {@code StatSet} object.
+	 * @return The {@code StatSet} containing the group parameters.
+	 */
 	@Override
 	public StatSet getParameters()
 	{
 		return _parameters;
 	}
 	
+	/**
+	 * Updates the {@code StatSet} for this group.<br>
+	 * This method assigns a new set of statistics to the internal parameters field.
+	 * @param parameters The {@code StatSet} to be assigned.
+	 */
 	@Override
 	public void setParameters(StatSet parameters)
 	{
 		_parameters = parameters;
 	}
 	
+	/**
+	 * Retrieves all {@code NpcSpawnTemplate} objects that match a specific ID.<br>
+	 * This method searches through the internal list of spawns.<br>
+	 * It returns an empty list if no matches are found.
+	 * @param id The unique identifier to search for.
+	 * @return A {@code List} containing the matching {@code NpcSpawnTemplate} objects.
+	 */
 	public List<NpcSpawnTemplate> getSpawnsById(int id)
 	{
 		List<NpcSpawnTemplate> result = new ArrayList<>();
@@ -302,11 +373,21 @@ public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<Stat
 		return result;
 	}
 	
+	/**
+	 * Spawns all entities defined in this {@code SpawnGroup}.<br>
+	 * This method triggers the spawning process for every template in the internal list.<br>
+	 * It uses a {@code null} value for the instance parameter.
+	 */
 	public void spawnAll()
 	{
 		spawnAll(null);
 	}
 	
+	/**
+	 * Spawns all entities defined in this group.<br>
+	 * This method iterates through every {@code NpcSpawnTemplate} and creates it within the provided instance.
+	 * @param instance The {@code Instance} where the entities will be spawned.
+	 */
 	public void spawnAll(Instance instance)
 	{
 		if (_selection == SpawnSelection.ALL)
@@ -348,11 +429,21 @@ public class SpawnGroup implements Cloneable, ITerritorized, IParameterized<Stat
 		}
 	}
 	
+	/**
+	 * Removes all entities from the current {@code SpawnGroup}.<br>
+	 * This method iterates through every {@code NpcSpawnTemplate} in the list.<br>
+	 * It calls the {@code despawn} method on each template.
+	 */
 	public void despawnAll()
 	{
 		_spawns.forEach(NpcSpawnTemplate::despawn);
 	}
 	
+	/**
+	 * Creates a deep copy of this {@code SpawnGroup}.<br>
+	 * This method copies all territories, banned territories, and spawn templates.
+	 * @return A new {@code SpawnGroup} instance with the same data.
+	 */
 	@Override
 	public SpawnGroup clone()
 	{

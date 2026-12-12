@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Shillien Oracle (413)
+ */
 public class Q00413_PathOfTheShillienOracle extends Quest
 {
 	// NPCs
@@ -86,21 +89,36 @@ public class Q00413_PathOfTheShillienOracle extends Quest
 			}
 			case "30330-06.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.DARK_MAGE) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, SIDRA_LETTER, 1);
 				break;
 			}
 			case "30377-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, SIDRA_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, SIDRA_LETTER, 1);
+				takeItems(player, SIDRA_LETTER, -1);
 				giveItems(player, BLANK_SHEET, 5);
 				break;
 			}
 			case "30375-04.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, PRAYER_OF_ADONIUS))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, PRAYER_OF_ADONIUS, 1);
+				takeItems(player, PRAYER_OF_ADONIUS, -1);
 				giveItems(player, PENITENT_MARK, 1);
 				break;
 			}
@@ -144,8 +162,8 @@ public class Q00413_PathOfTheShillienOracle extends Quest
 						else if (cond == 7)
 						{
 							htmltext = "30330-10.htm";
-							takeItems(player, ANDARIEL_BOOK, 1);
-							takeItems(player, GARMIEL_BOOK, 1);
+							takeItems(player, ANDARIEL_BOOK, -1);
+							takeItems(player, GARMIEL_BOOK, -1);
 							giveItems(player, ORB_OF_ABYSS, 1);
 							addExpAndSp(player, 3200, 3120);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

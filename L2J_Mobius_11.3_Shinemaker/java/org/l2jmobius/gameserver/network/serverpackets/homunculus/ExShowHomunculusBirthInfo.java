@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the birth information of a homunculus to the client.<br>
+ * It is used to display details about a newly created homunculus.
  * @author Mobius
  */
 public class ExShowHomunculusBirthInfo extends ServerPacket
@@ -42,6 +44,12 @@ public class ExShowHomunculusBirthInfo extends ServerPacket
 	private final int _feeSpPoints;
 	private final int _feeVpPoints;
 	
+	/**
+	 * This constructor initializes the packet with homunculus birth data.<br>
+	 * It retrieves statistics from the {@code Player} variables.<br>
+	 * It also fetches fee information from the default template.
+	 * @param player The {@code Player} whose homunculus data will be retrieved.
+	 */
 	public ExShowHomunculusBirthInfo(Player player)
 	{
 		final PlayerVariables variables = player.getVariables();

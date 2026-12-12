@@ -96,6 +96,11 @@ public class Q10417_DaimonTheWhiteEyed extends Quest
 			}
 			case "31683-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

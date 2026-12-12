@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
+/**
+ * Tutorial Quest
+ * @author Mobius
+ */
 public class Q00255_Tutorial extends Quest
 {
 	// @formatter:off
@@ -177,6 +181,19 @@ public class Q00255_Tutorial extends Quest
 			return "";
 		}
 		
+		// Tutorial bypasses come from the client, so malformed values are ignored instead of throwing.
+		if ((event.startsWith("TE") && !event.equalsIgnoreCase("TE")) || event.startsWith("CE") || event.startsWith("QM"))
+		{
+			try
+			{
+				Integer.parseInt(event.substring(2));
+			}
+			catch (NumberFormatException e)
+			{
+				return null;
+			}
+		}
+		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -196,7 +213,7 @@ public class Q00255_Tutorial extends Quest
 					case 0:
 					{
 						qs.set("ucMemo", "0");
-						startQuestTimer("QT", 10000, null, player, false);
+						startScriptTimer("QT", 10000, player, false);
 						qs.set("Ex", "-2");
 						break;
 					}
@@ -231,40 +248,10 @@ public class Q00255_Tutorial extends Quest
 				}
 			}
 		}
-		else if (event.startsWith("QT"))
-		{
-			if (Ex == -2)
-			{
-				// String voice = "";
-				for (String[] element : QTEXMTWO)
-				{
-					if (classId == Integer.parseInt(element[0]))
-					{
-						// voice = element[1];
-						html = element[2];
-					}
-				}
-				
-				// qs.playTutorialVoice(voice);
-				qs.set("Ex", "-3");
-				cancelQuestTimers("QT");
-				startQuestTimer("QT", 30000, null, player, false);
-			}
-			else if (Ex == -3)
-			{
-				// qs.playTutorialVoice("tutorial_voice_002");
-				qs.set("Ex", "0");
-			}
-			else if (Ex == -4)
-			{
-				// qs.playTutorialVoice("tutorial_voice_008");
-				qs.set("Ex", "-5");
-			}
-		}
 		// Tutorial close
 		else if (event.startsWith("TE"))
 		{
-			cancelQuestTimers("TE");
+			cancelScriptTimers("TE");
 			if (!event.equalsIgnoreCase("TE"))
 			{
 				switch (Integer.parseInt(event.substring(2)))
@@ -280,7 +267,7 @@ public class Q00255_Tutorial extends Quest
 						// qs.playTutorialVoice("tutorial_voice_006");
 						qs.showQuestionMark(1);
 						playSound(player, "ItemSound.quest_tutorial");
-						startQuestTimer("QT", 30000, null, player, false);
+						startScriptTimer("QT", 30000, player, false);
 						qs.set("Ex", "-4");
 						break;
 					}
@@ -400,6 +387,7 @@ public class Q00255_Tutorial extends Quest
 					if (classId == Integer.parseInt(element[0]))
 					{
 						html = element[1];
+						
 						// x = Integer.parseInt(element[2]);
 						// y = Integer.parseInt(element[3]);
 						// z = Integer.parseInt(element[4]);
@@ -585,6 +573,7 @@ public class Q00255_Tutorial extends Quest
 						if (classId == Integer.parseInt(element[0]))
 						{
 							html = element[1];
+							
 							// x = Integer.parseInt(element[2]);
 							// y = Integer.parseInt(element[3]);
 							// z = Integer.parseInt(element[4]);
@@ -635,6 +624,7 @@ public class Q00255_Tutorial extends Quest
 						if (classId == Integer.parseInt(element[0]))
 						{
 							html = element[1];
+							
 							// x = Integer.parseInt(element[2]);
 							// y = Integer.parseInt(element[3]);
 							// z = Integer.parseInt(element[4]);
@@ -659,6 +649,7 @@ public class Q00255_Tutorial extends Quest
 						if (classId == Integer.parseInt(element[0]))
 						{
 							html = element[1];
+							
 							// x = Integer.parseInt(element[2]);
 							// y = Integer.parseInt(element[3]);
 							// z = Integer.parseInt(element[4]);
@@ -730,5 +721,62 @@ public class Q00255_Tutorial extends Quest
 		
 		qs.showTutorialHTML(html);
 		return null;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (PlayerConfig.DISABLE_TUTORIAL)
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		String html = "";
+		
+		final int classId = player.getPlayerClass().getId();
+		final int Ex = qs.getInt("Ex");
+		if (event.startsWith("QT"))
+		{
+			if (Ex == -2)
+			{
+				// String voice = "";
+				for (String[] element : QTEXMTWO)
+				{
+					if (classId == Integer.parseInt(element[0]))
+					{
+						// voice = element[1];
+						html = element[2];
+					}
+				}
+				
+				// qs.playTutorialVoice(voice);
+				qs.set("Ex", "-3");
+				cancelScriptTimers("QT");
+				startScriptTimer("QT", 30000, player, false);
+			}
+			else if (Ex == -3)
+			{
+				// qs.playTutorialVoice("tutorial_voice_002");
+				qs.set("Ex", "0");
+			}
+			else if (Ex == -4)
+			{
+				// qs.playTutorialVoice("tutorial_voice_008");
+				qs.set("Ex", "-5");
+			}
+		}
+		
+		if (html.isEmpty())
+		{
+			return;
+		}
+		
+		qs.showTutorialHTML(html);
 	}
 }

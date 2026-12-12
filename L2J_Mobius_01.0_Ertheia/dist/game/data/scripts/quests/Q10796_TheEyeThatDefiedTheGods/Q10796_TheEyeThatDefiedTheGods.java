@@ -29,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 /**
  * The Eye that Defied the Gods (10796)
  * @URL https://l2wiki.com/The_Eye_that_Defied_the_Gods
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10796_TheEyeThatDefiedTheGods extends Quest
 {
@@ -73,12 +73,22 @@ public class Q10796_TheEyeThatDefiedTheGods extends Quest
 			}
 			case "31616-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31683-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 1088640, 261);
 				giveStoryQuestReward(player, 2);
 				giveItems(player, EAA, 2);

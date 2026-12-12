@@ -26,17 +26,34 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target enemy or ally if force attacking.
+ * This class handles target selection for skills that can affect both enemies and allies.<br>
+ * It is used to identify valid targets when a {@code force attacking} state is active.
  * @author Nik
  */
 public class Enemy implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.ENEMY} value.
+	 * @return The {@code TargetType} enum value for this class.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.ENEMY;
 	}
 	
+	/**
+	 * Validates and retrieves the target for a skill based on specific rules.<br>
+	 * It checks if the target is valid, reachable, and allowed by game mechanics.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether the skill is being used with a forced attack.
+	 * @param dontMove Whether the character is restricted from moving to reach the target.
+	 * @param sendMessage Whether to send an error message to the user if validation fails.
+	 * @return The valid {@code WorldObject} as a creature, or {@code null} if invalid.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

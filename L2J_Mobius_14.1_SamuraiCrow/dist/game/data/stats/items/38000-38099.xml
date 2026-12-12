@@ -9,6 +9,7 @@
 		<set name="commissionItemType" val="ARMOR_PANTS" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="100" max="100" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="2" max="2" chance="100" /> <!-- Jewel -->
@@ -28,6 +29,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="40" max="40" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -46,6 +48,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="40" max="40" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -65,6 +68,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="60" max="60" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="2" max="2" chance="100" /> <!-- Jewel -->
@@ -83,6 +87,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="160" max="160" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="3" max="3" chance="100" /> <!-- Jewel -->
@@ -102,6 +107,7 @@
 		<set name="commissionItemType" val="ARMOR_PANTS" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="100" max="100" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="2" max="2" chance="100" /> <!-- Jewel -->
@@ -121,6 +127,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="40" max="40" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -140,6 +147,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="40" max="40" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -158,6 +166,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="40" max="40" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -176,6 +185,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="53" max="53" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -193,6 +203,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="40" max="40" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -210,6 +221,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="27" max="27" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="1" max="1" chance="100" /> <!-- Jewel -->
@@ -227,6 +239,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -246,6 +259,7 @@
 		<set name="commissionItemType" val="ONE_HAND_SWORD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -265,6 +279,7 @@
 		<set name="commissionItemType" val="TWO_HAND_SWORD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -284,6 +299,7 @@
 		<set name="commissionItemType" val="BLUNT_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -302,6 +318,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -320,6 +337,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -339,6 +357,7 @@
 		<set name="commissionItemType" val="BOW" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -357,6 +376,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -375,6 +395,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -393,6 +414,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -412,6 +434,7 @@
 		<set name="commissionItemType" val="TWO_HAND_MAGIC_BLUNT_WEAPON" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="3768" max="3768" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="69" max="69" chance="100" /> <!-- Jewel -->
@@ -431,6 +454,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="460" max="460" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="9" max="9" chance="100" /> <!-- Jewel -->
@@ -450,6 +474,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1227" max="1227" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="23" max="23" chance="100" /> <!-- Jewel -->
@@ -469,6 +494,7 @@
 		<set name="commissionItemType" val="ARMOR_PANTS" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="767" max="767" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="15" max="15" chance="100" /> <!-- Jewel -->
@@ -488,6 +514,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -507,6 +534,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -526,6 +554,7 @@
 		<set name="commissionItemType" val="SHIELD" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -544,6 +573,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="460" max="460" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="9" max="9" chance="100" /> <!-- Jewel -->
@@ -562,6 +592,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1227" max="1227" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="23" max="23" chance="100" /> <!-- Jewel -->
@@ -581,6 +612,7 @@
 		<set name="commissionItemType" val="ARMOR_PANTS" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="767" max="767" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="15" max="15" chance="100" /> <!-- Jewel -->
@@ -599,6 +631,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -617,6 +650,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -636,6 +670,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="460" max="460" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="9" max="9" chance="100" /> <!-- Jewel -->
@@ -655,6 +690,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1227" max="1227" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="23" max="23" chance="100" /> <!-- Jewel -->
@@ -674,6 +710,7 @@
 		<set name="commissionItemType" val="ARMOR_PANTS" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="767" max="767" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="15" max="15" chance="100" /> <!-- Jewel -->
@@ -693,6 +730,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -712,6 +750,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -731,6 +770,7 @@
 		<set name="commissionItemType" val="SIGIL" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="307" max="307" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -749,6 +789,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="400" max="400" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="8" max="8" chance="100" /> <!-- Jewel -->
@@ -766,6 +807,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="300" max="300" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="6" max="6" chance="100" /> <!-- Jewel -->
@@ -783,6 +825,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="200" max="200" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="4" max="4" chance="100" /> <!-- Jewel -->
@@ -800,6 +843,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -818,6 +862,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -836,6 +881,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -854,6 +900,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -872,6 +919,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -890,6 +938,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -908,6 +957,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -926,6 +976,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -944,6 +995,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -962,6 +1014,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -980,6 +1033,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="8302" max="8302" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="152" max="152" chance="100" /> <!-- Jewel -->
@@ -999,6 +1053,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1014" max="1014" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="19" max="19" chance="100" /> <!-- Jewel -->
@@ -1018,6 +1073,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="2703" max="2703" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="50" max="50" chance="100" /> <!-- Jewel -->
@@ -1036,6 +1092,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1690" max="1690" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="31" max="31" chance="100" /> <!-- Jewel -->
@@ -1055,6 +1112,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1074,6 +1132,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1092,6 +1151,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1111,6 +1171,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1014" max="1014" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="19" max="19" chance="100" /> <!-- Jewel -->
@@ -1130,6 +1191,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="2703" max="2703" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="50" max="50" chance="100" /> <!-- Jewel -->
@@ -1148,6 +1210,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1690" max="1690" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="31" max="31" chance="100" /> <!-- Jewel -->
@@ -1166,6 +1229,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1185,6 +1249,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1204,6 +1269,7 @@
 		<set name="commissionItemType" val="HELMET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1014" max="1014" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="19" max="19" chance="100" /> <!-- Jewel -->
@@ -1223,6 +1289,7 @@
 		<set name="commissionItemType" val="ARMOR_TOP" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="2703" max="2703" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="50" max="50" chance="100" /> <!-- Jewel -->
@@ -1242,6 +1309,7 @@
 		<set name="commissionItemType" val="ARMOR_PANTS" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="1690" max="1690" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="31" max="31" chance="100" /> <!-- Jewel -->
@@ -1261,6 +1329,7 @@
 		<set name="commissionItemType" val="GLOVES" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1280,6 +1349,7 @@
 		<set name="commissionItemType" val="FEET" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1299,6 +1369,7 @@
 		<set name="commissionItemType" val="SIGIL" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="676" max="676" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1317,6 +1388,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="880" max="880" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="17" max="17" chance="100" /> <!-- Jewel -->
@@ -1334,6 +1406,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="660" max="660" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="13" max="13" chance="100" /> <!-- Jewel -->
@@ -1351,6 +1424,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17371" min="440" max="440" chance="100" /> <!-- Crystal -->
 			<item id="19440" min="9" max="9" chance="100" /> <!-- Jewel -->
@@ -1453,6 +1527,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17314" level="1" /> <!-- Territory Card Pouch: Demon -->
 		</skills>
@@ -1466,6 +1541,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17315" level="1" /> <!-- Territory Card Pouch: Undead -->
 		</skills>
@@ -1479,6 +1555,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17316" level="1" /> <!-- Territory Card Pouch: Monster -->
 		</skills>
@@ -1492,6 +1569,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17317" level="1" /> <!-- Territory Card Pouch: Orc -->
 		</skills>
@@ -1528,6 +1606,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17308" level="1" /> <!-- Destruction's Shadow -->
 		</skills>
@@ -1541,6 +1620,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17309" level="1" /> <!-- Evolving Darkness -->
 		</skills>
@@ -1554,6 +1634,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17310" level="1" /> <!-- Sliver of Truth -->
 		</skills>
@@ -1567,6 +1648,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17311" level="1" /> <!-- Chaos Attack -->
 		</skills>
@@ -1608,6 +1690,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38096" min="1" max="1" chance="100" /> <!-- Emperor's Rune - 2-hour -->
 		</capsuled_items>

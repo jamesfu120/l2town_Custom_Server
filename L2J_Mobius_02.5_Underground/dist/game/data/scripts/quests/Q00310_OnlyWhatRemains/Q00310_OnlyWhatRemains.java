@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00310_OnlyWhatRemains;
 
@@ -24,13 +28,12 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00240_ImTheOnlyOneYouCanTrust.Q00240_ImTheOnlyOneYouCanTrust;
 
 /**
  * Only What Remains (310)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00310_OnlyWhatRemains extends Quest
 {
@@ -41,6 +44,10 @@ public class Q00310_OnlyWhatRemains extends Quest
 	private static final int GROW_ACCELERATOR = 14832;
 	private static final int MULTI_COLORED_JEWEL = 14835;
 	private static final int DIRTY_BEAD = 14880;
+	
+	// Misc
+	private static final int MIN_LEVEL = 81;
+	private static final int REQUIRED_BEAD_COUNT = 500;
 	
 	// Monsters
 	private static final Map<Integer, Integer> MOBS = new HashMap<>();
@@ -86,21 +93,34 @@ public class Q00310_OnlyWhatRemains extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "32640-04.htm":
+			case "kintaijin_q0310_04.htm":
+			case "kintaijin_q0310_05.htm":
+			case "kintaijin_q0310_06.htm":
 			{
-				qs.startQuest();
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasCompletedPreviousQuest(player))
+				{
+					return null;
+				}
+				
+				if (event.equals("kintaijin_q0310_06.htm"))
+				{
+					qs.startQuest();
+				}
 				break;
 			}
-			case "32640-quit.html":
+			case "kintaijin_q0310_13.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
-			case "32640-02.htm":
-			case "32640-03.htm":
-			case "32640-05.html":
-			case "32640-06.html":
-			case "32640-07.html":
+			case "kintaijin_q0310_12.html":
+			case "kintaijin_q0310_11.html":
+			case "kintaijin_q0310_11a.html":
 			{
 				break;
 			}
@@ -108,6 +128,38 @@ public class Q00310_OnlyWhatRemains extends Quest
 			{
 				htmltext = null;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = ((player.getLevel() >= MIN_LEVEL) && hasCompletedPreviousQuest(player)) ? "kintaijin_q0310_01.htm" : "kintaijin_q0310_02.htm";
+		}
+		else if (qs.isStarted())
+		{
+			final long beadCount = getQuestItemsCount(player, DIRTY_BEAD);
+			if (beadCount < 1)
+			{
+				htmltext = "kintaijin_q0310_07.html";
+			}
+			else if (beadCount < REQUIRED_BEAD_COUNT)
+			{
+				htmltext = "kintaijin_q0310_08.html";
+			}
+			else
+			{
+				takeItems(player, DIRTY_BEAD, REQUIRED_BEAD_COUNT);
+				giveItems(player, GROW_ACCELERATOR, 1);
+				giveItems(player, MULTI_COLORED_JEWEL, getRandom(1, 3));
+				htmltext = "kintaijin_q0310_09.html";
 			}
 		}
 		
@@ -130,41 +182,9 @@ public class Q00310_OnlyWhatRemains extends Quest
 		}
 	}
 	
-	@Override
-	public String onTalk(Npc npc, Player player)
+	private static boolean hasCompletedPreviousQuest(Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
-		final QuestState qs = getQuestState(player, true);
-		
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				final QuestState prev = player.getQuestState(Q00240_ImTheOnlyOneYouCanTrust.class.getSimpleName());
-				htmltext = ((player.getLevel() >= 81) && (prev != null) && prev.isCompleted()) ? "32640-01.htm" : "32640-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (!hasQuestItems(player, DIRTY_BEAD))
-				{
-					htmltext = "32640-08.html";
-				}
-				else if (getQuestItemsCount(player, DIRTY_BEAD) < 500)
-				{
-					htmltext = "32640-09.html";
-				}
-				else
-				{
-					takeItems(player, DIRTY_BEAD, 500);
-					giveItems(player, GROW_ACCELERATOR, 1);
-					giveItems(player, MULTI_COLORED_JEWEL, 1);
-					htmltext = "32640-10.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
+		final QuestState qs = player.getQuestState(Q00240_ImTheOnlyOneYouCanTrust.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
 	}
 }

@@ -28,12 +28,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * Handles the server-side packet for opening the Letter Collector user interface.<br>
+ * It communicates with {@code LetterCollectorManager} to display the player's collected letters.
  * @author Index
  */
 public class ExLetterCollectorUI extends ServerPacket
 {
 	private final int _minimumLevel;
 	
+	/**
+	 * Creates a new instance of the {@code ExLetterCollectorUI} packet.<br>
+	 * This constructor initializes the minimum level required for the UI.<br>
+	 * It checks the player's current level against the manager limits.
+	 * @param player The {@code Player} object used to determine the level requirements.
+	 */
 	public ExLetterCollectorUI(Player player)
 	{
 		_minimumLevel = player.getLevel() <= LetterCollectorManager.getInstance().getMaxLevel() ? LetterCollectorManager.getInstance().getMinLevel() : PlayerConfig.PLAYER_MAXIMUM_LEVEL;

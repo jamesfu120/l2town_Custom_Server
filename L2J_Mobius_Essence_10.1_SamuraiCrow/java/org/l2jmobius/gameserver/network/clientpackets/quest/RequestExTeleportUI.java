@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExTeleportUI;
 
 /**
+ * This packet is sent by the client to request the opening of the Ex Teleport user interface.<br>
+ * It allows the player to interact with specific quest-related teleportation options.
  * @author Mobius
  */
 public class RequestExTeleportUI extends ClientPacket

@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
 /**
  * Looking for the Blackbird Clan Member (10837)
  * @URL https://l2wiki.com/Looking_for_the_Blackbird_Clan_Member
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10837_LookingForTheBlackbirdClanMember extends Quest
 {
@@ -80,12 +80,22 @@ public class Q10837_LookingForTheBlackbirdClanMember extends Quest
 			}
 			case "34058-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34063-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, BLACKBIRD_REPORT_GLENKINCHIE, 1);
 				addExpAndSp(player, 9683068920L, 23239200);
 				qs.exitQuest(false, true);

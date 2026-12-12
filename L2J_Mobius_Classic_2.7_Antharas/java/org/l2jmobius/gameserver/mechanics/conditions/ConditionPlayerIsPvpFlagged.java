@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerIsPvpFlagged.
+ * Checks if a {@code Player} has the PvP flag enabled.<br>
+ * This condition is used to determine if a player can engage in combat with others.
  * @author Mobius
  */
 public class ConditionPlayerIsPvpFlagged extends Condition
@@ -34,14 +35,24 @@ public class ConditionPlayerIsPvpFlagged extends Condition
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player is PvP flagged.
-	 * @param value the value
+	 * Creates a new condition to check if a player is PvP flagged.<br>
+	 * This condition stores the required state for the check.
+	 * @param value The {@code true} or {@code false} status of the PvP flag.
 	 */
 	public ConditionPlayerIsPvpFlagged(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the PvP flag condition.<br>
+	 * This method verifies if the player's PvP status matches the required value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

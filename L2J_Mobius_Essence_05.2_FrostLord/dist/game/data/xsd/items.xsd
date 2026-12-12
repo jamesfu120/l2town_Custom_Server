@@ -61,6 +61,8 @@
 																<xs:attribute name="pledgeClass" type="xs:byte" use="optional" />
 																<xs:attribute name="sex" type="xs:unsignedByte" use="optional" />
 																<xs:attribute name="class_id_restriction" type="xs:string" use="optional" />
+																<xs:attribute name="isOnSide" type="xs:string" use="optional" />
+																<xs:attribute name="chaotic" type="xs:boolean" use="optional" />
 															</xs:complexType>
 														</xs:element>
 													</xs:sequence>
@@ -68,6 +70,7 @@
 											</xs:element>
 											<xs:element minOccurs="0" name="player">
 												<xs:complexType>
+													<xs:attribute name="castle" type="xs:byte" use="optional" />
 													<xs:attribute name="flyMounted" type="xs:boolean" use="optional" />
 													<xs:attribute name="isHero" type="xs:boolean" use="optional" />
 													<xs:attribute name="sex" type="xs:unsignedByte" use="optional" />

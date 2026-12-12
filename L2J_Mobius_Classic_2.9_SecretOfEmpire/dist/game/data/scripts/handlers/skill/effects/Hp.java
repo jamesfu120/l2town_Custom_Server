@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * HP change effect. It is mostly used for potions and static damage.
+ * This class handles effects that modify the {@code hp} of a creature.<br>
+ * It is primarily used for implementing items like potions or applying static damage.
  * @author Nik
  */
 public class Hp extends AbstractEffect
@@ -35,18 +36,37 @@ public class Hp extends AbstractEffect
 	private final int _amount;
 	private final StatModifierType _mode;
 	
+	/**
+	 * Creates a new {@code Hp} effect using the provided parameters.<br>
+	 * This constructor initializes the amount and mode from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Hp(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 		_mode = params.getEnum("mode", StatModifierType.class, StatModifierType.DIFF);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies an instant health change effect to a target.<br>
+	 * This method calculates the amount based on the {@code _mode} and applies it immediately.<br>
+	 * It handles special logic for potions and elixirs if an {@code Item} is provided.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect, such as a potion.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

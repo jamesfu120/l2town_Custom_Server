@@ -24,7 +24,6 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -32,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PetItemList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Restoration effect implementation.
+ * This class handles the restoration effect logic.<br>
+ * It manages how health or other resources are recovered for a {@code Creature}.
  * @author Zoey76, Mobius
  */
 public class Restoration extends AbstractEffect
@@ -41,23 +41,41 @@ public class Restoration extends AbstractEffect
 	private final long _itemCount;
 	private final int _itemEnchantmentLevel;
 	
-	public Restoration(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Restoration} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts item data from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Restoration(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_itemId = params.getInt("itemId", 0);
 		_itemCount = params.getLong("itemCount", 0);
 		_itemEnchantmentLevel = params.getInt("itemEnchantmentLevel", 0);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when a restoration effect begins.<br>
+	 * It grants an item to the {@code effected} creature based on the configured ID and count.<br>
+	 * The method checks if the target is a player or a pet before adding the reward.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the restoration effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || !effected.isPlayable())
 		{

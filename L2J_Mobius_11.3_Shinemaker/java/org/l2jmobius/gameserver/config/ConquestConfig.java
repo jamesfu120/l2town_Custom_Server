@@ -26,9 +26,11 @@ import java.util.List;
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the Conquest related configurations.
+ * This class loads all the Conquest related configurations.<br>
+ * It provides access to settings used by the {@code Conquest} system.
  * @author Mobius
  */
 public class ConquestConfig
@@ -116,6 +118,11 @@ public class ConquestConfig
 	public static List<ItemHolder> CONQUEST_ABILITY_UPGRADE_LEVEL_9_REQUIRED_ITEMS = new ArrayList<>();
 	public static List<ItemHolder> CONQUEST_ABILITY_UPGRADE_LEVEL_10_REQUIRED_ITEMS = new ArrayList<>();
 	
+	/**
+	 * Loads the conquest configuration from the server files.<br>
+	 * This method populates all static variables with values from {@code Conquest.ini}.<br>
+	 * It also parses item rewards for each rank using {@code ItemHolderParser}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CONQUEST_CONFIG_FILE);
@@ -161,303 +168,86 @@ public class ConquestConfig
 		CONQUEST_PERSONAL_REWARD_MIN_POINTS = config.getInt("ConquestPersonalRewardMinPoints", 1000);
 		CONQUEST_SERVER_REWARD_MIN_POINTS = config.getInt("ConquestServerRewardMinPoints", 1);
 		CONQUEST_REWARDS_RANK_1.clear();
-		for (String s : config.getString("ConquestRewardsRank1", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_1.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_1.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank1", ""));
 		CONQUEST_REWARDS_RANK_2.clear();
-		for (String s : config.getString("ConquestRewardsRank2", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_2.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_2.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank2", ""));
 		CONQUEST_REWARDS_RANK_3.clear();
-		for (String s : config.getString("ConquestRewardsRank3", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_3.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_3.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank3", ""));
 		CONQUEST_REWARDS_RANK_4.clear();
-		for (String s : config.getString("ConquestRewardsRank4", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_4.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_4.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank4", ""));
 		CONQUEST_REWARDS_RANK_5.clear();
-		for (String s : config.getString("ConquestRewardsRank5", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_5.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_5.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank5", ""));
 		CONQUEST_REWARDS_RANK_6.clear();
-		for (String s : config.getString("ConquestRewardsRank6", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_6.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_6.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank6", ""));
 		CONQUEST_REWARDS_RANK_7.clear();
-		for (String s : config.getString("ConquestRewardsRank7", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_7.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_7.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank7", ""));
 		CONQUEST_REWARDS_RANK_8.clear();
-		for (String s : config.getString("ConquestRewardsRank8", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_8.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_8.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank8", ""));
 		CONQUEST_REWARDS_RANK_9.clear();
-		for (String s : config.getString("ConquestRewardsRank9", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_9.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_9.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank9", ""));
 		CONQUEST_REWARDS_RANK_10.clear();
-		for (String s : config.getString("ConquestRewardsRank10", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_10.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_10.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRank10", ""));
 		CONQUEST_REWARDS_RANK_PARTICIPANT.clear();
-		for (String s : config.getString("ConquestRewardsRankParticipant", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_REWARDS_RANK_PARTICIPANT.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_REWARDS_RANK_PARTICIPANT.addAll(ItemHolderParser.parseItemHolders(config, "ConquestRewardsRankParticipant", ""));
 		CONQUEST_MAX_SACRED_FIRE_SLOTS_COUNT = config.getInt("ConquestMaxSacredFireSlotsCount", 3);
 		CONQUEST_SACRED_FIRE_REWARD_SERVER_POINTS = config.getInt("ConquestSacredFireRewardServerPoints", 2976);
 		CONQUEST_SACRED_FIRE_REWARD_PERSONAL_POINTS = config.getInt("ConquestSacredFireRewardPersonalPoints", 2976);
 		CONQUEST_SACRED_FIRE_REWARD_FIRE_SOURCE_POINTS = config.getInt("ConquestSacredFireRewardFireSourcePoints", 32);
 		CONQUEST_SACRED_FIRE_REWARDS.clear();
-		for (String s : config.getString("ConquestSacredFireRewards", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_SACRED_FIRE_REWARDS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_SACRED_FIRE_REWARDS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestSacredFireRewards", ""));
 		CONQUEST_ABILITY_UPGRADES_RESET_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradesResetRequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADES_RESET_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADES_RESET_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradesResetRequiredItems", ""));
 		CONQUEST_ABILITY_FIRE_SOURCE_EXP_AMOUNT = config.getInt("ConquestAbilityFireSourceExpAmount", 100);
 		CONQUEST_ABILITY_FIRE_SOURCE_UPGRADE_CHANCE = config.getInt("ConquestAbilityFireSourceUpgradeChance", 70);
 		CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_HP_POINTS = config.getInt("ConquestAbilityLifeSourceRequiredHpPoints", 1000);
 		CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityLifeSourceRequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityLifeSourceRequiredItems", ""));
 		CONQUEST_ABILITY_LIFE_SOURCE_EXP_AMOUNT = config.getInt("ConquestAbilityLifeSourceExpAmount", 100);
 		CONQUEST_ABILITY_LIFE_SOURCE_UPGRADE_CHANCE = config.getInt("ConquestAbilityLifeSourceUpgradeChance", 70);
 		CONQUEST_ABILITY_LIFE_SOURCE_REWARD_CHANCE = config.getInt("ConquestAbilityLifeSourceRewardChance", 30);
 		CONQUEST_ABILITY_LIFE_SOURCE_REWARDS.clear();
-		for (String s : config.getString("ConquestAbilityLifeSourceRewards", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_LIFE_SOURCE_REWARDS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_LIFE_SOURCE_REWARDS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityLifeSourceRewards", ""));
 		CONQUEST_ABILITY_FLAME_SPARK_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityFlameSparkRequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_FLAME_SPARK_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_FLAME_SPARK_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityFlameSparkRequiredItems", ""));
 		CONQUEST_ABILITY_FLAME_SPARK_EXP_AMOUNT = config.getInt("ConquestAbilityFlameSparkExpAmount", 100);
 		CONQUEST_ABILITY_FLAME_SPARK_UPGRADE_CHANCE = config.getInt("ConquestAbilityFlameSparkUpgradeChance", 70);
 		CONQUEST_ABILITY_FLAME_SPARK_REWARD_CHANCE = config.getInt("ConquestAbilityFlameSparkRewardChance", 30);
 		CONQUEST_ABILITY_FLAME_SPARK_REWARDS.clear();
-		for (String s : config.getString("ConquestAbilityFlameSparkRewards", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_FLAME_SPARK_REWARDS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_FLAME_SPARK_REWARDS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityFlameSparkRewards", ""));
 		CONQUEST_ABILITY_FIRE_TOTEM_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityFireTotemRequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_FIRE_TOTEM_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_FIRE_TOTEM_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityFireTotemRequiredItems", ""));
 		CONQUEST_ABILITY_FIRE_TOTEM_EXP_AMOUNT = config.getInt("ConquestAbilityFireTotemExpAmount", 100);
 		CONQUEST_ABILITY_FIRE_TOTEM_UPGRADE_CHANCE = config.getInt("ConquestAbilityFireTotemUpgradeChance", 70);
 		CONQUEST_ABILITY_FIRE_TOTEM_REWARD_CHANCE = config.getInt("ConquestAbilityFireTotemRewardChance", 30);
 		CONQUEST_ABILITY_FIRE_TOTEM_REWARDS.clear();
-		for (String s : config.getString("ConquestAbilityFireTotemRewards", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_FIRE_TOTEM_REWARDS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_FIRE_TOTEM_REWARDS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityFireTotemRewards", ""));
 		CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_SP_POINTS = config.getInt("ConquestAbilityBattleSoulRequiredSpPoints", 10000);
 		CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityBattleSoulRequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityBattleSoulRequiredItems", ""));
 		CONQUEST_ABILITY_BATTLE_SOUL_EXP_AMOUNT = config.getInt("ConquestAbilityBattleSoulExpAmount", 100);
 		CONQUEST_ABILITY_BATTLE_SOUL_UPGRADE_CHANCE = config.getInt("ConquestAbilityBattleSoulUpgradeChance", 70);
 		CONQUEST_ABILITY_BATTLE_SOUL_REWARD_CHANCE = config.getInt("ConquestAbilityBattleSoulRewardChance", 30);
 		CONQUEST_ABILITY_BATTLE_SOUL_REWARDS.clear();
-		for (String s : config.getString("ConquestAbilityBattleSoulRewards", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_BATTLE_SOUL_REWARDS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_BATTLE_SOUL_REWARDS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityBattleSoulRewards", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_1_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel1RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_1_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_1_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel1RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_2_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel2RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_2_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_2_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel2RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_3_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel3RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_3_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_3_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel3RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_4_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel4RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_4_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_4_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel4RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_5_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel5RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_5_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_5_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel5RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_6_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel6RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_6_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_6_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel6RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_7_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel7RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_7_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_7_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel7RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_8_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel8RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_8_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_8_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel8RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_9_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel9RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_9_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_9_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel9RequiredItems", ""));
 		CONQUEST_ABILITY_UPGRADE_LEVEL_10_REQUIRED_ITEMS.clear();
-		for (String s : config.getString("ConquestAbilityUpgradeLevel10RequiredItems", "").trim().split(";"))
-		{
-			if (s.isEmpty())
-			{
-				continue;
-			}
-			CONQUEST_ABILITY_UPGRADE_LEVEL_10_REQUIRED_ITEMS.add(new ItemHolder(Integer.parseInt(s.split(",")[0]), Integer.parseInt(s.split(",")[1])));
-		}
+		CONQUEST_ABILITY_UPGRADE_LEVEL_10_REQUIRED_ITEMS.addAll(ItemHolderParser.parseItemHolders(config, "ConquestAbilityUpgradeLevel10RequiredItems", ""));
 	}
 }

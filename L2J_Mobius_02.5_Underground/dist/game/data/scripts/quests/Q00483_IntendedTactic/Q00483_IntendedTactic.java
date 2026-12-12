@@ -23,8 +23,8 @@ package quests.Q00483_IntendedTactic;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -95,6 +95,11 @@ public class Q00483_IntendedTactic extends Quest
 			}
 			case "33357-08.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -107,14 +112,14 @@ public class Q00483_IntendedTactic extends Quest
 					takeItems(player, TRUTTHFUL_ONES_BLOOD, -1);
 					giveItems(player, TOKEN_OF_INSOLENCE_TOWER, 1);
 					addExpAndSp(player, 1500000, 360);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = "33357-12.html";
 					break;
 				}
 				
 				takeItems(player, LOYAL_SERVANS_BLOOD, -1);
 				addExpAndSp(player, 1500000, 360);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = "33357-11.html";
 				break;
 			}

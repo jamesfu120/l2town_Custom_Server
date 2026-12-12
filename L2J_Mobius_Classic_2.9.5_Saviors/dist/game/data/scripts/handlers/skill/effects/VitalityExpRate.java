@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effect of modifying a creature's experience gain rate based on their {@code Vitality} stat.<br>
+ * This class calculates the percentage change applied to the experience earned by the target.
  * @author Mobius
  */
 public class VitalityExpRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code VitalityExpRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public VitalityExpRate(StatSet params)
 	{
 		super(params, Stat.VITALITY_EXP_RATE);

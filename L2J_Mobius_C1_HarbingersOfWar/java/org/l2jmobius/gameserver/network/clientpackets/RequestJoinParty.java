@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.JoinParty;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles a request from the client to join a specific party.<br>
+ * This packet is processed by the server to validate and execute the joining logic.
  * @author Mobius
  */
 public class RequestJoinParty extends ClientPacket
@@ -175,6 +177,13 @@ public class RequestJoinParty extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Sends a party invitation to another player.<br>
+	 * This method checks if the requestor is the leader and if the party has space.<br>
+	 * It also verifies if the target is currently busy with another task.
+	 * @param target The {@code Player} who will receive the invitation.
+	 * @param requestor The {@code Player} who is sending the invitation.
+	 */
 	private void addTargetToParty(Player target, Player requestor)
 	{
 		final Party party = requestor.getParty();
@@ -212,6 +221,13 @@ public class RequestJoinParty extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code Party} for the requestor based on the distribution type.<br>
+	 * It sends an invitation to the target player if no pending request exists.<br>
+	 * If a request is already pending, it notifies the requestor to wait.
+	 * @param target The player who receives the party invitation.
+	 * @param requestor The player who initiates the new party creation.
+	 */
 	private void createNewParty(Player target, Player requestor)
 	{
 		final PartyDistributionType partyDistributionType = PartyDistributionType.findById(_partyDistributionTypeId);
@@ -233,6 +249,13 @@ public class RequestJoinParty extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Handles the logic for a player attempting to join another player's party.<br>
+	 * It checks if automatic registration is enabled and handles party limits.<br>
+	 * If manual joining is required, it sends an invitation request.
+	 * @param target The {@code Player} who owns the party.
+	 * @param requestor The {@code Player} trying to join the party.
+	 */
 	private void managePartyJoin(Player target, Player requestor)
 	{
 		// Party Matching automatic accept.

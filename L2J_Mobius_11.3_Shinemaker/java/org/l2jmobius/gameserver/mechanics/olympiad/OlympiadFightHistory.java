@@ -29,10 +29,12 @@ import java.util.List;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This class manages the historical data of fights occurring during {@code Olympiad} events.<br>
+ * It handles the retrieval and storage of combat records from the database for tracking player performance.
  * @author dontknowdontcare
  */
 public class OlympiadFightHistory
@@ -44,6 +46,12 @@ public class OlympiadFightHistory
 	
 	private List<OlympiadFight> _fights = new ArrayList<>();
 	
+	/**
+	 * Creates a new history object for a specific player.<br>
+	 * This constructor initializes the {@code _player} field.<br>
+	 * It also loads recent fights from the database if the player is not {@code null}.
+	 * @param player The {@code Player} whose fight history is being loaded.
+	 */
 	public OlympiadFightHistory(Player player)
 	{
 		_player = player;
@@ -53,11 +61,25 @@ public class OlympiadFightHistory
 		}
 	}
 	
+	/**
+	 * Retrieves the list of recent olympiad fights.<br>
+	 * This method returns all {@code OlympiadFight} objects stored for the player.
+	 * @return a {@code List} containing the history of {@code OlympiadFight} records.
+	 */
 	public List<OlympiadFight> getFights()
 	{
 		return _fights;
 	}
 	
+	/**
+	 * Determines the correct winner format for a fight.<br>
+	 * This method compares the participants and returns an integer code.<br>
+	 * It handles cases where {@code parOne} is {@code null}.
+	 * @param parOne The first participant in the fight.
+	 * @param parTwo The second participant in the fight.
+	 * @param winner The ID of the winning participant.
+	 * @return An integer representing the formatted winner result.
+	 */
 	public int getWinnerFormat(Participant parOne, Participant parTwo, int winner)
 	{
 		if (parOne == null)
@@ -68,34 +90,47 @@ public class OlympiadFightHistory
 		
 		if (_player.getObjectId() == parOne.getObjectId())
 		{
-			if (winner == 1)
+			switch (winner)
+			{
+				case 1:
+				{
+					return 1;
+				}
+				case 2:
+				{
+					return 0;
+				}
+				default:
+				{
+					return 2;
+				}
+			}
+		}
+		
+		switch (winner)
+		{
+			case 2:
 			{
 				return 1;
 			}
-			else if (winner == 2)
+			case 1:
 			{
 				return 0;
 			}
-			else
+			default:
 			{
 				return 2;
 			}
 		}
-		
-		if (winner == 2)
-		{
-			return 1;
-		}
-		else if (winner == 1)
-		{
-			return 0;
-		}
-		else
-		{
-			return 2;
-		}
 	}
 	
+	/**
+	 * Records a new fight in the history.<br>
+	 * This method adds an {@code OlympiadFight} to the list.<br>
+	 * It maintains only the most recent fights based on {@code MAX_FIGHT_HISTORY_COUNT}.
+	 * @param opponent The {@code Participant} who was fought.
+	 * @param winner The ID of the winner from the fight.
+	 */
 	public void addOlympiadFight(Participant opponent, int winner)
 	{
 		if (opponent != null)
@@ -121,6 +156,12 @@ public class OlympiadFightHistory
 		}
 	}
 	
+	/**
+	 * Fetches the most recent olympiad fight records from the database.<br>
+	 * It populates the internal list of fights based on a specific character ID.<br>
+	 * The method handles result processing and logs any errors encountered during execution.
+	 * @param charId The unique identifier of the character to load history for.
+	 */
 	private void loadRecentFights(int charId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -150,38 +191,50 @@ public class OlympiadFightHistory
 					opponentCharId = charOneId == charId ? charTwoId : charOneId;
 					opponentClassId = charOneId == charId ? charTwoClass : charOneClass;
 					
-					final String name = CharInfoTable.getInstance().getNameById(opponentCharId);
+					final String name = PlayerInfoTable.getInstance().getNameById(opponentCharId);
 					if (name != null)
 					{
-						// winInfo: 0 = win, 1 = loss, 2 = draw
+						// WinInfo: 0 = win, 1 = loss, 2 = draw.
 						if (charOneId == charId)
 						{
-							if (winner == 1)
+							switch (winner)
 							{
-								winInfo = 1;
-							}
-							else if (winner == 2)
-							{
-								winInfo = 0;
-							}
-							else
-							{
-								winInfo = 2;
+								case 1:
+								{
+									winInfo = 1;
+									break;
+								}
+								case 2:
+								{
+									winInfo = 0;
+									break;
+								}
+								default:
+								{
+									winInfo = 2;
+									break;
+								}
 							}
 						}
 						else
 						{
-							if (winner == 2)
+							switch (winner)
 							{
-								winInfo = 1;
-							}
-							else if (winner == 1)
-							{
-								winInfo = 0;
-							}
-							else
-							{
-								winInfo = 2;
+								case 2:
+								{
+									winInfo = 1;
+									break;
+								}
+								case 1:
+								{
+									winInfo = 0;
+									break;
+								}
+								default:
+								{
+									winInfo = 2;
+									break;
+								}
 							}
 						}
 						

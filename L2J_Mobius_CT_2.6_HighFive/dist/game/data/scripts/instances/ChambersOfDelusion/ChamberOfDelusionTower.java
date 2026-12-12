@@ -19,7 +19,8 @@ package instances.ChambersOfDelusion;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Chamber of Delusion Tower.
+ * Represents the tower structure within the Chambers of Delusion instance.<br>
+ * This class handles the specific logic and layout for this tower area.
  * @author GKR
  */
 public class ChamberOfDelusionTower extends Chamber
@@ -46,12 +47,22 @@ public class ChamberOfDelusionTower extends Chamber
 	};
 	private static final int INSTANCEID = 132; // this is the client number
 	
+	/**
+	 * This is the private constructor for {@code ChamberOfDelusionTower}.<br>
+	 * It initializes the instance with required IDs and entry points.<br>
+	 * It calls the superclass constructor to set up the tower data.
+	 */
 	private ChamberOfDelusionTower()
 	{
 		super(INSTANCEID, ENTRANCE_GATEKEEPER, ROOM_GATEKEEPER_FIRST, ROOM_GATEKEEPER_LAST, AENKINEL, BOX);
 		ROOM_ENTER_POINTS = ENTER_POINTS;
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code ChamberOfDelusionTower}.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ChamberOfDelusionTower();

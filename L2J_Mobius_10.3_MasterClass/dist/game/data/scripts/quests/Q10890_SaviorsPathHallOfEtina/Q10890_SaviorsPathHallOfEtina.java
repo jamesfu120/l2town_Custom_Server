@@ -38,7 +38,7 @@ import quests.Q10889_SaviorsPathFallenEmperorsThrone.Q10889_SaviorsPathFallenEmp
 /**
  * Savior's Path - Hall of Etina (10890)
  * @URL https://l2wiki.com/Savior%27s_Path_-_Fall_of_Etina
- * @author CostyKiller
+ * @author CostyKiller, Mobius
  */
 public class Q10890_SaviorsPathHallOfEtina extends Quest
 {
@@ -92,6 +92,11 @@ public class Q10890_SaviorsPathHallOfEtina extends Quest
 			}
 			case "34425-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
@@ -107,6 +112,11 @@ public class Q10890_SaviorsPathHallOfEtina extends Quest
 			}
 			case "34426-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				if ((player.getLevel() >= MIN_LEVEL))
 				{
 					qs.setCond(2);

@@ -40,6 +40,10 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This class serves as a base for all server packets that transmit information about {@code Npc} entities.<br>
+ * It provides common functionality for serializing NPC data to the client.
+ */
 public abstract class AbstractNpcInfo extends ServerPacket
 {
 	protected int _x;
@@ -68,6 +72,12 @@ public abstract class AbstractNpcInfo extends ServerPacket
 	protected String _title = "";
 	protected final boolean _gmSeeInvis;
 	
+	/**
+	 * Creates a new {@code AbstractNpcInfo} object from a {@code Creature}.<br>
+	 * This constructor initializes the NPC's position, speed, and attack data.
+	 * @param creature The {@code Creature} entity to extract information from.
+	 * @param gmSeeInvis A boolean indicating if Game Masters can see invisible entities.
+	 */
 	public AbstractNpcInfo(Creature creature, boolean gmSeeInvis)
 	{
 		_isSummoned = creature.isShowSummonAnimation();
@@ -82,8 +92,9 @@ public abstract class AbstractNpcInfo extends ServerPacket
 		_walkSpd = (int) Math.round(creature.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(creature.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(creature.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = creature.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = creature.isFlying() ? _walkSpd : 0;
+		final boolean isFlying = creature.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 		_gmSeeInvis = gmSeeInvis;
 	}
 	
@@ -125,6 +136,20 @@ public abstract class AbstractNpcInfo extends ServerPacket
 						_allyCrest = clan.getAllyCrestId();
 						_allyId = clan.getAllyId();
 					}
+				}
+			}
+			
+			// Clan hall battle NPCs carry the crest of the clan they fight for.
+			final int crestClanId = cha.getCrestClanId();
+			if (crestClanId > 0)
+			{
+				final Clan clan = ClanTable.getInstance().getClan(crestClanId);
+				if (clan != null)
+				{
+					_clanCrest = clan.getCrestId();
+					_clanId = clan.getId();
+					_allyCrest = clan.getAllyCrestId();
+					_allyId = clan.getAllyId();
 				}
 			}
 		}

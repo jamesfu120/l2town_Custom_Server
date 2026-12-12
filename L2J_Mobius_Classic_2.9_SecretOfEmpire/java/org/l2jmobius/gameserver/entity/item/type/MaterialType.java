@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.type;
 
 /**
- * Material Type enumerated.
+ * This enum defines the various types of materials available in the game.<br>
+ * It is used to categorize items and resources for crafting or other mechanics.
  * @author Adry_85
  */
 public enum MaterialType

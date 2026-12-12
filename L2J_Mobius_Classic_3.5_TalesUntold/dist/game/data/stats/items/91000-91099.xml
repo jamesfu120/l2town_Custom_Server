@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90994" min="1" max="1" chance="100" /> <!-- Damaged Baium's Ring -->
 			<item id="90995" min="1" max="1" chance="100" /> <!-- Balthus Knights Varnish -->
@@ -28,6 +29,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90864" min="1" max="1" chance="100" /> <!-- Pearl Lv. 3 - 30 days -->
 			<item id="90863" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 - 30 days -->
@@ -45,6 +47,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90980" min="1" max="1" chance="100" /> <!-- Pearl Lv. 4 - 30 days -->
 			<item id="90981" min="1" max="1" chance="100" /> <!-- Diamond Lv. 4 - 30 days -->
@@ -92,12 +95,13 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91006" name="Damaged Zaken's Earring" type="Armor">
 		<!-- Severly Damaged Zaken's Earring. With the help of Balthus Knights Varnish, Balthus Knights Matte Varnish, Balthus Knights Shining Varnish it can be enchanted up to +10. Starting from +4 adds passive skills. Damaged Zaken's Earring +10 can be exchanged for Zaken's Earring Lv. 1. -->
 		<set name="icon" val="icon.accessory_earring_of_zaken_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="rear;lear" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -118,6 +122,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91006" min="1" max="1" chance="100" /> <!-- Damaged Zaken's Earring -->
 			<item id="90995" min="1" max="1" chance="100" /> <!-- Balthus Knights Varnish -->
@@ -407,6 +412,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91027" name="Dragon's Miracle Potion" type="EtcItem">
 		<!-- For 20 minutes, recharges 20000 Sayha's Grace points, XP/SP +20%, P./M. Atk. +12%, P./M. Def. +15%, P./M. Critical Rate +20, P./M. Critical Damage +5%, HP/MP/CP +25%, HP/MP Recovery Bonus +30%, and Sayha's Grace Consumption Rate -10%. Has a chance to absorb 5% of physical damage dealt to enemies as HP. Can accumulate up to Stage 3. Cannot be used if you have the Dragon's Special Elixir effect. -->
@@ -436,7 +442,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39123" level="1" /> <!-- Special HP Potion -->
+			<skill id="51083" level="1" /> <!-- High-grade Maliss' HP Recovery Potion -->
 		</skills>
 	</item>
 	<item id="91029" name="Hidden Box" type="EtcItem">
@@ -476,6 +482,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91032" name="Fire Spirit Evolution Stone" type="EtcItem">
 		<!-- A Soulstone filled with the Fire Spirits' power. Use to evolve Fire Spirit. -->
@@ -483,6 +490,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91033" name="Wind Spirit Evolution Stone" type="EtcItem">
 		<!-- A Soulstone filled with the Wind Spirits' power. Use to evolve Wind Spirit. -->
@@ -490,6 +498,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91034" name="Earth Spirit Evolution Stone" type="EtcItem">
 		<!-- An Soulstone filled with the Earth Spirits' power. Use to evolve Earth Spirit. -->
@@ -497,6 +506,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91035" name="Water Spirit Rough Jewel" type="EtcItem">
 		<!-- Stone containing power Water Spirits favor. Water Attack XP 9300 is obtained when used by Water Spirits. -->
@@ -507,6 +517,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91036" name="Fire Spirit Rough Jewel" type="EtcItem">
 		<!-- Stone containing power Fire Spirits favor. Fire Attack XP 9300 is obtained when used by Fire Spirits. -->
@@ -517,6 +528,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91037" name="Wind Spirit Rough Jewel" type="EtcItem">
 		<!-- Stone containing power Wind Spirits favor. Wind Attack XP 9300 is obtained when used by Wind Spirits. -->
@@ -527,6 +539,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91038" name="Earth Spirit Rough Jewel" type="EtcItem">
 		<!-- Stone containing power Earth Spirits favor. Wind Attack XP 9300 is obtained when used by Wind Spirits. -->
@@ -537,6 +550,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91039" name="Water Attribute Fragment" type="EtcItem">
 		<!-- Material extracted from condensed Water Spirits' power. Used to make Water Attack equipment. -->
@@ -546,6 +560,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91040" name="Fire Attribute Fragment" type="EtcItem">
 		<!-- Material extracted from condensed Fire Spirits' power. Used to make Fire Attack equipment. -->
@@ -555,6 +570,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91041" name="Wind Attribute Fragment" type="EtcItem">
 		<!-- Material extracted from condensed Wind Spirits' power. Used to make Wind Attack equipment. -->
@@ -564,6 +580,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91042" name="Earth Attribute Fragment" type="EtcItem">
 		<!-- Material extracted from condensed Earth Spirits' power. Used to make Earth Attack equipment. -->
@@ -573,6 +590,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91043" name="Nebula's Old Necklace" additionalName="Lv1" type="Armor">
 		<!-- MP +35, Water Defense +20, Attribute XP +3%. Cannot be enchanted. -->
@@ -915,6 +933,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91060" name="Bracelet of Authority" type="Armor">
 		<!-- When equipped, opens up 5 Talisman slots. HP/MP Recovery +15%, Accuracy +2, M. Accuracy +2, Weight Limit +10,000. -->
@@ -1091,6 +1110,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91077" name="Venir's Talisman Lv. 1" type="Armor">
 		<!-- Increases CON +1 when equipped. Can upgrade to higher talisman when successfully synthesized with Venir's Talisman Piece. Does not disappear if failed. Effect does not stack with additional talismans of the same type. -->

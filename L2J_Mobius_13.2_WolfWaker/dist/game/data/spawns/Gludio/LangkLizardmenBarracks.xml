@@ -67,13 +67,6 @@
 		<parameters>
 			<param name="disableRandomWalk" value="true" />
 		</parameters>
-		<group name="Area_4">
-		</group>
-	</spawn>
-	<spawn name="LangkLizardmenBarracksDefenders" ai="NoRandomActivity">
-		<parameters>
-			<param name="disableRandomWalk" value="true" />
-		</parameters>
 		<group name="Area_5">
 			<npc id="23834" x="-39705" y="206397" z="-3544" heading="7434" respawnTime="60sec" chaseRange="700" /> <!-- Langk Lizardman Commander -->
 			<npc id="23835" x="-39673" y="206238" z="-3546" heading="51223" respawnTime="60sec" chaseRange="700" /> <!-- Felim Lizardman Support Archer -->

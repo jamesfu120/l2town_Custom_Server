@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
+/**
+ * Represents the various possible states a {@code Player} can be in.<br>
+ * This enum is used to track and manage player behavior throughout the game.
+ */
 public enum PlayerState
 {
 	RESTING,

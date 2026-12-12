@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to announce the creation of a new item instance.<br>
+ * It informs clients about an {@code Item} that has been added to the world.
  * @author NviX, Mobius
  */
 public class ExItemAnnounce extends ServerPacket
@@ -47,6 +49,13 @@ public class ExItemAnnounce extends ServerPacket
 	private final int _type;
 	private final String _announceName;
 	
+	/**
+	 * Sends a special item announcement to a specific player.<br>
+	 * This packet is used for events like enchanting or random crafting.
+	 * @param player The {@code Player} who will receive the announcement.
+	 * @param item The {@code Item} being announced.
+	 * @param type The category of the announcement, such as {@code 0} for enchantments.
+	 */
 	public ExItemAnnounce(Player player, Item item, int type)
 	{
 		_item = item;
@@ -58,7 +67,6 @@ public class ExItemAnnounce extends ServerPacket
 		else if ("ru".equals(player.getLang()))
 		{
 			_announceName = "Некто";
-			
 		}
 		else
 		{
@@ -70,19 +78,7 @@ public class ExItemAnnounce extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_ITEM_ANNOUNCE.writeId(this, buffer);
-		// _type
-		// 0 - enchant
-		// 1 - item get from container
-		// 2 - item get from random creation
-		// 3 - item get from special creation
-		// 4 - item get from private workshop
-		// 5 - item get from secret shop
-		// 6 - item get from limited craft
-		// 7 - fire and item get from container
-		// 8 - item get from compound
-		// 9 - item get from craft system but fancy
-		// 10 - item get from upgrade
-		// 11 and others - null item name by item_id and icon from chest.
+		// Item types are defined as: 0 for enchant, 1 for container, 2 for random creation, 3 for special creation, 4 for private workshop, 5 for secret shop, 6 for limited craft, 7 for fire and container, 8 for compound, 9 for fancy craft system, 10 for upgrade, and others use null item names by item_id with icons from the chest.
 		buffer.writeByte(_type); // announce type
 		buffer.writeSizedString(_announceName); // name of player
 		buffer.writeInt(_item.getId()); // item id

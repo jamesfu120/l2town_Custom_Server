@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Represents the fundamental base statistics for entities in the game.<br>
+ * This enum defines the core attributes used to calculate various mechanics and properties.
  * @author DS
  */
 public enum BaseStat
@@ -56,16 +58,33 @@ public enum BaseStat
 	
 	private final IBaseStatFunction _stat;
 	
+	/**
+	 * Retrieves the name of the stat.<br>
+	 * This method returns the simple name of the internal {@code IBaseStatFunction}.
+	 * @return The name of the stat as a {@code String}.
+	 */
 	public String getValue()
 	{
 		return _stat.getClass().getSimpleName();
 	}
 	
+	/**
+	 * Initializes a new {@code BaseStat} instance.<br>
+	 * This constructor assigns the provided function to the internal field.
+	 * @param s The {@code IBaseStatFunction} used to calculate the stat value.
+	 */
 	private BaseStat(IBaseStatFunction s)
 	{
 		_stat = s;
 	}
 	
+	/**
+	 * Calculates the bonus value for a specific stat.<br>
+	 * This method uses the {@code Creature} object to determine the result.<br>
+	 * It returns a default value of {@code 1} if the actor is {@code null}.
+	 * @param actor The {@code Creature} used to calculate the bonus.
+	 * @return The calculated bonus as a {@code double}.
+	 */
 	public double calcBonus(Creature actor)
 	{
 		if (actor != null)
@@ -76,6 +95,14 @@ public enum BaseStat
 		return 1;
 	}
 	
+	/**
+	 * Converts a string name into its corresponding {@code BaseStat} enum value.<br>
+	 * This method searches through all available stats to find a match.<br>
+	 * It is case-insensitive when comparing the provided name.
+	 * @param name The name of the stat as it appears in the XML configuration.
+	 * @return The matching {@code BaseStat} constant.
+	 * @throws NoSuchElementException If no matching stat name is found.
+	 */
 	public static BaseStat valueOfXml(String name)
 	{
 		final String internName = name.intern();

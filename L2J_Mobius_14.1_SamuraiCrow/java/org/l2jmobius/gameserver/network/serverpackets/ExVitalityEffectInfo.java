@@ -24,11 +24,12 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
-import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding the vitality effect to the client.<br>
+ * It is used by {@code ExVitalityEffectInfo} to synchronize visual effects with the game state.
  * @author Mobius
  */
 public class ExVitalityEffectInfo extends ServerPacket
@@ -38,12 +39,21 @@ public class ExVitalityEffectInfo extends ServerPacket
 	private final int _vitalityItemsRemaining;
 	private final int _points;
 	
+	/**
+	 * Creates a new {@code ExVitalityEffectInfo} packet for a specific player.<br>
+	 * This constructor calculates the vitality bonus, remaining items, and current points.<br>
+	 * It uses data from the {@code Player} object to populate the packet fields.
+	 * @param player The {@code Player} instance used to gather vitality statistics.
+	 */
 	public ExVitalityEffectInfo(Player player)
 	{
 		_points = player.getVitalityPoints();
 		final PlayerStat stat = player.getStat();
-		_vitalityBonus = (int) ((stat.getMul(Stat.VITALITY_EXP_RATE, 1)) + (player.hasPremiumStatus() ? RatesConfig.RATE_VITALITY_EXP_PREMIUM_MULTIPLIER : RatesConfig.RATE_VITALITY_EXP_MULTIPLIER)) * 100;
-		_vitalityAddBonus = (int) ((stat.getMul(Stat.VITALITY_EXP_RATE, 1) - 1) * 100);
+		
+		// Retail splits the vitality XP multiplier in two, "200%(+128%)": the rate as base, then what vitality skills add on top of it.
+		final double vitalityRate = player.hasPremiumStatus() ? RatesConfig.RATE_VITALITY_EXP_PREMIUM_MULTIPLIER : RatesConfig.RATE_VITALITY_EXP_MULTIPLIER;
+		_vitalityBonus = (int) Math.round(vitalityRate * 100);
+		_vitalityAddBonus = (int) Math.round(Math.max(stat.getVitalityExpBonus() - vitalityRate, 0) * 100);
 		_vitalityItemsRemaining = RatesConfig.VITALITY_MAX_ITEMS_ALLOWED - player.getVitalityItemsUsed();
 	}
 	

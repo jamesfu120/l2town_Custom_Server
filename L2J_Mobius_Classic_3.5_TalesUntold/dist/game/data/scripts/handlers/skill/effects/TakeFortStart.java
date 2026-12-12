@@ -28,21 +28,40 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Take Fort Start effect implementation.
+ * This class handles the logic for the {@code TakeFortStart} skill effect.<br>
+ * It manages the initial actions triggered when a player begins capturing a fort.
  * @author UnAfraid
  */
 public class TakeFortStart extends AbstractEffect
 {
+	/**
+	 * Initializes a new {@code TakeFortStart} effect.<br>
+	 * This constructor sets up the initial state using provided statistics.
+	 * @param params The {@code StatSet} containing the necessary parameters for this effect.
+	 */
 	public TakeFortStart(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for a specific skill action.<br>
+	 * This method handles logic such as announcing messages to players.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who is targeted by the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

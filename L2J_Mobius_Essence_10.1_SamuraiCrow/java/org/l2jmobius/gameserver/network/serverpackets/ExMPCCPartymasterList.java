@@ -23,12 +23,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of the party master list to the client.<br>
+ * It is used to synchronize and update the visible parties in the game world.
  * @author Sdw
  */
 public class ExMPCCPartymasterList extends ServerPacket
 {
 	private final Set<String> _leadersName;
 	
+	/**
+	 * Creates a new instance of {@code ExMPCCPartymasterList}.<br>
+	 * This constructor initializes the list with specific leader names.
+	 * @param leadersName A {@code Set} of strings containing the names of the party leaders.
+	 */
 	public ExMPCCPartymasterList(Set<String> leadersName)
 	{
 		_leadersName = leadersName;

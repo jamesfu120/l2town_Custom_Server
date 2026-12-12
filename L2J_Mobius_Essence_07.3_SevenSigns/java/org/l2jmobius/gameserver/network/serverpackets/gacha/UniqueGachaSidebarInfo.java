@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends information about the unique gacha sidebar to the client.<br>
+ * It is used to update the UI elements related to special gacha rewards.
+ */
 public class UniqueGachaSidebarInfo extends ServerPacket
 {
 	public static final UniqueGachaSidebarInfo GACHA_ON = new UniqueGachaSidebarInfo(true);
@@ -32,6 +36,11 @@ public class UniqueGachaSidebarInfo extends ServerPacket
 	
 	private final boolean _turnedOn;
 	
+	/**
+	 * Creates a new instance of {@code UniqueGachaSidebarInfo}.<br>
+	 * This constructor sets the visibility state of the sidebar.
+	 * @param turnedOn The boolean value indicating if the sidebar is active.
+	 */
 	private UniqueGachaSidebarInfo(boolean turnedOn)
 	{
 		_turnedOn = turnedOn;

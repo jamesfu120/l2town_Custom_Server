@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to notify the client to spawn an {@code Item} instance.<br>
+ * It synchronizes the appearance of items in the game world.
  * @author Mobius
  */
 public class SpawnItem extends ServerPacket
 {
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code SpawnItem} packet.<br>
+	 * This method initializes the packet with a specific {@code Item}.
+	 * @param item The {@code Item} to be spawned in the game world.
+	 */
 	public SpawnItem(Item item)
 	{
 		_item = item;

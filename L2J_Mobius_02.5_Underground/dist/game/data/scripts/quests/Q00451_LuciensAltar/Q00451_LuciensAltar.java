@@ -1,36 +1,36 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00451_LuciensAltar;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Lucien's Altar (451)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00451_LuciensAltar extends Quest
 {
@@ -59,7 +59,6 @@ public class Q00451_LuciensAltar extends Quest
 		addTalkId(ALTARS);
 		addTalkId(DAICHIR);
 		registerQuestItems(REPLENISHED_BEAD, DISCHARGED_BEAD);
-		addCondMinLevel(MIN_LEVEL, "30537-02.htm");
 	}
 	
 	@Override
@@ -72,11 +71,11 @@ public class Q00451_LuciensAltar extends Quest
 		}
 		
 		String htmltext = null;
-		if (event.equals("30537-04.htm"))
+		if (event.equals("daichir_priest_of_earth_q0451_04.htm"))
 		{
 			htmltext = event;
 		}
-		else if (event.equals("30537-05.htm"))
+		else if (event.equals("daichir_priest_of_earth_q0451_07.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			giveItems(player, REPLENISHED_BEAD, 5);
@@ -89,8 +88,9 @@ public class Q00451_LuciensAltar extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		
 		final int npcId = npc.getId();
 		if (npcId == DAICHIR)
 		{
@@ -100,16 +100,16 @@ public class Q00451_LuciensAltar extends Quest
 				{
 					if (!qs.isNowAvailable())
 					{
-						htmltext = "30537-03.html";
+						htmltext = "daichir_priest_of_earth_q0451_03.html";
 						break;
 					}
 					
 					qs.setState(State.CREATED);
-					// fallthrough
+					// fallthrou
 				}
 				case State.CREATED:
 				{
-					htmltext = (player.getLevel() >= MIN_LEVEL) ? "30537-01.htm" : "30537-02.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "daichir_priest_of_earth_q0451_01.htm" : "daichir_priest_of_earth_q0451_02.htm";
 					break;
 				}
 				case State.STARTED:
@@ -118,23 +118,19 @@ public class Q00451_LuciensAltar extends Quest
 					{
 						if (qs.isSet("32706") || qs.isSet("32707") || qs.isSet("32708") || qs.isSet("32709") || qs.isSet("32710"))
 						{
-							htmltext = "30537-10.html";
+							htmltext = "daichir_priest_of_earth_q0451_11.html";
 						}
 						else
 						{
-							htmltext = "30537-09.html";
+							htmltext = "daichir_priest_of_earth_q0451_10.html";
 						}
 					}
 					else
 					{
-						qs.exitQuest(QuestType.DAILY, true);
-						giveAdena(player, 742_800, true);
-						if (player.getLevel() >= MIN_LEVEL)
-						{
-							addExpAndSp(player, 13_773_960, 3_305);
-						}
-						
-						htmltext = "30537-08.html";
+						addExpAndSp(player, 13773960, 3305);
+						giveAdena(player, 742800, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
+						htmltext = "daichir_priest_of_earth_q0451_12.html";
 					}
 					break;
 				}
@@ -153,28 +149,14 @@ public class Q00451_LuciensAltar extends Quest
 					qs.setCond(2, true);
 				}
 				
-				htmltext = "recharge.html";
+				htmltext = "altar_of_lucien_q0451_01.html";
 			}
 			else
 			{
-				htmltext = "findother.html";
+				htmltext = "altar_of_lucien_q0451_02.html";
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public Set<NpcLogListHolder> getNpcLogList(Player player)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if (qs != null)
-		{
-			final Set<NpcLogListHolder> npcLogList = new HashSet<>(1);
-			npcLogList.add(new NpcLogListHolder(DISCHARGED_BEAD, false, (int) getQuestItemsCount(player, DISCHARGED_BEAD)));
-			return npcLogList;
-		}
-		
-		return super.getNpcLogList(player);
 	}
 }

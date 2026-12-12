@@ -2579,7 +2579,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>500000</sp>
+				<sp>5000</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -2598,7 +2598,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="GiveSp">
-				<sp>1000000</sp>
+				<sp>10000</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -3288,8 +3288,8 @@
 		<effects>
 			<effect name="GiveSp">
 				<sp>
-					<value level="1">5000000</value>
-					<value level="2">10000000</value>
+					<value level="1">50000</value>
+					<value level="2">100000</value>
 				</sp>
 			</effect>
 		</effects>

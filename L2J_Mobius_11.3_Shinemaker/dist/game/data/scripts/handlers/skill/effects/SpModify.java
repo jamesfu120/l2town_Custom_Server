@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of character stats via skill effects.<br>
+ * It allows for dynamic changes to {@code Stat} values during gameplay.
  * @author Sdw
  */
 public class SpModify extends AbstractStatAddEffect
@@ -30,6 +32,12 @@ public class SpModify extends AbstractStatAddEffect
 	private final int _minLevel;
 	private final int _maxLevel;
 	
+	/**
+	 * Creates a new {@code SpModify} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It specifically targets the {@code Stat.BONUS_SP} stat.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public SpModify(StatSet params)
 	{
 		super(params, Stat.BONUS_SP);
@@ -37,6 +45,13 @@ public class SpModify extends AbstractStatAddEffect
 		_maxLevel = params.getInt("maxLevel", -1);
 	}
 	
+	/**
+	 * Applies a stat modification to a {@code Creature}.<br>
+	 * This method checks if the player meets the required level range.<br>
+	 * It adds a bonus to the {@code Stat.BONUS_SP} value.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

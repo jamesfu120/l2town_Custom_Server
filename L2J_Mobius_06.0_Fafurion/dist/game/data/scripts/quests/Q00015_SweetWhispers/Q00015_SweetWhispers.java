@@ -62,6 +62,11 @@ public class Q00015_SweetWhispers extends Quest
 		{
 			case "31302-01.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

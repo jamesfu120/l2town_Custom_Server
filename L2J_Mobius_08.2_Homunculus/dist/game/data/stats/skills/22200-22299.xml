@@ -317,7 +317,7 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>21200</itemConsumeId> <!-- Mysterious Scroll - Prophecy of Wind -->
 		<magicCriticalRate>5</magicCriticalRate>
-		<magicLevel>1</magicLevel>
+		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<staticReuse>true</staticReuse>
@@ -1974,6 +1974,20 @@
 		<reuseDelay>3600000</reuseDelay>
 		<specialLevel>-3</specialLevel>
 		<staticReuse>true</staticReuse>
+		<effects>
+			<effect name="PhysicalAttackSpeed">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Speed">
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="22271" toLevel="1" name="Maestro's Key">
 		<icon>icon.skill0000</icon>
@@ -2737,6 +2751,12 @@
 		<itemConsumeId>21753</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>

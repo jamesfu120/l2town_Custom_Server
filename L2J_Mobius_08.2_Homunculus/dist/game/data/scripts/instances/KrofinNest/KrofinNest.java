@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Handles the logic and progression for the {@code KrofinNest} instance.<br>
+ * This script manages NPC spawns, rewards, and specific event triggers within the zone.
  * @author CostyKiller, NasSeKa
  * @URL https://www.youtube.com/watch?v=UCI2lnm-Bc0
  */
@@ -101,6 +103,11 @@ public class KrofinNest extends InstanceScript
 	private static final int DOOR4_OPENING = 24257732;
 	private static final int BOSS_WATERFALL = 24257780;
 	
+	/**
+	 * Initializes the {@code KrofinNest} instance script.<br>
+	 * Sets up the starting NPCs and required talk IDs.<br>
+	 * Configures attack and kill IDs for all areas of the nest.
+	 */
 	public KrofinNest()
 	{
 		super(TEMPLATE_ID);
@@ -117,6 +124,13 @@ public class KrofinNest extends InstanceScript
 		addKillId(KROSHA_FINAL_FORM);
 	}
 	
+	/**
+	 * Handles the party entry of the Krofin Nest instance.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -172,16 +186,30 @@ public class KrofinNest extends InstanceScript
 			
 			if (player.getInstanceWorld() != null)
 			{
-				startQuestTimer("check_status", 1000, null, player);
-				startQuestTimer("door_closed_effects", 1000, null, player);
+				startScriptTimer("check_status", 1000, player);
+				startScriptTimer("door_closed_effects", 1000, player);
 			}
 		}
-		else if (event.equals("door_closed_effects"))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Krofin Nest instance.<br>
+	 * It manages the door animations, the area progression and the instance status.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("door_closed_effects"))
 		{
 			final Instance world = player.getInstanceWorld();
 			if (!isInInstance(world))
 			{
-				return null;
+				return;
 			}
 			
 			switch (world.getStatus())
@@ -213,7 +241,7 @@ public class KrofinNest extends InstanceScript
 			final Instance world = player.getInstanceWorld();
 			if (!isInInstance(world))
 			{
-				return null;
+				return;
 			}
 			
 			switch (world.getStatus())
@@ -245,7 +273,7 @@ public class KrofinNest extends InstanceScript
 			final Instance world = player.getInstanceWorld();
 			if (!isInInstance(world))
 			{
-				return null;
+				return;
 			}
 			
 			switch (world.getStatus())
@@ -281,7 +309,7 @@ public class KrofinNest extends InstanceScript
 			final Instance world = player.getInstanceWorld();
 			if (!isInInstance(world))
 			{
-				return null;
+				return;
 			}
 			
 			switch (world.getStatus())
@@ -290,8 +318,8 @@ public class KrofinNest extends InstanceScript
 				{
 					world.setStatus(1);
 					world.spawnGroup("FIRST_AREA");
-					startQuestTimer("door_closed_effects", 2000, null, player);
-					startQuestTimer("check_status", 10000, null, player);
+					startScriptTimer("door_closed_effects", 2000, player);
+					startScriptTimer("check_status", 10000, player);
 					break;
 				}
 				case 1:
@@ -301,13 +329,13 @@ public class KrofinNest extends InstanceScript
 						showOnScreenMsg(world, NpcStringId.THE_WATER_ENERGY_IS_NO_LONGER_ACTIVE_THE_WAY_IS_CLEAR, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.setStatus(2);
 						world.getDoor(DOOR1).openMe();
-						startQuestTimer("door_opening_effects", 1000, null, player);
-						startQuestTimer("door_effects_off", 5000, null, player);
+						startScriptTimer("door_opening_effects", 1000, player);
+						startScriptTimer("door_effects_off", 5000, player);
 						world.spawnGroup("SECOND_AREA");
-						startQuestTimer("door_closed_effects", 10000, null, player);
+						startScriptTimer("door_closed_effects", 10000, player);
 					}
 					
-					startQuestTimer("check_status", 1000, null, player);
+					startScriptTimer("check_status", 1000, player);
 					break;
 				}
 				case 2:
@@ -317,13 +345,13 @@ public class KrofinNest extends InstanceScript
 						showOnScreenMsg(world, NpcStringId.THE_WATER_ENERGY_IS_NO_LONGER_ACTIVE_THE_WAY_IS_CLEAR, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.setStatus(3);
 						world.getDoor(DOOR2).openMe();
-						startQuestTimer("door_opening_effects", 1000, null, player);
-						startQuestTimer("door_effects_off", 5000, null, player);
+						startScriptTimer("door_opening_effects", 1000, player);
+						startScriptTimer("door_effects_off", 5000, player);
 						world.spawnGroup("THIRD_AREA");
-						startQuestTimer("door_closed_effects", 2000, null, player);
+						startScriptTimer("door_closed_effects", 2000, player);
 					}
 					
-					startQuestTimer("check_status", 10000, null, player);
+					startScriptTimer("check_status", 10000, player);
 					break;
 				}
 				case 3:
@@ -333,13 +361,13 @@ public class KrofinNest extends InstanceScript
 						showOnScreenMsg(world, NpcStringId.THE_WATER_ENERGY_IS_NO_LONGER_ACTIVE_THE_WAY_IS_CLEAR, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.setStatus(4);
 						world.getDoor(DOOR3).openMe();
-						startQuestTimer("door_opening_effects", 1000, null, player);
-						startQuestTimer("door_effects_off", 5000, null, player);
+						startScriptTimer("door_opening_effects", 1000, player);
+						startScriptTimer("door_effects_off", 5000, player);
 						world.spawnGroup("FOURTH_AREA");
-						startQuestTimer("door_closed_effects", 2000, null, player);
+						startScriptTimer("door_closed_effects", 2000, player);
 					}
 					
-					startQuestTimer("check_status", 10000, null, player);
+					startScriptTimer("check_status", 10000, player);
 					break;
 				}
 				case 4:
@@ -349,21 +377,28 @@ public class KrofinNest extends InstanceScript
 						showOnScreenMsg(world, NpcStringId.THE_WATER_ENERGY_IS_NO_LONGER_ACTIVE_THE_WAY_IS_CLEAR, ExShowScreenMessage.TOP_CENTER, 10000, true);
 						world.setStatus(5);
 						world.getDoor(DOOR4).openMe();
-						startQuestTimer("door_opening_effects", 1000, null, player);
-						startQuestTimer("door_effects_off", 5000, null, player);
+						startScriptTimer("door_opening_effects", 1000, player);
+						startScriptTimer("door_effects_off", 5000, player);
 						world.spawnGroup("KROSHA_FIRST_FORM");
 						world.broadcastPacket(new OnEventTrigger(BOSS_WATERFALL, true));
 					}
 					
-					startQuestTimer("check_status", 10000, null, player);
+					startScriptTimer("check_status", 10000, player);
 					break;
 				}
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if specific bosses are being hit to spawn minions.<br>
+	 * It ensures that minion groups only spawn once per instance status.
+	 * @param npc The {@code Npc} entity that was attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt during the attack.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -383,12 +418,13 @@ public class KrofinNest extends InstanceScript
 			}
 			else if (world.getStatus() == 5)
 			{
-				if ((npc.getId() == KROSHA_FIRST_FORM) && !kroshaFirstFormMinionsSpawned)
+				final int npcId = npc.getId();
+				if ((npcId == KROSHA_FIRST_FORM) && !kroshaFirstFormMinionsSpawned)
 				{
 					world.getParameters().set("KROSHA_FIRST_FORM_MINIONS_SPAWNED", true);
 					world.spawnGroup("KROSHA_FIRST_FORM_MINIONS");
 				}
-				else if ((npc.getId() == KROSHA_FINAL_FORM) && !kroshaFinalFormMinionsSpawned)
+				else if ((npcId == KROSHA_FINAL_FORM) && !kroshaFinalFormMinionsSpawned)
 				{
 					world.getParameters().set("KROSHA_FINAL_FORM_MINIONS_SPAWNED", true);
 					world.spawnGroup("KROSHA_FINAL_FORM_MINIONS");
@@ -397,6 +433,13 @@ public class KrofinNest extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages special spawns and instance completion based on the defeated enemy.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -406,21 +449,23 @@ public class KrofinNest extends InstanceScript
 			final boolean kroshaFirstFormMinionsSpawnedTwice = world.getParameters().getBoolean("KROSHA_FIRST_FORM_MINIONS_SPAWNED_TWICE", false);
 			if (world.getStatus() == 5)
 			{
-				if (ArrayUtil.contains(KROSHA_FIRST_FORM_MINIONS, npc.getId()))
+				final int npcId = npc.getId();
+				if (ArrayUtil.contains(KROSHA_FIRST_FORM_MINIONS, npcId))
 				{
-					if ((world.getAliveNpcCount(KROSHA_FIRST_FORM_MINIONS) == 0) && !kroshaFirstFormMinionsSpawnedTwice)
+					final int aliveFirstFormCount = world.getAliveNpcCount(KROSHA_FIRST_FORM_MINIONS);
+					if ((aliveFirstFormCount == 0) && !kroshaFirstFormMinionsSpawnedTwice)
 					{
 						world.getParameters().set("KROSHA_FIRST_FORM_MINIONS_SPAWNED_TWICE", true);
 						world.spawnGroup("KROSHA_FIRST_FORM_MINIONS");
 					}
-					else if ((world.getAliveNpcCount(KROSHA_FIRST_FORM_MINIONS) == 0) && kroshaFirstFormMinionsSpawnedTwice)
+					else if ((aliveFirstFormCount == 0) && kroshaFirstFormMinionsSpawnedTwice)
 					{
 						world.despawnGroup("KROSHA_FIRST_FORM");
 						showOnScreenMsg(world, NpcStringId.QUEEN_KROSHA_HAS_DISAPPEARED, ExShowScreenMessage.TOP_CENTER, 7000, true);
 						world.spawnGroup("ENHANCED_MINIONS");
 					}
 				}
-				else if (ArrayUtil.contains(ENHANCED_MINIONS, npc.getId()))
+				else if (ArrayUtil.contains(ENHANCED_MINIONS, npcId))
 				{
 					if (world.getAliveNpcCount(ENHANCED_MINIONS) == 0)
 					{
@@ -428,7 +473,7 @@ public class KrofinNest extends InstanceScript
 						showOnScreenMsg(world, NpcStringId.QUEEN_KROSHA_HAS_RETURNED_MORE_POWERFUL_THAN_EVER, ExShowScreenMessage.TOP_CENTER, 7000, true);
 					}
 				}
-				else if (npc.getId() == KROSHA_FINAL_FORM)
+				else if (npcId == KROSHA_FINAL_FORM)
 				{
 					for (Player member : world.getPlayers())
 					{
@@ -446,6 +491,11 @@ public class KrofinNest extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code KrofinNest} class.<br>
+	 * It initializes a new instance of {@code KrofinNest}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KrofinNest();

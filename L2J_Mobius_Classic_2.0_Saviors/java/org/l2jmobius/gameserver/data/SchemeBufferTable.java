@@ -46,13 +46,9 @@ import org.l2jmobius.gameserver.config.custom.SchemeBufferConfig;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.BuffSkillHolder;
 
 /**
- * Loads available scheme buffer skills and manages player schemes in memory and database.<br>
- * Provides category-aware lookups to support duplicated skill IDs across different categories.
- * <ul>
- * <li>Loads skills from {@value #SKILLS_XML_PATH}.</li>
- * <li>Loads and saves player schemes from/to database.</li>
- * <li>Resolves category-aware skill holders for manual pages.</li>
- * </ul>
+ * This class manages the loading and storage of scheme buffer skills and player schemes.<br>
+ * It handles data persistence between the database and memory while providing category-aware lookups for skill IDs.<br>
+ * It also resolves specific skill holders required for manual pages.
  * @author Mobius, BazookaRpm
  */
 public class SchemeBufferTable
@@ -81,7 +77,8 @@ public class SchemeBufferTable
 	private final List<String> _skillTypesOrder = new ArrayList<>();
 	
 	/**
-	 * Initializes skills registry and loads player schemes.
+	 * Initializes the {@code SchemeBufferTable}.<br>
+	 * This constructor loads all available buffs and player schemes into memory.
 	 */
 	public SchemeBufferTable()
 	{
@@ -91,7 +88,9 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Saves all loaded schemes to database by truncating and inserting current in-memory data.
+	 * Saves all current player schemes to the database.<br>
+	 * This method clears existing records and inserts updated data from {@code _schemesTable}.<br>
+	 * It handles batch processing for improved performance during the save operation.
 	 */
 	public void saveSchemes()
 	{
@@ -135,10 +134,12 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Registers or replaces a scheme for the given player.
-	 * @param playerId
-	 * @param schemeName
-	 * @param skillIds
+	 * Sets a new scheme for a specific player.<br>
+	 * This method updates the list of skill IDs associated with a scheme name.<br>
+	 * It ensures that the maximum number of schemes is not exceeded.
+	 * @param playerId The unique identifier of the player.
+	 * @param schemeName The name of the scheme to create or update.
+	 * @param skillIds The list of skill IDs to include in this scheme.
 	 */
 	public void setScheme(int playerId, String schemeName, List<Integer> skillIds)
 	{
@@ -153,10 +154,12 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Deletes a scheme for the given player.
-	 * @param playerId
-	 * @param schemeName
-	 * @return true if removed.
+	 * Deletes a specific scheme for a player.<br>
+	 * This method removes the entry from the internal memory table.<br>
+	 * If no schemes remain for the player, their data is cleared entirely.
+	 * @param playerId The unique identifier of the player.
+	 * @param schemeName The name of the scheme to be deleted.
+	 * @return {@code true} if the scheme was successfully removed, {@code false} otherwise.
 	 */
 	public boolean deleteScheme(int playerId, String schemeName)
 	{
@@ -175,11 +178,14 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Adds a skill to a scheme (copy-on-write). No-op if scheme doesn't exist.
-	 * @param playerId
-	 * @param schemeName
-	 * @param skillId
-	 * @return true if added.
+	 * Adds a specific skill to an existing player scheme.<br>
+	 * This method checks if the scheme exists and if the skill is already present.<br>
+	 * It returns {@code true} if the skill was successfully added.<br>
+	 * It returns {@code false} if the scheme does not exist or the skill is already in the list.
+	 * @param playerId The unique identifier of the player.
+	 * @param schemeName The name of the scheme to modify.
+	 * @param skillId The ID of the skill to add.
+	 * @return {@code true} if successful, {@code false} otherwise.
 	 */
 	public boolean addSkillToScheme(int playerId, String schemeName, int skillId)
 	{
@@ -207,11 +213,12 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Removes a skill from a scheme (copy-on-write). No-op if scheme doesn't exist.
-	 * @param playerId
-	 * @param schemeName
-	 * @param skillId
-	 * @return true if removed.
+	 * Removes a specific skill from a player's scheme.<br>
+	 * This method checks if the skill exists before attempting to remove it.
+	 * @param playerId The unique identifier of the player.
+	 * @param schemeName The name of the scheme to modify.
+	 * @param skillId The ID of the skill to be removed.
+	 * @return {@code true} if the skill was successfully removed, {@code false} otherwise.
 	 */
 	public boolean removeSkillFromScheme(int playerId, String schemeName, int skillId)
 	{
@@ -239,9 +246,10 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns the scheme map for a player (read-only view).
-	 * @param playerId
-	 * @return the schemes map or null.
+	 * Retrieves all schemes associated with a specific player.<br>
+	 * This method returns an unmodifiable map of scheme names and their skill IDs.
+	 * @param playerId The unique identifier of the player.
+	 * @return A {@code Map} containing the player's schemes, or {@code null} if none exist.
 	 */
 	public Map<String, List<Integer>> getPlayerSchemes(int playerId)
 	{
@@ -250,10 +258,11 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns the skill ID list for a specific player scheme.
-	 * @param playerId
-	 * @param schemeName
-	 * @return the scheme skill list or an empty list.
+	 * Retrieves a list of skill IDs for a specific scheme owned by a player.<br>
+	 * Returns an empty {@code List} if the player or the scheme does not exist.
+	 * @param playerId The unique identifier of the player.
+	 * @param schemeName The name of the scheme to retrieve.
+	 * @return A {@code List<Integer>} containing the skill IDs for the specified scheme.
 	 */
 	public List<Integer> getScheme(int playerId, String schemeName)
 	{
@@ -266,10 +275,11 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns the skill ID list for a category/type without copying.<br>
-	 * The returned list is immutable and safe to share across threads.
-	 * @param groupType
-	 * @return the category skill IDs.
+	 * Retrieves a list of skill IDs based on the provided group type.<br>
+	 * This method looks up the skills associated with a specific category.<br>
+	 * If no skills are found for the given {@code groupType}, it returns an empty list.
+	 * @param groupType The category name used to filter the skills.
+	 * @return A {@code List<Integer>} containing the skill IDs for the specified type.
 	 */
 	public List<Integer> getSkillsIdsByType(String groupType)
 	{
@@ -277,9 +287,9 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns available category/type names for scheme editing.<br>
-	 * Internal groups (MAGE_GROUP / FIGHTER_GROUP) are hidden from the edit UI.
-	 * @return the list of visible category names.
+	 * Retrieves a list of available skill types.<br>
+	 * This method filters out specific group types from the internal order.
+	 * @return A {@code List<String>} containing the filtered skill types.
 	 */
 	public List<String> getSkillTypes()
 	{
@@ -296,9 +306,10 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns the global holder for a skill ID.
-	 * @param skillId
-	 * @return the global holder or null.
+	 * Retrieves the {@code BuffSkillHolder} for a specific skill ID.<br>
+	 * This method looks up the buff data from the internal cache.
+	 * @param skillId The unique identifier of the skill to retrieve.
+	 * @return The {@code BuffSkillHolder} associated with the given {@code skillId}, or {@code null} if not found.
 	 */
 	public BuffSkillHolder getAvailableBuff(int skillId)
 	{
@@ -306,10 +317,12 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns the category-aware holder for a skill ID.
-	 * @param groupType
-	 * @param skillId
-	 * @return the resolved holder or null.
+	 * Retrieves a {@code BuffSkillHolder} based on the group type and skill ID.<br>
+	 * This method looks for a specific buff within a category first.<br>
+	 * If it is not found in that category, it returns the default buff holder.
+	 * @param groupType The category name of the buff.
+	 * @param skillId The unique identifier for the skill.
+	 * @return The {@code BuffSkillHolder} associated with the provided parameters.
 	 */
 	public BuffSkillHolder getAvailableBuff(String groupType, int skillId)
 	{
@@ -318,14 +331,21 @@ public class SchemeBufferTable
 	}
 	
 	/**
-	 * Returns the singleton instance.
-	 * @return the instance.
+	 * Provides the singleton instance of the {@code SchemeBufferTable}.<br>
+	 * Use this method to access the global manager for scheme buffer skills.
+	 * @return The singleton instance of {@code SchemeBufferTable}.
 	 */
 	public static SchemeBufferTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;
 	}
 	
+	/**
+	 * Loads available buffs from the configuration file.<br>
+	 * This method parses the XML file located at {@code SKILLS_XML_PATH}.<br>
+	 * It populates the internal maps with skill data and categories.<br>
+	 * It ensures that only the highest level version of a skill is kept in the main buffer.
+	 */
 	private void loadAvailableBuffs()
 	{
 		int categoryCount = 0;
@@ -421,6 +441,12 @@ public class SchemeBufferTable
 		}
 	}
 	
+	/**
+	 * Loads all player schemes from the database into memory.<br>
+	 * This method retrieves scheme names and skill IDs for every object.<br>
+	 * It validates each skill ID against the {@code _availableBuffs} map.<br>
+	 * Valid entries are then stored using the {@code setScheme} method.
+	 */
 	private void loadPlayerSchemes()
 	{
 		int entryCount = 0;

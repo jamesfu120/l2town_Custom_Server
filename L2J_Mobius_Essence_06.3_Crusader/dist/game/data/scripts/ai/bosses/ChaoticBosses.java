@@ -22,7 +22,6 @@ package ai.bosses;
 
 import java.util.Calendar;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -34,6 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * This class handles the logic for chaotic boss events within the game.<br>
+ * It manages specific behaviors and mechanics for these unique encounters.
  * @URL https://l2central.info/essence/articles/23.html?lang=en
  * @author NasSeKa
  */
@@ -47,6 +48,11 @@ public final class ChaoticBosses extends Script
 		29173, // Chaotic Zaken
 	};
 	
+	/**
+	 * Initializes the {@code ChaoticBosses} script.<br>
+	 * Registers raid boss IDs and schedules a daily spawn task.<br>
+	 * The task runs every 24 hours starting at 20:00.
+	 */
 	private ChaoticBosses()
 	{
 		addKillId(RAID_BOSSES);
@@ -65,9 +71,35 @@ public final class ChaoticBosses extends Script
 		// Daily reset task.
 		final long calendarTime = calendar.getTimeInMillis();
 		final long startDelay = Math.max(0, calendarTime - currentTime);
-		ThreadPool.scheduleAtFixedRate(this::onSpawn, startDelay, 86400000); // 86400000 = 1 day
+		// One day between each spawn.
+		startScriptTimer("DAILY_RESET", startDelay, 86400000);
 	}
 	
+	/**
+	 * Handles the timer events of the {@code ChaoticBosses} script.<br>
+	 * It runs the daily reset that spawns a new random chaotic boss.
+	 * @param event The name of the timer event.
+	 * @param npc The {@code Npc} bound to the timer, or {@code null}.
+	 * @param player The {@code Player} bound to the timer, or {@code null}.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DAILY_RESET":
+			{
+				onSpawn();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method handles the initial setup for chaotic bosses.<br>
+	 * It removes existing raid bosses from the world.<br>
+	 * It then spawns a new random boss at a specific location.
+	 */
 	private void onSpawn()
 	{
 		for (int npcId : RAID_BOSSES)
@@ -103,6 +135,14 @@ public final class ChaoticBosses extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic that occurs when a boss is killed.<br>
+	 * This method checks if the {@code npc} belongs to specific raid bosses.<br>
+	 * If it does, it removes all remaining instances of those bosses from the world.
+	 * @param npc The {@code Npc} instance that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the {@code npc} was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -125,6 +165,11 @@ public final class ChaoticBosses extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChaoticBosses} class.<br>
+	 * It initializes a new instance of the script to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ChaoticBosses();

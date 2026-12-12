@@ -73,6 +73,7 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">194</stat>
@@ -103,6 +104,7 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">194</stat>
@@ -133,6 +135,7 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">194</stat>
@@ -163,6 +166,7 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">194</stat>
@@ -193,6 +197,7 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">194</stat>
@@ -228,6 +233,15 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
+		</skills>
 	</item>
 	<item id="102010" name="Appearance - 1st Mercenary Weapon - Type A (Vulcan)" additionalName="Not available" type="Weapon">
 		<!-- Vulcan Mercenary - 1st Weapon Type A -->
@@ -255,6 +269,15 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
+		</skills>
 	</item>
 	<item id="102011" name="Appearance - 1st Mercenary Weapon - Type B (Vulcan)" additionalName="Not available" type="Weapon">
 		<!-- Vulcan Mercenary - 1st Weapon Type B -->
@@ -282,6 +305,15 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50412" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Boss Weapon -->
+			<skill id="50413" level="1" type="ON_BLESSING" type_value="6" /> <!-- Blessing Effect: +6 Boss Weapon -->
+			<skill id="50414" level="1" type="ON_BLESSING" type_value="7" /> <!-- Blessing Effect: +7 Boss Weapon -->
+			<skill id="50415" level="1" type="ON_BLESSING" type_value="8" /> <!-- Blessing Effect: +8 Boss Weapon -->
+			<skill id="50416" level="1" type="ON_BLESSING" type_value="9" /> <!-- Blessing Effect: +9 Boss Weapon -->
+			<skill id="50417" level="1" type="ON_BLESSING" type_value="10" /> <!-- Blessing Effect: +10 Boss Weapon -->
+		</skills>
 	</item>
 	<item id="102012" name="Heroic Guardian Book - Raven's Gate" type="EtcItem">
 		<!-- A book for learning the Raven's Gate guardian skill. Skill effect: Summons a battle cart to the battlefield. The cart attacks enemies at the front paralyzing them with a certain chance. Guardian: Raven -->
@@ -333,6 +365,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40571" level="1" /> <!-- Guardian's Essence (High-grade) -->
+		</skills>
 	</item>
 	<item id="102017" name="Guardian's Essence (Mid-grade)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +1,000,000 for a summoned guardian. Note!. Can only be used when a guardian is summoned. -->
@@ -344,6 +379,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40572" level="1" /> <!-- Guardian's Essence (Mid-grade) -->
+		</skills>
 	</item>
 	<item id="102018" name="Guardian's Essence (Low-grade)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +10,000 for a summoned guardian. Note!. Can only be used when a guardian is summoned. -->
@@ -355,6 +393,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40573" level="1" /> <!-- Guardian's Essence (Low-grade) -->
+		</skills>
 	</item>
 	<item id="102019" name="Guardian's Essence (High-grade) - Pet" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +20,000,000 for a summoned guardian. Note!. Can only be used when a guardian is summoned. -->
@@ -366,6 +407,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40574" level="1" /> <!-- Guardian's Essence (High-grade) - Pet -->
+		</skills>
 	</item>
 	<item id="102020" name="Guardian's Essence (Mid-grade) - Pet" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +1,000,000 for a summoned guardian. Note!. Can only be used when a guardian is summoned. -->
@@ -377,6 +421,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40575" level="1" /> <!-- Guardian's Essence (Mid-grade) - Pet -->
+		</skills>
 	</item>
 	<item id="102021" name="Guardian's Essence (Low-grade) - Pet" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +10,000 for a summoned guardian. Note!. Can only be used when a guardian is summoned. -->
@@ -388,6 +435,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40576" level="1" /> <!-- Guardian's Essence (Low-grade) - Pet -->
+		</skills>
 	</item>
 	<item id="102022" name="Guardian's Essence (High-grade) - Mercenary" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +20,000,000 for a summoned mercenary guardian. Note!. Can only be used when a mercenary guardian is summoned. -->
@@ -399,6 +449,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40577" level="1" /> <!-- Guardian's Essence (High-grade) - Mercenary -->
+		</skills>
 	</item>
 	<item id="102023" name="Guardian's Essence (Mid-grade) - Mercenary" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +1,000,000 for a summoned mercenary guardian. Note!. Can only be used when a mercenary guardian is summoned. -->
@@ -410,6 +463,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40578" level="1" /> <!-- Guardian's Essence (Mid-grade) - Mercenary -->
+		</skills>
 	</item>
 	<item id="102024" name="Guardian's Essence (Low-grade) - Mercenary" additionalName="Sealed" type="EtcItem">
 		<!-- Applies the following effect. <When used>. XP +10,000 for a summoned mercenary guardian. Note!. Can only be used when a mercenary guardian is summoned. -->
@@ -421,6 +477,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40579" level="1" /> <!-- Guardian's Essence (Low-grade) - Mercenary -->
+		</skills>
 	</item>
 	<item id="102025" name="Advanced Guardian Book" type="EtcItem">
 		<!-- A book for learning advanced guardian skills. -->
@@ -924,6 +983,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="49659" level="1" /> <!-- Summon Draco Egg -->
+		</skills>
 	</item>
 	<item id="102058" name="Cracked Draco Egg (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- An unhatched Draco Egg. Can be used in the special craft for making supplies. -->
@@ -1544,6 +1606,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40580" level="1" /> <!-- Prime Stable Circlet Upgrade Stone -->
+		</skills>
 	</item>
 	<item id="102092" name="Prime Circlet Ticket (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain an item of your choice. <font color=EEAA22><Items for exchange></font>. Enchant Kit: Circlet of Hero (200 pc.) - 1 ticket required. Transcendent Upgrade Stone (Sealed) (2 pcs.) - 1 ticket required. Package: +7 Circlet of Hero (1 pc.) - 5 tickets required -->

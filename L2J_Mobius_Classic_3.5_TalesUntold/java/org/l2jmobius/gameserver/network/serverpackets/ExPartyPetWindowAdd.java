@@ -26,12 +26,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to add a new pet to the existing party pet window.<br>
+ * It updates the user interface to display the newly added {@code Summon}.
  * @author Mobius
  */
 public class ExPartyPetWindowAdd extends ServerPacket
 {
 	private final Summon _summon;
 	
+	/**
+	 * This method creates a new {@code ExPartyPetWindowAdd} packet.<br>
+	 * It initializes the packet with a specific {@code Summon} object.<br>
+	 * The provided {@code Summon} is stored for use during transmission.
+	 * @param summon The {@code Summon} entity to be added to the pet window.
+	 */
 	public ExPartyPetWindowAdd(Summon summon)
 	{
 		_summon = summon;

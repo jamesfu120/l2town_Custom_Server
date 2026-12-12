@@ -29,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Make a Sewing Kit (36)
- * @author malyelfik, CostyKiller
+ * @author malyelfik, CostyKiller, Mobius
  */
 public class Q00036_MakeASewingKit extends Quest
 {
@@ -75,11 +75,21 @@ public class Q00036_MakeASewingKit extends Quest
 		{
 			case "30847-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "30847-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, REINFORCED_IRON_PIECE) < REINFORCED_IRON_PIECE_COUNT)
 				{
 					return getNoQuestMsg(player);
@@ -91,6 +101,11 @@ public class Q00036_MakeASewingKit extends Quest
 			}
 			case "30847-09.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, IRON_ORE) >= IRON_ORE_COUNT) && (getQuestItemsCount(player, COKES) >= COKES_COUNT))
 				{
 					takeItems(player, IRON_ORE, 180);

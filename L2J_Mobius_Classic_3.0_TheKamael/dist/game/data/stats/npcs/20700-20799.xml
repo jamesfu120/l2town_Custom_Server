@@ -17,11 +17,10 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="4" /> <!-- rhand: Club -->
 		<acquire exp="1326" sp="52" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="301" hpRegen="2.5" mp="132" mpRegen="1.2" />
-			<attack physical="25.04271" magical="17.10092" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="25.04271" magical="17.10092" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="68.67458" magical="45.7243124542497" />
 			<speed>
 				<walk ground="47" />
@@ -44,7 +43,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>PARTISAN</clan>
 			</clanList>
@@ -66,7 +65,7 @@
 		<acquire exp="219" sp="7" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="229" hpRegen="2" mp="108" mpRegen="0.9" />
-			<attack physical="19.33758" magical="13.20506" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="19.33758" magical="13.20506" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="61.82527" magical="41.16396260604" />
 			<speed>
 				<walk ground="24" />
@@ -88,7 +87,7 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>PARTISAN</clan>
 			</clanList>
@@ -114,7 +113,7 @@
 		<acquire exp="1231" sp="38" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="544" hpRegen="3.5" mp="218" mpRegen="1.5" />
-			<attack physical="47.04798182" magical="35.34044" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="47.04798182" magical="35.34044" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="101.922634" magical="67.80232" />
 			<speed>
 				<walk ground="90" />
@@ -163,7 +162,7 @@
 		<acquire exp="1518" sp="50" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="648" hpRegen="3.5" mp="259" mpRegen="1.5" />
-			<attack physical="58.93820909" magical="44.27187" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="58.93820909" magical="44.27187" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="112.018863" magical="74.51868" />
 			<speed>
 				<walk ground="50" />
@@ -212,7 +211,7 @@
 		<acquire exp="1231" sp="38" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="544" hpRegen="3.5" mp="218" mpRegen="1.5" />
-			<attack physical="56.928058" magical="35.34044" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="56.928058" magical="35.34044" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="84.23358182" magical="67.80232" />
 			<speed>
 				<walk ground="60" />
@@ -249,6 +248,9 @@
 	</npc>
 	<npc id="20745" level="35" type="Monster" name="Gigantiops">
 		<parameters>
+			<minions name="Privates">
+				<npc id="20746" count="2" respawnTime="0" weightPoint="1" /> <!-- Young Gigantiops -->
+			</minions>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
 			<param name="MoveAroundSocial2" value="100" />
@@ -264,7 +266,7 @@
 		<acquire exp="2757" sp="82" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="509.61539" hpRegen="4.5" mp="405.33" mpRegen="1.8" />
-			<attack physical="117.5717818" magical="88.31491" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="117.5717818" magical="88.31491" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="150.402428" magical="100.0527" />
 			<speed>
 				<walk ground="80" />
@@ -289,31 +291,36 @@
 				<clan>ANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="279" max="654" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.7667">
+					<item id="393" min="1" max="1" chance="0.8127" /> <!-- Mithril Banded Mail -->
+					<item id="1938" min="1" max="1" chance="41.525" /> <!-- Mithril Banded Mail Material -->
+					<item id="394" min="1" max="1" chance="0.8127" /> <!-- Reinforced Leather Shirt -->
+					<item id="415" min="1" max="1" chance="1.2977" /> <!-- Mithril Banded Gaiters -->
+					<item id="1939" min="1" max="1" chance="54.2542" /> <!-- Mithril Banded Gaiters Material -->
+					<item id="416" min="1" max="1" chance="1.2977" /> <!-- Reinforced Leather Gaiters -->
+				</group>
+				<group chance="28.7765">
+					<item id="1866" min="1" max="1" chance="20.2245" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="60.6734" /> <!-- Thread -->
+					<item id="1884" min="1" max="1" chance="18.6687" /> <!-- Cord -->
+					<item id="2271" min="1" max="1" chance="0.2167" /> <!-- Recipe: Winged Spear -->
+					<item id="2272" min="1" max="1" chance="0.2167" /> <!-- Recipe: Sword of Revolution -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="848" min="1" max="1" chance="0.4163" /> <!-- Earring of Magic -->
+				<item id="1832" min="1" max="3" chance="49.257" /> <!-- Greater Antidote -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="35" grown="42" />
 			<height normal="17" grown="21" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="433" min="1" max="1" chance="0.03" /> <!-- Elven Tunic -->
-				<item id="434" min="1" max="1" chance="0.03" /> <!-- White Tunic -->
-				<item id="435" min="1" max="1" chance="0.03" /> <!-- Wizard Tunic -->
-				<item id="466" min="1" max="1" chance="0.03" /> <!-- Elven Stockings -->
-				<item id="467" min="1" max="1" chance="0.03" /> <!-- Dark Stockings -->
-				<item id="468" min="1" max="1" chance="0.03" /> <!-- Wizard Stockings -->
-				<item id="57" min="204" max="477" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="17.77" /> <!-- Thread -->
-				<item id="1866" min="1" max="1" chance="5.926" /> <!-- Suede -->
-				<item id="1884" min="1" max="1" chance="5.565" /> <!-- Cord -->
-				<item id="1933" min="1" max="1" chance="1.584" /> <!-- Dark Stocking Fabric -->
-				<item id="2153" min="1" max="1" chance="1.354" /> <!-- Recipe: Tiger's Eye -->
-				<item id="1936" min="1" max="1" chance="1.081" /> <!-- White Tunic Pattern -->
-			</drop>
-			<spoil>
-				<item id="2250" min="1" max="1" chance="30.49" /> <!-- Recipe: Bone Arrow -->
-				<item id="1900" min="1" max="1" chance="13.26" /> <!-- Necklace Chain of Magic -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20746" level="33" type="Monster" name="Young Gigantiops">
 		<parameters>
@@ -330,7 +337,7 @@
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<attack physical="109.141846" magical="67.7543" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="109.141846" magical="67.7543" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="110.8983545" magical="89.26566" />
 			<speed>
 				<walk ground="40" />
@@ -350,6 +357,33 @@
 				<clan>ANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="180" max="423" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.1406">
+					<item id="433" min="1" max="1" chance="0.9308" /> <!-- Elven Tunic -->
+					<item id="434" min="1" max="1" chance="0.9308" /> <!-- White Tunic -->
+					<item id="1936" min="1" max="1" chance="38.0466" /> <!-- White Tunic Pattern -->
+					<item id="435" min="1" max="1" chance="0.9308" /> <!-- Wizard Tunic -->
+					<item id="466" min="1" max="1" chance="1.4878" /> <!-- Elven Stockings -->
+					<item id="467" min="1" max="1" chance="1.4878" /> <!-- Dark Stockings -->
+					<item id="1933" min="1" max="1" chance="54.6977" /> <!-- Dark Stocking Fabric -->
+					<item id="468" min="1" max="1" chance="1.4877" /> <!-- Wizard Stockings -->
+				</group>
+				<group chance="24.3064">
+					<item id="1866" min="1" max="1" chance="19.3935" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="58.1806" /> <!-- Thread -->
+					<item id="1884" min="1" max="1" chance="17.9017" /> <!-- Cord -->
+					<item id="2153" min="1" max="1" chance="4.5242" /> <!-- Recipe: Tiger's Eye -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1900" min="1" max="1" chance="6.2856" /> <!-- Magic Necklace Chain -->
+				<item id="2250" min="1" max="1" chance="14.3625" /> <!-- Recipe: Bone Arrow -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="15" />
@@ -361,7 +395,7 @@
 			<param name="MoveAroundSocial1" value="110" />
 			<param name="MoveAroundSocial2" value="110" />
 			<minions name="Privates">
-				<npc id="20748" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="20748" count="2" respawnTime="0" weightPoint="1" /> <!-- Roxide's Follower -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -375,7 +409,7 @@
 		<acquire exp="3152" sp="94" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="235.102895" hpRegen="3.5" mp="343.38" mpRegen="1.5" />
-			<attack physical="116.781775" magical="72.49711" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="116.781775" magical="72.49711" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="114.1611545" magical="91.89199" />
 			<speed>
 				<walk ground="60" />
@@ -403,28 +437,29 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="512" max="1193" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5811">
+					<item id="46" min="1" max="1" chance="41.1765" /> <!-- Bronze Helmet -->
+					<item id="627" min="1" max="1" chance="58.8235" /> <!-- Aspis -->
+				</group>
+				<group chance="24.6381">
+					<item id="1873" min="1" max="1" chance="64.7391" /> <!-- Silver Nugget -->
+					<item id="2203" min="1" max="1" chance="35.2609" /> <!-- Recipe: Reinforced Mithril Boots -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2024" min="1" max="1" chance="2.3077" /> <!-- Elven Bow Shaft -->
+				<item id="2203" min="1" max="1" chance="35.2935" /> <!-- Recipe: Reinforced Mithril Boots -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="69" min="1" max="1" chance="0.0075" /> <!-- Bastard Sword -->
-				<item id="125" min="1" max="1" chance="0.0075" /> <!-- Spinebone Sword -->
-				<item id="126" min="1" max="1" chance="0.0075" /> <!-- Artisan's Sword -->
-				<item id="128" min="1" max="1" chance="0.0075" /> <!-- Knight's Sword -->
-				<item id="57" min="145" max="340" chance="70" /> <!-- Adena -->
-				<item id="1869" min="1" max="1" chance="9.951" /> <!-- Iron Ore -->
-				<item id="1865" min="1" max="1" chance="9.866" /> <!-- Varnish -->
-				<item id="1876" min="1" max="1" chance="2.032" /> <!-- Mithril Ore -->
-				<item id="2183" min="1" max="1" chance="0.75" /> <!-- Recipe: Mithril Banded Mail -->
-				<item id="2021" min="1" max="1" chance="0.3" /> <!-- Spinebone Sword Blade -->
-			</drop>
-			<spoil>
-				<item id="2153" min="1" max="1" chance="21.95" /> <!-- Recipe: Tiger's Eye -->
-				<item id="1933" min="1" max="1" chance="16.59" /> <!-- Dark Stocking Fabric -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20748" level="29" type="Monster" name="Roxide's Follower">
 		<parameters>
@@ -443,7 +478,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="73" /> <!-- Shamshir -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<attack physical="78.56365455" magical="59.01367" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="78.56365455" magical="59.01367" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="126.506578" magical="84.15638" />
 			<speed>
 				<walk ground="60" />
@@ -465,6 +500,30 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="231" max="539" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1499">
+					<item id="69" min="1" max="1" chance="2.2393" /> <!-- Bastard Sword -->
+					<item id="125" min="1" max="1" chance="2.2393" /> <!-- Spinebone Sword -->
+					<item id="2021" min="1" max="1" chance="91.0428" /> <!-- Spinebone Sword Blade -->
+					<item id="126" min="1" max="1" chance="2.2393" /> <!-- Artisan's Sword -->
+					<item id="128" min="1" max="1" chance="2.2393" /> <!-- Knight's Sword -->
+				</group>
+				<group chance="20.4117">
+					<item id="1869" min="1" max="1" chance="44.1347" /> <!-- Iron Ore -->
+					<item id="1876" min="1" max="1" chance="8.8269" /> <!-- Mithril Ore -->
+					<item id="1865" min="1" max="1" chance="44.1347" /> <!-- Varnish -->
+					<item id="2183" min="1" max="1" chance="2.9037" /> <!-- Recipe: Mithril Banded Mail -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1933" min="1" max="1" chance="8.6112" /> <!-- Dark Stocking Fabric -->
+				<item id="2153" min="1" max="1" chance="11.3834" /> <!-- Recipe: Tiger's Eye -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="27" grown="34" />
@@ -476,7 +535,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="20750" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="20750" count="2" respawnTime="0" weightPoint="1" /> <!-- Fire Archer -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -490,7 +549,7 @@
 		<acquire exp="3152" sp="94" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="235.102895" hpRegen="3.5" mp="343.38" mpRegen="1.5" />
-			<attack physical="116.781775" magical="72.49711" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="116.781775" magical="72.49711" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="114.1611545" magical="91.89199" />
 			<speed>
 				<walk ground="80" />
@@ -518,25 +577,30 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="512" max="1193" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5811">
+					<item id="46" min="1" max="1" chance="41.1765" /> <!-- Bronze Helmet -->
+					<item id="627" min="1" max="1" chance="58.8235" /> <!-- Aspis -->
+				</group>
+				<group chance="48.8484">
+					<item id="1869" min="1" max="1" chance="40.8163" /> <!-- Iron Ore -->
+					<item id="1876" min="1" max="1" chance="8.1633" /> <!-- Mithril Ore -->
+					<item id="1865" min="1" max="1" chance="40.8163" /> <!-- Varnish -->
+					<item id="2250" min="1" max="1" chance="10.2041" /> <!-- Recipe: Bone Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2025" min="1" max="1" chance="4.4875" /> <!-- Dwarven Trident Edge -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="392" min="1" max="1" chance="0.3" /> <!-- Lion Skin Shirt -->
-				<item id="414" min="1" max="1" chance="0.3" /> <!-- Lion Skin Gaiters -->
-				<item id="57" min="145" max="340" chance="70" /> <!-- Adena -->
-				<item id="1869" min="1" max="1" chance="9.968" /> <!-- Iron Ore -->
-				<item id="1865" min="1" max="1" chance="9.914" /> <!-- Varnish -->
-				<item id="1876" min="1" max="1" chance="1.985" /> <!-- Mithril Ore -->
-				<item id="2163" min="1" max="1" chance="0.75" /> <!-- Recipe: Earring of Protection -->
-			</drop>
-			<spoil>
-				<item id="1878" min="1" max="1" chance="53.82" /> <!-- Durable Braid -->
-				<item id="1877" min="1" max="1" chance="5.442" /> <!-- Adamantite Nugget -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20750" level="29" type="Monster" name="Fire Archer">
 		<parameters>
@@ -554,7 +618,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="14" /> <!-- Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<attack physical="174.5684404" magical="59.01367" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="174.5684404" magical="59.01367" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="126.506578" magical="84.15638" />
 			<speed>
 				<walk ground="40" />
@@ -575,6 +639,27 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="231" max="539" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1406">
+					<item id="392" min="1" max="1" chance="38.4852" /> <!-- Lion Skin Shirt -->
+					<item id="414" min="1" max="1" chance="61.5148" /> <!-- Lion Skin Gaiters -->
+				</group>
+				<group chance="20.2786">
+					<item id="1869" min="1" max="1" chance="44.4243" /> <!-- Iron Ore -->
+					<item id="1876" min="1" max="1" chance="8.8849" /> <!-- Mithril Ore -->
+					<item id="1865" min="1" max="1" chance="44.4243" /> <!-- Varnish -->
+					<item id="2163" min="1" max="1" chance="2.2665" /> <!-- Recipe: Earring of Protection -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1877" min="1" max="1" chance="2.9278" /> <!-- Adamantite Nugget -->
+				<item id="1878" min="1" max="1" chance="29.2781" /> <!-- Durable Braid -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -589,8 +674,8 @@
 			<param name="MoveArounding" value="0" />
 			<param name="Party_Type" value="2" />
 			<minions name="Privates">
-				<npc id="20752" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="21039" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="20752" count="2" respawnTime="0" weightPoint="1" /> <!-- Snipe's Subordinate -->
+				<npc id="21039" count="1" respawnTime="0" weightPoint="1" /> <!-- Snipe's Subordinate -->
 			</minions>
 			<param name="Skill02_Probablity" value="1000" />
 			<param name="Skill03_Target" value="3" />
@@ -610,8 +695,8 @@
 		<acquire exp="31292" sp="7" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1601" hpRegen="11" mp="584" mpRegen="2.1" />
-			<attack physical="244.454232" magical="151.75505" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="157.6686545" magical="126.91259" />
+			<attack physical="244.454232" magical="151.75505" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="157.6686545" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -641,42 +726,36 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1281" max="3002" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2804">
+					<item id="297" min="1" max="1" chance="1.326" /> <!-- Glaive -->
+					<item id="2055" min="1" max="1" chance="98.674" /> <!-- Glaive Edge -->
+				</group>
+				<group chance="45.3677">
+					<item id="1867" min="1" max="3" chance="24.9484" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="37.4226" /> <!-- Suede -->
+					<item id="1868" min="4" max="12" chance="14.0335" /> <!-- Thread -->
+					<item id="1882" min="1" max="1" chance="12.4742" /> <!-- Leather -->
+					<item id="1885" min="1" max="1" chance="4.6778" /> <!-- High-grade Suede -->
+					<item id="3002" min="1" max="1" chance="3.4866" /> <!-- Recipe: Dwarven Chain Gloves -->
+					<item id="2312" min="1" max="1" chance="0.2451" /> <!-- Recipe: Crystallized Ice Bow -->
+					<item id="2162" min="1" max="1" chance="2.7118" /> <!-- Recipe: Aquastone Necklace -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2161" min="1" max="1" chance="26.7853" /> <!-- Recipe: Aquastone Ring -->
+				<item id="1949" min="1" max="1" chance="30.7911" /> <!-- Mithril Glove Design -->
+				<item id="2206" min="1" max="1" chance="7.2794" /> <!-- Recipe: Reinforced Mithril Shirt -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="14.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1716" max="3517" chance="70" /> <!-- Adena -->
-				<item id="62" min="1" max="1" chance="0.05" /> <!-- Reinforced Mithril Boots -->
-				<item id="2432" min="1" max="1" chance="0.03" /> <!-- Dwarven Chain Boots -->
-				<item id="2429" min="1" max="1" chance="0.03" /> <!-- Chain Boots -->
-				<item id="2430" min="1" max="1" chance="0.03" /> <!-- Karmian Boots -->
-				<item id="2431" min="1" max="1" chance="0.03" /> <!-- Plated Leather Boots -->
-				<item id="2433" min="1" max="1" chance="0.03" /> <!-- Boots of Seal -->
-				<item id="2453" min="1" max="1" chance="0.03" /> <!-- Chain Gloves -->
-				<item id="2452" min="1" max="1" chance="0.03" /> <!-- Reinforced Mithril Gloves -->
-				<item id="2454" min="1" max="1" chance="0.03" /> <!-- Karmian Gloves -->
-				<item id="1958" min="1" max="1" chance="1.037" /> <!-- Reinforced Mithril Boot Design -->
-				<item id="2937" min="1" max="1" chance="1.0291" /> <!-- Chain Boot Fragment -->
-				<item id="2938" min="1" max="1" chance="1.0289" /> <!-- Karmian Boot Fabric -->
-				<item id="2939" min="1" max="1" chance="1.0289" /> <!-- Plated Leather Boot Lining -->
-				<item id="2940" min="1" max="1" chance="1.0289" /> <!-- Dwarven Chain Boot Fragment -->
-				<item id="2941" min="1" max="1" chance="1.0289" /> <!-- Boots of Seal Pattern -->
-				<item id="2942" min="1" max="1" chance="1.0289" /> <!-- Reinforced Mithril Glove Design -->
-				<item id="2943" min="1" max="1" chance="1.0289" /> <!-- Chain Glove Design -->
-				<item id="2944" min="1" max="1" chance="1.0289" /> <!-- Karmian Glove Fabric -->
-				<item id="2216" min="1" max="1" chance="1.08" /> <!-- Recipe: Great Helmet -->
-				<item id="1894" min="1" max="1" chance="0.918" /> <!-- Crafted Leather -->
-				<item id="2321" min="1" max="1" chance="0.0911" /> <!-- Recipe: Stiletto -->
-				<item id="2225" min="1" max="1" chance="0.568" /> <!-- Recipe: Demon's Stockings -->
-			</drop>
-			<spoil>
-				<item id="2161" min="1" max="1" chance="42.3261" /> <!-- Recipe: Aquastone Ring -->
-				<item id="1949" min="1" max="1" chance="48.6561" /> <!-- Mithril Glove Design -->
-				<item id="1894" min="1" max="1" chance="15.2968" /> <!-- Crafted Leather -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20752" level="42" type="Monster" name="Snipe's Subordinate">
 		<parameters>
@@ -697,8 +776,8 @@
 		<acquire exp="9688" sp="290" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="431.20670666667" hpRegen="5.5" mp="578.79" mpRegen="2.1" />
-			<attack physical="180.3144636" magical="135.44454" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="181.373643" magical="120.65578" />
+			<attack physical="180.3144636" magical="135.44454" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="181.373643" magical="120.65578" evasion="10" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -720,27 +799,33 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="451" max="1056" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4641">
+					<item id="225" min="1" max="1" chance="1.265" /> <!-- Mithril Dagger -->
+					<item id="2052" min="1" max="1" chance="98.735" /> <!-- Mithril Dagger Blade -->
+				</group>
+				<group chance="49.884">
+					<item id="1867" min="1" max="1" chance="31.3824" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="15.6912" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="47.0736" /> <!-- Thread -->
+					<item id="1882" min="1" max="1" chance="5.2304" /> <!-- Leather -->
+					<item id="2358" min="1" max="1" chance="0.0384" /> <!-- Recipe: Great Pata -->
+					<item id="2214" min="1" max="1" chance="0.584" /> <!-- Recipe: Dwarven Chain Gaiters -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2091" min="1" max="1" chance="0.7798" /> <!-- Tsurugi Blade -->
+				<item id="2234" min="1" max="1" chance="2.1326" /> <!-- Recipe: Divine Stockings -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="14.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="225" min="1" max="1" chance="0.03" /> <!-- Mithril Dagger -->
-				<item id="57" min="618" max="1447" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="3" chance="15.52" /> <!-- Thread -->
-				<item id="1866" min="1" max="1" chance="10.15" /> <!-- Suede -->
-				<item id="1867" min="1" max="3" chance="6.941" /> <!-- Animal Skin -->
-				<item id="1882" min="1" max="1" chance="3.391" /> <!-- Leather -->
-				<item id="2052" min="1" max="1" chance="1.413" /> <!-- Mithril Dagger Blade -->
-				<item id="2214" min="1" max="1" chance="0.3" /> <!-- Recipe: Dwarven Chain Gaiters -->
-				<item id="2358" min="1" max="1" chance="0.03" /> <!-- Recipe: Great Pata -->
-			</drop>
-			<spoil>
-				<item id="2234" min="1" max="1" chance="6.593" /> <!-- Recipe: Divine Stockings -->
-				<item id="2091" min="1" max="1" chance="2.469" /> <!-- Tsurugi Blade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20753" level="50" type="Monster" name="Dark Lord">
 		<parameters>
@@ -752,8 +837,8 @@
 			<param name="MoveArounding" value="0" />
 			<param name="Party_Type" value="2" />
 			<minions name="Privates">
-				<npc id="20754" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="21040" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="20754" count="2" respawnTime="0" weightPoint="1" /> <!-- Dark Knight -->
+				<npc id="21040" count="2" respawnTime="0" weightPoint="1" /> <!-- Soldier of Darkness -->
 			</minions>
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill02_Target" value="3" />
@@ -775,8 +860,8 @@
 		<acquire exp="40809" sp="1224" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1498" hpRegen="11" mp="747" mpRegen="2.1" />
-			<attack physical="277.7718727" magical="208.6504" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="220.262284" magical="146.5258" />
+			<attack physical="277.7718727" magical="208.6504" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="220.262284" magical="146.5258" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -809,49 +894,55 @@
 				<clan>UNDEAD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1404" max="3294" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.907">
+					<item id="75" min="1" max="1" chance="0.1058" /> <!-- Caliburs -->
+					<item id="2089" min="1" max="1" chance="12.3942" /> <!-- Caliburs Edge -->
+					<item id="76" min="1" max="1" chance="0.1058" /> <!-- Sword of Delusion -->
+					<item id="2090" min="1" max="1" chance="12.3942" /> <!-- Delusional Blade -->
+					<item id="77" min="1" max="1" chance="0.1058" /> <!-- Tsurugi -->
+					<item id="2091" min="1" max="1" chance="12.3942" /> <!-- Tsurugi Blade -->
+					<item id="84" min="1" max="1" chance="0.1058" /> <!-- Homunkulus' Sword -->
+					<item id="2092" min="1" max="1" chance="12.3942" /> <!-- Homunkulus' Sword Blade -->
+					<item id="134" min="1" max="1" chance="0.1058" /> <!-- Sword of Nightmare -->
+					<item id="2095" min="1" max="1" chance="12.3942" /> <!-- Sword of Nightmare Blade -->
+					<item id="145" min="1" max="1" chance="0.1058" /> <!-- Sword of Whispering Death -->
+					<item id="2096" min="1" max="1" chance="12.3942" /> <!-- Sword of Whispering Death Blade -->
+					<item id="231" min="1" max="1" chance="0.1058" /> <!-- Grace Dagger -->
+					<item id="2106" min="1" max="1" chance="12.3942" /> <!-- Grace Dagger Edge -->
+					<item id="233" min="1" max="1" chance="0.1058" /> <!-- Dark Screamer -->
+					<item id="2107" min="1" max="1" chance="12.3942" /> <!-- Dark Screamer Edge -->
+				</group>
+				<group chance="48.3953">
+					<item id="1876" min="1" max="1" chance="6.9961" /> <!-- Mithril Ore -->
+					<item id="1865" min="1" max="1" chance="34.9804" /> <!-- Varnish -->
+					<item id="1872" min="1" max="1" chance="46.6406" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="7.7734" /> <!-- Leather -->
+					<item id="1890" min="1" max="1" chance="0.5341" /> <!-- Mithril Alloy -->
+					<item id="2167" min="1" max="1" chance="1.7847" /> <!-- Recipe: Ring of Ages -->
+					<item id="952" min="1" max="1" chance="0.4664" /> <!-- Scroll: Enchant Armor (C-grade) -->
+					<item id="2232" min="1" max="1" chance="0.201" /> <!-- Recipe: Drake Leather Armor -->
+					<item id="951" min="1" max="1" chance="0.0636" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+					<item id="4555" min="1" max="1" chance="0.1399" /> <!-- Greater Dye of CON (Con +1 Str -1) - 2nd Class Transfer -->
+					<item id="4556" min="1" max="1" chance="0.1399" /> <!-- Greater Dye of CON (Con +1 DEX -1) - 2nd Class Transfer -->
+					<item id="4561" min="1" max="1" chance="0.1399" /> <!-- Greater Dye of MEN (Men +1 Int -1) - 2nd Class Transfer -->
+					<item id="4562" min="1" max="1" chance="0.14" /> <!-- Greater Dye of MEN (Men +1 Wit -1) - 2nd Class Transfer -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1874" min="1" max="1" chance="19.868" /> <!-- Oriharukon Ore -->
+				<item id="1875" min="1" max="1" chance="19.868" /> <!-- Stone of Purity -->
+				<item id="1978" min="1" max="1" chance="19.1038" /> <!-- Tower Shield Fragment -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="45" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="75" min="1" max="1" chance="0.03" /> <!-- Caliburs -->
-				<item id="76" min="1" max="1" chance="0.03" /> <!-- Sword of Delusion -->
-				<item id="77" min="1" max="1" chance="0.03" /> <!-- Tsurugi -->
-				<item id="84" min="1" max="1" chance="0.03" /> <!-- Homunkulus' Sword -->
-				<item id="134" min="1" max="1" chance="0.03" /> <!-- Sword of Nightmare -->
-				<item id="145" min="1" max="1" chance="0.03" /> <!-- Sword of Whispering Death -->
-				<item id="231" min="1" max="1" chance="0.03" /> <!-- Grace Dagger -->
-				<item id="233" min="1" max="1" chance="0.03" /> <!-- Dark Screamer -->
-				<item id="57" min="10719" max="25088" chance="70" /> <!-- Adena -->
-				<item id="1865" min="7" max="21" chance="9.623" /> <!-- Varnish -->
-				<item id="2167" min="1" max="1" chance="7.377" /> <!-- Recipe: Ring of Ages -->
-				<item id="1882" min="3" max="9" chance="5.345" /> <!-- Leather -->
-				<item id="1876" min="3" max="9" chance="4.184" /> <!-- Mithril Ore -->
-				<item id="1872" min="32" max="96" chance="3.068" /> <!-- Animal Bone -->
-				<item id="1890" min="1" max="1" chance="2.183" /> <!-- Mithril Alloy -->
-				<item id="2106" min="1" max="1" chance="1.991" /> <!-- Grace Dagger Edge -->
-				<item id="2091" min="1" max="1" chance="1.938" /> <!-- Tsurugi Blade -->
-				<item id="2095" min="1" max="1" chance="1.931" /> <!-- Sword of Nightmare Blade -->
-				<item id="2107" min="1" max="1" chance="1.926" /> <!-- Dark Screamer Edge -->
-				<item id="2096" min="1" max="1" chance="1.916" /> <!-- Sword of Whispering Death Blade -->
-				<item id="2089" min="1" max="1" chance="1.908" /> <!-- Caliburs Edge -->
-				<item id="2090" min="1" max="1" chance="1.904" /> <!-- Delusional Blade -->
-				<item id="952" min="1" max="1" chance="1.904" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="2092" min="1" max="1" chance="1.86" /> <!-- Homunkulus' Sword Blade -->
-				<item id="2232" min="1" max="1" chance="0.75" /> <!-- Recipe: Drake Leather Armor -->
-				<item id="4555" min="1" max="1" chance="0.75" /> <!-- Greater Dye of CON <Con +1 Str -1> - 2nd Class Transfer -->
-				<item id="4556" min="1" max="1" chance="0.75" /> <!-- Greater Dye of CON <Con +1 DEX -1> - 2nd Class Transfer -->
-				<item id="4561" min="1" max="1" chance="0.75" /> <!-- Greater Dye of MEN <Men +1 Int -1> - 2nd Class Transfer -->
-				<item id="4562" min="1" max="1" chance="0.75" /> <!-- Greater Dye of MEN <Men +1 Wit -1> - 2nd Class Transfer -->
-				<item id="951" min="1" max="1" chance="0.3" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-			</drop>
-			<spoil>
-				<item id="1874" min="1" max="7" chance="88.63" /> <!-- Oriharukon Ore -->
-				<item id="1875" min="1" max="7" chance="88.59" /> <!-- Stone of Purity -->
-				<item id="1978" min="1" max="7" chance="81.65" /> <!-- Tower Shield Fragment -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20754" level="48" type="Monster" name="Dark Knight">
 		<parameters>
@@ -874,8 +965,8 @@
 		<acquire exp="13022" sp="390" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="543.27775666667" hpRegen="5.5" mp="754.905" mpRegen="2.1" />
-			<attack physical="303.409755" magical="188.35412" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="173.7527545" magical="139.8592" />
+			<attack physical="303.409755" magical="188.35412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="173.7527545" magical="139.8592" evasion="10" />
 			<speed>
 				<walk ground="27" />
 				<run ground="174" />
@@ -901,35 +992,41 @@
 				<clan>UNDEAD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="472" max="1104" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3366">
+					<item id="325" min="1" max="1" chance="0.1003" /> <!-- Horn of Glory -->
+					<item id="2088" min="1" max="1" chance="9.9614" /> <!-- Horn of Glory Fragment -->
+					<item id="4233" min="1" max="1" chance="0.1003" /> <!-- Fist -->
+					<item id="4438" min="1" max="1" chance="10.2693" /> <!-- Knuckle Duster Edge -->
+					<item id="1967" min="1" max="1" chance="78.5364" /> <!-- Plated Leather Gaiter Material -->
+					<item id="418" min="1" max="1" chance="1.0323" /> <!-- Plated Leather Gaiters -->
+				</group>
+				<group chance="21.7465">
+					<item id="1876" min="1" max="1" chance="7.0772" /> <!-- Mithril Ore -->
+					<item id="1865" min="1" max="1" chance="35.3862" /> <!-- Varnish -->
+					<item id="1872" min="1" max="1" chance="47.1816" /> <!-- Animal Bone -->
+					<item id="1882" min="1" max="1" chance="7.8636" /> <!-- Leather -->
+					<item id="2224" min="1" max="1" chance="0.4808" /> <!-- Recipe: Demon's Tunic -->
+					<item id="2227" min="1" max="1" chance="1.4443" /> <!-- Recipe: Forgotten Boots -->
+					<item id="4559" min="1" max="1" chance="0.1415" /> <!-- Greater Dye of INT (Int +1 Men -1) - 2nd Class Transfer -->
+					<item id="4560" min="1" max="1" chance="0.1415" /> <!-- Greater Dye of INT (Int +1 Wit -1) - 2nd Class Transfer -->
+					<item id="4563" min="1" max="1" chance="0.1415" /> <!-- Greater Dye of WIT (Wit +1 Int -1) - 2nd Class Transfer -->
+					<item id="4564" min="1" max="1" chance="0.1418" /> <!-- Greater Dye of WIT (Wit +1 Men -1) - 2nd Class Transfer -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="848" min="1" max="1" chance="0.7338" /> <!-- Earring of Magic -->
+				<item id="2951" min="1" max="1" chance="13.1463" /> <!-- Rind Leather Glove Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="31" grown="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="418" min="1" max="1" chance="0.075" /> <!-- Plated Leather Gaiters -->
-				<item id="325" min="1" max="1" chance="0.0075" /> <!-- Horn of Glory -->
-				<item id="4233" min="1" max="1" chance="0.0075" /> <!-- Fist -->
-				<item id="57" min="845" max="1970" chance="70" /> <!-- Adena -->
-				<item id="1872" min="1" max="1" chance="19.77" /> <!-- Animal Bone -->
-				<item id="1865" min="1" max="1" chance="15.24" /> <!-- Varnish -->
-				<item id="1967" min="1" max="1" chance="4.038" /> <!-- Plated Leather Gaiters Material -->
-				<item id="1882" min="1" max="1" chance="3.354" /> <!-- Leather -->
-				<item id="1876" min="1" max="1" chance="3.011" /> <!-- Mithril Ore -->
-				<item id="2088" min="1" max="1" chance="0.75" /> <!-- Horn of Glory Fragment -->
-				<item id="4438" min="1" max="1" chance="0.75" /> <!-- Knuckle Duster Edge -->
-				<item id="2227" min="1" max="1" chance="0.75" /> <!-- Recipe: Forgotten Boots -->
-				<item id="2224" min="1" max="1" chance="0.3" /> <!-- Recipe: Demon's Tunic -->
-				<item id="4559" min="1" max="1" chance="0.075" /> <!-- Greater Dye of INT <Int +1 Men -1> - 2nd Class Transfer -->
-				<item id="4560" min="1" max="1" chance="0.075" /> <!-- Greater Dye of INT <Int +1 Wit -1> - 2nd Class Transfer -->
-				<item id="4563" min="1" max="1" chance="0.075" /> <!-- Greater Dye of WIT <Wit +1 Int -1> - 2nd Class Transfer -->
-				<item id="4564" min="1" max="1" chance="0.075" /> <!-- Greater Dye of WIT <Wit +1 Men -1> - 2nd Class Transfer -->
-			</drop>
-			<spoil>
-				<item id="2951" min="1" max="1" chance="51.69" /> <!-- Rind Leather Glove Design -->
-				<item id="848" min="1" max="1" chance="2.877" /> <!-- Earring of Magic -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20755" level="32" type="Monster" name="Talakin Commander">
 		<parameters>
@@ -937,8 +1034,8 @@
 			<param name="MoveAroundSocial1" value="90" />
 			<param name="MoveAroundSocial2" value="90" />
 			<minions name="Privates">
-				<npc id="20756" count="1" respawnTime="300" weightPoint="1" />
-				<npc id="20757" count="1" respawnTime="300" weightPoint="1" />
+				<npc id="20756" count="1" respawnTime="300" weightPoint="1" /> <!-- Talakin Archer -->
+				<npc id="20757" count="1" respawnTime="300" weightPoint="1" /> <!-- Talakin Raider -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -953,7 +1050,7 @@
 		<acquire exp="3338" sp="100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="260.719135" hpRegen="4.5" mp="374.355" mpRegen="1.8" />
-			<attack physical="84.22023636" magical="63.26266" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="84.22023636" magical="63.26266" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="130.310697" magical="86.68702" />
 			<speed>
 				<walk ground="50" />
@@ -979,24 +1076,34 @@
 				<clan>OL_MAHUM</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="230" max="535" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0167">
+					<item id="222" min="1" max="1" chance="100" /> <!-- Poniard Dagger -->
+				</group>
+				<group chance="22.4476">
+					<item id="1867" min="1" max="1" chance="26.5453" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="13.2727" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="39.818" /> <!-- Thread -->
+					<item id="1865" min="1" max="1" chance="19.909" /> <!-- Varnish -->
+					<item id="4469" min="1" max="1" chance="0.1138" /> <!-- Dye of STR (STR +1 CON -1) - 1st Class Transfer -->
+					<item id="4470" min="1" max="1" chance="0.1138" /> <!-- Dye of STR (STR +1 DEX -1) - 1st Class Transfer -->
+					<item id="4477" min="1" max="1" chance="0.1138" /> <!-- Dye of MEN (Men +1 Int -1) - 1st Class Transfer -->
+					<item id="4478" min="1" max="1" chance="0.1136" /> <!-- Dye of MEN (Men +1 Wit -1) - 1st Class Transfer -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2184" min="1" max="1" chance="7.6284" /> <!-- Recipe: Mithril Banded Gaiters -->
+				<item id="1900" min="1" max="1" chance="7.9456" /> <!-- Magic Necklace Chain -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="16" />
 			<height normal="27" grown="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="274" min="1" max="1" chance="0.075" /> <!-- Reinforced Bow -->
-				<item id="57" min="239" max="556" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="20.34" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="14.65" /> <!-- Animal Skin -->
-				<item id="1866" min="1" max="1" chance="7.044" /> <!-- Suede -->
-				<item id="2262" min="1" max="1" chance="0.3" /> <!-- Recipe: Elven Bow -->
-			</drop>
-			<spoil>
-				<item id="1868" min="1" max="1" chance="73.7" /> <!-- Thread -->
-				<item id="847" min="1" max="1" chance="1.087" /> <!-- Red Crescent -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20756" level="28" type="Monster" name="Talakin Archer">
 		<parameters>
@@ -1016,7 +1123,7 @@
 		<acquire exp="2260" sp="119" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="670" hpRegen="3.5" mp="343" mpRegen="1.5" />
-			<attack physical="162.6919312" magical="54.99876" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="162.6919312" magical="54.99876" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="122.775048" magical="81.67405" />
 			<speed>
 				<walk ground="50" />
@@ -1049,22 +1156,6 @@
 			<radius normal="14" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="333" max="651" chance="70" /> <!-- Adena -->
-				<item id="274" min="1" max="1" chance="0.03" /> <!-- Reinforced Bow -->
-				<item id="1873" min="1" max="1" chance="1.75" /> <!-- Silver Nugget -->
-				<item id="1868" min="1" max="1" chance="17.5" /> <!-- Thread -->
-				<item id="1876" min="1" max="1" chance="1.75" /> <!-- Mithril Ore -->
-				<item id="2152" min="1" max="1" chance="1.539" /> <!-- Recipe: Magic Necklace -->
-				<item id="6035" min="1" max="1" chance="0.729" /> <!-- Magic Haste Potion -->
-			</drop>
-			<spoil>
-				<item id="1932" min="1" max="1" chance="12.3147" /> <!-- Bone Helmet Design -->
-				<item id="2262" min="1" max="1" chance="1.2047" /> <!-- Recipe: Elven Bow -->
-				<item id="1899" min="1" max="1" chance="12.1223" /> <!-- Necklace of Devotion Chain -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20757" level="31" type="Monster" name="Talakin Raider">
 		<parameters>
@@ -1083,7 +1174,7 @@
 		<equipment rhand="3" /> <!-- Broadsword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="670.637516093159" hpRegen="4.5" mp="343.8" mpRegen="1.8" />
-			<attack physical="82.490331" magical="51.20928" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="82.490331" magical="51.20928" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="98.44333636" magical="79.24022" />
 			<speed>
 				<walk ground="50" />
@@ -1103,6 +1194,26 @@
 				<clan>OL_MAHUM</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="226" max="530" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.026">
+					<item id="274" min="1" max="1" chance="100" /> <!-- Reinforced Bow -->
+				</group>
+				<group chance="35.5703">
+					<item id="1867" min="1" max="1" chance="33.2044" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="16.6022" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="49.8067" /> <!-- Thread -->
+					<item id="2262" min="1" max="1" chance="0.3867" /> <!-- Recipe: Elven Bow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1868" min="1" max="3" chance="71.9727" /> <!-- Thread -->
+				<item id="847" min="1" max="1" chance="0.5351" /> <!-- Red Crescent -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="25" />
@@ -1120,8 +1231,8 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 			<minions name="Privates">
-				<npc id="20759" count="1" respawnTime="300" weightPoint="1" />
-				<npc id="20760" count="1" respawnTime="300" weightPoint="1" />
+				<npc id="20759" count="1" respawnTime="300" weightPoint="1" /> <!-- Dragon Bearer Warrior -->
+				<npc id="20760" count="1" respawnTime="300" weightPoint="1" /> <!-- Dragon Bearer Archer -->
 			</minions>
 		</parameters>
 		<race>UNDEAD</race>
@@ -1130,11 +1241,11 @@
 		<acquire exp="4188044" sp="125642" attributeExp="1530" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="88700.27" hpRegen="5.5" mp="3705.12" mpRegen="2.1" />
-			<attack physical="1450.44588" magical="990.33688" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="390.66302" magical="286.17771" /> <!-- <defence physical="195.66302" magical="143.17771" /> -->
+			<attack physical="1450.44588" magical="990.33688" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="390.66302" magical="286.17771" evasion="10" /> <!-- <defence physical="195.66302" magical="143.17771" /> -->
 			<attribute>
 				<attack type="earth" value="20" />
-				<defence fire="20" water="20" wind="-32" earth="53" holy="20" dark="20" />
+				<defence fire="0" water="0" wind="0" earth="0" holy="0" dark="0" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1149,26 +1260,40 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="762" max="1788" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.6328">
+					<item id="853" min="1" max="1" chance="0.4143" /> <!-- Earring of Protection -->
+					<item id="1911" min="1" max="1" chance="30.2015" /> <!-- Earring of Protection Gemstone -->
+					<item id="884" min="1" max="1" chance="0.6247" /> <!-- Ring of Protection -->
+					<item id="1912" min="1" max="1" chance="43.7564" /> <!-- Ring of Protection Gemstone -->
+					<item id="916" min="1" max="1" chance="0.3112" /> <!-- Necklace of Protection -->
+					<item id="1913" min="1" max="1" chance="24.6919" /> <!-- Necklace of Protection Gemstone -->
+				</group>
+				<group chance="43.8969">
+					<item id="1872" min="1" max="1" chance="94.1304" /> <!-- Animal Bone -->
+					<item id="1877" min="1" max="1" chance="2.8239" /> <!-- Adamantite Nugget -->
+					<item id="2226" min="1" max="1" chance="2.8815" /> <!-- Recipe: Mithril Gauntlets -->
+					<item id="2337" min="1" max="1" chance="0.1642" /> <!-- Recipe: Stick of Eternity -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2946" min="1" max="1" chance="14.0747" /> <!-- Plated Leather Glove Design -->
+				<item id="2167" min="1" max="1" chance="12.8467" /> <!-- Recipe: Ring of Ages -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="27" grown="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2133" min="1" max="1" chance="0.5" /> <!-- Gemstone (A-grade) -->
-				<item id="49756" min="1" max="1" chance="0.1" /> <!-- Cloth Piece -->
-				<item id="90045" min="1" max="1" chance="0.1" /> <!-- Magical Tablet -->
-				<item id="57" min="2115" max="4935" chance="70" /> <!-- Adena -->
-			</drop>
-			<spoil>
-				<item id="49756" min="1" max="1" chance="1.119" /> <!-- Cloth Piece -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20759" level="84" type="Monster" name="Dragon Bearer Warrior" element="EARTH">
 		<parameters>
@@ -1188,8 +1313,8 @@
 		<acquire exp="4051344" sp="121541" attributeExp="1428" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43914.91" hpRegen="5.5" mp="3017.43" mpRegen="2.1" />
-			<attack physical="1515.409755" magical="940.35412" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="346.7527545" magical="278.8592" shield="96" shieldRate="20" /> <!-- <defence physical="173.7527545" magical="139.8592" -->
+			<attack physical="1515.409755" magical="940.35412" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="346.7527545" magical="278.8592" shield="96" shieldRate="20" evasion="10" /> <!-- <defence physical="173.7527545" magical="139.8592" -->
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1210,27 +1335,39 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="256" max="599" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5263">
+					<item id="227" min="1" max="1" chance="0.1383" /> <!-- Stiletto -->
+					<item id="2083" min="1" max="1" chance="13.1871" /> <!-- Stiletto Edge -->
+					<item id="242" min="1" max="1" chance="0.1383" /> <!-- Soulfire Dirk -->
+					<item id="2084" min="1" max="1" chance="13.1871" /> <!-- Soulfire Dirk Blade -->
+					<item id="1966" min="1" max="1" chance="72.4592" /> <!-- Plated Leather Armor Fragment -->
+					<item id="398" min="1" max="1" chance="0.89" /> <!-- Plated Leather Armor -->
+				</group>
+				<group chance="19.2145">
+					<item id="1872" min="1" max="1" chance="96.6475" /> <!-- Animal Bone -->
+					<item id="1877" min="1" max="1" chance="2.8994" /> <!-- Adamantite Nugget -->
+					<item id="2222" min="1" max="1" chance="0.4531" /> <!-- Recipe: Compound Armor -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1967" min="1" max="1" chance="4.629" /> <!-- Plated Leather Gaiter Material -->
+				<item id="2343" min="1" max="1" chance="0.1974" /> <!-- Recipe: Mace of Underworld -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="25" grown="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2133" min="1" max="1" chance="0.5" /> <!-- Gemstone (A-grade) -->
-				<item id="90012" min="1" max="1" chance="0.5" /> <!-- Low-grade Life Stone -->
-				<item id="90013" min="1" max="1" chance="0.1" /> <!-- Mid-grade Life Stone -->
-				<item id="57" min="1963" max="4580" chance="70" /> <!-- Adena -->
-			</drop>
-			<spoil>
-				<item id="90012" min="1" max="1" chance="1.220" /> <!-- Low-grade Life Stone -->
-				<item id="90013" min="1" max="1" chance="0.1" /> <!-- Mid-grade Life Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20760" level="84" type="Monster" name="Dragon Bearer Archer" element="EARTH">
 		<parameters>
@@ -1249,8 +1386,8 @@
 		<acquire exp="4045629" sp="121369" attributeExp="1428" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43914.91" hpRegen="5.5" mp="3017.43" mpRegen="2.1" />
-			<attack physical="2640.6248898" magical="890.7041" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
-			<defence physical="410.299259" magical="272.5719" /> <!-- physical="205.299259" magical="136.5719" -->
+			<attack physical="2640.6248898" magical="890.7041" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<defence physical="410.299259" magical="272.5719" evasion="10" /> <!-- physical="205.299259" magical="136.5719" -->
 			<speed>
 				<walk ground="40" />
 				<run ground="174" />
@@ -1271,27 +1408,40 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="ARCHER" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>CAVE_SERVANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="256" max="599" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.9881">
+					<item id="355" min="1" max="1" chance="0.492" /> <!-- Dwarven Chain Mail Shirt -->
+					<item id="1968" min="1" max="1" chance="38.1742" /> <!-- Dwarven Chain Mail Shirt Material -->
+					<item id="382" min="1" max="1" chance="0.7862" /> <!-- Dwarven Chain Gaiters -->
+					<item id="1969" min="1" max="1" chance="60.5476" /> <!-- Dwarven Chain Gaiter Material -->
+				</group>
+				<group chance="9.7543">
+					<item id="1872" min="1" max="1" chance="95.0989" /> <!-- Animal Bone -->
+					<item id="1877" min="1" max="1" chance="2.853" /> <!-- Adamantite Nugget -->
+					<item id="2347" min="1" max="1" chance="0.1659" /> <!-- Recipe: Akat Longbow -->
+					<item id="2225" min="1" max="1" chance="1.5505" /> <!-- Recipe: Demon's Stockings -->
+					<item id="2332" min="1" max="1" chance="0.1659" /> <!-- Recipe: Ultimate Sword -->
+					<item id="2328" min="1" max="1" chance="0.1658" /> <!-- Recipe: Sword of Delusion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1966" min="1" max="1" chance="3.0957" /> <!-- Plated Leather Armor Fragment -->
+				<item id="2341" min="1" max="1" chance="0.1972" /> <!-- Recipe: Sage's Staff -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2133" min="1" max="1" chance="0.5" /> <!-- Gemstone (A-grade) -->
-				<item id="90012" min="1" max="1" chance="0.5" /> <!-- Low-grade Life Stone -->
-				<item id="90013" min="1" max="1" chance="0.1" /> <!-- Mid-grade Life Stone -->
-				<item id="57" min="1941" max="4528" chance="70" /> <!-- Adena -->
-			</drop>
-			<spoil>
-				<item id="90012" min="1" max="1" chance="1.218" /> <!-- Low-grade Life Stone -->
-				<item id="90013" min="1" max="1" chance="0.1" /> <!-- Mid-grade Life Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20761" level="85" type="Monster" name="Pytan">
 		<parameters>
@@ -1308,7 +1458,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DDMagic" id="4002" level="10" /> <!-- NPC HP Drain -->
 			<minions name="Privates">
-				<npc id="20762" count="2" respawnTime="1200" weightPoint="1" />
+				<npc id="20762" count="2" respawnTime="1200" weightPoint="1" /> <!-- Pytan Knight -->
 			</minions>
 		</parameters>
 		<race>DEMONIC</race>
@@ -1316,8 +1466,8 @@
 		<acquire exp="1978928" sp="59368" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.51" hpRegen="8.5" mp="3075.63" mpRegen="3" />
-			<attack physical="1188.872595" magical="811.845865" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="361.78814" magical="264.74086" />
+			<attack physical="1188.872595" magical="811.845865" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="361.78814" magical="264.74086" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -1325,6 +1475,24 @@
 			<hitTime>500</hitTime>
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1622" max="3793" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1154">
+					<item id="8685" min="1" max="1" chance="0.2286" /> <!-- Sobekk's Hurricane -->
+					<item id="8719" min="1" max="1" chance="99.7714" /> <!-- Sobekk's Hurricane Edge -->
+				</group>
+				<group chance="0.3163">
+					<item id="2133" min="1" max="1" chance="100" /> <!-- Gemstone (A-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8719" min="1" max="1" chance="0.2184" /> <!-- Sobekk's Hurricane Edge -->
+				<item id="8704" min="1" max="1" chance="0.0382" /> <!-- Recipe: Sobekk's Hurricane (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="64" />
@@ -1344,23 +1512,11 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="500">
+		<ai aggroRange="300" clanHelpRange="500">
 			<clanList>
 				<clan>MALRUK</clan>
 			</clanList>
 		</ai>
-		<dropLists>
-			<drop>
-				<item id="8685" min="1" max="1" chance="0.003" /> <!-- Sobekk's Hurricane -->
-				<item id="57" min="3538" max="8255" chance="70" /> <!-- Adena -->
-				<item id="2133" min="1" max="1" chance="1.087" /> <!-- Gemstone (A-grade) -->
-				<item id="8719" min="1" max="1" chance="0.75" /> <!-- Sobekk's Hurricane Edge -->
-			</drop>
-			<spoil>
-				<item id="8719" min="1" max="1" chance="1.9715" /> <!-- Sobekk's Hurricane Edge -->
-				<item id="8704" min="1" max="1" chance="0.3" /> <!-- Recipe: Sobekk's Hurricane (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20762" level="84" type="Monster" name="Pytan Knight">
 		<parameters>
@@ -1380,8 +1536,8 @@
 		<acquire exp="2024296" sp="60729" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.01" hpRegen="8.5" mp="3017.84" mpRegen="3" />
-			<attack physical="1144.731301" magical="781.7030834" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="357.86723" magical="261.87171" />
+			<attack physical="1144.731301" magical="781.7030834" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="357.86723" magical="261.87171" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -1406,7 +1562,7 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="500" isAggressive="false">
+		<ai aggroRange="300" clanHelpRange="500" isAggressive="false">
 			<clanList>
 				<clan>MALRUK</clan>
 			</clanList>
@@ -1415,6 +1571,10 @@
 	<npc id="20763" level="40" type="Monster" name="Lord of the Plains">
 		<!-- L2wiki: https://l2wiki.com/classic/Lord_of_the_Plains -->
 		<parameters>
+			<minions name="Privates">
+				<npc id="20765" count="1" respawnTime="1200" weightPoint="1" /> <!-- Warrior of the Plains -->
+				<npc id="20764" count="1" respawnTime="1200" weightPoint="1" /> <!-- Wizard of the Plains -->
+			</minions>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />
@@ -1436,8 +1596,8 @@
 				<run ground="174" />
 			</speed>
 			<hitTime>460</hitTime>
-			<attack physical="140.2869761" magical="120.43155" random="10" critical="8" accuracy="0" attackSpeed="289" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="172.205385" magical="114.55675" />
+			<attack physical="140.2869761" magical="120.43155" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="172.205385" magical="114.55675" evasion="10" />
 		</stats>
 		<status undying="false" canBeSown="true" />
 		<skillList>
@@ -1451,36 +1611,42 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="277" max="648" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4514">
+					<item id="129" min="1" max="1" chance="0.6858" /> <!-- Sword of Revolution -->
+					<item id="2034" min="1" max="1" chance="50.7199" /> <!-- Sword of Revolution Blade -->
+					<item id="8343" min="1" max="1" chance="48.5943" /> <!-- Lesser Giant's Hammer Piece -->
+				</group>
+				<group chance="20.5197">
+					<item id="1864" min="1" max="1" chance="46.9313" /> <!-- Stem -->
+					<item id="1878" min="1" max="1" chance="9.3863" /> <!-- Durable Braid -->
+					<item id="1866" min="1" max="1" chance="15.6438" /> <!-- Suede -->
+					<item id="1865" min="1" max="1" chance="23.4656" /> <!-- Varnish -->
+					<item id="2201" min="1" max="1" chance="2.2782" /> <!-- Recipe: Square Shield -->
+					<item id="2296" min="1" max="1" chance="0.1304" /> <!-- Recipe: Atuba Mace -->
+					<item id="5231" min="1" max="1" chance="1.6761" /> <!-- Recipe: Metal Hardener -->
+					<item id="2040" min="1" max="1" chance="0.2715" /> <!-- Reinforced Longbow Shaft -->
+					<item id="2032" min="1" max="1" chance="0.2168" /> <!-- Goat Head Staff Head -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1941" min="1" max="1" chance="3.5007" /> <!-- Brigandine Temper -->
+				<item id="1873" min="1" max="1" chance="35.2102" /> <!-- Silver Nugget -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="129" min="1" max="1" chance="0.03" /> <!-- Sword of Revolution -->
-				<item id="57" min="407" max="953" chance="70" /> <!-- Adena -->
-				<item id="1864" min="1" max="1" chance="15.31" /> <!-- Stem -->
-				<item id="1865" min="1" max="1" chance="7.911" /> <!-- Varnish -->
-				<item id="1866" min="1" max="1" chance="5.295" /> <!-- Suede -->
-				<item id="1878" min="1" max="1" chance="3.244" /> <!-- Durable Braid -->
-				<item id="5231" min="1" max="1" chance="0.75" /> <!-- Recipe: Metal Hardener -->
-				<item id="2201" min="1" max="1" chance="0.75" /> <!-- Recipe: Square Shield -->
-				<item id="2034" min="1" max="1" chance="0.75" /> <!-- Sword of Revolution Blade -->
-				<item id="8343" min="1" max="1" chance="0.75" /> <!-- Lesser Giant's Hammer Piece -->
-				<item id="2040" min="1" max="1" chance="0.075" /> <!-- Reinforced Longbow Shaft -->
-				<item id="2032" min="1" max="1" chance="0.075" /> <!-- Goat Head Staff Head -->
-				<item id="2296" min="1" max="1" chance="0.03" /> <!-- Recipe: Atuba Mace -->
-			</drop>
-			<spoil>
-				<item id="1873" min="1" max="1" chance="48.49" /> <!-- Silver Nugget -->
-				<item id="1941" min="1" max="1" chance="9.814" /> <!-- Brigandine Temper -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20764" level="39" type="Monster" name="Wizard of the Plains">
 		<!-- L2wiki: https://l2wiki.com/classic/Wizard_of_the_Plains -->
@@ -1507,7 +1673,7 @@
 				<run ground="174" />
 			</speed>
 			<hitTime>630</hitTime>
-			<attack physical="150.9679636" magical="113.4007" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="150.9679636" magical="113.4007" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="167.714272" magical="111.56912" />
 		</stats>
 		<status undying="false" canBeSown="true" />
@@ -1523,35 +1689,41 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="1000" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="272" max="635" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.114">
+					<item id="395" min="1" max="1" chance="0.6726" /> <!-- Manticore Skin Shirt -->
+					<item id="1942" min="1" max="1" chance="38.4216" /> <!-- Manticore Skin Shirt Texture -->
+					<item id="417" min="1" max="1" chance="1.0761" /> <!-- Manticore Skin Gaiters -->
+					<item id="1943" min="1" max="1" chance="59.8297" /> <!-- Manticore Skin Gaiter Pattern -->
+				</group>
+				<group chance="49.9818">
+					<item id="1864" min="1" max="1" chance="24.2751" /> <!-- Stem -->
+					<item id="1878" min="1" max="1" chance="4.855" /> <!-- Durable Braid -->
+					<item id="1866" min="1" max="1" chance="8.0917" /> <!-- Suede -->
+					<item id="1865" min="1" max="1" chance="12.1376" /> <!-- Varnish -->
+					<item id="2288" min="1" max="1" chance="0.0674" /> <!-- Recipe: Ghost Staff -->
+					<item id="2508" min="1" max="1" chance="10.1146" /> <!-- Cursed Bone -->
+					<item id="1341" min="10" max="30" chance="40.4586" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1903" min="1" max="1" chance="14.3885" /> <!-- Elven Ring Piece -->
+				<item id="2194" min="1" max="1" chance="8.8199" /> <!-- Recipe: Mithril Gloves -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="417" min="1" max="1" chance="0.075" /> <!-- Manticore Skin Gaiters -->
-				<item id="395" min="1" max="1" chance="0.03" /> <!-- Manticore Skin Shirt -->
-				<item id="57" min="387" max="909" chance="70" /> <!-- Adena -->
-				<item id="1865" min="1" max="1" chance="9.727" /> <!-- Varnish -->
-				<item id="2508" min="1" max="1" chance="8.058" /> <!-- Cursed Bone -->
-				<item id="1864" min="1" max="3" chance="6.563" /> <!-- Stem -->
-				<item id="1866" min="1" max="1" chance="6.52" /> <!-- Suede -->
-				<item id="1943" min="1" max="1" chance="4.069" /> <!-- Manticore Skin Gaiter Pattern -->
-				<item id="1341" min="80" max="240" chance="4.01" /> <!-- Bone Arrow -->
-				<item id="1878" min="1" max="1" chance="3.843" /> <!-- Durable Braid -->
-				<item id="1942" min="1" max="1" chance="2.606" /> <!-- Manticore Skin Shirt Texture -->
-				<item id="2288" min="1" max="1" chance="0.075" /> <!-- Recipe: Ghost Staff -->
-			</drop>
-			<spoil>
-				<item id="1903" min="1" max="1" chance="39.84" /> <!-- Elven Ring Piece -->
-				<item id="2194" min="1" max="1" chance="24.7" /> <!-- Recipe: Mithril Gloves -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20765" level="38" type="Monster" name="Warrior of the Plains">
 		<!-- L2wiki: https://l2wiki.com/classic/Warrior_of_the_Plains -->
@@ -1577,7 +1749,7 @@
 				<run ground="174" />
 			</speed>
 			<hitTime>560</hitTime>
-			<attack physical="171.845003" magical="106.67987" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="171.845003" magical="106.67987" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="134.9480636" magical="108.62405" />
 		</stats>
 		<status undying="false" canBeSown="true" />
@@ -1592,33 +1764,39 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="271" max="630" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.098">
+					<item id="437" min="1" max="1" chance="0.6726" /> <!-- Mithril Tunic -->
+					<item id="1944" min="1" max="1" chance="38.4216" /> <!-- Mithril Tunic Fabric -->
+					<item id="470" min="1" max="1" chance="1.0761" /> <!-- Mithril Stockings -->
+					<item id="1945" min="1" max="1" chance="59.8297" /> <!-- Mithril Stocking Design -->
+				</group>
+				<group chance="26.0721">
+					<item id="1864" min="1" max="1" chance="64.6582" /> <!-- Stem -->
+					<item id="1878" min="1" max="1" chance="12.9316" /> <!-- Durable Braid -->
+					<item id="1866" min="1" max="1" chance="21.5527" /> <!-- Suede -->
+					<item id="2293" min="1" max="1" chance="0.1796" /> <!-- Recipe: Glaive -->
+					<item id="2197" min="1" max="1" chance="0.6779" /> <!-- Recipe: Salamander Skin Mail -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1902" min="1" max="1" chance="8.6733" /> <!-- Elven Earring Beads -->
+				<item id="2285" min="1" max="1" chance="0.4756" /> <!-- Recipe: Claymore -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="470" min="1" max="1" chance="0.075" /> <!-- Mithril Stockings -->
-				<item id="437" min="1" max="1" chance="0.03" /> <!-- Mithril Tunic -->
-				<item id="57" min="370" max="867" chance="70" /> <!-- Adena -->
-				<item id="1864" min="1" max="1" chance="26.07" /> <!-- Stem -->
-				<item id="1866" min="1" max="1" chance="8.627" /> <!-- Suede -->
-				<item id="1878" min="1" max="1" chance="5.271" /> <!-- Durable Braid -->
-				<item id="1945" min="1" max="1" chance="3.901" /> <!-- Mithril Stocking Design -->
-				<item id="1944" min="1" max="1" chance="2.455" /> <!-- Mithril Tunic Fabric -->
-				<item id="2197" min="1" max="1" chance="0.3" /> <!-- Recipe: Salamander Skin Mail -->
-				<item id="2293" min="1" max="1" chance="0.075" /> <!-- Recipe: Glaive -->
-			</drop>
-			<spoil>
-				<item id="1902" min="1" max="1" chance="22.08" /> <!-- Elven Earring Beads -->
-				<item id="2285" min="1" max="1" chance="1.231" /> <!-- Recipe: Claymore -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20766" level="36" type="Monster" name="Scout of the Plains">
 		<!-- L2wiki: https://l2wiki.com/classic/Scout_of_the_Plains -->
@@ -1642,7 +1820,7 @@
 				<run ground="174" />
 			</speed>
 			<hitTime>930</hitTime>
-			<attack physical="278.4866334" magical="94.1437" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="278.4866334" magical="94.1437" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="154.630058" magical="102.86506" />
 		</stats>
 		<status undying="false" canBeSown="true" />
@@ -1656,7 +1834,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="ARCHER" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="ARCHER" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>LIZARDMAN</clan>
 			</clanList>
@@ -1672,9 +1850,8 @@
 			<param name="MoveAroundSocial1" value="60" />
 			<param name="MoveAroundSocial2" value="60" />
 			<minions name="Privates">
-				<npc id="20768" count="1" respawnTime="1200" weightPoint="1" />
-				<npc id="20769" count="1" respawnTime="1200" weightPoint="1" />
-				<npc id="20770" count="1" respawnTime="1200" weightPoint="1" />
+				<npc id="20768" count="1" respawnTime="1200" weightPoint="1" /> <!-- Timak Orc Troop Shaman -->
+				<npc id="20769" count="1" respawnTime="1200" weightPoint="1" /> <!-- Timak Orc Troop Warrior -->
 			</minions>
 			<param name="RandomAggressive" value="30" />
 			<param name="SummonPrivateRate" value="50" />
@@ -1691,8 +1868,8 @@
 		<acquire exp="7034" sp="211" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1248" hpRegen="5.5" mp="610" mpRegen="2.1" />
-			<attack physical="258.388119" magical="160.40508" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="161.6249636" magical="130.09715" />
+			<attack physical="258.388119" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="161.6249636" magical="130.09715" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -1720,28 +1897,34 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="258" max="605" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2231">
+					<item id="281" min="1" max="1" chance="1.2181" /> <!-- Crystallized Ice Bow -->
+					<item id="2074" min="1" max="1" chance="98.7819" /> <!-- Crystallized Ice Bow Shaft -->
+				</group>
+				<group chance="26.1569">
+					<item id="1872" min="1" max="1" chance="30.2123" /> <!-- Animal Bone -->
+					<item id="1870" min="1" max="1" chance="22.6592" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="22.6592" /> <!-- Charcoal -->
+					<item id="1879" min="1" max="1" chance="3.7765" /> <!-- Cokes -->
+					<item id="2220" min="1" max="1" chance="0.4691" /> <!-- Recipe: Rind Leather Armor -->
+					<item id="2508" min="1" max="1" chance="18.8827" /> <!-- Cursed Bone -->
+					<item id="2217" min="1" max="1" chance="1.341" /> <!-- Recipe: Knight's Shield -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2076" min="1" max="1" chance="0.661" /> <!-- Body Slasher Blade -->
+				<item id="2220" min="1" max="1" chance="1.7448" /> <!-- Recipe: Rind Leather Armor -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="24" grown="28.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="281" min="1" max="1" chance="0.03" /> <!-- Crystallized Ice Bow -->
-				<item id="57" min="476" max="1111" chance="70" /> <!-- Adena -->
-				<item id="1870" min="1" max="1" chance="12.11" /> <!-- Coal -->
-				<item id="1871" min="1" max="1" chance="11.9" /> <!-- Charcoal -->
-				<item id="2508" min="1" max="1" chance="9.923" /> <!-- Cursed Bone -->
-				<item id="1872" min="1" max="3" chance="7.925" /> <!-- Animal Bone -->
-				<item id="1879" min="1" max="1" chance="1.936" /> <!-- Cokes -->
-				<item id="2074" min="1" max="1" chance="0.75" /> <!-- Crystallized Ice Bow Shaft -->
-				<item id="2217" min="1" max="1" chance="0.75" /> <!-- Recipe: Knight's Shield -->
-				<item id="2220" min="1" max="1" chance="0.3" /> <!-- Recipe: Rind Leather Armor -->
-			</drop>
-			<spoil>
-				<item id="2220" min="1" max="1" chance="7.026" /> <!-- Recipe: Rind Leather Armor -->
-				<item id="2076" min="1" max="1" chance="2.667" /> <!-- Body Slasher Blade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20768" level="44" type="Monster" name="Timak Orc Troop Shaman">
 		<parameters>
@@ -1762,8 +1945,8 @@
 		<acquire exp="6725" sp="201" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="467.373225" hpRegen="5.5" mp="637.2" mpRegen="2.1" />
-			<attack physical="244.454232" magical="151.75505" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="157.6686545" magical="126.91259" />
+			<attack physical="244.454232" magical="151.75505" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="157.6686545" magical="126.91259" evasion="10" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -1789,30 +1972,36 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="258" max="605" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3324">
+					<item id="397" min="1" max="1" chance="0.6098" /> <!-- Reinforced Mithril Shirt -->
+					<item id="1961" min="1" max="1" chance="36.9793" /> <!-- Reinforced Mithril Shirt Fabric -->
+					<item id="2387" min="1" max="1" chance="0.9752" /> <!-- Reinforced Mithril Gaiters -->
+					<item id="2935" min="1" max="1" chance="61.4357" /> <!-- Reinforced Mithril Gaiter Fragment -->
+				</group>
+				<group chance="20.988">
+					<item id="1872" min="1" max="1" chance="37.2613" /> <!-- Animal Bone -->
+					<item id="1870" min="1" max="1" chance="27.946" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="27.946" /> <!-- Charcoal -->
+					<item id="1879" min="1" max="1" chance="4.6577" /> <!-- Cokes -->
+					<item id="2215" min="1" max="1" chance="0.356" /> <!-- Recipe: Robe of Seal -->
+					<item id="2316" min="1" max="1" chance="0.0974" /> <!-- Recipe: Katana -->
+					<item id="2218" min="1" max="1" chance="1.7356" /> <!-- Recipe: Pa'agrio Hand -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1909" min="1" max="1" chance="11.2623" /> <!-- Aquastone Ring Wire -->
+				<item id="2215" min="1" max="1" chance="1.0624" /> <!-- Recipe: Robe of Seal -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2387" min="1" max="1" chance="0.075" /> <!-- Reinforced Mithril Gaiters -->
-				<item id="397" min="1" max="1" chance="0.03" /> <!-- Reinforced Mithril Shirt -->
-				<item id="57" min="453" max="1061" chance="70" /> <!-- Adena -->
-				<item id="1872" min="1" max="1" chance="14.61" /> <!-- Animal Bone -->
-				<item id="1870" min="1" max="1" chance="11.78" /> <!-- Coal -->
-				<item id="1871" min="1" max="1" chance="11.56" /> <!-- Charcoal -->
-				<item id="2935" min="1" max="1" chance="3.234" /> <!-- Reinforced Mithril Gaiter Fragment -->
-				<item id="1961" min="1" max="1" chance="1.97" /> <!-- Reinforced Mithril Shirt Fabric -->
-				<item id="1879" min="1" max="1" chance="1.923" /> <!-- Cokes -->
-				<item id="2218" min="1" max="1" chance="0.75" /> <!-- Recipe: Pa'agrio Hand -->
-				<item id="2215" min="1" max="1" chance="0.3" /> <!-- Recipe: Robe of Seal -->
-				<item id="2316" min="1" max="1" chance="0.03" /> <!-- Recipe: Katana -->
-			</drop>
-			<spoil>
-				<item id="1909" min="1" max="1" chance="43.15" /> <!-- Aquastone Ring Wire -->
-				<item id="2215" min="1" max="1" chance="4.146" /> <!-- Recipe: Robe of Seal -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20769" level="43" type="Monster" name="Timak Orc Troop Warrior">
 		<parameters>
@@ -1832,8 +2021,8 @@
 		<acquire exp="6423" sp="192" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="449.146285" hpRegen="5.5" mp="607.11" mpRegen="2.1" />
-			<attack physical="231.053152" magical="143.43577" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="153.7583364" magical="123.76505" shield="85" shieldRate="20" />
+			<attack physical="231.053152" magical="143.43577" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="153.7583364" magical="123.76505" shield="85" shieldRate="20" evasion="10" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -1858,28 +2047,34 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="235" max="550" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5664">
+					<item id="262" min="1" max="1" chance="0.2718" /> <!-- Scallop Jamadhr -->
+					<item id="2053" min="1" max="1" chance="20.2281" /> <!-- Scallop Jamadhr Edge -->
+					<item id="396" min="1" max="1" chance="1.1405" /> <!-- Salamander Skin Mail -->
+					<item id="1952" min="1" max="1" chance="78.3596" /> <!-- Salamander Skin Mail Texture -->
+				</group>
+				<group chance="25.8954">
+					<item id="1872" min="1" max="1" chance="38.0478" /> <!-- Animal Bone -->
+					<item id="1870" min="1" max="1" chance="28.5358" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="28.5358" /> <!-- Charcoal -->
+					<item id="1879" min="1" max="1" chance="4.756" /> <!-- Cokes -->
+					<item id="2302" min="1" max="1" chance="0.1246" /> <!-- Recipe: Silver Axe -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2307" min="1" max="1" chance="0.3277" /> <!-- Recipe: Heavy Doom Axe -->
+				<item id="1950" min="1" max="1" chance="2.4359" /> <!-- Half Plate Temper -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="396" min="1" max="1" chance="0.03" /> <!-- Salamander Skin Mail -->
-				<item id="262" min="1" max="1" chance="0.0075" /> <!-- Scallop Jamadhr -->
-				<item id="57" min="393" max="920" chance="70" /> <!-- Adena -->
-				<item id="1872" min="1" max="1" chance="19.17" /> <!-- Animal Bone -->
-				<item id="1871" min="1" max="1" chance="13.73" /> <!-- Charcoal -->
-				<item id="1870" min="1" max="1" chance="13.58" /> <!-- Coal -->
-				<item id="1879" min="1" max="1" chance="2.316" /> <!-- Cokes -->
-				<item id="1952" min="1" max="1" chance="1.549" /> <!-- Salamander Skin Mail Texture -->
-				<item id="2053" min="1" max="1" chance="0.3" /> <!-- Scallop Jamadhr Edge -->
-				<item id="2302" min="1" max="1" chance="0.075" /> <!-- Recipe: Silver Axe -->
-			</drop>
-			<spoil>
-				<item id="1950" min="1" max="1" chance="9.076" /> <!-- Half Plate Temper -->
-				<item id="2307" min="1" max="1" chance="1.223" /> <!-- Recipe: Heavy Doom Axe -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20770" level="41" type="Monster" name="Timak Orc Troop Archer">
 		<parameters>
@@ -1899,8 +2094,8 @@
 		<acquire exp="5183" sp="340" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1063" hpRegen="5.5" mp="504" mpRegen="2.1" />
-			<attack physical="457.3557221" magical="127.77787" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
-			<defence physical="146.0818364" magical="117.58598" />
+			<attack physical="457.3557221" magical="127.77787" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<defence physical="146.0818364" magical="117.58598" evasion="10" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -1932,30 +2127,6 @@
 			<radius normal="11" />
 			<height normal="21.5" />
 		</collision>
-		<dropLists> <!-- CT.2.5 -->
-			<drop>
-				<item id="189" min="1" max="1" chance="0.03" /> <!-- Staff of Life -->
-				<item id="188" min="1" max="1" chance="0.03" /> <!-- Ghost Staff -->
-				<item id="187" min="1" max="1" chance="0.03" /> <!-- Atuba Hammer -->
-				<item id="159" min="1" max="1" chance="0.03" /> <!-- Bonebreaker -->
-				<item id="190" min="1" max="1" chance="0.03" /> <!-- Atuba Mace -->
-				<item id="57" min="696" max="1393" chance="70" /> <!-- Adena -->
-				<item id="2048" min="1" max="1" chance="0.125" /> <!-- Bonebreaker Head -->
-				<item id="2049" min="1" max="1" chance="0.125" /> <!-- Atuba Hammer Head -->
-				<item id="2058" min="1" max="1" chance="0.198" /> <!-- Atuba Mace Head -->
-				<item id="2050" min="1" max="1" chance="1.175" /> <!-- Ghost Staff Head -->
-				<item id="2051" min="1" max="1" chance="1.175" /> <!-- Staff of Life Shaft -->
-				<item id="1867" min="1" max="1" chance="16.835" /> <!-- Animal Skin -->
-				<item id="1872" min="1" max="1" chance="16.835" /> <!-- Animal Bone -->
-				<item id="1882" min="1" max="1" chance="2.812" /> <!-- Leather -->
-				<item id="1894" min="1" max="1" chance="0.444" /> <!-- Crafted Leather -->
-				<item id="2298" min="1" max="1" chance="0.055" /> <!-- Recipe: Stormbringer -->
-			</drop>
-			<spoil>
-				<item id="1905" min="1" max="1" chance="16.7101" /> <!-- Onyx Beast's Eye Earring Gemstone -->
-				<item id="1906" min="1" max="1" chance="23.6124" /> <!-- Mithril Ring Wire -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20771" level="77" type="Monster" name="Barif">
 		<!-- L2wiki: https://l2wiki.com/classic/Barif -->
@@ -1975,7 +2146,6 @@
 		</parameters>
 		<race>GIANT</race>
 		<sex>MALE</sex>
-		<equipment lhand="3938" /> <!-- lhand: Giant Rod -->
 		<acquire exp="324802" sp="9744" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2721.23288" hpRegen="8.5" mp="2574.465" mpRegen="3" />
@@ -1984,8 +2154,8 @@
 				<run ground="180" />
 			</speed>
 			<hitTime>560</hitTime>
-			<attack physical="946.44055895414" magical="603.837886935576" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="382.4501" magical="296.777" />
+			<attack physical="946.44055895414" magical="603.837886935576" random="10" critical="4" accuracy="5" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="382.4501" magical="296.777" evasion="14" />
 		</stats>
 		<status undying="false" canBeSown="true" />
 		<skillList>
@@ -1998,36 +2168,42 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai type="MAGE" aggroRange="500" clanHelpRange="400">
+		<ai type="MAGE" aggroRange="450" clanHelpRange="400">
 			<clanList>
 				<clan>GIANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2002" max="4680" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.1142">
+					<item id="5515" min="1" max="1" chance="24.9591" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5514" min="1" max="1" chance="24.9591" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5502" min="1" max="1" chance="24.9591" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5503" min="1" max="1" chance="24.9591" /> <!-- Sealed Majestic Boot Lining -->
+					<item id="5318" min="1" max="1" chance="0.1636" /> <!-- Sealed Majestic Gauntlets -->
+				</group>
+				<group chance="24.0063">
+					<item id="1876" min="1" max="1" chance="65.0759" /> <!-- Mithril Ore -->
+					<item id="1877" min="1" max="1" chance="13.0152" /> <!-- Adamantite Nugget -->
+					<item id="1874" min="1" max="1" chance="21.692" /> <!-- Oriharukon Ore -->
+					<item id="90045" min="1" max="1" chance="0.2169" /> <!-- Magical Tablet -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5380" min="1" max="1" chance="0.5051" /> <!-- Recipe: Sealed Boots of Nightmare (60%) -->
+				<item id="5382" min="1" max="1" chance="0.5051" /> <!-- Recipe: Sealed Majestic Boots (60%) -->
+				<item id="5404" min="1" max="1" chance="0.5051" /> <!-- Recipe: Sealed Gauntlets of Nightmare (60%) -->
+				<item id="5406" min="1" max="1" chance="0.5051" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
+				<item id="1865" min="1" max="3" chance="88.891" /> <!-- Varnish -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5318" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="57" min="6547" max="15290" chance="70" /> <!-- Adena -->
-				<item id="1874" min="1" max="1" chance="18.95" /> <!-- Oriharukon Ore -->
-				<item id="1877" min="1" max="1" chance="11.07" /> <!-- Adamantite Nugget -->
-				<item id="1876" min="3" max="9" chance="9.538" /> <!-- Mithril Ore -->
-				<item id="5515" min="1" max="1" chance="4.575" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5514" min="1" max="1" chance="4.547" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5502" min="1" max="1" chance="4.535" /> <!-- Sealed Boots of Nightmare Lining -->
-				<item id="5503" min="1" max="1" chance="4.483" /> <!-- Sealed Majestic Boot Lining -->
-				<item id="90045" min="1" max="1" chance="0.3" /> <!-- Magical Tablet -->
-			</drop>
-			<spoil>
-				<item id="1865" min="1" max="1" chance="91.785" /> <!-- Varnish -->
-				<item id="5380" min="1" max="1" chance="5.335" /> <!-- Recipe: Sealed Boots of Nightmare (60%) -->
-				<item id="5382" min="1" max="1" chance="5.305" /> <!-- Recipe: Sealed Majestic Boots (60%) -->
-				<item id="5404" min="1" max="1" chance="5.242" /> <!-- Recipe: Sealed Gauntlets of Nightmare (60%) -->
-				<item id="5406" min="1" max="1" chance="5.239" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20772" level="76" type="Monster" name="Barif's Pet">
 		<parameters>
@@ -2046,8 +2222,8 @@
 		<acquire exp="196742" sp="5902" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2233.04646" hpRegen="8.5" mp="2520.48" mpRegen="3" />
-			<attack physical="902.3423" magical="562.9881" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="372.3891" magical="286.4427" />
+			<attack physical="902.3423" magical="562.9881" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="372.3891" magical="286.4427" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -2067,40 +2243,49 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>2</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>GIANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1269" max="2962" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3367">
+					<item id="5515" min="1" max="1" chance="24.9591" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5514" min="1" max="1" chance="24.9591" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5502" min="1" max="1" chance="24.9591" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5503" min="1" max="1" chance="24.9591" /> <!-- Sealed Majestic Boot Lining -->
+					<item id="5314" min="1" max="1" chance="0.1636" /> <!-- Sealed Boots of Nightmare -->
+				</group>
+				<group chance="47.3259">
+					<item id="1873" min="1" max="1" chance="41.7391" /> <!-- Silver Nugget -->
+					<item id="1880" min="1" max="1" chance="10.4348" /> <!-- Steel -->
+					<item id="1869" min="4" max="12" chance="13.0435" /> <!-- Iron Ore -->
+					<item id="1865" min="1" max="3" chance="34.7826" /> <!-- Varnish -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5380" min="1" max="1" chance="0.3193" /> <!-- Recipe: Sealed Boots of Nightmare (60%) -->
+				<item id="5382" min="1" max="1" chance="0.3193" /> <!-- Recipe: Sealed Majestic Boots (60%) -->
+				<item id="5404" min="1" max="1" chance="0.3193" /> <!-- Recipe: Sealed Gauntlets of Nightmare (60%) -->
+				<item id="5406" min="1" max="1" chance="0.3193" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
+				<item id="1865" min="1" max="3" chance="56.1985" /> <!-- Varnish -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5314" min="1" max="1" chance="0.03" /> <!-- Sealed Boots of Nightmare -->
-				<item id="57" min="4066" max="9485" chance="70" /> <!-- Adena -->
-				<item id="1880" min="1" max="1" chance="18.08" /> <!-- Steel -->
-				<item id="1873" min="2" max="6" chance="14.26" /> <!-- Silver Nugget -->
-				<item id="1865" min="9" max="27" chance="9.875" /> <!-- Varnish -->
-				<item id="1869" min="28" max="84" chance="3.221" /> <!-- Iron Ore -->
-				<item id="5502" min="1" max="1" chance="2.854" /> <!-- Sealed Boots of Nightmare Lining -->
-				<item id="5515" min="1" max="1" chance="2.849" /> <!-- Sealed Majestic Gauntlet Design -->
-				<item id="5514" min="1" max="1" chance="2.784" /> <!-- Sealed Gauntlets of Nightmare Design -->
-				<item id="5503" min="1" max="1" chance="2.779" /> <!-- Sealed Majestic Boot Lining -->
-			</drop>
-			<spoil>
-				<item id="1865" min="1" max="1" chance="89.04" /> <!-- Varnish -->
-				<item id="5382" min="1" max="1" chance="3.308" /> <!-- Recipe: Sealed Majestic Boots (60%) -->
-				<item id="5380" min="1" max="1" chance="3.306" /> <!-- Recipe: Sealed Boots of Nightmare (60%) -->
-				<item id="5404" min="1" max="1" chance="3.283" /> <!-- Recipe: Sealed Gauntlets of Nightmare (60%) -->
-				<item id="5406" min="1" max="1" chance="3.215" /> <!-- Recipe: Sealed Majestic Gauntlets (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20773" level="70" type="Monster" name="Conjurer Bat Lord">
 		<!-- L2wiki: https://l2wiki.com/classic/Conjurer_Bat_Lord -->
 		<parameters>
+			<minions name="Privates">
+				<npc id="20774" count="3" respawnTime="0" weightPoint="1" /> <!-- Conjurer Bat -->
+			</minions>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
@@ -2121,8 +2306,8 @@
 				<run ground="174" />
 			</speed>
 			<hitTime>500</hitTime>
-			<attack physical="665.0227818" magical="499.53679" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="335.895417" magical="223.44881" />
+			<attack physical="665.0227818" magical="499.53679" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="335.895417" magical="223.44881" evasion="14" />
 		</stats>
 		<status undying="false" canBeSown="true" />
 		<skillList>
@@ -2137,40 +2322,46 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>GIANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="528" max="1234" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3001">
+					<item id="243" min="1" max="1" chance="0.1016" /> <!-- Twilight Knife -->
+					<item id="4110" min="1" max="1" chance="24.8516" /> <!-- Twilight Knife Edge -->
+					<item id="229" min="1" max="1" chance="0.1016" /> <!-- Kris -->
+					<item id="4109" min="1" max="1" chance="24.8516" /> <!-- Kris Edge -->
+					<item id="2392" min="1" max="1" chance="0.2499" /> <!-- Doom Leather Armor -->
+					<item id="4083" min="1" max="1" chance="49.8437" /> <!-- Doom Leather Armor Design -->
+				</group>
+				<group chance="14.2601">
+					<item id="1873" min="1" max="1" chance="24.7423" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="61.8557" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="6.1856" /> <!-- Steel -->
+					<item id="1874" min="1" max="1" chance="4.1237" /> <!-- Oriharukon Ore -->
+					<item id="4042" min="1" max="1" chance="1.0309" /> <!-- Enria -->
+					<item id="4039" min="1" max="1" chance="2.0618" /> <!-- Mold Glue -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1872" min="1" max="1" chance="33.4597" /> <!-- Animal Bone -->
+				<item id="1867" min="1" max="1" chance="33.4597" /> <!-- Animal Skin -->
+				<item id="1881" min="1" max="1" chance="3.346" /> <!-- Coarse Bone Powder -->
+				<item id="1882" min="1" max="1" chance="5.5766" /> <!-- Leather -->
+				<item id="4043" min="1" max="1" chance="0.8365" /> <!-- Asofe -->
+				<item id="4040" min="1" max="1" chance="0.5019" /> <!-- Mold Lubricant -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="33.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="229" min="1" max="1" chance="0.003" /> <!-- Kris -->
-				<item id="243" min="1" max="1" chance="0.003" /> <!-- Twilight Knife -->
-				<item id="2392" min="1" max="1" chance="0.003" /> <!-- Leather Armor of Doom -->
-				<item id="57" min="802" max="1871" chance="70" /> <!-- Adena -->
-				<item id="1869" min="1" max="1" chance="24.32" /> <!-- Iron Ore -->
-				<item id="1873" min="1" max="1" chance="9.303" /> <!-- Silver Nugget -->
-				<item id="1880" min="1" max="1" chance="2.316" /> <!-- Steel -->
-				<item id="1874" min="1" max="1" chance="1.493" /> <!-- Oriharukon Ore -->
-				<item id="4083" min="1" max="1" chance="0.75" /> <!-- Leather Armor of Doom Design -->
-				<item id="4039" min="1" max="1" chance="0.75" /> <!-- Mold Glue -->
-				<item id="4042" min="1" max="1" chance="0.3" /> <!-- Enria -->
-				<item id="4109" min="1" max="1" chance="0.3" /> <!-- Kris Edge -->
-				<item id="4110" min="1" max="1" chance="0.3" /> <!-- Twilight Knife Edge -->
-			</drop>
-			<spoil>
-				<item id="1867" min="1" max="1" chance="88.74" /> <!-- Animal Skin -->
-				<item id="1872" min="1" max="1" chance="83.33" /> <!-- Animal Bone -->
-				<item id="1882" min="1" max="1" chance="43.3" /> <!-- Leather -->
-				<item id="1881" min="1" max="1" chance="26.52" /> <!-- Coarse Bone Powder -->
-				<item id="4043" min="1" max="1" chance="6.302" /> <!-- Asofe -->
-				<item id="4040" min="1" max="1" chance="3.751" /> <!-- Mold Lubricant -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20774" level="70" type="Monster" name="Conjurer Bat">
 		<!-- L2wiki: https://l2wiki.com/classic/Conjurer_Bat -->
@@ -2195,8 +2386,8 @@
 				<run ground="174" />
 			</speed>
 			<hitTime>500</hitTime>
-			<attack physical="626.2397545" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="325.507567" magical="216.53847" />
+			<attack physical="626.2397545" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="325.507567" magical="216.53847" evasion="14" />
 		</stats>
 		<status undying="false" canBeSown="true" />
 		<skillList>
@@ -2211,34 +2402,40 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai type="BALANCED" aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>GIANT</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="528" max="1234" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.0503">
+					<item id="887" min="1" max="1" chance="0.3221" /> <!-- Adamantite Ring -->
+					<item id="4049" min="1" max="1" chance="34.1291" /> <!-- Adamantite Earring Gemstone -->
+					<item id="4051" min="1" max="1" chance="25.2345" /> <!-- Adamantite Necklace Chain -->
+					<item id="4050" min="1" max="1" chance="40.3143" /> <!-- Adamantite Ring Wire -->
+				</group>
+				<group chance="20.7286">
+					<item id="1873" min="1" max="1" chance="25.5319" /> <!-- Silver Nugget -->
+					<item id="1869" min="1" max="1" chance="63.8298" /> <!-- Iron Ore -->
+					<item id="1880" min="1" max="1" chance="6.383" /> <!-- Steel -->
+					<item id="1874" min="1" max="1" chance="4.2553" /> <!-- Oriharukon Ore -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1872" min="1" max="1" chance="50.1896" /> <!-- Animal Bone -->
+				<item id="1867" min="1" max="1" chance="50.1896" /> <!-- Animal Skin -->
+				<item id="1881" min="1" max="1" chance="5.019" /> <!-- Coarse Bone Powder -->
+				<item id="4043" min="1" max="1" chance="1.2547" /> <!-- Asofe -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="33.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="887" min="1" max="1" chance="0.075" /> <!-- Adamantite Ring -->
-				<item id="57" min="802" max="1871" chance="70" /> <!-- Adena -->
-				<item id="1869" min="1" max="3" chance="17.62" /> <!-- Iron Ore -->
-				<item id="1873" min="1" max="1" chance="14.38" /> <!-- Silver Nugget -->
-				<item id="4050" min="1" max="1" chance="7.595" /> <!-- Adamantite Ring Wire -->
-				<item id="4049" min="1" max="1" chance="6.487" /> <!-- Adamantite Earring Gemstone -->
-				<item id="4051" min="1" max="1" chance="4.803" /> <!-- Adamantite Necklace Chain -->
-				<item id="1880" min="1" max="1" chance="3.521" /> <!-- Steel -->
-				<item id="1874" min="1" max="1" chance="2.368" /> <!-- Oriharukon Ore -->
-			</drop>
-			<spoil>
-				<item id="1872" min="1" max="1" chance="76.92" /> <!-- Animal Bone -->
-				<item id="1867" min="1" max="1" chance="74.82" /> <!-- Animal Skin -->
-				<item id="1881" min="1" max="1" chance="37.66" /> <!-- Coarse Bone Powder -->
-				<item id="4043" min="1" max="1" chance="9.547" /> <!-- Asofe -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20775" level="17" type="Monster" name="Bugbear Raider">
 		<parameters>
@@ -2251,7 +2448,7 @@
 		<acquire exp="752" sp="22" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="116.01201" hpRegen="2.5" mp="181.425" mpRegen="1.2" />
-			<attack physical="38.38769" magical="23.83074" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="38.38769" magical="23.83074" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="71.53153636" magical="57.57804" />
 			<speed>
 				<walk ground="55" />
@@ -2271,25 +2468,31 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="450" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="67" max="159" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2903">
+					<item id="15" min="1" max="1" chance="6.0559" /> <!-- Short Spear -->
+					<item id="2011" min="1" max="1" chance="93.9441" /> <!-- Short Spear Edge -->
+				</group>
+				<group chance="17.1927">
+					<item id="1867" min="1" max="1" chance="30.9038" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="15.4519" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="46.3557" /> <!-- Thread -->
+					<item id="1800" min="1" max="1" chance="7.2886" /> <!-- Recipe: Piece Bone Breastplate -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2253" min="1" max="1" chance="1.3269" /> <!-- Recipe: Sword Breaker -->
+				<item id="1897" min="1" max="1" chance="7.7089" /> <!-- Necklace of Wisdom Chain -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="15" min="1" max="1" chance="0.075" /> <!-- Short Spear -->
-				<item id="57" min="40" max="94" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="9.54" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="6.286" /> <!-- Animal Skin -->
-				<item id="1866" min="1" max="1" chance="3.228" /> <!-- Suede -->
-				<item id="1800" min="1" max="1" chance="1.513" /> <!-- Recipe: Piece Bone Breastplate -->
-				<item id="2011" min="1" max="1" chance="0.75" /> <!-- Short Spear Edge -->
-			</drop>
-			<spoil>
-				<item id="1897" min="1" max="1" chance="9.24" /> <!-- Necklace of Wisdom Chain -->
-				<item id="2253" min="1" max="1" chance="1.575" /> <!-- Recipe: Sword Breaker -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20776" level="20" type="Monster" name="Dark Succubus">
 		<parameters>
@@ -2303,7 +2506,7 @@
 		<acquire exp="882" sp="26" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="140.3967" hpRegen="2.5" mp="209.745" mpRegen="1.2" />
-			<attack physical="44.32863" magical="30.2707" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="44.32863" magical="30.2707" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="86.87049" magical="63.56806" />
 			<speed>
 				<walk ground="60" />
@@ -2320,33 +2523,39 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="86" max="202" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3942">
+					<item id="1101" min="1" max="1" chance="38.4848" /> <!-- Tunic of Devotion -->
+					<item id="1104" min="1" max="1" chance="61.5152" /> <!-- Stockings of Devotion -->
+				</group>
+				<group chance="24.8382">
+					<item id="1867" min="1" max="1" chance="15.7428" /> <!-- Animal Skin -->
+					<item id="1868" min="1" max="1" chance="23.6142" /> <!-- Thread -->
+					<item id="1871" min="1" max="1" chance="11.8071" /> <!-- Charcoal -->
+					<item id="1864" min="1" max="1" chance="23.6142" /> <!-- Stem -->
+					<item id="1869" min="1" max="1" chance="11.8071" /> <!-- Iron Ore -->
+					<item id="1866" min="1" max="1" chance="7.8714" /> <!-- Suede -->
+					<item id="2150" min="1" max="1" chance="5.5432" /> <!-- Recipe: Blue Diamond Necklace -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1865" min="1" max="1" chance="41.6989" /> <!-- Varnish -->
+				<item id="1869" min="1" max="1" chance="41.6989" /> <!-- Iron Ore -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="1104" min="1" max="1" chance="0.75" /> <!-- Stockings of Devotion -->
-				<item id="1101" min="1" max="1" chance="0.3" /> <!-- Tunic of Devotion -->
-				<item id="57" min="79" max="186" chance="70" /> <!-- Adena -->
-				<item id="1864" min="1" max="1" chance="6.256" /> <!-- Stem -->
-				<item id="1868" min="1" max="1" chance="6.177" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="4.219" /> <!-- Animal Skin -->
-				<item id="1871" min="1" max="1" chance="3.179" /> <!-- Charcoal -->
-				<item id="1869" min="1" max="1" chance="3.114" /> <!-- Iron Ore -->
-				<item id="1866" min="1" max="1" chance="2.066" /> <!-- Suede -->
-				<item id="2150" min="1" max="1" chance="1.482" /> <!-- Recipe: Blue Diamond Necklace -->
-			</drop>
-			<spoil>
-				<item id="1869" min="1" max="1" chance="45.02" /> <!-- Iron Ore -->
-				<item id="1865" min="1" max="1" chance="44.85" /> <!-- Varnish -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20777" level="14" type="Monster" name="Hunter Bear">
 		<parameters>
@@ -2359,7 +2568,7 @@
 		<acquire exp="619" sp="18" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="94.58304" hpRegen="2.5" mp="153.105" mpRegen="1.2" />
-			<attack physical="29.971106" magical="18.6058" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="29.971106" magical="18.6058" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="64.61980909" magical="52.01457" />
 			<speed>
 				<walk ground="40" />
@@ -2382,28 +2591,34 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="49" max="117" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.0231">
+					<item id="37" min="1" max="1" chance="9.4801" /> <!-- Leather Shoes -->
+					<item id="1921" min="1" max="1" chance="81.0398" /> <!-- Leather Shoe Texture -->
+					<item id="49" min="1" max="1" chance="9.4801" /> <!-- Gloves -->
+				</group>
+				<group chance="21.7805">
+					<item id="1867" min="1" max="1" chance="18.0013" /> <!-- Animal Skin -->
+					<item id="1868" min="1" max="1" chance="27.002" /> <!-- Thread -->
+					<item id="1871" min="1" max="1" chance="13.501" /> <!-- Charcoal -->
+					<item id="1864" min="1" max="1" chance="27.002" /> <!-- Stem -->
+					<item id="1869" min="1" max="1" chance="13.501" /> <!-- Iron Ore -->
+					<item id="1792" min="1" max="1" chance="0.9927" /> <!-- Recipe: Short Spear -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1831" min="1" max="3" chance="47.7845" /> <!-- Antidote -->
+				<item id="1896" min="1" max="1" chance="15.1857" /> <!-- Necklace of Anguish Chain -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="49" min="1" max="1" chance="2.248" /> <!-- Gloves -->
-				<item id="37" min="1" max="1" chance="2.221" /> <!-- Leather Shoes -->
-				<item id="57" min="41" max="98" chance="70" /> <!-- Adena -->
-				<item id="1921" min="1" max="3" chance="9.508" /> <!-- Leather Shoe Texture -->
-				<item id="1864" min="1" max="1" chance="6.582" /> <!-- Stem -->
-				<item id="1868" min="1" max="1" chance="6.501" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="4.428" /> <!-- Animal Skin -->
-				<item id="1871" min="1" max="1" chance="3.282" /> <!-- Charcoal -->
-				<item id="1869" min="1" max="1" chance="3.246" /> <!-- Iron Ore -->
-				<item id="1792" min="1" max="1" chance="0.3" /> <!-- Recipe: Short Spear -->
-			</drop>
-			<spoil>
-				<item id="1831" min="1" max="1" chance="52.92" /> <!-- Antidote -->
-				<item id="1896" min="1" max="1" chance="16.9" /> <!-- Necklace of Anguish Chain -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20778" level="39" type="Monster" name="Ragna Orc Prefect">
 		<parameters>
@@ -2423,7 +2638,7 @@
 		<acquire exp="2725" sp="81" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="379.81002" hpRegen="4.5" mp="505.335" mpRegen="1.8" />
-			<attack physical="150.9679636" magical="113.4007" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="150.9679636" magical="113.4007" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="167.714272" magical="111.56912" />
 			<speed>
 				<walk ground="45" />
@@ -2448,29 +2663,35 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="142" max="331" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8921">
+					<item id="352" min="1" max="1" chance="0.4149" /> <!-- Brigandine -->
+					<item id="1941" min="1" max="1" chance="24.6652" /> <!-- Brigandine Temper -->
+					<item id="2377" min="1" max="1" chance="0.6633" /> <!-- Mithril Scale Gaiters -->
+					<item id="2918" min="1" max="1" chance="36.7966" /> <!-- Mithril Scale Gaiter Material -->
+					<item id="2378" min="1" max="1" chance="0.6633" /> <!-- Brigandine Gaiters -->
+					<item id="2919" min="1" max="1" chance="36.7967" /> <!-- Brigandine Gaiter Material -->
+				</group>
+				<group chance="3.8828">
+					<item id="1873" min="1" max="1" chance="57.0021" /> <!-- Silver Nugget -->
+					<item id="1876" min="1" max="1" chance="28.5011" /> <!-- Mithril Ore -->
+					<item id="5220" min="1" max="1" chance="5.7002" /> <!-- Metal Hardener -->
+					<item id="2159" min="1" max="1" chance="8.7966" /> <!-- Recipe: Dark Necklace -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2290" min="1" max="1" chance="0.2498" /> <!-- Recipe: Mithril Dagger -->
+				<item id="1903" min="1" max="1" chance="7.4991" /> <!-- Elven Ring Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="23" grown="27.6" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="352" min="1" max="1" chance="0.03" /> <!-- Brigandine -->
-				<item id="2377" min="1" max="1" chance="0.03" /> <!-- Mithril Scale Gaiters -->
-				<item id="2378" min="1" max="1" chance="0.03" /> <!-- Brigandine Gaiters -->
-				<item id="57" min="202" max="474" chance="70" /> <!-- Adena -->
-				<item id="1873" min="1" max="1" chance="3.553" /> <!-- Silver Nugget -->
-				<item id="1876" min="1" max="1" chance="1.821" /> <!-- Mithril Ore -->
-				<item id="2919" min="1" max="1" chance="1.102" /> <!-- Brigandine Gaiter Material -->
-				<item id="2918" min="1" max="1" chance="1.097" /> <!-- Mithril Scale Gaiter Material -->
-				<item id="1941" min="1" max="1" chance="0.75" /> <!-- Brigandine Temper -->
-				<item id="2159" min="1" max="1" chance="0.75" /> <!-- Recipe: Dark Necklace -->
-				<item id="5220" min="1" max="1" chance="0.3" /> <!-- Metal Hardener -->
-			</drop>
-			<spoil>
-				<item id="1903" min="1" max="1" chance="20.42" /> <!-- Elven Ring Piece -->
-				<item id="2290" min="1" max="1" chance="0.75" /> <!-- Recipe: Mithril Dagger -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20779" level="39" type="Monster" name="Ragna Orc Priest">
 		<parameters>
@@ -2489,7 +2710,7 @@
 		<acquire exp="2725" sp="81" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="379.81002" hpRegen="4.5" mp="505.335" mpRegen="1.8" />
-			<attack physical="150.9679636" magical="113.4007" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="150.9679636" magical="113.4007" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="167.714272" magical="111.56912" />
 			<speed>
 				<walk ground="45" />
@@ -2513,26 +2734,32 @@
 				<clan>ORC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="142" max="331" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1558">
+					<item id="318" min="1" max="1" chance="1.5224" /> <!-- Crucifix of Blood -->
+					<item id="2042" min="1" max="1" chance="98.4776" /> <!-- Crucifix of Blood Piece -->
+				</group>
+				<group chance="18.0409">
+					<item id="1873" min="1" max="1" chance="9.8145" /> <!-- Silver Nugget -->
+					<item id="1876" min="1" max="1" chance="4.9073" /> <!-- Mithril Ore -->
+					<item id="5220" min="1" max="1" chance="0.9815" /> <!-- Metal Hardener -->
+					<item id="2194" min="1" max="1" chance="2.5088" /> <!-- Recipe: Mithril Gloves -->
+					<item id="1341" min="10" max="30" chance="81.7879" /> <!-- Bone Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2158" min="1" max="1" chance="5.564" /> <!-- Recipe: Mithril Ring -->
+				<item id="1904" min="1" max="1" chance="4.1957" /> <!-- Elven Necklace Beads -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="318" min="1" max="1" chance="0.0075" /> <!-- Crucifix of Blood -->
-				<item id="57" min="202" max="474" chance="70" /> <!-- Adena -->
-				<item id="1341" min="10" max="30" chance="23.84" /> <!-- Bone Arrow -->
-				<item id="1873" min="1" max="1" chance="2.791" /> <!-- Silver Nugget -->
-				<item id="1876" min="1" max="1" chance="1.432" /> <!-- Mithril Ore -->
-				<item id="2194" min="1" max="1" chance="0.75" /> <!-- Recipe: Mithril Gloves -->
-				<item id="2042" min="1" max="1" chance="0.3" /> <!-- Crucifix of Blood Piece -->
-				<item id="5220" min="1" max="1" chance="0.3" /> <!-- Metal Hardener -->
-			</drop>
-			<spoil>
-				<item id="2158" min="1" max="1" chance="14.51" /> <!-- Recipe: Mithril Ring -->
-				<item id="1904" min="1" max="1" chance="11.45" /> <!-- Elven Necklace Beads -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20780" level="35" type="Monster" name="Bloody Axe's Escort">
 		<parameters>
@@ -2551,7 +2778,7 @@
 		<acquire exp="2194" sp="65" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="317.24728" hpRegen="4.5" mp="438.075" mpRegen="1.8" />
-			<attack physical="117.5717818" magical="88.31491" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="117.5717818" magical="88.31491" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="150.402428" magical="100.0527" />
 			<speed>
 				<walk ground="50" />
@@ -2571,26 +2798,32 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="133" max="311" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1404">
+					<item id="157" min="1" max="1" chance="1.5305" /> <!-- Spiked Club -->
+					<item id="2027" min="1" max="1" chance="96.9391" /> <!-- Spiked Club Head -->
+					<item id="186" min="1" max="1" chance="1.5304" /> <!-- Staff of Magic -->
+				</group>
+				<group chance="21.1507">
+					<item id="1867" min="1" max="1" chance="32.7485" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="16.3743" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="49.1228" /> <!-- Thread -->
+					<item id="2188" min="1" max="1" chance="1.7544" /> <!-- Recipe: Manticore Skin Gaiters -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2980" min="1" max="1" chance="5.6504" /> <!-- Recipe: Brigandine Gauntlets -->
+				<item id="1901" min="1" max="1" chance="5.8299" /> <!-- Tiger's Eye Stone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" grown="16" />
 			<height normal="27" grown="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="157" min="1" max="1" chance="0.0075" /> <!-- Spiked Club -->
-				<item id="186" min="1" max="1" chance="0.0075" /> <!-- Staff of Magic -->
-				<item id="57" min="161" max="374" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="14.08" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="9.439" /> <!-- Animal Skin -->
-				<item id="1866" min="1" max="1" chance="4.631" /> <!-- Suede -->
-				<item id="2188" min="1" max="1" chance="0.75" /> <!-- Recipe: Manticore Skin Gaiters -->
-				<item id="2027" min="1" max="1" chance="0.3" /> <!-- Spiked Club Head -->
-			</drop>
-			<spoil>
-				<item id="1901" min="1" max="1" chance="12.86" /> <!-- Tiger's Eye Stone -->
-				<item id="2980" min="1" max="1" chance="12.59" /> <!-- Recipe: Brigandine Gauntlets -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20781" level="35" type="Monster" name="Delu Lizardman Shaman">
 		<parameters>
@@ -2612,7 +2845,7 @@
 		<acquire exp="2212" sp="66" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="317.24728" hpRegen="4.5" mp="438.075" mpRegen="1.8" />
-			<attack physical="142.261856" magical="88.31491" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="142.261856" magical="88.31491" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="124.2995273" magical="100.0527" />
 			<speed>
 				<walk ground="43" />
@@ -2639,25 +2872,31 @@
 				<clan>LIZARDMAN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="134" max="314" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0538">
+					<item id="436" min="1" max="1" chance="38.5113" /> <!-- Tunic of Knowledge -->
+					<item id="469" min="1" max="1" chance="61.4887" /> <!-- Stockings of Knowledge -->
+				</group>
+				<group chance="16.3255">
+					<item id="1864" min="1" max="1" chance="64.2816" /> <!-- Stem -->
+					<item id="1878" min="1" max="1" chance="12.8563" /> <!-- Durable Braid -->
+					<item id="1866" min="1" max="1" chance="21.4272" /> <!-- Suede -->
+					<item id="2189" min="1" max="1" chance="1.4349" /> <!-- Recipe: Mithril Tunic -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2192" min="1" max="1" chance="5.4379" /> <!-- Recipe: Kite Shield -->
+				<item id="1938" min="1" max="1" chance="2.8661" /> <!-- Mithril Banded Mail Material -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="436" min="1" max="1" chance="0.075" /> <!-- Tunic of Knowledge -->
-				<item id="469" min="1" max="1" chance="0.075" /> <!-- Stockings of Knowledge -->
-				<item id="57" min="162" max="378" chance="70" /> <!-- Adena -->
-				<item id="1864" min="1" max="1" chance="14.39" /> <!-- Stem -->
-				<item id="1866" min="1" max="1" chance="4.726" /> <!-- Suede -->
-				<item id="1878" min="1" max="1" chance="2.896" /> <!-- Durable Braid -->
-				<item id="2189" min="1" max="1" chance="0.3" /> <!-- Recipe: Mithril Tunic -->
-			</drop>
-			<spoil>
-				<item id="2192" min="1" max="1" chance="12.39" /> <!-- Recipe: Kite Shield -->
-				<item id="1938" min="1" max="1" chance="6.533" /> <!-- Mithril Banded Mail Material -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20782" level="17" type="Monster" name="Ol Mahum Novice">
 		<parameters>
@@ -2671,7 +2910,7 @@
 		<acquire exp="749" sp="22" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="116.01201" hpRegen="2.5" mp="181.425" mpRegen="1.2" />
-			<attack physical="34.8979" magical="23.83074" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="34.8979" magical="23.83074" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="78.68469" magical="57.57804" />
 			<speed>
 				<walk ground="50" />
@@ -2691,24 +2930,30 @@
 				<clan>OL_MAHUM</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="67" max="158" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.035">
+					<item id="256" min="1" max="1" chance="100" /> <!-- Cestus -->
+				</group>
+				<group chance="17.8726">
+					<item id="1867" min="1" max="1" chance="29.6048" /> <!-- Animal Skin -->
+					<item id="1866" min="1" max="1" chance="14.8024" /> <!-- Suede -->
+					<item id="1868" min="1" max="1" chance="44.4072" /> <!-- Thread -->
+					<item id="1801" min="1" max="1" chance="11.1856" /> <!-- Recipe: Piece Bone Gaiters -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1801" min="1" max="1" chance="16.2433" /> <!-- Recipe: Piece Bone Gaiters -->
+				<item id="1924" min="1" max="1" chance="10.4009" /> <!-- Leather Helmet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="256" min="1" max="1" chance="0.3" /> <!-- Cestus -->
-				<item id="57" min="40" max="94" chance="70" /> <!-- Adena -->
-				<item id="1868" min="1" max="1" chance="9.474" /> <!-- Thread -->
-				<item id="1867" min="1" max="1" chance="6.258" /> <!-- Animal Skin -->
-				<item id="1866" min="1" max="1" chance="3.134" /> <!-- Suede -->
-				<item id="1801" min="1" max="1" chance="2.316" /> <!-- Recipe: Piece Bone Gaiters -->
-			</drop>
-			<spoil>
-				<item id="1801" min="1" max="1" chance="18.43" /> <!-- Recipe: Piece Bone Gaiters -->
-				<item id="1924" min="1" max="1" chance="12.61" /> <!-- Leather Helmet Design -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20783" level="35" type="Monster" name="Dread Wolf">
 		<parameters>
@@ -2726,7 +2971,7 @@
 		<acquire exp="1471" sp="58" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1086" hpRegen="2.25" mp="402" mpRegen="1.8" />
-			<attack physical="172.1368458" magical="88.31491" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="172.1368458" magical="88.31491" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="102.726882" magical="100.0527" />
 			<speed>
 				<walk ground="24" />
@@ -2749,7 +2994,7 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
-		<ai aggroRange="500" clanHelpRange="300">
+		<ai aggroRange="450" clanHelpRange="300">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
@@ -2758,26 +3003,6 @@
 			<radius normal="13" />
 			<height normal="11" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="137" max="273" chance="70" /> <!-- Adena -->
-				<item id="316" min="1" max="1" chance="0.003" /> <!-- Sage's Blood -->
-				<item id="317" min="1" max="1" chance="0.003" /> <!-- Tome of Blood -->
-				<item id="2030" min="1" max="1" chance="0.075" /> <!-- Tome of Blood Page -->
-				<item id="1874" min="1" max="1" chance="1.212" /> <!-- Oriharukon Ore -->
-				<item id="1878" min="1" max="1" chance="0.86" /> <!-- Durable Braid -->
-				<item id="1884" min="1" max="1" chance="1.325" /> <!-- Cord -->
-				<item id="1889" min="1" max="1" chance="0.143" /> <!-- Synthetic Braid -->
-				<item id="5220" min="1" max="1" chance="0.08" /> <!-- Metal Hardener -->
-				<item id="2153" min="1" max="1" chance="0.335" /> <!-- Recipe: Tiger's Eye -->
-				<item id="2977" min="1" max="1" chance="0.288" /> <!-- Recipe: Brigandine Boots -->
-			</drop>
-			<spoil>
-				<item id="2203" min="1" max="1" chance="7.0587" /> <!-- Recipe: Reinforced Mithril Boots -->
-				<item id="1935" min="1" max="1" chance="1.81" /> <!-- Scale Mail Fragment -->
-				<item id="1900" min="1" max="1" chance="3.5448" /> <!-- Necklace Chain of Magic -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20784" level="36" type="Monster" name="Tasaba Lizardman">
 		<parameters>
@@ -2796,7 +3021,7 @@
 		<acquire exp="1111" sp="67" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1138" hpRegen="2.25" mp="417" mpRegen="1.8" />
-			<attack physical="336.9688264" magical="94.1437" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="336.9688264" magical="94.1437" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="127.7934364" magical="102.86506" />
 			<speed>
 				<walk ground="43" />
@@ -2821,7 +3046,7 @@
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>0.5</sNpcPropHpRate>
-		<ai clanHelpRange="300" aggroRange="450">
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="450">
 			<clanList>
 				<clan>LIZARDMAN1</clan>
 			</clanList>
@@ -2830,28 +3055,6 @@
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="154" max="309" chance="70" /> <!-- Adena -->
-				<item id="83" min="1" max="1" chance="0.075" /> <!-- Sword of Magic -->
-				<item id="144" min="1" max="1" chance="0.075" /> <!-- Sword of Occult -->
-				<item id="124" min="1" max="1" chance="0.03" /> <!-- Two-Handed Sword -->
-				<item id="2026" min="1" max="1" chance="0.3" /> <!-- Two-handed Sword Edge -->
-				<item id="127" min="1" max="1" chance="0.03" /> <!-- Crimson Sword -->
-				<item id="130" min="1" max="1" chance="0.03" /> <!-- Elven Sword -->
-				<item id="1875" min="1" max="1" chance="0.21" /> <!-- Stone of Purity -->
-				<item id="1879" min="1" max="1" chance="0.539" /> <!-- Cokes -->
-				<item id="1885" min="1" max="1" chance="0.269" /> <!-- High-grade Suede -->
-				<item id="5550" min="1" max="1" chance="0.05" /> <!-- Reinforced Metal Plate -->
-				<item id="5549" min="1" max="1" chance="0.323" /> <!-- Metallic Thread -->
-				<item id="2250" min="1" max="1" chance="0.808" /> <!-- Recipe: Bone Arrow -->
-			</drop>
-			<spoil>
-				<item id="2021" min="1" max="1" chance="0.4623" /> <!-- Spinebone Sword Blade -->
-				<item id="2184" min="1" max="1" chance="3.8461" /> <!-- Recipe: Mithril Banded Gaiters -->
-				<item id="2153" min="1" max="1" chance="5.6945" /> <!-- Recipe: Tiger's Eye -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20785" level="37" type="Monster" name="Tasaba Lizardman Shaman">
 		<parameters>
@@ -2871,8 +3074,8 @@
 		<acquire exp="1075" sp="66" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1191" hpRegen="2.25" mp="432" mpRegen="1.8" />
-			<attack physical="161.508457" magical="100.26304" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="111.6417664" magical="105.72243" evasion="10" />
+			<attack physical="161.508457" magical="100.26304" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="111.6417664" magical="105.72243" evasion="0" />
 			<speed>
 				<walk ground="43" />
 				<run ground="140" />
@@ -2905,40 +3108,6 @@
 			<radius normal="10" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="149" max="298" chance="70" /> <!-- Adena -->
-				<item id="1124" min="1" max="1" chance="0.005" /> <!-- Boots of Strength -->
-				<item id="1948" min="1" max="1" chance="0.15" /> <!-- Boots of Strength Pattern -->
-				<item id="2424" min="1" max="1" chance="0.005" /> <!-- Manticore Skin Boots -->
-				<item id="2923" min="1" max="1" chance="0.15" /> <!-- Manticore Skin Boot Lining -->
-				<item id="2425" min="1" max="1" chance="0.005" /> <!-- Brigandine Boots -->
-				<item id="2924" min="1" max="1" chance="0.15" /> <!-- Brigandine Boot Design -->
-				<item id="2426" min="1" max="1" chance="0.005" /> <!-- Elven Mithril Boots -->
-				<item id="2925" min="1" max="1" chance="0.15" /> <!-- Elven Mithril Boot Design -->
-				<item id="606" min="1" max="1" chance="0.005" /> <!-- Rip Gauntlets -->
-				<item id="1946" min="1" max="1" chance="0.15" /> <!-- Rip Gauntlet Pattern -->
-				<item id="2448" min="1" max="1" chance="0.005" /> <!-- Manticore Skin Gloves -->
-				<item id="2926" min="1" max="1" chance="0.15" /> <!-- Manticore Skin Glove Lining -->
-				<item id="2449" min="1" max="1" chance="0.005" /> <!-- Brigandine Gauntlets -->
-				<item id="2927" min="1" max="1" chance="0.15" /> <!-- Brigandine Gauntlet Pattern -->
-				<item id="2450" min="1" max="1" chance="0.005" /> <!-- Elven Mithril Gloves -->
-				<item id="2928" min="1" max="1" chance="0.15" /> <!-- Elven Mithril Glove Design -->
-				<item id="1875" min="1" max="1" chance="0.4146" /> <!-- Stone of Purity -->
-				<item id="1879" min="1" max="1" chance="0.35365" /> <!-- Cokes -->
-				<item id="1885" min="1" max="1" chance="0.17683" /> <!-- High-grade Suede -->
-				<item id="5550" min="1" max="1" chance="0.02829" /> <!-- Reinforced Metal Plate -->
-				<item id="5549" min="1" max="1" chance="0.21219" /> <!-- Metallic Thread -->
-				<item id="2185" min="1" max="1" chance="0.4177" /> <!-- Recipe: Iron Boots -->
-				<item id="2982" min="1" max="1" chance="0.27065" /> <!-- Recipe: Brigandine Shield -->
-				<item id="1341" min="10" max="30" chance="7.07304" /> <!-- Bone Arrow -->
-			</drop>
-			<spoil>
-				<item id="2022" min="1" max="1" chance="0.55" /> <!-- Mace of Judgment Head -->
-				<item id="1933" min="1" max="1" chance="4.154" /> <!-- Dark Stocking Fabric -->
-				<item id="1875" min="1" max="1" chance="2.3539" /> <!-- Stone of Purity -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20786" level="39" type="Monster" name="Lienrik">
 		<parameters>
@@ -2957,7 +3126,7 @@
 		<acquire exp="1194" sp="76" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1302" hpRegen="2.25" mp="463" mpRegen="1.8" />
-			<attack physical="193.4031711" magical="113.4007" random="10" critical="8" accuracy="0" attackSpeed="289" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="193.4031711" magical="113.4007" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="114.5511044" magical="111.56912" />
 			<speed>
 				<walk ground="100" />
@@ -2991,28 +3160,6 @@
 			<radius normal="12" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="166" max="330" chance="70" /> <!-- Adena -->
-				<item id="395" min="1" max="1" chance="0.006" /> <!-- Manticore Skin Shirt -->
-				<item id="1942" min="1" max="1" chance="0.267" /> <!-- Manticore Skin Shirt Texture -->
-				<item id="417" min="1" max="1" chance="0.009" /> <!-- Manticore Skin Gaiters -->
-				<item id="1943" min="1" max="1" chance="0.416" /> <!-- Manticore Skin Gaiter Pattern -->
-				<item id="1875" min="1" max="1" chance="0.17" /> <!-- Stone of Purity -->
-				<item id="1879" min="1" max="1" chance="0.433" /> <!-- Cokes -->
-				<item id="1885" min="1" max="1" chance="0.216" /> <!-- High-grade Suede -->
-				<item id="5550" min="1" max="1" chance="0.03" /> <!-- Reinforced Metal Plate -->
-				<item id="5549" min="1" max="1" chance="0.26" /> <!-- Metallic Thread -->
-				<item id="2278" min="1" max="1" chance="0.02" /> <!-- Recipe: Reinforced Longbow -->
-				<item id="2286" min="1" max="1" chance="0.018" /> <!-- Recipe: Bonebreaker -->
-				<item id="2977" min="1" max="1" chance="0.348" /> <!-- Recipe: Brigandine Boots -->
-			</drop>
-			<spoil>
-				<item id="2026" min="1" max="1" chance="0.4711" /> <!-- Two-handed Sword Edge -->
-				<item id="2155" min="1" max="1" chance="6.2822" /> <!-- Recipe: Elven Ring -->
-				<item id="5550" min="1" max="1" chance="0.5218" /> <!-- Reinforced Metal Plate -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20787" level="40" type="Monster" name="Lienrik Lad">
 		<parameters>
@@ -3031,8 +3178,8 @@
 		<acquire exp="1452" sp="94" /> <!-- Need confirm retail values -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1359" hpRegen="2.25" mp="478" mpRegen="1.8" />
-			<attack physical="205.3941618" magical="120.43155" random="10" critical="8" accuracy="0" attackSpeed="289" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="117.618595" magical="114.55675" />
+			<attack physical="205.3941618" magical="120.43155" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="117.618595" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -3065,30 +3212,6 @@
 			<radius normal="12" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="199" max="397" chance="70" /> <!-- Adena -->
-				<item id="850" min="1" max="1" chance="0.012" /> <!-- Elven Earring -->
-				<item id="1902" min="1" max="1" chance="0.436" /> <!-- Elven Earring Beads -->
-				<item id="913" min="1" max="1" chance="0.01" /> <!-- Elven Necklace -->
-				<item id="1904" min="1" max="1" chance="0.402" /> <!-- Elven Necklace Beads -->
-				<item id="881" min="1" max="1" chance="0.018" /> <!-- Elven Ring -->
-				<item id="1903" min="1" max="1" chance="0.72" /> <!-- Elven Ring Piece -->
-				<item id="1875" min="1" max="1" chance="0.18" /> <!-- Stone of Purity -->
-				<item id="1879" min="1" max="1" chance="0.464" /> <!-- Cokes -->
-				<item id="1885" min="1" max="1" chance="0.232" /> <!-- High-grade Suede -->
-				<item id="5550" min="1" max="1" chance="0.037" /> <!-- Reinforced Metal Plate -->
-				<item id="5549" min="1" max="1" chance="0.28" /> <!-- Metallic Thread -->
-				<item id="2188" min="1" max="1" chance="0.198" /> <!-- Recipe: Manticore Skin Gaiters -->
-				<item id="5473" min="1" max="1" chance="0.2" /> <!-- Recipe: Reinforced Metal Plate -->
-				<item id="1341" min="10" max="30" chance="9.296" /> <!-- Bone Arrow -->
-			</drop>
-			<spoil>
-				<item id="1870" min="1" max="1" chance="47.6736" /> <!-- Coal -->
-				<item id="2029" min="1" max="1" chance="0.5687" /> <!-- Gastraphetes Shaft -->
-				<item id="5549" min="1" max="1" chance="4.7674" /> <!-- Metallic Thread -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20788" level="35" type="Monster" name="Rakul">
 		<parameters>
@@ -3108,7 +3231,7 @@
 		<acquire exp="3816" sp="150" /> <!-- Need confirm retail values -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1086" hpRegen="4.5" mp="402" mpRegen="1.8" />
-			<attack physical="129.32896" magical="88.31491" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="129.32896" magical="88.31491" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="136.72948" magical="100.0527" />
 			<speed>
 				<walk ground="60" />
@@ -3131,7 +3254,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="500" clanHelpRange="300" isAggressive="false">
+		<ai aggroRange="450" clanHelpRange="300" isAggressive="false">
 			<clanList>
 				<clan>ALL</clan>
 			</clanList>
@@ -3140,25 +3263,6 @@
 			<radius normal="30" />
 			<height normal="39" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="355" max="708" chance="70" /> <!-- Adena -->
-				<item id="260" min="1" max="1" chance="0.012" /> <!-- Triple-Edged Jamadhr -->
-				<item id="1874" min="1" max="1" chance="0.374" /> <!-- Oriharukon Ore -->
-				<item id="1878" min="1" max="1" chance="2.247" /> <!-- Durable Braid -->
-				<item id="1884" min="1" max="1" chance="3.456" /> <!-- Cord -->
-				<item id="1889" min="1" max="1" chance="0.374" /> <!-- Synthetic Braid -->
-				<item id="5220" min="1" max="1" chance="0.224" /> <!-- Metal Hardener -->
-				<item id="2189" min="1" max="1" chance="0.25" /> <!-- Recipe: Mithril Tunic -->
-				<item id="2293" min="1" max="1" chance="0.03" /> <!-- Recipe: Glaive -->
-				<item id="2275" min="1" max="1" chance="0.03" /> <!-- Recipe: Heavy Bone Club -->
-			</drop>
-			<spoil>
-				<item id="2186" min="1" max="1" chance="2.8093" /> <!-- Recipe: Brigandine -->
-				<item id="1901" min="1" max="1" chance="11.602" /> <!-- Tiger's Eye Stone -->
-				<item id="1901" min="1" max="1" chance="11.602" /> <!-- Tiger's Eye Stone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20789" level="36" type="Monster" name="Crokian">
 		<parameters>
@@ -3178,7 +3282,7 @@
 		<acquire exp="2399" sp="145" /> <!-- Need confirm retail values -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1138" hpRegen="4.5" mp="417" mpRegen="1.8" />
-			<attack physical="125.3315182" magical="94.1437" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="125.3315182" magical="94.1437" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="154.630058" magical="102.86506" />
 			<speed>
 				<walk ground="18" />
@@ -3211,30 +3315,6 @@
 			<radius normal="18" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="333" max="668" chance="70" /> <!-- Adena -->
-				<item id="393" min="1" max="1" chance="0.011" /> <!-- Mithril Banded Mail -->
-				<item id="1938" min="1" max="1" chance="0.471" /> <!-- Mithril Banded Mail Material -->
-				<item id="394" min="1" max="1" chance="0.011" /> <!-- Reinforced Leather Shirt -->
-				<item id="415" min="1" max="1" chance="0.0254" /> <!-- Mithril Banded Gaiters -->
-				<item id="1939" min="1" max="1" chance="0.803" /> <!-- Mithril Banded Gaiters Material -->
-				<item id="416" min="1" max="1" chance="0.0252" /> <!-- Reinforced Leather Gaiters -->
-				<item id="1874" min="1" max="1" chance="0.35" /> <!-- Oriharukon Ore -->
-				<item id="1889" min="1" max="1" chance="0.35" /> <!-- Synthetic Braid -->
-				<item id="1878" min="1" max="1" chance="2.11" /> <!-- Durable Braid -->
-				<item id="1884" min="1" max="1" chance="3.25" /> <!-- Cord -->
-				<item id="5220" min="1" max="1" chance="0.211" /> <!-- Metal Hardener -->
-				<item id="2275" min="1" max="1" chance="0.037" /> <!-- Recipe: Heavy Bone Club -->
-				<item id="1661" min="1" max="1" chance="1.055" /> <!-- Thief Key -->
-				<item id="1341" min="10" max="30" chance="17.6" /> <!-- Bone Arrow -->
-			</drop>
-			<spoil>
-				<item id="2030" min="1" max="1" chance="0.9246" /> <!-- Tome of Blood Page -->
-				<item id="2188" min="1" max="1" chance="5.6469" /> <!-- Recipe: Manticore Skin Gaiters -->
-				<item id="2154" min="1" max="1" chance="8.4644" /> <!-- Recipe: Elven Earring -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20790" level="37" type="Monster" name="Dailaon">
 		<parameters>
@@ -3254,7 +3334,7 @@
 		<acquire exp="3081" sp="190" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1191" hpRegen="4.5" mp="432" mpRegen="1.8" />
-			<attack physical="296.5882574" magical="100.26304" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="296.5882574" magical="100.26304" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="158.925338" magical="105.72243" />
 			<speed>
 				<walk ground="18" />
@@ -3288,28 +3368,6 @@
 			<radius normal="20" />
 			<height normal="28" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="428" max="853" chance="70" /> <!-- Adena -->
-				<item id="2038" min="1" max="1" chance="0.137" /> <!-- Maingauche Edge -->
-				<item id="1660" min="1" max="1" chance="0.003" /> <!-- Cursed Maingauche -->
-				<item id="2044" min="1" max="1" chance="0.137" /> <!-- Cursed Maingauche Edge -->
-				<item id="1874" min="1" max="1" chance="0.35" /> <!-- Oriharukon Ore -->
-				<item id="1889" min="1" max="1" chance="0.35" /> <!-- Synthetic Braid -->
-				<item id="1878" min="1" max="1" chance="2.1" /> <!-- Durable Braid -->
-				<item id="1884" min="1" max="1" chance="3.22" /> <!-- Cord -->
-				<item id="5220" min="1" max="1" chance="0.21" /> <!-- Metal Hardener -->
-				<item id="2147" min="1" max="1" chance="0.375" /> <!-- Recipe: Blacksmith' frame -->
-				<item id="2984" min="1" max="1" chance="0.534" /> <!-- Recipe: Salamander Skin Boots -->
-				<item id="2289" min="1" max="1" chance="0.03" /> <!-- Recipe: Staff of Life -->
-				<item id="1341" min="10" max="30" chance="17.5" /> <!-- Bone Arrow -->
-			</drop>
-			<spoil>
-				<item id="2039" min="1" max="1" chance="1.0243" /> <!-- Bich'Hwa Edge -->
-				<item id="1868" min="1" max="5" chance="67.4568" /> <!-- Thread -->
-				<item id="1902" min="1" max="1" chance="10.2518" /> <!-- Elven Earring Beads -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20791" level="38" type="Monster" name="Crokian Warrior">
 		<parameters>
@@ -3329,7 +3387,7 @@
 		<acquire exp="5307" sp="331" /> <!-- Need confirm retail value -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1246" hpRegen="9" mp="447" mpRegen="1.8" />
-			<attack physical="171.845003" magical="106.67987" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="171.845003" magical="106.67987" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="134.9480636" magical="108.62405" />
 			<speed>
 				<walk ground="18" />
@@ -3363,29 +3421,6 @@
 			<radius normal="18" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="735" max="1467" chance="70" /> <!-- Adena -->
-				<item id="352" min="1" max="1" chance="0.013" /> <!-- Brigandine -->
-				<item id="1941" min="1" max="1" chance="0.612" /> <!-- Brigandine Temper -->
-				<item id="2377" min="1" max="1" chance="0.021" /> <!-- Mithril Scale Gaiters -->
-				<item id="2918" min="1" max="1" chance="0.9125" /> <!-- Mithril Scale Gaiter Material -->
-				<item id="2378" min="1" max="1" chance="0.021" /> <!-- Brigandine Gaiters -->
-				<item id="2919" min="1" max="1" chance="0.915" /> <!-- Brigandine Gaiter Material -->
-				<item id="1876" min="1" max="1" chance="2.575" /> <!-- Mithril Ore -->
-				<item id="1880" min="1" max="1" chance="1.287" /> <!-- Steel -->
-				<item id="1877" min="1" max="1" chance="0.514" /> <!-- Adamantite Nugget -->
-				<item id="1881" min="1" max="1" chance="1.716" /> <!-- Coarse Bone Powder -->
-				<item id="1882" min="1" max="1" chance="2.862" /> <!-- Leather -->
-				<item id="2198" min="1" max="1" chance="0.269" /> <!-- Recipe: Sage's Rags -->
-				<item id="3020" min="1" max="1" chance="0.75" /> <!-- Recipe: Elven Long Sword -->
-			</drop>
-			<spoil>
-				<item id="2196" min="1" max="1" chance="7.1256" /> <!-- Recipe: Plate Gaiters -->
-				<item id="2041" min="1" max="1" chance="1.9395" /> <!-- War Pick Head -->
-				<item id="1825" min="1" max="1" chance="12.419" /> <!-- Recipe: Oriharukon -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20792" level="76" type="Monster" name="Coral" element="WATER">
 		<parameters>
@@ -3407,8 +3442,8 @@
 		<acquire exp="80991" sp="2429" attributeExp="684" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1399.902885" hpRegen="8.5" mp="2683.32" mpRegen="3" />
-			<attack physical="182.671236" magical="113.4007" random="10" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="117.8158109" magical="111.56912" evasion="10" />
+			<attack physical="182.671236" magical="113.4007" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="117.8158109" magical="111.56912" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3457,8 +3492,8 @@
 		<acquire exp="6201" sp="186" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="396.5591" hpRegen="5.5" mp="521.265" mpRegen="2.1" />
-			<attack physical="193.996847" magical="120.43155" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="142.3185" magical="114.55675" />
+			<attack physical="193.996847" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="142.3185" magical="114.55675" evasion="10" />
 			<speed>
 				<walk ground="18" />
 				<run ground="174" />
@@ -3485,39 +3520,45 @@
 				<clan>CROC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="225" max="526" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2045">
+					<item id="89" min="1" max="1" chance="0.1415" /> <!-- Big Hammer -->
+					<item id="2061" min="1" max="1" chance="12.524" /> <!-- Big Hammer Head -->
+					<item id="160" min="1" max="1" chance="0.1415" /> <!-- Battle Axe -->
+					<item id="2063" min="1" max="1" chance="12.524" /> <!-- Battle Axe Head -->
+					<item id="161" min="1" max="1" chance="0.1415" /> <!-- Silver Axe -->
+					<item id="2064" min="1" max="1" chance="12.524" /> <!-- Silver Axe Head -->
+					<item id="173" min="1" max="1" chance="0.1415" /> <!-- Skull Graver -->
+					<item id="2065" min="1" max="1" chance="12.524" /> <!-- Skull Graver Head -->
+					<item id="191" min="1" max="1" chance="0.1415" /> <!-- Heavy Doom Hammer -->
+					<item id="2066" min="1" max="1" chance="12.7082" /> <!-- Heavy Doom Hammer Head -->
+					<item id="192" min="1" max="1" chance="0.1415" /> <!-- Crystal Staff -->
+					<item id="2067" min="1" max="1" chance="11.6778" /> <!-- Crystal Staff Head -->
+					<item id="193" min="1" max="1" chance="0.1415" /> <!-- Stick of Faith -->
+					<item id="2068" min="1" max="1" chance="11.6778" /> <!-- Stick of Faith Shaft -->
+					<item id="194" min="1" max="1" chance="0.1415" /> <!-- Heavy Doom Axe -->
+					<item id="2069" min="1" max="1" chance="12.7082" /> <!-- Heavy Doom Axe Blade -->
+				</group>
+				<group chance="35.9308">
+					<item id="1864" min="1" max="1" chance="49.1803" /> <!-- Stem -->
+					<item id="1878" min="1" max="1" chance="9.8361" /> <!-- Durable Braid -->
+					<item id="1866" min="1" max="1" chance="16.3934" /> <!-- Suede -->
+					<item id="1865" min="1" max="1" chance="24.5902" /> <!-- Varnish -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2062" min="1" max="1" chance="0.563" /> <!-- Scythe Edge -->
+				<item id="1953" min="1" max="1" chance="2.2994" /> <!-- Sage's Rag Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="42" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="89" min="1" max="1" chance="0.003" /> <!-- Big Hammer -->
-				<item id="160" min="1" max="1" chance="0.003" /> <!-- Battle Axe -->
-				<item id="161" min="1" max="1" chance="0.003" /> <!-- Silver Axe -->
-				<item id="173" min="1" max="1" chance="0.003" /> <!-- Skull Graver -->
-				<item id="191" min="1" max="1" chance="0.003" /> <!-- Heavy Doom Hammer -->
-				<item id="192" min="1" max="1" chance="0.003" /> <!-- Crystal Staff -->
-				<item id="193" min="1" max="1" chance="0.003" /> <!-- Stick of Faith -->
-				<item id="194" min="1" max="1" chance="0.003" /> <!-- Heavy Doom Axe -->
-				<item id="57" min="376" max="880" chance="70" /> <!-- Adena -->
-				<item id="1865" min="1" max="1" chance="15.81" /> <!-- Varnish -->
-				<item id="1866" min="1" max="1" chance="10.88" /> <!-- Suede -->
-				<item id="1878" min="1" max="1" chance="6.565" /> <!-- Durable Braid -->
-				<item id="1864" min="3" max="9" chance="5.564" /> <!-- Stem -->
-				<item id="2068" min="1" max="1" chance="0.075" /> <!-- Stick of Faith Shaft -->
-				<item id="2067" min="1" max="1" chance="0.075" /> <!-- Crystal Staff Head -->
-				<item id="2066" min="1" max="1" chance="0.075" /> <!-- Heavy Doom Hammer Head -->
-				<item id="2065" min="1" max="1" chance="0.075" /> <!-- Skull Graver Head -->
-				<item id="2064" min="1" max="1" chance="0.075" /> <!-- Silver Axe Head -->
-				<item id="2063" min="1" max="1" chance="0.075" /> <!-- Battle Axe Head -->
-				<item id="2061" min="1" max="1" chance="0.075" /> <!-- Big Hammer Head -->
-				<item id="2069" min="1" max="1" chance="0.075" /> <!-- Heavy Doom Axe Blade -->
-			</drop>
-			<spoil>
-				<item id="1953" min="1" max="1" chance="8.633" /> <!-- Sage's Rag Lining -->
-				<item id="2062" min="1" max="1" chance="2.141" /> <!-- Scythe Edge -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20794" level="76" type="Monster" name="Stakato" element="WATER">
 		<parameters>
@@ -3537,8 +3578,8 @@
 		<acquire exp="46335" sp="1390" attributeExp="684" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1380.32124" hpRegen="8.5" mp="2629.335" mpRegen="3" />
-			<attack physical="469.5384" magical="416.6452173913" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="958.284" magical="1597.14" />
+			<attack physical="469.5384" magical="416.6452173913" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="958.284" magical="1597.14" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="174" />
@@ -3586,8 +3627,8 @@
 		<acquire exp="50337" sp="1510" attributeExp="770" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1418.99191" hpRegen="8.5" mp="2739.075" mpRegen="3" />
-			<attack physical="482.6398" magical="428.31782608696" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="985.131" magical="1641.885" />
+			<attack physical="482.6398" magical="428.31782608696" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="985.131" magical="1641.885" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="174" />
@@ -3634,8 +3675,8 @@
 		<acquire exp="88472" sp="2654" attributeExp="770" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1418.99191" hpRegen="8.5" mp="2739.075" mpRegen="3" />
-			<attack physical="482.6398" magical="428.31782608696" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="985.131" magical="1641.885" />
+			<attack physical="482.6398" magical="428.31782608696" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="985.131" magical="1641.885" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="174" />
@@ -3687,8 +3728,8 @@
 		<acquire exp="91880" sp="2756" attributeExp="858" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1436.72623" hpRegen="8.5" mp="2794.83" mpRegen="3" />
-			<attack physical="488.6718" magical="433.67086956522" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="997.443" magical="1662.405" />
+			<attack physical="488.6718" magical="433.67086956522" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="997.443" magical="1662.405" evasion="14" />
 			<speed>
 				<walk ground="25" />
 				<run ground="174" />
@@ -3739,8 +3780,8 @@
 		<acquire exp="93340" sp="2800" attributeExp="858" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1436.849385" hpRegen="8.5" mp="2794.83" mpRegen="3" />
-			<attack physical="488.7117" magical="433.70804347826" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="997.5285" magical="1662.5475" />
+			<attack physical="488.7117" magical="433.70804347826" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="997.5285" magical="1662.5475" evasion="14" />
 			<speed>
 				<walk ground="35" />
 				<run ground="174" />
@@ -3789,8 +3830,8 @@
 		<acquire exp="96610" sp="2898" attributeExp="948" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1453.96793" hpRegen="8.5" mp="2850.585" mpRegen="3" />
-			<attack physical="494.5442" magical="438.8752173913" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1009.413" magical="1682.355" />
+			<attack physical="494.5442" magical="438.8752173913" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1009.413" magical="1682.355" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />

@@ -25,7 +25,6 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.Elementals;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -34,24 +33,43 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Convert Item effect implementation.
+ * This class handles the logic for converting an item into another type.<br>
+ * It is used as a skill effect to modify items within a player's inventory.
  * @author Zoey76
  */
 public class ConvertItem extends AbstractEffect
 {
-	public ConvertItem(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ConvertItem} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ConvertItem(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when a conversion effect starts.<br>
+	 * This method checks if the target is a player and performs weapon transformation.<br>
+	 * It replaces the current weapon with a new one based on specific conditions.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effector == null) || (effected == null) || effected.isAlikeDead() || !effected.isPlayer())
 		{
@@ -76,12 +94,13 @@ public class ConvertItem extends AbstractEffect
 			wpn = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_LHAND);
 		}
 		
-		if ((wpn == null) || wpn.isAugmented() || (weaponItem.getChangeWeaponId() == 0))
+		final int changeWeaponId = weaponItem.getChangeWeaponId();
+		if ((wpn == null) || wpn.isAugmented() || (changeWeaponId == 0))
 		{
 			return;
 		}
 		
-		final int newItemId = weaponItem.getChangeWeaponId();
+		final int newItemId = changeWeaponId;
 		if (newItemId == -1)
 		{
 			return;
@@ -91,9 +110,9 @@ public class ConvertItem extends AbstractEffect
 		final Elementals elementals = wpn.getElementals() == null ? null : wpn.getElementals()[0];
 		final Collection<Item> unequipped = player.getInventory().unEquipItemInBodySlotAndRecord(wpn.getTemplate().getBodyPart());
 		final InventoryUpdate iu = new InventoryUpdate();
-		for (Item item : unequipped)
+		for (Item unequippedItem : unequipped)
 		{
-			iu.addModifiedItem(item);
+			iu.addModifiedItem(unequippedItem);
 		}
 		
 		player.sendInventoryUpdate(iu);
@@ -104,25 +123,25 @@ public class ConvertItem extends AbstractEffect
 		}
 		
 		byte count = 0;
-		for (Item item : unequipped)
+		for (Item unequippedItem : unequipped)
 		{
-			if (!(item.getTemplate() instanceof Weapon))
+			if (!(unequippedItem.getTemplate() instanceof Weapon))
 			{
 				count++;
 				continue;
 			}
 			
 			final SystemMessage sm;
-			if (item.isEnchanted())
+			if (unequippedItem.isEnchanted())
 			{
 				sm = new SystemMessage(SystemMessageId.THE_EQUIPMENT_S1_S2_HAS_BEEN_REMOVED);
-				sm.addInt(item.getEnchantLevel());
-				sm.addItemName(item);
+				sm.addInt(unequippedItem.getEnchantLevel());
+				sm.addItemName(unequippedItem);
 			}
 			else
 			{
 				sm = new SystemMessage(SystemMessageId.S1_HAS_BEEN_DISARMED);
-				sm.addItemName(item);
+				sm.addItemName(unequippedItem);
 			}
 			
 			player.sendPacket(sm);

@@ -23,10 +23,9 @@ package org.l2jmobius.gameserver.entity.item.recipe;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
- * Class explanation:<br>
- * For item counting or checking purposes. When you don't want to modify inventory<br>
- * class contains itemId, quantity, ownerId, referencePrice, but not objectId<br>
- * is stored, this will be only "list" of items with it's owner
+ * This class represents basic item data for counting or checking purposes.<br>
+ * It stores the {@code itemId}, {@code quantity}, {@code ownerId}, and {@code referencePrice} without an {@code objectId}.<br>
+ * Use this class to maintain a list of items associated with an owner when you do not need to modify the actual inventory.
  */
 public class RecipeItemInfo
 {
@@ -36,8 +35,11 @@ public class RecipeItemInfo
 	private final String _itemName;
 	
 	/**
-	 * @param item
-	 * @param quantity of that item
+	 * Creates a new {@code RecipeItemInfo} object.<br>
+	 * This constructor initializes the item data from an existing {@code Item}.<br>
+	 * It stores the ID, name, and price of the provided item.
+	 * @param item The {@code Item} used to populate the information.
+	 * @param quantity The amount of the item to store.
 	 */
 	public RecipeItemInfo(Item item, int quantity)
 	{
@@ -49,7 +51,9 @@ public class RecipeItemInfo
 	}
 	
 	/**
-	 * @return the quantity.
+	 * Retrieves the current amount of the item.<br>
+	 * This value represents how many units are associated with this {@code RecipeItemInfo}.
+	 * @return The quantity as an {@code int}.
 	 */
 	public int getQuantity()
 	{
@@ -57,20 +61,29 @@ public class RecipeItemInfo
 	}
 	
 	/**
-	 * @param quantity The quantity to set.
+	 * Updates the amount of items for this recipe.<br>
+	 * This method sets the {@code _quantity} field to a new value.
+	 * @param quantity The new number of items to set.
 	 */
 	public void setQuantity(int quantity)
 	{
 		_quantity = quantity;
 	}
 	
+	/**
+	 * Retrieves the reference price of the item.<br>
+	 * This value is used for calculation purposes.
+	 * @return the {@code int} value of the reference price.
+	 */
 	public int getReferencePrice()
 	{
 		return _referencePrice;
 	}
 	
 	/**
-	 * @return the itemId.
+	 * Retrieves the unique identifier for the item.<br>
+	 * This value corresponds to the {@code itemId} of the recipe component.
+	 * @return The integer ID of the item.
 	 */
 	public int getItemId()
 	{
@@ -78,7 +91,9 @@ public class RecipeItemInfo
 	}
 	
 	/**
-	 * @return the itemName.
+	 * Retrieves the display name of the item.<br>
+	 * This returns the {@code String} value stored in the internal field.
+	 * @return The name of the item.
 	 */
 	public String getItemName()
 	{

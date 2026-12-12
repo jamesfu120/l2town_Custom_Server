@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pet.ExPetSkillList;
 import org.l2jmobius.gameserver.network.serverpackets.pet.PetSummonInfo;
 
 /**
+ * Handles the client request to equip an item onto a pet.<br>
+ * This packet processes the interaction between a {@code Player}, a {@code Pet}, and an {@code Item}.
  * @author Berezkin Nikolay
  */
 public class ExPetEquipItem extends ClientPacket
@@ -119,7 +121,8 @@ public class ExPetEquipItem extends ClientPacket
 			return;
 		}
 		
-		_itemId = item.getId();
+		final int itemId = item.getId();
+		_itemId = itemId;
 		if (player.isFishing() && ((_itemId < 6535) || (_itemId > 6540)))
 		{
 			// You cannot do anything else while fishing.
@@ -131,14 +134,15 @@ public class ExPetEquipItem extends ClientPacket
 		
 		if (item.isEquipable())
 		{
-			if (pet.getInventory().isItemSlotBlocked(item.getTemplate().getBodyPart()))
+			final BodyPart bodyPart = item.getTemplate().getBodyPart();
+			if (pet.getInventory().isItemSlotBlocked(bodyPart))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIRED_CONDITION_TO_EQUIP_THAT_ITEM);
 				return;
 			}
 			
 			// Pets cannot use item bodyparts after BodyPart.HAIR.
-			if (item.getTemplate().getBodyPart().getMask() > BodyPart.HAIR.getMask())
+			if (bodyPart.getMask() > BodyPart.HAIR.getMask())
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIRED_CONDITION_TO_EQUIP_THAT_ITEM);
 				return;
@@ -166,13 +170,14 @@ public class ExPetEquipItem extends ClientPacket
 			}
 			
 			// Pets cannot use Event items.
-			if ((item.getTemplate().getAdditionalName() != null) && item.getTemplate().getAdditionalName().toLowerCase().contains("event"))
+			final String additionalName = item.getTemplate().getAdditionalName();
+			if ((additionalName != null) && additionalName.toLowerCase().contains("event"))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIRED_CONDITION_TO_EQUIP_THAT_ITEM);
 				return;
 			}
 			
-			final Item oldItem = pet.getInventory().getPaperdollItemByBodyPart(item.getTemplate().getBodyPart());
+			final Item oldItem = pet.getInventory().getPaperdollItemByBodyPart(bodyPart);
 			if (oldItem != null)
 			{
 				pet.transferItem(ItemProcessType.TRANSFER, oldItem.getObjectId(), 1, player.getInventory(), player, null);
@@ -183,7 +188,7 @@ public class ExPetEquipItem extends ClientPacket
 				// Create and Bind the next action to the AI.
 				player.getAI().setNextAction(new NextAction(Action.FINISH_CASTING, Intention.CAST, () ->
 				{
-					final Item transferedItem = player.transferItem(ItemProcessType.TRANSFER, item.getObjectId(), 1, pet.getInventory(), null);
+					final Item transferedItem = player.transferItem(ItemProcessType.TRANSFER, itemId, 1, pet.getInventory(), null);
 					pet.useEquippableItem(transferedItem, false);
 					sendInfos(pet, player);
 				}));
@@ -193,20 +198,26 @@ public class ExPetEquipItem extends ClientPacket
 				// Equip or unEquip.
 				ThreadPool.schedule(() ->
 				{
-					final Item transferedItem = player.transferItem(ItemProcessType.TRANSFER, item.getObjectId(), 1, pet.getInventory(), null);
+					final Item transferedItem = player.transferItem(ItemProcessType.TRANSFER, itemId, 1, pet.getInventory(), null);
 					pet.useEquippableItem(transferedItem, false);
 					sendInfos(pet, player);
 				}, TimeUnit.NANOSECONDS.toMillis(Math.max(0, player.getAttackEndTime() - System.nanoTime()))); // The end time is System.nanoTime based, the delay in ms (as in UseItem).
 			}
 			else
 			{
-				final Item transferedItem = player.transferItem(ItemProcessType.TRANSFER, item.getObjectId(), 1, pet.getInventory(), null);
+				final Item transferedItem = player.transferItem(ItemProcessType.TRANSFER, itemId, 1, pet.getInventory(), null);
 				pet.useEquippableItem(transferedItem, false);
 				sendInfos(pet, player);
 			}
 		}
 	}
 	
+	/**
+	 * Updates the statistics of a {@code Pet}.<br>
+	 * Sends updated information to the {@code Player}.
+	 * @param pet The {@code Pet} instance to update.
+	 * @param player The {@code Player} who will receive the packets.
+	 */
 	private void sendInfos(Pet pet, Player player)
 	{
 		pet.getStat().recalculateStats(true);

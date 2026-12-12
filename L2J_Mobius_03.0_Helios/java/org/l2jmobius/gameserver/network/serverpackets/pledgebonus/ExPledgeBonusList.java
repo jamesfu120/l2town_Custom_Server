@@ -23,11 +23,16 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.ClanRewardData;
 import org.l2jmobius.gameserver.entity.clan.ClanRewardBonus;
 import org.l2jmobius.gameserver.entity.clan.enums.ClanRewardType;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of pledge bonuses to the client.<br>
+ * It contains data for {@code ClanRewardBonus} objects associated with a clan reward.<br>
+ * The list is used to display available rewards in the game interface.
  * @author UnAfraid
  */
 public class ExPledgeBonusList extends ServerPacket
@@ -46,26 +51,28 @@ public class ExPledgeBonusList extends ServerPacket
 				{
 					case MEMBERS_ONLINE:
 					{
-						if (bonus.getSkillReward() == null)
+						final SkillHolder skillReward = bonus.getSkillReward();
+						if (skillReward == null)
 						{
 							LOGGER.warning("Missing clan reward skill for reward level: " + bonus.getLevel());
 							buffer.writeInt(0);
 							return;
 						}
 						
-						buffer.writeInt(bonus.getSkillReward().getSkillId());
+						buffer.writeInt(skillReward.getSkillId());
 						break;
 					}
 					case HUNTING_MONSTERS:
 					{
-						if (bonus.getItemReward() == null)
+						final ItemHolder itemReward = bonus.getItemReward();
+						if (itemReward == null)
 						{
 							LOGGER.warning("Missing clan reward skill for reward level: " + bonus.getLevel());
 							buffer.writeInt(0);
 							return;
 						}
 						
-						buffer.writeInt(bonus.getItemReward().getId());
+						buffer.writeInt(itemReward.getId());
 						break;
 					}
 				}

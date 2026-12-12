@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The Searcher (225)
+ */
 public class Q00225_TestOfTheSearcher extends Quest
 {
 	// NPCs
@@ -78,7 +81,6 @@ public class Q00225_TestOfTheSearcher extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_SEARCHER = 2809;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	// Misc
 	private static Npc _strongWoodenChest; // Used to avoid to spawn multiple instances.
@@ -107,21 +109,25 @@ public class Q00225_TestOfTheSearcher extends Quest
 		{
 			case "30690-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, LUTHER_LETTER, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30690-05a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30291-07.htm":
 			{
+				if (!st.isCond(7) || !hasQuestItems(player, LEIRYNN_REPORT, STRANGE_MAP))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
-				takeItems(player, LEIRYNN_REPORT, 1);
-				takeItems(player, STRANGE_MAP, 1);
+				takeItems(player, LEIRYNN_REPORT, -1);
+				takeItems(player, STRANGE_MAP, -1);
 				giveItems(player, ALEX_LETTER, 1);
 				giveItems(player, ALEX_ORDER, 1);
 				giveItems(player, LAMBERT_MAP, 1);
@@ -129,15 +135,25 @@ public class Q00225_TestOfTheSearcher extends Quest
 			}
 			case "30420-01a.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, WINE_CATALOG))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, WINE_CATALOG, 1);
+				takeItems(player, WINE_CATALOG, -1);
 				giveItems(player, TYRA_CONTRACT, 1);
 				break;
 			}
 			case "30730-01d.htm":
 			{
+				if (!st.isCond(13) || !hasQuestItems(player, OLD_ORDER))
+				{
+					break;
+				}
+				
 				st.setCond(14, true);
-				takeItems(player, OLD_ORDER, 1);
+				takeItems(player, OLD_ORDER, -1);
 				giveItems(player, JAX_DIARY, 1);
 				break;
 			}
@@ -152,7 +168,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 					}
 					
 					_strongWoodenChest = addSpawn(STRONG_WOODEN_CHEST, 10098, 157287, -2406, 0, false, 0);
-					startQuestTimer("chest_despawn", 300000, null, player, false);
+					startScriptTimer("chest_despawn", 300000, player, false);
 				}
 				break;
 			}
@@ -170,19 +186,27 @@ public class Q00225_TestOfTheSearcher extends Quest
 					
 					_strongWoodenChest.deleteMe();
 					_strongWoodenChest = null;
-					cancelQuestTimer("chest_despawn", null, player);
+					cancelScriptTimer("chest_despawn", player);
 				}
 				break;
-			}
-			case "chest_despawn":
-			{
-				_strongWoodenChest.deleteMe();
-				_strongWoodenChest = null;
-				return null;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "chest_despawn":
+			{
+				_strongWoodenChest.deleteMe();
+				_strongWoodenChest = null;
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -227,7 +251,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 						else if (cond == 19)
 						{
 							htmltext = "30690-08.htm";
-							takeItems(player, ALEX_RECOMMEND, 1);
+							takeItems(player, ALEX_RECOMMEND, -1);
 							giveItems(player, MARK_OF_SEARCHER, 1);
 							addExpAndSp(player, 37831, 18750);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -241,7 +265,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30291-01.htm";
 							st.setCond(2, true);
-							takeItems(player, LUTHER_LETTER, 1);
+							takeItems(player, LUTHER_LETTER, -1);
 							giveItems(player, ALEX_WARRANT, 1);
 						}
 						else if (cond == 2)
@@ -272,8 +296,8 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30291-11.htm";
 							st.setCond(19, true);
-							takeItems(player, ALEX_ORDER, 1);
-							takeItems(player, COMBINED_MAP, 1);
+							takeItems(player, ALEX_ORDER, -1);
+							takeItems(player, COMBINED_MAP, -1);
 							takeItems(player, GOLD_BAR, -1);
 							giveItems(player, ALEX_RECOMMEND, 1);
 						}
@@ -289,7 +313,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30728-01.htm";
 							st.setCond(3, true);
-							takeItems(player, ALEX_WARRANT, 1);
+							takeItems(player, ALEX_WARRANT, -1);
 							giveItems(player, LEIRYNN_ORDER_1, 1);
 						}
 						else if (cond == 3)
@@ -301,7 +325,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 							htmltext = "30728-03.htm";
 							st.setCond(5, true);
 							takeItems(player, DELU_TOTEM, -1);
-							takeItems(player, LEIRYNN_ORDER_1, 1);
+							takeItems(player, LEIRYNN_ORDER_1, -1);
 							giveItems(player, LEIRYNN_ORDER_2, 1);
 						}
 						else if (cond == 5)
@@ -312,8 +336,8 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30728-05.htm";
 							st.setCond(7, true);
-							takeItems(player, CHIEF_KALKI_FANG, 1);
-							takeItems(player, LEIRYNN_ORDER_2, 1);
+							takeItems(player, CHIEF_KALKI_FANG, -1);
+							takeItems(player, LEIRYNN_ORDER_2, -1);
 							giveItems(player, LEIRYNN_REPORT, 1);
 						}
 						else if (cond == 7)
@@ -332,7 +356,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30729-01.htm";
 							st.setCond(9, true);
-							takeItems(player, ALEX_LETTER, 1);
+							takeItems(player, ALEX_LETTER, -1);
 							giveItems(player, WINE_CATALOG, 1);
 						}
 						else if ((cond > 8) && (cond < 12))
@@ -343,8 +367,8 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30729-03.htm";
 							st.setCond(13, true);
-							takeItems(player, MALRUKIAN_WINE, 1);
-							takeItems(player, WINE_CATALOG, 1);
+							takeItems(player, MALRUKIAN_WINE, -1);
+							takeItems(player, WINE_CATALOG, -1);
 							giveItems(player, OLD_ORDER, 1);
 						}
 						else if (cond == 13)
@@ -372,7 +396,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 							htmltext = "30420-03.htm";
 							st.setCond(12, true);
 							takeItems(player, RED_SPORE_DUST, -1);
-							takeItems(player, TYRA_CONTRACT, 1);
+							takeItems(player, TYRA_CONTRACT, -1);
 							giveItems(player, MALRUKIAN_WINE, 1);
 						}
 						else if (cond > 11)
@@ -395,10 +419,10 @@ public class Q00225_TestOfTheSearcher extends Quest
 						{
 							htmltext = "30730-03.htm";
 							st.setCond(16, true);
-							takeItems(player, LAMBERT_MAP, 1);
-							takeItems(player, MAKEL_MAP, 1);
-							takeItems(player, JAX_DIARY, 1);
-							takeItems(player, SOLT_MAP, 1);
+							takeItems(player, LAMBERT_MAP, -1);
+							takeItems(player, MAKEL_MAP, -1);
+							takeItems(player, JAX_DIARY, -1);
+							takeItems(player, SOLT_MAP, -1);
 							giveItems(player, COMBINED_MAP, 1);
 						}
 						else if (cond > 15)

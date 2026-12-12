@@ -27,17 +27,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player has enough beast points to use a specific skill.<br>
+ * This condition validates the required amount against the current {@code StatSet} of the creature.
  * @author Mobius
  */
 public class BeastPointsSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition based on beast points.<br>
+	 * It extracts the required amount from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the "amount" value.
+	 */
 	public BeastPointsSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the player has enough beast points to use a skill.<br>
+	 * This method validates the required amount against the caster's current points.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the player has enough beast points, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

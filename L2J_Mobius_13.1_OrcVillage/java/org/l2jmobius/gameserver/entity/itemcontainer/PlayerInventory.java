@@ -63,6 +63,11 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExBloodyCoinCount;
 
+/**
+ * Represents the inventory system specifically for a {@code Player} entity.<br>
+ * It manages items, equipment, and various storage slots owned by a player.<br>
+ * This class handles item movements, updates, and database persistence for player-owned goods.
+ */
 public class PlayerInventory extends Inventory
 {
 	private static final Logger LOGGER = Logger.getLogger(PlayerInventory.class.getName());
@@ -74,56 +79,106 @@ public class PlayerInventory extends Inventory
 	private Collection<Integer> _blockItems = null;
 	private InventoryBlockType _blockMode = InventoryBlockType.NONE;
 	private final AtomicInteger _questItemSize = new AtomicInteger();
+	private final AtomicInteger _artifactItemSize = new AtomicInteger();
 	
+	/**
+	 * Creates a new {@code PlayerInventory} for a specific player.<br>
+	 * This constructor links the inventory to its owner.
+	 * @param owner The {@code Player} who owns this inventory.
+	 */
 	public PlayerInventory(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this container.
+	 * @return the {@code Player} owner of this container.
+	 */
 	@Override
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Retrieves the default location for items in this container.<br>
+	 * This method always returns {@code ItemLocation.INVENTORY}.
+	 * @return the base {@code ItemLocation} of the container.
+	 */
 	@Override
 	protected ItemLocation getBaseLocation()
 	{
 		return ItemLocation.INVENTORY;
 	}
 	
+	/**
+	 * Retrieves the location where equipment items are stored.<br>
+	 * This method always returns the {@code PAPERDOLL} location.
+	 * @return the {@code ItemLocation} for equipped items.
+	 */
 	@Override
 	protected ItemLocation getEquipLocation()
 	{
 		return ItemLocation.PAPERDOLL;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} instance for Adena.<br>
+	 * This method returns the specific item object representing the player's currency.
+	 * @return The {@code Item} instance of Adena.
+	 */
 	public Item getAdenaInstance()
 	{
 		return _adena;
 	}
 	
+	/**
+	 * Retrieves the total amount of {@code Adena} held in this container.<br>
+	 * It returns {@code 0} if no {@code Adena} is present.
+	 * @return The count of {@code Adena}.
+	 */
 	@Override
 	public long getAdena()
 	{
 		return _adena != null ? _adena.getCount() : 0;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} instance for Ancient Adena.<br>
+	 * This method returns the specific item object associated with the player's ancient currency.
+	 * @return The {@code Item} instance of Ancient Adena.
+	 */
 	public Item getAncientAdenaInstance()
 	{
 		return _ancientAdena;
 	}
 	
+	/**
+	 * Retrieves the total amount of Ancient Adena held by the player.<br>
+	 * It returns {@code 0} if no Ancient Adena is present.
+	 * @return The count of Ancient Adena as a {@code long}.
+	 */
 	public long getAncientAdena()
 	{
 		return (_ancientAdena != null) ? _ancientAdena.getCount() : 0;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} instance for beauty tickets.<br>
+	 * This method returns the specific ticket item held by the player.
+	 * @return The {@code Item} instance of beauty tickets.
+	 */
 	public Item getBeautyTicketsInstance()
 	{
 		return _beautyTickets;
 	}
 	
+	/**
+	 * Retrieves the total count of beauty tickets owned by the player.<br>
+	 * It returns {@code 0} if no beauty tickets are present.
+	 * @return The number of beauty tickets as a {@code long}.
+	 */
 	@Override
 	public long getBeautyTickets()
 	{
@@ -131,23 +186,26 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Retrieves a collection of unique buyable items based on the specified conditions.
-	 * @param allowAdena {@code true} to include Adena in the results, {@code false} to exclude it.
-	 * @param allowAncientAdena {@code true} to include Ancient Adena in the results, {@code false} to exclude it.
-	 * @param onlyAvailable {@code true} to include only items that are currently available to the owner, {@code false} to include all items regardless of availability.
-	 * @return a collection of {@link Item} objects that match the specified criteria.
+	 * Retrieves a collection of unique {@code Item} objects from the inventory.<br>
+	 * This method filters out duplicate item IDs based on the provided criteria.<br>
+	 * It allows you to toggle the inclusion of specific currency types and availability status.
+	 * @param allowAdena Determines if items with the {@code ADENA_ID} should be included.
+	 * @param allowAncientAdena Determines if items with the {@code ANCIENT_ADENA_ID} should be included.
+	 * @param onlyAvailable If set to {@code true}, only items that are currently available will be returned.
+	 * @return A {@code Collection} of unique {@code Item} objects.
 	 */
 	public Collection<Item> getUniqueItems(boolean allowAdena, boolean allowAncientAdena, boolean onlyAvailable)
 	{
 		final Collection<Item> result = new ArrayDeque<>();
 		for (Item item : _items)
 		{
-			if (!allowAdena && (item.getId() == ADENA_ID))
+			final int itemId = item.getId();
+			if (!allowAdena && (itemId == ADENA_ID))
 			{
 				continue;
 			}
 			
-			if (!allowAncientAdena && (item.getId() == ANCIENT_ADENA_ID))
+			if (!allowAncientAdena && (itemId == ANCIENT_ADENA_ID))
 			{
 				continue;
 			}
@@ -155,7 +213,7 @@ public class PlayerInventory extends Inventory
 			boolean isDuplicate = false;
 			for (Item addedItem : result)
 			{
-				if (addedItem.getId() == item.getId())
+				if (addedItem.getId() == itemId)
 				{
 					isDuplicate = true;
 					break;
@@ -172,10 +230,11 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Returns the list of all items in inventory that have a given item id.
-	 * @param itemId : ID of item
-	 * @param includeEquipped : include equipped items
-	 * @return Collection<Item> : matching items from inventory
+	 * Retrieves all items that match a specific ID from the inventory.<br>
+	 * It filters the results based on whether equipped items should be included.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @param includeEquipped Set to {@code true} to include items currently worn by the player, or {@code false} to exclude them.
+	 * @return A {@code Collection} of {@code Item} objects matching the criteria.
 	 */
 	public Collection<Item> getAllItemsByItemId(int itemId, boolean includeEquipped)
 	{
@@ -192,9 +251,11 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * @param itemId
-	 * @param enchantment
-	 * @return
+	 * Retrieves all items that match a specific ID and enchantment level.<br>
+	 * This method includes both equipped and unequipped items in the result.
+	 * @param itemId The unique identifier for the item type.
+	 * @param enchantment The required enchantment level of the item.
+	 * @return A {@code Collection} of {@code Item} objects matching the criteria.
 	 */
 	public Collection<Item> getAllItemsByItemId(int itemId, int enchantment)
 	{
@@ -202,11 +263,13 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Returns the list of all items in inventory that have a given item id AND a given enchantment level.
-	 * @param itemId : ID of item
-	 * @param enchantment : enchant level of item
-	 * @param includeEquipped : include equipped items
-	 * @return Collection<Item> : matching items from inventory
+	 * Retrieves all items that match the specified ID and enchantment level.<br>
+	 * This method filters items based on their unique identifier and enchantment status.<br>
+	 * It also allows filtering by whether the item is currently equipped or not.
+	 * @param itemId The unique identifier of the item to search for.
+	 * @param enchantment The specific enchantment level required for a match.
+	 * @param includeEquipped A boolean flag where {@code true} includes equipped items and {@code false} excludes them.
+	 * @return A {@code Collection} of {@code Item} objects that meet all criteria.
 	 */
 	public Collection<Item> getAllItemsByItemId(int itemId, int enchantment, boolean includeEquipped)
 	{
@@ -223,10 +286,12 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * @param allowAdena
-	 * @param allowNonTradeable
-	 * @param feightable
-	 * @return the list of items in inventory available for transaction
+	 * Retrieves a list of items that can be traded or manipulated.<br>
+	 * Filters the inventory based on specific availability rules.
+	 * @param allowAdena Determines if {@code Item} instances of Adena are included.
+	 * @param allowNonTradeable Determines if non-tradeable items are included.
+	 * @param feightable Determines if only freightable items in the inventory should be returned.
+	 * @return A {@code Collection} of {@code Item} objects matching the criteria.
 	 */
 	public Collection<Item> getAvailableItems(boolean allowAdena, boolean allowNonTradeable, boolean feightable)
 	{
@@ -253,9 +318,10 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Returns the list of items in inventory available for transaction adjusted by tradeList
-	 * @param tradeList
-	 * @return Item : items in inventory
+	 * Retrieves a list of items that can be traded based on the provided trade list.<br>
+	 * This method filters the owner's items and adjusts them according to {@code TradeList} rules.
+	 * @param tradeList The {@code TradeList} used to determine item availability and adjustments.
+	 * @return A {@code Collection} of {@code TradeItem} objects that are eligible for trading.
 	 */
 	public Collection<TradeItem> getAvailableItems(TradeList tradeList)
 	{
@@ -276,13 +342,17 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adjust TradeItem according his status in inventory
-	 * @param item : Item to be adjusted
+	 * Updates the properties of a {@code TradeItem} based on other items in the inventory.<br>
+	 * This method checks if any unequipped or non-equipable versions of the item exist.<br>
+	 * If found, it synchronizes the object ID, enchantment level, and count with those items.<br>
+	 * If all instances are equipped, the count is set to {@code 0}.
+	 * @param item The {@code TradeItem} to be adjusted.
 	 */
 	public void adjustAvailableItem(TradeItem item)
 	{
+		final int tradeItemId = item.getItem().getId();
 		boolean notAllEquipped = false;
-		for (Item adjItem : getAllItemsByItemId(item.getItem().getId()))
+		for (Item adjItem : getAllItemsByItemId(tradeItemId))
 		{
 			if (adjItem.isEquipable())
 			{
@@ -300,13 +370,14 @@ public class PlayerInventory extends Inventory
 		
 		if (notAllEquipped)
 		{
-			final Item adjItem = getItemByItemId(item.getItem().getId());
+			final Item adjItem = getItemByItemId(tradeItemId);
 			item.setObjectId(adjItem.getObjectId());
 			item.setEnchant(adjItem.getEnchantLevel());
 			
-			if (adjItem.getCount() < item.getCount())
+			final long adjCount = adjItem.getCount();
+			if (adjCount < item.getCount())
 			{
-				item.setCount(adjItem.getCount());
+				item.setCount(adjCount);
 			}
 			
 			return;
@@ -316,11 +387,12 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adds adena to PcInventory
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of adena to be added
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
+	 * Adds a specific amount of Adena to the inventory.<br>
+	 * This method ensures that only positive amounts are processed.
+	 * @param process The type of item process being performed.
+	 * @param count The amount of Adena to add.
+	 * @param actor The player performing the action.
+	 * @param reference An object used as a reference for the transaction.
 	 */
 	public void addAdena(ItemProcessType process, long count, Player actor, Object reference)
 	{
@@ -331,11 +403,12 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adds Beauty Tickets to PcInventory
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of Beauty Tickets to be added
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
+	 * Adds a specific amount of beauty tickets to the player's inventory.<br>
+	 * This method ensures that only positive amounts are processed.
+	 * @param process The type of process used for adding the items.
+	 * @param count The number of beauty tickets to add.
+	 * @param actor The {@code Player} who is receiving the items.
+	 * @param reference An object providing additional context for the transaction.
 	 */
 	public void addBeautyTickets(ItemProcessType process, long count, Player actor, Object reference)
 	{
@@ -346,12 +419,14 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Removes adena to PcInventory
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of adena to be removed
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return boolean : true if adena was reduced
+	 * Reduces the amount of Adena for a specific player.<br>
+	 * This method checks if the requested count is greater than {@code 0}.<br>
+	 * It then attempts to destroy the specified amount of Adena items.
+	 * @param process The type of item process being performed.
+	 * @param count The amount of Adena to remove.
+	 * @param actor The player performing the action.
+	 * @param reference An object used as a reference for the operation.
+	 * @return {@code true} if the items were successfully destroyed, {@code false} otherwise.
 	 */
 	public boolean reduceAdena(ItemProcessType process, long count, Player actor, Object reference)
 	{
@@ -364,12 +439,14 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Removes Beauty Tickets to PcInventory
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of Beauty Tickets to be removed
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return boolean : true if adena was reduced
+	 * Reduces the number of beauty tickets in a player's inventory.<br>
+	 * This method checks if the requested count is valid before removing items.<br>
+	 * It returns {@code true} if the removal was successful and {@code false} otherwise.
+	 * @param process The type of process used for the item operation.
+	 * @param count The number of beauty tickets to remove.
+	 * @param actor The player performing the action.
+	 * @param reference An object providing context for the operation.
+	 * @return {@code true} if the items were successfully removed, {@code false} otherwise.
 	 */
 	public boolean reduceBeautyTickets(ItemProcessType process, long count, Player actor, Object reference)
 	{
@@ -382,11 +459,12 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adds specified amount of ancient adena to player inventory.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of adena to be added
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
+	 * Adds a specific amount of Ancient Adena to the inventory.<br>
+	 * This method ensures that only positive counts are processed.
+	 * @param process The type of item process being performed.
+	 * @param count The number of Ancient Adena to add.
+	 * @param actor The player who is receiving the items.
+	 * @param reference An object used as a reference for the transaction.
 	 */
 	public void addAncientAdena(ItemProcessType process, long count, Player actor, Object reference)
 	{
@@ -397,12 +475,13 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Removes specified amount of ancient adena from player inventory.
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param count : int Quantity of adena to be removed
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return boolean : true if adena was reduced
+	 * Reduces the amount of Ancient Adena from a container.<br>
+	 * This method checks if the requested count is valid and attempts to remove the items.
+	 * @param process The type of item process being performed.
+	 * @param count The number of Ancient Adena to remove.
+	 * @param actor The player performing the action.
+	 * @param reference An object used as a reference for the operation.
+	 * @return {@code true} if the reduction was successful, {@code false} otherwise.
 	 */
 	public boolean reduceAncientAdena(ItemProcessType process, long count, Player actor, Object reference)
 	{
@@ -410,12 +489,14 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adds item in inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be added
-	 * @param actor : Player Player requesting the item add
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Adds an {@code Item} to the inventory.<br>
+	 * This method updates special currency instances and sends update packets to the {@code Player}.<br>
+	 * It also triggers relevant events if listeners are present.
+	 * @param process The type of process used to add the item.
+	 * @param item The {@code Item} instance to be added.
+	 * @param actor The {@code Player} who is performing the action.
+	 * @param reference An object providing context for the addition.
+	 * @return The successfully added {@code Item}, or {@code null} if it failed.
 	 */
 	@Override
 	public Item addItem(ItemProcessType process, Item item, Player actor, Object reference)
@@ -423,15 +504,16 @@ public class PlayerInventory extends Inventory
 		final Item addedItem = super.addItem(process, item, actor, reference);
 		if (addedItem != null)
 		{
-			if ((addedItem.getId() == ADENA_ID) && !addedItem.equals(_adena))
+			final int addedItemId = addedItem.getId();
+			if ((addedItemId == ADENA_ID) && !addedItem.equals(_adena))
 			{
 				_adena = addedItem;
 			}
-			else if ((addedItem.getId() == ANCIENT_ADENA_ID) && !addedItem.equals(_ancientAdena))
+			else if ((addedItemId == ANCIENT_ADENA_ID) && !addedItem.equals(_ancientAdena))
 			{
 				_ancientAdena = addedItem;
 			}
-			else if ((addedItem.getId() == BEAUTY_TICKET_ID) && !addedItem.equals(_beautyTickets))
+			else if ((addedItemId == BEAUTY_TICKET_ID) && !addedItem.equals(_beautyTickets))
 			{
 				_beautyTickets = addedItem;
 			}
@@ -444,9 +526,10 @@ public class PlayerInventory extends Inventory
 				actor.sendInventoryUpdate(playerIU);
 				
 				// Notify to scripts
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_ADD, actor, addedItem.getTemplate()))
+				final ItemTemplate addedTemplate = addedItem.getTemplate();
+				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_ADD, actor, addedTemplate))
 				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemAdd(actor, addedItem), actor, addedItem.getTemplate());
+					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemAdd(actor, addedItem), actor, addedTemplate);
 				}
 			}
 		}
@@ -455,13 +538,14 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adds item in inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item Identifier of the item to be added
-	 * @param count : int Quantity of items to be added
-	 * @param actor : Player Player requesting the item creation
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Adds a new {@code Item} to the inventory.<br>
+	 * This method handles the creation and placement of items based on the provided process type.
+	 * @param process The {@code ItemProcessType} used for this addition.
+	 * @param itemId The unique identifier of the item template.
+	 * @param count The quantity of the item to add.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the transaction.
+	 * @return The newly created {@code Item} instance.
 	 */
 	@Override
 	public Item addItem(ItemProcessType process, int itemId, long count, Player actor, Object reference)
@@ -470,29 +554,32 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Adds item in inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item Identifier of the item to be added
-	 * @param count : int Quantity of items to be added
-	 * @param actor : Player Player requesting the item creation
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @param update : Update inventory (not used by MultiSellChoose packet / it sends update after finish)
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Adds a new item to the inventory.<br>
+	 * This method handles special currency updates and sends network packets if requested.<br>
+	 * It also triggers relevant game events for the actor.
+	 * @param process The type of process used to add the item.
+	 * @param itemId The unique identifier of the item template.
+	 * @param count The quantity of the item to add.
+	 * @param actor The player who is receiving the item.
+	 * @param reference An object used as a reference for the transaction.
+	 * @param update Whether to send an inventory update packet to the actor.
+	 * @return The {@code Item} instance that was added, or {@code null} if the addition failed.
 	 */
 	public Item addItem(ItemProcessType process, int itemId, long count, Player actor, Object reference, boolean update)
 	{
 		final Item item = super.addItem(process, itemId, count, actor, reference);
 		if (item != null)
 		{
-			if ((item.getId() == ADENA_ID) && !item.equals(_adena))
+			final int addedItemId = item.getId();
+			if ((addedItemId == ADENA_ID) && !item.equals(_adena))
 			{
 				_adena = item;
 			}
-			else if ((item.getId() == ANCIENT_ADENA_ID) && !item.equals(_ancientAdena))
+			else if ((addedItemId == ANCIENT_ADENA_ID) && !item.equals(_ancientAdena))
 			{
 				_ancientAdena = item;
 			}
-			else if ((item.getId() == BEAUTY_TICKET_ID) && !item.equals(_beautyTickets))
+			else if ((addedItemId == BEAUTY_TICKET_ID) && !item.equals(_beautyTickets))
 			{
 				_beautyTickets = item;
 			}
@@ -515,21 +602,22 @@ public class PlayerInventory extends Inventory
 					actor.sendInventoryUpdate(playerIU);
 					
 					// Adena UI update.
-					if (item.getId() == Inventory.ADENA_ID)
+					if (addedItemId == Inventory.ADENA_ID)
 					{
 						actor.sendPacket(new ExAdenaInvenCount(actor));
 					}
 					// Einhasad coin UI update.
-					else if (item.getId() == Inventory.EINHASAD_COIN_ID)
+					else if (addedItemId == Inventory.EINHASAD_COIN_ID)
 					{
 						actor.sendPacket(new ExBloodyCoinCount(actor));
 					}
 				}
 				
-				// Notify to scripts
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_ADD, actor, item.getTemplate()))
+				// Notify to scripts.
+				final ItemTemplate itemTemplate = item.getTemplate();
+				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_ADD, actor, itemTemplate))
 				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemAdd(actor, item), actor, item.getTemplate());
+					EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemAdd(actor, item), actor, itemTemplate);
 				}
 			}
 		}
@@ -538,39 +626,55 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Transfers item to another inventory and checks _adena and _ancientAdena
-	 * @param process ItemProcessType identifier of process triggering this action
-	 * @param objectId Item Identifier of the item to be transfered
-	 * @param count Quantity of items to be transfered
-	 * @param target the item container for the item to be transfered.
-	 * @param actor the player requesting the item transfer
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the new item or the updated item in inventory
+	 * Transfers an item from this container to a target container.<br>
+	 * This method handles the movement logic and updates local currency references.<br>
+	 * It also triggers any relevant transfer events for scripts.
+	 * @param process The type of process being performed on the item.
+	 * @param objectId The unique identifier of the item to move.
+	 * @param count The amount of the item to transfer.
+	 * @param target The destination {@code ItemContainer} for the item.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the transaction.
+	 * @return The {@code Item} that was transferred.
 	 */
 	@Override
 	public Item transferItem(ItemProcessType process, int objectId, long count, ItemContainer target, Player actor, Object reference)
 	{
 		final Item item = super.transferItem(process, objectId, count, target, actor, reference);
 		
-		if ((_adena != null) && ((_adena.getCount() <= 0) || (_adena.getOwnerId() != getOwnerId())))
+		final int ownerId = getOwnerId();
+		if ((_adena != null) && ((_adena.getCount() <= 0) || (_adena.getOwnerId() != ownerId)))
 		{
 			_adena = null;
 		}
 		
-		if ((_ancientAdena != null) && ((_ancientAdena.getCount() <= 0) || (_ancientAdena.getOwnerId() != getOwnerId())))
+		if ((_ancientAdena != null) && ((_ancientAdena.getCount() <= 0) || (_ancientAdena.getOwnerId() != ownerId)))
 		{
 			_ancientAdena = null;
 		}
 		
 		// Notify to scripts
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_TRANSFER, item.getTemplate()))
+		final ItemTemplate itemTemplate = item.getTemplate();
+		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_TRANSFER, itemTemplate))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemTransfer(actor, item, target), item.getTemplate());
+			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemTransfer(actor, item, target), itemTemplate);
 		}
 		
 		return item;
 	}
 	
+	/**
+	 * Removes an item from the current container and moves it to a new location.<br>
+	 * This method handles the logic for detaching items based on specific process types.<br>
+	 * It also sends an updated item list to the {@code Player} if the operation succeeds.
+	 * @param process The type of process being performed on the item.
+	 * @param item The {@code Item} instance to be detached.
+	 * @param count The amount of the item to detach.
+	 * @param newLocation The {@code ItemLocation} where the item will be moved.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the operation.
+	 * @return The detached {@code Item} instance, or {@code null} if the operation failed.
+	 */
 	@Override
 	public Item detachItem(ItemProcessType process, Item item, long count, ItemLocation newLocation, Player actor, Object reference)
 	{
@@ -584,12 +688,13 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Destroy item from inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an {@code Item} from the inventory based on a specific process.<br>
+	 * This method handles the destruction logic for the entire stack of the item.
+	 * @param process The type of process used to destroy the item.
+	 * @param item The {@code Item} instance to be removed.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the destruction.
+	 * @return The destroyed {@code Item}.
 	 */
 	@Override
 	public Item destroyItem(ItemProcessType process, Item item, Player actor, Object reference)
@@ -598,12 +703,14 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Destroy item from inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an item from the inventory based on the specified process.<br>
+	 * This method handles currency cleanup and triggers destruction events.
+	 * @param process The type of action being performed on the item.
+	 * @param item The {@code Item} instance to be destroyed.
+	 * @param count The amount of the item to remove.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the destruction.
+	 * @return The {@code Item} that was destroyed, or {@code null}.
 	 */
 	@Override
 	public Item destroyItem(ItemProcessType process, Item item, long count, Player actor, Object reference)
@@ -623,20 +730,22 @@ public class PlayerInventory extends Inventory
 		if (destroyedItem != null)
 		{
 			// Adena UI update.
-			if (destroyedItem.getId() == Inventory.ADENA_ID)
+			final int destroyedItemId = destroyedItem.getId();
+			if (destroyedItemId == Inventory.ADENA_ID)
 			{
 				actor.sendPacket(new ExAdenaInvenCount(actor));
 			}
 			// Einhasad coin UI update.
-			else if (destroyedItem.getId() == Inventory.EINHASAD_COIN_ID)
+			else if (destroyedItemId == Inventory.EINHASAD_COIN_ID)
 			{
 				actor.sendPacket(new ExBloodyCoinCount(actor));
 			}
 			
 			// Notify to scripts
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DESTROY, destroyedItem.getTemplate()))
+			final ItemTemplate destroyedItemTemplate = destroyedItem.getTemplate();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DESTROY, destroyedItemTemplate))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDestroy(actor, destroyedItem), destroyedItem.getTemplate());
+				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDestroy(actor, destroyedItem), destroyedItemTemplate);
 			}
 		}
 		
@@ -644,13 +753,15 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Destroys item from inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Instance identifier of the item to be destroyed
-	 * @param count : int Quantity of items to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes an item from the container based on its unique object ID.<br>
+	 * This method finds the specific {@code Item} and then calls the destruction logic.<br>
+	 * It returns {@code null} if the item cannot be found.
+	 * @param process The type of process used to destroy the item.
+	 * @param objectId The unique identifier of the item to remove.
+	 * @param count The amount of the item to destroy.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the destruction.
+	 * @return The destroyed {@code Item} instance, or {@code null} if not found.
 	 */
 	@Override
 	public Item destroyItem(ItemProcessType process, int objectId, long count, Player actor, Object reference)
@@ -660,20 +771,39 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Destroy item from inventory by using its <b>itemId</b> and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param itemId : int Item identifier of the item to be destroyed
-	 * @param count : int Quantity of items to be destroyed
-	 * @param actor : Player requesting the item destroy
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Removes a specific quantity of an item from the inventory.<br>
+	 * This method searches for non-equipped items matching the provided {@code itemId}.<br>
+	 * It handles both stackable and non-stackable items based on the requested {@code count}.
+	 * @param process The type of process used to destroy the item.
+	 * @param itemId The unique identifier of the item to be removed.
+	 * @param count The amount of the item to remove.
+	 * @param actor The player performing the action.
+	 * @param reference An optional object used as a reference for the destruction process.
+	 * @return The {@code Item} that was destroyed, or {@code null} if no items were removed.
 	 */
 	@Override
 	public Item destroyItemByItemId(ItemProcessType process, int itemId, long count, Player actor, Object reference)
 	{
+		return destroyItemByItemId(process, itemId, -1, count, actor, reference);
+	}
+	
+	/**
+	 * Removes a specific quantity of an item of a given enchant level from the inventory.<br>
+	 * This method prefers items that are not equipped, matching the ones the caller counted.<br>
+	 * It handles both stackable and non-stackable items based on the requested {@code count}.
+	 * @param process The type of process used to destroy the item.
+	 * @param itemId The unique identifier of the item to be removed.
+	 * @param enchantLevel The enchant level the items have to carry, or {@code -1} to accept any.
+	 * @param count The amount of the item to remove.
+	 * @param actor The player performing the action.
+	 * @param reference An optional object used as a reference for the destruction process.
+	 * @return The {@code Item} that was destroyed, or {@code null} if no items were removed.
+	 */
+	public Item destroyItemByItemId(ItemProcessType process, int itemId, int enchantLevel, long count, Player actor, Object reference)
+	{
 		// Attempt to find non equipped items.
 		Item destroyItem = null;
-		final Collection<Item> items = getAllItemsByItemId(itemId);
+		final Collection<Item> items = enchantLevel < 0 ? getAllItemsByItemId(itemId) : getAllItemsByItemId(itemId, enchantLevel, true);
 		for (Item item : items)
 		{
 			destroyItem = item;
@@ -692,7 +822,7 @@ public class PlayerInventory extends Inventory
 		// Support destroying multiple non stackable items.
 		if (!destroyItem.isStackable() && (count > 1))
 		{
-			if (getInventoryItemCount(itemId, -1, false) >= count)
+			if (getInventoryItemCount(itemId, enchantLevel, false) >= count)
 			{
 				final InventoryUpdate iu = new InventoryUpdate();
 				long destroyed = 0;
@@ -721,12 +851,13 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Drop item from inventory and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param item : Item to be dropped
-	 * @param actor : Player Player requesting the item drop
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Drops an item from the inventory into the world.<br>
+	 * This method handles currency cleanup and triggers drop events.
+	 * @param process The type of process used to drop the item.
+	 * @param item The {@code Item} instance to be dropped.
+	 * @param actor The {@code Player} performing the action.
+	 * @param reference An optional object used as a reference for the drop.
+	 * @return The dropped {@code Item} instance, or {@code null} if the drop failed.
 	 */
 	@Override
 	public Item dropItem(ItemProcessType process, Item item, Player actor, Object reference)
@@ -744,50 +875,62 @@ public class PlayerInventory extends Inventory
 		}
 		
 		// Notify to scripts
-		if ((droppedItem != null) && EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DROP, droppedItem.getTemplate()))
+		if (droppedItem != null)
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDrop(actor, droppedItem, droppedItem.getLocation()), droppedItem.getTemplate());
+			final ItemTemplate droppedTemplate = droppedItem.getTemplate();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DROP, droppedTemplate))
+			{
+				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDrop(actor, droppedItem, droppedItem.getLocation()), droppedTemplate);
+			}
 		}
 		
 		return droppedItem;
 	}
 	
 	/**
-	 * Drop item from inventory by using its <b>objectID</b> and checks _adena and _ancientAdena
-	 * @param process : ItemProcessType identifier of process triggering this action
-	 * @param objectId : int Item Instance identifier of the item to be dropped
-	 * @param count : int Quantity of items to be dropped
-	 * @param actor : Player Player requesting the item drop
-	 * @param reference : Object Object referencing current action like NPC selling item or previous item in transformation
-	 * @return Item corresponding to the destroyed item or the updated item in inventory
+	 * Drops an item from the inventory into the world.<br>
+	 * This method handles currency cleanup and triggers drop events.
+	 * @param process The type of process used for dropping the item.
+	 * @param objectId The unique identifier of the item template.
+	 * @param count The amount of items to drop.
+	 * @param actor The player performing the action.
+	 * @param reference An optional object used as a reference for the drop.
+	 * @return The {@code Item} that was dropped, or {@code null} if none were created.
 	 */
 	@Override
 	public Item dropItem(ItemProcessType process, int objectId, long count, Player actor, Object reference)
 	{
 		final Item item = super.dropItem(process, objectId, count, actor, reference);
 		
-		if ((_adena != null) && ((_adena.getCount() <= 0) || (_adena.getOwnerId() != getOwnerId())))
+		final int ownerId = getOwnerId();
+		if ((_adena != null) && ((_adena.getCount() <= 0) || (_adena.getOwnerId() != ownerId)))
 		{
 			_adena = null;
 		}
 		
-		if ((_ancientAdena != null) && ((_ancientAdena.getCount() <= 0) || (_ancientAdena.getOwnerId() != getOwnerId())))
+		if ((_ancientAdena != null) && ((_ancientAdena.getCount() <= 0) || (_ancientAdena.getOwnerId() != ownerId)))
 		{
 			_ancientAdena = null;
 		}
 		
 		// Notify to scripts
-		if ((item != null) && EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DROP, item.getTemplate()))
+		if (item != null)
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDrop(actor, item, item.getLocation()), item.getTemplate());
+			final ItemTemplate itemTemplate = item.getTemplate();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_ITEM_DROP, itemTemplate))
+			{
+				EventDispatcher.getInstance().notifyEventAsync(new OnPlayerItemDrop(actor, item, item.getLocation()), itemTemplate);
+			}
 		}
 		
 		return item;
 	}
 	
 	/**
-	 * Adds item to inventory for further adjustments.
-	 * @param item : Item to be added from inventory
+	 * Adds a new {@code Item} to the container.<br>
+	 * This method updates the quest item count if the item is a quest item.<br>
+	 * It then calls the superclass implementation to store the item.
+	 * @param item The {@code Item} instance to be added.
 	 */
 	@Override
 	protected void addItem(Item item)
@@ -796,55 +939,77 @@ public class PlayerInventory extends Inventory
 		{
 			_questItemSize.incrementAndGet();
 		}
+		else if (item.isArtifactItem())
+		{
+			_artifactItemSize.incrementAndGet();
+		}
 		
 		super.addItem(item);
 	}
 	
 	/**
-	 * <b>Overloaded</b>, when removes item from inventory, remove also owner shortcuts.
-	 * @param item : Item to be removed from inventory
+	 * Removes the specified {@code Item} from the inventory.<br>
+	 * This method updates shortcut bars and clears active processing requests.<br>
+	 * It also resets specific currency values if applicable.
+	 * @param item The {@code Item} to be removed.
+	 * @return {@code true} if the removal was successful, {@code false} otherwise.
 	 */
 	@Override
 	protected boolean removeItem(Item item)
 	{
 		// Removes any reference to the item from Shortcut bar.
-		_owner.removeItemFromShortcut(item.getObjectId());
+		final int itemObjectId = item.getObjectId();
+		_owner.removeItemFromShortcut(itemObjectId);
 		
 		// Removes active Enchant Scroll.
-		if (_owner.isProcessingItem(item.getObjectId()))
+		if (_owner.isProcessingItem(itemObjectId))
 		{
 			// Prevents inventory corruption during multi-enchant with insufficient scrolls.
 			// Without this check, remaining scrolls would incorrectly display 0 quantity after enchantment.
+			// The scroll and the support item are consumed while the request runs, so keep the request alive until the enchant ends.
 			final EnchantItemRequest enchantItemRequest = _owner.getRequest(EnchantItemRequest.class);
-			if ((enchantItemRequest == null) || !enchantItemRequest.isProcessing() || (item.getObjectId() != enchantItemRequest.getEnchantingScrollObjectId()))
+			if ((enchantItemRequest == null) || !enchantItemRequest.isProcessing())
 			{
-				_owner.removeRequestsThatProcessesItem(item.getObjectId());
+				_owner.removeRequestsThatProcessesItem(itemObjectId);
 			}
 		}
 		
-		if (item.getId() == ADENA_ID)
+		final int itemId = item.getId();
+		switch (itemId)
 		{
-			_adena = null;
-		}
-		else if (item.getId() == ANCIENT_ADENA_ID)
-		{
-			_ancientAdena = null;
-		}
-		else if (item.getId() == BEAUTY_TICKET_ID)
-		{
-			_beautyTickets = null;
+			case ADENA_ID:
+			{
+				_adena = null;
+				break;
+			}
+			case ANCIENT_ADENA_ID:
+			{
+				_ancientAdena = null;
+				break;
+			}
+			case BEAUTY_TICKET_ID:
+			{
+				_beautyTickets = null;
+				break;
+			}
 		}
 		
 		if (item.isQuestItem())
 		{
 			_questItemSize.decrementAndGet();
 		}
+		else if (item.isArtifactItem())
+		{
+			_artifactItemSize.decrementAndGet();
+		}
 		
 		return super.removeItem(item);
 	}
 	
 	/**
-	 * @return the quantity of quest items in the inventory
+	 * Retrieves the current size of the quest item container.<br>
+	 * This value is stored in an {@code AtomicInteger}.
+	 * @return The total number of items currently held in the quest container.
 	 */
 	public int getQuestSize()
 	{
@@ -852,15 +1017,29 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * @return the quantity of items in the inventory
+	 * Retrieves the current size of the Artifact item container.<br>
+	 * This value is stored in an {@code AtomicInteger}.
+	 * @return The total number of Artifacts currently held in the inventory.
 	 */
-	public int getNonQuestSize()
+	public int getArtifactSize()
 	{
-		return _items.size() - _questItemSize.get();
+		return _artifactItemSize.get();
 	}
 	
 	/**
-	 * Refresh the weight of equipment loaded
+	 * Returns the total number of items counting towards the standard inventory capacity.<br>
+	 * This excludes both quest items and Artifacts, which the client shows in their own dedicated tabs.
+	 * @return The count of standard items in the container.
+	 */
+	public int getNonQuestSize()
+	{
+		return _items.size() - _questItemSize.get() - _artifactItemSize.get();
+	}
+	
+	/**
+	 * Updates the weight of all items in the inventory.<br>
+	 * This method also refreshes the owner's overload status.<br>
+	 * Finally, it sends a packet to update the current load.
 	 */
 	@Override
 	public void refreshWeight()
@@ -875,7 +1054,9 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Get back items in inventory from database
+	 * Restores the currency items for this inventory.<br>
+	 * This method calls the parent {@code restore()} method.<br>
+	 * It then initializes the {@code _adena}, {@code _ancientAdena}, and {@code _beautyTickets} fields.
 	 */
 	@Override
 	public void restore()
@@ -886,6 +1067,13 @@ public class PlayerInventory extends Inventory
 		_beautyTickets = getItemByItemId(BEAUTY_TICKET_ID);
 	}
 	
+	/**
+	 * Retrieves the visible equipment data for a specific player.<br>
+	 * This method fetches items from the database located in the {@code PAPERDOLL} location.<br>
+	 * It returns a 2D array representing the paperdoll slots and their visual properties.
+	 * @param objectId The unique identifier of the player owner.
+	 * @return A 2D integer array containing the slot data, display IDs, enchant levels, and visual IDs.
+	 */
 	public static int[][] restoreVisibleInventory(int objectId)
 	{
 		final int[][] paperdoll = new int[Inventory.PAPERDOLL_TOTALSLOTS][4];
@@ -923,10 +1111,13 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * @param itemList the items that needs to be validated.
-	 * @param sendMessage if {@code true} will send a message of inventory full.
-	 * @param sendSkillMessage if {@code true} will send a message of skill not available.
-	 * @return {@code true} if the inventory isn't full after taking new items and items weight add to current load doesn't exceed max weight load.
+	 * Checks if the player has enough space and weight capacity for a list of items.<br>
+	 * It calculates required slots based on stackability and total weight.<br>
+	 * If the check fails, it can send notification messages to the owner.
+	 * @param itemList The list of {@code ItemTemplate} objects to validate.
+	 * @param sendMessage Whether to send a general inventory full message if validation fails.
+	 * @param sendSkillMessage Whether to send a specific skill unavailability message if weight is exceeded.
+	 * @return {@code true} if the items fit in the inventory, {@code false} otherwise.
 	 */
 	public boolean checkInventorySlotsAndWeight(List<ItemTemplate> itemList, boolean sendMessage, boolean sendSkillMessage)
 	{
@@ -960,9 +1151,11 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * If the item is not stackable or is stackable and not present in inventory, will need a slot.
-	 * @param item the item to validate.
-	 * @return {@code true} if there is enough room to add the item inventory.
+	 * Checks if there is enough space in the inventory for an {@code Item}.<br>
+	 * It determines how many slots are required based on stackability.<br>
+	 * This method ensures the container can hold the item before adding it.
+	 * @param item The {@code Item} to be validated.
+	 * @return {@code true} if there is enough capacity, {@code false} otherwise.
 	 */
 	public boolean validateCapacity(Item item)
 	{
@@ -972,13 +1165,15 @@ public class PlayerInventory extends Inventory
 			slots++;
 		}
 		
-		return validateCapacity(slots, item.isQuestItem());
+		return validateCapacity(slots, item.isQuestItem(), item.isArtifactItem());
 	}
 	
 	/**
-	 * If the item is not stackable or is stackable and not present in inventory, will need a slot.
-	 * @param itemId the item Id for the item to validate.
-	 * @return {@code true} if there is enough room to add the item inventory.
+	 * Checks if there is enough space to add an item based on its unique ID.<br>
+	 * This method determines the number of slots required for the item.<br>
+	 * It then validates this against the current inventory capacity.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if there is enough space, {@code false} otherwise.
 	 */
 	public boolean validateCapacityByItemId(int itemId)
 	{
@@ -989,20 +1184,60 @@ public class PlayerInventory extends Inventory
 			slots++;
 		}
 		
-		return validateCapacity(slots, ItemData.getInstance().getTemplate(itemId).isQuestItem());
+		final ItemTemplate template = ItemData.getInstance().getTemplate(itemId);
+		return validateCapacity(slots, template.isQuestItem(), template.isArtifactItem());
 	}
 	
+	/**
+	 * Checks if the provided number of slots is valid.<br>
+	 * This method ensures that the capacity does not exceed allowed limits.
+	 * @param slots The number of slots to check.
+	 * @return {@code true} if the capacity is valid, {@code false} otherwise.
+	 */
 	@Override
 	public boolean validateCapacity(long slots)
 	{
-		return validateCapacity(slots, false);
+		return validateCapacity(slots, false, false);
 	}
 	
+	/**
+	 * Checks if there is enough space in the inventory to add items.<br>
+	 * It validates capacity based on whether the item is a quest item or not.<br>
+	 * The check respects the player's specific inventory limits.
+	 * @param slots The number of slots required for the new items.
+	 * @param questItem Whether the item being added is a quest item.
+	 * @return {@code true} if there is enough space, {@code false} otherwise.
+	 */
 	public boolean validateCapacity(long slots, boolean questItem)
 	{
+		return validateCapacity(slots, questItem, false);
+	}
+	
+	/**
+	 * Checks if there is enough space in the inventory to add items.<br>
+	 * It validates capacity based on whether the item is a quest item or an Artifact.<br>
+	 * The check respects the player's specific inventory limits.
+	 * @param slots The number of slots required for the new items.
+	 * @param questItem Whether the item being added is a quest item.
+	 * @param artifactItem Whether the item being added is an Artifact.
+	 * @return {@code true} if there is enough space, {@code false} otherwise.
+	 */
+	public boolean validateCapacity(long slots, boolean questItem, boolean artifactItem)
+	{
+		if (artifactItem)
+		{
+			return (getArtifactSize() + slots) <= _owner.getArtifactInventoryLimit();
+		}
+		
 		return ((slots == 0) && !PlayerConfig.AUTO_LOOT_SLOT_LIMIT) || questItem ? (getQuestSize() + slots) <= _owner.getQuestInventoryLimit() : (getNonQuestSize() + slots) <= _owner.getInventoryLimit();
 	}
 	
+	/**
+	 * Checks if adding a specific weight will exceed the player's maximum load.<br>
+	 * This method ignores the weight limit for Game Masters in certain modes.
+	 * @param weight The amount of weight to add.
+	 * @return {@code true} if the new total weight is within limits, {@code false} otherwise.
+	 */
 	@Override
 	public boolean validateWeight(long weight)
 	{
@@ -1016,10 +1251,10 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Set inventory block for specified IDs<br>
-	 * array reference is used for {@link PlayerInventory#_blockItems}
-	 * @param items array of Ids to block/allow
-	 * @param mode blocking mode {@link PlayerInventory#_blockMode}
+	 * Sets the list of blocked items and the current block mode.<br>
+	 * This method updates the internal state and notifies the owner.
+	 * @param items The collection of item IDs to be blocked.
+	 * @param mode The {@code InventoryBlockType} to apply for blocking.
 	 */
 	public void setInventoryBlock(Collection<Integer> items, InventoryBlockType mode)
 	{
@@ -1029,7 +1264,10 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Unblock blocked itemIds
+	 * Removes the current block mode from the inventory.<br>
+	 * Sets {@code _blockMode} to {@code InventoryBlockType.NONE}.<br>
+	 * Clears the {@code _blockItems} list.<br>
+	 * Sends an updated item list to the owner.
 	 */
 	public void unblock()
 	{
@@ -1039,8 +1277,10 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Check if player inventory is in block mode.
-	 * @return true if some itemIds blocked
+	 * Checks if the inventory currently has an active block applied.<br>
+	 * It returns {@code true} if a block type is set and there are items to be blocked.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the inventory is blocked, {@code false} otherwise.
 	 */
 	public boolean hasInventoryBlock()
 	{
@@ -1048,7 +1288,9 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Block all items except adena
+	 * This method blocks all items in the inventory.<br>
+	 * It sets the block type to {@code WHITELIST} for specific IDs.<br>
+	 * Use this when you need to restrict item movement or visibility.
 	 */
 	public void blockAllItems()
 	{
@@ -1056,8 +1298,9 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Return block mode
-	 * @return int {@link PlayerInventory#_blockMode}
+	 * Retrieves the current block mode of the inventory.<br>
+	 * This value determines how items are restricted or displayed in the container.
+	 * @return the current {@code InventoryBlockType}
 	 */
 	public InventoryBlockType getBlockMode()
 	{
@@ -1065,8 +1308,8 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Return Collection<Integer> with blocked item ids
-	 * @return Collection<Integer>
+	 * Retrieves the collection of items that are currently blocked.
+	 * @return a {@code Collection<Integer>} containing the IDs of blocked items.
 	 */
 	public Collection<Integer> getBlockItems()
 	{
@@ -1074,9 +1317,11 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Check if player can use item by itemid
-	 * @param itemId int
-	 * @return true if can use
+	 * Checks if an item can be manipulated based on the current block settings.<br>
+	 * This method evaluates the {@code itemId} against a whitelist or blacklist.<br>
+	 * It returns {@code true} if the action is allowed and {@code false} otherwise.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return {@code true} if the item can be manipulated, {@code false} if it is blocked.
 	 */
 	public boolean canManipulateWithItemId(int itemId)
 	{
@@ -1119,6 +1364,11 @@ public class PlayerInventory extends Inventory
 		return true;
 	}
 	
+	/**
+	 * Returns a string representation of the current object.<br>
+	 * It displays the simple name of the class and the owner.
+	 * @return A string containing the class name and the {@code _owner}.
+	 */
 	@Override
 	public String toString()
 	{
@@ -1126,7 +1376,10 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Apply skills of inventory items
+	 * Iterates through all items in the container.<br>
+	 * Applies skills and enchantment statistics to each {@code Item}.<br>
+	 * Handles special abilities for equipped items.<br>
+	 * Manages Agathion skills by removing old ones and adding new ones based on enchant levels.
 	 */
 	public void applyItemSkills()
 	{
@@ -1138,26 +1391,28 @@ public class PlayerInventory extends Inventory
 			{
 				item.applySpecialAbilities();
 				
-				if (((item.getLocationSlot() >= Inventory.PAPERDOLL_AGATHION1) && (item.getLocationSlot() <= Inventory.PAPERDOLL_AGATHION5)))
+				final int itemLocationSlot = item.getLocationSlot();
+				if (((itemLocationSlot >= Inventory.PAPERDOLL_AGATHION1) && (itemLocationSlot <= Inventory.PAPERDOLL_AGATHION5)))
 				{
 					final AgathionSkillHolder agathionSkills = AgathionData.getInstance().getSkills(item.getId());
 					if (agathionSkills != null)
 					{
+						final int itemEnchantLevel = item.getEnchantLevel();
 						// Remove old skills.
-						for (Skill skill : agathionSkills.getMainSkills(item.getEnchantLevel()))
+						for (Skill skill : agathionSkills.getMainSkills(itemEnchantLevel))
 						{
 							_owner.removeSkill(skill, false, skill.isPassive());
 						}
 						
-						for (Skill skill : agathionSkills.getSubSkills(item.getEnchantLevel()))
+						for (Skill skill : agathionSkills.getSubSkills(itemEnchantLevel))
 						{
 							_owner.removeSkill(skill, false, skill.isPassive());
 						}
 						
 						// Add new skills.
-						if (item.getLocationSlot() == Inventory.PAPERDOLL_AGATHION1)
+						if (itemLocationSlot == Inventory.PAPERDOLL_AGATHION1)
 						{
-							for (Skill skill : agathionSkills.getMainSkills(item.getEnchantLevel()))
+							for (Skill skill : agathionSkills.getMainSkills(itemEnchantLevel))
 							{
 								if (skill.isPassive() && !skill.checkConditions(SkillConditionScope.PASSIVE, _owner, _owner))
 								{
@@ -1168,7 +1423,7 @@ public class PlayerInventory extends Inventory
 							}
 						}
 						
-						for (Skill skill : agathionSkills.getSubSkills(item.getEnchantLevel()))
+						for (Skill skill : agathionSkills.getSubSkills(itemEnchantLevel))
 						{
 							if (skill.isPassive() && !skill.checkConditions(SkillConditionScope.PASSIVE, _owner, _owner))
 							{
@@ -1184,8 +1439,10 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Reduce the number of arrows/bolts owned by the Player and send it Server->Client Packet InventoryUpdate or ItemList (to unequip if the last arrow was consumed).
-	 * @param type
+	 * Reduces the count of a specific ammunition item.<br>
+	 * This method checks if the active weapon matches the provided {@code EtcItemType}.<br>
+	 * It verifies that the ammunition is not infinite before decreasing the quantity by 1.
+	 * @param type The type of ammunition to reduce.
 	 */
 	@Override
 	public void reduceAmmunitionCount(EtcItemType type)
@@ -1237,15 +1494,15 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Updates the item count in the stack without modifying the database.<br>
-	 * Increases the stack count if {@code countDelta} is positive; decreases it if negative.<br>
-	 * Destroys the item when the count reaches zero.<br>
-	 * @param process ItemProcessType for tracking purposes.
-	 * @param item The item whose stack count will be updated.
-	 * @param countDelta The amount to adjust the stack count by. Positive values add to the count, and negative values reduce it. If the final count is zero, the item is destroyed.
-	 * @param creator The player responsible for the change, used for tracking purposes.
-	 * @param reference An optional reference object for tracking purposes.
-	 * @return {@code true} if the item count was updated successfully, {@code false} if the operation failed (e.g., if the resulting count would be negative).
+	 * Updates the count of an {@code Item} without saving to the database.<br>
+	 * This method handles item modification, destruction, and weight refreshing.<br>
+	 * It sends an inventory update to the owner regardless of success.
+	 * @param process The type of process used for the change.
+	 * @param item The {@code Item} instance to modify.
+	 * @param countDelta The amount to add or subtract from the current count.
+	 * @param creator The {@code Player} who initiated the action.
+	 * @param reference An optional object used as a reference for the change.
+	 * @return {@code true} if the operation was successful, {@code false} otherwise.
 	 */
 	public boolean updateItemCountNoDbUpdate(ItemProcessType process, Item item, long countDelta, Player creator, Object reference)
 	{
@@ -1290,15 +1547,15 @@ public class PlayerInventory extends Inventory
 	}
 	
 	/**
-	 * Updates the item count in the stack and applies a database update if necessary.<br>
-	 * Increases the stack count if {@code countDelta} is positive; decreases it if negative.<br>
-	 * Destroys the item when the count reaches zero.<br>
-	 * @param process ItemProcessType for tracking purposes.
-	 * @param item The item whose stack count will be updated.
-	 * @param countDelta The amount to adjust the stack count by. Positive values add to the count, and negative values reduce it. If the final count is zero, the item is destroyed.
-	 * @param creator The player responsible for the change, used for tracking purposes.
-	 * @param reference An optional reference object for tracking purposes.
-	 * @return {@code true} if the item count was updated successfully, {@code false} if the operation failed (e.g., if the resulting count would be negative).
+	 * Updates the quantity of a specific {@code Item}.<br>
+	 * This method handles the logic for changing item counts based on the provided process.<br>
+	 * It ensures the database is updated if the resulting count is greater than {@code 0}.
+	 * @param process The type of process used to update the item.
+	 * @param item The {@code Item} instance to be modified.
+	 * @param countDelta The amount to change by, which can be positive or negative.
+	 * @param creator The {@code Player} who initiated the action.
+	 * @param reference An optional object used as a reference for the transaction.
+	 * @return {@code true} if the update was successful, otherwise {@code false}.
 	 */
 	public boolean updateItemCount(ItemProcessType process, Item item, long countDelta, Player creator, Object reference)
 	{

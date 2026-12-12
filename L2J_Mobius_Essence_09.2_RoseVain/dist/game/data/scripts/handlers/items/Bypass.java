@@ -19,6 +19,7 @@ package handlers.items;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
@@ -27,10 +28,22 @@ import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemTalk;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the logic for processing bypass commands from items.<br>
+ * This class allows players to skip specific dialogues or actions when interacting with an {@code Item}.<br>
+ * It ensures that the game flow continues correctly when a user chooses to ignore certain prompts.
  * @author JIV
  */
 public class Bypass implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * This method checks if the user is a {@code Player}.<br>
+	 * It sends a specific HTML message based on the item's ID.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used by the entity.
+	 * @param forceUse A flag indicating if the use is forced.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -43,7 +56,7 @@ public class Bypass implements IItemHandler
 		final int itemId = item.getId();
 		final String filename = "data/html/item/" + itemId + ".htm";
 		final String content = HtmCache.getInstance().getHtm(player, filename);
-		final NpcHtmlMessage html = new NpcHtmlMessage(item.getId());
+		final NpcHtmlMessage html = new NpcHtmlMessage(itemId);
 		if (content == null)
 		{
 			html.setHtml("<html><body>My Text is missing:<br>" + filename + "</body></html>");
@@ -57,9 +70,10 @@ public class Bypass implements IItemHandler
 		}
 		
 		// Notify events.
-		if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_TALK, item.getTemplate()))
+		final ItemTemplate itemTemplate = item.getTemplate();
+		if (EventDispatcher.getInstance().hasListener(EventType.ON_ITEM_TALK, itemTemplate))
 		{
-			EventDispatcher.getInstance().notifyEventAsync(new OnItemTalk(item, player), item.getTemplate());
+			EventDispatcher.getInstance().notifyEventAsync(new OnItemTalk(item, player), itemTemplate);
 		}
 		
 		return true;

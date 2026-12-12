@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of The War Spirit (233)
+ */
 public class Q00233_TestOfTheWarSpirit extends Quest
 {
 	// NPCs
@@ -94,7 +97,6 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_WARSPIRIT = 2879;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00233_TestOfTheWarSpirit()
 	{
@@ -119,47 +121,76 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 		{
 			case "30510-05.htm":
 			{
-				st.startQuest();
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
+				if (!st.isCreated() || (player.getLevel() < 39))
 				{
-					htmltext = "30510-05e.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
+					break;
 				}
+				
+				st.startQuest();
 				break;
 			}
 			case "30630-04.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, ORIM_CONTRACT))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, ORIM_CONTRACT, 1);
 				break;
 			}
 			case "30507-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, RACOY_TOTEM))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, RACOY_TOTEM, 1);
 				break;
 			}
 			case "30030-04.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, VIVYAN_LETTER))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, VIVYAN_LETTER, 1);
 				break;
 			}
 			case "30682-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, PEKIRON_TOTEM))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, PEKIRON_TOTEM, 1);
 				break;
 			}
 			case "30515-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, MANAKIA_TOTEM))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, MANAKIA_TOTEM, 1);
 				break;
 			}
 			case "30649-03.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, WARSPIRIT_TOTEM))
+				{
+					break;
+				}
+				
 				takeItems(player, TAMLIN_ORC_HEAD, -1);
 				takeItems(player, WARSPIRIT_TOTEM, -1);
 				takeItems(player, BRAKI_REMAINS_2, -1);
@@ -212,10 +243,10 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						{
 							htmltext = "30510-07.htm";
 							st.setCond(3, true);
-							takeItems(player, BRAKI_REMAINS_1, 1);
-							takeItems(player, HERMODT_REMAINS_1, 1);
-							takeItems(player, KIRUNA_REMAINS_1, 1);
-							takeItems(player, TONAR_REMAINS_1, 1);
+							takeItems(player, BRAKI_REMAINS_1, -1);
+							takeItems(player, HERMODT_REMAINS_1, -1);
+							takeItems(player, KIRUNA_REMAINS_1, -1);
+							takeItems(player, TONAR_REMAINS_1, -1);
 							giveItems(player, VENDETTA_TOTEM, 1);
 						}
 						else if (cond == 3)
@@ -226,7 +257,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						{
 							htmltext = "30510-09.htm";
 							st.setCond(5, true);
-							takeItems(player, VENDETTA_TOTEM, 1);
+							takeItems(player, VENDETTA_TOTEM, -1);
 							giveItems(player, BRAKI_REMAINS_2, 1);
 							giveItems(player, HERMODT_REMAINS_2, 1);
 							giveItems(player, KIRUNA_REMAINS_2, 1);
@@ -247,13 +278,13 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 							{
 								htmltext = "30630-01.htm";
 							}
-							else if ((getQuestItemsCount(player, PORTA_EYE) + getQuestItemsCount(player, EXCURO_SCALE) + getQuestItemsCount(player, MORDEO_TALON)) == 30)
+							else if ((getQuestItemsCount(player, PORTA_EYE) + getQuestItemsCount(player, EXCURO_SCALE) + getQuestItemsCount(player, MORDEO_TALON)) >= 30)
 							{
 								htmltext = "30630-06.htm";
 								takeItems(player, EXCURO_SCALE, 10);
 								takeItems(player, MORDEO_TALON, 10);
 								takeItems(player, PORTA_EYE, 10);
-								takeItems(player, ORIM_CONTRACT, 1);
+								takeItems(player, ORIM_CONTRACT, -1);
 								giveItems(player, BRAKI_REMAINS_1, 1);
 								
 								if (hasQuestItems(player, HERMODT_REMAINS_1, KIRUNA_REMAINS_1, TONAR_REMAINS_1))
@@ -293,13 +324,13 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 								if (hasQuestItems(player, KIRUNA_ARMBONE, KIRUNA_RIBBONE, KIRUNA_SKULL, KIRUNA_SPINE, KIRUNA_THIGHBONE))
 								{
 									htmltext = "30507-06.htm";
-									takeItems(player, INSECT_DIAGRAM_BOOK, 1);
-									takeItems(player, RACOY_TOTEM, 1);
-									takeItems(player, KIRUNA_ARMBONE, 1);
-									takeItems(player, KIRUNA_RIBBONE, 1);
-									takeItems(player, KIRUNA_SKULL, 1);
-									takeItems(player, KIRUNA_SPINE, 1);
-									takeItems(player, KIRUNA_THIGHBONE, 1);
+									takeItems(player, INSECT_DIAGRAM_BOOK, -1);
+									takeItems(player, RACOY_TOTEM, -1);
+									takeItems(player, KIRUNA_ARMBONE, -1);
+									takeItems(player, KIRUNA_RIBBONE, -1);
+									takeItems(player, KIRUNA_SKULL, -1);
+									takeItems(player, KIRUNA_SPINE, -1);
+									takeItems(player, KIRUNA_THIGHBONE, -1);
 									giveItems(player, KIRUNA_REMAINS_1, 1);
 									
 									if (hasQuestItems(player, BRAKI_REMAINS_1, HERMODT_REMAINS_1, TONAR_REMAINS_1))
@@ -358,7 +389,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 							{
 								htmltext = "30436-01.htm";
 								playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								takeItems(player, VIVYAN_LETTER, 1);
+								takeItems(player, VIVYAN_LETTER, -1);
 								giveItems(player, INSECT_DIAGRAM_BOOK, 1);
 							}
 							else if (hasQuestItems(player, INSECT_DIAGRAM_BOOK))
@@ -383,12 +414,12 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 							else if (hasQuestItems(player, TONAR_ARMBONE, TONAR_RIBBONE, TONAR_SKULL, TONAR_SPINE, TONAR_THIGHBONE))
 							{
 								htmltext = "30682-04.htm";
-								takeItems(player, PEKIRON_TOTEM, 1);
-								takeItems(player, TONAR_ARMBONE, 1);
-								takeItems(player, TONAR_RIBBONE, 1);
-								takeItems(player, TONAR_SKULL, 1);
-								takeItems(player, TONAR_SPINE, 1);
-								takeItems(player, TONAR_THIGHBONE, 1);
+								takeItems(player, PEKIRON_TOTEM, -1);
+								takeItems(player, TONAR_ARMBONE, -1);
+								takeItems(player, TONAR_RIBBONE, -1);
+								takeItems(player, TONAR_SKULL, -1);
+								takeItems(player, TONAR_SPINE, -1);
+								takeItems(player, TONAR_THIGHBONE, -1);
 								giveItems(player, TONAR_REMAINS_1, 1);
 								
 								if (hasQuestItems(player, BRAKI_REMAINS_1, HERMODT_REMAINS_1, KIRUNA_REMAINS_1))
@@ -422,12 +453,12 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 							else if (hasQuestItems(player, HERMODT_ARMBONE, HERMODT_RIBBONE, HERMODT_SKULL, HERMODT_SPINE, HERMODT_THIGHBONE))
 							{
 								htmltext = "30515-04.htm";
-								takeItems(player, MANAKIA_TOTEM, 1);
-								takeItems(player, HERMODT_ARMBONE, 1);
-								takeItems(player, HERMODT_RIBBONE, 1);
-								takeItems(player, HERMODT_SKULL, 1);
-								takeItems(player, HERMODT_SPINE, 1);
-								takeItems(player, HERMODT_THIGHBONE, 1);
+								takeItems(player, MANAKIA_TOTEM, -1);
+								takeItems(player, HERMODT_ARMBONE, -1);
+								takeItems(player, HERMODT_RIBBONE, -1);
+								takeItems(player, HERMODT_SKULL, -1);
+								takeItems(player, HERMODT_SPINE, -1);
+								takeItems(player, HERMODT_THIGHBONE, -1);
 								giveItems(player, HERMODT_REMAINS_1, 1);
 								
 								if (hasQuestItems(player, BRAKI_REMAINS_1, KIRUNA_REMAINS_1, TONAR_REMAINS_1))

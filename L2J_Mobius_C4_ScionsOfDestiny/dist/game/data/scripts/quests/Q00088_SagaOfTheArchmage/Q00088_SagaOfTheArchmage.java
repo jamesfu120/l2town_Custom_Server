@@ -19,6 +19,7 @@ package quests.Q00088_SagaOfTheArchmage;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Archmage (88)
  * @author Emperorc
  */
 public class Q00088_SagaOfTheArchmage extends AbstractSagaQuest

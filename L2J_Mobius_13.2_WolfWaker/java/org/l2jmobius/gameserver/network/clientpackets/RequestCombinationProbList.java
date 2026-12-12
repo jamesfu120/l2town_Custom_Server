@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.serverpackets.CombinationProbList;
 
 /**
+ * This packet is sent by the client to request a list of combination probabilities.<br>
+ * It allows the server to provide data regarding possible outcomes for item combinations.
  * @author Mobius
  */
 public class RequestCombinationProbList extends ClientPacket

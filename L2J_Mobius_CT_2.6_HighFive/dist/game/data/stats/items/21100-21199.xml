@@ -44,7 +44,6 @@
 		<set name="material" val="STEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="reuse_delay" val="86400000" /> <!-- TODO: Manage global (main class <-> subclasses) reuse for skills. -->
@@ -56,10 +55,17 @@
 	<item id="21107" type="EtcItem" name="Refined Cube - 1 time use">
 		<!-- Double click to create augmenting stones according to type. Cannot be exchanged or dropped. (Disappears after 1 time use.) -->
 		<set name="icon" val="Branchsys2.icon.cube_event_i03" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ELIXIR" />
 		<set name="material" val="STEEL" />
+		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22181" level="1" /> <!-- Refined Cubic - 1 time use -->
+		</skills>
 	</item>
 	<item id="21108" type="Armor" name="Warm Bear Hat">
 		<!-- Polar bear hat that makes you feel cozy just by looking at it. Uses 2 hair accessory slot(s). -->
@@ -68,6 +74,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21109" type="Armor" name="Warm Bear Hat - 7-day limited period">
 		<!-- Polar bear hat that makes you feel cozy just by looking at it. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -80,6 +87,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21110" type="Weapon" name="Warm Bear Paws">
 		<!-- Hand-to-hand combat weapon that looks like cozy bear paws. It has a very low P. Atk. -->
@@ -91,6 +99,7 @@
 		<set name="weight" val="450" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5</stat>
 			<stat type="mAtk">5</stat>
@@ -114,6 +123,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5</stat>
 			<stat type="mAtk">5</stat>
@@ -130,6 +140,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21113" type="Armor" name="Stag Beetle Hat - 7-day limited period">
 		<!-- Hat shaped like a stag beetle with 2 tough jaws. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -142,6 +153,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21114" type="Armor" name="Beetle Hat">
 		<!-- Hat shaped like a beetle with a great horn. Uses 2 hair accessory slot(s). -->
@@ -150,6 +162,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21115" type="Armor" name="Beetle Hat - 7-day limited period">
 		<!-- Hat shaped like a beetle with a great horn. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -162,6 +175,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21116" type="Armor" name="Ladybug Hat">
 		<!-- Hat shaped like a ladybug with its black and red pattern. Uses 2 hair accessory slot(s). -->
@@ -170,6 +184,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21117" type="Armor" name="Ladybug Hat - 7-day limited period">
 		<!-- Shaped shaped like a ladybug with its black and red pattern. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -182,6 +197,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21118" type="Armor" name="Preying Mantis Hat">
 		<!-- Hat shaped like a preying mantis with sharp claws. Uses 2 hair accessory slot(s). -->
@@ -190,6 +206,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21119" type="Armor" name="Preying Mantis Hat - 7-day limited period">
 		<!-- Hat shaped like a preying mantis with sharp claws. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -202,6 +219,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21120" type="Armor" name="Grasshopper Hat">
 		<!-- Hat shaped like a grasshopper with large eyes. Uses 2 hair accessory slot(s). -->
@@ -210,6 +228,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21121" type="Armor" name="Grasshopper Hat - 7-day limited period">
 		<!-- Hat shaped like a grasshopper with large eyes. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -222,6 +241,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21122" type="Armor" name="Gold-rimmed Glasses">
 		<!-- Expensive-looking gold-rimmed glasses. Uses 1 hair accessory slot(s). -->
@@ -230,6 +250,7 @@
 		<set name="bodypart" val="hair" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21123" type="Armor" name="Gold-rimmed Glasses - 7-day limited period">
 		<!-- Expensive-looking gold-rimmed glasses. Uses 1 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -242,6 +263,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21124" type="Armor" name="White Uniform Hat">
 		<!-- White uniform hat that makes you feel the energy of a man of the sea. Uses 2 hair accessory slot(s). -->
@@ -250,6 +272,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21125" type="Armor" name="White Uniform Hat - 7-day limited period">
 		<!-- White uniform hat that makes you feel the energy of a man of the sea. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -262,6 +285,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21126" type="Armor" name="Warrior's Helmet">
 		<!-- Helmet of a brave ancient warrior. Uses 2 hair accessory slot(s). -->
@@ -270,6 +294,7 @@
 		<set name="bodypart" val="hairall" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21127" type="Armor" name="Warrior's Helmet - 7-day limited period">
 		<!-- Helmet of a brave ancient warrior. Uses 2 hair accessory slot(s). Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -282,6 +307,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21128" type="EtcItem" name="Warm Bear Hat Pack">
 		<!-- Wrapped pack containing a warm bear hat. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -542,6 +568,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21152" type="Armor" name="Agathion Seal Bracelet - Singer and Dancer">
 		<!-- Bracelet that summons a Singer and Dancer Agathion that gleefully sings and dances. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -553,6 +580,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21233" level="1" /> <!-- Release Seal on Agathion - Singer and Dancer -->
 			<skill id="23234" level="1" /> <!-- Singer and Dancer Agathion Cute Trick -->
@@ -572,6 +600,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21233" level="1" /> <!-- Release Seal on Agathion - Singer and Dancer -->
 			<skill id="23234" level="1" /> <!-- Singer and Dancer Agathion Cute Trick -->
@@ -608,6 +637,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21157" type="EtcItem" name="Flower Shower">
 		<!-- A flower shower sprinkled on the bride and groom. -->
@@ -615,6 +645,7 @@
 		<set name="material" val="WOOD" />
 		<set name="weight" val="100" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21158" type="EtcItem" name="Echo Crystal">
 		<!-- Crystal that emits a fantasy-like sound when used. -->
@@ -662,6 +693,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21163" type="Weapon" name="Wedding Bouquet">
 		<!-- A wedding bouquet of beautiful flowers. Female exclusive item. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
@@ -722,6 +754,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21234" level="1" /> <!-- Release Seal on Agathion - Zaken Spirit Sword -->
 			<skill id="23236" level="1" /> <!-- Zaken's Spirit Swords Cute Trick -->
@@ -1089,6 +1122,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21193" type="EtcItem" name="Dimension Diamond">
 		<!-- Dimensional item. Magic crystal needed when casting instant moving magic. If you collect them and bring them to the Gatekeeper, you can exchange them for various types of escape scrolls. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1098,6 +1132,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21194" type="EtcItem" name="Blessed Scroll of Escape Pack">
 		<!-- Dimensional item pack. Gift box containing 1 blessed scroll of escape. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1107,6 +1142,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21195" type="EtcItem" name="Blessed Scroll of Escape">
 		<!-- Dimensional item. Magic scroll that moves you to the nearest village. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1117,6 +1153,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21196" type="EtcItem" name="Highest Power Temporary Healing Potion Pack">
 		<!-- Dimensional item pack. Gift box containing 5 highest power temporary healing potion(s). Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1126,6 +1163,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21197" type="EtcItem" name="Highest Power Temporary Healing Potion">
 		<!-- Dimensional item. Magic potion that temporarily and greatly recovers stamina. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1136,6 +1174,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21198" type="EtcItem" name="Mysterious Scroll Pack - 2 Prophecies of Wind">
 		<!-- Dimensional item pack. Gift box containing 2 mysterious scrolls - prophecy of wind. Cannot be exchanged or dropped. Can be shared between characters within an account through the Dimensional Merchant. Can be stored in a private warehouse. -->
@@ -1146,6 +1185,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="21200" min="2" max="2" chance="100" /> <!-- Mysterious Scroll - Prophecy of Wind -->
 		</capsuled_items>
@@ -1159,6 +1199,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="21200" min="8" max="8" chance="100" /> <!-- Mysterious Scroll - Prophecy of Wind -->
 		</capsuled_items>

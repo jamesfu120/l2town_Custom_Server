@@ -23,17 +23,9 @@ package org.l2jmobius.gameserver.entity.actor.holders.npc;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
- * Holds aggro-related information for a single aggressor against an NPC.
- * <p>
- * This holder tracks two independent counters:
- * </p>
- * <ul>
- * <li><b>Hate</b>: used for target selection / threat calculations.</li>
- * <li><b>Damage</b>: used for contribution tracking and auxiliary logic.</li>
- * </ul>
- * <p>
- * Values are capped to avoid uncontrolled growth. This class is intentionally lightweight and mutable. Concurrency control, if needed, should be handled by the owner container (e.g. the aggro map in {@code Attackable}).
- * </p>
+ * This class holds aggro-related information for a single aggressor against an NPC.<br>
+ * It tracks independent counters for {@code Hate} and {@code Damage}.<br>
+ * Values are capped to prevent uncontrolled growth and the class is designed to be lightweight and mutable.
  * @author BazookaRpm
  */
 public class AggroInfo
@@ -59,8 +51,9 @@ public class AggroInfo
 	private long _hateTotal;
 	
 	/**
-	 * Creates a new aggro entry bound to a specific aggressor.
-	 * @param aggressor the attacker for this entry
+	 * Creates a new {@code AggroInfo} instance for a specific attacker.<br>
+	 * This initializes the hate and damage totals to {@code 0}.
+	 * @param aggressor The {@code Creature} that is attacking.
 	 */
 	public AggroInfo(Creature aggressor)
 	{
@@ -70,8 +63,9 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Returns the aggressor this entry belongs to.
-	 * @return the aggressor
+	 * Retrieves the creature that initiated the attack.<br>
+	 * This method returns the {@code Creature} associated with this aggro entry.
+	 * @return the {@code Creature} who is attacking.
 	 */
 	public Creature getAttacker()
 	{
@@ -79,8 +73,9 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Returns the total damage accumulated for this aggressor.
-	 * @return the accumulated damage
+	 * Retrieves the total damage accumulated by the aggressor.<br>
+	 * This value is used for contribution tracking.
+	 * @return the current {@code long} value of {@code _damageTotal}.
 	 */
 	public long getDamage()
 	{
@@ -88,11 +83,10 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Adds damage to this entry.
-	 * <p>
-	 * Positive values are capped to {@link #LIMIT}. Negative values are applied as-is.
-	 * </p>
-	 * @param value the damage delta to add
+	 * Increases the total damage for this aggro entry.<br>
+	 * This method handles positive and negative values.<br>
+	 * The total is capped at {@code LIMIT}.
+	 * @param value the amount of damage to add
 	 */
 	public void addDamage(long value)
 	{
@@ -112,8 +106,9 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Returns the current hate accumulated for this aggressor.
-	 * @return the accumulated hate
+	 * Retrieves the total accumulated hate for this aggressor.<br>
+	 * This value is used to determine target priority during threat calculations.
+	 * @return the current {@code long} value of {@code _hateTotal}.
 	 */
 	public long getHate()
 	{
@@ -121,11 +116,10 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Adds hate to this entry.
-	 * <p>
-	 * Positive values are capped to {@link #LIMIT}. Negative values are applied as-is.
-	 * </p>
-	 * @param value the hate delta to add
+	 * Increases the total hate value for this aggressor.<br>
+	 * This method handles both positive and negative increments.<br>
+	 * The total value is capped at {@code LIMIT}.
+	 * @param value the amount of hate to add
 	 */
 	public void addHate(long value)
 	{
@@ -145,7 +139,8 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Resets hate to zero.
+	 * Resets the accumulated hate value to {@code 0}.<br>
+	 * This method clears the threat history for the current aggressor.
 	 */
 	public void stopHate()
 	{
@@ -153,17 +148,11 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Validates whether the stored hate should remain active for the current owner context.
-	 * <p>
-	 * Hate is reset when:
-	 * </p>
-	 * <ul>
-	 * <li>Owner or aggressor is null.</li>
-	 * <li>Aggressor is dead or not spawned.</li>
-	 * <li>Aggressor is outside the owner's surrounding region.</li>
-	 * </ul>
-	 * @param owner the NPC/creature owning this aggro list
-	 * @return the current hate value after validation
+	 * Validates the hate value based on the current state of the attacker and owner.<br>
+	 * This method resets {@code _hateTotal} to {@code 0} if the attacker is null, dead, or not spawned.<br>
+	 * It also resets the value if the {@code owner} is not in the surrounding region of the attacker.
+	 * @param owner The creature being targeted by the aggressor.
+	 * @return The current hate total if all conditions are met, otherwise {@code 0}.
 	 */
 	public long checkHate(Creature owner)
 	{
@@ -174,7 +163,7 @@ public class AggroInfo
 			return 0;
 		}
 		
-		if (attacker.isAlikeDead())
+		if (attacker.isAlikeDead() && !(attacker.isPlayer() && attacker.asPlayer().isFakeDeathSeenBy(owner)))
 		{
 			_hateTotal = 0;
 			return 0;
@@ -195,8 +184,10 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Hash is based on the aggressor object id.
-	 * @return the aggressor object id, or {@code 0} if aggressor is null
+	 * Returns a hash code value for this object.<br>
+	 * This method uses the {@code _aggressor} ID to generate the result.<br>
+	 * It returns {@code 0} if the aggressor is {@code null}.
+	 * @return The calculated hash code as an {@code int}.
 	 */
 	@Override
 	public int hashCode()
@@ -206,9 +197,12 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Equality is based on aggressor identity (same instance).
-	 * @param other the object to compare with
-	 * @return {@code true} if both entries reference the same aggressor instance
+	 * Compares this object with another object for equality.<br>
+	 * Two {@code AggroInfo} objects are considered equal if they refer to the same aggressor.<br>
+	 * This method returns {@code true} if both objects are the same instance or have the same attacker.<br>
+	 * It returns {@code false} if the other object is {@code null}, not an instance of {@code AggroInfo}, or has a different attacker.
+	 * @param other The object to compare this instance against.
+	 * @return {@code true} if the objects are equal, {@code false} otherwise.
 	 */
 	@Override
 	public boolean equals(Object other)
@@ -227,8 +221,9 @@ public class AggroInfo
 	}
 	
 	/**
-	 * Debug representation of this aggro entry.
-	 * @return a human-readable representation of aggressor, hate and damage
+	 * Returns a string representation of the {@code AggroInfo} object.<br>
+	 * This includes the attacker, hate total, and damage total.
+	 * @return A string describing the current state of this aggro entry.
 	 */
 	@Override
 	public String toString()

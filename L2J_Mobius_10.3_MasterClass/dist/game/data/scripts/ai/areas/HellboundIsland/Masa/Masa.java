@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This class defines the AI behavior and script logic for the {@code Masa} NPC.<br>
+ * It handles specific interactions and actions within the Hellbound Island area.
  * @author Notorion
  */
 public class Masa extends Script
@@ -42,21 +44,33 @@ public class Masa extends Script
 	private static final int DETECTION_RADIUS = 450;
 	private static final Set<Player> SEEN_PLAYERS = new HashSet<>();
 	
+	/**
+	 * Private constructor for the {@code Masa} class.<br>
+	 * It initializes the script by registering the NPC ID.<br>
+	 * This prevents other classes from creating new instances.
+	 */
 	private Masa()
 	{
 		addCreatureSeeId(MASA_NPC_ID);
 	}
 	
+	/**
+	 * Handles specific script events for the {@code Masa} NPC.<br>
+	 * It manages dialogue sequences and player tracking logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (npc != null)
 		{
 			if (event.equals("FIRST_MESSAGE"))
 			{
 				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.PLEASE_RETURN_THE_EXPERIMENT_SUBJECTS_TO_THEIR_ORIGINAL_FORM);
-				startQuestTimer("SECOND_MESSAGE", 5000, npc, player);
-				startQuestTimer("FORGET_PLAYER", 10000, npc, player);
+				startScriptTimer("SECOND_MESSAGE", 5000, npc, player);
+				startScriptTimer("FORGET_PLAYER", 10000, npc, player);
 			}
 			else if (event.equals("SECOND_MESSAGE"))
 			{
@@ -67,10 +81,15 @@ public class Masa extends Script
 				SEEN_PLAYERS.remove(player);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player} and within range.<br>
+	 * If it is a new player, it starts a quest timer for them.
+	 * @param npc The {@code Npc} that spotted the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -83,12 +102,17 @@ public class Masa extends Script
 				if (distance <= DETECTION_RADIUS)
 				{
 					SEEN_PLAYERS.add(player);
-					startQuestTimer("FIRST_MESSAGE", 0, npc, player);
+					startScriptTimer("FIRST_MESSAGE", 0, npc, player);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Masa} class.<br>
+	 * It initializes a new instance of the {@code Masa} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Masa();

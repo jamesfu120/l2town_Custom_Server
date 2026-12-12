@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.network.serverpackets.PvpBookList;
 
 /**
+ * This class handles the client-side packet for receiving a list of PvP books.<br>
+ * It processes data sent from {@code PvpBookList} to update the user interface.
  * @author JoeAlisson
  */
 public class ExPvpBookList extends ClientPacket

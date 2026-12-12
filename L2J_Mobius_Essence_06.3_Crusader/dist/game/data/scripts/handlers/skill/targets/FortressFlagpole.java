@@ -25,17 +25,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target fortress flagpole
+ * Handles the logic for targeting a fortress flagpole.<br>
+ * This class allows skills to interact with specific flagpole objects in the game world.
  * @author Nik
  */
 public class FortressFlagpole implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the specific {@code TargetType} for this handler.<br>
+	 * This identifies the target as a fortress flagpole.
+	 * @return The {@code TargetType} associated with this class.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.FORTRESS_FLAGPOLE;
 	}
 	
+	/**
+	 * Determines the valid target for a specific skill action.<br>
+	 * This method checks if the selected object is a flagpole within a fortress zone.<br>
+	 * It returns {@code null} if the target is invalid.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently being targeted by the player.
+	 * @param skill The {@code Skill} being used to determine targeting logic.
+	 * @param forceUse Whether to ignore certain restrictions when using the skill.
+	 * @param dontMove Whether the creature should remain stationary during the action.
+	 * @param sendMessage Whether to notify the player if the target is invalid.
+	 * @return The validated {@code WorldObject} or {@code null} if no valid target exists.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

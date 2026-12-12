@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of elemental attributes from XML configuration files.<br>
+ * It maps specific {@code AttributeType} values to their corresponding elemental properties for items and creatures.
  * @author Mobius
  */
 public class ElementalAttributeData implements IXmlReader
@@ -99,11 +101,19 @@ public class ElementalAttributeData implements IXmlReader
 	};	
 	/* @formatter:on */
 	
+	/**
+	 * Initializes a new instance of {@code ElementalAttributeData}.<br>
+	 * This constructor automatically calls the {@code load()} method.
+	 */
 	protected ElementalAttributeData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the elemental attribute data from the XML file.<br>
+	 * This method clears existing data and populates the internal map.
+	 */
 	@Override
 	public void load()
 	{
@@ -112,6 +122,13 @@ public class ElementalAttributeData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + ELEMENTAL_ITEMS.size() + " elemental attribute items.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load elemental item data.<br>
+	 * This method iterates through all items in the XML file.<br>
+	 * It populates the internal map with valid items found in {@code ItemData}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -130,6 +147,13 @@ public class ElementalAttributeData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves the {@code AttributeType} associated with a specific item.<br>
+	 * It looks up the item in the internal cache using its ID.<br>
+	 * If no matching item is found, it returns {@code AttributeType.NONE}.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The {@code AttributeType} of the item or {@code AttributeType.NONE} if not found.
+	 */
 	public AttributeType getItemElement(int itemId)
 	{
 		final ElementalItemHolder item = ELEMENTAL_ITEMS.get(itemId);
@@ -141,11 +165,24 @@ public class ElementalAttributeData implements IXmlReader
 		return AttributeType.NONE;
 	}
 	
+	/**
+	 * Retrieves the elemental data for a specific item.<br>
+	 * This method looks up the {@code ElementalItemHolder} using the provided ID.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The {@code ElementalItemHolder} associated with the ID, or {@code null} if not found.
+	 */
 	public ElementalItemHolder getItemElemental(int itemId)
 	{
 		return ELEMENTAL_ITEMS.get(itemId);
 	}
 	
+	/**
+	 * Retrieves the maximum level for an elemental item.<br>
+	 * It looks up the item using the provided {@code itemId}.<br>
+	 * Returns -1 if the item is not found.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return The maximum level as an {@code int}, or -1 if invalid.
+	 */
 	public int getMaxElementLevel(int itemId)
 	{
 		final ElementalItemHolder item = ELEMENTAL_ITEMS.get(itemId);
@@ -157,6 +194,13 @@ public class ElementalAttributeData implements IXmlReader
 		return -1;
 	}
 	
+	/**
+	 * Checks if an item can be modified using a specific stone.<br>
+	 * It verifies the item's elementable status and compatibility with the stone type.
+	 * @param targetItem The {@code Item} to check.
+	 * @param stoneId The unique identifier for the stone.
+	 * @return {@code true} if the item can be modified, otherwise {@code false}.
+	 */
 	public boolean isElementableWithStone(Item targetItem, int stoneId)
 	{
 		if (!targetItem.isElementable())
@@ -164,14 +208,26 @@ public class ElementalAttributeData implements IXmlReader
 			return false;
 		}
 		
-		if ((ELEMENTAL_ITEMS.get(stoneId).getType() == ElementalItemType.JEWEL) && (targetItem.getTemplate().getCrystalType() != CrystalType.R110) && (targetItem.getTemplate().getCrystalType() != CrystalType.L))
+		if (ELEMENTAL_ITEMS.get(stoneId).getType() == ElementalItemType.JEWEL)
 		{
-			return false;
+			final CrystalType crystalType = targetItem.getTemplate().getCrystalType();
+			if ((crystalType != CrystalType.R110) && (crystalType != CrystalType.L))
+			{
+				return false;
+			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Checks if an elemental upgrade attempt is successful.<br>
+	 * It calculates the success chance based on the item type and stone type.<br>
+	 * If no specific chance is defined, it returns {@code true}.
+	 * @param item The {@code Item} being upgraded.
+	 * @param stoneId The ID of the stone used for the upgrade.
+	 * @return {@code true} if the upgrade succeeds, {@code false} otherwise.
+	 */
 	public boolean isSuccess(Item item, int stoneId)
 	{
 		int row = -1;
@@ -257,6 +313,11 @@ public class ElementalAttributeData implements IXmlReader
 		return true;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ElementalAttributeData}.<br>
+	 * This method provides global access to the loaded elemental data.
+	 * @return The singleton instance of {@code ElementalAttributeData}.
+	 */
 	public static ElementalAttributeData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

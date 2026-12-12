@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.NpcBuffers;
 
@@ -27,13 +31,23 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * @author UnAfraid
+ * This class handles the artificial intelligence for NPCs that provide buffs to other entities.<br>
+ * It manages the logic for casting {@code Skill} effects and maintaining active {@code BuffInfo} states.
+ * @author UnAfraid, Mobius
  */
 public class NpcBufferAI implements Runnable
 {
 	private final Npc _npc;
+	private static final int SPECIAL_CHRISTMAS_TREE = 13007;
+	
 	private final NpcBufferSkillData _skillData;
 	
+	/**
+	 * Initializes a new instance of the {@code NpcBufferAI} class.<br>
+	 * This constructor sets up the required NPC and skill data for the AI task.
+	 * @param npc The {@code Npc} entity that will perform the buffering action.
+	 * @param skill The {@code NpcBufferSkillData} containing the specific skill details.
+	 */
 	protected NpcBufferAI(Npc npc, NpcBufferSkillData skill)
 	{
 		_npc = npc;
@@ -50,6 +64,13 @@ public class NpcBufferAI implements Runnable
 		
 		if ((_npc.getSummoner() == null) || !_npc.getSummoner().isPlayer())
 		{
+			return;
+		}
+		
+		// The Special Christmas Tree has no effect in peace zones.
+		if ((_npc.getId() == SPECIAL_CHRISTMAS_TREE) && _npc.isInsideZone(ZoneId.PEACE))
+		{
+			ThreadPool.schedule(this, _skillData.getDelay());
 			return;
 		}
 		
@@ -117,10 +138,13 @@ public class NpcBufferAI implements Runnable
 	}
 	
 	/**
-	 * Verifies if the character is an friend and can be affected by positive effect.
-	 * @param player the player
-	 * @param target the target
-	 * @return {@code true} if target can be affected by positive effect, {@code false} otherwise
+	 * Checks if a {@code Player} is friendly toward a specific {@code Creature}.<br>
+	 * This method returns {@code true} if the targets are the same person.<br>
+	 * It also checks for shared party, channel, clan, ally, or siege status.<br>
+	 * If none of these conditions are met, it returns {@code false}.
+	 * @param player The {@code Player} to check.
+	 * @param target The {@code Creature} being checked against the player.
+	 * @return {@code true} if the entities are friendly, otherwise {@code false}.
 	 */
 	private boolean isFriendly(Player player, Creature target)
 	{
@@ -162,10 +186,12 @@ public class NpcBufferAI implements Runnable
 	}
 	
 	/**
-	 * Verifies if the character is an enemy and can be affected by negative effect.
-	 * @param player the player
-	 * @param target the target
-	 * @return {@code true} if target can be affected by negative effect, {@code false} otherwise
+	 * Checks if a specific {@code Creature} is considered an enemy of a {@code Player}.<br>
+	 * This method evaluates friendship, tamed beast ownership, and monster status.<br>
+	 * It also checks for PvP flags, karma, war status, and zone restrictions.
+	 * @param player The {@code Player} performing the check.
+	 * @param target The {@code Creature} being checked as a potential enemy.
+	 * @return {@code true} if the target is an enemy, {@code false} otherwise.
 	 */
 	private boolean isEnemy(Player player, Creature target)
 	{

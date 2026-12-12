@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available party matches.<br>
+ * It contains the necessary data for the client to display matching options.
  * @author Mobius
  */
 public class PartyMatchList extends ServerPacket
 {
 	private final Collection<Player> _players;
 	
+	/**
+	 * Creates a new {@code PartyMatchList} object.<br>
+	 * This constructor initializes the list of players for a party match.
+	 * @param players The collection of {@code Player} objects to include in the match.
+	 */
 	public PartyMatchList(Collection<Player> players)
 	{
 		_players = players;

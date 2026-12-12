@@ -8,6 +8,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55193" level="1" /> <!-- Sealed Rune Lv. 1 -->
 		</skills>
@@ -20,6 +21,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55194" level="1" /> <!-- Sealed Rune Lv. 2 -->
 		</skills>
@@ -32,6 +34,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55195" level="1" /> <!-- Sealed Rune Lv. 3 -->
 		</skills>
@@ -44,6 +47,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55196" level="1" /> <!-- Sealed Rune Lv. 4 -->
 		</skills>
@@ -56,6 +60,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55197" level="1" /> <!-- Sealed Rune Lv. 5 -->
 		</skills>
@@ -68,6 +73,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55198" level="1" /> <!-- Sealed Rune Lv. 6 -->
 		</skills>
@@ -80,6 +86,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55199" level="1" /> <!-- Sealed Rune Lv. 7 -->
 		</skills>
@@ -92,6 +99,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55200" level="1" /> <!-- Sealed Rune Lv. 8 -->
 		</skills>
@@ -104,6 +112,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55201" level="1" /> <!-- Sealed Rune Lv. 9 -->
 		</skills>
@@ -116,6 +125,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55202" level="1" /> <!-- Sealed Rune Lv. 10 -->
 		</skills>
@@ -128,6 +138,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55203" level="1" /> <!-- Sealed Rune Lv. 11 -->
 		</skills>
@@ -140,6 +151,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55204" level="1" /> <!-- Sealed Rune Lv. 12 -->
 		</skills>
@@ -152,6 +164,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55205" level="1" /> <!-- Sealed Rune Lv. 13 -->
 		</skills>
@@ -163,6 +176,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70014" name="Sealed Rune Lv. 15" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -171,6 +185,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70015" name="Sealed Rune Lv. 16" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -179,6 +194,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70016" name="Sealed Rune Lv. 17" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -187,6 +203,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70017" name="Sealed Rune Lv. 18" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -195,6 +212,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70018" name="Sealed Rune Lv. 19" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -203,6 +221,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70019" name="Sealed Rune Lv. 20" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -211,6 +230,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70020" name="Clan's Supplies" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -224,6 +244,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="1" max="1" chance="100" /> <!-- Daily Coin - Not Available -->
 			<item id="70025" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Not Available -->
@@ -241,6 +262,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="2" max="4" chance="100" /> <!-- Daily Coin - Not Available -->
 			<item id="70026" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Not Available -->
@@ -258,6 +280,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="4" max="6" chance="100" /> <!-- Daily Coin - Not Available -->
 			<item id="70027" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Not Available -->
@@ -275,6 +298,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="70024" min="6" max="8" chance="100" /> <!-- Daily Coin - Not Available -->
 			<item id="70028" min="1" max="1" chance="100" /> <!-- Clan's Special Supplies - Not Available -->
@@ -288,6 +312,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70025" name="Clan's Special Supplies" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -300,6 +325,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55172" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -315,6 +341,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55173" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -330,6 +357,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55174" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -345,6 +373,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55175" level="1" /> <!-- Clan's Special Supplies -->
 		</skills>
@@ -361,6 +390,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55176" level="1" /> <!-- Yellow Talisman - P. Atk. -->
 		</skills>
@@ -377,6 +407,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55177" level="1" /> <!-- Yellow Talisman - Atk. Spd. -->
 		</skills>
@@ -393,6 +424,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55178" level="1" /> <!-- Yellow Talisman - M. Def. -->
 		</skills>
@@ -409,6 +441,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55179" level="1" /> <!-- Yellow Talisman - M. Atk. -->
 		</skills>
@@ -425,6 +458,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55180" level="1" /> <!-- Yellow Talisman - Casting Spd. -->
 		</skills>
@@ -441,6 +475,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55181" level="1" /> <!-- Yellow Talisman - P. Accuracy -->
 		</skills>
@@ -457,6 +492,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55182" level="1" /> <!-- Yellow Talisman - P. Def. -->
 		</skills>
@@ -473,6 +509,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55183" level="1" /> <!-- Yellow Talisman - Speed -->
 		</skills>
@@ -489,6 +526,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55184" level="1" /> <!-- Yellow Talisman - P. Evasion. -->
 		</skills>
@@ -505,6 +543,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55185" level="1" /> <!-- Yellow Talisman: Healing -->
 		</skills>
@@ -521,6 +560,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="talisman" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55186" level="1" /> <!-- Blue Talisman - Invisibility -->
 		</skills>
@@ -631,6 +671,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70047" name="Instant Acceleration Potion" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Greatly increases Speed for a short time. -->
@@ -640,6 +681,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55213" level="1" /> <!-- Instant Acceleration Potion -->
 		</skills>
@@ -654,6 +696,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55214" level="1" /> <!-- Scroll of Escape: Mithril Mines' Entrance -->
 		</skills>
@@ -668,6 +711,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55215" level="1" /> <!-- Scroll of Escape: Entrance to the School of Dark Arts -->
 		</skills>
@@ -682,6 +726,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55216" level="1" /> <!-- Scroll of Escape: Entrance to Orc Barracks -->
 		</skills>
@@ -696,6 +741,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55217" level="1" /> <!-- Scroll of Escape: Entrance to Ruins of Agony -->
 		</skills>
@@ -710,6 +756,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55218" level="1" /> <!-- Scroll of Escape: Entrance to Ruins of Despair -->
 		</skills>
@@ -724,6 +771,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55219" level="1" /> <!-- Scroll of Escape: Abandoned Camp -->
 		</skills>
@@ -738,6 +786,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55220" level="1" /> <!-- Scroll of Escape: Entrance to Ant Nest -->
 		</skills>
@@ -752,6 +801,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55221" level="1" /> <!-- Scroll of Escape: Entrance to Cruma Tower -->
 		</skills>
@@ -766,6 +816,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55222" level="1" /> <!-- Scroll of Escape: Death Pass -->
 		</skills>
@@ -780,6 +831,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55223" level="1" /> <!-- Scroll of Escape: Dragon Valley's Crossroads -->
 		</skills>
@@ -794,6 +846,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55224" level="1" /> <!-- Scroll of Escape: Entrance to Antharas' Lair -->
 		</skills>
@@ -808,6 +861,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55225" level="1" /> <!-- Scroll of Escape: Outlaw Forest -->
 		</skills>
@@ -822,6 +876,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55226" level="1" /> <!-- Scroll of Escape: Alligator Island -->
 		</skills>
@@ -836,6 +891,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55227" level="1" /> <!-- Scroll of Escape: Entrance to Forgotten Temple -->
 		</skills>
@@ -850,6 +906,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55228" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -864,6 +921,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55229" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -878,6 +936,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55230" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -892,6 +951,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55231" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -906,6 +966,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55232" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -920,6 +981,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55233" level="1" /> <!-- Scroll of Escape: Talking Island Village -->
 		</skills>
@@ -934,6 +996,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70069" name="Scroll: Intense Slasher - Lv. 1" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Inflicts physical damage by using the intense spirit power. Required level: 20. -->
@@ -1401,6 +1464,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="70094" name="XP Rune 100%" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Available for 2 h. When in inventory, acquired XP/ SP while hunting +100%. -->
@@ -1430,6 +1494,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">19</stat>
 		</stats>
@@ -1446,6 +1511,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">47</stat>
 		</stats>
@@ -1462,6 +1528,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">29</stat>
 		</stats>
@@ -1477,6 +1544,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">23</stat>
 		</stats>
@@ -1493,6 +1561,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">30</stat>
 			<stat type="maxMp">67</stat>

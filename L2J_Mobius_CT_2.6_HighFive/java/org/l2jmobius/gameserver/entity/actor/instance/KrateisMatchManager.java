@@ -30,17 +30,31 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPVPMatchCCRetire;
 
 /**
+ * Manages the lifecycle and logic of {@code KrateiArena} matches.<br>
+ * It handles match initialization, player participation, and state transitions for the Krateis Cube content.
  * @author LordWinter
  */
 public class KrateisMatchManager extends Folk
 {
 	private int _arenaId = 0;
 	
+	/**
+	 * Creates a new instance of {@code KrateisMatchManager}.<br>
+	 * This constructor initializes the manager using a specific NPC template.
+	 * @param template The {@code NpcTemplate} used to create this manager.
+	 */
 	public KrateisMatchManager(NpcTemplate template)
 	{
 		super(template);
 	}
 	
+	/**
+	 * Handles special bypass commands for the Krateis Cube arena.<br>
+	 * This method processes teleportation requests to and from the arena.<br>
+	 * It also validates if a {@code Player} meets the requirements to enter.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command received from the client.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -89,6 +103,13 @@ public class KrateisMatchManager extends Folk
 		}
 	}
 	
+	/**
+	 * Retrieves the file path for a specific HTML template.<br>
+	 * This method constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param val A numeric value used to determine the specific sub-path.
+	 * @return A {@code String} representing the full file path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int val)
 	{
@@ -106,11 +127,21 @@ public class KrateisMatchManager extends Folk
 		return "data/html/krateisCube/" + pom + ".htm";
 	}
 	
+	/**
+	 * Sets the unique identifier for the current arena.<br>
+	 * This value is used to track which specific match is active.
+	 * @param id The {@code int} ID of the arena to set.
+	 */
 	public void setArenaId(int id)
 	{
 		_arenaId = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the current arena.<br>
+	 * This value is used to identify which specific match instance is active.
+	 * @return The {@code int} ID of the arena.
+	 */
 	public int getArenaId()
 	{
 		return _arenaId;

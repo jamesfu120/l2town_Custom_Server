@@ -8,6 +8,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93501" name="Zubei's Breastplate" additionalName="Imprint" type="Armor">
 		<set name="icon" val="icon.armor_t64_u_i00" />
@@ -988,6 +989,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93501" min="1" max="1" chance="25" /> <!-- Zubei's Breastplate - Imprint -->
 			<item id="93501" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Breastplate - Imprint -->
@@ -1010,6 +1012,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93502" min="1" max="1" chance="25" /> <!-- Blue Wolf Breastplate - Imprint -->
 			<item id="93502" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Breastplate - Imprint -->
@@ -1032,6 +1035,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93503" min="1" max="1" chance="25" /> <!-- Zubei's Gaiters - Imprint -->
 			<item id="93503" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gaiters - Imprint -->
@@ -1054,6 +1058,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93504" min="1" max="1" chance="25" /> <!-- Avadon Breastplate - Imprint -->
 			<item id="93504" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Breastplate - Imprint -->
@@ -1076,6 +1081,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93505" min="1" max="1" chance="25" /> <!-- Avadon Gaiters - Imprint -->
 			<item id="93505" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gaiters - Imprint -->
@@ -1098,6 +1104,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93506" min="1" max="1" chance="25" /> <!-- Blue Wolf Gaiters - Imprint -->
 			<item id="93506" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gaiters - Imprint -->
@@ -1120,6 +1127,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93507" min="1" max="1" chance="25" /> <!-- Doom Plate Armor - Imprint -->
 			<item id="93507" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Plate Armor - Imprint -->
@@ -1142,6 +1150,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93508" min="1" max="1" chance="25" /> <!-- Zubei's Leather Shirt - Imprint -->
 			<item id="93508" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Leather Shirt - Imprint -->
@@ -1164,6 +1173,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93509" min="1" max="1" chance="25" /> <!-- Zubei's Leather Gaiters - Imprint -->
 			<item id="93509" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Leather Gaiters - Imprint -->
@@ -1186,6 +1196,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93510" min="1" max="1" chance="25" /> <!-- Avadon Leather Armor - Imprint -->
 			<item id="93510" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Leather Armor - Imprint -->
@@ -1208,6 +1219,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93511" min="1" max="1" chance="25" /> <!-- Blue Wolf Leather Armor - Imprint -->
 			<item id="93511" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Leather Armor - Imprint -->
@@ -1230,6 +1242,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93512" min="1" max="1" chance="25" /> <!-- Leather Armor of Doom - Imprint -->
 			<item id="93512" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Leather Armor of Doom - Imprint -->
@@ -1252,6 +1265,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93513" min="1" max="1" chance="25" /> <!-- Tunic of Zubei - Imprint -->
 			<item id="93513" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Tunic of Zubei - Imprint -->
@@ -1274,6 +1288,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93514" min="1" max="1" chance="25" /> <!-- Blue Wolf Tunic - Imprint -->
 			<item id="93514" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Tunic - Imprint -->
@@ -1296,6 +1311,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93515" min="1" max="1" chance="25" /> <!-- Tunic of Doom - Imprint -->
 			<item id="93515" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Tunic of Doom - Imprint -->
@@ -1318,6 +1334,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93516" min="1" max="1" chance="25" /> <!-- Stockings of Zubei - Imprint -->
 			<item id="93516" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Stockings of Zubei - Imprint -->
@@ -1340,6 +1357,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93517" min="1" max="1" chance="25" /> <!-- Blue Wolf Stockings - Imprint -->
 			<item id="93517" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Stockings - Imprint -->
@@ -1362,6 +1380,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93518" min="1" max="1" chance="25" /> <!-- Stockings of Doom - Imprint -->
 			<item id="93518" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Stockings of Doom - Imprint -->
@@ -1384,6 +1403,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93519" min="1" max="1" chance="25" /> <!-- Avadon Robe - Imprint -->
 			<item id="93519" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Robe - Imprint -->
@@ -1406,6 +1426,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93520" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets - Heavy Armor - Imprint -->
 			<item id="93520" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gauntlets - Heavy Armor - Imprint -->
@@ -1428,6 +1449,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93521" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets - Light Armor - Imprint -->
 			<item id="93521" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gauntlets - Light Armor - Imprint -->
@@ -1450,6 +1472,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93522" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets - Robe - Imprint -->
 			<item id="93522" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gauntlets - Robe - Imprint -->
@@ -1472,6 +1495,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93523" min="1" max="1" chance="25" /> <!-- Avadon Gloves - Heavy Armor - Imprint -->
 			<item id="93523" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gloves - Heavy Armor - Imprint -->
@@ -1494,6 +1518,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93524" min="1" max="1" chance="25" /> <!-- Avadon Gloves - Light Armor - Imprint -->
 			<item id="93524" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gloves - Light Armor - Imprint -->
@@ -1516,6 +1541,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93525" min="1" max="1" chance="25" /> <!-- Avadon Gloves - Robe - Imprint -->
 			<item id="93525" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gloves - Robe - Imprint -->
@@ -1538,6 +1564,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93526" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves - Heavy Armor - Imprint -->
 			<item id="93526" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gloves - Heavy Armor - Imprint -->
@@ -1560,6 +1587,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93527" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves - Light Armor - Imprint -->
 			<item id="93527" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gloves - Light Armor - Imprint -->
@@ -1582,6 +1610,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93528" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves - Robe - Imprint -->
 			<item id="93528" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gloves - Robe - Imprint -->
@@ -1604,6 +1633,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93529" min="1" max="1" chance="25" /> <!-- Doom Gloves - Heavy Armor - Imprint -->
 			<item id="93529" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Gloves - Heavy Armor - Imprint -->
@@ -1626,6 +1656,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93530" min="1" max="1" chance="25" /> <!-- Doom Gloves - Light Armor - Imprint -->
 			<item id="93530" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Gloves - Light Armor - Imprint -->
@@ -1648,6 +1679,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93531" min="1" max="1" chance="25" /> <!-- Doom Gloves - Robe - Imprint -->
 			<item id="93531" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Gloves - Robe - Imprint -->
@@ -1670,6 +1702,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93532" min="1" max="1" chance="25" /> <!-- Zubei's Boots - Heavy Armor - Imprint -->
 			<item id="93532" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Boots - Heavy Armor - Imprint -->
@@ -1692,6 +1725,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93533" min="1" max="1" chance="25" /> <!-- Zubei's Boots - Light Armor - Imprint -->
 			<item id="93533" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Boots - Light Armor - Imprint -->
@@ -1714,6 +1748,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93534" min="1" max="1" chance="25" /> <!-- Zubei's Boots - Robe - Imprint -->
 			<item id="93534" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Boots - Robe - Imprint -->
@@ -1736,6 +1771,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93535" min="1" max="1" chance="25" /> <!-- Avadon Boots - Heavy Armor - Imprint -->
 			<item id="93535" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Boots - Heavy Armor - Imprint -->
@@ -1758,6 +1794,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93536" min="1" max="1" chance="25" /> <!-- Avadon Boots - Light Armor - Imprint -->
 			<item id="93536" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Boots - Light Armor - Imprint -->
@@ -1780,6 +1817,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93537" min="1" max="1" chance="25" /> <!-- Avadon Boots - Robe - Imprint -->
 			<item id="93537" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Boots - Robe - Imprint -->
@@ -1802,6 +1840,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93538" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots - Heavy Armor - Imprint -->
 			<item id="93538" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Boots - Heavy Armor - Imprint -->
@@ -1824,6 +1863,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93539" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots - Light Armor - Imprint -->
 			<item id="93539" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Boots - Light Armor - Imprint -->
@@ -1846,6 +1886,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93540" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots - Robe - Imprint -->
 			<item id="93540" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Boots - Robe - Imprint -->
@@ -1868,6 +1909,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93541" min="1" max="1" chance="25" /> <!-- Doom Boots - Heavy Armor - Imprint -->
 			<item id="93541" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Boots - Heavy Armor - Imprint -->
@@ -1890,6 +1932,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93542" min="1" max="1" chance="25" /> <!-- Doom Boots - Light Armor - Imprint -->
 			<item id="93542" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Boots - Light Armor - Imprint -->
@@ -1912,6 +1955,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93543" min="1" max="1" chance="25" /> <!-- Doom Boots - Robe - Imprint -->
 			<item id="93543" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Boots - Robe - Imprint -->
@@ -1934,6 +1978,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93544" min="1" max="1" chance="25" /> <!-- Avadon Circlet - Heavy Armor - Imprint -->
 			<item id="93544" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Circlet - Heavy Armor - Imprint -->

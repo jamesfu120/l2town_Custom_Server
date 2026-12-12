@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Castle Siege Manager AI.
+ * This class manages the artificial intelligence for castle siege events.<br>
+ * It handles the logic and behavior of entities during these specific game activities.
  * @author St3eT
  */
 public class CastleSiegeManager extends Script
@@ -40,11 +41,24 @@ public class CastleSiegeManager extends Script
 		35559, // Schuttgart Castle
 	};
 	
+	/**
+	 * This is a private constructor for the {@code CastleSiegeManager} class.<br>
+	 * It initializes the script by registering the required NPC IDs.<br>
+	 * This method should not be called from outside this class.
+	 */
 	private CastleSiegeManager()
 	{
 		addFirstTalkId(SIEGE_MANAGER);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML message to display based on clan ownership.<br>
+	 * If no specific message is set, it registers the player for the siege.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} containing the HTML text to display or null.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -72,11 +86,22 @@ public class CastleSiegeManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the given {@code Npc} is currently involved in a siege.<br>
+	 * This method verifies if the castle associated with the {@code Npc} has an active siege.
+	 * @param npc The {@code Npc} to check.
+	 * @return {@code true} if a siege is in progress, {@code false} otherwise.
+	 */
 	private boolean isInSiege(Npc npc)
 	{
 		return npc.getCastle().getSiege().isInProgress();
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleSiegeManager} application.<br>
+	 * It initializes a new instance of the manager class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleSiegeManager();

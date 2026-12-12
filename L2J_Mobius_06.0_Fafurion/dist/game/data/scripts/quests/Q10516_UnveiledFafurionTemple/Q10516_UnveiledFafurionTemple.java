@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -67,7 +67,7 @@ public final class Q10516_UnveiledFafurionTemple extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "lionel_hunter_q10516_05.htm";
@@ -227,7 +227,7 @@ public final class Q10516_UnveiledFafurionTemple extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							giveItems(player, Inventory.ADENA_ID, 139671);
 							addExpAndSp(player, 5556186900L, 5556186);
 							showHtmlFile(player, "okayti_q10516_05.htm", npc);

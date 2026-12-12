@@ -26,8 +26,21 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.handler.AdminCommandHandler;
 import org.l2jmobius.gameserver.handler.IActionShiftHandler;
 
+/**
+ * Handles the logic for summoning entities via a shift-click action.<br>
+ * This class processes requests to spawn objects when a player interacts with them using {@code Shift} + Click.
+ */
 public class SummonShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the action when a player shift-clicks a {@code WorldObject}.<br>
+	 * If the {@code Player} is an administrator, it sets their target and sends a command.<br>
+	 * This method always returns {@code true}.
+	 * @param player The {@code Player} who performed the action.
+	 * @param target The {@code WorldObject} that was clicked.
+	 * @param interact A boolean indicating if the interaction was successful.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -45,6 +58,11 @@ public class SummonShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance associated with this action.<br>
+	 * This method returns a constant value from the {@code InstanceType} enum.
+	 * @return the {@code InstanceType} for this handler.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

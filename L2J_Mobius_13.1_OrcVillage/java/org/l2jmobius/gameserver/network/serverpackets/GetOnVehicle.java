@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it that an entity has mounted a vehicle.<br>
+ * It provides the necessary data for the client to update the visual state of the character.
  * @author Maktakien
  */
 public class GetOnVehicle extends ServerPacket
@@ -31,9 +33,11 @@ public class GetOnVehicle extends ServerPacket
 	private final Location _pos;
 	
 	/**
-	 * @param charObjId
-	 * @param boatObjId
-	 * @param pos
+	 * This packet handles a character boarding a vehicle.<br>
+	 * It sends the necessary data to the client to update the scene.
+	 * @param charObjId The unique identifier for the character.
+	 * @param boatObjId The unique identifier for the boat or vehicle.
+	 * @param pos The location where the action takes place.
 	 */
 	public GetOnVehicle(int charObjId, int boatObjId, Location pos)
 	{

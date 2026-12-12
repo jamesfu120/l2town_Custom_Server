@@ -25,10 +25,16 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to handle the maximum experience limit.<br>
+ * It informs the client about specific experience constraints.
  * @author Magik
  */
 public class ExMax extends ServerPacket
 {
+	/**
+	 * Constructs a new {@code ExMax} packet.<br>
+	 * This is the default constructor for the {@code ExMax} class.
+	 */
 	public ExMax()
 	{
 	}

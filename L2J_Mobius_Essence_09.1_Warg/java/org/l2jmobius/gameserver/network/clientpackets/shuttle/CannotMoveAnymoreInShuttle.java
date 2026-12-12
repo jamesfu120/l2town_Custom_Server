@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.shuttle.ExStopMoveInShuttle;
 
 /**
+ * This packet informs the client that a player can no longer move while inside a shuttle.<br>
+ * It is sent to synchronize the movement state between the server and the {@code Player}.
  * @author UnAfraid
  */
 public class CannotMoveAnymoreInShuttle extends ClientPacket

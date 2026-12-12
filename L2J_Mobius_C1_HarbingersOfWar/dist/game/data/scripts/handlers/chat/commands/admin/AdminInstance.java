@@ -1,150 +1,365 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.chat.commands.admin;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.StringTokenizer;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.l2jmobius.commons.util.StringUtil;
-import org.l2jmobius.gameserver.entity.WorldObject;
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.InstanceTemplate;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.mechanics.html.PageBuilder;
+import org.l2jmobius.gameserver.mechanics.html.PageResult;
+import org.l2jmobius.gameserver.mechanics.html.formatters.BypassParserFormatter;
+import org.l2jmobius.gameserver.mechanics.html.pagehandlers.NextPrevPageHandler;
+import org.l2jmobius.gameserver.mechanics.html.styles.ButtonsStyle;
+import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
+import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * @author evill33t, GodKratos
+ * Handles administrative commands specifically for {@code Instance} zones.<br>
+ * This class allows administrators to manage and interact with instance-specific data.
+ * @author St3eT, Mobius
  */
 public class AdminInstance implements IAdminCommandHandler
 {
 	private static final String[] ADMIN_COMMANDS =
 	{
-		"admin_setinstance",
-		"admin_createinstance",
-		"admin_destroyinstance",
-		"admin_listinstances"
+		"admin_instance",
+		"admin_instances",
+		"admin_instancelist",
+		"admin_instancecreate",
+		"admin_instanceteleport",
+		"admin_instancedestroy",
 	};
 	
+	private static final int[] IGNORED_TEMPLATES =
+	{
+		127, // Chamber of Delusion
+		128, // Chamber of Delusion
+		129, // Chamber of Delusion
+		130, // Chamber of Delusion
+		131, // Chamber of Delusion
+		132, // Chamber of Delusion
+		147, // Grassy Arena
+		149, // Heros's Vestiges Arena
+		150, // Orbis Arena
+		148, // Three Bridges Arena
+	};
+	
+	/**
+	 * Processes administrative commands related to instances.<br>
+	 * This method handles actions like creating, destroying, and teleporting to instances.
+	 * @param command The raw command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
-		final StringTokenizer st = new StringTokenizer(command);
-		st.nextToken();
+		final StringTokenizer st = new StringTokenizer(command, " ");
+		final String actualCommand = st.nextToken();
 		
-		// create new instance
-		if (command.startsWith("admin_createinstance"))
+		switch (actualCommand.toLowerCase())
 		{
-			final String[] parts = command.split(" ");
-			if ((parts.length != 3) || !StringUtil.isNumeric(parts[2]))
+			case "admin_instance":
+			case "admin_instances":
 			{
-				activeChar.sendSysMessage("Example: //createinstance <id> <templateId> - ids => 300000 are reserved for dynamic instances");
+				final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
+				html.setFile(activeChar, "data/html/admin/instances.htm");
+				html.replace("%instCount%", InstanceManager.getInstance().getInstances().size());
+				html.replace("%tempCount%", InstanceManager.getInstance().getInstanceTemplates().size());
+				activeChar.sendPacket(html);
+				break;
 			}
-			else
+			case "admin_instancelist":
 			{
-				try
+				final int templateId = parseInt(command, "id", -1);
+				if (templateId != -1)
 				{
-					final int id = Integer.parseInt(parts[1]);
-					if ((id < 300000) && InstanceManager.getInstance().createInstanceFromTemplate(id, Integer.parseInt(parts[2])))
+					sendTemplateDetails(activeChar, templateId);
+				}
+				else
+				{
+					final int page = parseInt(command, "page", 0);
+					sendTemplateList(activeChar, page);
+				}
+				break;
+			}
+			case "admin_instancecreate":
+			{
+				final int templateId = StringUtil.parseNextInt(st, 0);
+				final InstanceTemplate template = InstanceManager.getInstance().getInstanceTemplate(templateId);
+				if (template != null)
+				{
+					final String enterGroup = st.hasMoreTokens() ? st.nextToken() : "Alone";
+					final List<Player> members = new ArrayList<>();
+					
+					switch (enterGroup)
 					{
-						activeChar.sendSysMessage("Instance created.");
-					}
-					else
-					{
-						activeChar.sendSysMessage("Failed to create instance.");
+						case "Alone":
+						{
+							members.add(activeChar);
+							break;
+						}
+						case "Party":
+						{
+							if (activeChar.isInParty())
+							{
+								members.addAll(activeChar.getParty().getMembers());
+							}
+							else
+							{
+								members.add(activeChar);
+							}
+							break;
+						}
+						case "CommandChannel":
+						{
+							if (activeChar.isInCommandChannel())
+							{
+								members.addAll(activeChar.getParty().getCommandChannel().getMembers());
+							}
+							else if (activeChar.isInParty())
+							{
+								members.addAll(activeChar.getParty().getMembers());
+							}
+							else
+							{
+								members.add(activeChar);
+							}
+							break;
+						}
+						default:
+						{
+							activeChar.sendSysMessage("Wrong enter group usage! Please use those values: Alone, Party or CommandChannel.");
+							return true;
+						}
 					}
 					
+					final Instance instance = InstanceManager.getInstance().createInstance(template, activeChar);
+					final Location loc = instance.getEnterLocation();
+					if (loc != null)
+					{
+						for (Player player : members)
+						{
+							instance.addAllowed(player);
+							player.teleToLocation(loc, instance);
+						}
+					}
+					
+					sendTemplateDetails(activeChar, instance.getTemplateId());
+				}
+				else
+				{
+					activeChar.sendSysMessage("Wrong parameters! Please try again.");
 					return true;
 				}
-				catch (Exception e)
+				break;
+			}
+			case "admin_instanceteleport":
+			{
+				final Instance instance = InstanceManager.getInstance().getInstance(StringUtil.parseNextInt(st, -1));
+				if (instance != null)
 				{
-					activeChar.sendSysMessage("Failed loading: " + parts[1] + " " + parts[2]);
-					return false;
+					final Location loc = instance.getEnterLocation();
+					if (loc != null)
+					{
+						if (!instance.isAllowed(activeChar))
+						{
+							instance.addAllowed(activeChar);
+						}
+						
+						activeChar.teleToLocation(loc, false);
+						activeChar.setInstance(instance);
+						sendTemplateDetails(activeChar, instance.getTemplateId());
+					}
 				}
+				break;
 			}
-		}
-		else if (command.startsWith("admin_listinstances"))
-		{
-			int counter = 0;
-			for (Instance instance : InstanceManager.getInstance().getInstances().values())
+			case "admin_instancedestroy":
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(instance.getId());
-				if (world != null)
+				final Instance instance = InstanceManager.getInstance().getInstance(StringUtil.parseNextInt(st, -1));
+				if (instance != null)
 				{
-					counter++;
-					activeChar.sendSysMessage("Id: " + instance.getId() + " Name: " + InstanceManager.getInstance().getInstanceIdName(world.getTemplateId()));
+					instance.getPlayers().forEach(player -> player.sendMessage("Your instance has been destroyed by Game Master!"));
+					activeChar.sendSysMessage("You destroyed Instance " + instance.getId() + " with " + instance.getPlayersCount() + " players inside.");
+					instance.destroy();
+					sendTemplateDetails(activeChar, instance.getTemplateId());
 				}
-			}
-			
-			if (counter == 0)
-			{
-				activeChar.sendSysMessage("No active instances.");
-			}
-		}
-		else if (command.startsWith("admin_setinstance"))
-		{
-			try
-			{
-				final int val = Integer.parseInt(st.nextToken());
-				if (InstanceManager.getInstance().getInstance(val) == null)
-				{
-					activeChar.sendSysMessage("Instance " + val + " does not exist.");
-					return false;
-				}
-				
-				final WorldObject target = activeChar.getTarget();
-				if ((target == null) || target.isSummon()) // Don't separate summons from masters
-				{
-					activeChar.sendSysMessage("Incorrect target.");
-					return false;
-				}
-				
-				target.setInstanceId(val);
-				if (target.isPlayer())
-				{
-					final Player player = target.asPlayer();
-					player.sendMessage("Admin set your instance to:" + val);
-					player.teleToLocation(player.getLocation());
-				}
-				
-				activeChar.sendSysMessage("Moved " + target.getName() + " to instance " + target.getInstanceId() + ".");
-				return true;
-			}
-			catch (Exception e)
-			{
-				activeChar.sendSysMessage("Use //setinstance id");
-			}
-		}
-		else if (command.startsWith("admin_destroyinstance"))
-		{
-			try
-			{
-				final int val = Integer.parseInt(st.nextToken());
-				InstanceManager.getInstance().destroyInstance(val);
-				activeChar.sendSysMessage("Instance destroyed");
-			}
-			catch (Exception e)
-			{
-				activeChar.sendSysMessage("Use //destroyinstance id");
+				break;
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Sends the details of a specific instance template to a player.<br>
+	 * It displays information like duration and active worlds.<br>
+	 * It also lists all active instances for that template with teleport and destroy buttons.<br>
+	 * If the template does not exist, an error message is sent to the player.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param templateId The unique identifier of the instance template to display.
+	 */
+	private void sendTemplateDetails(Player player, int templateId)
+	{
+		if (InstanceManager.getInstance().getInstanceTemplate(templateId) != null)
+		{
+			final InstanceTemplate template = InstanceManager.getInstance().getInstanceTemplate(templateId);
+			final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
+			final StringBuilder sb = new StringBuilder();
+			html.setFile(player, "data/html/admin/instances_detail.htm");
+			html.replace("%templateId%", template.getId());
+			html.replace("%templateName%", template.getName());
+			html.replace("%activeWorlds%", template.getWorldCount() + " / " + (template.getMaxWorlds() == -1 ? "Unlimited" : template.getMaxWorlds()));
+			html.replace("%duration%", template.getDuration() + " minutes");
+			html.replace("%emptyDuration%", TimeUnit.MILLISECONDS.toMinutes(template.getEmptyDestroyTime()) + " minutes");
+			html.replace("%ejectDuration%", template.getEjectTime() + " minutes");
+			html.replace("%removeBuff%", template.isRemoveBuffEnabled());
+			sb.append("<table border=0 cellpadding=2 cellspacing=0 bgcolor=\"363636\">");
+			sb.append("<tr>");
+			sb.append("<td fixwidth=\"83\"><font color=\"LEVEL\">Instance ID</font></td>");
+			sb.append("<td fixwidth=\"83\"><font color=\"LEVEL\">Teleport</font></td>");
+			sb.append("<td fixwidth=\"83\"><font color=\"LEVEL\">Destroy</font></td>");
+			sb.append("</tr>");
+			sb.append("</table>");
+			
+			InstanceManager.getInstance().getInstances().stream().filter(inst -> (inst.getTemplateId() == templateId)).sorted(Comparator.comparingInt(Instance::getPlayersCount)).forEach(instance ->
+			{
+				final int instanceId = instance.getId();
+				sb.append("<table border=0 cellpadding=2 cellspacing=0 bgcolor=\"363636\">");
+				sb.append("<tr>");
+				sb.append("<td fixwidth=\"83\">" + instanceId + "</td>");
+				sb.append("<td fixwidth=\"83\"><button value=\"Teleport!\" action=\"bypass -h admin_instanceteleport " + instanceId + "\" width=75 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+				sb.append("<td fixwidth=\"83\"><button value=\"Destroy!\" action=\"bypass -h admin_instancedestroy " + instanceId + "\" width=75 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+				sb.append("</tr>");
+				sb.append("</table>");
+			});
+			
+			html.replace("%instanceList%", sb.toString());
+			player.sendPacket(html);
+		}
+		else
+		{
+			player.sendMessage("Instance template with id " + templateId + " does not exist!");
+			onCommand("admin_instance", player);
+		}
+	}
+	
+	/**
+	 * Sends a paginated list of instance templates to the player.<br>
+	 * The list is sorted by world count in descending order.<br>
+	 * It excludes any templates defined in {@code IGNORED_TEMPLATES}.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param page The specific page number to display.
+	 */
+	private void sendTemplateList(Player player, int page)
+	{
+		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
+		html.setFile(player, "data/html/admin/instances_list.htm");
+		
+		final InstanceManager instManager = InstanceManager.getInstance();
+		final List<InstanceTemplate> templateList = instManager.getInstanceTemplates().stream().sorted(Comparator.comparingLong(InstanceTemplate::getWorldCount).reversed()).filter(template -> !ArrayUtil.contains(IGNORED_TEMPLATES, template.getId())).toList();
+		
+		// @formatter:off
+		final PageResult result = PageBuilder.newBuilder(templateList, 4, "bypass -h admin_instancelist")
+			.currentPage(page)
+			.pageHandler(NextPrevPageHandler.INSTANCE)
+			.formatter(BypassParserFormatter.INSTANCE)
+			.style(ButtonsStyle.INSTANCE)
+			.bodyHandler((pages, template, sb) ->
+		{
+			final String name = template.getName();
+			final int id = template.getId();
+			sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
+			sb.append("<tr><td align=center fixwidth=\"250\"><font color=\"LEVEL\">" + name + " (" + id + ")</font></td></tr>");
+			sb.append("</table>");
+
+			sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
+			sb.append("<tr>");
+			sb.append("<td align=center fixwidth=\"83\">Active worlds:</td>");
+			sb.append("<td align=center fixwidth=\"83\"></td>");
+			sb.append("<td align=center fixwidth=\"83\">" + template.getWorldCount() + " / " + (template.getMaxWorlds() == -1 ? "Unlimited" : template.getMaxWorlds()) + "</td>");
+			sb.append("</tr>");
+			
+			sb.append("<tr>");
+			sb.append("<td align=center fixwidth=\"83\">Detailed info:</td>");
+			sb.append("<td align=center fixwidth=\"83\"></td>");
+			sb.append("<td align=center fixwidth=\"83\"><button value=\"Show me!\" action=\"bypass -h admin_instancelist id=" + id + "\" width=\"85\" height=\"20\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sb.append("</tr>");
+			
+			
+			sb.append("</table>");
+			sb.append("<br>");
+		}).build();
+		// @formatter:on
+		
+		html.replace("%pages%", result.getPages() > 0 ? "<center><table width=\"100%\" cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table></center>" : "");
+		html.replace("%data%", result.getBodyTemplate().toString());
+		player.sendPacket(html);
+	}
+	
+	/**
+	 * Parses an integer value from a command string.<br>
+	 * It looks for a specific parameter name followed by an equals sign.<br>
+	 * If the value is not found or invalid, it returns the default value.
+	 * @param command The full command string to search within.
+	 * @param paramName The name of the parameter to extract.
+	 * @param defaultValue The value to return if parsing fails.
+	 * @return The parsed integer or the {@code defaultValue}.
+	 */
+	private int parseInt(String command, String paramName, int defaultValue)
+	{
+		final Pattern pattern = Pattern.compile(paramName + "=([^\\s]+)");
+		final Matcher matcher = pattern.matcher(command);
+		if (matcher.find())
+		{
+			try
+			{
+				return Integer.parseInt(matcher.group(1).trim());
+			}
+			catch (NumberFormatException e)
+			{
+				// Ignore and return default.
+			}
+		}
+		
+		return defaultValue;
+	}
+	
+	/**
+	 * Retrieves the list of available admin instance commands.<br>
+	 * This method returns the internal {@code ADMIN_COMMANDS} array.
+	 * @return An array of {@code String} objects containing all valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

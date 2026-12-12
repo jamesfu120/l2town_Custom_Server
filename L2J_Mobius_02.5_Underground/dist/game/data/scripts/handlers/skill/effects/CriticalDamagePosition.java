@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for applying critical damage based on a specific {@code Position}.<br>
+ * It determines how damage is calculated when an effect targets a particular area or coordinate.<br>
+ * Use this effect to modify skill outcomes depending on where the hit occurs.
  * @author Sdw, Mobius
  */
 public class CriticalDamagePosition extends AbstractEffect
@@ -38,18 +41,40 @@ public class CriticalDamagePosition extends AbstractEffect
 	private final double _amount;
 	private final Position _position;
 	
+	/**
+	 * Creates a new {@code CriticalDamagePosition} effect.<br>
+	 * This constructor initializes the damage amount and position from a set of parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CriticalDamagePosition(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 		_position = params.getEnum("position", Position.class, Position.FRONT);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies a critical damage multiplier to the {@code effected} creature.<br>
+	 * The change is based on the specific {@code Position} defined in this effect.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} used to trigger the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.getStat().mergePositionTypeValue(Stat.CRITICAL_DAMAGE, _position, (_amount / 100) + 1, MathUtil::mul);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the critical damage modifier from the {@code effected} creature.<br>
+	 * The calculation handles both standard removal and special cases for 100% resistance.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

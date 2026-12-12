@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExOlympiadMyRankingInfo;
 
 /**
+ * This packet is sent by the client to request information about the player's own Olympiad ranking.<br>
+ * It allows the game server to identify which specific ranking data needs to be returned to the user.
  * @author NviX
  */
 public class RequestOlympiadMyRankingInfo extends ClientPacket

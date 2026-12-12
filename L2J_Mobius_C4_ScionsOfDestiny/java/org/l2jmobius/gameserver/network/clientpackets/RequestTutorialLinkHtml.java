@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialCloseHtml;
 
+/**
+ * Handles a request from the client to retrieve the tutorial link in {@code HTML} format.<br>
+ * This packet is used to provide players with accessible documentation or guides.
+ */
 public class RequestTutorialLinkHtml extends ClientPacket
 {
 	private String _bypass;

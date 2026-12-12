@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
 /**
+ * Defines the different types of modes available for {@code Olympiad} events.<br>
+ * This enumeration is used to categorize and manage specific competition rules.
  * @author NasSeKa
  */
 public enum OlympiadMode

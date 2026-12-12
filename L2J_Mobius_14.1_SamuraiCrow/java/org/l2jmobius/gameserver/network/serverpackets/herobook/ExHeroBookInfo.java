@@ -29,11 +29,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about an extended hero book to the client.<br>
+ * It is used by {@code HeroBookManager} to synchronize specific book data.
  * @author Atronic
  */
 public class ExHeroBookInfo extends ServerPacket
 {
-	
+	/**
+	 * Creates a new instance of {@code ExHeroBookInfo}.<br>
+	 * This packet is used to send hero book information to the client.
+	 */
 	public ExHeroBookInfo()
 	{
 	}

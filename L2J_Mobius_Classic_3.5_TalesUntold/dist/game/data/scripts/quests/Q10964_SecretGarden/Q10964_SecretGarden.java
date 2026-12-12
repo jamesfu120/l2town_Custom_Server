@@ -34,7 +34,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
  * Secret Garden (10964)
- * @author RobikBobik
+ * @author RobikBobik, Mobius
  * @Note: Based on NA server September 2019
  */
 public class Q10964_SecretGarden extends Quest
@@ -87,12 +87,22 @@ public class Q10964_SecretGarden extends Quest
 		{
 			case "30332-01.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30289-01.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;

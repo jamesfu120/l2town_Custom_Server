@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeInfo;
 
 /**
+ * Handles the client request to join a specific siege.<br>
+ * This packet is used by players to enter a {@code Castle} for siege warfare.
  * @author KenM, JankisLT
  */
 public class RequestJoinSiege extends ClientPacket

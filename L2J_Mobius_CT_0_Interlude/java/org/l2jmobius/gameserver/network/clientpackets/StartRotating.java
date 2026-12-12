@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.StartRotation;
 
 /**
- * @version $Revision: 1.1.4.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to begin a rotation animation.<br>
+ * This packet triggers the {@code StartRotation} server response.
  */
 public class StartRotating extends ClientPacket
 {

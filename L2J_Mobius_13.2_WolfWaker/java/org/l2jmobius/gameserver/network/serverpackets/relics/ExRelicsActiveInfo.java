@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about active relics to the client.<br>
+ * It is used to synchronize the state of relic effects and statuses.
  * @author CostyKiller
  */
 public class ExRelicsActiveInfo extends ServerPacket
@@ -33,6 +35,12 @@ public class ExRelicsActiveInfo extends ServerPacket
 	private final int _relicId;
 	private final int _relicLevel;
 	
+	/**
+	 * Creates a new {@code ExRelicsActiveInfo} packet.<br>
+	 * This constructor initializes the active relic data.
+	 * @param relicId The unique identifier for the relic.
+	 * @param relicLevel The current level of the relic.
+	 */
 	public ExRelicsActiveInfo(int relicId, int relicLevel)
 	{
 		_relicId = relicId;

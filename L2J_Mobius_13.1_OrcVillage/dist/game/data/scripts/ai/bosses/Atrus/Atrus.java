@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
+ * This class defines the artificial intelligence behavior for the boss {@code Atrus}.<br>
+ * It handles the logic for its unique actions, skills, and movements during combat.
  * @author Tanatos
  */
 public class Atrus extends Script
@@ -46,6 +48,11 @@ public class Atrus extends Script
 	private static final long DESPAWN_DELAY = 1_200_000;
 	private Npc activeAtrus = null;
 	
+	/**
+	 * Private constructor for the {@code Atrus} class.<br>
+	 * This constructor initializes the boss spawn and kill IDs.<br>
+	 * It also schedules the spawning events and logs the schedule.
+	 */
 	private Atrus()
 	{
 		addSpawnId(ATRUS);
@@ -54,15 +61,22 @@ public class Atrus extends Script
 		LOGGER.info("Atrus will spawn every Tuesday and Thursday at " + ATRUS_TIME[0] + ":" + ATRUS_TIME[1] + ".");
 	}
 	
+	/**
+	 * Handles specific script events for the {@code Atrus} boss.<br>
+	 * This method manages spawning and despawning logic based on the provided event string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
 			case "spawnAtrus":
 			{
 				activeAtrus = addSpawn(ATRUS, ATRUS_SPAWN_LOC.getX(), ATRUS_SPAWN_LOC.getY(), ATRUS_SPAWN_LOC.getZ(), ATRUS_SPAWN_LOC.getHeading(), false, 0, false);
-				startQuestTimer("despawnAtrus", DESPAWN_DELAY, activeAtrus, null);
+				startScriptTimer("despawnAtrus", DESPAWN_DELAY, activeAtrus);
 				scheduleAtrus();
 				break;
 			}
@@ -77,16 +91,26 @@ public class Atrus extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} is first created.<br>
+	 * It applies the initial effects to the spawned entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		CHAOS_POWER.getSkill().applyEffects(npc, npc);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is defeated.<br>
+	 * It handles the logic for rewarding players and clearing the boss state.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Indicates if the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -94,6 +118,11 @@ public class Atrus extends Script
 		activeAtrus = null;
 	}
 	
+	/**
+	 * Calculates the next spawn time for the Atrus boss.<br>
+	 * It determines the correct day and time based on the current system clock.<br>
+	 * The method then starts a quest timer to trigger the spawn event.
+	 */
 	private void scheduleAtrus()
 	{
 		final Calendar now = Calendar.getInstance();
@@ -147,9 +176,14 @@ public class Atrus extends Script
 		now.set(Calendar.SECOND, 0);
 		now.set(Calendar.MILLISECOND, 0);
 		
-		startQuestTimer("spawnAtrus", now.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startScriptTimer("spawnAtrus", now.getTimeInMillis() - System.currentTimeMillis());
 	}
 	
+	/**
+	 * This is the entry point for the {@code Atrus} script.<br>
+	 * It initializes a new instance of the {@code Atrus} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Atrus();

@@ -90,6 +90,11 @@ public class Q10708_StrengthenTheBarrier extends Quest
 			}
 			case "33846-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, KEY, 1);
 				htmltext = event;

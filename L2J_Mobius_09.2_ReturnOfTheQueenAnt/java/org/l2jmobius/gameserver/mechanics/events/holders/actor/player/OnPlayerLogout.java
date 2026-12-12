@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} logs out of the game.<br>
+ * It holds the necessary data for handling logout logic within the {@code EventType} system.
  * @author UnAfraid
  */
 public class OnPlayerLogout implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code OnPlayerLogout} event.<br>
+	 * This method is called when a {@code Player} leaves the game.
+	 * @param player The {@code Player} object that triggered the logout event.
+	 */
 	public OnPlayerLogout(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the logout action.
+	 * @return The {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this logout event.
+	 */
 	@Override
 	public EventType getType()
 	{

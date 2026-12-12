@@ -22,6 +22,7 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -32,11 +33,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
- * Beast SpiritShot Handler
+ * Handles the logic for the Beast SpiritShot item.<br>
+ * This class manages how the item interacts with players and summons in the game world.
  * @author Tempy
  */
 public class BeastSpiritShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a SpiritShot item on a pet or servitor.<br>
+	 * This method checks if the user has an active summon and enough shots to proceed.<br>
+	 * It consumes the required amount of items and charges the shot for all eligible summons.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use should be forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -128,9 +139,10 @@ public class BeastSpiritShot implements IItemHandler
 			pet.chargeShot(shotType);
 			
 			// Visual effect change if player has equipped Sapphire level 3 or higher.
-			if (activeOwner.getActiveShappireJewel() != null)
+			final BroochJewel sapphire = activeOwner.getActiveSapphireJewel();
+			if (sapphire != null)
 			{
-				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, activeOwner.getActiveShappireJewel().getSkillId(), activeOwner.getActiveShappireJewel().getSkillLevel(), 0, 0), pet);
+				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), pet);
 			}
 			else
 			{
@@ -146,9 +158,10 @@ public class BeastSpiritShot implements IItemHandler
 				s.chargeShot(shotType);
 				
 				// Visual effect change if player has equipped Sapphire level 3 or higher.
-				if (activeOwner.getActiveShappireJewel() != null)
+				final BroochJewel sapphire = activeOwner.getActiveSapphireJewel();
+				if (sapphire != null)
 				{
-					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, activeOwner.getActiveShappireJewel().getSkillId(), activeOwner.getActiveShappireJewel().getSkillLevel(), 0, 0), s);
+					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), s);
 				}
 				else
 				{

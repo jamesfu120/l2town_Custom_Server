@@ -37,6 +37,7 @@
 	<admin command="buff" description="Apply a specific buff to the target player." accessLevel="100" />
 	<admin command="getbuffs" description="View active buffs on the target player." accessLevel="100" />
 	<admin command="getbuffs_ps" description="View passive buffs on the target player." accessLevel="100" />
+	<admin command="getbuffs_items" description="View passive skills that come from the target player's items." accessLevel="100" />
 	<admin command="stopbuff" description="Stop a specific buff to the target player." accessLevel="100" />
 	<admin command="stopallbuffs" description="Stop all buffs." accessLevel="100" />
 	<admin command="viewblockedeffects" description="View blocked effect types/slots for target." accessLevel="100" />
@@ -115,7 +116,6 @@
 	<admin command="find_account" description="Lists all characters belonging to specified account." accessLevel="30" />
 	<admin command="find_dualbox" description="Detect multiple characters logged in from the same IP (dualbox detection)." accessLevel="30" />
 	<admin command="strict_find_dualbox" description="Strict dualbox detection including connection tracing." accessLevel="30" />
-	<admin command="tracert" description="Shows network route information for targeted player." accessLevel="30" />
 	<admin command="settitle" description="Set or change the title of the targeted player." accessLevel="100" />
 	<admin command="changename" description="Change the name of the targeted player." accessLevel="100" />
 	<admin command="setsex" description="Change the gender of the targeted player." accessLevel="100" />
@@ -276,10 +276,24 @@
 	<admin command="createinstance" description="Create new instance from template." accessLevel="100" />
 	<admin command="destroyinstance" description="Destroy specified instance by ID." accessLevel="100" />
 	<admin command="listinstances" description="List all active instances with their IDs and names." accessLevel="100" />
+	<admin command="instance" description="Open instance management panel." accessLevel="100" />
+	<admin command="instances" description="Open instance management panel." accessLevel="100" />
+	<admin command="instancelist" description="List instance templates or show template details (id=)." accessLevel="100" />
+	<admin command="instancecreate" description="Create instance from template for self, party or command channel." accessLevel="100" />
+	<admin command="instanceteleport" description="Teleport to an active instance by ID." accessLevel="100" />
+	<admin command="instancedestroy" description="Destroy an active instance by ID." accessLevel="100" />
 
 	<!-- ADMIN INSTANCE ZONE -->
 	<admin command="instancezone" description="Check player instancezone." accessLevel="100" />
 	<admin command="instancezone_clear" description="Clear instancezone." accessLevel="100" />
+
+	<!-- ADMIN INVENTORY -->
+	<admin command="inventory" description="Shows items from target inventory." accessLevel="100" />
+	<admin command="show_inv" description="Shows items from target inventory." accessLevel="100" />
+	<admin command="delete_item" description="Removes the selected item from target inventory." accessLevel="100" />
+	<admin command="add_item_count" description="Adds the input count to selected item count in target inventory" accessLevel="100" />
+	<admin command="item_count_inc" description="Increases the selected item count in target inventory" accessLevel="100" />
+	<admin command="item_count_dec" description="Decreases the selected item count in target inventory" accessLevel="100" />
 
 	<!-- ADMIN INVUL -->
 	<admin command="invul" description="Set invulnerability for the admin character." accessLevel="30" />
@@ -320,6 +334,8 @@
 
 	<!-- ADMIN FAKE PLAYERS -->
 	<admin command="fakechat" description="Send a fake chat message appearing to come from a fake player." accessLevel="100" />
+	<admin command="spawnfake" description="Spawns a random fake player at your location." accessLevel="100" />
+	<admin command="fakeinfo" description="Shows the targeted fake player's equipment." accessLevel="100" />
 
 	<!-- ADMIN ONLINE -->
 	<admin command="online" description="Display a list of all currently online players." accessLevel="100" />
@@ -399,7 +415,7 @@
 	<admin command="list_siege_clans" description="List clans registered for the current siege." accessLevel="100" />
 	<admin command="clear_siege_list" description="Clear all registered siege clans." accessLevel="100" />
 	<admin command="move_defenders" description="Move defenders." accessLevel="100" />
-	<admin command="spawn_doors" description="Spawn or respawn all castle doors." accessLevel="100" />
+	<admin command="restore_doors" description="Restore all castle doors." accessLevel="100" />
 	<admin command="startsiege" description="Force start of the current siege." accessLevel="100" />
 	<admin command="endsiege" description="Force end of the current siege." accessLevel="100" />
 	<admin command="setsiegetime" description="Set siege time." accessLevel="100" />
@@ -449,8 +465,6 @@
 	<admin command="npc_index" description="Show list of NPCs by name prefix for spawning." accessLevel="100" />
 	<admin command="spawn_once" description="Spawn an NPC or monster only once, and it will not respawn after death." accessLevel="100" />
 	<admin command="show_npcs" description="Display a list of all current NPCs in the game world." accessLevel="100" />
-	<admin command="spawnnight" description="Spawn NPCs or monsters that are intended to appear during the night." accessLevel="100" />
-	<admin command="spawnday" description="Spawn NPCs or monsters that are intended to appear during the day." accessLevel="100" />
 	<admin command="instance_spawns" description="List all spawns in a specific instance." accessLevel="100" />
 	<admin command="list_spawns" description="List all spawn locations for a specific NPC." accessLevel="100" />
 	<admin command="list_positions" description="List positions of spawned NPCs and teleport options." accessLevel="100" />

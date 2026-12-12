@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of the {@code MagicalAbnormalResist} stat effect.<br>
+ * This class modifies a character's resistance to magical abnormal effects.<br>
+ * It extends {@code AbstractStatAddEffect} to manage these attribute changes.
  * @author Sdw
  */
 public class MagicalAbnormalResist extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code MagicalAbnormalResist} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalAbnormalResist(StatSet params)
 	{
 		super(params, Stat.ABNORMAL_RESIST_MAGICAL);

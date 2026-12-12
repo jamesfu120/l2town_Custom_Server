@@ -23,15 +23,28 @@ package org.l2jmobius.gameserver.entity.actor.request;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles requests sent by a {@code Player} to collect items from an object.<br>
+ * This request processes the logic for gathering rewards or loot.
  * @author Mobius
  */
 public class CollectionRequest extends AbstractRequest
 {
+	/**
+	 * Creates a new {@code CollectionRequest} for a specific player.<br>
+	 * This constructor initializes the request with the provided {@code Player} object.
+	 * @param player The {@code Player} who is making the request.
+	 */
 	public CollectionRequest(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Checks if the request is currently being used by a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is in use, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{

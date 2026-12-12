@@ -7,6 +7,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28345" level="1" /> <!-- Krishna Crafting Recipe Box -->
+		</skills>
 	</item>
 	<item id="29501" name="Freya's Appearance" type="Armor">
 		<!-- Freya's appearance. -->
@@ -26,23 +30,35 @@
 		<!-- Use to change the appearance of your upper or full-bodyarmor into Freya. The stone modifies the appearance of all armor, and all armor appears as Freya. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="28346" level="1" /> <!-- Appearance Stone: Freya's Outfit -->
+		</skills>
 	</item>
 	<item id="29503" name="Freya's Ice Flower Appearance Stone" type="EtcItem">
 		<!-- An appearance stone that gives a shield/ sigil Freya's Ice Flower Shield appearance. -->
 		<set name="icon" val="icon.shape_shifting_shield_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="28347" level="1" /> <!-- Appearance Stone: Freya's Ice Flower -->
+		</skills>
 	</item>
 	<item id="29504" name="Freya's Fortune Stick" type="EtcItem">
 		<!-- Double-click Freya's Fortune Stick to obtain Freya's Frozen Scroll/ Freya's Recovery Potion x3 and Freya's Art of Seduction XP/ Barrier or Pa'agrio's Blessing XP/ Might. Additionally, you can randomly earn 1 Freya's/ Sirra's/ Snowman's Fortune Box. -->
@@ -59,6 +75,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28348" level="1" /> <!-- Freya's Lucky Pack -->
+		</skills>
 	</item>
 	<item id="29506" name="Sirra's Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items at a certain rate: Kain's/ Mermoden's/ Leona's/ Lionel's/ Pantheon's Soul Crystal - Stage 8, Dark/ Bloody Helios Enhancement Stone, Tauti/ Kelbim Crystal, Kain's/ Mermoden's Soul Crystal - Stage 7, Life Stone Instilled with Giants' Power, Shadow Ingot, Event Scroll of Blessing: (R99-grade), Ancient Book of Growth: Guard Agathion, Ancient Zodiac Agathion Charm Book of Growth , Dark/ Bloody Eternal Enhancement Stone, Blessed Giant's Lucky Enchant Stone: Weapon/ Armor Pack (R-grade), Scroll of Blessing: (R95-grade), Blessed Scroll: Enchant Weapon (R-grade), Scroll: Enchant Weapon Pack (R-grade), Dimensional Bracelet Enhancement Stone Pack, Blessed Lucky Enchant Stone: Weapon Pack (R-grade) , Giant's Scroll: Enchant Weapon (R-grade) , Scroll: Enchant Armor Pack (R-grade) x2, Blessed Lucky Enchant Stone: Armor Pack (R-grade) x2. -->
@@ -67,6 +87,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28349" level="1" /> <!-- Sirra's Lucky Pack -->
+		</skills>
 	</item>
 	<item id="29507" name="Snowman's Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items at a certain rate: Dark/ Bloody Eternal Ingredient Set, Freya's Bloody/ Dark Rune (30-day) Pack, Freya's Rune (30-day) Box, Ancient Book: Divine Inspiration (Intermediate), Giant's Energy 100/ 20/ 3-unit Pack, Gemstone (R-grade) x500/ x50, Lv. 5 Legendary CHA/ LUC Dye Pack, Superior Giant's Codex - Mastery Chapter 1, Elcyum, 3-h. High-grade Maphr's Rune 100% Pack, Energy of Destruction 100/ 20-unit Pack, LUC +5 CHA +5 Lv. 5 Windy LUC Dye (Charisma), CHA +5 LUC +5 Lv. 5 Windy CHA Dye (Luck), Eva's Rune (3-day) Pack (Event), Superior Giant's Codex - Mastery, Freya's Dark/ Bloody Rune (2-h.) Box, Wind Vitality Tonic, Rune Stone, Freya's Vital Rune (30 min.) Box, Elcyum Crystal. -->
@@ -75,6 +99,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28350" level="1" /> <!-- Snowman's Lucky Pack -->
+		</skills>
 	</item>
 	<item id="29508" name="Transformation Sealbook: Sales Part-timer" additionalName="Kat the Cat" type="EtcItem">
 		<!-- Sealbook for learning the skill of transforming yourself into Kat the Cat. -->
@@ -86,6 +114,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28352" level="1" /> <!-- Transformation Scroll: Kat the Cat -->
+		</skills>
 	</item>
 	<item id="29509" name="Expertise Rune - ALL (7-day) Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain an Expertise Rune - ALL (7-day) Box. -->
@@ -107,6 +139,19 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29009" min="30" max="30" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+			<item id="29579" min="1" max="1" chance="100" /> <!-- Immortal Ring Fortune Box -->
+			<item id="736" min="30" max="30" chance="100" /> <!-- Scroll of Escape -->
+			<item id="734" min="30" max="30" chance="100" /> <!-- Wind Walk Potion -->
+			<item id="735" min="30" max="30" chance="100" /> <!-- Haste Potion -->
+			<item id="29511" min="1" max="1" chance="100" /> <!-- Rookie Box -->
+		</capsuled_items>
+		<skills>
+			<skill id="28353" level="1" /> <!-- Expertise Rune - ALL -->
+		</skills>
 	</item>
 	<item id="29511" name="Rookie Box" type="EtcItem">
 		<!-- Pack containing items for new heroes. -->
@@ -120,6 +165,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29011" min="30" max="30" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29512" min="1" max="1" chance="100" /> <!-- Angel Cat's Blessing -->
+		</capsuled_items>
 	</item>
 	<item id="29514" name="Festival Ticket" type="EtcItem">
 		<!-- Ticket to participate in the Festival. -->
@@ -127,5 +177,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29530" min="1" max="1" chance="100" /> <!-- Happy Growth Scroll - Event -->
+			<item id="29515" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Magic Bait Coupon -->
+		</capsuled_items>
 	</item>
 </list>

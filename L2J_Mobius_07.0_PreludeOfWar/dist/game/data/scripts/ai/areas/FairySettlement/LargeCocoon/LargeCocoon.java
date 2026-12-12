@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Large Cocoon AI.
+ * This class defines the artificial intelligence behavior for the {@code LargeCocoon} entity.<br>
+ * It handles how the cocoon interacts with players and other actors within its area.
  * @author St3eT
  */
 public class LargeCocoon extends Script
@@ -46,6 +47,10 @@ public class LargeCocoon extends Script
 	private static final int FAIRY_WITCH = 22907;
 	private static final int FAIRY_WITCH_HARD = 22910;
 	
+	/**
+	 * Private constructor for the {@code LargeCocoon} class.<br>
+	 * This constructor initializes the script by registering NPCs and events.
+	 */
 	private LargeCocoon()
 	{
 		addStartNpc(COCOON, LARGE_COCOON);
@@ -55,6 +60,14 @@ public class LargeCocoon extends Script
 		setCreatureAttackedId(this::onCreatureAttacked, LARGE_COCOON);
 	}
 	
+	/**
+	 * Handles specific events for the {@code LargeCocoon} script.<br>
+	 * It processes attacks and powerful attacks to trigger spawns or quest notifications.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -133,9 +146,14 @@ public class LargeCocoon extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method handles the logic when an {@code Npc} is spawned.<br>
+	 * It randomly spawns various fairy enemies and a cocoon destroyer around the location of the new {@code Npc}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -148,38 +166,62 @@ public class LargeCocoon extends Script
 		{
 			case 0:
 			{
-				addSpawn(FAIRY_WARRIOR, npc.getX() + 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_ROGUE, npc.getX() + 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WARRIOR, x + 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_ROGUE, x + 230, y, z, heading, false, 0);
 				break;
 			}
 			case 1:
 			{
-				addSpawn(FAIRY_KNIGHT, npc.getX() + 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_ROGUE, npc.getX() + 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_KNIGHT, x + 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_ROGUE, x + 230, y, z, heading, false, 0);
 				break;
 			}
 			case 2:
 			{
-				addSpawn(FAIRY_WARRIOR, npc.getX() + 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_KNIGHT, npc.getX() + 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WARRIOR, x + 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_KNIGHT, x + 230, y, z, heading, false, 0);
 				break;
 			}
 			case 3:
 			{
-				addSpawn(FAIRY_SUMMONER, npc.getX() + 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WARRIOR, npc.getX() + 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_SUMMONER, x + 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_WARRIOR, x + 230, y, z, heading, false, 0);
 				break;
 			}
 			case 4:
 			{
-				addSpawn(FAIRY_WITCH, npc.getX() + 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_SUMMONER, npc.getX() + 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WITCH, x + 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_SUMMONER, x + 230, y, z, heading, false, 0);
 				break;
 			}
 			case 5:
 			{
-				addSpawn(FAIRY_SUMMONER, npc.getX() + 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WITCH, npc.getX() + 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_SUMMONER, x + 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_WITCH, x + 230, y, z, heading, false, 0);
 				break;
 			}
 		}
@@ -188,38 +230,62 @@ public class LargeCocoon extends Script
 		{
 			case 0:
 			{
-				addSpawn(FAIRY_ROGUE, npc.getX() - 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WARRIOR, npc.getX() - 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_ROGUE, x - 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_WARRIOR, x - 230, y, z, heading, false, 0);
 				break;
 			}
 			case 1:
 			{
-				addSpawn(FAIRY_KNIGHT, npc.getX() - 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_ROGUE, npc.getX() - 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_KNIGHT, x - 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_ROGUE, x - 230, y, z, heading, false, 0);
 				break;
 			}
 			case 2:
 			{
-				addSpawn(FAIRY_WARRIOR, npc.getX() - 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_KNIGHT, npc.getX() - 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WARRIOR, x - 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_KNIGHT, x - 230, y, z, heading, false, 0);
 				break;
 			}
 			case 3:
 			{
-				addSpawn(FAIRY_SUMMONER, npc.getX() - 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WIZARD, npc.getX() - 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_SUMMONER, x - 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_WIZARD, x - 230, y, z, heading, false, 0);
 				break;
 			}
 			case 4:
 			{
-				addSpawn(FAIRY_WITCH, npc.getX() - 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_SUMMONER, npc.getX() - 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WITCH, x - 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_SUMMONER, x - 230, y, z, heading, false, 0);
 				break;
 			}
 			case 5:
 			{
-				addSpawn(FAIRY_WIZARD, npc.getX() - 270, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WITCH, npc.getX() - 230, npc.getY(), npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WIZARD, x - 270, y, z, heading, false, 0);
+				addSpawn(FAIRY_WITCH, x - 230, y, z, heading, false, 0);
 				break;
 			}
 		}
@@ -228,43 +294,73 @@ public class LargeCocoon extends Script
 		{
 			case 0:
 			{
-				addSpawn(FAIRY_ROGUE, npc.getX(), npc.getY() + 270, npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WARRIOR, npc.getX(), npc.getY() + 230, npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_ROGUE, x, y + 270, z, heading, false, 0);
+				addSpawn(FAIRY_WARRIOR, x, y + 230, z, heading, false, 0);
 				break;
 			}
 			case 1:
 			{
-				addSpawn(FAIRY_KNIGHT, npc.getX(), npc.getY() + 270, npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_ROGUE, npc.getX(), npc.getY() + 230, npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_KNIGHT, x, y + 270, z, heading, false, 0);
+				addSpawn(FAIRY_ROGUE, x, y + 230, z, heading, false, 0);
 				break;
 			}
 			case 2:
 			{
-				addSpawn(FAIRY_WARRIOR, npc.getX(), npc.getY() + 270, npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_KNIGHT, npc.getX(), npc.getY() + 230, npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WARRIOR, x, y + 270, z, heading, false, 0);
+				addSpawn(FAIRY_KNIGHT, x, y + 230, z, heading, false, 0);
 				break;
 			}
 			case 3:
 			{
-				addSpawn(FAIRY_SUMMONER, npc.getX(), npc.getY() + 270, npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WIZARD, npc.getX(), npc.getY() + 230, npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_SUMMONER, x, y + 270, z, heading, false, 0);
+				addSpawn(FAIRY_WIZARD, x, y + 230, z, heading, false, 0);
 				break;
 			}
 			case 4:
 			{
-				addSpawn(FAIRY_WITCH, npc.getX(), npc.getY() + 270, npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_SUMMONER, npc.getX(), npc.getY() + 230, npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WITCH, x, y + 270, z, heading, false, 0);
+				addSpawn(FAIRY_SUMMONER, x, y + 230, z, heading, false, 0);
 				break;
 			}
 			case 5:
 			{
-				addSpawn(FAIRY_WIZARD, npc.getX(), npc.getY() + 270, npc.getZ(), npc.getHeading(), false, 0);
-				addSpawn(FAIRY_WITCH, npc.getX(), npc.getY() + 230, npc.getZ(), npc.getHeading(), false, 0);
+				final int x = npc.getX();
+				final int y = npc.getY();
+				final int z = npc.getZ();
+				final int heading = npc.getHeading();
+				addSpawn(FAIRY_WIZARD, x, y + 270, z, heading, false, 0);
+				addSpawn(FAIRY_WITCH, x, y + 230, z, heading, false, 0);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method notifies specific quests and spawns new entities based on random chances.<br>
+	 * The original NPC is deleted after these actions occur.
+	 * @param event The {@code OnCreatureAttacked} event containing attacker and target data.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -333,12 +429,24 @@ public class LargeCocoon extends Script
 		npc.deleteMe();
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code LargeCocoon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new LargeCocoon();

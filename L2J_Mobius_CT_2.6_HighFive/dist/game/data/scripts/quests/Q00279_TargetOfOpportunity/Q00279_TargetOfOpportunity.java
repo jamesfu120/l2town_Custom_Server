@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00279_TargetOfOpportunity;
 
@@ -23,11 +27,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Target of Opportunity (279)
- * @author GKR
+ * @author GKR, Mobius
  */
 public class Q00279_TargetOfOpportunity extends Quest
 {
@@ -55,6 +58,10 @@ public class Q00279_TargetOfOpportunity extends Quest
 		15516
 	};
 	
+	// Misc
+	private static final int MIN_LEVEL = 82;
+	private static final int COMPONENT_CHANCE = 311;
+	
 	public Q00279_TargetOfOpportunity()
 	{
 		super(279);
@@ -67,81 +74,96 @@ public class Q00279_TargetOfOpportunity extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
-		if ((qs == null) || (player.getLevel() < 82))
+		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		if (event.equalsIgnoreCase("32302-05.html"))
 		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+			{
+				return null;
+			}
+			
 			qs.startQuest();
 			qs.set("progress", "1");
+			return "32302-05.html";
 		}
-		else if (event.equalsIgnoreCase("32302-08.html") && (qs.getInt("progress") == 1) && hasQuestItems(player, SEAL_COMPONENTS[0]) && hasQuestItems(player, SEAL_COMPONENTS[1]) && hasQuestItems(player, SEAL_COMPONENTS[2]) && hasQuestItems(player, SEAL_COMPONENTS[3]))
+		
+		if (event.equalsIgnoreCase("32302-08.html"))
 		{
+			if (!qs.isStarted() || (qs.getInt("progress") != 1) || !hasAllComponents(player))
+			{
+				return null;
+			}
+			
 			giveItems(player, SEAL_BREAKERS[0], 1);
 			giveItems(player, SEAL_BREAKERS[1], 1);
 			qs.exitQuest(true, true);
+			return "32302-08.html";
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player pl = getRandomPartyMember(player, "progress", "1");
-		final int idx = Arrays.binarySearch(MONSTERS, npc.getId());
-		if ((pl == null) || (idx < 0))
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(pl, false);
-		if ((getRandom(1000) < 311) && !hasQuestItems(player, SEAL_COMPONENTS[idx]))
-		{
-			giveItems(player, SEAL_COMPONENTS[idx], 1);
-			if (haveAllExceptThis(player, idx))
-			{
-				qs.setCond(2, true);
-			}
-			else
-			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-		return;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.getState() == State.CREATED)
+		if (qs.isCreated())
 		{
-			htmltext = (player.getLevel() >= 82) ? "32302-01.htm" : "32302-02.html";
-		}
-		else if ((qs.getState() == State.STARTED) && (qs.getInt("progress") == 1))
-		{
-			htmltext = (hasQuestItems(player, SEAL_COMPONENTS[0]) && hasQuestItems(player, SEAL_COMPONENTS[1]) && hasQuestItems(player, SEAL_COMPONENTS[2]) && hasQuestItems(player, SEAL_COMPONENTS[3])) ? "32302-07.html" : "32302-06.html";
+			return (player.getLevel() >= MIN_LEVEL) ? "32302-01.htm" : "32302-02.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted() || (qs.getInt("progress") != 1))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		return hasAllComponents(player) ? "32302-07.html" : "32302-06.html";
 	}
 	
-	private static boolean haveAllExceptThis(Player player, int idx)
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		for (int i = 0; i < SEAL_COMPONENTS.length; i++)
+		final int idx = Arrays.binarySearch(MONSTERS, npc.getId());
+		if ((idx < 0) || (getRandom(1000) >= COMPONENT_CHANCE))
 		{
-			if (i == idx)
-			{
-				continue;
-			}
-			
-			if (!hasQuestItems(player, SEAL_COMPONENTS[i]))
+			return;
+		}
+		
+		// Retail registers the killer three times against one entry per party member, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		if (hasQuestItems(member, SEAL_COMPONENTS[idx]))
+		{
+			return;
+		}
+		
+		// The component just granted completes the set, so this is the plain four-way test.
+		giveItems(member, SEAL_COMPONENTS[idx], 1);
+		if (hasAllComponents(member))
+		{
+			qs.setCond(2, true);
+		}
+		else
+		{
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+	}
+	
+	private static boolean hasAllComponents(Player player)
+	{
+		for (int component : SEAL_COMPONENTS)
+		{
+			if (!hasQuestItems(player, component))
 			{
 				return false;
 			}

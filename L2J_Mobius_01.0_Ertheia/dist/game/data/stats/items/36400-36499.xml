@@ -13,6 +13,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9828" level="1" /> <!-- XP Buff 50% (1-hour) -->
 		</skills>
@@ -26,6 +27,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36404" min="2" max="2" chance="100" /> <!-- Scroll: Midsummer Passion - Event -->
 			<item id="36094" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -40,6 +42,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36404" min="6" max="6" chance="100" /> <!-- Scroll: Midsummer Passion - Event -->
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -57,6 +60,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36404" min="12" max="12" chance="100" /> <!-- Scroll: Midsummer Passion - Event -->
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -92,6 +96,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36409" min="1" max="1" chance="100" /> <!-- Blessed Antharas' Earring (14-day) - Event -->
 			<item id="36410" min="1" max="1" chance="100" /> <!-- Blessed Valakas' Necklace (14-day) - Event -->
@@ -106,6 +111,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36407" name="Weapon Pack (R99-grade)" additionalName="Event" type="EtcItem">
 		<!-- Double-click to get 1 unidentified Amaranthine weapon. -->
@@ -114,6 +120,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36408" name="Unbind Scroll Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to get 1 of the following: R, R95 or R99 weapon/armor Unbind Scroll -->
@@ -122,6 +129,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36409" name="Blessed Antharas' Earring (14-day)" additionalName="Event" type="Armor">
 		<!-- MP + 59, Bleed Resistance + 50%, Bleed Atk. Rate + 50%. Increases Heal Amount, Vampiric Rage Effect, Stun/Mental Attack Resistance + 40%, Stun/Mental Atk. Rate + 40%. Decreases physical/magic skill MP consumption. Increases Earth/Holy defense. CON + 3, MEN + 3. Increases P. Def. and M. Def. Can use Stun canceling skills. Momentarily increases Stun Resistance + 100%. Only one effect is applied when two of the same earrings are equipped. -->
@@ -135,6 +143,7 @@
 		<set name="time" val="20160" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">170</stat>
 		</stats>
@@ -155,6 +164,7 @@
 		<set name="time" val="20160" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">226</stat>
 		</stats>
@@ -175,6 +185,7 @@
 		<set name="time" val="20160" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>
@@ -194,6 +205,7 @@
 		<set name="time" val="20160" />
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>
@@ -255,6 +267,7 @@
 		<set name="commissionItemType" val="DAGGER" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1039</stat>
 			<stat type="mAtk">517</stat>
@@ -279,6 +292,7 @@
 		<set name="commissionItemType" val="TWO_HAND_SWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1445</stat>
 			<stat type="mAtk">517</stat>
@@ -304,6 +318,7 @@
 		<set name="commissionItemType" val="BOW" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2339</stat>
 			<stat type="mAtk">517</stat>
@@ -329,6 +344,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">950</stat>
 			<stat type="mAtk">690</stat>
@@ -352,6 +368,7 @@
 		<set name="commissionItemType" val="ONE_HAND_SWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1188</stat>
 			<stat type="mAtk">517</stat>
@@ -376,6 +393,7 @@
 		<set name="commissionItemType" val="SPEAR" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="BRONZE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1188</stat>
 			<stat type="mAtk">517</stat>
@@ -403,6 +421,7 @@
 		<set name="commissionItemType" val="FIST_WEAPON" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1445</stat>
 			<stat type="mAtk">517</stat>
@@ -427,6 +446,7 @@
 		<set name="commissionItemType" val="BLUNT_WEAPON" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1188</stat>
 			<stat type="mAtk">517</stat>
@@ -451,6 +471,7 @@
 		<set name="commissionItemType" val="DUAL_BLUNT_WEAPON" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1445</stat>
 			<stat type="mAtk">517</stat>
@@ -475,6 +496,7 @@
 		<set name="commissionItemType" val="DUALSWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1445</stat>
 			<stat type="mAtk">517</stat>
@@ -498,6 +520,7 @@
 		<set name="commissionItemType" val="DAGGER" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1039</stat>
 			<stat type="mAtk">517</stat>
@@ -522,6 +545,7 @@
 		<set name="commissionItemType" val="ONE_HAND_SWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1188</stat>
 			<stat type="mAtk">517</stat>
@@ -545,6 +569,7 @@
 		<set name="commissionItemType" val="TWO_HAND_SWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1445</stat>
 			<stat type="mAtk">517</stat>
@@ -570,6 +595,7 @@
 		<set name="commissionItemType" val="BOW" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2339</stat>
 			<stat type="mAtk">517</stat>
@@ -595,6 +621,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">950</stat>
 			<stat type="mAtk">690</stat>
@@ -619,6 +646,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">950</stat>
 			<stat type="mAtk">690</stat>
@@ -644,6 +672,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1157</stat>
 			<stat type="mAtk">759</stat>
@@ -669,6 +698,7 @@
 		<set name="commissionItemType" val="DAGGER" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1039</stat>
 			<stat type="mAtk">517</stat>
@@ -695,6 +725,7 @@
 		<set name="commissionItemType" val="BOW" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2339</stat>
 			<stat type="mAtk">517</stat>
@@ -719,6 +750,7 @@
 		<set name="commissionItemType" val="TWO_HAND_SWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1445</stat>
 			<stat type="mAtk">517</stat>
@@ -743,6 +775,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">950</stat>
 			<stat type="mAtk">690</stat>
@@ -766,6 +799,7 @@
 		<set name="commissionItemType" val="ONE_HAND_SWORD" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1188</stat>
 			<stat type="mAtk">517</stat>
@@ -791,6 +825,7 @@
 		<set name="commissionItemType" val="CROSSBOW" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2106</stat>
 			<stat type="mAtk">517</stat>
@@ -815,6 +850,7 @@
 		<set name="weight" val="2050" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1188</stat>
 			<stat type="mAtk">517</stat>
@@ -839,6 +875,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1877</stat>
 			<stat type="mAtk">935</stat>
@@ -867,6 +904,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -895,6 +933,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4225</stat>
 			<stat type="mAtk">935</stat>
@@ -924,6 +963,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1716</stat>
 			<stat type="mAtk">1247</stat>
@@ -951,6 +991,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -978,6 +1019,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -1007,6 +1049,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -1035,6 +1078,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -1063,6 +1107,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -1091,6 +1136,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -1119,6 +1165,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1877</stat>
 			<stat type="mAtk">935</stat>
@@ -1147,6 +1194,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -1174,6 +1222,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -1202,6 +1251,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4225</stat>
 			<stat type="mAtk">935</stat>
@@ -1231,6 +1281,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1716</stat>
 			<stat type="mAtk">1247</stat>
@@ -1259,6 +1310,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1716</stat>
 			<stat type="mAtk">1247</stat>
@@ -1287,6 +1339,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2090</stat>
 			<stat type="mAtk">1371</stat>
@@ -1316,6 +1369,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1877</stat>
 			<stat type="mAtk">935</stat>
@@ -1345,6 +1399,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4225</stat>
 			<stat type="mAtk">935</stat>
@@ -1373,6 +1428,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -1401,6 +1457,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1716</stat>
 			<stat type="mAtk">1247</stat>
@@ -1429,6 +1486,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -1457,6 +1515,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="reuse_delay" val="1350" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3804</stat>
 			<stat type="mAtk">935</stat>
@@ -1485,6 +1544,7 @@
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -1514,6 +1574,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2177</stat>
 			<stat type="mAtk">1084</stat>
@@ -1545,6 +1606,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3027</stat>
 			<stat type="mAtk">1084</stat>
@@ -1576,6 +1638,7 @@
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4898</stat>
 			<stat type="mAtk">1084</stat>
@@ -1608,6 +1671,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1990</stat>
 			<stat type="mAtk">1446</stat>
@@ -1638,6 +1702,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2488</stat>
 			<stat type="mAtk">1084</stat>
@@ -1668,6 +1733,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2488</stat>
 			<stat type="mAtk">1084</stat>
@@ -1700,6 +1766,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3027</stat>
 			<stat type="mAtk">1084</stat>
@@ -1731,6 +1798,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2488</stat>
 			<stat type="mAtk">1084</stat>
@@ -1762,6 +1830,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3027</stat>
 			<stat type="mAtk">1084</stat>
@@ -1793,6 +1862,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3027</stat>
 			<stat type="mAtk">1084</stat>
@@ -1824,6 +1894,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2177</stat>
 			<stat type="mAtk">1084</stat>
@@ -1855,6 +1926,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2488</stat>
 			<stat type="mAtk">1084</stat>
@@ -1885,6 +1957,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3027</stat>
 			<stat type="mAtk">1084</stat>
@@ -1916,6 +1989,7 @@
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4898</stat>
 			<stat type="mAtk">1084</stat>
@@ -1948,6 +2022,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1990</stat>
 			<stat type="mAtk">1446</stat>
@@ -1979,6 +2054,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1990</stat>
 			<stat type="mAtk">1446</stat>
@@ -2011,6 +2087,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2423</stat>
 			<stat type="mAtk">1590</stat>
@@ -2043,6 +2120,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2177</stat>
 			<stat type="mAtk">1084</stat>
@@ -2075,6 +2153,7 @@
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4898</stat>
 			<stat type="mAtk">1084</stat>
@@ -2106,6 +2185,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3027</stat>
 			<stat type="mAtk">1084</stat>
@@ -2137,6 +2217,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1990</stat>
 			<stat type="mAtk">1446</stat>
@@ -2168,6 +2249,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2488</stat>
 			<stat type="mAtk">1084</stat>
@@ -2199,6 +2281,7 @@
 		<set name="reuse_delay" val="1350" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4411</stat>
 			<stat type="mAtk">1084</stat>
@@ -2230,6 +2313,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2488</stat>
 			<stat type="mAtk">1084</stat>
@@ -2261,6 +2345,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2523</stat>
 			<stat type="mAtk">1257</stat>
@@ -2293,6 +2378,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -2325,6 +2411,7 @@
 		<set name="reuse_delay" val="1500" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5678</stat>
 			<stat type="mAtk">1257</stat>
@@ -2358,6 +2445,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2307</stat>
 			<stat type="mAtk">1676</stat>
@@ -2389,6 +2477,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -2420,6 +2509,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -2453,6 +2543,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -2485,6 +2576,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2884</stat>
 			<stat type="mAtk">1257</stat>
@@ -2517,6 +2609,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -2549,6 +2642,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">3509</stat>
 			<stat type="mAtk">1257</stat>
@@ -2581,6 +2675,7 @@
 		<set name="spiritshots" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="equip_reuse_delay" val="300" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2523</stat>
 			<stat type="mAtk">1257</stat>

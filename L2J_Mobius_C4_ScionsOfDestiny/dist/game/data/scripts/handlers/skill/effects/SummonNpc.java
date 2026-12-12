@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Decoy;
 import org.l2jmobius.gameserver.entity.actor.instance.EffectPoint;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Npc effect implementation.
+ * This class handles the logic for summoning an {@code Npc} as a skill effect.<br>
+ * It manages the spawning of entities based on defined data and locations.
  * @author Zoey76
  */
 public class SummonNpc extends AbstractEffect
@@ -45,10 +46,14 @@ public class SummonNpc extends AbstractEffect
 	private final boolean _randomOffset;
 	private final boolean _isSummonSpawn;
 	
-	public SummonNpc(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code SummonNpc} effect.<br>
+	 * This constructor initializes the effect with required conditions and statistics.<br>
+	 * It also extracts specific parameters from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SummonNpc(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_despawnDelay = params.getInt("despawnDelay", 20000);
 		_npcId = params.getInt("npcId", 0);
 		_npcCount = params.getInt("npcCount", 1);
@@ -56,20 +61,38 @@ public class SummonNpc extends AbstractEffect
 		_isSummonSpawn = params.getBoolean("isSummonSpawn", false);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_NPC;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic for summoning an NPC when the effect starts.<br>
+	 * It validates the target and spawns a Decoy, EffectPoint, or standard Npc based on the template type.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || !effected.isPlayer() || effected.isAlikeDead())
 		{
@@ -83,7 +106,7 @@ public class SummonNpc extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		if (player.inObserverMode() || player.isMounted())
+		if (player.getObserverMode().isActive() || player.isMounted())
 		{
 			return;
 		}
@@ -102,7 +125,7 @@ public class SummonNpc extends AbstractEffect
 				final Decoy decoy = new Decoy(npcTemplate, player, _despawnDelay);
 				decoy.fullRestore();
 				decoy.setHeading(player.getHeading());
-				decoy.setInstanceId(player.getInstanceId());
+				decoy.setInstanceById(player.getInstanceId());
 				decoy.setSummoner(player);
 				decoy.spawnMe(player.getX(), player.getY(), player.getZ());
 				player.setDecoy(decoy);
@@ -163,14 +186,16 @@ public class SummonNpc extends AbstractEffect
 				
 				final Npc npc = spawn.doSpawn(_isSummonSpawn);
 				npc.setSummoner(player);
-				npc.setName(npcTemplate.getName());
-				npc.setTitle(npcTemplate.getName());
+				final String templateName = npcTemplate.getName();
+				npc.setName(templateName);
+				npc.setTitle(templateName);
 				if (_despawnDelay > 0)
 				{
 					npc.scheduleDespawn(_despawnDelay);
 				}
 				
 				npc.broadcastInfo();
+				break;
 			}
 		}
 	}

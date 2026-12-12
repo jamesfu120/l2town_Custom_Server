@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the transmission of a list of chat backgrounds to the client.<br>
+ * It allows the game client to update and display available background options for chat messages.
  * @author Liamxroy, Mobius
  */
 public class ExChatBackgroundList extends ServerPacket
@@ -35,6 +37,12 @@ public class ExChatBackgroundList extends ServerPacket
 	private final boolean _yellow;
 	private final boolean _blue;
 	
+	/**
+	 * Creates a new {@code ExChatBackgroundList} packet.<br>
+	 * This constructor initializes the background settings from player variables.<br>
+	 * It determines the length and colors based on the user's preferences.
+	 * @param variables The {@code PlayerVariables} object containing the player's data.
+	 */
 	public ExChatBackgroundList(PlayerVariables variables)
 	{
 		_yellow = variables.getBoolean(PlayerVariables.CHAT_BACKGROUND_YELLOW, false);

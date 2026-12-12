@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.storereview.ExRequestPriva
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is sent to the client to provide details about a specific item found in a private store search.<br>
+ * It contains information regarding an individual {@code ShopItem} from a search result.
  * @author Mobius
  */
 public class ExPrivateStoreSearchItem extends AbstractItemPacket
@@ -40,6 +42,15 @@ public class ExPrivateStoreSearchItem extends AbstractItemPacket
 	private final int _nSize;
 	private final List<ShopItem> _items;
 	
+	/**
+	 * Creates a new {@code ExPrivateStoreSearchItem} packet.<br>
+	 * This packet contains the results of a private store search.<br>
+	 * It includes pagination data and the list of items found.
+	 * @param page The current page number.
+	 * @param maxPage The total number of pages available.
+	 * @param nSize The number of items per page.
+	 * @param items The list of {@code ShopItem} objects to be sent.
+	 */
 	public ExPrivateStoreSearchItem(int page, int maxPage, int nSize, List<ShopItem> items)
 	{
 		_page = page;

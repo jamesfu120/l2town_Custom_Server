@@ -1,34 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="5300" levels="9" name="NPC(party) - Physical Range Long Range Attack - Dark">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">227 234 240 246 250 252 254 256 259</table>
-		<table name="#power">8711 12027 12324 12415 12497 12563 12606 12606 12606</table>
+	<skill id="5300" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Dark">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>3200</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
+		<power>
+			<value level="1">8711</value>
+			<value level="2">12027</value>
+			<value level="3">12324</value>
+			<value level="4">12415</value>
+			<value level="5">12497</value>
+			<value level="6">12563</value>
+			<value level="7">12606</value>
+			<value level="8">12606</value>
+			<value level="9">12606</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5301" levels="9" name="Stun">
+	<skill id="5301" toLevel="9" name="Stun">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -42,17 +68,47 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
-		<power>#power</power>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="5302" levels="9" name="Poison">
+	<skill id="5302" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -62,15 +118,20 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">286 286 314 314 314 338 338 338 338</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
@@ -83,18 +144,59 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">286</value>
+					<value level="2">286</value>
+					<value level="3">314</value>
+					<value level="4">314</value>
+					<value level="5">314</value>
+					<value level="6">338</value>
+					<value level="7">338</value>
+					<value level="8">338</value>
+					<value level="9">338</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5303" levels="9" name="Bleed">
+	<skill id="5303" toLevel="9" name="Bleed">
 		<!-- Level 1: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 2: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 3: Inflicts a wound that reduces HP. Effect 9. -->
@@ -104,15 +206,20 @@
 		<!-- Level 7: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 8: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 9: Inflicts a wound that reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">145 145 157 157 157 168 168 168 168</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
@@ -125,51 +232,119 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>BLEED</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">145</value>
+					<value level="2">145</value>
+					<value level="3">157</value>
+					<value level="4">157</value>
+					<value level="5">157</value>
+					<value level="6">168</value>
+					<value level="7">168</value>
+					<value level="8">168</value>
+					<value level="9">168</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5304" levels="9" name="Paralysis">
+	<skill id="5304" toLevel="9" name="Paralysis">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<activateRate>80</activateRate>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
-		<power>#power</power>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="5305" levels="9" name="Poison">
+	<skill id="5305" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -179,13 +354,9 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#dot">381 381 418 418 418 450 450 450 450</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>8</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
@@ -197,56 +368,121 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">381</value>
+					<value level="2">381</value>
+					<value level="3">418</value>
+					<value level="4">418</value>
+					<value level="5">418</value>
+					<value level="6">450</value>
+					<value level="7">450</value>
+					<value level="8">450</value>
+					<value level="9">450</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5306" levels="9" name="Paralysis">
+	<skill id="5306" toLevel="9" name="Paralysis">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<activateRate>60</activateRate>
 		<affectRange>150</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="5307" levels="9" name="Stun">
+	<skill id="5307" toLevel="9" name="Stun">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -259,17 +495,47 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
-		<power>#power</power>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="5308" levels="9" name="Poison">
+	<skill id="5308" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -279,15 +545,20 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">286 286 314 314 314 338 338 338 338</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
@@ -299,18 +570,59 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">286</value>
+					<value level="2">286</value>
+					<value level="3">314</value>
+					<value level="4">314</value>
+					<value level="5">314</value>
+					<value level="6">338</value>
+					<value level="7">338</value>
+					<value level="8">338</value>
+					<value level="9">338</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5309" levels="9" name="Bleed">
+	<skill id="5309" toLevel="9" name="Bleed">
 		<!-- Level 1: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 2: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 3: Inflicts a wound that reduces HP. Effect 9. -->
@@ -320,15 +632,20 @@
 		<!-- Level 7: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 8: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 9: Inflicts a wound that reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">145 145 157 157 157 168 168 168 168</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">13066 18040 18486 18623 18745 18844 18909 18909 18909</table>
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
@@ -340,386 +657,1144 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">13066</value>
+			<value level="2">18040</value>
+			<value level="3">18486</value>
+			<value level="4">18623</value>
+			<value level="5">18745</value>
+			<value level="6">18844</value>
+			<value level="7">18909</value>
+			<value level="8">18909</value>
+			<value level="9">18909</value>
+		</power>
 		<trait>BLEED</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">145</value>
+					<value level="2">145</value>
+					<value level="3">157</value>
+					<value level="4">157</value>
+					<value level="5">157</value>
+					<value level="6">168</value>
+					<value level="7">168</value>
+					<value level="8">168</value>
+					<value level="9">168</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5310" levels="9" name="NPC(party) - Magic Close Range DD - less powerful">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">124 128 131 133 135 137 138 138 138</table>
+	<skill id="5310" toLevel="9" name="NPC(party) - Magic Close Range DD - less powerful">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>150</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>650</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">124</value>
+			<value level="2">128</value>
+			<value level="3">131</value>
+			<value level="4">133</value>
+			<value level="5">135</value>
+			<value level="6">137</value>
+			<value level="7">138</value>
+			<value level="8">138</value>
+			<value level="9">138</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5311" levels="9" name="NPC(party) - Magic Close Range DD - less powerful">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5311" toLevel="9" name="NPC(party) - Magic Close Range DD - less powerful">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5312" levels="9" name="NPC(party) -Magic Single Long Range DD - Fire">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">124 128 131 133 135 137 138 138 138</table>
+	<skill id="5312" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Fire">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>40</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">124</value>
+			<value level="2">128</value>
+			<value level="3">131</value>
+			<value level="4">133</value>
+			<value level="5">135</value>
+			<value level="6">137</value>
+			<value level="7">138</value>
+			<value level="8">138</value>
+			<value level="9">138</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5313" levels="9" name="NPC(party) -Magic Range Long Range DD - Fire">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5313" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Fire">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5314" levels="9" name="NPC(party) -Magic Range Close Range DD - Fire">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5314" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Fire">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>0</element>
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5315" levels="9" name="NPC(party) -Magic Range Close Range DD - Fire(Self-Destruction)">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5315" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Fire(Self-Destruction)">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5316" levels="9" name="NPC(party) -Magic Single Long Range DD - Water">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">124 128 131 133 135 137 138 138 138</table>
+	<skill id="5316" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Water">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>40</affectRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">124</value>
+			<value level="2">128</value>
+			<value level="3">131</value>
+			<value level="4">133</value>
+			<value level="5">135</value>
+			<value level="6">137</value>
+			<value level="7">138</value>
+			<value level="8">138</value>
+			<value level="9">138</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5317" levels="9" name="NPC(party) -Magic Range Long Range DD - Water">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5317" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Water">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5318" levels="9" name="NPC(party) -Magic Range Close Range DD - Water">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5318" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Water">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5319" levels="9" name="NPC(party) -Magic Single Long Range DD - Wind">
+	<skill id="5319" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5320" levels="9" name="NPC(party) -Magic Range Long Range DD - Wind">
+	<skill id="5320" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5321" levels="9" name="NPC(party) -Magic Range Close Range DD - Wind">
+	<skill id="5321" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5322" levels="9" name="NPC(party) -Magic Single Long Range DD - Earth">
+	<skill id="5322" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5323" levels="9" name="NPC(party) -Magic Range Long Range DD - Earth">
+	<skill id="5323" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5324" levels="9" name="NPC(party) -Magic Range Close Range DD - Earth">
+	<skill id="5324" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5325" levels="9" name="NPC(party) -Magic Single Long Range DD - Holy">
+	<skill id="5325" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5326" levels="9" name="NPC(party) -Magic Range Long Range DD - Holy">
+	<skill id="5326" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5327" levels="9" name="NPC(party) -Magic Range Close Range DD - Holy">
+	<skill id="5327" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5328" levels="9" name="NPC(party) -Magic Single Long Range DD - Dark">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">124 128 131 133 135 137 138 138 138</table>
+	<skill id="5328" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Dark">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>40</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">124</value>
+			<value level="2">128</value>
+			<value level="3">131</value>
+			<value level="4">133</value>
+			<value level="5">135</value>
+			<value level="6">137</value>
+			<value level="7">138</value>
+			<value level="8">138</value>
+			<value level="9">138</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5329" levels="9" name="NPC(party) -Magic Range Long Range DD - Holy">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5329" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Holy">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5330" levels="9" name="NPC(party) -Magic Range Close Range DD - Holy">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
+	<skill id="5330" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Holy">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5331" levels="9" name="NPC HP Drain">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">69 72 73 75 77 77 78 78 79</table>
+	<skill id="5331" toLevel="9" name="NPC HP Drain">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 		<power>250</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5332" levels="9" name="NPC MP Burn">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">186 192 196 199 202 205 207 207 207</table>
+	<skill id="5332" toLevel="9" name="NPC MP Burn">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1100</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">186</value>
+			<value level="2">192</value>
+			<value level="3">196</value>
+			<value level="4">199</value>
+			<value level="5">202</value>
+			<value level="6">205</value>
+			<value level="7">207</value>
+			<value level="8">207</value>
+			<value level="9">207</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamageMp" />
 		</effects>
 	</skill>
-	<skill id="5333" levels="9" name="Poison">
+	<skill id="5333" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -729,19 +1804,26 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">75 77 79 80 81 82 83 83 83</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
 		<activateRate>80</activateRate>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<basicProperty>CON</basicProperty>
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
@@ -750,382 +1832,928 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpInitialConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">77</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="MagicalDamage" />
 			<effect name="Debuff" />
 		</effects>
 	</skill>
-	<skill id="5334" levels="9" name="NPC(party) - Physical Single Close Range Attack">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
+	<skill id="5334" toLevel="9" name="NPC(party) - Physical Single Close Range Attack">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
 		<hitTime>830</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5335" levels="9" name="NPC(party) - Physical Single Long Range Attack">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">151 156 160 164 167 168 169 171 173</table>
-		<table name="#power">34070 47031 48135 48433 48691 48886 49012 49012 49012</table>
+	<skill id="5335" toLevel="9" name="NPC(party) - Physical Single Long Range Attack">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
 		<hitTime>4500</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
+		<power>
+			<value level="1">34070</value>
+			<value level="2">47031</value>
+			<value level="3">48135</value>
+			<value level="4">48433</value>
+			<value level="5">48691</value>
+			<value level="6">48886</value>
+			<value level="7">49012</value>
+			<value level="8">49012</value>
+			<value level="9">49012</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5336" levels="9" name="NPC(party) - Physical Range Close Range Attack">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
+	<skill id="5336" toLevel="9" name="NPC(party) - Physical Range Close Range Attack">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<power>12777</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5337" levels="9" name="NPC(party) - Physical Range Long Range Attack">
+	<skill id="5337" toLevel="9" name="NPC(party) - Physical Range Long Range Attack">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5338" levels="9" name="NPC(party) - Physical Single Close Range Attack - Fire">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
+	<skill id="5338" toLevel="9" name="NPC(party) - Physical Single Close Range Attack - Fire">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5339" levels="9" name="NPC(party) - Physical Single Long Range Attack - Fire">
+	<skill id="5339" toLevel="9" name="NPC(party) - Physical Single Long Range Attack - Fire">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4500</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
 	</skill>
-	<skill id="5340" levels="9" name="NPC(party) - Physical Range Close Range Attack - Fire">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
+	<skill id="5340" toLevel="9" name="NPC(party) - Physical Range Close Range Attack - Fire">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>300</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>1000</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<power>12777</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5341" levels="9" name="NPC(party) - Physical Range Long Range Attack - Fire">
+	<skill id="5341" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Fire">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5342" levels="9" name="NPC(party) - Physical Single Close Range Attack - Water">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
+	<skill id="5342" toLevel="9" name="NPC(party) - Physical Single Close Range Attack - Water">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5343" levels="9" name="NPC(party) - Physical Single Long Range Attack - Water">
+	<skill id="5343" toLevel="9" name="NPC(party) - Physical Single Long Range Attack - Water">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4500</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
 	</skill>
-	<skill id="5344" levels="9" name="NPC(party) - Physical Range Close Range Attack - Water">
+	<skill id="5344" toLevel="9" name="NPC(party) - Physical Range Close Range Attack - Water">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 	</skill>
-	<skill id="5345" levels="9" name="NPC(party) - Physical Range Long Range Attack - Water">
+	<skill id="5345" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Water">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5346" levels="9" name="NPC(party) - Physical Single Close Range Attack - Wind">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
+	<skill id="5346" toLevel="9" name="NPC(party) - Physical Single Close Range Attack - Wind">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5347" levels="9" name="NPC(party) - Physical Single Long Range Attack - Wind">
+	<skill id="5347" toLevel="9" name="NPC(party) - Physical Single Long Range Attack - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4500</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
 	</skill>
-	<skill id="5348" levels="9" name="NPC(party) - Physical Range Close Range Attack - Wind">
+	<skill id="5348" toLevel="9" name="NPC(party) - Physical Range Close Range Attack - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 	</skill>
-	<skill id="5349" levels="9" name="NPC(party) - Physical Range Long Range Attack - Wind">
+	<skill id="5349" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5350" levels="9" name="NPC(party) - Physical Single Close Range Attack - Earth">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
+	<skill id="5350" toLevel="9" name="NPC(party) - Physical Single Close Range Attack - Earth">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>3</element> <!-- Earth -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5351" levels="9" name="NPC(party) - Physical Single Long Range Attack - Earth">
+	<skill id="5351" toLevel="9" name="NPC(party) - Physical Single Long Range Attack - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4500</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
 	</skill>
-	<skill id="5352" levels="9" name="NPC(party) - Physical Range Close Range Attack - Earth">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
+	<skill id="5352" toLevel="9" name="NPC(party) - Physical Range Close Range Attack - Earth">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
-		<element>3</element> <!-- Earth -->
-		<elementPower>20</elementPower>
 		<hitTime>1000</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<power>12777</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5353" levels="9" name="NPC(party) - Physical Range Long Range Attack - Earth">
+	<skill id="5353" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5354" levels="9" name="NPC(party) - Physical Single Close Range Attack - Holy">
+	<skill id="5354" toLevel="9" name="NPC(party) - Physical Single Close Range Attack - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>830</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 	</skill>
-	<skill id="5355" levels="9" name="NPC(party) - Physical Single Long Range Attack - Holy">
+	<skill id="5355" toLevel="9" name="NPC(party) - Physical Single Long Range Attack - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4500</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
 	</skill>
-	<skill id="5356" levels="9" name="NPC(party) - Physical Range Close Range Attack - Holy">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
+	<skill id="5356" toLevel="9" name="NPC(party) - Physical Range Close Range Attack - Holy">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
-		<element>4</element> <!-- Holy -->
-		<elementPower>20</elementPower>
 		<hitTime>1000</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<power>12777</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5357" levels="9" name="NPC(party) - Physical Range Long Range Attack - Holy">
+	<skill id="5357" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5358" levels="9" name="NPC(party) - Physical Single Close Range Attack - Dark">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
+	<skill id="5358" toLevel="9" name="NPC(party) - Physical Single Close Range Attack - Dark">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5359" levels="9" name="NPC(party) - Physical Single Long Range Attack - Dark">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">151 156 160 164 167 168 169 171 173</table>
-		<table name="#power">34070 47031 48135 48433 48691 48886 49012 49012 49012</table>
+	<skill id="5359" toLevel="9" name="NPC(party) - Physical Single Long Range Attack - Dark">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4500</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">151</value>
+			<value level="2">156</value>
+			<value level="3">160</value>
+			<value level="4">164</value>
+			<value level="5">167</value>
+			<value level="6">168</value>
+			<value level="7">169</value>
+			<value level="8">171</value>
+			<value level="9">173</value>
+		</mpConsume>
+		<power>
+			<value level="1">34070</value>
+			<value level="2">47031</value>
+			<value level="3">48135</value>
+			<value level="4">48433</value>
+			<value level="5">48691</value>
+			<value level="6">48886</value>
+			<value level="7">49012</value>
+			<value level="8">49012</value>
+			<value level="9">49012</value>
+		</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5360" levels="9" name="NPC(party) - Physical Range Close Range Attack - Dark">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
+	<skill id="5360" toLevel="9" name="NPC(party) - Physical Range Close Range Attack - Dark">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>1000</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<power>12777</power>
 		<effects>
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5361" levels="9" name="NPC(party) - Physical Range Long Range Attack - Dark">
+	<skill id="5361" toLevel="9" name="NPC(party) - Physical Range Long Range Attack - Dark">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3200</hitTime>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">227</value>
+			<value level="2">234</value>
+			<value level="3">240</value>
+			<value level="4">246</value>
+			<value level="5">250</value>
+			<value level="6">252</value>
+			<value level="7">254</value>
+			<value level="8">256</value>
+			<value level="9">259</value>
+		</mpConsume>
 	</skill>
-	<skill id="5362" levels="9" name="Stun">
+	<skill id="5362" toLevel="9" name="Stun">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -1139,17 +2767,47 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
-		<power>#power</power>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="5363" levels="9" name="Poison">
+	<skill id="5363" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -1159,15 +2817,20 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">286 286 314 314 314 338 338 338 338</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
@@ -1180,18 +2843,59 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">286</value>
+					<value level="2">286</value>
+					<value level="3">314</value>
+					<value level="4">314</value>
+					<value level="5">314</value>
+					<value level="6">338</value>
+					<value level="7">338</value>
+					<value level="8">338</value>
+					<value level="9">338</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5364" levels="9" name="Bleed">
+	<skill id="5364" toLevel="9" name="Bleed">
 		<!-- Level 1: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 2: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 3: Inflicts a wound that reduces HP. Effect 9. -->
@@ -1201,15 +2905,20 @@
 		<!-- Level 7: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 8: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 9: Inflicts a wound that reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">145 145 157 157 157 168 168 168 168</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
@@ -1222,41 +2931,100 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<trait>BLEED</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">145</value>
+					<value level="2">145</value>
+					<value level="3">157</value>
+					<value level="4">157</value>
+					<value level="5">157</value>
+					<value level="6">168</value>
+					<value level="7">168</value>
+					<value level="8">168</value>
+					<value level="9">168</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5365" levels="9" name="Paralysis">
+	<skill id="5365" toLevel="9" name="Paralysis">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<activateRate>80</activateRate>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<castRange>40</castRange>
 		<coolTime>660</coolTime>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
 		<trait>PARALYZE</trait>
 		<effects>
@@ -1264,7 +3032,7 @@
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="5366" levels="9" name="Poison">
+	<skill id="5366" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -1274,13 +3042,9 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#dot">381 381 418 418 418 450 450 450 450</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>8</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
@@ -1293,40 +3057,99 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">381</value>
+					<value level="2">381</value>
+					<value level="3">418</value>
+					<value level="4">418</value>
+					<value level="5">418</value>
+					<value level="6">450</value>
+					<value level="7">450</value>
+					<value level="8">450</value>
+					<value level="9">450</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5367" levels="9" name="Paralysis">
+	<skill id="5367" toLevel="9" name="Paralysis">
 		<!-- You are stunned and temporarily prohibited from movement. -->
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
 		<activateRate>60</activateRate>
 		<affectRange>150</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<coolTime>800</coolTime>
 		<effectPoint>-100</effectPoint>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
 		<trait>PARALYZE</trait>
 		<effects>
@@ -1334,7 +3157,7 @@
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="5368" levels="9" name="Stun">
+	<skill id="5368" toLevel="9" name="Stun">
 		<!-- You are stunned and temporarily prohibited from movement. -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
@@ -1350,10 +3173,21 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<nextActionAttack>true</nextActionAttack>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="5369" levels="9" name="Poison">
+	<skill id="5369" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -1363,15 +3197,20 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#dot">286 286 314 314 314 338 338 338 338</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">76 78 80 82 84 84 85 86 87</table>
-		<table name="#power">12777 17637 18051 18163 18259 18333 18380 18380 18380</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
@@ -1383,18 +3222,59 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
+		<power>
+			<value level="1">12777</value>
+			<value level="2">17637</value>
+			<value level="3">18051</value>
+			<value level="4">18163</value>
+			<value level="5">18259</value>
+			<value level="6">18333</value>
+			<value level="7">18380</value>
+			<value level="8">18380</value>
+			<value level="9">18380</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">286</value>
+					<value level="2">286</value>
+					<value level="3">314</value>
+					<value level="4">314</value>
+					<value level="5">314</value>
+					<value level="6">338</value>
+					<value level="7">338</value>
+					<value level="8">338</value>
+					<value level="9">338</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5370" levels="9" name="Bleed">
+	<skill id="5370" toLevel="9" name="Bleed">
 		<!-- Level 1: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 2: Inflicts a wound that reduces HP. Effect 8. -->
 		<!-- Level 3: Inflicts a wound that reduces HP. Effect 9. -->
@@ -1404,12 +3284,20 @@
 		<!-- Level 7: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 8: Inflicts a wound that reduces HP. Effect 10. -->
 		<!-- Level 9: Inflicts a wound that reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
@@ -1419,352 +3307,1019 @@
 		<hitTime>4500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">76</value>
+			<value level="2">78</value>
+			<value level="3">80</value>
+			<value level="4">82</value>
+			<value level="5">84</value>
+			<value level="6">84</value>
+			<value level="7">85</value>
+			<value level="8">86</value>
+			<value level="9">87</value>
+		</mpConsume>
 		<trait>BLEED</trait>
 	</skill>
-	<skill id="5371" levels="9" name="NPC(party) - Magic Close Range DD - less powerful">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">160 165 169 171 174 176 178 178 178</table>
+	<skill id="5371" toLevel="9" name="NPC(party) - Magic Close Range DD - less powerful">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>150</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>650</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">160</value>
+			<value level="2">165</value>
+			<value level="3">169</value>
+			<value level="4">171</value>
+			<value level="5">174</value>
+			<value level="6">176</value>
+			<value level="7">178</value>
+			<value level="8">178</value>
+			<value level="9">178</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5372" levels="9" name="NPC(party) - Magic Close Range DD - less powerful">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
+	<skill id="5372" toLevel="9" name="NPC(party) - Magic Close Range DD - less powerful">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">96</value>
+			<value level="2">99</value>
+			<value level="3">101</value>
+			<value level="4">103</value>
+			<value level="5">104</value>
+			<value level="6">106</value>
+			<value level="7">107</value>
+			<value level="8">107</value>
+			<value level="9">107</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5373" levels="9" name="NPC(party) -Magic Single Long Range DD - Fire">
+	<skill id="5373" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Fire">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5374" levels="9" name="NPC(party) -Magic Range Long Range DD - Fire">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
+	<skill id="5374" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Fire">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">96</value>
+			<value level="2">99</value>
+			<value level="3">101</value>
+			<value level="4">103</value>
+			<value level="5">104</value>
+			<value level="6">106</value>
+			<value level="7">107</value>
+			<value level="8">107</value>
+			<value level="9">107</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5375" levels="9" name="NPC(party) -Magic Range Close Range DD - Fire">
+	<skill id="5375" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Fire">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5376" levels="9" name="NPC(party) -Magic Range Close Range DD - Fire(Self-Destruction)">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
+	<skill id="5376" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Fire(Self-Destruction)">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isSuicideAttack>true</isSuicideAttack>
-		<magicLevel>#magicLevel</magicLevel>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<power>
+			<value level="1">96</value>
+			<value level="2">99</value>
+			<value level="3">101</value>
+			<value level="4">103</value>
+			<value level="5">104</value>
+			<value level="6">106</value>
+			<value level="7">107</value>
+			<value level="8">107</value>
+			<value level="9">107</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5377" levels="9" name="NPC(party) -Magic Single Long Range DD - Water">
+	<skill id="5377" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Water">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5378" levels="9" name="NPC(party) -Magic Range Long Range DD - Water">
+	<skill id="5378" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Water">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5379" levels="9" name="NPC(party) -Magic Range Close Range DD - Water">
+	<skill id="5379" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Water">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5380" levels="9" name="NPC(party) -Magic Single Long Range DD - Wind">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">160 165 169 171 174 176 178 178 178</table>
+	<skill id="5380" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Wind">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>40</affectRange>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5381" levels="9" name="NPC(party) -Magic Range Long Range DD - Wind">
+	<skill id="5381" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Wind">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5382" levels="9" name="NPC(party) -Magic Range Close Range DD - Wind">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
+	<skill id="5382" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Wind">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5383" levels="9" name="NPC(party) -Magic Single Long Range DD - Earth">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">160 165 169 171 174 176 178 178 178</table>
+	<skill id="5383" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Earth">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>40</affectRange>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>3</element> <!-- Earth -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5384" levels="9" name="NPC(party) -Magic Range Long Range DD - Earth">
+	<skill id="5384" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5385" levels="9" name="NPC(party) -Magic Range Close Range DD - Earth">
+	<skill id="5385" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Earth">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5386" levels="9" name="NPC(party) -Magic Single Long Range DD - Holy">
+	<skill id="5386" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5387" levels="9" name="NPC(party) -Magic Range Long Range DD - Holy">
+	<skill id="5387" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5388" levels="9" name="NPC(party) -Magic Range Close Range DD - Holy">
+	<skill id="5388" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Holy">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>75</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 	</skill>
-	<skill id="5389" levels="9" name="NPC(party) -Magic Single Long Range DD - Dark">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">160 165 169 171 174 176 178 178 178</table>
+	<skill id="5389" toLevel="9" name="NPC(party) -Magic Single Long Range DD - Dark">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>40</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5390" levels="9" name="NPC(party) -Magic Range Long Range DD - Holy">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
+	<skill id="5390" toLevel="9" name="NPC(party) -Magic Range Long Range DD - Holy">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">96</value>
+			<value level="2">99</value>
+			<value level="3">101</value>
+			<value level="4">103</value>
+			<value level="5">104</value>
+			<value level="6">106</value>
+			<value level="7">107</value>
+			<value level="8">107</value>
+			<value level="9">107</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5391" levels="9" name="NPC(party) -Magic Range Close Range DD - Holy">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
+	<skill id="5391" toLevel="9" name="NPC(party) -Magic Range Close Range DD - Holy">
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<effectPoint>-100</effectPoint>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">96</value>
+			<value level="2">99</value>
+			<value level="3">101</value>
+			<value level="4">103</value>
+			<value level="5">104</value>
+			<value level="6">106</value>
+			<value level="7">107</value>
+			<value level="8">107</value>
+			<value level="9">107</value>
+		</power>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5392" levels="9" name="NPC HP Drain">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">160 165 169 171 174 176 178 178 178</table>
+	<skill id="5392" toLevel="9" name="NPC HP Drain">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1100</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">160</value>
+			<value level="2">165</value>
+			<value level="3">169</value>
+			<value level="4">171</value>
+			<value level="5">174</value>
+			<value level="6">176</value>
+			<value level="7">178</value>
+			<value level="8">178</value>
+			<value level="9">178</value>
+		</power>
 		<effects>
 			<effect name="HpDrain">
 				<power>0.9</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5393" levels="9" name="NPC MP Burn">
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 69 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">240 247 253 256 260 264 267 267 267</table>
+	<skill id="5393" toLevel="9" name="NPC MP Burn">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1100</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamageMp" />
 		</effects>
 	</skill>
-	<skill id="5394" levels="9" name="Poison">
+	<skill id="5394" toLevel="9" name="Poison">
 		<!-- Level 1: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 2: A toxin that gradually reduces HP. Effect 8. -->
 		<!-- Level 3: A toxin that gradually reduces HP. Effect 9. -->
@@ -1774,50 +4329,94 @@
 		<!-- Level 7: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 8: A toxin that gradually reduces HP. Effect 10. -->
 		<!-- Level 9: A toxin that gradually reduces HP. Effect 10. -->
-		<table name="#abnormalLevels">8 8 9 9 9 10 10 10 10</table>
-		<table name="#magicLevel">75 78 81 84 87 90 93 96 99</table>
-		<table name="#mpConsume">55 57 58 60 61 61 62 62 63</table>
-		<table name="#mpInitialConsume">14 15 15 15 16 16 16 16 16</table>
-		<table name="#power">96 99 101 103 104 106 107 107 107</table>
 		<icon>icon.skill4035</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">8</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">9</value>
+			<value level="5">9</value>
+			<value level="6">10</value>
+			<value level="7">10</value>
+			<value level="8">10</value>
+			<value level="9">10</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
 		<activateRate>80</activateRate>
 		<affectRange>200</affectRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<basicProperty>CON</basicProperty>
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1100</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">75</value>
+			<value level="2">78</value>
+			<value level="3">81</value>
+			<value level="4">84</value>
+			<value level="5">87</value>
+			<value level="6">90</value>
+			<value level="7">93</value>
+			<value level="8">96</value>
+			<value level="9">99</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">55</value>
+			<value level="2">57</value>
+			<value level="3">58</value>
+			<value level="4">60</value>
+			<value level="5">61</value>
+			<value level="6">61</value>
+			<value level="7">62</value>
+			<value level="8">62</value>
+			<value level="9">63</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">15</value>
+			<value level="3">15</value>
+			<value level="4">15</value>
+			<value level="5">16</value>
+			<value level="6">16</value>
+			<value level="7">16</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">96</value>
+			<value level="2">99</value>
+			<value level="3">101</value>
+			<value level="4">103</value>
+			<value level="5">104</value>
+			<value level="6">106</value>
+			<value level="7">107</value>
+			<value level="8">107</value>
+			<value level="9">107</value>
+		</power>
 		<trait>POISON</trait>
 		<effects>
 			<effect name="MagicalDamage" />
 			<effect name="Debuff" />
 		</effects>
 	</skill>
-	<skill id="5395" levels="3" name="NPC Clan Buff - Super Might Haste">
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#magicLevel">20 40 70</table>
-		<table name="#mpConsume">23 42 78</table>
-		<table name="#mpInitialConsume">6 11 20</table>
-		<table name="#pAtk">1.5 2.0 3.0</table>
-		<table name="#pAtkSpd">1.33 1.33 1.5</table>
+	<skill id="5395" toLevel="3" name="NPC Clan Buff - Super Might Haste">
 		<operateType>A2</operateType>
-		<targetType>CLAN</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SELF</targetType>
+		<affectScope>PLEDGE</affectScope>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<abnormalVisualEffect>BIG_BODY</abnormalVisualEffect>
@@ -1825,19 +4424,43 @@
 		<effectPoint>100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<mpConsume>
+			<value level="1">23</value>
+			<value level="2">42</value>
+			<value level="3">78</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">11</value>
+			<value level="3">20</value>
+		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="Grow">
-				<mul stat="pAtk">#pAtk</mul>
-				<mul stat="pAtkSpd">#pAtkSpd</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">50</value>
+					<value level="2">100</value>
+					<value level="3">200</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">33</value>
+					<value level="2">33</value>
+					<value level="3">50</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5396" levels="1" name="NPC - Spell Stance">
+	<skill id="5396" toLevel="1" name="NPC - Spell Stance">
 		<operateType>CA5</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
 		<castRange>400</castRange>
 		<channelingSkillId>5397</channelingSkillId>
@@ -1845,26 +4468,31 @@
 		<hitTime>15000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 	</skill>
-	<skill id="5397" levels="3" name="NPC - Spell Force">
-		<table name="#abnormalLevels">1 2 3</table>
+	<skill id="5397" toLevel="3" name="NPC - Spell Force">
 		<icon>icon.skill0427</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>MAGICAL_STANCE</abnormalType>
 		<effectPoint>100</effectPoint>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 	</skill>
-	<skill id="5398" levels="1" name="NPC - Combination Force">
+	<skill id="5398" toLevel="1" name="NPC - Combination Force">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>99</magicLevel>
@@ -1875,11 +4503,11 @@
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5399" levels="1" name="Heat of Desert">
+	<skill id="5399" toLevel="1" name="Heat of Desert">
 		<!-- Condition causing target to decrease HP by heat of desert. -->
 		<icon>icon.skill1230</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>5</abnormalTime>
 		<abnormalType>HOT_GROUND</abnormalType>
@@ -1890,16 +4518,14 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<and>
-				<game night="false" />
-				<not>
-					<target active_effect_id="2341" />
-				</not>
-			</and>
+			<condition name="TargetNotAffectedBySkill">
+				<skillId>2341</skillId>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="DamOverTime" ticks="5">
+			<effect name="DamOverTime">
 				<power>75</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>

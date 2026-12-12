@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExAllianceCreateResult;
 
 /**
+ * Handles the client request to create a new alliance.<br>
+ * This packet processes the creation logic and returns the result to the player.
  * @author Norvox
  */
 public class AllyCreate extends ClientPacket
@@ -77,6 +79,6 @@ public class AllyCreate extends ClientPacket
 			return;
 		}
 		
-		player.getClan().createAlly(player, _allianceName);
+		clan.createAlly(player, _allianceName);
 	}
 }

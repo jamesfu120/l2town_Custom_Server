@@ -22,6 +22,7 @@ package quests.Q00655_AGrandPlanForTamingWildBeasts;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.CHSiegeManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -29,7 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.siege.clanhalls.SiegableHall;
 
 /**
- * @author LordWinter
+ * A Grand Plan for Taming Wild Beasts (655)
+ * @author LordWinter, Mobius
  */
 public class Q00655_AGrandPlanForTamingWildBeasts extends Quest
 {
@@ -37,6 +39,8 @@ public class Q00655_AGrandPlanForTamingWildBeasts extends Quest
 	
 	private static final int STONE = 8084;
 	private static final int TRAINER_LICENSE = 8293;
+	
+	private static final int MIN_CLAN_LEVEL = 4;
 	
 	private static final SiegableHall BEAST_STRONGHOLD = CHSiegeManager.getInstance().getSiegableHall(63);
 	
@@ -62,7 +66,24 @@ public class Q00655_AGrandPlanForTamingWildBeasts extends Quest
 		{
 			case State.CREATED:
 			{
-				if (BEAST_STRONGHOLD.getSiege().getAttackers().size() >= 5)
+				final Clan clan = player.getClan();
+				if ((clan == null) || !player.isClanLeader())
+				{
+					htmltext = "35627-05.htm";
+				}
+				else if (clan.getLevel() < MIN_CLAN_LEVEL)
+				{
+					htmltext = "35627-06.htm";
+				}
+				else if (clan.getHideoutId() > 0)
+				{
+					htmltext = "35627-04.htm";
+				}
+				else if (!isRegistrationOpen())
+				{
+					htmltext = "35627-07.htm";
+				}
+				else if (BEAST_STRONGHOLD.getSiege().getAttackers().size() >= 5)
 				{
 					htmltext = "35627-00.htm";
 				}
@@ -93,12 +114,37 @@ public class Q00655_AGrandPlanForTamingWildBeasts extends Quest
 		return htmltext;
 	}
 	
+	/**
+	 * The qualifying test only runs in the last hour before Wild Beast Reserve registration ends.
+	 * @return {@code true} while the test can be taken, {@code false} otherwise.
+	 */
+	private static boolean isRegistrationOpen()
+	{
+		return BEAST_STRONGHOLD.isRegistering() && ((BEAST_STRONGHOLD.getNextSiegeTime() - System.currentTimeMillis()) <= 7200000);
+	}
+	
+	/**
+	 * Gives a Crystal of Purity to the clan leader on this quest when a member of a level 4 or higher clan tames a beast within 2000 of the leader.
+	 * @param player the player who tamed the beast
+	 */
 	public static void checkCrystalofPurity(Player player)
 	{
-		final QuestState st = player.getQuestState(Q00655_AGrandPlanForTamingWildBeasts.class.getSimpleName());
-		if ((st != null) && st.isCond(1) && (getQuestItemsCount(player, STONE) < 10))
+		final Clan clan = player.getClan();
+		if ((clan == null) || (clan.getLevel() < MIN_CLAN_LEVEL))
 		{
-			giveItems(player, STONE, 1);
+			return;
+		}
+		
+		final Player leader = clan.getLeader().getPlayer();
+		if ((leader == null) || !leader.isInsideRadius3D(player, 2000))
+		{
+			return;
+		}
+		
+		final QuestState st = leader.getQuestState(Q00655_AGrandPlanForTamingWildBeasts.class.getSimpleName());
+		if ((st != null) && st.isCond(1) && (getQuestItemsCount(leader, STONE) < 10))
+		{
+			giveItems(leader, STONE, 1);
 		}
 	}
 }

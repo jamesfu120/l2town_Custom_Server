@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Palus Knight (410)
+ */
 public class Q00410_PathOfThePalusKnight extends Quest
 {
 	// NPCs
@@ -89,30 +92,50 @@ public class Q00410_PathOfThePalusKnight extends Quest
 			}
 			case "30329-06.htm":
 			{
+				if (!st.isCreated() || (player.getPlayerClass() != PlayerClass.DARK_FIGHTER) || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, PALUS_TALISMAN, 1);
 				break;
 			}
 			case "30329-10.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, PALUS_TALISMAN))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, LYCANTHROPE_SKULL, -1);
-				takeItems(player, PALUS_TALISMAN, 1);
+				takeItems(player, PALUS_TALISMAN, -1);
 				giveItems(player, VIRGIL_LETTER, 1);
 				break;
 			}
 			case "30422-02.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, VIRGIL_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, VIRGIL_LETTER, 1);
+				takeItems(player, VIRGIL_LETTER, -1);
 				giveItems(player, MORTE_TALISMAN, 1);
 				break;
 			}
 			case "30422-06.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, MORTE_TALISMAN))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				takeItems(player, ARACHNID_TRACKER_SILK, -1);
-				takeItems(player, MORTE_TALISMAN, 1);
+				takeItems(player, MORTE_TALISMAN, -1);
 				takeItems(player, PREDATOR_CARAPACE, -1);
 				giveItems(player, COFFIN_OF_ETERNAL_REST, 1);
 				break;
@@ -157,7 +180,7 @@ public class Q00410_PathOfThePalusKnight extends Quest
 						else if (cond == 6)
 						{
 							htmltext = "30329-11.htm";
-							takeItems(player, COFFIN_OF_ETERNAL_REST, 1);
+							takeItems(player, COFFIN_OF_ETERNAL_REST, -1);
 							giveItems(player, GAZE_OF_ABYSS, 1);
 							addExpAndSp(player, 3200, 1500);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

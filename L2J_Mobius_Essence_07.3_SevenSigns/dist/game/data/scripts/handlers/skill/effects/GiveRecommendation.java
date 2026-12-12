@@ -1,23 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -27,13 +32,20 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give Recommendation effect implementation.
- * @author NosBit
+ * This class handles the logic for applying a recommendation effect.<br>
+ * It manages how recommendations are granted to players within the game.
+ * @author NosBit, Mobius
  */
 public class GiveRecommendation extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new instance of the {@code GiveRecommendation} effect.<br>
+	 * It initializes the effect using values from a {@code StatSet}.<br>
+	 * The {@code amount} value must be greater than 0.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public GiveRecommendation(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
@@ -43,12 +55,25 @@ public class GiveRecommendation extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the recommendation effect instantly to a target.<br>
+	 * This method updates the target's recommendation count and sends notifications.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -56,14 +81,16 @@ public class GiveRecommendation extends AbstractEffect
 		if (target != null)
 		{
 			int recommendationsGiven = _amount;
-			if ((target.getRecomHave() + _amount) >= 255)
+			final Recommendations recommendations = target.getRecommendations();
+			final int recomLeft = recommendations.getLeft();
+			if ((recomLeft + _amount) >= 255)
 			{
-				recommendationsGiven = 255 - target.getRecomHave();
+				recommendationsGiven = 255 - recomLeft;
 			}
 			
 			if (recommendationsGiven > 0)
 			{
-				target.setRecomHave(target.getRecomHave() + recommendationsGiven);
+				recommendations.setLeft(recomLeft + recommendationsGiven);
 				
 				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_OBTAINED_S1_RECOMMENDATION_S);
 				sm.addInt(recommendationsGiven);

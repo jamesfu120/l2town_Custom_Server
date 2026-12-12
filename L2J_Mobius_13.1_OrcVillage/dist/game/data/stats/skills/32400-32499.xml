@@ -19,6 +19,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32402" toLevel="1" name="Power Bomber">
 		<!-- Inflicts a powerful blow on the target and knocks it down for a certain amount of time. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -30,6 +31,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32403" toLevel="1" name="Eruption">
 		<!-- Attacks nearby enemies, stuns and cancels the target. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -40,6 +42,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32404" toLevel="1" name="Berserker">
 		<!-- Makes you virtually invincible. Increases Debuff Resistance, Speed, P. Atk., P. Accuracy, P. Def., Atk. Spd. and Critical Damage for basic attacks. Recovers HP on killing the target. -->
@@ -174,7 +177,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>40</amount>
+				<amount>4</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceCriticalDamage">
@@ -259,10 +262,6 @@
 				<amount>62</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed">
-				<amount>30</amount>
-				<mode>DIFF</mode>
-			</effect>
 			<effect name="MagicMpCost">
 				<amount>-10</amount>
 				<mode>PER</mode>
@@ -332,11 +331,11 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalDamage">
-				<amount>35</amount>
+				<amount>10</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
-				<amount>10</amount>
+				<amount>15</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicalAttackSpeed">
@@ -363,6 +362,16 @@
 				<amount>-15</amount>
 				<mode>PER</mode>
 				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
 			</effect>
 			<effect name="AttackAttributeAdd">
 				<amount>100</amount>
@@ -416,6 +425,7 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
 		<coolTime>0</coolTime>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
@@ -458,6 +468,7 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
 		<coolTime>0</coolTime>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
@@ -485,7 +496,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>40</amount>
+				<amount>4</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceCriticalDamage">
@@ -505,6 +516,7 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
 		<coolTime>0</coolTime>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
@@ -547,6 +559,7 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
 		<coolTime>0</coolTime>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
@@ -567,10 +580,6 @@
 			<effect name="MagicalAttackSpeed">
 				<amount>62</amount>
 				<mode>PER</mode>
-			</effect>
-			<effect name="Speed">
-				<amount>30</amount>
-				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">
 				<amount>-10</amount>
@@ -605,6 +614,7 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
 		<coolTime>0</coolTime>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
@@ -640,11 +650,11 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalDamage">
-				<amount>35</amount>
+				<amount>10</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PhysicalAttackSpeed">
-				<amount>10</amount>
+				<amount>15</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicalAttackSpeed">
@@ -671,6 +681,16 @@
 				<amount>-15</amount>
 				<mode>PER</mode>
 				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-15</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
 			</effect>
 			<effect name="AttackAttributeAdd">
 				<amount>100</amount>
@@ -843,6 +863,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>3000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32433" toLevel="1" name="Breath of Scarlet">
 		<!-- Energy Drain -->
@@ -877,7 +898,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -894,6 +915,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32436" toLevel="2" name="Huge Icicle - Stun">
 		<!-- Deals damage and knocks back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -905,6 +927,7 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32437" toLevel="1" name="Summon Glacier">
 		<!-- Presentation - Summon Icicle -->
@@ -1009,6 +1032,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32444" toLevel="1" name="Aggression Aura">
 		<!-- Forces nearby enemies to target you for 5 sec.. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1019,6 +1043,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32445" toLevel="1" name="Power Strike">
 		<!-- Powerful Physical Skill -->
@@ -1075,6 +1100,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32450" toLevel="1" name="Silent Netherwork">
 		<!-- Unleashes a powerful magic AoE attack that can instantly kill the target and everyone nearby. -->
@@ -1104,6 +1130,7 @@
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32453" toLevel="1" name="Sword Storm">
 		<!-- Powerful attack on a single enemy. -->
@@ -1122,6 +1149,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32455" toLevel="1" name="Front Charge">
 		<!-- Makes a powerful physical attack at a single target. -->
@@ -1207,6 +1235,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32462" toLevel="1" name="Void Crying">
 		<!-- Deals magic damage to the enemy and inflicts silence to prevent them from using skills for 10 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1218,6 +1247,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32463" toLevel="1" name="Shot of Darkness">
 		<!-- Unleashes a powerful magic attack. -->
@@ -1258,6 +1288,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32467" toLevel="1" name="Orc Barrel Explosion">
 		<!-- An Orc Barrel loaded with gunpowder explodes to deal massive damage to the surroundings. -->
@@ -1275,6 +1306,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32469" toLevel="1" name="Putrid Strike">
 		<!-- A melee physical skill for warriors that attacks 1 monster. -->
@@ -1377,7 +1409,7 @@
 		<magicLevel>106</magicLevel>
 		<reuseDelay>500</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>5000</power>
@@ -1418,7 +1450,7 @@
 			<value level="3">500</value>
 		</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1452,7 +1484,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>107</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power> <!-- Fix: Retail Missed -->
@@ -1488,7 +1520,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>107</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1518,21 +1550,21 @@
 		<magicLevel>107</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="BlockControl" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SHOCK>100</SHOCK>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SLEEP>100</SLEEP>
-				<AIRBIND>100</AIRBIND>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="DamOverTime">
 				<power>5000</power>
@@ -1702,7 +1734,7 @@
 		<effectRange>2000</effectRange>
 		<isDebuff>true</isDebuff>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1766,7 +1798,7 @@
 		<effectRange>2000</effectRange>
 		<isDebuff>true</isDebuff>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1896,7 +1928,7 @@
 		<isMagic>1</isMagic>
 		<magicLevel>108</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -1926,20 +1958,20 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>108</magicLevel>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SHOCK>100</SHOCK>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SLEEP>100</SLEEP>
-				<AIRBIND>100</AIRBIND>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1967,7 +1999,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>108</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>400</speed>
@@ -1975,13 +2007,14 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2009,7 +2042,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>108</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>HOLD</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -2036,6 +2069,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>108</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
 				<amount>-20</amount>

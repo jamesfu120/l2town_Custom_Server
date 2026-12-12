@@ -16,10 +16,12 @@
  */
 package org.l2jmobius.gameserver.entity.item.holders;
 
+import java.util.Objects;
+
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * A simple DTO for items; contains item ID and count.
+ * Simple holder for an item id and count.
  * @author UnAfraid
  */
 public class ItemHolder
@@ -27,12 +29,21 @@ public class ItemHolder
 	private final int _id;
 	private final long _count;
 	
+	/**
+	 * Creates a holder from a {@code StatSet}, reading the id and count.
+	 * @param set The {@code StatSet} with the item properties.
+	 */
 	public ItemHolder(StatSet set)
 	{
 		_id = set.getInt("id");
 		_count = set.getLong("count");
 	}
 	
+	/**
+	 * Creates a holder for the given item id and count.
+	 * @param id The item id.
+	 * @param count The item count.
+	 */
 	public ItemHolder(int id, long count)
 	{
 		_id = id;
@@ -40,7 +51,8 @@ public class ItemHolder
 	}
 	
 	/**
-	 * @return the ID of the item contained in this object
+	 * Retrieves the item id.
+	 * @return The id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -48,13 +60,19 @@ public class ItemHolder
 	}
 	
 	/**
-	 * @return the count of items contained in this object
+	 * Retrieves the item count.
+	 * @return The count as a {@code long}.
 	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Indicates whether the given object is an {@code ItemHolder} with the same id and count.
+	 * @param obj The object to compare against.
+	 * @return {@code true} if equal, {@code false} otherwise.
+	 */
 	@Override
 	public boolean equals(Object obj)
 	{
@@ -71,6 +89,20 @@ public class ItemHolder
 		return (_id == objInstance.getId()) && (_count == objInstance.getCount());
 	}
 	
+	/**
+	 * Computes the hash code from the id and count.
+	 * @return The hash code as an {@code int}.
+	 */
+	@Override
+	public int hashCode()
+	{
+		return Objects.hash(_id, _count);
+	}
+	
+	/**
+	 * Returns a string with the class name, id and count.
+	 * @return The string representation.
+	 */
 	@Override
 	public String toString()
 	{

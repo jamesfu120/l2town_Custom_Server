@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00463_IMustBeaGenius;
 
@@ -22,17 +26,17 @@ import java.util.Map;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * I Must Be a Genius (463)<br>
- * @author Gnacik, malyelfik
- * @version 2010-08-19 Based on Freya PTS
+ * I Must Be a Genius (463)
+ * @author Gnacik, malyelfik, Mobius
  */
 public class Q00463_IMustBeaGenius extends Quest
 {
@@ -122,8 +126,13 @@ public class Q00463_IMustBeaGenius extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "32069-03.htm":
+			case "collecter_gutenhagen_q0463_05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				final int number = getRandom(51) + 550;
 				qs.set("number", String.valueOf(number));
@@ -131,7 +140,7 @@ public class Q00463_IMustBeaGenius extends Quest
 				htmltext = getHtm(player, event).replace("%num%", String.valueOf(number));
 				break;
 			}
-			case "32069-05.htm":
+			case "collecter_gutenhagen_q0463_07.htm":
 			{
 				htmltext = getHtm(player, event).replace("%num%", qs.get("number"));
 				break;
@@ -143,18 +152,64 @@ public class Q00463_IMustBeaGenius extends Quest
 					final int rnd = getRandom(REWARD.length);
 					final String str = (REWARD[rnd][2] < 10) ? "0" + REWARD[rnd][2] : String.valueOf(REWARD[rnd][2]);
 					addExpAndSp(player, REWARD[rnd][0], REWARD[rnd][1]);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = "32069-" + str + ".html";
 				}
 				break;
 			}
-			case "32069-02.htm":
+			case "collecter_gutenhagen_q0463_04.htm":
 			{
 				break;
 			}
 			default:
 			{
 				htmltext = null;
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (qs.getState())
+		{
+			case State.COMPLETED:
+			{
+				if (!qs.isNowAvailable())
+				{
+					htmltext = "collecter_gutenhagen_q0463_03.htm";
+					break;
+				}
+				
+				qs.setState(State.CREATED);
+				// fallthrou
+			}
+			case State.CREATED:
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "collecter_gutenhagen_q0463_01.htm" : "collecter_gutenhagen_q0463_02.htm";
+				break;
+			}
+			case State.STARTED:
+			{
+				if (qs.isCond(1))
+				{
+					htmltext = "collecter_gutenhagen_q0463_06.html";
+				}
+				else if (qs.getInt("var") == 1)
+				{
+					htmltext = "collecter_gutenhagen_q0463_08a.html";
+				}
+				else
+				{
+					takeItems(player, COLLECTION, -1);
+					qs.set("var", "1");
+					htmltext = "collecter_gutenhagen_q0463_08.html";
+				}
 				break;
 			}
 		}
@@ -174,12 +229,7 @@ public class Q00463_IMustBeaGenius extends Quest
 		if (qs.isCond(1))
 		{
 			boolean msg = false;
-			int number = MOBS.get(npc.getId()).getCount();
-			if (MOBS.get(npc.getId()).getSpecialChance() == qs.getInt("chance"))
-			{
-				number = getRandom(100) + 1;
-			}
-			
+			final int number = MOBS.get(npc.getId()).getSpecialChance() == qs.getInt("chance") ? getRandom(100) + 1 : MOBS.get(npc.getId()).getCount();
 			if (number > 0)
 			{
 				giveItems(player, CORPSE_LOG, number);
@@ -193,9 +243,13 @@ public class Q00463_IMustBeaGenius extends Quest
 			
 			if (msg)
 			{
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.ATT_ATTACK_S1_RO_ROGUE_S2, player.getName(), String.valueOf(number));
+				final NpcSay ns = new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.ATT_ATTACK_S1_RO_ROGUE_S2);
+				ns.addStringParameter(player.getName());
+				ns.addStringParameter(String.valueOf(number));
+				npc.broadcastPacket(ns);
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				if (getQuestItemsCount(player, CORPSE_LOG) == qs.getInt("number"))
+				if (getQuestItemsCount(player, CORPSE_LOG) >= qs.getInt("number"))
 				{
 					takeItems(player, CORPSE_LOG, -1);
 					giveItems(player, COLLECTION, 1);
@@ -203,51 +257,5 @@ public class Q00463_IMustBeaGenius extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		String htmltext = getNoQuestMsg(player);
-		final QuestState qs = getQuestState(player, true);
-		
-		switch (qs.getState())
-		{
-			case State.COMPLETED:
-			{
-				if (!qs.isNowAvailable())
-				{
-					htmltext = "32069-07.htm";
-					break;
-				}
-				
-				qs.setState(State.CREATED);
-			}
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "32069-01.htm" : "32069-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1))
-				{
-					htmltext = "32069-04.html";
-				}
-				else if (qs.getInt("var") == 1)
-				{
-					htmltext = "32069-06a.html";
-				}
-				else
-				{
-					takeItems(player, COLLECTION, -1);
-					qs.set("var", "1");
-					htmltext = "32069-06.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

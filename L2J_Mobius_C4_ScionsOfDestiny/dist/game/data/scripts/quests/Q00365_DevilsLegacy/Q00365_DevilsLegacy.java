@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Devil's Legacy (365)
+ */
 public class Q00365_DevilsLegacy extends Quest
 {
 	// NPCs
@@ -60,11 +63,21 @@ public class Q00365_DevilsLegacy extends Quest
 		{
 			case "30095-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30095-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

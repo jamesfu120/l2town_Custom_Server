@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to open an {@code ExUniqueGacha}.<br>
+ * It handles the visual transition and data initialization for the gacha interface.
+ */
 public class ExUniqueGachaOpen extends ServerPacket
 {
 	private final int _fullInfo;
 	private final int _openMode;
 	
+	/**
+	 * Creates a new {@code ExUniqueGachaOpen} packet.<br>
+	 * This packet handles the opening of unique gacha items.
+	 * @param fullInfo The information flag for the gacha result.
+	 * @param openMode The mode used to open the gacha.
+	 */
 	public ExUniqueGachaOpen(int fullInfo, int openMode)
 	{
 		_fullInfo = fullInfo;

@@ -21,12 +21,15 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effect for skills that restore {@code MP} based on damage dealt.<br>
+ * It calculates the amount of mana recovered by the attacker during a combat action.
  * @author Mobius
  */
 public class MpVampiricAttack extends AbstractEffect
@@ -34,16 +37,28 @@ public class MpVampiricAttack extends AbstractEffect
 	private final double _amount;
 	private final double _sum;
 	
+	/**
+	 * Creates a new {@code MpVampiricAttack} effect.<br>
+	 * This constructor initializes the attack values from a provided set of statistics.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public MpVampiricAttack(StatSet params)
 	{
 		_amount = params.getDouble("amount");
 		_sum = _amount * params.getDouble("chance", 100);
 	}
 	
+	/**
+	 * Applies the effect to a specific creature.<br>
+	 * This method updates the stats of the {@code effected} target based on the provided {@code skill}.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
-		effected.getStat().mergeAdd(Stat.ABSORB_MANA_DAMAGE_PERCENT, _amount / 100);
-		effected.getStat().addToMpVampiricSum(_sum);
+		final CreatureStat stat = effected.getStat();
+		stat.mergeAdd(Stat.ABSORB_MANA_DAMAGE_PERCENT, _amount / 100);
+		stat.addToMpVampiricSum(_sum);
 	}
 }

@@ -20,43 +20,60 @@
  */
 package org.l2jmobius.gameserver.entity;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.l2jmobius.commons.threads.ThreadPool;
-import org.l2jmobius.gameserver.config.GeneralConfig;
-import org.l2jmobius.gameserver.config.NpcConfig;
+import org.l2jmobius.gameserver.ai.AttackableAI;
+import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
-import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.taskmanagers.RandomAnimationTaskManager;
 
+/**
+ * Represents a specific geographical area within the game world.<br>
+ * It tracks the visible objects, doors and fences within a localized region of the map.<br>
+ * Like the retail user map density, a region is active while a player stands in it or in one of its eight neighbors, and its NPCs freeze in place otherwise.
+ * @author Mobius
+ */
 public class WorldRegion
 {
 	/** Set containing visible objects in this world region. */
 	private final Set<WorldObject> _visibleObjects = ConcurrentHashMap.newKeySet();
-	/** Set containing doors in this world region. */
-	private final Set<Door> _doors = ConcurrentHashMap.newKeySet();
+	/** Set containing doors in this world region. Allocated on first use, most regions hold none. */
+	private volatile Set<Door> _doors = null;
 	/** Array containing nearby regions forming this world region's effective area. */
-	private WorldRegion[] _surroundingRegions;
-	private final ConcurrentHashMap<WorldRegion, Boolean> _surroundingRegionCache = new ConcurrentHashMap<>();
+	private volatile WorldRegion[] _surroundingRegions;
 	private final int _regionX;
 	private final int _regionY;
-	private final int _regionZ;
-	private boolean _active = GeneralConfig.GRIDS_ALWAYS_ON;
-	private ScheduledFuture<?> _neighborsTask = null;
-	private final AtomicInteger _activeNeighbors = new AtomicInteger();
+	/** Players standing in this region or in one of its eight neighbors. */
+	private final AtomicInteger _nearbyPlayers = new AtomicInteger();
+	/** Whether the AI of this region's objects currently runs. */
+	private boolean _aiActive = false;
 	
-	public WorldRegion(int regionX, int regionY, int regionZ)
+	/**
+	 * Creates a new {@code WorldRegion} instance.<br>
+	 * This constructor initializes the region with specific coordinates.
+	 * @param regionX The X coordinate of the region.
+	 * @param regionY The Y coordinate of the region.
+	 */
+	public WorldRegion(int regionX, int regionY)
 	{
 		_regionX = regionX;
 		_regionY = regionY;
-		_regionZ = regionZ;
 	}
 	
+	/**
+	 * Freezes or wakes the NPCs of this region.<br>
+	 * A frozen monster stops moving, attacking, thinking and regenerating but keeps its target, hate and effects, as retail stops the heartbeat of an NPC with no player near it.<br>
+	 * A woken monster regenerates again and resumes its AI when it was busy.
+	 * @param isOn {@code true} to wake the NPCs, {@code false} to freeze them.
+	 */
 	private void switchAI(boolean isOn)
 	{
 		if (_visibleObjects.isEmpty())
@@ -71,36 +88,14 @@ public class WorldRegion
 				if (wo.isAttackable())
 				{
 					final Attackable mob = wo.asAttackable();
-					
-					// Set target to null and cancel attack or cast.
-					mob.setTarget(null);
-					
-					// Stop movement.
 					mob.stopMove(null);
-					
-					// Stop all active skills effects in progress on the Creature.
-					mob.stopAllEffects();
-					
-					mob.clearAggroList();
-					mob.getAttackByList().clear();
-					
-					// Teleport to spawn when too far away.
-					final Spawn spawn = mob.getSpawn();
-					if ((spawn != null) && (mob.calculateDistance2D(spawn) > NpcConfig.MAX_DRIFT_RANGE))
-					{
-						mob.teleToLocation(spawn);
-					}
-					
-					// Stop the AI tasks.
+					mob.abortAttack();
 					if (mob.hasAI())
 					{
-						mob.getAI().setIntentionIdle();
 						mob.getAI().stopAITask();
 					}
 					
-					// Stop attack task.
-					mob.abortAttack();
-					
+					mob.getStatus().stopHpMpRegeneration();
 					RandomAnimationTaskManager.getInstance().remove(mob);
 				}
 				else if (wo.isNpc())
@@ -115,9 +110,13 @@ public class WorldRegion
 			{
 				if (wo.isAttackable())
 				{
-					// Start HP/MP/CP regeneration task.
-					wo.asAttackable().getStatus().startHpMpRegeneration();
-					RandomAnimationTaskManager.getInstance().add(wo.asNpc());
+					final Attackable mob = wo.asAttackable();
+					mob.getStatus().startHpMpRegeneration();
+					RandomAnimationTaskManager.getInstance().add(mob);
+					if (mob.hasAI() && (mob.getAI() instanceof AttackableAI ai) && (ai.getIntention() != Intention.IDLE))
+					{
+						ai.startAITask();
+					}
 				}
 				else if (wo.isNpc())
 				{
@@ -127,248 +126,215 @@ public class WorldRegion
 		}
 	}
 	
+	/**
+	 * Checks if a player stands in this region or in one of its eight neighbors.
+	 * @return {@code true} if the region is active, {@code false} otherwise.
+	 */
 	public boolean isActive()
 	{
-		return _active;
-	}
-	
-	public void incrementActiveNeighbors()
-	{
-		_activeNeighbors.incrementAndGet();
-	}
-	
-	public void decrementActiveNeighbors()
-	{
-		_activeNeighbors.decrementAndGet();
-	}
-	
-	public boolean areNeighborsActive()
-	{
-		return GeneralConfig.GRIDS_ALWAYS_ON || (_activeNeighbors.get() > 0);
-	}
-	
-	public boolean areNeighborsEmpty()
-	{
-		for (int i = 0; i < _surroundingRegions.length; i++)
-		{
-			final WorldRegion worldRegion = _surroundingRegions[i];
-			if (worldRegion.isActive())
-			{
-				final Collection<WorldObject> regionObjects = worldRegion.getVisibleObjects();
-				if (regionObjects.isEmpty())
-				{
-					continue;
-				}
-				
-				for (WorldObject wo : regionObjects)
-				{
-					if ((wo != null) && wo.isPlayable())
-					{
-						return false;
-					}
-				}
-			}
-		}
-		
-		return true;
+		return _nearbyPlayers.get() > 0;
 	}
 	
 	/**
-	 * This function turns this region's AI ON or OFF.
-	 * @param value
+	 * Counts a player entering this region or one of its eight neighbors, waking the NPCs when it is the first.
 	 */
-	public synchronized void setActive(boolean value)
+	private void addNearbyPlayer()
 	{
-		if (_active == value)
+		if (_nearbyPlayers.incrementAndGet() == 1)
 		{
-			return;
+			ThreadPool.execute(this::refreshAI);
 		}
-		
-		_active = value;
-		
-		if (value)
-		{
-			for (int i = 0; i < _surroundingRegions.length; i++)
-			{
-				_surroundingRegions[i].incrementActiveNeighbors();
-			}
-		}
-		else
-		{
-			for (int i = 0; i < _surroundingRegions.length; i++)
-			{
-				_surroundingRegions[i].decrementActiveNeighbors();
-			}
-		}
-		
-		// Turn the AI on or off to match the region's activation.
-		switchAI(value);
 	}
 	
 	/**
-	 * Immediately sets self as active and starts a timer to set neighbors as active this timer is to avoid turning on neighbors in the case when a person just teleported into a region and then teleported out immediately...there is no reason to activate all the neighbors in that case.
+	 * Counts a player leaving this region and its eight neighbors, freezing the NPCs when it was the last.
 	 */
-	private void startActivation()
+	private void removeNearbyPlayer()
 	{
-		// First set self to active and do self-tasks...
-		setActive(true);
-		
-		// If the timer to deactivate neighbors is running, cancel it.
-		synchronized (this)
+		if (_nearbyPlayers.decrementAndGet() == 0)
 		{
-			if (_neighborsTask != null)
-			{
-				_neighborsTask.cancel(true);
-				_neighborsTask = null;
-			}
-			
-			// Then, set a timer to activate the neighbors.
-			_neighborsTask = ThreadPool.schedule(() ->
-			{
-				for (int i = 0; i < _surroundingRegions.length; i++)
-				{
-					_surroundingRegions[i].setActive(true);
-				}
-			}, 1000 * GeneralConfig.GRID_NEIGHBOR_TURNON_TIME);
+			ThreadPool.execute(this::refreshAI);
 		}
 	}
 	
 	/**
-	 * starts a timer to set neighbors (including self) as inactive this timer is to avoid turning off neighbors in the case when a person just moved out of a region that he may very soon return to. There is no reason to turn self & neighbors off in that case.
+	 * Brings the NPCs in line with the current player count.<br>
+	 * Runs outside the caller's region lock, and reads the count again so that a quick leave and enter settles on the final state.
 	 */
-	private void startDeactivation()
+	private synchronized void refreshAI()
 	{
-		// If the timer to activate neighbors is running, cancel it.
-		synchronized (this)
+		final boolean active = _nearbyPlayers.get() > 0;
+		if (_aiActive != active)
 		{
-			if (_neighborsTask != null)
-			{
-				_neighborsTask.cancel(true);
-				_neighborsTask = null;
-			}
-			
-			// Start a timer to "suggest" a deactivate to self and neighbors.
-			// Suggest means: first check if a neighbor has Players in it. If not, deactivate.
-			_neighborsTask = ThreadPool.schedule(() ->
-			{
-				for (int i = 0; i < _surroundingRegions.length; i++)
-				{
-					final WorldRegion worldRegion = _surroundingRegions[i];
-					if (worldRegion.areNeighborsEmpty())
-					{
-						worldRegion.setActive(false);
-					}
-				}
-			}, 1000 * GeneralConfig.GRID_NEIGHBOR_TURNOFF_TIME);
+			_aiActive = active;
+			switchAI(active);
 		}
 	}
 	
 	/**
-	 * Add the WorldObject in the WorldObjectHashSet(WorldObject) _visibleObjects containing WorldObject visible in this WorldRegion<br>
-	 * If WorldObject is a Player, Add the Player in the HashSet(Player) _allPlayable containing Player of all player in game in this WorldRegion
-	 * @param object
+	 * Adds a {@code WorldObject} to this region's visible objects.<br>
+	 * Doors are also registered with the surrounding regions.<br>
+	 * Adding a player counts it for this region and its eight neighbors.
+	 * @param object The {@code WorldObject} to add.
 	 */
 	public synchronized void addVisibleObject(WorldObject object)
 	{
-		if (object == null)
+		if ((object == null) || !_visibleObjects.add(object))
 		{
 			return;
 		}
 		
-		_visibleObjects.add(object);
-		
 		if (object.isDoor())
 		{
-			for (int i = 0; i < _surroundingRegions.length; i++)
+			final WorldRegion[] surroundingRegions = getSurroundingRegions();
+			for (int i = 0; i < surroundingRegions.length; i++)
 			{
-				_surroundingRegions[i].addDoor(object.asDoor());
+				surroundingRegions[i].addDoor(object.asDoor());
 			}
 		}
-		
-		// If this is the first player to enter the region, activate self and neighbors.
-		if (object.isPlayable() && !_active && !GeneralConfig.GRIDS_ALWAYS_ON)
+		else if (object.isPlayer())
 		{
-			startActivation();
+			final WorldRegion[] surroundingRegions = getSurroundingRegions();
+			for (int i = 0; i < surroundingRegions.length; i++)
+			{
+				surroundingRegions[i].addNearbyPlayer();
+			}
 		}
 	}
 	
 	/**
-	 * Remove the WorldObject from the WorldObjectHashSet(WorldObject) _visibleObjects in this WorldRegion. If WorldObject is a Player, remove it from the HashSet(Player) _allPlayable of this WorldRegion
-	 * @param object
+	 * Removes a {@code WorldObject} from this region's visible objects.<br>
+	 * Doors are also removed from the surrounding regions.<br>
+	 * Removing a player uncounts it from this region and its eight neighbors.
+	 * @param object The {@code WorldObject} to remove.
 	 */
 	public synchronized void removeVisibleObject(WorldObject object)
 	{
-		if (object == null)
+		if ((object == null) || !_visibleObjects.remove(object))
 		{
 			return;
 		}
-		
-		if (_visibleObjects.isEmpty())
-		{
-			return;
-		}
-		
-		_visibleObjects.remove(object);
 		
 		if (object.isDoor())
 		{
-			for (int i = 0; i < _surroundingRegions.length; i++)
+			final WorldRegion[] surroundingRegions = getSurroundingRegions();
+			for (int i = 0; i < surroundingRegions.length; i++)
 			{
-				_surroundingRegions[i].removeDoor(object.asDoor());
+				surroundingRegions[i].removeDoor(object.asDoor());
 			}
 		}
-		
-		if (object.isPlayable() && areNeighborsEmpty() && !GeneralConfig.GRIDS_ALWAYS_ON)
+		else if (object.isPlayer())
 		{
-			startDeactivation();
+			final WorldRegion[] surroundingRegions = getSurroundingRegions();
+			for (int i = 0; i < surroundingRegions.length; i++)
+			{
+				surroundingRegions[i].removeNearbyPlayer();
+			}
 		}
 	}
 	
+	/**
+	 * Retrieves all objects currently visible in this world region.
+	 * @return a {@code Collection} of {@code WorldObject} instances.
+	 */
 	public Collection<WorldObject> getVisibleObjects()
 	{
 		return _visibleObjects;
 	}
 	
-	public void addDoor(Door door)
+	/**
+	 * Registers a {@code Door} with this region.
+	 * @param door The {@code Door} to add.
+	 */
+	public synchronized void addDoor(Door door)
 	{
+		if (_doors == null)
+		{
+			_doors = ConcurrentHashMap.newKeySet();
+		}
+		
 		_doors.add(door);
 	}
 	
+	/**
+	 * Removes a {@code Door} from this region.
+	 * @param door The {@code Door} to remove.
+	 */
 	private void removeDoor(Door door)
 	{
-		_doors.remove(door);
-	}
-	
-	public Collection<Door> getDoors()
-	{
-		return _doors;
-	}
-	
-	public void setSurroundingRegions(WorldRegion[] regions)
-	{
-		_surroundingRegions = regions;
-		
-		// Make sure that this region is always the first region to improve bulk operations when this region should be updated first.
-		for (int i = 0; i < _surroundingRegions.length; i++)
+		final Set<Door> doors = _doors;
+		if (doors != null)
 		{
-			if (_surroundingRegions[i] == this)
-			{
-				final WorldRegion first = _surroundingRegions[0];
-				_surroundingRegions[0] = this;
-				_surroundingRegions[i] = first;
-			}
+			doors.remove(door);
 		}
 	}
 	
-	public WorldRegion[] getSurroundingRegions()
+	/**
+	 * Retrieves all doors located in this world region.
+	 * @return A {@code Collection} of {@code Door} objects, empty when none are registered.
+	 */
+	public Collection<Door> getDoors()
 	{
-		return _surroundingRegions;
+		final Set<Door> doors = _doors;
+		return doors == null ? Collections.emptySet() : doors;
 	}
 	
 	/**
-	 * Checks if the given region is a surrounding region of this region.
-	 * @param region region to check
-	 * @return true if the region is surrounding this region
+	 * Retrieves the regions that are adjacent to this one.<br>
+	 * These regions form the effective area of the current {@code WorldRegion}.<br>
+	 * The array is built once on first access, creating every adjacent region that does not exist yet.<br>
+	 * Adjacent regions are created without linking their own surroundings, to avoid cascading creation across the grid.
+	 * @return an array of {@code WorldRegion} objects representing the surrounding areas.
+	 */
+	public WorldRegion[] getSurroundingRegions()
+	{
+		WorldRegion[] surroundingRegions = _surroundingRegions;
+		if (surroundingRegions == null)
+		{
+			synchronized (this)
+			{
+				surroundingRegions = _surroundingRegions;
+				if (surroundingRegions == null)
+				{
+					// This region is always first, to improve bulk operations when this region should be updated first.
+					final List<WorldRegion> regionList = new ArrayList<>();
+					regionList.add(this);
+					for (int sx = _regionX - 1; sx <= (_regionX + 1); sx++)
+					{
+						for (int sy = _regionY - 1; sy <= (_regionY + 1); sy++)
+						{
+							if (((sx == _regionX) && (sy == _regionY)) || (sx < 0) || (sx >= World.REGIONS_X) || (sy < 0) || (sy >= World.REGIONS_Y))
+							{
+								continue;
+							}
+							
+							final int index = (sx * (World.REGIONS_Y + 1)) + sy;
+							WorldRegion region = World.getWorldRegions().get(index);
+							if (region == null)
+							{
+								final WorldRegion newRegion = new WorldRegion(sx, sy);
+								final WorldRegion existingRegion = World.getWorldRegions().compareAndExchange(index, null, newRegion);
+								region = existingRegion == null ? newRegion : existingRegion;
+							}
+							
+							regionList.add(region);
+						}
+					}
+					
+					surroundingRegions = regionList.toArray(new WorldRegion[regionList.size()]);
+					_surroundingRegions = surroundingRegions;
+				}
+			}
+		}
+		
+		return surroundingRegions;
+	}
+	
+	/**
+	 * Checks whether the given {@code WorldRegion} is adjacent to this one.<br>
+	 * Two regions are adjacent when their coordinates differ by at most one on each axis.
+	 * @param region The {@code WorldRegion} to check.
+	 * @return {@code true} if the region is adjacent to this one, {@code false} if it is not or is {@code null}.
 	 */
 	public boolean isSurroundingRegion(WorldRegion region)
 	{
@@ -377,27 +343,34 @@ public class WorldRegion
 			return false;
 		}
 		
-		return _surroundingRegionCache.computeIfAbsent(region, r -> (_regionX >= (r.getRegionX() - 1)) && (_regionX <= (r.getRegionX() + 1)) && (_regionY >= (r.getRegionY() - 1)) && (_regionY <= (r.getRegionY() + 1)) && (_regionZ >= (r.getRegionZ() - 1)) && (_regionZ <= (r.getRegionZ() + 1)));
+		return (Math.abs(_regionX - region._regionX) <= 1) && (Math.abs(_regionY - region._regionY) <= 1);
 	}
 	
+	/**
+	 * Retrieves the X coordinate of this region in the world grid.
+	 * @return The {@code int} X coordinate.
+	 */
 	public int getRegionX()
 	{
 		return _regionX;
 	}
 	
+	/**
+	 * Retrieves the Y coordinate of this region in the world grid.
+	 * @return The {@code int} Y coordinate.
+	 */
 	public int getRegionY()
 	{
 		return _regionY;
 	}
 	
-	public int getRegionZ()
-	{
-		return _regionZ;
-	}
-	
+	/**
+	 * Returns this region's coordinates in {@code (x, y)} form.
+	 * @return A string representation of this region's coordinates.
+	 */
 	@Override
 	public String toString()
 	{
-		return "(" + _regionX + ", " + _regionY + ", " + _regionZ + ")";
+		return "(" + _regionX + ", " + _regionY + ")";
 	}
 }

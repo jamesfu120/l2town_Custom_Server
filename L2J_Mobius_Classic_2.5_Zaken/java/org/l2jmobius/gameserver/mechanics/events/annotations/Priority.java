@@ -22,6 +22,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * Defines the execution order for event handlers.<br>
+ * This annotation allows you to specify which methods should run first when an event is triggered.
  * @author UnAfraid
  */
 @Retention(RetentionPolicy.RUNTIME)

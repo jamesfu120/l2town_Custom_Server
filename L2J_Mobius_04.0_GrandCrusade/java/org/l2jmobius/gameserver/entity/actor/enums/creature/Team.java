@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.creature;
 
 /**
+ * Defines the different teams that creatures can belong to.<br>
+ * This enumeration is used to manage group affiliations and interactions between entities.
  * @author NosBit
  */
 public enum Team
@@ -27,11 +29,21 @@ public enum Team
 	
 	private int _id;
 	
+	/**
+	 * Creates a new instance of the {@code Team} enum.<br>
+	 * This constructor assigns an internal identifier to the team.
+	 * @param id The unique integer ID for the team.
+	 */
 	private Team(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code Team}.<br>
+	 * This value is used to distinguish between different team types.
+	 * @return The integer ID of the team.
+	 */
 	public int getId()
 	{
 		return _id;

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the conversion of {@code physical_attack} into {@code magical_attack}.<br>
+ * It allows a percentage of a character's physical attack stat to contribute to their total magical attack.<br>
+ * Use this effect when you need a skill or item to scale based on both types of attack stats.
  * @author Mobius
  */
 public class MagicalAttackByPhysicalAttack extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new effect that modifies magic attack based on physical attack.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalAttackByPhysicalAttack(StatSet params)
 	{
 		super(params, Stat.MAGIC_ATTACK_BY_PHYSICAL_ATTACK);

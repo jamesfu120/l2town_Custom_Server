@@ -21,37 +21,63 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Immobile Pet Buff effect implementation.
+ * This class handles the {@code ImmobilePetBuff} effect.<br>
+ * It prevents a pet from moving while the buff is active.
  * @author demonia
  */
 public class ImmobilePetBuff extends AbstractEffect
 {
-	public ImmobilePetBuff(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ImmobilePetBuff} effect.<br>
+	 * This constructor initializes the buff with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ImmobilePetBuff(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this buff.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.BUFF;
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the immobilization status from the target creature.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} who was affected by the skill.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.setImmobilized(false);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It checks if a player's summon should be immobilized.<br>
+	 * If the conditions are met, it sets {@code true} for the immobilization state.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isSummon() && effector.isPlayer() && (effected.asSummon().getOwner() == effector))
 		{

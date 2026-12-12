@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Charm Of Courage Handler
+ * Handles the logic for the {@code CharmOfCourage} item.<br>
+ * This class manages what happens when a player interacts with or uses this specific item.
  * @author Zealar
  */
 public class CharmOfCourage implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Charm of Courage item.<br>
+	 * Checks if the player meets the required level to use the item.<br>
+	 * Consumes the item and activates the charm effect if successful.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

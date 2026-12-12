@@ -26,9 +26,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
@@ -37,7 +37,7 @@ import quests.Q10353_CertificationOfValue.Q10353_CertificationOfValue;
 
 /**
  * Recertification Of Value (482)
- * @author Zeusx
+ * @author Zeusx, Mobius
  */
 public class Q00482_RecertificationOfValue extends Quest
 {
@@ -157,6 +157,11 @@ public class Q00482_RecertificationOfValue extends Quest
 			}
 			case "liason_starter2_q0482_08.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 48))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
 				htmltext = event;
@@ -164,6 +169,11 @@ public class Q00482_RecertificationOfValue extends Quest
 			}
 			case "oman_cuori_q0482_02.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				qs.setMemoState(2);
 				htmltext = event;
@@ -171,7 +181,12 @@ public class Q00482_RecertificationOfValue extends Quest
 			}
 			case "oman_cuori_q0482_07.htm":
 			{
-				qs.exitQuest(QuestType.DAILY, true);
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				addExpAndSp(player, 1_500_000, 360);
 				giveItems(player, TOWER_OF_INSOLENCE_TOKEN, 1);
 				htmltext = event;

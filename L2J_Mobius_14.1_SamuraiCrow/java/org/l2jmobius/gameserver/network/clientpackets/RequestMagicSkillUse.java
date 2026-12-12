@@ -27,10 +27,13 @@ import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.replacement.SkillReplacementList;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the request from a client to use a magic skill.<br>
+ * This packet is processed by the server to execute the corresponding {@code Skill} logic.
  * @author Mobius
  */
 public class RequestMagicSkillUse extends ClientPacket
@@ -57,11 +60,20 @@ public class RequestMagicSkillUse extends ClientPacket
 			return;
 		}
 		
-		// Consider skill replacements.
-		_magicId = player.getReplacementSkill(_magicId);
-		
 		// Get the level of the used skill.
 		Skill skill = player.getKnownSkill(_magicId);
+		
+		// A visual transform draws the bar from final IDs, so the client sends one back and the known skill behind it has to be found.
+		final SkillReplacementList replacementList = player.getSkillReplacementListIfPresent();
+		final Transform transformation = player.getTransformation();
+		if ((skill == null) && (replacementList != null) && (transformation != null) && transformation.isVisualOnly())
+		{
+			skill = replacementList.findKnownSkillByResolvedId(_magicId);
+			if (skill != null)
+			{
+				_magicId = skill.getId();
+			}
+		}
 		if (skill == null)
 		{
 			if ((_magicId == CommonSkill.HAIR_ACCESSORY_SET.getId()) || ((_magicId > 1565) && (_magicId < 1570))) // subClass change SkillTree

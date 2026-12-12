@@ -23,17 +23,32 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the {@code Skill} requires a specific amount of energy to be saved.<br>
+ * This condition validates whether the player has met the necessary energy requirements for execution.
  * @author Sdw
  */
 public class EnergySavedSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition for skills that require saved energy.<br>
+	 * It extracts the required amount from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the "amount" value.
+	 */
 	public EnergySavedSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the {@code caster} has enough charges to use the {@code skill}.<br>
+	 * It compares the current charges against the required amount.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the caster has enough charges, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

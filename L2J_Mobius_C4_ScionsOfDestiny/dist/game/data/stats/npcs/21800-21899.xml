@@ -1030,7 +1030,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3004.4059082" hpRegen="8.755" mp="1760.064" mpRegen="3.09" />
-			<attack physical="940.9565" magical="661.831856" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="940.9565" magical="661.831856" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="355.9783" magical="237.312" evasion="4" />
 			<speed>
 				<walk ground="80" />
@@ -1079,7 +1079,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3137.4936216" hpRegen="8.84" mp="1884.48" mpRegen="3.12" />
-			<attack physical="1005.2800576" magical="713.935000064" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1005.2800576" magical="713.935000064" random="50" critical="1" accuracy="17" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="372.1819192" magical="247.802921663855" evasion="4" />
 			<speed>
 				<walk ground="80" />
@@ -1121,7 +1121,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="21823" level="80" type="Monster" name="Executor of Sacrificial Offerings">
+	<npc id="21823" level="78" type="Monster" name="Executor of Sacrificial Offerings">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1133,7 +1133,7 @@
 		<acquire exp="68686" sp="8106" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="231.837152158566" evasion="2" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="39" />

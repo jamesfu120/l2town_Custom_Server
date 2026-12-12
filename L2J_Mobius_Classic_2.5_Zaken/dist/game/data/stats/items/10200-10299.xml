@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="10250" name="Adventurer Hat - Event" type="Armor">
 		<!-- Adventurer's Hat. Occupies 2 Hair Accessory slots. -->

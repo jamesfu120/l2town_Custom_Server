@@ -28,7 +28,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.CeremonyOfChaosConfig;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.Location;
@@ -37,6 +36,7 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyMessageType;
@@ -78,6 +78,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ceremonyofchaos.ExCuriousH
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle of the Ceremony of Chaos instance.<br>
+ * This class handles match progression, player interactions, and result distribution for participants.
  * @author Sdw, Mobius, CostyKiller
  */
 public class CeremonyOfChaos extends Script
@@ -117,13 +119,23 @@ public class CeremonyOfChaos extends Script
 	private static final String COC_DEFEATED_VAR = "COC_DEFEATED";
 	private boolean _registrationOpen = false;
 	
+	/**
+	 * Private constructor for the {@code CeremonyOfChaos} class.<br>
+	 * This prevents other classes from creating new instances of this event.
+	 */
 	private CeremonyOfChaos()
 	{
 	}
 	
+	/**
+	 * Initializes the event based on the current time and configuration.<br>
+	 * It checks if the current day is allowed in {@code CeremonyOfChaosConfig.COC_COMPETITION_DAYS}.<br>
+	 * It also verifies that the current hour is at or after {@code CeremonyOfChaosConfig.COC_START_TIME}.<br>
+	 * If all conditions are met, it calls {@code registrationStart}.
+	 */
 	private void startEvent()
 	{
-		// Enabled Tuesday, Wednesday, Thursday
+		// Enabled Monday, Tuesday, Wednesday, Thursday
 		final Calendar calendar = Calendar.getInstance();
 		final int day = calendar.get(Calendar.DAY_OF_WEEK);
 		if (!CeremonyOfChaosConfig.COC_COMPETITION_DAYS.contains(day))
@@ -131,7 +143,7 @@ public class CeremonyOfChaos extends Script
 			return;
 		}
 		
-		// Event starts at 18, should stop if past 00:00.
+		// Event starts at 20, should stop if past 00:00.
 		if (calendar.get(Calendar.HOUR_OF_DAY) < CeremonyOfChaosConfig.COC_START_TIME)
 		{
 			return;
@@ -140,6 +152,12 @@ public class CeremonyOfChaos extends Script
 		registrationStart();
 	}
 	
+	/**
+	 * Starts the registration phase for the event.<br>
+	 * Sets the {@code _registrationOpen} flag to {@code true}.<br>
+	 * Sends a notification packet to all online players in the world.<br>
+	 * Schedules the {@code registrationEnd} method to run after 300000 milliseconds.
+	 */
 	private void registrationStart()
 	{
 		_registrationOpen = true;
@@ -157,9 +175,16 @@ public class CeremonyOfChaos extends Script
 			}
 		}
 		
-		ThreadPool.schedule(this::registrationEnd, 300000); // 300000 = 5 minutes
+		// Five minutes of registration.
+		startScriptTimer("REGISTRATION_END", 300000);
 	}
 	
+	/**
+	 * Closes the registration period for the event.<br>
+	 * Checks if the minimum player count is met.<br>
+	 * Notifies all online players that registration has ended.<br>
+	 * Starts a countdown timer and schedules the fight preparation.
+	 */
 	private void registrationEnd()
 	{
 		if (REGISTERED_PLAYERS.size() >= CeremonyOfChaosConfig.COC_MIN_PLAYERS)
@@ -180,16 +205,24 @@ public class CeremonyOfChaos extends Script
 			
 			final StatSet params = new StatSet();
 			params.set("time", 60);
-			getTimers().addTimer("count_down", params, 60000, null, null);
+			startScriptTimer("count_down", params, 60000);
 			
-			ThreadPool.schedule(this::prepareForFight, 60000); // 60000 = 1 minute
+			// One minute of countdown before the fight.
+			startScriptTimer("PREPARE_FIGHT", 60000);
 		}
 		else // Try again in 10 minutes.
 		{
-			ThreadPool.schedule(this::startEvent, 600000); // 600000 = 10 minutes
+			// Ten minutes before the next attempt.
+			startScriptTimer("RETRY_EVENT", 600000);
 		}
 	}
 	
+	/**
+	 * Clears the current list of participants.<br>
+	 * Sorts the registered players by their level.<br>
+	 * Validates each player and adds them to the active participant list.<br>
+	 * Resets the registration list and calls {@code preparePlayers()}.
+	 */
 	private void prepareForFight()
 	{
 		PARTICIPANT_PLAYERS.clear();
@@ -213,6 +246,11 @@ public class CeremonyOfChaos extends Script
 		preparePlayers();
 	}
 	
+	/**
+	 * Prepares all participants for the Ceremony of Chaos event.<br>
+	 * This method resets player stats, removes active effects, and handles teleportation.<br>
+	 * It also initializes event-specific variables and timers.
+	 */
 	public void preparePlayers()
 	{
 		final ExCuriousHouseMemberList membersList = new ExCuriousHouseMemberList(0, CeremonyOfChaosConfig.COC_MAX_PLAYERS, PARTICIPANT_PLAYERS);
@@ -222,9 +260,10 @@ public class CeremonyOfChaos extends Script
 		final int templateId = getRandomEntry(TEMPLATES);
 		for (Player player : PARTICIPANT_PLAYERS)
 		{
-			if (player.inObserverMode())
+			final ObserverMode observerMode = player.getObserverMode();
+			if (observerMode.isActive())
 			{
-				player.leaveObserverMode();
+				observerMode.leave();
 			}
 			
 			if (player.isInDuel())
@@ -350,8 +389,9 @@ public class CeremonyOfChaos extends Script
 			addDeathListener(player);
 			
 			// Variables.
-			player.getVariables().set(PlayerVariables.CEREMONY_OF_CHAOS_SCORE, 0);
-			player.getVariables().set(COC_DEFEATED_VAR, false);
+			final PlayerVariables variables = player.getVariables();
+			variables.set(PlayerVariables.CEREMONY_OF_CHAOS_SCORE, 0);
+			variables.set(COC_DEFEATED_VAR, false);
 			
 			// Teleport player to the arena
 			Instance world = null;
@@ -380,12 +420,18 @@ public class CeremonyOfChaos extends Script
 		
 		final StatSet params = new StatSet();
 		params.set("time", 60);
-		getTimers().addTimer("match_start_countdown", params, 100, null, null);
-		getTimers().addTimer("teleport_message1", 10000, null, null);
-		getTimers().addTimer("teleport_message2", 14000, null, null);
-		getTimers().addTimer("teleport_message3", 18000, null, null);
+		startScriptTimer("match_start_countdown", params, 100);
+		startScriptTimer("teleport_message1", 10000);
+		startScriptTimer("teleport_message2", 14000);
+		startScriptTimer("teleport_message3", 18000);
 	}
 	
+	/**
+	 * Starts the combat phase of the event.<br>
+	 * Notifies all {@code Player} objects that the match has begun.<br>
+	 * Removes immobilization and invisibility from players and their servitors.<br>
+	 * Begins the repeating timer for updating the game state.
+	 */
 	public void startFight()
 	{
 		for (Player player : PARTICIPANT_PLAYERS)
@@ -406,9 +452,18 @@ public class CeremonyOfChaos extends Script
 			}
 		}
 		
-		getTimers().addRepeatingTimer("update", 1000, null, null);
+		startScriptTimer("update", 1000, true);
 	}
 	
+	/**
+	 * Handles specific events triggered during the Ceremony of Chaos instance.<br>
+	 * This method processes logic for registration, unregistration, and quitting.<br>
+	 * It manages player states such as waiting lists and observer modes.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -491,19 +546,26 @@ public class CeremonyOfChaos extends Script
 					}
 					
 					// Make the target observer
-					player.setObserving(true);
+					player.getObserverMode().setObserving(true);
 					
 					// Make the target spectator
 					player.sendPacket(ExCuriousHouseObserveMode.STATIC_ENABLED);
 				}
 				break;
 			}
-			
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Handles specific logic for various timed events during the Ceremony of Chaos.<br>
+	 * It manages countdowns, match status updates, and teleport messages.
+	 * @param event The unique identifier for the timer event to process.
+	 * @param params A {@code StatSet} containing dynamic data like remaining time.
+	 * @param npc The {@code Npc} associated with the current event context.
+	 * @param player The {@code Player} who triggered or is involved in the event.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
@@ -523,17 +585,17 @@ public class CeremonyOfChaos extends Script
 				if (time == 60)
 				{
 					params.set("time", 10);
-					getTimers().addTimer(event, params, 50000, null, null);
+					startScriptTimer(event, params, 50000);
 				}
 				else if (time == 10)
 				{
 					params.set("time", 5);
-					getTimers().addTimer(event, params, 5000, null, null);
+					startScriptTimer(event, params, 5000);
 				}
 				else if ((time > 1) && (time <= 5))
 				{
 					params.set("time", time - 1);
-					getTimers().addTimer(event, params, 1000, null, null);
+					startScriptTimer(event, params, 1000);
 				}
 				break;
 			}
@@ -606,22 +668,22 @@ public class CeremonyOfChaos extends Script
 				if (time == 60)
 				{
 					params.set("time", 30);
-					getTimers().addTimer(event, params, 30000, null, null);
+					startScriptTimer(event, params, 30000);
 				}
 				else if ((time == 30) || (time == 20))
 				{
 					params.set("time", time - 10);
-					getTimers().addTimer(event, params, 10000, null, null);
+					startScriptTimer(event, params, 10000);
 				}
 				else if (time == 10)
 				{
 					params.set("time", 5);
-					getTimers().addTimer(event, params, 5000, null, null);
+					startScriptTimer(event, params, 5000);
 				}
 				else if ((time > 1) && (time <= 5))
 				{
 					params.set("time", time - 1);
-					getTimers().addTimer(event, params, 1000, null, null);
+					startScriptTimer(event, params, 1000);
 				}
 				else if (time == 1)
 				{
@@ -640,12 +702,12 @@ public class CeremonyOfChaos extends Script
 				if ((time == 30) || (time == 20))
 				{
 					params.set("time", time - 10);
-					getTimers().addTimer(event, params, 10000, null, null);
+					startScriptTimer(event, params, 10000);
 				}
 				else if ((time > 0) && (time <= 10))
 				{
 					params.set("time", time - 1);
-					getTimers().addTimer(event, params, 1000, null, null);
+					startScriptTimer(event, params, 1000);
 				}
 				else if (time == 0)
 				{
@@ -653,9 +715,30 @@ public class CeremonyOfChaos extends Script
 				}
 				break;
 			}
+			case "REGISTRATION_END":
+			{
+				registrationEnd();
+				break;
+			}
+			case "PREPARE_FIGHT":
+			{
+				prepareForFight();
+				break;
+			}
+			case "RETRY_EVENT":
+			case "NEXT_EVENT":
+			{
+				startEvent();
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * Ends the current fight and processes the results.<br>
+	 * This method identifies winners and best killers to distribute rewards.<br>
+	 * It also updates global marks and notifies all participants of the outcome.
+	 */
 	public void stopFight()
 	{
 		final List<Player> winners = getWinners();
@@ -734,10 +817,10 @@ public class CeremonyOfChaos extends Script
 			}
 		}
 		
-		getTimers().cancelTimer("update", null, null);
+		cancelScriptTimer("update");
 		final StatSet params = new StatSet();
 		params.set("time", 30);
-		getTimers().addTimer("match_end_countdown", params, 30000, null, null);
+		startScriptTimer("match_end_countdown", params, 30000);
 		
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_CEREMONY_OF_CHAOS_MATCH_RESULT))
 		{
@@ -745,6 +828,12 @@ public class CeremonyOfChaos extends Script
 		}
 	}
 	
+	/**
+	 * Teleports all participants out of the event instance.<br>
+	 * This method revives players and removes event-related buffs.<br>
+	 * It restores player appearances and clears the participant list.<br>
+	 * Finally, it destroys the instance and schedules a new event.
+	 */
 	private void teleportPlayersOut()
 	{
 		Instance instance = null;
@@ -761,9 +850,10 @@ public class CeremonyOfChaos extends Script
 			}
 			
 			// Leaves observer mode
-			if (player.inObserverMode())
+			final ObserverMode observerMode = player.getObserverMode();
+			if (observerMode.isActive())
 			{
-				player.setObserving(false);
+				observerMode.setObserving(false);
 			}
 			
 			// Revive the player
@@ -785,7 +875,7 @@ public class CeremonyOfChaos extends Script
 			player.sendPacket(ExCuriousHouseLeave.STATIC_PACKET);
 			
 			// Remove spectator mode
-			player.setObserving(false);
+			observerMode.setObserving(false);
 			player.sendPacket(ExCuriousHouseObserveMode.STATIC_DISABLED);
 			
 			// Teleport player back
@@ -810,9 +900,16 @@ public class CeremonyOfChaos extends Script
 			instance.destroy();
 		}
 		
-		ThreadPool.schedule(this::startEvent, 60000); // 60000 = 1 minute
+		// One minute before the next event starts.
+		startScriptTimer("NEXT_EVENT", 60000);
 	}
 	
+	/**
+	 * Retrieves the list of players who achieved the highest score.<br>
+	 * This method identifies the maximum score among all participants.<br>
+	 * It then collects every {@code Player} that matches that top score.
+	 * @return a {@code List} containing the winning {@code Player} objects.
+	 */
 	public List<Player> getWinners()
 	{
 		int topScore = -1;
@@ -838,6 +935,12 @@ public class CeremonyOfChaos extends Script
 		return winners;
 	}
 	
+	/**
+	 * Retrieves a list of players who achieved the second highest score.<br>
+	 * This method identifies the top two scores among all participants.<br>
+	 * It returns all {@code Player} objects that match the second highest value.
+	 * @return A {@code List} of {@code Player} objects with the second best score.
+	 */
 	public List<Player> getBestKillers()
 	{
 		int topScore = -1;
@@ -846,7 +949,7 @@ public class CeremonyOfChaos extends Script
 		// First pass: determine top and second top scores
 		for (Player player : PARTICIPANT_PLAYERS)
 		{
-			int score = player.getVariables().getInt(PlayerVariables.CEREMONY_OF_CHAOS_SCORE, 0);
+			final int score = player.getVariables().getInt(PlayerVariables.CEREMONY_OF_CHAOS_SCORE, 0);
 			if (score > topScore)
 			{
 				secondTopScore = topScore;
@@ -862,7 +965,7 @@ public class CeremonyOfChaos extends Script
 		List<Player> bestKillers = new ArrayList<>();
 		for (Player player : PARTICIPANT_PLAYERS)
 		{
-			int score = player.getVariables().getInt(PlayerVariables.CEREMONY_OF_CHAOS_SCORE, 0);
+			final int score = player.getVariables().getInt(PlayerVariables.CEREMONY_OF_CHAOS_SCORE, 0);
 			if (score == secondTopScore)
 			{
 				bestKillers.add(player);
@@ -872,16 +975,32 @@ public class CeremonyOfChaos extends Script
 		return bestKillers;
 	}
 	
+	/**
+	 * Registers a listener to handle the logout event for a specific player.<br>
+	 * This ensures that {@code onPlayerLogout} is called when the player leaves.
+	 * @param player The {@code Player} object to attach the listener to.
+	 */
 	private void addLogoutListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
 	}
 	
+	/**
+	 * Registers a listener to track when the specified player dies.<br>
+	 * This allows the system to trigger logic during death events.
+	 * @param player The {@code Player} object to attach the listener to.
+	 */
 	private void addDeathListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
 	}
 	
+	/**
+	 * Removes the event listeners associated with a specific {@code Player}.<br>
+	 * This method unregisters listeners for logout and creature death events.<br>
+	 * It ensures that only listeners owned by this instance are removed.
+	 * @param player The {@code Player} from whom to remove the listeners.
+	 */
 	private void removeListeners(Player player)
 	{
 		for (AbstractEventListener listener : player.getListeners(EventType.ON_PLAYER_LOGOUT))
@@ -901,6 +1020,13 @@ public class CeremonyOfChaos extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * It removes the player from active tracking lists.<br>
+	 * If the remaining participants are too few, it stops the fight.<br>
+	 * It also cleans up any listeners attached to the player.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
@@ -920,6 +1046,12 @@ public class CeremonyOfChaos extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a player kills another player during the event.<br>
+	 * It updates scores and marks the defeated player as an observer.<br>
+	 * The defeated player is then removed from the active game view.
+	 * @param event The {@code OnCreatureDeath} event containing attacker and target details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	public void onPlayerDeath(OnCreatureDeath event)
 	{
@@ -945,7 +1077,7 @@ public class CeremonyOfChaos extends Script
 				}
 				
 				// Make the target observer
-				targetPlayer.setObserving(true);
+				targetPlayer.getObserverMode().setObserving(true);
 				
 				// Make the target spectator
 				targetPlayer.sendPacket(ExCuriousHouseObserveMode.STATIC_ENABLED);
@@ -953,6 +1085,13 @@ public class CeremonyOfChaos extends Script
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} meets all requirements to join the event.<br>
+	 * It validates level, class type, weight, clan status, and current activity.
+	 * @param player The {@code Player} attempting to register.
+	 * @param sendMessage Whether to send a notification packet if registration fails.
+	 * @return {@code true} if the player can register, {@code false} otherwise.
+	 */
 	private boolean canRegister(Player player, boolean sendMessage)
 	{
 		boolean canRegister = true;
@@ -967,6 +1106,11 @@ public class CeremonyOfChaos extends Script
 		else if (player.isFlyingMounted())
 		{
 			sm = SystemMessageId.YOU_CANNOT_PARTICIPATE_IN_THE_CEREMONY_OF_CHAOS_AS_A_FLYING_TRANSFORMED_OBJECT;
+			canRegister = false;
+		}
+		else if (player.isMounted())
+		{
+			sm = SystemMessageId.THIS_ACTION_IS_PROHIBITED_WHILE_MOUNTED_OR_ON_AN_AIRSHIP;
 			canRegister = false;
 		}
 		else if (!player.isInCategory(CategoryType.SIXTH_CLASS_GROUP))
@@ -1024,11 +1168,6 @@ public class CeremonyOfChaos extends Script
 			sm = SystemMessageId.YOU_CANNOT_REGISTER_IN_THE_WAITING_LIST_WHILE_BEING_INSIDE_OF_A_BATTLEGROUND_CASTLE_SIEGE_FORTRESS_BATTLE;
 			canRegister = false;
 		}
-		else if (player.isFlyingMounted())
-		{
-			sm = SystemMessageId.YOU_CANNOT_PARTICIPATE_IN_THE_CEREMONY_OF_CHAOS_AS_A_FLYING_TRANSFORMED_OBJECT;
-			canRegister = false;
-		}
 		else if (player.isFishing())
 		{
 			sm = SystemMessageId.YOU_CANNOT_PARTICIPATE_IN_THE_CEREMONY_OF_CHAOS_WHILE_FISHING;
@@ -1048,6 +1187,12 @@ public class CeremonyOfChaos extends Script
 		return canRegister;
 	}
 	
+	/**
+	 * Sends a specific packet to all players participating in the event.<br>
+	 * It iterates through the {@code PARTICIPANT_PLAYERS} list.<br>
+	 * Each player receives the provided {@code ServerPacket}.
+	 * @param packet The {@code ServerPacket} to be sent to all participants.
+	 */
 	private void broadcastPacket(ServerPacket packet)
 	{
 		for (Player player : PARTICIPANT_PLAYERS)
@@ -1056,6 +1201,11 @@ public class CeremonyOfChaos extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code CeremonyOfChaos} class.<br>
+	 * It initializes a new instance of the event manager.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CeremonyOfChaos();

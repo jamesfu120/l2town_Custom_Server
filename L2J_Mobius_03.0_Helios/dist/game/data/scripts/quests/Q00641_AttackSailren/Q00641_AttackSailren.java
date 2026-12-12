@@ -71,6 +71,11 @@ public class Q00641_AttackSailren extends Quest
 		{
 			case "32109-1.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 77))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}

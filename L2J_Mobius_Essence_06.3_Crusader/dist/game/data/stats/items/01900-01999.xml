@@ -10,6 +10,7 @@
 		<set name="price" val="1828" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1901" name="Tiger's Eye Stone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Tiger's Eye. No longer used. -->
@@ -21,6 +22,7 @@
 		<set name="price" val="1448" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1902" name="Elven Earring Beads" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Elven Earring. No longer used. -->
@@ -32,6 +34,7 @@
 		<set name="price" val="1974" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1903" name="Elven Ring Piece" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Elven Ring. No longer used. -->
@@ -43,6 +46,7 @@
 		<set name="price" val="1199" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1904" name="Elven Necklace Beads" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Elven Necklace. No longer used. -->
@@ -54,6 +58,7 @@
 		<set name="price" val="2143" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1905" name="Onyx Beast's Eye Earring Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Onyx Beast's Eye Earring. No longer used. -->
@@ -65,6 +70,7 @@
 		<set name="price" val="2056" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1906" name="Mithril Ring Wire" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Ring. No longer used. -->
@@ -76,6 +82,7 @@
 		<set name="price" val="1455" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1907" name="Dark Necklace Gem" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Dark Necklace. No longer used. -->
@@ -87,6 +94,7 @@
 		<set name="price" val="2875" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1908" name="Moonstone Earring Wire" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Moonstone Earring. No longer used. -->
@@ -98,6 +106,7 @@
 		<set name="price" val="2112" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1909" name="Aquastone Ring Wire" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Aquastone Ring. No longer used. -->
@@ -109,6 +118,7 @@
 		<set name="price" val="1481" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1910" name="Aquastone Necklace Chain" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Aquastone Necklace. No longer used. -->
@@ -120,6 +130,7 @@
 		<set name="price" val="2656" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1911" name="Earring of Protection Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Earring of Protection. No longer used. -->
@@ -131,6 +142,7 @@
 		<set name="price" val="2689" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1912" name="Ring of Protection Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Ring of Protection. No longer used. -->
@@ -142,6 +154,7 @@
 		<set name="price" val="1856" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1913" name="Necklace of Protection Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Necklace of Protection. No longer used. -->
@@ -153,6 +166,7 @@
 		<set name="price" val="3289" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1914" name="Earring of Seal Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Earring of Seal. No longer used. -->
@@ -164,6 +178,7 @@
 		<set name="price" val="3560" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1915" name="Ring of Ages Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Ring of Ages. No longer used. -->
@@ -175,6 +190,7 @@
 		<set name="price" val="2270" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1916" name="Necklace of Mermaid Teardrop" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Necklace of Mermaid. No longer used. -->
@@ -186,6 +202,7 @@
 		<set name="price" val="4700" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1917" name="Sage's Necklace Chain" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sage's Necklace. No longer used. -->
@@ -197,6 +214,7 @@
 		<set name="price" val="5845" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1918" name="Nassen's Earring Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Nassen's Earring. No longer used. -->
@@ -208,6 +226,7 @@
 		<set name="price" val="4618" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1919" name="Sage's Ring Gemstone" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sage's Ring. No longer used. -->
@@ -219,6 +238,7 @@
 		<set name="price" val="3482" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1920" name="Necklace of Seal Chain" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Necklace of Seal. No longer used. -->
@@ -230,6 +250,7 @@
 		<set name="price" val="5845" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1921" name="Leather Shoe Texture" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Leather Shoes. No longer used. -->
@@ -241,6 +262,7 @@
 		<set name="price" val="310" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1922" name="Leather Tunic Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Leather Tunic. No longer used. -->
@@ -252,6 +274,7 @@
 		<set name="price" val="784" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1923" name="Leather Stocking Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Leather Stockings. No longer used. -->
@@ -263,6 +286,7 @@
 		<set name="price" val="488" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1924" name="Leather Helmet Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Leather Helmet. No longer used. -->
@@ -274,6 +298,7 @@
 		<set name="price" val="620" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1925" name="Leather Glove Lining" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Leather Gloves. No longer used. -->
@@ -285,6 +310,7 @@
 		<set name="price" val="305" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1926" name="Piece Bone Breastplate Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Piece Bone Breastplate. No longer used. -->
@@ -296,6 +322,7 @@
 		<set name="price" val="1980" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1927" name="Durable Leather Shirt Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Durable Leather Shirt. No longer used. -->
@@ -307,6 +334,7 @@
 		<set name="price" val="2507" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1928" name="Piece Bone Gaiter Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Piece Bone Gaiters. No longer used. -->
@@ -318,6 +346,7 @@
 		<set name="price" val="1373" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1929" name="Durable Leather Gaiter Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Durable Leather Gaiters. No longer used. -->
@@ -329,6 +358,7 @@
 		<set name="price" val="1550" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1930" name="Boot Lining" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Boots. No longer used. -->
@@ -340,6 +370,7 @@
 		<set name="price" val="780" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1931" name="Leather Boot Lining" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Leather Boots. No longer used. -->
@@ -351,6 +382,7 @@
 		<set name="price" val="1530" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1932" name="Bone Helmet Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Bone Helmet. No longer used. -->
@@ -362,6 +394,7 @@
 		<set name="price" val="1260" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1933" name="Dark Stocking Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Dark Stockings. No longer used. -->
@@ -373,6 +406,7 @@
 		<set name="price" val="1700" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1934" name="Quality Leather Glove Lining" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Quality Leather Gloves. No longer used. -->
@@ -384,6 +418,7 @@
 		<set name="price" val="1530" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1935" name="Scale Mail Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Scale Mail. No longer used. -->
@@ -395,6 +430,7 @@
 		<set name="price" val="3580" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1936" name="White Tunic Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make White Tunic. No longer used. -->
@@ -406,6 +442,7 @@
 		<set name="price" val="2444" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1937" name="Scale Gaiter Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Scale Gaiters. No longer used. -->
@@ -417,6 +454,7 @@
 		<set name="price" val="2328" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1938" name="Mithril Banded Mail Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Banded Mail. No longer used. -->
@@ -428,6 +466,7 @@
 		<set name="price" val="2975" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1939" name="Mithril Banded Gaiters Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Banded Gaiters. No longer used. -->
@@ -439,6 +478,7 @@
 		<set name="price" val="2277" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1940" name="Iron Boot Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Iron Boots. No longer used. -->
@@ -450,6 +490,7 @@
 		<set name="price" val="1340" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1941" name="Brigandine Temper" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Brigandine. No longer used. -->
@@ -461,6 +502,7 @@
 		<set name="price" val="5029" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1942" name="Manticore Skin Shirt Texture" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Manticore Skin Shirt. No longer used. -->
@@ -472,6 +514,7 @@
 		<set name="price" val="3921" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1943" name="Manticore Skin Gaiter Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Manticore Skin Gaiters. No longer used. -->
@@ -483,6 +526,7 @@
 		<set name="price" val="2518" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1944" name="Mithril Tunic Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Tunic. No longer used. -->
@@ -494,6 +538,7 @@
 		<set name="price" val="3921" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1945" name="Mithril Stocking Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Stockings. No longer used. -->
@@ -505,6 +550,7 @@
 		<set name="price" val="2518" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1946" name="Rip Gauntlet Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Rip Gauntlets. No longer used. -->
@@ -516,6 +562,7 @@
 		<set name="price" val="1480" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1947" name="Kite Shield Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Kite Shield. No longer used. -->
@@ -527,6 +574,7 @@
 		<set name="price" val="1389" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1948" name="Boot of Strength Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Boots of Strength. No longer used. -->
@@ -538,6 +586,7 @@
 		<set name="price" val="1480" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1949" name="Mithril Glove Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Gloves. No longer used. -->
@@ -549,6 +598,7 @@
 		<set name="price" val="1792" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1950" name="Half Plate Temper" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Half Plate Armor. No longer used. -->
@@ -560,6 +610,7 @@
 		<set name="price" val="6162" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1951" name="Plate Gaiter Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Plate Gaiters. No longer used. -->
@@ -571,6 +622,7 @@
 		<set name="price" val="3962" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1952" name="Salamander Skin Mail Texture" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Salamander Skin Mail. No longer used. -->
@@ -582,6 +634,7 @@
 		<set name="price" val="6244" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1953" name="Sage's Rag Lining" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Sage's Rags. No longer used. -->
@@ -593,6 +646,7 @@
 		<set name="price" val="6244" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1954" name="Karmian Stocking Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Karmian Stockings. No longer used. -->
@@ -604,6 +658,7 @@
 		<set name="price" val="3762" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1955" name="Chain Helmet Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Chain Helmet. No longer used. -->
@@ -615,6 +670,7 @@
 		<set name="price" val="2481" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1956" name="Square Shield Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Square Shield. No longer used. -->
@@ -626,6 +682,7 @@
 		<set name="price" val="1762" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1957" name="Assault Boot Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Assault Boots. No longer used. -->
@@ -637,6 +694,7 @@
 		<set name="price" val="1792" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1958" name="Reinforced Mithril Boot Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Reinforced Mithril Boots. No longer used. -->
@@ -648,6 +706,7 @@
 		<set name="price" val="2225" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1959" name="Chain Mail Shirt Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Chain Mail Shirt. No longer used. -->
@@ -659,6 +718,7 @@
 		<set name="price" val="7425" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1960" name="Chain Gaiter Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Chain Gaiters. No longer used. -->
@@ -670,6 +730,7 @@
 		<set name="price" val="3650" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1961" name="Reinforced Mithril Shirt Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Reinforced Mithril Shirt. No longer used. -->
@@ -681,6 +742,7 @@
 		<set name="price" val="6250" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1962" name="Karmian Tunic Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Karmian Tunic. No longer used. -->
@@ -692,6 +754,7 @@
 		<set name="price" val="6250" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1963" name="Ogre Power Gauntlet Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Ogre Power Gauntlets. No longer used. -->
@@ -703,6 +766,7 @@
 		<set name="price" val="1792" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1964" name="Eldarake Temper" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Eldarake. No longer used. -->
@@ -714,6 +778,7 @@
 		<set name="price" val="2475" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1965" name="Steel Plate Helmet Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Steel Plate Helmet. No longer used. -->
@@ -725,6 +790,7 @@
 		<set name="price" val="2967" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1966" name="Plated Leather Armor Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Plated Leather Armor. No longer used. -->
@@ -736,6 +802,7 @@
 		<set name="price" val="5478" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1967" name="Plated Leather Gaiters Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Plated Leather Gaiters. No longer used. -->
@@ -747,6 +814,7 @@
 		<set name="price" val="3667" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1968" name="Dwarven Chain Mail Shirt Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Dwarven Chain Mail Shirt. No longer used. -->
@@ -758,6 +826,7 @@
 		<set name="price" val="8300" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1969" name="Dwarven Chain Gaiter Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Dwarven Chain Gaiters. No longer used. -->
@@ -769,6 +838,7 @@
 		<set name="price" val="5233" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1970" name="Robe of Seal Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Robe of Seal. No longer used. -->
@@ -780,6 +850,7 @@
 		<set name="price" val="8956" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1971" name="Great Helmet Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Great Helmet. No longer used. -->
@@ -791,6 +862,7 @@
 		<set name="price" val="3267" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1972" name="Knight's Shield Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Knight's Shield. No longer used. -->
@@ -802,6 +874,7 @@
 		<set name="price" val="2500" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1973" name="Pa'agrio Hand Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Pa'agrio Hand. No longer used. -->
@@ -813,6 +886,7 @@
 		<set name="price" val="2378" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1974" name="Crimson Boot Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Crimson Boots. No longer used. -->
@@ -824,6 +898,7 @@
 		<set name="price" val="2378" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1975" name="Rind Leather Armor Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Rind Leather Armor. No longer used. -->
@@ -835,6 +910,7 @@
 		<set name="price" val="6089" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1976" name="Rind Leather Gaiter Material" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Rind Leather Gaiters. No longer used. -->
@@ -846,6 +922,7 @@
 		<set name="price" val="3289" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1977" name="Compound Armor Temper" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Compound Armor. No longer used. -->
@@ -857,6 +934,7 @@
 		<set name="price" val="13520" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1978" name="Tower Shield Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Tower Shield. No longer used. -->
@@ -868,6 +946,7 @@
 		<set name="price" val="3120" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1979" name="Demon's Tunic Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Demon's Tunic. No longer used. -->
@@ -879,6 +958,7 @@
 		<set name="price" val="8240" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1980" name="Demon's Stocking Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Demon's Stockings. No longer used. -->
@@ -890,6 +970,7 @@
 		<set name="price" val="4700" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1981" name="Mithril Gauntlet Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Gauntlets. No longer used. -->
@@ -901,6 +982,7 @@
 		<set name="price" val="3400" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1982" name="Forgotten Boot Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Forgotten Boots. No longer used. -->
@@ -912,6 +994,7 @@
 		<set name="price" val="3400" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1983" name="Shining Circlet Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Shining Circlet. No longer used. -->
@@ -923,6 +1006,7 @@
 		<set name="price" val="4560" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1984" name="Theca Leather Armor Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Theca Leather Armor. No longer used. -->
@@ -934,6 +1018,7 @@
 		<set name="price" val="9330" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1985" name="Theca Leather Gaiter Fragment" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Theca Leather Gaiters. No longer used. -->
@@ -945,6 +1030,7 @@
 		<set name="price" val="5800" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1986" name="Full Plate Armor Temper" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Full Plate Armor. No longer used. -->
@@ -956,6 +1042,7 @@
 		<set name="price" val="18927" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1987" name="Drake Leather Armor Texture" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Drake Leather Armor. No longer used. -->
@@ -967,6 +1054,7 @@
 		<set name="price" val="13109" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1988" name="Divine Tunic Fabric" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Divine Tunic. No longer used. -->
@@ -978,6 +1066,7 @@
 		<set name="price" val="10409" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1989" name="Divine Stocking Pattern" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Divine Stockings. No longer used. -->
@@ -989,6 +1078,7 @@
 		<set name="price" val="6636" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1990" name="Mithril Helmet Design" type="EtcItem">
 		<!-- The item is not available. Key material for Dwarves to make Mithril Helmet. No longer used. -->
@@ -1000,5 +1090,6 @@
 		<set name="price" val="5782" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

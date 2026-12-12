@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to display the User Status Message (USM) to the client.<br>
+ * It handles the transmission of status information that appears on the player's screen.
  * @author Sdw
  */
 public class ExShowUsm extends ServerPacket
@@ -39,6 +41,11 @@ public class ExShowUsm extends ServerPacket
 	
 	private final int _videoId;
 	
+	/**
+	 * Creates a new instance of {@code ExShowUsm}.<br>
+	 * This constructor sets the unique identifier for the video.
+	 * @param videoId The unique ID of the video to be displayed.
+	 */
 	private ExShowUsm(int videoId)
 	{
 		_videoId = videoId;

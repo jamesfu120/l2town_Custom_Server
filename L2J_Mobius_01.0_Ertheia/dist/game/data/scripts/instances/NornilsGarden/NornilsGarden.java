@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Nornils Garden Instance
+ * This class handles the logic for the {@code NornilsGarden} instance.<br>
+ * It manages the scripts and events specific to this dungeon area.
  * @URL https://l2wiki.com/Nornils_Garden
  * @Video https://www.youtube.com/watch?v=6QKzzmJ5GUs
  * @author Gigi, Mobius
@@ -83,6 +84,11 @@ public class NornilsGarden extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 231;
 	
+	/**
+	 * Initializes the {@code NornilsGarden} instance script.<br>
+	 * This constructor sets up the required NPCs and monster IDs.<br>
+	 * It registers all necessary events for the instance logic.
+	 */
 	public NornilsGarden()
 	{
 		super(TEMPLATE_ID);
@@ -97,8 +103,34 @@ public class NornilsGarden extends InstanceScript
 		addCreatureSeeId(BOZ_STAGE1);
 	}
 	
+	/**
+	 * Handles the entry of players to the Nornils Garden instance.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the action.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
+	{
+		if (!isInInstance(npc.getInstanceWorld()) && event.equals("enterInstance"))
+		{
+			enterInstance(player, npc, TEMPLATE_ID);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Nornils Garden instance.<br>
+	 * This method manages stage transitions, monster spawning, and door states.<br>
+	 * It also runs the aggro check of the monsters.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} object that owns the timer.
+	 * @param player The {@code Player} object associated with this action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
@@ -108,7 +140,7 @@ public class NornilsGarden extends InstanceScript
 				case "stage1":
 				{
 					world.spawnGroup("wave_1");
-					startQuestTimer("stage1_1", 20000, npc, null, true);
+					startScriptTimer("stage1_1", 20000, npc, true);
 					break;
 				}
 				case "stage1_1":
@@ -125,7 +157,7 @@ public class NornilsGarden extends InstanceScript
 					if (world.isStatus(5) && (world.getAliveNpcCount(ATTACABLE_MONSTERS) == 0))
 					{
 						world.openCloseDoor(16200016, true);
-						cancelQuestTimer("stage2", npc, null);
+						cancelScriptTimer("stage2", npc);
 						world.spawnGroup("wave_3");
 					}
 					break;
@@ -135,37 +167,41 @@ public class NornilsGarden extends InstanceScript
 					if (world.isStatus(6) && (world.getAliveNpcCount(ATTACABLE_MONSTERS) == 0))
 					{
 						world.openCloseDoor(16200201, true);
-						cancelQuestTimer("stage3", npc, null);
+						cancelScriptTimer("stage3", npc);
 					}
 					break;
 				}
 				case "check_agrro":
 				{
-					if ((world != null) && !npc.isDead() && !npc.isInCombat() && !world.getDoor(16200201).isOpen())
+					final boolean inCombat = npc.isInCombat();
+					if ((world != null) && !npc.isDead() && !inCombat && !world.getDoor(16200201).isOpen())
 					{
 						World.forEachVisibleObjectInRange(npc, Player.class, 1500, knownChar ->
 						{
-							if (ArrayUtil.contains(ATTACABLE_MONSTERS, npc.getId()) && !npc.isInCombat())
+							if (ArrayUtil.contains(ATTACABLE_MONSTERS, npc.getId()) && !inCombat)
 							{
 								npc.setRunning();
 								npc.asAttackable().addDamageHate(knownChar, 0, 99999);
 								npc.getAI().setIntentionAttack(knownChar);
 							}
 						});
-						startQuestTimer("check_agrro", 1000, npc, null);
+						startScriptTimer("check_agrro", 1000, npc);
 					}
 					break;
 				}
 			}
 		}
-		else if (event.equals("enterInstance"))
-		{
-			enterInstance(player, npc, TEMPLATE_ID);
-		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of the {@code Npc} to trigger specific skills.<br>
+	 * It also manages door states within the instance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -177,27 +213,28 @@ public class NornilsGarden extends InstanceScript
 		
 		if ((attacker != null) && !attacker.isDead() && !npc.isCastingNow())
 		{
-			if ((getRandom(100) < CHANCE_DARK_SPHERES) && (npc.getCurrentHpPercent() <= 95))
+			final int currentHpPercent = npc.getCurrentHpPercent();
+			if ((getRandom(100) < CHANCE_DARK_SPHERES) && (currentHpPercent <= 95))
 			{
 				npc.setTarget(attacker);
 				npc.doCast(DARK_SPHERES.getSkill());
 			}
-			else if ((getRandom(100) < CHANCE_DARK_WIND) && (npc.getCurrentHpPercent() <= 75))
+			else if ((getRandom(100) < CHANCE_DARK_WIND) && (currentHpPercent <= 75))
 			{
 				npc.setTarget(attacker);
 				npc.doCast(DARK_WIND.getSkill());
 			}
-			else if ((getRandom(100) < CHANCE_DARK_THRUST) && (npc.getCurrentHpPercent() <= 50))
+			else if ((getRandom(100) < CHANCE_DARK_THRUST) && (currentHpPercent <= 50))
 			{
 				npc.setTarget(attacker);
 				npc.doCast(DARK_THRUST.getSkill());
 			}
-			else if ((getRandom(100) < CHANCE_DARK_BUSTER) && (npc.getCurrentHpPercent() <= 25))
+			else if ((getRandom(100) < CHANCE_DARK_BUSTER) && (currentHpPercent <= 25))
 			{
 				npc.setTarget(attacker);
 				npc.doCast(DARK_BUSTER.getSkill());
 			}
-			else if ((getRandom(100) < CHANCE_DARK_BREATH) && (npc.getCurrentHpPercent() <= 10))
+			else if ((getRandom(100) < CHANCE_DARK_BREATH) && (currentHpPercent <= 10))
 			{
 				npc.setTarget(attacker);
 				npc.doCast(DARK_BREATH.getSkill());
@@ -205,6 +242,13 @@ public class NornilsGarden extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance status and triggers new events based on the specific NPC killed.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -215,7 +259,7 @@ public class NornilsGarden extends InstanceScript
 			{
 				if (npc.getId() == BOZ_STAGE1)
 				{
-					cancelQuestTimer("stage1_1", npc, null);
+					cancelScriptTimer("stage1_1", npc);
 					world.openCloseDoor(16200015, true);
 					world.setStatus(1);
 				}
@@ -253,7 +297,7 @@ public class NornilsGarden extends InstanceScript
 				if ((npc.getId() == BOZ_STAGE2) && (world.getAliveNpcCount(BOZ_STAGE2) < 3))
 				{
 					world.spawnGroup("wave_2_4");
-					startQuestTimer("stage2", 15000, npc, null, true);
+					startScriptTimer("stage2", 15000, npc, true);
 					world.setStatus(5);
 				}
 				break;
@@ -262,7 +306,7 @@ public class NornilsGarden extends InstanceScript
 			{
 				if (npc.getId() == BOZ_STAGE3)
 				{
-					startQuestTimer("stage3", 10000, npc, null, true);
+					startScriptTimer("stage3", 10000, npc, true);
 					world.setStatus(6);
 				}
 				break;
@@ -281,12 +325,26 @@ public class NornilsGarden extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the dialogue when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "33781.html";
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is playable and updates the NPC state.<br>
+	 * It can trigger quest timers and change targetable status.
+	 * @param npc The {@code Npc} that detects the creature.
+	 * @param creature The {@code Creature} that was seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -294,13 +352,20 @@ public class NornilsGarden extends InstanceScript
 		{
 			if (npc.isScriptValue(0))
 			{
-				startQuestTimer("stage1", 3000, npc, null);
+				startScriptTimer("stage1", 3000, npc);
 				npc.setTargetable(false);
 				npc.setScriptValue(1);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the entity is a monster within an instance.<br>
+	 * If true, it prevents the monster from returning to its spawn point.<br>
+	 * It also starts a quest timer for the specific NPC.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -308,10 +373,15 @@ public class NornilsGarden extends InstanceScript
 		if (isInInstance(world) && (ArrayUtil.contains(ATTACABLE_MONSTERS, npc.getId())))
 		{
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
-			startQuestTimer("check_agrro", 1000, npc, null);
+			startScriptTimer("check_agrro", 1000, npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code NornilsGarden} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new NornilsGarden();

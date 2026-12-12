@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the VIP system related configurations.
+ * This class loads all the configuration settings for the VIP system.<br>
+ * It provides easy access to VIP-related parameters used throughout the server.
  * @author Mobius
  */
 public class VipSystemConfig
@@ -37,6 +38,10 @@ public class VipSystemConfig
 	public static boolean VIP_SYSTEM_L_SHOP_AFFECT;
 	public static int VIP_SYSTEM_MAX_TIER;
 	
+	/**
+	 * Loads the VIP system configuration from the file. <br>
+	 * It populates all static fields in {@code VipSystemConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(CUSTOM_VIP_CONFIG_FILE);

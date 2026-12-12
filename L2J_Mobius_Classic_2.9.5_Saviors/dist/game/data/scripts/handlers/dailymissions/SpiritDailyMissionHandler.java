@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnElementa
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to {@code ElementalSpirit} progression.<br>
+ * It processes events such as learning new skills or upgrading spirits to update mission progress.
  * @author JoeAlisson
  */
 public class SpiritDailyMissionHandler extends AbstractDailyMissionHandler
@@ -43,6 +45,11 @@ public class SpiritDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _amount;
 	private final ElementalSpiritType _type;
 	
+	/**
+	 * Initializes a new instance of the {@code SpiritDailyMissionHandler}.<br>
+	 * This constructor sets up the required spirit type and completion amount.
+	 * @param holder The {@code DailyMissionDataHolder} containing the mission configuration.
+	 */
 	public SpiritDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -50,6 +57,10 @@ public class SpiritDailyMissionHandler extends AbstractDailyMissionHandler
 		_amount = holder.getRequiredCompletions();
 	}
 	
+	/**
+	 * Initializes the mission listeners based on the mission kind.<br>
+	 * It registers specific event listeners for evolving or learning spirits.
+	 */
 	@Override
 	public void init()
 	{
@@ -64,6 +75,12 @@ public class SpiritDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Checks if the daily mission is available for a specific player.<br>
+	 * It verifies that the player has an entry and the status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -71,6 +88,12 @@ public class SpiritDailyMissionHandler extends AbstractDailyMissionHandler
 		return (entry != null) && (entry.getStatus() == DailyMissionStatus.AVAILABLE);
 	}
 	
+	/**
+	 * Handles the logic when a player learns an {@code ElementalSpirit}.<br>
+	 * This method updates the mission progress to 1.<br>
+	 * It also sets the mission status back to {@code AVAILABLE}.
+	 * @param event The {@code OnElementalSpiritLearn} event containing the player data.
+	 */
 	private void onElementalSpiritLearn(OnElementalSpiritLearn event)
 	{
 		final DailyMissionPlayerEntry missionData = getPlayerEntry(event.getPlayer().getObjectId(), true);
@@ -79,6 +102,13 @@ public class SpiritDailyMissionHandler extends AbstractDailyMissionHandler
 		storePlayerEntry(missionData);
 	}
 	
+	/**
+	 * Handles the logic when a player upgrades an elemental spirit.<br>
+	 * This method checks if the upgraded spirit matches the required {@code ElementalSpiritType}.<br>
+	 * It updates the mission progress based on the new spirit stage.<br>
+	 * If the progress meets the required amount, it sets the mission status to {@code DailyMissionStatus.AVAILABLE}.
+	 * @param event The {@code OnElementalSpiritUpgrade} event containing the player and spirit data.
+	 */
 	private void onElementalSpiritUpgrade(OnElementalSpiritUpgrade event)
 	{
 		final ElementalSpirit spirit = event.getSpirit();

@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * Handles the automated broadcasting of messages related to Olympiad events.<br>
+ * It manages periodic announcements to inform players about upcoming or ongoing activities.
  * @author DS
  */
 public class OlympiadAnnouncer implements Runnable

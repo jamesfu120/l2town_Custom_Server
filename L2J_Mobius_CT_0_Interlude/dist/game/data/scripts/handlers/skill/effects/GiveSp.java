@@ -17,34 +17,47 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Give SP effect implementation.
+ * Instant effect that grants SP to the effector when both it and the effected are alive players.
  * @author Adry_85
  */
 public class GiveSp extends AbstractEffect
 {
 	private final int _sp;
 	
-	public GiveSp(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a {@code GiveSp} effect reading the SP amount from the skill parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public GiveSp(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_sp = params.getInt("sp", 0);
 	}
 	
+	/**
+	 * Indicates whether this effect applies instantly.
+	 * @return {@code true} always.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Grants the configured SP to the effector when both it and the effected are players and the effected is alive.
+	 * @param effector The {@code Creature} applying the effect.
+	 * @param effected The {@code Creature} the effect is applied to.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effector == null) || (effected == null) || !effector.isPlayer() || !effected.isPlayer() || effected.isAlikeDead())
 		{

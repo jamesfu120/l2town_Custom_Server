@@ -29,12 +29,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target's weapon matches a specific {@code WeaponType}.<br>
+ * This condition is used to restrict skill usage based on the equipment of the opponent.
  * @author UnAfraid
  */
 public class OpTargetWeaponAttackTypeSkillCondition implements ISkillCondition
 {
 	private final Set<WeaponType> _weaponTypes = EnumSet.noneOf(WeaponType.class);
 	
+	/**
+	 * Creates a new condition based on specific weapon types.<br>
+	 * This constructor extracts the required types from the provided {@code StatSet}.<br>
+	 * It populates the internal set of allowed {@code WeaponType} values.
+	 * @param params The {@code StatSet} containing the "weaponType" list.
+	 */
 	public OpTargetWeaponAttackTypeSkillCondition(StatSet params)
 	{
 		final List<String> weaponTypes = params.getList("weaponType", String.class);
@@ -47,6 +55,14 @@ public class OpTargetWeaponAttackTypeSkillCondition implements ISkillCondition
 		}
 	}
 	
+	/**
+	 * Checks if the target is holding a weapon of a specific type.<br>
+	 * This method validates the requirements for using a skill based on the target's equipment.
+	 * @param caster The {@code Creature} casting the skill.
+	 * @param skill The {@code Skill} being attempted.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the target is a creature holding an allowed weapon type, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

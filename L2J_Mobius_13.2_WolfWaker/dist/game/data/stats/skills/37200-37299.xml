@@ -31,24 +31,24 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>10</DERANGEMENT>
-				<PARALYZE>10</PARALYZE>
-				<KNOCKDOWN>10</KNOCKDOWN>
+				<CONFUSION>10</CONFUSION>
+				<DEBILITATION>10</DEBILITATION>
+				<INFECTION>10</INFECTION>
+				<STUPOR>10</STUPOR>
+				<PETRIFICATION>10</PETRIFICATION>
 				<PULL>10</PULL>
-				<AGGRESSION>10</AGGRESSION>
-				<HATE>10</HATE>
-				<KNOCKBACK>10</KNOCKBACK>
-				<ZONE>10</ZONE>
+				<OBSTRUCTION>10</OBSTRUCTION>
+				<DANGER_ZONE>10</DANGER_ZONE>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>10</DERANGEMENT>
-				<PARALYZE>10</PARALYZE>
-				<KNOCKDOWN>10</KNOCKDOWN>
+				<CONFUSION>10</CONFUSION>
+				<DEBILITATION>10</DEBILITATION>
+				<INFECTION>10</INFECTION>
+				<STUPOR>10</STUPOR>
+				<PETRIFICATION>10</PETRIFICATION>
 				<PULL>10</PULL>
-				<AGGRESSION>10</AGGRESSION>
-				<HATE>10</HATE>
-				<KNOCKBACK>10</KNOCKBACK>
-				<ZONE>10</ZONE>
+				<OBSTRUCTION>10</OBSTRUCTION>
+				<DANGER_ZONE>10</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -57,24 +57,24 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>10</DERANGEMENT>
-				<PARALYZE>10</PARALYZE>
-				<KNOCKDOWN>10</KNOCKDOWN>
+				<CONFUSION>10</CONFUSION>
+				<DEBILITATION>10</DEBILITATION>
+				<INFECTION>10</INFECTION>
+				<STUPOR>10</STUPOR>
+				<PETRIFICATION>10</PETRIFICATION>
 				<PULL>10</PULL>
-				<AGGRESSION>10</AGGRESSION>
-				<HATE>10</HATE>
-				<KNOCKBACK>10</KNOCKBACK>
-				<ZONE>10</ZONE>
+				<OBSTRUCTION>10</OBSTRUCTION>
+				<DANGER_ZONE>10</DANGER_ZONE>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>10</DERANGEMENT>
-				<PARALYZE>10</PARALYZE>
-				<KNOCKDOWN>10</KNOCKDOWN>
+				<CONFUSION>10</CONFUSION>
+				<DEBILITATION>10</DEBILITATION>
+				<INFECTION>10</INFECTION>
+				<STUPOR>10</STUPOR>
+				<PETRIFICATION>10</PETRIFICATION>
 				<PULL>10</PULL>
-				<AGGRESSION>10</AGGRESSION>
-				<HATE>10</HATE>
-				<KNOCKBACK>10</KNOCKBACK>
-				<ZONE>10</ZONE>
+				<OBSTRUCTION>10</OBSTRUCTION>
+				<DANGER_ZONE>10</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -675,6 +675,7 @@
 		<effects>
 			<effect name="ShotsBonus">
 				<amount>3</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="ArmorBonusPhysicalDefence">
 				<amount>
@@ -1502,7 +1503,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 			<effect name="RealDamageResist">
 				<amount>5</amount>
@@ -1574,20 +1575,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>50</DERANGEMENT>
-				<AIRBIND>50</AIRBIND>
-				<SHOCK>50</SHOCK>
-				<PARALYZE>50</PARALYZE>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>50</DERANGEMENT>
-				<AIRBIND>50</AIRBIND>
-				<SHOCK>50</SHOCK>
-				<PARALYZE>50</PARALYZE>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="ExpModify">
 				<amount>50</amount>

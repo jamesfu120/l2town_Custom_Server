@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.ClientSettings;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the modification of interaction settings sent from the client.<br>
+ * This packet updates the {@code ClientSettings} for a specific {@code Player}.
  * @author Index
  */
 public class ExInteractModify extends ClientPacket

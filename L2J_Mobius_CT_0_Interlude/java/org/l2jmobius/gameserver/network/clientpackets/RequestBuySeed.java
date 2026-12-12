@@ -36,6 +36,7 @@ import org.l2jmobius.gameserver.entity.actor.instance.Merchant;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.CastleManorManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
@@ -46,7 +47,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @author l3x, JankisLT
+ * Handles the client request to purchase a seed from a merchant.<br>
+ * This packet validates the player's currency and updates their inventory accordingly.
+ * @author l3x, Mobius
  */
 public class RequestBuySeed extends ClientPacket
 {
@@ -114,6 +117,13 @@ public class RequestBuySeed extends ClientPacket
 			return;
 		}
 		
+		// Seeds are not sold while the castle is under siege.
+		if (castle.getSiege().isInProgress())
+		{
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
 		final Npc manager = player.getLastFolkNPC();
 		if (!(manager instanceof Merchant) || !manager.canInteract(player) || (manager.getTemplate().getParameters().getInt("manor_id", -1) != _manorId))
 		{
@@ -129,14 +139,21 @@ public class RequestBuySeed extends ClientPacket
 		for (ItemHolder ih : _items)
 		{
 			final SeedProduction sp = manor.getSeedProduct(_manorId, ih.getId(), false);
-			if ((sp == null) || (sp.getPrice() <= 0) || (sp.getAmount() < ih.getCount()) || ((MAX_ADENA / ih.getCount()) < sp.getPrice()))
+			if (sp == null)
+			{
+				player.sendPacket(ActionFailed.STATIC_PACKET);
+				return;
+			}
+			
+			final int price = sp.getPrice();
+			if ((price <= 0) || (sp.getAmount() < ih.getCount()) || ((MAX_ADENA / ih.getCount()) < price))
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
 			
 			// Calculate price
-			totalPrice += (sp.getPrice() * ih.getCount());
+			totalPrice += (price * ih.getCount());
 			if (totalPrice > MAX_ADENA)
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to purchase over " + MAX_ADENA + " adena worth of goods.", GeneralConfig.DEFAULT_PUNISH);
@@ -161,12 +178,13 @@ public class RequestBuySeed extends ClientPacket
 			productInfo.put(ih.getId(), sp);
 		}
 		
-		if (!player.getInventory().validateWeight(totalWeight))
+		final PlayerInventory inventory = player.getInventory();
+		if (!inventory.validateWeight(totalWeight))
 		{
 			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_WEIGHT_LIMIT);
 			return;
 		}
-		else if (!player.getInventory().validateCapacity(slots))
+		else if (!inventory.validateCapacity(slots))
 		{
 			player.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 			return;

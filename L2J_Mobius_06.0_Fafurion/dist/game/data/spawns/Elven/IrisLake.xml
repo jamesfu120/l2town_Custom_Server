@@ -1,68 +1,253 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2019_03" minZ="-3684" maxZ="-3284">
+				<node x="29820" y="79456" />
+				<node x="32440" y="76268" />
+				<node x="32412" y="81272" />
+				<node x="29724" y="81400" />
+			</territory>
+		</territories>
+		<npc id="27061" count="1" respawnTime="3min" /> <!-- Batoh - Kaboo Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2019_05" minZ="-3548" maxZ="-3148">
+				<node x="40444" y="68984" />
+				<node x="43596" y="68888" />
+				<node x="44672" y="69892" />
+				<node x="44072" y="71904" />
+				<node x="41112" y="70332" />
+			</territory>
+		</territories>
+		<npc id="27064" count="1" respawnTime="3min" /> <!-- Turel - Kaboo Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2019_06" minZ="-3748" maxZ="-3298">
+				<node x="33004" y="78680" />
+				<node x="37372" y="79728" />
+				<node x="38244" y="83040" />
+				<node x="33060" y="83048" />
+			</territory>
+		</territories>
+		<npc id="27065" count="1" respawnTime="3min" /> <!-- Roko - Kaboo Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2019_07" minZ="-3772" maxZ="-3372">
+				<node x="46508" y="89244" />
+				<node x="48304" y="90876" />
+				<node x="47488" y="92304" />
+				<node x="45004" y="92160" />
+			</territory>
+		</territories>
+		<npc id="27067" count="1" respawnTime="3min" /> <!-- Kamut - Kaboo Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2019_08" minZ="-3656" maxZ="-3356">
+				<node x="56804" y="77312" />
+				<node x="58504" y="76840" />
+				<node x="58780" y="80240" />
+				<node x="56760" y="80072" />
+				<node x="56016" y="78784" />
+			</territory>
+		</territories>
+		<npc id="27068" count="1" respawnTime="3min" /> <!-- Murtika - Kaboo Chief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_07" minZ="-3784" maxZ="-3384">
+				<node x="55560" y="89836" />
+				<node x="57188" y="89220" />
+				<node x="57756" y="90292" />
+				<node x="57132" y="91152" />
+				<node x="55936" y="91236" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_08" minZ="-3748" maxZ="-3348">
+				<node x="49012" y="90172" />
+				<node x="50100" y="90600" />
+				<node x="50080" y="91664" />
+				<node x="49068" y="92144" />
+				<node x="48224" y="91148" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_09" minZ="-3716" maxZ="-3316">
+				<node x="42452" y="92644" />
+				<node x="43616" y="92100" />
+				<node x="44404" y="93556" />
+				<node x="43788" y="94300" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_10" minZ="-3528" maxZ="-3128">
+				<node x="38128" y="90112" />
+				<node x="39000" y="90512" />
+				<node x="38036" y="91784" />
+				<node x="37308" y="91120" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_11" minZ="-3640" maxZ="-3240">
+				<node x="34424" y="89224" />
+				<node x="35572" y="89364" />
+				<node x="35276" y="90860" />
+				<node x="34104" y="90288" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_12" minZ="-3676" maxZ="-3276">
+				<node x="45656" y="89260" />
+				<node x="46760" y="88600" />
+				<node x="47960" y="89840" />
+				<node x="46040" y="90272" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2119_01" minZ="-3752" maxZ="-3352">
+				<node x="52577" y="62778" />
+				<node x="54300" y="62282" />
+				<node x="54657" y="63347" />
+				<node x="52061" y="64705" />
+			</territory>
+		</territories>
+		<npc id="20469" count="1" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20470" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2119_02" minZ="-3736" maxZ="-3336">
+				<node x="55060" y="62341" />
+				<node x="55987" y="62147" />
+				<node x="57090" y="63437" />
+				<node x="55294" y="64241" />
+			</territory>
+		</territories>
+		<npc id="20469" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Archer -->
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_01" minZ="-3792" maxZ="-3392">
+				<node x="54911" y="65737" />
+				<node x="57048" y="65625" />
+				<node x="55794" y="68613" />
+				<node x="54004" y="67795" />
+			</territory>
+		</territories>
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+		<npc id="20472" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+		<npc id="20473" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_02" minZ="-3768" maxZ="-3268">
+				<node x="51102" y="68761" />
+				<node x="52375" y="69377" />
+				<node x="52002" y="72197" />
+				<node x="50942" y="70663" />
+			</territory>
+		</territories>
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+		<npc id="20472" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+		<npc id="20473" count="1" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_03" minZ="-3740" maxZ="-3240">
+				<node x="53430" y="69940" />
+				<node x="55710" y="70646" />
+				<node x="55814" y="72154" />
+				<node x="53378" y="71657" />
+			</territory>
+		</territories>
+		<npc id="20471" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior -->
+		<npc id="20472" count="1" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+		<npc id="20473" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_04" minZ="-3700" maxZ="-3200">
+				<node x="53316" y="74393" />
+				<node x="54333" y="74550" />
+				<node x="55121" y="75617" />
+				<node x="53217" y="75174" />
+			</territory>
+		</territories>
+		<npc id="20013" count="2" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20472" count="1" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+		<npc id="20473" count="1" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_05" minZ="-3748" maxZ="-3248">
+				<node x="55978" y="77971" />
+				<node x="57532" y="77210" />
+				<node x="59052" y="80286" />
+				<node x="56261" y="79679" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="2" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20472" count="2" respawnTime="15sec" /> <!-- Kaboo Orc Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_06" minZ="-3760" maxZ="-3260">
+				<node x="56917" y="82638" />
+				<node x="57718" y="83510" />
+				<node x="56735" y="84849" />
+				<node x="54852" y="85111" />
+				<node x="55620" y="83715" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="2" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="1" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren06_2120_07" minZ="-3812" maxZ="-3312">
+				<node x="54901" y="85087" />
+				<node x="56548" y="84867" />
+				<node x="56490" y="87879" />
+				<node x="54520" y="87832" />
+				<node x="55152" y="86055" />
+			</territory>
+		</territories>
+		<npc id="20013" count="2" respawnTime="15sec" /> <!-- Dryad -->
+		<npc id="20019" count="3" respawnTime="15sec" /> <!-- Dryad Elder -->
+		<npc id="20460" count="1" respawnTime="15sec" /> <!-- Crimson Spider -->
+	</spawn>
 	<spawn name="IrisLake">
 		<group>
-			<npc id="20013" x="53466" y="74896" z="-3512" heading="54433" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="54402" y="75235" z="-3560" heading="42932" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="54924" y="87717" z="-3544" heading="50974" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="55126" y="87567" z="-3552" heading="52941" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="55996" y="83745" z="-3568" heading="33366" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="56425" y="84360" z="-3568" heading="41253" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="56568" y="84483" z="-3576" heading="21756" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="56743" y="78740" z="-3552" heading="19678" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="57355" y="77822" z="-3576" heading="4823" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="58579" y="79811" z="-3568" heading="2144" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20019" x="55138" y="84729" z="-3568" heading="3663" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="55631" y="85767" z="-3584" heading="52601" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="56136" y="85317" z="-3568" heading="13274" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="56136" y="85467" z="-3584" heading="17138" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="56711" y="84852" z="-3600" heading="59922" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="57355" y="78281" z="-3584" heading="24845" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20019" x="57661" y="79352" z="-3560" heading="44930" respawnTime="60sec" /> <!-- Dryad Elder -->
-			<npc id="20460" x="56136" y="87117" z="-3584" heading="37792" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20460" x="56568" y="83007" z="-3584" heading="56215" respawnTime="60sec" /> <!-- Crimson Spider -->
-			<npc id="20469" x="53835" y="62994" z="-3472" heading="46528" respawnTime="60sec" /> <!-- Kaboo Orc Archer -->
-			<npc id="20469" x="55676" y="62376" z="-3488" heading="48168" respawnTime="60sec" /> <!-- Kaboo Orc Archer -->
-			<npc id="20469" x="56068" y="62519" z="-3424" heading="51593" respawnTime="60sec" /> <!-- Kaboo Orc Archer -->
-			<npc id="20470" x="52405" y="63707" z="-3544" heading="27725" respawnTime="60sec" /> <!-- Kaboo Orc Soldier -->
-			<npc id="20470" x="53034" y="64077" z="-3464" heading="19227" respawnTime="60sec" /> <!-- Kaboo Orc Soldier -->
-			<npc id="20471" x="51368" y="69616" z="-3480" heading="21428" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="51652" y="69616" z="-3448" heading="56028" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="55068" y="67711" z="-3560" heading="61198" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="55072" y="71480" z="-3432" heading="45769" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="55359" y="62840" z="-3504" heading="13633" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="55435" y="71810" z="-3456" heading="53996" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="55876" y="63548" z="-3448" heading="13545" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20471" x="56284" y="65774" z="-3456" heading="38087" respawnTime="60sec" /> <!-- Kaboo Orc Warrior -->
-			<npc id="20472" x="51936" y="69616" z="-3448" heading="41816" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="51936" y="69787" z="-3432" heading="42837" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="53620" y="71480" z="-3352" heading="54782" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="53665" y="74831" z="-3488" heading="9088" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="55673" y="68039" z="-3608" heading="63584" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="55828" y="66817" z="-3528" heading="12906" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="56896" y="78434" z="-3568" heading="16114" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20472" x="57508" y="79658" z="-3576" heading="34877" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Captain -->
-			<npc id="20473" x="52007" y="70471" z="-3408" heading="63599" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="54346" y="70820" z="-3448" heading="27526" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="54348" y="74721" z="-3472" heading="2739" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="54612" y="66519" z="-3504" heading="56599" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="54951" y="71150" z="-3448" heading="53255" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="20473" x="55220" y="67562" z="-3552" heading="19040" respawnTime="60sec" /> <!-- Kaboo Orc Warrior Lieutenant -->
-			<npc id="27061" x="31606" y="78869" z="-3560" heading="11495" respawnTime="60sec" /> <!-- Batoh - Kaboo Chief -->
-			<npc id="27064" x="43323" y="69230" z="-3264" heading="3306" respawnTime="60sec" /> <!-- Turel - Kaboo Chief -->
-			<npc id="27065" x="36934" y="82822" z="-3584" heading="44515" respawnTime="60sec" /> <!-- Roko - Kaboo Chief -->
 			<npc id="27066" x="36622" y="82550" z="-3608" heading="0" respawnTime="60sec" /> <!-- Roko's Warhound - Quest Monster -->
 			<npc id="27066" x="36742" y="82682" z="-3608" heading="0" respawnTime="60sec" /> <!-- Roko's Warhound - Quest Monster -->
-			<npc id="27067" x="47314" y="91692" z="-3584" heading="25181" respawnTime="60sec" /> <!-- Kamut - Kaboo Chief -->
-			<npc id="27068" x="56844" y="78200" z="-3584" heading="11687" respawnTime="60sec" /> <!-- Murtika - Kaboo Chief -->
 			<npc id="27069" x="56659" y="78290" z="-3568" heading="0" respawnTime="60sec" /> <!-- Murtika's Warhound - Quest Monster -->
 			<npc id="27069" x="56785" y="78110" z="-3576" heading="0" respawnTime="60sec" /> <!-- Murtika's Warhound - Quest Monster -->
-			<npc id="27077" x="35199" y="90196" z="-3488" heading="17737" respawnTime="60sec" /> <!-- Eva's Unicorn - Quest Monster -->
-			<npc id="27077" x="38232" y="90859" z="-3352" heading="28767" respawnTime="60sec" /> <!-- Eva's Unicorn - Quest Monster -->
-			<npc id="27077" x="43519" y="92430" z="-3616" heading="45658" respawnTime="60sec" /> <!-- Eva's Unicorn - Quest Monster -->
-			<npc id="27077" x="46116" y="89347" z="-3520" heading="44361" respawnTime="60sec" /> <!-- Eva's Unicorn - Quest Monster -->
-			<npc id="27077" x="49805" y="91250" z="-3560" heading="8271" respawnTime="60sec" /> <!-- Eva's Unicorn - Quest Monster -->
-			<npc id="27077" x="56541" y="91120" z="-3712" heading="14052" respawnTime="60sec" /> <!-- Eva's Unicorn - Quest Monster -->
 			<npc id="30423" x="28928" y="74248" z="-3776" heading="8192" respawnTime="60sec" /> <!-- Northwind -->
 			<npc id="31033" x="38768" y="73517" z="-3584" heading="10165" respawnTime="60sec" /> <!-- Sentinel -->
 			<npc id="31033" x="45611" y="89381" z="-3528" heading="22872" respawnTime="60sec" /> <!-- Sentinel -->

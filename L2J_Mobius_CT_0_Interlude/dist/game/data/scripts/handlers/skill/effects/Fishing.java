@@ -33,7 +33,6 @@ import org.l2jmobius.gameserver.entity.zone.type.FishingZone;
 import org.l2jmobius.gameserver.entity.zone.type.WaterZone;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -42,7 +41,9 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Fishing effect implementation.
+ * Handles the logic for the fishing skill effect.<br>
+ * This class manages how players interact with water zones to catch items.<br>
+ * It processes the rewards and mechanics associated with the {@code Fishing} action.
  * @author UnAfraid
  */
 public class Fishing extends AbstractEffect
@@ -50,25 +51,48 @@ public class Fishing extends AbstractEffect
 	private static final int MIN_BAIT_DISTANCE = 90;
 	private static final int MAX_BAIT_DISTANCE = 250;
 	
-	public Fishing(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code Fishing} effect.<br>
+	 * This constructor initializes the effect with required conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Fishing(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the specific type of effect for this action.<br>
+	 * This method returns a constant value representing the start of fishing.
+	 * @return the {@code EffectType} associated with this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.FISHING_START;
 	}
 	
+	/**
+	 * Handles the logic when a fishing effect begins.<br>
+	 * This method validates if the player has the correct equipment and is in a valid location.<br>
+	 * It calculates the bait position and starts the fishing action for the player.
+	 * @param effector The creature casting the skill, expected to be a {@code Player}.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effector.isPlayer())
 		{
@@ -137,8 +161,10 @@ public class Fishing extends AbstractEffect
 		final double radian = Math.toRadians(angle);
 		final double sin = Math.sin(radian);
 		final double cos = Math.cos(radian);
-		int baitX = (int) (player.getX() + (cos * distance));
-		int baitY = (int) (player.getY() + (sin * distance));
+		final int playerX = player.getX();
+		final int playerY = player.getY();
+		int baitX = (int) (playerX + (cos * distance));
+		int baitY = (int) (playerY + (sin * distance));
 		
 		// search for fishing and water zone
 		FishingZone fishingZone = null;
@@ -165,8 +191,8 @@ public class Fishing extends AbstractEffect
 		{
 			for (distance = MAX_BAIT_DISTANCE; distance >= MIN_BAIT_DISTANCE; --distance)
 			{
-				baitX = (int) (player.getX() + (cos * distance));
-				baitY = (int) (player.getY() + (sin * distance));
+				baitX = (int) (playerX + (cos * distance));
+				baitY = (int) (playerY + (sin * distance));
 				
 				// search for fishing and water zone again
 				fishingZone = null;
@@ -213,13 +239,15 @@ public class Fishing extends AbstractEffect
 	}
 	
 	/**
-	 * Computes the Z of the bait.
-	 * @param player the player
-	 * @param baitX the bait x
-	 * @param baitY the bait y
-	 * @param fishingZone the fishing zone
-	 * @param waterZone the water zone
-	 * @return the bait z or {@link Integer#MIN_VALUE} when you cannot fish here
+	 * Calculates the valid Z coordinate for a fishing bait.<br>
+	 * It checks if the location is visible and not obstructed by geometry.<br>
+	 * Returns {@code Integer.MIN_VALUE} if any validation fails.
+	 * @param player The {@code Player} performing the action.
+	 * @param baitX The X coordinate of the bait.
+	 * @param baitY The Y coordinate of the bait.
+	 * @param fishingZone The {@code FishingZone} where the action occurs.
+	 * @param waterZone The {@code WaterZone} containing the water.
+	 * @return The valid Z coordinate or {@code Integer.MIN_VALUE}.
 	 */
 	private static int computeBaitZ(Player player, int baitX, int baitY, FishingZone fishingZone, WaterZone waterZone)
 	{

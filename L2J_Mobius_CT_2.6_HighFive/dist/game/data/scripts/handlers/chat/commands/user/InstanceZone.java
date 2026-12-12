@@ -20,29 +20,43 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Instance Zone user command.
+ * Handles the {@code InstanceZone} user chat command.<br>
+ * This class manages logic for players interacting with instance zone features.
  * @author nille02
  */
 public class InstanceZone implements IUserCommandHandler
 {
 	private static final int[] COMMAND_IDS =
 	{
-		114
+		114 // 90 on later clients?
 	};
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * These IDs are used to identify valid commands.
+	 * @return an {@code int[]} array containing the command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{
 		return COMMAND_IDS;
 	}
 	
+	/**
+	 * Handles the execution of a specific user command.<br>
+	 * This method checks if the provided {@code id} is valid.<br>
+	 * It sends an {@code ExInzoneWaiting} packet to the {@code Player}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -51,7 +65,7 @@ public class InstanceZone implements IUserCommandHandler
 			return false;
 		}
 		
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance world = player.getInstanceWorld();
 		if ((world != null) && (world.getTemplateId() >= 0))
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_CURRENTLY_IN_USE_S1);
@@ -59,7 +73,7 @@ public class InstanceZone implements IUserCommandHandler
 			player.sendPacket(sm);
 		}
 		
-		final Map<Integer, Long> instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player.getObjectId());
+		final Map<Integer, Long> instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player);
 		boolean firstMessage = true;
 		if (instanceTimes != null)
 		{
@@ -84,7 +98,7 @@ public class InstanceZone implements IUserCommandHandler
 				}
 				else
 				{
-					InstanceManager.getInstance().deleteInstanceTime(player.getObjectId(), entry.getKey());
+					InstanceManager.getInstance().deleteInstanceTime(player, entry.getKey());
 				}
 			}
 		}

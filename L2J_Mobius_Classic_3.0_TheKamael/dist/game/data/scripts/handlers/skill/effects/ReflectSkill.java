@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for skills that reflect damage back to the attacker.<br>
+ * This {@code ReflectSkill} effect determines how much of an incoming hit is returned based on specific stats.
  * @author Sdw
  */
 public class ReflectSkill extends AbstractEffect
@@ -31,12 +33,24 @@ public class ReflectSkill extends AbstractEffect
 	private final Stat _stat;
 	private final double _amount;
 	
+	/**
+	 * Creates a new instance of {@code ReflectSkill}.<br>
+	 * This constructor initializes the skill properties from a provided set.<br>
+	 * It determines whether to reflect physical or magic damage based on the input.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ReflectSkill(StatSet params)
 	{
 		_stat = params.getEnum("type", BasicProperty.class, BasicProperty.PHYSICAL) == BasicProperty.PHYSICAL ? Stat.REFLECT_SKILL_PHYSIC : Stat.REFLECT_SKILL_MAGIC;
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * Applies a stat modification to the target creature.<br>
+	 * This method updates the {@code Creature} stats based on the provided {@code Skill}.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

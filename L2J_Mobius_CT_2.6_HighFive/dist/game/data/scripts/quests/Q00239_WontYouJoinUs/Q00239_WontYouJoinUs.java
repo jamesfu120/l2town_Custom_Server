@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00239_WontYouJoinUs;
 
@@ -24,12 +28,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00237_WindsOfChange.Q00237_WindsOfChange;
-import quests.Q00238_SuccessFailureOfBusiness.Q00238_SuccessFailureOfBusiness;
 
 /**
- * Won't You Join Us (239)<br>
- * Original Jython script by Bloodshed.
- * @author Joxit
+ * Won't You Join Us (239)
+ * @author Joxit, Mobius
  */
 public class Q00239_WontYouJoinUs extends Quest
 {
@@ -49,7 +51,6 @@ public class Q00239_WontYouJoinUs extends Quest
 	// Misc
 	private static final int ENCHANTED_GOLEM_FRAGMENT_NEEDED = 20;
 	private static final int DESTROYED_MACHINE_PIECE_NEEDED = 10;
-	private static final int CHANCE_FOR_FRAGMENT = 80;
 	private static final int MIN_LEVEL = 82;
 	
 	public Q00239_WontYouJoinUs()
@@ -73,18 +74,22 @@ public class Q00239_WontYouJoinUs extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32643-02.htm":
+			case "minehr_q0239_05.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "32643-03.html":
+			case "minehr_q0239_06.html":
 			{
-				qs.startQuest();
-				htmltext = event;
+				final QuestState q237 = player.getQuestState(Q00237_WindsOfChange.class.getSimpleName());
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (q237 != null) && q237.isCompleted() && hasQuestItems(player, SUPPORT_CERTIFICATE))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
-			case "32643-07.html":
+			case "minehr_q0239_11.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -99,53 +104,6 @@ public class Q00239_WontYouJoinUs extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		if (npc.getId() == WASTE_LANDFILL_MACHINE)
-		{
-			final Player partyMember = getRandomPartyMember(killer, 1);
-			if (partyMember != null)
-			{
-				final QuestState qs = getQuestState(partyMember, false);
-				if (getQuestItemsCount(partyMember, DESTROYED_MACHINE_PIECE) < DESTROYED_MACHINE_PIECE_NEEDED)
-				{
-					giveItems(partyMember, DESTROYED_MACHINE_PIECE, 1);
-				}
-				
-				if (getQuestItemsCount(partyMember, DESTROYED_MACHINE_PIECE) == DESTROYED_MACHINE_PIECE_NEEDED)
-				{
-					qs.setCond(2, true);
-				}
-				else
-				{
-					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
-		else
-		{
-			final Player partyMember = getRandomPartyMember(killer, 3);
-			if ((partyMember != null) && (getRandom(100) < CHANCE_FOR_FRAGMENT))
-			{
-				final QuestState qs = getQuestState(partyMember, false);
-				if (getQuestItemsCount(partyMember, ENCHANTED_GOLEM_FRAGMENT) < ENCHANTED_GOLEM_FRAGMENT_NEEDED)
-				{
-					giveItems(partyMember, ENCHANTED_GOLEM_FRAGMENT, 1);
-				}
-				
-				if (getQuestItemsCount(partyMember, ENCHANTED_GOLEM_FRAGMENT) == ENCHANTED_GOLEM_FRAGMENT_NEEDED)
-				{
-					qs.setCond(4, true);
-				}
-				else
-				{
-					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -154,24 +112,19 @@ public class Q00239_WontYouJoinUs extends Quest
 		{
 			case State.COMPLETED:
 			{
-				htmltext = "32643-11.html";
+				htmltext = "minehr_q0239_04.html";
 				break;
 			}
 			case State.CREATED:
 			{
-				final QuestState q237 = qs.getPlayer().getQuestState(Q00237_WindsOfChange.class.getSimpleName());
-				final QuestState q238 = qs.getPlayer().getQuestState(Q00238_SuccessFailureOfBusiness.class.getSimpleName());
-				if ((q238 != null) && q238.isCompleted())
+				final QuestState q237 = player.getQuestState(Q00237_WindsOfChange.class.getSimpleName());
+				if ((q237 != null) && q237.isCompleted() && (player.getLevel() >= MIN_LEVEL))
 				{
-					htmltext = "32643-12.html";
-				}
-				else if ((q237 != null) && q237.isCompleted() && (player.getLevel() >= MIN_LEVEL) && hasQuestItems(player, SUPPORT_CERTIFICATE))
-				{
-					htmltext = "32643-01.htm";
+					htmltext = hasQuestItems(player, SUPPORT_CERTIFICATE) ? "minehr_q0239_01.htm" : "minehr_q0239_02.html";
 				}
 				else
 				{
-					htmltext = "32643-00.html";
+					htmltext = "minehr_q0239_03.html";
 				}
 				break;
 			}
@@ -181,30 +134,30 @@ public class Q00239_WontYouJoinUs extends Quest
 				{
 					case 1:
 					{
-						htmltext = hasQuestItems(player, DESTROYED_MACHINE_PIECE) ? "32643-05.html" : "32643-04.html";
+						htmltext = hasQuestItems(player, DESTROYED_MACHINE_PIECE) ? "minehr_q0239_08.html" : "minehr_q0239_07.html";
 						break;
 					}
 					case 2:
 					{
-						if (getQuestItemsCount(player, DESTROYED_MACHINE_PIECE) == DESTROYED_MACHINE_PIECE_NEEDED)
+						if (getQuestItemsCount(player, DESTROYED_MACHINE_PIECE) >= DESTROYED_MACHINE_PIECE_NEEDED)
 						{
-							htmltext = "32643-06.html";
+							htmltext = "minehr_q0239_10.html";
 							takeItems(player, DESTROYED_MACHINE_PIECE, -1);
 						}
 						break;
 					}
 					case 3:
 					{
-						htmltext = hasQuestItems(player, ENCHANTED_GOLEM_FRAGMENT) ? "32643-08.html" : "32643-09.html";
+						htmltext = hasQuestItems(player, ENCHANTED_GOLEM_FRAGMENT) ? "minehr_q0239_13.html" : "minehr_q0239_12.html";
 						break;
 					}
 					case 4:
 					{
-						if (getQuestItemsCount(player, ENCHANTED_GOLEM_FRAGMENT) == ENCHANTED_GOLEM_FRAGMENT_NEEDED)
+						if (getQuestItemsCount(player, ENCHANTED_GOLEM_FRAGMENT) >= ENCHANTED_GOLEM_FRAGMENT_NEEDED)
 						{
-							htmltext = "32643-10.html";
+							htmltext = "minehr_q0239_14.html";
 							giveAdena(player, 283346, true);
-							takeItems(player, SUPPORT_CERTIFICATE, 1);
+							takeItems(player, SUPPORT_CERTIFICATE, -1);
 							addExpAndSp(player, 1319736, 103553);
 							qs.exitQuest(false, true);
 						}
@@ -216,5 +169,39 @@ public class Q00239_WontYouJoinUs extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final boolean machine = npc.getId() == WASTE_LANDFILL_MACHINE;
+		final Player partyMember = getRandomPartyMember(killer, machine ? 1 : 3);
+		if (partyMember == null)
+		{
+			return;
+		}
+		
+		// Retail drops an enchanted golem fragment on 80 percent of kills.
+		if (!machine && (getRandom(100) >= 80))
+		{
+			return;
+		}
+		
+		final int item = machine ? DESTROYED_MACHINE_PIECE : ENCHANTED_GOLEM_FRAGMENT;
+		final int needed = machine ? DESTROYED_MACHINE_PIECE_NEEDED : ENCHANTED_GOLEM_FRAGMENT_NEEDED;
+		if (getQuestItemsCount(partyMember, item) >= needed)
+		{
+			return;
+		}
+		
+		giveItems(partyMember, item, 1);
+		if (getQuestItemsCount(partyMember, item) >= needed)
+		{
+			getQuestState(partyMember, false).setCond(machine ? 2 : 4, true);
+		}
+		else
+		{
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

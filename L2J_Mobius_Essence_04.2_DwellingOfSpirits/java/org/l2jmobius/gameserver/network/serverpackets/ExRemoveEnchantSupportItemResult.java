@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client of the result of an attempt to remove a support item enchantment.<br>
+ * It is sent by the server to update the player's UI or state after the action is processed.
  * @author Sdw
  */
 public class ExRemoveEnchantSupportItemResult extends ServerPacket
 {
 	public static final ExRemoveEnchantSupportItemResult STATIC_PACKET = new ExRemoveEnchantSupportItemResult();
 	
+	/**
+	 * Private constructor for the {@code ExRemoveEnchantSupportItemResult} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExRemoveEnchantSupportItemResult.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExRemoveEnchantSupportItemResult()
 	{
 	}

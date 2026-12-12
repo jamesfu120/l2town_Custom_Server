@@ -74,6 +74,11 @@ public class Q00003_WillTheSealBeBroken extends Quest
 		{
 			case "30141-03.htm":
 			{
+				if (!qs.isCreated() || (player.getRace() != Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

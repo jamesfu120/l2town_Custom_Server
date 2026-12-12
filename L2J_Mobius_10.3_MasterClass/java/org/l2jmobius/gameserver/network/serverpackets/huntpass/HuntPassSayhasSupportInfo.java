@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client that a player has support information for a {@code HuntPass}.<br>
+ * It is used to synchronize the UI state regarding hunt pass eligibility.
  * @author Serenitty
  */
 public class HuntPassSayhasSupportInfo extends ServerPacket
@@ -36,11 +38,18 @@ public class HuntPassSayhasSupportInfo extends ServerPacket
 	private final int _timeUsed;
 	private final boolean _sayhaToggle;
 	
+	/**
+	 * Creates a new {@code HuntPassSayhasSupportInfo} packet for a specific player.<br>
+	 * This method retrieves the current hunt pass data from the {@code Player}.<br>
+	 * It calculates the total time used and toggles the Sayha status.
+	 * @param player The {@code Player} object used to fetch the hunt pass information.
+	 */
 	public HuntPassSayhasSupportInfo(Player player)
 	{
 		_huntPass = player.getHuntPass();
 		_sayhaToggle = _huntPass.toggleSayha();
-		_timeUsed = _huntPass.getUsedSayhaTime() + (int) (_huntPass.getToggleStartTime() > 0 ? (System.currentTimeMillis() / 1000) - _huntPass.getToggleStartTime() : 0);
+		final int toggleStartTime = _huntPass.getToggleStartTime();
+		_timeUsed = _huntPass.getUsedSayhaTime() + (int) (toggleStartTime > 0 ? (System.currentTimeMillis() / 1000) - toggleStartTime : 0);
 	}
 	
 	@Override

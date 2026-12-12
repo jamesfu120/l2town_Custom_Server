@@ -79,6 +79,11 @@ public class Q10435_ChasingKeltron extends Quest
 			}
 			case "33841-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

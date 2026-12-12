@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the packet sent to a client when they successfully connect to a castle for dethroning.<br>
+ * This packet informs the {@code GameClient} about the connection status.
  * @author CostyKiller
  */
 public class ExDethroneConnectCastle extends ServerPacket
 {
 	private final boolean _connected;
 	
+	/**
+	 * This constructor initializes the {@code ExDethroneConnectCastle} packet.<br>
+	 * It sets the connection status for the castle dethroning event.
+	 * @param connected The connection status of the player.
+	 */
 	public ExDethroneConnectCastle(boolean connected)
 	{
 		_connected = connected;

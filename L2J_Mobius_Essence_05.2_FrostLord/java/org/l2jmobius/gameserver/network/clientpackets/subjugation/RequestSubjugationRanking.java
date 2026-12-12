@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationRanking;
 
 /**
+ * This packet is sent by the client to request the subjugation ranking.<br>
+ * It allows the player to view current rankings within the subjugation system.
  * @author Berezkin Nikolay
  */
 public class RequestSubjugationRanking extends ClientPacket

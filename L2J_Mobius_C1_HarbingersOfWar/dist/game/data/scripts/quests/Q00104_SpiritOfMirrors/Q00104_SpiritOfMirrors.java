@@ -28,9 +28,11 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Spirit of Mirrors (104)
+ * @author Mobius
+ */
 public class Q00104_SpiritOfMirrors extends Quest
 {
 	// NPCs
@@ -39,24 +41,22 @@ public class Q00104_SpiritOfMirrors extends Quest
 	private static final int JOHNSTONE = 30043;
 	private static final int KENYOS = 30045;
 	
+	// Monsters
+	private static final int SPIRIT_OF_MIRRORS_1 = 27003;
+	private static final int SPIRIT_OF_MIRRORS_2 = 27004;
+	private static final int SPIRIT_OF_MIRRORS_3 = 27005;
+	
 	// Items
 	private static final int GALLINS_OAK_WAND = 748;
 	private static final int WAND_SPIRITBOUND_1 = 1135;
 	private static final int WAND_SPIRITBOUND_2 = 1136;
 	private static final int WAND_SPIRITBOUND_3 = 1137;
 	
-	// Rewards
-	private static final int SPIRITSHOT_NO_GRADE = 2509;
-	private static final int SOULSHOT_NO_GRADE = 1835;
+	// Reward
 	private static final int WAND_OF_ADEPT = 747;
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
-	private static final int LESSER_HEALING_POT = 1060;
-	private static final int ECHO_BATTLE = 4412;
-	private static final int ECHO_LOVE = 4413;
-	private static final int ECHO_SOLITUDE = 4414;
-	private static final int ECHO_FEAST = 4415;
-	private static final int ECHO_CELEBRATION = 4416;
+	
+	// Misc
+	private static final int MIN_LEVEL = 10;
 	
 	public Q00104_SpiritOfMirrors()
 	{
@@ -64,38 +64,35 @@ public class Q00104_SpiritOfMirrors extends Quest
 		registerQuestItems(GALLINS_OAK_WAND, WAND_SPIRITBOUND_1, WAND_SPIRITBOUND_2, WAND_SPIRITBOUND_3);
 		addStartNpc(GALLINT);
 		addTalkId(GALLINT, ARNOLD, JOHNSTONE, KENYOS);
-		
-		addKillId(27003, 27004, 27005);
+		addKillId(SPIRIT_OF_MIRRORS_1, SPIRIT_OF_MIRRORS_2, SPIRIT_OF_MIRRORS_3);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !event.equals("30017-03.htm"))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30017-03.htm"))
+		if (!qs.isCreated() || (player.getRace() != Race.HUMAN) || (player.getLevel() < MIN_LEVEL))
 		{
-			st.startQuest();
-			giveItems(player, GALLINS_OAK_WAND, 1);
-			giveItems(player, GALLINS_OAK_WAND, 1);
-			giveItems(player, GALLINS_OAK_WAND, 1);
+			return null;
 		}
 		
-		return htmltext;
+		qs.startQuest();
+		giveItems(player, GALLINS_OAK_WAND, 3);
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
@@ -103,7 +100,7 @@ public class Q00104_SpiritOfMirrors extends Quest
 				{
 					htmltext = "30017-00.htm";
 				}
-				else if (player.getLevel() < 10)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30017-01.htm";
 				}
@@ -115,76 +112,34 @@ public class Q00104_SpiritOfMirrors extends Quest
 			}
 			case State.STARTED:
 			{
-				final int cond = st.getCond();
 				switch (npc.getId())
 				{
 					case GALLINT:
 					{
-						if ((cond == 1) || (cond == 2))
-						{
-							htmltext = "30017-04.htm";
-						}
-						else if (cond == 3)
+						if (hasQuestItems(player, WAND_SPIRITBOUND_1, WAND_SPIRITBOUND_2, WAND_SPIRITBOUND_3))
 						{
 							htmltext = "30017-05.htm";
-							
 							takeItems(player, WAND_SPIRITBOUND_1, -1);
 							takeItems(player, WAND_SPIRITBOUND_2, -1);
 							takeItems(player, WAND_SPIRITBOUND_3, -1);
-							
 							giveItems(player, WAND_OF_ADEPT, 1);
-							rewardItems(player, LESSER_HEALING_POT, 100);
-							
-							if (player.isMageClass())
-							{
-								giveItems(player, SPIRITSHOT_NO_GRADE, 500);
-							}
-							else
-							{
-								giveItems(player, SOULSHOT_NO_GRADE, 1000);
-							}
-							
-							// Give newbie reward if player is eligible
-							if (player.isNewbie())
-							{
-								int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-								if (newPlayerRewardsReceived < 2)
-								{
-									st.showQuestionMark(26);
-									if (player.isMageClass())
-									{
-										st.playTutorialVoice("tutorial_voice_027");
-										// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-										player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-									}
-									else
-									{
-										st.playTutorialVoice("tutorial_voice_026");
-										// giveItems(player, SOULSHOT_FOR_BEGINNERS, 7000);
-										player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-									}
-								}
-							}
-							
-							giveItems(player, ECHO_BATTLE, 10);
-							giveItems(player, ECHO_LOVE, 10);
-							giveItems(player, ECHO_SOLITUDE, 10);
-							giveItems(player, ECHO_FEAST, 10);
-							giveItems(player, ECHO_CELEBRATION, 10);
-							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-							st.exitQuest(false, true);
+							qs.exitQuest(false, true);
+						}
+						else if (hasQuestItems(player, GALLINS_OAK_WAND))
+						{
+							htmltext = "30017-04.htm";
 						}
 						break;
 					}
-					case KENYOS:
-					case JOHNSTONE:
 					case ARNOLD:
+					case JOHNSTONE:
+					case KENYOS:
 					{
 						htmltext = npc.getId() + "-01.htm";
-						if (cond == 1)
-						{
-							st.setCond(2, true);
-						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -201,66 +156,39 @@ public class Q00104_SpiritOfMirrors extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		
+		// Retail only binds a spirit when the killing blow lands with one of Gallint's wands.
+		if ((qs == null) || !qs.isStarted() || !hasQuestItems(killer, GALLINS_OAK_WAND) || (killer.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_RHAND) != GALLINS_OAK_WAND))
 		{
 			return;
 		}
 		
-		if (player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_RHAND) == GALLINS_OAK_WAND)
+		final int npcId = npc.getId();
+		final int wandId;
+		if (npcId == SPIRIT_OF_MIRRORS_1)
 		{
-			switch (npc.getId())
-			{
-				case 27003:
-					if (!hasQuestItems(player, WAND_SPIRITBOUND_1))
-					{
-						takeItems(player, GALLINS_OAK_WAND, 1);
-						giveItems(player, WAND_SPIRITBOUND_1, 1);
-						if (hasQuestItems(player, WAND_SPIRITBOUND_2, WAND_SPIRITBOUND_3))
-						{
-							st.setCond(3, true);
-						}
-						else
-						{
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				
-				case 27004:
-					if (!hasQuestItems(player, WAND_SPIRITBOUND_2))
-					{
-						takeItems(player, GALLINS_OAK_WAND, 1);
-						giveItems(player, WAND_SPIRITBOUND_2, 1);
-						if (hasQuestItems(player, WAND_SPIRITBOUND_1, WAND_SPIRITBOUND_3))
-						{
-							st.setCond(3, true);
-						}
-						else
-						{
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				
-				case 27005:
-					if (!hasQuestItems(player, WAND_SPIRITBOUND_3))
-					{
-						takeItems(player, GALLINS_OAK_WAND, 1);
-						giveItems(player, WAND_SPIRITBOUND_3, 1);
-						if (hasQuestItems(player, WAND_SPIRITBOUND_1, WAND_SPIRITBOUND_2))
-						{
-							st.setCond(3, true);
-						}
-						else
-						{
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-			}
+			wandId = WAND_SPIRITBOUND_1;
 		}
+		else if (npcId == SPIRIT_OF_MIRRORS_2)
+		{
+			wandId = WAND_SPIRITBOUND_2;
+		}
+		else
+		{
+			wandId = WAND_SPIRITBOUND_3;
+		}
+		
+		if (hasQuestItems(killer, wandId))
+		{
+			return;
+		}
+		
+		takeItems(killer, GALLINS_OAK_WAND, 1);
+		giveItems(killer, wandId, 1);
+		playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		qs.setCond(2, false);
 	}
 }

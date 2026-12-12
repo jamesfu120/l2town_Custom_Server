@@ -44,6 +44,11 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Handles the client request to enchant an item.<br>
+ * This packet triggers the enchantment process for a specific {@code Item} instance.<br>
+ * It validates the requirements and processes the result based on the provided scroll or support items.
+ */
 public class RequestEnchantItem extends ClientPacket
 {
 	protected static final Logger LOGGER_ENCHANT = Logger.getLogger("enchant.items");
@@ -276,6 +281,9 @@ public class RequestEnchantItem extends ClientPacket
 									player.sendSkillList();
 								}
 							});
+							
+							// Set skills that need a higher enchant apply at once, without a re-equip.
+							player.getInventory().refreshArmorSets(item);
 						}
 						
 						player.broadcastUserInfo(); // Update user info.

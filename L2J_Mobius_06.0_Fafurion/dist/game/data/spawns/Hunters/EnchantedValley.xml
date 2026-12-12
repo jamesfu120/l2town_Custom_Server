@@ -1,5 +1,607 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_1f_01" minZ="-4689" maxZ="-4139">
+				<node x="103726" y="41668" />
+				<node x="104445" y="41666" />
+				<node x="104446" y="42379" />
+				<node x="103725" y="42375" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Flower Bud -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_1f_02" minZ="-4692" maxZ="-4242">
+				<node x="104957" y="40962" />
+				<node x="105677" y="40960" />
+				<node x="105677" y="41673" />
+				<node x="104956" y="41669" />
+			</territory>
+		</territories>
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_1f_03" minZ="-4650" maxZ="-4200">
+				<node x="103935" y="42813" />
+				<node x="104654" y="42811" />
+				<node x="104654" y="43523" />
+				<node x="103933" y="43519" />
+			</territory>
+		</territories>
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23570" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_1f_05" minZ="-4680" maxZ="-4230">
+				<node x="106496" y="41212" />
+				<node x="107215" y="41210" />
+				<node x="107216" y="41922" />
+				<node x="106495" y="41918" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Flower Bud -->
+		<npc id="23566" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_1f_06" minZ="-4680" maxZ="-4230">
+				<node x="103207" y="45385" />
+				<node x="103926" y="45383" />
+				<node x="103926" y="46095" />
+				<node x="103205" y="46091" />
+			</territory>
+		</territories>
+		<npc id="23566" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23581" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_01" minZ="-3869" maxZ="-3419">
+				<node x="110946" y="39622" />
+				<node x="111605" y="39621" />
+				<node x="111866" y="39941" />
+				<node x="111601" y="40269" />
+				<node x="110944" y="40271" />
+			</territory>
+		</territories>
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_02" minZ="-3843" maxZ="-3443">
+				<node x="110802" y="38398" />
+				<node x="111612" y="38399" />
+				<node x="111612" y="38922" />
+				<node x="111110" y="38919" />
+			</territory>
+		</territories>
+		<npc id="23572" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_03" minZ="-3810" maxZ="-3310">
+				<node x="112122" y="38761" />
+				<node x="112634" y="38759" />
+				<node x="112821" y="38914" />
+				<node x="112820" y="39423" />
+				<node x="112122" y="39423" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Flower Bud -->
+		<npc id="23570" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23572" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_04" minZ="-3811" maxZ="-3411">
+				<node x="111881" y="37443" />
+				<node x="112638" y="37614" />
+				<node x="112640" y="38227" />
+				<node x="111882" y="38041" />
+			</territory>
+		</territories>
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_08" minZ="-3808" maxZ="-3358">
+				<node x="114658" y="36430" />
+				<node x="115378" y="36433" />
+				<node x="115378" y="37141" />
+				<node x="114657" y="37137" />
+			</territory>
+		</territories>
+		<npc id="23566" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_09" minZ="-3808" maxZ="-3358">
+				<node x="122312" y="36947" />
+				<node x="123031" y="36949" />
+				<node x="123032" y="37658" />
+				<node x="122311" y="37654" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Flower Bud -->
+		<npc id="23570" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23572" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_10" minZ="-3808" maxZ="-3358">
+				<node x="123283" y="37341" />
+				<node x="124002" y="37343" />
+				<node x="124003" y="38051" />
+				<node x="123282" y="38047" />
+			</territory>
+		</territories>
+		<npc id="23566" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_13" minZ="-3813" maxZ="-3513">
+				<node x="119313" y="38772" />
+				<node x="119980" y="38769" />
+				<node x="119981" y="39617" />
+				<node x="119308" y="39612" />
+			</territory>
+		</territories>
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23572" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_16" minZ="-3765" maxZ="-3165">
+				<node x="106666" y="39729" />
+				<node x="107423" y="39899" />
+				<node x="107425" y="40513" />
+				<node x="106667" y="40326" />
+			</territory>
+		</territories>
+		<npc id="23566" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_17" minZ="-3821" maxZ="-3521">
+				<node x="102164" y="46694" />
+				<node x="102888" y="46686" />
+				<node x="102887" y="47395" />
+				<node x="102165" y="47398" />
+			</territory>
+		</territories>
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_21" minZ="-3821" maxZ="-3521">
+				<node x="103723" y="49827" />
+				<node x="104447" y="49825" />
+				<node x="104446" y="50528" />
+				<node x="103724" y="50531" />
+			</territory>
+		</territories>
+		<npc id="23570" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_23" minZ="-3821" maxZ="-3521">
+				<node x="103217" y="52066" />
+				<node x="103941" y="52064" />
+				<node x="103940" y="52767" />
+				<node x="103218" y="52770" />
+			</territory>
+		</territories>
+		<npc id="23570" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_24" minZ="-3821" maxZ="-3521">
+				<node x="105776" y="45880" />
+				<node x="106499" y="45877" />
+				<node x="106498" y="46581" />
+				<node x="105777" y="46583" />
+			</territory>
+		</territories>
+		<npc id="23568" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_27" minZ="-3821" maxZ="-3521">
+				<node x="107518" y="45363" />
+				<node x="108242" y="45360" />
+				<node x="108241" y="46064" />
+				<node x="107519" y="46067" />
+			</territory>
+		</territories>
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_28" minZ="-3881" maxZ="-3581">
+				<node x="106787" y="43338" />
+				<node x="107511" y="43335" />
+				<node x="107510" y="44039" />
+				<node x="106788" y="44042" />
+			</territory>
+		</territories>
+		<npc id="23567" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23571" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_29" minZ="-3821" maxZ="-3521">
+				<node x="108026" y="42813" />
+				<node x="108750" y="42811" />
+				<node x="108749" y="43514" />
+				<node x="108027" y="43517" />
+			</territory>
+		</territories>
+		<npc id="23569" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_30" minZ="-3821" maxZ="-3521">
+				<node x="109348" y="43526" />
+				<node x="110072" y="43524" />
+				<node x="110070" y="44228" />
+				<node x="109349" y="44230" />
+			</territory>
+		</territories>
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_32" minZ="-3821" maxZ="-3521">
+				<node x="108691" y="45876" />
+				<node x="109414" y="45873" />
+				<node x="109413" y="46577" />
+				<node x="108692" y="46580" />
+			</territory>
+		</territories>
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_36" minZ="-4173" maxZ="-3873">
+				<node x="109050" y="49456" />
+				<node x="109774" y="49453" />
+				<node x="109773" y="50157" />
+				<node x="109051" y="50160" />
+			</territory>
+		</territories>
+		<npc id="23569" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_39" minZ="-4006" maxZ="-3706">
+				<node x="112127" y="42811" />
+				<node x="112850" y="42809" />
+				<node x="112849" y="43512" />
+				<node x="112128" y="43515" />
+			</territory>
+		</territories>
+		<npc id="23567" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_41" minZ="-3922" maxZ="-3622">
+				<node x="113769" y="41984" />
+				<node x="114493" y="41982" />
+				<node x="114491" y="42685" />
+				<node x="113770" y="42688" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Flower Bud -->
+		<npc id="23571" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_42" minZ="-4002" maxZ="-3552">
+				<node x="121707" y="41133" />
+				<node x="122426" y="41135" />
+				<node x="122427" y="41843" />
+				<node x="121706" y="41839" />
+			</territory>
+		</territories>
+		<npc id="23567" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_43" minZ="-4549" maxZ="-4099">
+				<node x="123696" y="41568" />
+				<node x="124416" y="41570" />
+				<node x="124416" y="42278" />
+				<node x="123695" y="42275" />
+			</territory>
+		</territories>
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_44" minZ="-4596" maxZ="-4146">
+				<node x="123187" y="40249" />
+				<node x="123906" y="40252" />
+				<node x="123907" y="40960" />
+				<node x="123186" y="40956" />
+			</territory>
+		</territories>
+		<npc id="23567" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23571" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23581" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_45" minZ="-4483" maxZ="-4033">
+				<node x="124418" y="40243" />
+				<node x="125137" y="40246" />
+				<node x="125137" y="40954" />
+				<node x="124416" y="40950" />
+			</territory>
+		</territories>
+		<npc id="23567" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23571" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="3" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_46" minZ="-4675" maxZ="-4225">
+				<node x="123188" y="38917" />
+				<node x="123907" y="38919" />
+				<node x="123908" y="39627" />
+				<node x="123187" y="39624" />
+			</territory>
+		</territories>
+		<npc id="23571" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_48" minZ="-4554" maxZ="-4104">
+				<node x="125743" y="39744" />
+				<node x="126462" y="39746" />
+				<node x="126462" y="40454" />
+				<node x="125741" y="40450" />
+			</territory>
+		</territories>
+		<npc id="23581" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_53" minZ="-3808" maxZ="-3358">
+				<node x="123178" y="44549" />
+				<node x="123898" y="44552" />
+				<node x="123898" y="45260" />
+				<node x="123177" y="45256" />
+			</territory>
+		</territories>
+		<npc id="23571" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_55" minZ="-3988" maxZ="-3538">
+				<node x="120123" y="47110" />
+				<node x="120843" y="47112" />
+				<node x="120843" y="47820" />
+				<node x="120122" y="47816" />
+			</territory>
+		</territories>
+		<npc id="23571" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Tulip -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_57" minZ="-3808" maxZ="-3358">
+				<node x="117259" y="46083" />
+				<node x="117978" y="46086" />
+				<node x="117978" y="46794" />
+				<node x="117257" y="46790" />
+			</territory>
+		</territories>
+		<npc id="23573" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
+		<npc id="23581" count="2" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_58" minZ="-3808" maxZ="-3358">
+				<node x="118449" y="45361" />
+				<node x="119168" y="45363" />
+				<node x="119168" y="46071" />
+				<node x="118447" y="46067" />
+			</territory>
+		</territories>
+		<npc id="23567" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_59" minZ="-3808" maxZ="-3358">
+				<node x="118283" y="43839" />
+				<node x="119002" y="43841" />
+				<node x="119002" y="44549" />
+				<node x="118281" y="44545" />
+			</territory>
+		</territories>
+		<npc id="23569" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Lily -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_n_2f_61" minZ="-3808" maxZ="-3358">
+				<node x="116748" y="44534" />
+				<node x="117467" y="44536" />
+				<node x="117467" y="45244" />
+				<node x="116746" y="45241" />
+			</territory>
+		</territories>
+		<npc id="23567" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Nymph Rose -->
+		<npc id="23581" count="1" respawnTime="45sec" chaseRange="2500" /> <!-- Apherus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_08" minZ="-4680" maxZ="-4230">
+				<node x="113158" y="57145" />
+				<node x="113877" y="57143" />
+				<node x="113878" y="57855" />
+				<node x="113157" y="57852" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Flower Bud -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_13" minZ="-4680" maxZ="-4230">
+				<node x="104235" y="59892" />
+				<node x="104954" y="59890" />
+				<node x="104955" y="60603" />
+				<node x="104234" y="60599" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_15" minZ="-4680" maxZ="-4230">
+				<node x="104977" y="60936" />
+				<node x="105696" y="60934" />
+				<node x="105697" y="61647" />
+				<node x="104976" y="61643" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_17" minZ="-4680" maxZ="-4230">
+				<node x="113460" y="62469" />
+				<node x="114179" y="62467" />
+				<node x="114179" y="63179" />
+				<node x="113458" y="63175" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_20" minZ="-4680" maxZ="-4230">
+				<node x="117549" y="54787" />
+				<node x="118268" y="54785" />
+				<node x="118269" y="55498" />
+				<node x="117548" y="55494" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Flower Bud -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_22" minZ="-4680" maxZ="-4230">
+				<node x="119598" y="52549" />
+				<node x="120317" y="52547" />
+				<node x="120317" y="53259" />
+				<node x="119596" y="53255" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Flower Bud -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_1f_28" minZ="-4680" maxZ="-4230">
+				<node x="126979" y="50477" />
+				<node x="127698" y="50475" />
+				<node x="127699" y="51187" />
+				<node x="126978" y="51183" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Flower Bud -->
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_2f_04" minZ="-3868" maxZ="-3418">
+				<node x="107816" y="59192" />
+				<node x="108535" y="59190" />
+				<node x="108536" y="59903" />
+				<node x="107815" y="59899" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_2f_21" minZ="-3868" maxZ="-3418">
+				<node x="116008" y="58657" />
+				<node x="116727" y="58655" />
+				<node x="116728" y="59368" />
+				<node x="116007" y="59364" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_2f_34" minZ="-3868" maxZ="-3418">
+				<node x="124418" y="48946" />
+				<node x="125138" y="48944" />
+				<node x="125138" y="49656" />
+				<node x="124417" y="49653" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_2f_41" minZ="-3868" maxZ="-3418">
+				<node x="119200" y="53746" />
+				<node x="119919" y="53744" />
+				<node x="119920" y="54456" />
+				<node x="119199" y="54452" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_2f_42" minZ="-3868" maxZ="-3418">
+				<node x="122149" y="54272" />
+				<node x="122868" y="54270" />
+				<node x="122868" y="54982" />
+				<node x="122147" y="54978" />
+			</territory>
+		</territories>
+		<npc id="23578" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="aden08_2319_s_2f_48" minZ="-3868" maxZ="-3418">
+				<node x="118786" y="56802" />
+				<node x="119505" y="56800" />
+				<node x="119505" y="57512" />
+				<node x="118784" y="57508" />
+			</territory>
+		</territories>
+		<npc id="19600" count="1" respawnTime="1min" chaseRange="2500" /> <!-- Flower Bud -->
+	</spawn>
 	<spawn name="EnchantedValley">
 		<group>
 			<npc id="19600" x="124957" y="51932" z="-4632" heading="60764" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -12,10 +614,8 @@
 			<npc id="19600" x="126133" y="39437" z="-4480" heading="41807" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="126190" y="48596" z="-4632" heading="23002" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="127339" y="52583" z="-4608" heading="62178" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="127695" y="50815" z="-4632" heading="10737" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="124624" y="48839" z="-3712" heading="37780" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="122525" y="49450" z="-4408" heading="51863" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="122589" y="37248" z="-3720" heading="13770" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="122736" y="40299" z="-4552" heading="16260" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="122962" y="53788" z="-3704" heading="38303" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="123136" y="46774" z="-3696" heading="18240" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -23,11 +623,9 @@
 			<npc id="19600" x="121524" y="38270" z="-4576" heading="1638" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="122054" y="40918" z="-3864" heading="48728" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="118426" y="40413" z="-4536" heading="50220" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="118902" y="57361" z="-3720" heading="60647" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="119120" y="53633" z="-3744" heading="56461" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="119344" y="48624" z="-4496" heading="29021" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="119378" y="58875" z="-3696" heading="21571" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="119722" y="53016" z="-4632" heading="43443" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="119950" y="47304" z="-3824" heading="50618" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="120068" y="41116" z="-4568" heading="16873" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="120229" y="56557" z="-3776" heading="61344" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -37,7 +635,6 @@
 			<npc id="19600" x="121328" y="51159" z="-3744" heading="42627" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="116810" y="44486" z="-3648" heading="65114" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="117430" y="36637" z="-4568" heading="27984" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="117678" y="54868" z="-4632" heading="24002" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="118064" y="46292" z="-3664" heading="29150" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="118098" y="58612" z="-4576" heading="38623" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="116478" y="58543" z="-3712" heading="49536" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -47,15 +644,12 @@
 			<npc id="19600" x="115416" y="36722" z="-3592" heading="35915" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="115902" y="50898" z="-4632" heading="37173" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="116392" y="62385" z="-4552" heading="52721" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="113959" y="42172" z="-3840" heading="24966" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="113238" y="41220" z="-4576" heading="39163" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="113711" y="62833" z="-4528" heading="33307" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="113726" y="57435" z="-4544" heading="25742" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="113834" y="40810" z="-4560" heading="20853" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="113081" y="37811" z="-3624" heading="64156" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="112762" y="53471" z="-3720" heading="22954" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="112937" y="42721" z="-3984" heading="10306" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="112446" y="38929" z="-3584" heading="34591" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="110525" y="55290" z="-3704" heading="12934" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="110941" y="40767" z="-3568" heading="39715" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="111687" y="37871" z="-3704" heading="3707" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -66,7 +660,6 @@
 			<npc id="19600" x="103150" y="57558" z="-4536" heading="17073" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="103414" y="49206" z="-3536" heading="12590" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="104013" y="50803" z="-3544" heading="5237" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="104261" y="42165" z="-4632" heading="17138" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="104966" y="54248" z="-4632" heading="10628" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="104973" y="56792" z="-3760" heading="63893" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="105448" y="61498" z="-4216" heading="32053" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -77,7 +670,6 @@
 			<npc id="19600" x="106508" y="53706" z="-4528" heading="61733" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="106740" y="46557" z="-3680" heading="19203" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="106830" y="40244" z="-3624" heading="4345" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
-			<npc id="19600" x="107172" y="41768" z="-4608" heading="42221" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="107398" y="38476" z="-4616" heading="28845" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="107484" y="59181" z="-3536" heading="15912" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
 			<npc id="19600" x="107642" y="58177" z="-4496" heading="25466" respawnTime="60sec" chaseRange="2500" /> <!-- Flower Bud -->
@@ -93,7 +685,6 @@
 			<npc id="23566" x="103706" y="49935" z="-3544" heading="28782" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="103721" y="57856" z="-4600" heading="24330" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="103839" y="51687" z="-3696" heading="41431" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23566" x="103904" y="45632" z="-4568" heading="60662" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="103995" y="54366" z="-4608" heading="16675" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="104726" y="59276" z="-4560" heading="49022" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="104742" y="42204" z="-4624" heading="47241" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -104,8 +695,6 @@
 			<npc id="23566" x="106287" y="54596" z="-4632" heading="26489" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="106681" y="45697" z="-3600" heading="2058" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="106817" y="61510" z="-4248" heading="21791" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23566" x="106938" y="41552" z="-4632" heading="28766" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23566" x="106942" y="40077" z="-3688" heading="57919" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="107164" y="57438" z="-4568" heading="6084" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="107269" y="44110" z="-3720" heading="38878" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="107564" y="38213" z="-4616" heading="30534" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -129,7 +718,6 @@
 			<npc id="23566" x="113868" y="62503" z="-4544" heading="47941" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="114367" y="59062" z="-3728" heading="2710" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="114686" y="42027" z="-3840" heading="14870" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23566" x="114984" y="36738" z="-3568" heading="30380" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="115060" y="40250" z="-4472" heading="58051" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="115114" y="53975" z="-4592" heading="48718" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="115448" y="57895" z="-3720" heading="35587" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -160,7 +748,6 @@
 			<npc id="23566" x="122967" y="40569" z="-4544" heading="61435" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="123088" y="47753" z="-4504" heading="19161" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="123266" y="45817" z="-3728" heading="19262" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23566" x="123395" y="37687" z="-3720" heading="38327" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="123537" y="42885" z="-4568" heading="9305" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="123560" y="55068" z="-3704" heading="41388" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23566" x="123789" y="40586" z="-4488" heading="17608" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -191,7 +778,6 @@
 			<npc id="23567" x="106238" y="50749" z="-4496" heading="56732" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="106383" y="45173" z="-3648" heading="34506" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="106916" y="61562" z="-4248" heading="5187" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="107081" y="43658" z="-3760" heading="7235" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="107127" y="55638" z="-4560" heading="64434" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="107261" y="57840" z="-4560" heading="28766" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="107401" y="40182" z="-3592" heading="64271" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -213,7 +799,6 @@
 			<npc id="23567" x="112528" y="57857" z="-4568" heading="9206" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="112531" y="38767" z="-3560" heading="16732" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="112744" y="37930" z="-3600" heading="12723" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="112769" y="42946" z="-3912" heading="57128" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="112987" y="62310" z="-4592" heading="2639" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="113082" y="41182" z="-4584" heading="64709" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="113765" y="35997" z="-3488" heading="59323" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -226,12 +811,10 @@
 			<npc id="23567" x="115680" y="55724" z="-3720" heading="37140" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="115968" y="37488" z="-4536" heading="30317" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="115982" y="51377" z="-4632" heading="8891" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="117371" y="44808" z="-3696" heading="38806" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="117508" y="55130" z="-4632" heading="48632" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="118043" y="40125" z="-4488" heading="19545" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="118232" y="59648" z="-4576" heading="4828" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="118762" y="53785" z="-3688" heading="28781" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="118981" y="45504" z="-3704" heading="38687" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="119388" y="48425" z="-4480" heading="63471" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="119445" y="58680" z="-3704" heading="11489" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="119601" y="52648" z="-4632" heading="28605" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -244,17 +827,13 @@
 			<npc id="23567" x="121304" y="44602" z="-4104" heading="61608" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="121543" y="43186" z="-4568" heading="30254" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="121935" y="38985" z="-4592" heading="349" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="122306" y="41841" z="-3840" heading="51189" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="122764" y="46509" z="-3704" heading="49078" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="123042" y="39890" z="-4584" heading="39082" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="123126" y="37010" z="-3720" heading="54144" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="123152" y="47701" z="-4480" heading="1048" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="123583" y="40749" z="-4496" heading="14041" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="123625" y="42720" z="-4568" heading="47241" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="123722" y="54154" z="-3760" heading="13881" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="124318" y="38599" z="-4632" heading="48027" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="124539" y="40307" z="-4400" heading="40671" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
-			<npc id="23567" x="124742" y="40455" z="-4352" heading="7738" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="124890" y="44798" z="-3680" heading="51382" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="124948" y="52863" z="-4632" heading="63010" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23567" x="125054" y="49238" z="-3720" heading="13690" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
@@ -267,23 +846,18 @@
 			<npc id="23567" x="127399" y="51991" z="-4608" heading="42406" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Rose -->
 			<npc id="23568" x="102340" y="47954" z="-3656" heading="30436" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="103117" y="57777" z="-4544" heading="24267" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="103504" y="45924" z="-4576" heading="5322" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="104209" y="54106" z="-4616" heading="64669" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="104301" y="50682" z="-3544" heading="11196" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="104384" y="60360" z="-4472" heading="25007" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="104440" y="49805" z="-3544" heading="23217" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="104613" y="42891" z="-4592" heading="43561" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="105301" y="56859" z="-3752" heading="23007" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="105345" y="41292" z="-4632" heading="59512" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="105345" y="47811" z="-4576" heading="61051" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="105392" y="50789" z="-4480" heading="41368" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="105878" y="45892" z="-3712" heading="63066" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="106069" y="56767" z="-4464" heading="20454" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="106470" y="61458" z="-4248" heading="4406" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="106580" y="53816" z="-4552" heading="52783" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="106640" y="43751" z="-3800" heading="32463" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="106828" y="58730" z="-3464" heading="32506" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="106973" y="41599" z="-4632" heading="32015" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="107423" y="40572" z="-3480" heading="56112" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="107815" y="38280" z="-4576" heading="30587" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="108360" y="55675" z="-3624" heading="87" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
@@ -293,12 +867,10 @@
 			<npc id="23568" x="109751" y="39337" z="-4584" heading="27905" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="110450" y="55324" z="-3704" heading="38950" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="111022" y="60867" z="-4576" heading="262" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="111068" y="39624" z="-3824" heading="64024" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="111232" y="38079" z="-3688" heading="15443" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="111724" y="57843" z="-4576" heading="26996" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="112000" y="38437" z="-3688" heading="31470" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="112571" y="55666" z="-3720" heading="17839" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="112606" y="37909" z="-3608" heading="18494" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="112735" y="43677" z="-3776" heading="11495" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="112745" y="41053" z="-4600" heading="3231" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="113756" y="57938" z="-4504" heading="26272" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
@@ -322,7 +894,6 @@
 			<npc id="23568" x="119074" y="57114" z="-3720" heading="62676" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="119575" y="40887" z="-4552" heading="39359" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="119871" y="57798" z="-3712" heading="44394" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23568" x="119958" y="39197" z="-3720" heading="25974" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="120633" y="52780" z="-4632" heading="1091" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="120669" y="51153" z="-3728" heading="46709" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23568" x="120780" y="37908" z="-4504" heading="35450" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
@@ -372,10 +943,8 @@
 			<npc id="23569" x="107024" y="57173" z="-4528" heading="3023" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="107318" y="41650" z="-4624" heading="12917" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="107902" y="39578" z="-3824" heading="55237" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23569" x="108101" y="43476" z="-3720" heading="18485" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="108426" y="58995" z="-3744" heading="20531" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="109030" y="56164" z="-3728" heading="58346" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23569" x="109524" y="49942" z="-4064" heading="5382" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="109604" y="45885" z="-3720" heading="15922" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="109629" y="39377" z="-4600" heading="34097" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="109679" y="41692" z="-4640" heading="55804" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
@@ -407,7 +976,6 @@
 			<npc id="23569" x="118032" y="45902" z="-3680" heading="53330" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="118225" y="55024" z="-4632" heading="44782" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="118770" y="52817" z="-3720" heading="45619" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
-			<npc id="23569" x="118811" y="44545" z="-3704" heading="51132" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="119078" y="57476" z="-3712" heading="48747" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="119492" y="58463" z="-3712" heading="48284" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
 			<npc id="23569" x="119519" y="40970" z="-4552" heading="35083" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Lily -->
@@ -444,9 +1012,6 @@
 			<npc id="23570" x="102385" y="48022" z="-3656" heading="28533" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="103108" y="57668" z="-4536" heading="33809" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="103764" y="46231" z="-4560" heading="6764" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23570" x="103920" y="52200" z="-3688" heading="54819" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23570" x="103939" y="49928" z="-3544" heading="38806" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23570" x="104261" y="43006" z="-4584" heading="60370" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="105070" y="56324" z="-3768" heading="45251" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="105184" y="59547" z="-4504" heading="1938" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="105238" y="54005" z="-4632" heading="33813" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -474,7 +1039,6 @@
 			<npc id="23570" x="111174" y="37954" z="-3656" heading="28106" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="111383" y="40275" z="-3712" heading="11391" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="111630" y="41789" z="-4648" heading="12825" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23570" x="112688" y="38836" z="-3536" heading="14870" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="112821" y="42870" z="-3936" heading="31900" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="112954" y="55359" z="-3720" heading="7698" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="113055" y="38069" z="-3608" heading="12252" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -510,7 +1074,6 @@
 			<npc id="23570" x="122363" y="43581" z="-4560" heading="55370" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="122813" y="40299" z="-4552" heading="5444" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="122825" y="39835" z="-4576" heading="28766" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23570" x="122848" y="37404" z="-3720" heading="44120" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="123037" y="45827" z="-3728" heading="56607" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="123133" y="54110" z="-3712" heading="6131" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23570" x="123388" y="42588" z="-4536" heading="32333" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -547,7 +1110,6 @@
 			<npc id="23571" x="106984" y="59033" z="-3384" heading="49500" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="107113" y="41813" z="-4592" heading="65449" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="107165" y="57788" z="-4552" heading="58268" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="107470" y="43340" z="-3728" heading="12917" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="107891" y="38666" z="-4584" heading="5891" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="108314" y="40735" z="-3480" heading="64131" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="108943" y="49346" z="-4040" heading="28877" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -570,7 +1132,6 @@
 			<npc id="23571" x="112896" y="59828" z="-3704" heading="34676" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="113017" y="54736" z="-3696" heading="2142" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="113384" y="62382" z="-4600" heading="54924" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="114163" y="42210" z="-3840" heading="43711" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="114170" y="36722" z="-3584" heading="60781" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="114575" y="40637" z="-4560" heading="41084" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="114915" y="54245" z="-4592" heading="6327" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -589,7 +1150,6 @@
 			<npc id="23571" x="119509" y="57162" z="-3704" heading="45183" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="119921" y="38989" z="-3720" heading="7324" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="120028" y="52848" z="-4632" heading="25231" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="120458" y="47781" z="-3944" heading="5187" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="120847" y="41337" z="-4568" heading="13064" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="120888" y="58117" z="-3664" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="120946" y="38039" z="-4520" heading="40244" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -599,15 +1159,10 @@
 			<npc id="23571" x="122697" y="48227" z="-4432" heading="57661" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="122709" y="41914" z="-3944" heading="20622" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="123131" y="37393" z="-3720" heading="35851" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="123266" y="39491" z="-4624" heading="19445" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="123277" y="45189" z="-3728" heading="16383" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="123352" y="39939" z="-4576" heading="6729" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="123697" y="40279" z="-4512" heading="4894" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="124097" y="55072" z="-3696" heading="18134" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="124419" y="41897" z="-4464" heading="25066" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="124479" y="40430" z="-4408" heading="24207" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="124556" y="45151" z="-3664" heading="17682" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
-			<npc id="23571" x="124601" y="40590" z="-4368" heading="32005" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="125011" y="48740" z="-3688" heading="58662" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="125149" y="52388" z="-4632" heading="18161" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
 			<npc id="23571" x="125868" y="48043" z="-4632" heading="35394" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Tulip -->
@@ -648,8 +1203,6 @@
 			<npc id="23572" x="110405" y="57852" z="-4576" heading="26055" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="110448" y="60869" z="-4576" heading="24606" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="110608" y="40133" z="-3632" heading="37721" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23572" x="110913" y="38431" z="-3680" heading="19739" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23572" x="112696" y="38854" z="-3536" heading="15596" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="112710" y="40918" z="-4584" heading="58764" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="112800" y="37978" z="-3600" heading="64050" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="112964" y="57386" z="-4568" heading="1264" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
@@ -674,7 +1227,6 @@
 			<npc id="23572" x="118953" y="45581" z="-3680" heading="5263" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="119147" y="48532" z="-4520" heading="32333" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="119373" y="40803" z="-4520" heading="40900" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23572" x="119376" y="39177" z="-3720" heading="6116" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="119491" y="57602" z="-3680" heading="16950" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="120117" y="58201" z="-3720" heading="57137" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="120167" y="53174" z="-4632" heading="21103" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
@@ -685,7 +1237,6 @@
 			<npc id="23572" x="121628" y="38875" z="-4576" heading="39455" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="122258" y="43392" z="-4560" heading="640" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="122390" y="41856" z="-3864" heading="13360" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23572" x="122640" y="37241" z="-3720" heading="33059" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="122669" y="48710" z="-4544" heading="34735" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="122860" y="46568" z="-3704" heading="10566" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23572" x="122915" y="54663" z="-3744" heading="7575" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
@@ -729,10 +1280,8 @@
 			<npc id="23573" x="108592" y="54366" z="-3696" heading="62063" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="108838" y="48924" z="-4008" heading="56139" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="109079" y="59561" z="-3728" heading="19244" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="109164" y="46019" z="-3712" heading="54144" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="109698" y="38896" z="-4544" heading="57129" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="109889" y="42048" z="-4640" heading="45522" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="109933" y="43854" z="-3672" heading="348" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="110283" y="53900" z="-3720" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="110780" y="40271" z="-3568" heading="64405" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="110847" y="60816" z="-4576" heading="2104" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
@@ -758,7 +1307,6 @@
 			<npc id="23573" x="117763" y="40226" z="-4488" heading="36260" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="117768" y="43887" z="-3720" heading="61713" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="117934" y="54834" z="-4632" heading="41729" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="117957" y="46218" z="-3688" heading="21571" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="118016" y="59598" z="-4560" heading="17211" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="118615" y="53165" z="-3720" heading="29769" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="119107" y="57394" z="-3704" heading="42007" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
@@ -771,18 +1319,14 @@
 			<npc id="23573" x="120968" y="47735" z="-3944" heading="10904" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="121116" y="44687" z="-4104" heading="8440" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="121578" y="38822" z="-4576" heading="7133" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="121820" y="41483" z="-3800" heading="18854" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="121929" y="43327" z="-4560" heading="47907" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="122273" y="54622" z="-3720" heading="8688" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="122599" y="48691" z="-4544" heading="44679" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="123539" y="45301" z="-3720" heading="43645" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="123589" y="39394" z="-4632" heading="60720" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="123645" y="37543" z="-3720" heading="39429" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="123728" y="40007" z="-4544" heading="56761" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="124286" y="42164" z="-4480" heading="16821" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="124296" y="40251" z="-4456" heading="40226" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="124539" y="41329" z="-4416" heading="57175" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
-			<npc id="23573" x="124601" y="40589" z="-4368" heading="31963" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="124893" y="49101" z="-3720" heading="10266" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="125175" y="45277" z="-3712" heading="18981" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
 			<npc id="23573" x="125288" y="52923" z="-4632" heading="18784" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Cosmos -->
@@ -799,10 +1343,8 @@
 			<npc id="23578" x="103407" y="49319" z="-3536" heading="8935" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="104023" y="51828" z="-3672" heading="10492" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="104212" y="54169" z="-4616" heading="21803" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="104574" y="60456" z="-4456" heading="34379" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="104825" y="56468" z="-3776" heading="40165" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="105196" y="42867" z="-4608" heading="31606" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="105363" y="61539" z="-4224" heading="20732" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="105397" y="49653" z="-4488" heading="40358" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="105567" y="40882" z="-4632" heading="56281" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="106175" y="57014" z="-4488" heading="27718" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
@@ -814,7 +1356,6 @@
 			<npc id="23578" x="106857" y="42989" z="-3808" heading="50780" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="107292" y="41373" z="-4592" heading="11391" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="107715" y="38405" z="-4616" heading="34862" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="107960" y="59814" z="-3656" heading="523" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="108089" y="46679" z="-3728" heading="23944" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="108568" y="56894" z="-3728" heading="53315" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="108976" y="49529" z="-4072" heading="43561" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
@@ -832,7 +1373,6 @@
 			<npc id="23578" x="112747" y="38075" z="-3592" heading="37624" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="113038" y="54153" z="-3696" heading="4380" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="113294" y="57975" z="-4536" heading="30142" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="113624" y="62684" z="-4536" heading="51189" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="114332" y="42505" z="-3808" heading="30759" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="114411" y="59311" z="-3720" heading="22130" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="114968" y="54040" z="-4592" heading="5635" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
@@ -841,14 +1381,12 @@
 			<npc id="23578" x="116144" y="35906" z="-3704" heading="43020" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="116171" y="62846" z="-4528" heading="55551" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="116336" y="56539" z="-3696" heading="21200" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="116576" y="58804" z="-3704" heading="26767" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="116968" y="36980" z="-4544" heading="15422" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="117413" y="54996" z="-4632" heading="50371" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="117779" y="44881" z="-3600" heading="32767" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="117802" y="40919" z="-4536" heading="61680" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="118121" y="59435" z="-4576" heading="18306" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="118821" y="46127" z="-3592" heading="48372" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="119439" y="54132" z="-3760" heading="53417" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="119531" y="57238" z="-3688" heading="13881" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="119671" y="39467" z="-3720" heading="37953" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="119854" y="47483" z="-3840" heading="37877" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
@@ -862,12 +1400,10 @@
 			<npc id="23578" x="121875" y="43225" z="-4560" heading="37237" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="121916" y="41286" z="-3808" heading="50889" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="122240" y="36943" z="-3720" heading="13305" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="122475" y="54518" z="-3728" heading="32986" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="123346" y="47989" z="-4552" heading="14811" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="123707" y="46362" z="-3720" heading="612" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="123844" y="40442" z="-4496" heading="24283" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="123862" y="42686" z="-4552" heading="18134" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="124483" y="49106" z="-3696" heading="61924" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="124597" y="40616" z="-4368" heading="233" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="124914" y="38458" z="-4616" heading="46262" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="125010" y="51994" z="-4632" heading="58268" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
@@ -877,21 +1413,15 @@
 			<npc id="23578" x="126253" y="52298" z="-4560" heading="56761" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="126802" y="43417" z="-4624" heading="63657" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="127158" y="53354" z="-4632" heading="7410" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
-			<npc id="23578" x="127429" y="50758" z="-4632" heading="56360" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23578" x="127432" y="52681" z="-4632" heading="25865" respawnTime="60sec" chaseRange="2500" /> <!-- Nymph Guardian - Guardian of the Flower -->
 			<npc id="23581" x="102324" y="48204" z="-3640" heading="35940" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="102380" y="46947" z="-3712" heading="41144" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="102824" y="57865" z="-4480" heading="34470" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="103032" y="49153" z="-3592" heading="12057" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="103339" y="49347" z="-3536" heading="13828" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="103361" y="45694" z="-4576" heading="31900" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="103905" y="45985" z="-4560" heading="49760" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="104058" y="42344" z="-4632" heading="15593" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104090" y="58009" z="-4584" heading="52907" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104379" y="50957" z="-3544" heading="19642" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104406" y="50529" z="-3544" heading="31342" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104436" y="53555" z="-4624" heading="54632" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="104459" y="42831" z="-4592" heading="25049" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104638" y="53305" z="-4632" heading="16821" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104669" y="59652" z="-4520" heading="42857" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="104864" y="56814" z="-3760" heading="25638" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -903,7 +1433,6 @@
 			<npc id="23581" x="105618" y="40770" z="-4632" heading="16646" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="106035" y="40893" z="-4624" heading="60935" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="106073" y="48165" z="-4576" heading="55028" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="106077" y="45920" z="-3672" heading="24884" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="106242" y="56507" z="-4520" heading="20595" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="106510" y="46667" z="-3712" heading="27815" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="106513" y="54083" z="-4600" heading="8811" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -914,24 +1443,19 @@
 			<npc id="23581" x="106907" y="54402" z="-4600" heading="64686" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="106994" y="61519" z="-4256" heading="58268" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="107062" y="59112" z="-3392" heading="55162" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="107091" y="41645" z="-4632" heading="47323" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="107499" y="39692" z="-3688" heading="11001" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="107524" y="38885" z="-4600" heading="64575" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="107595" y="58088" z="-4560" heading="63694" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="107840" y="41456" z="-4624" heading="32506" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="107918" y="38854" z="-4568" heading="48827" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="108068" y="46045" z="-3696" heading="18622" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="108302" y="48385" z="-3984" heading="27287" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="108506" y="46109" z="-3664" heading="44124" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="109159" y="59278" z="-3720" heading="45522" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="109196" y="39297" z="-4568" heading="52713" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="109270" y="49768" z="-4088" heading="8623" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="109320" y="55627" z="-3712" heading="24162" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="109415" y="43605" z="-3656" heading="21891" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="109418" y="54930" z="-3736" heading="50364" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="109431" y="41098" z="-4640" heading="46598" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="109662" y="41721" z="-4640" heading="33290" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="109742" y="44157" z="-3720" heading="25028" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="110009" y="55187" z="-3728" heading="11196" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="110070" y="46128" z="-3688" heading="65009" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="110367" y="39460" z="-4496" heading="52880" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -939,8 +1463,6 @@
 			<npc id="23581" x="110941" y="38315" z="-3672" heading="26177" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="110948" y="60748" z="-4576" heading="63684" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="111041" y="58272" z="-4248" heading="4066" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="111065" y="39627" z="-3824" heading="13031" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="111109" y="38412" z="-3704" heading="10250" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="111459" y="61008" z="-4576" heading="64877" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="111787" y="40323" z="-3720" heading="29096" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="111934" y="41572" z="-4640" heading="62970" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -948,17 +1470,14 @@
 			<npc id="23581" x="112265" y="57795" z="-4568" heading="15248" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112330" y="54111" z="-3704" heading="43851" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112533" y="57765" z="-4576" heading="27815" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="112640" y="43096" z="-3888" heading="53989" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112689" y="55601" z="-3720" heading="16033" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112700" y="37990" z="-3600" heading="38998" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112806" y="38018" z="-3592" heading="9540" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="112818" y="38952" z="-3520" heading="12841" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112977" y="42774" z="-3952" heading="20937" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="112983" y="62443" z="-4568" heading="53170" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="113090" y="41347" z="-4592" heading="59295" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="113721" y="57956" z="-4512" heading="18891" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="113894" y="62409" z="-4560" heading="25036" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="114357" y="42106" z="-3840" heading="19781" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="114502" y="42524" z="-3792" heading="12134" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="114528" y="40827" z="-4568" heading="58458" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="114648" y="58858" z="-3720" heading="19744" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -967,7 +1486,6 @@
 			<npc id="23581" x="114784" y="54549" z="-4592" heading="2718" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="115011" y="54070" z="-4592" heading="56544" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="115122" y="36381" z="-3592" heading="175" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="115168" y="36525" z="-3568" heading="24637" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="115221" y="62680" z="-4568" heading="44665" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="115262" y="57475" z="-3720" heading="54543" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="115914" y="56044" z="-3712" heading="25454" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -976,13 +1494,10 @@
 			<npc id="23581" x="116196" y="50973" z="-4632" heading="26025" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="116282" y="57867" z="-3688" heading="38184" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="116507" y="55373" z="-3720" heading="7324" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="116890" y="44775" z="-3712" heading="22274" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117174" y="36744" z="-4552" heading="51330" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117267" y="36632" z="-4568" heading="54611" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="117365" y="46414" z="-3712" heading="40040" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117429" y="40429" z="-4488" heading="20110" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117494" y="55037" z="-4632" heading="59188" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="117569" y="46788" z="-3704" heading="51110" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117721" y="44617" z="-3632" heading="56516" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117943" y="59639" z="-4552" heading="44200" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="117988" y="55614" z="-4632" heading="26290" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -993,8 +1508,6 @@
 			<npc id="23581" x="119336" y="57701" z="-3680" heading="27935" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="119375" y="53533" z="-3800" heading="65" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="119422" y="47480" z="-3728" heading="62759" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="119544" y="38948" z="-3720" heading="31727" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="119584" y="39516" z="-3720" heading="31470" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="119609" y="41046" z="-4560" heading="55237" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="119786" y="58699" z="-3704" heading="30930" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="119856" y="48369" z="-4552" heading="7760" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -1002,7 +1515,6 @@
 			<npc id="23581" x="120005" y="53040" z="-4632" heading="49674" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="120108" y="58479" z="-3720" heading="4658" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="120276" y="52439" z="-4632" heading="40040" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="120290" y="47499" z="-3928" heading="14903" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="120443" y="56956" z="-3784" heading="54583" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="120445" y="55458" z="-4568" heading="20924" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="120499" y="55272" z="-4560" heading="59452" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -1013,7 +1525,6 @@
 			<npc id="23581" x="121146" y="41127" z="-4536" heading="29189" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="121153" y="42202" z="-4568" heading="63256" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="121187" y="44777" z="-4104" heading="54163" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="121859" y="41661" z="-3784" heading="48762" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="121945" y="37189" z="-3720" heading="395" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="122113" y="45367" z="-3728" heading="15593" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="122485" y="41784" z="-3904" heading="35592" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -1022,21 +1533,14 @@
 			<npc id="23581" x="122868" y="43827" z="-4536" heading="720" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="122913" y="49130" z="-4496" heading="58357" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="122914" y="39837" z="-4584" heading="24941" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="122918" y="36955" z="-3704" heading="64751" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="122966" y="45797" z="-3728" heading="17043" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="122967" y="40389" z="-4544" heading="3854" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="123195" y="40326" z="-4544" heading="29329" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="123506" y="40839" z="-4504" heading="62367" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="123712" y="38687" z="-4616" heading="22335" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="123780" y="38629" z="-4608" heading="47145" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="123931" y="41840" z="-4464" heading="48372" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124068" y="45917" z="-3696" heading="59452" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124410" y="49136" z="-3688" heading="42337" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124417" y="44993" z="-3616" heading="12488" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124489" y="41871" z="-4456" heading="47673" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="124567" y="40580" z="-4376" heading="16358" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="124625" y="40628" z="-4368" heading="30162" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="124751" y="40865" z="-4368" heading="48286" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124852" y="45027" z="-3680" heading="5276" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124908" y="40985" z="-4360" heading="26463" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="124963" y="52293" z="-4632" heading="60273" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
@@ -1048,8 +1552,6 @@
 			<npc id="23581" x="125793" y="53179" z="-4616" heading="393" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="125889" y="48442" z="-4648" heading="4049" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="126147" y="44285" z="-4632" heading="43851" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="126166" y="39747" z="-4480" heading="6132" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
-			<npc id="23581" x="126294" y="39902" z="-4480" heading="19743" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="126562" y="53528" z="-4624" heading="5414" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="126615" y="43724" z="-4632" heading="10522" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->
 			<npc id="23581" x="126628" y="47918" z="-4624" heading="41689" respawnTime="60sec" chaseRange="2500" /> <!-- Apherus -->

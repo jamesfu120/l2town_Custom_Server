@@ -26,6 +26,7 @@ import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.GeneralConfig;
+import org.l2jmobius.gameserver.data.xml.EnchantChallengePointData;
 import org.l2jmobius.gameserver.data.xml.EnchantItemData;
 import org.l2jmobius.gameserver.data.xml.ItemCrystallizationData;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -45,11 +46,14 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutInit;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.EnchantResult;
+import org.l2jmobius.gameserver.network.serverpackets.enchant.challengepoint.ExEnchantChallengePointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.multi.ExResultMultiEnchantItemList;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.multi.ExResultSetMultiEnchantItemList;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to perform a multi-enchant process on a list of items.<br>
+ * This packet allows players to submit multiple items for enchantment simultaneously.
  * @author Index
  */
 public class ExRequestMultiEnchantItemList extends ClientPacket
@@ -162,7 +166,16 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 				return;
 			}
 			
-			iu.addRemovedItem(destroyedScrollItem);
+			// If there is still scroll left in the inventory, update the quantity.
+			if (destroyedScrollItem.getCount() > 0)
+			{
+				iu.addModifiedItem(destroyedScrollItem);
+			}
+			else
+			{
+				// If the scroll stack is finished, remove it from the client's inventory.
+				iu.addRemovedItem(destroyedScrollItem);
+			}
 			
 			// final InventoryUpdate iu = new InventoryUpdate();
 			synchronized (enchantItem)
@@ -264,6 +277,8 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 						}
 						else
 						{
+							// Add challenge point.
+							EnchantChallengePointData.getInstance().handleFailure(player, enchantItem);
 							// Enchant failed, destroy item.
 							final Item removedEnchantItem = player.getInventory().destroyItem(ItemProcessType.DESTROY, enchantItem, player, null);
 							if (removedEnchantItem == null)
@@ -407,14 +422,24 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 		
 		player.sendPacket(new ExResultMultiEnchantItemList(player, _successEnchant, _failureEnchant));
 		player.sendPacket(new ShortcutInit(player));
+		player.sendPacket(new ExEnchantChallengePointInfo(player));
 	}
 	
+	/**
+	 * Finds the specific slot index for a multi-enchanting item based on its unique ID.<br>
+	 * This method iterates through the items provided in the request to match the given {@code objectId}.<br>
+	 * It returns the position of the matching item or -1 if no match is found.
+	 * @param request The {@code EnchantItemRequest} containing the list of multi-enchanting items.
+	 * @param objectId The unique identifier of the item to locate.
+	 * @return The slot index of the matched item, or -1 if not found.
+	 */
 	public int getMultiEnchantingSlotByObjectId(EnchantItemRequest request, int objectId)
 	{
 		int slotId = -1;
-		for (int i = 1; i <= request.getMultiEnchantingItemsCount(); i++)
+		final int multiEnchantingItemsCount = request.getMultiEnchantingItemsCount();
+		for (int i = 1; i <= multiEnchantingItemsCount; i++)
 		{
-			if ((request.getMultiEnchantingItemsCount() == 0) || (objectId == 0))
+			if ((multiEnchantingItemsCount == 0) || (objectId == 0))
 			{
 				return slotId;
 			}

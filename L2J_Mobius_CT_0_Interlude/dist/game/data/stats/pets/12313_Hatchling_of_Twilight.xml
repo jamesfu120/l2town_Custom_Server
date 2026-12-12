@@ -1199,7 +1199,7 @@
 			<stat level="71">
 				<set name="exp" val="16914951" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
 				<set name="max_meal" val="456" />
 				<set name="soulshot_count" val="2" />
@@ -1216,7 +1216,7 @@
 			<stat level="72">
 				<set name="exp" val="18628437" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="4" />
+				<set name="consume_meal_in_battle" val="3" />
 				<set name="consume_meal_in_normal" val="1" />
 				<set name="max_meal" val="468" />
 				<set name="soulshot_count" val="2" />
@@ -1335,7 +1335,7 @@
 			<stat level="79">
 				<set name="exp" val="46355175" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
 				<set name="max_meal" val="568" />
 				<set name="soulshot_count" val="2" />
@@ -1352,7 +1352,7 @@
 			<stat level="80">
 				<set name="exp" val="53084814" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
 				<set name="max_meal" val="584" />
 				<set name="soulshot_count" val="2" />
@@ -1369,9 +1369,9 @@
 			<stat level="81">
 				<set name="exp" val="60493291" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="595" />
+				<set name="max_meal" val="584" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="2304" />
@@ -1386,9 +1386,9 @@
 			<stat level="82">
 				<set name="exp" val="61703156" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="5" />
+				<set name="consume_meal_in_battle" val="4" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="606" />
+				<set name="max_meal" val="595" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="2337" />
@@ -1403,9 +1403,9 @@
 			<stat level="83">
 				<set name="exp" val="62937219" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="618" />
+				<set name="max_meal" val="607" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="2368" />
@@ -1420,9 +1420,9 @@
 			<stat level="84">
 				<set name="exp" val="64195963" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="630" />
+				<set name="max_meal" val="618" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="2399" />
@@ -1437,9 +1437,9 @@
 			<stat level="85">
 				<set name="exp" val="65479882" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="642" />
+				<set name="max_meal" val="630" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="2430" />
@@ -1454,9 +1454,9 @@
 			<stat level="86">
 				<set name="exp" val="66789479" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="6" />
+				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="654" />
+				<set name="max_meal" val="642" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="2462" />
@@ -1472,9 +1472,9 @@
 			<stat level="87">
 				<set name="exp" val="68125268" />
 				<set name="get_exp_type" val="97" />
-				<set name="consume_meal_in_battle" val="7" />
+				<set name="consume_meal_in_battle" val="6" />
 				<set name="consume_meal_in_normal" val="1" />
-				<set name="max_meal" val="667" />
+				<set name="max_meal" val="655" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
 				<set name="org_hp" val="1551" />

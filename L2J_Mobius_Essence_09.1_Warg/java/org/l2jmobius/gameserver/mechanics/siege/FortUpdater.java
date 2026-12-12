@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 
 /**
- * Class managing periodical events with castle
+ * This class manages periodic events related to castles.<br>
+ * It handles the background updates for fort mechanics in the game world.
  * @author Vice
  */
 public class FortUpdater implements Runnable
@@ -37,6 +38,15 @@ public class FortUpdater implements Runnable
 	private int _runCount;
 	private final FortUpdaterType _updaterType;
 	
+	/**
+	 * Creates a new instance of {@code FortUpdater}.<br>
+	 * This constructor initializes the updater with specific fort and clan data.<br>
+	 * It sets up the initial run count and the update type.
+	 * @param fort The {@code Fort} object to be updated.
+	 * @param clan The {@code Clan} associated with this update task.
+	 * @param runCount The starting number for the execution count.
+	 * @param ut The {@code FortUpdaterType} that defines how the update behaves.
+	 */
 	public FortUpdater(Fort fort, Clan clan, int runCount, FortUpdaterType ut)
 	{
 		_fort = fort;
@@ -55,12 +65,13 @@ public class FortUpdater implements Runnable
 				case PERIODIC_UPDATE:
 				{
 					_runCount++;
-					if ((_fort.getOwnerClan() == null) || (_fort.getOwnerClan() != _clan))
+					final Clan ownerClan = _fort.getOwnerClan();
+					if ((ownerClan == null) || (ownerClan != _clan))
 					{
 						return;
 					}
 					
-					_fort.getOwnerClan().increaseBloodOathCount();
+					ownerClan.increaseBloodOathCount();
 					
 					if (_fort.getFortState() == 2)
 					{
@@ -81,7 +92,8 @@ public class FortUpdater implements Runnable
 				}
 				case MAX_OWN_TIME:
 				{
-					if ((_fort.getOwnerClan() == null) || (_fort.getOwnerClan() != _clan))
+					final Clan ownerClan = _fort.getOwnerClan();
+					if ((ownerClan == null) || (ownerClan != _clan))
 					{
 						return;
 					}
@@ -101,6 +113,11 @@ public class FortUpdater implements Runnable
 		}
 	}
 	
+	/**
+	 * Returns the total number of times this updater has run.<br>
+	 * This value is stored in the {@code _runCount} field.
+	 * @return The current count as an {@code int}.
+	 */
 	public int getRunCount()
 	{
 		return _runCount;

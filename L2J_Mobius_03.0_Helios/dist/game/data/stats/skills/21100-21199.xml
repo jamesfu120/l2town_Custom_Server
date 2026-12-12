@@ -1175,7 +1175,6 @@
 		<affectRange>1000</affectRange>
 		<affectScope>PARTY</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<blockActionUseSkill>true</blockActionUseSkill>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>486</effectPoint>
 		<hitCancelTime>0</hitCancelTime>
@@ -2029,7 +2028,6 @@
 		<abnormalType>TRANSFORM</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<blockActionUseSkill>true</blockActionUseSkill>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
 		<hitCancelTime>0</hitCancelTime>

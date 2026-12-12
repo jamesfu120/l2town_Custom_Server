@@ -112,7 +112,7 @@
 		<!-- Increases Infection Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>2.0</BLEED>
+				<INFECTION>2.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -120,7 +120,7 @@
 		<!-- Increases Confusion Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>2.0</DERANGEMENT>
+				<CONFUSION>2.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -128,7 +128,7 @@
 		<!-- Increases Confusion Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>2.0</PARALYZE>
+				<CONFUSION>2.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -136,7 +136,7 @@
 		<!-- Increases Infection Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>2.0</POISON>
+				<INFECTION>2.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -144,7 +144,7 @@
 		<!-- Increases Confusion Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>2.0</SHOCK>
+				<CONFUSION>2.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -152,7 +152,7 @@
 		<!-- Increases Stupor Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>2.0</SLEEP>
+				<STUPOR>2.0</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -160,7 +160,7 @@
 		<!-- Increases Confusion Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>1.0</KNOCKBACK>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -168,7 +168,7 @@
 		<!-- Increases Confusion Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>1.0</KNOCKDOWN>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -184,7 +184,7 @@
 		<!-- Increases Confusion Resistance. -->
 		<effects>
 			<effect name="DefenceTrait">
-				<AIRBIND>1.0</AIRBIND>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -355,7 +355,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>1.0</BLEED>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -368,7 +368,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>1.0</DERANGEMENT>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -381,7 +381,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>1.0</PARALYZE>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -394,7 +394,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>1.0</POISON>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -407,7 +407,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>1.0</SHOCK>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -420,7 +420,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>1.0</SLEEP>
+				<STUPOR>1.0</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -433,7 +433,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>0.5</KNOCKBACK>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -446,7 +446,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>0.5</KNOCKDOWN>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -472,7 +472,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>0.5</AIRBIND>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -485,7 +485,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>0.5</AIRBIND>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -638,7 +638,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>1.0</BLEED>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -651,7 +651,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>1.0</DERANGEMENT>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -664,7 +664,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>1.0</PARALYZE>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -677,7 +677,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>1.0</POISON>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -690,7 +690,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>1.0</SHOCK>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -703,7 +703,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>1.0</SLEEP>
+				<STUPOR>1.0</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -716,7 +716,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>0.5</KNOCKBACK>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -729,7 +729,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>0.5</KNOCKDOWN>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -755,7 +755,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>0.5</AIRBIND>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -768,7 +768,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>0.5</AIRBIND>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -907,7 +907,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>1.0</BLEED>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -920,7 +920,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>1.0</DERANGEMENT>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -933,7 +933,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>1.0</PARALYZE>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -946,7 +946,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>1.0</POISON>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -959,7 +959,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>1.0</SHOCK>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -972,7 +972,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>1.0</SLEEP>
+				<STUPOR>1.0</STUPOR>
 			</effect>
 		</effects>
 	</option>
@@ -985,7 +985,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>0.5</KNOCKBACK>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -998,7 +998,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>0.5</KNOCKDOWN>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -1024,7 +1024,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>0.5</AIRBIND>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -1037,7 +1037,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>0.5</AIRBIND>
+				<CONFUSION>0.5</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -1162,7 +1162,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>1.0</BLEED>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -1175,7 +1175,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>1.0</DERANGEMENT>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -1188,7 +1188,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>1.0</PARALYZE>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -1201,7 +1201,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>1.0</POISON>
+				<INFECTION>1.0</INFECTION>
 			</effect>
 		</effects>
 	</option>
@@ -1214,7 +1214,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>1.0</SHOCK>
+				<CONFUSION>1.0</CONFUSION>
 			</effect>
 		</effects>
 	</option>
@@ -1227,7 +1227,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>1.0</SLEEP>
+				<STUPOR>1.0</STUPOR>
 			</effect>
 		</effects>
 	</option>

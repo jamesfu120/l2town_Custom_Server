@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 
 /**
- * Gatekeeper Spirit AI.
+ * This class defines the artificial intelligence behavior for the {@code GatekeeperSpirit} NPC.<br>
+ * It handles the logic for how this specific spirit interacts with players and its environment.
  * @author Zoey76
  */
 public class GatekeeperSpirit extends Script
@@ -43,6 +44,11 @@ public class GatekeeperSpirit extends Script
 	private static final Location TELEPORT_DAWN = new Location(184448, -10112, -5504);
 	private static final Location EXIT = new Location(182960, -11904, -4897);
 	
+	/**
+	 * Private constructor for the {@code GatekeeperSpirit} class.<br>
+	 * This constructor initializes the NPC IDs and script events.<br>
+	 * It registers start NPCs, talk IDs, and kill IDs.
+	 */
 	private GatekeeperSpirit()
 	{
 		addStartNpc(GATEKEEPER_SPIRIT_ENTER, GATEKEEPER_SPIRIT_EXIT);
@@ -51,22 +57,20 @@ public class GatekeeperSpirit extends Script
 		addKillId(LILITH, ANAKIM);
 	}
 	
+	/**
+	 * Handles specific events for the Gatekeeper Spirit.<br>
+	 * This method processes logic for spawning NPCs and teleporting players based on the event type.
+	 * @param event The name of the event to trigger, such as "ANAKIM", "LILITH", "ENTER", or "EXIT".
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string containing HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = null;
 		switch (event)
 		{
-			case "ANAKIM":
-			{
-				addSpawn(GATEKEEPER_SPIRIT_EXIT, SPAWN_ANAKIM_GATEKEEPER, false, 900000);
-				break;
-			}
-			case "LILITH":
-			{
-				addSpawn(GATEKEEPER_SPIRIT_EXIT, SPAWN_LILITH_GATEKEEPER, false, 900000);
-				break;
-			}
 			case "ENTER":
 			{
 				final int playerCabal = SevenSigns.getInstance().getPlayerCabal(player.getObjectId());
@@ -101,6 +105,39 @@ public class GatekeeperSpirit extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when a timer expires.<br>
+	 * It spawns the exit cube of the defeated boss.
+	 * @param event The name of the timer event, either "ANAKIM" or "LILITH".
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "ANAKIM":
+			{
+				addSpawn(GATEKEEPER_SPIRIT_EXIT, SPAWN_ANAKIM_GATEKEEPER, false, 900000);
+				break;
+			}
+			case "LILITH":
+			{
+				addSpawn(GATEKEEPER_SPIRIT_EXIT, SPAWN_LILITH_GATEKEEPER, false, 900000);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for the {@code ANAKIM} and {@code LILITH} NPCs.<br>
+	 * It starts a quest timer based on the NPC type.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was triggered by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -108,23 +145,35 @@ public class GatekeeperSpirit extends Script
 		{
 			case ANAKIM:
 			{
-				startQuestTimer("ANAKIM", 10000, npc, killer);
+				startScriptTimer("ANAKIM", 10000, npc, killer);
 				break;
 			}
 			case LILITH:
 			{
-				startQuestTimer("LILITH", 10000, npc, killer);
+				startScriptTimer("LILITH", 10000, npc, killer);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It returns the filename of the specific NPC's dialogue script.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GatekeeperSpirit} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GatekeeperSpirit();

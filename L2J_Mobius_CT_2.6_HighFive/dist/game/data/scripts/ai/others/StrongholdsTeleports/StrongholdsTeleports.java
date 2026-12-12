@@ -21,8 +21,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Strongholds teleport AI.<br>
- * Original Jython script by Kerberos.
+ * This class handles the teleportation logic for Stronghold NPCs.<br>
+ * It is a Java port of the original Jython script by Kerberos.<br>
+ * The {@code StrongholdsTeleports} class manages how these entities move between locations.
  * @author Plim
  */
 public class StrongholdsTeleports extends Script
@@ -36,11 +37,24 @@ public class StrongholdsTeleports extends Script
 		32186
 	};
 	
+	/**
+	 * Private constructor for the {@code StrongholdsTeleports} class.<br>
+	 * It initializes the script by registering the required NPC IDs.
+	 */
 	private StrongholdsTeleports()
 	{
 		addFirstTalkId(NPCs);
 	}
 	
+	/**
+	 * Determines the correct dialogue file for a player's first interaction.<br>
+	 * It checks if the {@code Player} level is below 20.<br>
+	 * If the level is low, it returns the standard dialogue.<br>
+	 * Otherwise, it returns the restricted dialogue.
+	 * @param npc The {@code Npc} being spoken to.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -52,6 +66,11 @@ public class StrongholdsTeleports extends Script
 		return npc.getId() + "-no.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code StrongholdsTeleports} application.<br>
+	 * It initializes the script and starts the program execution.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new StrongholdsTeleports();

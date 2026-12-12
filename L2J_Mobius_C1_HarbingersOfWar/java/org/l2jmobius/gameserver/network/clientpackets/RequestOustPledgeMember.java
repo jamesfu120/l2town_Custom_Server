@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListDelete
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from a client to remove a specific member from a pledge.<br>
+ * This packet is used by clan leaders or officers to manage their pledge membership.
  */
 public class RequestOustPledgeMember extends ClientPacket
 {
@@ -80,7 +81,8 @@ public class RequestOustPledgeMember extends ClientPacket
 			return;
 		}
 		
-		if (member.isOnline() && member.getPlayer().isInCombat())
+		final boolean online = member.isOnline();
+		if (online && member.getPlayer().isInCombat())
 		{
 			player.sendMessage("A clan member may not be dismissed during combat.");
 			return;
@@ -99,7 +101,7 @@ public class RequestOustPledgeMember extends ClientPacket
 		
 		// Remove the Player From the Member list.
 		clan.broadcastToOnlineMembers(new PledgeShowMemberListDelete(_target));
-		if (member.isOnline())
+		if (online)
 		{
 			final Player target = member.getPlayer();
 			target.sendPacket(SystemMessageId.MEMBERSHIP_TO_THIS_CLAN_HAS_BEEN_TERMINATED);

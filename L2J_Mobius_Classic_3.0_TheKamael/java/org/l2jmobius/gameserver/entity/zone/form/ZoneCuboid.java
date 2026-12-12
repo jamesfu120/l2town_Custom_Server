@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneForm;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 
 /**
- * A primitive rectangular zone
+ * Represents a basic rectangular area defined as a cuboid.<br>
+ * This class is used to define spatial boundaries for zones in the game world.
  * @author durgus, Mobius
  */
 public class ZoneCuboid extends ZoneForm
@@ -39,6 +40,16 @@ public class ZoneCuboid extends ZoneForm
 	private final Rectangle _r;
 	private final Location _centerPoint;
 	
+	/**
+	 * Creates a new {@code ZoneCuboid} using the specified coordinates.<br>
+	 * This constructor calculates the boundaries and the center point of the zone.
+	 * @param x1 The first X coordinate.
+	 * @param x2 The second X coordinate.
+	 * @param y1 The first Y coordinate.
+	 * @param y2 The second Y coordinate.
+	 * @param z1 The first Z coordinate.
+	 * @param z2 The second Z coordinate.
+	 */
 	public ZoneCuboid(int x1, int x2, int y1, int y2, int z1, int z2)
 	{
 		final int _x1 = Math.min(x1, x2);
@@ -54,18 +65,42 @@ public class ZoneCuboid extends ZoneForm
 		_centerPoint = new Location((_x1 + _x2) / 2, (_y1 + _y2) / 2, (_z1 + _z2) / 2);
 	}
 	
+	/**
+	 * Checks if a specific point is located within this zone.<br>
+	 * It verifies both the 2D coordinates and the height range.
+	 * @param x The x coordinate of the point.
+	 * @param y The y coordinate of the point.
+	 * @param z The z coordinate of the point.
+	 * @return {@code true} if the point is inside the zone, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInsideZone(int x, int y, int z)
 	{
 		return _r.contains(x, y) && (z >= _z1) && (z <= _z2);
 	}
 	
+	/**
+	 * Checks if this zone overlaps with a given rectangle.<br>
+	 * It compares the boundaries of the two shapes.
+	 * @param ax1 The first x-coordinate of the target rectangle.
+	 * @param ax2 The second x-coordinate of the target rectangle.
+	 * @param ay1 The first y-coordinate of the target rectangle.
+	 * @param ay2 The second y-coordinate of the target rectangle.
+	 * @return {@code true} if the shapes intersect, otherwise {@code false}.
+	 */
 	@Override
 	public boolean intersectsRectangle(int ax1, int ax2, int ay1, int ay2)
 	{
 		return _r.intersects(Math.min(ax1, ax2), Math.min(ay1, ay2), Math.abs(ax2 - ax1), Math.abs(ay2 - ay1));
 	}
 	
+	/**
+	 * Calculates the shortest distance from a 2D point to this zone.<br>
+	 * This method ignores the {@code z} coordinate.
+	 * @param x The x-coordinate of the point.
+	 * @param y The y-coordinate of the point.
+	 * @return The distance as a {@code double}.
+	 */
 	@Override
 	public double getDistanceToZone(int x, int y)
 	{
@@ -107,18 +142,34 @@ public class ZoneCuboid extends ZoneForm
 	/*
 	 * getLowZ() / getHighZ() - These two functions were added to cope with the demand of the new fishing algorithms, which are now able to correctly place the hook in the water, thanks to getHighZ(). getLowZ() was added, considering potential future modifications.
 	 */
+	/**
+	 * Retrieves the minimum height of the zone.<br>
+	 * This value corresponds to the {@code _z1} coordinate.
+	 * @return The lowest {@code int} Z-coordinate of this zone.
+	 */
 	@Override
 	public int getLowZ()
 	{
 		return _z1;
 	}
 	
+	/**
+	 * Returns the maximum height of this zone.<br>
+	 * This value corresponds to the {@code _z2} coordinate.
+	 * @return The highest Z coordinate of the zone.
+	 */
 	@Override
 	public int getHighZ()
 	{
 		return _z2;
 	}
 	
+	/**
+	 * This method draws the boundaries of the zone for debugging.<br>
+	 * It places debug items at the edges of the rectangle.<br>
+	 * The visualization occurs at a specific height.
+	 * @param z The vertical coordinate where the zone will be visualized.
+	 */
 	@Override
 	public void visualizeZone(int z)
 	{
@@ -142,6 +193,12 @@ public class ZoneCuboid extends ZoneForm
 		}
 	}
 	
+	/**
+	 * Generates a random coordinate within the boundaries of this zone.<br>
+	 * It calculates a random x and y position based on the rectangle dimensions.<br>
+	 * The height is determined by the average z-level of the zone.
+	 * @return A new {@code Location} object at the random point.
+	 */
 	@Override
 	public Location getRandomPoint()
 	{
@@ -151,6 +208,11 @@ public class ZoneCuboid extends ZoneForm
 		return new Location(x, y, GeoEngine.getInstance().getHeight(x, y, (_z1 + _z2) / 2));
 	}
 	
+	/**
+	 * Retrieves the center point of this zone.<br>
+	 * This method returns a {@code Location} object representing the middle coordinates.
+	 * @return The {@code Location} of the center point.
+	 */
 	@Override
 	public Location getCenterPoint()
 	{

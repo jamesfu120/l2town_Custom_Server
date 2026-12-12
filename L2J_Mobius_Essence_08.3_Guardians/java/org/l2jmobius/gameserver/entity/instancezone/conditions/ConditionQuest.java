@@ -26,11 +26,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance quest condition
+ * This class defines a condition for instance zones based on quest progress.<br>
+ * It checks if a {@code Player} has completed or reached a specific state in a {@code Quest}.
  * @author malyelfik
  */
 public class ConditionQuest extends Condition
 {
+	/**
+	 * Creates a new quest condition for an instance.<br>
+	 * This constructor initializes the requirements needed to enter or progress in an instance.<br>
+	 * It sets a default system message if the player does not meet the requirements.
+	 * @param template The {@code InstanceTemplate} associated with this condition.
+	 * @param parameters The {@code StatSet} containing specific values for the quest.
+	 * @param onlyLeader Determines if the condition applies only to the party leader.
+	 * @param showMessageAndHtml Determines if a message and HTML should be displayed to the player.
+	 */
 	public ConditionQuest(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, onlyLeader, showMessageAndHtml);
@@ -39,6 +49,13 @@ public class ConditionQuest extends Condition
 		setSystemMessage(SystemMessageId.C1_DOES_NOT_MEET_QUEST_REQUIREMENTS_AND_CANNOT_ENTER, (message, player) -> message.addString(player.getName()));
 	}
 	
+	/**
+	 * Checks if a {@code Player} meets the required quest conditions.<br>
+	 * It verifies that the player has a specific progress state in a quest.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} associated with this condition.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean test(Player player, Npc npc)
 	{

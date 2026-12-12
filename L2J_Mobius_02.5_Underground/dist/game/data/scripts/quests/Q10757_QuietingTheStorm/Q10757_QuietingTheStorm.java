@@ -81,6 +81,11 @@ public class Q10757_QuietingTheStorm extends Quest
 			}
 			case "33963-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

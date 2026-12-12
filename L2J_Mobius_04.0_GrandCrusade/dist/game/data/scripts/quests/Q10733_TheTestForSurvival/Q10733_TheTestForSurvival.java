@@ -70,6 +70,11 @@ public class Q10733_TheTestForSurvival extends Quest
 			}
 			case "33932-02.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new TutorialShowHtml(npc.getObjectId(), "..\\L2Text\\QT_027_Quest_01.htm", TutorialShowHtml.LARGE_WINDOW));
 				giveItems(player, GERETH_RECOMMENDATION, 1);

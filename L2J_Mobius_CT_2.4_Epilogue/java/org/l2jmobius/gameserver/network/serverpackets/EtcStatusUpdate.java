@@ -23,12 +23,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the client regarding the status of the Eternal Tower.<br>
+ * It synchronizes current progress and state information for the player.
  * @author Luca Baldi
  */
 public class EtcStatusUpdate extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code EtcStatusUpdate} packet for a specific player.<br>
+	 * This constructor calculates the status mask based on the player's current state.<br>
+	 * It checks for chat restrictions, zone location, and active charms.
+	 * @param player The {@code Player} object used to determine the status mask.
+	 */
 	public EtcStatusUpdate(Player player)
 	{
 		_player = player;
@@ -45,7 +53,7 @@ public class EtcStatusUpdate extends ServerPacket
 		buffer.writeInt(_player.getExpertiseWeaponPenalty()); // Weapon Grade Penalty [1-4]
 		buffer.writeInt(_player.getExpertiseArmorPenalty()); // Armor Grade Penalty [1-4]
 		buffer.writeInt(_player.hasCharmOfCourage()); // 1 = charm of courage (allows resurrection on the same spot upon death on the siege battlefield)
-		buffer.writeInt(_player.getDeathPenaltyBuffLevel()); // 1-15 death penalty, level (combat ability decreased due to death)
+		buffer.writeInt(_player.getDeathPenalty().getLevel()); // 1-15 death penalty, level (combat ability decreased due to death)
 		buffer.writeInt(_player.getChargedSouls());
 	}
 }

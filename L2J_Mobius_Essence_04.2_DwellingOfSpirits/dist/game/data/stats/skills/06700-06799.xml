@@ -891,7 +891,7 @@
 		<affectScope>RANGE</affectScope>
 		<attributeType>DARK</attributeType>
 		<attributeValue>120</attributeValue>
-		<basicProperty>MAGIC</basicProperty>
+		<basicProperty>NONE</basicProperty>
 		<castRange>900</castRange>
 		<effectPoint>-10000</effectPoint>
 		<effectRange>1200</effectRange>
@@ -904,6 +904,19 @@
 		<mpConsume>20</mpConsume>
 		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>200</power>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>-90</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="6745" toLevel="1" name="Dark Space">
 		<icon>icon.skill1445</icon>
@@ -1108,7 +1121,6 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>77</mpConsume>
-		<trait>DEATH</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>15000</power>
@@ -1765,14 +1777,19 @@
 		<effects>
 			<effect name="DamOverTime">
 				<power>200</power>
-				<ticks>1</ticks>
+				<ticks>5</ticks>
 			</effect>
-			<effect name="BlockActions" />
 			<effect name="Speed">
 				<amount>-20</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
+		<endEffects>
+			<effect name="CallSkill">
+				<skillId>6779</skillId>
+				<skillLevel>1</skillLevel>
+			</effect>
+		</endEffects>
 	</skill>
 	<skill id="6778" toLevel="1" name="Devil Strike">
 		<icon>icon.skill0000</icon>

@@ -23,16 +23,14 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * This script is not fully retail like because of NCSoft<br>
- * laziness to update every npc dialog (still using old format for class transfer).<br>
- * So some parts of script are done by custom way, so we don't need<br>
- * to copy retail issues/bugs/typos.
+ * Handles the dialogue scripts for NPC interactions related to class transfers.<br>
+ * This script uses a custom implementation to avoid legacy issues found in retail data.<br>
+ * It manages the flow of information between {@code Player} entities and village masters.
  * @author Gladicek
  */
 public class ClassTransferTalk extends Script
 {
-	// NPCs
-	// Talking Island Village (Administrative office)
+	// NPCs are talking in the Administrative Office of the Island Village.
 	private static final int FRANCO = 32153;
 	private static final int RIVIAN = 32147;
 	private static final int DEVON = 32160;
@@ -75,6 +73,10 @@ public class ClassTransferTalk extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code ClassTransferTalk} class.<br>
+	 * This prevents direct instantiation of this script.
+	 */
 	private ClassTransferTalk()
 	{
 		addStartNpc(FRANCO, RIVIAN, DEVON, TOOK, KAKAI, MOKA, VALFAR);
@@ -85,6 +87,15 @@ public class ClassTransferTalk extends Script
 		addTalkId(SECOND_CLASS_TOWNS);
 	}
 	
+	/**
+	 * Handles specific events for the class transfer dialogue.<br>
+	 * It checks if the provided {@code event} matches a known HTML file path.<br>
+	 * If it matches, the method returns that path as a string.
+	 * @param event The name of the event or HTML file to check.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} entity interacting with the NPC.
+	 * @return The matching HTML file path if found, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -140,23 +151,32 @@ public class ClassTransferTalk extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML dialogue file to display based on the NPC and player.<br>
+	 * It checks if the {@code npc} belongs to specific town lists or unique IDs.<br>
+	 * The logic also considers the {@code player} race and class type.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who is initiating the talk.
+	 * @return A {@code String} representing the name of the HTML file to be loaded.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = null;
 		
 		// Custom... retail still use old class transfer way for quest
-		if (ArrayUtil.contains(FIRST_CLASS_TOWNS, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(FIRST_CLASS_TOWNS, npcId))
 		{
 			htmltext = "first_class_transfer.html";
 		}
-		else if (ArrayUtil.contains(SECOND_CLASS_TOWNS, npc.getId()))
+		else if (ArrayUtil.contains(SECOND_CLASS_TOWNS, npcId))
 		{
 			htmltext = "second_class_transfer.html";
 		}
 		else
 		{
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case FRANCO:
 				{
@@ -297,6 +317,11 @@ public class ClassTransferTalk extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClassTransferTalk} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ClassTransferTalk();

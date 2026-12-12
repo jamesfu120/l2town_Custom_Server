@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the rewards granted when an item enchantment fails.<br>
+ * It is sent to the client to display the results of a failed {@code EnchantItemRequest}.
  * @author Index
  */
 public class ResetEnchantItemFailRewardInfo extends ServerPacket
@@ -45,6 +47,12 @@ public class ResetEnchantItemFailRewardInfo extends ServerPacket
 	private ItemHolder _result;
 	private Item _addedItem;
 	
+	/**
+	 * Creates a reward information packet for a failed enchantment.<br>
+	 * This constructor processes the {@code EnchantItemRequest} from the player.<br>
+	 * It determines if an item is returned or if crystals are granted based on scroll properties.
+	 * @param player The {@code Player} who performed the enchantment action.
+	 */
 	public ResetEnchantItemFailRewardInfo(Player player)
 	{
 		final EnchantItemRequest request = player.getRequest(EnchantItemRequest.class);

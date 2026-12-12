@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} changes their subscription status.<br>
+ * It holds the necessary data for handling subscription-related state transitions.
  * @author malyelfik
  */
 public class OnPlayerSubChange implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code OnPlayerSubChange} event instance.<br>
+	 * This constructor initializes the event with a specific {@code Player}.
+	 * @param player The {@code Player} associated with this change event.
+	 */
 	public OnPlayerSubChange(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player object stored in the instance.
+	 * @return The {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

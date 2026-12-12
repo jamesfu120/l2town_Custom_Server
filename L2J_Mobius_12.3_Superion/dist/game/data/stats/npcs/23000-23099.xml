@@ -521,6 +521,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="14" max="33" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -585,6 +587,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="16" max="37" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -933,6 +937,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="272" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1010,6 +1016,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="272" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1087,6 +1095,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="272" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1164,6 +1174,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="272" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1241,6 +1253,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="272" max="634" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -2022,7 +2036,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192858" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="3124230" magical="284760" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="43583" />
+			<defence physical="88051" magical="43583" evasion="28" />
 			<speed>
 				<walk ground="18" />
 				<run ground="190" />
@@ -2072,7 +2086,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192858" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="6248460" magical="569520" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="43583" />
+			<defence physical="88051" magical="43583" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2124,7 +2138,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="192858" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="3124230" magical="284760" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="43583" />
+			<defence physical="88051" magical="43583" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2174,7 +2188,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="876629" hpRegen="12.6" mp="2862" mpRegen="30" />
 			<attack physical="3124230" magical="284760" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="88051" magical="43583" />
+			<defence physical="88051" magical="43583" evasion="28" />
 			<speed>
 				<walk ground="54" />
 				<run ground="180" />
@@ -2477,6 +2491,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="15" max="35" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -2541,6 +2557,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="17" max="39" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->

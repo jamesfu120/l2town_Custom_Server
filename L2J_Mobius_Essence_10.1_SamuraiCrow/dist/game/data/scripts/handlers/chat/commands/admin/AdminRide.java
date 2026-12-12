@@ -20,6 +20,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the admin command to allow a player to ride a specific mount.<br>
+ * This class processes the request and updates the {@code Player} state accordingly.
+ */
 public class AdminRide implements IAdminCommandHandler
 {
 	private static final String[] ADMIN_COMMANDS =
@@ -39,6 +43,14 @@ public class AdminRide implements IAdminCommandHandler
 	
 	private static final int JET_BIKE_TRANSFORMATION_ID = 20001;
 	
+	/**
+	 * Processes admin commands for mounting and unmounting players.<br>
+	 * This method handles specific ride types like horses, bikes, wyverns, striders, and wolves.<br>
+	 * It checks if the target player is eligible for the requested action before executing it.
+	 * @param command The command string sent by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -106,12 +118,13 @@ public class AdminRide implements IAdminCommandHandler
 		}
 		else if (command.startsWith("admin_unride"))
 		{
-			if (player.getTransformationId() == PURPLE_MANED_HORSE_TRANSFORMATION_ID)
+			final int transformationId = player.getTransformationId();
+			if (transformationId == PURPLE_MANED_HORSE_TRANSFORMATION_ID)
 			{
 				player.untransform();
 			}
 			
-			if (player.getTransformationId() == JET_BIKE_TRANSFORMATION_ID)
+			if (transformationId == JET_BIKE_TRANSFORMATION_ID)
 			{
 				player.untransform();
 			}
@@ -124,6 +137,14 @@ public class AdminRide implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Determines the target {@code Player} for a ride command.<br>
+	 * It checks if the {@code activeChar} has a valid target.<br>
+	 * If the target is invalid or not a {@code Player}, it returns the {@code activeChar}.<br>
+	 * Otherwise, it returns the targeted {@code Player}.
+	 * @param activeChar The player executing the command.
+	 * @return The {@code Player} object to be affected by the ride action.
+	 */
 	private Player getRideTarget(Player activeChar)
 	{
 		Player player = null;
@@ -139,6 +160,11 @@ public class AdminRide implements IAdminCommandHandler
 		return player;
 	}
 	
+	/**
+	 * Retrieves the list of available admin ride commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

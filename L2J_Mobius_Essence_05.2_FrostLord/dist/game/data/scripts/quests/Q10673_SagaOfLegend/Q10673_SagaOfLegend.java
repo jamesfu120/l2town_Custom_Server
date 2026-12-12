@@ -46,7 +46,7 @@ import org.l2jmobius.gameserver.network.serverpackets.classchange.ExClassChangeS
  * Saga of Legend (10673)
  * @URL https://l2wiki.com/classic/Saga_of_Legend
  * @TODO: Retail htmls.
- * @author Dmitri, Mobius, Manax
+ * @author Dmitri, Mobius, Manax, Mobius
  */
 public class Q10673_SagaOfLegend extends Quest
 {
@@ -129,24 +129,44 @@ public class Q10673_SagaOfLegend extends Quest
 			}
 			case "30857-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30857-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "30857-07a.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "30857-07b.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;

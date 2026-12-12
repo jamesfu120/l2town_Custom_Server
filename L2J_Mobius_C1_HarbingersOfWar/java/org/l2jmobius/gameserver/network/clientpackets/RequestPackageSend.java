@@ -1,29 +1,33 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
-import org.l2jmobius.gameserver.entity.itemcontainer.ItemContainer;
 import org.l2jmobius.gameserver.entity.itemcontainer.PlayerFreight;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -33,7 +37,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
- * @author -Wooden-, UnAfraid, mrTJO
+ * This class handles the request to send a package from one player to another.<br>
+ * It validates the action and processes the transfer of items between {@code ItemContainer} objects.
+ * @author -Wooden-, UnAfraid, mrTJO, Mobius
  */
 public class RequestPackageSend extends ClientPacket
 {
@@ -85,7 +91,7 @@ public class RequestPackageSend extends ClientPacket
 		}
 		
 		final Npc manager = player.getLastFolkNPC();
-		if (((manager == null) || !player.isInsideRadius2D(manager, Npc.INTERACTION_DISTANCE)))
+		if (((manager == null) || !player.isInsideRadius3D(manager, Npc.INTERACTION_DISTANCE)))
 		{
 			player.sendPacket(SystemMessageId.YOU_FAILED_AT_SENDING_THE_PACKAGE_BECAUSE_YOU_ARE_TOO_FAR_FROM_THE_WAREHOUSE);
 			return;
@@ -112,8 +118,9 @@ public class RequestPackageSend extends ClientPacket
 			return;
 		}
 		
-		final ItemContainer warehouse = new PlayerFreight(_objectId);
-		if ((warehouse instanceof PlayerFreight) && !player.getAccessLevel().allowTransaction())
+		final PlayerFreight warehouse = new PlayerFreight(_objectId);
+		warehouse.setSendingLocation(PlayerFreight.getFreightLocation(manager));
+		if (!player.getAccessLevel().allowTransaction())
 		{
 			player.sendMessage("You are not authorized to do that.");
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -187,6 +194,10 @@ public class RequestPackageSend extends ClientPacket
 				PacketLogger.warning("Error depositing a warehouse object for char " + player.getName() + " (newitem == null)");
 				continue;
 			}
+			
+			// The package waits at the warehouse it was sent from.
+			newItem.setItemLocation(ItemLocation.FREIGHT, PlayerFreight.getFreightLocation(manager));
+			newItem.updateDatabase(true);
 			
 			if ((oldItem.getCount() > 0) && (oldItem != newItem))
 			{

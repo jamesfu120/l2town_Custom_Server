@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an enchantment point request.<br>
+ * It informs the player whether the action was successful or failed.
  * @author NviX
  */
 public class ExHomunculusGetEnchantPointResult extends ServerPacket
 {
 	private final int _enchantType;
 	
+	/**
+	 * This constructor initializes the result of an enchantment point request.<br>
+	 * It stores the specific type of enchantment requested by the client.
+	 * @param enchantType The unique identifier for the enchantment type.
+	 */
 	public ExHomunculusGetEnchantPointResult(int enchantType)
 	{
 		_enchantType = enchantType;

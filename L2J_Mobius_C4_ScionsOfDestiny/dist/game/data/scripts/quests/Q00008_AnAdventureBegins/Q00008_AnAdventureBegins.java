@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * An Adventure Begins (8)
+ */
 public class Q00008_AnAdventureBegins extends Quest
 {
 	// NPCs
@@ -63,23 +66,43 @@ public class Q00008_AnAdventureBegins extends Quest
 		{
 			case "30134-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.DARK_ELF) || (player.getLevel() < 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30355-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, ROSELYN_NOTE, 1);
 				break;
 			}
 			case "30144-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, ROSELYN_NOTE))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, ROSELYN_NOTE, 1);
+				takeItems(player, ROSELYN_NOTE, -1);
 				break;
 			}
 			case "30134-06.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				giveItems(player, MARK_TRAVELER, 1);
 				rewardItems(player, SOE_GIRAN, 1);
 				st.exitQuest(false, true);

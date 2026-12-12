@@ -97,7 +97,7 @@ public class Q10393_KekropusLetterAClueCompleted extends LetterQuest
 				if (qs.isCond(3))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAC, 4);
+					giveItems(player, EAC, 1);
 					giveStoryQuestReward(player, 15);
 					addExpAndSp(player, 483840, 116);
 					showOnScreenMsg(player, NpcStringId.GROW_STRONGER_HERE_UNTIL_YOU_RECEIVE_THE_NEXT_LETTER_FROM_KEKROPUS_AT_LV_52, ExShowScreenMessage.TOP_CENTER, 6000);

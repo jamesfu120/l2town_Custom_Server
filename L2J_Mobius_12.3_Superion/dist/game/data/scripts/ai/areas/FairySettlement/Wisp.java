@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Wisp AI.
+ * Defines the artificial intelligence behavior for the {@code Wisp} entity.<br>
+ * This class handles how these creatures interact with players and their environment within the Fairy Settlement area.
  * @author St3eT
  */
 public class Wisp extends Script
@@ -43,12 +44,24 @@ public class Wisp extends Script
 	private static final int RESPAWN_MIN = 60000;
 	private static final int RESPAWN_MAX = 120000;
 	
+	/**
+	 * Private constructor for the {@code Wisp} class.<br>
+	 * This constructor initializes the required spawn and vision IDs.
+	 */
 	private Wisp()
 	{
 		addSpawnId(WISP);
 		addCreatureSeeId(WISP, LARGE_WISP);
 	}
 	
+	/**
+	 * Handles periodic timer events for the {@code Wisp} script.<br>
+	 * It manages NPC deletion and respawn logic based on the event type.
+	 * @param event The name of the timer event to process.
+	 * @param params A {@code StatSet} containing data like location objects.
+	 * @param npc The {@code Npc} instance associated with the timer.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
@@ -56,7 +69,7 @@ public class Wisp extends Script
 		{
 			final StatSet statSet = new StatSet();
 			statSet.set("LOCATION_OBJECT", npc.getLocation());
-			getTimers().addTimer("RESPAWN_WISP_" + npc.getObjectId(), statSet, getRandom(RESPAWN_MIN, RESPAWN_MAX), null, null);
+			startScriptTimer("RESPAWN_WISP_" + npc.getObjectId(), statSet, getRandom(RESPAWN_MIN, RESPAWN_MAX));
 			npc.deleteMe();
 		}
 		else
@@ -65,6 +78,12 @@ public class Wisp extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It stops the respawn timer for the current spawn point.<br>
+	 * It also handles the logic to occasionally replace a {@code WISP} with a {@code LARGE_WISP}.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -77,6 +96,14 @@ public class Wisp extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a player or a fake player.<br>
+	 * If true, the NPC targets the creature and casts a healing skill.<br>
+	 * The NPC then schedules its own removal after 5000 milliseconds.
+	 * @param npc The {@code Npc} that sees the target.
+	 * @param creature The {@code Creature} being seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -84,10 +111,15 @@ public class Wisp extends Script
 		{
 			npc.setTarget(creature);
 			npc.doCast(npc.getId() == WISP ? WISP_HEAL.getSkill() : LARGE_WISP_HEAL.getSkill());
-			getTimers().addTimer("DELETE_NPC", 5000, npc, null);
+			startScriptTimer("DELETE_NPC", 5000, npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Wisp} class.<br>
+	 * It initializes a new instance of the {@code Wisp} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Wisp();

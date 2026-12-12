@@ -20,23 +20,32 @@
  */
 package handlers.skill.effects;
 
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Invincible effect implementation.
+ * This class handles the {@code Invincible} status effect.<br>
+ * It prevents the target from receiving damage while the effect is active.
  */
 public class Invincible extends AbstractEffect
 {
-	public Invincible(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Invincible} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Invincible(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the specific flag associated with invulnerability.
+	 * @return The {@code int} mask representing the effect flags.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.INVUL.getMask();
 	}

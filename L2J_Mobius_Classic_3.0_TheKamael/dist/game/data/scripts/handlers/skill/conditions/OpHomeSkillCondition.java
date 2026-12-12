@@ -28,17 +28,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player is currently inside their home residence.<br>
+ * This condition ensures that a {@code Skill} can only be used while the character is at their designated home.
  * @author Sdw
  */
 public class OpHomeSkillCondition implements ISkillCondition
 {
 	private final ResidenceType _type;
 	
+	/**
+	 * Creates a new {@code OpHomeSkillCondition} instance.<br>
+	 * This constructor initializes the condition using provided parameters.<br>
+	 * It extracts the residence type from the input set.
+	 * @param params The {@code StatSet} containing the required configuration data.
+	 */
 	public OpHomeSkillCondition(StatSet params)
 	{
 		_type = params.getEnum("type", ResidenceType.class);
 	}
 	
+	/**
+	 * Checks if the caster meets the requirements to use a specific skill.<br>
+	 * This method verifies ownership of a residence based on the configured type.<br>
+	 * It returns {@code true} only if the player belongs to a clan with the required property.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

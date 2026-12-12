@@ -24,8 +24,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -46,8 +46,11 @@ import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic and scripts for the {@code ValakasTemple} instance.<br>
+ * It manages specific events, NPC behaviors, and player interactions within this zone.
  * @author Index
  */
 public class ValakasTemple extends InstanceScript
@@ -88,6 +91,11 @@ public class ValakasTemple extends InstanceScript
 		22494,
 	};
 	
+	/**
+	 * Private constructor for the {@code ValakasTemple} class.<br>
+	 * It initializes the instance ID and registers necessary event listeners.<br>
+	 * This method sets up kill events for specific monsters like {@code HUGE_IFRIT}.
+	 */
 	private ValakasTemple()
 	{
 		super(VALAKAS_TEMPLE_INSTANCE_ID);
@@ -99,6 +107,76 @@ public class ValakasTemple extends InstanceScript
 		addKillId(MONSTER_IDs);
 	}
 	
+	/**
+	 * Handles the delayed spawns, messages and status changes of the instance.
+	 * @param event The name of the timer triggered.
+	 * @param params The {@code Instance} of the timer.
+	 * @param npc Always {@code null}.
+	 * @param player The first {@code Player} of the instance, or the {@code Player} who created it.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance world = params.getObject("world", Instance.class);
+		switch (event)
+		{
+			case "SEND_MESSAGE_ON_SCREEN":
+			{
+				sendMessageOnScreen(world, NpcStringId.OVER_HERE_PLEASE_HELP_ME);
+				break;
+			}
+			case "SPAWN_MONSTERS_CENTER":
+			{
+				world.spawnGroup("monsters_from_gate_center");
+				break;
+			}
+			case "SPAWN_MONSTERS_CENTER_02":
+			{
+				world.spawnGroup("monsters_from_gate_center_02");
+				break;
+			}
+			case "SPAWN_MONSTERS_TOMB":
+			{
+				world.spawnGroup("monsters_from_gate_tomb");
+				break;
+			}
+			case "SET_KILL_LAST_IFRIT":
+			{
+				world.setStatus(KILL_LAST_IFRIT);
+				break;
+			}
+			case "REMOVE_EVENTS":
+			{
+				removeEventsFromInstance(world);
+				break;
+			}
+			case "SPAWN_BOSS":
+			{
+				spawnBoss(world);
+				break;
+			}
+			case "SPAWN_MONSTERS_LAST":
+			{
+				world.spawnGroup("monsters_from_gate_last");
+				break;
+			}
+			default:
+			{
+				// Left or right monsters, named after the spectator side.
+				if (event.startsWith("SPAWN_MONSTERS_"))
+				{
+					world.spawnGroup(event.equals("SPAWN_MONSTERS_" + LEFT_SPECTATOR) ? "monsters_from_gate_left" : "monsters_from_gate_right");
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles changes to the status of an instance.<br>
+	 * This method updates the instance state based on specific events like killing bosses or opening gates.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current status and world data.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance world = event.getWorld();
@@ -163,6 +241,14 @@ public class ValakasTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It updates the instance status based on which specific NPC was defeated.<br>
+	 * The logic checks for specific IDs like {@code OBSERVATION_DEVICE}, {@code HUGE_IFRIT}, and {@code LAST_IFRIT}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the NPC was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -176,11 +262,12 @@ public class ValakasTemple extends InstanceScript
 		{
 			case OBSERVATION_DEVICE:
 			{
-				if (world.getStatus() == KILL_OBSERVATION_DEVICE_CENTER)
+				final int status = world.getStatus();
+				if (status == KILL_OBSERVATION_DEVICE_CENTER)
 				{
 					world.setStatus(KILL_MONSTERS_CENTER);
 				}
-				else if ((world.getStatus() == KILL_OBSERVATION_DEVICE_TOMB) && (npc.getScriptValue() == TOMB_SPECTATOR))
+				else if ((status == KILL_OBSERVATION_DEVICE_TOMB) && (npc.getScriptValue() == TOMB_SPECTATOR))
 				{
 					world.setStatus(KILL_TOMB);
 				}
@@ -208,11 +295,12 @@ public class ValakasTemple extends InstanceScript
 			}
 			default:
 			{
-				if ((world.getStatus() == SAVE_HERMIT) && world.getAliveNpcs(MONSTER_IDs).isEmpty())
+				final int status = world.getStatus();
+				if ((status == SAVE_HERMIT) && world.getAliveNpcs(MONSTER_IDs).isEmpty())
 				{
 					world.setStatus(KILL_OBSERVATION_DEVICE_CENTER);
 				}
-				else if (world.getStatus() == KILL_MONSTERS_CENTER)
+				else if (status == KILL_MONSTERS_CENTER)
 				{
 					if (npc.getSpawn().getNpcSpawnTemplate().getGroup().getName().equalsIgnoreCase("monsters_from_gate_center"))
 					{
@@ -226,7 +314,7 @@ public class ValakasTemple extends InstanceScript
 						}
 					}
 				}
-				else if (world.getStatus() == KILL_LEFT_OR_RIGHT)
+				else if (status == KILL_LEFT_OR_RIGHT)
 				{
 					world.setStatus(KILL_OBSERVATION_DEVICE_TOMB);
 				}
@@ -235,6 +323,13 @@ public class ValakasTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance of the Valakas Temple is created.<br>
+	 * It initializes specific NPC parameters and sets up initial world states.<br>
+	 * It also configures monster behaviors and schedules a message for the player.
+	 * @param world The {@code Instance} object representing the newly created world.
+	 * @param player The {@code Player} who triggered the instance creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance world, Player player)
 	{
@@ -278,11 +373,18 @@ public class ValakasTemple extends InstanceScript
 			addAttackDesire(monster, hermitInInstance);
 		}
 		
-		ThreadPool.schedule(() -> sendMessageOnScreen(world, NpcStringId.OVER_HERE_PLEASE_HELP_ME), 3000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SEND_MESSAGE_ON_SCREEN", params, 3000, null, player);
 		
 		super.onInstanceCreated(world, player);
 	}
 	
+	/**
+	 * Spawns specific groups for the second status of an instance.<br>
+	 * This method handles the spawning of the gate and spectator areas.
+	 * @param world The {@code Instance} where the groups will be spawned.
+	 */
 	private static void setSecondStatusForInstance(Instance world)
 	{
 		// KILL_OBSERVATION_DEVICE_CENTER
@@ -290,13 +392,25 @@ public class ValakasTemple extends InstanceScript
 		world.spawnGroup("spectator_center");
 	}
 	
-	private static void setThirdStatusForInstance(Instance world)
+	/**
+	 * Schedules the spawning of specific monster groups.<br>
+	 * These monsters appear after a delay of {@code 6000} milliseconds.
+	 * @param world The {@code Instance} where the monsters will be spawned.
+	 */
+	private void setThirdStatusForInstance(Instance world)
 	{
 		// KILL_MONSTERS_CENTER
-		ThreadPool.schedule(() -> world.spawnGroup("monsters_from_gate_center"), 6_000);
-		ThreadPool.schedule(() -> world.spawnGroup("monsters_from_gate_center_02"), 6_000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_MONSTERS_CENTER", params, 6_000, null, world.getFirstPlayer());
+		startScriptTimer("SPAWN_MONSTERS_CENTER_02", params, 6_000, null, world.getFirstPlayer());
 	}
 	
+	/**
+	 * Spawns the raid boss group in the center of the instance.<br>
+	 * Sends a specific message to all players on their screen.
+	 * @param world The {@code Instance} where the action occurs.
+	 */
 	private static void setFourthStatusForInstance(Instance world)
 	{
 		// KILL_IFRIT_CENTER
@@ -304,6 +418,12 @@ public class ValakasTemple extends InstanceScript
 		sendMessageOnScreen(world, NpcStringId.WHO_YOU_ARE_HOW_DARE_YOU_INVADE_THE_TEMPLE_OF_THE_GREAT_VALAKAS);
 	}
 	
+	/**
+	 * Spawns specific NPC groups for the fifth instance status.<br>
+	 * This method handles the spawning of spectator NPCs and gates.<br>
+	 * It assigns script values to identify left and right spectators.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 */
 	private static void setFifthStatusForInstance(Instance world)
 	{
 		// KILL_LEFT_OR_RIGHT
@@ -315,6 +435,11 @@ public class ValakasTemple extends InstanceScript
 		npcRight.setScriptValue(RIGHT_SPECTATOR);
 	}
 	
+	/**
+	 * Updates the instance to its sixth status.<br>
+	 * This method spawns a spectator NPC and activates the gate of legion tomb.
+	 * @param world The {@code Instance} object to modify.
+	 */
 	private static void setSixthStatusForInstance(Instance world)
 	{
 		// KILL_OBSERVATION_DEVICE_TOMB
@@ -323,12 +448,25 @@ public class ValakasTemple extends InstanceScript
 		world.spawnGroup("gate_of_legion_tomb");
 	}
 	
-	private static void setSeventhStatusForInstance(Instance world)
+	/**
+	 * Schedules the spawning of a specific monster group.<br>
+	 * This action occurs after a delay of {@code 6000} milliseconds.
+	 * @param world The {@code Instance} where the monsters will be spawned.
+	 */
+	private void setSeventhStatusForInstance(Instance world)
 	{
 		// KILL_TOMB
-		ThreadPool.schedule(() -> world.spawnGroup("monsters_from_gate_tomb"), 6_000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_MONSTERS_TOMB", params, 6_000, null, world.getFirstPlayer());
 	}
 	
+	/**
+	 * Sets the eighth status for a specific instance.<br>
+	 * This method spawns a dummy {@code Ifrit} and other NPCs.<br>
+	 * The dummy {@code Ifrit} is set to be immobilized.
+	 * @param world The {@code Instance} where the status will be applied.
+	 */
 	private static void setEightStatusForInstance(Instance world)
 	{
 		// GOTO_DUMMY_IFRIT
@@ -337,18 +475,33 @@ public class ValakasTemple extends InstanceScript
 		world.spawnGroup("hermit_02");
 	}
 	
-	private static void setNineStatusForInstance(Instance world)
+	/**
+	 * Updates the instance status to the ninth stage.<br>
+	 * Sends a specific event packet to all players in the {@code Instance}.<br>
+	 * Schedules a status change to {@code KILL_LAST_IFRIT} after 15000 milliseconds.
+	 * @param world The {@code Instance} to update.
+	 */
+	private void setNineStatusForInstance(Instance world)
 	{
 		// OPEN_GATE_TIMER
 		world.getPlayers().forEach(player -> player.sendPacket(new OnEventTrigger(ValakasTemple.EVENT_ID_PLAYER_CIRCLE, true)));
-		ThreadPool.schedule(() -> world.setStatus(KILL_LAST_IFRIT), 15_000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SET_KILL_LAST_IFRIT", params, 15_000, null, world.getFirstPlayer());
 	}
 	
-	private static void setTenStatusForInstance(Instance world)
+	/**
+	 * Enables the boss circle for the Kill Last Ifrit event.<br>
+	 * Teleports players to random locations and spawns clones of them.<br>
+	 * Limits the number of spawned clones to a maximum of 8.
+	 * @param world The {@code Instance} where these actions occur.
+	 */
+	private void setTenStatusForInstance(Instance world)
 	{
-		// KILL_LAST_IFRIT
-		// Enable boss circle.
-		ThreadPool.schedule(() -> removeEventsFromInstance(world), 15_000);
+		// Enable the boss circle for Kill Last Ifrit.
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("REMOVE_EVENTS", params, 15_000, null, world.getFirstPlayer());
 		world.getPlayers().forEach(player -> player.sendPacket(new OnEventTrigger(ValakasTemple.EVENT_ID_BOSS_CIRCLE, true)));
 		
 		// Make list of players inside.
@@ -372,13 +525,19 @@ public class ValakasTemple extends InstanceScript
 				break;
 			}
 			
-			clone.setCloneObjId(players.get(counter).getObjectId());
-			clone.setName(players.get(counter).getAppearance().getVisibleName());
+			final Player targetPlayer = players.get(counter);
+			clone.setCloneObjId(targetPlayer.getObjectId());
+			clone.setName(targetPlayer.getAppearance().getVisibleName());
 			clone.broadcastInfo();
 			counter += 1;
 		}
 	}
 	
+	/**
+	 * Sets the eleventh status for a specific instance.<br>
+	 * This method spawns the {@code hermit_03} group and finishes the instance.
+	 * @param world The {@code Instance} to update.
+	 */
 	private static void setElevenStatusForInstance(Instance world)
 	{
 		// FINISH_INSTANCE
@@ -386,39 +545,81 @@ public class ValakasTemple extends InstanceScript
 		world.finishInstance();
 	}
 	
-	private static void removeEventsFromInstance(Instance world)
+	/**
+	 * Clears specific events from the provided instance.<br>
+	 * This method is used to reset the state of an {@code Instance}.<br>
+	 * It also triggers a delayed boss spawn after a delay.
+	 * @param world The {@code Instance} to clean up.
+	 */
+	private void removeEventsFromInstance(Instance world)
 	{
 		world.despawnGroup("dummy_ifrit");
 		runRemoveEventsFromInstance(world);
-		ThreadPool.schedule(() -> spawnBoss(world), 15000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_BOSS", params, 15000, null, world.getFirstPlayer());
 	}
 	
+	/**
+	 * Executes the logic to disable specific events for an instance.<br>
+	 * It sets the {@code IS_REMOVED_EVENTS} parameter to {@code true}.<br>
+	 * It also sends packets to all players in the world to clear circle events.
+	 * @param world The {@code Instance} where events should be removed.
+	 */
 	private static void runRemoveEventsFromInstance(Instance world)
 	{
 		world.getParameters().set(IS_REMOVED_EVENTS, true);
-		world.getPlayers().forEach(player -> player.sendPacket(new OnEventTrigger(ValakasTemple.EVENT_ID_PLAYER_CIRCLE, false)));
-		world.getPlayers().forEach(player -> player.sendPacket(new OnEventTrigger(ValakasTemple.EVENT_ID_BOSS_CIRCLE, false)));
+		final Set<Player> players = world.getPlayers();
+		players.forEach(player -> player.sendPacket(new OnEventTrigger(ValakasTemple.EVENT_ID_PLAYER_CIRCLE, false)));
+		players.forEach(player -> player.sendPacket(new OnEventTrigger(ValakasTemple.EVENT_ID_BOSS_CIRCLE, false)));
 	}
 	
-	private static void spawnBoss(Instance world)
+	/**
+	 * Spawns the final boss and related monsters in the instance.<br>
+	 * This method opens the boss door and schedules monster spawns.
+	 * @param world The {@code Instance} where the entities will be spawned.
+	 */
+	private void spawnBoss(Instance world)
 	{
 		world.openCloseDoor(BOSS_DOOR_ID, true);
 		world.spawnGroup("raid_boss_last");
-		ThreadPool.schedule(() -> world.spawnGroup("monsters_from_gate_last"), 15000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_MONSTERS_LAST", params, 15000, null, world.getFirstPlayer());
 	}
 	
-	private static void spawnMonsterLeftOrRight(Instance world, int side)
+	/**
+	 * Spawns a group of monsters based on the specified side.<br>
+	 * This method schedules the spawn to occur after a delay of {@code 6000} milliseconds.
+	 * @param world The {@code Instance} where the monsters will be spawned.
+	 * @param side An integer representing which side to use for spawning.
+	 */
+	private void spawnMonsterLeftOrRight(Instance world, int side)
 	{
-		final String spawnGroupName = side == LEFT_SPECTATOR ? "monsters_from_gate_left" : "monsters_from_gate_right";
-		ThreadPool.schedule(() -> world.spawnGroup(spawnGroupName), 6000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("SPAWN_MONSTERS_" + side, params, 6000, null, world.getFirstPlayer());
 	}
 	
+	/**
+	 * Displays a specific message on the screen for all players in an instance.<br>
+	 * This method creates an {@code ExShowScreenMessage} and sends it to every player.
+	 * @param world The {@code Instance} where the message will be displayed.
+	 * @param npcId The {@code NpcStringId} used to identify the message content.
+	 */
 	private static void sendMessageOnScreen(Instance world, NpcStringId npcId)
 	{
 		final ExShowScreenMessage screenMessage = new ExShowScreenMessage(npcId, ExShowScreenMessage.TOP_CENTER, 10000, true);
 		world.getPlayers().forEach(player -> player.sendPacket(screenMessage));
 	}
 	
+	/**
+	 * This method handles the logic when a creature is teleported.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * It verifies if the player is inside the correct instance world.<br>
+	 * If conditions are met, it sends specific event packets to the player.
+	 * @param event The {@code OnCreatureTeleported} event containing the teleport data.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_TELEPORTED)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onCreatureTeleported(OnCreatureTeleported event)
@@ -442,6 +643,11 @@ public class ValakasTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ValakasTemple} class.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new ValakasTemple();

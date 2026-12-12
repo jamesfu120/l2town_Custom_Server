@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10329_BackupSeekers;
 
@@ -32,7 +36,7 @@ import quests.Q10328_RequestToSealTheEvilFragment.Q10328_RequestToSealTheEvilFra
 
 /**
  * Backup Seekers (10329)
- * @author Gladicek
+ * @author Gladicek, Trevor The Third
  */
 public class Q10329_BackupSeekers extends Quest
 {
@@ -74,6 +78,13 @@ public class Q10329_BackupSeekers extends Quest
 	// Misc
 	private static final int MAX_LEVEL = 20;
 	
+	// Rewards
+	private static final int EXP_REWARD = 16900;
+	private static final int SP_REWARD = 5;
+	private static final int ADENA_REWARD = 25000;
+	private static final int RINGS_REWARD = 2;
+	private static final int NECKLACE_REWARD = 1;
+	
 	public Q10329_BackupSeekers()
 	{
 		super(10329);
@@ -104,12 +115,19 @@ public class Q10329_BackupSeekers extends Quest
 			}
 			case "30565-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				qs.setMemoState(1);
 				final Npc bart = addSpawn(BART, BART_SPAWN_1, false, 300000);
 				bart.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_GUIDE_YOU_FOLLOW_ME);
-				startQuestTimer("MOVE_DELAY", 500, bart, player);
+				startScriptTimer("MOVE_DELAY", 500, bart, player);
 				break;
 			}
 			case "33448-02.html":
@@ -117,15 +135,39 @@ public class Q10329_BackupSeekers extends Quest
 				if (qs.isStarted())
 				{
 					showOnScreenMsg(player, NpcStringId.ACCESSORIES_HAVE_BEEN_ADDED_TO_YOUR_INVENTORY, ExShowScreenMessage.TOP_CENTER, 4500);
-					giveAdena(player, 25000, true);
-					giveItems(player, RING_OF_KNOWLEDGE, 2);
-					giveItems(player, NECKLACE_OF_KNOWLEDGE, 1);
-					addExpAndSp(player, 16900, 5);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					giveItems(player, RING_OF_KNOWLEDGE, RINGS_REWARD);
+					giveItems(player, NECKLACE_OF_KNOWLEDGE, NECKLACE_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
 				break;
 			}
+			case "RESPAWN_BART":
+			{
+				qs.setMemoState(2);
+				final Npc bart = addSpawn(BART, BART_SPAWN_2, false, 300000);
+				bart.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_GUIDE_YOU_FOLLOW_ME);
+				startScriptTimer("MOVE_DELAY", 500, bart, player);
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "CHECK_PLAYER":
 			{
 				final Player owner = npc.getSummoner().asPlayer();
@@ -142,7 +184,7 @@ public class Q10329_BackupSeekers extends Quest
 								if (loc_index == 5)
 								{
 									npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TALK_TO_THAT_APPRENTICE_AND_GET_ON_KUKURI);
-									startQuestTimer("DELETE_NPC", 2000, npc, owner);
+									startScriptTimer("DELETE_NPC", 2000, npc, owner);
 									break;
 								}
 								
@@ -154,7 +196,7 @@ public class Q10329_BackupSeekers extends Quest
 								if (loc_index == 11)
 								{
 									npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THIS_IS_IT_FOR_ME);
-									startQuestTimer("DELETE_NPC", 2000, npc, owner);
+									startScriptTimer("DELETE_NPC", 2000, npc, owner);
 									break;
 								}
 								
@@ -173,7 +215,7 @@ public class Q10329_BackupSeekers extends Quest
 							break;
 						}
 						
-						startQuestTimer("CHECK_PLAYER", 1200, npc, owner);
+						startScriptTimer("CHECK_PLAYER", 1200, npc, owner);
 						if (getRandom(100) < 10)
 						{
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_KID_HURRY_UP_AND_FOLLOW_ME);
@@ -217,17 +259,7 @@ public class Q10329_BackupSeekers extends Quest
 				npc.deleteMe();
 				break;
 			}
-			case "RESPAWN_BART":
-			{
-				qs.setMemoState(2);
-				final Npc bart = addSpawn(BART, BART_SPAWN_2, false, 300000);
-				bart.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.I_WILL_GUIDE_YOU_FOLLOW_ME);
-				startQuestTimer("MOVE_DELAY", 500, bart, player);
-				break;
-			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -239,7 +271,7 @@ public class Q10329_BackupSeekers extends Quest
 			npc.setHeading(LocationUtil.calculateHeadingFrom(npc, owner));
 			npc.broadcastPacket(new ExRotation(npc.getObjectId(), npc.getHeading()));
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HEY_KID_HURRY_UP_AND_FOLLOW_ME);
-			startQuestTimer("CHECK_PLAYER", 1200, npc, owner);
+			startScriptTimer("CHECK_PLAYER", 1200, npc, owner);
 		}
 	}
 	

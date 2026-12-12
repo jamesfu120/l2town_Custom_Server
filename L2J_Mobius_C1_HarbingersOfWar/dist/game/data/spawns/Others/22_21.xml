@@ -1,0 +1,1262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="party_t22_21_001">
+		<territories>
+			<territory name="party_t22_21_001" minZ="-3216" maxZ="-2816">
+				<node x="82772" y="117288" />
+				<node x="84520" y="116684" />
+				<node x="86604" y="120160" />
+				<node x="84308" y="121296" />
+				<node x="82968" y="120048" />
+			</territory>
+		</territories>
+		<npc id="20758" count="3" respawnTime="1800sec" /> <!-- Dragon Bearer Chief -->
+	</spawn>
+	<spawn name="party_t22_21_002">
+		<territories>
+			<territory name="party_t22_21_002" minZ="-3128" maxZ="-2728">
+				<node x="91012" y="117764" />
+				<node x="94232" y="118428" />
+				<node x="91412" y="120812" />
+				<node x="89572" y="120412" />
+			</territory>
+		</territories>
+		<npc id="20758" count="2" respawnTime="1500sec" /> <!-- Dragon Bearer Chief -->
+	</spawn>
+	<spawn name="party_t22_21_003">
+		<territories>
+			<territory name="party_t22_21_003" minZ="-3120" maxZ="-2720">
+				<node x="87852" y="118920" />
+				<node x="90168" y="118948" />
+				<node x="89592" y="120408" />
+				<node x="87912" y="121356" />
+				<node x="85920" y="120868" />
+			</territory>
+		</territories>
+		<npc id="20758" count="3" respawnTime="1500sec" /> <!-- Dragon Bearer Chief -->
+	</spawn>
+	<spawn name="party_t22_21_004">
+		<territories>
+			<territory name="party_t22_21_004" minZ="-3312" maxZ="-2912">
+				<node x="87004" y="106784" />
+				<node x="89464" y="105468" />
+				<node x="92116" y="108044" />
+				<node x="88652" y="108780" />
+			</territory>
+		</territories>
+		<npc id="20758" count="3" respawnTime="1500sec" /> <!-- Dragon Bearer Chief -->
+	</spawn>
+	<spawn name="party_t22_21_005">
+		<territories>
+			<territory name="party_t22_21_005" minZ="-3256" maxZ="-2856">
+				<node x="84532" y="107592" />
+				<node x="86896" y="106780" />
+				<node x="88316" y="108444" />
+				<node x="84628" y="109220" />
+			</territory>
+		</territories>
+		<npc id="20758" count="2" respawnTime="1800sec" /> <!-- Dragon Bearer Chief -->
+	</spawn>
+	<spawn name="party_t22_21_006">
+		<territories>
+			<territory name="party_t22_21_006" minZ="-3224" maxZ="-2824">
+				<node x="92196" y="111400" />
+				<node x="94672" y="112492" />
+				<node x="93784" y="114876" />
+				<node x="91768" y="114808" />
+				<node x="89844" y="112728" />
+			</territory>
+		</territories>
+		<npc id="20758" count="4" respawnTime="1200sec" /> <!-- Dragon Bearer Chief -->
+	</spawn>
+	<spawn name="giran_t22_21_001">
+		<territories>
+			<territory name="giran_t22_21_001" minZ="-3801" maxZ="-3351">
+				<node x="65705" y="98441" />
+				<node x="67297" y="98461" />
+				<node x="68501" y="102329" />
+				<node x="65633" y="103109" />
+			</territory>
+		</territories>
+		<npc id="20550" count="2" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="2" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_002">
+		<territories>
+			<territory name="giran_t22_21_002" minZ="-3769" maxZ="-3319">
+				<node x="67972" y="98480" />
+				<node x="72148" y="98480" />
+				<node x="71984" y="103092" />
+				<node x="69052" y="101912" />
+				<node x="68044" y="99840" />
+			</territory>
+		</territories>
+		<npc id="20550" count="2" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="2" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_003">
+		<territories>
+			<territory name="giran_t22_21_003" minZ="-3755" maxZ="-3305">
+				<node x="65656" y="103135" />
+				<node x="67144" y="102679" />
+				<node x="67676" y="105859" />
+				<node x="67248" y="107055" />
+				<node x="65660" y="106551" />
+			</territory>
+		</territories>
+		<npc id="20550" count="2" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="2" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="gludio_t22_21_004">
+		<territories>
+			<territory name="gludio_t22_21_004" minZ="-3800" maxZ="-3350">
+				<node x="70142" y="102378" />
+				<node x="71430" y="102906" />
+				<node x="71290" y="105682" />
+				<node x="69978" y="105042" />
+			</territory>
+		</territories>
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="1" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_005">
+		<territories>
+			<territory name="giran_t22_21_005" minZ="-3771" maxZ="-3321">
+				<node x="71274" y="105820" />
+				<node x="71862" y="107572" />
+				<node x="71714" y="111584" />
+				<node x="70538" y="111400" />
+				<node x="70138" y="109668" />
+				<node x="70214" y="108284" />
+			</territory>
+		</territories>
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="2" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_006">
+		<territories>
+			<territory name="giran_t22_21_006" minZ="-3783" maxZ="-3333">
+				<node x="69820" y="105041" />
+				<node x="71216" y="105753" />
+				<node x="70352" y="107693" />
+				<node x="67904" y="106813" />
+				<node x="68060" y="106085" />
+			</territory>
+		</territories>
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="1" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_007">
+		<territories>
+			<territory name="giran_t22_21_007" minZ="-3793" maxZ="-3343">
+				<node x="67857" y="106843" />
+				<node x="68529" y="107087" />
+				<node x="68605" y="112075" />
+				<node x="67073" y="109203" />
+			</territory>
+		</territories>
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="1" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_008">
+		<territories>
+			<territory name="giran_t22_21_008" minZ="-3797" maxZ="-2997">
+				<node x="65714" y="109155" />
+				<node x="66162" y="108775" />
+				<node x="67538" y="110619" />
+				<node x="68306" y="112563" />
+				<node x="65654" y="112675" />
+			</territory>
+		</territories>
+		<npc id="20550" count="2" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="2" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_009">
+		<territories>
+			<territory name="giran_t22_21_009" minZ="-3779" maxZ="-3329">
+				<node x="70534" y="111635" />
+				<node x="71530" y="111839" />
+				<node x="71414" y="115727" />
+				<node x="69874" y="116751" />
+				<node x="68398" y="114699" />
+				<node x="68734" y="113339" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_010">
+		<territories>
+			<territory name="giran_t22_21_010" minZ="-3797" maxZ="-3347">
+				<node x="67090" y="112544" />
+				<node x="68250" y="112520" />
+				<node x="67970" y="114776" />
+				<node x="65634" y="114776" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_011">
+		<territories>
+			<territory name="giran_t22_21_011" minZ="-3768" maxZ="-3318">
+				<node x="65682" y="114866" />
+				<node x="67978" y="114842" />
+				<node x="69602" y="116942" />
+				<node x="70134" y="118222" />
+				<node x="66946" y="118534" />
+				<node x="65650" y="117478" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="2" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_012">
+		<territories>
+			<territory name="giran_t22_21_012" minZ="-3754" maxZ="-3304">
+				<node x="69914" y="116750" />
+				<node x="71642" y="115550" />
+				<node x="73122" y="116870" />
+				<node x="70442" y="117694" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_013">
+		<territories>
+			<territory name="giran_t22_21_013" minZ="-3786" maxZ="-3286">
+				<node x="66988" y="118637" />
+				<node x="70184" y="118301" />
+				<node x="70340" y="119929" />
+				<node x="69528" y="121993" />
+				<node x="65700" y="122297" />
+				<node x="65728" y="119693" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="2" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_014">
+		<territories>
+			<territory name="giran_t22_21_014" minZ="-3715" maxZ="-3265">
+				<node x="70832" y="118524" />
+				<node x="72252" y="118344" />
+				<node x="71904" y="122708" />
+				<node x="70832" y="122628" />
+				<node x="70480" y="121324" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_015">
+		<territories>
+			<territory name="giran_t22_21_015" minZ="-3818" maxZ="-3368">
+				<node x="70898" y="124643" />
+				<node x="71906" y="124539" />
+				<node x="72658" y="125283" />
+				<node x="71550" y="128179" />
+				<node x="70810" y="128119" />
+				<node x="70070" y="126215" />
+			</territory>
+		</territories>
+		<npc id="20176" count="1" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_016">
+		<territories>
+			<territory name="giran_t22_21_016" minZ="-3834" maxZ="-3384">
+				<node x="65802" y="122257" />
+				<node x="66662" y="122197" />
+				<node x="66886" y="128953" />
+				<node x="65638" y="126785" />
+			</territory>
+		</territories>
+		<npc id="20176" count="2" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="1" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_017">
+		<territories>
+			<territory name="giran_t22_21_017" minZ="-3827" maxZ="-3377">
+				<node x="65660" y="130212" />
+				<node x="67032" y="128996" />
+				<node x="68904" y="130892" />
+				<node x="65676" y="130840" />
+			</territory>
+		</territories>
+		<npc id="20176" count="1" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_018">
+		<territories>
+			<territory name="giran_t22_21_018" minZ="-3809" maxZ="-3209">
+				<node x="70830" y="129021" />
+				<node x="72214" y="129373" />
+				<node x="72162" y="130821" />
+				<node x="70398" y="130801" />
+			</territory>
+		</territories>
+		<npc id="20176" count="1" respawnTime="95sec" /> <!-- Wyrm -->
+		<npc id="20550" count="1" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+	</spawn>
+	<spawn name="giran_t22_21_019">
+		<territories>
+			<territory name="giran_t22_21_019" minZ="-3723" maxZ="-2623">
+				<node x="72418" y="98496" />
+				<node x="83374" y="98492" />
+				<node x="83322" y="99936" />
+				<node x="76586" y="103888" />
+				<node x="72330" y="100660" />
+			</territory>
+		</territories>
+		<npc id="20550" count="5" respawnTime="95sec" /> <!-- Guardian Basilisk -->
+		<npc id="20551" count="6" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="7" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_020">
+		<territories>
+			<territory name="giran_t22_21_020" minZ="-3028" maxZ="-1928">
+				<node x="76528" y="106423" />
+				<node x="78356" y="107943" />
+				<node x="77128" y="111279" />
+				<node x="75244" y="113587" />
+				<node x="74128" y="110479" />
+			</territory>
+		</territories>
+		<npc id="20552" count="3" respawnTime="95sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="4" respawnTime="95sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn name="giran_t22_21_021">
+		<territories>
+			<territory name="giran_t22_21_021" minZ="-3632" maxZ="-2532">
+				<node x="76619" y="103981" />
+				<node x="79479" y="102317" />
+				<node x="82167" y="106633" />
+				<node x="78367" y="107569" />
+				<node x="76467" y="106281" />
+			</territory>
+		</territories>
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="3" respawnTime="95sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="3" respawnTime="95sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn name="giran_t22_21_022">
+		<territories>
+			<territory name="giran_t22_21_022" minZ="-3701" maxZ="-2201">
+				<node x="79721" y="102334" />
+				<node x="83565" y="99958" />
+				<node x="88589" y="101742" />
+				<node x="82093" y="106238" />
+			</territory>
+		</territories>
+		<npc id="20551" count="3" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="5" respawnTime="95sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="2" respawnTime="95sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn name="giran_t22_21_023">
+		<territories>
+			<territory name="giran_t22_21_023" minZ="-3683" maxZ="-2983">
+				<node x="83445" y="98536" />
+				<node x="90721" y="98476" />
+				<node x="90221" y="101376" />
+				<node x="88553" y="101756" />
+				<node x="83393" y="99900" />
+			</territory>
+		</territories>
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="4" respawnTime="95sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="2" respawnTime="95sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn name="giran_t22_21_024">
+		<territories>
+			<territory name="giran_t22_21_024" minZ="-3784" maxZ="-2284">
+				<node x="90882" y="98515" />
+				<node x="97914" y="98555" />
+				<node x="97966" y="105507" />
+				<node x="93322" y="105467" />
+				<node x="92170" y="104391" />
+				<node x="90662" y="100743" />
+			</territory>
+		</territories>
+		<npc id="20551" count="5" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="9" respawnTime="95sec" /> <!-- Fettered Soul -->
+		<npc id="20553" count="6" respawnTime="95sec" /> <!-- Windsus -->
+	</spawn>
+	<spawn name="giran_t22_21_025">
+		<territories>
+			<territory name="giran_t22_21_025" minZ="-3768" maxZ="-2768">
+				<node x="77314" y="126835" />
+				<node x="84606" y="128571" />
+				<node x="85722" y="130791" />
+				<node x="75526" y="130695" />
+			</territory>
+		</territories>
+		<npc id="20249" count="4" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20269" count="4" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="5" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_026">
+		<territories>
+			<territory name="giran_t22_21_026" minZ="-3880" maxZ="-2430">
+				<node x="85341" y="129445" />
+				<node x="97953" y="128097" />
+				<node x="97721" y="130709" />
+				<node x="86209" y="130777" />
+			</territory>
+		</territories>
+		<npc id="20267" count="4" respawnTime="95sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="4" respawnTime="95sec" /> <!-- Breka Orc Archer -->
+		<npc id="20271" count="5" respawnTime="95sec" /> <!-- Breka Orc Warrior -->
+	</spawn>
+	<spawn name="giran_t22_21_027">
+		<territories>
+			<territory name="giran_t22_21_027" minZ="-2916" maxZ="-2316">
+				<node x="76101" y="121849" />
+				<node x="78345" y="122737" />
+				<node x="79049" y="125485" />
+				<node x="75905" y="125625" />
+				<node x="75181" y="123885" />
+			</territory>
+		</territories>
+		<npc id="20249" count="2" respawnTime="95sec" /> <!-- Turak Bugbear Warrior -->
+		<npc id="20269" count="1" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="3" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_028">
+		<territories>
+			<territory name="giran_t22_21_028" minZ="-2403" maxZ="-2003">
+				<node x="77932" y="120264" />
+				<node x="80104" y="119800" />
+				<node x="80792" y="122540" />
+				<node x="79252" y="122776" />
+				<node x="77168" y="121180" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="3" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_029">
+		<territories>
+			<territory name="giran_t22_21_029" minZ="-2356" maxZ="-1956">
+				<node x="79164" y="122916" />
+				<node x="80864" y="122668" />
+				<node x="83788" y="123808" />
+				<node x="81900" y="125160" />
+				<node x="80088" y="124628" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="3" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_030">
+		<territories>
+			<territory name="giran_t22_21_030" minZ="-2885" maxZ="-2485">
+				<node x="79654" y="125828" />
+				<node x="82674" y="126260" />
+				<node x="81958" y="127020" />
+				<node x="80530" y="127132" />
+			</territory>
+		</territories>
+		<npc id="20269" count="1" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="2" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_031">
+		<territories>
+			<territory name="giran_t22_21_031" minZ="-2730" maxZ="-2330">
+				<node x="83873" y="124875" />
+				<node x="85917" y="125487" />
+				<node x="85373" y="126891" />
+				<node x="82661" y="126067" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="3" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_032">
+		<territories>
+			<territory name="giran_t22_21_032" minZ="-2654" maxZ="-2254">
+				<node x="85987" y="125556" />
+				<node x="87359" y="125032" />
+				<node x="90511" y="126864" />
+				<node x="85883" y="127632" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="3" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_033">
+		<territories>
+			<territory name="giran_t22_21_033" minZ="-2517" maxZ="-1917">
+				<node x="88309" y="123762" />
+				<node x="89549" y="123994" />
+				<node x="89437" y="126066" />
+				<node x="87541" y="124978" />
+			</territory>
+		</territories>
+		<npc id="20269" count="1" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="2" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_034">
+		<territories>
+			<territory name="giran_t22_21_034" minZ="-2501" maxZ="-1901">
+				<node x="89835" y="125018" />
+				<node x="91231" y="124898" />
+				<node x="91527" y="125458" />
+				<node x="90571" y="126430" />
+				<node x="89907" y="125942" />
+			</territory>
+		</territories>
+		<npc id="20269" count="1" respawnTime="95sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="2" respawnTime="95sec" /> <!-- Breka Orc Overlord -->
+	</spawn>
+	<spawn name="giran_t22_21_035">
+		<territories>
+			<territory name="giran_t22_21_035" minZ="-2770" maxZ="-2270">
+				<node x="93950" y="122833" />
+				<node x="94570" y="123417" />
+				<node x="94466" y="125521" />
+				<node x="93170" y="126373" />
+				<node x="91574" y="125445" />
+				<node x="91058" y="124177" />
+				<node x="92742" y="122761" />
+			</territory>
+		</territories>
+		<npc id="20267" count="2" respawnTime="95sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="1" respawnTime="95sec" /> <!-- Breka Orc Archer -->
+		<npc id="20271" count="3" respawnTime="95sec" /> <!-- Breka Orc Warrior -->
+	</spawn>
+	<spawn name="giran_t22_21_036">
+		<territories>
+			<territory name="giran_t22_21_036" minZ="-1769" maxZ="-1269">
+				<node x="95855" y="120670" />
+				<node x="98063" y="121786" />
+				<node x="97999" y="125610" />
+				<node x="95111" y="125178" />
+				<node x="94955" y="121514" />
+			</territory>
+		</territories>
+		<npc id="20267" count="3" respawnTime="95sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="1" respawnTime="95sec" /> <!-- Breka Orc Archer -->
+		<npc id="20271" count="3" respawnTime="95sec" /> <!-- Breka Orc Warrior -->
+	</spawn>
+	<spawn name="giran_t22_21_037">
+		<territories>
+			<territory name="giran_t22_21_037" minZ="-3612" maxZ="-2812">
+				<node x="93476" y="99768" />
+				<node x="96388" y="100700" />
+				<node x="96228" y="103236" />
+				<node x="93680" y="103496" />
+				<node x="92096" y="101172" />
+			</territory>
+		</territories>
+		<npc id="20553" count="2" respawnTime="95sec" /> <!-- Windsus -->
+		<npc id="20554" count="3" respawnTime="95sec" /> <!-- Grandis -->
+	</spawn>
+	<spawn name="giran_t22_21_038">
+		<territories>
+			<territory name="giran_t22_21_038" minZ="-3656" maxZ="-2856">
+				<node x="75232" y="98956" />
+				<node x="78424" y="99120" />
+				<node x="79880" y="101080" />
+				<node x="77016" y="102888" />
+				<node x="74580" y="100716" />
+			</territory>
+		</territories>
+		<npc id="20551" count="2" respawnTime="95sec" /> <!-- Road Scavenger -->
+		<npc id="20552" count="3" respawnTime="95sec" /> <!-- Fettered Soul -->
+	</spawn>
+	<spawn name="giran_t22_21_de_001">
+		<territories>
+			<territory name="giran_t22_21_de_001" minZ="-3784" maxZ="-3484">
+				<node x="74476" y="117112" />
+				<node x="75392" y="117348" />
+				<node x="75364" y="118052" />
+				<node x="73512" y="118332" />
+				<node x="73580" y="117032" />
+			</territory>
+		</territories>
+		<npc id="20279" x="73808" y="117328" z="-3776" heading="0" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20272" x="74136" y="118004" z="-3724" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20279" x="74896" y="117584" z="-3770" heading="0" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20235" count="2" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+	</spawn>
+	<spawn name="giran_t22_21_de_002">
+		<territories>
+			<territory name="giran_t22_21_de_002" minZ="-3864" maxZ="-3564">
+				<node x="75396" y="117336" />
+				<node x="77012" y="116376" />
+				<node x="77436" y="116512" />
+				<node x="77052" y="117680" />
+				<node x="76296" y="118264" />
+				<node x="75328" y="118116" />
+			</territory>
+		</territories>
+		<npc id="20272" x="75824" y="117888" z="-3740" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20279" x="76208" y="117136" z="-3728" heading="0" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20272" x="76864" y="117472" z="-3734" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20235" count="2" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+	</spawn>
+	<spawn name="giran_t22_21_de_003">
+		<territories>
+			<territory name="giran_t22_21_de_003" minZ="-3864" maxZ="-3264">
+				<node x="77468" y="116652" />
+				<node x="78984" y="115596" />
+				<node x="79948" y="116880" />
+				<node x="77828" y="117636" />
+				<node x="77148" y="117560" />
+			</territory>
+		</territories>
+		<npc id="20279" x="77588" y="117024" z="-3792" heading="0" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20272" x="78432" y="117216" z="-3744" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20279" x="78688" y="116176" z="-3760" heading="0" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20272" x="79472" y="116736" z="-3676" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20235" count="2" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="2" respawnTime="115sec" /> <!-- Cave Servant -->
+	</spawn>
+	<spawn name="giran_t22_21_de_004">
+		<territories>
+			<territory name="giran_t22_21_de_004" minZ="-3776" maxZ="-2976">
+				<node x="79060" y="115532" />
+				<node x="80940" y="115672" />
+				<node x="81736" y="116356" />
+				<node x="81168" y="117004" />
+				<node x="80020" y="116780" />
+			</territory>
+		</territories>
+		<npc id="20272" x="80288" y="116728" z="-3360" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20274" x="80024" y="115960" z="-3543" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="81252" y="116400" z="-3305" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+	</spawn>
+	<spawn name="giran_t22_21_de_005">
+		<territories>
+			<territory name="giran_t22_21_de_005" minZ="-3808" maxZ="-3408">
+				<node x="79228" y="114016" />
+				<node x="80296" y="113480" />
+				<node x="80744" y="114188" />
+				<node x="80648" y="115712" />
+				<node x="79064" y="115512" />
+			</territory>
+		</territories>
+		<npc id="20272" x="79412" y="115200" z="-3735" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20274" x="79796" y="114076" z="-3680" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="80372" y="114772" z="-3735" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+	</spawn>
+	<spawn name="giran_t22_21_de_006">
+		<territories>
+			<territory name="giran_t22_21_de_006" minZ="-3340" maxZ="-2940">
+				<node x="81488" y="116576" />
+				<node x="82412" y="116864" />
+				<node x="82764" y="117084" />
+				<node x="82580" y="118224" />
+				<node x="81264" y="116812" />
+			</territory>
+		</territories>
+		<npc id="20275" x="82168" y="117212" z="-3125" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_007">
+		<territories>
+			<territory name="giran_t22_21_de_007" minZ="-3100" maxZ="-2800">
+				<node x="83584" y="116432" />
+				<node x="84312" y="116396" />
+				<node x="85412" y="117308" />
+				<node x="85412" y="118168" />
+				<node x="82644" y="118280" />
+				<node x="82804" y="117108" />
+			</territory>
+		</territories>
+		<npc id="20272" x="83276" y="117716" z="-3008" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20273" x="83472" y="117040" z="-3003" heading="0" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20274" x="84508" y="117824" z="-3008" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="84612" y="117108" z="-3020" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20235" count="2" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="2" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="2" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+	</spawn>
+	<spawn name="giran_t22_21_de_008">
+		<territories>
+			<territory name="giran_t22_21_de_008" minZ="-3132" maxZ="-2832">
+				<node x="84900" y="115528" />
+				<node x="85304" y="115636" />
+				<node x="85252" y="116308" />
+				<node x="84964" y="116940" />
+				<node x="84308" y="116356" />
+			</territory>
+		</territories>
+		<npc id="20274" x="84800" y="116240" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_009">
+		<territories>
+			<territory name="giran_t22_21_de_009" minZ="-3132" maxZ="-2832">
+				<node x="85368" y="115800" />
+				<node x="86272" y="115004" />
+				<node x="86384" y="115252" />
+				<node x="85940" y="115876" />
+				<node x="85356" y="116240" />
+			</territory>
+		</territories>
+		<npc id="20274" x="85792" y="115664" z="-3040" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_010">
+		<territories>
+			<territory name="giran_t22_21_de_010" minZ="-3092" maxZ="-2792">
+				<node x="87076" y="114248" />
+				<node x="87400" y="114244" />
+				<node x="87708" y="114800" />
+				<node x="86832" y="115256" />
+				<node x="86808" y="114488" />
+			</territory>
+		</territories>
+		<npc id="20274" x="87152" y="114688" z="-3040" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_011">
+		<territories>
+			<territory name="giran_t22_21_de_011" minZ="-3068" maxZ="-2768">
+				<node x="87528" y="114480" />
+				<node x="88324" y="114492" />
+				<node x="88744" y="114676" />
+				<node x="88676" y="114884" />
+				<node x="87664" y="114808" />
+			</territory>
+		</territories>
+		<npc id="20274" x="88112" y="114656" z="-2992" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_012">
+		<territories>
+			<territory name="giran_t22_21_de_012" minZ="-3108" maxZ="-2808">
+				<node x="88644" y="114808" />
+				<node x="89160" y="114476" />
+				<node x="89800" y="115204" />
+				<node x="89280" y="115516" />
+			</territory>
+		</territories>
+		<npc id="20274" x="89296" y="115056" z="-3068" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_013">
+		<territories>
+			<territory name="giran_t22_21_de_013" minZ="-3188" maxZ="-2888">
+				<node x="89720" y="115968" />
+				<node x="90036" y="115652" />
+				<node x="91044" y="117500" />
+				<node x="90284" y="117752" />
+			</territory>
+		</territories>
+		<npc id="20274" x="90096" y="116352" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20274" x="90400" y="117216" z="-3165" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20235" count="1" respawnTime="115sec" /> <!-- Shackle -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+	</spawn>
+	<spawn name="giran_t22_21_de_014">
+		<territories>
+			<territory name="giran_t22_21_de_014" minZ="-3152" maxZ="-2852">
+				<node x="82764" y="118352" />
+				<node x="85440" y="118208" />
+				<node x="86292" y="119140" />
+				<node x="86064" y="121052" />
+				<node x="84864" y="121532" />
+				<node x="83820" y="121384" />
+				<node x="82636" y="120140" />
+			</territory>
+		</territories>
+		<npc id="20275" x="83504" y="118976" z="-3008" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20272" x="83632" y="120304" z="-3021" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20273" x="84856" y="118936" z="-2969" heading="0" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20274" x="85048" y="119976" z="-2952" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="84896" y="121024" z="-3040" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20236" count="3" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="2" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="3" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="2" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+	</spawn>
+	<spawn name="giran_t22_21_de_015">
+		<territories>
+			<territory name="giran_t22_21_de_015" minZ="-3128" maxZ="-2828">
+				<node x="87944" y="118680" />
+				<node x="88828" y="118836" />
+				<node x="89412" y="120612" />
+				<node x="88076" y="121528" />
+				<node x="86684" y="121452" />
+				<node x="86120" y="121048" />
+				<node x="86268" y="119872" />
+			</territory>
+		</territories>
+		<npc id="20272" x="87144" y="120992" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20273" x="88552" y="120644" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20274" x="88192" y="119360" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="87136" y="120032" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20236" count="2" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="2" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="2" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="2" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+	</spawn>
+	<spawn name="giran_t22_21_de_016">
+		<territories>
+			<territory name="giran_t22_21_de_016" minZ="-3168" maxZ="-2568">
+				<node x="88900" y="118780" />
+				<node x="91068" y="117632" />
+				<node x="92688" y="117980" />
+				<node x="92696" y="119836" />
+				<node x="91580" y="121008" />
+				<node x="90724" y="120984" />
+				<node x="89388" y="120444" />
+			</territory>
+		</territories>
+		<npc id="20274" x="89520" y="119584" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="90400" y="118552" z="-3024" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="90864" y="120500" z="-3008" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20275" x="91272" y="119468" z="-2928" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="91904" y="118464" z="-3072" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="3" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="3" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="3" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_017">
+		<territories>
+			<territory name="giran_t22_21_de_017" minZ="-3132" maxZ="-2832">
+				<node x="92756" y="117988" />
+				<node x="93952" y="117640" />
+				<node x="94496" y="117824" />
+				<node x="94328" y="118712" />
+				<node x="92764" y="119816" />
+			</territory>
+		</territories>
+		<npc id="20275" x="93240" y="118988" z="-2951" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="93968" y="118352" z="-2988" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="2" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_018">
+		<territories>
+			<territory name="giran_t22_21_de_018" minZ="-3120" maxZ="-2820">
+				<node x="94636" y="116696" />
+				<node x="95340" y="116904" />
+				<node x="94504" y="117812" />
+				<node x="93936" y="117632" />
+			</territory>
+		</territories>
+		<npc id="20276" x="94544" y="117296" z="-3040" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_019">
+		<territories>
+			<territory name="giran_t22_21_de_019" minZ="-3116" maxZ="-2816">
+				<node x="94680" y="115812" />
+				<node x="95196" y="115624" />
+				<node x="95460" y="115916" />
+				<node x="95348" y="116824" />
+				<node x="94676" y="116668" />
+			</territory>
+		</territories>
+		<npc id="20280" x="95008" y="116272" z="-3072" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_020">
+		<territories>
+			<territory name="giran_t22_21_de_020" minZ="-3240" maxZ="-2940">
+				<node x="93892" y="115132" />
+				<node x="94576" y="114500" />
+				<node x="95124" y="115604" />
+				<node x="94648" y="115776" />
+			</territory>
+		</territories>
+		<npc id="20280" x="94496" y="115216" z="-3147" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_021">
+		<territories>
+			<territory name="giran_t22_21_de_021" minZ="-3316" maxZ="-2916">
+				<node x="93156" y="111384" />
+				<node x="93856" y="112072" />
+				<node x="94352" y="114476" />
+				<node x="92460" y="115916" />
+				<node x="89436" y="113284" />
+				<node x="89880" y="112028" />
+				<node x="91272" y="111400" />
+			</territory>
+		</territories>
+		<npc id="20275" x="92416" y="115264" z="-3191" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="93264" y="114304" z="-3184" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20276" x="93328" y="112832" z="-3072" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="92268" y="111920" z="-3003" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20275" x="90844" y="112312" z="-2944" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="90768" y="113572" z="-2970" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20276" x="92096" y="114048" z="-3127" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="91904" y="112976" z="-2944" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20239" count="3" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="3" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="3" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="3" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_022">
+		<territories>
+			<territory name="giran_t22_21_de_022" minZ="-3416" maxZ="-3016">
+				<node x="85468" y="111492" />
+				<node x="89780" y="112216" />
+				<node x="89532" y="112836" />
+				<node x="85404" y="112412" />
+			</territory>
+		</territories>
+		<npc id="20274" x="86256" y="112032" z="-3152" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="87312" y="112144" z="-3296" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="88576" y="112336" z="-3276" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="2" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="2" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_023">
+		<territories>
+			<territory name="giran_t22_21_de_023" minZ="-3204" maxZ="-2904">
+				<node x="84104" y="111632" />
+				<node x="85364" y="111620" />
+				<node x="85332" y="112380" />
+				<node x="83384" y="113300" />
+				<node x="82988" y="112460" />
+			</territory>
+		</territories>
+		<npc id="20274" x="85088" y="111792" z="-3120" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="84496" y="112384" z="-3063" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="83536" y="112976" z="-3067" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_024">
+		<territories>
+			<territory name="giran_t22_21_de_024" minZ="-3192" maxZ="-2892">
+				<node x="81888" y="112472" />
+				<node x="82940" y="112508" />
+				<node x="83348" y="113348" />
+				<node x="82268" y="113908" />
+				<node x="81100" y="113500" />
+			</territory>
+		</territories>
+		<npc id="20272" x="82848" y="112960" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20274" x="82400" y="113488" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="81584" y="113504" z="-3056" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+	</spawn>
+	<spawn name="giran_t22_21_de_025">
+		<territories>
+			<territory name="giran_t22_21_de_025" minZ="-3780" maxZ="-3480">
+				<node x="80800" y="111972" />
+				<node x="81312" y="111692" />
+				<node x="81632" y="112116" />
+				<node x="81448" y="112660" />
+				<node x="81004" y="113160" />
+				<node x="80348" y="113464" />
+			</territory>
+		</territories>
+		<npc id="20274" x="80688" y="112944" z="-3680" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="81040" y="112336" z="-3672" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+	</spawn>
+	<spawn name="giran_t22_21_de_026">
+		<territories>
+			<territory name="giran_t22_21_de_026" minZ="-3844" maxZ="-3344">
+				<node x="83104" y="109924" />
+				<node x="83732" y="109904" />
+				<node x="84668" y="110244" />
+				<node x="84704" y="111032" />
+				<node x="83260" y="112112" />
+				<node x="82388" y="112368" />
+				<node x="81668" y="112104" />
+				<node x="81312" y="111640" />
+				<node x="81536" y="110612" />
+			</territory>
+		</territories>
+		<npc id="20272" x="82372" y="110672" z="-3674" heading="0" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20273" x="82372" y="111772" z="-3525" heading="0" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20274" x="83452" y="111296" z="-3616" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="83724" y="110560" z="-3754" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20236" count="2" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="2" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+	</spawn>
+	<spawn name="giran_t22_21_de_027">
+		<territories>
+			<territory name="giran_t22_21_de_027" minZ="-3848" maxZ="-3548">
+				<node x="86064" y="109788" />
+				<node x="88148" y="109972" />
+				<node x="88816" y="111352" />
+				<node x="86608" y="111288" />
+				<node x="85136" y="110836" />
+				<node x="85108" y="110016" />
+			</territory>
+		</territories>
+		<npc id="20280" x="85536" y="110432" z="-3772" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20274" x="86724" y="110160" z="-3755" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="86864" y="110972" z="-3728" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="87680" y="110624" z="-3792" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="2" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="2" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_028">
+		<territories>
+			<territory name="giran_t22_21_de_028" minZ="-3816" maxZ="-3516">
+				<node x="88848" y="111248" />
+				<node x="89856" y="110820" />
+				<node x="90844" y="111004" />
+				<node x="90496" y="111540" />
+				<node x="88648" y="111632" />
+			</territory>
+		</territories>
+		<npc id="20280" x="89296" y="111344" z="-3648" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20276" x="90304" y="111264" z="-3680" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+	</spawn>
+	<spawn name="giran_t22_21_de_029">
+		<territories>
+			<territory name="giran_t22_21_de_029" minZ="-3884" maxZ="-3584">
+				<node x="91612" y="109116" />
+				<node x="92312" y="109108" />
+				<node x="92164" y="110152" />
+				<node x="91064" y="111196" />
+				<node x="90448" y="110816" />
+			</territory>
+		</territories>
+		<npc id="20280" x="91088" y="110704" z="-3824" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20276" x="91760" y="109872" z="-3787" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+	</spawn>
+	<spawn name="giran_t22_21_de_030">
+		<territories>
+			<territory name="giran_t22_21_de_030" minZ="-3852" maxZ="-3552">
+				<node x="92388" y="109088" />
+				<node x="94168" y="109136" />
+				<node x="93960" y="110044" />
+				<node x="92260" y="110124" />
+			</territory>
+		</territories>
+		<npc id="20276" x="92656" y="109616" z="-3760" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="93680" y="109632" z="-3691" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="1" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_031">
+		<territories>
+			<territory name="giran_t22_21_de_031" minZ="-3776" maxZ="-3326">
+				<node x="94892" y="109128" />
+				<node x="95868" y="109600" />
+				<node x="95924" y="110536" />
+				<node x="94364" y="110636" />
+				<node x="94044" y="109976" />
+				<node x="94276" y="109172" />
+			</territory>
+		</territories>
+		<npc id="20276" x="94528" y="109872" z="-3712" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="95360" y="110160" z="-3696" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="1" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_032">
+		<territories>
+			<territory name="giran_t22_21_de_032" minZ="-3804" maxZ="-3204">
+				<node x="95924" y="109720" />
+				<node x="97188" y="109140" />
+				<node x="97344" y="110084" />
+				<node x="96968" y="110848" />
+				<node x="96452" y="111080" />
+			</territory>
+		</territories>
+		<npc id="20276" x="96384" y="110032" z="-3632" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="96944" y="110416" z="-3728" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="1" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_033">
+		<territories>
+			<territory name="giran_t22_21_de_033" minZ="-3592" maxZ="-2792">
+				<node x="93920" y="112036" />
+				<node x="96352" y="111484" />
+				<node x="96748" y="111820" />
+				<node x="94236" y="113660" />
+			</territory>
+		</territories>
+		<npc id="20276" x="94608" y="112608" z="-3024" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="95888" y="112032" z="-3136" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20146" count="2" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="2" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_034">
+		<territories>
+			<territory name="giran_t22_21_de_034" minZ="-3272" maxZ="-2872">
+				<node x="93600" y="107272" />
+				<node x="96048" y="107468" />
+				<node x="96164" y="108200" />
+				<node x="93752" y="107896" />
+			</territory>
+		</territories>
+		<npc id="20286" x="95696" y="107728" z="-3120" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20276" x="94880" y="107648" z="-3056" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="93952" y="107616" z="-3040" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20146" count="2" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="1" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_035">
+		<territories>
+			<territory name="giran_t22_21_de_035" minZ="-3136" maxZ="-2836">
+				<node x="91180" y="106680" />
+				<node x="92096" y="107500" />
+				<node x="92116" y="108576" />
+				<node x="91248" y="108552" />
+				<node x="90816" y="108272" />
+			</territory>
+		</territories>
+		<npc id="20286" x="91296" y="107360" z="-3084" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20276" x="91200" y="108064" z="-3072" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="91904" y="108064" z="-3040" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="1" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="1" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+	</spawn>
+	<spawn name="giran_t22_21_de_036">
+		<territories>
+			<territory name="giran_t22_21_de_036" minZ="-3268" maxZ="-2868">
+				<node x="90696" y="105656" />
+				<node x="91032" y="106644" />
+				<node x="90616" y="108360" />
+				<node x="90004" y="109284" />
+				<node x="87028" y="109216" />
+				<node x="86620" y="106688" />
+				<node x="88452" y="104868" />
+				<node x="89624" y="104724" />
+			</territory>
+		</territories>
+		<npc id="20275" x="87208" y="107404" z="-3149" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="88112" y="106496" z="-3194" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20276" x="88976" y="105584" z="-3162" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="90064" y="106256" z="-3239" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20275" x="88752" y="107600" z="-2978" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="90208" y="107600" z="-3095" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20276" x="89648" y="108496" z="-3040" heading="0" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20286" x="87792" y="108768" z="-3072" heading="0" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+		<npc id="20239" count="3" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="3" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20240" count="3" respawnTime="115sec" /> <!-- Royal Cave Servant -->
+		<npc id="20241" count="3" respawnTime="115sec" /> <!-- Hunter Gargoyle -->
+	</spawn>
+	<spawn name="giran_t22_21_de_037">
+		<territories>
+			<territory name="giran_t22_21_de_037" minZ="-3360" maxZ="-2960">
+				<node x="84936" y="106780" />
+				<node x="86512" y="106736" />
+				<node x="86916" y="109208" />
+				<node x="84156" y="109688" />
+				<node x="82572" y="109456" />
+			</territory>
+		</territories>
+		<npc id="20274" x="86144" y="107328" z="-3180" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="86096" y="108432" z="-3211" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="84928" y="107696" z="-3232" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20275" x="84960" y="108912" z="-3211" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="83936" y="108608" z="-3115" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="3" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="3" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="3" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_038">
+		<territories>
+			<territory name="giran_t22_21_de_038" minZ="-3220" maxZ="-2870">
+				<node x="81592" y="108564" />
+				<node x="83360" y="108400" />
+				<node x="81212" y="110496" />
+				<node x="80568" y="110488" />
+				<node x="79952" y="110060" />
+				<node x="80400" y="109020" />
+			</territory>
+		</territories>
+		<npc id="20280" x="82160" y="108912" z="-3130" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20274" x="80992" y="109184" z="-3056" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="81312" y="109968" z="-3072" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20280" x="80272" y="109968" z="-3056" heading="0" respawnTime="115sec" /> <!-- Headless Knight -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20146" count="2" respawnTime="115sec" /> <!-- Headless Knight -->
+	</spawn>
+	<spawn name="giran_t22_21_de_039">
+		<territories>
+			<territory name="giran_t22_21_de_039" minZ="-3156" maxZ="-2806">
+				<node x="79048" y="111072" />
+				<node x="79880" y="110132" />
+				<node x="80436" y="110588" />
+				<node x="79244" y="111932" />
+				<node x="78864" y="111972" />
+			</territory>
+		</territories>
+		<npc id="20274" x="79792" y="110720" z="-3003" heading="0" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20275" x="79184" y="111472" z="-2992" heading="0" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+		<npc id="20236" count="1" respawnTime="115sec" /> <!-- Cave Servant -->
+		<npc id="20237" count="1" respawnTime="115sec" /> <!-- Cave Servant Archer -->
+		<npc id="20238" count="1" respawnTime="115sec" /> <!-- Cave Servant Warrior -->
+		<npc id="20239" count="1" respawnTime="115sec" /> <!-- Cave Servant Captain -->
+	</spawn>
+</list>

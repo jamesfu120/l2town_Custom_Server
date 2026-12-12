@@ -31,21 +31,42 @@ import org.l2jmobius.gameserver.network.serverpackets.RecipeBookItemList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Open Common Recipe Book effect implementation.
+ * This class handles the logic for the {@code OpenCommonRecipeBook} effect.<br>
+ * It allows a player to view common recipes within the game world.
  * @author Adry_85, Mobius
  */
 public class OpenCommonRecipeBook extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code OpenCommonRecipeBook} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the necessary parameters for this effect.
+	 */
 	public OpenCommonRecipeBook(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect happens instantly.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for opening a recipe book.<br>
+	 * This method checks if the {@code effector} is a {@code Player}.<br>
+	 * It ensures the player is not currently engaged in a trade.<br>
+	 * If valid, it requests to open the recipe book.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

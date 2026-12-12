@@ -324,7 +324,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="Buff" id="4074" level="2" /> <!-- NPC Haste -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5128" /> <!-- rhand: Crokian Blade -->
 		<acquire exp="5148" sp="336" />
@@ -398,7 +398,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<skill name="PhysicalSpecial" id="4228" level="4" /> <!-- NPC Double Dagger Attack -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5127" /> <!-- rhand: Dailaon Knife -->
 		<acquire exp="5580" sp="372" />
@@ -478,7 +478,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="Buff" id="4030" level="3" /> <!-- NPC Clan Might -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5128" /> <!-- rhand: Crokian Blade -->
 		<acquire exp="5356" sp="362" />
@@ -555,7 +555,7 @@
 			<skill name="W_ShortRangeDDMagic" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="MagicHeal" id="4065" level="4" /> <!-- NPC Heal -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="5131" /> <!-- rhand: Parhit Staff -->
 		<acquire exp="5634" sp="386" />
@@ -636,7 +636,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="Buff" id="4103" level="2" /> <!-- NPC Ultimate Evasion -->
 		</parameters>
-		<race>HUMANOID</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="128" /> <!-- rhand: Knight's Sword -->
 		<acquire exp="6974" sp="484" />
@@ -2968,7 +2968,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="PhysicalSpecial" id="4073" level="4" /> <!-- Stun -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="194" /> <!-- rhand: Heavy Doom Axe -->
 		<acquire exp="5130" sp="356" />
@@ -3059,7 +3059,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DeBuff" id="4088" level="4" /> <!-- Bleed -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="4810" sp="334" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -3971,7 +3971,7 @@
 			<param name="LongRangeGuardRate" value="5" />
 			<skill name="DeBuff" id="4076" level="3" /> <!-- Decrease Speed -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="3864" sp="252" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

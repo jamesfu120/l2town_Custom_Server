@@ -27,16 +27,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
+ * Handles the logic for skills that target a {@code Creature}.<br>
+ * This class is used to process actions performed on specific creature entities.
  * @author Liamxroy
  */
 public class RecallCreature implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the specific target for a recall skill.<br>
+	 * This method identifies which {@code WorldObject} the {@code Creature} should interact with.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to ignore requirements and force the use of the skill.
+	 * @param dontMove Whether to prevent the character from moving during the action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return The {@code WorldObject} associated with the recall creature.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
 		return creature.getRecallCreature();
 	}
 	
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType} used for identifying valid targets.
+	 * @return The {@code TargetType} enum value.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{

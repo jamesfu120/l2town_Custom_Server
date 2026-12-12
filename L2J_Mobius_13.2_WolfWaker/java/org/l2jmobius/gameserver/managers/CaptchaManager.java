@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.captcha.ReceiveBotCaptchaImage;
 
 /**
+ * Manages the generation and validation of {@code Captcha} challenges for players.<br>
+ * It handles requests to display images and verifies user responses to prevent automated bot activity.
  * @author Mobius
  */
 public class CaptchaManager
@@ -53,6 +55,10 @@ public class CaptchaManager
 	
 	private final Consumer<OnCreatureKilled> _onCreatureKilled = event -> updateCounter(event.getAttacker(), event.getTarget());
 	
+	/**
+	 * Initializes the {@code CaptchaManager} if captchas are enabled.<br>
+	 * This constructor loads images and registers necessary event listeners.
+	 */
 	protected CaptchaManager()
 	{
 		if (CaptchaConfig.ENABLE_CAPTCHA)
@@ -62,6 +68,13 @@ public class CaptchaManager
 		}
 	}
 	
+	/**
+	 * Updates the kill counter for a player after defeating a monster.<br>
+	 * This method checks if the player should be prompted with a captcha based on their kill count.<br>
+	 * It ignores kills made during auto-play or by players already in validation.
+	 * @param player The {@code Creature} instance of the player who performed the action.
+	 * @param monster The {@code Creature} instance of the monster that was killed.
+	 */
 	public void updateCounter(Creature player, Creature monster)
 	{
 		if (!CaptchaConfig.ENABLE_CAPTCHA)
@@ -81,28 +94,29 @@ public class CaptchaManager
 			return; // Don't count kills when auto-play is enabled.
 		}
 		
+		final int objectId = killer.getObjectId();
 		if (CaptchaConfig.KILL_COUNTER_RESET)
 		{
 			final long currentTime = System.currentTimeMillis();
-			final long previousKillTime = LAST_KILL_TIME.getOrDefault(killer.getObjectId(), currentTime);
+			final long previousKillTime = LAST_KILL_TIME.getOrDefault(objectId, currentTime);
 			if ((currentTime - previousKillTime) > CaptchaConfig.KILL_COUNTER_RESET_TIME)
 			{
-				MONSTER_COUNTER.put(killer.getObjectId(), 0);
+				MONSTER_COUNTER.put(objectId, 0);
 			}
 			
-			LAST_KILL_TIME.put(killer.getObjectId(), currentTime);
+			LAST_KILL_TIME.put(objectId, currentTime);
 		}
 		
 		int count = 1;
-		if (MONSTER_COUNTER.get(killer.getObjectId()) != null)
+		if (MONSTER_COUNTER.get(objectId) != null)
 		{
-			count = MONSTER_COUNTER.get(killer.getObjectId()) + 1;
+			count = MONSTER_COUNTER.get(objectId) + 1;
 		}
 		
 		final int next = Rnd.get(CaptchaConfig.KILL_COUNTER_RANDOMIZATION);
 		if ((CaptchaConfig.KILL_COUNTER + next) < count)
 		{
-			MONSTER_COUNTER.remove(killer.getObjectId());
+			MONSTER_COUNTER.remove(objectId);
 			
 			final Captcha captcha = CaptchaGenerator.getInstance().next();
 			if (!killer.hasRequest(CaptchaRequest.class))
@@ -115,10 +129,15 @@ public class CaptchaManager
 		}
 		else
 		{
-			MONSTER_COUNTER.put(killer.getObjectId(), count);
+			MONSTER_COUNTER.put(objectId, count);
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code CaptchaManager}.<br>
+	 * Use this method to access the global captcha manager.
+	 * @return The active {@code CaptchaManager} instance.
+	 */
 	public static CaptchaManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

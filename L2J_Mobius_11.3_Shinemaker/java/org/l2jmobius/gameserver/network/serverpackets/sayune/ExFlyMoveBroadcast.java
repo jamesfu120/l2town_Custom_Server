@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.network.enums.SayuneType;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Broadcasts the movement of a {@code Player} that is currently in an exaggerated flying state.<br>
+ * This packet ensures that other clients are synchronized with the entity's position and animation.<br>
+ * It is used specifically for handling movements related to the {@code SayuneType} mechanics.
  * @author UnAfraid
  */
 public class ExFlyMoveBroadcast extends ServerPacket
@@ -35,6 +38,14 @@ public class ExFlyMoveBroadcast extends ServerPacket
 	private final ILocational _targetLoc;
 	private final SayuneType _type;
 	
+	/**
+	 * Creates a broadcast packet for an entity's flying movement.<br>
+	 * This is used to sync the movement of specific entities across the network.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param type The {@code SayuneType} associated with this move.
+	 * @param mapId The unique identifier for the current map.
+	 * @param targetLoc The destination location of the movement.
+	 */
 	public ExFlyMoveBroadcast(Player player, SayuneType type, int mapId, ILocational targetLoc)
 	{
 		_objectId = player.getObjectId();

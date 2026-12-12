@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchList;
 
 /**
+ * This packet is sent by the client to request a list of available party matching rooms.<br>
+ * It allows the player to see current matchmaking options for parties.
  * @author Mobius
  */
 public class RequestPartyMatchList extends ClientPacket

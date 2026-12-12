@@ -19,17 +19,30 @@ package org.l2jmobius.gameserver.entity.actor.holders.creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 
 /**
+ * This class holds the request data for interacting with a {@code Door}.<br>
+ * It stores information needed to process door-related actions.<br>
+ * Use this holder to manage state during door interactions.
  * @author UnAfraid
  */
 public class DoorRequestHolder
 {
 	private final Door _target;
 	
+	/**
+	 * Creates a new {@code DoorRequestHolder} instance.<br>
+	 * This constructor initializes the holder with a specific {@code Door}.
+	 * @param door The {@code Door} object to be stored in this holder.
+	 */
 	public DoorRequestHolder(Door door)
 	{
 		_target = door;
 	}
 	
+	/**
+	 * Retrieves the {@code Door} associated with this holder.<br>
+	 * This method returns the target door object.
+	 * @return The {@code Door} instance.
+	 */
 	public Door getDoor()
 	{
 		return _target;

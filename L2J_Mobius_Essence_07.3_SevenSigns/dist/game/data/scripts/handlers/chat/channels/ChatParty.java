@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Party chat handler.
+ * This class handles messages sent within a party chat channel.<br>
+ * It manages the logic for broadcasting party-specific communications to members.
  * @author durgus
  */
 public class ChatParty implements IChatHandler
@@ -37,6 +38,16 @@ public class ChatParty implements IChatHandler
 		ChatType.PARTY,
 	};
 	
+	/**
+	 * Handles chat messages sent by a player within a party.<br>
+	 * This method validates the player's status and checks for required costs or restrictions.<br>
+	 * It then broadcasts the message to all members of the party.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the target recipient, if applicable.
+	 * @param text The content of the chat message.
+	 * @param shareLocation A boolean indicating if the location should be shared with the party.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -66,7 +77,7 @@ public class ChatParty implements IChatHandler
 				return;
 			}
 			
-			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.inObserverMode() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
+			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.getObserverMode().isActive() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
 			{
 				activeChar.sendPacket(SystemMessageId.LOCATION_CANNOT_BE_SHARED_SINCE_THE_CONDITIONS_ARE_NOT_MET);
 				return;
@@ -78,6 +89,11 @@ public class ChatParty implements IChatHandler
 		activeChar.getParty().broadcastCreatureSay(new CreatureSay(activeChar, type, activeChar.getName(), text, shareLocation), activeChar);
 	}
 	
+	/**
+	 * Retrieves the list of chat types supported by this handler.<br>
+	 * This method returns a static array of {@code ChatType}.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

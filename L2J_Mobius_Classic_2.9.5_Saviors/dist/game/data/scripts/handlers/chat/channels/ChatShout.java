@@ -30,7 +30,9 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Shout chat handler.
+ * Handles the logic for shout chat messages.<br>
+ * This class processes broadcast messages sent by players to all other users.<br>
+ * It ensures that {@code ChatShout} messages are distributed correctly across the game world.
  * @author durgus
  */
 public class ChatShout implements IChatHandler
@@ -40,6 +42,15 @@ public class ChatShout implements IChatHandler
 		ChatType.SHOUT,
 	};
 	
+	/**
+	 * Handles the processing of shout chat messages.<br>
+	 * This method checks for bans, jail status, and level requirements before broadcasting text.<br>
+	 * It determines which players should receive the message based on global chat settings and faction rules.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The target of the message, if any.
+	 * @param text The content of the chat message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -62,18 +73,63 @@ public class ChatShout implements IChatHandler
 		}
 		
 		final CreatureSay cs = new CreatureSay(activeChar, type, activeChar.getName(), text);
-		if ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.ON) || ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.GM) && activeChar.isGM()))
+		switch (GeneralConfig.DEFAULT_GLOBAL_CHAT)
 		{
-			final int region = MapRegionData.getInstance().getMapRegionLocId(activeChar);
-			for (Player player : World.getPlayers())
+			case ChatBroadcastType.ON:
+			case ChatBroadcastType.GM:
 			{
-				if ((region == MapRegionData.getInstance().getMapRegionLocId(player)) && !BlockList.isBlocked(player, activeChar) && (player.getInstanceId() == activeChar.getInstanceId()) && !BlockList.isBlocked(activeChar, player))
+				if ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.ON) || ((GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.GM) && activeChar.isGM()))
 				{
-					if (FactionSystemConfig.FACTION_SYSTEM_ENABLED)
+					final int region = MapRegionData.getInstance().getMapRegionLocId(activeChar);
+					for (Player player : World.getPlayers())
 					{
-						if (FactionSystemConfig.FACTION_SPECIFIC_CHAT)
+						if ((region == MapRegionData.getInstance().getMapRegionLocId(player)) && !BlockList.isBlocked(player, activeChar) && (player.getInstanceId() == activeChar.getInstanceId()) && !BlockList.isBlocked(activeChar, player))
 						{
-							if ((activeChar.isGood() && player.isGood()) || (activeChar.isEvil() && player.isEvil()))
+							if (FactionSystemConfig.FACTION_SYSTEM_ENABLED)
+							{
+								if (FactionSystemConfig.FACTION_SPECIFIC_CHAT)
+								{
+									if ((activeChar.isGood() && player.isGood()) || (activeChar.isEvil() && player.isEvil()))
+									{
+										player.sendPacket(cs);
+									}
+								}
+								else
+								{
+									player.sendPacket(cs);
+								}
+							}
+							else
+							{
+								player.sendPacket(cs);
+							}
+						}
+					}
+				}
+				break;
+			}
+			case ChatBroadcastType.GLOBAL:
+			{
+				if (!activeChar.isGM() && !activeChar.getClient().getFloodProtectors().canUseGlobalChat())
+				{
+					activeChar.sendMessage("Do not spam shout channel.");
+					return;
+				}
+				
+				for (Player player : World.getPlayers())
+				{
+					if (!BlockList.isBlocked(player, activeChar))
+					{
+						if (FactionSystemConfig.FACTION_SYSTEM_ENABLED)
+						{
+							if (FactionSystemConfig.FACTION_SPECIFIC_CHAT)
+							{
+								if ((activeChar.isGood() && player.isGood()) || (activeChar.isEvil() && player.isEvil()))
+								{
+									player.sendPacket(cs);
+								}
+							}
+							else
 							{
 								player.sendPacket(cs);
 							}
@@ -83,48 +139,17 @@ public class ChatShout implements IChatHandler
 							player.sendPacket(cs);
 						}
 					}
-					else
-					{
-						player.sendPacket(cs);
-					}
 				}
-			}
-		}
-		else if (GeneralConfig.DEFAULT_GLOBAL_CHAT == ChatBroadcastType.GLOBAL)
-		{
-			if (!activeChar.isGM() && !activeChar.getClient().getFloodProtectors().canUseGlobalChat())
-			{
-				activeChar.sendMessage("Do not spam shout channel.");
-				return;
-			}
-			
-			for (Player player : World.getPlayers())
-			{
-				if (!BlockList.isBlocked(player, activeChar))
-				{
-					if (FactionSystemConfig.FACTION_SYSTEM_ENABLED)
-					{
-						if (FactionSystemConfig.FACTION_SPECIFIC_CHAT)
-						{
-							if ((activeChar.isGood() && player.isGood()) || (activeChar.isEvil() && player.isEvil()))
-							{
-								player.sendPacket(cs);
-							}
-						}
-						else
-						{
-							player.sendPacket(cs);
-						}
-					}
-					else
-					{
-						player.sendPacket(cs);
-					}
-				}
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the list of chat types handled by this class.<br>
+	 * This method returns all valid {@code ChatType} values for shout messages.
+	 * @return An array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

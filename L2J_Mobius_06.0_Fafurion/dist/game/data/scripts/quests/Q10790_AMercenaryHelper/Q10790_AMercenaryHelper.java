@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.network.NpcStringId;
  * @author Gigi
  */
 
+/**
+ * A Mercenary Helper (10790)
+ */
 public class Q10790_AMercenaryHelper extends Quest
 {
 	// NPCs
@@ -97,6 +100,11 @@ public class Q10790_AMercenaryHelper extends Quest
 			}
 			case "33847-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

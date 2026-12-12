@@ -8,6 +8,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25801" name="Agathion Minion Eye" type="Armor">
 		<!-- Double-click to obtain Agathion Minion Eye. -->
@@ -39,6 +40,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25804" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -48,6 +50,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25805" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -57,6 +60,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25806" name="Wondrous Casket" additionalName="Virgo" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Virgo. -->
@@ -66,6 +70,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25807" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -75,6 +80,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25808" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -84,6 +90,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25809" name="Wondrous Casket" additionalName="Libra" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Libra. -->
@@ -93,6 +100,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25810" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -102,6 +110,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25811" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -111,6 +120,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25812" name="Wondrous Casket" additionalName="Scorpio" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Scorpio. -->
@@ -120,6 +130,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25813" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -129,6 +140,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25814" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -138,6 +150,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25815" name="Wondrous Casket" additionalName="Sagittarius" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Sagittarius. -->
@@ -147,6 +160,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25816" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -156,6 +170,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25817" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -165,6 +180,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25818" name="Wondrous Casket" additionalName="Capricorn" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Capricorn. -->
@@ -174,6 +190,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25819" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -183,6 +200,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25820" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -192,6 +210,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25821" name="Wondrous Casket" additionalName="Aquarius" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Aquarius. -->
@@ -201,6 +220,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25822" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -210,6 +230,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25823" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -219,6 +240,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25824" name="Wondrous Casket" additionalName="Pisces" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Pisces. -->
@@ -228,6 +250,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25825" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -237,6 +260,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25826" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -246,6 +270,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25827" name="Wondrous Casket" additionalName="Aries" type="EtcItem">
 		<!-- Double-click to obtain one of following items: Sealed Talisman of Longing, Immortal Scroll, Talisman of Abundance, Elcyum, Destructive Energy 20-unit Pack, Giant's Energy, Package: Top-grade R95-grade Augmenting Stone, Package: Top-grade R99-grade Augmenting Stone, Agathion Aries. -->
@@ -255,6 +280,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25828" name="Vintage Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ancient Crystal: Enchant R-grade Weapon/ Armor, Blessed Giant's Stone: Enchant R-grade Weapon/ Armor, Giant's Scroll: Enchant R-grade Weapon/ Armor, Blessed Scroll: Enchant R-grade Weapon/ Armor, Blessed Stone: Enchant R-grade Weapon/ Armor, Blessed High-grade Stone: Enchant R-grade Weapon/ Armor, Lesser Giant's Stone: Enchant R-grade Weapon/ Armor, High-grade Stone: Enchant R-grade Weapon/ Armor, Scroll: Enchant R-grade Weapon/ Armor. -->
@@ -264,6 +290,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25829" name="Shabby Casket" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Package: XP Rune 100% (30-day), Package: High-grade Maphr's Rune 100%, Kat the Cat's Box of Roses, Ghost Potion, Emperor's Growth Scroll, Package: Feather of Blessing (1 pc.), Letter Collector's Gift, Mysterious Healthy Juice (HP/ CP), R-grade Gemstone, Heavenly Recovery Potion, Vintage Casket, Wondrous Casket. -->
@@ -273,6 +300,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25830" name="Einhasad's Enhancement Stone" type="EtcItem">
 		<!-- Take it to the Game Assistant to enchant a Requiem/ Apocalypse weapon from +3 up to +10. An enchant scroll is required, but the success rate is 100%. -->
@@ -290,6 +318,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25832" name="+5 Requiem Shaper Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -298,6 +327,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25833" name="+6 Requiem Shaper Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -306,6 +336,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25834" name="+7 Requiem Shaper Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -314,6 +345,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25835" name="+8 Requiem Shaper Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -322,6 +354,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25836" name="+9 Requiem Shaper Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -330,6 +363,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25837" name="+10 Requiem Shaper Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -338,6 +372,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25838" name="+4 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -346,6 +381,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25839" name="+5 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -354,6 +390,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25840" name="+6 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -362,6 +399,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25841" name="+7 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -370,6 +408,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25842" name="+8 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -378,6 +417,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25843" name="+9 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -386,6 +426,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25844" name="+10 Requiem Cutter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -394,6 +435,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25845" name="+4 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -402,6 +444,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25846" name="+5 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -410,6 +453,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25847" name="+6 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -418,6 +462,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25848" name="+7 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -426,6 +471,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25849" name="+8 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -434,6 +480,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25850" name="+9 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -442,6 +489,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25851" name="+10 Requiem Slasher Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -450,6 +498,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25852" name="+4 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -458,6 +507,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25853" name="+5 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -466,6 +516,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25854" name="+6 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -474,6 +525,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25855" name="+7 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -482,6 +534,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25856" name="+8 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -490,6 +543,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25857" name="+9 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -498,6 +552,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25858" name="+10 Requiem Avenger Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -506,6 +561,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25859" name="+4 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -514,6 +570,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25860" name="+5 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -522,6 +579,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25861" name="+6 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -530,6 +588,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25862" name="+7 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -538,6 +597,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25863" name="+8 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -546,6 +606,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25864" name="+9 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -554,6 +615,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25865" name="+10 Requiem Fighter Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -562,6 +624,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25866" name="+4 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -570,6 +633,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25867" name="+5 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -578,6 +642,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25868" name="+6 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -586,6 +651,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25869" name="+7 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -594,6 +660,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25870" name="+8 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -602,6 +669,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25871" name="+9 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -610,6 +678,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25872" name="+10 Requiem Stormer Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -618,6 +687,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25873" name="+4 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -626,6 +696,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25874" name="+5 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -634,6 +705,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25875" name="+6 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -642,6 +714,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25876" name="+7 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -650,6 +723,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25877" name="+8 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -658,6 +732,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25878" name="+9 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -666,6 +741,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25879" name="+10 Requiem Thrower Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -674,6 +750,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25880" name="+4 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -682,6 +759,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25881" name="+5 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -690,6 +768,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25882" name="+6 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -698,6 +777,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25883" name="+7 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -706,6 +786,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25884" name="+8 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -714,6 +795,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25885" name="+9 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -722,6 +804,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25886" name="+10 Requiem Guardian Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -730,6 +813,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25887" name="+4 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -738,6 +822,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25888" name="+5 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -746,6 +831,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25889" name="+6 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -754,6 +840,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25890" name="+7 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -762,6 +849,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25891" name="+8 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -770,6 +858,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25892" name="+9 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -778,6 +867,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25893" name="+10 Requiem Buster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -786,6 +876,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25894" name="+4 Requiem Caster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -794,6 +885,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25895" name="+5 Requiem Caster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -802,6 +894,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25896" name="+6 Requiem Caster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -810,6 +903,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25897" name="+7 Requiem Caster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -818,6 +912,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25898" name="+8 Requiem Caster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -826,6 +921,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="25899" name="+9 Requiem Caster Pack" type="EtcItem">
 		<!-- Double-click to obtain the item as described in the pack name. -->
@@ -834,5 +930,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

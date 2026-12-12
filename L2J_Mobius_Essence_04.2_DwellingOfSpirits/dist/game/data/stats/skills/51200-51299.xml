@@ -267,6 +267,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
+		<trait>SHOCK</trait>
 		<conditions>
 			<condition name="OpCheckAbnormal">
 				<type>CHANGEBODY</type>
@@ -301,6 +302,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
+		<trait>PARALYZE</trait>
 		<conditions>
 			<condition name="OpCheckAbnormal">
 				<type>CHANGEBODY</type>
@@ -1172,10 +1174,10 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>700</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>0</lvlBonusRate>
@@ -1184,7 +1186,7 @@
 		<mpConsume>164</mpConsume>
 		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Disarm">
 			</effect>
@@ -1221,10 +1223,10 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>700</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>0</lvlBonusRate>
@@ -1233,6 +1235,7 @@
 		<mpConsume>164</mpConsume>
 		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Disarmor">
 			</effect>
@@ -1269,10 +1272,10 @@
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>900</castRange>
+		<castRange>700</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-341</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectRange>1200</effectRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>0</lvlBonusRate>
@@ -1281,6 +1284,7 @@
 		<mpConsume>164</mpConsume>
 		<mpInitialConsume>41</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="SkillTurningOverTime">
 				<chance>10</chance>

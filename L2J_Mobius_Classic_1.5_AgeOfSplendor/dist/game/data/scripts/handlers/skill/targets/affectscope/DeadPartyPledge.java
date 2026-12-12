@@ -33,18 +33,27 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * Dead Party and Clan affect scope implementation.
+ * This class handles the affect scope for Dead Party and Clan effects.<br>
+ * It determines which entities are affected based on group membership.
  * @author Nik
  */
 public class DeadPartyPledge implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all affected objects based on the skill scope.<br>
+	 * This method identifies dead players within a party or clan and applies an action to them.<br>
+	 * It respects the range and limit defined by the {@code Skill}.
+	 * @param creature The source of the effect.
+	 * @param target The primary object being targeted.
+	 * @param skill The skill being executed.
+	 * @param action The operation to perform on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
 		final IAffectObjectHandler affectObject = AffectObjectHandler.getInstance().getHandler(skill.getAffectObject());
 		final int affectRange = skill.getAffectRange();
 		final int affectLimit = skill.getAffectLimit();
-		
 		if (target.isPlayable())
 		{
 			final Playable playable = target.asPlayable();
@@ -66,7 +75,8 @@ public class DeadPartyPledge implements IAffectScopeHandler
 					return false;
 				}
 				
-				if ((p != player) && ((p.getClanId() == 0) || (p.getClanId() != player.getClanId())))
+				final int clanId = p.getClanId();
+				if ((p != player) && ((clanId == 0) || (clanId != player.getClanId())))
 				{
 					final Party targetParty = p.getParty();
 					if ((party == null) || (targetParty == null) || (party.getLeaderObjectId() != targetParty.getLeaderObjectId()))
@@ -101,6 +111,11 @@ public class DeadPartyPledge implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value representing the scope type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

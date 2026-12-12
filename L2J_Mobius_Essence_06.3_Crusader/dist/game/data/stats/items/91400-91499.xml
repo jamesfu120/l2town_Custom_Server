@@ -89,6 +89,7 @@
 		<set name="icon" val="icon.etc_memopad_i00" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91407" name="Elmoreden Treasure Chest" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -100,6 +101,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51255" level="1" /> <!-- Elmoreden Treasure Chest -->
 		</skills>
@@ -112,6 +114,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91409" name="Elmoreden Relic Pouch" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -125,6 +128,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90520" min="5" max="5" chance="4.761905" /> <!-- Fire Dragon's Blessing Scroll -->
 			<item id="91028" min="3" max="3" chance="4.761905" /> <!-- High-grade Maliss' HP Recovery Potion -->
@@ -161,6 +165,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91059" min="1" max="1" chance="4.761905" /> <!-- Talisman of Authority Fragment -->
 			<item id="91249" min="1" max="1" chance="4.761905" /> <!-- Dragon Varnish -->
@@ -197,6 +202,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49845" min="1" max="1" chance="4.347826" /> <!-- Sayha's Blessing -->
 			<item id="49846" min="1" max="1" chance="4.347826" /> <!-- Sayha's Silver Light Blessing -->
@@ -286,7 +292,7 @@
 		<!-- Available for 30 d. When equipped, unlocks 5 jewel slots. Inventory slots +12. -->
 		<set name="icon" val="icon.etc_bm_brooch_lavianrose_i03" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="brooch" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="10" />
@@ -604,6 +610,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90182" min="1080" max="1080" chance="100" /> <!-- Shining Golden Bait -->
 		</capsuled_items>
@@ -620,6 +627,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91425" min="1" max="1" chance="100" /> <!-- Greater Vital Stone Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -636,6 +644,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91426" min="1" max="1" chance="100" /> <!-- Greater Aquamarine Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -652,6 +661,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91427" min="1" max="1" chance="100" /> <!-- Greater Diamond Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -668,6 +678,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91428" min="1" max="1" chance="100" /> <!-- Greater Pearl Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -684,6 +695,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91429" min="1" max="1" chance="100" /> <!-- Greater Topaz Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -700,6 +712,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91430" min="1" max="1" chance="100" /> <!-- Greater Garnet Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -716,6 +729,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91431" min="1" max="1" chance="100" /> <!-- Greater Ruby Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -732,6 +746,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91432" min="1" max="1" chance="100" /> <!-- Greater Sapphire Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -748,6 +763,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91433" min="1" max="1" chance="100" /> <!-- Greater Jade Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -764,6 +780,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91434" min="1" max="1" chance="100" /> <!-- Greater Cat's Eye Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -780,6 +797,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91435" min="1" max="1" chance="100" /> <!-- Greater Emerald Lv. 5 - 30-day -->
 		</capsuled_items>
@@ -796,6 +814,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90820" min="1" max="1" chance="100" /> <!-- Zaken's Earring Lv. 3 - 30-day -->
 		</capsuled_items>
@@ -812,6 +831,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90950" min="1" max="1" chance="100" /> <!-- Baium's Ring Lv. 3 - 30-day -->
 		</capsuled_items>
@@ -828,6 +848,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91436" min="1" max="1" chance="100" /> <!-- Blessed Dragon Pendant - 30-day -->
 		</capsuled_items>
@@ -844,6 +865,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91437" min="1" max="1" chance="100" /> <!-- +10 White Sayha's Cloak - 30-day -->
 		</capsuled_items>
@@ -858,6 +880,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51259" level="1" /> <!-- +10 White Sayha's Cloak Chest -->
 		</skills>
@@ -872,6 +895,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51260" level="1" /> <!-- +10 Black Sayha's Cloak Chest -->
 		</skills>
@@ -886,6 +910,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51261" level="1" /> <!-- +10 Red Sayha's Cloak Chest -->
 		</skills>
@@ -899,6 +924,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51262" level="1" /> <!-- Victory Balls Basket -->
 		</skills>
@@ -929,7 +955,7 @@
 		<!-- An afro wig dyed like a red soccer ball. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="BranchSys2.icon.br_worldcup_hair_i02" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="is_tradable" val="false" />
@@ -965,6 +991,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91463" name="Armor Enhancement Stone" type="EtcItem">
 		<!-- Take it to Weapon Merchant Galladucci in Giran to exchange for Scroll: Enchant Armor (D/ C/ B/ A-grade). -->
@@ -972,6 +999,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91464" name="High-grade Stable Scroll: Enchant D-grade Weapon" type="EtcItem">
 		<!-- <font color=bbaa88><When enchanted from +1 to +3></font>. One-handed sword/ blunt weapon, dagger, rapier, spear: P. Atk. +4, M. Atk. +3. Two-handed sword/ blunt weapon, dual swords, fist weapon, ancient sword: P. Atk. +5, M. Atk. +3. Bow, firearms: P. Atk. +8, M. Atk. +3. <font color=bbaa88><When enchanted to +4 or higher></font>. One-handed sword/ blunt weapon, dagger, rapier, spear: P. Atk. +8, M. Atk. +6. Two-handed sword/ blunt weapon, dual swords, fist weapon, ancient sword: P. Atk. +10, M. Atk. +6. Bow, firearms: P. Atk. +16, M. Atk. +6. <font color=eeaa22>Safe enchanting to +4. In case of failure the enchant value remains the same. For items enchanted from +7 to +15.</font>. <font color=ff6666>Cannot be used for mass enchanting.</font> -->
@@ -1039,6 +1067,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Virgo -->
 		</capsuled_items>
@@ -1053,6 +1082,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48049" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Capricorn -->
 		</capsuled_items>
@@ -1067,6 +1097,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48050" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Libra -->
 		</capsuled_items>
@@ -1081,6 +1112,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48052" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Taurus -->
 		</capsuled_items>
@@ -1095,6 +1127,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48053" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Leo -->
 		</capsuled_items>
@@ -1109,6 +1142,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48054" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Gemini -->
 		</capsuled_items>
@@ -1123,6 +1157,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48055" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Scorpio -->
 		</capsuled_items>
@@ -1137,6 +1172,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48056" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Aquarius -->
 		</capsuled_items>
@@ -1151,6 +1187,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48058" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Agathion Sagittarius -->
 		</capsuled_items>
@@ -1164,6 +1201,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91482" name="Scroll: Detect Darkness" type="EtcItem">
 		<!-- A scroll for learning the Detect Darkness skill. <Classes>. Sagittarius, Moonlight Sentinel, Ghost Sentinel, Trickster. <Skill effect>. Allows to find invisible enemies nearby character. Target can't become invisible and cancel this effect for 2 sec. -->
@@ -1171,6 +1209,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -1180,6 +1219,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -1190,6 +1230,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="78" />
 		</conditions>
@@ -1200,6 +1241,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -1210,6 +1252,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -1220,6 +1263,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="79" />
 		</conditions>
@@ -1246,6 +1290,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="recipe_id" val="4004" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91490" name="Mysterious S-grade Soulshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Increases a weapon's physical power. Used with S-grade weapons. Take it to the Game Assistant to exchange for a new Soulshot. -->
@@ -1300,6 +1345,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91495" name="Scroll: Master of Creation Lv. 2" type="EtcItem">
 		<!-- A scroll for learning the Master of Creation Lv. 2 skill. <Class>. Maestro. <Skill effect>. Increases craft success rate. -->
@@ -1307,6 +1353,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91496" name="Scroll: Master of Creation Lv. 3" type="EtcItem">
 		<!-- A scroll for learning the Master of Creation Lv. 3 skill. <Class>. Maestro. <Skill effect>. Increases craft success rate. -->
@@ -1314,6 +1361,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91497" name="S-grade Dual Sword Crafting Stamp" type="EtcItem">
 		<!-- Take this item together with some amount of Adena to Blacksmith Wilbert in Aden and there will be a chance that he will make S-grade dual swords. -->
@@ -1322,6 +1370,7 @@
 		<set name="weight" val="20" />
 		<set name="price" val="1000000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91498" name="Tallum Blade and Dark Legion's Edge Chest" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -1334,6 +1383,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80" min="1" max="1" chance="100" /> <!-- Tallum Blade -->
 		</capsuled_items>
@@ -1349,6 +1399,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6881" min="1" max="1" chance="100" /> <!-- Recipe: Forgotten Blade (30%) -->
 			<item id="92863" min="25" max="25" chance="100" /> <!-- Forgotten Blade Edge -->

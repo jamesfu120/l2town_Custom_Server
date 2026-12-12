@@ -23,15 +23,15 @@ package quests.Q00465_WeAreFriends;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * We Are Friends (465)
  * @URL https://l2wiki.com/We_Are_Friends
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00465_WeAreFriends extends Quest
 {
@@ -76,12 +76,22 @@ public class Q00465_WeAreFriends extends Quest
 			}
 			case "32921-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32923-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				giveItems(player, MARK_OF_FRIENDSHIP, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				if ((getQuestItemsCount(player, MARK_OF_FRIENDSHIP) >= 2))
@@ -95,9 +105,14 @@ public class Q00465_WeAreFriends extends Quest
 			}
 			case "32921-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, FAIRY_LEAF_FLUTE, 1);
 				giveItems(player, CERTIFICATE_OF_PROMISE, getRandom(1, 4));
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}

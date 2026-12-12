@@ -28,13 +28,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.functions.AbstractFunction;
 
 /**
- * A calculator is created to manage and dynamically calculate the effect of a character property (ex : MAX_HP, REGENERATE_HP_RATE...).<br>
- * In fact, each calculator is a table of Func object in which each Func represents a mathematical function:<br>
- * FuncAtkAccuracy -> Math.sqrt(_player.getDEX())*6+_player.getLevel()<br>
- * When the calc method of a calculator is launched, each mathematical function is called according to its priority <b>_order</b>.<br>
- * Indeed, Func with lowest priority order is executed first and Funcs with the same order are executed in unspecified order.<br>
- * The result of the calculation is stored in the value property of an Env class instance.<br>
- * Method addFunc and removeFunc permit to add and remove a Func object from a Calculator.
+ * Manages and dynamically calculates character properties such as {@code MAX_HP} or {@code REGENERATE_HP_RATE}.<br>
+ * It executes a collection of mathematical functions in a specific priority order to determine the final value.<br>
+ * The result is stored within an {@code Env} instance.
  */
 public class Calculator
 {
@@ -45,7 +41,8 @@ public class Calculator
 	private AbstractFunction[] _functions;
 	
 	/**
-	 * Constructor of Calculator (Init value : emptyFuncs).
+	 * Creates a new instance of the {@code Calculator} class.<br>
+	 * This constructor initializes the internal function table to be empty.
 	 */
 	public Calculator()
 	{
@@ -53,8 +50,9 @@ public class Calculator
 	}
 	
 	/**
-	 * Constructor of Calculator (Init value : Calculator c).
-	 * @param c
+	 * Creates a new {@code Calculator} instance by copying the functions from another one.<br>
+	 * This constructor clones the internal function table of the provided object.
+	 * @param c The source {@code Calculator} to copy from.
 	 */
 	public Calculator(Calculator c)
 	{
@@ -62,10 +60,12 @@ public class Calculator
 	}
 	
 	/**
-	 * Check if 2 calculators are equals.
-	 * @param c1
-	 * @param c2
-	 * @return
+	 * Compares two {@code Calculator} objects for equality.<br>
+	 * It checks if both calculators contain the same functions in the same order.<br>
+	 * Returns {@code true} if they are identical or both {@code null}.
+	 * @param c1 The first calculator to compare.
+	 * @param c2 The second calculator to compare.
+	 * @return {@code true} if the calculators are equal, otherwise {@code false}.
 	 */
 	public static boolean equalsCals(Calculator c1, Calculator c2)
 	{
@@ -108,8 +108,9 @@ public class Calculator
 	}
 	
 	/**
-	 * Return the number of Funcs in the Calculator.
-	 * @return
+	 * Returns the total number of functions in this calculator.<br>
+	 * This count represents the size of the internal {@code _functions} array.
+	 * @return The number of functions currently stored.
 	 */
 	public int size()
 	{
@@ -117,8 +118,10 @@ public class Calculator
 	}
 	
 	/**
-	 * Adds a function to the Calculator.
-	 * @param function the function
+	 * Adds a new {@code AbstractFunction} to the calculator.<br>
+	 * The function is inserted into the correct position based on its order.<br>
+	 * This method is thread-safe.
+	 * @param function The {@code AbstractFunction} to be added.
 	 */
 	public synchronized void addFunc(AbstractFunction function)
 	{
@@ -141,8 +144,10 @@ public class Calculator
 	}
 	
 	/**
-	 * Removes a function from the Calculator.
-	 * @param function the function
+	 * Removes a specific function from the calculator.<br>
+	 * This method updates the internal list of {@code AbstractFunction} objects.<br>
+	 * If the provided function is not found, no changes are made.
+	 * @param function The {@code AbstractFunction} to be removed.
 	 */
 	public synchronized void removeFunc(AbstractFunction function)
 	{
@@ -175,9 +180,11 @@ public class Calculator
 	}
 	
 	/**
-	 * Remove each Func with the specified owner of the Calculator.
-	 * @param owner the owner
-	 * @return a list of modified stats
+	 * Removes all functions from the calculator that belong to a specific owner.<br>
+	 * This method identifies functions where the owner matches the provided {@code owner}.<br>
+	 * It removes these functions and collects their associated stats into a list.
+	 * @param owner The object used to identify which functions should be removed.
+	 * @return A {@code List} of {@code Stat} objects that were removed from the calculator.
 	 */
 	public synchronized List<Stat> removeOwner(Object owner)
 	{
@@ -195,12 +202,14 @@ public class Calculator
 	}
 	
 	/**
-	 * Run each function of the Calculator.
-	 * @param caster the caster
-	 * @param target the target
-	 * @param skill the skill
-	 * @param initVal the initial value
-	 * @return the calculated value
+	 * Calculates the final value of a statistic based on various functions.<br>
+	 * It applies each {@code AbstractFunction} in the calculator to the initial value.<br>
+	 * The calculation considers the caster, target, and skill involved.
+	 * @param caster The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used for the calculation.
+	 * @param initVal The starting value to be modified by the functions.
+	 * @return The final calculated double value.
 	 */
 	public double calc(Creature caster, Creature target, Skill skill, double initVal)
 	{
@@ -214,8 +223,9 @@ public class Calculator
 	}
 	
 	/**
-	 * Get array of all function, do not use for add/remove
-	 * @return
+	 * Retrieves the list of functions associated with this calculator.<br>
+	 * These functions are used to calculate character properties.
+	 * @return an array of {@code AbstractFunction} objects.
 	 */
 	public AbstractFunction[] getFunctions()
 	{

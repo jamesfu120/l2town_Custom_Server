@@ -26,7 +26,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 
 /**
- * Annotation event listener provides dynamically attached callback to any method operation with or without any return object.
+ * This class provides a mechanism for dynamically attaching callbacks to any method operation.<br>
+ * It supports methods both with and without return objects using annotations.<br>
+ * {@code AnnotationEventListener} allows for flexible event handling across the game server.
  * @author UnAfraid
  */
 public class AnnotationEventListener extends AbstractEventListener
@@ -34,6 +36,16 @@ public class AnnotationEventListener extends AbstractEventListener
 	private static final Logger LOGGER = Logger.getLogger(AnnotationEventListener.class.getName());
 	private final Method _callback;
 	
+	/**
+	 * Creates a new {@code AnnotationEventListener} instance.<br>
+	 * This constructor registers the listener with a specific container and event type.<br>
+	 * It sets the method to be executed and its execution priority.
+	 * @param container The {@code ListenersContainer} where this listener will be stored.
+	 * @param type The {@code EventType} that triggers this listener.
+	 * @param callback The {@code Method} to be called when the event occurs.
+	 * @param owner The object instance that owns the callback method.
+	 * @param priority The numerical order in which this listener should be executed.
+	 */
 	public AnnotationEventListener(ListenersContainer container, EventType type, Method callback, Object owner, int priority)
 	{
 		super(container, type, owner);
@@ -41,6 +53,14 @@ public class AnnotationEventListener extends AbstractEventListener
 		setPriority(priority);
 	}
 	
+	/**
+	 * Executes the callback method associated with an event.<br>
+	 * It handles the invocation and casting of the return value.<br>
+	 * If an error occurs during execution, it logs a warning and returns {@code null}.
+	 * @param event The {@code IBaseEvent} instance to process.
+	 * @param returnBackClass The {@code Class} type expected for the return value.
+	 * @return The result of the callback cast to {@code R}, or {@code null} if an error occurs.
+	 */
 	@Override
 	public <R extends AbstractEventReturn> R executeEvent(IBaseEvent event, Class<R> returnBackClass)
 	{

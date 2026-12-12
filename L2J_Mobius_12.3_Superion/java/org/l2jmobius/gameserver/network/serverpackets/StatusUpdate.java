@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.StatusUpdateType;
 
 /**
+ * This packet is used to synchronize the status of world objects with the client.<br>
+ * It informs the player about changes such as animations, states, or visual updates for {@code WorldObject} instances.
  * @author Mobius
  */
 public class StatusUpdate extends ServerPacket
@@ -42,8 +44,9 @@ public class StatusUpdate extends ServerPacket
 	private final Map<StatusUpdateType, Number> _updates = new LinkedHashMap<>();
 	
 	/**
-	 * Create {@link StatusUpdate} packet for given {@link WorldObject}.
-	 * @param object
+	 * Creates a new {@code StatusUpdate} packet for a specific world object.<br>
+	 * This constructor initializes the packet with the object's ID and playability status.
+	 * @param object The {@code WorldObject} to be represented in this update.
 	 */
 	public StatusUpdate(WorldObject object)
 	{
@@ -51,6 +54,13 @@ public class StatusUpdate extends ServerPacket
 		_isPlayable = object.isPlayable();
 	}
 	
+	/**
+	 * Adds a new status update to the packet.<br>
+	 * This method stores the value for the specified {@code StatusUpdateType}.<br>
+	 * It also updates the visibility of the packet if it is playable.
+	 * @param type The type of status being updated.
+	 * @param level The numerical value associated with this status update.
+	 */
 	public void addUpdate(StatusUpdateType type, long level)
 	{
 		_updates.put(type, level);
@@ -63,16 +73,28 @@ public class StatusUpdate extends ServerPacket
 				case CUR_CP:
 				{
 					_isVisible = true;
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Adds a caster to the {@code StatusUpdate} packet.<br>
+	 * This method sets the internal ID of the caster from the provided {@code WorldObject}.
+	 * @param object The {@code WorldObject} that will be used as the caster.
+	 */
 	public void addCaster(WorldObject object)
 	{
 		_casterObjectId = object.getObjectId();
 	}
 	
+	/**
+	 * Checks if there are any updates in the packet.<br>
+	 * Returns {@code true} if the update map is not empty.<br>
+	 * Returns {@code false} if no updates have been added.
+	 * @return a boolean indicating if updates exist.
+	 */
 	public boolean hasUpdates()
 	{
 		return !_updates.isEmpty();
@@ -85,22 +107,38 @@ public class StatusUpdate extends ServerPacket
 		buffer.writeInt(_objectId); // casterId
 		buffer.writeInt(_isVisible ? _casterObjectId : 0);
 		buffer.writeByte(_isVisible);
+		
 		buffer.writeByte(_updates.size());
 		for (Entry<StatusUpdateType, Number> entry : _updates.entrySet())
 		{
-			final int statusTypeId = entry.getKey().getClientId();
-			buffer.writeByte(statusTypeId);
-			if ((statusTypeId == StatusUpdateType.CUR_HP.getClientId()) || (statusTypeId == StatusUpdateType.MAX_HP.getClientId()))
+			final StatusUpdateType type = entry.getKey();
+			buffer.writeByte(type.getClientId());
+			
+			switch (type)
 			{
-				buffer.writeLong(entry.getValue().longValue());
-			}
-			else
-			{
-				buffer.writeInt(entry.getValue().intValue());
+				case CUR_HP:
+				case MAX_HP:
+				// case ATK_SPD:
+				// case CAST_SPD:
+				{
+					buffer.writeLong(entry.getValue().longValue());
+					break;
+				}
+				default:
+				{
+					buffer.writeInt(entry.getValue().intValue());
+					break;
+				}
 			}
 		}
 	}
 	
+	/**
+	 * Checks if the packet can be dropped by the server.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

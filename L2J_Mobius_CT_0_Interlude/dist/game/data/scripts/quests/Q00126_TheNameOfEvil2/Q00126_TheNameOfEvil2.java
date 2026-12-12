@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00125_TheNameOfEvil1.Q00125_TheNameOfEvil1;
 
+/**
+ * The Name of Evil - 2 (126)
+ */
 public class Q00126_TheNameOfEvil2 extends Quest
 {
 	private static final int MUSHIKA = 32114;
@@ -61,112 +64,222 @@ public class Q00126_TheNameOfEvil2 extends Quest
 		{
 			case "32115-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 77))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32115-10.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "32119-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "32119-09.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
 			case "32119-11.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "32120-07.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				break;
 			}
 			case "32120-09.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
 			case "32120-11.htm":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				break;
 			}
 			case "32121-07.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				break;
 			}
 			case "32121-10.htm":
 			{
+				if (!st.isCond(9))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
 				break;
 			}
 			case "32121-15.htm":
 			{
+				if (!st.isCond(10))
+				{
+					break;
+				}
+				
 				st.setCond(11, true);
 				break;
 			}
 			case "32122-03.htm":
 			{
+				if (!st.isCond(11))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
 				break;
 			}
 			case "32122-15.htm":
 			{
+				if (!st.isCond(12))
+				{
+					break;
+				}
+				
 				st.setCond(13, true);
 				break;
 			}
 			case "32122-18.htm":
 			{
+				if (!st.isCond(13))
+				{
+					break;
+				}
+				
 				st.setCond(14, true);
 				break;
 			}
 			case "32122-87.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, BONEPOWDER))
+				{
+					break;
+				}
+				
 				giveItems(player, BONEPOWDER, 1);
 				break;
 			}
 			case "32122-90.htm":
 			{
+				if (!st.isCond(17))
+				{
+					break;
+				}
+				
 				st.setCond(18, true);
 				break;
 			}
 			case "32109-02.htm":
 			{
+				if (!st.isCond(18))
+				{
+					break;
+				}
+				
 				st.setCond(19, true);
 				break;
 			}
 			case "32109-19.htm":
 			{
+				if (!st.isCond(19) || !hasQuestItems(player, BONEPOWDER))
+				{
+					break;
+				}
+				
 				st.setCond(20, true);
-				takeItems(player, BONEPOWDER, 1);
+				takeItems(player, BONEPOWDER, -1);
 				break;
 			}
 			case "32115-21.htm":
 			{
+				if (!st.isCond(20))
+				{
+					break;
+				}
+				
 				st.setCond(21, true);
 				break;
 			}
 			case "32115-28.htm":
 			{
+				if (!st.isCond(21))
+				{
+					break;
+				}
+				
 				st.setCond(22, true);
 				break;
 			}
 			case "32114-08.htm":
 			{
+				if (!st.isCond(22))
+				{
+					break;
+				}
+				
 				st.setCond(23, true);
 				break;
 			}
 			case "32114-09.htm":
 			{
+				if (!st.isCond(23))
+				{
+					break;
+				}
+				
 				giveItems(player, EWA, 1);
 				st.exitQuest(false, true);
 				break;

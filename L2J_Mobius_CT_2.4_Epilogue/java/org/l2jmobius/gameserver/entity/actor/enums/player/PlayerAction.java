@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the various types of actions a {@code Player} can perform within the game.<br>
+ * This enumeration is used to identify and handle specific player behaviors.
  * @author UnAfraid, Mobius
  */
 public enum PlayerAction
@@ -34,11 +36,21 @@ public enum PlayerAction
 	
 	private final int _mask;
 	
+	/**
+	 * This is a private constructor for the {@code PlayerAction} enum.<br>
+	 * It initializes the internal {@code _mask} value based on the enum's position.<br>
+	 * This method should not be called directly.
+	 */
 	private PlayerAction()
 	{
 		_mask = 1 << ordinal();
 	}
 	
+	/**
+	 * Retrieves the bitmask associated with this {@code PlayerAction}.<br>
+	 * This value is used to identify specific actions in bitwise operations.
+	 * @return The integer mask for the current action.
+	 */
 	public int getMask()
 	{
 		return _mask;

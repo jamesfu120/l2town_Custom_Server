@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about the enchantment skills to the client.<br>
+ * It is used to synchronize the available skill data for the {@code ExEnchant} system.
  * @author Mobius
  */
 public class ExEnchantSkillInfo extends ServerPacket
@@ -38,6 +40,14 @@ public class ExEnchantSkillInfo extends ServerPacket
 	private final int _skillSubLevel;
 	private final int _currentSubLevel;
 	
+	/**
+	 * Creates a new {@code ExEnchantSkillInfo} object.<br>
+	 * This constructor initializes the skill data and retrieves the associated routes.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The primary level of the skill.
+	 * @param skillSubLevel The maximum sub-level of the skill.
+	 * @param currentSubLevel The current progress of the sub-level.
+	 */
 	public ExEnchantSkillInfo(int skillId, int skillLevel, int skillSubLevel, int currentSubLevel)
 	{
 		_skillId = skillId;

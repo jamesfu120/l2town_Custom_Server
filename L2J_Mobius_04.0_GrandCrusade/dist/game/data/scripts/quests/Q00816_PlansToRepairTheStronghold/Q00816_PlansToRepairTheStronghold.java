@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Plans to Repair the Stronghold (816)
  * @URL https://l2wiki.com/Plans_to_Repair_the_Stronghold
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00816_PlansToRepairTheStronghold extends Quest
 {
@@ -99,6 +99,11 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.KINGDOM_ROYAL_GUARDS) >= 1) && (player.getFactionLevel(Faction.KINGDOM_ROYAL_GUARDS) < 3))
 				{
@@ -142,24 +147,44 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 			}
 			case "34058-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34058-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34058-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
 			}
 			case "34058-07d.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
@@ -171,7 +196,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 				{
 					case 6:
 					{
-						if ((getQuestItemsCount(player, MATERIAL_QUEST) == 200) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MATERIAL_QUEST) >= 200) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -188,7 +213,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 							
 							addExpAndSp(player, 18_155_754_360L, 18_155_700);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -199,7 +224,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, MATERIAL_QUEST) == 400) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MATERIAL_QUEST) >= 400) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -216,7 +241,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 							
 							addExpAndSp(player, 36_311_508_720L, 36_311_400);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -227,7 +252,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 					}
 					case 8:
 					{
-						if ((getQuestItemsCount(player, MATERIAL_QUEST) == 600) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MATERIAL_QUEST) >= 600) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -244,7 +269,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 							
 							addExpAndSp(player, 54_467_263_080L, 54_467_100);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -255,7 +280,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 					}
 					case 9:
 					{
-						if ((getQuestItemsCount(player, MATERIAL_QUEST) == 800) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MATERIAL_QUEST) >= 800) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 50)
 							{
@@ -272,7 +297,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 							
 							addExpAndSp(player, 72_623_017_440L, 72_622_800);
 							addFactionPoints(player, Faction.KINGDOM_ROYAL_GUARDS, 400);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -361,7 +386,7 @@ public class Q00816_PlansToRepairTheStronghold extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

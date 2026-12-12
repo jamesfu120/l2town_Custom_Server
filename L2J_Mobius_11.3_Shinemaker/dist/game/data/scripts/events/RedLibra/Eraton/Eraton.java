@@ -55,13 +55,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
- * Red Libra<br>
- * Step 1.<br>
- * Contact Red to move to Eraton in the Aden Temple where the class change is taking place. (Must have the Stone of Destiny and the Main Class cloak.)<br>
- * Step 2.<br>
- * Contact Eraton in the Aden Temple to learn the details of the class change. Once everything is ready, select the desired class and confirm your choice.<br>
- * Step 3.<br>
- * Congratulations! The main character class has been changed. The process is accompanied by a distinctive animation with a character jumping up.
+ * Handles the Red Libra class change event in Aden Temple.<br>
+ * This script manages the interaction with {@code Eraton} to facilitate character class transitions.<br>
+ * It validates requirements like the Stone of Destiny and handles the final class transformation animation.
  * @author Index, Gaikotsu
  */
 public class Eraton extends Script
@@ -76,6 +72,10 @@ public class Eraton extends Script
 	// Misc
 	private static final String ITEM_NAME_PATTERN = "&#" + STONE_OF_DESTINY.getId() + ";";
 	
+	/**
+	 * Initializes the {@code Eraton} NPC data.<br>
+	 * Registers the starting NPC and talk IDs for this entity.
+	 */
 	private Eraton()
 	{
 		addStartNpc(ERATON);
@@ -83,6 +83,15 @@ public class Eraton extends Script
 		addTalkId(ERATON);
 	}
 	
+	/**
+	 * Handles specific events for the Eraton script.<br>
+	 * It returns HTML content based on the provided {@code event} string.<br>
+	 * The method manages various class selection menus and help text.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code String} containing the HTML response.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -228,6 +237,13 @@ public class Eraton extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method retrieves and formats specific HTML content for the player.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A formatted {@code String} containing the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -236,6 +252,12 @@ public class Eraton extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player selects an option from an NPC menu.<br>
+	 * This method processes class changes and validates required items or conditions.<br>
+	 * It manages skill removal, item consumption, and updates the player's class data.
+	 * @param event The {@code OnNpcMenuSelect} event containing the interaction details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(ERATON)
@@ -290,7 +312,7 @@ public class Eraton extends Script
 				takeItem(player, STONE_OF_DESTINY);
 				
 				player.abortCast();
-				player.stopCubics();
+				player.getCubicList().stopAll();
 				player.stopAllEffects();
 				player.getEffectList().stopAllToggles();
 				player.getEffectList().stopAllEffectsWithoutExclusions(false, false); // ReplaceSkillBySkill should stop here.
@@ -476,6 +498,11 @@ public class Eraton extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Eraton} class.<br>
+	 * It initializes a new instance of the {@code Eraton} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Eraton();

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Illegitimate Child of the Goddess (358)
+ */
 public class Q00358_IllegitimateChildOfTheGoddess extends Quest
 {
 	// Item
@@ -64,7 +67,7 @@ public class Q00358_IllegitimateChildOfTheGoddess extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30862-05.htm"))
+		if (event.equals("30862-05.htm") && st.isCreated() && (player.getLevel() >= 63))
 		{
 			st.startQuest();
 		}

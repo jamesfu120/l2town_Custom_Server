@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExItemAnnounce;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExUpgradeSystemResult;
 
 /**
+ * This class handles the client-side response for an equipment upgrade attempt.<br>
+ * It informs the player of the outcome of their upgrade request.
  * @author Mobius
  */
 public class RequestUpgradeSystemResult extends ClientPacket
@@ -101,7 +103,12 @@ public class RequestUpgradeSystemResult extends ClientPacket
 		final ItemInfo itemEnchantment = new ItemInfo(existingItem);
 		
 		// Get materials.
-		player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true);
+		if (!player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true))
+		{
+			player.sendPacket(new ExUpgradeSystemResult(0, 0));
+			return;
+		}
+		
 		for (ItemHolder material : upgradeHolder.getMaterials())
 		{
 			player.destroyItemByItemId(ItemProcessType.FEE, material.getId(), material.getCount(), player, true);

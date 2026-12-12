@@ -920,6 +920,7 @@
 		<!-- Required for enchanting Necklace of Spirits. -->
 		<set name="icon" val="icon.etc_penalty_recovery_i03" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
@@ -1607,6 +1608,7 @@
 			<skill id="50555" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Beleth's Ring -->
 			<skill id="50555" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Beleth's Ring -->
 			<skill id="50555" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Beleth's Ring -->
+			<skill id="50555" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Beleth's Ring -->
 		</skills>
 	</item>
 	<item id="97075" name="Balok's Treasure Chest" additionalName="Sealed" type="EtcItem">
@@ -1885,7 +1887,7 @@
 			<skill id="50624" level="6" type="ON_ENCHANT" type_value="8" /> <!-- Sword of Immortality -->
 			<skill id="50624" level="6" type="ON_ENCHANT" type_value="9" /> <!-- Sword of Immortality -->
 			<skill id="50624" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Sword of Immortality -->
-			<skill id="50418" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: +0 Enchanted Top-grade Weapon -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
 			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
 			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
@@ -1933,7 +1935,7 @@
 			<skill id="50629" level="6" type="ON_ENCHANT" type_value="8" /> <!-- Dual Swords of Immortality -->
 			<skill id="50629" level="6" type="ON_ENCHANT" type_value="9" /> <!-- Dual Swords of Immortality -->
 			<skill id="50629" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Dual Swords of Immortality -->
-			<skill id="50418" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: +0 Enchanted Top-grade Weapon -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
 			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
 			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
 			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->

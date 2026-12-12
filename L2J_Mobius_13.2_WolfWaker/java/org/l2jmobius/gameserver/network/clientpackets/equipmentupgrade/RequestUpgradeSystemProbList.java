@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExUpgradeSystemProbList;
 
 /**
+ * This packet is sent by the client to request a list of upgrade probabilities.<br>
+ * It allows the server to provide data regarding equipment upgrade chances.
  * @author Mobius
  */
 public class RequestUpgradeSystemProbList extends ClientPacket

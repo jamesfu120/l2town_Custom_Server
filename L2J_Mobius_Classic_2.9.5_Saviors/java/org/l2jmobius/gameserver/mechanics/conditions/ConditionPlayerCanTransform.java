@@ -23,18 +23,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Player Can Transform condition implementation.
+ * This class checks if a player is allowed to perform a transformation.<br>
+ * It verifies the necessary requirements for the {@code Player} to change their form.
  * @author Adry_85
  */
 public class ConditionPlayerCanTransform extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new {@code ConditionPlayerCanTransform} instance.<br>
+	 * This condition checks if a player is allowed to transform based on a fixed state.
+	 * @param value The boolean state that determines if transformation is permitted.
+	 */
 	public ConditionPlayerCanTransform(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if a player is allowed to perform a transformation.<br>
+	 * This method validates the current state of the {@code effector}.<br>
+	 * It returns {@code true} only if all conditions are met.
+	 * @param effector The creature attempting the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the transformation is allowed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

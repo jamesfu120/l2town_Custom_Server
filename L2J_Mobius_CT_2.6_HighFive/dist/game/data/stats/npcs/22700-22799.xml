@@ -142,6 +142,12 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4158" level="9" /> <!-- NPC Prominence - Magic -->
 			<skill name="Skill02_ID" id="4160" level="9" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="DeBuff" id="4046" level="9" /> <!-- Sleep -->
@@ -848,7 +854,13 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="2" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<param name="Skill03_Type" value="2" />
 			<skill name="Skill01_ID" id="5374" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5375" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
@@ -1685,7 +1697,13 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="2" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<param name="Skill03_Type" value="2" />
 			<skill name="Skill01_ID" id="5374" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5375" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
@@ -2527,7 +2545,13 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="2" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<param name="Skill03_Type" value="2" />
 			<skill name="Skill01_ID" id="5374" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Fire -->
 			<skill name="Skill02_ID" id="5375" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Fire -->
@@ -3774,6 +3798,8 @@
 	<npc id="22746" level="85" type="Monster" name="Bgurent">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="6382" level="1" /> <!-- Bistakon Rolling Claw -->
 			<skill name="Skill02_ID" id="6384" level="1" /> <!-- Bistakon Deadly Blow -->
 			<skill name="SpecialSkill01_ID" id="6383" level="1" /> <!-- Bistakon Deadly Roar -->
@@ -3860,6 +3886,8 @@
 	<npc id="22747" level="85" type="Monster" name="Brakian">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="6384" level="2" /> <!-- Bistakon Deadly Blow -->
 			<skill name="Skill02_ID" id="6385" level="1" /> <!-- Bistakon Critical Claw -->
 			<skill name="SpecialSkill01_ID" id="6381" level="1" /> <!-- Bistakon Soul Beam -->
@@ -3944,6 +3972,8 @@
 	<npc id="22748" level="85" type="Monster" name="Groikan">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="3" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="6386" level="1" /> <!-- Bistakon Earth Rise -->
 			<skill name="Skill02_ID" id="6387" level="1" /> <!-- Bistakon Earthquake -->
 			<skill name="SpecialSkill01_ID" id="6381" level="1" /> <!-- Bistakon Soul Beam -->
@@ -4030,6 +4060,8 @@
 	<npc id="22749" level="85" type="Monster" name="Treykan">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
 			<skill name="Skill01_ID" id="6381" level="1" /> <!-- Bistakon Soul Beam -->
 			<skill name="Skill02_ID" id="6388" level="1" /> <!-- Bistakon Jump Blow -->
 			<skill name="SpecialSkill01_ID" id="6385" level="1" /> <!-- Bistakon Critical Claw -->
@@ -4132,6 +4164,8 @@
 	<npc id="22750" level="85" type="Monster" name="Elite Bgurent" title="Bistakon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="15" />
 			<skill name="Skill01_ID" id="6382" level="1" /> <!-- Bistakon Rolling Claw -->
 			<skill name="Skill02_ID" id="6384" level="1" /> <!-- Bistakon Deadly Blow -->
 			<skill name="SpecialSkill01_ID" id="6383" level="1" /> <!-- Bistakon Deadly Roar -->
@@ -4229,6 +4263,8 @@
 	<npc id="22751" level="85" type="Monster" name="Elite Brakian" title="Bistakon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6384" level="2" /> <!-- Bistakon Deadly Blow -->
 			<skill name="Skill02_ID" id="6385" level="1" /> <!-- Bistakon Critical Claw -->
 			<skill name="SpecialSkill01_ID" id="6381" level="1" /> <!-- Bistakon Soul Beam -->
@@ -4330,6 +4366,8 @@
 	<npc id="22752" level="85" type="Monster" name="Elite Groikan" title="Bistakon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6386" level="1" /> <!-- Bistakon Earth Rise -->
 			<skill name="Skill02_ID" id="6387" level="1" /> <!-- Bistakon Earthquake -->
 			<skill name="SpecialSkill01_ID" id="6381" level="1" /> <!-- Bistakon Soul Beam -->
@@ -4418,6 +4456,8 @@
 	<npc id="22753" level="85" type="Monster" name="Elite Treykan" title="Bistakon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="15" />
+			<param name="Skill02_Probability" value="15" />
 			<skill name="Skill01_ID" id="6381" level="1" /> <!-- Bistakon Soul Beam -->
 			<skill name="Skill02_ID" id="6388" level="1" /> <!-- Bistakon Jump Blow -->
 			<skill name="SpecialSkill01_ID" id="6385" level="1" /> <!-- Bistakon Critical Claw -->
@@ -4504,6 +4544,8 @@
 	<npc id="22754" level="85" type="Monster" name="Turtlelian">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6409" level="1" /> <!-- Reptilikon Earthquake -->
 			<skill name="Skill02_ID" id="6410" level="1" /> <!-- Reptilikon Rush -->
 			<skill name="SpecialSkill01_ID" id="6411" level="1" /> <!-- Reptilikon Summon -->
@@ -4606,6 +4648,8 @@
 	<npc id="22755" level="85" type="Monster" name="Krajian">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6413" level="1" /> <!-- Reptilikon Missile -->
 			<skill name="Skill02_ID" id="6414" level="1" /> <!-- Reptilikon Charge -->
 			<skill name="SpecialSkill01_ID" id="6415" level="1" /> <!-- Reptilikon Scratch -->
@@ -4701,6 +4745,8 @@
 	<npc id="22756" level="85" type="Monster" name="Tardyon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6416" level="1" /> <!-- Reptilikon Poison Breath -->
 			<skill name="Skill02_ID" id="6417" level="1" /> <!-- Reptilikon Poison Shot -->
 			<skill name="SpecialSkill01_ID" id="6418" level="1" /> <!-- Reptilikon Fury Poison Bomb -->
@@ -4794,6 +4840,8 @@
 	<npc id="22757" level="85" type="Monster" name="Elite Turtlelian" title="Reptilikon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6409" level="1" /> <!-- Reptilikon Earthquake -->
 			<skill name="Skill02_ID" id="6410" level="1" /> <!-- Reptilikon Rush -->
 			<skill name="SpecialSkill01_ID" id="6411" level="1" /> <!-- Reptilikon Summon -->
@@ -4883,6 +4931,8 @@
 	<npc id="22758" level="85" type="Monster" name="Elite Krajian" title="Reptilikon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6413" level="1" /> <!-- Reptilikon Missile -->
 			<skill name="Skill02_ID" id="6414" level="1" /> <!-- Reptilikon Charge -->
 			<skill name="SpecialSkill01_ID" id="6415" level="1" /> <!-- Reptilikon Scratch -->
@@ -4970,6 +5020,8 @@
 	<npc id="22759" level="85" type="Monster" name="Elite Tardyon" title="Reptilikon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6416" level="1" /> <!-- Reptilikon Poison Breath -->
 			<skill name="Skill02_ID" id="6417" level="1" /> <!-- Reptilikon Poison Shot -->
 			<skill name="SpecialSkill01_ID" id="6418" level="1" /> <!-- Reptilikon Fury Poison Bomb -->
@@ -5057,6 +5109,9 @@
 	<npc id="22760" level="85" type="Monster" name="Kanibi">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 			<skill name="Skill01_ID" id="6393" level="1" /> <!-- Cokrakon Sonic Beam -->
 			<skill name="Skill02_ID" id="6394" level="1" /> <!-- Cokrakon Sonic Bomb -->
 			<skill name="Skill03_ID" id="6395" level="1" /> <!-- Cokrakon Dreadful Clow -->
@@ -5159,6 +5214,9 @@
 	<npc id="22761" level="85" type="Monster" name="Kiriona">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 			<skill name="Skill01_ID" id="6396" level="1" /> <!-- Cokrakon Panic -->
 			<skill name="Skill02_ID" id="6397" level="1" /> <!-- Cokrakon Staggering Blow -->
 			<skill name="Skill03_ID" id="6398" level="1" /> <!-- Cokrakon Sonic Shout -->
@@ -5256,6 +5314,9 @@
 	<npc id="22762" level="85" type="Monster" name="Kaiona">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 			<skill name="Skill01_ID" id="6399" level="1" /> <!-- Cokrakon Dreadful Piercing -->
 			<skill name="Skill02_ID" id="6400" level="1" /> <!-- Cokrakon Dwindling Velocity -->
 			<skill name="Skill03_ID" id="6401" level="1" /> <!-- Cokrakon Wheeling Clow -->
@@ -5349,6 +5410,9 @@
 	<npc id="22763" level="85" type="Monster" name="Elite Kanibi" title="Kokracon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 			<skill name="Skill01_ID" id="6393" level="1" /> <!-- Cokrakon Sonic Beam -->
 			<skill name="Skill02_ID" id="6394" level="1" /> <!-- Cokrakon Sonic Bomb -->
 			<skill name="Skill03_ID" id="6395" level="1" /> <!-- Cokrakon Dreadful Clow -->
@@ -5448,6 +5512,9 @@
 	<npc id="22764" level="85" type="Monster" name="Elite Kiriona" title="Kokracon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 			<skill name="Skill01_ID" id="6396" level="1" /> <!-- Cokrakon Panic -->
 			<skill name="Skill02_ID" id="6397" level="1" /> <!-- Cokrakon Staggering Blow -->
 			<skill name="Skill03_ID" id="6398" level="1" /> <!-- Cokrakon Sonic Shout -->
@@ -5549,6 +5616,9 @@
 	<npc id="22765" level="85" type="Monster" name="Elite Kaiona" title="Kokracon">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="10" />
+			<param name="Skill03_Probability" value="10" />
 			<skill name="Skill01_ID" id="6399" level="1" /> <!-- Cokrakon Dreadful Piercing -->
 			<skill name="Skill02_ID" id="6400" level="1" /> <!-- Cokrakon Dwindling Velocity -->
 			<skill name="Skill03_ID" id="6401" level="1" /> <!-- Cokrakon Wheeling Clow -->
@@ -5742,6 +5812,8 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6419" level="1" /> <!-- Light of Scout -->
 		</parameters>
 		<race>HUMANOID</race>
@@ -5826,6 +5898,8 @@
 	<npc id="22769" level="83" type="Monster" name="Tanta Lizardman Warrior">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6420" level="1" /> <!-- Lizard Strike -->
 		</parameters>
 		<race>HUMANOID</race>
@@ -5915,6 +5989,8 @@
 	<npc id="22770" level="84" type="Monster" name="Tanta Lizardman Soldier">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6421" level="1" /> <!-- Rage of Soldier -->
 		</parameters>
 		<race>HUMANOID</race>
@@ -6016,6 +6092,8 @@
 	<npc id="22771" level="84" type="Monster" name="Tanta Lizardman Berserker">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Max" value="200" />
 			<skill name="Skill01_ID" id="6422" level="1" /> <!-- Resistance Explosion -->
 		</parameters>
 		<race>HUMANOID</race>
@@ -6197,6 +6275,7 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6676" level="1" /> <!-- Magician's Perversity -->
 		</parameters>
 		<race>HUMANOID</race>
@@ -6303,6 +6382,8 @@
 	<npc id="22774" level="84" type="Monster" name="Tanta Lizardman Summoner">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6679" level="1" /> <!-- Summoner's Strike -->
 			<skill name="Skill02_ID" id="6425" level="1" /> <!-- Demotivation Hex -->
 		</parameters>
@@ -8231,6 +8312,9 @@
 	<npc id="22791" level="83" type="Monster" name="Savior Solina">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6307" level="1" /> <!-- Opus of the Hand -->
 			<skill name="Skill02_ID" id="6308" level="1" /> <!-- Opus of the Wave -->
 		</parameters>
@@ -8961,6 +9045,11 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
+			<param name="Skill03_Probablity" value="100" />
+			<param name="Skill04_Probablity" value="10000" />
+			<param name="Skill05_Probablity" value="100" />
 			<skill name="Skill01_ID" id="6318" level="1" /> <!-- Divine Shield Protection -->
 			<skill name="Skill02_ID" id="6319" level="1" /> <!-- Sacred Magic Protection -->
 			<skill name="Skill03_ID" id="6316" level="1" /> <!-- Accomplish of Authority -->
@@ -9068,6 +9157,8 @@
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
 			<skill name="Skill01_ID" id="6328" level="1" /> <!-- Fighter Judgement -->
 			<skill name="Skill02_ID" id="6329" level="1" /> <!-- Fighter Strike -->
 		</parameters>

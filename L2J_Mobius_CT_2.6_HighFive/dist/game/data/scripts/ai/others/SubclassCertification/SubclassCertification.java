@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.SubclassCertification;
 
@@ -23,7 +27,6 @@ import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.instance.VillageMaster;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -32,9 +35,12 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+import ai.others.VillageMaster.GuildMaster.GuildMaster;
+
 /**
- * Subclass certification
- * @author xban1x, jurchiks
+ * Handles the logic for subclass certification within the game.<br>
+ * This {@code SubclassCertification} script manages the requirements and processes for players to obtain new subclasses.
+ * @author xban1x, jurchiks, Mobius
  */
 public class SubclassCertification extends Script
 {
@@ -80,12 +86,23 @@ public class SubclassCertification extends Script
 	
 	private static final int MIN_LEVEL = 65;
 	
+	/**
+	 * Initializes the {@code SubclassCertification} script.<br>
+	 * Registers all required NPCs and talk IDs for this quest.
+	 */
 	private SubclassCertification()
 	{
 		addStartNpc(NPCS);
 		addTalkId(NPCS);
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It initializes the quest state and returns the starting dialogue.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display for the main dialogue.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -94,6 +111,15 @@ public class SubclassCertification extends Script
 		return "Main.html";
 	}
 	
+	/**
+	 * Handles specific script events for the subclass certification system.<br>
+	 * It determines which HTML content to return based on the provided {@code event} string.<br>
+	 * The method checks player requirements and NPC types to provide appropriate responses.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} receiving the response.
+	 * @return The HTML content string to be displayed to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -116,7 +142,7 @@ public class SubclassCertification extends Script
 				{
 					htmltext = "NotMinLevel.html";
 				}
-				else if (((VillageMaster) npc).checkVillageMaster(player.getActiveClass()))
+				else if (GuildMaster.checkVillageMaster(npc, player.getActiveClass()))
 				{
 					htmltext = "CertificationList.html";
 				}
@@ -183,6 +209,15 @@ public class SubclassCertification extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Generates a formatted HTML string for the player.<br>
+	 * It replaces placeholders with specific class or level information.
+	 * @param player The {@code Player} object to retrieve data from.
+	 * @param htmlFile The name of the file containing the HTML template.
+	 * @param replaceClass Whether to replace the {@code %class%} placeholder.
+	 * @param levelToReplace The string value to use for the {@code %level%} placeholder.
+	 * @return The processed HTML string.
+	 */
 	private String replaceHtml(Player player, String htmlFile, boolean replaceClass, String levelToReplace)
 	{
 		String htmltext = getHtm(player, htmlFile);
@@ -199,6 +234,14 @@ public class SubclassCertification extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the index of the player's class category.<br>
+	 * This method checks the {@code CategoryType} of the provided {@code Player}.<br>
+	 * It returns a unique integer for each subclass group.<br>
+	 * Returns -1 if the player does not belong to any recognized category.
+	 * @param player The {@code Player} object to check.
+	 * @return The index of the class category or -1.
+	 */
 	private static int getClassIndex(Player player)
 	{
 		if (player.isInCategory(CategoryType.SUB_GROUP_WARRIOR))
@@ -233,6 +276,15 @@ public class SubclassCertification extends Script
 		return -1;
 	}
 	
+	/**
+	 * Handles the logic for player subclass certification.<br>
+	 * Checks requirements and rewards the player with an item if successful.
+	 * @param player The {@code Player} performing the action.
+	 * @param variable A string prefix used to store the certification status in variables.
+	 * @param itemId The {@code Integer} ID of the item to grant upon success.
+	 * @param level The minimum required level for certification.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	private String doCertification(Player player, String variable, Integer itemId, int level)
 	{
 		if (itemId == null)
@@ -270,6 +322,11 @@ public class SubclassCertification extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code SubclassCertification} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new SubclassCertification();

@@ -29,12 +29,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * An effect that changes damage taken from an attack.<br>
- * The retail implementation seems to be altering whatever damage is taken after the attack has been done and not when attack is being done.<br>
- * Exceptions for this effect appears to be DOT effects and terrain damage, they are unaffected by this stat.<br>
- * As for example in retail this effect does reduce reflected damage taken (because it is received damage), as well as it does not decrease reflected damage done,<br>
- * because reflected damage is being calculated with the original attack damage and not this altered one.<br>
- * Multiple values of this effect add-up to each other rather than multiplying with each other. Be careful, there were cases in retail where damage is deacreased to 0.
+ * This effect modifies the amount of damage taken from an attack.<br>
+ * It applies additively to multiple instances and does not affect {@code DOT} effects or terrain damage. Note that it reduces reflected damage received but does not decrease reflected damage dealt.
  * @author Nik, Mobius
  */
 public class DamageByAttack extends AbstractEffect
@@ -42,6 +38,12 @@ public class DamageByAttack extends AbstractEffect
 	private final double _value;
 	private final DamageByAttackType _type;
 	
+	/**
+	 * Creates a new {@code DamageByAttack} effect.<br>
+	 * This constructor initializes the damage value and type from the provided parameters.<br>
+	 * It ensures that the modification mode is set to {@code DIFF}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public DamageByAttack(StatSet params)
 	{
 		_value = params.getDouble("amount");
@@ -53,6 +55,13 @@ public class DamageByAttack extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Updates the target's stats based on the skill type.<br>
+	 * This method applies a damage modifier to the {@code Creature}.<br>
+	 * It checks if the effect is for PVP or PVE and adds the value accordingly.
+	 * @param target The {@code Creature} receiving the stat change.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature target, Skill skill)
 	{

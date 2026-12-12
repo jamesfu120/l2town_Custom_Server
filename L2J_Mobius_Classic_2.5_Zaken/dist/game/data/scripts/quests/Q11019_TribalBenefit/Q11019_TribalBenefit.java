@@ -93,6 +93,11 @@ public class Q11019_TribalBenefit extends Quest
 		{
 			case "30602-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

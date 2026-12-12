@@ -9,6 +9,7 @@
 		<set name="weight" val="20" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="price" val="45000" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="20" />
 		</conditions>
@@ -22,6 +23,7 @@
 		<set name="price" val="1500" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8890" name="Spellbook: Summon Attractive Cubic" type="EtcItem">
 		<!-- Spellbook needed to learn Summon Attractive Cubic. Used by a Temple Knight. Required level: 62 -->
@@ -32,6 +34,7 @@
 		<set name="price" val="7700" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8891" name="Spellbook: Aura Flash" type="EtcItem">
 		<!-- Spellbook needed to learn Aura Flash. Used by a Sorcerer, Spellsinger, and Spellhowler. Required level: 58 -->
@@ -42,5 +45,6 @@
 		<set name="price" val="6750" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

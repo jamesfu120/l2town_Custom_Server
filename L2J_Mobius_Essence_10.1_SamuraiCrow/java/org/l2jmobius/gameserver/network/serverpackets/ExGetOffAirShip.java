@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a player dismounts from an airship.<br>
+ * It handles the synchronization of the character's state after leaving the vehicle.
+ */
 public class ExGetOffAirShip extends ServerPacket
 {
 	private final int _playerId;
@@ -33,6 +37,15 @@ public class ExGetOffAirShip extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * This packet is sent when a {@code Creature} leaves an airship.<br>
+	 * It provides the new coordinates for the creature after disembarking.
+	 * @param creature The {@code Creature} that is leaving the ship.
+	 * @param ship The {@code Creature} representing the airship.
+	 * @param x The new X coordinate of the creature.
+	 * @param y The new Y coordinate of the creature.
+	 * @param z The new Z coordinate of the creature.
+	 */
 	public ExGetOffAirShip(Creature creature, Creature ship, int x, int y, int z)
 	{
 		_playerId = creature.getObjectId();

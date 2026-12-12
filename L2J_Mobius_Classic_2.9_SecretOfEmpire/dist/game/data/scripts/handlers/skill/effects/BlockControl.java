@@ -24,29 +24,51 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * An effect that blocks the player (NPC?) control.<br>
- * It prevents moving, casting, social actions, etc.
+ * This effect restricts the movement and actions of a character.<br>
+ * It prevents the target from moving, casting spells, or performing social actions.
  * @author Nik
  */
 public class BlockControl extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code BlockControl} instance.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public BlockControl(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * It returns the value associated with {@code EffectFlag.BLOCK_CONTROL}.
+	 * @return The {@code long} bitmask representing the block control flag.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.BLOCK_CONTROL.getMask();
 	}
 	
+	/**
+	 * Checks if the effect can be applied to the target.<br>
+	 * Raid bosses are immune, checked here so that the effect flag is not applied to them either.
+	 * @param effector The {@code Creature} casting the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
-		// Raids are immune, checked here so that the effect flag is not applied to them either.
 		return (effected != null) && !effected.isRaid();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this block control effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{

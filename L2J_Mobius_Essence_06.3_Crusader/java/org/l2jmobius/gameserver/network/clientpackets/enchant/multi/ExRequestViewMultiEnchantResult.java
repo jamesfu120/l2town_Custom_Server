@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ShortcutInit;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.multi.ExResultMultiEnchantItemList;
 
 /**
+ * This packet handles the visual result of a multi-enchant request.<br>
+ * It informs the client about the outcome of multiple enchantment attempts simultaneously.
  * @author Index
  */
 public class ExRequestViewMultiEnchantResult extends ClientPacket

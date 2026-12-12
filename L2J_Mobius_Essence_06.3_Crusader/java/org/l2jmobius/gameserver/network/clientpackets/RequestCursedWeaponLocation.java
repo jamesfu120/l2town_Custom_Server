@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExCursedWeaponLocation;
 import org.l2jmobius.gameserver.network.serverpackets.ExCursedWeaponLocation.CursedWeaponInfo;
 
 /**
- * Format: (ch)
+ * This packet is sent by the client to request the current location of a {@code CursedWeapon}.<br>
+ * It allows the client to synchronize the position of cursed items in the game world.
  * @author -Wooden-
  */
 public class RequestCursedWeaponLocation extends ClientPacket

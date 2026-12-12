@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Defeat the Elrokian Raiders! (688)
+ */
 public class Q00688_DefeatTheElrokianRaiders extends Quest
 {
 	// NPC
@@ -61,6 +64,11 @@ public class Q00688_DefeatTheElrokianRaiders extends Quest
 		{
 			case "32105-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 75))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -134,7 +142,7 @@ public class Q00688_DefeatTheElrokianRaiders extends Quest
 			return;
 		}
 		
-		if (getRandomBoolean())
+		if (getRandom(1000) < 448)
 		{
 			final Player partyMember = st.getPlayer();
 			giveItems(partyMember, DINOSAUR_FANG_NECKLACE, 1);

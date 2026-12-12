@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation of physical skill damage bonuses specifically for PvE content.<br>
+ * It applies a percentage-based modifier to the character's physical damage output.
  * @author Sdw
  */
 public class PvePhysicalSkillDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PvePhysicalSkillDamageBonus} effect.<br>
+	 * This constructor initializes the bonus using a set of statistics.<br>
+	 * It applies the changes to the {@code Stat.PVE_PHYSICAL_SKILL_DAMAGE} stat.
+	 * @param params The {@code StatSet} containing the values for this bonus.
+	 */
 	public PvePhysicalSkillDamageBonus(StatSet params)
 	{
 		super(params, Stat.PVE_PHYSICAL_SKILL_DAMAGE);

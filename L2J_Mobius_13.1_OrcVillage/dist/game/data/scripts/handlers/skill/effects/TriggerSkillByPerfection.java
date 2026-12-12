@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trigger Skill By Perfection effect implementation.
+ * This class handles the logic for triggering a skill based on an attack perfection event.<br>
+ * It listens for {@code OnCreatureAttackPerfection} to execute specific effects.
  * @author Atronic
  */
 public class TriggerSkillByPerfection extends AbstractEffect
@@ -52,6 +53,12 @@ public class TriggerSkillByPerfection extends AbstractEffect
 	private final int _skillLevelScaleTo;
 	private final int _castSkillId;
 	
+	/**
+	 * Initializes a new {@code TriggerSkillByPerfection} effect.<br>
+	 * This constructor extracts configuration values from the provided {@code StatSet}.<br>
+	 * It sets up properties like chance, skill details, and target types.
+	 * @param params The {@code StatSet} containing all required configuration data.
+	 */
 	public TriggerSkillByPerfection(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
@@ -61,18 +68,40 @@ public class TriggerSkillByPerfection extends AbstractEffect
 		_castSkillId = params.getInt("castSkillId", 0);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the perfection event listener from the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_ATTACK_PERFECTION, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It adds a listener to the {@code effected} creature.<br>
+	 * The listener triggers an event when a perfect attack occurs.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_ATTACK_PERFECTION, (OnCreatureAttackPerfection event) -> onPerfectionEvent(event), this));
 	}
 	
+	/**
+	 * Handles the logic for triggering a skill when an attack perfection event occurs.<br>
+	 * This method checks if the required conditions and random chances are met.<br>
+	 * It then identifies a valid target and triggers the specified skill.
+	 * @param event The {@code OnCreatureAttackPerfection} event containing attacker and target data.
+	 */
 	private void onPerfectionEvent(OnCreatureAttackPerfection event)
 	{
 		if ((_chance == 0) || ((_skill.getSkillId() == 0) || (_skill.getSkillLevel() == 0)))

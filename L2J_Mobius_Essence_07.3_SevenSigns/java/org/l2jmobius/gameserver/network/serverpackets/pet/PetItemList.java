@@ -28,10 +28,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
+/**
+ * This packet is used to send a list of items associated with a pet to the client.<br>
+ * It allows the game client to display the correct inventory or equipment for a specific pet.
+ */
 public class PetItemList extends AbstractItemPacket
 {
 	private final Collection<Item> _items;
 	
+	/**
+	 * Creates a new {@code PetItemList} packet.<br>
+	 * This constructor initializes the list of items to be sent.
+	 * @param items The collection of {@code Item} objects to include in the packet.
+	 */
 	public PetItemList(Collection<Item> items)
 	{
 		_items = items;

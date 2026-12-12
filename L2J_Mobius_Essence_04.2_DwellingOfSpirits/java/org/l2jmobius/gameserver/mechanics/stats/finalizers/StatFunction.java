@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.stats.finalizers;
 
 /**
+ * Defines the types of mathematical operations used to calculate final statistics.<br>
+ * This enum helps determine how different modifiers are applied to a base value.
  * @author Zealar
  */
 public enum StatFunction
@@ -32,17 +34,33 @@ public enum StatFunction
 	private final String _name;
 	private final int _order;
 	
+	/**
+	 * Creates a new instance of the {@code StatFunction} enum.<br>
+	 * This constructor sets the display name and processing priority.
+	 * @param name The string used to identify the function.
+	 * @param order The integer value determining the execution sequence.
+	 */
 	StatFunction(String name, int order)
 	{
 		_name = name;
 		_order = order;
 	}
 	
+	/**
+	 * Returns the display name of the {@code StatFunction}.<br>
+	 * This is used to identify the function type.
+	 * @return The string representation of the name.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
+	/**
+	 * Retrieves the execution priority of this {@code StatFunction}.<br>
+	 * Lower values are processed before higher values.
+	 * @return The integer order value.
+	 */
 	public int getOrder()
 	{
 		return _order;

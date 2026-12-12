@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
+ * This packet is sent by the client to request a list of available multisell items.<br>
+ * It allows the server to identify which {@code MultisellData} should be displayed to the player.
  * @author Serenitty
  */
 public class RequestMultisellList extends ClientPacket
@@ -54,6 +56,7 @@ public class RequestMultisellList extends ClientPacket
 			return;
 		}
 		
-		MultisellData.getInstance().separateAndSend(_multiSellId, player, null, false, Double.NaN, Double.NaN, 4);
+		// The window of the client only knows the show types zero, one and two, anything else makes it drop the list.
+		MultisellData.getInstance().separateAndSend(_multiSellId, player, null, false, Double.NaN, Double.NaN, 0);
 	}
 }

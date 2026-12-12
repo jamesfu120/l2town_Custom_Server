@@ -30,14 +30,9 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 
 /**
- * This class holds the Experience points for each level for players and pets.
- * <p>
- * It provides functionality to load experience data from an XML file and retrieve the experience points required for a given level. It also maintains the maximum levels for players and pets.
- * </p>
- * <p>
- * <strong>XML Structure:</strong>
- * </p>
- * The XML file must have a root element containing the `maxLevel` and `maxPetLevel` attributes, along with nested `experience` elements that define the experience points for each level.
+ * This class manages the experience point requirements for player and pet levels.<br>
+ * It loads this data from an XML file and provides methods to retrieve required experience for specific levels.<br>
+ * It also stores the maximum allowed levels for both players and pets.
  * @author Mobius
  */
 public class ExperienceData implements IXmlReader
@@ -50,20 +45,38 @@ public class ExperienceData implements IXmlReader
 	private int _maxLevel;
 	private int _maxPetLevel;
 	
+	/**
+	 * This is the default constructor for {@code ExperienceData}.<br>
+	 * It initializes the object by calling the {@code load()} method.<br>
+	 * This ensures that experience data is loaded when a new instance is created.
+	 */
 	protected ExperienceData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the experience data from the XML file.<br>
+	 * This method reads the configuration from {@code data/stats/players/experience.xml}.<br>
+	 * It populates the internal tables and logs the loaded levels to the console.
+	 */
 	@Override
 	public void load()
 	{
 		parseDatapackFile("data/stats/players/experience.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + (_expTable.length - 1) + " levels.");
-		LOGGER.info(getClass().getSimpleName() + ": Max Player Level is " + (_maxLevel - 1) + ".");
-		LOGGER.info(getClass().getSimpleName() + ": Max Pet Level is " + (_maxPetLevel - 1) + ".");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + (_expTable.length - 1) + " levels.");
+		LOGGER.info(simpleName + ": Max Player Level is " + (_maxLevel - 1) + ".");
+		LOGGER.info(simpleName + ": Max Pet Level is " + (_maxPetLevel - 1) + ".");
 	}
 	
+	/**
+	 * This method parses the XML data from a {@code Document}.<br>
+	 * It populates the experience tables and sets the maximum levels.<br>
+	 * The values are validated against {@code PlayerConfig}.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} object representing the source of the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -83,8 +96,9 @@ public class ExperienceData implements IXmlReader
 			}
 			
 			// Initialize arrays with size _maxLevel + 1 (level 0 is unused).
-			_expTable = new long[_maxLevel + 1];
-			_trainingRateTable = new double[_maxLevel + 1];
+			final int maxLevelPlusOne = _maxLevel + 1;
+			_expTable = new long[maxLevelPlusOne];
+			_trainingRateTable = new double[maxLevelPlusOne];
 			
 			forEach(tableNode, "experience", experienceNode ->
 			{
@@ -102,9 +116,10 @@ public class ExperienceData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the experience points required to reach the specified level.
-	 * @param level the level for which experience points are required
-	 * @return the experience points needed to reach the specified level; if the specified level exceeds {@code Config.PLAYER_MAXIMUM_LEVEL}, returns the experience points for {@code Config.PLAYER_MAXIMUM_LEVEL}
+	 * Retrieves the experience points required to reach a specific level.<br>
+	 * If the requested {@code level} exceeds {@code PlayerConfig.PLAYER_MAXIMUM_LEVEL}, it returns the maximum possible experience.
+	 * @param level The level to check for experience requirements.
+	 * @return The amount of experience needed for the given level as a {@code long}.
 	 */
 	public long getExpForLevel(int level)
 	{
@@ -117,9 +132,10 @@ public class ExperienceData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the training rate for a specified level.
-	 * @param level the level for which the training rate is required
-	 * @return the training rate at the specified level; if the specified level exceeds {@code Config.PLAYER_MAXIMUM_LEVEL}, returns the training rate for {@code Config.PLAYER_MAXIMUM_LEVEL}
+	 * Retrieves the training rate for a specific level.<br>
+	 * If the requested {@code level} exceeds {@code PlayerConfig.PLAYER_MAXIMUM_LEVEL}, it returns the rate for the maximum level.
+	 * @param level The level to check.
+	 * @return The training rate as a {@code double}.
 	 */
 	public double getTrainingRate(int level)
 	{
@@ -132,8 +148,9 @@ public class ExperienceData implements IXmlReader
 	}
 	
 	/**
-	 * Returns the maximum level acquirable by a player in the game.
-	 * @return the maximum player level as an integer
+	 * Retrieves the maximum level allowed for players.<br>
+	 * This value is loaded from the configuration data.
+	 * @return The maximum player level as an {@code int}.
 	 */
 	public int getMaxLevel()
 	{
@@ -141,14 +158,20 @@ public class ExperienceData implements IXmlReader
 	}
 	
 	/**
-	 * Returns the maximum level acquirable by a pet in the game.
-	 * @return the maximum pet level as an integer, limited by the player level
+	 * Retrieves the maximum level allowed for pets.<br>
+	 * This value is loaded from the configuration data.
+	 * @return The maximum pet level as an {@code int}.
 	 */
 	public int getMaxPetLevel()
 	{
 		return _maxPetLevel;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ExperienceData}.<br>
+	 * This method provides a global access point to the experience data.
+	 * @return The single instance of {@code ExperienceData}.
+	 */
 	public static ExperienceData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

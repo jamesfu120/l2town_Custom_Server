@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91001" name="Box with 3 Jewels Lv. 3" type="EtcItem">
 		<!-- Double-click to obtain Pearl - Lv. 3 (30-day), Diamond - Lv. 3 (30-day), Jade - Lv. 3 (30-day). Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->
@@ -21,6 +22,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90864" min="1" max="1" chance="100" /> <!-- Pearl Lv. 3 - 30-day -->
 			<item id="90863" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 - 30-day -->
@@ -38,6 +40,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90980" min="1" max="1" chance="100" /> <!-- Pearl Lv. 4 - 30-day -->
 			<item id="90981" min="1" max="1" chance="100" /> <!-- Diamond Lv. 4 - 30-day -->
@@ -85,12 +88,13 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91006" name="Damaged Zaken's Earring" type="Armor">
 		<!-- Severly Damaged Zaken's Earring. With the help of Balthus Knights' Varnish, Balthus Knights' Matte Varnish, Balthus Knights' Shining Varnish it can be enchanted up to +10. Starting from +4 adds passive skills. Damaged Zaken's Earring +10 can be exchanged for Zaken's Earring. -->
 		<set name="icon" val="icon.accessory_earring_of_zaken_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="rear;lear" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -108,6 +112,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91008" name="Dragon's Relic Chest" type="EtcItem">
 		<!-- Double-click to obtain Special Dragon's Fruit. Additionally can be obtained 1 random item: Fire Dragon's Relic Chest/ Land Dragon's Relic Chest/ Dragon's Heart and other items. Cannot be dropped or sold. The item will be removed after the event is over. -->
@@ -344,6 +349,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91027" name="Dragon's Miracle Potion" type="EtcItem">
 		<!-- For 20 min. Sayha Grace points +5000, XP and SP gain +20%, P./ M. Atk. +12%, P./ M. Def. +15%, P./ M. Crirical Rate +20, P./ M. Critical Damage +5%, HP/ MP/ CP +25%, HP/ MP Recovery +30%, Sayha Grace Consumption -10%. At a certain chance absorbs 5% of the damage inflicted on target as HP. Can be cumulate up to 3 times. If you use Special Dragon's Fruit or Special Pirate Fruit during the effect, these items will dissapear without an effect. Cannot be dropped. -->
@@ -353,6 +359,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91028" name="Dragon's Recovery Potion" additionalName="Not Available" type="EtcItem">
 		<set name="icon" val="BranchSys.icon.br_vitality_potion_i01" />
@@ -361,5 +368,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="51083" level="1" /> <!-- Dragon's Recovery Potion -->
+		</skills>
 	</item>
 </list>

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client that an attribute exchange was successful.<br>
+ * It is sent by {@code ExChangeAttributeOk} to confirm the completion of the action.
  * @author Mobius
  */
 public class ExChangeAttributeOk extends ServerPacket

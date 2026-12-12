@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the visual linking of items in the inventory.<br>
+ * It informs the client to display a link between two specific {@code Item} instances.
  * @author KenM
  */
 public class ExRpItemLink extends ServerPacket
 {
 	private final Item _item;
 	
+	/**
+	 * Creates a new {@code ExRpItemLink} packet.<br>
+	 * This constructor initializes the packet with a specific {@code Item}.
+	 * @param item The {@code Item} to be included in the packet.
+	 */
 	public ExRpItemLink(Item item)
 	{
 		_item = item;

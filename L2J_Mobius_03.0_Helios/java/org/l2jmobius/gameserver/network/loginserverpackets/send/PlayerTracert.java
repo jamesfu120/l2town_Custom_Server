@@ -23,12 +23,8 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Sends the player's PC IP and up to four routing hops (tracert) to the login server.<br>
- * Empty strings are allowed.
- * <ul>
- * <li>Opcode: 0x07.</li>
- * <li>Payload: account, pcIp, hop1..hop4 (Strings).</li>
- * </ul>
+ * Sends the player's PC IP and up to four routing hops from a {@code tracert} command to the login server.<br>
+ * This packet supports empty strings for any of the hop values.
  * @author BazookaRpm
  */
 public class PlayerTracert extends SimpleWritablePacket
@@ -45,12 +41,15 @@ public class PlayerTracert extends SimpleWritablePacket
 	private final String _hop4;
 	
 	/**
-	 * @param account account name
-	 * @param pcIp player IP
-	 * @param hop1 first hop
-	 * @param hop2 second hop
-	 * @param hop3 third hop
-	 * @param hop4 fourth hop
+	 * Creates a new {@code PlayerTracert} packet.<br>
+	 * This method initializes the network data for a player's routing information.<br>
+	 * It handles {@code null} values by converting them to empty strings.
+	 * @param account The name of the player account.
+	 * @param pcIp The IP address of the player's computer.
+	 * @param hop1 The first routing hop.
+	 * @param hop2 The second routing hop.
+	 * @param hop3 The third routing hop.
+	 * @param hop4 The fourth routing hop.
 	 */
 	public PlayerTracert(String account, String pcIp, String hop1, String hop2, String hop3, String hop4)
 	{
@@ -63,7 +62,9 @@ public class PlayerTracert extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, account, pcIp and four hops.
+	 * Writes the packet data to the output stream.<br>
+	 * This method serializes all fields into the {@code SimpleWritablePacket}.<br>
+	 * It includes the opcode and all routing hop strings.
 	 */
 	@Override
 	public void write()

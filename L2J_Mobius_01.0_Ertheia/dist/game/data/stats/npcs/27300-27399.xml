@@ -960,7 +960,7 @@
 		<equipment rhand="6722" /> <!-- Monster Only (Ahrimanes) -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2758" hpRegen="8.5" mp="1540" mpRegen="3" />
-			<attack physical="815.37145" magical="556.793" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="815.37145" magical="556.793" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1240,7 +1240,7 @@
 		<equipment rhand="6722" /> <!-- Monster Only (Ahrimanes) -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2758" hpRegen="8.5" mp="1540" mpRegen="3" />
-			<attack physical="815.37145" magical="556.793" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="815.37145" magical="556.793" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="323.78455" magical="236.93149" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1353,7 +1353,7 @@
 		<equipment rhand="69" /> <!-- Bastard Sword -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="342.586750788644" hpRegen="2.5" mp="192.214111922141" mpRegen="1.2" />
-			<attack physical="61.9266055045872" magical="31.688209507759" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="61.9266055045872" magical="31.688209507759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="87.1559633027523" magical="63.989523575675" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1679,8 +1679,8 @@
 	<npc id="27346" level="79" type="Monster" name="Shilen's Evil Thoughts">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27399" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="27402" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="27399" count="1" respawnTime="360" weightPoint="1" /> <!-- Shilen's Evil Thoughts -->
+				<npc id="27402" count="1" respawnTime="360" weightPoint="1" /> <!-- Shilen's Evil Thoughts -->
 			</minions>
 			<param name="MoveAroundSocial" value="150" />
 			<param name="MoveAroundSocial1" value="150" />
@@ -2689,6 +2689,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />
@@ -2989,6 +2995,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />

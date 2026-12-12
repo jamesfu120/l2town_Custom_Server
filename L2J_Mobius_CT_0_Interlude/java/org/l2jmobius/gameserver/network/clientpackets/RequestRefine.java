@@ -27,7 +27,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
- * Format:(ch) dddd
+ * This packet is sent by the client to request an item refinement.<br>
+ * It handles the process of upgrading an {@code Item} using specific materials.<br>
+ * The server processes this request and returns the result to the player.
  * @author -Wooden-
  */
 public class RequestRefine extends AbstractRefinePacket

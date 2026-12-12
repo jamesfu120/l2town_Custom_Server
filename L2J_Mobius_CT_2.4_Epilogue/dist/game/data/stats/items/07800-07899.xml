@@ -880,7 +880,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_rabbit_ear_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -892,7 +892,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_racoon_ear_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -904,7 +904,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_cat_ear_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -952,7 +952,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -967,7 +967,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -982,7 +982,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -997,7 +997,7 @@
 		<!-- for Japan -->
 		<set name="icon" val="icon.accessory_daisy_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1021,7 +1021,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">37</stat>
@@ -1044,7 +1044,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1066,7 +1066,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1088,7 +1088,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1110,7 +1110,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">119</stat>
@@ -1129,7 +1129,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">24</stat>
@@ -1148,7 +1148,7 @@
 		<set name="enchant_enabled" val="true" />
 		<set name="equip_condition" val="{{ec_academy;1}}" />
 		<conditions msgId="1518">
-			<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+			<player academy="true" /> <!-- Clan Academy -->
 		</conditions>
 		<stats>
 			<stat type="pDef">24</stat>
@@ -1171,7 +1171,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1194,7 +1194,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>
@@ -1216,7 +1216,7 @@
 		<conditions msgId="1518">
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
-				<player pledgeClass="1" /> <!-- Vassal (Academy) -->
+				<player academy="true" /> <!-- Clan Academy -->
 			</and>
 		</conditions>
 		<stats>

@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00037_MakeFormalWear.Q00037_MakeFormalWear;
 
+/**
+ * Make a Sewing Kit (36)
+ */
 public class Q00036_MakeASewingKit extends Quest
 {
 	// Items
@@ -62,17 +65,32 @@ public class Q00036_MakeASewingKit extends Quest
 		{
 			case "30847-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30847-3.htm":
 			{
+				if (!st.isCond(2) || (getQuestItemsCount(player, REINFORCED_STEEL) < 5))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, REINFORCED_STEEL, 5);
 				break;
 			}
 			case "30847-5.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, ORIHARUKON) >= 10) && (getQuestItemsCount(player, ARTISANS_FRAME) >= 10))
 				{
 					takeItems(player, ARTISANS_FRAME, 10);

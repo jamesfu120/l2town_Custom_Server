@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet handles the transmission of the pledge experience ranking list to the client.<br>
+ * It contains a sorted collection of pledges based on their accumulated experience.
  * @author Berezkin Nikolay
  */
 public class ExPledgeRankingList extends ServerPacket
@@ -46,6 +48,13 @@ public class ExPledgeRankingList extends ServerPacket
 	private final Map<Integer, StatSet> _rankingClanList;
 	private final Map<Integer, StatSet> _snapshotClanList;
 	
+	/**
+	 * Creates a new {@code ExPledgeRankingList} packet.<br>
+	 * This constructor initializes the ranking data for a specific category.<br>
+	 * It retrieves the current clan rankings from the {@code RankManager}.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param category The unique identifier for the ranking category.
+	 */
 	public ExPledgeRankingList(Player player, int category)
 	{
 		_player = player;
@@ -69,6 +78,15 @@ public class ExPledgeRankingList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the ranking data into the provided buffer.<br>
+	 * It handles different logic based on whether it is a top 150 list or a local scope.<br>
+	 * The method filters and limits the entries to be sent to the client.
+	 * @param buffer The {@code WriteBuffer} used to store the outgoing data.
+	 * @param isTop150 A boolean flag indicating if the ranking is for the top 150 players.
+	 * @param list The full list of ranking entries.
+	 * @param snapshot The list of snapshot data for comparison.
+	 */
 	private void writeScopeData(WriteBuffer buffer, boolean isTop150, List<Entry<Integer, StatSet>> list, List<Entry<Integer, StatSet>> snapshot)
 	{
 		Entry<Integer, StatSet> playerData = list.stream().filter(it -> it.getValue().getInt("clan_id", 0) == _player.getClanId()).findFirst().orElse(null);
@@ -94,7 +112,8 @@ public class ExPledgeRankingList extends ServerPacket
 			buffer.writeInt(player.getInt("clan_level"));
 			buffer.writeSizedString(player.getString("char_name"));
 			buffer.writeInt(player.getInt("level"));
-			buffer.writeInt(ClanTable.getInstance().getClan(player.getInt("clan_id")) != null ? ClanTable.getInstance().getClan(player.getInt("clan_id")).getMembersCount() : 0);
+			final int clanId = player.getInt("clan_id");
+			buffer.writeInt(ClanTable.getInstance().getClan(clanId) != null ? ClanTable.getInstance().getClan(clanId).getMembersCount() : 0);
 			buffer.writeInt((int) Math.min(Integer.MAX_VALUE, player.getLong("exp")));
 		}
 	}

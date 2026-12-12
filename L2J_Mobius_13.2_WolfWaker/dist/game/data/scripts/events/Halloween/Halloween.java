@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
+ * This class manages the logic for the seasonal Halloween event.<br>
+ * It handles all specific mechanics and behaviors associated with this long-term event.
  * @author Mobius
  */
 public class Halloween extends LongTimeEvent
@@ -32,6 +34,11 @@ public class Halloween extends LongTimeEvent
 	// NPC
 	private static final int PUMPKIN_GHOST = 13135;
 	
+	/**
+	 * Private constructor for the {@code Halloween} class.<br>
+	 * This constructor initializes the event settings.<br>
+	 * It registers the required NPCs and talk IDs.
+	 */
 	private Halloween()
 	{
 		addStartNpc(PUMPKIN_GHOST);
@@ -39,12 +46,24 @@ public class Halloween extends LongTimeEvent
 		addTalkId(PUMPKIN_GHOST);
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialogue file to display.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "13135-01.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Halloween} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Halloween();

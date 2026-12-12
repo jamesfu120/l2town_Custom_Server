@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display the Ensoul Extraction window.<br>
+ * It provides the necessary data for the user interface to show extraction options.
  * @author Mobius
  */
 public class ExShowEnsoulExtractionWindow extends ServerPacket
 {
 	public static final ExShowEnsoulExtractionWindow STATIC_PACKET = new ExShowEnsoulExtractionWindow();
 	
+	/**
+	 * This is a private constructor for the {@code ExShowEnsoulExtractionWindow} class.<br>
+	 * It is used to initialize the packet instance.<br>
+	 * This constructor should not be called directly from other classes.
+	 */
 	private ExShowEnsoulExtractionWindow()
 	{
 	}

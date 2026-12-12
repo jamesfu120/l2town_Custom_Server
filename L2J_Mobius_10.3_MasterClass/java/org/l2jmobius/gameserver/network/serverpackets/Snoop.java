@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * This packet is used to notify a client about a "snooped" chat message.<br>
+ * It allows the server to relay specific messages that are intercepted or monitored by the system.
+ */
 public class Snoop extends ServerPacket
 {
 	private final int _convoId;
@@ -33,6 +37,15 @@ public class Snoop extends ServerPacket
 	private final String _speaker;
 	private final String _msg;
 	
+	/**
+	 * Creates a new {@code Snoop} packet.<br>
+	 * This object stores information about a specific chat message.
+	 * @param id The unique identifier for the conversation.
+	 * @param name The name of the channel or room.
+	 * @param type The category of the chat message.
+	 * @param speaker The name of the person who sent the message.
+	 * @param msg The actual text content of the message.
+	 */
 	public Snoop(int id, String name, ChatType type, String speaker, String msg)
 	{
 		_convoId = id;

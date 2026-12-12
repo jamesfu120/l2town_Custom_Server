@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the current amount of {@code BloodyCoins} a player possesses.<br>
+ * It is used to update the user interface regarding limited shop currency.
  * @author Mobius
  */
 public class ExBloodyCoinCount extends ServerPacket
 {
 	private final long _count;
 	
+	/**
+	 * This constructor initializes the packet with the current count of Bloody Coins.<br>
+	 * It retrieves the total amount from the {@code Player} inventory.
+	 * @param player The {@code Player} object used to fetch the item count.
+	 */
 	public ExBloodyCoinCount(Player player)
 	{
 		_count = player.getInventory().getInventoryItemCount(Inventory.LCOIN_ID, -1);

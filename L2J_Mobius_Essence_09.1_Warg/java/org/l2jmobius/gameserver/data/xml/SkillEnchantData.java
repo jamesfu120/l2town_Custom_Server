@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillEnchantHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of skill enchantment data from XML files.<br>
+ * It populates {@code SkillEnchantHolder} objects to define how skills are modified by enchantments.
  * @author Serenitty
  */
 public class SkillEnchantData implements IXmlReader
@@ -48,20 +50,37 @@ public class SkillEnchantData implements IXmlReader
 	
 	private final Map<Integer, Integer> _chanceEnchantMap = new HashMap<>();
 	
+	/**
+	 * Creates a new instance of {@code SkillEnchantData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes all necessary data maps for skill enchantments.
+	 */
 	public SkillEnchantData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the skill enchantment data from the XML file.<br>
+	 * This method populates all internal maps with data from {@code data/SkillEnchantData.xml}.<br>
+	 * It logs the total number of star levels, enchant items, and skill enchants loaded.
+	 */
 	@Override
 	public void load()
 	{
 		parseDatapackFile("data/SkillEnchantData.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _enchantStarMap.size() + " star levels.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _enchantItemMap.size() + " enchant items.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _skillEnchantMap.size() + " skill enchants.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _enchantStarMap.size() + " star levels.");
+		LOGGER.info(simpleName + ": Loaded " + _enchantItemMap.size() + " enchant items.");
+		LOGGER.info(simpleName + ": Loaded " + _skillEnchantMap.size() + " skill enchants.");
 	}
 	
+	/**
+	 * Parses the XML document to populate skill enchantment data.<br>
+	 * This method reads skills, stars, chances, and items from the provided file.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} object representing the source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -105,26 +124,58 @@ public class SkillEnchantData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Retrieves the {@code EnchantStarHolder} for a specific level.<br>
+	 * This method looks up the data based on the provided integer value.
+	 * @param level The level to look up.
+	 * @return The {@code EnchantStarHolder} associated with the level, or {@code null} if not found.
+	 */
 	public EnchantStarHolder getEnchantStar(int level)
 	{
 		return _enchantStarMap.get(level);
 	}
 	
+	/**
+	 * Retrieves the {@code SkillEnchantHolder} associated with a specific ID.<br>
+	 * This method looks up the data in the internal skill enchant map.
+	 * @param id The unique identifier for the skill enchant.
+	 * @return The {@code SkillEnchantHolder} object, or {@code null} if no match is found.
+	 */
 	public SkillEnchantHolder getSkillEnchant(int id)
 	{
 		return _skillEnchantMap.get(id);
 	}
 	
+	/**
+	 * Retrieves a specific enchantment item holder based on its level and ID.<br>
+	 * This method looks up the data in the internal map structure.
+	 * @param level The enchantment level to search for.
+	 * @param id The unique identifier of the enchantment item.
+	 * @return The {@code EnchantItemExpHolder} corresponding to the provided parameters.
+	 */
 	public EnchantItemExpHolder getEnchantItem(int level, int id)
 	{
 		return _enchantItemMap.get(level).get(id);
 	}
 	
+	/**
+	 * Retrieves a map of enchantment items for a specific level.<br>
+	 * This method looks up the data based on the provided {@code level}.
+	 * @param level The level to retrieve the enchantment items for.
+	 * @return A {@code Map} containing {@code EnchantItemExpHolder} objects, or {@code null} if no data exists.
+	 */
 	public Map<Integer, EnchantItemExpHolder> getEnchantItem(int level)
 	{
 		return _enchantItemMap.get(level);
 	}
 	
+	/**
+	 * Replaces an existing skill enchant with a new one.<br>
+	 * This method copies the star level and max level from the old ID to the new ID.<br>
+	 * It only proceeds if the {@code oldId} exists and the {@code newId} does not already exist.
+	 * @param oldId The ID of the existing skill enchant to be replaced.
+	 * @param newId The ID of the new skill enchant to create.
+	 */
 	public void addReplacedSkillEnchant(int oldId, int newId)
 	{
 		if (!_skillEnchantMap.containsKey(oldId) || _skillEnchantMap.containsKey(newId))
@@ -136,6 +187,13 @@ public class SkillEnchantData implements IXmlReader
 		_skillEnchantMap.put(newId, new SkillEnchantHolder(newId, oldHolder.getStarLevel(), oldHolder.getMaxEnchantLevel()));
 	}
 	
+	/**
+	 * Retrieves the enchantment chance for a specific {@code Skill}.<br>
+	 * It calculates the level based on the skill's sub-level.<br>
+	 * Returns 0 if the calculated level exceeds the maximum allowed level.
+	 * @param skill The {@code Skill} to check for enchantment chances.
+	 * @return The enchantment chance as an {@code int}.
+	 */
 	public int getChanceEnchantMap(Skill skill)
 	{
 		final int enchantLevel = skill.getSubLevel() == 0 ? 1 : (skill.getSubLevel() + 1) - 1000;
@@ -147,6 +205,11 @@ public class SkillEnchantData implements IXmlReader
 		return _chanceEnchantMap.get(enchantLevel);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code SkillEnchantData}.<br>
+	 * Use this method to retrieve the global data container for skill enchantments.
+	 * @return The single shared instance of {@code SkillEnchantData}.
+	 */
 	public static SkillEnchantData getInstance()
 	{
 		return SkillEnchantData.SingletonHolder.INSTANCE;

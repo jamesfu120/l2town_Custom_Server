@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to update the name of a dethroned character.<br>
+ * It handles the visual transition when a player's title or name changes during the dethrone process.
  * @author Negrito8
  */
 public class ExDethroneChangeName extends ServerPacket
@@ -33,6 +35,12 @@ public class ExDethroneChangeName extends ServerPacket
 	private final String _conquestName;
 	private final boolean _success;
 	
+	/**
+	 * This constructor creates a new {@code ExDethroneChangeName} packet.<br>
+	 * It sets the name of the conquest and whether the action was successful.
+	 * @param dethroneName The name of the conquest to be updated.
+	 * @param success A boolean indicating if the operation succeeded.
+	 */
 	public ExDethroneChangeName(String dethroneName, boolean success)
 	{
 		_conquestName = dethroneName;

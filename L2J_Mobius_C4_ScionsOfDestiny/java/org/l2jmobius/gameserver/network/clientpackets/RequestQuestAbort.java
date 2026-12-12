@@ -27,7 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request the cancellation of an active quest.<br>
+ * It triggers the {@code OnPlayerQuestAbort} event for the player.<br>
+ * The server processes this request to update the {@code QuestState} accordingly.
  */
 public class RequestQuestAbort extends ClientPacket
 {

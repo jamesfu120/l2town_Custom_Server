@@ -50,7 +50,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Valakas AI.
+ * This class serves as the AI handler for the {@code Valakas} grand boss.<br>
+ * It manages lair access, cinematics, and complex combat mechanics like skill rotation and HP-based regeneration. The class also handles state persistence, Fire Dragon spawning, and zone management logic.
  * @author Notorion
  */
 public class Valakas extends Script
@@ -75,8 +76,7 @@ public class Valakas extends Script
 	private static final SkillHolder DOOM_OF_BODY = new SkillHolder(5862, 1); // Doom of Body Lv.3
 	private static final SkillHolder DOOM_OF_SOUL = new SkillHolder(5863, 1); // Doom of Soul Lv.3
 	
-	// Combat Skills
-	// Stages 1 & 2 (100% - 60%)
+	// Combat skills stages 1 and 2 range from 100% to 60%.
 	private static final SkillHolder[] VALAKAS_REGULAR_SKILLS =
 	{
 		new SkillHolder(4681, 1), // Valakas Trample
@@ -138,8 +138,8 @@ public class Valakas extends Script
 	private static final byte DEAD = 3; // Valakas is defeated. Entry is closed.
 	
 	// Messages
-	private static final NpcStringId VALAKAS_CHALLENGE_MSG = NpcStringId.getNpcStringId(1000519); // [$s1, you arrogant fool! You dare challenge me, the Ruler of Flames?]
-	private static final NpcStringId VALAKAS_FURY_MSG = NpcStringId.getNpcStringId(1801075); // Because the cowardly counterattacks continued, Valakas' fury has reached its maximum!
+	private static final NpcStringId VALAKAS_CHALLENGE_MSG = NpcStringId.S1_YOU_ARROGANT_FOOL_YOU_DARE_CHALLENGE_ME_THE_RULER_OF_FLAMES; // [$s1, you arrogant fool! You dare challenge me, the Ruler of Flames?]
+	private static final NpcStringId VALAKAS_FURY_MSG = NpcStringId.BECAUSE_THE_COWARDLY_COUNTERATTACKS_CONTINUED_VALAKAS_FURY_HAS_REACHED_ITS_MAXIMUM_VALAKAS_P_ATK_IS_GREATLY_INCREASED; // Because the cowardly counterattacks continued, Valakas' fury has reached its maximum!
 	
 	// Misc
 	private static final ZoneType BOSS_ZONE = ZoneManager.getInstance().getZoneById(12010);
@@ -166,6 +166,12 @@ public class Valakas extends Script
 	
 	private boolean _berserkPending = false;
 	
+	/**
+	 * Initializes the {@code Valakas} boss entity.<br>
+	 * This constructor registers necessary IDs and handles the initial spawn logic based on current status.<br>
+	 * It manages different states such as {@code DEAD}, {@code DORMANT}, {@code WAITING}, and {@code FIGHTING}.<br>
+	 * The method sets up quest timers, health percentages, and boss attributes during initialization.
+	 */
 	public Valakas()
 	{
 		addSpawnId(VALAKAS);
@@ -181,7 +187,7 @@ public class Valakas extends Script
 				final long temp = info.getLong("respawn_time") - System.currentTimeMillis();
 				if (temp > 0)
 				{
-					startQuestTimer("valakas_unlock", temp, null, null);
+					startScriptTimer("valakas_unlock", temp);
 				}
 				else
 				{
@@ -214,7 +220,7 @@ public class Valakas extends Script
 				_valakas.setInvul(true);
 				_valakas.setRunning();
 				_valakas.getAI().setIntentionIdle();
-				startQuestTimer("beginning", VALAKAS_WAIT_TIME * 60000, _valakas, null);
+				startScriptTimer("beginning", VALAKAS_WAIT_TIME * 60000, _valakas);
 				break;
 			}
 			case FIGHTING:
@@ -232,21 +238,21 @@ public class Valakas extends Script
 				
 				// Start timers.
 				_timeTracker = System.currentTimeMillis();
-				startQuestTimer("regen_task", 60000, _valakas, null, true);
-				startQuestTimer("skill_task", 2000, _valakas, null, true);
+				startScriptTimer("regen_task", 60000, _valakas, true);
+				startScriptTimer("skill_task", 2000, _valakas, true);
 				
 				// Reworked v2019: Recovery logic when reloading during combat.
-				double hpPercent = _valakas.getCurrentHpPercent();
+				final int hpPercent = _valakas.getCurrentHpPercent();
 				if (hpPercent <= 30)
 				{
 					_hp30Triggered = true;
-					startQuestTimer("SPAWN_LAVASAURUS_WAVE", 10000, _valakas, null);
-					startQuestTimer("BERSERK_CYCLE", 10000, _valakas, null);
+					startScriptTimer("SPAWN_LAVASAURUS_WAVE", 10000, _valakas);
+					startScriptTimer("BERSERK_CYCLE", 10000, _valakas);
 				}
 				else
 				{
 					// Normal cycle if HP > 30% (starts 5 minutes later).
-					startQuestTimer("BERSERK_CYCLE", 300000, _valakas, null);
+					startScriptTimer("BERSERK_CYCLE", 300000, _valakas);
 				}
 				
 				if (hpPercent <= 80)
@@ -280,8 +286,16 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Processes specific game events for the boss.<br>
+	 * This method handles logic for spawning steps, combat ticks, and death sequences.<br>
+	 * It routes different event types to their corresponding handler methods.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -304,19 +318,19 @@ public class Valakas extends Script
 				// Prevents rotated/invisible boss issues during the intro sequence.
 				npc.teleToLocation(VALAKAS_LAIR);
 				
-				startQuestTimer("broadcast_spawn", 100, npc, null);
+				startScriptTimer("broadcast_spawn", 100, npc);
 				// Launch the cinematic, and tasks (regen + skill).
-				startQuestTimer("spawn_1", 1700, npc, null);
-				startQuestTimer("spawn_2", 3200, npc, null);
-				startQuestTimer("spawn_3", 6500, npc, null);
-				startQuestTimer("spawn_4", 9400, npc, null);
-				startQuestTimer("spawn_5", 12100, npc, null);
-				startQuestTimer("spawn_6", 12430, npc, null);
-				startQuestTimer("spawn_7", 15430, npc, null);
-				startQuestTimer("spawn_8", 16830, npc, null);
-				startQuestTimer("spawn_9", 23530, npc, null);
-				startQuestTimer("spawn_10", 26000, npc, null);
-				startQuestTimer("challenge_message", 28500, npc, null);
+				startScriptTimer("spawn_1", 1700, npc);
+				startScriptTimer("spawn_2", 3200, npc);
+				startScriptTimer("spawn_3", 6500, npc);
+				startScriptTimer("spawn_4", 9400, npc);
+				startScriptTimer("spawn_5", 12100, npc);
+				startScriptTimer("spawn_6", 12430, npc);
+				startScriptTimer("spawn_7", 15430, npc);
+				startScriptTimer("spawn_8", 16830, npc);
+				startScriptTimer("spawn_9", 23530, npc);
+				startScriptTimer("spawn_10", 26000, npc);
+				startScriptTimer("challenge_message", 28500, npc);
 				break;
 			}
 			case "regen_task":
@@ -342,16 +356,16 @@ public class Valakas extends Script
 					BOSS_ZONE.oustAllPlayers();
 					
 					// Cancel all active tasks.
-					cancelQuestTimer("regen_task", npc, null);
-					cancelQuestTimer("skill_task", npc, null);
+					cancelScriptTimer("regen_task", npc);
+					cancelScriptTimer("skill_task", npc);
 					
 					// Cancel new mechanics timers.
-					cancelQuestTimer("SPAWN_LAVASAURUS_WAVE", npc, null);
-					cancelQuestTimer("BERSERK_CYCLE", npc, null);
-					cancelQuestTimer("DOOM_MECHANIC_END", npc, null);
-					cancelQuestTimer("DOOM_TICK", npc, null);
-					cancelQuestTimer("DOOM_SOUL_DELAYED", npc, null);
-					return null;
+					cancelScriptTimer("SPAWN_LAVASAURUS_WAVE", npc);
+					cancelScriptTimer("BERSERK_CYCLE", npc);
+					cancelScriptTimer("DOOM_MECHANIC_END", npc);
+					cancelScriptTimer("DOOM_TICK", npc);
+					cancelScriptTimer("DOOM_SOUL_DELAYED", npc);
+					return;
 				}
 				
 				// Check if "Valakas Regeneration" is already active.
@@ -381,7 +395,7 @@ public class Valakas extends Script
 					npc.setTarget(npc);
 					npc.doCast(SkillData.getInstance().getSkill(VALAKAS_REGENERATION, 1));
 				}
-				startQuestTimer("regen_task", 60000, npc, null, true);
+				startScriptTimer("regen_task", 60000, npc, true);
 				break;
 			}
 			case "broadcast_spawn":
@@ -468,16 +482,16 @@ public class Valakas extends Script
 				_doomVictims.clear();
 				_lastSkillId = 0;
 				_berserkPending = false;
-				startQuestTimer("start_ai_tasks", 2000, npc, null);
+				startScriptTimer("start_ai_tasks", 2000, npc);
 				break;
 			}
 			case "start_ai_tasks":
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) == FIGHTING)
 				{
-					startQuestTimer("regen_task", 60000, npc, null, true);
-					startQuestTimer("skill_task", 2000, npc, null, true);
-					startQuestTimer("BERSERK_CYCLE", 300000, npc, null);
+					startScriptTimer("regen_task", 60000, npc, true);
+					startScriptTimer("skill_task", 2000, npc, true);
+					startScriptTimer("BERSERK_CYCLE", 300000, npc);
 				}
 				break;
 			}
@@ -497,7 +511,7 @@ public class Valakas extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING)
 				{
-					return null;
+					return;
 				}
 				// Flag as pending so Berserk is prioritized in the next skill selection.
 				_berserkPending = true;
@@ -513,21 +527,21 @@ public class Valakas extends Script
 					_doomVictims.clear();
 					
 					// Start Doom ticks.
-					startQuestTimer("DOOM_TICK", 3000, npc, null);
+					startScriptTimer("DOOM_TICK", 3000, npc);
 					
 					// End mechanic after 1m45s.
-					startQuestTimer("DOOM_MECHANIC_END", 105000, npc, null);
+					startScriptTimer("DOOM_MECHANIC_END", 105000, npc);
 				}
 				
 				// Reschedule next Berserk cycle in 5 minutes.
-				startQuestTimer("BERSERK_CYCLE", 300000, npc, null);
+				startScriptTimer("BERSERK_CYCLE", 300000, npc);
 				break;
 			}
 			case "DOOM_TICK":
 			{
 				if (!_isBerserkActive || (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING))
 				{
-					return null;
+					return;
 				}
 				
 				// Progressive targeting: 5 → 3 → 2 → 1 victims as time passes.
@@ -598,16 +612,16 @@ public class Valakas extends Script
 				}
 				else
 				{
-					startQuestTimer("DOOM_SOUL_DELAYED", 2000, npc, null);
+					startScriptTimer("DOOM_SOUL_DELAYED", 2000, npc);
 				}
-				startQuestTimer("DOOM_TICK", 3000, npc, null);
+				startScriptTimer("DOOM_TICK", 3000, npc);
 				break;
 			}
 			case "DOOM_SOUL_DELAYED":
 			{
 				if (!_isBerserkActive || (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING))
 				{
-					return null;
+					return;
 				}
 				
 				// Apply delayed Doom of Soul to current victims.
@@ -626,8 +640,8 @@ public class Valakas extends Script
 			}
 			case "DOOM_MECHANIC_END":
 			{
-				cancelQuestTimer("DOOM_TICK", npc, null);
-				cancelQuestTimer("DOOM_SOUL_DELAYED", npc, null);
+				cancelScriptTimer("DOOM_TICK", npc);
+				cancelScriptTimer("DOOM_SOUL_DELAYED", npc);
 				_doomVictims.clear();
 				break;
 			}
@@ -635,7 +649,7 @@ public class Valakas extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING)
 				{
-					return null;
+					return;
 				}
 				
 				final int totalMobs = 21;
@@ -653,7 +667,7 @@ public class Valakas extends Script
 					final int y = startY + (r * spacing);
 					addSpawn(LAVASAURUS, x, y, z, npc.getHeading(), false, 0);
 				}
-				startQuestTimer("SPAWN_LAVASAURUS_WAVE", 180000, npc, null);
+				startScriptTimer("SPAWN_LAVASAURUS_WAVE", 180000, npc);
 				break;
 			}
 			case "die_1":
@@ -698,7 +712,7 @@ public class Valakas extends Script
 				{
 					addSpawn(31759, loc, false, 900000); // 15 minutes cube duration.
 				}
-				startQuestTimer("remove_players", 900000, null, null); // 15 minutes to expel players.
+				startScriptTimer("remove_players", 900000); // 15 minutes to expel players.
 				break;
 			}
 			case "skill_task":
@@ -712,10 +726,15 @@ public class Valakas extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the initial behavior of the spawned entity.<br>
+	 * The NPC is prevented from returning to its spawn point.<br>
+	 * Random walking is disabled for this NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -723,6 +742,15 @@ public class Valakas extends Script
 		npc.setRandomWalking(false);
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for invulnerability, HP thresholds, and boss status.<br>
+	 * It manages phase transitions and specific mechanics like anti-strider skills.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -744,16 +772,16 @@ public class Valakas extends Script
 		}
 		
 		// 30% HP trigger (Lavasaurus spawn only).
-		if ((npc.getCurrentHpPercent() <= 30) && !_hp30Triggered)
+		final int currentHpPercent = npc.getCurrentHpPercent();
+		if ((currentHpPercent <= 30) && !_hp30Triggered)
 		{
 			_hp30Triggered = true;
-			startQuestTimer("SPAWN_LAVASAURUS_WAVE", 500, npc, null);
-			cancelQuestTimer("BERSERK_CYCLE", npc, null);
-			startQuestTimer("BERSERK_CYCLE", 500, npc, null);
+			startScriptTimer("SPAWN_LAVASAURUS_WAVE", 500, npc);
+			startScriptTimer("BERSERK_CYCLE", 500, npc);
 		}
 		
 		// Lava Skin phase logic.
-		final double hpPercent = npc.getCurrentHpPercent();
+		final double hpPercent = currentHpPercent;
 		
 		// Stage 2 start (≤ 80% HP).
 		if ((hpPercent <= 80) && !_phase80Triggered)
@@ -792,16 +820,24 @@ public class Valakas extends Script
 		_timeTracker = System.currentTimeMillis();
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It cancels active timers and triggers the death sequence for the boss.<br>
+	 * It also calculates and schedules the next respawn time for the boss.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimer("regen_task", npc, null);
-		cancelQuestTimer("skill_task", npc, null);
-		cancelQuestTimer("SPAWN_LAVASAURUS_WAVE", npc, null);
-		cancelQuestTimer("BERSERK_CYCLE", npc, null);
-		cancelQuestTimer("DOOM_MECHANIC_END", npc, null);
-		cancelQuestTimer("DOOM_TICK", npc, null);
-		cancelQuestTimer("DOOM_SOUL_DELAYED", npc, null);
+		cancelScriptTimer("regen_task", npc);
+		cancelScriptTimer("skill_task", npc);
+		cancelScriptTimer("SPAWN_LAVASAURUS_WAVE", npc);
+		cancelScriptTimer("BERSERK_CYCLE", npc);
+		cancelScriptTimer("DOOM_MECHANIC_END", npc);
+		cancelScriptTimer("DOOM_TICK", npc);
+		cancelScriptTimer("DOOM_SOUL_DELAYED", npc);
 		_doomVictims.clear();
 		World.forEachVisibleObject(npc, Npc.class, minion ->
 		{
@@ -814,32 +850,38 @@ public class Valakas extends Script
 		BOSS_ZONE.broadcastPacket(new PlaySound(1, "B03_D", 0, 0, 0, 0, 0));
 		BOSS_ZONE.broadcastPacket(new SpecialCamera(npc, 1200, 20, -10, 0, 10000, 13000, 0, 0, 0, 0, 0));
 		
-		startQuestTimer("die_1", 300, npc, null); // 300
-		startQuestTimer("die_2", 600, npc, null); // 300
-		startQuestTimer("die_3", 3800, npc, null); // 3200
-		startQuestTimer("die_4", 8200, npc, null); // 4400
-		startQuestTimer("die_5", 8700, npc, null); // 500
-		startQuestTimer("die_6", 13300, npc, null); // 4600
-		startQuestTimer("die_7", 14000, npc, null); // 700
-		startQuestTimer("die_8", 16500, npc, null); // 2500
+		startScriptTimer("die_1", 300, npc); // 300
+		startScriptTimer("die_2", 600, npc); // 300
+		startScriptTimer("die_3", 3800, npc); // 3200
+		startScriptTimer("die_4", 8200, npc); // 4400
+		startScriptTimer("die_5", 8700, npc); // 500
+		startScriptTimer("die_6", 13300, npc); // 4600
+		startScriptTimer("die_7", 14000, npc); // 700
+		startScriptTimer("die_8", 16500, npc); // 2500
 		
 		GrandBossManager.getInstance().setStatus(VALAKAS, DEAD);
 		
 		final long baseIntervalMillis = VALAKAS_SPAWN_INTERVAL * 3600000L;
 		final long randomRangeMillis = VALAKAS_SPAWN_RANDOM * 3600000L;
 		final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
-		startQuestTimer("valakas_unlock", respawnTime, null, null);
+		startScriptTimer("valakas_unlock", respawnTime);
 		
 		final StatSet info = GrandBossManager.getInstance().getStatSet(VALAKAS);
 		info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 		GrandBossManager.getInstance().setStatSet(VALAKAS, info);
-		
 	}
 	
+	/**
+	 * Handles the logic executed after a spell is completed.<br>
+	 * This method starts a quest timer and checks for specific zone requirements.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} object representing the finished ability.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("skill_task", 2000, npc, null);
+		startScriptTimer("skill_task", 2000, npc);
 		_lastSkillId = skill.getId();
 		if (!GROUND_ZONE.isCharacterInZone(npc) && (_valakas != null))
 		{
@@ -847,6 +889,11 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Determines and executes the next action for the NPC based on its AI logic.<br>
+	 * This method selects a target, chooses a skill, and decides whether to cast or move.
+	 * @param npc The {@code Npc} instance performing the actions.
+	 */
 	private void callSkillAI(Npc npc)
 	{
 		if (npc.isInvul() || npc.isCastingNow())
@@ -881,6 +928,12 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Selects a random skill for the {@code Npc} based on its health and nearby players.<br>
+	 * It chooses between AOE, regular, or meteor skills depending on the current situation.
+	 * @param npc The {@code Npc} instance to check for skills.
+	 * @return The selected {@code SkillHolder}.
+	 */
 	private SkillHolder getRandomSkill(Npc npc)
 	{
 		final int hpRatio = (int) ((npc.getCurrentHp() / npc.getMaxHp()) * 100);
@@ -914,6 +967,13 @@ public class Valakas extends Script
 	}
 	
 	// Smart AI: prefers targets not under the Fear debuff; falls back to any valid target.
+	/**
+	 * Selects a random valid target for the {@code Npc}.<br>
+	 * It filters out dead, invisible, or pet entities.<br>
+	 * The method prefers targets that are not affected by fear.
+	 * @param npc The {@code Npc} used to determine visibility and range.
+	 * @return A random {@code Playable} object or {@code null} if no targets are found.
+	 */
 	private Playable getRandomTarget(Npc npc)
 	{
 		final List<Playable> result = new ArrayList<>();
@@ -939,6 +999,11 @@ public class Valakas extends Script
 		return getRandomEntry(result);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Valakas} class.<br>
+	 * It initializes a new instance of the {@code Valakas} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Valakas();

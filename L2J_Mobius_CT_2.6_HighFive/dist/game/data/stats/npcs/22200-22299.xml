@@ -7310,10 +7310,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4002" level="9" /> <!-- NPC HP Drain -->
 			<skill name="Skill02_ID" id="4033" level="9" /> <!-- NPC Burn -->
 		</parameters>
@@ -7573,7 +7575,13 @@
 			<param name="Party_Type" value="1" />
 			<param name="Party_Loyalty" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4668" level="10" /> <!-- NPC Strong 100% HP Drain - Magic -->
 			<skill name="Skill02_ID" id="5265" level="10" /> <!-- NPC - Soul Emission -->
 		</parameters>
@@ -8250,8 +8258,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4593" level="10" /> <!-- Decrease P. Def. -->
 			<skill name="Skill02_ID" id="4160" level="10" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -8342,8 +8352,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4039" level="10" /> <!-- NPC MP Drain -->
 			<skill name="Skill02_ID" id="4560" level="10" /> <!-- NPC Fire Burn -->
 		</parameters>
@@ -8518,8 +8530,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5263" level="10" /> <!-- NPC _ Chain Lightning -->
 			<skill name="Skill02_ID" id="4160" level="10" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -8861,6 +8875,12 @@
 			<param name="Party_Loyalty" value="1" />
 			<param name="Party_OneShot" value="50" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5316" level="3" /> <!-- NPC(party) -Magic Single Long Range DD - Water -->
 			<skill name="Skill02_ID" id="5331" level="4" /> <!-- NPC HP Drain -->
 		</parameters>
@@ -9024,10 +9044,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Probablity" value="5000" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="1000" />
@@ -9196,8 +9218,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
 			<param name="ai_type" value="wizard_party_leader_named_monster" />

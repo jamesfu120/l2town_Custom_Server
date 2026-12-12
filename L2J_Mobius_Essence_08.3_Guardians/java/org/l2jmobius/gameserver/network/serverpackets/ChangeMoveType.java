@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to change the movement type of a {@code Creature}.<br>
+ * It is used to synchronize state changes such as switching between walking, running, or flying.
+ */
 public class ChangeMoveType extends ServerPacket
 {
 	public static final int WALK = 0;
@@ -33,6 +37,11 @@ public class ChangeMoveType extends ServerPacket
 	private final int _objectId;
 	private final boolean _running;
 	
+	/**
+	 * Creates a new {@code ChangeMoveType} packet for a specific creature.<br>
+	 * This constructor extracts the object ID and running status from the provided entity.
+	 * @param creature The {@code Creature} instance to use for the packet data.
+	 */
 	public ChangeMoveType(Creature creature)
 	{
 		_objectId = creature.getObjectId();

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfo;
 
 /**
+ * This packet is sent by the client to request information about extra enchantment skills.<br>
+ * It allows the server to identify which {@code Skill} data should be displayed based on specific categories.
  * @author Mobius
  */
 public class RequestExEnchantSkillInfo extends ClientPacket
@@ -78,12 +80,13 @@ public class RequestExEnchantSkillInfo extends ClientPacket
 		}
 		
 		final Skill playerSkill = player.getKnownSkill(_skillId);
-		if ((playerSkill.getLevel() != _skillLevel) || (playerSkill.getSubLevel() != _skillSubLevel))
+		final int subLevel = playerSkill.getSubLevel();
+		if ((playerSkill.getLevel() != _skillLevel) || (subLevel != _skillSubLevel))
 		{
 			return;
 		}
 		
-		player.sendPacket(new ExEnchantSkillInfo(_skillId, _skillLevel, _skillSubLevel, playerSkill.getSubLevel()));
+		player.sendPacket(new ExEnchantSkillInfo(_skillId, _skillLevel, _skillSubLevel, subLevel));
 		
 		// ExEnchantSkillInfoDetail - not really necessary I think
 		// player.sendPacket(new ExEnchantSkillInfoDetail(SkillEnchantType.NORMAL, _skillId, _skillLevel, _skillSubLevel , activeChar));

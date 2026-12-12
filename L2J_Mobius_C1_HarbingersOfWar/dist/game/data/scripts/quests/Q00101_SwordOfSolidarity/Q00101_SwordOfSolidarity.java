@@ -27,14 +27,20 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Sword of Solidarity (101)
+ * @author Mobius
+ */
 public class Q00101_SwordOfSolidarity extends Quest
 {
 	// NPCs
 	private static final int ROIEN = 30008;
 	private static final int ALTRAN = 30283;
+	
+	// Monsters
+	private static final int TUNATH_ORC_MARKSMAN = 20361;
+	private static final int TUNATH_ORC_WARRIOR = 20362;
 	
 	// Items
 	private static final int BROKEN_SWORD_HANDLE = 739;
@@ -43,99 +49,81 @@ public class Q00101_SwordOfSolidarity extends Quest
 	private static final int ROIENS_LETTER = 796;
 	private static final int DIR_TO_RUINS = 937;
 	private static final int ALTRANS_NOTE = 742;
+	
+	// Reward
 	private static final int SWORD_OF_SOLIDARITY = 738;
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
-	private static final int LESSER_HEALING_POT = 1060;
-	private static final int ECHO_BATTLE = 4412;
-	private static final int ECHO_LOVE = 4413;
-	private static final int ECHO_SOLITUDE = 4414;
-	private static final int ECHO_FEAST = 4415;
-	private static final int ECHO_CELEBRATION = 4416;
+	
+	// Misc
+	private static final int MIN_LEVEL = 9;
+	private static final int BLADE_CHANCE = 5;
 	
 	public Q00101_SwordOfSolidarity()
 	{
 		super(101, "Sword of Solidarity");
-		registerQuestItems(BROKEN_SWORD_HANDLE, BROKEN_BLADE_BOTTOM, BROKEN_BLADE_TOP);
+		registerQuestItems(BROKEN_SWORD_HANDLE, BROKEN_BLADE_BOTTOM, BROKEN_BLADE_TOP, ROIENS_LETTER, DIR_TO_RUINS, ALTRANS_NOTE);
 		addStartNpc(ROIEN);
 		addTalkId(ROIEN, ALTRAN);
-		addKillId(20361, 20362);
+		addKillId(TUNATH_ORC_MARKSMAN, TUNATH_ORC_WARRIOR);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "30008-02a.htm":
+			case "30008-02b.htm":
+			{
+				return event;
+			}
 			case "30008-03.htm":
 			{
-				st.startQuest();
+				if (!qs.isCreated() || (player.getRace() != Race.HUMAN) || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
 				giveItems(player, ROIENS_LETTER, 1);
-				break;
+				return event;
 			}
 			case "30283-02.htm":
 			{
-				st.setCond(2, true);
-				takeItems(player, ROIENS_LETTER, 1);
+				if (!qs.isCond(1) || !hasQuestItems(player, ROIENS_LETTER))
+				{
+					return null;
+				}
+				
+				qs.setCond(2, true);
+				takeItems(player, ROIENS_LETTER, -1);
 				giveItems(player, DIR_TO_RUINS, 1);
-				break;
+				return event;
 			}
 			case "30283-06.htm":
 			{
-				takeItems(player, BROKEN_SWORD_HANDLE, 1);
-				giveItems(player, SWORD_OF_SOLIDARITY, 1);
-				giveItems(player, LESSER_HEALING_POT, 100);
-				
-				// Give newbie reward if player is eligible
-				if (player.isNewbie())
-				{
-					int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-					if (newPlayerRewardsReceived < 2)
-					{
-						st.showQuestionMark(26);
-						if (player.isMageClass())
-						{
-							st.playTutorialVoice("tutorial_voice_027");
-							// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-							player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-						}
-						else
-						{
-							st.playTutorialVoice("tutorial_voice_026");
-							// giveItems(player, SOULSHOT_FOR_BEGINNERS, 7000);
-							player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-						}
-					}
-				}
-				
-				giveItems(player, ECHO_BATTLE, 10);
-				giveItems(player, ECHO_LOVE, 10);
-				giveItems(player, ECHO_SOLITUDE, 10);
-				giveItems(player, ECHO_FEAST, 10);
-				giveItems(player, ECHO_CELEBRATION, 10);
-				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
-				st.exitQuest(false, true);
-				break;
+				// Retail hands the sword over on the dialogue choice, this page is a plain client side link.
+				return event;
+			}
+			default:
+			{
+				return null;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		String htmltext = getNoQuestMsg(player);
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.CREATED:
 			{
@@ -143,7 +131,7 @@ public class Q00101_SwordOfSolidarity extends Quest
 				{
 					htmltext = "30008-01a.htm";
 				}
-				else if (player.getLevel() < 9)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30008-01.htm";
 				}
@@ -155,64 +143,111 @@ public class Q00101_SwordOfSolidarity extends Quest
 			}
 			case State.STARTED:
 			{
-				final int cond = (st.getCond());
-				switch (npc.getId())
+				final boolean hasTop = hasQuestItems(player, BROKEN_BLADE_TOP);
+				final boolean hasBottom = hasQuestItems(player, BROKEN_BLADE_BOTTOM);
+				if (npc.getId() == ROIEN)
 				{
-					case ROIEN:
+					switch (qs.getCond())
 					{
-						if (cond == 1)
+						case 1:
 						{
 							htmltext = "30008-04.htm";
+							break;
 						}
-						else if (cond == 2)
+						case 2:
+						case 3:
 						{
-							htmltext = "30008-03a.htm";
+							if (hasTop && hasBottom)
+							{
+								htmltext = "30008-06.htm";
+							}
+							else if (hasTop || hasBottom)
+							{
+								htmltext = "30008-06a.htm";
+							}
+							else
+							{
+								htmltext = "30008-03a.htm";
+							}
+							break;
 						}
-						else if (cond == 3)
+						case 4:
 						{
-							htmltext = "30008-06.htm";
-						}
-						else if (cond == 4)
-						{
+							if (!hasQuestItems(player, ALTRANS_NOTE))
+							{
+								break;
+							}
+							
 							htmltext = "30008-05.htm";
-							st.setCond(5, true);
-							takeItems(player, ALTRANS_NOTE, 1);
+							qs.setCond(5, true);
+							takeItems(player, ALTRANS_NOTE, -1);
 							giveItems(player, BROKEN_SWORD_HANDLE, 1);
+							break;
 						}
-						else if (cond == 5)
+						case 5:
 						{
 							htmltext = "30008-05a.htm";
+							break;
 						}
-						break;
+						default:
+						{
+							break;
+						}
 					}
-					case ALTRAN:
+				}
+				else
+				{
+					switch (qs.getCond())
 					{
-						if (cond == 1)
+						case 1:
 						{
 							htmltext = "30283-01.htm";
+							break;
 						}
-						else if (cond == 2)
+						case 2:
+						case 3:
 						{
-							htmltext = "30283-03.htm";
+							if (hasTop && hasBottom)
+							{
+								htmltext = "30283-04.htm";
+								qs.setCond(4, true);
+								takeItems(player, DIR_TO_RUINS, -1);
+								takeItems(player, BROKEN_BLADE_TOP, -1);
+								takeItems(player, BROKEN_BLADE_BOTTOM, -1);
+								giveItems(player, ALTRANS_NOTE, 1);
+							}
+							else if (hasTop || hasBottom)
+							{
+								htmltext = "30283-03a.htm";
+							}
+							else
+							{
+								htmltext = "30283-03.htm";
+							}
+							break;
 						}
-						else if (cond == 3)
-						{
-							htmltext = "30283-04.htm";
-							st.setCond(4, true);
-							takeItems(player, DIR_TO_RUINS, 1);
-							takeItems(player, BROKEN_BLADE_TOP, 1);
-							takeItems(player, BROKEN_BLADE_BOTTOM, 1);
-							giveItems(player, ALTRANS_NOTE, 1);
-						}
-						else if (cond == 4)
+						case 4:
 						{
 							htmltext = "30283-04a.htm";
+							break;
 						}
-						else if (cond == 5)
+						case 5:
 						{
+							if (!hasQuestItems(player, BROKEN_SWORD_HANDLE))
+							{
+								break;
+							}
+							
 							htmltext = "30283-05.htm";
+							takeItems(player, BROKEN_SWORD_HANDLE, -1);
+							giveItems(player, SWORD_OF_SOLIDARITY, 1);
+							qs.exitQuest(false, true);
+							break;
 						}
-						break;
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
@@ -231,9 +266,14 @@ public class Q00101_SwordOfSolidarity extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(2) && (getRandom(5) == 0))
+		if ((qs == null) || !hasQuestItems(killer, DIR_TO_RUINS))
 		{
-			if (!hasQuestItems(killer, BROKEN_BLADE_TOP))
+			return;
+		}
+		
+		if (!hasQuestItems(killer, BROKEN_BLADE_TOP))
+		{
+			if (getRandom(BLADE_CHANCE) == 0)
 			{
 				giveItems(killer, BROKEN_BLADE_TOP, 1);
 				if (hasQuestItems(killer, BROKEN_BLADE_BOTTOM))
@@ -245,18 +285,11 @@ public class Q00101_SwordOfSolidarity extends Quest
 					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 			}
-			else if (!hasQuestItems(killer, BROKEN_BLADE_BOTTOM))
-			{
-				giveItems(killer, BROKEN_BLADE_BOTTOM, 1);
-				if (hasQuestItems(killer, BROKEN_BLADE_TOP))
-				{
-					qs.setCond(3, true);
-				}
-				else
-				{
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
+		}
+		else if (!hasQuestItems(killer, BROKEN_BLADE_BOTTOM) && (getRandom(BLADE_CHANCE) == 0))
+		{
+			giveItems(killer, BROKEN_BLADE_BOTTOM, 1);
+			qs.setCond(3, true);
 		}
 	}
 }

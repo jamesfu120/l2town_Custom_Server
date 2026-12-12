@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Show Confirm Dialog for 10 seconds
+ * This packet is used to display a confirmation dialog to the client.<br>
+ * The dialog remains visible for {@code 10} seconds.
  * @author mrTJO
  */
 public class ExCubeGameRequestReady extends ServerPacket
 {
 	public static final ExCubeGameRequestReady STATIC_PACKET = new ExCubeGameRequestReady();
 	
+	/**
+	 * Private constructor for the {@code ExCubeGameRequestReady} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExCubeGameRequestReady.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExCubeGameRequestReady()
 	{
 	}

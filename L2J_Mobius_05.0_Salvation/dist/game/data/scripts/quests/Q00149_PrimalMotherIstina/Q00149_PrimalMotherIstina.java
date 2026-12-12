@@ -75,6 +75,11 @@ public class Q00149_PrimalMotherIstina extends Quest
 			}
 			case "33293-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -89,7 +94,7 @@ public class Q00149_PrimalMotherIstina extends Quest
 				if (qs.isCond(2) && (getQuestItemsCount(player, SHILENS_MARK) >= 1))
 				{
 					final int stoneId = Integer.parseInt(event.replace("reward_", ""));
-					takeItems(player, SHILENS_MARK, 1);
+					takeItems(player, SHILENS_MARK, -1);
 					addExpAndSp(player, 833065000, 199935);
 					giveItems(player, ISTHINA_BRACELET, 1);
 					giveItems(player, EAR, 10);

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to notify the client of a change in the Nevit Advent time.<br>
+ * It updates the remaining duration for the current event.
  * @author mochitto
  */
 public class ExNevitAdventTimeChange extends ServerPacket
@@ -28,6 +30,13 @@ public class ExNevitAdventTimeChange extends ServerPacket
 	private final boolean _paused;
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code ExNevitAdventTimeChange} packet.<br>
+	 * This method sets the adventure time and determines if it is paused.<br>
+	 * The maximum allowed value for {@code time} is {@code 240000}.<br>
+	 * If the provided {@code time} is less than {@code 1}, the packet is marked as paused.
+	 * @param time The adventure time to set.
+	 */
 	public ExNevitAdventTimeChange(int time)
 	{
 		_time = time > 240000 ? 240000 : time;

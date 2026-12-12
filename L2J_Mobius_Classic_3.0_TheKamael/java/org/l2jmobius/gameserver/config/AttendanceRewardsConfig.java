@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the attendance reward related configurations.
+ * This class loads all the attendance reward related configurations.<br>
+ * It provides access to settings used for managing player rewards based on login frequency.
  * @author Mobius
  */
 public class AttendanceRewardsConfig
@@ -40,6 +41,10 @@ public class AttendanceRewardsConfig
 	public static boolean ATTENDANCE_POPUP_START;
 	public static boolean ATTENDANCE_POPUP_WINDOW;
 	
+	/**
+	 * Loads the attendance reward settings from the configuration file.<br>
+	 * This method populates all static fields in {@code AttendanceRewardsConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ATTENDANCE_CONFIG_FILE);

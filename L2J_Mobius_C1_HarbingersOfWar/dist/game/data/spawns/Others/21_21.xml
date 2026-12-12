@@ -1,544 +1,1146 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="partisan_agit_01">
+		<territories>
+			<territory name="partisan_agit_01" minZ="-2132" maxZ="-1032">
+				<node x="44368" y="107440" />
+				<node x="46080" y="108968" />
+				<node x="44400" y="110644" />
+				<node x="42988" y="109652" />
+				<node x="43004" y="108928" />
+			</territory>
+		</territories>
+		<npc id="35368" x="44525" y="108867" z="-2020" heading="0" respawnTime="10800sec" /> <!-- Bloody Lord Nurka -->
+		<npc id="35369" x="44545" y="108867" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Healer -->
+		<npc id="35369" x="44505" y="108867" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Healer -->
+		<npc id="35371" x="44535" y="108884" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35371" x="44515" y="108884" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35371" x="44515" y="108850" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35371" x="44535" y="108850" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44565" y="108867" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44553" y="108895" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44535" y="108895" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44497" y="108895" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44485" y="108867" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44497" y="108839" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44525" y="108827" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35370" x="44553" y="108839" z="-2020" heading="0" respawnTime="60sec" /> <!-- Partisan Court Guard -->
+		<npc id="35374" x="44812" y="109492" z="-1705" heading="0" respawnTime="60sec" /> <!-- Partisan Archer -->
+		<npc id="35373" x="44788" y="109492" z="-1705" heading="0" respawnTime="60sec" /> <!-- Partisan Sorcerer -->
+		<npc id="35374" x="45236" y="108980" z="-1705" heading="0" respawnTime="60sec" /> <!-- Partisan Archer -->
+		<npc id="35373" x="45168" y="109020" z="-1705" heading="0" respawnTime="60sec" /> <!-- Partisan Sorcerer -->
+		<npc id="35372" count="15" respawnTime="60sec" /> <!-- Partisan Soldier -->
+	</spawn>
+	<spawn name="party_t21_21_001">
+		<territories>
+			<territory name="party_t21_21_001" minZ="-1143" maxZ="-743">
+				<node x="54039" y="102170" />
+				<node x="54434" y="102835" />
+				<node x="54335" y="103406" />
+				<node x="52851" y="102290" />
+				<node x="53386" y="101831" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="150sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_002">
+		<territories>
+			<territory name="party_t21_21_002" minZ="-693" maxZ="-93">
+				<node x="48175" y="99767" />
+				<node x="49623" y="100442" />
+				<node x="48748" y="101509" />
+				<node x="47254" y="101277" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_003">
+		<territories>
+			<territory name="party_t21_21_003" minZ="-1361" maxZ="-1061">
+				<node x="39627" y="101224" />
+				<node x="40685" y="101583" />
+				<node x="40672" y="102481" />
+				<node x="39350" y="102626" />
+				<node x="38954" y="101919" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_004">
+		<territories>
+			<territory name="party_t21_21_004" minZ="-657" maxZ="643">
+				<node x="35410" y="100187" />
+				<node x="36774" y="100813" />
+				<node x="36424" y="102231" />
+				<node x="35218" y="102665" />
+				<node x="34481" y="101197" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_005">
+		<territories>
+			<territory name="party_t21_21_005" minZ="-1662" maxZ="-962">
+				<node x="36998" y="106826" />
+				<node x="37640" y="107758" />
+				<node x="37336" y="109115" />
+				<node x="35797" y="109022" />
+				<node x="35569" y="107123" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_006">
+		<territories>
+			<territory name="party_t21_21_006" minZ="-1988" maxZ="-1488">
+				<node x="35353" y="111444" />
+				<node x="36142" y="112616" />
+				<node x="35482" y="113844" />
+				<node x="34068" y="113426" />
+				<node x="34081" y="111972" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="360sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_007">
+		<territories>
+			<territory name="party_t21_21_007" minZ="-1688" maxZ="-488">
+				<node x="40756" y="106772" />
+				<node x="41402" y="108231" />
+				<node x="40603" y="110320" />
+				<node x="39175" y="111479" />
+				<node x="38116" y="110259" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_008">
+		<territories>
+			<territory name="party_t21_21_008" minZ="-1688" maxZ="-488">
+				<node x="44159" y="105394" />
+				<node x="45233" y="105667" />
+				<node x="45057" y="106951" />
+				<node x="43999" y="107101" />
+				<node x="43572" y="106338" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_009">
+		<territories>
+			<territory name="party_t21_21_009" minZ="-1688" maxZ="-888">
+				<node x="49035" y="106569" />
+				<node x="50202" y="106325" />
+				<node x="50483" y="107259" />
+				<node x="48525" y="108515" />
+				<node x="48190" y="107758" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_010">
+		<territories>
+			<territory name="party_t21_21_010" minZ="-1726" maxZ="-826">
+				<node x="54416" y="105148" />
+				<node x="56384" y="106871" />
+				<node x="56116" y="108388" />
+				<node x="54820" y="108233" />
+				<node x="53915" y="105456" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_011">
+		<territories>
+			<territory name="party_t21_21_011" minZ="-1878" maxZ="-678">
+				<node x="54319" y="110694" />
+				<node x="55307" y="111669" />
+				<node x="54701" y="112775" />
+				<node x="53332" y="112428" />
+				<node x="52726" y="111016" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_012">
+		<territories>
+			<territory name="party_t21_21_012" minZ="-2140" maxZ="-1740">
+				<node x="53588" y="114154" />
+				<node x="53562" y="114421" />
+				<node x="52765" y="114365" />
+				<node x="52169" y="113823" />
+				<node x="52097" y="112699" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="200sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_013">
+		<territories>
+			<territory name="party_t21_21_013" minZ="-1744" maxZ="-844">
+				<node x="51410" y="112622" />
+				<node x="51244" y="114017" />
+				<node x="50746" y="114054" />
+				<node x="50095" y="113445" />
+				<node x="50882" y="112213" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_014">
+		<territories>
+			<territory name="party_t21_21_014" minZ="-2290" maxZ="-1890">
+				<node x="49524" y="111836" />
+				<node x="50328" y="111832" />
+				<node x="49933" y="112528" />
+				<node x="49500" y="112663" />
+				<node x="48703" y="112253" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="200sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_015">
+		<territories>
+			<territory name="party_t21_21_015" minZ="-2178" maxZ="-1778">
+				<node x="44953" y="111645" />
+				<node x="45164" y="112710" />
+				<node x="44251" y="113301" />
+				<node x="43524" y="112876" />
+				<node x="43932" y="111900" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="200sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_016">
+		<territories>
+			<territory name="party_t21_21_016" minZ="-1983" maxZ="-1083">
+				<node x="44276" y="113988" />
+				<node x="45100" y="114660" />
+				<node x="44826" y="115430" />
+				<node x="42496" y="114947" />
+				<node x="42920" y="113672" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="270sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_017">
+		<territories>
+			<territory name="party_t21_21_017" minZ="-2077" maxZ="-1177">
+				<node x="41840" y="116312" />
+				<node x="41558" y="117446" />
+				<node x="40718" y="117717" />
+				<node x="39879" y="116757" />
+				<node x="40832" y="115674" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="360sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="party_t21_21_018">
+		<territories>
+			<territory name="party_t21_21_018" minZ="-2180" maxZ="-1480">
+				<node x="38073" y="125712" />
+				<node x="37635" y="127315" />
+				<node x="36343" y="127486" />
+				<node x="35699" y="125279" />
+				<node x="36781" y="124845" />
+			</territory>
+		</territories>
+		<npc id="20755" count="1" respawnTime="360sec" /> <!-- Talakin -->
+	</spawn>
+	<spawn name="quest_030919_21_21_002">
+		<territories>
+			<territory name="quest_030919_21_21_002" minZ="-3696" maxZ="-3196">
+				<node x="49124" y="124532" />
+				<node x="50128" y="124956" />
+				<node x="49380" y="125928" />
+				<node x="48400" y="125808" />
+			</territory>
+		</territories>
+		<npc id="27130" count="1" respawnTime="180sec" /> <!-- Ol Mahum Betrayer -->
+	</spawn>
+	<spawn name="t21_21_001">
+		<territories>
+			<territory name="t21_21_001" minZ="-1137" maxZ="863">
+				<node x="35449" y="99030" />
+				<node x="37176" y="100238" />
+				<node x="36835" y="103215" />
+				<node x="34824" y="104160" />
+				<node x="33695" y="102412" />
+				<node x="33737" y="99848" />
+			</territory>
+		</territories>
+		<npc id="20265" count="1" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+	</spawn>
+	<spawn name="t21_21_002">
+		<territories>
+			<territory name="t21_21_002" minZ="-1189" maxZ="-189">
+				<node x="35553" y="104681" />
+				<node x="38465" y="103123" />
+				<node x="39795" y="103382" />
+				<node x="37498" y="104783" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_003">
+		<territories>
+			<territory name="t21_21_003" minZ="-2382" maxZ="-682">
+				<node x="33224" y="106890" />
+				<node x="33542" y="104729" />
+				<node x="35486" y="104785" />
+				<node x="36723" y="105434" />
+				<node x="36306" y="109206" />
+				<node x="34281" y="108815" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_004">
+		<territories>
+			<territory name="t21_21_004" minZ="-1649" maxZ="-649">
+				<node x="36481" y="109201" />
+				<node x="36814" y="106118" />
+				<node x="38355" y="106334" />
+				<node x="39043" y="107533" />
+				<node x="37726" y="109533" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_005">
+		<territories>
+			<territory name="t21_21_005" minZ="-2183" maxZ="-1183">
+				<node x="35276" y="111991" />
+				<node x="34273" y="109040" />
+				<node x="37625" y="109635" />
+				<node x="36542" y="112043" />
+			</territory>
+		</territories>
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+	</spawn>
+	<spawn name="t21_21_006">
+		<territories>
+			<territory name="t21_21_006" minZ="-2069" maxZ="-1069">
+				<node x="36437" y="112232" />
+				<node x="38146" y="113967" />
+				<node x="38545" y="115300" />
+				<node x="37689" y="117595" />
+				<node x="34582" y="115955" />
+				<node x="35306" y="112164" />
+			</territory>
+		</territories>
+		<npc id="20203" count="1" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="1" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_007">
+		<territories>
+			<territory name="t21_21_007" minZ="-2700" maxZ="-1500">
+				<node x="32908" y="109356" />
+				<node x="33993" y="109061" />
+				<node x="35093" y="112048" />
+				<node x="34456" y="115413" />
+				<node x="32900" y="114161" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+	</spawn>
+	<spawn name="t21_21_008">
+		<territories>
+			<territory name="t21_21_008" minZ="-2470" maxZ="-1270">
+				<node x="34757" y="116599" />
+				<node x="38509" y="118501" />
+				<node x="40068" y="120184" />
+				<node x="39161" y="122162" />
+				<node x="35572" y="123014" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_009">
+		<territories>
+			<territory name="t21_21_009" minZ="-2665" maxZ="-1465">
+				<node x="34761" y="123290" />
+				<node x="38643" y="122936" />
+				<node x="42947" y="126309" />
+				<node x="41875" y="128278" />
+				<node x="36746" y="128832" />
+				<node x="34723" y="125948" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="t21_21_010">
+		<territories>
+			<territory name="t21_21_010" minZ="-3602" maxZ="-2302">
+				<node x="33551" y="125876" />
+				<node x="37902" y="130740" />
+				<node x="35479" y="130798" />
+				<node x="32915" y="127857" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+	</spawn>
+	<spawn name="t21_21_011">
+		<territories>
+			<territory name="t21_21_011" minZ="-3602" maxZ="-2302">
+				<node x="36810" y="129126" />
+				<node x="42662" y="129279" />
+				<node x="43604" y="130856" />
+				<node x="38299" y="130815" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+	</spawn>
+	<spawn name="t21_21_012">
+		<territories>
+			<territory name="t21_21_012" minZ="-3804" maxZ="-2304">
+				<node x="43307" y="125936" />
+				<node x="46019" y="127277" />
+				<node x="46879" y="130326" />
+				<node x="43681" y="130839" />
+				<node x="42028" y="128260" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_013">
+		<territories>
+			<territory name="t21_21_013" minZ="-3826" maxZ="-2626">
+				<node x="47093" y="127649" />
+				<node x="54296" y="127156" />
+				<node x="53370" y="130719" />
+				<node x="48017" y="130655" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_014">
+		<territories>
+			<territory name="t21_21_014" minZ="-3800" maxZ="-2600">
+				<node x="54069" y="128570" />
+				<node x="58851" y="129864" />
+				<node x="59312" y="130841" />
+				<node x="53547" y="130789" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+	</spawn>
+	<spawn name="t21_21_015">
+		<territories>
+			<territory name="t21_21_015" minZ="-3800" maxZ="-2600">
+				<node x="53686" y="124919" />
+				<node x="55095" y="123220" />
+				<node x="56221" y="123923" />
+				<node x="54401" y="126969" />
+				<node x="52982" y="127008" />
+			</territory>
+		</territories>
+		<npc id="20203" count="2" respawnTime="90sec" /> <!-- Dion Grizzly -->
+		<npc id="20265" count="2" respawnTime="90sec" /> <!-- Monster Eye Searcher -->
+	</spawn>
+	<spawn name="t21_21_016">
+		<territories>
+			<territory name="t21_21_016" minZ="-3248" maxZ="-2048">
+				<node x="56357" y="124070" />
+				<node x="58931" y="125961" />
+				<node x="58255" y="125877" />
+				<node x="55690" y="124964" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="t21_21_017">
+		<territories>
+			<territory name="t21_21_017" minZ="-3453" maxZ="-2453">
+				<node x="55691" y="121898" />
+				<node x="57740" y="121536" />
+				<node x="56606" y="123948" />
+				<node x="55526" y="123173" />
+				<node x="55202" y="122538" />
+			</territory>
+		</territories>
+		<npc id="20053" count="2" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20204" count="1" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_018">
+		<territories>
+			<territory name="t21_21_018" minZ="-2919" maxZ="-1919">
+				<node x="58496" y="119060" />
+				<node x="59093" y="119173" />
+				<node x="59225" y="120388" />
+				<node x="58413" y="121176" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="120sec" /> <!-- Ol Mahum Raider -->
+	</spawn>
+	<spawn name="t21_21_019">
+		<territories>
+			<territory name="t21_21_019" minZ="-3006" maxZ="-2006">
+				<node x="58181" y="117206" />
+				<node x="57800" y="115989" />
+				<node x="59268" y="117120" />
+				<node x="59356" y="117718" />
+				<node x="59062" y="118041" />
+			</territory>
+		</territories>
+		<npc id="20208" count="1" respawnTime="120sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_020">
+		<territories>
+			<territory name="t21_21_020" minZ="-2192" maxZ="-1192">
+				<node x="57859" y="114986" />
+				<node x="60101" y="113439" />
+				<node x="60246" y="115983" />
+				<node x="59150" y="115981" />
+			</territory>
+		</territories>
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="1" respawnTime="120sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_021">
+		<territories>
+			<territory name="t21_21_021" minZ="-1930" maxZ="-930">
+				<node x="59112" y="109409" />
+				<node x="59687" y="110561" />
+				<node x="59306" y="112796" />
+				<node x="58459" y="111631" />
+				<node x="58038" y="108783" />
+			</territory>
+		</territories>
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_022">
+		<territories>
+			<territory name="t21_21_022" minZ="-1576" maxZ="-976">
+				<node x="56734" y="104778" />
+				<node x="57409" y="105414" />
+				<node x="57757" y="106173" />
+				<node x="57456" y="106544" />
+				<node x="56111" y="105072" />
+			</territory>
+		</territories>
+		<npc id="20209" count="2" respawnTime="120sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_024">
+		<territories>
+			<territory name="t21_21_024" minZ="-1589" maxZ="-589">
+				<node x="48561" y="104054" />
+				<node x="51041" y="102225" />
+				<node x="52671" y="103966" />
+				<node x="50300" y="105244" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_025">
+		<territories>
+			<territory name="t21_21_025" minZ="-1868" maxZ="-1168">
+				<node x="50447" y="105351" />
+				<node x="51447" y="105169" />
+				<node x="53370" y="105622" />
+				<node x="54053" y="107017" />
+				<node x="53537" y="107770" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_026">
+		<territories>
+			<territory name="t21_21_026" minZ="-1130" maxZ="-430">
+				<node x="52756" y="103964" />
+				<node x="53989" y="104420" />
+				<node x="53356" y="104960" />
+				<node x="51664" y="104674" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_027">
+		<territories>
+			<territory name="t21_21_027" minZ="-1413" maxZ="-713">
+				<node x="54082" y="104433" />
+				<node x="55514" y="105665" />
+				<node x="54338" y="106498" />
+				<node x="53349" y="105066" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_028">
+		<territories>
+			<territory name="t21_21_028" minZ="-1896" maxZ="-696">
+				<node x="56409" y="106773" />
+				<node x="56770" y="108360" />
+				<node x="53236" y="109284" />
+				<node x="53239" y="108162" />
+				<node x="55566" y="105726" />
+			</territory>
+		</territories>
+		<npc id="20207" count="1" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_029">
+		<territories>
+			<territory name="t21_21_029" minZ="-2033" maxZ="-733">
+				<node x="55875" y="111747" />
+				<node x="54000" y="112977" />
+				<node x="52409" y="111107" />
+				<node x="53191" y="109479" />
+				<node x="55584" y="108891" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_030">
+		<territories>
+			<territory name="t21_21_030" minZ="-2033" maxZ="-733">
+				<node x="57589" y="109497" />
+				<node x="57659" y="111688" />
+				<node x="55975" y="111702" />
+				<node x="55670" y="108785" />
+				<node x="56780" y="108454" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_031">
+		<territories>
+			<territory name="t21_21_031" minZ="-2231" maxZ="-1231">
+				<node x="58463" y="112997" />
+				<node x="56735" y="114265" />
+				<node x="54445" y="113760" />
+				<node x="54058" y="113082" />
+				<node x="55971" y="111780" />
+				<node x="57664" y="111784" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_032">
+		<territories>
+			<territory name="t21_21_032" minZ="-2110" maxZ="-1110">
+				<node x="51639" y="114709" />
+				<node x="50737" y="116234" />
+				<node x="47646" y="113401" />
+				<node x="48269" y="112233" />
+				<node x="51620" y="111399" />
+			</territory>
+		</territories>
+		<npc id="20207" count="1" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_033">
+		<territories>
+			<territory name="t21_21_033" minZ="-2516" maxZ="-1116">
+				<node x="56434" y="115331" />
+				<node x="54520" y="117875" />
+				<node x="50922" y="116079" />
+				<node x="51246" y="115536" />
+				<node x="53865" y="114471" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_034">
+		<territories>
+			<territory name="t21_21_034" minZ="-3306" maxZ="-1306">
+				<node x="57859" y="117741" />
+				<node x="57431" y="120653" />
+				<node x="55739" y="121363" />
+				<node x="54645" y="117907" />
+				<node x="56496" y="115424" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_035">
+		<territories>
+			<territory name="t21_21_035" minZ="-3804" maxZ="-2604">
+				<node x="50461" y="118668" />
+				<node x="54667" y="121332" />
+				<node x="52133" y="125474" />
+				<node x="48733" y="122140" />
+			</territory>
+		</territories>
+		<npc id="20053" count="2" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+	</spawn>
+	<spawn name="t21_21_036">
+		<territories>
+			<territory name="t21_21_036" minZ="-3804" maxZ="-2804">
+				<node x="49818" y="123521" />
+				<node x="52047" y="125647" />
+				<node x="51466" y="126559" />
+				<node x="46692" y="126591" />
+			</territory>
+		</territories>
+		<npc id="20053" count="3" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_037">
+		<territories>
+			<territory name="t21_21_037" minZ="-3407" maxZ="-1607">
+				<node x="41508" y="120033" />
+				<node x="44606" y="122554" />
+				<node x="44497" y="125261" />
+				<node x="40949" y="122929" />
+			</territory>
+		</territories>
+		<npc id="20205" count="3" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20204" count="2" respawnTime="90sec" /> <!-- Bloody Bee -->
+	</spawn>
+	<spawn name="t21_21_038">
+		<territories>
+			<territory name="t21_21_038" minZ="-2442" maxZ="-1442">
+				<node x="43567" y="116663" />
+				<node x="44814" y="117222" />
+				<node x="42809" y="120926" />
+				<node x="41707" y="120075" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+	</spawn>
+	<spawn name="t21_21_039">
+		<territories>
+			<territory name="t21_21_039" minZ="-2851" maxZ="-1551">
+				<node x="45873" y="118789" />
+				<node x="46240" y="121574" />
+				<node x="45383" y="121570" />
+				<node x="43815" y="119236" />
+				<node x="44860" y="117239" />
+			</territory>
+		</territories>
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+	</spawn>
+	<spawn name="t21_21_040">
+		<territories>
+			<territory name="t21_21_040" minZ="-2204" maxZ="-1304">
+				<node x="40036" y="114563" />
+				<node x="43493" y="116662" />
+				<node x="42427" y="118517" />
+				<node x="39543" y="115654" />
+			</territory>
+		</territories>
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+		<npc id="20207" count="1" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+	</spawn>
+	<spawn name="t21_21_041">
+		<territories>
+			<territory name="t21_21_041" minZ="-2204" maxZ="-1304">
+				<node x="39518" y="115736" />
+				<node x="41387" y="117579" />
+				<node x="40458" y="118988" />
+				<node x="38964" y="117747" />
+				<node x="38843" y="116658" />
+			</territory>
+		</territories>
+		<npc id="20206" count="1" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+	</spawn>
+	<spawn name="t21_21_042">
+		<territories>
+			<territory name="t21_21_042" minZ="-2493" maxZ="-1293">
+				<node x="46586" y="116095" />
+				<node x="46486" y="116915" />
+				<node x="45042" y="116801" />
+				<node x="44248" y="115341" />
+				<node x="45190" y="113049" />
+			</territory>
+		</territories>
+		<npc id="20205" count="1" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20207" count="3" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+	</spawn>
+	<spawn name="t21_21_043">
+		<territories>
+			<territory name="t21_21_043" minZ="-2236" maxZ="-1036">
+				<node x="44661" y="114125" />
+				<node x="44187" y="115354" />
+				<node x="42628" y="115697" />
+				<node x="40776" y="114443" />
+				<node x="42464" y="113246" />
+			</territory>
+		</territories>
+		<npc id="20205" count="1" respawnTime="90sec" /> <!-- Dire Wolf -->
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+	</spawn>
+	<spawn name="t21_21_044">
+		<territories>
+			<territory name="t21_21_044" minZ="-1765" maxZ="-865">
+				<node x="43166" y="111536" />
+				<node x="42586" y="113098" />
+				<node x="41238" y="113942" />
+				<node x="40763" y="112232" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_045">
+		<territories>
+			<territory name="t21_21_045" minZ="-1984" maxZ="-184">
+				<node x="43966" y="110345" />
+				<node x="43234" y="111400" />
+				<node x="38070" y="112840" />
+				<node x="37448" y="111867" />
+				<node x="38738" y="109174" />
+			</territory>
+		</territories>
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_046">
+		<territories>
+			<territory name="t21_21_046" minZ="-1763" maxZ="37">
+				<node x="41248" y="106189" />
+				<node x="43168" y="107149" />
+				<node x="41928" y="109806" />
+				<node x="38875" y="109074" />
+				<node x="39841" y="107216" />
+			</territory>
+		</territories>
+		<npc id="20207" count="1" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_047">
+		<territories>
+			<territory name="t21_21_047" minZ="-1900" maxZ="-700">
+				<node x="44019" y="104525" />
+				<node x="46380" y="104046" />
+				<node x="48110" y="104894" />
+				<node x="47459" y="107736" />
+				<node x="45873" y="107810" />
+				<node x="43525" y="106582" />
+			</territory>
+		</territories>
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_048">
+		<territories>
+			<territory name="t21_21_048" minZ="-1959" maxZ="-759">
+				<node x="48209" y="104906" />
+				<node x="51792" y="106945" />
+				<node x="52430" y="108490" />
+				<node x="51721" y="110500" />
+				<node x="49491" y="110810" />
+				<node x="47686" y="107405" />
+			</territory>
+		</territories>
+		<npc id="20208" count="1" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_049">
+		<territories>
+			<territory name="t21_21_049" minZ="-2106" maxZ="-1306">
+				<node x="41019" y="104042" />
+				<node x="41348" y="105490" />
+				<node x="39506" y="106987" />
+				<node x="38355" y="105485" />
+			</territory>
+		</territories>
+		<npc id="20204" count="1" respawnTime="90sec" /> <!-- Bloody Bee -->
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+	</spawn>
+	<spawn name="t21_21_050">
+		<territories>
+			<territory name="t21_21_050" minZ="-1677" maxZ="-177">
+				<node x="44961" y="99967" />
+				<node x="45031" y="102745" />
+				<node x="42899" y="104179" />
+				<node x="40473" y="99955" />
+				<node x="42154" y="99060" />
+			</territory>
+		</territories>
+		<npc id="20207" count="2" respawnTime="90sec" /> <!-- Ol Mahum Guerilla -->
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+	</spawn>
+	<spawn name="t21_21_051">
+		<territories>
+			<territory name="t21_21_051" minZ="-1677" maxZ="-177">
+				<node x="49713" y="102294" />
+				<node x="47914" y="103105" />
+				<node x="45216" y="102769" />
+				<node x="45054" y="100045" />
+				<node x="45971" y="99183" />
+				<node x="48279" y="99456" />
+				<node x="49293" y="100265" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
+	<spawn name="t21_21_052">
+		<territories>
+			<territory name="t21_21_052" minZ="-903" maxZ="-103">
+				<node x="52100" y="99730" />
+				<node x="52115" y="101068" />
+				<node x="49614" y="101337" />
+				<node x="49313" y="100148" />
+				<node x="50470" y="99129" />
+			</territory>
+		</territories>
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="t21_21_053">
+		<territories>
+			<territory name="t21_21_053" minZ="-408" maxZ="392">
+				<node x="55611" y="100006" />
+				<node x="55195" y="101527" />
+				<node x="52679" y="100416" />
+				<node x="52944" y="99838" />
+				<node x="54349" y="99069" />
+			</territory>
+		</territories>
+		<npc id="20206" count="2" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+		<npc id="20205" count="1" respawnTime="90sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="t21_21_054">
+		<territories>
+			<territory name="t21_21_054" minZ="-298" maxZ="502">
+				<node x="56897" y="103358" />
+				<node x="55941" y="102833" />
+				<node x="55604" y="101447" />
+				<node x="56031" y="100104" />
+				<node x="58421" y="100971" />
+			</territory>
+		</territories>
+		<npc id="20206" count="1" respawnTime="90sec" /> <!-- Kadif Werewolf -->
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="t21_21_056">
+		<territories>
+			<territory name="t21_21_056" minZ="-1296" maxZ="-696">
+				<node x="40803" y="101587" />
+				<node x="40767" y="102776" />
+				<node x="39428" y="102664" />
+				<node x="39174" y="101846" />
+				<node x="39862" y="101283" />
+			</territory>
+		</territories>
+		<npc id="20209" count="2" respawnTime="70sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+		<npc id="20211" count="1" respawnTime="120sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_057">
+		<territories>
+			<territory name="t21_21_057" minZ="-1727" maxZ="-1127">
+				<node x="43475" y="105120" />
+				<node x="43194" y="105931" />
+				<node x="42658" y="106205" />
+				<node x="41790" y="105697" />
+				<node x="42533" y="105260" />
+			</territory>
+		</territories>
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+		<npc id="20211" count="1" respawnTime="120sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_058">
+		<territories>
+			<territory name="t21_21_058" minZ="-1221" maxZ="-521">
+				<node x="47294" y="105532" />
+				<node x="47090" y="106680" />
+				<node x="46099" y="107104" />
+				<node x="45277" y="106558" />
+				<node x="45252" y="105601" />
+				<node x="46039" y="105231" />
+			</territory>
+		</territories>
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_059">
+		<territories>
+			<territory name="t21_21_059" minZ="-1599" maxZ="-899">
+				<node x="51162" y="108267" />
+				<node x="50975" y="109664" />
+				<node x="50031" y="109729" />
+				<node x="49187" y="109088" />
+				<node x="49205" y="108049" />
+				<node x="50244" y="107561" />
+			</territory>
+		</territories>
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_060">
+		<territories>
+			<territory name="t21_21_060" minZ="-2158" maxZ="-1558">
+				<node x="47911" y="108633" />
+				<node x="48009" y="109300" />
+				<node x="47652" y="110385" />
+				<node x="46534" y="109222" />
+				<node x="46996" y="108516" />
+			</territory>
+		</territories>
+		<npc id="20210" count="2" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_062">
+		<territories>
+			<territory name="t21_21_062" minZ="-1468" maxZ="-468">
+				<node x="40752" y="110252" />
+				<node x="40486" y="111794" />
+				<node x="39274" y="111799" />
+				<node x="38811" y="110533" />
+				<node x="39726" y="109979" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="90sec" /> <!-- Ol Mahum Raider -->
+		<npc id="20211" count="1" respawnTime="90sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_063">
+		<territories>
+			<territory name="t21_21_063" minZ="-2163" maxZ="-1563">
+				<node x="40565" y="113464" />
+				<node x="40613" y="114211" />
+				<node x="39578" y="114293" />
+				<node x="38846" y="113609" />
+				<node x="39476" y="113047" />
+			</territory>
+		</territories>
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20211" count="1" respawnTime="120sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_064">
+		<territories>
+			<territory name="t21_21_064" minZ="-2036" maxZ="-1036">
+				<node x="38669" y="119816" />
+				<node x="38202" y="121588" />
+				<node x="36243" y="121824" />
+				<node x="35765" y="120056" />
+				<node x="36914" y="118973" />
+			</territory>
+		</territories>
+		<npc id="20053" count="1" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+		<npc id="20205" count="2" respawnTime="90sec" /> <!-- Dire Wolf -->
+	</spawn>
+	<spawn name="t21_21_065">
+		<territories>
+			<territory name="t21_21_065" minZ="-2240" maxZ="-1840">
+				<node x="41910" y="119080" />
+				<node x="41509" y="119343" />
+				<node x="40820" y="119768" />
+				<node x="40949" y="118888" />
+				<node x="41332" y="118426" />
+				<node x="41831" y="118636" />
+			</territory>
+		</territories>
+		<npc id="20208" count="2" respawnTime="120sec" /> <!-- Ol Mahum Raider -->
+	</spawn>
+	<spawn name="t21_21_066">
+		<territories>
+			<territory name="t21_21_066" minZ="-2444" maxZ="-1844">
+				<node x="44056" y="121197" />
+				<node x="43841" y="121500" />
+				<node x="43408" y="121171" />
+				<node x="43277" y="120674" />
+				<node x="43660" y="120368" />
+				<node x="44186" y="120563" />
+			</territory>
+		</territories>
+		<npc id="20209" count="2" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20211" count="1" respawnTime="120sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="t21_21_067">
+		<territories>
+			<territory name="t21_21_067" minZ="-2139" maxZ="-1539">
+				<node x="41209" y="127421" />
+				<node x="39966" y="127891" />
+				<node x="38788" y="127198" />
+				<node x="38662" y="125976" />
+				<node x="39671" y="125395" />
+				<node x="41288" y="126266" />
+			</territory>
+		</territories>
+		<npc id="20053" count="3" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+	</spawn>
+	<spawn name="t21_21_068">
+		<territories>
+			<territory name="t21_21_068" minZ="-3789" maxZ="-3389">
+				<node x="51766" y="127868" />
+				<node x="51187" y="128251" />
+				<node x="50435" y="127513" />
+				<node x="50911" y="127058" />
+				<node x="51851" y="127162" />
+			</territory>
+		</territories>
+		<npc id="20053" count="3" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+	</spawn>
+	<spawn name="t21_21_069">
+		<territories>
+			<territory name="t21_21_069" minZ="-3084" maxZ="-2084">
+				<node x="51112" y="120449" />
+				<node x="52201" y="121667" />
+				<node x="51477" y="122865" />
+				<node x="50259" y="122904" />
+				<node x="49629" y="121149" />
+			</territory>
+		</territories>
+		<npc id="20053" count="4" respawnTime="90sec" /> <!-- Ol Mahum Patrol -->
+	</spawn>
+	<spawn name="t21_21_070">
+		<territories>
+			<territory name="t21_21_070" minZ="-3084" maxZ="-2484">
+				<node x="57186" y="118028" />
+				<node x="57912" y="118573" />
+				<node x="57798" y="119015" />
+				<node x="56977" y="118963" />
+				<node x="56735" y="118441" />
+			</territory>
+		</territories>
+		<npc id="20209" count="1" respawnTime="90sec" /> <!-- Ol Mahum Marksman -->
+		<npc id="20210" count="1" respawnTime="90sec" /> <!-- Ol Mahum Sergeant -->
+	</spawn>
 	<spawn name="21_21">
-		<npc id="20063" x="35778" y="113902" z="-1560" heading="26188" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="36235" y="113583" z="-1624" heading="39689" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="36244" y="113554" z="-1632" heading="35845" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="36557" y="118971" z="-1792" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="37015" y="123583" z="-1976" heading="25156" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="37151" y="115556" z="-1256" heading="31634" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="37481" y="119987" z="-1544" heading="26004" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="37594" y="120023" z="-1560" heading="64522" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="38580" y="124703" z="-1904" heading="42252" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="40197" y="124822" z="-1944" heading="58957" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="40848" y="125927" z="-1800" heading="49863" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="41385" y="118988" z="-2184" heading="46964" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="41507" y="127030" z="-2032" heading="15429" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="41956" y="120879" z="-1728" heading="46334" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="42733" y="121756" z="-1712" heading="32641" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="42790" y="121143" z="-1696" heading="2370" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="48709" y="125888" z="-3632" heading="6370" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="49152" y="124915" z="-3496" heading="62211" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="50653" y="127553" z="-3688" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="51649" y="125821" z="-3568" heading="59957" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="51991" y="123961" z="-3216" heading="27649" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="52591" y="120912" z="-3208" heading="19539" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="52616" y="121037" z="-3224" heading="18145" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="52791" y="127237" z="-3448" heading="52769" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="53052" y="123585" z="-3280" heading="28058" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="53571" y="127113" z="-3240" heading="12485" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="53670" y="121760" z="-3152" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="55399" y="120923" z="-3184" heading="10496" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="55486" y="124120" z="-3296" heading="21580" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="56002" y="116266" z="-2072" heading="40693" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="56138" y="119283" z="-2456" heading="39453" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="56710" y="119808" z="-2560" heading="9838" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="57345" y="117340" z="-2664" heading="10180" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="57380" y="117321" z="-2680" heading="7380" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20207" x="34929" y="113064" z="-1912" heading="58957" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="34993" y="112599" z="-2000" heading="29890" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="35122" y="112617" z="-2000" heading="46769" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="35397" y="112669" z="-1976" heading="24340" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="35643" y="110692" z="-1568" heading="40160" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="35688" y="116330" z="-1408" heading="3033" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="35810" y="117750" z="-1584" heading="60169" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="35863" y="116797" z="-1472" heading="7246" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36244" y="116193" z="-1264" heading="55523" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36404" y="114876" z="-1168" heading="27358" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36432" y="115901" z="-1168" heading="22331" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36507" y="117438" z="-1752" heading="28947" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36551" y="116867" z="-1584" heading="24340" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36625" y="114435" z="-1344" heading="4323" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36748" y="114812" z="-1216" heading="45797" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="36911" y="115661" z="-1184" heading="19739" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37378" y="109227" z="-1456" heading="34089" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37418" y="106973" z="-1312" heading="48014" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37494" y="116832" z="-1632" heading="19460" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37558" y="123509" z="-2112" heading="9529" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37701" y="108901" z="-1480" heading="57568" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37745" y="125604" z="-1872" heading="56369" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37796" y="107627" z="-1368" heading="20581" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37855" y="122464" z="-2056" heading="35827" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37882" y="108425" z="-1472" heading="59233" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="37891" y="121936" z="-1896" heading="57926" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="38665" y="121589" z="-1944" heading="22129" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="39018" y="127058" z="-1920" heading="16192" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="39366" y="123815" z="-2112" heading="58758" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="39368" y="120503" z="-1928" heading="20070" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="39537" y="117191" z="-1736" heading="15621" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="39980" y="117348" z="-1656" heading="45219" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="40279" y="117520" z="-1688" heading="47254" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="40489" y="125447" z="-1776" heading="26951" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="40658" y="117156" z="-1560" heading="65441" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="40981" y="125324" z="-1984" heading="14013" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41085" y="116262" z="-1800" heading="61727" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41207" y="125760" z="-1952" heading="39282" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41402" y="119261" z="-2184" heading="53862" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41458" y="116930" z="-1768" heading="42207" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41521" y="120377" z="-1840" heading="53016" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41689" y="125905" z="-2072" heading="45499" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41817" y="120658" z="-1768" heading="41362" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41846" y="118870" z="-2096" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41871" y="126801" z="-2096" heading="33715" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41885" y="127100" z="-2160" heading="45886" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="41938" y="118816" z="-2160" heading="12786" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42020" y="117506" z="-1824" heading="37042" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42180" y="118205" z="-1832" heading="8820" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42296" y="122460" z="-2008" heading="13481" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42584" y="117618" z="-1912" heading="20823" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42654" y="120690" z="-1672" heading="21749" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42663" y="120595" z="-1664" heading="22540" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42775" y="117337" z="-1936" heading="41161" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42889" y="119332" z="-1656" heading="42497" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="42908" y="119471" z="-1640" heading="46185" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="43517" y="122528" z="-2336" heading="54073" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="44034" y="119301" z="-1880" heading="22199" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="45254" y="118845" z="-2224" heading="16861" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="49982" y="120733" z="-2704" heading="30411" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="49990" y="114877" z="-1440" heading="48521" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="50245" y="115337" z="-1488" heading="6159" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="50322" y="115305" z="-1440" heading="48711" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="50332" y="115022" z="-1344" heading="3033" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="50942" y="120610" z="-2792" heading="64204" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="50955" y="120679" z="-2768" heading="8124" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="51019" y="112855" z="-1472" heading="4235" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="51309" y="113365" z="-1392" heading="47699" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="51735" y="121345" z="-2760" heading="50286" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="52026" y="122961" z="-2968" heading="50286" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="52130" y="123858" z="-3216" heading="64326" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="52865" y="123161" z="-3160" heading="14755" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="52890" y="121762" z="-3152" heading="17052" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="52937" y="123561" z="-3248" heading="21092" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="53106" y="115830" z="-1632" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="53670" y="121493" z="-3176" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="53727" y="110954" z="-1208" heading="59614" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="53782" y="116942" z="-1408" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="54176" y="115543" z="-1768" heading="5155" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="54313" y="115463" z="-1808" heading="23567" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="54443" y="115988" z="-1720" heading="38615" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="54753" y="112292" z="-1464" heading="19368" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="54831" y="115564" z="-1912" heading="8415" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="55291" y="119457" z="-2544" heading="10356" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="55436" y="120917" z="-3160" heading="10921" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="55469" y="120921" z="-3136" heading="9748" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="55487" y="120929" z="-3136" heading="8057" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="55489" y="120893" z="-3104" heading="10356" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="55712" y="120900" z="-3024" heading="12036" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="56158" y="119745" z="-2600" heading="64137" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="56177" y="112392" z="-1480" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="56288" y="111006" z="-1424" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57085" y="112087" z="-1712" heading="3986" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57350" y="112956" z="-1736" heading="49090" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57352" y="111175" z="-1664" heading="0" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57357" y="117433" z="-2648" heading="59791" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57365" y="117335" z="-2672" heading="42291" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57455" y="117460" z="-2680" heading="2508" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57480" y="117618" z="-2664" heading="48963" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57500" y="117545" z="-2680" heading="508" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57568" y="117619" z="-2688" heading="44120" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20207" x="57609" y="117648" z="-2696" heading="7484" respawnDelay="60" /> <!-- Ol Mahum Guerilla -->
-		<npc id="20208" x="35096" y="112227" z="-1928" heading="55260" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="35208" y="113197" z="-1872" heading="60106" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="35450" y="111703" z="-1856" heading="17574" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="35627" y="115314" z="-1256" heading="12967" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="35942" y="116233" z="-1336" heading="21221" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="36239" y="110563" z="-1408" heading="40426" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="36328" y="110800" z="-1456" heading="13951" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="36526" y="116114" z="-1232" heading="28016" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="36537" y="116224" z="-1264" heading="52211" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="37139" y="108222" z="-1280" heading="39935" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="37395" y="108657" z="-1392" heading="12335" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="37703" y="109029" z="-1488" heading="13690" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="37741" y="107290" z="-1328" heading="30967" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="38121" y="107033" z="-1320" heading="2785" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39288" y="116887" z="-1816" heading="30876" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39346" y="116567" z="-1800" heading="41562" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39447" y="114158" z="-2072" heading="14614" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39457" y="113758" z="-2072" heading="38902" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39667" y="113527" z="-2072" heading="31963" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39690" y="116778" z="-1704" heading="14175" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39752" y="114118" z="-2072" heading="54497" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="39877" y="104845" z="-1936" heading="52629" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="40189" y="113939" z="-2072" heading="20739" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="40360" y="115501" z="-1864" heading="61380" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="40587" y="116889" z="-1544" heading="49469" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="40776" y="104627" z="-1984" heading="20823" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="40807" y="104779" z="-1984" heading="3204" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="40909" y="104518" z="-2008" heading="8326" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="41052" y="117793" z="-1696" heading="29591" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="41498" y="119842" z="-1896" heading="47824" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="41804" y="121575" z="-1824" heading="29741" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42076" y="121127" z="-1688" heading="36984" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42344" y="117491" z="-1880" heading="27990" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42385" y="117416" z="-1904" heading="34481" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42404" y="117099" z="-1912" heading="62151" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42509" y="118822" z="-1688" heading="21561" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42607" y="121830" z="-1696" heading="7652" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42720" y="122374" z="-1984" heading="41362" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42748" y="119040" z="-1672" heading="3957" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="42982" y="118681" z="-1704" heading="51051" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="43047" y="119537" z="-1640" heading="21006" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="44170" y="119587" z="-1944" heading="56541" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="45519" y="116290" z="-2048" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="45883" y="116494" z="-2176" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="46065" y="115746" z="-1848" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="46429" y="116426" z="-2160" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="46775" y="116228" z="-2192" heading="24901" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="49343" y="114315" z="-1576" heading="44035" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="49667" y="113582" z="-1440" heading="27293" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="49705" y="114360" z="-1320" heading="17002" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="49867" y="114897" z="-1512" heading="48584" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="50039" y="114195" z="-1192" heading="54638" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="50191" y="114949" z="-1384" heading="58290" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="50357" y="115362" z="-1432" heading="7788" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="50394" y="115109" z="-1344" heading="47826" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="50399" y="115248" z="-1384" heading="43046" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="52261" y="115274" z="-1544" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="52461" y="113253" z="-2000" heading="19469" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="52628" y="114150" z="-2024" heading="15240" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="52802" y="115980" z="-1672" heading="14715" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="52860" y="111085" z="-1656" heading="49784" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53008" y="114290" z="-2024" heading="7650" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53148" y="114204" z="-1992" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53192" y="116518" z="-1472" heading="22516" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53384" y="110951" z="-1336" heading="36720" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53481" y="109637" z="-1440" heading="50950" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53914" y="115335" z="-1752" heading="19151" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="53974" y="116408" z="-1456" heading="2983" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="54213" y="109637" z="-1120" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="54386" y="116785" z="-1480" heading="50953" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="54394" y="115932" z="-1736" heading="14175" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="54457" y="109010" z="-1104" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="54551" y="109849" z="-1048" heading="35014" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="54818" y="112485" z="-1528" heading="43726" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="55478" y="108671" z="-1016" heading="43257" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="55581" y="112586" z="-1544" heading="13148" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="55873" y="116382" z="-1968" heading="17527" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="55921" y="109637" z="-1072" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="55934" y="109402" z="-1080" heading="48219" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="56509" y="111522" z="-1616" heading="51675" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="56554" y="111851" z="-1648" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="56554" y="112358" z="-1560" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="56673" y="112530" z="-1568" heading="13178" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="57011" y="112058" z="-1712" heading="58151" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="57356" y="117440" z="-2648" heading="8641" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="57411" y="117665" z="-2632" heading="142" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="57450" y="113124" z="-1752" heading="64200" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="57618" y="112020" z="-1808" heading="45061" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="58870" y="111533" z="-1792" heading="15808" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="59095" y="110843" z="-1568" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20208" x="59245" y="110958" z="-1688" heading="0" respawnDelay="60" /> <!-- Ol Mahum Raider -->
-		<npc id="20209" x="38153" y="111278" z="-1472" heading="48821" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="39762" y="116744" z="-1688" heading="48868" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="39788" y="113805" z="-2072" heading="41584" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="39945" y="107540" z="-1552" heading="33337" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="40198" y="104905" z="-1976" heading="31247" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="40228" y="114183" z="-2072" heading="64137" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="40530" y="116689" z="-1592" heading="12273" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="40652" y="105328" z="-1816" heading="32895" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="40993" y="117427" z="-1624" heading="64871" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="41337" y="106600" z="-1520" heading="19077" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="41759" y="113729" z="-1512" heading="4984" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="41765" y="111200" z="-856" heading="25715" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="42190" y="114431" z="-1744" heading="29951" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="42198" y="112675" z="-1192" heading="61980" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="42843" y="107228" z="-1160" heading="5375" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="42923" y="118507" z="-1744" heading="54626" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="42996" y="111720" z="-1360" heading="19423" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="43079" y="105958" z="-1648" heading="9814" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="43328" y="110615" z="-1176" heading="27001" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="44618" y="118838" z="-2024" heading="18098" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="45701" y="115950" z="-1880" heading="0" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="45887" y="115962" z="-1920" heading="62556" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="49911" y="112277" z="-1976" heading="4623" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="50691" y="105071" z="-1352" heading="0" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="50691" y="105587" z="-1496" heading="0" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="51701" y="105487" z="-1488" heading="3491" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="52176" y="105610" z="-1496" heading="46587" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="52235" y="104039" z="-800" heading="0" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="52507" y="103960" z="-864" heading="6297" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="52911" y="104275" z="-856" heading="41027" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="54515" y="112505" z="-1552" heading="31055" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="54848" y="105807" z="-1152" heading="47192" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="54909" y="107795" z="-1040" heading="56405" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="55057" y="108724" z="-1032" heading="31534" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="55205" y="107031" z="-1176" heading="34183" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="55378" y="110311" z="-1048" heading="62542" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="55394" y="111632" z="-1264" heading="63580" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="55408" y="113723" z="-2056" heading="64677" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="56288" y="110668" z="-1400" heading="0" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20209" x="57352" y="112358" z="-1736" heading="0" respawnDelay="60" /> <!-- Ol Mahum Marksman -->
-		<npc id="20210" x="39775" y="109963" z="-1104" heading="41762" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="39872" y="107108" z="-1648" heading="40507" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="40003" y="112222" z="-1152" heading="63235" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="40133" y="111051" z="-1008" heading="17243" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="40523" y="113603" z="-2072" heading="47168" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="40524" y="111410" z="-848" heading="56810" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="40536" y="111119" z="-888" heading="58686" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="40912" y="108047" z="-1040" heading="10158" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41027" y="106537" z="-1600" heading="46689" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41061" y="107809" z="-1056" heading="25110" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41129" y="111248" z="-808" heading="1190" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41213" y="106746" z="-1480" heading="62837" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41640" y="107794" z="-768" heading="62260" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41654" y="112570" z="-1128" heading="59229" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="41848" y="111825" z="-1008" heading="52629" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42054" y="108598" z="-520" heading="64346" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42316" y="113640" z="-1432" heading="36563" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42348" y="111060" z="-872" heading="56842" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42552" y="106134" z="-1648" heading="31770" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42611" y="114480" z="-1760" heading="60531" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42744" y="111014" z="-936" heading="22042" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42789" y="105205" z="-1648" heading="56205" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42823" y="114761" z="-1808" heading="31447" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="42899" y="114008" z="-1552" heading="34183" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="43390" y="102689" z="-1424" heading="60192" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="43644" y="114425" z="-1592" heading="37520" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44041" y="102652" z="-1472" heading="47192" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44231" y="111977" z="-1904" heading="37563" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44283" y="102942" z="-1512" heading="55732" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44349" y="112185" z="-1912" heading="65058" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44402" y="112019" z="-1904" heading="61338" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44613" y="102857" z="-1504" heading="22280" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44627" y="106506" z="-1080" heading="46095" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44685" y="106521" z="-1056" heading="56181" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="44817" y="104634" z="-1464" heading="29591" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="45151" y="106710" z="-872" heading="23836" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="45710" y="105134" z="-1136" heading="45956" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="46750" y="106297" z="-872" heading="61239" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="47105" y="105451" z="-1136" heading="523" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="47377" y="104698" z="-1488" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="47379" y="108686" z="-2008" heading="57815" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="47711" y="108957" z="-1880" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="47981" y="107487" z="-1416" heading="23630" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="48463" y="107364" z="-1328" heading="43492" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49147" y="104297" z="-1472" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49279" y="111924" z="-2024" heading="35206" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49365" y="108047" z="-1096" heading="53086" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49480" y="112632" z="-1912" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49678" y="106890" z="-1192" heading="59281" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49772" y="112194" z="-1976" heading="48711" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="49919" y="103523" z="-1120" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="50135" y="106421" z="-1400" heading="40360" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="50250" y="108281" z="-1064" heading="5261" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="50425" y="106461" z="-1432" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="50890" y="108513" z="-1368" heading="47926" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="50937" y="109237" z="-1408" heading="44570" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="51349" y="106024" z="-1560" heading="6296" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="51463" y="106103" z="-1560" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="51633" y="106034" z="-1560" heading="28975" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="51849" y="105071" z="-1240" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="52113" y="104035" z="-784" heading="42567" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="52147" y="104068" z="-784" heading="61974" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="52934" y="106350" z="-1584" heading="14151" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="53007" y="105071" z="-1072" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="53160" y="105790" z="-1520" heading="13402" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="53189" y="113800" z="-2064" heading="7473" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="53725" y="108383" z="-1472" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54190" y="109931" z="-1104" heading="34484" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54403" y="109137" z="-1144" heading="53040" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54493" y="109363" z="-1064" heading="49848" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54648" y="109226" z="-1024" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54768" y="108684" z="-1072" heading="45114" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54800" y="109318" z="-984" heading="8393" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="54968" y="109792" z="-1000" heading="61939" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="55038" y="110673" z="-1056" heading="13343" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="55194" y="107272" z="-1096" heading="9811" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="55310" y="106194" z="-1232" heading="50166" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="55656" y="109976" z="-1000" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="55742" y="107205" z="-1280" heading="44232" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="55874" y="108772" z="-1080" heading="32199" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="56379" y="105302" z="-1488" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="56409" y="108174" z="-1384" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="56562" y="105246" z="-1488" heading="41429" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="56679" y="109237" z="-1400" heading="46140" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="57315" y="105702" z="-1488" heading="29030" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="57385" y="110055" z="-1472" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="58870" y="110843" z="-1664" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20210" x="59095" y="110613" z="-1568" heading="0" respawnDelay="60" /> <!-- Ol Mahum Sergeant -->
-		<npc id="20211" x="38127" y="112086" z="-1576" heading="34630" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="39699" y="111388" z="-1024" heading="25424" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="40006" y="107859" z="-1448" heading="52673" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="40011" y="110119" z="-960" heading="55998" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="40017" y="107225" z="-1616" heading="40531" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="41108" y="111635" z="-848" heading="44317" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="41144" y="106647" z="-1520" heading="31676" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="41269" y="113576" z="-1552" heading="0" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="41316" y="108788" z="-496" heading="34089" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="41929" y="106568" z="-1488" heading="59067" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="41961" y="110497" z="-720" heading="1154" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="42001" y="114067" z="-1600" heading="57210" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="42109" y="105638" z="-1648" heading="31581" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="42224" y="108682" z="-480" heading="4580" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="42839" y="114382" z="-1688" heading="7805" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="43034" y="102950" z="-1400" heading="6079" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="43083" y="110830" z="-1040" heading="45588" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="43379" y="102663" z="-1424" heading="59166" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="43870" y="106076" z="-1272" heading="52688" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="44011" y="112327" z="-1912" heading="31821" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="44030" y="103208" z="-1512" heading="60510" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="44844" y="112553" z="-1912" heading="6159" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="46600" y="106639" z="-816" heading="7990" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="46703" y="104724" z="-1392" heading="39689" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="47122" y="105611" z="-1144" heading="15145" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="47138" y="106214" z="-976" heading="8393" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="47232" y="108494" z="-2008" heading="48846" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="47272" y="107091" z="-1160" heading="18405" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="48430" y="106389" z="-1264" heading="46529" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="48855" y="105961" z="-1512" heading="0" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="49114" y="111901" z="-2032" heading="49058" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="49889" y="108012" z="-1040" heading="28833" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="50259" y="108082" z="-1096" heading="50293" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="50448" y="108234" z="-1160" heading="25515" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="50643" y="109625" z="-1400" heading="30281" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="51007" y="108032" z="-1472" heading="13709" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="56941" y="105782" z="-1488" heading="24911" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="57035" y="105936" z="-1488" heading="15382" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20211" x="59020" y="111763" z="-1768" heading="34997" respawnDelay="60" /> <!-- Ol Mahum Captain -->
-		<npc id="20547" x="35873" y="120168" z="-1320" heading="9899" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="36787" y="124114" z="-1944" heading="38028" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="37641" y="124460" z="-1960" heading="11334" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="37745" y="125334" z="-1896" heading="15173" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="37966" y="123617" z="-2272" heading="0" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="38448" y="120963" z="-1688" heading="18582" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="38552" y="120422" z="-1672" heading="13989" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="38676" y="126782" z="-1888" heading="40827" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="38842" y="120732" z="-1784" heading="17845" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39153" y="121024" z="-1944" heading="30151" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39190" y="120114" z="-1848" heading="16383" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39467" y="124405" z="-1992" heading="46425" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39605" y="120386" z="-1984" heading="29501" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39679" y="126421" z="-1616" heading="24441" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39699" y="124677" z="-1936" heading="38049" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="39763" y="124459" z="-2040" heading="3686" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="40342" y="126396" z="-1672" heading="28544" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="40624" y="127141" z="-1808" heading="30800" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="40839" y="125473" z="-1864" heading="12002" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="41028" y="126029" z="-1848" heading="56909" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="41356" y="127191" z="-2016" heading="59034" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="41884" y="126762" z="-2096" heading="64137" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="49466" y="124766" z="-3432" heading="40627" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="49554" y="125813" z="-3552" heading="21955" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="49723" y="124855" z="-3392" heading="41898" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="49979" y="124809" z="-3352" heading="56448" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="49997" y="121783" z="-2464" heading="32577" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="50136" y="119776" z="-3176" heading="36633" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="50223" y="125528" z="-3528" heading="10638" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="50309" y="119729" z="-3232" heading="6558" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="50922" y="124759" z="-3328" heading="62406" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="50922" y="127780" z="-3712" heading="2647" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51038" y="127501" z="-3712" heading="7650" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51045" y="121183" z="-2568" heading="37098" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51060" y="120964" z="-2656" heading="15717" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51151" y="119857" z="-3320" heading="42164" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51171" y="120977" z="-2696" heading="8191" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51181" y="119755" z="-3360" heading="27634" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51318" y="125221" z="-3488" heading="63564" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51498" y="125570" z="-3552" heading="5644" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51537" y="120946" z="-2864" heading="10268" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51586" y="127215" z="-3712" heading="808" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51744" y="127282" z="-3712" heading="55998" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="51913" y="124393" z="-3296" heading="65058" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="52027" y="123900" z="-3208" heading="33337" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="52339" y="127726" z="-3400" heading="35233" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="52365" y="121013" z="-3128" heading="63564" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="52636" y="123594" z="-3208" heading="55391" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="52693" y="121038" z="-3240" heading="26298" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="52878" y="128671" z="-3064" heading="64137" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53034" y="120964" z="-3288" heading="9033" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53125" y="122054" z="-3128" heading="34988" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53404" y="121686" z="-3200" heading="38196" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53414" y="121112" z="-3256" heading="44296" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53659" y="120913" z="-3312" heading="39077" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53688" y="121413" z="-3232" heading="30040" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53706" y="122937" z="-3272" heading="713" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="53736" y="127297" z="-3176" heading="14614" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="54077" y="121750" z="-3296" heading="41027" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="54338" y="128001" z="-3008" heading="0" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="55022" y="123423" z="-3504" heading="57546" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="55338" y="123650" z="-3464" heading="8683" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="55355" y="123674" z="-3456" heading="14921" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20547" x="55491" y="124180" z="-3272" heading="34347" respawnDelay="60" /> <!-- Ol Mahum Reserve -->
-		<npc id="20549" x="39975" y="111622" z="-944" heading="52569" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20549" x="41008" y="111862" z="-856" heading="1524" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20549" x="41642" y="108469" z="-616" heading="65155" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20549" x="43194" y="110512" z="-1120" heading="41558" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20549" x="45907" y="105930" z="-864" heading="24158" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20549" x="46790" y="106507" z="-864" heading="2954" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20549" x="50211" y="108013" z="-1096" heading="54583" respawnDelay="60" /> <!-- Ol Mahum Lord -->
-		<npc id="20755" x="39055" y="109986" z="-1384" heading="43726" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="39967" y="109075" z="-1080" heading="34289" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="41283" y="110555" z="-728" heading="50306" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="41776" y="114505" z="-1832" heading="3507" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="41844" y="107667" z="-808" heading="58509" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="41867" y="112541" z="-1144" heading="1722" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="41921" y="112584" z="-1160" heading="39046" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="42106" y="107609" z="-880" heading="24709" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="43460" y="107307" z="-1232" heading="56909" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="44945" y="105737" z="-1024" heading="52884" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="45190" y="106446" z="-864" heading="34569" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="46937" y="105618" z="-1128" heading="50579" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="47111" y="106797" z="-976" heading="22924" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="47124" y="107113" z="-1104" heading="52688" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="47221" y="108608" z="-2008" heading="59720" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="48199" y="107993" z="-1472" heading="13951" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="48568" y="108460" z="-1520" heading="59281" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="49919" y="103523" z="-1120" heading="0" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="50188" y="108101" z="-1072" heading="5093" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="50896" y="106461" z="-1152" heading="0" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="50974" y="109162" z="-1448" heading="57008" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="51708" y="106207" z="-1584" heading="36949" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="51815" y="104364" z="-904" heading="30874" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20755" x="51956" y="106021" z="-1568" heading="0" respawnDelay="80" /> <!-- Talakin -->
-		<npc id="20756" x="39032" y="109999" z="-1392" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="39967" y="109224" z="-1072" heading="22326" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="41176" y="110449" z="-680" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="41717" y="112541" z="-1128" heading="55711" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="41823" y="114469" z="-1816" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="41844" y="107816" z="-776" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="42071" y="112584" z="-1152" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="42211" y="107502" z="-904" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="43354" y="107413" z="-1224" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="44810" y="105707" z="-1080" heading="43048" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="45397" y="106408" z="-816" heading="41442" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="46962" y="105756" z="-1120" heading="2785" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="47018" y="107219" z="-1072" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="47188" y="108729" z="-2000" heading="35235" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="47242" y="106549" z="-960" heading="55352" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="48304" y="107886" z="-1400" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="48431" y="108403" z="-1496" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="49813" y="103629" z="-1112" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="50188" y="108250" z="-1064" heading="37941" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="50868" y="109268" z="-1408" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="51002" y="106567" z="-1496" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="51776" y="106277" z="-1584" heading="5990" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="51920" y="104257" z="-840" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20756" x="52062" y="106127" z="-1576" heading="0" respawnDelay="60" /> <!-- Talakin Archer -->
-		<npc id="20757" x="39105" y="110053" z="-1360" heading="45963" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="40073" y="109181" z="-1080" heading="21385" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="41190" y="110570" z="-752" heading="0" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="41717" y="112541" z="-1128" heading="1722" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="41775" y="114458" z="-1808" heading="32771" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="41867" y="107626" z="-824" heading="38395" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="42027" y="112690" z="-1184" heading="0" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="42106" y="107758" z="-880" heading="53989" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="43507" y="107307" z="-1232" heading="5462" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="44921" y="105696" z="-1032" heading="40047" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="45366" y="106587" z="-832" heading="24873" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="46918" y="105650" z="-1128" heading="212" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="47124" y="107262" z="-1136" heading="49157" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="47244" y="108648" z="-2008" heading="42406" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="47289" y="106400" z="-992" heading="16782" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="48198" y="107843" z="-1432" heading="0" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="48470" y="108499" z="-1544" heading="43577" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="49919" y="103569" z="-1112" heading="48763" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="50294" y="108207" z="-1064" heading="0" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="50896" y="106461" z="-1152" heading="0" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="50997" y="109202" z="-1448" heading="8028" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="51858" y="106207" z="-1584" heading="45170" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="51921" y="104470" z="-912" heading="10875" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="20757" x="52106" y="106021" z="-1560" heading="0" respawnDelay="60" /> <!-- Talakin Raider -->
-		<npc id="30596" x="43996" y="108998" z="-2032" heading="61440" respawnDelay="60" /> <!-- Harkel -->
-		<npc id="30751" x="62008" y="107589" z="-1893" heading="0" respawnDelay="60" /> <!-- Suzet -->
+		<npc id="30596" x="43996" y="108998" z="-2032" heading="61440" respawnTime="60sec" /> <!-- Harkel -->
+		<npc id="30751" x="62008" y="107589" z="-1893" heading="0" respawnTime="60sec" /> <!-- Suzet -->
 	</spawn>
 </list>

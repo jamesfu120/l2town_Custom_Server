@@ -1,22 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="5500" levels="1" name="Black Dragon Claw">
+	<skill id="5500" toLevel="1" name="Black Dragon Claw">
 		<!-- HP is decreased momentarily from bleeding. Effect 10. -->
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>FAN</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>10</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>90</activateRate>
 		<affectRange>600</affectRange>
+		<attributeType>DARK</attributeType>
 		<basicProperty>CON</basicProperty>
 		<castRange>40</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>600</effectRange>
-		<element>5</element> <!-- Dark -->
-		<fanRange>0,0,600,60</fanRange>
+		<fanRange>0;0;600;60</fanRange>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
@@ -25,16 +27,19 @@
 		<trait>BLEED</trait>
 		<effects>
 			<effect name="PhysicalDamage" />
-			<effect name="DamOverTime" ticks="5">
+			<effect name="DamOverTime">
 				<power>52</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5501" levels="1" name="Stuns">
+	<skill id="5501" toLevel="1" name="Stuns">
 		<!-- A state of instant paralysis caused by the stun -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>FAN</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -45,7 +50,7 @@
 		<castRange>40</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>200</effectRange>
-		<fanRange>0,0,200,120</fanRange>
+		<fanRange>0;0;200;120</fanRange>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
@@ -58,11 +63,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5502" levels="1" name="Stuns">
+	<skill id="5502" toLevel="1" name="Stuns">
 		<!-- A state of instant paralysis caused by the stun -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -83,7 +90,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5503" levels="1" name="Ultimate Guard">
+	<skill id="5503" toLevel="1" name="Ultimate Guard">
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -96,32 +103,52 @@
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="ImmobileBuff">
-				<add stat="pDef">1800</add>
-				<add stat="mDef">1350</add>
-				<sub stat="cancelVuln">80</sub>
-				<mul stat="regHp">1.8</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>1800</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>1350</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-80</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>80</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5504" levels="1" name="Shield Defense">
+	<skill id="5504" toLevel="1" name="Shield Defense">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.9</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>90</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5505" levels="1" name="Fire Blossom">
+	<skill id="5505" toLevel="1" name="Fire Blossom">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>180</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-1063</effectPoint>
 		<effectRange>900</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>180</elementPower>
 		<hitTime>2500</hitTime>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
@@ -130,15 +157,17 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5506" levels="1" name="Water Blossom">
+	<skill id="5506" toLevel="1" name="Water Blossom">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>180</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-1063</effectPoint>
 		<effectRange>900</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>180</elementPower>
 		<hitTime>2500</hitTime>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
@@ -147,15 +176,17 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5507" levels="1" name="Wind Blossom">
+	<skill id="5507" toLevel="1" name="Wind Blossom">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
+		<attributeType>WIND</attributeType>
+		<attributeValue>180</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-1063</effectPoint>
 		<effectRange>900</effectRange>
-		<element>2</element> <!-- Wind -->
-		<elementPower>180</elementPower>
 		<hitTime>2500</hitTime>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
@@ -164,15 +195,17 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5508" levels="1" name="Earth Blossom">
+	<skill id="5508" toLevel="1" name="Earth Blossom">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>180</attributeValue>
 		<castRange>600</castRange>
 		<effectPoint>-1063</effectPoint>
 		<effectRange>900</effectRange>
-		<element>3</element> <!-- Earth -->
-		<elementPower>180</elementPower>
 		<hitTime>2500</hitTime>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
@@ -181,139 +214,167 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5509" levels="1" name="Fire Power">
+	<skill id="5509" toLevel="1" name="Fire Power">
 		<!-- Fire resistance decreases. -->
 		<icon>icon.skill1083</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>0</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>ARMOR_FIRE</abnormalType>
 		<activateRate>100</activateRate>
 		<affectRange>800</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>180</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<effectPoint>-1063</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>180</elementPower>
 		<hitTime>3330</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
 		<effects>
-			<effect name="Debuff">
-				<sub stat="fireRes">50</sub>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>-50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5510" levels="1" name="Water Power">
+	<skill id="5510" toLevel="1" name="Water Power">
 		<!-- Water resistance decreases. -->
 		<icon>icon.skill1071</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>0</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>ARMOR_WATER</abnormalType>
 		<activateRate>100</activateRate>
 		<affectRange>800</affectRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>180</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<effectPoint>-1063</effectPoint>
-		<element>1</element> <!-- Water -->
-		<elementPower>180</elementPower>
 		<hitTime>3330</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
 		<effects>
-			<effect name="Debuff">
-				<sub stat="waterRes">50</sub>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>-50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5511" levels="1" name="Wind Power">
+	<skill id="5511" toLevel="1" name="Wind Power">
 		<!-- Wind resistance decreases. -->
 		<icon>icon.skill1074</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>0</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>ARMOR_WIND</abnormalType>
 		<activateRate>100</activateRate>
 		<affectRange>800</affectRange>
+		<attributeType>WIND</attributeType>
+		<attributeValue>180</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<effectPoint>-1063</effectPoint>
-		<element>2</element> <!-- Wind -->
-		<elementPower>180</elementPower>
 		<hitTime>3330</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
 		<effects>
-			<effect name="Debuff">
-				<sub stat="windRes">50</sub>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>-50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5512" levels="1" name="Earth Power">
+	<skill id="5512" toLevel="1" name="Earth Power">
 		<!-- Earth resistance decreases. -->
 		<icon>icon.skill1223</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>0</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>ARMOR_EARTH</abnormalType>
 		<activateRate>100</activateRate>
 		<affectRange>800</affectRange>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>180</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<effectPoint>-1063</effectPoint>
-		<element>3</element> <!-- Earth -->
-		<elementPower>180</elementPower>
 		<hitTime>3330</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
 		<effects>
-			<effect name="Debuff">
-				<sub stat="earthRes">50</sub>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>-50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5513" levels="1" name="Fire Taint">
+	<skill id="5513" toLevel="1" name="Fire Taint">
 		<!-- Continuously damaged by the fire attribute. -->
 		<operateType>CA1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>180</attributeValue>
 		<effectPoint>-1063</effectPoint>
 		<hitTime>15000</hitTime>
 		<magicLevel>85</magicLevel>
+		<mpConsume>85</mpConsume>
 	</skill>
-	<skill id="5514" levels="1" name="Water Taint">
+	<skill id="5514" toLevel="1" name="Water Taint">
 		<!-- Continuously damaged by the water attribute. -->
 		<operateType>CA1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>180</attributeValue>
 		<effectPoint>-1063</effectPoint>
 		<hitTime>15000</hitTime>
 		<magicLevel>85</magicLevel>
+		<mpConsume>85</mpConsume>
 	</skill>
-	<skill id="5515" levels="1" name="Wind Taint">
+	<skill id="5515" toLevel="1" name="Wind Taint">
 		<!-- Continuously damaged by the wind attribute. -->
 		<operateType>CA1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>180</attributeValue>
 		<effectPoint>-1063</effectPoint>
 		<hitTime>15000</hitTime>
 		<magicLevel>85</magicLevel>
+		<mpConsume>85</mpConsume>
 	</skill>
-	<skill id="5516" levels="1" name="Earth Taint">
+	<skill id="5516" toLevel="1" name="Earth Taint">
 		<!-- Continuously damaged by the Earth attribute. -->
 		<operateType>CA1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>EARTH</attributeType>
+		<attributeValue>180</attributeValue>
 		<effectPoint>-1063</effectPoint>
 		<hitTime>15000</hitTime>
 		<magicLevel>85</magicLevel>
+		<mpConsume>85</mpConsume>
 	</skill>
-	<skill id="5517" levels="1" name="Nurture">
+	<skill id="5517" toLevel="1" name="Nurture">
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -323,21 +384,23 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>85</mpConsume>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regHp">10</mul>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>900</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5518" levels="1" name="Last Stand">
+	<skill id="5518" toLevel="1" name="Last Stand">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>-100</effectPoint>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="5519" levels="1" name="Chain Buff - Power Up">
+	<skill id="5519" toLevel="1" name="Chain Buff - Power Up">
 		<!-- Made the contract of greed with the devil. Cannot wait to take every soul. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>PA_UP</abnormalType>
@@ -347,18 +410,32 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
-				<mul stat="mAtk">1.75</mul>
-				<mul stat="pAtkSpd">1.33</mul>
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5520" levels="1" name="Chain Buff - Vampiric Shield">
+	<skill id="5520" toLevel="1" name="Chain Buff - Vampiric Shield">
 		<!-- Made the contract of desire with the devil. The pain feels like pleasure. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>VAMPIRIC_ATTACK</abnormalType>
@@ -368,16 +445,22 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add> <!-- absorb HP from damage inflicted on enemies -->
-				<add stat="reflectDam">60</add>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>60</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5521" levels="1" name="Chain Buff - Critical Sense">
+	<skill id="5521" toLevel="1" name="Chain Buff - Critical Sense">
 		<!-- Made the contract of wrath with the devil. Every enemy will fear your wrath. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>CRITICAL_DMG_UP</abnormalType>
@@ -387,22 +470,34 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
-				<mul stat="critRate">1.3</mul>
-				<mul stat="mCritRate">4</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>300</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5522" levels="1" name="Chain Magic - Dark Explosion">
+	<skill id="5522" toLevel="1" name="Chain Magic - Dark Explosion">
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
+		<attributeType>DARK</attributeType>
+		<attributeValue>80</attributeValue>
 		<castRange>500</castRange>
 		<effectPoint>-1063</effectPoint>
 		<effectRange>900</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>80</elementPower>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
@@ -411,11 +506,11 @@
 			<effect name="MagicalDamageByAbnormal" />
 		</effects>
 	</skill>
-	<skill id="5523" levels="1" name="Chain Magic - Unholy Castle">
+	<skill id="5523" toLevel="1" name="Chain Magic - Unholy Castle">
 		<!-- The devil gave you the curse of jealousy. You cannot be stronger than this. -->
 		<icon>icon.skill1056</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>ARMOR_UNHOLY</abnormalType>
@@ -432,19 +527,23 @@
 		<effects>
 			<effect name="Debuff">
 				<!-- set stat="buffImmunity" val="1" / TODO: Needs Support -->
-				<sub stat="darkRes">50</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>-50</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DispelByCategory">
-				<slot>buff</slot>
+				<slot>BUFF</slot>
 				<rate>100</rate>
 				<max>3</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5524" levels="1" name="Chain Buff - Resistance to Bow and Magic attacks">
+	<skill id="5524" toLevel="1" name="Chain Buff - Resistance to Bow and Magic attacks">
 		<!-- You have made the contract of arrogance with the devil. No one can stop you. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>MD_UP</abnormalType>
@@ -455,19 +554,27 @@
 		<magicLevel>-1</magicLevel>
 		<effects>
 			<effect name="Buff">
-				<sub stat="cancelVuln">100</sub>
 				<!-- TODO: Missing support to resist category "multi_buff". -->
-				<mul stat="mDef">1.3</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<BOW>40</BOW>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5525" levels="1" name="Chain Buff - Resistance to Melee Attacks">
+	<skill id="5525" toLevel="1" name="Chain Buff - Resistance to Melee Attacks">
 		<!-- You have made the contract of gluttony with the devil. Everything you eat is good for your strength. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>PD_UP</abnormalType>
@@ -477,8 +584,10 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SWORD>25</SWORD>
@@ -492,11 +601,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5526" levels="1" name="Challenger's Blessing">
+	<skill id="5526" toLevel="1" name="Challenger's Blessing">
 		<!-- P. Def., Shield Defense Probability and Dark Resistance are greatly increased. -->
 		<icon>icon.skill1442</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>SHIELD_PROB_UP</abnormalType>
@@ -508,16 +617,27 @@
 		<mpConsume>66</mpConsume>
 		<mpInitialConsume>17</mpInitialConsume>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.9</mul>
-				<add stat="pDef">1000</add>
-				<add stat="darkRes">50</add>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>90</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>1000</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>50</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5527" levels="1" name="Overflow">
+	<skill id="5527" toLevel="1" name="Overflow">
 		<operateType>A1</operateType>
-		<targetType>PARTY_OTHER</targetType>
+		<targetType>TARGET</targetType>
+		<affectObject>FRIEND</affectObject>
 		<affectRange>2000</affectRange>
 		<castRange>400</castRange>
 		<effectPoint>-2833</effectPoint>
@@ -531,14 +651,16 @@
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5528" levels="1" name="Self-Destruct">
+	<skill id="5528" toLevel="1" name="Self-Destruct">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>50</attributeValue>
 		<effectPoint>-100</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="5529" levels="12" name="Surrender to the Unholy">
+	<skill id="5529" toLevel="12" name="Surrender to the Unholy">
 		<!-- Level 1: Darkness attribute temporarily weakened. Effect 2. -->
 		<!-- Level 2: Darkness attribute temporarily weakened. Effect 2. -->
 		<!-- Level 3: Darkness attribute temporarily weakened. Effect 2. -->
@@ -551,15 +673,23 @@
 		<!-- Level 10: Darkness attribute temporarily weakened. Effect 5. -->
 		<!-- Level 11: Darkness attribute temporarily weakened. Effect 5. -->
 		<!-- Level 12: Darkness attribute temporarily weakened. Effect 5. -->
-		<table name="#abnormalLevels">2 2 2 3 3 3 4 4 4 5 5 5</table>
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#mpConsume">10 16 23 31 40 49 57 61 64 66 68 68</table>
-		<table name="#mpInitialConsume">3 4 6 8 10 13 15 16 16 17 17 17</table>
-		<table name="#vuln">15 15 15 25 25 25 30 30 30 50 50 50</table>
 		<icon>icon.skill1445</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">2</value>
+			<value level="4">3</value>
+			<value level="5">3</value>
+			<value level="6">3</value>
+			<value level="7">4</value>
+			<value level="8">4</value>
+			<value level="9">4</value>
+			<value level="10">5</value>
+			<value level="11">5</value>
+			<value level="12">5</value>
+		</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>ARMOR_UNHOLY</abnormalType>
 		<activateRate>100</activateRate>
@@ -571,23 +701,88 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">10</value>
+			<value level="2">16</value>
+			<value level="3">23</value>
+			<value level="4">31</value>
+			<value level="5">40</value>
+			<value level="6">49</value>
+			<value level="7">57</value>
+			<value level="8">61</value>
+			<value level="9">64</value>
+			<value level="10">66</value>
+			<value level="11">68</value>
+			<value level="12">68</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">8</value>
+			<value level="5">10</value>
+			<value level="6">13</value>
+			<value level="7">15</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">17</value>
+			<value level="11">17</value>
+			<value level="12">17</value>
+		</mpInitialConsume>
 		<effects>
-			<effect name="Debuff">
-				<sub stat="darkRes">#vuln</sub>
+			<effect name="StatModify" fromLevel="1" toLevel="12">
+				<stat>darkRes</stat>
+				<amount>
+					<value level="1">-15</value>
+					<value level="2">-15</value>
+					<value level="3">-15</value>
+					<value level="4">-25</value>
+					<value level="5">-25</value>
+					<value level="6">-25</value>
+					<value level="7">-30</value>
+					<value level="8">-30</value>
+					<value level="9">-30</value>
+					<value level="10">-50</value>
+					<value level="11">-50</value>
+					<value level="12">-50</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5530" levels="12" name="Blood Storm">
+	<skill id="5530" toLevel="12" name="Blood Storm">
 		<!-- Damage and cause the enemies to temporarily bleed. Effect 1. -->
-		<table name="#abnormalLevels">1 2 3 4 5 6 7 8 9 10 10 10</table>
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">8</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">10</value>
+			<value level="12">10</value>
+		</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>BLEEDING</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
@@ -597,82 +792,125 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">10</value>
+			<value level="2">16</value>
+			<value level="3">23</value>
+			<value level="4">31</value>
+			<value level="5">40</value>
+			<value level="6">49</value>
+			<value level="7">57</value>
+			<value level="8">61</value>
+			<value level="9">64</value>
+			<value level="10">66</value>
+			<value level="11">68</value>
+			<value level="12">68</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">8</value>
+			<value level="5">10</value>
+			<value level="6">13</value>
+			<value level="7">15</value>
+			<value level="8">16</value>
+			<value level="9">16</value>
+			<value level="10">17</value>
+			<value level="11">17</value>
+			<value level="12">17</value>
+		</mpInitialConsume>
 		<trait>BLEED</trait>
 	</skill>
-	<skill id="5531" levels="1" name="Direction-Beleth Magic Skill 1">
+	<skill id="5531" toLevel="1" name="Direction-Beleth Magic Skill 1">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="5532" levels="1" name="Direction-Beleth Summon Skill 1">
+	<skill id="5532" toLevel="1" name="Direction-Beleth Summon Skill 1">
+		<operateType>A1</operateType>
+		<targetType>NONE</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>50</attributeValue>
+		<hitTime>2000</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="5533" toLevel="1" name="Direction-Beleth Self-Destruction Skill 1">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="5533" levels="1" name="Direction-Beleth Self-Destruction Skill 1">
-		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
-		<hitTime>2000</hitTime>
-		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>85</magicLevel>
-	</skill>
-	<skill id="5534" levels="1" name="Direction-Beleth Transformation Skill 1">
+	<skill id="5534" toLevel="1" name="Direction-Beleth Transformation Skill 1">
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="5535" levels="1" name="Little Angel Cuteness Trick">
+	<skill id="5535" toLevel="1" name="Little Angel Cuteness Trick">
 		<!-- See the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="16031" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5536" levels="1" name="Little Devil Cuteness Trick">
+	<skill id="5536" toLevel="1" name="Little Devil Cuteness Trick">
 		<!-- See the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="16032" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5537" levels="1" name="Rudolph Cuteness Trick">
+	<skill id="5537" toLevel="1" name="Rudolph Cuteness Trick">
 		<!-- See the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="16033" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5538" levels="1" name="Little Angel Agathion Special Skill - Firecrackers">
+	<skill id="5538" toLevel="1" name="Little Angel Agathion Special Skill - Firecrackers">
 		<!-- Set off firecrackers. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<reuseDelay>1000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16031" />
+		<reuseDelay>1500</reuseDelay>
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5539" levels="1" name="Little Angel Agathion Special Skill - Mysterious Power">
+	<skill id="5539" toLevel="1" name="Little Angel Agathion Special Skill - Mysterious Power">
 		<!-- Mysterious power with no explanation. Be careful when using! -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -686,11 +924,11 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="16031" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5540" levels="1" name="Little Angel Agathion Special Skill - Power of Blessed Return">
+	<skill id="5540" toLevel="1" name="Little Angel Agathion Special Skill - Power of Blessed Return">
 		<!-- Power of Blessed Return is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -700,16 +938,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16031" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -717,7 +961,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5541" levels="1" name="Little Angel Agathion Special Skill - Power of Blessed Resurrection">
+	<skill id="5541" toLevel="1" name="Little Angel Agathion Special Skill - Power of Blessed Resurrection">
 		<!-- Power of Blessed Resurrection is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -730,11 +974,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>259200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16031" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -742,19 +984,19 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5542" levels="1" name="Little Devil Agathion Special Skill - Firecrackers">
+	<skill id="5542" toLevel="1" name="Little Devil Agathion Special Skill - Firecrackers">
 		<!-- Set off firecrackers. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<reuseDelay>1000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16032" />
+		<reuseDelay>1500</reuseDelay>
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5543" levels="1" name="Little Devil Agathion Special Skill - Mysterious Power">
+	<skill id="5543" toLevel="1" name="Little Devil Agathion Special Skill - Mysterious Power">
 		<!-- Mysterious power with no explanation. Be careful when using! -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -768,11 +1010,11 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="2292">
-			<player agathionId="16032" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 	</skill>
-	<skill id="5544" levels="1" name="Little Devil Agathion Special Skill - Power of Blessed Return">
+	<skill id="5544" toLevel="1" name="Little Devil Agathion Special Skill - Power of Blessed Return">
 		<!-- Power of Blessed Return is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -782,16 +1024,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16032" />
-		</conditions>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpNeedAgathion" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
+			<condition name="OpCanEscape" />
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -799,7 +1047,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5545" levels="1" name="Little Devil Agathion Special Skill - Power of Blessed Resurrection">
+	<skill id="5545" toLevel="1" name="Little Devil Agathion Special Skill - Power of Blessed Resurrection">
 		<!-- Power of Blessed Resurrection is available. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -812,11 +1060,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>259200000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16032" />
-		</conditions>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpNeedAgathion" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -824,17 +1070,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5546" levels="1" name="Alert">
+	<skill id="5546" toLevel="1" name="Alert">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>-100</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="5547" levels="1" name="Maximum Ability">
+	<skill id="5547" toLevel="1" name="Maximum Ability">
 		<!-- Attack ability, magic power, and heal value increase. -->
 		<operateType>A2</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>8</abnormalTime>
 		<abnormalType>MAXIMUM_ABILITY</abnormalType>
@@ -842,26 +1089,48 @@
 		<magicLevel>40</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="mAtk">1.1</mul>
-				<mul stat="magicalMpConsumeRate">0</mul>
-				<mul stat="physicalMpConsumeRate">0</mul>
-				<mul stat="healEffect">1.1</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>healEffect</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5548" levels="4" name="Critical Spiritual Energy Attack">
+	<skill id="5548" toLevel="4" name="Critical Spiritual Energy Attack">
 		<!-- Absorbs Soul after Critical Hit. -->
-		<table name="#magicLevel">20 40 58 70</table>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">40</value>
+			<value level="3">58</value>
+			<value level="4">70</value>
+		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="2163">
-			<not>
-				<player souls="40" /> <!-- Max Amount of Souls -->
-			</not>
+		<conditions>
+			<condition name="SoulSaved">
+				<amount>40</amount>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="FocusSouls">
@@ -869,7 +1138,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5549" levels="1" name="Physical Short-range Weakness">
+	<skill id="5549" toLevel="1" name="Physical Short-range Weakness">
 		<!-- NPC Physical weakness -->
 		<operateType>P</operateType>
 		<magicLevel>70</magicLevel>
@@ -886,11 +1155,22 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5550" levels="12" name="NPC Trigger Stun">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#triggeredLvl">1 2 3 4 5 6 7 8 9 10 11 12</table>
+	<skill id="5550" toLevel="12" name="NPC Trigger Stun">
 		<operateType>P</operateType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
 				<attackerType>Creature</attackerType>
@@ -900,18 +1180,30 @@
 				<minDamage>1</minDamage>
 				<chance>15</chance>
 				<skillId>5551</skillId>
-				<skillLevel>#triggeredLvl</skillLevel> <!-- Stun -->
-				<targetType>ONE</targetType>
+				<skillLevel>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
+					<value level="5">5</value>
+					<value level="6">6</value>
+					<value level="7">7</value>
+					<value level="8">8</value>
+					<value level="9">9</value>
+					<value level="10">10</value>
+					<value level="11">11</value>
+					<value level="12">12</value>
+				</skillLevel>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5551" levels="12" name="Stun">
+	<skill id="5551" toLevel="12" name="Stun">
 		<!-- A state of instant paralysis caused by the stun -->
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>9</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -924,7 +1216,20 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="Stun" />
@@ -933,55 +1238,155 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5552" levels="12" name="NPC Hill Up">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#power">10 20 30 40 50 60 70 80 90 100 110 120</table>
+	<skill id="5552" toLevel="12" name="NPC Hill Up">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="healEffect">#power</add>
+			<effect name="StatModify" fromLevel="1" toLevel="12">
+				<stat>healEffect</stat>
+				<amount>
+					<value level="1">10</value>
+					<value level="2">20</value>
+					<value level="3">30</value>
+					<value level="4">40</value>
+					<value level="5">50</value>
+					<value level="6">60</value>
+					<value level="7">70</value>
+					<value level="8">80</value>
+					<value level="9">90</value>
+					<value level="10">100</value>
+					<value level="11">110</value>
+					<value level="12">120</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5553" levels="12" name="NPC HP Region">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#power">1.2 1.3 1.4 1.5 1.75 2 3 4 5 6 8.5 11</table>
+	<skill id="5553" toLevel="12" name="NPC HP Region">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regHp">#power</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="12">
+				<stat>regHp</stat>
+				<amount>
+					<value level="1">20</value>
+					<value level="2">30</value>
+					<value level="3">40</value>
+					<value level="4">50</value>
+					<value level="5">75</value>
+					<value level="6">100</value>
+					<value level="7">200</value>
+					<value level="8">300</value>
+					<value level="9">400</value>
+					<value level="10">500</value>
+					<value level="11">750</value>
+					<value level="12">1000</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5554" levels="12" name="NPC Silence Resistance enhanced">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#trait_derangement">5 10 15 20 25 30 35 40 45 50 75 100</table>
+	<skill id="5554" toLevel="12" name="NPC Silence Resistance enhanced">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>#trait_derangement</DERANGEMENT>
+				<DERANGEMENT>
+					<value level="1">5</value>
+					<value level="2">10</value>
+					<value level="3">15</value>
+					<value level="4">20</value>
+					<value level="5">25</value>
+					<value level="6">30</value>
+					<value level="7">35</value>
+					<value level="8">40</value>
+					<value level="9">45</value>
+					<value level="10">50</value>
+					<value level="11">75</value>
+					<value level="12">100</value>
+				</DERANGEMENT>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5555" levels="12" name="NPC Silence Resistance weakened">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#trait_derangement">-5 -10 -15 -20 -25 -30 -35 -40 -45 -50 -75 -100</table>
+	<skill id="5555" toLevel="12" name="NPC Silence Resistance weakened">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>#trait_derangement</DERANGEMENT>
+				<DERANGEMENT>
+					<value level="1">-5</value>
+					<value level="2">-10</value>
+					<value level="3">-15</value>
+					<value level="4">-20</value>
+					<value level="5">-25</value>
+					<value level="6">-30</value>
+					<value level="7">-35</value>
+					<value level="8">-40</value>
+					<value level="9">-45</value>
+					<value level="10">-50</value>
+					<value level="11">-75</value>
+					<value level="12">-100</value>
+				</DERANGEMENT>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5556" levels="1" name="Protection Power">
+	<skill id="5556" toLevel="1" name="Protection Power">
 		<!-- M. Def. and P. Def. are maximized. -->
 		<icon>icon.skill0755</icon>
 		<operateType>A2</operateType>
@@ -993,18 +1398,44 @@
 		<magicLevel>81</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="mDef">1000</add>
-				<add stat="fireRes">20</add>
-				<add stat="waterRes">20</add>
-				<add stat="windRes">20</add>
-				<add stat="earthRes">20</add>
-				<add stat="holyRes">20</add>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>1000</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5557" levels="1" name="Protection of Elemental">
+	<skill id="5557" toLevel="1" name="Protection of Elemental">
 		<!-- Particle attribute resistance maximized. -->
 		<icon>icon.skill0756</icon>
 		<operateType>A2</operateType>
@@ -1016,7 +1447,7 @@
 		<magicLevel>81</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 	</skill>
-	<skill id="5558" levels="1" name="Protection of Alignment">
+	<skill id="5558" toLevel="1" name="Protection of Alignment">
 		<!-- Characteristic attack resistance maximized. -->
 		<icon>icon.skill0757</icon>
 		<operateType>A2</operateType>
@@ -1028,7 +1459,7 @@
 		<magicLevel>81</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 	</skill>
-	<skill id="5559" levels="1" name="Physical Pose">
+	<skill id="5559" toLevel="1" name="Physical Pose">
 		<!-- Critical rate and P. Atk. skill power are increased. -->
 		<icon>icon.skill0758</icon>
 		<operateType>A2</operateType>
@@ -1040,13 +1471,19 @@
 		<magicLevel>81</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="physicalSkillPower">1.2</mul>
-				<mul stat="critRate">1.2</mul>
+			<effect name="StatModify">
+				<stat>physicalSkillPower</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5560" levels="1" name="Archer's Will">
+	<skill id="5560" toLevel="1" name="Archer's Will">
 		<!-- When using bow/crossbow, the attacking range and accuracy increase. -->
 		<icon>icon.skill0759</icon>
 		<operateType>A2</operateType>
@@ -1058,19 +1495,21 @@
 		<magicLevel>81</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 	</skill>
-	<skill id="5561" levels="3" name="Seed of Revenge">
+	<skill id="5561" toLevel="3" name="Seed of Revenge">
 		<!-- Level 1: The growing seed of revenge. Attack power increases. -->
 		<!-- Level 2: The growing seed of revenge. Attack power and the probability of Critical Hit increase. -->
 		<!-- Level 3: The full grown seed of revenge. Attack power and the probability of Critical hit/damage increase, and the Insane Crusher can be used. -->
-		<table name="#abnormalLevels">2 3 4</table>
-		<table name="#activationChance">10 10 0</table>
-		<table name="#cAtk">1 1 1.25</table>
-		<table name="#icons">icon.skill0761 icon.skill0761_2 icon.skill0761_3</table>
-		<table name="#critRate">1 1.3 1.3</table>
-		<table name="#triggeredLevel">2 3 0</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill0761</value>
+			<value level="2">icon.skill0761_2</value>
+			<value level="3">icon.skill0761_3</value>
+		</icon>
 		<operateType>A2</operateType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>SEED_OF_KNIGHT</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1081,29 +1520,59 @@
 				<minAttackerLevel>1</minAttackerLevel>
 				<maxAttackerLevel>100</maxAttackerLevel>
 				<minDamage>1</minDamage>
-				<chance>#activationChance</chance>
+				<chance>
+					<value level="1">10</value>
+					<value level="2">10</value>
+					<value level="3">0</value>
+				</chance>
 				<skillId>5561</skillId>
-				<skillLevel>#triggeredLevel</skillLevel> <!-- Seed of Revenge -->
+				<skillLevel>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">0</value>
+				</skillLevel>
 				<targetType>SELF</targetType>
-				<add stat="pAtk">300</add>
-				<mul stat="critRate">#critRate</mul>
-				<mul stat="critDmg">#cAtk</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">30</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critDmg</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">25</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5562" levels="3" name="Spirit of Phoenix">
+	<skill id="5562" toLevel="3" name="Spirit of Phoenix">
 		<!-- Level 1: Growing Spirit of Phoenix. Increases P. Def. -->
 		<!-- Level 2: Growing Spirit of Phoenix. Defense power, darkness attributes and resistance to fire attributes are increased. -->
 		<!-- Level 3: Spirit of Phoenix which is full of strength. Defense power, darkness attributes and resistance to fire attributes/the amount of received heal are increased, and Flame Gust can be used. -->
-		<table name="#abnormalLevels">2 3 4</table>
-		<table name="#activationChance">10 10 0</table>
-		<table name="#elementRes">0 30 30</table>
-		<table name="#healEffect">1 1 1.3</table>
-		<table name="#icons">icon.skill0784 icon.skill0784_2 icon.skill0784_3</table>
-		<table name="#triggeredLevel">2 3 0</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill0784</value>
+			<value level="2">icon.skill0784_2</value>
+			<value level="3">icon.skill0784_3</value>
+		</icon>
 		<operateType>A2</operateType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>SEED_OF_KNIGHT</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1114,30 +1583,68 @@
 				<minAttackerLevel>1</minAttackerLevel>
 				<maxAttackerLevel>100</maxAttackerLevel>
 				<minDamage>1</minDamage>
-				<chance>#activationChance</chance>
+				<chance>
+					<value level="1">10</value>
+					<value level="2">10</value>
+					<value level="3">0</value>
+				</chance>
 				<skillId>5562</skillId>
-				<skillLevel>#triggeredLevel</skillLevel> <!-- Spirit of Phoenix -->
+				<skillLevel>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">0</value>
+				</skillLevel>
 				<targetType>SELF</targetType>
-				<add stat="pDef">500</add>
-				<add stat="fireRes">#elementRes</add>
-				<add stat="darkRes">#elementRes</add>
-				<mul stat="healEffect">#healEffect</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>500</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>fireRes</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">30</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>darkRes</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">30</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>healEffect</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5563" levels="3" name="Eva's Will">
+	<skill id="5563" toLevel="3" name="Eva's Will">
 		<!-- Level 1: The growing will of Eva. Increases M. Def. -->
 		<!-- Level 2: The growing will of Eva. M. Def. and Water attribute attacking power increase. -->
 		<!-- Level 3: Revealed Eva's will. M. Def., Water attribute attacking power, and Critical hit probability increase. Touch of Eva can be used. -->
-		<table name="#abnormalLevels">2 3 4</table>
-		<table name="#activationChance">10 10 0</table>
-		<table name="#icons">icon.skill0786 icon.skill0786_2 icon.skill0786_3</table>
-		<table name="#critRate">1 1 1.2</table>
-		<table name="#triggeredLevel">2 3 0</table>
-		<table name="#waterPower">0 20 20</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill0786</value>
+			<value level="2">icon.skill0786_2</value>
+			<value level="3">icon.skill0786_3</value>
+		</icon>
 		<operateType>A2</operateType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>SEED_OF_KNIGHT</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1148,29 +1655,59 @@
 				<minAttackerLevel>1</minAttackerLevel>
 				<maxAttackerLevel>100</maxAttackerLevel>
 				<minDamage>1</minDamage>
-				<chance>#activationChance</chance>
+				<chance>
+					<value level="1">10</value>
+					<value level="2">10</value>
+					<value level="3">0</value>
+				</chance>
 				<skillId>5563</skillId>
-				<skillLevel>#triggeredLevel</skillLevel> <!-- Eva's Will -->
+				<skillLevel>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">0</value>
+				</skillLevel>
 				<targetType>SELF</targetType>
-				<add stat="mDef">400</add>
-				<add stat="waterPower">#waterPower</add>
-				<mul stat="critRate">#critRate</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>400</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>waterPower</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">20</value>
+					<value level="3">20</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">20</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5564" levels="3" name="Pain of Shillien">
+	<skill id="5564" toLevel="3" name="Pain of Shillien">
 		<!-- Level 1: Growing pain of Shillien. Critical damage increases. -->
 		<!-- Level 2: Growing pain of Shillien. Critical damage and Wind attribute attacking power increases. -->
 		<!-- Level 3: Critical damage and damage from wind elemental attacks are increased. A portion of damage inflicted can be absorbed as HP. The Spirit of Shilen can also be used. -->
-		<table name="#abnormalLevels">2 3 4</table>
-		<table name="#absorbDam">0 0 8</table>
-		<table name="#activationChance">10 10 0</table>
-		<table name="#icons">icon.skill0788 icon.skill0788_2 icon.skill0788_3</table>
-		<table name="#triggeredLevel">2 3 0</table>
-		<table name="#windPower">0 20 20</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill0788</value>
+			<value level="2">icon.skill0788_2</value>
+			<value level="3">icon.skill0788_3</value>
+		</icon>
 		<operateType>A2</operateType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+		</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>SEED_OF_KNIGHT</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1181,21 +1718,49 @@
 				<minAttackerLevel>1</minAttackerLevel>
 				<maxAttackerLevel>100</maxAttackerLevel>
 				<minDamage>1</minDamage>
-				<chance>#activationChance</chance>
+				<chance>
+					<value level="1">10</value>
+					<value level="2">10</value>
+					<value level="3">0</value>
+				</chance>
 				<skillId>5564</skillId>
-				<skillLevel>#triggeredLevel</skillLevel> <!-- Pain of Shillien -->
+				<skillLevel>
+					<value level="1">2</value>
+					<value level="2">3</value>
+					<value level="3">0</value>
+				</skillLevel>
 				<targetType>SELF</targetType>
-				<mul stat="critDmg">1.2</mul>
-				<add stat="windPower">#windPower</add>
-				<add stat="absorbDam">#absorbDam</add>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>windPower</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">20</value>
+					<value level="3">20</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>absorbDam</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">0</value>
+					<value level="3">8</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5565" levels="1" name="Expose Weak Point">
+	<skill id="5565" toLevel="1" name="Expose Weak Point">
 		<!-- The probability of Critical hit has been increased, and defense power has been decreased. -->
 		<icon>icon.skill0767</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>EXPOSE_WEAK_POINT</abnormalType>
@@ -1212,13 +1777,19 @@
 		<nextActionAttack>true</nextActionAttack>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pDef">0.8</mul>
-				<mul stat="defCritRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>defCritRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5566" levels="1" name="Post of Destruction">
+	<skill id="5566" toLevel="1" name="Post of Destruction">
 		<icon>icon.skill1050</icon>
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -1226,10 +1797,10 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>81</magicLevel>
 	</skill>
-	<skill id="5567" levels="1" name="Flame Armor">
+	<skill id="5567" toLevel="1" name="Flame Armor">
 		<icon>icon.skill1492</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<effectRange>900</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1239,11 +1810,11 @@
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5568" levels="1" name="Frost Armor">
+	<skill id="5568" toLevel="1" name="Frost Armor">
 		<!-- Moving speed has been slowed down. -->
 		<icon>icon.skill1493</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
@@ -1256,16 +1827,18 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>83</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="runSpd">0.7</mul>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5569" levels="1" name="Hurricane Armor">
+	<skill id="5569" toLevel="1" name="Hurricane Armor">
 		<!-- Attacking speed has been slowed down. -->
 		<icon>icon.skill1494</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>ATTACK_TIME_UP</abnormalType>
@@ -1278,34 +1851,50 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>83</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtkSpd">0.77</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>-23</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5570" levels="1" name="Excessive Royalty">
+	<skill id="5570" toLevel="1" name="Excessive Royalty">
 		<!-- Summoner's Wrath. -->
 		<icon>icon.skill1497</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
+		<targetType>SUMMON</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>SUMMON_CONDITION</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>81</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul> <!-- Epilogue Modification -->
-				<mul stat="mAtk">1.75</mul>
-				<mul stat="critDmg">1.35</mul> <!-- Epilogue Modification -->
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount> <!-- Epilogue Modification -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount> <!-- Epilogue Modification -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5571" levels="1" name="Mutual Response">
+	<skill id="5571" toLevel="1" name="Mutual Response">
 		<icon>icon.skill1498</icon>
 		<operateType>A1</operateType>
-		<targetType>SERVITOR</targetType>
+		<targetType>SUMMON</targetType>
 		<castRange>400</castRange>
 		<effectRange>900</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1319,7 +1908,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5572" levels="1" name="Warrior Ability - Haste">
+	<skill id="5572" toLevel="1" name="Warrior Ability - Haste">
 		<!-- Temporarily increases Atk. Spd. Excludes damage caused by a skill or ranged attack. -->
 		<icon>icon.skill1086</icon>
 		<operateType>A2</operateType>
@@ -1333,12 +1922,14 @@
 		<magicLevel>80</magicLevel>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.32</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>32</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5573" levels="1" name="Knight Ability - Defense">
+	<skill id="5573" toLevel="1" name="Knight Ability - Defense">
 		<!-- Defense Power of Knight. Defense Power/Magic Resistance are increased momentarily. -->
 		<icon>icon.skill0110</icon>
 		<operateType>A2</operateType>
@@ -1352,13 +1943,19 @@
 		<magicLevel>80</magicLevel>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.24</mul>
-				<mul stat="mDef">1.24</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>24</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>24</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5574" levels="1" name="Log Ability - Critical Chance">
+	<skill id="5574" toLevel="1" name="Log Ability - Critical Chance">
 		<!-- Probability of Critical hit increases momentarily. -->
 		<icon>icon.skill1077</icon>
 		<operateType>A2</operateType>
@@ -1372,12 +1969,14 @@
 		<magicLevel>80</magicLevel>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.32</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>32</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5575" levels="1" name="Wizard Ability - Mana Steel">
+	<skill id="5575" toLevel="1" name="Wizard Ability - Mana Steel">
 		<!-- Wizard's Mana. -->
 		<icon>icon.skill1398</icon>
 		<operateType>A1</operateType>
@@ -1390,7 +1989,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5576" levels="1" name="Enchanter Ability - Barrier">
+	<skill id="5576" toLevel="1" name="Enchanter Ability - Barrier">
 		<!-- Enchanter's Defense Barrier Becomes unbeatable momentarily. -->
 		<icon>icon.skill1418</icon>
 		<operateType>A2</operateType>
@@ -1408,7 +2007,7 @@
 			<effect name="Invincible" />
 		</effects>
 	</skill>
-	<skill id="5577" levels="1" name="Healer Ability - Heal">
+	<skill id="5577" toLevel="1" name="Healer Ability - Heal">
 		<!-- Cure by Healer. -->
 		<icon>icon.skill1011</icon>
 		<operateType>A1</operateType>
@@ -1421,7 +2020,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5578" levels="1" name="Summoner Ability - Spirit">
+	<skill id="5578" toLevel="1" name="Summoner Ability - Spirit">
 		<!-- Summoner's Possessed Soul. Due to being possessed by the ancient summoner, attack power/attack speed/magic power/magic speed increase. -->
 		<icon>icon.skill1349</icon>
 		<operateType>A2</operateType>
@@ -1435,15 +2034,29 @@
 		<magicLevel>80</magicLevel>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.08</mul>
-				<mul stat="pAtkSpd">1.08</mul>
-				<mul stat="mAtk">1.08</mul>
-				<mul stat="mAtkSpd">1.08</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5579" levels="1" name="Cubic Cure">
+	<skill id="5579" toLevel="1" name="Cubic Cure">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>408</effectPoint>
@@ -1451,16 +2064,16 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DispelByCategory">
-				<slot>debuff</slot>
+				<slot>DEBUFF</slot>
 				<rate>100</rate>
 				<max>10</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5580" levels="1" name="Divine Beast Bite">
+	<skill id="5580" toLevel="1" name="Divine Beast Bite">
 		<!-- Bite ferociously with sharp teeth. -->
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<coolTime>720</coolTime>
 		<effectPoint>-475</effectPoint>
@@ -1474,11 +2087,11 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5581" levels="1" name="Divine Beast Stun Attack">
+	<skill id="5581" toLevel="1" name="Divine Beast Stun Attack">
 		<!-- Stun and damage enemy. Over-hit is available. Power 704. -->
 		<icon>icon.skill0100</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<coolTime>720</coolTime>
 		<effectPoint>-1</effectPoint>
@@ -1496,19 +2109,21 @@
 			<effect name="Stun" /> <!-- using 1 second due abnormal don't have abnormal time -->
 		</effects>
 	</skill>
-	<skill id="5582" levels="1" name="Divine Beast Fire Breath">
+	<skill id="5582" toLevel="1" name="Divine Beast Fire Breath">
 		<!-- Attack the enemy by breathing fire. Power 875. -->
 		<operateType>A1</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-12</affectLimit>
 		<affectRange>250</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>100</castRange>
 		<coolTime>720</coolTime>
 		<effectPoint>-726</effectPoint>
 		<effectRange>400</effectRange>
-		<element>0</element>
-		<elementPower>20</elementPower>
-		<fanRange>0,0,250,60</fanRange>
+		<fanRange>0;0;250;60</fanRange>
 		<hitTime>1080</hitTime>
 		<magicLevel>80</magicLevel>
 		<mpConsume>80</mpConsume>
@@ -1518,10 +2133,12 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="5583" levels="1" name="Divine Beast Roar">
+	<skill id="5583" toLevel="1" name="Divine Beast Roar">
 		<!-- Dominate nearby enemies with a mighty roar. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PA_DOWN</abnormalType>
@@ -1537,16 +2154,20 @@
 		<mpConsume>80</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtk">0.77</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>-23</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5584" levels="1" name="Wolf Howl">
+	<skill id="5584" toLevel="1" name="Wolf Howl">
 		<!-- Dominate nearby enemies with a mighty roar. Decrease attack power and magic power. -->
 		<icon>icon.action109</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PA_DOWN</abnormalType>
@@ -1562,17 +2183,25 @@
 		<mpConsume>55</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtk">0.77</mul>
-				<mul stat="mAtk">0.77</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>-23</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>-23</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5585" levels="1" name="Strider Roar">
+	<skill id="5585" toLevel="1" name="Strider Roar">
 		<!-- Scare the enemies with a mighty roar. Decrease the attacking speed and magic speed. -->
 		<icon>icon.action109</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>PA_DOWN</abnormalType>
@@ -1588,137 +2217,223 @@
 		<mpConsume>55</mpConsume>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="mAtkSpd">0.77</mul>
-				<mul stat="pAtkSpd">0.9</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>-23</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5586" levels="3" name="Pet Might">
+	<skill id="5586" toLevel="3" name="Pet Might">
 		<!-- Level 1: Increases attacking power temporarily. Effect 1. -->
 		<!-- Level 2: Increases attacking power temporarily. Effect 2. -->
 		<!-- Level 3: Increases attacking power temporarily. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">121 204 379</table>
-		<table name="#magicLevel">7 20 40</table>
-		<table name="#mpConsume">4 8 14</table>
-		<table name="#mpInitialConsume">1 2 4</table>
-		<table name="#rate">1.08 1.12 1.15</table>
 		<icon>icon.skill1068</icon>
 		<operateType>A2</operateType>
 		<targetType>OWNER_PET</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>PA_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">121</value>
+			<value level="2">204</value>
+			<value level="3">379</value>
+		</effectPoint>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">7</value>
+			<value level="2">20</value>
+			<value level="3">40</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">4</value>
+			<value level="2">8</value>
+			<value level="3">14</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">4</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">#rate</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">8</value>
+					<value level="2">12</value>
+					<value level="3">15</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5587" levels="3" name="Pet Shield">
+	<skill id="5587" toLevel="3" name="Pet Shield">
 		<!-- Level 1: Increases defense power temporarily. Effect 1. -->
 		<!-- Level 2: Increases defense power temporarily. Effect 2. -->
 		<!-- Level 3: Increases defense power temporarily. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">121 243 418</table>
-		<table name="#magicLevel">7 25 44</table>
-		<table name="#mpConsume">4 9 16</table>
-		<table name="#mpInitialConsume">1 3 4</table>
-		<table name="#rate">1.08 1.12 1.15</table>
 		<icon>icon.skill1040</icon>
 		<operateType>A2</operateType>
 		<targetType>OWNER_PET</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>PD_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">121</value>
+			<value level="2">243</value>
+			<value level="3">418</value>
+		</effectPoint>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">7</value>
+			<value level="2">25</value>
+			<value level="3">44</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">4</value>
+			<value level="2">9</value>
+			<value level="3">16</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">1</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">#rate</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">8</value>
+					<value level="2">12</value>
+					<value level="3">15</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5588" levels="3" name="Pet Focus">
+	<skill id="5588" toLevel="3" name="Pet Focus">
 		<!-- Level 1: Temporarily increase the probability of Critical attack power. Effect 1. -->
 		<!-- Level 2: Temporarily increase the probability of Critical attack power. Effect 2. -->
 		<!-- Level 3: Temporarily increase the probability of Critical attack power. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">243 418 495</table>
-		<table name="#magicLevel">25 44 52</table>
-		<table name="#mpConsume">9 16 19</table>
-		<table name="#mpInitialConsume">3 4 5</table>
-		<table name="#critRate">1.2 1.25 1.3</table>
 		<icon>icon.skill1077</icon>
 		<operateType>A2</operateType>
 		<targetType>OWNER_PET</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>CRITICAL_PROB_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">243</value>
+			<value level="2">418</value>
+			<value level="3">495</value>
+		</effectPoint>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">25</value>
+			<value level="2">44</value>
+			<value level="3">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">9</value>
+			<value level="2">16</value>
+			<value level="3">19</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">#critRate</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">20</value>
+					<value level="2">25</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5589" levels="3" name="Pet Death Wisper">
+	<skill id="5589" toLevel="3" name="Pet Death Wisper">
 		<!-- Level 1: Temporarily increase the Critical attack power. Effect 1. -->
 		<!-- Level 2: Temporarily increase the Critical attack power. Effect 2. -->
 		<!-- Level 3: Temporarily increase the Critical attack power. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#cAtk">1.25 1.3 1.35</table>
-		<table name="#effectPoints">379 457 532</table>
-		<table name="#magicLevel">40 48 56</table>
-		<table name="#mpConsume">14 18 21</table>
-		<table name="#mpInitialConsume">4 5 6</table>
 		<icon>icon.skill1242</icon>
 		<operateType>A2</operateType>
 		<targetType>OWNER_PET</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>CRITICAL_DMG_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">379</value>
+			<value level="2">457</value>
+			<value level="3">532</value>
+		</effectPoint>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">48</value>
+			<value level="3">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">14</value>
+			<value level="2">18</value>
+			<value level="3">21</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">4</value>
+			<value level="2">5</value>
+			<value level="3">6</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">#cAtk</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>critDmg</stat>
+				<amount>
+					<value level="1">25</value>
+					<value level="2">30</value>
+					<value level="3">35</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5590" levels="12" name="Pet Battle Heal">
+	<skill id="5590" toLevel="12" name="Pet Battle Heal">
 		<!-- Level 1: Quickly recovers HP. Power 91. -->
 		<!-- Level 2: Quickly recovers HP. Power 166. -->
 		<!-- Level 3: Quickly recovers HP. Power 269. -->
@@ -1731,46 +2446,135 @@
 		<!-- Level 10: Quickly recovers HP. Power 954. -->
 		<!-- Level 11: Quickly recovers HP. Power 985. -->
 		<!-- Level 12: Quickly recovers HP. Power 1005. -->
-		<table name="#amount">91 166 269 398 544 690 817 867 909 954 985 1005</table>
-		<table name="#effectPoints">66 121 196 290 396 502 595 631 661 694 716 731</table>
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#mpConsume">10 18 27 37 48 59 68 73 76 78 79 79</table>
-		<table name="#mpInitialConsume">3 5 7 10 12 15 17 19 19 20 20 20</table>
 		<icon>icon.skill1218</icon>
 		<operateType>A1</operateType>
 		<targetType>OWNER_PET</targetType>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">66</value>
+			<value level="2">121</value>
+			<value level="3">196</value>
+			<value level="4">290</value>
+			<value level="5">396</value>
+			<value level="6">502</value>
+			<value level="7">595</value>
+			<value level="8">631</value>
+			<value level="9">661</value>
+			<value level="10">694</value>
+			<value level="11">716</value>
+			<value level="12">731</value>
+		</effectPoint>
 		<effectRange>1100</effectRange>
 		<hitTime>2000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#amount</power> <!-- TODO: remove after BabyPet rework -->
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">10</value>
+			<value level="2">18</value>
+			<value level="3">27</value>
+			<value level="4">37</value>
+			<value level="5">48</value>
+			<value level="6">59</value>
+			<value level="7">68</value>
+			<value level="8">73</value>
+			<value level="9">76</value>
+			<value level="10">78</value>
+			<value level="11">79</value>
+			<value level="12">79</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">5</value>
+			<value level="3">7</value>
+			<value level="4">10</value>
+			<value level="5">12</value>
+			<value level="6">15</value>
+			<value level="7">17</value>
+			<value level="8">19</value>
+			<value level="9">19</value>
+			<value level="10">20</value>
+			<value level="11">20</value>
+			<value level="12">20</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">91</value>
+			<value level="2">166</value>
+			<value level="3">269</value>
+			<value level="4">398</value>
+			<value level="5">544</value>
+			<value level="6">690</value>
+			<value level="7">817</value>
+			<value level="8">867</value>
+			<value level="9">909</value>
+			<value level="10">954</value>
+			<value level="11">985</value>
+			<value level="12">1005</value>
+		</power>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="Heal">
-				<power>#amount</power>
+				<power> <!-- TODO: remove after BabyPet rework -->
+					<value level="1">91</value>
+					<value level="2">166</value>
+					<value level="3">269</value>
+					<value level="4">398</value>
+					<value level="5">544</value>
+					<value level="6">690</value>
+					<value level="7">817</value>
+					<value level="8">867</value>
+					<value level="9">909</value>
+					<value level="10">954</value>
+					<value level="11">985</value>
+					<value level="12">1005</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5591" levels="8" name="Light Flow">
-		<table name="#amount">189 196 203 210 217 223 229 234</table>
-		<table name="#magicLevel">60 62 64 66 68 70 72 74</table>
+	<skill id="5591" toLevel="8" name="Light Flow">
 		<icon>icon.skill1511</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">60</value>
+			<value level="2">62</value>
+			<value level="3">64</value>
+			<value level="4">66</value>
+			<value level="5">68</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">74</value>
+		</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="Heal">
-				<power>#amount</power>
+				<power>
+					<value level="1">189</value>
+					<value level="2">196</value>
+					<value level="3">203</value>
+					<value level="4">210</value>
+					<value level="5">217</value>
+					<value level="6">223</value>
+					<value level="7">229</value>
+					<value level="8">234</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5592" levels="16" name="Lightning Barrier">
+	<skill id="5592" toLevel="16" name="Lightning Barrier">
 		<!-- Level 1: Temporarily paralyzed. -->
 		<!-- Level 2: Temporarily paralyzes target. -->
 		<!-- Level 3: Temporarily paralyzes target. -->
@@ -1787,16 +2591,31 @@
 		<!-- Level 14: Temporarily paralyzes target. -->
 		<!-- Level 15: Temporarily paralyzes target. -->
 		<!-- Level 16: Temporarily paralyzes target. -->
-		<table name="#activateRates">80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95</table>
-		<table name="#magicLevel">80 81 81 81 82 82 82 83 83 83 84 84 85 85 85 85</table>
 		<icon>icon.skill1515</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
-		<activateRate>#activateRates</activateRate>
+		<activateRate>
+			<value level="1">80</value>
+			<value level="2">81</value>
+			<value level="3">82</value>
+			<value level="4">83</value>
+			<value level="5">84</value>
+			<value level="6">85</value>
+			<value level="7">86</value>
+			<value level="8">87</value>
+			<value level="9">88</value>
+			<value level="10">89</value>
+			<value level="11">90</value>
+			<value level="12">91</value>
+			<value level="13">92</value>
+			<value level="14">93</value>
+			<value level="15">94</value>
+			<value level="16">95</value>
+		</activateRate>
 		<basicProperty>MEN</basicProperty>
 		<castRange>600</castRange>
 		<effectPoint>138</effectPoint>
@@ -1804,16 +2623,33 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">80</value>
+			<value level="2">81</value>
+			<value level="3">81</value>
+			<value level="4">81</value>
+			<value level="5">82</value>
+			<value level="6">82</value>
+			<value level="7">82</value>
+			<value level="8">83</value>
+			<value level="9">83</value>
+			<value level="10">83</value>
+			<value level="11">84</value>
+			<value level="12">84</value>
+			<value level="13">85</value>
+			<value level="14">85</value>
+			<value level="15">85</value>
+			<value level="16">85</value>
+		</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="5593" levels="1" name="Vampiric Mana Burn">
+	<skill id="5593" toLevel="1" name="Vampiric Mana Burn">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>900</castRange>
 		<effectPoint>-689</effectPoint>
 		<effectRange>1400</effectRange>
@@ -1833,7 +2669,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5594" levels="1" name="Poison">
+	<skill id="5594" toLevel="1" name="Poison">
 		<!-- HP decreased momentarily by poison. Effect 11. -->
 		<icon>icon.skill4036</icon>
 		<operateType>A2</operateType>
@@ -1850,7 +2686,7 @@
 		<magicLevel>95</magicLevel>
 		<trait>POISON</trait>
 	</skill>
-	<skill id="5595" levels="1" name="Bleed">
+	<skill id="5595" toLevel="1" name="Bleed">
 		<!-- Inflicts a wound that reduces HP. Effect 11. -->
 		<icon>icon.skill0096</icon>
 		<operateType>A2</operateType>
@@ -1867,60 +2703,111 @@
 		<magicLevel>95</magicLevel>
 		<trait>BLEED</trait>
 	</skill>
-	<skill id="5596" levels="1" name="Flame">
+	<skill id="5596" toLevel="1" name="Flame">
 		<!-- Covered by flames with temporarily decreased HP. Effect 11. -->
 		<icon>icon.skill1100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>10</abnormalLevel>
 		<abnormalTime>5</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>11</activateRate>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>150</attributeValue>
 		<basicProperty>MEN</basicProperty>
 		<effectPoint>-100</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>150</elementPower>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>95</magicLevel>
 		<effects>
-			<effect name="DamOverTime" ticks="1">
+			<effect name="DamOverTime">
 				<power>200</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5597" levels="1" name="Invalid Skill cancel">
+	<skill id="5597" toLevel="1" name="Invalid Skill cancel">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>95</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<sub stat="cancel">10000</sub>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-10000</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5598" levels="12" name="Flash Resistance">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#trait_turn_stone">5 10 15 20 25 30 35 40 45 50 75 100</table>
+	<skill id="5598" toLevel="12" name="Flash Resistance">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<TURN_STONE>#trait_turn_stone</TURN_STONE>
+				<TURN_STONE>
+					<value level="1">5</value>
+					<value level="2">10</value>
+					<value level="3">15</value>
+					<value level="4">20</value>
+					<value level="5">25</value>
+					<value level="6">30</value>
+					<value level="7">35</value>
+					<value level="8">40</value>
+					<value level="9">45</value>
+					<value level="10">50</value>
+					<value level="11">75</value>
+					<value level="12">100</value>
+				</TURN_STONE>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="5599" levels="12" name="Stun Resistance">
-		<table name="#magicLevel">10 20 30 40 50 60 70 75 80 85 90 95</table>
-		<table name="#trait_shock">5 10 15 20 25 30 35 40 45 50 75 100</table>
+	<skill id="5599" toLevel="12" name="Stun Resistance">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">75</value>
+			<value level="9">80</value>
+			<value level="10">85</value>
+			<value level="11">90</value>
+			<value level="12">95</value>
+		</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>#trait_shock</SHOCK>
+				<SHOCK>
+					<value level="1">5</value>
+					<value level="2">10</value>
+					<value level="3">15</value>
+					<value level="4">20</value>
+					<value level="5">25</value>
+					<value level="6">30</value>
+					<value level="7">35</value>
+					<value level="8">40</value>
+					<value level="9">45</value>
+					<value level="10">50</value>
+					<value level="11">75</value>
+					<value level="12">100</value>
+				</SHOCK>
 			</effect>
 		</effects>
 	</skill>

@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the attribute system related configurations.
+ * This class handles the loading of all configuration settings related to the attribute system.<br>
+ * It provides a centralized way to access these values throughout the {@code gameserver}.
  * @author Mobius
  */
 public class AttributeSystemConfig
@@ -103,6 +104,11 @@ public class AttributeSystemConfig
 	public static int R99_ARMOR_JEWEL;
 	public static int R110_ARMOR_JEWEL;
 	
+	/**
+	 * Loads the attribute system configurations from the configuration file.<br>
+	 * This method populates all static variables with values from {@code ATTRIBUTE_SYSTEM_CONFIG_FILE}.<br>
+	 * It uses default values if specific keys are missing in the file.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ATTRIBUTE_SYSTEM_CONFIG_FILE);

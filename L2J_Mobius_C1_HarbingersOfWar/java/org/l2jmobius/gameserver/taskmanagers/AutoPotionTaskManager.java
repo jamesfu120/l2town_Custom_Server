@@ -22,21 +22,31 @@ package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.custom.AutoPotionsConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.handler.ItemHandler;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 
 /**
+ * Manages the background execution of automatic potion usage for players.<br>
+ * It periodically checks player health and mana to trigger item consumption based on {@code AutoPotionsConfig}.
  * @author Mobius, Gigi
  */
 public class AutoPotionTaskManager implements Runnable
 {
 	private static final Set<Player> PLAYERS = ConcurrentHashMap.newKeySet();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
+	/**
+	 * Initializes a new instance of the {@code AutoPotionTaskManager}.<br>
+	 * This constructor schedules the task to run every {@code 1000} milliseconds.<br>
+	 * It sets up the background thread for managing player potions.
+	 */
 	protected AutoPotionTaskManager()
 	{
 		ThreadPool.schedulePriorityTaskAtFixedRate(this, 0, 1000);
@@ -45,91 +55,104 @@ public class AutoPotionTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		if (!PLAYERS.isEmpty())
+		try
 		{
-			PLAYER: for (Player player : PLAYERS)
+			if (!PLAYERS.isEmpty())
 			{
-				if ((player == null) || player.isAlikeDead() || (player.isOnlineInt() == 0))
+				PLAYER: for (Player player : PLAYERS)
 				{
-					remove(player);
-					continue PLAYER;
-				}
-				
-				boolean success = false;
-				if (AutoPotionsConfig.AUTO_HP_ENABLED)
-				{
-					final boolean restoreHP = ((player.getStatus().getCurrentHp() / player.getMaxHp()) * 100) < AutoPotionsConfig.AUTO_HP_PERCENTAGE;
-					HP: for (int itemId : AutoPotionsConfig.AUTO_HP_ITEM_IDS)
+					if ((player == null) || player.isAlikeDead() || (player.isOnlineInt() == 0))
 					{
-						final Item hpPotion = player.getInventory().getItemByItemId(itemId);
-						if ((hpPotion != null) && (hpPotion.getCount() > 0))
+						remove(player);
+						continue PLAYER;
+					}
+					
+					boolean success = false;
+					if (AutoPotionsConfig.AUTO_HP_ENABLED)
+					{
+						final boolean restoreHP = ((player.getStatus().getCurrentHp() / player.getMaxHp()) * 100) < AutoPotionsConfig.AUTO_HP_PERCENTAGE;
+						final boolean hpRecoveryActive = player.isAffectedByAbnormalType(AbnormalType.HP_RECOVER);
+						HP: for (int itemId : AutoPotionsConfig.AUTO_HP_ITEM_IDS)
 						{
-							success = true;
-							if (restoreHP)
+							final Item hpPotion = player.getInventory().getItemByItemId(itemId);
+							if ((hpPotion != null) && (hpPotion.getCount() > 0))
 							{
-								ItemHandler.getInstance().getHandler(hpPotion.getEtcItem()).onItemUse(player, hpPotion, false);
-								player.sendMessage("Auto potion: Restored HP.");
-								break HP;
+								success = true;
+								// Do not consume another HP potion while a healing-over-time potion is still active.
+								if (restoreHP && !hpRecoveryActive)
+								{
+									final IItemHandler handler = ItemHandler.getInstance().getHandler(hpPotion.getEtcItem());
+									if ((handler != null) && handler.onItemUse(player, hpPotion, false))
+									{
+										player.sendMessage("Auto potion: Restored HP.");
+									}
+									break HP;
+								}
 							}
 						}
 					}
-				}
-				
-				if (AutoPotionsConfig.AUTO_CP_ENABLED)
-				{
-					final boolean restoreCP = ((player.getStatus().getCurrentCp() / player.getMaxCp()) * 100) < AutoPotionsConfig.AUTO_CP_PERCENTAGE;
-					CP: for (int itemId : AutoPotionsConfig.AUTO_CP_ITEM_IDS)
+					
+					if (AutoPotionsConfig.AUTO_CP_ENABLED)
 					{
-						final Item cpPotion = player.getInventory().getItemByItemId(itemId);
-						if ((cpPotion != null) && (cpPotion.getCount() > 0))
+						final boolean restoreCP = ((player.getStatus().getCurrentCp() / player.getMaxCp()) * 100) < AutoPotionsConfig.AUTO_CP_PERCENTAGE;
+						CP: for (int itemId : AutoPotionsConfig.AUTO_CP_ITEM_IDS)
 						{
-							success = true;
-							if (restoreCP)
+							final Item cpPotion = player.getInventory().getItemByItemId(itemId);
+							if ((cpPotion != null) && (cpPotion.getCount() > 0))
 							{
-								ItemHandler.getInstance().getHandler(cpPotion.getEtcItem()).onItemUse(player, cpPotion, false);
-								player.sendMessage("Auto potion: Restored CP.");
-								break CP;
+								success = true;
+								if (restoreCP)
+								{
+									ItemHandler.getInstance().getHandler(cpPotion.getEtcItem()).onItemUse(player, cpPotion, false);
+									player.sendMessage("Auto potion: Restored CP.");
+									break CP;
+								}
 							}
 						}
 					}
-				}
-				
-				if (AutoPotionsConfig.AUTO_MP_ENABLED)
-				{
-					final boolean restoreMP = ((player.getStatus().getCurrentMp() / player.getMaxMp()) * 100) < AutoPotionsConfig.AUTO_MP_PERCENTAGE;
-					MP: for (int itemId : AutoPotionsConfig.AUTO_MP_ITEM_IDS)
+					
+					if (AutoPotionsConfig.AUTO_MP_ENABLED)
 					{
-						final Item mpPotion = player.getInventory().getItemByItemId(itemId);
-						if ((mpPotion != null) && (mpPotion.getCount() > 0))
+						final boolean restoreMP = ((player.getStatus().getCurrentMp() / player.getMaxMp()) * 100) < AutoPotionsConfig.AUTO_MP_PERCENTAGE;
+						MP: for (int itemId : AutoPotionsConfig.AUTO_MP_ITEM_IDS)
 						{
-							success = true;
-							if (restoreMP)
+							final Item mpPotion = player.getInventory().getItemByItemId(itemId);
+							if ((mpPotion != null) && (mpPotion.getCount() > 0))
 							{
-								ItemHandler.getInstance().getHandler(mpPotion.getEtcItem()).onItemUse(player, mpPotion, false);
-								player.sendMessage("Auto potion: Restored MP.");
-								break MP;
+								success = true;
+								if (restoreMP)
+								{
+									ItemHandler.getInstance().getHandler(mpPotion.getEtcItem()).onItemUse(player, mpPotion, false);
+									player.sendMessage("Auto potion: Restored MP.");
+									break MP;
+								}
 							}
 						}
 					}
-				}
-				
-				if (!success)
-				{
-					player.sendMessage("Auto potion: You are out of potions!");
+					
+					if (!success)
+					{
+						player.sendMessage("Auto potion: You are out of potions!");
+					}
 				}
 			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
+	/**
+	 * Adds a {@code Player} to the task manager.<br>
+	 * This method ensures the player is only added if they are not already present.
+	 * @param player The {@code Player} object to add.
+	 */
 	public void add(Player player)
 	{
 		if (!PLAYERS.contains(player))
@@ -138,16 +161,32 @@ public class AutoPotionTaskManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Removes a specific {@code Player} from the active task list.<br>
+	 * This stops the auto-potion logic for that player.
+	 * @param player The {@code Player} to be removed.
+	 */
 	public void remove(Player player)
 	{
 		PLAYERS.remove(player);
 	}
 	
+	/**
+	 * Checks if a specific {@code Player} is currently being managed.<br>
+	 * This method verifies the presence of the player in the internal set.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the player exists, {@code false} otherwise.
+	 */
 	public boolean hasPlayer(Player player)
 	{
 		return PLAYERS.contains(player);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code AutoPotionTaskManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code AutoPotionTaskManager} instance.
+	 */
 	public static AutoPotionTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

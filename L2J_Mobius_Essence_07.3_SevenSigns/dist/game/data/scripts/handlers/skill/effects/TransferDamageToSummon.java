@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for transferring damage from a player to their summoned units.<br>
+ * This effect ensures that damage dealt by the player is redirected to an active summon.
  * @author Sdw
  */
 public class TransferDamageToSummon extends AbstractStatAddEffect
 {
+	/**
+	 * This constructor initializes the effect with specific statistics.<br>
+	 * It uses the {@code StatSet} to define how damage is transferred.<br>
+	 * The effect targets the {@code Stat.TRANSFER_DAMAGE_SUMMON_PERCENT} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public TransferDamageToSummon(StatSet params)
 	{
 		super(params, Stat.TRANSFER_DAMAGE_SUMMON_PERCENT);

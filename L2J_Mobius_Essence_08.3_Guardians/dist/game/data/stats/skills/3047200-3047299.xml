@@ -235,16 +235,12 @@
 			<effect name="PhysicalAttack" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1003">
 				<amount>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-300</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-600</value>
-					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-900</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1003">
 				<amount>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-300</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-600</value>
-					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-900</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>

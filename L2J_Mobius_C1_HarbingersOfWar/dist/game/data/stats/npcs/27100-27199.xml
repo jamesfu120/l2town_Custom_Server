@@ -315,7 +315,7 @@
 			<attack physical="92" magical="63" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="118" magical="86" />
 			<speed>
-				<walk ground="35" />
+				<walk ground="60" />
 				<run ground="54" />
 			</speed>
 			<hitTime>390</hitTime>
@@ -629,7 +629,7 @@
 			<attack physical="151" magical="100" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="149" magical="105" />
 			<speed>
-				<walk ground="40" />
+				<walk ground="70" />
 				<run ground="110" />
 			</speed>
 			<hitTime>370</hitTime>
@@ -750,7 +750,7 @@
 		<equipment rhand="14" /> <!-- rhand: Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="809.526387" hpRegen="4.5" mp="417.6" mpRegen="1.8" />
-			<attack physical="306" magical="94" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="306" magical="94" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="140" magical="102" />
 			<speed>
 				<walk ground="37" />
@@ -785,7 +785,7 @@
 			<attack physical="182" magical="113" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="152" magical="111" />
 			<speed>
-				<walk ground="43" />
+				<walk ground="37" />
 				<run ground="130" />
 			</speed>
 			<hitTime>630</hitTime>
@@ -929,7 +929,7 @@
 			<attack physical="142" magical="94" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="145" magical="102" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="31" />
 				<run ground="120" />
 			</speed>
 			<hitTime>430</hitTime>
@@ -1487,10 +1487,10 @@
 		<equipment rhand="2507" /> <!-- rhand: Lizardspear -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="543.795759" hpRegen="3.5" mp="300.96" mpRegen="1.5" />
-			<attack physical="196" magical="54" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="196" magical="54" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="111" magical="81" />
 			<speed>
-				<walk ground="43" />
+				<walk ground="80" />
 				<run ground="130" />
 			</speed>
 			<hitTime>720</hitTime>
@@ -1625,7 +1625,7 @@
 			<attack physical="176" magical="120" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="156" magical="114" />
 			<speed>
-				<walk ground="43" />
+				<walk ground="37" />
 				<run ground="130" />
 			</speed>
 			<hitTime>630</hitTime>
@@ -2095,7 +2095,7 @@
 			<attack physical="305" magical="208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="400" magical="73" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 		</stats>
@@ -2119,7 +2119,7 @@
 			<attack physical="305" magical="208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="100" magical="293" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 		</stats>
@@ -2143,7 +2143,7 @@
 			<attack physical="305" magical="208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="200" magical="146" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 		</stats>
@@ -2167,7 +2167,7 @@
 			<attack physical="305" magical="208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="400" magical="293" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 		</stats>
@@ -2191,7 +2191,7 @@
 			<attack physical="305" magical="208" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="100" magical="73" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="80" />
 				<run ground="120" />
 			</speed>
 		</stats>

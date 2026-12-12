@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00632_NecromancersRequest;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Necromancer's Request (632)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00632_NecromancersRequest extends Quest
 {
@@ -40,7 +44,6 @@ public class Q00632_NecromancersRequest extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 63;
 	private static final int REQUIRED_ITEM_COUNT = 200;
-	private static final int ADENA_REWARD = 120000;
 	
 	// Monsters
 	private static final Map<Integer, Double> BRAIN_MONSTERS = new HashMap<>();
@@ -62,7 +65,7 @@ public class Q00632_NecromancersRequest extends Quest
 		BRAIN_MONSTERS.put(21579, 0.766); // Ghost of Rebellion Leader
 		
 		HEART_MONSTERS.put(21568, 0.452); // Devil Bat
-		HEART_MONSTERS.put(21569, 0.484); // Devil Bat
+		HEART_MONSTERS.put(21569, 0.342); // Devil Bat
 		HEART_MONSTERS.put(21573, 0.499); // Atrox
 		HEART_MONSTERS.put(21582, 0.522); // Vampire Soldier
 		HEART_MONSTERS.put(21585, 0.413); // Vampire Magician
@@ -85,7 +88,7 @@ public class Q00632_NecromancersRequest extends Quest
 		addTalkId(MYSTERIOUS_WIZARD);
 		addKillId(BRAIN_MONSTERS.keySet());
 		addKillId(HEART_MONSTERS.keySet());
-		registerQuestItems(VAMPIRES_HEART, ZOMBIES_BRAIN);
+		registerQuestItems(VAMPIRES_HEART);
 	}
 	
 	@Override
@@ -102,7 +105,7 @@ public class Q00632_NecromancersRequest extends Quest
 		{
 			case "31522-104.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
 					qs.setMemoState(11);
@@ -117,10 +120,10 @@ public class Q00632_NecromancersRequest extends Quest
 			}
 			case "31522-202.html":
 			{
-				if (getQuestItemsCount(player, VAMPIRES_HEART) >= REQUIRED_ITEM_COUNT)
+				if (qs.isStarted() && (getQuestItemsCount(player, VAMPIRES_HEART) >= REQUIRED_ITEM_COUNT))
 				{
 					takeItems(player, VAMPIRES_HEART, -1);
-					giveAdena(player, ADENA_REWARD, true);
+					giveAdena(player, 120000, true);
 					qs.setMemoState(11);
 					htmltext = event;
 				}
@@ -132,6 +135,11 @@ public class Q00632_NecromancersRequest extends Quest
 			}
 			case "31522-204.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				takeItems(player, VAMPIRES_HEART, -1);
 				qs.exitQuest(true, true);
 				htmltext = event;
@@ -140,28 +148,6 @@ public class Q00632_NecromancersRequest extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-		if (qs != null)
-		{
-			if (BRAIN_MONSTERS.containsKey(npc.getId()))
-			{
-				giveItemRandomly(player, npc, ZOMBIES_BRAIN, 1, 0, BRAIN_MONSTERS.get(npc.getId()), true);
-			}
-			else
-			{
-				giveItemRandomly(player, npc, VAMPIRES_HEART, 1, 0, HEART_MONSTERS.get(npc.getId()), true);
-				if (getQuestItemsCount(player, VAMPIRES_HEART) >= REQUIRED_ITEM_COUNT)
-				{
-					qs.setCond(2);
-					qs.setMemoState(12);
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -186,5 +172,31 @@ public class Q00632_NecromancersRequest extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// Retail draws the killer and every party member holding the quest at the same weight.
+		final QuestState qs = getRandomPartyMemberState(player, -1, 1, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		final Integer npcId = npc.getId();
+		final Double brainChance = BRAIN_MONSTERS.get(npcId);
+		if (brainChance != null)
+		{
+			giveItemRandomly(member, npc, ZOMBIES_BRAIN, 1, 0, brainChance, true);
+			return;
+		}
+		
+		if (giveItemRandomly(member, npc, VAMPIRES_HEART, 1, REQUIRED_ITEM_COUNT, HEART_MONSTERS.get(npcId), true))
+		{
+			qs.setCond(2);
+			qs.setMemoState(12);
+		}
 	}
 }

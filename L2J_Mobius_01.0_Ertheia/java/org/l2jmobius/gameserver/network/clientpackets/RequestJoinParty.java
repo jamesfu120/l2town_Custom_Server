@@ -36,8 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.AskJoinParty;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * sample 29 42 00 00 10 01 00 00 00 format cdd
- * @version $Revision: 1.7.4.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to join a specific party.<br>
+ * This packet is processed by the server to validate and execute the joining logic.
  */
 public class RequestJoinParty extends ClientPacket
 {
@@ -51,6 +51,12 @@ public class RequestJoinParty extends ClientPacket
 		_partyDistributionTypeId = readInt();
 	}
 	
+	/**
+	 * Sends a denial message to the player.<br>
+	 * This method handles cases where a party is full or the request was declined.<br>
+	 * It also completes the current transaction for the {@code Player}.
+	 * @param player The {@code Player} who requested to join the party.
+	 */
 	private void scheduleDeny(Player player)
 	{
 		if (player != null)
@@ -154,6 +160,19 @@ public class RequestJoinParty extends ClientPacket
 			return;
 		}
 		
+		// Nobody can invite to a party while blocking everything, or invite a player who blocks everything.
+		if (requestor.getMessageRefusal())
+		{
+			requestor.sendPacket(SystemMessageId.WHILE_BLOCKING_EVERYTHING_IT_IS_NOT_POSSIBLE_TO_SEND_INVITATIONS_FOR_ORGANIZING_PARTIES);
+			return;
+		}
+		
+		if (target.getMessageRefusal())
+		{
+			requestor.sendPacket(new SystemMessage(SystemMessageId.S1_IS_BLOCKING_EVERYTHING).addString(target.getName()));
+			return;
+		}
+		
 		if (BlockList.isBlocked(target, requestor))
 		{
 			sm = new SystemMessage(SystemMessageId.C1_HAS_PLACED_YOU_ON_HIS_HER_IGNORE_LIST);
@@ -180,7 +199,9 @@ public class RequestJoinParty extends ClientPacket
 			return;
 		}
 		
-		if ((target.isInOlympiadMode() || requestor.isInOlympiadMode()) && ((target.isInOlympiadMode() != requestor.isInOlympiadMode()) || (target.getOlympiadGameId() != requestor.getOlympiadGameId()) || (target.getOlympiadSide() != requestor.getOlympiadSide())))
+		final boolean targetInOlympiad = target.isInOlympiadMode();
+		final boolean requestorInOlympiad = requestor.isInOlympiadMode();
+		if ((targetInOlympiad || requestorInOlympiad) && ((targetInOlympiad != requestorInOlympiad) || (target.getOlympiadGameId() != requestor.getOlympiadGameId()) || (target.getOlympiadSide() != requestor.getOlympiadSide())))
 		{
 			requestor.sendPacket(SystemMessageId.A_USER_CURRENTLY_PARTICIPATING_IN_THE_OLYMPIAD_CANNOT_SEND_PARTY_AND_FRIEND_INVITATIONS);
 			return;
@@ -222,8 +243,11 @@ public class RequestJoinParty extends ClientPacket
 	}
 	
 	/**
-	 * @param target
-	 * @param requestor
+	 * Sends a party invitation to another player.<br>
+	 * This method checks if the requestor is the leader and if the party has space.<br>
+	 * It also verifies if the target is currently busy with another task.
+	 * @param target The {@code Player} who will receive the invitation.
+	 * @param requestor The {@code Player} who is sending the invitation.
 	 */
 	private void addTargetToParty(Player target, Player requestor)
 	{
@@ -260,8 +284,11 @@ public class RequestJoinParty extends ClientPacket
 	}
 	
 	/**
-	 * @param target
-	 * @param requestor
+	 * Creates a new {@code Party} for the requestor based on the distribution type.<br>
+	 * It sends an invitation to the target player if no pending request exists.<br>
+	 * If a request is already pending, it notifies the requestor to wait.
+	 * @param target The player who receives the party invitation.
+	 * @param requestor The player who initiates the new party creation.
 	 */
 	private void createNewParty(Player target, Player requestor)
 	{

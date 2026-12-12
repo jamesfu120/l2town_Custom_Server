@@ -37,19 +37,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles the following admin commands: <br>
- * - cw_info = displays cursed weapon status <br>
- * - cw_remove = removes a cursed weapon from the world (item id or name must be provided) <br>
- * - cw_add = adds a cursed weapon into the world (item id or name must be provided; target will be the wielder) <br>
- * - cw_goto = teleports GM to the specified cursed weapon <br>
- * - cw_reload = reloads the cursed weapons manager <br>
- * - cw_info_menu = opens the HTML control panel for cursed weapons <br>
- * --- Control Panel Extensions --- <br>
- * - cw_test_toggle = toggles test mode for cursed weapon defense <br>
- * - cw_phase_1 = starts the normal event phase (18h–22h29) <br>
- * - cw_phase_2 = starts the special event phase (22h30–23h58) <br>
- * - cw_stop = stops the cursed weapon event <br>
- * @version $Revision: 1.1.6.5 $ $Date: 2026/02/16 16:40:00 $
+ * This class handles administrative commands for managing cursed weapons.<br>
+ * It provides functionality to view status, add or remove items from the world, teleport to specific weapons, and reload the instance manager.
  */
 public class AdminCursedWeapons implements IAdminCommandHandler
 {
@@ -72,6 +61,13 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 	private static int _activePhase = 0;
 	private static boolean _isTestMode = false;
 	
+	/**
+	 * Processes admin commands related to cursed weapons.<br>
+	 * It handles actions like viewing info, removing, adding, and teleporting to weapons.
+	 * @param command The full command string sent by the administrator.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -105,7 +101,6 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 			final Quest defenseScript = ScriptManager.getInstance().getScript("CursedWeaponDefense");
 			if (defenseScript != null)
 			{
-				
 				if (command.startsWith("admin_cw_phase") && !_isTestMode)
 				{
 					activeChar.sendMessage("Error: You must enable 'Test Mode' before starting the phases!");
@@ -387,6 +382,11 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

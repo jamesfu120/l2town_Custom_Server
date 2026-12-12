@@ -26,9 +26,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Tower of Insolence Vortex teleport AI.<br>
- * Updated to High Five by pmq.<br>
- * Reworked by xban1x.
+ * This class handles the teleportation AI for the Vortex in the Tower of Insolence.<br>
+ * It manages how the entity moves and interacts within its specific zone.
  * @author Plim
  */
 public class ToIVortex extends Script
@@ -81,12 +80,25 @@ public class ToIVortex extends Script
 		DIMENSION_TRADE.put("RED", RED_DIMENSION_STONE);
 	}
 	
+	/**
+	 * Private constructor for the {@code ToIVortex} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It prevents external instantiation of this script.
+	 */
 	private ToIVortex()
 	{
 		addStartNpc(KEPLON, EUCLIE, PITHGON, DIMENSION_VORTEX_1, DIMENSION_VORTEX_2, DIMENSION_VORTEX_3);
 		addTalkId(KEPLON, EUCLIE, PITHGON, DIMENSION_VORTEX_1, DIMENSION_VORTEX_2, DIMENSION_VORTEX_3);
 	}
 	
+	/**
+	 * Handles specific events for the Tower of Insolence Vortex.<br>
+	 * It manages teleportation and item trading based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the result or an HTML file path.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -135,9 +147,14 @@ public class ToIVortex extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ToIVortex} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ToIVortex();

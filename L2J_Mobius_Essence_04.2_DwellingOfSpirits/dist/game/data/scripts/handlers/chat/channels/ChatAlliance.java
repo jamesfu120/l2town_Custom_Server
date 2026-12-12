@@ -22,6 +22,7 @@ package handlers.chat.channels;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
@@ -31,7 +32,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Alliance Chat Handler.
+ * Handles chat messages sent through the alliance channel.<br>
+ * This class manages communication between players who belong to the same alliance.<br>
+ * It ensures that messages are correctly processed and distributed to eligible members.
  */
 public class ChatAlliance implements IChatHandler
 {
@@ -40,10 +43,20 @@ public class ChatAlliance implements IChatHandler
 		ChatType.ALLIANCE,
 	};
 	
+	/**
+	 * Processes a chat message sent by a player.<br>
+	 * This method validates permissions and costs before broadcasting the message to alliance members.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the recipient or target.
+	 * @param text The content of the chat message.
+	 * @param shareLocation Whether to include the player's location in the broadcast.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
-		if ((activeChar.getClan() == null) || ((activeChar.getClan() != null) && (activeChar.getClan().getAllyId() == 0)))
+		final Clan clan = activeChar.getClan();
+		if ((clan == null) || (clan.getAllyId() == 0))
 		{
 			activeChar.sendPacket(SystemMessageId.YOU_ARE_NOT_IN_AN_ALLIANCE);
 			return;
@@ -69,7 +82,7 @@ public class ChatAlliance implements IChatHandler
 				return;
 			}
 			
-			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.inObserverMode() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
+			if ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.getObserverMode().isActive() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE))
 			{
 				activeChar.sendPacket(SystemMessageId.LOCATION_CANNOT_BE_SHARED_SINCE_THE_CONDITIONS_ARE_NOT_MET);
 				return;
@@ -78,9 +91,14 @@ public class ChatAlliance implements IChatHandler
 			activeChar.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, GeneralConfig.SHARING_LOCATION_COST, activeChar, true);
 		}
 		
-		activeChar.getClan().broadcastToOnlineAllyMembers(new CreatureSay(activeChar, type, activeChar.getName(), text, shareLocation));
+		clan.broadcastToOnlineAllyMembers(new CreatureSay(activeChar, type, activeChar.getName(), text, shareLocation));
 	}
 	
+	/**
+	 * Retrieves the list of chat types supported by this handler.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing the allowed {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

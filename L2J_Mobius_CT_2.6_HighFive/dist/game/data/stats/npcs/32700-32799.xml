@@ -2992,10 +2992,11 @@
 	</npc>
 	<npc id="32784" level="80" type="Folk" name="Elcadia" title="Abyssal Saintess">
 		<!-- TODO: Must be confirmed -->
+		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3012,10 +3013,11 @@
 	</npc>
 	<npc id="32785" level="80" type="Folk" name="Elcadia" title="Abyssal Saintess">
 		<!-- TODO: Must be confirmed -->
+		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3032,10 +3034,11 @@
 	</npc>
 	<npc id="32786" level="80" type="Folk" name="Elcadia" title="Abyssal Saintess">
 		<!-- TODO: Must be confirmed -->
+		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3052,10 +3055,11 @@
 	</npc>
 	<npc id="32787" level="80" type="Folk" name="Elcadia" title="Abyssal Saintess">
 		<!-- TODO: Must be confirmed -->
+		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3152,10 +3156,11 @@
 	</npc>
 	<npc id="32792" level="80" type="Folk" name="Eris's Evil Thoughts" title="Director">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3172,10 +3177,11 @@
 	</npc>
 	<npc id="32793" level="80" type="Folk" name="Solina's Evil Thoughts" title="Saintess of Elmore-Aden">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3252,10 +3258,11 @@
 	</npc>
 	<npc id="32797" level="80" type="Folk" name="Jude van Etina" title="Solina's Disciple">
 		<!-- TODO: Must be confirmed -->
+		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" mp="1674.8" />
-			<attack physical="970.537548504614" magical="662.751329129412" attackSpeed="253" range="40" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />

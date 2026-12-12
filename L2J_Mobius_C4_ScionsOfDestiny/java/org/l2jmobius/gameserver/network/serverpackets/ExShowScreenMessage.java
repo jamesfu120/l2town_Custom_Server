@@ -29,7 +29,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.SystemMessageId.SMLocalisation;
 
 /**
- * @author Kerberos
+ * This packet is used to display a specific message on the player's screen.<br>
+ * It handles the transmission of localized text and associated data to the client.
+ * @author Kerberos, Enryu
  */
 public class ExShowScreenMessage extends ServerPacket
 {
@@ -43,11 +45,18 @@ public class ExShowScreenMessage extends ServerPacket
 	public static final byte BOTTOM_CENTER = 7;
 	public static final byte BOTTOM_RIGHT = 8;
 	
+	// Colors (client maps these in OnScreenMessage1Wnd - EV_ShowScreenMessage)
+	public static final int COLOR_WHITE = 1;
+	public static final int COLOR_GREY = 2;
+	public static final int COLOR_BLUE = 3;
+	public static final int COLOR_RED = 4;
+	public static final int COLOR_YELLOW = 5;
+	
 	private final int _type;
 	private final int _sysMessageId;
 	private final int _unk1;
+	private final int _textColor;
 	private final int _unk2;
-	private final int _unk3;
 	private final boolean _fade;
 	private final int _size;
 	private final int _position;
@@ -57,17 +66,18 @@ public class ExShowScreenMessage extends ServerPacket
 	private List<String> _parameters;
 	
 	/**
-	 * Display a String on the screen for a given time.
-	 * @param text the text to display
-	 * @param time the display time
+	 * Creates a new message to be displayed on the player screen.<br>
+	 * This constructor sets the default position to {@code TOP_CENTER}.
+	 * @param text The content of the message to display.
+	 * @param time The duration in milliseconds that the message remains visible.
 	 */
 	public ExShowScreenMessage(String text, int time)
 	{
 		_type = 1;
 		_sysMessageId = -1;
 		_unk1 = 0;
+		_textColor = 0;
 		_unk2 = 0;
-		_unk3 = 0;
 		_fade = false;
 		_position = TOP_CENTER;
 		_text = text;
@@ -77,18 +87,19 @@ public class ExShowScreenMessage extends ServerPacket
 	}
 	
 	/**
-	 * Display a String on the screen for a given time.
-	 * @param text the text to display
-	 * @param position the position on the screen
-	 * @param time the display time
+	 * Creates a new screen message with a specific position.<br>
+	 * This constructor sets the default display properties for the message.
+	 * @param text The content to be displayed on the screen.
+	 * @param position The screen coordinate where the message will appear.
+	 * @param time The duration in milliseconds that the message remains visible.
 	 */
 	public ExShowScreenMessage(String text, int position, int time)
 	{
 		_type = 1;
 		_sysMessageId = -1;
 		_unk1 = 0;
+		_textColor = 0;
 		_unk2 = 0;
-		_unk3 = 0;
 		_fade = false;
 		_position = position;
 		_text = text;
@@ -98,21 +109,22 @@ public class ExShowScreenMessage extends ServerPacket
 	}
 	
 	/**
-	 * Display a String on the screen for a given time.
-	 * @param text the text to display
-	 * @param position the position on the screen
-	 * @param time the display time
-	 * @param size the font size 0 - normal, 1 - small
-	 * @param fade the fade effect
-	 * @param showEffect upper effect
+	 * Creates a new screen message with specific visual properties.<br>
+	 * This constructor allows for detailed control over the display appearance.
+	 * @param text The content to be displayed on the screen.
+	 * @param position The screen coordinate where the message will appear.
+	 * @param time The duration in milliseconds that the message remains visible.
+	 * @param size The font size of the displayed text.
+	 * @param fade Whether the message should use a fading animation.
+	 * @param showEffect Whether special visual effects should be applied to the message.
 	 */
 	public ExShowScreenMessage(String text, int position, int time, int size, boolean fade, boolean showEffect)
 	{
 		_type = 1;
 		_sysMessageId = -1;
 		_unk1 = 0;
+		_textColor = 0;
 		_unk2 = 0;
-		_unk3 = 0;
 		_fade = fade;
 		_position = position;
 		_text = text;
@@ -122,24 +134,26 @@ public class ExShowScreenMessage extends ServerPacket
 	}
 	
 	/**
-	 * Display a System Message on the screen for a given position and time.
-	 * @param systemMsg the System Message Id
-	 * @param position the position on the screen
-	 * @param time the display time
-	 * @param params the String parameters
+	 * Creates a new screen message using a {@code SystemMessageId}.<br>
+	 * This method sets the message type to {@code 2}.<br>
+	 * It handles the inclusion of optional string parameters.
+	 * @param systemMsg The unique identifier for the system message.
+	 * @param position The screen position where the message will appear.
+	 * @param time The duration in milliseconds that the message remains visible.
+	 * @param params Variable arguments to be inserted into the message text.
 	 */
 	public ExShowScreenMessage(SystemMessageId systemMsg, int position, int time, String... params)
 	{
 		_type = 2;
 		_sysMessageId = systemMsg.getId();
-		_unk1 = 0x00;
-		_unk2 = 0x00;
-		_unk3 = 0x00;
+		_unk1 = 0;
+		_textColor = 0;
+		_unk2 = 0;
 		_fade = false;
 		_position = position;
 		_text = null;
 		_time = time;
-		_size = 0x00;
+		_size = 0;
 		_effect = false;
 		if (params != null)
 		{
@@ -148,27 +162,28 @@ public class ExShowScreenMessage extends ServerPacket
 	}
 	
 	/**
-	 * Display a Text, System Message or a NPC String on the screen for the given parameters.
-	 * @param type 0 - System Message, 1 - Text, 2 - NPC String
-	 * @param messageId the System Message Id
-	 * @param position the position on the screen
-	 * @param unk1
-	 * @param size the font size 0 - normal, 1 - small
-	 * @param unk2
-	 * @param unk3
-	 * @param showEffect upper effect (0 - disabled, 1 enabled) - _position must be 2 (center) otherwise no effect
-	 * @param time the display time
-	 * @param fade the fade effect (0 - disabled, 1 enabled)
-	 * @param text the text to display
-	 * @param params the String parameters
+	 * Constructs a new {@code ExShowScreenMessage} with all specific configuration values.<br>
+	 * This constructor allows for detailed control over the message appearance and behavior.
+	 * @param type The message type identifier.
+	 * @param messageId The unique ID of the system message.
+	 * @param position The screen position where the message will appear.
+	 * @param unk1 An unknown parameter used by the client.
+	 * @param size The font size for the displayed text.
+	 * @param unk2 An unknown parameter used by the client.
+	 * @param unk3 An unknown parameter used by the client.
+	 * @param showEffect Whether to play an effect when showing the message.
+	 * @param time The duration in milliseconds that the message remains on screen.
+	 * @param fade Whether the message should have a fade-in or fade-out animation.
+	 * @param text The actual string content to be displayed.
+	 * @param params Additional parameters for the message.
 	 */
 	public ExShowScreenMessage(int type, int messageId, int position, int unk1, int size, int unk2, int unk3, boolean showEffect, int time, boolean fade, String text, String params)
 	{
 		_type = type;
 		_sysMessageId = messageId;
 		_unk1 = unk1;
-		_unk2 = unk2;
-		_unk3 = unk3;
+		_textColor = unk2;
+		_unk2 = unk3;
 		_fade = fade;
 		_position = position;
 		_text = text;
@@ -178,8 +193,9 @@ public class ExShowScreenMessage extends ServerPacket
 	}
 	
 	/**
-	 * String parameter for argument S1,S2,.. in npcstring-e.dat
-	 * @param params the parameter
+	 * Adds multiple string parameters to the message.<br>
+	 * These strings are used to fill placeholders in localized text.
+	 * @param params a variable number of {@code String} values to add
 	 */
 	public void addStringParameter(String... params)
 	{
@@ -221,8 +237,8 @@ public class ExShowScreenMessage extends ServerPacket
 								buffer.writeInt(_position);
 								buffer.writeInt(_unk1);
 								buffer.writeInt(_size);
+								buffer.writeInt(_textColor);
 								buffer.writeInt(_unk2);
-								buffer.writeInt(_unk3);
 								buffer.writeInt(_effect);
 								buffer.writeInt(_time);
 								buffer.writeInt(_fade);
@@ -241,8 +257,8 @@ public class ExShowScreenMessage extends ServerPacket
 		buffer.writeInt(_position);
 		buffer.writeInt(_unk1);
 		buffer.writeInt(_size);
-		buffer.writeInt(_unk2);
-		buffer.writeInt(_unk3);
+		buffer.writeInt(_textColor);
+		buffer.writeInt(_textColor);
 		buffer.writeInt(_effect);
 		buffer.writeInt(_time);
 		buffer.writeInt(_fade);

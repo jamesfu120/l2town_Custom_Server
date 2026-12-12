@@ -32,6 +32,10 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SetupGauge;
 
+/**
+ * Handles the bypass logic for NPCs that offer pet rental services.<br>
+ * This class manages interactions when a {@code Player} interacts with a specific NPC to rent a pet.
+ */
 public class RentPet implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -39,6 +43,15 @@ public class RentPet implements IBypassHandler
 		"RentPet"
 	};
 	
+	/**
+	 * Handles the RentPet command for NPC interactions.<br>
+	 * Checks if the target is a valid merchant and allows pet renting.<br>
+	 * Sends an HTML menu or processes the rental based on the provided argument.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -64,9 +77,10 @@ public class RentPet implements IBypassHandler
 			
 			if (st.countTokens() < 1)
 			{
-				final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
+				final int objectId = target.asNpc().getObjectId();
+				final NpcHtmlMessage msg = new NpcHtmlMessage(objectId);
 				msg.setHtml("<html><body>Pet Manager:<br>You can rent a wyvern or strider for adena.<br>My prices:<br1><table border=0><tr><td>Ride</td></tr><tr><td>Wyvern</td><td>Strider</td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">30 sec/1800 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 11\">30 sec/900 adena</a></td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">1 min/7200 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 12\">1 min/3600 adena</a></td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">10 min/720000 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 13\">10 min/360000 adena</a></td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">30 min/6480000 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 14\">30 min/3240000 adena</a></td></tr></table></body></html>");
-				msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
+				msg.replace("%objectId%", String.valueOf(objectId));
 				player.sendPacket(msg);
 			}
 			else
@@ -84,6 +98,14 @@ public class RentPet implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Attempts to rent a pet for the specified player.<br>
+	 * This method checks if the {@code Player} is eligible to mount a pet.<br>
+	 * It calculates the cost based on the {@code petValue} and reduces the player's currency.<br>
+	 * If successful, it mounts the pet and starts the rental timer.
+	 * @param player The {@code Player} attempting to rent the pet.
+	 * @param petValue The level of the pet to rent, ranging from 1 to 4.
+	 */
 	public static void tryRentPet(Player player, int petValue)
 	{
 		if ((player == null) || player.hasSummon() || player.isMounted() || player.isRentedPet() || player.isTransformed() || player.isCursedWeaponEquipped())
@@ -142,6 +164,11 @@ public class RentPet implements IBypassHandler
 		player.startRentPet(time);
 	}
 	
+	/**
+	 * Retrieves the list of available commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} objects containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an automatic item peeling action.<br>
+ * It contains information regarding the outcome of the {@code autopeel} process.
  * @author Mobius
  */
 public class ExResultItemAutoPeel extends ServerPacket
@@ -38,6 +40,14 @@ public class ExResultItemAutoPeel extends ServerPacket
 	private final long _remainingPeelCount;
 	private final Collection<ItemHolder> _itemList;
 	
+	/**
+	 * Creates a new {@code ExResultItemAutoPeel} packet.<br>
+	 * This packet sends the results of an auto-peel action to the client.
+	 * @param result The success status of the peel operation.
+	 * @param totalPeelCount The total number of peels performed.
+	 * @param remainingPeelCount The number of peels still available.
+	 * @param itemList The collection of {@code ItemHolder} objects involved in the action.
+	 */
 	public ExResultItemAutoPeel(boolean result, long totalPeelCount, long remainingPeelCount, Collection<ItemHolder> itemList)
 	{
 		_result = result;

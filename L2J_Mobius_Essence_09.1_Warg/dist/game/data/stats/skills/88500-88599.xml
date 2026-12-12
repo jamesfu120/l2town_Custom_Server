@@ -652,6 +652,8 @@
 			<value level="10">-950</value>
 		</effectPoint>
 		<hitTime>650</hitTime>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">84</value>
 			<value level="2">89</value>
@@ -715,6 +717,8 @@
 			<value level="10">-1900</value>
 		</effectPoint>
 		<hitTime>1800</hitTime>
+		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">74</value>
 			<value level="2">77</value>
@@ -756,6 +760,8 @@
 			<value level="10">-1900</value>
 		</effectPoint>
 		<hitTime>1800</hitTime>
+		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">74</value>
 			<value level="2">77</value>
@@ -1071,6 +1077,8 @@
 		</effectPoint>
 		<hitTime>1200</hitTime>
 		<isDebuff>true</isDebuff>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">100</value>
 			<value level="2">105</value>

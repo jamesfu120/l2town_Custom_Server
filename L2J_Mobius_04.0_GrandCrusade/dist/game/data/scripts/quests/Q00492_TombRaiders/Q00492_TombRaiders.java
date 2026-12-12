@@ -23,9 +23,9 @@ package quests.Q00492_TombRaiders;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 /**
  * Tomb Raiders (492)
@@ -85,6 +85,11 @@ public class Q00492_TombRaiders extends Quest
 			}
 			case "32140-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -129,7 +134,7 @@ public class Q00492_TombRaiders extends Quest
 								takeItems(player, RELICS_OF_THE_EMPIRE, 50);
 								addExpAndSp(player, EXP_REWARD * player.getLevel(), SP_REWARD * player.getLevel());
 								playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
-								qs.exitQuest(QuestType.DAILY, true);
+								qs.exitQuest(QuestFinishType.DAILY, true);
 								htmltext = "32140-04.html";
 							}
 							break;

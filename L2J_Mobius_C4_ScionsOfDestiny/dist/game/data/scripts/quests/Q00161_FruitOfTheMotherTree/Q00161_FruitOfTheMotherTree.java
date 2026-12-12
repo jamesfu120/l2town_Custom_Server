@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Fruit of the Mother Tree (161)
+ */
 public class Q00161_FruitOfTheMotherTree extends Quest
 {
 	// NPCs
@@ -55,7 +58,7 @@ public class Q00161_FruitOfTheMotherTree extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30362-04.htm"))
+		if (event.equals("30362-04.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 			giveItems(player, ANDELLIA_LETTER, 1);
@@ -102,7 +105,7 @@ public class Q00161_FruitOfTheMotherTree extends Quest
 						else if (cond == 2)
 						{
 							htmltext = "30362-06.htm";
-							takeItems(player, MOTHERTREE_FRUIT, 1);
+							takeItems(player, MOTHERTREE_FRUIT, -1);
 							giveAdena(player, 1000, true);
 							addExpAndSp(player, 1000, 0);
 							st.exitQuest(false, true);
@@ -115,7 +118,7 @@ public class Q00161_FruitOfTheMotherTree extends Quest
 						{
 							htmltext = "30371-01.htm";
 							st.setCond(2, true);
-							takeItems(player, ANDELLIA_LETTER, 1);
+							takeItems(player, ANDELLIA_LETTER, -1);
 							giveItems(player, MOTHERTREE_FRUIT, 1);
 						}
 						else if (cond == 2)

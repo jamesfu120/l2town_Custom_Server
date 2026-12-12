@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class applies a multiplier to a specific {@code Stat} based on the character's level.<br>
+ * It allows for scaling statistics dynamically as the player progresses in the game.
  * @author Mobius
  */
 public class StatMulForLevel extends AbstractEffect
@@ -39,6 +41,12 @@ public class StatMulForLevel extends AbstractEffect
 	private final Stat _stat;
 	private final Map<Integer, Double> _values;
 	
+	/**
+	 * Creates a new {@code StatMulForLevel} effect.<br>
+	 * This constructor initializes the stat and its level-based multipliers.<br>
+	 * It requires the modifier mode to be set to {@code PER}.
+	 * @param params The {@code StatSet} containing all configuration data.
+	 */
 	public StatMulForLevel(StatSet params)
 	{
 		_stat = params.getEnum("stat", Stat.class);
@@ -57,6 +65,13 @@ public class StatMulForLevel extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a multiplier to a specific stat based on the level of the target.<br>
+	 * This method checks if a value exists for the current level of the {@code effected} creature.<br>
+	 * If found, it updates the stat using the percentage provided in the effect values.
+	 * @param effected The {@code Creature} receiving the stat modification.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

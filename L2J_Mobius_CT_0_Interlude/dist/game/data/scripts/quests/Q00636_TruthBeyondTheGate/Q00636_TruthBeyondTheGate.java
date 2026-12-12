@@ -61,11 +61,11 @@ public class Q00636_TruthBeyondTheGate extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31329-04.htm"))
+		if (event.equals("31329-04.htm") && qs.isCreated() && (player.getLevel() > 72))
 		{
 			qs.startQuest();
 		}
-		else if (event.equals("32010-02.htm"))
+		else if (event.equals("32010-02.htm") && qs.isStarted())
 		{
 			giveItems(player, VISITOR_MARK, 1);
 			qs.unset("cond");

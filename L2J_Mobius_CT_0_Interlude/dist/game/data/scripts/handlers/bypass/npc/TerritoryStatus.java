@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the bypass for displaying territory status information to players.<br>
+ * This class manages how {@code Npc} entities communicate territory data via {@code NpcHtmlMessage}.
+ */
 public class TerritoryStatus implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -35,6 +39,15 @@ public class TerritoryStatus implements IBypassHandler
 		"TerritoryStatus"
 	};
 	
+	/**
+	 * Handles the command to display territory status information.<br>
+	 * This method checks if the target is an {@code Npc}.<br>
+	 * It sends a custom HTML message to the {@code Player} based on the castle data.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being targeted by the player.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -44,7 +57,8 @@ public class TerritoryStatus implements IBypassHandler
 		}
 		
 		final Npc npc = target.asNpc();
-		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final int objectId = npc.getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		{
 			if (npc.getCastle().getOwnerId() > 0)
 			{
@@ -61,7 +75,7 @@ public class TerritoryStatus implements IBypassHandler
 		
 		html.replace("%castlename%", npc.getCastle().getName());
 		html.replace("%taxpercent%", Integer.toString(npc.getCastle().getTaxPercent()));
-		html.replace("%objectId%", String.valueOf(npc.getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		{
 			if (npc.getCastle().getResidenceId() > 6)
 			{
@@ -77,6 +91,11 @@ public class TerritoryStatus implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all strings that can be used to trigger the bypass.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

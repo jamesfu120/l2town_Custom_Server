@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result of an enhanced homunculus skill enchantment.<br>
+ * It contains the necessary data to update the UI or state based on whether the enchantment succeeded.
  * @author nexvill, Mobius
  */
 public class ExEnchantHomunculusSkillResult extends ServerPacket
@@ -42,6 +44,14 @@ public class ExEnchantHomunculusSkillResult extends ServerPacket
 	private final int _boundLevel;
 	private final int _homunculusId;
 	
+	/**
+	 * Creates a result packet for enchanting a homunculus skill.<br>
+	 * This constructor calculates the new skill level based on random numbers.<br>
+	 * It updates the specific skill level of the homunculus in the player's list.
+	 * @param player The {@code Player} who performed the enchantment.
+	 * @param slot The index of the homunculus in the {@code HomunculusList}.
+	 * @param skillNumber The ID of the skill to be enchanted.
+	 */
 	public ExEnchantHomunculusSkillResult(Player player, int slot, int skillNumber)
 	{
 		_slot = slot;

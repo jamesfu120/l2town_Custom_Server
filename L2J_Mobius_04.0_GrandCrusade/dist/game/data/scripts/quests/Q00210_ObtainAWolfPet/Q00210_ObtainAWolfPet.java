@@ -82,6 +82,11 @@ public class Q00210_ObtainAWolfPet extends Quest
 			}
 			case "30827-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

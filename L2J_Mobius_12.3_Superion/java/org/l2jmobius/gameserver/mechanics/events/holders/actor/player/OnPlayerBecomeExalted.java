@@ -25,22 +25,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} becomes exalted.<br>
+ * It allows for the execution of custom logic specifically for this state change.
  * @author CostyKiller
  */
 public class OnPlayerBecomeExalted implements IBaseEvent
 {
 	private final Player _player;
 	
+	/**
+	 * This method creates a new {@code OnPlayerBecomeExalted} event.<br>
+	 * It initializes the event with a specific {@code Player}.
+	 * @param player The {@code Player} who has become exalted.
+	 */
 	public OnPlayerBecomeExalted(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the teleportation logic for the cat NPC in the Cat Guilds Lair.<br>
+ * This {@code Script} allows players to move between different locations within the instance.
  * @author Index
  */
 public class TeleporterCat extends Script
@@ -36,11 +38,23 @@ public class TeleporterCat extends Script
 	private static final List<Integer> INSTANCE_IDS = new ArrayList<>(List.of(221, 222, 223, 224));
 	public static final int TELEPORTER_CAT_NPC_ID = 34316;
 	
+	/**
+	 * Private constructor for the {@code TeleporterCat} class.<br>
+	 * It initializes the script by registering the NPC ID.
+	 */
 	private TeleporterCat()
 	{
 		addFirstTalkId(TELEPORTER_CAT_NPC_ID);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method updates the instance status based on current progress.<br>
+	 * It checks if the current instance is part of the allowed IDs.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return The result of the base {@code onFirstTalk} method call.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -72,6 +86,11 @@ public class TeleporterCat extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code TeleporterCat} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TeleporterCat();

@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This packet is sent by the client to request a reset of the player's nickname.<br>
+ * It allows the {@code Player} to change their current display name.
  * @author KenM
  */
 public class RequestResetNickname extends ClientPacket

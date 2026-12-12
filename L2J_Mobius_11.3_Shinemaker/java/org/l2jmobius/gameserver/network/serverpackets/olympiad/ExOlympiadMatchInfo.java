@@ -26,10 +26,15 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about an active Olympiad match to the client.<br>
+ * It contains details necessary for displaying the current match status.
  * @author Mobius
  */
 public class ExOlympiadMatchInfo extends ServerPacket
 {
+	/** The client reads each team name into a buffer of this many characters. */
+	private static final int NAME_FIELD_LENGTH = 24;
+	
 	private final String _name1;
 	private final String _name2;
 	private final int _wins1;
@@ -37,10 +42,20 @@ public class ExOlympiadMatchInfo extends ServerPacket
 	private final int _round;
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code ExOlympiadMatchInfo} object.<br>
+	 * This constructor initializes the match details for an olympiad event.
+	 * @param name1 The display name of the first player.
+	 * @param name2 The display name of the second player.
+	 * @param wins1 The number of wins for the first player.
+	 * @param wins2 The number of wins for the second player.
+	 * @param round The current round number of the match.
+	 * @param time The elapsed time or duration of the match.
+	 */
 	public ExOlympiadMatchInfo(String name1, String name2, int wins1, int wins2, int round, int time)
 	{
-		_name1 = String.format("%1$-" + 23 + "s", name1);
-		_name2 = String.format("%1$-" + 23 + "s", name2);
+		_name1 = name1;
+		_name2 = name2;
 		_wins1 = wins1;
 		_wins2 = wins2;
 		_round = round;
@@ -51,9 +66,9 @@ public class ExOlympiadMatchInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_OLYMPIAD_MATCH_INFO.writeId(this, buffer);
-		buffer.writeString(_name2);
+		writeFixedString(_name2, NAME_FIELD_LENGTH, buffer);
 		buffer.writeInt(_wins2);
-		buffer.writeString(_name1);
+		writeFixedString(_name1, NAME_FIELD_LENGTH, buffer);
 		buffer.writeInt(_wins1);
 		buffer.writeInt(_round);
 		buffer.writeInt(_time); // Seconds

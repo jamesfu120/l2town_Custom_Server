@@ -18,6 +18,7 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.PremiumItemList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.PremiumItem;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
@@ -25,6 +26,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExGetPremiumItemList;
 
 /**
+ * Handles the client request to withdraw a premium item from the player's inventory.<br>
+ * This packet triggers the logic for processing {@code PremiumItem} rewards.
  * @author Gnacik
  */
 public class RequestWithDrawPremiumItem extends ClientPacket
@@ -58,7 +61,7 @@ public class RequestWithDrawPremiumItem extends ClientPacket
 			PunishmentManager.handleIllegalPlayerAction(player, "[RequestWithDrawPremiumItem] Incorrect owner, Player: " + player.getName(), GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
-		else if (player.getPremiumItemList().isEmpty())
+		else if (player.getPremiumItemList().getItems().isEmpty())
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, "[RequestWithDrawPremiumItem] Player: " + player.getName() + " try to get item with empty list!", GeneralConfig.DEFAULT_PUNISH);
 			return;
@@ -74,7 +77,8 @@ public class RequestWithDrawPremiumItem extends ClientPacket
 			return;
 		}
 		
-		final PremiumItem item = player.getPremiumItemList().get(_itemNum);
+		final PremiumItemList premiumItemList = player.getPremiumItemList();
+		final PremiumItem item = premiumItemList.getItems().get(_itemNum);
 		if (item == null)
 		{
 			return;
@@ -89,15 +93,15 @@ public class RequestWithDrawPremiumItem extends ClientPacket
 		if (itemsLeft > 0)
 		{
 			item.updateCount(itemsLeft);
-			player.updatePremiumItem(_itemNum, itemsLeft);
+			premiumItemList.update(_itemNum, itemsLeft);
 		}
 		else
 		{
-			player.getPremiumItemList().remove(_itemNum);
-			player.deletePremiumItem(_itemNum);
+			premiumItemList.getItems().remove(_itemNum);
+			premiumItemList.delete(_itemNum);
 		}
 		
-		if (player.getPremiumItemList().isEmpty())
+		if (premiumItemList.getItems().isEmpty())
 		{
 			player.sendPacket(SystemMessageId.THERE_ARE_NO_MORE_DIMENSIONAL_ITEMS_TO_BE_FOUND);
 		}

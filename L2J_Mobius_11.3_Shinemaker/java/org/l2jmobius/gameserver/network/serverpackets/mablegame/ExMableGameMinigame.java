@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This class handles the server-side packet for the {@code ExMableGame} minigame.<br>
+ * It is responsible for sending game state updates and information to the client.
+ */
 public class ExMableGameMinigame extends ServerPacket
 {
 	private final int _bossType;
@@ -36,6 +40,18 @@ public class ExMableGameMinigame extends ServerPacket
 	private final int _rewardItemId;
 	private final long _rewardItemCount;
 	
+	/**
+	 * Creates a new {@code ExMableGameMinigame} packet.<br>
+	 * This constructor initializes all the data required for the minigame result.
+	 * @param bossType The type of the boss involved in the game.
+	 * @param luckyNumber The winning number for this round.
+	 * @param dice The value rolled by the player.
+	 * @param bossDice The value rolled by the boss.
+	 * @param result The final outcome of the minigame.
+	 * @param isLuckyNumber A boolean indicating if the player hit the lucky number.
+	 * @param rewardItemId The ID of the item to be rewarded.
+	 * @param rewardItemCount The amount of the reward item to give.
+	 */
 	public ExMableGameMinigame(int bossType, int luckyNumber, int dice, int bossDice, int result, boolean isLuckyNumber, int rewardItemId, long rewardItemCount)
 	{
 		_bossType = bossType;

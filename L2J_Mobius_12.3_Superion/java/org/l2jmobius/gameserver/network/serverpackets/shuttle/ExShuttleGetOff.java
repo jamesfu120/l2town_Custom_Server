@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player successfully exits a {@code Shuttle}.<br>
+ * It handles the synchronization of the player's state after they disembark.
  * @author UnAfraid
  */
 public class ExShuttleGetOff extends ServerPacket
@@ -34,6 +36,15 @@ public class ExShuttleGetOff extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * This packet handles a player getting off a {@code Shuttle}.<br>
+	 * It records the location where the player exits.
+	 * @param player The {@code Player} who is exiting the shuttle.
+	 * @param shuttle The {@code Shuttle} being exited.
+	 * @param x The X coordinate of the exit point.
+	 * @param y The Y coordinate of the exit point.
+	 * @param z The Z coordinate of the exit point.
+	 */
 	public ExShuttleGetOff(Player player, Shuttle shuttle, int x, int y, int z)
 	{
 		_playerObjectId = player.getObjectId();

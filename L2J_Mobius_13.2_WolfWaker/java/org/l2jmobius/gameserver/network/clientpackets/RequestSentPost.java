@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.holders.MailMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExReplySentPost;
 
 /**
+ * This packet is sent to the client to confirm that a request was successfully processed.<br>
+ * It serves as an acknowledgment for various actions performed by the player.
  * @author Migi, DS, Mobius
  */
 public class RequestSentPost extends ClientPacket

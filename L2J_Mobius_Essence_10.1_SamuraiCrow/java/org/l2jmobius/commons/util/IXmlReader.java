@@ -20,11 +20,16 @@
  */
 package org.l2jmobius.commons.util;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
@@ -33,20 +38,28 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import org.xml.sax.ErrorHandler;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
 import org.l2jmobius.commons.config.ThreadConfig;
 
 /**
- * Interface for XML parsers.
+ * Contract for XML parsing utilities, providing consistent read and typed-extraction helpers.
  * @author Zoey76, Mobius
  */
 public interface IXmlReader
@@ -55,15 +68,47 @@ public interface IXmlReader
 	
 	static final String JAXP_SCHEMA_LANGUAGE = "http://java.sun.com/xml/jaxp/properties/schemaLanguage";
 	static final String W3C_XML_SCHEMA = "http://www.w3.org/2001/XMLSchema";
+	static final String DEFER_NODE_EXPANSION = "http://apache.org/xml/features/dom/defer-node-expansion";
+	
+	/** Pattern used to detect the schema referenced by a document without parsing it. */
+	static final Pattern SCHEMA_LOCATION_PATTERN = Pattern.compile("noNamespaceSchemaLocation\\s*=\\s*\"([^\"]+)\"");
+	
+	/** Compiled schemas cached by XSD file path, avoiding schema recompilation for every parsed file. */
+	static final Map<String, Schema> SCHEMA_CACHE = new ConcurrentHashMap<>();
+	
+	/** Reusable document builders cached per thread and schema, avoiding factory and builder creation for every parsed file. */
+	static final ThreadLocal<Map<String, DocumentBuilder>> BUILDER_CACHE = ThreadLocal.withInitial(HashMap::new);
+	
+	/** Reports validation problems through the logger instead of the standard error stream. */
+	static final ErrorHandler XML_ERROR_HANDLER = new ErrorHandler()
+	{
+		@Override
+		public void warning(SAXParseException e)
+		{
+			LOGGER.warning("XML warning in " + e.getSystemId() + " at line " + e.getLineNumber() + ": " + e.getMessage());
+		}
+		
+		@Override
+		public void error(SAXParseException e)
+		{
+			LOGGER.warning("XML error in " + e.getSystemId() + " at line " + e.getLineNumber() + ": " + e.getMessage());
+		}
+		
+		@Override
+		public void fatalError(SAXParseException e) throws SAXException
+		{
+			throw e;
+		}
+	};
 	
 	/**
-	 * Loads or reloads the data. It is recommended to clear the data storage (either a list or a map) before loading.
+	 * Loads or reloads the data; clear the backing list or map before loading.
 	 */
 	void load();
 	
 	/**
-	 * Parses an XML file located within the datapack directory. This is a helper method for {@link #parseFile(File)}.
-	 * @param path the relative path of the XML file within the datapack directory.
+	 * Parses a datapack file resolved relative to the current directory.
+	 * @param path The relative path to the file to parse.
 	 */
 	default void parseDatapackFile(String path)
 	{
@@ -71,8 +116,8 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a single XML file. Calls {@link #parseDocument(Document, File)} if the file is successfully parsed. <b>Validation is enabled by default.</b>
-	 * @param file the XML file to parse.
+	 * Validates and parses an XML file, logging a warning on invalid input or parse error.
+	 * @param file The {@code File} to parse.
 	 */
 	default void parseFile(File file)
 	{
@@ -82,15 +127,12 @@ public interface IXmlReader
 			return;
 		}
 		
-		final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-		factory.setNamespaceAware(true);
-		factory.setValidating(isValidating());
-		factory.setIgnoringComments(true);
 		try
 		{
-			factory.setAttribute(JAXP_SCHEMA_LANGUAGE, W3C_XML_SCHEMA);
-			final DocumentBuilder builder = factory.newDocumentBuilder();
-			parseDocument(builder.parse(file), file);
+			final byte[] content = Files.readAllBytes(file.toPath());
+			final InputSource source = new InputSource(new ByteArrayInputStream(content));
+			source.setSystemId(file.toURI().toASCIIString());
+			parseDocument(getDocumentBuilder(file, content).parse(source), file);
 		}
 		catch (SAXParseException e)
 		{
@@ -103,9 +145,92 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses XML files in the specified directory. This is a helper method for {@link #parseDirectory(File, boolean)}.
-	 * @param directory the path to the directory with XML files.
-	 * @return {@code false} if the directory is not found, {@code true} otherwise.
+	 * Provides a cached, reusable {@code DocumentBuilder} configured for the schema referenced by the given file.<br>
+	 * Compiled schemas are cached by XSD path and document builders per thread, so parsing many files sharing a schema compiles it only once.
+	 * @param file The {@code File} being parsed.
+	 * @param content The raw bytes of the file, scanned for the referenced schema location.
+	 * @return A configured {@code DocumentBuilder} ready to parse.
+	 * @throws Exception If no document builder could be created.
+	 */
+	private DocumentBuilder getDocumentBuilder(File file, byte[] content) throws Exception
+	{
+		// Determine the builder cache key: "-" when not validating, the XSD path when found, "" as the validating fallback.
+		String key = "-";
+		Schema schema = null;
+		if (isValidating())
+		{
+			key = "";
+			final Matcher matcher = SCHEMA_LOCATION_PATTERN.matcher(new String(content, 0, Math.min(content.length, 4096), StandardCharsets.ISO_8859_1));
+			if (matcher.find())
+			{
+				final File schemaFile = new File(file.getParentFile(), matcher.group(1));
+				if (schemaFile.isFile())
+				{
+					final String schemaPath = schemaFile.getPath();
+					schema = SCHEMA_CACHE.get(schemaPath);
+					if (schema == null)
+					{
+						try
+						{
+							schema = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI).newSchema(schemaFile);
+							SCHEMA_CACHE.put(schemaPath, schema);
+						}
+						catch (Exception e)
+						{
+							LOGGER.warning("Could not compile schema " + schemaPath + ": " + e.getMessage());
+						}
+					}
+					if (schema != null)
+					{
+						key = schemaPath;
+					}
+				}
+			}
+		}
+		
+		final Map<String, DocumentBuilder> builders = BUILDER_CACHE.get();
+		DocumentBuilder builder = builders.get(key);
+		if (builder == null)
+		{
+			final DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+			factory.setNamespaceAware(true);
+			factory.setIgnoringComments(true);
+			try
+			{
+				// Fully expanded nodes parse faster than deferred expansion for small, fully traversed documents.
+				factory.setAttribute(DEFER_NODE_EXPANSION, Boolean.FALSE);
+			}
+			catch (IllegalArgumentException e)
+			{
+				// The attribute is Xerces specific; ignore it when another parser implementation is used.
+			}
+			
+			if (schema != null)
+			{
+				factory.setSchema(schema);
+			}
+			else if (key.isEmpty())
+			{
+				factory.setValidating(true);
+				factory.setAttribute(JAXP_SCHEMA_LANGUAGE, W3C_XML_SCHEMA);
+			}
+			
+			builder = factory.newDocumentBuilder();
+			builders.put(key, builder);
+		}
+		else
+		{
+			builder.reset();
+		}
+		
+		builder.setErrorHandler(XML_ERROR_HANDLER);
+		return builder;
+	}
+	
+	/**
+	 * Parses all files in the given directory, without recursing into subdirectories.
+	 * @param directory The {@code File} folder to parse.
+	 * @return {@code true} if the directory exists and was processed, {@code false} otherwise.
 	 */
 	default boolean parseDirectory(File directory)
 	{
@@ -113,10 +238,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses XML files in a directory within the datapack. This is a helper method for {@link #parseDirectory(File, boolean)}.
-	 * @param path the path to the directory within the datapack.
-	 * @param recursive if {@code true}, parses files in all subdirectories.
-	 * @return {@code false} if the directory is not found, {@code true} otherwise.
+	 * Parses all datapack files in a directory resolved relative to the current directory.
+	 * @param path The relative directory path.
+	 * @param recursive Whether to search subdirectories.
+	 * @return {@code true} if the directory exists and was processed, {@code false} otherwise.
 	 */
 	default boolean parseDatapackDirectory(String path, boolean recursive)
 	{
@@ -124,10 +249,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Loads all XML files from the specified directory and parses each file.
-	 * @param directory the directory to scan for XML files.
-	 * @param recursive if {@code true}, parses files in all subdirectories.
-	 * @return {@code false} if the directory is not found, {@code true} otherwise.
+	 * Parses all valid XML files in the given directory, sequentially or multithreaded per configuration.
+	 * @param directory The {@code File} directory to parse.
+	 * @param recursive Whether to search subdirectories.
+	 * @return {@code true} if the directory exists and was processed, {@code false} otherwise.
 	 */
 	default boolean parseDirectory(File directory, boolean recursive)
 	{
@@ -205,17 +330,17 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Abstract method for parsing the current document. Called from {@link #parseFile(File)}.
-	 * @param document the document to parse
-	 * @param file the file being processed
+	 * Parses the given document; called from parseFile.
+	 * @param document The {@code Document} to parse.
+	 * @param file The {@code File} being processed.
 	 */
 	void parseDocument(Document document, File file);
 	
 	/**
-	 * Parses a boolean value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed boolean value, or the default value if the node is null
+	 * Parses a {@code Node} value into a {@code Boolean}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Boolean}, or {@code defaultValue}.
 	 */
 	default Boolean parseBoolean(Node node, Boolean defaultValue)
 	{
@@ -223,9 +348,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a boolean value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed boolean value, or null if the node is null
+	 * Parses a {@code Node} value into a {@code Boolean}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Boolean}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Boolean parseBoolean(Node node)
 	{
@@ -233,10 +358,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a boolean value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed boolean value, or null if the attribute is not found
+	 * Parses the named attribute into a {@code Boolean}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Boolean}, or {@code null} if absent.
 	 */
 	default Boolean parseBoolean(NamedNodeMap attributes, String name)
 	{
@@ -244,11 +369,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a boolean value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed boolean value, or the default value if the attribute is not found
+	 * Parses the named attribute into a {@code Boolean}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Boolean}, or {@code defaultValue}.
 	 */
 	default Boolean parseBoolean(NamedNodeMap attributes, String name, Boolean defaultValue)
 	{
@@ -256,10 +381,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a byte value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed byte value, or the default value if the node is null
+	 * Parses a {@code Node} value into a {@code Byte}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Byte}, or {@code defaultValue}.
 	 */
 	default Byte parseByte(Node node, Byte defaultValue)
 	{
@@ -267,9 +392,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a byte value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed byte value, or null if the node is null
+	 * Parses a {@code Node} value into a {@code Byte}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Byte}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Byte parseByte(Node node)
 	{
@@ -277,10 +402,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a byte value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed byte value, or null if the attribute is not found
+	 * Parses the named attribute into a {@code Byte}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Byte}, or {@code null} if absent.
 	 */
 	default Byte parseByte(NamedNodeMap attributes, String name)
 	{
@@ -288,11 +413,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a byte value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed byte value, or the default value if the attribute is not found
+	 * Parses the named attribute into a {@code Byte}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Byte}, or {@code defaultValue}.
 	 */
 	default Byte parseByte(NamedNodeMap attributes, String name, Byte defaultValue)
 	{
@@ -300,10 +425,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a short value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed short value, or the default value if the node is null
+	 * Parses a {@code Node} value into a {@code Short}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Short}, or {@code defaultValue}.
 	 */
 	default Short parseShort(Node node, Short defaultValue)
 	{
@@ -311,9 +436,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a short value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed short value, or null if the node is null
+	 * Parses a {@code Node} value into a {@code Short}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Short}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Short parseShort(Node node)
 	{
@@ -321,10 +446,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a short value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed short value, or null if the attribute is not found
+	 * Parses the named attribute into a {@code Short}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Short}, or {@code null} if absent.
 	 */
 	default Short parseShort(NamedNodeMap attributes, String name)
 	{
@@ -332,11 +457,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a short value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed short value, or the default value if the attribute is not found
+	 * Parses the named attribute into a {@code Short}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Short}, or {@code defaultValue}.
 	 */
 	default Short parseShort(NamedNodeMap attributes, String name, Short defaultValue)
 	{
@@ -344,10 +469,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an int value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed int value, or the default value if the node is null
+	 * Parses a {@code Node} value into an {@code int}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code int}, or {@code defaultValue}.
 	 */
 	default int parseInt(Node node, Integer defaultValue)
 	{
@@ -355,9 +480,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an int value from the given node, using -1 as the default value.
-	 * @param node the XML node to parse
-	 * @return the parsed int value, or -1 if the node is null
+	 * Parses a {@code Node} value into an {@code int}, defaulting to {@code -1}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code int}, or {@code -1} if {@code node} is {@code null}.
 	 */
 	default int parseInt(Node node)
 	{
@@ -365,10 +490,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an Integer value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed Integer value, or the default value if the node is null
+	 * Parses a {@code Node} value into an {@code Integer}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Integer}, or {@code defaultValue}.
 	 */
 	default Integer parseInteger(Node node, Integer defaultValue)
 	{
@@ -376,9 +501,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an Integer value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed Integer value, or null if the node is null
+	 * Parses a {@code Node} value into an {@code Integer}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Integer}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Integer parseInteger(Node node)
 	{
@@ -386,10 +511,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an Integer value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed Integer value, or null if the attribute is not found
+	 * Parses the named attribute into an {@code Integer}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Integer}, or {@code null} if absent.
 	 */
 	default Integer parseInteger(NamedNodeMap attributes, String name)
 	{
@@ -397,11 +522,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an Integer value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed Integer value, or the default value if the attribute is not found
+	 * Parses the named attribute into an {@code Integer}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Integer}, or {@code defaultValue}.
 	 */
 	default Integer parseInteger(NamedNodeMap attributes, String name, Integer defaultValue)
 	{
@@ -409,10 +534,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a Long value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed Long value, or the default value if the node is null
+	 * Parses a {@code Node} value into a {@code Long}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Long}, or {@code defaultValue}.
 	 */
 	default Long parseLong(Node node, Long defaultValue)
 	{
@@ -420,9 +545,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a Long value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed Long value, or null if the node is null
+	 * Parses a {@code Node} value into a {@code Long}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Long}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Long parseLong(Node node)
 	{
@@ -430,10 +555,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a Long value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed Long value, or null if the attribute is not found
+	 * Parses the named attribute into a {@code Long}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Long}, or {@code null} if absent.
 	 */
 	default Long parseLong(NamedNodeMap attributes, String name)
 	{
@@ -441,11 +566,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a Long value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed Long value, or the default value if the attribute is not found
+	 * Parses the named attribute into a {@code Long}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Long}, or {@code defaultValue}.
 	 */
 	default Long parseLong(NamedNodeMap attributes, String name, Long defaultValue)
 	{
@@ -453,10 +578,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a float value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed float value, or the default value if the node is null
+	 * Parses a {@code Node} value into a {@code Float}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Float}, or {@code defaultValue}.
 	 */
 	default Float parseFloat(Node node, Float defaultValue)
 	{
@@ -464,9 +589,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a float value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed float value, or null if the node is null
+	 * Parses a {@code Node} value into a {@code Float}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Float}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Float parseFloat(Node node)
 	{
@@ -474,10 +599,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a float value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed float value, or null if the attribute is not found
+	 * Parses the named attribute into a {@code Float}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Float}, or {@code null} if absent.
 	 */
 	default Float parseFloat(NamedNodeMap attributes, String name)
 	{
@@ -485,11 +610,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a float value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed float value, or the default value if the attribute is not found
+	 * Parses the named attribute into a {@code Float}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Float}, or {@code defaultValue}.
 	 */
 	default Float parseFloat(NamedNodeMap attributes, String name, Float defaultValue)
 	{
@@ -497,10 +622,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a double value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed double value, or the default value if the node is null
+	 * Parses a {@code Node} value into a {@code Double}.
+	 * @param node The {@code Node} to parse.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The parsed {@code Double}, or {@code defaultValue}.
 	 */
 	default Double parseDouble(Node node, Double defaultValue)
 	{
@@ -508,9 +633,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a double value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed double value, or null if the node is null
+	 * Parses a {@code Node} value into a {@code Double}, defaulting to {@code null}.
+	 * @param node The {@code Node} to parse.
+	 * @return The parsed {@code Double}, or {@code null} if {@code node} is {@code null}.
 	 */
 	default Double parseDouble(Node node)
 	{
@@ -518,10 +643,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a double value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed double value, or null if the attribute is not found
+	 * Parses the named attribute into a {@code Double}.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The parsed {@code Double}, or {@code null} if absent.
 	 */
 	default Double parseDouble(NamedNodeMap attributes, String name)
 	{
@@ -529,11 +654,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a double value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed double value, or the default value if the attribute is not found
+	 * Parses the named attribute into a {@code Double}, returning a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The parsed {@code Double}, or {@code defaultValue}.
 	 */
 	default Double parseDouble(NamedNodeMap attributes, String name, Double defaultValue)
 	{
@@ -541,10 +666,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a String value from the given node.
-	 * @param node the XML node to parse
-	 * @param defaultValue the default value to return if the node is null
-	 * @return the parsed String value, or the default value if the node is null
+	 * Retrieves the text value of a {@code Node}, or a default when it is {@code null}.
+	 * @param node The {@code Node} to read.
+	 * @param defaultValue The value returned if {@code node} is {@code null}.
+	 * @return The node value, or {@code defaultValue}.
 	 */
 	default String parseString(Node node, String defaultValue)
 	{
@@ -552,9 +677,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a String value from the given node.
-	 * @param node the XML node to parse
-	 * @return the parsed String value, or null if the node is null
+	 * Retrieves the text value of a {@code Node}, defaulting to {@code null}.
+	 * @param node The {@code Node} to read.
+	 * @return The node value, or {@code null} if {@code node} is {@code null}.
 	 */
 	default String parseString(Node node)
 	{
@@ -562,10 +687,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a String value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @return the parsed String value, or null if the attribute is not found
+	 * Retrieves the value of the named attribute.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @return The attribute value, or {@code null} if absent.
 	 */
 	default String parseString(NamedNodeMap attributes, String name)
 	{
@@ -573,11 +698,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses a String value from the specified attribute in the given attributes map.
-	 * @param attributes the attributes map
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if the attribute is not found
-	 * @return the parsed String value, or the default value if the attribute is not found
+	 * Retrieves the value of the named attribute, or a default when absent.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent.
+	 * @return The attribute value, or {@code defaultValue}.
 	 */
 	default String parseString(NamedNodeMap attributes, String name, String defaultValue)
 	{
@@ -585,12 +710,12 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an enum value from the given node.
-	 * @param <T> the enum type
-	 * @param node the XML node to parse
-	 * @param enumClass the class of the enum type
-	 * @param defaultValue the default value to return if parsing fails
-	 * @return the parsed enum value, or the default value if parsing fails
+	 * Parses a {@code Node} value into a constant of the enum, returning a default on null or invalid input.
+	 * @param <T> The enum type.
+	 * @param node The {@code Node} to parse.
+	 * @param enumClass The enum class.
+	 * @param defaultValue The value returned if {@code node} is {@code null} or invalid.
+	 * @return The parsed enum constant, or {@code defaultValue}.
 	 */
 	default <T extends Enum<T>> T parseEnum(Node node, Class<T> enumClass, T defaultValue)
 	{
@@ -611,11 +736,11 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an enum value from the given node.
-	 * @param <T> the enum type
-	 * @param node the XML node to parse
-	 * @param enumClass the class of the enum type
-	 * @return the parsed enum value, or null if parsing fails
+	 * Parses a {@code Node} value into a constant of the enum, defaulting to {@code null}.
+	 * @param <T> The enum type.
+	 * @param node The {@code Node} to parse.
+	 * @param enumClass The enum class.
+	 * @return The parsed enum constant, or {@code null} if {@code node} is {@code null} or invalid.
 	 */
 	default <T extends Enum<T>> T parseEnum(Node node, Class<T> enumClass)
 	{
@@ -623,12 +748,12 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an enum value from the specified attribute in the given attributes map.
-	 * @param <T> the enum type
-	 * @param attributes the attributes map
-	 * @param enumClass the class of the enum type
-	 * @param name the name of the attribute to parse
-	 * @return the parsed enum value, or null if the attribute is not found or parsing fails
+	 * Parses the named attribute into a constant of the enum.
+	 * @param <T> The enum type.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param enumClass The enum class.
+	 * @param name The attribute name.
+	 * @return The parsed enum constant, or {@code null} if absent or invalid.
 	 */
 	default <T extends Enum<T>> T parseEnum(NamedNodeMap attributes, Class<T> enumClass, String name)
 	{
@@ -636,13 +761,13 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses an enum value from the specified attribute in the given attributes map.
-	 * @param <T> the enum type
-	 * @param attributes the attributes map
-	 * @param enumClass the class of the enum type
-	 * @param name the name of the attribute to parse
-	 * @param defaultValue the default value to return if parsing fails
-	 * @return the parsed enum value, or the default value if parsing fails
+	 * Parses the named attribute into a constant of the enum, returning a default when absent or invalid.
+	 * @param <T> The enum type.
+	 * @param attributes The {@code NamedNodeMap} of attributes.
+	 * @param enumClass The enum class.
+	 * @param name The attribute name.
+	 * @param defaultValue The value returned if absent or invalid.
+	 * @return The parsed enum constant, or {@code defaultValue}.
 	 */
 	default <T extends Enum<T>> T parseEnum(NamedNodeMap attributes, Class<T> enumClass, String name, T defaultValue)
 	{
@@ -650,9 +775,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Parses all attributes from the given node into a map.
-	 * @param node the XML node to parse
-	 * @return a map containing all attributes of the node as key-value pairs
+	 * Collects all attributes of a {@code Node} into a name-to-value {@code Map}.
+	 * @param node The {@code Node} to read.
+	 * @return A {@code Map} of attribute names to values.
 	 */
 	default Map<String, Object> parseAttributes(Node node)
 	{
@@ -668,9 +793,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Applies an action to each child node.
-	 * @param node the parent XML node
-	 * @param action the action to perform on each child node
+	 * Applies the action to every child of the given {@code Node}.
+	 * @param node The parent {@code Node}.
+	 * @param action The {@code Consumer} applied to each child.
 	 */
 	default void forEach(Node node, Consumer<Node> action)
 	{
@@ -678,10 +803,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Applies an action to each child node with a matching name.
-	 * @param node the parent XML node
-	 * @param nodeName the name of the child nodes to match
-	 * @param action the action to perform on each matching child node
+	 * Applies the action to each child whose name matches, case-insensitively.
+	 * @param node The parent {@code Node}.
+	 * @param nodeName The child name to match.
+	 * @param action The {@code Consumer} applied to each match.
 	 */
 	default void forEach(Node node, String nodeName, Consumer<Node> action)
 	{
@@ -689,10 +814,10 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Applies an action to each child node that meets a specified filter condition.
-	 * @param node the parent XML node
-	 * @param filter a filter to select specific child nodes
-	 * @param action the action to perform on each matching child node
+	 * Applies the action to each child of the given {@code Node} that satisfies the filter.
+	 * @param node The parent {@code Node}.
+	 * @param filter The {@code Predicate} deciding whether a child is processed.
+	 * @param action The {@code Consumer} applied to each accepted child.
 	 */
 	default void forEach(Node node, Predicate<Node> filter, Consumer<Node> action)
 	{
@@ -708,9 +833,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Checks if the specified file is a valid XML file.
-	 * @param file the file to check
-	 * @return true if the file is an XML file and exists, false otherwise
+	 * Checks whether the {@code File} exists and has an {@code .xml} extension.
+	 * @param file The {@code File} to check.
+	 * @return {@code true} if valid, {@code false} otherwise.
 	 */
 	default boolean isValidXmlFile(File file)
 	{
@@ -718,8 +843,8 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Checks if XML validation is enabled.
-	 * @return {@code true} if validation is enabled, {@code false} otherwise.
+	 * Indicates whether parsing validates against a schema; defaults to {@code true}, override to disable.
+	 * @return {@code true} if validating, {@code false} otherwise.
 	 */
 	default boolean isValidating()
 	{
@@ -727,9 +852,9 @@ public interface IXmlReader
 	}
 	
 	/**
-	 * Checks if a node is of element type.
-	 * @param node the XML node to check
-	 * @return {@code true} if the node is an element, {@code false} otherwise
+	 * Checks whether the {@code Node} is an element node.
+	 * @param node The {@code Node} to check.
+	 * @return {@code true} if an element, {@code false} otherwise.
 	 */
 	static boolean isNode(Node node)
 	{

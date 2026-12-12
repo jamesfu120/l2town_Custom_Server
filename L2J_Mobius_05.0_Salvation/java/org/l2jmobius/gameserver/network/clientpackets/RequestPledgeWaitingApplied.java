@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.managers.ClanEntryManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeWaitingListApplied;
 
 /**
+ * This packet is sent by the client to request joining a pledge waiting list.<br>
+ * It informs the server that the player wants to apply for a specific pledge.
  * @author Sdw
  */
 public class RequestPledgeWaitingApplied extends ClientPacket
@@ -39,10 +41,11 @@ public class RequestPledgeWaitingApplied extends ClientPacket
 			return;
 		}
 		
-		final int clanId = ClanEntryManager.getInstance().getClanIdForPlayerApplication(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final int clanId = ClanEntryManager.getInstance().getClanIdForPlayerApplication(objectId);
 		if (clanId > 0)
 		{
-			player.sendPacket(new ExPledgeWaitingListApplied(clanId, player.getObjectId()));
+			player.sendPacket(new ExPledgeWaitingListApplied(clanId, objectId));
 		}
 	}
 }

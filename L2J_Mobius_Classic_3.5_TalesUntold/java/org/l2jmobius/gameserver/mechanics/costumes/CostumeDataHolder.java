@@ -23,6 +23,9 @@ package org.l2jmobius.gameserver.mechanics.costumes;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class acts as a data container for costume-related information.<br>
+ * It stores the properties and attributes associated with a specific {@code Costume}.<br>
+ * Use this class to access configuration data during costume processing.
  * @author GolbergSoft
  */
 public class CostumeDataHolder
@@ -31,8 +34,9 @@ public class CostumeDataHolder
 	private final StatSet _attributes;
 	
 	/**
-	 * Constructs a new CostumeDataHolder.
-	 * @param statSet the StatSet containing attributes of the costume
+	 * Creates a new instance of {@code CostumeDataHolder}.<br>
+	 * This constructor initializes the holder using data from a {@code StatSet}.
+	 * @param statSet The {@code StatSet} containing the costume attributes.
 	 */
 	public CostumeDataHolder(StatSet statSet)
 	{
@@ -41,8 +45,9 @@ public class CostumeDataHolder
 	}
 	
 	/**
-	 * Gets the ID of the costume.
-	 * @return the ID of the costume
+	 * Retrieves the unique identifier for this costume.<br>
+	 * This value is used to identify the specific costume in the system.
+	 * @return the {@code int} ID of the costume.
 	 */
 	public int getId()
 	{
@@ -50,9 +55,10 @@ public class CostumeDataHolder
 	}
 	
 	/**
-	 * Gets the value of a specific attribute for the costume.
-	 * @param attributeName the name of the attribute
-	 * @return the value of the attribute, or null if the attribute does not exist
+	 * Retrieves a specific attribute value as a {@code String}.<br>
+	 * This method looks up the name provided in the internal {@code StatSet}.
+	 * @param attributeName The name of the attribute to retrieve.
+	 * @return The string value of the attribute, or {@code null} if it does not exist.
 	 */
 	public String getAttribute(String attributeName)
 	{

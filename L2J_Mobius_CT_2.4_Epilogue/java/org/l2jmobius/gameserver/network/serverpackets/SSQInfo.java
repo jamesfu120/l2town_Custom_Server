@@ -22,13 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Changes the sky color depending on the outcome of the Seven Signs competition.
+ * This packet updates the client's sky color based on the result of the {@code SevenSigns} competition.<br>
+ * It ensures that the visual environment reflects the current state of the event.
  * @author Tempy
  */
 public class SSQInfo extends ServerPacket
 {
 	private int _state = 0;
 	
+	/**
+	 * Initializes a new {@code SSQInfo} object.<br>
+	 * This constructor determines the competition state based on the Seven Signs results.<br>
+	 * It checks if the seal validation period is active to set the internal state.
+	 */
 	public SSQInfo()
 	{
 		final int compWinner = SevenSigns.getInstance().getCabalHighestScore();
@@ -45,6 +51,11 @@ public class SSQInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code SSQInfo} object.<br>
+	 * Sets the internal state of the packet.
+	 * @param state The integer value representing the competition outcome.
+	 */
 	public SSQInfo(int state)
 	{
 		_state = state;

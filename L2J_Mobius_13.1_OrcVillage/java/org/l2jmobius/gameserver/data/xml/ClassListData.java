@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ClassInfoHolder;
 
 /**
- * Loads and manages the list of player classes and their associated information.
+ * This class loads and manages the list of player classes and their associated information.<br>
+ * It parses data from XML files to populate {@code ClassInfoHolder} objects.
  * @author Zoey76, Mobius
  */
 public class ClassListData implements IXmlReader
@@ -42,11 +43,20 @@ public class ClassListData implements IXmlReader
 	
 	private final Map<PlayerClass, ClassInfoHolder> _classData = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code ClassListData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected ClassListData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the player class data from the XML file.<br>
+	 * This method clears existing data before parsing the new configuration.<br>
+	 * It logs the total number of classes loaded into the {@code _classData} map.
+	 */
 	@Override
 	public void load()
 	{
@@ -55,6 +65,13 @@ public class ClassListData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _classData.size() + " class data.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate class data.<br>
+	 * This method reads information from an XML file and stores it in a map.<br>
+	 * It identifies each player class by its unique ID.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -69,8 +86,9 @@ public class ClassListData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the complete map of all player classes and their associated information.
-	 * @return an unmodifiable map containing all class data, where keys are {@link PlayerClass} enum values and values are their corresponding {@link ClassInfoHolder} objects
+	 * Retrieves the complete list of loaded player classes.<br>
+	 * Each {@code PlayerClass} is mapped to its corresponding {@code ClassInfoHolder}.
+	 * @return A {@code Map} containing all available class data.
 	 */
 	public Map<PlayerClass, ClassInfoHolder> getClassList()
 	{
@@ -78,9 +96,10 @@ public class ClassListData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the class information for a specific {@link PlayerClass}.
-	 * @param playerClass the class identifier as a {@link PlayerClass} enum value
-	 * @return the {@link ClassInfoHolder} containing information about the specified class, or {@code null} if the class is not found
+	 * Retrieves the information holder for a specific player class.<br>
+	 * This method looks up the data based on the provided {@code PlayerClass}.
+	 * @param playerClass The {@code PlayerClass} to look up.
+	 * @return The {@code ClassInfoHolder} associated with the class, or {@code null} if not found.
 	 */
 	public ClassInfoHolder getClass(PlayerClass playerClass)
 	{
@@ -88,9 +107,10 @@ public class ClassListData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the class information for a specific class ID.
-	 * @param classId the numeric identifier of the class
-	 * @return the {@link ClassInfoHolder} containing information about the specified class, or {@code null} if the class ID is invalid or not found
+	 * Retrieves the information for a specific player class.<br>
+	 * It uses the provided {@code classId} to find the correct data.
+	 * @param classId The unique identifier of the class.
+	 * @return The {@code ClassInfoHolder} associated with the ID, or {@code null} if not found.
 	 */
 	public ClassInfoHolder getClass(int classId)
 	{
@@ -98,6 +118,12 @@ public class ClassListData implements IXmlReader
 		return (id != null) ? _classData.get(id) : null;
 	}
 	
+	/**
+	 * Provides the global instance of {@code ClassListData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access class data from anywhere in the application.
+	 * @return The single instance of {@code ClassListData}.
+	 */
 	public static ClassListData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

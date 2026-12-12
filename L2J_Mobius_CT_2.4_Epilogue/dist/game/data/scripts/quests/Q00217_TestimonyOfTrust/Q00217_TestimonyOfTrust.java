@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00217_TestimonyOfTrust;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Testimony Of Trust (217)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00217_TestimonyOfTrust extends Quest
 {
@@ -156,7 +160,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 			{
 				if (hasQuestItems(player, LETTER_TO_ELF))
 				{
-					takeItems(player, LETTER_TO_ELF, 1);
+					takeItems(player, LETTER_TO_ELF, -1);
 					giveItems(player, ORDER_OF_ASTERIOS, 1);
 					qs.setMemoState(2);
 					qs.setCond(2, true);
@@ -168,7 +172,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 			{
 				if (hasQuestItems(player, LETTER_TO_DARKELF))
 				{
-					takeItems(player, LETTER_TO_DARKELF, 1);
+					takeItems(player, LETTER_TO_DARKELF, -1);
 					giveItems(player, LETTER_OF_THIFIELL, 1);
 					qs.setMemoState(5);
 					qs.setCond(5, true);
@@ -180,7 +184,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 			{
 				if (hasQuestItems(player, LETTER_TO_MANAKIA))
 				{
-					takeItems(player, LETTER_TO_MANAKIA, 1);
+					takeItems(player, LETTER_TO_MANAKIA, -1);
 					qs.setMemoState(11);
 					qs.setCond(14, true);
 					htmltext = event;
@@ -191,7 +195,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 			{
 				if (hasQuestItems(player, LETTER_TO_DWARF))
 				{
-					takeItems(player, LETTER_TO_DWARF, 1);
+					takeItems(player, LETTER_TO_DWARF, -1);
 					giveItems(player, LETTER_TO_NICHOLA, 1);
 					qs.setMemoState(15);
 					qs.setCond(18, true);
@@ -203,7 +207,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 			{
 				if (hasQuestItems(player, LETTER_TO_ORC))
 				{
-					takeItems(player, LETTER_TO_ORC, 1);
+					takeItems(player, LETTER_TO_ORC, -1);
 					giveItems(player, LETTER_TO_MANAKIA, 1);
 					qs.setMemoState(10);
 					qs.setCond(13, true);
@@ -215,7 +219,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 			{
 				if (hasQuestItems(player, LETTER_TO_NICHOLA))
 				{
-					takeItems(player, LETTER_TO_NICHOLA, 1);
+					takeItems(player, LETTER_TO_NICHOLA, -1);
 					giveItems(player, ORDER_OF_NICHOLA, 1);
 					qs.setMemoState(16);
 					qs.setCond(19, true);
@@ -229,7 +233,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 				{
 					giveItems(player, LETTER_TO_DWARF, 1);
 					giveItems(player, LETTER_TO_ORC, 1);
-					takeItems(player, LETTER_TO_SERESIN, 1);
+					takeItems(player, LETTER_TO_SERESIN, -1);
 					qs.setMemoState(9);
 					qs.setCond(12, true);
 					htmltext = event;
@@ -409,7 +413,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 					if (qs.isMemoState(11) && (getQuestItemsCount(killer, PARASITE_OF_LOTA) < 10))
 					{
 						giveItems(killer, PARASITE_OF_LOTA, 2);
-						if (getQuestItemsCount(killer, PARASITE_OF_LOTA) == 10)
+						if (getQuestItemsCount(killer, PARASITE_OF_LOTA) >= 10)
 						{
 							qs.setMemoState(12);
 							qs.setCond(15, true);
@@ -504,8 +508,8 @@ public class Q00217_TestimonyOfTrust extends Quest
 						if (hasQuestItems(player, SCROLL_OF_ELF_TRUST, SCROLL_OF_DARKELF_TRUST))
 						{
 							giveItems(player, LETTER_TO_SERESIN, 1);
-							takeItems(player, SCROLL_OF_DARKELF_TRUST, 1);
-							takeItems(player, SCROLL_OF_ELF_TRUST, 1);
+							takeItems(player, SCROLL_OF_DARKELF_TRUST, -1);
+							takeItems(player, SCROLL_OF_ELF_TRUST, -1);
 							qs.setMemoState(8);
 							qs.setCond(10, true);
 							htmltext = "30191-05.html";
@@ -515,8 +519,8 @@ public class Q00217_TestimonyOfTrust extends Quest
 					{
 						if (hasQuestItems(player, SCROLL_OF_DWARF_TRUST, SCROLL_OF_ORC_TRUST))
 						{
-							takeItems(player, SCROLL_OF_DWARF_TRUST, 1);
-							takeItems(player, SCROLL_OF_ORC_TRUST, 1);
+							takeItems(player, SCROLL_OF_DWARF_TRUST, -1);
+							takeItems(player, SCROLL_OF_ORC_TRUST, -1);
 							giveItems(player, RECOMMENDATION_OF_HOLLIN, 1);
 							qs.setMemoState(19);
 							qs.setCond(23, true);
@@ -543,7 +547,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 					{
 						giveAdena(player, 252212, true);
 						giveItems(player, MARK_OF_TRUST, 1);
-						addExpAndSp(player, 1390298, 92782);
+						addExpAndSp(player, 695149, 46391);
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
 						htmltext = "30031-01.html";
@@ -571,9 +575,9 @@ public class Q00217_TestimonyOfTrust extends Quest
 						if (hasQuestItems(player, BREATH_OF_WINDS, SEED_OF_VERDURE))
 						{
 							giveItems(player, SCROLL_OF_ELF_TRUST, 1);
-							takeItems(player, ORDER_OF_ASTERIOS, 1);
-							takeItems(player, BREATH_OF_WINDS, 1);
-							takeItems(player, SEED_OF_VERDURE, 1);
+							takeItems(player, ORDER_OF_ASTERIOS, -1);
+							takeItems(player, BREATH_OF_WINDS, -1);
+							takeItems(player, SEED_OF_VERDURE, -1);
 							qs.setMemoState(4);
 							qs.setCond(4, true);
 							htmltext = "30154-05.html";
@@ -596,13 +600,13 @@ public class Q00217_TestimonyOfTrust extends Quest
 					}
 					else if (memoState == 6)
 					{
-						if (hasQuestItems(player, ORDER_OF_CLAYTON) && ((getQuestItemsCount(player, STAKATO_ICHOR) + getQuestItemsCount(player, HONEY_DEW) + getQuestItemsCount(player, BASILISK_PLASMA)) == 3))
+						if (hasQuestItems(player, ORDER_OF_CLAYTON) && ((getQuestItemsCount(player, STAKATO_ICHOR) + getQuestItemsCount(player, HONEY_DEW) + getQuestItemsCount(player, BASILISK_PLASMA)) >= 3))
 						{
 							giveItems(player, SCROLL_OF_DARKELF_TRUST, 1);
 							takeItems(player, BASILISK_PLASMA, -1);
 							takeItems(player, HONEY_DEW, -1);
 							takeItems(player, STAKATO_ICHOR, -1);
-							takeItems(player, ORDER_OF_CLAYTON, 1);
+							takeItems(player, ORDER_OF_CLAYTON, -1);
 							qs.setMemoState(7);
 							qs.setCond(9, true);
 							htmltext = "30358-03.html";
@@ -624,7 +628,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 					{
 						if (hasQuestItems(player, LETTER_OF_THIFIELL))
 						{
-							takeItems(player, LETTER_OF_THIFIELL, 1);
+							takeItems(player, LETTER_OF_THIFIELL, -1);
 							giveItems(player, ORDER_OF_CLAYTON, 1);
 							qs.setMemoState(6);
 							qs.setCond(6, true);
@@ -657,7 +661,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 					}
 					else if (memoState == 12)
 					{
-						if (getQuestItemsCount(player, PARASITE_OF_LOTA) == 10)
+						if (getQuestItemsCount(player, PARASITE_OF_LOTA) >= 10)
 						{
 							takeItems(player, PARASITE_OF_LOTA, -1);
 							giveItems(player, LETTER_OF_MANAKIA, 1);
@@ -714,7 +718,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 					else if (memoState == 13)
 					{
 						giveItems(player, SCROLL_OF_ORC_TRUST, 1);
-						takeItems(player, LETTER_OF_MANAKIA, 1);
+						takeItems(player, LETTER_OF_MANAKIA, -1);
 						qs.setMemoState(14);
 						qs.setCond(17, true);
 						htmltext = "30565-04.html";
@@ -742,8 +746,8 @@ public class Q00217_TestimonyOfTrust extends Quest
 						}
 						else
 						{
-							takeItems(player, ORDER_OF_NICHOLA, 1);
-							takeItems(player, HEART_OF_PORTA, 1);
+							takeItems(player, ORDER_OF_NICHOLA, -1);
+							takeItems(player, HEART_OF_PORTA, -1);
 							qs.setMemoState(17);
 							qs.setCond(21, true);
 							htmltext = "30621-04.html";

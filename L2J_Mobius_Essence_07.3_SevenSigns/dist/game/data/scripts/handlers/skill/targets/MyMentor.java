@@ -25,17 +25,35 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * Target my mentor.
+ * This class handles the logic for targeting a player's mentor.<br>
+ * It allows skills to be cast specifically on the {@code Mentee}'s assigned mentor.
  * @author Nik
  */
 public class MyMentor implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.MY_MENTOR} value.
+	 * @return The {@code TargetType} enum constant for this handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.MY_MENTOR;
 	}
 	
+	/**
+	 * Determines the target object for a skill based on the player's mentor.<br>
+	 * It checks if the {@code creature} is a player and retrieves their mentor.<br>
+	 * If no mentor exists, it returns {@code null}.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to bypass normal usage requirements.
+	 * @param dontMove Whether to prevent the character from moving during the action.
+	 * @param sendMessage Whether to send a message to the player.
+	 * @return The {@code WorldObject} of the mentor, or {@code null} if none is found.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

@@ -80,6 +80,11 @@ public class Q10297_GrandOpeningComeToOurPub extends Quest
 			}
 			case "34180-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

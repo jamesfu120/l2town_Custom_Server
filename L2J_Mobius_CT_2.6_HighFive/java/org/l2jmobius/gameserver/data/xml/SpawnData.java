@@ -26,776 +26,589 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ScheduledFuture;
+import java.util.function.Predicate;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
+import org.l2jmobius.commons.config.ThreadConfig;
+import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
-import org.l2jmobius.gameserver.data.SpawnGroupTable;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.actor.holders.npc.ChanceLocation;
+import org.l2jmobius.gameserver.entity.actor.holders.npc.MinionHolder;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
-import org.l2jmobius.gameserver.entity.spawns.SpawnGroupEntry;
-import org.l2jmobius.gameserver.entity.spawns.SpawnSelection;
+import org.l2jmobius.gameserver.entity.spawns.SpawnTemplate;
 import org.l2jmobius.gameserver.entity.zone.ZoneForm;
 import org.l2jmobius.gameserver.entity.zone.form.ZoneCuboid;
 import org.l2jmobius.gameserver.entity.zone.form.ZoneCylinder;
 import org.l2jmobius.gameserver.entity.zone.form.ZoneNPoly;
-import org.l2jmobius.gameserver.entity.zone.type.NpcSpawnTerritory;
-import org.l2jmobius.gameserver.managers.DayNightSpawnManager;
-import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.taskmanagers.SpawnGroupTaskManager;
+import org.l2jmobius.gameserver.entity.zone.type.BannedSpawnTerritory;
+import org.l2jmobius.gameserver.entity.zone.type.SpawnTerritory;
+import org.l2jmobius.gameserver.interfaces.IParameterized;
+import org.l2jmobius.gameserver.interfaces.ITerritorized;
+import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Mobius
+ * This class handles the loading and parsing of spawn data from XML files.<br>
+ * It provides the necessary logic to initialize {@code SpawnTemplate} objects into the game world.
+ * @author UnAfraid, Mobius
  */
 public class SpawnData implements IXmlReader
 {
-	private static final Logger LOGGER = Logger.getLogger(SpawnData.class.getName());
+	protected static final Logger LOGGER = Logger.getLogger(SpawnData.class.getName());
 	
 	private static final String OTHER_XML_FOLDER = "data/spawns/Others";
+	private static final Pattern COUNT_PATTERN = Pattern.compile("count=\"(\\d+)\"");
 	
-	private final Map<Integer, String> _spawnTemplates = new ConcurrentHashMap<>();
-	private final Set<String> _parsedFiles = ConcurrentHashMap.newKeySet();
-	private int _spawnCount = 0;
+	private final Collection<SpawnTemplate> _spawnTemplates = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Initializes a new instance of the {@code SpawnData} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected SpawnData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all spawn data from the configuration files.<br>
+	 * This method reads the {@code data/spawns} directory.<br>
+	 * It populates the internal collection of spawn templates.
+	 */
 	@Override
 	public void load()
 	{
-		_spawnTemplates.put(0, "None");
-		if (!DevelopmentConfig.NO_SPAWNS)
+		parseDatapackDirectory("data/spawns", true);
+		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _spawnTemplates.stream().flatMap(c -> c.getGroups().stream()).flatMap(c -> c.getSpawns().stream()).count() + " spawns");
+	}
+	
+	/**
+	 * Parses the provided {@code Document} to populate the internal spawn templates.<br>
+	 * It iterates through all {@code spawn} nodes within the {@code list} element.<br>
+	 * Any errors encountered during parsing are logged as warnings.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
+	@Override
+	public void parseDocument(Document document, File file)
+	{
+		forEach(document, "list", listNode -> forEach(listNode, "spawn", spawnNode ->
 		{
-			// Reloading must not accumulate: groups respawn from scratch and pending replacements die with them.
-			// Group slots are swept by iterator, their mutated coordinates make hash based removal unreliable.
-			_spawnCount = 0;
-			_parsedFiles.clear();
-			for (Set<Spawn> spawns : SpawnTable.getInstance().getSpawnTable().values())
+			try
 			{
-				final Iterator<Spawn> iterator = spawns.iterator();
-				while (iterator.hasNext())
+				parseSpawn(spawnNode, file, _spawnTemplates);
+			}
+			catch (Exception e)
+			{
+				LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while processing spawn in file: " + file.getAbsolutePath(), e);
+			}
+		}));
+	}
+	
+	/**
+	 * Parses a spawn node from an XML file and adds it to the collection.<br>
+	 * This method creates a new {@code SpawnTemplate} based on the provided node.<br>
+	 * It processes nested elements like territories, groups, and NPCs.
+	 * @param spawnsNode The {@code Node} containing the spawn data.
+	 * @param file The {@code File} where the XML is located.
+	 * @param spawns The {@code Collection} of {@code SpawnTemplate} objects to populate.
+	 */
+	public void parseSpawn(Node spawnsNode, File file, Collection<SpawnTemplate> spawns)
+	{
+		final SpawnTemplate spawnTemplate = new SpawnTemplate(new StatSet(parseAttributes(spawnsNode)), file);
+		SpawnGroup defaultGroup = null;
+		for (Node innerNode = spawnsNode.getFirstChild(); innerNode != null; innerNode = innerNode.getNextSibling())
+		{
+			switch (innerNode.getNodeName())
+			{
+				case "territories":
 				{
-					if (iterator.next().getGroup() != null)
+					parseTerritories(innerNode, spawnTemplate.getFile(), spawnTemplate);
+					break;
+				}
+				case "group":
+				{
+					parseGroup(innerNode, spawnTemplate);
+					break;
+				}
+				case "npc":
+				{
+					if (defaultGroup == null)
 					{
-						iterator.remove();
+						defaultGroup = new SpawnGroup(StatSet.EMPTY_STATSET);
 					}
+					
+					parseNpc(innerNode, spawnTemplate, defaultGroup);
+					break;
+				}
+				case "parameters":
+				{
+					parseParameters(innerNode, spawnTemplate);
+					break;
+				}
+			}
+		}
+		
+		// Add the default group if it was populated.
+		if (defaultGroup != null)
+		{
+			spawnTemplate.addGroup(defaultGroup);
+		}
+		
+		spawns.add(spawnTemplate);
+	}
+	
+	/**
+	 * Parses territory data from an XML node.<br>
+	 * This method identifies different shapes like Cuboid, NPoly, and Cylinder.<br>
+	 * It adds the resulting territories or banned territories to the provided template.
+	 * @param innerNode The {@code Node} containing the territory definitions.
+	 * @param file The {@code File} source of the XML data.
+	 * @param spawnTemplate The {@code ITerritorized} template to update with new data.
+	 */
+	private void parseTerritories(Node innerNode, File file, ITerritorized spawnTemplate)
+	{
+		forEach(innerNode, IXmlReader::isNode, territoryNode ->
+		{
+			final NamedNodeMap territoryAttrs = territoryNode.getAttributes();
+			final String name = parseString(territoryAttrs, "name", file.getName() + "_" + (spawnTemplate.getTerritories().size() + 1));
+			final int minZ = parseInteger(territoryAttrs, "minZ");
+			final int maxZ = parseInteger(territoryAttrs, "maxZ");
+			final List<Integer> xNodes = new ArrayList<>();
+			final List<Integer> yNodes = new ArrayList<>();
+			
+			// Iterate over each "node" element within the territory.
+			forEach(territoryNode, "node", node ->
+			{
+				final NamedNodeMap nodeAttrs = node.getAttributes();
+				xNodes.add(parseInteger(nodeAttrs, "x"));
+				yNodes.add(parseInteger(nodeAttrs, "y"));
+			});
+			
+			final int[] x = xNodes.stream().mapToInt(Integer::valueOf).toArray();
+			final int[] y = yNodes.stream().mapToInt(Integer::valueOf).toArray();
+			
+			// Determine the ZoneForm based on the "shape" attribute.
+			ZoneForm zoneForm = null;
+			final String zoneShape = parseString(territoryAttrs, "shape", "NPoly");
+			switch (zoneShape)
+			{
+				case "Cuboid":
+				{
+					zoneForm = new ZoneCuboid(x[0], x[1], y[0], y[1], minZ, maxZ);
+					break;
+				}
+				case "NPoly":
+				{
+					zoneForm = new ZoneNPoly(x, y, minZ, maxZ);
+					break;
+				}
+				case "Cylinder":
+				{
+					final int zoneRad = Integer.parseInt(territoryAttrs.getNamedItem("rad").getNodeValue());
+					zoneForm = new ZoneCylinder(x[0], y[0], minZ, maxZ, zoneRad);
+					break;
 				}
 			}
 			
-			SpawnGroupTable.getInstance().clear();
-			SpawnGroupTaskManager.getInstance().clear();
-			
-			LOGGER.info(getClass().getSimpleName() + ": Initializing spawns...");
-			parseDatapackDirectory("data/spawns", true);
-			checkMissingFiles(new File(".", "data/spawns"));
-			for (SpawnGroup group : SpawnGroupTable.getInstance().getGroups())
+			// Add the territory or banned territory to spawnTemplate.
+			switch (territoryNode.getNodeName())
 			{
-				_spawnCount += group.initialSpawn();
+				case "territory":
+				{
+					spawnTemplate.addTerritory(new SpawnTerritory(name, zoneForm));
+					break;
+				}
+				case "banned_territory":
+				{
+					spawnTemplate.addBannedTerritory(new BannedSpawnTerritory(name, zoneForm));
+					break;
+				}
 			}
-			
-			if (!SpawnGroupTable.getInstance().getGroups().isEmpty())
-			{
-				LOGGER.info(getClass().getSimpleName() + ": " + SpawnGroupTable.getInstance().getGroups().size() + " spawn groups initialized.");
-			}
-			
-			LOGGER.info(getClass().getSimpleName() + ": " + _parsedFiles.size() + " spawn files parsed.");
-			LOGGER.info(getClass().getSimpleName() + ": " + _spawnCount + " spawns have been initialized!");
-		}
+		});
 	}
 	
 	/**
-	 * Reports datapack files that were silently omitted by XML validation errors.
-	 * @param directory the directory to verify recursively
+	 * Parses a group node from an XML file.<br>
+	 * This method creates a new {@code SpawnGroup} based on attributes.<br>
+	 * It then processes child nodes to define territories and NPCs.<br>
+	 * Finally, it adds the completed group to the provided {@code SpawnTemplate}.
+	 * @param n The current XML node representing the group.
+	 * @param spawnTemplate The template where the new group will be added.
 	 */
-	private void checkMissingFiles(File directory)
+	private void parseGroup(Node n, SpawnTemplate spawnTemplate)
 	{
-		final File[] files = directory.listFiles();
-		if (files == null)
-		{
-			return;
-		}
+		// Initialize SpawnGroup with parsed attributes.
+		final SpawnGroup group = new SpawnGroup(new StatSet(parseAttributes(n)));
 		
-		for (File file : files)
+		// Iterate over each child element within the "group" node.
+		forEach(n, IXmlReader::isNode, npcNode ->
 		{
-			if (file.isDirectory())
+			switch (npcNode.getNodeName())
 			{
-				checkMissingFiles(file);
+				case "territories":
+				{
+					parseTerritories(npcNode, spawnTemplate.getFile(), group);
+					break;
+				}
+				case "npc":
+				{
+					parseNpc(npcNode, spawnTemplate, group);
+					break;
+				}
 			}
-			else if (file.getName().toLowerCase().endsWith(".xml") && !_parsedFiles.contains(file.getAbsolutePath()))
-			{
-				LOGGER.severe(getClass().getSimpleName() + ": " + file.getPath() + " was not parsed!");
-			}
-		}
+		});
+		
+		// Add the group to the spawnTemplate.
+		spawnTemplate.addGroup(group);
 	}
 	
 	/**
-	 * Verifies if the template exists and it's spawnable.
-	 * @param npcId the NPC ID
-	 * @return {@code true} if the NPC ID belongs to an spawnable tempalte, {@code false} otherwise
+	 * Parses an NPC node from XML and creates a corresponding {@code NpcSpawnTemplate}.<br>
+	 * It validates the NPC ID and type before parsing nested elements like parameters, minions, or locations.<br>
+	 * The resulting template is added to the provided {@code SpawnGroup} if all checks pass.
+	 * @param n The XML node containing the NPC data.
+	 * @param spawnTemplate The parent template associated with this spawn.
+	 * @param group The group where the new NPC template will be stored.
 	 */
-	private boolean checkTemplate(int npcId)
+	private void parseNpc(Node n, SpawnTemplate spawnTemplate, SpawnGroup group)
 	{
-		final NpcTemplate npcTemplate = NpcData.getInstance().getTemplate(npcId);
-		if (npcTemplate == null)
+		// Initialize the NpcSpawnTemplate.
+		final NpcSpawnTemplate npcTemplate = new NpcSpawnTemplate(spawnTemplate, group, new StatSet(parseAttributes(n)));
+		final int npcId = npcTemplate.getId();
+		final NpcTemplate template = NpcData.getInstance().getTemplate(npcId);
+		
+		if (template == null)
 		{
 			// Log a warning for invalid NPC IDs outside the fake player range [80000, 89999].
 			// This hardcoded check provides a resource-constrained solution to prevent unnecessary logging.
 			if (FakePlayersConfig.FAKE_PLAYERS_ENABLED || ((npcId < 80000) && (npcId > 89999)))
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": Requested spawn for non-existing NPC: " + npcId + ".");
+				LOGGER.warning(getClass().getSimpleName() + ": Requested spawn for non-existing NPC: " + npcId + " in file: " + spawnTemplate.getFile().getName());
 			}
-			
-			return false;
+			return;
 		}
 		
-		if (npcTemplate.isType("SiegeGuard") || npcTemplate.isType("RaidBoss"))
+		// Validate NPC type.
+		if (template.isType("Servitor") || template.isType("Pet"))
 		{
-			// Do not spawn.
-			return false;
+			LOGGER.warning(getClass().getSimpleName() + ": Requested spawn for " + template.getType() + " " + template.getName() + "(" + npcId + ") in file: " + spawnTemplate.getFile().getName());
+			return;
 		}
 		
-		if (!FakePlayersConfig.FAKE_PLAYERS_ENABLED && npcTemplate.isFakePlayer())
+		if (!FakePlayersConfig.FAKE_PLAYERS_ENABLED && template.isFakePlayer())
 		{
-			return false;
+			return;
 		}
 		
-		return true;
+		// Iterate through child elements of the NPC node.
+		for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
+		{
+			final String childName = d.getNodeName();
+			if ("parameters".equalsIgnoreCase(childName))
+			{
+				parseParameters(d, npcTemplate);
+			}
+			else if ("minions".equalsIgnoreCase(childName))
+			{
+				parseMinions(d, npcTemplate);
+			}
+			else if ("locations".equalsIgnoreCase(childName))
+			{
+				parseLocations(d, npcTemplate);
+			}
+		}
+		
+		// Add NPC template to the group.
+		group.addSpawn(npcTemplate);
 	}
 	
-	@Override
-	public void parseDocument(Document document, File file)
+	/**
+	 * Parses specific configuration nodes into a {@code StatSet}.<br>
+	 * It extracts parameters, skills, locations, and minions from the XML.<br>
+	 * The resulting data is then applied to the provided {@code npcTemplate}.
+	 * @param node The {@code Node} containing the parameter definitions.
+	 * @param npcTemplate The {@code IParameterized} template to receive the parsed parameters.
+	 */
+	private void parseParameters(Node node, IParameterized<StatSet> npcTemplate)
 	{
-		_parsedFiles.add(file.getAbsolutePath());
-		
-		NamedNodeMap attrs;
-		for (Node list = document.getFirstChild(); list != null; list = list.getNextSibling())
+		final Map<String, Object> parameters = new HashMap<>();
+		for (Node parameterNode = node.getFirstChild(); parameterNode != null; parameterNode = parameterNode.getNextSibling())
 		{
-			if (list.getNodeName().equalsIgnoreCase("list"))
+			NamedNodeMap attributes = parameterNode.getAttributes();
+			switch (parameterNode.getNodeName().toLowerCase())
 			{
-				attrs = list.getAttributes();
-				
-				// Skip disabled spawnlists.
-				if (!Boolean.parseBoolean(attrs.getNamedItem("enabled").getNodeValue()))
+				case "param":
 				{
-					continue;
+					parameters.put(parseString(attributes, "name"), parseString(attributes, "value"));
+					break;
 				}
-				
-				for (Node param = list.getFirstChild(); param != null; param = param.getNextSibling())
+				case "skill":
 				{
-					attrs = param.getAttributes();
-					if (param.getNodeName().equalsIgnoreCase("spawn"))
+					parameters.put(parseString(attributes, "name"), new SkillHolder(parseInteger(attributes, "id"), parseInteger(attributes, "level")));
+					break;
+				}
+				case "location":
+				{
+					parameters.put(parseString(attributes, "name"), new Location(parseInteger(attributes, "x"), parseInteger(attributes, "y"), parseInteger(attributes, "z"), parseInteger(attributes, "heading", 0)));
+					break;
+				}
+				case "minions":
+				{
+					final List<MinionHolder> minions = new ArrayList<>(1);
+					for (Node minionNode = parameterNode.getFirstChild(); minionNode != null; minionNode = minionNode.getNextSibling())
 					{
-						String territoryName = null;
-						String spawnName = null;
-						Map<String, Integer> map = null;
-						
-						// Check, if spawn name specified.
-						if (attrs.getNamedItem("name") != null)
+						if (minionNode.getNodeName().equalsIgnoreCase("npc"))
 						{
-							spawnName = parseString(attrs, "name");
-						}
-						
-						// Check, if spawn territory specified.
-						if (attrs.getNamedItem("zone") != null)
-						{
-							territoryName = parseString(attrs, "zone");
-						}
-						
-						// Check, if a territory list is specified. Only spawn groups use it, one slot per territory.
-						String[] territoryNames = null;
-						if (attrs.getNamedItem("zones") != null)
-						{
-							if (territoryName != null)
-							{
-								LOGGER.warning(getClass().getSimpleName() + ": zone and zones are exclusive, ignoring zones in " + file.getName());
-							}
-							else
-							{
-								territoryNames = parseString(attrs, "zones").split(";");
-								territoryName = territoryNames[0];
-							}
-						}
-						
-						// Check, if entry selection specified. Blocks without it keep the default spawning path.
-						SpawnGroup group = null;
-						if (attrs.getNamedItem("selection") != null)
-						{
-							final String selectionValue = parseString(attrs, "selection");
-							final SpawnSelection selection;
-							if ("random".equalsIgnoreCase(selectionValue))
-							{
-								selection = SpawnSelection.RANDOM;
-							}
-							else if ("randomFill".equalsIgnoreCase(selectionValue))
-							{
-								selection = SpawnSelection.RANDOM_FILL;
-							}
-							else
-							{
-								if (!"all".equalsIgnoreCase(selectionValue))
-								{
-									LOGGER.warning(getClass().getSimpleName() + ": Unknown selection \"" + selectionValue + "\" in " + file.getName() + ", using all.");
-								}
-								
-								selection = SpawnSelection.ALL;
-							}
-							
-							int maximumNpc = attrs.getNamedItem("maximumNpc") != null ? parseInteger(attrs, "maximumNpc") : 0;
-							if ((selection == SpawnSelection.RANDOM) && (maximumNpc > 0))
-							{
-								// Retail random_spawn never reads the cap, accepting it silently would suggest otherwise.
-								LOGGER.warning(getClass().getSimpleName() + ": maximumNpc is not read by random selection, ignoring it in " + file.getName());
-								maximumNpc = 0;
-							}
-							
-							if ((selection == SpawnSelection.RANDOM_FILL) && (maximumNpc <= 0))
-							{
-								LOGGER.warning(getClass().getSimpleName() + ": randomFill requires maximumNpc, the group in " + file.getName() + " will spawn nothing.");
-							}
-							
-							final String groupName = spawnName != null ? spawnName : (territoryName != null ? territoryName : file.getName());
-							group = new SpawnGroup(groupName, selection, maximumNpc);
-							SpawnGroupTable.getInstance().addGroup(group);
-						}
-						else if (territoryNames != null)
-						{
-							LOGGER.warning(getClass().getSimpleName() + ": zones requires an entry selection, using only the first territory in " + file.getName());
-							territoryNames = null;
-						}
-						
-						for (Node npctag = param.getFirstChild(); npctag != null; npctag = npctag.getNextSibling())
-						{
-							attrs = npctag.getAttributes();
-							
-							// Check if there are any AI parameters.
-							if (npctag.getNodeName().equalsIgnoreCase("AIData"))
-							{
-								attrs = npctag.getAttributes();
-								if (map == null)
-								{
-									map = new HashMap<>();
-								}
-								
-								for (Node c = npctag.getFirstChild(); c != null; c = c.getNextSibling())
-								{
-									// Skip odd nodes.
-									if (c.getNodeName().equals("#text"))
-									{
-										continue;
-									}
-									
-									int val;
-									switch (c.getNodeName())
-									{
-										case "disableRandomAnimation":
-										case "disableRandomWalk":
-										{
-											val = Boolean.parseBoolean(c.getTextContent()) ? 1 : 0;
-											break;
-										}
-										default:
-										{
-											val = Integer.parseInt(c.getTextContent());
-										}
-									}
-									
-									map.put(c.getNodeName(), val);
-								}
-							}
-							// Check for NPC spawn territories.
-							else if (npctag.getNodeName().equalsIgnoreCase("territory"))
-							{
-								// Territories can declare their own name, defaulting to the block zone.
-								final String declaredName = attrs.getNamedItem("name") != null ? parseString(attrs, "name") : territoryName;
-								if (ZoneManager.getInstance().spawnTerritoryExists(declaredName))
-								{
-									continue;
-								}
-								
-								final int minZ = parseInteger(attrs, "minZ");
-								final int maxZ = parseInteger(attrs, "maxZ");
-								final String zoneShape = parseString(attrs, "shape", "NPoly");
-								
-								final List<int[]> rs = new ArrayList<>();
-								int[][] coords;
-								ZoneForm zoneForm = null;
-								try
-								{
-									for (Node c = npctag.getFirstChild(); c != null; c = c.getNextSibling())
-									{
-										if ("node".equalsIgnoreCase(c.getNodeName()))
-										{
-											attrs = c.getAttributes();
-											final int[] point = new int[2];
-											point[0] = parseInteger(attrs, "x");
-											point[1] = parseInteger(attrs, "y");
-											rs.add(point);
-										}
-									}
-									
-									coords = rs.toArray(new int[0][2]);
-									rs.clear();
-									
-									if ((coords == null) || (coords.length == 0))
-									{
-										LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: missing data for spawn territory: " + declaredName + " XML file: " + file.getName());
-										continue;
-									}
-									
-									// Create this zone. Parsing for cuboids is a bit different than for other polygons cuboids need exactly 2 points to be defined.
-									// Other polygons need at least 3 (one per vertex).
-									if (zoneShape.equalsIgnoreCase("Cuboid"))
-									{
-										if (coords.length == 2)
-										{
-											zoneForm = new ZoneCuboid(coords[0][0], coords[1][0], coords[0][1], coords[1][1], minZ, maxZ);
-										}
-										else
-										{
-											LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Missing cuboid vertex data for territory: " + declaredName + " in file: " + file.getName());
-											continue;
-										}
-									}
-									else if (zoneShape.equalsIgnoreCase("NPoly"))
-									{
-										// nPoly needs to have at least 3 vertices.
-										if (coords.length > 2)
-										{
-											final int[] aX = new int[coords.length];
-											final int[] aY = new int[coords.length];
-											for (int i = 0; i < coords.length; i++)
-											{
-												aX[i] = coords[i][0];
-												aY[i] = coords[i][1];
-											}
-											
-											zoneForm = new ZoneNPoly(aX, aY, minZ, maxZ);
-										}
-										else
-										{
-											LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Bad data for territory: " + declaredName + " in file: " + file.getName());
-											continue;
-										}
-									}
-									else if (zoneShape.equalsIgnoreCase("Cylinder"))
-									{
-										// A Cylinder zone requires a center point at x,y and a radius.
-										final int zoneRad = Integer.parseInt(attrs.getNamedItem("rad").getNodeValue());
-										if ((coords.length == 1) && (zoneRad > 0))
-										{
-											zoneForm = new ZoneCylinder(coords[0][0], coords[0][1], minZ, maxZ, zoneRad);
-										}
-										else
-										{
-											LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Bad data for territory: " + declaredName + " in file: " + file.getName());
-											continue;
-										}
-									}
-									else
-									{
-										LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Unknown shape: \"" + zoneShape + "\"  for territory: " + declaredName + " in file: " + file.getName());
-										continue;
-									}
-								}
-								catch (Exception e)
-								{
-									LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": SpawnTable: Failed to load territory " + declaredName + " coordinates: " + e.getMessage(), e);
-								}
-								
-								ZoneManager.getInstance().addSpawnTerritory(declaredName, new NpcSpawnTerritory(declaredName, zoneForm));
-							}
-							// Check for NPC banned spawn territories.
-							else if (npctag.getNodeName().equalsIgnoreCase("banned_territory"))
-							{
-								if (!ZoneManager.getInstance().spawnTerritoryExists(territoryName))
-								{
-									LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: banned_territory " + territoryName + " must be set after normal territory.");
-									continue;
-								}
-								
-								final int minZ = parseInteger(attrs, "minZ");
-								final int maxZ = parseInteger(attrs, "maxZ");
-								final String zoneShape = parseString(attrs, "shape", "NPoly");
-								
-								final List<int[]> rs = new ArrayList<>();
-								int[][] coords;
-								ZoneForm zoneForm = null;
-								try
-								{
-									for (Node c = npctag.getFirstChild(); c != null; c = c.getNextSibling())
-									{
-										if ("node".equalsIgnoreCase(c.getNodeName()))
-										{
-											attrs = c.getAttributes();
-											final int[] point = new int[2];
-											point[0] = parseInteger(attrs, "x");
-											point[1] = parseInteger(attrs, "y");
-											rs.add(point);
-										}
-									}
-									
-									coords = rs.toArray(new int[0][2]);
-									rs.clear();
-									
-									if ((coords == null) || (coords.length == 0))
-									{
-										LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: missing data for spawn banned_territory: " + territoryName + " XML file: " + file.getName());
-										continue;
-									}
-									
-									// Create this zone. Parsing for cuboids is a bit different than for other polygons cuboids need exactly 2 points to be defined.
-									// Other polygons need at least 3 (one per vertex).
-									if (zoneShape.equalsIgnoreCase("Cuboid"))
-									{
-										if (coords.length == 2)
-										{
-											zoneForm = new ZoneCuboid(coords[0][0], coords[1][0], coords[0][1], coords[1][1], minZ, maxZ);
-										}
-										else
-										{
-											LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Missing cuboid vertex data for banned_territory: " + territoryName + " in file: " + file.getName());
-											continue;
-										}
-									}
-									else if (zoneShape.equalsIgnoreCase("NPoly"))
-									{
-										// nPoly needs to have at least 3 vertices.
-										if (coords.length > 2)
-										{
-											final int[] aX = new int[coords.length];
-											final int[] aY = new int[coords.length];
-											for (int i = 0; i < coords.length; i++)
-											{
-												aX[i] = coords[i][0];
-												aY[i] = coords[i][1];
-											}
-											
-											zoneForm = new ZoneNPoly(aX, aY, minZ, maxZ);
-										}
-										else
-										{
-											LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Bad data for banned_territory: " + territoryName + " in file: " + file.getName());
-											continue;
-										}
-									}
-									else if (zoneShape.equalsIgnoreCase("Cylinder"))
-									{
-										// A Cylinder zone requires a center point at x,y and a radius.
-										final int zoneRad = Integer.parseInt(attrs.getNamedItem("rad").getNodeValue());
-										if ((coords.length == 1) && (zoneRad > 0))
-										{
-											zoneForm = new ZoneCylinder(coords[0][0], coords[0][1], minZ, maxZ, zoneRad);
-										}
-										else
-										{
-											LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Bad data for banned_territory: " + territoryName + " in file: " + file.getName());
-											continue;
-										}
-									}
-									else
-									{
-										LOGGER.warning(getClass().getSimpleName() + ": SpawnTable: Unknown shape: \"" + zoneShape + "\"  for banned_territory: " + territoryName + " in file: " + file.getName());
-										continue;
-									}
-								}
-								catch (Exception e)
-								{
-									LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": SpawnTable: Failed to load banned_territory " + territoryName + " coordinates: " + e.getMessage(), e);
-								}
-								
-								ZoneManager.getInstance().getSpawnTerritory(territoryName).addBannedTerritory(zoneForm);
-							}
-							// Check for NPC spawns.
-							else if (npctag.getNodeName().equalsIgnoreCase("npc"))
-							{
-								// Mandatory.
-								final int templateId = parseInteger(attrs, "id");
-								
-								// Avoid spawning unwanted spawns.
-								if (!checkTemplate(templateId))
-								{
-									continue;
-								}
-								
-								// Coordinates are optional, if territory is specified; mandatory otherwise.
-								int x = 0;
-								int y = 0;
-								int z = 0;
-								
-								try
-								{
-									x = parseInteger(attrs, "x");
-									y = parseInteger(attrs, "y");
-									z = parseInteger(attrs, "z");
-								}
-								catch (NullPointerException npe)
-								{
-									// x, y, z can be unspecified, if this spawn is territory based, do nothing.
-								}
-								
-								if ((x == 0) && (y == 0) && (territoryName == null)) // Both coordinates and zone are unspecified.
-								{
-									LOGGER.warning("XML Spawnlist: Spawn could not be initialized, both coordinates and zone are unspecified for ID " + templateId);
-									continue;
-								}
-								
-								final Node countNode = attrs.getNamedItem("count");
-								final int count = countNode == null ? 1 : parseInteger(attrs, "count");
-								
-								final StatSet spawnInfo = new StatSet();
-								spawnInfo.set("npcTemplateid", templateId);
-								spawnInfo.set("x", x);
-								spawnInfo.set("y", y);
-								spawnInfo.set("z", z);
-								spawnInfo.set("territoryName", territoryName);
-								spawnInfo.set("spawnName", spawnName);
-								
-								// Trying to read optional parameters.
-								if (attrs.getNamedItem("heading") != null)
-								{
-									spawnInfo.set("heading", parseInteger(attrs, "heading"));
-								}
-								
-								if (attrs.getNamedItem("respawnDelay") != null)
-								{
-									spawnInfo.set("respawnDelay", parseInteger(attrs, "respawnDelay"));
-								}
-								
-								if (attrs.getNamedItem("respawnRandom") != null)
-								{
-									spawnInfo.set("respawnRandom", parseInteger(attrs, "respawnRandom"));
-								}
-								
-								if (attrs.getNamedItem("chaseRange") != null)
-								{
-									spawnInfo.set("chaseRange", parseInteger(attrs, "chaseRange"));
-								}
-								
-								if (attrs.getNamedItem("periodOfDay") != null)
-								{
-									final String period = attrs.getNamedItem("periodOfDay").getNodeValue();
-									if (period.equalsIgnoreCase("day") || period.equalsIgnoreCase("night"))
-									{
-										spawnInfo.set("periodOfDay", period.equalsIgnoreCase("day") ? 1 : 2);
-									}
-								}
-								
-								spawnInfo.set("fileName", file.getPath());
-								
-								// Group entries keep their count as the entry quota, one spawn slot per territory manages them.
-								if (group != null)
-								{
-									if (spawnInfo.getInt("periodOfDay", 0) != 0)
-									{
-										// No retail maker mixes rolling with the day night gate and DayNightSpawnManager bypasses decreaseCount.
-										LOGGER.warning(getClass().getSimpleName() + ": periodOfDay cannot be combined with an entry selection, skipping NPC " + templateId + " in " + file.getName());
-										continue;
-									}
-									
-									addGroupSpawn(group, spawnInfo, map, count, territoryNames);
-									continue;
-								}
-								
-								for (int i = 0; i < count; i++)
-								{
-									_spawnCount += addSpawn(spawnInfo, map);
-								}
-							}
+							attributes = minionNode.getAttributes();
+							minions.add(new MinionHolder(parseInteger(attributes, "id"), parseInteger(attributes, "count"), parseInteger(attributes, "max", 0), parseInteger(attributes, "respawnTime"), parseInteger(attributes, "weightPoint", 0)));
 						}
 					}
-				}
-			}
-		}
-	}
-	
-	/**
-	 * Creates NPC spawn
-	 * @param spawnInfo StatSet of spawn parameters
-	 * @param aiData Map of specific AI parameters for this spawn
-	 * @return count NPC instances, spawned by this spawn
-	 */
-	private int addSpawn(StatSet spawnInfo, Map<String, Integer> aiData)
-	{
-		Spawn spawnDat;
-		int ret = 0;
-		try
-		{
-			spawnDat = createSpawn(spawnInfo, aiData);
-			switch (spawnInfo.getInt("periodOfDay", 0))
-			{
-				case 0: // Default
-				{
-					ret += spawnDat.init();
-					break;
-				}
-				case 1: // Day
-				{
-					DayNightSpawnManager.getInstance().addDayCreature(spawnDat);
-					ret = 1;
-					break;
-				}
-				case 2: // Night
-				{
-					DayNightSpawnManager.getInstance().addNightCreature(spawnDat);
-					ret = 1;
+					
+					if (!minions.isEmpty())
+					{
+						parameters.put(parseString(parameterNode.getAttributes(), "name"), minions);
+					}
 					break;
 				}
 			}
-			
-			registerSpawn(spawnDat, spawnInfo.getString("fileName", "None"));
-		}
-		catch (Exception e)
-		{
-			// Problem with initializing spawn, go to next one.
-			LOGGER.log(Level.WARNING, "Spawn could not be initialized: " + e.getMessage(), e);
 		}
 		
-		return ret;
+		// Set the parameters on npcTemplate, or use EMPTY_STATSET if no parameters were parsed.
+		npcTemplate.setParameters(!parameters.isEmpty() ? new StatSet(Collections.unmodifiableMap(parameters)) : StatSet.EMPTY_STATSET);
 	}
 	
 	/**
-	 * Creates a spawn group entry backed by one spawn slot per territory and adds it to the group.<br>
-	 * Group slots never call {@link Spawn#init()}, the group performs the spawning itself.
-	 * @param group the spawn group the entry belongs to
-	 * @param spawnInfo StatSet of spawn parameters
-	 * @param aiData Map of specific AI parameters for this spawn
-	 * @param total the unit quota of the entry
-	 * @param territoryNames the territories of the group, {@code null} when the block declares a single zone
+	 * Parses the minion data from an XML node.<br>
+	 * This method adds new {@code MinionHolder} objects to the {@code NpcSpawnTemplate}.
+	 * @param n The XML {@code Node} containing minion information.
+	 * @param npcTemplate The {@code NpcSpawnTemplate} to update with minions.
 	 */
-	private void addGroupSpawn(SpawnGroup group, StatSet spawnInfo, Map<String, Integer> aiData, int total, String[] territoryNames)
+	private void parseMinions(Node n, NpcSpawnTemplate npcTemplate)
 	{
-		try
+		forEach(n, "minion", minionNode -> npcTemplate.addMinion(new MinionHolder(new StatSet(parseAttributes(minionNode)))));
+	}
+	
+	/**
+	 * Parses location data from an XML node.<br>
+	 * It extracts coordinates and chances to create new spawn locations.<br>
+	 * These locations are then added to the provided {@code NpcSpawnTemplate}.
+	 * @param n The XML {@code Node} containing the location elements.
+	 * @param npcTemplate The {@code NpcSpawnTemplate} to store the parsed locations in.
+	 */
+	private void parseLocations(Node n, NpcSpawnTemplate npcTemplate)
+	{
+		for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
 		{
-			final SpawnGroupEntry entry = new SpawnGroupEntry(total, spawnInfo.getInt("respawnDelay", 0), spawnInfo.getInt("respawnRandom", 0));
-			final int slotCount = territoryNames != null ? territoryNames.length : 1;
-			for (int i = 0; i < slotCount; i++)
+			if ("location".equalsIgnoreCase(d.getNodeName()))
 			{
-				if (territoryNames != null)
-				{
-					spawnInfo.set("territoryName", territoryNames[i]);
-				}
-				
-				final Spawn spawnDat = createSpawn(spawnInfo, aiData);
-				spawnDat.setAmount(total);
-				if ((group.getSelection() != SpawnSelection.ALL) || (spawnInfo.getInt("respawnDelay", 0) <= 0))
-				{
-					// Rolling groups replace their own units; ALL slots keep the regular per slot respawn with its fixed species.
-					spawnDat.stopRespawn();
-				}
-				
-				final NpcSpawnTerritory slotTerritory = spawnDat.getSpawnTerritory();
-				if (slotTerritory != null)
-				{
-					// Location equality would collapse unspawned slots inside the SpawnTable set, seed each slot with its own territory point.
-					spawnDat.setXYZ(slotTerritory.getRandomPoint());
-				}
-				
-				spawnDat.setGroup(group);
-				entry.addSlot(spawnDat);
+				final NamedNodeMap attrs = d.getAttributes();
+				final int x = parseInteger(attrs, "x");
+				final int y = parseInteger(attrs, "y");
+				final int z = parseInteger(attrs, "z");
+				final int heading = parseInteger(attrs, "heading", 0);
+				final double chance = parseDouble(attrs, "chance");
+				npcTemplate.addSpawnLocation(new ChanceLocation(x, y, z, heading, chance));
 			}
-			
-			// Register only after every slot was created, a failed slot must not leave half an entry behind.
-			for (Spawn slot : entry.getSlots())
-			{
-				registerSpawn(slot, spawnInfo.getString("fileName", "None"));
-			}
-			
-			group.addEntry(entry);
-		}
-		catch (Exception e)
-		{
-			// Problem with initializing spawn, go to next one.
-			LOGGER.log(Level.WARNING, "Group spawn could not be initialized: " + e.getMessage(), e);
 		}
 	}
 	
 	/**
-	 * Builds and configures a {@link Spawn} from the given parameters.
-	 * @param spawnInfo StatSet of spawn parameters
-	 * @param aiData Map of specific AI parameters for this spawn
-	 * @return the configured spawn
-	 * @throws Exception when the spawn could not be constructed
+	 * Initializes the spawn templates in the game world.<br>
+	 * This method checks if spawning is enabled in {@code DevelopmentConfig}.<br>
+	 * It activates all templates that are set to spawn by default.<br>
+	 * The initialization can be performed synchronously or via a thread pool depending on {@code ThreadConfig}.
 	 */
-	private Spawn createSpawn(StatSet spawnInfo, Map<String, Integer> aiData) throws Exception
+	public void init()
 	{
-		final Spawn spawnDat = new Spawn(spawnInfo.getInt("npcTemplateid"));
-		spawnDat.setAmount(spawnInfo.getInt("count", 1));
-		spawnDat.setXYZ(spawnInfo.getInt("x", 0), spawnInfo.getInt("y", 0), spawnInfo.getInt("z", 0));
-		spawnDat.setHeading(spawnInfo.getInt("heading", -1));
-		spawnDat.setRespawnDelay(spawnInfo.getInt("respawnDelay", 0), spawnInfo.getInt("respawnRandom", 0));
-		spawnDat.setChaseRange(spawnInfo.getInt("chaseRange", 0));
-		spawnDat.setLocationId(spawnInfo.getInt("locId", 0));
-		final String territoryName = spawnInfo.getString("territoryName", "");
-		final String spawnName = spawnInfo.getString("spawnName", "");
-		if (!spawnName.isEmpty())
+		if (DevelopmentConfig.NO_SPAWNS)
 		{
-			spawnDat.setName(spawnName);
+			return;
 		}
 		
-		if (!territoryName.isEmpty())
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Initializing spawns...");
+		if (ThreadConfig.THREADS_FOR_LOADING)
 		{
-			spawnDat.setSpawnTerritory(ZoneManager.getInstance().getSpawnTerritory(territoryName));
-		}
-		
-		// Register AI Data for this spawn.
-		NpcPersonalAIData.getInstance().storeData(spawnDat, aiData);
-		return spawnDat;
-	}
-	
-	/**
-	 * Assigns the spawn template id of the source file and registers the spawn on the {@link SpawnTable}.
-	 * @param spawnDat the spawn to register
-	 * @param fileName the datapack file the spawn was declared in
-	 */
-	private void registerSpawn(Spawn spawnDat, String fileName)
-	{
-		if (_spawnTemplates.values().contains(fileName))
-		{
-			for (Entry<Integer, String> entry : _spawnTemplates.entrySet())
+			final Collection<ScheduledFuture<?>> jobs = ConcurrentHashMap.newKeySet();
+			for (SpawnTemplate template : _spawnTemplates)
 			{
-				if (entry.getValue().equals(fileName))
+				if (template.isSpawningByDefault())
 				{
-					spawnDat.setSpawnTemplateId(entry.getKey());
-					break;
+					jobs.add(ThreadPool.schedule(() ->
+					{
+						template.spawnAll(null);
+						template.notifyActivate();
+					}, 0));
+				}
+			}
+			while (!jobs.isEmpty())
+			{
+				for (ScheduledFuture<?> job : jobs)
+				{
+					if ((job == null) || job.isDone() || job.isCancelled())
+					{
+						jobs.remove(job);
+					}
 				}
 			}
 		}
 		else
 		{
-			final int newId = _spawnTemplates.size();
-			_spawnTemplates.put(newId, fileName);
-			spawnDat.setSpawnTemplateId(newId);
+			for (SpawnTemplate template : _spawnTemplates)
+			{
+				if (template.isSpawningByDefault())
+				{
+					template.spawnAll(null);
+					template.notifyActivate();
+				}
+			}
 		}
 		
-		SpawnTable.getInstance().addSpawn(spawnDat);
+		LOGGER.info(simpleName + ": All spawns has been initialized!");
 	}
 	
 	/**
-	 * Adds a new spawn to the {@link SpawnTable} and writes its details to an XML file.<br>
-	 * If the XML file for the corresponding coordinates already exists, the spawn is appended to it.<br>
-	 * If the file does not exist, a new one is created.
-	 * @param spawn the {@link Spawn} object to add.
+	 * Removes all active spawns from the current instance.<br>
+	 * This method iterates through every {@code SpawnTemplate} in the collection.<br>
+	 * It calls the {@code despawnAll} method on each individual template.
+	 */
+	public void despawnAll()
+	{
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Removing all spawns...");
+		_spawnTemplates.forEach(SpawnTemplate::despawnAll);
+		LOGGER.info(simpleName + ": All spawns has been removed!");
+	}
+	
+	/**
+	 * Retrieves all loaded spawn templates.
+	 * @return a {@code Collection} of {@code SpawnTemplate} objects.
+	 */
+	public Collection<SpawnTemplate> getSpawns()
+	{
+		return _spawnTemplates;
+	}
+	
+	/**
+	 * Retrieves a list of {@code SpawnTemplate} objects that match a specific condition.<br>
+	 * This method filters the internal collection based on the provided {@code Predicate}.
+	 * @param condition The filter used to determine which {@code SpawnTemplate} objects to include.
+	 * @return A {@code List} containing all templates that satisfy the {@code condition}.
+	 */
+	public List<SpawnTemplate> getSpawns(Predicate<SpawnTemplate> condition)
+	{
+		final List<SpawnTemplate> result = new ArrayList<>();
+		for (SpawnTemplate spawnTemplate : _spawnTemplates)
+		{
+			if (condition.test(spawnTemplate))
+			{
+				result.add(spawnTemplate);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Finds a {@code SpawnTemplate} based on its unique name.<br>
+	 * The search is case-insensitive.<br>
+	 * Returns {@code null} if no match is found.
+	 * @param name The name of the spawn to look for.
+	 * @return The matching {@code SpawnTemplate} or {@code null}.
+	 */
+	public SpawnTemplate getSpawnByName(String name)
+	{
+		for (SpawnTemplate spawn : _spawnTemplates)
+		{
+			final String spawnName = spawn.getName();
+			if ((spawnName != null) && spawnName.equalsIgnoreCase(name))
+			{
+				return spawn;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Finds a {@code SpawnGroup} based on its name.<br>
+	 * This method searches through all loaded templates to find a matching group.<br>
+	 * The search is case-insensitive.
+	 * @param name The name of the group to look for.
+	 * @return The matching {@code SpawnGroup} or {@code null} if not found.
+	 */
+	public SpawnGroup getSpawnGroupByName(String name)
+	{
+		for (SpawnTemplate spawnTemplate : _spawnTemplates)
+		{
+			for (SpawnGroup group : spawnTemplate.getGroups())
+			{
+				final String groupName = group.getName();
+				if ((groupName != null) && groupName.equalsIgnoreCase(name))
+				{
+					return group;
+				}
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Retrieves a list of {@code NpcSpawnTemplate} objects based on a specific filter.<br>
+	 * This method iterates through all spawn groups and checks each template against the provided condition.
+	 * @param condition A {@code Predicate} used to filter the {@code NpcSpawnTemplate} results.
+	 * @return A {@code List} containing all templates that match the given condition.
+	 */
+	public List<NpcSpawnTemplate> getNpcSpawns(Predicate<NpcSpawnTemplate> condition)
+	{
+		final List<NpcSpawnTemplate> result = new ArrayList<>();
+		for (SpawnTemplate template : _spawnTemplates)
+		{
+			for (SpawnGroup group : template.getGroups())
+			{
+				for (NpcSpawnTemplate spawn : group.getSpawns())
+				{
+					if (condition.test(spawn))
+					{
+						result.add(spawn);
+					}
+				}
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Adds a new {@code Spawn} to the global spawn table.<br>
+	 * This method also creates or updates an XML file containing the spawn data.<br>
+	 * The file is saved based on the coordinates of the spawn location.
+	 * @param spawn The {@code Spawn} object to be added and saved.
 	 */
 	public synchronized void addNewSpawn(Spawn spawn)
 	{
@@ -823,43 +636,47 @@ public class SpawnData implements IXmlReader
 		}
 		
 		// XML file for spawn.
-		final int x = ((spawn.getX() - World.WORLD_X_MIN) >> 15) + World.TILE_X_MIN;
-		final int y = ((spawn.getY() - World.WORLD_Y_MIN) >> 15) + World.TILE_Y_MIN;
+		final int spawnXVal = spawn.getX();
+		final int spawnYVal = spawn.getY();
+		final int x = ((spawnXVal - World.WORLD_X_MIN) >> 15) + World.TILE_X_MIN;
+		final int y = ((spawnYVal - World.WORLD_Y_MIN) >> 15) + World.TILE_Y_MIN;
 		final File spawnFile = new File(OTHER_XML_FOLDER + "/" + x + "_" + y + ".xml");
 		
 		// Write info to XML.
-		final String spawnId = String.valueOf(spawn.getId());
-		final String spawnCount = String.valueOf(spawn.getAmount());
-		final String spawnX = String.valueOf(spawn.getX());
-		final String spawnY = String.valueOf(spawn.getY());
+		final int spawnIdVal = spawn.getId();
+		final int spawnHeadingVal = spawn.getHeading();
+		final String spawnId = String.valueOf(spawnIdVal);
+		final int amount = spawn.getAmount();
+		final String spawnCount = String.valueOf(amount);
+		final String spawnX = String.valueOf(spawnXVal);
+		final String spawnY = String.valueOf(spawnYVal);
 		final String spawnZ = String.valueOf(spawn.getZ());
-		final String spawnHeading = String.valueOf(spawn.getHeading());
+		final String spawnHeading = String.valueOf(spawnHeadingVal);
 		final String spawnDelay = String.valueOf(spawn.getRespawnDelay() / 1000);
 		if (spawnFile.exists()) // Update.
 		{
 			final File tempFile = new File(spawnFile.getAbsolutePath().substring(ServerConfig.DATAPACK_ROOT.getAbsolutePath().length() + 1).replace('\\', '/') + ".tmp");
 			try
 			{
-				final BufferedReader reader = new BufferedReader(new FileReader(spawnFile));
-				final BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
-				String currentLine;
-				while ((currentLine = reader.readLine()) != null)
+				try (BufferedReader reader = new BufferedReader(new FileReader(spawnFile));
+					BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile)))
 				{
-					if (currentLine.contains("</spawn>"))
+					String currentLine;
+					while ((currentLine = reader.readLine()) != null)
 					{
-						final NpcTemplate template = NpcData.getInstance().getTemplate(spawn.getId());
-						final String title = template.getTitle();
-						final String name = title.isEmpty() ? template.getName() : template.getName() + " - " + title;
-						writer.write("		<npc id=\"" + spawnId + (spawn.getAmount() > 1 ? "\" count=\"" + spawnCount : "") + "\" x=\"" + spawnX + "\" y=\"" + spawnY + "\" z=\"" + spawnZ + (spawn.getHeading() > 0 ? "\" heading=\"" + spawnHeading : "") + "\" respawnDelay=\"" + spawnDelay + "\" /> <!-- " + name + " -->" + System.lineSeparator());
+						if (currentLine.contains("</group>"))
+						{
+							final NpcTemplate template = NpcData.getInstance().getTemplate(spawnIdVal);
+							final String title = template.getTitle();
+							final String name = title.isEmpty() ? template.getName() : template.getName() + " - " + title;
+							writer.write("			<npc id=\"" + spawnId + (amount > 1 ? "\" count=\"" + spawnCount : "") + "\" x=\"" + spawnX + "\" y=\"" + spawnY + "\" z=\"" + spawnZ + (spawnHeadingVal > 0 ? "\" heading=\"" + spawnHeading : "") + "\" respawnTime=\"" + spawnDelay + "sec\" /> <!-- " + name + " -->" + System.lineSeparator());
+							writer.write(currentLine + System.lineSeparator());
+							continue;
+						}
+						
 						writer.write(currentLine + System.lineSeparator());
-						continue;
 					}
-					
-					writer.write(currentLine + System.lineSeparator());
 				}
-				
-				writer.close();
-				reader.close();
 				spawnFile.delete();
 				tempFile.renameTo(spawnFile);
 			}
@@ -872,17 +689,20 @@ public class SpawnData implements IXmlReader
 		{
 			try
 			{
-				final NpcTemplate template = NpcData.getInstance().getTemplate(spawn.getId());
+				final NpcTemplate template = NpcData.getInstance().getTemplate(spawnIdVal);
 				final String title = template.getTitle();
 				final String name = title.isEmpty() ? template.getName() : template.getName() + " - " + title;
-				final BufferedWriter writer = new BufferedWriter(new FileWriter(spawnFile));
-				writer.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + System.lineSeparator());
-				writer.write("<list enabled=\"true\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"../../xsd/spawns.xsd\">" + System.lineSeparator());
-				writer.write("	<spawn name=\"" + x + "_" + y + "\">" + System.lineSeparator());
-				writer.write("		<npc id=\"" + spawnId + (spawn.getAmount() > 1 ? "\" count=\"" + spawnCount : "") + "\" x=\"" + spawnX + "\" y=\"" + spawnY + "\" z=\"" + spawnZ + (spawn.getHeading() > 0 ? "\" heading=\"" + spawnHeading : "") + "\" respawnDelay=\"" + spawnDelay + "\" /> <!-- " + name + " -->" + System.lineSeparator());
-				writer.write("	</spawn>" + System.lineSeparator());
-				writer.write("</list>" + System.lineSeparator());
-				writer.close();
+				try (BufferedWriter writer = new BufferedWriter(new FileWriter(spawnFile)))
+				{
+					writer.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>" + System.lineSeparator());
+					writer.write("<list xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"../../xsd/spawns.xsd\">" + System.lineSeparator());
+					writer.write("	<spawn name=\"" + x + "_" + y + "\">" + System.lineSeparator());
+					writer.write("		<group>" + System.lineSeparator());
+					writer.write("			<npc id=\"" + spawnId + (amount > 1 ? "\" count=\"" + spawnCount : "") + "\" x=\"" + spawnX + "\" y=\"" + spawnY + "\" z=\"" + spawnZ + (spawnHeadingVal > 0 ? "\" heading=\"" + spawnHeading : "") + "\" respawnTime=\"" + spawnDelay + "sec\" /> <!-- " + name + " -->" + System.lineSeparator());
+					writer.write("		</group>" + System.lineSeparator());
+					writer.write("	</spawn>" + System.lineSeparator());
+					writer.write("</list>" + System.lineSeparator());
+				}
 				LOGGER.info(getClass().getSimpleName() + ": Created file: " + OTHER_XML_FOLDER + "/" + x + "_" + y + ".xml");
 			}
 			catch (Exception e)
@@ -893,125 +713,241 @@ public class SpawnData implements IXmlReader
 	}
 	
 	/**
-	 * Deletes a spawn from the {@link SpawnTable} and its associated XML entry if it exists.<br>
-	 * If the file becomes empty after deletion, it is removed.
-	 * @param spawn the {@link Spawn} object to delete.
+	 * Removes a specific {@code Spawn} from the server data.<br>
+	 * This method deletes the entry from the {@code SpawnTable}.<br>
+	 * It also updates the corresponding XML file on the disk: a fixed point loses its element, a territory spawn loses one of the count of its npc line.<br>
+	 * If the resulting XML file is empty, it will be deleted automatically.
+	 * @param spawn The {@code Spawn} object to be removed.
 	 */
 	public synchronized void deleteSpawn(Spawn spawn)
 	{
 		SpawnTable.getInstance().removeSpawn(spawn);
-		
+		editSpawnFile(spawn, false);
+	}
+	
+	/**
+	 * Removes the group of a {@code Spawn} from the server data.<br>
+	 * This method deletes the entry from the {@code SpawnTable}.<br>
+	 * It also updates the corresponding XML file on the disk: the whole npc line goes, or the group element when the group has territories of its own.<br>
+	 * The other npcs of the group are the business of the caller.
+	 * @param spawn The {@code Spawn} of the npc that names the group.
+	 */
+	public synchronized void deleteGroup(Spawn spawn)
+	{
+		SpawnTable.getInstance().removeSpawn(spawn);
+		editSpawnFile(spawn, true);
+	}
+	
+	/**
+	 * Rewrites the spawn file of a {@code Spawn} without it.
+	 * @param spawn The {@code Spawn} object to be removed.
+	 * @param wholeGroup {@code true} to remove its whole npc line or group, {@code false} to remove only one npc.
+	 */
+	private void editSpawnFile(Spawn spawn, boolean wholeGroup)
+	{
 		final int x = ((spawn.getX() - World.WORLD_X_MIN) >> 15) + World.TILE_X_MIN;
 		final int y = ((spawn.getY() - World.WORLD_Y_MIN) >> 15) + World.TILE_Y_MIN;
-		final int npcSpawnTemplateId = spawn.getNpcSpawnTemplateId();
-		final Location spawnLocation = spawn.getSpawnLocation();
-		final File spawnFile = npcSpawnTemplateId > 0 ? new File(_spawnTemplates.get(npcSpawnTemplateId)) : new File(OTHER_XML_FOLDER + "/" + x + "_" + y + ".xml");
+		final NpcSpawnTemplate npcSpawnTemplate = spawn.getNpcSpawnTemplate();
+		final SpawnTemplate npcSpawnInnerTemplate = npcSpawnTemplate != null ? npcSpawnTemplate.getSpawnTemplate() : null;
+		final File spawnFile = npcSpawnInnerTemplate != null ? npcSpawnInnerTemplate.getFile() : new File(OTHER_XML_FOLDER + "/" + x + "_" + y + ".xml");
 		// A temporary spawn (never saved to XML) has no file to edit; reading the missing tile file only logged a warning.
-		if ((npcSpawnTemplateId <= 0) && !spawnFile.isFile())
+		if ((npcSpawnInnerTemplate == null) && !spawnFile.isFile())
 		{
 			return;
 		}
 		final File tempFile = new File(spawnFile.getAbsolutePath().substring(ServerConfig.DATAPACK_ROOT.getAbsolutePath().length() + 1).replace('\\', '/') + ".tmp");
 		try
 		{
-			final BufferedReader reader = new BufferedReader(new FileReader(spawnFile));
-			final BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile));
-			
-			boolean found = false; // In XML you can have more than one spawn with same coords.
-			boolean isMultiLine = false; // In case spawn has more stats.
 			boolean lastLineFound = false; // Used to check for empty file.
 			int lineCount = 0;
-			String currentLine;
-			
-			final NpcSpawnTerritory npcSpawnTerritory = spawn.getSpawnTerritory();
-			if (npcSpawnTerritory == null)
+			try (BufferedReader reader = new BufferedReader(new FileReader(spawnFile));
+				BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile)))
 			{
-				final String spawnId = String.valueOf(spawn.getId());
-				final String spawnX = String.valueOf(spawnLocation != null ? spawnLocation.getX() : spawn.getX());
-				final String spawnY = String.valueOf(spawnLocation != null ? spawnLocation.getY() : spawn.getY());
-				final String spawnZ = String.valueOf(spawnLocation != null ? spawnLocation.getZ() : spawn.getZ());
+				boolean found = false; // In XML you can have more than one spawn with same coords.
+				boolean isMultiLine = false; // In case spawn has more stats.
+				String currentLine;
 				
-				while ((currentLine = reader.readLine()) != null)
+				final SpawnGroup group = npcSpawnTemplate != null ? npcSpawnTemplate.getGroup() : null;
+				List<SpawnTerritory> territories = group != null ? group.getTerritories() : Collections.emptyList();
+				if (territories.isEmpty() && (npcSpawnInnerTemplate != null))
 				{
-					if (!found)
+					territories = npcSpawnInnerTemplate.getTerritories();
+				}
+				
+				if (territories.isEmpty())
+				{
+					final String spawnId = String.valueOf(spawn.getId());
+					final Location spawnLoc = npcSpawnTemplate != null ? npcSpawnTemplate.getSpawnLocation() : null;
+					final String spawnX = String.valueOf(spawnLoc != null ? spawnLoc.getX() : spawn.getX());
+					final String spawnY = String.valueOf(spawnLoc != null ? spawnLoc.getY() : spawn.getY());
+					final String spawnZ = String.valueOf(spawnLoc != null ? spawnLoc.getZ() : spawn.getZ());
+					
+					while ((currentLine = reader.readLine()) != null)
 					{
-						if (isMultiLine)
+						if (!found)
 						{
-							if (currentLine.contains("</npc>"))
+							if (isMultiLine)
 							{
-								found = true;
+								if (currentLine.contains("</npc>"))
+								{
+									found = true;
+								}
+								continue;
 							}
-							continue;
+							
+							if (currentLine.contains(spawnId) && currentLine.contains(spawnX) && currentLine.contains(spawnY) && currentLine.contains(spawnZ))
+							{
+								if (!currentLine.contains("/>") && !currentLine.contains("</npc>"))
+								{
+									isMultiLine = true;
+								}
+								else
+								{
+									found = true;
+								}
+								continue;
+							}
 						}
 						
-						if (currentLine.contains(spawnId) && currentLine.contains(spawnX) && currentLine.contains(spawnY) && currentLine.contains(spawnZ))
+						writer.write(currentLine + System.lineSeparator());
+						if (currentLine.contains("</list>"))
 						{
-							if (!currentLine.contains("/>") && !currentLine.contains("</npc>"))
-							{
-								isMultiLine = true;
-							}
-							else
-							{
-								found = true;
-							}
-							continue;
+							lastLineFound = true;
+						}
+						
+						if (!lastLineFound)
+						{
+							lineCount++;
 						}
 					}
-					
-					writer.write(currentLine + System.lineSeparator());
-					if (currentLine.contains("</list>"))
+				}
+				else if (wholeGroup && (group != null) && !group.getTerritories().isEmpty())
+				{
+					// A group with territories of its own: the whole group element goes.
+					final List<String> block = new ArrayList<>();
+					boolean inGroup = false;
+					boolean ours = false;
+					while ((currentLine = reader.readLine()) != null)
 					{
-						lastLineFound = true;
+						if (!found)
+						{
+							if (currentLine.contains("<group"))
+							{
+								inGroup = true;
+							}
+							
+							if (inGroup)
+							{
+								block.add(currentLine);
+								if (!ours)
+								{
+									ours = namesTerritory(currentLine, territories);
+								}
+								
+								if (currentLine.contains("</group>"))
+								{
+									inGroup = false;
+									if (ours)
+									{
+										found = true;
+									}
+									else
+									{
+										for (String kept : block)
+										{
+											writer.write(kept + System.lineSeparator());
+											lineCount++;
+										}
+									}
+									
+									block.clear();
+								}
+								continue;
+							}
+						}
+						
+						writer.write(currentLine + System.lineSeparator());
+						if (currentLine.contains("</list>"))
+						{
+							lastLineFound = true;
+						}
+						
+						if (!lastLineFound)
+						{
+							lineCount++;
+						}
 					}
-					
-					if (!lastLineFound)
+				}
+				else
+				{
+					// A territory spawn keeps its block: the npc line loses one of its count, or goes when none is left or the whole line is asked.
+					final String npcId = "id=\"" + spawn.getId() + "\"";
+					final String spawnX = "x=\"" + spawn.getX() + "\"";
+					final String spawnY = "y=\"" + spawn.getY() + "\"";
+					boolean inBlock = false;
+					while ((currentLine = reader.readLine()) != null)
 					{
-						lineCount++;
+						if (!found)
+						{
+							if (isMultiLine)
+							{
+								if (currentLine.contains("</npc>"))
+								{
+									found = true;
+								}
+								continue;
+							}
+							
+							if (!inBlock)
+							{
+								inBlock = namesTerritory(currentLine, territories);
+							}
+							else if (currentLine.contains("</spawn>"))
+							{
+								inBlock = false; // the npc was not in this block after all
+							}
+							else if (currentLine.contains("<npc ") && currentLine.contains(npcId) && (!currentLine.contains("x=\"") || (currentLine.contains(spawnX) && currentLine.contains(spawnY))))
+							{
+								final int count = parseCount(currentLine);
+								if (!wholeGroup && (count > 1))
+								{
+									currentLine = currentLine.replace("count=\"" + count + "\"", "count=\"" + (count - 1) + "\"");
+									found = true;
+								}
+								else
+								{
+									if (currentLine.contains("/>"))
+									{
+										found = true;
+									}
+									else
+									{
+										isMultiLine = true;
+									}
+									
+									continue;
+								}
+							}
+						}
+						
+						writer.write(currentLine + System.lineSeparator());
+						if (currentLine.contains("</list>"))
+						{
+							lastLineFound = true;
+						}
+						
+						if (!lastLineFound)
+						{
+							lineCount++;
+						}
 					}
 				}
 			}
-			else
-			{
-				SEARCH: while ((currentLine = reader.readLine()) != null)
-				{
-					if (!found)
-					{
-						if (isMultiLine)
-						{
-							if (currentLine.contains("</spawn>"))
-							{
-								found = true;
-							}
-							continue;
-						}
-						
-						if (currentLine.contains('"' + npcSpawnTerritory.getName() + '"'))
-						{
-							isMultiLine = true;
-							continue SEARCH;
-						}
-					}
-					
-					writer.write(currentLine + System.lineSeparator());
-					if (currentLine.contains("</list>"))
-					{
-						lastLineFound = true;
-					}
-					
-					if (!lastLineFound)
-					{
-						lineCount++;
-					}
-				}
-			}
-			
-			writer.close();
-			reader.close();
 			spawnFile.delete();
 			tempFile.renameTo(spawnFile);
 			
 			// Delete empty file.
-			if (lineCount < 5)
+			if (lineCount < 8)
 			{
 				LOGGER.info(getClass().getSimpleName() + ": Deleted empty file: " + spawnFile.getAbsolutePath().substring(ServerConfig.DATAPACK_ROOT.getAbsolutePath().length() + 1).replace('\\', '/'));
 				spawnFile.delete();
@@ -1024,15 +960,40 @@ public class SpawnData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the file path associated with the specified spawn template ID.
-	 * @param templateId the unique ID of the spawn template.
-	 * @return the file path corresponding to the specified template ID, or {@code null} if not found.
+	 * Tells whether a line of a spawn file names one of the given territories.
+	 * @param line The line of the file.
+	 * @param territories The territories to look for.
+	 * @return {@code true} when the line quotes the name of one of them.
 	 */
-	public String getSpawnFile(int templateId)
+	private static boolean namesTerritory(String line, List<SpawnTerritory> territories)
 	{
-		return _spawnTemplates.get(templateId);
+		for (SpawnTerritory territory : territories)
+		{
+			if (line.contains('"' + territory.getName() + '"'))
+			{
+				return true;
+			}
+		}
+		
+		return false;
 	}
 	
+	/**
+	 * Reads the count attribute of an npc line of a spawn file.
+	 * @param line The line of the {@code <npc>} element.
+	 * @return The count, or {@code 1} when the line has none.
+	 */
+	private static int parseCount(String line)
+	{
+		final Matcher matcher = COUNT_PATTERN.matcher(line);
+		return matcher.find() ? Integer.parseInt(matcher.group(1)) : 1;
+	}
+	
+	/**
+	 * Retrieves the singleton instance of {@code SpawnData}.<br>
+	 * This method provides a global access point to the spawn data manager.
+	 * @return The singleton instance of {@code SpawnData}.
+	 */
 	public static SpawnData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

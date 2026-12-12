@@ -82,6 +82,11 @@ public class Q10427_AssassinationOfTheKetraOrcChief extends Quest
 			}
 			case "33852-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -30,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Deep Inside Atelia Fortress (10841)
  * @URL https://l2wiki.com/Deep_Inside_Atelia_Fortress
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10841_DeepInsideAteliaFortress extends Quest
 {
@@ -80,12 +80,22 @@ public class Q10841_DeepInsideAteliaFortress extends Quest
 			}
 			case "34057-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34051-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SPIRIT_STONE_HAIR_ACCESSORY, 1);
 				giveItems(player, SUPERIOR_GIANTS_CODEX, 1);
 				addExpAndSp(player, 7262301690L, 17429400);

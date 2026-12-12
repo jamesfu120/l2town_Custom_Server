@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.settings.ExUISetting;
 
 /**
+ * Handles the client request to update or synchronize key mappings.<br>
+ * This packet allows the server to process custom key bindings sent by the player.
  * @author KenM, mrTJO
  */
 public class RequestKeyMapping extends ClientPacket

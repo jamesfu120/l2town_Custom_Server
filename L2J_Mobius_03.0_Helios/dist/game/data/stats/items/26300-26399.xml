@@ -23,6 +23,15 @@
 		<set name="time" val="20160" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<skills>
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
+			<skill id="21149" level="1" /> <!-- Summon Agathion Nepal Snow -->
+			<skill id="23135" level="1" /> <!-- Agathion's Cute Trick - Nepal Snow -->
+			<skill id="27370" level="1" /> <!-- Anniversary Gift -->
+			<skill id="27371" level="1" /> <!-- Transformation Skill -->
+			<skill id="27372" level="1" /> <!-- Summon Friend -->
+			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
+		</skills>
 	</item>
 	<item id="26302" name="6th Anniversary Hat" type="Armor">
 		<!-- Hair accessory for the 6th anniversary of Lineage 2. Uses 2 hair accessory slots. -->
@@ -47,6 +56,15 @@
 		<set name="time" val="20160" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<skills>
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
+			<skill id="21149" level="1" /> <!-- Summon Agathion Nepal Snow -->
+			<skill id="23135" level="1" /> <!-- Agathion's Cute Trick - Nepal Snow -->
+			<skill id="27373" level="1" /> <!-- Anniversary Gift -->
+			<skill id="27374" level="1" /> <!-- Transformation Skill -->
+			<skill id="27375" level="1" /> <!-- Summon Friend -->
+			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
+		</skills>
 	</item>
 	<item id="26304" name="Campfire Flint" type="EtcItem">
 		<!-- You can start a campfire by using this flint. The warmth of the bonfire will decrease Skill Cooldown by 10%, increase PVE Damage by 10%, and bestow the Vampirig Rage effect. It will be effective only when the fire is started at a certain distance away from the village. Does not stack with the Christmas Tree effect. -->
@@ -56,6 +74,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27377" level="1" /> <!-- Summon Campfire -->
+		</skills>
 	</item>
 	<item id="26305" name="Kotatsu" type="EtcItem">
 		<!-- Increases Speed by 20, and reduces Skill MP Consumption by 20% and PvE Damage by 10%. It will be effective only when summoned at a certain distance away from the village. It lasts 10 minutes. Does not stack with the Christmas Tree effect. -->
@@ -64,6 +86,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27379" level="1" /> <!-- Summon Warm Kotatsu -->
+		</skills>
 	</item>
 	<item id="26306" name="Offering Test Recipe 1" type="EtcItem">
 		<!-- For Dwarves only. rare_condition 100000000, rare_announce 1 -->
@@ -354,6 +380,9 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27380" level="1" /> <!-- Appearance Stone: LA2 Baseball Uniform -->
+		</skills>
 	</item>
 	<item id="26333" name="Lineage II Baseball Cap Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory to that of the Lineage II Baseball Cap. Can only be used on hair accessories that use 2 slots. -->
@@ -365,42 +394,65 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27381" level="1" /> <!-- Appearance Stone: LA2 Baseball Cap -->
+		</skills>
 	</item>
 	<item id="26334" name="School Uniform A Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of the entire armor into that of the School Uniform A. Can be used as a top or a one piece. It changes everything, making the appearance of all armor into that of the School Uniform A. Appearance is restored through the use of a Restoration Stone. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="SCROLL" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27382" level="1" /> <!-- Appearance Stone: School Uniform 1 -->
+		</skills>
 	</item>
 	<item id="26335" name="School Uniform Hair A Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory to that of the School Uniform Hair A. Can only be used on hair accessories that use 2 slots. -->
 		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="STEEL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
-		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27383" level="1" /> <!-- Appearance Stone: School Uniform's Head Accessory 1 -->
+		</skills>
 	</item>
 	<item id="26336" name="School Uniform B Appearance Stone" type="EtcItem">
 		<!-- Changes the appearance of the entire armor into that of the School Uniform B. Can be used as a top or a one piece. It changes everything, making the appearance of all armor into that of the School Uniform B. Appearance is restored through the use of a Restoration Stone. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
-		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="SCROLL" />
-		<set name="handler" val="Appearance" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-	</item>
-	<item id="26337" name="School Uniform Hair B Appearance Stone" type="EtcItem">
-		<!-- Changes the appearance of a hair accessory to that of the School Uniform Hair B. Can only be used on hair accessories that use 2 slots. -->
-		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="27384" level="1" /> <!-- Appearance Stone: School Uniform 2 -->
+		</skills>
+	</item>
+	<item id="26337" name="School Uniform Hair B Appearance Stone" type="EtcItem">
+		<!-- Changes the appearance of a hair accessory to that of the School Uniform Hair B. Can only be used on hair accessories that use 2 slots. -->
+		<set name="icon" val="BranchSys3.Icon.g_shape_shifting_hair2" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="27385" level="1" /> <!-- Appearance Stone: School Uniform's Head Accessory 2 -->
+		</skills>
 	</item>
 	<item id="26338" name="Talisman - Abundance Lv. 1 (High-grade)" type="Armor">
 		<!-- Max HP/MP/CP + 510, P. Def. + 971, M. Def. + 552, P. Evasion/M. Evasion + 7, Attribute Resistance + 15, Debuff Resistance + 15%, Received P. Critical Damage - 15%, PVP Damage - 15% when equipped. Can use the Power of Abundance skill. (P. Atk. + 15%, M. Atk. + 15%, Skill Power + 15%, Skill Critical Rate + 15%. Duration 1 minute. Cooldown 10 minutes.). Note: Effect for the Talisman of Abundance does not stack even when 2 or more are equipped. -->
@@ -410,6 +462,7 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="1" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9001" /> <!-- Talisman - Abundance -->
@@ -423,6 +476,7 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="2" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9002" /> <!-- Talisman - Abundance -->
@@ -436,6 +490,7 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="3" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9003" /> <!-- Talisman - Abundance -->
@@ -449,6 +504,7 @@
 		<set name="bodypart" val="deco1" />
 		<set name="weight" val="150" />
 		<set name="material" val="GOLD" />
+		<set name="equip_reuse_delay" val="600" />
 		<skills>
 			<skill id="21477" level="4" /> <!-- Power of Abundance -->
 			<skill id="21364" level="1" subLevel="9004" /> <!-- Talisman - Abundance -->
@@ -513,6 +569,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="FISH" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="9706" level="1" /> <!-- Kaliel's Wish Pouch -->
+		</skills>
 	</item>
 	<item id="26347" name="Kaliel's Token" type="EtcItem">
 		<!-- Kaliel's Token. Give it to Jolie (Event Manager) to receive a Gift Box or Soul Box. Deleted after event. -->
@@ -529,6 +589,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="9683" level="1" /> <!-- Kaliel's Soul Box -->
+		</skills>
 	</item>
 	<item id="26349" name="Kaliel's Gift Box Pouch" type="EtcItem">
 		<!-- Double-click to receive various valuable items with Kaliel's Blessing. Temporary event item. -->
@@ -538,6 +602,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="9684" level="1" /> <!-- Kaliel's Gift Box -->
+		</skills>
 	</item>
 	<item id="26350" name="Scroll: Enchant Weapon (A-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. + 4 for one-handed swords/ blunts, daggers, spears, etc. (A-grade). P. Atk. + 5 for two-handed swords/ blunts, dualswords, and two-handed fist weapons. P. Atk. + 8 for bows. M. Atk. + 3 for all weapons. P. Atk./M. Atk. Increase doubles starting at + 4. -->
@@ -550,6 +618,10 @@
 		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2006" level="1" /> <!-- Scroll: Enchant A-grade Weapon -->
+		</skills>
 	</item>
 	<item id="26351" name="Scroll: Enchant Armor (A-grade)" type="EtcItem">
 		<!-- When enchanted, P. Def. + 1 for armor and accessories (A-grade). Increases by 3 starting from + 4. It can safely be enchanted up to + 3. For one-piece armor, it can safely be enchanted up to + 4. HP gradually increases with each enchant level starting from + 4. -->
@@ -562,6 +634,10 @@
 		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
+		</skills>
 	</item>
 	<item id="26352" name="Scroll: Enchant Weapon (S-grade)" type="EtcItem">
 		<!-- When enchanted, P. Atk. + 5 for one-handed swords/ blunts, daggers, spears, etc. (S-grade). P. Atk. + 6 for two-handed swords/ blunts, dualswords, and two-handed fist weapons. P. Atk. + 10 for bows. M. Atk. + 4 for all weapons. P. Atk./M. Atk. Increase doubles starting at + 4. -->
@@ -574,6 +650,10 @@
 		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2021" level="1" /> <!-- Scroll: Enchant S-grade Weapon -->
+		</skills>
 	</item>
 	<item id="26353" name="Scroll: Enchant Armor (S-grade)" type="EtcItem">
 		<!-- P. Def. + 1 for armor and accessories (S-grade). Increases by 3 starting from + 4. It can safely be enchanted up to + 3. For one-piece armor, it can safely be enchanted up to + 4. HP gradually increases with each enchant level starting from + 4. -->
@@ -586,6 +666,10 @@
 		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="2022" level="1" /> <!-- Scroll: Enchant S-grade Armor -->
+		</skills>
 	</item>
 	<item id="26354" name="Gem" type="EtcItem">
 		<!-- Used as an ingredient to purchase items from the in-game shop. -->
@@ -628,6 +712,9 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27386" level="1" /> <!-- Appearance Stone: Pirate Captain Outfit -->
+		</skills>
 	</item>
 	<item id="26358" name="Pirate Crew Appeareance Stone" type="EtcItem">
 		<!-- Changes the appearance of the entire armor into that of a Pirate Crew member. Can be used as a top or a one piece. It changes everything, making the appearance of all armor into that of a Pirate Crew member. Appearance is restored through the use of a Restoration Stone. -->
@@ -639,6 +726,9 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27387" level="1" /> <!-- Appearance Stone: Pirate Outfit -->
+		</skills>
 	</item>
 	<item id="26359" name="Automatic Appearance Stone: Tears Weapon" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of all weapons into those of Tears Weapons of corresponding types for 30 days. Can be used on shields and sigils. Double-click to use. Note: Appearance may reset when the Change Weapon skill is used. -->
@@ -652,6 +742,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="27388" level="1" /> <!-- Automatic Appearance Stone: Tears Weapon -->
+		</skills>
 	</item>
 	<item id="26360" name="Automatic Appearance Stone: Tears Weapon" type="EtcItem">
 		<!-- Changes the appearance of all weapons into those of Tears Weapons of corresponding types. Can be used on shields and sigils. Double-click to use. Note: Appearance may reset when the Change Weapon skill is used. -->
@@ -665,6 +758,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="material" val="PAPER" />
+		<skills>
+			<skill id="27389" level="1" /> <!-- Automatic Appearance Stone: Tears Weapon -->
+		</skills>
 	</item>
 	<item id="26361" name="Metal Suit Hair Accessory Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Metal Suit for 30 days. Can be used only on hair accessories that take up 2 slots. -->
@@ -677,6 +773,10 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="27390" level="1" /> <!-- Appearance Stone: Metal Suit Head Accessory -->
+		</skills>
 	</item>
 	<item id="26362" name="Metal Suit Top Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Metal Suit for 30 days. An appearance-modified item has no change in abilities. All armor types. Modifying the full set creates a new skill. -->
@@ -689,6 +789,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27391" level="1" /> <!-- Appearance Stone: Metal Suit Top -->
+		</skills>
 	</item>
 	<item id="26363" name="Metal Suit Pants Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of pants into that of a Metal Suit for 30 days. An appearance-modified item has no change in abilities. All armor types. Modifying the full set creates a new skill. -->
@@ -701,6 +804,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27392" level="1" /> <!-- Appearance Stone: Metal Suit Pants -->
+		</skills>
 	</item>
 	<item id="26364" name="Metal Suit Gloves Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of gloves into that of a Metal Suit fpr 30 days. An appearance-modified item has no change in abilities. Modifying the full set creates a new skill. -->
@@ -713,6 +819,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27393" level="1" /> <!-- Appearance Stone: Metal Suit Gloves -->
+		</skills>
 	</item>
 	<item id="26365" name="Metal Suit Shoes Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of shoes into that of a Metal Suit for 30 days. An appearance-modified item has no change in abilities. Modifying the full set creates a new skill. -->
@@ -725,6 +834,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27394" level="1" /> <!-- Appearance Stone: Metal Suit Shoes -->
+		</skills>
 	</item>
 	<item id="26366" name="Ninja Hair Accessory Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Ninja Outfit for 30 days. Can be used only on hair accessories that take up 2 slots. Gives you active skills upon modification. -->
@@ -738,6 +850,9 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27395" level="1" /> <!-- Appearance Stone: Ninja Head Accessory -->
+		</skills>
 	</item>
 	<item id="26367" name="Ninja Top Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Ninja Outfit for 30 days. An appearance-modified item has no change in abilities. All armor types. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -750,6 +865,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27396" level="1" /> <!-- Appearance Stone: Ninja Top -->
+		</skills>
 	</item>
 	<item id="26368" name="Ninja Pants Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Ninja Outfit for 30 days. An appearance-modified item has no change in abilities. All armor types. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -762,6 +880,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27397" level="1" /> <!-- Appearance Stone: Ninja Pants -->
+		</skills>
 	</item>
 	<item id="26369" name="Ninja Gloves Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Ninja Outfit for 30 days. An appearance-modified item has no change in abilities. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -774,6 +895,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27398" level="1" /> <!-- Appearance Stone: Ninja Gloves -->
+		</skills>
 	</item>
 	<item id="26370" name="Ninja Shoes Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Ninja Outfit for 30 days. An appearance-modified item has no change in abilities. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -786,6 +910,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27399" level="1" /> <!-- Appearance Stone: Ninja Shoes -->
+		</skills>
 	</item>
 	<item id="26371" name="Tribal Warrior Hair Accessory Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory to that of a Tribal Warrior outfit for 30 days. Can only be used on hair accessories that use 2 slots. -->
@@ -799,6 +926,9 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27400" level="1" /> <!-- Appearance Stone: Tribal Warrior Head Accessory -->
+		</skills>
 	</item>
 	<item id="26372" name="Tribal Warrior Top Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top to that of a Tribal Warrior outfit for 30 days. An appearance-modified item has no change in abilities. All armor types. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -811,6 +941,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27401" level="1" /> <!-- Appearance Stone: Tribal Warrior Top -->
+		</skills>
 	</item>
 	<item id="26373" name="Tribal Warrior Pants Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top to that of a Tribal Warrior outfit for 30 days. An appearance-modified item has no change in abilities. All armor types. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -823,6 +956,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27402" level="1" /> <!-- Appearance Stone: Tribal Warrior Pants -->
+		</skills>
 	</item>
 	<item id="26374" name="Tribal Warrior Gloves Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top to that of a Tribal Warrior outfit for 30 days. An appearance-modified item has no change in abilities. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -835,6 +971,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27403" level="1" /> <!-- Appearance Stone: Tribal Warrior Gloves -->
+		</skills>
 	</item>
 	<item id="26375" name="Tribal Warrior Shoes Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top to that of a Tribal Warrior outfit for 30 days. An appearance-modified item has no change in abilities. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -847,6 +986,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27404" level="1" /> <!-- Appearance Stone: Tribal Warrior Shoes -->
+		</skills>
 	</item>
 	<item id="26376" name="Military Hair Accessory Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Military look for 30 days. Can be used only on hair accessories that take up 2 slots. -->
@@ -860,6 +1002,9 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27405" level="1" /> <!-- Appearance Stone: Military Head Accessory -->
+		</skills>
 	</item>
 	<item id="26377" name="Military Top Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Military look for 30 days. An appearance-modified item has no change in abilities. All armor types. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -872,6 +1017,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27406" level="1" /> <!-- Appearance Stone: Military Top -->
+		</skills>
 	</item>
 	<item id="26378" name="Military Pants Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Military look for 30 days. An appearance-modified item has no change in abilities. All armor types. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -884,6 +1032,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27407" level="1" /> <!-- Appearance Stone: Military Pants -->
+		</skills>
 	</item>
 	<item id="26379" name="Military Gloves Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Military look for 30 days. An appearance-modified item has no change in abilities. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -896,6 +1047,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27408" level="1" /> <!-- Appearance Stone: Military Gloves -->
+		</skills>
 	</item>
 	<item id="26380" name="Military Shoes Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a top into that of a Military look for 30 days. An appearance-modified item has no change in abilities. Gives you passive skills upon modification of top, pants, gloves, and shoes. -->
@@ -908,6 +1062,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27409" level="1" /> <!-- Appearance Stone: Military Shoes -->
+		</skills>
 	</item>
 	<item id="26381" name="Samurai Hair Accessory Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of a hair accessory into that of a Samurai Outfit for 30 days. Only for 2-slot hair accessories. Note: Bestowing a pendant on a modified hair accessory wil reset the appearance. -->
@@ -921,6 +1078,9 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27410" level="1" /> <!-- Appearance Stone: Samurai Head Accessory -->
+		</skills>
 	</item>
 	<item id="26382" name="Samurai Outfit Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of armor into that of a Samurai for 30 days. Works on one-piece armor. Changes the entire armor set's appearance. Can be undone with a Restoration Stone. Note: Upgrading or bestowing options on modified armor will reset the appearance. -->
@@ -935,6 +1095,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27411" level="1" /> <!-- Appearance Stone: Samurai Outfit -->
+		</skills>
 	</item>
 	<item id="26383" name="Vampire Top Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of armor into that of a Vampire Outfit for 30 days. An appearance-modified item has no change in abilities. All armor types. -->
@@ -949,6 +1112,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27412" level="1" /> <!-- Appearance Stone: Vampire Top -->
+		</skills>
 	</item>
 	<item id="26384" name="Vampire Pants Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of armor into that of a Vampire Outfit for 30 days. An appearance-modified item has no change in abilities. All armor types. -->
@@ -963,6 +1129,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27413" level="1" /> <!-- Appearance Stone: Vampire Pants -->
+		</skills>
 	</item>
 	<item id="26385" name="Vampire Gloves Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of armor into that of a Vampire Outfit for 30 days. No change in stats. All armor types. -->
@@ -977,6 +1146,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27414" level="1" /> <!-- Appearance Stone: Vampire Gloves -->
+		</skills>
 	</item>
 	<item id="26386" name="Vampire Shoes Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of armor into that of a Vampire Outfit for 30 days. No change in stats. All armor types. -->
@@ -991,6 +1163,9 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27415" level="1" /> <!-- Appearance Stone: Vampire Shoes -->
+		</skills>
 	</item>
 	<item id="26387" name="Vampire Hair Accessory Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of a hair accessory into that of a Vampire Outfit for 30 days. Only for 2-slot hair accessories. -->
@@ -1004,6 +1179,9 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC_FIXED" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27416" level="1" /> <!-- Appearance Stone: Vampire Head Accessory -->
+		</skills>
 	</item>
 	<item id="26388" name="Anakim Outfit Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Modifies the appearance of armor into that of Anakim for 30 days. Works on one-piece armor. Changes the entire armor set's appearance. Can be undone with a Restoration Stone. Note: Upgrading or bestowing options on modified armor will reset the appearance. -->
@@ -1018,6 +1196,9 @@
 		<set name="handler" val="Appearance" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<skills>
+			<skill id="27417" level="1" /> <!-- Appearance Stone: Anakim Outfit -->
+		</skills>
 	</item>
 	<item id="26389" name="Agathion - Anakim" additionalName="30-day" type="Armor">
 		<!-- Equip to summon the Anakim Agathion. 30-day. -->
@@ -1030,15 +1211,27 @@
 		<set name="time" val="43200" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<skills>
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
+			<skill id="21388" level="1" /> <!-- Summon Agathion Anakim -->
+			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
+		</skills>
 	</item>
 	<item id="26390" name="Mysterious Quick Healing Potion" type="EtcItem">
 		<!-- Magical, liquid medicine that greatly restores HP for 15 seconds. Cannot be used in the Olympiad or the Ceremony of Chaos. -->
 		<set name="icon" val="icon.etc_reagent_white_i00" />
 		<set name="weight" val="5" />
 		<set name="etcitem_type" val="POTION" />
+		<set name="immediate_effect" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_event_restricted" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27418" level="1" /> <!-- Mysterious Quick Healing Potion -->
+		</skills>
 	</item>
 	<item id="26391" name="Rune of Feather Pack (7-day)" type="EtcItem">
 		<!-- Wrapped Pack containing Rune of Feather (7-day). -->
@@ -1083,6 +1276,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27420" level="1" /> <!-- Rose (Female) Transformation -->
+		</skills>
 	</item>
 	<item id="26394" name="Transformation Scroll: Rose (M)" type="EtcItem">
 		<!-- Inflicts warrior-type attack. Transforms into a Rose (M) for 30 min. -->
@@ -1093,6 +1290,10 @@
 		<set name="is_stackable" val="true" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="27419" level="1" /> <!-- Rose (Male) Transformation -->
+		</skills>
 	</item>
 	<item id="26395" name="Sealed Shadow Shaper" type="EtcItem">
 		<!-- Double-click to get a Shadow Shaper. Cannot be exchanged or dropped once open. -->

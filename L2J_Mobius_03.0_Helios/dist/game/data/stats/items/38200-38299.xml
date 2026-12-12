@@ -8,6 +8,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38201" name="Trumpetfish Appearance Stone: Dagger" type="EtcItem">
 		<!-- Turns the appearance of a one-handed dagger into that of a Trumpetfish. -->
@@ -17,6 +18,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38202" name="Shark Appearance Stone: Two-handed Sword" type="EtcItem">
 		<!-- Turns the appearance of a two-handed sword into that of a Shark. -->
@@ -26,6 +28,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38203" name="Squid Appearance Stone: Spear" type="EtcItem">
 		<!-- Turns the appearance of a spear into that of a Squid. -->
@@ -35,6 +38,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38204" name="Sea Horse Appearance Stone: Two-handed Magic Blunt Weapon" type="EtcItem">
 		<!-- Turns the appearance of a two-handed blunt weapon into that of a Sea Horse. -->
@@ -45,6 +49,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38205" name="Lobster Appearance Stone: Fist Weapon" type="EtcItem">
 		<!-- Turns the appearance of a fist weapon into that of a Lobster. -->
@@ -54,6 +59,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38206" name="Giant Crab Appearance Stone: Bow" type="EtcItem">
 		<!-- Turns the appearance of a bow into that of a Giant Crab. -->
@@ -63,6 +69,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38207" name="Crayfish Appearance Stone: Crossbow" type="EtcItem">
 		<!-- Turns the appearance of a crossbow into that of a Crayfish. -->
@@ -72,6 +79,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38208" name="Starfish Appearance Stone: Sigil" type="EtcItem">
 		<!-- Turns the appearance of a sigil into that of a Starfish. -->
@@ -81,6 +89,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38209" name="Turtle Appearance Stone: Shield" type="EtcItem">
 		<!-- Turns the appearance of a shield into that of a Turtle. -->
@@ -90,6 +99,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38210" name="Blue Mackerel Appearance Stone: Dualsword" type="EtcItem">
 		<!-- Turns the appearance of a dualsword into that of a Blue Mackerel. -->
@@ -99,6 +109,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="handler" val="Appearance" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38211" name="Blue Mackerel: One-handed Sword" type="Weapon">
 		<!-- Blue Mackerel-shaped weapon. One-handed sword. -->
@@ -457,6 +468,7 @@
 		<!-- STR + 3. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -465,6 +477,7 @@
 		<!-- DEX + 3. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -473,6 +486,7 @@
 		<!-- CON + 3. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -481,6 +495,7 @@
 		<!-- MEN + 3. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -489,6 +504,7 @@
 		<!-- INT + 3. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -497,6 +513,7 @@
 		<!-- WIT + 3. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -505,6 +522,7 @@
 		<!-- Critical Rate + 50. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -513,6 +531,7 @@
 		<!-- Critical Damage + 90, M. Critical Damage + 68. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -521,6 +540,7 @@
 		<!-- P. Def. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -529,6 +549,7 @@
 		<!-- M. Def. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -537,6 +558,7 @@
 		<!-- Evasion + 5. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -545,6 +567,7 @@
 		<!-- P. Atk. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -553,6 +576,7 @@
 		<!-- M. Atk. + 10%. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -561,6 +585,7 @@
 		<!-- Accuracy + 5. Female only. -->
 		<set name="icon" val="icon.accessory_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -569,6 +594,7 @@
 		<!-- STR + 3. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -577,6 +603,7 @@
 		<!-- DEX + 3. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -585,6 +612,7 @@
 		<!-- CON + 3. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -594,6 +622,7 @@
 		<!-- MEN + 3. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -603,6 +632,7 @@
 		<!-- INT + 3. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -612,6 +642,7 @@
 		<!-- WIT + 3. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -621,6 +652,7 @@
 		<!-- Critical Rate + 50. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -630,6 +662,7 @@
 		<!-- Critical Damage + 90, M. Critical Damage + 68. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -639,6 +672,7 @@
 		<!-- P. Def. + 5%. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -648,6 +682,7 @@
 		<!-- M. Def. + 5%. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -656,6 +691,7 @@
 		<!-- Evasion + 5. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -665,6 +701,7 @@
 		<!-- P. Atk. + 5%. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -674,6 +711,7 @@
 		<!-- M. Atk. + 10%. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -682,6 +720,7 @@
 		<!-- Accuracy + 5. -->
 		<set name="icon" val="icon.etc_party_mask_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -691,6 +730,7 @@
 		<!-- STR + 3. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -699,6 +739,7 @@
 		<!-- DEX + 3. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -707,6 +748,7 @@
 		<!-- CON + 3. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -715,6 +757,7 @@
 		<!-- MEN + 3. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -724,6 +767,7 @@
 		<!-- INT + 3. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -732,6 +776,7 @@
 		<!-- WIT + 3. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -740,6 +785,7 @@
 		<!-- Critical Rate + 50. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -748,6 +794,7 @@
 		<!-- Critical Damage + 90, M. Critical Damage + 68. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -757,6 +804,7 @@
 		<!-- P. Def. + 5%. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -765,6 +813,7 @@
 		<!-- M. Def. + 5%. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -773,6 +822,7 @@
 		<!-- Evasion + 5. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -781,6 +831,7 @@
 		<!-- P. Atk. + 5%. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -789,6 +840,7 @@
 		<!-- M. Atk. + 10%. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -797,6 +849,7 @@
 		<!-- Accuracy + 5. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -805,6 +858,7 @@
 		<!-- STR + 3. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -813,6 +867,7 @@
 		<!-- DEX + 3. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -821,6 +876,7 @@
 		<!-- CON + 3. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -829,6 +885,7 @@
 		<!-- MEN + 3. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -837,6 +894,7 @@
 		<!-- INT + 3. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -845,6 +903,7 @@
 		<!-- WIT + 3. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -853,6 +912,7 @@
 		<!-- Critical Rate + 50. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -861,6 +921,7 @@
 		<!-- Critical Damage + 90, M. Critical Damage + 68. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -869,6 +930,7 @@
 		<!-- P. Def. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -877,6 +939,7 @@
 		<!-- M. Def. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -885,6 +948,7 @@
 		<!-- Evasion + 5. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -893,6 +957,7 @@
 		<!-- P. Atk. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -901,6 +966,7 @@
 		<!-- M. Atk. + 10%. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -909,6 +975,7 @@
 		<!-- Accuracy + 5. Female only. -->
 		<set name="icon" val="icon.accessory_maidens_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -917,6 +984,7 @@
 		<!-- STR + 3. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -925,6 +993,7 @@
 		<!-- DEX + 3. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -933,6 +1002,7 @@
 		<!-- CON + 3. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -941,6 +1011,7 @@
 		<!-- MEN + 3. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -949,6 +1020,7 @@
 		<!-- INT + 3. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="commissionItemType" val="HAIR_ACCESSORY" />
@@ -958,6 +1030,7 @@
 		<!-- WIT + 3. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -966,6 +1039,7 @@
 		<!-- Critical Rate + 50. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -974,6 +1048,7 @@
 		<!-- Critical Damage + 90, M. Critical Damage + 68. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -982,6 +1057,7 @@
 		<!-- P. Def. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -990,6 +1066,7 @@
 		<!-- M. Def. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -998,6 +1075,7 @@
 		<!-- Evasion + 5. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -1006,6 +1084,7 @@
 		<!-- P. Atk. + 5%. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -1014,6 +1093,7 @@
 		<!-- M. Atk. + 10%. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -1022,6 +1102,7 @@
 		<!-- Accuracy + 5. Female only. -->
 		<set name="icon" val="icon.accessory_forget_me_not_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -1030,6 +1111,7 @@
 		<!-- STR + 3. Female only. -->
 		<set name="icon" val="icon.accessory_daisy_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />
@@ -1038,6 +1120,7 @@
 		<!-- DEX + 3. Female only. -->
 		<set name="icon" val="icon.accessory_daisy_hairpin_i00" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair2" />
 		<set name="weight" val="10" />
 		<set name="price" val="50000" />
 		<set name="material" val="WOOD" />

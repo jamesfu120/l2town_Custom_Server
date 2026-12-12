@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
+/**
+ * Four Goblets (620)
+ */
 public class Q00620_FourGoblets extends Quest
 {
 	// NPCs
@@ -99,7 +102,7 @@ public class Q00620_FourGoblets extends Quest
 		{
 			player.teleToLocation(169590, -90218, -2914); // Wigoth : Teleport back to Pilgrim's Temple
 		}
-		else if (event.equals("31453-13.htm"))
+		else if (event.equals("31453-13.htm") && st.isCreated() && (player.getLevel() >= 74))
 		{
 			st.startQuest();
 		}
@@ -126,7 +129,7 @@ public class Q00620_FourGoblets extends Quest
 		// htmltext = "31453-19.htm";
 		// }
 		// }
-		else if (event.equals("31453-18.htm"))
+		else if (event.equals("31453-18.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

@@ -24,12 +24,20 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of effects that modify a creature's maximum health points.<br>
+ * This class manages how {@code Stat.MAX_HP} is adjusted by various skills or buffs.
  * @author NosBit
  */
 public class MaxHp extends AbstractStatEffect
 {
 	private final boolean _heal;
 	
+	/**
+	 * Creates a new {@code MaxHp} effect.<br>
+	 * This constructor initializes the effect using the provided stats.<br>
+	 * It sets the target stat to {@code Stat.MAX_HP}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MaxHp(StatSet params)
 	{
 		super(params, Stat.MAX_HP);
@@ -37,6 +45,15 @@ public class MaxHp extends AbstractStatEffect
 		_heal = params.getBoolean("heal", false);
 	}
 	
+	/**
+	 * Applies a continuous instant effect to a target.<br>
+	 * This method handles the logic for healing or modifying health based on the current mode.<br>
+	 * It schedules the update to occur after a short delay.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{

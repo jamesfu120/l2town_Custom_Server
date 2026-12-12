@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for reflecting magic damage back to the attacker.<br>
+ * This effect is applied as a {@code Stat} modification to the target.<br>
+ * It allows players or mobs to return a portion of incoming magical spells.
  * @author Sdw
  */
 public class ReflectMagic extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code ReflectMagic}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ReflectMagic(StatSet params)
 	{
 		super(params, Stat.VENGEANCE_SKILL_MAGIC_DAMAGE);

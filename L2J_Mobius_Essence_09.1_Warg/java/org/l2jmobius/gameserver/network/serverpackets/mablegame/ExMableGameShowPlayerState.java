@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends the current state of a player to the client.<br>
+ * It is used to synchronize game data for {@code MableGame} activities.
+ */
 public class ExMableGameShowPlayerState extends ServerPacket
 {
 	private final int _commonDiceLimit;
@@ -39,6 +43,12 @@ public class ExMableGameShowPlayerState extends ServerPacket
 	private final List<ItemHolder> _resetItems;
 	private final MableGameData.MableGamePlayerState _playerState;
 	
+	/**
+	 * Creates a new {@code ExMableGameShowPlayerState} packet for a specific player.<br>
+	 * This constructor initializes the game state using data from {@code MableGameData}.<br>
+	 * It retrieves information based on the account name of the provided {@code Player}.
+	 * @param player The {@code Player} object used to fetch the current game state.
+	 */
 	public ExMableGameShowPlayerState(Player player)
 	{
 		final MableGameData data = MableGameData.getInstance();
@@ -54,11 +64,12 @@ public class ExMableGameShowPlayerState extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_MABLE_GAME_SHOW_PLAYER_STATE.writeId(this, buffer);
-		buffer.writeInt(_playerState.getRound());
+		final int round = _playerState.getRound();
+		buffer.writeInt(round);
 		buffer.writeInt(_playerState.getCurrentCellId());
 		buffer.writeInt(_playerState.getRemainCommonDice());
 		buffer.writeInt(_commonDiceLimit);
-		buffer.writeByte(_playerState.getCurrentCellId() == _highestCellId ? (_dailyAvailableRounds == _playerState.getRound() ? 6 : 5) : 0); // (cCurrentState // 0-3 unk / 4 = just finished / buttoncCurrentState / 5 = reset / 6 = all rounds completed)
+		buffer.writeByte(_playerState.getCurrentCellId() == _highestCellId ? (_dailyAvailableRounds == round ? 6 : 5) : 0); // (cCurrentState // 0-3 unk / 4 = just finished / buttoncCurrentState / 5 = reset / 6 = all rounds completed)
 		buffer.writeInt(_dailyAvailableRounds); // FinishRewards
 		for (int i = 1; i <= _dailyAvailableRounds; i++)
 		{

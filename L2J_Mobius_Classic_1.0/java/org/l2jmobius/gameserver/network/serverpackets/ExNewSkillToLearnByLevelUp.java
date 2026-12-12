@@ -21,12 +21,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client about new skills that can be learned by leveling up.<br>
+ * It is sent to the {@code GameClient} to update the user interface with available skills.
  * @author Sdw
  */
 public class ExNewSkillToLearnByLevelUp extends ServerPacket
 {
 	public static final ExNewSkillToLearnByLevelUp STATIC_PACKET = new ExNewSkillToLearnByLevelUp();
 	
+	/**
+	 * Private constructor for the {@code ExNewSkillToLearnByLevelUp} packet.<br>
+	 * This class is instantiated using the {@code STATIC_PACKET} constant.
+	 */
 	private ExNewSkillToLearnByLevelUp()
 	{
 	}

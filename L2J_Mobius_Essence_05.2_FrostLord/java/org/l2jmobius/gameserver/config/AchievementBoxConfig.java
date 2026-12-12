@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the achievement box related configurations.
+ * This class handles the loading of all configuration settings related to achievement boxes.<br>
+ * It provides access to these values throughout the game server.
  * @author Mobius
  */
 public class AchievementBoxConfig
@@ -37,6 +38,11 @@ public class AchievementBoxConfig
 	public static boolean ENABLE_ACHIEVEMENT_PVP;
 	public static int ACHIEVEMENT_BOX_PVP_POINTS_FOR_REWARD;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates the static fields of {@code AchievementBoxConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the disk.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ACHIEVEMENT_BOX_CONFIG_FILE);

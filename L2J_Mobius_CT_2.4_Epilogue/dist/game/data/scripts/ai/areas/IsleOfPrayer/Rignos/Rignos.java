@@ -18,11 +18,14 @@ package ai.areas.IsleOfPrayer.Rignos;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Rignos AI.
+ * This class defines the artificial intelligence behavior for the {@code Rignos} NPC.<br>
+ * It handles the logic for how this entity interacts with players and other actors in its area.
  * @author St3eT
  */
 public class Rignos extends Script
@@ -39,6 +42,11 @@ public class Rignos extends Script
 	// Misc
 	private static final int MIN_LV = 78;
 	
+	/**
+	 * Private constructor for the {@code Rignos} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Rignos()
 	{
 		addStartNpc(RIGNOS);
@@ -46,6 +54,14 @@ public class Rignos extends Script
 		addFirstTalkId(RIGNOS);
 	}
 	
+	/**
+	 * Handles specific events for the Rignos NPC.<br>
+	 * This method processes logic for starting races and exchanging items.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} representing the result of the event or the original event name.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -60,11 +76,14 @@ public class Rignos extends Script
 				if (npc.isScriptValue(0))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("TIME_OUT", 1800000, npc, null);
-					TIMER.getSkill().applyEffects(player, player);
+					startScriptTimer("TIME_OUT", 1800000, npc);
+					
+					final Skill skill = TIMER.getSkill();
+					skill.applyEffects(player, player);
 					if (player.hasSummon())
 					{
-						TIMER.getSkill().applyEffects(player.getSummon(), player.getSummon());
+						final Summon summon = player.getSummon();
+						skill.applyEffects(summon, summon);
 					}
 					
 					if (hasQuestItems(player, STAMP))
@@ -83,16 +102,42 @@ public class Rignos extends Script
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Rignos NPC.<br>
+	 * This method ends the race when the time runs out.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} instance bound to the timer, if any.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "TIME_OUT":
 			{
 				npc.setScriptValue(0);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Determines the correct HTML text to display when a player talks to this NPC for the first time.<br>
+	 * It checks the player's level and quest items to decide which dialogue file to load.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -105,6 +150,11 @@ public class Rignos extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Rignos} class.<br>
+	 * It initializes a new instance of the {@code Rignos} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Rignos();

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the configuration for item announcement settings.<br>
+ * It allows the server to synchronize specific announcement preferences with the client.
  * @author Index
  */
 public class ExItemAnnounceSetting extends ServerPacket
 {
 	private final boolean _announceDisabled;
 	
+	/**
+	 * Creates a new {@code ExItemAnnounceSetting} object.<br>
+	 * This constructor sets the status of item announcements.
+	 * @param announceDisabled The value to determine if announcements are turned off.
+	 */
 	public ExItemAnnounceSetting(boolean announceDisabled)
 	{
 		_announceDisabled = announceDisabled;

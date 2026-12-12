@@ -27,15 +27,29 @@ import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Manages the logic and state for the Krateis Cube event.<br>
+ * This class handles the interaction between players and the arena environment.
  * @author LordWinter
  */
 public class KrateisCubeManager extends Folk
 {
+	/**
+	 * Creates a new instance of {@code KrateisCubeManager}.<br>
+	 * This constructor initializes the manager using a specific NPC template.
+	 * @param template The {@code NpcTemplate} used to create this manager.
+	 */
 	public KrateisCubeManager(NpcTemplate template)
 	{
 		super(template);
 	}
 	
+	/**
+	 * Handles bypass commands for the Krateis Cube system.<br>
+	 * Processes registration, list viewing, and cancellation requests.<br>
+	 * Validates player requirements such as level and inventory status.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command received from the client.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -70,7 +84,8 @@ public class KrateisCubeManager extends Folk
 			final KrateiArena arena = org.l2jmobius.gameserver.managers.games.KrateisCubeManager.getInstance().getArenaId(id);
 			if (arena != null)
 			{
-				if ((player.getLevel() < arena.getMinLevel()) || (player.getLevel() > arena.getMaxLevel()))
+				final int level = player.getLevel();
+				if ((level < arena.getMinLevel()) || (level > arena.getMaxLevel()))
 				{
 					showChatWindow(player, "data/html/krateisCube/32503-06.htm");
 					return;
@@ -130,6 +145,15 @@ public class KrateisCubeManager extends Folk
 		}
 	}
 	
+	/**
+	 * Retrieves the file path for a specific HTML template.<br>
+	 * This method constructs a path based on the NPC ID and a provided value.<br>
+	 * It is used to locate the correct UI element for the Krateis Cube.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value A numeric value used to determine the specific HTML variant.
+	 * @param player The {@code Player} object associated with the request.
+	 * @return A {@code String} containing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value, Player player)
 	{

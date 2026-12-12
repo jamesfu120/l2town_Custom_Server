@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.auction;
 
 /**
+ * Represents the possible states for extending an item auction.<br>
+ * This enum is used to track whether an extension request is valid or pending.
  * @author DS
  */
 public enum ItemAuctionExtendState

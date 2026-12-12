@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10745_TheSecretIngredients.Q10745_TheSecretIngredients;
 
 /**
- * Karaphon Habitat instance.
+ * This class defines the logic for the {@code KaraphonHabitat} instance.<br>
+ * It handles the scripts and behaviors specific to this zone.
  * @author Sdw
  */
 public class KaraphonHabitat extends InstanceScript
@@ -40,6 +41,10 @@ public class KaraphonHabitat extends InstanceScript
 	// Instance
 	private static final int TEMPLATE_ID = 253;
 	
+	/**
+	 * Initializes the {@code KaraphonHabitat} instance.<br>
+	 * This constructor sets up the required NPCs and monsters for the zone.
+	 */
 	public KaraphonHabitat()
 	{
 		super(TEMPLATE_ID);
@@ -49,6 +54,15 @@ public class KaraphonHabitat extends InstanceScript
 		addKillId(KARAPHON);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It checks if the {@code Player} has a specific quest state.<br>
+	 * It processes actions like entering or exiting the instance based on the {@code event} string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code null} value after processing the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -73,12 +87,26 @@ public class KaraphonHabitat extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It resets the re-entry timer for the current instance world.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -89,6 +117,11 @@ public class KaraphonHabitat extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KaraphonHabitat} instance.<br>
+	 * It initializes a new instance of the class to start the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new KaraphonHabitat();

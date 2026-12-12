@@ -24,9 +24,7 @@ import java.util.Calendar;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.custom.PremiumSystemConfig;
 import org.l2jmobius.gameserver.data.xml.NpcData;
@@ -38,7 +36,6 @@ import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.managers.InstanceManager;
@@ -47,8 +44,12 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExPCCafePointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for the {@code RimKamaloka} instance.<br>
+ * It manages specific behaviors, spawns, and interactions within this unique zone.
  * @author Mobius
  */
 public class RimKamaloka extends Script
@@ -303,30 +304,11 @@ public class RimKamaloka extends Script
 	};
 	// @formatter:on
 	
-	private class RimKamaWorld extends InstanceWorld
-	{
-		public int index;
-		public int KANABION;
-		public int DOPPLER;
-		public int VOIDER;
-		
-		public int kanabionsCount = 0;
-		public int dopplersCount = 0;
-		public int voidersCount = 0;
-		public int grade = 0;
-		public boolean isFinished = false;
-		public boolean isRewarded = false;
-		
-		public ScheduledFuture<?> finishTask = null;
-		public Set<Monster> spawnedMobs = ConcurrentHashMap.newKeySet();
-		public Map<Integer, Long> lastAttack = new ConcurrentHashMap<>();
-		public ScheduledFuture<?> despawnTask = null;
-		
-		public RimKamaWorld()
-		{
-		}
-	}
-	
+	/**
+	 * Private constructor for the {@code RimKamaloka} class.<br>
+	 * This constructor initializes the required NPCs and event IDs.<br>
+	 * It sets up starting points, talk IDs, and faction interactions.
+	 */
 	private RimKamaloka()
 	{
 		addStartNpc(START_NPC);
@@ -342,6 +324,14 @@ public class RimKamaloka extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events triggered by an {@code Npc} involving a {@code Player}.<br>
+	 * This method processes actions like teleporting, rewarding players, and sending HTML messages.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML message to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -366,11 +356,10 @@ public class RimKamaloka extends Script
 			{
 				try
 				{
-					final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-					if ((world instanceof RimKamaWorld) && world.isAllowed(player))
+					final Instance world = npc.getInstanceWorld();
+					if ((world != null) && ArrayUtil.contains(INSTANCE_IDS, world.getTemplateId()) && world.isAllowed(player))
 					{
-						final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-						teleportPlayer(player, inst.getExitLoc(), 0);
+						world.ejectPlayer(player);
 					}
 				}
 				catch (Exception e)
@@ -383,10 +372,10 @@ public class RimKamaloka extends Script
 			{
 				try
 				{
-					final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-					if ((world instanceof RimKamaWorld) && world.isAllowed(player))
+					final Instance world = npc.getInstanceWorld();
+					if ((world != null) && ArrayUtil.contains(INSTANCE_IDS, world.getTemplateId()) && world.isAllowed(player))
 					{
-						rewardPlayer((RimKamaWorld) world, npc);
+						rewardPlayer(world, npc);
 					}
 				}
 				catch (Exception e)
@@ -429,6 +418,137 @@ public class RimKamaloka extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the lock, finish and despawn timers of a Rim Kamaloka world.
+	 * @param event The name of the timer event.
+	 * @param params The {@code StatSet} holding the instance world.
+	 * @param npc The {@code Npc} bound to the timer.
+	 * @param player The {@code Player} bound to the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance world = params.getObject("world", Instance.class);
+		if (event.startsWith("LOCK_TASK_"))
+		{
+			if (world != null)
+			{
+				final Calendar reenter = Calendar.getInstance();
+				reenter.set(Calendar.MINUTE, RESET_MIN);
+				
+				// If time is >= RESET_HOUR - roll to the next day.
+				if (reenter.get(Calendar.HOUR_OF_DAY) >= RESET_HOUR)
+				{
+					reenter.roll(Calendar.DATE, true);
+				}
+				
+				reenter.set(Calendar.HOUR_OF_DAY, RESET_HOUR);
+				
+				final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_FROM_HERE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_ENTRY_POSSIBLE_TIME_WITH_THE_COMMAND_INSTANCEZONE);
+				sm.addString(InstanceManager.getInstance().getInstanceName(world.getTemplateId()));
+				
+				// Set instance reenter time for all allowed players.
+				boolean found = false;
+				for (Player member : world.getAllowed())
+				{
+					if ((member != null) && member.isOnline())
+					{
+						found = true;
+						InstanceManager.getInstance().setReenterPenalty(member.getObjectId(), world.getTemplateId(), reenter.getTimeInMillis());
+						member.sendPacket(sm);
+					}
+				}
+				
+				if (!found)
+				{
+					world.setParameter("isFinished", true);
+					getSpawnedMobs(world).clear();
+					getLastAttack(world).clear();
+					cancelScriptTimers("FINISH_TASK_" + world.getId());
+					
+					cancelScriptTimers("DESPAWN_TASK_" + world.getId());
+					
+					world.destroy();
+				}
+			}
+		}
+		else if (event.startsWith("FINISH_TASK_"))
+		{
+			if (world != null)
+			{
+				world.setParameter("isFinished", true);
+				cancelScriptTimers("DESPAWN_TASK_" + world.getId());
+				
+				getSpawnedMobs(world).clear();
+				getLastAttack(world).clear();
+				
+				// Destroy instance after EXIT_TIME.
+				final Instance inst = InstanceManager.getInstance().getInstance(world.getId());
+				if (inst != null)
+				{
+					inst.removeNpcs();
+					if (inst.getPlayers().isEmpty())
+					{
+						inst.setDuration(EMPTY_DESTROY_TIME);
+					}
+					else
+					{
+						inst.setDuration(EXIT_TIME);
+					}
+				}
+				
+				// Calculate reward.
+				final StatSet worldParams = world.getParameters();
+				final int kanabionsCount = worldParams.getInt("kanabionsCount", 0);
+				if (kanabionsCount < 10)
+				{
+					world.setParameter("grade", 0);
+				}
+				else
+				{
+					world.setParameter("grade", Math.min(((worldParams.getInt("dopplersCount", 0) + (2 * worldParams.getInt("voidersCount", 0))) / kanabionsCount) + 1, 5));
+				}
+				
+				final int index = worldParams.getInt("index", 0);
+				
+				// Spawn rewarder NPC.
+				addSpawn(REWARDER, REWARDERS[index][0], REWARDERS[index][1], REWARDERS[index][2], 0, false, 0, false, world.getId());
+			}
+		}
+		else if (event.startsWith("DESPAWN_TASK_"))
+		{
+			if ((world != null) && !world.getParameters().getBoolean("isFinished", false) && !getLastAttack(world).isEmpty() && !getSpawnedMobs(world).isEmpty())
+			{
+				final long time = System.currentTimeMillis();
+				final Map<Integer, Long> lastAttack = getLastAttack(world);
+				for (Monster mob : getSpawnedMobs(world))
+				{
+					if ((mob == null) || mob.isDead() || mob.isInvisible())
+					{
+						continue;
+					}
+					
+					if (lastAttack.containsKey(mob.getObjectId()) && ((time - lastAttack.get(mob.getObjectId())) > DESPAWN_DELAY))
+					{
+						mob.deleteMe();
+						synchronized (lastAttack)
+						{
+							lastAttack.remove(mob.getObjectId());
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} calls another faction.<br>
+	 * This method is triggered during interactions between different groups.
+	 * @param npc The {@code Npc} receiving the call.
+	 * @param caller The {@code Npc} initiating the call.
+	 * @param attacker The {@code Player} who attacked, if applicable.
+	 * @param isPet Whether the action was performed by a pet.
+	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isPet)
 	{
@@ -445,6 +565,13 @@ public class RimKamaloka extends Script
 		// super.onFactionCall(npc, caller, attacker, isPet);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It returns the appropriate HTML file based on the NPC type and world status.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file, or {@code null} if no interaction occurs.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -460,16 +587,15 @@ public class RimKamaloka extends Script
 		}
 		else if (npcId == REWARDER)
 		{
-			final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-			if (tmpWorld instanceof RimKamaWorld)
+			final Instance world = npc.getInstanceWorld();
+			if ((world != null) && ArrayUtil.contains(INSTANCE_IDS, world.getTemplateId()))
 			{
-				final RimKamaWorld world = (RimKamaWorld) tmpWorld;
-				if (!world.isFinished)
+				if (!world.getParameters().getBoolean("isFinished", false))
 				{
 					return "";
 				}
 				
-				switch (world.grade)
+				switch (world.getParameters().getInt("grade", 0))
 				{
 					case 0:
 					{
@@ -502,10 +628,18 @@ public class RimKamaloka extends Script
 		return null;
 	}
 	
+	/**
+	 * Determines the HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks the unique ID of the {@code Npc} to return specific dialogue files.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case START_NPC:
 			{
@@ -517,11 +651,20 @@ public class RimKamaloka extends Script
 			}
 			default:
 			{
-				return npc.getId() + ".htm";
+				return npcId + ".htm";
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the last attack time and handles special spawning conditions.<br>
+	 * It checks if the damage dealt is significant enough to trigger new mob spawns.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the current hit.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -530,13 +673,13 @@ public class RimKamaloka extends Script
 			return;
 		}
 		
-		final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-		if (tmpWorld instanceof RimKamaWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && ArrayUtil.contains(INSTANCE_IDS, world.getTemplateId()))
 		{
-			final RimKamaWorld world = (RimKamaWorld) tmpWorld;
-			synchronized (world.lastAttack)
+			final Map<Integer, Long> lastAttack = getLastAttack(world);
+			synchronized (lastAttack)
 			{
-				world.lastAttack.put(npc.getObjectId(), System.currentTimeMillis());
+				lastAttack.put(npc.getObjectId(), System.currentTimeMillis());
 			}
 			
 			final int maxHp = npc.getMaxHp();
@@ -544,33 +687,34 @@ public class RimKamaloka extends Script
 			{
 				if (((damage * 100) / maxHp) > 40)
 				{
+					final StatSet params = world.getParameters();
 					final int npcId = npc.getId();
 					final int chance = Rnd.get(100);
 					int nextId = 0;
 					
-					if (npcId == world.KANABION)
+					if (npcId == params.getInt("KANABION", 0))
 					{
 						if (chance < 5)
 						{
-							nextId = world.DOPPLER;
+							nextId = params.getInt("DOPPLER", 0);
 						}
 					}
-					else if (npcId == world.DOPPLER)
+					else if (npcId == params.getInt("DOPPLER", 0))
 					{
 						if (chance < 5)
 						{
-							nextId = world.DOPPLER;
+							nextId = params.getInt("DOPPLER", 0);
 						}
 						else if (chance < 10)
 						{
-							nextId = world.VOIDER;
+							nextId = params.getInt("VOIDER", 0);
 						}
 					}
-					else if (npcId == world.VOIDER)
+					else if (npcId == params.getInt("VOIDER", 0))
 					{
 						if (chance < 5)
 						{
-							nextId = world.VOIDER;
+							nextId = params.getInt("VOIDER", 0);
 						}
 					}
 					
@@ -583,6 +727,14 @@ public class RimKamaloka extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates kill counts and determines if a new mob should spawn.<br>
+	 * It checks specific conditions for bosses like Kanabion, Doppler, and Voider.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
@@ -591,77 +743,78 @@ public class RimKamaloka extends Script
 			return;
 		}
 		
-		final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-		if (tmpWorld instanceof RimKamaWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && ArrayUtil.contains(INSTANCE_IDS, world.getTemplateId()))
 		{
-			final RimKamaWorld world = (RimKamaWorld) tmpWorld;
-			synchronized (world.lastAttack)
+			final Map<Integer, Long> lastAttack = getLastAttack(world);
+			synchronized (lastAttack)
 			{
-				world.lastAttack.remove(npc.getObjectId());
+				lastAttack.remove(npc.getObjectId());
 			}
 			
+			final StatSet params = world.getParameters();
 			final int npcId = npc.getId();
 			final int chance = Rnd.get(100);
 			int nextId = 0;
 			
-			if (npcId == world.KANABION)
+			if (npcId == params.getInt("KANABION", 0))
 			{
-				world.kanabionsCount++;
+				world.setParameter("kanabionsCount", params.getInt("kanabionsCount", 0) + 1);
 				if (((Attackable) npc).isOverhit())
 				{
 					if (chance < 30)
 					{
-						nextId = world.DOPPLER;
+						nextId = params.getInt("DOPPLER", 0);
 					}
 					else if (chance < 40)
 					{
-						nextId = world.VOIDER;
+						nextId = params.getInt("VOIDER", 0);
 					}
 				}
 				else if (chance < 15)
 				{
-					nextId = world.DOPPLER;
+					nextId = params.getInt("DOPPLER", 0);
 				}
 			}
-			else if (npcId == world.DOPPLER)
+			else if (npcId == params.getInt("DOPPLER", 0))
 			{
-				world.dopplersCount++;
+				world.setParameter("dopplersCount", params.getInt("dopplersCount", 0) + 1);
 				if (((Attackable) npc).isOverhit())
 				{
 					if (chance < 30)
 					{
-						nextId = world.DOPPLER;
+						nextId = params.getInt("DOPPLER", 0);
 					}
 					else if (chance < 60)
 					{
-						nextId = world.VOIDER;
+						nextId = params.getInt("VOIDER", 0);
 					}
 				}
 				else
 				{
 					if (chance < 10)
 					{
-						nextId = world.DOPPLER;
+						nextId = params.getInt("DOPPLER", 0);
 					}
 					else if (chance < 20)
 					{
-						nextId = world.VOIDER;
+						nextId = params.getInt("VOIDER", 0);
 					}
 				}
 			}
-			else if (npcId == world.VOIDER)
+			else if (npcId == params.getInt("VOIDER", 0))
 			{
-				world.voidersCount++;
+				world.setParameter("voidersCount", params.getInt("voidersCount", 0) + 1);
 				if (((Attackable) npc).isOverhit())
 				{
 					if (chance < 50)
 					{
-						nextId = world.VOIDER;
+						nextId = params.getInt("VOIDER", 0);
 					}
 				}
 				else if (chance < 20)
 				{
-					nextId = world.VOIDER;
+					nextId = params.getInt("VOIDER", 0);
 				}
 			}
 			
@@ -673,11 +826,13 @@ public class RimKamaloka extends Script
 	}
 	
 	/**
-	 * Check if party with player as leader allowed to enter
-	 * @param player party leader
-	 * @param npc the Npc
-	 * @param index (0-17) index of the kamaloka in arrays
-	 * @return true if party allowed to enter
+	 * Validates if a {@code Player} meets the requirements to enter an instance.<br>
+	 * This method checks for party restrictions, level differences, and re-entry cooldowns.<br>
+	 * It also handles {@code PremiumSystemConfig} point deductions if enabled.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param index The specific instance index being requested.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	private boolean checkConditions(Player player, Npc npc, int index)
 	{
@@ -692,7 +847,7 @@ public class RimKamaloka extends Script
 		final int level = LEVEL[index];
 		
 		// and client name
-		final String instanceName = InstanceManager.getInstance().getInstanceIdName(INSTANCE_IDS[index]);
+		final String instanceName = InstanceManager.getInstance().getInstanceName(INSTANCE_IDS[index]);
 		
 		// Player level must be in range.
 		if (Math.abs(player.getLevel() - level) > MAX_LEVEL_DIFFERENCE)
@@ -708,13 +863,13 @@ public class RimKamaloka extends Script
 		}
 		
 		// Get instances reenter times for player.
-		final Map<Integer, Long> instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player.getObjectId());
+		final Map<Integer, Long> instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player);
 		if (instanceTimes != null)
 		{
 			for (int id : instanceTimes.keySet())
 			{
 				// Find instance with same name (Kamaloka or labyrinth).
-				if (!instanceName.equals(InstanceManager.getInstance().getInstanceIdName(id)))
+				if (!instanceName.equals(InstanceManager.getInstance().getInstanceName(id)))
 				{
 					continue;
 				}
@@ -749,10 +904,12 @@ public class RimKamaloka extends Script
 	}
 	
 	/**
-	 * Handling enter of the players into Kamaloka
-	 * @param player party leader
-	 * @param npc the Npc
-	 * @param index (0-17) Kamaloka index in arrays
+	 * Handles the logic for a player entering a new instance or re-entering an existing one.<br>
+	 * It validates level requirements and checks if the player is already in another zone.<br>
+	 * If conditions are met, it creates a new {@code Instance} and teleports the player.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @param npc The {@code Npc} that triggered the entry.
+	 * @param index The specific instance index used to determine the template and teleport location.
 	 */
 	protected synchronized void enterInstance(Player player, Npc npc, int index)
 	{
@@ -767,19 +924,18 @@ public class RimKamaloka extends Script
 		}
 		
 		// Check for existing instances for this player.
-		final InstanceWorld tmpWorld = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance tmpWorld = InstanceManager.getInstance().getPlayerInstance(player, false);
 		if (tmpWorld != null) // Player already in the instance.
 		{
 			// But not in kamaloka.
-			if (!(tmpWorld instanceof RimKamaWorld) || (tmpWorld.getTemplateId() != templateId))
+			if (tmpWorld.getTemplateId() != templateId)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return;
 			}
 			
 			// Check for level difference again on reenter.
-			final RimKamaWorld world = (RimKamaWorld) tmpWorld;
-			if (Math.abs(player.getLevel() - LEVEL[world.index]) > MAX_LEVEL_DIFFERENCE)
+			if (Math.abs(player.getLevel() - LEVEL[tmpWorld.getParameters().getInt("index", 0)]) > MAX_LEVEL_DIFFERENCE)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(player);
@@ -788,10 +944,11 @@ public class RimKamaloka extends Script
 			}
 			
 			// Check what instance still exist.
-			Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+			final int worldInstanceId = tmpWorld.getId();
+			Instance inst = InstanceManager.getInstance().getInstance(worldInstanceId);
 			if (inst != null)
 			{
-				teleportPlayer(player, TELEPORTS[index], world.getInstanceId());
+				teleportPlayer(player, TELEPORTS[index], worldInstanceId);
 			}
 		}
 		else // Creating new kamaloka instance.
@@ -801,52 +958,53 @@ public class RimKamaloka extends Script
 				return;
 			}
 			
-			// Creating new instanceWorld, using our instanceId and templateId.
-			final RimKamaWorld world = new RimKamaWorld();
-			final Instance instance = InstanceManager.getInstance().createDynamicInstance(templateId);
-			world.setInstance(instance);
-			InstanceManager.getInstance().addWorld(world);
-			
-			// Set return location.
-			instance.setExitLoc(new Location(player));
+			// Creating new instance world, using our instanceId and templateId.
+			final Instance world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(templateId), player);
 			
 			// Set index for easy access to the arrays.
-			world.index = index;
+			world.setParameter("index", index);
+			world.setParameter("spawnedMobs", ConcurrentHashMap.<Monster> newKeySet());
+			world.setParameter("lastAttack", new ConcurrentHashMap<>());
 			
 			// Spawn NPCs.
 			spawnKama(world);
-			world.finishTask = ThreadPool.schedule(new FinishTask(world), DURATION * 60000);
-			world.despawnTask = ThreadPool.scheduleAtFixedRate(new DespawnTask(world), 1000, 1000);
-			ThreadPool.schedule(new LockTask(world), LOCK_TIME * 60000);
+			final int worldId = world.getId();
+			final StatSet params = new StatSet();
+			params.set("world", world);
+			startScriptTimer("FINISH_TASK_" + worldId, params, DURATION * 60000, null, player);
+			startScriptTimer("DESPAWN_TASK_" + worldId, params, 1000, 1000, null, player);
+			startScriptTimer("LOCK_TASK_" + worldId, params, LOCK_TIME * 60000, null, player);
 			
 			world.addAllowed(player);
 			
-			teleportPlayer(player, TELEPORTS[index], world.getInstanceId());
+			teleportPlayer(player, TELEPORTS[index], world.getId());
 		}
 	}
 	
 	/**
-	 * Spawn all NPCs in kamaloka
-	 * @param world instanceWorld
+	 * This method handles the spawning of monsters in the instance.<br>
+	 * It initializes specific monster data based on the current world index.<br>
+	 * It iterates through a spawn list to create and start new {@code Spawn} objects.
+	 * @param world The {@code Instance} object containing the instance data.
 	 */
-	private static void spawnKama(RimKamaWorld world)
+	private static void spawnKama(Instance world)
 	{
 		int[][] spawnlist;
-		final int index = world.index;
-		world.KANABION = KANABIONS[index][0];
-		world.DOPPLER = KANABIONS[index][1];
-		world.VOIDER = KANABIONS[index][2];
+		final int index = world.getParameters().getInt("index", 0);
+		world.setParameter("KANABION", KANABIONS[index][0]);
+		world.setParameter("DOPPLER", KANABIONS[index][1]);
+		world.setParameter("VOIDER", KANABIONS[index][2]);
 		
 		try
 		{
-			final NpcTemplate mob1 = NpcData.getInstance().getTemplate(world.KANABION);
+			final NpcTemplate mob1 = NpcData.getInstance().getTemplate(KANABIONS[index][0]);
 			spawnlist = SPAWNLIST[index];
 			
 			Spawn spawn;
 			for (int[] loc : spawnlist)
 			{
 				spawn = new Spawn(mob1);
-				spawn.setInstanceId(world.getInstanceId());
+				spawn.setInstanceId(world.getId());
 				spawn.setXYZ(loc[0], loc[1], loc[2]);
 				spawn.setHeading(-1);
 				spawn.setRespawnDelay(RESPAWN_DELAY);
@@ -857,21 +1015,32 @@ public class RimKamaloka extends Script
 		}
 		catch (Exception e)
 		{
-			e.printStackTrace();
+			LOGGER.warning("RimKamaloka: problem with spawnKama: " + e.getMessage());
 		}
 	}
 	
-	private static void spawnNextMob(RimKamaWorld world, Npc oldNpc, int npcId, Player player)
+	/**
+	 * Spawns the next monster in the instance sequence.<br>
+	 * It checks if a decayed monster with the correct {@code npcId} already exists to reuse it.<br>
+	 * If no such monster is found, it creates a new {@code Monster} from the template.<br>
+	 * The new monster is positioned near the {@code oldNpc} and set to attack the {@code player}.
+	 * @param world The current instance world context.
+	 * @param oldNpc The previous NPC used to determine spawn location and heading.
+	 * @param npcId The unique identifier for the monster template to spawn.
+	 * @param player The player who triggered the spawn or is being targeted.
+	 */
+	private static void spawnNextMob(Instance world, Npc oldNpc, int npcId, Player player)
 	{
-		if (world.isFinished)
+		if (world.getParameters().getBoolean("isFinished", false))
 		{
 			return;
 		}
 		
 		Monster monster = null;
-		if (!world.spawnedMobs.isEmpty())
+		final Set<Monster> spawnedMobs = getSpawnedMobs(world);
+		if (!spawnedMobs.isEmpty())
 		{
-			for (Monster mob : world.spawnedMobs)
+			for (Monster mob : spawnedMobs)
 			{
 				if ((mob == null) || !mob.isDecayed() || (mob.getId() != npcId))
 				{
@@ -891,35 +1060,45 @@ public class RimKamaloka extends Script
 		{
 			final NpcTemplate template = NpcData.getInstance().getTemplate(npcId);
 			monster = new Monster(template);
-			world.spawnedMobs.add(monster);
+			spawnedMobs.add(monster);
 		}
 		
-		synchronized (world.lastAttack)
+		final Map<Integer, Long> lastAttack = getLastAttack(world);
+		synchronized (lastAttack)
 		{
-			world.lastAttack.put(monster.getObjectId(), System.currentTimeMillis());
+			lastAttack.put(monster.getObjectId(), System.currentTimeMillis());
 		}
 		
 		monster.setCurrentHpMp(monster.getMaxHp(), monster.getMaxMp());
 		monster.setHeading(oldNpc.getHeading());
-		monster.setInstanceId(oldNpc.getInstanceId());
+		monster.setInstanceById(oldNpc.getInstanceId());
 		monster.spawnMe(oldNpc.getX(), oldNpc.getY(), oldNpc.getZ() + 20);
 		monster.setRunning();
 		monster.addDamageHate(player, 0, 9999);
 		monster.getAI().setIntentionAttack(player);
 	}
 	
-	private synchronized void rewardPlayer(RimKamaWorld world, Npc npc)
+	/**
+	 * Grants rewards to all eligible players in the instance.<br>
+	 * This method checks if the world is finished and not already rewarded.<br>
+	 * It distributes items based on the current grade of the {@code Instance}.
+	 * @param world The {@code Instance} instance where rewards are distributed.
+	 * @param npc The {@code Npc} associated with the reward distribution.
+	 */
+	private synchronized void rewardPlayer(Instance world, Npc npc)
 	{
-		if (!world.isFinished || world.isRewarded)
+		final StatSet params = world.getParameters();
+		if (!params.getBoolean("isFinished", false) || params.getBoolean("isRewarded", false))
 		{
 			return;
 		}
 		
-		world.isRewarded = true;
+		world.setParameter("isRewarded", true);
 		
-		final int[][] allRewards = REWARDS[world.index];
-		world.grade = Math.min(world.grade, allRewards.length);
-		final int[] reward = allRewards[world.grade];
+		final int[][] allRewards = REWARDS[params.getInt("index", 0)];
+		final int grade = Math.min(params.getInt("grade", 0), allRewards.length);
+		world.setParameter("grade", grade);
+		final int[] reward = allRewards[grade];
 		if (reward == null)
 		{
 			return;
@@ -929,7 +1108,7 @@ public class RimKamaloka extends Script
 		{
 			if ((player != null) && player.isOnline())
 			{
-				player.sendMessage("Grade:" + world.grade);
+				player.sendMessage("Grade:" + grade);
 				for (int i = 0; i < reward.length; i += 2)
 				{
 					player.addItem(ItemProcessType.REWARD, reward[i], reward[i + 1], npc, true);
@@ -938,163 +1117,33 @@ public class RimKamaloka extends Script
 		}
 	}
 	
-	private class LockTask implements Runnable
+	/**
+	 * Retrieves the spawned mob set stored in the world parameters.
+	 * @param world The {@code Instance} holding the parameter.
+	 * @return The set of spawned monsters.
+	 */
+	@SuppressWarnings("unchecked")
+	private static Set<Monster> getSpawnedMobs(Instance world)
 	{
-		private final RimKamaWorld _world;
-		
-		LockTask(RimKamaWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (_world != null)
-			{
-				final Calendar reenter = Calendar.getInstance();
-				reenter.set(Calendar.MINUTE, RESET_MIN);
-				
-				// If time is >= RESET_HOUR - roll to the next day.
-				if (reenter.get(Calendar.HOUR_OF_DAY) >= RESET_HOUR)
-				{
-					reenter.roll(Calendar.DATE, true);
-				}
-				
-				reenter.set(Calendar.HOUR_OF_DAY, RESET_HOUR);
-				
-				final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_FROM_HERE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_ENTRY_POSSIBLE_TIME_WITH_THE_COMMAND_INSTANCEZONE);
-				sm.addString(InstanceManager.getInstance().getInstanceIdName(_world.getTemplateId()));
-				
-				// Set instance reenter time for all allowed players.
-				boolean found = false;
-				for (Player player : _world.getAllowed())
-				{
-					if ((player != null) && player.isOnline())
-					{
-						found = true;
-						InstanceManager.getInstance().setInstanceTime(player.getObjectId(), _world.getTemplateId(), reenter.getTimeInMillis());
-						player.sendPacket(sm);
-					}
-				}
-				
-				if (!found)
-				{
-					_world.isFinished = true;
-					_world.spawnedMobs.clear();
-					_world.lastAttack.clear();
-					if (_world.finishTask != null)
-					{
-						_world.finishTask.cancel(false);
-						_world.finishTask = null;
-					}
-					
-					if (_world.despawnTask != null)
-					{
-						_world.despawnTask.cancel(false);
-						_world.despawnTask = null;
-					}
-					
-					InstanceManager.getInstance().destroyInstance(_world.getInstanceId());
-				}
-			}
-		}
+		return world.getParameters().getObject("spawnedMobs", Set.class);
 	}
 	
-	private class FinishTask implements Runnable
+	/**
+	 * Retrieves the last attack time map stored in the world parameters.
+	 * @param world The {@code Instance} holding the parameter.
+	 * @return The map of npc object ids to last attack times.
+	 */
+	@SuppressWarnings("unchecked")
+	private static Map<Integer, Long> getLastAttack(Instance world)
 	{
-		private final RimKamaWorld _world;
-		
-		FinishTask(RimKamaWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (_world != null)
-			{
-				_world.isFinished = true;
-				if (_world.despawnTask != null)
-				{
-					_world.despawnTask.cancel(false);
-					_world.despawnTask = null;
-				}
-				
-				_world.spawnedMobs.clear();
-				_world.lastAttack.clear();
-				
-				// Destroy instance after EXIT_TIME.
-				final Instance inst = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-				if (inst != null)
-				{
-					inst.removeNpcs();
-					inst.setDuration(EXIT_TIME * 60000);
-					if (inst.getPlayers().isEmpty())
-					{
-						inst.setDuration(EMPTY_DESTROY_TIME * 60000);
-					}
-					else
-					{
-						inst.setDuration(EXIT_TIME * 60000);
-						inst.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000);
-					}
-				}
-				
-				// Calculate reward.
-				if (_world.kanabionsCount < 10)
-				{
-					_world.grade = 0;
-				}
-				else
-				{
-					_world.grade = Math.min(((_world.dopplersCount + (2 * _world.voidersCount)) / _world.kanabionsCount) + 1, 5);
-				}
-				
-				final int index = _world.index;
-				
-				// Spawn rewarder NPC.
-				addSpawn(REWARDER, REWARDERS[index][0], REWARDERS[index][1], REWARDERS[index][2], 0, false, 0, false, _world.getInstanceId());
-			}
-		}
+		return world.getParameters().getObject("lastAttack", Map.class);
 	}
 	
-	private class DespawnTask implements Runnable
-	{
-		private final RimKamaWorld _world;
-		
-		DespawnTask(RimKamaWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_world != null) && !_world.isFinished && !_world.lastAttack.isEmpty() && !_world.spawnedMobs.isEmpty())
-			{
-				final long time = System.currentTimeMillis();
-				for (Monster mob : _world.spawnedMobs)
-				{
-					if ((mob == null) || mob.isDead() || mob.isInvisible())
-					{
-						continue;
-					}
-					
-					if (_world.lastAttack.containsKey(mob.getObjectId()) && ((time - _world.lastAttack.get(mob.getObjectId())) > DESPAWN_DELAY))
-					{
-						mob.deleteMe();
-						synchronized (_world.lastAttack)
-						{
-							_world.lastAttack.remove(mob.getObjectId());
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * This is the entry point for the {@code RimKamaloka} instance.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RimKamaloka();

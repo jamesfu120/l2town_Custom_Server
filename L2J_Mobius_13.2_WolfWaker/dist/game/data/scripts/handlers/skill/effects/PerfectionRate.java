@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a perfection rate effect to a character.<br>
+ * It modifies the {@code Stat} value associated with skill perfection.<br>
+ * Use this class when you need to dynamically adjust how often a skill succeeds.
  * @author Atronic
  */
 public class PerfectionRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code PerfectionRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PerfectionRate(StatSet params)
 	{
 		super(params, Stat.PERFECTION_RATE);

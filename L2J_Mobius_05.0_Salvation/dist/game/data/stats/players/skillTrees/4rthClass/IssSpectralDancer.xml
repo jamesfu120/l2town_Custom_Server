@@ -62,7 +62,7 @@
 			<removeSkill id="250" /> <!-- Weapon Mastery -->
 		</skill>
 		<skill skillName="Superior Heavy Armor Mastery" skillId="11504" skillLevel="1" getLevel="85" levelUpSp="10000">
-			<removeSkill id="229" /> <!-- Fast Mana Recovery -->
+			<removeSkill id="232" /> <!-- Heavy Armor Mastery -->
 			<removeSkill id="253" /> <!-- Heavy Armor Mastery -->
 			<removeSkill id="259" /> <!-- Heavy Armor Mastery -->
 		</skill>
@@ -82,7 +82,9 @@
 		<skill skillName="Superior HP Boost" skillId="11506" skillLevel="1" getLevel="85" levelUpSp="10000">
 			<removeSkill id="211" /> <!-- Boost HP -->
 		</skill>
-		<skill skillName="Superior Sixth Sense" skillId="11554" skillLevel="1" getLevel="85" levelUpSp="10000" />
+		<skill skillName="Superior Sixth Sense" skillId="11554" skillLevel="1" getLevel="85" levelUpSp="10000000">
+			<removeSkill id="766" /> <!-- Sixth Sense -->
+		</skill>
 		<skill skillName="Dissonance Wave" skillId="11536" skillLevel="1" getLevel="85" levelUpSp="10000">
 			<removeSkill id="1358" /> <!-- Block Shield -->
 			<removeSkill id="1359" /> <!-- Block Wind Walk -->

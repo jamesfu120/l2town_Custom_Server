@@ -7,6 +7,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93101" name="High-grade Life Stone - Shield/ Sigil" type="EtcItem">
 		<!-- A mineral formed inside a monster under immense impact. Used for weapon augmentation by Blacksmiths Jeris in Giran and Jeros in Aden. 200 B-grade Gemstones are required for augmentation. -->
@@ -15,6 +16,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93102" name="Top-grade Life Stone - Shield/ Sigil" type="EtcItem">
 		<!-- A mineral formed inside a monster under immense impact. Used for weapon augmentation by Blacksmiths Jeris in Giran and Jeros in Aden. 200 A-grade Gemstones are required for augmentation. -->
@@ -23,6 +25,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93103" name="Spellbook: Divine Beam" type="EtcItem">
 		<!-- A spellbook for learning the Divine Beam skill. <Classes>. Cardinal, Hierophant, Eva's Saint, Shillien Saint. <Skill effect>. A divine beam strikes the target. Inflicts magic damage. When you are attacking the enemy affected by Hold, the debuff is removed and an extra attack is triggered. Deals additional damage to demons and undead. -->
@@ -30,6 +33,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93104" name="Scroll: Earth Tremor" type="EtcItem">
 		<!-- A scroll for learning the Earth Tremor skill. <Class>. Maestro. <Skill effect>. Attacks the enemy with the power of earth. -->
@@ -37,6 +41,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93105" name="Scroll: Prophecy of Light" type="EtcItem">
 		<!-- A scroll for learning the Prophecy of Light skill. <Class>. Cardinal. <Skill effect>. Increases Max HP/ MP, P./ M. Def, damage to monsters, Healing Power, Debuff Resistance, and Anomaly Resistance. -->
@@ -44,6 +49,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93106" name="Scroll: Mass Dryad Root" type="EtcItem">
 		<!-- A scroll for learning the Mass Dryad Root skill. <Class>. Shillien Saint. <Skill effect>. Holds nearby enemies. -->
@@ -51,6 +57,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93107" name="Scroll: Mass Wind Shackles" type="EtcItem">
 		<!-- A scroll for learning the Mass Wind Shackles skill. <Class>. Shillien Saint. <Skill effect>. Decreases nearby enemies' Atk. Spd. and Casting Spd. -->
@@ -58,6 +65,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93108" name="Blueprint: Machine Assistance" additionalName="Not Available" type="EtcItem">
 		<!-- An item is not available. A blueprint for learning the Machine Assistance skill. <Class>. Warsmith. <Skill effect>. With a certain chance, after an attack summons a Golem to fight by your side. -->
@@ -65,6 +73,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93109" name="Wooden Sigil" additionalName="Sealed" type="Armor">
 		<set name="icon" val="icon.arcana_sigil_i00" />
@@ -289,6 +298,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93122" name="Life Stone Lv. 2 - Shield/ Sigil" additionalName="Sealed" type="EtcItem">
 		<!-- Augments shields/ sigils. Adena required. -->
@@ -299,6 +309,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93123" name="High-grade Life Stone - Shield/ Sigil" additionalName="Sealed" type="EtcItem">
 		<!-- A mineral formed inside a monster under immense impact. Used for weapon augmentation by Blacksmiths Jeris in Giran and Jeros in Aden. 200 B-grade Gemstones are required for augmentation. -->
@@ -309,6 +320,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93124" name="Top-grade Life Stone - Shield/ Sigil" additionalName="Sealed" type="EtcItem">
 		<!-- A mineral formed inside a monster under immense impact. Used for weapon augmentation by Blacksmiths Jeris in Giran and Jeros in Aden. 200 A-grade Gemstones are required for augmentation. -->
@@ -319,6 +331,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93125" name="Circlet of Goddard" additionalName="Sealed" type="Armor">
 		<!-- Circlet decorated with a shield. Can be worn by the lord of Goddard Castle and their clan members but not by allies. <font color=eeaa22>Uses the left hair accessory slot.</font> -->
@@ -341,6 +354,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93127" name="Ultimate Death Knight - Red" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. -->
@@ -470,6 +484,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93128" min="1" max="1" chance="100" /> <!-- Agathion Ignis - Sealed -->
 			<item id="93133" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Agathion - Sealed -->
@@ -487,6 +502,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93129" min="1" max="1" chance="100" /> <!-- Agathion Nebula - Sealed -->
 			<item id="93133" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Agathion - Sealed -->
@@ -504,6 +520,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93130" min="1" max="1" chance="100" /> <!-- Agathion Procella - Sealed -->
 			<item id="93133" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Agathion - Sealed -->
@@ -521,6 +538,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93131" min="1" max="1" chance="100" /> <!-- Agathion Petram - Sealed -->
 			<item id="93133" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Agathion - Sealed -->
@@ -538,6 +556,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93132" min="1" max="1" chance="100" /> <!-- Agathion Joy - Sealed -->
 			<item id="93133" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Agathion - Sealed -->
@@ -680,6 +699,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="2" max="2" chance="15.4825" /> <!-- Sayha's Blessing - Sealed -->
 			<item id="91641" min="5" max="5" chance="15.4825" /> <!-- Sayha's Blessing - Sealed -->
@@ -722,6 +742,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -767,6 +788,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92930" min="1" max="1" chance="16.6" /> <!-- Tallum Blade - Sealed -->
 			<item id="92930" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Blade - Sealed -->
@@ -789,6 +811,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92931" min="1" max="1" chance="16.6" /> <!-- Dragon Slayer - Sealed -->
 			<item id="92931" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dragon Slayer - Sealed -->
@@ -811,6 +834,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92932" min="1" max="1" chance="16.6" /> <!-- Halberd - Sealed -->
 			<item id="92932" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Halberd - Sealed -->
@@ -833,6 +857,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92933" min="1" max="1" chance="16.6" /> <!-- Elemental Sword - Sealed -->
 			<item id="92933" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Elemental Sword - Sealed -->
@@ -855,6 +880,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92934" min="1" max="1" chance="16.6" /> <!-- Sword of Miracles - Sealed -->
 			<item id="92934" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Sword of Miracles - Sealed -->
@@ -877,6 +903,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92935" min="1" max="1" chance="16.6" /> <!-- Elysian - Sealed -->
 			<item id="92935" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Elysian - Sealed -->
@@ -899,6 +926,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92936" min="1" max="1" chance="16.6" /> <!-- Dasparion's Staff - Sealed -->
 			<item id="92936" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dasparion's Staff - Sealed -->
@@ -921,6 +949,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92937" min="1" max="1" chance="16.6" /> <!-- Branch of the Mother Tree - Sealed -->
 			<item id="92937" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Branch of the Mother Tree - Sealed -->
@@ -943,6 +972,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92938" min="1" max="1" chance="16.6" /> <!-- Bloody Orchid - Sealed -->
 			<item id="92938" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Bloody Orchid - Sealed -->
@@ -965,6 +995,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92939" min="1" max="1" chance="16.6" /> <!-- Soul Separator - Sealed -->
 			<item id="92939" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Soul Separator - Sealed -->
@@ -987,6 +1018,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92940" min="1" max="1" chance="16.6" /> <!-- Blood Tornado - Sealed -->
 			<item id="92940" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Blood Tornado - Sealed -->
@@ -1009,6 +1041,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92941" min="1" max="1" chance="16.6" /> <!-- Dragon Grinder - Sealed -->
 			<item id="92941" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dragon Grinder - Sealed -->
@@ -1031,6 +1064,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92942" min="1" max="1" chance="16.6" /> <!-- Carnage Bow - Sealed -->
 			<item id="92942" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Carnage Bow - Sealed -->
@@ -1053,6 +1087,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92943" min="1" max="1" chance="16.6" /> <!-- Soul Bow - Sealed -->
 			<item id="92943" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Soul Bow - Sealed -->
@@ -1075,6 +1110,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92944" min="1" max="1" chance="16.6" /> <!-- Tallum Glaive - Sealed -->
 			<item id="92944" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Glaive - Sealed -->
@@ -1097,6 +1133,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92945" min="1" max="1" chance="16.6" /> <!-- Dark Legion's Edge - Sealed -->
 			<item id="92945" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Legion's Edge - Sealed -->
@@ -1119,6 +1156,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92946" min="1" max="1" chance="16.6" /> <!-- Meteor Shower - Sealed -->
 			<item id="92946" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Meteor Shower - Sealed -->
@@ -1141,6 +1179,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92947" min="1" max="1" chance="16.6" /> <!-- Keshanberk*Keshanberk - Sealed -->
 			<item id="92947" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Keshanberk*Keshanberk - Sealed -->
@@ -1163,6 +1202,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92948" min="1" max="1" chance="16.6" /> <!-- Keshanberk*Damascus - Sealed -->
 			<item id="92948" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Keshanberk*Damascus - Sealed -->
@@ -1185,6 +1225,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92949" min="1" max="1" chance="16.6" /> <!-- Damascus*Damascus - Sealed -->
 			<item id="92949" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Damascus*Damascus - Sealed -->
@@ -1207,6 +1248,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92950" min="1" max="1" chance="16.6" /> <!-- Infernal Master - Sealed -->
 			<item id="92950" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Infernal Master - Sealed -->
@@ -1229,6 +1271,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92951" min="1" max="1" chance="16.6" /> <!-- Spiritual Eye - Sealed -->
 			<item id="92951" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Spiritual Eye - Sealed -->
@@ -1251,6 +1294,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92952" min="1" max="1" chance="16.6" /> <!-- Flaming Dragon Skull - Sealed -->
 			<item id="92952" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Flaming Dragon Skull - Sealed -->
@@ -1273,6 +1317,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92953" min="1" max="1" chance="16.6" /> <!-- Destroyer Hammer - Sealed -->
 			<item id="92953" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Destroyer Hammer - Sealed -->
@@ -1295,6 +1340,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92954" min="1" max="1" chance="16.6" /> <!-- Doom Crusher - Sealed -->
 			<item id="92954" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Doom Crusher - Sealed -->
@@ -1317,6 +1363,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92955" min="1" max="1" chance="16.6" /> <!-- Sirra's Blade - Sealed -->
 			<item id="92955" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Sirra's Blade - Sealed -->
@@ -1339,6 +1386,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92956" min="1" max="1" chance="16.6" /> <!-- Sword of Ipos - Sealed -->
 			<item id="92956" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Sword of Ipos - Sealed -->
@@ -1361,6 +1409,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92957" min="1" max="1" chance="16.6" /> <!-- Barakiel's Axe - Sealed -->
 			<item id="92957" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Barakiel's Axe - Sealed -->
@@ -1383,6 +1432,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92958" min="1" max="1" chance="16.6" /> <!-- Behemoth' Tuning Fork - Sealed -->
 			<item id="92958" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Behemoth' Tuning Fork - Sealed -->
@@ -1405,6 +1455,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92959" min="1" max="1" chance="16.6" /> <!-- Naga's Storm - Sealed -->
 			<item id="92959" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Naga's Storm - Sealed -->
@@ -1427,6 +1478,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92960" min="1" max="1" chance="16.6" /> <!-- Tiphon's Spear - Sealed -->
 			<item id="92960" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tiphon's Spear - Sealed -->
@@ -1449,6 +1501,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92961" min="1" max="1" chance="16.6" /> <!-- Shyeed's Bow - Sealed -->
 			<item id="92961" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Shyeed's Bow - Sealed -->
@@ -1471,6 +1524,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92962" min="1" max="1" chance="16.6" /> <!-- Sobekk's Hurricane - Sealed -->
 			<item id="92962" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Sobekk's Hurricane - Sealed -->
@@ -1493,6 +1547,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92963" min="1" max="1" chance="16.6" /> <!-- Themis' Tongue - Sealed -->
 			<item id="92963" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Themis' Tongue - Sealed -->
@@ -1515,6 +1570,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92964" min="1" max="1" chance="16.6" /> <!-- Cabrio's Hand - Sealed -->
 			<item id="92964" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Cabrio's Hand - Sealed -->
@@ -1537,6 +1593,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92965" min="1" max="1" chance="16.6" /> <!-- Daimon Crystal - Sealed -->
 			<item id="92965" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Daimon Crystal - Sealed -->
@@ -1559,6 +1616,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92949" min="1" max="1" chance="16.6" /> <!-- Damascus*Damascus - Sealed -->
 			<item id="92949" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Damascus*Damascus - Sealed -->
@@ -1581,6 +1639,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92967" min="1" max="1" chance="16.6" /> <!-- Durendal - Sealed -->
 			<item id="92967" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Durendal - Sealed -->
@@ -1603,6 +1662,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92968" min="1" max="1" chance="16.6" /> <!-- Undertaker - Sealed -->
 			<item id="92968" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Undertaker - Sealed -->
@@ -1625,6 +1685,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92969" min="1" max="1" chance="16.6" /> <!-- Divine Pain - Sealed -->
 			<item id="92969" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Divine Pain - Sealed -->
@@ -1647,6 +1708,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92970" min="1" max="1" chance="16.6" /> <!-- Éclair Bijou - Sealed -->
 			<item id="92970" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Éclair Bijou - Sealed -->
@@ -1669,6 +1731,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92971" min="1" max="1" chance="16.6" /> <!-- Lacerator - Sealed -->
 			<item id="92971" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Lacerator - Sealed -->
@@ -1691,6 +1754,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92972" min="1" max="1" chance="16.6" /> <!-- White Lightning - Sealed -->
 			<item id="92972" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- White Lightning - Sealed -->
@@ -1713,6 +1777,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92255" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Breastplate - Sealed -->
 			<item id="92255" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Breastplate - Sealed -->
@@ -1735,6 +1800,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92256" min="1" max="1" chance="16.6" /> <!-- Armor of Nightmare - Sealed -->
 			<item id="92256" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Armor of Nightmare - Sealed -->
@@ -1757,6 +1823,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92257" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Gaiters - Sealed -->
 			<item id="92257" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Gaiters - Sealed -->
@@ -1779,6 +1846,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92258" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Helmet - Sealed -->
 			<item id="92258" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Helmet - Sealed -->
@@ -1801,6 +1869,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92259" min="1" max="1" chance="16.6" /> <!-- Tallum Helmet - Sealed -->
 			<item id="92259" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Helmet - Sealed -->
@@ -1823,6 +1892,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92260" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Shield - Sealed -->
 			<item id="92260" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Shield - Sealed -->
@@ -1845,6 +1915,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92261" min="1" max="1" chance="16.6" /> <!-- Tallum Plate Armor - Sealed -->
 			<item id="92261" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Tallum Plate Armor - Sealed -->
@@ -1867,6 +1938,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92262" min="1" max="1" chance="16.6" /> <!-- Majestic Plate Armor - Sealed -->
 			<item id="92262" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Majestic Plate Armor - Sealed -->
@@ -1889,6 +1961,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92263" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Leather Armor - Sealed -->
 			<item id="92263" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Leather Armor - Sealed -->
@@ -1911,6 +1984,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92264" min="1" max="1" chance="16.6" /> <!-- Dark Crystal Leggings - Sealed -->
 			<item id="92264" min="1" max="1" minEnchant="1" maxEnchant="1" chance="16.6" /> <!-- Dark Crystal Leggings - Sealed -->

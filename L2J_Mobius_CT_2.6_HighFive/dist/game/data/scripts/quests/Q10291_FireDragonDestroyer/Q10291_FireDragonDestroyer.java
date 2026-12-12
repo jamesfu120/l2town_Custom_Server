@@ -1,22 +1,24 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10291_FireDragonDestroyer;
-
-import java.util.function.Function;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -28,7 +30,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Fire Dragon Destroyer (10291)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q10291_FireDragonDestroyer extends Quest
 {
@@ -45,6 +47,9 @@ public class Q10291_FireDragonDestroyer extends Quest
 	
 	private static final int VALAKAS_SLAYER_CIRCLET = 8567;
 	
+	// Misc
+	private static final int MIN_LEVEL = 83;
+	
 	public Q10291_FireDragonDestroyer()
 	{
 		super(10291);
@@ -58,54 +63,46 @@ public class Q10291_FireDragonDestroyer extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		
+		// Klein only opens the gate to someone of level and holding a Floating Stone.
+		if ((qs == null) || !qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasQuestItems(player, FLOATING_STONE))
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
-		if (event.equals("31540-05.htm"))
+		switch (event)
 		{
-			qs.startQuest();
-			giveItems(player, POOR_NECKLACE, 1);
+			case "31540-03.html":
+			case "31540-04.htm":
+			{
+				return event;
+			}
+			case "31540-05.htm":
+			{
+				qs.startQuest();
+				giveItems(player, POOR_NECKLACE, 1);
+				return event;
+			}
 		}
 		
-		return event;
+		return null;
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		if (!player.isInParty())
+		// Retail walks the command channel that brought the dragon down, nothing smaller.
+		final Party party = player.getParty();
+		if ((party == null) || !party.isInCommandChannel())
 		{
 			return;
 		}
 		
-		final Function<Player, Boolean> rewardCheck = p ->
+		party.getCommandChannel().forEachMember(member ->
 		{
-			if (LocationUtil.checkIfInRange(8000, npc, p, false))
-			{
-				final QuestState qs = getQuestState(p, false);
-				if ((qs != null) && qs.isCond(1) && hasQuestItems(player, POOR_NECKLACE))
-				{
-					takeItems(player, POOR_NECKLACE, -1);
-					giveItems(player, VALOR_NECKLACE, 1);
-					qs.setCond(2, true);
-				}
-			}
-			
+			rewardMember(member, npc);
 			return true;
-		};
-		
-		// Rewards go only to command channel, not to a single party or player.
-		final Party party = player.getParty();
-		if (party.isInCommandChannel())
-		{
-			party.getCommandChannel().forEachMember(rewardCheck);
-		}
-		else
-		{
-			party.forEachMember(rewardCheck);
-		}
+		});
 	}
 	
 	@Override
@@ -117,7 +114,7 @@ public class Q10291_FireDragonDestroyer extends Quest
 		{
 			case State.CREATED:
 			{
-				if (player.getLevel() < 83)
+				if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "31540-00.htm";
 				}
@@ -159,5 +156,23 @@ public class Q10291_FireDragonDestroyer extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private void rewardMember(Player member, Npc npc)
+	{
+		final QuestState qs = getQuestState(member, false);
+		if ((qs == null) || !qs.isCond(1) || !hasQuestItems(member, POOR_NECKLACE))
+		{
+			return;
+		}
+		
+		if (!LocationUtil.checkIfInRange(8000, npc, member, false))
+		{
+			return;
+		}
+		
+		takeItems(member, POOR_NECKLACE, -1);
+		giveItems(member, VALOR_NECKLACE, 1);
+		qs.setCond(2, true);
 	}
 }

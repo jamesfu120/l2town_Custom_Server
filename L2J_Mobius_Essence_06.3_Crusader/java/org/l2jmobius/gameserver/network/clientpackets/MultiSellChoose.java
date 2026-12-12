@@ -56,6 +56,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Handles the client request to select a specific item from a multisell list.<br>
+ * This packet is used when a player interacts with a multisell NPC to choose which items to sell.
  * @author Mobius
  */
 public class MultiSellChoose extends ClientPacket
@@ -327,8 +329,9 @@ public class MultiSellChoose extends ClientPacket
 			{
 				if (ingredient.getEnchantmentLevel() > 0)
 				{
+					// Equipped copies are never eligible, matching the item the exchange takes below.
 					int found = 0;
-					for (Item item : inventory.getAllItemsByItemId(ingredient.getId(), ingredient.getEnchantmentLevel()))
+					for (Item item : inventory.getAllItemsByItemId(ingredient.getId(), ingredient.getEnchantmentLevel(), false))
 					{
 						if (item.getEnchantLevel() >= ingredient.getEnchantmentLevel())
 						{
@@ -413,8 +416,8 @@ public class MultiSellChoose extends ClientPacket
 				}
 				else if (ingredient.getEnchantmentLevel() > 0)
 				{
-					// Take the enchanted item.
-					final Item destroyedItem = inventory.destroyItem(ItemProcessType.FEE, inventory.getAllItemsByItemId(ingredient.getId(), ingredient.getEnchantmentLevel()).iterator().next(), totalCount, player, npc);
+					// Take the enchanted item, preferring a copy that is not equipped, which is the set the check above counted.
+					final Item destroyedItem = inventory.destroyItemByItemId(ItemProcessType.FEE, ingredient.getId(), ingredient.getEnchantmentLevel(), totalCount, player, npc);
 					if (destroyedItem != null)
 					{
 						itemEnchantmentProcessed = true;
@@ -455,8 +458,8 @@ public class MultiSellChoose extends ClientPacket
 				}
 				else
 				{
-					// Take a regular item.
-					final Item destroyedItem = inventory.destroyItemByItemId(ItemProcessType.FEE, ingredient.getId(), totalCount, player, npc);
+					// Take a regular item of the enchantment the ingredient asks for, since destroying by id alone can eat an enchanted copy instead.
+					final Item destroyedItem = inventory.destroyItemByItemId(ItemProcessType.FEE, ingredient.getId(), list.isMaintainEnchantment() ? -1 : ingredient.getEnchantmentLevel(), totalCount, player, npc);
 					if (destroyedItem != null)
 					{
 						iu.addItem(destroyedItem);
@@ -673,13 +676,16 @@ public class MultiSellChoose extends ClientPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param list
-	 * @param inventory
-	 * @param clan
-	 * @param ingredientId
-	 * @param totalCount
-	 * @return {@code false} if ingredient amount is not enough, {@code true} otherwise.
+	 * Verifies if the player has enough resources to perform a multisell action.<br>
+	 * This method checks for special requirements like clan reputation, fame, or raid boss points.<br>
+	 * It also validates that the required item count exists in the {@code PlayerInventory}.
+	 * @param player The {@code Player} attempting the action.
+	 * @param list The {@code PreparedMultisellListHolder} containing the requirements.
+	 * @param inventory The {@code PlayerInventory} to check for items.
+	 * @param clan The {@code Clan} associated with the player.
+	 * @param ingredientId The unique ID of the required ingredient.
+	 * @param totalCount The amount of the ingredient needed.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
 	 */
 	private boolean checkIngredients(Player player, PreparedMultisellListHolder list, PlayerInventory inventory, Clan clan, int ingredientId, long totalCount)
 	{

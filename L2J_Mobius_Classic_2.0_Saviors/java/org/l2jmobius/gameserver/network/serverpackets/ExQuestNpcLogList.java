@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of NPC logs to the client.<br>
+ * It contains data related to {@code NpcLogListHolder} for quest-related NPCs.
  * @author UnAfraid
  */
 public class ExQuestNpcLogList extends ServerPacket
@@ -33,21 +35,43 @@ public class ExQuestNpcLogList extends ServerPacket
 	private final int _questId;
 	private final List<NpcLogListHolder> _npcLogList = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExQuestNpcLogList} for a specific quest.<br>
+	 * This constructor initializes the internal quest identifier.
+	 * @param questId The unique ID of the quest.
+	 */
 	public ExQuestNpcLogList(int questId)
 	{
 		_questId = questId;
 	}
 	
+	/**
+	 * Adds a new NPC entry to the quest log list.<br>
+	 * This method creates a new {@code NpcLogListHolder} and stores it in the internal list.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param count The number of times this NPC appears in the log.
+	 */
 	public void addNpc(int npcId, int count)
 	{
 		_npcLogList.add(new NpcLogListHolder(npcId, false, count));
 	}
 	
+	/**
+	 * Adds a specific NPC string to the log list.<br>
+	 * This method creates a new {@code NpcLogListHolder} entry.
+	 * @param npcStringId The unique identifier for the NPC string.
+	 * @param count The number of times this NPC appears in the log.
+	 */
 	public void addNpcString(NpcStringId npcStringId, int count)
 	{
 		_npcLogList.add(new NpcLogListHolder(npcStringId.getId(), true, count));
 	}
 	
+	/**
+	 * Adds a new entry to the internal list of NPC logs.<br>
+	 * This method updates the {@code _npcLogList} collection.
+	 * @param holder The {@code NpcLogListHolder} object to be added.
+	 */
 	public void add(NpcLogListHolder holder)
 	{
 		_npcLogList.add(holder);
@@ -61,8 +85,9 @@ public class ExQuestNpcLogList extends ServerPacket
 		buffer.writeByte(_npcLogList.size());
 		for (NpcLogListHolder holder : _npcLogList)
 		{
-			buffer.writeInt(holder.isNpcString() ? holder.getId() : holder.getId() + 1000000);
-			buffer.writeByte(holder.isNpcString());
+			final boolean isNpcString = holder.isNpcString();
+			buffer.writeInt(isNpcString ? holder.getId() : holder.getId() + 1000000);
+			buffer.writeByte(isNpcString);
 			buffer.writeInt(holder.getCount());
 		}
 	}

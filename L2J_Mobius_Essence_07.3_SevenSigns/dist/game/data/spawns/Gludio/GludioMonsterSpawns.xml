@@ -1,5 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1624_01" minZ="-3029" maxZ="-2829">
+				<node x="-118719" y="233139" />
+				<node x="-118519" y="233139" />
+				<node x="-118519" y="233339" />
+				<node x="-118719" y="233339" />
+			</territory>
+		</territories>
+		<npc id="27102" count="1" respawnTime="3min" /> <!-- Pako the Cat - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1821_01" minZ="-3136" maxZ="-2636">
+				<node x="-59344" y="122568" />
+				<node x="-58200" y="122172" />
+				<node x="-57508" y="123008" />
+				<node x="-58640" y="123392" />
+			</territory>
+		</territories>
+		<npc id="27030" count="2" respawnTime="5min" /> <!-- Water Seer - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1821_03" minZ="-3156" maxZ="-2956">
+				<node x="-57976" y="126924" />
+				<node x="-57184" y="126960" />
+				<node x="-57768" y="128052" />
+				<node x="-58180" y="128240" />
+				<node x="-58492" y="127792" />
+			</territory>
+		</territories>
+		<npc id="27095" count="2" respawnTime="3min" /> <!-- Apparition Singing Flower - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1920_01" minZ="-3596" maxZ="-3096">
+				<node x="-9276" y="72188" />
+				<node x="-8520" y="72308" />
+				<node x="-8312" y="72740" />
+				<node x="-9140" y="72780" />
+			</territory>
+		</territories>
+		<npc id="27031" count="1" respawnTime="3min" /> <!-- Ol Mahum Sentry - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1921_01" minZ="-3848" maxZ="-3348">
+				<node x="-3792" y="109752" />
+				<node x="-552" y="109284" />
+				<node x="-448" y="113748" />
+				<node x="-5032" y="112820" />
+			</territory>
+		</territories>
+		<npc id="20775" count="13" respawnTime="3min" /> <!-- Bugbear Raider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio01_qm1924_01" minZ="-3305" maxZ="-3105">
+				<node x="-24003" y="207704" />
+				<node x="-23803" y="207704" />
+				<node x="-23803" y="207904" />
+				<node x="-24003" y="207904" />
+			</territory>
+		</territories>
+		<npc id="27105" count="1" respawnTime="3min" /> <!-- Mimi the Cat - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio32_1725_01" minZ="-3451" maxZ="-3001">
+				<node x="-75291" y="251836" />
+				<node x="-70888" y="254949" />
+				<node x="-74207" y="257108" />
+				<node x="-77148" y="253578" />
+			</territory>
+		</territories>
+		<npc id="20545" count="3" respawnTime="3sec" /> <!-- Young Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio32_1725_04" minZ="-3716" maxZ="-3316">
+				<node x="-86772" y="250493" />
+				<node x="-84559" y="251151" />
+				<node x="-87181" y="252647" />
+				<node x="-87402" y="251080" />
+			</territory>
+		</territories>
+		<npc id="20545" count="1" respawnTime="3sec" /> <!-- Young Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1918_01" minZ="-3472" maxZ="-2972">
+				<node x="-15080" y="150008" />
+				<node x="-11520" y="147780" />
+				<node x="-9940" y="149576" />
+				<node x="-13964" y="151396" />
+			</territory>
+		</territories>
+		<npc id="27024" count="1" respawnTime="1min" /> <!-- Undead Priest - Quest Monster -->
+	</spawn>
 	<spawn name="GludioMonsterSpawns">
 		<group>
 			<npc id="20068" x="4442" y="163943" z="-3824" heading="0" respawnTime="29sec" /> <!-- Monster Eye Destroyer -->
@@ -8,7 +108,6 @@
 			<npc id="20021" x="-65668" y="96568" z="-3637" heading="17128" respawnTime="25sec" /> <!-- Red Bear -->
 			<npc id="20012" x="-65535" y="98327" z="-3704" heading="25579" respawnTime="25sec" /> <!-- Gora Werewolf -->
 			<npc id="20012" x="-65624" y="96522" z="-3633" heading="52675" respawnTime="25sec" /> <!-- Gora Werewolf -->
-			<npc id="27102" x="-118719" y="233139" z="-3029" heading="0" respawnTime="180sec" /> <!-- Pako the Cat - Quest Monster -->
 			<npc id="27005" x="-121748" y="235219" z="-3789" heading="0" respawnTime="180sec" /> <!-- Spirit Of Mirrors - Quest Monster -->
 			<npc id="27004" x="-100117" y="234305" z="-3623" heading="0" respawnTime="180sec" /> <!-- Spirit Of Mirrors - Quest Monster -->
 			<npc id="21026" x="-84424" y="79288" z="-3165" heading="13029" respawnTime="26sec" /> <!-- Singing Wind -->
@@ -439,14 +538,10 @@
 			<npc id="20545" x="-74282" y="251480" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="20545" x="-74986" y="252014" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="20545" x="-73679" y="251480" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
-			<npc id="20545" x="-75287" y="252548" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
-			<npc id="20545" x="-75187" y="253082" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="20545" x="-74081" y="251480" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
-			<npc id="20545" x="-75388" y="252370" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="20545" x="-73780" y="251658" z="-3451" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="20545" x="-86772" y="250493" z="-3716" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="20545" x="-84407" y="249915" z="-3420" heading="51539" respawnTime="25sec" /> <!-- Young Keltir -->
-			<npc id="20545" x="-86067" y="251027" z="-3716" heading="0" respawnTime="25sec" /> <!-- Young Keltir -->
 			<npc id="27003" x="-97584" y="246521" z="-3793" heading="43819" respawnTime="180sec" /> <!-- Spirit Of Mirrors - Quest Monster -->
 			<npc id="20021" x="-65332" y="97867" z="-3705" heading="48377" respawnTime="25sec" /> <!-- Red Bear -->
 			<npc id="20358" x="-65441" y="107975" z="-3699" heading="3843" respawnTime="30sec" /> <!-- Ratman Hunter -->
@@ -479,14 +574,10 @@
 			<npc id="20921" x="-33961" y="117697" z="-2505" heading="28418" respawnTime="32sec" /> <!-- Maille Lizardman Guard -->
 			<npc id="20925" x="-33286" y="116530" z="-2509" heading="41268" respawnTime="32sec" /> <!-- Giant Araneid -->
 			<npc id="27030" x="-58644" y="122172" z="-3136" heading="0" respawnTime="300sec" /> <!-- Water Seer - Quest Monster -->
-			<npc id="27030" x="-58543" y="122350" z="-3136" heading="0" respawnTime="300sec" /> <!-- Water Seer - Quest Monster -->
-			<npc id="27030" x="-58947" y="122706" z="-3136" heading="0" respawnTime="300sec" /> <!-- Water Seer - Quest Monster -->
 			<npc id="27030" x="-52291" y="122745" z="-2886" heading="15149" respawnTime="300sec" /> <!-- Water Seer - Quest Monster -->
 			<npc id="27030" x="-54853" y="123542" z="-3120" heading="0" respawnTime="300sec" /> <!-- Water Seer - Quest Monster -->
 			<npc id="27030" x="-53881" y="122037" z="-2875" heading="22533" respawnTime="300sec" /> <!-- Water Seer - Quest Monster -->
 			<npc id="27095" x="-57972" y="126924" z="-3156" heading="0" respawnTime="180sec" /> <!-- Apparition Singing Flower - Quest Monster -->
-			<npc id="27095" x="-57670" y="127102" z="-3156" heading="0" respawnTime="180sec" /> <!-- Apparition Singing Flower - Quest Monster -->
-			<npc id="27095" x="-57871" y="127458" z="-3156" heading="0" respawnTime="180sec" /> <!-- Apparition Singing Flower - Quest Monster -->
 			<npc id="20310" x="-64594" y="159928" z="-3920" heading="0" respawnTime="21sec" /> <!-- Brown Bear -->
 			<npc id="20310" x="-63604" y="161057" z="-3715" heading="16866" respawnTime="21sec" /> <!-- Brown Bear -->
 			<npc id="20310" x="-62036" y="158026" z="-3359" heading="53548" respawnTime="21sec" /> <!-- Brown Bear -->
@@ -1052,7 +1143,6 @@
 			<npc id="20360" x="-3168" y="98370" z="-3727" heading="38690" respawnTime="30sec" /> <!-- Ratman Spy -->
 			<npc id="20360" x="-3135" y="97858" z="-3884" heading="0" respawnTime="30sec" /> <!-- Ratman Spy -->
 			<npc id="27031" x="-8946" y="72188" z="-3596" heading="0" respawnTime="180sec" /> <!-- Ol Mahum Sentry - Quest Monster -->
-			<npc id="27031" x="-8644" y="72366" z="-3596" heading="0" respawnTime="180sec" /> <!-- Ol Mahum Sentry - Quest Monster -->
 			<npc id="20924" x="-29696" y="99276" z="-3726" heading="12675" respawnTime="32sec" /> <!-- Maille Lizardman Matriarch -->
 			<npc id="20924" x="-27283" y="102517" z="-3220" heading="9933" respawnTime="32sec" /> <!-- Maille Lizardman Matriarch -->
 			<npc id="20011" x="-18280" y="99868" z="-3586" heading="6979" respawnTime="30sec" /> <!-- Vuku Orc Archer -->
@@ -1183,14 +1273,8 @@
 			<npc id="21094" x="-6153" y="111254" z="-3256" heading="30959" respawnTime="30sec" /> <!-- Ratman Chief -->
 			<npc id="20775" x="-5398" y="113089" z="-3347" heading="45487" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20775" x="-5303" y="112056" z="-3348" heading="43571" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-3898" y="111249" z="-3381" heading="55573" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-4780" y="112824" z="-3348" heading="61310" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20775" x="-5055" y="113735" z="-3347" heading="13138" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20775" x="-4856" y="111270" z="-3348" heading="54545" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-4318" y="112129" z="-3689" heading="0" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-4443" y="111782" z="-3353" heading="16362" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-3613" y="110781" z="-3416" heading="41795" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-3189" y="111279" z="-3465" heading="2690" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20055" x="-27296" y="130944" z="-3684" heading="21991" respawnTime="20sec" /> <!-- Monster Eye Watchman -->
 			<npc id="20927" x="-32007" y="102533" z="-3008" heading="13779" respawnTime="32sec" /> <!-- King of the Araneid -->
 			<npc id="20927" x="-28470" y="100083" z="-3726" heading="63485" respawnTime="32sec" /> <!-- King of the Araneid -->
@@ -1506,16 +1590,9 @@
 			<npc id="20921" x="-23382" y="120761" z="-3613" heading="43756" respawnTime="32sec" /> <!-- Maille Lizardman Guard -->
 			<npc id="20921" x="-23455" y="118602" z="-3844" heading="0" respawnTime="32sec" /> <!-- Maille Lizardman Guard -->
 			<npc id="20921" x="-22950" y="120204" z="-3844" heading="0" respawnTime="32sec" /> <!-- Maille Lizardman Guard -->
-			<npc id="20775" x="-3684" y="109900" z="-3378" heading="22301" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-1285" y="110689" z="-3704" heading="63649" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-2851" y="109654" z="-3474" heading="29217" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20775" x="-2230" y="109434" z="-3571" heading="25542" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20775" x="-1668" y="109113" z="-3626" heading="42458" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-3099" y="110508" z="-3467" heading="60443" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-1496" y="109759" z="-3669" heading="47242" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20775" x="-2708" y="108736" z="-3484" heading="50915" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-911" y="110057" z="-3687" heading="4915" respawnTime="30sec" /> <!-- Bugbear Raider -->
-			<npc id="20775" x="-2316" y="110859" z="-3590" heading="4180" respawnTime="30sec" /> <!-- Bugbear Raider -->
 			<npc id="20055" x="-32030" y="134587" z="-3751" heading="10133" respawnTime="20sec" /> <!-- Monster Eye Watchman -->
 			<npc id="20055" x="-21040" y="131406" z="-3709" heading="63666" respawnTime="20sec" /> <!-- Monster Eye Watchman -->
 			<npc id="20055" x="-30566" y="134855" z="-3706" heading="13482" respawnTime="20sec" /> <!-- Monster Eye Watchman -->
@@ -1747,7 +1824,6 @@
 			<npc id="27024" x="-13500" y="147780" z="-3472" heading="0" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
 			<npc id="27024" x="-13597" y="148307" z="-3027" heading="39352" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
 			<npc id="27024" x="-13702" y="148136" z="-3472" heading="0" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
-			<npc id="27024" x="-13101" y="149093" z="-3118" heading="6891" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
 			<npc id="27024" x="-13255" y="148211" z="-3072" heading="48021" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
 			<npc id="27024" x="-13500" y="148136" z="-3472" heading="0" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
 			<npc id="27024" x="-13558" y="148938" z="-3038" heading="34505" respawnTime="180sec" /> <!-- Undead Priest - Quest Monster -->
@@ -1895,7 +1971,6 @@
 			<npc id="20190" x="-14740" y="197252" z="-3916" heading="49780" respawnTime="29sec" /> <!-- Skeleton Marauder -->
 			<npc id="20072" x="-13318" y="199014" z="-3651" heading="44513" respawnTime="27sec" /> <!-- Basilisk -->
 			<npc id="20072" x="-9640" y="198190" z="-3465" heading="63349" respawnTime="27sec" /> <!-- Basilisk -->
-			<npc id="27105" x="-24003" y="207704" z="-3305" heading="0" respawnTime="180sec" /> <!-- Mimi the Cat - Quest Monster -->
 			<npc id="20450" x="47318" y="248774" z="-6418" heading="0" respawnTime="100sec" /> <!-- Relic Werewolf -->
 			<npc id="20450" x="47419" y="249308" z="-6418" heading="0" respawnTime="100sec" /> <!-- Relic Werewolf -->
 			<npc id="20095" x="47318" y="249486" z="-6418" heading="0" respawnTime="100sec" /> <!-- Vampire Bat -->

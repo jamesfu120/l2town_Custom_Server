@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.enums;
 
 /**
+ * Defines the different types of lamps available in the game world.<br>
+ * This enumeration is used to categorize lamp properties and behaviors.
  * @author L2CCCP
  */
 public enum LampType
@@ -32,11 +34,21 @@ public enum LampType
 	
 	private int _grade;
 	
+	/**
+	 * Creates a new {@code LampType} with a specific grade.<br>
+	 * The {@code _grade} field is set to the provided value.
+	 * @param grade The numerical grade assigned to this lamp type.
+	 */
 	LampType(int grade)
 	{
 		_grade = grade;
 	}
 	
+	/**
+	 * Retrieves the numerical grade of the lamp type.<br>
+	 * This value is used to determine the specific level or category.
+	 * @return The integer value representing the {@code _grade}.
+	 */
 	public int getGrade()
 	{
 		return _grade;

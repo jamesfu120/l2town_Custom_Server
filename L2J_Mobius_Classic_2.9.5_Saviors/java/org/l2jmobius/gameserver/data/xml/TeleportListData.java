@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.data.holders.TeleportListHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of teleport data from XML files.<br>
+ * It populates a list of {@code TeleportListHolder} objects to define world travel points.
  * @author NviX, Mobius
  */
 public class TeleportListData implements IXmlReader
@@ -41,11 +43,20 @@ public class TeleportListData implements IXmlReader
 	private final Map<Integer, TeleportListHolder> _teleports = new HashMap<>();
 	private int _teleportsCount = 0;
 	
+	/**
+	 * Initializes a new instance of the {@code TeleportListData} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected TeleportListData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the teleport data from the XML file.<br>
+	 * This method clears existing data and populates the internal map.<br>
+	 * It updates the {@code _teleportCount} based on the loaded entries.
+	 */
 	@Override
 	public void load()
 	{
@@ -55,6 +66,13 @@ public class TeleportListData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _teleportsCount + " teleports.");
 	}
 	
+	/**
+	 * Parses a {@code Document} from a specific {@code File}.<br>
+	 * This method populates the teleport data from an XML structure.<br>
+	 * It extracts IDs, prices, and locations to create {@code TeleportListHolder} objects.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -70,16 +88,32 @@ public class TeleportListData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves a specific teleport based on its unique ID.<br>
+	 * This method looks up the data in the internal map.
+	 * @param teleportId The unique identifier for the teleport to find.
+	 * @return The {@code TeleportListHolder} associated with the ID, or {@code null} if not found.
+	 */
 	public TeleportListHolder getTeleport(int teleportId)
 	{
 		return _teleports.get(teleportId);
 	}
 	
+	/**
+	 * Gets the total number of teleports loaded.<br>
+	 * This count is stored in the {@code _teleportsCount} variable.
+	 * @return The total number of teleports as an {@code int}.
+	 */
 	public int getTeleportsCount()
 	{
 		return _teleportsCount;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code TeleportListData}.<br>
+	 * This method provides a global access point to the teleport data.
+	 * @return The single instance of {@code TeleportListData}.
+	 */
 	public static TeleportListData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

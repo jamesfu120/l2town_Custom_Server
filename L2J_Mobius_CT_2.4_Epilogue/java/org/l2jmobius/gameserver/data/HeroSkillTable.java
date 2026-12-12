@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class serves as a registry for all hero skills in the game.<br>
+ * It provides a centralized way to access {@code Skill} data based on their unique identifiers.
  * @author BiTi
  */
 public class HeroSkillTable
@@ -38,6 +40,11 @@ public class HeroSkillTable
 		1376
 	};
 	
+	/**
+	 * Initializes the list of hero skills.<br>
+	 * This method loads specific {@code Skill} objects from {@code SkillData}.<br>
+	 * It populates the internal array using predefined skill IDs.
+	 */
 	HeroSkillTable()
 	{
 		for (int i = 0; i < _heroSkillsId.length; i++)
@@ -46,16 +53,32 @@ public class HeroSkillTable
 		}
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code HeroSkillTable}.<br>
+	 * Use this method to get the global data table for hero skills.
+	 * @return The single instance of {@code HeroSkillTable}.
+	 */
 	public static HeroSkillTable getInstance()
 	{
 		return SingletonHolder._instance;
 	}
 	
+	/**
+	 * Retrieves the list of skills associated with heroes.<br>
+	 * This method returns a pre-defined array of {@code Skill} objects.
+	 * @return an array of {@code Skill} objects.
+	 */
 	public static Skill[] getHeroSkills()
 	{
 		return _heroSkills;
 	}
 	
+	/**
+	 * Checks if a specific skill belongs to the hero skill set.<br>
+	 * This method compares the provided ID against the predefined list of hero skills.
+	 * @param skillId The unique identifier of the skill to check.
+	 * @return {@code true} if the skill is a hero skill, otherwise {@code false}.
+	 */
 	public static boolean isHeroSkill(int skillId)
 	{
 		/*

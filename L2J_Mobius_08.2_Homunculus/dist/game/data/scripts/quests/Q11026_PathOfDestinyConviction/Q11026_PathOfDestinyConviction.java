@@ -150,6 +150,11 @@ public class Q11026_PathOfDestinyConviction extends Quest
 			}
 			case "34505-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < LEVEL_40))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(1, true);
 				giveStoryBuffReward(npc, player);

@@ -22,18 +22,32 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneRespawn;
 
 /**
- * based on Kerberos work for custom CastleTeleportZone
+ * This class handles teleportation logic specifically for residence areas.<br>
+ * It is based on the {@code CastleTeleportZone} implementation used in Kerberos.<br>
+ * It extends {@code ZoneRespawn} to manage zone-specific behavior.
  * @author Nyaran
  */
 public class ResidenceTeleportZone extends ZoneRespawn
 {
 	private int _residenceId;
 	
+	/**
+	 * Creates a new {@code ResidenceTeleportZone} instance.<br>
+	 * This constructor initializes the zone using a specific identifier.
+	 * @param id The unique identification number for the zone.
+	 */
 	public ResidenceTeleportZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * It handles the {@code residenceId} property specifically.<br>
+	 * Other parameters are passed to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -47,18 +61,34 @@ public class ResidenceTeleportZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's internal state regarding its location.<br>
+	 * The {@code creature} is marked as being inside a specific zone type.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.NO_SUMMON_FRIEND, true); // FIXME: Custom ?
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the creature's status to indicate it is no longer inside the zone.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.NO_SUMMON_FRIEND, false); // FIXME: Custom ?
 	}
 	
+	/**
+	 * Removes all players from the current zone.<br>
+	 * It teleports every online {@code Player} to the spawn location.<br>
+	 * The teleportation speed is set to {@code 200}.
+	 */
 	@Override
 	public void oustAllPlayers()
 	{
@@ -71,6 +101,11 @@ public class ResidenceTeleportZone extends ZoneRespawn
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the residence.<br>
+	 * This value is used to identify which specific residence this zone belongs to.
+	 * @return The {@code int} ID of the residence.
+	 */
 	public int getResidenceId()
 	{
 		return _residenceId;

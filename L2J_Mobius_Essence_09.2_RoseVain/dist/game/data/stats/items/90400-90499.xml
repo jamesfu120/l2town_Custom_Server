@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90357" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -23,6 +24,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39251" level="1" /> <!-- Melodys Luck Cube -->
 		</skills>
@@ -57,6 +59,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90404" min="1" max="1" chance="100" /> <!-- My Teleport Book - Sealed -->
 			<item id="90405" min="10" max="10" chance="100" /> <!-- My Teleport Scroll - Sealed -->
@@ -87,6 +90,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90406" name="Melodys Fish Stew Pouch" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -100,6 +104,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90407" min="1" max="1" chance="100" /> <!-- Chef's Fish Stew - Victory - Sealed -->
 			<item id="90408" min="1" max="1" chance="100" /> <!-- Chef's Fish Stew - Fire - Sealed -->
@@ -193,6 +198,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49500" min="3" max="3" chance="100" /> <!-- Blessed Scroll of Escape -->
 			<item id="49542" min="1" max="1" chance="100" /> <!-- Improved Scroll of Resurrection - Sealed -->
@@ -211,6 +217,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49416" min="2" max="2" chance="100" /> <!-- Razor Spirit (Time-limited) - Sealed -->
 			<item id="94209" min="1" max="1" chance="100" /> <!-- Dim Life Stone Lv. 1 - Weapon - Sealed -->
@@ -229,6 +236,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49086" min="2" max="2" chance="100" /> <!-- Rice Pie of Fighting Spirit - Sealed -->
 			<item id="35669" min="1" max="1" chance="100" /> <!-- Angel Cat's Blessing - 30-day -->
@@ -247,6 +255,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49488" min="30" max="30" chance="100" /> <!-- Hero's Top-grade HP Replenishing Potion - Sealed -->
 			<item id="90415" min="30" max="30" chance="100" /> <!-- Hero's MP Recovery Potion - Sealed -->
@@ -285,6 +294,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49495" min="1" max="1" chance="100" /> <!-- Hero's Dual Swords - 15-day -->
 			<item id="49507" min="1" max="1" chance="100" /> <!-- Fishing Rod Pack - 10-day -->
@@ -306,6 +316,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90139" min="2160" max="2160" chance="100" /> <!-- Silver Bait - Sealed -->
 			<item id="49585" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Tears - 7-day -->
@@ -323,6 +334,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39259" level="1" /> <!-- Savior's XP Box -->
 		</skills>
@@ -687,7 +699,7 @@
 		<!-- A gift for a returned adventurer. Available for 60 d. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.bm_romantic_chaperon_yellow" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -1459,6 +1471,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90353" min="1" max="1" chance="12.5" /> <!-- Vital Stone Lv. 1 - Sealed -->
 			<item id="90343" min="1" max="1" chance="12.5" /> <!-- Pearl Lv. 1 - Sealed -->
@@ -1478,6 +1491,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6950" level="1" /> <!-- Stone: Save D-grade Armor -->
 		</skills>
@@ -1490,6 +1504,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6951" level="1" /> <!-- Stone: Save C-grade Armor -->
 		</skills>
@@ -1502,6 +1517,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6952" level="1" /> <!-- Stone: Save B-grade Armor -->
 		</skills>
@@ -1514,6 +1530,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6953" level="1" /> <!-- Stone: Save A-grade Armor -->
 		</skills>
@@ -1526,6 +1543,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6954" level="1" /> <!-- Stone: Protect D-grade Armor -->
 		</skills>
@@ -1538,6 +1556,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6955" level="1" /> <!-- Stone: Protect C-grade Armor -->
 		</skills>
@@ -1550,6 +1569,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6956" level="1" /> <!-- Stone: Protect B-grade Armor -->
 		</skills>
@@ -1562,6 +1582,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6957" level="1" /> <!-- Stone: Protect A-grade Armor -->
 		</skills>
@@ -1574,6 +1595,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6958" level="1" /> <!-- Stone: Enchant D-grade Armor -->
 		</skills>
@@ -1586,6 +1608,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6959" level="1" /> <!-- Stone: Enchant C-grade Armor -->
 		</skills>
@@ -1598,6 +1621,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6960" level="1" /> <!-- Stone: Enchant B-grade Armor -->
 		</skills>
@@ -1610,6 +1634,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6961" level="1" /> <!-- Stone: Enchant A-grade Armor -->
 		</skills>
@@ -1622,6 +1647,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6962" level="1" /> <!-- Giant's A-grade Enchant Stone -->
 		</skills>
@@ -1634,6 +1660,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="6963" level="1" /> <!-- Blessed A-grade Enchant Stone -->
 		</skills>
@@ -1707,6 +1734,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39268" level="1" /> <!-- Mystic Jewelry Box -->
 		</skills>

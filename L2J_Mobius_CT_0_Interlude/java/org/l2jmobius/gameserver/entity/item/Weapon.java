@@ -42,7 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class is dedicated to the management of weapons.
+ * This class is dedicated to the management of weapons.<br>
+ * It handles all logic and properties specific to weapon items in the game world.
  */
 public class Weapon extends ItemTemplate
 {
@@ -76,14 +77,21 @@ public class Weapon extends ItemTemplate
 	private boolean _useWeaponSkillsOnly;
 	
 	/**
-	 * Constructor for Weapon.
-	 * @param set the StatSet designating the set of couples (key,value) characterizing the weapon.
+	 * Creates a new {@code Weapon} instance using the provided statistics.<br>
+	 * This constructor initializes the weapon with its base properties.
+	 * @param set The {@code StatSet} containing the initial attributes for this weapon.
 	 */
 	public Weapon(StatSet set)
 	{
 		super(set);
 	}
 	
+	/**
+	 * Updates the weapon properties using a {@code StatSet}.<br>
+	 * This method initializes all internal fields from the provided data.<br>
+	 * It handles values for types, magic status, and attack ranges.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	@Override
 	public void set(StatSet set)
 	{
@@ -101,6 +109,12 @@ public class Weapon extends ItemTemplate
 		{
 			_baseAttackRadius = Integer.parseInt(damageRange[2]);
 			_baseAttackAngle = Integer.parseInt(damageRange[3]);
+		}
+		else if (_type == WeaponType.POLE)
+		{
+			// Polearm templates that omit damage_range must still cleave nearby targets; default to the standard polearm fan instead of 40/0 (which only hits the main target).
+			_baseAttackRadius = 66;
+			_baseAttackAngle = 120;
 		}
 		else
 		{
@@ -210,7 +224,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the type of Weapon
+	 * Retrieves the category of the weapon.<br>
+	 * This method returns the {@code WeaponType} associated with this item.
+	 * @return the {@code WeaponType} of the item.
 	 */
 	@Override
 	public WeaponType getItemType()
@@ -219,7 +235,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the ID of the Etc item after applying the mask.
+	 * Retrieves the bitmask associated with the weapon type.<br>
+	 * This value is used to identify specific categories of weapons.
+	 * @return the integer mask for the current {@code WeaponType}.
 	 */
 	@Override
 	public int getItemMask()
@@ -228,7 +246,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the item is a weapon, {@code false} otherwise.
+	 * Checks if the item is a weapon.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the item is a weapon.
 	 */
 	@Override
 	public boolean isWeapon()
@@ -237,7 +257,8 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the weapon is magic, {@code false} otherwise.
+	 * Checks if the weapon is classified as a magic weapon.
+	 * @return {@code true} if it is a magic weapon, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isMagicWeapon()
@@ -246,7 +267,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the quantity of SoulShot used.
+	 * Retrieves the total number of soul shots available for this weapon.<br>
+	 * This value is used to determine how many times a soul shot can be fired.
+	 * @return The current {@code int} count of soul shots.
 	 */
 	public int getSoulShotCount()
 	{
@@ -254,7 +277,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the quantity of SpiritShot used.
+	 * Retrieves the total number of spirit shots available for this weapon.<br>
+	 * This value is used to determine how many times a spirit shot can be fired.
+	 * @return The current {@code spiritShotCount}.
 	 */
 	public int getSpiritShotCount()
 	{
@@ -262,7 +287,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the reduced quantity of SoultShot used.
+	 * Retrieves the reduced soul shot value.<br>
+	 * This value is used to determine the modified count for soul shots.
+	 * @return the {@code int} value of the reduced soul shot.
 	 */
 	public int getReducedSoulShot()
 	{
@@ -270,7 +297,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the chance to use Reduced SoultShot.
+	 * Retrieves the chance for a reduced soul shot to occur.<br>
+	 * This value is used by the {@code Weapon} class to determine skill behavior.
+	 * @return The integer percentage of the reduced soul shot chance.
 	 */
 	public int getReducedSoulShotChance()
 	{
@@ -278,30 +307,49 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the MP consumption with the weapon.
+	 * Retrieves the mana cost of the weapon.<br>
+	 * This value represents the amount of {@code mp} consumed when using the item.
+	 * @return The current {@code mp} consumption value.
 	 */
 	public int getMpConsume()
 	{
 		return _mpConsume;
 	}
 	
+	/**
+	 * Retrieves the base attack range for this weapon.<br>
+	 * This value represents the default distance a creature can strike with this item.
+	 * @return The base attack range as an {@code int}.
+	 */
 	public int getBaseAttackRange()
 	{
 		return _baseAttackRange;
 	}
 	
+	/**
+	 * Retrieves the base attack radius for this weapon.<br>
+	 * This value determines the circular area of effect for attacks.
+	 * @return the base attack radius as an {@code int}.
+	 */
 	public int getBaseAttackRadius()
 	{
 		return _baseAttackRadius;
 	}
 	
+	/**
+	 * Retrieves the base attack angle for this weapon.<br>
+	 * This value determines the default cone of attack.
+	 * @return the base attack angle as an {@code int}.
+	 */
 	public int getBaseAttackAngle()
 	{
 		return _baseAttackAngle;
 	}
 	
 	/**
-	 * @return the reduced MP consumption with the weapon.
+	 * Retrieves the reduced MP consumption value for this weapon.<br>
+	 * This value is used to determine how much mana is saved during use.
+	 * @return the {@code int} value of the reduced MP consumption.
 	 */
 	public int getReducedMpConsume()
 	{
@@ -309,7 +357,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the chance to use getReducedMpConsume()
+	 * Gets the chance for reduced MP consumption.<br>
+	 * This value determines how often a weapon reduces its mana cost.
+	 * @return The chance as an integer.
 	 */
 	public int getReducedMpConsumeChance()
 	{
@@ -317,7 +367,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return the skill that player get when has equipped weapon +4 or more (for duals SA).
+	 * Retrieves the skill associated with the fourth enchantment.<br>
+	 * This method returns {@code null} if no skill is assigned.
+	 * @return The {@code Skill} object or {@code null}.
 	 */
 	@Override
 	public Skill getEnchant4Skill()
@@ -326,7 +378,10 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the weapon is force equip, {@code false} otherwise.
+	 * Checks if the weapon is set to be equipped automatically.<br>
+	 * Returns {@code true} if force equip is enabled.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The status of the force equip property.
 	 */
 	public boolean isForceEquip()
 	{
@@ -334,7 +389,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the weapon is attack weapon, {@code false} otherwise.
+	 * Checks if the weapon is categorized as an attack weapon.<br>
+	 * This method returns {@code true} if it can be used for attacking.
+	 * @return {@code true} if this is an attack weapon, {@code false} otherwise.
 	 */
 	public boolean isAttackWeapon()
 	{
@@ -342,7 +399,9 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the weapon is skills only, {@code false} otherwise.
+	 * Checks if the weapon is restricted to using only its own skills.<br>
+	 * This determines whether other skills can be used while this weapon is active.
+	 * @return {@code true} if only weapon skills are allowed, {@code false} otherwise.
 	 */
 	public boolean useWeaponSkillsOnly()
 	{
@@ -350,8 +409,11 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @param caster the Creature pointing out the caster
-	 * @param target the Creature pointing out the target
+	 * Triggers a specific skill when the caster lands a critical hit.<br>
+	 * This method checks if any skills are assigned to critical hits.<br>
+	 * It also validates the required conditions before activating the skill.
+	 * @param caster The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
 	 */
 	public void castOnCriticalSkill(Creature caster, Creature target)
 	{
@@ -367,7 +429,7 @@ public class Weapon extends ItemTemplate
 			return;
 		}
 		
-		if (!onCritSkill.checkCondition(caster, target, false))
+		if (!onCritSkill.checkCondition(caster, target))
 		{
 			// Skill condition not met.
 			return;
@@ -377,9 +439,12 @@ public class Weapon extends ItemTemplate
 	}
 	
 	/**
-	 * @param caster the Creature pointing out the caster
-	 * @param target the Creature pointing out the target
-	 * @param trigger the Skill pointing out the skill triggering this action
+	 * Activates a magic skill when specific conditions are met.<br>
+	 * This method checks if the triggered {@code Skill} matches the weapon's requirements.<br>
+	 * It validates effects, targets, and conditions before execution.
+	 * @param caster The creature performing the action.
+	 * @param target The creature receiving the effect.
+	 * @param trigger The skill that initiated the check.
 	 */
 	public void castOnMagicSkill(Creature caster, Creature target, Skill trigger)
 	{
@@ -391,7 +456,8 @@ public class Weapon extends ItemTemplate
 		final Skill onMagicSkill = _skillsOnMagic.getSkill();
 		
 		// Trigger only if both are good or bad magic.
-		if (trigger.hasNegativeEffect() != onMagicSkill.hasNegativeEffect())
+		final boolean onMagicSkillNegativeEffect = onMagicSkill.hasNegativeEffect();
+		if (trigger.hasNegativeEffect() != onMagicSkillNegativeEffect)
 		{
 			return;
 		}
@@ -418,13 +484,13 @@ public class Weapon extends ItemTemplate
 			return;
 		}
 		
-		if (!onMagicSkill.checkCondition(caster, target, false))
+		if (!onMagicSkill.checkCondition(caster, target))
 		{
 			// Skill condition not met.
 			return;
 		}
 		
-		if (onMagicSkill.hasNegativeEffect() && (Formulas.calcShldUse(caster, target, onMagicSkill) == Formulas.SHIELD_DEFENSE_PERFECT_BLOCK))
+		if (onMagicSkillNegativeEffect && (Formulas.calcShldUse(caster, target, onMagicSkill) == Formulas.SHIELD_DEFENSE_PERFECT_BLOCK))
 		{
 			return;
 		}
@@ -454,6 +520,10 @@ public class Weapon extends ItemTemplate
 		}
 	}
 	
+	/**
+	 * Checks if the weapon type is a bow.
+	 * @return {@code true} if the item is a bow, {@code false} otherwise.
+	 */
 	public boolean isBow()
 	{
 		return _type == WeaponType.BOW;

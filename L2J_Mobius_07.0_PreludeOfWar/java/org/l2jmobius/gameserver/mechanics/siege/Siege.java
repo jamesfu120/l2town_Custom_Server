@@ -52,6 +52,7 @@ import org.l2jmobius.gameserver.entity.actor.instance.FlameTower;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.entity.zone.type.SiegeZone;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.SiegeFlagOfProtectionManager;
 import org.l2jmobius.gameserver.managers.SiegeGuardManager;
@@ -67,6 +68,12 @@ import org.l2jmobius.gameserver.network.serverpackets.RelationChanged;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Manages the core logic and lifecycle of siege events within the game world.<br>
+ * This class handles the progression, rules, and state transitions for {@code SiegeZone} areas.<br>
+ * It coordinates interactions between players, clans, and castle structures during active sieges.
+ * @author Mobius
+ */
 public class Siege implements Siegable
 {
 	protected static final Logger LOGGER = Logger.getLogger(Siege.class.getName());
@@ -87,6 +94,7 @@ public class Siege implements Siegable
 	// Castle setting.
 	private final List<ControlTower> _controlTowers = new ArrayList<>();
 	private final List<FlameTower> _flameTowers = new ArrayList<>();
+	private final List<Npc> _towerWrecks = new ArrayList<>();
 	final Castle _castle;
 	boolean _isInProgress = false;
 	private boolean _isNormalSide = true; // true = Atk is Atk, false = Atk is Def
@@ -95,6 +103,11 @@ public class Siege implements Siegable
 	protected ScheduledFuture<?> _scheduledStartSiegeTask = null;
 	protected int _firstOwnerClanId = -1;
 	
+	/**
+	 * Creates a new {@code Siege} instance for a specific castle.<br>
+	 * This constructor initializes the siege data and starts auto tasks if enabled.
+	 * @param castle The {@code Castle} object associated with this siege.
+	 */
 	public Siege(Castle castle)
 	{
 		_castle = castle;
@@ -248,13 +261,20 @@ public class Siege implements Siegable
 		}
 	}
 	
+	/**
+	 * Ends the current siege and handles all cleanup tasks.<br>
+	 * This method broadcasts the final result to all players.<br>
+	 * It updates clan statistics, clears kills, and resets castle data.<br>
+	 * All participants are teleported back to town and flags are removed.
+	 */
 	@Override
 	public void endSiege()
 	{
 		if (_isInProgress)
 		{
 			SystemMessage sm = new SystemMessage(SystemMessageId.THE_S1_SIEGE_HAS_FINISHED);
-			sm.addCastleId(_castle.getResidenceId());
+			final int residenceId = _castle.getResidenceId();
+			sm.addCastleId(residenceId);
 			World.broadcastToAllOnlinePlayers(sm);
 			if (_castle.getOwnerId() > 0)
 			{
@@ -279,7 +299,7 @@ public class Siege implements Siegable
 							final Player player = member.getPlayer();
 							if ((player != null) && (player.getNobleLevel() > 0))
 							{
-								Hero.getInstance().setCastleTaken(player.getObjectId(), getCastle().getResidenceId());
+								Hero.getInstance().setCastleTaken(player.getObjectId(), residenceId);
 							}
 						}
 					}
@@ -288,7 +308,7 @@ public class Siege implements Siegable
 			else
 			{
 				sm = new SystemMessage(SystemMessageId.THE_SIEGE_OF_S1_HAS_ENDED_IN_A_DRAW);
-				sm.addCastleId(_castle.getResidenceId());
+				sm.addCastleId(residenceId);
 				World.broadcastToAllOnlinePlayers(sm);
 			}
 			
@@ -341,20 +361,30 @@ public class Siege implements Siegable
 				SiegeGuardManager.getInstance().removeSiegeGuards(getCastle());
 			}
 			
-			_castle.spawnDoor(); // Respawn door to castle.
+			_castle.restoreDoors(); // Restore castle doors.
+			_castle.openDefaultDoors(); // Doors kept open outside sieges, like the Goddard rear door, open again.
 			_castle.setFirstMidVictory(false);
-			_castle.getZone().setActive(false);
-			_castle.getZone().updateZoneStatusForCharactersInside();
-			_castle.getZone().setSiegeInstance(null);
+			
+			final SiegeZone endZone = _castle.getZone();
+			endZone.setActive(false);
+			endZone.updateZoneStatusForCharactersInside();
+			endZone.setSiegeInstance(null);
 			
 			// Notify to scripts.
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_CASTLE_SIEGE_FINISH, getCastle()))
+			final Castle castle = getCastle();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_CASTLE_SIEGE_FINISH, castle))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnCastleSiegeFinish(this), getCastle());
+				EventDispatcher.getInstance().notifyEventAsync(new OnCastleSiegeFinish(this), castle);
 			}
 		}
 	}
 	
+	/**
+	 * Removes a specific clan from the defender list.<br>
+	 * This method checks if the provided {@code SiegeClan} object is not {@code null}.<br>
+	 * If it exists, it removes it from the internal collection of defenders.
+	 * @param sc The {@code SiegeClan} to be removed from the siege.
+	 */
 	private void removeDefender(SiegeClan sc)
 	{
 		if (sc != null)
@@ -363,6 +393,12 @@ public class Siege implements Siegable
 		}
 	}
 	
+	/**
+	 * Removes a specific attacker from the active siege list.<br>
+	 * This method checks if the provided {@code SiegeClan} is not {@code null}.<br>
+	 * If it exists, it removes it from the internal collection of attackers.
+	 * @param sc The {@code SiegeClan} object to be removed.
+	 */
 	private void removeAttacker(SiegeClan sc)
 	{
 		if (sc != null)
@@ -371,6 +407,12 @@ public class Siege implements Siegable
 		}
 	}
 	
+	/**
+	 * Adds a {@code SiegeClan} to the list of defenders.<br>
+	 * This method sets the clan type and registers it in the internal collection.
+	 * @param sc The {@code SiegeClan} object to be added.
+	 * @param type The {@code SiegeClanType} to assign to the clan.
+	 */
 	private void addDefender(SiegeClan sc, SiegeClanType type)
 	{
 		if (sc == null)
@@ -382,6 +424,12 @@ public class Siege implements Siegable
 		getDefenderClans().add(sc);
 	}
 	
+	/**
+	 * Registers a clan as an attacker in the current siege.<br>
+	 * This method sets the {@code SiegeClanType} to {@code ATTACKER}.<br>
+	 * It also adds the clan to the internal list of attackers.
+	 * @param sc The {@code SiegeClan} object to be added.
+	 */
 	private void addAttacker(SiegeClan sc)
 	{
 		if (sc == null)
@@ -394,13 +442,17 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * When control of castle changed during siege.
+	 * Handles the logic for a mid-victory event during an active siege.<br>
+	 * This method checks if the conditions for a victory are met.<br>
+	 * It updates ownership, teleports players, and resets castle structures.<br>
+	 * It also notifies scripts of the owner change.
 	 */
 	public void midVictory()
 	{
 		if (_isInProgress) // Siege still in progress.
 		{
-			if (_castle.getOwnerId() > 0)
+			final int ownerId = _castle.getOwnerId();
+			if (ownerId > 0)
 			{
 				SiegeGuardManager.getInstance().removeSiegeGuards(getCastle()); // Remove all merc entry from db.
 			}
@@ -409,14 +461,14 @@ public class Siege implements Siegable
 				(getAttackerClans().size() == 1 // Only 1 attacker
 				))
 			{
-				final SiegeClan scNewOwner = getAttackerClan(_castle.getOwnerId());
+				final SiegeClan scNewOwner = getAttackerClan(ownerId);
 				removeAttacker(scNewOwner);
 				addDefender(scNewOwner, SiegeClanType.OWNER);
 				endSiege();
 				return;
 			}
 			
-			if (_castle.getOwnerId() > 0)
+			if (ownerId > 0)
 			{
 				// If defender doesn't exist (Pc vs Npc) and only an alliance attacks.
 				final int allyId = ClanTable.getInstance().getClan(getCastle().getOwnerId()).getAllyId();
@@ -433,7 +485,7 @@ public class Siege implements Siegable
 					
 					if (allinsamealliance)
 					{
-						final SiegeClan scNewOwner = getAttackerClan(_castle.getOwnerId());
+						final SiegeClan scNewOwner = getAttackerClan(ownerId);
 						removeAttacker(scNewOwner);
 						addDefender(scNewOwner, SiegeClanType.OWNER);
 						endSiege();
@@ -450,7 +502,7 @@ public class Siege implements Siegable
 					}
 				}
 				
-				final SiegeClan scNewOwner = getAttackerClan(_castle.getOwnerId());
+				final SiegeClan scNewOwner = getAttackerClan(ownerId);
 				removeAttacker(scNewOwner);
 				addDefender(scNewOwner, SiegeClanType.OWNER);
 				
@@ -468,12 +520,30 @@ public class Siege implements Siegable
 				_castle.setFirstMidVictory(true);
 				teleportPlayer(SiegeTeleportWhoType.Attacker, TeleportWhereType.SIEGEFLAG); // Teleport to the second closest town.
 				teleportPlayer(SiegeTeleportWhoType.Spectator, TeleportWhereType.TOWN); // Teleport to the second closest town.
+				
+				// Everyone except the new owning clan returns to a restart point, allied defenders to the castle.
+				for (SiegeClan siegeClan : getDefenderClans())
+				{
+					if (siegeClan.getClanId() == _castle.getOwnerId())
+					{
+						continue;
+					}
+					
+					for (Player player : ClanTable.getInstance().getClan(siegeClan.getClanId()).getOnlineMembers(0))
+					{
+						if (player.isInSiege() && !player.isGM() && !player.isJailed())
+						{
+							player.teleToLocation(TeleportWhereType.CASTLE);
+						}
+					}
+				}
+				
 				removeDefenderFlags(); // Removes defenders' flags
 				_castle.removeUpgrade(); // Remove all castle upgrade.
-				_castle.spawnDoor(true); // Respawn door to castle but make them weaker (50% hp).
+				_castle.restoreDoors(true); // Restore castle doors, but make them weaker (50% hp).
 				removeTowers(); // Remove all towers from this castle.
 				SiegeGuardManager.getInstance().unspawnSiegeGuard(getCastle()); // Remove all spawned siege guard from this castle.
-				if (_castle.getOwnerId() > 0)
+				if (ownerId > 0)
 				{
 					SiegeGuardManager.getInstance().removeSiegeGuards(getCastle());
 				}
@@ -484,16 +554,20 @@ public class Siege implements Siegable
 				updatePlayerSiegeStateFlags(false);
 				
 				// Notify to scripts.
-				if (EventDispatcher.getInstance().hasListener(EventType.ON_CASTLE_SIEGE_OWNER_CHANGE, getCastle()))
+				final Castle castle = getCastle();
+				if (EventDispatcher.getInstance().hasListener(EventType.ON_CASTLE_SIEGE_OWNER_CHANGE, castle))
 				{
-					EventDispatcher.getInstance().notifyEventAsync(new OnCastleSiegeOwnerChange(this), getCastle());
+					EventDispatcher.getInstance().notifyEventAsync(new OnCastleSiegeOwnerChange(this), castle);
 				}
 			}
 		}
 	}
 	
 	/**
-	 * When siege starts.
+	 * Starts the siege process for a specific castle.<br>
+	 * This method initializes all necessary game objects and zones.<br>
+	 * It also handles broadcasting messages to all online players.<br>
+	 * If no clans participate, it cancels the siege automatically.
 	 */
 	@Override
 	public void startSiege()
@@ -523,19 +597,22 @@ public class Siege implements Siegable
 			
 			_isNormalSide = true; // Atk is now atk.
 			_isInProgress = true; // Flag so that same siege instance cannot be started again.
+			_castle.clearEngravedArtefacts(); // Engravings of a previous siege do not count.
 			loadSiegeClan(); // Load siege clan from db.
 			updatePlayerSiegeStateFlags(false);
 			teleportPlayer(SiegeTeleportWhoType.NotOwner, TeleportWhereType.TOWN); // Teleport to the closest town.
 			_controlTowerCount = 0;
 			spawnControlTower(); // Spawn control tower
 			spawnFlameTower(); // Spawn control tower
-			_castle.spawnDoor(); // Spawn door
+			_castle.restoreDoors(); // Restore castle doors.
 			SiegeFlagOfProtectionManager.getInstance().spawnFlag(getCastle()); // Spawn flag of protection
 			spawnSiegeGuard(); // Spawn siege guard
 			SiegeGuardManager.getInstance().deleteTickets(getCastle().getResidenceId()); // remove the tickets from the ground
-			_castle.getZone().setSiegeInstance(this);
-			_castle.getZone().setActive(true);
-			_castle.getZone().updateZoneStatusForCharactersInside();
+			
+			final SiegeZone startZone = _castle.getZone();
+			startZone.setSiegeInstance(this);
+			startZone.setActive(true);
+			startZone.updateZoneStatusForCharactersInside();
 			
 			// Schedule a task to prepare auto siege end.
 			_siegeEndDate = Calendar.getInstance();
@@ -547,17 +624,20 @@ public class Siege implements Siegable
 			World.broadcastToAllOnlinePlayers(sm);
 			
 			// Notify to scripts.
-			if (EventDispatcher.getInstance().hasListener(EventType.ON_CASTLE_SIEGE_START, getCastle()))
+			final Castle castle = getCastle();
+			if (EventDispatcher.getInstance().hasListener(EventType.ON_CASTLE_SIEGE_START, castle))
 			{
-				EventDispatcher.getInstance().notifyEventAsync(new OnCastleSiegeStart(this), getCastle());
+				EventDispatcher.getInstance().notifyEventAsync(new OnCastleSiegeStart(this), castle);
 			}
 		}
 	}
 	
 	/**
-	 * Announce to player.
-	 * @param message The SystemMessage to send to player
-	 * @param bothSides True - broadcast to both attackers and defenders. False - only to defenders.
+	 * Sends a system message to players based on their siege status.<br>
+	 * It sends the message to all members of defender clans.<br>
+	 * If {@code bothSides} is {@code true}, it also sends the message to attacker clans.
+	 * @param message The {@code SystemMessage} to be sent to the players.
+	 * @param bothSides Set to {@code true} to include attackers in the announcement, or {@code false} to only notify defenders.
 	 */
 	public void announceToPlayer(SystemMessage message, boolean bothSides)
 	{
@@ -589,6 +669,12 @@ public class Siege implements Siegable
 		}
 	}
 	
+	/**
+	 * Updates the siege status and fame tasks for all online members of attacker and defender clans.<br>
+	 * If {@code clear} is {@code true}, it resets all siege-related flags to default values.<br>
+	 * If {@code clear} is {@code false}, it sets the appropriate side and starts fame tasks if the player is in the zone.
+	 * @param clear Determines whether to reset the siege state or initialize it for active participants.
+	 */
 	public void updatePlayerSiegeStateFlags(boolean clear)
 	{
 		Clan clan;
@@ -630,7 +716,8 @@ public class Siege implements Siegable
 					
 					final int relation = member.getRelation(player);
 					final boolean isAutoAttackable = member.isAutoAttackable(player);
-					final RelationCache oldrelation = member.getKnownRelations().get(player.getObjectId());
+					final int objectId = player.getObjectId();
+					final RelationCache oldrelation = member.getKnownRelations().get(objectId);
 					if ((oldrelation == null) || (oldrelation.getRelation() != relation) || (oldrelation.isAutoAttackable() != isAutoAttackable))
 					{
 						final RelationChanged rc = new RelationChanged();
@@ -650,7 +737,7 @@ public class Siege implements Siegable
 						}
 						
 						player.sendPacket(rc);
-						member.getKnownRelations().put(player.getObjectId(), new RelationCache(relation, isAutoAttackable));
+						member.getKnownRelations().put(objectId, new RelationCache(relation, isAutoAttackable));
 					}
 				});
 			}
@@ -694,7 +781,8 @@ public class Siege implements Siegable
 					
 					final int relation = member.getRelation(player);
 					final boolean isAutoAttackable = member.isAutoAttackable(player);
-					final RelationCache oldrelation = member.getKnownRelations().get(player.getObjectId());
+					final int objectId = player.getObjectId();
+					final RelationCache oldrelation = member.getKnownRelations().get(objectId);
 					if ((oldrelation == null) || (oldrelation.getRelation() != relation) || (oldrelation.isAutoAttackable() != isAutoAttackable))
 					{
 						final RelationChanged rc = new RelationChanged();
@@ -714,7 +802,7 @@ public class Siege implements Siegable
 						}
 						
 						player.sendPacket(rc);
-						member.getKnownRelations().put(player.getObjectId(), new RelationCache(relation, isAutoAttackable));
+						member.getKnownRelations().put(objectId, new RelationCache(relation, isAutoAttackable));
 					}
 				});
 			}
@@ -722,8 +810,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Approve clan as defender for siege
-	 * @param clanId The int of player's clan id
+	 * Approves a specific clan as a defender for the current siege.<br>
+	 * This method updates the status of the clan in the database.<br>
+	 * It then reloads the siege clan data to apply the changes.
+	 * @param clanId The unique identifier of the clan to approve.
 	 */
 	public void approveSiegeDefenderClan(int clanId)
 	{
@@ -737,8 +827,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @param object
-	 * @return true if object is inside the zone
+	 * Checks if a specific {@code WorldObject} is located within the siege zone.<br>
+	 * This method retrieves the coordinates from the object and validates them.
+	 * @param object The {@code WorldObject} to check.
+	 * @return {@code true} if the object is inside the zone, {@code false} otherwise.
 	 */
 	public boolean checkIfInZone(WorldObject object)
 	{
@@ -746,10 +838,12 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @return true if object is inside the zone
+	 * Checks if the given coordinates are within the siege zone.<br>
+	 * This method returns {@code true} only if a siege is currently in progress and the location is inside the castle area.
+	 * @param x The x coordinate of the position.
+	 * @param y The y coordinate of the position.
+	 * @param z The z coordinate of the position.
+	 * @return {@code true} if the coordinates are in the zone during a siege, {@code false} otherwise.
 	 */
 	public boolean checkIfInZone(int x, int y, int z)
 	{
@@ -757,8 +851,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Return true if clan is attacker
-	 * @param clan The Clan of the player
+	 * Checks if the provided {@code Clan} is currently participating as an attacker.<br>
+	 * This method verifies if the clan exists in the active attacker list.
+	 * @param clan The {@code Clan} to check.
+	 * @return {@code true} if the clan is an attacker, {@code false} otherwise.
 	 */
 	@Override
 	public boolean checkIsAttacker(Clan clan)
@@ -767,8 +863,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Return true if clan is defender
-	 * @param clan The Clan of the player
+	 * Checks if the specified clan is currently registered as a defender.<br>
+	 * This method verifies if the {@code Clan} exists in the defender list.
+	 * @param clan The {@code Clan} to check.
+	 * @return {@code true} if the clan is a defender, {@code false} otherwise.
 	 */
 	@Override
 	public boolean checkIsDefender(Clan clan)
@@ -777,15 +875,21 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @param clan The Clan of the player
-	 * @return true if clan is defender waiting approval
+	 * Checks if a specific clan is currently waiting to become a defender.<br>
+	 * This method returns {@code true} if the clan exists in the waiting list.
+	 * @param clan The {@code Clan} object to check.
+	 * @return {@code true} if the clan is waiting, {@code false} otherwise.
 	 */
 	public boolean checkIsDefenderWaiting(Clan clan)
 	{
 		return (getDefenderWaitingClan(clan) != null);
 	}
 	
-	/** Clear all registered siege clans from database for castle */
+	/**
+	 * Removes all siege clan data from the database for the current castle.<br>
+	 * Clears the internal lists of attackers, defenders, and waiting clans.<br>
+	 * This method handles both the specific castle records and the owner's clan record.
+	 */
 	public void clearSiegeClan()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -794,11 +898,12 @@ public class Siege implements Siegable
 			statement.setInt(1, _castle.getResidenceId());
 			statement.execute();
 			
-			if (_castle.getOwnerId() > 0)
+			final int castleOwnerId = _castle.getOwnerId();
+			if (castleOwnerId > 0)
 			{
 				try (PreparedStatement delete = con.prepareStatement("DELETE FROM siege_clans WHERE clan_id=?"))
 				{
-					delete.setInt(1, _castle.getOwnerId());
+					delete.setInt(1, castleOwnerId);
 					delete.execute();
 				}
 			}
@@ -813,7 +918,11 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Clear all siege clans waiting for approval from database for castle */
+	/**
+	 * Removes clans from the database that are waiting to defend a castle.<br>
+	 * This method clears the {@code _defenderWaitingClans} collection.<br>
+	 * It targets records where the type is equal to {@code 2}.
+	 */
 	public void clearSiegeWaitingClan()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -830,7 +939,12 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Return list of Player registered as attacker in the zone. */
+	/**
+	 * Retrieves a list of all players currently attacking in the siege zone.<br>
+	 * This method checks all attacker clans and identifies their online members.<br>
+	 * It only includes members who are actively participating in the siege.
+	 * @return A {@code List} of {@code Player} objects who are attackers.
+	 */
 	@Override
 	public List<Player> getAttackersInZone()
 	{
@@ -854,7 +968,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @return list of Player in the zone.
+	 * Retrieves all players currently located within the siege zone.<br>
+	 * This method fetches the list from the {@code Castle} object.
+	 * @return a {@code List} of {@code Player} objects inside the zone.
 	 */
 	public List<Player> getPlayersInZone()
 	{
@@ -862,16 +978,20 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @return list of Player owning the castle in the zone.
+	 * Retrieves a list of players who own the current siege zone.<br>
+	 * It identifies members of the clan that matches the castle owner ID.<br>
+	 * Only online members currently in a siege state are included.
+	 * @return A {@code List} of {@code Player} objects belonging to the owners.
 	 */
 	public List<Player> getOwnersInZone()
 	{
 		final List<Player> result = new ArrayList<>();
 		for (SiegeClan siegeclan : getDefenderClans())
 		{
-			if (siegeclan.getClanId() == _castle.getOwnerId())
+			final int siegeClanId = siegeclan.getClanId();
+			if (siegeClanId == _castle.getOwnerId())
 			{
-				final Clan clan = ClanTable.getInstance().getClan(siegeclan.getClanId());
+				final Clan clan = ClanTable.getInstance().getClan(siegeClanId);
 				if (clan != null)
 				{
 					for (Player member : clan.getOnlineMembers(0))
@@ -889,7 +1009,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @return list of Player not registered as attacker or defender in the zone.
+	 * Retrieves a list of players currently inside the siege zone.<br>
+	 * This method filters out any players who are actively participating in the siege.<br>
+	 * It only returns players who are not marked as being in a siege state.
+	 * @return A {@code List} of {@code Player} objects who are spectators in the zone.
 	 */
 	public List<Player> getSpectatorsInZone()
 	{
@@ -906,8 +1029,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Control Tower was killed
-	 * @param ct
+	 * Decreases the count of active control towers.<br>
+	 * This method is called when a {@code Npc} representing a control tower is destroyed.<br>
+	 * The internal counter will not drop below {@code 0}.
+	 * @param ct The {@code Npc} object that was killed.
 	 */
 	public void killedCT(Npc ct)
 	{
@@ -915,8 +1040,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Remove the flag that was killed
-	 * @param flag
+	 * Removes a specific flag from all attacking clans.<br>
+	 * This method updates the state of active attackers during a siege.
+	 * @param flag The {@code Npc} object representing the flag to be removed.
 	 */
 	public void killedFlag(Npc flag)
 	{
@@ -924,8 +1050,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Display list of registered clans
-	 * @param player
+	 * Sends the current siege information to a specific player.<br>
+	 * This method updates the client with data regarding the active siege.
+	 * @param player The {@code Player} who will receive the siege information.
 	 */
 	public void listRegisterClan(Player player)
 	{
@@ -933,14 +1060,22 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Register clan as attacker
-	 * @param player The Player of the player trying to register
+	 * Adds a {@code Player} to the list of active attackers.<br>
+	 * This method updates the siege state for the specified player.
+	 * @param player The {@code Player} to register as an attacker.
 	 */
 	public void registerAttacker(Player player)
 	{
 		registerAttacker(player, false);
 	}
 	
+	/**
+	 * Registers a {@code Player} as an attacker for the siege.<br>
+	 * This method checks if the player is eligible based on their clan alliance.<br>
+	 * If {@code force} is {@code true}, it bypasses standard eligibility checks.
+	 * @param player The {@code Player} to register as an attacker.
+	 * @param force Whether to ignore alliance restrictions during registration.
+	 */
 	public void registerAttacker(Player player, boolean force)
 	{
 		final Clan clan = player.getClan();
@@ -981,14 +1116,22 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Register a clan as defender.
-	 * @param player the player to register
+	 * Registers a {@code Player} as a defender for the current siege.<br>
+	 * This method updates the player's status in the siege system.
+	 * @param player The {@code Player} to register.
 	 */
 	public void registerDefender(Player player)
 	{
 		registerDefender(player, false);
 	}
 	
+	/**
+	 * Registers a {@code Player} as a defender for the siege.<br>
+	 * This method checks if the castle is owned by a player before proceeding.<br>
+	 * It saves the registration status to the database.
+	 * @param player The {@code Player} who wants to register as a defender.
+	 * @param force If {@code true}, it bypasses standard registration checks.
+	 */
 	public void registerDefender(Player player, boolean force)
 	{
 		if (_castle.getOwnerId() <= 0)
@@ -1018,8 +1161,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Remove clan from siege
-	 * @param clanId The int of player's clan id
+	 * Removes a specific clan from the current siege.<br>
+	 * This method deletes the record from the database and reloads the data.
+	 * @param clanId The unique identifier of the clan to remove.
 	 */
 	public void removeSiegeClan(int clanId)
 	{
@@ -1044,12 +1188,15 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Remove clan from siege
-	 * @param clan clan being removed
+	 * Removes a specific clan from the current siege.<br>
+	 * This method checks if the {@code Clan} is valid and registered for the castle.<br>
+	 * If the conditions are met, it removes the clan by its unique ID.
+	 * @param clan The {@code Clan} object to be removed from the siege.
 	 */
 	public void removeSiegeClan(Clan clan)
 	{
-		if ((clan == null) || (clan.getCastleId() == getCastle().getResidenceId()) || !SiegeManager.getInstance().checkIsRegistered(clan, getCastle().getResidenceId()))
+		final int residenceId = getCastle().getResidenceId();
+		if ((clan == null) || (clan.getCastleId() == residenceId) || !SiegeManager.getInstance().checkIsRegistered(clan, residenceId))
 		{
 			return;
 		}
@@ -1058,8 +1205,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Remove clan from siege
-	 * @param player The Player of player/clan being removed
+	 * Removes a {@code Player} from the current siege status.<br>
+	 * This method updates the siege state for the player's clan.
+	 * @param player The {@code Player} to be removed from the siege.
 	 */
 	public void removeSiegeClan(Player player)
 	{
@@ -1067,7 +1215,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Start the auto tasks.
+	 * Starts the automated process for beginning a siege.<br>
+	 * This method synchronizes the current time and loads existing clan data.<br>
+	 * It cancels any previous tasks and schedules a new {@code ScheduleStartSiegeTask}.
 	 */
 	public void startAutoTask()
 	{
@@ -1086,9 +1236,11 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Teleport players
-	 * @param teleportWho
-	 * @param teleportWhere
+	 * Teleports a specific group of players to a new location.<br>
+	 * The method filters players based on their role in the siege.<br>
+	 * It excludes players who are game masters or currently jailed.
+	 * @param teleportWho The type of player to target for teleportation.
+	 * @param teleportWhere The destination where the players will be moved.
 	 */
 	public void teleportPlayer(SiegeTeleportWhoType teleportWho, TeleportWhereType teleportWhere)
 	{
@@ -1107,7 +1259,7 @@ public class Siege implements Siegable
 				while (it.hasNext())
 				{
 					final Player player = it.next();
-					if ((player == null) || player.inObserverMode() || ((player.getClanId() > 0) && (player.getClanId() == _castle.getOwnerId())))
+					if ((player == null) || player.getObserverMode().isActive() || ((player.getClanId() > 0) && (player.getClanId() == _castle.getOwnerId())))
 					{
 						it.remove();
 					}
@@ -1127,6 +1279,7 @@ public class Siege implements Siegable
 			default:
 			{
 				players = Collections.emptyList();
+				break;
 			}
 		}
 		
@@ -1142,8 +1295,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Add clan as attacker
-	 * @param clanId The int of clan's id
+	 * Adds a new clan to the list of attackers.<br>
+	 * This method creates a {@code SiegeClan} object for the provided ID.<br>
+	 * It sets the type to {@code SiegeClanType.ATTACKER}.
+	 * @param clanId The unique identifier of the clan to add.
 	 */
 	private void addAttacker(int clanId)
 	{
@@ -1151,8 +1306,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Add clan as defender
-	 * @param clanId The int of clan's id
+	 * Adds a new clan to the defender list.<br>
+	 * This method registers a clan as a defender for the current siege.
+	 * @param clanId The unique identifier of the clan to add.
 	 */
 	private void addDefender(int clanId)
 	{
@@ -1160,11 +1316,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * <p>
-	 * Add clan as defender with the specified type
-	 * </p>
-	 * @param clanId The int of clan's id
-	 * @param type the type of the clan
+	 * Adds a new defender clan to the siege.<br>
+	 * This method creates a {@code SiegeClan} object and stores it in the internal list.
+	 * @param clanId The unique identifier of the clan.
+	 * @param type The specific type of siege defense assigned to this clan.
 	 */
 	private void addDefender(int clanId, SiegeClanType type)
 	{
@@ -1172,8 +1327,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Add clan as defender waiting approval
-	 * @param clanId The int of clan's id
+	 * Adds a clan to the pending defenders list.<br>
+	 * This method registers a clan as a defender that is currently waiting.
+	 * @param clanId The unique identifier of the clan to add.
 	 */
 	private void addDefenderWaiting(int clanId)
 	{
@@ -1181,9 +1337,11 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @param player The Player of the player trying to register
-	 * @param typeId -1 = owner 0 = defender, 1 = attacker, 2 = defender waiting
-	 * @return true if the player can register.
+	 * Checks if a {@code Player} is allowed to register for a siege.<br>
+	 * It validates the clan level, ownership status, and registration limits.
+	 * @param player The {@code Player} attempting to register.
+	 * @param typeId The {@code byte} representing the side they want to join.
+	 * @return {@code true} if the registration is valid, {@code false} otherwise.
 	 */
 	private boolean checkIfCanRegister(Player player, byte typeId)
 	{
@@ -1235,8 +1393,11 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * @param clan The Clan of the player trying to register
-	 * @return true if the clan has already registered to a siege for the same day.
+	 * Checks if the provided {@code Clan} is already registered for a siege on the same day.<br>
+	 * It iterates through all active sieges to find any matches based on the day of the week.<br>
+	 * This includes checking if the clan is an attacker, defender, or waiting defender.
+	 * @param clan The {@code Clan} to check.
+	 * @return {@code true} if the clan is registered for another siege on the same day, {@code false} otherwise.
 	 */
 	public boolean checkIfAlreadyRegisteredForSameDay(Clan clan)
 	{
@@ -1270,7 +1431,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Return the correct siege date as Calendar.
+	 * Checks if the current siege date has already passed.<br>
+	 * If the date is in the past, it reschedules the siege to the next available time.<br>
+	 * This method updates and saves the new date to the database if a correction occurs.
 	 */
 	public void correctSiegeDateTime()
 	{
@@ -1289,7 +1452,11 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Load siege clans. */
+	/**
+	 * Loads the siege clan data from the database.<br>
+	 * It clears existing lists and populates them with attackers, defenders, and waiting clans.<br>
+	 * The castle owner is automatically added as a defender if they exist.
+	 */
 	private void loadSiegeClan()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -1300,9 +1467,10 @@ public class Siege implements Siegable
 			_defenderWaitingClans.clear();
 			
 			// Add castle owner as defender (add owner first so that they are on the top of the defender list).
-			if (_castle.getOwnerId() > 0)
+			final int castleOwnerId = _castle.getOwnerId();
+			if (castleOwnerId > 0)
 			{
-				addDefender(_castle.getOwnerId(), SiegeClanType.OWNER);
+				addDefender(castleOwnerId, SiegeClanType.OWNER);
 			}
 			
 			statement.setInt(1, _castle.getResidenceId());
@@ -1333,7 +1501,12 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Remove all spawned towers. */
+	/**
+	 * Removes all active towers from the game world.<br>
+	 * This method calls {@code deleteMe()} on every {@code FlameTower}.<br>
+	 * It also calls {@code deleteMe()} on every {@code ControlTower}.<br>
+	 * Finally, it clears both internal tower lists.
+	 */
 	private void removeTowers()
 	{
 		for (FlameTower ct : _flameTowers)
@@ -1346,11 +1519,40 @@ public class Siege implements Siegable
 			ct.deleteMe();
 		}
 		
+		for (Npc wreck : _towerWrecks)
+		{
+			wreck.deleteMe();
+		}
+		
 		_flameTowers.clear();
 		_controlTowers.clear();
+		_towerWrecks.clear();
 	}
 	
-	/** Remove all flags. */
+	/**
+	 * Leaves the wreck of a destroyed tower where it stood; it goes away with the towers at the end of the siege.
+	 * @param tower The tower that was just destroyed.
+	 * @param wreckId The npc id of its wreck.
+	 */
+	public void spawnTowerWreck(Npc tower, int wreckId)
+	{
+		try
+		{
+			final Spawn spawn = new Spawn(wreckId);
+			spawn.setLocation(tower.getLocation());
+			_towerWrecks.add(spawn.doSpawn(false));
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning(getClass().getName() + ": Cannot spawn tower wreck " + wreckId + "! " + e);
+		}
+	}
+	
+	/**
+	 * Removes all flags from every attacker and defender clan.<br>
+	 * This method iterates through both {@code getAttackerClans()} and {@code getDefenderClans()}.<br>
+	 * It calls the {@code removeFlags()} method on each non-null {@code SiegeClan} object.
+	 */
 	private void removeFlags()
 	{
 		for (SiegeClan sc : getAttackerClans())
@@ -1370,7 +1572,11 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Remove flags from defenders. */
+	/**
+	 * Removes all flags from every defender clan.<br>
+	 * This method iterates through the list of defender clans.<br>
+	 * It calls {@code removeFlags()} on each non-null {@code SiegeClan}.
+	 */
 	private void removeDefenderFlags()
 	{
 		for (SiegeClan sc : getDefenderClans())
@@ -1382,7 +1588,11 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Save castle siege related to database. */
+	/**
+	 * Saves the current castle siege data to the database.<br>
+	 * This method updates the next siege date and handles time registration.<br>
+	 * It also schedules the automatic tasks for the upcoming siege.
+	 */
 	private void saveCastleSiege()
 	{
 		setNextSiegeDate(); // Set the next set date for 2 weeks from now.
@@ -1396,7 +1606,11 @@ public class Siege implements Siegable
 		startAutoTask(); // Prepare auto start siege and end registration.
 	}
 	
-	/** Save siege date to database. */
+	/**
+	 * Saves the current siege date and registration status to the database.<br>
+	 * This method updates the {@code castle} table with new time values.<br>
+	 * It cancels any existing scheduled tasks before performing the update.
+	 */
 	public void saveSiegeDate()
 	{
 		if (_scheduledStartSiegeTask != null)
@@ -1421,10 +1635,12 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Save registration to database.
-	 * @param clan The Clan of player
-	 * @param typeId -1 = owner 0 = defender, 1 = attacker, 2 = defender waiting
-	 * @param isUpdateRegistration
+	 * Saves a {@code Clan} to the siege database.<br>
+	 * This method handles both new registrations and updates based on the {@code isUpdateRegistration} flag.<br>
+	 * It checks for maximum clan limits before performing the database operation.
+	 * @param clan The {@code Clan} object to be saved.
+	 * @param typeId The siege role type identifier.
+	 * @param isUpdateRegistration Set to {@code true} to update an existing record, or {@code false} to insert a new one.
 	 */
 	private void saveSiegeClan(Clan clan, byte typeId, boolean isUpdateRegistration)
 	{
@@ -1447,12 +1663,14 @@ public class Siege implements Siegable
 				return;
 			}
 			
+			final int clanId = clan.getId();
+			final int castleResidenceId = _castle.getResidenceId();
 			if (!isUpdateRegistration)
 			{
 				try (PreparedStatement statement = con.prepareStatement("INSERT INTO siege_clans (clan_id,castle_id,type,castle_owner) values (?,?,?,0)"))
 				{
-					statement.setInt(1, clan.getId());
-					statement.setInt(2, _castle.getResidenceId());
+					statement.setInt(1, clanId);
+					statement.setInt(2, castleResidenceId);
 					statement.setInt(3, typeId);
 					statement.execute();
 				}
@@ -1462,23 +1680,30 @@ public class Siege implements Siegable
 				try (PreparedStatement statement = con.prepareStatement("UPDATE siege_clans SET type = ? WHERE castle_id = ? AND clan_id = ?"))
 				{
 					statement.setInt(1, typeId);
-					statement.setInt(2, _castle.getResidenceId());
-					statement.setInt(3, clan.getId());
+					statement.setInt(2, castleResidenceId);
+					statement.setInt(3, clanId);
 					statement.execute();
 				}
 			}
 			
-			if ((typeId == DEFENDER) || (typeId == OWNER))
+			switch (typeId)
 			{
-				addDefender(clan.getId());
-			}
-			else if (typeId == ATTACKER)
-			{
-				addAttacker(clan.getId());
-			}
-			else if (typeId == DEFENDER_NOT_APPROVED)
-			{
-				addDefenderWaiting(clan.getId());
+				case DEFENDER:
+				case OWNER:
+				{
+					addDefender(clanId);
+					break;
+				}
+				case ATTACKER:
+				{
+					addAttacker(clanId);
+					break;
+				}
+				case DEFENDER_NOT_APPROVED:
+				{
+					addDefenderWaiting(clanId);
+					break;
+				}
 			}
 		}
 		catch (Exception e)
@@ -1487,7 +1712,12 @@ public class Siege implements Siegable
 		}
 	}
 	
-	/** Set the date for the next siege. */
+	/**
+	 * Calculates and registers the date for the next castle siege.<br>
+	 * It checks the schedule from {@code SiegeScheduleData}.<br>
+	 * If a valid time is found, it updates the registration status.<br>
+	 * A global message is sent to all players if the date is registered.
+	 */
 	private void setNextSiegeDate()
 	{
 		final SiegeScheduleDate holder = SiegeScheduleData.getInstance().getScheduleDateForCastleId(_castle.getResidenceId());
@@ -1497,24 +1727,28 @@ public class Siege implements Siegable
 		}
 		
 		final Calendar calendar = _castle.getSiegeDate();
-		if (calendar.getTimeInMillis() < System.currentTimeMillis())
+		final long currentTime = System.currentTimeMillis();
+		if (calendar.getTimeInMillis() < currentTime)
 		{
-			calendar.setTimeInMillis(System.currentTimeMillis());
+			calendar.setTimeInMillis(currentTime);
 		}
 		
 		calendar.set(Calendar.DAY_OF_WEEK, holder.getDay());
 		calendar.set(Calendar.HOUR_OF_DAY, holder.getHour());
 		calendar.set(Calendar.MINUTE, 0);
 		calendar.set(Calendar.SECOND, 0);
+		calendar.set(Calendar.MILLISECOND, 0); // Clear milliseconds so the future check below cannot tie with the current time at the exact siege tick.
 		
-		if (calendar.before(Calendar.getInstance()))
+		// Advance by the siege cycle until the date is strictly in the future (a tie must not leave it in the past).
+		while (!calendar.after(Calendar.getInstance()))
 		{
 			calendar.add(Calendar.WEEK_OF_YEAR, SiegeManager.getInstance().getSiegeCycle());
 		}
 		
-		if (CastleManager.getInstance().getSiegeDates(calendar.getTimeInMillis()) < holder.getMaxConcurrent())
+		final long siegeTimeMs = calendar.getTimeInMillis();
+		if (CastleManager.getInstance().getSiegeDates(siegeTimeMs) < holder.getMaxConcurrent())
 		{
-			CastleManager.getInstance().registerSiegeDate(getCastle().getResidenceId(), calendar.getTimeInMillis());
+			CastleManager.getInstance().registerSiegeDate(getCastle().getResidenceId(), siegeTimeMs);
 			
 			World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.S1_HAS_ANNOUNCED_THE_NEXT_CASTLE_SIEGE_TIME).addCastleId(_castle.getResidenceId()));
 			
@@ -1529,7 +1763,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Spawn control tower.
+	 * Spawns the control towers for the current castle.<br>
+	 * It iterates through all defined tower spawn locations.<br>
+	 * Each valid location creates a new {@code ControlTower} instance.<br>
+	 * The total count of spawned towers is updated at the end.
 	 */
 	private void spawnControlTower()
 	{
@@ -1551,7 +1788,10 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Spawn flame tower.
+	 * Spawns all {@code FlameTower} entities for the current castle.<br>
+	 * It retrieves tower data from the {@code SiegeManager}.<br>
+	 * Each tower is placed at its specific location and upgrade level.<br>
+	 * The spawned towers are added to the internal {@code _flameTowers} list.
 	 */
 	private void spawnFlameTower()
 	{
@@ -1574,7 +1814,9 @@ public class Siege implements Siegable
 	}
 	
 	/**
-	 * Spawn siege guard.
+	 * Spawns the siege guards for the current castle.<br>
+	 * This method also registers each guard to the nearest {@code ControlTower}.<br>
+	 * If a {@code ControlTower} is destroyed, its associated guards will also die.
 	 */
 	private void spawnSiegeGuard()
 	{
@@ -1620,6 +1862,13 @@ public class Siege implements Siegable
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} object for a specific clan.<br>
+	 * This method checks if the provided {@code Clan} is null before searching.<br>
+	 * It uses the unique ID of the {@code Clan} to find the matching attacker data.
+	 * @param clan The {@code Clan} object to look up.
+	 * @return The corresponding {@code SiegeClan} or {@code null} if not found.
+	 */
 	@Override
 	public SiegeClan getAttackerClan(Clan clan)
 	{
@@ -1631,6 +1880,13 @@ public class Siege implements Siegable
 		return getAttackerClan(clan.getId());
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} object for a specific attacker.<br>
+	 * This method searches through all current attacker clans.<br>
+	 * It returns the matching clan or {@code null} if no match is found.
+	 * @param clanId The unique identifier of the clan to find.
+	 * @return The corresponding {@code SiegeClan} object, or {@code null}.
+	 */
 	@Override
 	public SiegeClan getAttackerClan(int clanId)
 	{
@@ -1645,6 +1901,13 @@ public class Siege implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Retrieves the collection of clans currently participating in the siege.<br>
+	 * The returned list depends on which side is currently active.<br>
+	 * If the attacker side is active, it returns {@code _attackerClans}.<br>
+	 * Otherwise, it returns {@code _defenderClans}.
+	 * @return A {@code Collection} of {@code SiegeClan} objects.
+	 */
 	@Override
 	public Collection<SiegeClan> getAttackerClans()
 	{
@@ -1656,16 +1919,31 @@ public class Siege implements Siegable
 		return _defenderClans;
 	}
 	
+	/**
+	 * Retrieves the respawn delay for attackers.<br>
+	 * This value is fetched from the {@code SiegeManager} singleton.
+	 * @return The delay time as an {@code int}.
+	 */
 	public int getAttackerRespawnDelay()
 	{
 		return (SiegeManager.getInstance().getAttackerRespawnDelay());
 	}
 	
+	/**
+	 * Retrieves the {@code Castle} associated with this siege.
+	 * @return the current {@code Castle} object.
+	 */
 	public Castle getCastle()
 	{
 		return _castle;
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} associated with a specific clan.<br>
+	 * This method checks if the provided {@code Clan} is null before searching.
+	 * @param clan The {@code Clan} to look up.
+	 * @return The corresponding {@code SiegeClan} or {@code null} if not found.
+	 */
 	@Override
 	public SiegeClan getDefenderClan(Clan clan)
 	{
@@ -1677,6 +1955,12 @@ public class Siege implements Siegable
 		return getDefenderClan(clan.getId());
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} object for a specific defender.<br>
+	 * It searches through all registered defender clans to find a match.
+	 * @param clanId The unique identifier of the clan to look up.
+	 * @return The matching {@code SiegeClan} object, or {@code null} if no match is found.
+	 */
 	@Override
 	public SiegeClan getDefenderClan(int clanId)
 	{
@@ -1691,6 +1975,12 @@ public class Siege implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Retrieves the collection of clans currently on the active side.<br>
+	 * This method returns {@code SiegeClan} objects for defenders if the siege is normal.<br>
+	 * It returns attacker clans otherwise.
+	 * @return A {@code Collection} of {@code SiegeClan} objects representing the current side.
+	 */
 	@Override
 	public Collection<SiegeClan> getDefenderClans()
 	{
@@ -1702,6 +1992,12 @@ public class Siege implements Siegable
 		return _attackerClans;
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} for a clan that is waiting to defend.<br>
+	 * This method checks if the provided {@code Clan} is in the waiting state.
+	 * @param clan The {@code Clan} to check.
+	 * @return The corresponding {@code SiegeClan} or {@code null} if not found.
+	 */
 	public SiegeClan getDefenderWaitingClan(Clan clan)
 	{
 		if (clan == null)
@@ -1712,6 +2008,12 @@ public class Siege implements Siegable
 		return getDefenderWaitingClan(clan.getId());
 	}
 	
+	/**
+	 * Retrieves the {@code SiegeClan} that is waiting to defend for a specific clan.<br>
+	 * It searches through the list of clans currently in the waiting state.
+	 * @param clanId The unique identifier of the clan to search for.
+	 * @return The matching {@code SiegeClan} object, or {@code null} if no such clan is found.
+	 */
 	public SiegeClan getDefenderWaitingClan(int clanId)
 	{
 		for (SiegeClan sc : _defenderWaitingClans)
@@ -1725,37 +2027,70 @@ public class Siege implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Retrieves the collection of clans waiting to become defenders.
+	 * @return a {@code Collection} of {@code SiegeClan} objects.
+	 */
 	public Collection<SiegeClan> getDefenderWaitingClans()
 	{
 		return _defenderWaitingClans;
 	}
 	
+	/**
+	 * Checks if the siege is currently active.
+	 * @return {@code true} if the siege is in progress, {@code false} otherwise.
+	 */
 	public boolean isInProgress()
 	{
 		return _isInProgress;
 	}
 	
+	/**
+	 * Checks if the registration period for the siege has ended.
+	 * @return {@code true} if registration is closed, {@code false} otherwise.
+	 */
 	public boolean isRegistrationOver()
 	{
 		return _isRegistrationOver;
 	}
 	
+	/**
+	 * Checks if the registration period for the siege has ended.<br>
+	 * This method queries the status from the {@code Castle} object.
+	 * @return {@code true} if registration is closed, {@code false} otherwise.
+	 */
 	public boolean isTimeRegistrationOver()
 	{
 		return _castle.isTimeRegistrationOver();
 	}
 	
+	/**
+	 * Retrieves the scheduled date for the siege.<br>
+	 * This method fetches the date from the associated {@code Castle}.
+	 * @return the {@code Calendar} object representing the siege date.
+	 */
 	@Override
 	public Calendar getSiegeDate()
 	{
 		return _castle.getSiegeDate();
 	}
 	
+	/**
+	 * Retrieves the date when registration for the castle closes.<br>
+	 * This method fetches the deadline from the {@code Castle} object.
+	 * @return a {@code Calendar} object representing the registration end time.
+	 */
 	public Calendar getTimeRegistrationOverDate()
 	{
 		return _castle.getTimeRegistrationOverDate();
 	}
 	
+	/**
+	 * Ends the registration period for a siege.<br>
+	 * Sets the castle time registration status to {@code true}.<br>
+	 * Saves the siege date if {@code automatic} is {@code false}.
+	 * @param automatic Determines whether to save the siege date automatically.
+	 */
 	public void endTimeRegistration(boolean automatic)
 	{
 		_castle.setTimeRegistrationOver(true);
@@ -1765,6 +2100,13 @@ public class Siege implements Siegable
 		}
 	}
 	
+	/**
+	 * Retrieves the set of flags associated with a specific clan.<br>
+	 * This method checks if the provided {@code Clan} is registered as an attacker.<br>
+	 * If it is, it returns their current flags.
+	 * @param clan The {@code Clan} to check for siege flags.
+	 * @return A {@code Set} of {@code Npc} objects representing the flags, or {@code null} if no match is found.
+	 */
 	@Override
 	public Set<Npc> getFlag(Clan clan)
 	{
@@ -1780,29 +2122,80 @@ public class Siege implements Siegable
 		return null;
 	}
 	
+	/**
+	 * Checks if a dead player may be resurrected on this siege battlefield.<br>
+	 * Defenders can be resurrected while a control tower stands, attackers while their clan has a headquarters, anyone else never.
+	 * @param player The dead {@code Player}.
+	 * @return The refusal message, or {@code null} when the resurrection is allowed.
+	 */
+	public SystemMessageId getResurrectionRefusal(Player player)
+	{
+		final Clan clan = player.getClan();
+		if (clan != null)
+		{
+			if (checkIsDefender(clan))
+			{
+				return getControlTowerCount() == 0 ? SystemMessageId.THE_GUARDIAN_TOWER_HAS_BEEN_DESTROYED_AND_RESURRECTION_IS_NOT_POSSIBLE : null;
+			}
+			
+			final SiegeClan attackerClan = getAttackerClan(clan);
+			if (attackerClan != null)
+			{
+				return attackerClan.getNumFlags() == 0 ? SystemMessageId.IF_A_BASE_CAMP_DOES_NOT_EXIST_RESURRECTION_IS_NOT_POSSIBLE : null;
+			}
+		}
+		
+		return SystemMessageId.IT_IS_NOT_POSSIBLE_TO_RESURRECT_IN_BATTLEGROUNDS_WHERE_A_SIEGE_WAR_IS_TAKING_PLACE;
+	}
+	
+	/**
+	 * Retrieves the current number of active control towers.<br>
+	 * This value is used to track progress during a siege.
+	 * @return The total count of {@code ControlTower} instances.
+	 */
 	public int getControlTowerCount()
 	{
 		return _controlTowerCount;
 	}
 	
+	/**
+	 * This method is a placeholder for granting fame.<br>
+	 * It currently always returns {@code true}.
+	 * @return {@code true} if the fame was successfully granted.
+	 */
 	@Override
 	public boolean giveFame()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the frequency for the castle zone fame task.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return The integer frequency value.
+	 */
 	@Override
 	public int getFameFrequency()
 	{
 		return PlayerConfig.CASTLE_ZONE_FAME_TASK_FREQUENCY;
 	}
 	
+	/**
+	 * Retrieves the amount of fame points awarded for capturing a castle zone.<br>
+	 * This value is pulled from the {@code PlayerConfig} class.
+	 * @return The total fame points to be granted.
+	 */
 	@Override
 	public int getFameAmount()
 	{
 		return PlayerConfig.CASTLE_ZONE_FAME_AQUIRE_POINTS;
 	}
 	
+	/**
+	 * Updates the current state of the siege.<br>
+	 * This method refreshes active data for both attackers and defenders.<br>
+	 * It ensures that all participants are correctly tracked in the zone.
+	 */
 	@Override
 	public void updateSiege()
 	{

@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00051_OFullesSpecialBait.Q00051_OFullesSpecialBait;
 
 /**
- * Chest Caught With A Bait Of Icy Air (28)<br>
- * Original Jython script by Skeleton.
- * @author nonom
+ * Chest Caught With A Bait Of Icy Air (28)
+ * @author Mobius
  */
 public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 {
@@ -55,38 +54,56 @@ public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31572-04.htm":
 			{
-				st.startQuest();
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "31572-08.htm":
 			{
-				if (st.isCond(1) && hasQuestItems(player, YELLOW_TREASURE_BOX))
+				if (qs.isCond(1))
 				{
-					giveItems(player, KIKIS_LETTER, 1);
-					takeItems(player, YELLOW_TREASURE_BOX, -1);
-					st.setCond(2, true);
-					htmltext = "31572-07.htm";
+					if (hasQuestItems(player, YELLOW_TREASURE_BOX))
+					{
+						giveItems(player, KIKIS_LETTER, 1);
+						takeItems(player, YELLOW_TREASURE_BOX, 1);
+						qs.setCond(2, true);
+						htmltext = "31572-07.htm";
+					}
+					else
+					{
+						htmltext = "31572-08.htm";
+					}
 				}
 				break;
 			}
 			case "31442-03.htm":
 			{
-				if (st.isCond(2) && hasQuestItems(player, KIKIS_LETTER))
+				if (qs.isCond(2))
 				{
-					giveItems(player, ELVEN_RING, 1);
-					st.exitQuest(false, true);
-					htmltext = "31442-02.htm";
+					if (hasQuestItems(player, KIKIS_LETTER))
+					{
+						giveItems(player, ELVEN_RING, 1);
+						qs.exitQuest(false, true);
+						htmltext = "31442-02.htm";
+					}
+					else
+					{
+						htmltext = "31442-03.htm";
+					}
 				}
 				break;
 			}
@@ -98,11 +115,11 @@ public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		final int npcId = npc.getId();
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.COMPLETED:
 			{
@@ -111,50 +128,41 @@ public class Q00028_ChestCaughtWithABaitOfIcyAir extends Quest
 			}
 			case State.CREATED:
 			{
-				final QuestState qs = player.getQuestState(Q00051_OFullesSpecialBait.class.getSimpleName());
 				if (npcId == OFULLE)
 				{
 					htmltext = "31572-02.htm";
-					if (qs != null)
+					
+					final QuestState qs51 = player.getQuestState(Q00051_OFullesSpecialBait.class.getSimpleName());
+					if (qs51 != null)
 					{
-						htmltext = ((player.getLevel() >= 36) && qs.isCompleted()) ? "31572-01.htm" : htmltext;
+						htmltext = ((player.getLevel() >= 36) && qs51.isCompleted()) ? "31572-01.htm" : htmltext;
 					}
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (npcId)
+				if (npcId == OFULLE)
 				{
-					case OFULLE:
+					if (qs.isCond(1))
 					{
-						switch (st.getCond())
+						if (hasQuestItems(player, YELLOW_TREASURE_BOX))
 						{
-							case 1:
-							{
-								htmltext = "31572-06.htm";
-								if (hasQuestItems(player, YELLOW_TREASURE_BOX))
-								{
-									htmltext = "31572-05.htm";
-								}
-								break;
-							}
-							case 2:
-							{
-								htmltext = "31572-09.htm";
-								break;
-							}
+							htmltext = "31572-05.htm";
 						}
-						break;
+						else
+						{
+							htmltext = "31572-06.htm";
+						}
 					}
-					case KIKI:
+					else if (qs.isCond(2))
 					{
-						if (st.isCond(2))
-						{
-							htmltext = "31442-01.htm";
-						}
-						break;
+						htmltext = "31572-09.htm";
 					}
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, KIKIS_LETTER))
+				{
+					htmltext = "31442-01.htm";
 				}
 				break;
 			}

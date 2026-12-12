@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Shilen's Hunt (165)
+ */
 public class Q00165_ShilensHunt extends Quest
 {
 	// NPCs
@@ -66,7 +69,7 @@ public class Q00165_ShilensHunt extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30348-03.htm"))
+		if (event.equals("30348-03.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 		}

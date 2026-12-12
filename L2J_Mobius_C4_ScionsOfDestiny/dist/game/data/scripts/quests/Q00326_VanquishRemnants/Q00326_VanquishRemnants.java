@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Vanquish Remnants (326)
+ */
 public class Q00326_VanquishRemnants extends Quest
 {
 	// Items
@@ -56,11 +59,11 @@ public class Q00326_VanquishRemnants extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30435-03.htm"))
+		if (event.equals("30435-03.htm") && st.isCreated() && (player.getLevel() >= 21))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30435-07.htm"))
+		else if (event.equals("30435-07.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

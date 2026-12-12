@@ -32,13 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.GMViewPledgeInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * <b>Pledge Manipulation:</b><br>
- * <li>With target in a character without clan:<br>
- * //pledge create clanname
- * <li>With target in a clan leader:<br>
- * //pledge info<br>
- * //pledge dismiss<br>
- * //pledge setlevel level<br>
+ * Handles administrative commands for manipulating player pledges.<br>
+ * This class allows administrators to create, dismiss, and modify pledge levels or reputations for characters.
  */
 public class AdminPledge implements IAdminCommandHandler
 {
@@ -49,6 +44,14 @@ public class AdminPledge implements IAdminCommandHandler
 	
 	private static final int MAX_CLAN_LEVEL = 5;
 	
+	/**
+	 * Processes administrative commands related to clan pledges.<br>
+	 * This method parses the input string and performs actions like creating, dismissing, or modifying clans.<br>
+	 * It checks for required permissions and valid parameters before executing the requested action.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was executed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -117,7 +120,7 @@ public class AdminPledge implements IAdminCommandHandler
 						final Clan clan = ClanTable.getInstance().createClan(player, parameter);
 						if (clan != null)
 						{
-							activeChar.sendSysMessage("Clan " + parameter + " created. Leader: " + player.getName());
+							activeChar.sendSysMessage("Clan " + parameter + " created. Leader: " + name);
 							return true;
 						}
 						
@@ -202,18 +205,29 @@ public class AdminPledge implements IAdminCommandHandler
 			{
 				activeChar.sendSysMessage("Clan command not allowed");
 				showMainPage(activeChar);
+				break;
 			}
 		}
 		
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Displays the main administration page to the player.<br>
+	 * This method opens the {@code game_menu.htm} file for the user.
+	 * @param activeChar The {@code Player} who will view the page.
+	 */
 	private void showMainPage(Player activeChar)
 	{
 		AdminHtml.showAdminHtml(activeChar, "game_menu.htm");

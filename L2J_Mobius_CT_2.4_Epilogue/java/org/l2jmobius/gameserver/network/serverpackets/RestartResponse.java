@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it that a server restart is occurring.<br>
+ * It informs the user that the connection will be closed shortly.
+ */
 public class RestartResponse extends ServerPacket
 {
 	private static final RestartResponse STATIC_PACKET_TRUE = new RestartResponse(true);
 	private static final RestartResponse STATIC_PACKET_FALSE = new RestartResponse(false);
 	
+	/**
+	 * Creates a {@code RestartResponse} based on the provided boolean value.<br>
+	 * This method returns a predefined static instance to save memory.
+	 * @param result The success status of the restart operation.
+	 * @return A {@code RestartResponse} object corresponding to the {@code result}.
+	 */
 	public static RestartResponse valueOf(boolean result)
 	{
 		return result ? STATIC_PACKET_TRUE : STATIC_PACKET_FALSE;
@@ -36,6 +46,11 @@ public class RestartResponse extends ServerPacket
 	
 	private final boolean _result;
 	
+	/**
+	 * Creates a new {@code RestartResponse} object.<br>
+	 * This constructor sets the success status of the restart operation.
+	 * @param result The boolean value indicating if the restart was successful.
+	 */
 	public RestartResponse(boolean result)
 	{
 		_result = result;

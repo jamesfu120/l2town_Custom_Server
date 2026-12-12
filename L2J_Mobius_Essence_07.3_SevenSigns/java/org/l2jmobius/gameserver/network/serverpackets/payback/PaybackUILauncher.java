@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This class handles the server-side packet for launching the payback user interface.<br>
+ * It informs the client to display the appropriate UI elements for the payback system.
+ */
 public class PaybackUILauncher extends ServerPacket
 {
 	private final boolean _isEnabled;
 	
+	/**
+	 * Initializes a new instance of the {@code PaybackUILauncher} class.<br>
+	 * Sets whether the payback UI feature is active.
+	 * @param isEnabled The status indicating if the feature is enabled. Use {@code true} to enable or {@code false} to disable.
+	 */
 	public PaybackUILauncher(boolean isEnabled)
 	{
 		_isEnabled = isEnabled;

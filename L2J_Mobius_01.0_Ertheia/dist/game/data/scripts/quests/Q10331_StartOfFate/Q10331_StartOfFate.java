@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10331_StartOfFate;
 
@@ -34,29 +38,28 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLe
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerPressTutorialMark;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.network.NpcStringId;
-import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialShowQuestionMark;
 
 /**
  * Start of Fate (10331)
- * @author Gladicek
+ * @author Gladicek, Trevor The Third
  */
 public class Q10331_StartOfFate extends Quest
 {
 	// NPCs
-	private static final int FRANCO = 32153;
-	private static final int RIVIAN = 32147;
-	private static final int DEVON = 32160;
-	private static final int TOOK = 32150;
-	private static final int MOKA = 32157;
 	private static final int VALFAR = 32146;
+	private static final int RIVIAN = 32147;
+	private static final int TOOK = 32150;
+	private static final int FRANCO = 32153;
+	private static final int MOKA = 32157;
+	private static final int DEVON = 32160;
+	private static final int PANTHEON = 32972;
 	private static final int LAKCIS = 32977;
 	private static final int SEBION = 32978;
-	private static final int PANTHEON = 32972;
 	
 	// Items
 	private static final int SARIL_NECKLACE = 17580;
@@ -67,6 +70,13 @@ public class Q10331_StartOfFate extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 18;
+	private static final int CLASS_CHANGE_LEVEL = 20;
+	
+	// Rewards
+	private static final int EXP_REWARD = 200000;
+	private static final int SP_REWARD = 48;
+	private static final int ADENA_REWARD = 80000;
+	private static final int PROOF_OF_COURAGE_REWARD = 40;
 	
 	public Q10331_StartOfFate()
 	{
@@ -74,6 +84,7 @@ public class Q10331_StartOfFate extends Quest
 		addStartNpc(FRANCO, RIVIAN, DEVON, TOOK, MOKA, VALFAR);
 		addTalkId(FRANCO, RIVIAN, DEVON, TOOK, MOKA, VALFAR, SEBION, LAKCIS, PANTHEON);
 		addCondInCategory(CategoryType.FIRST_CLASS_GROUP, "");
+		addCondMinLevel(MIN_LEVEL, "");
 		registerQuestItems(SARIL_NECKLACE);
 	}
 	
@@ -96,6 +107,7 @@ public class Q10331_StartOfFate extends Quest
 			case "32157-02.htm":
 			case "32146-02.htm":
 			case "32978-02.htm":
+			case "32978-04.htm":
 			{
 				htmltext = event;
 				break;
@@ -153,10 +165,14 @@ public class Q10331_StartOfFate extends Quest
 			case "32157-03.htm":
 			case "32146-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);
-				showOnScreenMsg(player, NpcStringId.GO_TO_THE_ENTRANCE_OF_THE_RUINS_OF_YE_SAGIRA_THROUGH_GATEKEEPER_MILIA_IN_TALKING_ISLAND_VILLAGE, ExShowScreenMessage.TOP_CENTER, 4500);
 				htmltext = event;
 				break;
 			}
@@ -235,7 +251,7 @@ public class Q10331_StartOfFate extends Quest
 			}
 			default:
 			{
-				if (event.startsWith("classChange;"))
+				if (event.startsWith("classChange;") && (player.getLevel() >= CLASS_CHANGE_LEVEL))
 				{
 					final PlayerClass newClassId = PlayerClass.getPlayerClass(Integer.parseInt(event.replace("classChange;", "")));
 					final PlayerClass currentPlayerClass = player.getPlayerClass();
@@ -354,13 +370,19 @@ public class Q10331_StartOfFate extends Quest
 					player.store(false);
 					player.broadcastUserInfo();
 					player.sendSkillList();
-					giveAdena(player, 80000, true);
-					giveItems(player, PROOF_OF_COURAGE, 40);
-					addExpAndSp(player, 200000, 48);
+					player.broadcastSocialAction(3);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					giveItems(player, PROOF_OF_COURAGE, PROOF_OF_COURAGE_REWARD);
 					MultisellData.getInstance().separateAndSend(717, player, npc, false);
 					player.sendPacket(new TutorialShowHtml(npc.getObjectId(), "..\\L2Text\\QT_009_enchant_01.htm", TutorialShowHtml.LARGE_WINDOW));
 					qs.exitQuest(false, true);
 				}
+				else
+				{
+					htmltext = npc.getId() + "-no_level.html";
+				}
+				break;
 			}
 		}
 		
@@ -799,9 +821,10 @@ public class Q10331_StartOfFate extends Quest
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerPressTutorialMark(OnPlayerPressTutorialMark event)
 	{
-		if (event.getMarkId() == getId())
+		final Player player = event.getPlayer();
+		final QuestState qs = getQuestState(player, true);
+		if ((event.getMarkId() == getId()) && super.canStartQuest(player) && !qs.isStarted() && !qs.isCompleted())
 		{
-			final Player player = event.getPlayer();
 			final String filename = "popup-" + player.getRace().toString().toLowerCase() + ".htm";
 			player.sendPacket(new TutorialShowHtml(getHtm(player, filename)));
 		}
@@ -817,12 +840,13 @@ public class Q10331_StartOfFate extends Quest
 		}
 		
 		final Player player = event.getPlayer();
-		final QuestState qs = getQuestState(player, false);
+		final QuestState qs = getQuestState(player, true);
 		final int oldLevel = event.getOldLevel();
 		final int newLevel = event.getNewLevel();
-		if ((qs == null) && (oldLevel < newLevel) && (newLevel == MIN_LEVEL) && (player.getRace() != Race.ERTHEIA) && (player.isInCategory(CategoryType.FIRST_CLASS_GROUP)))
+		if ((oldLevel < newLevel) && super.canStartQuest(player) && !qs.isStarted() && !qs.isCompleted())
 		{
 			player.sendPacket(new TutorialShowQuestionMark(getId()));
+			playSound(player, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 		}
 	}
 	
@@ -836,10 +860,11 @@ public class Q10331_StartOfFate extends Quest
 		}
 		
 		final Player player = event.getPlayer();
-		final QuestState qs = getQuestState(player, false);
-		if ((qs == null) && (player.getRace() != Race.ERTHEIA) && (player.getLevel() >= MIN_LEVEL) && (player.isInCategory(CategoryType.FIRST_CLASS_GROUP)))
+		final QuestState qs = getQuestState(player, true);
+		if (super.canStartQuest(player) && !qs.isStarted() && !qs.isCompleted())
 		{
 			player.sendPacket(new TutorialShowQuestionMark(getId()));
+			playSound(player, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 		}
 	}
 }

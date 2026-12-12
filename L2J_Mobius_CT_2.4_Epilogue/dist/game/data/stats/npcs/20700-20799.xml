@@ -1822,6 +1822,11 @@
 	</npc>
 	<npc id="20763" level="40" type="Monster" name="Lord of the Plains">
 		<parameters>
+			<minions name="Privates">
+				<npc id="20765" count="1" respawnTime="1200" weightPoint="1" /> <!-- Warrior of the Plains -->
+				<npc id="20764" count="1" respawnTime="1200" weightPoint="1" /> <!-- Shaman of the Plains -->
+				<npc id="20766" count="1" respawnTime="1200" weightPoint="1" /> <!-- Scout of the Plains -->
+			</minions>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
 			<param name="MoveAroundSocial2" value="70" />

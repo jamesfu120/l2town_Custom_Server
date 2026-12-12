@@ -31,7 +31,7 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.config.ServerConfig;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
@@ -45,6 +45,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.GMAudit;
 
 /**
+ * Handles the admin command for issuing punishments to players.<br>
+ * It allows administrators to apply various {@code PunishmentType} effects to a target player.<br>
+ * This class interacts with the {@code PunishmentManager} to execute the requested actions.
  * @author UnAfraid, Skache
  */
 public class AdminPunishment implements IAdminCommandHandler
@@ -74,6 +77,14 @@ public class AdminPunishment implements IAdminCommandHandler
 	
 	private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 	
+	/**
+	 * Processes administrative commands related to player punishments.<br>
+	 * This method handles subcommands like adding, removing, and viewing punishments.<br>
+	 * It interacts with {@code PunishmentManager} to apply restrictions to characters or IPs.
+	 * @param command The full command string entered by the administrator.
+	 * @param activeChar The {@code Player} object of the administrator executing the command.
+	 * @return {@code true} if the command was successfully processed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -128,7 +139,7 @@ public class AdminPunishment implements IAdminCommandHandler
 							if (affect == PunishmentAffect.CHARACTER)
 							{
 								// Check if the character name exists.
-								if (!CharInfoTable.getInstance().doesCharNameExist(name))
+								if (!PlayerInfoTable.getInstance().doesCharNameExist(name))
 								{
 									final SystemMessage sm = new SystemMessage(SystemMessageId.S1_DOES_NOT_EXIST);
 									sm.addString(name);
@@ -272,7 +283,7 @@ public class AdminPunishment implements IAdminCommandHandler
 				if (affect == PunishmentAffect.CHARACTER)
 				{
 					// Check if the character name exists.
-					if (!CharInfoTable.getInstance().doesCharNameExist(name))
+					if (!PlayerInfoTable.getInstance().doesCharNameExist(name))
 					{
 						final SystemMessage sm = new SystemMessage(SystemMessageId.S1_DOES_NOT_EXIST);
 						sm.addString(name);
@@ -341,7 +352,7 @@ public class AdminPunishment implements IAdminCommandHandler
 				if (affect == PunishmentAffect.CHARACTER)
 				{
 					// Check if the character name exists.
-					if (!CharInfoTable.getInstance().doesCharNameExist(name))
+					if (!PlayerInfoTable.getInstance().doesCharNameExist(name))
 					{
 						final SystemMessage sm = new SystemMessage(SystemMessageId.S1_DOES_NOT_EXIST);
 						sm.addString(name);
@@ -448,9 +459,16 @@ public class AdminPunishment implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for a character based on a provided key.<br>
+	 * If the {@code key} matches a character name, it returns the numeric ID as a {@code String}.<br>
+	 * Otherwise, it returns the original {@code key}.
+	 * @param key The character name or ID to search for.
+	 * @return The character ID as a {@code String}, or the original input if no match is found.
+	 */
 	private static String findCharId(String key)
 	{
-		final int charId = CharInfoTable.getInstance().getIdByName(key);
+		final int charId = PlayerInfoTable.getInstance().getIdByName(key);
 		if (charId > 0) // Yeah it's a char name!
 		{
 			return Integer.toString(charId);
@@ -459,6 +477,11 @@ public class AdminPunishment implements IAdminCommandHandler
 		return key;
 	}
 	
+	/**
+	 * Retrieves the list of available admin punishment commands.<br>
+	 * This method returns a static array of strings.
+	 * @return an array containing all registered command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -27,12 +27,20 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.gameserver.entity.item.holders.ItemSkillHolder;
 
 /**
+ * This class manages the collection of skills that require ammunition.<br>
+ * It provides a way to identify which {@code ItemSkillHolder} instances consume specific resources.
  * @author Mobius
  */
 public class AmmunitionSkillList
 {
 	private static final Set<Integer> SKILLS = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Adds a list of skills to the global registry.<br>
+	 * This method iterates through each {@code ItemSkillHolder} in the provided list.<br>
+	 * It extracts the skill ID and stores it in the internal set.
+	 * @param skills The list of {@code ItemSkillHolder} objects to process.
+	 */
 	public static void add(List<ItemSkillHolder> skills)
 	{
 		for (ItemSkillHolder skill : skills)
@@ -41,6 +49,11 @@ public class AmmunitionSkillList
 		}
 	}
 	
+	/**
+	 * Retrieves the set of all registered skill IDs.<br>
+	 * This method provides access to the internal {@code SKILLS} collection.
+	 * @return a {@code Set<Integer>} containing all current skill values.
+	 */
 	public static Set<Integer> values()
 	{
 		return SKILLS;

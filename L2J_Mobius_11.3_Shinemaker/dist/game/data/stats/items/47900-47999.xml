@@ -214,9 +214,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="mDef">80</stat>
 			<stat type="pDef">100</stat>
@@ -253,6 +250,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="85" />
 		</conditions>
@@ -346,6 +344,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47926" name="Red Libra Request - Altar of Shillien" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate Maliss and Isadora in the Altar of Shillien. -->
@@ -356,6 +355,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47927" name="Magic Fan - Blue" type="Weapon">
 		<!-- A magic fan that can be used for making fire and cooling in hot weather. A beautiful accessory for every costume. -->
@@ -395,6 +395,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18806" level="1" /> <!-- Magic Woodpile -->
 		</skills>
@@ -407,6 +408,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18807" level="1" /> <!-- Large Magic Woodpile -->
 		</skills>
@@ -419,6 +421,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47931" name="Dark Elf Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about the "The Power That Brings Everything Together" which is unknown by adventurers in Aden. -->
@@ -428,6 +431,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47932" name="Orc Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about the rise of the exiled people and the Ashen Shadow Camp. -->
@@ -437,6 +441,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47933" name="Dwarvish Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about the Mystic Tavern where you can hear stories about all mysteries of Aden. -->
@@ -446,6 +451,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47934" name="Human Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about Kain van Halter and Giselle (Camille). -->
@@ -455,6 +461,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47935" name="Kamael Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about the "Kamael, the Race Created by Giants" which is unknown by adventurers in Aden. -->
@@ -464,6 +471,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47936" name="Ertheia Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about the "Pureblood Surr and Half-blood Nann, Reconciliation and Harmony" which is unknown by adventurers in Aden. -->
@@ -473,6 +481,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47937" name="Lineage 2 Soulstone" type="EtcItem">
 		<!-- Double-click to find out more about the "The Seven Signs, Giants and Embryos" which is unknown by adventurers in Aden. -->
@@ -482,6 +491,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47938" name="First Gift Box" type="EtcItem">
 		<!-- Double-click to obtain a gift. -->
@@ -493,6 +503,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18799" level="1" /> <!-- 1st Gift Chest -->
 		</skills>
@@ -507,6 +518,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18799" level="2" /> <!-- 2nd Gift Chest -->
 		</skills>
@@ -521,6 +533,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18799" level="3" /> <!-- 3rd Gift Chest -->
 		</skills>
@@ -535,6 +548,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18799" level="4" /> <!-- Golden Orc Treasure Chest -->
 		</skills>
@@ -548,6 +562,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47943" name="Golden Orc Treasure Chest" type="EtcItem">
 		<!-- Double-click to obtain one of Frederick the Destroyer's treasures. -->
@@ -558,6 +573,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47944" name="Magic Fire Event Item" type="EtcItem">
 		<!-- Take it to Bliss to get Magic Woodpile. -->
@@ -565,6 +581,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47945" name="Magic Fan - Yellow" type="Weapon">
 		<!-- A magic fan that can be used for making fire and cooling in hot weather. A beautiful accessory for every costume. -->
@@ -604,6 +621,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18810" level="1" /> <!-- Magic Fire -->
 		</skills>
@@ -617,6 +635,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47948" name="Request - Fields" type="EtcItem">
 		<!-- Double-click to receive a field request. You can complete the mission if you carry out 1 type of daily quest in a field of at least level 85. Can be carried out once a day. -->
@@ -627,6 +646,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47949" name="Request - Instanced Zone Dungeon" type="EtcItem">
 		<!-- To complete the request, carry out a daily mission to a Lv. 85+ dungeon. -->
@@ -637,6 +657,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47950" name="Request - Fields" type="EtcItem">
 		<!-- To complete the request, carry out a daily mission to a Lv. 85+ hunting zone. -->
@@ -647,6 +668,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47951" name="Crystal of Determination" type="EtcItem">
 		<!-- A crystal infused with the spirits' burning desire for battle. The crystal's special power can be used to upgrade a weapon. -->
@@ -1659,6 +1681,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18817" level="1" /> <!-- Fish Chilli Stew - WIT -->
 		</skills>
@@ -1671,6 +1694,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18818" level="1" /> <!-- Fish Chilli Stew - INT -->
 		</skills>
@@ -1683,6 +1707,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18819" level="1" /> <!-- Fish Chilli Stew - MEN -->
 		</skills>
@@ -1695,6 +1720,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18820" level="1" /> <!-- Fish Chilli Stew - DEX -->
 		</skills>
@@ -1707,6 +1733,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18821" level="1" /> <!-- Fish Chilli Stew - STR -->
 		</skills>
@@ -1719,6 +1746,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18822" level="1" /> <!-- Fish Chilli Stew - CON -->
 		</skills>
@@ -1731,6 +1759,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18823" level="1" /> <!-- Fish Cream Stew - WIT -->
 		</skills>
@@ -1743,6 +1772,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18824" level="1" /> <!-- Fish Cream Stew - INT -->
 		</skills>

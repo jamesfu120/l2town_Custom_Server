@@ -45,6 +45,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
+/**
+ * Handles a request from the client to purchase an item from a merchant.<br>
+ * This packet processes the transaction by checking the player's currency and inventory space.
+ */
 public class RequestBuyItem extends ClientPacket
 {
 	private static final int BATCH_LENGTH = 12;
@@ -225,14 +229,15 @@ public class RequestBuyItem extends ClientPacket
 			}
 		}
 		
-		if (!player.isGM() && ((weight > Integer.MAX_VALUE) || (weight < 0) || !player.getInventory().validateWeight((int) weight)))
+		final boolean isGM = player.isGM();
+		if (!isGM && ((weight > Integer.MAX_VALUE) || (weight < 0) || !player.getInventory().validateWeight((int) weight)))
 		{
 			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_WEIGHT_LIMIT);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		if (!player.isGM() && ((slots > Integer.MAX_VALUE) || (slots < 0) || !player.getInventory().validateCapacity((int) slots)))
+		if (!isGM && ((slots > Integer.MAX_VALUE) || (slots < 0) || !player.getInventory().validateCapacity((int) slots)))
 		{
 			player.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 			player.sendPacket(ActionFailed.STATIC_PACKET);

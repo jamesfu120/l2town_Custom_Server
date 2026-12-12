@@ -90,6 +90,11 @@ public class Q10504_JewelOfAntharas extends Quest
 				}
 				case "30755-07.html":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					giveItems(player, CLEAR_CRYSTAL, 1);
 					htmltext = event;

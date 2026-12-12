@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Pleas of Pixies (266)
+ */
 public class Q00266_PleasOfPixies extends Quest
 {
 	// Items
@@ -58,7 +61,7 @@ public class Q00266_PleasOfPixies extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31852-03.htm"))
+		if (event.equals("31852-03.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 		}

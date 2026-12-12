@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00159_ProtectTheWaterSource;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Protect the Water Source (159)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00159_ProtectTheWaterSource extends Quest
 {
@@ -57,52 +61,18 @@ public class Q00159_ProtectTheWaterSource extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30154-04.htm"))
+		if ((qs == null) || !event.equals("ozzy_q0310_04.htm"))
 		{
-			qs.startQuest();
-			giveItems(player, HYACINTH_CHARM, 1);
-			return event;
+			return null;
 		}
 		
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if (qs != null)
+		qs.startQuest();
+		if (!hasQuestItems(player, HYACINTH_CHARM))
 		{
-			switch (qs.getCond())
-			{
-				case 1:
-				{
-					if ((getRandom(100) < 40) && hasQuestItems(killer, HYACINTH_CHARM) && !hasQuestItems(killer, PLAGUE_DUST))
-					{
-						giveItems(killer, PLAGUE_DUST, 1);
-						qs.setCond(2, true);
-					}
-					break;
-				}
-				case 3:
-				{
-					long dust = getQuestItemsCount(killer, PLAGUE_DUST);
-					if ((getRandom(100) < 40) && (dust < 5) && hasQuestItems(killer, HYACINTH_CHARM2))
-					{
-						giveItems(killer, PLAGUE_DUST, 1);
-						if ((++dust) >= 5)
-						{
-							qs.setCond(4, true);
-						}
-						else
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-			}
+			giveItems(player, HYACINTH_CHARM, 1);
 		}
+		
+		return event;
 	}
 	
 	@Override
@@ -114,7 +84,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getRace() == Race.ELF) ? (player.getLevel() >= MIN_LEVEL ? "30154-03.htm" : "30154-02.htm") : "30154-01.htm";
+				htmltext = (player.getRace() == Race.ELF) ? (player.getLevel() >= MIN_LEVEL ? "ozzy_q0310_03.htm" : "ozzy_q0310_02.htm") : "ozzy_q0310_00.htm";
 				break;
 			}
 			case State.STARTED:
@@ -125,7 +95,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 					{
 						if (hasQuestItems(player, HYACINTH_CHARM) && !hasQuestItems(player, PLAGUE_DUST))
 						{
-							htmltext = "30154-05.html";
+							htmltext = "ozzy_q0310_05.html";
 						}
 						break;
 					}
@@ -135,9 +105,13 @@ public class Q00159_ProtectTheWaterSource extends Quest
 						{
 							takeItems(player, HYACINTH_CHARM, -1);
 							takeItems(player, PLAGUE_DUST, -1);
-							giveItems(player, HYACINTH_CHARM2, 1);
+							if (!hasQuestItems(player, HYACINTH_CHARM2))
+							{
+								giveItems(player, HYACINTH_CHARM2, 1);
+							}
+							
 							qs.setCond(3, true);
-							htmltext = "30154-06.html";
+							htmltext = "ozzy_q0310_06.html";
 						}
 						break;
 					}
@@ -145,7 +119,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 					{
 						if (hasQuestItems(player, HYACINTH_CHARM2))
 						{
-							htmltext = "30154-07.html";
+							htmltext = "ozzy_q0310_07.html";
 						}
 						break;
 					}
@@ -155,7 +129,7 @@ public class Q00159_ProtectTheWaterSource extends Quest
 						{
 							giveAdena(player, 18250, true);
 							qs.exitQuest(false, true);
-							htmltext = "30154-08.html";
+							htmltext = "ozzy_q0310_08.html";
 						}
 						break;
 					}
@@ -170,5 +144,40 @@ public class Q00159_ProtectTheWaterSource extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (qs.isCond(1))
+		{
+			if ((getRandom(100) < 40) && hasQuestItems(killer, HYACINTH_CHARM) && !hasQuestItems(killer, PLAGUE_DUST))
+			{
+				giveItems(killer, PLAGUE_DUST, 1);
+				qs.setCond(2, true);
+			}
+		}
+		else if (qs.isCond(3))
+		{
+			long dust = getQuestItemsCount(killer, PLAGUE_DUST);
+			if ((getRandom(100) < 40) && (dust < 5) && hasQuestItems(killer, HYACINTH_CHARM2))
+			{
+				giveItems(killer, PLAGUE_DUST, 1);
+				if ((++dust) >= 5)
+				{
+					qs.setCond(4, true);
+				}
+				else
+				{
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+		}
 	}
 }

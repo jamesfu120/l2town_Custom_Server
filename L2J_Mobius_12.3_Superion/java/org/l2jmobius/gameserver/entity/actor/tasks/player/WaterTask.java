@@ -21,13 +21,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Task dedicated to make damage to the player while drowning.
+ * This task handles the logic for dealing damage to a {@code Player} who is currently drowning.<br>
+ * It ensures that the character takes periodic damage while submerged in water.
  * @author UnAfraid
  */
 public class WaterTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code WaterTask} for a specific player.<br>
+	 * This task handles damage logic when the player is drowning.
+	 * @param player The {@code Player} instance that will perform this task.
+	 */
 	public WaterTask(Player player)
 	{
 		_player = player;

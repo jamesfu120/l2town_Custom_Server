@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to trigger a screen shake effect.<br>
+ * It informs the game client that an earthquake event has occurred.
+ */
 public class Earthquake extends ServerPacket
 {
 	private final int _x;
@@ -33,11 +37,13 @@ public class Earthquake extends ServerPacket
 	private final int _duration;
 	
 	/**
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param intensity
-	 * @param duration
+	 * Creates a new {@code Earthquake} packet.<br>
+	 * This constructor sets the coordinates and magnitude of the earthquake.
+	 * @param x The X coordinate of the earthquake.
+	 * @param y The Y coordinate of the earthquake.
+	 * @param z The Z coordinate of the earthquake.
+	 * @param intensity The strength of the earthquake.
+	 * @param duration The length of time the earthquake lasts.
 	 */
 	public Earthquake(int x, int y, int z, int intensity, int duration)
 	{

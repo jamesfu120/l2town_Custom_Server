@@ -35,7 +35,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical damage effect implementation.
+ * This class handles the application of magical damage effects.<br>
+ * It calculates and applies damage to a {@code Creature} based on magical stats.
  * @author Adry_85, Mobius
  */
 public class MagicalDamage extends AbstractEffect
@@ -46,6 +47,12 @@ public class MagicalDamage extends AbstractEffect
 	private final double _raceModifier;
 	private final Set<Race> _races = EnumSet.noneOf(Race.class);
 	
+	/**
+	 * Creates a new instance of {@code MagicalDamage}.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts power, overhit status, and various modifiers.
+	 * @param params The {@code StatSet} containing all configuration data.
+	 */
 	public MagicalDamage(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -71,24 +78,51 @@ public class MagicalDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines if the magical damage effect successfully hits the target.<br>
+	 * This method checks if the {@code effector} fails to evade the attack from the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used for the calculation.
+	 * @return {@code true} if the hit is successful, or {@code false} if it was evaded.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !Formulas.calcSkillEvasion(effector, effected, skill);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns the {@code MAGICAL_ATTACK} constant.
+	 * @return the {@code EffectType} for this magical damage effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the magical damage effect instantly to a target.<br>
+	 * This method calculates the final damage based on various modifiers and applies it to the {@code effected} creature.<br>
+	 * It also handles specific mechanics like fake death, overhit status, and spirit shots.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the damage.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

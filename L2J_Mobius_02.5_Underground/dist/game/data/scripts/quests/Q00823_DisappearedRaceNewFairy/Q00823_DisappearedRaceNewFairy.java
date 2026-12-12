@@ -23,15 +23,15 @@ package quests.Q00823_DisappearedRaceNewFairy;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Disappeared Race, New Fairy (00823)
+ * Disappeared Race, New Fairy (823)
  * @URL https://l2wiki.com/Disappeared_Race,_New_Fairy
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00823_DisappearedRaceNewFairy extends Quest
 {
@@ -91,12 +91,22 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 			}
 			case "30747-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30747-10.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, NYMPH_STAMEN) >= 300) && (getQuestItemsCount(player, NYMPH_STAMEN) < 600))
 				{
 					addExpAndSp(player, 3045319200L, 7308474);
@@ -128,7 +138,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 					giveItems(player, MIMIUS_REWARD_BOX, 6);
 				}
 				
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -187,7 +197,7 @@ public class Q00823_DisappearedRaceNewFairy extends Quest
 		if ((qs != null) && (qs.getCond() > 0) && (getQuestItemsCount(player, NYMPH_STAMEN) < 1800))
 		{
 			giveItems(player, NYMPH_STAMEN, 1);
-			if (getQuestItemsCount(player, NYMPH_STAMEN) == 300)
+			if (getQuestItemsCount(player, NYMPH_STAMEN) >= 300)
 			{
 				qs.setCond(2, true);
 			}

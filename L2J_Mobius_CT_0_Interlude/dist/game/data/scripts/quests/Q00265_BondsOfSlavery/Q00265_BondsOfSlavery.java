@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * Bonds of Slavery (265)
+ */
 public class Q00265_BondsOfSlavery extends Quest
 {
 	// Item
@@ -59,11 +62,11 @@ public class Q00265_BondsOfSlavery extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30357-03.htm"))
+		if (event.equals("30357-03.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 6))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30357-06.htm"))
+		else if (event.equals("30357-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopItemInfo;
 
 /**
- * @version $Revision: 1.1.2.1.2.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request information about crafting items in a recipe shop.<br>
+ * It allows the game server to identify which specific recipe details need to be returned to the player.
  */
 public class RequestRecipeShopMakeInfo extends ClientPacket
 {

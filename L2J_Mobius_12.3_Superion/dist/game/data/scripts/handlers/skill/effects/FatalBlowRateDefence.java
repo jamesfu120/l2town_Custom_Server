@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the defense logic for fatal blow rates.<br>
+ * This class modifies how characters resist lethal damage from skills.<br>
+ * It extends {@code AbstractStatEffect} to apply these changes to character stats.
  * @author Sahar
  */
 public class FatalBlowRateDefence extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code FatalBlowRateDefence}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public FatalBlowRateDefence(StatSet params)
 	{
 		super(params, Stat.BLOW_RATE_DEFENCE);

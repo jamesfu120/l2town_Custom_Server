@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * The Coming Darkness (16)
+ */
 public class Q00016_TheComingDarkness extends Quest
 {
 	// NPCs
@@ -61,36 +64,66 @@ public class Q00016_TheComingDarkness extends Quest
 		{
 			case "31517-2.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 62))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, CRYSTAL_OF_SEAL, 5);
 				break;
 			}
 			case "31512-1.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, CRYSTAL_OF_SEAL))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				takeItems(player, CRYSTAL_OF_SEAL, 1);
 				break;
 			}
 			case "31513-1.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, CRYSTAL_OF_SEAL))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, CRYSTAL_OF_SEAL, 1);
 				break;
 			}
 			case "31514-1.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, CRYSTAL_OF_SEAL))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, CRYSTAL_OF_SEAL, 1);
 				break;
 			}
 			case "31515-1.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, CRYSTAL_OF_SEAL))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				takeItems(player, CRYSTAL_OF_SEAL, 1);
 				break;
 			}
 			case "31516-1.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, CRYSTAL_OF_SEAL))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				takeItems(player, CRYSTAL_OF_SEAL, 1);
 				break;

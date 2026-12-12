@@ -23,9 +23,9 @@ package quests.Q00943_FillingTheEnergyOfDestruction;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -93,6 +93,11 @@ public class Q00943_FillingTheEnergyOfDestruction extends Quest
 		{
 			case "33715-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 90))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -105,7 +110,7 @@ public class Q00943_FillingTheEnergyOfDestruction extends Quest
 					addExpAndSp(player, 0, 5371901);
 				}
 				
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				break;
 			}
 		}

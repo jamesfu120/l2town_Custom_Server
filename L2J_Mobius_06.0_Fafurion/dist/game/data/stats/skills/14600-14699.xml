@@ -342,7 +342,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>43</mpConsume>
+		<mpConsume>35</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<trait>KNOCKDOWN</trait>
 		<effects>
 			<effect name="MagicalDamage">
@@ -1731,7 +1732,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>1200</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
@@ -1758,7 +1760,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -2605,7 +2608,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>43</mpConsume>
+		<mpConsume>35</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<trait>KNOCKDOWN</trait>
 		<effects>
 			<effect name="MagicalDamage">

@@ -26,9 +26,11 @@ import java.util.List;
 import java.util.Set;
 
 import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the olympiad related configurations.
+ * This class loads all the olympiad related configurations.<br>
+ * It provides access to settings used for managing olympiad events within the game server.
  * @author Mobius
  */
 public class OlympiadConfig
@@ -68,14 +70,18 @@ public class OlympiadConfig
 	public static int OLYMPIAD_PERIOD_MULTIPLIER;
 	public static List<Integer> OLYMPIAD_COMPETITION_DAYS;
 	
+	/**
+	 * Loads the olympiad configuration settings from the config file.<br>
+	 * This method populates all static fields in {@code OlympiadConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(OLYMPIAD_CONFIG_FILE);
 		OLYMPIAD_ENABLED = config.getBoolean("OlympiadEnabled", true);
-		OLYMPIAD_START_TIME = config.getInt("OlympiadStartTime", 18);
+		OLYMPIAD_START_TIME = config.getInt("OlympiadStartTime", 20);
 		OLYMPIAD_MIN = config.getInt("OlympiadMin", 0);
-		OLYMPIAD_CPERIOD = config.getLong("OlympiadCPeriod", 21600000);
-		OLYMPIAD_BATTLE = config.getLong("OlympiadBattle", 360000);
+		OLYMPIAD_CPERIOD = config.getLong("OlympiadCPeriod", 14400000);
+		OLYMPIAD_BATTLE = config.getLong("OlympiadBattle", 180000);
 		OLYMPIAD_WPERIOD = config.getLong("OlympiadWPeriod", 604800000);
 		OLYMPIAD_VPERIOD = config.getLong("OlympiadVPeriod", 86400000);
 		OLYMPIAD_START_POINTS = config.getInt("OlympiadStartPoints", 18);
@@ -93,23 +99,10 @@ public class OlympiadConfig
 		OLYMPIAD_LOG_FIGHTS = config.getBoolean("OlympiadLogFights", false);
 		OLYMPIAD_SHOW_MONTHLY_WINNERS = config.getBoolean("OlympiadShowMonthlyWinners", true);
 		OLYMPIAD_ANNOUNCE_GAMES = config.getBoolean("OlympiadAnnounceGames", true);
-		final String olyRestrictedItems = config.getString("OlympiadRestrictedItems", "").trim();
-		if (!olyRestrictedItems.isEmpty())
-		{
-			final String[] olyRestrictedItemsSplit = olyRestrictedItems.split(",");
-			LIST_OLY_RESTRICTED_ITEMS = new HashSet<>(olyRestrictedItemsSplit.length);
-			for (String id : olyRestrictedItemsSplit)
-			{
-				LIST_OLY_RESTRICTED_ITEMS.add(Integer.parseInt(id));
-			}
-		}
-		else // In case of reload with removal of all items ids.
-		{
-			LIST_OLY_RESTRICTED_ITEMS.clear();
-		}
+		LIST_OLY_RESTRICTED_ITEMS = ItemHolderParser.parseItemIds(config, "OlympiadRestrictedItems", "");
 		OLYMPIAD_DISABLE_BLESSED_SPIRITSHOTS = config.getBoolean("OlympiadDisableBlessedSpiritShots", true);
 		OLYMPIAD_ENCHANT_LIMIT = config.getInt("OlympiadEnchantLimit", -1);
-		OLYMPIAD_WAIT_TIME = config.getInt("OlympiadWaitTime", 120);
+		OLYMPIAD_WAIT_TIME = config.getInt("OlympiadWaitTime", 30);
 		if ((OLYMPIAD_WAIT_TIME != 120) && (OLYMPIAD_WAIT_TIME != 60) && (OLYMPIAD_WAIT_TIME != 30) && (OLYMPIAD_WAIT_TIME != 15) && (OLYMPIAD_WAIT_TIME != 5))
 		{
 			OLYMPIAD_WAIT_TIME = 120;

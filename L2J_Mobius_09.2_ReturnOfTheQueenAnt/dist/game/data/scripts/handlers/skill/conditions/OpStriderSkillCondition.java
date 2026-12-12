@@ -28,14 +28,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player is currently riding an {@code OpStrider} mount.<br>
+ * This condition ensures that specific skills can only be used while mounted on this creature type.
  * @author NasSeKa
  */
 public class OpStriderSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpStriderSkillCondition} instance.<br>
+	 * This constructor initializes the condition using the provided stats.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpStriderSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This condition requires the {@code caster} to be a player.<br>
+	 * The player must also be riding a {@code MountType.STRIDER}.
+	 * @param caster The entity attempting to cast the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

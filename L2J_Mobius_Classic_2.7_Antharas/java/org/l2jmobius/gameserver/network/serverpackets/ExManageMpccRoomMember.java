@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.ExManagePartyRoomMemberType;
 
 /**
+ * Handles the management of members within a Multi-Player Command Channel (MPCC) room.<br>
+ * This packet is used to update or modify member statuses and roles in a matching room.
  * @author Gnacik
  */
 public class ExManageMpccRoomMember extends ServerPacket
@@ -34,6 +36,13 @@ public class ExManageMpccRoomMember extends ServerPacket
 	private final MatchingMemberType _memberType;
 	private final ExManagePartyRoomMemberType _type;
 	
+	/**
+	 * Creates a packet to manage members in a matching room.<br>
+	 * This method initializes the data for updating member status.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param room The {@code CommandChannelMatchingRoom} where the action occurs.
+	 * @param mode The {@code ExManagePartyRoomMemberType} defining the type of management operation.
+	 */
 	public ExManageMpccRoomMember(Player player, CommandChannelMatchingRoom room, ExManagePartyRoomMemberType mode)
 	{
 		_player = player;

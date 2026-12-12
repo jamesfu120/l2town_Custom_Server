@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the upgrade process for {@code ExRelics}.<br>
+ * It informs the client about the results of an upgrade attempt.
  * @author CostyKiller
  */
 public class ExRelicsUpgrade extends ServerPacket
@@ -39,6 +41,14 @@ public class ExRelicsUpgrade extends ServerPacket
 	private final int _relicId;
 	private final int _relicLevel;
 	
+	/**
+	 * Sends a packet to the client regarding a relic upgrade attempt.<br>
+	 * It informs the player if the upgrade was successful or not.
+	 * @param player The {@code Player} who attempted the upgrade.
+	 * @param success A {@code boolean} indicating if the upgrade succeeded.
+	 * @param relicId The unique identifier for the upgraded relic.
+	 * @param relicLevel The new level of the relic after the attempt.
+	 */
 	public ExRelicsUpgrade(Player player, boolean success, int relicId, int relicLevel)
 	{
 		_player = player;

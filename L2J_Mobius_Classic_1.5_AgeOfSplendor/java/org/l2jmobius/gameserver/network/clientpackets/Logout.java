@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
- * @version $Revision: 1.9.4.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a client to disconnect from the game server.<br>
+ * This packet triggers the {@code Player} logout sequence and cleans up session data.
  */
 public class Logout extends ClientPacket
 {

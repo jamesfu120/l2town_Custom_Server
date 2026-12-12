@@ -26,8 +26,22 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.blackcoupon.ExItemRestoreOpen;
 
+/**
+ * Handles the logic for the {@code BlackCoupon} item.<br>
+ * This class manages interactions when a player uses this specific coupon.<br>
+ * It allows players to restore items using the {@code ExItemRestoreOpen} packet.
+ */
 public class BlackCoupon implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a player before opening the item.<br>
+	 * If successful, it sends an {@code ExItemRestoreOpen} packet.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse Whether the use action should be forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

@@ -33,6 +33,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -51,6 +52,11 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.network.serverpackets.MultiSellList;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * This class handles the loading and parsing of multisell data from XML files.<br>
+ * It provides the configuration for items that can be sold in bulk by NPCs.<br>
+ * The parsed data is used to populate {@code MultisellListHolder} objects.
+ */
 public class MultisellData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(MultisellData.class.getName());
@@ -61,11 +67,20 @@ public class MultisellData implements IXmlReader
 	
 	private final Map<Integer, MultisellListHolder> _multisells = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code MultisellData}.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected MultisellData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all multisell data from the configuration files.<br>
+	 * This method clears existing data and parses the default directory.<br>
+	 * It also loads custom data if {@code GeneralConfig.CUSTOM_MULTISELL_LOAD} is true.
+	 */
 	@Override
 	public void load()
 	{
@@ -79,6 +94,13 @@ public class MultisellData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _multisells.size() + " multisell lists.");
 	}
 	
+	/**
+	 * Parses a {@code Document} from an XML file to populate multisell data.<br>
+	 * It extracts items, ingredients, and production chances for each list.<br>
+	 * The method also handles NPC restrictions and price validation.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} object representing the source of the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -96,7 +118,8 @@ public class MultisellData implements IXmlReader
 			forEach(document, "list", listNode ->
 			{
 				final StatSet set = new StatSet(parseAttributes(listNode));
-				final int listId = Integer.parseInt(file.getName().substring(0, file.getName().length() - 4));
+				final String fileName = file.getName();
+				final int listId = Integer.parseInt(fileName.substring(0, fileName.length() - 4));
 				final List<MultisellEntryHolder> entries = new ArrayList<>(listNode.getChildNodes().getLength());
 				final AtomicInteger entryCounter = new AtomicInteger();
 				
@@ -114,12 +137,14 @@ public class MultisellData implements IXmlReader
 						final MultisellEntryHolder entry = new MultisellEntryHolder(ingredients, products);
 						for (Node d = itemNode.getFirstChild(); d != null; d = d.getNextSibling())
 						{
-							if ("ingredient".equalsIgnoreCase(d.getNodeName()))
+							final String dName = d.getNodeName();
+							if ("ingredient".equalsIgnoreCase(dName))
 							{
-								final int id = parseInteger(d.getAttributes(), "id");
-								final long count = parseLong(d.getAttributes(), "count");
-								final byte enchantmentLevel = parseByte(d.getAttributes(), "enchantmentLevel", (byte) 0);
-								final Boolean maintainIngredient = parseBoolean(d.getAttributes(), "maintainIngredient", false);
+								final NamedNodeMap dAttrs = d.getAttributes();
+								final int id = parseInteger(dAttrs, "id");
+								final long count = parseLong(dAttrs, "count");
+								final byte enchantmentLevel = parseByte(dAttrs, "enchantmentLevel", (byte) 0);
+								final Boolean maintainIngredient = parseBoolean(dAttrs, "maintainIngredient", false);
 								final ItemChanceHolder ingredient = new ItemChanceHolder(id, 0, count, enchantmentLevel, maintainIngredient);
 								if (itemExists(ingredient))
 								{
@@ -134,12 +159,13 @@ public class MultisellData implements IXmlReader
 									continue;
 								}
 							}
-							else if ("production".equalsIgnoreCase(d.getNodeName()))
+							else if ("production".equalsIgnoreCase(dName))
 							{
-								final int id = parseInteger(d.getAttributes(), "id");
-								final long count = parseLong(d.getAttributes(), "count");
-								final double chance = parseDouble(d.getAttributes(), "chance", Double.NaN);
-								byte enchantmentLevel = parseByte(d.getAttributes(), "enchantmentLevel", (byte) 0);
+								final NamedNodeMap dAttrs = d.getAttributes();
+								final int id = parseInteger(dAttrs, "id");
+								final long count = parseLong(dAttrs, "count");
+								final double chance = parseDouble(dAttrs, "chance", Double.NaN);
+								byte enchantmentLevel = parseByte(dAttrs, "enchantmentLevel", (byte) 0);
 								if (enchantmentLevel > 0)
 								{
 									final ItemTemplate item = ItemData.getInstance().getTemplate(id);
@@ -231,6 +257,12 @@ public class MultisellData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the provided {@code File} is a valid XML file.<br>
+	 * It verifies that the file exists and matches the required naming pattern.
+	 * @param file The {@code File} object to validate.
+	 * @return {@code true} if the file is valid, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isValidXmlFile(File file)
 	{
@@ -238,33 +270,15 @@ public class MultisellData implements IXmlReader
 	}
 	
 	/**
-	 * This will generate the multisell list for the items.<br>
-	 * There exist various parameters in multisells that affect the way they will appear:
-	 * <ol>
-	 * <li>Inventory only:
-	 * <ul>
-	 * <li>If true, only show items of the multisell for which the "primary" ingredients are already in the player's inventory. By "primary" ingredients we mean weapon and armor.</li>
-	 * <li>If false, show the entire list.</li>
-	 * </ul>
-	 * </li>
-	 * <li>Maintain enchantment: presumably, only lists with "inventory only" set to true should sometimes have this as true. This makes no sense otherwise...
-	 * <ul>
-	 * <li>If true, then the product will match the enchantment level of the ingredient.<br>
-	 * If the player has multiple items that match the ingredient list but the enchantment levels differ, then the entries need to be duplicated to show the products and ingredients for each enchantment level.<br>
-	 * For example: If the player has a crystal staff +1 and a crystal staff +3 and goes to exchange it at the mammon, the list should have all exchange possibilities for the +1 staff, followed by all possibilities for the +3 staff.</li>
-	 * <li>If false, then any level ingredient will be considered equal and product will always be at +0</li>
-	 * </ul>
-	 * </li>
-	 * <li>Apply taxes: Uses the "taxIngredient" entry in order to add a certain amount of adena to the ingredients.
-	 * <li>
-	 * <li>Additional product and ingredient multipliers.</li>
-	 * </ol>
-	 * @param listId
-	 * @param player
-	 * @param npc
-	 * @param inventoryOnly
-	 * @param ingredientMultiplierValue
-	 * @param productMultiplierValue
+	 * Prepares and sends a multisell list to a {@code Player}.<br>
+	 * This method validates the request against NPC permissions.<br>
+	 * It handles pagination for large lists of items.
+	 * @param listId The unique identifier for the multisell list.
+	 * @param player The {@code Player} receiving the data.
+	 * @param npc The {@code Npc} associated with the transaction.
+	 * @param inventoryOnly If {@code true}, only items in the inventory are considered.
+	 * @param ingredientMultiplierValue The multiplier for ingredients, or {@code Double.NaN} to use the default.
+	 * @param productMultiplierValue The multiplier for products, or {@code Double.NaN} to use the default.
 	 */
 	public void separateAndSend(int listId, Player player, Npc npc, boolean inventoryOnly, double ingredientMultiplierValue, double productMultiplierValue)
 	{
@@ -304,23 +318,43 @@ public class MultisellData implements IXmlReader
 		player.setMultiSell(list);
 	}
 	
+	/**
+	 * This method separates and sends a multisell list to a specific {@code Player}.<br>
+	 * It uses the default multiplier values for the operation.
+	 * @param listId The unique identifier of the multisell list.
+	 * @param player The {@code Player} receiving the data.
+	 * @param npc The {@code Npc} associated with the multisell list.
+	 * @param inventoryOnly If {@code true}, only items in the inventory are considered.
+	 */
 	public void separateAndSend(int listId, Player player, Npc npc, boolean inventoryOnly)
 	{
 		separateAndSend(listId, player, npc, inventoryOnly, Double.NaN, Double.NaN);
 	}
 	
+	/**
+	 * Checks if an item exists based on its holder data.<br>
+	 * It verifies the item type and the current count.
+	 * @param holder The {@code ItemHolder} to check.
+	 * @return {@code true} if the item is valid and exists, otherwise {@code false}.
+	 */
 	private boolean itemExists(ItemHolder holder)
 	{
-		final SpecialItemType specialItem = SpecialItemType.getByClientId(holder.getId());
+		final int holderId = holder.getId();
+		final SpecialItemType specialItem = SpecialItemType.getByClientId(holderId);
 		if (specialItem != null)
 		{
 			return true;
 		}
 		
-		final ItemTemplate template = ItemData.getInstance().getTemplate(holder.getId());
+		final ItemTemplate template = ItemData.getInstance().getTemplate(holderId);
 		return (template != null) && (template.isStackable() ? (holder.getCount() >= 1) : (holder.getCount() == 1));
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code MultisellData}.<br>
+	 * This method provides global access to the loaded multisell data.
+	 * @return The single instance of {@code MultisellData}.
+	 */
 	public static MultisellData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

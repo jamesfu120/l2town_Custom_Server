@@ -24,15 +24,35 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Checks if a player character has the dual-class system enabled.<br>
+ * This condition is used to verify specific requirements related to multi-classing.<br>
+ * It returns {@code true} if the actor meets the criteria for being a dual-class character.
+ */
 public class ConditionPlayerDualclass extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new {@code ConditionPlayerDualclass} instance.<br>
+	 * This condition checks if the player has a dual class.
+	 * @param value The boolean state to check for this condition.
+	 */
 	public ConditionPlayerDualclass(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the dual class condition.<br>
+	 * If the {@code effector} is not a player, it returns {@code true}.<br>
+	 * Otherwise, it compares the active dual class status against the stored value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

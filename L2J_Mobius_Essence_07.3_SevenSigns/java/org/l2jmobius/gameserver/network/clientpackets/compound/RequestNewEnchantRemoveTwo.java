@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantTwoRemov
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantTwoRemoveOK;
 
 /**
+ * Handles a client request to remove two enchantments from an item.<br>
+ * This packet is used during the enchantment process to specify which effects are being removed.
  * @author Mobius
  */
 public class RequestNewEnchantRemoveTwo extends ClientPacket

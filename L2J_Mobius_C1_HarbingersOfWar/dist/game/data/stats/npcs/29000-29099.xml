@@ -3,8 +3,7 @@
 	<npc id="29001" level="43" type="GrandBoss" name="Queen Ant">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29003" count="6" respawnTime="10" weightPoint="1" /> <!-- Nurse Ant -->
-				<npc id="29005" count="8" respawnTime="360" weightPoint="1" /> <!-- Royal Guard Ant -->
+				<npc id="29003" count="8" respawnTime="10" weightPoint="1" /> <!-- Nurse Ant -->
 			</minions>
 		</parameters>
 		<race>BUG</race>
@@ -86,7 +85,7 @@
 			<attack physical="129" magical="88" random="30" critical="4" accuracy="4.75" attackSpeed="257" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="150" magical="100" />
 			<speed>
-				<walk ground="40" />
+				<walk ground="80" />
 				<run ground="130" />
 			</speed>
 			<hitTime>260</hitTime>
@@ -120,7 +119,7 @@
 			<attack physical="146" magical="100" random="30" critical="4" accuracy="4.75" attackSpeed="257" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="144" magical="105" />
 			<speed>
-				<walk ground="40" />
+				<walk ground="80" />
 				<run ground="230" />
 			</speed>
 			<hitTime>260</hitTime>
@@ -154,7 +153,7 @@
 			<attack physical="182" magical="113" random="30" critical="4" accuracy="4.75" attackSpeed="257" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="152" magical="111" />
 			<speed>
-				<walk ground="40" />
+				<walk ground="80" />
 				<run ground="230" />
 			</speed>
 			<hitTime>260</hitTime>
@@ -177,9 +176,9 @@
 	<npc id="29006" level="50" type="GrandBoss" name="Core">
 		<parameters>
 			<minions name="Privates">
-				<npc id="29008" count="3" respawnTime="360" weightPoint="1" /> <!-- Death Wraith -->
-				<npc id="29011" count="4" respawnTime="360" weightPoint="1" /> <!-- Susceptor -->
-				<npc id="29007" count="10" respawnTime="360" weightPoint="1" /> <!-- Death Knight -->
+				<npc id="29008" count="13" respawnTime="180" weightPoint="1" /> <!-- Death Wraith -->
+				<npc id="29011" count="4" respawnTime="180" weightPoint="1" /> <!-- Susceptor -->
+				<npc id="29007" count="8" respawnTime="180" weightPoint="1" /> <!-- Death Knight -->
 			</minions>
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -476,9 +475,6 @@
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="80" />
-			<minions name="Privates">
-				<npc id="29016" count="4" respawnTime="360" weightPoint="1" /> <!-- Raikel Leos -->
-			</minions>
 		</parameters>
 		<race>FAIRY</race>
 		<sex>FEMALE</sex>
@@ -500,7 +496,7 @@
 		</skillList>
 		<corpseTime>300</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" aggroRange="1000" clanHelpRange="3500" isAggressive="false">
+		<ai type="BALANCED" aggroRange="4096" clanHelpRange="2000" isAggressive="true">
 			<clanList>
 				<clan>ORFEN</clan>
 			</clanList>

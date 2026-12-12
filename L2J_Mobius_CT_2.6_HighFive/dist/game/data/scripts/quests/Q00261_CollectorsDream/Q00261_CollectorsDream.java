@@ -1,22 +1,25 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00261_CollectorsDream;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.ScriptManager;
@@ -24,13 +27,12 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Collector's Dream (261)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00261_CollectorsDream extends Quest
 {
@@ -66,7 +68,7 @@ public class Q00261_CollectorsDream extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30222-03.htm"))
+		if ((qs != null) && event.equals("30222-03.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;
@@ -76,73 +78,63 @@ public class Q00261_CollectorsDream extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && giveItemRandomly(killer, SPIDER_LEG, 1, MAX_LEG_COUNT, 1, true))
-		{
-			qs.setCond(2);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30222-02.htm" : "30222-01.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "30222-04.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, SPIDER_LEG) >= MAX_LEG_COUNT)
-						{
-							// Newbie Guide.
-							final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-							if (newbieGuide != null)
-							{
-								final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-								if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
-									showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-								}
-								else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 100000000) / 10000000) != 1)
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 10000000);
-									showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-								}
-								
-								newbieGuideQs.setState(State.COMPLETED);
-							}
-							
-							giveAdena(player, 1000, true);
-							addExpAndSp(player, 2000, 0);
-							qs.exitQuest(true, true);
-							htmltext = "30222-05.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
+			return (player.getLevel() >= MIN_LEVEL) ? "30222-02.htm" : "30222-01.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// Retail keys the turn-in on the leg count alone, not on the cond.
+		if (getQuestItemsCount(player, SPIDER_LEG) < MAX_LEG_COUNT)
+		{
+			return "30222-04.html";
+		}
+		
+		// Newbie Guide.
+		final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+		if (newbieGuide != null)
+		{
+			final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+			if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
+			{
+				setNRMemo(newbieGuideQs, GUIDE_MISSION);
+				setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+				showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
+			}
+			else
+			{
+				final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+				if (((memoState % 100000000) / 10000000) != 1)
+				{
+					setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 10000000);
+					showOnScreenMsg(player, NpcStringId.LAST_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
+				}
+			}
+			
+			newbieGuideQs.setState(State.COMPLETED);
+		}
+		
+		giveAdena(player, 1000, true);
+		addExpAndSp(player, 2000, 0);
+		qs.exitQuest(true, true);
+		return "30222-05.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail hands the leg to one party member near the kill who still needs one.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 1, npc);
+		if ((qs != null) && giveItemRandomly(qs.getPlayer(), SPIDER_LEG, 1, MAX_LEG_COUNT, 1, true))
+		{
+			qs.setCond(2);
+		}
 	}
 }

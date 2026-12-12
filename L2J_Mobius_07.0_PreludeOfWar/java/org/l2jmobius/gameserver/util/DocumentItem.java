@@ -29,6 +29,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
+import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
 import org.l2jmobius.commons.util.IXmlReader;
@@ -41,6 +42,7 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.mechanics.stats.functions.FuncTemplate;
 
 /**
+ * Reads and parses item data from XML documents into item templates.
  * @author mkizub, JIV, Mobius
  */
 public class DocumentItem extends DocumentBase implements IXmlReader
@@ -63,29 +65,52 @@ public class DocumentItem extends DocumentBase implements IXmlReader
 		ItemTemplate item;
 	}
 	
+	/**
+	 * Creates a parser bound to the specified item XML file.
+	 * @param file the XML file containing the item definitions to parse
+	 */
 	public DocumentItem(File file)
 	{
 		super(file);
 	}
 	
+	/**
+	 * Returns the stat set of the item currently being parsed.
+	 * @return the stat set of the current item
+	 */
 	@Override
 	protected StatSet getStatSet()
 	{
 		return _currentItem.set;
 	}
 	
+	/**
+	 * Resolves a named table value using the current item level as index.
+	 * @param name the table name to look up
+	 * @return the value at the current level for the named table
+	 */
 	@Override
 	protected String getTableValue(String name)
 	{
 		return _tables.get(name)[_currentItem.currentLevel];
 	}
 	
+	/**
+	 * Resolves a named table value at the given one-based position.
+	 * @param name the table name to look up
+	 * @param idx the one-based index of the value
+	 * @return the value at the specified position
+	 */
 	@Override
 	protected String getTableValue(String name, int idx)
 	{
 		return _tables.get(name)[idx - 1];
 	}
 	
+	/**
+	 * Iterates the document and parses each item node into a template.
+	 * @param document the XML document to parse
+	 */
 	@Override
 	protected void parseDocument(Document document)
 	{
@@ -114,13 +139,20 @@ public class DocumentItem extends DocumentBase implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses a single item node, building its template and attached stats, skills, capsuled items and conditions.
+	 * @param node the item node to parse
+	 * @throws InvocationTargetException if item instantiation via reflection fails
+	 */
 	private void parseItem(Node node) throws InvocationTargetException
 	{
 		Node n = node;
-		final int itemId = Integer.parseInt(n.getAttributes().getNamedItem("id").getNodeValue());
-		final String className = n.getAttributes().getNamedItem("type").getNodeValue();
-		final String itemName = n.getAttributes().getNamedItem("name").getNodeValue();
-		final String additionalName = n.getAttributes().getNamedItem("additionalName") != null ? n.getAttributes().getNamedItem("additionalName").getNodeValue() : null;
+		final NamedNodeMap nodeAttrs = n.getAttributes();
+		final int itemId = Integer.parseInt(nodeAttrs.getNamedItem("id").getNodeValue());
+		final String className = nodeAttrs.getNamedItem("type").getNodeValue();
+		final String itemName = nodeAttrs.getNamedItem("name").getNodeValue();
+		final Node additionalNameNode = nodeAttrs.getNamedItem("additionalName");
+		final String additionalName = additionalNameNode != null ? additionalNameNode.getNodeValue() : null;
 		_currentItem.id = itemId;
 		_currentItem.type = className;
 		_currentItem.set = new StatSet();
@@ -160,101 +192,115 @@ public class DocumentItem extends DocumentBase implements IXmlReader
 				}
 			}
 			
-			if ("table".equalsIgnoreCase(n.getNodeName()))
+			final String nodeName = n.getNodeName();
+			switch (nodeName)
 			{
-				if (_currentItem.item != null)
+				case "table":
 				{
-					throw new IllegalStateException("Item created but table node found! Item " + itemId);
-				}
-				
-				parseTable(n);
-			}
-			else if ("set".equalsIgnoreCase(n.getNodeName()))
-			{
-				if (_currentItem.item != null)
-				{
-					throw new IllegalStateException("Item created but set node found! Item " + itemId);
-				}
-				
-				parseBeanSet(n, _currentItem.set, 1);
-			}
-			else if ("stats".equalsIgnoreCase(n.getNodeName()))
-			{
-				makeItem();
-				for (Node b = n.getFirstChild(); b != null; b = b.getNextSibling())
-				{
-					if ("stat".equalsIgnoreCase(b.getNodeName()))
+					if (_currentItem.item != null)
 					{
-						final Stat type = Stat.valueOfXml(b.getAttributes().getNamedItem("type").getNodeValue());
-						final double value = Double.parseDouble(b.getTextContent());
-						_currentItem.item.addFunctionTemplate(new FuncTemplate(null, null, "add", 0x00, type, value));
+						throw new IllegalStateException("Item created but table node found! Item " + itemId);
 					}
+					
+					parseTable(n);
+					break;
 				}
-			}
-			else if ("skills".equalsIgnoreCase(n.getNodeName()))
-			{
-				makeItem();
-				for (Node b = n.getFirstChild(); b != null; b = b.getNextSibling())
+				case "set":
 				{
-					if ("skill".equalsIgnoreCase(b.getNodeName()))
+					if (_currentItem.item != null)
 					{
-						final int id = parseInteger(b.getAttributes(), "id");
-						final int level = parseInteger(b.getAttributes(), "level");
-						final int subLevel = parseInteger(b.getAttributes(), "subLevel", 0);
-						final ItemSkillType type = parseEnum(b.getAttributes(), ItemSkillType.class, "type", ItemSkillType.NORMAL);
-						final int chance = parseInteger(b.getAttributes(), "type_chance", 100);
-						final int value = parseInteger(b.getAttributes(), "type_value", 0);
-						if (type == ItemSkillType.ON_ENCHANT)
+						throw new IllegalStateException("Item created but set node found! Item " + itemId);
+					}
+					
+					parseBeanSet(n, _currentItem.set, 1);
+					break;
+				}
+				case "stats":
+				{
+					makeItem();
+					for (Node b = n.getFirstChild(); b != null; b = b.getNextSibling())
+					{
+						if ("stat".equals(b.getNodeName()))
 						{
-							final int enchantLimit = _currentItem.item.getEnchantLimit();
-							if ((enchantLimit > 0) && (value > enchantLimit))
-							{
-								LOGGER.warning(getClass().getSimpleName() + ": Item " + itemId + " has ON_ENCHANT value greater than it's enchant limit.");
-							}
+							final Stat type = Stat.valueOfXml(b.getAttributes().getNamedItem("type").getNodeValue());
+							final double value = Double.parseDouble(b.getTextContent());
+							_currentItem.item.addFunctionTemplate(new FuncTemplate(null, null, "add", 0x00, type, value));
 						}
-						
-						_currentItem.item.addSkill(new ItemSkillHolder(id, level, subLevel, type, chance, value));
 					}
+					break;
 				}
-			}
-			else if ("capsuled_items".equalsIgnoreCase(n.getNodeName()))
-			{
-				makeItem();
-				for (Node b = n.getFirstChild(); b != null; b = b.getNextSibling())
+				case "skills":
 				{
-					if ("item".equals(b.getNodeName()))
+					makeItem();
+					for (Node b = n.getFirstChild(); b != null; b = b.getNextSibling())
 					{
-						final int id = parseInteger(b.getAttributes(), "id");
-						final long min = parseLong(b.getAttributes(), "min");
-						final long max = parseLong(b.getAttributes(), "max");
-						final double chance = parseDouble(b.getAttributes(), "chance");
-						final int minEnchant = parseInteger(b.getAttributes(), "minEnchant", 0);
-						final int maxEnchant = parseInteger(b.getAttributes(), "maxEnchant", 0);
-						_currentItem.item.addCapsuledItem(new ExtractableProduct(id, min, max, chance, minEnchant, maxEnchant));
+						if ("skill".equalsIgnoreCase(b.getNodeName()))
+						{
+							final NamedNodeMap bAttrs = b.getAttributes();
+							final int id = parseInteger(bAttrs, "id");
+							final int level = parseInteger(bAttrs, "level");
+							final int subLevel = parseInteger(bAttrs, "subLevel", 0);
+							final ItemSkillType type = parseEnum(bAttrs, ItemSkillType.class, "type", ItemSkillType.NORMAL);
+							final int chance = parseInteger(bAttrs, "type_chance", 100);
+							final int value = parseInteger(bAttrs, "type_value", 0);
+							if (type == ItemSkillType.ON_ENCHANT)
+							{
+								final int enchantLimit = _currentItem.item.getEnchantLimit();
+								if ((enchantLimit > 0) && (value > enchantLimit))
+								{
+									LOGGER.warning(getClass().getSimpleName() + ": Item " + itemId + " has ON_ENCHANT value greater than it's enchant limit.");
+								}
+							}
+							
+							_currentItem.item.addSkill(new ItemSkillHolder(id, level, subLevel, type, chance, value));
+						}
 					}
+					break;
 				}
-			}
-			else if ("conditions".equalsIgnoreCase(n.getNodeName()))
-			{
-				makeItem();
-				final Condition condition = parseCondition(n.getFirstChild(), _currentItem.item);
-				final Node msg = n.getAttributes().getNamedItem("msg");
-				final Node msgId = n.getAttributes().getNamedItem("msgId");
-				if ((condition != null) && (msg != null))
+				case "capsuled_items":
 				{
-					condition.setMessage(msg.getNodeValue());
-				}
-				else if ((condition != null) && (msgId != null))
-				{
-					condition.setMessageId(Integer.decode(getValue(msgId.getNodeValue(), null)));
-					final Node addName = n.getAttributes().getNamedItem("addName");
-					if ((addName != null) && (Integer.decode(getValue(msgId.getNodeValue(), null)) > 0))
+					makeItem();
+					for (Node b = n.getFirstChild(); b != null; b = b.getNextSibling())
 					{
-						condition.addName();
+						if ("item".equals(b.getNodeName()))
+						{
+							final NamedNodeMap bAttrs = b.getAttributes();
+							final int id = parseInteger(bAttrs, "id");
+							final long min = parseLong(bAttrs, "min");
+							final long max = parseLong(bAttrs, "max");
+							final double chance = parseDouble(bAttrs, "chance");
+							final int minEnchant = parseInteger(bAttrs, "minEnchant", 0);
+							final int maxEnchant = parseInteger(bAttrs, "maxEnchant", 0);
+							_currentItem.item.addCapsuledItem(new ExtractableProduct(id, min, max, chance, minEnchant, maxEnchant));
+						}
 					}
+					break;
 				}
-				
-				_currentItem.item.attachCondition(condition);
+				case "conditions":
+				{
+					makeItem();
+					final Condition condition = parseCondition(n.getFirstChild(), _currentItem.item);
+					final NamedNodeMap condAttrs = n.getAttributes();
+					final Node msg = condAttrs.getNamedItem("msg");
+					final Node msgId = condAttrs.getNamedItem("msgId");
+					if ((condition != null) && (msg != null))
+					{
+						condition.setMessage(msg.getNodeValue());
+					}
+					else if ((condition != null) && (msgId != null))
+					{
+						final String msgIdVal = getValue(msgId.getNodeValue(), null);
+						condition.setMessageId(Integer.decode(msgIdVal));
+						final Node addName = n.getAttributes().getNamedItem("addName");
+						if ((addName != null) && (Integer.decode(msgIdVal) > 0))
+						{
+							condition.addName();
+						}
+					}
+					
+					_currentItem.item.attachCondition(condition);
+					break;
+				}
 			}
 		}
 		
@@ -262,6 +308,10 @@ public class DocumentItem extends DocumentBase implements IXmlReader
 		makeItem();
 	}
 	
+	/**
+	 * Lazily instantiates the item template via reflection, or reloads its stats if already created.
+	 * @throws InvocationTargetException if the item class constructor fails
+	 */
 	private void makeItem() throws InvocationTargetException
 	{
 		// If item exists just reload the data.
@@ -282,16 +332,28 @@ public class DocumentItem extends DocumentBase implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Returns the templates parsed from this document.
+	 * @return the parsed item templates
+	 */
 	public List<ItemTemplate> getItemList()
 	{
 		return _itemsInFile;
 	}
 	
+	/**
+	 * Loads item data from the associated file.
+	 */
 	@Override
 	public void load()
 	{
 	}
 	
+	/**
+	 * Parses the given document associated with the specified file.
+	 * @param document the XML document to parse
+	 * @param file the file the document was loaded from
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{

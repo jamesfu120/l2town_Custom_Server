@@ -23,14 +23,25 @@ package org.l2jmobius.gameserver.mechanics.events.holders;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 
 /**
+ * This class represents an event triggered during the daily server reset.<br>
+ * It is used to handle mechanics that need to be refreshed or updated once per day.
  * @author Mobius
  */
 public class OnDailyReset implements IBaseEvent
 {
+	/**
+	 * Creates a new instance of the {@code OnDailyReset} event.<br>
+	 * This event is triggered when the daily reset occurs.
+	 */
 	public OnDailyReset()
 	{
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this instance.
+	 */
 	@Override
 	public EventType getType()
 	{

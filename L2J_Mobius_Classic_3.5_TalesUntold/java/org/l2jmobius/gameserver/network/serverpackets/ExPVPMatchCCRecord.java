@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of PvP match combat records to the client.<br>
+ * It contains data regarding specific actions and events that occurred during a match.
  * @author Mobius
  */
 public class ExPVPMatchCCRecord extends ServerPacket
@@ -40,6 +42,12 @@ public class ExPVPMatchCCRecord extends ServerPacket
 	private final int _state;
 	private final Map<Player, Integer> _players;
 	
+	/**
+	 * Creates a new {@code ExPVPMatchCCRecord} object.<br>
+	 * This constructor initializes the match state and the list of participating players.
+	 * @param state The current status of the match.
+	 * @param players A map containing all {@code Player} objects and their corresponding scores.
+	 */
 	public ExPVPMatchCCRecord(int state, Map<Player, Integer> players)
 	{
 		_state = state;

@@ -18,7 +18,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>33</mpConsume>
+		<mpInitialConsume>6</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -164,7 +165,14 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>
+			<value level="1">336</value>
+			<value level="2">400</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">84</value>
+			<value level="2">96</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -368,7 +376,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>33</mpConsume>
+		<mpInitialConsume>6</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -513,7 +522,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>336</mpConsume>
+		<mpInitialConsume>84</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -718,7 +728,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>336</mpConsume>
+		<mpInitialConsume>84</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -853,7 +864,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>336</mpConsume>
+		<mpInitialConsume>84</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -864,17 +876,14 @@
 				<slot>ARMOR_FIRE;ARMOR_WATER;ARMOR_WIND;ARMOR_EARTH;MD_UP_ATTR;DANCE_OF_AQUA_GUARD;DANCE_OF_EARTH_GUARD;SONG_OF_ELEMENTAL;SONG_OF_FLAME_GUARD;SONG_OF_STORM_GUARD;SONG_OF_WIND</slot>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<DEBILITATION>50</DEBILITATION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<DANGER_ZONE>50</DANGER_ZONE>
+				<PETRIFICATION>50</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-30</amount>
@@ -929,7 +938,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>336</mpConsume>
+		<mpInitialConsume>84</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -940,17 +950,14 @@
 				<slot>ARMOR_FIRE;ARMOR_WATER;ARMOR_WIND;ARMOR_EARTH;MD_UP_ATTR;DANCE_OF_AQUA_GUARD;DANCE_OF_EARTH_GUARD;SONG_OF_ELEMENTAL;SONG_OF_FLAME_GUARD;SONG_OF_STORM_GUARD;SONG_OF_WIND</slot>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<DEBILITATION>50</DEBILITATION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<DANGER_ZONE>50</DANGER_ZONE>
+				<PETRIFICATION>50</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-30</amount>
@@ -1003,7 +1010,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>39</mpConsume>
+		<mpConsume>33</mpConsume>
+		<mpInitialConsume>6</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1014,17 +1022,14 @@
 				<slot>ARMOR_FIRE;ARMOR_WATER;ARMOR_WIND;ARMOR_EARTH;MD_UP_ATTR;DANCE_OF_AQUA_GUARD;DANCE_OF_EARTH_GUARD;SONG_OF_ELEMENTAL;SONG_OF_FLAME_GUARD;SONG_OF_STORM_GUARD;SONG_OF_WIND</slot>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>25</HOLD>
-				<SLEEP>25</SLEEP>
-				<DERANGEMENT>25</DERANGEMENT>
-				<CHANGEBODY>25</CHANGEBODY>
-				<PARALYZE>25</PARALYZE>
-				<SHOCK>25</SHOCK>
-				<CHANGEBODY>25</CHANGEBODY>
-				<KNOCKBACK>25</KNOCKBACK>
-				<KNOCKDOWN>25</KNOCKDOWN>
-				<AIRBIND>25</AIRBIND>
-				<TURN_STONE>25</TURN_STONE>
+				<OBSTRUCTION>25</OBSTRUCTION>
+				<STUPOR>25</STUPOR>
+				<CONFUSION>25</CONFUSION>
+				<DEBILITATION>25</DEBILITATION>
+				<INFECTION>25</INFECTION>
+				<PULL>25</PULL>
+				<DANGER_ZONE>25</DANGER_ZONE>
+				<PETRIFICATION>25</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-15</amount>
@@ -1097,9 +1102,12 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
+		<itemConsumeCount>150</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>420</mpConsume>
+		<mpConsume>336</mpConsume>
+		<mpInitialConsume>84</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1110,17 +1118,14 @@
 				<slot>ARMOR_FIRE;ARMOR_WATER;ARMOR_WIND;ARMOR_EARTH;MD_UP_ATTR;DANCE_OF_AQUA_GUARD;DANCE_OF_EARTH_GUARD;SONG_OF_ELEMENTAL;SONG_OF_FLAME_GUARD;SONG_OF_STORM_GUARD;SONG_OF_WIND</slot>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<DEBILITATION>50</DEBILITATION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<DANGER_ZONE>50</DANGER_ZONE>
+				<PETRIFICATION>50</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-30</amount>
@@ -1239,6 +1244,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-167</effectPoint>
 		<mpConsume>159</mpConsume>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31017" toLevel="1" name="Hellfire - Damage Up - target">
 		<!-- It is necessary to check whether the damage increase effect and the damage are applied at the same time. Base success rate: 60%. Inflicted status: Debilitation. -->
@@ -1246,6 +1252,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-167</effectPoint>
 		<mpConsume>159</mpConsume>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31018" toLevel="1" name="Furious Eruption - Damage Up - target">
 		<!-- Unleashes your fury into the ground. Attacks the target and nearby enemies dealing them damage equal to 110% of your P. Atk., ignoring 10% of their P. Def. Requires a one-handed sword. -->
@@ -1323,6 +1330,7 @@
 		<!-- Level 3: Sets the target on fire dealing continuous damage with 162 power. Received Healing -20%. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11134</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31027" toLevel="3" name="Ignite">
 		<!-- Level 1: Sets the target on fire dealing continuous damage with 57 power. Received Healing -20%. Base success rate: 70%. Inflicted status: Debilitation. -->
@@ -1330,6 +1338,7 @@
 		<!-- Level 3: Sets the target on fire dealing continuous damage with 170 power. Received Healing -20%. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11134</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31028" toLevel="3" name="Ignite">
 		<!-- Level 1: Sets the target on fire dealing continuous damage with 63 power. Received Healing -20%. Base success rate: 70%. Inflicted status: Debilitation. -->
@@ -1337,6 +1346,7 @@
 		<!-- Level 3: Sets the target on fire dealing continuous damage with 113 power. Received Healing -20%. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11134</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31029" toLevel="3" name="Ignite">
 		<!-- Level 1: Sets the target on fire dealing continuous damage with 690 power. Received Healing -20%. The effect stacks up to the 3rd level. Base success rate: 70%. Inflicted status: Debilitation. -->
@@ -1344,6 +1354,7 @@
 		<!-- Level 3: Sets the target on fire dealing continuous damage with 2060 power. Received Healing -20%. The effect stacks up to the 3rd level. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11134</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31030" toLevel="3" name="Black Shackle">
 		<!-- Level 1: Dark power paralyses the body and decreases Speed. -->
@@ -1351,6 +1362,7 @@
 		<!-- Level 3: Dark powers bind the target making them unable to act. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11135</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31031" toLevel="3" name="Black Shackle">
 		<!-- Level 1: Dark power paralyses the body and decreases Speed. -->
@@ -1358,6 +1370,7 @@
 		<!-- Level 3: Dark powers bind the target making them unable to act. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11135</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31032" toLevel="3" name="Black Shackle">
 		<!-- Level 1: Dark power paralyses the body and decreases Speed. -->
@@ -1365,6 +1378,7 @@
 		<!-- Level 3: Dark powers bind the target making them unable to act. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11135</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31033" toLevel="3" name="Black Shackle">
 		<!-- Level 1: Dark power paralyses the body and decreases Speed. -->
@@ -1372,6 +1386,7 @@
 		<!-- Level 3: Dark powers bind the target making them unable to act. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11135</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31034" toLevel="3" name="Freezing Slow">
 		<!-- Level 1: A frost chill makes the feet aching. Speed is decreased. -->
@@ -1379,6 +1394,7 @@
 		<!-- Level 3: Your legs are frozen, you are unable to move. Base success rate: 70%. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11136</icon>
 		<operateType>A1</operateType>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31035" toLevel="3" name="Freezing Slow">
 		<!-- Level 1: A frost chill makes the feet aching. Speed is decreased. -->
@@ -1386,6 +1402,7 @@
 		<!-- Level 3: Your legs are frozen, you are unable to move. Base success rate: 70%. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11136</icon>
 		<operateType>A1</operateType>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31036" toLevel="3" name="Freezing Slow">
 		<!-- Level 1: A frost chill makes the feet aching. Speed is decreased. -->
@@ -1393,6 +1410,7 @@
 		<!-- Level 3: Your legs are frozen, you are unable to move. Base success rate: 70%. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11136</icon>
 		<operateType>A1</operateType>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31037" toLevel="3" name="Freezing Slow">
 		<!-- Level 1: A frost chill makes the feet aching. Speed is decreased. -->
@@ -1400,6 +1418,7 @@
 		<!-- Level 3: Your legs are frozen, you are unable to move. Base success rate: 70%. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11136</icon>
 		<operateType>A1</operateType>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="31038" toLevel="3" name="Wind Binding">
 		<!-- Level 1: Speed has decreased due to the gust. -->
@@ -1431,7 +1450,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>20000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="AirBind" />
 			<effect name="BlockActions">
@@ -1456,6 +1475,7 @@
 		<!-- Level 3: Thrust midair by a gulf of wind. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11137</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31040" toLevel="3" name="Wind Binding">
 		<!-- Level 1: Speed has decreased due to the gust. -->
@@ -1463,6 +1483,7 @@
 		<!-- Level 3: Thrust midair by a gulf of wind. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11137</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31041" toLevel="3" name="Wind Binding">
 		<!-- Level 1: Speed has decreased due to the gust. -->
@@ -1470,26 +1491,31 @@
 		<!-- Level 3: Thrust midair by a gulf of wind. Base success rate: 70%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11137</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="31042" toLevel="3" name="Soul Weakness">
 		<!-- Increases received PvP damage because of the soul curse. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11138</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31043" toLevel="3" name="Soul Weakness">
 		<!-- Increases received PvP damage because of the soul curse. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11138</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31044" toLevel="3" name="Soul Weakness">
 		<!-- Increases received PvP damage because of the soul curse. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11138</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31045" toLevel="3" name="Soul Weakness">
 		<!-- Increases received PvP damage because of the soul curse. Base success rate: 70%. Inflicted status: Debilitation. -->
 		<icon>icon.skill11138</icon>
 		<operateType>A1</operateType>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="31046" toLevel="2" name="Infinite Hydro Flare Cooldown Reset">
 		<!-- The Infinite Hydro Flare cooldown is reset upon attacking the target with Storm Punishment Lv. 4. -->
@@ -2241,18 +2267,10 @@
 		<targetType>SELF</targetType>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">5</value>
 					<value level="2">10</value>
-				</SHOCK>
-				<PARALYZE>
-					<value level="1">5</value>
-					<value level="2">10</value>
-				</PARALYZE>
-				<KNOCKBACK>
-					<value level="1">5</value>
-					<value level="2">10</value>
-				</KNOCKBACK>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -3184,6 +3202,12 @@
 					<value level="3">3</value>
 					<value level="4">5</value>
 				</CROSSBOW>
+				<TWOHANDCROSSBOW>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">5</value>
+				</TWOHANDCROSSBOW>
 			</effect>
 		</effects>
 	</skill>
@@ -3341,14 +3365,14 @@
 			<effect name="AttackAttributeAdd">
 				<amount>
 					<value level="1">5</value>
-					<value level="2">10</value>
+					<value level="2">15</value>
 					<value level="3">25</value>
 				</amount>
 			</effect>
 			<effect name="DefenceAttribute">
 				<amount>
 					<value level="1">5</value>
-					<value level="2">10</value>
+					<value level="2">15</value>
 					<value level="3">25</value>
 				</amount>
 				<attribute>FIRE,WATER,WIND,EARTH,HOLY,DARK</attribute>
@@ -3394,14 +3418,12 @@
 		<icon>icon.s_ability_f_the_gleaners</icon>
 		<operateType>P</operateType>
 		<effects>
-			<effect name="MagicMpCost">
+			<effect name="BonusDropRate">
 				<amount>
-					<value level="1">1</value>
-					<value level="2">2</value>
-					<value level="3">3</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+					<value level="1">5</value>
+					<value level="2">15</value>
+					<value level="3">35</value>
 				</amount>
-				<mode>PER</mode>
-				<magicType>0</magicType>
 			</effect>
 		</effects>
 	</skill>

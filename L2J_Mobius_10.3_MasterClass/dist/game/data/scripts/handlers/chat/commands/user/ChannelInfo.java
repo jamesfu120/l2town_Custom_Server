@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ExMultiPartyCommandChannelInfo;
 
 /**
- * Channel Info user command.
+ * Handles the {@code ChannelInfo} user command.<br>
+ * This class provides information about a specific {@code CommandChannel}.
  * @author chris_00
  */
 public class ChannelInfo implements IUserCommandHandler
@@ -33,6 +34,14 @@ public class ChannelInfo implements IUserCommandHandler
 		97
 	};
 	
+	/**
+	 * Handles the execution of a user command.<br>
+	 * It checks if the {@code id} matches the expected command ID.<br>
+	 * It sends channel information to the {@code Player}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who sent the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -52,6 +61,11 @@ public class ChannelInfo implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * These IDs are used to identify which commands this class processes.
+	 * @return an {@code int[]} array containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

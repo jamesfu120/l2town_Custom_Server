@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00627_HeartInSearchOfPower;
 
@@ -24,11 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Heart in Search of Power (627)
- * @author Citizen
+ * @author Mobius
  */
 public class Q00627_HeartInSearchOfPower extends Quest
 {
@@ -94,19 +97,24 @@ public class Q00627_HeartInSearchOfPower extends Quest
 		{
 			case "31518-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL_REQUIRED))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "31518-06.html":
 			{
-				if (getQuestItemsCount(player, BEAD_OF_OBEDIENCE) < BEAD_OF_OBEDIENCE_COUNT_REQUIRED)
+				if (!qs.isCond(2) || (getQuestItemsCount(player, BEAD_OF_OBEDIENCE) < BEAD_OF_OBEDIENCE_COUNT_REQUIRED))
 				{
 					return "31518-05.html";
 				}
 				
 				giveItems(player, SEAL_OF_LIGHT, 1);
 				takeItems(player, BEAD_OF_OBEDIENCE, -1);
-				qs.setCond(3);
+				qs.setCond(3, true);
 				break;
 			}
 			case "Adena":
@@ -115,7 +123,7 @@ public class Q00627_HeartInSearchOfPower extends Quest
 			case "Enrias":
 			case "Mold_Hardener":
 			{
-				if (!hasQuestItems(player, GEM_OF_SAINTS))
+				if (!qs.isCond(4) || !hasQuestItems(player, GEM_OF_SAINTS))
 				{
 					return "31518-11.html";
 				}
@@ -129,25 +137,25 @@ public class Q00627_HeartInSearchOfPower extends Quest
 					}
 					case "Asofes":
 					{
-						rewardItems(player, ASOFE, 13);
+						giveItems(player, ASOFE, 13);
 						giveAdena(player, 6400, true);
 						break;
 					}
 					case "Thons":
 					{
-						rewardItems(player, THONS, 13);
+						giveItems(player, THONS, 13);
 						giveAdena(player, 6400, true);
 						break;
 					}
 					case "Enrias":
 					{
-						rewardItems(player, ENRIA, 6);
+						giveItems(player, ENRIA, 6);
 						giveAdena(player, 13600, true);
 						break;
 					}
 					case "Mold_Hardener":
 					{
-						rewardItems(player, MOLD_HARDENER, 3);
+						giveItems(player, MOLD_HARDENER, 3);
 						giveAdena(player, 17200, true);
 						break;
 					}
@@ -163,7 +171,7 @@ public class Q00627_HeartInSearchOfPower extends Quest
 				{
 					giveItems(player, GEM_OF_SAINTS, 1);
 					takeItems(player, SEAL_OF_LIGHT, -1);
-					qs.setCond(4);
+					qs.setCond(4, true);
 				}
 				else
 				{
@@ -186,92 +194,74 @@ public class Q00627_HeartInSearchOfPower extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(killer, 1);
-		if ((partyMember != null) && (getRandom(1000) < MONSTERS.get(npc.getId())))
-		{
-			giveItems(partyMember, BEAD_OF_OBEDIENCE, 1);
-			if (getQuestItemsCount(partyMember, BEAD_OF_OBEDIENCE) < BEAD_OF_OBEDIENCE_COUNT_REQUIRED)
-			{
-				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				final QuestState qs = getQuestState(partyMember, false);
-				qs.setCond(2, true);
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (npc.getId() == MYSTERIOUS_NECROMANCER)
 			{
-				if (npc.getId() == MYSTERIOUS_NECROMANCER)
-				{
-					htmltext = (player.getLevel() >= MIN_LEVEL_REQUIRED) ? "31518-01.htm" : "31518-00.htm";
-				}
-				break;
+				htmltext = (player.getLevel() >= MIN_LEVEL_REQUIRED) ? "31518-01.htm" : "31518-00.htm";
 			}
-			case State.STARTED:
+		}
+		else if (qs.isStarted())
+		{
+			if (npc.getId() == MYSTERIOUS_NECROMANCER)
 			{
-				switch (npc.getId())
+				switch (qs.getCond())
 				{
-					case MYSTERIOUS_NECROMANCER:
+					case 1:
 					{
-						switch (qs.getCond())
-						{
-							case 1:
-							{
-								htmltext = "31518-03.html";
-								break;
-							}
-							case 2:
-							{
-								htmltext = "31518-04.html";
-								break;
-							}
-							case 3:
-							{
-								htmltext = "31518-07.html";
-								break;
-							}
-							case 4:
-							{
-								htmltext = "31518-08.html";
-								break;
-							}
-						}
+						htmltext = "31518-03.html";
 						break;
 					}
-					case ENFEUX:
+					case 2:
 					{
-						switch (qs.getCond())
-						{
-							case 3:
-							{
-								htmltext = "31519-01.html";
-								break;
-							}
-							case 4:
-							{
-								htmltext = "31519-03.html";
-								break;
-							}
-						}
+						htmltext = "31518-04.html";
+						break;
+					}
+					case 3:
+					{
+						htmltext = "31518-07.html";
+						break;
+					}
+					case 4:
+					{
+						htmltext = "31518-08.html";
 						break;
 					}
 				}
-				break;
+			}
+			else if (qs.isCond(3))
+			{
+				htmltext = "31519-01.html";
+			}
+			else if (qs.isCond(4))
+			{
+				htmltext = "31519-03.html";
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final Player partyMember = getRandomPartyMember(killer, 1);
+		if ((partyMember == null) || (getRandom(1000) >= MONSTERS.get(npc.getId())))
+		{
+			return;
+		}
+		
+		giveItems(partyMember, BEAD_OF_OBEDIENCE, 1);
+		if (getQuestItemsCount(partyMember, BEAD_OF_OBEDIENCE) < BEAD_OF_OBEDIENCE_COUNT_REQUIRED)
+		{
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
+		}
+		
+		getQuestState(partyMember, false).setCond(2, true);
 	}
 }

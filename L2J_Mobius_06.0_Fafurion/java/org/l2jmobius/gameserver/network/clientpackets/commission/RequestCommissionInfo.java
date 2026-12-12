@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommissi
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExResponseCommissionInfo;
 
 /**
+ * This packet is sent by the client to request information about a specific commission.<br>
+ * It allows the server to provide details regarding the requirements and rewards of a commission.
  * @author NosBit
  */
 public class RequestCommissionInfo extends ClientPacket

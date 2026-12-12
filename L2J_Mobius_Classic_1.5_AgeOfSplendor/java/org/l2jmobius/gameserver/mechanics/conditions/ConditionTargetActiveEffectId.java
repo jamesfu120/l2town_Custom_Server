@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetActiveEffectId.
+ * This condition checks if a specific effect ID is currently active on the target.<br>
+ * It is used to verify the presence of certain buffs or debuffs during mechanic execution.
  */
 public class ConditionTargetActiveEffectId extends Condition
 {
@@ -34,8 +35,10 @@ public class ConditionTargetActiveEffectId extends Condition
 	private final int _effectLvl;
 	
 	/**
-	 * Instantiates a new condition target active effect id.
-	 * @param effectId the effect id
+	 * Creates a new instance of {@code ConditionTargetActiveEffectId}.<br>
+	 * This constructor sets the target effect ID.<br>
+	 * The default level is set to {@code -1}.
+	 * @param effectId The unique identifier for the active effect.
 	 */
 	public ConditionTargetActiveEffectId(int effectId)
 	{
@@ -44,9 +47,10 @@ public class ConditionTargetActiveEffectId extends Condition
 	}
 	
 	/**
-	 * Instantiates a new condition target active effect id.
-	 * @param effectId the effect id
-	 * @param effectLevel the effect level
+	 * Creates a new instance of {@code ConditionTargetActiveEffectId}.<br>
+	 * This constructor sets the specific effect and its level.
+	 * @param effectId The unique identifier for the effect.
+	 * @param effectLevel The level associated with the effect.
 	 */
 	public ConditionTargetActiveEffectId(int effectId, int effectLevel)
 	{
@@ -54,9 +58,23 @@ public class ConditionTargetActiveEffectId extends Condition
 		_effectLvl = effectLevel;
 	}
 	
+	/**
+	 * Checks if the target creature has a specific active effect.<br>
+	 * It verifies that the effect exists and meets the required level.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature being checked for the effect.
+	 * @param skill The skill associated with the condition.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the effect is active and meets the level requirements, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
+		if (effected == null)
+		{
+			return false;
+		}
+		
 		final BuffInfo info = effected.getEffectList().getBuffInfoBySkillId(_effectId);
 		return (info != null) && ((_effectLvl == -1) || (_effectLvl <= info.getSkill().getLevel()));
 	}

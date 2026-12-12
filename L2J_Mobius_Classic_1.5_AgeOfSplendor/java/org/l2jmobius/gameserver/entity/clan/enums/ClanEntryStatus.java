@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.clan.enums;
 
 /**
+ * Defines the possible states for a member's status within a {@code Clan}.<br>
+ * This enumeration is used to track whether an entry is active, pending, or inactive.
  * @author Sdw
  */
 public enum ClanEntryStatus

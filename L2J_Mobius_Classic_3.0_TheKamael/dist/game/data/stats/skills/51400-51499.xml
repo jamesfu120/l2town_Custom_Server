@@ -29,48 +29,66 @@
 		<!-- Double-click to obtain Glaive (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_long_spear_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51405" toLevel="1" name="Reinforced Falchion's Power I">
 		<!-- Double-click to obtain Elven Long Sword (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. Influences the cooldown of Reinforced Falchion's Power II. -->
 		<icon>icon.weapon_falchion_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 		<reuseDelayGroup>51405</reuseDelayGroup>
 	</skill>
 	<skill id="51406" toLevel="1" name="Reinforced Falchion's Power II">
 		<!-- Double-click to obtain Bastard Sword*Crimson Sword (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. Influences the cooldown of Reinforced Falchion's Power I. -->
 		<icon>icon.weapon_falchion_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 		<reuseDelayGroup>51405</reuseDelayGroup>
 	</skill>
 	<skill id="51407" toLevel="1" name="Reinforced Iron Hammer's Power">
 		<!-- Double-click to obtain Bonebreaker (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_iron_hammer_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51408" toLevel="1" name="Reinforced Voodoo Doll's Power">
 		<!-- Double-click to obtain Staff of Life (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_voodoo_doll_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51409" toLevel="1" name="Reinforced Flanged Mace's Power">
 		<!-- Double-click to obtain Claymore (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_buzdygan_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51410" toLevel="1" name="Reinforced Sword Breaker's Power">
 		<!-- Double-click to obtain Mithril Dagger (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_sword_breaker_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51411" toLevel="1" name="Reinforced Viper Fang's Power">
 		<!-- Double-click to obtain Scallop Jamadhr (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_vipers_canine_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51412" toLevel="1" name="Reinforced Compound Bow's Power">
 		<!-- Double-click to obtain Light Bow (D-grade) enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_composition_bow_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51413" toLevel="1" name="Improved Scroll of Escape (Event)">
 		<icon>icon.skill0000</icon>
@@ -80,10 +98,32 @@
 	<skill id="51414" toLevel="1" name="Maliss' HP Recovery Potion (Event)">
 		<icon>icon.etc_bm_hero_red_potion</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91690</itemConsumeId> <!-- Maliss' HP Recovery Potion - Event -->
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="HpCpHeal">
+				<power>500</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51415" toLevel="1" name="Maliss' MP Recovery Potion (Event)">
 		<icon>icon.etc_bm_hero_red_potion</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91691</itemConsumeId> <!-- Maliss' MP Recovery Potion - Event -->
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="ManaHeal">
+				<power>100</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="51416" toLevel="2" name="Blessing of Plenty - 100% (Event)">
 		<!-- Level 1: Acquired L-Coins +100%. -->

@@ -306,9 +306,33 @@
 	<skill id="32030" toLevel="1" name="Dandy's Homerun Ball">
 		<!-- XP/SP Gain +100% for 1 hour. Armor appearance changes to that of an NC Dinos uniform. -->
 		<icon>BranchIcon.icon.g_ev_homerunball</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>4</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>VOTE</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>46254</itemConsumeId>
 		<reuseDelay>15000</reuseDelay>
+		<stayAfterDeath>true</stayAfterDeath>
+		<conditions>
+			<condition name="OpCheckAbnormal">
+				<type>VOTE</type>
+				<level>1</level>
+				<hasAbnormal>false</hasAbnormal>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="ExpModify">
+				<amount>100</amount>
+			</effect>
+			<effect name="SpModify">
+				<amount>100</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="32031" toLevel="1" name="Scroll of Escape: Talking Island Village">
 		<!-- Teleport to Talking Island Village. Cooldown is 60 minutes. -->

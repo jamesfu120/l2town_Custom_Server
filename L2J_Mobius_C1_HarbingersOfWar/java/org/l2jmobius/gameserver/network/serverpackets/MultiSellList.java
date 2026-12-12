@@ -23,6 +23,7 @@ package org.l2jmobius.gameserver.network.serverpackets;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.multisell.Entry;
 import org.l2jmobius.gameserver.mechanics.multisell.Ingredient;
 import org.l2jmobius.gameserver.mechanics.multisell.ListContainer;
@@ -30,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items from a multisell NPC to the client.<br>
+ * It contains information about the available items and their respective quantities.
  * @author Mobius
  */
 public class MultiSellList extends ServerPacket
@@ -38,6 +41,11 @@ public class MultiSellList extends ServerPacket
 	private final List<Entry> _entries;
 	private final int _size;
 	
+	/**
+	 * Creates a new {@code MultiSellList} from a {@code ListContainer}.<br>
+	 * This constructor initializes the internal list ID and entries.
+	 * @param list The {@code ListContainer} used to populate this packet.
+	 */
 	public MultiSellList(ListContainer list)
 	{
 		_listId = list.getListId();
@@ -56,11 +64,12 @@ public class MultiSellList extends ServerPacket
 			final Entry entry = _entries.get(i);
 			buffer.writeInt(entry.getEntryId());
 			final Ingredient prod = entry.getProducts().get(0); // C1 has only one product.
-			if (prod.getTemplate() != null)
+			final ItemTemplate prodTemplate = prod.getTemplate();
+			if (prodTemplate != null)
 			{
-				buffer.writeInt(prod.getTemplate().getDisplayId());
-				buffer.writeInt(prod.getTemplate().getBodyPart().getMask());
-				buffer.writeInt(prod.getTemplate().getType2());
+				buffer.writeInt(prodTemplate.getDisplayId());
+				buffer.writeInt(prodTemplate.getBodyPart().getMask());
+				buffer.writeInt(prodTemplate.getType2());
 			}
 			else
 			{
@@ -70,11 +79,13 @@ public class MultiSellList extends ServerPacket
 			}
 			buffer.writeInt(prod.getItemCount());
 			
-			buffer.writeInt(entry.getIngredients().size());
-			for (Ingredient ing : entry.getIngredients())
+			final List<Ingredient> ingredients = entry.getIngredients();
+			buffer.writeInt(ingredients.size());
+			for (Ingredient ing : ingredients)
 			{
-				buffer.writeInt(ing.getTemplate() != null ? ing.getTemplate().getDisplayId() : ing.getItemId());
-				buffer.writeInt(ing.getTemplate() != null ? ing.getTemplate().getType2() : 65535);
+				final ItemTemplate ingTemplate = ing.getTemplate();
+				buffer.writeInt(ingTemplate != null ? ingTemplate.getDisplayId() : ing.getItemId());
+				buffer.writeInt(ingTemplate != null ? ingTemplate.getType2() : 65535);
 				buffer.writeInt(ing.getItemCount());
 			}
 		}

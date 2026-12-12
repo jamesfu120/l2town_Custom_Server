@@ -18,7 +18,7 @@
 		<acquire exp="46911" sp="11" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1933.12302839117" hpRegen="6.5" mp="1036.49635036496" mpRegen="2.4" />
-			<attack physical="542.107085731247" magical="315.264163537808" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="542.107085731247" magical="315.264163537808" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="247.805885389778" magical="181.239097615916" />
 			<speed>
 				<walk ground="40" />
@@ -97,7 +97,7 @@
 		<acquire exp="46911" sp="11" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1933.12302839117" hpRegen="6.5" mp="1036.49635036496" mpRegen="2.4" />
-			<attack physical="669.738346202128" magical="315.264163537808" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="669.738346202128" magical="315.264163537808" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="247.805885389778" magical="181.239097615916" shield="114" shieldRate="20" />
 			<speed>
 				<walk ground="80" />
@@ -179,7 +179,7 @@
 		<acquire exp="46911" sp="11" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1933.12302839117" hpRegen="6.5" mp="1036.49635036496" mpRegen="2.4" />
-			<attack physical="664.380362366939" magical="315.593355033872" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="664.380362366939" magical="315.593355033872" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="247.7120195241" magical="181.603424634826" />
 			<speed>
 				<walk ground="80" />
@@ -258,7 +258,7 @@
 		<acquire exp="52508" sp="12" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1985.48895899054" hpRegen="6.5" mp="1066.50446066504" mpRegen="2.4" />
-			<attack physical="699.970527556735" magical="327.573279363796" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="699.970527556735" magical="327.573279363796" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="252.727272727273" magical="184.816535181499" />
 			<speed>
 				<walk ground="55" />
@@ -340,7 +340,7 @@
 		<acquire exp="52508" sp="12" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1985.48895899054" hpRegen="6.5" mp="1066.50446066504" mpRegen="2.4" />
-			<attack physical="691.919191919192" magical="327.729225054166" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="691.919191919192" magical="327.729225054166" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="252.747252747253" magical="184.784126389966" />
 			<speed>
 				<walk ground="25" />
@@ -419,7 +419,7 @@
 		<acquire exp="52508" sp="12" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1985.48895899054" hpRegen="7.5" mp="1066.50446066504" mpRegen="2.7" />
-			<attack physical="691.919191919192" magical="327.729225054166" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="691.919191919192" magical="327.729225054166" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="252.747252747253" magical="184.784126389966" />
 			<speed>
 				<walk ground="15" />
@@ -1249,7 +1249,7 @@
 		<acquire exp="35355" sp="8" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1776.02523659306" hpRegen="6.5" mp="948.094079480941" mpRegen="2.4" />
-			<attack physical="585.82399335824" magical="279.179919070387" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="585.82399335824" magical="279.179919070387" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="233.328315520096" magical="170.923078632308" />
 			<speed>
 				<walk ground="45" />
@@ -1331,7 +1331,7 @@
 		<acquire exp="45255" sp="10" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1828.39116719243" hpRegen="6.5" mp="977.291159772912" mpRegen="2.4" />
-			<attack physical="611.746530113877" magical="291.213102267292" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="611.746530113877" magical="291.213102267292" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="238.095238095238" magical="174.544491541363" />
 			<speed>
 				<walk ground="100" />
@@ -1414,7 +1414,7 @@
 		<acquire exp="47633" sp="11" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1828.39116719243" hpRegen="6.5" mp="977.291159772912" mpRegen="2.4" />
-			<attack physical="498.929070357642" magical="291.213102267292" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="498.929070357642" magical="291.213102267292" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="238.095238095238" magical="174.544491541363" />
 			<speed>
 				<walk ground="45" />
@@ -1497,7 +1497,7 @@
 		<acquire exp="51346" sp="12" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1880.1261829653" hpRegen="6.5" mp="1007.29927007299" mpRegen="2.4" />
-			<attack physical="637.931887931888" magical="303.214743628526" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="637.931887931888" magical="303.214743628526" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="243.243243243243" magical="177.848717994703" />
 			<speed>
 				<walk ground="10" />
@@ -1586,7 +1586,7 @@
 		<acquire exp="46911" sp="11" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1933.12302839117" hpRegen="6.5" mp="1036.49635036496" mpRegen="2.4" />
-			<attack physical="664.531218222493" magical="315.264163537808" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="664.531218222493" magical="315.264163537808" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="198.392211815031" magical="213.222467783431" />
 			<speed>
 				<walk ground="60" />
@@ -1666,7 +1666,7 @@
 		<acquire exp="48418" sp="11" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="1985.48895899054" hpRegen="6.5" mp="1066.50446066504" mpRegen="2.4" />
-			<attack physical="691.919191919192" magical="327.729225054166" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="691.919191919192" magical="327.729225054166" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="202.197802197802" magical="217.393089870548" />
 			<speed>
 				<walk ground="36" />
@@ -1750,7 +1750,7 @@
 		<acquire exp="1362" sp="1" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="387.381703470032" hpRegen="3.5" mp="218.167072181671" mpRegen="1.5" />
-			<attack physical="71.7750717750718" magical="36.6767205144897" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="71.7750717750718" magical="36.6767205144897" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="93.3660933660933" magical="68.4161268102874" />
 			<speed>
 				<walk ground="60" />
@@ -2003,7 +2003,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai aggroRange="450" clanHelpRange="300" isAggressive="true">
+		<ai aggroRange="250" clanHelpRange="300" isAggressive="true">
 			<clanList>
 				<clan>ELEMENTAL2</clan>
 			</clanList>
@@ -2140,6 +2140,10 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4077" level="4" />
 			<skill name="Skill02_ID" id="4033" level="4" />
 		</parameters>
@@ -2297,6 +2301,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4154" level="4" />
 			<skill name="Skill02_ID" id="4160" level="4" />
 		</parameters>
@@ -2383,6 +2393,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4078" level="4" />
 			<skill name="Skill02_ID" id="4065" level="4" />
 		</parameters>
@@ -2462,6 +2478,9 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="4065" level="4" />
 			<skill name="Skill03_ID" id="4038" level="4" />
 		</parameters>

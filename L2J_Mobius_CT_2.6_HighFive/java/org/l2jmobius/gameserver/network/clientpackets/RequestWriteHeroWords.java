@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
 
 /**
- * Format chS c (id) 0xD0 h (subid) 0x0C S the hero's words :)
+ * Handles a request from the client to display specific hero words.<br>
+ * This packet processes the {@code id} and {@code subid} to determine which text to show.
  * @author -Wooden-
  */
 public class RequestWriteHeroWords extends ClientPacket

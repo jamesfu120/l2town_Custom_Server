@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the AI behavior for NPCs located in the {@code Tores} area.<br>
+ * It defines specific scripts and actions for entities within this dungeon zone.
  * @author QuangNguyen
  */
 public class Tores extends Script
@@ -45,6 +47,10 @@ public class Tores extends Script
 		LOCATIONS.put("2", new Location(-109202, -180546, -6751)); // Move to Iris
 	}
 	
+	/**
+	 * Private constructor for the {@code Tores} class.<br>
+	 * This constructor initializes the script with necessary NPC and talk IDs.
+	 */
 	private Tores()
 	{
 		addStartNpc(TORES);
@@ -52,12 +58,28 @@ public class Tores extends Script
 		addFirstTalkId(TORES);
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue window.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "31778.htm";
 	}
 	
+	/**
+	 * Handles specific events for the {@code Tores} script.<br>
+	 * It checks the level of the {@code Player} before teleporting them to a location.<br>
+	 * If the requirements are not met, it returns an error message.
+	 * @param event The unique identifier for the action to perform.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the result of the event or a specific HTML file path.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -66,7 +88,8 @@ public class Tores extends Script
 			case "1":
 			{
 				final Location loc = LOCATIONS.get(event);
-				if ((player.getLevel() > 39) && (player.getLevel() < 45))
+				final int level = player.getLevel();
+				if ((level > 39) && (level < 45))
 				{
 					player.teleToLocation(loc, true);
 				}
@@ -79,7 +102,8 @@ public class Tores extends Script
 			case "2":
 			{
 				final Location loc = LOCATIONS.get(event);
-				if ((player.getLevel() > 44) && (player.getLevel() < 50))
+				final int level = player.getLevel();
+				if ((level > 44) && (level < 50))
 				{
 					player.teleToLocation(loc, true);
 				}
@@ -91,9 +115,14 @@ public class Tores extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Tores} class.<br>
+	 * It initializes a new instance of the {@code Tores} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Tores();

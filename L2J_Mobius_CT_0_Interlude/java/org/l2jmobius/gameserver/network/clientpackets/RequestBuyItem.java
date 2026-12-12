@@ -44,6 +44,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
+/**
+ * Handles a request from the client to purchase an item from a merchant.<br>
+ * This packet processes the transaction by checking the player's currency and inventory space.
+ */
 public class RequestBuyItem extends ClientPacket
 {
 	private static final int BATCH_LENGTH = 8;
@@ -159,7 +163,7 @@ public class RequestBuyItem extends ClientPacket
 			}
 		}
 		
-		int subTotal = 0;
+		long subTotal = 0;
 		
 		// Check for buylist validity and calculates summary values.
 		long slots = 0;
@@ -217,7 +221,7 @@ public class RequestBuyItem extends ClientPacket
 			
 			// First calculate price per item with tax, then multiply by count.
 			price = (int) (price * (1 + castleTaxRate + baseTaxRate));
-			subTotal += i.getCount() * price;
+			subTotal += (long) i.getCount() * price;
 			if (subTotal > MAX_ADENA)
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to purchase over " + MAX_ADENA + " adena worth of goods.", GeneralConfig.DEFAULT_PUNISH);
@@ -231,14 +235,15 @@ public class RequestBuyItem extends ClientPacket
 			}
 		}
 		
-		if (!player.isGM() && ((weight > Integer.MAX_VALUE) || (weight < 0) || !player.getInventory().validateWeight((int) weight)))
+		final boolean isGM = player.isGM();
+		if (!isGM && ((weight > Integer.MAX_VALUE) || (weight < 0) || !player.getInventory().validateWeight((int) weight)))
 		{
 			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_WEIGHT_LIMIT);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		if (!player.isGM() && ((slots > Integer.MAX_VALUE) || (slots < 0) || !player.getInventory().validateCapacity((int) slots)))
+		if (!isGM && ((slots > Integer.MAX_VALUE) || (slots < 0) || !player.getInventory().validateCapacity((int) slots)))
 		{
 			player.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -246,7 +251,7 @@ public class RequestBuyItem extends ClientPacket
 		}
 		
 		// Charge buyer and add tax to castle treasury if not owned by npc clan.
-		if ((subTotal < 0) || !player.reduceAdena(ItemProcessType.BUY, subTotal, player.getLastFolkNPC(), false))
+		if ((subTotal < 0) || !player.reduceAdena(ItemProcessType.BUY, (int) subTotal, player.getLastFolkNPC(), false))
 		{
 			player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_ADENA);
 			player.sendPacket(ActionFailed.STATIC_PACKET);

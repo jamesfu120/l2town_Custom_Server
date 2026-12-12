@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding pledge donations to the client.<br>
+ * It is used to synchronize donation data within the {@code pledgeV3} system.
  * @author Berezkin Nikolay
  */
 public class ExPledgeDonationInfo extends ServerPacket

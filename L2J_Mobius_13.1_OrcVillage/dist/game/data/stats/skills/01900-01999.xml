@@ -112,17 +112,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -238,8 +235,8 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -336,17 +333,14 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
@@ -533,17 +527,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
@@ -676,7 +667,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>50</distance>
@@ -684,11 +675,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>100</DERANGEMENT>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1611,10 +1600,10 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
-					<value level="3">30</value>
-					<value level="4">40</value>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -1970,20 +1959,14 @@
 		<magicLevel>99</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>20</SHOCK>
-				<KNOCKDOWN>20</KNOCKDOWN>
+				<CONFUSION>20</CONFUSION>
 				<PULL>20</PULL>
-				<PHYSICAL_BLOCKADE>20</PHYSICAL_BLOCKADE>
-				<DISARM>20</DISARM>
-				<KNOCKBACK>20</KNOCKBACK>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>20</SHOCK>
-				<KNOCKDOWN>20</KNOCKDOWN>
+				<CONFUSION>20</CONFUSION>
 				<PULL>20</PULL>
-				<KNOCKBACK>20</KNOCKBACK>
-				<DISARM>20</DISARM>
-				<PHYSICAL_BLOCKADE>20</PHYSICAL_BLOCKADE>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1996,24 +1979,24 @@
 		<magicLevel>99</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>20</HOLD>
-				<DERANGEMENT>20</DERANGEMENT>
-				<AIRBIND>20</AIRBIND>
-				<DEPORT>20</DEPORT>
-				<SLEEP>20</SLEEP>
-				<CHANGEBODY>20</CHANGEBODY>
-				<PARALYZE>20</PARALYZE>
-				<TURN_STONE>20</TURN_STONE>
+				<OBSTRUCTION>20</OBSTRUCTION>
+				<CONFUSION>20</CONFUSION>
+				<DEBILITATION>20</DEBILITATION>
+				<INFECTION>20</INFECTION>
+				<PULL>20</PULL>
+				<DANGER_ZONE>20</DANGER_ZONE>
+				<STUPOR>20</STUPOR>
+				<PETRIFICATION>20</PETRIFICATION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>20</HOLD>
-				<DERANGEMENT>20</DERANGEMENT>
-				<AIRBIND>20</AIRBIND>
-				<DEPORT>20</DEPORT>
-				<SLEEP>20</SLEEP>
-				<CHANGEBODY>20</CHANGEBODY>
-				<PARALYZE>20</PARALYZE>
-				<TURN_STONE>20</TURN_STONE>
+				<OBSTRUCTION>20</OBSTRUCTION>
+				<CONFUSION>20</CONFUSION>
+				<DEBILITATION>20</DEBILITATION>
+				<INFECTION>20</INFECTION>
+				<PULL>20</PULL>
+				<DANGER_ZONE>20</DANGER_ZONE>
+				<STUPOR>20</STUPOR>
+				<PETRIFICATION>20</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -2230,7 +2213,7 @@
 		<magicLevel>99</magicLevel>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="OpTargetPc" />
 		</conditions>
@@ -2259,7 +2242,7 @@
 		<magicLevel>99</magicLevel>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="OpTargetPc" />
 		</conditions>
@@ -2291,7 +2274,7 @@
 		<magicLevel>99</magicLevel>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="OpTargetPc" />
 		</conditions>
@@ -2588,6 +2571,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>600000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="BlockEscape" />
 		</effects>

@@ -1,0 +1,795 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/EnchantItemData.xsd">
+
+	<!-- Weapon-Type Enhance Backup Stone (D-Grade) -->
+	<support id="12362" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="20" />
+
+	<!-- Weapon-Type Enhance Backup Stone (C-Grade) -->
+	<support id="12363" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Weapon-Type Enhance Backup Stone (B-Grade) -->
+	<support id="12364" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Weapon-Type Enhance Backup Stone (A-Grade) -->
+	<support id="12365" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="12" />
+
+	<!-- Weapon-Type Enhance Backup Stone (S-Grade) -->
+	<support id="12366" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Armor-Type Enhance Backup Stone (D-Grade) -->
+	<support id="12367" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="35" />
+
+	<!-- Armor-Type Enhance Backup Stone (C-Grade) -->
+	<support id="12368" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="27" />
+
+	<!-- Armor-Type Enhance Backup Stone (B-Grade) -->
+	<support id="12369" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="23" />
+
+	<!-- Armor-Type Enhance Backup Stone (A-Grade) -->
+	<support id="12370" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Armor-Type Enhance Backup Stone (S-Grade) -->
+	<support id="12371" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Weapon-type Enhance Backup Stone (D-Grade) (event) -->
+	<support id="14078" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="20" />
+
+	<!-- Weapon-type Enhance Backup Stone (C-Grade) (event) -->
+	<support id="14079" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Weapon-type Enhance Backup Stone (B-Grade) (event) -->
+	<support id="14080" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Weapon-type Enhance Backup Stone (A-Grade) (event) -->
+	<support id="14081" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="12" />
+
+	<!-- Weapon-type Enhance Backup Stone (S-Grade) (event) -->
+	<support id="14082" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Armor-type Enhance Backup Stone (D-Grade) (event) -->
+	<support id="14083" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="35" />
+
+	<!-- Armor-type Enhance Backup Stone (C-Grade) (event) -->
+	<support id="14084" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="27" />
+
+	<!-- Armor-type Enhance Backup Stone (B-Grade) (event) -->
+	<support id="14085" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="23" />
+
+	<!-- Armor-type Enhance Backup Stone (A-Grade) (event) -->
+	<support id="14086" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Armor-type Enhance Backup Stone (S-Grade) (event) -->
+	<support id="14087" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (D-Grade) -->
+	<support id="14702" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="20" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (C-Grade) -->
+	<support id="14703" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (B-Grade) -->
+	<support id="14704" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (A-Grade) -->
+	<support id="14705" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="12" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (S-Grade) -->
+	<support id="14706" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (D-Grade) -->
+	<support id="14707" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="35" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (C-Grade) -->
+	<support id="14708" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="27" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (B-Grade) -->
+	<support id="14709" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="23" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (A-Grade) -->
+	<support id="14710" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (S-Grade) -->
+	<support id="14711" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Zhongzi (B-Grade) -->
+	<support id="20978" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Zhongzi (A-Grade) -->
+	<support id="20979" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="12" />
+
+	<!-- Zhongzi (S-Grade) -->
+	<support id="20980" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Lucky Weapon Enchant Stone (R-Grade) -->
+	<support id="30381" targetGrade="R" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Armor-type Enhance Backup Stone: Enchant Weapon (R-Grade) -->
+	<support id="30382" targetGrade="R" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (D-Grade) - Event -->
+	<support id="33850" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="20" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (C-Grade) - Event -->
+	<support id="33851" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (B-Grade) - Event -->
+	<support id="33852" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (A-Grade) - Event -->
+	<support id="33853" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="12" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (S-Grade) - Event -->
+	<support id="33854" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Lucky Enchant Stone: Enchant Weapon (R-Grade) - Event -->
+	<support id="33855" targetGrade="R" minEnchant="3" maxEnchant="10" bonusRate="10" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (D-Grade) - Event -->
+	<support id="33856" targetGrade="D" minEnchant="3" maxEnchant="10" bonusRate="35" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (C-Grade) - Event -->
+	<support id="33857" targetGrade="C" minEnchant="3" maxEnchant="10" bonusRate="27" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (B-Grade) - Event -->
+	<support id="33858" targetGrade="B" minEnchant="3" maxEnchant="10" bonusRate="23" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (A-Grade) - Event -->
+	<support id="33859" targetGrade="A" minEnchant="3" maxEnchant="10" bonusRate="18" />
+
+	<!-- Lucky Enchant Stone: Enchant Armor (S-Grade) - Event -->
+	<support id="33860" targetGrade="S" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Lucky Armor Enchant Stone (R-Grade) - Event -->
+	<support id="33861" targetGrade="R" minEnchant="3" maxEnchant="10" bonusRate="15" />
+
+	<!-- Scroll: Enchant Weapon (A-Grade) -->
+	<enchant id="729" targetGrade="A" />
+
+	<!-- Scroll: Enchant Armor (A-Grade) -->
+	<enchant id="730" targetGrade="A" />
+
+	<!-- Crystal Scroll: Enchant Weapon (A-Grade) -->
+	<enchant id="731" targetGrade="A" bonusRate="100" />
+
+	<!-- Crystal Scroll: Enchant Armor (A-Grade) -->
+	<enchant id="732" targetGrade="A" bonusRate="100" />
+
+	<!-- Scroll: Enchant Weapon (B-Grade) -->
+	<enchant id="947" targetGrade="B" />
+
+	<!-- Scroll: Enchant Armor (B-Grade) -->
+	<enchant id="948" targetGrade="B" />
+
+	<!-- Crystal Scroll: Enchant Weapon (B-Grade) -->
+	<enchant id="949" targetGrade="B" bonusRate="100" />
+
+	<!-- Crystal Scroll: Enchant Armor (B-Grade) -->
+	<enchant id="950" targetGrade="B" bonusRate="100" />
+
+	<!-- Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="951" targetGrade="C" />
+
+	<!-- Scroll: Enchant Armor (C-Grade) -->
+	<enchant id="952" targetGrade="C" />
+
+	<!-- Crystal Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="953" targetGrade="C" bonusRate="100" />
+
+	<!-- Crystal Scroll: Enchant Armor (C-Grade) -->
+	<enchant id="954" targetGrade="C" bonusRate="100" />
+
+	<!-- Scroll: Enchant Weapon (D-Grade) -->
+	<enchant id="955" targetGrade="D" />
+
+	<!-- Scroll: Enchant Armor (D-Grade) -->
+	<enchant id="956" targetGrade="D" scrollGroupId="0" />
+
+	<!-- Crystal Scroll: Enchant Weapon (D-Grade) -->
+	<enchant id="957" targetGrade="D" bonusRate="100" />
+
+	<!-- Crystal Scroll: Enchant Armor (D-Grade) -->
+	<enchant id="958" targetGrade="D" bonusRate="100" />
+
+	<!-- Scroll: Enchant Weapon (S-Grade) -->
+	<enchant id="959" targetGrade="S" />
+
+	<!-- Scroll: Enchant Armor (S-Grade) -->
+	<enchant id="960" targetGrade="S" />
+
+	<!-- Crystal Scroll: Enchant Weapon (S-Grade) -->
+	<enchant id="961" targetGrade="S" bonusRate="100" />
+
+	<!-- Crystal Scroll: Enchant Armor (S-Grade) -->
+	<enchant id="962" targetGrade="S" bonusRate="100" />
+
+	<!-- Blessed Scroll: Enchant Weapon (A-Grade) -->
+	<enchant id="6569" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Armor (A-Grade) -->
+	<enchant id="6570" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Weapon (B-Grade) -->
+	<enchant id="6571" targetGrade="B" />
+
+	<!-- Blessed Scroll: Enchant Armor (B-Grade) -->
+	<enchant id="6572" targetGrade="B" />
+
+	<!-- Blessed Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="6573" targetGrade="C" />
+
+	<!-- Blessed Scroll: Enchant Armor (C-Grade) -->
+	<enchant id="6574" targetGrade="C" />
+
+	<!-- Blessed Scroll: Enchant Weapon (D-Grade) -->
+	<enchant id="6575" targetGrade="D" />
+
+	<!-- Blessed Scroll: Enchant Armor (D-Grade) -->
+	<enchant id="6576" targetGrade="D" />
+
+	<!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+	<enchant id="6577" targetGrade="S" />
+
+	<!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+	<enchant id="6578" targetGrade="S" />
+
+	<!-- Master Yogi's Scroll: Enchant Weapon -->
+	<enchant id="13540" targetGrade="R" maxEnchant="15">
+		<item id="13539" /> <!-- Staff of Master Yogi -->
+	</enchant>
+
+	<!-- Scroll: Enchant Weapon (Grade S) - Exclusive to PC weapons -->
+	<enchant id="15346" targetGrade="S">
+		<item id="15313" /> <!-- Player Commendation - Forgotten Blade - PC-exclusive Weapon -->
+		<item id="15314" /> <!-- Player Commendation - Basalt Battlehammer - PC-exclusive Weapon -->
+		<item id="15315" /> <!-- Player Commendation - Imperial Staff - PC-exclusive Weapon -->
+		<item id="15316" /> <!-- Player Commendation - Angel Slayer - PC-exclusive Weapon -->
+		<item id="15317" /> <!-- Player Commendation - Dragon Hunter Axe - PC-exclusive Weapon -->
+		<item id="15318" /> <!-- Player Commendation - Saint Spear - PC-exclusive Weapon -->
+		<item id="15319" /> <!-- Player Commendation - Demon Splinter - PC-exclusive Weapon -->
+		<item id="15320" /> <!-- Player Commendation - Heaven's Divider - PC-exclusive Weapon -->
+		<item id="15321" /> <!-- Player Commendation - Arcana Mace - PC-exclusive Weapon -->
+		<item id="15322" /> <!-- Player Commendation - Draconic Bow - PC-exclusive Weapon -->
+		<item id="15323" /> <!-- Player Commendation - Laevateinn - PC-exclusive Weapon -->
+		<item id="15324" /> <!-- Player Commendation - Gram - PC-exclusive Weapon -->
+		<item id="15325" /> <!-- Player Commendation - Sarunga - PC-exclusive Weapon -->
+		<item id="15326" /> <!-- Player Commendation - Tallum Blade *Dark Legion's Edge - PC-exclusive Weapon -->
+	</enchant>
+
+	<!-- Scroll: Enchant Weapon (Grade A) - Exclusive to PC weapons -->
+	<enchant id="15347" targetGrade="A">
+		<item id="13210" /> <!-- Player Commendation - Sirra's Blade - PC-exclusive Weapon -->
+		<item id="13211" /> <!-- Player Commendation - Sword of Ipos - PC-exclusive Weapon -->
+		<item id="13212" /> <!-- Player Commendation - Barakiel's Axe - PC-exclusive Weapon -->
+		<item id="13213" /> <!-- Player Commendation - Behemoth Tuning Fork - PC-exclusive Weapon -->
+		<item id="13214" /> <!-- Player Commendation - Naga Storm - PC-exclusive Weapon -->
+		<item id="13215" /> <!-- Player Commendation - Tiphon's Spear - PC-exclusive Weapon -->
+		<item id="13216" /> <!-- Player Commendation - Shyeed's Bow - PC-exclusive Weapon -->
+		<item id="13217" /> <!-- Player Commendation - Sobekk's Hurricane - PC-exclusive Weapon -->
+		<item id="13218" /> <!-- Player Commendation - Themis' Tongue - PC-exclusive Weapon -->
+		<item id="13219" /> <!-- Player Commendation - Cabrio's Hand - PC-exclusive Weapon -->
+		<item id="13220" /> <!-- Player Commendation - Daimon Crystal - PC-exclusive Weapon -->
+		<item id="13221" /> <!-- Player Commendation - Tallum Blade*Damascus - PC-exclusive Weapon -->
+		<item id="13222" /> <!-- Player Commendation - Éclair Bijou - PC-exclusive Weapon -->
+		<item id="13223" /> <!-- Player Commendation - Durendal - PC-exclusive Weapon -->
+		<item id="13224" /> <!-- Player Commendation - Screaming Vengeance - PC-exclusive Weapon -->
+	</enchant>
+
+	<!-- Scroll: Enchant Weapon (Grade B) - Exclusive to PC weapons -->
+	<enchant id="15348" targetGrade="B">
+		<item id="13194" /> <!-- Player Commendation - Damascus Sword - PC-exclusive Weapon -->
+		<item id="13195" /> <!-- Player Commendation - Lance - PC-exclusive Weapon -->
+		<item id="13196" /> <!-- Player Commendation - Deadman's Glory - PC-exclusive Weapon -->
+		<item id="13197" /> <!-- Player Commendation - Art of Battle Axe - PC-exclusive Weapon -->
+		<item id="13198" /> <!-- Player Commendation - Staff of Evil Spirits - PC-exclusive Weapon -->
+		<item id="13199" /> <!-- Player Commendation - Devil's Dagger - PC-exclusive Weapon -->
+		<item id="13200" /> <!-- Player Commendation - Bellion Cestus - PC-exclusive Weapon -->
+		<item id="13201" /> <!-- Player Commendation - Bow of Peril - PC-exclusive Weapon -->
+		<item id="13202" /> <!-- Player Commendation - Samurai*Samurai - PC-exclusive Weapon -->
+		<item id="13203" /> <!-- Player Commendation - Guardian's Sword - PC-exclusive Weapon -->
+		<item id="13204" /> <!-- Player Commendation - Wizard's Tear - PC-exclusive Weapon -->
+		<item id="13205" /> <!-- Player Commendation - Kaim Vanul's Bones - PC-exclusive Weapon -->
+		<item id="13206" /> <!-- Player Commendation - Star Buster - PC-exclusive Weapon -->
+		<item id="13207" /> <!-- Player Commendation - Colichemarde - PC-exclusive Weapon -->
+		<item id="13208" /> <!-- Player Commendation - Dismantler - PC-exclusive Weapon -->
+		<item id="13209" /> <!-- Player Commendation - Hell Hound - PC-exclusive Weapon -->
+	</enchant>
+
+	<!-- Scroll: Enchant Weapon (Grade C) - Exclusive to PC weapons -->
+	<enchant id="15349" targetGrade="C">
+		<item id="13178" /> <!-- Player Commendation - Samurai Long Sword - PC-exclusive Weapon -->
+		<item id="13179" /> <!-- Player Commendation - Ghost's Wand - PC-exclusive Weapon -->
+		<item id="13180" /> <!-- Player Commendation - Ghoul's Wand - PC-exclusive Weapon -->
+		<item id="13181" /> <!-- Player Commendation - Devil's Wand - PC-exclusive Weapon -->
+		<item id="13182" /> <!-- Player Commendation - Crystal Dagger - PC-exclusive Weapon -->
+		<item id="13183" /> <!-- Player Commendation - Great Pata - PC-exclusive Weapon -->
+		<item id="13184" /> <!-- Player Commendation - Eminence Bow - PC-exclusive Weapon -->
+		<item id="13185" /> <!-- Player Commendation - Orcish Poleaxe - PC-exclusive Weapon -->
+		<item id="13186" /> <!-- Player Commendation - Yaksa Mace - PC-exclusive Weapon -->
+		<item id="13187" /> <!-- Player Commendation - Shamshir*Shamshir - PC-exclusive Weapon -->
+		<item id="13188" /> <!-- Player Commendation - Admiral's Estoc - PC-exclusive Weapon -->
+		<item id="13189" /> <!-- Player Commendation - Saber Tooth - PC-exclusive Weapon -->
+		<item id="13190" /> <!-- Player Commendation - Sharpshooter - PC-exclusive Weapon -->
+		<item id="13191" /> <!-- Player Commendation - Ecliptic Sword - PC-exclusive Weapon -->
+		<item id="13192" /> <!-- Player Commendation - Ecliptic Axe - PC-exclusive Weapon -->
+		<item id="13193" /> <!-- Player Commendation - Dwarven Hammer - PC-exclusive Weapon -->
+	</enchant>
+
+	<!-- Scroll: Enchant Weapon (Grade D) - Exclusive to PC weapons -->
+	<enchant id="15350" targetGrade="D">
+		<item id="13163" /> <!-- Player Commendation - Bastard*Crimson Sword - PC-exclusive Weapon -->
+		<item id="13164" /> <!-- Player Commendation - Claymore - PC-exclusive Weapon -->
+		<item id="13165" /> <!-- Player Commendation - Bonebreaker - PC-exclusive Weapon -->
+		<item id="13166" /> <!-- Player Commendation - Atuba Hammer - PC-exclusive Weapon -->
+		<item id="13167" /> <!-- Player Commendation - Ghost's Wand - PC-exclusive Weapon -->
+		<item id="13168" /> <!-- Player Commendation - Hall of Life - PC-exclusive Weapon -->
+		<item id="13169" /> <!-- Player Commendation - Atuba Mace - PC-exclusive Weapon -->
+		<item id="13170" /> <!-- Player Commendation - Mithril Dagger - PC-exclusive Weapon -->
+		<item id="13171" /> <!-- Player Commendation - Scallop Jamadhr - PC-exclusive Weapon -->
+		<item id="13172" /> <!-- Player Commendation - Crossbow - PC-exclusive Weapon -->
+		<item id="13173" /> <!-- Player Commendation - Glaive - PC-exclusive Weapon -->
+		<item id="13174" /> <!-- Player Commendation - Elven Long Sword - PC-exclusive Weapon -->
+		<item id="13175" /> <!-- Player Commendation - Grand Épée - PC-exclusive Weapon -->
+		<item id="13176" /> <!-- Player Commendation - General Katzbalger - PC-exclusive Weapon -->
+		<item id="13177" /> <!-- Player Commendation - Cranequin - PC-exclusive Weapon -->
+	</enchant>
+
+	<!-- Event - Herdsman's Love Scroll - Event -->
+	<enchant id="15381" maxEnchant="16">
+		<item id="15383" /> <!-- Weaver's Multi-colored Clothes - 7-day -->
+		<item id="15384" /> <!-- Weaver's Multi-colored Clothes - 30-day -->
+		<item id="15385" /> <!-- Weaver's Multi-colored Clothes - 60-day -->
+		<item id="15386" /> <!-- Weaver's Multi-colored Clothes - 90-day -->
+		<item id="15387" /> <!-- Weaver's Multi-colored Clothes - Permanent -->
+		<item id="15388" /> <!-- Weaver's Multi-colored Clothes (Event) - 7-day -->
+		<item id="15389" /> <!-- Weaver's Multi-colored Clothes (Event) - 30-day -->
+		<item id="15390" /> <!-- Weaver's Multi-colored Clothes (Event) - 60-day -->
+		<item id="15391" /> <!-- Weaver's Multi-colored Clothes (Event) - 90-day -->
+		<item id="15392" /> <!-- Weaver's Multi-colored Clothes (Event) - Permanent -->
+	</enchant>
+
+	<!-- Event - Vitality Belt Enchant Scroll - Event -->
+	<enchant id="15382" maxEnchant="50">
+		<item id="15393" /> <!-- Vitality Belt - 7-day -->
+		<item id="15394" /> <!-- Vitality Belt - 30-day -->
+		<item id="15395" /> <!-- Vitality Belt - 60-day -->
+		<item id="15396" /> <!-- Vitality Belt - 90-day -->
+		<item id="15397" /> <!-- Vitality Belt - Permanent -->
+		<item id="15398" /> <!-- Vitality Belt (Event) - 7-day -->
+		<item id="15399" /> <!-- Vitality Belt (Event) - 30-day -->
+		<item id="15400" /> <!-- Vitality Belt (Event) - 60-day -->
+		<item id="15401" /> <!-- Vitality Belt (Event) - 90-day -->
+		<item id="15402" /> <!-- Vitality Belt (Event) - Permanent -->
+	</enchant>
+
+	<!-- Blessed Scroll: Enchant Weapon (A-Grade) - Event -->
+	<enchant id="17255" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Armor (A-Grade) - Event -->
+	<enchant id="17256" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Weapon (B-Grade) - Event -->
+	<enchant id="17257" targetGrade="B" />
+
+	<!-- Blessed Scroll: Enchant Armor (B-Grade) - Event -->
+	<enchant id="17258" targetGrade="B" />
+
+	<!-- Blessed Scroll: Enchant Weapon (C-Grade) - Event -->
+	<enchant id="17259" targetGrade="C" />
+
+	<!-- Blessed Scroll: Enchant Armor (C-Grade) - Event -->
+	<enchant id="17260" targetGrade="C" />
+
+	<!-- Blessed Scroll: Enchant Weapon (D-Grade) - Event -->
+	<enchant id="17261" targetGrade="D" />
+
+	<!-- Blessed Scroll: Enchant Armor (D-Grade) - Event -->
+	<enchant id="17262" targetGrade="D" />
+
+	<!-- Blessed Scroll: Enchant Weapon (S-Grade) - Event -->
+	<enchant id="17263" targetGrade="S" />
+
+	<!-- Blessed Scroll: Enchant Armor (S-Grade) - Event -->
+	<enchant id="17264" targetGrade="S" />
+
+	<!-- Scroll: Enchant Weapon (R-Grade) -->
+	<enchant id="17526" targetGrade="R" />
+
+	<!-- Scroll: Enchant Armor (R-Grade) -->
+	<enchant id="17527" targetGrade="R" />
+
+	<!-- Blessed Scroll: Enchant Weapon (R-Grade) -->
+	<enchant id="19447" targetGrade="R" />
+
+	<!-- Blessed Scroll: Enchant Armor (R-Grade) -->
+	<enchant id="19448" targetGrade="R" />
+
+	<!-- Scroll: Enchant Weapon (S-Grade) -->
+	<enchant id="20517" targetGrade="S" bonusRate="10" />
+
+	<!-- Scroll: Enchant Armor (S-Grade) -->
+	<enchant id="20518" targetGrade="S" bonusRate="10" />
+
+	<!-- Ancient Weapon Enchant Crystal (S-Grade) -->
+	<enchant id="20519" targetGrade="S" maxEnchant="16" bonusRate="10" />
+
+	<!-- Ancient Armor Enchant Crystal (S-Grade) -->
+	<enchant id="20520" targetGrade="S" maxEnchant="16" bonusRate="10" />
+
+	<!-- Divine Weapon Enchant Crystal (S-Grade) -->
+	<enchant id="20521" targetGrade="S" bonusRate="100" />
+
+	<!-- Divine Armor Enchant Crystal (S-Grade) -->
+	<enchant id="20522" targetGrade="S" bonusRate="100" />
+
+	<!-- Olf's T-shirt Enchant Scroll -->
+	<enchant id="21581" maxEnchant="10">
+		<item id="21580" /> <!-- Olf's T-shirt -->
+		<item id="21706" /> <!-- Olf's T-shirt - Event -->
+	</enchant>
+
+	<!-- Blessed Olf's T-shirt Enchant Scroll -->
+	<enchant id="21582" maxEnchant="10">
+		<item id="21580" /> <!-- Olf's T-shirt -->
+		<item id="21706" /> <!-- Olf's T-shirt - Event -->
+	</enchant>
+
+	<!-- Blessed Olf's T-shirt Enchant Scroll - Event -->
+	<enchant id="21707" maxEnchant="10">
+		<item id="21580" /> <!-- Olf's T-shirt -->
+		<item id="21706" /> <!-- Olf's T-shirt - Event -->
+	</enchant>
+
+	<!-- Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="22006" targetGrade="D" bonusRate="10" />
+
+	<!-- Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="22007" targetGrade="C" bonusRate="10" />
+
+	<!-- Scroll: Enchant Weapon (B-Grade) -->
+	<enchant id="22008" targetGrade="B" bonusRate="10" />
+
+	<!-- Scroll: Enchant Weapon (A-Grade) -->
+	<enchant id="22009" targetGrade="A" bonusRate="10" />
+
+	<!-- Scroll: Enchant Armor (C-Grade) -->
+	<enchant id="22010" targetGrade="D" bonusRate="10" />
+
+	<!-- Scroll: Enchant Armor (C-Grade) -->
+	<enchant id="22011" targetGrade="C" bonusRate="10" />
+
+	<!-- Scroll: Enchant Armor (B-Grade) -->
+	<enchant id="22012" targetGrade="B" bonusRate="10" />
+
+	<!-- Scroll: Enchant Armor (A-Grade) -->
+	<enchant id="22013" targetGrade="A" bonusRate="10" />
+
+	<!-- Ancient Weapon Enchant Crystal (B-Grade) -->
+	<enchant id="22014" targetGrade="B" maxEnchant="16" bonusRate="10" />
+
+	<!-- Ancient Weapon Enchant Crystal (A-Grade) -->
+	<enchant id="22015" targetGrade="A" maxEnchant="16" bonusRate="10" />
+
+	<!-- Ancient Weapon Enchant Crystal (B-Grade) -->
+	<enchant id="22016" targetGrade="B" maxEnchant="16" bonusRate="10" />
+
+	<!-- Ancient Armor Enchant Crystal (A-Grade) -->
+	<enchant id="22017" targetGrade="A" maxEnchant="16" bonusRate="10" />
+
+	<!-- Divine Weapon Enchant Crystal (B-Grade) -->
+	<enchant id="22018" targetGrade="B" bonusRate="100" />
+
+	<!-- Divine Weapon Enchant Crystal (A-Grade) -->
+	<enchant id="22019" targetGrade="A" bonusRate="100" />
+
+	<!-- Divine Armor Enchant Crystal (B-Grade) -->
+	<enchant id="22020" targetGrade="B" bonusRate="100" />
+
+	<!-- Divine Armor Enchant Crystal (A-Grade) -->
+	<enchant id="22021" targetGrade="A" bonusRate="100" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
+	<enchant id="22221" targetGrade="S" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (S-Grade) - Event -->
+	<enchant id="22222" targetGrade="S" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
+	<enchant id="22223" targetGrade="A" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (A-Grade) - Event -->
+	<enchant id="22224" targetGrade="A" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (B-Grade) - Event -->
+	<enchant id="22225" targetGrade="B" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (B-Grade) - Event -->
+	<enchant id="22226" targetGrade="B" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
+	<enchant id="22227" targetGrade="C" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (C-Grade) - Event -->
+	<enchant id="22228" targetGrade="C" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
+	<enchant id="22229" targetGrade="D" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (D-Grade) - Event -->
+	<enchant id="22230" targetGrade="D" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon (S-Grade) - Event -->
+	<enchant id="22306" targetGrade="S" />
+
+	<!-- Scroll: Enchant Weapon (A-Grade) - Event -->
+	<enchant id="22307" targetGrade="A" />
+
+	<!-- Scroll: Enchant Armor (S-Grade) - Event -->
+	<enchant id="22308" targetGrade="S" />
+
+	<!-- Scroll: Enchant Armor (A-Grade) - Event -->
+	<enchant id="22309" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+	<enchant id="22314" targetGrade="S" />
+
+	<!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+	<enchant id="22315" targetGrade="S" />
+
+	<!-- Blessed Scroll: Enchant Weapon (A-Grade) -->
+	<enchant id="22316" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Weapon (B-Grade) -->
+	<enchant id="22317" targetGrade="B" />
+
+	<!-- Blessed Scroll: Enchant Armor (A-Grade) -->
+	<enchant id="22318" targetGrade="A" />
+
+	<!-- Blessed Scroll: Enchant Armor (B-Grade) -->
+	<enchant id="22319" targetGrade="B" />
+
+	<!-- Scroll: Enchant Weapon (A-Grade) -->
+	<enchant id="22320" targetGrade="A" />
+
+	<!-- Scroll: Enchant Weapon (B-Grade) -->
+	<enchant id="22321" targetGrade="B" />
+
+	<!-- Scroll: Enchant Armor (A-Grade) -->
+	<enchant id="22322" targetGrade="A" />
+
+	<!-- Scroll: Enchant Armor (B-Grade) -->
+	<enchant id="22323" targetGrade="B" />
+
+	<!-- Blessed Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="22341" targetGrade="C" />
+
+	<!-- Scroll: Enchant Weapon (C-Grade) -->
+	<enchant id="22342" targetGrade="C" />
+
+	<!-- Scroll: Enchant Armor (C-Grade) -->
+	<enchant id="22343" targetGrade="C" />
+
+	<!-- Scroll: Enchant Weapon (D-Grade) -->
+	<enchant id="22344" targetGrade="D" />
+
+	<!-- Scroll: Enchant Armor (D-Grade) -->
+	<enchant id="22345" targetGrade="D" />
+
+	<!-- Scroll: Enchant Weapon (R-Grade) -->
+	<enchant id="22425" targetGrade="R" bonusRate="10" />
+
+	<!-- Ancient Weapon Enchant Crystal (R-Grade) -->
+	<enchant id="22426" targetGrade="R" maxEnchant="15" bonusRate="10" />
+
+	<!-- Holy Weapon Enchant Crystal (R-Grade) -->
+	<enchant id="22427" targetGrade="R" maxEnchant="12" bonusRate="100" />
+
+	<!-- Scroll: Enchant Armor (R-Grade) -->
+	<enchant id="22428" targetGrade="R" bonusRate="10" />
+
+	<!-- Ancient Armor Enchant Crystal (R-Grade) -->
+	<enchant id="22429" targetGrade="R" maxEnchant="15" bonusRate="10" />
+
+	<!-- Holy Armor Enchant Crystal (R-Grade) -->
+	<enchant id="22430" targetGrade="R" maxEnchant="7" bonusRate="100" />
+
+	<!-- Scroll: Enchant Weapon (A-Grade) - Event -->
+	<enchant id="22550" targetGrade="A" />
+
+	<!-- Scroll: Enchant Armor (A-Grade) - Event -->
+	<enchant id="22551" targetGrade="A" />
+
+	<!-- Scroll: Enchant Weapon (B-Grade) - Event -->
+	<enchant id="22552" targetGrade="B" />
+
+	<!-- Scroll: Enchant Armor (B-Grade) - Event -->
+	<enchant id="22553" targetGrade="B" />
+
+	<!-- Scroll: Enchant Weapon (C-Grade) - Event -->
+	<enchant id="22554" targetGrade="C" />
+
+	<!-- Scroll: Enchant Armor (C-Grade) - Event -->
+	<enchant id="22555" targetGrade="C" />
+
+	<!-- Scroll: Enchant Weapon (D-Grade) - Event -->
+	<enchant id="22556" targetGrade="D" />
+
+	<!-- Scroll: Enchant Armor (D-Grade) - Event -->
+	<enchant id="22557" targetGrade="D" />
+
+	<!-- Scroll: Enchant Weapon (S-Grade) - Event -->
+	<enchant id="22558" targetGrade="S" />
+
+	<!-- Scroll: Enchant Armor (S-Grade) - Event -->
+	<enchant id="22559" targetGrade="S" />
+
+	<!-- Scroll: Enchant Weapon (R-Grade) - Event -->
+	<enchant id="22560" targetGrade="R" />
+
+	<!-- Scroll: Enchant Armor (R-Grade) - Event -->
+	<enchant id="22561" targetGrade="R" />
+
+	<!-- Scroll: Enchant Weapon (R-Grade) -->
+	<enchant id="22627" targetGrade="R" />
+
+	<!-- Scroll: Enchant Armor (R-Grade) -->
+	<enchant id="22628" targetGrade="R" />
+
+	<!-- Blessed Scroll: Enchant Weapon (R-Grade) -->
+	<enchant id="22647" targetGrade="R" />
+
+	<!-- Blessed Scroll: Enchant Armor (R-Grade) -->
+	<enchant id="22648" targetGrade="R" />
+
+	<!-- Destiny Scroll: Enchant Weapon (Grade D) -->
+	<enchant id="33455" targetGrade="D" />
+
+	<!-- Destiny Scroll: Enchant Weapon (Grade C) -->
+	<enchant id="33456" targetGrade="C" />
+
+	<!-- Destiny Scroll: Enchant Weapon (Grade B) -->
+	<enchant id="33457" targetGrade="B" />
+
+	<!-- Destiny Scroll: Enchant Weapon (Grade A) -->
+	<enchant id="33458" targetGrade="A" />
+
+	<!-- Destiny Scroll: Enchant Weapon (Grade S) -->
+	<enchant id="33459" targetGrade="S" />
+
+	<!-- Destiny Scroll: Enchant Armor (Grade D) -->
+	<enchant id="33460" targetGrade="D" />
+
+	<!-- Destiny Scroll: Enchant Armor (Grade C) -->
+	<enchant id="33461" targetGrade="C" />
+
+	<!-- Destiny Scroll: Enchant Armor (Grade B) -->
+	<enchant id="33462" targetGrade="B" />
+
+	<!-- Destiny Scroll: Enchant Armor (Grade A) -->
+	<enchant id="33463" targetGrade="A" />
+
+	<!-- Destiny Scroll: Enchant Armor (Grade S) -->
+	<enchant id="33464" targetGrade="S" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (R-Grade) -->
+	<enchant id="33478" targetGrade="R" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (R-Grade) -->
+	<enchant id="33479" targetGrade="R" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon (R-Grade) - Campaign -->
+	<enchant id="33519" targetGrade="R" />
+
+	<!-- Scroll: Enchant Armor (R-Grade) - Campaign -->
+	<enchant id="33520" targetGrade="R" />
+
+	<!-- Scroll: Enchant Giant's Weapon (D-Grade) - Event -->
+	<enchant id="33806" targetGrade="D" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Weapon (C-Grade) - Event -->
+	<enchant id="33807" targetGrade="C" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Weapon (B-Grade) - Event -->
+	<enchant id="33808" targetGrade="B" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Weapon (A-Grade) - Event -->
+	<enchant id="33809" targetGrade="A" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Weapon (S-Grade) - Event -->
+	<enchant id="33810" targetGrade="S" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Weapon (R-Grade) - Event -->
+	<enchant id="33811" targetGrade="R" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Armor (D-Grade) - Event -->
+	<enchant id="33812" targetGrade="D" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Armor (C-Grade) - Event -->
+	<enchant id="33813" targetGrade="C" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Armor (B-Grade) - Event -->
+	<enchant id="33814" targetGrade="B" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Armor (A-Grade) - Event -->
+	<enchant id="33815" targetGrade="A" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Armor (S-Grade) - Event -->
+	<enchant id="33816" targetGrade="S" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Scroll: Enchant Giant's Armor (R-Grade) - Event -->
+	<enchant id="33817" targetGrade="R" randomEnchantMin="1" randomEnchantMax="3" />
+
+	<!-- Hair Accessory Enchant Scroll - Event -->
+	<enchant id="33818" maxEnchant="10" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (D-Grade) - Event -->
+	<enchant id="33838" targetGrade="D" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (C-Grade) - Event -->
+	<enchant id="33839" targetGrade="C" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (B-Grade) - Event -->
+	<enchant id="33840" targetGrade="B" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (A-Grade) - Event -->
+	<enchant id="33841" targetGrade="A" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
+	<enchant id="33842" targetGrade="S" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Weapon of Destruction (R-Grade) - Event -->
+	<enchant id="33843" targetGrade="R" maxEnchant="15" />
+
+	<!-- Scroll: Enchant Armor of Destruction (D-Grade) - Event -->
+	<enchant id="33844" targetGrade="D" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Armor of Destruction (C-Grade) - Event -->
+	<enchant id="33845" targetGrade="C" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Armor of Destruction (B-Grade) - Event -->
+	<enchant id="33846" targetGrade="B" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Armor of Destruction (A-Grade) - Event -->
+	<enchant id="33847" targetGrade="A" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Armor of Destruction (S-Grade) - Event -->
+	<enchant id="33848" targetGrade="S" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Armor of Destruction (R-Grade) - Event -->
+	<enchant id="33849" targetGrade="R" maxEnchant="6" />
+
+	<!-- Scroll: Enchant Weapon (A-Grade) - Event -->
+	<enchant id="34066" targetGrade="A" />
+
+	<!-- Scroll: Enchant Armor (A-Grade) - Event -->
+	<enchant id="34067" targetGrade="A" />
+
+	<!-- Scroll: Enchant Weapon (B-Grade) - Event -->
+	<enchant id="34068" targetGrade="B" />
+
+	<!-- Scroll: Enchant Armor (B-Grade) - Event -->
+	<enchant id="34069" targetGrade="B" />
+
+	<!-- Scroll: Enchant Weapon (C-Grade) - Event -->
+	<enchant id="34070" targetGrade="C" />
+
+	<!-- Scroll: Enchant Armor (C-Grade) - Event -->
+	<enchant id="34071" targetGrade="C" />
+
+	<!-- Scroll: Enchant Weapon (D-Grade) - Event -->
+	<enchant id="34072" targetGrade="D" />
+
+	<!-- Scroll: Enchant Armor (D-Grade) - Event -->
+	<enchant id="34073" targetGrade="D" />
+
+	<!-- Scroll: Enchant Weapon (S-Grade) - Event -->
+	<enchant id="34074" targetGrade="S" />
+
+	<!-- Scroll: Enchant Armor (S-Grade) - Event -->
+	<enchant id="34075" targetGrade="S" />
+
+	<!-- Scroll: Enchant Weapon (R-Grade) - Event -->
+	<enchant id="34076" targetGrade="R" />
+
+	<!-- Scroll: Enchant Armor (R-Grade) - Event -->
+	<enchant id="34077" targetGrade="R" />
+</list>

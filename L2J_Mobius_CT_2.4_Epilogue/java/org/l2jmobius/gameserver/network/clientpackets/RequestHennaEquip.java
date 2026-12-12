@@ -1,26 +1,36 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
+import java.util.Set;
+
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.data.xml.HennaData;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -28,10 +38,16 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
- * @author Zoey76
+ * Handles the client request to equip a specific {@code Henna} item.<br>
+ * This packet triggers the logic for applying henna effects to the player.<br>
+ * It validates the request and sends back an {@code InventoryUpdate} or {@code ActionFailed} response.
+ * @author Zoey76, Mobius
  */
 public class RequestHennaEquip extends ClientPacket
 {
+	// Symbol makers served by the SymbolMaker script.
+	private static final Set<Integer> SYMBOL_MAKERS = Set.of(31046, 31047, 31048, 31049, 31050, 31051, 31052, 31053, 31264, 31308, 31953);
+	
 	private int _symbolId;
 	
 	@Override
@@ -54,7 +70,14 @@ public class RequestHennaEquip extends ClientPacket
 			return;
 		}
 		
-		if (player.getHennaEmptySlots() == 0)
+		if (!isAtSymbolMaker(player))
+		{
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		
+		final HennaList hennas = player.getHennaList();
+		if (hennas.getEmptySlots() == 0)
 		{
 			player.sendPacket(SystemMessageId.NO_SLOT_EXISTS_TO_DRAW_THE_SYMBOL);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -70,24 +93,44 @@ public class RequestHennaEquip extends ClientPacket
 		}
 		
 		final long count = player.getInventory().getInventoryItemCount(henna.getDyeItemId(), -1);
-		if (henna.isAllowedClass(player.getPlayerClass()) && (count >= henna.getWearCount()) && (player.getAdena() >= henna.getWearFee()) && player.addHenna(henna))
+		final PlayerClass playerClass = player.getPlayerClass();
+		if (henna.isAllowedClass(playerClass) && (count >= henna.getWearCount()) && (player.getAdena() >= henna.getWearFee()) && hennas.add(henna))
 		{
 			player.destroyItemByItemId(ItemProcessType.FEE, henna.getDyeItemId(), henna.getWearCount(), player, true);
+			
+			// Keep the item reference, paying the exact amount destroys the stack.
+			final Item adenaItem = player.getInventory().getAdenaInstance();
 			player.getInventory().reduceAdena(ItemProcessType.FEE, henna.getWearFee(), player, player.getLastFolkNPC());
 			final InventoryUpdate iu = new InventoryUpdate();
-			iu.addModifiedItem(player.getInventory().getAdenaInstance());
+			iu.addItem(adenaItem);
 			player.sendInventoryUpdate(iu);
 			player.sendPacket(SystemMessageId.THE_SYMBOL_HAS_BEEN_ADDED);
 		}
 		else
 		{
 			player.sendPacket(SystemMessageId.THE_SYMBOL_CANNOT_BE_DRAWN);
-			if (!player.isGM() && !henna.isAllowedClass(player.getPlayerClass()))
+			if (!player.isGM() && !henna.isAllowedClass(playerClass))
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Exploit attempt: " + player + " tryed to add a forbidden henna.", GeneralConfig.DEFAULT_PUNISH);
 			}
 			
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 		}
+	}
+	
+	/**
+	 * Checks that the player talks to a symbol maker in reach and is not in the Olympiad, so a crafted packet cannot draw or remove symbols anywhere.
+	 * @param player The {@code Player} sending the henna packet.
+	 * @return {@code true} if the henna request may be handled.
+	 */
+	static boolean isAtSymbolMaker(Player player)
+	{
+		if (player.isInOlympiadMode())
+		{
+			return false;
+		}
+		
+		final Npc npc = player.getLastFolkNPC();
+		return (npc != null) && SYMBOL_MAKERS.contains(npc.getId()) && (npc.canInteract(player) || player.isGM());
 	}
 }

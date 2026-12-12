@@ -31,11 +31,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * Ring Range affect scope implementation. Gathers objects in ring/donut shaped area with start and end range.
+ * This class provides a {@code RingRange} affect scope implementation.<br>
+ * It identifies objects located within a donut-shaped area defined by a start and end range.
  * @author Nik
  */
 public class RingRange implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by a skill within a ring range.<br>
+	 * It filters targets based on distance, visibility, and the skill's limit.<br>
+	 * The provided {@code action} is performed on each valid creature found.
+	 * @param creature The creature casting the skill.
+	 * @param target The center point of the effect area.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -88,6 +98,11 @@ public class RingRange implements IAffectScopeHandler
 		});
 	}
 	
+	/**
+	 * Retrieves the type of affect scope for this handler.<br>
+	 * This method identifies the specific area shape used by the effect.
+	 * @return The {@code AffectScope} enum value representing the ring range.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

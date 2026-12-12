@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00406_PathOfTheElvenKnight;
 
@@ -32,7 +36,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Elven Knight (406)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00406_PathOfTheElvenKnight extends Quest
 {
@@ -94,36 +98,36 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 				{
 					if (player.getPlayerClass() == PlayerClass.ELVEN_KNIGHT)
 					{
-						htmltext = "30327-02a.htm";
+						htmltext = "master_sorius_q0406_02a.htm";
 					}
 					else
 					{
-						htmltext = "30327-02.htm";
+						htmltext = "master_sorius_q0406_02.htm";
 					}
 				}
 				else if (player.getLevel() < MIN_LEVEL)
 				{
-					htmltext = "30327-03.htm";
+					htmltext = "master_sorius_q0406_03.htm";
 				}
 				else if (hasQuestItems(player, ELVEN_KNIGHT_BROOCH))
 				{
-					htmltext = "30327-04.htm";
+					htmltext = "master_sorius_q0406_04.htm";
 				}
 				else
 				{
-					htmltext = "30327-05.htm";
+					htmltext = "master_sorius_q0406_05.htm";
 				}
 				break;
 			}
-			case "30327-06.htm":
+			case "master_sorius_q0406_06.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30317-02.html":
+			case "blacksmith_kluto_q0406_02.html":
 			{
-				takeItems(player, SORIUS_LETTER, 1);
+				takeItems(player, SORIUS_LETTER, -1);
 				if (!hasQuestItems(player, KLUTO_MEMO))
 				{
 					giveItems(player, KLUTO_MEMO, 1);
@@ -132,6 +136,119 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == MASTER_SORIUS)
+			{
+				htmltext = "master_sorius_q0406_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case MASTER_SORIUS:
+				{
+					if (!hasQuestItems(player, KLUTO_BOX))
+					{
+						if (!hasQuestItems(player, TOPAZ_PIECE))
+						{
+							htmltext = "master_sorius_q0406_07.html";
+						}
+						else if (hasQuestItems(player, TOPAZ_PIECE) && (getQuestItemsCount(player, TOPAZ_PIECE) < 20))
+						{
+							htmltext = "master_sorius_q0406_08.html";
+						}
+						else if (!hasAtLeastOneQuestItem(player, KLUTO_MEMO, SORIUS_LETTER) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20))
+						{
+							if (!hasQuestItems(player, SORIUS_LETTER))
+							{
+								giveItems(player, SORIUS_LETTER, 1);
+							}
+							
+							qs.setCond(3, true);
+							htmltext = "master_sorius_q0406_09.html";
+						}
+						else if ((getQuestItemsCount(player, TOPAZ_PIECE) >= 20) && hasAtLeastOneQuestItem(player, SORIUS_LETTER, KLUTO_MEMO))
+						{
+							htmltext = "master_sorius_q0406_11.html";
+						}
+					}
+					else
+					{
+						giveAdena(player, 163800, true);
+						if (!hasQuestItems(player, ELVEN_KNIGHT_BROOCH))
+						{
+							giveItems(player, ELVEN_KNIGHT_BROOCH, 1);
+						}
+						
+						final int level = player.getLevel();
+						if (level >= 20)
+						{
+							addExpAndSp(player, 320534, 23152);
+						}
+						else if (level == 19)
+						{
+							addExpAndSp(player, 456128, 29850);
+						}
+						else
+						{
+							addExpAndSp(player, 591724, 33328);
+						}
+						
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "master_sorius_q0406_10.html";
+					}
+					break;
+				}
+				case BLACKSMITH_KLUTO:
+				{
+					if (!hasQuestItems(player, KLUTO_BOX))
+					{
+						if (hasQuestItems(player, SORIUS_LETTER) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20))
+						{
+							htmltext = "blacksmith_kluto_q0406_01.html";
+						}
+						else if (!hasQuestItems(player, EMERALD_PIECE) && hasQuestItems(player, KLUTO_MEMO) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20))
+						{
+							htmltext = "blacksmith_kluto_q0406_03.html";
+						}
+						else if (hasQuestItems(player, KLUTO_MEMO, EMERALD_PIECE) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20) && (getQuestItemsCount(player, EMERALD_PIECE) < 20))
+						{
+							htmltext = "blacksmith_kluto_q0406_04.html";
+						}
+						else if (hasQuestItems(player, KLUTO_MEMO) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20) && (getQuestItemsCount(player, EMERALD_PIECE) >= 20))
+						{
+							if (!hasQuestItems(player, KLUTO_BOX))
+							{
+								giveItems(player, KLUTO_BOX, 1);
+							}
+							
+							takeItems(player, TOPAZ_PIECE, -1);
+							takeItems(player, EMERALD_PIECE, -1);
+							takeItems(player, KLUTO_MEMO, -1);
+							qs.setCond(6, true);
+							htmltext = "blacksmith_kluto_q0406_05.html";
+						}
+					}
+					else if (hasQuestItems(player, KLUTO_BOX))
+					{
+						htmltext = "blacksmith_kluto_q0406_06.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -165,118 +282,5 @@ public class Q00406_PathOfTheElvenKnight extends Quest
 				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == MASTER_SORIUS)
-			{
-				htmltext = "30327-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case MASTER_SORIUS:
-				{
-					if (!hasQuestItems(player, KLUTO_BOX))
-					{
-						if (!hasQuestItems(player, TOPAZ_PIECE))
-						{
-							htmltext = "30327-07.html";
-						}
-						else if (hasQuestItems(player, TOPAZ_PIECE) && (getQuestItemsCount(player, TOPAZ_PIECE) < 20))
-						{
-							htmltext = "30327-08.html";
-						}
-						else if (!hasAtLeastOneQuestItem(player, KLUTO_MEMO, SORIUS_LETTER) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20))
-						{
-							if (!hasQuestItems(player, SORIUS_LETTER))
-							{
-								giveItems(player, SORIUS_LETTER, 1);
-							}
-							
-							qs.setCond(3, true);
-							htmltext = "30327-09.html";
-						}
-						else if ((getQuestItemsCount(player, TOPAZ_PIECE) >= 20) && hasAtLeastOneQuestItem(player, SORIUS_LETTER, KLUTO_MEMO))
-						{
-							htmltext = "30327-11.html";
-						}
-					}
-					else
-					{
-						giveAdena(player, 163800, true);
-						if (!hasQuestItems(player, ELVEN_KNIGHT_BROOCH))
-						{
-							giveItems(player, ELVEN_KNIGHT_BROOCH, 1);
-						}
-						
-						final int level = player.getLevel();
-						if (level >= 20)
-						{
-							addExpAndSp(player, 320534, 23152);
-						}
-						else if (level == 19)
-						{
-							addExpAndSp(player, 456128, 29850);
-						}
-						else
-						{
-							addExpAndSp(player, 591724, 33328);
-						}
-						
-						qs.exitQuest(false, true);
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30327-10.html";
-					}
-					break;
-				}
-				case BLACKSMITH_KLUTO:
-				{
-					if (!hasQuestItems(player, KLUTO_BOX))
-					{
-						if (hasQuestItems(player, SORIUS_LETTER) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20))
-						{
-							htmltext = "30317-01.html";
-						}
-						else if (!hasQuestItems(player, EMERALD_PIECE) && hasQuestItems(player, KLUTO_MEMO) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20))
-						{
-							htmltext = "30317-03.html";
-						}
-						else if (hasQuestItems(player, KLUTO_MEMO, EMERALD_PIECE) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20) && (getQuestItemsCount(player, EMERALD_PIECE) < 20))
-						{
-							htmltext = "30317-04.html";
-						}
-						else if (hasQuestItems(player, KLUTO_MEMO) && (getQuestItemsCount(player, TOPAZ_PIECE) >= 20) && (getQuestItemsCount(player, EMERALD_PIECE) >= 20))
-						{
-							if (!hasQuestItems(player, KLUTO_BOX))
-							{
-								giveItems(player, KLUTO_BOX, 1);
-							}
-							
-							takeItems(player, TOPAZ_PIECE, -1);
-							takeItems(player, EMERALD_PIECE, -1);
-							takeItems(player, KLUTO_MEMO, 1);
-							qs.setCond(6, true);
-							htmltext = "30317-05.html";
-						}
-					}
-					else if (hasQuestItems(player, KLUTO_BOX))
-					{
-						htmltext = "30317-06.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

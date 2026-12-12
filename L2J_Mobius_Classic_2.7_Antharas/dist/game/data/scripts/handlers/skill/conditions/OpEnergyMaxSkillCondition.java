@@ -24,17 +24,33 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target's current energy is equal to their maximum energy.<br>
+ * This condition is used to validate skill requirements based on {@code energy} stats.
  * @author UnAfraid
  */
 public class OpEnergyMaxSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition that checks for maximum energy.<br>
+	 * It uses the provided {@code StatSet} to determine the required amount.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public OpEnergyMaxSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the caster can use a specific skill based on their current charges.<br>
+	 * This method returns {@code false} if the caster has reached the maximum capacity.<br>
+	 * It also sends a system message to the player when the limit is hit.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if the skill can be used, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

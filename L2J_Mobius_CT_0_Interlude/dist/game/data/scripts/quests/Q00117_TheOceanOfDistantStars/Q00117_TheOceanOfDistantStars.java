@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * The Ocean of Distant Stars (117)
+ */
 public class Q00117_TheOceanOfDistantStars extends Quest
 {
 	// NPCs
@@ -68,55 +71,106 @@ public class Q00117_TheOceanOfDistantStars extends Quest
 		{
 			case "32053-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32055-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "32052-02.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "32053-04.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				break;
 			}
 			case "32076-02.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				giveItems(player, ENGRAVED_HAMMER, 1);
 				break;
 			}
 			case "32053-06.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				break;
 			}
 			case "32052-04.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
 			case "32052-06.htm":
 			{
+				if (!st.isCond(8) || !hasQuestItems(player, GREY_STAR))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				takeItems(player, GREY_STAR, 1);
 				break;
 			}
 			case "32055-04.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, ENGRAVED_HAMMER))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, ENGRAVED_HAMMER, 1);
+				takeItems(player, ENGRAVED_HAMMER, -1);
 				break;
 			}
 			case "32054-03.htm":
 			{
-				addExpAndSp(player, 63591, 0);
+				if (!st.isCond(10))
+				{
+					break;
+				}
+				
+				giveAdena(player, 17647, true);
+				addExpAndSp(player, 107387, 7369);
 				st.exitQuest(false, true);
 				break;
 			}

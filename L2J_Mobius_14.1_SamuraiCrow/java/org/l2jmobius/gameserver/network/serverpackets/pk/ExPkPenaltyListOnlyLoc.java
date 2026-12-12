@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send a list of penalties to the client.<br>
+ * It provides information about specific penalty locations in the game world.
  * @author Mobius
  */
 public class ExPkPenaltyListOnlyLoc extends ServerPacket
@@ -37,6 +39,10 @@ public class ExPkPenaltyListOnlyLoc extends ServerPacket
 	private final int _lastPkTime;
 	private final Set<Player> _players;
 	
+	/**
+	 * Initializes a new instance of {@code ExPkPenaltyListOnlyLoc}.<br>
+	 * This constructor retrieves the last PK time and the set of current PK players from the {@code World}.
+	 */
 	public ExPkPenaltyListOnlyLoc()
 	{
 		_lastPkTime = World.getLastPkTime();

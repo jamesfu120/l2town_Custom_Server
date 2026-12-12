@@ -135,10 +135,10 @@ public class Q00228_TestOfMagus extends Quest
 			{
 				if (hasQuestItems(player, GOLDEN_SEED_3RD))
 				{
-					takeItems(player, LILAC_CHARM, 1);
-					takeItems(player, GOLDEN_SEED_1ST, 1);
-					takeItems(player, GOLDEN_SEED_2ND, 1);
-					takeItems(player, GOLDEN_SEED_3RD, 1);
+					takeItems(player, LILAC_CHARM, -1);
+					takeItems(player, GOLDEN_SEED_1ST, -1);
+					takeItems(player, GOLDEN_SEED_2ND, -1);
+					takeItems(player, GOLDEN_SEED_3RD, -1);
 					giveItems(player, SCORE_OF_ELEMENTS, 1);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -149,7 +149,7 @@ public class Q00228_TestOfMagus extends Quest
 			{
 				if (hasQuestItems(player, RUKALS_LETTER))
 				{
-					takeItems(player, RUKALS_LETTER, 1);
+					takeItems(player, RUKALS_LETTER, -1);
 					giveItems(player, PARINAS_LETTER, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -158,6 +158,11 @@ public class Q00228_TestOfMagus extends Quest
 			}
 			case "30409-03.html":
 			{
+				if (!qs.isStarted() || hasQuestItems(player, SERPENT_CHARM))
+				{
+					break;
+				}
+				
 				giveItems(player, SERPENT_CHARM, 1);
 				htmltext = event;
 				break;
@@ -170,7 +175,7 @@ public class Q00228_TestOfMagus extends Quest
 			}
 			case "30612-02.html":
 			{
-				takeItems(player, PARINAS_LETTER, 1);
+				takeItems(player, PARINAS_LETTER, -1);
 				giveItems(player, LILAC_CHARM, 1);
 				qs.setCond(3, true);
 				htmltext = event;
@@ -472,7 +477,7 @@ public class Q00228_TestOfMagus extends Quest
 								takeItems(player, ENCHANTED_GOLEM_POWDER, -1);
 								takeItems(player, ENCHANTED_IRON_GOLEM_SCRAP, -1);
 								giveItems(player, TONE_OF_EARTH, 1);
-								takeItems(player, SERPENT_CHARM, 1);
+								takeItems(player, SERPENT_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_FIRE, TONE_OF_WATER, TONE_OF_WIND))
 								{
 									qs.setCond(6, true);
@@ -511,7 +516,7 @@ public class Q00228_TestOfMagus extends Quest
 							{
 								takeItems(player, FLAME_CRYSTAL, -1);
 								giveItems(player, TONE_OF_FIRE, 1);
-								takeItems(player, SALAMANDER_CHARM, 1);
+								takeItems(player, SALAMANDER_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_WATER, TONE_OF_WIND, TONE_OF_EARTH))
 								{
 									qs.setCond(6, true);
@@ -543,7 +548,7 @@ public class Q00228_TestOfMagus extends Quest
 								takeItems(player, WYRMS_WINGBONE, -1);
 								takeItems(player, WINDSUS_MANE, -1);
 								giveItems(player, TONE_OF_WIND, 1);
-								takeItems(player, SYLPH_CHARM, 1);
+								takeItems(player, SYLPH_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_WATER, TONE_OF_FIRE, TONE_OF_EARTH))
 								{
 									qs.setCond(6, true);
@@ -582,7 +587,7 @@ public class Q00228_TestOfMagus extends Quest
 							{
 								takeItems(player, DAZZLING_DROP, -1);
 								giveItems(player, TONE_OF_WATER, 1);
-								takeItems(player, UNDINE_CHARM, 1);
+								takeItems(player, UNDINE_CHARM, -1);
 								if (hasQuestItems(player, TONE_OF_FIRE, TONE_OF_WIND, TONE_OF_EARTH))
 								{
 									qs.setCond(6, true);

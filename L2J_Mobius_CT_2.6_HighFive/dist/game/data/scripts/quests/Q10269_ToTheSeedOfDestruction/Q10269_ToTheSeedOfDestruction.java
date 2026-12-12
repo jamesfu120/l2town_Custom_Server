@@ -24,12 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * To the Seed of Destruction (10269)<br>
- * Original Jython script by Kerberos.
- * @author nonom
+ * To the Seed of Destruction (10269)
+ * @author Mobius
  */
 public class Q10269_ToTheSeedOfDestruction extends Quest
 {
@@ -39,6 +37,9 @@ public class Q10269_ToTheSeedOfDestruction extends Quest
 	
 	// Item
 	private static final int INTRODUCTION = 13812;
+	
+	// Misc
+	private static final int MIN_LEVEL = 75;
 	
 	public Q10269_ToTheSeedOfDestruction()
 	{
@@ -52,75 +53,63 @@ public class Q10269_ToTheSeedOfDestruction extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		if ((qs == null) || !qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
-		if (event.equals("32548-05.html"))
+		switch (event)
 		{
-			qs.startQuest();
-			giveItems(player, INTRODUCTION, 1);
+			case "32548-02.htm":
+			case "32548-03.html":
+			case "32548-04.htm":
+			{
+				return event;
+			}
+			case "32548-05.html":
+			{
+				qs.startQuest();
+				giveItems(player, INTRODUCTION, 1);
+				return event;
+			}
 		}
 		
-		return event;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == ALLENOS)
 		{
-			case KEUCEREUS:
+			if (qs.isCompleted())
 			{
-				switch (qs.getState())
-				{
-					case State.CREATED:
-					{
-						htmltext = (player.getLevel() < 75) ? "32548-00.html" : "32548-01.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						htmltext = "32548-06.html";
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = "32548-0a.html";
-						break;
-					}
-				}
-				break;
+				return "32526-02.html";
 			}
-			case ALLENOS:
+			
+			// Allenos wants the introduction in hand before he takes anyone on.
+			if (!qs.isCond(1) || !hasQuestItems(player, INTRODUCTION))
 			{
-				switch (qs.getState())
-				{
-					case State.STARTED:
-					{
-						htmltext = "32526-01.html";
-						giveAdena(player, 29174, true);
-						addExpAndSp(player, 176121, 7671);
-						qs.exitQuest(false, true);
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = "32526-02.html";
-						break;
-					}
-					default:
-					{
-						break;
-					}
-				}
-				break;
+				return getNoQuestMsg(player);
 			}
+			
+			giveAdena(player, 29174, true);
+			addExpAndSp(player, 176121, 17671);
+			qs.exitQuest(false, true);
+			return "32526-01.html";
 		}
 		
-		return htmltext;
+		if (qs.isCompleted())
+		{
+			return "32548-0a.html";
+		}
+		
+		if (qs.isStarted())
+		{
+			return "32548-06.html";
+		}
+		
+		return player.getLevel() < MIN_LEVEL ? "32548-00.html" : "32548-01.htm";
 	}
 }

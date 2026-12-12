@@ -95,6 +95,11 @@ public class Q10950_FiercestFlame extends Quest
 			}
 			case "30573-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

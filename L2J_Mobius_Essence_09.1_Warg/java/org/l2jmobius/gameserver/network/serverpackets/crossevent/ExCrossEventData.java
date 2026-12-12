@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents the data packet sent to clients regarding Cross Event information.<br>
+ * It contains details necessary for displaying event rewards and status to the player.
  * @author Smoto
  */
 public class ExCrossEventData extends ServerPacket
@@ -40,6 +42,11 @@ public class ExCrossEventData extends ServerPacket
 	private final long _resetCostAmount;
 	private final int _displayId;
 	
+	/**
+	 * Initializes a new {@code ExCrossEventData} object.<br>
+	 * This constructor fetches reward lists and event data from the {@code CrossEventManager}.<br>
+	 * It populates the internal fields for regular rewards, advanced rewards, reset costs, and display IDs.
+	 */
 	public ExCrossEventData()
 	{
 		final CrossEventManager manager = CrossEventManager.getInstance();

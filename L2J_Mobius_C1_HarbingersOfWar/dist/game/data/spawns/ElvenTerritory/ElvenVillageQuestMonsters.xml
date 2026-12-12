@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="ElvenVillageQuestMonsters">
-		<npc id="27059" x="25265" y="43581" z="-3592" heading="0" respawnDelay="180" /> <!-- Uoph -->
-		<npc id="27062" x="23048" y="56322" z="-3376" heading="0" respawnDelay="180" /> <!-- Tanukia -->
-		<npc id="27063" x="23007" y="56532" z="-3368" heading="0" respawnDelay="160" /> <!-- Tanukia's Warhound -->
-		<npc id="27063" x="23189" y="56470" z="-3384" heading="0" respawnDelay="160" /> <!-- Tanukia's Warhound -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="quest_0306_001">
+		<territories>
+			<territory name="quest_0306_001" minZ="-3760" maxZ="-3360">
+				<node x="20920" y="41452" />
+				<node x="27528" y="37580" />
+				<node x="28824" y="40800" />
+				<node x="25184" y="43884" />
+				<node x="23028" y="44644" />
+			</territory>
+		</territories>
+		<npc id="27059" count="1" respawnTime="180sec" /> <!-- Uoph -->
+	</spawn>
+	<spawn name="quest_0306_004">
+		<territories>
+			<territory name="quest_0306_004" minZ="-3524" maxZ="-3224">
+				<node x="21244" y="56736" />
+				<node x="22848" y="55824" />
+				<node x="24528" y="57672" />
+				<node x="21888" y="59156" />
+			</territory>
+		</territories>
+		<npc id="27062" count="1" respawnTime="180sec" /> <!-- Tanukia -->
 	</spawn>
 </list>

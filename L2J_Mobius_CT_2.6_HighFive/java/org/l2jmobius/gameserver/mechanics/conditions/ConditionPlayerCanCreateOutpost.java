@@ -30,18 +30,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Player Can Create Outpost condition implementation.
+ * This class checks if a {@code Player} meets the requirements to create an outpost.<br>
+ * It validates specific game mechanics and conditions for the creation process.
  * @author Adry_85
  */
 public class ConditionPlayerCanCreateOutpost extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new instance of the {@code ConditionPlayerCanCreateOutpost} condition.<br>
+	 * This sets whether a player is allowed to create an outpost.
+	 * @param value The boolean state determining if creation is permitted.
+	 */
 	public ConditionPlayerCanCreateOutpost(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets all requirements to create an outpost.<br>
+	 * This method validates player status, clan leadership, and location constraints.
+	 * @param effector The {@code Creature} attempting the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

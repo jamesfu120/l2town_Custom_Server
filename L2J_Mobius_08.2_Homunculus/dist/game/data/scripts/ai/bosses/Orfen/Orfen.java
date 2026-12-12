@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Orfen's AI
+ * This class handles the AI logic for the {@code Orfen} grand boss.<br>
+ * It manages spawn cycles, minion behavior, and teleport mechanics based on health thresholds.
  * @author Emperorc, Mobius
  */
 public class Orfen extends Script
@@ -76,6 +77,12 @@ public class Orfen extends Script
 	
 	private static Set<Attackable> _minions = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Private constructor for the {@code Orfen} class.<br>
+	 * Initializes boss IDs and faction relations.<br>
+	 * Sets up the initial spawn state based on current status.<br>
+	 * Handles immediate respawn or timer initialization.
+	 */
 	private Orfen()
 	{
 		addAttackId(ORFEN, ARIMA, ARIMUS);
@@ -93,7 +100,7 @@ public class Orfen extends Script
 			// The unlock time has not yet expired.
 			if (temp > 0)
 			{
-				startQuestTimer("orfen_unlock", temp, null, null);
+				startScriptTimer("orfen_unlock", temp);
 			}
 			else
 			{
@@ -101,8 +108,7 @@ public class Orfen extends Script
 				final GrandBoss orfen = (GrandBoss) addSpawn(ORFEN, SPAWN_LOCATION, false, 0);
 				GrandBossManager.getInstance().setStatus(ORFEN, ALIVE);
 				spawnBoss(orfen);
-				cancelQuestTimer("DISTANCE_CHECK", orfen, null);
-				startQuestTimer("DISTANCE_CHECK", 5000, orfen, null, true);
+				startScriptTimer("DISTANCE_CHECK", 5000, orfen, true);
 			}
 		}
 		else
@@ -116,37 +122,19 @@ public class Orfen extends Script
 			final GrandBoss orfen = (GrandBoss) addSpawn(ORFEN, loc_x, loc_y, loc_z, heading, false, 0);
 			orfen.setCurrentHpMp(hp, mp);
 			spawnBoss(orfen);
-			cancelQuestTimer("DISTANCE_CHECK", orfen, null);
-			startQuestTimer("DISTANCE_CHECK", 5000, orfen, null, true);
+			startScriptTimer("DISTANCE_CHECK", 5000, orfen, true);
 		}
 	}
 	
-	public void spawnBoss(GrandBoss npc)
-	{
-		GrandBossManager.getInstance().addBoss(npc);
-		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-		
-		// Spawn minions
-		final int x = npc.getX();
-		final int y = npc.getY();
-		Attackable mob;
-		mob = addSpawn(ARIMA, x + 100, y + 100, npc.getZ(), 0, false, 0).asAttackable();
-		mob.setIsRaidMinion(true);
-		_minions.add(mob);
-		mob = addSpawn(ARIMA, x + 100, y - 100, npc.getZ(), 0, false, 0).asAttackable();
-		mob.setIsRaidMinion(true);
-		_minions.add(mob);
-		mob = addSpawn(ARIMA, x - 100, y + 100, npc.getZ(), 0, false, 0).asAttackable();
-		mob.setIsRaidMinion(true);
-		_minions.add(mob);
-		mob = addSpawn(ARIMA, x - 100, y - 100, npc.getZ(), 0, false, 0).asAttackable();
-		mob.setIsRaidMinion(true);
-		_minions.add(mob);
-		startQuestTimer("check_minion_loc", 10000, npc, null, true);
-	}
-	
+	/**
+	 * Handles specific logic for various boss events.<br>
+	 * This method processes actions like spawning the boss, checking positions, and managing minions.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -155,8 +143,7 @@ public class Orfen extends Script
 				final GrandBoss orfen = (GrandBoss) addSpawn(ORFEN, SPAWN_LOCATION, false, 0);
 				GrandBossManager.getInstance().setStatus(ORFEN, ALIVE);
 				spawnBoss(orfen);
-				cancelQuestTimer("DISTANCE_CHECK", orfen, null);
-				startQuestTimer("DISTANCE_CHECK", 5000, orfen, null, true);
+				startScriptTimer("DISTANCE_CHECK", 5000, orfen, true);
 				break;
 			}
 			case "check_minion_loc":
@@ -193,7 +180,7 @@ public class Orfen extends Script
 			{
 				if ((npc == null) || npc.isDead())
 				{
-					cancelQuestTimers("DISTANCE_CHECK");
+					cancelScriptTimers("DISTANCE_CHECK");
 				}
 				else if (npc.calculateDistance2D(npc.getSpawn()) > 10000)
 				{
@@ -203,10 +190,49 @@ public class Orfen extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Spawns the boss into the game world.<br>
+	 * Registers the {@code GrandBoss} with the manager and plays a sound.<br>
+	 * This method also spawns four minions around the boss location.<br>
+	 * It starts timers to monitor both the boss and minion positions.
+	 * @param npc The {@code GrandBoss} instance to spawn.
+	 */
+	public void spawnBoss(GrandBoss npc)
+	{
+		GrandBossManager.getInstance().addBoss(npc);
+		final int x = npc.getX();
+		final int y = npc.getY();
+		final int z = npc.getZ();
+		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), x, y, z));
+		
+		// Spawn minions
+		Attackable mob;
+		mob = addSpawn(ARIMA, x + 100, y + 100, z, 0, false, 0).asAttackable();
+		mob.setIsRaidMinion(true);
+		_minions.add(mob);
+		mob = addSpawn(ARIMA, x + 100, y - 100, z, 0, false, 0).asAttackable();
+		mob.setIsRaidMinion(true);
+		_minions.add(mob);
+		mob = addSpawn(ARIMA, x - 100, y + 100, z, 0, false, 0).asAttackable();
+		mob.setIsRaidMinion(true);
+		_minions.add(mob);
+		mob = addSpawn(ARIMA, x - 100, y - 100, z, 0, false, 0).asAttackable();
+		mob.setIsRaidMinion(true);
+		_minions.add(mob);
+		startScriptTimer("check_minion_loc", 10000, npc, true);
+	}
+	
+	/**
+	 * Handles specific faction-based interactions between NPCs.<br>
+	 * This method triggers special skills or behaviors based on which NPC calls another.<br>
+	 * It checks for specific IDs to perform healing or attacking actions.
+	 * @param npc The {@code Npc} that will perform the action.
+	 * @param caller The {@code Npc} that initiated the call.
+	 * @param attacker The {@code Player} who is currently attacking.
+	 * @param isSummon A boolean indicating if the action involves a summon.
+	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
 	{
@@ -239,6 +265,14 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It checks health thresholds to trigger teleportation or healing skills.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -321,6 +355,13 @@ public class Orfen extends Script
 		}
 	}
 	
+	/**
+	 * Checks if the {@code Npc} is currently allowed to use skills.<br>
+	 * It returns {@code false} if the {@code Npc} is already casting a skill.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param npc The {@code Npc} instance to check.
+	 * @return {@code true} if the {@code Npc} can cast skills, or {@code false} otherwise.
+	 */
 	private boolean manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow())
@@ -331,10 +372,19 @@ public class Orfen extends Script
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method updates the boss status and schedules the next respawn time.<br>
+	 * It also manages quest timers and minion spawning states.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == ORFEN)
+		final int npcId = npc.getId();
+		if (npcId == ORFEN)
 		{
 			npc.broadcastPacket(new PlaySound(1, "BS02_D", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
 			GrandBossManager.getInstance().setStatus(ORFEN, DEAD);
@@ -342,26 +392,31 @@ public class Orfen extends Script
 			// Calculate Min and Max respawn times randomly.
 			long respawnTime = GrandBossConfig.ORFEN_SPAWN_INTERVAL + getRandom(-GrandBossConfig.ORFEN_SPAWN_RANDOM, GrandBossConfig.ORFEN_SPAWN_RANDOM);
 			respawnTime *= 3600000;
-			startQuestTimer("orfen_unlock", respawnTime, null, null);
+			startScriptTimer("orfen_unlock", respawnTime);
 			
 			// Also save the respawn time so that the info is maintained past reboots.
 			final StatSet info = GrandBossManager.getInstance().getStatSet(ORFEN);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(ORFEN, info);
-			cancelQuestTimer("check_minion_loc", npc, null);
-			startQuestTimer("despawn_minions", 20000, null, null);
-			cancelQuestTimers("spawn_minion");
+			cancelScriptTimer("check_minion_loc", npc);
+			startScriptTimer("despawn_minions", 20000);
+			cancelScriptTimers("spawn_minion");
 			
 			// Stop distance check task.
-			cancelQuestTimers("DISTANCE_CHECK");
+			cancelScriptTimers("DISTANCE_CHECK");
 		}
-		else if ((GrandBossManager.getInstance().getStatus(ORFEN) == ALIVE) && (npc.getId() == ARIMA))
+		else if ((GrandBossManager.getInstance().getStatus(ORFEN) == ALIVE) && (npcId == ARIMA))
 		{
 			_minions.remove(npc);
-			startQuestTimer("spawn_minion", 360000, npc, null);
+			startScriptTimer("spawn_minion", 360000, npc);
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Orfen} class.<br>
+	 * It initializes a new instance of the {@code Orfen} handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Orfen();

@@ -23,8 +23,8 @@ package org.l2jmobius.gameserver.network;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
- * Blowfish key generator for GameServer sessions.<br>
- * Returns a new array of 16 bytes: 8 random + 8 fixed suffix.
+ * This class generates Blowfish keys for {@code GameServer} sessions.<br>
+ * It returns a new byte array of length {@code 16} consisting of {@code 8} random bytes and {@code 8} fixed suffix bytes.
  * @author BazookaRpm
  */
 public class BlowFishKeygen
@@ -44,13 +44,19 @@ public class BlowFishKeygen
 		(byte) 0x97
 	};
 	
+	/**
+	 * Private constructor for the {@code BlowFishKeygen} class.<br>
+	 * This prevents other classes from creating new instances of this utility.
+	 */
 	private BlowFishKeygen()
 	{
 	}
 	
 	/**
-	 * Generate a key Blowfish of 16 bytes.
-	 * @return new array with 8 random bytes followed by the fixed suffix
+	 * Generates a random encryption key for game sessions.<br>
+	 * This method creates a {@code byte[]} of 16 bytes.<br>
+	 * The first 8 bytes are random and the last 8 bytes are fixed.
+	 * @return A new {@code byte[]} containing the generated key.
 	 */
 	public static byte[] getRandomKey()
 	{

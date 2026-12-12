@@ -66,7 +66,7 @@ public class Q00170_DangerousSeduction extends Quest
 			return null;
 		}
 		
-		if (event.equalsIgnoreCase("30305-04.htm"))
+		if (event.equalsIgnoreCase("30305-04.htm") && qs.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

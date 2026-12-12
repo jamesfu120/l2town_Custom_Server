@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestUI;
 
 /**
+ * This packet is sent by the client to request the opening of an exceptional quest user interface.<br>
+ * It allows the player to view specific quest details or progress through a special quest line.
  * @author Magik
  */
 public class RequestExQuestUI extends ClientPacket

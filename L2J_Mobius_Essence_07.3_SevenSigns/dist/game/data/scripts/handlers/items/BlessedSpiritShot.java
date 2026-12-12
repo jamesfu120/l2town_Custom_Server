@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.item.Weapon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -36,8 +37,22 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
+/**
+ * Handles the logic for the {@code BlessedSpiritShot} item.<br>
+ * This class processes the special effects and actions triggered when using this specific item.<br>
+ * It ensures that the correct skills or mechanics are executed on the target.
+ */
 public class BlessedSpiritShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Blessed SpiritShot item.<br>
+	 * This method validates requirements such as weapon grade and charges the shot.<br>
+	 * It also handles item consumption and visual effects.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -91,15 +106,16 @@ public class BlessedSpiritShot implements IItemHandler
 		player.chargeShot(ShotType.BLESSED_SPIRITSHOTS);
 		
 		// Send message to client.
-		if (!player.getAutoSoulShot().contains(item.getId()))
+		if (!player.getAutoSoulShot().contains(itemId))
 		{
 			player.sendPacket(SystemMessageId.YOUR_SPIRITSHOT_HAS_BEEN_ENABLED);
 		}
 		
 		// Visual effect change if player has equipped Sapphire level 3 or higher.
-		if (player.getActiveShappireJewel() != null)
+		final BroochJewel sapphire = player.getActiveSapphireJewel();
+		if (sapphire != null)
 		{
-			player.broadcastSkillPacket(new MagicSkillUse(player, player, player.getActiveShappireJewel().getSkillId(), player.getActiveShappireJewel().getSkillLevel(), 0, 0), player);
+			player.broadcastSkillPacket(new MagicSkillUse(player, player, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), player);
 		}
 		else
 		{
@@ -109,6 +125,14 @@ public class BlessedSpiritShot implements IItemHandler
 		return true;
 	}
 	
+	/**
+	 * Handles the logic for a summon using a spirit shot item.<br>
+	 * It checks if the user is a {@code Player} with an active pet or servitor.<br>
+	 * The method validates item counts and charges the shots for all available summons.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used by the summon.
+	 * @return {@code true} if the shot was successfully charged, {@code false} otherwise.
+	 */
 	private boolean summonUseItem(Playable playable, Item item)
 	{
 		if (!playable.isPlayer())
@@ -199,9 +223,10 @@ public class BlessedSpiritShot implements IItemHandler
 			pet.chargeShot(shotType);
 			
 			// Visual effect change if player has equipped Sapphire level 3 or higher.
-			if (activeOwner.getActiveShappireJewel() != null)
+			final BroochJewel sapphire = activeOwner.getActiveSapphireJewel();
+			if (sapphire != null)
 			{
-				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, activeOwner.getActiveShappireJewel().getSkillId(), activeOwner.getActiveShappireJewel().getSkillLevel(), 0, 0), pet);
+				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), pet);
 			}
 			else
 			{
@@ -217,9 +242,10 @@ public class BlessedSpiritShot implements IItemHandler
 				s.chargeShot(shotType);
 				
 				// Visual effect change if player has equipped Sapphire level 3 or higher.
-				if (activeOwner.getActiveShappireJewel() != null)
+				final BroochJewel sapphire = activeOwner.getActiveSapphireJewel();
+				if (sapphire != null)
 				{
-					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, activeOwner.getActiveShappireJewel().getSkillId(), activeOwner.getActiveShappireJewel().getSkillLevel(), 0, 0), s);
+					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), s);
 				}
 				else
 				{

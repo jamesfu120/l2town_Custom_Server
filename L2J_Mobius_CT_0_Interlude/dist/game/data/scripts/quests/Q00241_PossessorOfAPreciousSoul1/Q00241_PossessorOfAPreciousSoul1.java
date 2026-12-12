@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Possessor Of A PreciousSoul part 1 (241)
+ */
 public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 {
 	// NPCs
@@ -97,96 +100,96 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 		}
 		
 		// Talien
-		if (event.equalsIgnoreCase("31739-03.htm"))
+		if (event.equalsIgnoreCase("31739-03.htm") && st.isCreated() && player.isSubClassActive() && (player.getLevel() >= 50))
 		{
 			st.startQuest();
 		}
-		else if (event.equalsIgnoreCase("31739-07.htm"))
+		else if (event.equalsIgnoreCase("31739-07.htm") && st.isCond(4) && hasQuestItems(player, LEGEND_OF_SEVENTEEN))
 		{
 			st.setCond(5);
-			takeItems(player, LEGEND_OF_SEVENTEEN, 1);
+			takeItems(player, LEGEND_OF_SEVENTEEN, -1);
 		}
-		else if (event.equalsIgnoreCase("31739-10.htm"))
+		else if (event.equalsIgnoreCase("31739-10.htm") && st.isCond(8) && hasQuestItems(player, ECHO_CRYSTAL))
 		{
 			st.setCond(9);
-			takeItems(player, ECHO_CRYSTAL, 1);
+			takeItems(player, ECHO_CRYSTAL, -1);
 		}
-		else if (event.equalsIgnoreCase("31739-13.htm"))
+		else if (event.equalsIgnoreCase("31739-13.htm") && st.isCond(10) && hasQuestItems(player, POETRY_BOOK))
 		{
 			st.setCond(11);
-			takeItems(player, POETRY_BOOK, 1);
+			takeItems(player, POETRY_BOOK, -1);
 		}
 		// Gabrielle
-		else if (event.equalsIgnoreCase("30753-02.htm"))
+		else if (event.equalsIgnoreCase("30753-02.htm") && st.isCond(1))
 		{
 			st.setCond(2);
 		}
 		// Gilmore
-		else if (event.equalsIgnoreCase("30754-02.htm"))
+		else if (event.equalsIgnoreCase("30754-02.htm") && st.isCond(2))
 		{
 			st.setCond(3);
 		}
 		// Kantabilon
-		else if (event.equalsIgnoreCase("31042-02.htm"))
+		else if (event.equalsIgnoreCase("31042-02.htm") && st.isCond(5))
 		{
 			st.setCond(6);
 		}
-		else if (event.equalsIgnoreCase("31042-05.htm"))
+		else if (event.equalsIgnoreCase("31042-05.htm") && st.isCond(7) && (getQuestItemsCount(player, MALRUK_SUCCUBUS_CLAW) >= 10))
 		{
 			st.setCond(8);
 			takeItems(player, MALRUK_SUCCUBUS_CLAW, 10);
 			giveItems(player, ECHO_CRYSTAL, 1);
 		}
 		// Stedmiel
-		else if (event.equalsIgnoreCase("30692-02.htm"))
+		else if (event.equalsIgnoreCase("30692-02.htm") && st.isCond(9))
 		{
 			st.setCond(10);
 			giveItems(player, POETRY_BOOK, 1);
 		}
 		// Virgil
-		else if (event.equalsIgnoreCase("31742-02.htm"))
+		else if (event.equalsIgnoreCase("31742-02.htm") && st.isCond(11))
 		{
 			st.setCond(12);
 		}
-		else if (event.equalsIgnoreCase("31742-05.htm"))
+		else if (event.equalsIgnoreCase("31742-05.htm") && st.isCond(17))
 		{
 			st.setCond(18);
 		}
 		// Ogmar
-		else if (event.equalsIgnoreCase("31744-02.htm"))
+		else if (event.equalsIgnoreCase("31744-02.htm") && st.isCond(12))
 		{
 			st.setCond(13);
 		}
 		// Rahorakti
-		else if (event.equalsIgnoreCase("31336-02.htm"))
+		else if (event.equalsIgnoreCase("31336-02.htm") && st.isCond(13))
 		{
 			st.setCond(14);
 		}
-		else if (event.equalsIgnoreCase("31336-05.htm"))
+		else if (event.equalsIgnoreCase("31336-05.htm") && st.isCond(15) && (getQuestItemsCount(player, CRIMSON_MOSS) >= 5))
 		{
 			st.setCond(16);
 			takeItems(player, CRIMSON_MOSS, 5);
 			giveItems(player, RAHORAKTIS_MEDICINE, 1);
 		}
 		// Kassandra
-		else if (event.equalsIgnoreCase("31743-02.htm"))
+		else if (event.equalsIgnoreCase("31743-02.htm") && st.isCond(16) && hasQuestItems(player, RAHORAKTIS_MEDICINE))
 		{
 			st.setCond(17);
-			takeItems(player, RAHORAKTIS_MEDICINE, 1);
+			takeItems(player, RAHORAKTIS_MEDICINE, -1);
 		}
 		// Caradine
-		else if (event.equalsIgnoreCase("31740-02.htm"))
+		else if (event.equalsIgnoreCase("31740-02.htm") && st.isCond(18))
 		{
 			st.setCond(19);
 		}
-		else if (event.equalsIgnoreCase("31740-05.htm"))
+		else if (event.equalsIgnoreCase("31740-05.htm") && st.isCond(19))
 		{
 			giveItems(player, VIRGILS_LETTER, 1);
 			addExpAndSp(player, 263043, 0);
 			st.exitQuest(false);
 		}
 		// Noel
-		else if (event.equalsIgnoreCase("31272-02.htm"))
+		else if (event.equalsIgnoreCase("31272-02.htm") && st.isStarted())
 		{
 			st.setCond(20);
 		}
@@ -484,7 +487,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if ((MALRUK_SUCCUBUS_CLAW_CHANCE >= getRandom(100)) && (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) < 10))
 				{
 					giveItems(partyMember, MALRUK_SUCCUBUS_CLAW, 1);
-					if (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) == 10)
+					if (getQuestItemsCount(partyMember, MALRUK_SUCCUBUS_CLAW) >= 10)
 					{
 						st.setCond(7, true);
 					}
@@ -511,7 +514,7 @@ public class Q00241_PossessorOfAPreciousSoul1 extends Quest
 				if ((CRIMSON_MOSS_CHANCE >= getRandom(100)) && (getQuestItemsCount(partyMember, CRIMSON_MOSS) < 5))
 				{
 					giveItems(partyMember, CRIMSON_MOSS, 1);
-					if (getQuestItemsCount(partyMember, CRIMSON_MOSS) == 5)
+					if (getQuestItemsCount(partyMember, CRIMSON_MOSS) >= 5)
 					{
 						st.setCond(15, true);
 					}

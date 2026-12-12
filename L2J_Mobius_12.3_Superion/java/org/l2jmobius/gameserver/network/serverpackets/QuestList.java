@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available quests.<br>
+ * It contains information regarding the current quest status for the player.
  * @author Mobius
  */
 public class QuestList extends ServerPacket
@@ -37,6 +39,12 @@ public class QuestList extends ServerPacket
 	private final List<QuestState> _activeQuests;
 	private final byte[] _oneTimeQuestMask;
 	
+	/**
+	 * Creates a new {@code QuestList} for a specific player.<br>
+	 * This method initializes the active quests and one-time quest masks.<br>
+	 * It filters all quest states belonging to the provided {@code Player}.
+	 * @param player The {@code Player} whose quest data will be loaded.
+	 */
 	public QuestList(Player player)
 	{
 		_activeQuests = new ArrayList<>();

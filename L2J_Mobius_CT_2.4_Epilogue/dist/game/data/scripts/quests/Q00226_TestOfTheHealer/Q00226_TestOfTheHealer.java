@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00226_TestOfTheHealer;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The Healer(226)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00226_TestOfTheHealer extends Quest
 {
@@ -214,7 +218,7 @@ public class Q00226_TestOfTheHealer extends Quest
 			{
 				if (hasQuestItems(player, PICTURE_OF_WINDY))
 				{
-					takeItems(player, PICTURE_OF_WINDY, 1);
+					takeItems(player, PICTURE_OF_WINDY, -1);
 					giveItems(player, WINDYS_PEBBLES, 1);
 					qs.setCond(8, true);
 					npc.deleteMe();
@@ -224,13 +228,13 @@ public class Q00226_TestOfTheHealer extends Quest
 			}
 			case "30665-02.html":
 			{
-				if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) == 4)
+				if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) >= 4)
 				{
 					giveItems(player, CRISTINAS_LETTER, 1);
-					takeItems(player, SECRET_LETTER1, 1);
-					takeItems(player, SECRET_LETTER2, 1);
-					takeItems(player, SECRET_LETTER3, 1);
-					takeItems(player, SECRET_LETTER4, 1);
+					takeItems(player, SECRET_LETTER1, -1);
+					takeItems(player, SECRET_LETTER2, -1);
+					takeItems(player, SECRET_LETTER3, -1);
+					takeItems(player, SECRET_LETTER4, -1);
 					qs.setMemoState(9);
 					qs.setCond(22, true);
 					htmltext = event;
@@ -242,7 +246,7 @@ public class Q00226_TestOfTheHealer extends Quest
 				if (qs.isMemoState(6))
 				{
 					qs.setCond(11);
-					takeItems(player, ORDER_OF_SORIUS, 1);
+					takeItems(player, ORDER_OF_SORIUS, -1);
 					addSpawn(npc, LERO_LIZARDMAN_AGENT, npc, true, 200000);
 					addSpawn(npc, LERO_LIZARDMAN_AGENT, npc, true, 200000);
 					addSpawn(npc, LERO_LIZARDMAN_LEADER, npc, true, 200000);
@@ -361,7 +365,7 @@ public class Q00226_TestOfTheHealer extends Quest
 						{
 							giveAdena(player, 266980, true);
 							giveItems(player, MARK_OF_HEALER, 1);
-							addExpAndSp(player, 1476566, 101324);
+							addExpAndSp(player, 738283, 50662);
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
 							htmltext = "30473-06.html";
@@ -386,7 +390,7 @@ public class Q00226_TestOfTheHealer extends Quest
 					{
 						if (hasQuestItems(player, CRISTINAS_LETTER))
 						{
-							takeItems(player, CRISTINAS_LETTER, 1);
+							takeItems(player, CRISTINAS_LETTER, -1);
 							qs.setMemoState(10);
 							qs.setCond(23, true);
 							htmltext = "30327-03.html";
@@ -424,7 +428,7 @@ public class Q00226_TestOfTheHealer extends Quest
 					}
 					else if (memoState == 2)
 					{
-						takeItems(player, REPORT_OF_PERRIN, 1);
+						takeItems(player, REPORT_OF_PERRIN, -1);
 						qs.setMemoState(3);
 						qs.setCond(4, true);
 						htmltext = "30428-03.html";
@@ -451,7 +455,7 @@ public class Q00226_TestOfTheHealer extends Quest
 						else if (hasQuestItems(player, WINDYS_PEBBLES))
 						{
 							giveItems(player, GOLDEN_STATUE, 1);
-							takeItems(player, WINDYS_PEBBLES, 1);
+							takeItems(player, WINDYS_PEBBLES, -1);
 							qs.setMemoState(5);
 							htmltext = "30658-06.html";
 						}
@@ -553,7 +557,7 @@ public class Q00226_TestOfTheHealer extends Quest
 							npc.deleteMe();
 							htmltext = "30661-03.html";
 						}
-						else if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) == 4)
+						else if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) >= 4)
 						{
 							qs.setCond(20, true);
 							htmltext = "30661-04.html";
@@ -623,7 +627,7 @@ public class Q00226_TestOfTheHealer extends Quest
 				}
 				case SAINT_KRISTINA:
 				{
-					if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) == 4)
+					if ((getQuestItemsCount(player, SECRET_LETTER1) + getQuestItemsCount(player, SECRET_LETTER2) + getQuestItemsCount(player, SECRET_LETTER3) + getQuestItemsCount(player, SECRET_LETTER4)) >= 4)
 					{
 						htmltext = "30665-01.html";
 					}

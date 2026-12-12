@@ -26,21 +26,34 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerIsClanLeader.
+ * Checks if a {@code Player} is the leader of their current clan.<br>
+ * This condition returns {@code true} if the player holds the leader rank.<br>
+ * It is used to restrict actions or requirements to clan leaders only.
  */
 public class ConditionPlayerIsClanLeader extends Condition
 {
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player is clan leader.
-	 * @param value the value
+	 * Creates a new instance of {@code ConditionPlayerIsClanLeader}.<br>
+	 * This condition checks if a player is the leader of their clan.<br>
+	 * The required state is determined by the provided boolean value.
+	 * @param value the boolean value to set for this condition
 	 */
 	public ConditionPlayerIsClanLeader(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is a clan leader.<br>
+	 * This method verifies the condition against the internal value of this instance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

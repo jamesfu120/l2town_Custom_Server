@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00354_ConquestOfAlligatorIsland;
 
@@ -26,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Conquest of Alligator Island (354)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00354_ConquestOfAlligatorIsland extends Quest
 {
@@ -76,14 +80,14 @@ public class Q00354_ConquestOfAlligatorIsland extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30895-04.html":
-			case "30895-05.html":
-			case "30895-09.html":
+			case "warehouse_keeper_kluck_q0354_04.html":
+			case "warehouse_keeper_kluck_q0354_04a.html":
+			case "warehouse_keeper_kluck_q0354_07.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30895-02.html":
+			case "warehouse_keeper_kluck_q0354_03.html":
 			{
 				qs.startQuest();
 				htmltext = event;
@@ -96,21 +100,21 @@ public class Q00354_ConquestOfAlligatorIsland extends Quest
 				{
 					giveAdena(player, (count * 220) + 10700, true);
 					takeItems(player, ALLIGATOR_TOOTH, -1);
-					htmltext = "30895-06.html";
+					htmltext = "warehouse_keeper_kluck_q0354_06b.html";
 				}
 				else if (count > 0)
 				{
 					giveAdena(player, (count * 220) + 3100, true);
 					takeItems(player, ALLIGATOR_TOOTH, -1);
-					htmltext = "30895-07.html";
+					htmltext = "warehouse_keeper_kluck_q0354_06a.html";
 				}
 				else
 				{
-					htmltext = "30895-08.html";
+					htmltext = "warehouse_keeper_kluck_q0354_06.html";
 				}
 				break;
 			}
-			case "30895-10.html":
+			case "warehouse_keeper_kluck_q0354_08.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
@@ -123,11 +127,11 @@ public class Q00354_ConquestOfAlligatorIsland extends Quest
 				{
 					giveItems(player, PIRATES_TREASURE_MAP, 1);
 					takeItems(player, MYSTERIOUS_MAP_PIECE, 10);
-					htmltext = "30895-13.html";
+					htmltext = "warehouse_keeper_kluck_q0354_10.html";
 				}
 				else if (count > 0)
 				{
-					htmltext = "30895-12.html";
+					htmltext = "warehouse_keeper_kluck_q0354_09.html";
 				}
 				break;
 			}
@@ -137,41 +141,44 @@ public class Q00354_ConquestOfAlligatorIsland extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-		if (qs != null)
-		{
-			final int npcId = npc.getId();
-			final Double mob1Chance = MOB1.get(npcId);
-			if (mob1Chance != null)
-			{
-				giveItemRandomly(player, npc, ALLIGATOR_TOOTH, 1, 0, mob1Chance, true);
-			}
-			else
-			{
-				final int itemCount = ((getRandom(100) < MOB2.get(npcId)) ? 2 : 1);
-				giveItemRandomly(player, npc, ALLIGATOR_TOOTH, itemCount, 0, 1, true);
-			}
-			
-			giveItemRandomly(player, npc, MYSTERIOUS_MAP_PIECE, 1, 0, 0.1, false);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		if (qs.isCreated())
 		{
-			htmltext = ((player.getLevel() >= MIN_LEVEL) ? "30895-01.htm" : "30895-03.html");
+			htmltext = ((player.getLevel() >= MIN_LEVEL) ? "warehouse_keeper_kluck_q0354_02.htm" : "warehouse_keeper_kluck_q0354_01.html");
 		}
 		else if (qs.isStarted())
 		{
-			htmltext = (hasQuestItems(player, MYSTERIOUS_MAP_PIECE) ? "30895-11.html" : "30895-04.html");
+			htmltext = (hasQuestItems(player, MYSTERIOUS_MAP_PIECE) ? "warehouse_keeper_kluck_q0354_05.html" : "warehouse_keeper_kluck_q0354_04.html");
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		// The draw picks who the teeth belong to, so the reward follows it rather than the killer.
+		final Player rewarded = qs.getPlayer();
+		final int npcId = npc.getId();
+		final Double mob1Chance = MOB1.get(npcId);
+		if (mob1Chance != null)
+		{
+			giveItemRandomly(rewarded, npc, ALLIGATOR_TOOTH, 1, 0, mob1Chance, true);
+		}
+		else
+		{
+			giveItemRandomly(rewarded, npc, ALLIGATOR_TOOTH, (getRandom(100) < MOB2.get(npcId)) ? 2 : 1, 0, 1, true);
+		}
+		
+		giveItemRandomly(rewarded, npc, MYSTERIOUS_MAP_PIECE, 1, 0, 0.1, false);
 	}
 }

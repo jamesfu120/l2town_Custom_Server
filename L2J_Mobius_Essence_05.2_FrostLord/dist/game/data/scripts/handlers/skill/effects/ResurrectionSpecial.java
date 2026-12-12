@@ -30,7 +30,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Resurrection Special effect implementation.
+ * Handles the special effects for resurrection skills.<br>
+ * This class manages how the {@code Resurrection} mechanic behaves when triggered.<br>
+ * It extends {@code AbstractEffect} to provide specific logic for this skill type.
  * @author Zealar
  */
 public class ResurrectionSpecial extends AbstractEffect
@@ -41,6 +43,13 @@ public class ResurrectionSpecial extends AbstractEffect
 	private final int _cpPercent;
 	private final Set<Integer> _instanceId;
 	
+	/**
+	 * Creates a new {@code ResurrectionSpecial} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets power, health, mana, and cp percentages.<br>
+	 * It also parses instance IDs if they are provided.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public ResurrectionSpecial(StatSet params)
 	{
 		_power = params.getInt("power", 0);
@@ -63,18 +72,36 @@ public class ResurrectionSpecial extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this special effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.RESURRECTION_SPECIAL;
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * This value identifies specific properties of the {@code ResurrectionSpecial} effect.
+	 * @return The bitmask associated with {@code EffectFlag.RESURRECTION_SPECIAL}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.RESURRECTION_SPECIAL.getMask();
 	}
 	
+	/**
+	 * This method is called when the effect expires.<br>
+	 * It handles the logic for reviving a player or their pet.<br>
+	 * The action only occurs if specific conditions are met.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

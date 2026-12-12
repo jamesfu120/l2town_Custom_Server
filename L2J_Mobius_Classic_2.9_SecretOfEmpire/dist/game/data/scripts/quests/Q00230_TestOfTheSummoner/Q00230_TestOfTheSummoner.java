@@ -171,29 +171,6 @@ public class Q00230_TestOfTheSummoner extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		switch (event)
-		{
-			case "DESPAWN":
-			{
-				npc.deleteMe();
-				break;
-			}
-			case "KILLED_ATTACKER":
-			{
-				final Summon summon = npc.getVariables().getObject("ATTACKER", Summon.class);
-				if ((summon != null) && summon.isDead())
-				{
-					npc.deleteMe();
-				}
-				else
-				{
-					startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
-				}
-				break;
-			}
-		}
-		
-		// For NPC-only timers, player is null and no further checks or actions are required.
 		if (player == null)
 		{
 			return null;
@@ -233,6 +210,11 @@ public class Q00230_TestOfTheSummoner extends Quest
 			}
 			case "30063-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				switch (getRandom(5))
 				{
 					case 0:
@@ -263,7 +245,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 				}
 				
 				qs.setCond(2, true);
-				takeItems(player, GALATEAS_LETTER, 1);
+				takeItems(player, GALATEAS_LETTER, -1);
 				htmltext = event;
 				break;
 			}
@@ -439,6 +421,32 @@ public class Q00230_TestOfTheSummoner extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DESPAWN":
+			{
+				npc.deleteMe();
+				break;
+			}
+			case "KILLED_ATTACKER":
+			{
+				final Summon summon = npc.getVariables().getObject("ATTACKER", Summon.class);
+				if ((summon != null) && summon.isDead())
+				{
+					npc.deleteMe();
+				}
+				else
+				{
+					startScriptTimer("KILLED_ATTACKER", 5000, npc);
+				}
+				break;
+			}
+		}
+	}
+	
+	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		switch (npc.getId())
@@ -453,8 +461,8 @@ public class Q00230_TestOfTheSummoner extends Quest
 						{
 							npc.getVariables().set("ATTACKER", attacker.getAnyServitor());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startScriptTimer("DESPAWN", 120000, npc);
+							startScriptTimer("KILLED_ATTACKER", 5000, npc);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_1ST) && (qs != null) && qs.isStarted())
@@ -498,8 +506,8 @@ public class Q00230_TestOfTheSummoner extends Quest
 						{
 							npc.getVariables().set("ATTACKER", attacker.getAnyServitor());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startScriptTimer("DESPAWN", 120000, npc);
+							startScriptTimer("KILLED_ATTACKER", 5000, npc);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_3RD) && (qs != null) && qs.isStarted())
@@ -543,8 +551,8 @@ public class Q00230_TestOfTheSummoner extends Quest
 						{
 							npc.getVariables().set("ATTACKER", attacker.getAnyServitor());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startScriptTimer("DESPAWN", 120000, npc);
+							startScriptTimer("KILLED_ATTACKER", 5000, npc);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_5TH) && (qs != null) && qs.isStarted())
@@ -588,8 +596,8 @@ public class Q00230_TestOfTheSummoner extends Quest
 						{
 							npc.getVariables().set("ATTACKER", attacker.getAnyServitor());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startScriptTimer("DESPAWN", 120000, npc);
+							startScriptTimer("KILLED_ATTACKER", 5000, npc);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_2ND) && (qs != null) && qs.isStarted())
@@ -633,8 +641,8 @@ public class Q00230_TestOfTheSummoner extends Quest
 						{
 							npc.getVariables().set("ATTACKER", attacker.getAnyServitor());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startScriptTimer("DESPAWN", 120000, npc);
+							startScriptTimer("KILLED_ATTACKER", 5000, npc);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_4TH) && (qs != null) && qs.isStarted())
@@ -678,8 +686,8 @@ public class Q00230_TestOfTheSummoner extends Quest
 						{
 							npc.getVariables().set("ATTACKER", attacker.getAnyServitor());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startScriptTimer("DESPAWN", 120000, npc);
+							startScriptTimer("KILLED_ATTACKER", 5000, npc);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_6TH) && (qs != null) && qs.isStarted())
@@ -926,7 +934,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 							{
 								takeItems(player, LETOLIZARDMAN_AMULET, -1);
 								takeItems(player, SAC_OF_REDSPORES, -1);
-								takeItems(player, LARAS_1ST_LIST, 1);
+								takeItems(player, LARAS_1ST_LIST, -1);
 								giveItems(player, BEGINNERS_ARCANA, 2);
 								qs.setCond(3, true);
 								htmltext = "30063-06.html";
@@ -942,7 +950,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 							{
 								takeItems(player, KARULBUGBEAR_TOTEM, -1);
 								takeItems(player, SHARDS_OF_MANASHEN, -1);
-								takeItems(player, LARAS_2ND_LIST, 1);
+								takeItems(player, LARAS_2ND_LIST, -1);
 								giveItems(player, BEGINNERS_ARCANA, 2);
 								qs.setCond(3, true);
 								htmltext = "30063-08.html";
@@ -958,7 +966,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 							{
 								takeItems(player, BREKAORC_TOTEM, -1);
 								takeItems(player, CRIMSON_BLOODSTONE, -1);
-								takeItems(player, LARAS_3RD_LIST, 1);
+								takeItems(player, LARAS_3RD_LIST, -1);
 								giveItems(player, BEGINNERS_ARCANA, 2);
 								qs.setCond(3, true);
 								htmltext = "30063-10.html";
@@ -974,7 +982,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 							{
 								takeItems(player, TALONS_OF_TYRANT, -1);
 								takeItems(player, TUSK_OF_WINDSUS, -1);
-								takeItems(player, LARAS_4TH_LIST, 1);
+								takeItems(player, LARAS_4TH_LIST, -1);
 								giveItems(player, BEGINNERS_ARCANA, 2);
 								qs.setCond(3, true);
 								htmltext = "30063-12.html";
@@ -990,7 +998,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 							{
 								takeItems(player, WINGS_OF_DRONEANT, -1);
 								takeItems(player, FANGS_OF_WYRM, -1);
-								takeItems(player, LARAS_5TH_LIST, 1);
+								takeItems(player, LARAS_5TH_LIST, -1);
 								giveItems(player, BEGINNERS_ARCANA, 2);
 								qs.setCond(3, true);
 								htmltext = "30063-14.html";

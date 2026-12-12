@@ -26,7 +26,8 @@ import java.util.Set;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom boss announcement related configurations.
+ * This class loads all configuration settings related to custom boss announcements.<br>
+ * It provides the data necessary for managing how bosses notify players in-game.
  * @author Mobius
  */
 public class BossAnnouncementsConfig
@@ -44,6 +45,11 @@ public class BossAnnouncementsConfig
 	public static Set<Integer> RAIDBOSSES_EXCLUDED_FROM_SPAWN_ANNOUNCEMENTS = new HashSet<>();
 	public static Set<Integer> RAIDBOSSES_EXCLUDED_FROM_DEFEAT_ANNOUNCEMENTS = new HashSet<>();
 	
+	/**
+	 * Loads the custom boss announcement settings from the configuration file.<br>
+	 * This method populates all static fields in {@code BossAnnouncementsConfig}.<br>
+	 * It reads boolean flags and excluded ID sets.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(BOSS_ANNOUNCEMENTS_CONFIG_FILE);

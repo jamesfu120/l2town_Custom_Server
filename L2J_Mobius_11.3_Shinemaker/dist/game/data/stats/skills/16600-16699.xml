@@ -83,6 +83,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>102</magicLevel>
 		<mpConsume>10</mpConsume>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>250</power>
@@ -174,7 +175,7 @@
 		<magicLevel>102</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- TODO -->
 				<power>100000</power>
@@ -219,7 +220,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>1500</power> <!-- TODO -->
@@ -271,7 +272,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>157</power> <!-- TODO -->
@@ -350,7 +351,7 @@
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-80</amount>
@@ -378,7 +379,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- TODO -->
 				<power>34255</power>
@@ -438,7 +439,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- TODO -->
@@ -472,7 +473,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- TODO -->
 				<power>10000</power>
@@ -510,7 +511,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>1500</power> <!-- TODO -->
@@ -588,8 +589,7 @@
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>10</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -621,7 +621,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -821,6 +821,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>15000</power> <!-- TODO -->
@@ -930,7 +931,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>1500</power>
@@ -980,7 +981,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- TODO -->
 				<power>10000</power>
@@ -1190,7 +1191,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>1500</power> <!-- TODO -->
@@ -1367,7 +1368,7 @@
 		<effectPoint>-438</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1515,7 +1516,7 @@
 		<effectPoint>-438</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1579,13 +1580,13 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1764,7 +1765,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>1500</power>
@@ -1773,7 +1774,7 @@
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>100</PARALYZE>
+				<CONFUSION>100</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1828,7 +1829,7 @@
 		<effectPoint>-438</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1969,7 +1970,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage"> <!-- TODO -->
 				<power>100000</power>
@@ -2078,7 +2079,7 @@
 		<effectRange>1100</effectRange>
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>

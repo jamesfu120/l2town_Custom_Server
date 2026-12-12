@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to verify the attendance status of an {@code ExVip} player.<br>
+ * It allows the server to check if a specific user has met the requirements for their rewards.
  * @author Serenitty
  */
 public class ExVipAttendanceCheck extends ServerPacket
 {
 	private final boolean _available;
 	
+	/**
+	 * Creates a new instance of {@code ExVipAttendanceCheck}.<br>
+	 * This packet checks if the VIP attendance feature is active.
+	 * @param available The status of the availability.
+	 */
 	public ExVipAttendanceCheck(boolean available)
 	{
 		_available = available;

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to synchronize the state of an {@code NPC} between the server and the client.<br>
+ * It ensures that visual elements like animations or positions are updated correctly for all players.
  * @author JIV
  */
 public class ExChangeNpcState extends ServerPacket
@@ -28,6 +30,12 @@ public class ExChangeNpcState extends ServerPacket
 	private final int _objId;
 	private final int _state;
 	
+	/**
+	 * This constructor creates a new {@code ExChangeNpcState} packet.<br>
+	 * It sets the unique identifier and the current state of an NPC.
+	 * @param objId The unique ID of the NPC object.
+	 * @param state The new state to apply to the NPC.
+	 */
 	public ExChangeNpcState(int objId, int state)
 	{
 		_objId = objId;

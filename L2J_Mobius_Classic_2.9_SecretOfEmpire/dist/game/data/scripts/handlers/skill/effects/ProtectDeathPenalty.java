@@ -21,14 +21,28 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect that prevents a player from losing items upon death.<br>
+ * It ensures that the {@code deathPenalty} is not applied to the target.<br>
+ * Use this effect when a character should retain their equipment and inventory after dying.
  * @author Sdw
  */
 public class ProtectDeathPenalty extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of {@code ProtectDeathPenalty}.<br>
+	 * This effect handles the protection logic for death penalties.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ProtectDeathPenalty(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for the effect flags.<br>
+	 * This method identifies which specific effects are active.<br>
+	 * It returns the mask associated with {@code EffectFlag.PROTECT_DEATH_PENALTY}.
+	 * @return The {@code long} value representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

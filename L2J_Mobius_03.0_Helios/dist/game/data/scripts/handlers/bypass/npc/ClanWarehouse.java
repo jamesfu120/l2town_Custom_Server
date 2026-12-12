@@ -37,6 +37,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
+/**
+ * Handles bypass requests for the {@code ClanWarehouse} NPC.<br>
+ * This class manages interactions related to clan warehouse deposits and withdrawals.<br>
+ * It ensures that players can interact with the warehouse based on their clan permissions.
+ */
 public class ClanWarehouse implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -45,6 +50,15 @@ public class ClanWarehouse implements IBypassHandler
 		"depositc"
 	};
 	
+	/**
+	 * Processes commands for interacting with a clan warehouse.<br>
+	 * This method checks if the player has the required permissions and clan level.<br>
+	 * It handles both deposit and withdraw actions for the warehouse.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance sending the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -84,7 +98,8 @@ public class ClanWarehouse implements IBypassHandler
 		{
 			try
 			{
-				if (command.toLowerCase().startsWith(COMMANDS[0])) // WithdrawC
+				final String lowerCommand = command.toLowerCase();
+				if (lowerCommand.startsWith(COMMANDS[0])) // WithdrawC
 				{
 					player.sendPacket(ActionFailed.STATIC_PACKET);
 					
@@ -113,7 +128,7 @@ public class ClanWarehouse implements IBypassHandler
 					player.sendPacket(new WareHouseWithdrawalList(player, WareHouseWithdrawalList.CLAN));
 					return true;
 				}
-				else if (command.toLowerCase().startsWith(COMMANDS[1])) // DepositC
+				else if (lowerCommand.startsWith(COMMANDS[1])) // DepositC
 				{
 					player.sendPacket(ActionFailed.STATIC_PACKET);
 					player.setActiveWarehouse(clan.getWarehouse());
@@ -133,6 +148,11 @@ public class ClanWarehouse implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

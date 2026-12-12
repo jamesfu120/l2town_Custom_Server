@@ -21,9 +21,7 @@
 package ai.areas.TowerOfInsolence;
 
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SpawnData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -39,6 +37,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Handles the logic for the {@code EnergyOfInsolence} area within the Tower of Insolence.<br>
+ * This script manages specific environmental behaviors and NPC interactions for this zone.
  * @author Brutallis
  */
 public class EnergyOfInsolence extends Script
@@ -81,9 +81,11 @@ public class EnergyOfInsolence extends Script
 		21980,
 		21981
 	};
-	private static ScheduledFuture<?> _scheduleTaskElmoreden;
-	private static ScheduledFuture<?> _scheduleTaskAmon;
 	
+	/**
+	 * Initializes the script with required spawn and kill IDs.<br>
+	 * This sets up the necessary identifiers for {@code EnergyOfInsolence}.
+	 */
 	private EnergyOfInsolence()
 	{
 		addSpawnId(ENERGY_OF_INSOLENCE_NPC_IDS);
@@ -92,6 +94,43 @@ public class EnergyOfInsolence extends Script
 		addKillId(ENERGY_OF_INSOLENCE_MINIONS);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "MOVE_ELMOREDEN":
+			case "MOVE_AMON":
+			{
+				if (npc != null)
+				{
+					npc.deleteMe();
+				}
+				
+				try
+				{
+					final int npcId = event.equals("MOVE_ELMOREDEN") ? ELMOREDEN_LADY : POWER_ANGEL_AMON;
+					final Spawn spawn = new Spawn(npcId);
+					final List<NpcSpawnTemplate> spawns = SpawnData.getInstance().getNpcSpawns(npcSpawnTemplate -> npcSpawnTemplate.getId() == npcId);
+					final List<ChanceLocation> locations = spawns.get(0).getLocation();
+					final Location location = locations.get(getRandom(locations.size()));
+					spawn.setLocation(location);
+					spawn.doSpawn();
+				}
+				catch (Exception e)
+				{
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Makes the specified {@code Npc} invincible.<br>
+	 * This method applies an invincibility visual effect.<br>
+	 * It also sets the {@code invul} property to {@code true}.
+	 * @param npc The {@code Npc} instance to modify.
+	 */
 	private void makeInvul(Npc npc)
 	{
 		npc.getEffectList().startAbnormalVisualEffect(new AbnormalVisualEffect[]
@@ -101,6 +140,11 @@ public class EnergyOfInsolence extends Script
 		npc.setInvul(true);
 	}
 	
+	/**
+	 * Removes the invincibility status from an {@code Npc}.<br>
+	 * This method stops the visual effect and sets the {@code invul} property to {@code false}.
+	 * @param npc The {@code Npc} instance to modify.
+	 */
 	private void makeMortal(Npc npc)
 	{
 		npc.getEffectList().stopAbnormalVisualEffect(new AbnormalVisualEffect[]
@@ -110,6 +154,12 @@ public class EnergyOfInsolence extends Script
 		npc.setInvul(false);
 	}
 	
+	/**
+	 * Configures and triggers a specific dialogue for an {@code Npc}.<br>
+	 * The dialogue depends on the NPC ID and whether it is currently spawning.
+	 * @param npc The {@code Npc} instance that will speak.
+	 * @param spawning A boolean indicating if the NPC is in its spawning state.
+	 */
 	private void makeTalk(Npc npc, boolean spawning)
 	{
 		NpcStringId npcStringId = null;
@@ -123,110 +173,119 @@ public class EnergyOfInsolence extends Script
 			case POWER_ANGEL_AMON:
 			{
 				npcStringId = spawning ? NpcStringId.I_WONDER_WHO_IT_IS_THAT_IS_LURKING_ABOUT : NpcStringId.HOW_DARE_YOU_INVADE_OUR_LAND_I_WON_T_LET_IT_PASS;
+				break;
 			}
 		}
 		
 		npc.broadcastSay(ChatType.NPC_SHOUT, npcStringId);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the {@code Npc} belongs to specific IDs.<br>
+	 * It initializes special behaviors like talking or invulnerability for certain NPCs.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (ArrayUtil.contains(ENERGY_OF_INSOLENCE_NPC_IDS, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(ENERGY_OF_INSOLENCE_NPC_IDS, npcId))
 		{
 			makeTalk(npc, true);
-			switch (npc.getId())
+			switch (npcId)
 			{
 				case ELMOREDEN_LADY:
 				{
 					makeInvul(npc);
-					_scheduleTaskElmoreden = ThreadPool.schedule(new ScheduleAITask(npc, ELMOREDEN_LADY), TIME_UNTIL_MOVE);
+					startScriptTimer("MOVE_ELMOREDEN", TIME_UNTIL_MOVE, npc);
 					break;
 				}
 				case POWER_ANGEL_AMON:
 				{
-					_scheduleTaskAmon = ThreadPool.schedule(new ScheduleAITask(npc, POWER_ANGEL_AMON), TIME_UNTIL_MOVE);
+					startScriptTimer("MOVE_AMON", TIME_UNTIL_MOVE, npc);
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles item drops and special logic for specific NPCs.<br>
+	 * It also manages minion behavior for certain monster types.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the NPC.
+	 * @param isSummon Whether the NPC was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (ArrayUtil.contains(UNIDENTIFIED_STONE_NPC_IDS, npc.getId()) && ((killer.getLevel() - npc.getLevel()) <= LEVEL_MAX_DIFF) && (getRandom(100) <= UNIDENTIFIED_STONE_DROP_RATE))
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
-			npc.dropItem(killer, UNIDENTIFIED_STONE_ITEM_ID, ENERGY_OF_INSOLENCE_DROP_COUNT);
-		}
-		
-		if (ArrayUtil.contains(ENERGY_OF_INSOLENCE_NPC_IDS, npc.getId()))
-		{
-			makeTalk(npc, false);
-			switch (npc.getId())
+			case 20980:
+			case 20981:
+			case 20982:
+			case 20983:
+			case 20984:
+			case 20985:
+			case 21074:
+			case 21075:
+			case 21076:
+			case 21077:
+			case 21080:
+			case 21980:
+			case 21981:
 			{
-				case ELMOREDEN_LADY:
+				if (((killer.getLevel() - npc.getLevel()) <= LEVEL_MAX_DIFF) && (getRandom(100) <= UNIDENTIFIED_STONE_DROP_RATE))
 				{
-					_scheduleTaskElmoreden.cancel(true);
-					_scheduleTaskElmoreden = ThreadPool.schedule(new ScheduleAITask(null, ELMOREDEN_LADY), TIME_UNTIL_MOVE);
-					break;
+					npc.dropItem(killer, UNIDENTIFIED_STONE_ITEM_ID, ENERGY_OF_INSOLENCE_DROP_COUNT);
 				}
-				case POWER_ANGEL_AMON:
+				break;
+			}
+			case ELMOREDEN_LADY:
+			case POWER_ANGEL_AMON:
+			{
+				makeTalk(npc, false);
+				if (npcId == ELMOREDEN_LADY)
 				{
-					_scheduleTaskAmon.cancel(true);
-					_scheduleTaskAmon = ThreadPool.schedule(new ScheduleAITask(null, POWER_ANGEL_AMON), TIME_UNTIL_MOVE);
+					cancelScriptTimer("MOVE_ELMOREDEN");
+					startScriptTimer("MOVE_ELMOREDEN", TIME_UNTIL_MOVE);
 				}
+				else
+				{
+					cancelScriptTimer("MOVE_AMON");
+					startScriptTimer("MOVE_AMON", TIME_UNTIL_MOVE);
+				}
+				
+				if (((killer.getLevel() - npc.getLevel()) <= LEVEL_MAX_DIFF) && (getRandom(100) <= ENERGY_OF_INSOLENCE_DROP_RATE))
+				{
+					npc.dropItem(killer, ENERGY_OF_INSOLENCE_ITEM_ID, ENERGY_OF_INSOLENCE_DROP_COUNT);
+				}
+				break;
 			}
-			
-			if (((killer.getLevel() - npc.getLevel()) <= LEVEL_MAX_DIFF) && (getRandom(100) <= ENERGY_OF_INSOLENCE_DROP_RATE))
+			case 20978:
+			case 20979:
+			case 21073:
+			case 21082:
+			case 21083:
 			{
-				npc.dropItem(killer, ENERGY_OF_INSOLENCE_ITEM_ID, ENERGY_OF_INSOLENCE_DROP_COUNT);
-			}
-		}
-		
-		if (ArrayUtil.contains(ENERGY_OF_INSOLENCE_MINIONS, npc.getId()))
-		{
-			final Monster leader = npc.asMonster().getLeader();
-			if ((leader != null) && (leader.getMinionList().getSpawnedMinions().isEmpty()) && !leader.isDead())
-			{
-				makeMortal(leader);
+				final Monster leader = npc.asMonster().getLeader();
+				if ((leader != null) && (leader.getMinionList().getSpawnedMinions().isEmpty()) && !leader.isDead())
+				{
+					makeMortal(leader);
+				}
+				break;
 			}
 		}
 	}
 	
-	public class ScheduleAITask implements Runnable
-	{
-		private final Npc _npc;
-		private final int _npcId;
-		
-		public ScheduleAITask(Npc npc, int npcId)
-		{
-			_npc = npc;
-			_npcId = npcId;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (_npc != null)
-			{
-				_npc.deleteMe();
-			}
-			
-			try
-			{
-				final Spawn spawn = new Spawn(_npcId);
-				final List<NpcSpawnTemplate> spawns = SpawnData.getInstance().getNpcSpawns(npcSpawnTemplate -> npcSpawnTemplate.getId() == _npcId);
-				final List<ChanceLocation> locations = spawns.get(0).getLocation();
-				final Location location = locations.get(getRandom(locations.size()));
-				spawn.setLocation(location);
-				spawn.doSpawn();
-			}
-			catch (Exception e)
-			{
-			}
-		}
-	}
-	
+	/**
+	 * This method serves as the entry point for the {@code EnergyOfInsolence} script.<br>
+	 * It initializes a new instance of the {@code EnergyOfInsolence} class.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EnergyOfInsolence();

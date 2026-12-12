@@ -31,10 +31,18 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the logic for the {@code Incarnation} script.<br>
+ * It manages specific behaviors and events for entities using this script.
  * @author Nik
  */
 public class Incarnation extends Script
 {
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC has a summoner.<br>
+	 * If a summoner exists, it adds attack and skill listeners to them.
+	 * @param event The {@code OnNpcSpawn} event containing the spawned NPC.
+	 */
 	@RegisterEvent(EventType.ON_NPC_SPAWN)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(13302)
@@ -51,11 +59,20 @@ public class Incarnation extends Script
 		final Npc npc = event.getNpc();
 		if (npc.getSummoner() != null)
 		{
-			npc.getSummoner().addListener(new ConsumerEventListener(npc, EventType.ON_CREATURE_ATTACK, (OnCreatureAttack e) -> onOffense(npc, e.getAttacker(), e.getTarget()), this));
-			npc.getSummoner().addListener(new ConsumerEventListener(npc, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast e) -> onOffense(npc, e.getCaster(), e.getTarget()), this));
+			final Creature summoner = npc.getSummoner();
+			summoner.addListener(new ConsumerEventListener(npc, EventType.ON_CREATURE_ATTACK, (OnCreatureAttack e) -> onOffense(npc, e.getAttacker(), e.getTarget()), this));
+			summoner.addListener(new ConsumerEventListener(npc, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast e) -> onOffense(npc, e.getCaster(), e.getTarget()), this));
 		}
 	}
 	
+	/**
+	 * This method handles the behavior when an {@code Npc} is attacked.<br>
+	 * It checks if the attacker is the target and ensures the {@code Npc} has a summoner.<br>
+	 * If valid, it forces the {@code Npc} to attack the specified {@code WorldObject}.
+	 * @param npc The {@code Npc} entity that is reacting to the offense.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param target The {@code WorldObject} being targeted by the attack.
+	 */
 	public void onOffense(Npc npc, Creature attacker, WorldObject target)
 	{
 		if ((attacker == target) || (npc.getSummoner() == null))
@@ -68,6 +85,11 @@ public class Incarnation extends Script
 		npc.getAI().setIntentionAttack(target);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Incarnation} script.<br>
+	 * It initializes a new instance of the {@code Incarnation} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Incarnation();

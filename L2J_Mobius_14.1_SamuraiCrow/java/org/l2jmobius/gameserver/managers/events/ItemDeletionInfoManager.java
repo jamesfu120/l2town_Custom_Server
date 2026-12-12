@@ -25,6 +25,8 @@ import java.util.Map;
 import java.util.logging.Logger;
 
 /**
+ * Manages information regarding the deletion of items within the game world.<br>
+ * It tracks and handles data related to {@code Item} removal events.
  * @author Mobius
  */
 public class ItemDeletionInfoManager
@@ -33,20 +35,40 @@ public class ItemDeletionInfoManager
 	
 	private final Map<Integer, Integer> _itemDates = new HashMap<>();
 	
+	/**
+	 * Constructs a new instance of the {@code ItemDeletionInfoManager}.<br>
+	 * This constructor is protected to restrict instantiation.
+	 */
 	protected ItemDeletionInfoManager()
 	{
 	}
 	
+	/**
+	 * Adds a specific date to an item in the system.<br>
+	 * This method updates the internal map with the provided values.
+	 * @param itemId The unique identifier for the item.
+	 * @param date The date value associated with the item.
+	 */
 	public void addItemDate(int itemId, int date)
 	{
 		_itemDates.put(itemId, date);
 	}
 	
+	/**
+	 * Retrieves the current mapping of item IDs to their respective dates.<br>
+	 * This method returns the internal data stored in {@code _itemDates}.
+	 * @return A {@code Map<Integer, Integer>} containing all recorded item dates.
+	 */
 	public Map<Integer, Integer> getItemDates()
 	{
 		return _itemDates;
 	}
 	
+	/**
+	 * Gets the singleton instance of the {@code ItemDeletionInfoManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The single shared instance of {@code ItemDeletionInfoManager}.
+	 */
 	public static ItemDeletionInfoManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

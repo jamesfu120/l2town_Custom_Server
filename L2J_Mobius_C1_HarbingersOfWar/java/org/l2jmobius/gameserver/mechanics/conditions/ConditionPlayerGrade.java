@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerGrade.
+ * This class checks if a player meets a specific grade requirement.<br>
+ * It is used to verify the rank or level of a {@code Creature} within the game mechanics.
  * @author Gigiikun
  */
 public class ConditionPlayerGrade extends Condition
@@ -41,14 +42,25 @@ public class ConditionPlayerGrade extends Condition
 	private final int _value;
 	
 	/**
-	 * Instantiates a new condition player grade.
-	 * @param value the value
+	 * Creates a new instance of {@code ConditionPlayerGrade}.<br>
+	 * This constructor sets the internal grade value.
+	 * @param value The integer value representing the specific grade.
 	 */
 	public ConditionPlayerGrade(int value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets a specific player grade.<br>
+	 * This method verifies that the {@code effector} is a player.<br>
+	 * It also checks if their expertise level matches the condition value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the player grade matches, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

@@ -11,7 +11,7 @@
 									<xs:sequence maxOccurs="unbounded" minOccurs="1">
 										<xs:element name="effect" maxOccurs="unbounded" minOccurs="0">
 											<xs:complexType>
-												<xs:sequence>
+												<xs:choice maxOccurs="unbounded">
 													<xs:element type="xs:float" name="amount" minOccurs="0" maxOccurs="1" />
 													<xs:element type="xs:string" name="mode" minOccurs="0" maxOccurs="1" />
 													<xs:element type="xs:string" name="attribute" minOccurs="0" maxOccurs="1" />
@@ -28,7 +28,14 @@
 													<xs:element type="xs:float" name="KNOCKDOWN" minOccurs="0" />
 													<xs:element type="xs:float" name="AIRBIND" minOccurs="0" />
 													<xs:element type="xs:float" name="PULL" minOccurs="0" />
-												</xs:sequence>
+													<xs:element type="xs:float" name="CONFUSION" minOccurs="0" />
+													<xs:element type="xs:float" name="DEBILITATION" minOccurs="0" />
+													<xs:element type="xs:float" name="DANGER_ZONE" minOccurs="0" />
+													<xs:element type="xs:float" name="INFECTION" minOccurs="0" />
+													<xs:element type="xs:float" name="OBSTRUCTION" minOccurs="0" />
+													<xs:element type="xs:float" name="PETRIFICATION" minOccurs="0" />
+													<xs:element type="xs:float" name="STUPOR" minOccurs="0" />
+												</xs:choice>
 												<xs:attribute name="name" type="xs:string" />
 											</xs:complexType>
 										</xs:element>

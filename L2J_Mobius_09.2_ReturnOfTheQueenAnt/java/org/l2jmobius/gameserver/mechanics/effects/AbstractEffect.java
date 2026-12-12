@@ -28,10 +28,9 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Abstract effect implementation.<br>
- * Instant effects should not override {@link #onExit(Creature, Creature, Skill)}.<br>
- * Instant effects should not override {@link #canStart(Creature, Creature, Skill)}, all checks should be done {@link #onStart(Creature, Creature, Skill, Item)}.<br>
- * Do not call super class methods {@link #onStart(Creature, Creature, Skill, Item)} nor {@link #onExit(Creature, Creature, Skill)}.
+ * Serves as the base class for all effect implementations in the game.<br>
+ * It provides core logic for handling how effects are triggered and managed.<br>
+ * Subclasses should follow specific rules regarding {@code onStart} and {@code onExit} overrides.
  * @author Zoey76, Mobius
  */
 public abstract class AbstractEffect
@@ -41,8 +40,9 @@ public abstract class AbstractEffect
 	private int _ticks;
 	
 	/**
-	 * Gets the effect ticks
-	 * @return the ticks
+	 * Retrieves the current number of ticks for this effect.<br>
+	 * This value represents how many updates have occurred.
+	 * @return The current tick count as an {@code int}.
 	 */
 	public int getTicks()
 	{
@@ -50,28 +50,33 @@ public abstract class AbstractEffect
 	}
 	
 	/**
-	 * Sets the effect ticks
-	 * @param ticks the ticks
+	 * Sets the number of ticks for this effect.<br>
+	 * This value determines how long the effect lasts.
+	 * @param ticks The number of ticks to set.
 	 */
 	protected void setTicks(int ticks)
 	{
 		_ticks = ticks;
 	}
 	
+	/**
+	 * Retrieves the calculated multiplier for effect ticks.<br>
+	 * This value is used to determine the duration of an effect in seconds.<br>
+	 * It combines the base ticks with the {@code PlayerConfig.EFFECT_TICK_RATIO}.
+	 * @return the calculated tick multiplier as a {@code double}.
+	 */
 	public double getTicksMultiplier()
 	{
 		return (getTicks() * PlayerConfig.EFFECT_TICK_RATIO) / 1000f;
 	}
 	
 	/**
-	 * Calculates whether this effects land or not.<br>
-	 * If it lands will be scheduled and added to the character effect list.<br>
-	 * Override in effect implementation to change behavior.<br>
-	 * <b>Warning:</b> Must be used only for instant effects continuous effects will not call this they have their success handled by activate_rate.
-	 * @param effector
-	 * @param effected
-	 * @param skill
-	 * @return {@code true} if this effect land, {@code false} otherwise
+	 * Determines if the effect can be successfully applied.<br>
+	 * This method currently always returns {@code true}.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @return {@code true} if the calculation is successful.
 	 */
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
@@ -79,42 +84,75 @@ public abstract class AbstractEffect
 	}
 	
 	/**
-	 * Verify if the buff can start.<br>
-	 * Used for continuous effects.
-	 * @param effector
-	 * @param effected
-	 * @param skill
-	 * @return {@code true} if all the start conditions are meet, {@code false} otherwise
+	 * Checks if the effect can be applied to a target.<br>
+	 * This method returns {@code true} by default.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
 	 */
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes an instant effect between two creatures.<br>
+	 * This method handles the logic for effects that happen immediately.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 	}
 	
+	/**
+	 * Executes a continuous instant effect.<br>
+	 * This method handles effects that occur immediately but may have ongoing properties.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 	}
 	
+	/**
+	 * This method is called when an effect begins.<br>
+	 * Use this to initialize logic for the effect.<br>
+	 * Do not call the super class version of {@code onStart}.
+	 * @param effector The creature that triggers the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item involved in the effect, if any.
+	 */
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 	}
 	
+	/**
+	 * This method is called when an effect finishes.<br>
+	 * Use this to perform cleanup actions or final logic.<br>
+	 * Do not override this method for instant effects.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} that received the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 */
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 	}
 	
 	/**
-	 * Called on each tick.<br>
-	 * If the abnormal time is lesser than zero it will last forever.
-	 * @param effector
-	 * @param effected
-	 * @param skill
-	 * @param item
-	 * @return if {@code true} this effect will continue forever, if {@code false} it will stop after abnormal time has passed
+	 * This method is called during the action time of an effect.<br>
+	 * It determines if the effect should proceed based on current conditions.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 * @return {@code false} as this method currently does not perform any logic.
 	 */
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -122,22 +160,30 @@ public abstract class AbstractEffect
 	}
 	
 	/**
-	 * Get the effect flags.
-	 * @return bit flag for current effect
+	 * Retrieves the bitmask for the effect flags.<br>
+	 * This value represents specific properties of the effect.
+	 * @return the mask as a {@code long}.
 	 */
 	public long getEffectFlags()
 	{
 		return EffectFlag.NONE.getMask();
 	}
 	
+	/**
+	 * Checks if a specific condition is met.<br>
+	 * This method currently always returns {@code true}.
+	 * @param obj The object to check.
+	 * @return {@code true} regardless of the input.
+	 */
 	public boolean checkCondition(Object obj)
 	{
 		return true;
 	}
 	
 	/**
-	 * Verify if this effect is an instant effect.
-	 * @return {@code true} if this effect is instant, {@code false} otherwise
+	 * Checks if the effect is an instant effect.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
 	 */
 	public boolean isInstant()
 	{
@@ -145,10 +191,13 @@ public abstract class AbstractEffect
 	}
 	
 	/**
-	 * @param effector
-	 * @param effected
-	 * @param skill
-	 * @return {@code true} if pump can be invoked, {@code false} otherwise
+	 * Checks if the effect can be pumped.<br>
+	 * This method determines if a continuous action is allowed.<br>
+	 * It currently always returns {@code true}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used to pump the effect.
+	 * @return {@code true} if the effect can be pumped, otherwise {@code false}.
 	 */
 	public boolean canPump(Creature effector, Creature effected, Skill skill)
 	{
@@ -156,15 +205,20 @@ public abstract class AbstractEffect
 	}
 	
 	/**
-	 * @param effected
-	 * @param skill
+	 * Applies the periodic effect to a target.<br>
+	 * This method updates the status of the {@code effected} creature.<br>
+	 * It uses the logic defined in the {@code skill} object.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to apply the effect.
 	 */
 	public void pump(Creature effected, Skill skill)
 	{
 	}
 	
 	/**
-	 * @return if pumped at a later time.
+	 * Checks if the effect should delay its pump action.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the pump is delayed, otherwise {@code false}.
 	 */
 	public boolean delayPump()
 	{
@@ -172,15 +226,20 @@ public abstract class AbstractEffect
 	}
 	
 	/**
-	 * Get this effect's type.<br>
-	 * TODO: Remove.
-	 * @return the effect type
+	 * Retrieves the type of the effect.<br>
+	 * This method always returns {@code EffectType.NONE}.
+	 * @return the current {@code EffectType}
 	 */
 	public EffectType getEffectType()
 	{
 		return EffectType.NONE;
 	}
 	
+	/**
+	 * Returns a string representation of the effect.<br>
+	 * This method uses the simple name of the current class.
+	 * @return A string containing the class name.
+	 */
 	@Override
 	public String toString()
 	{

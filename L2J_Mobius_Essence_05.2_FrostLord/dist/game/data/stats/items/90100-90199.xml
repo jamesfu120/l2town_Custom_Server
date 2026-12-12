@@ -6,6 +6,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90101" name="Scroll: Turn to Stone" type="EtcItem">
 		<!-- A scroll for learning the Turn to Stone skill. <Class>. Hierophant. <Skill effect>. Turns you to stone, blocking damage. -->
@@ -13,6 +14,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90102" name="Scroll: Counter Critical" type="EtcItem">
 		<!-- A scroll for learning the Counter Critical skill. <Class>. Hierophant. <Skill effect>. Decreases Received P. Critical Damage. Increases P. Critical Damage, when receiving a certain amount of damage. -->
@@ -20,6 +22,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90103" name="Scroll: Prophecy of Water" type="EtcItem">
 		<!-- A scroll for learning the Prophecy of Water skill. <Class>. Eva's Saint. <Skill effect>. Increases Max MP, MP Recovery Rate, P./ M. Def., Atk. Spd./ Casting Spd., damage to monsters, Debuff/ Anomaly Resistance, and decreases Skill MP consumption. -->
@@ -27,6 +30,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90104" name="Scroll: Mass Cure" type="EtcItem">
 		<!-- A scroll for learning the Mass Cure skill. <Classes>. Eva's Saint, Shillien Saint. <Skill effect>. Cures Infection/ Suppression of all party members. -->
@@ -34,6 +38,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90105" name="Scroll: Mass Vitalize" type="EtcItem">
 		<!-- A scroll for learning the Mass Vitalize skill. <Class>. Eva's Saint. <Skill effect>. Restores HP of all party members and removes debuffs that decrease P./ M. Atk., P./ M. Def., Atk. Spd., Casting Spd and Speed. -->
@@ -41,6 +46,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90106" name="Scroll: Mana Gain" type="EtcItem">
 		<!-- A scroll for learning the Mana Gain skill. <Classes>. Cardinal, Hierophant, Eva's Saint, Shillien Saint, Dominator, Doomcryer. <Skill effect>. Increases M. Accuracy in accordance with Max MP. -->
@@ -48,6 +54,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90107" name="Scroll: Blessing of Eva" type="EtcItem">
 		<!-- A scroll for learning the Blessing of Eva skill. <Class>. Eva's Saint. <Skill effect>. Casts Eva's blessing, recovering HP/ MP/ CP and removing debuffs with a certain chance. -->
@@ -55,6 +62,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90108" name="Scroll: Prophecy of Wind" type="EtcItem">
 		<!-- A scroll for learning the Prophecy of Wind skill. <Class>. Shillien Saint. <Skill effect>. Increases P./ M. Accuracy, P./ M. Evasion, P. Critical Rate/ M. Skill Critical Rate, P. Critical Damage/ M. Skill Critical Damage, Debuff/ Anomaly Resistance and damage to monsters. -->
@@ -62,6 +70,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90109" name="Scroll: Mass Purify" type="EtcItem">
 		<!-- A scroll for learning the Mass Purify skill. <Class>. Shillien Saint. <Skill effect>. Removes the following debuffs from party members: Paralysis, Shock, Sleep, Fear, Imprisonment. -->
@@ -69,6 +78,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90110" name="Scroll: Spirit of Shillien" type="EtcItem">
 		<!-- A scroll for learning the Spirit of Shillien skill. <Class>. Shillien Saint. <Skill effect>. By the power of Shillien, increases M. Atk. -->
@@ -76,6 +86,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90111" name="Scroll: Enlightenment" type="EtcItem">
 		<!-- A scroll for learning the Enlightenment skill. <Classes>. Cardinal, Hierophant, Eva's Saint, Shillien Saint. <Skill effect>. Increases M. Atk./ Received Healing/ Casting Spd./ M. Skill Critical Rate, also decreases MP Consumption. -->
@@ -83,6 +94,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90112" name="Scroll: Prophecy of Victory" type="EtcItem">
 		<!-- A scroll for learning the Prophecy of Victory skill. <Class>. Doomcryer. <Skill effect>. Increases HP/ MP Recovery Rate, P./ M. Accuracy, P./ M. Evasion, damage to monsters, Atk. Spd., Casting Spd., P. Critical Rate, M. Skill Critical Rate, P. Critical Damage, M. Skill Critical Damage. -->
@@ -90,6 +102,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90113" name="Scroll: Chant of Spirit" type="EtcItem">
 		<!-- A scroll for learning the Chant of Spirit skill. <Class>. Doomcryer. <Skill effect>. Increases Buff Cancel Resistance and Debuff/ Anomaly Resistance. -->
@@ -97,6 +110,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90114" name="Scroll: Chant of Gate" type="EtcItem">
 		<!-- A scroll for learning the Chant of Gate skill. <Class>. Doomcryer. <Skill effect>. Summons the caster's party members. -->
@@ -104,6 +118,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90115" name="Scroll: Chant of Protection" type="EtcItem">
 		<!-- A scroll for learning the Chant of Protection skill. <Class>. Doomcryer. <Skill effect>. Decreases received P. Critical Damage. -->
@@ -111,6 +126,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90116" name="Scroll: Great Fury" type="EtcItem">
 		<!-- A scroll for learning the Great Fury skill. <Class>. Doomcryer. <Skill effect>. With a certain chance grants the Great Fury effect when attacking that increases Atk. Spd. and P. Critical Damage. -->
@@ -118,6 +134,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90117" name="Scroll: Prophecy of Pa'agrio" type="EtcItem">
 		<!-- A scroll for learning the Prophecy of Pa'agrio skill. <Class>. Dominator. <Skill effect>. Increases Max CP, CP Recovery Rate, P./ M. Accuracy, P./ M. Evasion, damage to monsters, Atk. Spd., Casting Spd., P. Critical Rate, M. Skill Critical Rate, P. Critical Damage, M. Skill Critical Damage. -->
@@ -125,6 +142,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90118" name="Scroll: Seal of Disease" type="EtcItem">
 		<!-- A scroll for learning the Seal of Disease skill. <Class>. Dominator. <Skill effect>. Decreases target's Received Healing. -->
@@ -132,6 +150,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90119" name="Scroll: Pa'agrio's Fist" type="EtcItem">
 		<!-- A scroll for learning the Pa'agrio's Fist skill. <Class>. Dominator. <Skill effect>. Increases Max CP. -->
@@ -139,6 +158,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90120" name="Scroll: Seal of Despair" type="EtcItem">
 		<!-- A scroll for learning the Seal of Despair skill. <Class>. Dominator. <Skill effect>. Decreases nearby enemies' P. Accuracy, P. Atk., P. Critical Rate, P. Critical Damage, Speed, M. Def., Atk. Spd. -->
@@ -146,6 +166,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90121" name="Scroll: Flames of Invincibility" type="EtcItem">
 		<!-- Can be exchanged for High-grade Spellbook Chest - Event through the Farmers' Representative. -->
@@ -154,6 +175,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90122" name="Scroll: Balance Life" type="EtcItem">
 		<!-- A scroll for learning the Balance Life skill. <Class>. Cardinal. <Skill effect>. Equalizes the entire party's HP. -->
@@ -161,6 +183,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90123" name="Scroll: Cleanse" type="EtcItem">
 		<!-- A scroll for learning the Cleanse skill. <Class>. Cardinal. <Skill effect>. Removes debuffs and anomalies from the target. -->
@@ -168,6 +191,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90124" name="Scroll: Chain Heal" type="EtcItem">
 		<!-- A scroll for learning the Chain Heal skill. <Class>. Cardinal. <Skill effect>. Recovers great amount of HP to nearby allies. Heals 10 most injured allies one by one, starting from the most injured ally. -->
@@ -175,6 +199,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90125" name="Scroll: Salvation" type="EtcItem">
 		<!-- A scroll for learning the Salvation skill. <Class>. Cardinal. <Skill effect>. Resurrects a character fully recovered. Buffs/ debuffs remain after death. -->
@@ -182,6 +207,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90126" name="Scroll: Miracle" type="EtcItem">
 		<!-- A scroll for learning the Miracle skill. <Class>. Cardinal. <Skill effect>. Fully restores HP of the nearest clan members. -->
@@ -189,6 +215,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90127" name="Scroll: Warrior Servitor" type="EtcItem">
 		<!-- A scroll for learning the Warrior Servitor skill. <Class>. Arcana Lord. <Skill effect>. Makes the servitor possessed with an ancient warrior's spirit. Increases Max HP, HP Recovery Rate, P./ M. Atk., Atk. Spd., Debuff/ Anomaly Resistance. Can be used simultaneously with Final Servitor. -->
@@ -196,6 +223,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90128" name="Scroll: Wizard Servitor" type="EtcItem">
 		<!-- A scroll for learning the Wizard Servitor skill. <Class>. Elemental Master. <Skill effect>. Makes the servitor possessed with an ancient wizard's spirit. Increases MP Recovery Rate, M./ P. Atk., Casting Spd., Debuff/ Anomaly Resistance, also decreases Skill MP consumption. Can be used simultaneously with Final Servitor. -->
@@ -203,6 +231,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90129" name="Scroll: Assassin Servitor" type="EtcItem">
 		<!-- A scroll for learning the Assassin Servitor skill. <Class>. Spectral Master. <Skill effect>. Makes the servitor possessed with an ancient assassin's spirit. Increases P./ M. Accuracy, P./ M. Evasion, P. Critical Rate, M. Skill Critical Rate, P. Critical Damage, M. Skill Critical Damage, Speed, Debuff/ Anomaly Resistance. Can be used simultaneously with Final Servitor. -->
@@ -210,6 +239,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90130" name="Scroll: Final Servitor" type="EtcItem">
 		<!-- A scroll for learning the Final Servitor skill. <Classes>. Arcana Lord, Elemental Master, Spectral Master. <Skill effect>. Makes the servitor possessed with an ancient hero's spirit. Increases Max HP/ MP, P./M. Accuracy, P./ M. Evasion, P./ M. Atk., P./ M. Def., Atk. Spd., Casting Spd., P. Critical Rate, M. Skill Critical Rate, P. Critical Damage, M. Skill Critical Damage, Debuff/ Anomaly Resistance. Can be used simultaneously with Warrior Servitor, Wizard Servitor, or Assassin Servitor. -->
@@ -217,6 +247,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90131" name="Scroll: Servitor Share" type="EtcItem">
 		<!-- A scroll for learning the Servitor Share skill. <Classes>. Arcana Lord, Elemental Master, Spectral Master. <Skill effect>. Transfers master's abilities to the servitor. Transfers P./ M. Atk., P./ M. Def., Atk. Spd., Casting Spd., Max HP/ MP to the servitor. -->
@@ -224,6 +255,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90132" name="Monster Arena Belt" additionalName="7-day" type="Armor">
 		<!-- Available for 7 days. CON +1, MEN +1, HP Recovery Rate +2.31, MP Recovery Rate +1.54, CP Recovery Rate +3.07, Max HP/ MP/ CP +10%, Received Damage -3%. -->
@@ -252,6 +284,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90134" name="Scroll: Wind Riding" type="EtcItem">
 		<!-- A scroll for learning the Wind Riding skill. <Class>. Wind Rider. <Skill effect>. Storms the battleground riding the Wind. Increases Speed, P. Evasion, Vital Point Attack Rate, P. Skill Evasion Rate, Buff Cancel Resistance. -->
@@ -259,6 +292,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90135" name="Scroll: Ghost Walking" type="EtcItem">
 		<!-- A scroll for learning the Ghost Walking skill. <Class>. Ghost Hunter. <Skill effect>. Infiltrates the battleground like a ghost. Increases Speed, P. Evasion, Vital Point Attack Rate, P. Skill Evasion Rate, Buff Cancel Resistance. -->
@@ -266,6 +300,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90136" name="Dimensional Gift" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain one of the following items. -->
@@ -322,6 +357,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90140" name="Spirit Transformation Bracelet - Prophet" additionalName="7-day" type="Armor">
 		<!-- Available for 7 days. Transforms to Prophet Spirit. Can be used once a day. After the transformation for 4 h. the following skills are available: Might, Shield, Wind Walk, Return, Focus, Death Whisper, Guidance, Haste, Acumen, and Heal. -->
@@ -410,6 +446,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90147" name="Mark of Savior" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for Savior's weapon (30-day) through the Game Assistant. -->
@@ -420,6 +457,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90148" name="Savior's Growth Scroll" additionalName="Sealed" type="EtcItem">
 		<!-- For 2 h., acquired XP/ SP while hunting +50%. Cooldown: 2 h. The effect remains after death. -->
@@ -595,6 +633,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90156" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 6 - 30-day -->
 			<item id="90158" min="1" max="1" chance="100" /> <!-- +6 Fire Dragon Pendant - 30-day -->
@@ -692,6 +731,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90132" min="1" max="1" chance="100" /> <!-- Monster Arena Belt - 7-day -->
 		</capsuled_items>
@@ -708,6 +748,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90157" min="1" max="1" chance="100" /> <!-- Warrior's Talisman - Attack - 7-day -->
 		</capsuled_items>
@@ -724,6 +765,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90160" min="1" max="1" chance="100" /> <!-- Warrior's Talisman - Defense - 7-day -->
 		</capsuled_items>
@@ -770,6 +812,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39223" level="1" /> <!-- Bunch of Bananas -->
 		</skills>
@@ -835,6 +878,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90172" name="Gemstone of Border" type="EtcItem">
 		<!-- For enchanting Talisman of Border above Lv. 4. Give this item, along with a low-level Talisman of Border, to Baggins, and you will get a higher-level Talisman of Border. Note!. Cannot be used to enchant Talisman of Border Lv. 10 and Blessed Talisman of Border. -->
@@ -843,6 +887,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90173" name="Tuna" type="EtcItem">
 		<!-- Double-click to obtain some SP. Can be exchanged for SP Scroll through a Fishing Guildsman. -->
@@ -861,6 +906,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49507" min="1" max="1" chance="100" /> <!-- Fishing Rod Pack - 10-day -->
 			<item id="90139" min="1080" max="1080" chance="100" /> <!-- Silver Bait - Sealed -->
@@ -875,6 +921,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38154" min="180" max="180" chance="100" /> <!-- Fishing Shot -->
 			<item id="49589" min="180" max="180" chance="100" /> <!-- Golden Bait -->
@@ -889,6 +936,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
 			<item id="90139" min="2160" max="2160" chance="100" /> <!-- Silver Bait - Sealed -->
@@ -903,6 +951,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
 			<item id="90139" min="2160" max="2160" chance="100" /> <!-- Silver Bait - Sealed -->
@@ -918,6 +967,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
 			<item id="90139" min="6480" max="6480" chance="100" /> <!-- Silver Bait - Sealed -->
@@ -933,6 +983,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49521" min="1" max="1" chance="100" /> <!-- Refined Romantic Chapeau (STR+1 INT+1) -->
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
@@ -949,6 +1000,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49521" min="1" max="1" chance="100" /> <!-- Refined Romantic Chapeau (STR+1 INT+1) -->
 			<item id="49588" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30-day -->
@@ -966,6 +1018,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90182" name="Shining Golden Bait" type="EtcItem">
 		<!-- A fishing bait. Can be used to catch Glowing Whale. Gives a small chance to get Shiny Coin. -->
@@ -975,6 +1028,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90183" name="Chef's Fish Stew - Victory" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Accuracy +4. M. Accuracy +4. P. Evasion +4. M. Evasion +4. Atk. Spd. +10%. Casting Spd. +10%. HP Recovery Rate +20%. MP Recovery Rate +20%. P. Critical Rate +15%. M. Critical Rate +15%. P. Critical Damage +15%. M. Critical Damage +15%. Damage to monsters +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. <font color=ff6666>(The effect does not stack with other Prophecy-type buffs.)</font> -->
@@ -1018,6 +1072,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49518" min="3" max="3" chance="3.333333" /> <!-- Special Pirate Fruit -->
 			<item id="90186" min="10" max="10" chance="3.333333" /> <!-- Chef's Fish Stew - Wind -->
@@ -1068,6 +1123,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90190" name="Dandy's Pendant" additionalName="7-day" type="Armor">
 		<!-- M. Def. +20, Acquired XP/ SP +30%, P./ M. Atk. +50, P. Critical Damage/ M. Skill Critical Damage +5%. Allows use of Blessing of Fire Dragon skill. -->
@@ -1106,6 +1162,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90193" name="Low-grade Arena Loot" additionalName="Sealed" type="EtcItem">
 		<!-- Reward for competing in the Arena. Double-click to obtain one of the following items: Dandy's Home Run Ball, Angel Cat's Blessing, Sayha's Holy Water, Soulshot Ticket, Hero's Top-grade HP Replenishing Potion. -->
@@ -1117,6 +1174,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90194" name="Mid-grade Arena Loot" additionalName="Sealed" type="EtcItem">
 		<!-- Reward for competing in the Arena. Double-click to obtain one of the following items: Spellbook Chest - 3rd Class, Magic Gem, Spellbook Chest, Low-grade Life Stone, Scroll of Mood Melody. -->
@@ -1128,6 +1186,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90195" name="High-grade Arena Loot" additionalName="Sealed" type="EtcItem">
 		<!-- A reward for competing in the Arena. Double-click to obtain one of the following items: Refined Rare Accessory Pack (30-day), Rare Accessory Pack (15-day), Unidentified Rock, Dandy's Shining Pendant (7-day), Dandy's Shining Pendant (1-day), Dandy's Pendant (7-day), Dandy's Pendant (1-day). -->
@@ -1139,6 +1198,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90196" name="Dandy's Pendant" additionalName="2-hour" type="Armor">
 		<!-- M. Def. +20, Acquired XP/ SP +30%, P./ M. Atk. +50, P. Critical Damage/ M. Skill Critical Damage +5%. Allows use of Blessing of Fire Dragon skill. -->
@@ -1178,6 +1238,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90199" name="Hunter's Memo" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Altran asked you to kill monsters who raided tombs of his family graveyard. Slay monsters from the list. -->
@@ -1191,5 +1252,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="Bypass" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

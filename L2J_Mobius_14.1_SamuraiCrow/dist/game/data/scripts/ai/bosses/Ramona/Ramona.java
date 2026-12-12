@@ -37,7 +37,6 @@ import org.l2jmobius.gameserver.entity.zone.type.EffectZone;
 import org.l2jmobius.gameserver.entity.zone.type.NoSummonFriendZone;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
@@ -48,7 +47,8 @@ import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * Ramona RB
+ * This class handles the AI behavior and logic for the boss {@code Ramona}.<br>
+ * It manages specific combat patterns, skills, and interactions within its designated zone.
  * @author Gigi
  * @date 2017-04-09 - [10:22:38]
  */
@@ -134,6 +134,11 @@ public class Ramona extends Script
 	private static Npc _ramona2;
 	private static Npc _ramona3;
 	
+	/**
+	 * Initializes the {@code Ramona} boss entity.<br>
+	 * Registers all necessary IDs for spawning and attacking.<br>
+	 * Checks the global timer to determine if the boss should spawn or remain dead.
+	 */
 	private Ramona()
 	{
 		addStartNpc(MP_CONTROL);
@@ -146,7 +151,7 @@ public class Ramona extends Script
 		if (temp > 0)
 		{
 			_boss = Status.DEAD;
-			startQuestTimer("RAMONA_UNLOCK", temp, null, null);
+			startScriptTimer("RAMONA_UNLOCK", temp);
 		}
 		else
 		{
@@ -154,8 +159,16 @@ public class Ramona extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific boss events and state transitions.<br>
+	 * This method manages spawning logic, skill execution, and zone effects based on the provided event string.<br>
+	 * It updates the boss stage and handles minion management for the Ramona encounter.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the interaction.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -170,8 +183,8 @@ public class Ramona extends Script
 				if (ZONE.getCharactersInside().size() >= GrandBossConfig.RAMONA_MIN_PLAYER)
 				{
 					npc.setInvul(false);
-					cancelQuestTimers("SPAWN_MS");
-					startQuestTimer("CHECK_ACTIVITY_TASK", 5000, null, null);
+					cancelScriptTimers("SPAWN_MS");
+					startScriptTimer("CHECK_ACTIVITY_TASK", 5000);
 					_lastAction = System.currentTimeMillis();
 				}
 				break;
@@ -187,12 +200,12 @@ public class Ramona extends Script
 					}
 				});
 				_ramona1 = addSpawn(RAMONA_1, RAMONA_SPAWN_LOC, false, 1200000, true);
-				startQuestTimer("GENERATOR_1", getRandom(300000, 600000), null, null);
-				startQuestTimer("GENERATOR_2", getRandom(900000, 1200000), null, null);
-				startQuestTimer("GENERATOR_3", getRandom(1500000, 1800000), null, null);
-				startQuestTimer("GENERATOR_4", getRandom(2100000, 2400000), null, null);
+				startScriptTimer("GENERATOR_1", getRandom(300000, 600000));
+				startScriptTimer("GENERATOR_2", getRandom(900000, 1200000));
+				startScriptTimer("GENERATOR_3", getRandom(1500000, 1800000));
+				startScriptTimer("GENERATOR_4", getRandom(2100000, 2400000));
 				_lastAction = System.currentTimeMillis();
-				startQuestTimer("RAMONA1_SKILL", 6000, _ramona1, null);
+				startScriptTimer("RAMONA1_SKILL", 6000, _ramona1);
 				break;
 			}
 			case "GENERATOR_1":
@@ -260,7 +273,7 @@ public class Ramona extends Script
 					}
 				}
 				
-				startQuestTimer("RAMONA2_SKILL", 6000, _ramona2, null);
+				startScriptTimer("RAMONA2_SKILL", 6000, _ramona2);
 				break;
 			}
 			case "RAMONA2_SKILL":
@@ -290,7 +303,7 @@ public class Ramona extends Script
 					}
 				}
 				
-				startQuestTimer("RAMONA3_SKILL", 6000, _ramona3, null);
+				startScriptTimer("RAMONA3_SKILL", 6000, _ramona3);
 				break;
 			}
 			case "RAMONA3_SKILL":
@@ -324,11 +337,11 @@ public class Ramona extends Script
 						}
 					}
 					
-					startQuestTimer("END_RAMONA", 2000, null, null);
+					startScriptTimer("END_RAMONA", 2000);
 				}
 				else
 				{
-					startQuestTimer("CHECK_ACTIVITY_TASK", 60000, null, null);
+					startScriptTimer("CHECK_ACTIVITY_TASK", 60000);
 				}
 				break;
 			}
@@ -369,10 +382,9 @@ public class Ramona extends Script
 					addSpawn(MP_CONTROL, RAMONA_SPAWN_LOC, false, 0, false);
 				}
 				
-				QuestTimer activityTimer = getQuestTimer("CHECK_ACTIVITY_TASK", null, null);
-				if (activityTimer != null)
+				if (hasScriptTimer("CHECK_ACTIVITY_TASK"))
 				{
-					activityTimer.cancel();
+					cancelScriptTimer("CHECK_ACTIVITY_TASK");
 				}
 				
 				for (int i = FIRST_GENERATOR; i <= FOURTH_GENERATOR; i++)
@@ -384,23 +396,32 @@ public class Ramona extends Script
 				ZONE_DEFENCE.setEnabled(false);
 				ZONE_HP.setEnabled(false);
 				ZONE_ERADICATION.setEnabled(false);
-				cancelQuestTimers("GENERATOR_1");
-				cancelQuestTimers("GENERATOR_2");
-				cancelQuestTimers("GENERATOR_3");
-				cancelQuestTimers("GENERATOR_4");
+				cancelScriptTimers("GENERATOR_1");
+				cancelScriptTimers("GENERATOR_2");
+				cancelScriptTimers("GENERATOR_3");
+				cancelScriptTimers("GENERATOR_4");
 				addSpawn(RAMONA, DEFAULT_LOC, false, 0, false);
 				_minions.clear();
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on current health and damage.<br>
+	 * It also manages phase transitions for specific boss IDs.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null} if it is a basic attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case MP_CONTROL:
 			{
@@ -412,11 +433,11 @@ public class Ramona extends Script
 			}
 			case RAMONA_1:
 			{
-				if ((npc.getId() == RAMONA_1) && (_ramona1.getCurrentHp() <= (_ramona1.getMaxHp() * 0.75)) && (_ramona1.getCurrentHp() > (_ramona1.getMaxHp() * 0.50)))
+				if ((npcId == RAMONA_1) && (_ramona1.getCurrentHp() <= (_ramona1.getMaxHp() * 0.75)) && (_ramona1.getCurrentHp() > (_ramona1.getMaxHp() * 0.50)))
 				{
 					_ramona1.deleteMe();
-					startQuestTimer("SPAWN_RAMONA2", 1000, null, null);
-					startQuestTimer("SPAWN_RAMONA_MINIONS", 6000, _ramona2, null);
+					startScriptTimer("SPAWN_RAMONA2", 1000);
+					startScriptTimer("SPAWN_RAMONA_MINIONS", 6000, _ramona2);
 				}
 				
 				_lastAction = System.currentTimeMillis();
@@ -424,11 +445,11 @@ public class Ramona extends Script
 			}
 			case RAMONA_2:
 			{
-				if ((npc.getId() == RAMONA_2) && (_ramona2.getCurrentHp() <= (_ramona2.getMaxHp() * 0.50)))
+				if ((npcId == RAMONA_2) && (_ramona2.getCurrentHp() <= (_ramona2.getMaxHp() * 0.50)))
 				{
 					_ramona2.deleteMe();
-					startQuestTimer("SPAWN_RAMONA3", 1000, null, null);
-					startQuestTimer("SPAWN_RAMONA_MINIONS_1", 6000, _ramona3, null);
+					startScriptTimer("SPAWN_RAMONA3", 1000);
+					startScriptTimer("SPAWN_RAMONA_MINIONS_1", 6000, _ramona3);
 				}
 				
 				_lastAction = System.currentTimeMillis();
@@ -441,38 +462,60 @@ public class Ramona extends Script
 			}
 		}
 		
-		if ((npc.getId() == RAMONA_1) || (npc.getId() == RAMONA_2) || (npc.getId() == RAMONA_3))
+		switch (npcId)
 		{
-			if (skill == null)
+			case RAMONA_1:
+			case RAMONA_2:
+			case RAMONA_3:
 			{
-				refreshAiParams(attacker, npc, (damage * 1000));
+				if (skill == null)
+				{
+					refreshAiParams(attacker, npc, (damage * 1000));
+				}
+				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+				{
+					refreshAiParams(attacker, npc, ((damage / 3) * 100));
+				}
+				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+				{
+					refreshAiParams(attacker, npc, (damage * 20));
+				}
+				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+				{
+					refreshAiParams(attacker, npc, (damage * 10));
+				}
+				else
+				{
+					refreshAiParams(attacker, npc, ((damage / 3) * 20));
+				}
+				
+				manageSkills(npc);
+				break;
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
-			{
-				refreshAiParams(attacker, npc, ((damage / 3) * 100));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
-			{
-				refreshAiParams(attacker, npc, (damage * 20));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
-			{
-				refreshAiParams(attacker, npc, (damage * 10));
-			}
-			else
-			{
-				refreshAiParams(attacker, npc, ((damage / 3) * 20));
-			}
-			
-			manageSkills(npc);
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on a recent attack.<br>
+	 * This method adjusts behavior logic using the provided damage value.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt during the interaction.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat actions.<br>
+	 * This method calculates a new aggro value and assigns it to the correct quest variable.<br>
+	 * It identifies which creature should be targeted based on current values.
+	 * @param attacker The {@code Creature} that initiated the action.
+	 * @param npc The {@code Npc} whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt during the interaction.
+	 * @param aggro The current base aggro value used for calculations.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -495,12 +538,26 @@ public class Ramona extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It starts a quest timer to manage the boss skills.
+	 * @param npc The {@code Npc} that finished casting the skill.
+	 * @param player The {@code Player} who was targeted or involved in the action.
+	 * @param skill The {@code Skill} that has just completed execution.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for selecting and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is currently able to cast a skill.<br>
+	 * The method updates quest-related variables based on nearby targets.<br>
+	 * If conditions are met, it selects a random skill from {@code RAMONA3_SKILLS} and casts it.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -538,6 +595,13 @@ public class Ramona extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method updates world states and quest timers based on the specific NPC ID.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -552,7 +616,7 @@ public class Ramona extends Script
 						door.closeMe();
 					}
 				});
-				startQuestTimer("SPAWN_RAMONA_1", 6000, npc, null);
+				startScriptTimer("SPAWN_RAMONA_1", 6000, npc);
 				break;
 			}
 			case RAMONA_3:
@@ -564,23 +628,35 @@ public class Ramona extends Script
 				final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
 				GlobalVariablesManager.getInstance().set(RAMONA_RESPAWN_VAR, System.currentTimeMillis() + respawnTime);
 				
-				startQuestTimer("RAMONA_UNLOCK", respawnTime, null, null);
-				startQuestTimer("END_RAMONA", 90000, null, null);
+				startScriptTimer("RAMONA_UNLOCK", respawnTime);
+				startScriptTimer("END_RAMONA", 90000);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It sets the {@code Npc} to be invincible.<br>
+	 * If the creature is a {@code Player}, it starts a quest timer.
+	 * @param npc The {@code Npc} that spotted the target.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		npc.setInvul(true);
 		if (creature.isPlayer())
 		{
-			startQuestTimer("SPAWN_MS", 10000, npc, null, true);
+			startScriptTimer("SPAWN_MS", 10000, npc, true);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the world.<br>
+	 * It initializes the boss status and action timers based on the NPC ID.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -601,6 +677,11 @@ public class Ramona extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Ramona} class.<br>
+	 * It initializes a new instance of the {@code Ramona} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Ramona();

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the client request to open an HTML message.<br>
+ * This packet processes requests for displaying specific content from the {@code HtmCache}.
  * @author Mobius
  */
 public class ExOpenHtml extends ClientPacket

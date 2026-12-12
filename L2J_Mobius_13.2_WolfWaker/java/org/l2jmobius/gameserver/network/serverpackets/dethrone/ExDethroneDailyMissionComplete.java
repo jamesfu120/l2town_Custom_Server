@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player completes an {@code ExDethrone} daily mission.<br>
+ * It informs the user that their progress for the specific task has been successfully recorded.
  * @author CostyKiller
  */
 public class ExDethroneDailyMissionComplete extends ServerPacket
 {
 	private final boolean _missionCompleted;
 	
+	/**
+	 * This constructor initializes the {@code ExDethroneDailyMissionComplete} packet.<br>
+	 * It sets the completion status of the daily mission.
+	 * @param completed The status indicating if the mission was finished as {@code true} or {@code false}.
+	 */
 	public ExDethroneDailyMissionComplete(boolean completed)
 	{
 		_missionCompleted = completed;

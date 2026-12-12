@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionUsingSkill.
+ * This condition checks if a {@code Creature} is currently using a specific {@code Skill}.<br>
+ * It allows for mechanics to be triggered based on the active skill of an entity.
  * @author mkizub
  */
 public class ConditionUsingSkill extends Condition
@@ -29,14 +30,24 @@ public class ConditionUsingSkill extends Condition
 	private final int _skillId;
 	
 	/**
-	 * Instantiates a new condition using skill.
-	 * @param skillId the skill id
+	 * Creates a new instance of {@code ConditionUsingSkill}.<br>
+	 * This constructor sets the required skill ID for the condition.
+	 * @param skillId The unique identifier for the skill.
 	 */
 	public ConditionUsingSkill(int skillId)
 	{
 		_skillId = skillId;
 	}
 	
+	/**
+	 * Checks if the provided {@code Skill} matches the required ID.<br>
+	 * Returns {@code false} if the {@code Skill} is {@code null}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used to check the condition.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the skill ID matches, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

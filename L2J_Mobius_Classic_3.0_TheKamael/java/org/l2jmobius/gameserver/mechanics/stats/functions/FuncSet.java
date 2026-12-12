@@ -22,20 +22,42 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * Returns the function value, if the condition are met.
+ * This class provides a way to return a specific function value based on whether certain conditions are met.<br>
+ * It evaluates the requirements defined in {@code Condition} before applying the result.
  * @author Zoey76
  */
 public class FuncSet extends AbstractFunction
 {
+	/**
+	 * Creates a new {@code FuncSet} instance.<br>
+	 * This function sets a specific value for a stat based on a condition.<br>
+	 * It is used to modify statistics during calculations.
+	 * @param stat The {@code Stat} type this function applies to.
+	 * @param order The priority order of the calculation.
+	 * @param owner The object that owns this function.
+	 * @param value The numeric value to be applied.
+	 * @param applyCond The {@code Condition} that must be met for this value to apply.
+	 */
 	public FuncSet(Stat stat, int order, Object owner, double value, Condition applyCond)
 	{
 		super(stat, order, owner, value, applyCond);
 	}
 	
+	/**
+	 * Calculates the final value based on specific conditions.<br>
+	 * It checks if the {@code Condition} is met for the given action.<br>
+	 * If the condition fails, it returns the original value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param initVal The initial value to return if conditions are not met.
+	 * @return The calculated result as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature effector, Creature effected, Skill skill, double initVal)
 	{
-		if ((getApplyCond() == null) || getApplyCond().test(effector, effected, skill))
+		final Condition applyCond = getApplyCond();
+		if ((applyCond == null) || applyCond.test(effector, effected, skill))
 		{
 			return getValue();
 		}

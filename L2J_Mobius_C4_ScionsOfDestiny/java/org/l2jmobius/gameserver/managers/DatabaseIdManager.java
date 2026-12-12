@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.config.IdManagerConfig;
 import org.l2jmobius.gameserver.config.custom.WeddingConfig;
 
 /**
- * Manages database cleanup operations and retrieval of used IDs for ID allocation.
+ * This class manages the retrieval of used identifiers from the database to facilitate new ID allocations.<br>
+ * It also handles various database cleanup operations to maintain data integrity.
  * @author Mobius
  */
 public class DatabaseIdManager
@@ -121,12 +122,19 @@ public class DatabaseIdManager
 		"SELECT messageId FROM messages"
 	};
 	
+	/**
+	 * Private constructor for the {@code DatabaseIdManager} class.<br>
+	 * This prevents other classes from creating new instances of this manager.
+	 */
 	private DatabaseIdManager()
 	{
 	}
 	
 	/**
-	 * Executes database cleanup by removing records that are no longer referenced and updating certain records to a consistent state. This process helps to maintain database integrity and optimize space.
+	 * Removes orphaned data from the database.<br>
+	 * This method checks if {@code IdManagerConfig.DATABASE_CLEAN_UP} is enabled.<br>
+	 * It deletes records that no longer have associated characters.<br>
+	 * It also updates necessary database values during the process.
 	 */
 	public static void cleanDatabase()
 	{
@@ -181,7 +189,9 @@ public class DatabaseIdManager
 	}
 	
 	/**
-	 * Updates the online status of all characters to 0, ensuring that characters are marked as offline on server restart or maintenance.
+	 * Updates the online status of all characters in the database.<br>
+	 * This method executes a SQL query to refresh character statuses.<br>
+	 * It logs an info message if successful or a warning if an error occurs.
 	 */
 	public static void cleanCharacterStatus()
 	{
@@ -198,7 +208,9 @@ public class DatabaseIdManager
 	}
 	
 	/**
-	 * Removes expired entries from tables with expiration timestamps. Any records with timestamps older than the current time are deleted, maintaining an up-to-date state in tables with temporary data.
+	 * Removes expired records from the database.<br>
+	 * This method iterates through {@code EXPIRATION_CLEANUP_QUERIES}.<br>
+	 * It uses {@code System.currentTimeMillis()} to identify old data.
 	 */
 	public static void cleanTimestamps()
 	{
@@ -223,8 +235,10 @@ public class DatabaseIdManager
 	}
 	
 	/**
-	 * Retrieves a set of used IDs by querying database tables that store object IDs. The retrieved IDs are used to initialize the ID manager's allocation system, ensuring that existing IDs are not reallocated.
-	 * @return a set of IDs that are currently in use across relevant database tables
+	 * Retrieves all unique IDs currently in use within the database.<br>
+	 * This method scans multiple tables to identify active object IDs.<br>
+	 * It filters results based on the range defined in {@code IdManagerConfig}.
+	 * @return A {@code Set} of integers representing the used IDs.
 	 */
 	public static Set<Integer> getUsedIds()
 	{

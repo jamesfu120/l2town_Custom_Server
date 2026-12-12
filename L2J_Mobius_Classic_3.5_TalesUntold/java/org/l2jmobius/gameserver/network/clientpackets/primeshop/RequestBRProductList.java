@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRProductList;
 
 /**
+ * This packet is sent by the client to request a list of products from the BR shop.<br>
+ * It allows the server to identify which specific product category or list the player wants to view.
  * @author Gnacik, UnAfraid
  */
 public class RequestBRProductList extends ClientPacket

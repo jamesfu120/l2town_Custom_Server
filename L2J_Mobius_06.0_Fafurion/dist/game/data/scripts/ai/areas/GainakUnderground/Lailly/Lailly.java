@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Lailly AI.
+ * This class defines the artificial intelligence behavior for the {@code Lailly} NPC.<br>
+ * It handles the logic and interactions for this specific entity within its designated area.
  * @author Stayway
  */
 public class Lailly extends Script
@@ -43,12 +44,24 @@ public class Lailly extends Script
 	private static final int INSTANCE_KELBIM = 262;
 	private static final int INSTANCE_FREYA = 263;
 	
+	/**
+	 * Private constructor for the {@code Lailly} class.<br>
+	 * This constructor initializes the required spawn and talk IDs.
+	 */
 	private Lailly()
 	{
 		addSpawnId(LAILLY);
 		addFirstTalkId(LAILLY);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Lailly} script.<br>
+	 * This method processes interactions like dialogue, spam text, and instance teleportation.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -58,11 +71,6 @@ public class Lailly extends Script
 			case "34181.html":
 			{
 				htmltext = event;
-				break;
-			}
-			case "spam_text":
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.READY_TO_LISTEN_TO_A_STORY_COME_NOW));
 				break;
 			}
 			case "okay":
@@ -91,18 +99,55 @@ public class Lailly extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific timer events for the {@code Lailly} script.<br>
+	 * It makes the {@code Npc} broadcast its spam text.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "spam_text":
+			{
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.READY_TO_LISTEN_TO_A_STORY_COME_NOW));
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("spam_text", 180000, npc, null, true);
+		startScriptTimer("spam_text", 180000, npc, true);
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the identifier for the initial conversation script.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the ID of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34181.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lailly} class.<br>
+	 * It initializes a new instance of the {@code Lailly} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Lailly();

@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Cave Maiden, Keeper AI.
+ * This class defines the artificial intelligence behavior for the Cave Maiden and Keeper NPCs.<br>
+ * It handles specific actions and logic within the {@code Cemetery} area.
  * @author proGenitor
  */
 public class Cemetery extends Script
@@ -46,11 +47,24 @@ public class Cemetery extends Script
 	// Guard
 	private static final int GRAVE_WARDEN = 22128;
 	
+	/**
+	 * Private constructor for the {@code Cemetery} class.<br>
+	 * This constructor initializes the script and registers specific monster IDs.<br>
+	 * It ensures that the {@code addKillId} method is called during instantiation.
+	 */
 	private Cemetery()
 	{
 		addKillId(SOUL_OF_RUINS, ROVING_SOUL, CRUEL_PUNISHER, SOLDIER_OF_GRIEF, SPITEFUL_GHOST_OF_RUINS, TORTURED_UNDEAD, TAIRIM, TAIK_ORC_SUPPLY_OFFICER, GRAVE_GUARD, TAIK_ORC_WATCHMAN);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for spawning new entities.<br>
+	 * It determines the correct attacker based on whether a summon was used.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -63,6 +77,11 @@ public class Cemetery extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Cemetery} class.<br>
+	 * It initializes a new instance of the {@code Cemetery} object.
+	 * @param args A list of command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Cemetery();

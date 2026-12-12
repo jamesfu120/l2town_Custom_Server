@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeSkillInfo;
 
 /**
+ * This packet is sent by the client to request information about pledged skills.<br>
+ * It allows the game server to return specific skill details for a {@code Player}.
  * @author Mobius
  */
 public class RequestExPledgeSkillInfo extends ClientPacket

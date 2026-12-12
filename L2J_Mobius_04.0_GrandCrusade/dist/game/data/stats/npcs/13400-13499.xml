@@ -10,7 +10,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="4.6071009061983" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="4.6071009061983" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="38.888888888889" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -38,7 +38,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="4.6071009061983" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="4.6071009061983" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="38.888888888889" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -66,7 +66,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="4.6071009061983" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="4.6071009061983" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="38.888888888889" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -94,7 +94,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="6.1428012082644" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="6.1428012082644" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="40" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -122,7 +122,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="4.6071009061983" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="4.6071009061983" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="38.888888888889" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -150,7 +150,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="4.6071009061983" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="4.6071009061983" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="38.888888888889" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -178,7 +178,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="6.5892430607034" magical="4.6071009061983" critical="1" attackSpeed="253" range="40" />
+			<attack physical="6.5892430607034" magical="4.6071009061983" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="38.888888888889" magical="24.202420242024" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -206,7 +206,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -225,7 +225,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -244,7 +244,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -263,7 +263,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -282,7 +282,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -301,7 +301,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -320,7 +320,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -339,7 +339,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -358,7 +358,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -377,7 +377,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -396,7 +396,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -415,7 +415,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -434,7 +434,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -456,7 +456,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -478,7 +478,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -500,7 +500,7 @@
 				<walk ground="50" />
 				<run ground="100" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -521,7 +521,7 @@
 				<walk ground="1" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1690.0602700873" magical="1153.8640438614" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1690.0602700873" magical="1153.8640438614" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="395.65217391304" magical="289.49634093844" />
 		</stats>
 		<status attackable="false" hasSummoner="true" targetable="false" showName="false" />
@@ -539,7 +539,7 @@
 				<walk ground="1" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1813.768861044" magical="1238.6677384381" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1813.768861044" magical="1238.6677384381" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="401.0752688172" magical="293.48096099933" />
 		</stats>
 		<status attackable="false" hasSummoner="true" targetable="false" showName="false" />
@@ -557,7 +557,7 @@
 				<walk ground="1" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" hasSummoner="true" targetable="false" showName="false" />
@@ -576,7 +576,7 @@
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
-			<attack physical="2331.8400103136" magical="1153.8640438614" critical="4" attackSpeed="180" range="40" />
+			<attack physical="2331.8400103136" magical="1153.8640438614" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="395.65217391304" magical="289.49634093844" />
 		</stats>
 		<status attackable="false" hasSummoner="true" talkable="false" />
@@ -601,7 +601,7 @@
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
-			<attack physical="2503.2481248555" magical="1238.6677384381" critical="4" attackSpeed="180" range="40" />
+			<attack physical="2503.2481248555" magical="1238.6677384381" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="401.0752688172" magical="293.48096099933" />
 		</stats>
 		<status attackable="false" hasSummoner="true" talkable="false" />
@@ -626,7 +626,7 @@
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
-			<attack physical="2691.11871678" magical="1331.5869440987" critical="4" attackSpeed="180" range="40" />
+			<attack physical="2691.11871678" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" hasSummoner="true" talkable="false" />
@@ -651,7 +651,7 @@
 				<walk ground="39" />
 				<run ground="1" />
 			</speed>
-			<attack physical="1690.0602700873" magical="1153.8640438614" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1690.0602700873" magical="1153.8640438614" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="395.65217391304" magical="289.49634093844" />
 		</stats>
 		<status attackable="false" />
@@ -670,7 +670,7 @@
 				<walk ground="39" />
 				<run ground="1" />
 			</speed>
-			<attack physical="1813.768861044" magical="1238.6677384381" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1813.768861044" magical="1238.6677384381" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="401.0752688172" magical="293.48096099933" />
 		</stats>
 		<status attackable="false" />
@@ -689,7 +689,7 @@
 				<walk ground="39" />
 				<run ground="1" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -712,7 +712,7 @@
 				<walk ground="1" />
 				<run ground="20" />
 			</speed>
-			<attack physical="1189.0459514498" magical="811.85773400546" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.0459514498" magical="811.85773400546" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="362.06896551724" magical="264.78509919958" />
 		</stats>
 		<status attackable="false" talkable="false" targetable="false" showName="false" hasSummoner="false" />
@@ -731,7 +731,7 @@
 				<walk ground="1" />
 				<run ground="20" />
 			</speed>
-			<attack physical="1423.7734551975" magical="972.31382893321" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1423.7734551975" magical="972.31382893321" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="380.4469273743" magical="278.40772904106" />
 		</stats>
 		<status attackable="false" />
@@ -750,7 +750,7 @@
 				<walk ground="1" />
 				<run ground="20" />
 			</speed>
-			<attack physical="1690.0602700873" magical="1153.8640438614" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1690.0602700873" magical="1153.8640438614" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="395.65217391304" magical="289.49634093844" />
 		</stats>
 		<status attackable="false" />
@@ -769,7 +769,7 @@
 				<walk ground="1" />
 				<run ground="20" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -788,7 +788,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1189.0459514498" magical="811.85773400546" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.0459514498" magical="811.85773400546" random="0" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="362.06896551724" magical="264.78509919958" />
 		</stats>
 		<status attackable="false" />
@@ -807,7 +807,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1423.7734551975" magical="972.31382893321" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1423.7734551975" magical="972.31382893321" random="0" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="380.4469273743" magical="278.40772904106" />
 		</stats>
 		<status attackable="false" />
@@ -826,7 +826,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1690.0602700873" magical="1153.8640438614" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1690.0602700873" magical="1153.8640438614" random="0" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="395.65217391304" magical="289.49634093844" />
 		</stats>
 		<status attackable="false" />
@@ -845,7 +845,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="0" critical="4" accuracy="4.75" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -864,7 +864,7 @@
 				<walk ground="41" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1189.0459514498" magical="811.85773400546" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.0459514498" magical="811.85773400546" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="362.06896551724" magical="264.78509919958" />
 		</stats>
 		<status attackable="false" />
@@ -883,7 +883,7 @@
 				<walk ground="41" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1189.0459514498" magical="811.85773400546" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1189.0459514498" magical="811.85773400546" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="362.06896551724" magical="264.78509919958" />
 		</stats>
 		<status attackable="false" />
@@ -902,7 +902,7 @@
 				<walk ground="54" />
 				<run ground="160" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -921,7 +921,7 @@
 				<walk ground="30" />
 				<run ground="160" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -940,7 +940,7 @@
 				<walk ground="20" />
 				<run ground="160" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -959,7 +959,7 @@
 				<walk ground="54" />
 				<run ground="160" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -978,7 +978,7 @@
 				<walk ground="50" />
 				<run ground="160" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -997,7 +997,7 @@
 				<walk ground="60" />
 				<run ground="160" />
 			</speed>
-			<attack physical="9.0602092084672" magical="6.1428012082644" critical="4" attackSpeed="253" range="40" />
+			<attack physical="9.0602092084672" magical="6.1428012082644" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="44.444444444444" magical="33.003300330033" />
 		</stats>
 		<status attackable="false" />
@@ -1016,7 +1016,7 @@
 				<walk ground="41" />
 				<run ground="180" />
 			</speed>
-			<attack physical="23610.475844992" magical="5767.3358670398" critical="4" attackSpeed="253" range="40" />
+			<attack physical="23610.475844992" magical="5767.3358670398" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="526.06382978723" magical="305.10497858296" />
 		</stats>
 		<status attackable="false" />
@@ -1035,7 +1035,7 @@
 				<walk ground="60" />
 				<run ground="90" />
 			</speed>
-			<attack physical="23610.475844992" magical="5767.3358670398" critical="4" attackSpeed="253" range="40" />
+			<attack physical="23610.475844992" magical="5767.3358670398" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="526.06382978723" magical="305.10497858296" />
 		</stats>
 		<status attackable="false" />
@@ -1053,7 +1053,7 @@
 				<walk ground="60" />
 				<run ground="100" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1071,7 +1071,7 @@
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
-			<attack physical="388.14759904456" magical="265.1482552786" critical="4" attackSpeed="253" range="40" />
+			<attack physical="388.14759904456" magical="265.1482552786" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="224.30555555556" magical="164.09974330766" />
 		</stats>
 		<status attackable="false" />
@@ -1183,7 +1183,7 @@
 				<walk ground="50" />
 				<run ground="131" />
 			</speed>
-			<attack physical="1487.133333" magical="396" critical="16" attackSpeed="700" range="40" type="FIST" distance="5" width="5" random="0" accuracy="4.75" />
+			<attack physical="1487.133333" magical="396" critical="16" attackSpeed="623" range="40" type="FIST" distance="5" width="5" random="0" accuracy="4.75" />
 			<defence physical="1419.5" magical="783" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -1214,7 +1214,7 @@
 				<walk ground="50" />
 				<run ground="131" />
 			</speed>
-			<attack physical="1487.133333" magical="396" critical="16" attackSpeed="700" range="40" type="FIST" distance="5" width="5" random="0" accuracy="4.75" />
+			<attack physical="1487.133333" magical="396" critical="16" attackSpeed="623" range="40" type="FIST" distance="5" width="5" random="0" accuracy="4.75" />
 			<defence physical="1419.5" magical="783" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -1245,7 +1245,7 @@
 				<walk ground="50" />
 				<run ground="131" />
 			</speed>
-			<attack physical="1487.133333" magical="396" critical="16" attackSpeed="700" range="40" type="FIST" distance="5" width="5" random="0" accuracy="4.75" />
+			<attack physical="1487.133333" magical="396" critical="16" attackSpeed="623" range="40" type="FIST" distance="5" width="5" random="0" accuracy="4.75" />
 			<defence physical="1419.5" magical="783" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -1751,7 +1751,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1770,7 +1770,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1789,7 +1789,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1808,7 +1808,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1827,7 +1827,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1846,7 +1846,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1865,7 +1865,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1884,7 +1884,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1903,7 +1903,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1922,7 +1922,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1941,7 +1941,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1960,7 +1960,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1979,7 +1979,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -1998,7 +1998,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -2017,7 +2017,7 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="5" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />

@@ -53,6 +53,7 @@
 		<set name="is_sellable" val="false" />
 		<!-- TODO: Skill 18504 -->
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46405" name="Mr. K's Gift Basket" type="EtcItem">
 		<!-- Mr. K's gift basket. Obtain 50 My Teleport Scrolls, 1 My Teleport Book, 10 Feathers of Blessing, 5 Emperor's Vitality Tonics, 5 Emperor's Rune 2-hour Boxes, 25 Vitality Replenishing Potions. Also, randomly get one of the following: Chic Silver Chapeau/ White Uniform Hat/ Ribbon Hairband. -->
@@ -64,6 +65,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46406" name="Angel Cat's Energy" type="EtcItem">
 		<!-- For 30 min., P. Atk. +5%, M. Atk. +20%, P./ M. Def. +5%, Atk. Spd./ Casting Spd. +5%, Max HP/ MP +5%, acquired XP/ SP +30%. -->
@@ -75,6 +77,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="weight" val="5" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46407" name="Tattered Monk Clothes" type="EtcItem">
 		<!-- Tattered clothes are the remains of the monks you battled in the Monastery of Silence. The clothes are nothing more than rags after their years of use. Let's take them to Greymore in the Monastery of Silence. -->
@@ -86,6 +89,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46408" name="Torch" type="EtcItem">
 		<!-- A torch requested by Blacksmith Vulcan at lower level of the Forge of Gods. Collect several of these and take them to Vulcan. -->
@@ -97,6 +101,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46409" name="Plain Dinosaur Bone" type="EtcItem">
 		<!-- Singsing from the Primeval Isle requested bones so that the natives can conduct research. Collect these and take them to Karakawei. -->
@@ -108,6 +113,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46410" name="Dinosaur Tissue" type="EtcItem">
 		<!-- Dinosaur tissue used by magicians and Dwarven artisans for research. Collect these and take them to Dinn of Primeval Isle. -->
@@ -119,6 +125,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46411" name="Dinosaur Egg" type="EtcItem">
 		<!-- Ancient eggs used by magicians and Dwarven artisans for research. Collect these and take them to Dinn of Primeval Isle. -->
@@ -130,6 +137,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46412" name="Broken Golem Shard" type="EtcItem">
 		<!-- Shard obtained from hunting Golems in the Pavel Ruins. Collect these and take them to Collector Gutenhagen. -->
@@ -141,6 +149,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46413" name="Dinosaur Fang Necklace" type="EtcItem">
 		<!-- Dinosaur fang necklace obtained for defeating the Elroki Raiders who attacked the Primeval Isle Wharf. Collect these and take them to Dinn of Primeval Isle to get a reward. -->
@@ -152,6 +161,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46414" name="Sheep Hat - Physical" additionalName="7-day" type="Armor">
 		<!-- When equipped, STR +3, P. Atk. +3%. Equipped in 2 head accessory slots. -->
@@ -197,6 +207,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46418" name="Friend-or-Foe Warrior's Amulet" additionalName="14-day" type="EtcItem">
 		<!-- If stored in the inventory, STR/ INT/ CON/ DEX/ WIT/ MEN/ LUC/ CHA +1. -->
@@ -229,6 +240,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46421" name="R Sheep Bait" type="EtcItem">
 		<!-- Fishing bait. Fishing with this bait catches the same item as fishing with normal bait but rewards greater XP. Available for characters of level 85-94. -->
@@ -241,6 +253,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46422" name="R95 Sheep Bait" type="EtcItem">
 		<!-- Fishing bait. Fishing with this bait catches the same item as fishing with normal bait but rewards greater XP. Available for characters of level 95-98. -->
@@ -253,6 +266,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46423" name="R99 Sheep Bait" type="EtcItem">
 		<!-- Fishing bait. Fishing with this bait catches the same item as fishing with normal bait but rewards greater XP. Required level: 99+. -->
@@ -265,6 +279,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46424" name="Sheep Hat" additionalName="14-day" type="Armor">
 		<!-- A hat shaped like a white sheep. Equipped in 2 head accessory slots. <Active skills>. 1. Blessed Resurrection (cooldown: 60 min.). 2. Baa~: Use the skill to obtain 2 Sheep Bait Coupons (can be used only once a day). -->
@@ -287,6 +302,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46426" name="For NPC_Right Hand Glass" type="Weapon">
 		<!-- For NPC. -->
@@ -393,6 +409,7 @@
 		<set name="is_stackable" val="true" />
 		<!-- TODO Skill 18508 -->
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46432" name="Divine Box" type="EtcItem">
 		<!-- Reward for defeating the pagans inside the Pagan Temple. Double-click to use. Cannot be used in the Olympiad. -->
@@ -403,6 +420,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46433" name="Cursed Grave Goods" type="EtcItem">
 		<!-- Items made by angry spirits to use physical force. Collect these and take them to Karuda in the Crypts of Disgrace to receive a reward. -->
@@ -422,6 +440,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46435" name="Heine Exclusive Bait (85-89)" type="EtcItem">
 		<!-- Fishing Time: 105 sec. Fishing Wait Time: 15 sec. Fishing Bait. Fish using this bait to catch Ugly Fish. Nimble Fish. Powerful Fish. Has a very low chance of obtaining Wind Vitality Tonic. Heine Treasure Chest. or Seed Bracelet Treasure Chest. Can only be used by Lv. 85-Lv. 89. -->
@@ -434,6 +453,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46436" name="Heine Exclusive Bait (90-94)" type="EtcItem">
 		<!-- Fishing Time: 105 sec. Fishing Wait Time: 15 sec. Fishing Bait. Fish using this bait to catch Ugly Fish. Nimble Fish. Powerful Fish. Has a very low chance of obtaining Wind Vitality Tonic. Heine Treasure Chest. or Seed Bracelet Treasure Chest. Can only be used by Lv. 90-Lv. 94. -->
@@ -446,6 +466,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46437" name="Heine Exclusive Bait (95-98)" type="EtcItem">
 		<!-- Fishing Time: 105 sec. Fishing Wait Time: 15 sec. Fishing Bait. Fish using this bait to catch Ugly Fish. Nimble Fish. Powerful Fish. Has a very low chance of obtaining Wind Vitality Tonic. Heine Treasure Chest. or Seed Bracelet Treasure Chest. Can only be used by Lv. 95-Lv. 98. -->
@@ -458,6 +479,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46438" name="Heine Exclusive Bait (99+)" type="EtcItem">
 		<!-- Fishing Time: 105 sec. Fishing Wait Time: 15 sec. Fishing Bait. Fish using this bait to catch Ugly Fish. Nimble Fish. Powerful Fish. Has a very low chance of obtaining Wind Vitality Tonic. Heine Treasure Chest. or Seed Bracelet Treasure Chest. Can only be used by Lv. 99+. -->
@@ -470,6 +492,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46439" name="Heine Special Bait Coupon" type="EtcItem">
 		<!-- Can be exchanged for Heine Exclusive Bait of your choice through the Fishing Guildsmen in any town. -->
@@ -477,6 +500,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46440" name="Heine Treasure Chest" type="EtcItem">
 		<!-- Double-click to get Heine Fishing Coins. Has a chance of obtaining a Hidden Treasure Chest. -->
@@ -526,6 +550,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46445" name="Kain's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -534,6 +559,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46446" name="Kain's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -542,6 +568,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46447" name="Kain's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -550,6 +577,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46448" name="Kain's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -558,6 +586,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46449" name="Kain's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -566,6 +595,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46450" name="Kain's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -574,6 +604,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46451" name="Kain's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -582,6 +613,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46452" name="Kain's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -590,6 +622,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46453" name="Kain's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -598,6 +631,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46454" name="Kain's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -606,6 +640,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46455" name="Kain's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -614,6 +649,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46456" name="Kain's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -622,6 +658,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46457" name="Kain's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -630,6 +667,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46458" name="Kain's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases P. Atk./ Atk. Spd./ Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -638,6 +676,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46459" name="Mermoden's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -646,6 +685,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46460" name="Mermoden's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -654,6 +694,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46461" name="Mermoden's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -662,6 +703,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46462" name="Mermoden's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -670,6 +712,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46463" name="Mermoden's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -678,6 +721,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46464" name="Mermoden's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -686,6 +730,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46465" name="Mermoden's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -694,6 +739,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46466" name="Mermoden's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -702,6 +748,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46467" name="Mermoden's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -710,6 +757,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46468" name="Mermoden's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -718,6 +766,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46469" name="Mermoden's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -726,6 +775,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46470" name="Mermoden's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -734,6 +784,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46471" name="Mermoden's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -742,6 +793,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46472" name="Mermoden's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -750,6 +802,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46473" name="Mermoden's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases M. Atk./ Casting Spd./ M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -758,6 +811,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46474" name="Leona's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -766,6 +820,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46475" name="Leona's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -774,6 +829,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46476" name="Leona's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -782,6 +838,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46477" name="Leona's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -790,6 +847,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46478" name="Leona's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -798,6 +856,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46479" name="Leona's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -806,6 +865,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46480" name="Leona's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -814,6 +874,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46481" name="Leona's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -822,6 +883,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46482" name="Leona's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -830,6 +892,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46483" name="Leona's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -838,6 +901,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46484" name="Leona's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -846,6 +910,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46485" name="Leona's Soul Crystal Lv. 12" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -854,6 +919,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46486" name="Leona's Soul Crystal Lv. 13" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -862,6 +928,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46487" name="Leona's Soul Crystal Lv. 14" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -870,6 +937,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46488" name="Leona's Soul Crystal Lv. 15" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Atk. Spd./ Critical Rate for basic attacks. Adds a selected additional effect to a weapon: increases Critical Rate/ Damage for basic attacks/ P. Skill Critical Rate/ P. Skill Critical Damage/ Max HP. Additionally, applies PvP Damage Increase effect. Critical Rate for basic attacks effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -878,6 +946,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46489" name="Pantheon's Soul Crystal Lv. 1" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -886,6 +955,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46490" name="Pantheon's Soul Crystal Lv. 2" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -894,6 +964,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46491" name="Pantheon's Soul Crystal Lv. 3" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -902,6 +973,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46492" name="Pantheon's Soul Crystal Lv. 4" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -910,6 +982,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46493" name="Pantheon's Soul Crystal Lv. 5" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -918,6 +991,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46494" name="Pantheon's Soul Crystal Lv. 6" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -926,6 +1000,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46495" name="Pantheon's Soul Crystal Lv. 7" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -934,6 +1009,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46496" name="Pantheon's Soul Crystal Lv. 8" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -942,6 +1018,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46497" name="Pantheon's Soul Crystal Lv. 9" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. <Upgrading>. Compounding with the identical soul crystal. -->
@@ -950,6 +1027,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46498" name="Pantheon's Soul Crystal Lv. 10" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -958,6 +1036,7 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46499" name="Pantheon's Soul Crystal Lv. 11" type="EtcItem">
 		<!-- A crystal that contains the soul of a monster. Adds a selected special effect to a weapon: increases Casting Spd./ M. Skill Critical Rate. Adds a selected additional effect to a weapon: increases M. Skill Critical Rate/ M. Skill Critical Damage/ Max MP. Additionally, applies PvP Damage Increase effect. M. Skill Critical Rate effect doesn't stack if selected twice. The higher a crystal's level is, the more powerful its effect. <How to use>. Talk to the Blacksmith in any town to insert the crystal in your equipment. -->
@@ -966,5 +1045,6 @@
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

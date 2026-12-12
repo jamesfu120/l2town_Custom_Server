@@ -31,7 +31,6 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
@@ -54,7 +53,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Coatl AI
+ * This class handles the artificial intelligence for the {@code Coatl} boss.<br>
+ * It manages the behavior, skills, and logic of the entity during combat.
  * @author Notorion
  */
 public class Coatl extends Script
@@ -135,6 +135,11 @@ public class Coatl extends Script
 	private static Npc _earthTotem;
 	private static Npc _waterTotem;
 	
+	/**
+	 * Private constructor for the {@code Coatl} class.<br>
+	 * This constructor initializes the boss spawning logic.<br>
+	 * It sets up the weekly spawn schedule and starts the quest timer.
+	 */
 	private Coatl()
 	{
 		addAttackId(MAIN_BOSS_ID);
@@ -159,60 +164,19 @@ public class Coatl extends Script
 			calendar.add(Calendar.WEEK_OF_YEAR, 1);
 		}
 		
-		ThreadPool.scheduleAtFixedRate(this::spawnCoatl, calendar.getTimeInMillis() - currentTime, 604800000);
-		startQuestTimer("check_arena", 10000, null, null, true);
+		startScriptTimer("SPAWN_COATL", calendar.getTimeInMillis() - currentTime, 604800000);
+		startScriptTimer("check_arena", 10000, true);
 	}
 	
-	private void spawnCoatl()
-	{
-		final Spawn oldSpawn = SpawnTable.getInstance().getAnySpawn(MAIN_BOSS_ID);
-		if (oldSpawn != null)
-		{
-			if (oldSpawn.getLastSpawn() != null)
-			{
-				oldSpawn.getLastSpawn().deleteMe();
-			}
-			
-			SpawnTable.getInstance().removeSpawn(oldSpawn);
-		}
-		
-		try
-		{
-			final NpcTemplate template = NpcData.getInstance().getTemplate(MAIN_BOSS_ID);
-			final Spawn spawn = new Spawn(template);
-			spawn.setXYZ(SPAWN_LOCATION);
-			spawn.setHeading(0);
-			spawn.setRespawnDelay(0);
-			_spawnedMainBoss = DatabaseSpawnManager.getInstance().addNewSpawn(spawn, false);
-		}
-		catch (Exception e)
-		{
-			e.printStackTrace();
-		}
-		
-		GlobalVariablesManager.getInstance().set("COATL_ALIVE", true);
-		// System.out.println("Coatl Manager: Coatl (29408) spawned successfully.");
-		
-		// Spawn.
-		_invisibleCoatl = addSpawn(INVISIBLE_COATL_ID, INVISIBLE_COATL_LOCATION);
-		_invisibleCoatl.setImmobilized(true);
-		_flameTotem = addSpawn(FLAME_TOTEM_ID, FLAME_TOTEM_LOCATION);
-		_flameTotem.setImmobilized(true);
-		_kashaTotem = addSpawn(KASHA_TOTEM_ID, KASHA_TOTEM_LOCATION);
-		_kashaTotem.setImmobilized(true);
-		_earthTotem = addSpawn(EARTH_TOTEM_ID, EARTH_TOTEM_LOCATION);
-		_earthTotem.setImmobilized(true);
-		_waterTotem = addSpawn(WATER_TOTEM_ID, WATER_TOTEM_LOCATION);
-		_waterTotem.setImmobilized(true);
-		
-		applyInitialBarrier(_spawnedMainBoss);
-		
-		_lastAction = System.currentTimeMillis();
-		startQuestTimer("check_activity_task", 60000, null, null);
-	}
-	
+	/**
+	 * Handles various game events for the boss mechanics.<br>
+	 * It processes skills, totem effects, and arena checks based on the provided event string.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -239,7 +203,7 @@ public class Coatl extends Script
 				}
 				else
 				{
-					startQuestTimer("check_activity_task", 60000, null, null);
+					startScriptTimer("check_activity_task", 60000);
 				}
 				break;
 			}
@@ -267,7 +231,7 @@ public class Coatl extends Script
 					
 					if (playersInZone)
 					{
-						startQuestTimer("SKILL_LOOP", 250, _spawnedMainBoss, null);
+						startScriptTimer("SKILL_LOOP", 250, _spawnedMainBoss);
 					}
 					else
 					{
@@ -348,7 +312,7 @@ public class Coatl extends Script
 				{
 					final int waterBuffId = (int) parameters[0];
 					final int effectSkillId = (int) parameters[1];
-					cancelQuestTimer("coatl_common_skills", _spawnedMainBoss, null);
+					cancelScriptTimer("coatl_common_skills", _spawnedMainBoss);
 					killPlayersInArena(waterBuffId);
 					castSkillOnTotems(SkillData.getInstance().getSkill(effectSkillId, 1));
 					cancelTotemTimers();
@@ -362,7 +326,7 @@ public class Coatl extends Script
 				{
 					final int kashaBuffId = (int) parameters[0];
 					final int effectSkillId = (int) parameters[1];
-					cancelQuestTimer("coatl_common_skills", _spawnedMainBoss, null);
+					cancelScriptTimer("coatl_common_skills", _spawnedMainBoss);
 					killPlayersInArena(kashaBuffId);
 					castSkillOnTotems(SkillData.getInstance().getSkill(effectSkillId, 1));
 					cancelTotemTimers();
@@ -376,7 +340,7 @@ public class Coatl extends Script
 				{
 					final int earthBuffId = (int) parameters[0];
 					final int effectSkillId = (int) parameters[1];
-					cancelQuestTimer("coatl_common_skills", _spawnedMainBoss, null);
+					cancelScriptTimer("coatl_common_skills", _spawnedMainBoss);
 					killPlayersInArena(earthBuffId);
 					castSkillOnTotems(SkillData.getInstance().getSkill(effectSkillId, 1));
 					cancelTotemTimers();
@@ -390,7 +354,7 @@ public class Coatl extends Script
 				{
 					final int flameBuffId = (int) parameters[0];
 					final int effectSkillId = (int) parameters[1];
-					cancelQuestTimer("coatl_common_skills", _spawnedMainBoss, null);
+					cancelScriptTimer("coatl_common_skills", _spawnedMainBoss);
 					killPlayersInArena(flameBuffId);
 					castSkillOnTotems(SkillData.getInstance().getSkill(effectSkillId, 1));
 					cancelTotemTimers();
@@ -433,11 +397,76 @@ public class Coatl extends Script
 				}
 				break;
 			}
+			case "SPAWN_COATL":
+			{
+				spawnCoatl();
+				break;
+			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Initializes the boss encounter by spawning all required entities.<br>
+	 * It removes old spawns and creates the main boss at its location.<br>
+	 * The method also places several totems and sets global variables to true.<br>
+	 * Finally, it applies initial barriers and starts the activity timer.
+	 */
+	private void spawnCoatl()
+	{
+		final Spawn oldSpawn = SpawnTable.getInstance().getAnySpawn(MAIN_BOSS_ID);
+		if (oldSpawn != null)
+		{
+			final Npc lastSpawn = oldSpawn.getLastSpawn();
+			if (lastSpawn != null)
+			{
+				lastSpawn.deleteMe();
+			}
+			
+			SpawnTable.getInstance().removeSpawn(oldSpawn);
+		}
+		
+		try
+		{
+			final NpcTemplate template = NpcData.getInstance().getTemplate(MAIN_BOSS_ID);
+			final Spawn spawn = new Spawn(template);
+			spawn.setXYZ(SPAWN_LOCATION);
+			spawn.setHeading(0);
+			spawn.setRespawnDelay(0);
+			_spawnedMainBoss = DatabaseSpawnManager.getInstance().addNewSpawn(spawn, false);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		
+		GlobalVariablesManager.getInstance().set("COATL_ALIVE", true);
+		// System.out.println("Coatl Manager: Coatl (29408) spawned successfully.");
+		
+		// Spawn.
+		_invisibleCoatl = addSpawn(INVISIBLE_COATL_ID, INVISIBLE_COATL_LOCATION);
+		_invisibleCoatl.setImmobilized(true);
+		_flameTotem = addSpawn(FLAME_TOTEM_ID, FLAME_TOTEM_LOCATION);
+		_flameTotem.setImmobilized(true);
+		_kashaTotem = addSpawn(KASHA_TOTEM_ID, KASHA_TOTEM_LOCATION);
+		_kashaTotem.setImmobilized(true);
+		_earthTotem = addSpawn(EARTH_TOTEM_ID, EARTH_TOTEM_LOCATION);
+		_earthTotem.setImmobilized(true);
+		_waterTotem = addSpawn(WATER_TOTEM_ID, WATER_TOTEM_LOCATION);
+		_waterTotem.setImmobilized(true);
+		
+		applyInitialBarrier(_spawnedMainBoss);
+		
+		_lastAction = System.currentTimeMillis();
+		startScriptTimer("check_activity_task", 60000);
+	}
+	
+	/**
+	 * Updates the aggro level for a specific creature.<br>
+	 * This method calculates a new value based on damage and random factors.<br>
+	 * It ensures the highest aggro value is stored in the internal list.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param damage The amount of damage dealt by the attacker.
+	 */
 	private void addAggro(Creature attacker, int damage)
 	{
 		if ((attacker == null) || attacker.isDead())
@@ -453,6 +482,13 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for selecting and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is currently busy or if special mechanics are active.<br>
+	 * The method updates the aggro list and selects a target to attack.<br>
+	 * It then chooses a skill based on random weights and attempts to cast it.
+	 * @param npc The {@code Npc} instance whose skills need to be managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow() || npc.isCoreAIDisabled())
@@ -506,9 +542,10 @@ public class Coatl extends Script
 			skillToCast = SKILL_1; // 30%
 		}
 		
-		if (SkillCaster.checkUseConditions(npc, skillToCast.getSkill()))
+		final Skill skillToCastSkill = skillToCast.getSkill();
+		if (SkillCaster.checkUseConditions(npc, skillToCastSkill))
 		{
-			npc.doCast(skillToCast.getSkill());
+			npc.doCast(skillToCastSkill);
 		}
 		else if (SkillCaster.checkUseConditions(npc, SKILL_2.getSkill()))
 		{
@@ -520,14 +557,24 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Stops the active timers for all totem skills.<br>
+	 * This method cancels specific quest timers for water, kasha, earth, and flame totems.
+	 */
 	private void cancelTotemTimers()
 	{
-		cancelQuestTimer("castWaterTotemSkill", _waterTotem, null);
-		cancelQuestTimer("castKashaTotemSkill", _kashaTotem, null);
-		cancelQuestTimer("castEarthTotemSkill", _earthTotem, null);
-		cancelQuestTimer("castFlameTotemSkill", _flameTotem, null);
+		cancelScriptTimer("castWaterTotemSkill", _waterTotem);
+		cancelScriptTimer("castKashaTotemSkill", _kashaTotem);
+		cancelScriptTimer("castEarthTotemSkill", _earthTotem);
+		cancelScriptTimer("castFlameTotemSkill", _flameTotem);
 	}
 	
+	/**
+	 * This method identifies players within the {@code ARENA_ZONE}.<br>
+	 * It checks if each player is missing a specific buff.<br>
+	 * Players without the required buff are killed by the boss.
+	 * @param buffId The unique identifier of the required buff.
+	 */
 	private void killPlayersInArena(int buffId)
 	{
 		for (Creature creature : ARENA_ZONE.getCharactersInside())
@@ -554,6 +601,12 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * This method triggers a specific skill on all active totems.<br>
+	 * It checks if each totem exists before casting the skill.<br>
+	 * Each totem is set to target itself during the cast.
+	 * @param skill The {@code Skill} object to be cast by the totems.
+	 */
 	public void castSkillOnTotems(Skill skill)
 	{
 		if (_waterTotem != null)
@@ -581,6 +634,12 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Verifies the status of players within the arena zone.<br>
+	 * Resets the boss position and health if it leaves the designated area.<br>
+	 * Teleports players who target the boss from outside the zone to a specific exit.<br>
+	 * Updates the list of involved players based on their current location.
+	 */
 	private void checkPlayersInArena()
 	{
 		if ((_spawnedMainBoss != null) && !ARENA_ZONE.isInsideZone(_spawnedMainBoss))
@@ -606,15 +665,26 @@ public class Coatl extends Script
 				}
 				if (ARENA_ZONE.isInsideZone(creature))
 				{
-					if (!_involvedPlayers.contains(creature.getObjectId()))
+					final int objectId = creature.getObjectId();
+					if (!_involvedPlayers.contains(objectId))
 					{
-						_involvedPlayers.add(creature.getObjectId());
+						_involvedPlayers.add(objectId);
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It checks if the attacker is inside the required zone.<br>
+	 * If the attacker is outside, it teleports them and handles summons if {@code isSummon} is {@code true}.<br>
+	 * It also manages boss barriers and updates aggro based on damage.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -641,7 +711,7 @@ public class Coatl extends Script
 			if (!_combatLoopStarted)
 			{
 				_combatLoopStarted = true;
-				startQuestTimer("SKILL_LOOP", 1000, npc, null);
+				startScriptTimer("SKILL_LOOP", 1000, npc);
 			}
 			
 			if (_isInitialBarrier || _isTimedBarrier)
@@ -658,6 +728,11 @@ public class Coatl extends Script
 		addAggro(attacker, damage);
 	}
 	
+	/**
+	 * Checks the current health percentage of the main boss.<br>
+	 * Triggers specific mechanics when the boss reaches certain HP thresholds.<br>
+	 * Handles the death logic if the boss health reaches 0.
+	 */
 	private void checkBossHP()
 	{
 		if (_spawnedMainBoss != null)
@@ -671,37 +746,38 @@ public class Coatl extends Script
 				return;
 			}
 			
-			if ((currentHPPercentage <= 76) && !_hp76Triggered && !_spawnedMainBoss.isCastingNow())
+			final boolean isCastingNow = _spawnedMainBoss.isCastingNow();
+			if ((currentHPPercentage <= 76) && !_hp76Triggered && !isCastingNow)
 			{
 				_hp76Triggered = true;
 				_specialMechanicsQueue.offer(this::startRandomTotemMechanics);
 				processSpecialMechanicsQueue();
 			}
-			else if ((currentHPPercentage <= 70) && !_hp70Triggered && !_spawnedMainBoss.isCastingNow())
+			else if ((currentHPPercentage <= 70) && !_hp70Triggered && !isCastingNow)
 			{
 				_hp70Triggered = true;
 				_specialMechanicsQueue.offer(this::startRandomTotemMechanics);
 				processSpecialMechanicsQueue();
 			}
-			else if ((currentHPPercentage <= 50) && !_hp50Triggered && !_spawnedMainBoss.isCastingNow())
+			else if ((currentHPPercentage <= 50) && !_hp50Triggered && !isCastingNow)
 			{
 				_hp50Triggered = true;
 				_specialMechanicsQueue.offer(this::startRandomTotemMechanics);
 				processSpecialMechanicsQueue();
 			}
-			else if ((currentHPPercentage <= 40) && !_hp40Triggered && !_spawnedMainBoss.isCastingNow())
+			else if ((currentHPPercentage <= 40) && !_hp40Triggered && !isCastingNow)
 			{
 				_hp40Triggered = true;
 				_specialMechanicsQueue.offer(this::startRandomTotemMechanics);
 				processSpecialMechanicsQueue();
 			}
-			else if ((currentHPPercentage <= 30) && !_hp30Triggered && !_spawnedMainBoss.isCastingNow())
+			else if ((currentHPPercentage <= 30) && !_hp30Triggered && !isCastingNow)
 			{
 				_hp30Triggered = true;
 				_specialMechanicsQueue.offer(this::startRandomTotemMechanics);
 				processSpecialMechanicsQueue();
 			}
-			else if ((currentHPPercentage <= 10) && !_hp10Triggered && !_spawnedMainBoss.isCastingNow())
+			else if ((currentHPPercentage <= 10) && !_hp10Triggered && !isCastingNow)
 			{
 				_hp10Triggered = true;
 				_specialMechanicsQueue.offer(this::startRandomTotemMechanics);
@@ -710,6 +786,11 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Handles the execution of special boss mechanics.<br>
+	 * This method checks if a new mechanic is waiting in {@code _specialMechanicsQueue}.<br>
+	 * If one exists and none are currently active, it polls and runs the next {@code Runnable}.
+	 */
 	private void processSpecialMechanicsQueue()
 	{
 		if (!_specialMechanicsActive && !_specialMechanicsQueue.isEmpty())
@@ -720,6 +801,13 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Removes specific active buffs from the boss.<br>
+	 * This method checks if the {@code Npc} is alive before clearing effects.<br>
+	 * It stops skills for water, kasha, earth, and flame elements.<br>
+	 * It also removes a specific effect with ID {@code 46797}.
+	 * @param boss The {@code Npc} instance to clear buffs from.
+	 */
 	private void dispelBossBuffs(Npc boss)
 	{
 		if ((boss != null) && !boss.isDead())
@@ -732,27 +820,32 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Initiates special mechanics when the boss reaches 78% health.<br>
+	 * This method triggers specific skills for all active totems.<br>
+	 * It sets each totem to target itself and starts their respective skill casts.
+	 */
 	private void start78PercentMechanics()
 	{
 		if (_waterTotem != null)
 		{
 			_waterTotem.setTarget(_waterTotem);
 			_waterTotem.doCast(WATER_TOTEM_SKILL.getSkill());
-			startQuestTimer("castWaterTotemSkill", 3100, _waterTotem, null, true);
+			startScriptTimer("castWaterTotemSkill", 3100, _waterTotem, true);
 		}
 		
 		if (_kashaTotem != null)
 		{
 			_kashaTotem.setTarget(_kashaTotem);
 			_kashaTotem.doCast(KASHA_TOTEM_SKILL.getSkill());
-			startQuestTimer("castKashaTotemSkill", 3100, _kashaTotem, null, true);
+			startScriptTimer("castKashaTotemSkill", 3100, _kashaTotem, true);
 		}
 		
 		if (_earthTotem != null)
 		{
 			_earthTotem.setTarget(_earthTotem);
 			_earthTotem.doCast(EARTH_TOTEM_SKILL.getSkill());
-			startQuestTimer("castEarthTotemSkill", 3100, _earthTotem, null, true);
+			startScriptTimer("castEarthTotemSkill", 3100, _earthTotem, true);
 		}
 		
 		if (_flameTotem != null)
@@ -763,11 +856,17 @@ public class Coatl extends Script
 			if (flameTotemSkill != null)
 			{
 				_flameTotem.doCast(flameTotemSkill);
-				startQuestTimer("castFlameTotemSkill", 3100, _flameTotem, null, true);
+				startScriptTimer("castFlameTotemSkill", 3100, _flameTotem, true);
 			}
 		}
 	}
 	
+	/**
+	 * Selects and starts a random totem mechanic for the boss.<br>
+	 * It picks one of the four available types using {@code Rnd}.<br>
+	 * After starting the mechanic, it resets the active status and processes the queue.<br>
+	 * Finally, it starts a quest timer to dispel boss buffs.
+	 */
 	private void startRandomTotemMechanics()
 	{
 		final int totemIndex = Rnd.get(TOTEM_IDS.length);
@@ -798,9 +897,16 @@ public class Coatl extends Script
 		_specialMechanicsActive = false;
 		processSpecialMechanicsQueue();
 		
-		startQuestTimer("dispel_boss_buffs", 250, null, null, true);
+		startScriptTimer("dispel_boss_buffs", 250, true);
 	}
 	
+	/**
+	 * Initializes the water totem mechanics for the boss.<br>
+	 * Applies protection skills to the main boss.<br>
+	 * Triggers specific cast skills for both the main and invisible bosses.<br>
+	 * Starts the 78 percent health mechanics.<br>
+	 * Sets up timers for water explosion effects.
+	 */
 	private void startWaterTotemMechanics()
 	{
 		final int bossMainCastSkillId = 34800;
@@ -837,10 +943,17 @@ public class Coatl extends Script
 			effectSkillId
 		});
 		
-		startQuestTimer("waterTotemMechanicsEnd", 9000L, _spawnedMainBoss, null);
-		startQuestTimer("castWaterExplosionSkill", 9000L, _invisibleCoatl, null);
+		startScriptTimer("waterTotemMechanicsEnd", 9000L, _spawnedMainBoss);
+		startScriptTimer("castWaterExplosionSkill", 9000L, _invisibleCoatl);
 	}
 	
+	/**
+	 * Initializes the Kasha totem mechanics for the boss.<br>
+	 * Applies protection skills to the main boss.<br>
+	 * Triggers specific cast skills for both the main and invisible bosses.<br>
+	 * Starts the 78 percent health mechanics.<br>
+	 * Sets up timers for the explosion effects.
+	 */
 	private void startKashaTotemMechanics()
 	{
 		final int bossMainCastSkillId = 34799;
@@ -877,10 +990,15 @@ public class Coatl extends Script
 			effectSkillId
 		});
 		
-		startQuestTimer("kashaTotemMechanicsEnd", 9000L, _spawnedMainBoss, null);
-		startQuestTimer("castKashaExplosionSkill", 9000L, _invisibleCoatl, null);
+		startScriptTimer("kashaTotemMechanicsEnd", 9000L, _spawnedMainBoss);
+		startScriptTimer("castKashaExplosionSkill", 9000L, _invisibleCoatl);
 	}
 	
+	/**
+	 * Initializes the mechanics for the Earth Totem. <br>
+	 * It applies protection skills to the main boss and triggers specific cast sequences. <br>
+	 * This method also starts the 78 percent health mechanics and sets up timers for explosions.
+	 */
 	private void startEarthTotemMechanics()
 	{
 		final int bossMainCastSkillId = 34798;
@@ -917,10 +1035,15 @@ public class Coatl extends Script
 			effectSkillId
 		});
 		
-		startQuestTimer("earthTotemMechanicsEnd", 9000L, _spawnedMainBoss, null);
-		startQuestTimer("castEarthExplosionSkill", 9000L, _invisibleCoatl, null);
+		startScriptTimer("earthTotemMechanicsEnd", 9000L, _spawnedMainBoss);
+		startScriptTimer("castEarthExplosionSkill", 9000L, _invisibleCoatl);
 	}
 	
+	/**
+	 * Initializes the flame totem mechanics for the boss fight.<br>
+	 * This method applies protection skills and triggers specific cast sequences.<br>
+	 * It also starts timers for the flame explosion effects.
+	 */
 	private void startFlameTotemMechanics()
 	{
 		final int bossMainCastSkillId = 34797;
@@ -957,28 +1080,55 @@ public class Coatl extends Script
 			effectSkillId
 		});
 		
-		startQuestTimer("flameTotemMechanicsEnd", 9000L, _spawnedMainBoss, null);
-		startQuestTimer("castFlameExplosionSkill", 9000L, _invisibleCoatl, null);
+		startScriptTimer("flameTotemMechanicsEnd", 9000L, _spawnedMainBoss);
+		startScriptTimer("castFlameExplosionSkill", 9000L, _invisibleCoatl);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It resets the boss state and clears all active quest timers.<br>
+	 * It also removes all spawned totems from the world.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimers("check_arena");
-		cancelQuestTimer("remove_barrier", npc, null);
-		cancelQuestTimer("check_activity_task", npc, null);
-		cancelQuestTimer("END_VULNERABILITY", npc, null);
-		cancelQuestTimer("END_TIMED_BARRIER", npc, null);
+		cancelScriptTimers("check_arena");
+		cancelScriptTimer("remove_barrier", npc);
+		cancelScriptTimer("check_activity_task", npc);
+		cancelScriptTimer("END_VULNERABILITY", npc);
+		cancelScriptTimer("END_TIMED_BARRIER", npc);
 		
 		_combatLoopStarted = false;
 		_spawnedMainBoss = null;
 		GlobalVariablesManager.getInstance().set("COATL_ALIVE", false);
 		// System.out.println("RaidBoss: Coatl(29408) status is 2 (Dead)");
-		_invisibleCoatl.deleteMe();
-		_flameTotem.deleteMe();
-		_kashaTotem.deleteMe();
-		_earthTotem.deleteMe();
-		_waterTotem.deleteMe();
+		if (_invisibleCoatl != null)
+		{
+			_invisibleCoatl.deleteMe();
+		}
+		
+		if (_flameTotem != null)
+		{
+			_flameTotem.deleteMe();
+		}
+		
+		if (_kashaTotem != null)
+		{
+			_kashaTotem.deleteMe();
+		}
+		
+		if (_earthTotem != null)
+		{
+			_earthTotem.deleteMe();
+		}
+		
+		if (_waterTotem != null)
+		{
+			_waterTotem.deleteMe();
+		}
 		
 		_invisibleCoatl = null;
 		_flameTotem = null;
@@ -986,9 +1136,16 @@ public class Coatl extends Script
 		_earthTotem = null;
 		_waterTotem = null;
 		
-		cancelQuestTimers("dispel_boss_buffs");
+		cancelScriptTimers("dispel_boss_buffs");
 	}
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} dies.<br>
+	 * This method checks if the dead entity is the main boss.<br>
+	 * If it is, it triggers the kill sequence and clears player data.<br>
+	 * It also ensures any invisible boss instances become invincible.
+	 * @param npc The {@code Npc} that has died.
+	 */
 	public void onNpcDeath(Npc npc)
 	{
 		if (npc == _spawnedMainBoss)
@@ -1003,6 +1160,12 @@ public class Coatl extends Script
 		}
 	}
 	
+	/**
+	 * Sets up the initial barrier state for a specific {@code Npc}.<br>
+	 * This method clears existing barriers and makes the NPC invulnerable.<br>
+	 * It also applies the initial barrier skill effects if they are defined.
+	 * @param npc The {@code Npc} instance to receive the initial barrier.
+	 */
 	private void applyInitialBarrier(Npc npc)
 	{
 		cleanBarriers(npc);
@@ -1016,10 +1179,17 @@ public class Coatl extends Script
 			BARRIER_INITIAL.getSkill().applyEffects(npc, npc);
 		}
 		
-		cancelQuestTimer("END_VULNERABILITY", npc, null);
-		cancelQuestTimer("END_TIMED_BARRIER", npc, null);
+		cancelScriptTimer("END_VULNERABILITY", npc);
+		cancelScriptTimer("END_TIMED_BARRIER", npc);
 	}
 	
+	/**
+	 * Clears existing barriers and applies a new timed barrier to the {@code Npc}.<br>
+	 * Sets the NPC to an invulnerable state.<br>
+	 * Applies the skill effects from {@code BARRIER_TIMED} if available.<br>
+	 * Starts a quest timer for 600000 milliseconds.
+	 * @param npc The {@code Npc} instance to receive the barrier.
+	 */
 	private void applyTimedBarrier(Npc npc)
 	{
 		cleanBarriers(npc);
@@ -1033,9 +1203,16 @@ public class Coatl extends Script
 			BARRIER_TIMED.getSkill().applyEffects(npc, npc);
 		}
 		
-		startQuestTimer("END_TIMED_BARRIER", 600000, npc, null);
+		startScriptTimer("END_TIMED_BARRIER", 600000, npc);
 	}
 	
+	/**
+	 * Removes all active barriers from the {@code Npc}.<br>
+	 * Sets the invulnerability status to {@code false}.<br>
+	 * Resets the hit counter for this entity.<br>
+	 * Starts a random timer to end the vulnerable state.
+	 * @param npc The {@code Npc} instance entering the vulnerable state.
+	 */
 	private void enterVulnerableState(Npc npc)
 	{
 		cleanBarriers(npc);
@@ -1046,31 +1223,45 @@ public class Coatl extends Script
 		npc.setInvul(false);
 		
 		final long randomTime = Rnd.get(20000, 60000);
-		startQuestTimer("END_VULNERABILITY", randomTime, npc, null);
+		startScriptTimer("END_VULNERABILITY", randomTime, npc);
 	}
 	
+	/**
+	 * Removes active barrier effects from the {@code Npc}.<br>
+	 * This method stops specific skill effects and sets invulnerability to {@code false}.
+	 * @param npc The {@code Npc} instance to clean.
+	 */
 	private void cleanBarriers(Npc npc)
 	{
-		if (BARRIER_INITIAL.getSkill() != null)
+		final Skill initialSkill = BARRIER_INITIAL.getSkill();
+		if (initialSkill != null)
 		{
-			npc.stopSkillEffects(BARRIER_INITIAL.getSkill());
+			npc.stopSkillEffects(initialSkill);
 		}
 		
-		if (BARRIER_TIMED.getSkill() != null)
+		final Skill timedSkill = BARRIER_TIMED.getSkill();
+		if (timedSkill != null)
 		{
-			npc.stopSkillEffects(BARRIER_TIMED.getSkill());
+			npc.stopSkillEffects(timedSkill);
 		}
 		
 		npc.setInvul(false);
 	}
 	
+	/**
+	 * Resets the {@code Npc} to its initial state.<br>
+	 * This method restores health and mana values.<br>
+	 * It teleports the entity to the spawn location and clears all active effects.<br>
+	 * It also resets combat flags and timers.
+	 * @param npc The {@code Npc} instance to reset.
+	 */
 	private void resetCoatl(Npc npc)
 	{
 		npc.setCurrentHp(npc.getMaxHp());
 		npc.setCurrentMp(npc.getMaxMp());
 		npc.teleToLocation(SPAWN_LOCATION, true);
 		npc.stopAllEffects();
-		cancelQuestTimer("SKILL_LOOP", npc, null);
+		cancelScriptTimer("SKILL_LOOP", npc);
 		_combatLoopStarted = false;
 		
 		if (npc.isAttackable())
@@ -1080,9 +1271,16 @@ public class Coatl extends Script
 		
 		applyInitialBarrier(npc);
 		_lastAction = System.currentTimeMillis();
-		startQuestTimer("check_activity_task", 60000, null, null);
+		startScriptTimer("check_activity_task", 60000);
 	}
 	
+	/**
+	 * Determines the next {@code Creature} for the boss to attack.<br>
+	 * It selects the highest aggro target or a random nearby player in the arena.<br>
+	 * If a summon is targeted, it switches focus to the owner of that summon.
+	 * @param npc The {@code Npc} instance performing the logic.
+	 * @return The selected {@code Creature} target or {@code null}.
+	 */
 	private Creature getTargetLogic(Npc npc)
 	{
 		Creature target = _aggroList.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
@@ -1124,11 +1322,22 @@ public class Coatl extends Script
 		return target;
 	}
 	
+	/**
+	 * Checks if the main boss has been spawned.<br>
+	 * Returns {@code true} if {@code _spawnedMainBoss} is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return a boolean indicating the active status of the boss.
+	 */
 	public boolean isCoatlActive()
 	{
 		return _spawnedMainBoss != null;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Coatl} class.<br>
+	 * It initializes a new instance of the {@code Coatl} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Coatl();

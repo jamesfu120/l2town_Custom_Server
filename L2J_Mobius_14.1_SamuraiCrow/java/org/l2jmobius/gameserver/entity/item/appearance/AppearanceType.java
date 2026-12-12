@@ -17,6 +17,9 @@
 package org.l2jmobius.gameserver.entity.item.appearance;
 
 /**
+ * Defines the different types of visual appearances for items.<br>
+ * This enum helps determine how an item is rendered in the game world.<br>
+ * It categorizes items into specific visual groups like {@code WEAPON} or {@code ARMOR}.
  * @author UnAfraid
  */
 public enum AppearanceType

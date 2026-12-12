@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeInfo;
 
+/**
+ * This packet is sent by the client to request information about a pledge.<br>
+ * It allows the server to identify which {@code Clan} data needs to be returned to the player.
+ */
 public class RequestPledgeInfo extends ClientPacket
 {
 	private int _clanId;

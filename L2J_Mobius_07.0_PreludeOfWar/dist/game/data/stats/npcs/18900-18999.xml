@@ -47,23 +47,33 @@
 		<exCrtEffect>false</exCrtEffect>
 		<sNpcPropHpRate>3</sNpcPropHpRate>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="34" />
 			<height normal="32.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18901" level="83" type="Monster" name="Kookaburra" title="Golden">
 		<parameters>
@@ -107,20 +117,6 @@
 			<radius normal="12" />
 			<height normal="21" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18902" level="83" type="Monster" name="Cougar" title="Golden">
 		<parameters>
@@ -164,20 +160,6 @@
 			<radius normal="13" />
 			<height normal="21" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18903" level="84" type="Monster" name="Buffalo" title="Golden">
 		<!-- Confirmed CT2.5 -->
@@ -268,20 +250,6 @@
 			<radius normal="12" />
 			<height normal="17" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18905" level="84" type="Monster" name="Farm Bandit" title="Crazed">
 		<parameters>
@@ -322,35 +290,6 @@
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="15703" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Gauntlets -->
-				<item id="15704" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Leather Gloves -->
-				<item id="15705" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Gloves -->
-				<item id="15706" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Boots -->
-				<item id="15707" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Leather Boots -->
-				<item id="15708" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Shoes -->
-				<item id="15654" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Gauntlets Piece -->
-				<item id="15655" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Leather Gloves Piece -->
-				<item id="15656" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Gloves Piece -->
-				<item id="15657" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Boots Piece -->
-				<item id="15658" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Leather Boots Piece -->
-				<item id="15659" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Shoes Piece -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="18906" level="84" type="Monster" name="Farm Bandit">
 		<parameters>
@@ -389,35 +328,48 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="100" max="235" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.076">
+					<item id="36559" min="1" max="1" chance="4.3472" /> <!-- Accessory Gem (High-grade) -->
+					<item id="36554" min="1" max="1" chance="1.2786" /> <!-- Armor Fragment (High-grade) -->
+					<item id="36564" min="1" max="1" chance="1.0603" /> <!-- Greater Synthetic Cokes -->
+					<item id="36529" min="1" max="1" chance="31.0518" /> <!-- Quality Fiber -->
+					<item id="36519" min="1" max="1" chance="28.3515" /> <!-- Quality Leather -->
+					<item id="36539" min="1" max="1" chance="7.0879" /> <!-- Quality Leather Braid -->
+					<item id="36524" min="1" max="1" chance="10.8681" /> <!-- Orichalcum -->
+					<item id="36544" min="1" max="1" chance="5.0549" /> <!-- Orichalcum Wire -->
+					<item id="36534" min="1" max="1" chance="9.4505" /> <!-- Durable Braid -->
+					<item id="36549" min="1" max="1" chance="1.4492" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="37" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="15703" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Gauntlets -->
-				<item id="15704" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Leather Gloves -->
-				<item id="15705" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Gloves -->
-				<item id="15706" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Boots -->
-				<item id="15707" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Leather Boots -->
-				<item id="15708" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Shoes -->
-				<item id="15654" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Gauntlets Piece -->
-				<item id="15655" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Leather Gloves Piece -->
-				<item id="15656" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Gloves Piece -->
-				<item id="15657" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Boots Piece -->
-				<item id="15658" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Leather Boots Piece -->
-				<item id="15659" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Shoes Piece -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18907" level="84" type="Monster" name="Beast Devourer">
 		<parameters>
@@ -456,38 +408,53 @@
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="100" max="235" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.076">
+					<item id="36559" min="1" max="1" chance="4.3472" /> <!-- Accessory Gem (High-grade) -->
+					<item id="36554" min="1" max="1" chance="1.2786" /> <!-- Armor Fragment (High-grade) -->
+					<item id="36564" min="1" max="1" chance="1.0603" /> <!-- Greater Synthetic Cokes -->
+					<item id="36529" min="1" max="1" chance="31.0518" /> <!-- Quality Fiber -->
+					<item id="36519" min="1" max="1" chance="28.3515" /> <!-- Quality Leather -->
+					<item id="36539" min="1" max="1" chance="7.0879" /> <!-- Quality Leather Braid -->
+					<item id="36524" min="1" max="1" chance="10.8681" /> <!-- Orichalcum -->
+					<item id="36544" min="1" max="1" chance="5.0549" /> <!-- Orichalcum Wire -->
+					<item id="36534" min="1" max="1" chance="9.4505" /> <!-- Durable Braid -->
+					<item id="36549" min="1" max="1" chance="1.4492" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="27" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="15709" min="1" max="1" chance="0.003" /> <!-- Sealed Moirai Sigil -->
-				<item id="15710" min="1" max="1" chance="0.003" /> <!-- Sealed Moirai Shield -->
-				<item id="15694" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Helmet -->
-				<item id="15695" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Leather Helmet -->
-				<item id="15696" min="1" max="1" chance="0.0009" /> <!-- Sealed Moirai Circlet -->
-				<item id="15645" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Helmet Piece -->
-				<item id="15646" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Leather Helmet Piece -->
-				<item id="15647" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Circlet Piece -->
-				<item id="15692" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Sigil Piece -->
-				<item id="15693" min="1" max="1" chance="0.3" /> <!-- Sealed Moirai Shield Fragment -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18908" level="103" type="Monster" name="Sel Mahum Chef">
 		<parameters>
 			<minions name="Privates">
-				<npc id="22779" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="22779" count="2" respawnTime="360" weightPoint="1" /> <!-- Sel Mahum Warrior -->
 			</minions>
 			<skill name="Skill01_ID" id="6330" level="1" />
 		</parameters>
@@ -496,7 +463,7 @@
 		<acquire exp="1453199724" sp="1307788" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="4759.11595910456" hpRegen="9.5" mp="2206.15796519411" mpRegen="3.3" />
-			<attack physical="1882.93780511489" magical="867.27223379501" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1882.93780511489" magical="867.27223379501" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="439.765707347663" magical="321.432007977559" />
 			<attribute>
 				<attack type="FIRE" value="100" />
@@ -530,20 +497,6 @@
 			<radius normal="35" />
 			<height normal="32.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18909" level="83" type="Monster" name="Solina Knights">
 		<parameters>
@@ -587,26 +540,29 @@
 				<clan>N_SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="135" max="316" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1022">
+					<item id="36559" min="1" max="1" chance="4.3472" /> <!-- Accessory Gem (High-grade) -->
+					<item id="36554" min="1" max="1" chance="1.2786" /> <!-- Armor Fragment (High-grade) -->
+					<item id="36564" min="1" max="1" chance="1.0603" /> <!-- Greater Synthetic Cokes -->
+					<item id="36529" min="1" max="1" chance="31.0518" /> <!-- Quality Fiber -->
+					<item id="36519" min="1" max="1" chance="28.3515" /> <!-- Quality Leather -->
+					<item id="36539" min="1" max="1" chance="7.0879" /> <!-- Quality Leather Braid -->
+					<item id="36524" min="1" max="1" chance="10.8681" /> <!-- Orichalcum -->
+					<item id="36544" min="1" max="1" chance="5.0549" /> <!-- Orichalcum Wire -->
+					<item id="36534" min="1" max="1" chance="9.4505" /> <!-- Durable Braid -->
+					<item id="36549" min="1" max="1" chance="1.4492" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="14109" min="1" max="1" chance="0.0009" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="0.0009" /> <!-- Sealed Vesper Boots -->
-				<item id="14113" min="1" max="1" chance="0.0009" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="0.0009" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="0.0009" /> <!-- Sealed Vesper Gloves -->
-				<item id="14117" min="1" max="1" chance="0.0009" /> <!-- Sealed Vesper Shoes -->
-				<item id="15667" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Gauntlets Piece -->
-				<item id="15668" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Boots Piece -->
-				<item id="15671" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Leather Gloves Piece -->
-				<item id="15672" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Leather Boots Piece -->
-				<item id="15674" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Gloves Piece -->
-				<item id="15675" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Shoes Piece -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18910" level="83" type="Monster" name="Solina Knight Captain">
 		<parameters>
@@ -650,26 +606,29 @@
 				<clan>N_SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="200" max="466" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1508">
+					<item id="36559" min="1" max="1" chance="4.3472" /> <!-- Accessory Gem (High-grade) -->
+					<item id="36554" min="1" max="1" chance="1.2786" /> <!-- Armor Fragment (High-grade) -->
+					<item id="36564" min="1" max="1" chance="1.0603" /> <!-- Greater Synthetic Cokes -->
+					<item id="36529" min="1" max="1" chance="31.0518" /> <!-- Quality Fiber -->
+					<item id="36519" min="1" max="1" chance="28.3515" /> <!-- Quality Leather -->
+					<item id="36539" min="1" max="1" chance="7.0879" /> <!-- Quality Leather Braid -->
+					<item id="36524" min="1" max="1" chance="10.8681" /> <!-- Orichalcum -->
+					<item id="36544" min="1" max="1" chance="5.0549" /> <!-- Orichalcum Wire -->
+					<item id="36534" min="1" max="1" chance="9.4505" /> <!-- Durable Braid -->
+					<item id="36549" min="1" max="1" chance="1.4492" /> <!-- Weapon Fragment (High-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="31.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="14109" min="1" max="1" chance="0.003" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="0.003" /> <!-- Sealed Vesper Boots -->
-				<item id="14113" min="1" max="1" chance="0.003" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="0.003" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="0.003" /> <!-- Sealed Vesper Gloves -->
-				<item id="14117" min="1" max="1" chance="0.003" /> <!-- Sealed Vesper Shoes -->
-				<item id="15667" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Gauntlets Piece -->
-				<item id="15668" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Boots Piece -->
-				<item id="15671" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Leather Gloves Piece -->
-				<item id="15672" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Leather Boots Piece -->
-				<item id="15674" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Gloves Piece -->
-				<item id="15675" min="1" max="1" chance="0.3" /> <!-- Sealed Vesper Shoes Piece -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18911" level="84" type="Monster" name="Abbey Treasure Chest">
 		<!-- Confirmed CT2.5 -->
@@ -699,6 +658,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="730" min="1" max="1" chance="60" /> <!-- Scroll: Enchant Armor (A-grade) -->
+					<item id="960" min="1" max="1" chance="40" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="13" />
@@ -1481,6 +1454,13 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="13" />
@@ -1838,20 +1818,6 @@
 			<radius normal="15" />
 			<height normal="27.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18949" level="84" type="Monster" name="Etis van Etina" title="Head of the Embryo">
 		<!-- TODO: Must be confirmed -->
@@ -2625,8 +2591,8 @@
 			<attack physical="6063.25397252672" magical="662.055324652957" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="440.223463687151" magical="244.113796854546" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2672,8 +2638,8 @@
 			<attack physical="6521.76584037392" magical="707.802691423409" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="448.05428777324" magical="251.151706571089" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2697,20 +2663,6 @@
 			<radius normal="36" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18974" level="90" type="Monster" name="Centaur Archer" title="Scout">
 		<parameters>
@@ -2733,8 +2685,8 @@
 			<attack physical="4947.52862532016" magical="662.055324652957" critical="8" attackSpeed="253" range="1100" type="BOW" distance="10" width="0" random="5" accuracy="0" />
 			<defence physical="440.223463687151" magical="244.113796854546" />
 			<attribute>
-				<attack type="WIND" value="180" />
-				<defence fire="100" water="100" wind="100" earth="50" holy="100" dark="100" />
+				<attack type="WIND" value="200" />
+				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2779,8 +2731,8 @@
 			<attack physical="5321.95537410208" magical="707.802691423409" critical="8" attackSpeed="253" range="1100" type="BOW" distance="10" width="0" random="5" accuracy="0" />
 			<defence physical="448.05428777324" magical="251.151706571089" />
 			<attribute>
-				<attack type="WIND" value="180" />
-				<defence fire="100" water="100" wind="100" earth="50" holy="100" dark="100" />
+				<attack type="WIND" value="200" />
+				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2803,20 +2755,6 @@
 			<radius normal="14" />
 			<height normal="24" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18976" level="91" type="Monster" name="Beorning Berserker" title="Scout">
 		<parameters>
@@ -2839,8 +2777,8 @@
 			<attack physical="6357.79589819619" magical="692.147238562524" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="448.888888888889" magical="250.45837917125" />
 			<attribute>
-				<attack type="FIRE" value="180" />
-				<defence fire="100" water="50" wind="100" earth="100" holy="100" dark="100" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2886,8 +2824,8 @@
 			<attack physical="6840.59080003507" magical="740.201959826648" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="456.989247311828" magical="257.283792895419" />
 			<attribute>
-				<attack type="FIRE" value="330" />
-				<defence fire="250" water="200" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2934,8 +2872,8 @@
 			<attack physical="56467.9739007555" magical="6060.1279662423" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.68717653824" magical="283.156550272624" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2953,29 +2891,35 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3237" max="7559" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0834">
+					<item id="35325" min="1" max="1" chance="86.4864" /> <!-- Seraph Earring Gem -->
+					<item id="17412" min="1" max="1" chance="5.0676" /> <!-- Seraph Sigil - Robe -->
+					<item id="17401" min="1" max="1" chance="5.0676" /> <!-- Seraph Shield - Heavy Armor -->
+					<item id="17402" min="1" max="1" chance="3.3784" /> <!-- Seraph Leather Helmet - Light Armor -->
+				</group>
+				<group chance="0.019">
+					<item id="17526" min="1" max="1" chance="66.614" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="36942" min="1" max="1" chance="33.386" /> <!-- Recipe: Synthetic Cokes - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="3.7004" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.343" /> <!-- Durable Braid -->
+				<item id="36883" min="1" max="1" chance="0.0017" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0147" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36885" min="1" max="1" chance="0.0001" /> <!-- Recipe: Durable Braid - Downgrade -->
+				<item id="36886" min="1" max="1" chance="0.0017" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17401" min="1" max="1" chance="0.003" /> <!-- Seraph Shield - Heavy Armor -->
-				<item id="17402" min="1" max="1" chance="0.003" /> <!-- Seraph Leather Helmet - Light Armor -->
-				<item id="17412" min="1" max="1" chance="0.003" /> <!-- Seraph Sigil - Robe -->
-				<item id="57" min="3237" max="7559" chance="70" /> <!-- Adena -->
-				<item id="35325" min="1" max="1" chance="0.075" /> <!-- Seraph Earring Gem -->
-				<item id="17526" min="1" max="1" chance="0.03" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36942" min="1" max="1" chance="0.0075" /> <!-- Recipe: Synthetic Cokes - Upgrade -->
-			</drop>
-			<spoil>
-				<item id="36533" min="1" max="1" chance="3.701" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.3" /> <!-- Durable Braid -->
-				<item id="36884" min="1" max="1" chance="0.03" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
-				<item id="36886" min="1" max="1" chance="0.003" /> <!-- Recipe: Durable Braid - Upgrade -->
-				<item id="36885" min="1" max="1" chance="0.0009" /> <!-- Recipe: Durable Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18979" level="96" type="Monster" name="Orbis' Guard" title="Cursed">
 		<parameters>
@@ -2999,8 +2943,8 @@
 			<attack physical="56467.9739007555" magical="6060.1279662423" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.68717653824" magical="283.156550272624" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3018,30 +2962,36 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3237" max="7559" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0051">
+					<item id="17397" min="1" max="1" chance="27.7778" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17404" min="1" max="1" chance="44.4444" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17408" min="1" max="1" chance="27.7778" /> <!-- Seraph Tunic - Robe -->
+				</group>
+				<group chance="0.1081">
+					<item id="9555" min="1" max="1" chance="23.4128" /> <!-- Wind Crystal -->
+					<item id="35427" min="1" max="1" chance="1.3258" /> <!-- Recipe:  Specter Shooter (60%) -->
+					<item id="17527" min="1" max="1" chance="74.9208" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36944" min="1" max="1" chance="0.3406" /> <!-- Recipe: Greater Synthetic Cokes - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="3.7004" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.343" /> <!-- Durable Braid -->
+				<item id="36883" min="1" max="1" chance="0.0017" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0147" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36885" min="1" max="1" chance="0.0001" /> <!-- Recipe: Durable Braid - Downgrade -->
+				<item id="36886" min="1" max="1" chance="0.0017" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17397" min="1" max="1" chance="0.003" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17404" min="1" max="1" chance="0.003" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17408" min="1" max="1" chance="0.003" /> <!-- Seraph Tunic - Robe -->
-				<item id="57" min="3237" max="7559" chance="70" /> <!-- Adena -->
-				<item id="17527" min="1" max="1" chance="0.075" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="9555" min="1" max="1" chance="0.03" /> <!-- Wind Crystal -->
-				<item id="35427" min="1" max="1" chance="0.003" /> <!-- Recipe: Specter Shooter (60%) -->
-				<item id="36944" min="1" max="1" chance="0.0009" /> <!-- Recipe: Greater Synthetic Cokes - Upgrade -->
-			</drop>
-			<spoil>
-				<item id="36533" min="1" max="1" chance="3.681" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.3" /> <!-- Durable Braid -->
-				<item id="36884" min="1" max="1" chance="0.03" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
-				<item id="36886" min="1" max="1" chance="0.003" /> <!-- Recipe: Durable Braid - Upgrade -->
-				<item id="36885" min="1" max="1" chance="0.0009" /> <!-- Recipe: Durable Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18980" level="96" type="Monster" name="Orbis' Thrower" title="Cursed">
 		<parameters>
@@ -3065,8 +3015,8 @@
 			<attack physical="56467.9739007555" magical="6060.1279662423" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.68717653824" magical="283.156550272624" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3084,27 +3034,33 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3237" max="7559" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1075">
+					<item id="35325" min="1" max="1" chance="89.5104" /> <!-- Seraph Earring Gem -->
+					<item id="17412" min="1" max="1" chance="5.2448" /> <!-- Seraph Sigil - Robe -->
+					<item id="17401" min="1" max="1" chance="5.2448" /> <!-- Seraph Shield - Heavy Armor -->
+				</group>
+				<group chance="0.0253">
+					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="3.7004" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.343" /> <!-- Durable Braid -->
+				<item id="36883" min="1" max="1" chance="0.0017" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0147" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36885" min="1" max="1" chance="0.0001" /> <!-- Recipe: Durable Braid - Downgrade -->
+				<item id="36886" min="1" max="1" chance="0.0017" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17401" min="1" max="1" chance="0.0075" /> <!-- Seraph Shield - Heavy Armor -->
-				<item id="17412" min="1" max="1" chance="0.0075" /> <!-- Seraph Sigil - Robe -->
-				<item id="57" min="3237" max="7559" chance="70" /> <!-- Adena -->
-				<item id="35325" min="1" max="1" chance="0.075" /> <!-- Seraph Earring Gem -->
-				<item id="17526" min="1" max="1" chance="0.03" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="36533" min="1" max="1" chance="3.766" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.3" /> <!-- Durable Braid -->
-				<item id="36884" min="1" max="1" chance="0.03" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
-				<item id="36886" min="1" max="1" chance="0.003" /> <!-- Recipe: Durable Braid - Upgrade -->
-				<item id="36885" min="1" max="1" chance="0.0009" /> <!-- Recipe: Durable Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18981" level="96" type="Monster" name="Orbis' Curator" title="Cursed">
 		<parameters>
@@ -3128,8 +3084,8 @@
 			<attack physical="56467.9739007555" magical="6060.1279662423" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.68717653824" magical="283.156550272624" />
 			<attribute>
-				<attack type="WATER" value="330" />
-				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="WATER" value="300" />
+				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3147,28 +3103,34 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3237" max="7559" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0051">
+					<item id="17397" min="1" max="1" chance="27.7778" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17404" min="1" max="1" chance="44.4444" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17408" min="1" max="1" chance="27.7778" /> <!-- Seraph Tunic - Robe -->
+				</group>
+				<group chance="0.0535">
+					<item id="9555" min="1" max="1" chance="94.6408" /> <!-- Wind Crystal -->
+					<item id="35427" min="1" max="1" chance="5.3592" /> <!-- Recipe:  Specter Shooter (60%) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36533" min="1" max="1" chance="3.7004" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.343" /> <!-- Durable Braid -->
+				<item id="36883" min="1" max="1" chance="0.0017" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0147" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36885" min="1" max="1" chance="0.0001" /> <!-- Recipe: Durable Braid - Downgrade -->
+				<item id="36886" min="1" max="1" chance="0.0017" /> <!-- Recipe: Durable Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17397" min="1" max="1" chance="0.003" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17404" min="1" max="1" chance="0.003" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17408" min="1" max="1" chance="0.003" /> <!-- Seraph Tunic - Robe -->
-				<item id="57" min="3237" max="7559" chance="70" /> <!-- Adena -->
-				<item id="9555" min="1" max="1" chance="0.075" /> <!-- Wind Crystal -->
-				<item id="35427" min="1" max="1" chance="0.003" /> <!-- Recipe: Specter Shooter (60%) -->
-			</drop>
-			<spoil>
-				<item id="36533" min="1" max="1" chance="3.643" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.3" /> <!-- Durable Braid -->
-				<item id="36884" min="1" max="1" chance="0.03" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
-				<item id="36886" min="1" max="1" chance="0.003" /> <!-- Recipe: Durable Braid - Upgrade -->
-				<item id="36885" min="1" max="1" chance="0.0009" /> <!-- Recipe: Durable Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18982" level="96" type="Monster" name="Orbis' Ancient Hero" title="Cursed">
 		<parameters>
@@ -3192,8 +3154,8 @@
 			<attack physical="56467.9739007555" magical="6060.1279662423" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.68717653824" magical="283.156550272624" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3211,24 +3173,30 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4109" max="9597" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3847">
+					<item id="35326" min="1" max="1" chance="100" /> <!-- Seraph Ring Gem -->
+				</group>
+				<group chance="0.0483">
+					<item id="17398" min="1" max="1" chance="0.6637" /> <!-- Seraph Gaiters - Heavy Armor -->
+					<item id="17403" min="1" max="1" chance="0.4148" /> <!-- Seraph Leather Armor - Light Armor -->
+					<item id="17409" min="1" max="1" chance="0.6637" /> <!-- Seraph Stockings - Robe -->
+					<item id="17526" min="1" max="1" chance="9.9362" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="30424" min="1" max="1" chance="88.3216" /> <!-- Recipe: Spiritshot (R-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="17412" min="1" max="1" chance="0.0211" /> <!-- Seraph Sigil - Robe -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17398" min="1" max="1" chance="0.0009" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="17403" min="1" max="1" chance="0.0009" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17409" min="1" max="1" chance="0.0009" /> <!-- Seraph Stockings - Robe -->
-				<item id="57" min="4109" max="9597" chance="70" /> <!-- Adena -->
-				<item id="35326" min="1" max="1" chance="0.3" /> <!-- Seraph Ring Gem -->
-				<item id="30424" min="1" max="1" chance="0.03" /> <!-- Recipe: Spiritshot (R-grade) -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="17412" min="1" max="1" chance="0.03" /> <!-- Seraph Sigil - Robe -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18983" level="96" type="Monster" name="Orbis' Chief Curator" title="Cursed">
 		<parameters>
@@ -3252,8 +3220,8 @@
 			<attack physical="56467.9739007555" magical="6060.1279662423" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.68717653824" magical="283.156550272624" />
 			<attribute>
-				<attack type="WATER" value="330" />
-				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
+				<attack type="WATER" value="300" />
+				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3271,23 +3239,29 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4109" max="9597" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2039">
+					<item id="35301" min="1" max="1" chance="50" /> <!-- Specter Stormer Fragment -->
+					<item id="35304" min="1" max="1" chance="50" /> <!-- Specter Buster Fragment -->
+				</group>
+				<group chance="0.0667">
+					<item id="17412" min="1" max="1" chance="2.0037" /> <!-- Seraph Sigil - Robe -->
+					<item id="17401" min="1" max="1" chance="2.0037" /> <!-- Seraph Shield - Heavy Armor -->
+					<item id="9557" min="1" max="1" chance="95.9926" /> <!-- Holy Crystal -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="17403" min="1" max="1" chance="0.0053" /> <!-- Seraph Leather Armor - Light Armor -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="46" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17401" min="1" max="1" chance="0.003" /> <!-- Seraph Shield - Heavy Armor -->
-				<item id="17412" min="1" max="1" chance="0.003" /> <!-- Seraph Sigil - Robe -->
-				<item id="57" min="4109" max="9597" chance="70" /> <!-- Adena -->
-				<item id="35301" min="1" max="1" chance="0.3" /> <!-- Specter Stormer Fragment -->
-				<item id="35304" min="1" max="1" chance="0.3" /> <!-- Specter Buster Fragment -->
-				<item id="9557" min="1" max="1" chance="0.075" /> <!-- Holy Crystal -->
-			</drop>
-			<spoil>
-				<item id="17403" min="1" max="1" chance="0.0075" /> <!-- Seraph Leather Armor - Light Armor -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18984" level="99" type="Folk" name="Octavis' Influence">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -3563,8 +3537,8 @@
 			<attack physical="38567.593488376" magical="4233.60503057884" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="423.38846913076" magical="232.32831757752" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3608,8 +3582,8 @@
 			<attack physical="38567.593488376" magical="4233.60503057884" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="423.38846913076" magical="232.32831757752" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3652,8 +3626,8 @@
 			<attack physical="38567.593488376" magical="4233.60503057884" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="423.38846913076" magical="232.32831757752" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3693,8 +3667,8 @@
 			<attack physical="14652.3021425476" magical="3637.95840869611" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="1509.40085122579" magical="833.298436475719" />
 			<attribute>
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
-				<attack type="EARTH" value="180" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3731,8 +3705,8 @@
 			<attack physical="1374.9465290736" magical="938.910243286155" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="376.54444" magical="275.53888" />
 			<attribute>
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
-				<attack type="EARTH" value="180" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>

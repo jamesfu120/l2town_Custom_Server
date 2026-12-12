@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * This class handles the admin command for setting or modifying a player's administrative level.<br>
+ * It allows authorized administrators to manage permissions within the game world.
+ */
 public class AdminLevel implements IAdminCommandHandler
 {
 	private static final String[] ADMIN_COMMANDS =
@@ -37,6 +41,14 @@ public class AdminLevel implements IAdminCommandHandler
 		"admin_set_level"
 	};
 	
+	/**
+	 * Processes administrative commands for modifying player levels.<br>
+	 * This method handles {@code admin_add_level} and {@code admin_set_level} actions.<br>
+	 * It validates the target and updates experience or level stats accordingly.
+	 * @param command The raw command string sent by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -117,6 +129,11 @@ public class AdminLevel implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

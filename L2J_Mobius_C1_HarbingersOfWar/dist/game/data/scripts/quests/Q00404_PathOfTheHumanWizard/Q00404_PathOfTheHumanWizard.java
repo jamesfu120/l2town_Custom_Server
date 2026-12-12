@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Human Wizard (404)
+ */
 public class Q00404_PathOfTheHumanWizard extends Quest
 {
 	// NPCs
@@ -73,14 +76,14 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30391-08.htm"))
+		if (event.equals("30391-08.htm") && st.isCreated() && (player.getPlayerClass() == PlayerClass.MAGE) && (player.getLevel() >= 19))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30410-03.htm"))
+		else if (event.equals("30410-03.htm") && st.isCond(5) && hasQuestItems(player, BROKEN_BRONZE_MIRROR))
 		{
 			st.setCond(6, true);
-			takeItems(player, BROKEN_BRONZE_MIRROR, 1);
+			takeItems(player, BROKEN_BRONZE_MIRROR, -1);
 			giveItems(player, WIND_FEATHER, 1);
 		}
 		
@@ -129,10 +132,10 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 						else if (cond == 13)
 						{
 							htmltext = "30391-06.htm";
-							takeItems(player, EARTH_RING, 1);
-							takeItems(player, FLAME_EARING, 1);
-							takeItems(player, WATER_NECKLACE, 1);
-							takeItems(player, WIND_BANGEL, 1);
+							takeItems(player, EARTH_RING, -1);
+							takeItems(player, FLAME_EARING, -1);
+							takeItems(player, WATER_NECKLACE, -1);
+							takeItems(player, WIND_BANGEL, -1);
 							giveItems(player, BEAD_OF_SEASON, 1);
 							addExpAndSp(player, 3200, 2020);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -156,8 +159,8 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 						{
 							htmltext = "30411-03.htm";
 							st.setCond(4, true);
-							takeItems(player, KEY_OF_FLAME, 1);
-							takeItems(player, MAP_OF_LUSTER, 1);
+							takeItems(player, KEY_OF_FLAME, -1);
+							takeItems(player, MAP_OF_LUSTER, -1);
 							giveItems(player, FLAME_EARING, 1);
 						}
 						else if (cond > 3)
@@ -182,7 +185,7 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 						{
 							htmltext = "30412-03.htm";
 							st.setCond(7, true);
-							takeItems(player, WIND_FEATHER, 1);
+							takeItems(player, WIND_FEATHER, -1);
 							giveItems(player, WIND_BANGEL, 1);
 						}
 						else if (cond > 6)
@@ -219,7 +222,7 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 						{
 							htmltext = "30413-03.htm";
 							st.setCond(10, true);
-							takeItems(player, RAMA_DIARY, 1);
+							takeItems(player, RAMA_DIARY, -1);
 							takeItems(player, SPARKLE_PEBBLE, -1);
 							giveItems(player, WATER_NECKLACE, 1);
 						}
@@ -245,8 +248,8 @@ public class Q00404_PathOfTheHumanWizard extends Quest
 						{
 							htmltext = "30409-03.htm";
 							st.setCond(13, true);
-							takeItems(player, RED_SOIL, 1);
-							takeItems(player, RUST_GOLD_COIN, 1);
+							takeItems(player, RED_SOIL, -1);
+							takeItems(player, RUST_GOLD_COIN, -1);
 							giveItems(player, EARTH_RING, 1);
 						}
 						else if (cond > 12)

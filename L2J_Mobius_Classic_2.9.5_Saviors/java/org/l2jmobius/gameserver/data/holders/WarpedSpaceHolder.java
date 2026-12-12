@@ -19,6 +19,9 @@ package org.l2jmobius.gameserver.data.holders;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * This class acts as a data container for information regarding warped space instances.<br>
+ * It stores the state and properties of a specific {@code WarpedSpace} area.<br>
+ * Use this holder to manage spatial data shared between entities.
  * @author Sdw
  */
 public class WarpedSpaceHolder
@@ -26,17 +29,33 @@ public class WarpedSpaceHolder
 	private final Creature _creature;
 	private final int _range;
 	
+	/**
+	 * Creates a new {@code WarpedSpaceHolder} instance.<br>
+	 * This object stores the data for a specific warped space area.
+	 * @param creature The {@code Creature} associated with this space.
+	 * @param range The distance of the effect in units.
+	 */
 	public WarpedSpaceHolder(Creature creature, int range)
 	{
 		_creature = creature;
 		_range = range;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} associated with this holder.<br>
+	 * This method returns the internal creature object.
+	 * @return The {@code Creature} instance.
+	 */
 	public Creature getCreature()
 	{
 		return _creature;
 	}
 	
+	/**
+	 * Retrieves the distance of the warped space.<br>
+	 * This value represents how far the effect reaches.
+	 * @return The range as an {@code int}.
+	 */
 	public int getRange()
 	{
 		return _range;

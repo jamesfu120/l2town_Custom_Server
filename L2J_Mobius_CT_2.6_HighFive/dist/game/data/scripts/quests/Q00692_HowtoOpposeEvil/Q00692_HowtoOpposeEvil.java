@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00692_HowtoOpposeEvil;
 
@@ -21,19 +25,21 @@ import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * How to Oppose Evil (692)
- * @author Gigiikun
+ * @author Mobius, Trevor The Third
  */
 public class Q00692_HowtoOpposeEvil extends Quest
 {
+	// NPCs
 	private static final int DILIOS = 32549;
 	private static final int KIRKLAN = 32550;
+	
+	// Items
 	private static final int LEKONS_CERTIFICATE = 13857;
 	private static final int[] QUEST_ITEMS =
 	{
@@ -46,57 +52,104 @@ public class Q00692_HowtoOpposeEvil extends Quest
 		15536
 	};
 	
-	private static final Map<Integer, ItemHolder> QUEST_MOBS = new HashMap<>();
+	// Misc
+	private static final int MIN_LEVEL = 75;
+	private static final int BATCH_COUNT = 5;
+	private static final int ADENA_PER_ITEM = 600;
+	
+	// The item the mob sheds, the chance out of 1000, then how many drop.
+	private static final Map<Integer, int[]> MONSTERS = new HashMap<>();
 	static
 	{
+		// @formatter:off
 		// Seed of Infinity
-		QUEST_MOBS.put(22509, new ItemHolder(13863, 500));
-		QUEST_MOBS.put(22510, new ItemHolder(13863, 500));
-		QUEST_MOBS.put(22511, new ItemHolder(13863, 500));
-		QUEST_MOBS.put(22512, new ItemHolder(13863, 500));
-		QUEST_MOBS.put(22513, new ItemHolder(13863, 500));
-		QUEST_MOBS.put(22514, new ItemHolder(13863, 500));
-		QUEST_MOBS.put(22515, new ItemHolder(13863, 500));
+		MONSTERS.put(22509, new int[] { 13863, 983, 1 }); // is1_silen_ravager
+		MONSTERS.put(22510, new int[] { 13863, 877, 1 }); // is1_death_scout
+		MONSTERS.put(22511, new int[] { 13863, 895, 1 }); // is1_silen_deciple
+		MONSTERS.put(22512, new int[] { 13863, 935, 1 }); // is1_bone_creeper
+		MONSTERS.put(22513, new int[] { 13863, 952, 1 }); // is1_corpse_shambler
+		MONSTERS.put(22514, new int[] { 13863, 838, 1 }); // is1_soul_harvester
+		MONSTERS.put(22515, new int[] { 13863, 773, 1 }); // is1_soul_wagon
+		MONSTERS.put(22516, new int[] { 13863, 689, 1 }); // td_ravager_2lv
+		MONSTERS.put(22517, new int[] { 13863, 610, 1 }); // dc_disciple_2lv
+		MONSTERS.put(22518, new int[] { 13863, 618, 1 }); // dc_deathscout_2lv
+		MONSTERS.put(22519, new int[] { 13863, 682, 1 }); // td_corpseshambler_2lv
+		MONSTERS.put(22520, new int[] { 13863, 661, 1 }); // td_bonecreeper_2lv
+		MONSTERS.put(22521, new int[] { 13863, 652, 1 }); // con_soulharvester_2lv
+		MONSTERS.put(22522, new int[] { 13863, 609, 1 }); // spc_soulwagon_2lv_a
+		MONSTERS.put(22524, new int[] { 13863, 672, 1 }); // dealer_deathslayer_1lv
+		MONSTERS.put(22525, new int[] { 13863, 684, 1 }); // dealer_deathslayer_2lv
+		MONSTERS.put(22526, new int[] { 13863, 691, 1 }); // debuff_deathslayer_1lv
+		MONSTERS.put(22527, new int[] { 13863, 703, 1 }); // debuff_deathslayer_2lv
+		MONSTERS.put(22528, new int[] { 13863, 872, 1 }); // tank_deathknight_1lv
+		MONSTERS.put(22529, new int[] { 13863, 887, 1 }); // tank_deathknight_2lv
+		MONSTERS.put(22530, new int[] { 13863, 696, 1 }); // charger_deathknight_1lv
+		MONSTERS.put(22531, new int[] { 13863, 708, 1 }); // charger_deathknight_2lv
+		MONSTERS.put(22532, new int[] { 13863, 658, 1 }); // dot_lich_1lv
+		MONSTERS.put(22533, new int[] { 13863, 669, 1 }); // dot_lich_2lv
+		MONSTERS.put(22534, new int[] { 13863, 627, 1 }); // cc_lich_1lv
+		MONSTERS.put(22535, new int[] { 13863, 638, 1 }); // cc_lich_2lv
 		// Seed of Destruction
-		QUEST_MOBS.put(22537, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22538, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22539, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22540, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22541, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22542, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22543, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22544, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22546, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22547, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22548, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22549, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22550, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22551, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22552, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22593, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22596, new ItemHolder(13865, 250));
-		QUEST_MOBS.put(22597, new ItemHolder(13865, 250));
+		MONSTERS.put(22536, new int[] { 13865, 742, 1 }); // draconian_eliteguard
+		MONSTERS.put(22537, new int[] { 13865, 157, 1 }); // draconian_archmage
+		MONSTERS.put(22538, new int[] { 13865, 215, 1 }); // draconian_legatus
+		MONSTERS.put(22539, new int[] { 13865, 222, 1 }); // draconian_primus_plius
+		MONSTERS.put(22540, new int[] { 13865, 188, 1 }); // draconian_centurion
+		MONSTERS.put(22541, new int[] { 13865, 195, 1 }); // draconian_legionarii
+		MONSTERS.put(22542, new int[] { 13865, 445, 1 }); // draconian_officer_leader
+		MONSTERS.put(22543, new int[] { 13865, 181, 1 }); // draconian_officer
+		MONSTERS.put(22544, new int[] { 13865, 198, 1 }); // draconian_mage
+		MONSTERS.put(22546, new int[] { 13865, 139, 1 }); // draconian_berserker
+		MONSTERS.put(22547, new int[] { 13865, 223, 1 }); // draconian_healer
+		MONSTERS.put(22548, new int[] { 13865, 223, 1 }); // draconian_peltast
+		MONSTERS.put(22549, new int[] { 13865, 223, 1 }); // draconian_peltast_fix
+		MONSTERS.put(22571, new int[] { 13865, 217, 2 }); // draconian_archmage_ret
+		MONSTERS.put(22572, new int[] { 13865, 856, 3 }); // draconian_legatus_ret
+		MONSTERS.put(22573, new int[] { 13865, 787, 1 }); // draconian_primus_p_ret
+		MONSTERS.put(22574, new int[] { 13865, 665, 1 }); // draconian_centurion_ret
+		MONSTERS.put(22575, new int[] { 13865, 688, 1 }); // draconian_legionarii_ret
+		MONSTERS.put(22576, new int[] { 13865, 296, 1 }); // draconian_officer_l_ret
+		MONSTERS.put(22577, new int[] { 13865, 300, 1 }); // draconian_officer_ret
+		MONSTERS.put(22578, new int[] { 13865, 342, 1 }); // draconian_mage_ret
+		MONSTERS.put(22579, new int[] { 13865, 359, 1 }); // draconian_berserker_ret
+		MONSTERS.put(22580, new int[] { 13865, 234, 1 }); // draconian_healer_ret
+		MONSTERS.put(22581, new int[] { 13865, 389, 1 }); // draconian_peltast_ret
+		MONSTERS.put(22582, new int[] { 13865, 389, 1 }); // draconian_peltast_r_fix
+		MONSTERS.put(22583, new int[] { 13865, 305, 1 }); // draconian_offi_l_r_fix
+		MONSTERS.put(22584, new int[] { 13865, 315, 1 }); // draconian_offi_r_fix
+		MONSTERS.put(22585, new int[] { 13865, 203, 1 }); // draconian_mage_ret_fix
+		MONSTERS.put(22586, new int[] { 13865, 898, 3 }); // draconian_legatus_r_fix
+		MONSTERS.put(22587, new int[] { 13865, 815, 1 }); // draconian_primus_p_r_fix
+		MONSTERS.put(22588, new int[] { 13865, 612, 1 }); // draconian_cen_r_fix
+		MONSTERS.put(22589, new int[] { 13865, 633, 1 }); // draconian_leg_r_fix
+		MONSTERS.put(22591, new int[] { 13865, 185, 1 }); // draconian_officer_l_fix
+		MONSTERS.put(22592, new int[] { 13865, 188, 1 }); // draconian_officer_fix
+		MONSTERS.put(22593, new int[] { 13865, 205, 1 }); // draconian_mage_fix
+		MONSTERS.put(22594, new int[] { 13865, 816, 1 }); // draconian_legatus_fix
+		MONSTERS.put(22595, new int[] { 13865, 839, 5 }); // draconian_primus_p_fix
+		MONSTERS.put(22596, new int[] { 13865, 202, 1 }); // draconian_centurion_fix
 		// Seed of Annihilation
-		QUEST_MOBS.put(22746, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22747, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22748, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22749, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22750, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22751, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22752, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22753, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22754, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22755, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22756, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22757, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22758, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22759, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22760, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22761, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22762, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22763, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22764, new ItemHolder(15536, 125));
-		QUEST_MOBS.put(22765, new ItemHolder(15536, 125));
+		MONSTERS.put(22746, new int[] { 15536, 165, 1 }); // bgurent
+		MONSTERS.put(22747, new int[] { 15536, 165, 1 }); // brakian
+		MONSTERS.put(22748, new int[] { 15536, 165, 1 }); // groykhan
+		MONSTERS.put(22749, new int[] { 15536, 165, 1 }); // traikhan
+		MONSTERS.put(22750, new int[] { 15536, 12, 1 }); // elite_bgurent
+		MONSTERS.put(22751, new int[] { 15536, 12, 1 }); // elite_brakian
+		MONSTERS.put(22752, new int[] { 15536, 12, 1 }); // elite_groykhan
+		MONSTERS.put(22753, new int[] { 15536, 12, 1 }); // elite_traikhan
+		MONSTERS.put(22754, new int[] { 15536, 165, 1 }); // turtlian
+		MONSTERS.put(22755, new int[] { 15536, 165, 1 }); // krakian
+		MONSTERS.put(22756, new int[] { 15536, 165, 1 }); // tardion
+		MONSTERS.put(22757, new int[] { 15536, 12, 1 }); // elite_turtlian
+		MONSTERS.put(22758, new int[] { 15536, 12, 1 }); // elite_krakian
+		MONSTERS.put(22759, new int[] { 15536, 12, 1 }); // elite_tardion
+		MONSTERS.put(22760, new int[] { 15536, 165, 1 }); // karnibi
+		MONSTERS.put(22761, new int[] { 15536, 165, 1 }); // kiriona
+		MONSTERS.put(22762, new int[] { 15536, 165, 1 }); // caiona
+		MONSTERS.put(22763, new int[] { 15536, 12, 1 }); // elite_karnibi
+		MONSTERS.put(22764, new int[] { 15536, 12, 1 }); // elite_kiriona
+		MONSTERS.put(22765, new int[] { 15536, 12, 1}); // elite_caiona
+		// @formatter:on
 	}
 	
 	public Q00692_HowtoOpposeEvil()
@@ -104,7 +157,7 @@ public class Q00692_HowtoOpposeEvil extends Quest
 		super(692);
 		addStartNpc(DILIOS);
 		addTalkId(DILIOS, KIRKLAN);
-		addKillId(QUEST_MOBS.keySet());
+		addKillId(MONSTERS.keySet());
 	}
 	
 	@Override
@@ -113,162 +166,189 @@ public class Q00692_HowtoOpposeEvil extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "32549-02.htm":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				return event;
+			}
 			case "32549-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
-				break;
+				return event;
 			}
-			case "32550-04.htm":
+			case "32550-02.htm":
+			case "32550-03.htm":
 			{
-				qs.setCond(3);
-				break;
+				if (!qs.isCond(2))
+				{
+					return null;
+				}
+				
+				return event;
 			}
+		}
+		
+		if (!qs.isStarted())
+		{
+			return null;
+		}
+		
+		if (event.equals("32550-04.htm"))
+		{
+			if (!qs.isCond(2))
+			{
+				return null;
+			}
+			
+			qs.setCond(3, true);
+			return event;
+		}
+		
+		if (!qs.isCond(3))
+		{
+			return null;
+		}
+		
+		switch (event)
+		{
 			case "32550-07.htm":
 			{
-				if (!giveReward(player, 13863, 5, 13796, 1))
-				{
-					return "32550-08.htm";
-				}
-				break;
-			}
-			case "32550-09.htm":
-			{
-				if (!giveReward(player, 13798, 1, 57, 5000))
-				{
-					return "32550-10.htm";
-				}
-				break;
+				return tradeBatch(player, 13863, 13796) ? event : "32550-08.htm";
 			}
 			case "32550-12.htm":
 			{
-				if (!giveReward(player, 13865, 5, 13841, 1))
-				{
-					return "32550-13.htm";
-				}
-				break;
-			}
-			case "32550-14.htm":
-			{
-				if (!giveReward(player, 13867, 1, 57, 5000))
-				{
-					return "32550-15.htm";
-				}
-				break;
+				return tradeBatch(player, 13865, 13841) ? event : "32550-13.htm";
 			}
 			case "32550-17.htm":
 			{
-				if (!giveReward(player, 15536, 5, 15486, 1))
-				{
-					return "32550-18.htm";
-				}
-				break;
+				return tradeBatch(player, 15536, 15486) ? event : "32550-18.htm";
+			}
+			case "32550-09.htm":
+			{
+				return sellStock(player, 13866) ? event : "32550-10.htm";
+			}
+			case "32550-14.htm":
+			{
+				return sellStock(player, 13867) ? event : "32550-15.htm";
 			}
 			case "32550-19.htm":
 			{
-				if (!giveReward(player, 15535, 1, 57, 5000))
-				{
-					return "32550-20.htm";
-				}
-				break;
+				return sellStock(player, 15535) ? event : "32550-20.htm";
+			}
+			case "32550-21.htm":
+			{
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 3);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(partyMember, false);
-		final int npcId = npc.getId();
-		if ((qs != null) && QUEST_MOBS.containsKey(npcId))
-		{
-			int chance = (int) QUEST_MOBS.get(npcId).getCount();
-			int numItems = chance / 1000;
-			chance = chance % 1000;
-			if (getRandom(1000) < chance)
-			{
-				numItems++;
-			}
-			
-			if (numItems > 0)
-			{
-				giveItems(player, QUEST_MOBS.get(npcId).getId(), numItems);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
+		if (qs.isCreated() && (npc.getId() == DILIOS))
 		{
-			htmltext = (player.getLevel() >= 75) ? "32549-01.htm" : "32549-00.htm";
-		}
-		else
-		{
-			if (npc.getId() == DILIOS)
-			{
-				if (qs.isCond(1) && hasQuestItems(player, LEKONS_CERTIFICATE))
-				{
-					htmltext = "32549-04.htm";
-					takeItems(player, LEKONS_CERTIFICATE, -1);
-					qs.setCond(2);
-				}
-				else if (qs.isCond(2))
-				{
-					htmltext = "32549-05.htm";
-				}
-			}
-			else
-			{
-				if (qs.isCond(2))
-				{
-					htmltext = "32550-01.htm";
-				}
-				else if (qs.isCond(3))
-				{
-					for (int i : QUEST_ITEMS)
-					{
-						if (getQuestItemsCount(player, i) > 0)
-						{
-							return "32550-05.htm";
-						}
-					}
-					
-					htmltext = "32550-04.htm";
-				}
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32549-01.htm" : "32549-00.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (npc.getId() == DILIOS)
+		{
+			if (qs.isCond(1) && hasQuestItems(player, LEKONS_CERTIFICATE))
+			{
+				takeItems(player, LEKONS_CERTIFICATE, -1);
+				qs.setCond(2, true);
+				return "32549-04.htm";
+			}
+			
+			if (qs.isCond(1))
+			{
+				return "32549-03a.htm";
+			}
+			
+			return qs.isCond(2) ? "32549-05.htm" : getNoQuestMsg(player);
+		}
+		
+		if (qs.isCond(2))
+		{
+			return "32550-01.htm";
+		}
+		
+		if (!qs.isCond(3))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// Kirklan opens the counter only for someone carrying something to trade.
+		return hasAtLeastOneQuestItem(player, QUEST_ITEMS) ? "32550-05.htm" : "32550-04.htm";
 	}
 	
-	private static boolean giveReward(Player player, int itemId, int minCount, int rewardItemId, long rewardCount)
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		long count = getQuestItemsCount(player, itemId);
-		if (count < minCount)
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, 3, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final int[] drop = MONSTERS.get(npc.getId());
+		if (getRandom(1000) >= drop[1])
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, drop[0], drop[2]);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+	}
+	
+	// Five materials buy one component, one batch per visit.
+	private boolean tradeBatch(Player player, int itemId, int rewardId)
+	{
+		if (getQuestItemsCount(player, itemId) < BATCH_COUNT)
 		{
 			return false;
 		}
 		
-		count /= minCount;
-		takeItems(player, itemId, count * minCount);
-		rewardItems(player, rewardItemId, rewardCount * count);
+		takeItems(player, itemId, BATCH_COUNT);
+		giveItems(player, rewardId, 1);
+		return true;
+	}
+	
+	// The odds and ends go for a flat rate, and Kirklan takes the whole stock.
+	private boolean sellStock(Player player, int itemId)
+	{
+		final long count = getQuestItemsCount(player, itemId);
+		if (count == 0)
+		{
+			return false;
+		}
+		
+		takeItems(player, itemId, -1);
+		giveAdena(player, count * ADENA_PER_ITEM, true);
 		return true;
 	}
 }

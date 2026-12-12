@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Henna} item is removed from a {@code Player}.<br>
+ * It handles the logic associated with the removal of henna effects or items.
  * @author UnAfraid
  */
 public class OnPlayerHennaRemove implements IBaseEvent
@@ -29,22 +31,42 @@ public class OnPlayerHennaRemove implements IBaseEvent
 	private final Player _player;
 	private final Henna _henna;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerHennaRemove} event.<br>
+	 * It stores the {@code Player} who lost the item and the specific {@code Henna} removed.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @param henna The {@code Henna} item that was removed from the player.
+	 */
 	public OnPlayerHennaRemove(Player player, Henna henna)
 	{
 		_player = player;
 		_henna = henna;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Henna} object associated with this event.<br>
+	 * This method returns the specific henna being removed from a player.
+	 * @return the {@code Henna} instance.
+	 */
 	public Henna getHenna()
 	{
 		return _henna;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with this instance.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

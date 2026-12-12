@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide information about rewards for the Balrog War.<br>
+ * It handles the data required for the client to display the correct loot or prizes.
  * @author Serenitty
  */
 public class BalrogWarGetReward extends ServerPacket
 {
 	private final boolean _available;
 	
+	/**
+	 * This method creates a new {@code BalrogWarGetReward} packet.<br>
+	 * It sets the availability status of the reward.
+	 * @param available The boolean value indicating if the reward is currently available.
+	 */
 	public BalrogWarGetReward(boolean available)
 	{
 		_available = available;

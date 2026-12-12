@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Acts Of Evil (171)
+ */
 public class Q00171_ActsOfEvil extends Quest
 {
 	// NPCs
@@ -86,27 +89,52 @@ public class Q00171_ActsOfEvil extends Quest
 		{
 			case "30381-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 27))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30207-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30381-04.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "30381-07.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, WEAPON_TRADE_CONTRACT))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
-				takeItems(player, WEAPON_TRADE_CONTRACT, 1);
+				takeItems(player, WEAPON_TRADE_CONTRACT, -1);
 				break;
 			}
 			case "30437-03.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				giveItems(player, CARGO_BOX, 1);
 				giveItems(player, CERTIFICATE, 1);
@@ -114,10 +142,15 @@ public class Q00171_ActsOfEvil extends Quest
 			}
 			case "30617-04.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, ATTACK_DIRECTIVES, CARGO_BOX, CERTIFICATE))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, ATTACK_DIRECTIVES, 1);
-				takeItems(player, CARGO_BOX, 1);
-				takeItems(player, CERTIFICATE, 1);
+				takeItems(player, ATTACK_DIRECTIVES, -1);
+				takeItems(player, CARGO_BOX, -1);
+				takeItems(player, CERTIFICATE, -1);
 				break;
 			}
 		}
@@ -159,10 +192,10 @@ public class Q00171_ActsOfEvil extends Quest
 							{
 								htmltext = "30381-05.htm";
 								st.setCond(6, true);
-								takeItems(player, RANGER_REPORT_1, 1);
-								takeItems(player, RANGER_REPORT_2, 1);
-								takeItems(player, RANGER_REPORT_3, 1);
-								takeItems(player, RANGER_REPORT_4, 1);
+								takeItems(player, RANGER_REPORT_1, -1);
+								takeItems(player, RANGER_REPORT_2, -1);
+								takeItems(player, RANGER_REPORT_3, -1);
+								takeItems(player, RANGER_REPORT_4, -1);
 							}
 							else
 							{
@@ -208,7 +241,7 @@ public class Q00171_ActsOfEvil extends Quest
 							{
 								htmltext = "30207-03.htm";
 								st.setCond(4, true);
-								takeItems(player, TYRA_BILL, 1);
+								takeItems(player, TYRA_BILL, -1);
 							}
 							else
 							{
@@ -310,12 +343,6 @@ public class Q00171_ActsOfEvil extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
-		{
-			return;
-		}
-		
 		final int npcId = npc.getId();
 		switch (npcId)
 		{
@@ -324,18 +351,21 @@ public class Q00171_ActsOfEvil extends Quest
 			case 20498:
 			case 20499:
 			{
-				if (st.isCond(2) && (getRandom(1000000) < CHANCES.get(npcId)))
+				// Quest items go to a random party member at the matching step.
+				final Player member = getRandomPartyMember(player, 2);
+				if ((member != null) && (getRandom(1000000) < CHANCES.get(npcId)))
 				{
-					final int count = getQuestItemsCount(player, BLADE_MOLD);
+					final int count = getQuestItemsCount(member, BLADE_MOLD);
 					if (count < 20)
 					{
-						giveItems(player, BLADE_MOLD, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					
-					if ((count == 5) || ((count >= 10) && (getRandom(100) < 25)))
-					{
-						addSpawn(27190, player.getX(), player.getY(), player.getZ(), player.getHeading(), false, 0);
+						giveItems(member, BLADE_MOLD, 1);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						
+						// Support troops arrive with the fifth mold and now and then from the tenth on.
+						if (((count + 1) == 5) || (((count + 1) >= 10) && (getRandom(100) < 25)))
+						{
+							addSpawn(27190, member.getX(), member.getY(), member.getZ(), member.getHeading(), false, 0);
+						}
 					}
 				}
 				break;
@@ -343,50 +373,55 @@ public class Q00171_ActsOfEvil extends Quest
 			case 20062:
 			case 20064:
 			{
-				if (st.isCond(5))
+				final Player member = getRandomPartyMember(player, 5);
+				if (member == null)
 				{
-					if (!hasQuestItems(player, RANGER_REPORT_1))
+					break;
+				}
+				
+				if (!hasQuestItems(member, RANGER_REPORT_1))
+				{
+					giveItems(member, RANGER_REPORT_1, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				else if (getRandom(100) < 20)
+				{
+					if (!hasQuestItems(member, RANGER_REPORT_2))
 					{
-						giveItems(player, RANGER_REPORT_1, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						giveItems(member, RANGER_REPORT_2, 1);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
-					else if (getRandom(100) < 20)
+					else if (!hasQuestItems(member, RANGER_REPORT_3))
 					{
-						if (!hasQuestItems(player, RANGER_REPORT_2))
-						{
-							giveItems(player, RANGER_REPORT_2, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-						else if (!hasQuestItems(player, RANGER_REPORT_3))
-						{
-							giveItems(player, RANGER_REPORT_3, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-						else if (!hasQuestItems(player, RANGER_REPORT_4))
-						{
-							giveItems(player, RANGER_REPORT_4, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
+						giveItems(member, RANGER_REPORT_3, 1);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					else if (!hasQuestItems(member, RANGER_REPORT_4))
+					{
+						giveItems(member, RANGER_REPORT_4, 1);
+						playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 				}
 				break;
 			}
 			case 20438:
 			{
-				if (st.isCond(6) && (getRandom(100) < 10) && !hasQuestItems(player, WEAPON_TRADE_CONTRACT, ATTACK_DIRECTIVES))
+				final Player member = getRandomPartyMember(player, 6);
+				if ((member != null) && (getRandom(100) < 10) && !hasQuestItems(member, WEAPON_TRADE_CONTRACT, ATTACK_DIRECTIVES))
 				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					giveItems(player, WEAPON_TRADE_CONTRACT, 1);
-					giveItems(player, ATTACK_DIRECTIVES, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(member, WEAPON_TRADE_CONTRACT, 1);
+					giveItems(member, ATTACK_DIRECTIVES, 1);
 				}
 				break;
 			}
 			case 20066:
 			{
-				if (st.isCond(10) && (getQuestItemsCount(player, OL_MAHUM_HEAD) < 30) && getRandomBoolean())
+				final Player member = getRandomPartyMember(player, 10);
+				if ((member != null) && (getQuestItemsCount(member, OL_MAHUM_HEAD) < 30) && getRandomBoolean())
 				{
-					giveItems(player, OL_MAHUM_HEAD, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(member, OL_MAHUM_HEAD, 1);
+					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}

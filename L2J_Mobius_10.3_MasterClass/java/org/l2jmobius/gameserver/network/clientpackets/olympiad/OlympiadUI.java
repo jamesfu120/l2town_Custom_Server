@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadRecord;
 
+/**
+ * Handles the client-side packet for displaying the Olympiad user interface.<br>
+ * This class processes requests related to viewing {@code ExOlympiadRecord} data.
+ */
 public class OlympiadUI extends ClientPacket
 {
 	private byte _gameRuleType;

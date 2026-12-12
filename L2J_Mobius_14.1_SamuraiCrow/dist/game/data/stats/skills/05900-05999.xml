@@ -26,7 +26,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>60</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
 				<!-- NPC Trigger Target Cancel -->
@@ -74,7 +74,7 @@
 			<value level="1">15</value>
 			<value level="2">45</value>
 		</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
 				<!-- NPC Trigger Target Cancel -->
@@ -129,7 +129,7 @@
 		<mpConsume>59</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
-		<trait>DISARM</trait>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="Disarm" />
 		</effects>
@@ -161,12 +161,12 @@
 		<mpConsume>
 			<value level="1">146</value>
 			<value level="2">150</value>
-			<value level="3">154</value>
+			<value level="3">153</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">37</value>
 			<value level="2">38</value>
-			<value level="3">38</value>
+			<value level="3">39</value>
 		</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
@@ -203,7 +203,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>58</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="5906" toLevel="1" name="Ritual of Revive">
 		<icon>icon.skill0000</icon>
@@ -245,9 +245,10 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>60</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -279,9 +280,10 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>60</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -347,7 +349,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5913" toLevel="1" name="Putrefaction Cleanse">
 		<icon>icon.skill0000</icon>
@@ -388,7 +390,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5915" toLevel="9" name="Mummifying Aura">
 		<icon>icon.skill0000</icon>
@@ -578,6 +580,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>179</mpConsume>
 		<mpInitialConsume>45</mpInitialConsume>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="HpDrain">
 				<power>121</power>
@@ -635,6 +638,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>179</mpConsume>
 		<mpInitialConsume>45</mpInitialConsume>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>121</power>
@@ -830,7 +834,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="DamageBlock">
 				<type>BLOCK_HP</type>
@@ -840,17 +844,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -1382,7 +1383,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="5961" toLevel="1" name="Thunder Barrier">
 		<!-- Stun and immobilization for a time. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1408,7 +1409,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<mpConsume>52</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5962" toLevel="1" name="Air Defense Cannon">
 		<icon>icon.skill0000</icon>
@@ -1493,6 +1494,7 @@
 		<magicLevel>99</magicLevel>
 		<reuseDelay>40000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="GetAgro" />
 			<effect name="TargetMe" />
@@ -1563,6 +1565,7 @@
 		</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>120000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2061,7 +2064,7 @@
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>8</SHOCK>
+				<CONFUSION>8</CONFUSION>
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>5</amount>
@@ -2189,17 +2192,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -2235,12 +2235,12 @@
 		<mpConsume>
 			<value level="1">68</value>
 			<value level="2">70</value>
-			<value level="3">74</value>
+			<value level="3">73</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">17</value>
 			<value level="2">18</value>
-			<value level="3">18</value>
+			<value level="3">19</value>
 		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
@@ -2302,6 +2302,7 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="GetAgro" />
 			<effect name="TargetMe" />
@@ -2331,7 +2332,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>60</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>171</power>

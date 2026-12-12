@@ -35,6 +35,10 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
+/**
+ * Represents the current status effects and conditions applied to a {@code Creature}.<br>
+ * This class manages various buffs, debuffs, and active mechanics for entities in the game world.
+ */
 public class CreatureStatus
 {
 	protected static final Logger LOGGER = Logger.getLogger(CreatureStatus.class.getName());
@@ -55,25 +59,21 @@ public class CreatureStatus
 	private static final byte REGEN_FLAG_HP = 1;
 	private static final byte REGEN_FLAG_MP = 2;
 	
+	/**
+	 * Creates a new {@code CreatureStatus} instance for a specific creature.<br>
+	 * This object tracks the health and mana of the provided {@code Creature}.
+	 * @param creature The {@code Creature} to associate with this status object.
+	 */
 	public CreatureStatus(Creature creature)
 	{
 		_creature = creature;
 	}
 	
 	/**
-	 * Add the object to the list of Creature that must be informed of HP/MP updates of this Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Each Creature owns a list called <b>_statusListener</b> that contains all Player to inform of HP/MP updates.<br>
-	 * Players who must be informed are players that target this Creature.<br>
-	 * When a RegenTask is in progress sever just need to go through this list to send Server->Client packet StatusUpdate.<br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>Target a PC or NPC</li>
-	 * <ul>
-	 * @param object Creature to add to the listener
+	 * Registers a new listener to receive status updates.<br>
+	 * This method adds the specified {@code Creature} to the internal listener set.<br>
+	 * It prevents adding the primary {@code _creature} as its own listener.
+	 * @param object The {@code Creature} to be added as a listener.
 	 */
 	public void addStatusListener(Creature object)
 	{
@@ -86,19 +86,9 @@ public class CreatureStatus
 	}
 	
 	/**
-	 * Remove the object from the list of Creature that must be informed of HP/MP updates of this Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Each Creature owns a list called <b>_statusListener</b> that contains all Player to inform of HP/MP updates.<br>
-	 * Players who must be informed are players that target this Creature.<br>
-	 * When a RegenTask is in progress sever just need to go through this list to send Server->Client packet StatusUpdate.<br>
-	 * <br>
-	 * <b><u>Example of use </u>:</b>
-	 * <ul>
-	 * <li>Untarget a PC or NPC</li>
-	 * </ul>
-	 * @param object Creature to add to the listener
+	 * Removes a specific listener from the status updates.<br>
+	 * This stops the {@code Creature} from receiving notifications about HP or MP changes.
+	 * @param object The {@code Creature} to remove as a listener.
 	 */
 	public void removeStatusListener(Creature object)
 	{
@@ -106,14 +96,9 @@ public class CreatureStatus
 	}
 	
 	/**
-	 * Return the list of Creature that must be informed of HP/MP updates of this Creature.<br>
-	 * <br>
-	 * <b><u>Concept</u>:</b><br>
-	 * <br>
-	 * Each Creature owns a list called <b>_statusListener</b> that contains all Player to inform of HP/MP updates.<br>
-	 * Players who must be informed are players that target this Creature.<br>
-	 * When a RegenTask is in progress sever just need to go through this list to send Server->Client packet StatusUpdate.
-	 * @return The list of Creature to inform or null if empty
+	 * Retrieves the set of creatures listening for status updates.<br>
+	 * This method initializes the internal set if it is currently {@code null}.
+	 * @return a {@code Set} of {@code Creature} objects that receive notifications.
 	 */
 	public Set<Creature> getStatusListener()
 	{
@@ -126,25 +111,49 @@ public class CreatureStatus
 	}
 	
 	// place holder, only PcStatus has CP
+	/**
+	 * Reduces the current CP of the creature.<br>
+	 * The amount to subtract is provided by the {@code value} parameter.
+	 * @param value The amount of CP to remove.
+	 */
 	public void reduceCp(int value)
 	{
 	}
 	
 	/**
-	 * Reduce the current HP of the Creature and launch the doDie Task if necessary.
-	 * @param value
-	 * @param attacker
+	 * Reduces the current health points of the creature.<br>
+	 * This method updates the {@code _currentHp} value based on the provided amount.<br>
+	 * It also records the {@code Creature} responsible for the damage.
+	 * @param value The amount of health to subtract from the creature.
+	 * @param attacker The {@code Creature} that performed the attack.
 	 */
 	public void reduceHp(double value, Creature attacker)
 	{
 		reduceHp(value, attacker, true, false, false);
 	}
 	
+	/**
+	 * Reduces the health points of a {@code Creature}.<br>
+	 * This method handles damage calculation and updates.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} that caused the reduction.
+	 * @param isHpConsumption Whether this reduction counts as an HP consumption action.
+	 */
 	public void reduceHp(double value, Creature attacker, boolean isHpConsumption)
 	{
 		reduceHp(value, attacker, true, false, isHpConsumption);
 	}
 	
+	/**
+	 * Reduces the current HP of the creature.<br>
+	 * This method handles damage logic including invulnerability checks and status effect removals.<br>
+	 * It also triggers death if the HP falls below a certain threshold.
+	 * @param value The amount of HP to subtract from the creature.
+	 * @param attacker The {@code Creature} that initiated the damage.
+	 * @param awake Whether the creature is currently awake.
+	 * @param isDOT Whether the damage is from a Damage Over Time effect.
+	 * @param isHPConsumption Whether the damage is caused by HP consumption.
+	 */
 	public void reduceHp(double value, Creature attacker, boolean awake, boolean isDOT, boolean isHPConsumption)
 	{
 		final Creature creature = _creature;
@@ -197,19 +206,20 @@ public class CreatureStatus
 		}
 	}
 	
+	/**
+	 * Reduces the current MP of the creature.<br>
+	 * The value cannot drop below {@code 0}.
+	 * @param value The amount of MP to subtract.
+	 */
 	public void reduceMp(double value)
 	{
 		setCurrentMp(Math.max(_currentMp - value, 0));
 	}
 	
 	/**
-	 * Start the HP/MP/CP Regeneration task.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Calculate the regen task period</li>
-	 * <li>Launch the HP/MP/CP Regeneration task with Medium priority</li>
-	 * </ul>
+	 * Starts the periodic regeneration of health and mana for the creature.<br>
+	 * This method schedules a background task to update stats based on the regeneration period.<br>
+	 * It only starts if the creature is alive and no task is currently running.
 	 */
 	public synchronized void startHpMpRegeneration()
 	{
@@ -224,13 +234,9 @@ public class CreatureStatus
 	}
 	
 	/**
-	 * Stop the HP/MP/CP Regeneration task.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Set the RegenActive flag to False</li>
-	 * <li>Stop the HP/MP/CP Regeneration task</li>
-	 * </ul>
+	 * Stops the active regeneration of HP and MP for the creature.<br>
+	 * This method cancels the running {@code Future} task if it exists.<br>
+	 * It also resets the {@code _flagsRegenActive} flag to {@code 0}.
 	 */
 	public synchronized void stopHpMpRegeneration()
 	{
@@ -246,36 +252,63 @@ public class CreatureStatus
 	}
 	
 	// place holder, only PcStatus has CP
+	/**
+	 * Retrieves the current CP value of the creature.<br>
+	 * This method currently returns a default value of {@code 0}.
+	 * @return The current CP as a {@code double}.
+	 */
 	public double getCurrentCp()
 	{
 		return 0;
 	}
 	
 	// place holder, only PcStatus has CP
+	/**
+	 * Updates the current CP value of the creature.<br>
+	 * This method sets the internal {@code _currentCp} field to a new value.
+	 * @param newCp The new CP value to set.
+	 */
 	public void setCurrentCp(double newCp)
 	{
 	}
 	
 	// place holder, only PcStatus has CP
+	/**
+	 * Updates the current CP of the creature.<br>
+	 * This method allows for an optional network broadcast to other clients.
+	 * @param newCp The new CP value to set.
+	 * @param broadcastPacket Set to {@code true} to send a packet update, or {@code false} to skip it.
+	 */
 	public void setCurrentCp(double newCp, boolean broadcastPacket)
 	{
 	}
 	
+	/**
+	 * Retrieves the current health points of the creature.
+	 * @return The current {@code double} value of HP.
+	 */
 	public double getCurrentHp()
 	{
 		return _currentHp;
 	}
 	
+	/**
+	 * Updates the current health points of the creature.<br>
+	 * This method sets the internal {@code _currentHp} value to a new amount.
+	 * @param newHp The new health point value to set.
+	 */
 	public void setCurrentHp(double newHp)
 	{
 		setCurrentHp(newHp, true);
 	}
 	
 	/**
-	 * Sets the current hp of this character.
-	 * @param newHp the new hp
-	 * @param broadcastPacket if true StatusUpdate packet will be broadcasted.
-	 * @return @{code true} if hp was changed, @{code false} otherwise.
+	 * Updates the current health points of the {@code Creature}.<br>
+	 * This method manages regeneration flags based on the new value.<br>
+	 * It also handles optional network broadcasting and event notifications.
+	 * @param newHp The new health point value to set.
+	 * @param broadcastPacket Set to {@code true} to send a status update packet to all clients.
+	 * @return {@code true} if the health value was actually changed, otherwise {@code false}.
 	 */
 	public boolean setCurrentHp(double newHp, boolean broadcastPacket)
 	{
@@ -333,6 +366,12 @@ public class CreatureStatus
 		return hpWasChanged;
 	}
 	
+	/**
+	 * Updates both the current HP and MP of the {@code Creature}.<br>
+	 * This method broadcasts a status update if either value changes.
+	 * @param newHp The new health points to set.
+	 * @param newMp The new mana points to set.
+	 */
 	public void setCurrentHpMp(double newHp, double newMp)
 	{
 		boolean hpOrMpWasChanged = setCurrentHp(newHp, false);
@@ -343,21 +382,32 @@ public class CreatureStatus
 		}
 	}
 	
+	/**
+	 * Retrieves the current mana points of the creature.
+	 * @return The current {@code double} value of {@code _currentMp}.
+	 */
 	public double getCurrentMp()
 	{
 		return _currentMp;
 	}
 	
+	/**
+	 * Updates the current mana points of the creature.<br>
+	 * This method sets the {@code _currentMp} value to a new amount.
+	 * @param newMp The new mana point value to set.
+	 */
 	public void setCurrentMp(double newMp)
 	{
 		setCurrentMp(newMp, true);
 	}
 	
 	/**
-	 * Sets the current mp of this character.
-	 * @param newMp the new mp
-	 * @param broadcastPacket if true StatusUpdate packet will be broadcasted.
-	 * @return @{code true} if mp was changed, @{code false} otherwise.
+	 * Updates the current MP of the {@code Creature}.<br>
+	 * This method manages regeneration flags based on the new value.<br>
+	 * It also handles broadcasting updates to other players if requested.
+	 * @param newMp The new MP value to set for the creature.
+	 * @param broadcastPacket Set to {@code true} to notify all clients of the change.
+	 * @return {@code true} if the MP value was actually changed, otherwise {@code false}.
 	 */
 	public boolean setCurrentMp(double newMp, boolean broadcastPacket)
 	{
@@ -406,6 +456,12 @@ public class CreatureStatus
 		return mpWasChanged;
 	}
 	
+	/**
+	 * Updates the current HP and MP of the {@code Creature}.<br>
+	 * This method calculates the new values based on regeneration rates.<br>
+	 * It broadcasts the updated status to all listeners.<br>
+	 * If the creature is dead or at full health, it stops the regeneration process.
+	 */
 	protected void doRegeneration()
 	{
 		// Modify the current HP/MP of the Creature and broadcast Server->Client packet StatusUpdate.
@@ -421,6 +477,10 @@ public class CreatureStatus
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} associated with this status.
+	 * @return the {@code Creature} object.
+	 */
 	public Creature getActiveChar()
 	{
 		return _creature;

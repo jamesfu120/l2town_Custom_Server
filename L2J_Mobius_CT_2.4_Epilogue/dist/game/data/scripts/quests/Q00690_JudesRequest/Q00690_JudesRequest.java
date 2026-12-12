@@ -1,65 +1,86 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00690_JudesRequest;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Jude's Request (690)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00690_JudesRequest extends Quest
 {
 	// NPCs
 	private static final int JUDE = 32356;
-	private static final int LESSER_EVIL = 22398;
-	private static final int GREATER_EVIL = 22399;
 	
-	// Items
+	// Item
 	private static final int EVIL_WEAPON = 10327;
-	private static final int[][] REWARDS =
+	
+	// Misc
+	private static final int MIN_LEVEL = 78;
+	private static final int BULK_COUNT = 200;
+	private static final int SMALL_COUNT = 5;
+	private static final int SMALL_REWARD_COUNT = 3;
+	
+	// The chance out of 1000 of the weapon dropping.
+	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
+	static
 	{
-		{
-			10373,
-			10374,
-			10375,
-			10376,
-			10377,
-			10378,
-			10379,
-			10380,
-			10381
-		},
-		{
-			10397,
-			10398,
-			10399,
-			10400,
-			10401,
-			10402,
-			10403,
-			10404,
-			10405
-		}
+		MONSTERS.put(22398, 173); // Lesser Evil
+		MONSTERS.put(22399, 246); // Greater Evil
+	}
+	
+	// Two hundred weapons buy one of these.
+	private static final int[] BULK_REWARDS =
+	{
+		10373,
+		10374,
+		10375,
+		10376,
+		10377,
+		10378,
+		10379,
+		10380,
+		10381
+	};
+	
+	// Five weapons buy three of these.
+	private static final int[] SMALL_REWARDS =
+	{
+		10397,
+		10398,
+		10399,
+		10400,
+		10401,
+		10402,
+		10403,
+		10404,
+		10405
 	};
 	
 	public Q00690_JudesRequest()
@@ -67,126 +88,115 @@ public class Q00690_JudesRequest extends Quest
 		super(690, "Jude's Request");
 		addStartNpc(JUDE);
 		addTalkId(JUDE);
-		addKillId(LESSER_EVIL, GREATER_EVIL);
+		addKillId(MONSTERS.keySet());
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
-		if (event.equalsIgnoreCase("32356-03.htm"))
+		if (event.equals("32356-03.htm"))
 		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+			{
+				return null;
+			}
+			
 			qs.startQuest();
+			return event;
 		}
-		else if (event.equalsIgnoreCase("32356-07.htm"))
+		
+		if (!qs.isStarted())
 		{
-			if (getQuestItemsCount(player, EVIL_WEAPON) >= 200)
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "32356-06.htm":
 			{
-				giveItems(player, REWARDS[0][getRandom(REWARDS[0].length)], 1);
-				takeItems(player, EVIL_WEAPON, 200);
+				return event;
+			}
+			case "32356-07.htm":
+			{
+				if (getQuestItemsCount(player, EVIL_WEAPON) < BULK_COUNT)
+				{
+					return "32356-07a.htm";
+				}
+				
+				giveItems(player, getRandomEntry(BULK_REWARDS), 1);
+				takeItems(player, EVIL_WEAPON, BULK_COUNT);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				htmltext = "32356-07.htm";
+				return event;
 			}
-			else
+			case "32356-09.htm":
 			{
-				htmltext = "32356-07a.htm";
-			}
-		}
-		else if (event.equalsIgnoreCase("32356-08.htm"))
-		{
-			takeItems(player, EVIL_WEAPON, -1);
-			qs.exitQuest(true, true);
-		}
-		else if (event.equalsIgnoreCase("32356-09.htm"))
-		{
-			if (getQuestItemsCount(player, EVIL_WEAPON) >= 5)
-			{
-				giveItems(player, REWARDS[1][getRandom(REWARDS[1].length)], 1);
-				takeItems(player, EVIL_WEAPON, 5);
+				if (getQuestItemsCount(player, EVIL_WEAPON) < SMALL_COUNT)
+				{
+					return "32356-09a.htm";
+				}
+				
+				giveItems(player, getRandomEntry(SMALL_REWARDS), SMALL_REWARD_COUNT);
+				takeItems(player, EVIL_WEAPON, SMALL_COUNT);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-				htmltext = "32356-09.htm";
+				return event;
 			}
-			else
+			case "32356-08.htm":
 			{
-				htmltext = "32356-09a.htm";
+				takeItems(player, EVIL_WEAPON, -1);
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final int npcId = npc.getId();
-		int chance = 0;
-		if (npcId == LESSER_EVIL)
-		{
-			chance = 173;
-		}
-		else if (npcId == GREATER_EVIL)
-		{
-			chance = 246;
-		}
-		
-		// Normalize
-		chance %= 1000;
-		if (getRandom(1000) <= chance)
-		{
-			giveItems(player, EVIL_WEAPON, Math.max(chance / 1000, 1));
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				if (player.getLevel() >= 78)
-				{
-					htmltext = "32356-01.htm";
-				}
-				else
-				{
-					htmltext = "32356-02.htm";
-				}
-				break;
-			}
-			case State.STARTED:
-			{
-				if (getQuestItemsCount(player, EVIL_WEAPON) >= 200)
-				{
-					htmltext = "32356-04.htm";
-				}
-				else if (getQuestItemsCount(player, EVIL_WEAPON) < 5)
-				{
-					htmltext = "32356-05a.htm";
-				}
-				else
-				{
-					htmltext = "32356-05.htm";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32356-01.htm" : "32356-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		final long weapons = getQuestItemsCount(player, EVIL_WEAPON);
+		if (weapons >= BULK_COUNT)
+		{
+			return "32356-04.htm";
+		}
+		
+		return weapons < SMALL_COUNT ? "32356-05a.htm" : "32356-05.htm";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (getRandom(1000) >= MONSTERS.get(npc.getId()))
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, EVIL_WEAPON, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

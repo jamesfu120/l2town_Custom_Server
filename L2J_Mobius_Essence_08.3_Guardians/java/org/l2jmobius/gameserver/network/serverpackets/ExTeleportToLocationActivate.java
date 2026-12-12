@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * Handles the activation of a teleport to a specific location.<br>
+ * This packet is sent to the client to trigger the movement of a {@code Creature} to a target {@code Location}.
  * @author UnAfraid
  */
 public class ExTeleportToLocationActivate extends ServerPacket
@@ -30,6 +32,11 @@ public class ExTeleportToLocationActivate extends ServerPacket
 	private final int _objectId;
 	private final Location _loc;
 	
+	/**
+	 * Activates a teleport to a specific location for a creature.<br>
+	 * This method initializes the packet with the {@code Creature} data.
+	 * @param creature The {@code Creature} that will be teleported.
+	 */
 	public ExTeleportToLocationActivate(Creature creature)
 	{
 		_objectId = creature.getObjectId();

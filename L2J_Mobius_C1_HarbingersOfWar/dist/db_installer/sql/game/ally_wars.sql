@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS `ally_wars` (
+  `ally1` INT UNSIGNED NOT NULL DEFAULT 0,
+  `ally2` INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (`ally1`,`ally2`)
+) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

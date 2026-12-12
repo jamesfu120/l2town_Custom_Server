@@ -2327,7 +2327,6 @@
 		<race>ETC</race>
 		<sex>MALE</sex>
 		<acquire exp="12908" sp="129" attributeExp="1287" />
-		<equipment rhand="102881" /> <!-- NPC Shadow shooter - Not Available - Not available -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="213243" hpRegen="10.2" mp="2770.2" mpRegen="3.6" />
 			<attack physical="3888" magical="2654" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
@@ -2475,6 +2474,7 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
+		<equipment rhand="102881" /> <!-- NPC Shadow shooter -->
 		<acquire exp="46963" sp="470" attributeExp="1880" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="736967.1" hpRegen="10.2" mp="2770.2" mpRegen="3.6" />

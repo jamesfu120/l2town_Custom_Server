@@ -1,22 +1,25 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10270_BirthOfTheSeed;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -30,8 +33,7 @@ import quests.Q10272_LightFragment.Q10272_LightFragment;
 
 /**
  * Birth of the Seed (10270)
- * @author Adry_85
- * @since 2.6.0.0
+ * @author Mobius
  */
 public class Q10270_BirthOfTheSeed extends Quest
 {
@@ -53,6 +55,7 @@ public class Q10270_BirthOfTheSeed extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 75;
+	private static final int COHEMENES_RANGE = 1500;
 	
 	// Location
 	private static final Location INSTANCE_EXIT = new Location(-185057, 242821, 1576);
@@ -70,38 +73,29 @@ public class Q10270_BirthOfTheSeed extends Quest
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isMemoState(2) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		if ((qs == null) || !qs.isMemoState(2))
 		{
-			switch (npc.getId())
+			return;
+		}
+		
+		// The twins bleed over the whole party, Cohemenes only over those standing near him.
+		final int npcId = npc.getId();
+		if (npcId == COHEMENES)
+		{
+			if (!hasQuestItems(player, LICH_CRYSTAL) && LocationUtil.checkIfInRange(COHEMENES_RANGE, npc, player, true))
 			{
-				case YEHAN_KLODEKUS:
-				{
-					if (!hasQuestItems(player, YEHAN_KLODEKUS_BADGE))
-					{
-						giveItems(player, YEHAN_KLODEKUS_BADGE, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					break;
-				}
-				case YEHAN_KLANIKUS:
-				{
-					if (!hasQuestItems(player, YEHAN_KLANIKUS_BADGE))
-					{
-						giveItems(player, YEHAN_KLANIKUS_BADGE, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					break;
-				}
-				case COHEMENES:
-				{
-					if (!hasQuestItems(player, LICH_CRYSTAL))
-					{
-						giveItems(player, LICH_CRYSTAL, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					break;
-				}
+				giveItems(player, LICH_CRYSTAL, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
+			
+			return;
+		}
+		
+		final int badge = npcId == YEHAN_KLODEKUS ? YEHAN_KLODEKUS_BADGE : YEHAN_KLANIKUS_BADGE;
+		if (!hasQuestItems(player, badge))
+		{
+			giveItems(player, badge, 1);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 	
@@ -119,11 +113,19 @@ public class Q10270_BirthOfTheSeed extends Quest
 		{
 			case "32563-02.htm":
 			{
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32563-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
@@ -195,7 +197,7 @@ public class Q10270_BirthOfTheSeed extends Quest
 				if (qs.isMemoState(11))
 				{
 					qs.setMemoState(20);
-					player.setInstanceId(0);
+					player.setInstanceById(0);
 					player.teleToLocation(INSTANCE_EXIT, true);
 					htmltext = event;
 				}
@@ -257,11 +259,12 @@ public class Q10270_BirthOfTheSeed extends Quest
 		String htmltext = getNoQuestMsg(player);
 		if (qs.isCompleted())
 		{
-			if (npc.getId() == PLENOS)
+			final int npcId = npc.getId();
+			if (npcId == PLENOS)
 			{
 				htmltext = "32563-05.html";
 			}
-			else if (npc.getId() == ARTIUS)
+			else if (npcId == ARTIUS)
 			{
 				htmltext = "32559-03.html";
 			}
@@ -366,13 +369,10 @@ public class Q10270_BirthOfTheSeed extends Quest
 						}
 						case 20:
 						{
-							if (player.getLevel() >= MIN_LEVEL)
-							{
-								giveAdena(player, 133590, true);
-								addExpAndSp(player, 625343, 48222);
-								qs.exitQuest(false, true);
-								htmltext = "32559-11.html";
-							}
+							giveAdena(player, 133590, true);
+							addExpAndSp(player, 625343, 48222);
+							qs.exitQuest(false, true);
+							htmltext = "32559-11.html";
 							break;
 						}
 					}

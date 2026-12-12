@@ -29,17 +29,33 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a {@code Player} is allowed to use a skill that involves transformation.<br>
+ * This condition verifies the requirements for transforming into a specific form.
  * @author Sdw
  */
 public class CanTransformSkillCondition implements ISkillCondition
 {
 	private final int _transformId;
 	
+	/**
+	 * Creates a new condition to check if a transformation is allowed.<br>
+	 * It uses the provided {@code StatSet} to find the required transform ID.<br>
+	 * If no valid ID is found, the transform will be set to {@code null}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public CanTransformSkillCondition(StatSet params)
 	{
 		_transformId = params.getInt("transformId");
 	}
 	
+	/**
+	 * Checks if the caster is allowed to use a transformation skill.<br>
+	 * This method validates several conditions such as state, location, and equipment.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used by the caster.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

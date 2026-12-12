@@ -26,8 +26,8 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -79,6 +79,11 @@ public class Q00829_MaphrsSalvation extends Quest
 			}
 			case "34098-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -90,7 +95,7 @@ public class Q00829_MaphrsSalvation extends Quest
 					takeItems(player, -1, TRASPORT_GOODS_ITEM);
 					rewardItems(player, GLUDIN_HERO_REWARD, 1);
 					addExpAndSp(player, 2175228000L, 5220534);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

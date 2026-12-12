@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExPurchaseLimitC
 import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExPurchaseLimitShopItemListNew;
 
 /**
+ * Handles the client request to purchase an item from the limit shop.<br>
+ * This packet is sent by the player to initiate a transaction for a specific {@code LimitShopProductHolder}.
  * @author Mobius
  */
 public class RequestPurchaseLimitShopItemList extends ClientPacket
@@ -74,14 +76,15 @@ public class RequestPurchaseLimitShopItemList extends ClientPacket
 		}
 		
 		// Calculate the number of pages.
-		final int totalPages = (products.size() / MAX_PAGE_SIZE) + ((products.size() % MAX_PAGE_SIZE) == 0 ? 0 : 1);
+		final int productSize = products.size();
+		final int totalPages = (productSize / MAX_PAGE_SIZE) + ((productSize % MAX_PAGE_SIZE) == 0 ? 0 : 1);
 		
 		// Iterate over pages.
 		for (int page = 0; page < totalPages; page++)
 		{
 			// Calculate start and end indices for each page.
 			final int start = page * MAX_PAGE_SIZE;
-			final int end = Math.min(start + MAX_PAGE_SIZE, products.size());
+			final int end = Math.min(start + MAX_PAGE_SIZE, productSize);
 			
 			// Get the subList for current page.
 			final List<LimitShopProductHolder> productList = products.subList(start, end);

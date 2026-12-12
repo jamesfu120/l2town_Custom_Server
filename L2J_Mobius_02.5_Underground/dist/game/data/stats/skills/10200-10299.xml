@@ -8954,7 +8954,12 @@
 			<value level="3">103</value>
 			<value level="4">105</value>
 		</magicLevel>
-		<mpConsume>1178</mpConsume>
+		<mpConsume>
+			<value level="1">1178</value>
+			<value level="2">1195</value>
+			<value level="3">1213</value>
+			<value level="4">1231</value>
+		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
@@ -9730,7 +9735,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>58</mpConsume>
+		<mpInitialConsume>58</mpInitialConsume>
 		<effects>
 			<effect name="DamOverTime">
 				<power>30</power>

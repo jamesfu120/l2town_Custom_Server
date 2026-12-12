@@ -39,7 +39,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ShopPreviewInfo;
 
 /**
- ** @author Gnacik
+ * Handles the client request to preview an item's statistics and appearance.<br>
+ * This packet is typically sent when a player interacts with a shop or a merchant.<br>
+ * It allows the server to return {@code ShopPreviewInfo} containing relevant data for the selected item.
+ * @author Gnacik
  */
 public class RequestPreviewItem extends ClientPacket
 {
@@ -138,7 +141,7 @@ public class RequestPreviewItem extends ClientPacket
 		final WorldObject target = player.getTarget();
 		if (!player.isGM() && ((target == null // No target (i.e. GM Shop)
 		) || !((target instanceof Merchant)) // Target not a merchant
-			|| !player.isInsideRadius2D(target, Npc.INTERACTION_DISTANCE) // Distance is too far
+			|| !player.isInsideRadius3D(target, Npc.INTERACTION_DISTANCE) // Distance is too far
 		))
 		{
 			return;

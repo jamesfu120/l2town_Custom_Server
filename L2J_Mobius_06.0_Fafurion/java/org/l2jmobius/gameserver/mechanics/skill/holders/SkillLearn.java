@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class manages the logic for learning new skills.<br>
+ * It handles the requirements and conditions necessary for a character to acquire a {@code Skill}.
  * @author Zoey76
  */
 public class SkillLearn
@@ -54,8 +56,9 @@ public class SkillLearn
 	private final int _pointsRequired;
 	
 	/**
-	 * Constructor for SkillLearn.
-	 * @param set the set with the SkillLearn data.
+	 * Creates a new {@code SkillLearn} instance using the provided data.<br>
+	 * This constructor populates all internal fields from a {@code StatSet}.
+	 * @param set The {@code StatSet} containing the skill configuration data.
 	 */
 	public SkillLearn(StatSet set)
 	{
@@ -76,7 +79,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the name of this skill.
+	 * Retrieves the name of the skill.
+	 * @return the {@code String} name of the skill.
 	 */
 	public String getName()
 	{
@@ -84,7 +88,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the ID of this skill.
+	 * Retrieves the unique identifier for the skill.<br>
+	 * This value corresponds to the ID defined in the game data.
+	 * @return the {@code int} ID of the skill.
 	 */
 	public int getSkillId()
 	{
@@ -92,7 +98,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the level of this skill.
+	 * Retrieves the current level of the skill.
+	 * @return the integer value representing the skill level.
 	 */
 	public int getSkillLevel()
 	{
@@ -100,7 +107,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the minimum level required to acquire this skill.
+	 * Retrieves the level required to obtain this skill.
+	 * @return the integer value of the required level.
 	 */
 	public int getGetLevel()
 	{
@@ -108,7 +116,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the minimum level of a character dual class required to acquire this skill.
+	 * Retrieves the level required for dual class skills.<br>
+	 * This value is used to determine if a skill can be learned via dual classing.
+	 * @return the dual class level as an {@code int}.
 	 */
 	public int getDualClassLevel()
 	{
@@ -116,7 +126,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the amount of SP/Clan Reputation to acquire this skill.
+	 * Retrieves the Skill Points required to level up this skill.
+	 * @return the amount of {@code long} points needed for a level increase.
 	 */
 	public long getLevelUpSp()
 	{
@@ -124,7 +135,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return {@code true} if the skill is auto-get, this skill is automatically delivered.
+	 * Checks if the skill is automatically acquired.
+	 * @return {@code true} if the skill is auto-acquired, {@code false} otherwise.
 	 */
 	public boolean isAutoGet()
 	{
@@ -132,7 +144,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the set with the item holders required to acquire this skill.
+	 * Retrieves the set of items needed to learn this skill.
+	 * @return a {@code Set} containing all required {@code ItemHolder} objects.
 	 */
 	public Set<ItemHolder> getRequiredItems()
 	{
@@ -140,8 +153,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * Adds a required item holder to learn this skill.
-	 * @param item the required item holder.
+	 * Adds a new item to the list of required items.<br>
+	 * This method updates the internal set of {@code ItemHolder} objects.
+	 * @param item the {@code ItemHolder} to add
 	 */
 	public void addRequiredItem(ItemHolder item)
 	{
@@ -149,7 +163,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return a set with the races that can acquire this skill.
+	 * Retrieves the set of races associated with this skill.
+	 * @return a {@code Set} containing all {@code Race} types.
 	 */
 	public Set<Race> getRaces()
 	{
@@ -157,8 +172,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * Adds a required race to learn this skill.
-	 * @param race the required race.
+	 * Adds a specific race to the set of allowed races.<br>
+	 * This updates the internal collection used by {@code SkillLearn}.
+	 * @param race the {@code Race} to add
 	 */
 	public void addRace(Race race)
 	{
@@ -166,7 +182,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the set of skill holders required to acquire this skill.
+	 * Retrieves the set of skills required to learn this skill.
+	 * @return a {@code Set} containing all necessary {@code SkillHolder} objects.
 	 */
 	public Set<SkillHolder> getPreReqSkills()
 	{
@@ -174,8 +191,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * Adds a required skill holder to learn this skill.
-	 * @param skill the required skill holder.
+	 * Adds a new prerequisite skill to the requirements list.<br>
+	 * This method updates the internal set of skills needed to learn this one.
+	 * @param skill The {@code SkillHolder} object representing the required skill.
 	 */
 	public void addPreReqSkill(SkillHolder skill)
 	{
@@ -183,7 +201,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return the social class required to get this skill.
+	 * Retrieves the {@code SocialClass} associated with this skill.
+	 * @return the {@code SocialClass} of the skill.
 	 */
 	public SocialClass getSocialClass()
 	{
@@ -191,8 +210,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * Sets the social class if hasn't been set before.
-	 * @param socialClass the social class to set.
+	 * Sets the {@code SocialClass} for this skill.<br>
+	 * This value is only assigned if the current value is {@code null}.
+	 * @param socialClass The {@code SocialClass} to assign.
 	 */
 	public void setSocialClass(SocialClass socialClass)
 	{
@@ -203,7 +223,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return {@code true} if this skill is a Residence skill.
+	 * Checks if the skill is a residential skill.<br>
+	 * Returns {@code true} if it is a residence skill, otherwise returns {@code false}.
+	 * @return the residential status of the skill.
 	 */
 	public boolean isResidencialSkill()
 	{
@@ -211,7 +233,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return a set with the Ids where this skill is available.
+	 * Retrieves the set of residence identifiers associated with this skill.
+	 * @return a {@code Set<Integer>} containing the residence IDs.
 	 */
 	public Set<Integer> getResidenceIds()
 	{
@@ -219,8 +242,9 @@ public class SkillLearn
 	}
 	
 	/**
-	 * Adds a required residence Id.
-	 * @param id the residence Id to add.
+	 * Adds a new residence identifier to the set of allowed residences.<br>
+	 * This method updates the internal collection used by {@code isResidencialSkill}.
+	 * @param id The unique identifier for the residence.
 	 */
 	public void addResidenceId(Integer id)
 	{
@@ -228,7 +252,8 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return {@code true} if this skill is learned from Npc.
+	 * Checks if the skill is learned by an NPC.
+	 * @return {@code true} if the skill is learned by an NPC, {@code false} otherwise.
 	 */
 	public boolean isLearnedByNpc()
 	{
@@ -236,43 +261,77 @@ public class SkillLearn
 	}
 	
 	/**
-	 * @return {@code true} if this skill is learned by Forgotten Scroll.
+	 * Checks if the skill is learned by a Free Soul.
+	 * @return {@code true} if the skill is learned by a Free Soul, {@code false} otherwise.
 	 */
 	public boolean isLearnedByFS()
 	{
 		return _learnedByFS;
 	}
 	
+	/**
+	 * Adds a skill ID to the set of skills that must be removed.<br>
+	 * This method updates the internal collection of restricted skills.
+	 * @param skillId The unique identifier for the skill to remove.
+	 */
 	public void addRemoveSkills(int skillId)
 	{
 		_removeSkills.add(skillId);
 	}
 	
+	/**
+	 * Retrieves the set of skills that are removed when this skill is learned.
+	 * @return a {@code Set<Integer>} containing the IDs of the removed skills.
+	 */
 	public Set<Integer> getRemoveSkills()
 	{
 		return _removeSkills;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the skill tree.<br>
+	 * This value determines which category the skill belongs to.
+	 * @return the {@code int} ID of the skill tree.
+	 */
 	public int getTreeId()
 	{
 		return _treeId;
 	}
 	
+	/**
+	 * Retrieves the row index of the skill.<br>
+	 * This value is used to determine the position within a skill tree.
+	 * @return the current row as an {@code int}.
+	 */
 	public int getRow()
 	{
 		return _row;
 	}
 	
+	/**
+	 * Retrieves the column index of the skill.<br>
+	 * This value is used to determine the position within a skill tree.
+	 * @return the current column as an {@code int}.
+	 */
 	public int getColumn()
 	{
 		return _column;
 	}
 	
+	/**
+	 * Retrieves the number of points needed to learn this skill.
+	 * @return the amount of required points as an {@code int}.
+	 */
 	public int getPointsRequired()
 	{
 		return _pointsRequired;
 	}
 	
+	/**
+	 * Returns a string representation of the {@code SkillLearn} data.<br>
+	 * This includes the skill name, tree coordinates, and required points.
+	 * @return A formatted string containing the skill details.
+	 */
 	@Override
 	public String toString()
 	{

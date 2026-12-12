@@ -875,6 +875,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2628" name="Letter of Kash" type="EtcItem">
 		<!-- Kash's introduction letter. Take this letter to Martien in Town of Giran. -->
@@ -887,6 +888,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2629" name="Watcher's 1st Eye" type="EtcItem">
 		<!-- Item obtained from the monster, Gorr. Take this to Martien in Town of Giran. -->
@@ -899,6 +901,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2630" name="Watcher's 1st Eye" type="EtcItem">
 		<!-- Item obtained from the monster Baraham. Show this to Raldo and... -->
@@ -911,6 +914,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2631" name="Scroll of Shyslassys" type="EtcItem">
 		<!-- Ancient scroll obtained by slaying Shyslassys. Take this to Kash in the Town of Dion. -->
@@ -923,6 +927,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2632" name="Broken Key" type="EtcItem">
 		<!-- Key obtained by slaying Shyslassys. This key is needed in order to open the Chest of Shyslassys. -->
@@ -935,6 +940,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2633" name="Mark of Duty" type="EtcItem">
 		<!-- Mark given to those who have passed the Trial of Duty. Item for class transfer. -->
@@ -947,6 +953,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2634" name="Letter of Dustin" type="EtcItem">
 		<!-- Letter given by Dustin. Deliver the letter to Grand Master Hannavalt in Town of Giran. -->
@@ -959,6 +966,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2635" name="Knight's Tear" type="EtcItem">
 		<!-- Obtained from the Spirit of Sir Herod. Take this to Sir Aaron Tanford. -->
@@ -971,6 +979,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2636" name="Mirror of Orpic" type="EtcItem">
 		<!-- This is needed in order to speak with the Spirit Of Sir Talianus. Use this to defeat the Hangman Tree. -->
@@ -983,6 +992,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2637" name="Tear of Confession" type="EtcItem">
 		<!-- Obtained from the Spirit Of Sir Talianus. Take this to Sir Kiel Nighthawk. -->
@@ -995,6 +1005,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2638" name="Report Piece" type="EtcItem">
 		<!-- You may obtain this by hunting Strains and Ghouls. Gather 10 pieces and put them together to create Talianus' report. -->
@@ -1007,6 +1018,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2639" name="Report of Sir Talianus" type="EtcItem">
 		<!-- The completed report. After speaking with Sir Kiel Nighthawk, deliver the report to the Spirit Of Sir Talianus. -->
@@ -1019,6 +1031,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2640" name="Tear of Loyalty" type="EtcItem">
 		<!-- This item can be obtained from Isael Silvershadow. Take it to Priest Dustin. -->
@@ -1031,6 +1044,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2641" name="Militas Article" type="EtcItem">
 		<!-- You can receive this item when you catch a Leto Lizardman. Collect 20 of them and take them to Isael Silvershadow. -->
@@ -1043,6 +1057,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2642" name="Saint's Ash Urn" type="EtcItem">
 		<!-- Object received from Priest Dustin. Deliver this to Sir Windawood. -->
@@ -1055,6 +1070,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2643" name="Athebaldt's Skull" type="EtcItem">
 		<!-- You can obtain this item from a Breka Orc Prefect. Take it to Priest Dustin along with Athebaldt's ribs and Athebaldt's shin. -->
@@ -1067,6 +1083,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2644" name="Athebaldt's Ribs" type="EtcItem">
 		<!-- You can obtain this item from a Breka Orc Prefect. Take it to Priest Dustin along with Athebaldt's skull and Athebaldt's shin. -->
@@ -1079,6 +1096,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2645" name="Athebaldt's Shin" type="EtcItem">
 		<!-- You can obtain this item from a Breka Orc Prefect. Take it to Priest Dustin along with Athebaldt's ribs and Athebaldt's skull. -->
@@ -1091,6 +1109,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2646" name="Letter of Windawood" type="EtcItem">
 		<!-- Letter received from Sir Colin Windawood. Show this to Priest Dustin. -->
@@ -1103,6 +1122,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2647" name="Dufner's Letter" type="EtcItem">
 		<!-- Letter sent from Master Dufner to Master Terry in the Town of Dion. -->
@@ -1115,6 +1135,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2648" name="Terry's 1st Order" type="EtcItem">
 		<!-- Investigate the Neer Crawler Berserkers of the Execution Grounds. -->
@@ -1127,6 +1148,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2649" name="Terry's 1st Order" type="EtcItem">
 		<!-- Investigate the Ol Mahum Captain, Turek Orc Prefect, Ant Captain and Turak Bugbear Warrior. -->
@@ -1139,6 +1161,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2650" name="Terry's Letter" type="EtcItem">
 		<!-- Letter sent by Master Terry to Weapon Merchant Viktor of Hunters Village. -->
@@ -1151,6 +1174,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2651" name="Viktor's Letter" type="EtcItem">
 		<!-- Letter sent by Trader Viktor to Master Terry in the Town of Dion. The letter Has Terry's seal. -->
@@ -1163,6 +1187,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2652" name="Hawkeye's Letter" type="EtcItem">
 		<!-- Letter sent by Hawkeye to Trader Viktor of the Hunter's Village. -->
@@ -1175,6 +1200,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2653" name="Mysterious Spirit Ore" type="EtcItem">
 		<!-- Mysterious Spirit Ore obtained after slaying Neer Crawler Berserkers. Take this to Master Terry. -->
@@ -1187,6 +1213,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2654" name="Ol Mahum Spirit Ore" type="EtcItem">
 		<!-- Mysterious Spirit Ore obtained after slaying the Ol Mahum Captain. Take this to Master Terry. -->
@@ -1199,6 +1226,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2655" name="Turek Spirit Ore" type="EtcItem">
 		<!-- Mysterious Spirit Ore obtained after slaying the Turek Orc Prefect. Take this to Master Terry. -->
@@ -1211,6 +1239,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2656" name="Ant Spirit Ore" type="EtcItem">
 		<!-- Mysterious Spirit Ore obtained after slaying the Ant Captain. Take this to Master Terry. -->
@@ -1223,6 +1252,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2657" name="Turak Bugbear Spirit Ore" type="EtcItem">
 		<!-- Mysterious Spirit Ore obtained after slaying the Turak Bugbear Warrior. Take this to Master Terry. -->
@@ -1235,6 +1265,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2658" name="Terry's Box" type="EtcItem">
 		<!-- Chest containing the mysterious Spirit Ore. Take this to Weapon Merchant Viktor of the Hunters Village. -->
@@ -1247,6 +1278,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2659" name="Viktor's Request" type="EtcItem">
 		<!-- Request issued by Trader Viktor. "Please gather 10 Medusa Scales. -->
@@ -1259,6 +1291,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2660" name="Medusa Scales" type="EtcItem">
 		<!-- The scales of the Medusa. Gather 10 of these and take them to Weapon Merchant Viktor. -->
@@ -1271,6 +1304,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2661" name="Dark Bezoar" type="EtcItem">
 		<!-- Strange Spirit Ore obtained from the bodies of mutant species. They seem to be related to Shilen, the goddess of death. -->
@@ -1283,6 +1317,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2662" name="Analysis Request" type="EtcItem">
 		<!-- Request letter sent to Magister Marina of the Ivory Tower from Weapon Merchant. The letter asks Marina to analyze the Abyss Spirit Ore. -->
@@ -1295,6 +1330,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2663" name="Marina's Letter" type="EtcItem">
 		<!-- Letter sent by Magister Marina to Blacksmith Brunon of the Dwarven Village. -->
@@ -1307,6 +1343,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2664" name="Experiment Tools" type="EtcItem">
 		<!-- ExperiMental tools crafted by Blacksmith Brunon. Deliver these to Magister Marina of the Ivory Tower. -->
@@ -1319,6 +1356,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2665" name="Analysis Result" type="EtcItem">
 		<!-- Document where Magister Marina Has organized the analyzed results of the Abyss Spirit Ore. Deliver this to Master Terry in the Town of Dion. -->
@@ -1331,6 +1369,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2666" name="Terry's 1st Order" type="EtcItem">
 		<!-- Master Terry's orders. The orders give instructions to come back for the next task after reaching level 36. -->
@@ -1343,6 +1382,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2667" name="Host List" type="EtcItem">
 		<!-- List of the bezoar hosts. "Marsh Stakato Drone, Breka Orc Prefect, Ant Warrior Captain, Leto Lizardman Warrior. -->
@@ -1355,6 +1395,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2668" name="Dark Bezoar" type="EtcItem">
 		<!-- The dark bezoar retrieved from the body of a Marsh Stakato Drone. Take this to Master Terry. -->
@@ -1367,6 +1408,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2669" name="Dark Bezoar" type="EtcItem">
 		<!-- The Spirit Ore retrieved from the body of the Breka Orc Prefect. Take this to Master Terry. -->
@@ -1379,6 +1421,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2670" name="Dark Bezoar" type="EtcItem">
 		<!-- The Spirit Ore retrieved from the body of the Ant Warrior Captain. Take this to Master Terry. -->
@@ -1391,6 +1434,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2671" name="Dark Bezoar" type="EtcItem">
 		<!-- The Spirit Ore retrieved from the body of the Leto Lizardman Warrior. Take this to Master Terry. -->
@@ -1403,6 +1447,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2672" name="Terry's Report" type="EtcItem">
 		<!-- Report detailing information about the Spirit Ore incident. Take this to Master Dufner of Town of Giran. -->
@@ -1415,6 +1460,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2673" name="Mark of Seeker" type="EtcItem">
 		<!-- Mark given to those who have passed the Trial of the Seeker. Class transfer related item. -->
@@ -1427,6 +1473,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2674" name="Mark of Scholar" type="EtcItem">
 		<!-- Mark given to those who have passed the Trial of the Scholar. Class transfer related item. -->
@@ -1439,6 +1486,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2675" name="Mirien's 1st Badge" type="EtcItem">
 		<!-- A badge given by Magister Mirien while giving orders to complete High Priest Sylvain's request. -->
@@ -1451,6 +1499,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2676" name="Mirien's 1st Badge" type="EtcItem">
 		<!-- A badge given by Magister Mirien while giving orders to complete Grand Magister Jurek's request. -->
@@ -1463,6 +1512,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2677" name="Mirien's 1st Badge" type="EtcItem">
 		<!-- A badge given by Magister Mirien when giving orders to complete Elder Cronos' request. -->
@@ -1475,6 +1525,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2678" name="Mirien's Instruction" type="EtcItem">
 		<!-- Note that contains Magister Mirien's instructions. The note gives instructions to come back for the next task after reaching level 36. -->
@@ -1487,6 +1538,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2679" name="Maria's Letter" type="EtcItem">
 		<!-- Letter sent by Maria to Captain Lucas in the Town of Dion. -->
@@ -1499,6 +1551,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2680" name="Maria's Letter" type="EtcItem">
 		<!-- Letter sent by Maria to Astrologer Creta of the village of Floran. -->
@@ -1511,6 +1564,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2681" name="Lucas' Letter" type="EtcItem">
 		<!-- Letter sent by Captain Lucas in the Town of Dion to Maria. -->
@@ -1523,6 +1577,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2682" name="Lucilla's Handbag" type="EtcItem">
 		<!-- The handbag left by Maria's friend Lucillas on the night of the theft. Take this to Astrologer Creta. -->
@@ -1535,6 +1590,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2683" name="Creta's 1st Letter" type="EtcItem">
 		<!-- Letter sent by the Astrologer Creta to Maria in the Town of Dion. -->
@@ -1547,6 +1603,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2684" name="Creta's Painting1" type="EtcItem">
 		<!-- Painting by Astrologer Creta. It contains a shadow presumed to be that of the thief. Take this to Maria. -->
@@ -1559,6 +1616,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2685" name="Creta's Painting1" type="EtcItem">
 		<!-- Painting by Astrologer Creta. It contains a shadow presumed to be that of the thief. Take this to Captain Lucas. -->
@@ -1571,6 +1629,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2686" name="Creta's Painting1" type="EtcItem">
 		<!-- Painting painted by Astrologer Creta. The shadow in the painting is that of a Leto lizardman warrior. -->
@@ -1583,6 +1642,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2687" name="Brown Scroll Scrap" type="EtcItem">
 		<!-- Scrap of a scroll that contains directions on how to create the crystal of purity. Gather 5 of these and take them to Maria. -->
@@ -1595,6 +1655,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2688" name="Crystal of Purity" type="EtcItem">
 		<!-- Crystal used to purify the earth. Take this to High Priest Sylvain in the Town of Dion. -->
@@ -1607,6 +1668,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2689" name="High Priest's Badge" type="EtcItem">
 		<!-- A badge received from High Priest Sylvain. Proof given to those who are carrying out the orders of the High Priest. -->
@@ -1619,6 +1681,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2690" name="Grand Magister's Badge" type="EtcItem">
 		<!-- A badge received from Grand Magister Jurek. Proof given to those who are carrying out the orders of the Grand Magister. -->
@@ -1631,6 +1694,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2691" name="Crono's Badge" type="EtcItem">
 		<!-- A badge received from Elder Cronos. This signifies proof that someone is carrying out orders from Elder Cronos. -->
@@ -1643,6 +1707,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2692" name="Sylvain's Letter" type="EtcItem">
 		<!-- High Priest Sylvain's letter. Take this to Maria in the Town of Dion. -->
@@ -1655,6 +1720,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2693" name="Mark of Sylvain" type="EtcItem">
 		<!-- Mark given to those who have passed High Priest Sylvain's test. Take this to Magister Mirien in the Town of Dion. -->
@@ -1667,6 +1733,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2694" name="Jurek's List" type="EtcItem">
 		<!-- The list of evil creatures that Grand Magister Jurek asked you to investigate: Monster eye destroyer, Breka orc shaman, and shackle. -->
@@ -1679,6 +1746,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2695" name="Monster Eye Destroyer's Skin" type="EtcItem">
 		<!-- Beamer's skin. Gather 5 of these and take them to Grand Magister Jurek of Town of Giran. -->
@@ -1691,6 +1759,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2696" name="Shaman's Necklace" type="EtcItem">
 		<!-- A Breka orc shaman's necklace. Gather 5 of these and take them to Grand Magister Jurek in Town of Giran. -->
@@ -1703,6 +1772,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2697" name="Shackle's Scalp" type="EtcItem">
 		<!-- Skin of the shackle's head. Gather 2 of these and take them to Grand Magister Jurek of Town of Giran. -->
@@ -1715,6 +1785,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2698" name="Mark of Jurek" type="EtcItem">
 		<!-- Mark given to those who have passed Grand Magister Jurek's test. Take this to Magister Mirien in the Town of Dion. -->
@@ -1727,6 +1798,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2699" name="Cronos Letter" type="EtcItem">
 		<!-- Letter sent by Elder Cronos to Magister Dieter in the Town of Giran. -->
@@ -1739,5 +1811,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

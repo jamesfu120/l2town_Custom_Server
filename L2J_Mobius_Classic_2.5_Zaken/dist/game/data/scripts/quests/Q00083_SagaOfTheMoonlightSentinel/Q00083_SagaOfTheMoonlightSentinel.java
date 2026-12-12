@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Moonlight Sentinel (83)
  * @author QuangNguyen
  */
 public class Q00083_SagaOfTheMoonlightSentinel extends Quest

@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMissionIn
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMissionRewardCount;
 
 /**
+ * This class handles daily missions that are triggered by a player's level changes.<br>
+ * It listens for {@code OnPlayerLevelChanged} events to update the progress of specific missions.
  * @author Sdw, Mobius
  */
 public class LevelDailyMissionHandler extends AbstractDailyMissionHandler
@@ -40,6 +42,12 @@ public class LevelDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _level;
 	private final boolean _dualclass;
 	
+	/**
+	 * Creates a new instance of {@code LevelDailyMissionHandler}.<br>
+	 * This constructor initializes the handler using data from a {@code DailyMissionDataHolder}.<br>
+	 * It sets the required level and dual-class status for the mission.
+	 * @param holder The data holder containing the mission parameters.
+	 */
 	public LevelDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -47,12 +55,24 @@ public class LevelDailyMissionHandler extends AbstractDailyMissionHandler
 		_dualclass = holder.isDualClassOnly();
 	}
 	
+	/**
+	 * Sets up the necessary event listeners for this handler.<br>
+	 * It registers a listener to detect when a {@code Player} level changes.<br>
+	 * This method should be called during the initialization phase.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Players().addListener(new ConsumerEventListener(this, EventType.ON_PLAYER_LEVEL_CHANGED, (OnPlayerLevelChanged event) -> onPlayerLevelChanged(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is available for a specific player.<br>
+	 * It verifies the player's level and dual-class status.<br>
+	 * If requirements are met, it updates the mission status to {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -80,18 +100,35 @@ public class LevelDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Checks if this mission is a level up type.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the mission is a level up mission.
+	 */
 	@Override
 	public boolean isLevelUpMission()
 	{
 		return true;
 	}
 	
+	/**
+	 * Returns the required level for this daily mission.<br>
+	 * This value is used to check if a {@code Player} meets the requirements.
+	 * @param player The {@code Player} object to check.
+	 * @return The integer value of the required level.
+	 */
 	@Override
 	public int getProgress(Player player)
 	{
 		return _level;
 	}
 	
+	/**
+	 * This method handles the logic when a player's level changes.<br>
+	 * It checks if the player meets the required level and dual-class status.<br>
+	 * If requirements are met, it updates the mission status to {@code AVAILABLE}.
+	 * @param event The {@code OnPlayerLevelChanged} event containing the player data.
+	 */
 	private void onPlayerLevelChanged(OnPlayerLevelChanged event)
 	{
 		final Player player = event.getPlayer();

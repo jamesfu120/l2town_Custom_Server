@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13699" level="1" /> <!-- Check Kokko's Egg -->
 		</skills>
@@ -25,6 +26,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45904" min="1" max="1" chance="100" /> <!-- Pippi's Shirt -->
 			<item id="45906" min="1" max="1" chance="100" /> <!-- Pippi's Belt -->
@@ -41,6 +43,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45903" min="1" max="1" chance="100" /> <!-- Apocalypse Weapon Pack Coupon -->
 			<item id="45905" min="1" max="1" chance="100" /> <!-- Kokko's Shirt -->
@@ -135,6 +138,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18270" level="1" /> <!-- Apocalypse Shaper - Focus -->
 		</skills>
@@ -147,6 +151,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18271" level="1" /> <!-- Apocalypse Cutter - Focus -->
 		</skills>
@@ -159,6 +164,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18272" level="1" /> <!-- Apocalypse Slasher - Focus -->
 		</skills>
@@ -171,6 +177,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18273" level="1" /> <!-- Apocalypse Avenger - Focus -->
 		</skills>
@@ -183,6 +190,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18274" level="1" /> <!-- Apocalypse Fighter - Focus -->
 		</skills>
@@ -195,6 +203,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18275" level="1" /> <!-- Apocalypse Stormer - Damage Up -->
 		</skills>
@@ -207,6 +216,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18276" level="1" /> <!-- Apocalypse Thrower - Focus -->
 		</skills>
@@ -219,6 +229,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18277" level="1" /> <!-- Apocalypse Guardian - Focus -->
 		</skills>
@@ -231,6 +242,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18278" level="1" /> <!-- Apocalypse Buster - Acumen -->
 		</skills>
@@ -243,6 +255,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18279" level="1" /> <!-- Apocalypse Caster - Acumen -->
 		</skills>
@@ -255,6 +268,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18280" level="1" /> <!-- Apocalypse Retributer - Acumen -->
 		</skills>
@@ -267,6 +281,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18281" level="1" /> <!-- Apocalypse Dual Swords - Damage Up -->
 		</skills>
@@ -279,6 +294,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18282" level="1" /> <!-- Apocalypse Dual Daggers - Focus -->
 		</skills>
@@ -291,6 +307,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18283" level="1" /> <!-- Apocalypse Dual Blunt Weapons - Damage Up -->
 		</skills>
@@ -306,6 +323,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -326,6 +344,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -346,6 +365,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -366,6 +386,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -386,6 +407,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -406,6 +428,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -426,6 +449,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -610,6 +634,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18358" level="1" /> <!-- Dimensional Hero's Supply Box -->
 		</skills>
@@ -626,6 +651,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9513" level="1" /> <!-- Draco's Health Potion -->
 		</skills>

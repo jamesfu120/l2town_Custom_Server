@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -55,7 +59,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author GodKratos
+ * Manages the core logic and lifecycle of the Olympiad game mode.<br>
+ * This class handles match progression, participant rules, and rewards for {@code Player} entities.
+ * @author GodKratos, Mobius
  */
 class OlympiadGame
 {
@@ -98,6 +104,14 @@ class OlympiadGame
 	private SystemMessage _sm2;
 	private SystemMessage _sm3;
 	
+	/**
+	 * Initializes a new {@code OlympiadGame} instance.<br>
+	 * This constructor sets up the game state and assigns players to the match.<br>
+	 * If the provided list is null or fails initialization, the game is marked as aborted.
+	 * @param id The unique identifier for the stadium.
+	 * @param type The {@code CompetitionType} of the match.
+	 * @param list A {@code List} containing the two participating {@code Player} objects.
+	 */
 	protected OlympiadGame(int id, CompetitionType type, List<Player> list)
 	{
 		_aborted = false;
@@ -138,11 +152,20 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Checks if the current olympiad game has been aborted.
+	 * @return {@code true} if the game was aborted, {@code false} otherwise.
+	 */
 	public boolean isAborted()
 	{
 		return _aborted;
 	}
 	
+	/**
+	 * Resets all player related data for the current game.<br>
+	 * This method sets internal variables like {@code _playerOne}, {@code _playerTwo}, and {@code _players} to {@code null}.<br>
+	 * It also clears names and IDs back to their default values.
+	 */
 	protected void clearPlayers()
 	{
 		_playerOne = null;
@@ -154,6 +177,12 @@ class OlympiadGame
 		_playerTwoID = 0;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} disconnects during an active game.<br>
+	 * It updates the disconnection status for either {@code _playerOne} or {@code _playerTwo}.<br>
+	 * This only occurs if the game has already started.
+	 * @param player The {@code Player} who disconnected from the server.
+	 */
 	protected void handleDisconnect(Player player)
 	{
 		if (_gamestarted)
@@ -169,6 +198,16 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Creates a new {@code Spawn} object at the specified coordinates.<br>
+	 * This method initializes the spawn with a specific NPC template.<br>
+	 * It adds the spawn to the global {@code SpawnTable}.
+	 * @param xPos The X coordinate for the spawn position.
+	 * @param yPos The Y coordinate for the spawn position.
+	 * @param zPos The Z coordinate for the spawn position.
+	 * @param npcId The unique identifier of the NPC template to use.
+	 * @return The created {@code Spawn} object, or {@code null} if an error occurs.
+	 */
 	public Spawn SpawnBuffer(int xPos, int yPos, int zPos, int npcId)
 	{
 		final NpcTemplate template = NpcData.getInstance().getTemplate(npcId);
@@ -191,6 +230,11 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Cleans up player states and effects for the competition.<br>
+	 * This method removes buffs, stops active casts, and resets health resources.<br>
+	 * It also handles summons, party memberships, and skill restrictions.
+	 */
 	protected void removals()
 	{
 		if (_aborted)
@@ -251,12 +295,12 @@ class OlympiadGame
 				}
 				
 				// stop any cubic that has been given by other player.
-				player.stopCubicsByOthers();
+				player.getCubicList().stopByOthers();
 				
 				// Remove player from his party
-				if (player.getParty() != null)
+				final Party party = player.getParty();
+				if (party != null)
 				{
-					final Party party = player.getParty();
 					party.removePartyMember(player, null);
 				}
 				
@@ -285,6 +329,7 @@ class OlympiadGame
 					if (skill.getReuseDelay() <= 900000)
 					{
 						player.enableSkill(skill);
+						player.removeTimeStamp(skill);
 					}
 				}
 				
@@ -298,6 +343,12 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Moves the players to their respective positions in the arena.<br>
+	 * Checks if both players are online and active before teleporting.<br>
+	 * Sets the game state and sends necessary packets to the clients.
+	 * @return {@code true} if the players were successfully moved, or {@code false} otherwise.
+	 */
 	protected boolean portPlayersToArena()
 	{
 		final boolean _playerOneCrash = ((_playerOne == null) || _playerOneDisconnected);
@@ -336,13 +387,13 @@ class OlympiadGame
 			
 			_gamestarted = true;
 			
-			_playerOne.setInstanceId(0);
-			_playerOne.teleToLocation(_stadiumPort[0] + 900, _stadiumPort[1], _stadiumPort[2], false);
-			_playerTwo.setInstanceId(0);
-			_playerTwo.teleToLocation(_stadiumPort[0] - 900, _stadiumPort[1], _stadiumPort[2], false);
+			_playerOne.setInstanceById(0);
+			_playerOne.teleToLocation(_stadiumPort[0] + 900, _stadiumPort[1], _stadiumPort[2], 0, false);
+			_playerTwo.setInstanceById(0);
+			_playerTwo.teleToLocation(_stadiumPort[0] - 900, _stadiumPort[1], _stadiumPort[2], 0, false);
 			
-			_playerOne.sendPacket(new ExOlympiadMode(2));
-			_playerTwo.sendPacket(new ExOlympiadMode(2));
+			_playerOne.sendPacket(new ExOlympiadMode(OlympiadMode.RED));
+			_playerTwo.sendPacket(new ExOlympiadMode(OlympiadMode.RED));
 			
 			_playerOne.setInOlympiadMode(true);
 			_playerOne.setOlympiadStart(false);
@@ -363,6 +414,11 @@ class OlympiadGame
 		return true;
 	}
 	
+	/**
+	 * Removes active effects and charges from all players in the game.<br>
+	 * Resets Agathion IDs to {@code 0}.<br>
+	 * Stops all effects on any active summons.
+	 */
 	protected void cleanEffects()
 	{
 		if ((_playerOne == null) || (_playerTwo == null))
@@ -399,21 +455,31 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Teleports the players back to their original locations.<br>
+	 * Sends a match end packet to both participants.<br>
+	 * This method is called after an olympiad match concludes.
+	 */
 	protected void portPlayersBack()
 	{
 		if (_playerOne != null)
 		{
 			_playerOne.sendPacket(ExOlympiadMatchEnd.STATIC_PACKET);
-			_playerOne.teleToLocation(x1, y1, z1, true);
+			_playerOne.teleToLocation(x1, y1, z1, 0, true);
 		}
 		
 		if (_playerTwo != null)
 		{
 			_playerTwo.sendPacket(ExOlympiadMatchEnd.STATIC_PACKET);
-			_playerTwo.teleToLocation(x2, y2, z2, true);
+			_playerTwo.teleToLocation(x2, y2, z2, 0, true);
 		}
 	}
 	
+	/**
+	 * Resets the status of all players after an olympiad match.<br>
+	 * This method restores health, mana, and CP for players in stadia.<br>
+	 * It also clears olympiad modes and restores hero skills.
+	 */
 	protected void PlayersStatusBack()
 	{
 		for (Player player : _players)
@@ -442,7 +508,7 @@ class OlympiadGame
 				player.setOlympiadStart(false);
 				player.setOlympiadSide(-1);
 				player.setOlympiadGameId(-1);
-				player.sendPacket(new ExOlympiadMode(0));
+				player.sendPacket(new ExOlympiadMode(OlympiadMode.NONE));
 				
 				// Add Hero Skills
 				if (player.isHero())
@@ -467,6 +533,12 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Checks if the olympiad match has reached a conclusion.<br>
+	 * This method returns {@code true} if the game is aborted or if either player has disconnected.<br>
+	 * It also returns {@code true} if one of the players has zero health points.
+	 * @return {@code true} if there is a winner or the match ended, {@code false} otherwise.
+	 */
 	protected boolean haveWinner()
 	{
 		if (_aborted || (_playerOne == null) || (_playerTwo == null) || _playerOneDisconnected || _playerTwoDisconnected)
@@ -504,6 +576,12 @@ class OlympiadGame
 		return (playerTwoHp <= 0) || (playerOneHp <= 0);
 	}
 	
+	/**
+	 * Validates the outcome of an Olympiad match.<br>
+	 * This method checks if a player defaulted or crashed during the game.<br>
+	 * It updates the {@code StatSet} for both players based on the result.<br>
+	 * It also handles point distribution and broadcasts system messages to the players.
+	 */
 	protected void validateWinner()
 	{
 		if (_aborted)
@@ -874,20 +952,8 @@ class OlympiadGame
 			
 			_sm = new SystemMessage(SystemMessageId.THE_GAME_ENDED_IN_A_TIE);
 			broadcastMessage(_sm, true);
-			final int pointOneDiff = Math.min(playerOnePoints / 5, OlympiadConfig.OLYMPIAD_MAX_POINTS);
-			final int pointTwoDiff = Math.min(playerTwoPoints / 5, OlympiadConfig.OLYMPIAD_MAX_POINTS);
-			playerOneStat.set(POINTS, playerOnePoints - pointOneDiff);
-			playerTwoStat.set(POINTS, playerTwoPoints - pointTwoDiff);
 			playerOneStat.set(COMP_DRAWN, playerOneDrawn + 1);
 			playerTwoStat.set(COMP_DRAWN, playerTwoDrawn + 1);
-			_sm2 = new SystemMessage(SystemMessageId.S1_HAS_LOST_S2_OLYMPIAD_POINTS);
-			_sm2.addString(_playerOneName);
-			_sm2.addInt(pointOneDiff);
-			broadcastMessage(_sm2, false);
-			_sm3 = new SystemMessage(SystemMessageId.S1_HAS_LOST_S2_OLYMPIAD_POINTS);
-			_sm3.addString(_playerTwoName);
-			_sm3.addInt(pointTwoDiff);
-			broadcastMessage(_sm3, false);
 		}
 		
 		playerOneStat.set(COMP_DONE, playerOnePlayed + 1);
@@ -941,6 +1007,13 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Initializes the start of a competition.<br>
+	 * Sets the start time and broadcasts a system message to all players.<br>
+	 * Updates the olympiad status for every player in the game.<br>
+	 * Returns {@code true} if the start was successful, or {@code false} if the game was aborted or an error occurred.
+	 * @return {@code true} if the competition started successfully; {@code false} otherwise.
+	 */
 	protected boolean makeCompetitionStart()
 	{
 		_startTime = System.currentTimeMillis();
@@ -970,6 +1043,13 @@ class OlympiadGame
 		return true;
 	}
 	
+	/**
+	 * Adds a specific amount of damage to one of the players in the match.<br>
+	 * This method checks if the target player is not invincible before updating their total damage.<br>
+	 * It tracks damage for both {@code _playerOne} and {@code _playerTwo}.
+	 * @param player The {@code Player} receiving the damage.
+	 * @param damage The amount of damage to add.
+	 */
 	protected void addDamage(Player player, int damage)
 	{
 		if ((_playerOne == null) || (_playerTwo == null))
@@ -993,11 +1073,22 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Retrieves the display title for the current match.<br>
+	 * It combines the names of both players into a single string.
+	 * @return A {@code String} containing the formatted player names.
+	 */
 	protected String getTitle()
 	{
 		return _playerOneName + " / " + _playerTwoName;
 	}
 	
+	/**
+	 * Retrieves the list of players currently in the game.<br>
+	 * This method converts the internal player collection into a {@code Player[]} array.<br>
+	 * It returns {@code null} if no players are present.
+	 * @return an array of {@code Player} objects, or {@code null} if empty.
+	 */
 	protected Player[] getPlayers()
 	{
 		if ((_players == null) || _players.isEmpty())
@@ -1011,6 +1102,12 @@ class OlympiadGame
 		return players;
 	}
 	
+	/**
+	 * Sends a {@code SystemMessage} to the players in this game.<br>
+	 * If {@code toAll} is {@code true}, it also sends the message to spectators.
+	 * @param sm The {@code SystemMessage} to be sent.
+	 * @param toAll Whether to include spectators in the broadcast.
+	 */
 	protected void broadcastMessage(SystemMessage sm, boolean toAll)
 	{
 		for (Player player : _players)
@@ -1033,6 +1130,11 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Sends a global announcement to all players.<br>
+	 * This method notifies everyone that an Olympiad match is about to start.<br>
+	 * It identifies the specific game type and stadium ID used for the match.
+	 */
 	protected void announceGame()
 	{
 		String gameType = null;
@@ -1060,6 +1162,19 @@ class OlympiadGame
 		}
 	}
 	
+	/**
+	 * Saves the results of an olympiad fight to the database.<br>
+	 * This method inserts a new record into the {@code olympiad_fights} table.<br>
+	 * It handles all necessary data including player IDs, classes, and timing information.
+	 * @param playerOne The unique identifier for the first player.
+	 * @param playerTwo The unique identifier for the second player.
+	 * @param playerOneClass The class ID of the first player.
+	 * @param playerTwoClass The class ID of the second player.
+	 * @param winner The unique identifier of the winning player.
+	 * @param startTime The timestamp when the fight began.
+	 * @param fightTime The total duration of the fight in milliseconds.
+	 * @param classed A flag indicating if the match was a classed competition.
+	 */
 	protected void saveResults(int playerOne, int playerTwo, int playerOneClass, int playerTwoClass, int winner, long startTime, long fightTime, int classed)
 	{
 		try (Connection con = DatabaseFactory.getConnection();

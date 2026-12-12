@@ -23,11 +23,17 @@ package org.l2jmobius.gameserver.entity.actor.instance;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
+/**
+ * Represents a trainer NPC that provides specific services to players.<br>
+ * This class handles the logic for training interactions within an instance.
+ */
 public class Trainer extends Folk
 {
 	/**
-	 * Creates a trainer.
-	 * @param template the trainer NPC template
+	 * Creates a new instance of a {@code Trainer}.<br>
+	 * This constructor initializes the trainer using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Trainer}.
+	 * @param template The {@code NpcTemplate} used to create this trainer.
 	 */
 	public Trainer(NpcTemplate template)
 	{
@@ -35,6 +41,13 @@ public class Trainer extends Folk
 		setInstanceType(InstanceType.Trainer);
 	}
 	
+	/**
+	 * Retrieves the file path for a specific trainer HTML page.<br>
+	 * It constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{

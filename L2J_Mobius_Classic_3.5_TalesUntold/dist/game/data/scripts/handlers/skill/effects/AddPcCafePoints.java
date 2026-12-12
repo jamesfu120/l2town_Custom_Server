@@ -31,24 +31,45 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Increase PcCafe points permanently.
+ * This class handles the permanent increase of {@code PcCafe} points for a player.<br>
+ * It is triggered as an effect when a specific skill or action is performed.
  * @author NasSeKa
  */
 public class AddPcCafePoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This method initializes the effect with specific point values.<br>
+	 * It extracts the amount from the provided {@code StatSet}.<br>
+	 * The default value is set to {@code 0} if no amount is found.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public AddPcCafePoints(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method updates the player's PcCafe points and sends a notification.<br>
+	 * It only executes if the {@code effected} creature is a {@code Player}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

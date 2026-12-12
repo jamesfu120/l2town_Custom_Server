@@ -129,7 +129,6 @@
 		<mpConsume>59</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
 		<soulMaxConsumeCount>1</soulMaxConsumeCount>
-		<trait>DISARM</trait>
 		<effects>
 			<effect name="Disarm" />
 		</effects>
@@ -161,12 +160,12 @@
 		<mpConsume>
 			<value level="1">146</value>
 			<value level="2">150</value>
-			<value level="3">154</value>
+			<value level="3">153</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">37</value>
 			<value level="2">38</value>
-			<value level="3">38</value>
+			<value level="3">39</value>
 		</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
@@ -827,7 +826,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="DamageBlock">
 				<type>BLOCK_HP</type>
@@ -1453,6 +1452,7 @@
 		<magicLevel>99</magicLevel>
 		<reuseDelay>40000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="5968" toLevel="2" name="Rapid Shot">
 		<!-- Temporarily increases Atk. Spd. when using a bow. -->
@@ -2075,12 +2075,12 @@
 		<mpConsume>
 			<value level="1">68</value>
 			<value level="2">70</value>
-			<value level="3">74</value>
+			<value level="3">73</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">17</value>
 			<value level="2">18</value>
-			<value level="3">18</value>
+			<value level="3">19</value>
 		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
@@ -2139,6 +2139,7 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
+		<trait>HATE</trait>
 	</skill>
 	<skill id="5993" toLevel="1" name="Command of Anchor">
 		<!-- When receiving damage, the character's target is cancelled, and they cannot use skills. -->

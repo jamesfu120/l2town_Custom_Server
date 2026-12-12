@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.taskmanagers.DecayTaskManager;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Hellbound Slaves AI.
+ * This class defines the artificial intelligence behavior for {@code Slaves} in the Hellbound area.<br>
+ * It handles how these entities interact with players and other monsters within their environment.
  * @author DS
  */
 public class Slaves extends Script
@@ -47,12 +48,22 @@ public class Slaves extends Script
 	// Misc
 	private static final int TRUST_REWARD = 10;
 	
+	/**
+	 * Initializes the {@code Slaves} script.<br>
+	 * Registers the required spawn and kill IDs for the masters.
+	 */
 	public Slaves()
 	{
 		addSpawnId(MASTERS);
 		addKillId(MASTERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the monster's minion settings based on the current level.<br>
+	 * It also sets a specific kill delay for the monster.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -60,6 +71,14 @@ public class Slaves extends Script
 		npc.asMonster().setOnKillDelay(1000);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the behavior of slaves after their master dies.<br>
+	 * Slaves will stop attacking and move to a specific location.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon A boolean indicating if the kill was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -79,7 +98,8 @@ public class Slaves extends Script
 					slave.abortAttack();
 					slave.abortCast();
 					slave.broadcastSay(ChatType.NPC_GENERAL, "Thank you for saving me from the clutches of evil!");
-					if ((HellboundEngine.getInstance().getLevel() >= 1) && (HellboundEngine.getInstance().getLevel() <= 2))
+					final int level = HellboundEngine.getInstance().getLevel();
+					if ((level >= 1) && (level <= 2))
 					{
 						HellboundEngine.getInstance().updateTrust(TRUST_REWARD, false);
 					}

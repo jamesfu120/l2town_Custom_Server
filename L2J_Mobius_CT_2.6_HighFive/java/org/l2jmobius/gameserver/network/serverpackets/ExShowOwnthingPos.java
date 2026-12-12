@@ -19,18 +19,26 @@ package org.l2jmobius.gameserver.network.serverpackets;
 import java.util.Collection;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.TerritoryWarManager;
 import org.l2jmobius.gameserver.mechanics.siege.TerritoryWard;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the position of the player's own object.<br>
+ * It helps synchronize the visual location of an entity for the local user.
  * @author Gigiikun
  */
 public class ExShowOwnthingPos extends ServerPacket
 {
 	public static final ExShowOwnthingPos STATIC_PACKET = new ExShowOwnthingPos();
 	
+	/**
+	 * Private constructor for the {@code ExShowOwnthingPos} packet.<br>
+	 * This prevents other classes from creating new instances of this packet.
+	 */
 	private ExShowOwnthingPos()
 	{
 	}
@@ -48,15 +56,17 @@ public class ExShowOwnthingPos extends ServerPacket
 				buffer.writeInt(ward.getTerritoryId());
 				if (ward.getNpc() != null)
 				{
-					buffer.writeInt(ward.getNpc().getX());
-					buffer.writeInt(ward.getNpc().getY());
-					buffer.writeInt(ward.getNpc().getZ());
+					final Npc npc = ward.getNpc();
+					buffer.writeInt(npc.getX());
+					buffer.writeInt(npc.getY());
+					buffer.writeInt(npc.getZ());
 				}
 				else if (ward.getPlayer() != null)
 				{
-					buffer.writeInt(ward.getPlayer().getX());
-					buffer.writeInt(ward.getPlayer().getY());
-					buffer.writeInt(ward.getPlayer().getZ());
+					final Player player = ward.getPlayer();
+					buffer.writeInt(player.getX());
+					buffer.writeInt(player.getY());
+					buffer.writeInt(player.getZ());
 				}
 				else
 				{

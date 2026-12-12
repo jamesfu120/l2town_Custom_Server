@@ -401,6 +401,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49598" min="1" max="1" chance="100" /> <!-- Blue Talisman - P. Crit. - 1-hour -->
 		</capsuled_items>
@@ -416,6 +417,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49599" min="1" max="1" chance="100" /> <!-- Blue Talisman - P. Atk. - 1-hour -->
 		</capsuled_items>
@@ -431,6 +433,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49600" min="1" max="1" chance="100" /> <!-- Blue Talisman - P. Def. - 1-hour -->
 		</capsuled_items>
@@ -446,6 +449,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49601" min="1" max="1" chance="100" /> <!-- Blue Talisman - P. Skill Evasion - 1-hour -->
 		</capsuled_items>
@@ -461,6 +465,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49602" min="1" max="1" chance="100" /> <!-- Blue Talisman - M. Skill Critical Rate - 1-hour -->
 		</capsuled_items>
@@ -476,6 +481,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49603" min="1" max="1" chance="100" /> <!-- Blue Talisman - M. Atk. - 1-hour -->
 		</capsuled_items>
@@ -491,6 +497,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49604" min="1" max="1" chance="100" /> <!-- Blue Talisman - M. Def. - 1-hour -->
 		</capsuled_items>
@@ -506,6 +513,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49605" min="1" max="1" chance="100" /> <!-- Blue Talisman - M. Skill Evasion - 1-hour -->
 		</capsuled_items>
@@ -521,6 +529,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49606" min="1" max="1" chance="100" /> <!-- Blue Talisman - Max HP - 1-hour -->
 		</capsuled_items>
@@ -536,6 +545,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49607" min="1" max="1" chance="100" /> <!-- Blue Talisman - Max MP - 1-hour -->
 		</capsuled_items>
@@ -551,6 +561,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49608" min="1" max="1" chance="100" /> <!-- Grey Talisman - Guard - 1-hour -->
 		</capsuled_items>
@@ -566,6 +577,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49609" min="1" max="1" chance="100" /> <!-- Grey Talisman - Denial - 1-hour -->
 		</capsuled_items>
@@ -581,6 +593,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49610" min="1" max="1" chance="100" /> <!-- Grey Talisman - Benefaction - 1-hour -->
 		</capsuled_items>
@@ -596,6 +609,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49611" min="1" max="1" chance="100" /> <!-- Grey Talisman - Block - 1-hour -->
 		</capsuled_items>
@@ -611,6 +625,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49612" min="1" max="1" chance="100" /> <!-- Grey Talisman - Gravity - 1-hour -->
 		</capsuled_items>
@@ -626,6 +641,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49613" min="1" max="1" chance="100" /> <!-- Grey Talisman - Bond - 1-hour -->
 		</capsuled_items>
@@ -641,6 +657,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49614" min="1" max="1" chance="100" /> <!-- White Talisman - P. Crit. - 1-hour -->
 		</capsuled_items>
@@ -656,6 +673,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49615" min="1" max="1" chance="100" /> <!-- White Talisman - P. Atk. - 1-hour -->
 		</capsuled_items>
@@ -671,6 +689,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49616" min="1" max="1" chance="100" /> <!-- White Talisman - P. Def. - 1-hour -->
 		</capsuled_items>
@@ -686,6 +705,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49617" min="1" max="1" chance="100" /> <!-- White Talisman - P. Skill Evasion - 1-hour -->
 		</capsuled_items>
@@ -701,6 +721,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49618" min="1" max="1" chance="100" /> <!-- White Talisman - M. Skill Critical Rate - 1-hour -->
 		</capsuled_items>
@@ -716,6 +737,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49619" min="1" max="1" chance="100" /> <!-- White Talisman - M. Atk. - 1-hour -->
 		</capsuled_items>
@@ -731,6 +753,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49620" min="1" max="1" chance="100" /> <!-- White Talisman - M. Def. - 1-hour -->
 		</capsuled_items>
@@ -746,6 +769,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49621" min="1" max="1" chance="100" /> <!-- White Talisman - M. Skill Evasion - 1-hour -->
 		</capsuled_items>
@@ -761,6 +785,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49622" min="1" max="1" chance="100" /> <!-- White Talisman - Max HP - 1-hour -->
 		</capsuled_items>
@@ -776,6 +801,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49623" min="1" max="1" chance="100" /> <!-- White Talisman - Max MP - 1-hour -->
 		</capsuled_items>
@@ -791,6 +817,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49624" min="1" max="1" chance="100" /> <!-- Yellow Talisman - Guard - 1-hour -->
 		</capsuled_items>
@@ -806,6 +833,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49625" min="1" max="1" chance="100" /> <!-- Yellow Talisman - Denial - 1-hour -->
 		</capsuled_items>
@@ -821,6 +849,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49626" min="1" max="1" chance="100" /> <!-- Yellow Talisman - Benefaction - 1-hour -->
 		</capsuled_items>
@@ -836,6 +865,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49627" min="1" max="1" chance="100" /> <!-- Yellow Talisman - Block - 1-hour -->
 		</capsuled_items>
@@ -851,6 +881,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49628" min="1" max="1" chance="100" /> <!-- Yellow Talisman - Gravity - 1-hour -->
 		</capsuled_items>
@@ -866,6 +897,7 @@
 		<set name="time" val="60" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49629" min="1" max="1" chance="100" /> <!-- Yellow Talisman - Bond - 1-hour -->
 		</capsuled_items>
@@ -882,6 +914,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="NicknameColor" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49663" name="Special HP Recovery Potion" type="EtcItem">
 		<!-- Momentarily recovers 500 HP. If HP is full, CP is recovered. -->
@@ -891,6 +924,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39123" level="1" /> <!-- Maliss' HP Recovery Potion -->
+		</skills>
 	</item>
 	<item id="49664" name="B-grade Weapon Pack" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -899,6 +936,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39125" level="1" /> <!-- B-grade Weapon Pack -->
 		</skills>
@@ -910,6 +948,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39127" level="1" /> <!-- B-grade Armor Pack -->
 		</skills>
@@ -921,6 +960,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39129" level="1" /> <!-- B-grade Accessory Pack -->
 		</skills>
@@ -932,6 +972,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39124" level="1" /> <!-- C-grade Weapon Supply Box -->
 		</skills>
@@ -943,6 +984,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39126" level="1" /> <!-- C-grade Armor Pack -->
 		</skills>
@@ -954,6 +996,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39128" level="1" /> <!-- C-grade Accessory Pack -->
 		</skills>
@@ -967,6 +1010,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92788" min="1" max="1" chance="5.263158" /> <!-- Pata Blade -->
 			<item id="92789" min="1" max="1" chance="5.263158" /> <!-- Great Sword Blade -->
@@ -998,6 +1042,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92767" min="1" max="1" chance="2.5" /> <!-- Doom Shield Fragment -->
 			<item id="92755" min="1" max="1" chance="2.5" /> <!-- Zubei's Breastplate Part -->
@@ -1050,6 +1095,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92687" min="1" max="1" chance="9.090909" /> <!-- Samurai Long Sword Blade -->
 			<item id="92688" min="1" max="1" chance="9.090909" /> <!-- Deadman's Staff Head -->
@@ -1073,6 +1119,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92571" min="1" max="1" chance="3.846154" /> <!-- Theca Leather Armor Pattern -->
 			<item id="92572" min="1" max="1" chance="3.846154" /> <!-- Theca Leather Gaiter Fragment -->
@@ -1130,6 +1177,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49534" min="1" max="1" chance="100" /> <!-- Hero's Cube - 7-day -->
 		</capsuled_items>
@@ -1232,6 +1280,7 @@
 		<set name="icon" val="icon.high_energy_condense_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49683" name="Talisman of Baium" type="Armor">
 		<!-- <Properties>. P. Atk. +284. M. Atk. +392. M. Damage Resistance +10%. Skill Power +5%. Resistance to All Weapons +5%. P. Critical Rate +20. M. Skill Critical Rate +20. MP Consumption -5%. Skill Cooldown -3%. STR/ INT +1. DEX/ WIT +1. CON/ MEN +1. Required level: 60+. Effects of two identical talismans do not stack. -->
@@ -1264,18 +1313,20 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49685" name="Powerless Energy of Insolence" type="EtcItem">
 		<!-- Energy of Insolence was unused for too long, so it lost its power. Can be sold to any grocer. -->
 		<set name="icon" val="icon.ensoul_sommon" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49686" name="Chic Silver Chapeau (Str+1 Int+1)" additionalName="30-day" type="Armor">
 		<!-- Available for 30 d. STR +1, INT +1. Enables the Chic Silver Chapeau: Teleport skill (cooldown: 2 h.). <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="BranchSys2.icon2.pi_silverchaperon" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="is_tradable" val="false" />
@@ -1287,7 +1338,7 @@
 		<!-- STR +1, INT +1. Enables the Chic Silver Chapeau: Teleport skill (cooldown: 2 h.). <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="BranchSys2.icon2.pi_silverchaperon" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="is_sellable" val="false" />
@@ -1303,6 +1354,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49686" min="1" max="1" chance="100" /> <!-- Chic Silver Chapeau (Str+1 Int+1) - 30-day -->
 		</capsuled_items>
@@ -1315,6 +1367,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39137" level="1" /> <!-- Chapeau Box -->
 		</skills>
@@ -1445,6 +1498,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49699" name="Master's Skill Book - 2nd Class" additionalName="Sealed" type="EtcItem">
 		<!-- Take it to Chief Caliburs to get all the skills for your character class and level. Required level: 45-60. -->
@@ -1455,5 +1509,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

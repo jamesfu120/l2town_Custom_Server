@@ -638,6 +638,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40669" level="1" /> <!-- Tower of Insolence's Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105243" name="Ancient Ruins' Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zones>. Vulcan's Furnace - World Hunting Zone. Antharas' Lair - World Hunting Zone. Frost Lord's Castle - World Hunting Zone. <font color=ff6666>Note!</font>. Required level: 80+. - Cooldown: 10 sec. -->
@@ -650,6 +653,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40670" level="1" /> <!-- Ancient Ruins' Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105244" name="Aztacan's Temple's Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Aztacan's Temple - World Hunting Zone. <font color=ff6666>Note!</font>. Required level: 76+. Cooldown: 10 sec. -->
@@ -662,6 +668,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40671" level="1" /> <!-- Aztacan's Temple's Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105245" name="Ironheart Fortress' Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Ironheart Fortress - World hunting zone. <font color=ff6666>Note!</font>. Required level: 90+. - Cooldown: 10 sec. -->
@@ -674,6 +683,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40672" level="1" /> <!-- Ironheart Fortress' Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105246" name="Water Dragon's Canyon's Time Stone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Prolongs your session zone's raid for 60 min. <Hunting zone>. Water Dragon's Canyon - World Hunting Zone. - Cooldown: 10 sec. -->
@@ -686,6 +698,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40673" level="1" /> <!-- Water Dragon's Canyon's Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105247" name="Glutinous Rice Flour (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Required for creating Bean Rice Cakes or Honey Rice Cakes through the special craft or for acquiring common craft points. -->
@@ -718,6 +733,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40674" level="1" /> <!-- Forgotten Garden's Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="105250" name="Time Stone Coupon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain a useful item of your choice. -->
@@ -1286,23 +1304,33 @@
 		<!-- A scroll for enchanting rare accessories. <font color=eeaa22>Enchanting is safe up to +1. Immortal Ring's enchanting is not safe even to +1.</font> -->
 		<set name="icon" val="icon.etc_scrl_of_ench_fallen_angel" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="40233" level="1" /> <!-- Scroll: Enchant Rare Accessories -->
+		</skills>
 	</item>
 	<item id="105291" name="Improved Scroll: Enchant Rare Accessories (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A scroll for enchanting rare accessories. <font color=eeaa22>Enchanting is safe up to +1.</font>. <font color=eeaa22>Up to +2, enchanting is random from +1 to +2. Success rate to +1 is 90%, to +2 - 10%.</font>. <font color=ff6666>Cannot be used with rare accessories enchanted to +3 or higher.</font>. <font color=ff6666>Cannot be used for mass enchanting. Additional enhancement effects cannot be used.</font> -->
 		<set name="icon" val="icon.etc_blessed_scrl_of_ench_fallen_angel" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<skills>
+			<skill id="40235" level="1" /> <!-- Improved Scroll: Enchant Rare Accessories -->
+		</skills>
 	</item>
 	<item id="105292" name="Kill Effect - Antharas' Energy" type="EtcItem">
 		<!-- A material for changing a kill effect. <font color=ff6666>Note!</font>. Can only be sold through the world trade. -->

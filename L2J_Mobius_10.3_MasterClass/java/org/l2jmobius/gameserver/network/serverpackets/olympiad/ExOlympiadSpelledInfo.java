@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about spells cast during an Olympiad event to the client.<br>
+ * It contains a list of {@code BuffInfo} objects associated with the active skills.
  * @author godson
  */
 public class ExOlympiadSpelledInfo extends ServerPacket
@@ -36,11 +38,21 @@ public class ExOlympiadSpelledInfo extends ServerPacket
 	private final List<BuffInfo> _effects = new ArrayList<>();
 	private final List<Skill> _effects2 = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExOlympiadSpelledInfo} packet for a specific player.<br>
+	 * This constructor initializes the packet with the unique ID of the provided {@code Player}.
+	 * @param player The {@code Player} object used to identify the target.
+	 */
 	public ExOlympiadSpelledInfo(Player player)
 	{
 		_playerId = player.getObjectId();
 	}
 	
+	/**
+	 * Adds a new {@code BuffInfo} object to the list of effects.<br>
+	 * This method updates the internal collection used for olympiad spells.
+	 * @param info The {@code BuffInfo} to be added.
+	 */
 	public void addSkill(BuffInfo info)
 	{
 		if ((info != null) && info.isInUse())
@@ -49,6 +61,11 @@ public class ExOlympiadSpelledInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Adds a {@code Skill} to the list of effects.<br>
+	 * This method updates the internal collection used for olympiad data.
+	 * @param skill The {@code Skill} object to be added.
+	 */
 	public void addSkill(Skill skill)
 	{
 		if (skill != null)
@@ -67,7 +84,7 @@ public class ExOlympiadSpelledInfo extends ServerPacket
 		{
 			buffer.writeInt(info.getSkill().getDisplayId());
 			buffer.writeShort(info.getSkill().getDisplayLevel());
-			buffer.writeShort(0); // Sub level
+			buffer.writeShort(info.getSkill().getSubLevel()); // Sub level
 			buffer.writeInt(info.getSkill().getAbnormalType().getClientId());
 			writeOptionalInt(info.getSkill().isAura() ? -1 : info.getTime(), buffer);
 		}
@@ -76,7 +93,7 @@ public class ExOlympiadSpelledInfo extends ServerPacket
 		{
 			buffer.writeInt(skill.getDisplayId());
 			buffer.writeShort(skill.getDisplayLevel());
-			buffer.writeShort(0); // Sub level
+			buffer.writeShort(skill.getSubLevel()); // Sub level
 			buffer.writeInt(skill.getAbnormalType().getClientId());
 			buffer.writeShort(-1);
 		}

@@ -19,12 +19,21 @@ package org.l2jmobius.gameserver.mechanics.html.formatters;
 import org.l2jmobius.gameserver.mechanics.html.IBypassFormatter;
 
 /**
+ * This class handles the formatting of bypass commands within HTML content.<br>
+ * It parses and processes specific bypass strings to ensure they are displayed correctly.
  * @author UnAfraid
  */
 public class BypassParserFormatter implements IBypassFormatter
 {
 	public static final BypassParserFormatter INSTANCE = new BypassParserFormatter();
 	
+	/**
+	 * This method formats a bypass string with its corresponding page number.<br>
+	 * It combines the {@code bypass} text and the {@code page} integer into one string.
+	 * @param bypass The original bypass message to format.
+	 * @param page The current page number of the bypass.
+	 * @return A formatted string containing both the bypass and the page.
+	 */
 	@Override
 	public String formatBypass(String bypass, int page)
 	{

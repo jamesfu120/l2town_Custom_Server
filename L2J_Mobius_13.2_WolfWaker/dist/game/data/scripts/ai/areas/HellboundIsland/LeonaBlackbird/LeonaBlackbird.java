@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
- * Leona Blackbird AI.
+ * This class defines the artificial intelligence behavior for the {@code LeonaBlackbird} NPC.<br>
+ * It handles the specific logic and actions for this entity within its designated area.
  * @author St3eT
  */
 public class LeonaBlackbird extends Script
@@ -30,6 +31,11 @@ public class LeonaBlackbird extends Script
 	// NPCs
 	private static final int LEONA = 31595; // Leona Blackbird
 	
+	/**
+	 * Initializes a new instance of the {@code LeonaBlackbird} class.<br>
+	 * This constructor registers the necessary IDs for the NPC.<br>
+	 * It sets up the starting NPC and talk events.
+	 */
 	public LeonaBlackbird()
 	{
 		addFirstTalkId(LEONA);
@@ -37,6 +43,14 @@ public class LeonaBlackbird extends Script
 		addStartNpc(LEONA);
 	}
 	
+	/**
+	 * Handles specific events for the {@code LeonaBlackbird} script.<br>
+	 * It processes HTML text requests and movie playback commands.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or null if no text is required.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -61,12 +75,24 @@ public class LeonaBlackbird extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code LeonaBlackbird} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new LeonaBlackbird();

@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about the state of a {@code Fence} in the Ex Colosseum.<br>
+ * It allows the client to update the visual representation of the fence based on its current status.
  * @author HorridoJoho
  */
 public class ExColosseumFenceInfo extends ServerPacket
@@ -35,11 +37,27 @@ public class ExColosseumFenceInfo extends ServerPacket
 	private final int _length;
 	private final int _clientState;
 	
+	/**
+	 * Creates a new {@code ExColosseumFenceInfo} packet from a {@code Fence} object.<br>
+	 * This constructor extracts all necessary data from the provided {@code Fence}.
+	 * @param fence The {@code Fence} instance to use for creating the packet.
+	 */
 	public ExColosseumFenceInfo(Fence fence)
 	{
 		this(fence.getObjectId(), fence.getX(), fence.getY(), fence.getZ(), fence.getWidth(), fence.getLength(), fence.getState());
 	}
 	
+	/**
+	 * Creates a new {@code ExColosseumFenceInfo} packet with specific coordinates and dimensions.<br>
+	 * This constructor initializes the fence data for network transmission.
+	 * @param objId The unique identifier of the object.
+	 * @param x The X coordinate of the fence.
+	 * @param y The Y coordinate of the fence.
+	 * @param z The Z coordinate of the fence.
+	 * @param width The width of the fence.
+	 * @param length The length of the fence.
+	 * @param state The current {@code FenceState} of the fence.
+	 */
 	public ExColosseumFenceInfo(int objId, double x, double y, double z, int width, int length, FenceState state)
 	{
 		_objId = objId;

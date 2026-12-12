@@ -42,6 +42,9 @@ import org.l2jmobius.gameserver.network.serverpackets.equipmentupgradenormal.ExU
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the data for normal equipment upgrades.<br>
+ * It parses configuration from XML files to define upgrade success rates and properties.<br>
+ * It provides the necessary information for the {@code EquipmentUpgradeNormalHolder} system.
  * @author Index
  */
 public class EquipmentUpgradeNormalData implements IXmlReader
@@ -52,11 +55,21 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 	private final Set<ItemHolder> _discount = new HashSet<>();
 	private int _commission;
 	
+	/**
+	 * This is the default constructor for {@code EquipmentUpgradeNormalData}.<br>
+	 * It initializes a new instance of the data class.<br>
+	 * It automatically calls the {@code load()} method to populate the data.
+	 */
 	protected EquipmentUpgradeNormalData()
 	{
 		load();
 	}
 	
+	/**
+	 * Reloads the equipment upgrade data from the configuration files.<br>
+	 * This method notifies all active {@code Player} objects of a failure.<br>
+	 * It then calls the {@code load()} method to refresh the internal state.
+	 */
 	public void reload()
 	{
 		for (Player player : World.getPlayers())
@@ -67,6 +80,11 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 		load();
 	}
 	
+	/**
+	 * Loads the equipment upgrade data from the XML file.<br>
+	 * This method initializes the commission, clears existing collections, and parses the datapack.<br>
+	 * It logs the number of upgrades and discounts loaded into memory.
+	 */
 	@Override
 	public void load()
 	{
@@ -86,6 +104,13 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate upgrade data.<br>
+	 * This method reads commission, discount, and upgrade details from the XML file.<br>
+	 * It populates the internal collection of {@code EquipmentUpgradeNormalHolder} objects.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} reference for the source XML file.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -113,17 +138,18 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 			final int id = headerSet.getInt("id");
 			final int type = headerSet.getInt("type");
 			final double chance = headerSet.getDouble("chance");
-			final long commission = _commission == 0 ? 0 : ((headerSet.getLong("commission") / 100) * _commission);
+			final long commission = _commission == 0 ? 0 : ((headerSet.getLong("commission") * _commission) / 100);
 			forEach(upgradeNode, "upgradeItem", upgradeItemNode ->
 			{
 				final StatSet initialSet = new StatSet(parseAttributes(upgradeItemNode));
 				initialItem.set(new ItemEnchantHolder(initialSet.getInt("id"), initialSet.getLong("count"), initialSet.getByte("enchantLevel")));
-				if (initialItem.get() == null)
+				final ItemEnchantHolder currentInitialItem = initialItem.get();
+				if (currentInitialItem == null)
 				{
 					LOGGER.warning(getClass().getSimpleName() + ": upgradeItem in file EquipmentUpgradeNormalData.xml for upgrade id " + id + " seems like broken!");
 				}
 				
-				if (initialItem.get().getCount() < 0)
+				if (currentInitialItem != null && currentInitialItem.getCount() < 0)
 				{
 					LOGGER.warning(getClass().getSimpleName() + ": upgradeItem -> item -> count in file EquipmentUpgradeNormalData.xml for upgrade id " + id + " cannot be less than 0!");
 				}
@@ -149,8 +175,9 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 			}));
 			forEach(upgradeNode, "bonus_items", bonusItemNode ->
 			{
-				bonusChance.set(new StatSet(parseAttributes(bonusItemNode)).getDouble("chance"));
-				if (bonusChance.get() < 0)
+				final double chanceVal = new StatSet(parseAttributes(bonusItemNode)).getDouble("chance");
+				bonusChance.set(chanceVal);
+				if (chanceVal < 0)
 				{
 					LOGGER.warning(getClass().getSimpleName() + ": bonus_items -> chance in file EquipmentUpgradeNormalData.xml for upgrade id " + id + " cannot be less than 0!");
 				}
@@ -161,14 +188,16 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 					bonusItems.get().add(new ItemEnchantHolder(successSet.getInt("id"), successSet.getLong("count"), successSet.getInt("enchantLevel")));
 				});
 			});
-			_upgrades.put(id, new EquipmentUpgradeNormalHolder(id, type, commission, chance, initialItem.get(), materialItems.get(), onSuccessItems.get(), onFailureItems.get(), bonusChance.get() == null ? 0 : bonusChance.get(), bonusItems.get()));
+			final Double finalBonusChance = bonusChance.get();
+			_upgrades.put(id, new EquipmentUpgradeNormalHolder(id, type, commission, chance, initialItem.get(), materialItems.get(), onSuccessItems.get(), onFailureItems.get(), finalBonusChance == null ? 0 : finalBonusChance, bonusItems.get()));
 		}));
 	}
 	
 	/**
-	 * Retrieves the {@link EquipmentUpgradeNormalHolder} associated with the specified upgrade ID.
-	 * @param id the unique identifier of the upgrade to retrieve
-	 * @return the {@link EquipmentUpgradeNormalHolder} for the specified ID, or {@code null} if no upgrade exists with that ID
+	 * Retrieves a specific upgrade based on its unique identifier.<br>
+	 * This method looks up the data in the internal map.
+	 * @param id The unique ID of the equipment upgrade to find.
+	 * @return The {@code EquipmentUpgradeNormalHolder} associated with the given ID, or {@code null} if not found.
 	 */
 	public EquipmentUpgradeNormalHolder getUpgrade(int id)
 	{
@@ -176,8 +205,9 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 	}
 	
 	/**
-	 * Returns a set of items that are available at a discount.
-	 * @return a {@link Set} of {@link ItemHolder} objects representing items with a discount
+	 * Retrieves the set of items that receive a discount.<br>
+	 * This method returns all {@code ItemHolder} objects currently marked for discounts.
+	 * @return A {@code Set} containing the discounted {@code ItemHolder} objects.
 	 */
 	public Set<ItemHolder> getDiscount()
 	{
@@ -185,14 +215,20 @@ public class EquipmentUpgradeNormalData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the commission rate applied to upgrades.
-	 * @return the commission rate as an integer
+	 * Retrieves the commission fee for equipment upgrades.<br>
+	 * This value is loaded from the configuration data.
+	 * @return The current commission amount as an {@code int}.
 	 */
 	public int getCommission()
 	{
 		return _commission;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code EquipmentUpgradeNormalData}.<br>
+	 * Use this method to access the global data for normal equipment upgrades.
+	 * @return The single instance of {@code EquipmentUpgradeNormalData}.
+	 */
 	public static EquipmentUpgradeNormalData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

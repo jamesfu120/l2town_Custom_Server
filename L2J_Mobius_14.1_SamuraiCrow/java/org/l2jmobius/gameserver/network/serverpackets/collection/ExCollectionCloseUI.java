@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to close the collection user interface.<br>
+ * It handles the UI state transition when a player finishes interacting with their collection.
  * @author Berezkin Nikolay
  */
 public class ExCollectionCloseUI extends ServerPacket

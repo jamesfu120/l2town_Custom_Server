@@ -96,6 +96,11 @@ public class Q10434_TheSealOfPunishmentSelMahumTrainingGrounds extends Quest
 			}
 			case "33841-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

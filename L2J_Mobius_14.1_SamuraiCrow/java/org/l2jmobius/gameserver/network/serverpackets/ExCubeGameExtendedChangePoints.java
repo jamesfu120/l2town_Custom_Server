@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the extended change points for the {@code ExCube} game system.<br>
+ * It synchronizes specific point updates between the server and the client.
  * @author mrTJO
  */
 public class ExCubeGameExtendedChangePoints extends ServerPacket
@@ -34,13 +36,14 @@ public class ExCubeGameExtendedChangePoints extends ServerPacket
 	private final int _playerPoints;
 	
 	/**
-	 * Update a Secret Point Counter (used by client when receive ExCubeGameEnd)
-	 * @param timeLeft Time Left before Minigame's End
-	 * @param bluePoints Current Blue Team Points
-	 * @param redPoints Current Blue Team points
-	 * @param isRedTeam Is Player from Red Team?
-	 * @param player Player Instance
-	 * @param playerPoints Current Player Points
+	 * Updates the Secret Point Counter for a specific player.<br>
+	 * This packet provides current game statistics during an ExCube game.
+	 * @param timeLeft The time remaining before the minigame ends.
+	 * @param bluePoints The current total points for the blue team.
+	 * @param redPoints The current total points for the red team.
+	 * @param isRedTeam Indicates if the player belongs to the red team.
+	 * @param player The {@code Player} instance receiving the update.
+	 * @param playerPoints The current points held by the specific player.
 	 */
 	public ExCubeGameExtendedChangePoints(int timeLeft, int bluePoints, int redPoints, boolean isRedTeam, Player player, int playerPoints)
 	{

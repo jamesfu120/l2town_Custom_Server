@@ -22,12 +22,23 @@ package org.l2jmobius.gameserver.data.holders;
 
 import org.l2jmobius.gameserver.data.enums.AbsorbCrystalType;
 
+/**
+ * This class holds the configuration data for leveling soul crystals.<br>
+ * It defines how different types of {@code AbsorbCrystalType} behave during the leveling process.
+ */
 public final class LevelingSoulCrystalInfo
 {
 	private final AbsorbCrystalType _absorbCrystalType;
 	private final boolean _isSkillNeeded;
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code LevelingSoulCrystalInfo} object.<br>
+	 * This constructor initializes the crystal type, skill requirement, and success chance.
+	 * @param absorbCrystalType The type of crystal to be absorbed.
+	 * @param isSkillNeeded Whether a specific skill is required for this action.
+	 * @param chance The numerical probability of success.
+	 */
 	public LevelingSoulCrystalInfo(AbsorbCrystalType absorbCrystalType, boolean isSkillNeeded, int chance)
 	{
 		_absorbCrystalType = absorbCrystalType;
@@ -35,16 +46,32 @@ public final class LevelingSoulCrystalInfo
 		_chance = chance;
 	}
 	
+	/**
+	 * Retrieves the type of crystal used for absorption.<br>
+	 * This method returns the {@code AbsorbCrystalType} associated with this object.
+	 * @return the {@code AbsorbCrystalType} of the soul crystal.
+	 */
 	public AbsorbCrystalType getAbsorbCrystalType()
 	{
 		return _absorbCrystalType;
 	}
 	
+	/**
+	 * Retrieves the success rate for this crystal.<br>
+	 * The value represents a percentage chance.
+	 * @return the {@code int} chance value.
+	 */
 	public int getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Checks if a specific skill is required for this crystal.<br>
+	 * Returns {@code true} if the skill is mandatory.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The status of whether a skill is needed.
+	 */
 	public boolean isSkillNeeded()
 	{
 		return _isSkillNeeded;

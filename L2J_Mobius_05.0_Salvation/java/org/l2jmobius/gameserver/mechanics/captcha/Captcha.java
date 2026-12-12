@@ -30,11 +30,12 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.CaptchaManager.PlayerData;
-import org.l2jmobius.gameserver.network.serverpackets.PledgeCrest;
 import org.l2jmobius.gameserver.util.DDSConverter;
 
+/**
+ * This class handles the generation and validation of visual CAPTCHA images.<br>
+ * It is used to verify that a {@code Player} is human rather than an automated bot.
+ */
 public class Captcha
 {
 	private static final char[] CAPTCHA_TEXT_POSSIBILITIES =
@@ -68,25 +69,20 @@ public class Captcha
 	char[] captchaText;
 	int captchaId;
 	
+	/**
+	 * Initializes a new instance of the {@code Captcha} class.<br>
+	 * This constructor sets up the default state for captcha generation.
+	 */
 	protected Captcha()
 	{
 	}
 	
-	public void generateCaptcha(PlayerData data, Player target)
-	{
-		final int cId = generateRandomCaptchaId();
-		final char[] cText = generateCaptchaText();
-		final BufferedImage image = generateCaptcha(cText);
-		final byte[] imageData = DDSConverter.convertToDDS(image).array();
-		
-		data.image = image;
-		final PledgeCrest packet = new PledgeCrest(cId, imageData);
-		target.sendPacket(packet);
-		
-		data.captchaId = cId;
-		data.captchaText = String.valueOf(cText);
-	}
-	
+	/**
+	 * Generates a list of unique captcha images.<br>
+	 * This method populates a map with 1000 distinct entries.<br>
+	 * It ensures that no two captchas share the same ID or text.
+	 * @return A {@code Map} containing the generated {@code ImageData}.
+	 */
 	public synchronized Map<Integer, ImageData> createImageList()
 	{
 		final Map<Integer, ImageData> imageMap = new ConcurrentHashMap<>();
@@ -102,13 +98,20 @@ public class Captcha
 			final ImageData dt = new ImageData();
 			dt.captchaID = captchaId;
 			dt.captchaText = String.valueOf(captchaText);
-			dt.image = generateCaptcha(captchaText);
+			// Convert once here, so nothing has to be converted while handing captchas out.
+			dt.ddsData = DDSConverter.convertToDDS(generateCaptcha(captchaText)).array();
 			imageMap.put(i, dt);
 		}
 		
 		return imageMap;
 	}
 	
+	/**
+	 * Generates a random sequence of characters for the captcha.<br>
+	 * It selects characters from a predefined set of possibilities.<br>
+	 * The length of the result is determined by {@code CAPTCHA_WORD_LENGTH}.
+	 * @return A {@code char[]} containing the generated captcha text.
+	 */
 	private static char[] generateCaptchaText()
 	{
 		final char[] text = new char[CAPTCHA_WORD_LENGTH];
@@ -120,11 +123,22 @@ public class Captcha
 		return text;
 	}
 	
+	/**
+	 * Generates a random unique identifier for a captcha.<br>
+	 * The value is chosen from the range between {@code 19000} and {@code 25000}.
+	 * @return The generated {@code int} id.
+	 */
 	private static int generateRandomCaptchaId()
 	{
 		return Rnd.get(CAPTCHA_MIN_ID, CAPTCHA_MAX_ID);
 	}
 	
+	/**
+	 * Creates a new {@code BufferedImage} containing a captcha image.<br>
+	 * The method draws the provided text with random rotations and noise circles.
+	 * @param text The array of characters to display in the captcha.
+	 * @return A {@code BufferedImage} object representing the generated captcha.
+	 */
 	public static BufferedImage generateCaptcha(char[] text)
 	{
 		final Color textColor = new Color(38, 213, 30);
@@ -182,7 +196,8 @@ public class Captcha
 			charGraphics.setFont(textFont);
 			
 			final int charX = (int) ((0.5 * charDim) - (0.5 * charWidth));
-			charGraphics.drawString(String.valueOf(characterToShow), charX, ((charDim - fontMetrics.getAscent()) / 2) + fontMetrics.getAscent());
+			final int ascent = fontMetrics.getAscent();
+			charGraphics.drawString(String.valueOf(characterToShow), charX, ((charDim - ascent) / 2) + ascent);
 			
 			final float x = (horizMargin + (spacePerChar * i)) - (charDim / 2.0f);
 			final int y = (height - charDim) / 2;
@@ -196,6 +211,11 @@ public class Captcha
 		return bufferedImage;
 	}
 	
+	/**
+	 * Provides the global instance of the {@code Captcha} class.<br>
+	 * This method follows the singleton pattern to ensure only one instance exists.
+	 * @return The single instance of {@code Captcha}.
+	 */
 	public static Captcha getInstance()
 	{
 		return SingletonHolder.INSTANCE;

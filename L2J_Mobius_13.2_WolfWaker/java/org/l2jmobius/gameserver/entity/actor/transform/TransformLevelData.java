@@ -23,6 +23,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class stores and manages the level-specific data for a {@code Transform}.<br>
+ * It provides a way to handle unique attributes or statistics based on the current level.<br>
+ * Use this class to define how transformations scale or change as they progress.
  * @author UnAfraid
  */
 public class TransformLevelData
@@ -31,6 +34,12 @@ public class TransformLevelData
 	private final double _levelMod;
 	private Map<Integer, Double> _stats;
 	
+	/**
+	 * Creates a new {@code TransformLevelData} object from a {@code StatSet}.<br>
+	 * This constructor extracts level and modifier values.<br>
+	 * It also populates the base stats for the transformation.
+	 * @param set The {@code StatSet} containing the required data.
+	 */
 	public TransformLevelData(StatSet set)
 	{
 		_level = set.getInt("val");
@@ -43,6 +52,13 @@ public class TransformLevelData
 		addStats(Stat.REGENERATE_CP_RATE, set.getDouble("cpRegen"));
 	}
 	
+	/**
+	 * Adds a specific value to the internal stats map.<br>
+	 * This method ensures the {@code _stats} map is initialized before adding data.<br>
+	 * It uses the {@code ordinal()} of the {@code Stat} as the key.
+	 * @param stat The {@code Stat} type to update.
+	 * @param value The numeric value to associate with the stat.
+	 */
 	private void addStats(Stat stat, double value)
 	{
 		if (_stats == null)
@@ -53,16 +69,33 @@ public class TransformLevelData
 		_stats.put(stat.ordinal(), value);
 	}
 	
+	/**
+	 * Retrieves the value of a specific statistic for this transform level.<br>
+	 * It returns a default value if the statistic is not found or if the stats map is null.
+	 * @param stat The {@code Stat} type to look up.
+	 * @param defaultValue The value to return if the requested {@code Stat} does not exist.
+	 * @return The double value of the specified {@code Stat}.
+	 */
 	public double getStats(Stat stat, double defaultValue)
 	{
 		return _stats == null ? defaultValue : _stats.getOrDefault(stat.ordinal(), defaultValue);
 	}
 	
+	/**
+	 * Retrieves the current level of the transform.<br>
+	 * This value is stored in the {@code _level} field.
+	 * @return The integer value representing the level.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the level modifier for this transform.<br>
+	 * This value is used to calculate scaling effects based on the current level.
+	 * @return The {@code double} value of the level modifier.
+	 */
 	public double getLevelMod()
 	{
 		return _levelMod;

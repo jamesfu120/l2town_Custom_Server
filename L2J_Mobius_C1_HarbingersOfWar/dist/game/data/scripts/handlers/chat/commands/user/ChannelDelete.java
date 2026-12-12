@@ -22,7 +22,9 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 
 /**
- * Channel Delete user command.
+ * Handles the {@code ChannelDelete} user command.<br>
+ * This class allows a player to delete a specific channel from their list.<br>
+ * It processes the request and updates the player's accessible channels.
  * @author Chris
  */
 public class ChannelDelete implements IUserCommandHandler
@@ -32,6 +34,14 @@ public class ChannelDelete implements IUserCommandHandler
 		93
 	};
 	
+	/**
+	 * Handles the command to delete a channel.<br>
+	 * This method checks if the {@code player} is the leader of a party in a command channel.<br>
+	 * If valid, it disbands the channel and sends a system message.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -52,6 +62,11 @@ public class ChannelDelete implements IUserCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

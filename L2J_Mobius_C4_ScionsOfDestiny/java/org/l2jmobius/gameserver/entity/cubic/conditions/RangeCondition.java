@@ -21,18 +21,33 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
 
 /**
- * Validates distance between cubic owner and target.
+ * Checks if a target entity is within a specific distance from a source point.<br>
+ * This {@code RangeCondition} is used to validate spatial proximity in cubic logic.
  * @author Sdw
  */
 public class RangeCondition implements ICubicCondition
 {
 	private final int _range;
 	
+	/**
+	 * Creates a new {@code RangeCondition} with a specific distance.<br>
+	 * This condition checks if an object is within the defined range.
+	 * @param range The maximum distance allowed for the condition.
+	 */
 	public RangeCondition(int range)
 	{
 		_range = range;
 	}
 	
+	/**
+	 * Checks if the {@code target} is within a specific range of the {@code owner}.<br>
+	 * This method calculates the 2D distance between the two entities.<br>
+	 * It returns {@code true} if the distance is less than or equal to the defined range.
+	 * @param cubic The current {@code Cubic} instance being processed.
+	 * @param owner The {@code Creature} that owns the effect.
+	 * @param target The {@code WorldObject} being checked for proximity.
+	 * @return {@code true} if the target is within range, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Cubic cubic, Creature owner, WorldObject target)
 	{

@@ -28,6 +28,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Merchant;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 
+/**
+ * Handles the bypass command for purchasing items from an NPC.<br>
+ * This class processes requests to interact with a {@code Merchant} entity.<br>
+ * It ensures that players can successfully complete transactions through specific bypass triggers.
+ */
 public class Buy implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -35,6 +40,16 @@ public class Buy implements IBypassHandler
 		"Buy"
 	};
 	
+	/**
+	 * Handles the command to open a purchase window.<br>
+	 * This method checks if the {@code target} is a {@code Merchant}.<br>
+	 * It parses the amount from the {@code command} string.<br>
+	 * If successful, it opens the shop for the {@code player}.
+	 * @param command The full command string sent by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the window was opened successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -64,6 +79,11 @@ public class Buy implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} objects containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

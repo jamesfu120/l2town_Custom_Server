@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.achievementbox.ExSteadyAllBoxUpdate;
 
 /**
+ * This packet is sent by the client to request loading a steady box.<br>
+ * It triggers the server to process and return the relevant steady box data.
  * @author Serenitty
  */
 public class RequestSteadyBoxLoad extends ClientPacket

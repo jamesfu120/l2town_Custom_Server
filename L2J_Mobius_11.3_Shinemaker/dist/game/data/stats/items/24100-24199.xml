@@ -834,6 +834,7 @@
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="21409" level="1" /> <!-- Summon Agathion Three-headed Dragon -->
@@ -851,6 +852,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26132" level="1" /> <!-- Daily Lucky Pack -->
 		</skills>
@@ -865,6 +867,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26133" level="1" /> <!-- Blessed Helios Pack -->
 		</skills>
@@ -878,6 +881,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26134" level="1" /> <!-- Blessed Eternal Pack -->
 		</skills>
@@ -957,6 +961,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<!-- <item id="24146" min="1" max="1" chance="8.333333333333334" /> Package: Top-grade Augmenting Stone - Not Available -->
 			<!-- <item id="24147" min="1" max="1" chance="8.333333333333334" /> Package: High-grade Augmenting Stone - Not Available -->
@@ -986,6 +991,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19447" min="1" max="1" chance="5.2631578947368425" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
 			<item id="19448" min="1" max="1" chance="5.2631578947368425" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -1022,6 +1028,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="23147" min="1" max="1" chance="7.142857142857143" /> <!-- Ghost Potion - Event -->
 			<item id="23346" min="1" max="1" chance="7.142857142857143" /> <!-- Letter Collector's Gift -->
@@ -1054,6 +1061,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="23989" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Virgo - Lv. 1 -->
 			<item id="23990" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Virgo - Lv. 2 -->
@@ -1076,6 +1084,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="23993" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Virgo - Lv. 5 -->
 			<item id="23994" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Virgo - Lv. 6 -->
@@ -1094,6 +1103,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26140" level="1" /> <!-- High-grade Agathion Virgo Box -->
 		</skills>
@@ -1110,6 +1120,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24001" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Capricorn - Lv. 1 -->
 			<item id="24002" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Capricorn - Lv. 2 -->
@@ -1132,6 +1143,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24005" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Capricorn - Lv. 5 -->
 			<item id="24006" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Capricorn - Lv. 6 -->
@@ -1150,6 +1162,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26143" level="1" /> <!-- High-grade Agathion Capricorn Box -->
 		</skills>
@@ -1166,6 +1179,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24013" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Libra - Lv. 1 -->
 			<item id="24014" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Libra - Lv. 2 -->
@@ -1188,6 +1202,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24017" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Libra - Lv. 5 -->
 			<item id="24018" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Libra - Lv. 6 -->
@@ -1206,6 +1221,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26146" level="1" /> <!-- High-grade Agathion Libra Box -->
 		</skills>
@@ -1222,6 +1238,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24025" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Aries - Lv. 1 -->
 			<item id="24026" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Aries - Lv. 2 -->
@@ -1244,6 +1261,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24029" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Aries - Lv. 5 -->
 			<item id="24030" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Aries - Lv. 6 -->
@@ -1262,6 +1280,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26149" level="1" /> <!-- High-grade Agathion Aries Box -->
 		</skills>
@@ -1278,6 +1297,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24037" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Taurus - Lv. 1 -->
 			<item id="24038" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Taurus - Lv. 2 -->
@@ -1300,6 +1320,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24041" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Taurus - Lv. 5 -->
 			<item id="24042" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Taurus - Lv. 6 -->
@@ -1318,6 +1339,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26152" level="1" /> <!-- High-grade Agathion Taurus Box -->
 		</skills>
@@ -1334,6 +1356,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24049" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Leo - Lv. 1 -->
 			<item id="24050" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Leo - Lv. 2 -->
@@ -1356,6 +1379,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24053" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Leo - Lv. 5 -->
 			<item id="24054" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Leo - Lv. 6 -->
@@ -1374,6 +1398,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26155" level="1" /> <!-- High-grade Agathion Leo Box -->
 		</skills>
@@ -1390,6 +1415,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24061" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Gemini - Lv. 1 -->
 			<item id="24062" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Gemini - Lv. 2 -->
@@ -1412,6 +1438,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24065" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Gemini - Lv. 5 -->
 			<item id="24066" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Gemini - Lv. 6 -->
@@ -1430,6 +1457,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26158" level="1" /> <!-- High-grade Agathion Gemini Box -->
 		</skills>
@@ -1446,6 +1474,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24073" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Scorpio - Lv. 1 -->
 			<item id="24074" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Scorpio - Lv. 2 -->
@@ -1468,6 +1497,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24077" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Scorpio - Lv. 5 -->
 			<item id="24078" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Scorpio - Lv. 6 -->
@@ -1486,6 +1516,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26161" level="1" /> <!-- High-grade Agathion Scorpio Box -->
 		</skills>
@@ -1502,6 +1533,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24085" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Aquarius - Lv. 1 -->
 			<item id="24086" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Aquarius - Lv. 2 -->
@@ -1524,6 +1556,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24089" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Aquarius - Lv. 5 -->
 			<item id="24090" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Aquarius - Lv. 6 -->
@@ -1543,6 +1576,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26164" level="1" /> <!-- High-grade Agathion Aquarius Box -->
 		</skills>
@@ -1559,6 +1593,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24097" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Pisces - Lv. 1 -->
 			<item id="24098" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Pisces - Lv. 2 -->
@@ -1581,6 +1616,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24101" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Pisces - Lv. 5 -->
 			<item id="24102" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Pisces - Lv. 6 -->
@@ -1599,6 +1635,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26167" level="1" /> <!-- High-grade Agathion Pisces Box -->
 		</skills>
@@ -1615,6 +1652,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24109" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Sagittarius - Lv. 1 -->
 			<item id="24110" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Sagittarius - Lv. 2 -->
@@ -1637,6 +1675,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24113" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Sagittarius - Lv. 5 -->
 			<item id="24114" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Sagittarius - Lv. 6 -->
@@ -1655,6 +1694,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26170" level="1" /> <!-- High-grade Agathion Sagittarius Box -->
 		</skills>
@@ -1671,6 +1711,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24121" min="1" max="1" chance="50" /> <!-- Agathion Summon Bracelet - Cancer - Lv. 1 -->
 			<item id="24122" min="1" max="1" chance="35" /> <!-- Agathion Summon Bracelet - Cancer - Lv. 2 -->
@@ -1693,6 +1734,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="24125" min="1" max="1" chance="90" /> <!-- Agathion Summon Bracelet - Cancer - Lv. 5 -->
 			<item id="24126" min="1" max="1" chance="10" /> <!-- Agathion Summon Bracelet - Cancer - Lv. 6 -->
@@ -1711,6 +1753,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26173" level="1" /> <!-- High-grade Agathion Cancer Box -->
 		</skills>
@@ -1727,6 +1770,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="26174" level="1" /> <!-- Easter Egg 2014 -->
 		</skills>

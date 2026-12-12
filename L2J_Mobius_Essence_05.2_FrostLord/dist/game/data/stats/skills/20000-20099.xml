@@ -76,7 +76,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>1</mpConsume>
+		<mpConsume>30</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>25000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -101,7 +102,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>70</magicLevel>
-		<mpConsume>1</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<effects>
 			<effect name="CriticalRate">

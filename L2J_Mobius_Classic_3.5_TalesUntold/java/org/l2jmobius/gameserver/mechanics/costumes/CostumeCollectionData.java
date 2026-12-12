@@ -31,6 +31,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * This class manages the data related to a player's costume collection.<br>
+ * It handles the retrieval and storage of costumes owned by a {@code Player}.
  * @author JoeAlisson, GolbergSoft
  */
 public class CostumeCollectionData
@@ -46,6 +48,14 @@ public class CostumeCollectionData
 	
 	public static final CostumeCollectionData DEFAULT = new CostumeCollectionData();
 	
+	/**
+	 * Creates a new {@code CostumeCollectionData} object.<br>
+	 * This method initializes the data using the provided player and costume details.
+	 * @param player The {@code Player} who owns the costume.
+	 * @param id The unique identifier for the costume.
+	 * @param reuseTime The time in seconds until the costume can be reused.
+	 * @return A new instance of {@code CostumeCollectionData}.
+	 */
 	public static CostumeCollectionData of(Player player, int id, int reuseTime)
 	{
 		final CostumeCollectionData collection = new CostumeCollectionData();
@@ -55,17 +65,32 @@ public class CostumeCollectionData
 		return collection;
 	}
 	
+	/**
+	 * Returns the unique identifier for this costume.<br>
+	 * This value corresponds to the {@code id} field in the database.
+	 * @return The integer ID of the costume.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Updates the current reuse time for this costume.<br>
+	 * It sets the new value to one second from the current time.<br>
+	 * This method then saves the updated value to the database.
+	 */
 	public void updateReuseTime()
 	{
 		_reuse = (int) Instant.now().plus(Duration.ofSeconds(1)).getEpochSecond();
 		updateReuseTimeInDB();
 	}
 	
+	/**
+	 * Updates the reuse time in the database.<br>
+	 * This method uses the {@code UPDATE_REUSE_TIME} query to save changes.<br>
+	 * It logs a warning if a {@code SQLException} occurs.
+	 */
 	private void updateReuseTimeInDB()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -82,11 +107,25 @@ public class CostumeCollectionData
 		}
 	}
 	
+	/**
+	 * Gets the remaining time until this costume can be reused.<br>
+	 * It calculates the difference between the reuse timestamp and the current time.<br>
+	 * The result will never be less than {@code 0}.
+	 * @return The number of seconds remaining until the costume is available.
+	 */
 	public int getReuseTime()
 	{
 		return (int) Math.max(0, _reuse - Instant.now().getEpochSecond());
 	}
 	
+	/**
+	 * Saves a new costume to the database.<br>
+	 * This method handles the insertion or update of costume data for a specific player.<br>
+	 * It logs a warning if a {@code SQLException} occurs during the process.
+	 * @param player The {@code Player} object who owns the costume.
+	 * @param id The unique identifier for the costume.
+	 * @param reuseTime The time in seconds before the costume can be reused.
+	 */
 	public static void createCostumeInDB(Player player, int id, int reuseTime)
 	{
 		try (Connection con = DatabaseFactory.getConnection();

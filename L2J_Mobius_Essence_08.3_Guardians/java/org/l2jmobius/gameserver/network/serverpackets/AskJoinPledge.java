@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to request permission to join a pledge.<br>
+ * It handles the initial communication for joining a group of players.
  * @author Mobius
  */
 public class AskJoinPledge extends ServerPacket
@@ -33,6 +35,12 @@ public class AskJoinPledge extends ServerPacket
 	private final Player _requestor;
 	private final String _pledgeName;
 	
+	/**
+	 * This packet is sent to a player who wants to join a specific pledge.<br>
+	 * It contains the identity of the requester and the name of the target pledge.
+	 * @param requestor The {@code Player} object who is making the request.
+	 * @param pledgeName The name of the pledge the player wants to join.
+	 */
 	public AskJoinPledge(Player requestor, String pledgeName)
 	{
 		_requestor = requestor;

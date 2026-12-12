@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This packet is received from client when a party leader requests to change the leadership to another player in his party.
+ * Handles a request from the client to transfer party leadership.<br>
+ * This packet is sent by a current leader who wants to designate another member as the new leader.
  */
 public class RequestChangePartyLeader extends ClientPacket
 {

@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to update a player's position within a shuttle.<br>
+ * It handles the movement logic for players currently inside a shuttle entity.
  * @author UnAfraid
  */
 public class ExMoveToLocationInShuttle extends ServerPacket
@@ -36,6 +38,15 @@ public class ExMoveToLocationInShuttle extends ServerPacket
 	private final int _fromY;
 	private final int _fromZ;
 	
+	/**
+	 * This method creates a packet to move a {@code Player} within a shuttle.<br>
+	 * It captures the current position of the player inside the vehicle.<br>
+	 * The starting coordinates are provided by the arguments.
+	 * @param player The {@code Player} who is currently in the shuttle.
+	 * @param fromX The starting X coordinate for the movement.
+	 * @param fromY The starting Y coordinate for the movement.
+	 * @param fromZ The starting Z coordinate for the movement.
+	 */
 	public ExMoveToLocationInShuttle(Player player, int fromX, int fromY, int fromZ)
 	{
 		_objectId = player.getObjectId();

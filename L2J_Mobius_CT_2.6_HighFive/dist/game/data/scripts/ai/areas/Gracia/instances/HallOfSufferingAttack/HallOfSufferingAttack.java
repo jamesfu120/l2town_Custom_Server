@@ -32,7 +32,6 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -42,28 +41,16 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00694_BreakThroughTheHallOfSuffering.Q00694_BreakThroughTheHallOfSuffering;
 
+/**
+ * Handles the logic for the attack sequence within the Hall of Suffering instance.<br>
+ * This script manages NPC behaviors and environmental interactions during the encounter.
+ */
 public class HallOfSufferingAttack extends Script
 {
-	private class HSAWorld extends InstanceWorld
-	{
-		public HSAWorld()
-		{
-		}
-		
-		public Map<Npc, Boolean> npcList = new HashMap<>();
-		public Npc klodekus = null;
-		public Npc klanikus = null;
-		public boolean isBossesAttacked = false;
-		public long[] storeTime =
-		{
-			0,
-			0
-		}; // 0: instance start, 1: finish time
-	}
-	
 	private static final int INSTANCEID = 115;
 	private static final boolean debug = false;
 	
@@ -127,6 +114,11 @@ public class HallOfSufferingAttack extends Script
 	
 	private static final int INSTANCEPENALTY = 24;
 	
+	/**
+	 * Initializes the {@code HallOfSufferingAttack} script.<br>
+	 * This constructor registers all necessary NPCs and IDs for the instance.<br>
+	 * It sets up starting points, talkable entities, and kill conditions.
+	 */
 	public HallOfSufferingAttack()
 	{
 		addStartNpc(MOUTHOFEKIMUS);
@@ -145,6 +137,91 @@ public class HallOfSufferingAttack extends Script
 		addKillId(TUMOR_MOBIDS);
 	}
 	
+	/**
+	 * Handles specific script events for the Hall of Suffering instance.<br>
+	 * This method manages boss spawning, twin separation logic, and resurrection mechanics.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the current action.
+	 * @param player The {@code Player} involved in the interaction.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
+		{
+			if (event.equalsIgnoreCase("spawnBossGuards"))
+			{
+				final StatSet params = world.getParameters();
+				if (!params.getObject("klanikus", Npc.class).isInCombat() && !params.getObject("klodekus", Npc.class).isInCombat())
+				{
+					world.setParameter("isBossesAttacked", false);
+					return;
+				}
+				
+				final int npcInstanceId = npc.getInstanceId();
+				Npc mob = addSpawn(getRandomEntry(TWIN_MOBIDS), TWIN_SPAWNS[0][1], TWIN_SPAWNS[0][2], TWIN_SPAWNS[0][3], 0, false, 0, false, npcInstanceId);
+				mob.asAttackable().addDamageHate(npc.asAttackable().getMostHated(), 0, 1);
+				if (getRandom(100) < 33)
+				{
+					mob = addSpawn(getRandomEntry(TWIN_MOBIDS), TWIN_SPAWNS[1][1], TWIN_SPAWNS[1][2], TWIN_SPAWNS[1][3], 0, false, 0, false, npcInstanceId);
+					mob.asAttackable().addDamageHate(npc.asAttackable().getMostHated(), 0, 1);
+				}
+				
+				startScriptTimer("spawnBossGuards", BOSS_MINION_SPAWN_TIME, npc);
+			}
+			else if (event.equalsIgnoreCase("isTwinSeparated"))
+			{
+				final StatSet params = world.getParameters();
+				final Npc klanikus = params.getObject("klanikus", Npc.class);
+				final Npc klodekus = params.getObject("klodekus", Npc.class);
+				if (LocationUtil.checkIfInRange(500, klanikus, klodekus, false))
+				{
+					klanikus.setInvul(false);
+					klodekus.setInvul(false);
+				}
+				else
+				{
+					klanikus.setInvul(true);
+					klodekus.setInvul(true);
+				}
+				
+				startScriptTimer("isTwinSeparated", 10000, npc);
+			}
+			else if (event.equalsIgnoreCase("ressurectTwin"))
+			{
+				final Skill skill = SkillData.getInstance().getSkill(5824, 1);
+				final StatSet params = world.getParameters();
+				final Npc klanikus = params.getObject("klanikus", Npc.class);
+				final Npc aliveTwin = (klanikus == npc ? params.getObject("klodekus", Npc.class) : klanikus);
+				npc.doRevive();
+				npc.doCast(skill);
+				npc.setCurrentHp(aliveTwin.getCurrentHp());
+				
+				// get most hated of other boss
+				final Creature hated = aliveTwin.asMonster().getMostHated();
+				if (hated != null)
+				{
+					npc.getAI().notifyActionAggression(hated, 1000);
+				}
+				
+				aliveTwin.setInvul(true); // make other boss invul
+				startScriptTimer("uninvul", BOSS_INVUL_TIME, aliveTwin);
+			}
+			else if (event.equals("uninvul"))
+			{
+				npc.setInvul(false);
+			}
+		}
+	}
+	
+	/**
+	 * Verifies if the {@code Player} meets all requirements to enter the instance.<br>
+	 * Checks for party membership, leader status, level range, proximity, and quest progress.<br>
+	 * Returns {@code true} if all conditions are met or if the player is a GM.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if entry is allowed, {@code false} otherwise.
+	 */
 	private boolean checkConditions(Player player)
 	{
 		if (debug || player.isGM())
@@ -167,7 +244,8 @@ public class HallOfSufferingAttack extends Script
 		
 		for (Player partyMember : party.getMembers())
 		{
-			if ((partyMember.getLevel() < 75) || (partyMember.getLevel() > 82))
+			final int level = partyMember.getLevel();
+			if ((level < 75) || (level > 82))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(partyMember);
@@ -183,8 +261,7 @@ public class HallOfSufferingAttack extends Script
 				return false;
 			}
 			
-			final Long reentertime = InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), INSTANCEID);
-			if (System.currentTimeMillis() < reentertime)
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, INSTANCEID))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
 				sm.addPcName(partyMember);
@@ -205,64 +282,85 @@ public class HallOfSufferingAttack extends Script
 		return true;
 	}
 	
-	private void teleportPlayer(Player player, int[] coords, int instanceId)
+	/**
+	 * Moves a {@code Player} to a specific location within an instance.<br>
+	 * This method updates the player's instance and coordinates.
+	 * @param player The {@code Player} object to move.
+	 * @param coords An array containing the new X, Y, and Z coordinates.
+	 * @param world The target {@code Instance}.
+	 */
+	private void teleportPlayer(Player player, int[] coords, Instance world)
 	{
-		player.setInstanceId(instanceId);
-		player.teleToLocation(coords[0], coords[1], coords[2]);
+		player.teleToLocation(coords[0], coords[1], coords[2], world);
 	}
 	
+	/**
+	 * Handles the logic for a player entering the Hall of Suffering Attack instance.<br>
+	 * It checks if the player is already in an instance and validates entry conditions.<br>
+	 * If valid, it creates a new {@code Instance} and teleports the player and their party.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @param coords The destination coordinates for teleportation.
+	 */
 	protected void enterInstance(Player player, int[] coords)
 	{
-		// check for existing instances for this player
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		// Check for existing instances for this player.
+		Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		
-		// existing instance
+		// Existing instance.
 		if (world != null)
 		{
-			if (!(world instanceof HSAWorld))
+			if (world.getTemplateId() != INSTANCEID)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return;
 			}
 			
-			teleportPlayer(player, coords, world.getInstanceId());
+			teleportPlayer(player, coords, world);
 			return;
 		}
 		
 		if (checkConditions(player))
 		{
-			world = new HSAWorld();
-			world.setInstance(InstanceManager.getInstance().createDynamicInstance(INSTANCEID));
-			((HSAWorld) world).storeTime[0] = System.currentTimeMillis();
-			InstanceManager.getInstance().addWorld(world);
-			LOGGER.info("Hall Of Suffering Attack started " + INSTANCEID + " Instance: " + world.getInstanceId() + " created by player: " + player.getName());
-			runTumors((HSAWorld) world);
+			world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(INSTANCEID), player);
+			world.setParameter("npcList", new HashMap<>());
+			world.setParameter("storeTime0", System.currentTimeMillis());
+			LOGGER.info("Hall Of Suffering Attack started " + INSTANCEID + " Instance: " + world.getId() + " created by player: " + player.getName());
+			runTumors(world);
 			
 			final Party party = player.getParty();
 			if (party == null)
 			{
-				teleportPlayer(player, coords, world.getInstanceId());
+				teleportPlayer(player, coords, world);
 				world.addAllowed(player);
 			}
 			else
 			{
 				for (Player partyMember : party.getMembers())
 				{
-					teleportPlayer(partyMember, coords, world.getInstanceId());
+					teleportPlayer(partyMember, coords, world);
 					world.addAllowed(partyMember);
 				}
 			}
 		}
 	}
 	
-	protected boolean checkKillProgress(Npc mob, HSAWorld world)
+	/**
+	 * Checks if all required NPCs have been defeated in the instance.<br>
+	 * It updates the status of the current {@code mob} in the {@code world}.<br>
+	 * Returns {@code true} only if every NPC in the list is dead.
+	 * @param mob The {@code Npc} that was just interacted with or killed.
+	 * @param world The {@code Instance} containing the progress data.
+	 * @return {@code true} if all mobs are defeated, {@code false} otherwise.
+	 */
+	protected boolean checkKillProgress(Npc mob, Instance world)
 	{
-		if (world.npcList.containsKey(mob))
+		final Map<Npc, Boolean> npcList = world.getParameters().getMap("npcList", Npc.class, Boolean.class);
+		if (npcList.containsKey(mob))
 		{
-			world.npcList.put(mob, true);
+			npcList.put(mob, true);
 		}
 		
-		for (boolean isDead : world.npcList.values())
+		for (boolean isDead : npcList.values())
 		{
 			if (!isDead)
 			{
@@ -273,6 +371,12 @@ public class HallOfSufferingAttack extends Script
 		return true;
 	}
 	
+	/**
+	 * Retrieves the mob spawn data for a specific room.<br>
+	 * This method returns the coordinates based on the provided room index.
+	 * @param room The unique identifier of the room to fetch spawns for.
+	 * @return A 2D array containing the spawn coordinates, or an empty array if not found.
+	 */
 	protected int[][] getRoomSpawns(int room)
 	{
 		switch (room)
@@ -297,36 +401,61 @@ public class HallOfSufferingAttack extends Script
 			{
 				return ROOM_5_MOBS;
 			}
+			default:
+			{
+				return new int[][] {};
+			}
 		}
-		
-		return new int[][] {};
 	}
 	
-	protected void runTumors(HSAWorld world)
+	/**
+	 * Spawns the tumor mobs for the current room.<br>
+	 * This method handles both regular spawns and the specific tumor boss.<br>
+	 * It updates the {@code Instance} status after spawning.
+	 * @param world The {@code Instance} where mobs will be added.
+	 */
+	protected void runTumors(Instance world)
 	{
-		for (int[] mob : getRoomSpawns(world.getStatus()))
+		final Map<Npc, Boolean> npcList = world.getParameters().getMap("npcList", Npc.class, Boolean.class);
+		final int status = world.getStatus();
+		final int instanceId = world.getId();
+		for (int[] mob : getRoomSpawns(status))
 		{
-			final Npc npc = addSpawn(mob[0], mob[1], mob[2], mob[3], 0, false, 0, false, world.getInstanceId());
-			world.npcList.put(npc, false);
+			npcList.put(addSpawn(mob[0], mob[1], mob[2], mob[3], 0, false, 0, false, instanceId), false);
 		}
 		
-		final Npc mob = addSpawn(TUMOR_ALIVE, TUMOR_SPAWNS[world.getStatus()][0], TUMOR_SPAWNS[world.getStatus()][1], TUMOR_SPAWNS[world.getStatus()][2], 0, false, 0, false, world.getInstanceId());
+		final Npc mob = addSpawn(TUMOR_ALIVE, TUMOR_SPAWNS[status][0], TUMOR_SPAWNS[status][1], TUMOR_SPAWNS[status][2], 0, false, 0, false, instanceId);
 		mob.disableCoreAI(true);
 		mob.setImmobilized(true);
 		mob.setCurrentHp(mob.getMaxHp() * 0.5);
-		world.npcList.put(mob, false);
+		npcList.put(mob, false);
 		world.incStatus();
 	}
 	
-	protected void runTwins(HSAWorld world)
+	/**
+	 * Handles the spawning logic for the Twins in the instance.<br>
+	 * This method updates the status and adds {@code klodekus} and {@code klanikus} to the world.<br>
+	 * It also sets both NPCs to be immortal.
+	 * @param world The {@code Instance} where the twins will be spawned.
+	 */
+	protected void runTwins(Instance world)
 	{
 		world.incStatus();
-		world.klodekus = addSpawn(TWIN_SPAWNS[0][0], TWIN_SPAWNS[0][1], TWIN_SPAWNS[0][2], TWIN_SPAWNS[0][3], 0, false, 0, false, world.getInstanceId());
-		world.klanikus = addSpawn(TWIN_SPAWNS[1][0], TWIN_SPAWNS[1][1], TWIN_SPAWNS[1][2], TWIN_SPAWNS[1][3], 0, false, 0, false, world.getInstanceId());
-		world.klanikus.setMortal(false);
-		world.klodekus.setMortal(false);
+		final int instanceId = world.getId();
+		final Npc klodekus = addSpawn(TWIN_SPAWNS[0][0], TWIN_SPAWNS[0][1], TWIN_SPAWNS[0][2], TWIN_SPAWNS[0][3], 0, false, 0, false, instanceId);
+		final Npc klanikus = addSpawn(TWIN_SPAWNS[1][0], TWIN_SPAWNS[1][1], TWIN_SPAWNS[1][2], TWIN_SPAWNS[1][3], 0, false, 0, false, instanceId);
+		klanikus.setUndying(true);
+		klodekus.setUndying(true);
+		world.setParameter("klodekus", klodekus);
+		world.setParameter("klanikus", klanikus);
 	}
 	
+	/**
+	 * Handles the death logic for a boss {@code Npc}.<br>
+	 * This method sets the health to zero and stops all active actions.<br>
+	 * It also notifies the AI and updates the status for all players.
+	 * @param boss The {@code Npc} instance that is dying.
+	 */
 	protected void bossSimpleDie(Npc boss)
 	{
 		// killing is only possible one time
@@ -365,6 +494,16 @@ public class HallOfSufferingAttack extends Script
 		// }
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} sees a skill cast by a {@code Player}.<br>
+	 * It checks if the {@code Skill} provides healing or health rebalance effects.<br>
+	 * If it does, it calculates hate based on the effect point and applies it to the {@code Npc}.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A list of {@code WorldObject} targets affected by the skill.
+	 * @param isSummon A boolean indicating if the action is a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
@@ -380,95 +519,36 @@ public class HallOfSufferingAttack extends Script
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HSAWorld)
-		{
-			final HSAWorld world = (HSAWorld) tmpworld;
-			if (event.equalsIgnoreCase("spawnBossGuards"))
-			{
-				if (!world.klanikus.isInCombat() && !world.klodekus.isInCombat())
-				{
-					world.isBossesAttacked = false;
-					return "";
-				}
-				
-				Npc mob = addSpawn(getRandomEntry(TWIN_MOBIDS), TWIN_SPAWNS[0][1], TWIN_SPAWNS[0][2], TWIN_SPAWNS[0][3], 0, false, 0, false, npc.getInstanceId());
-				mob.asAttackable().addDamageHate(npc.asAttackable().getMostHated(), 0, 1);
-				if (getRandom(100) < 33)
-				{
-					mob = addSpawn(getRandomEntry(TWIN_MOBIDS), TWIN_SPAWNS[1][1], TWIN_SPAWNS[1][2], TWIN_SPAWNS[1][3], 0, false, 0, false, npc.getInstanceId());
-					mob.asAttackable().addDamageHate(npc.asAttackable().getMostHated(), 0, 1);
-				}
-				
-				startQuestTimer("spawnBossGuards", BOSS_MINION_SPAWN_TIME, npc, null);
-			}
-			else if (event.equalsIgnoreCase("isTwinSeparated"))
-			{
-				if (LocationUtil.checkIfInRange(500, world.klanikus, world.klodekus, false))
-				{
-					world.klanikus.setInvul(false);
-					world.klodekus.setInvul(false);
-				}
-				else
-				{
-					world.klanikus.setInvul(true);
-					world.klodekus.setInvul(true);
-				}
-				
-				startQuestTimer("isTwinSeparated", 10000, npc, null);
-			}
-			else if (event.equalsIgnoreCase("ressurectTwin"))
-			{
-				final Skill skill = SkillData.getInstance().getSkill(5824, 1);
-				final Npc aliveTwin = (world.klanikus == npc ? world.klodekus : world.klanikus);
-				npc.doRevive();
-				npc.doCast(skill);
-				npc.setCurrentHp(aliveTwin.getCurrentHp());
-				
-				// get most hated of other boss
-				final Creature hated = aliveTwin.asMonster().getMostHated();
-				if (hated != null)
-				{
-					npc.getAI().notifyActionAggression(hated, 1000);
-				}
-				
-				aliveTwin.setInvul(true); // make other boss invul
-				startQuestTimer("uninvul", BOSS_INVUL_TIME, aliveTwin, null);
-			}
-			else if (event.equals("uninvul"))
-			{
-				npc.setInvul(false);
-			}
-		}
-		
-		return "";
-	}
-	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers instance restrictions and boss resurrection mechanics.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HSAWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HSAWorld world = (HSAWorld) tmpworld;
-			if (!world.isBossesAttacked)
+			if (!world.getParameters().getBoolean("isBossesAttacked", false))
 			{
-				world.isBossesAttacked = true;
+				world.setParameter("isBossesAttacked", true);
 				final Calendar reenter = Calendar.getInstance();
 				reenter.add(Calendar.HOUR, INSTANCEPENALTY);
 				
 				final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_POSSIBLE_ENTRY_TIME_BY_USING_THE_COMMAND_INSTANCEZONE);
 				sm.addInstanceName(INSTANCEID);
 				
-				// set instance reenter time for all allowed players
-				for (Player player : tmpworld.getAllowed())
+				// Set instance reenter time for all allowed players.
+				for (Player player : world.getAllowed())
 				{
 					if (player != null)
 					{
-						InstanceManager.getInstance().setInstanceTime(player.getObjectId(), INSTANCEID, reenter.getTimeInMillis());
+						InstanceManager.getInstance().setReenterPenalty(player.getObjectId(), INSTANCEID, reenter.getTimeInMillis());
 						if (player.isOnline())
 						{
 							player.sendPacket(sm);
@@ -476,67 +556,79 @@ public class HallOfSufferingAttack extends Script
 					}
 				}
 				
-				startQuestTimer("spawnBossGuards", BOSS_MINION_SPAWN_TIME, npc, null);
-				startQuestTimer("isTwinSeparated", 10000, npc, null);
+				startScriptTimer("spawnBossGuards", BOSS_MINION_SPAWN_TIME, npc);
+				startScriptTimer("isTwinSeparated", 10000, npc);
 			}
 			else if (damage >= npc.getCurrentHp())
 			{
-				if (world.klanikus.isDead())
+				final StatSet params = world.getParameters();
+				final Npc klanikus = params.getObject("klanikus", Npc.class);
+				final Npc klodekus = params.getObject("klodekus", Npc.class);
+				if (klanikus.isDead())
 				{
-					world.klanikus.setDead(false);
-					world.klanikus.doDie(attacker);
-					world.klodekus.doDie(attacker);
+					klanikus.setDead(false);
+					klanikus.doDie(attacker);
+					klodekus.doDie(attacker);
 				}
-				else if (((HSAWorld) tmpworld).klodekus.isDead())
+				else if (klodekus.isDead())
 				{
-					world.klodekus.setDead(false);
-					world.klodekus.doDie(attacker);
-					world.klanikus.doDie(attacker);
+					klodekus.setDead(false);
+					klodekus.doDie(attacker);
+					klanikus.doDie(attacker);
 				}
 				else
 				{
 					bossSimpleDie(npc);
-					startQuestTimer("ressurectTwin", BOSS_RESSURECT_TIME, npc, null);
+					startScriptTimer("ressurectTwin", BOSS_RESSURECT_TIME, npc);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles special logic for spawning new entities and updating the instance status.<br>
+	 * The method checks if the kill progress meets specific requirements to trigger events.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HSAWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HSAWorld world = (HSAWorld) tmpworld;
-			
-			if (npc.getId() == TUMOR_ALIVE)
+			final int npcId = npc.getId();
+			if (npcId == TUMOR_ALIVE)
 			{
 				npc.deleteMe();
 				addSpawn(TUMOR_DEAD, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 0, false, npc.getInstanceId());
 			}
 			
-			if (world.getStatus() < 5)
+			final StatSet params = world.getParameters();
+			final int worldStatus = world.getStatus();
+			if (worldStatus < 5)
 			{
 				if (checkKillProgress(npc, world))
 				{
 					runTumors(world);
 				}
 			}
-			else if (world.getStatus() == 5)
+			else if (worldStatus == 5)
 			{
 				if (checkKillProgress(npc, world))
 				{
 					runTwins(world);
 				}
 			}
-			else if (((world.getStatus() == 6) && ((npc.getId() == KLODEKUS) || (npc.getId() == KLANIKUS))) //
-				&& (world.klanikus.isDead() && world.klodekus.isDead()))
+			else if (((worldStatus == 6) && ((npcId == KLODEKUS) || (npcId == KLANIKUS))) //
+				&& (params.getObject("klanikus", Npc.class).isDead() && params.getObject("klodekus", Npc.class).isDead()))
 			{
 				world.incStatus();
-				world.storeTime[1] = System.currentTimeMillis();
+				world.setParameter("storeTime1", System.currentTimeMillis());
 				
-				final Long finishDiff = world.storeTime[1] - world.storeTime[0];
+				final long finishDiff = params.getLong("storeTime1") - params.getLong("storeTime0");
 				if (finishDiff < 1260000)
 				{
 					world.setParameter("tag", 13777);
@@ -578,12 +670,12 @@ public class HallOfSufferingAttack extends Script
 					world.setParameter("tag", 13786);
 				}
 				
-				world.klanikus = null;
-				world.klodekus = null;
-				cancelQuestTimers("ressurectTwin");
-				cancelQuestTimers("spawnBossGuards");
-				cancelQuestTimers("isTwinSeparated");
-				addSpawn(TEPIOS, TEPIOS_SPAWN[0], TEPIOS_SPAWN[1], TEPIOS_SPAWN[2], 0, false, 0, false, world.getInstanceId());
+				world.setParameter("klanikus", null);
+				world.setParameter("klodekus", null);
+				cancelScriptTimers("ressurectTwin");
+				cancelScriptTimers("spawnBossGuards");
+				cancelScriptTimers("isTwinSeparated");
+				addSpawn(TEPIOS, TEPIOS_SPAWN[0], TEPIOS_SPAWN[1], TEPIOS_SPAWN[2], 0, false, 0, false, world.getId());
 				
 				for (Player killer : world.getAllowed())
 				{
@@ -593,13 +685,19 @@ public class HallOfSufferingAttack extends Script
 					}
 				}
 				
-				final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
-				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(0);
+				world.setDuration(5);
 			}
 		}
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is the specific entrance character.<br>
+	 * If it is, the player is teleported into the instance.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code String} containing a message to display, or {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{

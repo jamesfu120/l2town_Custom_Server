@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
+ * Handles the behavior for guards that engage in dialogue with players.<br>
+ * This {@code Script} manages how these NPCs interact and communicate.
  * @author Mobius
  */
 public class TalkingGuards extends Script
@@ -187,6 +189,11 @@ public class TalkingGuards extends Script
 		NpcStringId.DON_T_WORRY_WE_LL_ALWAYS_PROTECT_YOU
 	};
 	
+	/**
+	 * Private constructor for the {@code TalkingGuards} class.<br>
+	 * This constructor initializes the script by registering NPC IDs.<br>
+	 * It populates the start, talk, and first talk ID lists.
+	 */
 	private TalkingGuards()
 	{
 		addStartNpc(TALKING_GUARDS);
@@ -194,6 +201,13 @@ public class TalkingGuards extends Script
 		addFirstTalkId(TALKING_GUARDS);
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It sends a random greeting message to the {@code Player}.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -201,6 +215,11 @@ public class TalkingGuards extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code TalkingGuards} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TalkingGuards();

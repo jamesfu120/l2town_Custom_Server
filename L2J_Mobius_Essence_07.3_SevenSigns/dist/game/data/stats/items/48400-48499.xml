@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51055" level="1" /> <!-- Item Seal Scroll -->
 		</skills>
@@ -25,6 +26,7 @@
 		<set name="material" val="PAPER" />
 		<set name="time" val="15" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51056" level="1" /> <!-- Scroll: Release Item Seal -->
 		</skills>
@@ -41,6 +43,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48401" min="10" max="10" chance="100" /> <!-- Scroll: Release Item Seal - 15-min. -->
 		</capsuled_items>

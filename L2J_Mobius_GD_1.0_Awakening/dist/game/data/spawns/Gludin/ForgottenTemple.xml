@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_02" minZ="-4520" maxZ="-4320">
+				<node x="-56098" y="189914" />
+				<node x="-54718" y="189914" />
+				<node x="-54718" y="190822" />
+				<node x="-56098" y="190822" />
+			</territory>
+		</territories>
+		<npc id="20613" count="4" respawnTime="80sec" respawnRandom="25sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Lafi Lizardman Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_03" minZ="-4536" maxZ="-4336">
+				<node x="-58051" y="187648" />
+				<node x="-56801" y="187648" />
+				<node x="-56801" y="188898" />
+				<node x="-58043" y="188898" />
+			</territory>
+		</territories>
+		<npc id="20613" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Lafi Lizardman Scout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_04" minZ="-4552" maxZ="-4352">
+				<node x="-59876" y="187768" />
+				<node x="-58365" y="187768" />
+				<node x="-58365" y="188764" />
+				<node x="-59876" y="188764" />
+			</territory>
+		</territories>
+		<npc id="20614" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Ritmal Swordsman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_06" minZ="-4552" maxZ="-4352">
+				<node x="-56474" y="187767" />
+				<node x="-54980" y="187767" />
+				<node x="-54980" y="188760" />
+				<node x="-56474" y="188760" />
+			</territory>
+		</territories>
+		<npc id="20614" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Ritmal Swordsman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_08" minZ="-4548" maxZ="-4348">
+				<node x="-57802" y="184949" />
+				<node x="-57071" y="184949" />
+				<node x="-57071" y="186463" />
+				<node x="-57802" y="186463" />
+			</territory>
+		</territories>
+		<npc id="20615" count="6" respawnTime="80sec" respawnRandom="25sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" count="4" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Lakin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_09" minZ="-4556" maxZ="-4356">
+				<node x="-58786" y="185799" />
+				<node x="-58074" y="185799" />
+				<node x="-58074" y="186424" />
+				<node x="-58786" y="186424" />
+				<node x="-58928" y="186324" />
+				<node x="-58928" y="185909" />
+			</territory>
+		</territories>
+		<npc id="20615" count="6" respawnTime="80sec" respawnRandom="25sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Lakin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_10" minZ="-4556" maxZ="-4356">
+				<node x="-59091" y="184989" />
+				<node x="-58079" y="184989" />
+				<node x="-58079" y="185634" />
+				<node x="-59091" y="185634" />
+				<node x="-59261" y="185514" />
+				<node x="-59261" y="185118" />
+			</territory>
+		</territories>
+		<npc id="20616" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Lakin -->
+		<npc id="20617" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Watchman of Water -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_11" minZ="-4548" maxZ="-4348">
+				<node x="-56794" y="185085" />
+				<node x="-55532" y="185085" />
+				<node x="-55532" y="186337" />
+				<node x="-56794" y="186337" />
+			</territory>
+		</territories>
+		<npc id="20615" count="6" respawnTime="80sec" respawnRandom="25sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Lakin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_12" minZ="-4552" maxZ="-4352">
+				<node x="-56124" y="183239" />
+				<node x="-54623" y="183239" />
+				<node x="-54623" y="183905" />
+				<node x="-56124" y="183905" />
+			</territory>
+		</territories>
+		<npc id="20617" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Watchman of Water -->
+		<npc id="20618" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kanil Succubus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_13" minZ="-4564" maxZ="-4364">
+				<node x="-55965" y="180911" />
+				<node x="-55577" y="180911" />
+				<node x="-55585" y="182928" />
+				<node x="-55973" y="182928" />
+			</territory>
+		</territories>
+		<npc id="20618" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_15" minZ="-4556" maxZ="-4356">
+				<node x="-55162" y="180909" />
+				<node x="-54773" y="180909" />
+				<node x="-54773" y="182934" />
+				<node x="-55162" y="182934" />
+			</territory>
+		</territories>
+		<npc id="20618" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_17" minZ="-4552" maxZ="-4352">
+				<node x="-56521" y="184219" />
+				<node x="-55364" y="184219" />
+				<node x="-55364" y="184706" />
+				<node x="-56521" y="184706" />
+			</territory>
+		</territories>
+		<npc id="20617" count="3" respawnTime="68sec" respawnRandom="25sec" /> <!-- Watchman of Water -->
+		<npc id="20618" count="3" respawnTime="68sec" respawnRandom="25sec" /> <!-- Kanil Succubus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_18" minZ="-4552" maxZ="-4352">
+				<node x="-55194" y="184218" />
+				<node x="-54556" y="184218" />
+				<node x="-54556" y="185220" />
+				<node x="-54665" y="185387" />
+				<node x="-55087" y="185385" />
+				<node x="-55193" y="185256" />
+			</territory>
+		</territories>
+		<npc id="20618" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_19" minZ="-4592" maxZ="-4392">
+				<node x="-54019" y="180711" />
+				<node x="-53700" y="180711" />
+				<node x="-53700" y="182509" />
+				<node x="-54019" y="182509" />
+			</territory>
+		</territories>
+		<npc id="20618" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Undine Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_21" minZ="-4856" maxZ="-4656">
+				<node x="-57150" y="179052" />
+				<node x="-55205" y="179052" />
+				<node x="-55205" y="179617" />
+				<node x="-57150" y="179617" />
+			</territory>
+		</territories>
+		<npc id="20609" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Lakin -->
+		<npc id="20610" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Sentinel of Water -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_22" minZ="-4848" maxZ="-4648">
+				<node x="-60202" y="180862" />
+				<node x="-58823" y="180862" />
+				<node x="-58824" y="181824" />
+				<node x="-60203" y="181824" />
+			</territory>
+		</territories>
+		<npc id="20610" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Sentinel of Water -->
+		<npc id="20611" count="4" respawnTime="68sec" respawnRandom="25sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" count="3" respawnTime="68sec" respawnRandom="25sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_23" minZ="-4836" maxZ="-4636">
+				<node x="-58427" y="181053" />
+				<node x="-55712" y="181053" />
+				<node x="-55712" y="181625" />
+				<node x="-58427" y="181625" />
+			</territory>
+		</territories>
+		<npc id="20611" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_24" minZ="-4848" maxZ="-4648">
+				<node x="-62201" y="180861" />
+				<node x="-60653" y="180861" />
+				<node x="-60653" y="181820" />
+				<node x="-62201" y="181820" />
+			</territory>
+		</territories>
+		<npc id="20611" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_26" minZ="-4848" maxZ="-4648">
+				<node x="-62224" y="182265" />
+				<node x="-61483" y="182265" />
+				<node x="-61483" y="182974" />
+				<node x="-62224" y="182974" />
+			</territory>
+		</territories>
+		<npc id="20610" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Sentinel of Water -->
+		<npc id="20611" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Dre Vanul Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_28" minZ="-4848" maxZ="-4648">
+				<node x="-62222" y="179162" />
+				<node x="-60663" y="179162" />
+				<node x="-60663" y="180129" />
+				<node x="-62222" y="180129" />
+			</territory>
+		</territories>
+		<npc id="20611" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_29" minZ="-4848" maxZ="-4648">
+				<node x="-59159" y="181923" />
+				<node x="-58554" y="181923" />
+				<node x="-58401" y="182035" />
+				<node x="-58403" y="182802" />
+				<node x="-58566" y="182921" />
+				<node x="-59158" y="182922" />
+			</territory>
+		</territories>
+		<npc id="20609" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Lakin -->
+		<npc id="20610" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Sentinel of Water -->
+		<npc id="20611" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Dre Vanul Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_30" minZ="-4848" maxZ="-4648">
+				<node x="-59877" y="183083" />
+				<node x="-59173" y="183083" />
+				<node x="-59173" y="184543" />
+				<node x="-59877" y="184543" />
+			</territory>
+		</territories>
+		<npc id="20608" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Patin Archer -->
+		<npc id="20609" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Lakin -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_31" minZ="-4848" maxZ="-4648">
+				<node x="-62596" y="183149" />
+				<node x="-60194" y="183149" />
+				<node x="-60194" y="184499" />
+				<node x="-62596" y="184499" />
+			</territory>
+		</territories>
+		<npc id="20608" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Patin Archer -->
+		<npc id="20609" count="4" respawnTime="68sec" respawnRandom="25sec" /> <!-- Salamander Lakin -->
+		<npc id="20610" count="3" respawnTime="68sec" respawnRandom="25sec" /> <!-- Sentinel of Water -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_32" minZ="-4848" maxZ="-4648">
+				<node x="-58849" y="183731" />
+				<node x="-58277" y="183731" />
+				<node x="-58143" y="183842" />
+				<node x="-58150" y="184615" />
+				<node x="-58288" y="184694" />
+				<node x="-58853" y="184694" />
+			</territory>
+		</territories>
+		<npc id="20608" count="2" respawnTime="68sec" respawnRandom="25sec" /> <!-- Patin Archer -->
+		<npc id="20609" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Salamander Lakin -->
+		<npc id="20610" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Sentinel of Water -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_34" minZ="-4852" maxZ="-4652">
+				<node x="-55058" y="186496" />
+				<node x="-54661" y="186496" />
+				<node x="-54661" y="186974" />
+				<node x="-55058" y="186974" />
+			</territory>
+		</territories>
+		<npc id="20606" count="3" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kuran Kobold Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_35" minZ="-4852" maxZ="-4652">
+				<node x="-55398" y="186232" />
+				<node x="-55003" y="186232" />
+				<node x="-55003" y="186718" />
+				<node x="-55398" y="186718" />
+			</territory>
+		</territories>
+		<npc id="20606" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kuran Kobold Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_36" minZ="-4832" maxZ="-4632">
+				<node x="-54026" y="186743" />
+				<node x="-53632" y="186743" />
+				<node x="-53632" y="187141" />
+				<node x="-54026" y="187141" />
+			</territory>
+		</territories>
+		<npc id="20606" count="2" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" count="1" respawnTime="80sec" respawnRandom="25sec" /> <!-- Kuran Kobold Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p13" minZ="-4564" maxZ="-4364">
+				<node x="-55965" y="180911" />
+				<node x="-55577" y="180911" />
+				<node x="-55585" y="182928" />
+				<node x="-55973" y="182928" />
+			</territory>
+		</territories>
+		<npc id="20747" count="1" respawnTime="120sec" respawnRandom="30sec" /> <!-- Roxide -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p15" minZ="-4556" maxZ="-4356">
+				<node x="-55162" y="180909" />
+				<node x="-54773" y="180909" />
+				<node x="-54773" y="182934" />
+				<node x="-55162" y="182934" />
+			</territory>
+		</territories>
+		<npc id="20747" count="1" respawnTime="120sec" respawnRandom="30sec" /> <!-- Roxide -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p18" minZ="-4552" maxZ="-4352">
+				<node x="-55194" y="184218" />
+				<node x="-54556" y="184218" />
+				<node x="-54556" y="185220" />
+				<node x="-54665" y="185387" />
+				<node x="-55087" y="185385" />
+				<node x="-55193" y="185256" />
+			</territory>
+		</territories>
+		<npc id="20747" count="1" respawnTime="120sec" respawnRandom="30sec" /> <!-- Roxide -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p19" minZ="-4592" maxZ="-4392">
+				<node x="-54019" y="180711" />
+				<node x="-53700" y="180711" />
+				<node x="-53700" y="182509" />
+				<node x="-54019" y="182509" />
+			</territory>
+		</territories>
+		<npc id="20747" count="2" respawnTime="120sec" respawnRandom="30sec" /> <!-- Roxide -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p21" minZ="-4856" maxZ="-4656">
+				<node x="-57150" y="179052" />
+				<node x="-55205" y="179052" />
+				<node x="-55205" y="179617" />
+				<node x="-57150" y="179617" />
+			</territory>
+		</territories>
+		<npc id="20749" count="2" respawnTime="120sec" respawnRandom="30sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p23" minZ="-4836" maxZ="-4636">
+				<node x="-58427" y="181053" />
+				<node x="-55712" y="181053" />
+				<node x="-55712" y="181625" />
+				<node x="-58427" y="181625" />
+			</territory>
+		</territories>
+		<npc id="20749" count="1" respawnTime="120sec" respawnRandom="30sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p24" minZ="-4848" maxZ="-4648">
+				<node x="-62201" y="180861" />
+				<node x="-60653" y="180861" />
+				<node x="-60653" y="181820" />
+				<node x="-62201" y="181820" />
+			</territory>
+		</territories>
+		<npc id="20749" count="1" respawnTime="120sec" respawnRandom="30sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio16_1823_p28" minZ="-4848" maxZ="-4648">
+				<node x="-62222" y="179162" />
+				<node x="-60663" y="179162" />
+				<node x="-60663" y="180129" />
+				<node x="-62222" y="180129" />
+			</territory>
+		</territories>
+		<npc id="20749" count="1" respawnTime="120sec" respawnRandom="30sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn name="ForgottenTemple">
+		<group>
+			<npc id="27116" x="-60733" y="182377" z="-4808" heading="12841" respawnTime="60sec" /> <!-- Lava Salamander -->
+			<npc id="27116" x="-60833" y="182930" z="-4808" heading="1770" respawnTime="60sec" /> <!-- Lava Salamander -->
+			<npc id="27116" x="-60884" y="182618" z="-4808" heading="23996" respawnTime="60sec" /> <!-- Lava Salamander -->
+			<npc id="27116" x="-61194" y="182454" z="-4808" heading="8307" respawnTime="60sec" /> <!-- Lava Salamander -->
+		</group>
+	</spawn>
+</list>

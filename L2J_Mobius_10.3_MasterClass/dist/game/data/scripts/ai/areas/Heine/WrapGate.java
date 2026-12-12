@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Warp Gate AI.
+ * This class handles the artificial intelligence for a {@code WarpGate}.<br>
+ * It manages how NPCs interact with and process teleportation logic within this area.
  * @author Gigi
  */
 public class WrapGate extends Script
@@ -37,12 +38,24 @@ public class WrapGate extends Script
 	// Location
 	private static final Location TELEPORT_LOC = new Location(-28575, 255984, -2195);
 	
+	/**
+	 * Private constructor for the {@code WrapGate} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private WrapGate()
 	{
 		addStartNpc(WRAP_GATE);
 		addFirstTalkId(WRAP_GATE);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code WrapGate} script.<br>
+	 * It checks for the {@code enter_hellbound} event to trigger a movie and teleport the player.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance that triggered the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -60,12 +73,24 @@ public class WrapGate extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "33900.html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code WrapGate} class.<br>
+	 * It initializes a new instance of the {@code WrapGate} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WrapGate();

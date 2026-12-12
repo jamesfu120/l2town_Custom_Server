@@ -54,6 +54,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Manages the logic and lifecycle of the Krateis Cube game mode.<br>
+ * This class handles the initialization, rewards, and general mechanics for players participating in the cube event.
  * @author LordWinter
  */
 public class KrateisCubeManager implements IXmlReader
@@ -78,17 +80,27 @@ public class KrateisCubeManager implements IXmlReader
 		STARTED
 	}
 	
+	/**
+	 * Constructs a new instance of the {@code KrateisCubeManager}.<br>
+	 * This constructor automatically calls the {@code load()} method.
+	 */
 	public KrateisCubeManager()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the configuration data for the Krateis Cube event.<br>
+	 * This method parses the XML file and initializes the arena templates.<br>
+	 * It also checks for the required spawn location to set up the event timing.
+	 */
 	@Override
 	public void load()
 	{
 		parseDatapackFile("data/KrateisCube.xml");
 		
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _arenas.size() + " arena templates.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _arenas.size() + " arena templates.");
 		
 		final Spawn spawn = SpawnTable.getInstance().getAnySpawn(32503);
 		if (spawn != null)
@@ -98,10 +110,17 @@ public class KrateisCubeManager implements IXmlReader
 		}
 		else
 		{
-			LOGGER.info(getClass().getSimpleName() + ": Event can't be started because npc not found!");
+			LOGGER.info(simpleName + ": Event can't be started because npc not found!");
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the arena data.<br>
+	 * It reads configuration values from the XML file structure.<br>
+	 * The method extracts locations, doors, buffs, and rewards for each arena.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -209,8 +228,9 @@ public class KrateisCubeManager implements IXmlReader
 								{
 									if ("skill".equalsIgnoreCase(c.getNodeName()))
 									{
-										final int skillId = Integer.parseInt(c.getAttributes().getNamedItem("id").getNodeValue());
-										final int level = Integer.parseInt(c.getAttributes().getNamedItem("level").getNodeValue());
+										final NamedNodeMap attr = c.getAttributes();
+										final int skillId = Integer.parseInt(attr.getNamedItem("id").getNodeValue());
+										final int level = Integer.parseInt(attr.getNamedItem("level").getNodeValue());
 										final Skill skill = SkillData.getInstance().getSkill(skillId, level);
 										if (skill != null)
 										{
@@ -225,9 +245,10 @@ public class KrateisCubeManager implements IXmlReader
 								{
 									if ("item".equalsIgnoreCase(c.getNodeName()))
 									{
-										final int itemId = Integer.parseInt(c.getAttributes().getNamedItem("id").getNodeValue());
-										final long amount = Long.parseLong(c.getAttributes().getNamedItem("amount").getNodeValue());
-										final boolean useModifier = c.getAttributes().getNamedItem("useModifers") != null ? Boolean.parseBoolean(c.getAttributes().getNamedItem("useModifers").getNodeValue()) : false;
+										final NamedNodeMap attr = c.getAttributes();
+										final int itemId = Integer.parseInt(attr.getNamedItem("id").getNodeValue());
+										final long amount = Long.parseLong(attr.getNamedItem("amount").getNodeValue());
+										final boolean useModifier = attr.getNamedItem("useModifers") != null ? Boolean.parseBoolean(attr.getNamedItem("useModifers").getNodeValue()) : false;
 										arena.setReward(new KrateisReward(itemId, amount, useModifier));
 									}
 								}
@@ -238,7 +259,8 @@ public class KrateisCubeManager implements IXmlReader
 								{
 									if ("set".equalsIgnoreCase(c.getNodeName()))
 									{
-										params.set(c.getAttributes().getNamedItem("name").getNodeValue(), c.getAttributes().getNamedItem("value").getNodeValue());
+										final NamedNodeMap attr = c.getAttributes();
+										params.set(attr.getNamedItem("name").getNodeValue(), attr.getNamedItem("value").getNodeValue());
 									}
 								}
 								
@@ -253,6 +275,12 @@ public class KrateisCubeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Prepares the Krateis Cube event by checking arena requirements.<br>
+	 * It validates registered players and their positions in the world.<br>
+	 * If enough valid players are found, it schedules the start of the battle.<br>
+	 * Otherwise, it recalculates the remaining time for the event.
+	 */
 	public void prepareEvent()
 	{
 		if (_registerActive)
@@ -342,6 +370,11 @@ public class KrateisCubeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Starts the active event for all arenas.<br>
+	 * This method cancels any existing task and initiates the event state.<br>
+	 * It also schedules a recurring task to recalculate the event time.
+	 */
 	public void startEvent()
 	{
 		if (_eventTask != null)
@@ -361,6 +394,11 @@ public class KrateisCubeManager implements IXmlReader
 		_periodTask = ThreadPool.schedule(this::recalcEventTime, 180000);
 	}
 	
+	/**
+	 * Stops all currently active events.<br>
+	 * This method iterates through all {@code KrateiArena} objects and ends any ongoing battles.<br>
+	 * It also recalculates the event time if registration is not active.
+	 */
 	public void abortEvent()
 	{
 		for (KrateiArena arena : _arenas.values())
@@ -377,21 +415,42 @@ public class KrateisCubeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if the registration period is currently active.<br>
+	 * Returns {@code true} if players can register for the event.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The current registration status as a boolean.
+	 */
 	public boolean isRegisterTime()
 	{
 		return _registerActive;
 	}
 	
+	/**
+	 * Checks if the event is currently active.<br>
+	 * Returns {@code true} if the state is {@code STARTED}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return The current activity status of the event.
+	 */
 	public boolean isActive()
 	{
 		return _state == EventState.STARTED;
 	}
 	
+	/**
+	 * Checks if the event is currently in the preparation state.
+	 * @return {@code true} if the state is {@code PREPARING}, otherwise {@code false}.
+	 */
 	public boolean isPreparing()
 	{
 		return _state == EventState.PREPARING;
 	}
 	
+	/**
+	 * Sets the activation state of the event.<br>
+	 * If {@code false}, the state is set to {@code REGISTRATION}.
+	 * @param val The new activation status.
+	 */
 	public void setIsActivate(boolean val)
 	{
 		if (!val)
@@ -400,6 +459,12 @@ public class KrateisCubeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Recalculates the timing for the next event.<br>
+	 * This method updates the {@code _nextMatchTime} based on the current system clock.<br>
+	 * It cancels existing tasks and schedules new ones for registration closing and notifications.<br>
+	 * The internal state is set to {@code EventState.REGISTRATION} if it was not already started.
+	 */
 	public void recalcEventTime()
 	{
 		if (!_registerActive)
@@ -418,12 +483,13 @@ public class KrateisCubeManager implements IXmlReader
 		}
 		
 		final Calendar calendar = Calendar.getInstance();
-		if (calendar.get(Calendar.MINUTE) >= 57)
+		final int minute = calendar.get(Calendar.MINUTE);
+		if (minute >= 57)
 		{
 			calendar.add(Calendar.HOUR, 1);
 			calendar.set(Calendar.MINUTE, 27);
 		}
-		else if ((calendar.get(Calendar.MINUTE) >= 0) && (calendar.get(Calendar.MINUTE) <= 26))
+		else if ((minute >= 0) && (minute <= 26))
 		{
 			calendar.set(Calendar.MINUTE, 27);
 			calendar.set(Calendar.SECOND, 0);
@@ -469,6 +535,12 @@ public class KrateisCubeManager implements IXmlReader
 		// LOGGER.info(getClass().getSimpleName() + ": Next match " + TimeUtil.getDateTimeString(calendar.getTimeInMillis()));
 	}
 	
+	/**
+	 * Closes the current registration period.<br>
+	 * This method cancels any active periodic tasks.<br>
+	 * It sets {@code _registerActive} to {@code false}.<br>
+	 * The manager state is changed back to {@code EventState.PREPARING}.
+	 */
 	public void closeRegistration()
 	{
 		if (_periodTask != null)
@@ -482,6 +554,12 @@ public class KrateisCubeManager implements IXmlReader
 		_periodTask = ThreadPool.schedule(this::prepareEvent, 180000);
 	}
 	
+	/**
+	 * Broadcasts a specific message to all players based on the current event state.<br>
+	 * It handles different messages for registration countdowns and match start alerts.<br>
+	 * This method also schedules future messages using {@code ThreadPool}.
+	 * @param state The current {@code KrateiMsgType} used to determine which message to send.
+	 */
 	private void getManagerMessage(KrateiMsgType state)
 	{
 		final long lastTime = _nextMatchTime - System.currentTimeMillis();
@@ -496,13 +574,23 @@ public class KrateisCubeManager implements IXmlReader
 			case REGISTRATION_5:
 			{
 				_manager.broadcastPacket(new CreatureSay(_manager, ChatType.NPC_SHOUT, "There are 5 minutes remaining to register for Kratei's cube match."));
-				_msgTask = ThreadPool.schedule(() -> getManagerMessage(KrateiMsgType.REGISTRATION_3), lastTime - 180000);
+				if (lastTime > 180000)
+				{
+					_msgTask = ThreadPool.schedule(() -> getManagerMessage(KrateiMsgType.REGISTRATION_3), lastTime - 180000);
+				}
+				else if (lastTime > 60000)
+				{
+					_msgTask = ThreadPool.schedule(() -> getManagerMessage(KrateiMsgType.REGISTRATION_1), lastTime - 60000);
+				}
 				break;
 			}
 			case REGISTRATION_3:
 			{
 				_manager.broadcastPacket(new CreatureSay(_manager, ChatType.NPC_SHOUT, "There are 3 minutes remaining to register for Kratei's cube match."));
-				_msgTask = ThreadPool.schedule(() -> getManagerMessage(KrateiMsgType.REGISTRATION_1), lastTime - 60000);
+				if (lastTime > 60000)
+				{
+					_msgTask = ThreadPool.schedule(() -> getManagerMessage(KrateiMsgType.REGISTRATION_1), lastTime - 60000);
+				}
 				break;
 			}
 			case REGISTRATION_1:
@@ -524,21 +612,42 @@ public class KrateisCubeManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Returns the timestamp for the next scheduled match.<br>
+	 * This value is used to determine when the next event begins.
+	 * @return The time of the next match as a {@code long}.
+	 */
 	public long getNextMatchTime()
 	{
 		return _nextMatchTime;
 	}
 	
+	/**
+	 * Retrieves a specific arena based on its unique identifier.<br>
+	 * This method looks up the arena in the internal map.
+	 * @param id The unique integer ID of the arena to retrieve.
+	 * @return The {@code KrateiArena} object associated with the provided ID, or {@code null} if not found.
+	 */
 	public KrateiArena getArenaId(int id)
 	{
 		return _arenas.get(id);
 	}
 	
+	/**
+	 * Retrieves all active arenas.<br>
+	 * The map uses the arena ID as the key.
+	 * @return A {@code Map} containing all {@code KrateiArena} objects.
+	 */
 	public Map<Integer, KrateiArena> getArenas()
 	{
 		return _arenas;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code KrateisCubeManager}.<br>
+	 * Use this method to access the global manager for Krateis Cube events.
+	 * @return The active {@code KrateisCubeManager} instance.
+	 */
 	public static KrateisCubeManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles the transmission of dice roll results to the client.<br>
+ * It is used to synchronize random outcomes during gameplay events.
+ */
 public class Dice extends ServerPacket
 {
 	private final int _objectId;
@@ -34,12 +38,14 @@ public class Dice extends ServerPacket
 	private final int _z;
 	
 	/**
-	 * @param charObjId
-	 * @param itemId
-	 * @param number
-	 * @param x
-	 * @param y
-	 * @param z
+	 * Creates a new {@code Dice} packet.<br>
+	 * This constructor initializes the data for a dice roll event.
+	 * @param charObjId The unique identifier of the character object.
+	 * @param itemId The item ID associated with the dice.
+	 * @param number The result of the dice roll.
+	 * @param x The X coordinate of the dice position.
+	 * @param y The Y coordinate of the dice position.
+	 * @param z The Z coordinate of the dice position.
 	 */
 	public Dice(int charObjId, int itemId, int number, int x, int y, int z)
 	{

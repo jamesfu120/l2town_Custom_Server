@@ -31,12 +31,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of disabling a specific skill for an actor.<br>
+ * It prevents the target from using the designated {@code Skill} for a set duration.
  * @author Ofelin
  */
 public class DisableSkill extends AbstractEffect
 {
 	private final Set<Integer> _disabledSkills;
 	
+	/**
+	 * Creates a new {@code DisableSkill} effect.<br>
+	 * This constructor initializes the set of disabled skills from the provided parameters.<br>
+	 * It parses skill IDs separated by semicolons in the "disable" string.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public DisableSkill(StatSet params)
 	{
 		final String disable = params.getString("disable");
@@ -54,6 +62,14 @@ public class DisableSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It disables specific skills for the target creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The item used to trigger this effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -68,6 +84,13 @@ public class DisableSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It re-enables all skills that were previously disabled by this effect.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} who was affected by the skill.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

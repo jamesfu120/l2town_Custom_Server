@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to leave a Curious House.<br>
+ * This packet is processed by the server to update the player's status and location.
  * @author Mobius
  */
 public class RequestLeaveCuriousHouse extends ClientPacket

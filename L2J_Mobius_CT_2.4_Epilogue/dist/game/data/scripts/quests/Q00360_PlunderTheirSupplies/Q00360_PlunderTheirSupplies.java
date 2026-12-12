@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00360_PlunderTheirSupplies;
 
@@ -30,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Plunder Supplies (360)
- * @author netvirus
+ * @author netvirus, Mobius
  */
 public class Q00360_PlunderTheirSupplies extends Quest
 {
@@ -74,19 +78,19 @@ public class Q00360_PlunderTheirSupplies extends Quest
 		
 		switch (event)
 		{
-			case "30873-03.htm":
-			case "30873-09.html":
+			case "guard_coleman_q0360_03.htm":
+			case "guard_coleman_q0360_09.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30873-04.htm":
+			case "guard_coleman_q0360_04.htm":
 			{
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "30873-10.html":
+			case "guard_coleman_q0360_10.html":
 			{
 				qs.exitQuest(false, true);
 				htmltext = event;
@@ -98,10 +102,62 @@ public class Q00360_PlunderTheirSupplies extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				htmltext = (player.getLevel() >= MIN_LEVEL) ? "guard_coleman_q0360_02.htm" : "guard_coleman_q0360_01.html";
+				break;
+			}
+			case State.STARTED:
+			{
+				final long supplyCount = getQuestItemsCount(player, SUPPLY_ITEMS);
+				final long recipeCount = getQuestItemsCount(player, RECIPE_OF_SUPPLY);
+				if (supplyCount == 0)
+				{
+					if (recipeCount == 0)
+					{
+						htmltext = "guard_coleman_q0360_05.html";
+					}
+					else
+					{
+						giveAdena(player, (recipeCount * 6000), true);
+						takeItems(player, RECIPE_OF_SUPPLY, -1);
+						htmltext = "guard_coleman_q0360_08.html";
+					}
+				}
+				else
+				{
+					if (recipeCount == 0)
+					{
+						giveAdena(player, ((supplyCount * 100) + 6000), true);
+						takeItems(player, SUPPLY_ITEMS, -1);
+						htmltext = "guard_coleman_q0360_06.html";
+					}
+					else
+					{
+						giveAdena(player, (((supplyCount * 100) + 6000) + (recipeCount * 6000)), true);
+						takeItems(player, SUPPLY_ITEMS, -1);
+						takeItems(player, RECIPE_OF_SUPPLY, -1);
+						htmltext = "guard_coleman_q0360_07.html";
+					}
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
 		{
 			return;
 		}
@@ -126,57 +182,5 @@ public class Q00360_PlunderTheirSupplies extends Quest
 			
 			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30873-02.htm" : "30873-01.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				final long supplyCount = getQuestItemsCount(player, SUPPLY_ITEMS);
-				final long recipeCount = getQuestItemsCount(player, RECIPE_OF_SUPPLY);
-				if (supplyCount == 0)
-				{
-					if (recipeCount == 0)
-					{
-						htmltext = "30873-05.html";
-					}
-					else
-					{
-						giveAdena(player, (recipeCount * 6000), true);
-						takeItems(player, RECIPE_OF_SUPPLY, -1);
-						htmltext = "30873-08.html";
-					}
-				}
-				else
-				{
-					if (recipeCount == 0)
-					{
-						giveAdena(player, ((supplyCount * 100) + 6000), true);
-						takeItems(player, SUPPLY_ITEMS, -1);
-						htmltext = "30873-06.html";
-					}
-					else
-					{
-						giveAdena(player, (((supplyCount * 100) + 6000) + (recipeCount * 6000)), true);
-						takeItems(player, SUPPLY_ITEMS, -1);
-						takeItems(player, RECIPE_OF_SUPPLY, -1);
-						htmltext = "30873-07.html";
-					}
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

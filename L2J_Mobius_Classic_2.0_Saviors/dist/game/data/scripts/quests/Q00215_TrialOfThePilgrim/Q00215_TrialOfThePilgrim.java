@@ -115,7 +115,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 			{
 				if (qs.isMemoState(15) && hasQuestItems(player, BOOK_OF_DARKNESS))
 				{
-					takeItems(player, BOOK_OF_DARKNESS, 1);
+					takeItems(player, BOOK_OF_DARKNESS, -1);
 					qs.setMemoState(16);
 					qs.setCond(16, true);
 					htmltext = event;
@@ -137,7 +137,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 				if (qs.isMemoState(4) && hasQuestItems(player, ESSENSE_OF_FLAME))
 				{
 					giveItems(player, SPIRIT_OF_FLAME, 1);
-					takeItems(player, ESSENSE_OF_FLAME, 1);
+					takeItems(player, ESSENSE_OF_FLAME, -1);
 					qs.setMemoState(5);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -175,7 +175,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 				if (qs.isMemoState(14) && hasQuestItems(player, DEBRIS_OF_WILLOW))
 				{
 					giveItems(player, BOOK_OF_DARKNESS, 1);
-					takeItems(player, DEBRIS_OF_WILLOW, 1);
+					takeItems(player, DEBRIS_OF_WILLOW, -1);
 					qs.setMemoState(15);
 					qs.setCond(15, true);
 					htmltext = event;
@@ -291,8 +291,8 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					}
 					else if (memoState == 11)
 					{
-						takeItems(player, PICTURE_OF_NAHIR, 1);
-						takeItems(player, HAIR_OF_NAHIR, 1);
+						takeItems(player, PICTURE_OF_NAHIR, -1);
+						takeItems(player, HAIR_OF_NAHIR, -1);
 						giveItems(player, STATUE_OF_EINHASAD, 1);
 						qs.setMemoState(12);
 						qs.setCond(12, true);
@@ -369,7 +369,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					{
 						if (hasQuestItems(player, SPIRIT_OF_FLAME))
 						{
-							takeItems(player, SPIRIT_OF_FLAME, 1);
+							takeItems(player, SPIRIT_OF_FLAME, -1);
 							giveItems(player, TAG_OF_RUMOR, 1);
 							qs.setMemoState(6);
 							qs.setCond(7, true);
@@ -388,7 +388,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					{
 						if (hasQuestItems(player, VOUCHER_OF_TRIAL))
 						{
-							takeItems(player, VOUCHER_OF_TRIAL, 1);
+							takeItems(player, VOUCHER_OF_TRIAL, -1);
 							qs.setMemoState(2);
 							qs.setCond(2, true);
 							htmltext = "30571-01.html";
@@ -418,13 +418,13 @@ public class Q00215_TrialOfThePilgrim extends Quest
 							giveItems(player, BOOK_OF_SAGE, 1);
 						}
 						
-						takeItems(player, GREY_BADGE, 1);
-						takeItems(player, SPIRIT_OF_FLAME, 1);
-						takeItems(player, STATUE_OF_EINHASAD, 1);
+						takeItems(player, GREY_BADGE, -1);
+						takeItems(player, SPIRIT_OF_FLAME, -1);
+						takeItems(player, STATUE_OF_EINHASAD, -1);
 						if (hasQuestItems(player, BOOK_OF_DARKNESS))
 						{
 							addExpAndSp(player, 5000, 500);
-							takeItems(player, BOOK_OF_DARKNESS, 1);
+							takeItems(player, BOOK_OF_DARKNESS, -1);
 						}
 						
 						htmltext = "30612-01.html";
@@ -469,7 +469,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					else if (hasQuestItems(player, GREY_BADGE, BOOK_OF_GERALD))
 					{
 						giveAdena(player, 5000, true);
-						takeItems(player, BOOK_OF_GERALD, 1);
+						takeItems(player, BOOK_OF_GERALD, -1);
 						htmltext = "30650-04.html";
 					}
 					break;
@@ -481,7 +481,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						if (hasQuestItems(player, TAG_OF_RUMOR))
 						{
 							giveItems(player, GREY_BADGE, 1);
-							takeItems(player, TAG_OF_RUMOR, 1);
+							takeItems(player, TAG_OF_RUMOR, -1);
 							qs.setMemoState(8);
 							htmltext = "30651-01.html";
 						}
@@ -491,7 +491,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						if (hasQuestItems(player, TAG_OF_RUMOR))
 						{
 							giveItems(player, GREY_BADGE, 1);
-							takeItems(player, TAG_OF_RUMOR, 1);
+							takeItems(player, TAG_OF_RUMOR, -1);
 							qs.setMemoState(8);
 							htmltext = "30651-02.html";
 						}

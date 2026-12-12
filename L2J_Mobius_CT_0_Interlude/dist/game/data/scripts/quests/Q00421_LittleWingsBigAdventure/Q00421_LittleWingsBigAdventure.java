@@ -20,6 +20,13 @@
  */
 package quests.Q00421_LittleWingsBigAdventure;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.util.logging.Level;
+
+import org.l2jmobius.commons.database.DatabaseFactory;
+import org.l2jmobius.gameserver.data.holders.PetLevelData;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -27,23 +34,17 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
+import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * iCond is an internal variable, used because cond isn't developped on that quest (only 3 states) :
- * <ul>
- * <li>1-3 leads initial mimyu behavior ;</li>
- * <li>used for leaves support as mask : 4, 8, 16 or 32 = 60 overall ;</li>
- * <li>63 becomes the "marker" to get back to mimyu (60 + 3), meaning you hitted the 4 trees ;</li>
- * <li>setted to 100 if mimyu check is ok.</li>
- * </ul>
+ * Little Wing's Big Adventure (421)
  */
 public class Q00421_LittleWingsBigAdventure extends Quest
 {
@@ -51,8 +52,41 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 	private static final int CRONOS = 30610;
 	private static final int MIMYU = 30747;
 	
+	// Monsters
+	private static final int TREE_OF_WIND = 27185;
+	private static final int TREE_OF_ABYSS = 27188;
+	private static final int SOUL_OF_TREE_GUARDIAN = 27189;
+	
 	// Item
 	private static final int FAIRY_LEAF = 4325;
+	
+	// Skills
+	private static final int CURSE_OF_MYMYU = 4167;
+	private static final int DRYAD_ROOT = 1201;
+	private static final int VENOMOUS_POISON = 4243;
+	
+	// Trees of wind, star, twilight and abyss
+	private static final int[] MIN_HITS =
+	{
+		270,
+		400,
+		150,
+		270
+	};
+	private static final int[] LEAF_CHANCES =
+	{
+		3,
+		2,
+		2,
+		2
+	};
+	private static final String[] DRUNK_MESSAGES =
+	{
+		"Hey, you've already drunk the essence of wind!",
+		"Hey, you've already drunk the essence of a star!",
+		"Hey, you've already drunk the essence of dusk!",
+		"Hey, you've already drunk the essence of the abyss!"
+	};
 	
 	public Q00421_LittleWingsBigAdventure()
 	{
@@ -227,8 +261,29 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 								final Item item = player.getInventory().getItemByItemId(i);
 								if ((item != null) && (item.getObjectId() == st.getInt("summonOid")))
 								{
+									// The strider takes over the hatchling's pet record, keeping its name, level and experience.
+									final int level = item.getEnchantLevel();
+									final Item bugle = player.addItem(ItemProcessType.QUEST, i + 922, 1, level, npc, true);
+									final PetLevelData striderData = PetData.getInstance().getPetLevelData(PetData.getInstance().getPetDataHolderByItemId(i + 922).getNpcId(), level);
+									if ((bugle != null) && (striderData != null))
+									{
+										try (Connection con = DatabaseFactory.getConnection();
+											PreparedStatement ps = con.prepareStatement("UPDATE pets SET item_obj_id=?, curHp=?, curMp=?, fed=? WHERE item_obj_id=?"))
+										{
+											ps.setInt(1, bugle.getObjectId());
+											ps.setDouble(2, striderData.getPetMaxHP());
+											ps.setDouble(3, striderData.getPetMaxMP());
+											ps.setInt(4, striderData.getPetMaxFeed());
+											ps.setInt(5, item.getObjectId());
+											ps.execute();
+										}
+										catch (Exception e)
+										{
+											LOGGER.log(Level.WARNING, "Could not pass the hatchling record of " + player + " to the strider: " + e.getMessage(), e);
+										}
+									}
+									
 									takeItems(player, i, 1);
-									giveItems(player, i + 922, 1, item.getEnchantLevel()); // TODO: rebuild entirely pet system in order enchant is given a fuck. Supposed to give an item level XX for a flute level XX.
 									st.exitQuest(true, true);
 									return "30747-16.htm";
 								}
@@ -236,12 +291,8 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 							
 							// Curse if the registered objectId is the wrong one (switch flutes).
 							htmltext = "30747-18.htm";
-							
-							final Skill skill = SkillData.getInstance().getSkill(4167, 1);
-							if ((skill != null) && player.isAffectedBySkill(skill.getId()))
-							{
-								skill.applyEffects(npc, player);
-							}
+							npc.setTarget(player);
+							npc.doCast(SkillData.getInstance().getSkill(CURSE_OF_MYMYU, 1));
 						}
 						break;
 					}
@@ -268,39 +319,80 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 			}
 		}
 		
-		// Condition required : 2.
 		final QuestState st = getQuestState(attacker, false);
-		if ((st == null) || !st.isCond(2))
+		if ((st != null) && st.isCond(2))
 		{
-			return;
-		}
-		
-		// A pet was the attacker, and the objectId is the good one.
-		if (isPet && (attacker.getSummon().getControlObjectId() == st.getInt("summonOid")))
-		{
-			// Random luck is reached and you still have some leaves ; go further.
-			if ((getRandom(100) < 1) && hasQuestItems(st.getPlayer(), FAIRY_LEAF))
+			if (isPet)
 			{
+				final int index = npc.getId() - TREE_OF_WIND;
 				final int idMask = (int) MathUtil.pow(2, (npc.getId() - 27182) - 1);
 				final int iCond = st.getInt("iCond");
 				if ((iCond | idMask) != iCond)
 				{
-					st.set("iCond", String.valueOf(iCond | idMask));
-					npc.broadcastSay(ChatType.GENERAL, "Give me a Fairy Leaf...!");
-					takeItems(st.getPlayer(), FAIRY_LEAF, 1);
-					npc.broadcastSay(ChatType.GENERAL, "Leave now, before you incur the wrath of the guardian ghost...");
-					
-					// Four leafs have been used ; update quest state.
-					if (st.getInt("iCond") == 63)
+					// The tree counts the hits of the right hatchling, the leaf can only be given past its threshold.
+					if (attacker.getSummon().getControlObjectId() == st.getInt("summonOid"))
 					{
-						st.setCond(3, true);
+						final int hits = st.getInt("hits") + 1;
+						st.set("hits", String.valueOf(hits));
+						if (hits < MIN_HITS[index])
+						{
+							if ((npc.getId() == TREE_OF_ABYSS) && (getRandom(100) < 2))
+							{
+								npc.setTarget(attacker);
+								npc.doCast(SkillData.getInstance().getSkill(DRYAD_ROOT, 33));
+							}
+						}
+						else if ((getRandom(100) < LEAF_CHANCES[index]) && hasQuestItems(attacker, FAIRY_LEAF))
+						{
+							st.set("iCond", String.valueOf(iCond | idMask));
+							st.unset("hits");
+							npc.broadcastSay(ChatType.GENERAL, "Give me a Fairy Leaf...!");
+							takeItems(attacker, FAIRY_LEAF, 1);
+							
+							// Four leafs have been used ; update quest state.
+							if (st.getInt("iCond") == 63)
+							{
+								st.setCond(3, true);
+							}
+							else
+							{
+								playSound(attacker, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+						}
 					}
-					else
+				}
+				else
+				{
+					switch (getRandom(3))
 					{
-						playSound(st.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						case 0:
+						{
+							npc.broadcastSay(ChatType.GENERAL, "Why do you bother me again?");
+							break;
+						}
+						case 1:
+						{
+							npc.broadcastSay(ChatType.GENERAL, DRUNK_MESSAGES[index]);
+							break;
+						}
+						default:
+						{
+							npc.broadcastSay(ChatType.GENERAL, "Leave now, before you incur the wrath of the guardian ghost...");
+							break;
+						}
 					}
 				}
 			}
+			else if (getRandom(100) < 30)
+			{
+				npc.setTarget(attacker);
+				npc.doCast(SkillData.getInstance().getSkill(VENOMOUS_POISON, 1));
+			}
+		}
+		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.67)) && (getRandom(100) < 30))
+		{
+			npc.setTarget(attacker);
+			npc.doCast(SkillData.getInstance().getSkill(VENOMOUS_POISON, 1));
 		}
 	}
 	
@@ -309,22 +401,18 @@ public class Q00421_LittleWingsBigAdventure extends Quest
 	{
 		final Creature originalKiller = isPet ? killer.getSummon() : killer;
 		
-		// Tree curses the killer.
-		if ((getRandom(100) < 30) && (originalKiller != null))
-		{
-			final Skill skill = SkillData.getInstance().getSkill(4243, 1);
-			if ((skill != null) && originalKiller.isAffectedBySkill(skill.getId()))
-			{
-				skill.applyEffects(npc, originalKiller);
-			}
-		}
-		
-		// Spawn 20 ghosts, attacking the killer.
+		// Spawn 20 ghosts attacking the killer, the first one poisons it.
 		for (int i = 0; i < 20; i++)
 		{
-			final Attackable newNpc = addSpawn(27189, npc.getX(), npc.getY(), npc.getZ(), getRandom(65536), true, 300000).asAttackable();
+			final Attackable newNpc = addSpawn(SOUL_OF_TREE_GUARDIAN, npc.getX(), npc.getY(), npc.getZ(), getRandom(65536), true, 300000).asAttackable();
 			newNpc.setRunning();
 			newNpc.addDamageHate(originalKiller, 0, 999);
+			if (i == 0)
+			{
+				newNpc.setTarget(originalKiller);
+				newNpc.doCast(SkillData.getInstance().getSkill(VENOMOUS_POISON, 1));
+			}
+			
 			newNpc.getAI().setIntentionAttack(originalKiller);
 		}
 	}

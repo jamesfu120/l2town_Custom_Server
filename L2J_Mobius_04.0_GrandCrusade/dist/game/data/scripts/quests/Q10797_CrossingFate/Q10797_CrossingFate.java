@@ -28,9 +28,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -95,6 +95,11 @@ public class Q10797_CrossingFate extends Quest
 			}
 			case "31683-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -107,7 +112,7 @@ public class Q10797_CrossingFate extends Quest
 					{
 						addExpAndSp(player, 306167814, 653);
 						giveStoryQuestReward(npc, player);
-						qs.exitQuest(QuestType.ONE_TIME, true);
+						qs.exitQuest(QuestFinishType.ONE_TIME, true);
 						htmltext = event;
 					}
 					else

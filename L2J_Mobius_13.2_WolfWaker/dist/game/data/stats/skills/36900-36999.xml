@@ -114,10 +114,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<DERANGEMENT>50</DERANGEMENT>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>50</DERANGEMENT>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -126,10 +126,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>30</HOLD>
+				<OBSTRUCTION>30</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>30</HOLD>
+				<OBSTRUCTION>30</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -138,10 +138,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>30</SHOCK>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>30</SHOCK>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -159,10 +159,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<PARALYZE>30</PARALYZE>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>30</PARALYZE>
+				<CONFUSION>30</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -171,10 +171,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<CHANGEBODY>30</CHANGEBODY>
+				<STUPOR>30</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<CHANGEBODY>30</CHANGEBODY>
+				<STUPOR>30</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -183,10 +183,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>30</POISON>
+				<INFECTION>30</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>30</POISON>
+				<INFECTION>30</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -205,10 +205,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<TURN_STONE>30</TURN_STONE>
+				<PETRIFICATION>30</PETRIFICATION>
 			</effect>
 			<effect name="DefenceTrait">
-				<TURN_STONE>30</TURN_STONE>
+				<PETRIFICATION>30</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -229,10 +229,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<ZONE>30</ZONE>
+				<DANGER_ZONE>30</DANGER_ZONE>
 			</effect>
 			<effect name="DefenceTrait">
-				<ZONE>30</ZONE>
+				<DANGER_ZONE>30</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -251,10 +251,10 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<DERANGEMENT>50</DERANGEMENT>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>50</DERANGEMENT>
+				<CONFUSION>50</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -945,18 +945,14 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
-				<ZONE>50</ZONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<DEBILITATION>50</DEBILITATION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<PETRIFICATION>50</PETRIFICATION>
+				<DANGER_ZONE>50</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -967,6 +963,7 @@
 		<effects>
 			<effect name="ShotsBonus">
 				<amount>2</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -976,7 +973,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -986,7 +983,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -996,7 +993,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<CHANGEBODY>5</CHANGEBODY>
+				<STUPOR>5</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1006,7 +1003,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1026,7 +1023,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<TURN_STONE>5</TURN_STONE>
+				<PETRIFICATION>5</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -1036,7 +1033,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1046,7 +1043,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1331,6 +1328,7 @@
 		<effects>
 			<effect name="ShotsBonus">
 				<amount>1</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -1341,6 +1339,7 @@
 		<effects>
 			<effect name="ShotsBonus">
 				<amount>1</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -1350,14 +1349,14 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>5</HOLD>
-				<SHOCK>5</SHOCK>
-				<PARALYZE>5</PARALYZE>
-				<CHANGEBODY>5</CHANGEBODY>
-				<POISON>5</POISON>
-				<TURN_STONE>5</TURN_STONE>
+				<OBSTRUCTION>5</OBSTRUCTION>
+				<CONFUSION>5</CONFUSION>
+				<DEBILITATION>5</DEBILITATION>
+				<STUPOR>5</STUPOR>
+				<INFECTION>5</INFECTION>
+				<PETRIFICATION>5</PETRIFICATION>
 				<PULL>5</PULL>
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1367,14 +1366,14 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>5</HOLD>
-				<SHOCK>5</SHOCK>
-				<PARALYZE>5</PARALYZE>
-				<CHANGEBODY>5</CHANGEBODY>
-				<POISON>5</POISON>
-				<TURN_STONE>5</TURN_STONE>
+				<OBSTRUCTION>5</OBSTRUCTION>
+				<CONFUSION>5</CONFUSION>
+				<DEBILITATION>5</DEBILITATION>
+				<STUPOR>5</STUPOR>
+				<INFECTION>5</INFECTION>
+				<PETRIFICATION>5</PETRIFICATION>
 				<PULL>5</PULL>
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1384,7 +1383,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<ZONE>3</ZONE>
+				<DANGER_ZONE>3</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1527,14 +1526,14 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>10</HOLD>
-				<SHOCK>10</SHOCK>
-				<PARALYZE>10</PARALYZE>
-				<CHANGEBODY>10</CHANGEBODY>
-				<POISON>10</POISON>
-				<TURN_STONE>10</TURN_STONE>
+				<OBSTRUCTION>10</OBSTRUCTION>
+				<CONFUSION>10</CONFUSION>
+				<DEBILITATION>10</DEBILITATION>
+				<STUPOR>10</STUPOR>
+				<INFECTION>10</INFECTION>
+				<PETRIFICATION>10</PETRIFICATION>
 				<PULL>10</PULL>
-				<ZONE>10</ZONE>
+				<DANGER_ZONE>10</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1544,14 +1543,14 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="AttackTrait">
-				<HOLD>10</HOLD>
-				<SHOCK>10</SHOCK>
-				<PARALYZE>10</PARALYZE>
-				<CHANGEBODY>10</CHANGEBODY>
-				<POISON>10</POISON>
-				<TURN_STONE>10</TURN_STONE>
+				<OBSTRUCTION>10</OBSTRUCTION>
+				<CONFUSION>10</CONFUSION>
+				<DEBILITATION>10</DEBILITATION>
+				<STUPOR>10</STUPOR>
+				<INFECTION>10</INFECTION>
+				<PETRIFICATION>10</PETRIFICATION>
 				<PULL>10</PULL>
-				<ZONE>10</ZONE>
+				<DANGER_ZONE>10</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1561,7 +1560,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1571,7 +1570,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1581,7 +1580,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>5</SLEEP>
+				<STUPOR>5</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1591,7 +1590,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1611,7 +1610,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<TURN_STONE>5</TURN_STONE>
+				<PETRIFICATION>5</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -1621,7 +1620,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1631,7 +1630,7 @@
 		<operateType>P</operateType>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>

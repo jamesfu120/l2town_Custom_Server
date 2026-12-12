@@ -160,6 +160,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18209" level="1" /> <!-- Dandy's Home Run Ball -->
 		</skills>
@@ -169,7 +170,7 @@
 		<set name="icon" val="icon.blue_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45417" name="Blue Save Card (R95-grade)" type="EtcItem">
@@ -177,7 +178,7 @@
 		<set name="icon" val="icon.blue_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45418" name="Blue Save Card (R99-grade)" type="EtcItem">
@@ -185,7 +186,7 @@
 		<set name="icon" val="icon.blue_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45419" name="Red Save Card (R-grade)" type="EtcItem">
@@ -193,7 +194,7 @@
 		<set name="icon" val="icon.red_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45420" name="Red Save Card (R95-grade)" type="EtcItem">
@@ -201,7 +202,7 @@
 		<set name="icon" val="icon.red_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45421" name="Red Save Card (R99-grade)" type="EtcItem">
@@ -209,7 +210,7 @@
 		<set name="icon" val="icon.red_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45422" name="Royal Blue Save Card (R-grade)" type="EtcItem">
@@ -217,7 +218,7 @@
 		<set name="icon" val="icon.royal_blue_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45423" name="Royal Blue Save Card (R95-grade)" type="EtcItem">
@@ -225,7 +226,7 @@
 		<set name="icon" val="icon.royal_blue_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45424" name="Royal Blue Save Card (R99-grade)" type="EtcItem">
@@ -233,7 +234,7 @@
 		<set name="icon" val="icon.royal_blue_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45425" name="Royal Red Save Card (R-grade)" type="EtcItem">
@@ -241,7 +242,7 @@
 		<set name="icon" val="icon.royal_red_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45426" name="Royal Red Save Card (R95-grade)" type="EtcItem">
@@ -249,7 +250,7 @@
 		<set name="icon" val="icon.royal_red_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45427" name="Royal Red Save Card (R99-grade)" type="EtcItem">
@@ -257,7 +258,7 @@
 		<set name="icon" val="icon.royal_red_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 	</item>
 	<item id="45428" name="Orichalcum Arrow" additionalName="Event" type="EtcItem">
@@ -295,6 +296,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="86400000" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45431" name="Entrance Pass: Baylor" type="EtcItem">
 		<!-- Double-click to reset cooldown to Baylor's dungeon. Can only be used once a day outside of the instance zone. -->
@@ -307,6 +309,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="86400000" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45432" name="Entrance Pass: Kartia's Labyrinth Lv. 95 Party" type="EtcItem">
 		<!-- Double-click to reset cooldown to Kartia's Labyrinth. Can only be used once a day outside of the instance zone. -->
@@ -319,6 +322,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="86400000" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45433" name="NC Dinos Hat Appearance Stone" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of an NC Dinos Hat (30-day). Works for item with the same number of slots. You need an appearance item, which remains intact after its appearance is extracted. An appearance-modified item has no change in abilities. Double-click to use. Warning: When changed to the appearance of a female-only hair accessory, it cannot be equipped by a male character. -->
@@ -332,6 +336,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45434" name="NC Dinos Hat Appearance Stone Pack (30-day)" type="EtcItem">
 		<!-- Wrapped Pack containing an NC Dinos Hat Appearance Stone (30-day). -->
@@ -343,6 +348,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45433" min="1" max="1" chance="100" /> <!-- NC Dinos Hat Appearance Stone - 30-day -->
 		</capsuled_items>
@@ -359,6 +365,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45436" name="NC Dinos Uniform Appearance Stone Pack (30-day)" type="EtcItem">
 		<!-- Wrapped Pack containing an NC Dinos Uniform Appearance Stone (30-day). -->
@@ -370,6 +377,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45435" min="1" max="1" chance="100" /> <!-- NC Dinos Uniform Appearance Stone - 30-day -->
 		</capsuled_items>
@@ -387,6 +395,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 			<stat type="maxMp">21</stat>
@@ -402,6 +411,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45437" min="1" max="1" chance="100" /> <!-- Baium's Ring - 30-day -->
 		</capsuled_items>
@@ -427,6 +437,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45441" name="Agathion - Alien Celebrity Pack" additionalName="Event" type="EtcItem">
 		<!-- Wrapped Pack containing Kisung. -->
@@ -450,6 +461,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45443" name="Transformation Potion: L2B2" additionalName="Event" type="EtcItem">
 		<!-- For 10 min., transform into a speedy L2B2. -->
@@ -464,6 +476,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="commissionItemType" val="POTION" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18214" level="1" /> <!-- Transformation Potion: L2B2 -->
 		</skills>
@@ -478,6 +491,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45445" name="Sealed Visitation Scroll: Hellbound" additionalName="30-min" type="EtcItem">
 		<!-- A protection scroll made by the Black Marketeer of Mammon using counterfeit Atelia. When used, a character Lv. 98 or below can stay in Hellbound. -->
@@ -488,6 +502,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45446" name="Visitation Scroll: Hellbound" additionalName="30-min" type="EtcItem">
 		<!-- A protection scroll made by the Black Marketeer of Mammon using counterfeit Atelia. When used, a character Lv. 98 or below can stay in Hellbound. -->
@@ -500,6 +515,7 @@
 		<set name="time" val="30" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45447" name="Sealed Visitation Scroll: Hellbound" additionalName="90-min" type="EtcItem">
 		<!-- A protection scroll made by the Black Marketeer of Mammon using counterfeit Atelia. When used, a character Lv. 98 or below can stay in Hellbound. -->
@@ -510,6 +526,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45448" name="Visitation Scroll: Hellbound" additionalName="90-min" type="EtcItem">
 		<!-- A protection scroll made by the Black Marketeer of Mammon using counterfeit Atelia. When used, a character Lv. 98 or below can stay in Hellbound. -->
@@ -522,6 +539,7 @@
 		<set name="time" val="90" />
 		<set name="is_destroyable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45449" name="Magma Ore" type="EtcItem">
 		<!-- A stone that was formed with hardened lava. It can be obtained by killing monsters in the Blazing Swamp. Take it to Harp Zu Hestui to get a reward. -->
@@ -534,6 +552,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45450" name="Test Arrow" additionalName="Atk. Spd." type="EtcItem">
 		<!-- Atk. Spd. Test. -->
@@ -556,6 +575,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45452" name="Flower Petal" additionalName="Event" type="EtcItem">
 		<!-- A flower petal that marks the beginning of spring. Collect a certain amount and exchange them for a reward by clicking on the Points button in the Player Commendation Points screen. -->
@@ -565,6 +585,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45453" name="Cool Hat Pack" additionalName="Event" type="EtcItem">
 		<!-- Wrapped Pack containing either a Napoleon Hat Appearance Stone (1-day), Zorro Hat Appearance Stone (1-day), or a Ruthless Tribe Mask Appearance Stone (1-day). -->
@@ -572,6 +593,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45454" name="Power Scroll" additionalName="Event" type="EtcItem">
 		<!-- For 30 minutes, Atk. Attribute + 100, P. Atk. + 20%, M. Atk. + 30%, Atk./Casting Spd. + 10%, P./M. Accuracy + 4, Speed + 10, Max. HP/MP/CP + 10%, P./M. Def + 10%, MP Consumption - 10%. Cannot be stacked with Art of Seduction. -->
@@ -580,6 +602,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45455" name="Appearance Stone: Zorro Hat" additionalName="90-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Zorro Hat (90-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -589,6 +612,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45456" name="Appearance Stone: Top Hat" additionalName="90-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Top Hat (90-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -598,6 +622,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45457" name="Appearance Stone: Napoleon Hat" additionalName="90-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Napoleon Hat (90-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -607,6 +632,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45458" name="Appearance Stone: Ruthless Tribe Mask" additionalName="90-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Ruthless Tribe Mask (90-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -616,6 +642,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45459" name="Appearance Stone: Zorro Hat" additionalName="1-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Zorro Hat (1-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -625,6 +652,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45460" name="Appearance Stone: Top Hat" additionalName="1-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Top Hat (1-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -634,6 +662,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45461" name="Appearance Stone: Napoleon Hat" additionalName="1-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Napoleon Hat (1-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -643,6 +672,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45462" name="Appearance Stone: Ruthless Tribe Mask" additionalName="1-day" type="EtcItem">
 		<!-- Changes the appearance of a hair accessory into that of a Ruthless Tribe Mask (1-day). Works for item with the same number of slots. An appearance-modified item has no change in abilities. Double-click to use. -->
@@ -652,6 +682,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_HAIRACC" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45463" name="Entrance Pass: Nightmare Kamaloka" type="EtcItem">
 		<!-- Double-click to reset cooldown to Nightmare Kamaloka. Can only be used once a day outside of the instance zone. -->
@@ -663,6 +694,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="86400000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18222" level="1" /> <!-- Extra Pass - Nightmare Kamaloka -->
 		</skills>
@@ -697,6 +729,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45467" name="Intact PK Pack" type="EtcItem">
 		<!-- Obtained from Ancient Literature Caravaner Budenka for helping the Hellbound monsters that were brainwashed by Beleth. There is a chance of acquiring a Scroll: PK. -->
@@ -706,6 +739,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45468" name="Damaged Reputation Pack" type="EtcItem">
 		<!-- Obtained from Ancient Literature Caravaner Budenka for helping the Hellbound monsters that were brainwashed by Beleth. There is a very low chance of acquiring a Scroll: Reputation. -->
@@ -715,6 +749,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45469" name="Intact Reputation Pack" type="EtcItem">
 		<!-- Obtained from Ancient Literature Caravaner Budenka for helping the Hellbound monsters that were brainwashed by Beleth. There is a chance of acquiring a Scroll: Reputation. -->
@@ -724,6 +759,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45470" name="Damaged Elcyum Pack" type="EtcItem">
 		<!-- Obtained from Ancient Literature Caravaner Budenka for helping the Hellbound monsters that were brainwashed by Beleth. There is a very low chance of acquiring Elcyum Powder. -->
@@ -733,6 +769,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45471" name="Intact Elcyum Pack" type="EtcItem">
 		<!-- Obtained from Ancient Literature Caravaner Budenka for helping the Hellbound monsters that were brainwashed by Beleth. There is a chance of acquiring Elcyum Powder. -->
@@ -742,6 +779,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45472" name="Flash Grenade" additionalName="Event" type="EtcItem">
 		<!-- A flash grenade that will let you identify hidden targets. -->
@@ -750,6 +788,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45473" name="Fresh Blue Mackerel" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -757,6 +796,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45474" name="Fresh Minnow" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -764,6 +804,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45475" name="Fresh Flatfish" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -771,6 +812,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45476" name="Fresh Mandarin Fish" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -778,6 +820,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45477" name="Fresh Rockfish" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -785,42 +828,49 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45478" name="Fresh Goldfish" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_normal_i07" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45479" name="Fresh Salmon" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_normal_i10" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45480" name="Fresh Eel" type="EtcItem">
 		<!-- Double-click to get a Crafted Fish. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_normal_i09" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45481" name="Fresh Marlin" type="EtcItem">
 		<!-- Double-click to get a Fish Pearl. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_normal_i12" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45482" name="Fresh Catfish" type="EtcItem">
 		<!-- Double-click to get a Fish Pearl. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_small_i11" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45483" name="Fresh Tuna" type="EtcItem">
 		<!-- Double-click to get a Fish Pearl. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_normal_i14" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45484" name="Fresh Carp" type="EtcItem">
 		<!-- Double-click to get a Fish Pearl. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -828,12 +878,14 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45485" name="Fresh Whale" type="EtcItem">
 		<!-- Double-click to get a Fish Pearl. You can use this as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
 		<set name="icon" val="icon.fish_huge_i15" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45486" name="Wooden Treasure Chest" type="EtcItem">
 		<!-- Double-click to get an item. -->
@@ -844,6 +896,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18254" level="1" /> <!-- Wooden Treasure Chest -->
 		</skills>
@@ -857,6 +910,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18255" level="1" /> <!-- Silver Treasure Chest -->
 		</skills>
@@ -870,6 +924,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18256" level="1" /> <!-- Golden Treasure Chest -->
 		</skills>
@@ -881,6 +936,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45490" name="Fish Pearl" type="EtcItem">
 		<!-- Can be used as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -889,6 +945,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45491" name="Fresh Whale Blubber" type="EtcItem">
 		<!-- Can be used as a crafting ingredient or trade for an appearance modification item through a fishing guild member. -->
@@ -897,6 +954,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45492" name="Normal Fishing Rod" additionalName="30-day" type="Weapon">
 		<!-- A 30-day fishing rod. Consumes 1 Fishing Shot. -->
@@ -910,6 +968,7 @@
 		<set name="weight" val="1000" />
 		<set name="time" val="43200" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -942,6 +1001,7 @@
 		<set name="weight" val="1000" />
 		<set name="commissionItemType" val="OTHER_WEAPON" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -961,6 +1021,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="price" val="3000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45496" name="Special Bait" type="EtcItem">
 		<!-- Special bait for fishing. Use to catch shiny fish. -->
@@ -971,6 +1032,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45497" name="Fishing Shot (Not in Use)" type="EtcItem">
 		<!-- Soulshot for fishing rods. Doubles the fishing success rate. -->
@@ -979,6 +1041,7 @@
 		<set name="etcitem_type" val="SOULSHOT" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45498" name="Fishing Pack" additionalName="Event" type="EtcItem">
 		<!-- A Fishing Pack prepared by Goldeen. Double-click to get Bait and Fishing Shots. -->

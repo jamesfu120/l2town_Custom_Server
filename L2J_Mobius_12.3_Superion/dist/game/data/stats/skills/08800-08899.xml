@@ -2330,9 +2330,8 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>10</PARALYZE>
-				<AIRBIND>10</AIRBIND>
-				<DEPORT>10</DEPORT>
+				<CONFUSION>10</CONFUSION>
+				<OBSTRUCTION>10</OBSTRUCTION>
 			</effect>
 			<effect name="DamageShieldResist">
 				<amount>5</amount>
@@ -2623,10 +2622,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>20</SHOCK>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>20</SHOCK>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2642,10 +2641,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>20</HOLD>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>20</HOLD>
+				<OBSTRUCTION>20</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2661,10 +2660,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>20</BLEED>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>20</BLEED>
+				<INFECTION>20</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2680,10 +2679,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>20</PARALYZE>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>20</PARALYZE>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2699,14 +2698,14 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>20</HOLD>
-				<DERANGEMENT>20</DERANGEMENT>
-				<SLEEP>20</SLEEP>
+				<OBSTRUCTION>20</OBSTRUCTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>20</HOLD>
-				<DERANGEMENT>20</DERANGEMENT>
-				<SLEEP>20</SLEEP>
+				<OBSTRUCTION>20</OBSTRUCTION>
+				<CONFUSION>20</CONFUSION>
+				<STUPOR>20</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -2722,10 +2721,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>20</SLEEP>
+				<STUPOR>20</STUPOR>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>20</SLEEP>
+				<STUPOR>20</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -2741,10 +2740,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>20</POISON>
+				<INFECTION>20</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2760,12 +2759,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKBACK>20</KNOCKBACK>
-				<KNOCKDOWN>20</KNOCKDOWN>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>20</KNOCKBACK>
-				<KNOCKDOWN>20</KNOCKDOWN>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2781,10 +2778,10 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="AttackTrait">
-				<AIRBIND>20</AIRBIND>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>20</AIRBIND>
+				<CONFUSION>20</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2813,17 +2810,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
 				<amount>-100</amount>
@@ -2844,6 +2838,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>300000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="8892" toLevel="1" name="Bleed">
 		<!-- Inflicts bleed on nearby enemies. Requires 1 Dragon Blood. Inflicted status: Infection (Bleed, Poison). -->
@@ -2854,6 +2849,7 @@
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>300000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="8893" toLevel="1" name="Antharas' Breath">
 		<!-- Gradually freezes the enemy's body for 5 sec. and after that paralyzes them for 10 sec. Ignores debuff resistance. Consumes 1 Dragon Blood. Cannot be used in the Olympiad or the Ceremony of Chaos. -->

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00373_SupplierOfReagents;
 
@@ -29,7 +33,7 @@ import quests.Q00235_MimirsElixir.Q00235_MimirsElixir;
 
 /**
  * Supplier of Reagents (373)
- * @author Joxit
+ * @author Joxit, Mobius
  */
 public class Q00373_SupplierOfReagents extends Quest
 {
@@ -87,20 +91,20 @@ public class Q00373_SupplierOfReagents extends Quest
 	static
 	{
 		// List of ingredients to mix
-		HTML_TO_MEMO_STATE.put("31149-03.html", 11);
-		HTML_TO_MEMO_STATE.put("31149-04.html", 12);
-		HTML_TO_MEMO_STATE.put("31149-05.html", 13);
-		HTML_TO_MEMO_STATE.put("31149-06.html", 14);
-		HTML_TO_MEMO_STATE.put("31149-07.html", 15);
-		HTML_TO_MEMO_STATE.put("31149-08.html", 16);
-		HTML_TO_MEMO_STATE.put("31149-09.html", 17);
-		HTML_TO_MEMO_STATE.put("31149-10.html", 18);
-		HTML_TO_MEMO_STATE.put("31149-11.html", 19);
-		HTML_TO_MEMO_STATE.put("31149-12.html", 20);
-		HTML_TO_MEMO_STATE.put("31149-13.html", 21);
-		HTML_TO_MEMO_STATE.put("31149-14.html", 22);
-		HTML_TO_MEMO_STATE.put("31149-15.html", 23);
-		HTML_TO_MEMO_STATE.put("31149-16.html", 24);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_03.html", 11);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_04.html", 12);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_05.html", 13);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_06.html", 14);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_07.html", 15);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_08.html", 16);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_09.html", 17);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_10.html", 18);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_11.html", 19);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_12.html", 20);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_13.html", 21);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_14.html", 22);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_15.html", 23);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_16.html", 24);
 		MEMO_STATE_TO_ITEM.put(11, new ItemHolder(WYRM_BLOOD, 10));
 		MEMO_STATE_TO_ITEM.put(12, new ItemHolder(LAVA_STONE, 10));
 		MEMO_STATE_TO_ITEM.put(13, new ItemHolder(MOONSTONE_SHARD, 10));
@@ -117,12 +121,12 @@ public class Q00373_SupplierOfReagents extends Quest
 		MEMO_STATE_TO_ITEM.put(24, new ItemHolder(LUNARGENT, 1));
 		
 		// List of catalysts to mix
-		HTML_TO_MEMO_STATE.put("31149-19.html", 1100);
-		HTML_TO_MEMO_STATE.put("31149-20.html", 1200);
-		HTML_TO_MEMO_STATE.put("31149-21.html", 1300);
-		HTML_TO_MEMO_STATE.put("31149-22.html", 1400);
-		HTML_TO_MEMO_STATE.put("31149-23.html", 1500);
-		HTML_TO_MEMO_STATE.put("31149-24.html", 1600);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_19.html", 1100);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_20.html", 1200);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_21.html", 1300);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_22.html", 1400);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_23.html", 1500);
+		HTML_TO_MEMO_STATE.put("alchemical_mixing_jar_q0373_24.html", 1600);
 		MEMO_STATE_TO_ITEM.put(1100, new ItemHolder(BLOOD_ROOT, 1));
 		MEMO_STATE_TO_ITEM.put(1200, new ItemHolder(VOLCANIC_ASH, 1));
 		MEMO_STATE_TO_ITEM.put(1300, new ItemHolder(QUICKSILVER, 1));
@@ -131,21 +135,21 @@ public class Q00373_SupplierOfReagents extends Quest
 		MEMO_STATE_TO_ITEM.put(1600, new ItemHolder(MIDNIGHT_OIL, 1));
 		
 		// The reward is the sum of ingredient and catalyst
-		MEMO_STATE_TO_REWARD.put(1111, new Entry(DRACOPLASM, "31149-30.html"));
-		MEMO_STATE_TO_REWARD.put(1212, new Entry(MAGMA_DUST, "31149-31.html"));
-		MEMO_STATE_TO_REWARD.put(1213, new Entry(MOON_DUST, "31149-32.html"));
-		MEMO_STATE_TO_REWARD.put(1114, new Entry(NECROPLASM, "31149-33.html"));
-		MEMO_STATE_TO_REWARD.put(1115, new Entry(DEMONPLASM, "31149-34.html"));
-		MEMO_STATE_TO_REWARD.put(1216, new Entry(INFERNO_DUST, "31149-35.html"));
-		MEMO_STATE_TO_REWARD.put(1317, new Entry(DRACONIC_ESSENCE, "31149-36.html"));
-		MEMO_STATE_TO_REWARD.put(1418, new Entry(FIRE_ESSENCE, "31149-37.html"));
-		MEMO_STATE_TO_REWARD.put(1319, new Entry(LUNARGENT, "31149-38.html"));
-		MEMO_STATE_TO_REWARD.put(1320, new Entry(MIDNIGHT_OIL, "31149-39.html"));
-		MEMO_STATE_TO_REWARD.put(1421, new Entry(DEMONIC_ESSENCE, "31149-40.html"));
-		MEMO_STATE_TO_REWARD.put(1422, new Entry(ABYSS_OIL, "31149-41.html"));
-		MEMO_STATE_TO_REWARD.put(1523, new Entry(HELLFIRE_OIL, "31149-42.html"));
-		MEMO_STATE_TO_REWARD.put(1624, new Entry(NIGHTMARE_OIL, "31149-43.html"));
-		MEMO_STATE_TO_REWARD.put(1324, new Entry(PURE_SILVER, "31149-46.html"));
+		MEMO_STATE_TO_REWARD.put(1111, new Entry(DRACOPLASM, "alchemical_mixing_jar_q0373_30.html"));
+		MEMO_STATE_TO_REWARD.put(1212, new Entry(MAGMA_DUST, "alchemical_mixing_jar_q0373_31.html"));
+		MEMO_STATE_TO_REWARD.put(1213, new Entry(MOON_DUST, "alchemical_mixing_jar_q0373_32.html"));
+		MEMO_STATE_TO_REWARD.put(1114, new Entry(NECROPLASM, "alchemical_mixing_jar_q0373_33.html"));
+		MEMO_STATE_TO_REWARD.put(1115, new Entry(DEMONPLASM, "alchemical_mixing_jar_q0373_34.html"));
+		MEMO_STATE_TO_REWARD.put(1216, new Entry(INFERNO_DUST, "alchemical_mixing_jar_q0373_35.html"));
+		MEMO_STATE_TO_REWARD.put(1317, new Entry(DRACONIC_ESSENCE, "alchemical_mixing_jar_q0373_36.html"));
+		MEMO_STATE_TO_REWARD.put(1418, new Entry(FIRE_ESSENCE, "alchemical_mixing_jar_q0373_37.html"));
+		MEMO_STATE_TO_REWARD.put(1319, new Entry(LUNARGENT, "alchemical_mixing_jar_q0373_38.html"));
+		MEMO_STATE_TO_REWARD.put(1320, new Entry(MIDNIGHT_OIL, "alchemical_mixing_jar_q0373_39.html"));
+		MEMO_STATE_TO_REWARD.put(1421, new Entry(DEMONIC_ESSENCE, "alchemical_mixing_jar_q0373_40.html"));
+		MEMO_STATE_TO_REWARD.put(1422, new Entry(ABYSS_OIL, "alchemical_mixing_jar_q0373_41.html"));
+		MEMO_STATE_TO_REWARD.put(1523, new Entry(HELLFIRE_OIL, "alchemical_mixing_jar_q0373_42.html"));
+		MEMO_STATE_TO_REWARD.put(1624, new Entry(NIGHTMARE_OIL, "alchemical_mixing_jar_q0373_43.html"));
+		MEMO_STATE_TO_REWARD.put(1324, new Entry(PURE_SILVER, "alchemical_mixing_jar_q0373_46.html"));
 	}
 	
 	public Q00373_SupplierOfReagents()
@@ -169,18 +173,18 @@ public class Q00373_SupplierOfReagents extends Quest
 		
 		switch (event)
 		{
-			case "30166-03.htm":
-			case "30166-06.html":
-			case "30166-04a.html":
-			case "30166-04b.html":
-			case "30166-04c.html":
-			case "30166-04d.html":
-			case "31149-18.html":
+			case "bandor_q0373_03.htm":
+			case "bandor_q0373_08.html":
+			case "bandor_q0373_04a.html":
+			case "bandor_q0373_04b.html":
+			case "bandor_q0373_04c.html":
+			case "bandor_q0373_04d.html":
+			case "alchemical_mixing_jar_q0373_18.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30166-04.html":
+			case "bandor_q0373_04.html":
 			{
 				if ((player.getLevel() >= MIN_LEVEL) && qs.isCreated())
 				{
@@ -191,41 +195,41 @@ public class Q00373_SupplierOfReagents extends Quest
 				}
 				break;
 			}
-			case "30166-07.html":
+			case "bandor_q0373_09.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
-			case "31149-02.html":
+			case "alchemical_mixing_jar_q0373_02.html":
 			{
 				qs.setMemoState(0);
 				qs.setMemoStateEx(1, 0);
 				htmltext = event;
 				break;
 			}
-			case "31149-03.html":
-			case "31149-04.html":
-			case "31149-05.html":
-			case "31149-06.html":
-			case "31149-07.html":
-			case "31149-08.html":
-			case "31149-09.html":
-			case "31149-10.html":
-			case "31149-11.html":
-			case "31149-12.html":
-			case "31149-13.html":
-			case "31149-14.html":
-			case "31149-15.html":
-			case "31149-16.html":
-			case "31149-19.html":
-			case "31149-20.html":
-			case "31149-21.html":
-			case "31149-22.html":
-			case "31149-23.html":
-			case "31149-24.html":
+			case "alchemical_mixing_jar_q0373_03.html":
+			case "alchemical_mixing_jar_q0373_04.html":
+			case "alchemical_mixing_jar_q0373_05.html":
+			case "alchemical_mixing_jar_q0373_06.html":
+			case "alchemical_mixing_jar_q0373_07.html":
+			case "alchemical_mixing_jar_q0373_08.html":
+			case "alchemical_mixing_jar_q0373_09.html":
+			case "alchemical_mixing_jar_q0373_10.html":
+			case "alchemical_mixing_jar_q0373_11.html":
+			case "alchemical_mixing_jar_q0373_12.html":
+			case "alchemical_mixing_jar_q0373_13.html":
+			case "alchemical_mixing_jar_q0373_14.html":
+			case "alchemical_mixing_jar_q0373_15.html":
+			case "alchemical_mixing_jar_q0373_16.html":
+			case "alchemical_mixing_jar_q0373_19.html":
+			case "alchemical_mixing_jar_q0373_20.html":
+			case "alchemical_mixing_jar_q0373_21.html":
+			case "alchemical_mixing_jar_q0373_22.html":
+			case "alchemical_mixing_jar_q0373_23.html":
+			case "alchemical_mixing_jar_q0373_24.html":
 			{
-				final int memoState = HTML_TO_MEMO_STATE.get(event);
+				final Integer memoState = HTML_TO_MEMO_STATE.get(event);
 				if (hasItem(player, MEMO_STATE_TO_ITEM.get(memoState)))
 				{
 					// If the player has the chosen item (ingredient or catalyst), we save it (for the catalyst or the reward)
@@ -237,22 +241,22 @@ public class Q00373_SupplierOfReagents extends Quest
 				{
 					// If the player has not the chosen catalyst, we take the ingredient previously saved (if not null)
 					takeItem(player, MEMO_STATE_TO_ITEM.get(qs.getMemoState()));
-					if (event.equals("31149-19.html"))
+					if (event.equals("alchemical_mixing_jar_q0373_19.html"))
 					{
-						htmltext = "31149-25.html";
+						htmltext = "alchemical_mixing_jar_q0373_25.html";
 					}
 					else
 					{
-						htmltext = "31149-17.html";
+						htmltext = "alchemical_mixing_jar_q0373_17.html";
 					}
 				}
 				break;
 			}
-			case "31149-26.html":
+			case "alchemical_mixing_jar_q0373_26.html":
 			{
 				if (qs.isMemoState(1324))
 				{
-					htmltext = "31149-26a.html";
+					htmltext = "alchemical_mixing_jar_q0373_26a.html";
 				}
 				else
 				{
@@ -260,13 +264,13 @@ public class Q00373_SupplierOfReagents extends Quest
 				}
 				break;
 			}
-			case "31149-27.html":
+			case "alchemical_mixing_jar_q0373_27.html":
 			{
 				qs.setMemoStateEx(1, 1); // Temperature Salamander
 				htmltext = event;
 				break;
 			}
-			case "31149-28a.html":
+			case "alchemical_mixing_jar_q0373_28a.html":
 			{
 				if (getRandom(100) < 33)
 				{
@@ -280,7 +284,7 @@ public class Q00373_SupplierOfReagents extends Quest
 				htmltext = event;
 				break;
 			}
-			case "31149-29a.html":
+			case "alchemical_mixing_jar_q0373_29a.html":
 			{
 				if (getRandom(100) < 20)
 				{
@@ -305,7 +309,7 @@ public class Q00373_SupplierOfReagents extends Quest
 				{
 					takeItem(player, item1);
 					takeItem(player, item2);
-					htmltext = (reward == null) ? "31149-44.html" : "31149-45.html";
+					htmltext = (reward == null) ? "alchemical_mixing_jar_q0373_44.html" : "alchemical_mixing_jar_q0373_45.html";
 					playSound(player, QuestSound.SKILLSOUND_LIQUID_FAIL);
 				}
 				else if ((memoState != 1324) || ((memoState == 1324) && (q235 != null) && q235.isStarted() && !hasQuestItems(player, reward.getItem())))
@@ -322,15 +326,46 @@ public class Q00373_SupplierOfReagents extends Quest
 					}
 					else
 					{
-						htmltext = "31149-44.html";
+						htmltext = "alchemical_mixing_jar_q0373_44.html";
 						playSound(player, QuestSound.SKILLSOUND_LIQUID_FAIL);
 					}
 				}
 				else
 				{
-					htmltext = "31149-44.html";
+					htmltext = "alchemical_mixing_jar_q0373_44.html";
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		final QuestState qs = getQuestState(talker, true);
+		String htmltext = getNoQuestMsg(talker);
+		if (qs.isCreated())
+		{
+			if (talker.getLevel() < MIN_LEVEL)
+			{
+				htmltext = "bandor_q0373_01.html";
+			}
+			else
+			{
+				htmltext = "bandor_q0373_02.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			if (npc.getId() == WESLEY)
+			{
+				htmltext = "bandor_q0373_05.html";
+			}
+			else
+			{
+				htmltext = "alchemical_mixing_jar_q0373_01.html";
 			}
 		}
 		
@@ -426,37 +461,6 @@ public class Q00373_SupplierOfReagents extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player talker)
-	{
-		final QuestState qs = getQuestState(talker, true);
-		String htmltext = getNoQuestMsg(talker);
-		if (qs.isCreated())
-		{
-			if (talker.getLevel() < MIN_LEVEL)
-			{
-				htmltext = "30166-01.html";
-			}
-			else
-			{
-				htmltext = "30166-02.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			if (npc.getId() == WESLEY)
-			{
-				htmltext = "30166-05.html";
-			}
-			else
-			{
-				htmltext = "31149-01.html";
-			}
-		}
-		
-		return htmltext;
 	}
 	
 	private static class Entry

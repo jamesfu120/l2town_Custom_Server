@@ -26,10 +26,17 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.HtmlActionScope;
 
 /**
+ * This packet is used to display HTML content related to the premium manager.<br>
+ * It sends specific web-based information to the client for viewing.
  * @author JoeAlisson
  */
 public class ExPremiumManagerShowHtml extends AbstractHtmlPacket
 {
+	/**
+	 * Displays a specific HTML content to the player.<br>
+	 * This method initializes the packet with the provided {@code html} string.
+	 * @param html The HTML content to be displayed.
+	 */
 	public ExPremiumManagerShowHtml(String html)
 	{
 		super(html);
@@ -45,6 +52,11 @@ public class ExPremiumManagerShowHtml extends AbstractHtmlPacket
 		buffer.writeInt(0);
 	}
 	
+	/**
+	 * Retrieves the scope of the HTML action.<br>
+	 * This identifies which area of the UI is affected by this packet.
+	 * @return the {@code HtmlActionScope} for this action.
+	 */
 	@Override
 	public HtmlActionScope getScope()
 	{

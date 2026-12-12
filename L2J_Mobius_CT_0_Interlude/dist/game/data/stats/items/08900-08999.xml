@@ -6,7 +6,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8901" type="EtcItem" name="Ancient Spellbook: Raging Waves">
 		<!-- Ancient Spellbook needed to learn Raging Waves. Used by Mystic Muses. -->
@@ -22,7 +22,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8903" type="EtcItem" name="Ancient Spellbook: Gehenna">
 		<!-- Ancient Spellbook needed to learn Gehenna. Can be used by a Soultaker. -->
@@ -30,7 +30,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8904" type="EtcItem" name="Ancient Spellbook: Anti-Summoning Field">
 		<!-- Ancient Spellbook needed to learn Anti-Summoning Field. Can be used by an Arcana Lord, Elemental Master, and Spectral Master. -->
@@ -38,7 +38,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8905" type="EtcItem" name="Ancient Spellbook: Purification Field">
 		<!-- Ancient Spellbook needed to learn Purification Field. Used by a Cardinal. -->
@@ -46,7 +46,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8906" type="EtcItem" name="Ancient Spellbook: Miracle">
 		<!-- Ancient Spellbook needed to learn Miracle. Used by a Cardinal. -->
@@ -54,7 +54,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8907" type="EtcItem" name="Ancient Spellbook: Flames of Invincibility">
 		<!-- Ancient Spellbook needed to learn Flames of Invincibility. Used by a Dominator. -->
@@ -62,7 +62,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8908" type="EtcItem" name="Ancient Spellbook: Mass Recharge">
 		<!-- Ancient Spellbook needed to learn Mass Recharge. Can be used by an Eva's Saint and Shillien Saint. -->
@@ -70,7 +70,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8909" type="EtcItem" name="Blueprint: Summon Swoop Cannon">
 		<!-- Blueprint needed to learn the Summon Swoop Cannon technique. Can be used by a Warsmith. -->
@@ -84,10 +84,11 @@
 		<!-- Hair accessory containing a dark feather. It uses 2 hair accessory slots. This is an event item which cannot be exchanged or dropped. -->
 		<set name="icon" val="icon.accessary_black_feather_mask_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -100,6 +101,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8912" type="Armor" name="Single Stem Flower">
 		<!-- Hair pin made in the shape of a flower. -->
@@ -109,7 +111,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 		<conditions msgId="1518">
 			<player sex="1" />
 		</conditions>
@@ -131,21 +133,21 @@
 		<!-- Luxurious Gold Circlet. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_gold_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8915" type="Armor" name="Luxurious Silver Circlet">
 		<!-- Luxurious Silver Circlet. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_gold_circlet_i01" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8916" type="Armor" name="Eye Patch">
 		<!-- One eye patch accessory. -->
@@ -155,13 +157,13 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8917" type="Armor" name="Goddess Circlet">
 		<!-- The goddess' circlet. This is a female-use hair accessory. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_goddess_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
@@ -174,17 +176,17 @@
 		<!-- A medieval-era hat made of leather. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_middle_ages_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8919" type="Armor" name="First Mate's Hat">
 		<!-- A hat befitting a favored member of Zaken's crew. Uses 2 hair accessory slots. This item cannot be exchanged or dropped. -->
 		<set name="icon" val="icon.Accessary_middle_ages_i01" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
@@ -196,31 +198,31 @@
 		<!-- Hair accessory imbued with holy energy. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_angel_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8921" type="Armor" name="Demon Circlet">
 		<!-- Hair accessory possessed of dark energy. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_demon_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8922" type="Armor" name="Pirate Hat">
 		<!-- Hat worn by pirates. It uses 2 hair accessory slots. -->
 		<set name="icon" val="icon.Accessary_sea_robber_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8923" type="Armor" name="Scar">
 		<!-- A scar. This is a male-only accessory. -->
@@ -230,7 +232,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="147" />
 		<conditions msgId="1518">
 			<player sex="0" />
 		</conditions>
@@ -357,7 +359,7 @@
 		<set name="duration" val="120" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -385,7 +387,7 @@
 		<set name="duration" val="120" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -513,7 +515,7 @@
 		<set name="crystal_type" val="C" />
 		<set name="material" val="ORIHARUKON" />
 		<set name="weight" val="1380" />
-		<set name="price" val="7969000" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="enchant_enabled" val="true" />
@@ -530,10 +532,11 @@
 		<!-- Festive Santa hat with antlers. Ideal for celebrating the holidays. This item can only be equipped during the year end. -->
 		<set name="icon" val="icon.accessory_santas_antler_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 		<set name="is_dropable" val="false" />
 	</item>
 	<item id="8937" type="Weapon" name="Shadow Item: Stormbringer">
@@ -547,6 +550,7 @@
 		<set name="crystal_type" val="C" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="780" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="3" />
 		<set name="spiritshots" val="3" />
 		<set name="is_tradable" val="false" />
@@ -570,11 +574,11 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="damage_range" val="0;0;44;120" />
 		<set name="immediate_effect" val="true" />
-		<set name="crystal_count" val="2803" />
+		<set name="crystal_count" val="2824" />
 		<set name="crystal_type" val="A" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1890" />
-		<set name="price" val="35058920" />
+		<set name="price" val="35300000" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="enchant_enabled" val="true" />
@@ -596,6 +600,7 @@
 		<set name="icon" val="icon.etc_leash_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -607,6 +612,7 @@
 		<set name="icon" val="icon.etc_jewel_green_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -618,6 +624,7 @@
 		<set name="icon" val="icon.etc_jewel_gold_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -629,6 +636,7 @@
 		<set name="icon" val="icon.etc_jewel_silver_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -640,6 +648,7 @@
 		<set name="icon" val="icon.etc_jewel_white_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -651,6 +660,7 @@
 		<set name="icon" val="icon.etc_jewel_red_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -681,6 +691,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8948" type="Armor" name="L2day - Little Angel Wings">
 		<!-- A wing-shaped hair accessory. -->
@@ -690,6 +701,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8949" type="Armor" name="L2day - Fairy Antennae">
 		<!-- Cute antennae hair accessory with stars. -->
@@ -699,32 +711,37 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8950" type="Armor" name="L2day - Feathered Hat">
 		<!-- A fancy hat containing a feather. Uses 2 accessory slot spaces. -->
 		<set name="icon" val="icon.accessory_archer_hat_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8951" type="Armor" name="L2day - Artisan's Goggles">
 		<!-- Big, round goggles to protect your eyes. Uses 2 accessory slot spaces. -->
 		<set name="icon" val="icon.accessory_dwarf_goggle_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
+		<set name="price" val="147" />
 	</item>
 	<item id="8952" type="EtcItem" name="Greater Herb of Life">
 		<set name="immediate_effect" val="true" />
 		<set name="ex_immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="for_npc" val="true" />
 		<skills>
@@ -735,9 +752,11 @@
 		<set name="immediate_effect" val="true" />
 		<set name="ex_immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="for_npc" val="true" />
 		<skills>
@@ -797,6 +816,7 @@
 		<set name="icon" val="icon.etc_lottery_card_i00" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="1" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -807,6 +827,7 @@
 		<set name="icon" val="icon.etc_lottery_card_i00" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="1" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -817,6 +838,7 @@
 		<set name="icon" val="icon.etc_lottery_card_i00" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="1" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -829,6 +851,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -845,6 +868,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -861,6 +885,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -877,6 +902,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -893,6 +919,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -909,6 +936,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -925,6 +953,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -941,6 +970,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -957,6 +987,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -973,6 +1004,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -989,6 +1021,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1005,6 +1038,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="weight" val="100" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1023,7 +1057,7 @@
 		<set name="damage_range" val="0;0;66;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="BRONZE" />
-		<set name="weight" val="2120" />
+		<set name="weight" val="707" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1052,7 +1086,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="BRONZE" />
-		<set name="weight" val="1530" />
+		<set name="weight" val="510" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1077,7 +1111,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-		<set name="weight" val="1850" />
+		<set name="weight" val="617" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1103,7 +1137,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
-		<set name="weight" val="630" />
+		<set name="weight" val="210" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1129,7 +1163,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-		<set name="weight" val="1800" />
+		<set name="weight" val="600" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1155,7 +1189,7 @@
 		<set name="damage_range" val="0;0;46;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
-		<set name="weight" val="1050" />
+		<set name="weight" val="350" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1165,7 +1199,7 @@
 		<set name="duration" val="600" />
 		<stats>
 			<stat type="pAtk">30</stat>
-			<stat type="mAtk">31</stat>
+			<stat type="mAtk">28</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1182,7 +1216,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-		<set name="weight" val="1110" />
+		<set name="weight" val="370" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1208,7 +1242,7 @@
 		<set name="damage_range" val="0;0;32;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-		<set name="weight" val="1560" />
+		<set name="weight" val="520" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1234,7 +1268,7 @@
 		<set name="damage_range" val="0;0;10;0" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-		<set name="weight" val="1880" />
+		<set name="weight" val="627" />
 		<set name="soulshots" val="7" />
 		<set name="spiritshots" val="2" />
 		<set name="mp_consume" val="3" />
@@ -1262,7 +1296,7 @@
 		<set name="damage_range" val="0;0;40;120" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
-		<set name="weight" val="620" />
+		<set name="weight" val="207" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1378,7 +1412,7 @@
 		<set name="duration" val="600" />
 		<stats>
 			<stat type="pAtk">62</stat>
-			<stat type="mAtk">57</stat>
+			<stat type="mAtk">52</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1631,7 +1665,7 @@
 		<set name="duration" val="600" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1659,7 +1693,7 @@
 		<set name="duration" val="600" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>

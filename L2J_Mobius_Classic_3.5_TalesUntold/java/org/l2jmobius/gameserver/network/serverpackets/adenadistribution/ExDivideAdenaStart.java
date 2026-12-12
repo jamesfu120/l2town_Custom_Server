@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet initiates the process of dividing {@code Adena} for a specific event.<br>
+ * It is sent to the client to signal the start of the distribution sequence.
  * @author Sdw
  */
 public class ExDivideAdenaStart extends ServerPacket
 {
 	public static final ExDivideAdenaStart STATIC_PACKET = new ExDivideAdenaStart();
 	
+	/**
+	 * Private constructor for the {@code ExDivideAdenaStart} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExDivideAdenaStart.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExDivideAdenaStart()
 	{
 	}

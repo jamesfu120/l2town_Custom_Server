@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result of a world exchange settlement.<br>
+ * It is sent to the player after the server processes their trade request.
  * @author Index
  */
 public class WorldExchangeSettleRecvResult extends ServerPacket
@@ -36,6 +38,13 @@ public class WorldExchangeSettleRecvResult extends ServerPacket
 	private final long _itemAmount;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code WorldExchangeSettleRecvResult} packet.<br>
+	 * This result is sent to the client after an exchange settlement.
+	 * @param itemObjectId The unique ID of the item involved in the transaction.
+	 * @param itemAmount The quantity of the item being exchanged.
+	 * @param type The specific type of the exchange operation.
+	 */
 	public WorldExchangeSettleRecvResult(int itemObjectId, long itemAmount, byte type)
 	{
 		_itemObjectId = itemObjectId;

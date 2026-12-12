@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
+/**
+ * Defines the different types of attacks used to calculate damage.<br>
+ * This enum helps determine how specific skills or abilities interact with target defenses.
+ */
 public enum DamageByAttackType
 {
 	NONE,

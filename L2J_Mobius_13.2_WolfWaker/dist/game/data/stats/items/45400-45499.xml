@@ -160,6 +160,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18209" level="1" /> <!-- Dandy's Home Run Ball -->
 		</skills>
@@ -169,7 +170,7 @@
 		<set name="icon" val="icon.blue_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -181,7 +182,7 @@
 		<set name="icon" val="icon.blue_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -193,7 +194,7 @@
 		<set name="icon" val="icon.blue_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -205,7 +206,7 @@
 		<set name="icon" val="icon.red_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -217,7 +218,7 @@
 		<set name="icon" val="icon.red_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -229,7 +230,7 @@
 		<set name="icon" val="icon.red_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -241,7 +242,7 @@
 		<set name="icon" val="icon.royal_blue_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -253,7 +254,7 @@
 		<set name="icon" val="icon.royal_blue_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -265,7 +266,7 @@
 		<set name="icon" val="icon.royal_blue_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -277,7 +278,7 @@
 		<set name="icon" val="icon.royal_red_save_r" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -289,7 +290,7 @@
 		<set name="icon" val="icon.royal_red_save_r95" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -301,7 +302,7 @@
 		<set name="icon" val="icon.royal_red_save_r99" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
-		<set name="etcitem_type" val="ENCHT_ATTR_INC_PROP_ENCHT_WP" />
+		<set name="etcitem_type" val="ENCHT_WP_DOWN" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -342,6 +343,7 @@
 		<set name="reuse_delay" val="86400000" />
 		<set name="material" val="PAPER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18211" level="1" /> <!-- Extra Pass: Spezion (Epic) -->
 		</skills>
@@ -358,6 +360,7 @@
 		<set name="reuse_delay" val="86400000" />
 		<set name="material" val="PAPER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18212" level="1" /> <!-- Extra Pass: Baylor -->
 		</skills>
@@ -374,6 +377,7 @@
 		<set name="reuse_delay" val="86400000" />
 		<set name="material" val="PAPER" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18213" level="1" /> <!-- Extra Pass: Kartia's Labyrinth Lv. 95 (Party) -->
 		</skills>
@@ -390,6 +394,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17259" level="1" /> <!-- Appearance Stone: NC Dinos Cap -->
 		</skills>
@@ -404,6 +409,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45433" min="1" max="1" chance="100" /> <!-- Appearance Stone: NC Dinos Cap - 30-day -->
 		</capsuled_items>
@@ -420,6 +426,7 @@
 		<set name="time" val="43200" />
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18216" level="1" /> <!-- Appearance Stone: NC Dinos Uniform (30-day) -->
 		</skills>
@@ -436,6 +443,7 @@
 		<set name="material" val="PAPER" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45433" min="1" max="1" chance="100" /> <!-- Appearance Stone: NC Dinos Cap - 30-day -->
 		</capsuled_items>
@@ -453,6 +461,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 			<stat type="maxMp">21</stat>
@@ -473,6 +482,7 @@
 		<set name="material" val="PAPER" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45437" min="1" max="1" chance="100" /> <!-- Baium's Ring - 30-day -->
 		</capsuled_items>
@@ -502,6 +512,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17086" level="1" /> <!-- Summon Agathion Bae Kisung -->
 			<skill id="17089" level="1" /> <!-- Kisung's Charm -->
@@ -538,6 +549,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18215" level="1" /> <!-- Alien's Gulp Potion -->
 		</skills>
@@ -555,6 +567,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="commissionItemType" val="POTION" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18214" level="1" /> <!-- Transformation Potion: L2B2 -->
 		</skills>
@@ -570,6 +583,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18220" level="1" /> <!-- Scroll of Escape: Blazing Swamp -->
 		</skills>
@@ -582,6 +596,7 @@
 		<set name="time" val="30" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45446" name="Visitation Scroll: Hellbound" additionalName="30-min" type="EtcItem">
 		<!-- Thanks to the teleportation scrolls' researchers from the Ivory Tower, the level limitations for Hellbound have been lifted (previously it was available only for characters of Lv. 99+). Effects of two identical scrolls do not stack. -->
@@ -593,6 +608,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="30" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45447" name="Sealed Visitation Scroll: Hellbound" additionalName="90-min" type="EtcItem">
 		<!-- Thanks to the teleportation scrolls' researchers from the Ivory Tower, the level limitations for Hellbound have been lifted. Effects of two identical scrolls do not stack. Unnecessary scrolls can be sold to the merchant guild members. -->
@@ -602,6 +618,7 @@
 		<set name="time" val="90" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45448" name="Visitation Scroll: Hellbound" additionalName="90-min" type="EtcItem">
 		<!-- Thanks to the teleportation scrolls' researchers from the Ivory Tower, the level limitations for Hellbound have been lifted (previously it was available only for characters of Lv. 99+). Effects of two identical scrolls do not stack. -->
@@ -613,6 +630,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="90" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45449" name="Magma Ore" type="EtcItem">
 		<!-- A stone that was formed with hardened lava. It can be obtained by killing monsters in the Blazing Swamp. Take it to Harp Zu Hestui to get a reward. -->
@@ -625,6 +643,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45450" name="Test Arrow" additionalName="Atk. Spd." type="EtcItem">
 		<!-- Atk. Spd. Test. -->
@@ -651,6 +670,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18233" level="1" /> <!-- Harp's Reward Box -->
 		</skills>
@@ -663,6 +683,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45453" name="Cool Hat Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain either a Napoleon Hat Appearance Stone (1-day), Zorro Hat Appearance Stone (1-day), Top Hat Appearance Stone (1-day) or a Looter Mask Appearance Stone (1-day). -->
@@ -671,6 +692,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18228" level="1" /> <!-- Cool Hat Pack -->
 		</skills>
@@ -685,6 +707,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18223" level="1" /> <!-- Kokko's Love -->
 		</skills>
@@ -698,6 +721,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18224" level="1" /> <!-- Appearance Stone: Zorro Hat (90-day) -->
 		</skills>
@@ -711,6 +735,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18225" level="1" /> <!-- Appearance Stone: Top Hat (90-day) -->
 		</skills>
@@ -724,6 +749,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18226" level="1" /> <!-- Appearance Stone: Napoleon Hat (90-day) -->
 		</skills>
@@ -737,6 +763,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18227" level="1" /> <!-- Appearance Stone: Ruthless Tribe Mask (90-day) -->
 		</skills>
@@ -750,6 +777,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18229" level="1" /> <!-- Appearance Stone: Vigilante Hat (1-day) -->
 		</skills>
@@ -763,6 +791,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18230" level="1" /> <!-- Appearance Stone: Top Hat (1-day) -->
 		</skills>
@@ -776,6 +805,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18231" level="1" /> <!-- Appearance Stone: Napoleon Hat (1-day) -->
 		</skills>
@@ -789,6 +819,7 @@
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18232" level="1" /> <!-- Appearance Stone: Ruthless Tribe Mask (1-day) -->
 		</skills>
@@ -803,6 +834,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="86400000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18222" level="1" /> <!-- Extra Pass: Nightmare Kamaloka -->
 		</skills>
@@ -840,6 +872,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18234" level="1" /> <!-- Damaged PK Pack -->
 		</skills>
@@ -853,6 +886,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18235" level="1" /> <!-- Intact PK Pack -->
 		</skills>
@@ -866,6 +900,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18236" level="1" /> <!-- Damaged Reputation Pack -->
 		</skills>
@@ -879,6 +914,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18237" level="1" /> <!-- Intact Reputation Pack -->
 		</skills>
@@ -892,6 +928,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18238" level="1" /> <!-- Damaged Elcyum Pack -->
 		</skills>
@@ -905,6 +942,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18239" level="1" /> <!-- Intact Elcyum Pack -->
 		</skills>
@@ -917,6 +955,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18240" level="1" /> <!-- Flash Grenade -->
 		</skills>
@@ -928,6 +967,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18241" level="1" /> <!-- Blue Mackerel -->
 		</skills>
@@ -939,6 +979,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18242" level="1" /> <!-- Minnow -->
 		</skills>
@@ -950,6 +991,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18243" level="1" /> <!-- Flatfish -->
 		</skills>
@@ -961,6 +1003,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18244" level="1" /> <!-- Mandarin Fish -->
 		</skills>
@@ -972,6 +1015,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18245" level="1" /> <!-- Rockfish -->
 		</skills>
@@ -982,6 +1026,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18246" level="1" /> <!-- Goldfish -->
 		</skills>
@@ -992,6 +1037,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18247" level="1" /> <!-- Salmon -->
 		</skills>
@@ -1002,6 +1048,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18248" level="1" /> <!-- Eel -->
 		</skills>
@@ -1012,6 +1059,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18249" level="1" /> <!-- Shiny Marlin -->
 		</skills>
@@ -1022,6 +1070,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18250" level="1" /> <!-- Shiny Catfish -->
 		</skills>
@@ -1032,6 +1081,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18251" level="1" /> <!-- Shiny Tuna -->
 		</skills>
@@ -1043,6 +1093,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18252" level="1" /> <!-- Shiny Carp -->
 		</skills>
@@ -1053,6 +1104,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18253" level="1" /> <!-- Whale -->
 		</skills>
@@ -1066,6 +1118,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18254" level="1" /> <!-- Wooden Treasure Chest -->
 		</skills>
@@ -1079,6 +1132,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18255" level="1" /> <!-- Silver Treasure Chest -->
 		</skills>
@@ -1092,6 +1146,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18256" level="1" /> <!-- Golden Treasure Chest -->
 		</skills>
@@ -1103,6 +1158,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45490" name="Fish Pearl" type="EtcItem">
 		<!-- Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -1111,6 +1167,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45491" name="Fresh Whale Blubber" type="EtcItem">
 		<!-- Can be used for crafting common items or exchanged for appearance modification items through the Fishing Guild members. -->
@@ -1119,6 +1176,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45492" name="Normal Fishing Rod" additionalName="30-day" type="Weapon">
 		<!-- Available for 30 d. Consumes 1 Fishing Shot. -->
@@ -1132,6 +1190,7 @@
 		<set name="weight" val="1000" />
 		<set name="time" val="43200" />
 		<set name="material" val="BONE" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -1185,6 +1244,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="price" val="6000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45496" name="Special Bait" type="EtcItem">
 		<!-- A common bait that is no longer used, unfortunately. Can be sold at a shop. -->
@@ -1195,6 +1255,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45497" name="Fishing Shot (Not used)" type="EtcItem">
 		<!-- For a common fishing rod. Doubles fishing success rate. -->
@@ -1204,6 +1265,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45498" name="Fishing Pack" additionalName="Event" type="EtcItem">
 		<!-- A Fishing Pack prepared by Goldeen. Double-click to get Bait and Fishing Shots. -->

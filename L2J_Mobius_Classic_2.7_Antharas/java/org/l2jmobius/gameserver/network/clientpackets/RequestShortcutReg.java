@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutRegister;
 
 /**
+ * Handles the client request to register a new shortcut.<br>
+ * This packet allows a {@code Player} to save an item or action to their shortcuts list.
  * @author Mobius
  */
 public class RequestShortcutReg extends ClientPacket

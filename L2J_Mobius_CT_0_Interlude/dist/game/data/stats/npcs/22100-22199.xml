@@ -89,7 +89,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>CONSTRUCT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="40425" sp="3416" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -165,7 +165,7 @@
 			<param name="SoulShotRate" value="20" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>CONSTRUCT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="40425" sp="3416" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -317,7 +317,7 @@
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="40425" sp="3416" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1355,7 +1355,7 @@
 			<height normal="29.1" grown="26.4" />
 		</collision>
 	</npc>
-	<npc id="22118" level="79" type="Monster" name="Spiked Stakato Nurse">
+	<npc id="22118" level="78" type="Monster" name="Spiked Stakato Nurse">
 		<parameters>
 			<param name="MoveAroundSocial" value="20" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -1373,7 +1373,7 @@
 		<acquire exp="34117" sp="3876" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="249.1197926" evasion="1" />
 			<speed>
 				<walk ground="130" />
@@ -1437,7 +1437,7 @@
 			<height normal="43.8" />
 		</collision>
 	</npc>
-	<npc id="22119" level="79" type="Monster" name="Spiked Stakato Nurse">
+	<npc id="22119" level="78" type="Monster" name="Spiked Stakato Nurse">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1452,7 +1452,7 @@
 		<acquire exp="34117" sp="3876" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="249.1197926" evasion="1" />
 			<speed>
 				<walk ground="55" />
@@ -1503,7 +1503,7 @@
 			<height normal="36.4" />
 		</collision>
 	</npc>
-	<npc id="22120" level="79" type="Monster" name="Spiked Stakato Baby">
+	<npc id="22120" level="78" type="Monster" name="Spiked Stakato Baby">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="62" />
@@ -1521,7 +1521,7 @@
 		<acquire exp="34117" sp="3876" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2870.7774087" hpRegen="8.585" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="30" critical="4" accuracy="5.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="249.1197926" evasion="1" />
 			<speed>
 				<walk ground="60" />
@@ -1581,7 +1581,7 @@
 			<height normal="29" />
 		</collision>
 	</npc>
-	<npc id="22121" level="80" type="Monster" name="Spiked Stakato Shaman">
+	<npc id="22121" level="78" type="Monster" name="Spiked Stakato Shaman">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -1598,7 +1598,7 @@
 		<acquire exp="35862" sp="4232" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="254.7994782" evasion="2" />
 			<speed>
 				<walk ground="25" />
@@ -1651,7 +1651,7 @@
 			<height normal="43.6" />
 		</collision>
 	</npc>
-	<npc id="22122" level="80" type="Monster" name="Monastic Pilgrim">
+	<npc id="22122" level="78" type="Monster" name="Monastic Pilgrim">
 		<parameters>
 			<param name="MoveAroundSocial" value="50" />
 			<param name="MoveAroundSocial1" value="50" />
@@ -1665,7 +1665,7 @@
 		<acquire exp="35862" sp="4232" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="254.7994782" evasion="2" />
 			<speed>
 				<walk ground="30" />
@@ -1724,7 +1724,7 @@
 			<height normal="27.8" />
 		</collision>
 	</npc>
-	<npc id="22123" level="80" type="Monster" name="Monastic Crusader">
+	<npc id="22123" level="78" type="Monster" name="Monastic Crusader">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="98" />
@@ -1740,7 +1740,7 @@
 		<acquire exp="38777" sp="4632" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="3" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -1809,7 +1809,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="22124" level="80" type="Monster" name="Solina Brother">
+	<npc id="22124" level="78" type="Monster" name="Solina Brother">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1825,7 +1825,7 @@
 		<acquire exp="38777" sp="4632" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="61" />
@@ -1893,7 +1893,7 @@
 			<height normal="23.4" />
 		</collision>
 	</npc>
-	<npc id="22125" level="80" type="Monster" name="Solina Lay Brother">
+	<npc id="22125" level="78" type="Monster" name="Solina Lay Brother">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1908,7 +1908,7 @@
 		<acquire exp="36416" sp="4400" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="50" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="264.22705872" evasion="4" />
 			<speed>
 				<walk ground="61" />
@@ -1965,7 +1965,7 @@
 			<height normal="23.4" />
 		</collision>
 	</npc>
-	<npc id="22126" level="80" type="Monster" name="Silent Seeker">
+	<npc id="22126" level="78" type="Monster" name="Silent Seeker">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1981,7 +1981,7 @@
 		<acquire exp="36416" sp="4400" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="8.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="264.22705872" evasion="4" />
 			<speed>
 				<walk ground="70" />
@@ -2043,7 +2043,7 @@
 			<height normal="25.4" />
 		</collision>
 	</npc>
-	<npc id="22127" level="80" type="Monster" name="Silent Brother">
+	<npc id="22127" level="78" type="Monster" name="Silent Brother">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2057,7 +2057,7 @@
 		<acquire exp="37344" sp="4564" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="268.81344996" evasion="5" />
 			<speed>
 				<walk ground="70" />
@@ -2106,7 +2106,7 @@
 			<height normal="25.4" />
 		</collision>
 	</npc>
-	<npc id="22128" level="80" type="Monster" name="Monastery Guardian">
+	<npc id="22128" level="78" type="Monster" name="Monastery Guardian">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2118,7 +2118,7 @@
 		<acquire exp="9336" sp="1141" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="268.81344996" evasion="5" />
 			<speed>
 				<walk ground="65" />
@@ -2175,7 +2175,7 @@
 			<height normal="15.6" />
 		</collision>
 	</npc>
-	<npc id="22129" level="80" type="Monster" name="Warrior Monk">
+	<npc id="22129" level="78" type="Monster" name="Warrior Monk">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2191,8 +2191,8 @@
 		<acquire exp="42352" sp="5240" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="373.969485" magical="273.65463924" evasion="2" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="373.969485" magical="273.65463924" evasion="2" shield="230" shieldRate="20" />
 			<speed>
 				<walk ground="53" />
 				<run ground="180" />
@@ -2253,7 +2253,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22130" level="80" type="Monster" name="Divine Advocate">
+	<npc id="22130" level="78" type="Monster" name="Divine Advocate">
 		<parameters>
 			<param name="MoveAroundSocial" value="130" />
 			<param name="MoveAroundSocial1" value="130" />
@@ -2266,7 +2266,7 @@
 		<acquire exp="41566" sp="5204" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="50" />
@@ -2326,7 +2326,7 @@
 			<height normal="30" grown="36.5" />
 		</collision>
 	</npc>
-	<npc id="22131" level="80" type="Monster" name="Pilgrim of Light">
+	<npc id="22131" level="78" type="Monster" name="Pilgrim of Light">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -2342,7 +2342,7 @@
 		<acquire exp="51957" sp="6505" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="16" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="50" />
@@ -2408,7 +2408,7 @@
 			<height normal="38.5" grown="46.5" />
 		</collision>
 	</npc>
-	<npc id="22132" level="80" type="Monster" name="Judge of Light">
+	<npc id="22132" level="78" type="Monster" name="Judge of Light">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2420,7 +2420,7 @@
 		<acquire exp="52432" sp="6755" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="500" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="50" critical="1" accuracy="17" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="30" />
@@ -2484,7 +2484,7 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="22133" level="80" type="Monster" name="Guardian of the Grail">
+	<npc id="22133" level="78" type="Monster" name="Guardian of the Grail">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2497,7 +2497,7 @@
 		<acquire exp="10486" sp="1351" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="8" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="80" />
@@ -2549,7 +2549,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="22134" level="80" type="Monster" name="Guardian of the Holy Land">
+	<npc id="22134" level="78" type="Monster" name="Guardian of the Holy Land">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2564,7 +2564,7 @@
 		<acquire exp="42325" sp="5604" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="80" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="50" critical="1" accuracy="18" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="410.87895" magical="300.66338448" evasion="9" />
 			<speed>
 				<walk ground="30" />
@@ -2627,7 +2627,7 @@
 			<height normal="34.5" />
 		</collision>
 	</npc>
-	<npc id="22135" level="80" type="Monster" name="Beholder of Light">
+	<npc id="22135" level="78" type="Monster" name="Beholder of Light">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2644,7 +2644,7 @@
 		<acquire exp="63488" sp="8406" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="30" critical="4" accuracy="9" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="410.87895" magical="300.66338448" evasion="9" />
 			<speed>
 				<walk ground="30" />
@@ -2709,7 +2709,7 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="22136" level="83" type="Monster" name="Gatekeeper Zombie">
+	<npc id="22136" level="78" type="Monster" name="Gatekeeper Zombie">
 		<parameters>
 			<param name="pass1" value="8064" /> <!-- Visitor's Mark -->
 			<param name="pass2" value="8065" /> <!-- Faded Visitor's Mark -->
@@ -2723,7 +2723,7 @@
 		<acquire exp="883" sp="100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="268.81344996" evasion="5" />
 			<speed>
 				<walk ground="33" />
@@ -2753,7 +2753,7 @@
 			<height normal="30.5" />
 		</collision>
 	</npc>
-	<npc id="22137" level="80" type="Monster" name="Penance Guard">
+	<npc id="22137" level="78" type="Monster" name="Penance Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2767,7 +2767,7 @@
 		<acquire exp="3498" sp="396" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="33" />
@@ -2813,7 +2813,7 @@
 			<height normal="30.5" />
 		</collision>
 	</npc>
-	<npc id="22138" level="80" type="Monster" name="Chapel Guard">
+	<npc id="22138" level="78" type="Monster" name="Chapel Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2827,7 +2827,7 @@
 		<acquire exp="3852" sp="458" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="16" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="33" />
@@ -2873,7 +2873,7 @@
 			<height normal="30.5" />
 		</collision>
 	</npc>
-	<npc id="22139" level="80" type="Monster" name="Old Aristocrat's Soldier">
+	<npc id="22139" level="78" type="Monster" name="Old Aristocrat's Soldier">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2887,7 +2887,7 @@
 		<acquire exp="31496" sp="3572" />
 		<stats str="40" int="21" dex="26" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="38" />
@@ -2939,7 +2939,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22140" level="80" type="Monster" name="Zombie Worker">
+	<npc id="22140" level="78" type="Monster" name="Zombie Worker">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2954,7 +2954,7 @@
 		<acquire exp="30724" sp="3444" />
 		<stats str="40" int="21" dex="25" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="254.7994782" evasion="2" />
 			<speed>
 				<walk ground="36" />
@@ -3021,7 +3021,7 @@
 			<height normal="24.6" />
 		</collision>
 	</npc>
-	<npc id="22141" level="80" type="Monster" name="Forgotten Victim">
+	<npc id="22141" level="78" type="Monster" name="Forgotten Victim">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3034,7 +3034,7 @@
 		<acquire exp="31744" sp="3564" />
 		<stats str="40" int="21" dex="25" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="254.7994782" evasion="2" />
 			<speed>
 				<walk ground="36" />
@@ -3093,7 +3093,7 @@
 			<height normal="24.6" />
 		</collision>
 	</npc>
-	<npc id="22142" level="80" type="Monster" name="Triol's Layperson">
+	<npc id="22142" level="78" type="Monster" name="Triol's Layperson">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3118,7 +3118,7 @@
 		<acquire exp="32184" sp="3650" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="4" accuracy="7.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="58" />
@@ -3181,7 +3181,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22143" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22143" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3207,7 +3207,7 @@
 		<acquire exp="37204" sp="4295" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="4" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="361.0859925" magical="264.22705872" evasion="4" />
 			<speed>
 				<walk ground="60" />
@@ -3271,7 +3271,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22144" level="80" type="Monster" name="Resurrected Temple Knight">
+	<npc id="22144" level="78" type="Monster" name="Resurrected Temple Knight">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3284,7 +3284,7 @@
 		<acquire exp="32279" sp="3704" />
 		<stats str="40" int="21" dex="26" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="50" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="264.22705872" evasion="4" />
 			<speed>
 				<walk ground="38" />
@@ -3345,7 +3345,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22145" level="80" type="Monster" name="Ritual Sacrifice">
+	<npc id="22145" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3359,7 +3359,7 @@
 		<acquire exp="31024" sp="3520" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="30" />
@@ -3416,7 +3416,7 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22146" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22146" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3441,7 +3441,7 @@
 		<acquire exp="34612" sp="4065" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="6" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="373.969485" magical="273.65463924" evasion="2" />
 			<speed>
 				<walk ground="60" />
@@ -3488,7 +3488,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22147" level="80" type="Monster" name="Ritual Offering">
+	<npc id="22147" level="78" type="Monster" name="Ritual Offering">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3501,7 +3501,7 @@
 		<acquire exp="34170" sp="3976" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="50" critical="1" accuracy="14" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="367.3536375" magical="268.81344996" evasion="5" />
 			<speed>
 				<walk ground="38" />
@@ -3557,7 +3557,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22148" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22148" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3572,7 +3572,7 @@
 		<acquire exp="66503" sp="3320" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="10" critical="8" accuracy="0" attackSpeed="253" type="POLE" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="30" critical="4" accuracy="4" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="361.0859925" magical="264.22705872" evasion="4" />
 			<speed>
 				<walk ground="60" />
@@ -3617,7 +3617,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22149" level="80" type="Monster" name="Ritual Offering">
+	<npc id="22149" level="78" type="Monster" name="Ritual Offering">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3631,7 +3631,7 @@
 		<acquire exp="32279" sp="3704" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.1008" />
-			<attack physical="961.93701102" magical="677.644106544" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="961.93701102" magical="677.644106544" random="50" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="361.0859925" magical="264.22705872" evasion="4" />
 			<speed>
 				<walk ground="38" />
@@ -3690,7 +3690,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22150" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22150" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3706,7 +3706,7 @@
 		<acquire exp="53804" sp="2696" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="985.66600746" magical="699.2575207596" random="10" critical="8" accuracy="0" attackSpeed="253" type="POLE" range="40" distance="80" width="120" />
+			<attack physical="985.66600746" magical="699.2575207596" random="30" critical="4" accuracy="5" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="367.3536375" magical="268.81344996" evasion="5" />
 			<speed>
 				<walk ground="60" />
@@ -3755,7 +3755,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22151" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22151" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3781,7 +3781,7 @@
 		<acquire exp="39975" sp="4780" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="7" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="60" />
@@ -3833,7 +3833,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22152" level="80" type="Monster" name="Temple Guard">
+	<npc id="22152" level="78" type="Monster" name="Temple Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3845,7 +3845,7 @@
 		<acquire exp="34998" sp="4120" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="373.969485" magical="273.65463924" evasion="2" />
 			<speed>
 				<walk ground="38" />
@@ -3896,7 +3896,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22153" level="80" type="Monster" name="Temple Guard Captain">
+	<npc id="22153" level="78" type="Monster" name="Temple Guard Captain">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3910,7 +3910,7 @@
 		<acquire exp="33873" sp="3980" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
-			<attack physical="1009.3950039" magical="719.599557852" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="373.969485" magical="273.65463924" evasion="2" />
 			<speed>
 				<walk ground="38" />
@@ -3960,7 +3960,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22154" level="85" type="Monster" name="Ritual Sacrifice">
+	<npc id="22154" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3974,7 +3974,7 @@
 		<acquire exp="30262" sp="4064" />
 		<stats str="40" int="21" dex="31" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="30" />
@@ -4024,15 +4024,15 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22155" level="80" type="Monster" name="Triol's High Priest">
+	<npc id="22155" level="78" type="Monster" name="Triol's High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22156" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22156" count="1" respawnTime="0" weightPoint="1" />
 				<npc id="22157" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22158" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22158" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 			<skill name="SpecialAttack" id="4641" level="10" /> <!-- NPC Super Strike -->
@@ -4044,7 +4044,7 @@
 		<acquire exp="48712" sp="5875" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="30" />
@@ -4096,7 +4096,7 @@
 			<height normal="19.1" />
 		</collision>
 	</npc>
-	<npc id="22156" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22156" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4109,7 +4109,7 @@
 		<acquire exp="44041" sp="5392" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="8" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="60" />
@@ -4166,7 +4166,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22157" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22157" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4178,7 +4178,7 @@
 		<acquire exp="42196" sp="5100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="7" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="60" />
@@ -4226,7 +4226,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22158" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22158" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4241,7 +4241,7 @@
 		<acquire exp="43021" sp="5204" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="10" critical="8" accuracy="0" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="10" critical="4" accuracy="11.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="58" />
@@ -4301,15 +4301,15 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22159" level="80" type="Monster" name="Triol's High Priest">
+	<npc id="22159" level="78" type="Monster" name="Triol's High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
 				<npc id="22160" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22161" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22162" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22161" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="22162" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 			<skill name="SpecialAttack" id="4641" level="10" /> <!-- NPC Super Strike -->
@@ -4321,7 +4321,7 @@
 		<acquire exp="46305" sp="5650" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="17" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="30" />
@@ -4375,7 +4375,7 @@
 			<height normal="19.1" />
 		</collision>
 	</npc>
-	<npc id="22160" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22160" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4388,7 +4388,7 @@
 		<acquire exp="40695" sp="4976" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="8" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="60" />
@@ -4443,7 +4443,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22161" level="80" type="Monster" name="Ritual Sacrifice">
+	<npc id="22161" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4456,7 +4456,7 @@
 		<acquire exp="46095" sp="5568" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="30" />
@@ -4516,7 +4516,7 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22162" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22162" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4531,7 +4531,7 @@
 		<acquire exp="43272" sp="5232" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="58" />
@@ -4582,15 +4582,15 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22163" level="80" type="Monster" name="Triol's High Priest">
+	<npc id="22163" level="78" type="Monster" name="Triol's High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
 				<npc id="22164" count="1" respawnTime="2" weightPoint="1" />
-				<npc id="22165" count="2" respawnTime="1" weightPoint="1" />
-				<npc id="22166" count="2" respawnTime="2" weightPoint="1" />
+				<npc id="22165" count="1" respawnTime="1" weightPoint="1" />
+				<npc id="22166" count="1" respawnTime="2" weightPoint="1" />
 			</minions>
 			<param name="SpecialDDMagicUse" value="30" />
 			<skill name="SpecialAttack" id="4641" level="10" /> <!-- NPC Super Strike -->
@@ -4606,7 +4606,7 @@
 		<acquire exp="53725" sp="6550" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="50" critical="1" accuracy="17" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="30" />
@@ -4661,7 +4661,7 @@
 			<height normal="19.1" />
 		</collision>
 	</npc>
-	<npc id="22164" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22164" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4674,7 +4674,7 @@
 		<acquire exp="40695" sp="4976" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="12.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="58" />
@@ -4729,7 +4729,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22165" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22165" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4743,7 +4743,7 @@
 		<acquire exp="42444" sp="5128" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="7" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="60" />
@@ -4798,7 +4798,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22166" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22166" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4812,7 +4812,7 @@
 		<acquire exp="54912" sp="2752" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="7" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="60" />
@@ -4867,7 +4867,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22167" level="80" type="Monster" name="Triol's High Priest">
+	<npc id="22167" level="78" type="Monster" name="Triol's High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4875,7 +4875,7 @@
 			<minions name="Privates">
 				<npc id="22168" count="1" respawnTime="0" weightPoint="1" />
 				<npc id="22169" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22170" count="3" respawnTime="0" weightPoint="1" />
+				<npc id="22170" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 			<skill name="SpecialAttack" id="4641" level="10" /> <!-- NPC Super Strike -->
@@ -4887,7 +4887,7 @@
 		<acquire exp="51023" sp="5855" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="30" critical="4" accuracy="13.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="410.87895" magical="300.66338448" evasion="9" />
 			<speed>
 				<walk ground="30" />
@@ -4942,7 +4942,7 @@
 			<height normal="19.1" />
 		</collision>
 	</npc>
-	<npc id="22168" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22168" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -4956,7 +4956,7 @@
 		<acquire exp="44462" sp="5504" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="30" critical="4" accuracy="9" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="410.87895" magical="300.66338448" evasion="9" />
 			<speed>
 				<walk ground="60" />
@@ -5006,7 +5006,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22169" level="80" type="Monster" name="Ritual Sacrifice">
+	<npc id="22169" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5019,7 +5019,7 @@
 		<acquire exp="46881" sp="5768" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="12.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="30" />
@@ -5075,7 +5075,7 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22170" level="80" type="Monster" name="Triol's Believer">
+	<npc id="22170" level="78" type="Monster" name="Triol's Believer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5088,7 +5088,7 @@
 		<acquire exp="55418" sp="2776" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="12.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="58" />
@@ -5136,15 +5136,15 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22171" level="80" type="Monster" name="Triol's High Priest">
+	<npc id="22171" level="78" type="Monster" name="Triol's High Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22172" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22172" count="1" respawnTime="0" weightPoint="1" />
 				<npc id="22173" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22174" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22174" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 			<param name="SpecialDDMagicUse" value="30" />
 			<skill name="SpecialAttack" id="4641" level="10" /> <!-- NPC Super Strike -->
@@ -5159,7 +5159,7 @@
 		<acquire exp="59194" sp="7300" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="10" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="50" critical="1" accuracy="18" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="410.87895" magical="300.66338448" evasion="9" />
 			<speed>
 				<walk ground="30" />
@@ -5218,7 +5218,7 @@
 			<height normal="19.1" />
 		</collision>
 	</npc>
-	<npc id="22172" level="80" type="Monster" name="Ritual Sacrifice">
+	<npc id="22172" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5231,7 +5231,7 @@
 		<acquire exp="47170" sp="5768" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="12.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="30" />
@@ -5288,7 +5288,7 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22173" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22173" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5303,7 +5303,7 @@
 		<acquire exp="43447" sp="5312" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="8" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="60" />
@@ -5355,7 +5355,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22174" level="80" type="Monster" name="Triol's Priest">
+	<npc id="22174" level="78" type="Monster" name="Triol's Priest">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5369,7 +5369,7 @@
 		<acquire exp="43021" sp="5204" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="7" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="60" />
@@ -5420,7 +5420,7 @@
 			<height normal="28.4" />
 		</collision>
 	</npc>
-	<npc id="22175" level="80" type="Monster" name="Andreas' Captain of the Royal Guard">
+	<npc id="22175" level="78" type="Monster" name="Andreas' Captain of the Royal Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5446,7 +5446,7 @@
 		<acquire exp="3431" sp="172" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="38" />
@@ -5490,7 +5490,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22176" level="85" type="Monster" name="Andreas' Royal Guards">
+	<npc id="22176" level="78" type="Monster" name="Andreas' Royal Guards">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5504,7 +5504,7 @@
 		<acquire exp="3039" sp="172" />
 		<stats str="40" int="21" dex="25" wit="20" con="43" men="10">
 			<vitals hp="3107.6436594" hpRegen="8.925" mp="1883.736" mpRegen="3.1518" />
-			<attack physical="1033.1240034" magical="740.577283506" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1033.1240034" magical="740.577283506" random="30" critical="4" accuracy="11.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="380.23713" magical="278.24103048" evasion="7" />
 			<speed>
 				<walk ground="38" />
@@ -5549,7 +5549,7 @@
 			<height normal="22.3" />
 		</collision>
 	</npc>
-	<npc id="22188" level="87" type="Monster" name="Andreas' Captain of the Royal Guard">
+	<npc id="22188" level="78" type="Monster" name="Andreas' Captain of the Royal Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5557,7 +5557,7 @@
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 			<skill name="PhysicalSpecial2" id="4612" level="9" /> <!-- NPC Wide Wild Sweep -->
 			<minions name="Privates">
-				<npc id="22189" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22189" count="1" respawnTime="0" weightPoint="1" />
 				<npc id="22190" count="1" respawnTime="0" weightPoint="1" />
 			</minions>
 		</parameters>
@@ -5609,7 +5609,7 @@
 			<height normal="23.2" />
 		</collision>
 	</npc>
-	<npc id="22189" level="86" type="Monster" name="Andreas' Royal Guards">
+	<npc id="22189" level="78" type="Monster" name="Andreas' Royal Guards">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5658,7 +5658,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="22190" level="86" type="Monster" name="Ritual Sacrifice">
+	<npc id="22190" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5671,7 +5671,7 @@
 		<acquire exp="23977" sp="1388" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="12.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="30" />
@@ -5711,7 +5711,7 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22191" level="87" type="Monster" name="Andreas' Captain of the Royal Guard">
+	<npc id="22191" level="78" type="Monster" name="Andreas' Captain of the Royal Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5726,7 +5726,7 @@
 		<acquire exp="35447" sp="2100" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3163.0432152" hpRegen="9.027" mp="1955.34" mpRegen="3.1824" />
-			<attack physical="1076.9313816" magical="781.2613576908" random="10" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1076.9313816" magical="781.2613576908" random="50" critical="1" accuracy="18" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="410.87895" magical="300.66338448" evasion="9" />
 			<speed>
 				<walk ground="30" />
@@ -5780,7 +5780,7 @@
 			<height normal="23.2" />
 		</collision>
 	</npc>
-	<npc id="22192" level="86" type="Monster" name="Andreas' Royal Guards">
+	<npc id="22192" level="78" type="Monster" name="Andreas' Royal Guards">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5795,7 +5795,7 @@
 		<acquire exp="23977" sp="1388" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="0" attackSpeed="253" type="POLE" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="8" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="60" />
@@ -5844,7 +5844,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="22193" level="86" type="Monster" name="Andreas' Royal Guards">
+	<npc id="22193" level="78" type="Monster" name="Andreas' Royal Guards">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5858,7 +5858,7 @@
 		<acquire exp="23977" sp="1388" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3136.2900942" hpRegen="8.976" mp="1919.436" mpRegen="3.16812" />
-			<attack physical="1055.0276874" magical="760.9193205984" random="10" critical="8" accuracy="0" attackSpeed="253" type="POLE" range="40" distance="80" width="120" />
+			<attack physical="1055.0276874" magical="760.9193205984" random="30" critical="4" accuracy="8" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="386.504775" magical="282.8274207" evasion="8" />
 			<speed>
 				<walk ground="60" />
@@ -5909,7 +5909,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="22194" level="80" type="Monster" name="Penance Guard">
+	<npc id="22194" level="78" type="Monster" name="Penance Guard">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4032" level="9" /> <!-- NPC Strike -->
 			<skill name="DDMagic" id="4253" level="9" /> <!-- NPC Blaze - Slow -->
@@ -5920,7 +5920,7 @@
 		<acquire exp="3498" sp="396" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="33" />
@@ -5950,7 +5950,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="22195" level="99" type="Monster" name="Ritual Sacrifice">
+	<npc id="22195" level="78" type="Monster" name="Ritual Sacrifice">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5964,7 +5964,7 @@
 		<acquire exp="7656" sp="2000" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="30" />
@@ -6020,7 +6020,7 @@
 			<height normal="25.8" />
 		</collision>
 	</npc>
-	<npc id="22196" level="86" type="Monster" name="Velociraptor">
+	<npc id="22196" level="80" type="Monster" name="Velociraptor">
 		<parameters>
 			<param name="ag_type" value="1" />
 			<minions name="Privates">
@@ -6035,15 +6035,15 @@
 			<param name="BroadCastReception" value="1" />
 			<param name="HpChkRate5" value="80" />
 			<skill name="SelfRangeBuff1" id="5079" level="1" /> <!-- NPC Focused Haste -->
-			<skill name="PhysicalSpecial1" id="5081" level="2" /> <!-- Silence -->
-			<skill name="PhysicalSpecial2" id="5082" level="2" /> <!-- NPC Spinning, Slashing Trick -->
+			<skill name="PhysicalSpecial1" id="5081" level="1" /> <!-- Silence -->
+			<skill name="PhysicalSpecial2" id="5082" level="1" /> <!-- NPC Spinning, Slashing Trick -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="24829" sp="2715" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="15890" hpRegen="13.43" mp="2296" mpRegen="3.09" />
-			<attack physical="1099.5" magical="741.42" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1099.5" magical="741.42" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="375" magical="244.87" />
 			<speed>
 				<walk ground="33" />
@@ -6053,8 +6053,10 @@
 		</stats>
 		<status undying="false" />
 		<skillList>
+			<skill id="4073" level="10" /> <!-- Shock -->
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="4416" level="24" /> <!-- Unknown Creature -->
+			<skill id="5084" level="1" /> <!-- NPC Blinding Blow -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
 		<ai aggroRange="300" clanHelpRange="600">
@@ -6086,19 +6088,19 @@
 			<height normal="47.2" />
 		</collision>
 	</npc>
-	<npc id="22197" level="86" type="Monster" name="Velociraptor">
+	<npc id="22197" level="80" type="Monster" name="Velociraptor">
 		<parameters>
 			<param name="IsSayPrivate" value="0" />
 			<param name="ag_type" value="1" />
 			<param name="BroadCastReception" value="1" />
 			<skill name="PhysicalSpecial" id="4073" level="10" /> <!-- Stun -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="24829" sp="2715" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="7945" hpRegen="13.43" mp="2296" mpRegen="3.09" />
-			<attack physical="1099.5" magical="741.42" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1099.5" magical="741.42" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="375" magical="244.87" />
 			<speed>
 				<walk ground="33" />
@@ -6150,7 +6152,7 @@
 			<height normal="47.2" />
 		</collision>
 	</npc>
-	<npc id="22198" level="86" type="Monster" name="Velociraptor">
+	<npc id="22198" level="80" type="Monster" name="Velociraptor">
 		<parameters>
 			<param name="mobile_type" value="1" />
 			<param name="ProbSelfRangeBuff1" value="100" />
@@ -6163,12 +6165,12 @@
 			<skill name="PhysicalSpecial1" id="5081" level="2" /> <!-- Silence -->
 			<skill name="PhysicalSpecial2" id="5082" level="2" /> <!-- NPC Spinning, Slashing Trick -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="24829" sp="2715" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="15890" hpRegen="13.43" mp="2296" mpRegen="3.09" />
-			<attack physical="1099.5" magical="741.42" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1099.5" magical="741.42" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="375" magical="244.87" />
 			<speed>
 				<walk ground="33" />
@@ -6217,7 +6219,7 @@
 			<height normal="47.2" />
 		</collision>
 	</npc>
-	<npc id="22199" level="87" type="Monster" name="Pterosaur">
+	<npc id="22199" level="80" type="Monster" name="Pterosaur">
 		<parameters>
 			<param name="ag_type" value="1" />
 			<param name="BroadCastReception" value="1" />
@@ -6232,12 +6234,12 @@
 			<skill name="PhysicalSpecial1" id="5083" level="3" /> <!-- Stun -->
 			<skill name="PhysicalSpecial2" id="4244" level="10" /> <!-- NPC Wild Sweep -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="24829" sp="2715" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="64196" hpRegen="13.43" mp="2339" mpRegen="3.09" />
-			<attack physical="1134.5" magical="763.02" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1134.5" magical="763.02" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="381" magical="249.57" />
 			<speed>
 				<walk ground="54" />
@@ -6247,6 +6249,7 @@
 		</stats>
 		<status undying="false" />
 		<skillList>
+			<skill id="4073" level="10" /> <!-- Shock -->
 			<skill id="4416" level="3" /> <!-- Beast -->
 			<skill id="4416" level="24" /> <!-- Unknown Creature -->
 		</skillList>
@@ -6261,20 +6264,25 @@
 				<group chance="70">
 					<item id="57" min="18210" max="54000" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="14.8846">
-					<item id="6327" min="1" max="1" chance="2.2466" /> <!-- Sealed Majestic Earring -->
-					<item id="6342" min="1" max="1" chance="24.8826" /> <!-- Sealed Majestic Earring Gemstone -->
-					<item id="6344" min="1" max="1" chance="24.8826" /> <!-- Sealed Majestic Necklace Beads -->
-					<item id="6346" min="1" max="1" chance="47.9882" /> <!-- Sealed Majestic Ring Gemstone -->
+				<group chance="36.8422">
+					<item id="6342" min="1" max="1" chance="30.1586" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6344" min="1" max="1" chance="7.755" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6346" min="1" max="1" chance="22.6189" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="8904" min="1" max="1" chance="10.0529" /> <!-- Ancient Spellbook: Anti-Summoning Field -->
+					<item id="8899" min="1" max="1" chance="5.0266" /> <!-- Ancient Spellbook: Volcano -->
+					<item id="8881" min="1" max="1" chance="15.0792" /> <!-- Spellbook: Cleanse -->
+					<item id="8633" min="1" max="1" chance="3.8776" /> <!-- Elixir of Mental Strength (S-Grade) -->
+					<item id="8627" min="1" max="1" chance="4.5236" /> <!-- Elixir of Life (S-Grade) -->
+					<item id="8954" min="1" max="1" chance="0.9076" /> <!-- Blue Primeval Crystal -->
 				</group>
-				<group chance="4.0043">
-					<item id="8904" min="1" max="1" chance="3.2062" /> <!-- Ancient Spellbook: Anti-Summoning Field -->
-					<item id="8899" min="1" max="1" chance="16.759" /> <!-- Ancient Spellbook: Volcano -->
-					<item id="8881" min="1" max="1" chance="8.3507" /> <!-- Spellbook: Cleanse -->
-					<item id="8633" min="1" max="1" chance="16.759" /> <!-- Elixir of Mental Strength (S-Grade) -->
-					<item id="8627" min="1" max="1" chance="41.6198" /> <!-- Elixir of Life (S-Grade) -->
-					<item id="8954" min="1" max="1" chance="8.3507" /> <!-- Blue Primeval Crystal -->
-					<item id="8762" min="1" max="1" chance="4.9546" /> <!-- Top-Grade Life Stone: level 76 -->
+				<group chance="100">
+					<item id="8899" min="1" max="1" chance="2.0133" /> <!-- Ancient Spellbook: Volcano -->
+				</group>
+				<group chance="100">
+					<item id="8881" min="1" max="1" chance="1.0032" /> <!-- Spellbook: Cleanse -->
+				</group>
+				<group chance="100">
+					<item id="8904" min="1" max="1" chance="1.2858" /> <!-- Ancient Spellbook: Anti-Summoning Field -->
 				</group>
 			</drop>
 		</dropLists>

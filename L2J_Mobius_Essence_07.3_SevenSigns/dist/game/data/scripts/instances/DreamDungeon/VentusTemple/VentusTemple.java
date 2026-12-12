@@ -25,23 +25,28 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
+import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.entity.spawns.SpawnGroup;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStatusChange;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import instances.DreamDungeon.CatGuildsLair.CatGuildsLair;
 
 /**
+ * This class handles the logic and scripts for the {@code VentusTemple} instance.<br>
+ * It manages the environment, NPCs, and specific events occurring within this dungeon.
  * @author Index
  */
 public class VentusTemple extends InstanceScript
@@ -83,6 +88,11 @@ public class VentusTemple extends InstanceScript
 	private static final NpcStringId STRING_ID_06 = NpcStringId.MASTER_VENTUS_DON_T_YOU_WORRY_I_LL_DEAL_WITH_IT_MYSELF;
 	private static final NpcStringId STRING_ID_07 = NpcStringId.OH_VENTUS_HAUGHTY_VENTUS_I_WISH_IT_WERE_NOT_A_DREAM;
 	
+	/**
+	 * Private constructor for the {@code VentusTemple} class.<br>
+	 * This constructor initializes the instance script settings.<br>
+	 * It registers monster IDs and sets up status change listeners.
+	 */
 	private VentusTemple()
 	{
 		super(INSTANCE_ID);
@@ -92,6 +102,36 @@ public class VentusTemple extends InstanceScript
 		setInstanceStatusChangeId(this::onInstanceStatusChange, INSTANCE_ID);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case FIRST_STRING_TIMER:
+			{
+				params.getObject("instance", Instance.class).broadcastPacket(new ExShowScreenMessage(STRING_ID_01, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				break;
+			}
+			case "RANDOM_TITLES":
+			{
+				setRandomTitles(params.getObject("instance", Instance.class));
+				break;
+			}
+			case "BOSS_SPAWN":
+			{
+				final Instance instance = params.getObject("instance", Instance.class);
+				instance.despawnGroup("VentusNPC_3");
+				spawnBoss(instance);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic changes based on the current status of the instance.<br>
+	 * This method updates world states, spawns NPCs, and manages messages.
+	 * @param event The {@code OnInstanceStatusChange} object containing the current status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -102,10 +142,10 @@ public class VentusTemple extends InstanceScript
 			{
 				instance.setStatus(TALK_WITH_VANTUS_MAID_ON_CREATE);
 				
-				// send screen message if player will not talk with Holy Grail's Raider
-				// I hate that cursed arrogant Ventus! You go ahead and get to the Temple of Ventus.
-				final ScheduledFuture<?> showFirstStringOnScreen = ThreadPool.schedule(() -> instance.broadcastPacket(new ExShowScreenMessage(STRING_ID_01, ExShowScreenMessage.TOP_CENTER, 10000, true)), 10000);
-				instance.getParameters().set(FIRST_STRING_TIMER, showFirstStringOnScreen);
+				// Send a screen message if the player refuses to talk with Holy Grail's Raider, stating that they hate the cursed, arrogant Ventus and should proceed to the Temple of Ventus.
+				final StatSet messageParams = new StatSet();
+				messageParams.set("instance", instance);
+				startScriptTimer(FIRST_STRING_TIMER, messageParams, 10000, null, instance.getFirstPlayer());
 				break;
 			}
 			// case TALK_WITH_VANTUS_MAID_ON_CREATE:
@@ -116,7 +156,9 @@ public class VentusTemple extends InstanceScript
 				instance.despawnGroup("VentusNPC_1");
 				instance.spawnGroup("VentusMonsters").forEach(npc -> npc.getSpawn().stopRespawn());
 				instance.spawnGroup("VentusDreamMonsters_01").forEach(npc -> npc.getSpawn().stopRespawn());
-				ThreadPool.schedule(() -> setRandomTitles(instance), 500);
+				final StatSet titleParams = new StatSet();
+				titleParams.set("instance", instance);
+				startScriptTimer("RANDOM_TITLES", titleParams, 500, null, instance.getFirstPlayer());
 				break;
 			}
 			case GO_TO_VENTUS_ROOM:
@@ -148,11 +190,9 @@ public class VentusTemple extends InstanceScript
 			}
 			case BOSS_FIGHT:
 			{
-				ThreadPool.schedule(() ->
-				{
-					instance.despawnGroup("VentusNPC_3");
-					spawnBoss(instance);
-				}, 2500);
+				final StatSet bossParams = new StatSet();
+				bossParams.set("instance", instance);
+				startScriptTimer("BOSS_SPAWN", bossParams, 2500, null, instance.getFirstPlayer());
 				break;
 			}
 			case FINISH_INSTANCE:
@@ -165,6 +205,12 @@ public class VentusTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns the boss for the current instance.<br>
+	 * It chooses a random boss type and displays a message to players.<br>
+	 * The spawned boss is set to not respawn.
+	 * @param instance The {@code Instance} where the boss will be created.
+	 */
 	private void spawnBoss(Instance instance)
 	{
 		final boolean random = Rnd.nextBoolean();
@@ -178,6 +224,12 @@ public class VentusTemple extends InstanceScript
 		instance.spawnGroup(bossTemplate).forEach(n -> n.getSpawn().stopRespawn());
 	}
 	
+	/**
+	 * This method selects a random set of monsters to act as Dream Watchers.<br>
+	 * It identifies captains from the instance and assigns them titles.<br>
+	 * If no monsters are found, the instance is destroyed.
+	 * @param instance The {@code Instance} object where the titles will be set.
+	 */
 	private void setRandomTitles(Instance instance)
 	{
 		final int maxDreamerMonsters = 6;
@@ -243,6 +295,16 @@ public class VentusTemple extends InstanceScript
 		randomNpcs.clear();
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * This method checks if the {@code Npc} belongs to a specific spawn group.<br>
+	 * It also verifies that the {@code Player} is in a valid instance world.<br>
+	 * If conditions are met, it adds a desire for the {@code Npc} to attack the {@code Player}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -259,7 +321,8 @@ public class VentusTemple extends InstanceScript
 		
 		if (isMonsterIsOneOfSpawnGroup(npc, false))
 		{
-			if ((npc.getTarget() != null) && npc.getTarget().isPlayer())
+			final WorldObject npcTarget = npc.getTarget();
+			if ((npcTarget != null) && npcTarget.isPlayer())
 			{
 				return;
 			}
@@ -268,6 +331,14 @@ public class VentusTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It updates the instance status based on specific kill conditions.<br>
+	 * It handles progress for the Dream Watcher objective and boss fight outcomes.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -292,7 +363,8 @@ public class VentusTemple extends InstanceScript
 					break;
 				}
 				
-				if ((npc.getTitleString() == null) || !npc.getTitleString().equals(DREAM_WATCHER))
+				final NpcStringId titleString = npc.getTitleString();
+				if ((titleString == null) || !titleString.equals(DREAM_WATCHER))
 				{
 					return;
 				}
@@ -334,7 +406,8 @@ public class VentusTemple extends InstanceScript
 			}
 			case BOSS_FIGHT:
 			{
-				if ((npc.getTemplate().getId() == VENTUS) || (npc.getTemplate().getId() == REKARIO))
+				final int templateId = npc.getTemplate().getId();
+				if ((templateId == VENTUS) || (templateId == REKARIO))
 				{
 					if (!CatGuildsLair.calculateChanceForCatLair(instance))
 					{
@@ -346,12 +419,46 @@ public class VentusTemple extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Checks if a specific {@code Npc} belongs to the correct spawn group.<br>
+	 * The required group depends on whether the current state is a dream.
+	 * @param npc The {@code Npc} entity to check.
+	 * @param isDream A boolean indicating if the instance is in dream mode.
+	 * @return {@code true} if the monster belongs to the expected group, {@code false} otherwise.
+	 */
 	private static boolean isMonsterIsOneOfSpawnGroup(Npc npc, boolean isDream)
 	{
 		final String group = isDream ? "VentusDreamMonsters_01" : "VentusMonsters_2";
-		return (npc != null) && (npc.getSpawn() != null) && (npc.getSpawn().getNpcSpawnTemplate() != null) && (npc.getSpawn().getNpcSpawnTemplate().getGroup() != null) && (npc.getSpawn().getNpcSpawnTemplate().getGroup().getName() != null) && npc.getSpawn().getNpcSpawnTemplate().getGroup().getName().equalsIgnoreCase(group);
+		if (npc != null)
+		{
+			final Spawn spawn = npc.getSpawn();
+			if (spawn != null)
+			{
+				final NpcSpawnTemplate template = spawn.getNpcSpawnTemplate();
+				if (template != null)
+				{
+					final SpawnGroup groupObj = template.getGroup();
+					if (groupObj != null)
+					{
+						final String name = groupObj.getName();
+						if (name != null)
+						{
+							return name.equalsIgnoreCase(group);
+						}
+					}
+				}
+			}
+		}
+		return false;
 	}
 	
+	/**
+	 * This method makes monsters in a specific group want to attack a target.<br>
+	 * It iterates through all NPCs in the {@code VentusMonsters_2} group.<br>
+	 * Each monster is given damage hate and an increased attack desire toward the target.
+	 * @param instance The current {@code Instance} where the action occurs.
+	 * @param target The {@code Creature} that the monsters will target.
+	 */
 	private void addDesireToAttack(Instance instance, Creature target)
 	{
 		final List<Npc> monsterAttackers = instance.getNpcsOfGroup("VentusMonsters_2");
@@ -362,31 +469,30 @@ public class VentusTemple extends InstanceScript
 		}
 	}
 	
-	private static void getScheduleMessageAndMakeAction(Instance instance)
+	/**
+	 * Retrieves the scheduled message and executes the corresponding action.<br>
+	 * This method ensures that a screen message is displayed to players.<br>
+	 * It cancels the pending script timer of the message.
+	 * @param instance The {@code Instance} object containing the current dungeon data.
+	 */
+	private void getScheduleMessageAndMakeAction(Instance instance)
 	{
-		// make sure message is shown (if will not - send) and trying remove it from memory
-		ScheduledFuture<?> showFirstStringOnScreen = instance.getParameters().getObject(FIRST_STRING_TIMER, ScheduledFuture.class, null);
-		if ((showFirstStringOnScreen == null) || !showFirstStringOnScreen.isDone())
+		// Shows the message now when its script timer has not fired yet.
+		final Player player = instance.getFirstPlayer();
+		if (hasScriptTimer(FIRST_STRING_TIMER, player))
 		{
-			if (showFirstStringOnScreen != null)
-			{
-				showFirstStringOnScreen.cancel(true);
-				showFirstStringOnScreen = null;
-			}
+			cancelScriptTimer(FIRST_STRING_TIMER, player);
 			
 			// First deal with those enslaved by Ventus. // guess
 			instance.broadcastPacket(new ExShowScreenMessage(STRING_ID_02, ExShowScreenMessage.TOP_CENTER, 10000, true));
 		}
-		
-		if ((showFirstStringOnScreen != null) && showFirstStringOnScreen.isDone())
-		{
-			showFirstStringOnScreen.cancel(true);
-			showFirstStringOnScreen = null;
-		}
-		
-		instance.getParameters().remove(FIRST_STRING_TIMER);
 	}
 	
+	/**
+	 * This is the entry point for the {@code VentusTemple} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new VentusTemple();

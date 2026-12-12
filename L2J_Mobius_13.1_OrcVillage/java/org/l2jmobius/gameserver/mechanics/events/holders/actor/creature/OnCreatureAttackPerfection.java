@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * An instantly executed event when Creature execute a Perfection attack.
+ * This class represents an instantly executed event triggered when a {@code Creature} performs a Perfection attack.<br>
+ * It allows for the handling of specific logic related to these types of attacks.
  * @author Atronic
  */
 public class OnCreatureAttackPerfection implements IBaseEvent
@@ -35,6 +36,13 @@ public class OnCreatureAttackPerfection implements IBaseEvent
 	private final Creature _target;
 	private final Skill _skill;
 	
+	/**
+	 * Creates a new event for when a {@code Creature} performs a Perfection attack.<br>
+	 * This constructor initializes the attacker, the target, and the specific skill used.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
+	 * @param skill The {@code Skill} being executed.
+	 */
 	public OnCreatureAttackPerfection(Creature attacker, Creature target, Skill skill)
 	{
 		_attacker = attacker;
@@ -42,21 +50,41 @@ public class OnCreatureAttackPerfection implements IBaseEvent
 		_skill = skill;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} that initiated the attack.<br>
+	 * This method returns the attacker associated with this event.
+	 * @return the {@code Creature} who performed the attack
+	 */
 	public Creature getAttacker()
 	{
 		return _attacker;
 	}
 	
+	/**
+	 * Retrieves the target of the attack.<br>
+	 * This method returns the {@code Creature} that was hit by the skill.
+	 * @return The {@code Creature} being targeted.
+	 */
 	public Creature getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this event.<br>
+	 * This method returns the skill used during the perfection attack.
+	 * @return the {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

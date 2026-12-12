@@ -13,7 +13,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="7" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="7" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98901" name="Talisman of Hellbound Lv. 8" additionalName="Sealed" type="Armor">
@@ -29,7 +29,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="8" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="8" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98902" name="Talisman of Hellbound Lv. 9" additionalName="Sealed" type="Armor">
@@ -45,7 +45,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="9" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="9" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98903" name="Talisman of Hellbound Lv. 10" additionalName="Sealed" type="Armor">
@@ -61,7 +61,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<skills>
-			<skill id="50597" level="10" /> <!-- Talisman of Hellbound -->
+			<skill id="50466" level="10" /> <!-- Talisman of Hellbound -->
 		</skills>
 	</item>
 	<item id="98904" name="Package: +8 Circlet of Hero" additionalName="Sealed" type="EtcItem">
@@ -1501,6 +1501,12 @@
 			<skill id="50315" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Berserker's Shield -->
 			<skill id="50315" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Berserker's Shield -->
 			<skill id="50315" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Berserker's Shield -->
+			<skill id="82178" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82194" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Berserker's Shield/ Sigil - 6 Item Effect -->
+			<skill id="82195" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Berserker's Shield/ Sigil - 7 Item Effect -->
+			<skill id="82196" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Berserker's Shield/ Sigil - 8 Item Effect -->
+			<skill id="82197" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Berserker's Shield/ Sigil - 9 Item Effect -->
+			<skill id="82198" level="1" type="ON_BLESSING" type_value="10" /> <!-- Common A-grade Berserker's Shield/ Sigil - 10 Item Effect -->
 		</skills>
 	</item>
 	<item id="98985" name="Berserker's Sigil" additionalName="Sealed" type="Armor">
@@ -1532,6 +1538,12 @@
 			<skill id="50282" level="9" type="ON_ENCHANT" type_value="8" /> <!-- +8 Berserker's Sigil -->
 			<skill id="50282" level="10" type="ON_ENCHANT" type_value="9" /> <!-- +9 Berserker's Sigil -->
 			<skill id="50282" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Berserker's Sigil -->
+			<skill id="82178" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82194" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Berserker's Shield/ Sigil - 6 Item Effect -->
+			<skill id="82195" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Berserker's Shield/ Sigil - 7 Item Effect -->
+			<skill id="82196" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Berserker's Shield/ Sigil - 8 Item Effect -->
+			<skill id="82197" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Berserker's Shield/ Sigil - 9 Item Effect -->
+			<skill id="82198" level="1" type="ON_BLESSING" type_value="10" /> <!-- Common A-grade Berserker's Shield/ Sigil - 10 Item Effect -->
 		</skills>
 	</item>
 	<item id="98986" name="Package: +2 Orfen's Earring (Sealed)" additionalName="Sealed" type="EtcItem">

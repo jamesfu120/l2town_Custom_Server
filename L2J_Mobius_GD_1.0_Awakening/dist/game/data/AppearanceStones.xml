@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/AppearanceStones.xsd">
+	<!-- Weapon Appearance Stone (R-Grade) -->
+	<appearance_stone id="22402" targetType="WEAPON" type="NORMAL" cost="800000">
+		<grade>R</grade>
+		<grade>R95</grade>
+		<grade>R99</grade>
+	</appearance_stone>
+
+	<!-- Weapon Appearance Stone (S-Grade) -->
+	<appearance_stone id="22403" targetType="WEAPON" type="NORMAL" cost="800000">
+		<grade>S</grade>
+		<grade>S80</grade>
+	</appearance_stone>
+
+	<!-- Weapon Appearance Stone (A-Grade) -->
+	<appearance_stone id="22404" targetType="WEAPON" type="NORMAL" grade="A" cost="800000" />
+
+	<!-- Weapon Appearance Stone (B-Grade) -->
+	<appearance_stone id="22405" targetType="WEAPON" type="NORMAL" grade="B" cost="800000" />
+
+	<!-- Weapon Appearance Stone (C-Grade) -->
+	<appearance_stone id="22406" targetType="WEAPON" type="NORMAL" grade="C" cost="800000" />
+
+	<!-- Weapon Appearance Stone (D-Grade) -->
+	<appearance_stone id="22407" targetType="WEAPON" type="NORMAL" grade="D" cost="800000" />
+
+	<!-- Blessed Weapon Appearance Stone (R-Grade) -->
+	<appearance_stone id="22408" targetType="WEAPON" type="BLESSED">
+		<grade>R</grade>
+		<grade>R95</grade>
+		<grade>R99</grade>
+	</appearance_stone>
+
+	<!-- Blessed Weapon Appearance Stone (S-Grade) -->
+	<appearance_stone id="22409" targetType="WEAPON" type="BLESSED">
+		<grade>S</grade>
+		<grade>S80</grade>
+	</appearance_stone>
+
+	<!-- Blessed Weapon Appearance Stone (A-Grade) -->
+	<appearance_stone id="22410" targetType="WEAPON" type="BLESSED" grade="A" />
+
+	<!-- Blessed Weapon Appearance Stone (B-Grade) -->
+	<appearance_stone id="22411" targetType="WEAPON" type="BLESSED" grade="B" />
+
+	<!-- Blessed Weapon Appearance Stone (C-Grade) -->
+	<appearance_stone id="22412" targetType="WEAPON" type="BLESSED" grade="C" />
+
+	<!-- Blessed Weapon Appearance Stone (D-Grade) -->
+	<appearance_stone id="22413" targetType="WEAPON" type="BLESSED" grade="D" />
+
+	<!-- Weapon Restoration Stone (R-Grade) -->
+	<appearance_stone id="22414" targetType="WEAPON" type="RESTORE">
+		<grade>R</grade>
+		<grade>R95</grade>
+		<grade>R99</grade>
+	</appearance_stone>
+
+	<!-- Weapon Restoration Stone (S-Grade) -->
+	<appearance_stone id="22415" targetType="WEAPON" type="RESTORE">
+		<grade>S</grade>
+		<grade>S80</grade>
+	</appearance_stone>
+
+	<!-- Weapon Restoration Stone (A-Grade) -->
+	<appearance_stone id="22416" targetType="WEAPON" type="RESTORE" grade="A" />
+
+	<!-- Weapon Restoration Stone (B-Grade) -->
+	<appearance_stone id="22417" targetType="WEAPON" type="RESTORE" grade="B" />
+
+	<!-- Weapon Restoration Stone (C-Grade) -->
+	<appearance_stone id="22418" targetType="WEAPON" type="RESTORE" grade="C" />
+
+	<!-- Weapon Restoration Stone (D-Grade) -->
+	<appearance_stone id="22419" targetType="WEAPON" type="RESTORE" grade="D" />
+</list>

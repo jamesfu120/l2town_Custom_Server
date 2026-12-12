@@ -29,11 +29,27 @@ import org.l2jmobius.gameserver.entity.actor.holders.creature.DoorRequestHolder;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.residences.ClanHall;
+import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.handler.IActionClickHandler;
+import org.l2jmobius.gameserver.mechanics.siege.Fort;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 
+/**
+ * Handles the interaction logic when a player clicks on a {@code Door} object.<br>
+ * It manages opening, closing, and interacting with doors within the game world.
+ * @author Mobius
+ */
 public class DoorClick implements IActionClickHandler
 {
+	/**
+	 * Handles the logic when a {@code Player} interacts with a {@code WorldObject}.<br>
+	 * This method manages targeting, attacking, and opening doors based on clan ownership.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the player is currently interacting with the object.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -45,53 +61,73 @@ public class DoorClick implements IActionClickHandler
 		else if (interact)
 		{
 			final Door door = target.asDoor();
-			final ClanHall clanHall = ClanHallData.getInstance().getClanHallByDoorId(door.getId());
 			
 			// MyTargetSelected my = new MyTargetSelected(getObjectId(), player.getLevel());
 			// player.sendPacket(my);
-			final Clan clan = player.getClan();
-			if (target.isAutoAttackable(player))
+			
+			if (door.isAutoAttackable(player))
 			{
-				if (Math.abs(player.getZ() - target.getZ()) < 400)
+				if (Math.abs(player.getZ() - door.getZ()) <= door.getHeight())
 				{
-					player.getAI().setIntentionAttack(target);
-				}
-			}
-			else if ((clan != null) && (clanHall != null) && (player.getClanId() == clanHall.getOwnerId()))
-			{
-				if (!door.isInsideRadius2D(player, Npc.INTERACTION_DISTANCE))
-				{
-					player.getAI().setIntentionInteract(target);
-				}
-				else
-				{
-					player.addScript(new DoorRequestHolder(door));
-					if (!door.isOpen())
+					if (GeoEngine.getInstance().canSeeTarget(player, door))
 					{
-						player.sendPacket(new ConfirmDlg(1140));
+						player.getAI().setIntentionAttack(door);
 					}
 					else
 					{
-						player.sendPacket(new ConfirmDlg(1141));
+						player.sendPacket(SystemMessageId.CANNOT_SEE_TARGET);
 					}
 				}
 			}
-			else if ((clan != null) && (target.asDoor().getFort() != null) && (clan == target.asDoor().getFort().getOwnerClan()) && target.asDoor().isOpenableBySkill() && !target.asDoor().getFort().getSiege().isInProgress())
+			else
 			{
-				if (!target.asCreature().isInsideRadius2D(player, Npc.INTERACTION_DISTANCE))
+				final Clan clan = player.getClan();
+				if (clan != null)
 				{
-					player.getAI().setIntentionInteract(target);
-				}
-				else
-				{
-					player.addScript(new DoorRequestHolder(target.asDoor()));
-					if (!target.asDoor().isOpen())
+					final ClanHall clanHall = ClanHallData.getInstance().getClanHallByDoorId(door.getId());
+					if ((clanHall != null) && (player.getClanId() == clanHall.getOwnerId()))
 					{
-						player.sendPacket(new ConfirmDlg(1140));
+						if (!door.isInsideRadius2D(player, Npc.INTERACTION_DISTANCE))
+						{
+							player.getAI().setIntentionInteract(door);
+						}
+						else // if (!clanHall.isSiegableHall() || !((SiegableHall) clanHall).isInSiege())
+						{
+							player.addScript(new DoorRequestHolder(door));
+							
+							if (!door.isOpen())
+							{
+								player.sendPacket(new ConfirmDlg(SystemMessageId.WOULD_YOU_LIKE_TO_OPEN_THE_GATE.getId()));
+							}
+							else
+							{
+								player.sendPacket(new ConfirmDlg(SystemMessageId.WOULD_YOU_LIKE_TO_CLOSE_THE_GATE.getId()));
+							}
+						}
 					}
 					else
 					{
-						player.sendPacket(new ConfirmDlg(1141));
+						final Fort fort = door.getFort();
+						if ((fort != null) && (clan == fort.getOwnerClan()) && door.isOpenableBySkill() && !fort.getSiege().isInProgress())
+						{
+							if (!door.isInsideRadius2D(player, Npc.INTERACTION_DISTANCE))
+							{
+								player.getAI().setIntentionInteract(door);
+							}
+							else
+							{
+								player.addScript(new DoorRequestHolder(door));
+								
+								if (!door.isOpen())
+								{
+									player.sendPacket(new ConfirmDlg(SystemMessageId.WOULD_YOU_LIKE_TO_OPEN_THE_GATE.getId()));
+								}
+								else
+								{
+									player.sendPacket(new ConfirmDlg(SystemMessageId.WOULD_YOU_LIKE_TO_CLOSE_THE_GATE.getId()));
+								}
+							}
+						}
 					}
 				}
 			}
@@ -100,6 +136,11 @@ public class DoorClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of instance associated with this action.<br>
+	 * This method returns a constant value from the {@code InstanceType} enum.
+	 * @return the {@code InstanceType} for this door click.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

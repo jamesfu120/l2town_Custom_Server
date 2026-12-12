@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide information about a specific member of a pledge.<br>
+ * It contains the necessary data for the client to display or interact with that member.
  * @author -Wooden-
  */
 public class PledgeReceiveMemberInfo extends ServerPacket
@@ -33,6 +35,12 @@ public class PledgeReceiveMemberInfo extends ServerPacket
 	private final Clan _clan;
 	private final Player _player;
 	
+	/**
+	 * This packet sends information about a clan member to a specific player.<br>
+	 * It initializes the data needed for the client to display member details.
+	 * @param member The {@code ClanMember} whose information is being sent.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public PledgeReceiveMemberInfo(ClanMember member, Player player)
 	{
 		_clan = member.getClan();
@@ -64,7 +72,8 @@ public class PledgeReceiveMemberInfo extends ServerPacket
 		for (ClanMember member : members)
 		{
 			// TODO is this c4?
-			if (member.getObjectId() == _player.getObjectId())
+			final int objectId = member.getObjectId();
+			if (objectId == _player.getObjectId())
 			{
 				continue;
 			}
@@ -74,7 +83,7 @@ public class PledgeReceiveMemberInfo extends ServerPacket
 			buffer.writeInt(member.getClassId());
 			buffer.writeInt(0);
 			buffer.writeInt(1);
-			buffer.writeInt(member.isOnline() ? member.getObjectId() : 0); // 1=online 0=offline
+			buffer.writeInt(member.isOnline() ? objectId : 0); // 1=online 0=offline
 		}
 	}
 }

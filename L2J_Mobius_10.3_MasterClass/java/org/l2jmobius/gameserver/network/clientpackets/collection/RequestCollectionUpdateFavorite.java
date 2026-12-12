@@ -21,10 +21,13 @@
 package org.l2jmobius.gameserver.network.clientpackets.collection;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CollectionList;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionUpdateFavorite;
 
 /**
+ * This packet is sent by the client to update a favorite status for a collection.<br>
+ * It allows players to manage their preferred items within the collection system.
  * @author Berezkin Nikolay
  */
 public class RequestCollectionUpdateFavorite extends ClientPacket
@@ -48,13 +51,14 @@ public class RequestCollectionUpdateFavorite extends ClientPacket
 			return;
 		}
 		
+		final CollectionList collectionList = player.getCollectionList();
 		if (_isAdd == 1)
 		{
-			player.addCollectionFavorite(_collectionId);
+			collectionList.addFavorite(_collectionId);
 		}
 		else
 		{
-			player.removeCollectionFavorite(_collectionId);
+			collectionList.removeFavorite(_collectionId);
 		}
 		
 		player.sendPacket(new ExCollectionUpdateFavorite(_isAdd, _collectionId));

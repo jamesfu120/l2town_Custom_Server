@@ -105,6 +105,11 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 			}
 			case "33852-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

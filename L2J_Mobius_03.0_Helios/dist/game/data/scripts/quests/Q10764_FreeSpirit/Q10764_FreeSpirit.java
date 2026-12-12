@@ -83,6 +83,11 @@ public class Q10764_FreeSpirit extends Quest
 			}
 			case "33966-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, MAGIC_CHAIN_KEY_BUNDLE, 10);
 				break;

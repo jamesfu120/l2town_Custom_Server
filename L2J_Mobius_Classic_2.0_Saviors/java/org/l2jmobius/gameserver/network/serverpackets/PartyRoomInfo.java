@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about a {@code PartyMatchingRoom} to the client.<br>
+ * It is used to synchronize room details during the party matching process.
  * @author Gnacik
  */
 public class PartyRoomInfo extends ServerPacket
 {
 	private final PartyMatchingRoom _room;
 	
+	/**
+	 * Creates a new {@code PartyRoomInfo} object.<br>
+	 * This constructor initializes the packet with data from a specific matching room.
+	 * @param room The {@code PartyMatchingRoom} to include in this packet.
+	 */
 	public PartyRoomInfo(PartyMatchingRoom room)
 	{
 		_room = room;

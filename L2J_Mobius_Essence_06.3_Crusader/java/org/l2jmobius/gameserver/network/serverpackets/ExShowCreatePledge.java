@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display information about creating a pledge.<br>
+ * It provides the necessary data for the UI to show pledge creation details.
  * @author Atronic
  */
 public class ExShowCreatePledge extends ServerPacket
 {
 	public static final ExShowCreatePledge STATIC_PACKET = new ExShowCreatePledge();
 	
+	/**
+	 * This is a private constructor for the {@code ExShowCreatePledge} class.<br>
+	 * It prevents the creation of new instances from outside this class.<br>
+	 * The class uses a static instance instead.
+	 */
 	private ExShowCreatePledge()
 	{
 	}

@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExInzoneWaiting;
 
 /**
+ * This packet is sent by the client to request information about the current in-zone waiting time.<br>
+ * It allows the game server to respond with the appropriate {@code ExInzoneWaiting} data.
  * @author UnAfraid
  */
 public class RequestInzoneWaitingTime extends ClientPacket

@@ -28,9 +28,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
@@ -39,7 +39,7 @@ import quests.Q10831_UnbelievableSight.Q10831_UnbelievableSight;
 /**
  * Sayha's Energy (932)
  * @URL https://l2wiki.com/Sayha%27s_Energy
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00932_SayhasEnergy extends Quest
 {
@@ -98,6 +98,11 @@ public class Q00932_SayhasEnergy extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.getFactionLevel(Faction.UNWORLDLY_VISITORS) >= 5)
 				{
@@ -121,12 +126,22 @@ public class Q00932_SayhasEnergy extends Quest
 			}
 			case "34056-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34056-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
@@ -155,7 +170,7 @@ public class Q00932_SayhasEnergy extends Quest
 							
 							addExpAndSp(player, 22_221_427_950L, 22_221_360);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -183,7 +198,7 @@ public class Q00932_SayhasEnergy extends Quest
 							
 							addExpAndSp(player, 44_442_855_900L, 44_442_720);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -250,7 +265,7 @@ public class Q00932_SayhasEnergy extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

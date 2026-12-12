@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeEnemyInfo
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the client request to remove an enemy from the {@code ExPledge} list.<br>
+ * This packet is used when a player wants to clear specific targets from their active pledge tracking.
  * @author Mobius
  */
 public class RequestExPledgeEnemyDelete extends ClientPacket
@@ -68,7 +70,8 @@ public class RequestExPledgeEnemyDelete extends ClientPacket
 			return;
 		}
 		
-		if (!playerClan.isAtWarWith(enemyClan.getId()))
+		final int enemyClanId = enemyClan.getId();
+		if (!playerClan.isAtWarWith(enemyClanId))
 		{
 			player.sendPacket(SystemMessageId.ENTER_THE_NAME_OF_THE_CLAN_YOU_WISH_TO_END_THE_WAR_WITH);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -106,19 +109,27 @@ public class RequestExPledgeEnemyDelete extends ClientPacket
 		// Reduce reputation.
 		playerClan.takeReputationScore(500);
 		playerClan.broadcastToOnlineMembers(new SystemMessage(SystemMessageId.YOUR_CLAN_LOST_500_REPUTATION_POINTS_FOR_WITHDRAWING_FROM_THE_CLAN_WAR));
-		ClanTable.getInstance().deleteClanWars(playerClan.getId(), enemyClan.getId());
+		ClanTable.getInstance().deleteClanWars(playerClan.getId(), enemyClanId);
 		
 		broadcastClanInfo(playerClan, enemyClan);
 	}
 	
+	/**
+	 * Sends updated clan information to all online members.<br>
+	 * This method updates both the {@code playerClan} and the {@code enemyClan}.<br>
+	 * It ensures that every active member receives the latest data.
+	 * @param playerClan The clan belonging to the current player.
+	 * @param enemyClan The clan of the opposing side.
+	 */
 	private void broadcastClanInfo(Clan playerClan, Clan enemyClan)
 	{
 		for (ClanMember member : playerClan.getMembers())
 		{
 			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(new ExPledgeEnemyInfoList(playerClan));
-				member.getPlayer().broadcastUserInfo();
+				final Player player = member.getPlayer();
+				player.sendPacket(new ExPledgeEnemyInfoList(playerClan));
+				player.broadcastUserInfo();
 			}
 		}
 		
@@ -126,8 +137,9 @@ public class RequestExPledgeEnemyDelete extends ClientPacket
 		{
 			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(new ExPledgeEnemyInfoList(enemyClan));
-				member.getPlayer().broadcastUserInfo();
+				final Player player = member.getPlayer();
+				player.sendPacket(new ExPledgeEnemyInfoList(enemyClan));
+				player.broadcastUserInfo();
 			}
 		}
 	}

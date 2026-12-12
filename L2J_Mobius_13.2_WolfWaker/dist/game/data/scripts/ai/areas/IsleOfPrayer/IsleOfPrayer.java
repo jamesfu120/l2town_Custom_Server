@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Isle of Prayer AI.
+ * Handles the artificial intelligence logic for the {@code IsleOfPrayer} area.<br>
+ * This class manages specific behaviors and interactions within this zone.
  * @author Zoey76
  */
 public class IsleOfPrayer extends Script
@@ -57,11 +58,24 @@ public class IsleOfPrayer extends Script
 		MONSTERS.put(22271, new ItemChanceHolder(BLUE_SEED_OF_EVIL_SHARD, 1008)); // Water Dragon Detractor
 	}
 	
+	/**
+	 * Private constructor for the {@code IsleOfPrayer} class.<br>
+	 * This constructor initializes the monster kill IDs.<br>
+	 * It registers all keys from the {@code MONSTERS} map.
+	 */
 	private IsleOfPrayer()
 	{
 		addKillId(MONSTERS.keySet());
 	}
 	
+	/**
+	 * This method handles the logic when an {@code Npc} is killed.<br>
+	 * It checks if the monster should drop a specific item based on its ID.<br>
+	 * If the random chance is met, the item is given to the killer.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -72,6 +86,11 @@ public class IsleOfPrayer extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code IsleOfPrayer} class.<br>
+	 * It initializes a new instance of the {@code IsleOfPrayer} object.
+	 * @param args A list of command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new IsleOfPrayer();

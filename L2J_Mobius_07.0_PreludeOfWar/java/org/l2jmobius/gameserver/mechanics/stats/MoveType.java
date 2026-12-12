@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.stats;
 
 /**
+ * Defines the different types of movement available for entities in the game.<br>
+ * This enum is used to categorize how a character moves through the world.
  * @author UnAfraid
  */
 public enum MoveType

@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * SummonMulti effect implementation.
+ * This class handles the {@code SummonMulti} effect.<br>
+ * It manages the logic for summoning multiple entities as part of a skill effect.
  * @author UnAfraid
  */
 public class SummonMulti extends AbstractEffect
@@ -44,6 +45,13 @@ public class SummonMulti extends AbstractEffect
 	private final int _consumeItemInterval;
 	private final int _summonPoints;
 	
+	/**
+	 * Creates a new instance of the {@code SummonMulti} effect.<br>
+	 * This constructor initializes all required parameters from a {@code StatSet}.<br>
+	 * It sets values for the NPC ID, experience multiplier, and item consumption.<br>
+	 * It also configures the lifetime and summon points for the effect.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public SummonMulti(StatSet params)
 	{
 		_npcId = params.getInt("npcId");
@@ -54,18 +62,38 @@ public class SummonMulti extends AbstractEffect
 		_summonPoints = params.getInt("summonPoints", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant summon effect for a player.<br>
+	 * This method checks if the target is a {@code Player} and has enough summon points.<br>
+	 * It creates a new {@code Servitor} based on the provided template data.<br>
+	 * The summoned creature inherits specific buffs from the master.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the summon.
+	 * @param item The {@code Item} consumed by the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

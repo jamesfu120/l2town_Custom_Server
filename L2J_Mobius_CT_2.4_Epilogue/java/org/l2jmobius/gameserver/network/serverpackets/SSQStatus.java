@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Seven Signs Record Update
+ * This packet updates the client regarding the status of {@code SevenSigns} records.<br>
+ * It is used to synchronize record information during events like the {@code SevenSignsFestival}.
  * @author Tempy
  * @editor shansoft
  */
@@ -34,6 +35,12 @@ public class SSQStatus extends ServerPacket
 	private final int _objectId;
 	private final int _page;
 	
+	/**
+	 * Creates a new {@code SSQStatus} packet.<br>
+	 * This packet updates the Seven Signs records for a specific object.
+	 * @param objectId The unique identifier of the object.
+	 * @param recordPage The page number of the records to display.
+	 */
 	public SSQStatus(int objectId, int recordPage)
 	{
 		_objectId = objectId;

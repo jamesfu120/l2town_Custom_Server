@@ -85,7 +85,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32202" level="70" type="VillageMaster" name="Khadava" title="Grand Master">
+	<npc id="32202" level="70" type="Folk" name="Khadava" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -214,7 +214,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32205" level="70" type="VillageMaster" name="Aetonic" title="Grand Master">
+	<npc id="32205" level="70" type="Folk" name="Aetonic" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -257,7 +257,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32206" level="70" type="VillageMaster" name="Pieche" title="Grand Master">
+	<npc id="32206" level="70" type="Folk" name="Pieche" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -355,7 +355,7 @@
 		<equipment rhand="9644" /> <!-- For NPC (Crossbow) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2444" hpRegen="7.5" mp="1345" mpRegen="2.7" />
-			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
@@ -386,7 +386,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32209" level="70" type="VillageMaster" name="Ferdinand" title="Grand Master">
+	<npc id="32209" level="70" type="Folk" name="Ferdinand" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -429,7 +429,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32210" level="70" type="VillageMaster" name="Eddy" title="Grand Master">
+	<npc id="32210" level="70" type="Folk" name="Eddy" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -558,7 +558,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32213" level="70" type="VillageMaster" name="Vitus" title="Grand Master">
+	<npc id="32213" level="70" type="Folk" name="Vitus" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -601,7 +601,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32214" level="70" type="VillageMaster" name="Meldina" title="Grand Master">
+	<npc id="32214" level="70" type="Folk" name="Meldina" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -730,7 +730,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32217" level="70" type="VillageMaster" name="Barta" title="Grand Master">
+	<npc id="32217" level="70" type="Folk" name="Barta" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -773,7 +773,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32218" level="70" type="VillageMaster" name="Miya" title="Grand Master">
+	<npc id="32218" level="70" type="Folk" name="Miya" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -902,7 +902,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32221" level="70" type="VillageMaster" name="Brome" title="Grand Master">
+	<npc id="32221" level="70" type="Folk" name="Brome" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -945,7 +945,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32222" level="70" type="VillageMaster" name="Liane" title="Grand Master">
+	<npc id="32222" level="70" type="Folk" name="Liane" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1074,7 +1074,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32225" level="70" type="VillageMaster" name="Taine" title="Grand Master">
+	<npc id="32225" level="70" type="Folk" name="Taine" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1117,7 +1117,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32226" level="70" type="VillageMaster" name="Raula" title="Grand Master">
+	<npc id="32226" level="70" type="Folk" name="Raula" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1246,7 +1246,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32229" level="70" type="VillageMaster" name="Hagel" title="Grand Master">
+	<npc id="32229" level="70" type="Folk" name="Hagel" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1289,7 +1289,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32230" level="70" type="VillageMaster" name="Ceci" title="Grand Master">
+	<npc id="32230" level="70" type="Folk" name="Ceci" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1418,7 +1418,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="32233" level="70" type="VillageMaster" name="Zoldart" title="Grand Master">
+	<npc id="32233" level="70" type="Folk" name="Zoldart" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -1461,7 +1461,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="32234" level="70" type="VillageMaster" name="Nizer" title="Grand Master">
+	<npc id="32234" level="70" type="Folk" name="Nizer" title="Grand Master">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -3797,7 +3797,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446" hpRegen="10.5" mp="2355" mpRegen="3.6" />
-			<attack physical="688.86373" magical="470.40463" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="688.86373" magical="470.40463" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="295.91597" magical="216.53847" />
 			<attribute>
 				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />

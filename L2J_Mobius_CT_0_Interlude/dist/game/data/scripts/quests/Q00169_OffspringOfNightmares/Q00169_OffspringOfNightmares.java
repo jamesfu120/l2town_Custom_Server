@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Offspring of Nightmares (169)
+ */
 public class Q00169_OffspringOfNightmares extends Quest
 {
 	// Items
@@ -54,11 +57,11 @@ public class Q00169_OffspringOfNightmares extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30145-04.htm"))
+		if (event.equals("30145-04.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 15))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30145-08.htm"))
+		else if (event.equals("30145-08.htm") && st.isCond(2))
 		{
 			final int reward = 17000 + (getQuestItemsCount(player, CRACKED_SKULL) * 20);
 			takeItems(player, PERFECT_SKULL, -1);

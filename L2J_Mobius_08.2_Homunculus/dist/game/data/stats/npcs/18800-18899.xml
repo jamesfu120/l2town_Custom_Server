@@ -4,6 +4,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -64,6 +65,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -124,6 +126,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -186,6 +189,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -632,6 +636,8 @@
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5313" level="9" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -2445,6 +2451,7 @@
 	</npc>
 	<npc id="18863" level="84" type="Monster" name="Priest Ugoros" title="Tanta Lizardmen">
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6426" level="1" />
 		</parameters>
 		<race>HUMANOID</race>

@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Request from the Farm Owner (259)
+ */
 public class Q00259_RequestFromTheFarmOwner extends Quest
 {
 	// NPCs
@@ -46,6 +49,8 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 	private static final int ADENA = 57;
 	private static final int HEALING_POTION = 1061;
 	private static final int WOODEN_ARROW = 17;
+	private static final int SOULSHOT_NO_GRADE = 1835;
+	private static final int SPIRITSHOT_NO_GRADE = 2509;
 	
 	public Q00259_RequestFromTheFarmOwner()
 	{
@@ -70,11 +75,21 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 		{
 			case "30497-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30497-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -83,7 +98,7 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 				if (getQuestItemsCount(player, GIANT_SPIDER_SKIN) >= 10)
 				{
 					takeItems(player, GIANT_SPIDER_SKIN, 10);
-					rewardItems(player, HEALING_POTION, 1);
+					rewardItems(player, HEALING_POTION, 2);
 				}
 				else
 				{
@@ -96,7 +111,33 @@ public class Q00259_RequestFromTheFarmOwner extends Quest
 				if (getQuestItemsCount(player, GIANT_SPIDER_SKIN) >= 10)
 				{
 					takeItems(player, GIANT_SPIDER_SKIN, 10);
-					rewardItems(player, WOODEN_ARROW, 50);
+					rewardItems(player, WOODEN_ARROW, 250);
+				}
+				else
+				{
+					htmltext = "<html><body>Incorrect item count</body></html>";
+				}
+				break;
+			}
+			case "30405-05a.htm":
+			{
+				if (getQuestItemsCount(player, GIANT_SPIDER_SKIN) >= 10)
+				{
+					takeItems(player, GIANT_SPIDER_SKIN, 10);
+					rewardItems(player, SOULSHOT_NO_GRADE, 60);
+				}
+				else
+				{
+					htmltext = "<html><body>Incorrect item count</body></html>";
+				}
+				break;
+			}
+			case "30405-05c.htm":
+			{
+				if (getQuestItemsCount(player, GIANT_SPIDER_SKIN) >= 10)
+				{
+					takeItems(player, GIANT_SPIDER_SKIN, 10);
+					rewardItems(player, SPIRITSHOT_NO_GRADE, 30);
 				}
 				else
 				{

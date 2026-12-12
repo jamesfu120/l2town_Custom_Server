@@ -23,6 +23,8 @@ package org.l2jmobius.commons.util;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
+ * A utility class for generating random numbers and values.<br>
+ * It provides a simplified wrapper around {@code ThreadLocalRandom} to handle common randomization tasks.
  * @author Mobius
  * @since September 15th 2018
  */
@@ -34,7 +36,9 @@ public class Rnd
 	private static final double MINIMUM_POSITIVE_DOUBLE = Double.longBitsToDouble(0x1L);
 	
 	/**
-	 * @return a random boolean value.
+	 * Generates a random {@code boolean} value.<br>
+	 * This method returns either {@code true} or {@code false}.
+	 * @return The next random {@code boolean} value.
 	 */
 	public static boolean nextBoolean()
 	{
@@ -42,8 +46,10 @@ public class Rnd
 	}
 	
 	/**
-	 * Generates random bytes and places them into a user-supplied byte array. The number of random bytes produced is equal to the length of the byte array.
-	 * @param bytes the byte array to fill with random bytes.
+	 * Fills an array with random bytes.<br>
+	 * This method uses {@code ThreadLocalRandom} to populate the data.<br>
+	 * The original values in the array will be overwritten.
+	 * @param bytes The {@code byte[]} array to be filled with random values.
 	 */
 	public static void nextBytes(byte[] bytes)
 	{
@@ -51,8 +57,11 @@ public class Rnd
 	}
 	
 	/**
-	 * @param bound (int)
-	 * @return a random int value between zero (inclusive) and the specified bound (exclusive).
+	 * Generates a random {@code int} value.<br>
+	 * The result is between {@code 0} (inclusive) and the provided {@code bound} (exclusive).<br>
+	 * If the {@code bound} is less than or equal to {@code 0}, it returns {@code 0}.
+	 * @param bound The upper limit for the random number.
+	 * @return A random {@code int} between {@code 0} and {@code bound}.
 	 */
 	public static int get(int bound)
 	{
@@ -60,9 +69,13 @@ public class Rnd
 	}
 	
 	/**
-	 * @param origin (int)
-	 * @param bound (int)
-	 * @return a random int value between the specified origin (inclusive) and the specified bound (inclusive).
+	 * Generates a random {@code int} value within a specific range.<br>
+	 * The result is inclusive of both the {@code origin} and the {@code bound}.<br>
+	 * The only exception is when {@code bound} equals {@link Integer#MAX_VALUE}, which remains exclusive to prevent overflow.<br>
+	 * If {@code origin} is greater than or equal to {@code bound}, it returns {@code origin}.
+	 * @param origin The starting value of the range.
+	 * @param bound The ending value of the range.
+	 * @return A random {@code int} between {@code origin} and {@code bound}.
 	 */
 	public static int get(int origin, int bound)
 	{
@@ -70,7 +83,9 @@ public class Rnd
 	}
 	
 	/**
-	 * @return a random int value.
+	 * Generates a random {@code int} value.<br>
+	 * This method uses {@code ThreadLocalRandom} to provide the value.
+	 * @return A random {@code int} value.
 	 */
 	public static int nextInt()
 	{
@@ -78,8 +93,11 @@ public class Rnd
 	}
 	
 	/**
-	 * @param bound (long)
-	 * @return a random long value between zero (inclusive) and the specified bound (exclusive).
+	 * Generates a random {@code long} value.<br>
+	 * The result is between {@code 0} (inclusive) and the provided {@code bound} (exclusive).<br>
+	 * If the {@code bound} is less than or equal to {@code 0}, it returns {@code 0}.
+	 * @param bound The upper limit for the random number.
+	 * @return A random {@code long} between {@code 0} and {@code bound}.
 	 */
 	public static long get(long bound)
 	{
@@ -87,9 +105,13 @@ public class Rnd
 	}
 	
 	/**
-	 * @param origin (long)
-	 * @param bound (long)
-	 * @return a random long value between the specified origin (inclusive) and the specified bound (inclusive).
+	 * Generates a random {@code long} value within a specific range.<br>
+	 * The result is inclusive of both the {@code origin} and the {@code bound}.<br>
+	 * The only exception is when {@code bound} equals {@link Long#MAX_VALUE}, which remains exclusive to prevent overflow.<br>
+	 * If {@code origin} is greater than or equal to {@code bound}, it returns {@code origin}.
+	 * @param origin The starting value of the range.
+	 * @param bound The ending value of the range.
+	 * @return A random {@code long} between {@code origin} and {@code bound}.
 	 */
 	public static long get(long origin, long bound)
 	{
@@ -97,7 +119,9 @@ public class Rnd
 	}
 	
 	/**
-	 * @return a random long value.
+	 * Generates a random {@code long} value.<br>
+	 * This method uses the current thread's random number generator.
+	 * @return A random {@code long} value.
 	 */
 	public static long nextLong()
 	{
@@ -105,8 +129,11 @@ public class Rnd
 	}
 	
 	/**
-	 * @param bound (float)
-	 * @return a random float value between zero (inclusive) and the specified bound (exclusive).
+	 * Generates a random {@code float} value.<br>
+	 * The result is between {@code 0.0} (inclusive) and the provided {@code bound} (exclusive).<br>
+	 * If the {@code bound} is less than or equal to {@code 0}, it returns {@code 0}.
+	 * @param bound The upper limit for the random number.
+	 * @return A random {@code float} between {@code 0.0} and {@code bound}.
 	 */
 	public static float get(float bound)
 	{
@@ -114,9 +141,13 @@ public class Rnd
 	}
 	
 	/**
-	 * @param origin (float)
-	 * @param bound (float)
-	 * @return a random float value between the specified origin (inclusive) and the specified bound (inclusive).
+	 * Generates a random {@code float} value within a specific range.<br>
+	 * The result is inclusive of both the {@code origin} and the {@code bound}.<br>
+	 * The only exception is when {@code bound} equals {@link Float#MAX_VALUE}, which remains exclusive to prevent overflow.<br>
+	 * If {@code origin} is greater than or equal to {@code bound}, it returns {@code origin}.
+	 * @param origin The starting value of the range.
+	 * @param bound The ending value of the range.
+	 * @return A random {@code float} between {@code origin} and {@code bound}.
 	 */
 	public static float get(float origin, float bound)
 	{
@@ -124,7 +155,9 @@ public class Rnd
 	}
 	
 	/**
-	 * @return a random float value between zero (inclusive) and one (exclusive).
+	 * Generates a random {@code float} value.<br>
+	 * This method uses the current thread's random number generator.
+	 * @return A random {@code float} between {@code 0.0} (inclusive) and {@code 1.0} (exclusive).
 	 */
 	public static float nextFloat()
 	{
@@ -132,8 +165,11 @@ public class Rnd
 	}
 	
 	/**
-	 * @param bound (double)
-	 * @return a random double value between zero (inclusive) and the specified bound (exclusive).
+	 * Generates a random {@code double} value.<br>
+	 * The result is between {@code 0.0} (inclusive) and the provided {@code bound} (exclusive).<br>
+	 * If the {@code bound} is less than or equal to {@code 0}, it returns {@code 0}.
+	 * @param bound The upper limit for the random number.
+	 * @return A random {@code double} between {@code 0.0} and {@code bound}.
 	 */
 	public static double get(double bound)
 	{
@@ -141,9 +177,13 @@ public class Rnd
 	}
 	
 	/**
-	 * @param origin (double)
-	 * @param bound (double)
-	 * @return a random double value between the specified origin (inclusive) and the specified bound (inclusive).
+	 * Generates a random {@code double} value within a specific range.<br>
+	 * The result is inclusive of both the {@code origin} and the {@code bound}.<br>
+	 * The only exception is when {@code bound} equals {@link Double#MAX_VALUE}, which remains exclusive to prevent overflow.<br>
+	 * If {@code origin} is greater than or equal to {@code bound}, it returns {@code origin}.
+	 * @param origin The starting value of the range.
+	 * @param bound The ending value of the range.
+	 * @return A random {@code double} between {@code origin} and {@code bound}.
 	 */
 	public static double get(double origin, double bound)
 	{
@@ -151,7 +191,9 @@ public class Rnd
 	}
 	
 	/**
-	 * @return a random double value between zero (inclusive) and one (exclusive).
+	 * Generates a random {@code double} value.<br>
+	 * This method uses the current thread's random number generator.
+	 * @return A random {@code double} between {@code 0.0} (inclusive) and {@code 1.0} (exclusive).
 	 */
 	public static double nextDouble()
 	{
@@ -159,7 +201,10 @@ public class Rnd
 	}
 	
 	/**
-	 * @return the next random, Gaussian ("normally") distributed double value with mean 0.0 and standard deviation 1.0 from this random number generator's sequence.
+	 * Generates a random number from a Gaussian distribution.<br>
+	 * This method uses the {@code ThreadLocalRandom} class to provide the value.<br>
+	 * The result follows a normal distribution with a mean of {@code 0.0} and a standard deviation of {@code 1.0}.
+	 * @return A random {@code double} value from a Gaussian distribution.
 	 */
 	public static double nextGaussian()
 	{

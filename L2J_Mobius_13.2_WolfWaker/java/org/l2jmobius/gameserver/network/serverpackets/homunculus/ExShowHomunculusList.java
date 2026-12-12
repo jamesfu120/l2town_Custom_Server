@@ -24,11 +24,14 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.homunculus.Homunculus;
 import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusList;
+import org.l2jmobius.gameserver.mechanics.homunculus.HomunculusTemplate;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to display a list of available homunculi.<br>
+ * It contains data necessary for the client to render the {@code HomunculusList}.
  * @author Mobius
  */
 public class ExShowHomunculusList extends ServerPacket
@@ -36,6 +39,11 @@ public class ExShowHomunculusList extends ServerPacket
 	private final int _slotCount;
 	private final HomunculusList _homunculusList;
 	
+	/**
+	 * Creates a new packet to show the homunculus list to a specific player.<br>
+	 * This method retrieves the available slot count and the current list from the {@code Player}.
+	 * @param player The {@code Player} who will receive this packet.
+	 */
 	public ExShowHomunculusList(Player player)
 	{
 		_slotCount = player.getAvailableHomunculusSlotCount();
@@ -57,13 +65,14 @@ public class ExShowHomunculusList extends ServerPacket
 				buffer.writeInt(homunculus.getId()); // homunculus id
 				buffer.writeInt(homunculus.getType());
 				buffer.writeByte(homunculus.isActive());
-				buffer.writeInt(homunculus.getTemplate().getBasicSkillId());
-				buffer.writeInt(homunculus.getSkillLevel1() > 0 ? homunculus.getTemplate().getSkillId1() : 0);
-				buffer.writeInt(homunculus.getSkillLevel2() > 0 ? homunculus.getTemplate().getSkillId2() : 0);
-				buffer.writeInt(homunculus.getSkillLevel3() > 0 ? homunculus.getTemplate().getSkillId3() : 0);
-				buffer.writeInt(homunculus.getSkillLevel4() > 0 ? homunculus.getTemplate().getSkillId4() : 0);
-				buffer.writeInt(homunculus.getSkillLevel5() > 0 ? homunculus.getTemplate().getSkillId5() : 0);
-				buffer.writeInt(homunculus.getTemplate().getBasicSkillLevel());
+				final HomunculusTemplate template = homunculus.getTemplate();
+				buffer.writeInt(template.getBasicSkillId());
+				buffer.writeInt(homunculus.getSkillLevel1() > 0 ? template.getSkillId1() : 0);
+				buffer.writeInt(homunculus.getSkillLevel2() > 0 ? template.getSkillId2() : 0);
+				buffer.writeInt(homunculus.getSkillLevel3() > 0 ? template.getSkillId3() : 0);
+				buffer.writeInt(homunculus.getSkillLevel4() > 0 ? template.getSkillId4() : 0);
+				buffer.writeInt(homunculus.getSkillLevel5() > 0 ? template.getSkillId5() : 0);
+				buffer.writeInt(template.getBasicSkillLevel());
 				buffer.writeInt(homunculus.getSkillLevel1());
 				buffer.writeInt(homunculus.getSkillLevel2());
 				buffer.writeInt(homunculus.getSkillLevel3());

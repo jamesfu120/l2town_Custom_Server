@@ -25,7 +25,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
@@ -35,25 +34,17 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00179_IntoTheLargeCavern.Q00179_IntoTheLargeCavern;
 
 /**
- * Nornil's Garden instance zone.
+ * This class handles the logic for the {@code NornilsGarden} instance.<br>
+ * It manages the scripts and events specific to this dungeon area.
  * @author Gnacik
- * @version 2010-10-15 Based on official server Naia
  */
 public class NornilsGarden extends InstanceScript
 {
-	protected class NornilsWorld extends InstanceWorld
-	{
-		protected Npc first_npc = null;
-		protected boolean spawned_1 = false;
-		protected boolean spawned_2 = false;
-		protected boolean spawned_3 = false;
-		protected boolean spawned_4 = false;
-	}
-	
 	// NPCs
 	private static final int GARDEN_GUARD = 32330;
 	private static final int[] FINAL_GATES =
@@ -76,31 +67,23 @@ public class NornilsGarden extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 11;
 	private static final int DURATION_TIME = 70;
-	private static final int EMPTY_DESTROY_TIME = 5;
 	private static final int INSTANCE_LEVEL_MIN = 17;
 	private static final int INSTANCE_LEVEL_MAX = 21;
 	private static final int[][] AUTO_GATES =
 	{
+		// @formatter:off
 		// Warriors gate
-		{
-			20110,
-			16200001
-		},
+		{ 20110, 16200001 },
 		// Midway gate
-		{
-			20111,
-			16200004
-		},
+		{ 20111, 16200004 },
 		// Gate
-		{
-			20112,
-			16200013
-		}
+		{ 20112, 16200013 }
+		// @formatter:on
 	};
 	private static final int HERB_JAR = 18478;
-	// @formatter:off
 	private static final int[][] GATEKEEPERS =
 	{
+		// @formatter:off
 		{ 18352, 9703, 0 }, // Kamael Guard
 		{ 18353, 9704, 0 }, // Guardian of Records
 		{ 18354, 9705, 0 }, // Guardian of Observation
@@ -166,9 +149,17 @@ public class NornilsGarden extends InstanceScript
 		{ 8605, 1, 10 },
 		{ 8604, 2, 40 },
 		{ 8603, 3, 70 }
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Handles the logic for dropping herbs from a mob.<br>
+	 * It iterates through the provided drop table and checks against a random chance.<br>
+	 * If the roll is successful, the item is given to the player.
+	 * @param mob The {@code Npc} that is dropping the items.
+	 * @param player The {@code Player} who receives the dropped items.
+	 * @param drop A 2D integer array containing item IDs, counts, and drop chances.
+	 */
 	private void dropHerb(Npc mob, Player player, int[][] drop)
 	{
 		final int chance = getRandom(100);
@@ -181,6 +172,11 @@ public class NornilsGarden extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Applies various skills to the target creature.<br>
+	 * This method checks if each skill is defined before applying it.
+	 * @param ch The {@code Creature} that will receive the buffs.
+	 */
 	private void giveBuffs(Creature ch)
 	{
 		if (SKILL_1 != null)
@@ -204,8 +200,14 @@ public class NornilsGarden extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Private constructor for the {@code NornilsGarden} class.<br>
+	 * This constructor initializes the instance script data.<br>
+	 * It registers NPCs, talk IDs, and attack IDs required for the zone.
+	 */
 	private NornilsGarden()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(GARDEN_GUARD);
 		addFirstTalkId(GARDEN_GUARD);
 		addTalkId(GARDEN_GUARD);
@@ -224,6 +226,14 @@ public class NornilsGarden extends InstanceScript
 		addAttackId(18362); // first garden guard
 	}
 	
+	/**
+	 * Moves a {@code Player} to a specific {@code Location}.<br>
+	 * This method also applies buffs to the player and their summon.<br>
+	 * It then calls the superclass teleport logic.
+	 * @param player The {@code Player} to be moved.
+	 * @param loc The destination {@code Location}.
+	 * @param instanceId The unique identifier for the instance.
+	 */
 	@Override
 	public void teleportPlayer(Player player, Location loc, int instanceId)
 	{
@@ -236,19 +246,28 @@ public class NornilsGarden extends InstanceScript
 		super.teleportPlayer(player, loc, instanceId);
 	}
 	
+	/**
+	 * Handles the logic for a player entering the Nornils Garden instance.<br>
+	 * It validates the player's level and checks if they are already in an active instance.<br>
+	 * If conditions are met, it creates a new dynamic instance and teleports the party inside.
+	 * @param npc The {@code Npc} that triggered the entry.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return A {@code String} containing an error message if entry fails, or {@code null} if successful.
+	 */
 	private synchronized String enterInstance(Npc npc, Player player)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		if (world != null)
 		{
-			if (!(world instanceof NornilsWorld) || (world.getTemplateId() != TEMPLATE_ID))
+			if (world.getTemplateId() != TEMPLATE_ID)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return null;
 			}
 			
 			// check for level difference again on reenter
-			if ((player.getLevel() > INSTANCE_LEVEL_MAX) || (player.getLevel() < INSTANCE_LEVEL_MIN))
+			final int playerLevel = player.getLevel();
+			if ((playerLevel > INSTANCE_LEVEL_MAX) || (playerLevel < INSTANCE_LEVEL_MIN))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(player);
@@ -257,10 +276,11 @@ public class NornilsGarden extends InstanceScript
 			}
 			
 			// check what instance still exist
-			final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+			final int worldInstanceId = world.getId();
+			final Instance inst = InstanceManager.getInstance().getInstance(worldInstanceId);
 			if (inst != null)
 			{
-				teleportPlayer(player, SPAWN_PPL, world.getInstanceId());
+				teleportPlayer(player, SPAWN_PPL, worldInstanceId);
 			}
 			
 			return null;
@@ -273,17 +293,11 @@ public class NornilsGarden extends InstanceScript
 			return result;
 		}
 		
-		final NornilsWorld newWorld = new NornilsWorld();
-		final Instance instance = InstanceManager.getInstance().createDynamicInstance(TEMPLATE_ID);
-		newWorld.setInstance(instance);
-		InstanceManager.getInstance().addWorld(newWorld);
-		instance.setExitLoc(new Location(player));
-		instance.setAllowSummon(false);
-		instance.setDuration(DURATION_TIME * 60000);
-		instance.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000);
-		final int instanceId = newWorld.getInstanceId();
+		final Instance instance = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(TEMPLATE_ID), player);
+		instance.setDuration(DURATION_TIME);
+		final int instanceId = instance.getId();
 		LOGGER.info("Nornils Garden: started, Instance: " + instanceId + " created by player: " + player.getName());
-		newWorld.first_npc = addSpawn(18362, -109702, 74696, -12528, 49568, false, 0, false, newWorld.getInstanceId());
+		instance.setParameter("first_npc", addSpawn(18362, -109702, 74696, -12528, 49568, false, 0, false, instanceId));
 		final Door door = instance.getDoor(16200010);
 		if (door != null)
 		{
@@ -297,7 +311,7 @@ public class NornilsGarden extends InstanceScript
 		{
 			for (Player partyMember : party.getMembers())
 			{
-				newWorld.addAllowed(partyMember);
+				instance.addAllowed(partyMember);
 				teleportPlayer(partyMember, SPAWN_PPL, instanceId);
 			}
 		}
@@ -305,84 +319,119 @@ public class NornilsGarden extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Spawns the first group of mobs in the instance.<br>
+	 * This method checks if the {@code npc} is the correct starting NPC.<br>
+	 * It updates the {@code spawned_1} flag to true after spawning.
+	 * @param npc The {@code Npc} that triggers the spawn event.
+	 */
 	private void spawn1(Npc npc)
 	{
-		final InstanceWorld inst = InstanceManager.getInstance().getWorld(npc);
-		if (inst instanceof NornilsWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final NornilsWorld world = (NornilsWorld) inst;
-			if (npc.equals(world.first_npc) && !world.spawned_1)
+			final StatSet params = world.getParameters();
+			if (npc.equals(params.getObject("first_npc", Npc.class)) && !params.getBoolean("spawned_1", false))
 			{
-				world.spawned_1 = true;
+				world.setParameter("spawned_1", true);
 				for (int[] mob : GROUP_1)
 				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
+					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getId());
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Spawns the second group of mobs in the instance.<br>
+	 * This method checks if the {@code Instance} has already spawned this group.<br>
+	 * It updates the {@code spawned_2} flag to true before adding the mobs.
+	 * @param npc The {@code Npc} used to identify the current world.
+	 */
 	private void spawn2(Npc npc)
 	{
-		final InstanceWorld inst = InstanceManager.getInstance().getWorld(npc);
-		if (inst instanceof NornilsWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final NornilsWorld world = (NornilsWorld) inst;
-			if (!world.spawned_2)
+			if (!world.getParameters().getBoolean("spawned_2", false))
 			{
-				world.spawned_2 = true;
+				world.setParameter("spawned_2", true);
 				for (int[] mob : GROUP_2)
 				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
+					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getId());
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Spawns the third group of mobs in the instance.<br>
+	 * This method checks if the mobs have already been spawned before adding them to the world.<br>
+	 * It updates the {@code spawned_3} flag to true upon successful spawning.
+	 * @param creature The {@code Creature} that triggered the spawn event.
+	 */
 	private void spawn3(Creature creature)
 	{
-		final InstanceWorld inst = InstanceManager.getInstance().getWorld(creature);
-		if (inst instanceof NornilsWorld)
+		final Instance world = creature.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final NornilsWorld world = (NornilsWorld) inst;
-			if (!world.spawned_3)
+			if (!world.getParameters().getBoolean("spawned_3", false))
 			{
-				world.spawned_3 = true;
+				world.setParameter("spawned_3", true);
 				for (int[] mob : GROUP_3)
 				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
+					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getId());
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Spawns the fourth group of mobs in the instance.<br>
+	 * This method checks if the mobs have already been spawned before adding them.<br>
+	 * It updates the {@code spawned_4} flag to true once the action is complete.
+	 * @param creature The {@code Creature} that triggered the spawn event.
+	 */
 	private void spawn4(Creature creature)
 	{
-		final InstanceWorld inst = InstanceManager.getInstance().getWorld(creature);
-		if (inst instanceof NornilsWorld)
+		final Instance world = creature.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == TEMPLATE_ID))
 		{
-			final NornilsWorld world = (NornilsWorld) inst;
-			if (!world.spawned_4)
+			if (!world.getParameters().getBoolean("spawned_4", false))
 			{
-				world.spawned_4 = true;
+				world.setParameter("spawned_4", true);
 				for (int[] mob : GROUP_4)
 				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
+					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getId());
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Opens a specific door in the instance world.<br>
+	 * This method resets the quest state and updates the door status.
+	 * @param st The current {@code QuestState} of the player.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param doorId The unique identifier for the door to be opened.
+	 */
 	public void openDoor(QuestState st, Player player, int doorId)
 	{
 		st.unset("correct");
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(player);
-		if (tmpworld instanceof NornilsWorld)
+		final Instance tmpworld = player.getInstanceWorld();
+		if ((tmpworld != null) && (tmpworld.getTemplateId() == TEMPLATE_ID))
 		{
-			tmpworld.openDoor(doorId);
+			tmpworld.openCloseDoor(doorId, true);
 		}
 	}
 	
+	/**
+	 * Validates if the player and their party meet the requirements to enter the instance.<br>
+	 * Checks for party leadership, level ranges, proximity, and specific quest states.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return A string representing the HTML file to display or {@code ok} if successful.
+	 */
 	private static String checkConditions(Npc npc, Player player)
 	{
 		final Party party = player.getParty();
@@ -407,7 +456,8 @@ public class NornilsGarden extends InstanceScript
 		for (Player partyMember : party.getMembers())
 		{
 			// player level must be in range
-			if (partyMember.getLevel() > INSTANCE_LEVEL_MAX)
+			final int partyMemberLevel = partyMember.getLevel();
+			if (partyMemberLevel > INSTANCE_LEVEL_MAX)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(partyMember);
@@ -415,7 +465,7 @@ public class NornilsGarden extends InstanceScript
 				return "32330-06.html";
 			}
 			
-			if (partyMember.getLevel() < INSTANCE_LEVEL_MIN)
+			if (partyMemberLevel < INSTANCE_LEVEL_MIN)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(partyMember);
@@ -465,26 +515,34 @@ public class NornilsGarden extends InstanceScript
 		return "ok";
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific zone.<br>
+	 * It checks if the creature is an online player and not currently teleporting.<br>
+	 * If the conditions are met, it triggers door openings or spawns based on the {@code ZoneType}.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer() && !creature.isDead() && !creature.isTeleporting() && creature.asPlayer().isOnline())
 		{
-			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(creature);
-			if (tmpworld instanceof NornilsWorld)
+			final Instance tmpworld = creature.getInstanceWorld();
+			if ((tmpworld != null) && (tmpworld.getTemplateId() == TEMPLATE_ID))
 			{
 				for (int[] auto : AUTO_GATES)
 				{
-					if (zone.getId() == auto[0])
+					final int zoneId = zone.getId();
+					if (zoneId == auto[0])
 					{
-						tmpworld.openDoor(auto[1]);
+						tmpworld.openCloseDoor(auto[1], true);
 					}
 					
-					if (zone.getId() == 20111)
+					if (zoneId == 20111)
 					{
 						spawn3(creature);
 					}
-					else if (zone.getId() == 20112)
+					else if (zoneId == 20112)
 					{
 						spawn4(creature);
 					}
@@ -493,17 +551,39 @@ public class NornilsGarden extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles specific script events for the Nornils Garden instance.<br>
+	 * This method manages stage transitions, monster spawning, and door states.<br>
+	 * It also handles initial entry logic for players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the action.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = event;
+		final int npcId = npc.getId();
+		
+		// Party members are teleported in without ever talking, so the way out cannot depend on a quest state.
+		if ((npcId == 32258) && event.equalsIgnoreCase("exit"))
+		{
+			if (player.isInInstance())
+			{
+				super.teleportPlayer(player, EXIT_PPL, 0);
+			}
+			
+			return htmltext;
+		}
+		
 		final QuestState st = getQuestState(player, false);
 		if (st == null)
 		{
 			return getNoQuestMsg(player);
 		}
 		
-		if ((npc.getId() == GARDEN_GUARD) && event.equalsIgnoreCase("enter_instance"))
+		if ((npcId == GARDEN_GUARD) && event.equalsIgnoreCase("enter_instance"))
 		{
 			try
 			{
@@ -514,14 +594,7 @@ public class NornilsGarden extends InstanceScript
 				// Not Important.
 			}
 		}
-		else if ((npc.getId() == 32258) && event.equalsIgnoreCase("exit"))
-		{
-			if (player.isInInstance())
-			{
-				super.teleportPlayer(player, EXIT_PPL, 0);
-			}
-		}
-		else if (ArrayUtil.contains(FINAL_GATES, npc.getId()))
+		else if (ArrayUtil.contains(FINAL_GATES, npcId))
 		{
 			if (event.equalsIgnoreCase("32260-02.html") || event.equalsIgnoreCase("32261-02.html") || event.equalsIgnoreCase("32262-02.html"))
 			{
@@ -532,26 +605,26 @@ public class NornilsGarden extends InstanceScript
 				int correct = st.getInt("correct");
 				correct++;
 				st.set("correct", String.valueOf(correct));
-				htmltext = npc.getId() + "-0" + Integer.sum(correct, 2) + ".html";
+				htmltext = npcId + "-0" + Integer.sum(correct, 2) + ".html";
 			}
 			else if (event.equalsIgnoreCase("check"))
 			{
 				final int correct = st.getInt("correct");
-				if ((npc.getId() == 32260) && (correct == 3))
+				if ((npcId == 32260) && (correct == 3))
 				{
 					openDoor(st, player, 16200014);
 				}
-				else if ((npc.getId() == 32261) && (correct == 3))
+				else if ((npcId == 32261) && (correct == 3))
 				{
 					openDoor(st, player, 16200015);
 				}
-				else if ((npc.getId() == 32262) && (correct == 4))
+				else if ((npcId == 32262) && (correct == 4))
 				{
 					openDoor(st, player, 16200016);
 				}
 				else
 				{
-					return npc.getId() + "-00.html";
+					return npcId + "-00.html";
 				}
 			}
 		}
@@ -559,15 +632,25 @@ public class NornilsGarden extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is one of the final gates.<br>
+	 * If the quest is started, it returns the specific dialogue file.<br>
+	 * Otherwise, it returns a default message for players without the quest.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A string containing the dialogue filename or null.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		if (ArrayUtil.contains(FINAL_GATES, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(FINAL_GATES, npcId))
 		{
 			final QuestState cst = player.getQuestState(Q00179_IntoTheLargeCavern.class.getSimpleName());
 			if ((cst != null) && (cst.getState() == State.STARTED))
 			{
-				return npc.getId() + "-01.html";
+				return npcId + "-01.html";
 			}
 			
 			return getNoQuestMsg(player);
@@ -576,6 +659,13 @@ public class NornilsGarden extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -583,21 +673,38 @@ public class NornilsGarden extends InstanceScript
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the health of the {@code Npc} to trigger specific skills.<br>
+	 * It also manages door states within the instance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if ((npc.getId() == HERB_JAR) && !npc.isDead())
+		if (npc.getId() == HERB_JAR && !npc.isDead())
 		{
 			dropHerb(npc, attacker, HP_HERBS_DROPLIST);
 			dropHerb(npc, attacker, MP_HERBS_DROPLIST);
 			npc.doDie(attacker);
 		}
-		else if ((npc.getId() == 18362) && npc.isInInstance())
+		else if (npc.getId() == 18362 && npc.isInInstance())
 		{
 			spawn1(npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles item drops and triggers specific world events based on the NPC ID.<br>
+	 * The logic checks if the defeated NPC was a gatekeeper or a special trigger.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -609,7 +716,8 @@ public class NornilsGarden extends InstanceScript
 		
 		for (int[] gk : GATEKEEPERS)
 		{
-			if (npc.getId() == gk[0])
+			final int npcId = npc.getId();
+			if (npcId == gk[0])
 			{
 				// Drop key
 				npc.dropItem(player, gk[1], 1);
@@ -617,27 +725,26 @@ public class NornilsGarden extends InstanceScript
 				// Check if gatekeeper should open bridge, and open it
 				if (gk[2] > 0)
 				{
-					final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(player);
-					if (tmpworld instanceof NornilsWorld)
+					final Instance tmpworld = player.getInstanceWorld();
+					if ((tmpworld != null) && (tmpworld.getTemplateId() == TEMPLATE_ID))
 					{
-						tmpworld.openDoor(gk[2]);
+						tmpworld.openCloseDoor(gk[2], true);
 					}
 				}
 			}
 			
-			if (npc.getId() == 18355)
+			if (npcId == 18355)
 			{
 				spawn2(npc);
 			}
 		}
 	}
 	
-	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
-	{
-		// Managed by script.
-	}
-	
+	/**
+	 * This is the entry point for the {@code NornilsGarden} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new NornilsGarden();

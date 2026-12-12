@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to a {@code Player} who is waiting to enter an instance.<br>
+ * It informs the client about the current status of the {@code Instance} queue.
  * @author UnAfraid
  */
 public class ExInzoneWaiting extends ServerPacket
@@ -35,10 +37,24 @@ public class ExInzoneWaiting extends ServerPacket
 	private final int _currentTemplateId;
 	private final Map<Integer, Long> _instanceTimes;
 	
+	/**
+	 * Creates a new {@code ExInzoneWaiting} packet for a specific player.<br>
+	 * This method retrieves the current instance data and template IDs.<br>
+	 * It also collects all instance times associated with the player.
+	 * @param player The {@code Player} object to retrieve data from.
+	 */
 	public ExInzoneWaiting(Player player)
 	{
 		final Instance instance = InstanceManager.getInstance().getPlayerInstance(player, false);
-		_currentTemplateId = ((instance != null) && (instance.getTemplateId() >= 0)) ? instance.getTemplateId() : -1;
+		if (instance != null)
+		{
+			final int templateId = instance.getTemplateId();
+			_currentTemplateId = (templateId >= 0) ? templateId : -1;
+		}
+		else
+		{
+			_currentTemplateId = -1;
+		}
 		_instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player);
 	}
 	

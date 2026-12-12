@@ -21,7 +21,10 @@
 package org.l2jmobius.gameserver.network.clientpackets.newskillenchant;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.data.holders.EnchantItemExpHolder;
 import org.l2jmobius.gameserver.data.holders.EnchantStarHolder;
@@ -40,6 +43,9 @@ import org.l2jmobius.gameserver.network.serverpackets.newskillenchant.ExSkillEnc
 import org.l2jmobius.gameserver.network.serverpackets.newskillenchant.ExSkillEnchantInfo;
 
 /**
+ * Handles the client request to charge an enchanted skill.<br>
+ * This packet processes the requirements for applying a {@code SkillEnchantHolder} to a player's skill.<br>
+ * It validates the necessary items and experience before initiating the enchantment process.
  * @author Serenitty
  */
 public class RequestExSkillEnchantCharge extends ClientPacket
@@ -91,8 +97,10 @@ public class RequestExSkillEnchantCharge extends ClientPacket
 				return;
 			}
 			
-			int curExp = player.getSkillEnchantExp(starHolder.getLevel());
 			long feeAdena = 0;
+			long gainedExp = 0;
+			final Map<Integer, Item> materials = new HashMap<>();
+			final Map<Integer, Long> counts = new HashMap<>();
 			for (ItemHolder itemCharge : _itemList)
 			{
 				final Item item = player.getInventory().getItemByObjectId(itemCharge.getId());
@@ -103,33 +111,51 @@ public class RequestExSkillEnchantCharge extends ClientPacket
 				}
 				
 				final EnchantItemExpHolder itemExpHolder = SkillEnchantData.getInstance().getEnchantItem(starHolder.getLevel(), item.getId());
-				if (itemExpHolder != null)
-				{
-					feeAdena = itemCharge.getCount() * starHolder.getFeeAdena();
-					if (player.getAdena() < feeAdena)
-					{
-						player.sendPacket(SystemMessageId.NOT_ENOUGH_ADENA);
-						player.sendPacket(new ExSkillEnchantCharge(skill.getId(), 0));
-						return;
-					}
-					else if (itemExpHolder.getStarLevel() <= starHolder.getLevel())
-					{
-						curExp += itemExpHolder.getExp() * itemCharge.getCount();
-						player.destroyItem(ItemProcessType.FEE, item, itemCharge.getCount(), null, true);
-					}
-					else
-					{
-						PacketLogger.warning(getClass().getSimpleName() + " Player" + player.getName() + " trying charge item with not support star level skillstarLevel-" + starHolder.getLevel() + " itemStarLevel-" + itemExpHolder.getStarLevel() + " itemId-" + itemExpHolder.getId());
-					}
-				}
-				else
+				if (itemExpHolder == null)
 				{
 					PacketLogger.warning(getClass().getSimpleName() + " Player" + player.getName() + " trying charge skill with missed item on XML  itemId-" + item.getId());
+					continue;
 				}
+				
+				if (itemExpHolder.getStarLevel() > starHolder.getLevel())
+				{
+					PacketLogger.warning(getClass().getSimpleName() + " Player" + player.getName() + " trying charge item with not support star level skillstarLevel-" + starHolder.getLevel() + " itemStarLevel-" + itemExpHolder.getStarLevel() + " itemId-" + itemExpHolder.getId());
+					continue;
+				}
+				
+				// The same item may be listed more than once, so the counts are added up before a single one is taken.
+				final Integer objectId = Integer.valueOf(item.getObjectId());
+				if (counts.merge(objectId, itemCharge.getCount(), Long::sum) > item.getCount())
+				{
+					player.sendPacket(new ExSkillEnchantCharge(skill.getId(), 0));
+					return;
+				}
+				
+				materials.put(objectId, item);
+				feeAdena += itemCharge.getCount() * starHolder.getFeeAdena();
+				gainedExp += itemExpHolder.getExp() * itemCharge.getCount();
 			}
 			
-			player.setSkillEnchantExp(starHolder.getLevel(), Math.min(starHolder.getExpMax(), curExp));
-			player.reduceAdena(ItemProcessType.FEE, feeAdena, null, true);
+			if (counts.isEmpty())
+			{
+				player.sendPacket(new ExSkillEnchantCharge(skill.getId(), 0));
+				return;
+			}
+			
+			// The whole fee is paid before a single material is taken, so a refused payment leaves the player untouched.
+			if ((player.getAdena() < feeAdena) || !player.reduceAdena(ItemProcessType.FEE, feeAdena, null, true))
+			{
+				player.sendPacket(SystemMessageId.NOT_ENOUGH_ADENA);
+				player.sendPacket(new ExSkillEnchantCharge(skill.getId(), 0));
+				return;
+			}
+			
+			for (Entry<Integer, Long> charge : counts.entrySet())
+			{
+				player.destroyItem(ItemProcessType.FEE, materials.get(charge.getKey()), charge.getValue().longValue(), null, true);
+			}
+			
+			player.setSkillEnchantExp(starHolder.getLevel(), (int) Math.min(starHolder.getExpMax(), player.getSkillEnchantExp(starHolder.getLevel()) + gainedExp));
 			player.sendPacket(new ExSkillEnchantCharge(skill.getId(), 0));
 			player.sendPacket(new ExSkillEnchantInfo(skill, player));
 		}

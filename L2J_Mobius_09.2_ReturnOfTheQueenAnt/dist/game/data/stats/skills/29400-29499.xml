@@ -2425,7 +2425,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>150</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Consumes 150 Crystals (R-grade) -->
-		<mpConsume>500</mpConsume>
+		<mpConsume>102</mpConsume>
+		<mpInitialConsume>398</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -2447,9 +2448,10 @@
 		<coolTime>500</coolTime>
 		<excludedFromCheck>true</excludedFromCheck>
 		<hitTime>1000</hitTime>
-		<itemConsumeCount>150</itemConsumeCount>
+		<itemConsumeCount>270</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Consumes 150 Crystals (R-grade) -->
-		<mpConsume>500</mpConsume>
+		<mpConsume>102</mpConsume>
+		<mpInitialConsume>398</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">

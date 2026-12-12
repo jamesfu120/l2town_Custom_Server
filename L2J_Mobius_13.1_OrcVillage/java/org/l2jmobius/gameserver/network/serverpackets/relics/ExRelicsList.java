@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of available relics.<br>
+ * It contains data used to populate the relic selection interface for the player.
  * @author CostyKiller
  */
 public class ExRelicsList extends ServerPacket
@@ -40,10 +42,17 @@ public class ExRelicsList extends ServerPacket
 	private final Collection<PlayerRelicData> _relics;
 	private final List<Integer> _confirmedRelics;
 	
+	/**
+	 * Creates a new {@code ExRelicsList} packet for a specific player.<br>
+	 * This constructor retrieves all relics owned by the {@code Player}.<br>
+	 * It filters these relics to identify only those with an index less than {@code 300}.<br>
+	 * The resulting list of confirmed relic IDs is stored in the packet.
+	 * @param player The {@code Player} object whose relics will be processed.
+	 */
 	public ExRelicsList(Player player)
 	{
 		_player = player;
-		_relics = _player.getRelics();
+		_relics = _player.getRelicList().getRelics();
 		
 		final List<Integer> confirmedRelics = new ArrayList<>();
 		for (PlayerRelicData relic : _relics)

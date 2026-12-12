@@ -24,13 +24,24 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.events.returns.AbstractEventReturn;
 
 /**
- * Consumer event listener provides callback operation without any return object.
+ * This class handles event listeners that perform a callback operation.<br>
+ * It is used when an action needs to be executed without returning any value.<br>
+ * It provides a way to process {@code IBaseEvent} objects using a {@code Consumer}.
  * @author UnAfraid
  */
 public class ConsumerEventListener extends AbstractEventListener
 {
 	private final Consumer<IBaseEvent> _callback;
 	
+	/**
+	 * Creates a new {@code ConsumerEventListener} instance.<br>
+	 * This constructor registers a callback for a specific event type.<br>
+	 * It allows the system to execute logic without returning a value.
+	 * @param container The {@code ListenersContainer} where this listener will be stored.
+	 * @param type The {@code EventType} that this listener should respond to.
+	 * @param callback The {@code Consumer} function to execute when the event occurs.
+	 * @param owner The object that owns this listener instance.
+	 */
 	@SuppressWarnings("unchecked")
 	public ConsumerEventListener(ListenersContainer container, EventType type, Consumer<? extends IBaseEvent> callback, Object owner)
 	{
@@ -38,6 +49,14 @@ public class ConsumerEventListener extends AbstractEventListener
 		_callback = (Consumer<IBaseEvent>) callback;
 	}
 	
+	/**
+	 * Executes the logic associated with a specific event.<br>
+	 * This method triggers the internal callback for the provided {@code IBaseEvent}.<br>
+	 * It returns {@code null} regardless of the operation outcome.
+	 * @param event The {@code IBaseEvent} instance to be processed.
+	 * @param returnBackClass The {@code Class} type expected as a return value.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public <R extends AbstractEventReturn> R executeEvent(IBaseEvent event, Class<R> returnBackClass)
 	{

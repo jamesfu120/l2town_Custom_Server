@@ -61,6 +61,8 @@ import org.l2jmobius.gameserver.network.serverpackets.costume.ExSendCostumeListF
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Manages the logic and data for player costumes within the game.<br>
+ * This class handles costume loading, equipping, and related mechanics.
  * @author GolbergSoft, Mobius, Liamxroy
  */
 public class Costumes
@@ -75,6 +77,11 @@ public class Costumes
 	private final CostumesCollectionData _collectionParser;
 	private final CostumesCollectionSkillsData _stackBonusParser;
 	
+	/**
+	 * Initializes the {@code Costumes} class.<br>
+	 * This constructor sets up all necessary parsers for costumes and collections.<br>
+	 * It also registers the login event listener and triggers the initial data load.
+	 */
 	protected Costumes()
 	{
 		_costumeParser = new CostumesData(_costumes, _costumesGrade);
@@ -84,17 +91,29 @@ public class Costumes
 		load();
 	}
 	
+	/**
+	 * Loads all costume data from the configuration files.<br>
+	 * This method parses costumes, collections, and stack bonuses.<br>
+	 * It logs the total number of items loaded to the server log.
+	 */
 	public void load()
 	{
 		_costumeParser.parseCostumeDocument();
 		_collectionParser.parseCollectionDocument();
 		_stackBonusParser.parseCollectionStackBonusDocument();
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _costumes.size() + " costumes.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _costumesGrade.size() + " costumes grade.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + getCollections().size() + " collections.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _stackedBonus.size() + " collections skills.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _costumes.size() + " costumes.");
+		LOGGER.info(simpleName + ": Loaded " + _costumesGrade.size() + " costumes grade.");
+		LOGGER.info(simpleName + ": Loaded " + getCollections().size() + " collections.");
+		LOGGER.info(simpleName + ": Loaded " + _stackedBonus.size() + " collections skills.");
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method processes costume collections and updates the player's skills.<br>
+	 * It also sends a full costume list packet to the client.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayLogin(OnPlayerLogin event)
@@ -116,6 +135,13 @@ public class Costumes
 		}
 	}
 	
+	/**
+	 * Updates the skills for a {@code Player} based on their current costume collection amount.<br>
+	 * This method compares the current bonus to the {@code previousStack}.<br>
+	 * It removes old skills and adds new skills if the stack count has changed.
+	 * @param player The {@code Player} whose skills need to be updated.
+	 * @param previousStack The previous costume collection amount used for comparison.
+	 */
 	private void checkStackedEffects(Player player, int previousStack)
 	{
 		final int currentBonus = player.getCostumeCollectionAmount();
@@ -135,6 +161,12 @@ public class Costumes
 		}
 	}
 	
+	/**
+	 * Updates the active costume collection for a player.<br>
+	 * This method checks if the {@code Player} owns all items in any available collection.<br>
+	 * It activates the first valid collection found or removes the current one if requirements are no longer met.
+	 * @param player The {@code Player} to update.
+	 */
 	public void processCollections(Player player)
 	{
 		final Map<Integer, CostumeTable> playerCostumes = loadPlayerCostumes(player);
@@ -158,6 +190,13 @@ public class Costumes
 		}
 	}
 	
+	/**
+	 * Saves the currently active costume collection for a specific player.<br>
+	 * This method updates the database record using the {@code player_id} and collection {@code id}.<br>
+	 * It handles potential {@code SQLException} by logging a severe error message.
+	 * @param player The {@code Player} object whose data is being saved.
+	 * @param collection The {@code CostumeCollection} to be stored in the database.
+	 */
 	private void saveActiveCollection(Player player, CostumeCollection collection)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -173,6 +212,12 @@ public class Costumes
 		}
 	}
 	
+	/**
+	 * Removes the active costume collections for a specific player.<br>
+	 * This method deletes all entries from the database for the given {@code Player}.<br>
+	 * It handles potential {@code SQLException} by logging an error message.
+	 * @param player The {@code Player} whose collection data should be removed.
+	 */
 	private void removeActiveCollection(Player player)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -187,19 +232,27 @@ public class Costumes
 		}
 	}
 	
+	/**
+	 * Retrieves all costumes owned by a specific player from the database.<br>
+	 * It populates a map where the key is the costume ID and the value is a {@code CostumeTable}.<br>
+	 * If an error occurs during the database query, it logs the exception and returns an empty map.
+	 * @param player The {@code Player} whose costumes need to be loaded.
+	 * @return A {@code Map} containing the IDs and data of the player's costumes.
+	 */
 	private Map<Integer, CostumeTable> loadPlayerCostumes(Player player)
 	{
 		final Map<Integer, CostumeTable> costumes = new HashMap<>();
+		final int objectId = player.getObjectId();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT id, amount, locked FROM character_costumes WHERE player_id = ?"))
 		{
-			ps.setInt(1, player.getObjectId());
+			ps.setInt(1, objectId);
 			try (ResultSet rs = ps.executeQuery())
 			{
 				while (rs.next())
 				{
 					CostumeTable costume = new CostumeTable();
-					costume.setPlayerId(player.getObjectId());
+					costume.setPlayerId(objectId);
 					costume.setId(rs.getInt("id"));
 					costume.setAmount(rs.getLong("amount"));
 					costume.setLocked(rs.getBoolean("locked"));
@@ -210,12 +263,19 @@ public class Costumes
 		}
 		catch (SQLException e)
 		{
-			LOGGER.log(Level.SEVERE, "Failed to load costumes for player " + player.getObjectId(), e);
+			LOGGER.log(Level.SEVERE, "Failed to load costumes for player " + objectId, e);
 		}
 		
 		return costumes;
 	}
 	
+	/**
+	 * Searches for a specific child node within a parent node.<br>
+	 * It iterates through all children to find the first match.
+	 * @param parentNode The {@code Node} to search within.
+	 * @param childName The name of the child node to find.
+	 * @return The matching {@code Node} if found, or {@code null} otherwise.
+	 */
 	public static Node findChildNodeByName(Node parentNode, String childName)
 	{
 		final NodeList children = parentNode.getChildNodes();
@@ -231,6 +291,13 @@ public class Costumes
 		return null;
 	}
 	
+	/**
+	 * Parses the extraction cost from a given XML node.<br>
+	 * It identifies all child nodes named {@code cost}.<br>
+	 * Each valid node is converted into an {@code ItemHolder} object.
+	 * @param extractNode The {@code Node} containing the cost information.
+	 * @return A {@code Set} of {@code ItemHolder} objects representing the required items.
+	 */
 	public static Set<ItemHolder> parseExtractCost(Node extractNode)
 	{
 		final Set<ItemHolder> extractCost = new HashSet<>(extractNode.getChildNodes().getLength());
@@ -248,6 +315,13 @@ public class Costumes
 		return extractCost;
 	}
 	
+	/**
+	 * Converts the text content of child elements into a set of integers.<br>
+	 * It iterates through all children of the provided {@code Node}.<br>
+	 * Any non-numeric values are caught and printed to the console.
+	 * @param node The {@code Node} containing the integer values to parse.
+	 * @return A {@code Set<Integer>} containing the parsed numbers.
+	 */
 	public static Set<Integer> parseIntSet(Node node)
 	{
 		final Set<Integer> intSet = new HashSet<>();
@@ -257,14 +331,15 @@ public class Costumes
 			final Node child = children.item(i);
 			if (child.getNodeType() == Node.ELEMENT_NODE)
 			{
+				final String textContent = child.getTextContent();
 				try
 				{
-					final int value = Integer.parseInt(child.getTextContent().trim());
+					final int value = Integer.parseInt(textContent.trim());
 					intSet.add(value);
 				}
 				catch (NumberFormatException e)
 				{
-					System.out.println("Failed to parse integer from node: " + child.getTextContent());
+					System.out.println("Failed to parse integer from node: " + textContent);
 				}
 			}
 		}
@@ -272,21 +347,48 @@ public class Costumes
 		return intSet;
 	}
 	
+	/**
+	 * Retrieves an integer value from a specific attribute in a {@code NamedNodeMap}.<br>
+	 * It looks up the node by its name and parses its text content.
+	 * @param attrs The map of attributes to search within.
+	 * @param name The name of the attribute to retrieve.
+	 * @return The parsed integer value as an {@code int}.
+	 */
 	private static int parseInteger(NamedNodeMap attrs, String name)
 	{
 		return Integer.parseInt(attrs.getNamedItem(name).getNodeValue());
 	}
 	
+	/**
+	 * Retrieves a long value from an attribute in a {@code NamedNodeMap}.<br>
+	 * It looks up the node by its name and parses its text content.
+	 * @param attrs The map of attributes to search within.
+	 * @param name The specific name of the attribute to retrieve.
+	 * @return The parsed long value as a {@code long}.
+	 */
 	private static long parseLong(NamedNodeMap attrs, String name)
 	{
 		return Long.parseLong(attrs.getNamedItem(name).getNodeValue());
 	}
 	
+	/**
+	 * Retrieves a {@code Costume} object based on its unique identifier.<br>
+	 * This method looks up the costume in the internal collection.
+	 * @param id The unique integer ID of the costume to retrieve.
+	 * @return The {@code Costume} associated with the provided {@code id}, or {@code null} if not found.
+	 */
 	public Costume getCostume(int id)
 	{
 		return _costumes.get(id);
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with a specific costume.<br>
+	 * This method looks up the costume by its unique identifier.<br>
+	 * It returns {@code null} if the costume does not exist.
+	 * @param costumeId The unique ID of the costume to look up.
+	 * @return The {@code Skill} object for the costume, or {@code null} if not found.
+	 */
 	public Skill getCostumeSkill(int costumeId)
 	{
 		final Costume costume = getCostume(costumeId);
@@ -298,6 +400,13 @@ public class Costumes
 		return null; // Or however you want to handle the null case.
 	}
 	
+	/**
+	 * Checks if the {@code Player} owns all costumes required for a specific collection.<br>
+	 * It updates the player's active collections and skills based on ownership.<br>
+	 * This method also refreshes stacked effects for the player.
+	 * @param player The {@code Player} to check.
+	 * @param id The unique identifier of the costume to verify.
+	 */
 	public void checkCostumeCollection(Player player, int id)
 	{
 		final int stackBonus = player.getCostumeCollectionAmount();
@@ -319,6 +428,13 @@ public class Costumes
 		checkStackedEffects(player, stackBonus);
 	}
 	
+	/**
+	 * Selects a random {@code Costume} based on the provided grades.<br>
+	 * It filters all costumes by the specified {@code CostumeGrade} values.<br>
+	 * If no costumes match the criteria, it returns {@code null}.
+	 * @param grades The set of {@code CostumeGrade} types to include in the selection.
+	 * @return A random {@code Costume} from the matching grades, or {@code null} if none are found.
+	 */
 	public Costume getRandomCostume(EnumSet<CostumeGrade> grades)
 	{
 		if (grades.isEmpty())
@@ -338,12 +454,27 @@ public class Costumes
 		return available.stream().skip(index).findFirst().orElse(null);
 	}
 	
+	/**
+	 * Checks if a {@code Player} owns every costume in a specific {@code CostumeCollection}.<br>
+	 * It returns {@code true} if all required costumes are found.<br>
+	 * It returns {@code false} if any costume is missing.
+	 * @param player The {@code Player} to check.
+	 * @param costumeCollection The {@code CostumeCollection} containing the required costumes.
+	 * @return {@code true} if all costumes are owned, otherwise {@code false}.
+	 */
 	public boolean hasAllCostumes(Player player, CostumeCollection costumeCollection)
 	{
 		return costumeCollection.costumes().stream().map(id -> player.getCostume((Integer) id)) // Assuming costumes contains Integer IDs and getCostume accepts an Integer.
 			.allMatch(costume -> costume != null); // Check if all costumes are not null, indicating the player has all costumes.
 	}
 	
+	/**
+	 * Checks if the player is in a valid state to perform costume actions.<br>
+	 * This method verifies that the player is not dead, sitting, fishing, or in combat.<br>
+	 * It also ensures the player is not currently using a private store or processing a transaction.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the action can be performed, {@code false} otherwise.
+	 */
 	public boolean checkCostumeAction(Player player)
 	{
 		if (player.getPrivateStoreType() != PrivateStoreType.NONE)
@@ -390,11 +521,20 @@ public class Costumes
 		return true;
 	}
 	
+	/**
+	 * Retrieves all loaded costume collections.
+	 * @return a {@code Map} where the key is an {@code Integer} ID and the value is a {@code CostumeCollection}.
+	 */
 	public Map<Integer, CostumeCollection> getCollections()
 	{
 		return _collections;
 	}
 	
+	/**
+	 * Provides the singleton instance of the {@code Costumes} class.<br>
+	 * Use this method to access the global costumes manager.
+	 * @return The single instance of {@code Costumes}.
+	 */
 	public static Costumes getInstance()
 	{
 		return SingletonHolder.INSTANCE;

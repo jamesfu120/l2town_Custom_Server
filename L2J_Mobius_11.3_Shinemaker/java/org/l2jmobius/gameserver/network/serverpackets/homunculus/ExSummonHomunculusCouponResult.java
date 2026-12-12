@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code ExSummonHomunculusCoupon} action.<br>
+ * It informs the player whether the coupon was successfully used or if it failed.
  * @author NasSeKa
  */
 public class ExSummonHomunculusCouponResult extends ServerPacket
@@ -33,6 +35,12 @@ public class ExSummonHomunculusCouponResult extends ServerPacket
 	private final int _slot;
 	private final int _success;
 	
+	/**
+	 * Creates a new {@code ExSummonHomunculusCouponResult} packet.<br>
+	 * This constructor initializes the result of a homunculus coupon summon.
+	 * @param success The status of the summon attempt.
+	 * @param slot The specific slot index for the homunculus.
+	 */
 	public ExSummonHomunculusCouponResult(int success, int slot)
 	{
 		_success = success;

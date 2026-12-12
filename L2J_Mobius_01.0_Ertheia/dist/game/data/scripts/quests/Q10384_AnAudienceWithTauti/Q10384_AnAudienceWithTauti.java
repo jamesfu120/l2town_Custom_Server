@@ -23,13 +23,13 @@ package quests.Q10384_AnAudienceWithTauti;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 import quests.Q10383_FergasonsOffer.Q10383_FergasonsOffer;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10384_AnAudienceWithTauti extends Quest
 {
@@ -72,20 +72,35 @@ public class Q10384_AnAudienceWithTauti extends Quest
 		{
 			case "maestro_ferguson_q10384_04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "sofa_aku_q10384_02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				break;
 			}
 			case "maestro_ferguson_q10384_11.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 951127800, 435041400);
 				giveAdena(player, 3256740, true);
 				giveItems(player, BOTTLE_OF_TAUTIS_SOUL, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				break;
 			}
 		}

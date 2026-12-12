@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExWorldChatCnt;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * World chat handler.
+ * This class handles the logic for world-wide chat messages.<br>
+ * It processes communication sent to the global channel and manages related system notifications.
  * @author UnAfraid
  */
 public class ChatWorld implements IChatHandler
@@ -45,6 +46,14 @@ public class ChatWorld implements IChatHandler
 		ChatType.WORLD,
 	};
 	
+	/**
+	 * Handles the logic for sending messages in the world chat channel.<br>
+	 * This method checks permissions, cooldowns, and quotas before broadcasting the message.
+	 * @param type The {@code ChatType} of the message being sent.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The recipient of the message, which may be null for world chat.
+	 * @param text The content of the message to be displayed.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text)
 	{
@@ -80,9 +89,11 @@ public class ChatWorld implements IChatHandler
 		else
 		{
 			// Verify if player is not spaming.
-			if (GeneralConfig.WORLD_CHAT_INTERVAL.getSeconds() > 0)
+			final long intervalSeconds = GeneralConfig.WORLD_CHAT_INTERVAL.getSeconds();
+			final int objectId = activeChar.getObjectId();
+			if (intervalSeconds > 0)
 			{
-				final Instant instant = REUSE.get(activeChar.getObjectId());
+				final Instant instant = REUSE.get(objectId);
 				if ((instant != null) && instant.isAfter(now))
 				{
 					final Duration timeDiff = Duration.between(now, instant);
@@ -131,13 +142,18 @@ public class ChatWorld implements IChatHandler
 			
 			activeChar.setWorldChatUsed(activeChar.getWorldChatUsed() + 1);
 			activeChar.sendPacket(new ExWorldChatCnt(activeChar));
-			if (GeneralConfig.WORLD_CHAT_INTERVAL.getSeconds() > 0)
+			if (intervalSeconds > 0)
 			{
-				REUSE.put(activeChar.getObjectId(), now.plus(GeneralConfig.WORLD_CHAT_INTERVAL));
+				REUSE.put(objectId, now.plus(GeneralConfig.WORLD_CHAT_INTERVAL));
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types.<br>
+	 * This method returns the internal array of {@code ChatType} constants.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

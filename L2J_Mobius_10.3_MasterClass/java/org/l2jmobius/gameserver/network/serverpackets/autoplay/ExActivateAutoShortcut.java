@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to activate an autoplay shortcut.<br>
+ * It informs the player that a specific {@code Shortcut} has been triggered by the autoplay system.
  * @author Mobius
  */
 public class ExActivateAutoShortcut extends ServerPacket
@@ -35,6 +37,12 @@ public class ExActivateAutoShortcut extends ServerPacket
 	private final int _position;
 	private final boolean _active;
 	
+	/**
+	 * This method creates a new {@code ExActivateAutoShortcut} packet.<br>
+	 * It sets the shortcut position and its active state.
+	 * @param shortcut The {@code Shortcut} object to use for calculating the position.
+	 * @param active The {@code boolean} value indicating if the shortcut is enabled.
+	 */
 	public ExActivateAutoShortcut(Shortcut shortcut, boolean active)
 	{
 		_position = shortcut.getSlot() + (shortcut.getPage() * Shortcuts.MAX_SHORTCUTS_PER_BAR);

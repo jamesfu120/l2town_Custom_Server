@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Fairy Trees AI.
+ * This class handles the artificial intelligence for {@code FairyTrees}.<br>
+ * It defines the behaviors and logic for these specific entities within the game world.
  * @author Charus
  */
 public class FairyTrees extends Script
@@ -45,12 +46,26 @@ public class FairyTrees extends Script
 	// Misc
 	private static final int MIN_DISTANCE = 1500;
 	
+	/**
+	 * Private constructor for the {@code FairyTrees} class.<br>
+	 * This constructor initializes the script by registering required IDs.<br>
+	 * It adds the {@code MOBS} array to both kill and spawn events.
+	 */
 	private FairyTrees()
 	{
 		addKillId(MOBS);
 		addSpawnId(MOBS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning new entities based on the kill.<br>
+	 * It checks if the {@code killer} is within a specific distance.<br>
+	 * It determines which entity to target based on whether it was a summon.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -70,6 +85,12 @@ public class FairyTrees extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables random walking for the entity.<br>
+	 * It sets the entity to be immobilized.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -77,6 +98,11 @@ public class FairyTrees extends Script
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code FairyTrees} application.<br>
+	 * It initializes a new instance of the {@code FairyTrees} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FairyTrees();

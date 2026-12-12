@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.handler.AdminCommandHandler;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
+ * Handles the admin command to summon a player to the administrator's current location.<br>
+ * It allows administrators to quickly teleport a {@code Player} to their position.
  * @author poltomb
  */
 public class AdminSummon implements IAdminCommandHandler
@@ -30,6 +32,14 @@ public class AdminSummon implements IAdminCommandHandler
 		"admin_summon"
 	};
 	
+	/**
+	 * Processes the admin summon command.<br>
+	 * It parses the target ID and quantity from the input string.<br>
+	 * The method determines whether to create an item or spawn a mob based on the ID value.
+	 * @param command The full command string provided by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -76,6 +86,11 @@ public class AdminSummon implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all strings that trigger an {@code AdminSummon} action.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

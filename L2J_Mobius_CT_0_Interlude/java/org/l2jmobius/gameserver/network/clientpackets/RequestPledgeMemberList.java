@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowMemberListAll;
 
 /**
- * @version $Revision: 1.5.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request a list of members from a specific pledge.<br>
+ * It allows the player to view all individuals currently belonging to a {@code Clan}.
  */
 public class RequestPledgeMemberList extends ClientPacket
 {

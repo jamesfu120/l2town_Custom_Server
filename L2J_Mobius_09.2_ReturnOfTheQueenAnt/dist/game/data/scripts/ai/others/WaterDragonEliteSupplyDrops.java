@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for spawning supply drops related to Water Dragon Elites.<br>
+ * This script manages the distribution of items and rewards within the game world.
  * @author Mobius
  */
 public class WaterDragonEliteSupplyDrops extends Script
@@ -67,11 +69,23 @@ public class WaterDragonEliteSupplyDrops extends Script
 	private static final int DROP_MAX = 1;
 	private static final double CHANCE = 10;
 	
+	/**
+	 * Initializes the supply drop script.<br>
+	 * Registers the required monster IDs for the {@code onKill} event.
+	 */
 	private WaterDragonEliteSupplyDrops()
 	{
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for awarding supplies to a player.<br>
+	 * It checks if the player meets the level and distance requirements.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates whether the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -97,6 +111,12 @@ public class WaterDragonEliteSupplyDrops extends Script
 		}
 	}
 	
+	/**
+	 * Resets the supply count for all players.<br>
+	 * This method clears variables for both offline and online characters.<br>
+	 * It removes the {@code WATER_DRAGON_ELITE_SUPPLIES_COUNT_VAR} from the database and active sessions.
+	 * @param event The {@code OnDailyReset} event object.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -122,6 +142,11 @@ public class WaterDragonEliteSupplyDrops extends Script
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code WaterDragonEliteSupplyDrops} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WaterDragonEliteSupplyDrops();

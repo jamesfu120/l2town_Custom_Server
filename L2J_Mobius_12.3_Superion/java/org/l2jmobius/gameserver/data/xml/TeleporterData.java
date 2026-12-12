@@ -1,24 +1,30 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
@@ -32,33 +38,68 @@ import org.l2jmobius.gameserver.entity.teleporter.TeleportHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author UnAfraid
+ * This class handles the loading and storage of teleporter data from XML files.<br>
+ * It maps specific locations to their corresponding {@code TeleportHolder} entities.<br>
+ * The catalog is published only once the whole directory parses, so a failed reload keeps the active teleporters.
+ * @author BazookaRpm
  */
 public class TeleporterData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(TeleporterData.class.getName());
 	
-	private final Map<Integer, Map<String, TeleportHolder>> _teleporters = new ConcurrentHashMap<>();
+	private volatile Map<Integer, Map<String, TeleportHolder>> _teleporters = Collections.emptyMap();
+	private volatile Map<Integer, Map<String, TeleportHolder>> _loadingTeleporters;
 	
+	/**
+	 * Initializes a new instance of the {@code TeleporterData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected TeleporterData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all teleporter data from the configuration files.<br>
+	 * The active catalog is replaced only once the whole directory parses, so a failed reload keeps the teleporters already in use.
+	 */
 	@Override
-	public void load()
+	public synchronized void load()
 	{
-		_teleporters.clear();
-		parseDatapackDirectory("data/teleporters", true);
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _teleporters.size() + " npc teleporters.");
+		final Map<Integer, Map<String, TeleportHolder>> loadedTeleporters = new ConcurrentHashMap<>();
+		_loadingTeleporters = loadedTeleporters;
+		try
+		{
+			parseDatapackDirectory("data/teleporters", true);
+			if (loadedTeleporters.isEmpty())
+			{
+				LOGGER.warning(getClass().getSimpleName() + ": No teleporters were loaded. Keeping previous data.");
+				return;
+			}
+			
+			_teleporters = loadedTeleporters;
+			LOGGER.info(getClass().getSimpleName() + ": Loaded " + loadedTeleporters.size() + " npc teleporters.");
+		}
+		finally
+		{
+			_loadingTeleporters = null;
+		}
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} to populate teleport data.<br>
+	 * This method reads NPC IDs and their associated teleport locations.<br>
+	 * It handles multiple teleport lists for each NPC entry.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
 		forEach(document, "list", list -> forEach(list, "npc", npc ->
 		{
 			final Map<String, TeleportHolder> teleList = new HashMap<>();
+			final List<Integer> sharingNpcIds = new ArrayList<>();
 			
 			// Parse npc node child.
 			final int npcId = parseInteger(npc.getAttributes(), "id");
@@ -87,22 +128,25 @@ public class TeleporterData implements IXmlReader
 					}
 					case "npcs":
 					{
-						forEach(node, "npc", npcNode ->
-						{
-							final int id = parseInteger(npcNode.getAttributes(), "id");
-							registerTeleportList(id, teleList);
-						});
+						// Collected here and registered below; the node usually precedes the teleport lists.
+						forEach(node, "npc", npcNode -> sharingNpcIds.add(parseInteger(npcNode.getAttributes(), "id")));
 						break;
 					}
 				}
 			});
+			
 			registerTeleportList(npcId, teleList);
+			for (Integer sharingNpcId : sharingNpcIds)
+			{
+				registerTeleportList(sharingNpcId.intValue(), teleList);
+			}
 		}));
 	}
 	
 	/**
-	 * Retrieves the total count of teleporters registered in the data.
-	 * @return the number of teleporters available
+	 * Gets the total number of teleporters currently loaded.<br>
+	 * This method counts all entries in the internal map.
+	 * @return The total count of teleporters as an {@code int}.
 	 */
 	public int getTeleporterCount()
 	{
@@ -110,32 +154,40 @@ public class TeleporterData implements IXmlReader
 	}
 	
 	/**
-	 * Registers teleport data for a specific NPC to the global teleporter list.
-	 * <p>
-	 * If a teleporter with the given {@code npcId} already exists, the new {@code teleList} data will be merged into the existing data.
-	 * </p>
-	 * @param npcId the template ID of the teleporter NPC
-	 * @param teleList a map of teleport data associated with the NPC
+	 * Registers a map of teleport holders for a specific NPC.<br>
+	 * This method stores the list in the catalog being loaded.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param teleList A map containing the teleport data associated with this NPC.
 	 */
 	private void registerTeleportList(int npcId, Map<String, TeleportHolder> teleList)
 	{
-		_teleporters.computeIfAbsent(npcId, k -> new ConcurrentHashMap<>()).putAll(teleList);
+		final Map<Integer, Map<String, TeleportHolder>> loadingTeleporters = _loadingTeleporters;
+		if (loadingTeleporters == null)
+		{
+			LOGGER.warning(getClass().getSimpleName() + ": Skipping teleport list outside loading context. npcId: " + npcId);
+			return;
+		}
+		
+		loadingTeleporters.computeIfAbsent(npcId, k -> new ConcurrentHashMap<>()).putAll(teleList);
 	}
 	
 	/**
-	 * Retrieves the teleport data associated with a specified NPC and list name.
-	 * <p>
-	 * This method searches for the teleport list by {@code npcId} and {@code listName}. If found, the corresponding {@link TeleportHolder} is returned; otherwise, {@code null} is returned.
-	 * </p>
-	 * @param npcId the template ID of the teleporter NPC
-	 * @param listName the name of the teleport list
-	 * @return the {@link TeleportHolder} for the specified NPC and list name, or {@code null} if not found
+	 * Retrieves a specific {@code TeleportHolder} based on the NPC ID and list name.<br>
+	 * This method looks up the data within the internal teleporter map.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param listName The name of the teleport list to search in.
+	 * @return The {@code TeleportHolder} if found, or {@code null} if it does not exist.
 	 */
 	public TeleportHolder getHolder(int npcId, String listName)
 	{
 		return _teleporters.getOrDefault(npcId, Collections.emptyMap()).get(listName);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code TeleporterData}.<br>
+	 * Use this method to retrieve the global data manager for teleporters.
+	 * @return The single instance of {@code TeleporterData}.
+	 */
 	public static TeleporterData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

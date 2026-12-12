@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerPledgeClass.
+ * This class checks if a {@code Player} belongs to a specific pledge class.<br>
+ * It is used as a condition to verify the player's current pledge status.
  * @author MrPoke
  */
 public class ConditionPlayerPledgeClass extends Condition
@@ -30,8 +31,9 @@ public class ConditionPlayerPledgeClass extends Condition
 	private final int _pledgeClass;
 	
 	/**
-	 * Instantiates a new condition player pledge class.
-	 * @param pledgeClass the pledge class
+	 * Creates a new instance of {@code ConditionPlayerPledgeClass}.<br>
+	 * This constructor sets the specific pledge class for the condition.
+	 * @param pledgeClass The integer ID representing the pledge class.
 	 */
 	public ConditionPlayerPledgeClass(int pledgeClass)
 	{
@@ -39,8 +41,14 @@ public class ConditionPlayerPledgeClass extends Condition
 	}
 	
 	/**
-	 * Test impl.
-	 * @return true, if successful
+	 * Checks if the {@code effector} meets the required pledge class requirements.<br>
+	 * This method verifies the player's clan status and pledge level.<br>
+	 * It returns {@code true} if the conditions are met.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if the requirements are satisfied, otherwise {@code false}.
 	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)

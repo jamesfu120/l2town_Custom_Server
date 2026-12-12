@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
 /**
+ * This packet is sent to a client to notify it that an item has been added to another player's trade window.<br>
+ * It updates the visual state of the trade interface for the receiving player.
  * @author Mobius
  */
 public class TradeOtherAdd extends AbstractItemPacket
@@ -33,6 +35,12 @@ public class TradeOtherAdd extends AbstractItemPacket
 	private final int _sendType;
 	private final TradeItem _item;
 	
+	/**
+	 * Creates a new {@code TradeOtherAdd} packet.<br>
+	 * This packet is used to add an additional item to a trade window.
+	 * @param sendType The type of message being sent.
+	 * @param item The {@code TradeItem} object to be added.
+	 */
 	public TradeOtherAdd(int sendType, TradeItem item)
 	{
 		_sendType = sendType;

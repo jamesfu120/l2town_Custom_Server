@@ -767,6 +767,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2615" level="1" /> <!-- Shards of Broken Darkness -->
 		</skills>
@@ -1340,11 +1341,8 @@
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
 		<set name="price" val="28671000" />
-		<conditions msgId="2453">
-			<and>
-				<player races="KAMAEL" />
-				<player cloakStatus="true" />
-			</and>
+		<conditions>
+			<player races="KAMAEL" />
 		</conditions>
 		<conditions>
 			<player level="80" />
@@ -1365,9 +1363,6 @@
 		<set name="weight" val="220" />
 		<set name="price" val="28671000" />
 		<set name="commissionItemType" val="CLOAK" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<conditions>
 			<player level="80" />
 		</conditions>
@@ -1387,11 +1382,10 @@
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
 		<set name="price" val="28671000" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 				<player categoryType="ROGUE_CLOACK" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>
@@ -1413,11 +1407,10 @@
 		<set name="weight" val="220" />
 		<set name="commissionItemType" val="CLOAK" />
 		<set name="price" val="28671000" />
-		<conditions msgId="2453">
+		<conditions>
 			<and>
 				<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 				<player categoryType="MAGE_CLOACK" />
-				<player cloakStatus="true" />
 			</and>
 		</conditions>
 		<conditions>

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request information about a specific product in the Prime Shop.<br>
+ * It allows the server to identify which item details need to be returned to the player.
  * @author Gnacik, UnAfraid
  */
 public class RequestBRProductInfo extends ClientPacket

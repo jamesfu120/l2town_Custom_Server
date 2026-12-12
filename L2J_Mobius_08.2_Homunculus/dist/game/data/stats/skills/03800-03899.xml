@@ -173,7 +173,7 @@
 		<magicLevel>58</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>3.57</SHOCK>
+				<CONFUSION>3.57</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -211,7 +211,7 @@
 		<magicLevel>61</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>4.76</SHOCK>
+				<CONFUSION>4.76</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -301,7 +301,7 @@
 		<magicLevel>67</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>5.71</POISON>
+				<INFECTION>5.71</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -313,7 +313,7 @@
 		<magicLevel>75</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>7.61</BLEED>
+				<INFECTION>7.61</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -377,7 +377,7 @@
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>5</SLEEP>
+				<STUPOR>5</STUPOR>
 			</effect>
 		</effects>
 	</skill>

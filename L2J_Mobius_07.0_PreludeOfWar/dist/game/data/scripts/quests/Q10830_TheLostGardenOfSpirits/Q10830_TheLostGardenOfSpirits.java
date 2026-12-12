@@ -32,7 +32,7 @@ import quests.Q10829_InSearchOfTheCause.Q10829_InSearchOfTheCause;
 /**
  * The Lost Garden of Spirits (10830)
  * @URL https://l2wiki.com/The_Lost_Garden_of_Spirits
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10830_TheLostGardenOfSpirits extends Quest
 {
@@ -91,12 +91,22 @@ public class Q10830_TheLostGardenOfSpirits extends Quest
 			}
 			case "34055-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34055-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SOE, 1);
 				addExpAndSp(player, 44442855900L, 44442720);
 				qs.exitQuest(false, true);

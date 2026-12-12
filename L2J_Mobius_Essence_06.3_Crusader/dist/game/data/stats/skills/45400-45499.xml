@@ -130,6 +130,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -690,7 +691,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>DUAL</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -761,10 +761,10 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
+		<trait>SHOCK</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>DUAL</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -930,7 +930,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>FIST</item>
 					<item>DUALFIST</item>
 				</weaponType>
 			</condition>
@@ -1001,10 +1000,10 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
+		<trait>BOSS</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>FIST</item>
 					<item>DUALFIST</item>
 				</weaponType>
 			</condition>
@@ -1062,7 +1061,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>FIST</item>
 					<item>DUALFIST</item>
 				</weaponType>
 			</condition>
@@ -1113,7 +1111,7 @@
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
-		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeCount>50</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
@@ -1172,6 +1170,7 @@
 		<!-- Cancels recovery effects for a certain period of time. -->
 		<icon>icon.war_roar</icon>
 		<operateType>A2</operateType>
+		<trait>BOSS</trait>
 	</skill>
 	<skill id="45444" toLevel="1" name="Cacophony of War">
 		<!-- AUTO GENERATED SKILL TODO: FIX IT -->
@@ -1192,17 +1191,17 @@
 		<affectLimit>50-50</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>418</effectPoint>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>100</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>440</mpConsume>
-		<mpInitialConsume>110</mpInitialConsume>
+		<mpConsume>500</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="HealOverTime">
@@ -1245,7 +1244,7 @@
 		<affectLimit>50-50</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>418</effectPoint>
 		<hitTime>2500</hitTime>
@@ -1286,8 +1285,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>160</mpConsume>
-		<mpInitialConsume>40</mpInitialConsume>
+		<mpConsume>150</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
 	</skill>
 	<skill id="45450" toLevel="20" name="Enhanced Seal of Silence">
@@ -1358,10 +1357,10 @@
 		<mpConsume>
 			<value level="1">52</value>
 			<value level="2">56</value>
-			<value level="3">62</value>
+			<value level="3">61</value>
 			<value level="4">64</value>
 			<value level="5">66</value>
-			<value level="6">70</value>
+			<value level="6">69</value>
 			<value level="7">71</value>
 			<value level="8">74</value>
 			<value level="9">76</value>
@@ -1380,10 +1379,10 @@
 		<mpInitialConsume>
 			<value level="1">13</value>
 			<value level="2">14</value>
-			<value level="3">15</value>
+			<value level="3">16</value>
 			<value level="4">16</value>
 			<value level="5">17</value>
-			<value level="6">17</value>
+			<value level="6">18</value>
 			<value level="7">18</value>
 			<value level="8">19</value>
 			<value level="9">19</value>
@@ -1449,7 +1448,7 @@
 			<value level="6">84</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">86</value>
+			<value level="1">85</value>
 			<value level="2">88</value>
 			<value level="3">90</value>
 			<value level="4">93</value>
@@ -1457,7 +1456,7 @@
 			<value level="6">98</value>
 		</mpConsume>
 		<mpInitialConsume>
-			<value level="1">21</value>
+			<value level="1">22</value>
 			<value level="2">22</value>
 			<value level="3">23</value>
 			<value level="4">23</value>
@@ -1577,16 +1576,28 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">78</value>
-			<value level="2">82</value>
-			<value level="3">90</value>
-			<value level="4">97</value>
-			<value level="5">100</value>
-			<value level="6">102</value>
-			<value level="7">105</value>
-			<value level="8">107</value>
-			<value level="9">110</value>
-			<value level="10">112</value>
+			<value level="2">84</value>
+			<value level="3">93</value>
+			<value level="4">102</value>
+			<value level="5">105</value>
+			<value level="6">108</value>
+			<value level="7">111</value>
+			<value level="8">114</value>
+			<value level="9">117</value>
+			<value level="10">120</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">19</value>
+			<value level="2">19</value>
+			<value level="3">19</value>
+			<value level="4">19</value>
+			<value level="5">20</value>
+			<value level="6">20</value>
+			<value level="7">20</value>
+			<value level="8">20</value>
+			<value level="9">20</value>
+			<value level="10">20</value>
+		</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -1656,9 +1667,12 @@
 		<castRange>1900</castRange>
 		<effectPoint>-467</effectPoint>
 		<effectRange>1100</effectRange>
+		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>550</mpConsume>
+		<mpConsume>500</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<conditions msgId="113" addName="1">
 			<not>
@@ -1788,17 +1802,29 @@
 			<value level="10">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">97</value>
-			<value level="2">103</value>
-			<value level="3">112</value>
-			<value level="4">121</value>
-			<value level="5">125</value>
-			<value level="6">128</value>
-			<value level="7">131</value>
-			<value level="8">134</value>
-			<value level="9">137</value>
-			<value level="10">140</value>
+			<value level="1">78</value>
+			<value level="2">84</value>
+			<value level="3">93</value>
+			<value level="4">102</value>
+			<value level="5">105</value>
+			<value level="6">108</value>
+			<value level="7">111</value>
+			<value level="8">114</value>
+			<value level="9">117</value>
+			<value level="10">120</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">19</value>
+			<value level="2">19</value>
+			<value level="3">19</value>
+			<value level="4">19</value>
+			<value level="5">20</value>
+			<value level="6">20</value>
+			<value level="7">20</value>
+			<value level="8">20</value>
+			<value level="9">20</value>
+			<value level="10">20</value>
+		</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<pveEffects>
 			<effect name="CallSkill">
@@ -2326,7 +2352,8 @@
 		<isMagic>1</isMagic>
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicLevel>84</magicLevel>
-		<mpConsume>125</mpConsume>
+		<mpConsume>95</mpConsume>
+		<mpInitialConsume>30</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<reuseDelayGroup>45468</reuseDelayGroup>
 		<effects>
@@ -2370,12 +2397,16 @@
 		<effects>
 			<effect name="ElixirUsageLimit">
 				<amount>
-					<value level="1">5</value>
-					<value level="2">6</value>
-					<value level="3">7</value>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">6</value>
 					<value level="4">8</value>
-					<value level="5">9</value>
-					<value level="6">10</value>
+					<value level="5">10</value>
+					<value level="6">12</value>
+					<value level="7">14</value>
+					<value level="8">16</value>
+					<value level="9">18</value>
+					<value level="10">20</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -2528,6 +2559,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -2643,6 +2675,17 @@
 		<isMagic>0</isMagic>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">58</value>
+			<value level="2">62</value>
+			<value level="3">66</value>
+			<value level="4">70</value>
+			<value level="5">74</value>
+			<value level="6">78</value>
+			<value level="7">82</value>
+			<value level="8">83</value>
+			<value level="9">84</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -2678,6 +2721,13 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<lvlBonusRate>20</lvlBonusRate>
+		<magicLevel>
+			<value level="1">80</value>
+			<value level="2">81</value>
+			<value level="3">82</value>
+			<value level="4">83</value>
+			<value level="5">84</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -2706,6 +2756,12 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">81</value>
+			<value level="2">82</value>
+			<value level="3">83</value>
+			<value level="4">84</value>
+		</magicLevel>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="KnockBack">
@@ -2982,6 +3038,18 @@
 		<effectRange>400</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">66</value>
+			<value level="2">68</value>
+			<value level="3">70</value>
+			<value level="4">72</value>
+			<value level="5">74</value>
+			<value level="6">76</value>
+			<value level="7">78</value>
+			<value level="8">80</value>
+			<value level="9">82</value>
+			<value level="10">84</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<conditions>
 			<condition name="EquipShield" />
@@ -3038,6 +3106,17 @@
 		<fanRange>0;0;600;60</fanRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">77</value>
+			<value level="3">78</value>
+			<value level="4">79</value>
+			<value level="5">80</value>
+			<value level="6">81</value>
+			<value level="7">82</value>
+			<value level="8">83</value>
+			<value level="9">84</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -3068,6 +3147,11 @@
 		<effectRange>1000</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">77</value>
+			<value level="2">80</value>
+			<value level="3">83</value>
+		</magicLevel>
 		<reuseDelay>
 			<value level="1">60000</value>
 			<value level="2">0</value>
@@ -3109,6 +3193,11 @@
 		<effectRange>1000</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">77</value>
+			<value level="2">80</value>
+			<value level="3">83</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="TargetCancel">
@@ -3161,6 +3250,21 @@
 		<effectRange>1000</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">42</value>
+			<value level="2">46</value>
+			<value level="3">50</value>
+			<value level="4">54</value>
+			<value level="5">58</value>
+			<value level="6">62</value>
+			<value level="7">66</value>
+			<value level="8">70</value>
+			<value level="9">74</value>
+			<value level="10">78</value>
+			<value level="11">82</value>
+			<value level="12">86</value>
+			<value level="13">90</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -3184,6 +3288,20 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">42</value>
+			<value level="2">46</value>
+			<value level="3">50</value>
+			<value level="4">54</value>
+			<value level="5">58</value>
+			<value level="6">62</value>
+			<value level="7">66</value>
+			<value level="8">70</value>
+			<value level="9">74</value>
+			<value level="10">78</value>
+			<value level="11">82</value>
+			<value level="12">84</value>
+		</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<trait>ANOMALY</trait>
 		<effects>
@@ -3227,6 +3345,19 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">77</value>
+			<value level="2">78</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">84</value>
+			<value level="9">86</value>
+			<value level="10">88</value>
+			<value level="11">90</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="MagicalDefence">
@@ -3269,6 +3400,19 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">77</value>
+			<value level="2">78</value>
+			<value level="3">79</value>
+			<value level="4">80</value>
+			<value level="5">81</value>
+			<value level="6">82</value>
+			<value level="7">83</value>
+			<value level="8">84</value>
+			<value level="9">86</value>
+			<value level="10">88</value>
+			<value level="11">90</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -3806,6 +3950,14 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">80</value>
+			<value level="2">82</value>
+			<value level="3">84</value>
+			<value level="4">86</value>
+			<value level="5">88</value>
+			<value level="6">90</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">

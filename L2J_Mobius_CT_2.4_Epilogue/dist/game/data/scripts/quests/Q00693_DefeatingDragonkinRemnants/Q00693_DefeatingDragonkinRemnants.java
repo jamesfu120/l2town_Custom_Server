@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00693_DefeatingDragonkinRemnants;
 
@@ -20,7 +24,7 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.SeedOfDestructionManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -30,13 +34,15 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
  * Quest 693 - Defeating Dragonkin Remnants
- * @author Lomka
+ * @author Mobius
  */
 public class Q00693_DefeatingDragonkinRemnants extends Quest
 {
 	private static final int EDRIC = 32527;
 	private static final int MIN_LEVEL = 75;
-	private static Location ENTER_TELEPORT_LOC = new Location(-242754, 219982, -10011);
+	private static final int FIRST_INSTANCE_ID = 123;
+	private static final int LAST_INSTANCE_ID = 126;
+	private static final Location ENTER_TELEPORT_LOC = new Location(-242754, 219982, -10011);
 	
 	public Q00693_DefeatingDragonkinRemnants()
 	{
@@ -60,143 +66,134 @@ public class Q00693_DefeatingDragonkinRemnants extends Quest
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
-		final QuestState qs = getQuestState(talker, true);
-		String htmltext = getNoQuestMsg(talker);
-		if (npc.getId() == EDRIC)
+		if (npc.getId() != EDRIC)
 		{
-			if (talker.getLevel() < 75)
+			return getNoQuestMsg(talker);
+		}
+		
+		if (talker.getLevel() < MIN_LEVEL)
+		{
+			return "32527-lowlevel.htm";
+		}
+		
+		final QuestState qs = getQuestState(talker, true);
+		final int memoState = qs.getMemoState();
+		if (memoState < 1)
+		{
+			return "32527-01.htm";
+		}
+		
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(talker);
+		}
+		
+		// Anyone back from the run collects here, win or lose.
+		if (memoState >= 3)
+		{
+			final String htmltext = (memoState == 3) && rewardPlayer(qs, qs.getInt("difficulty"), qs.getInt("members")) ? "32527-reward.html" : "32527-noreward.html";
+			qs.unset("difficulty");
+			qs.unset("members");
+			playSound(talker, QuestSound.ITEMSOUND_QUEST_FINISH);
+			qs.exitQuest(true);
+			return htmltext;
+		}
+		
+		if (memoState == 2)
+		{
+			return "32527-11.html";
+		}
+		
+		final Party party = talker.getParty();
+		if (party == null)
+		{
+			return "32527-noparty.html";
+		}
+		
+		final Player leader = party.getLeader();
+		if (!leader.equals(talker))
+		{
+			return getHtm(talker, "32527-noleader.html").replace("%leader%", leader.getName());
+		}
+		
+		// Edric only opens the passage once every member is on the same errand.
+		for (Player member : party.getMembers())
+		{
+			final QuestState memberState = getQuestState(member, false);
+			if ((memberState == null) || !memberState.isStarted() || !memberState.isMemoState(1))
 			{
-				htmltext = "32527-lowlevel.htm";
-			}
-			else if (qs.getMemoState() < 1)
-			{
-				htmltext = "32527-01.htm";
-			}
-			else if (qs.isStarted() && (qs.getMemoState() >= 1))
-			{
-				final Party party = talker.getParty();
-				if (qs.getMemoState() >= 3)
-				{
-					if (qs.isMemoState(3) && rewardPlayer(qs, qs.getInt("difficulty"), qs.getInt("members")))
-					{
-						htmltext = "32527-reward.html";
-					}
-					else
-					{
-						htmltext = "32527-noreward.html";
-					}
-					
-					qs.unset("difficulty");
-					qs.unset("members");
-					playSound(talker, QuestSound.ITEMSOUND_QUEST_FINISH);
-					qs.exitQuest(true);
-				}
-				else if (qs.isMemoState(2))
-				{
-					htmltext = "32527-11.html";
-				}
-				else if (party == null)
-				{
-					htmltext = "32527-noparty.html";
-				}
-				else if (!party.getLeader().equals(talker))
-				{
-					htmltext = getHtm(talker, "32527-noleader.html");
-					htmltext = htmltext.replace("%leader%", party.getLeader().getName());
-				}
-				else
-				{
-					for (Player member : party.getMembers())
-					{
-						final QuestState questState = getQuestState(member, false);
-						if ((questState == null) || (!questState.isStarted()) || (!questState.isMemoState(1)))
-						{
-							htmltext = getHtm(talker, "32527-noquest.html");
-							htmltext = htmltext.replace("%member%", member.getName());
-							return htmltext;
-						}
-					}
-					
-					htmltext = "32527-06.htm";
-				}
+				return getHtm(talker, "32527-noquest.html").replace("%member%", member.getName());
 			}
 		}
 		
-		return htmltext;
+		return "32527-06.htm";
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = event;
 		if (qs == null)
 		{
 			return null;
 		}
 		
-		switch (event)
+		if (event.equals("32527-05.htm"))
 		{
-			case "32527-05.htm":
+			if (!checkInstances(player))
 			{
-				if (checkInstances(player))
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						qs.startQuest();
-						qs.setMemoState(1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
-						htmltext = event;
-					}
-				}
-				else
-				{
-					htmltext = "32527-12.html";
-				}
-				break;
+				return "32527-12.html";
 			}
-			case "reenter":
+			
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				htmltext = "";
-				if (qs.getInt("difficulty") >= 1)
-				{
-					final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-					if (world != null) // player already in the instance
-					{
-						if ((world.getTemplateId() >= 123) && (world.getTemplateId() <= 126))
-						{
-							teleportPlayer(player, ENTER_TELEPORT_LOC, world.getInstanceId(), true);
-						}
-						else
-						{
-							player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
-						}
-					}
-					else
-					{
-						htmltext = "32527-noreward.html";
-						qs.unset("difficulty");
-						qs.unset("members");
-						playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
-						qs.exitQuest(true);
-					}
-				}
-				break;
+				return null;
 			}
+			
+			qs.startQuest();
+			qs.setMemoState(1);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			return event;
 		}
 		
-		return htmltext;
+		if (!event.equals("reenter") || (qs.getInt("difficulty") < 1))
+		{
+			return null;
+		}
+		
+		// A run left behind still owes a reward roll, so close it out rather than reopening the door.
+		final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
+		if (world == null)
+		{
+			qs.unset("difficulty");
+			qs.unset("members");
+			playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
+			qs.exitQuest(true);
+			return "32527-noreward.html";
+		}
+		
+		final int templateId = world.getTemplateId();
+		if ((templateId >= FIRST_INSTANCE_ID) && (templateId <= LAST_INSTANCE_ID))
+		{
+			teleportPlayer(player, ENTER_TELEPORT_LOC, world.getId(), true);
+		}
+		else
+		{
+			player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
+		}
+		
+		return "";
 	}
 	
 	private boolean checkInstances(Player talker)
 	{
-		if ((System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(talker.getObjectId(), 123)) //
-			|| (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(talker.getObjectId(), 124)) //
-			|| (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(talker.getObjectId(), 125)) //
-			|| (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(talker.getObjectId(), 126)))
+		final long now = System.currentTimeMillis();
+		for (int templateId = FIRST_INSTANCE_ID; templateId <= LAST_INSTANCE_ID; templateId++)
 		{
-			return false;
+			if (now < InstanceManager.getInstance().getInstanceTime(talker, templateId))
+			{
+				return false;
+			}
 		}
 		
 		return true;
@@ -204,28 +201,35 @@ public class Q00693_DefeatingDragonkinRemnants extends Quest
 	
 	private boolean rewardPlayer(QuestState qs, int difficulty, int memberCount)
 	{
-		if (getRandom(1000) < ((10000 / (memberCount * 10)) * (1 + (difficulty * 2))))
+		if (getRandom(1000) >= ((10000 / (memberCount * 10)) * (1 + (difficulty * 2))))
 		{
-			if (difficulty == 4)
-			{
-				giveItems(qs.getPlayer(), 14638, 1L); // Best Quality Battle Reward Chest
-			}
-			else if (difficulty == 3)
-			{
-				giveItems(qs.getPlayer(), 14637, 1L); // High-Grade Battle Reward Chest
-			}
-			else if (difficulty == 2)
-			{
-				giveItems(qs.getPlayer(), 14636, 1L); // Middle Quality Battle Reward Chest
-			}
-			else if (difficulty == 1)
-			{
-				giveItems(qs.getPlayer(), 14635, 1L); // Low Quality Battle Reward Chest
-			}
-			
-			return true;
+			return false;
 		}
 		
-		return false;
+		switch (difficulty)
+		{
+			case 1:
+			{
+				giveItems(qs.getPlayer(), 14635, 1); // Low Quality Battle Reward Chest
+				break;
+			}
+			case 2:
+			{
+				giveItems(qs.getPlayer(), 14636, 1); // Middle Quality Battle Reward Chest
+				break;
+			}
+			case 3:
+			{
+				giveItems(qs.getPlayer(), 14637, 1); // High-Grade Battle Reward Chest
+				break;
+			}
+			case 4:
+			{
+				giveItems(qs.getPlayer(), 14638, 1); // Best Quality Battle Reward Chest
+				break;
+			}
+		}
+		
+		return true;
 	}
 }

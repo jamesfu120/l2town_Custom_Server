@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 
+/**
+ * This packet is sent by the client to request viewing a community board.<br>
+ * It triggers the server to process the display logic for the requested board.
+ */
 public class RequestShowBoard extends ClientPacket
 {
 	@Override

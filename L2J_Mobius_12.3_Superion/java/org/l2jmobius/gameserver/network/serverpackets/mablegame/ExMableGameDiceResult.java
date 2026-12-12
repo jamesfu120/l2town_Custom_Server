@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to communicate the result of a dice roll in the Mable Game.<br>
+ * It contains the necessary data for the client to update the game state accordingly.
+ */
 public class ExMableGameDiceResult extends ServerPacket
 {
 	private final int _dice;
@@ -32,6 +36,14 @@ public class ExMableGameDiceResult extends ServerPacket
 	private final int _resultCellType;
 	private final int _remainNormalDiceUseCount;
 	
+	/**
+	 * Creates a new {@code ExMableGameDiceResult} packet.<br>
+	 * This constructor initializes the dice roll results for the game client.
+	 * @param dice The value of the die rolled.
+	 * @param resultCellId The unique identifier for the resulting cell.
+	 * @param resultCellType The type of the resulting cell.
+	 * @param remainNormalDiceUseCount The number of normal dice remaining to be used.
+	 */
 	public ExMableGameDiceResult(int dice, int resultCellId, int resultCellType, int remainNormalDiceUseCount)
 	{
 		_dice = dice;

@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeInfo;
 
 /**
+ * This packet sends information about the castle siege HUD to the client.<br>
+ * It is used specifically for mercenary castle war events.<br>
+ * The data is derived from {@code MercenaryCastleWarCastleSiegeInfo}.
  * @author Mobius
  */
 public class ExMercenaryCastleWarCastleSiegeHudInfo extends ClientPacket

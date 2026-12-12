@@ -8,6 +8,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="3" /> <!-- Fire Dragon's Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="61001" name="Fire Dragon's Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +40, P. Def. +2%. -->
@@ -17,6 +20,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="4" /> <!-- Fire Dragon's Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="61002" name="Fire Dragon's Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +50, P. Def. +3%, Skill Power +1%. -->
@@ -26,6 +32,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="5" /> <!-- Fire Dragon's Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="61003" name="Fire Dragon's Rune" additionalName="Lv. 6" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +60, P. Def. +4%, Skill Power +2%, received PvP/ PvE damage -1%. -->
@@ -35,6 +44,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="6" /> <!-- Fire Dragon's Rune - Lv. 6 -->
+		</skills>
 	</item>
 	<item id="61004" name="Fire Dragon's Rune" additionalName="Lv. 7" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +70, P. Def. +5%, Skill Power +3%, received PvP/ PvE damage -2%, received damage when immobilized -5%. -->
@@ -44,6 +56,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="7" /> <!-- Fire Dragon's Rune - Lv. 7 -->
+		</skills>
 	</item>
 	<item id="61005" name="Fire Dragon's Rune" additionalName="Lv. 8" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +80, P. Def. +5%, Skill Power +4%, received PvP/ PvE damage -3%, received damage when immobilized -10%. -->
@@ -53,6 +68,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="8" /> <!-- Fire Dragon's Rune - Lv. 8 -->
+		</skills>
 	</item>
 	<item id="61006" name="Fire Dragon's Rune" additionalName="Lv. 9" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +90, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -4%, received damage when immobilized -15%. -->
@@ -62,6 +80,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="9" /> <!-- Fire Dragon's Rune - Lv. 9 -->
+		</skills>
 	</item>
 	<item id="61007" name="Fire Dragon's Rune" additionalName="Lv. 10" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +100, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -5%, received damage when immobilized -20%. -->
@@ -71,6 +92,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29698" level="10" /> <!-- Fire Dragon's Rune - Lv. 10 -->
+		</skills>
 	</item>
 	<item id="61008" name="Fire Dragon's Flame" type="EtcItem">
 		<!-- The trembling flame hides the true power of the Fire Dragon. Can be used for crafting special items. -->
@@ -270,6 +294,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29700" level="1" /> <!-- Ghost Detector -->
+		</skills>
 	</item>
 	<item id="61020" name="Halloween Coin" type="EtcItem">
 		<!-- Can be used for crafting or exchanged for special items. -->
@@ -487,6 +514,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="39807" level="1" /> <!-- Beora's Energy Rune -->
+		</skills>
 	</item>
 	<item id="61032" name="Freya's Bloody Rune" additionalName="1-day" type="EtcItem">
 		<!-- When in inventory, PvE damage +15%. -->
@@ -497,6 +527,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="1440" />
+		<skills>
+			<skill id="18647" level="1" /> <!-- Freya's Bloody Rune -->
+		</skills>
 	</item>
 	<item id="61033" name="Freya's Bloody Rune Box (1-day)" type="EtcItem">
 		<!-- Double-click to obtain Freya's Bloody Rune (1-day). -->
@@ -651,6 +684,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29735" level="1" /> <!-- Earth Dragon's Protection -->
+		</skills>
 	</item>
 	<item id="61042" name="Earth Dragon's Amulet" type="EtcItem">
 		<!-- An amulet imbued with the Earth Dragon's power. Required for crafting and enhancing Earth Dragon's Runes. -->
@@ -670,6 +706,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="1" /> <!-- Earth Dragon's Rune - Lv. 1 -->
+		</skills>
 	</item>
 	<item id="61044" name="Earth Dragon's Rune" additionalName="Lv. 2" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +20. -->
@@ -679,6 +718,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="2" /> <!-- Earth Dragon's Rune - Lv. 2 -->
+		</skills>
 	</item>
 	<item id="61045" name="Earth Dragon's Rune" additionalName="Lv. 3" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +30, P. Def. +1%. -->
@@ -688,6 +730,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="3" /> <!-- Earth Dragon's Rune - Lv. 3 -->
+		</skills>
 	</item>
 	<item id="61046" name="Earth Dragon's Rune" additionalName="Lv. 4" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +40, P. Def. +2%. -->
@@ -697,6 +742,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="4" /> <!-- Earth Dragon's Rune - Lv. 4 -->
+		</skills>
 	</item>
 	<item id="61047" name="Earth Dragon's Rune" additionalName="Lv. 5" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +50, P. Def. +3%, Skill Power +1%. -->
@@ -706,6 +754,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="5" /> <!-- Earth Dragon's Rune - Lv. 5 -->
+		</skills>
 	</item>
 	<item id="61048" name="Earth Dragon's Rune" additionalName="Lv. 6" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +60, P. Def. +4%, Skill Power +2%, received PvP/ PvE damage -1%. -->
@@ -715,6 +766,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="6" /> <!-- Earth Dragon's Rune - Lv. 6 -->
+		</skills>
 	</item>
 	<item id="61049" name="Earth Dragon's Rune" additionalName="Lv. 7" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +70, P. Def. +5%, Skill Power +3%, received PvP/ PvE damage -2%, received damage when immobilized -5%. -->
@@ -724,6 +778,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="7" /> <!-- Earth Dragon's Rune - Lv. 7 -->
+		</skills>
 	</item>
 	<item id="61050" name="Earth Dragon's Rune" additionalName="Lv. 8" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +80, P. Def. +5%, Skill Power +4%, received PvP/ PvE damage -3%, received damage when immobilized -10%. -->
@@ -733,6 +790,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="8" /> <!-- Earth Dragon's Rune - Lv. 8 -->
+		</skills>
 	</item>
 	<item id="61051" name="Earth Dragon's Rune" additionalName="Lv. 9" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +90, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -4%, received damage when immobilized -15%. -->
@@ -742,6 +802,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="9" /> <!-- Earth Dragon's Rune - Lv. 9 -->
+		</skills>
 	</item>
 	<item id="61052" name="Earth Dragon's Rune" additionalName="Lv. 10" type="EtcItem">
 		<!-- When in inventory, Attribute Resistance +100, P. Def. +5%, Skill Power +5%, received PvP/ PvE damage -5%, received damage when immobilized -20%. -->
@@ -751,6 +814,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="29736" level="10" /> <!-- Earth Dragon's Rune - Lv. 10 -->
+		</skills>
 	</item>
 	<item id="61053" name="Earth Dragon's Flame" type="EtcItem">
 		<!-- The trembling flame hides the true power of the Earth Dragon. Can be used for crafting special items. -->
@@ -809,6 +875,9 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29748" level="1" /> <!-- Festive Magic Drink -->
+		</skills>
 	</item>
 	<item id="61057" name="Spirit Chest" type="EtcItem">
 		<!-- A chest filled with immortal souls. Double-click to obtain a special item. Can be added to a collection. -->
@@ -996,6 +1065,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="29749" level="1" /> <!-- Protection of Light: Heart -->
+		</skills>
 	</item>
 	<item id="61066" name="Valentine's Day Gift I" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1207,321 +1279,650 @@
 		<!-- Contains the power of Agathion Shadow. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Meliodas is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_shadow_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+		</skills>
 	</item>
 	<item id="61076" name="Agathion Charm: Alpha" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Alpha. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Elizabeth is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_alpha_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29762" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 1st Stone of Seven Shadows' Power -->
+			<skill id="29762" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 1st Stone of Seven Shadows' Power -->
+			<skill id="29762" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 1st Stone of Seven Shadows' Power -->
+			<skill id="29762" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 1st Stone of Seven Shadows' Power -->
+			<skill id="29762" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 1st Stone of Seven Shadows' Power -->
+			<skill id="29762" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 1st Stone of Seven Shadows' Power -->
+			<skill id="29762" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 1st Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61077" name="Agathion Charm: Zeta" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Zeta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Ban is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_zeta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29777" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 6th Stone of Seven Shadows' Power -->
+			<skill id="29777" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 6th Stone of Seven Shadows' Power -->
+			<skill id="29777" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 6th Stone of Seven Shadows' Power -->
+			<skill id="29777" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 6th Stone of Seven Shadows' Power -->
+			<skill id="29777" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 6th Stone of Seven Shadows' Power -->
+			<skill id="29777" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 6th Stone of Seven Shadows' Power -->
+			<skill id="29777" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 6th Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61078" name="Agathion Charm: Delta" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Delta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Diane is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_delta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29771" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 4th Stone of Seven Shadows' Power -->
+			<skill id="29771" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 4th Stone of Seven Shadows' Power -->
+			<skill id="29771" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 4th Stone of Seven Shadows' Power -->
+			<skill id="29771" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 4th Stone of Seven Shadows' Power -->
+			<skill id="29771" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 4th Stone of Seven Shadows' Power -->
+			<skill id="29771" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 4th Stone of Seven Shadows' Power -->
+			<skill id="29771" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 4th Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61079" name="Agathion Charm: Beta" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Beta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: King is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_beta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29765" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 2nd Stone of Seven Shadows' Power -->
+			<skill id="29765" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 2nd Stone of Seven Shadows' Power -->
+			<skill id="29765" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 2nd Stone of Seven Shadows' Power -->
+			<skill id="29765" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 2nd Stone of Seven Shadows' Power -->
+			<skill id="29765" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 2nd Stone of Seven Shadows' Power -->
+			<skill id="29765" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 2nd Stone of Seven Shadows' Power -->
+			<skill id="29765" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 2nd Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61080" name="Agathion Charm: Eta" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Eta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Merlin is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_eta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29780" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 7th Stone of Seven Shadows' Power -->
+			<skill id="29780" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 7th Stone of Seven Shadows' Power -->
+			<skill id="29780" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 7th Stone of Seven Shadows' Power -->
+			<skill id="29780" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 7th Stone of Seven Shadows' Power -->
+			<skill id="29780" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 7th Stone of Seven Shadows' Power -->
+			<skill id="29780" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 7th Stone of Seven Shadows' Power -->
+			<skill id="29780" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 7th Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61081" name="Agathion Charm: Epsilon" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Epsilon. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Gowther is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_epsilon_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29774" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 5th Stone of Seven Shadows' Power -->
+			<skill id="29774" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 5th Stone of Seven Shadows' Power -->
+			<skill id="29774" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 5th Stone of Seven Shadows' Power -->
+			<skill id="29774" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 5th Stone of Seven Shadows' Power -->
+			<skill id="29774" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 5th Stone of Seven Shadows' Power -->
+			<skill id="29774" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 5th Stone of Seven Shadows' Power -->
+			<skill id="29774" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 5th Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61082" name="Agathion Charm: Gamma" additionalName="Lv. 1" type="Armor">
 		<!-- Contains the power of Agathion Gamma. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 2. The effect cannot be activated if Agathion Charm: Escanor is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_gamma_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29768" level="2" type="ON_ENCHANT" type_value="1" /> <!-- 3rd Stone of Seven Shadows' Power -->
+			<skill id="29768" level="3" type="ON_ENCHANT" type_value="2" /> <!-- 3rd Stone of Seven Shadows' Power -->
+			<skill id="29768" level="4" type="ON_ENCHANT" type_value="3" /> <!-- 3rd Stone of Seven Shadows' Power -->
+			<skill id="29768" level="5" type="ON_ENCHANT" type_value="4" /> <!-- 3rd Stone of Seven Shadows' Power -->
+			<skill id="29768" level="6" type="ON_ENCHANT" type_value="5" /> <!-- 3rd Stone of Seven Shadows' Power -->
+			<skill id="29768" level="7" type="ON_ENCHANT" type_value="6" /> <!-- 3rd Stone of Seven Shadows' Power -->
+			<skill id="29768" level="8" type="ON_ENCHANT" type_value="7" /> <!-- 3rd Stone of Seven Shadows' Power -->
+		</skills>
 	</item>
 	<item id="61083" name="Agathion Charm: Shadow" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Shadow. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Meliodas is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_shadow_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29760" level="1" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dark Wisdom I -->
+		</skills>
 	</item>
 	<item id="61084" name="Agathion Charm: Alpha" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Alpha. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Elizabeth is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_alpha_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29763" level="1" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Leader of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61085" name="Agathion Charm: Zeta" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Zeta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Ban is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_zeta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29778" level="1" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Talent of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61086" name="Agathion Charm: Delta" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Delta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Diane is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_delta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29772" level="1" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Tyrant of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61087" name="Agathion Charm: Beta" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Beta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: King is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_beta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29766" level="1" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Fortitude of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61088" name="Agathion Charm: Eta" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Eta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Merlin is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_eta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29781" level="1" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Genius of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61089" name="Agathion Charm: Epsilon" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Epsilon. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Gowther is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_epsilon_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29775" level="1" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Pettiness of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61090" name="Agathion Charm: Gamma" additionalName="Lv. 2" type="Armor">
 		<!-- Contains the power of Agathion Gamma. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. <Upgrade>. +7 Agathion Charm can be further upgraded to Lv. 3. The effect cannot be activated if Agathion Charm: Escanor is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_gamma_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29769" level="1" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Weakness of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61091" name="Agathion Charm: Shadow" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Shadow. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Meliodas is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_shadow_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29760" level="1" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dark Wisdom I -->
+			<skill id="29760" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dark Wisdom I -->
+			<skill id="29761" level="1" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Dark Wisdom II -->
+			<skill id="29761" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Dark Wisdom II -->
+		</skills>
 	</item>
 	<item id="61092" name="Agathion Charm: Alpha" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Alpha. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Elizabeth is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_alpha_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29764" level="1" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29764" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Leader of Seven Shadows II -->
+			<skill id="29763" level="1" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Leader of Seven Shadows I -->
+			<skill id="29763" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Leader of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61093" name="Agathion Charm: Zeta" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Zeta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Ban is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_zeta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29779" level="1" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29779" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Talent of Seven Shadows II -->
+			<skill id="29778" level="1" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Talent of Seven Shadows I -->
+			<skill id="29778" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Talent of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61094" name="Agathion Charm: Delta" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Delta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Diane is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_delta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29773" level="1" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29773" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Tyrant of Seven Shadows II -->
+			<skill id="29772" level="1" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Tyrant of Seven Shadows I -->
+			<skill id="29772" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Tyrant of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61095" name="Agathion Charm: Beta" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Beta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: King is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_beta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29767" level="1" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29767" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Fortitude of Seven Shadows II -->
+			<skill id="29766" level="1" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Fortitude of Seven Shadows I -->
+			<skill id="29766" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Fortitude of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61096" name="Agathion Charm: Eta" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Eta. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Merlin is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_eta_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29782" level="1" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29782" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Genius of Seven Shadows II -->
+			<skill id="29781" level="1" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Genius of Seven Shadows I -->
+			<skill id="29781" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Genius of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61097" name="Agathion Charm: Epsilon" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Epsilon. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Gowther is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_epsilon_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29776" level="1" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29776" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Pettiness of Seven Shadows II -->
+			<skill id="29775" level="1" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Pettiness of Seven Shadows I -->
+			<skill id="29775" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Pettiness of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61098" name="Agathion Charm: Gamma" additionalName="Lv. 3" type="Armor">
 		<!-- Contains the power of Agathion Gamma. Equipping it in the main slot summons the agathion and enables its primary skills. Can be enchanted up to +7 with Book of Growth: Agathion 'I want to be a Ruler of Darkness!'. The effect cannot be activated if Agathion Charm: Escanor is equipped. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_gamma_agathion_charm" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lbracelet" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
-		<set name="enchant_enabled" val="true" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_stackable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="enchant_limit" val="7" />
+		<skills>
+			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
+			<skill id="29770" level="1" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29770" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Weakness of Seven Shadows II -->
+			<skill id="29769" level="1" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Weakness of Seven Shadows I -->
+			<skill id="29769" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Weakness of Seven Shadows I -->
+		</skills>
 	</item>
 	<item id="61099" name="'I want to be a Ruler of Darkness!' Agathion Charm Coupon" type="EtcItem">
 		<!-- Can be exchanged for 'I want to be a Ruler of Darkness!' Agathion Charm Coupon. -->

@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet updates the remaining time for a summon on the client side.<br>
+ * It ensures that the visual timer for summoned creatures is synchronized with the server state.
+ */
 public class SetSummonRemainTime extends ServerPacket
 {
 	private final int _maxTime;
 	private final int _remainingTime;
 	
+	/**
+	 * This method creates a new {@code SetSummonRemainTime} packet.<br>
+	 * It sets the total duration and the current time left for a summon.
+	 * @param maxTime The maximum duration of the summon.
+	 * @param remainingTime The amount of time currently remaining for the summon.
+	 */
 	public SetSummonRemainTime(int maxTime, int remainingTime)
 	{
 		_remainingTime = remainingTime;

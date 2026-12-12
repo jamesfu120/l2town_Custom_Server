@@ -24,12 +24,9 @@ import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 import org.l2jmobius.gameserver.LoginServerThread.SessionKey;
 
 /**
- * Sends the session key parts (play/login) for an account to the login server.<br>
- * Accepts {@code LoginServerThread.SessionKey} to match callsites.
- * <ul>
- * <li>Opcode: 0x05.</li>
- * <li>Payload: account (String), playOk1 (int), playOk2 (int), loginOk1 (int), loginOk2 (int).</li>
- * </ul>
+ * Sends the session key parts for an account to the login server.<br>
+ * This packet includes the {@code account} string and various status integers.<br>
+ * It accepts a {@code LoginServerThread.SessionKey} to ensure compatibility with existing callsites.
  * @author BazookaRpm
  */
 public class PlayerAuthRequest extends SimpleWritablePacket
@@ -42,8 +39,10 @@ public class PlayerAuthRequest extends SimpleWritablePacket
 	private final SessionKey _key;
 	
 	/**
-	 * @param account account name
-	 * @param key session key (LoginServerThread.SessionKey)
+	 * Creates a new {@code PlayerAuthRequest} for a specific player.<br>
+	 * This constructor initializes the request with an account name and a session key.
+	 * @param account The name of the player account.
+	 * @param key The unique session key for the current connection.
 	 */
 	public PlayerAuthRequest(String account, SessionKey key)
 	{
@@ -52,7 +51,9 @@ public class PlayerAuthRequest extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, account and the four session integers.
+	 * Writes the packet data to the output stream.<br>
+	 * This method serializes the {@code OPCODE}, account name, and session key IDs.<br>
+	 * It handles null checks for the {@code SessionKey} object.
 	 */
 	@Override
 	public void write()

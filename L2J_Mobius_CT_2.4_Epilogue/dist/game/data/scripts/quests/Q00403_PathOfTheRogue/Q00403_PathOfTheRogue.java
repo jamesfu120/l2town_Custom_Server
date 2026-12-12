@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00403_PathOfTheRogue;
 
@@ -35,7 +39,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Rogue (403)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00403_PathOfTheRogue extends Quest
 {
@@ -116,47 +120,47 @@ public class Q00403_PathOfTheRogue extends Quest
 					{
 						if (hasQuestItems(player, BEZIQUES_RECOMMENDATION))
 						{
-							htmltext = "30379-04.htm";
+							htmltext = "captain_bezique_q0403_04.htm";
 						}
 						else
 						{
-							htmltext = "30379-05.htm";
+							htmltext = "captain_bezique_q0403_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30379-03.htm";
+						htmltext = "captain_bezique_q0403_03.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.ROGUE)
 				{
-					htmltext = "30379-02a.htm";
+					htmltext = "captain_bezique_q0403_02a.htm";
 				}
 				else
 				{
-					htmltext = "30379-02.htm";
+					htmltext = "captain_bezique_q0403_02.htm";
 				}
 				break;
 			}
-			case "30379-06.htm":
+			case "captain_bezique_q0403_06.htm":
 			{
 				qs.startQuest();
 				giveItems(player, BEZIQUES_LETTER, 1);
 				htmltext = event;
 				break;
 			}
-			case "30425-02.html":
-			case "30425-03.html":
-			case "30425-04.html":
+			case "neti_q0403_02.html":
+			case "neti_q0403_03.html":
+			case "neti_q0403_04.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30425-05.html":
+			case "neti_q0403_05.html":
 			{
 				if (hasQuestItems(player, BEZIQUES_LETTER))
 				{
-					takeItems(player, BEZIQUES_LETTER, 1);
+					takeItems(player, BEZIQUES_LETTER, -1);
 					if (!hasQuestItems(player, NETIS_BOW))
 					{
 						giveItems(player, NETIS_BOW, 1);
@@ -172,6 +176,110 @@ public class Q00403_PathOfTheRogue extends Quest
 				
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == CAPTAIN_BEZIQUE)
+			{
+				htmltext = "captain_bezique_q0403_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case CAPTAIN_BEZIQUE:
+				{
+					if (hasQuestItems(player, STOLEN_JEWELRY, STOLEN_TOMES, STOLEN_RING, STOLEN_NECKLACE))
+					{
+						giveAdena(player, 163800, true);
+						takeItems(player, NETIS_BOW, 1);
+						takeItems(player, NETIS_DAGGER, 1);
+						takeItems(player, MOST_WANTED_LIST, -1);
+						takeItems(player, STOLEN_JEWELRY, 1);
+						takeItems(player, STOLEN_TOMES, 1);
+						takeItems(player, STOLEN_RING, 1);
+						takeItems(player, STOLEN_NECKLACE, 1);
+						giveItems(player, BEZIQUES_RECOMMENDATION, 1);
+						final int level = player.getLevel();
+						if (level >= 20)
+						{
+							addExpAndSp(player, 320534, 20232);
+						}
+						else if (level == 19)
+						{
+							addExpAndSp(player, 456128, 26930);
+						}
+						else
+						{
+							addExpAndSp(player, 591724, 33628);
+						}
+						
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "captain_bezique_q0403_09.html";
+					}
+					else if (!hasQuestItems(player, HORSESHOE_OF_LIGHT) && hasQuestItems(player, BEZIQUES_LETTER))
+					{
+						htmltext = "captain_bezique_q0403_07.html";
+					}
+					else if (hasQuestItems(player, HORSESHOE_OF_LIGHT))
+					{
+						takeItems(player, HORSESHOE_OF_LIGHT, -1);
+						giveItems(player, MOST_WANTED_LIST, 1);
+						qs.setCond(5, true);
+						htmltext = "captain_bezique_q0403_08.html";
+					}
+					else if (hasQuestItems(player, NETIS_BOW, NETIS_DAGGER) && !hasQuestItems(player, MOST_WANTED_LIST))
+					{
+						htmltext = "captain_bezique_q0403_10.html";
+					}
+					else if (hasQuestItems(player, MOST_WANTED_LIST))
+					{
+						htmltext = "captain_bezique_q0403_11.html";
+					}
+					break;
+				}
+				case NETI:
+				{
+					if (hasQuestItems(player, BEZIQUES_LETTER))
+					{
+						htmltext = "neti_q0403_01.html";
+					}
+					else if (!hasAtLeastOneQuestItem(player, HORSESHOE_OF_LIGHT, BEZIQUES_LETTER))
+					{
+						if (hasQuestItems(player, MOST_WANTED_LIST))
+						{
+							htmltext = "neti_q0403_08.html";
+						}
+						else if (getQuestItemsCount(player, SPARTOIS_BONES) < REQUIRED_ITEM_COUNT)
+						{
+							htmltext = "neti_q0403_06.html";
+						}
+						else
+						{
+							takeItems(player, SPARTOIS_BONES, REQUIRED_ITEM_COUNT);
+							giveItems(player, HORSESHOE_OF_LIGHT, 1);
+							qs.setCond(4, true);
+							htmltext = "neti_q0403_07.html";
+						}
+					}
+					else if (hasQuestItems(player, HORSESHOE_OF_LIGHT))
+					{
+						htmltext = "neti_q0403_08.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -252,6 +360,7 @@ public class Q00403_PathOfTheRogue extends Quest
 				if ((getQuestItemsCount(killer, reward.getId()) < REQUIRED_ITEM_COUNT) && npc.isScriptValue(1) && (getRandom(REQUIRED_ITEM_COUNT) < reward.getChance()))
 				{
 					giveItems(killer, reward.getId(), reward.getCount());
+					
 					if (getQuestItemsCount(killer, reward.getId()) >= REQUIRED_ITEM_COUNT)
 					{
 						qs.setCond(3, true);
@@ -269,109 +378,5 @@ public class Q00403_PathOfTheRogue extends Quest
 	{
 		final Item weapon = player.getActiveWeaponInstance();
 		return ((weapon != null) && ((weapon.getId() == NETIS_BOW) || (weapon.getId() == NETIS_DAGGER)));
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == CAPTAIN_BEZIQUE)
-			{
-				htmltext = "30379-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case CAPTAIN_BEZIQUE:
-				{
-					if (hasQuestItems(player, STOLEN_JEWELRY, STOLEN_TOMES, STOLEN_RING, STOLEN_NECKLACE))
-					{
-						giveAdena(player, 163800, true);
-						takeItems(player, NETIS_BOW, 1);
-						takeItems(player, NETIS_DAGGER, 1);
-						takeItems(player, MOST_WANTED_LIST, 1);
-						takeItems(player, STOLEN_JEWELRY, 1);
-						takeItems(player, STOLEN_TOMES, 1);
-						takeItems(player, STOLEN_RING, 1);
-						takeItems(player, STOLEN_NECKLACE, 1);
-						giveItems(player, BEZIQUES_RECOMMENDATION, 1);
-						final int level = player.getLevel();
-						if (level >= 20)
-						{
-							addExpAndSp(player, 320534, 20232);
-						}
-						else if (level == 19)
-						{
-							addExpAndSp(player, 456128, 26930);
-						}
-						else
-						{
-							addExpAndSp(player, 591724, 33628);
-						}
-						
-						qs.exitQuest(false, true);
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30379-09.html";
-					}
-					else if (!hasQuestItems(player, HORSESHOE_OF_LIGHT) && hasQuestItems(player, BEZIQUES_LETTER))
-					{
-						htmltext = "30379-07.html";
-					}
-					else if (hasQuestItems(player, HORSESHOE_OF_LIGHT))
-					{
-						takeItems(player, HORSESHOE_OF_LIGHT, 1);
-						giveItems(player, MOST_WANTED_LIST, 1);
-						qs.setCond(5, true);
-						htmltext = "30379-08.html";
-					}
-					else if (hasQuestItems(player, NETIS_BOW, NETIS_DAGGER) && !hasQuestItems(player, MOST_WANTED_LIST))
-					{
-						htmltext = "30379-10.html";
-					}
-					else if (hasQuestItems(player, MOST_WANTED_LIST))
-					{
-						htmltext = "30379-11.html";
-					}
-					break;
-				}
-				case NETI:
-				{
-					if (hasQuestItems(player, BEZIQUES_LETTER))
-					{
-						htmltext = "30425-01.html";
-					}
-					else if (!hasAtLeastOneQuestItem(player, HORSESHOE_OF_LIGHT, BEZIQUES_LETTER))
-					{
-						if (hasQuestItems(player, MOST_WANTED_LIST))
-						{
-							htmltext = "30425-08.html";
-						}
-						else if (getQuestItemsCount(player, SPARTOIS_BONES) < REQUIRED_ITEM_COUNT)
-						{
-							htmltext = "30425-06.html";
-						}
-						else
-						{
-							takeItems(player, SPARTOIS_BONES, REQUIRED_ITEM_COUNT);
-							giveItems(player, HORSESHOE_OF_LIGHT, 1);
-							qs.setCond(4, true);
-							htmltext = "30425-07.html";
-						}
-					}
-					else if (hasQuestItems(player, HORSESHOE_OF_LIGHT))
-					{
-						htmltext = "30425-08.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

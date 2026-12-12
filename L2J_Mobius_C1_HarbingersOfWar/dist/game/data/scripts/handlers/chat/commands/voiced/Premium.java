@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.managers.PremiumManager;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the {@code /premium} voiced command for players.<br>
+ * This class provides information about premium status and benefits to the user.
+ */
 public class Premium implements IVoicedCommandHandler
 {
 	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
@@ -39,6 +43,15 @@ public class Premium implements IVoicedCommandHandler
 		"premium"
 	};
 	
+	/**
+	 * Handles the premium status command for players.<br>
+	 * It checks if the premium system is enabled and sends a detailed HTML message to the player.<br>
+	 * The message displays current rates, expiration dates, and rules based on account settings.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @param target The target of the command, which may be null.
+	 * @return {@code true} if the command was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String target)
 	{
@@ -110,6 +123,11 @@ public class Premium implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all commands handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6201" name="Greater Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Giran/ Spear/ Mobile. -->
@@ -21,6 +22,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6202" name="Greater Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Giran/ Bow/ Mobile. -->
@@ -32,6 +34,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6203" name="Greater Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Giran/ Healer/ Mobile. -->
@@ -43,6 +46,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6204" name="Greater Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Giran/ Wizard/ Mobile. -->
@@ -54,6 +58,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6205" name="Greater Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Oren/ Sword/ Stationary. -->
@@ -65,6 +70,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6206" name="Greater Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Oren/ Spear/ Stationary. -->
@@ -76,6 +82,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6207" name="Greater Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Oren/ Bow/ Stationary. -->
@@ -87,6 +94,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6208" name="Greater Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Oren/ Healer/ Stationary. -->
@@ -98,6 +106,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6209" name="Greater Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Oren/ Wizard/ Stationary. -->
@@ -109,6 +118,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6210" name="Greater Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Oren/ Sword/ Mobile. -->
@@ -120,6 +130,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6211" name="Greater Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Oren/ Spear/ Mobile. -->
@@ -131,6 +142,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6212" name="Greater Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Oren/ Bow/ Mobile. -->
@@ -142,6 +154,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6213" name="Greater Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Oren/ Healer/ Mobile. -->
@@ -153,6 +166,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6214" name="Greater Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Oren/ Wizard/ Mobile. -->
@@ -164,6 +178,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6215" name="Greater Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Aden/ Sword/ Stationary. -->
@@ -175,6 +190,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6216" name="Greater Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Aden/ Spear/ Stationary. -->
@@ -186,6 +202,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6217" name="Greater Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Aden/ Bow/ Stationary. -->
@@ -197,6 +214,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6218" name="Greater Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Aden/ Healer/ Stationary. -->
@@ -208,6 +226,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6219" name="Greater Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Aden/ Wizard/ Stationary. -->
@@ -219,6 +238,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6220" name="Greater Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Aden/ Sword/ Mobile. -->
@@ -230,6 +250,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6221" name="Greater Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Aden/ Spear/ Mobile. -->
@@ -241,6 +262,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6222" name="Greater Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Aden/ Bow/ Mobile. -->
@@ -252,6 +274,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6223" name="Greater Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Aden/ Healer/ Mobile. -->
@@ -263,6 +286,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6224" name="Greater Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Aden/ Wizard/ Mobile. -->
@@ -274,6 +298,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6225" name="Greater Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Innadril/ Sword/ Stationary. -->
@@ -285,6 +310,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6226" name="Greater Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Innadril/ Spear/ Stationary. -->
@@ -296,6 +322,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6227" name="Greater Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Innadril/ Bow/ Stationary. -->
@@ -307,6 +334,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6228" name="Greater Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Innadril/ Healer/ Stationary. -->
@@ -318,6 +346,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6229" name="Greater Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Innadril/Wizard/Stationary -->
@@ -329,6 +358,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6230" name="Greater Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Innadril/ Sword/ Mobile. -->
@@ -340,6 +370,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6231" name="Greater Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Innadril/ Spear/ Mobile. -->
@@ -351,6 +382,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6232" name="Greater Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Innadril/ Bow/ Mobile. -->
@@ -362,6 +394,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6233" name="Greater Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Innadril/ Healer/ Mobile. -->
@@ -373,6 +406,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6234" name="Greater Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Innadril/Wizard/Mobile -->
@@ -384,6 +418,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6235" name="Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Gludio/Sword/Stationary. -->
@@ -395,6 +430,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6236" name="Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Gludio/Spear/Stationary. -->
@@ -406,6 +442,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6237" name="Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Gludio/Bow/Stationary. -->
@@ -417,6 +454,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6238" name="Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Gludio/Cleric/Stationary. -->
@@ -428,6 +466,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6239" name="Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Gludio/ Wizard/ Stationary. -->
@@ -439,6 +478,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6240" name="Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Gludio/Sword/Mobile. -->
@@ -450,6 +490,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6241" name="Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Gludio/Spear/Mobile. -->
@@ -461,6 +502,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6242" name="Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Gludio/Bow/Mobile. -->
@@ -472,6 +514,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6243" name="Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Gludio/Cleric/Mobile. -->
@@ -483,6 +526,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6244" name="Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Gludio/ Wizard/ Mobile. -->
@@ -494,6 +538,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6245" name="Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Dion/ Sword/ Stationary. -->
@@ -505,6 +550,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6246" name="Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Dion/ Spear/ Stationary. -->
@@ -516,6 +562,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6247" name="Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Dion/ Bow/ Stationary. -->
@@ -527,6 +574,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6248" name="Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Dion/ Healer/ Stationary. -->
@@ -538,6 +586,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6249" name="Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Dion/ Wizard/ Stationary. -->
@@ -549,6 +598,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6250" name="Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Dion/ Sword/ Mobile. -->
@@ -560,6 +610,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6251" name="Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Dion/ Spear/ Mobile. -->
@@ -571,6 +622,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6252" name="Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Dion/ Bow/ Mobile. -->
@@ -582,6 +634,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6253" name="Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Dion/ Healer/ Mobile. -->
@@ -593,6 +646,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6254" name="Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Dion/ Wizard/ Mobile. -->
@@ -604,6 +658,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6255" name="Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Giran/ Sword/ Stationary. -->
@@ -615,6 +670,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6256" name="Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Giran/ Spear/ Stationary. -->
@@ -626,6 +682,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6257" name="Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Giran/ Bow/ Stationary. -->
@@ -637,6 +694,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6258" name="Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Giran/ Healer/ Stationary. -->
@@ -648,6 +706,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6259" name="Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Giran/ Wizard/ Stationary. -->
@@ -659,6 +718,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6260" name="Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Giran/ Sword/ Mobile. -->
@@ -670,6 +730,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6261" name="Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Giran/ Spear/ Mobile. -->
@@ -681,6 +742,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6262" name="Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Giran/ Bow/ Mobile. -->
@@ -692,6 +754,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6263" name="Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Giran/ Healer/ Mobile. -->
@@ -703,6 +766,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6264" name="Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Giran/ Wizard/ Mobile. -->
@@ -714,6 +778,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6265" name="Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Oren/ Sword/ Stationary. -->
@@ -725,6 +790,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6266" name="Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Oren/ Spear/ Stationary. -->
@@ -736,6 +802,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6267" name="Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Oren/ Bow/ Stationary. -->
@@ -747,6 +814,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6268" name="Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Oren/ Healer/ Stationary. -->
@@ -758,6 +826,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6269" name="Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Oren/ Wizard/ Stationary. -->
@@ -769,6 +838,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6270" name="Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Oren/ Sword/ Mobile. -->
@@ -780,6 +850,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6271" name="Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Oren/ Spear/ Mobile. -->
@@ -791,6 +862,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6272" name="Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Oren/ Bow/ Mobile. -->
@@ -802,6 +874,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6273" name="Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Oren/ Healer/ Mobile. -->
@@ -813,6 +886,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6274" name="Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Oren/ Wizard/ Mobile. -->
@@ -824,6 +898,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6275" name="Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Aden/ Sword/ Stationary. -->
@@ -835,6 +910,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6276" name="Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Aden/ Spear/ Stationary. -->
@@ -846,6 +922,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6277" name="Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Aden/ Bow/ Stationary. -->
@@ -857,6 +934,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6278" name="Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Aden/ Healer/ Stationary. -->
@@ -868,6 +946,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6279" name="Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Aden/ Wizard/ Stationary. -->
@@ -879,6 +958,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6280" name="Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Aden/ Sword/ Mobile. -->
@@ -890,6 +970,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6281" name="Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Aden/ Spear/ Mobile. -->
@@ -901,6 +982,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6282" name="Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Aden/ Bow/ Mobile. -->
@@ -912,6 +994,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6283" name="Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Aden/ Healer/ Mobile. -->
@@ -923,6 +1006,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6284" name="Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Aden/ Wizard/ Mobile. -->
@@ -934,6 +1018,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6285" name="Recruit Posting Ticket (Sword/Stationary)" type="EtcItem">
 		<!-- Innadril/ Sword/ Stationary. -->
@@ -945,6 +1030,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6286" name="Recruit Posting Ticket (Spear/Stationary)" type="EtcItem">
 		<!-- Innadril/ Spear/ Stationary. -->
@@ -956,6 +1042,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6287" name="Recruit Posting Ticket (Bow/Stationary)" type="EtcItem">
 		<!-- Innadril/ Bow/ Stationary. -->
@@ -967,6 +1054,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6288" name="Recruit Posting Ticket (Cleric/Stationary)" type="EtcItem">
 		<!-- Innadril/ Healer/ Stationary. -->
@@ -978,6 +1066,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6289" name="Recruit Posting Ticket (Wizard/Stationary)" type="EtcItem">
 		<!-- Innadril/Wizard/Stationary -->
@@ -989,6 +1078,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6290" name="Recruit Posting Ticket (Sword/Mobile)" type="EtcItem">
 		<!-- Innadril/ Sword/ Mobile. -->
@@ -1000,6 +1090,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6291" name="Recruit Posting Ticket (Spear/Mobile)" type="EtcItem">
 		<!-- Innadril/ Spear/ Mobile. -->
@@ -1011,6 +1102,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6292" name="Recruit Posting Ticket (Bow/Mobile)" type="EtcItem">
 		<!-- Innadril/ Bow/ Mobile. -->
@@ -1022,6 +1114,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6293" name="Recruit Posting Ticket (Cleric/Mobile)" type="EtcItem">
 		<!-- Innadril/ Healer/ Mobile. -->
@@ -1033,6 +1126,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="6294" name="Recruit Posting Ticket (Wizard/Mobile)" type="EtcItem">
 		<!-- Innadril/Wizard/Mobile -->
@@ -1044,5 +1138,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

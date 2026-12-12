@@ -1284,19 +1284,19 @@
 					<item id="11933" min="1" max="1" chance="6.955" /> <!-- Common Item - Bellion Cestus -->
 					<item id="4120" min="1" max="1" chance="93.045" /> <!-- Bellion Cestus Edge -->
 				</group>
-				<group chance="16.68199920654297">
-					<item id="1868" min="1" max="1" chance="71.4983" /> <!-- Thread -->
-					<item id="1873" min="1" max="1" chance="14.2997" /> <!-- Silver Nugget -->
-					<item id="5549" min="1" max="1" chance="3.5749" /> <!-- Metallic Thread -->
-					<item id="1889" min="1" max="1" chance="2.3833" /> <!-- Compound Braid -->
-					<item id="4044" min="1" max="1" chance="1.1916" /> <!-- Thons -->
-					<item id="4129" min="1" max="1" chance="0.3869" /> <!-- Recipe: Earrings of Black Ore (100%) -->
-					<item id="4624" min="1" max="1" chance="0.0493" /> <!-- Greater Dye of WIT <Wit+4 Men-4> -->
-					<item id="3956" min="1" max="1" chance="0.0477" /> <!-- Recipe: Blessed Spiritshot A -->
-					<item id="8729" min="1" max="1" chance="0.4767" /> <!-- Life Stone - Level 64 -->
-					<item id="8739" min="1" max="1" chance="0.1192" /> <!-- Mid-Grade Life Stone - Level 64 -->
-					<item id="8749" min="1" max="1" chance="0.0119" /> <!-- High-Grade Life Stone - Level 64 -->
-					<item id="8759" min="1" max="1" chance="0.0023" /> <!-- Top-Grade Life Stone - Level 64 -->
+				<group chance="15.68809986114502">
+					<item id="1868" min="1" max="1" chance="76.0281982421875" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="15.205699920654297" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="3.8013999462127686" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="2.5343000888824463" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="1.2670999765396118" /> <!-- Thons -->
+					<item id="4129" min="1" max="1" chance="0.4113999903202057" /> <!-- Recipe: Earrings of Black Ore (100%) -->
+					<item id="4624" min="1" max="1" chance="0.052400000393390656" /> <!-- Greater Dye of WIT <Wit+4 Men-4> -->
+					<item id="3956" min="1" max="1" chance="0.050700001418590546" /> <!-- Recipe: Blessed Spiritshot A -->
+					<item id="8729" min="1" max="1" chance="0.5069000124931335" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="0.12680000066757202" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.01269999984651804" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.002400000113993883" /> <!-- Top-Grade Life Stone - Level 64 -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -3369,15 +3369,15 @@
 					<item id="396" min="1" max="1" chance="1.6747" /> <!-- Salamander Skin Mail -->
 					<item id="1952" min="1" max="1" chance="98.3253" /> <!-- Salamander Skin Mail Texture -->
 				</group>
-				<group chance="35.02090072631836">
-					<item id="1865" min="1" max="1" chance="36.2481" /> <!-- Varnish -->
-					<item id="1870" min="1" max="1" chance="36.2481" /> <!-- Coal -->
-					<item id="1879" min="1" max="1" chance="6.0414" /> <!-- Cokes -->
-					<item id="1875" min="1" max="1" chance="2.4165" /> <!-- Stone of Purity -->
-					<item id="2308" min="1" max="1" chance="0.1583" /> <!-- Recipe: Cursed Dagger -->
-					<item id="2205" min="1" max="1" chance="1.1471" /> <!-- Recipe: Chain Gaiters -->
-					<item id="2989" min="1" max="1" chance="1.9179" /> <!-- Recipe: Chain Hood -->
-					<item id="2997" min="1" max="1" chance="2.8768" /> <!-- Recipe: Karmian Gloves -->
+				<group chance="30.487199783325195">
+					<item id="1865" min="1" max="1" chance="41.63850021362305" /> <!-- Varnish -->
+					<item id="1870" min="1" max="1" chance="41.63850021362305" /> <!-- Coal -->
+					<item id="1879" min="1" max="1" chance="6.939799785614014" /> <!-- Cokes -->
+					<item id="1875" min="1" max="1" chance="2.775899887084961" /> <!-- Stone of Purity -->
+					<item id="2308" min="1" max="1" chance="0.1817999929189682" /> <!-- Recipe: Cursed Dagger -->
+					<item id="2205" min="1" max="1" chance="1.3177000284194946" /> <!-- Recipe: Chain Gaiters -->
+					<item id="2989" min="1" max="1" chance="2.2030999660491943" /> <!-- Recipe: Chain Hood -->
+					<item id="2997" min="1" max="1" chance="3.3046000003814697" /> <!-- Recipe: Karmian Gloves -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -3431,10 +3431,14 @@
 			<param name="IsAggressive" value="1" />
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Target" value="3" />
 			<param name="Skill03_Type" value="1" />
 			<param name="Attack_DecayRatio" value="30" />
@@ -3693,6 +3697,12 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4154" level="4" /> <!-- NPC MP Drain - Magic -->
 			<skill name="Skill02_ID" id="4160" level="4" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -3817,6 +3827,9 @@
 			<param name="Party_Type" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill02_Target" value="4" />
 			<param name="Skill02_Type" value="3" />
 			<param name="Attack_DecayRatio" value="30" />
@@ -3825,6 +3838,9 @@
 			<param name="SpiritShot" value="100" />
 			<param name="SpiritShotRate" value="5" />
 			<param name="LongRangeGuardRate" value="5" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4078" level="4" /> <!-- NPC Flamestrike -->
 			<skill name="Skill02_ID" id="4065" level="4" /> <!-- NPC Heal -->
 		</parameters>
@@ -3937,6 +3953,9 @@
 			<param name="Skill01_Target" value="4" />
 			<param name="Skill01_Type" value="3" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<param name="Skill03_Type" value="2" />
 			<param name="Attack_DecayRatio" value="30" />
 			<param name="SoulShot" value="100" />
@@ -4830,18 +4849,18 @@
 					<item id="5294" min="1" max="1" chance="0.2855" /> <!-- Sealed Tallum Helmet -->
 					<item id="5526" min="1" max="1" chance="29.4827" /> <!-- Sealed Tallum Helm Design -->
 				</group>
-				<group chance="33.26359939575195">
-					<item id="1868" min="3" max="9" chance="31.5123" /> <!-- Thread -->
-					<item id="1873" min="1" max="1" chance="37.8148" /> <!-- Silver Nugget -->
-					<item id="5549" min="1" max="1" chance="9.4537" /> <!-- Metallic Thread -->
-					<item id="1889" min="1" max="1" chance="6.3025" /> <!-- Compound Braid -->
-					<item id="4044" min="1" max="1" chance="3.1512" /> <!-- Thons -->
-					<item id="4613" min="1" max="1" chance="0.1304" /> <!-- Greater Dye of STR <Str+4 Con-4> -->
-					<item id="729" min="1" max="1" chance="0.0105" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
-					<item id="8731" min="1" max="1" chance="0.8753" /> <!-- Life Stone - Level 70 -->
-					<item id="8741" min="1" max="1" chance="0.2188" /> <!-- Mid-Grade Life Stone - Level 70 -->
-					<item id="8751" min="1" max="1" chance="0.0219" /> <!-- High-Grade Life Stone - Level 70 -->
-					<item id="8761" min="1" max="1" chance="0.0045" /> <!-- Top-Grade Life Stone - Level 70 -->
+				<group chance="29.76959991455078">
+					<item id="1868" min="3" max="9" chance="35.210899353027344" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="42.25310134887695" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="10.563300132751465" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="7.042200088500977" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="3.5211000442504883" /> <!-- Thons -->
+					<item id="4613" min="1" max="1" chance="0.14569999277591705" /> <!-- Greater Dye of STR <Str+4 Con-4> -->
+					<item id="729" min="1" max="1" chance="0.011699999682605267" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
+					<item id="8731" min="1" max="1" chance="0.9779999852180481" /> <!-- Life Stone - Level 70 -->
+					<item id="8741" min="1" max="1" chance="0.24449999630451202" /> <!-- Mid-Grade Life Stone - Level 70 -->
+					<item id="8751" min="1" max="1" chance="0.02449999935925007" /> <!-- High-Grade Life Stone - Level 70 -->
+					<item id="8761" min="1" max="1" chance="0.004999999888241291" /> <!-- Top-Grade Life Stone - Level 70 -->
 				</group>
 			</drop>
 			<spoil>
@@ -5075,17 +5094,18 @@
 				<group chance="70">
 					<item id="57" min="6379" max="13001" chance="100" /> <!-- Adena -->
 				</group>
-				<group chance="5.6493000984191895">
-					<item id="5291" min="1" max="1" chance="0.2373" /> <!-- Sealed Dark Crystal Boots -->
-					<item id="5496" min="1" max="1" chance="24.7627" /> <!-- Sealed Dark Crystal Boots Lining -->
-					<item id="5296" min="1" max="1" chance="0.2373" /> <!-- Sealed Tallum Boots -->
-					<item id="5497" min="1" max="1" chance="24.7627" /> <!-- Sealed Tallum Boots Lining -->
-					<item id="5290" min="1" max="1" chance="0.2373" /> <!-- Sealed Dark Crystal Gloves -->
-					<item id="5508" min="1" max="1" chance="24.7627" /> <!-- Sealed Dark Crystal Gloves Design -->
-					<item id="5295" min="1" max="1" chance="0.2373" /> <!-- Sealed Tallum Gloves -->
-					<item id="5509" min="1" max="1" chance="24.7627" /> <!-- Sealed Tallum Gloves Design -->
+				<group chance="5.651">
+					<item id="5291" min="1" max="1" chance="0.2372" /> <!-- Sealed Dark Crystal Boots -->
+					<item id="5496" min="1" max="1" chance="24.7553" /> <!-- Sealed Dark Crystal Boots Lining -->
+					<item id="5296" min="1" max="1" chance="0.2372" /> <!-- Sealed Tallum Boots -->
+					<item id="5497" min="1" max="1" chance="24.7553" /> <!-- Sealed Tallum Boots Lining -->
+					<item id="5290" min="1" max="1" chance="0.2372" /> <!-- Sealed Dark Crystal Gloves -->
+					<item id="5508" min="1" max="1" chance="24.7553" /> <!-- Sealed Dark Crystal Gloves Design -->
+					<item id="5295" min="1" max="1" chance="0.2372" /> <!-- Sealed Tallum Gloves -->
+					<item id="5509" min="1" max="1" chance="24.7553" /> <!-- Sealed Tallum Gloves Design -->
+					<item id="10302" min="1" max="1" chance="0.03" /> <!-- Transformation Sealbook: Heretic -->
 				</group>
-				<group chance="49.70029830932617">
+				<group chance="49.7003">
 					<item id="1871" min="1" max="3" chance="40.0104" /> <!-- Charcoal -->
 					<item id="1866" min="1" max="1" chance="53.3472" /> <!-- Suede -->
 					<item id="1877" min="1" max="1" chance="3.2008" /> <!-- Adamantite Nugget -->
@@ -5098,7 +5118,6 @@
 					<item id="8741" min="1" max="1" chance="0.1852" /> <!-- Mid-Grade Life Stone - Level 70 -->
 					<item id="8751" min="1" max="1" chance="0.0185" /> <!-- High-Grade Life Stone - Level 70 -->
 					<item id="8761" min="1" max="1" chance="0.0038" /> <!-- Top-Grade Life Stone - Level 70 -->
-					<item id="10302" min="1" max="1" chance="0.0600" /> <!-- Transformation Sealbook: Heretic -->
 				</group>
 			</drop>
 			<spoil>
@@ -6735,19 +6754,19 @@
 					<item id="5288" min="1" max="1" chance="0.4271" /> <!-- Sealed Dark Crystal Gaiters -->
 					<item id="5524" min="1" max="1" chance="46.8548" /> <!-- Sealed Dark Crystal Gaiters Pattern -->
 				</group>
-				<group chance="30.7091007232666">
-					<item id="1869" min="2" max="6" chance="30.0397" /> <!-- Iron Ore -->
-					<item id="1864" min="5" max="15" chance="24.0318" /> <!-- Stem -->
-					<item id="1880" min="1" max="1" chance="12.0159" /> <!-- Steel -->
-					<item id="5550" min="1" max="1" chance="1.6021" /> <!-- Durable Metal Plate -->
-					<item id="4043" min="1" max="1" chance="4.0053" /> <!-- Asofe -->
-					<item id="4614" min="1" max="1" chance="0.1657" /> <!-- Greater Dye of STR <Str+4 Dex-4> -->
-					<item id="6037" min="9" max="27" chance="13.351" /> <!-- Waking Scroll -->
-					<item id="729" min="1" max="1" chance="0.0134" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
-					<item id="8731" min="1" max="1" chance="1.1126" /> <!-- Life Stone - Level 70 -->
-					<item id="8741" min="1" max="1" chance="0.2781" /> <!-- Mid-Grade Life Stone - Level 70 -->
-					<item id="8751" min="1" max="1" chance="0.0278" /> <!-- High-Grade Life Stone - Level 70 -->
-					<item id="8761" min="1" max="1" chance="0.0056" /> <!-- Top-Grade Life Stone - Level 70 -->
+				<group chance="26.609100341796875">
+					<item id="1869" min="2" max="6" chance="34.66830062866211" /> <!-- Iron Ore -->
+					<item id="1864" min="5" max="15" chance="27.734699249267578" /> <!-- Stem -->
+					<item id="1880" min="1" max="1" chance="13.867300033569336" /> <!-- Steel -->
+					<item id="5550" min="1" max="1" chance="1.8489999771118164" /> <!-- Durable Metal Plate -->
+					<item id="4043" min="1" max="1" chance="4.622399806976318" /> <!-- Asofe -->
+					<item id="4614" min="1" max="1" chance="0.19120000302791595" /> <!-- Greater Dye of STR <Str+4 Dex-4> -->
+					<item id="6037" min="9" max="27" chance="15.408100128173828" /> <!-- Waking Scroll -->
+					<item id="729" min="1" max="1" chance="0.01549999974668026" /> <!-- Scroll: Enchant Weapon (A-Grade) -->
+					<item id="8731" min="1" max="1" chance="1.284000039100647" /> <!-- Life Stone - Level 70 -->
+					<item id="8741" min="1" max="1" chance="0.32100000977516174" /> <!-- Mid-Grade Life Stone - Level 70 -->
+					<item id="8751" min="1" max="1" chance="0.032099999487400055" /> <!-- High-Grade Life Stone - Level 70 -->
+					<item id="8761" min="1" max="1" chance="0.006500000134110451" /> <!-- Top-Grade Life Stone - Level 70 -->
 				</group>
 			</drop>
 			<spoil>

@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Wasteland Oasis AI.
+ * Defines the artificial intelligence behavior for NPCs in the Wasteland Oasis area.<br>
+ * This {@code WastelandOasis} class handles specific interactions and movements for entities within this zone.
  * @URL https://l2central.info/essence/articles/2491.html
  * @author Mobius
  */
@@ -39,11 +40,24 @@ public class WastelandOasis extends Script
 	private static final int ARCHON_OF_DARKNESS = 22924;
 	private static final int ASSASSIN_OF_DARKNESS = 22927;
 	
+	/**
+	 * This is a private constructor for the {@code WastelandOasis} class.<br>
+	 * It initializes the script by registering specific NPC IDs.<br>
+	 * These IDs are used to handle kill events within the oasis area.
+	 */
 	private WastelandOasis()
 	{
 		addKillId(OASIS_CREATURE, ARCHON_OF_DARKNESS, ASSASSIN_OF_DARKNESS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special spawn logic for specific creatures.<br>
+	 * A new {@code Npc} may appear based on a random chance.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -66,6 +80,11 @@ public class WastelandOasis extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code WastelandOasis} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WastelandOasis();

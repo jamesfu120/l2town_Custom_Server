@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerCh
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to change a character into an awakened class.<br>
+ * This packet triggers the necessary logic to transition the {@code Player} state.
  * @author Sdw
  */
 public class RequestChangeToAwakenedClass extends ClientPacket

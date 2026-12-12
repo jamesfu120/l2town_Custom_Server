@@ -25,13 +25,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 import quests.Q00015_SweetWhispers.Q00015_SweetWhispers;
 
 /**
- * Light And Darkness (17)<br>
- * Original jython script by disKret, Skeleton & DrLecter.
- * @author nonom
+ * Light And Darkness (17)
+ * @author Mobius, Altur
  */
 public class Q00017_LightAndDarkness extends Quest
 {
@@ -45,6 +45,9 @@ public class Q00017_LightAndDarkness extends Quest
 	// Item
 	private static final int BLOOD_OF_SAINT = 7168;
 	
+	// Skill
+	private static final SkillHolder CURSED_ALTAR = new SkillHolder(4550, 1);
+	
 	public Q00017_LightAndDarkness()
 	{
 		super(17, "Light and Darkness");
@@ -56,26 +59,40 @@ public class Q00017_LightAndDarkness extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = event;
 		switch (event)
 		{
+			case "31517-01.htm":
+			{
+				final QuestState sweetWhispers = player.getQuestState(Q00015_SweetWhispers.class.getSimpleName());
+				if (!qs.isCreated() || (sweetWhispers == null) || !sweetWhispers.isCompleted())
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "31517-02.html":
 			{
-				if (player.getLevel() >= 61)
+				final QuestState sweetWhispers = player.getQuestState(Q00015_SweetWhispers.class.getSimpleName());
+				if (!qs.isCreated() || (sweetWhispers == null) || !sweetWhispers.isCompleted())
 				{
-					qs.startQuest();
-					giveItems(player, BLOOD_OF_SAINT, 4);
+					return null;
 				}
-				else
+				
+				if (player.getLevel() < 61)
 				{
-					htmltext = "31517-02a.html";
+					return "31517-02a.html";
 				}
+				
+				qs.startQuest();
+				giveItems(player, BLOOD_OF_SAINT, 4);
 				break;
 			}
 			case "31508-02.html":
@@ -85,12 +102,24 @@ public class Q00017_LightAndDarkness extends Quest
 			{
 				final int cond = qs.getCond();
 				final int npcId = Integer.parseInt(event.replace("-02.html", ""));
-				if ((cond == (npcId - 31507)) && hasQuestItems(player, BLOOD_OF_SAINT))
+				if (cond != (npcId - 31507))
 				{
-					htmltext = npcId + "-01.html";
+					return null;
+				}
+				
+				if (hasQuestItems(player, BLOOD_OF_SAINT))
+				{
 					takeItems(player, BLOOD_OF_SAINT, 1);
 					qs.setCond(cond + 1, true);
+					npc.setTarget(npc);
+					npc.doCast(CURSED_ALTAR.getSkill());
+					htmltext = npcId + "-01.html";
 				}
+				break;
+			}
+			default:
+			{
+				htmltext = null;
 				break;
 			}
 		}
@@ -112,21 +141,37 @@ public class Q00017_LightAndDarkness extends Quest
 			}
 			case State.CREATED:
 			{
-				final QuestState qs2 = player.getQuestState(Q00015_SweetWhispers.class.getSimpleName());
-				htmltext = ((qs2 != null) && qs2.isCompleted()) ? "31517-00.htm" : "31517-06.html";
+				if (npc.getId() == HIERARCH)
+				{
+					final QuestState qs2 = player.getQuestState(Q00015_SweetWhispers.class.getSimpleName());
+					if ((qs2 != null) && qs2.isCompleted())
+					{
+						htmltext = (player.getLevel() >= 61) ? "31517-00.htm" : "31517-02a.html";
+					}
+				}
 				break;
 			}
 			case State.STARTED:
 			{
 				final long blood = getQuestItemsCount(player, BLOOD_OF_SAINT);
+				final int cond = qs.getCond();
 				final int npcId = npc.getId();
 				switch (npcId)
 				{
 					case HIERARCH:
 					{
-						if (qs.getCond() < 5)
+						if (cond < 5)
 						{
-							htmltext = (blood >= 5) ? "31517-05.html" : "31517-04.html";
+							// Retail counts the altars already visited towards the four vials handed out, so a player who lost one can never reach five and is thrown out of the order.
+							if ((cond + blood) >= 5)
+							{
+								htmltext = "31517-04.html";
+							}
+							else
+							{
+								qs.exitQuest(true, true);
+								htmltext = "31517-05.html";
+							}
 						}
 						else
 						{
@@ -141,11 +186,11 @@ public class Q00017_LightAndDarkness extends Quest
 					case SAINT_ALTAR_3:
 					case SAINT_ALTAR_4:
 					{
-						if ((npcId - 31507) == qs.getCond())
+						if (cond == (npcId - 31507))
 						{
 							htmltext = npcId + ((blood > 0) ? "-00.html" : "-02.html");
 						}
-						else if (qs.getCond() > (npcId - 31507))
+						else if (cond == (npcId - 31506))
 						{
 							htmltext = npcId + "-03.html";
 						}

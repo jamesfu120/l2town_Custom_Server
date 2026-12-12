@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00402_PathOfTheHumanKnight;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Human Knight (402)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00402_PathOfTheHumanKnight extends Quest
 {
@@ -115,44 +119,44 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					{
 						if (hasQuestItems(player, SWORD_OF_RITUAL))
 						{
-							htmltext = "30417-04.htm";
+							htmltext = "sir_karrel_vasper_q0402_04.htm";
 						}
 						else
 						{
-							htmltext = "30417-05.htm";
+							htmltext = "sir_karrel_vasper_q0402_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30417-02.htm";
+						htmltext = "sir_karrel_vasper_q0402_02.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.KNIGHT)
 				{
-					htmltext = "30417-02a.htm";
+					htmltext = "sir_karrel_vasper_q0402_02a.htm";
 				}
 				else
 				{
-					htmltext = "30417-03.htm";
+					htmltext = "sir_karrel_vasper_q0402_03.htm";
 				}
 				break;
 			}
-			case "30417-08.htm":
+			case "sir_karrel_vasper_q0402_08.htm":
 			{
 				qs.startQuest();
 				giveItems(player, SQUIRES_MARK, 1);
 				htmltext = event;
 				break;
 			}
-			case "30289-02.html":
-			case "30417-06.html":
-			case "30417-07.htm":
-			case "30417-15.html":
+			case "bishop_raimund_q0402_02.html":
+			case "sir_karrel_vasper_q0402_06.html":
+			case "sir_karrel_vasper_q0402_07.htm":
+			case "sir_karrel_vasper_q0402_15.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30417-13.html":
+			case "sir_karrel_vasper_q0402_13.html":
 			{
 				if (hasQuestItems(player, SQUIRES_MARK) && ((CoinCount) == 3))
 				{
@@ -179,7 +183,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				}
 				break;
 			}
-			case "30417-14.html":
+			case "sir_karrel_vasper_q0402_14.html":
 			{
 				if (hasQuestItems(player, SQUIRES_MARK) && ((CoinCount) > 3) && ((CoinCount) < 6))
 				{
@@ -206,37 +210,37 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				}
 				break;
 			}
-			case "30031-02.html":
+			case "quilt_q0402_02.html":
 			{
 				giveItems(player, EINHASADS_3RD_TEMPLE_BADGE, 1);
 				htmltext = event;
 				break;
 			}
-			case "30037-02.html":
+			case "levian_q0402_02.html":
 			{
 				giveItems(player, EINHASADS_2ND_TEMPLE_BADGE, 1);
 				htmltext = event;
 				break;
 			}
-			case "30289-03.html":
+			case "bishop_raimund_q0402_03.html":
 			{
 				giveItems(player, EINHASADS_1ST_TEMPLE_BADGE, 1);
 				htmltext = event;
 				break;
 			}
-			case "30039-02.html":
+			case "gilbert_q0402_02.html":
 			{
 				giveItems(player, GLUDIO_GUARDS_3RD_BADGE, 1);
 				htmltext = event;
 				break;
 			}
-			case "30379-02.html":
+			case "captain_bezique_q0402_02.html":
 			{
 				giveItems(player, GLUDIO_GUARDS_2ND_BADGE, 1);
 				htmltext = event;
 				break;
 			}
-			case "30332-02.html":
+			case "captain_bathia_q0402_02.html":
 			{
 				giveItems(player, GLUDIO_GUARDS_1ST_BADGE, 1);
 				htmltext = event;
@@ -248,120 +252,6 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			switch (npc.getId())
-			{
-				case LANGK_LIZARDMAN_WARRIOR:
-				case LANGK_LIZARDMAN_SCOUT:
-				case LANGK_LIZARDMAN:
-				{
-					if (hasQuestItems(killer, EINHASADS_2ND_TEMPLE_BADGE) && (getQuestItemsCount(killer, LIZARDMANS_TOTEM) < 20) && (getRandom(10) < 5))
-					{
-						giveItems(killer, LIZARDMANS_TOTEM, 1);
-						if (getQuestItemsCount(killer, LIZARDMANS_TOTEM) == 20)
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case VENOMOUS_SPIDER:
-				case ARACHNID_TRACKER:
-				case ARACHNID_PREDATOR:
-				{
-					if (hasQuestItems(killer, GLUDIO_GUARDS_2ND_BADGE) && (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) < 20))
-					{
-						giveItems(killer, VENOMOUS_SPIDERS_LEG, 1);
-						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) == 20)
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case GIANT_SPIDER:
-				case TALON_SPIDER:
-				case BLADE_SPIDER:
-				{
-					if (hasQuestItems(killer, GLUDIO_GUARDS_3RD_BADGE) && (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) < 20) && (getRandom(10) < 4))
-					{
-						giveItems(killer, GIANT_SPIDERS_HUSK, 1);
-						if (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) == 20)
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case SILENT_HORROR:
-				{
-					if (hasQuestItems(killer, EINHASADS_3RD_TEMPLE_BADGE) && (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) < 10) && (getRandom(10) < 4))
-					{
-						giveItems(killer, SKULL_OF_SILENT_HORROR, 1);
-						if (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) == 10)
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case BUGBEAR_RAIDER:
-				{
-					if (hasQuestItems(killer, GLUDIO_GUARDS_1ST_BADGE) && (getQuestItemsCount(killer, BUGBEAR_NECKLACE) < 10))
-					{
-						giveItems(killer, BUGBEAR_NECKLACE, 1);
-						if (getQuestItemsCount(killer, BUGBEAR_NECKLACE) == 10)
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-				case UNDEAD_PRIEST:
-				{
-					if (hasQuestItems(killer, EINHASADS_1ST_TEMPLE_BADGE) && (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) < 12) && (getRandom(10) < 5))
-					{
-						giveItems(killer, EINHASAD_CRUCIFIX, 1);
-						if (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) == 12)
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-						else
-						{
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
-					}
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -370,7 +260,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 		{
 			if (npc.getId() == SIR_KLAUS_VASPER)
 			{
-				htmltext = "30417-01.htm";
+				htmltext = "sir_karrel_vasper_q0402_01.htm";
 			}
 		}
 		else if (qs.isStarted())
@@ -384,15 +274,15 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 					{
 						if ((CoinCount) < 3)
 						{
-							htmltext = "30417-09.html";
+							htmltext = "sir_karrel_vasper_q0402_09.html";
 						}
 						else if ((CoinCount) == 3)
 						{
-							htmltext = "30417-10.html";
+							htmltext = "sir_karrel_vasper_q0402_10.html";
 						}
 						else if (((CoinCount) > 3) && ((CoinCount) < 6))
 						{
-							htmltext = "30417-11.html";
+							htmltext = "sir_karrel_vasper_q0402_11.html";
 						}
 						else
 						{
@@ -415,7 +305,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 							
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
-							htmltext = "30417-12.html";
+							htmltext = "sir_karrel_vasper_q0402_12.html";
 						}
 					}
 					break;
@@ -424,25 +314,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK) && !hasAtLeastOneQuestItem(player, EINHASADS_3RD_TEMPLE_BADGE, COIN_OF_LORDS6))
 					{
-						htmltext = "30031-01.html";
+						htmltext = "quilt_q0402_01.html";
 					}
 					else if (hasQuestItems(player, EINHASADS_3RD_TEMPLE_BADGE))
 					{
 						if (getQuestItemsCount(player, SKULL_OF_SILENT_HORROR) < 10)
 						{
-							htmltext = "30031-03.html";
+							htmltext = "quilt_q0402_03.html";
 						}
 						else
 						{
 							giveItems(player, COIN_OF_LORDS6, 1);
-							takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, 1);
+							takeItems(player, EINHASADS_3RD_TEMPLE_BADGE, -1);
 							takeItems(player, SKULL_OF_SILENT_HORROR, -1);
-							htmltext = "30031-04.html";
+							htmltext = "quilt_q0402_04.html";
 						}
 					}
 					else if (hasQuestItems(player, COIN_OF_LORDS6))
 					{
-						htmltext = "30031-05.html";
+						htmltext = "quilt_q0402_05.html";
 					}
 					break;
 				}
@@ -450,25 +340,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK) && !hasAtLeastOneQuestItem(player, EINHASADS_2ND_TEMPLE_BADGE, COIN_OF_LORDS4))
 					{
-						htmltext = "30037-01.html";
+						htmltext = "levian_q0402_01.html";
 					}
 					else if (hasQuestItems(player, EINHASADS_2ND_TEMPLE_BADGE))
 					{
 						if (getQuestItemsCount(player, LIZARDMANS_TOTEM) < 20)
 						{
-							htmltext = "30037-03.html";
+							htmltext = "levian_q0402_03.html";
 						}
 						else
 						{
 							giveItems(player, COIN_OF_LORDS4, 1);
-							takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, 1);
+							takeItems(player, EINHASADS_2ND_TEMPLE_BADGE, -1);
 							takeItems(player, LIZARDMANS_TOTEM, -1);
-							htmltext = "30037-04.html";
+							htmltext = "levian_q0402_04.html";
 						}
 					}
 					else if (hasQuestItems(player, COIN_OF_LORDS4))
 					{
-						htmltext = "30037-05.html";
+						htmltext = "levian_q0402_05.html";
 					}
 					break;
 				}
@@ -476,25 +366,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK) && !hasAtLeastOneQuestItem(player, EINHASADS_1ST_TEMPLE_BADGE, COIN_OF_LORDS2))
 					{
-						htmltext = "30289-01.html";
+						htmltext = "bishop_raimund_q0402_01.html";
 					}
 					else if (hasQuestItems(player, EINHASADS_1ST_TEMPLE_BADGE))
 					{
 						if (getQuestItemsCount(player, EINHASAD_CRUCIFIX) < 12)
 						{
-							htmltext = "30289-04.html";
+							htmltext = "bishop_raimund_q0402_04.html";
 						}
 						else
 						{
 							giveItems(player, COIN_OF_LORDS2, 1);
-							takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, 1);
+							takeItems(player, EINHASADS_1ST_TEMPLE_BADGE, -1);
 							takeItems(player, EINHASAD_CRUCIFIX, -1);
-							htmltext = "30289-05.html";
+							htmltext = "bishop_raimund_q0402_05.html";
 						}
 					}
 					else if (hasQuestItems(player, COIN_OF_LORDS2))
 					{
-						htmltext = "30289-06.html";
+						htmltext = "bishop_raimund_q0402_06.html";
 					}
 					break;
 				}
@@ -502,25 +392,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK) && !hasAtLeastOneQuestItem(player, GLUDIO_GUARDS_3RD_BADGE, COIN_OF_LORDS5))
 					{
-						htmltext = "30039-01.html";
+						htmltext = "gilbert_q0402_01.html";
 					}
 					else if (hasQuestItems(player, GLUDIO_GUARDS_3RD_BADGE))
 					{
 						if (getQuestItemsCount(player, GIANT_SPIDERS_HUSK) < 20)
 						{
-							htmltext = "30039-03.html";
+							htmltext = "gilbert_q0402_03.html";
 						}
 						else
 						{
 							giveItems(player, COIN_OF_LORDS5, 1);
-							takeItems(player, GLUDIO_GUARDS_3RD_BADGE, 1);
+							takeItems(player, GLUDIO_GUARDS_3RD_BADGE, -1);
 							takeItems(player, GIANT_SPIDERS_HUSK, -1);
-							htmltext = "30039-04.html";
+							htmltext = "gilbert_q0402_04.html";
 						}
 					}
 					else if (hasQuestItems(player, COIN_OF_LORDS5))
 					{
-						htmltext = "30039-05.html";
+						htmltext = "gilbert_q0402_05.html";
 					}
 					break;
 				}
@@ -528,25 +418,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK) && !hasAtLeastOneQuestItem(player, GLUDIO_GUARDS_2ND_BADGE, COIN_OF_LORDS3))
 					{
-						htmltext = "30379-01.html";
+						htmltext = "captain_bezique_q0402_01.html";
 					}
 					else if (hasQuestItems(player, GLUDIO_GUARDS_2ND_BADGE))
 					{
 						if (getQuestItemsCount(player, VENOMOUS_SPIDERS_LEG) < 20)
 						{
-							htmltext = "30379-03.html";
+							htmltext = "captain_bezique_q0402_03.html";
 						}
 						else
 						{
 							giveItems(player, COIN_OF_LORDS3, 1);
-							takeItems(player, GLUDIO_GUARDS_2ND_BADGE, 1);
+							takeItems(player, GLUDIO_GUARDS_2ND_BADGE, -1);
 							takeItems(player, VENOMOUS_SPIDERS_LEG, -1);
-							htmltext = "30379-04.html";
+							htmltext = "captain_bezique_q0402_04.html";
 						}
 					}
 					else if (hasQuestItems(player, COIN_OF_LORDS3))
 					{
-						htmltext = "30379-05.html";
+						htmltext = "captain_bezique_q0402_05.html";
 					}
 					break;
 				}
@@ -554,25 +444,25 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK) && !hasAtLeastOneQuestItem(player, GLUDIO_GUARDS_1ST_BADGE, COIN_OF_LORDS1))
 					{
-						htmltext = "30332-01.html";
+						htmltext = "captain_bathia_q0402_01.html";
 					}
 					else if (hasQuestItems(player, GLUDIO_GUARDS_1ST_BADGE))
 					{
 						if (getQuestItemsCount(player, BUGBEAR_NECKLACE) < 10)
 						{
-							htmltext = "30332-03.html";
+							htmltext = "captain_bathia_q0402_03.html";
 						}
 						else
 						{
 							giveItems(player, COIN_OF_LORDS1, 1);
-							takeItems(player, GLUDIO_GUARDS_1ST_BADGE, 1);
+							takeItems(player, GLUDIO_GUARDS_1ST_BADGE, -1);
 							takeItems(player, BUGBEAR_NECKLACE, -1);
-							htmltext = "30332-04.html";
+							htmltext = "captain_bathia_q0402_04.html";
 						}
 					}
 					else if (hasQuestItems(player, COIN_OF_LORDS1))
 					{
-						htmltext = "30332-05.html";
+						htmltext = "captain_bathia_q0402_05.html";
 					}
 					break;
 				}
@@ -580,7 +470,7 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 				{
 					if (hasQuestItems(player, SQUIRES_MARK))
 					{
-						htmltext = "30653-01.html";
+						htmltext = "sir_aron_tanford_q0402_01.html";
 					}
 					break;
 				}
@@ -588,5 +478,119 @@ public class Q00402_PathOfTheHumanKnight extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			switch (npc.getId())
+			{
+				case LANGK_LIZARDMAN_WARRIOR:
+				case LANGK_LIZARDMAN_SCOUT:
+				case LANGK_LIZARDMAN:
+				{
+					if (hasQuestItems(killer, EINHASADS_2ND_TEMPLE_BADGE) && (getQuestItemsCount(killer, LIZARDMANS_TOTEM) < 20) && (getRandom(10) < 5))
+					{
+						giveItems(killer, LIZARDMANS_TOTEM, 1);
+						if (getQuestItemsCount(killer, LIZARDMANS_TOTEM) >= 20)
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case VENOMOUS_SPIDER:
+				case ARACHNID_TRACKER:
+				case ARACHNID_PREDATOR:
+				{
+					if (hasQuestItems(killer, GLUDIO_GUARDS_2ND_BADGE) && (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) < 20))
+					{
+						giveItems(killer, VENOMOUS_SPIDERS_LEG, 1);
+						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) >= 20)
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case GIANT_SPIDER:
+				case TALON_SPIDER:
+				case BLADE_SPIDER:
+				{
+					if (hasQuestItems(killer, GLUDIO_GUARDS_3RD_BADGE) && (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) < 20) && (getRandom(10) < 4))
+					{
+						giveItems(killer, GIANT_SPIDERS_HUSK, 1);
+						if (getQuestItemsCount(killer, GIANT_SPIDERS_HUSK) >= 20)
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case SILENT_HORROR:
+				{
+					if (hasQuestItems(killer, EINHASADS_3RD_TEMPLE_BADGE) && (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) < 10) && (getRandom(10) < 4))
+					{
+						giveItems(killer, SKULL_OF_SILENT_HORROR, 1);
+						if (getQuestItemsCount(killer, SKULL_OF_SILENT_HORROR) >= 10)
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case BUGBEAR_RAIDER:
+				{
+					if (hasQuestItems(killer, GLUDIO_GUARDS_1ST_BADGE) && (getQuestItemsCount(killer, BUGBEAR_NECKLACE) < 10))
+					{
+						giveItems(killer, BUGBEAR_NECKLACE, 1);
+						if (getQuestItemsCount(killer, BUGBEAR_NECKLACE) >= 10)
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+				case UNDEAD_PRIEST:
+				{
+					if (hasQuestItems(killer, EINHASADS_1ST_TEMPLE_BADGE) && (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) < 12) && (getRandom(10) < 5))
+					{
+						giveItems(killer, EINHASAD_CRUCIFIX, 1);
+						if (getQuestItemsCount(killer, EINHASAD_CRUCIFIX) >= 12)
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+						else
+						{
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						}
+					}
+					break;
+				}
+			}
+		}
 	}
 }

@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client that a player's time in a hunting zone has expired.<br>
+ * It is used to handle the transition when a player must leave a specific area due to a timeout.
  * @author dontknowdontcare
  */
 public class TimedHuntingZoneExit extends ServerPacket
 {
 	private final int _zoneId;
 	
+	/**
+	 * Creates a new {@code TimedHuntingZoneExit} packet.<br>
+	 * This packet informs the client about an exit from a specific hunting zone.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 */
 	public TimedHuntingZoneExit(int zoneId)
 	{
 		_zoneId = zoneId;

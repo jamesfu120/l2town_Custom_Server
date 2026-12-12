@@ -27,10 +27,17 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Manages the logic for reducing a player's level within the game.<br>
+ * This {@code DelevelManager} handles the necessary calculations and state changes when a character is deleveled.
  * @author Mobius
  */
 public class DelevelManager extends Script
 {
+	/**
+	 * Private constructor for the {@code DelevelManager} class.<br>
+	 * This constructor initializes the required NPC IDs and talk IDs from the configuration.<br>
+	 * It prevents other classes from creating new instances of this manager.
+	 */
 	private DelevelManager()
 	{
 		addStartNpc(DelevelManagerConfig.DELEVEL_MANAGER_NPCID);
@@ -38,6 +45,15 @@ public class DelevelManager extends Script
 		addFirstTalkId(DelevelManagerConfig.DELEVEL_MANAGER_NPCID);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code DelevelManager}.<br>
+	 * It checks if the player meets the requirements to decrease their level.<br>
+	 * The method processes the "delevel" event and returns a response message.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} that initiated the event.
+	 * @param player The {@code Player} who is interacting with the system.
+	 * @return A {@code String} containing the HTML file path or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -50,7 +66,8 @@ public class DelevelManager extends Script
 		{
 			case "delevel":
 			{
-				if (player.getLevel() <= DelevelManagerConfig.DELEVEL_MANAGER_MINIMUM_DELEVEL)
+				final int playerLevel = player.getLevel();
+				if (playerLevel <= DelevelManagerConfig.DELEVEL_MANAGER_MINIMUM_DELEVEL)
 				{
 					return "1002000-2.htm";
 				}
@@ -58,7 +75,7 @@ public class DelevelManager extends Script
 				if (getQuestItemsCount(player, DelevelManagerConfig.DELEVEL_MANAGER_ITEMID) >= DelevelManagerConfig.DELEVEL_MANAGER_ITEMCOUNT)
 				{
 					takeItems(player, DelevelManagerConfig.DELEVEL_MANAGER_ITEMID, DelevelManagerConfig.DELEVEL_MANAGER_ITEMCOUNT);
-					player.getStat().removeExpAndSp((player.getExp() - ExperienceData.getInstance().getExpForLevel(player.getLevel() - 1)), 0);
+					player.getStat().removeExpAndSp((player.getExp() - ExperienceData.getInstance().getExpForLevel(playerLevel - 1)), 0);
 					player.broadcastUserInfo();
 					return "1002000.htm";
 				}
@@ -70,12 +87,24 @@ public class DelevelManager extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which dialog file to show first.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "1002000.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code DelevelManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DelevelManager();

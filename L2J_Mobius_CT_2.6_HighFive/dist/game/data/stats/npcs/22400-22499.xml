@@ -237,6 +237,7 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
@@ -245,6 +246,7 @@
 			<param name="Threshold_Level_Min" value="0" />
 			<param name="Threshold_Level_Max" value="0" />
 			<param name="FieldCycle_Quantity" value="0" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="4" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5299" level="4" /> <!-- NPC(party) - Physical Range Close Range Attack - Dark -->
 		</parameters>
@@ -313,6 +315,9 @@
 					<item id="14169" min="1" max="1" chance="0.0042" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="1.3939" /> <!-- Holy Stone -->
 					<item id="1345" min="40" max="120" chance="29.0396" /> <!-- Shining Arrow -->
+				</group>
+				<group chance="54.36000061035156">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -409,6 +414,9 @@
 					<item id="6871" min="1" max="1" chance="2.0485" /> <!-- Recipe: Sealed Draconic Leather Helmet (60%) -->
 					<item id="9551" min="1" max="1" chance="13.2003" /> <!-- Holy Stone -->
 					<item id="1344" min="2100" max="6300" chance="9.8216" /> <!-- Mithril Arrow -->
+				</group>
+				<group chance="63.90999984741211">
+					<item id="9599" min="4" max="12" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -507,6 +515,9 @@
 					<item id="9630" min="1" max="1" chance="1.9107" /> <!-- Orichalcum -->
 					<item id="9629" min="1" max="1" chance="1.5784" /> <!-- Adamantine -->
 					<item id="9551" min="1" max="1" chance="2.9044" /> <!-- Holy Stone -->
+				</group>
+				<group chance="38.47999954223633">
+					<item id="9599" min="1" max="3" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -607,6 +618,9 @@
 					<item id="959" min="1" max="1" chance="0.0154" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="60" max="180" chance="42.6399" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="33.83000183105469">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10398" min="1" max="1" chance="1.1307" /> <!-- Icarus Disperser Piece -->
@@ -706,6 +720,9 @@
 					<item id="9551" min="1" max="1" chance="5.3636" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.2682" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="1345" min="280" max="840" chance="15.963" /> <!-- Shining Arrow -->
+				</group>
+				<group chance="58.83000183105469">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -809,6 +826,9 @@
 					<item id="9630" min="1" max="1" chance="3.854" /> <!-- Orichalcum -->
 					<item id="9629" min="1" max="1" chance="3.1837" /> <!-- Adamantine -->
 					<item id="9551" min="1" max="1" chance="5.858" /> <!-- Holy Stone -->
+				</group>
+				<group chance="53.97999954223633">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -926,6 +946,9 @@
 					<item id="9551" min="1" max="1" chance="9.0767" /> <!-- Holy Stone -->
 					<item id="959" min="1" max="1" chance="0.0455" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 				</group>
+				<group chance="81.18000030517578">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15645" min="1" max="1" chance="16.8991" /> <!-- Sealed Moirai Helmet Piece -->
@@ -1030,6 +1053,9 @@
 					<item id="9551" min="1" max="1" chance="15.3131" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.7656" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="71.5199966430664">
+					<item id="9599" min="4" max="12" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15772" min="1" max="1" chance="76.9024" /> <!-- Sealed Moirai Ring Gem -->
@@ -1130,6 +1156,9 @@
 					<item id="4044" min="1" max="1" chance="37.4421" /> <!-- Thons -->
 					<item id="6901" min="1" max="1" chance="1.1233" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="8.986" /> <!-- Holy Stone -->
+				</group>
+				<group chance="55.33000183105469">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -1238,6 +1267,9 @@
 					<item id="959" min="1" max="1" chance="0.1315" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="26.2901" /> <!-- Holy Stone -->
 				</group>
+				<group chance="76.47000122070312">
+					<item id="9599" min="6" max="20" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6699" min="1" max="9" chance="84.4475" /> <!-- Sealed Tateossian Ring Gem -->
@@ -1331,6 +1363,9 @@
 					<item id="14169" min="1" max="1" chance="0.0168" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="5.5888" /> <!-- Holy Stone -->
 				</group>
+				<group chance="97.55999755859375">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="1876" min="1" max="33" chance="89.4743" /> <!-- Mithril Ore -->
@@ -1411,6 +1446,9 @@
 					<item id="6901" min="1" max="1" chance="1.1145" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="8.9161" /> <!-- Holy Stone -->
 				</group>
+				<group chance="75.88999938964844">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6701" min="1" max="1" chance="31.4955" /> <!-- Sealed Imperial Crusader Breastplate Part -->
@@ -1436,10 +1474,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5390" level="5" /> <!-- NPC(party) -Magic Range Long Range DD - Holy -->
 			<skill name="Skill02_ID" id="5391" level="5" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
 			<skill name="MagicAfterTeleport01" id="5389" level="2" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
@@ -1506,6 +1546,9 @@
 					<item id="9629" min="1" max="1" chance="5.8671" /> <!-- Adamantine -->
 					<item id="959" min="1" max="1" chance="0.054" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="10.7954" /> <!-- Holy Stone -->
+				</group>
+				<group chance="59.790000915527344">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -1625,8 +1668,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Probablity" value="2000" />
 			<param name="Skill03_Type" value="2" />
 			<param name="Skill03_Check_Dist" value="1" />
@@ -1813,8 +1858,10 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="150" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="10" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4160" level="10" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -2061,6 +2108,9 @@
 					<item id="9551" min="1" max="1" chance="1.4082" /> <!-- Holy Stone -->
 					<item id="1345" min="40" max="120" chance="29.3374" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="61.66999816894531">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6689" min="1" max="1" chance="2.5489" /> <!-- Basalt Battlehammer Head -->
@@ -2095,7 +2145,9 @@
 				<npc id="22430" count="1" respawnTime="0" weightPoint="1" /> <!-- Slave of Gluttony -->
 			</minions>
 			<param name="Skill01_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<param name="Skill02_Type" value="2" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 			<skill name="Skill02_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
@@ -2160,6 +2212,9 @@
 					<item id="960" min="1" max="1" chance="0.296" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="1345" min="300" max="900" chance="16.4417" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="46.88999938964844">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10405" min="1" max="1" chance="1.1716" /> <!-- Icarus Spitter Piece -->
@@ -2184,6 +2239,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5519" level="1" /> <!-- Chain Buff - Power Up -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2244,6 +2300,9 @@
 					<item id="9551" min="1" max="1" chance="1.6848" /> <!-- Holy Stone -->
 					<item id="1345" min="60" max="180" chance="23.4004" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10397" min="1" max="1" chance="0.1994" /> <!-- Icarus Sawsword Piece -->
@@ -2271,6 +2330,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5520" level="1" /> <!-- Chain Buff - Vampiric Shield -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2332,6 +2392,9 @@
 					<item id="9551" min="1" max="1" chance="2.4021" /> <!-- Holy Stone -->
 					<item id="959" min="1" max="1" chance="0.0122" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10400" min="1" max="1" chance="0.4638" /> <!-- Icarus Heavy Arms Piece -->
@@ -2355,6 +2418,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5521" level="1" /> <!-- Chain Buff - Critical Sense -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2417,6 +2481,9 @@
 					<item id="960" min="1" max="1" chance="0.04" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="1345" min="10" max="30" chance="66.6619" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10404" min="1" max="1" chance="0.2783" /> <!-- Icarus Hall Piece -->
@@ -2443,6 +2510,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="use_skill" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 		</parameters>
 		<race>UNDEAD</race>
@@ -2504,6 +2572,9 @@
 					<item id="14169" min="1" max="1" chance="0.0047" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="9551" min="1" max="1" chance="1.5676" /> <!-- Holy Stone -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="10403" min="1" max="1" chance="0.3478" /> <!-- Icarus Hand Piece -->
@@ -2529,6 +2600,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="2" />
 			<param name="use_skill" value="2" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2591,6 +2663,9 @@
 					<item id="959" min="1" max="1" chance="0.0084" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="60" max="180" chance="23.3985" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15772" min="1" max="1" chance="7.4848" /> <!-- Sealed Moirai Ring Gem -->
@@ -2617,6 +2692,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5524" level="1" /> <!-- Chain Buff - Resistance to Bow and Magic attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2681,6 +2757,9 @@
 					<item id="960" min="1" max="1" chance="0.0704" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 					<item id="1345" min="40" max="120" chance="29.3374" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15654" min="1" max="1" chance="2.2362" /> <!-- Sealed Moirai Gauntlet Piece -->
@@ -2714,6 +2793,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5525" level="1" /> <!-- Chain Buff - Resistance to Melee Attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2773,6 +2853,9 @@
 					<item id="9629" min="1" max="1" chance="1.5784" /> <!-- Adamantine -->
 					<item id="9551" min="1" max="1" chance="2.9044" /> <!-- Holy Stone -->
 				</group>
+				<group chance="55.689998626708984">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15645" min="1" max="1" chance="1.9323" /> <!-- Sealed Moirai Helmet Piece -->
@@ -2814,8 +2897,10 @@
 				<npc id="22438" count="1" respawnTime="0" weightPoint="1" /> <!-- Slave of Gluttony -->
 			</minions>
 			<param name="Skill01_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<param name="Skill02_Type" value="2" />
 			<param name="mode" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 			<skill name="Skill02_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
@@ -2881,6 +2966,9 @@
 					<item id="9551" min="1" max="1" chance="7.6984" /> <!-- Holy Stone -->
 					<item id="959" min="1" max="1" chance="0.0385" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 				</group>
+				<group chance="53.599998474121094">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15649" min="1" max="1" chance="20.1187" /> <!-- Sealed Moirai Leather Breastplate Piece -->
@@ -2905,6 +2993,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5519" level="1" /> <!-- Chain Buff - Power Up -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2967,6 +3056,9 @@
 					<item id="9551" min="1" max="1" chance="0.7264" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.0364" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15652" min="1" max="1" chance="4.9141" /> <!-- Sealed Moirai Leather Legging Piece -->
@@ -2991,6 +3083,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5520" level="1" /> <!-- Chain Buff - Vampiric Shield -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3051,6 +3144,9 @@
 					<item id="4041" min="1" max="1" chance="1.7846" /> <!-- Mold Hardener -->
 					<item id="9551" min="1" max="1" chance="1.642" /> <!-- Holy Stone -->
 				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15772" min="1" max="1" chance="6.5069" /> <!-- Sealed Moirai Ring Gem -->
@@ -3078,6 +3174,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5521" level="1" /> <!-- Chain Buff - Critical Sense -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3140,6 +3237,9 @@
 					<item id="959" min="1" max="1" chance="0.0067" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="50" max="150" chance="22.462" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15654" min="1" max="1" chance="1.944" /> <!-- Sealed Moirai Gauntlet Piece -->
@@ -3175,6 +3275,7 @@
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="mode" value="1" />
 			<param name="use_skill" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 		</parameters>
 		<race>UNDEAD</race>
@@ -3232,6 +3333,9 @@
 					<item id="9551" min="1" max="1" chance="2.4448" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.1223" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15650" min="1" max="1" chance="3.0289" /> <!-- Sealed Moirai Tunic Piece -->
@@ -3257,6 +3361,7 @@
 			<param name="Skill01_Type" value="2" />
 			<param name="mode" value="1" />
 			<param name="use_skill" value="2" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3313,6 +3418,9 @@
 					<item id="4044" min="1" max="1" chance="5.1975" /> <!-- Thons -->
 					<item id="9551" min="1" max="1" chance="1.2474" /> <!-- Holy Stone -->
 				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15648" min="1" max="1" chance="2.2384" /> <!-- Sealed Moirai Breastplate Piece -->
@@ -3337,6 +3445,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5524" level="1" /> <!-- Chain Buff - Resistance to Bow and Magic attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3396,6 +3505,9 @@
 					<item id="959" min="1" max="1" chance="0.0051" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="1345" min="40" max="120" chance="21.1495" /> <!-- Shining Arrow -->
 				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="15651" min="1" max="1" chance="3.7515" /> <!-- Sealed Moirai Gaiter Piece -->
@@ -3420,6 +3532,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5525" level="1" /> <!-- Chain Buff - Resistance to Melee Attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3475,6 +3588,9 @@
 					<item id="9630" min="1" max="1" chance="1.6084" /> <!-- Orichalcum -->
 					<item id="9551" min="1" max="1" chance="2.4448" /> <!-- Holy Stone -->
 					<item id="960" min="1" max="1" chance="0.1223" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+				</group>
+				<group chance="48.40999984741211">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3567,6 +3683,9 @@
 					<item id="14168" min="1" max="1" chance="0.1236" /> <!-- High-Grade Life Stone - Level 84 -->
 					<item id="14169" min="1" max="1" chance="0.0247" /> <!-- Top-Grade Life Stone - Level 84 -->
 					<item id="1345" min="240" max="720" chance="28.4721" /> <!-- Shining Arrow -->
+				</group>
+				<group chance="88.97000122070312">
+					<item id="9599" min="4" max="8" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -3661,6 +3780,9 @@
 					<item id="959" min="1" max="1" chance="0.0754" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
 					<item id="9551" min="1" max="1" chance="15.0799" /> <!-- Holy Stone -->
 				</group>
+				<group chance="68.66999816894531">
+					<item id="9599" min="4" max="12" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="4040" min="1" max="5" chance="71.3725" /> <!-- Mold Lubricant -->
@@ -3750,6 +3872,9 @@
 					<item id="14168" min="1" max="1" chance="0.1361" /> <!-- High-Grade Life Stone - Level 84 -->
 					<item id="14169" min="1" max="1" chance="0.0271" /> <!-- Top-Grade Life Stone - Level 84 -->
 				</group>
+				<group chance="74.81999969482422">
+					<item id="9599" min="3" max="9" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="6901" min="1" max="1" chance="8.749" /> <!-- Recipe: Shining Arrow (100%) -->
@@ -3834,6 +3959,9 @@
 					<item id="4042" min="1" max="1" chance="13.6876" /> <!-- Enria -->
 					<item id="6901" min="1" max="1" chance="0.8213" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="6.57" /> <!-- Holy Stone -->
+				</group>
+				<group chance="66.04000091552734">
+					<item id="9599" min="2" max="6" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -4327,6 +4455,9 @@
 					<item id="4044" min="5" max="15" chance="15.0288" /> <!-- Thons -->
 					<item id="960" min="1" max="1" chance="1.8034" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
+				<group chance="87.04000091552734">
+					<item id="9599" min="6" max="20" chance="100" /> <!-- Ancient Tome of the Demon -->
+				</group>
 			</drop>
 			<spoil>
 				<item id="1889" min="1" max="31" chance="91.8806" /> <!-- Compound Braid -->
@@ -4359,10 +4490,12 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill02_Probablity" value="10000" />
 			<param name="Skill03_Type" value="2" />
 			<skill name="Skill01_ID" id="5329" level="5" /> <!-- NPC(party) -Magic Range Long Range DD - Holy -->
 			<skill name="Skill02_ID" id="5330" level="5" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
@@ -4430,6 +4563,9 @@
 					<item id="9630" min="1" max="1" chance="5.8659" /> <!-- Orichalcum -->
 					<item id="6901" min="1" max="1" chance="1.1145" /> <!-- Recipe: Shining Arrow (100%) -->
 					<item id="9551" min="1" max="1" chance="8.9161" /> <!-- Holy Stone -->
+				</group>
+				<group chance="60.189998626708984">
+					<item id="9599" min="2" max="4" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -4503,6 +4639,9 @@
 					<item id="1895" min="1" max="1" chance="9.844" /> <!-- Metallic Fiber -->
 					<item id="4042" min="1" max="1" chance="0.5742" /> <!-- Enria -->
 					<item id="959" min="1" max="1" chance="0.0014" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+				</group>
+				<group chance="8.640000343322754">
+					<item id="9599" min="1" max="1" chance="100" /> <!-- Ancient Tome of the Demon -->
 				</group>
 			</drop>
 			<spoil>
@@ -4689,6 +4828,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="1.0126194953918457">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4791,6 +4933,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.0126194953918457">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -4897,6 +5042,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="1.1149042844772339">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -4994,6 +5142,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.2811392545700073">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5095,6 +5246,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.2811392545700073">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5199,6 +5353,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="1.4105472564697266">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -5295,6 +5452,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.703116774559021">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5395,6 +5555,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.703116774559021">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5497,6 +5660,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="1.8751487731933594">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -5594,6 +5760,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="2.2011263370513916">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5693,6 +5862,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="2.2011263370513916">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5797,6 +5969,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="2.423462390899658">
+					<item id="956" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (D-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -5894,6 +6069,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.113108515739441">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -5995,6 +6173,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.113108515739441">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -6099,6 +6280,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="1.225543737411499">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -6196,6 +6380,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.377699851989746">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -6297,6 +6484,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="1.377699851989746">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -6401,6 +6591,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="1.5168614387512207">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -6498,6 +6691,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.31477248668670654">
+					<item id="948" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (B-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -6599,6 +6795,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.31477248668670654">
+					<item id="948" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (B-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -6703,6 +6902,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="0.34656769037246704">
+					<item id="948" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (B-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -6800,6 +7002,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.3592454493045807">
+					<item id="948" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (B-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -6901,6 +7106,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.3592454493045807">
+					<item id="948" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (B-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7005,6 +7213,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="0.3974630534648895">
+					<item id="948" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (B-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -7102,6 +7313,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.14239871501922607">
+					<item id="730" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (A-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7202,6 +7416,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.14239871501922607">
+					<item id="730" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (A-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7305,6 +7522,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="0.15754751861095428">
+					<item id="730" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (A-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -7401,6 +7621,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.1621401607990265">
+					<item id="730" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (A-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7501,6 +7724,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.1621401607990265">
+					<item id="730" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (A-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7604,6 +7830,9 @@
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
 				</group>
+				<group chance="0.17995776236057281">
+					<item id="730" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (A-Grade) -->
+				</group>
 			</drop>
 		</dropLists>
 		<collision>
@@ -7700,6 +7929,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.09049098193645477">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7800,6 +8032,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.09049098193645477">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
 			</drop>
 		</dropLists>
@@ -7904,6 +8139,9 @@
 					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
 					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
 					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+				<group chance="0.1004350483417511">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-Grade) -->
 				</group>
 			</drop>
 		</dropLists>

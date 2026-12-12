@@ -28,10 +28,19 @@ import org.l2jmobius.gameserver.entity.actor.templates.PlayerTemplate;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to confirm that a new character was successfully created.<br>
+ * It informs the {@code GameClient} that the creation process has finished successfully.
+ */
 public class NewCharacterSuccess extends ServerPacket
 {
 	private final List<PlayerTemplate> _chars = new ArrayList<>();
 	
+	/**
+	 * Adds a character to the list of successful characters.<br>
+	 * This method updates the internal collection with the provided {@code PlayerTemplate}.
+	 * @param template The {@code PlayerTemplate} to be added.
+	 */
 	public void addChar(PlayerTemplate template)
 	{
 		_chars.add(template);

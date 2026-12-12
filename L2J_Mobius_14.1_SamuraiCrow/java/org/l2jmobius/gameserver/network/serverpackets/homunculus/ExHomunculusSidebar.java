@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the synchronization of the extended homunculus sidebar UI.<br>
+ * It sends necessary data to the client to display homunculus information.
  * @author Atronic, Mobius
  */
 public class ExHomunculusSidebar extends ServerPacket
 {
 	private final Homunculus _activeHomunculus;
 	
+	/**
+	 * Creates a new {@code ExHomunculusSidebar} packet for a specific player.<br>
+	 * This method identifies the active homunculus associated with the provided {@code Player}.
+	 * @param player The {@code Player} object used to retrieve the active homunculus.
+	 */
 	public ExHomunculusSidebar(Player player)
 	{
 		_activeHomunculus = player.getHomunculusList().getActiveHomunculus();

@@ -21,14 +21,27 @@ import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effect for a physical shield that covers all angles.<br>
+ * This class applies a protective barrier to the target.<br>
+ * It ensures the shield is active regardless of the direction of incoming attacks.
  * @author Sdw
  */
 public class PhysicalShieldAngleAll extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code PhysicalShieldAngleAll} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public PhysicalShieldAngleAll(StatSet params)
 	{
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * It returns the value associated with {@code EffectFlag.PHYSICAL_SHIELD_ANGLE_ALL}.
+	 * @return The {@code long} mask representing the effect flags.
+	 */
 	@Override
 	public long getEffectFlags()
 	{

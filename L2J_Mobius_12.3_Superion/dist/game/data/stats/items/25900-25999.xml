@@ -8,6 +8,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27023" level="1" /> <!-- +10 Requiem Caster Pack -->
 		</skills>
@@ -20,6 +21,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27024" level="1" /> <!-- +4 Requiem Retributer Pack -->
 		</skills>
@@ -32,6 +34,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27025" level="1" /> <!-- +5 Requiem Retributer Pack -->
 		</skills>
@@ -44,6 +47,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27026" level="1" /> <!-- +6 Requiem Retributer Pack -->
 		</skills>
@@ -56,6 +60,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27027" level="1" /> <!-- +7 Requiem Retributer Pack -->
 		</skills>
@@ -68,6 +73,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27028" level="1" /> <!-- +8 Requiem Retributer Pack -->
 		</skills>
@@ -80,6 +86,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27029" level="1" /> <!-- +9 Requiem Retributer Pack -->
 		</skills>
@@ -92,6 +99,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27030" level="1" /> <!-- +10 Requiem Retributer Pack -->
 		</skills>
@@ -104,6 +112,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27031" level="1" /> <!-- +4 Requiem Dual Swords Pack -->
 		</skills>
@@ -116,6 +125,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27032" level="1" /> <!-- +5 Requiem Dual Sword Pack -->
 		</skills>
@@ -128,6 +138,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27033" level="1" /> <!-- +6 Requiem Dual Sword Pack -->
 		</skills>
@@ -140,6 +151,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27034" level="1" /> <!-- +7 Requiem Dual Sword Pack -->
 		</skills>
@@ -152,6 +164,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27035" level="1" /> <!-- +8 Requiem Dual Sword Pack -->
 		</skills>
@@ -164,6 +177,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27036" level="1" /> <!-- +9 Requiem Dual Sword Pack -->
 		</skills>
@@ -176,6 +190,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27037" level="1" /> <!-- +10 Requiem Dual Sword Pack -->
 		</skills>
@@ -188,6 +203,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27038" level="1" /> <!-- +4 Requiem Dual Daggers Pack -->
 		</skills>
@@ -200,6 +216,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27039" level="1" /> <!-- +5 Requiem Dual Dagger Pack -->
 		</skills>
@@ -212,6 +229,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27040" level="1" /> <!-- +6 Requiem Dual Dagger Pack -->
 		</skills>
@@ -224,6 +242,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27041" level="1" /> <!-- +7 Requiem Dual Dagger Pack -->
 		</skills>
@@ -236,6 +255,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27042" level="1" /> <!-- +8 Requiem Dual Dagger Pack -->
 		</skills>
@@ -248,6 +268,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27043" level="1" /> <!-- +9 Requiem Dual Dagger Pack -->
 		</skills>
@@ -260,6 +281,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27044" level="1" /> <!-- +10 Requiem Dual Dagger Pack -->
 		</skills>
@@ -272,6 +294,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27045" level="1" /> <!-- +4 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -284,6 +307,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27046" level="1" /> <!-- +5 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -296,6 +320,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27047" level="1" /> <!-- +6 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -308,6 +333,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27048" level="1" /> <!-- +7 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -320,6 +346,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27049" level="1" /> <!-- +8 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -332,6 +359,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27050" level="1" /> <!-- +9 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -344,6 +372,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27051" level="1" /> <!-- +10 Requiem Dual Blunt Weapon Pack -->
 		</skills>
@@ -356,6 +385,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27052" level="1" /> <!-- +4 Apocalypse Shaper Pack -->
 		</skills>
@@ -368,6 +398,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27053" level="1" /> <!-- +5 Apocalypse Shaper Pack -->
 		</skills>
@@ -380,6 +411,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27054" level="1" /> <!-- +6 Apocalypse Shaper Pack -->
 		</skills>
@@ -392,6 +424,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27055" level="1" /> <!-- +7 Apocalypse Shaper Pack -->
 		</skills>
@@ -404,6 +437,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27056" level="1" /> <!-- +8 Apocalypse Shaper Pack -->
 		</skills>
@@ -416,6 +450,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27057" level="1" /> <!-- +9 Apocalypse Shaper Pack -->
 		</skills>
@@ -428,6 +463,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27058" level="1" /> <!-- +10 Apocalypse Shaper Pack -->
 		</skills>
@@ -440,6 +476,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27059" level="1" /> <!-- +4 Apocalypse Cutter Pack -->
 		</skills>
@@ -452,6 +489,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27060" level="1" /> <!-- +5 Apocalypse Cutter Pack -->
 		</skills>
@@ -464,6 +502,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27061" level="1" /> <!-- +6 Apocalypse Cutter Pack -->
 		</skills>
@@ -476,6 +515,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27062" level="1" /> <!-- +7 Apocalypse Cutter Pack -->
 		</skills>
@@ -488,6 +528,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27063" level="1" /> <!-- +8 Apocalypse Cutter Pack -->
 		</skills>
@@ -500,6 +541,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27064" level="1" /> <!-- +9 Apocalypse Cutter Pack -->
 		</skills>
@@ -512,6 +554,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27065" level="1" /> <!-- +10 Apocalypse Cutter Pack -->
 		</skills>
@@ -524,6 +567,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27066" level="1" /> <!-- +4 Apocalypse Slasher Pack -->
 		</skills>
@@ -536,6 +580,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27067" level="1" /> <!-- +5 Apocalypse Slasher Pack -->
 		</skills>
@@ -548,6 +593,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27068" level="1" /> <!-- +6 Apocalypse Slasher Pack -->
 		</skills>
@@ -560,6 +606,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27069" level="1" /> <!-- +7 Apocalypse Slasher Pack -->
 		</skills>
@@ -572,6 +619,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27070" level="1" /> <!-- +8 Apocalypse Slasher Pack -->
 		</skills>
@@ -584,6 +632,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27071" level="1" /> <!-- +9 Apocalypse Slasher Pack -->
 		</skills>
@@ -596,6 +645,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27072" level="1" /> <!-- +10 Apocalypse Slasher Pack -->
 		</skills>
@@ -608,6 +658,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27073" level="1" /> <!-- +4 Apocalypse Avenger Pack -->
 		</skills>
@@ -620,6 +671,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27074" level="1" /> <!-- +5 Apocalypse Avenger Pack -->
 		</skills>
@@ -632,6 +684,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27075" level="1" /> <!-- +6 Apocalypse Avenger Pack -->
 		</skills>
@@ -644,6 +697,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27076" level="1" /> <!-- +7 Apocalypse Avenger Pack -->
 		</skills>
@@ -656,6 +710,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27077" level="1" /> <!-- +8 Apocalypse Avenger Pack -->
 		</skills>
@@ -668,6 +723,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27078" level="1" /> <!-- +9 Apocalypse Avenger Pack -->
 		</skills>
@@ -680,6 +736,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27079" level="1" /> <!-- +10 Apocalypse Avenger Pack -->
 		</skills>
@@ -692,6 +749,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27080" level="1" /> <!-- +4 Apocalypse Fighter Pack -->
 		</skills>
@@ -704,6 +762,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27081" level="1" /> <!-- +5 Apocalypse Fighter Pack -->
 		</skills>
@@ -716,6 +775,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27082" level="1" /> <!-- +6 Apocalypse Fighter Pack -->
 		</skills>
@@ -728,6 +788,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27083" level="1" /> <!-- +7 Apocalypse Fighter Pack -->
 		</skills>
@@ -740,6 +801,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27084" level="1" /> <!-- +8 Apocalypse Fighter Pack -->
 		</skills>
@@ -752,6 +814,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27085" level="1" /> <!-- +9 Apocalypse Fighter Pack -->
 		</skills>
@@ -764,6 +827,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27086" level="1" /> <!-- +10 Apocalypse Fighter Pack -->
 		</skills>
@@ -776,6 +840,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27087" level="1" /> <!-- +4 Apocalypse Stormer Pack -->
 		</skills>
@@ -788,6 +853,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27088" level="1" /> <!-- +5 Apocalypse Stormer Pack -->
 		</skills>
@@ -800,6 +866,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27089" level="1" /> <!-- +6 Apocalypse Stormer Pack -->
 		</skills>
@@ -812,6 +879,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27090" level="1" /> <!-- +7 Apocalypse Stormer Pack -->
 		</skills>
@@ -824,6 +892,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27091" level="1" /> <!-- +8 Apocalypse Stormer Pack -->
 		</skills>
@@ -836,6 +905,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27092" level="1" /> <!-- +9 Apocalypse Stormer Pack -->
 		</skills>
@@ -848,6 +918,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27093" level="1" /> <!-- +10 Apocalypse Stormer Pack -->
 		</skills>
@@ -860,6 +931,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27094" level="1" /> <!-- +4 Apocalypse Thrower Pack -->
 		</skills>
@@ -872,6 +944,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27095" level="1" /> <!-- +5 Apocalypse Thrower Pack -->
 		</skills>
@@ -884,6 +957,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27096" level="1" /> <!-- +6 Apocalypse Thrower Pack -->
 		</skills>
@@ -896,6 +970,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27097" level="1" /> <!-- +7 Apocalypse Thrower Pack -->
 		</skills>
@@ -908,6 +983,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27098" level="1" /> <!-- +8 Apocalypse Thrower Pack -->
 		</skills>
@@ -920,6 +996,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27099" level="1" /> <!-- +9 Apocalypse Thrower Pack -->
 		</skills>
@@ -932,6 +1009,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27100" level="1" /> <!-- +10 Apocalypse Thrower Pack -->
 		</skills>
@@ -944,6 +1022,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27101" level="1" /> <!-- +4 Apocalypse Guardian Pack -->
 		</skills>
@@ -956,6 +1035,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27102" level="1" /> <!-- +5 Apocalypse Guardian Pack -->
 		</skills>
@@ -968,6 +1048,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27103" level="1" /> <!-- +6 Apocalypse Guardian Pack -->
 		</skills>
@@ -980,6 +1061,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27104" level="1" /> <!-- +7 Apocalypse Guardian Pack -->
 		</skills>
@@ -992,6 +1074,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27105" level="1" /> <!-- +8 Apocalypse Guardian Pack -->
 		</skills>
@@ -1004,6 +1087,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27106" level="1" /> <!-- +9 Apocalypse Guardian Pack -->
 		</skills>
@@ -1016,6 +1100,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27107" level="1" /> <!-- +10 Apocalypse Guardian Pack -->
 		</skills>
@@ -1028,6 +1113,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27108" level="1" /> <!-- +4 Apocalypse Buster Pack -->
 		</skills>
@@ -1040,6 +1126,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27109" level="1" /> <!-- +5 Apocalypse Buster Pack -->
 		</skills>
@@ -1052,6 +1139,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27110" level="1" /> <!-- +6 Apocalypse Buster Pack -->
 		</skills>
@@ -1064,6 +1152,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27111" level="1" /> <!-- +7 Apocalypse Buster Pack -->
 		</skills>
@@ -1076,6 +1165,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27112" level="1" /> <!-- +8 Apocalypse Buster Pack -->
 		</skills>
@@ -1088,6 +1178,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27113" level="1" /> <!-- +9 Apocalypse Buster Pack -->
 		</skills>
@@ -1100,6 +1191,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27114" level="1" /> <!-- +10 Apocalypse Buster Pack -->
 		</skills>
@@ -1112,6 +1204,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27115" level="1" /> <!-- +4 Apocalypse Caster Pack -->
 		</skills>
@@ -1124,6 +1217,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27116" level="1" /> <!-- +5 Apocalypse Caster Pack -->
 		</skills>
@@ -1136,6 +1230,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27117" level="1" /> <!-- +6 Apocalypse Caster Pack -->
 		</skills>
@@ -1148,6 +1243,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27118" level="1" /> <!-- +7 Apocalypse Caster Pack -->
 		</skills>
@@ -1160,6 +1256,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27119" level="1" /> <!-- +8 Apocalypse Caster Pack -->
 		</skills>
@@ -1172,6 +1269,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27120" level="1" /> <!-- +9 Apocalypse Caster Pack -->
 		</skills>
@@ -1184,6 +1282,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27121" level="1" /> <!-- +10 Apocalypse Caster Pack -->
 		</skills>
@@ -1196,6 +1295,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="27122" level="1" /> <!-- +4 Apocalypse Retributer Pack -->
 		</skills>

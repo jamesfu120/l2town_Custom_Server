@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
+ * Handles the admin command to destroy specific items from a player's inventory.<br>
+ * It removes the target {@code Item} and updates the {@code PlayerInventory} accordingly.
  * @author Mobius
  */
 public class AdminDestroyItems implements IAdminCommandHandler
@@ -40,6 +42,14 @@ public class AdminDestroyItems implements IAdminCommandHandler
 		"admin_destroyallitems"
 	};
 	
+	/**
+	 * Processes the command to destroy items in a player's inventory.<br>
+	 * It removes specific or all items based on the {@code command} string.<br>
+	 * The method updates the player's inventory and sends a network update.
+	 * @param command The command string used to determine which items to delete.
+	 * @param activeChar The {@code Player} whose inventory will be modified.
+	 * @return {@code true} if the command was executed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -60,6 +70,11 @@ public class AdminDestroyItems implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all aliases associated with {@code AdminDestroyItems}.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

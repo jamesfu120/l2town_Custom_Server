@@ -64,6 +64,11 @@ public class Q10732_AForeignLand extends Quest
 			}
 			case "33931-03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);

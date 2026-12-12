@@ -187,6 +187,8 @@
 		</effectPoint>
 		<effectRange>700</effectRange>
 		<hitTime>700</hitTime>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>
 			<value level="1">60</value>
@@ -268,6 +270,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-760</effectPoint>
 		<hitTime>100</hitTime>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>65</mpConsume>
 		<reuseDelay>40000</reuseDelay>
@@ -299,6 +303,7 @@
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>76</magicLevel>
 		<trait>PULL</trait>
 		<effects>
 			<effect name="PullBack">
@@ -473,6 +478,7 @@
 		<effectPoint>-760</effectPoint>
 		<hitTime>0</hitTime>
 		<isDebuff>true</isDebuff>
+		<magicLevel>76</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">
@@ -596,7 +602,7 @@
 			<value level="9">90</value>
 			<value level="10">92</value>
 		</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>100</distance>
@@ -639,6 +645,7 @@
 					<item>BLUNT</item>
 					<item>POLE</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>FIST</item>
 					<item>DUALFIST</item>
 					<item>ANCIENTSWORD</item>
@@ -853,6 +860,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-760</effectPoint>
 		<hitTime>100</hitTime>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>65</mpConsume>
 		<reuseDelay>40000</reuseDelay>

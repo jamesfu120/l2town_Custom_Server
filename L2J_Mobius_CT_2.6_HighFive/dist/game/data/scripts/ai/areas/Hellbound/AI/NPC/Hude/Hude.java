@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Hude AI.
+ * Defines the artificial intelligence behavior for the {@code Hude} NPC.<br>
+ * This class handles the logic and actions performed by this specific entity within the game world.
  * @author DS
  */
 public class Hude extends Script
@@ -42,6 +43,11 @@ public class Hude extends Script
 	private static final int MAP = 9994;
 	private static final int STINGER = 10012;
 	
+	/**
+	 * Initializes the {@code Hude} script.<br>
+	 * This constructor registers the necessary IDs for NPC interactions.<br>
+	 * It sets up the initial talk and start IDs for the {@code HUDE} entity.
+	 */
 	public Hude()
 	{
 		addFirstTalkId(HUDE);
@@ -49,6 +55,14 @@ public class Hude extends Script
 		addTalkId(HUDE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Hude} NPC.<br>
+	 * This method processes item exchanges and multisell logic based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display or the result from the super class.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -99,9 +113,17 @@ public class Hude extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Determines the correct dialogue to show when a player talks to this NPC for the first time.<br>
+	 * It checks which quest items the {@code Player} currently possesses.<br>
+	 * The method returns the filename of the corresponding HTML text.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

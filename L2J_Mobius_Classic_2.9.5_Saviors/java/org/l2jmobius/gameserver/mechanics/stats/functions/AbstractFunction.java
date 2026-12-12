@@ -24,11 +24,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * A Function object is a component of a Calculator created to manage and dynamically calculate the effect of a character property (ex : MAX_HP, REGENERATE_HP_RATE...).<br>
- * In fact, each calculator is a table of functions object in which each function represents a mathematics function:<br>
- * FuncAtkAccuracy -> Math.sqrt(_player.getDEX())*6+_player.getLevel()<br>
- * When the calc method of a calculator is launched, each mathematics function is called according to its priority <b>_order</b>.<br>
- * Indeed, functions with lowest priority order is executed first and functions with the same order are executed in unspecified order.<br>
+ * Represents a mathematical component used by a {@code Calculator} to dynamically compute character properties.<br>
+ * Each instance defines a specific calculation logic that is executed based on its priority order.<br>
+ * This allows for modular and extensible stat calculations such as maximum health or attack accuracy.
  * @author Zoey76
  */
 public abstract class AbstractFunction
@@ -57,12 +55,13 @@ public abstract class AbstractFunction
 	private final double _value;
 	
 	/**
-	 * Constructor of Func.
-	 * @param stat the stat
-	 * @param order the order
-	 * @param owner the owner
-	 * @param value the value
-	 * @param applyCond the apply condition
+	 * Creates a new instance of an {@code AbstractFunction}.<br>
+	 * This constructor initializes the basic properties for a stat calculation.
+	 * @param stat The {@code Stat} type that this function affects.
+	 * @param order The priority level for calculation execution.
+	 * @param owner The object that owns this specific function.
+	 * @param value The numerical value associated with the function.
+	 * @param applyCond The {@code Condition} required to activate this function.
 	 */
 	public AbstractFunction(Stat stat, int order, Object owner, double value, Condition applyCond)
 	{
@@ -74,8 +73,9 @@ public abstract class AbstractFunction
 	}
 	
 	/**
-	 * Gets the apply condition
-	 * @return the apply condition
+	 * Retrieves the condition required to apply this function.<br>
+	 * This is used to check if the effect should be active.
+	 * @return the {@code Condition} associated with this function.
 	 */
 	public Condition getApplyCond()
 	{
@@ -83,8 +83,10 @@ public abstract class AbstractFunction
 	}
 	
 	/**
-	 * Gets the fuction owner.
-	 * @return the function owner
+	 * Retrieves the owner of this function.<br>
+	 * The owner can be an armor, weapon, skill, or other object.<br>
+	 * This is used to identify which source added the function.
+	 * @return the {@code Object} that owns this function.
 	 */
 	public Object getFuncOwner()
 	{
@@ -92,8 +94,9 @@ public abstract class AbstractFunction
 	}
 	
 	/**
-	 * Gets the function order.
-	 * @return the order
+	 * Retrieves the calculation priority of this function.<br>
+	 * Functions with a lower {@code int} value are executed first.
+	 * @return The order value of the function.
 	 */
 	public int getOrder()
 	{
@@ -101,8 +104,9 @@ public abstract class AbstractFunction
 	}
 	
 	/**
-	 * Gets the stat.
-	 * @return the stat
+	 * Retrieves the {@code Stat} associated with this function.<br>
+	 * This identifies which character property is being modified.
+	 * @return the {@code Stat} object.
 	 */
 	public Stat getStat()
 	{
@@ -110,8 +114,9 @@ public abstract class AbstractFunction
 	}
 	
 	/**
-	 * Gets the value.
-	 * @return the value
+	 * Retrieves the numerical value of this function.<br>
+	 * This value is used during the calculation process.
+	 * @return The current {@code double} value.
 	 */
 	public double getValue()
 	{

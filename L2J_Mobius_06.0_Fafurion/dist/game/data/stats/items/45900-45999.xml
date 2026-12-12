@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45901" name="Kokko's Shiny Egg" type="EtcItem">
 		<!-- Kokko's shiny egg prepared by Maph. Double-click to find out what it is. <Warning> The item you get after double-clicking cannot be shared between accounts. -->
@@ -21,6 +22,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45904" min="1" max="1" chance="100" /> <!-- Pippi's Shirt -->
 			<item id="45906" min="1" max="1" chance="100" /> <!-- Pippi's Belt -->
@@ -37,6 +39,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45903" min="1" max="1" chance="100" /> <!-- Apocalypse Weapon Pack Coupon -->
 			<item id="45905" min="1" max="1" chance="100" /> <!-- Kokko's Shirt -->
@@ -130,6 +133,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45909" name="Apocalypse Cutter Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Cutter Focus. -->
@@ -138,6 +142,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45910" name="Apocalypse Slasher Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Slasher Focus. -->
@@ -146,6 +151,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45911" name="Apocalypse Avenger Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Avenger Focus. -->
@@ -154,6 +160,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45912" name="Apocalypse Fighter Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Fighter Focus. -->
@@ -162,6 +169,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45913" name="Apocalypse Stormer Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Stormer Damage Up. -->
@@ -170,6 +178,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45914" name="Apocalypse Thrower Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Thrower Focus. -->
@@ -178,6 +187,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45915" name="Apocalypse Shooter Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Shooter Focus. -->
@@ -186,6 +196,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45916" name="Apocalypse Buster Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Buster Acumen. -->
@@ -194,6 +205,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45917" name="Apocalypse Caster Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Caster Acumen. -->
@@ -202,6 +214,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45918" name="Apocalypse Retributer Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Retributer Acumen. -->
@@ -210,6 +223,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45919" name="Apocalypse Dual Sword Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Dual Sword Damage Up. -->
@@ -218,6 +232,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45920" name="Apocalypse Dual Dagger Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Dual Dagger Focus. -->
@@ -226,6 +241,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45921" name="Apocalypse Dual Blunt Weapon Pack" type="EtcItem">
 		<!-- Double-click to get a +3/ 4/ 6/ 9/ 11 enchanted Apocalypse Dual Blunt Weapon Damage Up. -->
@@ -234,6 +250,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45922" name="Spellbook: Dignity of the Exalted" additionalName="Lv. 1" type="EtcItem">
 		<!-- Needed to learn passive skill, Dignity of the Exalted Lv. 1. Can be obtained if main class is over level 99. -->
@@ -247,6 +264,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18345" level="1" /> <!-- Spellbook: Dignity of the Exalted Lv. 1 -->
 		</skills>
@@ -263,6 +281,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18345" level="2" /> <!-- Spellbook: Dignity of the Exalted Lv. 2 -->
 		</skills>
@@ -279,6 +298,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18345" level="3" /> <!-- Spellbook: Dignity of the Exalted Lv. 3 -->
 		</skills>
@@ -295,6 +315,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18348" level="1" /> <!-- Spellbook: Belief of the Exalted -->
 		</skills>
@@ -311,6 +332,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18349" level="1" /> <!-- Spellbook: Blessing of the Exalted -->
 		</skills>
@@ -327,6 +349,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18350" level="1" /> <!-- Spellbook: Summon Battle Potion -->
 		</skills>
@@ -343,6 +366,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18351" level="1" /> <!-- Spellbook: Favor of the Exalted Lv. 1 -->
 		</skills>
@@ -531,6 +555,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45945" name="Decisive Recovery Potion" type="EtcItem">
 		<!-- Restores 3000 HP, and the remaining power restores CP. Instant effect with no duration. -->
@@ -544,6 +569,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="16453" level="1" /> <!-- Exalted Production -->
 		</skills>

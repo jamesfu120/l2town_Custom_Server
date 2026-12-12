@@ -21,28 +21,54 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.Element;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of an elemental seed effect to a {@code Creature}.<br>
+ * This class manages how specific {@code Element} types are seeded onto targets.<br>
+ * It is used by the skill system to determine elemental interactions.
  * @author Mobius
  */
 public class ElementSeed extends AbstractEffect
 {
 	private final Element _element;
 	
-	public ElementSeed(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code ElementSeed} effect.<br>
+	 * This constructor initializes the effect using the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ElementSeed(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_element = Enum.valueOf(Element.class, params.getString("element"));
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public boolean isInstant()
+	{
+		return true;
+	}
+	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effected} creature is a player.<br>
+	 * If it is a player, it applies an element seed to them.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that caused this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
+	@Override
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || !effected.isPlayer())
 		{

@@ -20,10 +20,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of magical attack bonuses to a character.<br>
+ * This class modifies the {@code Stat} values associated with magical power.<br>
+ * It is used by various skills to increase offensive capabilities.
  * @author Sdw
  */
 public class MagicalAttack extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code MagicalAttack} effect.<br>
+	 * This constructor initializes the effect using the provided stats.<br>
+	 * It ensures that the {@code StatSet} does not contain a {@code power} key.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public MagicalAttack(StatSet params)
 	{
 		super(params, Stat.MAGIC_ATTACK);

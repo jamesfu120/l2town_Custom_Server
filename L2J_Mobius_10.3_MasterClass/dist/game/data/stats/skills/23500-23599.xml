@@ -17,8 +17,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>121</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -117,8 +117,8 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>121</mpConsume>
-		<mpInitialConsume>30</mpInitialConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="VampiricAttack">
@@ -770,7 +770,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
 		<reuseDelay>60000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<targetConditions>
 			<condition name="OpCheckAbnormal">
 				<type>BR_EVENT_BUF7</type>
@@ -1376,7 +1376,7 @@
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -1460,7 +1460,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicMpCost">
@@ -1605,7 +1605,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>88</magicLevel>
 		<mpConsume>159</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23544" toLevel="1" name="Piercing Attack">
 		<icon>icon.skill0000</icon>
@@ -1648,7 +1648,7 @@
 			<value level="2">95</value>
 		</magicLevel>
 		<mpConsume>25</mpConsume>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23546" toLevel="2" name="(Battle Cry)">
 		<!-- Give a shout of victory to increase your abilities. -->
@@ -1769,7 +1769,7 @@
 			<value level="2">95</value>
 		</magicLevel>
 		<specialLevel>-1</specialLevel>
-		<trait>CHANGEBODY</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="ChangeBody">
 				<templates>
@@ -1873,7 +1873,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>94</magicLevel>
 		<mpConsume>13</mpConsume>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23557" toLevel="2" name="Energy Burst">
 		<!-- Shoots energy gathered inside toward nearby enemies and momentarily decreases their Speed. -->
@@ -1941,8 +1941,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>93</magicLevel>
-		<mpConsume>21</mpConsume>
-		<mpInitialConsume>5</mpInitialConsume>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 	</skill>
 	<skill id="23560" toLevel="1" name="Decrease P. Def.">
 		<!-- P. Def. decreased. -->
@@ -1991,7 +1991,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="23562" toLevel="1" name="Black Out">
 		<!-- Knocks Down all enemies. -->
@@ -2018,7 +2018,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="23563" toLevel="1" name="Body Slice">
 		<icon>icon.skill0003</icon>
@@ -2310,7 +2310,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
-		<trait>DEPORT</trait>
+		<trait>PETRIFICATION</trait>
 	</skill>
 	<skill id="23592" toLevel="1" name="Weakened Blood Seal">
 		<!-- Through the sacred power of the sacrificed Healer, the Seal's effect is diminished. Bloody Katur'as HP and HP decrease by 50%. -->

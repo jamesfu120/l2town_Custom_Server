@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class represents the permissions granted to a specific user or group.<br>
+ * It determines whether an entity has the right to perform certain actions within the game server.
  * @author HorridoJoho, Mobius
  */
 public class AccessRight
@@ -34,8 +36,10 @@ public class AccessRight
 	private final boolean _confirmDlg;
 	
 	/**
-	 * Initializes the access right for an admin command using a StatSet configuration.
-	 * @param set the StatSet containing configuration for the admin command
+	 * Creates a new {@code AccessRight} instance from a configuration set.<br>
+	 * This method extracts command details from the provided {@code StatSet}.<br>
+	 * It sets the default values for description, confirmation dialogs, and levels.
+	 * @param set The {@code StatSet} containing the configuration data.
 	 */
 	public AccessRight(StatSet set)
 	{
@@ -46,11 +50,12 @@ public class AccessRight
 	}
 	
 	/**
-	 * Initializes the access right for an admin command with specific values.
-	 * @param command the command name (with "admin_" prefix)
-	 * @param description the description associated with this command
-	 * @param confirm whether the command requires confirmation before execution
-	 * @param level the access level required to execute the command
+	 * Creates a new {@code AccessRight} object.<br>
+	 * This constructor defines the permissions for an admin command.
+	 * @param command The name of the command to restrict.
+	 * @param description A short explanation of what the command does.
+	 * @param confirm Whether the user must see a confirmation dialog before execution.
+	 * @param level The minimum required level to use this command.
 	 */
 	public AccessRight(String command, String description, boolean confirm, int level)
 	{
@@ -61,8 +66,9 @@ public class AccessRight
 	}
 	
 	/**
-	 * Gets the command associated with this access right.
-	 * @return the full command string, prefixed with "admin_"
+	 * Retrieves the command associated with this access right.<br>
+	 * This returns the raw string used to trigger the action.
+	 * @return The {@code String} representation of the command.
 	 */
 	public String getCommand()
 	{
@@ -70,8 +76,9 @@ public class AccessRight
 	}
 	
 	/**
-	 * Gets the description associated with this command.
-	 * @return the description string
+	 * Retrieves the description of the access right.<br>
+	 * This string provides a human-readable explanation for the command.
+	 * @return The description as a {@code String}.
 	 */
 	public String getDescription()
 	{
@@ -79,8 +86,8 @@ public class AccessRight
 	}
 	
 	/**
-	 * Checks whether the admin command requires confirmation before execution.
-	 * @return {@code true} if confirmation is required, {@code false} otherwise
+	 * Checks if a confirmation dialog is required for this action.
+	 * @return {@code true} if the user must confirm, {@code false} otherwise.
 	 */
 	public boolean requireConfirm()
 	{
@@ -88,9 +95,10 @@ public class AccessRight
 	}
 	
 	/**
-	 * Checks whether the provided access level grants permission to use the admin command.
-	 * @param playerAccessLevel the access level of the player attempting to use the command
-	 * @return {@code true} if the character's access level matches or exceeds the required access level, {@code false} otherwise
+	 * Checks if a player has sufficient permissions to perform an action.<br>
+	 * It compares the required level against the provided {@code AccessLevel}.
+	 * @param playerAccessLevel The access level of the player performing the action.
+	 * @return {@code true} if the player has permission, otherwise {@code false}.
 	 */
 	public boolean hasAccess(AccessLevel playerAccessLevel)
 	{

@@ -27,10 +27,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
+ * This class serves as the base class for all packets sent from the client to the server.<br>
+ * It provides a foundation for handling incoming network data and identifying specific client actions.
  * @author Mobius
  */
 public abstract class ClientPacket extends ReadablePacket<GameClient>
 {
+	/**
+	 * Reads the data from the incoming packet.<br>
+	 * This method calls {@code readImpl()} to process the content.<br>
+	 * It catches any exceptions and logs a warning if reading fails.
+	 * @return {@code true} if the packet was read successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean read()
 	{
@@ -59,13 +67,14 @@ public abstract class ClientPacket extends ReadablePacket<GameClient>
 		}
 		catch (Exception e)
 		{
-			PacketLogger.warning("Client: " + getClient() + " - Failed running: " + getClass().getSimpleName() + " ; " + e.getMessage());
+			final GameClient client = getClient();
+			PacketLogger.warning("Client: " + client + " - Failed running: " + getClass().getSimpleName() + " ; " + e.getMessage());
 			PacketLogger.warning(TraceUtil.getStackTrace(e));
 			
 			// In case of EnterWorld error kick player from game.
 			if (this instanceof EnterWorld)
 			{
-				getClient().closeNow();
+				client.closeNow();
 			}
 		}
 	}
@@ -73,7 +82,9 @@ public abstract class ClientPacket extends ReadablePacket<GameClient>
 	protected abstract void runImpl();
 	
 	/**
-	 * @return the active player if exist, otherwise null.
+	 * Retrieves the {@code Player} associated with this packet.<br>
+	 * This method fetches the player from the current {@code GameClient}.
+	 * @return the {@code Player} object.
 	 */
 	protected Player getPlayer()
 	{

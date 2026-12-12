@@ -29,7 +29,9 @@ import org.l2jmobius.gameserver.handler.IUserCommandHandler;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Time user command.
+ * Handles the {@code /time} user command.<br>
+ * This class allows players to check the current server time.<br>
+ * It provides a formatted timestamp to the player via a system message.
  */
 public class Time implements IUserCommandHandler
 {
@@ -40,6 +42,14 @@ public class Time implements IUserCommandHandler
 	
 	private static final DateTimeFormatter SDF = DateTimeFormatter.ofPattern("H:mm.");
 	
+	/**
+	 * Handles the execution of a specific user command.<br>
+	 * This method checks if the provided {@code id} matches the allowed commands.<br>
+	 * It sends the current game time and real server time to the {@code Player}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -77,6 +87,11 @@ public class Time implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing the valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

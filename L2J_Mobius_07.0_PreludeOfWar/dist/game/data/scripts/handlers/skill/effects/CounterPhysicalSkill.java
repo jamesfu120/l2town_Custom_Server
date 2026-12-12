@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of physical counter effects to a character.<br>
+ * This class manages how {@code Stat} values are modified during a counter action.
  * @author Sdw
  */
 public class CounterPhysicalSkill extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code CounterPhysicalSkill} instance.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies the changes to the {@code VENGEANCE_SKILL_PHYSICAL_DAMAGE} stat.
+	 * @param params The {@code StatSet} containing the values to apply.
+	 */
 	public CounterPhysicalSkill(StatSet params)
 	{
 		super(params, Stat.VENGEANCE_SKILL_PHYSICAL_DAMAGE);

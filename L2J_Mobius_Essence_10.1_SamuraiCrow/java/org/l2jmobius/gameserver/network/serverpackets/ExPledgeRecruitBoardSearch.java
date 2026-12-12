@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the results of a search performed on the Pledge Recruit Board.<br>
+ * It sends the list of {@code PledgeRecruitInfo} objects back to the client.
  * @author Sdw
  */
 public class ExPledgeRecruitBoardSearch extends ServerPacket
@@ -37,13 +39,20 @@ public class ExPledgeRecruitBoardSearch extends ServerPacket
 	private final int _endIndex;
 	static final int CLAN_PER_PAGE = 12;
 	
+	/**
+	 * Creates a new search result packet for the pledge recruitment board.<br>
+	 * This constructor calculates pagination details based on the provided list size.
+	 * @param clanList The full list of {@code PledgeRecruitInfo} objects to be searched.
+	 * @param currentPage The specific page number requested by the client.
+	 */
 	public ExPledgeRecruitBoardSearch(List<PledgeRecruitInfo> clanList, int currentPage)
 	{
 		_clanList = clanList;
 		_currentPage = currentPage;
-		_totalNumberOfPage = Math.ceilDiv(_clanList.size(), CLAN_PER_PAGE);
+		final int listSize = _clanList.size();
+		_totalNumberOfPage = Math.ceilDiv(listSize, CLAN_PER_PAGE);
 		_startIndex = Math.max(0, (_currentPage - 1) * CLAN_PER_PAGE); // Ensure startIndex is non-negative.
-		_endIndex = Math.min(_startIndex + CLAN_PER_PAGE, _clanList.size()); // Ensure endIndex is within bounds.
+		_endIndex = Math.min(_startIndex + CLAN_PER_PAGE, listSize); // Ensure endIndex is within bounds.
 		_clanOnCurrentPage = _endIndex - _startIndex;
 	}
 	

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00631_DeliciousTopChoiceMeat;
 
@@ -26,15 +30,14 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Delicious Top Choice Meat (631)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00631_DeliciousTopChoiceMeat extends Quest
 {
 	// NPC
 	private static final int TUNATUN = 31537;
 	
-	// Items
-	private static final int TOP_QUALITY_MEAT = 7546;
+	// Item
 	private static final int PRIME_MEAT = 15534;
 	
 	// Misc
@@ -87,7 +90,7 @@ public class Q00631_DeliciousTopChoiceMeat extends Quest
 		addStartNpc(TUNATUN);
 		addTalkId(TUNATUN);
 		addKillId(MOBS_MEAT.keySet());
-		registerQuestItems(TOP_QUALITY_MEAT, PRIME_MEAT);
+		registerQuestItems(PRIME_MEAT);
 	}
 	
 	@Override
@@ -99,98 +102,78 @@ public class Q00631_DeliciousTopChoiceMeat extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (event.equals("quest_accept"))
 		{
-			case "quest_accept":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				if (player.getLevel() >= MIN_LEVEL)
-				{
-					qs.startQuest();
-					htmltext = "31537-02.html";
-				}
-				else
-				{
-					htmltext = "31537-03.html";
-				}
+				return "31537-03.html";
+			}
+			
+			qs.startQuest();
+			return "31537-02.html";
+		}
+		
+		if (!event.equals("31537-06.html") || !qs.isCond(2) || (getQuestItemsCount(player, PRIME_MEAT) < PRIME_MEAT_COUNT))
+		{
+			return null;
+		}
+		
+		switch (getRandom(10))
+		{
+			case 0:
+			{
+				giveItems(player, getRandomEntry(RECIPE), 1);
 				break;
 			}
-			case "31537-06.html":
+			case 1:
 			{
-				if (qs.isCond(2) && (getQuestItemsCount(player, PRIME_MEAT) >= PRIME_MEAT_COUNT))
-				{
-					switch (getRandom(10))
-					{
-						case 0:
-						{
-							rewardItems(player, getRandomEntry(RECIPE), 1);
-							break;
-						}
-						case 1:
-						{
-							rewardItems(player, getRandomEntry(PIECE), 1);
-							break;
-						}
-						case 2:
-						{
-							rewardItems(player, getRandomEntry(PIECE), 2);
-							break;
-						}
-						case 3:
-						{
-							rewardItems(player, getRandomEntry(PIECE), 3);
-							break;
-						}
-						case 4:
-						{
-							rewardItems(player, getRandomEntry(PIECE), getRandom(5) + 2);
-							break;
-						}
-						case 5:
-						{
-							rewardItems(player, getRandomEntry(PIECE), getRandom(7) + 2);
-							break;
-						}
-						case 6:
-						{
-							rewardItems(player, GOLDEN_SPICE_CRATE, 1);
-							break;
-						}
-						case 7:
-						{
-							rewardItems(player, GOLDEN_SPICE_CRATE, 2);
-							break;
-						}
-						case 8:
-						{
-							rewardItems(player, CRYSTAL_SPICE_COMPRESSED_PACK, 1);
-							break;
-						}
-						case 9:
-						{
-							rewardItems(player, CRYSTAL_SPICE_COMPRESSED_PACK, 2);
-							break;
-						}
-					}
-					
-					qs.exitQuest(true, true);
-					htmltext = event;
-				}
+				giveItems(player, getRandomEntry(PIECE), 1);
+				break;
+			}
+			case 2:
+			{
+				giveItems(player, getRandomEntry(PIECE), 2);
+				break;
+			}
+			case 3:
+			{
+				giveItems(player, getRandomEntry(PIECE), 3);
+				break;
+			}
+			case 4:
+			{
+				giveItems(player, getRandomEntry(PIECE), getRandom(5) + 2);
+				break;
+			}
+			case 5:
+			{
+				giveItems(player, getRandomEntry(PIECE), getRandom(7) + 2);
+				break;
+			}
+			case 6:
+			{
+				giveItems(player, GOLDEN_SPICE_CRATE, 1);
+				break;
+			}
+			case 7:
+			{
+				giveItems(player, GOLDEN_SPICE_CRATE, 2);
+				break;
+			}
+			case 8:
+			{
+				giveItems(player, CRYSTAL_SPICE_COMPRESSED_PACK, 1);
+				break;
+			}
+			case 9:
+			{
+				giveItems(player, CRYSTAL_SPICE_COMPRESSED_PACK, 2);
 				break;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
-		if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, PRIME_MEAT, 1, PRIME_MEAT_COUNT, MOBS_MEAT.get(npc.getId()), true))
-		{
-			qs.setCond(2, true);
-		}
+		qs.exitQuest(true, true);
+		return event;
 	}
 	
 	@Override
@@ -218,5 +201,21 @@ public class Q00631_DeliciousTopChoiceMeat extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// Retail pays whoever landed the kill, with no party draw.
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCond(1))
+		{
+			return;
+		}
+		
+		if (giveItemRandomly(player, npc, PRIME_MEAT, 1, PRIME_MEAT_COUNT, MOBS_MEAT.get(npc.getId()), true))
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

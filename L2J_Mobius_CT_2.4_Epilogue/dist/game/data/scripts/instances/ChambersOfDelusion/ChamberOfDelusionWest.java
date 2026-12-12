@@ -19,7 +19,8 @@ package instances.ChambersOfDelusion;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Chamber of Delusion West.
+ * Defines the configuration for the {@code ChamberOfDelusionWest} instance.<br>
+ * This class handles the layout and specific data for the western chamber of the Delusion area.
  * @author GKR
  */
 public class ChamberOfDelusionWest extends Chamber
@@ -42,12 +43,21 @@ public class ChamberOfDelusionWest extends Chamber
 	};
 	private static final int INSTANCEID = 128; // this is the client number
 	
+	/**
+	 * Initializes the {@code ChamberOfDelusionWest} instance.<br>
+	 * Sets up the required NPCs and entry points for this area.
+	 */
 	private ChamberOfDelusionWest()
 	{
 		super(INSTANCEID, ENTRANCE_GATEKEEPER, ROOM_GATEKEEPER_FIRST, ROOM_GATEKEEPER_LAST, AENKINEL, BOX);
 		ROOM_ENTER_POINTS = ENTER_POINTS;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChamberOfDelusionWest} class.<br>
+	 * It initializes a new instance of the chamber.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ChamberOfDelusionWest();

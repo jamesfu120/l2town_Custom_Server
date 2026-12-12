@@ -249,6 +249,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="1" max="3" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -323,6 +325,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="16" max="37" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -400,6 +404,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="28" max="65" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -475,6 +481,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="31" max="73" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -550,6 +558,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="33" max="77" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -623,6 +633,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="37" max="85" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -700,6 +712,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="38" max="89" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -773,12 +787,16 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="19" max="45" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
 				</group>
 				<group chance="0.0552">
 					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant C-grade Weapon -->
+				</group>
+				<group chance="33">
 					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb Drink of Mana -->
 					<item id="8604" min="1" max="1" chance="30" /> <!-- Potent Herb Drink of Mana -->
 					<item id="8605" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Mana -->
@@ -852,12 +870,16 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="21" max="49" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
 				</group>
 				<group chance="0.06">
 					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant C-grade Weapon -->
+				</group>
+				<group chance="33">
 					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb Drink of Mana -->
 					<item id="8604" min="1" max="1" chance="30" /> <!-- Potent Herb Drink of Mana -->
 					<item id="8605" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Mana -->
@@ -931,12 +953,16 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="21" max="49" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
 				</group>
 				<group chance="0.4413">
 					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant C-grade Armor -->
+				</group>
+				<group chance="33">
 					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb Drink of Mana -->
 					<item id="8604" min="1" max="1" chance="30" /> <!-- Potent Herb Drink of Mana -->
 					<item id="8605" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Mana -->
@@ -1011,12 +1037,16 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="25" max="59" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
 				</group>
 				<group chance="0.5216">
 					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant C-grade Armor -->
+				</group>
+				<group chance="33">
 					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb Drink of Mana -->
 					<item id="8604" min="1" max="1" chance="30" /> <!-- Potent Herb Drink of Mana -->
 					<item id="8605" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Mana -->
@@ -1091,12 +1121,16 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="27" max="64" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
 				</group>
 				<group chance="0.5719">
 					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant C-grade Armor -->
+				</group>
+				<group chance="33">
 					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb Drink of Mana -->
 					<item id="8604" min="1" max="1" chance="30" /> <!-- Potent Herb Drink of Mana -->
 					<item id="8605" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Mana -->
@@ -1165,6 +1199,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="60" max="140" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1235,6 +1271,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="62" max="146" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1310,6 +1348,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="70" max="164" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1392,6 +1432,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="73" max="170" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1466,6 +1508,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="38" max="89" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1542,6 +1586,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="40" max="94" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->
@@ -1618,6 +1664,8 @@
 			<drop>
 				<group chance="70">
 					<item id="57" min="42" max="98" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
 					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb Drink of Life -->
 					<item id="8601" min="1" max="1" chance="40" /> <!-- Potent Herb Drink of Life -->
 					<item id="8602" min="1" max="1" chance="10" /> <!-- Great Herb Drink of Life -->

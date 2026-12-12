@@ -9,6 +9,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91701" name="Eminence Bow +7" type="EtcItem">
 		<!-- Double-click to obtain Eminence Bow enchanted to +7. -->
@@ -19,6 +20,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91702" name="Orcish Poleaxe +7" type="EtcItem">
 		<!-- Double-click to obtain Orcish Poleaxe enchanted to +7. -->
@@ -29,6 +31,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91703" name="Katana*Katana +7" type="EtcItem">
 		<!-- Double-click to obtain Katana*Katana enchanted to +7. -->
@@ -39,6 +42,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91704" name="Yaksa Mace +7" type="EtcItem">
 		<!-- Double-click to obtain Yaksa Mace enchanted to +7. -->
@@ -49,6 +53,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91705" name="Berserker Blade +7" type="EtcItem">
 		<!-- Double-click to obtain Berserker Blade enchanted to +7. -->
@@ -59,6 +64,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91706" name="Great Pata +7" type="EtcItem">
 		<!-- Double-click to obtain Great Pata enchanted to +7. -->
@@ -69,6 +75,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91707" name="Highest Quality Armor Set (C-grade) Chest +4" additionalName="Heavy Armor" type="EtcItem">
 		<!-- Double-click to obtain Full Plate Helmet, Full Plate Armor, Full Plate Gauntlets and Full Plate Boots, all equipment enchanted to +4. -->
@@ -79,6 +86,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91708" name="Highest Quality Armor Set (C-grade) Chest +4" additionalName="Light Armor" type="EtcItem">
 		<!-- Double-click to obtain Full Plate Helmet, Drake Leather Armor, Drake Leather Gloves and Drake Leather Boots, all equipment enchanted to +4. -->
@@ -89,6 +97,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91709" name="Highest Quality Armor Set (C-grade) Chest +4" additionalName="Robe" type="EtcItem">
 		<!-- Double-click to obtain Full Plate Helmet, Karmian Tunic, Karmian Stockings, Karmian Gloves and Karmian Boots, all equipment enchanted to +4. -->
@@ -99,6 +108,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91710" name="Weapon Ticket" type="EtcItem">
 		<!-- Required to unleash the power of Spear/ Falchion/ Iron Hammer/ Voodoo Doll/ Flanged Mace/ Sword Breaker/ Viper Fang/ Compound Bow Amulet. Can be used to obtain a D-grade enchanted weapon. -->
@@ -106,6 +116,7 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91711" name="Sayha's Mark" type="EtcItem">
 		<!-- Double-click to obtain Wind's Blessing Chest and Sayha's Storm Lv. 3. Gives a chance to obtain Sayha's Treasure or Sayha's Shining Treasure. Until the maintenance 01/30/2019 has a certain chance to give Sayha's Summon Stick that can be used to summon various monsters. -->
@@ -116,6 +127,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91712" name="Sayha's Storm Lv. 3" additionalName="Event" type="EtcItem">
 		<!-- Sayha's Grace points +100%, Acquired XP/ SP +200%. The effect remains after death. Duration: 20 min. Cooldown: 1 min. Available if Sayha's Grace point bar is filled by more than one unit. -->
@@ -126,6 +138,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91713" name="Sayha's Storm Lv. 3" type="EtcItem">
 		<!-- Sayha's Grace points +100%, Acquired XP/ SP +200%. The effect remains after death. Duration: 20 min. Cooldown: 1 min. Available if Sayha's Grace point bar is filled by more than one unit. -->
@@ -135,6 +148,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91714" name="Sayha's Summoning Stick" type="EtcItem">
 		<!-- Randomly summons 1 of the 6 monsters. The killer of that monster receives a certain amount of XP that is not affected by any bonus XP effects. Cooldown: 10 sec. -->
@@ -144,6 +158,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91715" name="Sayha's Treasure" type="EtcItem">
 		<!-- Double-click to obtain 1 rare item, including rare necklaces and Sayha's Cloak +10. -->
@@ -154,6 +169,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91716" name="Sayha's Shining Treasure" type="EtcItem">
 		<!-- Double-click to obtain 1 rare item, incuding S-grade Weapon/ Armor Pack, Enchant Scroll Chest, and Manuscript Chest. -->
@@ -165,6 +181,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91717" name="High Grade Stable Scroll: Enchant Weapon (S-grade)" type="EtcItem">
 		<!-- For S-grade weapons. P. Atk. +5 for one-handed swords/ blunts, daggers, spears. P. Atk. +6 for two-handed swords/ blunts, dual sword, fists. P. Atk. +10 for bows. M. Atk. +4 for all weapons. Starting from +4, P./ M. Atk. bonus is doubled. In case of failure the item is not crystallized, but its enchant value is reset to 0. Can be used with weapons enchanted from +7 to +15. -->
@@ -172,6 +189,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91718" name="High Grade Stable Scroll: Enchant Armor (S-grade)" type="EtcItem">
 		<!-- For S-grade armor and accessories from +6 to +9. P. Def. +2. Starting from +4, P. Def. +8, Max HP increased with each enchant level. In case of failure the item is not crystallized, but its enchant value is reset to 0. -->
@@ -179,6 +197,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91719" name="Special Black Sayha's Cloak" type="Armor">
 		<!-- A cloak filled with Sayha's energy. Can be upgraded only with Scrolls: Enchant Special Sayha's Cloak. Activates special effects depending on the enchant level. -->
@@ -221,6 +240,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="91723" name="Iron Bracelet" additionalName="15 days" type="Armor">
 		<!-- Available for 15 days. Unlocks 1 talisman slot. -->
@@ -245,6 +267,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91723" min="1" max="1" chance="100" /> <!-- Iron Bracelet - 15 days -->
 		</capsuled_items>
@@ -257,6 +280,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91726" name="Scroll of Escape: Windmill Hill" type="EtcItem">
 		<!-- Can be used to teleport to the Windmill Hill. -->
@@ -266,6 +290,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91727" name="Scroll of Escape: Ruins of Agony" type="EtcItem">
 		<!-- Can be used to teleport to the Ruins of Agony. -->
@@ -275,6 +300,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91728" name="Reinforced Spear Chest" type="EtcItem">
 		<!-- Double-click to obtain Spear +16. -->
@@ -286,6 +312,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91729" name="Reinforced Falchion Chest" type="EtcItem">
 		<!-- Double-click to obtain Falchion enchanted to +16. -->
@@ -297,6 +324,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91730" name="Reinforced Iron Hammer Chest" type="EtcItem">
 		<!-- Double-click to obtain Iron Hammer +16. -->
@@ -308,6 +336,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91731" name="Reinforced Voodoo Doll Chest" type="EtcItem">
 		<!-- Double-click to obtain Voodoo Doll +16. -->
@@ -319,6 +348,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91732" name="Reinforced Flanged Mace Chest" type="EtcItem">
 		<!-- Double-click to obtain Flanged Mace +16. -->
@@ -330,6 +360,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91733" name="Reinforced Sword Breaker" type="EtcItem">
 		<!-- Double-click to obtain Sword Breaker +16. -->
@@ -341,6 +372,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91734" name="Reinforced Viper Fang Chest" type="EtcItem">
 		<!-- Double-click to obtain Viper Fang +16. -->
@@ -352,6 +384,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91735" name="Reinforced Compound Bow Chest" type="EtcItem">
 		<!-- Double-click to obtain Compound Bow +16. -->
@@ -363,6 +396,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91736" name="Scroll of Escape: High Priest Raymond" type="EtcItem">
 		<!-- Can be used to teleport to High Priest Raymond in Gludio. -->
@@ -372,6 +406,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91737" name="Brooch Lv. 1" additionalName="15 days" type="Armor">
 		<!-- Available for 15 days. Opens up 2 jewel slots. -->
@@ -396,6 +431,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91737" min="1" max="1" chance="100" /> <!-- Brooch Lv. 1 - 15 days -->
 		</capsuled_items>
@@ -416,6 +452,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91741" name="Einhasad's Protection" additionalName="Event" type="EtcItem">
 		<!-- Acquired XP/ SP +100% for 1 h. Cooldown: 1 min. The effect remains after death. -->
@@ -426,6 +463,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91742" name="Master Fisherman's Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Soulshot Ticket, Fishing Shot, Weapon Coupon. -->
@@ -435,6 +473,7 @@
 		<set name="material" val="FISH" />
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91743" name="Apiggy" type="EtcItem">
 		<!-- Special coin from the Magic Laboratory that was used for branding Enchanted Piglet and Golden Piglet. Take several of these to Magic Laboratory Assistant to exchange them for valuable items. -->
@@ -445,6 +484,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91744" name="Insolence Crafting Pack" type="EtcItem">
 		<!-- Contains materials for crafting Talisman of Insolence. Double-click to obtain Energy of Insolence (10 pcs), 120 Talisman Crystals, 250 Elemental Stones. -->
@@ -457,6 +497,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49685" min="10" max="10" chance="100" /> <!-- Energy of Insolence -->
 			<item id="49684" min="120" max="120" chance="100" /> <!-- Talisman Crystal -->
@@ -497,6 +538,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="358" min="1" max="1" chance="100" /> <!-- Blue Wolf Breastplate -->
 			<item id="2380" min="1" max="1" chance="100" /> <!-- Blue Wolf Gaiters -->
@@ -515,6 +557,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2391" min="1" max="1" chance="100" /> <!-- Blue Wolf Leather Armor -->
 			<item id="90462" min="1" max="1" chance="100" /> <!-- Blue Wolf Helmet - Light -->
@@ -532,6 +575,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2398" min="1" max="1" chance="100" /> <!-- Blue Wolf Tunic -->
 			<item id="2403" min="1" max="1" chance="100" /> <!-- Blue Wolf Stockings -->
@@ -550,6 +594,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2381" min="1" max="1" chance="100" /> <!-- Doom Plate Armor -->
 			<item id="90464" min="1" max="1" chance="100" /> <!-- Doom Helmet - Heavy -->
@@ -567,6 +612,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2392" min="1" max="1" chance="100" /> <!-- Doom Leather Armor -->
 			<item id="90465" min="1" max="1" chance="100" /> <!-- Doom Helmet - Light -->
@@ -584,6 +630,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2404" min="1" max="1" chance="100" /> <!-- Doom Stockings -->
 			<item id="2399" min="1" max="1" chance="100" /> <!-- Doom Tunic -->
@@ -602,6 +649,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="926" min="1" max="1" chance="100" /> <!-- Black Ore Necklace -->
 			<item id="895" min="2" max="2" chance="100" /> <!-- Black Ore Ring -->
@@ -618,6 +666,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="800" max="800" chance="100" /> <!-- L-Coin -->
 		</capsuled_items>
@@ -632,6 +681,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="8000" max="8000" chance="100" /> <!-- L-Coin -->
 		</capsuled_items>
@@ -647,6 +697,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="ENCHT_AM" /> <!-- BLESS_ENCHT_AM -->
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40056" level="1" /> <!-- Scroll: Enchant Talisman of Eva -->
 		</skills>
@@ -660,6 +711,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91758" name="Ruby Lv. 5" additionalName="3 days" type="Armor">
 		<!-- Available for 3 days. Soulshot, Blessed Soulshot and Beast Soulshot damage +16%. The effect doesn't stack if two identical jewels are equipped, the higher-level jewel takes precedence. -->
@@ -707,6 +759,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91762" name="PA Treasure Chest" type="EtcItem">
 		<!-- An attendance reward for PA users. Double-click to obtain one of the following items: Special Dragon Fruit, PA Coins, Talisman of Baium, Weapon Pack (Best A-grade). -->
@@ -718,6 +771,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91763" name="PA Coin" type="EtcItem">
 		<!-- Double-click to obtain 300 PA points. -->
@@ -728,6 +782,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91764" name="Avadon Heavy Armor Set" type="EtcItem">
 		<!-- Double-click to obtain the Avadon heavy armor set (breastplate, gaiters, circlet, gloves, boots). -->
@@ -739,6 +794,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2376" min="1" max="1" chance="100" /> <!-- Avadon Breastplate -->
 			<item id="2379" min="1" max="1" chance="100" /> <!-- Avadon Gaiters -->
@@ -757,6 +813,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2390" min="1" max="1" chance="100" /> <!-- Avadon Leather Armor -->
 			<item id="90456" min="1" max="1" chance="100" /> <!-- Avadon Circlet - Light -->
@@ -774,6 +831,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2406" min="1" max="1" chance="100" /> <!-- Avadon Robe -->
 			<item id="90457" min="1" max="1" chance="100" /> <!-- Avadon Circlet - Robe -->
@@ -793,6 +851,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" chance="100" /> <!-- Talisman of Aden -->
 			<item id="91756" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Talisman of Aden -->
@@ -806,6 +865,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91769" name="Shining Savior's Earring" additionalName="1 day" type="Armor">
 		<!-- Available for 1 day. Acquired XP/ SP +2%, Max HP +50, Max MP +30, Mental/ Stun Resistance +4%. Activates the Vampiric Rage effect. Effects of two identical earrings do not stack. -->
@@ -855,6 +915,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91773" name="Sayha's Grace Set" type="EtcItem">
 		<!-- Double-click to obtain Sayha's Blessing (200 pc.), Sayha's Storm Lv. 3 (30 pc.), and other items. -->
@@ -865,6 +926,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91774" name="Miraculous Rudolph Potion" type="EtcItem">
 		<!-- Transforms into Rudolph for 5 min. P./ M. Atk. +150, P./ M. Def. +100, Atk. Spd./ Casting Spd. +100, Speed +10, HP/ MP Recovery Rate +30%. -->
@@ -873,6 +935,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91775" name="Plated Leather Armor Set" type="EtcItem">
 		<!-- Double-click to obtain Plated Leather set (armor, gaiters, boots). -->
@@ -884,6 +947,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="398" min="1" max="1" chance="100" /> <!-- Plated Leather Armor -->
 			<item id="418" min="1" max="1" chance="100" /> <!-- Plated Leather Gaiters -->
@@ -900,6 +964,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91777" name="Magic Fire" additionalName="Event" type="EtcItem">
 		<!-- For 1 h., magic lantern's recovery rate +100%. Cooldown: 1 min. Required level: 1-75. -->
@@ -911,6 +976,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91778" name="Sayha's Storm Lv. 3" additionalName="1 hour" type="EtcItem">
 		<!-- Sayha's Grace points +100%, Acquired XP/ SP +200%. The effect remains after death. Duration: 1 h. Cooldown: 1 min. Available if Sayha's Grace point bar is filled by more than one unit. -->
@@ -921,6 +987,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91779" name="Aden Supply Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: +16 Weapon Pack (B-grade), Antharas' Earring, Talisman of Baium, Ancient Book: Divine Inspiration, Rice Cake of Flaming Fighting Spirit, Dragon Scroll, Sayha's Effect Scroll. -->
@@ -931,6 +998,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91780" name="Dragon Scroll" additionalName="Event" type="EtcItem">
 		<!-- For 20 min., P. Atk. +200, M. Atk. +350, P./ M. Critical Rate +30, Atk. Spd./ Casting Spd. +50, P./ M. Def. +200, Max HP/ MP/ CP +500. Cooldown: 1 min. The effect remains after death. -->
@@ -944,6 +1012,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54071" level="1" /> <!-- Dragon Scroll (Event) -->
 		</skills>
@@ -960,6 +1029,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54070" level="1" /> <!-- Sayha's Effect Scroll (Event) -->
 		</skills>
@@ -974,61 +1044,87 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91783" name="Einhasad's Spellbook Chest" type="EtcItem">
 		<!-- Double-click to obtain a Spellbook that can be used by Humans after the 2nd class transfer. -->
 		<set name="icon" val="icon.sayha2017_box_i01" />
-		<set name="default_action" val="PEEL" />
+		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="54074" level="1" /> <!-- Einhasad's Spellbook Chest -->
+		</skills>
 	</item>
 	<item id="91784" name="Eva's Spellbook Chest" type="EtcItem">
 		<!-- Double-click to obtain a Spellbook that can be used by Elves after the 2nd class transfer. -->
 		<set name="icon" val="icon.sayha2017_box_i01" />
-		<set name="default_action" val="PEEL" />
+		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="54075" level="1" /> <!-- Eva's Spellbook Chest -->
+		</skills>
 	</item>
 	<item id="91785" name="Shilen's Spellbook Chest" type="EtcItem">
 		<!-- Double-click to obtain a Spellbook that can be used by Dark Elves after the 2nd class transfer. -->
 		<set name="icon" val="icon.sayha2017_box_i01" />
-		<set name="default_action" val="PEEL" />
+		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="54076" level="1" /> <!-- Shilen's Spellbook Chest -->
+		</skills>
 	</item>
 	<item id="91786" name="Pa'agrio's Spellbook Chest" type="EtcItem">
 		<!-- Double-click to obtain a Spellbook that can be used by Orcs after the 2nd class transfer. -->
 		<set name="icon" val="icon.sayha2017_box_i01" />
-		<set name="default_action" val="PEEL" />
+		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="54077" level="1" /> <!-- Pa'agrio's Spellbook Chest -->
+		</skills>
 	</item>
 	<item id="91787" name="Maphr's Spellbook Chest" type="EtcItem">
 		<!-- Double-click to obtain a Spellbook that can be used by Dwarves after the 2nd class transfer. -->
 		<set name="icon" val="icon.sayha2017_box_i01" />
-		<set name="default_action" val="PEEL" />
+		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="54078" level="1" /> <!-- Maphr's Spellbook Chest -->
+		</skills>
 	</item>
 	<item id="91788" name="Dragon Belt" type="Armor">
 		<!-- Belt imbued with the dragon's power. Can be enchanted up to +10 with Dragon Belt's Decorations. -->
@@ -1054,6 +1150,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91790" name="Dragon Belt Chest" type="EtcItem">
 		<!-- Double-click to obtain Dragon Belt and 10 Dragon Belt's Decorations. -->
@@ -1064,6 +1161,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91791" name="Venir's Talisman Lv. 25" type="Armor">
 		<!-- CON/ MEN/ DEX/ WIT/ STR/ INT +6, P./ M. Skill Cooldown -7%. With a certain chance absorbs 16% of the inflicted damage as HP and 8% as MP. Can be upgraded if combined with the identical talisman. The effect doesn't stack if two identical talismans are equipped. -->
@@ -1097,6 +1195,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91794" name="Lakfi-Lakfi's Oink" additionalName="Event" type="EtcItem">
 		<!-- For 1 h., Atk. Spd./ Casting Spd. +100, Speed +20, Acquired XP/ SP +10%. The effect remains after death and logout. -->
@@ -1117,6 +1216,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91796" name="Lucky Sack" additionalName="Event" type="EtcItem">
 		<!-- Lakfi-Lakfi's gift to celebrate the new year of Golden Pig. Double-click to obtain the Lakfi-Lakfi's Oink buff and an event reward. -->
@@ -1128,6 +1228,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91797" name="Lucky Sack" additionalName="Event" type="EtcItem">
 		<!-- Lakfi-Lakfi's gift to celebrate the new year of Golden Pig. Double-click to obtain the Lakfi-Lakfi's Oink buff and an event reward. -->
@@ -1139,6 +1240,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91798" name="Golden Lucky Sack" additionalName="Event" type="EtcItem">
 		<!-- Lakfi-Lakfi's gift to celebrate the new year of Golden Pig. Double-click to obtain the Lakfi-Lakfi's Energy buff and an event reward. -->
@@ -1150,6 +1252,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91799" name="Golden Lucky Sack" additionalName="Event" type="EtcItem">
 		<!-- Lakfi-Lakfi's gift to celebrate the new year of Golden Pig. Double-click to obtain the Lakfi-Lakfi's Energy buff and an event reward. -->
@@ -1161,5 +1264,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

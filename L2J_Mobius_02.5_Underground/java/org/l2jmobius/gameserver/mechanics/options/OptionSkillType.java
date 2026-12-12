@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.options;
 
 /**
+ * Defines the different types of skills associated with game options.<br>
+ * This enum is used to categorize how specific mechanics interact with skill systems.
  * @author UnAfraid
  */
 public enum OptionSkillType

@@ -26,6 +26,52 @@
 		<isMagic>4</isMagic>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<stayAfterDeath>true</stayAfterDeath>
+		<effects>
+			<effect name="Speed" fromLevel="5" toLevel="6">
+				<amount>-35</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Speed" fromLevel="7" toLevel="8">
+				<amount>-70</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PvpPhysicalAttackDamageBonus" fromLevel="4" toLevel="4">
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus" fromLevel="4" toLevel="4">
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus" fromLevel="4" toLevel="4">
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalAttackDamageBonus" fromLevel="5" toLevel="6">
+				<amount>-40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus" fromLevel="5" toLevel="6">
+				<amount>-40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus" fromLevel="5" toLevel="6">
+				<amount>-40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalAttackDamageBonus" fromLevel="7" toLevel="8">
+				<amount>-60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus" fromLevel="7" toLevel="8">
+				<amount>-60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus" fromLevel="7" toLevel="8">
+				<amount>-60</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="60003" toLevel="1" name="Server Level Ranking - 1st Place">
 		<!-- A buff for the 1st place in the server level ranking. STR +1. INT +1. CON +1. MEN +1. DEX +1. WIT +1. Recovery Potions' Effect +50. Weight limit +100,000. P. Evasion +20 -->
@@ -180,7 +226,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>

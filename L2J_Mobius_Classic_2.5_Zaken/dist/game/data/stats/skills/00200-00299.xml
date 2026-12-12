@@ -1400,7 +1400,7 @@
 		<abnormalVisualEffect>STEALTH</abnormalVisualEffect>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>7</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<effects>
 			<effect name="ManaDamOverTime">
 				<power>9</power>
@@ -1425,7 +1425,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>43</magicLevel>
-		<mpConsume>8</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<effects>
 			<effect name="HealOverTime">
 				<power>-12</power>
@@ -1718,9 +1718,9 @@
 			<value level="47">73</value>
 			<value level="48">74</value>
 			<value level="49">75</value>
-			<value level="50">76</value>
-			<value level="51">77</value>
-			<value level="52">78</value>
+			<value level="50">83</value>
+			<value level="51">85</value>
+			<value level="52">87</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
@@ -1731,7 +1731,9 @@
 				<weaponType>
 					<item>SWORD</item>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1883,7 +1885,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>5</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpInitialConsume>2</mpInitialConsume>
 		<effects>
 			<effect name="Relax">
 				<power>1</power>
@@ -4785,7 +4787,7 @@
 		<targetType>NONE</targetType>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>23</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>0.4</power>
@@ -5784,44 +5786,83 @@
 			<value level="37">74</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">115</value>
-			<value level="2">119</value>
-			<value level="3">122</value>
-			<value level="4">122</value>
-			<value level="5">127</value>
-			<value level="6">130</value>
-			<value level="7">134</value>
-			<value level="8">139</value>
-			<value level="9">143</value>
-			<value level="10">148</value>
-			<value level="11">152</value>
-			<value level="12">157</value>
-			<value level="13">159</value>
-			<value level="14">159</value>
-			<value level="15">164</value>
-			<value level="16">168</value>
-			<value level="17">173</value>
-			<value level="18">177</value>
-			<value level="19">180</value>
-			<value level="20">185</value>
-			<value level="21">189</value>
-			<value level="22">193</value>
-			<value level="23">195</value>
-			<value level="24">195</value>
-			<value level="25">199</value>
-			<value level="26">203</value>
-			<value level="27">207</value>
-			<value level="28">210</value>
-			<value level="29">214</value>
-			<value level="30">218</value>
-			<value level="31">222</value>
-			<value level="32">224</value>
-			<value level="33">228</value>
-			<value level="34">230</value>
-			<value level="35">233</value>
-			<value level="36">237</value>
-			<value level="37">239</value>
+			<value level="1">92</value>
+			<value level="2">95</value>
+			<value level="3">97</value>
+			<value level="4">97</value>
+			<value level="5">101</value>
+			<value level="6">104</value>
+			<value level="7">107</value>
+			<value level="8">111</value>
+			<value level="9">114</value>
+			<value level="10">118</value>
+			<value level="11">121</value>
+			<value level="12">125</value>
+			<value level="13">127</value>
+			<value level="14">127</value>
+			<value level="15">131</value>
+			<value level="16">134</value>
+			<value level="17">138</value>
+			<value level="18">141</value>
+			<value level="19">144</value>
+			<value level="20">148</value>
+			<value level="21">151</value>
+			<value level="22">154</value>
+			<value level="23">156</value>
+			<value level="24">156</value>
+			<value level="25">159</value>
+			<value level="26">162</value>
+			<value level="27">165</value>
+			<value level="28">168</value>
+			<value level="29">171</value>
+			<value level="30">174</value>
+			<value level="31">177</value>
+			<value level="32">179</value>
+			<value level="33">182</value>
+			<value level="34">184</value>
+			<value level="35">186</value>
+			<value level="36">189</value>
+			<value level="37">191</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">23</value>
+			<value level="2">24</value>
+			<value level="3">25</value>
+			<value level="4">25</value>
+			<value level="5">26</value>
+			<value level="6">26</value>
+			<value level="7">27</value>
+			<value level="8">28</value>
+			<value level="9">29</value>
+			<value level="10">30</value>
+			<value level="11">31</value>
+			<value level="12">32</value>
+			<value level="13">32</value>
+			<value level="14">32</value>
+			<value level="15">33</value>
+			<value level="16">34</value>
+			<value level="17">35</value>
+			<value level="18">36</value>
+			<value level="19">36</value>
+			<value level="20">37</value>
+			<value level="21">38</value>
+			<value level="22">39</value>
+			<value level="23">39</value>
+			<value level="24">39</value>
+			<value level="25">40</value>
+			<value level="26">41</value>
+			<value level="27">42</value>
+			<value level="28">42</value>
+			<value level="29">43</value>
+			<value level="30">44</value>
+			<value level="31">45</value>
+			<value level="32">45</value>
+			<value level="33">46</value>
+			<value level="34">46</value>
+			<value level="35">47</value>
+			<value level="36">48</value>
+			<value level="37">48</value>
+		</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -6049,6 +6090,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6307,6 +6349,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6340,6 +6383,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6373,6 +6417,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6407,6 +6452,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6440,6 +6486,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6473,6 +6520,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6511,6 +6559,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -6632,7 +6681,7 @@
 			<value level="3">74</value>
 			<value level="4">78</value>
 			<value level="5">82</value>
-			<value level="6">83</value>
+			<value level="6">94</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
@@ -7693,11 +7742,7 @@
 		<abnormalType>REAL_TARGET</abnormalType>
 		<affectLimit>9-10</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>
-			<value level="1">500</value>
-			<value level="2">700</value>
-			<value fromLevel="3" toLevel="8">900</value>
-		</affectRange>
+		<affectRange>1000</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<effectPoint>
@@ -7831,12 +7876,12 @@
 			<value level="3">62</value>
 			<value level="4">70</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">8</value>
 			<value level="2">10</value>
 			<value level="3">12</value>
 			<value level="4">13</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<effects>
 			<effect name="MpConsumePerLevel">
 				<power>1.2</power>
@@ -8293,7 +8338,7 @@
 		<abnormalVisualEffect>STEALTH</abnormalVisualEffect>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>46</magicLevel>
-		<mpConsume>9</mpConsume>
+		<mpInitialConsume>9</mpInitialConsume>
 		<effects>
 			<effect name="ChameleonRest">
 				<power>2</power>

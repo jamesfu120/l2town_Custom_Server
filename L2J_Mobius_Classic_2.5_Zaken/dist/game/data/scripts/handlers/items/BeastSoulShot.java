@@ -22,6 +22,7 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -32,11 +33,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
- * Beast SoulShot Handler
+ * Handles the logic for the {@code BeastSoulShot} item.<br>
+ * This class manages how the item interacts with players and summons when used.
  * @author Tempy
  */
 public class BeastSoulShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Soulshot item on a pet or servitor.<br>
+	 * Validates if the user is a {@code Player} with an active, living summon.<br>
+	 * Checks if there are enough shots available to charge the required skills.<br>
+	 * Consumes the items and triggers the visual effects for the soulshot.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The {@code Item} being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -127,9 +139,10 @@ public class BeastSoulShot implements IItemHandler
 			pet.chargeShot(ShotType.SOULSHOTS);
 			
 			// Visual effect change if player has equipped Ruby level 3 or higher.
-			if (activeOwner.getActiveRubyJewel() != null)
+			final BroochJewel ruby = activeOwner.getActiveRubyJewel();
+			if (ruby != null)
 			{
-				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, activeOwner.getActiveRubyJewel().getSkillId(), activeOwner.getActiveRubyJewel().getSkillLevel(), 0, 0), pet);
+				activeOwner.broadcastSkillPacket(new MagicSkillUse(pet, pet, ruby.getSkillId(), ruby.getSkillLevel(), 0, 0), pet);
 			}
 			else
 			{
@@ -145,9 +158,10 @@ public class BeastSoulShot implements IItemHandler
 				s.chargeShot(ShotType.SOULSHOTS);
 				
 				// Visual effect change if player has equipped Ruby level 3 or higher.
-				if (activeOwner.getActiveRubyJewel() != null)
+				final BroochJewel ruby = activeOwner.getActiveRubyJewel();
+				if (ruby != null)
 				{
-					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, activeOwner.getActiveRubyJewel().getSkillId(), activeOwner.getActiveRubyJewel().getSkillLevel(), 0, 0), s);
+					activeOwner.broadcastSkillPacket(new MagicSkillUse(s, s, ruby.getSkillId(), ruby.getSkillLevel(), 0, 0), s);
 				}
 				else
 				{

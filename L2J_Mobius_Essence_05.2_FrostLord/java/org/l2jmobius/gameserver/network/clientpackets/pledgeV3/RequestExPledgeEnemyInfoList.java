@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeEnemyInfoList;
 
 /**
+ * This packet is sent by the client to request a list of enemies for an {@code ExPledge}.<br>
+ * It allows the game server to provide relevant combat information to the player.
  * @author Berezkin Nikolay
  */
 public class RequestExPledgeEnemyInfoList extends ClientPacket

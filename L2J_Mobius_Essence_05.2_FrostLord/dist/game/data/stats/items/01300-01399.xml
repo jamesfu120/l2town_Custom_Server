@@ -674,6 +674,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1335" name="Goblin Club" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A sturdy club made from thick tree branches, used by Goblins. Take it to Treant Bremac. -->
@@ -685,6 +686,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1336" name="Glass Shard" type="EtcItem">
 		<!-- Broken glass piece. Can be sold in any shop for a low price. -->
@@ -697,6 +699,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1337" name="Emerald" type="EtcItem">
 		<!-- Can be sold in any shop for a high price. -->
@@ -709,6 +712,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1338" name="Blue Onyx" type="EtcItem">
 		<!-- Blue jewel. Can be sold in shops. -->
@@ -721,6 +725,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1339" name="Onyx" type="EtcItem">
 		<!-- Black jewel. Can be sold in shops. -->
@@ -733,6 +738,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1340" name="Silvery Leaf" type="EtcItem">
 		<!-- The leaf of a silvery mistletoe. Can be sold in shops. -->
@@ -745,6 +751,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1341" name="Bone Arrow" type="EtcItem">
 		<!-- Arrow made from a piece of sharpened bone. It is used as an arrow for a D-grade bow. -->
@@ -817,6 +824,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1347" name="Monster Eye's Meat" type="EtcItem">
 		<!-- The meat of monster eye. Take this to Grocer Sarien. -->
@@ -829,6 +837,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1348" name="Basilisk's Gizzard" type="EtcItem">
 		<!-- The digestive organ of a basilisk. Take this to Grocer Sarien. -->
@@ -841,6 +850,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1349" name="Anatomy Diagram" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The diagram designed by Avella physicians for human anatomy. Use it to perform Samed's request. -->
@@ -853,6 +863,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1350" name="Zombie Head" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A head of a Zombie from the Ruins. Take it to Samed in Gludio. -->
@@ -865,6 +876,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1351" name="Zombie Heart" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A heart of a Zombie from the Ruins. Take it to Samed in Gludio. -->
@@ -877,6 +889,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1352" name="Zombie Liver" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A liver of a Zombie from the Ruins. Take it to Samed in Gludio. -->
@@ -889,6 +902,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1353" name="Skull" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A skull of a Skeleton from the Ruins. Take it to Samed in Gludio. -->
@@ -901,6 +915,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1354" name="Ribs" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Ribs of a Skeleton from the Ruins. Take it to Samed in Gludio. -->
@@ -913,6 +928,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1355" name="Spine" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spine of a Skeleton from the Ruins. Take it to Samed in Gludio. -->
@@ -925,6 +941,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1356" name="Arm Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. An arm bone of a Skeleton from the Ruins. Take it to Samed in Gludio. -->
@@ -937,6 +954,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1357" name="Thigh Bone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A thigh bone of a Skeleton from the Ruins. Take it to Samed in Gludio. -->
@@ -949,6 +967,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1358" name="Complete Skeleton" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A complete skeleton put together by Varsak. Take it to Samed in Gludio. -->
@@ -961,6 +980,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1359" name="Red Cross Badge" type="EtcItem">
 		<!-- Soldier badge of foreign troops. Take this to Leopold in Gludin. -->
@@ -973,6 +993,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1360" name="Blue Cross Badge" type="EtcItem">
 		<!-- Badge of high ranking of Gracian foreign troops. Take this to Leopold in Gludin. -->
@@ -985,6 +1006,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1361" name="Black Cross Badge" type="EtcItem">
 		<!-- Badge of captain ranking of Gracian foreign troops. Take this to Leopold in Gludin. -->
@@ -997,6 +1019,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1362" name="Spider's Carapace" type="EtcItem">
 		<!-- The hard carapace of a spider. Often used to coat a shield or a helmet. Take this to Trader Arodin. -->
@@ -1009,6 +1032,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1363" name="Spider Silk" type="EtcItem">
 		<!-- Tough, stretchy spider web. Used to make bowstrings. Take this to Trader Arodin. -->
@@ -1021,6 +1045,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1364" name="Spider's Poison Sac" type="EtcItem">
 		<!-- Sac with a spider's deadly Poison in it. Can be sold to Trader Cullinas in Gludin. -->
@@ -1033,6 +1058,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1365" name="Broken Stoneheart" type="EtcItem">
 		<!-- Small pieces of stone found within the remains of a destroyed golem. Take this to Trader Rorento. -->
@@ -1045,6 +1071,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1366" name="Monster Eye's Lens" type="EtcItem">
 		<!-- The transparent part of monster eye. Take this to Grocer Sarien. -->
@@ -1057,6 +1084,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1367" name="Wolf Claw" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Collect 50 Wolf Claws and take them to Armor Merchant Payne. -->
@@ -1069,6 +1097,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1368" name="Imp Shackles" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Metal shackles attached around the necks of all Imps. Take them to Sentry Kristin. -->
@@ -1081,6 +1110,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1369" name="Black Lion Badge" type="EtcItem">
 		<!-- A badge that indicates one is a member of the Black Lion troop. -->
@@ -1093,6 +1123,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1370" name="Spellbook: Aqua Swirl" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Aqua Swirl skill. Used by Elven Wizards. Required level: 20. -->
@@ -1102,6 +1133,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1371" name="Spellbook: Twister" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Twister skill. Used by Dark Wizards. Required level: 20. -->
@@ -1111,6 +1143,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1372" name="Spellbook: Blaze" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Blaze skill. Used by Human Wizards. Required level: 20. -->
@@ -1120,6 +1153,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1373" name="Magic Gem" type="EtcItem">
 		<!-- Ingredient needed for certain magic. -->
@@ -1130,6 +1164,7 @@
 		<set name="price" val="600" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1374" name="Greater Wind Walk Potion" type="EtcItem">
 		<!-- Increases Speed, when used. Duration: 5 min. -->
@@ -1213,6 +1248,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1378" name="Spellbook: Quick Heal" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Quick Heal skill. <Class>. Knight. <Skill effect>. Recovers your HP. -->
@@ -1223,6 +1259,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1379" name="Spellbook: Cure Bleeding" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Cure Bleeding skill. Used by Elven Knights and Elven Scouts. Required level: 24. -->
@@ -1232,6 +1269,7 @@
 		<set name="price" val="1150" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1380" name="Spellbook: Entangle" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Entangle skill. <Classes>. Elven Knight, Elven Scout, Death Blade (Elf). <Skill effect>. Decreases the enemy's Speed. -->
@@ -1242,6 +1280,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1381" name="Spellbook: Freezing Weapon" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Freezing Weapon skill. <Classes>. Palus Knight, Assassin. <Skill effect>. With a certain chance, decreases the enemy's Speed after an attack. -->
@@ -1252,6 +1291,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1382" name="Spellbook: Power Break" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Power Break skill. <Classes>. Palus Knight, Assassin, Death Blade (Dark Elf). <Skill effect>. Decreases the enemy's P. Atk. -->
@@ -1262,6 +1302,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1383" name="Spellbook: Poison" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Poison skill. Used by Palus Knights and Assassins. Required level: 20. -->
@@ -1271,6 +1312,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1384" name="Spellbook: Sprint" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Sprint skill. <Classes>. Elven Knight, Elven Scout, Death Blade (Elf). <Skill effect>. Increases Atk. Spd. and Speed. -->
@@ -1281,6 +1323,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1385" name="Spellbook: Mana Effect Boost" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Mana Effect Boost skill. <Classes>. Cleric. Elven Oracle. Shillien Oracle. <Skill effect>. Increases Max MP and MP Recovery Rate. -->
@@ -1291,6 +1334,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1386" name="Spellbook: Disrupt Undead" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Disrupt Undead skill. Used by Clerics, Elven Oracles and Shillien Oracles. Required level: 20. -->
@@ -1300,6 +1344,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1387" name="Spellbook: Poison Resistance" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Poison Resistance skill. Used by Elven Oracles and Prophets. Required level: Elven Oracle - 35, Prophet - 60. -->
@@ -1309,6 +1354,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1388" name="Spellbook: Mental Shield" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Mental Shield skill. <Classes>. Cleric, Elven Oracle, Shillien Oracle. <Skill effect>. Increases Sleep/ Silence/ Fear/ Hold Resistance. -->
@@ -1319,6 +1365,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1389" name="Spellbook: Holy Weapon" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Holy Weapon skill. Used by Clerics and Elven Oracles. Required level: 25. -->
@@ -1328,6 +1375,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1390" name="Spellbook: Regeneration" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Regeneration skill. Used by Clerics and Elven Oracles. Required level: 35. -->
@@ -1337,6 +1385,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1391" name="Spellbook: Empower" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Empower skill. <Classes>. All classes after the 1st class change, except Orcs. <Skill effect>. Increases M. Atk. -->
@@ -1347,6 +1396,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1392" name="Spellbook: Berserker Spirit" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Berserker Spirit skill. <Classes>. All classes after the 1st class change, except Orcs. <Skill effect>. Decreases Max HP/ MP, increasing P./ M. Atk., Atk. Spd., Casting Spd. and Speed. -->
@@ -1357,6 +1407,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1393" name="Spellbook: Quickness" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Quickness skill. -->
@@ -1366,6 +1417,7 @@
 		<set name="price" val="1250" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1394" name="Spellbook: Sleep" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Sleep skill. <Classes>. Mystic, Cleric, Elven Wizard, Elven Oracle, Dark Wizard, Shillien Oracle. <Skill effect>. Puts the enemy to sleep. -->
@@ -1376,6 +1428,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1397" name="Spellbook: Peace" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Peace skill. Used by Clerics. Required level: 35. -->
@@ -1385,6 +1438,7 @@
 		<set name="price" val="2450" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1398" name="Spellbook: Focus" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Focus skill. <Classes>. All classes after the 1st class change, except Orcs. <Skill effect>. Increases P. Critical Rate. -->
@@ -1395,6 +1449,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1399" name="Spellbook: Concentration" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A spellbook for learning the Concentration skill. <Classes>. Wizard, Cleric, Elven Wizard, Elven Oracle, Dark Wizard, Shillien Oracle. <Skill effect>. Decreases Casting Interruption Rate. -->
@@ -1405,5 +1460,6 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

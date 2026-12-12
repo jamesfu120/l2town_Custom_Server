@@ -93,7 +93,7 @@ public final class Q10854_ToSeizeTheFortress extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			htmltext = "royal_maestre_q10854_06.htm";
 			qs.startQuest();
@@ -338,6 +338,11 @@ public final class Q10854_ToSeizeTheFortress extends Quest
 				}
 				case 10:
 				{
+					if ((qs == null) || !qs.isStarted())
+					{
+						break;
+					}
+					
 					qs.exitQuest(false, true);
 					addExpAndSp(player, 203344446600L, 488025000);
 					giveItems(player, RUNE_STONE, 1);

@@ -20,7 +20,8 @@ import java.time.Duration;
 import java.time.Instant;
 
 /**
- * A class representing the basic property resist of mesmerizing debuffs.
+ * This class represents the basic property resistance for mesmerizing debuffs.<br>
+ * It handles how characters resist specific types of mesmerization effects.
  * @author Nik
  */
 public class BasicPropertyResist
@@ -31,8 +32,9 @@ public class BasicPropertyResist
 	private volatile int _resistanceLevel;
 	
 	/**
-	 * Checks if the resist has expired.
-	 * @return {@code true} if it has expired, {@code false} otherwise
+	 * Checks if the resistance effect has ended.<br>
+	 * It compares the current time against the stored end time.
+	 * @return {@code true} if the resistance is no longer active, {@code false} otherwise.
 	 */
 	public boolean isExpired()
 	{
@@ -40,8 +42,9 @@ public class BasicPropertyResist
 	}
 	
 	/**
-	 * Gets the remain time.
-	 * @return the remain time
+	 * Calculates the time remaining until the resistance expires.<br>
+	 * It compares the current time with the stored end time.
+	 * @return the {@code Duration} between now and the expiration instant
 	 */
 	public Duration getRemainTime()
 	{
@@ -49,8 +52,9 @@ public class BasicPropertyResist
 	}
 	
 	/**
-	 * Gets the resist level.
-	 * @return the resist level
+	 * Retrieves the current level of resistance.<br>
+	 * It returns {@code 0} if the resistance has expired.
+	 * @return The current {@code int} resist level.
 	 */
 	public int getResistLevel()
 	{
@@ -58,7 +62,10 @@ public class BasicPropertyResist
 	}
 	
 	/**
-	 * Increases the resist level while checking if the resist has expired so it starts counting it from 1.
+	 * Increases the current resistance level.<br>
+	 * This method checks if the resistance has expired.<br>
+	 * If it is expired, it resets the level to {@code 1}.<br>
+	 * Otherwise, it increments the existing level by {@code 1}.
 	 */
 	public synchronized void increaseResistLevel()
 	{

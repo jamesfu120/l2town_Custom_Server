@@ -1,0 +1,76 @@
+/*
+ * This file is part of the L2J Mobius project.
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+package org.l2jmobius.gameserver.entity.item.enums;
+
+import org.l2jmobius.gameserver.entity.item.type.CrystalType;
+
+/**
+ * Defines the different quality levels for items in the game.<br>
+ * This enumeration is used to categorize items based on their rarity and power.<br>
+ * It helps determine visual effects, drop rates, and other item properties.
+ * @author UnAfraid
+ */
+public enum ItemGrade
+{
+	NONE,
+	D,
+	C,
+	B,
+	A,
+	S;
+	
+	/**
+	 * Converts a {@code CrystalType} into its corresponding {@code ItemGrade}.<br>
+	 * This method maps specific crystal types to their general quality levels.
+	 * @param type The {@code CrystalType} to convert.
+	 * @return The matching {@code ItemGrade} or {@code null} if no match is found.
+	 */
+	public static ItemGrade valueOf(CrystalType type)
+	{
+		switch (type)
+		{
+			case NONE:
+			{
+				return NONE;
+			}
+			case D:
+			{
+				return D;
+			}
+			case C:
+			{
+				return C;
+			}
+			case B:
+			{
+				return B;
+			}
+			case A:
+			{
+				return A;
+			}
+			case S:
+			{
+				return S;
+			}
+			default:
+			{
+				return null;
+			}
+		}
+	}
+}

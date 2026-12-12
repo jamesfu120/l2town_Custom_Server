@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of available manors.<br>
+ * It helps the client display the correct manor information in the user interface.
  * @author l3x
  */
 public class ExSendManorList extends ServerPacket

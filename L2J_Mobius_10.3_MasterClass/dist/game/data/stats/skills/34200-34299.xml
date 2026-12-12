@@ -94,6 +94,7 @@
 		<!-- The changed appearance inflicts Fear on enemies. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0122</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34219" toLevel="1" name="Anima's Grand Life Force Rush">
 		<!-- Approaching. -->
@@ -109,6 +110,7 @@
 		<!-- A powerful explosion makes you lose concentration and knocks you down for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0122</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34222" toLevel="1" name="Anima's Grand Energy Spike">
 		<!-- A basic magic skill. -->
@@ -124,6 +126,7 @@
 		<!-- Dark energy lifts you in the air for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill4037</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34225" toLevel="1" name="Anima's Grand Powerful Shot">
 		<!-- A ranged debuff. -->
@@ -134,6 +137,7 @@
 		<!-- A powerful arrow shot stuns for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill32498</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34227" toLevel="1" name="Tear to Shreds">
 		<!-- Presentation Skill. -->
@@ -308,19 +312,333 @@
 		<operateType>A1</operateType>
 	</skill>
 	<skill id="34239" toLevel="1" name="Musician's Melody - Olympiad">
-		<!-- For 30 min., Max HP +37%, Max MP +62%, Max CP +37%, P. Atk. +23%, M. Atk. +88%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +30%, Critical Damage for basic attacks +30 min.0, M. Skill Critical Rate +30 min.1, Atk. Spd. +30 min.2, Casting Spd. +30 min.3, received Critical Damage from basic attacks -30 min.4, MP Consumption -30 min.5, Vampiric Rage effect +30 min.6. With a certain chance, increases P. Critical Damage when hit. -->
+		<!-- For 30 min., Max HP +37%, Max MP +62%, Max CP +37%, P. Atk. +23%, M. Atk. +88%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +30%, Critical Damage for basic attacks +30%, M. Skill Critical Rate +4%, Atk. Spd. +60%, Casting Spd. +60%, received Critical Damage from basic attacks -50%, MP Consumption -10%, Vampiric Rage effect +9%. With a certain chance, increases Critical Damage when hit. -->
 		<icon>icon.skill11517_b</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>1800</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
+		<affectRange>1000</affectRange>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<castRange>900</castRange>
+		<coolTime>0</coolTime>
+		<effectPoint>687</effectPoint>
+		<hitTime>0</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>105</magicLevel>
+		<reuseDelay>2000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</slot>
+			</effect>
+			<effect name="MaxHp">
+				<amount>37</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>37</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>23</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>88</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>40</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>60</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceCriticalDamage">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>2</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>3</magicType>
+			</effect>
+			<effect name="VampiricAttack">
+				<amount>9</amount>
+				<chance>30</chance>
+			</effect>
+			<effect name="TriggerSkillByDamageReceived">
+				<!-- Critical Damage Increase -->
+				<attackerType>Creature</attackerType>
+				<chance>60</chance>
+				<targetType>SELF</targetType>
+				<minDamage>300</minDamage>
+				<skillId>11569</skillId> <!-- Critical Stroke -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34240" toLevel="1" name="Musician's Melody - GM's Blessing">
-		<!-- The GM is always by your side. For 1 h., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +1 h.0, M. Skill Critical Rate +1 h.1, Atk. Spd. +1 h.2, Casting Spd. +1 h.3, received Critical Damage from basic attacks -1 h.4, MP Consumption -1 h.5, Vampiric Rage effect +1 h.6. With a certain chance, increases P. Critical Damage when hit. -->
+		<!-- The GM is always by your side. For 1 h., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +34%, M. Skill Critical Rate +4%, Atk. Spd. +64%, Casting Spd. +62%, received Critical Damage from basic attacks -50%, MP Consumption -10%, Vampiric Rage effect +9%. With a certain chance, increases Critical Damage when hit. -->
 		<icon>icon.skill11517_b</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
+		<basicProperty>NONE</basicProperty>
+		<isMagic>22</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>105</magicLevel>
+		<effects>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</slot>
+			</effect>
+			<effect name="MaxHp">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>70</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>38</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>34</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>40</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>64</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceCriticalDamage">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>2</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>3</magicType>
+			</effect>
+			<effect name="VampiricAttack">
+				<amount>9</amount>
+				<chance>30</chance>
+			</effect>
+			<effect name="TriggerSkillByDamageReceived">
+				<!-- Critical Damage Increase -->
+				<attackerType>Creature</attackerType>
+				<chance>60</chance>
+				<targetType>SELF</targetType>
+				<minDamage>300</minDamage>
+				<skillId>11569</skillId> <!-- Critical Stroke -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34241" toLevel="1" name="Musician's Melody - GM's Blessing">
-		<!-- The GM is always by your side. For 1 h., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +1 h.0, M. Skill Critical Rate +1 h.1, Atk. Spd. +1 h.2, Casting Spd. +1 h.3, received Critical Damage from basic attacks -1 h.4, MP Consumption -1 h.5, Vampiric Rage effect +1 h.6. With a certain chance, increases P. Critical Damage when hit. -->
+		<!-- The GM is always by your side. For 1 h., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +34%, M. Skill Critical Rate +4%, Atk. Spd. +64%, Casting Spd. +62%, received Critical Damage from basic attacks -50%, MP Consumption -10%, Vampiric Rage effect +9%. With a certain chance, increases Critical Damage when hit. -->
 		<icon>icon.skill11517_b</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<isMagic>22</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>105</magicLevel>
+		<effects>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</slot>
+			</effect>
+			<effect name="MaxHp">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>70</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>38</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>34</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>40</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>64</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceCriticalDamage">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>2</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>3</magicType>
+			</effect>
+			<effect name="VampiricAttack">
+				<amount>9</amount>
+				<chance>30</chance>
+			</effect>
+			<effect name="TriggerSkillByDamageReceived">
+				<!-- Critical Damage Increase -->
+				<attackerType>Creature</attackerType>
+				<chance>60</chance>
+				<targetType>SELF</targetType>
+				<minDamage>300</minDamage>
+				<skillId>11569</skillId> <!-- Critical Stroke -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34242" toLevel="2" name="Musician's Melody - Clan Hall">
 		<!-- Level 1: For 30 min., Max HP +37%, Max MP +62%, Max CP +37%, P. Atk. +23%, M. Atk. +88%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +30%, Critical Damage for basic attacks +30 min.0, M. Skill Critical Rate +30 min.1, Atk. Spd. +30 min.2, Casting Spd. +30 min.3, received Critical Damage from basic attacks -30 min.4, MP Consumption -30 min.5, Vampiric Rage effect +30 min.6. With a certain chance, increases P. Critical Damage when hit. -->
@@ -651,7 +969,7 @@
 		<operateType>A1</operateType>
 	</skill>
 	<skill id="34247" toLevel="1" name="Musician's Melody - Olympiad">
-		<!-- A standard buff for all Olympiad participants. For 10 min., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +10 min.0, M. Skill Critical Rate +10 min.1, Atk. Spd. +10 min.2, Casting Spd. +10 min.3, received Critical Damage from basic attacks -10 min.4, MP Consumption -10 min.5, Vampiric Rage effect +10 min.6. With a certain chance, increases P. Critical Damage when hit. -->
+		<!-- A common buff for all Olympiad participants. For 10 min., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +34%, M. Skill Critical Rate +4%, Atk. Spd. +64%, Casting Spd. +62%, received Critical Damage from basic attacks -50%, MP Consumption -10%, Vampiric Rage effect +9%. With a certain chance, increases Critical Damage when hit. -->
 		<icon>icon.olympiad_buff</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -764,9 +1082,116 @@
 		</effects>
 	</skill>
 	<skill id="34248" toLevel="1" name="Musician's Melody - Olympiad">
-		<!-- A standard buff for all Olympiad participants. For 10 min., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +10 min.0, M. Skill Critical Rate +10 min.1, Atk. Spd. +10 min.2, Casting Spd. +10 min.3, received Critical Damage from basic attacks -10 min.4, MP Consumption -10 min.5, Vampiric Rage effect +10 min.6. With a certain chance, increases P. Critical Damage when hit. -->
+		<!-- A common buff for all Olympiad participants. For 10 min., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +34%, M. Skill Critical Rate +4%, Atk. Spd. +64%, Casting Spd. +62%, received Critical Damage from basic attacks -50%, MP Consumption -10%, Vampiric Rage effect +9%. With a certain chance, increases Critical Damage when hit. -->
 		<icon>icon.olympiad_buff</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
+		<affectRange>1000</affectRange>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<coolTime>0</coolTime>
+		<hitTime>0</hitTime>
+		<isMagic>22</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>105</magicLevel>
+		<reuseDelay>2000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</slot>
+			</effect>
+			<effect name="MaxHp">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>70</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>45</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>38</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>34</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>40</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>64</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>62</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceCriticalDamage">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>2</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-10</amount>
+				<mode>PER</mode>
+				<magicType>3</magicType>
+			</effect>
+			<effect name="VampiricAttack">
+				<amount>9</amount>
+				<chance>30</chance>
+			</effect>
+			<effect name="TriggerSkillByDamageReceived">
+				<!-- Critical Damage Increase -->
+				<attackerType>Creature</attackerType>
+				<chance>60</chance>
+				<targetType>SELF</targetType>
+				<minDamage>300</minDamage>
+				<skillId>11569</skillId> <!-- Critical Stroke -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34249" toLevel="1" name="Musician's Melody - Letter Collector (Anniversary)">
 		<!-- For 1 h., Max HP +45%, Max MP +70%, Max CP +45%, P. Atk. +30%, M. Atk. +100%, P. Def. +35%, M. Def. +40%, Critical Rate for basic attacks +38%, Critical Damage for basic attacks +1 h.0, M. Skill Critical Rate +1 h.1, Atk. Spd. +1 h.2, Casting Spd. +1 h.3, received Critical Damage from basic attacks -1 h.4, MP Consumption -1 h.5, Vampiric Rage effect +1 h.6. With a certain chance, increases P. Critical Damage when hit. -->

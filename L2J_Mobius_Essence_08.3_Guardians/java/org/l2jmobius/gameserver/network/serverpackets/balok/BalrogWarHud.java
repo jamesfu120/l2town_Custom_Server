@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the server-side packet for displaying the Balrog War HUD.<br>
+ * It sends necessary information to the client to render the user interface during a Balrog War event.
  * @author Mobius, Serenitty
  */
 public class BalrogWarHud extends ServerPacket
@@ -37,6 +39,13 @@ public class BalrogWarHud extends ServerPacket
 	private final int _stage;
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code BalrogWarHud} packet.<br>
+	 * This constructor initializes the state and stage of the HUD.<br>
+	 * It also calculates the remaining time for the event.
+	 * @param state The current state of the balrog war.
+	 * @param stage The current stage of the balrog war.
+	 */
 	public BalrogWarHud(int state, int stage)
 	{
 		_state = state;

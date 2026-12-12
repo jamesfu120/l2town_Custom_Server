@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of favorite teleport locations to the client.<br>
+ * It allows the player to see their saved coordinates in the user interface.
  * @author Mobius
  */
 public class ExTeleportFavoritesList extends ServerPacket
@@ -37,6 +39,13 @@ public class ExTeleportFavoritesList extends ServerPacket
 	private final List<Integer> _teleports;
 	private final boolean _enable;
 	
+	/**
+	 * Creates a new {@code ExTeleportFavoritesList} packet for a specific player.<br>
+	 * This constructor retrieves the favorite teleports from the player's variables.<br>
+	 * It also sets whether the teleport feature is enabled.
+	 * @param player The {@code Player} object whose favorites will be retrieved.
+	 * @param enable A boolean indicating if the teleport feature should be active.
+	 */
 	public ExTeleportFavoritesList(Player player, boolean enable)
 	{
 		_teleports = player.getVariables().getIntegerList(PlayerVariables.FAVORITE_TELEPORTS);

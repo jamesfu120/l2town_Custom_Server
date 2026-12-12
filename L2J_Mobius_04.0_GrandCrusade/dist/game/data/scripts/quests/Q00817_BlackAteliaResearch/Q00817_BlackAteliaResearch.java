@@ -23,8 +23,8 @@ package quests.Q00817_BlackAteliaResearch;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10841_DeepInsideAteliaFortress.Q10841_DeepInsideAteliaFortress;
@@ -32,7 +32,7 @@ import quests.Q10841_DeepInsideAteliaFortress.Q10841_DeepInsideAteliaFortress;
 /**
  * Black Atelia Research (817)
  * @URL https://l2wiki.com/Black_Atelia_Research
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00817_BlackAteliaResearch extends Quest
 {
@@ -83,15 +83,25 @@ public class Q00817_BlackAteliaResearch extends Quest
 			}
 			case "34051-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34051-07.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				giveItems(player, HARDENER_POUCH_R, 1);
 				addExpAndSp(player, 3631150845L, 8714700);
-				qs.exitQuest(QuestType.REPEATABLE, true);
+				qs.exitQuest(QuestFinishType.REPEATABLE, true);
 				htmltext = event;
 				break;
 			}

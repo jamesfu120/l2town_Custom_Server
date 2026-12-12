@@ -359,7 +359,7 @@
 		<!-- Event item. P. Skill Critical Damage +2% when equipped. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -372,7 +372,7 @@
 		<!-- Event item. M. Skill Critical Damage +2% when equipped. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -384,7 +384,7 @@
 		<!-- Event item. For 15 sec., P. Def. +1800 and M. Def. +1620. Cooldown is 10 min. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -397,7 +397,7 @@
 		<!-- Event item. For 15 sec., defends against debuffs 5 times. Cooldown is 10 min. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -410,7 +410,7 @@
 		<!-- Event item. P. Atk. +5% when equipped. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -423,7 +423,7 @@
 		<!-- Event item. M. Atk. +5% when equipped. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -436,7 +436,7 @@
 		<!-- Event item. P. Def. +6% when equipped. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -449,7 +449,7 @@
 		<!-- Event item. M. Def. +6% when equipped. Effect does not stack with additional Talismans of the same type. -->
 		<set name="icon" val="icon.etc_xmas_talisman_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="150" />
@@ -574,7 +574,7 @@
 		<!-- Rudolph's Nose. -->
 		<set name="icon" val="icon.Accessory_nose_of_rudolph_mask_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
@@ -587,7 +587,7 @@
 		<!-- Santa's warm cloak. -->
 		<set name="icon" val="BranchSys3.icon.g_christmas_cloak" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CLOTH" />
 		<set name="weight" val="220" />
@@ -639,7 +639,7 @@
 		<!-- Available for 7 days. Summons Agathion Rudolph and activates its special abilities. <Special Ability>. - Rudolph's Blessing. - Rudolph's Blessed Resurrection. - Rudolph's Power. - Agathion Teleport (Gludio/ Dion/ Giran/ Aden) -->
 		<set name="icon" val="BranchSys2.icon.event_lbracelet_rudolph" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -653,7 +653,7 @@
 		<!-- Available for 30 days. Summons Agathion Rudolph and activates its special abilities. <Special Ability>. - Rudolph's Blessing. - Rudolph's Blessed Resurrection. - Rudolph's Power. - Agathion Teleport (Gludio/ Dion/ Giran/ Aden) -->
 		<set name="icon" val="BranchSys2.icon.event_lbracelet_rudolph" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -809,7 +809,7 @@
 		<!-- P./ M. Def. +13, Max HP +6%, Max MP +2%, P./ M. Atk. +2%. Can be upgraded to higher level with Talisman of Authority Fragment. Does not disappear in case of failure. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_g_Lv1" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -820,7 +820,7 @@
 		<!-- P./ M. Def. +15, Max HP +8%, Max MP +4%, P./ M. Atk. +2%. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_g_Lv2" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -831,7 +831,7 @@
 		<!-- P./ M. Def. +18, Max HP +10%, Max MP +6%, P./ M. Atk. +3%. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_g_Lv3" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -842,7 +842,7 @@
 		<!-- P./ M. Def. +20, Max HP +12%, Max MP +8%, P./ M. Atk. +3%. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_g_Lv4" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -853,7 +853,7 @@
 		<!-- P./ M. Def. +24, Max HP +12%, Max MP +8%, P./ M. Atk. +5%. Can be upgraded to Noble Talisman of Authority by Blacksmith Baggins in Giran. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_g_lv5" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -864,7 +864,7 @@
 		<!-- When equipped, P./ M. Def. +26, HP +12%, MP +8%, P./ M. Atk. +5%, Atk. Spd. +3%, Casting Spd. +2%. Can be upgraded to higher level using Talisman of Authority Fragment. Does not disappear if upgrade fails. Effects from two such talismans do not stack. -->
 		<set name="icon" val="icon.sayhas_talisman_pve_Lv1" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -875,7 +875,7 @@
 		<!-- P./ M. Def. +31, Max HP +14%, Max MP +10%, P./ M. Atk. +6%, Atk. Spd. +3%, Casting Spd. +2%. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pve_Lv2" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -886,7 +886,7 @@
 		<!-- P./ M. Def. +36, Max HP +14%, Max MP +12%, P./ M. Atk. +7%, Atk. Spd. +4%, Casting Spd. +3%. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pve_Lv3" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -897,7 +897,7 @@
 		<!-- P./ M. Def. +41, Max HP +18%, Max MP +14%, P./ M. Atk. +8%, Atk. Spd. +4%, Casting Spd. +3%. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pve_Lv4" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -908,7 +908,7 @@
 		<!-- P./ M. Def. +46, Max HP +18%, Max MP +14%, P./ M. Atk. +10%, Atk Spd. +5%, Casting Spd. +3%. Can be upgraded to Radiant Talisman of Authority by Blacksmith Baggins in Giran. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pve_lv5" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -919,7 +919,7 @@
 		<!-- P./ M. Def. +51, Max HP +18%, Max MP +14%, P./ M. Atk. +10%, Atk Spd. +6%, Casting Spd. +4%, P. Critical Rate +10, M. Critical Rate +20, P. Skill Power +5%, M. Skill Power +10%. Activates Power of Shunaiman Lv. 1. Can be upgraded to higher level with Talisman of Authority Fragment. Does not disappear in case of failure. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pvp_Lv1" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -930,7 +930,7 @@
 		<!-- P./ M. Def. +55, Max HP +20%, Max MP +16%, P./ M. Atk. +11%, Atk Spd. +7%, Casting Spd. +5%, P. Critical Rate +10, M. Critical Rate +20, P. Skill Power +6%, M. Skill Power +11%. Activates Power of Shunaiman Lv. 1. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pvp_Lv2" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -941,7 +941,7 @@
 		<!-- P./ M. Def. +59, Max HP +22%, Max MP +18%, P./ M. Atk. +12%, Atk Spd. +8%, Casting Spd. +6%, P. Critical Rate +20, M. Critical Rate +30, P. Skill Power +7%, M. Skill Power +12%. Activates Power of Shunaiman Lv. 1. Can be upgraded to higher level with Talisman of Authority Fragment. In case of failure the talisman level value drops to 1. The effect doesn't stack if two identical talismans are equipped. -->
 		<set name="icon" val="icon.sayhas_talisman_pvp_Lv3" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="head" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="enchant_enabled" val="true" />
@@ -953,7 +953,7 @@
 		<set name="icon" val="icon.sayhas_talisman_pvp_Lv4" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="LIGHT" />
-		<set name="bodypart" val="waist" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -964,7 +964,7 @@
 		<set name="icon" val="icon.sayhas_talisman_pvp_lv5" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="LIGHT" />
-		<set name="bodypart" val="waist" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_dropable" val="false" />
@@ -983,6 +983,7 @@
 		<!-- Can be used to summon another character. The summoned must be in your party and wear the ring. -->
 		<set name="icon" val="icon.accessory_shiny_couple_ring" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="is_tradable" val="false" />
@@ -1004,7 +1005,7 @@
 		<!-- Tuxedo for male characters, and a wedding dress for female characters. Equipping this disables armor. Hair accessories, weapons, and magic armor remain equipped. -->
 		<set name="icon" val="icon.armor_t2000_ul_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="brooch_jewel" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CLOTH" />
 		<set name="weight" val="1000" />
@@ -1016,7 +1017,7 @@
 		<!-- A shining white Wedding Veil, intended for female characters only. Occupies 2 Hair Accessory slots. -->
 		<set name="icon" val="BranchSys2.icon.br_wedding_vail_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="brooch_jewel" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

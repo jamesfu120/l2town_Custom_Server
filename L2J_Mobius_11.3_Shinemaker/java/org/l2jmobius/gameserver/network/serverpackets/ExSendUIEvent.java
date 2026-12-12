@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send UI events from the server to the client.<br>
+ * It allows the game server to trigger specific interface actions or updates for a {@code Player}.
+ */
 public class ExSendUIEvent extends ServerPacket
 {
 	// UI Types
@@ -54,8 +58,9 @@ public class ExSendUIEvent extends ServerPacket
 	private List<String> _params = null;
 	
 	/**
-	 * Remove UI
-	 * @param player
+	 * Creates a new {@code ExSendUIEvent} to remove an existing UI element.<br>
+	 * This constructor uses the default values for all internal fields.
+	 * @param player The {@code Player} who will receive this event.
 	 */
 	public ExSendUIEvent(Player player)
 	{
@@ -63,12 +68,15 @@ public class ExSendUIEvent extends ServerPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param uiType
-	 * @param currentPoints
-	 * @param maxPoints
-	 * @param npcString
-	 * @param params
+	 * Sends a UI event to a specific player.<br>
+	 * This method handles various UI types like progress bars or timers.<br>
+	 * It uses the provided {@code NpcStringId} and optional parameters to configure the display.
+	 * @param player The {@code Player} who will receive the packet.
+	 * @param uiType The integer type of the UI event to send.
+	 * @param currentPoints The current value for the progress or counter.
+	 * @param maxPoints The maximum possible value for the progress or counter.
+	 * @param npcString The {@code NpcStringId} associated with this UI element.
+	 * @param params Variable arguments for additional configuration data.
 	 */
 	public ExSendUIEvent(Player player, int uiType, int currentPoints, int maxPoints, NpcStringId npcString, String... params)
 	{
@@ -76,12 +84,14 @@ public class ExSendUIEvent extends ServerPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param hide
-	 * @param countUp
-	 * @param startTime
-	 * @param endTime
-	 * @param text
+	 * Creates a new UI event for a specific player.<br>
+	 * This constructor handles the conversion of time values into minutes and seconds.
+	 * @param player The {@code Player} who will receive the event.
+	 * @param hide Set to {@code true} if the UI should be hidden.
+	 * @param countUp Set to {@code true} if the timer counts upwards.
+	 * @param startTime The starting time in seconds.
+	 * @param endTime The ending time in seconds.
+	 * @param text The display text for the UI event.
 	 */
 	public ExSendUIEvent(Player player, boolean hide, boolean countUp, int startTime, int endTime, String text)
 	{
@@ -89,13 +99,15 @@ public class ExSendUIEvent extends ServerPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param hide
-	 * @param countUp
-	 * @param startTime
-	 * @param endTime
-	 * @param npcString
-	 * @param params
+	 * Creates a new UI event packet for a specific player.<br>
+	 * This constructor handles the conversion of time values into minutes and seconds.
+	 * @param player The {@code Player} who will receive the packet.
+	 * @param hide Whether to hide the UI element when it is sent.
+	 * @param countUp Whether the timer should count upwards.
+	 * @param startTime The total start time in seconds.
+	 * @param endTime The total end time in seconds.
+	 * @param npcString The {@code NpcStringId} associated with the event.
+	 * @param params Additional string parameters for the UI event.
 	 */
 	public ExSendUIEvent(Player player, boolean hide, boolean countUp, int startTime, int endTime, NpcStringId npcString, String... params)
 	{
@@ -103,15 +115,17 @@ public class ExSendUIEvent extends ServerPacket
 	}
 	
 	/**
-	 * @param player
-	 * @param type
-	 * @param countUp
-	 * @param startTime
-	 * @param startTime2
-	 * @param endTime
-	 * @param endTime2
-	 * @param npcstringId
-	 * @param params
+	 * Sends a UI event packet to a specific player.<br>
+	 * This constructor initializes all necessary fields for the UI event.
+	 * @param player The {@code Player} receiving the packet.
+	 * @param type The type of UI event to display.
+	 * @param countUp Whether the counter should increment.
+	 * @param startTime The first start time value.
+	 * @param startTime2 The second start time value.
+	 * @param endTime The first end time value.
+	 * @param endTime2 The second end time value.
+	 * @param npcstringId The {@code NpcStringId} for the UI text.
+	 * @param params Additional string parameters for the event.
 	 */
 	public ExSendUIEvent(Player player, int type, int countUp, int startTime, int startTime2, int endTime, int endTime2, int npcstringId, String... params)
 	{

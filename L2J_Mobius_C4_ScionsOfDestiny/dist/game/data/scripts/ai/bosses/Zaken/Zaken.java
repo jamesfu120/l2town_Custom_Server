@@ -29,15 +29,22 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
+import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
 import org.l2jmobius.gameserver.entity.zone.type.BossZone;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
+import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
+import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
+import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
+import org.l2jmobius.gameserver.mechanics.events.holders.OnDayNightChange;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -46,13 +53,8 @@ import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Controls Zaken raid boss behavior, including form switching, teleport logic and minion spawning.<br>
- * Persists boss state across restarts and cleans up scheduled tasks on death.
- * <ul>
- * <li>Day/night face management and regeneration handling.</li>
- * <li>Teleport logic based on combat state, distance and HP thresholds.</li>
- * <li>Minion wave spawning and delayed minion respawn scheduling.</li>
- * </ul>
+ * This class defines the artificial intelligence behavior for the {@code Zaken} boss.<br>
+ * It handles the logic for combat actions and interactions within the game world.
  * @author BazookaRpm
  */
 public class Zaken extends Script
@@ -66,6 +68,9 @@ public class Zaken extends Script
 	private static final int VALE_MASTER_B_NPC_ID = 29024;
 	private static final int PIRATES_ZOMBIE_CAPTAIN_B_NPC_ID = 29026;
 	private static final int PIRATES_ZOMBIE_B_NPC_ID = 29027;
+	
+	// Door identifier.
+	private static final int ZAKEN_DOOR_ID = 21240006;
 	
 	// Boss status flags.
 	private static final byte STATUS_ALIVE = 0;
@@ -165,7 +170,10 @@ public class Zaken extends Script
 	private Player _areaTeleportPlayer5 = null;
 	
 	/**
-	 * Initializes listeners and restores Zaken state from persistent grand boss data.
+	 * Initializes the {@code Zaken} boss instance.<br>
+	 * Registers all necessary event listeners for the boss.<br>
+	 * Loads the boss location and status from the configuration.<br>
+	 * Spawns the boss or starts a respawn timer if it is currently dead.
 	 */
 	public Zaken()
 	{
@@ -183,7 +191,7 @@ public class Zaken extends Script
 			final long remainingDelay = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (remainingDelay > 0)
 			{
-				startQuestTimer(EVENT_ZAKEN_UNLOCK, remainingDelay, null, null);
+				startScriptTimer(EVENT_ZAKEN_UNLOCK, remainingDelay);
 			}
 			else
 			{
@@ -201,14 +209,15 @@ public class Zaken extends Script
 	}
 	
 	/**
-	 * Handles scheduled events, including minion respawns and boss timers.
-	 * @param event
-	 * @param npc
-	 * @param player
-	 * @return Event result.
+	 * Processes specific timer events for the Zaken boss.<br>
+	 * Handles minion respawns, main timers, and teleport logic.<br>
+	 * Manages target switching and skill casting based on game state.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} associated with the event.
 	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((event != null) && event.startsWith(MINION_RESPAWN_PREFIX))
 		{
@@ -220,28 +229,28 @@ public class Zaken extends Script
 			catch (Exception e)
 			{
 				LOGGER.warning("Zaken minion respawn event parse failed: event=" + event + ".");
-				return null;
+				return;
 			}
 			
 			_pendingMinionRespawnIds.remove(id);
 			final MinionRespawnData data = _minionRespawnData.remove(id);
 			if (data == null)
 			{
-				return null;
+				return;
 			}
 			
 			if (GrandBossManager.getInstance().getStatus(ZAKEN_NPC_ID) != STATUS_ALIVE)
 			{
-				return null;
+				return;
 			}
 			
 			addSpawn(data.getNpcId(), data.getX(), data.getY(), data.getZ(), data.getHeading(), false, 0);
-			return null;
+			return;
 		}
 		
 		if (event == null)
 		{
-			return null;
+			return;
 		}
 		
 		synchronized (_stateLock)
@@ -253,7 +262,7 @@ public class Zaken extends Script
 					if (_firstMainTick == 1)
 					{
 						_firstMainTick = 0;
-						cancelQuestTimer(TIMER_MAIN, npc, null);
+						cancelScriptTimer(TIMER_MAIN, npc);
 					}
 					
 					int hasDayFace = 0;
@@ -528,7 +537,7 @@ public class Zaken extends Script
 						npc.doCast(SkillData.getInstance().getSkill(SKILL_TELEPORT_SELF, 1));
 					}
 					
-					startQuestTimer(TIMER_MAIN, 30 * MILLIS_PER_SECOND, npc, null);
+					startScriptTimer(TIMER_MAIN, 30 * MILLIS_PER_SECOND, npc);
 					break;
 				}
 				case TIMER_FACTION_TELEPORT:
@@ -678,7 +687,7 @@ public class Zaken extends Script
 							addSpawn(PIRATES_ZOMBIE_B_NPC_ID, 55225, 218236, -2944, getRandom(MAX_HEADING), false, 0);
 							addSpawn(PIRATES_ZOMBIE_B_NPC_ID, 54973, 218075, -2944, getRandom(MAX_HEADING), false, 0);
 							_minionSpawnCycle = 8;
-							cancelQuestTimer(TIMER_MINION_WAVES, null, null);
+							cancelScriptTimer(TIMER_MINION_WAVES);
 							break;
 						}
 					}
@@ -696,16 +705,16 @@ public class Zaken extends Script
 				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
 	/**
-	 * Handles faction assistance calls and triggers conditional boss teleports.
-	 * @param npc
-	 * @param caller
-	 * @param attacker
-	 * @param isPet
+	 * Handles the logic for when a faction call is triggered.<br>
+	 * This method checks if the boss should teleport to the caller based on distance and state.<br>
+	 * It ensures the action only occurs during specific hours and valid conditions.
+	 * @param npc The {@code Npc} instance representing the boss.
+	 * @param caller The {@code Npc} instance that initiated the call.
+	 * @param attacker The {@code Player} who is currently attacking.
+	 * @param isPet A boolean indicating if the attack comes from a pet.
 	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isPet)
@@ -757,7 +766,7 @@ public class Zaken extends Script
 						_teleportTargetX = caller.getX();
 						_teleportTargetY = caller.getY();
 						_teleportTargetZ = caller.getZ();
-						startQuestTimer(TIMER_FACTION_TELEPORT, (MILLIS_PER_SECOND * 3) / 10, npc, null);
+						startScriptTimer(TIMER_FACTION_TELEPORT, (MILLIS_PER_SECOND * 3) / 10, npc);
 					}
 				}
 			}
@@ -765,10 +774,12 @@ public class Zaken extends Script
 	}
 	
 	/**
-	 * Handles post-cast actions for teleport-related skills.
-	 * @param npc
-	 * @param player
-	 * @param skill
+	 * Handles logic that occurs after a spell is completed by an {@code Npc}.<br>
+	 * This method manages specific teleportation behaviors for the boss.<br>
+	 * It handles self-teleport, single-target teleport, and area-of-effect teleport.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was affected by the spell.
+	 * @param skill The {@code Skill} data of the spell that just finished.
 	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
@@ -778,138 +789,143 @@ public class Zaken extends Script
 			if (npc.getId() == ZAKEN_NPC_ID)
 			{
 				final int skillId = skill.getId();
-				if (skillId == SKILL_TELEPORT_SELF)
+				switch (skillId)
 				{
-					npc.teleToLocation(_teleportTargetX, _teleportTargetY, _teleportTargetZ);
-					npc.getAI().setIntentionIdle();
-				}
-				else if (skillId == SKILL_TELEPORT_SINGLE)
-				{
-					final Location location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-					player.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-					npc.asAttackable().stopHating(player);
-					final Creature nextTarget = npc.asAttackable().getMostHated();
-					if (nextTarget != null)
+					case SKILL_TELEPORT_SELF:
 					{
-						npc.getAI().setIntentionAttack(nextTarget);
+						npc.teleToLocation(_teleportTargetX, _teleportTargetY, _teleportTargetZ);
+						npc.getAI().setIntentionIdle();
+						break;
 					}
-				}
-				else if (skillId == SKILL_TELEPORT_AREA)
-				{
-					int shouldSkipOtherTeleport = 0;
-					Location location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-					player.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-					npc.asAttackable().stopHating(player);
-					
-					if ((_areaTeleportPlayer1 != null) && (_areaTeleportTrackedCount > 0) && (_areaTeleportPlayer1 != player) && (_areaTeleportPlayer1.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer1.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
+					case SKILL_TELEPORT_SINGLE:
 					{
-						final long dx = (long) _areaTeleportPlayer1.getX() - player.getX();
-						final long dy = (long) _areaTeleportPlayer1.getY() - player.getY();
-						if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
+						final Location location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+						player.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+						npc.asAttackable().stopHating(player);
+						final Creature nextTarget = npc.asAttackable().getMostHated();
+						if (nextTarget != null)
 						{
-							shouldSkipOtherTeleport = 1;
+							npc.getAI().setIntentionAttack(nextTarget);
 						}
-						else
+						break;
+					}
+					case SKILL_TELEPORT_AREA:
+					{
+						int shouldSkipOtherTeleport = 0;
+						Location location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+						player.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+						npc.asAttackable().stopHating(player);
+						
+						if ((_areaTeleportPlayer1 != null) && (_areaTeleportTrackedCount > 0) && (_areaTeleportPlayer1 != player) && (_areaTeleportPlayer1.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer1.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
 						{
-							shouldSkipOtherTeleport = 0;
+							final long dx = (long) _areaTeleportPlayer1.getX() - player.getX();
+							final long dy = (long) _areaTeleportPlayer1.getY() - player.getY();
+							if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
+							{
+								shouldSkipOtherTeleport = 1;
+							}
+							else
+							{
+								shouldSkipOtherTeleport = 0;
+							}
+							
+							if (shouldSkipOtherTeleport == 0)
+							{
+								location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+								_areaTeleportPlayer1.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+								npc.asAttackable().stopHating(_areaTeleportPlayer1);
+							}
 						}
 						
-						if (shouldSkipOtherTeleport == 0)
+						if ((_areaTeleportPlayer2 != null) && (_areaTeleportTrackedCount > 1) && (_areaTeleportPlayer2 != player) && (_areaTeleportPlayer2.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer2.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
 						{
-							location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-							_areaTeleportPlayer1.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-							npc.asAttackable().stopHating(_areaTeleportPlayer1);
-						}
-					}
-					
-					if ((_areaTeleportPlayer2 != null) && (_areaTeleportTrackedCount > 1) && (_areaTeleportPlayer2 != player) && (_areaTeleportPlayer2.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer2.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
-					{
-						final long dx = (long) _areaTeleportPlayer2.getX() - player.getX();
-						final long dy = (long) _areaTeleportPlayer2.getY() - player.getY();
-						if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
-						{
-							shouldSkipOtherTeleport = 1;
-						}
-						else
-						{
-							shouldSkipOtherTeleport = 0;
-						}
-						
-						if (shouldSkipOtherTeleport == 0)
-						{
-							location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-							_areaTeleportPlayer2.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-							npc.asAttackable().stopHating(_areaTeleportPlayer2);
-						}
-					}
-					
-					if ((_areaTeleportPlayer3 != null) && (_areaTeleportTrackedCount > 2) && (_areaTeleportPlayer3 != player) && (_areaTeleportPlayer3.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer3.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
-					{
-						final long dx = (long) _areaTeleportPlayer3.getX() - player.getX();
-						final long dy = (long) _areaTeleportPlayer3.getY() - player.getY();
-						if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
-						{
-							shouldSkipOtherTeleport = 1;
-						}
-						else
-						{
-							shouldSkipOtherTeleport = 0;
+							final long dx = (long) _areaTeleportPlayer2.getX() - player.getX();
+							final long dy = (long) _areaTeleportPlayer2.getY() - player.getY();
+							if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
+							{
+								shouldSkipOtherTeleport = 1;
+							}
+							else
+							{
+								shouldSkipOtherTeleport = 0;
+							}
+							
+							if (shouldSkipOtherTeleport == 0)
+							{
+								location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+								_areaTeleportPlayer2.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+								npc.asAttackable().stopHating(_areaTeleportPlayer2);
+							}
 						}
 						
-						if (shouldSkipOtherTeleport == 0)
+						if ((_areaTeleportPlayer3 != null) && (_areaTeleportTrackedCount > 2) && (_areaTeleportPlayer3 != player) && (_areaTeleportPlayer3.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer3.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
 						{
-							location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-							_areaTeleportPlayer3.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-							npc.asAttackable().stopHating(_areaTeleportPlayer3);
-						}
-					}
-					
-					if ((_areaTeleportPlayer4 != null) && (_areaTeleportTrackedCount > 3) && (_areaTeleportPlayer4 != player) && (_areaTeleportPlayer4.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer4.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
-					{
-						final long dx = (long) _areaTeleportPlayer4.getX() - player.getX();
-						final long dy = (long) _areaTeleportPlayer4.getY() - player.getY();
-						if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
-						{
-							shouldSkipOtherTeleport = 1;
-						}
-						else
-						{
-							shouldSkipOtherTeleport = 0;
-						}
-						
-						if (shouldSkipOtherTeleport == 0)
-						{
-							location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-							_areaTeleportPlayer4.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-							npc.asAttackable().stopHating(_areaTeleportPlayer4);
-						}
-					}
-					
-					if ((_areaTeleportPlayer5 != null) && (_areaTeleportTrackedCount >= AREA_TELEPORT_TRACK_LIMIT) && (_areaTeleportPlayer5 != player) && (_areaTeleportPlayer5.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer5.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
-					{
-						final long dx = (long) _areaTeleportPlayer5.getX() - player.getX();
-						final long dy = (long) _areaTeleportPlayer5.getY() - player.getY();
-						if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
-						{
-							shouldSkipOtherTeleport = 1;
-						}
-						else
-						{
-							shouldSkipOtherTeleport = 0;
+							final long dx = (long) _areaTeleportPlayer3.getX() - player.getX();
+							final long dy = (long) _areaTeleportPlayer3.getY() - player.getY();
+							if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
+							{
+								shouldSkipOtherTeleport = 1;
+							}
+							else
+							{
+								shouldSkipOtherTeleport = 0;
+							}
+							
+							if (shouldSkipOtherTeleport == 0)
+							{
+								location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+								_areaTeleportPlayer3.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+								npc.asAttackable().stopHating(_areaTeleportPlayer3);
+							}
 						}
 						
-						if (shouldSkipOtherTeleport == 0)
+						if ((_areaTeleportPlayer4 != null) && (_areaTeleportTrackedCount > 3) && (_areaTeleportPlayer4 != player) && (_areaTeleportPlayer4.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer4.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
 						{
-							location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
-							_areaTeleportPlayer5.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
-							npc.asAttackable().stopHating(_areaTeleportPlayer5);
+							final long dx = (long) _areaTeleportPlayer4.getX() - player.getX();
+							final long dy = (long) _areaTeleportPlayer4.getY() - player.getY();
+							if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
+							{
+								shouldSkipOtherTeleport = 1;
+							}
+							else
+							{
+								shouldSkipOtherTeleport = 0;
+							}
+							
+							if (shouldSkipOtherTeleport == 0)
+							{
+								location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+								_areaTeleportPlayer4.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+								npc.asAttackable().stopHating(_areaTeleportPlayer4);
+							}
 						}
-					}
-					
-					final Creature nextTarget = npc.asAttackable().getMostHated();
-					if (nextTarget != null)
-					{
-						npc.getAI().setIntentionAttack(nextTarget);
+						
+						if ((_areaTeleportPlayer5 != null) && (_areaTeleportTrackedCount >= AREA_TELEPORT_TRACK_LIMIT) && (_areaTeleportPlayer5 != player) && (_areaTeleportPlayer5.getZ() > (player.getZ() - Z_LEVEL_TOLERANCE)) && (_areaTeleportPlayer5.getZ() < (player.getZ() + Z_LEVEL_TOLERANCE)))
+						{
+							final long dx = (long) _areaTeleportPlayer5.getX() - player.getX();
+							final long dy = (long) _areaTeleportPlayer5.getY() - player.getY();
+							if (((dx * dx) + (dy * dy)) > (AREA_TELEPORT_RANGE * (long) AREA_TELEPORT_RANGE))
+							{
+								shouldSkipOtherTeleport = 1;
+							}
+							else
+							{
+								shouldSkipOtherTeleport = 0;
+							}
+							
+							if (shouldSkipOtherTeleport == 0)
+							{
+								location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
+								_areaTeleportPlayer5.teleToLocation(location.getX() + getRandom(TELEPORT_OFFSET_MAX), location.getY() + getRandom(TELEPORT_OFFSET_MAX), location.getZ());
+								npc.asAttackable().stopHating(_areaTeleportPlayer5);
+							}
+						}
+						
+						final Creature nextTarget = npc.asAttackable().getMostHated();
+						if (nextTarget != null)
+						{
+							npc.getAI().setIntentionAttack(nextTarget);
+						}
 					}
 				}
 			}
@@ -917,11 +933,13 @@ public class Zaken extends Script
 	}
 	
 	/**
-	 * Handles Zaken combat actions and conditional skill usage.
-	 * @param npc
-	 * @param attacker
-	 * @param damage
-	 * @param isPet
+	 * Handles the logic triggered when an entity attacks the boss.<br>
+	 * This method manages mount debuffs, hate generation, and random skill casting.<br>
+	 * It also handles specific teleport conditions based on health and time of day.
+	 * @param npc The {@code Npc} instance representing the boss.
+	 * @param attacker The {@code Player} who initiated the attack.
+	 * @param damage The amount of damage dealt to the boss.
+	 * @param isPet A boolean indicating if the attack came from a pet.
 	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
@@ -959,7 +977,8 @@ public class Zaken extends Script
 					originalAttacker = attacker;
 				}
 				
-				npc.asAttackable().addDamageHate(originalAttacker, 0, (int) ((((double) damage / npc.getMaxHp()) / 0.05) * 20000));
+				final int maxHp = npc.getMaxHp();
+				npc.asAttackable().addDamageHate(originalAttacker, 0, (int) ((((double) damage / maxHp) / 0.05) * 20000));
 				
 				if (getRandom(10) < 1)
 				{
@@ -1006,7 +1025,7 @@ public class Zaken extends Script
 					}
 				}
 				
-				if ((getTimeHour() >= NIGHT_END_HOUR) && (npc.getCurrentHp() < ((npc.getMaxHp() * _daytimeTeleportHpStage) / 4.0)))
+				if ((getTimeHour() >= NIGHT_END_HOUR) && (npc.getCurrentHp() < ((maxHp * _daytimeTeleportHpStage) / 4.0)))
 				{
 					_daytimeTeleportHpStage = (_daytimeTeleportHpStage - 1);
 					final Location location = TELEPORT_LOCATIONS[getRandom(TELEPORT_LOCATION_COUNT)];
@@ -1021,10 +1040,12 @@ public class Zaken extends Script
 	}
 	
 	/**
-	 * Handles boss and minion deaths, including respawn scheduling.
-	 * @param npc
-	 * @param killer
-	 * @param isPet
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * It manages boss death states and schedules respawn timers.<br>
+	 * It also handles minion respawn logic for specific NPCs.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
 	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
@@ -1038,12 +1059,12 @@ public class Zaken extends Script
 				npc.broadcastPacket(new PlaySound(1, "BS02_D", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
 				GrandBossManager.getInstance().setStatus(ZAKEN_NPC_ID, STATUS_DEAD);
 				
-				cancelQuestTimer(TIMER_MAIN, npc, null);
-				cancelQuestTimer(TIMER_MINION_WAVES, npc, null);
+				cancelScriptTimer(TIMER_MAIN, npc);
+				cancelScriptTimer(TIMER_MINION_WAVES, npc);
 				
 				for (Integer pendingId : new HashSet<>(_pendingMinionRespawnIds))
 				{
-					cancelQuestTimer(MINION_RESPAWN_PREFIX + pendingId, npc, null);
+					cancelScriptTimer(MINION_RESPAWN_PREFIX + pendingId, npc);
 				}
 				_pendingMinionRespawnIds.clear();
 				_minionRespawnData.clear();
@@ -1056,7 +1077,7 @@ public class Zaken extends Script
 				
 				LOGGER.info("Zaken (npcId=" + ZAKEN_NPC_ID + ") will respawn at: " + TimeUtil.getDateTimeString(currentTime + respawnTime) + " (delayMs=" + respawnTime + ", baseMs=" + baseIntervalMillis + ", randomRangeMs=" + randomRangeMillis + ").");
 				
-				startQuestTimer(EVENT_ZAKEN_UNLOCK, respawnTime, null, null);
+				startScriptTimer(EVENT_ZAKEN_UNLOCK, respawnTime);
 				
 				final StatSet info = GrandBossManager.getInstance().getStatSet(ZAKEN_NPC_ID);
 				info.set("respawn_time", currentTime + respawnTime);
@@ -1076,16 +1097,18 @@ public class Zaken extends Script
 				final String eventName = MINION_RESPAWN_PREFIX + id;
 				_pendingMinionRespawnIds.add(id);
 				_minionRespawnData.put(id, new MinionRespawnData(npcId, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading()));
-				startQuestTimer(eventName, (30 + getRandom(60)) * MILLIS_PER_SECOND, _zakenBoss, null);
+				startScriptTimer(eventName, (30 + getRandom(60)) * MILLIS_PER_SECOND, _zakenBoss);
 			}
 		}
 	}
 	
 	/**
-	 * Handles aggro range entry logic and conditional skill usage.
-	 * @param npc
-	 * @param player
-	 * @param isPet
+	 * Handles logic when a player or pet enters the aggro range of an {@code Npc}.<br>
+	 * It increases damage hate for the target if the boss is inside its zone.<br>
+	 * This method also manages area teleport tracking and random teleport skill casting.
+	 * @param npc The {@code Npc} instance representing the boss.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isPet A boolean indicating if the entity entering the range is a pet.
 	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isPet)
@@ -1110,29 +1133,38 @@ public class Zaken extends Script
 					npc.asAttackable().addDamageHate(target, 1, 200);
 				}
 				
-				if ((player.getZ() > (npc.getZ() - Z_LEVEL_TOLERANCE)) && (player.getZ() < (npc.getZ() + Z_LEVEL_TOLERANCE)))
+				final int npcZ = npc.getZ();
+				if ((player.getZ() > (npcZ - Z_LEVEL_TOLERANCE)) && (player.getZ() < (npcZ + Z_LEVEL_TOLERANCE)))
 				{
 					if ((_areaTeleportTrackedCount < AREA_TELEPORT_TRACK_LIMIT) && (getRandom(3) < 1))
 					{
-						if (_areaTeleportTrackedCount == 0)
+						switch (_areaTeleportTrackedCount)
 						{
-							_areaTeleportPlayer1 = player;
-						}
-						else if (_areaTeleportTrackedCount == 1)
-						{
-							_areaTeleportPlayer2 = player;
-						}
-						else if (_areaTeleportTrackedCount == 2)
-						{
-							_areaTeleportPlayer3 = player;
-						}
-						else if (_areaTeleportTrackedCount == 3)
-						{
-							_areaTeleportPlayer4 = player;
-						}
-						else if (_areaTeleportTrackedCount == 4)
-						{
-							_areaTeleportPlayer5 = player;
+							case 0:
+							{
+								_areaTeleportPlayer1 = player;
+								break;
+							}
+							case 1:
+							{
+								_areaTeleportPlayer2 = player;
+								break;
+							}
+							case 2:
+							{
+								_areaTeleportPlayer3 = player;
+								break;
+							}
+							case 3:
+							{
+								_areaTeleportPlayer4 = player;
+								break;
+							}
+							case 4:
+							{
+								_areaTeleportPlayer5 = player;
+								break;
+							}
 						}
 						
 						_areaTeleportTrackedCount++;
@@ -1187,8 +1219,36 @@ public class Zaken extends Script
 	}
 	
 	/**
-	 * Registers Zaken in the grand boss manager and initializes runtime state.
-	 * @param npc
+	 * Handles the logic when the game world transitions between day and night.<br>
+	 * The Zaken door is opened when night falls.<br>
+	 * The door closes on its own once its close time elapses.
+	 * @param event The {@code OnDayNightChange} object containing the current time state.
+	 */
+	@RegisterEvent(EventType.ON_DAY_NIGHT_CHANGE)
+	@RegisterType(ListenerRegisterType.GLOBAL)
+	public void onDayNightChange(OnDayNightChange event)
+	{
+		if (!event.isNight())
+		{
+			return;
+		}
+		
+		final Door door = DoorData.getInstance().getDoor(ZAKEN_DOOR_ID);
+		if (door == null)
+		{
+			LOGGER.warning("Zaken: Door ID " + ZAKEN_DOOR_ID + " not found in DoorData!");
+			return;
+		}
+		
+		door.openMe();
+		LOGGER.info("Zaken door ID: " + ZAKEN_DOOR_ID + " opened, game time 00:00.");
+	}
+	
+	/**
+	 * Initializes and registers the Zaken boss into the game world.<br>
+	 * This method sets up all necessary AI variables and starts the quest timers.<br>
+	 * It also handles sound broadcasting and minion spawn cycles.
+	 * @param npc The {@code GrandBoss} instance to be spawned.
 	 */
 	public void spawnBoss(GrandBoss npc)
 	{
@@ -1206,11 +1266,14 @@ public class Zaken extends Script
 			_pendingMinionRespawnIds.clear();
 			_minionRespawnData.clear();
 			
-			npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
+			final int x = npc.getX();
+			final int y = npc.getY();
+			final int z = npc.getZ();
+			npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), x, y, z));
 			_teleportInProgress = 0;
-			_teleportTargetX = npc.getX();
-			_teleportTargetY = npc.getY();
-			_teleportTargetZ = npc.getZ();
+			_teleportTargetX = x;
+			_teleportTargetY = y;
+			_teleportTargetZ = z;
 			_minionSpawnCycle = 0;
 			_areaTeleportTrackedCount = 0;
 			_mostHatedTicks = 0;
@@ -1231,11 +1294,11 @@ public class Zaken extends Script
 			if (_zone.isInsideZone(npc))
 			{
 				_minionSpawnCycle = 1;
-				startQuestTimer(TIMER_MINION_WAVES, (MILLIS_PER_SECOND * 17) / 10, npc, null, true);
+				startScriptTimer(TIMER_MINION_WAVES, (MILLIS_PER_SECOND * 17) / 10, npc, true);
 			}
 			
 			_firstMainTick = 1;
-			startQuestTimer(TIMER_MAIN, MILLIS_PER_SECOND, npc, null);
+			startScriptTimer(TIMER_MAIN, MILLIS_PER_SECOND, npc);
 		}
 	}
 	
@@ -1284,14 +1347,20 @@ public class Zaken extends Script
 	}
 	
 	/**
-	 * Returns the current in-game hour.
-	 * @return Game hour.
+	 * Retrieves the current hour of the game time.<br>
+	 * This value is calculated based on the {@code GameTimeTaskManager}.
+	 * @return The current hour as an {@code int} between 0 and 23.
 	 */
 	public int getTimeHour()
 	{
 		return (GameTimeTaskManager.getInstance().getGameTime() / 60) % 24;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Zaken} class.<br>
+	 * It initializes a new instance of the boss logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Zaken();

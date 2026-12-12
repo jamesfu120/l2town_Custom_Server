@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00178_IconicTrinity;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Iconic Trinity (178)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00178_IconicTrinity extends Quest
 {
@@ -61,7 +65,7 @@ public class Q00178_IconicTrinity extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32138-05.htm":
+			case "kekrops_q0178_05.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -71,18 +75,18 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32255-11.html":
-			case "32256-11.html":
-			case "32256-12.html":
-			case "32256-13.html":
+			case "past_statue_q0178_11.html":
+			case "present_statue_q0178_11.html":
+			case "present_statue_q0178_12.html":
+			case "present_statue_q0178_13.html":
 			{
 				htmltext = getHtm(player, event);
 				htmltext = htmltext.replace("%name1%", player.getName());
 				break;
 			}
-			case "32138-14.html":
+			case "kekrops_q0178_14.html":
 			{
-				if ((qs.isMemoState(10) && (player.getLevel() <= TWENTY_LEVEL) && (player.getPlayerClass() == PlayerClass.MALE_SOLDIER)) || (player.getPlayerClass() == PlayerClass.FEMALE_SOLDIER))
+				if (qs.isMemoState(10) && (player.getLevel() <= TWENTY_LEVEL) && ((player.getPlayerClass() == PlayerClass.MALE_SOLDIER) || (player.getPlayerClass() == PlayerClass.FEMALE_SOLDIER)))
 				{
 					giveItems(player, SCROLL_ENCHANT_ARMOR_D_GRADE, 1);
 					addExpAndSp(player, 20123, 976);
@@ -91,9 +95,9 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32138-17.html":
+			case "kekrops_q0178_17.html":
 			{
-				if ((qs.isMemoState(10) && (player.getLevel() > TWENTY_LEVEL) && (player.getPlayerClass() != PlayerClass.MALE_SOLDIER)) || (player.getPlayerClass() != PlayerClass.FEMALE_SOLDIER))
+				if (qs.isMemoState(10) && ((player.getLevel() > TWENTY_LEVEL) || ((player.getPlayerClass() != PlayerClass.MALE_SOLDIER) && (player.getPlayerClass() != PlayerClass.FEMALE_SOLDIER))))
 				{
 					giveItems(player, SCROLL_ENCHANT_ARMOR_D_GRADE, 1);
 					qs.exitQuest(false, true);
@@ -101,7 +105,7 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32255-02.html":
+			case "past_statue_q0178_02.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -110,7 +114,7 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32255-03.html":
+			case "past_statue_q0178_03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -125,7 +129,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 1);
-					htmltext = "32255-04.html";
+					htmltext = "past_statue_q0178_04.html";
 				}
 				break;
 			}
@@ -135,7 +139,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 10);
-					htmltext = "32255-05.html";
+					htmltext = "past_statue_q0178_05.html";
 				}
 				break;
 			}
@@ -145,7 +149,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 100);
-					htmltext = "32255-06.html";
+					htmltext = "past_statue_q0178_06.html";
 				}
 				break;
 			}
@@ -157,16 +161,16 @@ public class Q00178_IconicTrinity extends Quest
 					{
 						qs.setMemoState(3);
 						qs.setMemoStateEx(1, 0);
-						htmltext = "32255-07.html";
+						htmltext = "past_statue_q0178_07.html";
 					}
 					else if (qs.getMemoStateEx(1) != 111)
 					{
-						htmltext = "32255-08.html";
+						htmltext = "past_statue_q0178_08.html";
 					}
 				}
 				break;
 			}
-			case "32255-13.html":
+			case "past_statue_q0178_13.html":
 			{
 				if (qs.isMemoState(3))
 				{
@@ -177,7 +181,7 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32256-02.html":
+			case "present_statue_q0178_02.html":
 			{
 				if (qs.isMemoState(4))
 				{
@@ -186,7 +190,7 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32256-03.html":
+			case "present_statue_q0178_03.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -201,7 +205,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 1);
-					htmltext = "32256-04.html";
+					htmltext = "present_statue_q0178_04.html";
 				}
 				break;
 			}
@@ -211,7 +215,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 10);
-					htmltext = "32256-05.html";
+					htmltext = "present_statue_q0178_05.html";
 				}
 				break;
 			}
@@ -221,7 +225,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 100);
-					htmltext = "32256-06.html";
+					htmltext = "present_statue_q0178_06.html";
 				}
 				break;
 			}
@@ -233,16 +237,16 @@ public class Q00178_IconicTrinity extends Quest
 					{
 						qs.setMemoState(6);
 						qs.setMemoStateEx(1, 0);
-						htmltext = "32256-07.html";
+						htmltext = "present_statue_q0178_07.html";
 					}
 					else if (qs.getMemoStateEx(1) != 111)
 					{
-						htmltext = "32256-08.html";
+						htmltext = "present_statue_q0178_08.html";
 					}
 				}
 				break;
 			}
-			case "32256-14.html":
+			case "present_statue_q0178_14.html":
 			{
 				if (qs.isMemoState(6))
 				{
@@ -253,7 +257,7 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32257-02.html":
+			case "future_statue_q0178_02.html":
 			{
 				if (qs.isMemoState(7))
 				{
@@ -262,7 +266,7 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32257-03.html":
+			case "future_statue_q0178_03.html":
 			{
 				if (qs.isMemoState(8))
 				{
@@ -277,7 +281,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 1);
-					htmltext = "32257-04.html";
+					htmltext = "future_statue_q0178_04.html";
 				}
 				break;
 			}
@@ -287,7 +291,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 10);
-					htmltext = "32257-05.html";
+					htmltext = "future_statue_q0178_05.html";
 				}
 				break;
 			}
@@ -297,7 +301,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 100);
-					htmltext = "32257-06.html";
+					htmltext = "future_statue_q0178_06.html";
 				}
 				break;
 			}
@@ -307,7 +311,7 @@ public class Q00178_IconicTrinity extends Quest
 				{
 					final int i0 = qs.getMemoStateEx(1);
 					qs.setMemoStateEx(1, i0 + 1000);
-					htmltext = "32257-07.html";
+					htmltext = "future_statue_q0178_07.html";
 				}
 				break;
 			}
@@ -319,16 +323,16 @@ public class Q00178_IconicTrinity extends Quest
 					{
 						qs.setMemoState(9);
 						qs.setMemoStateEx(1, 0);
-						htmltext = "32257-08.html";
+						htmltext = "future_statue_q0178_08.html";
 					}
 					else if (qs.getMemoStateEx(1) != 1111)
 					{
-						htmltext = "32257-09.html";
+						htmltext = "future_statue_q0178_09.html";
 					}
 				}
 				break;
 			}
-			case "32257-12.html":
+			case "future_statue_q0178_12.html":
 			{
 				if (qs.isMemoState(9))
 				{
@@ -339,31 +343,31 @@ public class Q00178_IconicTrinity extends Quest
 				}
 				break;
 			}
-			case "32138-13.html":
-			case "32138-16.html":
-			case "32255-04.html":
-			case "32255-05.html":
-			case "32255-06.html":
-			case "32255-07.html":
-			case "32255-08.html":
-			case "32255-09.html":
-			case "32255-10.html":
-			case "32255-12.html":
-			case "32256-04.html":
-			case "32256-05.html":
-			case "32256-06.html":
-			case "32256-07.html":
-			case "32256-08.html":
-			case "32256-09.html":
-			case "32256-10.html":
-			case "32257-04.html":
-			case "32257-05.html":
-			case "32257-06.html":
-			case "32257-07.html":
-			case "32257-08.html":
-			case "32257-09.html":
-			case "32257-10.html":
-			case "32257-11.html":
+			case "kekrops_q0178_13.html":
+			case "kekrops_q0178_16.html":
+			case "past_statue_q0178_04.html":
+			case "past_statue_q0178_05.html":
+			case "past_statue_q0178_06.html":
+			case "past_statue_q0178_07.html":
+			case "past_statue_q0178_08.html":
+			case "past_statue_q0178_09.html":
+			case "past_statue_q0178_10.html":
+			case "past_statue_q0178_12.html":
+			case "present_statue_q0178_04.html":
+			case "present_statue_q0178_05.html":
+			case "present_statue_q0178_06.html":
+			case "present_statue_q0178_07.html":
+			case "present_statue_q0178_08.html":
+			case "present_statue_q0178_09.html":
+			case "present_statue_q0178_10.html":
+			case "future_statue_q0178_04.html":
+			case "future_statue_q0178_05.html":
+			case "future_statue_q0178_06.html":
+			case "future_statue_q0178_07.html":
+			case "future_statue_q0178_08.html":
+			case "future_statue_q0178_09.html":
+			case "future_statue_q0178_10.html":
+			case "future_statue_q0178_11.html":
 			{
 				htmltext = event;
 				break;
@@ -384,15 +388,15 @@ public class Q00178_IconicTrinity extends Quest
 			{
 				if (player.getRace() != Race.KAMAEL)
 				{
-					htmltext = "32138-03.htm";
+					htmltext = "kekrops_q0178_03.htm";
 				}
 				else if (player.getLevel() >= MIN_LEVEL)
 				{
-					htmltext = "32138-01.htm";
+					htmltext = "kekrops_q0178_01.htm";
 				}
 				else
 				{
-					htmltext = "32138-02.htm";
+					htmltext = "kekrops_q0178_02.htm";
 				}
 			}
 		}
@@ -407,45 +411,45 @@ public class Q00178_IconicTrinity extends Quest
 						case 1:
 						case 2:
 						{
-							htmltext = "32138-06.html";
+							htmltext = "kekrops_q0178_06.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32138-07.html";
+							htmltext = "kekrops_q0178_07.html";
 							break;
 						}
 						case 4:
 						case 5:
 						{
-							htmltext = "32138-08.html";
+							htmltext = "kekrops_q0178_08.html";
 							break;
 						}
 						case 6:
 						{
-							htmltext = "32138-09.html";
+							htmltext = "kekrops_q0178_09.html";
 							break;
 						}
 						case 7:
 						case 8:
 						{
-							htmltext = "32138-10.html";
+							htmltext = "kekrops_q0178_10.html";
 							break;
 						}
 						case 9:
 						{
-							htmltext = "32138-11.html";
+							htmltext = "kekrops_q0178_11.html";
 							break;
 						}
 						case 10:
 						{
-							if (((player.getLevel() <= TWENTY_LEVEL) && (player.getPlayerClass() == PlayerClass.MALE_SOLDIER)) || (player.getPlayerClass() == PlayerClass.FEMALE_SOLDIER))
+							if ((player.getLevel() <= TWENTY_LEVEL) && ((player.getPlayerClass() == PlayerClass.MALE_SOLDIER) || (player.getPlayerClass() == PlayerClass.FEMALE_SOLDIER)))
 							{
-								htmltext = "32138-12.html";
+								htmltext = "kekrops_q0178_12.html";
 							}
 							else
 							{
-								htmltext = "32138-15.html";
+								htmltext = "kekrops_q0178_15.html";
 							}
 							break;
 						}
@@ -458,24 +462,24 @@ public class Q00178_IconicTrinity extends Quest
 					{
 						case 1:
 						{
-							htmltext = "32255-01.html";
+							htmltext = "past_statue_q0178_01.html";
 							break;
 						}
 						case 2:
 						{
 							qs.setMemoStateEx(1, 0);
-							htmltext = "32255-03.html";
+							htmltext = "past_statue_q0178_03.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32255-09.html";
+							htmltext = "past_statue_q0178_09.html";
 							break;
 						}
 						case 4:
 						case 5:
 						{
-							htmltext = "32255-14.html";
+							htmltext = "past_statue_q0178_14.html";
 							break;
 						}
 					}
@@ -487,24 +491,24 @@ public class Q00178_IconicTrinity extends Quest
 					{
 						case 4:
 						{
-							htmltext = "32256-01.html";
+							htmltext = "present_statue_q0178_01.html";
 							break;
 						}
 						case 5:
 						{
 							qs.setMemoStateEx(1, 0);
-							htmltext = "32256-03.html";
+							htmltext = "present_statue_q0178_03.html";
 							break;
 						}
 						case 6:
 						{
-							htmltext = "32256-09.html";
+							htmltext = "present_statue_q0178_09.html";
 							break;
 						}
 						case 7:
 						case 8:
 						{
-							htmltext = "32256-15.html";
+							htmltext = "present_statue_q0178_15.html";
 							break;
 						}
 					}
@@ -516,23 +520,23 @@ public class Q00178_IconicTrinity extends Quest
 					{
 						case 7:
 						{
-							htmltext = "32257-01.html";
+							htmltext = "future_statue_q0178_01.html";
 							break;
 						}
 						case 8:
 						{
 							qs.setMemoStateEx(1, 0);
-							htmltext = "32257-03.html";
+							htmltext = "future_statue_q0178_03.html";
 							break;
 						}
 						case 9:
 						{
-							htmltext = "32257-10.html";
+							htmltext = "future_statue_q0178_10.html";
 							break;
 						}
 						case 10:
 						{
-							htmltext = "32257-13.html";
+							htmltext = "future_statue_q0178_13.html";
 							break;
 						}
 					}

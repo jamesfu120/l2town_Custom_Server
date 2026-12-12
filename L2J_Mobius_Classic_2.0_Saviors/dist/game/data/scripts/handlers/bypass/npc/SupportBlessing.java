@@ -27,6 +27,11 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 
+/**
+ * Handles the bypass logic for the Support Blessing NPC.<br>
+ * This class manages how players interact with the blessing system via NPC dialogue.<br>
+ * It ensures that the correct mechanics are triggered when a player requests a blessing.
+ */
 public class SupportBlessing implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -34,6 +39,15 @@ public class SupportBlessing implements IBypassHandler
 		"GiveBlessing"
 	};
 	
+	/**
+	 * Handles the execution of a specific bypass command.<br>
+	 * This method checks if the {@code target} is an {@code Npc}.<br>
+	 * It validates the {@code player} level before casting a skill.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} targeted by the command.
+	 * @return {@code true} if the action was handled or blocked, and {@code false} if the skill was successfully cast.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -56,6 +70,11 @@ public class SupportBlessing implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

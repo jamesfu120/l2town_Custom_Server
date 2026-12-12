@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Item Effect: Add Relic compound points.
+ * Handles the effect of adding relic compound points to a player.<br>
+ * This class processes the logic for increasing a character's relic points based on an item effect.
  * @author CostyKiller
  */
 public class AddRelicCompoundPoints extends AbstractEffect
@@ -41,18 +42,38 @@ public class AddRelicCompoundPoints extends AbstractEffect
 	private final int _relicGrade;
 	private final int _amount;
 	
+	/**
+	 * This constructor initializes the effect using a {@code StatSet}.<br>
+	 * It extracts the relic grade and the amount from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AddRelicCompoundPoints(StatSet params)
 	{
 		_relicGrade = params.getInt("relicGrade", 3);
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the relic compound points effect instantly.<br>
+	 * This method checks if the target is a {@code Player}.<br>
+	 * It updates the player's compounding points based on the {@code _relicGrade}.<br>
+	 * If the point limit is reached, the item is refunded to the player.
+	 * @param effector The creature who triggered the effect.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item associated with this effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

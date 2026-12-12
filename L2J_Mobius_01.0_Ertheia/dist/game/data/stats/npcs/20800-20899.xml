@@ -45,21 +45,34 @@
 		<ai clanHelpRange="300" aggroRange="450" />
 		<dropLists>
 			<drop>
-				<item id="57" min="33" max="76" chance="70" /> <!-- Adena -->
-				<item id="36527" min="1" max="1" chance="2.5" /> <!-- Synthetic Fiber -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="33" max="76" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.4324">
+					<item id="36527" min="1" max="1" chance="100" /> <!-- Synthetic Fiber -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36527" min="1" max="1" chance="2.5" /> <!-- Synthetic Fiber -->
+				<item id="36527" min="1" max="1" chance="2.5744" /> <!-- Synthetic Fiber -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -122,21 +135,34 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="41" max="86" chance="70" /> <!-- Adena -->
-				<item id="36537" min="1" max="1" chance="0.75187969924812" /> <!-- Leather Braid -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="39" max="92" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.67">
+					<item id="36537" min="1" max="1" chance="100" /> <!-- Leather Braid -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36537" min="1" max="1" chance="1.5" /> <!-- Leather Braid -->
+				<item id="36537" min="1" max="1" chance="0.7091" /> <!-- Leather Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -203,21 +229,34 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="58" max="83" chance="70" /> <!-- Adena -->
-				<item id="36542" min="1" max="1" chance="0.75187969924812" /> <!-- Silver Wire -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="37" max="86" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4509">
+					<item id="36542" min="1" max="1" chance="100" /> <!-- Silver Wire -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36542" min="1" max="1" chance="1.5" /> <!-- Silver Wire -->
+				<item id="36542" min="1" max="1" chance="0.4772" /> <!-- Silver Wire -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -276,21 +315,34 @@
 		<ai aggroRange="450" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="57" min="70" max="162" chance="70" /> <!-- Adena -->
-				<item id="36547" min="1" max="1" chance="0.3003003003003" /> <!-- Weapon Fragment -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="70" max="162" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2427">
+					<item id="36547" min="1" max="1" chance="100" /> <!-- Weapon Fragment -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36547" min="1" max="1" chance="0.75187969924812" /> <!-- Weapon Fragment -->
+				<item id="36547" min="1" max="1" chance="0.2568" /> <!-- Weapon Fragment -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -345,29 +397,44 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="34" max="79" chance="70" /> <!-- Adena -->
-				<item id="2426" min="1" max="1" chance="0.2" /> <!-- Elven Mithril Boots -->
-				<item id="2425" min="1" max="1" chance="0.2" /> <!-- Brigandine Boots -->
-				<item id="2424" min="1" max="1" chance="0.2" /> <!-- Manticore Skin Boots -->
-				<item id="2396" min="1" max="1" chance="0.1" /> <!-- Elven Mithril Tunic -->
-				<item id="2401" min="1" max="1" chance="0.1" /> <!-- Mithril Stockings -->
-				<item id="36523" min="1" max="1" chance="0.03000300030003" /> <!-- Adamantite -->
-				<item id="951" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="306" max="713" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.1446">
+					<item id="2424" min="1" max="1" chance="25.862" /> <!-- Manticore Skin Boots -->
+					<item id="2396" min="1" max="1" chance="8.6307" /> <!-- Elven Mithril Tunic -->
+					<item id="2401" min="1" max="1" chance="13.7834" /> <!-- Mithril Stockings -->
+					<item id="2425" min="1" max="1" chance="25.862" /> <!-- Brigandine Boots -->
+					<item id="2426" min="1" max="1" chance="25.8619" /> <!-- Elven Mithril Boots -->
+				</group>
+				<group chance="0.0538">
+					<item id="36523" min="1" max="1" chance="64.0749" /> <!-- Adamantite -->
+					<item id="951" min="1" max="1" chance="35.9251" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36556" min="1" max="1" chance="10" /> <!-- Accessory Gem (Low-grade) -->
-				<item id="36557" min="1" max="1" chance="0.5" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.1" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36556" min="1" max="1" chance="11.4928" /> <!-- Accessory Gem (Low-grade) -->
+				<item id="36557" min="1" max="1" chance="0.2512" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="0.0486" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -426,27 +493,42 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="37" max="86" chance="70" /> <!-- Adena -->
-				<item id="36528" min="1" max="1" chance="0.0750187546886722" /> <!-- Metallic Fiber -->
-				<item id="353" min="1" max="1" chance="0.05" /> <!-- Half Plate Armor -->
-				<item id="951" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="280" min="1" max="1" chance="0.025" /> <!-- Light Crossbow -->
-				<item id="1660" min="1" max="1" chance="0.025" /> <!-- Cursed Maingauche -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="327" max="760" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1525">
+					<item id="1660" min="1" max="1" chance="18.7097" /> <!-- Cursed Maingauche -->
+					<item id="353" min="1" max="1" chance="66.8027" /> <!-- Half Plate Armor -->
+					<item id="280" min="1" max="1" chance="14.4876" /> <!-- Light Crossbow -->
+				</group>
+				<group chance="0.1274">
+					<item id="36528" min="1" max="1" chance="83.5955" /> <!-- Metallic Fiber -->
+					<item id="951" min="1" max="1" chance="16.4045" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="25" /> <!-- Thread -->
-				<item id="36533" min="1" max="1" chance="0.1" /> <!-- Synthetic Braid -->
-				<item id="36880" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thread - Downgrade -->
+				<item id="36531" min="1" max="1" chance="27.0296" /> <!-- Thread -->
+				<item id="36533" min="1" max="1" chance="0.1143" /> <!-- Synthetic Braid -->
+				<item id="36880" min="1" max="1" chance="0.0024" /> <!-- Recipe: Thread - Downgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -505,28 +587,43 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="35" max="82" chance="70" /> <!-- Adena -->
-				<item id="2494" min="1" max="1" chance="0.2" /> <!-- Plate Shield -->
-				<item id="1124" min="1" max="1" chance="0.2" /> <!-- Boots of Strength -->
-				<item id="1125" min="1" max="1" chance="0.2" /> <!-- Assault Boots -->
-				<item id="497" min="1" max="1" chance="0.1" /> <!-- Chain Helmet -->
-				<item id="36558" min="1" max="1" chance="0.03000300030003" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="951" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="309" max="718" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.1532">
+					<item id="1124" min="1" max="1" chance="33.3473" /> <!-- Boots of Strength -->
+					<item id="1125" min="1" max="1" chance="25.4539" /> <!-- Assault Boots -->
+					<item id="2494" min="1" max="1" chance="24.2295" /> <!-- Plate Shield -->
+					<item id="497" min="1" max="1" chance="16.9693" /> <!-- Chain Helmet -->
+				</group>
+				<group chance="0.0344">
+					<item id="36558" min="1" max="1" chance="41.6378" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="951" min="1" max="1" chance="58.3622" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="25" /> <!-- Thread -->
-				<item id="36533" min="1" max="1" chance="0.1" /> <!-- Synthetic Braid -->
-				<item id="36880" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thread - Downgrade -->
+				<item id="36531" min="1" max="1" chance="25.9589" /> <!-- Thread -->
+				<item id="36533" min="1" max="1" chance="0.1098" /> <!-- Synthetic Braid -->
+				<item id="36880" min="1" max="1" chance="0.0023" /> <!-- Recipe: Thread - Downgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -590,32 +687,47 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="37" max="87" chance="70" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="0.0750187546886722" /> <!-- Adamantite -->
-				<item id="36543" min="1" max="1" chance="0.03000300030003" /> <!-- Adamantite Wire -->
-				<item id="36563" min="1" max="1" chance="0.03000300030003" /> <!-- Synthetic Cokes -->
-				<item id="93" min="1" max="1" chance="0.01" /> <!-- Winged Spear -->
-				<item id="129" min="1" max="1" chance="0.01" /> <!-- Sword of Revolution -->
-				<item id="187" min="1" max="1" chance="0.01" /> <!-- Atuba Hammer -->
-				<item id="188" min="1" max="1" chance="0.01" /> <!-- Ghost Staff -->
-				<item id="158" min="1" max="1" chance="0.01" /> <!-- Tarbar -->
-				<item id="172" min="1" max="1" chance="0.01" /> <!-- Heavy Bone Club -->
-				<item id="169" min="1" max="1" chance="0.01" /> <!-- Skull Breaker -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="318" max="742" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0808">
+					<item id="158" min="1" max="1" chance="15.2703" /> <!-- Tarbar -->
+					<item id="93" min="1" max="1" chance="15.2703" /> <!-- Winged Spear -->
+					<item id="129" min="1" max="1" chance="15.2703" /> <!-- Sword of Revolution -->
+					<item id="169" min="1" max="1" chance="15.2703" /> <!-- Skull Breaker -->
+					<item id="172" min="1" max="1" chance="15.2703" /> <!-- Heavy Bone Club -->
+					<item id="187" min="1" max="1" chance="11.8243" /> <!-- Atuba Hammer -->
+					<item id="188" min="1" max="1" chance="11.8242" /> <!-- Ghost Staff -->
+				</group>
+				<group chance="0.0392">
+					<item id="36523" min="1" max="1" chance="63.9925" /> <!-- Adamantite -->
+					<item id="36563" min="1" max="1" chance="6.2432" /> <!-- Synthetic Cokes -->
+					<item id="36543" min="1" max="1" chance="29.7643" /> <!-- Adamantite Wire -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="25" /> <!-- Thread -->
-				<item id="36533" min="1" max="1" chance="0.1" /> <!-- Synthetic Braid -->
-				<item id="36880" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thread - Downgrade -->
+				<item id="36531" min="1" max="1" chance="27.2824" /> <!-- Thread -->
+				<item id="36533" min="1" max="1" chance="0.1154" /> <!-- Synthetic Braid -->
+				<item id="36880" min="1" max="1" chance="0.0024" /> <!-- Recipe: Thread - Downgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -677,26 +789,41 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="46" max="107" chance="70" /> <!-- Adena -->
-				<item id="36528" min="1" max="1" chance="0.0750187546886722" /> <!-- Metallic Fiber -->
-				<item id="261" min="1" max="1" chance="0.03000300030003" /> <!-- Bich'Hwa -->
-				<item id="36548" min="1" max="1" chance="0.03000300030003" /> <!-- Weapon Fragment (Mid-grade) -->
-				<item id="262" min="1" max="1" chance="0.03000300030003" /> <!-- Scallop Jamadhr -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="388" max="905" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.095">
+					<item id="261" min="1" max="1" chance="56.3592" /> <!-- Bich'Hwa -->
+					<item id="262" min="1" max="1" chance="43.6408" /> <!-- Scallop Jamadhr -->
+				</group>
+				<group chance="0.1395">
+					<item id="36528" min="1" max="1" chance="95.5413" /> <!-- Metallic Fiber -->
+					<item id="36548" min="1" max="1" chance="4.4587" /> <!-- Weapon Fragment (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="30" /> <!-- Thread -->
-				<item id="36533" min="1" max="1" chance="0.1" /> <!-- Synthetic Braid -->
-				<item id="36880" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thread - Downgrade -->
+				<item id="36531" min="1" max="1" chance="33.8213" /> <!-- Thread -->
+				<item id="36533" min="1" max="1" chance="0.1431" /> <!-- Synthetic Braid -->
+				<item id="36880" min="1" max="1" chance="0.0029" /> <!-- Recipe: Thread - Downgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -755,35 +882,41 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="858" max="2002" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.8994">
+					<item id="357" min="1" max="1" chance="0.1352" /> <!-- Zubei's Breastplate -->
+					<item id="4056" min="1" max="1" chance="19.532" /> <!-- Zubei's Breastplate Part -->
+					<item id="2376" min="1" max="1" chance="0.1352" /> <!-- Avadon Breastplate -->
+					<item id="4064" min="1" max="1" chance="19.532" /> <!-- Avadon Breastplate Part -->
+					<item id="383" min="1" max="1" chance="0.2163" /> <!-- Zubei's Gaiters -->
+					<item id="4057" min="1" max="1" chance="30.0471" /> <!-- Zubei's Gaiter Material -->
+					<item id="2379" min="1" max="1" chance="0.2163" /> <!-- Avadon Gaiters -->
+					<item id="4065" min="1" max="1" chance="30.1859" /> <!-- Avadon Gaiter Material -->
+				</group>
+				<group chance="0.2554">
+					<item id="4158" min="1" max="1" chance="1.7409" /> <!-- Recipe: Doom Plate Armor -->
+					<item id="4999" min="1" max="1" chance="18.8585" /> <!-- Recipe: Sealed Doom Boots (60%) -->
+					<item id="4981" min="1" max="1" chance="4.715" /> <!-- Recipe: Blue Wolf Breastplate (60%) -->
+					<item id="8728" min="1" max="1" chance="58.3482" /> <!-- Life Stone - Lv. 61 -->
+					<item id="8738" min="1" max="1" chance="14.587" /> <!-- Mid-grade Life Stone - Lv. 61 -->
+					<item id="8748" min="1" max="1" chance="1.4587" /> <!-- High-grade Life Stone - Lv. 61 -->
+					<item id="8758" min="1" max="1" chance="0.2917" /> <!-- Top-grade Life Stone - Lv. 61 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4439" min="1" max="1" chance="15.5884" /> <!-- Avadon Shield Fragment -->
+				<item id="4973" min="1" max="1" chance="0.9083" /> <!-- Recipe: Black Ore Earring (70%) -->
+				<item id="4049" min="1" max="1" chance="11.8559" /> <!-- Adamantite Earring Gemstone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4065" min="1" max="1" chance="0.75187969924812" /> <!-- Avadon Gaiter Material -->
-				<item id="4057" min="1" max="1" chance="0.75187969924812" /> <!-- Zubei's Gaiter Material -->
-				<item id="4064" min="1" max="1" chance="0.75187969924812" /> <!-- Avadon Breastplate Part -->
-				<item id="4056" min="1" max="1" chance="0.75187969924812" /> <!-- Zubei's Breastplate Part -->
-				<item id="8728" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 61 -->
-				<item id="8738" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 61 -->
-				<item id="4999" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Sealed Doom Boots (60%) -->
-				<item id="4981" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Blue Wolf Breastplate (60%) -->
-				<item id="4158" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Doom Plate Armor -->
-				<item id="8748" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 61 -->
-				<item id="8758" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 61 -->
-				<item id="2376" min="1" max="1" chance="0.01" /> <!-- Avadon Breastplate -->
-				<item id="357" min="1" max="1" chance="0.01" /> <!-- Zubei's Breastplate -->
-				<item id="2379" min="1" max="1" chance="0.01" /> <!-- Avadon Gaiters -->
-				<item id="383" min="1" max="1" chance="0.01" /> <!-- Zubei's Gaiters -->
-			</drop>
-			<spoil>
-				<item id="4439" min="1" max="1" chance="15" /> <!-- Avadon Shield Fragment -->
-				<item id="4049" min="1" max="1" chance="10" /> <!-- Adamantite Earring Gemstone -->
-				<item id="4973" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Black Ore Earring (70%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20810" level="60" type="Monster" name="Hallate's Watchman">
 		<parameters>
@@ -840,29 +973,35 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="858" max="2002" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6281">
+					<item id="91" min="1" max="1" chance="0.2982" /> <!-- Heavy War Axe -->
+					<item id="4105" min="1" max="1" chance="49.7018" /> <!-- Heavy War Axe Head -->
+					<item id="92" min="1" max="1" chance="0.2982" /> <!-- Spirit's Staff -->
+					<item id="4106" min="1" max="1" chance="49.7018" /> <!-- Spirit's Staff Head -->
+				</group>
+				<group chance="0.2753">
+					<item id="4159" min="1" max="1" chance="3.0137" /> <!-- Recipe: Blue Wolf Leather Armor -->
+					<item id="8728" min="1" max="1" chance="75.7705" /> <!-- Life Stone - Lv. 61 -->
+					<item id="8738" min="1" max="1" chance="18.9426" /> <!-- Mid-grade Life Stone - Lv. 61 -->
+					<item id="8748" min="1" max="1" chance="1.8943" /> <!-- High-grade Life Stone - Lv. 61 -->
+					<item id="8758" min="1" max="1" chance="0.3789" /> <!-- Top-grade Life Stone - Lv. 61 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4109" min="1" max="1" chance="1.1278" /> <!-- Kris Edge -->
+				<item id="4974" min="1" max="1" chance="1.3625" /> <!-- Recipe: Black Ore Ring (70%) -->
+				<item id="947" min="1" max="1" chance="0.0904" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="30" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4106" min="1" max="1" chance="0.3003003003003" /> <!-- Spirit's Staff Head -->
-				<item id="4105" min="1" max="1" chance="0.3003003003003" /> <!-- Heavy War Axe Head -->
-				<item id="8728" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 61 -->
-				<item id="8738" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 61 -->
-				<item id="4159" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Blue Wolf Leather Armor -->
-				<item id="8748" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 61 -->
-				<item id="8758" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 61 -->
-				<item id="92" min="1" max="1" chance="0.01" /> <!-- Spirit's Staff -->
-				<item id="91" min="1" max="1" chance="0.01" /> <!-- Heavy War Axe -->
-			</drop>
-			<spoil>
-				<item id="4109" min="1" max="1" chance="1" /> <!-- Kris Edge -->
-				<item id="4974" min="1" max="1" chance="1" /> <!-- Recipe: Black Ore Ring (70%) -->
-				<item id="947" min="1" max="1" chance="0.1" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20811" level="61" type="Monster" name="Ghastly Warrior">
 		<parameters>
@@ -915,31 +1054,37 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1015" max="2367" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7424">
+					<item id="78" min="1" max="1" chance="0.1988" /> <!-- Great Sword -->
+					<item id="4104" min="1" max="1" chance="33.1345" /> <!-- Great Sword Blade -->
+					<item id="142" min="1" max="1" chance="0.1988" /> <!-- Keshanberk -->
+					<item id="4107" min="1" max="1" chance="33.1345" /> <!-- Keshanberk Blade -->
+					<item id="148" min="1" max="1" chance="0.1988" /> <!-- Sword of Valhalla -->
+					<item id="4108" min="1" max="1" chance="33.1346" /> <!-- Sword of Valhalla Blade -->
+				</group>
+				<group chance="0.4856">
+					<item id="4619" min="1" max="1" chance="3.0021" /> <!-- Greater INT Dye (Int + 4 Men - 4) -->
+					<item id="4401" min="1" max="1" chance="43.5306" /> <!-- Green Dimensional Stone -->
+					<item id="4167" min="1" max="1" chance="7.0347" /> <!-- Recipe: Sealed Blue Wolf Boots -->
+					<item id="8728" min="1" max="1" chance="36.2755" /> <!-- Life Stone - Lv. 61 -->
+					<item id="8738" min="1" max="1" chance="9.0689" /> <!-- Mid-grade Life Stone - Lv. 61 -->
+					<item id="8748" min="1" max="1" chance="0.9069" /> <!-- High-grade Life Stone - Lv. 61 -->
+					<item id="8758" min="1" max="1" chance="0.1813" /> <!-- Top-grade Life Stone - Lv. 61 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="947" min="1" max="1" chance="0.3206" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="26" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4401" min="1" max="1" chance="0.5" /> <!-- Green Dimensional Stone -->
-				<item id="4104" min="1" max="1" chance="0.3003003003003" /> <!-- Great Sword Blade -->
-				<item id="4107" min="1" max="1" chance="0.3003003003003" /> <!-- Keshanberk Blade -->
-				<item id="4108" min="1" max="1" chance="0.3003003003003" /> <!-- Sword of Valhalla Blade -->
-				<item id="8728" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 61 -->
-				<item id="8738" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 61 -->
-				<item id="4619" min="1" max="1" chance="0.05" /> <!-- Greater INT Dye <Int + 4 Men - 4> -->
-				<item id="4167" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Sealed Blue Wolf Boots -->
-				<item id="8748" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 61 -->
-				<item id="78" min="1" max="1" chance="0.01" /> <!-- Great Sword -->
-				<item id="8758" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 61 -->
-				<item id="142" min="1" max="1" chance="0.01" /> <!-- Keshanberk -->
-				<item id="148" min="1" max="1" chance="0.01" /> <!-- Sword of Valhalla -->
-			</drop>
-			<spoil>
-				<item id="947" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20812" level="61" type="Monster" name="Archer of Despair">
 		<parameters>
@@ -992,26 +1137,32 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1002" max="2337" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.7329">
+					<item id="284" min="1" max="1" chance="0.5964" /> <!-- Dark Elven Longbow -->
+					<item id="4112" min="1" max="1" chance="99.4036" /> <!-- Dark Elven Longbow Shaft -->
+				</group>
+				<group chance="0.3317">
+					<item id="4620" min="1" max="1" chance="6.0729" /> <!-- Greater INT Dye (Int + 4 Wit - 4) -->
+					<item id="8728" min="1" max="1" chance="73.3806" /> <!-- Life Stone - Lv. 61 -->
+					<item id="8738" min="1" max="1" chance="18.3451" /> <!-- Mid-grade Life Stone - Lv. 61 -->
+					<item id="8748" min="1" max="1" chance="1.8345" /> <!-- High-grade Life Stone - Lv. 61 -->
+					<item id="8758" min="1" max="1" chance="0.3669" /> <!-- Top-grade Life Stone - Lv. 61 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4617" min="1" max="1" chance="0.5457" /> <!-- Greater DEX Dye (Dex + 4 Str - 4) -->
+				<item id="4613" min="1" max="1" chance="0.5457" /> <!-- Greater STR Dye (STR + 4 CON - 4) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4112" min="1" max="1" chance="0.75187969924812" /> <!-- Dark Elven Longbow Shaft -->
-				<item id="8728" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 61 -->
-				<item id="8738" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 61 -->
-				<item id="4620" min="1" max="1" chance="0.05" /> <!-- Greater INT Dye <Int + 4 Wit - 4> -->
-				<item id="8748" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 61 -->
-				<item id="284" min="1" max="1" chance="0.01" /> <!-- Dark Elven Longbow -->
-				<item id="8758" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 61 -->
-			</drop>
-			<spoil>
-				<item id="4617" min="1" max="1" chance="0.75187969924812" /> <!-- Greater DEX Dye <Dex + 4 Str - 4> -->
-				<item id="4613" min="1" max="1" chance="0.75187969924812" /> <!-- Greater STR Dye <STR + 4 CON - 4> -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20813" level="62" type="Monster" name="Crendion">
 		<parameters>
@@ -1057,37 +1208,43 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="20" max="47" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2809">
+					<item id="2398" min="1" max="1" chance="0.131" /> <!-- Blue Wolf Tunic -->
+					<item id="4084" min="1" max="1" chance="21.1303" /> <!-- Blue Wolf Tunic Fabric -->
+					<item id="2399" min="1" max="1" chance="0.131" /> <!-- Tunic of Doom -->
+					<item id="4085" min="1" max="1" chance="21.1303" /> <!-- Tunic of Doom Pattern -->
+					<item id="2403" min="1" max="1" chance="0.2096" /> <!-- Blue Wolf Stockings -->
+					<item id="4086" min="1" max="1" chance="28.5291" /> <!-- Blue Wolf Stocking Pattern -->
+					<item id="2404" min="1" max="1" chance="0.2096" /> <!-- Stockings of Doom -->
+					<item id="4087" min="1" max="1" chance="28.5291" /> <!-- Stockings of Doom Pattern -->
+				</group>
+				<group chance="0.0283">
+					<item id="4620" min="1" max="1" chance="6.0729" /> <!-- Greater INT Dye (Int + 4 Wit - 4) -->
+					<item id="8728" min="1" max="1" chance="73.3806" /> <!-- Life Stone - Lv. 61 -->
+					<item id="8738" min="1" max="1" chance="18.3451" /> <!-- Mid-grade Life Stone - Lv. 61 -->
+					<item id="8748" min="1" max="1" chance="1.8345" /> <!-- High-grade Life Stone - Lv. 61 -->
+					<item id="8758" min="1" max="1" chance="0.3669" /> <!-- Top-grade Life Stone - Lv. 61 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4982" min="1" max="1" chance="0.1776" /> <!-- Recipe: Blue Wolf Gaiters (60%) -->
+				<item id="4052" min="1" max="1" chance="2.9186" /> <!-- Black Ore Earring Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="28" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="20" max="47" chance="70" /> <!-- Adena -->
-				<item id="4085" min="1" max="1" chance="0.3003003003003" /> <!-- Tunic of Doom Pattern -->
-				<item id="4087" min="1" max="1" chance="0.3003003003003" /> <!-- Stockings of Doom Pattern -->
-				<item id="4086" min="1" max="1" chance="0.3003003003003" /> <!-- Blue Wolf Stocking Pattern -->
-				<item id="4084" min="1" max="1" chance="0.3003003003003" /> <!-- Blue Wolf Tunic Fabric -->
-				<item id="8728" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 61 -->
-				<item id="8738" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 61 -->
-				<item id="4620" min="1" max="1" chance="0.05" /> <!-- Greater INT Dye <Int + 4 Wit - 4> -->
-				<item id="8748" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 61 -->
-				<item id="8758" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 61 -->
-				<item id="2399" min="1" max="1" chance="0.01" /> <!-- Tunic of Doom -->
-				<item id="2398" min="1" max="1" chance="0.01" /> <!-- Blue Wolf Tunic -->
-				<item id="2404" min="1" max="1" chance="0.01" /> <!-- Stockings of Doom -->
-				<item id="2403" min="1" max="1" chance="0.01" /> <!-- Blue Wolf Stockings -->
-			</drop>
-			<spoil>
-				<item id="4052" min="1" max="1" chance="2.5" /> <!-- Black Ore Earring Piece -->
-				<item id="4982" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Blue Wolf Gaiters (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20814" level="62" type="Monster" name="Blader of Despair">
 		<parameters>
 			<minions name="Privates">
-				<npc id="20812" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="20812" count="2" respawnTime="360" weightPoint="1" /> <!-- Archer of Despair -->
 			</minions>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -1139,33 +1296,39 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="23" max="54" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.2542">
+					<item id="601" min="1" max="1" chance="0.1787" /> <!-- Sealed Doom Boots -->
+					<item id="4099" min="1" max="1" chance="24.8213" /> <!-- Sealed Doom Boot Fragment -->
+					<item id="2439" min="1" max="1" chance="0.1787" /> <!-- Sealed Blue Wolf Boots -->
+					<item id="4090" min="1" max="1" chance="24.8213" /> <!-- Sealed Blue Wolf Boot Design -->
+					<item id="2475" min="1" max="1" chance="0.1787" /> <!-- Sealed Doom Gloves -->
+					<item id="4091" min="1" max="1" chance="24.8213" /> <!-- Sealed Doom Glove Fragment -->
+					<item id="2487" min="1" max="1" chance="0.1787" /> <!-- Sealed Blue Wolf Gloves -->
+					<item id="4096" min="1" max="1" chance="24.8213" /> <!-- Sealed Blue Wolf Glove Fabric -->
+				</group>
+				<group chance="0.0394">
+					<item id="4975" min="1" max="1" chance="45.9393" /> <!-- Recipe: Black Ore Necklace (70%) -->
+					<item id="5276" min="1" max="1" chance="2.0324" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
+					<item id="8729" min="1" max="1" chance="40.6471" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="10.1618" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="1.0162" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.2032" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="948" min="1" max="1" chance="0.0476" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				<item id="4053" min="1" max="1" chance="4.0779" /> <!-- Black Ore Ring Gemstone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="27" grown="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="23" max="54" chance="70" /> <!-- Adena -->
-				<item id="4096" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Blue Wolf Glove Fabric -->
-				<item id="4090" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Blue Wolf Boot Design -->
-				<item id="4091" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Doom Glove Fragment -->
-				<item id="4099" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Doom Boot Fragment -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="5276" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
-				<item id="4975" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Black Ore Necklace (70%) -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="2475" min="1" max="1" chance="0.01" /> <!-- Sealed Doom Gloves -->
-				<item id="2487" min="1" max="1" chance="0.01" /> <!-- Sealed Blue Wolf Gloves -->
-				<item id="601" min="1" max="1" chance="0.01" /> <!-- Sealed Doom Boots -->
-				<item id="2439" min="1" max="1" chance="0.01" /> <!-- Sealed Blue Wolf Boots -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-			</drop>
-			<spoil>
-				<item id="4053" min="1" max="1" chance="4" /> <!-- Black Ore Ring Gemstone -->
-				<item id="948" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (B-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20815" level="63" type="Monster" name="Hallate's Hound Dog">
 		<parameters>
@@ -1215,34 +1378,40 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1307" max="3049" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.1171">
+					<item id="2391" min="1" max="1" chance="0.2982" /> <!-- Blue Wolf Leather Armor -->
+					<item id="4082" min="1" max="1" chance="49.7018" /> <!-- Blue Wolf Leather Armor Texture -->
+					<item id="2392" min="1" max="1" chance="0.2982" /> <!-- Leather Armor of Doom -->
+					<item id="4083" min="1" max="1" chance="49.7018" /> <!-- Leather Armor of Doom Design -->
+				</group>
+				<group chance="0.3315">
+					<item id="5000" min="1" max="1" chance="1.8987" /> <!-- Recipe: Damascus Sword (60%) -->
+					<item id="8729" min="1" max="1" chance="76.6417" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="19.1604" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="1.916" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.3832" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4984" min="1" max="1" chance="0.3801" /> <!-- Recipe: Blue Wolf Leather Armor (60%) -->
+				<item id="4054" min="1" max="1" chance="6.7768" /> <!-- Black Ore Necklace Beads -->
+				<item id="4052" min="1" max="1" chance="12.1813" /> <!-- Black Ore Earring Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="11" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="110" max="220" chance="70" /> <!-- Adena -->
-				<item id="4083" min="1" max="1" chance="1" /> <!-- Leather Armor of Doom Design -->
-				<item id="4082" min="1" max="1" chance="1" /> <!-- Blue Wolf Leather Armor Texture -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="5000" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Damascus Sword (60%) -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="2392" min="1" max="1" chance="0.01" /> <!-- Leather Armor of Doom -->
-				<item id="2391" min="1" max="1" chance="0.01" /> <!-- Blue Wolf Leather Armor -->
-			</drop>
-			<spoil>
-				<item id="4052" min="1" max="1" chance="10" /> <!-- Black Ore Earring Piece -->
-				<item id="4054" min="1" max="1" chance="5" /> <!-- Black Ore Necklace Beads -->
-				<item id="4984" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Blue Wolf Leather Armor (60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20816" level="63" type="Monster" name="Hallate's Royal Guard">
 		<parameters>
 			<minions name="Privates">
-				<npc id="20815" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="20815" count="3" respawnTime="360" weightPoint="1" /> <!-- Hallate's Hound Dog -->
 			</minions>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1295,29 +1464,35 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="24" max="56" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8278">
+					<item id="2391" min="1" max="1" chance="0.2983" /> <!-- Blue Wolf Leather Armor -->
+					<item id="4082" min="1" max="1" chance="49.7017" /> <!-- Blue Wolf Leather Armor Texture -->
+					<item id="2392" min="1" max="1" chance="0.2983" /> <!-- Leather Armor of Doom -->
+					<item id="4083" min="1" max="1" chance="49.7017" /> <!-- Leather Armor of Doom Design -->
+				</group>
+				<group chance="0.0419">
+					<item id="5001" min="1" max="1" chance="4.1934" /> <!-- Recipe: Lance (60%) -->
+					<item id="4402" min="1" max="1" chance="50.7809" /> <!-- Blue Dimensional Stone -->
+					<item id="5276" min="1" max="1" chance="1.6927" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
+					<item id="8729" min="1" max="1" chance="33.8539" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="8.4635" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="0.8463" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.1693" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="947" min="1" max="1" chance="0.0158" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="24" max="56" chance="70" /> <!-- Adena -->
-				<item id="4083" min="1" max="1" chance="0.3003003003003" /> <!-- Leather Armor of Doom Design -->
-				<item id="4082" min="1" max="1" chance="0.3003003003003" /> <!-- Blue Wolf Leather Armor Texture -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="4402" min="1" max="1" chance="0.05" /> <!-- Blue Dimensional Stone -->
-				<item id="5001" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Lance (60%) -->
-				<item id="5276" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="2392" min="1" max="1" chance="0.01" /> <!-- Leather Armor of Doom -->
-				<item id="2391" min="1" max="1" chance="0.01" /> <!-- Blue Wolf Leather Armor -->
-			</drop>
-			<spoil>
-				<item id="947" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20817" level="64" type="Monster" name="Corrupt Sage">
 		<parameters>
@@ -1373,26 +1548,32 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="23" max="54" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2402">
+					<item id="268" min="1" max="1" chance="0.5964" /> <!-- Bellion Cestus -->
+					<item id="4120" min="1" max="1" chance="99.4036" /> <!-- Bellion Cestus Edge -->
+				</group>
+				<group chance="0.0749">
+					<item id="4174" min="1" max="1" chance="40.3335" /> <!-- Recipe: Sealed Zubei's Boots -->
+					<item id="4402" min="1" max="1" chance="32.1942" /> <!-- Blue Dimensional Stone -->
+					<item id="8729" min="1" max="1" chance="21.4628" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="5.3657" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="0.5366" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.1072" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4053" min="1" max="1" chance="8.1915" /> <!-- Black Ore Ring Gemstone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="23" max="54" chance="70" /> <!-- Adena -->
-				<item id="4120" min="1" max="1" chance="0.3003003003003" /> <!-- Bellion Cestus Edge -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="4402" min="1" max="1" chance="0.05" /> <!-- Blue Dimensional Stone -->
-				<item id="4174" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Sealed Zubei's Boots -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="268" min="1" max="1" chance="0.01" /> <!-- Bellion Cestus -->
-			</drop>
-			<spoil>
-				<item id="4053" min="1" max="1" chance="8" /> <!-- Black Ore Ring Gemstone -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20818" level="64" type="Monster" name="Hallate's Warrior">
 		<parameters>
@@ -1443,30 +1624,36 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1056" max="2464" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5115">
+					<item id="287" min="1" max="1" chance="0.5964" /> <!-- Bow of Peril -->
+					<item id="4121" min="1" max="1" chance="99.4036" /> <!-- Bow of Peril Shaft -->
+				</group>
+				<group chance="0.4525">
+					<item id="4958" min="1" max="1" chance="17.7624" /> <!-- Recipe: Sealed Zubei's Boots (60%) -->
+					<item id="4401" min="1" max="1" chance="42.5339" /> <!-- Green Dimensional Stone -->
+					<item id="5276" min="1" max="1" chance="1.4178" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
+					<item id="5416" min="1" max="1" chance="1.9902" /> <!-- Recipe: Sealed Dark Crystal Breastplate(60%) -->
+					<item id="8729" min="1" max="1" chance="28.356" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="7.089" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="0.7089" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.1418" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4620" min="1" max="1" chance="0.3835" /> <!-- Greater INT Dye (Int + 4 Wit - 4) -->
+				<item id="4105" min="1" max="1" chance="1.3873" /> <!-- Heavy War Axe Head -->
+				<item id="4077" min="1" max="1" chance="12.5073" /> <!-- Doom Shield Fragment -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4121" min="1" max="1" chance="0.75187969924812" /> <!-- Bow of Peril Shaft -->
-				<item id="4401" min="1" max="1" chance="0.1" /> <!-- Green Dimensional Stone -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="4958" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Sealed Zubei's Boots (60%) -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="5416" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Sealed Dark Crystal Breastplate(60%) -->
-				<item id="5276" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="287" min="1" max="1" chance="0.01" /> <!-- Bow of Peril -->
-			</drop>
-			<spoil>
-				<item id="4077" min="1" max="1" chance="10" /> <!-- Doom Shield Fragment -->
-				<item id="4105" min="1" max="1" chance="1" /> <!-- Heavy War Axe Head -->
-				<item id="4620" min="1" max="1" chance="0.75187969924812" /> <!-- Greater INT Dye <Int + 4 Wit - 4> -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20819" level="65" type="Monster" name="Archer of Abyss">
 		<parameters>
@@ -1517,32 +1704,38 @@
 				<clan>TOWER_GHOST</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="23" max="54" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2387">
+					<item id="171" min="1" max="1" chance="0.1988" /> <!-- Deadman's Glory -->
+					<item id="4116" min="1" max="1" chance="33.1345" /> <!-- Deadman's Glory Stone -->
+					<item id="175" min="1" max="1" chance="0.1988" /> <!-- Art of Battle Axe -->
+					<item id="4117" min="1" max="1" chance="33.1345" /> <!-- Art of Battle Axe Blade -->
+					<item id="210" min="1" max="1" chance="0.1988" /> <!-- Staff of Evil Spirits -->
+					<item id="4118" min="1" max="1" chance="33.1346" /> <!-- Evil Spirit Head -->
+				</group>
+				<group chance="0.0423">
+					<item id="4159" min="1" max="1" chance="8.0422" /> <!-- Recipe: Blue Wolf Leather Armor -->
+					<item id="4402" min="1" max="1" chance="48.5266" /> <!-- Blue Dimensional Stone -->
+					<item id="730" min="1" max="1" chance="2.0219" /> <!-- Scroll: Enchant Armor (A-grade) -->
+					<item id="8729" min="1" max="1" chance="32.351" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="8.0878" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="0.8088" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.1617" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4053" min="1" max="1" chance="4.07" /> <!-- Black Ore Ring Gemstone -->
+				<item id="4078" min="1" max="1" chance="1.2799" /> <!-- Blue Wolf Breastplate Part -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="23" max="54" chance="70" /> <!-- Adena -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="4116" min="1" max="1" chance="0.0750187546886722" /> <!-- Deadman's Glory Stone -->
-				<item id="4117" min="1" max="1" chance="0.0750187546886722" /> <!-- Art of Battle Axe Blade -->
-				<item id="4118" min="1" max="1" chance="0.0750187546886722" /> <!-- Evil Spirit Head -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="730" min="1" max="1" chance="0.05" /> <!-- Scroll: Enchant Armor (A-grade) -->
-				<item id="4402" min="1" max="1" chance="0.05" /> <!-- Blue Dimensional Stone -->
-				<item id="4159" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Blue Wolf Leather Armor -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="210" min="1" max="1" chance="0.01" /> <!-- Staff of Evil Spirits -->
-				<item id="175" min="1" max="1" chance="0.01" /> <!-- Art of Battle Axe -->
-				<item id="171" min="1" max="1" chance="0.01" /> <!-- Deadman's Glory -->
-			</drop>
-			<spoil>
-				<item id="4053" min="1" max="1" chance="4" /> <!-- Black Ore Ring Gemstone -->
-				<item id="4078" min="1" max="1" chance="1" /> <!-- Blue Wolf Breastplate Part -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20820" level="65" type="Monster" name="Hallate's Knight">
 		<parameters>
@@ -1601,32 +1794,38 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="39" max="93" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.0745">
+					<item id="864" min="1" max="1" chance="0.2846" /> <!-- Black Ore Earring -->
+					<item id="4052" min="1" max="1" chance="35.8159" /> <!-- Black Ore Earring Piece -->
+					<item id="926" min="1" max="1" chance="0.2135" /> <!-- Black Ore Necklace -->
+					<item id="4054" min="1" max="1" chance="19.9271" /> <!-- Black Ore Necklace Beads -->
+					<item id="895" min="1" max="1" chance="0.4269" /> <!-- Black Ore Ring -->
+					<item id="4053" min="1" max="1" chance="43.332" /> <!-- Black Ore Ring Gemstone -->
+				</group>
+				<group chance="0.0398">
+					<item id="4160" min="1" max="1" chance="14.7017" /> <!-- Recipe: Leather Armor of Doom -->
+					<item id="5276" min="1" max="1" chance="2.957" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
+					<item id="5424" min="1" max="1" chance="6.642" /> <!-- Recipe: Sealed Dark Crystal Gaiters(60%) -->
+					<item id="8729" min="1" max="1" chance="59.1401" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="14.785" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="1.4785" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.2957" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4080" min="1" max="1" chance="3.365" /> <!-- Blue Wolf Gaiter Material -->
+				<item id="4054" min="1" max="1" chance="3.2225" /> <!-- Black Ore Necklace Beads -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" grown="14.5" />
 			<height normal="31" grown="36" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="39" max="93" chance="70" /> <!-- Adena -->
-				<item id="4053" min="1" max="1" chance="1.5" /> <!-- Black Ore Ring Gemstone -->
-				<item id="4052" min="1" max="1" chance="1.25" /> <!-- Black Ore Earring Piece -->
-				<item id="4054" min="1" max="1" chance="0.75187969924812" /> <!-- Black Ore Necklace Beads -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="4160" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Leather Armor of Doom -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="5424" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Sealed Dark Crystal Gaiters(60%) -->
-				<item id="5276" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
-				<item id="864" min="1" max="1" chance="0.03000300030003" /> <!-- Black Ore Earring -->
-				<item id="895" min="1" max="1" chance="0.03000300030003" /> <!-- Black Ore Ring -->
-				<item id="926" min="1" max="1" chance="0.03000300030003" /> <!-- Black Ore Necklace -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-			</drop>
-			<spoil>
-				<item id="4054" min="1" max="1" chance="3" /> <!-- Black Ore Necklace Beads -->
-				<item id="4080" min="1" max="1" chance="3" /> <!-- Blue Wolf Gaiter Material -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20821" level="66" type="Monster" name="Erin Ediunce">
 		<parameters>
@@ -1682,27 +1881,33 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1420" max="3314" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6879">
+					<item id="97" min="1" max="1" chance="0.5964" /> <!-- Lance -->
+					<item id="4115" min="1" max="1" chance="99.4036" /> <!-- Lance Blade -->
+				</group>
+				<group chance="0.3094">
+					<item id="4195" min="1" max="1" chance="1.1053" /> <!-- Recipe: Art of Battle Axe -->
+					<item id="5276" min="1" max="1" chance="3.7178" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
+					<item id="8729" min="1" max="1" chance="74.357" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="18.5892" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="1.8589" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.3718" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4084" min="1" max="1" chance="9.7483" /> <!-- Blue Wolf Tunic Fabric -->
+				<item id="4080" min="1" max="1" chance="11.5379" /> <!-- Blue Wolf Gaiter Material -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4115" min="1" max="1" chance="0.75187969924812" /> <!-- Lance Blade -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="5276" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="4195" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Art of Battle Axe -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="97" min="1" max="1" chance="0.01" /> <!-- Lance -->
-			</drop>
-			<spoil>
-				<item id="4080" min="1" max="1" chance="10" /> <!-- Blue Wolf Gaiter Material -->
-				<item id="4084" min="1" max="1" chance="10" /> <!-- Blue Wolf Tunic Fabric -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20822" level="66" type="Monster" name="Hallate's Maid">
 		<parameters>
@@ -1759,26 +1964,32 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1426" max="3330" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6912">
+					<item id="97" min="1" max="1" chance="0.5964" /> <!-- Lance -->
+					<item id="4115" min="1" max="1" chance="99.4036" /> <!-- Lance Blade -->
+				</group>
+				<group chance="0.6462">
+					<item id="4196" min="1" max="1" chance="0.5318" /> <!-- Recipe: Staff of Evil Spirits -->
+					<item id="4402" min="1" max="1" chance="53.6699" /> <!-- Blue Dimensional Stone -->
+					<item id="8729" min="1" max="1" chance="35.7799" /> <!-- Life Stone - Lv. 64 -->
+					<item id="8739" min="1" max="1" chance="8.945" /> <!-- Mid-grade Life Stone - Lv. 64 -->
+					<item id="8749" min="1" max="1" chance="0.8945" /> <!-- High-grade Life Stone - Lv. 64 -->
+					<item id="8759" min="1" max="1" chance="0.1789" /> <!-- Top-grade Life Stone - Lv. 64 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4077" min="1" max="1" chance="50.7074" /> <!-- Doom Shield Fragment -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4115" min="1" max="1" chance="0.75187969924812" /> <!-- Lance Blade -->
-				<item id="8729" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 64 -->
-				<item id="4402" min="1" max="1" chance="0.1" /> <!-- Blue Dimensional Stone -->
-				<item id="8739" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 64 -->
-				<item id="4196" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Staff of Evil Spirits -->
-				<item id="8749" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 64 -->
-				<item id="8759" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 64 -->
-				<item id="97" min="1" max="1" chance="0.01" /> <!-- Lance -->
-			</drop>
-			<spoil>
-				<item id="4077" min="1" max="1" chance="50" /> <!-- Doom Shield Fragment -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20823" level="67" type="Monster" name="Platinum Tribe Soldier">
 		<parameters>
@@ -1824,52 +2035,48 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1579" max="3681" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.7292">
+					<item id="2398" min="1" max="1" chance="0.1309" /> <!-- Blue Wolf Tunic -->
+					<item id="4084" min="1" max="1" chance="21.1296" /> <!-- Blue Wolf Tunic Fabric -->
+					<item id="2399" min="1" max="1" chance="0.1309" /> <!-- Tunic of Doom -->
+					<item id="4085" min="1" max="1" chance="21.1296" /> <!-- Tunic of Doom Pattern -->
+					<item id="2403" min="1" max="1" chance="0.2096" /> <!-- Blue Wolf Stockings -->
+					<item id="4086" min="1" max="1" chance="28.5298" /> <!-- Blue Wolf Stocking Pattern -->
+					<item id="2404" min="1" max="1" chance="0.2096" /> <!-- Stockings of Doom -->
+					<item id="4087" min="1" max="1" chance="28.53" /> <!-- Stockings of Doom Pattern -->
+				</group>
+				<group chance="0.5875">
+					<item id="4616" min="1" max="1" chance="3.8569" /> <!-- Greater CON Dye (Con + 4 DEX - 4) -->
+					<item id="4402" min="1" max="1" chance="55.9249" /> <!-- Blue Dimensional Stone -->
+					<item id="8316" min="1" max="1" chance="0.4494" /> <!-- Recipe: Flaming Dragon Skull (60%) -->
+					<item id="8730" min="1" max="1" chance="31.0694" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="7.7673" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="0.7767" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.1554" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4088" min="1" max="1" chance="14.9129" /> <!-- Blue Wolf Helmet Design -->
+				<item id="4089" min="1" max="1" chance="14.9129" /> <!-- Doom Helmet Pattern -->
+				<item id="5416" min="1" max="1" chance="0.3887" /> <!-- Recipe: Sealed Dark Crystal Breastplate(60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="26" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4087" min="1" max="1" chance="1.25" /> <!-- Stockings of Doom Pattern -->
-				<item id="4086" min="1" max="1" chance="1.25" /> <!-- Blue Wolf Stocking Pattern -->
-				<item id="4085" min="1" max="1" chance="0.75187969924812" /> <!-- Tunic of Doom Pattern -->
-				<item id="4084" min="1" max="1" chance="0.75187969924812" /> <!-- Blue Wolf Tunic Fabric -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="4402" min="1" max="1" chance="0.1" /> <!-- Blue Dimensional Stone -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="4616" min="1" max="1" chance="0.05" /> <!-- Greater CON Dye <Con + 4 DEX - 4> -->
-				<item id="8316" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Flaming Dragon Skull (60%) -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-				<item id="2399" min="1" max="1" chance="0.01" /> <!-- Tunic of Doom -->
-				<item id="2398" min="1" max="1" chance="0.01" /> <!-- Blue Wolf Tunic -->
-				<item id="2404" min="1" max="1" chance="0.01" /> <!-- Stockings of Doom -->
-				<item id="2403" min="1" max="1" chance="0.01" /> <!-- Blue Wolf Stockings -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="4089" min="1" max="1" chance="15" /> <!-- Doom Helmet Pattern -->
-				<item id="4088" min="1" max="1" chance="15" /> <!-- Blue Wolf Helmet Design -->
-				<item id="5416" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Sealed Dark Crystal Breastplate(60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20824" level="67" type="Monster" name="Hallate's Commander">
 		<parameters>
 			<minions name="Privates">
-				<npc id="20818" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="20820" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="20822" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="20818" count="1" respawnTime="360" weightPoint="1" /> <!-- Hallate's Warrior -->
+				<npc id="20820" count="1" respawnTime="360" weightPoint="1" /> <!-- Hallate's Knight -->
+				<npc id="20822" count="1" respawnTime="360" weightPoint="1" /> <!-- Hallate's Maid -->
 			</minions>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1918,38 +2125,44 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1495" max="3485" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.1759">
+					<item id="864" min="1" max="1" chance="0.2845" /> <!-- Black Ore Earring -->
+					<item id="4052" min="1" max="1" chance="35.806" /> <!-- Black Ore Earring Piece -->
+					<item id="926" min="1" max="1" chance="0.2134" /> <!-- Black Ore Necklace -->
+					<item id="4054" min="1" max="1" chance="19.92" /> <!-- Black Ore Necklace Beads -->
+					<item id="895" min="1" max="1" chance="0.4267" /> <!-- Black Ore Ring -->
+					<item id="4053" min="1" max="1" chance="43.3494" /> <!-- Black Ore Ring Gemstone -->
+				</group>
+				<group chance="0.7717">
+					<item id="4617" min="1" max="1" chance="2.7808" /> <!-- Greater DEX Dye (Dex + 4 Str - 4) -->
+					<item id="5276" min="1" max="1" chance="1.344" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
+					<item id="8730" min="1" max="1" chance="22.4007" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="5.6002" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="0.56" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.112" /> <!-- Top-grade Life Stone - Lv. 67 -->
+					<item id="6036" min="1" max="1" chance="67.2023" /> <!-- Greater Magic Haste Potion -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4081" min="1" max="1" chance="3.2597" /> <!-- Doom Plate Armor Temper -->
+				<item id="5424" min="1" max="1" chance="0.589" /> <!-- Recipe: Sealed Dark Crystal Gaiters(60%) -->
+				<item id="4078" min="1" max="1" chance="5.2971" /> <!-- Blue Wolf Breastplate Part -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="15" grown="25" />
 			<height normal="45" grown="52" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="4053" min="1" max="1" chance="3" /> <!-- Black Ore Ring Gemstone -->
-				<item id="4052" min="1" max="1" chance="2.5" /> <!-- Black Ore Earring Piece -->
-				<item id="4054" min="1" max="1" chance="1.5" /> <!-- Black Ore Necklace Beads -->
-				<item id="6036" min="1" max="1" chance="1" /> <!-- Greater Magic Haste Potion -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="4617" min="1" max="1" chance="0.05" /> <!-- Greater DEX Dye <Dex + 4 Str - 4> -->
-				<item id="5276" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Greater Spiritshot Compressed Package (A-grade) -->
-				<item id="864" min="1" max="1" chance="0.03000300030003" /> <!-- Black Ore Earring -->
-				<item id="895" min="1" max="1" chance="0.03000300030003" /> <!-- Black Ore Ring -->
-				<item id="926" min="1" max="1" chance="0.03000300030003" /> <!-- Black Ore Necklace -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-			</drop>
-			<spoil>
-				<item id="4078" min="1" max="1" chance="5" /> <!-- Blue Wolf Breastplate Part -->
-				<item id="4081" min="1" max="1" chance="3.5" /> <!-- Doom Plate Armor Temper -->
-				<item id="5424" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Sealed Dark Crystal Gaiters(60%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20825" level="68" type="Monster" name="Hallate's Inspector">
 		<parameters>
 			<minions name="Privates">
-				<npc id="21061" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="21061" count="3" respawnTime="360" weightPoint="1" /> <!-- Hallate's Guardian -->
 			</minions>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -2003,30 +2216,37 @@
 				<clan>HALLATE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1563" max="3650" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.9865">
+					<item id="5292" min="1" max="1" chance="0.408" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5494" min="1" max="1" chance="40.0555" /> <!-- Sealed Dark Crystal Shield Fragment -->
+					<item id="5289" min="1" max="1" chance="0.2855" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5525" min="1" max="1" chance="29.4828" /> <!-- Sealed Dark Crystal Helmet Design -->
+					<item id="5294" min="1" max="1" chance="0.2855" /> <!-- Sealed Tallum Helmet -->
+					<item id="5526" min="1" max="1" chance="29.4827" /> <!-- Sealed Tallum Helmet Design -->
+				</group>
+				<group chance="0.7081">
+					<item id="4975" min="1" max="1" chance="8.0939" /> <!-- Recipe: Black Ore Necklace (70%) -->
+					<item id="4402" min="1" max="1" chance="53.7113" /> <!-- Blue Dimensional Stone -->
+					<item id="8730" min="1" max="1" chance="29.8396" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="7.4599" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="0.746" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.1493" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1807" min="1" max="1" chance="0.4121" /> <!-- Recipe: Soulshot (A-grade) -->
+				<item id="1807" min="1" max="1" chance="0.4121" /> <!-- Recipe: Soulshot (A-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="31" />
 			<height normal="110" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="100" max="200" chance="70" /> <!-- Adena -->
-				<item id="5494" min="1" max="1" chance="1.5" /> <!-- Sealed Dark Crystal Shield Fragment -->
-				<item id="5525" min="1" max="1" chance="1" /> <!-- Sealed Dark Crystal Helmet Design -->
-				<item id="5526" min="1" max="1" chance="1" /> <!-- Sealed Tallum Helmet Design -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="4402" min="1" max="1" chance="0.1" /> <!-- Blue Dimensional Stone -->
-				<item id="4975" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Black Ore Necklace (70%) -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="5289" min="1" max="1" chance="0.03000300030003" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5294" min="1" max="1" chance="0.03000300030003" /> <!-- Sealed Tallum Helmet -->
-				<item id="5292" min="1" max="1" chance="0.03000300030003" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-			</drop>
-			<spoil>
-				<item id="1807" min="1" max="2" chance="0.3003003003003" /> <!-- Recipe: Soulshot (A-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20826" level="68" type="Monster" name="Platinum Tribe Archer">
 		<parameters>
@@ -2080,40 +2300,37 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1423" max="3323" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.4562">
+					<item id="5287" min="1" max="1" chance="0.2669" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5520" min="1" max="1" chance="30.6553" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
+					<item id="5293" min="1" max="1" chance="0.1643" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5521" min="1" max="1" chance="21.6316" /> <!-- Sealed Tallum Plate Armor Pattern -->
+					<item id="5288" min="1" max="1" chance="0.4271" /> <!-- Sealed Dark Crystal Gaiters -->
+					<item id="5524" min="1" max="1" chance="46.8548" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
+				</group>
+				<group chance="0.3466">
+					<item id="4980" min="1" max="1" chance="25.625" /> <!-- Recipe: Doom Shield (60%) -->
+					<item id="3956" min="1" max="1" chance="3.3302" /> <!-- Recipe: Blessed Spiritshot (A-grade) -->
+					<item id="8730" min="1" max="1" chance="55.5037" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="13.8759" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="1.3876" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.2776" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5478" min="1" max="1" chance="4.7317" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
+				<item id="5478" min="1" max="1" chance="4.7317" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="136" max="318" chance="70" /> <!-- Adena -->
-				<item id="5524" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
-				<item id="5521" min="1" max="1" chance="0.3003003003003" /> <!-- Sealed Tallum Plate Armor Pattern -->
-				<item id="5520" min="1" max="1" chance="0.3003003003003" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="4980" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Doom Shield (60%) -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="3956" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Blessed Spiritshot (A-grade) -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="5287" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal breastplate -->
-				<item id="5288" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5293" min="1" max="1" chance="0.01" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="5478" min="1" max="2" chance="4" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20827" level="69" type="Monster" name="Platinum Tribe Warrior">
 		<parameters>
@@ -2169,43 +2386,39 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1734" max="4050" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.3416">
+					<item id="5297" min="1" max="1" chance="0.2697" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5478" min="1" max="1" chance="30.2857" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
+					<item id="5301" min="1" max="1" chance="0.1659" /> <!-- Sealed Tallum Leather Armor -->
+					<item id="5479" min="1" max="1" chance="21.3111" /> <!-- Sealed Tallum Leather Armor Pattern -->
+					<item id="5298" min="1" max="1" chance="0.4313" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5482" min="1" max="1" chance="47.5363" /> <!-- Sealed Dark Crystal Legging Design -->
+				</group>
+				<group chance="0.6905">
+					<item id="4990" min="1" max="1" chance="9.402" /> <!-- Recipe: Blue Wolf Helmet (60%) -->
+					<item id="4402" min="1" max="1" chance="52.3675" /> <!-- Blue Dimensional Stone -->
+					<item id="5420" min="1" max="1" chance="0.9914" /> <!-- Recipe: Sealed Armor of Nightmare(60%) -->
+					<item id="8730" min="1" max="1" chance="29.0931" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="7.2733" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="0.7273" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.1454" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4117" min="1" max="1" chance="1.5098" /> <!-- Art of Battle Axe Blade -->
+				<item id="4118" min="1" max="1" chance="1.5098" /> <!-- Evil Spirit Head -->
+				<item id="3035" min="1" max="1" chance="0.3047" /> <!-- Recipe: Spiritshot (A-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" grown="15" />
 			<height normal="28" grown="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="182" max="427" chance="70" /> <!-- Adena -->
-				<item id="5482" min="1" max="1" chance="1" /> <!-- Sealed Dark Crystal Legging Design -->
-				<item id="5478" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
-				<item id="5479" min="1" max="1" chance="0.3003003003003" /> <!-- Sealed Tallum Leather Armor Pattern -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="4402" min="1" max="1" chance="0.1" /> <!-- Blue Dimensional Stone -->
-				<item id="4990" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Blue Wolf Helmet (60%) -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="5420" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Sealed Armor of Nightmare(60%) -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="5298" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5297" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5301" min="1" max="1" chance="0.01" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="4117" min="1" max="1" chance="1.5" /> <!-- Art of Battle Axe Blade -->
-				<item id="4118" min="1" max="1" chance="1.5" /> <!-- Evil Spirit Head -->
-				<item id="3035" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Spiritshot (A-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20828" level="70" type="Monster" name="Platinum Tribe Shaman">
 		<parameters>
@@ -2262,49 +2475,45 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1979" max="4621" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.6707">
+					<item id="5304" min="1" max="1" chance="0.2697" /> <!-- Sealed Tallum Tunic -->
+					<item id="5485" min="1" max="1" chance="30.2857" /> <!-- Sealed Tallum Tunic Texture -->
+					<item id="5308" min="1" max="1" chance="0.1659" /> <!-- Sealed Dark Crystal Robe -->
+					<item id="5486" min="1" max="1" chance="21.3111" /> <!-- Sealed Dark Crystal Robe Fabric -->
+					<item id="5305" min="1" max="1" chance="0.4313" /> <!-- Sealed Tallum Stockings -->
+					<item id="5489" min="1" max="1" chance="47.5363" /> <!-- Sealed Tallum Stocking Fabric -->
+				</group>
+				<group chance="0.5553">
+					<item id="4177" min="1" max="1" chance="26.0549" /> <!-- Recipe: Sealed Zubei's Gauntlets -->
+					<item id="8730" min="1" max="1" chance="57.7696" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="14.4424" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="1.4442" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.2889" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4120" min="1" max="1" chance="1.722" /> <!-- Bellion Cestus Edge -->
+				<item id="4121" min="1" max="1" chance="1.722" /> <!-- Bow of Peril Shaft -->
+				<item id="5479" min="1" max="1" chance="3.0846" /> <!-- Sealed Tallum Leather Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="186" max="434" chance="70" /> <!-- Adena -->
-				<item id="5486" min="1" max="1" chance="1" /> <!-- Sealed Dark Crystal Robe Fabric -->
-				<item id="5485" min="1" max="1" chance="1" /> <!-- Sealed Tallum Tunic Texture -->
-				<item id="5489" min="1" max="1" chance="1" /> <!-- Sealed Tallum Stocking Fabric -->
-				<item id="4177" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Sealed Zubei's Gauntlets -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="5308" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal Robe -->
-				<item id="5304" min="1" max="1" chance="0.01" /> <!-- Sealed Tallum Tunic -->
-				<item id="5305" min="1" max="1" chance="0.01" /> <!-- Sealed Tallum Stockings -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="5479" min="1" max="1" chance="3" /> <!-- Sealed Tallum Leather Armor Pattern -->
-				<item id="4120" min="1" max="1" chance="1.5" /> <!-- Bellion Cestus Edge -->
-				<item id="4121" min="1" max="1" chance="1.5" /> <!-- Bow of Peril Shaft -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20829" level="71" type="Monster" name="Platinum Tribe Prefect">
 		<parameters>
 			<minions name="Privates">
-				<npc id="20827" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="20823" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="20826" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="20828" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="20827" count="1" respawnTime="360" weightPoint="1" /> <!-- Platinum Tribe Warrior -->
+				<npc id="20823" count="1" respawnTime="360" weightPoint="1" /> <!-- Platinum Tribe Soldier -->
+				<npc id="20826" count="2" respawnTime="360" weightPoint="1" /> <!-- Platinum Tribe Archer -->
+				<npc id="20828" count="1" respawnTime="360" weightPoint="1" /> <!-- Platinum Tribe Shaman -->
 			</minions>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2358,39 +2567,35 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2655" max="6194" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.7125">
+					<item id="5287" min="1" max="1" chance="0.2669" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5520" min="1" max="1" chance="30.6553" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
+					<item id="5293" min="1" max="1" chance="0.1643" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5521" min="1" max="1" chance="21.6316" /> <!-- Sealed Tallum Plate Armor Pattern -->
+					<item id="5288" min="1" max="1" chance="0.4271" /> <!-- Sealed Dark Crystal Gaiters -->
+					<item id="5524" min="1" max="1" chance="46.8548" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
+				</group>
+				<group chance="0.6592">
+					<item id="4129" min="1" max="1" chance="16.5125" /> <!-- Recipe: Black Ore Earring -->
+					<item id="8730" min="1" max="1" chance="65.2246" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="16.3061" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="1.6306" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.3262" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5479" min="1" max="1" chance="9.9196" /> <!-- Sealed Tallum Leather Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" grown="17" />
 			<height normal="32" grown="39" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="247" max="574" chance="70" /> <!-- Adena -->
-				<item id="5521" min="1" max="1" chance="1" /> <!-- Sealed Tallum Plate Armor Pattern -->
-				<item id="5520" min="1" max="1" chance="1" /> <!-- Sealed Dark Crystal Breastplate Pattern -->
-				<item id="5524" min="1" max="1" chance="1" /> <!-- Sealed Dark Crystal Gaiter Pattern -->
-				<item id="4129" min="1" max="1" chance="0.3003003003003" /> <!-- Recipe: Black Ore Earring -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="5287" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal breastplate -->
-				<item id="5288" min="1" max="1" chance="0.01" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5293" min="1" max="1" chance="0.01" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="5479" min="1" max="1" chance="10" /> <!-- Sealed Tallum Leather Armor Pattern -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20830" level="72" type="Monster" name="Guardian Angel">
 		<parameters>
@@ -2533,7 +2738,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="366.385577202675" magical="302.024902773695" />
 			<speed>
 				<walk ground="50" />
@@ -2564,23 +2769,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="50" max="100" chance="70" /> <!-- Adena -->
-				<item id="36518" min="1" max="1" chance="20" /> <!-- Durable Leather -->
-				<item id="36517" min="3" max="9" chance="15" /> <!-- Leather -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="45.7878">
+					<item id="36517" min="3" max="9" chance="46.2788" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="53.7212" /> <!-- Durable Leather -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36517" min="1" max="3" chance="50" /> <!-- Leather -->
-				<item id="36518" min="1" max="1" chance="20" /> <!-- Durable Leather -->
+				<item id="36517" min="1" max="3" chance="49.4321" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="19.1272" /> <!-- Durable Leather -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2612,7 +2830,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="5440.15955472774" magical="791.350625842252" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="5440.15955472774" magical="791.350625842252" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="366.385577202675" magical="302.024902773695" />
 			<speed>
 				<walk ground="40" />
@@ -2643,23 +2861,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="50" max="100" chance="70" /> <!-- Adena -->
-				<item id="36518" min="1" max="1" chance="20" /> <!-- Durable Leather -->
-				<item id="36517" min="3" max="9" chance="15" /> <!-- Leather -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="45.7878">
+					<item id="36517" min="3" max="9" chance="46.2788" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="53.7212" /> <!-- Durable Leather -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36517" min="1" max="3" chance="50" /> <!-- Leather -->
-				<item id="36518" min="1" max="1" chance="20" /> <!-- Durable Leather -->
+				<item id="36517" min="1" max="3" chance="49.4321" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="19.1272" /> <!-- Durable Leather -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2715,25 +2946,31 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="11" max="25" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.4211">
+					<item id="353" min="1" max="1" chance="0.7858" /> <!-- Half Plate Armor -->
+					<item id="1950" min="1" max="1" chance="38.3415" /> <!-- Half Plate Temper -->
+					<item id="380" min="1" max="1" chance="1.2573" /> <!-- Plate Gaiters -->
+					<item id="1951" min="1" max="1" chance="59.6154" /> <!-- Plate Gaiter Fragment -->
+				</group>
+				<group chance="0.1033">
+					<item id="2306" min="1" max="1" chance="5.1273" /> <!-- Recipe: Stick of Faith -->
+					<item id="5274" min="1" max="1" chance="1.8078" /> <!-- Recipe: Greater Spiritshot Compressed Package (C-grade) -->
+					<item id="2996" min="1" max="1" chance="93.0649" /> <!-- Recipe: Chain Gloves -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1805" min="1" max="1" chance="0.0296" /> <!-- Recipe: Soulshot (C-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="26" />
 			<height normal="25.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="11" max="25" chance="70" /> <!-- Adena -->
-				<item id="1950" min="1" max="1" chance="0.75187969924812" /> <!-- Half Plate Temper -->
-				<item id="1951" min="1" max="1" chance="0.75187969924812" /> <!-- Plate Gaiter Fragment -->
-				<item id="2996" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Chain Gloves -->
-				<item id="380" min="1" max="1" chance="0.03000300030003" /> <!-- Plate Gaiters -->
-				<item id="353" min="1" max="1" chance="0.03000300030003" /> <!-- Half Plate Armor -->
-				<item id="2306" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Stick of Faith -->
-				<item id="5274" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Greater Spiritshot Compressed Package (C-grade) -->
-			</drop>
-			<spoil>
-				<item id="1805" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Soulshot (C-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20835" level="92" type="Monster" name="Zaken's Watchman">
 		<parameters>
@@ -2756,7 +2993,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="366.385577202675" magical="302.024902773695" />
 			<speed>
 				<walk ground="80" />
@@ -2785,23 +3022,36 @@
 		<ai type="BALANCED" aggroRange="450" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="57" min="50" max="100" chance="70" /> <!-- Adena -->
-				<item id="36557" min="1" max="1" chance="10" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="2" /> <!-- Accessory Gem (Mid-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="23.2662">
+					<item id="36557" min="1" max="1" chance="83.7887" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="16.2113" /> <!-- Accessory Gem (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="15" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="2.5" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="15.1589" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="2.9329" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2832,7 +3082,7 @@
 		<acquire exp="40831" sp="9" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6718.93251432211" magical="791.39862648678" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="6718.93251432211" magical="791.39862648678" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="457.774269928966" magical="256.539757285815" />
 			<speed>
 				<walk ground="11" />
@@ -2864,23 +3114,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="50" max="100" chance="70" /> <!-- Adena -->
-				<item id="36527" min="3" max="9" chance="25" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="2" max="6" chance="10" /> <!-- Metallic Fiber -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="2324" max="5426" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="37.4043">
+					<item id="36527" min="3" max="9" chance="77.5081" /> <!-- Synthetic Fiber -->
+					<item id="36528" min="2" max="6" chance="22.4919" /> <!-- Metallic Fiber -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36527" min="1" max="3" chance="66" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="1" max="1" chance="25" /> <!-- Metallic Fiber -->
+				<item id="36527" min="1" max="3" chance="67.6311" /> <!-- Synthetic Fiber -->
+				<item id="36528" min="1" max="1" chance="26.1677" /> <!-- Metallic Fiber -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2938,43 +3201,49 @@
 				<clan>UNDEAD1</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="12" max="29" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.5241">
+					<item id="62" min="1" max="1" chance="0.2489" /> <!-- Reinforced Mithril Boots -->
+					<item id="1958" min="1" max="1" chance="10.8622" /> <!-- Reinforced Mithril Boot Design -->
+					<item id="2429" min="1" max="1" chance="0.2489" /> <!-- Chain Boots -->
+					<item id="2937" min="1" max="1" chance="10.8622" /> <!-- Chain Boot Fragment -->
+					<item id="2430" min="1" max="1" chance="0.2489" /> <!-- Karmian Boots -->
+					<item id="2938" min="1" max="1" chance="10.8622" /> <!-- Karmian Boot Fabric -->
+					<item id="2431" min="1" max="1" chance="0.2489" /> <!-- Plated Leather Boots -->
+					<item id="2939" min="1" max="1" chance="10.8622" /> <!-- Plated Leather Boot Lining -->
+					<item id="2432" min="1" max="1" chance="0.2489" /> <!-- Dwarven Chain Boots -->
+					<item id="2940" min="1" max="1" chance="10.8622" /> <!-- Dwarven Chain Boot Fragment -->
+					<item id="2433" min="1" max="1" chance="0.2489" /> <!-- Boots of Seal -->
+					<item id="2941" min="1" max="1" chance="10.8622" /> <!-- Boots of Seal Pattern -->
+					<item id="2452" min="1" max="1" chance="0.2489" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2942" min="1" max="1" chance="10.8622" /> <!-- Reinforced Mithril Glove Design -->
+					<item id="2453" min="1" max="1" chance="0.2489" /> <!-- Chain Gloves -->
+					<item id="2943" min="1" max="1" chance="10.8622" /> <!-- Chain Glove Design -->
+					<item id="2454" min="1" max="1" chance="0.2489" /> <!-- Karmian Gloves -->
+					<item id="2944" min="1" max="1" chance="10.8623" /> <!-- Karmian Glove Fabric -->
+				</group>
+				<group chance="0.0532">
+					<item id="2225" min="1" max="1" chance="33.9445" /> <!-- Recipe: Demon's Stockings -->
+					<item id="2321" min="1" max="1" chance="4.5317" /> <!-- Recipe: Stiletto -->
+					<item id="8723" min="1" max="1" chance="48.0655" /> <!-- Life Stone - Lv. 46 -->
+					<item id="8733" min="1" max="1" chance="12.0164" /> <!-- Mid-grade Life Stone - Lv. 46 -->
+					<item id="8743" min="1" max="1" chance="1.2016" /> <!-- High-grade Life Stone - Lv. 46 -->
+					<item id="8753" min="1" max="1" chance="0.2403" /> <!-- Top-grade Life Stone - Lv. 46 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2214" min="1" max="1" chance="0.3275" /> <!-- Recipe: Dwarven Chain Gaiters -->
+				<item id="1960" min="1" max="1" chance="2.7785" /> <!-- Chain Gaiter Fragment -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" grown="25" />
 			<height normal="44" grown="52.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="12" max="29" chance="70" /> <!-- Adena -->
-				<item id="2943" min="1" max="1" chance="0.3003003003003" /> <!-- Chain Glove Design -->
-				<item id="2944" min="1" max="1" chance="0.3003003003003" /> <!-- Karmian Glove Fabric -->
-				<item id="2941" min="1" max="1" chance="0.3003003003003" /> <!-- Boots of Seal Pattern -->
-				<item id="2942" min="1" max="1" chance="0.3003003003003" /> <!-- Reinforced Mithril Glove Design -->
-				<item id="1958" min="1" max="1" chance="0.3003003003003" /> <!-- Reinforced Mithril Boot Design -->
-				<item id="2939" min="1" max="1" chance="0.3003003003003" /> <!-- Plated Leather Boot Lining -->
-				<item id="2938" min="1" max="1" chance="0.3003003003003" /> <!-- Karmian Boot Fabric -->
-				<item id="2937" min="1" max="1" chance="0.3003003003003" /> <!-- Chain Boot Fragment -->
-				<item id="2940" min="1" max="1" chance="0.3003003003003" /> <!-- Dwarven Chain Boot Fragment -->
-				<item id="8723" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 46 -->
-				<item id="8733" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 46 -->
-				<item id="2321" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Stiletto -->
-				<item id="2225" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Demon's Stockings -->
-				<item id="8743" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 46 -->
-				<item id="2453" min="1" max="1" chance="0.0149992500374981" /> <!-- Chain Gloves -->
-				<item id="2429" min="1" max="1" chance="0.0149992500374981" /> <!-- Chain Boots -->
-				<item id="2432" min="1" max="1" chance="0.0149992500374981" /> <!-- Dwarven Chain Boots -->
-				<item id="2431" min="1" max="1" chance="0.0149992500374981" /> <!-- Plated Leather Boots -->
-				<item id="2454" min="1" max="1" chance="0.0149992500374981" /> <!-- Karmian Gloves -->
-				<item id="2430" min="1" max="1" chance="0.0149992500374981" /> <!-- Karmian Boots -->
-				<item id="2433" min="1" max="1" chance="0.0149992500374981" /> <!-- Boots of Seal -->
-				<item id="2452" min="1" max="1" chance="0.0149992500374981" /> <!-- Reinforced Mithril Gloves -->
-				<item id="62" min="1" max="1" chance="0.0149992500374981" /> <!-- Reinforced Mithril Boots -->
-				<item id="8753" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 46 -->
-			</drop>
-			<spoil>
-				<item id="1960" min="1" max="1" chance="2.5" /> <!-- Chain Gaiter Fragment -->
-				<item id="2214" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Dwarven Chain Gaiters -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20838" level="45" type="Monster" name="Bloody Bat">
 		<parameters>
@@ -3021,30 +3290,36 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="11" max="27" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.712">
+					<item id="852" min="1" max="1" chance="0.541" /> <!-- Moonstone Earring -->
+					<item id="1908" min="1" max="1" chance="30.5158" /> <!-- Moonstone Earring Wire -->
+					<item id="915" min="1" max="1" chance="0.4059" /> <!-- Aquastone Necklace -->
+					<item id="1910" min="1" max="1" chance="24.2635" /> <!-- Aquastone Necklace Chain -->
+					<item id="883" min="1" max="1" chance="0.8118" /> <!-- Aquastone Ring -->
+					<item id="1909" min="1" max="1" chance="43.462" /> <!-- Aquastone Ring Wire -->
+				</group>
+				<group chance="0.0852">
+					<item id="3004" min="1" max="1" chance="56.7748" /> <!-- Recipe: Rind Leather Gloves -->
+					<item id="8723" min="1" max="1" chance="33.7697" /> <!-- Life Stone - Lv. 46 -->
+					<item id="8733" min="1" max="1" chance="8.4424" /> <!-- Mid-grade Life Stone - Lv. 46 -->
+					<item id="8743" min="1" max="1" chance="0.8442" /> <!-- High-grade Life Stone - Lv. 46 -->
+					<item id="8753" min="1" max="1" chance="0.1689" /> <!-- Top-grade Life Stone - Lv. 46 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="2216" min="1" max="1" chance="0.5118" /> <!-- Recipe: Great Helmet -->
+				<item id="1964" min="1" max="1" chance="3.8421" /> <!-- Eldarake Temper -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="33.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="11" max="26" chance="70" /> <!-- Adena -->
-				<item id="1909" min="1" max="1" chance="1.5" /> <!-- Aquastone Ring Wire -->
-				<item id="1908" min="1" max="1" chance="1" /> <!-- Moonstone Earring Wire -->
-				<item id="1910" min="1" max="1" chance="0.75187969924812" /> <!-- Aquastone Necklace Chain -->
-				<item id="8723" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 46 -->
-				<item id="8733" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 46 -->
-				<item id="883" min="1" max="1" chance="0.03000300030003" /> <!-- Aquastone Ring -->
-				<item id="915" min="1" max="1" chance="0.03000300030003" /> <!-- Aquastone Necklace -->
-				<item id="3004" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Rind Leather Gloves -->
-				<item id="852" min="1" max="1" chance="0.03000300030003" /> <!-- Moonstone Earring -->
-				<item id="8743" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 46 -->
-				<item id="8753" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 46 -->
-			</drop>
-			<spoil>
-				<item id="1964" min="1" max="1" chance="4" /> <!-- Eldarake Temper -->
-				<item id="2216" min="1" max="1" chance="0.75187969924812" /> <!-- Recipe: Great Helmet -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20839" level="92" type="Monster" name="Dismal Humming">
 		<parameters>
@@ -3066,7 +3341,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="457.774269928966" magical="256.721167357641" />
 			<speed>
 				<walk ground="21" />
@@ -3097,23 +3372,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="36522" min="1" max="3" chance="25" /> <!-- Silver -->
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="10" /> <!-- Adamantite -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="33.7981">
+					<item id="36522" min="1" max="3" chance="72.1013" /> <!-- Silver -->
+					<item id="36523" min="1" max="1" chance="27.8987" /> <!-- Adamantite -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36522" min="1" max="1" chance="33" /> <!-- Silver -->
-				<item id="36523" min="1" max="1" chance="7.5" /> <!-- Adamantite -->
+				<item id="36522" min="1" max="1" chance="37.8985" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="7.3322" /> <!-- Adamantite -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3144,7 +3432,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="366.385577202675" magical="302.024902773695" />
 			<speed>
 				<walk ground="100" />
@@ -3177,23 +3465,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36547" min="1" max="1" chance="6" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="1.5" /> <!-- Weapon Fragment (Mid-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.7553">
+					<item id="36547" min="1" max="1" chance="83.7886" /> <!-- Weapon Fragment -->
+					<item id="36548" min="1" max="1" chance="16.2114" /> <!-- Weapon Fragment (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36547" min="1" max="1" chance="5" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="0.75187969924812" /> <!-- Weapon Fragment (Mid-grade) -->
+				<item id="36547" min="1" max="1" chance="5.0529" /> <!-- Weapon Fragment -->
+				<item id="36548" min="1" max="1" chance="0.9776" /> <!-- Weapon Fragment (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3226,7 +3527,7 @@
 		<acquire exp="22184" sp="5" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="5440.15955472774" magical="791.350625842252" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="5440.15955472774" magical="791.350625842252" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="366.385577202675" magical="302.024902773695" />
 			<speed>
 				<walk ground="70" />
@@ -3259,24 +3560,47 @@
 				<clan>DEMONIC</clan>
 			</clanList>
 		</ai>
-		<collision>
-			<radius normal="17" />
-			<height normal="55" />
-		</collision>
 		<dropLists>
 			<drop>
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36552" min="1" max="1" chance="5" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="1" /> <!-- Armor Fragment (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="6.8429">
+					<item id="36552" min="1" max="1" chance="83.7885" /> <!-- Armor Fragment -->
+					<item id="36553" min="1" max="1" chance="16.2115" /> <!-- Armor Fragment (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36552" min="1" max="1" chance="5" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="0.75187969924812" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36552" min="1" max="1" chance="4.4584" /> <!-- Armor Fragment -->
+				<item id="36553" min="1" max="1" chance="0.8626" /> <!-- Armor Fragment (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="55" />
+		</collision>
 	</npc>
 	<npc id="20842" level="92" type="Monster" name="Musveren">
 		<parameters>
@@ -3298,7 +3622,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="457.774269928966" magical="256.721167357641" />
 			<speed>
 				<walk ground="70" />
@@ -3329,23 +3653,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36557" min="1" max="1" chance="15" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="3" /> <!-- Accessory Gem (Mid-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="23.2662">
+					<item id="36557" min="1" max="1" chance="83.7887" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="16.2113" /> <!-- Accessory Gem (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="15" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="3" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="15.1589" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="2.9329" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3377,7 +3714,7 @@
 		<acquire exp="243883" sp="58" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="304477.602523659" hpRegen="5.5" mp="20960.2595296026" mpRegen="2.1" />
-			<attack physical="6718.76793017662" magical="791.350625842252" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="6718.76793017662" magical="791.350625842252" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="457.774269928966" magical="256.721167357641" shield="100" shieldRate="20" />
 			<speed>
 				<walk ground="80" />
@@ -3410,23 +3747,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36557" min="1" max="1" chance="4" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem (Mid-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="361" max="842" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.5077">
+					<item id="36557" min="1" max="1" chance="83.7887" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="16.2113" /> <!-- Accessory Gem (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="4" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="2.9369" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="0.5682" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3457,7 +3788,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="6.5" mp="2096.51257096513" mpRegen="2.4" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="457.774269928966" magical="256.721167357641" />
 			<speed>
 				<walk ground="37" />
@@ -3489,23 +3820,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="4" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="0.75187969924812" /> <!-- Synthetic Cokes -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.6746">
+					<item id="36562" min="1" max="1" chance="83.7885" /> <!-- Greater Cokes -->
+					<item id="36563" min="1" max="1" chance="16.2115" /> <!-- Synthetic Cokes -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36562" min="1" max="1" chance="4" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="0.75187969924812" /> <!-- Synthetic Cokes -->
+				<item id="36562" min="1" max="1" chance="3.6972" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.7153" /> <!-- Synthetic Cokes -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3539,7 +3883,7 @@
 		<acquire exp="16755" sp="4" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="6.5" mp="2096.51257096513" mpRegen="2.4" />
-			<attack physical="6718.76793017662" magical="791.350625842252" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="6718.76793017662" magical="791.350625842252" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="450.817337813977" magical="256.721167357641" />
 			<speed>
 				<walk ground="14" />
@@ -3569,23 +3913,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="36522" min="1" max="3" chance="25" /> <!-- Silver -->
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="10" /> <!-- Adamantite -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="33.7981">
+					<item id="36522" min="1" max="3" chance="72.1013" /> <!-- Silver -->
+					<item id="36523" min="1" max="1" chance="27.8987" /> <!-- Adamantite -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36522" min="1" max="1" chance="33" /> <!-- Silver -->
-				<item id="36523" min="1" max="1" chance="7.5" /> <!-- Adamantite -->
+				<item id="36522" min="1" max="1" chance="37.8985" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="7.3322" /> <!-- Adamantite -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3619,7 +3976,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="6.5" mp="2096.51257096513" mpRegen="2.4" />
-			<attack physical="6718.76793017662" magical="791.350625842252" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="6718.76793017662" magical="791.350625842252" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="366.385577202675" magical="302.024902773695" shield="94" />
 			<speed>
 				<walk ground="22" />
@@ -3652,31 +4009,47 @@
 				<clan>ZAKEN</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.7553">
+					<item id="36547" min="1" max="1" chance="83.7886" /> <!-- Weapon Fragment -->
+					<item id="36548" min="1" max="1" chance="16.2114" /> <!-- Weapon Fragment (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36547" min="1" max="1" chance="5.0529" /> <!-- Weapon Fragment -->
+				<item id="36548" min="1" max="1" chance="0.9776" /> <!-- Weapon Fragment (Mid-grade) -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="6" />
 			<height normal="12" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36547" min="1" max="1" chance="6" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="1" /> <!-- Weapon Fragment (Mid-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36547" min="1" max="1" chance="5" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="0.75187969924812" /> <!-- Weapon Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20847" level="92" type="Monster" name="Veil Master">
 		<parameters>
@@ -3701,7 +4074,7 @@
 		<acquire exp="14374" sp="3" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="8.5" mp="2096.51257096513" mpRegen="3" />
-			<attack physical="6666.78782591839" magical="791.350625842252" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6666.78782591839" magical="791.350625842252" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="366.385577202675" magical="302.024902773695" />
 			<speed>
 				<walk ground="70" />
@@ -3737,23 +4110,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="36522" min="1" max="3" chance="25" /> <!-- Silver -->
-				<item id="57" min="1861" max="4344" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="10" /> <!-- Adamantite -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="1861" max="4344" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="33.7981">
+					<item id="36522" min="1" max="3" chance="72.1013" /> <!-- Silver -->
+					<item id="36523" min="1" max="1" chance="27.8987" /> <!-- Adamantite -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36522" min="1" max="1" chance="33" /> <!-- Silver -->
-				<item id="36523" min="1" max="1" chance="7.5" /> <!-- Adamantite -->
+				<item id="36522" min="1" max="1" chance="37.8985" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="7.3322" /> <!-- Adamantite -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3781,7 +4167,7 @@
 		<acquire exp="38828" sp="9" />
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="14213.2492113565" hpRegen="5.5" mp="2096.51257096513" mpRegen="2.1" />
-			<attack physical="6666.66666666667" magical="791.234464282495" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6666.66666666667" magical="791.234464282495" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="458.011049723757" magical="256.75148875536" />
 			<speed>
 				<walk ground="60" />
@@ -3807,23 +4193,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="36522" min="1" max="3" chance="33" /> <!-- Silver -->
-				<item id="57" min="2340" max="5464" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="12.5" /> <!-- Adamantite -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="2340" max="5464" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="42.508">
+					<item id="36522" min="1" max="3" chance="72.1013" /> <!-- Silver -->
+					<item id="36523" min="1" max="1" chance="27.8987" /> <!-- Adamantite -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36522" min="1" max="1" chance="50" /> <!-- Silver -->
-				<item id="36523" min="1" max="1" chance="10" /> <!-- Adamantite -->
+				<item id="36522" min="1" max="1" chance="47.6651" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="9.2217" /> <!-- Adamantite -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3884,23 +4283,36 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="25" max="60" chance="70" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="0.75187969924812" /> <!-- Leather -->
-				<item id="36552" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="25" max="60" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.9109">
+					<item id="36517" min="1" max="1" chance="95.6849" /> <!-- Leather -->
+					<item id="36552" min="1" max="1" chance="4.3151" /> <!-- Armor Fragment -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36517" min="1" max="1" chance="0.75187969924812" /> <!-- Leather -->
-				<item id="36552" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment -->
+				<item id="36517" min="1" max="1" chance="0.9224" /> <!-- Leather -->
+				<item id="36552" min="1" max="1" chance="0.0416" /> <!-- Armor Fragment -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4428,25 +4840,32 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="220" max="513" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0207">
+					<item id="3035" min="1" max="1" chance="4.4776" /> <!-- Recipe: Spiritshot (A-grade) -->
+					<item id="8730" min="1" max="1" chance="74.6269" /> <!-- Life Stone - Lv. 67 -->
+					<item id="8740" min="1" max="1" chance="18.6567" /> <!-- Mid-grade Life Stone - Lv. 67 -->
+					<item id="8750" min="1" max="1" chance="1.8657" /> <!-- High-grade Life Stone - Lv. 67 -->
+					<item id="8760" min="1" max="1" chance="0.3731" /> <!-- Top-grade Life Stone - Lv. 67 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.7625" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0014" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.007" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" grown="16" />
 			<height normal="36.5" grown="42.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="50" max="100" chance="70" /> <!-- Adena -->
-				<item id="8730" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 67 -->
-				<item id="8740" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 67 -->
-				<item id="3035" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Spiritshot (A-grade) -->
-				<item id="8750" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 67 -->
-				<item id="8760" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 67 -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="1.5" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20860" level="73" type="Monster" name="Seal Angel">
 		<parameters>
@@ -4497,26 +4916,33 @@
 				<clan>TOWER_GUARD</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="309" max="720" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0585">
+					<item id="5271" min="1" max="1" chance="5.0562" /> <!-- Recipe: Greater Soulshot Compressed Package (A-grade) -->
+					<item id="5156" min="1" max="1" chance="5.0562" /> <!-- Recipe: Soulshot Compressed Package (A-grade) -->
+					<item id="8731" min="1" max="1" chance="70.2247" /> <!-- Life Stone - Lv. 70 -->
+					<item id="8741" min="1" max="1" chance="17.5562" /> <!-- Mid-grade Life Stone - Lv. 70 -->
+					<item id="8751" min="1" max="1" chance="1.7556" /> <!-- High-grade Life Stone - Lv. 70 -->
+					<item id="8761" min="1" max="1" chance="0.3511" /> <!-- Top-grade Life Stone - Lv. 70 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="2.4767" /> <!-- Thin Braid -->
+				<item id="36881" min="1" max="1" chance="0.0019" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0099" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" grown="16" />
 			<height normal="36.5" grown="42.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="50" max="100" chance="70" /> <!-- Adena -->
-				<item id="8731" min="1" max="1" chance="0.1" /> <!-- Life Stone - Lv. 70 -->
-				<item id="5156" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Soulshot Compressed Package (A-grade) -->
-				<item id="5271" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Greater Soulshot Compressed Package (A-grade) -->
-				<item id="8741" min="1" max="1" chance="0.05" /> <!-- Mid-grade Life Stone - Lv. 70 -->
-				<item id="8751" min="1" max="1" chance="0.025" /> <!-- High-grade Life Stone - Lv. 70 -->
-				<item id="8761" min="1" max="1" chance="0.01" /> <!-- Top-grade Life Stone - Lv. 70 -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="2.5" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="20861" level="56" type="Monster" name="Oel Mahum Champion">
 		<parameters>

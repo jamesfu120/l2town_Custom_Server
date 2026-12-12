@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10395_NotATraitor;
 
@@ -21,7 +25,6 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -33,27 +36,36 @@ import quests.Q10394_MutualBenefit.Q10394_MutualBenefit;
 
 /**
  * Not a Traitor (10395)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10395_NotATraitor extends Quest
 {
 	// NPCs
 	private static final int LEO = 33863;
 	private static final int KELIOS = 33862;
+	private static final int OEL_MAHUM = 20161;
+	private static final int OEL_MAHUM_WARRIOR = 20575;
+	private static final int OEL_MAHUM_SHAMAN = 20576;
+	private static final int OEL_MAHUM_TRANSCENDER = 21261;
 	private static final int[] MONSTERS =
 	{
-		20161, // Oel Mahum
-		20575, // Oel Mahum Warrior
-		20576, // Oel Mahum Shaman
-		21261, // Ol Mahum Transcender
+		OEL_MAHUM,
+		OEL_MAHUM_WARRIOR,
+		OEL_MAHUM_SHAMAN,
+		OEL_MAHUM_TRANSCENDER,
 	};
 	
 	// Items
-	private static final int EAC = 952; // Scroll: Enchant Armor (C-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 46;
 	private static final int MAX_LEVEL = 52;
+	
+	// Rewards
+	private static final int EXP_REWARD = 3781574;
+	private static final int SP_REWARD = 907;
+	private static final int GUILD_COINS_REWARD = 32;
 	
 	public Q10395_NotATraitor()
 	{
@@ -61,7 +73,6 @@ public class Q10395_NotATraitor extends Quest
 		addStartNpc(LEO);
 		addTalkId(LEO, KELIOS);
 		addKillId(MONSTERS);
-		addCondNotRace(Race.ERTHEIA, "33863-06.html");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33863-05.htm");
 		addCondCompletedQuest(Q10394_MutualBenefit.class.getSimpleName(), "33863-05.htm");
 	}
@@ -86,6 +97,11 @@ public class Q10395_NotATraitor extends Quest
 			}
 			case "33863-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -95,13 +111,8 @@ public class Q10395_NotATraitor extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAC, 5);
-					giveStoryQuestReward(player, 32);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 3_781_574, 907);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -156,7 +167,7 @@ public class Q10395_NotATraitor extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && qs.isCond(1) && (getRandom(100) < 75))
+		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
 			final int killedMonsters = qs.getInt("killedMonsters") + 1;
 			qs.set("killedMonsters", killedMonsters);

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the reset of enchantment potentials for {@code NewHenna} items.<br>
+ * It informs the client that the item's potential attributes have been cleared.
  * @author Serenitty
  */
 public class NewHennaPotenEnchantReset extends ServerPacket
 {
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes the {@code NewHennaPotenEnchantReset} packet.<br>
+	 * It sets the result of the enchantment reset attempt.
+	 * @param success The boolean value indicating if the operation was successful.
+	 */
 	public NewHennaPotenEnchantReset(boolean success)
 	{
 		_success = success;

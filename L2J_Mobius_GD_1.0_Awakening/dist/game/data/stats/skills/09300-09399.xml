@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
+	<skill id="9325" toLevel="2" name="Fire Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="9326" toLevel="2" name="Water Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="9327" toLevel="2" name="Wind Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="9328" toLevel="2" name="Earth Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="9329" toLevel="2" name="Holy Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="9330" toLevel="2" name="Dark Crystal">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="CanEnchantAttribute" />
+		</conditions>
+	</skill>
+	<skill id="9337" toLevel="1" name="Hair Accessory Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34691</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="4">
+						<item id="7683" count="1" /> <!-- Rabbit Ears -->
+					</item>
+					<item chance="4">
+						<item id="7680" count="1" /> <!-- Raccoon Ears -->
+					</item>
+					<item chance="4">
+						<item id="6843" count="1" /> <!-- Cat Ears -->
+					</item>
+					<item chance="2">
+						<item id="8565" count="1" /> <!-- Romantic Chapeau -->
+					</item>
+					<item chance="3">
+						<item id="8920" count="1" /> <!-- Angel Halo -->
+					</item>
+					<item chance="3">
+						<item id="8921" count="1" /> <!-- Demon Circlet -->
+					</item>
+					<item chance="16">
+						<item id="6845" count="1" /> <!-- Pirate's Eyepatch -->
+					</item>
+					<item chance="16">
+						<item id="7681" count="1" /> <!-- Outlaw's Eyepatch -->
+					</item>
+					<item chance="16">
+						<item id="8916" count="1" /> <!-- Eyepatch -->
+					</item>
+					<item chance="8">
+						<item id="8184" count="1" /> <!-- Party Hat -->
+					</item>
+					<item chance="12">
+						<item id="13494" count="1" /> <!-- Refined Angel Ring -->
+					</item>
+					<item chance="12">
+						<item id="13495" count="1" /> <!-- Refined Devil Horn -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9338" toLevel="1" name="Pendant Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34692</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="2">
+						<item id="35901" count="1" /> <!-- STR Pendant -->
+					</item>
+					<item chance="2">
+						<item id="35902" count="1" /> <!-- DEX Pendant -->
+					</item>
+					<item chance="2">
+						<item id="35903" count="1" /> <!-- CON Pendant -->
+					</item>
+					<item chance="2">
+						<item id="35904" count="1" /> <!-- MEN Pendant -->
+					</item>
+					<item chance="2">
+						<item id="35905" count="1" /> <!-- INT Pendant -->
+					</item>
+					<item chance="2">
+						<item id="35906" count="1" /> <!-- WIT Pendant -->
+					</item>
+					<item chance="0.4">
+						<item id="35907" count="1" /> <!-- Critical Rate Pendant -->
+					</item>
+					<item chance="0.4">
+						<item id="35908" count="1" /> <!-- Critical Damage Pendant -->
+					</item>
+					<item chance="1.2">
+						<item id="35909" count="1" /> <!-- P. Def. Pendant -->
+					</item>
+					<item chance="1.2">
+						<item id="35910" count="1" /> <!-- M. Def. Pendant -->
+					</item>
+					<item chance="1.2">
+						<item id="35911" count="1" /> <!-- Evasion Pendant -->
+					</item>
+					<item chance="1.2">
+						<item id="35912" count="1" /> <!-- P. Atk. Pendant -->
+					</item>
+					<item chance="1.2">
+						<item id="35913" count="1" /> <!-- M. Atk. Pendant -->
+					</item>
+					<item chance="1.2">
+						<item id="35914" count="1" /> <!-- Accuracy Pendant -->
+					</item>
+					<item chance="8">
+						<item id="35901" count="1" /> <!-- STR Pendant -->
+					</item>
+					<item chance="8">
+						<item id="35902" count="1" /> <!-- DEX Pendant -->
+					</item>
+					<item chance="8">
+						<item id="35903" count="1" /> <!-- CON Pendant -->
+					</item>
+					<item chance="8">
+						<item id="35904" count="1" /> <!-- MEN Pendant -->
+					</item>
+					<item chance="8">
+						<item id="35905" count="1" /> <!-- INT Pendant -->
+					</item>
+					<item chance="8">
+						<item id="35906" count="1" /> <!-- WIT Pendant -->
+					</item>
+					<item chance="1.6">
+						<item id="35907" count="1" /> <!-- Critical Rate Pendant -->
+					</item>
+					<item chance="1.6">
+						<item id="35908" count="1" /> <!-- Critical Damage Pendant -->
+					</item>
+					<item chance="4.8">
+						<item id="35909" count="1" /> <!-- P. Def. Pendant -->
+					</item>
+					<item chance="4.8">
+						<item id="35910" count="1" /> <!-- M. Def. Pendant -->
+					</item>
+					<item chance="4.8">
+						<item id="35911" count="1" /> <!-- Evasion Pendant -->
+					</item>
+					<item chance="4.8">
+						<item id="35912" count="1" /> <!-- P. Atk. Pendant -->
+					</item>
+					<item chance="4.8">
+						<item id="35913" count="1" /> <!-- M. Atk. Pendant -->
+					</item>
+					<item chance="4.8">
+						<item id="35914" count="1" /> <!-- Accuracy Pendant -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9339" toLevel="1" name="Attribute Stone Fragment Box">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34693</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="16.6">
+						<item id="34649" count="1" /> <!-- Fire Stone Fragment -->
+					</item>
+					<item chance="16.6">
+						<item id="34650" count="1" /> <!-- Water Stone Fragment -->
+					</item>
+					<item chance="16.7">
+						<item id="34651" count="1" /> <!-- Wind Stone Fragment -->
+					</item>
+					<item chance="16.7">
+						<item id="34652" count="1" /> <!-- Earth Stone Fragment -->
+					</item>
+					<item chance="16.7">
+						<item id="34653" count="1" /> <!-- Holy Stone Fragment -->
+					</item>
+					<item chance="16.7">
+						<item id="34654" count="1" /> <!-- Dark Stone Fragment -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9340" toLevel="1" name="Hero's Attribute Crystal Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34698</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="15">
+						<item id="9552" count="1" /> <!-- Fire Crystal -->
+					</item>
+					<item chance="15">
+						<item id="9553" count="1" /> <!-- Water Crystal -->
+					</item>
+					<item chance="15">
+						<item id="9555" count="1" /> <!-- Wind Crystal -->
+					</item>
+					<item chance="15">
+						<item id="9554" count="1" /> <!-- Earth Crystal -->
+					</item>
+					<item chance="15">
+						<item id="9556" count="1" /> <!-- Dark Crystal -->
+					</item>
+					<item chance="15">
+						<item id="9557" count="1" /> <!-- Holy Crystal -->
+					</item>
+					<item chance="1.1">
+						<item id="33863" count="1" /> <!-- Fire Stone (+ 60) - Event -->
+					</item>
+					<item chance="1.1">
+						<item id="33864" count="1" /> <!-- Water Stone (+ 60) - Event -->
+					</item>
+					<item chance="1.2">
+						<item id="33866" count="1" /> <!-- Wind Stone (+ 60) - Event -->
+					</item>
+					<item chance="1.2">
+						<item id="33865" count="1" /> <!-- Earth Stone (+ 60) - Event -->
+					</item>
+					<item chance="1.2">
+						<item id="33868" count="1" /> <!-- Holy Stone (+ 60) - Event -->
+					</item>
+					<item chance="1.2">
+						<item id="33867" count="1" /> <!-- Dark Stone (+ 60) - Event -->
+					</item>
+					<item chance="0.5">
+						<item id="33869" count="1" /> <!-- Fire Stone (+ 150) - Event -->
+					</item>
+					<item chance="0.5">
+						<item id="33870" count="1" /> <!-- Water Stone (+ 150) - Event -->
+					</item>
+					<item chance="0.5">
+						<item id="33871" count="1" /> <!-- Earth Stone (+ 150) - Event -->
+					</item>
+					<item chance="0.5">
+						<item id="33872" count="1" /> <!-- Wind Stone (+ 150) - Event -->
+					</item>
+					<item chance="0.5">
+						<item id="33873" count="1" /> <!-- Dark Stone (+ 150) - Event -->
+					</item>
+					<item chance="0.5">
+						<item id="33874" count="1" /> <!-- Holy Stone (+ 150) - Event -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9341" toLevel="1" name="Hero's Enchant Stone Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34694</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="35">
+						<item id="30381" count="1" /> <!-- Lucky Enchant Stone: Weapon (R-grade) -->
+					</item>
+					<item chance="15">
+						<item id="30382" count="1" /> <!-- Lucky Enchant Stone: Armor (R-grade) -->
+					</item>
+					<item chance="21">
+						<item id="12366" count="1" /> <!-- Lucky Enchant Stone: Weapon (S-grade) -->
+					</item>
+					<item chance="9">
+						<item id="12371" count="1" /> <!-- Lucky Enchant Stone: Armor (S-grade) -->
+					</item>
+					<item chance="14">
+						<item id="12365" count="1" /> <!-- Lucky Enchant Stone: Weapon (A-grade) -->
+					</item>
+					<item chance="6">
+						<item id="12370" count="1" /> <!-- Lucky Enchant Stone: Armor (A-grade) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9342" toLevel="1" name="Hero's Destruction Enchant Scroll Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34695</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="14">
+						<item id="33478" count="1" /> <!-- Destruction Scroll: Enchant Weapon (R-grade) -->
+					</item>
+					<item chance="6">
+						<item id="33479" count="1" /> <!-- Destruction Scroll: Enchant Armor (R-grade) -->
+					</item>
+					<item chance="21">
+						<item id="22221" count="1" /> <!-- Destruction Scroll: Enchant Weapon (S-grade) - Event -->
+					</item>
+					<item chance="9">
+						<item id="22222" count="1" /> <!-- Destruction Scroll: Enchant Armor (S-grade) - Event -->
+					</item>
+					<item chance="35">
+						<item id="22223" count="1" /> <!-- Destruction Scroll: Enchant Weapon (A-grade) - Event -->
+					</item>
+					<item chance="15">
+						<item id="22224" count="1" /> <!-- Destruction Scroll: Enchant Armor (A-grade) - Event -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9343" toLevel="1" name="Hero's Blessed Enchant Scroll Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34696</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="35">
+						<item id="19447" count="1" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					</item>
+					<item chance="15">
+						<item id="19448" count="1" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					</item>
+					<item chance="21">
+						<item id="6577" count="1" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+					</item>
+					<item chance="9">
+						<item id="6578" count="1" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					</item>
+					<item chance="6">
+						<item id="6570" count="1" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
+					</item>
+					<item chance="14">
+						<item id="6569" count="1" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9344" toLevel="1" name="Hero's Unbind Scroll Pack">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34697</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="50">
+						<item id="19444" count="1" /> <!-- Unbind Scroll (R-grade) -->
+					</item>
+					<item chance="30">
+						<item id="19445" count="1" /> <!-- Unbind Scroll (R95-grade) -->
+					</item>
+					<item chance="20">
+						<item id="19446" count="1" /> <!-- Unbind Scroll (R99-grade) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9345" toLevel="1" name="Treasure Chest">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34702</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="0.47">
+						<item id="34691" count="1" /> <!-- Hair Accessory Pack -->
+					</item>
+					<item chance="0.01">
+						<item id="34692" count="1" /> <!-- Pendant Pack -->
+					</item>
+					<item chance="1.8">
+						<item id="32732" count="1" /> <!-- Enchant Scroll Pack (D-grade) -->
+					</item>
+					<item chance="0.49">
+						<item id="32733" count="1" /> <!-- Enchant Scroll Pack (C-grade) -->
+					</item>
+					<item chance="0.45">
+						<item id="32734" count="1" /> <!-- Enchant Scroll Pack (B-grade) -->
+					</item>
+					<item chance="0.37">
+						<item id="32735" count="1" /> <!-- Enchant Scroll Pack (A-grade) -->
+					</item>
+					<item chance="0.18">
+						<item id="32730" count="1" /> <!-- Enchant Scroll Pack (S-grade) -->
+					</item>
+					<item chance="0.08">
+						<item id="32731" count="1" /> <!-- Enchant Scroll Pack (R-grade) -->
+					</item>
+					<item chance="35">
+						<item id="32738" count="1" /> <!-- Elixir Pack (D-grade) -->
+					</item>
+					<item chance="16.35">
+						<item id="32739" count="1" /> <!-- Elixir Pack (C-grade) -->
+					</item>
+					<item chance="12.07">
+						<item id="32740" count="1" /> <!-- Elixir Pack (B-grade) -->
+					</item>
+					<item chance="9.69">
+						<item id="32741" count="1" /> <!-- Elixir Pack (A-grade) -->
+					</item>
+					<item chance="8.17">
+						<item id="32736" count="1" /> <!-- Elixir Pack (S-grade) -->
+					</item>
+					<item chance="4.77">
+						<item id="32737" count="1" /> <!-- Elixir Pack (R-grade) -->
+					</item>
+					<item chance="10.1">
+						<item id="34693" count="1" /> <!-- Attribute Stone Fragment Box -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9346" toLevel="1" name="Hero's Treasure Chest">
+		<icon>icon.skill0000</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>34703</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="4.16">
+						<item id="34694" count="1" /> <!-- Hero's Enchant Stone Pack -->
+					</item>
+					<item chance="1.56">
+						<item id="34695" count="1" /> <!-- Hero's Destruction Enchant Scroll Pack -->
+					</item>
+					<item chance="6.23">
+						<item id="34696" count="1" /> <!-- Hero's Blessed Enchant Scroll Pack -->
+					</item>
+					<item chance="1.25">
+						<item id="34697" count="1" /> <!-- Hero's Unbind Scroll Pack -->
+					</item>
+					<item chance="86.8">
+						<item id="34698" count="1" /> <!-- Hero's Attribute Crystal Pack -->
+					</item>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9351" toLevel="1" name="Pirate's Eyepatch - STR">
+		<!-- STR + 3. -->
+		<icon>icon.accessory_eye_bandage_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>3</amount>
+				<stat>STR</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9352" toLevel="1" name="Pirate's Eyepatch - DEX">
+		<!-- DEX + 3. -->
+		<icon>icon.accessory_eye_bandage_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>3</amount>
+				<stat>DEX</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9353" toLevel="1" name="Outlaw's Eyepatch - CON">
+		<!-- CON + 3. -->
+		<icon>icon.accessory_outlaw_eyepatch_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>3</amount>
+				<stat>CON</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9354" toLevel="1" name="Outlaw's Eyepatch - MEN">
+		<!-- MEN + 3. -->
+		<icon>icon.accessory_outlaw_eyepatch_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>3</amount>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9355" toLevel="1" name="Eyepatch - INT">
+		<!-- INT + 3. -->
+		<icon>icon.Accessary_one_eye_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>3</amount>
+				<stat>INT</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9356" toLevel="1" name="Eyepatch - WIT">
+		<!-- WIT + 3. -->
+		<icon>icon.Accessary_one_eye_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>3</amount>
+				<stat>WIT</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9357" toLevel="1" name="Party Hat - Critical Rate">
+		<!-- Critical Rate + 50. -->
+		<icon>icon.accessory_party_hat_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="CriticalRate">
+				<amount>50</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9358" toLevel="1" name="Party Hat - Critical Damage">
+		<!-- P. Critical Damage + 90, and M. Critical Damage + 68. -->
+		<icon>icon.accessory_party_hat_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+	</skill>
+	<skill id="9359" toLevel="1" name="Refined Angel Ring - P. Def.">
+		<!-- P. Def. + 5%. -->
+		<icon>icon.accessory_angel_ring_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="PhysicalDefence">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9360" toLevel="1" name="Refined Angel Ring - M. Def.">
+		<!-- M. Def. + 5%. -->
+		<icon>icon.accessory_angel_ring_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="MagicalDefence">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9361" toLevel="1" name="Refined Angel Ring - Evasion">
+		<!-- Evasion + 5. -->
+		<icon>icon.accessory_angel_ring_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="PhysicalEvasion">
+				<amount>5</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9362" toLevel="1" name="Refined Devil Horn - P. Atk.">
+		<!-- P. Atk. + 5%. -->
+		<icon>icon.accessory_devil_horn_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9363" toLevel="1" name="Refined Devil Horn - M. Atk.">
+		<!-- M. Atk. + 10%. -->
+		<icon>icon.accessory_devil_horn_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="MagicalAttack">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="9364" toLevel="1" name="Refined Devil Horn - Accuracy">
+		<!-- P. Accuracy + 5. -->
+		<icon>icon.accessory_devil_horn_i00</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="Accuracy">
+				<amount>5</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+</list>

@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Clan War Start, Under Attack List, War List user commands.
+ * Handles user chat commands related to Clan Wars.<br>
+ * This includes commands for viewing the war list and clans currently under attack.
  * @author Tempy
  */
 public class ClanWarsList implements IUserCommandHandler
@@ -48,6 +49,14 @@ public class ClanWarsList implements IUserCommandHandler
 	private static final String UNDER_ATTACK_LIST = "SELECT clan_name,clan_id,ally_id,ally_name FROM clan_data,clan_wars WHERE clan2=? AND clan_id=clan1 AND clan1 NOT IN (SELECT clan2 FROM clan_wars WHERE clan1=?)";
 	private static final String WAR_LIST = "SELECT clan_name,clan_id,ally_id,ally_name FROM clan_data,clan_wars WHERE clan1=? AND clan_id=clan2 AND clan2 IN (SELECT clan1 FROM clan_wars WHERE clan2=?)";
 	
+	/**
+	 * Handles user commands for viewing clan war lists.<br>
+	 * It checks if the {@code Player} belongs to a {@code Clan}.<br>
+	 * It retrieves and sends relevant war data based on the provided {@code id}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -88,8 +97,9 @@ public class ClanWarsList implements IUserCommandHandler
 			
 			try (PreparedStatement ps = con.prepareStatement(query))
 			{
-				ps.setInt(1, clan.getId());
-				ps.setInt(2, clan.getId());
+				final int clanId = clan.getId();
+				ps.setInt(1, clanId);
+				ps.setInt(2, clanId);
 				SystemMessage sm;
 				try (ResultSet rs = ps.executeQuery())
 				{
@@ -128,6 +138,11 @@ public class ClanWarsList implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid command IDs.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing the allowed command identifiers.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Miner's Favor (5)
+ */
 public class Q00005_MinersFavor extends Quest
 {
 	// NPCs
@@ -65,15 +68,15 @@ public class Q00005_MinersFavor extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30554-03.htm"))
+		if (event.equals("30554-03.htm") && st.isCreated() && (player.getLevel() >= 2))
 		{
 			st.startQuest();
 			giveItems(player, BOLTERS_LIST, 1);
 			giveItems(player, BOLTERS_SMELLY_SOCKS, 1);
 		}
-		else if (event.equals("30526-02.htm"))
+		else if (event.equals("30526-02.htm") && st.isCond(1) && hasQuestItems(player, BOLTERS_SMELLY_SOCKS))
 		{
-			takeItems(player, BOLTERS_SMELLY_SOCKS, 1);
+			takeItems(player, BOLTERS_SMELLY_SOCKS, -1);
 			giveItems(player, MINERS_PICK, 1);
 			if (hasQuestItems(player, MINING_BOOTS, BOOMBOOM_POWDER, REDSTONE_BEER))
 			{
@@ -115,11 +118,11 @@ public class Q00005_MinersFavor extends Quest
 						else if (cond == 2)
 						{
 							htmltext = "30554-06.htm";
-							takeItems(player, BOLTERS_LIST, 1);
-							takeItems(player, BOOMBOOM_POWDER, 1);
-							takeItems(player, MINERS_PICK, 1);
-							takeItems(player, MINING_BOOTS, 1);
-							takeItems(player, REDSTONE_BEER, 1);
+							takeItems(player, BOLTERS_LIST, -1);
+							takeItems(player, BOOMBOOM_POWDER, -1);
+							takeItems(player, MINERS_PICK, -1);
+							takeItems(player, MINING_BOOTS, -1);
+							takeItems(player, REDSTONE_BEER, -1);
 							giveItems(player, NECKLACE, 1);
 							st.exitQuest(false, true);
 						}

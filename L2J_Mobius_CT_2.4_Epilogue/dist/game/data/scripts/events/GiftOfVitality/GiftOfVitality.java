@@ -19,12 +19,14 @@ package events.GiftOfVitality;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Gift of Vitality event AI.
+ * Handles the artificial intelligence for the {@code GiftOfVitality} event.<br>
+ * This class manages the logic and behaviors associated with this specific long-time event.
  * @author Gnacik, Adry_85
  */
 public class GiftOfVitality extends LongTimeEvent
@@ -78,13 +80,26 @@ public class GiftOfVitality extends LongTimeEvent
 	private static final int MIN_LEVEL = 75;
 	private static final String REUSE = GiftOfVitality.class.getSimpleName() + "_reuse";
 	
+	/**
+	 * Private constructor for the {@code GiftOfVitality} class.<br>
+	 * This constructor initializes the event by registering the required NPC IDs.
+	 */
 	private GiftOfVitality()
 	{
 		addStartNpc(STEVE_SHYAGEL);
 		addFirstTalkId(STEVE_SHYAGEL);
 		addTalkId(STEVE_SHYAGEL);
+		addVariableToClear(REUSE);
 	}
 	
+	/**
+	 * Handles specific event logic for the Gift of Vitality system.<br>
+	 * It processes vitality rewards, player buffs, and summoner buffs based on the provided event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} receiving the effect.
+	 * @return The filename of the HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -109,7 +124,7 @@ public class GiftOfVitality extends LongTimeEvent
 				else
 				{
 					player.doCast(GIFT_OF_VITALITY.getSkill());
-					player.doSimultaneousCast(JOY_OF_VITALITY.getSkill());
+					SkillCaster.triggerCast(player, player, JOY_OF_VITALITY.getSkill());
 					player.getVariables().set(REUSE, System.currentTimeMillis() + (HOURS * 3600000));
 					htmltext = "4306-okvitality.htm";
 				}
@@ -161,12 +176,24 @@ public class GiftOfVitality extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Returns the dialogue file for the first interaction.<br>
+	 * This is used when a {@code Player} speaks to an {@code Npc} for the first time.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} containing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "4306.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code GiftOfVitality} class.<br>
+	 * It initializes a new instance of the event AI.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new GiftOfVitality();

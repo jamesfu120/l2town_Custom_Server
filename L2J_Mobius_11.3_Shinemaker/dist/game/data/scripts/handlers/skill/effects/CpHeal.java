@@ -27,13 +27,20 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cp Heal effect implementation.
+ * This class handles the {@code CpHeal} effect.<br>
+ * It manages the logic for healing a target creature based on specific skill parameters.
  * @author UnAfraid
  */
 public class CpHeal extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code CpHeal} effect instance.<br>
+	 * This constructor initializes the healing power from the provided parameters.<br>
+	 * It ensures that the {@code power} value is used instead of an {@code amount} key.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public CpHeal(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -44,18 +51,37 @@ public class CpHeal extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of this effect.<br>
+	 * This is used to identify the {@code CpHeal} effect in the system.
+	 * @return The {@code EffectType} associated with this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.CPHEAL;
 	}
 	
+	/**
+	 * Checks if this effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant CP healing effect to a target.<br>
+	 * This method calculates the recovery amount based on the power and any active items.<br>
+	 * It updates the target's current CP and sends a notification message.
+	 * @param effector The {@code Creature} who performed the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -71,10 +97,11 @@ public class CpHeal extends AbstractEffect
 		}
 		
 		// Prevents overheal and negative amount.
-		amount = Math.max(Math.min(amount, effected.getMaxRecoverableCp() - effected.getCurrentCp()), 0);
+		final double currentCp = effected.getCurrentCp();
+		amount = Math.max(Math.min(amount, effected.getMaxRecoverableCp() - currentCp), 0);
 		if (amount != 0)
 		{
-			final double newCp = amount + effected.getCurrentCp();
+			final double newCp = amount + currentCp;
 			effected.setCurrentCp(newCp, false);
 			effected.broadcastStatusUpdate(effector);
 		}

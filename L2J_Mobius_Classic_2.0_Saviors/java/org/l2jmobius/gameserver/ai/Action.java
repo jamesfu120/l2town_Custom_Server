@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.ai;
 
 /**
- * Enum representing possible actions that can occur for an AI character.
+ * This enum represents the various types of actions an AI character can perform.<br>
+ * It is used by the AI system to determine behavior and state transitions.
  */
 public enum Action
 {

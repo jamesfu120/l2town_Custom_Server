@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="45" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/instance.xsd">
-	<activityTime val="90" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="3000" />
-	<exitPoint x="143420" y="-59058" z="-3472" />
+	<time duration="90" empty="50" />
+	<locations>
+		<exit type="FIXED">
+			<location x="143420" y="-59058" z="-3472" />
+		</exit>
+	</locations>
 	<spawnlist>
 		<group name="general">
 			<npc id="32502" x="125536" y="-40928" z="-3780" heading="8192" /> <!-- Ketra Orc Supporter -->

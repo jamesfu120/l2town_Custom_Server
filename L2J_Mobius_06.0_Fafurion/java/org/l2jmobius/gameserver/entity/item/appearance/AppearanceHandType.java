@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.appearance;
 
 /**
+ * Defines the types of hands where an item appearance can be equipped.<br>
+ * This enum helps determine which slot a specific {@code Appearance} should occupy on an entity.
  * @author UnAfraid
  */
 public enum AppearanceHandType

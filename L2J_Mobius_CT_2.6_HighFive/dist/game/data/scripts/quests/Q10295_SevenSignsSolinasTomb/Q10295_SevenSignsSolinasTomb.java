@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10295_SevenSignsSolinasTomb;
 
@@ -25,8 +29,7 @@ import quests.Q10294_SevenSignsToTheMonasteryOfSilence.Q10294_SevenSignsToTheMon
 
 /**
  * Seven Signs, Solina's Tomb (10295)
- * @author Adry_85
- * @since 2.6.0.0
+ * @author Mobius
  */
 public class Q10295_SevenSignsSolinasTomb extends Quest
 {
@@ -58,7 +61,6 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 	private static final int STAFF_OF_BLESSING = 17231;
 	
 	// Misc
-	private static final int MIN_LEVEL = 81;
 	
 	public Q10295_SevenSignsSolinasTomb()
 	{
@@ -84,16 +86,29 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 			case "32792-04.htm":
 			case "32792-05.htm":
 			case "32792-06.htm":
-			case "32793-06.html":
 			{
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32792-03.htm":
 			{
-				qs.startQuest();
-				qs.setMemoState(1);
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					qs.startQuest();
+					qs.setMemoState(1);
+					htmltext = event;
+				}
+				break;
+			}
+			case "32793-06.html":
+			{
+				if (qs.isMemoState(5))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32793-02.html":
@@ -295,8 +310,7 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 		}
 		else if (qs.isCreated())
 		{
-			final QuestState st1 = player.getQuestState(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName());
-			if ((player.getLevel() >= MIN_LEVEL) && (st1 != null) && (st1.isCompleted()))
+			if (canStart(player))
 			{
 				htmltext = "32792-01.htm";
 			}
@@ -521,36 +535,35 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 					if (memoState < 1)
 					{
 						htmltext = "32787-01.html";
+						break;
 					}
-					else
+					
+					switch (memoState)
 					{
-						switch (memoState)
+						case 1:
 						{
-							case 1:
-							{
-								htmltext = "32787-02.html";
-								break;
-							}
-							case 2:
-							{
-								htmltext = "32787-03.html";
-								break;
-							}
-							case 3:
-							{
-								htmltext = "32787-04.html";
-								break;
-							}
-							case 4:
-							{
-								htmltext = "32787-05.html";
-								break;
-							}
-							case 5:
-							{
-								htmltext = "32787-06.html";
-								break;
-							}
+							htmltext = "32787-02.html";
+							break;
+						}
+						case 2:
+						{
+							htmltext = "32787-03.html";
+							break;
+						}
+						case 3:
+						{
+							htmltext = "32787-04.html";
+							break;
+						}
+						case 4:
+						{
+							htmltext = "32787-05.html";
+							break;
+						}
+						case 5:
+						{
+							htmltext = "32787-06.html";
+							break;
 						}
 					}
 					break;
@@ -559,5 +572,11 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName());
+		return (player.getLevel() >= 81) && (previous != null) && previous.isCompleted();
 	}
 }

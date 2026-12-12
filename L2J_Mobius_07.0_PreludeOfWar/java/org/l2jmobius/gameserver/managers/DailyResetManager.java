@@ -42,6 +42,7 @@ import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.TimedHuntingZoneData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SubClassHolder;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -59,6 +60,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExVoteSystemInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExWorldChatCnt;
 
 /**
+ * Manages the server-wide daily reset process.<br>
+ * This class handles resetting various game mechanics, rewards, and data structures at a scheduled time.<br>
+ * It ensures that daily content is refreshed for all players on the {@code World}.
  * @author Mobius
  */
 public class DailyResetManager
@@ -77,6 +81,11 @@ public class DailyResetManager
 		RESET_ITEMS.add(47387); // Balthus Knights Supply Items
 	}
 	
+	/**
+	 * Initializes the daily reset manager.<br>
+	 * This constructor schedules the {@code onReset} task to run every day at 6:30 AM.<br>
+	 * It also schedules a global save task to run every 30 minutes.
+	 */
 	protected DailyResetManager()
 	{
 		// Schedule reset everyday at 6:30.
@@ -102,6 +111,9 @@ public class DailyResetManager
 			onReset();
 		}
 		
+		// Clan leader changes also apply on server start, as after a regular maintenance or an unexpected server down.
+		clanLeaderApply();
+		
 		// Daily reset task.
 		final long startDelay = Math.max(0, nextResetTime - currentTime);
 		ThreadPool.scheduleAtFixedRate(this::onReset, startDelay, 86400000); // 86400000 = 1 day
@@ -110,6 +122,12 @@ public class DailyResetManager
 		ThreadPool.scheduleAtFixedRate(this::onSave, 1800000, 1800000); // 1800000 = 30 minutes
 	}
 	
+	/**
+	 * Performs the daily reset of all game tasks.<br>
+	 * Updates global variables and resets various player mechanics.<br>
+	 * Handles specific logic for weekly and monthly events.<br>
+	 * Notifies listeners and saves current player variables.
+	 */
 	private void onReset()
 	{
 		LOGGER.info("Starting reset of daily tasks...");
@@ -163,6 +181,11 @@ public class DailyResetManager
 		LOGGER.info("Daily tasks reset completed.");
 	}
 	
+	/**
+	 * Saves the current state of various game systems.<br>
+	 * It stores data for {@code GlobalVariablesManager}.<br>
+	 * It also saves {@code Olympiad} status if a competition is active.
+	 */
 	private void onSave()
 	{
 		GlobalVariablesManager.getInstance().storeMe();
@@ -174,6 +197,11 @@ public class DailyResetManager
 		}
 	}
 	
+	/**
+	 * Updates the leader of each clan in the database.<br>
+	 * This method checks for new leader IDs and assigns them to the correct {@code ClanMember}.<br>
+	 * It logs a message once all updates are complete.
+	 */
 	private void clanLeaderApply()
 	{
 		for (Clan clan : ClanTable.getInstance().getClans())
@@ -193,6 +221,12 @@ public class DailyResetManager
 		LOGGER.info("Clan leaders have been updated.");
 	}
 	
+	/**
+	 * Resets and distributes daily vitality points to all players.<br>
+	 * This method checks if the vitality system is enabled in {@code PlayerConfig}.<br>
+	 * It adds a portion of {@code PlayerStat.MAX_VITALITY_POINTS} to online characters.<br>
+	 * It also updates the database for offline characters.
+	 */
 	private void resetVitalityDaily()
 	{
 		if (!PlayerConfig.ENABLE_VITALITY)
@@ -217,14 +251,14 @@ public class DailyResetManager
 			try (PreparedStatement st = con.prepareStatement("UPDATE character_subclasses SET vitality_points = IF(vitality_points = ?, vitality_points, vitality_points + ?)"))
 			{
 				st.setInt(1, PlayerStat.MAX_VITALITY_POINTS);
-				st.setInt(2, PlayerStat.MAX_VITALITY_POINTS / 4);
+				st.setInt(2, vitality);
 				st.execute();
 			}
 			
 			try (PreparedStatement st = con.prepareStatement("UPDATE characters SET vitality_points = IF(vitality_points = ?, vitality_points, vitality_points + ?)"))
 			{
 				st.setInt(1, PlayerStat.MAX_VITALITY_POINTS);
-				st.setInt(2, PlayerStat.MAX_VITALITY_POINTS / 4);
+				st.setInt(2, vitality);
 				st.execute();
 			}
 		}
@@ -236,6 +270,11 @@ public class DailyResetManager
 		LOGGER.info("Daily vitality added successfully.");
 	}
 	
+	/**
+	 * Resets the weekly vitality points for all players.<br>
+	 * This method checks if {@code PlayerConfig.ENABLE_VITALITY} is true before proceeding.<br>
+	 * It updates both online players and database records to the maximum value defined in {@code PlayerStat}.
+	 */
 	private void resetVitalityWeekly()
 	{
 		if (!PlayerConfig.ENABLE_VITALITY)
@@ -274,6 +313,11 @@ public class DailyResetManager
 		LOGGER.info("Vitality points have been reset.");
 	}
 	
+	/**
+	 * Resets the daily usage for specific skills.<br>
+	 * This method removes records from the database for offline characters.<br>
+	 * It iterates through all IDs defined in {@code RESET_SKILLS}.
+	 */
 	private void resetDailySkills()
 	{
 		// Update data for offline players.
@@ -319,6 +363,11 @@ public class DailyResetManager
 		LOGGER.info("Daily skill reuse cleaned.");
 	}
 	
+	/**
+	 * Resets the daily reuse timers for specific items.<br>
+	 * This method clears data for offline players in the database.<br>
+	 * It also updates the inventory of all online {@code Player} objects.
+	 */
 	private void resetDailyItems()
 	{
 		// Update data for offline players.
@@ -361,6 +410,12 @@ public class DailyResetManager
 		LOGGER.info("Daily item reuse cleaned.");
 	}
 	
+	/**
+	 * Resets the daily world chat points for all players.<br>
+	 * This method updates offline characters in the database.<br>
+	 * It also resets the points for all online {@code Player} objects.<br>
+	 * The operation is skipped if {@code GeneralConfig.ENABLE_WORLD_CHAT} is false.
+	 */
 	private void resetWorldChatPoints()
 	{
 		if (!GeneralConfig.ENABLE_WORLD_CHAT)
@@ -391,6 +446,12 @@ public class DailyResetManager
 		LOGGER.info("Daily world chat points have been reset.");
 	}
 	
+	/**
+	 * Resets the recommendation system data for all characters.<br>
+	 * Updates the database records for character recommendations.<br>
+	 * Synchronizes the local player data with the new values.<br>
+	 * Sends updated information to all active players.
+	 */
 	private void resetRecommends()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -414,13 +475,20 @@ public class DailyResetManager
 		
 		for (Player player : World.getPlayers())
 		{
-			player.setRecomLeft(0);
-			player.setRecomHave(player.getRecomHave() - 20);
+			final Recommendations recommendations = player.getRecommendations();
+			recommendations.setLeft(0);
+			recommendations.setHave(recommendations.getHave() - 20);
 			player.sendPacket(new ExVoteSystemInfo(player));
 			player.broadcastUserInfo();
 		}
 	}
 	
+	/**
+	 * Resets the training camp duration for all players.<br>
+	 * This method clears data for offline accounts in the database.<br>
+	 * It also calls {@code resetTraingCampDuration()} for all online {@code Player} objects.<br>
+	 * The operation only runs if {@code TrainingCampConfig.TRAINING_CAMP_ENABLE} is true.
+	 */
 	private void resetTrainingCamp()
 	{
 		if (TrainingCampConfig.TRAINING_CAMP_ENABLE)
@@ -447,6 +515,11 @@ public class DailyResetManager
 		}
 	}
 	
+	/**
+	 * Resets the daily mission count for all players.<br>
+	 * This method clears the {@code DAILY_MISSION_COUNT} variable from the database for offline characters.<br>
+	 * It also removes the same variable from the memory of all online {@code Player} objects.
+	 */
 	private void resetDailyMissionRewards()
 	{
 		// Update data for offline players.
@@ -470,6 +543,11 @@ public class DailyResetManager
 		LOGGER.info("Clan Mission Rewards have been reset.");
 	}
 	
+	/**
+	 * Resets the clan contribution values for all players.<br>
+	 * Updates online player variables to store previous values.<br>
+	 * Updates offline character variables in the database.
+	 */
 	private void resetClanContribution()
 	{
 		// Update data for online players.
@@ -481,10 +559,24 @@ public class DailyResetManager
 		}
 		
 		// Update data for offline players.
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("UPDATE character_variables SET var = 'CLAN_CONTRIBUTION_PREVIOUS' WHERE `var` = 'CLAN_CONTRIBUTION' AND charId IN (SELECT charId FROM characters WHERE online = 0)"))
+		try (Connection con = DatabaseFactory.getConnection())
 		{
-			ps.executeUpdate();
+			// Clear any leftover previous values first, otherwise the rename below collides with the (charId, var) primary key.
+			try (PreparedStatement ps = con.prepareStatement("DELETE FROM character_variables WHERE `var` IN ('CLAN_CONTRIBUTION_PREVIOUS', 'CLAN_CONTRIBUTION_TOTAL_PREVIOUS') AND charId IN (SELECT charId FROM characters WHERE online = 0)"))
+			{
+				ps.executeUpdate();
+			}
+			
+			try (PreparedStatement ps = con.prepareStatement("UPDATE character_variables SET var = 'CLAN_CONTRIBUTION_PREVIOUS' WHERE `var` = 'CLAN_CONTRIBUTION' AND charId IN (SELECT charId FROM characters WHERE online = 0)"))
+			{
+				ps.executeUpdate();
+			}
+			
+			// The total is only copied, the running total itself is kept the same way it is for online players.
+			try (PreparedStatement ps = con.prepareStatement("INSERT INTO character_variables (charId, var, val) SELECT charId, 'CLAN_CONTRIBUTION_TOTAL_PREVIOUS', val FROM (SELECT charId, val FROM character_variables WHERE `var` = 'CLAN_CONTRIBUTION_TOTAL' AND charId IN (SELECT charId FROM characters WHERE online = 0)) AS total ON DUPLICATE KEY UPDATE val = VALUES(val)"))
+			{
+				ps.executeUpdate();
+			}
 		}
 		catch (Exception e)
 		{
@@ -494,6 +586,11 @@ public class DailyResetManager
 		LOGGER.info("Clan contributions have been reset.");
 	}
 	
+	/**
+	 * Resets the data for all daily timed hunting zones.<br>
+	 * This method clears variables for both online and offline players.<br>
+	 * It skips any zones marked as weekly in {@code TimedHuntingZoneData}.
+	 */
 	private void resetTimedHuntingZones()
 	{
 		for (TimedHuntingZoneHolder holder : TimedHuntingZoneData.getInstance().getAllHuntingZones())
@@ -504,12 +601,13 @@ public class DailyResetManager
 			}
 			
 			// Update data for offline players.
+			final int zoneId = holder.getZoneId();
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement ps = con.prepareStatement("DELETE FROM character_variables WHERE var IN (?, ?, ?) AND charId IN (SELECT charId FROM characters WHERE online = 0)"))
 			{
-				ps.setString(1, PlayerVariables.HUNTING_ZONE_ENTRY + holder.getZoneId());
-				ps.setString(2, PlayerVariables.HUNTING_ZONE_TIME + holder.getZoneId());
-				ps.setString(3, PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + holder.getZoneId());
+				ps.setString(1, PlayerVariables.HUNTING_ZONE_ENTRY + zoneId);
+				ps.setString(2, PlayerVariables.HUNTING_ZONE_TIME + zoneId);
+				ps.setString(3, PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + zoneId);
 				ps.executeUpdate();
 			}
 			catch (Exception e)
@@ -520,15 +618,20 @@ public class DailyResetManager
 			// Update data for online players.
 			for (Player player : World.getPlayers())
 			{
-				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_ENTRY + holder.getZoneId());
-				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_TIME + holder.getZoneId());
-				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + holder.getZoneId());
+				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_ENTRY + zoneId);
+				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_TIME + zoneId);
+				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + zoneId);
 			}
 		}
 		
 		LOGGER.info("Special Hunting Zones have been reset.");
 	}
 	
+	/**
+	 * Resets the data for all weekly special hunting zones.<br>
+	 * This method clears variables for both online and offline players.<br>
+	 * It removes entry, time, and refill data from {@code PlayerVariables}.
+	 */
 	private void resetTimedHuntingZonesWeekly()
 	{
 		for (TimedHuntingZoneHolder holder : TimedHuntingZoneData.getInstance().getAllHuntingZones())
@@ -539,12 +642,13 @@ public class DailyResetManager
 			}
 			
 			// Update data for offline players.
+			final int zoneId = holder.getZoneId();
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement ps = con.prepareStatement("DELETE FROM character_variables WHERE var IN (?, ?, ?) AND charId IN (SELECT charId FROM characters WHERE online = 0)"))
 			{
-				ps.setString(1, PlayerVariables.HUNTING_ZONE_ENTRY + holder.getZoneId());
-				ps.setString(2, PlayerVariables.HUNTING_ZONE_TIME + holder.getZoneId());
-				ps.setString(3, PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + holder.getZoneId());
+				ps.setString(1, PlayerVariables.HUNTING_ZONE_ENTRY + zoneId);
+				ps.setString(2, PlayerVariables.HUNTING_ZONE_TIME + zoneId);
+				ps.setString(3, PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + zoneId);
 				ps.executeUpdate();
 			}
 			catch (Exception e)
@@ -555,15 +659,20 @@ public class DailyResetManager
 			// Update data for online players.
 			for (Player player : World.getPlayers())
 			{
-				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_ENTRY + holder.getZoneId());
-				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_TIME + holder.getZoneId());
-				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + holder.getZoneId());
+				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_ENTRY + zoneId);
+				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_TIME + zoneId);
+				player.getVariables().remove(PlayerVariables.HUNTING_ZONE_REMAIN_REFILL + zoneId);
 			}
 		}
 		
 		LOGGER.info("Weekly Special Hunting Zones have been reset.");
 	}
 	
+	/**
+	 * Resets the attendance rewards for all players.<br>
+	 * This method clears the {@code PlayerVariables.ATTENDANCE_DATE} variable.<br>
+	 * It handles both online and offline characters based on the account sharing configuration.
+	 */
 	private void resetAttendanceRewards()
 	{
 		if (AttendanceRewardsConfig.ATTENDANCE_REWARDS_SHARE_ACCOUNT)
@@ -616,6 +725,11 @@ public class DailyResetManager
 		}
 	}
 	
+	/**
+	 * Resets the daily Prime Shop data for all players.<br>
+	 * This method clears variables for both online and offline accounts.<br>
+	 * It removes entries from the database and updates active player objects.
+	 */
 	private void resetDailyPrimeShopData()
 	{
 		for (PrimeShopGroup holder : PrimeShopData.getInstance().getPrimeItems().values())
@@ -642,6 +756,11 @@ public class DailyResetManager
 		LOGGER.info("PrimeShopData have been reset.");
 	}
 	
+	/**
+	 * Resets the Ceremony of Chaos event data.<br>
+	 * This method updates global variables and clears marks for both online and offline players.<br>
+	 * It also removes the {@code CEREMONY_OF_CHAOS_MARKS} variable from active player records.
+	 */
 	private void resetCeremonyOfChaos()
 	{
 		// Set monthly true hero.
@@ -672,6 +791,11 @@ public class DailyResetManager
 		LOGGER.info("Ceremony of Chaos variables have been reset.");
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code DailyResetManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code DailyResetManager} instance.
+	 */
 	public static DailyResetManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

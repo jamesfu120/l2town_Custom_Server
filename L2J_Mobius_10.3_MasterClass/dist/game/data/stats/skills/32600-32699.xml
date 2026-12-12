@@ -20,6 +20,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32602" toLevel="1" name="Rain of Fire">
 		<icon>icon.skill1296</icon>
@@ -79,6 +80,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32608" toLevel="1" name="Stun Shot">
 		<!-- Shoots arrows, dealing physical damage and stunning. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -90,6 +92,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32609" toLevel="1" name="Earth Spike">
 		<icon>icon.skill1148</icon>
@@ -143,6 +146,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32613" toLevel="1" name="Rush">
 		<!-- Rushes towards the enemy inflicting P. damage. -->
@@ -173,6 +177,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32616" toLevel="1" name="Rocket Firing">
 		<icon>icon.skill0000</icon>
@@ -213,6 +218,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32620" toLevel="1" name="Aggression Aura">
 		<!-- Provokes the selected target into attacking you. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -223,6 +229,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>45000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32621" toLevel="1" name="Chain Strike">
 		<!-- Pulls a target to the character. Inflicted status: Pull. -->
@@ -234,6 +241,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32622" toLevel="1" name="Knight Frenzy">
 		<!-- Increases P. Def, M. Def, Speed, and Atk. Spd. -->
@@ -378,6 +386,7 @@
 			<value level="3">0</value>
 		</hitTime>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32630" toLevel="2" name="Queen Krosha: Howling">
 		<!-- Level 1: Deals damage to nearby enemies and stuns them. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -396,6 +405,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>7000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32631" toLevel="2" name="Queen Krosha: Fatal Stamp">
 		<!-- Earthquake deals damage to nearby enemies. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -409,6 +419,7 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32632" toLevel="2" name="Queen Krosha: Brilliance">
 		<!-- Amplifies Queen Krosha's power to increase P./ M. Def. by 100%. -->
@@ -456,6 +467,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>6000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32635" toLevel="1" name="Krofin's Fatal Attack">
 		<icon>icon.skill0000</icon>
@@ -476,6 +488,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32637" toLevel="1" name="Krofin's Cursed Water Scale">
 		<!-- Sticks water scales on the target, decreasing its Atk. Spd./ Casting Spd. by +20% and Speed by 50. -->
@@ -545,6 +558,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32644" toLevel="1" name="Krofin's Floating Body">
 		<!-- Energy of water attacks the target and immobilizes it for a time. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -556,6 +570,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>6000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32645" toLevel="1" name="Krofin's Fatal Attack">
 		<icon>icon.skill0000</icon>
@@ -601,6 +616,7 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32650" toLevel="1" name="Krofin's Cursed Blue Water">
 		<!-- Krofin's curse decreases the target's MP. -->
@@ -627,6 +643,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32653" toLevel="1" name="Queen Krosha: Shock">
 		<!-- Queen Krosha stuns the target. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -637,6 +654,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32654" toLevel="1" name="Queen Krosha: Destruction">
 		<icon>icon.skill0000</icon>
@@ -778,7 +796,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Disarm" />
 		</effects>
@@ -805,7 +823,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<trait>AIRBIND</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCrtEffect" />
 		</conditions>
@@ -816,14 +834,13 @@
 			</effect>
 			<effect name="BlockControl" />
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -887,7 +904,7 @@
 		<magicLevel>110</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>5000</power>
@@ -920,7 +937,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -949,7 +966,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -960,13 +977,13 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<AIRBIND>100</AIRBIND>
-				<SLEEP>100</SLEEP>
-				<KNOCKBACK>100</KNOCKBACK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PETRIFICATION>100</PETRIFICATION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1051,23 +1068,14 @@
 				<slot>BODY_DESTRUCTION;SPEED_DOWN;AIRBIND;DERANGEMENT;CHANGEBODY;SLEEP;PARALYZE;KNOCKDOWN;TURN_STONE;STUN;SILENCE;SHILLIEN_STUN;SAYHAS_RING;SILENCE_PHYSICAL;FREEZE;FREEZE_SLOW;ATTACK_TIME_UP;ROOT_MAGICALLY</slot>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SHOCK>100</SHOCK>
-				<PHYSICAL_BLOCKADE>100</PHYSICAL_BLOCKADE>
-				<KNOCKBACK>100</KNOCKBACK>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
 				<PULL>100</PULL>
-				<DISARM>100</DISARM>
-				<TURN_STONE>100</TURN_STONE>
-				<SLEEP>100</SLEEP>
+				<PETRIFICATION>100</PETRIFICATION>
+				<STUPOR>100</STUPOR>
 				<BOSS>100</BOSS>
-				<AIRBIND>100</AIRBIND>
-				<DEPORT>100</DEPORT>
-				<PARALYZE>100</PARALYZE>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<ZONE>100</ZONE>
-				<PSYCHIC>100</PSYCHIC>
+				<DANGER_ZONE>100</DANGER_ZONE>
 			</effect>
 		</effects>
 	</skill>
@@ -1113,6 +1121,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32681" toLevel="1" name="Dragons Power Slam">
 		<!-- Knocks nearby enemies back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1123,6 +1132,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32682" toLevel="1" name="Lavasaurus Rage">
 		<!-- In Berserk state caused by Valakas -->
@@ -1146,6 +1156,7 @@
 			<value level="1">2000</value>
 			<value level="2">0</value>
 		</hitTime>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32684" toLevel="1" name="Aqua Stamp">
 		<!-- A water current deals damage to enemies knocking them down. -->
@@ -1171,7 +1182,7 @@
 		<mpConsume>191</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1182,12 +1193,9 @@
 				<knockDown>false</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1400,7 +1408,7 @@
 		<magicLevel>100</magicLevel>
 		<mpConsume>80</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1532,7 +1540,7 @@
 		<mpConsume>191</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -1543,12 +1551,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1630,7 +1635,7 @@
 		<mpConsume>80</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>45000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>20000</power>

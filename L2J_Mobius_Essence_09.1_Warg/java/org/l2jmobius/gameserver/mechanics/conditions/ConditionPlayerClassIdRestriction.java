@@ -27,21 +27,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerClassIdRestriction.
+ * Checks if a player belongs to a specific set of allowed class IDs.<br>
+ * This condition restricts actions or mechanics based on the character's class.<br>
+ * It is used to ensure only certain classes can perform specific activities.
  */
 public class ConditionPlayerClassIdRestriction extends Condition
 {
 	private final Set<Integer> _classIds;
 	
 	/**
-	 * Instantiates a new condition player class id restriction.
-	 * @param classId the class id
+	 * Creates a new restriction based on allowed player class IDs.<br>
+	 * This condition checks if a player belongs to a specific set of classes.
+	 * @param classId A {@code Set<Integer>} containing the permitted class IDs.
 	 */
 	public ConditionPlayerClassIdRestriction(Set<Integer> classId)
 	{
 		_classIds = classId;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is a player with a restricted class ID.<br>
+	 * This method validates the character's class against the allowed list.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the player belongs to an allowed class, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

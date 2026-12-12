@@ -20,96 +20,54 @@
  */
 package quests.Q10295_SevenSignsSolinasTomb;
 
-import java.util.List;
-
-import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
-import org.l2jmobius.gameserver.network.enums.Movie;
-import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 import quests.Q10294_SevenSignsToTheMonasteryOfSilence.Q10294_SevenSignsToTheMonasteryOfSilence;
 
 /**
  * Seven Signs, Solina's Tomb (10295)
- * @URL https://l2wiki.com/Seven_Signs,_Solina%27s_Tomb
  * @author Mobius
  */
 public class Q10295_SevenSignsSolinasTomb extends Quest
 {
 	// NPCs
-	private static final int ERIS_EVIL_THOUGHTS = 32792;
-	private static final int ELCADIA_INSTANCE = 32787;
-	private static final int TELEPORT_DEVICE = 32837;
-	private static final int TELEPORT_DEVICE_2 = 32842;
-	private static final int STAFF_ALTAR = 32857;
-	private static final int SWORD_ALTAR = 32858;
-	private static final int SHIELD_ALTAR = 32860;
-	private static final int SCROLL_ALTAR = 32859;
-	private static final int STAFF_DEVICE = 32841;
-	private static final int SWORD_DEVICE = 32840;
-	private static final int SHIELD_DEVICE = 32839;
-	private static final int SCROLL_DEVICE = 32838;
-	private static final int GUARDIAN_STAFF = 18952;
-	private static final int GUARDIAN_SWORD = 18953;
-	private static final int GUARDIAN_SHIELD = 18954;
-	private static final int GUARDIAN_SCROLL = 18955;
-	private static final int TOMB = 32843;
-	private static final int SUPPLICANT_OF_REST = 27403;
-	private static final int TRAINEE_OF_REST = 27404;
+	private static final int ELCADIA = 32787;
+	private static final int ERISS_EVIL_THOUGHTS = 32792;
 	private static final int SOLINAS_EVIL_THOUGHTS = 32793;
+	private static final int SOLINA = 32794;
+	private static final int ERIS = 32795;
+	private static final int ANAIS = 32796;
+	private static final int JUDE_VAN_ETINA = 32797;
+	private static final int TELEPORT_CONTROL_DEVICE_1 = 32837;
+	private static final int POWERFUL_DEVICE_1 = 32838;
+	private static final int POWERFUL_DEVICE_2 = 32839;
+	private static final int POWERFUL_DEVICE_3 = 32840;
+	private static final int POWERFUL_DEVICE_4 = 32841;
+	private static final int TELEPORT_CONTROL_DEVICE_2 = 32842;
+	private static final int TOMB_OF_THE_SAINTESS = 32843;
+	private static final int TELEPORT_CONTROL_DEVICE_3 = 32844;
+	private static final int ALTAR_OF_HALLOWS_1 = 32857;
+	private static final int ALTAR_OF_HALLOWS_2 = 32858;
+	private static final int ALTAR_OF_HALLOWS_3 = 32859;
+	private static final int ALTAR_OF_HALLOWS_4 = 32860;
 	
 	// Items
-	private static final int SCROLL_RELIC = 17228;
-	private static final int SHIELD_RELIC = 17229;
-	private static final int SWORD_RELIC = 17230;
-	private static final int STAFF_RELIC = 17231;
-	
-	// Teleports
-	private static final Location START_LOC = new Location(45545, -249423, -6760);
-	private static final Location BACK_LOC = new Location(120727, -86868, -3392);
-	private static final Location ROOM_LOC = new Location(56078, -252944, -6768);
-	private static final Location ROOM_2_LOC = new Location(55955, -250394, -6760);
-	
-	// Client Effects
-	private static final int TELEPORT_DEVICE_EVENT = 21100100;
-	private static final int SCROLL_ALTAR_EVENT = 21100200;
-	private static final int SHIELD_ALTAR_EVENT = 21100202;
-	private static final int SWORD_ALTAR_EVENT = 21100204;
-	private static final int STAFF_ALTAR_EVENT = 21100206;
+	private static final int SCROLL_OF_ABSTINENCE = 17228;
+	private static final int SHIELD_OF_SACRIFICE = 17229;
+	private static final int SWORD_OF_HOLY_SPIRIT = 17230;
+	private static final int STAFF_OF_BLESSING = 17231;
 	
 	// Misc
-	private static final int TELEPORTER_WALL = 21100018;
-	private static final int[] WALLS =
-	{
-		21100001,
-		21100006,
-		21100010,
-		21100014
-	};
-	private static final int[] TRAP_DOORS =
-	{
-		21100101,
-		21100102,
-		21100103,
-		21100104
-	};
-	private static final int MIN_LEVEL = 81;
 	
 	public Q10295_SevenSignsSolinasTomb()
 	{
 		super(10295);
-		addStartNpc(ERIS_EVIL_THOUGHTS);
-		addTalkId(ERIS_EVIL_THOUGHTS, TOMB, TELEPORT_DEVICE, TELEPORT_DEVICE_2, SCROLL_ALTAR, STAFF_ALTAR, SWORD_ALTAR, SHIELD_ALTAR, SCROLL_DEVICE, STAFF_DEVICE, SWORD_DEVICE, SHIELD_DEVICE, SOLINAS_EVIL_THOUGHTS);
-		addFirstTalkId(TOMB, TELEPORT_DEVICE, TELEPORT_DEVICE_2, SCROLL_ALTAR, STAFF_ALTAR, SWORD_ALTAR, SHIELD_ALTAR, SCROLL_DEVICE, STAFF_DEVICE, SWORD_DEVICE, SHIELD_DEVICE);
-		addKillId(GUARDIAN_STAFF, GUARDIAN_SWORD, GUARDIAN_SHIELD, GUARDIAN_SCROLL, SUPPLICANT_OF_REST, TRAINEE_OF_REST);
-		registerQuestItems(SCROLL_RELIC, SHIELD_RELIC, SWORD_RELIC, STAFF_RELIC);
-		addCondMinLevel(MIN_LEVEL, "");
-		addCondCompletedQuest(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName(), "");
+		addStartNpc(ERISS_EVIL_THOUGHTS);
+		addTalkId(ERISS_EVIL_THOUGHTS, SOLINAS_EVIL_THOUGHTS, SOLINA, ERIS, ANAIS, JUDE_VAN_ETINA, TELEPORT_CONTROL_DEVICE_1, POWERFUL_DEVICE_1, POWERFUL_DEVICE_2, POWERFUL_DEVICE_3, POWERFUL_DEVICE_4, TELEPORT_CONTROL_DEVICE_2, TOMB_OF_THE_SAINTESS, TELEPORT_CONTROL_DEVICE_3, ALTAR_OF_HALLOWS_1, ALTAR_OF_HALLOWS_2, ALTAR_OF_HALLOWS_3, ALTAR_OF_HALLOWS_4, ELCADIA);
+		registerQuestItems(SCROLL_OF_ABSTINENCE, SHIELD_OF_SACRIFICE, SWORD_OF_HOLY_SPIRIT, STAFF_OF_BLESSING);
 	}
 	
 	@Override
@@ -125,354 +83,211 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 		switch (event)
 		{
 			case "32792-02.htm":
-			case "32792-04.html":
-			case "32792-05.html":
-			case "32792-06.html":
-			case "32837-03.html":
-			case "32793-02.html":
-			case "32793-03.html":
-			case "32793-05.html":
-			case "32793-06.html":
-			case "32793-07.html":
+			case "32792-04.htm":
+			case "32792-05.htm":
+			case "32792-06.htm":
 			{
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					htmltext = event;
+				}
 				break;
 			}
 			case "32792-03.htm":
 			{
-				qs.startQuest();
-				htmltext = event;
-				break;
-			}
-			case "intro_movie":
-			{
-				player.teleToLocation(START_LOC);
-				final Npc elcadia = player.getInstanceWorld().getNpc(ELCADIA_INSTANCE);
-				elcadia.teleToLocation(player, true);
-				if (qs.isCond(1))
+				if (qs.isCreated() && canStart(player))
 				{
-					player.sendPacket(new OnEventTrigger(TELEPORT_DEVICE_EVENT, true));
-					player.sendPacket(new OnEventTrigger(SCROLL_ALTAR_EVENT, true));
-					player.sendPacket(new OnEventTrigger(SHIELD_ALTAR_EVENT, true));
-					player.sendPacket(new OnEventTrigger(SWORD_ALTAR_EVENT, true));
-					player.sendPacket(new OnEventTrigger(STAFF_ALTAR_EVENT, true));
-					playMovie(player, Movie.SSQ2_SOLINA_TOMB_OPENING);
-				}
-				
-				return null;
-			}
-			case "32857-02.html":
-			{
-				if (!hasQuestItems(player, STAFF_RELIC))
-				{
-					giveItems(player, STAFF_RELIC, 1, true);
-					tryToOpenDoors(player);
+					qs.startQuest();
+					qs.setMemoState(1);
 					htmltext = event;
 				}
 				break;
 			}
-			case "32858-02.html":
+			case "32793-06.html":
 			{
-				if (!hasQuestItems(player, SWORD_RELIC))
+				if (qs.isMemoState(5))
 				{
-					giveItems(player, SWORD_RELIC, 1, true);
-					tryToOpenDoors(player);
 					htmltext = event;
 				}
 				break;
 			}
-			case "32859-02.html":
+			case "32793-02.html":
+			case "32793-03.html":
 			{
-				if (!hasQuestItems(player, SCROLL_RELIC))
+				if (qs.isMemoState(3))
 				{
-					giveItems(player, SCROLL_RELIC, 1, true);
-					tryToOpenDoors(player);
 					htmltext = event;
 				}
 				break;
-			}
-			case "32860-02.html":
-			{
-				if (!hasQuestItems(player, SHIELD_RELIC))
-				{
-					giveItems(player, SHIELD_RELIC, 1, true);
-					tryToOpenDoors(player);
-					htmltext = event;
-				}
-				break;
-			}
-			case "teleport_back":
-			{
-				player.teleToLocation(BACK_LOC);
-				final Npc elcadia = player.getInstanceWorld().getNpc(ELCADIA_INSTANCE);
-				elcadia.teleToLocation(player, true);
-				break;
-			}
-			case "enable_staff_guardian":
-			{
-				if (hasQuestItems(player, STAFF_RELIC))
-				{
-					takeItems(player, STAFF_RELIC, -1);
-					final Npc guardian = player.getInstanceWorld().getNpc(GUARDIAN_STAFF);
-					guardian.setInvul(false);
-					guardian.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
-				}
-				
-				return null;
-			}
-			case "enable_sword_guardian":
-			{
-				if (hasQuestItems(player, SWORD_RELIC))
-				{
-					takeItems(player, SWORD_RELIC, -1);
-					final Npc guardian = player.getInstanceWorld().getNpc(GUARDIAN_SWORD);
-					guardian.setInvul(false);
-					guardian.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
-				}
-				
-				return null;
-			}
-			case "enable_shield_guardian":
-			{
-				if (hasQuestItems(player, SHIELD_RELIC))
-				{
-					takeItems(player, SHIELD_RELIC, -1);
-					final Npc guardian = player.getInstanceWorld().getNpc(GUARDIAN_SHIELD);
-					guardian.setInvul(false);
-					guardian.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
-				}
-				
-				return null;
-			}
-			case "enable_scroll_guardian":
-			{
-				if (hasQuestItems(player, SCROLL_RELIC))
-				{
-					takeItems(player, SCROLL_RELIC, -1);
-					final Npc guardian = player.getInstanceWorld().getNpc(GUARDIAN_SCROLL);
-					guardian.setInvul(false);
-					guardian.getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.INVINCIBILITY);
-				}
-				
-				return null;
-			}
-			case "teleport_to_room":
-			{
-				if (qs.getInt("progress") == 2)
-				{
-					player.getInstanceWorld().despawnGroup("solina_trap");
-					player.getInstanceWorld().setParameter("monstersCount", 0);
-					for (int door : TRAP_DOORS)
-					{
-						closeDoor(door, player.getInstanceId());
-					}
-					
-					player.teleToLocation(ROOM_LOC);
-					final Npc elcadia = player.getInstanceWorld().getNpc(ELCADIA_INSTANCE);
-					elcadia.teleToLocation(player, true);
-				}
-				
-				return null;
-			}
-			case "activate_trap":
-			{
-				final List<Npc> monsters = player.getInstanceWorld().spawnGroup("solina_trap");
-				player.getInstanceWorld().setParameter("monstersCount", monsters.size());
-				for (int door : TRAP_DOORS)
-				{
-					openDoor(door, player.getInstanceId());
-				}
-				
-				htmltext = "32843-02.html";
-				break;
-			}
-			case "teleport_to_room_2":
-			{
-				if (qs.getInt("progress") == 3)
-				{
-					player.teleToLocation(ROOM_2_LOC);
-					final Npc elcadia = player.getInstanceWorld().getNpc(ELCADIA_INSTANCE);
-					elcadia.teleToLocation(player, true);
-				}
-				
-				return null;
 			}
 			case "32793-04.html":
 			{
-				if (qs.getInt("progress") == 3)
+				if (qs.isMemoState(3))
 				{
+					qs.setMemoState(4);
 					qs.setCond(2, true);
+					htmltext = event;
+				}
+				break;
+			}
+			case "32793-05.html":
+			case "32794-02.html":
+			{
+				if (qs.isMemoState(4))
+				{
+					qs.setMemoState(5);
+					htmltext = event;
+				}
+				break;
+			}
+			case "32793-07.html":
+			{
+				if (qs.isMemoState(5))
+				{
 					htmltext = event;
 				}
 				break;
 			}
 			case "32793-08.html":
 			{
-				if (qs.isCond(2))
+				if (qs.isMemoState(5))
 				{
-					qs.setCond(3);
-				}
-				
-				htmltext = event;
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	private void tryToOpenDoors(Player player)
-	{
-		if (hasQuestItems(player, STAFF_RELIC, SWORD_RELIC, SCROLL_RELIC, SHIELD_RELIC))
-		{
-			for (int wall : WALLS)
-			{
-				openDoor(wall, player.getInstanceId());
-			}
-		}
-	}
-	
-	@Override
-	public String onFirstTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, false);
-		String htmltext = getNoQuestMsg(player);
-		if (qs == null)
-		{
-			return htmltext;
-		}
-		
-		switch (npc.getId())
-		{
-			case TELEPORT_DEVICE:
-			{
-				if (qs.getInt("progress") == 2)
-				{
-					htmltext = "32837-02.html";
-				}
-				else
-				{
-					htmltext = "32837-01.html";
+					qs.setMemoState(6);
+					qs.setCond(3, true);
+					htmltext = event;
 				}
 				break;
 			}
-			case STAFF_ALTAR:
+			case "32837-02.html":
 			{
-				if (!hasQuestItems(player, STAFF_RELIC))
+				if (qs.getMemoState() > 1)
 				{
-					htmltext = "32857-01.html";
-				}
-				else
-				{
-					htmltext = "32857-03.html";
+					takeItems(player, -1, SCROLL_OF_ABSTINENCE, SHIELD_OF_SACRIFICE, SWORD_OF_HOLY_SPIRIT, STAFF_OF_BLESSING);
+					htmltext = event;
 				}
 				break;
 			}
-			case SWORD_ALTAR:
+			case "32838-02.html":
 			{
-				if (!hasQuestItems(player, SWORD_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32858-01.html";
-				}
-				else
-				{
-					htmltext = "32858-03.html";
+					if (hasQuestItems(player, SCROLL_OF_ABSTINENCE))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						htmltext = "32838-03.html";
+					}
 				}
 				break;
 			}
-			case SHIELD_ALTAR:
+			case "32839-02.html":
 			{
-				if (!hasQuestItems(player, SHIELD_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32860-01.html";
-				}
-				else
-				{
-					htmltext = "32860-03.html";
+					if (hasQuestItems(player, SHIELD_OF_SACRIFICE))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						htmltext = "32839-03.html";
+					}
 				}
 				break;
 			}
-			case SCROLL_ALTAR:
+			case "32840-02.html":
 			{
-				if (!hasQuestItems(player, SCROLL_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32859-01.html";
-				}
-				else
-				{
-					htmltext = "32859-03.html";
+					if (hasQuestItems(player, SWORD_OF_HOLY_SPIRIT))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						htmltext = "32840-03.html";
+					}
 				}
 				break;
 			}
-			case STAFF_DEVICE:
+			case "32841-02.html":
 			{
-				if (hasQuestItems(player, STAFF_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32841-01.html";
-				}
-				else
-				{
-					htmltext = "32841-02.html";
+					if (hasQuestItems(player, STAFF_OF_BLESSING))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						htmltext = "32841-03.html";
+					}
 				}
 				break;
 			}
-			case SWORD_DEVICE:
+			case "32857-02.html":
 			{
-				if (hasQuestItems(player, SWORD_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32840-01.html";
-				}
-				else
-				{
-					htmltext = "32840-02.html";
+					if (hasQuestItems(player, STAFF_OF_BLESSING))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						giveItems(player, STAFF_OF_BLESSING, 1);
+						htmltext = "32857-03.html";
+					}
 				}
 				break;
 			}
-			case SHIELD_DEVICE:
+			case "32858-02.html":
 			{
-				if (hasQuestItems(player, SHIELD_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32839-01.html";
-				}
-				else
-				{
-					htmltext = "32839-02.html";
+					if (hasQuestItems(player, SWORD_OF_HOLY_SPIRIT))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						giveItems(player, SWORD_OF_HOLY_SPIRIT, 1);
+						htmltext = "32858-03.html";
+					}
 				}
 				break;
 			}
-			case SCROLL_DEVICE:
+			case "32859-02.html":
 			{
-				if (hasQuestItems(player, SCROLL_RELIC))
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32838-01.html";
-				}
-				else
-				{
-					htmltext = "32838-02.html";
+					if (hasQuestItems(player, SCROLL_OF_ABSTINENCE))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						giveItems(player, SCROLL_OF_ABSTINENCE, 1);
+						htmltext = "32859-03.html";
+					}
 				}
 				break;
 			}
-			case TOMB:
+			case "32860-02.html":
 			{
-				if (player.getInstanceWorld().getParameters().getInt("monstersCount") > 0)
+				if (qs.isMemoState(1))
 				{
-					htmltext = "32843-02.html";
-				}
-				else if (qs.getInt("progress") != 3)
-				{
-					htmltext = "32843-01.html";
-				}
-				else
-				{
-					htmltext = "32843-03.html";
-				}
-				break;
-			}
-			case TELEPORT_DEVICE_2:
-			{
-				if (qs.getInt("progress") == 3)
-				{
-					htmltext = "32842-01.html";
+					if (hasQuestItems(player, SHIELD_OF_SACRIFICE))
+					{
+						htmltext = event;
+					}
+					else
+					{
+						giveItems(player, SHIELD_OF_SACRIFICE, 1);
+						htmltext = "32860-03.html";
+					}
 				}
 				break;
 			}
@@ -486,113 +301,282 @@ public class Q10295_SevenSignsSolinasTomb extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCompleted())
 		{
-			case State.CREATED:
+			if (npc.getId() == ERISS_EVIL_THOUGHTS)
 			{
-				if (npc.getId() == ERIS_EVIL_THOUGHTS)
-				{
-					htmltext = "32792-01.htm";
-				}
-				break;
+				htmltext = "32792-07.html";
 			}
-			case State.STARTED:
+		}
+		else if (qs.isCreated())
+		{
+			if (canStart(player))
 			{
-				switch (npc.getId())
+				htmltext = "32792-01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case ERISS_EVIL_THOUGHTS:
 				{
-					case ERIS_EVIL_THOUGHTS:
+					final int memoState = qs.getMemoState();
+					if (memoState == 1)
 					{
-						if (qs.isCond(3))
+						htmltext = "32792-12.html";
+					}
+					else if (memoState == 2)
+					{
+						htmltext = "32792-08.html";
+					}
+					else if ((memoState > 2) && (memoState < 6))
+					{
+						htmltext = "32792-09.html";
+					}
+					else if (memoState == 6)
+					{
+						if (player.isSubClassActive())
 						{
-							qs.unset("guardianKills");
-							qs.unset("progress");
-							addExpAndSp(player, 44000000, 10560);
-							qs.exitQuest(false, true);
 							htmltext = "32792-10.html";
 						}
-						else if (qs.getInt("progress") == 3)
+						else
 						{
-							htmltext = "32792-09.html";
+							addExpAndSp(player, 44000000, 10560);
+							qs.exitQuest(false, true);
+							htmltext = "32792-11.html";
 						}
-						else if (qs.isCond(1))
-						{
-							htmltext = "32792-07.html";
-						}
-						else if (qs.getInt("progress") == 2)
-						{
-							htmltext = "32792-08.html";
-						}
-						break;
 					}
-					case SOLINAS_EVIL_THOUGHTS:
+					break;
+				}
+				case SOLINAS_EVIL_THOUGHTS:
+				{
+					switch (qs.getMemoState())
 					{
-						if (qs.isCond(3))
-						{
-							htmltext = "32793-08.html";
-						}
-						else if (qs.isCond(2))
-						{
-							htmltext = "32793-04.html";
-						}
-						else if (qs.getInt("progress") == 3)
+						case 3:
 						{
 							htmltext = "32793-01.html";
+							break;
 						}
+						case 4:
+						{
+							htmltext = "32793-09.html";
+							break;
+						}
+						case 5:
+						{
+							htmltext = "32793-10.html";
+							break;
+						}
+						case 6:
+						{
+							htmltext = "32793-11.html";
+							break;
+						}
+					}
+					break;
+				}
+				case SOLINA:
+				{
+					if (qs.isMemoState(4))
+					{
+						htmltext = "32794-01.html";
+					}
+					else if (qs.isMemoState(5))
+					{
+						htmltext = "32794-03.html";
+					}
+					break;
+				}
+				case ERIS:
+				{
+					if (qs.isMemoState(4))
+					{
+						htmltext = "32795-01.html";
+					}
+					else if (qs.isMemoState(5))
+					{
+						htmltext = "32795-02.html";
+					}
+					break;
+				}
+				case ANAIS:
+				{
+					if (qs.isMemoState(4))
+					{
+						htmltext = "32796-01.html";
+					}
+					else if (qs.isMemoState(5))
+					{
+						htmltext = "32796-02.html";
+					}
+					break;
+				}
+				case JUDE_VAN_ETINA:
+				{
+					if (qs.isMemoState(4))
+					{
+						htmltext = "32797-01.html";
+					}
+					else if (qs.isMemoState(5))
+					{
+						htmltext = "32797-02.html";
+					}
+					break;
+				}
+				case TELEPORT_CONTROL_DEVICE_1:
+				{
+					if (qs.getMemoState() > 1)
+					{
+						takeItems(player, -1, SCROLL_OF_ABSTINENCE, SHIELD_OF_SACRIFICE, SWORD_OF_HOLY_SPIRIT, STAFF_OF_BLESSING);
+						htmltext = "32837-01.html";
+					}
+					else if (qs.isMemoState(1))
+					{
+						htmltext = "32837-03.html";
+					}
+					break;
+				}
+				case POWERFUL_DEVICE_1:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32838-01.html";
+					}
+					break;
+				}
+				case POWERFUL_DEVICE_2:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32839-01.html";
+					}
+					break;
+				}
+				case POWERFUL_DEVICE_3:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32840-01.html";
+					}
+					break;
+				}
+				case POWERFUL_DEVICE_4:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32841-01.html";
+					}
+					break;
+				}
+				case TELEPORT_CONTROL_DEVICE_2:
+				{
+					if (qs.getMemoState() > 2)
+					{
+						htmltext = "32842-01.html";
+					}
+					break;
+				}
+				case TOMB_OF_THE_SAINTESS:
+				{
+					if (qs.isMemoState(2))
+					{
+						htmltext = "32843-01.html";
+					}
+					else if (qs.getMemoState() > 2)
+					{
+						htmltext = "32843-02.html";
+					}
+					break;
+				}
+				case TELEPORT_CONTROL_DEVICE_3:
+				{
+					if (qs.getMemoState() > 2)
+					{
+						htmltext = "32844-01.html";
+					}
+					break;
+				}
+				case ALTAR_OF_HALLOWS_1:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32857-01.html";
+					}
+					break;
+				}
+				case ALTAR_OF_HALLOWS_2:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32858-01.html";
+					}
+					break;
+				}
+				case ALTAR_OF_HALLOWS_3:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32859-01.html";
+					}
+					break;
+				}
+				case ALTAR_OF_HALLOWS_4:
+				{
+					if (qs.isMemoState(1))
+					{
+						htmltext = "32860-01.html";
+					}
+					break;
+				}
+				case ELCADIA:
+				{
+					final int memoState = qs.getMemoState();
+					if (memoState < 1)
+					{
+						htmltext = "32787-01.html";
 						break;
 					}
+					
+					switch (memoState)
+					{
+						case 1:
+						{
+							htmltext = "32787-02.html";
+							break;
+						}
+						case 2:
+						{
+							htmltext = "32787-03.html";
+							break;
+						}
+						case 3:
+						{
+							htmltext = "32787-04.html";
+							break;
+						}
+						case 4:
+						{
+							htmltext = "32787-05.html";
+							break;
+						}
+						case 5:
+						{
+							htmltext = "32787-06.html";
+							break;
+						}
+					}
+					break;
 				}
-				break;
-			}
-			case State.COMPLETED:
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
+	private static boolean canStart(Player player)
 	{
-		final QuestState qs = getQuestState(player, false);
-		switch (npc.getId())
-		{
-			case GUARDIAN_STAFF:
-			case GUARDIAN_SWORD:
-			case GUARDIAN_SHIELD:
-			case GUARDIAN_SCROLL:
-			{
-				int kills = qs.getInt("guardianKills");
-				kills++;
-				if (kills >= 4)
-				{
-					qs.set("progress", 2);
-					playMovie(player, Movie.SSQ2_SOLINA_TOMB_CLOSING);
-				}
-				else
-				{
-					qs.set("guardianKills", kills);
-				}
-				break;
-			}
-			case SUPPLICANT_OF_REST:
-			case TRAINEE_OF_REST:
-			{
-				int alive = player.getInstanceWorld().getParameters().getInt("monstersCount");
-				alive--;
-				if (alive <= 1)
-				{
-					qs.set("progress", 3);
-					openDoor(TELEPORTER_WALL, player.getInstanceId());
-				}
-				else
-				{
-					player.getInstanceWorld().getParameters().set("monstersCount", alive);
-				}
-				break;
-			}
-		}
+		final QuestState previous = player.getQuestState(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName());
+		return (player.getLevel() >= 81) && (previous != null) && previous.isCompleted();
 	}
 }

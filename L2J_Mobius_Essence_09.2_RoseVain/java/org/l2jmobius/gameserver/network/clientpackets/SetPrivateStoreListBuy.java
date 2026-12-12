@@ -44,6 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgBuy;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the client request to set a specific list of items for purchase in a private store.<br>
+ * This packet updates the available items that other players can buy from the owner's shop.
  * @author Mobius
  */
 public class SetPrivateStoreListBuy extends ClientPacket
@@ -186,13 +188,28 @@ public class SetPrivateStoreListBuy extends ClientPacket
 		long totalCost = 0;
 		for (TradeItem i : _items)
 		{
+			// The buy list offers only items the buyer already holds, anything else comes from a crafted packet.
+			if (player.getInventory().getItemByItemId(i.getItem().getId()) == null)
+			{
+				tradeList.clear();
+				player.sendPacket(new PrivateStoreManageListBuy(1, player));
+				player.sendPacket(new PrivateStoreManageListBuy(2, player));
+				player.sendPacket(ActionFailed.STATIC_PACKET);
+				return;
+			}
+			
 			if ((MAX_ADENA / i.getCount()) < i.getPrice())
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to set price more than " + MAX_ADENA + " adena in Private Store - Buy.", GeneralConfig.DEFAULT_PUNISH);
 				return;
 			}
 			
-			tradeList.addItemByItemId(i.getItem().getId(), i.getCount(), i.getPrice());
+			final TradeItem added = tradeList.addItemByItemId(i.getItem().getId(), i.getCount(), i.getPrice());
+			if (added != null)
+			{
+				added.setEnchant(i.getEnchant());
+			}
+			
 			totalCost += (i.getCount() * i.getPrice());
 			if (totalCost > MAX_ADENA)
 			{

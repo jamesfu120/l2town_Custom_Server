@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the server-side packet for sending expanded monster book data to the client.<br>
+ * It provides information about monsters and their associated cards within the {@code MonsterBook} system.
  * @author Mobius
  */
 public class ExMonsterBook extends ServerPacket
@@ -39,14 +41,21 @@ public class ExMonsterBook extends ServerPacket
 	final Player _player;
 	final List<Integer> _cardIds = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExMonsterBook} packet for a specific player.<br>
+	 * This constructor identifies all monster cards the player has defeated.<br>
+	 * It populates the internal list with valid card IDs.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExMonsterBook(Player player)
 	{
 		_player = player;
 		for (MonsterBookCardHolder card : MonsterBookData.getInstance().getMonsterBookCards())
 		{
-			if (player.getMonsterBookKillCount(card.getId()) > 0)
+			final int cardId = card.getId();
+			if (player.getMonsterBookKillCount(cardId) > 0)
 			{
-				_cardIds.add(card.getId());
+				_cardIds.add(cardId);
 			}
 		}
 	}

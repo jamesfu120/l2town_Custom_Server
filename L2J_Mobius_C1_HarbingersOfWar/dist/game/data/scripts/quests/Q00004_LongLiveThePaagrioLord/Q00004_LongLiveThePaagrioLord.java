@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Long Live the Pa'agrio Lord (4)
+ */
 public class Q00004_LongLiveThePaagrioLord extends Quest
 {
 	private static final int NAKUSIN = 30578;
@@ -63,7 +66,7 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30578-03.htm"))
+		if (event.equals("30578-03.htm") && st.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= 2))
 		{
 			st.startQuest();
 		}

@@ -22,6 +22,7 @@ package org.l2jmobius.gameserver.entity.actor.instance;
 
 import java.util.List;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -53,6 +54,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Represents a cubic entity within the game world.<br>
+ * This class handles the logic and behavior for cubic-type actors.<br>
+ * It manages interactions such as skills, healing, and disappearing tasks.
  * @author UnAfraid, Mobius, BazookaRpm
  */
 public class Cubic
@@ -77,6 +81,9 @@ public class Cubic
 	// Cubic skills
 	public static final int SKILL_CUBIC_HEAL = 4051;
 	
+	// Once the use count is spent the cubic keeps acting, but five times slower.
+	private static final int EXHAUSTED_DELAY_MULTIPLIER = 5;
+	
 	private final Player _owner;
 	private Creature _target;
 	
@@ -93,6 +100,24 @@ public class Cubic
 	private Future<?> _disappearTask;
 	private Future<?> _actionTask;
 	
+	/** Uses spent so far, kept here so it survives the action task being stopped and started. */
+	private final AtomicInteger _currentCount = new AtomicInteger();
+	private volatile boolean _exhausted;
+	
+	/**
+	 * Creates a new instance of a {@code Cubic} entity.<br>
+	 * This constructor initializes the cubic properties based on provided values or template data.<br>
+	 * It also schedules the disappearance task and triggers initial actions if applicable.
+	 * @param owner The {@code Player} who owns this cubic.
+	 * @param cubicId The unique identifier for the cubic type.
+	 * @param level The level of the cubic.
+	 * @param cubicPower The attack power of the cubic.
+	 * @param cubicDelay The delay between actions in milliseconds.
+	 * @param cubicSkillChance The probability chance for the cubic to use a skill.
+	 * @param cubicMaxCount The maximum number of targets the cubic can affect.
+	 * @param cubicDuration The duration before the cubic disappears.
+	 * @param givenByOther Whether this cubic was granted by another player.
+	 */
 	public Cubic(Player owner, int cubicId, int level, int cubicPower, int cubicDelay, int cubicSkillChance, int cubicMaxCount, int cubicDuration, boolean givenByOther)
 	{
 		_owner = owner;
@@ -125,6 +150,12 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Executes the periodic action for this cubic.<br>
+	 * It checks if an {@code _actionTask} is already running.<br>
+	 * If not, it schedules a new task based on the template target type.<br>
+	 * The task can be either a {@code CubicHeal} or a {@code CubicAction}.
+	 */
 	public void doAction()
 	{
 		if ((_actionTask == null) && (_template != null) && !_cubicSkills.isEmpty())
@@ -133,54 +164,93 @@ public class Cubic
 			{
 				if (_actionTask == null)
 				{
+					// A cubic that spent its uses keeps working at a slower pace, so it must not fall back to the normal delay.
+					final int delay = _exhausted ? _cubicDelay * EXHAUSTED_DELAY_MULTIPLIER : _cubicDelay;
+					final int initialDelay = _exhausted ? delay : 0;
 					if (_template.getTargetType() == CubicTargetType.HEAL)
 					{
-						_actionTask = ThreadPool.scheduleAtFixedRate(new CubicHeal(this), 0, _cubicDelay);
+						_actionTask = ThreadPool.scheduleAtFixedRate(new CubicHeal(this), initialDelay, delay);
 					}
 					else
 					{
-						_actionTask = ThreadPool.scheduleAtFixedRate(new CubicAction(this, _cubicSkillChance), 0, _cubicDelay);
+						_actionTask = ThreadPool.scheduleAtFixedRate(new CubicAction(this, _cubicSkillChance), initialDelay, delay);
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this cubic.
+	 * @return The {@code int} value of the cubic ID.
+	 */
 	public int getId()
 	{
 		return _cubicId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this cubic.
+	 * @return the {@code Player} owner of this object.
+	 */
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Retrieves the power level of the current cubic.<br>
+	 * This value is used to determine the strength of the cubic's actions.
+	 * @return The {@code int} power value of the cubic.
+	 */
 	public int getCubicPower()
 	{
 		return _cubicPower;
 	}
 	
+	/**
+	 * Retrieves the current target of this cubic.
+	 * @return the {@code Creature} currently being targeted, or {@code null} if there is no target.
+	 */
 	public Creature getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Sets the current target for this cubic.<br>
+	 * This method updates the {@code _target} field with the provided {@code Creature}.
+	 * @param target The {@code Creature} to be set as the new target.
+	 */
 	public void setTarget(Creature target)
 	{
 		_target = target;
 	}
 	
+	/**
+	 * Retrieves the {@code CubicTemplate} associated with this cubic.
+	 * @return the {@code CubicTemplate} object.
+	 */
 	public CubicTemplate getTemplate()
 	{
 		return _template;
 	}
 	
+	/**
+	 * Retrieves the list of skills associated with this cubic.
+	 * @return a {@code List} of {@code CubicSkill} objects.
+	 */
 	public List<CubicSkill> getCubicSkills()
 	{
 		return _cubicSkills;
 	}
 	
+	/**
+	 * Retrieves the next {@code CubicSkill} to be executed.<br>
+	 * This method determines the skill based on the selection mode defined in the template.<br>
+	 * It returns {@code null} if no skills are available.
+	 * @return The selected {@code CubicSkill} or {@code null}.
+	 */
 	public CubicSkill getCubicSkill()
 	{
 		if (getNormalCubicSkillCount() == 0)
@@ -207,6 +277,12 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Calculates the number of non-priority skills for this cubic.<br>
+	 * It iterates through all {@code CubicSkill} objects in the internal list.<br>
+	 * Skills marked with priority are excluded from the total count.
+	 * @return The total count of normal cubic skills.
+	 */
 	private int getNormalCubicSkillCount()
 	{
 		int count = 0;
@@ -221,6 +297,12 @@ public class Cubic
 		return count;
 	}
 	
+	/**
+	 * Selects a random {@code CubicSkill} from the available skills.<br>
+	 * It ignores any skills marked as priority.<br>
+	 * Returns {@code null} if no suitable skill is found.
+	 * @return The selected {@code CubicSkill} or {@code null}.
+	 */
 	private CubicSkill getRandomCubicSkill()
 	{
 		int index = Rnd.get(getNormalCubicSkillCount());
@@ -240,6 +322,13 @@ public class Cubic
 		return null;
 	}
 	
+	/**
+	 * Retrieves a {@code CubicSkill} based on its trigger rate.<br>
+	 * It iterates through the skills and skips those marked as priority.<br>
+	 * The first skill that meets the random chance requirement is returned.<br>
+	 * Returns {@code null} if no suitable skill is found.
+	 * @return The selected {@code CubicSkill} or {@code null}.
+	 */
 	private CubicSkill getOrderedCubicSkill()
 	{
 		for (CubicSkill cubicSkill : _cubicSkills)
@@ -249,7 +338,8 @@ public class Cubic
 				continue;
 			}
 			
-			if ((cubicSkill.getTriggerRate() >= 100) || (Rnd.get(100) < cubicSkill.getTriggerRate()))
+			final int triggerRate = cubicSkill.getTriggerRate();
+			if ((triggerRate >= 100) || (Rnd.get(100) < triggerRate))
 			{
 				return cubicSkill;
 			}
@@ -258,14 +348,23 @@ public class Cubic
 		return null;
 	}
 	
+	/**
+	 * Selects a {@code CubicSkill} based on weighted trigger rates.<br>
+	 * It calculates the total rate of all non-priority skills.<br>
+	 * If no valid rates exist, it returns a random skill.<br>
+	 * Otherwise, it picks a skill proportional to its weight.
+	 * @return The selected {@code CubicSkill} object.
+	 */
 	private CubicSkill getWeightedCubicSkill()
 	{
 		int totalRate = 0;
 		for (CubicSkill cubicSkill : _cubicSkills)
 		{
-			if (!cubicSkill.isPriority() && (cubicSkill.getTriggerRate() > 0))
+			final boolean isPriority = cubicSkill.isPriority();
+			final int triggerRate = cubicSkill.getTriggerRate();
+			if (!isPriority && (triggerRate > 0))
 			{
-				totalRate += cubicSkill.getTriggerRate();
+				totalRate += triggerRate;
 			}
 		}
 		
@@ -277,12 +376,14 @@ public class Cubic
 		int chance = Rnd.get(totalRate);
 		for (CubicSkill cubicSkill : _cubicSkills)
 		{
-			if (cubicSkill.isPriority() || (cubicSkill.getTriggerRate() <= 0))
+			final boolean isPriority = cubicSkill.isPriority();
+			final int triggerRate = cubicSkill.getTriggerRate();
+			if (isPriority || (triggerRate <= 0))
 			{
 				continue;
 			}
 			
-			chance -= cubicSkill.getTriggerRate();
+			chance -= triggerRate;
 			if (chance < 0)
 			{
 				return cubicSkill;
@@ -292,11 +393,11 @@ public class Cubic
 		return getRandomCubicSkill();
 	}
 	
-	public int getCubicMaxCount()
-	{
-		return _cubicMaxCount;
-	}
-	
+	/**
+	 * Stops the current action of the cubic.<br>
+	 * This method clears the {@code _target} and cancels any active {@code _actionTask}.<br>
+	 * It sets both {@code _target} and {@code _actionTask} to {@code null}.
+	 */
 	public void stopAction()
 	{
 		_target = null;
@@ -307,6 +408,59 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Counts a successful use of this cubic.
+	 */
+	public void incrementCurrentCount()
+	{
+		_currentCount.incrementAndGet();
+	}
+	
+	/**
+	 * Indicates whether this cubic has spent all of its uses.
+	 * @return {@code true} when the use count reached the maximum, {@code false} otherwise.
+	 */
+	public boolean isCountExhausted()
+	{
+		return (_cubicMaxCount > -1) && (_currentCount.get() >= _cubicMaxCount);
+	}
+	
+	/**
+	 * Slows the action task down once this cubic has spent all of its uses.<br>
+	 * The cubic itself keeps running until its duration expires, only the interval between actions grows.
+	 */
+	public void slowAction()
+	{
+		if (_exhausted)
+		{
+			return;
+		}
+		
+		synchronized (this)
+		{
+			if (_exhausted)
+			{
+				return;
+			}
+			
+			_exhausted = true;
+			
+			// Cancel without interrupting, the action that triggered this is still running.
+			if (_actionTask != null)
+			{
+				_actionTask.cancel(false);
+				_actionTask = null;
+			}
+		}
+		
+		doAction();
+	}
+	
+	/**
+	 * Cancels the scheduled disappear task for this cubic.<br>
+	 * It checks if {@code _disappearTask} is not {@code null}.<br>
+	 * If it exists, it calls {@code cancel(true)} and sets the task to {@code null}.
+	 */
 	public void cancelDisappear()
 	{
 		if (_disappearTask != null)
@@ -316,7 +470,12 @@ public class Cubic
 		}
 	}
 	
-	/** this sets the enemy target for a cubic */
+	/**
+	 * Updates the current target for the {@code Cubic}.<br>
+	 * This method determines a valid target based on the owner's current target.<br>
+	 * It checks for event conditions, aggro status, and party or clan membership.<br>
+	 * If no valid target is found, the internal target remains {@code null}.
+	 */
 	public void getCubicTarget()
 	{
 		try
@@ -342,9 +501,10 @@ public class Cubic
 			// Duel targeting
 			if (_owner.isInDuel())
 			{
-				final Player playerA = DuelManager.getInstance().getDuel(_owner.getDuelId()).getPlayerA();
-				final Player playerB = DuelManager.getInstance().getDuel(_owner.getDuelId()).getPlayerB();
-				if (DuelManager.getInstance().getDuel(_owner.getDuelId()).isPartyDuel())
+				final int duelId = _owner.getDuelId();
+				final Player playerA = DuelManager.getInstance().getDuel(duelId).getPlayerA();
+				final Player playerB = DuelManager.getInstance().getDuel(duelId).getPlayerB();
+				if (DuelManager.getInstance().getDuel(duelId).isPartyDuel())
 				{
 					final Party partyA = playerA.getParty();
 					final Party partyB = playerB.getParty();
@@ -465,11 +625,12 @@ public class Cubic
 						boolean targetIt = true;
 						if (_owner.getParty() != null)
 						{
-							if (_owner.getParty().getMembers().contains(enemy))
+							final Party party = _owner.getParty();
+							if (party.getMembers().contains(enemy))
 							{
 								targetIt = false;
 							}
-							else if ((_owner.getParty().getCommandChannel() != null) && _owner.getParty().getCommandChannel().getMembers().contains(enemy))
+							else if ((party.getCommandChannel() != null) && party.getCommandChannel().getMembers().contains(enemy))
 							{
 								targetIt = false;
 							}
@@ -498,7 +659,8 @@ public class Cubic
 							targetIt = false;
 						}
 						
-						if ((_owner.getSiegeState() > 0) && (_owner.getSiegeState() == enemy.getSiegeState()))
+						final byte siegeState = _owner.getSiegeState();
+						if ((siegeState > 0) && (siegeState == enemy.getSiegeState()))
 						{
 							targetIt = false;
 						}
@@ -522,6 +684,14 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Applies the effects of a specific {@code Skill} to a {@code Creature}.<br>
+	 * This method checks if the target is valid and not invulnerable before applying.<br>
+	 * It handles different effect scopes such as general, pvp, pve, and channeling.<br>
+	 * Continuous or toggle effects are added to the target's effect list.
+	 * @param skill The {@code Skill} to be applied.
+	 * @param target The {@code Creature} receiving the effect.
+	 */
 	private void applyCubicEffects(Skill skill, Creature target)
 	{
 		if ((target == null) || ((target != _owner) && skill.hasNegativeEffect() && (target.isInvul() || (_owner.isGM() && !_owner.getAccessLevel().canGiveDamage()))))
@@ -529,13 +699,13 @@ public class Cubic
 			return;
 		}
 		
-		if (target.isInvulAgainst(skill.getId(), skill.getLevel()))
+		if (target.isIgnoringSkillEffects(skill.getId(), skill.getLevel()))
 		{
 			return;
 		}
 		
 		final boolean addContinuousEffects = skill.isToggle() || skill.isContinuous();
-		final BuffInfo info = new BuffInfo(_owner, target, skill);
+		final BuffInfo info = new BuffInfo(_owner, target, skill, false, null, null);
 		skill.applyEffectScope(EffectScope.GENERAL, info, true, addContinuousEffects);
 		final EffectScope pvpOrPveEffectScope = _owner.isPlayable() && target.isAttackable() ? EffectScope.PVE : _owner.isPlayable() && target.isPlayable() ? EffectScope.PVP : null;
 		skill.applyEffectScope(pvpOrPveEffectScope, info, true, addContinuousEffects);
@@ -546,6 +716,13 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Executes a continuous cubic skill on multiple targets.<br>
+	 * This method checks if each {@code Creature} is alive before applying the effect.<br>
+	 * It also handles success calculations for skills with negative effects.
+	 * @param skill The {@code Skill} to be executed by the cubic.
+	 * @param targets A {@code List} of {@code Creature} objects to receive the skill.
+	 */
 	public void useCubicContinuous(Skill skill, List<Creature> targets)
 	{
 		for (Creature target : targets)
@@ -555,7 +732,8 @@ public class Cubic
 				continue;
 			}
 			
-			if (skill.hasNegativeEffect())
+			final boolean hasNegativeEffect = skill.hasNegativeEffect();
+			if (hasNegativeEffect)
 			{
 				final boolean acted = Formulas.calcCubicSkillSuccess(this, target, skill, Formulas.SHIELD_DEFENSE_FAILED);
 				if (!acted)
@@ -572,7 +750,7 @@ public class Cubic
 			if (target.isPlayer())
 			{
 				final Player player = target.asPlayer();
-				if (player.isInDuel() && skill.hasNegativeEffect() && (_owner.getDuelId() == player.getDuelId()))
+				if (player.isInDuel() && hasNegativeEffect && (_owner.getDuelId() == player.getDuelId()))
 				{
 					DuelManager.getInstance().onBuff(player, skill);
 				}
@@ -581,8 +759,11 @@ public class Cubic
 	}
 	
 	/**
-	 * @param skill
-	 * @param targets
+	 * Executes a magic damage attack using a cubic skill on multiple targets.<br>
+	 * This method calculates damage based on critical hits and shield usage.<br>
+	 * It also handles attack breaks and vengeance reflections for each target.
+	 * @param skill The {@code Skill} to be used by the cubic.
+	 * @param targets A {@code List} of {@code Creature} objects to receive the effect.
 	 */
 	public void useCubicMdam(Skill skill, List<Creature> targets)
 	{
@@ -618,7 +799,7 @@ public class Cubic
 				}
 				
 				// Shield Deflect Magic: If target is reflecting the skill then no damage is done.
-				if (target.getStat().calcStat(Stat.VENGEANCE_SKILL_MAGIC_DAMAGE, 0, target, skill) > Rnd.get(100))
+				if (target.getStat().getValue(Stat.VENGEANCE_SKILL_MAGIC_DAMAGE, 0) > Rnd.get(100))
 				{
 					damage = 0;
 				}
@@ -631,6 +812,13 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Executes the drain effect of a cubic skill on multiple targets.<br>
+	 * This method heals the owner based on a portion of the calculated magic damage.<br>
+	 * It also applies damage to each living target in the provided list.
+	 * @param skill The {@code Skill} being used by the cubic.
+	 * @param targets A {@code List} of {@code Creature} objects to receive the effect.
+	 */
 	public void useCubicDrain(Skill skill, List<Creature> targets)
 	{
 		for (Creature target : targets)
@@ -647,7 +835,9 @@ public class Cubic
 			// TODO: Unhardcode fixed value
 			final double hpAdd = (0.4 * damage);
 			final Player owner = _owner;
-			final double hp = ((owner.getCurrentHp() + hpAdd) > owner.getMaxHp() ? owner.getMaxHp() : (owner.getCurrentHp() + hpAdd));
+			final double currentHp = owner.getCurrentHp();
+			final int maxHp = owner.getMaxHp();
+			final double hp = ((currentHp + hpAdd) > maxHp ? maxHp : (currentHp + hpAdd));
 			owner.setCurrentHp(hp);
 			
 			// Check to see if we should damage the target.
@@ -667,6 +857,14 @@ public class Cubic
 		}
 	}
 	
+	/**
+	 * Executes a disabler skill on a list of targets.<br>
+	 * This method checks if the target is alive before applying effects.<br>
+	 * It handles stun, paralyze, root, and aggression effect types.<br>
+	 * Success depends on the cubic skill calculation formulas.
+	 * @param skill The {@code Skill} to be used by the cubic.
+	 * @param targets A {@code List} of {@code Creature} objects to receive the effect.
+	 */
 	public void useCubicDisabler(Skill skill, List<Creature> targets)
 	{
 		for (Creature target : targets)
@@ -706,9 +904,12 @@ public class Cubic
 	}
 	
 	/**
-	 * @param owner
-	 * @param target
-	 * @return true if the target is inside of the owner's max Cubic range
+	 * Checks if the {@code target} is within a valid distance from the {@code owner}.<br>
+	 * This method uses a cubic range calculation based on {@code MAX_MAGIC_RANGE}.<br>
+	 * It returns {@code false} if either entity is {@code null}.
+	 * @param owner The creature initiating the action.
+	 * @param target The creature being checked for proximity.
+	 * @return {@code true} if the target is within range, otherwise {@code false}.
 	 */
 	public static boolean isInCubicRange(Creature owner, Creature target)
 	{
@@ -725,7 +926,12 @@ public class Cubic
 		return (((x * x) + (y * y) + (z * z)) <= (range * range));
 	}
 	
-	/** this sets the friendly target for a cubic */
+	/**
+	 * Determines the best target for a healing cubic action.<br>
+	 * It searches for party members or summons with the lowest health percentage.<br>
+	 * If no party exists, it targets the owner or their summon.<br>
+	 * The selected target is stored in the {@code _target} field.
+	 */
 	public void cubicTargetForHeal()
 	{
 		Creature target = null;
@@ -769,9 +975,11 @@ public class Cubic
 						}
 						
 						// member's pet is in cubic casting range, check if he need heal and if he have the lowest HP
-						if ((summon.getCurrentHp() < summon.getMaxHp()) && (percentleft > (summon.getCurrentHp() / summon.getMaxHp())))
+						final double currentHp = summon.getCurrentHp();
+						final int maxHp = summon.getMaxHp();
+						if ((currentHp < maxHp) && (percentleft > (currentHp / maxHp)))
 						{
-							percentleft = (summon.getCurrentHp() / summon.getMaxHp());
+							percentleft = (currentHp / maxHp);
 							target = summon;
 						}
 					}
@@ -780,9 +988,11 @@ public class Cubic
 		}
 		else
 		{
-			if (_owner.getCurrentHp() < _owner.getMaxHp())
+			final double ownerCurrentHp = _owner.getCurrentHp();
+			final int ownerMaxHp = _owner.getMaxHp();
+			if (ownerCurrentHp < ownerMaxHp)
 			{
-				percentleft = (_owner.getCurrentHp() / _owner.getMaxHp());
+				percentleft = (ownerCurrentHp / ownerMaxHp);
 				target = _owner;
 			}
 			
@@ -795,6 +1005,12 @@ public class Cubic
 		_target = target;
 	}
 	
+	/**
+	 * Checks if this cubic was provided by another player.<br>
+	 * Returns {@code true} if it was given by someone else.<br>
+	 * Returns {@code false} if it was not.
+	 * @return the status of whether the cubic was given by another entity.
+	 */
 	public boolean givenByOther()
 	{
 		return _givenByOther;

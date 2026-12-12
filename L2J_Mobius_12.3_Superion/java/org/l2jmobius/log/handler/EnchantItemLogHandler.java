@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for item enchantment events.
+ */
 public class EnchantItemLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for logging item enchantment events.
+	 * @throws IOException if the log file cannot be accessed
+	 */
 	public EnchantItemLogHandler() throws IOException
 	{
 		super();

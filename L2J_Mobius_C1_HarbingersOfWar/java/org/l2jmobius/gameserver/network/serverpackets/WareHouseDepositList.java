@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items stored in a warehouse.<br>
+ * It contains information about all {@code Item} instances currently deposited by the player.
  * @author Mobius
  */
 public class WareHouseDepositList extends ServerPacket
@@ -51,6 +53,13 @@ public class WareHouseDepositList extends ServerPacket
 	 */
 	private final int _whType;
 	
+	/**
+	 * Creates a new {@code WareHouseDepositList} packet for a specific player.<br>
+	 * This constructor populates the list of items that can be deposited based on the warehouse type.<br>
+	 * It also captures the current adena and warehouse size of the {@code Player}.
+	 * @param player The {@code Player} who owns the warehouse.
+	 * @param type The integer type representing the warehouse category.
+	 */
 	public WareHouseDepositList(Player player, int type)
 	{
 		_whType = type;
@@ -74,7 +83,8 @@ public class WareHouseDepositList extends ServerPacket
 		for (Item item : _items)
 		{
 			buffer.writeShort(item.getTemplate().getType1());
-			buffer.writeInt(item.getObjectId());
+			final int objectId = item.getObjectId();
+			buffer.writeInt(objectId);
 			buffer.writeInt(item.getId());
 			buffer.writeInt(item.getCount());
 			buffer.writeShort(item.getTemplate().getType2());
@@ -83,7 +93,7 @@ public class WareHouseDepositList extends ServerPacket
 			buffer.writeShort(item.getEnchantLevel());
 			buffer.writeShort(0);
 			buffer.writeShort(item.getCustomType2());
-			buffer.writeInt(item.getObjectId());
+			buffer.writeInt(objectId);
 		}
 	}
 }

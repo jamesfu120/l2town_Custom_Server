@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.training.ExTrainingZone_Leaving;
 
 /**
+ * This packet notifies the client that a training session has ended.<br>
+ * It is used to synchronize the UI state when a player leaves an {@code ExTrainingZone}.
  * @author Sdw
  */
 public class NotifyTrainingRoomEnd extends ClientPacket

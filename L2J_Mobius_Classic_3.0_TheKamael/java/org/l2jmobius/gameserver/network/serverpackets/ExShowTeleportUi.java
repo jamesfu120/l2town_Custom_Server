@@ -25,12 +25,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the teleport user interface.<br>
+ * It handles the visual representation of teleportation options for the player.
  * @author Mobius
  */
 public class ExShowTeleportUi extends ServerPacket
 {
 	public static final ExShowTeleportUi STATIC_PACKET = new ExShowTeleportUi();
 	
+	/**
+	 * Creates a new instance of the {@code ExShowTeleportUi} packet.<br>
+	 * This packet is used to display the teleport user interface to the client.
+	 */
 	public ExShowTeleportUi()
 	{
 	}

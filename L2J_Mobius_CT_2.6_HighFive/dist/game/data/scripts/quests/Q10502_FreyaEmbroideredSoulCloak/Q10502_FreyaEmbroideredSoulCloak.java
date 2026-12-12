@@ -20,7 +20,6 @@
  */
 package quests.Q10502_FreyaEmbroideredSoulCloak;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -31,7 +30,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Freya Embroidered Soul Cloak (10502)
- * @author Zoey76, Trevor The Third
+ * @author Mobius
  */
 public class Q10502_FreyaEmbroideredSoulCloak extends Quest
 {
@@ -63,28 +62,33 @@ public class Q10502_FreyaEmbroideredSoulCloak extends Quest
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		if ((qs == null) || !qs.isCond(1) || !LocationUtil.checkIfInRange(1500, npc, player, false))
 		{
-			final long currentCount = getQuestItemsCount(player, FREYAS_SOUL_FRAGMENT);
-			final long count = getRandom(1, 3);
-			if (count >= (FRAGMENT_COUNT - currentCount))
-			{
-				giveItems(player, FREYAS_SOUL_FRAGMENT, FRAGMENT_COUNT - currentCount);
-				qs.setCond(2, true);
-			}
-			else
-			{
-				giveItems(player, FREYAS_SOUL_FRAGMENT, count);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			return;
 		}
+		
+		final long missing = FRAGMENT_COUNT - getQuestItemsCount(player, FREYAS_SOUL_FRAGMENT);
+		if (missing <= 0)
+		{
+			return;
+		}
+		
+		final long count = Math.min(missing, getRandom(1, 2));
+		giveItems(player, FREYAS_SOUL_FRAGMENT, count);
+		if (count == missing)
+		{
+			qs.setCond(2, true);
+			return;
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && (player.getLevel() >= MIN_LEVEL) && event.equals("32612-04.html"))
+		if ((qs != null) && qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && event.equals("32612-04.html"))
 		{
 			qs.startQuest();
 			return event;
@@ -113,24 +117,16 @@ public class Q10502_FreyaEmbroideredSoulCloak extends Quest
 			}
 			case State.STARTED:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(1))
 				{
-					case 1:
-					{
-						htmltext = "32612-05.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, FREYAS_SOUL_FRAGMENT) >= FRAGMENT_COUNT)
-						{
-							giveItems(player, SOUL_CLOAK_OF_FREYA, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							qs.exitQuest(false, true);
-							htmltext = "32612-06.html";
-						}
-						break;
-					}
+					htmltext = "32612-05.html";
+				}
+				else if (qs.isCond(2) && (getQuestItemsCount(player, FREYAS_SOUL_FRAGMENT) >= FRAGMENT_COUNT))
+				{
+					giveItems(player, SOUL_CLOAK_OF_FREYA, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					qs.exitQuest(false, true);
+					htmltext = "32612-06.html";
 				}
 				break;
 			}

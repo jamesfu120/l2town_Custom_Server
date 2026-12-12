@@ -26,8 +26,8 @@ import java.util.ArrayDeque;
 import java.util.concurrent.locks.ReentrantLock;
 
 /**
- * Represents a pool of {@link ByteBuffer} objects for efficient reuse, reducing allocation overhead.<br>
- * Uses an {@link ArrayDeque} backed by a {@link ReentrantLock} for correct, thread-safe pool management without the estimate-drift issues of a lock-free approach.
+ * This class manages a pool of {@code ByteBuffer} objects to reduce memory allocation overhead.<br>
+ * It uses an {@code ArrayDeque} and a {@code ReentrantLock} to provide thread-safe access to the buffers.
  * @author Mobius
  */
 public class BufferPool
@@ -38,9 +38,10 @@ public class BufferPool
 	private int _maxSize;
 	
 	/**
-	 * Creates a buffer pool with the specified capacity and buffer size.
-	 * @param maxSize the maximum number of pooled buffers
-	 * @param bufferSize the capacity (in bytes) of each pooled buffer
+	 * Creates a new {@code BufferPool} instance.<br>
+	 * This initializes the pool with a specific capacity and buffer size.
+	 * @param maxSize The maximum number of buffers allowed in the pool.
+	 * @param bufferSize The size in bytes for each individual buffer.
 	 */
 	public BufferPool(int maxSize, int bufferSize)
 	{
@@ -50,9 +51,10 @@ public class BufferPool
 	}
 	
 	/**
-	 * Pre-allocates buffers into the pool based on the given factor.<br>
-	 * The number pre-allocated is {@code min(maxSize, maxSize * factor)}.
-	 * @param factor the fraction of the pool to pre-fill (0 = none, 1.0 = full)
+	 * Pre-allocates buffers into the pool based on a multiplier.<br>
+	 * This method uses the {@code factor} to determine how many new buffers to create.<br>
+	 * The total number of new buffers will not exceed the current {@code _maxSize}.
+	 * @param factor The multiplier used to calculate the number of buffers to allocate.
 	 */
 	public void initialize(float factor)
 	{
@@ -72,8 +74,10 @@ public class BufferPool
 	}
 	
 	/**
-	 * Retrieves a pooled {@link ByteBuffer}, or {@code null} if the pool is empty.
-	 * @return a cleared buffer ready for use, or {@code null}
+	 * Retrieves a {@code ByteBuffer} from the pool.<br>
+	 * This method is thread-safe.<br>
+	 * It returns {@code null} if no buffers are available in the pool.
+	 * @return the next available {@code ByteBuffer} or {@code null}
 	 */
 	public ByteBuffer get()
 	{
@@ -89,10 +93,12 @@ public class BufferPool
 	}
 	
 	/**
-	 * Returns a buffer to the pool if capacity allows.<br>
-	 * The buffer is cleared before being stored.
-	 * @param buffer the buffer to recycle
-	 * @return {@code true} if the buffer was accepted; {@code false} if the pool was full
+	 * Returns a {@code ByteBuffer} to the pool for reuse.<br>
+	 * The buffer is cleared before being added back.<br>
+	 * This method returns {@code true} if the buffer was successfully recycled.<br>
+	 * It returns {@code false} if the pool has reached its maximum capacity.
+	 * @param buffer The {@code ByteBuffer} to return to the pool.
+	 * @return {@code true} if successful, or {@code false} otherwise.
 	 */
 	public boolean recycle(ByteBuffer buffer)
 	{
@@ -114,11 +120,11 @@ public class BufferPool
 	}
 	
 	/**
-	 * Expands the pool's maximum capacity and optionally allocates additional buffers.<br>
-	 * If {@code factor > 0}, new buffers are allocated immediately and the max size is increased.<br>
-	 * Otherwise, the max size is simply doubled to allow future recycling.
-	 * @param factor allocation factor; if {@code > 0}, new buffers are created immediately
-	 * @param limit the pool only expands when its current max size does not exceed this value
+	 * Increases the total capacity of the buffer pool.<br>
+	 * This method adds new {@code ByteBuffer} objects to the internal collection.<br>
+	 * It ensures that the new size does not exceed the specified limit.
+	 * @param factor The multiplier used to calculate how many new buffers to create.
+	 * @param limit The maximum allowed capacity for the pool.
 	 */
 	public void expandCapacity(float factor, int limit)
 	{
@@ -152,8 +158,9 @@ public class BufferPool
 	}
 	
 	/**
-	 * Returns the configured maximum capacity of this pool.
-	 * @return the maximum number of buffers that may be held
+	 * Retrieves the maximum number of buffers allowed in the pool.<br>
+	 * This method is thread-safe and uses a {@code ReentrantLock}.
+	 * @return the current value of {@code _maxSize} as an {@code int}
 	 */
 	public int getMaxSize()
 	{
@@ -169,8 +176,9 @@ public class BufferPool
 	}
 	
 	/**
-	 * Returns {@code true} when the pool holds at least as many buffers as its current max size.
-	 * @return {@code true} if the pool is at capacity
+	 * Checks if the pool has reached its maximum capacity.<br>
+	 * This method returns {@code true} if the number of buffers is equal to or greater than {@code _maxSize}.
+	 * @return {@code true} if the pool is full, {@code false} otherwise.
 	 */
 	public boolean isFull()
 	{
@@ -186,8 +194,9 @@ public class BufferPool
 	}
 	
 	/**
-	 * Returns {@code true} when the pool holds no buffers.
-	 * @return {@code true} if the pool is empty
+	 * Checks if the pool contains no buffers.<br>
+	 * This method is thread-safe.
+	 * @return {@code true} if the pool is empty, {@code false} otherwise.
 	 */
 	public boolean isEmpty()
 	{
@@ -202,6 +211,11 @@ public class BufferPool
 		}
 	}
 	
+	/**
+	 * Returns a string representation of the {@code BufferPool}.<br>
+	 * This includes the maximum size, buffer size, and current count.
+	 * @return A formatted string describing the pool state.
+	 */
 	@Override
 	public String toString()
 	{

@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
- * Mumu AI.
+ * Defines the artificial intelligence behavior for the {@code Mumu} NPC.<br>
+ * This class handles the logic for how this specific entity interacts with players and its environment.
  * @author St3eT
  */
 public class Mumu extends Script
@@ -30,6 +31,11 @@ public class Mumu extends Script
 	// NPC
 	private static final int MUMU = 32900; // Mumu
 	
+	/**
+	 * Creates a new instance of the {@code Mumu} class.<br>
+	 * This constructor initializes the NPC IDs for the script.<br>
+	 * It registers the starting and talking events for the character.
+	 */
 	public Mumu()
 	{
 		addStartNpc(MUMU);
@@ -37,6 +43,14 @@ public class Mumu extends Script
 		addTalkId(MUMU);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Mumu} script.<br>
+	 * It processes HTML content and movie playback based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML content string if applicable, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -58,12 +72,24 @@ public class Mumu extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which movie file to play based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A string representing the path to the HTML movie file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Mumu} class.<br>
+	 * It initializes a new instance of the {@code Mumu} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Mumu();

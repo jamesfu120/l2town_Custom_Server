@@ -92,6 +92,11 @@ public class Q10996_TemplesDecorations extends Quest
 		{
 			case "30516-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

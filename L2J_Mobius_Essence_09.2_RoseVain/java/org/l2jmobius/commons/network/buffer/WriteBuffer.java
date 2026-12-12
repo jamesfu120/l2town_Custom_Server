@@ -27,17 +27,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.commons.network.pool.ResourcePool;
 
 /**
- * Outbound network buffer backed by a single pooled direct {@link ByteBuffer} from a {@link ResourcePool}.<br>
- * <br>
- * Provides sequential cursor-based writes (advancing an internal position) plus absolute indexed writes (used for header and encryption patches).<br>
- * <br>
- * All multi-byte values are stored in <b>little-endian</b> order, matching the protocol convention.<br>
- * <br>
- * <b>Growth:</b> when a write would exceed the current capacity, a larger buffer is acquired from the pool, the existing bytes are copied into it, and the old buffer is returned to the pool.<br>
- * <br>
- * <b>Per-class size hints:</b> the maximum observed {@code limit()} for each packet class is tracked so that the initial allocation for subsequent sends is right-sized on the first try, avoiding realloc cycles.<br>
- * <br>
- * <b>Broadcast cache:</b> {@link #toByteArray()} snapshots the written content for reuse; {@link #WriteBuffer(byte[], int, ResourcePool, Class)} creates a per-recipient copy seeded from that snapshot.
+ * A buffer used for writing outbound network data using a pooled direct {@code ByteBuffer}.<br>
+ * It supports sequential and absolute writes with automatic growth and size hinting.<br>
+ * Multi-byte values are written in the byte order of the underlying buffer; the protocol convention is little-endian.<br>
+ * This class also provides mechanisms for efficient broadcasting by snapshotting written content.
  * @author Mobius
  */
 public class WriteBuffer
@@ -54,9 +47,10 @@ public class WriteBuffer
 	private int _limit;
 	
 	/**
-	 * Creates an empty buffer sized to the historical maximum for the given packet class, falling back to the pool's segment size.
-	 * @param resourcePool pool for acquiring direct {@link ByteBuffer}s
-	 * @param packetClass the packet class; used for size-hint tracking
+	 * Creates a new {@code WriteBuffer} for a specific packet type.<br>
+	 * This constructor acquires a buffer from the {@code ResourcePool}, sized using a hint recorded for the provided {@code packetClass}.
+	 * @param resourcePool The pool used to acquire and release buffers.
+	 * @param packetClass The class type of the packet being written.
 	 */
 	public WriteBuffer(ResourcePool resourcePool, Class<?> packetClass)
 	{
@@ -68,12 +62,13 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Creates a buffer seeded from a broadcast-cache snapshot.<br>
-	 * The pooled buffer is sized to hold {@code cachedLength} bytes, the snapshot is bulk-copied in, and the logical limit is set to {@code cachedLength}.
-	 * @param cached the byte snapshot produced by {@link #toByteArray()}
-	 * @param cachedLength the number of bytes in {@code cached} that are meaningful
-	 * @param resourcePool pool for acquiring direct {@link ByteBuffer}s
-	 * @param packetClass the packet class; used for size-hint tracking
+	 * Creates a new {@code WriteBuffer} seeded with data from a byte array.<br>
+	 * This constructor is used to create a per-recipient copy of a broadcast packet.<br>
+	 * It copies the provided {@code cached} content into the buffer and sets the write position past it.
+	 * @param cached The source byte array containing the initial data.
+	 * @param cachedLength The number of bytes to copy from the {@code cached} array.
+	 * @param resourcePool The pool used to acquire the underlying buffer.
+	 * @param packetClass The class type used to determine the optimal initial buffer size.
 	 */
 	public WriteBuffer(byte[] cached, int cachedLength, ResourcePool resourcePool, Class<?> packetClass)
 	{
@@ -89,9 +84,10 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Grows the underlying buffer if it cannot hold at least {@code required} bytes.<br>
-	 * Growth factor is 1.5x, clamped to at least {@code required}.
-	 * @param required the minimum capacity needed
+	 * Checks if the current buffer has enough space for the requested size.<br>
+	 * If the capacity is too small, it allocates a larger buffer from the pool.<br>
+	 * The existing data is copied to the new buffer before recycling the old one.
+	 * @param required The minimum capacity needed for the operation.
 	 */
 	private void ensureSize(int required)
 	{
@@ -114,8 +110,9 @@ public class WriteBuffer
 	// -------------------------------------------------------------------------
 	
 	/**
-	 * Writes a single byte at the current position.
-	 * @param value the byte to write
+	 * Writes a {@code byte} value to the buffer.<br>
+	 * This method ensures there is enough space, then advances the write position by 1 byte.
+	 * @param value The {@code byte} value to write.
 	 */
 	public void writeByte(byte value)
 	{
@@ -124,8 +121,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes the lowest 8 bits of the given {@code int} as a single byte.
-	 * @param value the value whose low byte is written
+	 * Writes a single byte to the buffer.<br>
+	 * This method casts the provided {@code int} to a {@code byte} before writing.
+	 * @param value The {@code int} value to be cast and written as a {@code byte}.
 	 */
 	public void writeByte(int value)
 	{
@@ -133,8 +131,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a boolean as a single byte - {@code 0x01} for {@code true}, {@code 0x00} for {@code false}.
-	 * @param value the boolean to encode
+	 * Writes a {@code boolean} value to the buffer as a {@code byte}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeByte(boolean value)
 	{
@@ -142,8 +141,10 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a variable-length byte sequence at the current position.
-	 * @param value the bytes to write
+	 * Writes a sequence of bytes to the buffer.<br>
+	 * This method ensures there is enough space, then advances the write position by the array length.<br>
+	 * If the array is {@code null} or empty, nothing is written.
+	 * @param value The array of {@code byte} values to write.
 	 */
 	public void writeBytes(byte... value)
 	{
@@ -158,8 +159,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a little-endian {@code short} (2 bytes) at the current position.
-	 * @param value the short to write
+	 * Writes a {@code short} value to the buffer.<br>
+	 * This method ensures there is enough space, then advances the write position by 2 bytes.
+	 * @param value The {@code short} value to write.
 	 */
 	public void writeShort(short value)
 	{
@@ -169,8 +171,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes the lowest 16 bits of the given {@code int} as a little-endian short.
-	 * @param value the value whose low 16 bits are written
+	 * Writes a {@code short} value to the buffer.<br>
+	 * This method casts the provided {@code int} to a {@code short} before writing.
+	 * @param value The {@code int} value to be cast and written as a {@code short}.
 	 */
 	public void writeShort(int value)
 	{
@@ -178,8 +181,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a boolean as a little-endian short - {@code 1} for {@code true}, {@code 0} for {@code false}.
-	 * @param value the boolean to encode
+	 * Writes a {@code boolean} value to the buffer as a {@code short}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeShort(boolean value)
 	{
@@ -187,8 +191,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a little-endian {@code int} (4 bytes) at the current position.
-	 * @param value the int to write
+	 * Writes an {@code int} value to the buffer.<br>
+	 * This method ensures there is enough space, then advances the write position by 4 bytes.
+	 * @param value The {@code int} value to write.
 	 */
 	public void writeInt(int value)
 	{
@@ -198,8 +203,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a boolean as a little-endian int - {@code 1} for {@code true}, {@code 0} for {@code false}.
-	 * @param value the boolean to encode
+	 * Writes a {@code boolean} value to the buffer as an {@code int}.<br>
+	 * {@code true} is written as {@code 1} and {@code false} as {@code 0}.
+	 * @param value The {@code boolean} value to write.
 	 */
 	public void writeInt(boolean value)
 	{
@@ -207,8 +213,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a little-endian {@code long} (8 bytes) at the current position.
-	 * @param value the long to write
+	 * Writes a {@code long} value to the buffer.<br>
+	 * This method ensures there is enough space, then advances the write position by 8 bytes.
+	 * @param value The {@code long} value to write.
 	 */
 	public void writeLong(long value)
 	{
@@ -218,8 +225,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a little-endian IEEE 754 {@code float} (4 bytes) at the current position.
-	 * @param value the float to write
+	 * Writes a {@code float} value to the buffer.<br>
+	 * This method converts the {@code float} to its raw {@code int} bits and writes them.
+	 * @param value The {@code float} value to write.
 	 */
 	public void writeFloat(float value)
 	{
@@ -227,8 +235,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a little-endian IEEE 754 {@code double} (8 bytes) at the current position.
-	 * @param value the double to write
+	 * Writes a {@code double} value to the buffer.<br>
+	 * This method converts the {@code double} to its raw {@code long} bits and writes them.
+	 * @param value The {@code double} value to write.
 	 */
 	public void writeDouble(double value)
 	{
@@ -236,8 +245,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Writes a little-endian UTF-16 {@code char} (2 bytes) at the current position.
-	 * @param value the character to write
+	 * Writes a single {@code char} to the buffer.<br>
+	 * This method writes the character as a 2-byte {@code short}.
+	 * @param value The {@code char} value to write.
 	 */
 	public void writeChar(char value)
 	{
@@ -245,9 +255,10 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Encodes a string as null-terminated UTF-16LE.<br>
-	 * A {@code null} input produces only the null terminator (2 zero bytes).
-	 * @param text the string to write, or {@code null}
+	 * Writes a {@code CharSequence} to the buffer as null-terminated text.<br>
+	 * Each character is written as a 2-byte {@code short}, followed by a {@code short} null terminator.<br>
+	 * If the input is {@code null}, only the null terminator is written.
+	 * @param text The sequence of characters to write.
 	 */
 	public void writeString(CharSequence text)
 	{
@@ -271,8 +282,10 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Encodes a string as a length-prefixed UTF-16LE sequence (no null terminator).
-	 * @param text the string to write, or {@code null}
+	 * Writes a {@code CharSequence} to the buffer with a length prefix.<br>
+	 * The character count is written first as a {@code short}, then each character as a 2-byte {@code short}.<br>
+	 * If the input is {@code null} or empty, a length of {@code 0} is written.
+	 * @param text The {@code CharSequence} to write.
 	 */
 	public void writeSizedString(CharSequence text)
 	{
@@ -297,34 +310,70 @@ public class WriteBuffer
 	// Indexed (absolute) writes and reads - used for header patching and encryption.
 	// -------------------------------------------------------------------------
 	
+	/**
+	 * Writes a {@code byte} to the buffer at an absolute index.<br>
+	 * This method ensures there is enough space and does not change the current write position.
+	 * @param index The absolute index where the value will be written.
+	 * @param value The {@code byte} value to write into the buffer.
+	 */
 	public void writeByte(int index, byte value)
 	{
 		ensureSize(index + 1);
 		_buf.put(index, value);
 	}
 	
+	/**
+	 * Writes a {@code short} value to the buffer at an absolute index.<br>
+	 * This method ensures there is enough space and does not change the current write position.
+	 * @param index The absolute index where the value will be written.
+	 * @param value The {@code short} value to write into the buffer.
+	 */
 	public void writeShort(int index, short value)
 	{
 		ensureSize(index + 2);
 		_buf.putShort(index, value);
 	}
 	
+	/**
+	 * Writes an {@code int} value to the buffer at an absolute index.<br>
+	 * This method ensures there is enough space and does not change the current write position.
+	 * @param index The absolute index where the value will be written.
+	 * @param value The {@code int} value to write into the buffer.
+	 */
 	public void writeInt(int index, int value)
 	{
 		ensureSize(index + 4);
 		_buf.putInt(index, value);
 	}
 	
+	/**
+	 * Reads a {@code byte} from the buffer at an absolute index.<br>
+	 * This method does not change the current write position.
+	 * @param index The absolute index of the byte to read.
+	 * @return The {@code byte} value found at the specified {@code index}.
+	 */
 	public byte readByte(int index)
 	{
 		return _buf.get(index);
 	}
 	
+	/**
+	 * Reads a {@code short} value from the buffer at an absolute index.<br>
+	 * This method does not change the current write position.
+	 * @param index The absolute index of the first byte to read.
+	 * @return The {@code short} value found at the specified {@code index}.
+	 */
 	public short readShort(int index)
 	{
 		return _buf.getShort(index);
 	}
 	
+	/**
+	 * Reads an {@code int} value from the buffer at an absolute index.<br>
+	 * This method does not change the current write position.
+	 * @param index The absolute index of the first byte to read.
+	 * @return The {@code int} value found at the specified {@code index}.
+	 */
 	public int readInt(int index)
 	{
 		return _buf.getInt(index);
@@ -335,8 +384,9 @@ public class WriteBuffer
 	// -------------------------------------------------------------------------
 	
 	/**
-	 * Returns the current sequential write position.
-	 * @return write cursor
+	 * Returns the current write position in the buffer.<br>
+	 * This value indicates where the next byte will be written.
+	 * @return The current write position as an {@code int}.
 	 */
 	public int position()
 	{
@@ -344,19 +394,30 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Moves the sequential write cursor.
-	 * @param pos the new position
+	 * Sets the current write position of the buffer.<br>
+	 * This method updates the write position to the specified value.
+	 * @param pos The new write position.
 	 */
 	public void position(int pos)
 	{
 		_position = pos;
 	}
 	
+	/**
+	 * Returns the current limit of the buffer.<br>
+	 * The limit marks the end of the buffer's logical content for export operations.
+	 * @return The current limit as an {@code int}.
+	 */
 	public int limit()
 	{
 		return _limit;
 	}
 	
+	/**
+	 * Sets the buffer's limit to a new value.<br>
+	 * This method grows the underlying buffer if needed so it can hold {@code newLimit} bytes, then updates the limit.
+	 * @param newLimit The new limit for the buffer.
+	 */
 	public void limit(int newLimit)
 	{
 		ensureSize(newLimit);
@@ -364,7 +425,8 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Marks the current write position as the logical end of the buffer's content, setting the limit to the current position.
+	 * Sets the limit to match the current write position.<br>
+	 * This effectively truncates the buffer's content to what has been written so far.
 	 */
 	public void mark()
 	{
@@ -376,9 +438,10 @@ public class WriteBuffer
 	// -------------------------------------------------------------------------
 	
 	/**
-	 * Prepares the underlying {@link ByteBuffer} for a channel write and exports it as a single-element array.<br>
-	 * Updates the per-class size hint if this packet was larger than previously seen.
-	 * @return a single-element array containing the underlying buffer, positioned at 0 with limit set to the logical packet length
+	 * Exposes the current buffer content as an array of {@code ByteBuffer}.<br>
+	 * This method rewinds the underlying buffer to position {@code 0} and sets its limit to the current content size.<br>
+	 * It also records the content size to refine future size hints for this packet class.
+	 * @return An array containing the internal {@code ByteBuffer}.
 	 */
 	public ByteBuffer[] toByteBuffers()
 	{
@@ -396,9 +459,9 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Snapshots the written bytes as a fresh heap {@code byte[]} for broadcast caching.<br>
-	 * The returned array has length {@link #limit()} and contains exactly the logical packet content.
-	 * @return a new heap byte array holding the packet data
+	 * Copies the current buffer content into a new {@code byte[]}.<br>
+	 * This method creates a snapshot of all bytes up to the current limit.
+	 * @return A new {@code byte[]} containing the buffer's contents.
 	 */
 	public byte[] toByteArray()
 	{
@@ -408,7 +471,8 @@ public class WriteBuffer
 	}
 	
 	/**
-	 * Returns the pooled {@link ByteBuffer} back to the {@link ResourcePool}.
+	 * Releases the internal buffer back to the {@code ResourcePool}.<br>
+	 * This method clears the internal buffer reference and resets the write position and limit to {@code 0}.
 	 */
 	public void releaseResources()
 	{

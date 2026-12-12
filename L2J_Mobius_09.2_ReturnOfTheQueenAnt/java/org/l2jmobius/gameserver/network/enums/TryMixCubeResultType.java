@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the possible outcomes of a {@code TryMixCube} action.<br>
+ * This enum is used to determine what happens when a player attempts to mix items in a cube.
  * @author UnAfraid
  */
 public enum TryMixCubeResultType

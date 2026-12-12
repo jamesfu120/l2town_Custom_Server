@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -50,7 +49,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Valakas AI
+ * This class serves as the AI handler for the {@code Valakas} grand boss.<br>
+ * It manages lair access, cinematics, and complex combat mechanics like skill rotation and HP-based regeneration. The class also handles state persistence, Fire Dragon spawning, and zone management logic.
  * @author Notorion
  */
 public class Valakas extends Script
@@ -80,7 +80,7 @@ public class Valakas extends Script
 	private static final SkillHolder VALAKAS_BERSERK = new SkillHolder(34873, 1);
 	
 	// Messages
-	private static final NpcStringId VALAKAS_CHALLENGE_MSG = NpcStringId.getNpcStringId(1000519);
+	private static final NpcStringId VALAKAS_CHALLENGE_MSG = NpcStringId.S1_YOU_ARROGANT_FOOL_YOU_DARE_CHALLENGE_ME_THE_RULER_OF_FLAMES;
 	
 	// Locations
 	private static final Location[] TELEPORT_CUBE_LOCATIONS =
@@ -120,8 +120,7 @@ public class Valakas extends Script
 	private static final int VALAKAS_SPAWN_INTERVAL = 264; // Hours
 	private static final int VALAKAS_SPAWN_RANDOM = 144; // Hours
 	
-	// Configs
-	// Hit Calculation Logic (Estimated based on mechanics/No official data):
+	// Configures hit calculation logic estimated based on mechanics as there is no official data.
 	// 1. Min CC: 49 Players (~28 Active DDs).
 	// 2. Time Window: 10 Seconds.
 	// 3. Avg Speed: 2 hits/sec (1000 AtkSpd).
@@ -157,12 +156,9 @@ public class Valakas extends Script
 	private int _inhaleBurstCount = 0;
 	
 	/**
-	 * Official Korean Wiki - Valakas Raid Revamp<br>
-	 * Respawn Cycle: 11 ~ 17 Days<br>
-	 * Level Limit: 120 or higher<br>
-	 * Participant Limit: 49 minimum / 200 maximum in Lair<br>
-	 * Mechanics (2023): You can access the entry NPC "Heart of Volcano" via the NPC "Boromir" located in Goddard Castle Town.<br>
-	 * Spawn Timing: Valakas will appear in the nest exactly 20 minutes after the first Command Channel members request entry.
+	 * Private constructor for the {@code Valakas} class.<br>
+	 * This method initializes the boss by registering necessary IDs.<br>
+	 * It also handles spawning logic based on the current boss status.
 	 */
 	private Valakas()
 	{
@@ -177,7 +173,7 @@ public class Valakas extends Script
 			final long temp = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (temp > 0)
 			{
-				startQuestTimer("valakas_unlock", temp, null, null);
+				startScriptTimer("valakas_unlock", temp);
 			}
 			else
 			{
@@ -201,12 +197,12 @@ public class Valakas extends Script
 			if (status == FIGHTING)
 			{
 				_timeTracker = System.currentTimeMillis();
-				startQuestTimer("check_inactivity", 60000, _valakas, null, true);
-				startQuestTimer("manage_skills", 700, _valakas, null, true);
+				startScriptTimer("check_inactivity", 60000, _valakas, true);
+				startScriptTimer("manage_skills", 700, _valakas, true);
 				
 				// Independent Timers
-				startQuestTimer("TASK_METEOR_UPDATED", 45000, _valakas, null);
-				startQuestTimer("TASK_FURY_INDIVIDUAL", 105000, _valakas, null);
+				startScriptTimer("TASK_METEOR_UPDATED", 45000, _valakas);
+				startScriptTimer("TASK_FURY_INDIVIDUAL", 105000, _valakas);
 			}
 			else
 			{
@@ -215,45 +211,38 @@ public class Valakas extends Script
 				_valakas.getAI().setIntentionIdle();
 				if (status == WAITING)
 				{
-					startQuestTimer("beginning", VALAKAS_WAIT_TIME * 60000, _valakas, null);
+					startScriptTimer("beginning", VALAKAS_WAIT_TIME * 60000, _valakas);
 				}
 			}
 		}
 	}
 	
-	private void spawnValakas(boolean isDormant)
-	{
-		_valakas = (GrandBoss) addSpawn(VALAKAS, VALAKAS_REGENERATION_LOC, false, 0);
-		_valakas.teleToLocation(VALAKAS_HIDDEN_LOC);
-		GrandBossManager.getInstance().addBoss(_valakas);
-		
-		if (isDormant)
-		{
-			GrandBossManager.getInstance().setStatus(VALAKAS, DORMANT);
-			_valakas.setInvul(true);
-			_valakas.setRunning();
-			_valakas.getAI().setIntentionIdle();
-		}
-	}
-	
+	/**
+	 * Processes specific game events for the boss.<br>
+	 * This method handles logic for spawning steps, combat ticks, and death sequences.<br>
+	 * It routes different event types to their corresponding handler methods.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("valakas_unlock"))
 		{
 			spawnValakas(true);
-			return super.onEvent(event, npc, player);
+			return;
 		}
 		
 		if (event.equalsIgnoreCase("remove_players"))
 		{
 			BOSS_ZONE.oustAllPlayers();
-			return super.onEvent(event, npc, player);
+			return;
 		}
 		
 		if (npc == null)
 		{
-			return null;
+			return;
 		}
 		
 		switch (event)
@@ -262,19 +251,19 @@ public class Valakas extends Script
 			{
 				_timeTracker = System.currentTimeMillis();
 				npc.teleToLocation(VALAKAS_LAIR);
-				startQuestTimer("broadcast_spawn", 100, npc, null);
+				startScriptTimer("broadcast_spawn", 100, npc);
 				
-				startQuestTimer("spawn_1", 1700, npc, null);
-				startQuestTimer("spawn_2", 3200, npc, null);
-				startQuestTimer("spawn_3", 6500, npc, null);
-				startQuestTimer("spawn_4", 9400, npc, null);
-				startQuestTimer("spawn_5", 12100, npc, null);
-				startQuestTimer("spawn_6", 12430, npc, null);
-				startQuestTimer("spawn_7", 15430, npc, null);
-				startQuestTimer("spawn_8", 16830, npc, null);
-				startQuestTimer("spawn_9", 23530, npc, null);
-				startQuestTimer("spawn_10", 26000, npc, null);
-				startQuestTimer("challenge_message", 28500, npc, null);
+				startScriptTimer("spawn_1", 1700, npc);
+				startScriptTimer("spawn_2", 3200, npc);
+				startScriptTimer("spawn_3", 6500, npc);
+				startScriptTimer("spawn_4", 9400, npc);
+				startScriptTimer("spawn_5", 12100, npc);
+				startScriptTimer("spawn_6", 12430, npc);
+				startScriptTimer("spawn_7", 15430, npc);
+				startScriptTimer("spawn_8", 16830, npc);
+				startScriptTimer("spawn_9", 23530, npc);
+				startScriptTimer("spawn_10", 26000, npc);
+				startScriptTimer("challenge_message", 28500, npc);
 				break;
 			}
 			case "broadcast_spawn":
@@ -353,21 +342,21 @@ public class Valakas extends Script
 				_inhaleNextTime = System.currentTimeMillis() + 100000;
 				_inhaleBurstCount = 0;
 				
-				startQuestTimer("start_ai_tasks", 2000, npc, null);
+				startScriptTimer("start_ai_tasks", 2000, npc);
 				break;
 			}
 			case "start_ai_tasks":
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) == FIGHTING)
 				{
-					startQuestTimer("check_inactivity", 60000, npc, null, true);
-					startQuestTimer("manage_skills", 1000, npc, null, true);
+					startScriptTimer("check_inactivity", 60000, npc, true);
+					startScriptTimer("manage_skills", 1000, npc, true);
 					
 					// Independent Timers.
 					// Meteor: 45s start, 20s interval.
-					startQuestTimer("TASK_METEOR_UPDATED", 45000, npc, null);
+					startScriptTimer("TASK_METEOR_UPDATED", 45000, npc);
 					// Fury Individual: 1m 45s start.
-					startQuestTimer("TASK_FURY_INDIVIDUAL", 105000, npc, null);
+					startScriptTimer("TASK_FURY_INDIVIDUAL", 105000, npc);
 				}
 				break;
 			}
@@ -380,30 +369,30 @@ public class Valakas extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING)
 				{
-					return null;
+					return;
 				}
 				if (!_isMechanicActive)
 				{
 					spawnMeteors(npc); // 8 Random
 					spawnLateralMeteors(npc); // 2 Lateral
 				}
-				startQuestTimer("TASK_METEOR_UPDATED", 20000, npc, null); // 20s interval
+				startScriptTimer("TASK_METEOR_UPDATED", 20000, npc); // 20s interval
 				break;
 			}
 			case "TASK_FURY_INDIVIDUAL":
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING)
 				{
-					return null;
+					return;
 				}
 				
 				if (!_isMechanicActive && !_isPreparingMechanic)
 				{
-					startQuestTimer("PRE_FURY_INDIVIDUAL", 1000, npc, null);
+					startScriptTimer("PRE_FURY_INDIVIDUAL", 1000, npc);
 				}
 				else
 				{
-					startQuestTimer("TASK_FURY_INDIVIDUAL", 5000, npc, null);
+					startScriptTimer("TASK_FURY_INDIVIDUAL", 5000, npc);
 				}
 				break;
 			}
@@ -419,14 +408,14 @@ public class Valakas extends Script
 				npc.setTarget(npc);
 				npc.doCast(VALAKAS_TRAMPLE_1.getSkill());
 				
-				startQuestTimer("MSG_FURY_INDIVIDUAL", 5000, npc, null);
+				startScriptTimer("MSG_FURY_INDIVIDUAL", 5000, npc);
 				break;
 			}
 			case "MSG_FURY_INDIVIDUAL":
 			{
 				BOSS_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.IT_S_BEEN_A_WHILE_SINCE_ANYONE_MADE_ME_THIS_ANGRY_FEEL_MY_FLAMING_WRATH_AND_RUN_AWAY_IN_FEAR, ExShowScreenMessage.TOP_CENTER, 7000, true));
 				
-				startQuestTimer("CAST_FURY_INDIVIDUAL", 2000, npc, null);
+				startScriptTimer("CAST_FURY_INDIVIDUAL", 2000, npc);
 				break;
 			}
 			case "CAST_FURY_INDIVIDUAL":
@@ -434,45 +423,47 @@ public class Valakas extends Script
 				npc.setTarget(npc);
 				npc.getAI().setIntentionActive();
 				npc.doCast(VALAKAS_FURY.getSkill());
-				ThreadPool.schedule(() ->
-				{
-					_isPreparingMechanic = false;
-					manageSkills(npc);
-					startQuestTimer("TASK_FURY_INDIVIDUAL", 105000, npc, null);
-				}, 3000);
+				startScriptTimer("FURY_RESET", 3000, npc);
+				break;
+			}
+			case "FURY_RESET":
+			{
+				_isPreparingMechanic = false;
+				manageSkills(npc);
+				startScriptTimer("TASK_FURY_INDIVIDUAL", 105000, npc);
 				break;
 			}
 			case "CLEANSE_TASK":
 			{
 				if ((!_isMechanicActive && !_isPreparingMechanic) || npc.isDead())
 				{
-					return null;
+					return;
 				}
 				cleanDebuffs(npc);
-				startQuestTimer("CLEANSE_TASK", 500, npc, null);
+				startScriptTimer("CLEANSE_TASK", 500, npc);
 				break;
 			}
 			case "PRE_BARRIER_PHASE":
 			{
 				// STOP Fury Timer (It restarts after cycle)
-				cancelQuestTimer("TASK_FURY_INDIVIDUAL", npc, null);
+				cancelScriptTimer("TASK_FURY_INDIVIDUAL", npc);
 				_isPreparingMechanic = true;
 				// Cleanse starts 3s before Mechanic
-				startQuestTimer("PRE_MECHANIC_CLEANSE", 7000, npc, null);
+				startScriptTimer("PRE_MECHANIC_CLEANSE", 7000, npc);
 				// Mechanic starts 10s later
-				startQuestTimer("START_BARRIER_SEQUENCE", 10000, npc, null);
+				startScriptTimer("START_BARRIER_SEQUENCE", 10000, npc);
 				break;
 			}
 			case "PRE_MECHANIC_CLEANSE":
 			{
-				startQuestTimer("CLEANSE_TASK", 100, npc, null);
+				startScriptTimer("CLEANSE_TASK", 100, npc);
 				break;
 			}
 			case "START_BARRIER_SEQUENCE":
 			{
 				if (GrandBossManager.getInstance().getStatus(VALAKAS) != FIGHTING)
 				{
-					return null;
+					return;
 				}
 				
 				_mechanicStage.set(1);
@@ -496,29 +487,35 @@ public class Valakas extends Script
 				npc.setTarget(npc);
 				
 				// Apply Barrier.
-				ThreadPool.schedule(() ->
-				{
-					if (npc.isDead())
-					{
-						return;
-					}
-					SkillCaster.triggerCast(npc, npc, VALAKAS_BARRIER.getSkill());
-				}, 500);
+				startScriptTimer("APPLY_BARRIER", 500, npc);
 				
 				// Earthquake.
-				ThreadPool.schedule(() ->
-				{
-					if (npc.isDead())
-					{
-						return;
-					}
-					npc.setTarget(npc);
-					npc.doCast(VALAKAS_EARTHQUAKE_CAST.getSkill());
-					_mechanicStage.set(2);
-				}, 2000);
+				startScriptTimer("BARRIER_EARTHQUAKE", 2000, npc);
 				
 				// Wait 14s (2s + 10s anim + 2s margin).
-				startQuestTimer("BARRIER_RESULT_CHECK", 14000, npc, null);
+				startScriptTimer("BARRIER_RESULT_CHECK", 14000, npc);
+				break;
+			}
+			case "APPLY_BARRIER":
+			{
+				if (npc.isDead())
+				{
+					return;
+				}
+				
+				SkillCaster.triggerCast(npc, npc, VALAKAS_BARRIER.getSkill());
+				break;
+			}
+			case "BARRIER_EARTHQUAKE":
+			{
+				if (npc.isDead())
+				{
+					return;
+				}
+				
+				npc.setTarget(npc);
+				npc.doCast(VALAKAS_EARTHQUAKE_CAST.getSkill());
+				_mechanicStage.set(2);
 				break;
 			}
 			case "BARRIER_RESULT_CHECK":
@@ -529,7 +526,7 @@ public class Valakas extends Script
 				{
 					SkillCaster.triggerCast(npc, npc, VALAKAS_BARRIER_BREAK.getSkill());
 					BOSS_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.VALAKAS_PROTECTIVE_BARRIER_IS_SHATTERED_AND_HIS_FLAMES_ARE_EXTINGUISHED_THE_FIRE_POWER_LEAVES_VALAKAS_WEAKENING_HIM, ExShowScreenMessage.TOP_CENTER, 5000, true));
-					startQuestTimer("APPLY_WEAKNESS", 1000, npc, null);
+					startScriptTimer("APPLY_WEAKNESS", 1000, npc);
 				}
 				else // FAILURE = WIPE + HEAL + MESSAGE.
 				{
@@ -552,7 +549,7 @@ public class Valakas extends Script
 					npc.setCurrentHp(npc.getMaxHp());
 					
 					// 5. End Mechanic.
-					startQuestTimer("RESTART_CYCLE_FAILED", 3000, npc, null);
+					startScriptTimer("RESTART_CYCLE_FAILED", 3000, npc);
 				}
 				break;
 			}
@@ -560,7 +557,7 @@ public class Valakas extends Script
 			{
 				// Unlock AI after Wipe.
 				_isMechanicActive = false;
-				cancelQuestTimer("CLEANSE_TASK", npc, null);
+				cancelScriptTimer("CLEANSE_TASK", npc);
 				npc.disableCoreAI(false);
 				toggleAttackSkills(npc, true);
 				
@@ -569,13 +566,13 @@ public class Valakas extends Script
 				_cycleTriggered = false;
 				
 				// Restart Fury Timer (1m 45s from now).
-				startQuestTimer("TASK_FURY_INDIVIDUAL", 105000, npc, null);
+				startScriptTimer("TASK_FURY_INDIVIDUAL", 105000, npc);
 				break;
 			}
 			case "APPLY_WEAKNESS":
 			{
 				_mechanicStage.set(3);
-				cancelQuestTimer("CLEANSE_TASK", npc, null);
+				cancelScriptTimer("CLEANSE_TASK", npc);
 				
 				Skill weakness = VALAKAS_WEAKNESS.getSkill();
 				if (weakness != null)
@@ -583,19 +580,22 @@ public class Valakas extends Script
 					weakness.applyEffects(npc, npc);
 				}
 				
-				ThreadPool.schedule(() ->
-				{
-					if (npc.isDead())
-					{
-						return;
-					}
-					_isMechanicActive = false;
-					npc.disableCoreAI(false);
-					toggleAttackSkills(npc, true);
-					manageSkills(npc);
-				}, 2000);
+				startScriptTimer("WEAKNESS_RESTORE", 2000, npc);
 				
-				startQuestTimer("WEAKNESS_ENDED", 10000, npc, null);
+				startScriptTimer("WEAKNESS_ENDED", 10000, npc);
+				break;
+			}
+			case "WEAKNESS_RESTORE":
+			{
+				if (npc.isDead())
+				{
+					return;
+				}
+				
+				_isMechanicActive = false;
+				npc.disableCoreAI(false);
+				toggleAttackSkills(npc, true);
+				manageSkills(npc);
 				break;
 			}
 			case "WEAKNESS_ENDED":
@@ -610,7 +610,7 @@ public class Valakas extends Script
 					toggleAttackSkills(npc, true);
 				}
 				
-				startQuestTimer("END_FURY_WINDOW", 15000, npc, null);
+				startScriptTimer("END_FURY_WINDOW", 15000, npc);
 				break;
 			}
 			case "END_FURY_WINDOW":
@@ -620,19 +620,19 @@ public class Valakas extends Script
 				// BERSERK CHANCE 50%.
 				if (Rnd.get(100) < 50)
 				{
-					startQuestTimer("PRE_BERSERK_PHASE", 10000, npc, null);
+					startScriptTimer("PRE_BERSERK_PHASE", 10000, npc);
 				}
 				else
 				{
-					startQuestTimer("RESTART_CYCLE", 1000, npc, null);
+					startScriptTimer("RESTART_CYCLE", 1000, npc);
 				}
 				break;
 			}
 			case "PRE_BERSERK_PHASE":
 			{
 				_isPreparingMechanic = true;
-				startQuestTimer("PRE_MECHANIC_CLEANSE", 7000, npc, null);
-				startQuestTimer("PREPARE_BERSERK", 10000, npc, null);
+				startScriptTimer("PRE_MECHANIC_CLEANSE", 7000, npc);
+				startScriptTimer("PREPARE_BERSERK", 10000, npc);
 				break;
 			}
 			case "PREPARE_BERSERK":
@@ -648,40 +648,48 @@ public class Valakas extends Script
 				npc.abortAttack();
 				npc.setTarget(npc);
 				
-				ThreadPool.schedule(() ->
-				{
-					if (npc.isDead())
-					{
-						return;
-					}
-					npc.setTarget(npc);
-					npc.doCast(VALAKAS_BERSERK.getSkill());
-					ThreadPool.schedule(() ->
-					{
-						BOSS_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.HOW_DARE_THESE_PUNY_CREATURES_ATTACK_ME_THEY_ARE_NO_MATCH_BOTH_FOR_MY_FLAMES_AND_MY_WRATH, ExShowScreenMessage.TOP_CENTER, 5000, true));
-					}, 1000);
-				}, 2000);
+				startScriptTimer("BERSERK_CAST", 2000, npc);
 				
-				ThreadPool.schedule(() ->
-				{
-					if (npc.isDead())
-					{
-						return;
-					}
-					_isMechanicActive = false;
-					npc.disableCoreAI(false);
-					toggleAttackSkills(npc, true);
-					_mechanicStage.set(7);
-					manageSkills(npc);
-					startQuestTimer("BERSERK_COMBAT_PHASE", 3000, npc, null);
-				}, 5000);
+				startScriptTimer("BERSERK_RESTORE", 5000, npc);
 				
+				break;
+			}
+			case "BERSERK_CAST":
+			{
+				if (npc.isDead())
+				{
+					return;
+				}
+				
+				npc.setTarget(npc);
+				npc.doCast(VALAKAS_BERSERK.getSkill());
+				startScriptTimer("BERSERK_MESSAGE", 1000, npc);
+				break;
+			}
+			case "BERSERK_MESSAGE":
+			{
+				BOSS_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.HOW_DARE_THESE_PUNY_CREATURES_ATTACK_ME_THEY_ARE_NO_MATCH_BOTH_FOR_MY_FLAMES_AND_MY_WRATH, ExShowScreenMessage.TOP_CENTER, 5000, true));
+				break;
+			}
+			case "BERSERK_RESTORE":
+			{
+				if (npc.isDead())
+				{
+					return;
+				}
+				
+				_isMechanicActive = false;
+				npc.disableCoreAI(false);
+				toggleAttackSkills(npc, true);
+				_mechanicStage.set(7);
+				manageSkills(npc);
+				startScriptTimer("BERSERK_COMBAT_PHASE", 3000, npc);
 				break;
 			}
 			case "BERSERK_COMBAT_PHASE":
 			{
 				_isMechanicActive = false;
-				startQuestTimer("RESTART_CYCLE", 60000, npc, null);
+				startScriptTimer("RESTART_CYCLE", 60000, npc);
 				break;
 			}
 			case "RESTART_CYCLE":
@@ -689,10 +697,10 @@ public class Valakas extends Script
 				resetMechanicState();
 				
 				// RESTART FURY TIMER (1m 45s after mechanic ends).
-				startQuestTimer("TASK_FURY_INDIVIDUAL", 105000, npc, null);
+				startScriptTimer("TASK_FURY_INDIVIDUAL", 105000, npc);
 				
 				// WAIT FOR NEXT CYCLE (5 Min).
-				startQuestTimer("PRE_BARRIER_PHASE", 300000, npc, null);
+				startScriptTimer("PRE_BARRIER_PHASE", 300000, npc);
 				break;
 			}
 			case "challenge_message":
@@ -718,31 +726,31 @@ public class Valakas extends Script
 					npc.setCurrentHpMp(npc.getMaxHp(), npc.getMaxMp());
 					BOSS_ZONE.oustAllPlayers();
 					
-					cancelQuestTimer("check_inactivity", npc, null);
-					cancelQuestTimer("manage_skills", npc, null);
-					cancelQuestTimer("METEOR_TASK", npc, null);
-					cancelQuestTimer("TASK_METEOR_UPDATED", npc, null);
-					cancelQuestTimer("TASK_FURY_INDIVIDUAL", npc, null);
-					cancelQuestTimer("CAST_FURY_INDIVIDUAL", npc, null);
-					cancelQuestTimer("PRE_FURY_INDIVIDUAL", npc, null);
-					cancelQuestTimer("MSG_FURY_INDIVIDUAL", npc, null);
+					cancelScriptTimer("check_inactivity", npc);
+					cancelScriptTimer("manage_skills", npc);
+					cancelScriptTimer("METEOR_TASK", npc);
+					cancelScriptTimer("TASK_METEOR_UPDATED", npc);
+					cancelScriptTimer("TASK_FURY_INDIVIDUAL", npc);
+					cancelScriptTimer("CAST_FURY_INDIVIDUAL", npc);
+					cancelScriptTimer("PRE_FURY_INDIVIDUAL", npc);
+					cancelScriptTimer("MSG_FURY_INDIVIDUAL", npc);
 					
-					cancelQuestTimer("PRE_BARRIER_PHASE", npc, null);
-					cancelQuestTimer("PRE_MECHANIC_CLEANSE", npc, null);
-					cancelQuestTimer("CLEANSE_TASK", npc, null);
+					cancelScriptTimer("PRE_BARRIER_PHASE", npc);
+					cancelScriptTimer("PRE_MECHANIC_CLEANSE", npc);
+					cancelScriptTimer("CLEANSE_TASK", npc);
 					
-					cancelQuestTimer("START_BARRIER_SEQUENCE", npc, null);
-					cancelQuestTimer("CAST_EARTHQUAKE_CHANNEL", npc, null);
-					cancelQuestTimer("BARRIER_RESULT_CHECK", npc, null);
-					cancelQuestTimer("APPLY_WEAKNESS", npc, null);
-					cancelQuestTimer("WEAKNESS_ENDED", npc, null);
-					cancelQuestTimer("END_FURY_WINDOW", npc, null);
-					cancelQuestTimer("PRE_BERSERK_PHASE", npc, null);
-					cancelQuestTimer("PREPARE_BERSERK", npc, null);
-					cancelQuestTimer("EXECUTE_BERSERK", npc, null);
-					cancelQuestTimer("BERSERK_COMBAT_PHASE", npc, null);
-					cancelQuestTimer("RESTART_CYCLE", npc, null);
-					cancelQuestTimer("RESTART_CYCLE_FAILED", npc, null);
+					cancelScriptTimer("START_BARRIER_SEQUENCE", npc);
+					cancelScriptTimer("CAST_EARTHQUAKE_CHANNEL", npc);
+					cancelScriptTimer("BARRIER_RESULT_CHECK", npc);
+					cancelScriptTimer("APPLY_WEAKNESS", npc);
+					cancelScriptTimer("WEAKNESS_ENDED", npc);
+					cancelScriptTimer("END_FURY_WINDOW", npc);
+					cancelScriptTimer("PRE_BERSERK_PHASE", npc);
+					cancelScriptTimer("PREPARE_BERSERK", npc);
+					cancelScriptTimer("EXECUTE_BERSERK", npc);
+					cancelScriptTimer("BERSERK_COMBAT_PHASE", npc);
+					cancelScriptTimer("RESTART_CYCLE", npc);
+					cancelScriptTimer("RESTART_CYCLE_FAILED", npc);
 					
 					resetMechanicState();
 					_cycleTriggered = false;
@@ -791,7 +799,7 @@ public class Valakas extends Script
 				{
 					addSpawn(31759, loc, false, 60000);
 				}
-				startQuestTimer("remove_players", 60000, null, null);
+				startScriptTimer("remove_players", 60000);
 				break;
 			}
 			case "valakas_unlock":
@@ -805,10 +813,36 @@ public class Valakas extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Spawns the Valakas boss into the world.<br>
+	 * This method initializes the boss and registers it with the {@code GrandBossManager}.<br>
+	 * If {@code isDormant} is {@code true}, the boss starts in a dormant state.
+	 * @param isDormant Determines if the boss should start as dormant.
+	 */
+	private void spawnValakas(boolean isDormant)
+	{
+		_valakas = (GrandBoss) addSpawn(VALAKAS, VALAKAS_REGENERATION_LOC, false, 0);
+		_valakas.teleToLocation(VALAKAS_HIDDEN_LOC);
+		GrandBossManager.getInstance().addBoss(_valakas);
+		
+		if (isDormant)
+		{
+			GrandBossManager.getInstance().setStatus(VALAKAS, DORMANT);
+			_valakas.setInvul(true);
+			_valakas.setRunning();
+			_valakas.getAI().setIntentionIdle();
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the initial behavior of the spawned entity.<br>
+	 * The NPC is prevented from returning to its spawn point.<br>
+	 * Random walking is disabled for this NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -816,6 +850,15 @@ public class Valakas extends Script
 		npc.setRandomWalking(false);
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for zone requirements and boss status before processing the attack.<br>
+	 * It also handles specific mechanics like anti-strider skills.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -837,7 +880,7 @@ public class Valakas extends Script
 		if ((npc.getCurrentHpPercent() < 75) && !_cycleTriggered && !_isMechanicActive && !_isPreparingMechanic)
 		{
 			_cycleTriggered = true;
-			startQuestTimer("PRE_BARRIER_PHASE", 1000, npc, null);
+			startScriptTimer("PRE_BARRIER_PHASE", 1000, npc);
 		}
 		
 		int stage = _mechanicStage.get();
@@ -857,58 +900,72 @@ public class Valakas extends Script
 		manageSkills(npc);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It cancels active timers and triggers the death sequence for the boss.<br>
+	 * It also calculates and schedules the next respawn time for the boss.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimer("check_inactivity", npc, null);
-		cancelQuestTimer("manage_skills", npc, null);
-		cancelQuestTimer("METEOR_TASK", npc, null);
-		cancelQuestTimer("TASK_METEOR_UPDATED", npc, null);
-		cancelQuestTimer("TASK_FURY_INDIVIDUAL", npc, null);
-		cancelQuestTimer("CAST_FURY_INDIVIDUAL", npc, null);
-		cancelQuestTimer("PRE_FURY_INDIVIDUAL", npc, null);
-		cancelQuestTimer("MSG_FURY_INDIVIDUAL", npc, null);
+		cancelScriptTimer("check_inactivity", npc);
+		cancelScriptTimer("manage_skills", npc);
+		cancelScriptTimer("METEOR_TASK", npc);
+		cancelScriptTimer("TASK_METEOR_UPDATED", npc);
+		cancelScriptTimer("TASK_FURY_INDIVIDUAL", npc);
+		cancelScriptTimer("CAST_FURY_INDIVIDUAL", npc);
+		cancelScriptTimer("PRE_FURY_INDIVIDUAL", npc);
+		cancelScriptTimer("MSG_FURY_INDIVIDUAL", npc);
 		
-		cancelQuestTimer("PRE_BARRIER_PHASE", npc, null);
-		cancelQuestTimer("PRE_MECHANIC_CLEANSE", npc, null);
-		cancelQuestTimer("CLEANSE_TASK", npc, null);
+		cancelScriptTimer("PRE_BARRIER_PHASE", npc);
+		cancelScriptTimer("PRE_MECHANIC_CLEANSE", npc);
+		cancelScriptTimer("CLEANSE_TASK", npc);
 		
-		cancelQuestTimer("START_BARRIER_SEQUENCE", npc, null);
-		cancelQuestTimer("CAST_EARTHQUAKE_CHANNEL", npc, null);
-		cancelQuestTimer("BARRIER_RESULT_CHECK", npc, null);
-		cancelQuestTimer("APPLY_WEAKNESS", npc, null);
-		cancelQuestTimer("WEAKNESS_ENDED", npc, null);
-		cancelQuestTimer("END_FURY_WINDOW", npc, null);
-		cancelQuestTimer("ACTIVATE_BERSERK", npc, null);
-		cancelQuestTimer("PREPARE_BERSERK", npc, null);
-		cancelQuestTimer("EXECUTE_BERSERK", npc, null);
-		cancelQuestTimer("BERSERK_COMBAT_PHASE", npc, null);
-		cancelQuestTimer("RESTART_CYCLE", npc, null);
-		cancelQuestTimer("RESTART_CYCLE_FAILED", npc, null);
+		cancelScriptTimer("START_BARRIER_SEQUENCE", npc);
+		cancelScriptTimer("CAST_EARTHQUAKE_CHANNEL", npc);
+		cancelScriptTimer("BARRIER_RESULT_CHECK", npc);
+		cancelScriptTimer("APPLY_WEAKNESS", npc);
+		cancelScriptTimer("WEAKNESS_ENDED", npc);
+		cancelScriptTimer("END_FURY_WINDOW", npc);
+		cancelScriptTimer("ACTIVATE_BERSERK", npc);
+		cancelScriptTimer("PREPARE_BERSERK", npc);
+		cancelScriptTimer("EXECUTE_BERSERK", npc);
+		cancelScriptTimer("BERSERK_COMBAT_PHASE", npc);
+		cancelScriptTimer("RESTART_CYCLE", npc);
+		cancelScriptTimer("RESTART_CYCLE_FAILED", npc);
 		
 		BOSS_ZONE.broadcastPacket(new PlaySound(1, "B03_D", 0, 0, 0, 0, 0));
 		BOSS_ZONE.broadcastPacket(new SpecialCamera(npc, 1200, 20, -10, 0, 10000, 13000, 0, 0, 0, 0, 0));
-		startQuestTimer("die_1", 300, npc, null);
-		startQuestTimer("die_2", 600, npc, null);
-		startQuestTimer("die_3", 3800, npc, null);
-		startQuestTimer("die_4", 8200, npc, null);
-		startQuestTimer("die_5", 8700, npc, null);
-		startQuestTimer("die_6", 13300, npc, null);
-		startQuestTimer("die_7", 14000, npc, null);
-		startQuestTimer("die_8", 16500, npc, null);
+		startScriptTimer("die_1", 300, npc);
+		startScriptTimer("die_2", 600, npc);
+		startScriptTimer("die_3", 3800, npc);
+		startScriptTimer("die_4", 8200, npc);
+		startScriptTimer("die_5", 8700, npc);
+		startScriptTimer("die_6", 13300, npc);
+		startScriptTimer("die_7", 14000, npc);
+		startScriptTimer("die_8", 16500, npc);
 		
 		GrandBossManager.getInstance().setStatus(VALAKAS, DEAD);
 		
 		final long baseIntervalMillis = (long) VALAKAS_SPAWN_INTERVAL * 3600000;
 		final long randomRangeMillis = (long) VALAKAS_SPAWN_RANDOM * 3600000;
 		final long respawnTime = baseIntervalMillis + Rnd.get(-randomRangeMillis, randomRangeMillis);
-		startQuestTimer("valakas_unlock", respawnTime, null, null);
+		startScriptTimer("valakas_unlock", respawnTime);
 		
 		final StatSet info = GrandBossManager.getInstance().getStatSet(VALAKAS);
 		info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 		GrandBossManager.getInstance().setStatSet(VALAKAS, info);
 	}
 	
+	/**
+	 * Removes all active debuffs from the specified {@code Npc}.<br>
+	 * This method checks if the {@code Npc} is alive before clearing effects.<br>
+	 * It stops any effect where the associated {@code Skill} is identified as a debuff.
+	 * @param npc The {@code Npc} instance to be cleaned.
+	 */
 	private void cleanDebuffs(Npc npc)
 	{
 		if ((npc == null) || npc.isDead())
@@ -919,6 +976,12 @@ public class Valakas extends Script
 		npc.getEffectList().stopEffects(info -> info.getSkill().isDebuff(), true, true);
 	}
 	
+	/**
+	 * Enables or disables specific attack skills for a given {@code Npc}.<br>
+	 * This method manages the active status of various boss abilities.
+	 * @param npc The {@code Npc} instance to modify.
+	 * @param enable Set to {@code true} to activate skills, or {@code false} to deactivate them.
+	 */
 	private void toggleAttackSkills(Npc npc, boolean enable)
 	{
 		if (enable)
@@ -939,6 +1002,13 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for selecting and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is in a valid state to perform actions.<br>
+	 * The method manages specific mechanics like Inhale, Fury, and various attack skills.<br>
+	 * If a target is out of range, it instructs the {@code Npc} to follow the target.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow() || npc.isCoreAIDisabled() || npc.isInvul() || npc.isDead())
@@ -1056,7 +1126,8 @@ public class Valakas extends Script
 				return;
 			}
 			
-			if (LocationUtil.checkIfInRange((skillToCast.getCastRange() < 600) ? 600 : skillToCast.getCastRange(), npc, target, true))
+			final int castRangeFinal = skillToCast.getCastRange();
+			if (LocationUtil.checkIfInRange((castRangeFinal < 600) ? 600 : castRangeFinal, npc, target, true))
 			{
 				npc.setTarget(target);
 				npc.doCast(skillToCast);
@@ -1068,6 +1139,12 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Selects a random valid target for the NPC.<br>
+	 * It filters out dead, invisible, or pet entities.
+	 * @param npc The {@code Npc} used to determine visibility and range.
+	 * @return A random {@code Playable} object or {@code null} if no targets are found.
+	 */
 	private Playable getRandomTarget(Npc npc)
 	{
 		final List<Playable> result = new ArrayList<>();
@@ -1083,6 +1160,13 @@ public class Valakas extends Script
 	}
 	
 	// Meteor lateral Logic.
+	/**
+	 * Spawns lateral meteor traps around the {@code Npc}.<br>
+	 * It calculates positions to the left and right of the boss.<br>
+	 * The method ensures the traps are placed within the valid zone.<br>
+	 * Each trap is set to cast a specific skill after a delay.
+	 * @param npc The {@code Npc} entity that triggers the meteor spawn.
+	 */
 	private void spawnLateralMeteors(Npc npc)
 	{
 		final int z = npc.getZ();
@@ -1092,7 +1176,6 @@ public class Valakas extends Script
 		
 		for (int i = 0; i < 4; i++)
 		{
-			
 			double targetAngle = (i < 2) ? angleLeft : angleRight;
 			
 			targetAngle += Math.toRadians(Rnd.get(-40, 40));
@@ -1117,6 +1200,12 @@ public class Valakas extends Script
 	}
 	
 	// Meteor Logic.
+	/**
+	 * Spawns multiple meteor traps around the NPC.<br>
+	 * The traps are placed within a specific radius and check for valid zone boundaries.<br>
+	 * Each trap is set to cast a specific skill after a short delay.
+	 * @param npc The {@code Npc} entity that triggers the meteor spawn.
+	 */
 	private void spawnMeteors(Npc npc)
 	{
 		final int radius = 2500;
@@ -1141,6 +1230,11 @@ public class Valakas extends Script
 		}
 	}
 	
+	/**
+	 * Resets all internal mechanic states to their default values.<br>
+	 * This method clears progress for barriers, fury usage, and active phases.<br>
+	 * It ensures the boss starts in a clean state.
+	 */
 	private void resetMechanicState()
 	{
 		_mechanicStage.set(0);
@@ -1152,6 +1246,11 @@ public class Valakas extends Script
 		_isPreparingMechanic = false;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Valakas} class.<br>
+	 * It initializes a new instance of the {@code Valakas} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Valakas();

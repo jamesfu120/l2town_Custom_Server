@@ -29,10 +29,20 @@ import org.l2jmobius.gameserver.managers.TerritoryWarManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This class provides handling for items that should display a map when double clicked.
+ * This class handles the logic for special items that trigger a map display.<br>
+ * It is activated when a player double-clicks the item in their inventory.
  */
 public class Disguise implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a disguise item.<br>
+	 * Checks if the user is a player and belongs to the correct territory.<br>
+	 * Validates clan ownership and timing restrictions before applying the disguise.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} being used by the entity.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the disguise was successfully applied, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

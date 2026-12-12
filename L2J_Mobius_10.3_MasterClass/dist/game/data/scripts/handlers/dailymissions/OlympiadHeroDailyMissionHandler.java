@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerTa
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to the Olympiad Hero system.<br>
+ * It processes specific events to update {@code DailyMissionDataHolder} for players.
  * @author CostyKiller
  */
 public class OlympiadHeroDailyMissionHandler extends AbstractDailyMissionHandler
@@ -43,23 +45,45 @@ public class OlympiadHeroDailyMissionHandler extends AbstractDailyMissionHandler
 	private final int _amount;
 	private final int _requiredMissionCompleteId;
 	
+	/**
+	 * Initializes the handler with data from a {@code DailyMissionDataHolder}.<br>
+	 * This constructor sets up requirements like level and clan status.<br>
+	 * It also defines the amount of completions needed for this mission.
+	 * @param holder The data container providing configuration for the daily mission.
+	 */
 	public OlympiadHeroDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
-		_minLevel = holder.getParams().getInt("minLevel", 0);
-		_maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
-		_minClanLevel = holder.getParams().getInt("minClanLevel", 0);
-		_minClanMasteryLevel = holder.getParams().getInt("minClanMasteryLevel", 0);
+		final int minLevel = holder.getParams().getInt("minLevel", 0);
+		_minLevel = minLevel;
+		final int maxLevel = holder.getParams().getInt("maxLevel", Integer.MAX_VALUE);
+		_maxLevel = maxLevel;
+		final int minClanLevel = holder.getParams().getInt("minClanLevel", 0);
+		_minClanLevel = minClanLevel;
+		final int minClanMasteryLevel = holder.getParams().getInt("minClanMasteryLevel", 0);
+		_minClanMasteryLevel = minClanMasteryLevel;
 		_requiredMissionCompleteId = holder.getRequiredMissionCompleteId();
 		_amount = holder.getRequiredCompletions();
 	}
 	
+	/**
+	 * Initializes the handler for the Olympiad Hero daily mission.<br>
+	 * This method registers the necessary event listeners to track player actions.<br>
+	 * It ensures that {@code ON_PLAYER_TAKE_HERO} events are correctly handled.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(this, EventType.ON_PLAYER_TAKE_HERO, (OnPlayerTakeHero event) -> onPlayerTakeHero(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is currently available for a specific player.<br>
+	 * It verifies the status of the {@code DailyMissionPlayerEntry}.<br>
+	 * The method returns {@code true} if the requirements are met and the status is set to {@code AVAILABLE}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the mission is available, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -87,12 +111,19 @@ public class OlympiadHeroDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic when a player takes a hero.<br>
+	 * This method checks if the player meets the level and clan requirements.<br>
+	 * It updates the progress of the daily mission for the player.
+	 * @param event The {@code OnPlayerTakeHero} event containing the player data.
+	 */
 	private void onPlayerTakeHero(OnPlayerTakeHero event)
 	{
 		Player player = event.getPlayer();
-		if (event.getPlayer() != null)
+		if (player != null)
 		{
-			if ((player.getLevel() < _minLevel) || (player.getLevel() > _maxLevel) || !checkClan(player))
+			final int level = player.getLevel();
+			if ((level < _minLevel) || (level > _maxLevel) || !checkClan(player))
 			{
 				return;
 			}
@@ -110,6 +141,13 @@ public class OlympiadHeroDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Verifies if the player meets the required clan requirements.<br>
+	 * It checks if the player belongs to a {@code Clan}.<br>
+	 * It also validates the clan level and mastery level.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	private boolean checkClan(Player player)
 	{
 		if (player == null)
@@ -127,6 +165,12 @@ public class OlympiadHeroDailyMissionHandler extends AbstractDailyMissionHandler
 		return ((clan.getLevel() >= _minClanLevel) && (clanMastery >= _minClanMasteryLevel));
 	}
 	
+	/**
+	 * Verifies if the player has completed a specific required mission.<br>
+	 * This check ensures the correct reward ID is associated with a finished status.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		if (player == null)

@@ -22,11 +22,21 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
- * Tactical Signs setting player action handler.
+ * Handles the logic for when a {@code Player} uses a tactical sign.<br>
+ * This class processes the specific actions associated with setting up these signs.
  * @author Nik
  */
 public class TacticalSignUse implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for using a tactical sign.<br>
+	 * This method checks if the {@code Player} is in a party and has a valid creature target.<br>
+	 * If requirements are met, it adds the sign to the party's data.
+	 * @param player The {@code Player} performing the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed Whether the {@code Ctrl} key is held down.
+	 * @param shiftPressed Whether the {@code Shift} key is held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

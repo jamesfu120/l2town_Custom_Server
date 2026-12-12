@@ -21,13 +21,26 @@ import org.l2jmobius.gameserver.mechanics.html.IHtmlStyle;
 import org.l2jmobius.gameserver.mechanics.html.IPageHandler;
 
 /**
- * Creates pager with links << | < | > | >>
+ * This class handles the creation of pagination controls for HTML pages.<br>
+ * It generates navigation links such as {@code <<}, {@code <}, {@code >}, and {@code >>}.<br>
+ * It implements the {@code IPageHandler} interface to manage page transitions.
  * @author UnAfraid
  */
 public class NextPrevPageHandler implements IPageHandler
 {
 	public static final NextPrevPageHandler INSTANCE = new NextPrevPageHandler();
 	
+	/**
+	 * Adds pagination navigation links to the provided {@code StringBuilder}.<br>
+	 * It generates symbols for first, previous, next, and last pages.<br>
+	 * The method also displays the current page number relative to the total pages.
+	 * @param bypass The bypass string used for formatting.
+	 * @param currentPage The current page index starting from 0.
+	 * @param pages The total number of pages available.
+	 * @param sb The {@code StringBuilder} where the HTML content will be appended.
+	 * @param bypassFormatter The formatter used to process the bypass string.
+	 * @param style The style object used to apply CSS and separators.
+	 */
 	@Override
 	public void apply(String bypass, int currentPage, int pages, StringBuilder sb, IBypassFormatter bypassFormatter, IHtmlStyle style)
 	{

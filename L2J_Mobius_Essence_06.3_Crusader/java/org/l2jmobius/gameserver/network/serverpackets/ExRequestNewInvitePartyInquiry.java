@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This packet handles the request to inquire about a new party invitation.<br>
+ * It is used by the server to process and respond to player requests regarding party invites.
  * @author Serenitty
  */
 public class ExRequestNewInvitePartyInquiry extends ServerPacket
@@ -40,6 +42,14 @@ public class ExRequestNewInvitePartyInquiry extends ServerPacket
 	private final int _userID;
 	private final Player _player;
 	
+	/**
+	 * Creates a new request to invite a party.<br>
+	 * This packet handles the inquiry for joining or creating a group.<br>
+	 * It automatically calculates the player's rank grade and clan castle ID.
+	 * @param player The {@code Player} object who is making the request.
+	 * @param reqType The specific type of request being sent as an integer.
+	 * @param sayType The {@code ChatType} used for the communication.
+	 */
 	public ExRequestNewInvitePartyInquiry(Player player, int reqType, ChatType sayType)
 	{
 		_player = player;

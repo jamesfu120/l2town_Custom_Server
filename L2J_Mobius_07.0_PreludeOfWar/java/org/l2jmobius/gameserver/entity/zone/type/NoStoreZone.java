@@ -21,16 +21,28 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * Zone where store is not allowed.
+ * Represents a zone type where the ability to open or use a store is disabled.<br>
+ * This class ensures that commerce activities are restricted within its boundaries.
  * @author fordfrog
  */
 public class NoStoreZone extends ZoneType
 {
+	/**
+	 * Creates a new {@code NoStoreZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public NoStoreZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters this zone.<br>
+	 * It checks if the creature is a player.<br>
+	 * If it is a player, it sets their inside zone status to {@code ZoneId.NO_STORE}.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -40,6 +52,11 @@ public class NoStoreZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the player's status regarding the {@code ZoneId.NO_STORE} restriction.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

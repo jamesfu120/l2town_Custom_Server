@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.entity.WorldRegion;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.interfaces.ILocational;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
@@ -40,39 +41,41 @@ import org.l2jmobius.gameserver.taskmanagers.CreatureFollowTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Mother class of all objects AI in the world.<br>
- * AbastractAI:<br>
- * <li>CreatureAI</li>
+ * This is the base class for all artificial intelligence behaviors in the game world.<br>
+ * It serves as the foundation for {@code CreatureAI} and other entity logic.
  */
 public abstract class AbstractAI
 {
-	/** The creature that this AI manages. */
+	/** The creature that this AI manages */
 	protected final Creature _actor;
 	
 	/** Current long-term intention. */
 	protected Intention _intention = Intention.IDLE;
 	
 	/** Flags about client's state, in order to know which messages to send. */
-	protected volatile boolean _clientAutoAttacking;
+	private volatile boolean _clientAutoAttacking;
 	/** Flags about client's state, in order to know which messages to send. */
 	protected int _clientMovingToPawnOffset;
 	
 	/** Different targets this AI maintains. */
 	private WorldObject _target;
-	private Creature _castTarget;
-	protected Creature _attackTarget;
-	protected Creature _followTarget;
+	private WorldObject _castTarget;
 	
 	/** The skill we are currently casting by INTENTION_CAST. */
 	protected Skill _skill;
+	protected Item _item;
+	protected boolean _forceUse;
+	protected boolean _dontMove;
 	
 	/** Different internal state flags. */
-	private int _moveToPawnTimeout;
+	protected int _moveToPawnTimeout;
 	
 	private NextAction _nextAction;
 	
 	/**
-	 * @return the _nextAction
+	 * Retrieves the next action to be performed by this AI.<br>
+	 * This method returns the current value of {@code _nextAction}.
+	 * @return the {@code NextAction} object.
 	 */
 	public NextAction getNextAction()
 	{
@@ -80,20 +83,29 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * @param nextAction the next action to set.
+	 * Sets the next action to be performed by this AI.<br>
+	 * This updates the {@code _nextAction} field with the provided value.
+	 * @param nextAction The {@code NextAction} to set.
 	 */
 	public void setNextAction(NextAction nextAction)
 	{
 		_nextAction = nextAction;
 	}
 	
+	/**
+	 * Initializes the AI with a specific actor.<br>
+	 * This constructor sets the {@code _actor} field to the provided {@code Creature}.
+	 * @param creature The {@code Creature} that this AI will manage.
+	 */
 	protected AbstractAI(Creature creature)
 	{
 		_actor = creature;
 	}
 	
 	/**
-	 * @return the Creature managed by this Accessor AI.
+	 * Retrieves the {@code Creature} associated with this AI.<br>
+	 * This is the entity that the AI currently manages.
+	 * @return The {@code Creature} instance.
 	 */
 	public Creature getActor()
 	{
@@ -101,7 +113,9 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * @return the current Intention.
+	 * Retrieves the current intention of this AI.<br>
+	 * This represents what the AI is currently trying to do.
+	 * @return the current {@code Intention} object.
 	 */
 	public Intention getIntention()
 	{
@@ -109,12 +123,9 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * @return the saved Intention pending replay (e.g. after a CAST finishes), or {@code null} if none.<br>
-	 *         <b><u>Overridden in</u>:</b>
-	 *         <ul>
-	 *         <li><b>PlayerAI</b> : returns the intention that was interrupted by the current CAST</li>
-	 *         <li><b>SummonAI</b> : returns {@link Intention#ATTACK} if a pending attack is saved</li>
-	 *         </ul>
+	 * Retrieves the next intended action for this AI.<br>
+	 * This method currently returns {@code null}.
+	 * @return the next {@code Intention} or {@code null} if none exists.
 	 */
 	public Intention getNextIntention()
 	{
@@ -129,7 +140,18 @@ public abstract class AbstractAI
 	
 	public abstract void setIntentionAttack(WorldObject target);
 	
-	public abstract void setIntentionCast(Skill skill, WorldObject target);
+	public abstract void setIntentionCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove);
+	
+	/**
+	 * Sets the current intention of the AI to cast a specific skill.<br>
+	 * This method updates the internal state to reflect that a {@code Skill} is being used on a {@code WorldObject}.
+	 * @param skill The {@code Skill} that the AI intends to cast.
+	 * @param target The {@code WorldObject} that is the target of the skill.
+	 */
+	public void setIntentionCast(Skill skill, WorldObject target)
+	{
+		setIntentionCast(skill, target, null, false, false);
+	}
 	
 	public abstract void setIntentionMoveTo(ILocational destination);
 	
@@ -145,11 +167,7 @@ public abstract class AbstractAI
 	
 	public abstract void notifyActionAggression(WorldObject target, int aggro);
 	
-	public abstract void notifyActionStunned();
-	
-	public abstract void notifyActionParalyzed();
-	
-	public abstract void notifyActionSleeping();
+	public abstract void notifyActionBlocked();
 	
 	public abstract void notifyActionRooted();
 	
@@ -160,8 +178,6 @@ public abstract class AbstractAI
 	public abstract void notifyActionEvaded(WorldObject attacker);
 	
 	public abstract void notifyActionReadyToAct();
-	
-	public abstract void notifyActionUserCmd(Object arg0, Object arg1);
 	
 	public abstract void notifyActionArrived();
 	
@@ -177,13 +193,12 @@ public abstract class AbstractAI
 	
 	public abstract void notifyActionFakeDeath();
 	
-	public abstract void notifyActionAfraid(WorldObject effector, boolean start);
-	
 	public abstract void notifyActionFinishCasting();
 	
 	/**
-	 * Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
+	 * Handles the logic when a client action fails.<br>
+	 * This method checks if the {@code _actor} is a {@code Player}.<br>
+	 * If it is a player, it sends the {@code ActionFailed.STATIC_PACKET} to them.
 	 */
 	protected void clientActionFailed()
 	{
@@ -194,10 +209,11 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Move the actor to Pawn server side AND client side by sending Server->Client packet MoveToPawn <i>(broadcast)</i>.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
-	 * @param pawn
-	 * @param offsetValue
+	 * Moves the actor toward a specific {@code WorldObject}.<br>
+	 * This method updates the movement target and calculates the path.<br>
+	 * It handles packet broadcasting to clients based on whether the target is a creature.
+	 * @param pawn The {@code WorldObject} that the actor should move towards.
+	 * @param offsetValue The distance offset from the target location.
 	 */
 	public void moveToPawn(WorldObject pawn, int offsetValue)
 	{
@@ -277,17 +293,23 @@ public abstract class AbstractAI
 		}
 	}
 	
+	/**
+	 * Moves the actor to a specific location.<br>
+	 * This method updates the position using the coordinates from the provided {@code ILocational} object.
+	 * @param loc The destination location to move to.
+	 */
 	public void moveTo(ILocational loc)
 	{
 		moveTo(loc.getX(), loc.getY(), loc.getZ());
 	}
 	
 	/**
-	 * Move the actor to Location (x,y,z) server side AND client side by sending Server->Client packet MoveToLocation <i>(broadcast)</i>.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
-	 * @param x
-	 * @param y
-	 * @param z
+	 * Moves the actor to a specific set of coordinates.<br>
+	 * This method checks if movement is enabled before updating the position.<br>
+	 * If movement is disabled, it triggers a failed action notification.
+	 * @param x The target x coordinate.
+	 * @param y The target y coordinate.
+	 * @param z The target z coordinate.
 	 */
 	protected void moveTo(int x, int y, int z)
 	{
@@ -310,9 +332,10 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation <i>(broadcast)</i>.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
-	 * @param loc
+	 * Stops the movement of the {@code Creature}.<br>
+	 * This method checks if the actor is currently moving before stopping it.<br>
+	 * It also resets the {@code clientMovingToPawnOffset} to {@code 0}.
+	 * @param loc The {@code Location} where the movement should stop.
 	 */
 	public void clientStopMoving(Location loc)
 	{
@@ -326,7 +349,9 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Client has already arrived to target, no need to force StopMove packet.
+	 * This method is called when the client stops moving.<br>
+	 * It resets the {@code _clientMovingToPawnOffset} value to {@code 0}.<br>
+	 * It sends a {@code StopMove} packet to the {@code _actor} if an offset was active.
 	 */
 	protected void clientStoppedMoving()
 	{
@@ -337,19 +362,31 @@ public abstract class AbstractAI
 		}
 	}
 	
+	/**
+	 * Checks if the entity is currently in an auto-attack state.<br>
+	 * This returns {@code true} if auto-attacking is active.<br>
+	 * It returns {@code false} otherwise.
+	 * @return The current auto-attack status as a {@code boolean}.
+	 */
 	public boolean isAutoAttacking()
 	{
 		return _clientAutoAttacking;
 	}
 	
+	/**
+	 * Sets whether the actor is currently in an auto-attacking state.<br>
+	 * If the actor is a {@code Summon}, this value is also applied to its owner.
+	 * @param isAutoAttacking The new status for auto-attacking. Use {@code true} to enable and {@code false} to disable.
+	 */
 	public void setAutoAttacking(boolean isAutoAttacking)
 	{
 		if (_actor.isSummon())
 		{
 			final Summon summon = _actor.asSummon();
-			if (summon.getOwner() != null)
+			final Player owner = summon.getOwner();
+			if (owner != null)
 			{
-				summon.getOwner().getAI().setAutoAttacking(isAutoAttacking);
+				owner.getAI().setAutoAttacking(isAutoAttacking);
 			}
 			return;
 		}
@@ -358,8 +395,10 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Start the actor Auto Attack client side by sending Server->Client packet AutoAttackStart <i>(broadcast)</i>.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
+	 * Starts the auto-attack state for the actor.<br>
+	 * This method checks if the actor is allowed to enter combat.<br>
+	 * It handles special logic for summons and players with pets.<br>
+	 * Finally, it broadcasts the {@code AutoAttackStart} packet and updates the internal state.
 	 */
 	public void clientStartAutoAttack()
 	{
@@ -372,23 +411,25 @@ public abstract class AbstractAI
 		if (_actor.isSummon())
 		{
 			final Summon summon = _actor.asSummon();
-			if (summon.getOwner() != null)
+			final Player owner = summon.getOwner();
+			if (owner != null)
 			{
-				summon.getOwner().getAI().clientStartAutoAttack();
+				owner.getAI().clientStartAutoAttack();
 			}
 			return;
 		}
 		
 		if (!_clientAutoAttacking)
 		{
-			if (_actor.isPlayer())
+			if (_actor.isPlayer() && _actor.hasSummon())
 			{
-				final Player player = _actor.asPlayer();
-				if (player.hasSummon())
+				final Summon pet = _actor.getPet();
+				if (pet != null)
 				{
-					final Summon summon = player.getSummon();
-					summon.broadcastPacket(new AutoAttackStart(summon.getObjectId()));
+					pet.broadcastPacket(new AutoAttackStart(pet.getObjectId()));
 				}
+				
+				_actor.getServitors().values().forEach(s -> s.broadcastPacket(new AutoAttackStart(s.getObjectId())));
 			}
 			
 			// Send a Server->Client packet AutoAttackStart to the actor and all Player in its known players.
@@ -400,17 +441,20 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop <i>(broadcast)</i>.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
+	 * Stops the auto-attack state for the actor.<br>
+	 * If the actor is a {@code Summon}, it stops the auto-attack for its owner.<br>
+	 * For players, it ensures an attack stance task is active if they are currently attacking.<br>
+	 * For other creatures, it broadcasts an {@code AutoAttackStop} packet and sets {@code _clientAutoAttacking} to {@code false}.
 	 */
 	public void clientStopAutoAttack()
 	{
 		if (_actor.isSummon())
 		{
 			final Summon summon = _actor.asSummon();
-			if (summon.getOwner() != null)
+			final Player owner = summon.getOwner();
+			if (owner != null)
 			{
-				summon.getOwner().getAI().clientStopAutoAttack();
+				owner.getAI().clientStopAutoAttack();
 			}
 			return;
 		}
@@ -429,14 +473,21 @@ public abstract class AbstractAI
 		}
 	}
 	
+	/**
+	 * Retrieves the current offset value for moving to a pawn.<br>
+	 * This value is used when the client moves toward a {@code WorldObject}.
+	 * @return the integer offset value.
+	 */
 	public int getClientMovingToPawnOffset()
 	{
 		return _clientMovingToPawnOffset;
 	}
 	
 	/**
-	 * Kill the actor client side by sending Server->Client packet AutoAttackStop, StopMove/StopRotation, Die <i>(broadcast)</i>.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
+	 * Notifies the client that the actor has died.<br>
+	 * This method sends a {@code Die} packet to the actor and nearby players.<br>
+	 * It also resets the AI state by clearing targets and intentions.<br>
+	 * Finally, it cancels any active follow tasks.
 	 */
 	protected void clientNotifyDead()
 	{
@@ -447,16 +498,16 @@ public abstract class AbstractAI
 		_intention = Intention.IDLE;
 		_target = null;
 		_castTarget = null;
-		_attackTarget = null;
 		
 		// Cancel the follow task if necessary.
 		stopFollow();
 	}
 	
 	/**
-	 * Update the state of this actor client side by sending Server->Client packet MoveToPawn/MoveToLocation and AutoAttackStart to the Player player.<br>
-	 * <font color=#FF0000><b><u>Caution</u>: Low level function, used by AI subclasses</b></font>
-	 * @param player The PlayerIstance to notify with state of this Creature
+	 * Sends the current movement state of this AI to a specific player.<br>
+	 * This method checks if the actor is visible and moving.<br>
+	 * It sends either a {@code MoveToPawn} or {@code MoveToLocation} packet based on the follow status.
+	 * @param player The {@code Player} who will receive the state update.
 	 */
 	public void describeStateToPlayer(Player player)
 	{
@@ -465,7 +516,7 @@ public abstract class AbstractAI
 			if ((_clientMovingToPawnOffset != 0) && isFollowing())
 			{
 				// Send a Server->Client packet MoveToPawn to the actor and all Player in its known players.
-				player.sendPacket(new MoveToPawn(_actor, _followTarget, _clientMovingToPawnOffset));
+				player.sendPacket(new MoveToPawn(_actor, _target, _clientMovingToPawnOffset));
 			}
 			else
 			{
@@ -475,14 +526,22 @@ public abstract class AbstractAI
 		}
 	}
 	
+	/**
+	 * Checks if the AI is currently in a following state.<br>
+	 * It returns {@code true} if there is a valid target and the intention is set to follow.<br>
+	 * It also checks the status of the {@code CreatureFollowTaskManager}.
+	 * @return {@code true} if the actor is following, {@code false} otherwise.
+	 */
 	public boolean isFollowing()
 	{
-		return (_followTarget != null) && _followTarget.isCreature() && ((_intention == Intention.FOLLOW) || CreatureFollowTaskManager.getInstance().isFollowing(_actor));
+		return (_target != null) && _target.isCreature() && ((_intention == Intention.FOLLOW) || CreatureFollowTaskManager.getInstance().isFollowing(_actor));
 	}
 	
 	/**
-	 * Create and Launch an AI Follow Task to execute every 1s.
-	 * @param target The Creature to follow
+	 * Starts the AI to follow a specific creature.<br>
+	 * This method initiates the following behavior for the {@code Creature}.<br>
+	 * It uses a default range of -1.
+	 * @param target The {@code Creature} that should be followed.
 	 */
 	public void startFollow(Creature target)
 	{
@@ -490,14 +549,16 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Create and Launch an AI Follow Task to execute every 0.5s, following at specified range.
-	 * @param target The Creature to follow
-	 * @param range
+	 * Starts the AI to follow a specific target.<br>
+	 * This method stops any current following behavior before starting the new one.<br>
+	 * It determines whether to use normal or attack follow based on the provided range.
+	 * @param target The {@code Creature} that the actor should follow.
+	 * @param range The distance for following. Use -1 for normal follow mode.
 	 */
 	public void startFollow(Creature target, int range)
 	{
 		stopFollow();
-		_followTarget = target;
+		setTarget(target);
 		if (range == -1)
 		{
 			CreatureFollowTaskManager.getInstance().addNormalFollow(_actor, range);
@@ -509,57 +570,68 @@ public abstract class AbstractAI
 	}
 	
 	/**
-	 * Stop an AI Follow Task.
+	 * Stops the current following behavior.<br>
+	 * This method removes the {@code _actor} from the {@code CreatureFollowTaskManager}.
 	 */
 	public void stopFollow()
 	{
 		CreatureFollowTaskManager.getInstance().remove(_actor);
-		_followTarget = null;
 	}
 	
-	public Creature getFollowTarget()
-	{
-		return _followTarget;
-	}
-	
-	protected WorldObject getTarget()
-	{
-		return _target;
-	}
-	
-	protected void setTarget(WorldObject target)
+	/**
+	 * Sets the current target for this AI.<br>
+	 * This updates the {@code _target} field with the provided object.
+	 * @param target The {@code WorldObject} to be set as the new target.
+	 */
+	public void setTarget(WorldObject target)
 	{
 		_target = target;
 	}
 	
-	protected void setCastTarget(Creature target)
+	/**
+	 * Retrieves the current target of this AI.<br>
+	 * Returns {@code null} if there is no active target.
+	 * @return The {@code WorldObject} currently being targeted.
+	 */
+	public WorldObject getTarget()
+	{
+		return _target;
+	}
+	
+	/**
+	 * Sets the specific object that this AI will cast a skill at.<br>
+	 * This updates the internal {@code _castTarget} variable.
+	 * @param target The {@code WorldObject} to be used as the casting goal.
+	 */
+	protected void setCastTarget(WorldObject target)
 	{
 		_castTarget = target;
 	}
 	
-	public Creature getCastTarget()
+	/**
+	 * Retrieves the current object being targeted for a cast.<br>
+	 * This is used to identify what the AI is currently aiming at.
+	 * @return the {@code WorldObject} that is currently targeted, or {@code null} if no target exists.
+	 */
+	public WorldObject getCastTarget()
 	{
 		return _castTarget;
 	}
 	
-	protected void setAttackTarget(Creature target)
-	{
-		_attackTarget = target;
-	}
-	
-	public Creature getAttackTarget()
-	{
-		return _attackTarget;
-	}
-	
 	/**
-	 * Stop all Ai tasks and futures.
+	 * Stops the current AI task for the actor.<br>
+	 * This method calls {@code stopFollow()} to cancel any active following behavior.
 	 */
 	public void stopAITask()
 	{
 		stopFollow();
 	}
 	
+	/**
+	 * Returns a string representation of the AI.<br>
+	 * This includes the name of the associated {@code Creature}.
+	 * @return A string starting with {@code Actor:} followed by the actor's name.
+	 */
 	@Override
 	public String toString()
 	{

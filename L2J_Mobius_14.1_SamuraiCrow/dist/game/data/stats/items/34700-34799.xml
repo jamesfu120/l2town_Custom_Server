@@ -728,6 +728,10 @@
 		</stats>
 		<skills>
 			<skill id="36039" level="1" /> <!-- 7th Anniversary Event Shirt: Base Effect -->
+			<skill id="36040" level="1" type="ON_ENCHANT" type_value="1" /> <!-- 7th Anniversary Event Shirt: Enchant Effect -->
+			<skill id="36136" level="1" type="ON_ENCHANT" type_value="4" /> <!-- 7th Anniversary Event Shirt: Enchant Effect - Stats -->
+			<skill id="21236" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Power Shirt: Blessed Escape Power -->
+			<skill id="21237" level="1" type="ON_ENCHANT" type_value="9" /> <!-- Power Shirt: Invincibility -->
 		</skills>
 	</item>
 	<item id="34733" name="Pa'agrio's Box" type="EtcItem">
@@ -917,6 +921,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13375" level="1" /> <!-- Summon Agathion - XP Bottle -->
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
@@ -1075,6 +1080,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34743" min="1" max="1" chance="100" /> <!-- Agathion - XP Bottle (10-hour) -->
 		</capsuled_items>
@@ -1366,6 +1372,9 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36050" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Fire Resistance -->
+			<skill id="9367" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Pa'agrio's Help -->
+			<skill id="9367" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Pa'agrio's Help -->
 		</skills>
 	</item>
 	<item id="34771" name="Sayha's Shirt" additionalName="Event" type="Armor">
@@ -1387,6 +1396,10 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36053" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Wind Resistance -->
+			<skill id="9371" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Sayha's Portal -->
+			<skill id="9373" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Sayha's Help -->
+			<skill id="9373" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Sayha's Help -->
 		</skills>
 	</item>
 	<item id="34772" name="Eva's Shirt" additionalName="Event" type="Armor">
@@ -1408,6 +1421,9 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36056" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Water Resistance -->
+			<skill id="9365" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Eva's Help -->
+			<skill id="9365" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Eva's Help -->
 		</skills>
 	</item>
 	<item id="34773" name="Maphr's Shirt" additionalName="Event" type="Armor">
@@ -1428,6 +1444,9 @@
 		</stats>
 		<skills>
 			<skill id="21326" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Elemental Shirt: Enchant Effect -->
+			<skill id="36059" level="1" type="ON_ENCHANT" type_value="3" /> <!-- 8th Anniversary Event Shirt: Enchant Effect - Earth Resistance -->
+			<skill id="9369" level="1" type="ON_ENCHANT" type_value="7" /> <!-- Power of Maphr -->
+			<skill id="9369" level="2" type="ON_ENCHANT" type_value="8" /> <!-- Power of Maphr -->
 		</skills>
 	</item>
 	<item id="34774" name="Scroll of Blessing (R1-grade)" additionalName="Event" type="EtcItem">
@@ -1541,6 +1560,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9398" level="1" /> <!-- Blessed Scroll of Resurrection -->
 		</skills>

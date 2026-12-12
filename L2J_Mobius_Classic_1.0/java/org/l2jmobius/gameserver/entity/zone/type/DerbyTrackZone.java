@@ -21,16 +21,28 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * The Monster Derby Track Zone
+ * Represents the specific zone type for the Monster Derby track.<br>
+ * This class defines the behavior and properties unique to this racing area.
  * @author durgus
  */
 public class DerbyTrackZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of {@code DerbyTrackZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public DerbyTrackZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It checks if the creature is playable.<br>
+	 * If it is, the creature's inside zone status is updated to {@code true}.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -40,6 +52,11 @@ public class DerbyTrackZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the zone status for playable characters.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

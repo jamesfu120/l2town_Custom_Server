@@ -26,16 +26,24 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.TerritoryWarManager;
+import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a territory ward object used in the territory war system.<br>
+ * This entity acts as a physical marker or objective within a contested area.<br>
+ * It inherits from {@code Attackable} to allow interaction and combat mechanics.
+ */
 public class TerritoryWard extends Attackable
 {
 	/**
-	 * Creates territory ward.
-	 * @param template the territory ward NPC template
+	 * Creates a new instance of a {@code TerritoryWard}.<br>
+	 * This constructor initializes the ward using the provided template.<br>
+	 * It also disables the core AI for this entity.
+	 * @param template The {@code NpcTemplate} used to create the ward.
 	 */
 	public TerritoryWard(NpcTemplate template)
 	{
@@ -44,6 +52,14 @@ public class TerritoryWard extends Attackable
 		disableCoreAI(true);
 	}
 	
+	/**
+	 * Checks if the ward can be attacked by a specific creature.<br>
+	 * It verifies if the target is invulnerable or in an inactive zone.<br>
+	 * It also checks if the attacker is a player on the correct siege side.<br>
+	 * Finally, it ensures the attacker is not an ally of the residence.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the ward can be attacked, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
@@ -52,7 +68,8 @@ public class TerritoryWard extends Attackable
 			return false;
 		}
 		
-		if ((getCastle() == null) || !getCastle().getZone().isActive())
+		final Castle castle = getCastle();
+		if ((castle == null) || !castle.getZone().isActive())
 		{
 			return false;
 		}
@@ -68,7 +85,7 @@ public class TerritoryWard extends Attackable
 			return false;
 		}
 		
-		if (TerritoryWarManager.getInstance().isAllyField(actingPlayer, getCastle().getResidenceId()))
+		if (TerritoryWarManager.getInstance().isAllyField(actingPlayer, castle.getResidenceId()))
 		{
 			return false;
 		}
@@ -76,12 +93,22 @@ public class TerritoryWard extends Attackable
 		return true;
 	}
 	
+	/**
+	 * Checks if this entity uses random animations.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity has random animations, otherwise {@code false}.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{
 		return false;
 	}
 	
+	/**
+	 * This method is called when the {@code TerritoryWard} instance is first created.<br>
+	 * It performs initial setup logic for the ward.<br>
+	 * It checks if the ward was spawned inside a valid castle zone.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -93,6 +120,16 @@ public class TerritoryWard extends Attackable
 		}
 	}
 	
+	/**
+	 * Reduces the current health of this ward based on incoming damage.<br>
+	 * This method includes specific checks for Territory War conditions.<br>
+	 * It ensures that only valid players from opposing sides can deal damage.
+	 * @param damage The amount of damage to subtract from the health.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param awake Whether the target is currently awake.
+	 * @param isDOT Whether the damage is from a Damage Over Time effect.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void reduceCurrentHp(double damage, Creature attacker, boolean awake, boolean isDOT, Skill skill)
 	{
@@ -117,12 +154,13 @@ public class TerritoryWard extends Attackable
 			return;
 		}
 		
-		if (getCastle() == null)
+		final Castle castle = getCastle();
+		if (castle == null)
 		{
 			return;
 		}
 		
-		if (TerritoryWarManager.getInstance().isAllyField(actingPlayer, getCastle().getResidenceId()))
+		if (TerritoryWarManager.getInstance().isAllyField(actingPlayer, castle.getResidenceId()))
 		{
 			return;
 		}
@@ -130,12 +168,27 @@ public class TerritoryWard extends Attackable
 		super.reduceCurrentHp(damage, attacker, awake, isDOT, skill);
 	}
 	
+	/**
+	 * Reduces the current health of this entity based on a Damage Over Time (DOT) effect.<br>
+	 * This method checks if the damage should be applied to the ward.<br>
+	 * Note that wards are currently immune to DOT effects.
+	 * @param i The amount of damage to subtract from the health.
+	 * @param attacker The {@code Creature} who initiated the attack.
+	 * @param skill The {@code Skill} being used to deal the damage.
+	 */
 	@Override
 	public void reduceCurrentHpByDOT(double i, Creature attacker, Skill skill)
 	{
 		// Wards can't be damaged by DOTs.
 	}
 	
+	/**
+	 * Handles the logic when this ward is destroyed.<br>
+	 * It checks if a territory war is active before processing death.<br>
+	 * If a {@code Player} kills it, special rewards or respawns occur.
+	 * @param killer The {@code Creature} that killed the ward.
+	 * @return {@code true} if the ward died successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -145,16 +198,17 @@ public class TerritoryWard extends Attackable
 			return false;
 		}
 		
+		final int id = getId();
 		if (killer.isPlayer())
 		{
 			final Player player = killer.asPlayer();
 			if ((player.getSiegeSide() > 0) && !player.isCombatFlagEquipped())
 			{
-				player.addItem(ItemProcessType.PICKUP, getId() - 23012, 1, null, false);
+				player.addItem(ItemProcessType.PICKUP, id - 23012, 1, null, false);
 			}
 			else
 			{
-				TerritoryWarManager.getInstance().getTerritoryWard(getId() - 36491).spawnMe();
+				TerritoryWarManager.getInstance().getTerritoryWard(id - 36491).spawnMe();
 			}
 			
 			final SystemMessage sm = new SystemMessage(SystemMessageId.THE_S1_WARD_HAS_BEEN_DESTROYED_C2_NOW_HAS_THE_TERRITORY_WARD);
@@ -164,19 +218,31 @@ public class TerritoryWard extends Attackable
 		}
 		else
 		{
-			TerritoryWarManager.getInstance().getTerritoryWard(getId() - 36491).spawnMe();
+			TerritoryWarManager.getInstance().getTerritoryWard(id - 36491).spawnMe();
 		}
 		
 		decayMe();
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} is forced to attack this ward.<br>
+	 * This method triggers the standard action sequence for the player.
+	 * @param player The {@code Player} who is performing the forced attack.
+	 */
 	@Override
 	public void onForcedAttack(Player player)
 	{
 		onAction(player);
 	}
 	
+	/**
+	 * Handles actions performed by a {@code Player} on this ward.<br>
+	 * It sets the ward as the target if it is not already targeted.<br>
+	 * If the player interacts, it triggers an attack intention based on distance and reachability.
+	 * @param player The {@code Player} performing the action.
+	 * @param interact A boolean indicating if the player is interacting with the ward.
+	 */
 	@Override
 	public void onAction(Player player, boolean interact)
 	{

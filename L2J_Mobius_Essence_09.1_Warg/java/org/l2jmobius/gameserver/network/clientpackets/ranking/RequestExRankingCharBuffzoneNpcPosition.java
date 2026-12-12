@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingBuffZoneN
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingBuffZoneNpcPosition;
 
 /**
+ * This packet is sent by the client to request the positions of NPCs within an Ex Ranking Character Buff Zone.<br>
+ * It allows the client to update the visual locations of these entities on the user's screen.
  * @author Serenitty
  */
 public class RequestExRankingCharBuffzoneNpcPosition extends ClientPacket

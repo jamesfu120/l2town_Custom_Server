@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00626_ADarkTwilight;
 
@@ -24,12 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * A Dark Twilight (626)<br>
- * Original Jython script by disKret.
- * @author Citizen
+ * A Dark Twilight (626)
+ * @author Mobius
  */
 public class Q00626_ADarkTwilight extends Quest
 {
@@ -63,11 +65,6 @@ public class Q00626_ADarkTwilight extends Quest
 	private static final int MIN_LEVEL_REQUIRED = 60;
 	private static final int ITEMS_COUNT_REQUIRED = 300;
 	
-	// Rewards
-	private static final int ADENA_COUNT = 100000;
-	private static final int XP_COUNT = 162773;
-	private static final int SP_COUNT = 12500;
-	
 	public Q00626_ADarkTwilight()
 	{
 		super(626);
@@ -95,29 +92,34 @@ public class Q00626_ADarkTwilight extends Quest
 			}
 			case "31517-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL_REQUIRED))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "Exp":
 			{
-				if (getQuestItemsCount(player, BLOOD_OF_SAINT) < ITEMS_COUNT_REQUIRED)
+				if (!qs.isStarted() || (getQuestItemsCount(player, BLOOD_OF_SAINT) < ITEMS_COUNT_REQUIRED))
 				{
 					return "31517-06.html";
 				}
 				
-				addExpAndSp(player, XP_COUNT, SP_COUNT);
+				addExpAndSp(player, 162773, 12500);
 				qs.exitQuest(true, true);
 				htmltext = "31517-07.html";
 				break;
 			}
 			case "Adena":
 			{
-				if (getQuestItemsCount(player, BLOOD_OF_SAINT) < ITEMS_COUNT_REQUIRED)
+				if (!qs.isStarted() || (getQuestItemsCount(player, BLOOD_OF_SAINT) < ITEMS_COUNT_REQUIRED))
 				{
 					return "31517-06.html";
 				}
 				
-				giveAdena(player, ADENA_COUNT, true);
+				giveAdena(player, 100000, true);
 				qs.exitQuest(true, true);
 				htmltext = "31517-07.html";
 				break;
@@ -133,55 +135,42 @@ public class Q00626_ADarkTwilight extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(killer, 1);
-		if ((partyMember != null) && (getRandom(1000) < MONSTERS.get(npc.getId())))
-		{
-			giveItems(partyMember, BLOOD_OF_SAINT, 1);
-			if (getQuestItemsCount(partyMember, BLOOD_OF_SAINT) < ITEMS_COUNT_REQUIRED)
-			{
-				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-			else
-			{
-				final QuestState qs = getQuestState(partyMember, false);
-				qs.setCond(2, true);
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL_REQUIRED) ? "31517-01.htm" : "31517-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "31517-03.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "31517-04.html";
-						break;
-					}
-				}
-				break;
-			}
+			htmltext = (player.getLevel() >= MIN_LEVEL_REQUIRED) ? "31517-01.htm" : "31517-00.htm";
+		}
+		else if (qs.isCond(1))
+		{
+			htmltext = "31517-03.html";
+		}
+		else if (qs.isCond(2))
+		{
+			htmltext = "31517-04.html";
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final Player partyMember = getRandomPartyMember(killer, 1);
+		if ((partyMember == null) || (getRandom(1000) >= MONSTERS.get(npc.getId())))
+		{
+			return;
+		}
+		
+		giveItems(partyMember, BLOOD_OF_SAINT, 1);
+		if (getQuestItemsCount(partyMember, BLOOD_OF_SAINT) < ITEMS_COUNT_REQUIRED)
+		{
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
+		}
+		
+		getQuestState(partyMember, false).setCond(2, true);
 	}
 }

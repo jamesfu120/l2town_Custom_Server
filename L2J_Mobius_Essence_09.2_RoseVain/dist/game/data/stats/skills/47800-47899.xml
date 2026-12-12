@@ -136,9 +136,9 @@
 			<value level="7">69</value>
 			<value level="8">70</value>
 			<value level="9">74</value>
-			<value level="10">76</value>
-			<value level="11">78</value>
-			<value level="12">80</value>
+			<value level="10">75</value>
+			<value level="11">76</value>
+			<value level="12">77</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
@@ -420,10 +420,10 @@
 			<value level="9">69</value>
 			<value level="10">70</value>
 			<value level="11">72</value>
-			<value level="12">74</value>
-			<value level="13">76</value>
-			<value level="14">78</value>
-			<value level="15">80</value>
+			<value level="12">73</value>
+			<value level="13">74</value>
+			<value level="14">75</value>
+			<value level="15">76</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>10000</reuseDelay>
@@ -777,6 +777,13 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-1600</effectPoint>
 		<hitTime>1200</hitTime>
+		<itemConsumeCount>
+			<value fromLevel="1" toLevel="1">0</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
 		<mpConsume>120</mpConsume>
@@ -821,7 +828,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>0</distance>
@@ -1306,6 +1313,7 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<reuseDelay>1900</reuseDelay>
 		<trait>INFECTION</trait>

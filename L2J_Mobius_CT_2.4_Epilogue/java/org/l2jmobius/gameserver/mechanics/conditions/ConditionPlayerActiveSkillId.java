@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerActiveSkillId.
+ * Checks if a player is currently using a specific skill ID.<br>
+ * This condition verifies that the {@code Skill} being executed matches the required identifier.
  * @author DrHouse
  */
 public class ConditionPlayerActiveSkillId extends Condition
@@ -30,8 +31,9 @@ public class ConditionPlayerActiveSkillId extends Condition
 	private final int _skillLevel;
 	
 	/**
-	 * Instantiates a new condition player active skill id.
-	 * @param skillId the skill id
+	 * Creates a new condition based on an active skill ID.<br>
+	 * This constructor sets the {@code _skillLevel} to -1 by default.
+	 * @param skillId The unique identifier for the skill.
 	 */
 	public ConditionPlayerActiveSkillId(int skillId)
 	{
@@ -40,9 +42,10 @@ public class ConditionPlayerActiveSkillId extends Condition
 	}
 	
 	/**
-	 * Instantiates a new condition player active skill id.
-	 * @param skillId the skill id
-	 * @param skillLevel the skill level
+	 * Creates a new condition to check for a specific active skill.<br>
+	 * This constructor sets both the required skill ID and its level.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The required level of the skill.
 	 */
 	public ConditionPlayerActiveSkillId(int skillId, int skillLevel)
 	{
@@ -50,6 +53,15 @@ public class ConditionPlayerActiveSkillId extends Condition
 		_skillLevel = skillLevel;
 	}
 	
+	/**
+	 * Checks if the {@code effector} knows a specific skill.<br>
+	 * It verifies if the skill level meets the required criteria.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being checked.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

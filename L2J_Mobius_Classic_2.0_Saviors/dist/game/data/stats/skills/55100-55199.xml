@@ -1701,6 +1701,16 @@
 	<skill id="55142" toLevel="1" name="MP Potion">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="ManaHealPercent">
+				<power>15</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="55143" toLevel="1" name="Elite Fishing Rod of Golden Mermaid">
 		<!-- Upon fishing, XP/SP bonus +50%. -->

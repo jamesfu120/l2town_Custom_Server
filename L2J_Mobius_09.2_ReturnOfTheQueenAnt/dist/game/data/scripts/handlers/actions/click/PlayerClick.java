@@ -27,26 +27,22 @@ import org.l2jmobius.gameserver.handler.IActionClickHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles the logic for when a {@code Player} clicks on an object in the game world.<br>
+ * This class processes interactions between players and {@code WorldObject} entities.
+ */
 public class PlayerClick implements IActionClickHandler
 {
 	private static final int CURSED_WEAPON_VICTIM_MIN_LEVEL = 21;
 	
 	/**
-	 * Manage actions when a player click on this Player.<br>
-	 * <br>
-	 * <b><u>Actions on first click on the Player (Select it)</u>:</b><br>
-	 * <li>Set the target of the player</li>
-	 * <li>Send a Server->Client packet MyTargetSelected to the player (display the select window)</li><br>
-	 * <br>
-	 * <b><u>Actions on second click on the Player (Follow it/Attack it/Intercat with it)</u>:</b><br>
-	 * <li>Send a Server->Client packet MyTargetSelected to the player (display the select window)</li>
-	 * <li>If target Player has a Private Store, notify the player AI with INTERACT</li>
-	 * <li>If target Player is autoAttackable, notify the player AI with ATTACK</li>
-	 * <li>If target Player is NOT autoAttackable, notify the player AI with FOLLOW</li><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b><br>
-	 * <li>Client packet : Action, AttackRequest</li><br>
-	 * @param player The player that start an action on target Player
+	 * Handles the logic when a {@code Player} interacts with another object.<br>
+	 * This method checks for control blocks and target locks before processing actions.<br>
+	 * It determines whether to set a new target, initiate an attack, or follow the target.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction is a secondary click.
+	 * @return {@code true} if the action was processed successfully, otherwise {@code false}.
 	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
@@ -112,6 +108,11 @@ public class PlayerClick implements IActionClickHandler
 		return true;
 	}
 	
+	/**
+	 * Returns the type of instance for this action.<br>
+	 * This method identifies the entity as a {@code Player}.
+	 * @return the {@code InstanceType} of the current object.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

@@ -1073,6 +1073,9 @@
 		<set name="time" val="1440" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="20760" name="Rudolph Necklace (Event)" type="EtcItem">

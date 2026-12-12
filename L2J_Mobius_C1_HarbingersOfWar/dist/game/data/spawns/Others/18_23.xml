@@ -1,177 +1,1631 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="party_t18_23_001">
+		<territories>
+			<territory name="party_t18_23_001" minZ="-4392" maxZ="-3992">
+				<node x="-36195" y="174512" />
+				<node x="-34330" y="173666" />
+				<node x="-33620" y="175116" />
+				<node x="-35788" y="175124" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_002">
+		<territories>
+			<territory name="party_t18_23_002" minZ="-4078" maxZ="-3678">
+				<node x="-37951" y="177582" />
+				<node x="-37347" y="175760" />
+				<node x="-36491" y="176582" />
+				<node x="-37583" y="178367" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_003">
+		<territories>
+			<territory name="party_t18_23_003" minZ="-4076" maxZ="-3676">
+				<node x="-40628" y="179447" />
+				<node x="-40104" y="178599" />
+				<node x="-38846" y="179125" />
+				<node x="-39541" y="180478" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_004">
+		<territories>
+			<territory name="party_t18_23_004" minZ="-4403" maxZ="-4003">
+				<node x="-37623" y="180025" />
+				<node x="-36004" y="178952" />
+				<node x="-35009" y="181045" />
+				<node x="-37095" y="181400" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_005">
+		<territories>
+			<territory name="party_t18_23_005" minZ="-4029" maxZ="-3629">
+				<node x="-38553" y="182674" />
+				<node x="-36458" y="182714" />
+				<node x="-36074" y="184539" />
+				<node x="-38203" y="183966" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_006">
+		<territories>
+			<territory name="party_t18_23_006" minZ="-4392" maxZ="-3992">
+				<node x="-34030" y="182184" />
+				<node x="-33007" y="181313" />
+				<node x="-32992" y="184192" />
+				<node x="-33651" y="183624" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_007">
+		<territories>
+			<territory name="party_t18_23_007" minZ="-3717" maxZ="-3317">
+				<node x="-37772" y="188949" />
+				<node x="-36327" y="188289" />
+				<node x="-34449" y="189665" />
+				<node x="-35543" y="191743" />
+				<node x="-38051" y="191389" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t18_23_008">
+		<territories>
+			<territory name="party_t18_23_008" minZ="-3702" maxZ="-3302">
+				<node x="-43838" y="185978" />
+				<node x="-42111" y="186131" />
+				<node x="-41924" y="187464" />
+				<node x="-43669" y="187153" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="300sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="gludio_t18_23_001">
+		<territories>
+			<territory name="gludio_t18_23_001" minZ="-3888" maxZ="-3488">
+				<node x="-65456" y="163888" />
+				<node x="-60100" y="163888" />
+				<node x="-60476" y="165024" />
+				<node x="-64440" y="166144" />
+			</territory>
+		</territories>
+		<npc id="20310" count="2" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20043" count="2" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_002">
+		<territories>
+			<territory name="gludio_t18_23_002" minZ="-3812" maxZ="-3212">
+				<node x="-65416" y="165616" />
+				<node x="-63584" y="166168" />
+				<node x="-64260" y="169548" />
+				<node x="-65444" y="170076" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20043" count="2" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20059" count="1" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_003">
+		<territories>
+			<territory name="gludio_t18_23_003" minZ="-3800" maxZ="-3400">
+				<node x="-65404" y="170144" />
+				<node x="-64144" y="169680" />
+				<node x="-62652" y="173456" />
+				<node x="-65336" y="174528" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20043" count="2" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_004">
+		<territories>
+			<territory name="gludio_t18_23_004" minZ="-3764" maxZ="-3114">
+				<node x="-65296" y="174636" />
+				<node x="-62628" y="173660" />
+				<node x="-61356" y="177096" />
+				<node x="-62132" y="180960" />
+				<node x="-65404" y="179544" />
+			</territory>
+		</territories>
+		<npc id="20310" count="4" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20043" count="5" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20055" count="5" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20059" count="4" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_005">
+		<territories>
+			<territory name="gludio_t18_23_005" minZ="-3796" maxZ="-3396">
+				<node x="-65152" y="180916" />
+				<node x="-63720" y="182008" />
+				<node x="-61812" y="184636" />
+				<node x="-63588" y="187752" />
+				<node x="-65224" y="186256" />
+			</territory>
+		</territories>
+		<npc id="20310" count="2" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_006">
+		<territories>
+			<territory name="gludio_t18_23_006" minZ="-3692" maxZ="-3092">
+				<node x="-61652" y="184796" />
+				<node x="-58664" y="186388" />
+				<node x="-57620" y="187952" />
+				<node x="-57144" y="189308" />
+				<node x="-57764" y="190808" />
+				<node x="-63148" y="187272" />
+			</territory>
+		</territories>
+		<npc id="20310" count="3" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="5" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="4" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_007">
+		<territories>
+			<territory name="gludio_t18_23_007" minZ="-3728" maxZ="-3328">
+				<node x="-63496" y="188240" />
+				<node x="-58908" y="191868" />
+				<node x="-60076" y="192604" />
+				<node x="-62784" y="191324" />
+				<node x="-63480" y="189964" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_008">
+		<territories>
+			<territory name="gludio_t18_23_008" minZ="-3764" maxZ="-3364">
+				<node x="-58108" y="192104" />
+				<node x="-55848" y="190660" />
+				<node x="-53816" y="192908" />
+				<node x="-55088" y="193536" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_009">
+		<territories>
+			<territory name="gludio_t18_23_009" minZ="-3844" maxZ="-3444">
+				<node x="-55056" y="193592" />
+				<node x="-53788" y="192932" />
+				<node x="-51396" y="196364" />
+				<node x="-52800" y="196280" />
+			</territory>
+		</territories>
+		<npc id="20310" count="1" respawnTime="35sec" /> <!-- Brown Bear -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_010">
+		<territories>
+			<territory name="gludio_t18_23_010" minZ="-3024" maxZ="-2624">
+				<node x="-57156" y="163900" />
+				<node x="-53760" y="163908" />
+				<node x="-54524" y="164860" />
+				<node x="-55660" y="164884" />
+			</territory>
+		</territories>
+		<npc id="20359" count="1" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_011">
+		<territories>
+			<territory name="gludio_t18_23_011" minZ="-3260" maxZ="-2760">
+				<node x="-53736" y="163888" />
+				<node x="-50840" y="163888" />
+				<node x="-51680" y="164804" />
+				<node x="-54168" y="164456" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_012">
+		<territories>
+			<territory name="gludio_t18_23_012" minZ="-3024" maxZ="-2624">
+				<node x="-50764" y="163908" />
+				<node x="-46156" y="163908" />
+				<node x="-47644" y="164848" />
+				<node x="-50920" y="164116" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_013">
+		<territories>
+			<territory name="gludio_t18_23_013" minZ="-2964" maxZ="-2164">
+				<node x="-46064" y="163908" />
+				<node x="-40764" y="163948" />
+				<node x="-41656" y="164880" />
+				<node x="-45920" y="164820" />
+			</territory>
+		</territories>
+		<npc id="20359" count="1" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_014">
+		<territories>
+			<territory name="gludio_t18_23_014" minZ="-3164" maxZ="-2364">
+				<node x="-39292" y="163948" />
+				<node x="-36520" y="163940" />
+				<node x="-38452" y="167056" />
+				<node x="-39264" y="165392" />
+			</territory>
+		</territories>
+		<npc id="20359" count="6" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="6" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_015">
+		<territories>
+			<territory name="gludio_t18_23_015" minZ="-3032" maxZ="-2532">
+				<node x="-36552" y="163944" />
+				<node x="-33016" y="163968" />
+				<node x="-33032" y="164592" />
+				<node x="-36916" y="164652" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_016">
+		<territories>
+			<territory name="gludio_t18_23_016" minZ="-3416" maxZ="-2716">
+				<node x="-36976" y="164796" />
+				<node x="-35240" y="164976" />
+				<node x="-34100" y="166808" />
+				<node x="-36196" y="167884" />
+				<node x="-37544" y="167920" />
+				<node x="-38396" y="167008" />
+			</territory>
+		</territories>
+		<npc id="20359" count="1" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_017">
+		<territories>
+			<territory name="gludio_t18_23_017" minZ="-3428" maxZ="-2928">
+				<node x="-35236" y="164976" />
+				<node x="-32968" y="164996" />
+				<node x="-32964" y="167076" />
+				<node x="-34056" y="166836" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20055" count="1" respawnTime="35sec" /> <!-- Wandering Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_018">
+		<territories>
+			<territory name="gludio_t18_23_018" minZ="-3344" maxZ="-2744">
+				<node x="-47264" y="167872" />
+				<node x="-44468" y="167108" />
+				<node x="-42460" y="169316" />
+				<node x="-43836" y="171048" />
+				<node x="-47092" y="171144" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="2" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_019">
+		<territories>
+			<territory name="gludio_t18_23_019" minZ="-3352" maxZ="-2752">
+				<node x="-39156" y="168492" />
+				<node x="-38264" y="169100" />
+				<node x="-38476" y="172376" />
+				<node x="-41628" y="173380" />
+				<node x="-43716" y="171064" />
+				<node x="-43188" y="170404" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="2" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_020">
+		<territories>
+			<territory name="gludio_t18_23_020" minZ="-3348" maxZ="-2748">
+				<node x="-47068" y="171204" />
+				<node x="-43760" y="171108" />
+				<node x="-41288" y="173788" />
+				<node x="-46104" y="174924" />
+				<node x="-47384" y="174272" />
+				<node x="-47872" y="172144" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="2" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_021">
+		<territories>
+			<territory name="gludio_t18_23_021" minZ="-3756" maxZ="-3356">
+				<node x="-63804" y="174340" />
+				<node x="-62404" y="175772" />
+				<node x="-63500" y="177536" />
+				<node x="-65080" y="175752" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_022">
+		<territories>
+			<territory name="gludio_t18_23_022" minZ="-3772" maxZ="-3372">
+				<node x="-65052" y="171976" />
+				<node x="-64448" y="171080" />
+				<node x="-63072" y="173160" />
+				<node x="-64612" y="173692" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_023">
+		<territories>
+			<territory name="gludio_t18_23_023" minZ="-3764" maxZ="-3364">
+				<node x="-64284" y="182688" />
+				<node x="-62780" y="184556" />
+				<node x="-63404" y="186308" />
+				<node x="-64792" y="185260" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_24">
+		<territories>
+			<territory name="gludio_t18_23_24" minZ="-3408" maxZ="-3008">
+				<node x="-61348" y="185940" />
+				<node x="-59716" y="186524" />
+				<node x="-60600" y="187792" />
+				<node x="-61892" y="187400" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_025">
+		<territories>
+			<territory name="gludio_t18_23_025" minZ="-3564" maxZ="-3164">
+				<node x="-59092" y="189324" />
+				<node x="-58156" y="188176" />
+				<node x="-57580" y="189584" />
+				<node x="-58188" y="190188" />
+			</territory>
+		</territories>
+		<npc id="20059" count="1" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_026">
+		<territories>
+			<territory name="gludio_t18_23_026" minZ="-3736" maxZ="-3336">
+				<node x="-63044" y="189168" />
+				<node x="-61856" y="190108" />
+				<node x="-62012" y="191240" />
+				<node x="-62960" y="190344" />
+			</territory>
+		</territories>
+		<npc id="20059" count="1" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_027">
+		<territories>
+			<territory name="gludio_t18_23_027" minZ="-3756" maxZ="-3356">
+				<node x="-61200" y="190832" />
+				<node x="-60152" y="191292" />
+				<node x="-60316" y="191976" />
+				<node x="-61684" y="191588" />
+			</territory>
+		</territories>
+		<npc id="20059" count="1" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_028">
+		<territories>
+			<territory name="gludio_t18_23_028" minZ="-3764" maxZ="-3364">
+				<node x="-57120" y="192096" />
+				<node x="-55832" y="191280" />
+				<node x="-54316" y="192820" />
+				<node x="-55460" y="192896" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_029">
+		<territories>
+			<territory name="gludio_t18_23_029" minZ="-2948" maxZ="-2548">
+				<node x="-38656" y="164288" />
+				<node x="-37432" y="164260" />
+				<node x="-38016" y="165456" />
+				<node x="-38952" y="165204" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_030">
+		<territories>
+			<territory name="gludio_t18_23_030" minZ="-3224" maxZ="-2824">
+				<node x="-37756" y="166604" />
+				<node x="-36732" y="165752" />
+				<node x="-36052" y="167244" />
+				<node x="-37220" y="167360" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_031">
+		<territories>
+			<territory name="gludio_t18_23_031" minZ="-3360" maxZ="-2860">
+				<node x="-36156" y="165264" />
+				<node x="-35408" y="165316" />
+				<node x="-34528" y="166676" />
+				<node x="-35656" y="167160" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_032">
+		<territories>
+			<territory name="gludio_t18_23_032" minZ="-3356" maxZ="-2956">
+				<node x="-34516" y="165488" />
+				<node x="-33144" y="165824" />
+				<node x="-33244" y="166784" />
+				<node x="-33884" y="166348" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t18_23_033">
+		<territories>
+			<territory name="gludio_t18_23_033" minZ="-3332" maxZ="-2932">
+				<node x="-46320" y="168608" />
+				<node x="-44256" y="168580" />
+				<node x="-43396" y="169572" />
+				<node x="-45048" y="169848" />
+				<node x="-46204" y="169520" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_034">
+		<territories>
+			<territory name="gludio_t18_23_034" minZ="-3364" maxZ="-2964">
+				<node x="-42856" y="170812" />
+				<node x="-41016" y="170300" />
+				<node x="-40440" y="172432" />
+				<node x="-41572" y="172416" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_035">
+		<territories>
+			<territory name="gludio_t18_23_035" minZ="-3356" maxZ="-2956">
+				<node x="-40180" y="169696" />
+				<node x="-38544" y="169840" />
+				<node x="-38952" y="171912" />
+				<node x="-39664" y="172244" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_036">
+		<territories>
+			<territory name="gludio_t18_23_036" minZ="-3332" maxZ="-2932">
+				<node x="-46748" y="171620" />
+				<node x="-43956" y="171644" />
+				<node x="-43232" y="173236" />
+				<node x="-46496" y="172512" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_037">
+		<territories>
+			<territory name="gludio_t18_23_037" minZ="-3772" maxZ="-2972">
+				<node x="-39272" y="193612" />
+				<node x="-33060" y="194976" />
+				<node x="-33136" y="196240" />
+				<node x="-41860" y="196312" />
+			</territory>
+		</territories>
+		<npc id="20050" count="2" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="2" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_038">
+		<territories>
+			<territory name="gludio_t18_23_038" minZ="-3468" maxZ="-2868">
+				<node x="-40076" y="186796" />
+				<node x="-39268" y="188040" />
+				<node x="-39300" y="193496" />
+				<node x="-41956" y="196200" />
+				<node x="-44400" y="196200" />
+				<node x="-44548" y="191044" />
+			</territory>
+		</territories>
+		<npc id="20050" count="5" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="5" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20547" count="5" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="4" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_039">
+		<territories>
+			<territory name="gludio_t18_23_039" minZ="-3336" maxZ="-2736">
+				<node x="-46612" y="185188" />
+				<node x="-44704" y="187404" />
+				<node x="-44680" y="188964" />
+				<node x="-46536" y="190028" />
+				<node x="-47660" y="186488" />
+			</territory>
+		</territories>
+		<npc id="20360" count="3" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20043" count="3" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20359" count="3" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_040">
+		<territories>
+			<territory name="gludio_t18_23_040" minZ="-3360" maxZ="-2460">
+				<node x="-51112" y="179568" />
+				<node x="-48032" y="180052" />
+				<node x="-46976" y="181764" />
+				<node x="-46700" y="185112" />
+				<node x="-52156" y="180964" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20548" count="2" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="1" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="1" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_041">
+		<territories>
+			<territory name="gludio_t18_23_041" minZ="-3344" maxZ="-2444">
+				<node x="-56216" y="177704" />
+				<node x="-52384" y="177572" />
+				<node x="-51256" y="179680" />
+				<node x="-55144" y="182036" />
+				<node x="-55896" y="181700" />
+			</territory>
+		</territories>
+		<npc id="20059" count="3" respawnTime="35sec" /> <!-- Hungry Eye -->
+		<npc id="20548" count="3" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="3" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t18_23_042">
+		<territories>
+			<territory name="gludio_t18_23_042" minZ="-3264" maxZ="-3064">
+				<node x="-56244" y="172228" />
+				<node x="-55348" y="172940" />
+				<node x="-55592" y="174868" />
+				<node x="-56976" y="175644" />
+				<node x="-58192" y="174772" />
+				<node x="-57612" y="172312" />
+			</territory>
+		</territories>
+		<npc id="20360" count="1" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20043" count="2" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="gludio_t18_23_043">
+		<territories>
+			<territory name="gludio_t18_23_043" minZ="-3296" maxZ="-2796">
+				<node x="-56136" y="168408" />
+				<node x="-55088" y="168796" />
+				<node x="-54336" y="169872" />
+				<node x="-54336" y="170688" />
+				<node x="-56836" y="170768" />
+			</territory>
+		</territories>
+		<npc id="20360" count="1" respawnTime="35sec" /> <!-- Ratman Spy -->
+		<npc id="20043" count="2" respawnTime="35sec" /> <!-- Arachnid Tracker -->
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+	</spawn>
+	<spawn name="w18_23_001">
+		<territories>
+			<territory name="w18_23_001" minZ="-3688" maxZ="-3388">
+				<node x="-48328" y="165680" />
+				<node x="-46900" y="166228" />
+				<node x="-46856" y="166728" />
+				<node x="-47924" y="167172" />
+				<node x="-50100" y="166592" />
+				<node x="-50116" y="165580" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w18_23_002">
+		<territories>
+			<territory name="w18_23_002" minZ="-3800" maxZ="-3550">
+				<node x="-53724" y="169316" />
+				<node x="-52708" y="168944" />
+				<node x="-52072" y="171044" />
+				<node x="-53272" y="171268" />
+			</territory>
+		</territories>
+		<npc id="20059" count="2" respawnTime="95sec" /> <!-- Hungry Eye -->
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w18_23_003">
+		<territories>
+			<territory name="w18_23_003" minZ="-3800" maxZ="-3400">
+				<node x="-55480" y="172028" />
+				<node x="-52080" y="171148" />
+				<node x="-51832" y="172988" />
+				<node x="-54304" y="173252" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w18_23_004">
+		<territories>
+			<territory name="w18_23_004" minZ="-3752" maxZ="-3452">
+				<node x="-54040" y="173248" />
+				<node x="-52948" y="173088" />
+				<node x="-51128" y="176276" />
+				<node x="-53692" y="176872" />
+				<node x="-54716" y="175720" />
+			</territory>
+		</territories>
+		<npc id="20067" count="2" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w18_23_005">
+		<territories>
+			<territory name="w18_23_005" minZ="-3808" maxZ="-3408">
+				<node x="-48312" y="176700" />
+				<node x="-47000" y="176828" />
+				<node x="-46664" y="178804" />
+				<node x="-47752" y="179488" />
+				<node x="-51004" y="178636" />
+				<node x="-50784" y="177100" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w18_23_006">
+		<territories>
+			<territory name="w18_23_006" minZ="-3844" maxZ="-3444">
+				<node x="-45360" y="179916" />
+				<node x="-42492" y="181164" />
+				<node x="-42696" y="183360" />
+				<node x="-45408" y="184008" />
+				<node x="-46212" y="180224" />
+			</territory>
+		</territories>
+		<npc id="20067" count="3" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="5" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w18_23_007">
+		<territories>
+			<territory name="w18_23_007" minZ="-3560" maxZ="-3160">
+				<node x="-43200" y="183720" />
+				<node x="-41280" y="184052" />
+				<node x="-42572" y="184988" />
+				<node x="-43344" y="185080" />
+				<node x="-43520" y="184572" />
+			</territory>
+		</territories>
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w18_23_008">
+		<territories>
+			<territory name="w18_23_008" minZ="-3752" maxZ="-3352">
+				<node x="-45016" y="185576" />
+				<node x="-41712" y="185640" />
+				<node x="-42056" y="187764" />
+				<node x="-43324" y="188512" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20072" count="1" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w18_23_009">
+		<territories>
+			<territory name="w18_23_009" minZ="-3728" maxZ="-3428">
+				<node x="-41064" y="184388" />
+				<node x="-36780" y="185304" />
+				<node x="-36876" y="185704" />
+				<node x="-41700" y="185568" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="1" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="1" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w18_23_010">
+		<territories>
+			<territory name="w18_23_010" minZ="-3696" maxZ="-3396">
+				<node x="-39304" y="185672" />
+				<node x="-36776" y="185756" />
+				<node x="-36448" y="187628" />
+				<node x="-38408" y="187356" />
+			</territory>
+		</territories>
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w18_23_011">
+		<territories>
+			<territory name="w18_23_011" minZ="-3832" maxZ="-3382">
+				<node x="-38176" y="187708" />
+				<node x="-36708" y="187864" />
+				<node x="-33032" y="189884" />
+				<node x="-33012" y="194012" />
+				<node x="-35980" y="193612" />
+				<node x="-38584" y="192024" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20072" count="4" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="2" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w18_23_012">
+		<territories>
+			<territory name="w18_23_012" minZ="-4192" maxZ="-3792">
+				<node x="-34508" y="184940" />
+				<node x="-33868" y="184632" />
+				<node x="-33000" y="187816" />
+				<node x="-32988" y="189236" />
+				<node x="-33784" y="189152" />
+			</territory>
+		</territories>
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="2" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w18_23_013">
+		<territories>
+			<territory name="w18_23_013" minZ="-4148" maxZ="-3748">
+				<node x="-37928" y="182468" />
+				<node x="-36524" y="182640" />
+				<node x="-34216" y="184100" />
+				<node x="-34780" y="184788" />
+				<node x="-38152" y="184516" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w18_23_014">
+		<territories>
+			<territory name="w18_23_014" minZ="-4040" maxZ="-3740">
+				<node x="-40352" y="181276" />
+				<node x="-37936" y="182500" />
+				<node x="-38228" y="184440" />
+				<node x="-41160" y="183620" />
+				<node x="-41240" y="182440" />
+			</territory>
+		</territories>
+		<npc id="20191" count="2" respawnTime="95sec" /> <!-- Skeleton Raider -->
+		<npc id="20079" count="4" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_015">
+		<territories>
+			<territory name="w18_23_015" minZ="-4232" maxZ="-3732">
+				<node x="-40660" y="178360" />
+				<node x="-38332" y="178440" />
+				<node x="-38152" y="181636" />
+				<node x="-38560" y="182208" />
+				<node x="-40564" y="181120" />
+			</territory>
+		</territories>
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_016">
+		<territories>
+			<territory name="w18_23_016" minZ="-4372" maxZ="-3972">
+				<node x="-36228" y="177556" />
+				<node x="-33012" y="177468" />
+				<node x="-32984" y="181516" />
+				<node x="-37520" y="181928" />
+				<node x="-37416" y="179408" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+		<npc id="20085" count="3" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w18_23_017">
+		<territories>
+			<territory name="w18_23_017" minZ="-3988" maxZ="-3588">
+				<node x="-37644" y="175192" />
+				<node x="-36824" y="175248" />
+				<node x="-34736" y="176688" />
+				<node x="-37372" y="177544" />
+			</territory>
+		</territories>
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="2" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w18_23_018">
+		<territories>
+			<territory name="w18_23_018" minZ="-3808" maxZ="-3408">
+				<node x="-39352" y="175172" />
+				<node x="-38072" y="175432" />
+				<node x="-38248" y="177192" />
+				<node x="-39728" y="177596" />
+				<node x="-41172" y="177096" />
+			</territory>
+		</territories>
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="2" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w18_23_019">
+		<territories>
+			<territory name="w18_23_019" minZ="-3684" maxZ="-3284">
+				<node x="-42292" y="177840" />
+				<node x="-41384" y="178520" />
+				<node x="-41408" y="180988" />
+				<node x="-42540" y="181080" />
+				<node x="-44528" y="180156" />
+			</territory>
+		</territories>
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w18_23_020">
+		<territories>
+			<territory name="w18_23_020" minZ="-3708" maxZ="-3508">
+				<node x="-37912" y="173148" />
+				<node x="-37416" y="173388" />
+				<node x="-38364" y="175328" />
+				<node x="-39316" y="175112" />
+				<node x="-39188" y="173944" />
+			</territory>
+		</territories>
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w18_23_021">
+		<territories>
+			<territory name="w18_23_021" minZ="-3772" maxZ="-3472">
+				<node x="-37228" y="170568" />
+				<node x="-35868" y="171340" />
+				<node x="-35752" y="172436" />
+				<node x="-37308" y="173464" />
+				<node x="-37772" y="172260" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="3" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w18_23_022">
+		<territories>
+			<territory name="w18_23_022" minZ="-4096" maxZ="-3896">
+				<node x="-35408" y="170152" />
+				<node x="-32996" y="169724" />
+				<node x="-32984" y="170996" />
+				<node x="-35236" y="173444" />
+			</territory>
+		</territories>
+		<npc id="20191" count="3" respawnTime="95sec" /> <!-- Skeleton Raider -->
+		<npc id="20079" count="3" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_023">
+		<territories>
+			<territory name="w18_23_023" minZ="-3708" maxZ="-3508">
+				<node x="-37192" y="168752" />
+				<node x="-32996" y="167816" />
+				<node x="-32968" y="169044" />
+				<node x="-36912" y="169852" />
+			</territory>
+		</territories>
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="3" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w18_23_024">
+		<territories>
+			<territory name="w18_23_024" minZ="-4364" maxZ="-4064">
+				<node x="-36208" y="174712" />
+				<node x="-33012" y="171952" />
+				<node x="-33036" y="175424" />
+				<node x="-35732" y="175480" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="3" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w18_23_025">
+		<territories>
+			<territory name="w18_23_025" minZ="-3740" maxZ="-3440">
+				<node x="-44740" y="180972" />
+				<node x="-43536" y="181588" />
+				<node x="-43444" y="182688" />
+				<node x="-45016" y="182812" />
+			</territory>
+		</territories>
+		<npc id="20079" count="3" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_026">
+		<territories>
+			<territory name="w18_23_026" minZ="-3704" maxZ="-3404">
+				<node x="-44008" y="186156" />
+				<node x="-42384" y="186268" />
+				<node x="-43052" y="187488" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_027">
+		<territories>
+			<territory name="w18_23_027" minZ="-3680" maxZ="-3380">
+				<node x="-35864" y="189872" />
+				<node x="-34264" y="191788" />
+				<node x="-35352" y="192944" />
+				<node x="-37284" y="192148" />
+				<node x="-37376" y="191084" />
+			</territory>
+		</territories>
+		<npc id="20079" count="4" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="w18_23_028">
+		<territories>
+			<territory name="w18_23_028" minZ="-4304" maxZ="-3904">
+				<node x="-35720" y="178836" />
+				<node x="-33976" y="178780" />
+				<node x="-34196" y="180504" />
+				<node x="-35972" y="180772" />
+				<node x="-36440" y="179788" />
+			</territory>
+		</territories>
+		<npc id="20087" count="4" respawnTime="95sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn name="w18_23_029">
+		<territories>
+			<territory name="w18_23_029" minZ="-3984" maxZ="-3584">
+				<node x="-40172" y="182096" />
+				<node x="-38984" y="182408" />
+				<node x="-39628" y="183424" />
+				<node x="-40540" y="182916" />
+			</territory>
+		</territories>
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="w18_23_030">
+		<territories>
+			<territory name="w18_23_030" minZ="-3792" maxZ="-3392">
+				<node x="-39536" y="175864" />
+				<node x="-38732" y="175824" />
+				<node x="-39132" y="176700" />
+				<node x="-39952" y="176860" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_031">
+		<territories>
+			<territory name="w18_23_031" minZ="-4408" maxZ="-4008">
+				<node x="-34652" y="173928" />
+				<node x="-33560" y="173588" />
+				<node x="-33196" y="174732" />
+				<node x="-34996" y="174628" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="w18_23_032">
+		<territories>
+			<territory name="w18_23_032" minZ="-4064" maxZ="-3664">
+				<node x="-34940" y="170852" />
+				<node x="-33552" y="170340" />
+				<node x="-34028" y="171700" />
+				<node x="-34780" y="171728" />
+			</territory>
+		</territories>
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w18_23_033">
+		<territories>
+			<territory name="w18_23_033" minZ="-3680" maxZ="-3280">
+				<node x="-36736" y="171420" />
+				<node x="-36444" y="171732" />
+				<node x="-36488" y="172544" />
+				<node x="-37308" y="172480" />
+				<node x="-37252" y="171800" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn name="t18_23_dg_001">
+		<npc id="20613" x="-53920" y="190348" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-53920" y="190176" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20613" x="-53752" y="190184" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-53752" y="190356" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+	</spawn>
+	<spawn name="t18_23_dg_002">
+		<npc id="20613" x="-56000" y="190352" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-55440" y="190364" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-54832" y="190352" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-55204" y="190072" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-54960" y="190076" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-55200" y="190592" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-54964" y="190600" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-55088" y="190352" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-55859" y="190088" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-55615" y="190092" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-55855" y="190608" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-55619" y="190616" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-55743" y="190368" z="-4480" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+	</spawn>
+	<spawn name="t18_23_dg_003">
+		<npc id="20613" x="-57424" y="187728" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-57536" y="188148" z="-4505" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-57328" y="188144" z="-4505" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-57544" y="188364" z="-4505" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-57336" y="188360" z="-4505" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-57440" y="188800" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-56880" y="188256" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-57952" y="188272" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-57952" y="187736" z="-4513" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20613" x="-57952" y="188828" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman -->
+		<npc id="20614" x="-56848" y="187728" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-56892" y="188816" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+	</spawn>
+	<spawn name="t18_23_004">
+		<npc id="20614" x="-59120" y="187968" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-59120" y="188560" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-58560" y="188272" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20614" x="-58736" y="188048" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-58784" y="188448" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-58912" y="188256" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20614" x="-59360" y="188274" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-59536" y="188050" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-59584" y="188450" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20616" x="-59712" y="188258" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_005">
+		<npc id="20615" x="-60528" y="188260" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-60292" y="188260" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_006">
+		<npc id="20614" x="-55728" y="187957" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-55728" y="188549" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-55168" y="188261" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20614" x="-55344" y="188037" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-55392" y="188437" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-55520" y="188245" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20614" x="-55969" y="188263" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lafi Lizardman Scout -->
+		<npc id="20615" x="-56145" y="188039" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-56193" y="188439" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20616" x="-56321" y="188247" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_007">
+		<npc id="20615" x="-54517" y="188262" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-54281" y="188262" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_008">
+		<npc id="20615" x="-57656" y="186320" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-57196" y="186352" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-57592" y="186104" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-57272" y="186108" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-57656" y="185868" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-57212" y="185872" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-57600" y="185696" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-57280" y="185696" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-57663" y="185501" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-57203" y="185533" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-57595" y="185297" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-57275" y="185293" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20616" x="-57663" y="185049" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-57219" y="185053" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+	</spawn>
+	<spawn name="t18_23_dg_009">
+		<npc id="20617" x="-58200" y="186112" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-58716" y="186308" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-58676" y="186108" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-58696" y="185908" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+	</spawn>
+	<spawn name="t18_23_dg_010">
+		<npc id="20617" x="-58548" y="185296" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-58160" y="185296" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-59072" y="185120" z="-4520" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-58976" y="185308" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-59060" y="185488" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+	</spawn>
+	<spawn name="t18_23_dg_011">
+		<npc id="20615" x="-55648" y="185216" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-55632" y="186208" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55632" y="185504" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-55648" y="185872" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-55936" y="185488" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55936" y="185936" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-56144" y="185268" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-56160" y="186128" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-56672" y="185192" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20615" x="-56656" y="186184" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Ritmal Swordsman -->
+		<npc id="20616" x="-56656" y="185480" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-56672" y="185848" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20616" x="-56372" y="185480" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-56372" y="185928" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+	</spawn>
+	<spawn name="t18_23_dg_012">
+		<npc id="20616" x="-56032" y="183824" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-56038" y="183336" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-56024" y="183568" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55776" y="183360" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55776" y="183568" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-55776" y="183824" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55521" y="183352" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55537" y="183800" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-55392" y="183580" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55235" y="183353" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55251" y="183801" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-54959" y="183361" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-54960" y="183569" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-54959" y="183825" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-54729" y="183832" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20617" x="-54736" y="183345" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-54721" y="183576" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+	</spawn>
+	<spawn name="t18_23_dg_013">
+		<npc id="20616" x="-55780" y="181097" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20618" x="-55776" y="181436" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55783" y="181757" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20618" x="-55791" y="182089" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55779" y="182388" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20618" x="-55787" y="182720" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+	</spawn>
+	<spawn name="t18_23_dg_014">
+		<npc id="20619" x="-55885" y="180624" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20619" x="-55672" y="180628" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_015">
+		<npc id="20616" x="-54962" y="181089" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20618" x="-54958" y="181428" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-54966" y="181748" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20618" x="-54974" y="182081" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-54962" y="182380" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20618" x="-54970" y="182712" z="-4521" heading="-56" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+	</spawn>
+	<spawn name="t18_23_dg_016">
+		<npc id="20619" x="-55068" y="180616" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20619" x="-54855" y="180620" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_017">
+		<npc id="20616" x="-56408" y="184315" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-56404" y="184585" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-56162" y="184447" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55908" y="184331" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55903" y="184601" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-55672" y="184451" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-55487" y="184324" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55483" y="184594" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+	</spawn>
+	<spawn name="t18_23_dg_018">
+		<npc id="20616" x="-55009" y="184301" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-54751" y="184305" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-55005" y="184605" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20616" x="-54746" y="184610" z="-4521" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20617" x="-55018" y="185093" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-54725" y="185097" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20617" x="-55014" y="185305" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20618" x="-54721" y="185310" z="-4528" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+	</spawn>
+	<spawn name="t18_23_dg_019">
+		<npc id="20618" x="-53856" y="182448" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" x="-53968" y="182192" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20618" x="-53776" y="182192" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" x="-53849" y="181994" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20618" x="-53961" y="181738" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" x="-53769" y="181738" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20618" x="-53842" y="181504" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" x="-53954" y="181248" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20618" x="-53762" y="181248" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" x="-53835" y="181042" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20618" x="-53947" y="180786" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kanil Succubus -->
+		<npc id="20619" x="-53755" y="180786" z="-4560" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+	</spawn>
+	<spawn name="t18_23_dg_021">
+		<npc id="20611" x="-56999" y="179344" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" x="-56680" y="179157" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20611" x="-56687" y="179500" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" x="-56361" y="179344" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20611" x="-56041" y="179150" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" x="-56049" y="179500" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20611" x="-55730" y="179352" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20612" x="-55411" y="179158" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20612" x="-55418" y="179509" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn name="t18_23_dg_022">
+		<npc id="20608" x="-60033" y="181043" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-59705" y="181043" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-59394" y="181036" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20608" x="-59067" y="181036" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-60032" y="181650" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-59705" y="181651" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20608" x="-59394" y="181643" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-59066" y="181643" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-59938" y="181347" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20609" x="-59510" y="181348" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-59105" y="181340" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+	</spawn>
+	<spawn name="t18_23_dg_023">
+		<npc id="20609" x="-58156" y="181314" z="-4800" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-57779" y="181316" z="-4800" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20611" x="-57349" y="181302" z="-4800" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-56931" y="181318" z="-4800" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-56540" y="181320" z="-4800" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20611" x="-55860" y="181181" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-55853" y="181511" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-56177" y="181336" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20611" x="-56730" y="181560" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-57657" y="181549" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-58057" y="181134" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20611" x="-57199" y="181118" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+	</spawn>
+	<spawn name="t18_23_dg_024">
+		<npc id="20609" x="-62048" y="181696" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-62032" y="181337" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20612" x="-62029" y="181006" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20609" x="-61463" y="181698" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-61447" y="181339" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20612" x="-61444" y="181008" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20609" x="-60892" y="181700" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-60876" y="181341" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20612" x="-60873" y="181010" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20610" x="-61135" y="181331" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20612" x="-61785" y="181334" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn name="t18_23_dg_026">
+		<npc id="20609" x="-62063" y="182396" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20612" x="-61621" y="182361" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+		<npc id="20609" x="-61618" y="182854" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20612" x="-62067" y="182845" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Salamander Rowin -->
+	</spawn>
+	<spawn name="t18_23_dg_027">
+		<npc id="20610" x="-62656" y="180240" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20611" x="-62640" y="180714" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20610" x="-62637" y="181174" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20611" x="-62651" y="181549" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20610" x="-62649" y="182009" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+	</spawn>
+	<spawn name="t18_23_dg_028">
+		<npc id="20609" x="-62045" y="179313" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20611" x="-61613" y="179301" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-61222" y="179317" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20611" x="-60818" y="179305" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-62057" y="179995" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20611" x="-61625" y="179983" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-61234" y="179999" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20611" x="-60830" y="179987" z="-4809" heading="-16" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-61003" y="179632" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20611" x="-61445" y="179648" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Dre Vanul Warrior -->
+		<npc id="20609" x="-61859" y="179650" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+	</spawn>
+	<spawn name="t18_23_dg_029">
+		<npc id="20608" x="-58876" y="182080" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-58589" y="182225" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20610" x="-58560" y="182628" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Sentinel Of Water -->
+		<npc id="20608" x="-58880" y="182812" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-59057" y="182440" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+	</spawn>
+	<spawn name="t18_23_dg_030">
+		<npc id="20606" x="-59712" y="183200" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-59321" y="183190" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-59708" y="183525" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20606" x="-59318" y="183515" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-59708" y="183822" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-59318" y="183812" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20606" x="-59705" y="184148" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-59315" y="184138" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-59702" y="184435" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20606" x="-59312" y="184425" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+	</spawn>
+	<spawn name="t18_23_dg_031">
+		<npc id="20607" x="-62395" y="183405" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-62392" y="184209" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-62017" y="183409" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20607" x="-62014" y="184212" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-61666" y="183425" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-61663" y="184228" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20607" x="-61224" y="183415" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-61221" y="184218" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-60833" y="183418" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20607" x="-60830" y="184221" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-60430" y="183408" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-60427" y="184211" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20607" x="-62221" y="183773" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-61779" y="183789" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-61314" y="183776" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20607" x="-60872" y="183792" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+	</spawn>
+	<spawn name="t18_23_dg_032">
+		<npc id="20607" x="-58629" y="183872" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-58342" y="184030" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-58326" y="184368" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+		<npc id="20608" x="-58633" y="184488" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20609" x="-58746" y="184232" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Salamander -->
+	</spawn>
+	<spawn name="t18_23_dg_033">
+		<npc id="20608" x="-57325" y="186095" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+		<npc id="20606" x="-57037" y="186116" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-57068" y="186442" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-57339" y="186444" z="-4809" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+	</spawn>
+	<spawn name="t18_23_dg_034">
+		<npc id="20607" x="-54906" y="186601" z="-4809" heading="64" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20608" x="-54762" y="186853" z="-4809" heading="64" respawnTime="120sec" respawnRandom="50sec" /> <!-- Patin Archer -->
+	</spawn>
+	<spawn name="t18_23_dg_035">
+		<npc id="20606" x="-55308" y="186326" z="-4809" heading="64" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-55171" y="186572" z="-4809" heading="64" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+	</spawn>
+	<spawn name="t18_23_dg_036">
+		<npc id="20606" x="-53708" y="186806" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-53948" y="186809" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+		<npc id="20606" x="-53705" y="187045" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold -->
+		<npc id="20607" x="-53945" y="187049" z="-4816" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Kuran Kobold Warrior -->
+	</spawn>
+	<spawn name="t18_23_dg_037">
+		<npc id="20616" x="-52608" y="184720" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-52723" y="185026" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20616" x="-52605" y="185336" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-53024" y="184699" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20616" x="-53021" y="185315" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-53312" y="184705" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20616" x="-53309" y="185322" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-53645" y="184712" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20616" x="-53642" y="185329" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-53942" y="184719" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20616" x="-53939" y="185335" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-53103" y="185024" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+		<npc id="20616" x="-53480" y="185033" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Lakin Undine -->
+		<npc id="20619" x="-53860" y="185030" z="-4624" heading="0" respawnTime="120sec" respawnRandom="50sec" /> <!-- Rowin Undine -->
+	</spawn>
+	<spawn name="quest_t18_23_001">
+		<territories>
+			<territory name="quest_t18_23_001" minZ="-3772" maxZ="-2972">
+				<node x="-55164" y="167036" />
+				<node x="-54468" y="168112" />
+				<node x="-55196" y="168624" />
+				<node x="-56040" y="168228" />
+				<node x="-56220" y="167280" />
+			</territory>
+		</territories>
+		<npc id="27047" count="1" respawnTime="600sec" /> <!-- Wanuk -->
+	</spawn>
+	<spawn name="quest_030919_18_23_dg_025">
+		<npc id="27116" x="-61264" y="182384" z="-4821" heading="0" respawnTime="60sec" /> <!-- Lava Salamander -->
+		<npc id="27116" x="-61312" y="182848" z="-4821" heading="0" respawnTime="60sec" /> <!-- Lava Salamander -->
+		<npc id="27116" x="-60784" y="182832" z="-4821" heading="0" respawnTime="60sec" /> <!-- Lava Salamander -->
+		<npc id="27116" x="-60816" y="182384" z="-4821" heading="0" respawnTime="60sec" /> <!-- Lava Salamander -->
+	</spawn>
+	<spawn name="party_t18_23_dg_010">
+		<npc id="20747" x="-58448" y="185304" z="-4521" heading="0" respawnTime="900sec" respawnRandom="300sec" /> <!-- Roxide -->
+	</spawn>
+	<spawn name="party_t18_23_dg_033">
+		<npc id="20749" x="-57120" y="186304" z="-4821" heading="0" respawnTime="1200sec" respawnRandom="300sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn name="party_t18_23_dg_034">
+		<npc id="20749" x="-54864" y="186720" z="-4821" heading="0" respawnTime="1200sec" respawnRandom="300sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn name="party_t18_23_dg_035">
+		<npc id="20749" x="-55248" y="186416" z="-4821" heading="0" respawnTime="1200sec" respawnRandom="300sec" /> <!-- Death Fire -->
+	</spawn>
+	<spawn name="party_t18_23_dg_037">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-53839" y="185024" z="-4624" heading="0" chance="50" />
+				<location x="-53293" y="185023" z="-4624" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20747" x="-52762" y="185023" z="-4624" heading="0" respawnTime="600sec" respawnRandom="180sec" /> <!-- Roxide -->
+	</spawn>
 	<spawn name="18_23">
-		<npc id="20027" x="-52558" y="195892" z="-3703" heading="41558" respawnDelay="20" /> <!-- Langk Lizardman Scout -->
-		<npc id="20038" x="-65029" y="164604" z="-3724" heading="0" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20038" x="-64774" y="174821" z="-3788" heading="0" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20038" x="-64272" y="165493" z="-3723" heading="16406" respawnDelay="20" /> <!-- Poison Spider -->
-		<npc id="20043" x="-64689" y="167803" z="-3702" heading="46115" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-64076" y="170116" z="-3756" heading="0" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20043" x="-62869" y="165074" z="-3723" heading="23964" respawnDelay="20" /> <!-- Arachnid Tracker -->
-		<npc id="20050" x="-65273" y="179436" z="-3666" heading="295" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-64379" y="171006" z="-3756" heading="0" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-64323" y="172464" z="-3723" heading="51474" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-63266" y="176727" z="-3568" heading="3054" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-63173" y="173184" z="-3722" heading="49809" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-62181" y="175230" z="-3608" heading="53045" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20050" x="-58877" y="164659" z="-3723" heading="6386" respawnDelay="21" /> <!-- Arachnid Predator -->
-		<npc id="20063" x="-33278" y="163880" z="-2918" heading="31305" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20310" x="-62415" y="164101" z="-3759" heading="5336" respawnDelay="21" /> <!-- Brown Bear -->
-		<npc id="20606" x="-57426" y="185996" z="-4811" heading="0" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20606" x="-55560" y="186347" z="-4811" heading="36213" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20606" x="-55058" y="186496" z="-4811" heading="0" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20606" x="-54950" y="186494" z="-4811" heading="0" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20606" x="-54824" y="186787" z="-4811" heading="34660" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20606" x="-54274" y="186872" z="-4811" heading="36155" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20606" x="-53925" y="186921" z="-4811" heading="0" respawnDelay="80" /> <!-- Kuran Kobold -->
-		<npc id="20607" x="-57178" y="186219" z="-4811" heading="51843" respawnDelay="80" /> <!-- Kuran Kobold Warrior -->
-		<npc id="20607" x="-55398" y="186588" z="-4811" heading="0" respawnDelay="80" /> <!-- Kuran Kobold Warrior -->
-		<npc id="20607" x="-55129" y="186589" z="-4811" heading="38773" respawnDelay="80" /> <!-- Kuran Kobold Warrior -->
-		<npc id="20607" x="-53790" y="186948" z="-4811" heading="48284" respawnDelay="80" /> <!-- Kuran Kobold Warrior -->
-		<npc id="20608" x="-62495" y="184039" z="-4811" heading="0" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-61163" y="184077" z="-4811" heading="1868" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-59776" y="183408" z="-4811" heading="24146" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-59521" y="184466" z="-4811" heading="48829" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-59451" y="183243" z="-4811" heading="60872" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-58535" y="184506" z="-4811" heading="10575" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-58260" y="184090" z="-4811" heading="63863" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20608" x="-57253" y="186487" z="-4811" heading="30934" respawnDelay="68" /> <!-- Patin Archer -->
-		<npc id="20609" x="-62193" y="182793" z="-4811" heading="0" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-61913" y="183575" z="-4811" heading="6533" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-61147" y="183444" z="-4811" heading="32523" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-60656" y="184164" z="-4811" heading="603" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-59706" y="183823" z="-4811" heading="28445" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-59514" y="183198" z="-4811" heading="17375" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-59498" y="183845" z="-4811" heading="40087" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-59260" y="182457" z="-4811" heading="0" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-59140" y="181940" z="-4811" heading="0" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-58598" y="183922" z="-4811" heading="22518" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-58260" y="184379" z="-4811" heading="0" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-57194" y="186279" z="-4911" heading="16245" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-57060" y="186378" z="-4811" heading="11356" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-56912" y="179084" z="-4811" heading="0" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20609" x="-56188" y="179309" z="-4811" heading="6134" respawnDelay="80" /> <!-- Lakin Salamander -->
-		<npc id="20610" x="-62225" y="183532" z="-4811" heading="32901" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-62224" y="182265" z="-4811" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-62224" y="182621" z="-4811" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-61873" y="184076" z="-4811" heading="22093" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-61498" y="183488" z="-4811" heading="31468" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-59547" y="181520" z="-4811" heading="48620" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-59510" y="180897" z="-4811" heading="50179" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-58756" y="182279" z="-4811" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-58739" y="184223" z="-4811" heading="3214" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-58454" y="182457" z="-4811" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-56437" y="179348" z="-4811" heading="927" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20610" x="-55389" y="179235" z="-4811" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20611" x="-62063" y="182566" z="-4811" heading="28741" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-61926" y="181366" z="-4811" heading="19984" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-61923" y="182799" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-61818" y="179874" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-61583" y="179623" z="-4811" heading="33269" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-61366" y="179920" z="-4811" heading="10761" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-60899" y="181110" z="-4811" heading="57553" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-60092" y="181040" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-59991" y="181574" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-59186" y="181218" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-58863" y="181297" z="-4811" heading="3912" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-58555" y="182279" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-57777" y="181146" z="-4811" heading="0" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20611" x="-56520" y="181295" z="-4811" heading="97" respawnDelay="80" /> <!-- Dre Vanul Warrior -->
-		<npc id="20612" x="-62143" y="179645" z="-4811" heading="35718" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-61433" y="181114" z="-4811" heading="40329" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-61415" y="179336" z="-4811" heading="52325" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-61395" y="180962" z="-4811" heading="0" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-59690" y="181040" z="-4811" heading="0" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-59664" y="181357" z="-4811" heading="32897" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-59093" y="180915" z="-4811" heading="0" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-58007" y="181225" z="-4811" heading="33749" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20612" x="-57641" y="181246" z="-4811" heading="36259" respawnDelay="80" /> <!-- Salamander Rowin -->
-		<npc id="20613" x="-58049" y="187628" z="-4511" heading="36022" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20613" x="-57245" y="188223" z="-4494" heading="2338" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20613" x="-57241" y="188290" z="-4494" heading="1634" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20613" x="-55997" y="190092" z="-4520" heading="0" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20613" x="-55997" y="190804" z="-4520" heading="0" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20613" x="-55579" y="190308" z="-4473" heading="33911" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20613" x="-55025" y="190369" z="-4473" heading="1465" respawnDelay="80" /> <!-- Lafi Lizardman -->
-		<npc id="20614" x="-59662" y="188337" z="-4511" heading="49371" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-59538" y="188565" z="-4511" heading="16660" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-58792" y="188115" z="-4511" heading="570" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-57517" y="188161" z="-4494" heading="31078" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-57447" y="188283" z="-4494" heading="16536" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-56474" y="187767" z="-4552" heading="0" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-56373" y="188301" z="-4552" heading="0" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-55795" y="190448" z="-4520" heading="0" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-55594" y="190448" z="-4520" heading="0" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20614" x="-55288" y="188289" z="-4511" heading="64445" respawnDelay="80" /> <!-- Lafi Lizardman Scout -->
-		<npc id="20615" x="-59458" y="188142" z="-4511" heading="41960" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-58778" y="185799" z="-4556" heading="0" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-58703" y="188496" z="-4511" heading="1940" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-58577" y="185799" z="-4556" heading="0" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-58251" y="186100" z="-4511" heading="33336" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-58218" y="185335" z="-4511" heading="32136" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-57802" y="184949" z="-4548" heading="0" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-57410" y="186591" z="-4511" heading="13474" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-56794" y="185085" z="-4548" heading="0" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-56209" y="186117" z="-4511" heading="24458" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-56172" y="187945" z="-4552" heading="0" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-55879" y="185716" z="-4511" heading="5087" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20615" x="-55312" y="188129" z="-4511" heading="57229" respawnDelay="80" /> <!-- Ritmal Swordsman -->
-		<npc id="20616" x="-58970" y="185319" z="-4517" heading="14152" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-58689" y="184989" z="-4556" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-58686" y="184625" z="-3203" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-58577" y="186155" z="-4556" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-57699" y="185878" z="-4511" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-57400" y="185534" z="-4512" heading="38573" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-57399" y="185305" z="-4548" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-57392" y="185712" z="-4511" heading="47144" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-57387" y="190067" z="-3570" heading="46058" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-56391" y="185441" z="-4548" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-56290" y="185263" z="-4548" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20616" x="-55788" y="185441" z="-4548" heading="0" respawnDelay="68" /> <!-- Lakin Undine -->
-		<npc id="20617" x="-59018" y="185379" z="-4517" heading="14497" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-58286" y="185345" z="-4556" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-55822" y="183417" z="-4512" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-55744" y="184460" z="-4511" heading="65149" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-55596" y="183876" z="-4512" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-55515" y="184575" z="-4512" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-55326" y="183565" z="-4511" heading="33405" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20617" x="-55068" y="182248" z="-4512" heading="0" respawnDelay="80" /> <!-- Sentinel Of Water -->
-		<npc id="20618" x="-56353" y="184460" z="-4511" heading="41905" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-55993" y="184451" z="-4511" heading="64496" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-55963" y="180911" z="-4514" heading="0" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-55903" y="183748" z="-4511" heading="15087" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-55785" y="183469" z="-4511" heading="18035" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-55780" y="181516" z="-4510" heading="40960" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-54993" y="184218" z="-4512" heading="0" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-54991" y="181305" z="-4510" heading="17400" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-54975" y="183562" z="-4511" heading="54141" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-54964" y="184622" z="-4512" heading="0" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-54690" y="185108" z="-4512" heading="0" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-54321" y="180889" z="-4592" heading="0" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20618" x="-53894" y="181258" z="-4511" heading="49997" respawnDelay="80" /> <!-- Kanil Succubus -->
-		<npc id="20619" x="-55795" y="181336" z="-4510" heading="18920" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-55060" y="181570" z="-4510" heading="0" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-55041" y="184492" z="-4512" heading="0" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-54966" y="181821" z="-4510" heading="50710" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-54886" y="184362" z="-4512" heading="0" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-54691" y="184396" z="-4512" heading="0" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-53844" y="181994" z="-4551" heading="17587" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20619" x="-53616" y="181067" z="-4592" heading="0" respawnDelay="80" /> <!-- Rowin Undine -->
-		<npc id="20747" x="-55793" y="180617" z="-4517" heading="48590" respawnDelay="120" /> <!-- Roxide -->
-		<npc id="20747" x="-54974" y="180637" z="-4517" heading="48998" respawnDelay="120" /> <!-- Roxide -->
-		<npc id="20747" x="-54922" y="184531" z="-4511" heading="0" respawnDelay="120" /> <!-- Roxide -->
-		<npc id="20747" x="-53856" y="182238" z="-4551" heading="49829" respawnDelay="120" /> <!-- Roxide -->
-		<npc id="20747" x="-53853" y="181390" z="-4551" heading="47529" respawnDelay="120" /> <!-- Roxide -->
-		<npc id="20749" x="-61401" y="181631" z="-4811" heading="15740" respawnDelay="120" /> <!-- Death Fire -->
-		<npc id="20749" x="-61054" y="179619" z="-4811" heading="1805" respawnDelay="120" /> <!-- Death Fire -->
-		<npc id="20749" x="-57562" y="181492" z="-4811" heading="3724" respawnDelay="120" /> <!-- Death Fire -->
-		<npc id="20749" x="-56769" y="179320" z="-4811" heading="31191" respawnDelay="120" /> <!-- Death Fire -->
-		<npc id="20749" x="-55822" y="179298" z="-4811" heading="35958" respawnDelay="120" /> <!-- Death Fire -->
-		<npc id="27116" x="-61312" y="182848" z="-4821" heading="0" respawnDelay="60" /> <!-- Lava Salamander -->
-		<npc id="27116" x="-61264" y="182384" z="-4821" heading="0" respawnDelay="60" /> <!-- Lava Salamander -->
-		<npc id="27116" x="-61211" y="182513" z="-4811" heading="26175" respawnDelay="60" /> <!-- Lava Salamander -->
-		<npc id="27116" x="-60816" y="182384" z="-4821" heading="0" respawnDelay="60" /> <!-- Lava Salamander -->
-		<npc id="30410" x="-45040" y="179909" z="-3680" heading="16312" respawnDelay="60" /> <!-- Lizardman Of The Wasteland -->
-		<npc id="30412" x="-41452" y="167329" z="-3560" heading="12288" respawnDelay="60" /> <!-- Wind Sylph -->
+		<npc id="30410" x="-45040" y="179909" z="-3680" heading="16312" respawnTime="60sec" /> <!-- Lizardman Of The Wasteland -->
+		<npc id="30412" x="-41452" y="167329" z="-3560" heading="12288" respawnTime="60sec" /> <!-- Wind Sylph -->
+	</spawn>
+	<spawn name="party_t18_23_dg_003">
+		<npc id="20747" count="1" respawnTime="1200sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-55629" y="190141" z="-4480" heading="0" chance="30" />
+				<location x="-55132" y="190354" z="-4480" heading="0" chance="40" />
+				<location x="-55656" y="190572" z="-4480" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_003">
+		<npc id="20747" count="1" respawnTime="1200sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-57424" y="187963" z="-4505" heading="0" chance="50" />
+				<location x="-57441" y="188563" z="-4505" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_004">
+		<npc id="20747" count="1" respawnTime="1200sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-59555" y="188219" z="-4521" heading="0" chance="50" />
+				<location x="-58690" y="188249" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_006">
+		<npc id="20747" count="1" respawnTime="1200sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-55288" y="188201" z="-4521" heading="0" chance="50" />
+				<location x="-56148" y="188244" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_008">
+		<npc id="20747" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-57612" y="185539" z="-4521" heading="0" chance="50" />
+				<location x="-57301" y="185793" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_011">
+		<npc id="20747" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-55936" y="185504" z="-4521" heading="0" chance="50" />
+				<location x="-56387" y="185487" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20747" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Roxide -->
+			<locations>
+				<location x="-55928" y="185938" z="-4521" heading="0" chance="50" />
+				<location x="-56379" y="185921" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_012">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-55476" y="183736" z="-4521" heading="0" chance="50" />
+				<location x="-55326" y="183420" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_013">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-55776" y="182624" z="-4521" heading="0" chance="50" />
+				<location x="-55776" y="182042" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_015">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-54959" y="182623" z="-4521" heading="0" chance="50" />
+				<location x="-54959" y="182041" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_017">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-56237" y="184449" z="-4521" heading="0" chance="50" />
+				<location x="-55689" y="184449" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_018">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-54912" y="184352" z="-4521" heading="0" chance="50" />
+				<location x="-54912" y="184736" z="-4521" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_019">
+		<npc id="20747" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Roxide -->
+			<locations>
+				<location x="-53839" y="182063" z="-4560" heading="0" chance="50" />
+				<location x="-53839" y="181275" z="-4560" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_021">
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-55536" y="179344" z="-4821" heading="0" chance="40" />
+				<location x="-56177" y="179332" z="-4821" heading="0" chance="30" />
+				<location x="-56832" y="179307" z="-4821" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_022">
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-59094" y="181563" z="-4821" heading="0" chance="30" />
+				<location x="-59517" y="181045" z="-4821" heading="0" chance="40" />
+				<location x="-59939" y="181376" z="-4821" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_023">
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-58043" y="181344" z="-4810" heading="0" chance="50" />
+				<location x="-57445" y="181343" z="-4810" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-56831" y="181327" z="-4810" heading="0" chance="50" />
+				<location x="-56234" y="181326" z="-4810" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_024">
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-60908" y="181004" z="-4821" heading="0" chance="50" />
+				<location x="-60892" y="181602" z="-4821" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-61971" y="181020" z="-4821" heading="0" chance="50" />
+				<location x="-61955" y="181618" z="-4821" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_028">
+		<npc id="20749" count="1" respawnTime="600sec" respawnRandom="180sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-61024" y="179648" z="-4821" heading="0" chance="30" />
+				<location x="-61439" y="179647" z="-4821" heading="0" chance="40" />
+				<location x="-61888" y="179663" z="-4821" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t18_23_dg_031">
+		<npc id="20749" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-60528" y="183504" z="-4832" heading="0" chance="30" />
+				<location x="-60976" y="184167" z="-4832" heading="0" chance="30" />
+				<location x="-61375" y="183503" z="-4832" heading="0" chance="40" />
+			</locations>
+		</npc>
+		<npc id="20749" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Death Fire -->
+			<locations>
+				<location x="-61824" y="184166" z="-4832" heading="0" chance="50" />
+				<location x="-62206" y="183486" z="-4832" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
 </list>

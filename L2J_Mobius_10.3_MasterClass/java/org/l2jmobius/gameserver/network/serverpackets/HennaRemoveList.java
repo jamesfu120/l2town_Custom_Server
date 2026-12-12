@@ -22,17 +22,25 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to remove a list of {@code Henna} items.<br>
+ * It informs the game client that specific henna effects should be cleared from the player.
  * @author Mobius
  */
 public class HennaRemoveList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * This packet removes the list of {@code Henna} items from a player.<br>
+	 * It is sent to the client to update the UI.
+	 * @param player The {@code Player} instance for whom the henna list is being removed.
+	 */
 	public HennaRemoveList(Player player)
 	{
 		_player = player;
@@ -43,10 +51,11 @@ public class HennaRemoveList extends ServerPacket
 	{
 		ServerPackets.HENNA_UNEQUIP_LIST.writeId(this, buffer);
 		buffer.writeLong(_player.getAdena());
-		final boolean premiumSlotEnabled = _player.getHenna(4) != null;
+		final HennaList hennas = _player.getHennaList();
+		final boolean premiumSlotEnabled = hennas.get(4) != null;
 		buffer.writeInt(premiumSlotEnabled ? 4 : 3); // seems to be max size
-		buffer.writeInt((premiumSlotEnabled ? 4 : 3) - _player.getHennaEmptySlots()); // slots used
-		for (Henna henna : _player.getHennaList())
+		buffer.writeInt((premiumSlotEnabled ? 4 : 3) - hennas.getEmptySlots()); // slots used
+		for (Henna henna : hennas.getAll())
 		{
 			if (henna != null)
 			{

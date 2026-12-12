@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an enchantment attempt.<br>
+ * It informs the player whether the target item was successfully enchanted or not.
  * @author nBd
  */
 public class ExPutEnchantTargetItemResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * This constructor initializes the {@code ExPutEnchantTargetItemResult} packet.<br>
+	 * It sets the final result value for the enchantment action.
+	 * @param result The integer code representing the outcome of the operation.
+	 */
 	public ExPutEnchantTargetItemResult(int result)
 	{
 		_result = result;

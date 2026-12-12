@@ -26,15 +26,25 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Item skills not allowed on Olympiad.
+ * This class handles the logic for items that grant specific skills.<br>
+ * It ensures that item skills are disabled during {@code Olympiad} events.
  */
 public class ItemSkills extends ItemSkillsTemplate
 {
+	/**
+	 * Checks if a {@code Playable} entity can use a specific {@code Item}.<br>
+	 * This method prevents players from using items during an Olympiad match.<br>
+	 * If the action is blocked, it sends a system message to the player.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use should be forced.
+	 * @return {@code true} if the item was successfully used, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
 		final Player player = playable.asPlayer();
-		if ((player != null) && player.isInOlympiadMode())
+		if ((player != null) && player.isInOlympiadMode() && item.isOlyRestrictedItem())
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_USE_THAT_ITEM_IN_A_GRAND_OLYMPIAD_GAMES_MATCH);
 			return false;

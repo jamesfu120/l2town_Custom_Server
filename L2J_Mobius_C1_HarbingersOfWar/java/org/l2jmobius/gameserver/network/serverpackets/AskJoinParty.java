@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to request permission to join a party.<br>
+ * It allows the server to handle group membership requests from players.
  * @author Mobius
  */
 public class AskJoinParty extends ServerPacket
@@ -33,6 +35,12 @@ public class AskJoinParty extends ServerPacket
 	private final int _requestorObjectId;
 	private final PartyDistributionType _partyDistributionType;
 	
+	/**
+	 * Creates a new {@code AskJoinParty} packet.<br>
+	 * This packet is used to handle requests for joining a party.
+	 * @param requestorObjectId The unique ID of the object requesting to join.
+	 * @param partyDistributionType The type of distribution requested by the player.
+	 */
 	public AskJoinParty(int requestorObjectId, PartyDistributionType partyDistributionType)
 	{
 		_requestorObjectId = requestorObjectId;

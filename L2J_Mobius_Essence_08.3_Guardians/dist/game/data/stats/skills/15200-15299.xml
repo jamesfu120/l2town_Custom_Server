@@ -439,7 +439,6 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15232" toLevel="1" name="Speed Up">
 		<!-- Doubles your movement speed. -->
@@ -533,9 +532,9 @@
 		<hitTime>1000</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<mpConsume>60</mpConsume>
+		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>180000</power>
@@ -574,7 +573,7 @@
 		<hitTime>2000</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<mpConsume>60</mpConsume>
+		<mpConsume>10</mpConsume>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>200000</power>
@@ -599,7 +598,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>96</magicLevel>
-		<mpConsume>72</mpConsume>
+		<mpConsume>10</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -1020,6 +1019,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>AIRBIND</trait>
 	</skill>
 	<skill id="15271" toLevel="1" name="Body Slam">
 		<!-- Lindvior's stun -->
@@ -1035,6 +1035,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>SHOCK</trait>
 	</skill>
 	<skill id="15273" toLevel="1" name="Tail Swipe">
 		<!-- Lindvior's Landing Range -->
@@ -1077,6 +1078,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="15278" toLevel="1" name="Hold">
 		<!-- Lindvior's aerial yoke -->

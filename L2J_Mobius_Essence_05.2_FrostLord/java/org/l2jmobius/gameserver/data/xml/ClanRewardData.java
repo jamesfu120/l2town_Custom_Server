@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.entity.clan.enums.ClanRewardType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
+ * This class handles the loading and management of clan reward data from XML files.<br>
+ * It maps specific {@code ClanRewardType} entries to their corresponding bonuses, items, or skills.
  * @author UnAfraid
  */
 public class ClanRewardData implements IXmlReader
@@ -41,11 +43,21 @@ public class ClanRewardData implements IXmlReader
 	private static final Logger LOGGER = Logger.getLogger(ClanRewardData.class.getName());
 	private final Map<ClanRewardType, List<ClanRewardBonus>> _clanRewards = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes a new instance of {@code ClanRewardData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by the game server.
+	 */
 	protected ClanRewardData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the clan reward data from the configuration file.<br>
+	 * This method reads {@code config/ClanReward.xml}.<br>
+	 * It logs the number of rewards loaded for each {@code ClanRewardType}.
+	 */
 	@Override
 	public void load()
 	{
@@ -56,6 +68,13 @@ public class ClanRewardData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document} into internal data structures.<br>
+	 * This method iterates through the root nodes of the provided file.<br>
+	 * It identifies specific tags like "membersOnline" and "huntingBonus".
+	 * @param document The {@code Document} object containing the parsed XML tree.
+	 * @param file The {@code File} source used to identify the data being loaded.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -77,6 +96,12 @@ public class ClanRewardData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses the online members reward data from an XML node.<br>
+	 * It extracts requirements like size and level for the {@code ClanRewardType.MEMBERS_ONLINE} type.<br>
+	 * It also identifies specific skills associated with this bonus.
+	 * @param node The {@code Node} containing the member rewards information.
+	 */
 	private void parseMembersOnline(Node node)
 	{
 		forEach(node, IXmlReader::isNode, memberNode ->
@@ -102,6 +127,12 @@ public class ClanRewardData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses the hunting bonus data from an XML node.<br>
+	 * It extracts required points, levels, and associated items.<br>
+	 * The resulting {@code ClanRewardBonus} is added to the rewards map.
+	 * @param node The {@code Node} containing the hunting bonus configuration.
+	 */
 	private void parseHuntingBonus(Node node)
 	{
 		forEach(node, IXmlReader::isNode, memberNode ->
@@ -127,11 +158,25 @@ public class ClanRewardData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Retrieves the list of bonuses for a specific clan reward type.<br>
+	 * This method looks up the rewards based on the provided {@code ClanRewardType}.<br>
+	 * It returns an empty list if no rewards are found.
+	 * @param type The {@code ClanRewardType} to look up.
+	 * @return A {@code List} of {@code ClanRewardBonus} objects associated with the type.
+	 */
 	public List<ClanRewardBonus> getClanRewardBonuses(ClanRewardType type)
 	{
 		return _clanRewards.get(type);
 	}
 	
+	/**
+	 * Finds the reward with the highest level for a specific type.<br>
+	 * It searches through all available bonuses of the given {@code ClanRewardType}.<br>
+	 * If no rewards are found, it returns {@code null}.
+	 * @param type The category of clan reward to search for.
+	 * @return The {@code ClanRewardBonus} with the highest level value.
+	 */
 	public ClanRewardBonus getHighestReward(ClanRewardType type)
 	{
 		ClanRewardBonus selectedBonus = null;
@@ -146,14 +191,21 @@ public class ClanRewardData implements IXmlReader
 		return selectedBonus;
 	}
 	
+	/**
+	 * Retrieves all reward bonuses for every clan type.<br>
+	 * This method returns the values stored in the internal map.
+	 * @return a {@code Collection} of {@code List<ClanRewardBonus>} objects.
+	 */
 	public Collection<List<ClanRewardBonus>> getClanRewardBonuses()
 	{
 		return _clanRewards.values();
 	}
 	
 	/**
-	 * Gets the single instance of ClanRewardData.
-	 * @return single instance of ClanRewardData
+	 * Retrieves the global instance of {@code ClanRewardData}.<br>
+	 * This method ensures that only one instance of the data is used throughout the application.<br>
+	 * Use this to access clan reward information from anywhere in the code.
+	 * @return The singleton instance of {@code ClanRewardData}.
 	 */
 	public static ClanRewardData getInstance()
 	{

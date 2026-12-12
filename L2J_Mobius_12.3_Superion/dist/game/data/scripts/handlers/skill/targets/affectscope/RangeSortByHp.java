@@ -37,11 +37,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * Range sorted by lowest to highest hp percent affect scope implementation.
+ * This class handles {@code AffectScope} targets by sorting them based on health percentage.<br>
+ * It prioritizes targets with the lowest HP to the highest HP.
  * @author Nik, Mobius
  */
 public class RangeSortByHp implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by a skill within a specific range.<br>
+	 * The results are sorted from lowest to highest health percentage.<br>
+	 * It respects the skill's affect limit and filters out dead entities.
+	 * @param creature The source of the action.
+	 * @param target The primary target object for the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to perform on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -81,9 +91,13 @@ public class RangeSortByHp implements IAffectScopeHandler
 		final List<Creature> result = World.getVisibleObjectsInRange(target, Creature.class, affectRange, filter);
 		
 		// Add object of origin since it is skipped in the getVisibleObjects method.
-		if (target.isCreature() && filter.test(target.asCreature()))
+		if (target.isCreature())
 		{
-			result.add(target.asCreature());
+			final Creature targetCreature = target.asCreature();
+			if (filter.test(targetCreature))
+			{
+				result.add(targetCreature);
+			}
 		}
 		
 		// Sort from lowest hp to highest hp.
@@ -104,6 +118,11 @@ public class RangeSortByHp implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope used by this handler.<br>
+	 * This identifies how targets are sorted or selected within a range.
+	 * @return The {@code AffectScope} enum value representing the sort type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

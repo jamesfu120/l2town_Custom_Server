@@ -917,6 +917,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="weight" val="150" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13375" level="1" /> <!-- Summon Agathion - XP Bottle -->
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
@@ -1075,6 +1076,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34743" min="1" max="1" chance="100" /> <!-- Agathion - XP Bottle (10-hour) -->
 		</capsuled_items>
@@ -1542,6 +1544,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9398" level="1" /> <!-- Blessed Scroll of Resurrection -->
 		</skills>

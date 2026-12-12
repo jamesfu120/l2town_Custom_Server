@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Wrath of Ancestors (272)
+ */
 public class Q00272_WrathOfAncestors extends Quest
 {
 	// Item
@@ -52,7 +55,7 @@ public class Q00272_WrathOfAncestors extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30572-03.htm"))
+		if (event.equals("30572-03.htm") && st.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= 5))
 		{
 			st.startQuest();
 		}

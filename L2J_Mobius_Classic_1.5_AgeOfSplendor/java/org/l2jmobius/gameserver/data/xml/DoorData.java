@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
@@ -40,8 +44,9 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class loads and hold info about doors.
- * @author JIV, GodKratos, UnAfraid
+ * This class loads and holds information about doors from XML files.<br>
+ * It serves as a data container for door properties used by the game server.
+ * @author JIV, GodKratos, UnAfraid, Mobius
  */
 public class DoorData implements IXmlReader
 {
@@ -51,11 +56,20 @@ public class DoorData implements IXmlReader
 	private final Map<Integer, Door> _doors = new HashMap<>();
 	private final Map<Integer, StatSet> _templates = new HashMap<>();
 	
+	/**
+	 * Initializes a new instance of the {@code DoorData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected DoorData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads door data from the configuration file.<br>
+	 * This method clears existing data before parsing the XML file.<br>
+	 * It populates the internal maps with new information.
+	 */
 	@Override
 	public void load()
 	{
@@ -64,13 +78,35 @@ public class DoorData implements IXmlReader
 		parseDatapackFile("data/DoorData.xml");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load door data.<br>
+	 * It iterates through all door nodes and spawns them into the system.<br>
+	 * Logs the total number of loaded doors upon completion.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
-		forEach(document, "list", listNode -> forEach(listNode, "door", doorNode -> spawnDoor(parseDoor(doorNode))));
+		forEach(document, "list", listNode -> forEach(listNode, "door", doorNode ->
+		{
+			final StatSet set = parseDoor(doorNode);
+			final DoorTemplate template = new DoorTemplate(set);
+			final Door door = spawnDoor(template, null);
+			final Integer doorId = door.getId();
+			_templates.put(doorId, set);
+			_doors.put(doorId, door);
+		}));
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _doors.size() + " doors.");
 	}
 	
+	/**
+	 * Parses a door node from the XML structure into a {@code StatSet}.<br>
+	 * It extracts attributes and nested nodes to define door properties.<br>
+	 * The method also ensures a default health value is set.
+	 * @param doorNode The {@code Node} representing the door data in the XML.
+	 * @return A populated {@code StatSet} containing the parsed door information.
+	 */
 	public StatSet parseDoor(Node doorNode)
 	{
 		final StatSet params = new StatSet(parseAttributes(doorNode));
@@ -104,63 +140,33 @@ public class DoorData implements IXmlReader
 			}
 		});
 		
-		applyCollisions(params);
-		return params;
-	}
-	
-	/**
-	 * Applies collision data to the specified {@link StatSet} if the required nodes are present.<br>
-	 * This method checks for specific node coordinates in the {@link StatSet} and calculates the collision radius based on the difference between the initial and final node positions. It also sets a default height if one is not provided.
-	 * @param set the {@link StatSet} containing node and height data. Required keys include "nodeX_0", "nodeY_0", "nodeX_1", and "nodeY_1". If present, a "height" key is used for collision height, defaulting to 150 if not specified.
-	 */
-	private void applyCollisions(StatSet set)
-	{
-		// Insert Collision data if all necessary nodes are present.
-		if (set.contains("nodeX_0") && set.contains("nodeY_0") && set.contains("nodeX_1") && set.contains("nodeY_1"))
+		// Insert collision data if all necessary nodes are present.
+		if (params.contains("nodeX_0") && params.contains("nodeY_0") && params.contains("nodeX_1") && params.contains("nodeY_1"))
 		{
-			// Default height for collision, using 150 if not provided.
-			final int height = set.getInt("height", 150);
-			final int nodeX = set.getInt("nodeX_0");
-			final int nodeY = set.getInt("nodeY_0");
-			final int posX = set.getInt("nodeX_1");
-			final int posY = set.getInt("nodeY_1");
-			
-			// Calculate collision radius based on node distances, with a minimum radius of 20.
-			int collisionRadius = Math.min(Math.abs(nodeX - posX), Math.abs(nodeY - posY));
+			final int height = params.getInt("height", 150); // Default collision height when not provided.
+			final int nodeX = params.getInt("nodeX_0");
+			final int nodeY = params.getInt("nodeY_0");
+			final int posX = params.getInt("nodeX_1");
+			final int posY = params.getInt("nodeY_1");
+			int collisionRadius = Math.min(Math.abs(nodeX - posX), Math.abs(nodeY - posY)); // Minimum radius 20.
 			if (collisionRadius < 20)
 			{
 				collisionRadius = 20;
 			}
-			
-			// Set the calculated collision data in the StatSet.
-			set.set("collision_radius", collisionRadius);
-			set.set("collision_height", height);
+			params.set("collision_radius", collisionRadius);
+			params.set("collision_height", height);
 		}
+		return params;
 	}
 	
 	/**
-	 * Spawns a door based on the provided configuration in the {@link StatSet}, registers it to the templates and doors collections, and sets up its group if specified. This method initializes the door's template and instance, adds it to relevant tracking collections, and returns the created door.
-	 * @param set the {@link StatSet} containing configuration data for the door, including position, dimensions, and other properties.
-	 * @return the spawned {@link Door} instance with properties from the provided {@link StatSet}.
-	 */
-	public Door spawnDoor(StatSet set)
-	{
-		// Create door template and instance.
-		final DoorTemplate template = new DoorTemplate(set);
-		final Door door = spawnDoor(template, null);
-		
-		// Register the door with the templates and doors collections.
-		_templates.put(door.getId(), set);
-		_doors.put(door.getId(), door);
-		
-		return door;
-	}
-	
-	/**
-	 * Spawns a door based on the provided {@link DoorTemplate} and associates it with the specified {@link Instance} if provided. The door is positioned in the world at the template's specified coordinates, and its group is registered if defined.
-	 * @param template the {@link DoorTemplate} containing the configuration details for the door, including position and group name.
-	 * @param instance an optional {@link Instance} in which the door will exist, or {@code null} if no specific instance is needed.
-	 * @return a new {@link Door} instance configured based on the provided template and associated with the given instance if specified.
+	 * Creates and spawns a new {@code Door} object.<br>
+	 * This method initializes the door with its maximum health.<br>
+	 * It sets the instance if one is provided.<br>
+	 * The door is spawned at the coordinates defined in the {@code DoorTemplate}.
+	 * @param template The {@code DoorTemplate} containing the door data and coordinates.
+	 * @param instance The {@code Instance} where the door will be placed, or {@code null}.
+	 * @return The newly created {@code Door} object.
 	 */
 	public Door spawnDoor(DoorTemplate template, Instance instance)
 	{
@@ -185,42 +191,100 @@ public class DoorData implements IXmlReader
 		return door;
 	}
 	
+	/**
+	 * Retrieves the {@code StatSet} for a specific door.<br>
+	 * This method looks up the template using the provided ID.
+	 * @param doorId The unique identifier of the door.
+	 * @return The {@code StatSet} associated with the door, or {@code null} if not found.
+	 */
 	public StatSet getDoorTemplate(int doorId)
 	{
 		return _templates.get(doorId);
 	}
 	
+	/**
+	 * Retrieves a {@code Door} object based on its unique ID.<br>
+	 * This method looks up the door in the internal data map.
+	 * @param doorId The unique identifier for the door to find.
+	 * @return The {@code Door} associated with the provided ID, or {@code null} if not found.
+	 */
 	public Door getDoor(int doorId)
 	{
 		return _doors.get(doorId);
 	}
 	
+	/**
+	 * Retrieves a set of door IDs belonging to a specific group.<br>
+	 * This method looks up the group name in the internal data map.<br>
+	 * If the group does not exist, it returns an empty {@code Set}.
+	 * @param groupName The name of the group to search for.
+	 * @return A {@code Set} of door IDs associated with the provided group name.
+	 */
 	public Set<Integer> getDoorsByGroup(String groupName)
 	{
 		return _groups.getOrDefault(groupName, Collections.emptySet());
 	}
 	
+	/**
+	 * Retrieves all loaded doors.<br>
+	 * This method returns the values from the internal door map.
+	 * @return a {@code Collection} of {@code Door} objects.
+	 */
 	public Collection<Door> getDoors()
 	{
 		return _doors.values();
 	}
 	
+	/**
+	 * Checks if there are any doors between two locations.<br>
+	 * This method uses the coordinates from {@code Location} objects to perform the check.<br>
+	 * It validates the path within a specific {@code Instance}.
+	 * @param start The starting {@code Location}.
+	 * @param end The ending {@code Location}.
+	 * @param instance The {@code Instance} where the check occurs.
+	 * @return {@code true} if doors are found between the locations, {@code false} otherwise.
+	 */
 	public boolean checkIfDoorsBetween(Location start, Location end, Instance instance)
 	{
 		return checkIfDoorsBetween(start.getX(), start.getY(), start.getZ(), end.getX(), end.getY(), end.getZ(), instance);
 	}
 	
+	/**
+	 * Checks if there are any doors between two sets of coordinates.<br>
+	 * This method uses the default face check logic.
+	 * @param x The starting X coordinate.
+	 * @param y The starting Y coordinate.
+	 * @param z The starting Z coordinate.
+	 * @param tx The target X coordinate.
+	 * @param ty The target Y coordinate.
+	 * @param tz The target Z coordinate.
+	 * @param instance The {@code Instance} where the check occurs.
+	 * @return {@code true} if a door is found between the points, {@code false} otherwise.
+	 */
 	public boolean checkIfDoorsBetween(int x, int y, int z, int tx, int ty, int tz, Instance instance)
 	{
 		return checkIfDoorsBetween(x, y, z, tx, ty, tz, instance, false);
 	}
 	
+	/**
+	 * Checks if there are any active doors between two sets of coordinates.<br>
+	 * This method calculates line intersections to detect physical obstructions.
+	 * @param x The starting X coordinate.
+	 * @param y The starting Y coordinate.
+	 * @param z The starting Z coordinate.
+	 * @param tx The target X coordinate.
+	 * @param ty The target Y coordinate.
+	 * @param tz The target Z coordinate.
+	 * @param instance The {@code Instance} where the check should occur.
+	 * @param doubleFaceCheck If {@code true}, it ignores doors that are only touched by one face.
+	 * @return {@code true} if a door is blocking the path, {@code false} otherwise.
+	 */
 	public boolean checkIfDoorsBetween(int x, int y, int z, int tx, int ty, int tz, Instance instance, boolean doubleFaceCheck)
 	{
 		final Collection<Door> doors;
 		if (instance == null)
 		{
-			final WorldRegion region = World.getRegion(x, y, z);
+			final WorldRegion region = World.getRegion(x, y);
 			if (region != null)
 			{
 				doors = region.getDoors();
@@ -284,6 +348,11 @@ public class DoorData implements IXmlReader
 		return false;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code DoorData}.<br>
+	 * Use this method to get the global data manager for doors.
+	 * @return The singleton instance of {@code DoorData}.
+	 */
 	public static DoorData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

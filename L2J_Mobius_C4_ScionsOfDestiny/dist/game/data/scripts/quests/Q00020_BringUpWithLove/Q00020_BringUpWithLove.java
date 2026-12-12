@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Bring Up With Love (20)
+ */
 public class Q00020_BringUpWithLove extends Quest
 {
 	// Item
@@ -49,11 +52,11 @@ public class Q00020_BringUpWithLove extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31537-09.htm"))
+		if (event.equals("31537-09.htm") && st.isCreated() && (player.getLevel() >= 65))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31537-12.htm"))
+		else if (event.equals("31537-12.htm") && st.isCond(2) && hasQuestItems(player, JEWEL_OF_INNOCENCE))
 		{
 			takeItems(player, JEWEL_OF_INNOCENCE, -1);
 			giveAdena(player, 68500, true);

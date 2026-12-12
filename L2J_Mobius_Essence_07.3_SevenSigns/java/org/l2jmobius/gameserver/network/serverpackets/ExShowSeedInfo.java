@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display information about a {@code Seed}.<br>
+ * It contains details regarding the seed's production status and other relevant attributes.
  * @author l3x
  */
 public class ExShowSeedInfo extends ServerPacket
@@ -34,6 +36,13 @@ public class ExShowSeedInfo extends ServerPacket
 	private final int _manorId;
 	private final boolean _hideButtons;
 	
+	/**
+	 * Creates a new {@code ExShowSeedInfo} packet to display seed information.<br>
+	 * This constructor initializes the data based on the provided manor and period settings.
+	 * @param manorId The unique identifier for the manor.
+	 * @param nextPeriod Determines if the seeds for the next production period should be shown.
+	 * @param hideButtons Sets whether the action buttons should be hidden in the UI.
+	 */
 	public ExShowSeedInfo(int manorId, boolean nextPeriod, boolean hideButtons)
 	{
 		_manorId = manorId;
@@ -58,11 +67,12 @@ public class ExShowSeedInfo extends ServerPacket
 		buffer.writeInt(_seeds.size());
 		for (SeedProduction seed : _seeds)
 		{
-			buffer.writeInt(seed.getId()); // Seed id
+			final int seedId = seed.getId();
+			buffer.writeInt(seedId); // Seed id
 			buffer.writeLong(seed.getAmount()); // Left to buy
 			buffer.writeLong(seed.getStartAmount()); // Started amount
 			buffer.writeLong(seed.getPrice()); // Sell Price
-			final Seed s = CastleManorManager.getInstance().getSeed(seed.getId());
+			final Seed s = CastleManorManager.getInstance().getSeed(seedId);
 			if (s == null)
 			{
 				buffer.writeInt(0); // Seed level

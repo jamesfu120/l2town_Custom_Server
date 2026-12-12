@@ -27,12 +27,15 @@ import java.util.List;
 import org.l2jmobius.gameserver.config.RelicSystemConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCombination;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 
 /**
+ * Handles the client request to combine multiple relics into a new one.<br>
+ * This packet processes the combination logic and sends the resulting {@code ExRelicsCombination} response.
  * @author CostyKiller
  */
 public class RequestRelicsCombination extends ClientPacket
@@ -61,7 +64,8 @@ public class RequestRelicsCombination extends ClientPacket
 			return;
 		}
 		
-		final Collection<PlayerRelicData> storedRelics = player.getRelics();
+		final RelicList relicList = player.getRelicList();
+		final Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 		final List<Integer> unconfirmedRelics = new ArrayList<>();
 		for (PlayerRelicData relic : storedRelics)
 		{
@@ -110,6 +114,6 @@ public class RequestRelicsCombination extends ClientPacket
 		// Store relics.
 		player.sendPacket(new ExRelicsList(player)); // Update confirmed relic list relics count.
 		player.sendPacket(new ExRelicsCombination(player, _relicsUsedGrade, _relicsUsedCount));
-		player.storeRelics();
+		relicList.store();
 	}
 }

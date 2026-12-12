@@ -20,58 +20,42 @@
  */
 package org.l2jmobius.gameserver.ai;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
 import org.l2jmobius.commons.threads.ThreadPool;
-import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.config.GeoEngineConfig;
 import org.l2jmobius.gameserver.entity.Location;
-import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.WorldRegion;
-import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
-import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.interfaces.ILocational;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMoveFinished;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
-import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.serverpackets.AutoAttackStop;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
-import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
-import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 /**
- * This class manages AI of Creature.<br>
- * CreatureAI:
- * <ul>
- * <li>AttackableAI</li>
- * <li>DoorAI</li>
- * <li>PlayerAI</li>
- * <li>SummonAI</li>
- * </ul>
+ * This class manages the artificial intelligence for {@code Creature} entities.<br>
+ * It serves as a base for various behaviors such as {@code AttackableAI}, {@code DoorAI}, {@code PlayerAI}, and {@code SummonAI}.
  */
 public class CreatureAI extends AbstractAI
 {
 	private OnNpcMoveFinished _onNpcMoveFinished = null;
 	
-	protected static final int FEAR_RANGE = 500;
-	
 	/**
-	 * Constructor of CreatureAI.
-	 * @param creature the creature
+	 * Creates a new {@code CreatureAI} instance for a specific creature.<br>
+	 * This constructor links the AI logic to the provided {@code Creature}.
+	 * @param creature The {@code Creature} that will use this AI.
 	 */
 	public CreatureAI(Creature creature)
 	{
@@ -79,18 +63,15 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Helper used internally to check whether the AI may handle the next action.
-	 * @return {@code true} if the actor is spawned (or teleporting) and currently has an AI bound to it.
+	 * Notifies the AI that it has been attacked by another object.<br>
+	 * This method triggers the auto-attack logic for the actor.<br>
+	 * It also checks if a specific action should be performed as a result of being attacked.
+	 * @param attacker The {@code WorldObject} that initiated the attack.
 	 */
-	private boolean canHandleAction()
-	{
-		return (_actor.isSpawned() || _actor.isTeleporting()) && _actor.hasAI();
-	}
-	
 	@Override
 	public void notifyActionAttacked(WorldObject attacker)
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -105,27 +86,21 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Idle Intention : Stop Attack, Movement and Stand Up the actor.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Set the AI Intention to IDLE</li>
-	 * <li>Init cast and attack target</li>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * <li>Stand up the actor server side AND client side by sending Server->Client packet ChangeWaitType (broadcast)</li>
-	 * </ul>
+	 * Sets the AI intention to {@code IDLE}.<br>
+	 * This method stops following, casting, and attacking behaviors.<br>
+	 * It also clears any pending actions and stops movement on both the server and client sides.
 	 */
 	@Override
 	public void setIntentionIdle()
 	{
+		// Stop the follow mode (IDLE is neither FOLLOW nor ATTACK).
 		stopFollow();
+		
 		// Set the AI Intention to IDLE.
 		_intention = Intention.IDLE;
 		
-		// Init cast and attack target.
+		// Init cast target.
 		setCastTarget(null);
-		setAttackTarget(null);
 		
 		// Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast).
 		clientStopMoving(null);
@@ -141,23 +116,19 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Active Intention : Stop Attack, Movement and Launch Think Action.<br>
-	 * <br>
-	 * <b><u>Actions</u> : <i>if the Intention is not already Active</i></b>
-	 * <ul>
-	 * <li>Set the AI Intention to ACTIVE</li>
-	 * <li>Init cast and attack target</li>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * <li>Launch the Think Action</li>
-	 * </ul>
+	 * Sets the AI intention to {@code ACTIVE}.<br>
+	 * This method stops any current follow behavior.<br>
+	 * It also clears the cast target and stops movement on both the server and client sides.<br>
+	 * Finally, it triggers the think action for the actor.
 	 */
 	@Override
 	public void setIntentionActive()
 	{
-		stopFollow();
 		try
 		{
+			// Stop the follow mode (ACTIVE is neither FOLLOW nor ATTACK).
+			stopFollow();
+			
 			// Check if the Intention is not already Active.
 			if (getIntention() == Intention.ACTIVE)
 			{
@@ -169,14 +140,13 @@ public class CreatureAI extends AbstractAI
 			
 			// Check if region and its neighbors are active.
 			final WorldRegion region = _actor.getWorldRegion();
-			if ((region == null) || !region.areNeighborsActive())
+			if ((region == null) || !region.isActive())
 			{
 				return;
 			}
 			
-			// Init cast and attack target.
+			// Init cast target.
 			setCastTarget(null);
-			setAttackTarget(null);
 			
 			// Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast).
 			clientStopMoving(null);
@@ -198,17 +168,13 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Rest Intention.<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Set the AI Intention to IDLE</li>
-	 * </ul>
+	 * Sets the AI intention to a resting state.<br>
+	 * This method calls {@code setIntentionIdle()} internally.<br>
+	 * It also removes any pending actions that are incompatible with the {@code REST} intention.
 	 */
 	@Override
 	public void setIntentionRest()
 	{
-		stopFollow();
 		// Set the AI Intention to IDLE.
 		setIntentionIdle();
 		
@@ -220,35 +186,31 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Attack Intention : Stop current Attack (if necessary), Start a new Attack and Launch Think Action.<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Set the Intention of this AI to ATTACK</li>
-	 * <li>Set or change the AI attack target</li>
-	 * <li>Start the actor Auto Attack client side by sending Server->Client packet AutoAttackStart (broadcast)</li>
-	 * <li>Launch the Think Action</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Overridden in</u>:</b>
-	 * <ul>
-	 * <li>AttackableAI : Calculate attack timeout</li>
-	 * </ul>
+	 * Sets the AI intention to attack a specific target.<br>
+	 * This method validates if the {@code target} is valid and if the actor can perform actions.<br>
+	 * It updates the current intention to {@code Intention.ATTACK} and triggers the think action.
+	 * @param target The {@code WorldObject} that the AI will attack.
 	 */
 	@Override
 	public void setIntentionAttack(WorldObject target)
 	{
-		if (target == null)
-		{
-			clientActionFailed();
-			return;
-		}
-		
-		final Creature attackTarget = target.asCreature();
 		try
 		{
-			if ((attackTarget == null) || (getIntention() == Intention.REST) || _actor.isAllSkillsDisabled() || _actor.isCastingNow() || _actor.isControlBlocked())
+			if ((target == null) || !target.isTargetable())
+			{
+				clientActionFailed();
+				return;
+			}
+			
+			final Intention intention = getIntention();
+			if (intention == Intention.REST)
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			if (_actor.isAllSkillsDisabled() || _actor.isCastingNow() || _actor.isControlBlocked())
 			{
 				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
 				clientActionFailed();
@@ -256,23 +218,27 @@ public class CreatureAI extends AbstractAI
 			}
 			
 			// Check if the Intention is already ATTACK.
-			if (getIntention() == Intention.ATTACK)
+			if (intention == Intention.ATTACK)
 			{
 				// Check if the AI already targets the Creature.
-				if (getAttackTarget() != attackTarget)
+				if (getTarget() != target)
 				{
 					// Set the AI attack target (change target).
-					setAttackTarget(attackTarget);
-					
-					stopFollow();
+					setTarget(target);
 					
 					// Launch the Think Action.
 					notifyActionThink();
 				}
+				else if (_actor.isAttackingNow())
+				{
+					// A repeated attack during a swing must not restart it, the pending hit would be replaced and never land.
+					// The running attack notifies the AI when it finishes.
+					clientActionFailed();
+				}
 				else
 				{
 					// A repeated attack on the same target revalidates a move that ended without arriving.
-					//  Sending only ActionFailed leaves the intention waiting on an event that never comes.
+					// Sending only ActionFailed leaves the intention waiting on an event that never comes.
 					stopFollow();
 					notifyActionThink();
 				}
@@ -283,9 +249,7 @@ public class CreatureAI extends AbstractAI
 				_intention = Intention.ATTACK;
 				
 				// Set the AI attack target.
-				setAttackTarget(attackTarget);
-				
-				stopFollow();
+				setTarget(target);
 				
 				// Launch the Think Action.
 				notifyActionThink();
@@ -302,48 +266,32 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Cast Intention : Stop current Attack, Init the AI in order to cast and Launch Think Action.<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Set the AI cast target</li>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Cancel action client side by sending Server->Client packet ActionFailed to the Player actor</li>
-	 * <li>Set the AI skill used by INTENTION_CAST</li>
-	 * <li>Set the Intention of this AI to CAST</li>
-	 * <li>Launch the Think Action</li>
-	 * </ul>
+	 * Sets the current intention of the actor to cast a specific skill.<br>
+	 * This method handles logic for interrupting attacks and checking magic requirements.<br>
+	 * It updates the internal state to reflect that the actor is now casting.
+	 * @param skill The {@code Skill} that the actor intends to cast.
+	 * @param target The {@code WorldObject} that the skill will be directed towards.
+	 * @param item The {@code Item} required for the skill, if any.
+	 * @param forceUse A boolean indicating whether to force the use of the skill.
+	 * @param dontMove A boolean indicating whether the actor should remain stationary while casting.
 	 */
 	@Override
-	public void setIntentionCast(Skill skill, WorldObject target)
+	public void setIntentionCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove)
 	{
-		stopFollow();
 		try
 		{
+			// Stop the follow mode (CAST is neither FOLLOW nor ATTACK).
+			stopFollow();
+			
 			if ((getIntention() == Intention.REST) && skill.isMagic())
 			{
 				clientActionFailed();
-				_actor.setCastingNow(false);
 				return;
 			}
 			
-			final int gameTime = GameTimeTaskManager.getInstance().getGameTicks();
-			final int bowAttackEndTime = _actor.getBowAttackEndTime();
 			final long currentTime = System.nanoTime();
 			final long attackEndTime = _actor.getAttackEndTime();
-			
-			// Wait for the current attack to finish, so its pending hit does not land during the cast.
-			long delay = 0;
-			if (bowAttackEndTime > gameTime)
-			{
-				delay = (bowAttackEndTime - gameTime) * GameTimeTaskManager.MILLIS_IN_TICK;
-			}
-			else if (attackEndTime > currentTime)
-			{
-				delay = TimeUnit.NANOSECONDS.toMillis(attackEndTime - currentTime);
-			}
-			
-			if (delay > 0)
+			if (attackEndTime > currentTime)
 			{
 				ThreadPool.schedule(() ->
 				{
@@ -351,12 +299,13 @@ public class CreatureAI extends AbstractAI
 					{
 						_actor.abortAttack();
 					}
-					changeIntentionToCast(skill, target);
-				}, delay);
+					
+					changeIntentionToCast(skill, target, item, forceUse, dontMove);
+				}, TimeUnit.NANOSECONDS.toMillis(attackEndTime - currentTime));
 			}
 			else
 			{
-				changeIntentionToCast(skill, target);
+				changeIntentionToCast(skill, target, item, forceUse, dontMove);
 			}
 		}
 		finally
@@ -369,13 +318,30 @@ public class CreatureAI extends AbstractAI
 		}
 	}
 	
-	protected void changeIntentionToCast(Skill skill, WorldObject target)
+	/**
+	 * Updates the AI state to a casting intention.<br>
+	 * This method sets all necessary parameters for the cast action.<br>
+	 * It then triggers the next think action for the AI.
+	 * @param skill The {@code Skill} being used for the cast.
+	 * @param target The {@code WorldObject} that is being targeted.
+	 * @param item The {@code Item} associated with this skill, if any.
+	 * @param forceUse Whether the {@code true} value indicates a forced use of the skill.
+	 * @param dontMove Whether the {@code true} value prevents the AI from moving during the cast.
+	 */
+	protected void changeIntentionToCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove)
 	{
 		// Set the AI cast target.
-		setCastTarget(target == null ? null : target.asCreature());
+		setCastTarget(target);
 		
 		// Set the AI skill used by INTENTION_CAST.
 		_skill = skill;
+		
+		// Set the AI item that triggered this skill.
+		_item = item;
+		
+		// Set the ctrl/shift pressed parameters.
+		_forceUse = forceUse;
+		_dontMove = dontMove;
 		
 		// Change the Intention of this AbstractAI to CAST.
 		_intention = Intention.CAST;
@@ -385,22 +351,27 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Move To Intention : Stop current Attack and Launch a Move to Location Task.<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack server side AND client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Set the Intention of this AI to MOVE_TO</li>
-	 * <li>Move the actor to Location (x,y,z) server side AND client side by sending Server->Client packet MoveToLocation (broadcast)</li>
-	 * </ul>
+	 * Sets the AI intention to move to a specific location.<br>
+	 * This method stops any current following behavior and cancels active attacks.<br>
+	 * It moves the actor to the coordinates provided by the {@code ILocational} object.
+	 * @param loc The destination location for the movement.
 	 */
 	@Override
 	public void setIntentionMoveTo(ILocational loc)
 	{
-		stopFollow();
 		try
 		{
-			if ((getIntention() == Intention.REST) || _actor.isAllSkillsDisabled() || _actor.isCastingNow())
+			// Stop the follow mode (MOVE_TO is neither FOLLOW nor ATTACK).
+			stopFollow();
+			
+			if (getIntention() == Intention.REST)
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			if (_actor.isAllSkillsDisabled() || _actor.isCastingNow())
 			{
 				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
 				clientActionFailed();
@@ -430,28 +401,46 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Follow Intention : Stop current Attack and Launch a Follow Task.<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack server side AND client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Set the Intention of this AI to FOLLOW</li>
-	 * <li>Create and Launch an AI Follow Task to execute every 1s</li>
-	 * </ul>
+	 * Sets the AI intention to follow a specific target.<br>
+	 * This method checks if the actor is capable of moving and not currently busy.<br>
+	 * It stops auto-attack and starts a periodic follow task for the {@code target}.
+	 * @param target The {@code WorldObject} that the actor should follow.
 	 */
 	@Override
 	public void setIntentionFollow(WorldObject target)
 	{
-		if (target == null)
-		{
-			clientActionFailed();
-			return;
-		}
-		
-		final Creature followTarget = target.asCreature();
 		try
 		{
-			if ((followTarget == null) || (getIntention() == Intention.REST) || _actor.isAllSkillsDisabled() || _actor.isCastingNow() || _actor.isMovementDisabled() || _actor.isDead() || (_actor == followTarget))
+			if (getIntention() == Intention.REST)
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			if (_actor.isAllSkillsDisabled() || _actor.isCastingNow())
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			if (_actor.isMovementDisabled() || (_actor.getMoveSpeed() <= 0))
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			// Dead actors can't follow.
+			if (_actor.isDead())
+			{
+				clientActionFailed();
+				return;
+			}
+			
+			// Do not follow yourself.
+			if (_actor == target)
 			{
 				clientActionFailed();
 				return;
@@ -464,7 +453,7 @@ public class CreatureAI extends AbstractAI
 			_intention = Intention.FOLLOW;
 			
 			// Create and Launch an AI Follow Task to execute every 1s.
-			startFollow(followTarget);
+			startFollow(target.asCreature());
 		}
 		finally
 		{
@@ -477,22 +466,27 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the PickUp Intention : Set the pick up target and Launch a Move To Pawn Task (offset=20).<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Set the AI pick up target</li>
-	 * <li>Set the Intention of this AI to PICK_UP</li>
-	 * <li>Move the actor to Pawn server side AND client side by sending Server->Client packet MoveToPawn (broadcast)</li>
-	 * </ul>
+	 * Sets the AI intention to pick up a specific object.<br>
+	 * This method stops current following behavior and cancels auto-attacks.<br>
+	 * It moves the actor toward the target object if it is an item.
+	 * @param object The {@code WorldObject} that the actor should move to pick up.
 	 */
 	@Override
 	public void setIntentionPickUp(WorldObject object)
 	{
-		stopFollow();
 		try
 		{
-			if ((object == null) || (getIntention() == Intention.REST) || _actor.isAllSkillsDisabled() || _actor.isCastingNow())
+			// Stop the follow mode (PICK_UP is neither FOLLOW nor ATTACK).
+			stopFollow();
+			
+			if (getIntention() == Intention.REST)
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			if (_actor.isAllSkillsDisabled() || _actor.isCastingNow())
 			{
 				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
 				clientActionFailed();
@@ -516,7 +510,8 @@ public class CreatureAI extends AbstractAI
 			if ((object.getX() == 0) && (object.getY() == 0))
 			{
 				// LOGGER.warning("Object in coords 0,0 - using a temporary fix");
-				object.setXYZ(getActor().getX(), getActor().getY(), getActor().getZ() + 5);
+				final Creature actor = getActor();
+				object.setXYZ(actor.getX(), actor.getY(), actor.getZ() + 5);
 			}
 			
 			// Move the actor to Pawn server side AND client side by sending Server->Client packet MoveToPawn (broadcast).
@@ -533,23 +528,28 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Interact Intention : Set the interact target and Launch a Move To Pawn Task (offset=60).<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Set the AI interact target</li>
-	 * <li>Set the Intention of this AI to INTERACT</li>
-	 * <li>Move the actor to Pawn server side AND client side by sending Server->Client packet MoveToPawn (broadcast)</li>
-	 * </ul>
+	 * Sets the AI intention to interact with a specific object.<br>
+	 * This method stops any current following behavior and moves the actor toward the target.<br>
+	 * It cancels the action if the actor is resting or has skills disabled.
+	 * @param object The {@code WorldObject} that the actor will interact with.
 	 */
 	@Override
 	public void setIntentionInteract(WorldObject object)
 	{
-		stopFollow();
 		try
 		{
-			if ((object == null) || (getIntention() == Intention.REST) || _actor.isAllSkillsDisabled() || _actor.isCastingNow())
+			// Stop the follow mode (INTERACT is neither FOLLOW nor ATTACK).
+			stopFollow();
+			
+			final Intention intention = getIntention();
+			if (intention == Intention.REST)
+			{
+				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
+				clientActionFailed();
+				return;
+			}
+			
+			if (_actor.isAllSkillsDisabled() || _actor.isCastingNow())
 			{
 				// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
 				clientActionFailed();
@@ -559,19 +559,17 @@ public class CreatureAI extends AbstractAI
 			// Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast).
 			clientStopAutoAttack();
 			
-			if (getIntention() == Intention.INTERACT)
+			if (intention != Intention.INTERACT)
 			{
-				return;
+				// Set the Intention of this AbstractAI to INTERACT.
+				_intention = Intention.INTERACT;
+				
+				// Set the AI interact target.
+				setTarget(object);
+				
+				// Move the actor to Pawn server side AND client side by sending Server->Client packet MoveToPawn (broadcast).
+				moveToPawn(object, 60);
 			}
-			
-			// Set the Intention of this AbstractAI to INTERACT.
-			_intention = Intention.INTERACT;
-			
-			// Set the AI interact target.
-			setTarget(object);
-			
-			// Move the actor to Pawn server side AND client side by sending Server->Client packet MoveToPawn (broadcast).
-			moveToPawn(object, 60);
 		}
 		finally
 		{
@@ -584,36 +582,57 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Do nothing.
+	 * This method triggers the AI thinking process for the actor.<br>
+	 * It checks if the actor is spawned and has an active AI.<br>
+	 * If a new action triggered by {@code Action.THINK} exists, it executes that action.
 	 */
 	@Override
 	public void notifyActionThink()
 	{
-		// Do nothing.
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
+		{
+			return;
+		}
+		
+		final NextAction nextAction = getNextAction();
+		if ((nextAction != null) && nextAction.isTriggeredBy(Action.THINK))
+		{
+			nextAction.doAction();
+		}
 	}
 	
 	/**
-	 * Do nothing.
+	 * Notifies the AI that a target has triggered an aggression action.<br>
+	 * This method checks if the next scheduled action is an aggression type.<br>
+	 * If it is, the action will be executed immediately.
+	 * @param target The {@code WorldObject} that caused the aggression.
+	 * @param aggro The amount of aggression value added by this action.
 	 */
 	@Override
 	public void notifyActionAggression(WorldObject target, int aggro)
 	{
-		// Do nothing.
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
+		{
+			return;
+		}
+		
+		final NextAction nextAction = getNextAction();
+		if ((nextAction != null) && nextAction.isTriggeredBy(Action.AGGRESSION))
+		{
+			nextAction.doAction();
+		}
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Stunned.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * </ul>
+	 * Notifies the system that the actor's action has been blocked.<br>
+	 * This method stops auto-attacks and movement for the {@code Creature}.<br>
+	 * It also removes any active attack stance tasks from the manager.<br>
+	 * If a blocked action is queued, it will be executed immediately.
 	 */
 	@Override
-	public void notifyActionStunned()
+	public void notifyActionBlocked()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -632,89 +651,21 @@ public class CreatureAI extends AbstractAI
 		clientStopMoving(null);
 		
 		final NextAction nextAction = getNextAction();
-		if ((nextAction != null) && nextAction.isTriggeredBy(Action.STUNNED))
-		{
-			nextAction.doAction();
-		}
-	}
-	
-	@Override
-	public void notifyActionParalyzed()
-	{
-		if (!canHandleAction())
-		{
-			return;
-		}
-		
-		// Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast).
-		_actor.broadcastPacket(new AutoAttackStop(_actor.getObjectId()));
-		if (AttackStanceTaskManager.getInstance().hasAttackStanceTask(_actor))
-		{
-			AttackStanceTaskManager.getInstance().removeAttackStanceTask(_actor);
-		}
-		
-		// Stop Server AutoAttack also.
-		setAutoAttacking(false);
-		
-		// Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast).
-		clientStopMoving(null);
-		
-		final NextAction nextAction = getNextAction();
-		if ((nextAction != null) && nextAction.isTriggeredBy(Action.PARALYZED))
+		if ((nextAction != null) && nextAction.isTriggeredBy(Action.BLOCKED))
 		{
 			nextAction.doAction();
 		}
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Sleeping.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * </ul>
-	 */
-	@Override
-	public void notifyActionSleeping()
-	{
-		if (!canHandleAction())
-		{
-			return;
-		}
-		
-		// Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast).
-		_actor.broadcastPacket(new AutoAttackStop(_actor.getObjectId()));
-		if (AttackStanceTaskManager.getInstance().hasAttackStanceTask(_actor))
-		{
-			AttackStanceTaskManager.getInstance().removeAttackStanceTask(_actor);
-		}
-		
-		// Stop Server AutoAttack also.
-		setAutoAttacking(false);
-		
-		// Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast).
-		clientStopMoving(null);
-		
-		final NextAction nextAction = getNextAction();
-		if ((nextAction != null) && nextAction.isTriggeredBy(Action.SLEEPING))
-		{
-			nextAction.doAction();
-		}
-	}
-	
-	/**
-	 * Launch actions corresponding to the Action Rooted.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * </ul>
+	 * Notifies the AI that the actor has been rooted.<br>
+	 * This method stops movement on both the server and client sides.<br>
+	 * It also triggers any actions specifically tied to the {@code ROOTED} state.
 	 */
 	@Override
 	public void notifyActionRooted()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -730,17 +681,14 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Confused.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * </ul>
+	 * Notifies the AI that the actor has been confused.<br>
+	 * This method stops all movement for the actor on both the server and client sides.<br>
+	 * It also triggers any specific actions associated with the {@code CONFUSED} state.
 	 */
 	@Override
 	public void notifyActionConfused()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -756,17 +704,14 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Muted.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Break a cast and send Server->Client ActionFailed packet and a System Message to the Creature</li>
-	 * </ul>
+	 * This method is called when the actor becomes muted.<br>
+	 * It checks if the current action was triggered by a {@code MUTED} status.<br>
+	 * If so, it executes that specific action.
 	 */
 	@Override
 	public void notifyActionMuted()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -779,31 +724,42 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Do nothing.
+	 * This method is called when an action performed by the actor was evaded.<br>
+	 * It checks if the next scheduled action was triggered by an evasion event.<br>
+	 * If so, it executes that specific action immediately.
+	 * @param attacker The {@code WorldObject} that attempted to perform the action.
 	 */
 	@Override
 	public void notifyActionEvaded(WorldObject attacker)
 	{
-		// Do nothing.
-	}
-	
-	/**
-	 * Launch actions corresponding to the Action ReadyToAct.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
-	 */
-	@Override
-	public void notifyActionReadyToAct()
-	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
 		
-		if (!_actor.isCastingNow() && !_actor.isCastingSimultaneouslyNow())
+		final NextAction nextAction = getNextAction();
+		if ((nextAction != null) && nextAction.isTriggeredBy(Action.EVADED))
+		{
+			nextAction.doAction();
+		}
+	}
+	
+	/**
+	 * Signals that the actor is ready to perform its next action.<br>
+	 * This method checks if the actor can think and execute a new task.<br>
+	 * It triggers {@code notifyActionThink()} if the actor is not currently casting.<br>
+	 * If a valid action is found, it executes that action immediately.
+	 */
+	@Override
+	public void notifyActionReadyToAct()
+	{
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
+		{
+			return;
+		}
+		
+		// Skip if the actor is casting (matches the prior dispatcher gate).
+		if (!_actor.isCastingNow())
 		{
 			// Launch actions corresponding to the Action Think.
 			notifyActionThink();
@@ -817,51 +773,46 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Do nothing.
-	 */
-	@Override
-	public void notifyActionUserCmd(Object arg0, Object arg1)
-	{
-		// Do nothing.
-	}
-	
-	/**
-	 * Launch actions corresponding to the Action Arrived.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>If the Intention was MOVE_TO, set the Intention to ACTIVE</li>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
+	 * This method is called when an actor reaches its destination.<br>
+	 * It updates the actor's zone and checks if it should move to the next point.<br>
+	 * If the movement is finished, it notifies the {@code WalkingManager} and triggers any relevant scripts.<br>
+	 * Finally, it executes the next action if one was scheduled for arrival.
 	 */
 	@Override
 	public void notifyActionArrived()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
 		
 		try
 		{
-			if (_actor.isCastingNow() || _actor.isCastingSimultaneouslyNow())
+			// Skip if the actor is casting (matches the prior dispatcher gate, e.g. from stopmove during cast).
+			if (_actor.isCastingNow())
 			{
 				return;
 			}
 			
-			_actor.revalidateZone(true);
+			getActor().revalidateZone(true);
 			
-			if (_actor.moveToNextRoutePoint())
+			if (getActor().moveToNextRoutePoint())
 			{
 				return;
 			}
 			
 			clientStoppedMoving();
 			
+			// If the Intention was MOVE_TO, set the Intention to ACTIVE.
+			if (getIntention() == Intention.MOVE_TO)
+			{
+				setIntentionActive();
+			}
+			
 			if (_actor.isNpc())
 			{
 				final Npc npc = _actor.asNpc();
-				WalkingManager.getInstance().onArrived(npc); // Walking Manager support.
+				WalkingTaskManager.getInstance().onArrived(npc); // Walking Manager support.
 				
 				// Notify to scripts
 				if (EventDispatcher.getInstance().hasListener(EventType.ON_NPC_MOVE_FINISHED, npc))
@@ -873,12 +824,6 @@ public class CreatureAI extends AbstractAI
 					
 					EventDispatcher.getInstance().notifyEventAsync(_onNpcMoveFinished, npc);
 				}
-			}
-			
-			// If the Intention was MOVE_TO, set the Intention to ACTIVE.
-			if (getIntention() == Intention.MOVE_TO)
-			{
-				setIntentionActive();
 			}
 			
 			// Launch actions corresponding to the Action Think.
@@ -896,22 +841,20 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action ArrivedRevalidate.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
+	 * This method is called when an actor arrives at a destination.<br>
+	 * It checks if the actor should perform a new action based on its current state.<br>
+	 * If the actor is moving, it triggers {@code notifyActionThink()}.<br>
+	 * It also executes any next action triggered by {@code Action.ARRIVED_REVALIDATE}.
 	 */
 	@Override
 	public void notifyActionArrivedRevalidate()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
 		
-		// This is disregarded if the char is not moving any more.
+		// Skip if the actor is not moving any more (matches the prior dispatcher gate).
 		if (_actor.isMoving())
 		{
 			// Launch actions corresponding to the Action Think.
@@ -926,25 +869,22 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action ArrivedBlocked.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * <li>If the Intention was MOVE_TO, set the Intention to ACTIVE</li>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
+	 * Notifies the actor that it has arrived at a location but is blocked.<br>
+	 * This method stops movement on both the server and client sides.<br>
+	 * It then triggers the next available action if one exists for this state.
+	 * @param location The {@code Location} where the actor was blocked.
 	 */
 	@Override
 	public void notifyActionArrivedBlocked(Location location)
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
 		
 		// If the Intention was MOVE_TO, set the Intention to ACTIVE.
-		if ((getIntention() == Intention.MOVE_TO) || (getIntention() == Intention.CAST))
+		final Intention intention = getIntention();
+		if ((intention == Intention.MOVE_TO) || (intention == Intention.CAST))
 		{
 			setIntentionActive();
 		}
@@ -963,88 +903,56 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action ForgetObject.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>If the object was targeted and the Intention was INTERACT or PICK_UP, set the Intention to ACTIVE</li>
-	 * <li>If the object was targeted to attack, stop the auto-attack, cancel target and set the Intention to ACTIVE</li>
-	 * <li>If the object was targeted to cast, cancel target and set the Intention to ACTIVE</li>
-	 * <li>If the object was targeted to follow, stop the movement, cancel AI Follow Task and set the Intention to ACTIVE</li>
-	 * <li>If the targeted object was the actor , cancel AI target, stop AI Follow Task, stop the movement and set the Intention to IDLE</li>
-	 * </ul>
+	 * This method handles the logic for when an actor forgets a specific object.<br>
+	 * It removes the object from seen creatures and cancels any active casts or follow tasks.<br>
+	 * If the forgotten object was the current target, it resets the intention to {@code ACTIVE} or {@code IDLE}.<br>
+	 * Finally, it executes any pending actions triggered by a {@code FORGET_OBJECT} event.
+	 * @param object The {@code WorldObject} that the actor is forgetting.
 	 */
 	@Override
 	public void notifyActionForgetObject(WorldObject object)
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
 		
-		try
+		// Remove the object from the seen creatures list (matches the prior dispatcher side effect).
+		_actor.removeSeenCreature(object);
+		
+		final WorldObject target = getTarget();
+		
+		// Stop any casting pointing to this object.
+		getActor().abortCast(sc -> sc.getTarget() == object);
+		
+		// If the object was targeted and the Intention was INTERACT or PICK_UP, set the Intention to ACTIVE.
+		if (target == object)
 		{
-			_actor.removeSeenCreature(object);
+			setTarget(null);
 			
-			// If the object was targeted and the Intention was INTERACT or PICK_UP, set the Intention to ACTIVE.
-			if (getTarget() == object)
-			{
-				setTarget(null);
-				
-				if ((getIntention() == Intention.INTERACT) || (getIntention() == Intention.PICK_UP))
-				{
-					setIntentionActive();
-				}
-			}
-			
-			// Check if the object was targeted to attack.
-			if (getAttackTarget() == object)
-			{
-				// Cancel attack target
-				setAttackTarget(null);
-				
-				// Set the Intention of this AbstractAI to ACTIVE.
-				if ((object == null) || !object.isCreature() || !object.asCreature().isAlikeDead()) // Fixes stop move from cast target decay.
-				{
-					setIntentionActive();
-				}
-			}
-			
-			// Check if the object was targeted to cast.
-			if (getCastTarget() == object)
-			{
-				// Cancel cast target
-				setCastTarget(null);
-				
-				// Set the Intention of this AbstractAI to ACTIVE.
-				if ((object == null) || !object.isCreature() || !object.asCreature().isAlikeDead()) // Fixes stop move from cast target decay.
-				{
-					setIntentionActive();
-				}
-			}
-			
-			// Check if the object was targeted to follow.
-			if (getFollowTarget() == object)
+			if (isFollowing())
 			{
 				// Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast).
 				clientStopMoving(null);
 				
 				// Stop an AI Follow Task.
 				stopFollow();
-				
-				// Set the Intention of this AbstractAI to ACTIVE.
+			}
+			
+			// Stop any intention that has target we want to forget.
+			if (getIntention() != Intention.MOVE_TO)
+			{
 				setIntentionActive();
 			}
-			
-			// Check if the targeted object was the actor.
-			if (_actor != object)
-			{
-				return;
-			}
-			
-			// Cancel AI target
+		}
+		
+		// Check if the targeted object was the actor.
+		if (_actor == object)
+		{
+			// Cancel AI target.
 			setTarget(null);
-			setAttackTarget(null);
+			
+			// Init cast target.
 			setCastTarget(null);
 			
 			// Stop an AI Follow Task.
@@ -1056,29 +964,23 @@ public class CreatureAI extends AbstractAI
 			// Set the Intention of this AbstractAI to IDLE.
 			_intention = Intention.IDLE;
 		}
-		finally
+		
+		final NextAction nextAction = getNextAction();
+		if ((nextAction != null) && nextAction.isTriggeredBy(Action.FORGET_OBJECT))
 		{
-			final NextAction nextAction = getNextAction();
-			if ((nextAction != null) && nextAction.isTriggeredBy(Action.FORGET_OBJECT))
-			{
-				nextAction.doAction();
-			}
+			nextAction.doAction();
 		}
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Cancel.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop an AI Follow Task</li>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
+	 * Notifies the AI that its current action has been cancelled.<br>
+	 * This method aborts any active casts and stops follow tasks.<br>
+	 * It then triggers a new thought process to determine the next behavior.
 	 */
 	@Override
 	public void notifyActionCancel()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -1104,18 +1006,14 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Dead.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop an AI Follow Task</li>
-	 * <li>Kill the actor client side by sending Server->Client packet AutoAttackStop, StopMove/StopRotation, Die (broadcast)</li>
-	 * </ul>
+	 * Notifies the system that the actor has died.<br>
+	 * This method stops all current AI tasks and clears display effects.<br>
+	 * It sends a death notification to the client and handles any actions triggered by death.
 	 */
 	@Override
 	public void notifyActionDeath()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -1139,17 +1037,15 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Fake Death.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop an AI Follow Task</li>
-	 * </ul>
+	 * This method handles the logic for when an actor performs a fake death action.<br>
+	 * It stops any active follow tasks and movement.<br>
+	 * The AI intention is reset to {@code IDLE}.<br>
+	 * Any specific targets are cleared from the current state.
 	 */
 	@Override
 	public void notifyActionFakeDeath()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -1164,7 +1060,6 @@ public class CreatureAI extends AbstractAI
 		_intention = Intention.IDLE;
 		setTarget(null);
 		setCastTarget(null);
-		setAttackTarget(null);
 		
 		final NextAction nextAction = getNextAction();
 		if ((nextAction != null) && nextAction.isTriggeredBy(Action.FAKE_DEATH))
@@ -1174,12 +1069,14 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Do nothing.
+	 * This method is called when a casting action finishes.<br>
+	 * It checks if the actor has an AI and is currently spawned.<br>
+	 * If the next action is triggered by {@code Action.FINISH_CASTING}, it executes that action.
 	 */
 	@Override
 	public void notifyActionFinishCasting()
 	{
-		if (!canHandleAction())
+		if ((!_actor.isSpawned() && !_actor.isTeleporting()) || !_actor.hasAI())
 		{
 			return;
 		}
@@ -1191,34 +1088,14 @@ public class CreatureAI extends AbstractAI
 		}
 	}
 	
-	@Override
-	public void notifyActionAfraid(WorldObject effector, boolean start)
-	{
-		if (!canHandleAction() || (effector == null))
-		{
-			return;
-		}
-		
-		final Creature effectorCreature = effector.asCreature();
-		final double radians = Math.toRadians(start && (effectorCreature != null) ? LocationUtil.calculateAngleFrom(effectorCreature, _actor) : LocationUtil.convertHeadingToDegree(_actor.getHeading()));
-		final int posX = (int) (_actor.getX() + (FEAR_RANGE * Math.cos(radians)));
-		final int posY = (int) (_actor.getY() + (FEAR_RANGE * Math.sin(radians)));
-		final int posZ = _actor.getZ();
-		if (!_actor.isPet())
-		{
-			_actor.setRunning();
-		}
-		
-		// If pathfinding enabled the creature will go to the destination or it will go to the nearest obstacle.
-		setIntentionMoveTo(GeoEngineConfig.PATHFINDING > 0 ? GeoEngine.getInstance().getValidLocation(_actor.getX(), _actor.getY(), _actor.getZ(), posX, posY, posZ, _actor.getInstanceId()) : new Location(posX, posY, posZ));
-		
-		final NextAction nextAction = getNextAction();
-		if ((nextAction != null) && nextAction.isTriggeredBy(Action.AFRAID))
-		{
-			nextAction.doAction();
-		}
-	}
-	
+	/**
+	 * Checks if the actor should move toward a specific position.<br>
+	 * It calculates the distance and updates movement if necessary.<br>
+	 * This method handles pathing logic for NPCs and other entities.
+	 * @param worldPosition The target {@code ILocational} to move towards.
+	 * @param offset The radius or distance used for calculation.
+	 * @return {@code true} if the actor starts moving, otherwise {@code false}.
+	 */
 	protected boolean maybeMoveToPosition(ILocational worldPosition, int offset)
 	{
 		if (worldPosition == null)
@@ -1234,7 +1111,7 @@ public class CreatureAI extends AbstractAI
 		
 		if (!_actor.isInsideRadius2D(worldPosition, offset + _actor.getTemplate().getCollisionRadius()))
 		{
-			if (_actor.isMovementDisabled())
+			if (_actor.isMovementDisabled() || (_actor.getMoveSpeed() <= 0))
 			{
 				return true;
 			}
@@ -1271,22 +1148,12 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Manage the Move to Pawn action in function of the distance and of the Interact area.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Get the distance between the current position of the Creature and the target (x,y)</li>
-	 * <li>If the distance > offset+20, move the actor (by running) to Pawn server side AND client side by sending Server->Client packet MoveToPawn (broadcast)</li>
-	 * <li>If the distance <= offset+20, Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>PLayerAI, SummonAI</li>
-	 * </ul>
-	 * @param target The targeted WorldObject
-	 * @param offsetValue The Interact area radius
-	 * @return True if a movement must be done
+	 * Checks if the actor should move toward a specific target based on distance.<br>
+	 * This method handles collision offsets and movement logic for different intentions.<br>
+	 * It may trigger following behavior or update the actor's current intention.
+	 * @param target The {@code WorldObject} to move towards.
+	 * @param offsetValue The base distance offset to use for the check.
+	 * @return {@code true} if the actor should proceed with moving or acting, {@code false} otherwise.
 	 */
 	protected boolean maybeMoveToPawn(WorldObject target, int offsetValue)
 	{
@@ -1345,17 +1212,34 @@ public class CreatureAI extends AbstractAI
 			int offset = offsetValue;
 			if (target.isCreature() && !target.isDoor())
 			{
-				if (target.asCreature().isMoving())
-				{
-					offset -= 100;
-				}
+				final Creature targetCreature = target.asCreature();
 				
-				if (offset < 5)
+				// The follow task loses a summon's quarry the moment it moves, so a summon heads for the target on every think instead.
+				if (_actor.isSummon())
 				{
-					offset = 5;
+					if (targetCreature.isMoving())
+					{
+						moveTo(targetCreature.getX(), targetCreature.getY(), targetCreature.getZ());
+					}
+					else
+					{
+						moveToPawn(targetCreature, 0);
+					}
 				}
-				
-				startFollow(target.asCreature(), offset);
+				else
+				{
+					if (targetCreature.isMoving())
+					{
+						offset -= 100;
+					}
+					
+					if (offset < 5)
+					{
+						offset = 5;
+					}
+					
+					startFollow(targetCreature, offset);
+				}
 			}
 			else
 			{
@@ -1377,21 +1261,11 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Modify current Intention and actions if the target is lost or dead.<br>
-	 * <br>
-	 * <b><u>Actions</u> : <i>If the target is lost or dead</i></b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * <li>Set the Intention of this AbstractAI to ACTIVE</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>PLayerAI, SummonAI</li>
-	 * </ul>
-	 * @param target The targeted WorldObject
-	 * @return True if the target is lost or dead (false if fakedeath)
+	 * Checks if the specified {@code Creature} is no longer available.<br>
+	 * This happens if the target is {@code null} or is dead.<br>
+	 * If true, it resets the intention to active.
+	 * @param target The {@code Creature} to check.
+	 * @return {@code true} if the target is lost or dead, otherwise {@code false}.
 	 */
 	protected boolean checkTargetLostOrDead(Creature target)
 	{
@@ -1405,21 +1279,10 @@ public class CreatureAI extends AbstractAI
 	}
 	
 	/**
-	 * Modify current Intention and actions if the target is lost.<br>
-	 * <br>
-	 * <b><u>Actions</u> : <i>If the target is lost</i></b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Stop the actor movement server side AND client side by sending Server->Client packet StopMove/StopRotation (broadcast)</li>
-	 * <li>Set the Intention of this AbstractAI to ACTIVE</li>
-	 * </ul>
-	 * <br>
-	 * <b><u>Example of use</u>:</b>
-	 * <ul>
-	 * <li>PlayerAI, SummonAI</li>
-	 * </ul>
-	 * @param target The targeted WorldObject
-	 * @return True if the target is lost
+	 * Checks if the specified {@code WorldObject} is no longer reachable or visible.<br>
+	 * This method updates the actor's intention to active if the target is lost.
+	 * @param target The {@code WorldObject} to check for visibility and reachability.
+	 * @return {@code true} if the target is lost, otherwise {@code false}.
 	 */
 	protected boolean checkTargetLost(WorldObject target)
 	{
@@ -1474,19 +1337,18 @@ public class CreatureAI extends AbstractAI
 		public boolean isHealer = false;
 		public boolean isFighter = false;
 		public boolean cannotMoveOnLand = false;
-		public List<Skill> generalSkills = new ArrayList<>();
-		public List<Skill> buffSkills = new ArrayList<>();
+		public Set<Skill> generalSkills = ConcurrentHashMap.newKeySet();
+		public Set<Skill> buffSkills = ConcurrentHashMap.newKeySet();
 		public int lastBuffTick = 0;
-		public List<Skill> debuffSkills = new ArrayList<>();
+		public Set<Skill> debuffSkills = ConcurrentHashMap.newKeySet();
 		public int lastDebuffTick = 0;
-		public List<Skill> cancelSkills = new ArrayList<>();
-		public List<Skill> healSkills = new ArrayList<>();
-		// public List<L2Skill> trickSkills = new ArrayList<>();
-		public List<Skill> generalDisablers = new ArrayList<>();
-		public List<Skill> sleepSkills = new ArrayList<>();
-		public List<Skill> rootSkills = new ArrayList<>();
-		public List<Skill> muteSkills = new ArrayList<>();
-		public List<Skill> resurrectSkills = new ArrayList<>();
+		public Set<Skill> cancelSkills = ConcurrentHashMap.newKeySet();
+		public Set<Skill> healSkills = ConcurrentHashMap.newKeySet();
+		public Set<Skill> generalDisablers = ConcurrentHashMap.newKeySet();
+		public Set<Skill> sleepSkills = ConcurrentHashMap.newKeySet();
+		public Set<Skill> rootSkills = ConcurrentHashMap.newKeySet();
+		public Set<Skill> muteSkills = ConcurrentHashMap.newKeySet();
+		public Set<Skill> resurrectSkills = ConcurrentHashMap.newKeySet();
 		public boolean hasHealOrResurrect = false;
 		public boolean hasLongRangeSkills = false;
 		public boolean hasLongRangeDamageSkills = false;
@@ -1668,176 +1530,5 @@ public class CreatureAI extends AbstractAI
 				isMage = false;
 			}
 		}
-	}
-	
-	protected class TargetAnalysis
-	{
-		public Creature creature;
-		public boolean isMage;
-		public boolean isBalanced;
-		public boolean isArcher;
-		public boolean isFighter;
-		public boolean isCanceled;
-		public boolean isSlower;
-		public boolean isMagicResistant;
-		
-		public TargetAnalysis()
-		{
-		}
-		
-		public void update(Creature target)
-		{
-			// Update status once in 4 seconds.
-			if ((target == creature) && (Rnd.get(100) > 25))
-			{
-				return;
-			}
-			
-			creature = target;
-			if (target == null)
-			{
-				return;
-			}
-			
-			isMage = false;
-			isBalanced = false;
-			isArcher = false;
-			isFighter = false;
-			isCanceled = false;
-			if (target.getMAtk(null, null) > (1.5 * target.getPAtk(null)))
-			{
-				isMage = true;
-			}
-			else if (((target.getPAtk(null) * 0.8) < target.getMAtk(null, null)) || ((target.getMAtk(null, null) * 0.8) > target.getPAtk(null)))
-			{
-				isBalanced = true;
-			}
-			else
-			{
-				final Weapon weapon = target.getActiveWeaponItem();
-				if ((weapon != null) && (weapon.getItemType() == WeaponType.BOW))
-				{
-					isArcher = true;
-				}
-				else
-				{
-					isFighter = true;
-				}
-			}
-			
-			isSlower = target.getRunSpeed() < (_actor.getRunSpeed() - 3);
-			isMagicResistant = (target.getMDef(null, null) * 1.2) > _actor.getMAtk(null, null);
-			if (target.getBuffCount() < 4)
-			{
-				isCanceled = true;
-			}
-		}
-	}
-	
-	public boolean canAura(Skill sk)
-	{
-		if ((sk.getTargetType() == TargetType.AURA) || (sk.getTargetType() == TargetType.BEHIND_AURA) || (sk.getTargetType() == TargetType.FRONT_AURA) || (sk.getTargetType() == TargetType.AURA_CORPSE_MOB))
-		{
-			if (World.getFirstVisibleObjectInRange(_actor, Creature.class, sk.getAffectRange(), target -> target == getAttackTarget()) != null)
-			{
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
-	public boolean canAOE(Skill sk)
-	{
-		if (sk.hasEffectType(EffectType.DISPEL, EffectType.DISPEL_BY_SLOT))
-		{
-			if ((sk.getTargetType() == TargetType.AURA) || (sk.getTargetType() == TargetType.BEHIND_AURA) || (sk.getTargetType() == TargetType.FRONT_AURA) || (sk.getTargetType() == TargetType.AURA_CORPSE_MOB))
-			{
-				final boolean cancast = World.getFirstVisibleObjectInRange(_actor, Creature.class, sk.getAffectRange(), target -> GeoEngine.getInstance().canSeeTarget(_actor, target) && !(target.isAttackable() && !_actor.asNpc().isChaos()) && target.isAffectedBySkill(sk.getId())) == null;
-				
-				if (cancast)
-				{
-					return true;
-				}
-			}
-			else if ((sk.getTargetType() == TargetType.AREA) || (sk.getTargetType() == TargetType.BEHIND_AREA) || (sk.getTargetType() == TargetType.FRONT_AREA))
-			{
-				boolean cancast = true;
-				for (Creature target : World.getVisibleObjectsInRange(getAttackTarget(), Creature.class, sk.getAffectRange()))
-				{
-					if (!GeoEngine.getInstance().canSeeTarget(_actor, target) || (target == null) || (target.isAttackable() && !_actor.asNpc().isChaos()))
-					{
-						continue;
-					}
-					
-					if (!target.getEffectList().isEmpty())
-					{
-						cancast = true;
-					}
-				}
-				
-				if (cancast)
-				{
-					return true;
-				}
-			}
-		}
-		else if ((sk.getTargetType() == TargetType.AURA) || (sk.getTargetType() == TargetType.BEHIND_AURA) || (sk.getTargetType() == TargetType.FRONT_AURA) || (sk.getTargetType() == TargetType.AURA_CORPSE_MOB))
-		{
-			final boolean cancast = World.getFirstVisibleObjectInRange(_actor, Creature.class, sk.getAffectRange(), target -> GeoEngine.getInstance().canSeeTarget(_actor, target) && !(target.isAttackable() && !_actor.asNpc().isChaos()) && !target.getEffectList().isEmpty()) != null;
-			
-			if (cancast)
-			{
-				return true;
-			}
-		}
-		else if ((sk.getTargetType() == TargetType.AREA) || (sk.getTargetType() == TargetType.BEHIND_AREA) || (sk.getTargetType() == TargetType.FRONT_AREA))
-		{
-			final boolean cancast = World.getFirstVisibleObjectInRange(getAttackTarget(), Creature.class, sk.getAffectRange(), target -> GeoEngine.getInstance().canSeeTarget(_actor, target) && !(target.isAttackable() && !_actor.asNpc().isChaos()) && target.isAffectedBySkill(sk.getId())) == null;
-			
-			if (cancast)
-			{
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
-	public boolean canParty(Skill sk)
-	{
-		if (isParty(sk))
-		{
-			int count = 0;
-			int ccount = 0;
-			for (Attackable target : World.getVisibleObjectsInRange(_actor, Attackable.class, sk.getAffectRange()))
-			{
-				if (!GeoEngine.getInstance().canSeeTarget(_actor, target))
-				{
-					continue;
-				}
-				
-				if (target.isInMyClan(_actor.asNpc()))
-				{
-					count++;
-					if (target.isAffectedBySkill(sk.getId()))
-					{
-						ccount++;
-					}
-				}
-			}
-			
-			if (ccount < count)
-			{
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
-	public boolean isParty(Skill sk)
-	{
-		return sk.getTargetType() == TargetType.PARTY;
 	}
 }

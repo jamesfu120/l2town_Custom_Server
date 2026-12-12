@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q10542_SearchingForNewPower.Q10542_SearchingForNewPower;
 
 /**
- * Toyron AI.
+ * This class defines the artificial intelligence behavior for the {@code Toyron} NPC.<br>
+ * It handles the logic and interactions for this specific entity within its area.
  * @author Gladicek
  */
 public class Toyron extends Script
@@ -41,6 +42,10 @@ public class Toyron extends Script
 	// Location
 	private static final Location MUSEUM_OUT = new Location(-111464, 255828, -1440);
 	
+	/**
+	 * Private constructor for the {@code Toyron} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Toyron()
 	{
 		addStartNpc(TOYRON);
@@ -49,6 +54,15 @@ public class Toyron extends Script
 		addSpawnId(TOYRON);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Toyron} script.<br>
+	 * This method checks for the {@code museum_teleport} event to move players.<br>
+	 * It verifies if the player is inside the correct instance before teleporting.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity that triggered the event.
+	 * @param player The {@code Player} who interacted with the NPC.
+	 * @return The result of the super class event handler.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -65,15 +79,28 @@ public class Toyron extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} is spawned.<br>
+	 * It sets the NPC to be invulnerable.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setInvul(true);
 	}
 	
+	/**
+	 * Determines the correct dialogue file for a player's first interaction with an {@code Npc}.<br>
+	 * This method checks the current quest progress of the {@code Player}.<br>
+	 * It returns the filename based on specific quest conditions.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -87,11 +114,15 @@ public class Toyron extends Script
 				switch (qs.getCond())
 				{
 					case 3:
+					{
 						htmltext = "33004-01.html";
 						break;
+					}
 					case 4:
+					{
 						htmltext = "33004-02.html";
 						break;
+					}
 				}
 			}
 		}
@@ -99,6 +130,11 @@ public class Toyron extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Toyron} class.<br>
+	 * It initializes a new instance of the {@code Toyron} object.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Toyron();

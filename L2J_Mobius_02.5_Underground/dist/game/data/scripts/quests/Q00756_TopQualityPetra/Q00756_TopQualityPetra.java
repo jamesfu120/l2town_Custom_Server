@@ -24,12 +24,12 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q00756_TopQualityPetra extends Quest
 {
@@ -63,6 +63,11 @@ public class Q00756_TopQualityPetra extends Quest
 		{
 			case "petra_of_zahaq_q0756_03.html":
 			{
+				if ((qs == null) || !qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasQuestItems(player, ZAHAK_PETRA))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				takeItems(player, ZAHAK_PETRA, 1);
 				giveItems(player, TOP_QUALITY_PETRA, 1);
@@ -70,10 +75,15 @@ public class Q00756_TopQualityPetra extends Quest
 			}
 			case "sofa_aku_q0756_02.html":
 			{
+				if ((qs == null) || !qs.isCond(1) || !hasQuestItems(player, TOP_QUALITY_PETRA))
+				{
+					return null;
+				}
+				
 				takeItems(player, TOP_QUALITY_PETRA, -1);
-				addExpAndSp(player, 570676680, 26102484);
+				addExpAndSp(player, 570676680, 136962);
 				giveItems(player, AKU_MARK, 1);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				break;
 			}
 		}

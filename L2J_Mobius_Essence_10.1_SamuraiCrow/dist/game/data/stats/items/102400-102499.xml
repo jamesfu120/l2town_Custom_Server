@@ -1091,7 +1091,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<skills>
-			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
+			<skill id="50166" level="1" /> <!-- Scroll: Enchant Talisman of Baium -->
 		</skills>
 	</item>
 	<item id="102458" name="Improved Scroll: Enchant Rare Accessories (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -1107,7 +1107,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<skills>
-			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
+			<skill id="40235" level="1" /> <!-- Improved Scroll: Enchant Rare Accessories -->
 		</skills>
 	</item>
 	<item id="102459" name="Stable Scroll: Enchant A-grade Weapon (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -1124,7 +1124,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<skills>
-			<skill id="2006" level="1" /> <!-- Scroll: Enchant A-grade Weapon -->
+			<skill id="40542" level="1" /> <!-- Stable Scroll: Enchant A-grade Weapon -->
 		</skills>
 	</item>
 	<item id="102460" name="Stable Scroll: Enchant A-grade Armor (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -1141,7 +1141,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<skills>
-			<skill id="2007" level="1" /> <!-- Scroll: Enchant A-grade Armor -->
+			<skill id="40543" level="1" /> <!-- Stable Scroll: Enchant A-grade Armor -->
 		</skills>
 	</item>
 	<item id="102461" name="Equipment Enchant Scroll Pack (Time-limited)" additionalName="Sealed" type="EtcItem">

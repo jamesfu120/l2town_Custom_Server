@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00503_PursuitOfClanAmbition;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Pursuit Of Clan Ambition (503)
- * @author ivantotov, Zoey76
+ * @author Mobius
  */
 public class Q00503_PursuitOfClanAmbition extends Quest
 {
@@ -113,6 +117,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30760-12.html":
 			{
+				if (!qs.isMemoState(3000))
+				{
+					break;
+				}
+				
 				giveItems(player, GUSTAVS_2ND_LETTER, 1);
 				qs.setMemoState(4000);
 				qs.setCond(4);
@@ -121,6 +130,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30760-16.html":
 			{
+				if (!qs.isMemoState(6000))
+				{
+					break;
+				}
+				
 				giveItems(player, GUSTAVS_3RD_LETTER, 1);
 				qs.setMemoState(7000);
 				qs.setCond(7);
@@ -132,7 +146,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				if (hasQuestItems(player, SCEPTER_OF_JUDGMENT))
 				{
 					giveItems(player, SEAL_OF_ASPIRATION, 1);
-					addExpAndSp(player, 0, 250000);
+					addExpAndSp(player, 0, 60);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -140,6 +154,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30760-22.html":
 			{
+				if ((qs.getMemoState() < 8700) || (qs.getMemoState() >= 10000) || !player.isClanLeader())
+				{
+					break;
+				}
+				
 				qs.setMemoState(10000);
 				qs.setCond(12);
 				htmltext = event;
@@ -150,7 +169,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				if (hasQuestItems(player, SCEPTER_OF_JUDGMENT))
 				{
 					giveItems(player, SEAL_OF_ASPIRATION, 1);
-					addExpAndSp(player, 0, 250000);
+					addExpAndSp(player, 0, 60);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -169,6 +188,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30645-03.html":
 			{
+				if (!qs.isMemoState(1000) || !player.isClanLeader() || !hasQuestItems(player, GUSTAVS_1ST_LETTER))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_1ST_LETTER, -1);
 				qs.setMemoState(2000);
 				qs.setCond(2, true);
@@ -181,20 +205,16 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					giveItems(player, BLITZ_WYRM_EGG, 3);
 					qs.setMemoState(qs.getMemoState() + 100);
-					final Npc wyrm1 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm1, player);
-					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					startScriptTimer("DESPAWN", 10000, npc, player);
 					htmltext = event;
 				}
 				else if (qs.isMemoState(2100) || qs.isMemoState(2111) || qs.isMemoState(2110) || qs.isMemoState(2101))
 				{
-					final Npc wyrm1 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm1, player);
-					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					startScriptTimer("DESPAWN", 10000, npc, player);
 					htmltext = "30761-03.html";
 				}
 				break;
@@ -206,20 +226,16 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					giveItems(player, BLITZ_WYRM_EGG, 3);
 					giveItems(player, MIST_DRAKES_EGG, 4);
 					qs.setMemoState(qs.getMemoState() + 10);
-					final Npc wyrm1 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm1, player);
-					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					startScriptTimer("DESPAWN", 10000, npc, player);
 					htmltext = event;
 				}
 				else if (qs.isMemoState(2100) || qs.isMemoState(2111) || qs.isMemoState(2011) || qs.isMemoState(2110))
 				{
-					final Npc wyrm1 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm1, player);
-					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					addAttackDesire(addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000), player);
+					startScriptTimer("DESPAWN", 10000, npc, player);
 					htmltext = "30762-03.html";
 				}
 				break;
@@ -238,6 +254,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30764-03.html":
 			{
+				if (!qs.isMemoState(4000) || !hasQuestItems(player, GUSTAVS_2ND_LETTER))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_2ND_LETTER, -1);
 				qs.setMemoState(5000);
 				qs.setCond(5, true);
@@ -246,6 +267,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30764-06.html":
 			{
+				if (!qs.isMemoState(4000) || !hasQuestItems(player, GUSTAVS_2ND_LETTER, BLACK_ANVIL_COIN))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_2ND_LETTER, -1);
 				takeItems(player, BLACK_ANVIL_COIN, -1);
 				giveItems(player, RECIPE_SPITEFUL_SOUL_ENERGY, 1);
@@ -256,6 +282,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30765-04.html":
 			{
+				if ((qs.getMemoState() < 8500) || (qs.getMemoState() >= 8700) || !hasQuestItems(player, IMPERIAL_KEY))
+				{
+					break;
+				}
+				
 				takeItems(player, IMPERIAL_KEY, -1);
 				giveItems(player, SCEPTER_OF_JUDGMENT, 1);
 				qs.setMemoState(8700);
@@ -264,10 +295,15 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30766-04.html":
 			{
+				if (!qs.isMemoState(8000))
+				{
+					break;
+				}
+				
 				qs.setMemoState(8100);
 				qs.setCond(9, true);
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.BLOOD_AND_HONOR));
-				startQuestTimer("SPAWN_WITCH", 5000, npc, player);
+				startScriptTimer("SPAWN_WITCH", 5000, npc, player);
 				htmltext = event;
 				break;
 			}
@@ -276,7 +312,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				if (hasQuestItems(player, SCEPTER_OF_JUDGMENT))
 				{
 					giveItems(player, SEAL_OF_ASPIRATION, 1);
-					addExpAndSp(player, 0, 250000);
+					addExpAndSp(player, 0, 60);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -284,6 +320,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30868-04.html":
 			{
+				if (!qs.isMemoState(7000) || !hasQuestItems(player, GUSTAVS_3RD_LETTER))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_3RD_LETTER, -1);
 				qs.setMemoState(8000);
 				qs.setCond(8, true);
@@ -292,6 +333,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30868-10.html":
 			{
+				if (!qs.isMemoState(8700))
+				{
+					break;
+				}
+				
 				qs.setMemoState(9000);
 				qs.setCond(11, true);
 				htmltext = event;
@@ -312,6 +358,21 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				htmltext = event;
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "SPAWN_WITCH":
 			{
 				final Npc athrea = addSpawn(WITCH_ATHREA, 160688, 21296, -3714, 0, false, 180000);
@@ -325,116 +386,8 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				npc.deleteMe();
 				break;
 			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			return;
-		}
-		
-		final Clan clan = killer.getClan();
-		if (clan == null)
-		{
-			return;
-		}
-		
-		final Player leader = clan.getLeader().getPlayer();
-		if ((leader == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, leader, true))
-		{
-			return;
-		}
-		
-		final QuestState leaderQS = getQuestState(leader, false);
-		if (leaderQS == null)
-		{
-			return;
-		}
-		
-		switch (npc.getId())
-		{
-			case DRAKE:
-			case DRAKE2:
+			default:
 			{
-				if ((leaderQS.getMemoState() >= 2000) || (leaderQS.getMemoState() < 3000))
-				{
-					giveItemRandomly(leader, MIST_DRAKES_EGG, 1, 10, 0.1, true);
-					giveItemRandomly(leader, DRAKES_EGG, 1, 10, 0.5, true);
-				}
-				break;
-			}
-			case THUNDER_WYRM:
-			case THUNDER_WYRM2:
-			{
-				if ((leaderQS.getMemoState() >= 2000) || (leaderQS.getMemoState() < 3000))
-				{
-					giveItemRandomly(leader, THUNDER_WYRM_EGG, 1, 10, 0.5, true);
-				}
-				break;
-			}
-			case GRAVE_GUARD:
-			{
-				if ((leaderQS.getMemoState() < 8511) || (leaderQS.getMemoState() >= 8500))
-				{
-					leaderQS.setMemoState(leaderQS.getMemoState() + 1);
-					if ((leaderQS.getMemoState() >= 8505) && (getRandom(100) < 50))
-					{
-						leaderQS.setMemoState(8500);
-						addSpawn(GRAVE_KEYMASTER, npc, true, 0, false);
-					}
-					else if (leaderQS.getMemoState() >= 8510)
-					{
-						leaderQS.setMemoState(8500);
-						addSpawn(GRAVE_KEYMASTER, npc, true, 0, false);
-					}
-				}
-				break;
-			}
-			case SPITEFUL_SOUL_LEADER:
-			{
-				if (leaderQS.getMemoState() == 5000)
-				{
-					final int rand = getRandom(100);
-					if (rand < 10)
-					{
-						giveItemRandomly(leader, SPITEFUL_SOUL_ENERGY, 1, 10, 1, false);
-					}
-					else if (rand < 60)
-					{
-						giveItems(leader, SPITEFUL_SOUL_VENGEANCE, 1);
-					}
-				}
-				break;
-			}
-			case BLITZ_WYRM:
-			{
-				if ((leaderQS.getMemoState() >= 2000) || (leaderQS.getMemoState() < 3000))
-				{
-					giveItemRandomly(leader, BLITZ_WYRM_EGG, 1, 10, 1, true);
-				}
-				break;
-			}
-			case GRAVE_KEYMASTER:
-			{
-				if (leaderQS.getMemoState() >= 8500)
-				{
-					giveItemRandomly(leader, IMPERIAL_KEY, 1, 6, 1, true);
-				}
-				break;
-			}
-			case IMPERIAL_GRAVEKEEPER:
-			{
-				if ((leaderQS.getMemoState() < 8511) || (leaderQS.getMemoState() >= 8500))
-				{
-					final Npc coffer = addSpawn(IMPERIAL_COFFER, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
-					coffer.broadcastPacket(new NpcSay(coffer, ChatType.NPC_GENERAL, NpcStringId.CURSE_OF_THE_GODS_ON_THE_ONE_THAT_DEFILES_THE_PROPERTY_OF_THE_EMPIRE));
-				}
 				break;
 			}
 		}
@@ -450,32 +403,29 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 		{
 			if ((npc.getId() == SIR_GUSTAV_ATHEBALDT) && (lqs != null))
 			{
-				if (player.isClanLeader())
+				if (!player.isClanLeader())
 				{
-					final Clan clan = player.getClan();
-					if (clan != null)
-					{
-						if (clan.getLevel() < 4)
-						{
-							htmltext = "30760-01.html";
-						}
-						else if (clan.getLevel() >= 5)
-						{
-							htmltext = "30760-02.html";
-						}
-						else if ((clan.getLevel() == 4) && hasQuestItems(player, SEAL_OF_ASPIRATION))
-						{
-							htmltext = "30760-03.html";
-						}
-						else if ((clan.getLevel() == 4) && !hasQuestItems(player, SEAL_OF_ASPIRATION))
-						{
-							htmltext = "30760-04.html";
-						}
-					}
+					htmltext = "30760-04t.html";
 				}
 				else
 				{
-					htmltext = "30760-04t.html";
+					final int clanLevel = player.getClan().getLevel();
+					if (clanLevel < 4)
+					{
+						htmltext = "30760-01.html";
+					}
+					else if (clanLevel >= 5)
+					{
+						htmltext = "30760-02.html";
+					}
+					else if (hasQuestItems(player, SEAL_OF_ASPIRATION))
+					{
+						htmltext = "30760-03.html";
+					}
+					else
+					{
+						htmltext = "30760-04.html";
+					}
 				}
 			}
 		}
@@ -487,70 +437,50 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					if (lqs != null)
 					{
-						if (qs.getMemoState() == 1000)
+						final int memoState = qs.getMemoState();
+						if (memoState == 1000)
 						{
 							htmltext = "30760-09.html";
 						}
-						else if (qs.getMemoState() == 2000)
+						else if (memoState == 2000)
 						{
 							htmltext = "30760-10.html";
 						}
-						else if (qs.getMemoState() == 3000)
+						else if (memoState == 3000)
 						{
-							if (!player.isClanLeader())
-							{
-								htmltext = "30760-11t.html";
-							}
-							else
-							{
-								htmltext = "30760-11.html";
-							}
+							htmltext = player.isClanLeader() ? "30760-11.html" : "30760-11t.html";
 						}
-						else if (qs.getMemoState() == 4000)
+						else if (memoState == 4000)
 						{
 							htmltext = "30760-13.html";
 						}
-						else if (qs.getMemoState() == 5000)
+						else if (memoState == 5000)
 						{
 							htmltext = "30760-14.html";
 						}
-						else if (qs.getMemoState() == 6000)
+						else if (memoState == 6000)
 						{
-							if (!player.isClanLeader())
-							{
-								htmltext = "30760-15t.html";
-							}
-							else
-							{
-								htmltext = "30760-15.html";
-							}
+							htmltext = player.isClanLeader() ? "30760-15.html" : "30760-15t.html";
 						}
-						else if (qs.getMemoState() == 7000)
+						else if (memoState == 7000)
 						{
 							htmltext = "30760-17.html";
 						}
-						else if ((qs.getMemoState() >= 8000) && (qs.getMemoState() < 8700))
+						else if ((memoState >= 8000) && (memoState < 8700))
 						{
 							htmltext = "30760-18.html";
 						}
-						else if ((qs.getMemoState() >= 8700) && (qs.getMemoState() < 10000) && player.isClanLeader())
+						else if ((memoState >= 8700) && (memoState < 10000) && player.isClanLeader())
 						{
 							htmltext = "30760-19.html";
 						}
-						else if ((qs.getMemoState() == 9000) && !player.isClanLeader())
+						else if ((memoState == 9000) && !player.isClanLeader())
 						{
 							htmltext = "30760-19t.html";
 						}
-						else if (qs.getMemoState() == 10000)
+						else if (memoState == 10000)
 						{
-							if (!player.isClanLeader())
-							{
-								htmltext = "30760-24t.html";
-							}
-							else
-							{
-								htmltext = "30760-24.html";
-							}
+							htmltext = player.isClanLeader() ? "30760-24.html" : "30760-24t.html";
 						}
 					}
 					break;
@@ -579,18 +509,12 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					if (lqs != null)
 					{
-						if (qs.getMemoState() == 1000)
+						final int memoState = qs.getMemoState();
+						if (memoState == 1000)
 						{
-							if (!player.isClanLeader())
-							{
-								htmltext = "30645-01.html";
-							}
-							else
-							{
-								htmltext = "30645-02.html";
-							}
+							htmltext = player.isClanLeader() ? "30645-02.html" : "30645-01.html";
 						}
-						else if ((qs.getMemoState() < 3000) && (qs.getMemoState() >= 2000))
+						else if ((memoState >= 2000) && (memoState < 3000))
 						{
 							if ((getQuestItemsCount(player, MIST_DRAKES_EGG) < 10) || (getQuestItemsCount(player, BLITZ_WYRM_EGG) < 10) || (getQuestItemsCount(player, THUNDER_WYRM_EGG) < 10) || (getQuestItemsCount(player, DRAKES_EGG) < 10))
 							{
@@ -607,11 +531,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 								htmltext = "30645-05.html";
 							}
 						}
-						else if (qs.getMemoState() == 3000)
+						else if (memoState == 3000)
 						{
 							htmltext = "30645-07.html";
 						}
-						else if (qs.getMemoState() > 3000)
+						else if (memoState > 3000)
 						{
 							htmltext = "30645-08.html";
 						}
@@ -636,7 +560,8 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				}
 				case CORPSE_OF_FRITZ:
 				{
-					if ((qs.getMemoState() < 3000) && (qs.getMemoState() >= 2000))
+					final int memoState = qs.getMemoState();
+					if ((memoState >= 2000) && (memoState < 3000))
 					{
 						htmltext = "30761-01.html";
 					}
@@ -644,7 +569,8 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				}
 				case CORPSE_OF_LUTZ:
 				{
-					if ((qs.getMemoState() < 3000) && (qs.getMemoState() >= 2000))
+					final int memoState = qs.getMemoState();
+					if ((memoState >= 2000) && (memoState < 3000))
 					{
 						htmltext = "30762-01.html";
 					}
@@ -652,11 +578,12 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				}
 				case CORPSE_OF_KURTZ:
 				{
-					if (((qs.getMemoState() < 3000) && (qs.getMemoState() == 2000)) || (qs.getMemoState() == 2110) || (qs.getMemoState() == 2010) || (qs.getMemoState() == 2100))
+					final int memoState = qs.getMemoState();
+					if ((memoState == 2000) || (memoState == 2110) || (memoState == 2010) || (memoState == 2100))
 					{
 						htmltext = "30763-01.html";
 					}
-					else if ((qs.getMemoState() == 2001) || (qs.getMemoState() == 2111) || (qs.getMemoState() == 2011) || (qs.getMemoState() == 2101))
+					else if ((memoState == 2001) || (memoState == 2111) || (memoState == 2011) || (memoState == 2101))
 					{
 						htmltext = "30763-03.html";
 					}
@@ -666,22 +593,23 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					if (lqs != null)
 					{
-						if (qs.getMemoState() == 4000)
+						final int memoState = qs.getMemoState();
+						if (memoState == 4000)
 						{
 							if (!player.isClanLeader())
 							{
 								htmltext = "30764-01.html";
 							}
-							else if (!hasQuestItems(player, BLACK_ANVIL_COIN) && player.isClanLeader())
-							{
-								htmltext = "30764-02.html";
-							}
 							else if (hasQuestItems(player, BLACK_ANVIL_COIN))
 							{
 								htmltext = "30764-04.html";
 							}
+							else
+							{
+								htmltext = "30764-02.html";
+							}
 						}
-						else if (qs.getMemoState() == 5000)
+						else if (memoState == 5000)
 						{
 							if (getQuestItemsCount(player, SPITEFUL_SOUL_ENERGY) < 10)
 							{
@@ -695,7 +623,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 								htmltext = "30764-08a.html";
 							}
 						}
-						else if (qs.getMemoState() >= 6000)
+						else if (memoState >= 6000)
 						{
 							htmltext = "30764-09.html";
 						}
@@ -706,21 +634,15 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					if (lqs != null)
 					{
-						if ((qs.getMemoState() >= 8500) && (qs.getMemoState() < 8700))
+						final int memoState = qs.getMemoState();
+						if ((memoState >= 8500) && (memoState < 8700))
 						{
 							if (getQuestItemsCount(player, IMPERIAL_KEY) >= 6)
 							{
-								if (!player.isClanLeader())
-								{
-									htmltext = "30765-01.html";
-								}
-								else
-								{
-									htmltext = "30765-03.html";
-								}
+								htmltext = player.isClanLeader() ? "30765-03.html" : "30765-01.html";
 							}
 						}
-						else if (qs.getMemoState() >= 8700)
+						else if (memoState >= 8700)
 						{
 							htmltext = "30765-05.html";
 						}
@@ -731,23 +653,24 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					if (lqs != null)
 					{
+						final int memoState = qs.getMemoState();
 						if (!player.isClanLeader())
 						{
 							htmltext = "30766-01.html";
 						}
-						else if (qs.getMemoState() == 8000)
+						else if (memoState == 8000)
 						{
 							htmltext = "30766-02.html";
 						}
-						else if (qs.getMemoState() == 8100)
+						else if (memoState == 8100)
 						{
 							htmltext = "30766-05.html";
 						}
-						else if ((qs.getMemoState() > 8100) && (qs.getMemoState() < 10000))
+						else if ((memoState > 8100) && (memoState < 10000))
 						{
 							htmltext = "30766-06.html";
 						}
-						else if ((qs.getMemoState() == 10000) && player.isClanLeader())
+						else if (memoState == 10000)
 						{
 							htmltext = "30766-07.html";
 						}
@@ -758,22 +681,16 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				{
 					if (lqs != null)
 					{
-						if (qs.getMemoState() == 7000)
+						final int memoState = qs.getMemoState();
+						if (memoState == 7000)
 						{
-							if (!player.isClanLeader())
-							{
-								htmltext = "30868-01.html";
-							}
-							else
-							{
-								htmltext = "30868-02.html";
-							}
+							htmltext = player.isClanLeader() ? "30868-02.html" : "30868-01.html";
 						}
-						else if (qs.getMemoState() == 8000)
+						else if (memoState == 8000)
 						{
 							htmltext = "30868-05.html";
 						}
-						else if (qs.getMemoState() == 8100)
+						else if (memoState == 8100)
 						{
 							if (player.isClanLeader())
 							{
@@ -786,20 +703,20 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 								htmltext = "30868-07.html";
 							}
 						}
-						else if ((qs.getMemoState() < 8511) && (qs.getMemoState() >= 8500))
+						else if ((memoState >= 8500) && (memoState < 8511))
 						{
 							htmltext = "30868-08.html";
 						}
-						else if (qs.getMemoState() == 8700)
+						else if (memoState == 8700)
 						{
 							htmltext = "30868-09.html";
 						}
-						else if (qs.getMemoState() >= 9000)
+						else if (memoState >= 9000)
 						{
 							htmltext = "30868-11.html";
 						}
-						break;
 					}
+					break;
 				}
 			}
 		}
@@ -807,17 +724,121 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 		return htmltext;
 	}
 	
-	private static QuestState getLeaderQuestState(Player player, String quest)
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (player.getClan() != null)
+		// Clan quest items only drop for the character's own killing blow, not a pet's or servitor's.
+		if (isSummon)
 		{
-			final Player leader = player.getClan().getLeader().getPlayer();
-			if (leader != null)
-			{
-				return leader.getQuestState(quest);
-			}
+			return;
 		}
 		
-		return null;
+		if (!LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final QuestState leaderQS = getLeaderQuestState(killer, getName());
+		if ((leaderQS == null) || !leaderQS.isStarted())
+		{
+			return;
+		}
+		
+		final Player leader = leaderQS.getPlayer();
+		if (!LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, leader, true))
+		{
+			return;
+		}
+		
+		final int memoState = leaderQS.getMemoState();
+		switch (npc.getId())
+		{
+			case DRAKE:
+			case DRAKE2:
+			{
+				if ((memoState >= 2000) && (memoState < 3000))
+				{
+					giveItemRandomly(leader, MIST_DRAKES_EGG, 1, 10, 0.1, true);
+					giveItemRandomly(leader, DRAKES_EGG, 1, 10, 0.5, true);
+				}
+				break;
+			}
+			case THUNDER_WYRM:
+			case THUNDER_WYRM2:
+			{
+				if ((memoState >= 2000) && (memoState < 3000))
+				{
+					giveItemRandomly(leader, THUNDER_WYRM_EGG, 1, 10, 0.5, true);
+				}
+				break;
+			}
+			case GRAVE_GUARD:
+			{
+				if ((memoState >= 8500) && (memoState < 8511))
+				{
+					final int newMemoState = memoState + 1;
+					leaderQS.setMemoState(newMemoState);
+					if (((newMemoState >= 8505) && (getRandom(100) < 50)) || (newMemoState >= 8510))
+					{
+						leaderQS.setMemoState(8500);
+						addSpawn(GRAVE_KEYMASTER, npc, true, 0, false);
+					}
+				}
+				break;
+			}
+			case SPITEFUL_SOUL_LEADER:
+			{
+				if (memoState == 5000)
+				{
+					final int rand = getRandom(100);
+					if (rand < 10)
+					{
+						giveItemRandomly(leader, SPITEFUL_SOUL_ENERGY, 1, 10, 1, false);
+					}
+					else if (rand < 60)
+					{
+						giveItems(leader, SPITEFUL_SOUL_VENGEANCE, 1);
+					}
+				}
+				break;
+			}
+			case BLITZ_WYRM:
+			{
+				if ((memoState >= 2000) && (memoState < 3000))
+				{
+					giveItemRandomly(leader, BLITZ_WYRM_EGG, 1, 10, 1, true);
+				}
+				break;
+			}
+			case GRAVE_KEYMASTER:
+			{
+				if (memoState >= 8500)
+				{
+					giveItemRandomly(leader, IMPERIAL_KEY, 1, 6, 1, true);
+				}
+				break;
+			}
+			case IMPERIAL_GRAVEKEEPER:
+			{
+				if ((memoState >= 8500) && (memoState < 8511))
+				{
+					final Npc coffer = addSpawn(IMPERIAL_COFFER, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
+					coffer.broadcastPacket(new NpcSay(coffer, ChatType.NPC_GENERAL, NpcStringId.CURSE_OF_THE_GODS_ON_THE_ONE_THAT_DEFILES_THE_PROPERTY_OF_THE_EMPIRE));
+				}
+				break;
+			}
+		}
+	}
+	
+	private static QuestState getLeaderQuestState(Player player, String quest)
+	{
+		final Clan clan = player.getClan();
+		if (clan == null)
+		{
+			return null;
+		}
+		
+		final Player leader = clan.getLeader().getPlayer();
+		return leader == null ? null : leader.getQuestState(quest);
 	}
 }

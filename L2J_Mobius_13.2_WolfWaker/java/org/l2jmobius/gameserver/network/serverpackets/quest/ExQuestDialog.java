@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send an extended quest dialog to the client.<br>
+ * It allows for more complex interactions within a quest sequence than standard dialogs.
  * @author Magik
  */
 public class ExQuestDialog extends ServerPacket
@@ -34,6 +36,12 @@ public class ExQuestDialog extends ServerPacket
 	private final int _questId;
 	private final QuestDialogType _dialogType;
 	
+	/**
+	 * Creates a new {@code ExQuestDialog} packet.<br>
+	 * This constructor initializes the quest data for the client.
+	 * @param questId The unique identifier for the quest.
+	 * @param dialogType The type of dialog to display.
+	 */
 	public ExQuestDialog(int questId, QuestDialogType dialogType)
 	{
 		_questId = questId;

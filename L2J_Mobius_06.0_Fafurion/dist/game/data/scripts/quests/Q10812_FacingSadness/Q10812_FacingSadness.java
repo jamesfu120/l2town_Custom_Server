@@ -139,6 +139,11 @@ public class Q10812_FacingSadness extends Quest
 			}
 			case "31620-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_1))
 				{
 					qs.startQuest();

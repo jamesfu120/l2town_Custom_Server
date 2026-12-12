@@ -20,12 +20,18 @@
  */
 package quests.Q00377_ExplorationOfTheGiantsCavePart2;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Exploration of the Giants' Cave Part 2 (377)
+ */
 public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 {
 	// Items
@@ -40,6 +46,16 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 		{5950, 5951, 5952, 5953, 5954}
 		// @formatter:on
 	};
+	
+	// Monsters
+	private static final Map<Integer, Double> DROP_CHANCES = new HashMap<>();
+	static
+	{
+		DROP_CHANCES.put(20654, 0.36); // lesser giant soldier
+		DROP_CHANCES.put(20656, 0.36); // lesser giant scout
+		DROP_CHANCES.put(20657, 0.28); // lesser giant mage
+		DROP_CHANCES.put(20658, 0.24); // lesser giant elder
+	}
 	
 	// Rewards
 	private static final int[][] RECIPES =
@@ -57,7 +73,7 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 		super(377, "Exploration of the Giants Cave, Part 2");
 		addStartNpc(31147); // Sobling
 		addTalkId(31147);
-		addKillId(20654, 20656, 20657, 20658);
+		addKillId(DROP_CHANCES.keySet());
 	}
 	
 	@Override
@@ -74,6 +90,11 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 		{
 			case "31147-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 57) || !hasQuestItems(player, DICTIONARY_INTERMEDIATE))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -84,6 +105,11 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 			}
 			case "31147-07.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -121,7 +147,7 @@ public class Q00377_ExplorationOfTheGiantsCavePart2 extends Quest
 		final Player partyMember = getRandomPartyMemberState(player, State.STARTED);
 		if (partyMember != null)
 		{
-			giveItemRandomly(partyMember, npc, ANCIENT_BOOK, 1, 0, 0.8, true);
+			giveItemRandomly(partyMember, npc, ANCIENT_BOOK, 1, 0, DROP_CHANCES.get(npc.getId()), true);
 		}
 	}
 	

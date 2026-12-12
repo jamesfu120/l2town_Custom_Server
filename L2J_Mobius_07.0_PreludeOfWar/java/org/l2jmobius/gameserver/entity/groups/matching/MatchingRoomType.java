@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.groups.matching;
 
 /**
+ * Defines the different types of rooms available for the matchmaking system.<br>
+ * This enum helps categorize how players are grouped during the search process.
  * @author Sdw
  */
 public enum MatchingRoomType

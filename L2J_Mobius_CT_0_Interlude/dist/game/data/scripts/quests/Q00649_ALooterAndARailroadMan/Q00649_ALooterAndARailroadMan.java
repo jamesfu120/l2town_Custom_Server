@@ -20,6 +20,9 @@
  */
 package quests.Q00649_ALooterAndARailroadMan;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * A Looter And A Railroad Man (649)
+ */
 public class Q00649_ALooterAndARailroadMan extends Quest
 {
 	// NPC
@@ -35,13 +41,27 @@ public class Q00649_ALooterAndARailroadMan extends Quest
 	// Item
 	private static final int THIEF_GUILD_MARK = 8099;
 	
+	// The chance out of 1000 of the mark dropping.
+	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
+	static
+	{
+		MONSTERS.put(22017, 529); // Bandit Sweeper
+		MONSTERS.put(22018, 452); // Bandit Hound
+		MONSTERS.put(22019, 606); // Bandit Watchman
+		MONSTERS.put(22021, 615); // Bandit Undertaker
+		MONSTERS.put(22022, 721); // Bandit Assassin
+		MONSTERS.put(22023, 827); // Bandit Warrior
+		MONSTERS.put(22024, 779); // Bandit Inspector
+		MONSTERS.put(22026, 1000); // Bandit Captain
+	}
+	
 	public Q00649_ALooterAndARailroadMan()
 	{
 		super(649, "A Looter and a Railroad Man");
 		registerQuestItems(THIEF_GUILD_MARK);
 		addStartNpc(OBI);
 		addTalkId(OBI);
-		addKillId(22017, 22018, 22019, 22021, 22022, 22023, 22024, 22026);
+		addKillId(MONSTERS.keySet());
 	}
 	
 	@Override
@@ -54,7 +74,7 @@ public class Q00649_ALooterAndARailroadMan extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32052-1.htm"))
+		if (event.equals("32052-1.htm") && st.isCreated() && (player.getLevel() >= 30))
 		{
 			st.startQuest();
 		}
@@ -109,18 +129,19 @@ public class Q00649_ALooterAndARailroadMan extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isCond(1))
+		final QuestState st = getRandomPartyMemberState(player, 1, 3, npc);
+		if (st == null)
 		{
 			return;
 		}
 		
-		if (getRandom(10) < 8)
+		final Player member = st.getPlayer();
+		if (getRandom(1000) < MONSTERS.get(npc.getId()))
 		{
-			giveItems(player, THIEF_GUILD_MARK, 1);
-			if (getQuestItemsCount(player, THIEF_GUILD_MARK) < 200)
+			giveItems(member, THIEF_GUILD_MARK, 1);
+			if (getQuestItemsCount(member, THIEF_GUILD_MARK) < 200)
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 			else
 			{

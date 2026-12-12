@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client of the result when attempting to put an item into a variation.<br>
+ * It is used by {@code ExPutItemResultForVariationMake} to synchronize the inventory state.
+ */
 public class ExPutItemResultForVariationMake extends ServerPacket
 {
 	private final int _itemObjId;
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ExPutItemResultForVariationMake} packet.<br>
+	 * This packet sends the result of an item variation creation to the client.
+	 * @param itemObjId The unique identifier for the object in the world.
+	 * @param itemId The unique identifier for the specific item type.
+	 */
 	public ExPutItemResultForVariationMake(int itemObjId, int itemId)
 	{
 		_itemObjId = itemObjId;

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about an {@code ExDethronePoint}.<br>
+ * It is used to synchronize dethrone point data with the client.
  * @author Negrito8
  */
 public class ExDethronePointInfo extends ServerPacket
 {
 	private final long _personalPoints;
 	
+	/**
+	 * Creates a new {@code ExDethronePointInfo} object.<br>
+	 * This constructor initializes the personal points for the dethrone event.
+	 * @param personalPoints The number of points assigned to the individual.
+	 */
 	public ExDethronePointInfo(long personalPoints)
 	{
 		_personalPoints = personalPoints;

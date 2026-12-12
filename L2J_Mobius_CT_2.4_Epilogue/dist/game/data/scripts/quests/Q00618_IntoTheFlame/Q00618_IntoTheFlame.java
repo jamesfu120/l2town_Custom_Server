@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00618_IntoTheFlame;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Into The Flame (618)
- * @author St3eT
+ * @author Mobius
  */
 public class Q00618_IntoTheFlame extends Quest
 {
@@ -35,17 +39,8 @@ public class Q00618_IntoTheFlame extends Quest
 	private static final int KLEIN = 31540;
 	private static final int HILDA = 31271;
 	
-	// Monsters
+	// Monsters: the chance out of 1000 of the ore dropping.
 	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
-	
-	// Items
-	private static final int VACUALITE_ORE = 7265;
-	private static final int VACUALITE = 7266;
-	private static final int VACUALITE_FLOATING_STONE = 7267;
-	
-	// Misc
-	private static final int MIN_LEVEL = 60;
-	private static final int REQUIRED_COUNT = 50;
 	static
 	{
 		MONSTERS.put(21274, 630);
@@ -57,6 +52,15 @@ public class Q00618_IntoTheFlame extends Quest
 		MONSTERS.put(21291, 710);
 		MONSTERS.put(21292, 710);
 	}
+	
+	// Items
+	private static final int VACUALITE_ORE = 7265;
+	private static final int VACUALITE = 7266;
+	private static final int VACUALITE_FLOATING_STONE = 7267;
+	
+	// Misc
+	private static final int MIN_LEVEL = 60;
+	private static final int REQUIRED_COUNT = 50;
 	
 	public Q00618_IntoTheFlame()
 	{
@@ -81,13 +85,18 @@ public class Q00618_IntoTheFlame extends Quest
 		{
 			case "31540-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "31540-05.html":
 			{
-				if (!hasQuestItems(player, VACUALITE))
+				if (!qs.isCond(4) || !hasQuestItems(player, VACUALITE))
 				{
 					htmltext = "31540-03.htm";
 				}
@@ -110,7 +119,7 @@ public class Q00618_IntoTheFlame extends Quest
 			}
 			case "31271-05.html":
 			{
-				if ((getQuestItemsCount(player, VACUALITE_ORE) == REQUIRED_COUNT) && qs.isCond(3))
+				if ((getQuestItemsCount(player, VACUALITE_ORE) >= REQUIRED_COUNT) && qs.isCond(3))
 				{
 					takeItems(player, VACUALITE_ORE, -1);
 					giveItems(player, VACUALITE, 1);
@@ -129,75 +138,73 @@ public class Q00618_IntoTheFlame extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
-	{
-		final Player member = getRandomPartyMember(player, 2);
-		if (member != null)
-		{
-			final QuestState qs = getQuestState(member, false);
-			if ((getQuestItemsCount(player, VACUALITE_ORE) < REQUIRED_COUNT) && (getRandom(1000) < MONSTERS.get(npc.getId())))
-			{
-				giveItems(member, VACUALITE_ORE, 1);
-				if (getQuestItemsCount(member, VACUALITE_ORE) >= REQUIRED_COUNT)
-				{
-					qs.setCond(3, true);
-				}
-				else
-				{
-					playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == KLEIN)
 		{
-			case KLEIN:
+			if (qs.isCreated())
 			{
-				if (qs.isCreated())
-				{
-					htmltext = (player.getLevel() < MIN_LEVEL) ? "31540-01.html" : "31540-02.htm";
-				}
-				else if (qs.isStarted())
-				{
-					htmltext = qs.isCond(4) ? "31540-04.html" : "31540-03.htm";
-				}
-				break;
+				htmltext = (player.getLevel() < MIN_LEVEL) ? "31540-01.html" : "31540-02.htm";
 			}
-			case HILDA:
+			else if (qs.isStarted())
 			{
-				switch (qs.getCond())
+				htmltext = qs.isCond(4) ? "31540-04.html" : "31540-03.htm";
+			}
+		}
+		else
+		{
+			switch (qs.getCond())
+			{
+				case 1:
 				{
-					case 1:
-					{
-						htmltext = "31271-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "31271-03.html";
-						break;
-					}
-					case 3:
-					{
-						htmltext = "31271-04.html";
-						break;
-					}
-					case 4:
-					{
-						htmltext = "31271-06.html";
-						break;
-					}
+					htmltext = "31271-01.html";
+					break;
 				}
-				break;
+				case 2:
+				{
+					htmltext = "31271-03.html";
+					break;
+				}
+				case 3:
+				{
+					htmltext = "31271-04.html";
+					break;
+				}
+				case 4:
+				{
+					htmltext = "31271-06.html";
+					break;
+				}
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isPet)
+	{
+		final Player member = getRandomPartyMember(player, 2);
+		if (member == null)
+		{
+			return;
+		}
+		
+		if ((getQuestItemsCount(member, VACUALITE_ORE) >= REQUIRED_COUNT) || (getRandom(1000) >= MONSTERS.get(npc.getId())))
+		{
+			return;
+		}
+		
+		giveItems(member, VACUALITE_ORE, 1);
+		if (getQuestItemsCount(member, VACUALITE_ORE) >= REQUIRED_COUNT)
+		{
+			getQuestState(member, false).setCond(3, true);
+		}
+		else
+		{
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

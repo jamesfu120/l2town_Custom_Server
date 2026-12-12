@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Spirit AI.
+ * Defines the artificial intelligence behavior for the {@code Spirit} entity.<br>
+ * This script handles how spirits interact with players and other NPCs within the Guillotine Fortress area.
  * @author Gladicek
  */
 public class Spirit extends Script
@@ -76,13 +77,24 @@ public class Spirit extends Script
 		NpcStringId.I_HATE_RED_THE_COLOR_OF_FIRE_AND_BLOOD,
 	};
 	
+	/**
+	 * Private constructor for the {@code Spirit} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Spirit()
 	{
 		addSpawnId(EXECUTED_MAIDEN_VENGEFUL_SPIRIT, SPIRIT_OF_THE_TORTURED_DWARF, SPIRIT_OF_ONE_BURNED_ALIVE);
 	}
 	
+	/**
+	 * Handles specific events for the spirit NPC.<br>
+	 * It triggers different dialogue lines based on the event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance performing the action.
+	 * @param player The {@code Player} involved in the interaction.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -102,10 +114,14 @@ public class Spirit extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific quest timers based on the NPC ID.<br>
+	 * Different spirits will start their unique text spam cycles.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -113,25 +129,27 @@ public class Spirit extends Script
 		{
 			case EXECUTED_MAIDEN_VENGEFUL_SPIRIT:
 			{
-				cancelQuestTimer("SPAM_TEXT1", npc, null);
-				startQuestTimer("SPAM_TEXT1", 50000, npc, null, true);
+				startScriptTimer("SPAM_TEXT1", 50000, npc, true);
 				break;
 			}
 			case SPIRIT_OF_THE_TORTURED_DWARF:
 			{
-				cancelQuestTimer("SPAM_TEXT2", npc, null);
-				startQuestTimer("SPAM_TEXT2", 50000, npc, null, true);
+				startScriptTimer("SPAM_TEXT2", 50000, npc, true);
 				break;
 			}
 			case SPIRIT_OF_ONE_BURNED_ALIVE:
 			{
-				cancelQuestTimer("SPAM_TEXT3", npc, null);
-				startQuestTimer("SPAM_TEXT3", 50000, npc, null, true);
+				startScriptTimer("SPAM_TEXT3", 50000, npc, true);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Spirit} class.<br>
+	 * It initializes a new instance of the {@code Spirit} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Spirit();

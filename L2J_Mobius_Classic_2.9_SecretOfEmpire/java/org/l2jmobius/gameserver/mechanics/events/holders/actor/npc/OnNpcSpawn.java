@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an {@code Npc} is spawned into the world.<br>
+ * It holds the necessary data for handling logic related to new NPC appearances.
  * @author UnAfraid
  */
 public class OnNpcSpawn implements IBaseEvent
 {
 	private final Npc _npc;
 	
+	/**
+	 * Creates a new {@code OnNpcSpawn} event instance.<br>
+	 * This method initializes the event with a specific {@code Npc}.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	public OnNpcSpawn(Npc npc)
 	{
 		_npc = npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.<br>
+	 * This method returns the NPC that was spawned.
+	 * @return The {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -7,17 +7,17 @@
 		<skill skillName="Tenacity" skillId="30401" skillLevel="1" getLevel="1" autoGet="true" />
 		<skill skillName="Efficacy" skillId="30402" skillLevel="1" getLevel="1" autoGet="true" />
 		
-		<skill skillName="Eminent Blunt Weapon Mastery" skillId="30040" skillLevel="1" getLevel="5" levelUpSp="2" />
-		<skill skillName="Eminent Robe Mastery" skillId="30041" skillLevel="1" getLevel="5" levelUpSp="2" />
+		<skill skillName="Eminent Blunt Weapon Mastery" skillId="30040" skillLevel="1" getLevel="5" levelUpSp="0" />
+		<skill skillName="Eminent Robe Mastery" skillId="30041" skillLevel="1" getLevel="5" levelUpSp="0" />
 		
-		<skill skillName="Hydro Attack" skillId="30001" skillLevel="2" getLevel="20" levelUpSp="6" />
-		<skill skillName="Eminent Quick Recovery" skillId="30042" skillLevel="1" getLevel="20" levelUpSp="6" />
-		<skill skillName="Eminent Blunt Weapon Mastery" skillId="30040" skillLevel="2" getLevel="20" levelUpSp="6" />
-		<skill skillName="Eminent Robe Mastery" skillId="30041" skillLevel="2" getLevel="20" levelUpSp="6" />
-		<skill skillName="Wind Blend" skillId="30008" skillLevel="1" getLevel="20" levelUpSp="6" />
+		<skill skillName="Hydro Attack" skillId="30001" skillLevel="2" getLevel="20" levelUpSp="0" />
+		<skill skillName="Eminent Quick Recovery" skillId="30042" skillLevel="1" getLevel="20" levelUpSp="0" />
+		<skill skillName="Eminent Blunt Weapon Mastery" skillId="30040" skillLevel="2" getLevel="20" levelUpSp="0" />
+		<skill skillName="Eminent Robe Mastery" skillId="30041" skillLevel="2" getLevel="20" levelUpSp="0" />
+		<skill skillName="Wind Blend" skillId="30008" skillLevel="1" getLevel="20" levelUpSp="0" />
 		
-		<skill skillName="Hydro Attack" skillId="30001" skillLevel="3" getLevel="28" levelUpSp="14" />
+		<skill skillName="Hydro Attack" skillId="30001" skillLevel="3" getLevel="28" levelUpSp="0" />
 		
-		<skill skillName="Hydro Attack" skillId="30001" skillLevel="4" getLevel="36" levelUpSp="30" />
+		<skill skillName="Hydro Attack" skillId="30001" skillLevel="4" getLevel="36" levelUpSp="0" />
 	</skillTree>
 </list>

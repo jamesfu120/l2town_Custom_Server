@@ -136,9 +136,9 @@ public class Q00231_TestOfTheMaestro extends Quest
 				if (hasQuestItems(player, PAINT_OF_TELEPORT_DEVICE))
 				{
 					giveItems(player, BROKEN_TELEPORT_DEVICE, 1);
-					takeItems(player, PAINT_OF_TELEPORT_DEVICE, 1);
+					takeItems(player, PAINT_OF_TELEPORT_DEVICE, -1);
 					player.teleToLocation(140352, -194133, -3146);
-					startQuestTimer("SPAWN_KING_BUGBEAR", 5000, npc, player);
+					startScriptTimer("SPAWN_KING_BUGBEAR", 5000, npc, player);
 					htmltext = event;
 				}
 				break;
@@ -157,11 +157,26 @@ public class Q00231_TestOfTheMaestro extends Quest
 					takeItems(player, STINGER_WASP_NEEDLE, -1);
 					takeItems(player, MARSH_SPIDERS_WEB, -1);
 					takeItems(player, BLOOD_OF_LEECH, -1);
-					takeItems(player, INGREDIENTS_OF_ANTIDOTE, 1);
+					takeItems(player, INGREDIENTS_OF_ANTIDOTE, -1);
 					htmltext = event;
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "SPAWN_KING_BUGBEAR":
 			{
 				addAttackDesire(addSpawn(KING_BUGBEAR, 140395, -194147, -3146, 0, false, 200000, false), player);
@@ -170,8 +185,6 @@ public class Q00231_TestOfTheMaestro extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -311,7 +324,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else
 						{
 							giveItems(player, RECOMMENDATION_OF_BALANKI, 1);
-							takeItems(player, LETTER_OF_SOLDER_DERACHMENT, 1);
+							takeItems(player, LETTER_OF_SOLDER_DERACHMENT, -1);
 							qs.setMemoState(1);
 							if (hasQuestItems(player, RECOMMENDATION_OF_ARIN, RECOMMENDATION_OF_FILAUR))
 							{
@@ -349,7 +362,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else if (hasQuestItems(player, REPORT_OF_CRUMA) && !hasQuestItems(player, ARCHITECTURE_OF_CRUMA))
 						{
 							giveItems(player, RECOMMENDATION_OF_FILAUR, 1);
-							takeItems(player, REPORT_OF_CRUMA, 1);
+							takeItems(player, REPORT_OF_CRUMA, -1);
 							qs.setMemoState(1);
 							if (hasQuestItems(player, RECOMMENDATION_OF_BALANKI, RECOMMENDATION_OF_ARIN))
 							{
@@ -409,10 +422,10 @@ public class Q00231_TestOfTheMaestro extends Quest
 						else if (hasQuestItems(player, BROKEN_TELEPORT_DEVICE))
 						{
 							giveItems(player, TELEPORT_DEVICE, 5);
-							takeItems(player, BROKEN_TELEPORT_DEVICE, 1);
+							takeItems(player, BROKEN_TELEPORT_DEVICE, -1);
 							htmltext = "30556-06.html";
 						}
-						else if (getQuestItemsCount(player, TELEPORT_DEVICE) == 5)
+						else if (getQuestItemsCount(player, TELEPORT_DEVICE) >= 5)
 						{
 							htmltext = "30556-07.html";
 						}
@@ -433,7 +446,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 					{
 						giveItems(player, LETTER_OF_SOLDER_DERACHMENT, 1);
 						takeItems(player, NECKLACE_OF_KAMUTU, 1);
-						takeItems(player, PAINT_OF_KAMURU, 1);
+						takeItems(player, PAINT_OF_KAMURU, -1);
 						htmltext = "30671-04.html";
 					}
 					else if (hasQuestItems(player, LETTER_OF_SOLDER_DERACHMENT))
@@ -457,7 +470,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 						if (hasQuestItems(player, ARCHITECTURE_OF_CRUMA) && !hasAtLeastOneQuestItem(player, INGREDIENTS_OF_ANTIDOTE, REPORT_OF_CRUMA))
 						{
 							giveItems(player, INGREDIENTS_OF_ANTIDOTE, 1);
-							takeItems(player, ARCHITECTURE_OF_CRUMA, 1);
+							takeItems(player, ARCHITECTURE_OF_CRUMA, -1);
 							htmltext = "30673-01.html";
 						}
 						else if (hasQuestItems(player, INGREDIENTS_OF_ANTIDOTE) && !hasQuestItems(player, REPORT_OF_CRUMA))

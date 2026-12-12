@@ -22,20 +22,42 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * Returns the initial value minus the function value, if the condition are met.
+ * This class calculates a stat value by subtracting the result of a function from an initial value.<br>
+ * The calculation is only performed if the specified {@code Condition} is met.
  * @author Zoey76
  */
 public class FuncSub extends AbstractFunction
 {
+	/**
+	 * Creates a new {@code FuncSub} instance.<br>
+	 * This function subtracts a specific value from the initial stat value.<br>
+	 * The calculation only occurs if the provided condition is met.
+	 * @param stat The {@code Stat} type this function applies to.
+	 * @param order The priority order of this function.
+	 * @param owner The object that owns this function.
+	 * @param value The amount to subtract from the initial value.
+	 * @param applyCond The {@code Condition} required for this function to trigger.
+	 */
 	public FuncSub(Stat stat, int order, Object owner, double value, Condition applyCond)
 	{
 		super(stat, order, owner, value, applyCond);
 	}
 	
+	/**
+	 * Calculates the final value of a stat based on a subtraction function.<br>
+	 * It checks if the {@code Condition} is met before applying the change.<br>
+	 * If the condition fails, it returns the original value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param initVal The initial value to start from.
+	 * @return The resulting double value after calculation.
+	 */
 	@Override
 	public double calc(Creature effector, Creature effected, Skill skill, double initVal)
 	{
-		if ((getApplyCond() == null) || getApplyCond().test(effector, effected, skill))
+		final Condition applyCond = getApplyCond();
+		if ((applyCond == null) || applyCond.test(effector, effected, skill))
 		{
 			return initVal - getValue();
 		}

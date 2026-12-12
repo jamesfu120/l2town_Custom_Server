@@ -28,13 +28,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Block Buff Slot effect implementation.
+ * This class implements the {@code Block Buff Slot} effect.<br>
+ * It prevents the application of certain types of abnormal effects to a target.
  * @author Zoey76
  */
 public class BlockAbnormalSlot extends AbstractEffect
 {
 	private final Set<AbnormalType> _blockAbnormalSlots = EnumSet.noneOf(AbnormalType.class);
 	
+	/**
+	 * Creates a new {@code BlockAbnormalSlot} effect.<br>
+	 * This constructor initializes the blocked slots from the provided parameters.<br>
+	 * It parses the "slot" string to identify which {@code AbnormalType} values to block.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public BlockAbnormalSlot(StatSet params)
 	{
 		for (String slot : params.getString("slot").split(";"))
@@ -46,12 +53,27 @@ public class BlockAbnormalSlot extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It adds blocked abnormal types to the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used to trigger this effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.getEffectList().addBlockedAbnormalTypes(_blockAbnormalSlots);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the blocked abnormal types from the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

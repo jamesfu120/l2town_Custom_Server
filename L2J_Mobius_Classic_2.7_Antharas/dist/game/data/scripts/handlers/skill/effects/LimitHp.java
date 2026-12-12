@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of limiting a character's maximum health.<br>
+ * It ensures that the {@code Stat} for HP does not exceed a specific value.
  * @author Sdw
  */
 public class LimitHp extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code LimitHp} effect.<br>
+	 * This constructor initializes the effect using the provided stats.<br>
+	 * It targets the {@code Stat.MAX_RECOVERABLE_HP} stat.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public LimitHp(StatSet params)
 	{
 		super(params, Stat.MAX_RECOVERABLE_HP);

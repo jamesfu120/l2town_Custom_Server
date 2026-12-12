@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.enums.CeremonyOfChaosResult;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to communicate the result of a {@code CeremonyOfChaos} event.<br>
+ * It contains information regarding whether the player succeeded or failed in their attempt.
  * @author Sdw
  */
 public class ExCuriousHouseResult extends ServerPacket
@@ -35,6 +37,14 @@ public class ExCuriousHouseResult extends ServerPacket
 	private final Collection<Player> _players;
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code ExCuriousHouseResult} packet.<br>
+	 * This constructor initializes the result of the ceremony.<br>
+	 * It also sets the list of involved players and the elapsed time.
+	 * @param result The outcome of the ceremony.
+	 * @param players The collection of players who participated.
+	 * @param time The total time taken for the event.
+	 */
 	public ExCuriousHouseResult(CeremonyOfChaosResult result, Collection<Player> players, int time)
 	{
 		_result = result;

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to register an item in the world exchange.<br>
+ * It provides the necessary data for the client to display a specific item within the exchange interface.
  * @author Index
  */
 public class WorldExchangeRegisterItem extends ServerPacket
@@ -36,6 +38,13 @@ public class WorldExchangeRegisterItem extends ServerPacket
 	private final long _itemAmount;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code WorldExchangeRegisterItem} packet.<br>
+	 * This packet registers an item for the world exchange system.
+	 * @param itemObjectId The unique ID of the item object.
+	 * @param itemAmount The total quantity of the item.
+	 * @param type The specific category or type of the item.
+	 */
 	public WorldExchangeRegisterItem(int itemObjectId, long itemAmount, byte type)
 	{
 		_itemObjectId = itemObjectId;

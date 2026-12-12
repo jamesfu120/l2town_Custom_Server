@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00312_TakeAdvantageOfTheCrisis;
 
@@ -24,11 +28,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Take Advantage of the Crisis! (312)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00312_TakeAdvantageOfTheCrisis extends Quest
 {
@@ -81,22 +84,56 @@ public class Q00312_TakeAdvantageOfTheCrisis extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "30535-02.html":
-			case "30535-03.html":
-			case "30535-04.html":
-			case "30535-05.htm":
-			case "30535-09.html":
-			case "30535-10.html":
+			case "elder_filaur_q0312_01a.html":
+			case "elder_filaur_q0312_01b.html":
+			case "elder_filaur_q0312_01c.html":
 			{
 				break;
 			}
-			case "30535-06.htm":
+			case "elder_filaur_q0312_03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				break;
+			}
+			case "elder_filaur_q0312_04.htm":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
-			case "30535-11.html":
+			case "elder_filaur_q0312_08.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				break;
+			}
+			case "elder_filaur_q0312_09.html":
+			{
+				// Retail releases the contract here and only nags about the fragments left over.
+				if (!qs.isCond(1) || !hasQuestItems(player, MINERAL_FRAGMENT))
+				{
+					return null;
+				}
+				
+				qs.exitQuest(true, true);
+				break;
+			}
+			case "elder_filaur_q0312_10.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
@@ -111,6 +148,23 @@ public class Q00312_TakeAdvantageOfTheCrisis extends Quest
 	}
 	
 	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "elder_filaur_q0312_01.htm" : "elder_filaur_q0312_02.htm";
+		}
+		else if (qs.isStarted())
+		{
+			htmltext = hasQuestItems(player, MINERAL_FRAGMENT) ? "elder_filaur_q0312_06.html" : "elder_filaur_q0312_05.html";
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final Player member = getRandomPartyMember(player, 1);
@@ -119,27 +173,5 @@ public class Q00312_TakeAdvantageOfTheCrisis extends Quest
 			giveItems(member, MINERAL_FRAGMENT, 1);
 			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
-		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30535-01.htm" : "30535-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = (hasQuestItems(player, MINERAL_FRAGMENT)) ? "30535-08.html" : "30535-07.html";
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

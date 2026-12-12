@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles a request from the client to cancel an attachment in the post system.<br>
+ * This packet ensures that any pending actions related to the item are reverted correctly.
  * @author Migi, DS
  */
 public class RequestCancelPostAttachment extends ClientPacket
@@ -66,7 +68,8 @@ public class RequestCancelPostAttachment extends ClientPacket
 			return;
 		}
 		
-		if (msg.getSenderId() != player.getObjectId())
+		final int objectId = player.getObjectId();
+		if (msg.getSenderId() != objectId)
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, player + " tried to cancel not own post!", GeneralConfig.DEFAULT_PUNISH);
 			return;
@@ -118,7 +121,7 @@ public class RequestCancelPostAttachment extends ClientPacket
 				continue;
 			}
 			
-			if (item.getOwnerId() != player.getObjectId())
+			if (item.getOwnerId() != objectId)
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, player + " tried to get not own item from cancelled attachment!", GeneralConfig.DEFAULT_PUNISH);
 				return;

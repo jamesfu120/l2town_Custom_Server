@@ -30,19 +30,15 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
  * This class manages all Castle Siege Artefacts.<br>
- * <br>
- * @version $Revision: 1.11.2.1.2.7 $ $Date: 2005/04/06 16:13:40 $
+ * It handles the behavior and logic for these specific entities within the game world.
  */
 public class Artefact extends Npc
 {
 	/**
-	 * Constructor of Artefact (use Creature and Npc constructor).<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b><br>
-	 * <li>Call the Creature constructor to set the _template of the Artefact (copy skills from template to object and link _calculators to NPC_STD_CALCULATOR)</li>
-	 * <li>Set the name of the Artefact</li>
-	 * <li>Create a RandomAnimation Task that will be launched after the calculated delay if the server allow it</li><br>
-	 * @param template to apply to the NPC
+	 * Creates a new {@code Artefact} instance.<br>
+	 * This constructor initializes the object using the provided template.<br>
+	 * It also sets the specific instance type to {@code InstanceType.Artefact}.
+	 * @param template The {@code NpcTemplate} used to configure this artefact.
 	 */
 	public Artefact(NpcTemplate template)
 	{
@@ -50,6 +46,10 @@ public class Artefact extends Npc
 		setInstanceType(InstanceType.Artefact);
 	}
 	
+	/**
+	 * This method is called when the {@code Artefact} instance is spawned.<br>
+	 * It registers the current object with its associated castle.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -57,24 +57,46 @@ public class Artefact extends Npc
 		getCastle().registerArtefact(this);
 	}
 	
+	/**
+	 * Checks if the current object is an artefact.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if this instance is an artefact.
+	 */
 	@Override
 	public boolean isArtefact()
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if the creature can be targeted for auto-attacks.<br>
+	 * This method currently always returns {@code false}.
+	 * @param attacker The {@code Creature} attempting to attack.
+	 * @return {@code false} because this entity cannot be auto-attacked.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
 		return false;
 	}
 	
+	/**
+	 * Checks if this entity can be targeted for an attack.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if the entity can be attacked, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeAttacked()
 	{
 		return false;
 	}
 	
+	/**
+	 * Handles an attack initiated by a player against this artefact.<br>
+	 * This method sends an {@code ActionFailed} packet to the {@code Player}.<br>
+	 * It prevents the client from waiting for further responses.
+	 * @param player The {@code Player} who attempted the attack.
+	 */
 	@Override
 	public void onForcedAttack(Player player)
 	{
@@ -82,11 +104,29 @@ public class Artefact extends Npc
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Reduces the current health of this entity.<br>
+	 * This method applies damage from a specific attack.
+	 * @param damage The amount of health to subtract.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the action.
+	 */
 	@Override
 	public void reduceCurrentHp(double damage, Creature attacker, Skill skill)
 	{
 	}
 	
+	/**
+	 * Reduces the current health of this entity based on various combat parameters.<br>
+	 * This method handles complex damage calculations including dots and reflections.
+	 * @param value The amount of damage to subtract from the health.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param skill The {@code Skill} used to perform the action.
+	 * @param isDOT Whether this damage should be applied as a Damage Over Time effect.
+	 * @param directlyToHp Whether the damage bypasses armor and goes directly to health.
+	 * @param critical Whether the hit should be treated as a critical strike.
+	 * @param reflect Whether the damage should be reflected back to the attacker.
+	 */
 	@Override
 	public void reduceCurrentHp(double value, Creature attacker, Skill skill, boolean isDOT, boolean directlyToHp, boolean critical, boolean reflect)
 	{

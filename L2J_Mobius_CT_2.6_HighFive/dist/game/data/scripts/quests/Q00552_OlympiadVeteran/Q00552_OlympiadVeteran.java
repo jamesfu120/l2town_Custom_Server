@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00552_OlympiadVeteran;
 
@@ -21,13 +25,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.olympiad.CompetitionType;
 import org.l2jmobius.gameserver.mechanics.olympiad.Participant;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Olympiad Veteran (552)
- * @author lion
+ * @author Mobius
  */
 public class Q00552_OlympiadVeteran extends Quest
 {
@@ -39,6 +43,10 @@ public class Q00552_OlympiadVeteran extends Quest
 	private static final int CLASS_FREE_BATTLE_CERTIFICATE = 17242;
 	private static final int CLASS_BATTLE_CERTIFICATE = 17243;
 	private static final int OLY_CHEST = 17169;
+	
+	// Misc
+	private static final int MIN_LEVEL = 75;
+	private static final int MATCHES_PER_CERTIFICATE = 5;
 	
 	public Q00552_OlympiadVeteran()
 	{
@@ -58,126 +66,37 @@ public class Q00552_OlympiadVeteran extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		String htmltext = event;
+		if (event.equalsIgnoreCase("31688-02.htm"))
+		{
+			return event;
+		}
+		
 		if (event.equalsIgnoreCase("31688-03.html"))
 		{
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !player.isNoble())
+			{
+				return null;
+			}
+			
 			qs.startQuest();
-		}
-		else if (event.equalsIgnoreCase("31688-04.html"))
-		{
-			final long count = getQuestItemsCount(player, TEAM_EVENT_CERTIFICATE) + getQuestItemsCount(player, CLASS_FREE_BATTLE_CERTIFICATE) + getQuestItemsCount(player, CLASS_BATTLE_CERTIFICATE);
-			if (count > 0)
-			{
-				giveItems(player, OLY_CHEST, count);
-				qs.exitQuest(QuestType.DAILY, true);
-			}
-			else
-			{
-				htmltext = getNoQuestMsg(player);
-			}
+			return event;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onOlympiadMatchFinish(Participant winner, Participant looser, CompetitionType type)
-	{
-		if (winner != null)
+		if (!event.equalsIgnoreCase("31688-04.html"))
 		{
-			final Player player = winner.getPlayer();
-			if (player == null)
-			{
-				return;
-			}
-			
-			final QuestState qs = getQuestState(player, false);
-			if ((qs != null) && qs.isStarted())
-			{
-				int matches;
-				switch (type)
-				{
-					case CLASSED:
-					{
-						matches = qs.getInt("classed") + 1;
-						qs.set("classed", String.valueOf(matches));
-						if ((matches == 5) && !hasQuestItems(player, CLASS_BATTLE_CERTIFICATE))
-						{
-							giveItems(player, CLASS_BATTLE_CERTIFICATE, 1);
-						}
-						break;
-					}
-					case NON_CLASSED:
-					{
-						matches = qs.getInt("nonclassed") + 1;
-						qs.set("nonclassed", String.valueOf(matches));
-						if ((matches == 5) && !hasQuestItems(player, CLASS_FREE_BATTLE_CERTIFICATE))
-						{
-							giveItems(player, CLASS_FREE_BATTLE_CERTIFICATE, 1);
-						}
-						break;
-					}
-					case TEAMS:
-					{
-						matches = qs.getInt("teams") + 1;
-						qs.set("teams", String.valueOf(matches));
-						if ((matches == 5) && !hasQuestItems(player, TEAM_EVENT_CERTIFICATE))
-						{
-							giveItems(player, TEAM_EVENT_CERTIFICATE, 1);
-						}
-						break;
-					}
-				}
-			}
+			return null;
 		}
 		
-		if (looser != null)
+		// Retail pays one chest per certificate held, and only below the full set of three.
+		final long count = certificateCount(player);
+		if (!qs.isStarted() || (count < 1) || (count > 2))
 		{
-			final Player player = looser.getPlayer();
-			if (player == null)
-			{
-				return;
-			}
-			
-			final QuestState qs = getQuestState(player, false);
-			if ((qs != null) && qs.isStarted())
-			{
-				int matches;
-				switch (type)
-				{
-					case CLASSED:
-					{
-						matches = qs.getInt("classed") + 1;
-						qs.set("classed", String.valueOf(matches));
-						if (matches == 5)
-						{
-							giveItems(player, CLASS_BATTLE_CERTIFICATE, 1);
-						}
-						break;
-					}
-					case NON_CLASSED:
-					{
-						matches = qs.getInt("nonclassed") + 1;
-						qs.set("nonclassed", String.valueOf(matches));
-						if (matches == 5)
-						{
-							giveItems(player, CLASS_FREE_BATTLE_CERTIFICATE, 1);
-						}
-						break;
-					}
-					case TEAMS:
-					{
-						matches = qs.getInt("teams") + 1;
-						qs.set("teams", String.valueOf(matches));
-						if (matches == 5)
-						{
-							giveItems(player, TEAM_EVENT_CERTIFICATE, 1);
-						}
-						break;
-					}
-				}
-			}
+			return null;
 		}
+		
+		giveItems(player, OLY_CHEST, count);
+		qs.exitQuest(QuestFinishType.DAILY, true);
+		return event;
 	}
 	
 	@Override
@@ -185,7 +104,7 @@ public class Q00552_OlympiadVeteran extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		if ((player.getLevel() < 75) || !player.isNoble())
+		if ((player.getLevel() < MIN_LEVEL) || !player.isNoble())
 		{
 			htmltext = "31688-00.htm";
 		}
@@ -198,7 +117,7 @@ public class Q00552_OlympiadVeteran extends Quest
 			if (qs.isNowAvailable())
 			{
 				qs.setState(State.CREATED);
-				htmltext = (player.getLevel() < 75) || !player.isNoble() ? "31688-00.htm" : "31688-01.htm";
+				htmltext = "31688-01.htm";
 			}
 			else
 			{
@@ -207,12 +126,12 @@ public class Q00552_OlympiadVeteran extends Quest
 		}
 		else if (qs.isStarted())
 		{
-			final long count = getQuestItemsCount(player, TEAM_EVENT_CERTIFICATE) + getQuestItemsCount(player, CLASS_FREE_BATTLE_CERTIFICATE) + getQuestItemsCount(player, CLASS_BATTLE_CERTIFICATE);
+			final long count = certificateCount(player);
 			if (count == 3)
 			{
 				htmltext = "31688-04.html";
-				giveItems(player, OLY_CHEST, 4);
-				qs.exitQuest(QuestType.DAILY, true);
+				giveItems(player, OLY_CHEST, 3);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 			}
 			else
 			{
@@ -221,5 +140,82 @@ public class Q00552_OlympiadVeteran extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onOlympiadMatchFinish(Participant winner, Participant looser, CompetitionType type)
+	{
+		if (winner != null)
+		{
+			countMatch(winner.getPlayer(), type);
+		}
+		
+		if (looser != null)
+		{
+			countMatch(looser.getPlayer(), type);
+		}
+	}
+	
+	/**
+	 * Counts one finished Olympiad match of the given type and hands out its certificate at five matches.
+	 * @param player the participant, {@code null} when they already left
+	 * @param type the competition the match was fought under
+	 */
+	private void countMatch(Player player, CompetitionType type)
+	{
+		if (player == null)
+		{
+			return;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return;
+		}
+		
+		final String counter;
+		final int certificate;
+		switch (type)
+		{
+			case CLASSED:
+			{
+				counter = "classed";
+				certificate = CLASS_BATTLE_CERTIFICATE;
+				break;
+			}
+			case NON_CLASSED:
+			{
+				counter = "nonclassed";
+				certificate = CLASS_FREE_BATTLE_CERTIFICATE;
+				break;
+			}
+			case TEAMS:
+			{
+				counter = "teams";
+				certificate = TEAM_EVENT_CERTIFICATE;
+				break;
+			}
+			default:
+			{
+				return;
+			}
+		}
+		
+		final int matches = qs.getInt(counter) + 1;
+		qs.set(counter, matches);
+		if ((matches == MATCHES_PER_CERTIFICATE) && !hasQuestItems(player, certificate))
+		{
+			giveItems(player, certificate, 1);
+		}
+	}
+	
+	/**
+	 * @param player the player to inspect
+	 * @return how many of the three participation certificates the player holds
+	 */
+	private static long certificateCount(Player player)
+	{
+		return getQuestItemsCount(player, TEAM_EVENT_CERTIFICATE) + getQuestItemsCount(player, CLASS_FREE_BATTLE_CERTIFICATE) + getQuestItemsCount(player, CLASS_BATTLE_CERTIFICATE);
 	}
 }

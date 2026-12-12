@@ -22,12 +22,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify it that a commission has been closed.<br>
+ * It handles the visual and state updates required when a commission task ends.
  * @author NosBit
  */
 public class ExCloseCommission extends ServerPacket
 {
 	public static final ExCloseCommission STATIC_PACKET = new ExCloseCommission();
 	
+	/**
+	 * Creates a new instance of the {@code ExCloseCommission} packet.<br>
+	 * This packet is used to notify the client that a commission has been closed.
+	 */
 	public ExCloseCommission()
 	{
 	}

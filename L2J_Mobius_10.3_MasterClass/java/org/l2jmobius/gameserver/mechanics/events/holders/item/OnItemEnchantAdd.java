@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when an enchantment is added to an {@code Item}.<br>
+ * It holds the necessary data for processing item enchantment changes within the game mechanics.
  * @author NightBR
  */
 public class OnItemEnchantAdd implements IBaseEvent
@@ -33,22 +35,44 @@ public class OnItemEnchantAdd implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes a new {@code OnItemEnchantAdd} event.<br>
+	 * It stores the {@code Player} who triggered the action.<br>
+	 * It also stores the specific {@code Item} being enchanted.
+	 * @param player The {@code Player} involved in the enchantment.
+	 * @param item The {@code Item} that received the new enchantment.
+	 */
 	public OnItemEnchantAdd(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was enchanted.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with this instance.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the {@code Balrog} war boss to the client.<br>
+ * It is used to synchronize the current state of the battle with the players.
  * @author Serenitty, NasSeKa
  */
 public class BalrogWarBossInfo extends ServerPacket
@@ -41,6 +43,17 @@ public class BalrogWarBossInfo extends ServerPacket
 	private final long _globalpoints;
 	private final int _globalstage;
 	
+	/**
+	 * Creates a new {@code BalrogWarBossInfo} packet.<br>
+	 * This constructor initializes the boss states and global game data.
+	 * @param balokid The unique identifier for the Balok instance.
+	 * @param balokstatus The current status of the Balok.
+	 * @param boss1 The state of the first boss.
+	 * @param boss2 The state of the second boss.
+	 * @param boss3 The state of the third boss.
+	 * @param boss4 The state of the fourth boss.
+	 * @param boss5 The state of the fifth boss.
+	 */
 	public BalrogWarBossInfo(int balokid, int balokstatus, int boss1, int boss2, int boss3, int boss4, int boss5)
 	{
 		_finalBossId = balokid + 1000000;

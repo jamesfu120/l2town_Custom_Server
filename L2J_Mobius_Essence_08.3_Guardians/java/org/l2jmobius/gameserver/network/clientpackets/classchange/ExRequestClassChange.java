@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.Elemental
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ExElementalSpiritAttackType;
 
 /**
+ * Handles the client request to change a character's class.<br>
+ * This packet is used when a player attempts to transition into a new {@code PlayerClass}.
  * @author Mobius
  */
 public class ExRequestClassChange extends ClientPacket

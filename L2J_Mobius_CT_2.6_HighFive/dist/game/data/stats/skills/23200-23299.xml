@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="23200" levels="1" name="Ball Trapping Penalty Kick Agathion Special Skill - Soccer Ball of Cheers">
+	<skill id="23200" toLevel="1" name="Ball Trapping Penalty Kick Agathion Special Skill - Soccer Ball of Cheers">
 		<!-- Provides a soccer ball containing the mysterious energy of cheering power. When you use the soccer ball, you can receive a gift at random. Reuse delay is 10 seconds. Consumes 500 energy. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A1</operateType>
@@ -8,14 +8,8 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<conditions msgId="2292">
-			<player agathionId="20991" />
+		<conditions>
+			<condition name="OpNeedAgathion" />
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -24,7 +18,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23201" levels="1" name="Ball Trapping Gnocian Agathion Cute Trick">
+	<skill id="23201" toLevel="1" name="Ball Trapping Gnocian Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -32,11 +26,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1576" />
-		</conditions>
 	</skill>
-	<skill id="23202" levels="1" name="Ball Trapping Orodriel Agathion Cute Trick">
+	<skill id="23202" toLevel="1" name="Ball Trapping Orodriel Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -44,11 +35,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1577" />
-		</conditions>
 	</skill>
-	<skill id="23203" levels="1" name="Penalty Kick Agathion Cute Trick">
+	<skill id="23203" toLevel="1" name="Penalty Kick Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -56,11 +44,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1578" />
-		</conditions>
 	</skill>
-	<skill id="23204" levels="1" name="Ball Trapping Gnocian Agathion Cute Trick">
+	<skill id="23204" toLevel="1" name="Ball Trapping Gnocian Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -68,11 +53,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1579" />
-		</conditions>
 	</skill>
-	<skill id="23205" levels="1" name="Ball Trapping Orodriel Agathion Cute Trick">
+	<skill id="23205" toLevel="1" name="Ball Trapping Orodriel Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -80,11 +62,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1580" />
-		</conditions>
 	</skill>
-	<skill id="23206" levels="1" name="Penalty Kick Agathion Cute Trick">
+	<skill id="23206" toLevel="1" name="Penalty Kick Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -92,11 +71,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1581" />
-		</conditions>
 	</skill>
-	<skill id="23207" levels="1" name="Ball Trapping Gnocian Agathion Cute Trick">
+	<skill id="23207" toLevel="1" name="Ball Trapping Gnocian Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -104,11 +80,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1582" />
-		</conditions>
 	</skill>
-	<skill id="23208" levels="1" name="Ball Trapping Orodriel Agathion Cute Trick">
+	<skill id="23208" toLevel="1" name="Ball Trapping Orodriel Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -116,11 +89,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1583" />
-		</conditions>
 	</skill>
-	<skill id="23209" levels="1" name="Penalty Kick Agathion Cute Trick">
+	<skill id="23209" toLevel="1" name="Penalty Kick Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -128,11 +98,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="1584" />
-		</conditions>
 	</skill>
-	<skill id="23210" levels="85" name="Aura Flare">
+	<skill id="23210" toLevel="85" name="Aura Flare">
 		<!-- Level 1: Attacks a contacted target with non-attribute attack and temporarily decreases one's magic attack power during PvP. Power 60. -->
 		<!-- Level 2: Attacks a contacted target with non-attribute attack and temporarily decreases one's magic attack power during PvP. Power 64. -->
 		<!-- Level 3: Attacks a contacted target with non-attribute attack and temporarily decreases one's magic attack power during PvP. Power 68. -->
@@ -218,44 +185,558 @@
 		<!-- Level 83: Attacks a contacted target with non-attribute attack and temporarily decreases one's magic attack power during PvP. Power 976. -->
 		<!-- Level 84: Attacks a contacted target with non-attribute attack and temporarily decreases one's magic attack power during PvP. Power 1001. -->
 		<!-- Level 85: Attacks a contacted target with non-attribute attack and temporarily decreases one's magic attack power during PvP. Power 1024. -->
-		<table name="#effectPoints">-74 -77 -81 -85 -89 -93 -97 -101 -106 -110 -115 -120 -125 -130 -135 -140 -146 -151 -157 -163 -169 -175 -181 -188 -194 -201 -208 -214 -221 -228 -236 -243 -250 -258 -265 -273 -280 -288 -296 -303 -311 -319 -327 -335 -343 -350 -358 -366 -374 -381 -389 -396 -404 -411 -419 -426 -433 -440 -446 -453 -459 -466 -472 -478 -483 -489 -494 -499 -504 -508 -513 -517 -520 -524 -527 -530 -533 -536 -538 -541 -543 -545 -547 -549 -551</table>
-		<table name="#magicLevel">1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85</table>
-		<table name="#mpConsume">7 7 7 7 8 8 8 9 9 10 11 12 12 12 13 13 14 15 15 16 16 16 17 17 18 19 19 20 21 21 22 22 23 24 24 25 26 27 27 28 29 30 30 31 32 33 34 35 35 36 37 38 39 39 40 41 42 43 44 44 45 46 47 48 48 49 50 51 51 52 53 53 54 55 55 56 56 57 58 58 58 59 59 60 60</table>
-		<table name="#mpInitialConsume">2 2 2 2 2 2 2 3 3 3 3 3 3 3 4 4 4 4 4 4 4 4 5 5 5 5 5 5 6 6 6 6 6 6 6 7 7 7 7 7 8 8 8 8 8 9 9 9 9 9 10 10 10 10 10 11 11 11 11 11 12 12 12 12 12 13 13 13 13 13 14 14 14 14 14 14 14 15 15 15 15 15 15 15 15</table>
-		<table name="#pvePower">60 64 68 73 77 82 87 93 98 104 110 116 122 129 136 142 150 157 165 173 181 189 197 206 215 224 233 243 253 263 273 283 294 305 316 327 338 350 361 373 385 397 410 422 435 447 460 473 486 499 512 525 539 552 565 579 592 605 619 632 645 658 672 685 697 710 723 735 748 760 772 784 795 806 817 830 845 862 884 906 929 952 976 1001 1024</table>
-		<table name="#pvpPower">38 40 43 46 49 52 55 58 62 65 69 73 77 81 85 89 94 98 103 108 113 118 124 129 135 140 146 152 158 164 171 177 184 191 197 204 212 219 226 233 241 248 256 264 272 280 288 296 304 312 320 329 337 345 354 362 370 379 387 395 403 412 420 428 436 444 452 460 468 475 483 490 497 504 511 519 528 539 552 566 581 595 610 626 640</table>
 		<icon>icon.skill1231</icon>
 		<operateType>A3</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>0</abnormalLevel>
 		<abnormalTime>3</abnormalTime>
 		<abnormalType>MA_DOWN</abnormalType>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>150</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-74</value>
+			<value level="2">-77</value>
+			<value level="3">-81</value>
+			<value level="4">-85</value>
+			<value level="5">-89</value>
+			<value level="6">-93</value>
+			<value level="7">-97</value>
+			<value level="8">-101</value>
+			<value level="9">-106</value>
+			<value level="10">-110</value>
+			<value level="11">-115</value>
+			<value level="12">-120</value>
+			<value level="13">-125</value>
+			<value level="14">-130</value>
+			<value level="15">-135</value>
+			<value level="16">-140</value>
+			<value level="17">-146</value>
+			<value level="18">-151</value>
+			<value level="19">-157</value>
+			<value level="20">-163</value>
+			<value level="21">-169</value>
+			<value level="22">-175</value>
+			<value level="23">-181</value>
+			<value level="24">-188</value>
+			<value level="25">-194</value>
+			<value level="26">-201</value>
+			<value level="27">-208</value>
+			<value level="28">-214</value>
+			<value level="29">-221</value>
+			<value level="30">-228</value>
+			<value level="31">-236</value>
+			<value level="32">-243</value>
+			<value level="33">-250</value>
+			<value level="34">-258</value>
+			<value level="35">-265</value>
+			<value level="36">-273</value>
+			<value level="37">-280</value>
+			<value level="38">-288</value>
+			<value level="39">-296</value>
+			<value level="40">-303</value>
+			<value level="41">-311</value>
+			<value level="42">-319</value>
+			<value level="43">-327</value>
+			<value level="44">-335</value>
+			<value level="45">-343</value>
+			<value level="46">-350</value>
+			<value level="47">-358</value>
+			<value level="48">-366</value>
+			<value level="49">-374</value>
+			<value level="50">-381</value>
+			<value level="51">-389</value>
+			<value level="52">-396</value>
+			<value level="53">-404</value>
+			<value level="54">-411</value>
+			<value level="55">-419</value>
+			<value level="56">-426</value>
+			<value level="57">-433</value>
+			<value level="58">-440</value>
+			<value level="59">-446</value>
+			<value level="60">-453</value>
+			<value level="61">-459</value>
+			<value level="62">-466</value>
+			<value level="63">-472</value>
+			<value level="64">-478</value>
+			<value level="65">-483</value>
+			<value level="66">-489</value>
+			<value level="67">-494</value>
+			<value level="68">-499</value>
+			<value level="69">-504</value>
+			<value level="70">-508</value>
+			<value level="71">-513</value>
+			<value level="72">-517</value>
+			<value level="73">-520</value>
+			<value level="74">-524</value>
+			<value level="75">-527</value>
+			<value level="76">-530</value>
+			<value level="77">-533</value>
+			<value level="78">-536</value>
+			<value level="79">-538</value>
+			<value level="80">-541</value>
+			<value level="81">-543</value>
+			<value level="82">-545</value>
+			<value level="83">-547</value>
+			<value level="84">-549</value>
+			<value level="85">-551</value>
+		</effectPoint>
 		<effectRange>650</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#pvePower</power>
-		<pvpPower>#pvpPower</pvpPower>
+		<magicLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">8</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">11</value>
+			<value level="12">12</value>
+			<value level="13">13</value>
+			<value level="14">14</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+			<value level="21">21</value>
+			<value level="22">22</value>
+			<value level="23">23</value>
+			<value level="24">24</value>
+			<value level="25">25</value>
+			<value level="26">26</value>
+			<value level="27">27</value>
+			<value level="28">28</value>
+			<value level="29">29</value>
+			<value level="30">30</value>
+			<value level="31">31</value>
+			<value level="32">32</value>
+			<value level="33">33</value>
+			<value level="34">34</value>
+			<value level="35">35</value>
+			<value level="36">36</value>
+			<value level="37">37</value>
+			<value level="38">38</value>
+			<value level="39">39</value>
+			<value level="40">40</value>
+			<value level="41">41</value>
+			<value level="42">42</value>
+			<value level="43">43</value>
+			<value level="44">44</value>
+			<value level="45">45</value>
+			<value level="46">46</value>
+			<value level="47">47</value>
+			<value level="48">48</value>
+			<value level="49">49</value>
+			<value level="50">50</value>
+			<value level="51">51</value>
+			<value level="52">52</value>
+			<value level="53">53</value>
+			<value level="54">54</value>
+			<value level="55">55</value>
+			<value level="56">56</value>
+			<value level="57">57</value>
+			<value level="58">58</value>
+			<value level="59">59</value>
+			<value level="60">60</value>
+			<value level="61">61</value>
+			<value level="62">62</value>
+			<value level="63">63</value>
+			<value level="64">64</value>
+			<value level="65">65</value>
+			<value level="66">66</value>
+			<value level="67">67</value>
+			<value level="68">68</value>
+			<value level="69">69</value>
+			<value level="70">70</value>
+			<value level="71">71</value>
+			<value level="72">72</value>
+			<value level="73">73</value>
+			<value level="74">74</value>
+			<value level="75">75</value>
+			<value level="76">76</value>
+			<value level="77">77</value>
+			<value level="78">78</value>
+			<value level="79">79</value>
+			<value level="80">80</value>
+			<value level="81">81</value>
+			<value level="82">82</value>
+			<value level="83">83</value>
+			<value level="84">84</value>
+			<value level="85">85</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">7</value>
+			<value level="2">7</value>
+			<value level="3">7</value>
+			<value level="4">7</value>
+			<value level="5">8</value>
+			<value level="6">8</value>
+			<value level="7">8</value>
+			<value level="8">9</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">11</value>
+			<value level="12">12</value>
+			<value level="13">12</value>
+			<value level="14">12</value>
+			<value level="15">13</value>
+			<value level="16">13</value>
+			<value level="17">14</value>
+			<value level="18">15</value>
+			<value level="19">15</value>
+			<value level="20">16</value>
+			<value level="21">16</value>
+			<value level="22">16</value>
+			<value level="23">17</value>
+			<value level="24">17</value>
+			<value level="25">18</value>
+			<value level="26">19</value>
+			<value level="27">19</value>
+			<value level="28">20</value>
+			<value level="29">21</value>
+			<value level="30">21</value>
+			<value level="31">22</value>
+			<value level="32">22</value>
+			<value level="33">23</value>
+			<value level="34">24</value>
+			<value level="35">24</value>
+			<value level="36">25</value>
+			<value level="37">26</value>
+			<value level="38">27</value>
+			<value level="39">27</value>
+			<value level="40">28</value>
+			<value level="41">29</value>
+			<value level="42">30</value>
+			<value level="43">30</value>
+			<value level="44">31</value>
+			<value level="45">32</value>
+			<value level="46">33</value>
+			<value level="47">34</value>
+			<value level="48">35</value>
+			<value level="49">35</value>
+			<value level="50">36</value>
+			<value level="51">37</value>
+			<value level="52">38</value>
+			<value level="53">39</value>
+			<value level="54">39</value>
+			<value level="55">40</value>
+			<value level="56">41</value>
+			<value level="57">42</value>
+			<value level="58">43</value>
+			<value level="59">44</value>
+			<value level="60">44</value>
+			<value level="61">45</value>
+			<value level="62">46</value>
+			<value level="63">47</value>
+			<value level="64">48</value>
+			<value level="65">48</value>
+			<value level="66">49</value>
+			<value level="67">50</value>
+			<value level="68">51</value>
+			<value level="69">51</value>
+			<value level="70">52</value>
+			<value level="71">53</value>
+			<value level="72">53</value>
+			<value level="73">54</value>
+			<value level="74">55</value>
+			<value level="75">55</value>
+			<value level="76">56</value>
+			<value level="77">56</value>
+			<value level="78">57</value>
+			<value level="79">58</value>
+			<value level="80">58</value>
+			<value level="81">58</value>
+			<value level="82">59</value>
+			<value level="83">59</value>
+			<value level="84">60</value>
+			<value level="85">60</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">2</value>
+			<value level="4">2</value>
+			<value level="5">2</value>
+			<value level="6">2</value>
+			<value level="7">2</value>
+			<value level="8">3</value>
+			<value level="9">3</value>
+			<value level="10">3</value>
+			<value level="11">3</value>
+			<value level="12">3</value>
+			<value level="13">3</value>
+			<value level="14">3</value>
+			<value level="15">4</value>
+			<value level="16">4</value>
+			<value level="17">4</value>
+			<value level="18">4</value>
+			<value level="19">4</value>
+			<value level="20">4</value>
+			<value level="21">4</value>
+			<value level="22">4</value>
+			<value level="23">5</value>
+			<value level="24">5</value>
+			<value level="25">5</value>
+			<value level="26">5</value>
+			<value level="27">5</value>
+			<value level="28">5</value>
+			<value level="29">6</value>
+			<value level="30">6</value>
+			<value level="31">6</value>
+			<value level="32">6</value>
+			<value level="33">6</value>
+			<value level="34">6</value>
+			<value level="35">6</value>
+			<value level="36">7</value>
+			<value level="37">7</value>
+			<value level="38">7</value>
+			<value level="39">7</value>
+			<value level="40">7</value>
+			<value level="41">8</value>
+			<value level="42">8</value>
+			<value level="43">8</value>
+			<value level="44">8</value>
+			<value level="45">8</value>
+			<value level="46">9</value>
+			<value level="47">9</value>
+			<value level="48">9</value>
+			<value level="49">9</value>
+			<value level="50">9</value>
+			<value level="51">10</value>
+			<value level="52">10</value>
+			<value level="53">10</value>
+			<value level="54">10</value>
+			<value level="55">10</value>
+			<value level="56">11</value>
+			<value level="57">11</value>
+			<value level="58">11</value>
+			<value level="59">11</value>
+			<value level="60">11</value>
+			<value level="61">12</value>
+			<value level="62">12</value>
+			<value level="63">12</value>
+			<value level="64">12</value>
+			<value level="65">12</value>
+			<value level="66">13</value>
+			<value level="67">13</value>
+			<value level="68">13</value>
+			<value level="69">13</value>
+			<value level="70">13</value>
+			<value level="71">14</value>
+			<value level="72">14</value>
+			<value level="73">14</value>
+			<value level="74">14</value>
+			<value level="75">14</value>
+			<value level="76">14</value>
+			<value level="77">14</value>
+			<value level="78">15</value>
+			<value level="79">15</value>
+			<value level="80">15</value>
+			<value level="81">15</value>
+			<value level="82">15</value>
+			<value level="83">15</value>
+			<value level="84">15</value>
+			<value level="85">15</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">60</value>
+			<value level="2">64</value>
+			<value level="3">68</value>
+			<value level="4">73</value>
+			<value level="5">77</value>
+			<value level="6">82</value>
+			<value level="7">87</value>
+			<value level="8">93</value>
+			<value level="9">98</value>
+			<value level="10">104</value>
+			<value level="11">110</value>
+			<value level="12">116</value>
+			<value level="13">122</value>
+			<value level="14">129</value>
+			<value level="15">136</value>
+			<value level="16">142</value>
+			<value level="17">150</value>
+			<value level="18">157</value>
+			<value level="19">165</value>
+			<value level="20">173</value>
+			<value level="21">181</value>
+			<value level="22">189</value>
+			<value level="23">197</value>
+			<value level="24">206</value>
+			<value level="25">215</value>
+			<value level="26">224</value>
+			<value level="27">233</value>
+			<value level="28">243</value>
+			<value level="29">253</value>
+			<value level="30">263</value>
+			<value level="31">273</value>
+			<value level="32">283</value>
+			<value level="33">294</value>
+			<value level="34">305</value>
+			<value level="35">316</value>
+			<value level="36">327</value>
+			<value level="37">338</value>
+			<value level="38">350</value>
+			<value level="39">361</value>
+			<value level="40">373</value>
+			<value level="41">385</value>
+			<value level="42">397</value>
+			<value level="43">410</value>
+			<value level="44">422</value>
+			<value level="45">435</value>
+			<value level="46">447</value>
+			<value level="47">460</value>
+			<value level="48">473</value>
+			<value level="49">486</value>
+			<value level="50">499</value>
+			<value level="51">512</value>
+			<value level="52">525</value>
+			<value level="53">539</value>
+			<value level="54">552</value>
+			<value level="55">565</value>
+			<value level="56">579</value>
+			<value level="57">592</value>
+			<value level="58">605</value>
+			<value level="59">619</value>
+			<value level="60">632</value>
+			<value level="61">645</value>
+			<value level="62">658</value>
+			<value level="63">672</value>
+			<value level="64">685</value>
+			<value level="65">697</value>
+			<value level="66">710</value>
+			<value level="67">723</value>
+			<value level="68">735</value>
+			<value level="69">748</value>
+			<value level="70">760</value>
+			<value level="71">772</value>
+			<value level="72">784</value>
+			<value level="73">795</value>
+			<value level="74">806</value>
+			<value level="75">817</value>
+			<value level="76">830</value>
+			<value level="77">845</value>
+			<value level="78">862</value>
+			<value level="79">884</value>
+			<value level="80">906</value>
+			<value level="81">929</value>
+			<value level="82">952</value>
+			<value level="83">976</value>
+			<value level="84">1001</value>
+			<value level="85">1024</value>
+		</power>
+		<pvpPower>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">43</value>
+			<value level="4">46</value>
+			<value level="5">49</value>
+			<value level="6">52</value>
+			<value level="7">55</value>
+			<value level="8">58</value>
+			<value level="9">62</value>
+			<value level="10">65</value>
+			<value level="11">69</value>
+			<value level="12">73</value>
+			<value level="13">77</value>
+			<value level="14">81</value>
+			<value level="15">85</value>
+			<value level="16">89</value>
+			<value level="17">94</value>
+			<value level="18">98</value>
+			<value level="19">103</value>
+			<value level="20">108</value>
+			<value level="21">113</value>
+			<value level="22">118</value>
+			<value level="23">124</value>
+			<value level="24">129</value>
+			<value level="25">135</value>
+			<value level="26">140</value>
+			<value level="27">146</value>
+			<value level="28">152</value>
+			<value level="29">158</value>
+			<value level="30">164</value>
+			<value level="31">171</value>
+			<value level="32">177</value>
+			<value level="33">184</value>
+			<value level="34">191</value>
+			<value level="35">197</value>
+			<value level="36">204</value>
+			<value level="37">212</value>
+			<value level="38">219</value>
+			<value level="39">226</value>
+			<value level="40">233</value>
+			<value level="41">241</value>
+			<value level="42">248</value>
+			<value level="43">256</value>
+			<value level="44">264</value>
+			<value level="45">272</value>
+			<value level="46">280</value>
+			<value level="47">288</value>
+			<value level="48">296</value>
+			<value level="49">304</value>
+			<value level="50">312</value>
+			<value level="51">320</value>
+			<value level="52">329</value>
+			<value level="53">337</value>
+			<value level="54">345</value>
+			<value level="55">354</value>
+			<value level="56">362</value>
+			<value level="57">370</value>
+			<value level="58">379</value>
+			<value level="59">387</value>
+			<value level="60">395</value>
+			<value level="61">403</value>
+			<value level="62">412</value>
+			<value level="63">420</value>
+			<value level="64">428</value>
+			<value level="65">436</value>
+			<value level="66">444</value>
+			<value level="67">452</value>
+			<value level="68">460</value>
+			<value level="69">468</value>
+			<value level="70">475</value>
+			<value level="71">483</value>
+			<value level="72">490</value>
+			<value level="73">497</value>
+			<value level="74">504</value>
+			<value level="75">511</value>
+			<value level="76">519</value>
+			<value level="77">528</value>
+			<value level="78">539</value>
+			<value level="79">552</value>
+			<value level="80">566</value>
+			<value level="81">581</value>
+			<value level="82">595</value>
+			<value level="83">610</value>
+			<value level="84">626</value>
+			<value level="85">640</value>
+		</pvpPower>
 		<reuseDelay>1500</reuseDelay>
 		<pvpEffects>
 			<effect name="MagicalDamage" />
-			<effect name="Debuff">
-				<mul stat="pvpMagicalDmg">0.5</mul>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
 			</effect>
 		</pvpEffects>
 		<pveEffects>
 			<effect name="MagicalDamage" />
-			<effect name="Debuff">
-				<mul stat="pvpMagicalDmg">0.5</mul>
+			<effect name="StatModify">
+				<stat>pvpMagicalDmg</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
 			</effect>
 		</pveEffects>
 	</skill>
-	<skill id="23211" levels="85" name="Prominence">
+	<skill id="23211" toLevel="85" name="Prominence">
 		<!-- Level 1: Condenses air to burst flames. Power 75. -->
 		<!-- Level 2: Condenses air to burst flames. Power 80. -->
 		<!-- Level 3: Condenses air to burst flames. Power 85. -->
@@ -341,34 +822,544 @@
 		<!-- Level 83: Condenses air to burst flames. Power 1220. -->
 		<!-- Level 84: Condenses air to burst flames. Power 1251. -->
 		<!-- Level 85: Condenses air to burst flames. Power 1279. -->
-		<table name="#effectPoints">-92 -97 -101 -106 -111 -116 -121 -126 -132 -138 -143 -149 -156 -162 -168 -175 -182 -189 -196 -204 -211 -219 -227 -235 -243 -251 -259 -268 -277 -285 -294 -303 -313 -322 -331 -341 -350 -360 -369 -379 -389 -399 -408 -418 -428 -438 -448 -457 -467 -477 -486 -495 -505 -514 -523 -532 -541 -549 -558 -566 -574 -582 -590 -597 -604 -611 -617 -624 -630 -635 -641 -646 -650 -655 -659 -662 -666 -669 -673 -676 -679 -681 -684 -687 -689</table>
-		<table name="#magicLevel">1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85</table>
-		<table name="#mpConsume">7 7 7 7 8 8 8 9 9 10 11 12 12 12 13 13 14 15 15 16 16 16 17 17 18 19 19 20 21 21 22 22 23 24 24 25 26 27 27 28 29 30 30 31 32 33 34 35 35 36 37 38 39 39 40 41 42 43 44 44 45 46 47 48 48 49 50 51 51 52 53 53 54 55 55 56 56 57 58 58 58 59 59 60 60</table>
-		<table name="#mpInitialConsume">2 2 2 2 2 2 2 3 3 3 3 3 3 3 4 4 4 4 4 4 4 4 5 5 5 5 5 5 6 6 6 6 6 6 6 7 7 7 7 7 8 8 8 8 8 9 9 9 9 9 10 10 10 10 10 11 11 11 11 11 12 12 12 12 12 13 13 13 13 13 14 14 14 14 14 14 14 15 15 15 15 15 15 15 15</table>
-		<table name="#pvePower">75 80 85 91 97 103 109 116 123 130 137 145 153 161 169 178 187 196 206 216 226 236 247 257 269 280 292 304 316 328 341 354 367 381 394 408 423 437 451 466 481 496 512 527 543 559 575 591 607 624 640 657 673 690 707 723 740 757 773 790 806 823 839 856 872 888 903 919 935 950 965 979 994 1008 1022 1037 1056 1077 1104 1132 1161 1190 1220 1251 1279</table>
-		<table name="#pvpPower">60 64 68 73 77 82 87 93 98 104 110 116 122 129 136 142 150 157 165 173 181 189 197 206 215 224 233 243 253 263 273 283 294 305 316 327 338 350 361 373 385 397 410 422 435 447 460 473 486 499 512 525 539 552 565 579 592 605 619 632 645 658 672 685 697 710 723 735 748 760 772 784 795 806 817 830 845 862 884 906 929 952 976 1001 1024</table>
 		<icon>icon.skill1230</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>900</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-92</value>
+			<value level="2">-97</value>
+			<value level="3">-101</value>
+			<value level="4">-106</value>
+			<value level="5">-111</value>
+			<value level="6">-116</value>
+			<value level="7">-121</value>
+			<value level="8">-126</value>
+			<value level="9">-132</value>
+			<value level="10">-138</value>
+			<value level="11">-143</value>
+			<value level="12">-149</value>
+			<value level="13">-156</value>
+			<value level="14">-162</value>
+			<value level="15">-168</value>
+			<value level="16">-175</value>
+			<value level="17">-182</value>
+			<value level="18">-189</value>
+			<value level="19">-196</value>
+			<value level="20">-204</value>
+			<value level="21">-211</value>
+			<value level="22">-219</value>
+			<value level="23">-227</value>
+			<value level="24">-235</value>
+			<value level="25">-243</value>
+			<value level="26">-251</value>
+			<value level="27">-259</value>
+			<value level="28">-268</value>
+			<value level="29">-277</value>
+			<value level="30">-285</value>
+			<value level="31">-294</value>
+			<value level="32">-303</value>
+			<value level="33">-313</value>
+			<value level="34">-322</value>
+			<value level="35">-331</value>
+			<value level="36">-341</value>
+			<value level="37">-350</value>
+			<value level="38">-360</value>
+			<value level="39">-369</value>
+			<value level="40">-379</value>
+			<value level="41">-389</value>
+			<value level="42">-399</value>
+			<value level="43">-408</value>
+			<value level="44">-418</value>
+			<value level="45">-428</value>
+			<value level="46">-438</value>
+			<value level="47">-448</value>
+			<value level="48">-457</value>
+			<value level="49">-467</value>
+			<value level="50">-477</value>
+			<value level="51">-486</value>
+			<value level="52">-495</value>
+			<value level="53">-505</value>
+			<value level="54">-514</value>
+			<value level="55">-523</value>
+			<value level="56">-532</value>
+			<value level="57">-541</value>
+			<value level="58">-549</value>
+			<value level="59">-558</value>
+			<value level="60">-566</value>
+			<value level="61">-574</value>
+			<value level="62">-582</value>
+			<value level="63">-590</value>
+			<value level="64">-597</value>
+			<value level="65">-604</value>
+			<value level="66">-611</value>
+			<value level="67">-617</value>
+			<value level="68">-624</value>
+			<value level="69">-630</value>
+			<value level="70">-635</value>
+			<value level="71">-641</value>
+			<value level="72">-646</value>
+			<value level="73">-650</value>
+			<value level="74">-655</value>
+			<value level="75">-659</value>
+			<value level="76">-662</value>
+			<value level="77">-666</value>
+			<value level="78">-669</value>
+			<value level="79">-673</value>
+			<value level="80">-676</value>
+			<value level="81">-679</value>
+			<value level="82">-681</value>
+			<value level="83">-684</value>
+			<value level="84">-687</value>
+			<value level="85">-689</value>
+		</effectPoint>
 		<effectRange>1400</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>1500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#pvePower</power>
-		<pvpPower>#pvpPower</pvpPower>
+		<magicLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">8</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">11</value>
+			<value level="12">12</value>
+			<value level="13">13</value>
+			<value level="14">14</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+			<value level="21">21</value>
+			<value level="22">22</value>
+			<value level="23">23</value>
+			<value level="24">24</value>
+			<value level="25">25</value>
+			<value level="26">26</value>
+			<value level="27">27</value>
+			<value level="28">28</value>
+			<value level="29">29</value>
+			<value level="30">30</value>
+			<value level="31">31</value>
+			<value level="32">32</value>
+			<value level="33">33</value>
+			<value level="34">34</value>
+			<value level="35">35</value>
+			<value level="36">36</value>
+			<value level="37">37</value>
+			<value level="38">38</value>
+			<value level="39">39</value>
+			<value level="40">40</value>
+			<value level="41">41</value>
+			<value level="42">42</value>
+			<value level="43">43</value>
+			<value level="44">44</value>
+			<value level="45">45</value>
+			<value level="46">46</value>
+			<value level="47">47</value>
+			<value level="48">48</value>
+			<value level="49">49</value>
+			<value level="50">50</value>
+			<value level="51">51</value>
+			<value level="52">52</value>
+			<value level="53">53</value>
+			<value level="54">54</value>
+			<value level="55">55</value>
+			<value level="56">56</value>
+			<value level="57">57</value>
+			<value level="58">58</value>
+			<value level="59">59</value>
+			<value level="60">60</value>
+			<value level="61">61</value>
+			<value level="62">62</value>
+			<value level="63">63</value>
+			<value level="64">64</value>
+			<value level="65">65</value>
+			<value level="66">66</value>
+			<value level="67">67</value>
+			<value level="68">68</value>
+			<value level="69">69</value>
+			<value level="70">70</value>
+			<value level="71">71</value>
+			<value level="72">72</value>
+			<value level="73">73</value>
+			<value level="74">74</value>
+			<value level="75">75</value>
+			<value level="76">76</value>
+			<value level="77">77</value>
+			<value level="78">78</value>
+			<value level="79">79</value>
+			<value level="80">80</value>
+			<value level="81">81</value>
+			<value level="82">82</value>
+			<value level="83">83</value>
+			<value level="84">84</value>
+			<value level="85">85</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">7</value>
+			<value level="2">7</value>
+			<value level="3">7</value>
+			<value level="4">7</value>
+			<value level="5">8</value>
+			<value level="6">8</value>
+			<value level="7">8</value>
+			<value level="8">9</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">11</value>
+			<value level="12">12</value>
+			<value level="13">12</value>
+			<value level="14">12</value>
+			<value level="15">13</value>
+			<value level="16">13</value>
+			<value level="17">14</value>
+			<value level="18">15</value>
+			<value level="19">15</value>
+			<value level="20">16</value>
+			<value level="21">16</value>
+			<value level="22">16</value>
+			<value level="23">17</value>
+			<value level="24">17</value>
+			<value level="25">18</value>
+			<value level="26">19</value>
+			<value level="27">19</value>
+			<value level="28">20</value>
+			<value level="29">21</value>
+			<value level="30">21</value>
+			<value level="31">22</value>
+			<value level="32">22</value>
+			<value level="33">23</value>
+			<value level="34">24</value>
+			<value level="35">24</value>
+			<value level="36">25</value>
+			<value level="37">26</value>
+			<value level="38">27</value>
+			<value level="39">27</value>
+			<value level="40">28</value>
+			<value level="41">29</value>
+			<value level="42">30</value>
+			<value level="43">30</value>
+			<value level="44">31</value>
+			<value level="45">32</value>
+			<value level="46">33</value>
+			<value level="47">34</value>
+			<value level="48">35</value>
+			<value level="49">35</value>
+			<value level="50">36</value>
+			<value level="51">37</value>
+			<value level="52">38</value>
+			<value level="53">39</value>
+			<value level="54">39</value>
+			<value level="55">40</value>
+			<value level="56">41</value>
+			<value level="57">42</value>
+			<value level="58">43</value>
+			<value level="59">44</value>
+			<value level="60">44</value>
+			<value level="61">45</value>
+			<value level="62">46</value>
+			<value level="63">47</value>
+			<value level="64">48</value>
+			<value level="65">48</value>
+			<value level="66">49</value>
+			<value level="67">50</value>
+			<value level="68">51</value>
+			<value level="69">51</value>
+			<value level="70">52</value>
+			<value level="71">53</value>
+			<value level="72">53</value>
+			<value level="73">54</value>
+			<value level="74">55</value>
+			<value level="75">55</value>
+			<value level="76">56</value>
+			<value level="77">56</value>
+			<value level="78">57</value>
+			<value level="79">58</value>
+			<value level="80">58</value>
+			<value level="81">58</value>
+			<value level="82">59</value>
+			<value level="83">59</value>
+			<value level="84">60</value>
+			<value level="85">60</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">2</value>
+			<value level="4">2</value>
+			<value level="5">2</value>
+			<value level="6">2</value>
+			<value level="7">2</value>
+			<value level="8">3</value>
+			<value level="9">3</value>
+			<value level="10">3</value>
+			<value level="11">3</value>
+			<value level="12">3</value>
+			<value level="13">3</value>
+			<value level="14">3</value>
+			<value level="15">4</value>
+			<value level="16">4</value>
+			<value level="17">4</value>
+			<value level="18">4</value>
+			<value level="19">4</value>
+			<value level="20">4</value>
+			<value level="21">4</value>
+			<value level="22">4</value>
+			<value level="23">5</value>
+			<value level="24">5</value>
+			<value level="25">5</value>
+			<value level="26">5</value>
+			<value level="27">5</value>
+			<value level="28">5</value>
+			<value level="29">6</value>
+			<value level="30">6</value>
+			<value level="31">6</value>
+			<value level="32">6</value>
+			<value level="33">6</value>
+			<value level="34">6</value>
+			<value level="35">6</value>
+			<value level="36">7</value>
+			<value level="37">7</value>
+			<value level="38">7</value>
+			<value level="39">7</value>
+			<value level="40">7</value>
+			<value level="41">8</value>
+			<value level="42">8</value>
+			<value level="43">8</value>
+			<value level="44">8</value>
+			<value level="45">8</value>
+			<value level="46">9</value>
+			<value level="47">9</value>
+			<value level="48">9</value>
+			<value level="49">9</value>
+			<value level="50">9</value>
+			<value level="51">10</value>
+			<value level="52">10</value>
+			<value level="53">10</value>
+			<value level="54">10</value>
+			<value level="55">10</value>
+			<value level="56">11</value>
+			<value level="57">11</value>
+			<value level="58">11</value>
+			<value level="59">11</value>
+			<value level="60">11</value>
+			<value level="61">12</value>
+			<value level="62">12</value>
+			<value level="63">12</value>
+			<value level="64">12</value>
+			<value level="65">12</value>
+			<value level="66">13</value>
+			<value level="67">13</value>
+			<value level="68">13</value>
+			<value level="69">13</value>
+			<value level="70">13</value>
+			<value level="71">14</value>
+			<value level="72">14</value>
+			<value level="73">14</value>
+			<value level="74">14</value>
+			<value level="75">14</value>
+			<value level="76">14</value>
+			<value level="77">14</value>
+			<value level="78">15</value>
+			<value level="79">15</value>
+			<value level="80">15</value>
+			<value level="81">15</value>
+			<value level="82">15</value>
+			<value level="83">15</value>
+			<value level="84">15</value>
+			<value level="85">15</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">75</value>
+			<value level="2">80</value>
+			<value level="3">85</value>
+			<value level="4">91</value>
+			<value level="5">97</value>
+			<value level="6">103</value>
+			<value level="7">109</value>
+			<value level="8">116</value>
+			<value level="9">123</value>
+			<value level="10">130</value>
+			<value level="11">137</value>
+			<value level="12">145</value>
+			<value level="13">153</value>
+			<value level="14">161</value>
+			<value level="15">169</value>
+			<value level="16">178</value>
+			<value level="17">187</value>
+			<value level="18">196</value>
+			<value level="19">206</value>
+			<value level="20">216</value>
+			<value level="21">226</value>
+			<value level="22">236</value>
+			<value level="23">247</value>
+			<value level="24">257</value>
+			<value level="25">269</value>
+			<value level="26">280</value>
+			<value level="27">292</value>
+			<value level="28">304</value>
+			<value level="29">316</value>
+			<value level="30">328</value>
+			<value level="31">341</value>
+			<value level="32">354</value>
+			<value level="33">367</value>
+			<value level="34">381</value>
+			<value level="35">394</value>
+			<value level="36">408</value>
+			<value level="37">423</value>
+			<value level="38">437</value>
+			<value level="39">451</value>
+			<value level="40">466</value>
+			<value level="41">481</value>
+			<value level="42">496</value>
+			<value level="43">512</value>
+			<value level="44">527</value>
+			<value level="45">543</value>
+			<value level="46">559</value>
+			<value level="47">575</value>
+			<value level="48">591</value>
+			<value level="49">607</value>
+			<value level="50">624</value>
+			<value level="51">640</value>
+			<value level="52">657</value>
+			<value level="53">673</value>
+			<value level="54">690</value>
+			<value level="55">707</value>
+			<value level="56">723</value>
+			<value level="57">740</value>
+			<value level="58">757</value>
+			<value level="59">773</value>
+			<value level="60">790</value>
+			<value level="61">806</value>
+			<value level="62">823</value>
+			<value level="63">839</value>
+			<value level="64">856</value>
+			<value level="65">872</value>
+			<value level="66">888</value>
+			<value level="67">903</value>
+			<value level="68">919</value>
+			<value level="69">935</value>
+			<value level="70">950</value>
+			<value level="71">965</value>
+			<value level="72">979</value>
+			<value level="73">994</value>
+			<value level="74">1008</value>
+			<value level="75">1022</value>
+			<value level="76">1037</value>
+			<value level="77">1056</value>
+			<value level="78">1077</value>
+			<value level="79">1104</value>
+			<value level="80">1132</value>
+			<value level="81">1161</value>
+			<value level="82">1190</value>
+			<value level="83">1220</value>
+			<value level="84">1251</value>
+			<value level="85">1279</value>
+		</power>
+		<pvpPower>
+			<value level="1">60</value>
+			<value level="2">64</value>
+			<value level="3">68</value>
+			<value level="4">73</value>
+			<value level="5">77</value>
+			<value level="6">82</value>
+			<value level="7">87</value>
+			<value level="8">93</value>
+			<value level="9">98</value>
+			<value level="10">104</value>
+			<value level="11">110</value>
+			<value level="12">116</value>
+			<value level="13">122</value>
+			<value level="14">129</value>
+			<value level="15">136</value>
+			<value level="16">142</value>
+			<value level="17">150</value>
+			<value level="18">157</value>
+			<value level="19">165</value>
+			<value level="20">173</value>
+			<value level="21">181</value>
+			<value level="22">189</value>
+			<value level="23">197</value>
+			<value level="24">206</value>
+			<value level="25">215</value>
+			<value level="26">224</value>
+			<value level="27">233</value>
+			<value level="28">243</value>
+			<value level="29">253</value>
+			<value level="30">263</value>
+			<value level="31">273</value>
+			<value level="32">283</value>
+			<value level="33">294</value>
+			<value level="34">305</value>
+			<value level="35">316</value>
+			<value level="36">327</value>
+			<value level="37">338</value>
+			<value level="38">350</value>
+			<value level="39">361</value>
+			<value level="40">373</value>
+			<value level="41">385</value>
+			<value level="42">397</value>
+			<value level="43">410</value>
+			<value level="44">422</value>
+			<value level="45">435</value>
+			<value level="46">447</value>
+			<value level="47">460</value>
+			<value level="48">473</value>
+			<value level="49">486</value>
+			<value level="50">499</value>
+			<value level="51">512</value>
+			<value level="52">525</value>
+			<value level="53">539</value>
+			<value level="54">552</value>
+			<value level="55">565</value>
+			<value level="56">579</value>
+			<value level="57">592</value>
+			<value level="58">605</value>
+			<value level="59">619</value>
+			<value level="60">632</value>
+			<value level="61">645</value>
+			<value level="62">658</value>
+			<value level="63">672</value>
+			<value level="64">685</value>
+			<value level="65">697</value>
+			<value level="66">710</value>
+			<value level="67">723</value>
+			<value level="68">735</value>
+			<value level="69">748</value>
+			<value level="70">760</value>
+			<value level="71">772</value>
+			<value level="72">784</value>
+			<value level="73">795</value>
+			<value level="74">806</value>
+			<value level="75">817</value>
+			<value level="76">830</value>
+			<value level="77">845</value>
+			<value level="78">862</value>
+			<value level="79">884</value>
+			<value level="80">906</value>
+			<value level="81">929</value>
+			<value level="82">952</value>
+			<value level="83">976</value>
+			<value level="84">1001</value>
+			<value level="85">1024</value>
+		</pvpPower>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="23212" levels="85" name="Flame Strike">
+	<skill id="23212" toLevel="85" name="Flame Strike">
 		<!-- Level 1: Hurls a fireball with a wide range that causes a burning trail. Power 38. -->
 		<!-- Level 2: Hurls a fireball with a wide range that causes a burning trail. Power 40. -->
 		<!-- Level 3: Hurls a fireball with a wide range that causes a burning trail. Power 43. -->
@@ -454,79 +1445,644 @@
 		<!-- Level 83: Hurls a fireball with a wide range that causes a burning trail. Power 610. -->
 		<!-- Level 84: Hurls a fireball with a wide range that causes a burning trail. Power 626. -->
 		<!-- Level 85: Hurls a fireball with a wide range that causes a burning trail. Power 640. -->
-		<table name="#effectPoints">-92 -97 -101 -106 -111 -116 -121 -126 -132 -138 -143 -149 -156 -162 -168 -175 -182 -189 -196 -204 -211 -219 -227 -235 -243 -251 -259 -268 -277 -285 -294 -303 -313 -322 -331 -341 -350 -360 -369 -379 -389 -399 -408 -418 -428 -438 -448 -457 -467 -477 -486 -495 -505 -514 -523 -532 -541 -549 -558 -566 -574 -582 -590 -597 -604 -611 -617 -624 -630 -635 -641 -646 -650 -655 -659 -662 -666 -669 -673 -676 -679 -681 -684 -687 -689</table>
-		<table name="#magicLevel">1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85</table>
-		<table name="#mpConsume">10 10 10 11 11 12 12 13 13 14 16 17 18 18 19 20 21 22 22 23 23 24 25 26 27 28 29 30 31 32 32 33 34 35 36 37 39 40 41 42 43 44 45 47 48 49 50 52 53 54 55 56 58 59 60 61 63 64 65 66 68 69 70 71 72 74 75 76 77 78 79 80 81 82 83 84 84 85 86 87 87 88 89 89 90</table>
-		<table name="#mpInitialConsume">3 3 3 3 3 3 3 4 4 4 4 5 5 5 5 5 6 6 6 6 6 6 7 7 7 7 8 8 8 8 8 9 9 9 9 10 10 10 11 11 11 11 12 12 12 13 13 13 14 14 14 14 15 15 15 16 16 16 17 17 17 18 18 18 18 19 19 19 20 20 20 20 21 21 21 21 21 22 22 22 22 22 23 23 23</table>
-		<table name="#pvePower">38 40 43 46 49 52 55 58 62 65 69 73 77 81 85 89 94 98 103 108 113 118 124 129 135 140 146 152 158 164 171 177 184 191 197 204 212 219 226 233 241 248 256 264 272 280 288 296 304 312 320 329 337 345 354 362 370 379 387 395 403 412 420 428 436 444 452 460 468 475 483 490 497 504 511 519 528 539 552 566 581 595 610 626 640</table>
-		<table name="#pvpPower">30 32 34 37 39 41 44 47 49 52 55 58 61 65 68 71 75 79 83 87 91 95 99 103 108 112 117 122 127 132 137 142 147 153 158 164 169 175 181 187 193 199 205 211 218 224 230 237 243 250 256 263 270 276 283 290 296 303 310 316 323 329 336 343 349 355 362 368 374 380 386 392 398 403 409 415 423 431 442 453 465 476 488 501 512</table>
 		<icon>icon.skill1181</icon>
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-12</affectLimit>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<castRange>500</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-92</value>
+			<value level="2">-97</value>
+			<value level="3">-101</value>
+			<value level="4">-106</value>
+			<value level="5">-111</value>
+			<value level="6">-116</value>
+			<value level="7">-121</value>
+			<value level="8">-126</value>
+			<value level="9">-132</value>
+			<value level="10">-138</value>
+			<value level="11">-143</value>
+			<value level="12">-149</value>
+			<value level="13">-156</value>
+			<value level="14">-162</value>
+			<value level="15">-168</value>
+			<value level="16">-175</value>
+			<value level="17">-182</value>
+			<value level="18">-189</value>
+			<value level="19">-196</value>
+			<value level="20">-204</value>
+			<value level="21">-211</value>
+			<value level="22">-219</value>
+			<value level="23">-227</value>
+			<value level="24">-235</value>
+			<value level="25">-243</value>
+			<value level="26">-251</value>
+			<value level="27">-259</value>
+			<value level="28">-268</value>
+			<value level="29">-277</value>
+			<value level="30">-285</value>
+			<value level="31">-294</value>
+			<value level="32">-303</value>
+			<value level="33">-313</value>
+			<value level="34">-322</value>
+			<value level="35">-331</value>
+			<value level="36">-341</value>
+			<value level="37">-350</value>
+			<value level="38">-360</value>
+			<value level="39">-369</value>
+			<value level="40">-379</value>
+			<value level="41">-389</value>
+			<value level="42">-399</value>
+			<value level="43">-408</value>
+			<value level="44">-418</value>
+			<value level="45">-428</value>
+			<value level="46">-438</value>
+			<value level="47">-448</value>
+			<value level="48">-457</value>
+			<value level="49">-467</value>
+			<value level="50">-477</value>
+			<value level="51">-486</value>
+			<value level="52">-495</value>
+			<value level="53">-505</value>
+			<value level="54">-514</value>
+			<value level="55">-523</value>
+			<value level="56">-532</value>
+			<value level="57">-541</value>
+			<value level="58">-549</value>
+			<value level="59">-558</value>
+			<value level="60">-566</value>
+			<value level="61">-574</value>
+			<value level="62">-582</value>
+			<value level="63">-590</value>
+			<value level="64">-597</value>
+			<value level="65">-604</value>
+			<value level="66">-611</value>
+			<value level="67">-617</value>
+			<value level="68">-624</value>
+			<value level="69">-630</value>
+			<value level="70">-635</value>
+			<value level="71">-641</value>
+			<value level="72">-646</value>
+			<value level="73">-650</value>
+			<value level="74">-655</value>
+			<value level="75">-659</value>
+			<value level="76">-662</value>
+			<value level="77">-666</value>
+			<value level="78">-669</value>
+			<value level="79">-673</value>
+			<value level="80">-676</value>
+			<value level="81">-679</value>
+			<value level="82">-681</value>
+			<value level="83">-684</value>
+			<value level="84">-687</value>
+			<value level="85">-689</value>
+		</effectPoint>
 		<effectRange>1000</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>2500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#pvePower</power>
-		<pvpPower>#pvpPower</pvpPower>
+		<magicLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">7</value>
+			<value level="8">8</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">11</value>
+			<value level="12">12</value>
+			<value level="13">13</value>
+			<value level="14">14</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+			<value level="21">21</value>
+			<value level="22">22</value>
+			<value level="23">23</value>
+			<value level="24">24</value>
+			<value level="25">25</value>
+			<value level="26">26</value>
+			<value level="27">27</value>
+			<value level="28">28</value>
+			<value level="29">29</value>
+			<value level="30">30</value>
+			<value level="31">31</value>
+			<value level="32">32</value>
+			<value level="33">33</value>
+			<value level="34">34</value>
+			<value level="35">35</value>
+			<value level="36">36</value>
+			<value level="37">37</value>
+			<value level="38">38</value>
+			<value level="39">39</value>
+			<value level="40">40</value>
+			<value level="41">41</value>
+			<value level="42">42</value>
+			<value level="43">43</value>
+			<value level="44">44</value>
+			<value level="45">45</value>
+			<value level="46">46</value>
+			<value level="47">47</value>
+			<value level="48">48</value>
+			<value level="49">49</value>
+			<value level="50">50</value>
+			<value level="51">51</value>
+			<value level="52">52</value>
+			<value level="53">53</value>
+			<value level="54">54</value>
+			<value level="55">55</value>
+			<value level="56">56</value>
+			<value level="57">57</value>
+			<value level="58">58</value>
+			<value level="59">59</value>
+			<value level="60">60</value>
+			<value level="61">61</value>
+			<value level="62">62</value>
+			<value level="63">63</value>
+			<value level="64">64</value>
+			<value level="65">65</value>
+			<value level="66">66</value>
+			<value level="67">67</value>
+			<value level="68">68</value>
+			<value level="69">69</value>
+			<value level="70">70</value>
+			<value level="71">71</value>
+			<value level="72">72</value>
+			<value level="73">73</value>
+			<value level="74">74</value>
+			<value level="75">75</value>
+			<value level="76">76</value>
+			<value level="77">77</value>
+			<value level="78">78</value>
+			<value level="79">79</value>
+			<value level="80">80</value>
+			<value level="81">81</value>
+			<value level="82">82</value>
+			<value level="83">83</value>
+			<value level="84">84</value>
+			<value level="85">85</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">10</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">11</value>
+			<value level="6">12</value>
+			<value level="7">12</value>
+			<value level="8">13</value>
+			<value level="9">13</value>
+			<value level="10">14</value>
+			<value level="11">16</value>
+			<value level="12">17</value>
+			<value level="13">18</value>
+			<value level="14">18</value>
+			<value level="15">19</value>
+			<value level="16">20</value>
+			<value level="17">21</value>
+			<value level="18">22</value>
+			<value level="19">22</value>
+			<value level="20">23</value>
+			<value level="21">23</value>
+			<value level="22">24</value>
+			<value level="23">25</value>
+			<value level="24">26</value>
+			<value level="25">27</value>
+			<value level="26">28</value>
+			<value level="27">29</value>
+			<value level="28">30</value>
+			<value level="29">31</value>
+			<value level="30">32</value>
+			<value level="31">32</value>
+			<value level="32">33</value>
+			<value level="33">34</value>
+			<value level="34">35</value>
+			<value level="35">36</value>
+			<value level="36">37</value>
+			<value level="37">39</value>
+			<value level="38">40</value>
+			<value level="39">41</value>
+			<value level="40">42</value>
+			<value level="41">43</value>
+			<value level="42">44</value>
+			<value level="43">45</value>
+			<value level="44">47</value>
+			<value level="45">48</value>
+			<value level="46">49</value>
+			<value level="47">50</value>
+			<value level="48">52</value>
+			<value level="49">53</value>
+			<value level="50">54</value>
+			<value level="51">55</value>
+			<value level="52">56</value>
+			<value level="53">58</value>
+			<value level="54">59</value>
+			<value level="55">60</value>
+			<value level="56">61</value>
+			<value level="57">63</value>
+			<value level="58">64</value>
+			<value level="59">65</value>
+			<value level="60">66</value>
+			<value level="61">68</value>
+			<value level="62">69</value>
+			<value level="63">70</value>
+			<value level="64">71</value>
+			<value level="65">72</value>
+			<value level="66">74</value>
+			<value level="67">75</value>
+			<value level="68">76</value>
+			<value level="69">77</value>
+			<value level="70">78</value>
+			<value level="71">79</value>
+			<value level="72">80</value>
+			<value level="73">81</value>
+			<value level="74">82</value>
+			<value level="75">83</value>
+			<value level="76">84</value>
+			<value level="77">84</value>
+			<value level="78">85</value>
+			<value level="79">86</value>
+			<value level="80">87</value>
+			<value level="81">87</value>
+			<value level="82">88</value>
+			<value level="83">89</value>
+			<value level="84">89</value>
+			<value level="85">90</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">3</value>
+			<value level="4">3</value>
+			<value level="5">3</value>
+			<value level="6">3</value>
+			<value level="7">3</value>
+			<value level="8">4</value>
+			<value level="9">4</value>
+			<value level="10">4</value>
+			<value level="11">4</value>
+			<value level="12">5</value>
+			<value level="13">5</value>
+			<value level="14">5</value>
+			<value level="15">5</value>
+			<value level="16">5</value>
+			<value level="17">6</value>
+			<value level="18">6</value>
+			<value level="19">6</value>
+			<value level="20">6</value>
+			<value level="21">6</value>
+			<value level="22">6</value>
+			<value level="23">7</value>
+			<value level="24">7</value>
+			<value level="25">7</value>
+			<value level="26">7</value>
+			<value level="27">8</value>
+			<value level="28">8</value>
+			<value level="29">8</value>
+			<value level="30">8</value>
+			<value level="31">8</value>
+			<value level="32">9</value>
+			<value level="33">9</value>
+			<value level="34">9</value>
+			<value level="35">9</value>
+			<value level="36">10</value>
+			<value level="37">10</value>
+			<value level="38">10</value>
+			<value level="39">11</value>
+			<value level="40">11</value>
+			<value level="41">11</value>
+			<value level="42">11</value>
+			<value level="43">12</value>
+			<value level="44">12</value>
+			<value level="45">12</value>
+			<value level="46">13</value>
+			<value level="47">13</value>
+			<value level="48">13</value>
+			<value level="49">14</value>
+			<value level="50">14</value>
+			<value level="51">14</value>
+			<value level="52">14</value>
+			<value level="53">15</value>
+			<value level="54">15</value>
+			<value level="55">15</value>
+			<value level="56">16</value>
+			<value level="57">16</value>
+			<value level="58">16</value>
+			<value level="59">17</value>
+			<value level="60">17</value>
+			<value level="61">17</value>
+			<value level="62">18</value>
+			<value level="63">18</value>
+			<value level="64">18</value>
+			<value level="65">18</value>
+			<value level="66">19</value>
+			<value level="67">19</value>
+			<value level="68">19</value>
+			<value level="69">20</value>
+			<value level="70">20</value>
+			<value level="71">20</value>
+			<value level="72">20</value>
+			<value level="73">21</value>
+			<value level="74">21</value>
+			<value level="75">21</value>
+			<value level="76">21</value>
+			<value level="77">21</value>
+			<value level="78">22</value>
+			<value level="79">22</value>
+			<value level="80">22</value>
+			<value level="81">22</value>
+			<value level="82">22</value>
+			<value level="83">23</value>
+			<value level="84">23</value>
+			<value level="85">23</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">43</value>
+			<value level="4">46</value>
+			<value level="5">49</value>
+			<value level="6">52</value>
+			<value level="7">55</value>
+			<value level="8">58</value>
+			<value level="9">62</value>
+			<value level="10">65</value>
+			<value level="11">69</value>
+			<value level="12">73</value>
+			<value level="13">77</value>
+			<value level="14">81</value>
+			<value level="15">85</value>
+			<value level="16">89</value>
+			<value level="17">94</value>
+			<value level="18">98</value>
+			<value level="19">103</value>
+			<value level="20">108</value>
+			<value level="21">113</value>
+			<value level="22">118</value>
+			<value level="23">124</value>
+			<value level="24">129</value>
+			<value level="25">135</value>
+			<value level="26">140</value>
+			<value level="27">146</value>
+			<value level="28">152</value>
+			<value level="29">158</value>
+			<value level="30">164</value>
+			<value level="31">171</value>
+			<value level="32">177</value>
+			<value level="33">184</value>
+			<value level="34">191</value>
+			<value level="35">197</value>
+			<value level="36">204</value>
+			<value level="37">212</value>
+			<value level="38">219</value>
+			<value level="39">226</value>
+			<value level="40">233</value>
+			<value level="41">241</value>
+			<value level="42">248</value>
+			<value level="43">256</value>
+			<value level="44">264</value>
+			<value level="45">272</value>
+			<value level="46">280</value>
+			<value level="47">288</value>
+			<value level="48">296</value>
+			<value level="49">304</value>
+			<value level="50">312</value>
+			<value level="51">320</value>
+			<value level="52">329</value>
+			<value level="53">337</value>
+			<value level="54">345</value>
+			<value level="55">354</value>
+			<value level="56">362</value>
+			<value level="57">370</value>
+			<value level="58">379</value>
+			<value level="59">387</value>
+			<value level="60">395</value>
+			<value level="61">403</value>
+			<value level="62">412</value>
+			<value level="63">420</value>
+			<value level="64">428</value>
+			<value level="65">436</value>
+			<value level="66">444</value>
+			<value level="67">452</value>
+			<value level="68">460</value>
+			<value level="69">468</value>
+			<value level="70">475</value>
+			<value level="71">483</value>
+			<value level="72">490</value>
+			<value level="73">497</value>
+			<value level="74">504</value>
+			<value level="75">511</value>
+			<value level="76">519</value>
+			<value level="77">528</value>
+			<value level="78">539</value>
+			<value level="79">552</value>
+			<value level="80">566</value>
+			<value level="81">581</value>
+			<value level="82">595</value>
+			<value level="83">610</value>
+			<value level="84">626</value>
+			<value level="85">640</value>
+		</power>
+		<pvpPower>
+			<value level="1">30</value>
+			<value level="2">32</value>
+			<value level="3">34</value>
+			<value level="4">37</value>
+			<value level="5">39</value>
+			<value level="6">41</value>
+			<value level="7">44</value>
+			<value level="8">47</value>
+			<value level="9">49</value>
+			<value level="10">52</value>
+			<value level="11">55</value>
+			<value level="12">58</value>
+			<value level="13">61</value>
+			<value level="14">65</value>
+			<value level="15">68</value>
+			<value level="16">71</value>
+			<value level="17">75</value>
+			<value level="18">79</value>
+			<value level="19">83</value>
+			<value level="20">87</value>
+			<value level="21">91</value>
+			<value level="22">95</value>
+			<value level="23">99</value>
+			<value level="24">103</value>
+			<value level="25">108</value>
+			<value level="26">112</value>
+			<value level="27">117</value>
+			<value level="28">122</value>
+			<value level="29">127</value>
+			<value level="30">132</value>
+			<value level="31">137</value>
+			<value level="32">142</value>
+			<value level="33">147</value>
+			<value level="34">153</value>
+			<value level="35">158</value>
+			<value level="36">164</value>
+			<value level="37">169</value>
+			<value level="38">175</value>
+			<value level="39">181</value>
+			<value level="40">187</value>
+			<value level="41">193</value>
+			<value level="42">199</value>
+			<value level="43">205</value>
+			<value level="44">211</value>
+			<value level="45">218</value>
+			<value level="46">224</value>
+			<value level="47">230</value>
+			<value level="48">237</value>
+			<value level="49">243</value>
+			<value level="50">250</value>
+			<value level="51">256</value>
+			<value level="52">263</value>
+			<value level="53">270</value>
+			<value level="54">276</value>
+			<value level="55">283</value>
+			<value level="56">290</value>
+			<value level="57">296</value>
+			<value level="58">303</value>
+			<value level="59">310</value>
+			<value level="60">316</value>
+			<value level="61">323</value>
+			<value level="62">329</value>
+			<value level="63">336</value>
+			<value level="64">343</value>
+			<value level="65">349</value>
+			<value level="66">355</value>
+			<value level="67">362</value>
+			<value level="68">368</value>
+			<value level="69">374</value>
+			<value level="70">380</value>
+			<value level="71">386</value>
+			<value level="72">392</value>
+			<value level="73">398</value>
+			<value level="74">403</value>
+			<value level="75">409</value>
+			<value level="76">415</value>
+			<value level="77">423</value>
+			<value level="78">431</value>
+			<value level="79">442</value>
+			<value level="80">453</value>
+			<value level="81">465</value>
+			<value level="82">476</value>
+			<value level="83">488</value>
+			<value level="84">501</value>
+			<value level="85">512</value>
+		</pvpPower>
 		<reuseDelay>7000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="23213" levels="2" name="Berserker Spirit">
+	<skill id="23213" toLevel="2" name="Berserker Spirit">
 		<!-- Level 1: Temporarily decreases P. Def./M. Def./evasion and increases P. Atk./M. Atk./Atk. Spd./Casting Spd./Speed. Effectiveness 1. -->
 		<!-- Level 2: Temporarily decreases P. Def./M. Def./evasion and increases P. Atk./M. Atk./Atk. Spd./Casting Spd./Speed. Effectiveness 2. -->
-		<table name="#abnormalLevels">1 2</table>
-		<table name="#effectPoints">331 486</table>
-		<table name="#magicLevel">85 85</table>
-		<table name="#mAtk">1.1 1.16</table>
-		<table name="#mAtkSpd">1.05 1.08</table>
-		<table name="#mDef">0.9 0.84</table>
-		<table name="#mpConsume">24 38</table>
-		<table name="#mpInitialConsume">6 10</table>
-		<table name="#pAtk">1.05 1.08</table>
-		<table name="#pAtkSpd">1.05 1.08</table>
-		<table name="#pDef">0.95 0.92</table>
-		<table name="#rEvas">2 4</table>
-		<table name="#runSpd">5 8</table>
 		<icon>icon.skill1062</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>BERSERKER</abnormalType>
 		<blockedInOlympiad>true</blockedInOlympiad>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">331</value>
+			<value level="2">486</value>
+		</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>85</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">10</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">#mAtk</mul>
-				<mul stat="pAtk">#pAtk</mul>
-				<mul stat="mDef">#mDef</mul>
-				<mul stat="pDef">#pDef</mul>
-				<mul stat="mAtkSpd">#mAtkSpd</mul>
-				<mul stat="pAtkSpd">#pAtkSpd</mul>
-				<add stat="runSpd">#runSpd</add>
-				<sub stat="rEvas">#rEvas</sub>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>mAtk</stat>
+				<amount>
+					<value level="1">10</value>
+					<value level="2">16</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>mDef</stat>
+				<amount>
+					<value level="1">-10</value>
+					<value level="2">-16</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">-5</value>
+					<value level="2">-8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>mAtkSpd</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">5</value>
+					<value level="2">8</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>rEvas</stat>
+				<amount>
+					<value level="1">-2</value>
+					<value level="2">-4</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23214" levels="1" name="Good/Bad of Life">
+	<skill id="23214" toLevel="1" name="Good/Bad of Life">
 		<icon>icon.skill0001</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -539,7 +2095,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23215" levels="1" name="Good/Bad of Mind">
+	<skill id="23215" toLevel="1" name="Good/Bad of Mind">
 		<icon>icon.skill0001</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -552,7 +2108,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23216" levels="1" name="Granny Tiger Agathion Cute Trick">
+	<skill id="23216" toLevel="1" name="Granny Tiger Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -560,7 +2116,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23217" levels="1" name="Granny Tiger Agathion Special Skill - Fundamentals">
+	<skill id="23217" toLevel="1" name="Granny Tiger Agathion Special Skill - Fundamentals">
 		<!-- For 1 minute(s), 50% of the standard short-range physical damage inflicted on the enemy is recovered as HP. Reuse delay is 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -574,7 +2130,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 	</skill>
-	<skill id="23218" levels="1" name="Flower Fairy Spirit Agathion Cute Trick">
+	<skill id="23218" toLevel="1" name="Flower Fairy Spirit Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -582,7 +2138,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23219" levels="1" name="Flower Fairy Spirit Agathion Special Skill - Fairy's Blessing">
+	<skill id="23219" toLevel="1" name="Flower Fairy Spirit Agathion Special Skill - Fairy's Blessing">
 		<!-- For 5 minutes, increases Atk. Spd. by 30% and all attribute defense by 10. Reuse delay is 1 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -596,7 +2152,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 	</skill>
-	<skill id="23220" levels="1" name="Cheerleader Orodriel Agathion Cute Trick">
+	<skill id="23220" toLevel="1" name="Cheerleader Orodriel Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -604,7 +2160,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23221" levels="1" name="Cheerleader Orodriel Agathion Special Skill - Joy of Cheering">
+	<skill id="23221" toLevel="1" name="Cheerleader Orodriel Agathion Special Skill - Joy of Cheering">
 		<!-- For 20 minutes, increases Casting Spd. by 10% and Atk. Spd. by 10%. Decreases MP consumption for skill use by 30%. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -618,7 +2174,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23222" levels="1" name="Cheerleader Lana Agathion Cute Trick">
+	<skill id="23222" toLevel="1" name="Cheerleader Lana Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -626,7 +2182,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23223" levels="1" name="Cheerleader Lana Agathion Special Skill - Joy of Cheering">
+	<skill id="23223" toLevel="1" name="Cheerleader Lana Agathion Special Skill - Joy of Cheering">
 		<!-- For 20 minutes, increases Casting Spd. by 10% and Atk. Spd. by 10%. Decreases MP consumption for skill use by 30%. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -640,7 +2196,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23224" levels="1" name="Cheerleader Naonin Agathion Cute Trick">
+	<skill id="23224" toLevel="1" name="Cheerleader Naonin Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -648,7 +2204,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23225" levels="1" name="Cheerleader Naonin Agathion Special Skill - Joy of Cheering">
+	<skill id="23225" toLevel="1" name="Cheerleader Naonin Agathion Special Skill - Joy of Cheering">
 		<!-- For 20 minutes, increases Casting Spd. by 10% and Atk. Spd. by 10%. Decreases MP consumption for skill use by 30%. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -662,7 +2218,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23226" levels="1" name="Cheerleader Mortia Agathion Cute Trick">
+	<skill id="23226" toLevel="1" name="Cheerleader Mortia Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -670,7 +2226,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23227" levels="1" name="Cheerleader Mortia Agathion Special Skill - Joy of Cheering">
+	<skill id="23227" toLevel="1" name="Cheerleader Mortia Agathion Special Skill - Joy of Cheering">
 		<!-- For 20 minutes, increases Casting Spd. by 10% and Atk. Spd. by 10%. Decreases MP consumption for skill use by 30%. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -684,7 +2240,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23228" levels="1" name="Cheerleader Kaurin Agathion Cute Trick">
+	<skill id="23228" toLevel="1" name="Cheerleader Kaurin Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -692,7 +2248,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23229" levels="1" name="Cheerleader Kaurin Agathion Special Skill - Joy of Cheering">
+	<skill id="23229" toLevel="1" name="Cheerleader Kaurin Agathion Special Skill - Joy of Cheering">
 		<!-- For 20 minutes, increases Casting Spd. by 10% and Atk. Spd. by 10%. Decreases MP consumption for skill use by 30%. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -706,7 +2262,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23230" levels="1" name="Cheerleader Meruril Agathion Cute Trick">
+	<skill id="23230" toLevel="1" name="Cheerleader Meruril Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -714,7 +2270,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23231" levels="1" name="Cheerleader Meruril Agathion Special Skill - Joy of Cheering">
+	<skill id="23231" toLevel="1" name="Cheerleader Meruril Agathion Special Skill - Joy of Cheering">
 		<!-- For 20 minutes, increases Casting Spd. by 10% and Atk. Spd. by 10%. Decreases MP consumption for skill use by 30%. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -728,7 +2284,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23232" levels="1" name="Handy Agathion Cute Trick">
+	<skill id="23232" toLevel="1" name="Handy Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -736,7 +2292,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 	</skill>
-	<skill id="23233" levels="1" name="Handy Agathion Special Skill - Halloween's Blessing">
+	<skill id="23233" toLevel="1" name="Handy Agathion Special Skill - Halloween's Blessing">
 		<!-- For 1 hour, increases Max HP by 40% and Max MP by 40%. Increases Atk. Spd. by 20% and P. Atk. by 10%. Increases Resistance to Dark by 20. Reuse delay is 2 hours. -->
 		<icon>icon.skill_agathion_special</icon>
 		<operateType>A2</operateType>
@@ -745,35 +2301,39 @@
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
 		<activateRate>0</activateRate>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="23234" levels="1" name="Singer and Dancer Agathion Cute Trick">
+	<skill id="23234" toLevel="1" name="Singer and Dancer Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="23235" levels="1" name="Singer Dancer Agathion Special Skill - Song of Hunter">
+	<skill id="23235" toLevel="1" name="Singer Dancer Agathion Special Skill - Song of Hunter">
 		<!-- Increases critical attack rate by 100% for 2 minutes. Reuse delay 20 minutes. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 	</skill>
-	<skill id="23236" levels="1" name="Zaken's Spirit Swords Cute Trick">
+	<skill id="23236" toLevel="1" name="Zaken's Spirit Swords Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="23237" levels="1" name="Zaken Spirit Sword Special Skill - Song of the Sword">
+	<skill id="23237" toLevel="1" name="Zaken Spirit Sword Special Skill - Song of the Sword">
 		<!-- For 30 minutes increases Max HP and Max MP by 40%, Atk. Spd. by 20% and P. Atk. by 10%. Re-use delay is 2 hours. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="23238" levels="1" name="Master's Blessing - Eye of Pa'agrio">
+	<skill id="23238" toLevel="1" name="Master's Blessing - Eye of Pa'agrio">
 		<!-- The GM is always by your side. Combines the increased accuracy effect and critical defense effect for a more advanced effect. For 1 hour, increases accuracy by 4 and decreases the rate of being hit by a critical attack by 30%. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_HIT_DEFENCE_CRT_RATE_UP</abnormalType>
@@ -784,9 +2344,15 @@
 		<magicLevel>77</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
-				<mul stat="defCritRate">0.7</mul>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>defCritRate</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>HIT_UP,9</dispel>
@@ -796,10 +2362,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23239" levels="1" name="Master's Blessing - Soul of Pa'agrio">
+	<skill id="23239" toLevel="1" name="Master's Blessing - Soul of Pa'agrio">
 		<!-- The GM is always by your side. Combines the increased M. Atk. effect and M. Def. effect for a more advanced effect. For 1 hour, increases nearby clan members' M. Atk. by 75% and M. Def. by 30%. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_MA_MD_UP</abnormalType>
@@ -810,9 +2376,15 @@
 		<magicLevel>77</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
-				<mul stat="mDef">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>MA_UP,9;MD_UP,9</dispel>
@@ -822,10 +2394,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23240" levels="1" name="Master's Blessing - Chant of Magnus">
+	<skill id="23240" toLevel="1" name="Master's Blessing - Chant of Magnus">
 		<!-- The GM is always by your side. For 1 hour, receives help from a great spirit to increase Max MP of all party members by 15%, MP recovery bonus by 1.5 when wearing light/heavy armor, MP recovery bonus by 4 when wearing a robe, M. Def. by 30%, M. Atk. by 30%, Casting Spd. by 20%, Resistance to fire/water/wind/earth by 10, Resistance to de-buff attacks by 25, and Resistance to buff canceling attacks by 40. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
@@ -833,32 +2405,83 @@
 		<effectRange>1400</effectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.15</mul>
-				<add stat="regMp">
-					<value>1.5</value>
-					<using kind="HEAVY,LIGHT" />
-				</add>
-				<add stat="regMp">
-					<value>4</value>
-					<using kind="MAGIC" />
-				</add>
-				<mul stat="mDef">1.3</mul>
-				<mul stat="mAtk">1.3</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<add stat="fireRes">10</add>
-				<add stat="waterRes">10</add>
-				<add stat="windRes">10</add>
-				<add stat="earthRes">10</add>
-				<sub stat="debuffVuln">25</sub>
-				<sub stat="cancelVuln">40</sub>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">1.5</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>HEAVY</item>
+					<item>LIGHT</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">4</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-25</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-40</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23241" levels="1" name="Master's Blessing - Chant of Blood Awakening">
+	<skill id="23241" toLevel="1" name="Master's Blessing - Chant of Blood Awakening">
 		<!-- The GM is always by your side. Combines general attack damage absorption and attack speed increase for a more advanced blood awakening effect. For 1 hour, increases Atk. Spd. by 33% and bestows the ability to recover as HP 9% of the standard short-range physical damage inflicted on the enemy. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_VAMPIRIC_HASTE</abnormalType>
@@ -869,9 +2492,15 @@
 		<magicLevel>74</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add> <!-- absorb 9% HP from damage inflicted on enemies -->
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>VAMPIRIC_ATTACK,9;ATTACK_TIME_DOWN,9</dispel>
@@ -881,10 +2510,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23242" levels="1" name="Master's Blessing - Spike">
+	<skill id="23242" toLevel="1" name="Master's Blessing - Spike">
 		<!-- The GM is always by your side. Adds a spike to a blunt weapon to increase P. Atk. by 5% and its weight for shock attacks by 8% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_ATTACK_BUFF</abnormalType>
@@ -894,18 +2523,24 @@
 		<hitTime>500</hitTime>
 		<effects>
 			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.05</value>
-					<using kind="BLUNT" />
-				</mul>
 				<!-- TODO:? <add stat="stunProf" val="8"><using kind="BLUNT" /> </add> -->
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23243" levels="1" name="Master's Blessing - Bowstring">
+	<skill id="23243" toLevel="1" name="Master's Blessing - Bowstring">
 		<!-- The GM is always by your side. Enhances the string of a bow or crossbow to increase P. Atk. by 5% and range by 100 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_ATTACK_BUFF</abnormalType>
@@ -914,22 +2549,34 @@
 		<effectRange>1400</effectRange>
 		<hitTime>4000</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.05</value>
-					<using kind="BOW,CROSSBOW" />
-				</mul>
-				<add stat="pAtkRange">
-					<value>100</value>
-					<using kind="BOW,CROSSBOW" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtkRange</stat>
+				<amount>
+					<value level="1">100</value>
+				</amount>
+				<mode>DIFF</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23244" levels="1" name="Master's Blessing - Hard Tanning">
+	<skill id="23244" toLevel="1" name="Master's Blessing - Hard Tanning">
 		<!-- The GM is always by your side. Tans armor to increase P. Def. by 5% and evasion by 2 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_DEFENCE_BUFF</abnormalType>
@@ -938,22 +2585,32 @@
 		<effectRange>1400</effectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">
-					<value>1.05</value>
-					<using kind="LIGHT" />
-				</mul>
-				<add stat="rEvas">
-					<value>2</value>
-					<using kind="LIGHT" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<armorType>
+					<item>LIGHT</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>rEvas</stat>
+				<amount>
+					<value level="1">2</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>LIGHT</item>
+				</armorType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23245" levels="1" name="Master's Blessing - Embroider">
+	<skill id="23245" toLevel="1" name="Master's Blessing - Embroider">
 		<!-- The GM is always by your side. Embroiders a robe to increase P. Def. by 5% and MP recovery bonus by 2 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_DEFENCE_BUFF</abnormalType>
@@ -962,22 +2619,32 @@
 		<effectRange>1400</effectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">
-					<value>1.05</value>
-					<using kind="MAGIC" />
-				</mul>
-				<add stat="regMp">
-					<value>2</value>
-					<using kind="MAGIC" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">2</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23246" levels="1" name="Master's Blessing - Counter Critical">
+	<skill id="23246" toLevel="1" name="Master's Blessing - Counter Critical">
 		<!-- The GM is always by your side. For 1 hour, increases P. Def. against critical by 30%. When an attack above a certain amount of damage is received, the Critical Damage of general short-range physical attack is increased for 8 seconds. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>COUNTER_CRITICAL</abnormalType>
@@ -995,14 +2662,18 @@
 				<skillId>6059</skillId>
 				<skillLevel>1</skillLevel> <!-- Counter Critical -->
 				<targetType>SELF</targetType>
-				<mul stat="defCritDamage">0.7</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>defCritDamage</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23247" levels="1" name="Master's Blessing - Elemental Protection">
+	<skill id="23247" toLevel="1" name="Master's Blessing - Elemental Protection">
 		<!-- The GM is always by your side. For 1 hour, increases Resistance to fire/water/wind/earth attacks by 20. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MD_UP_ATTR</abnormalType>
@@ -1010,18 +2681,32 @@
 		<effectRange>900</effectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">20</add>
-				<add stat="fireRes">20</add>
-				<add stat="windRes">20</add>
-				<add stat="earthRes">20</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23248" levels="1" name="Master's Blessing - Arcane Protection">
+	<skill id="23248" toLevel="1" name="Master's Blessing - Arcane Protection">
 		<!-- The GM is always by your side. For 1 hour, increases Resistance to buff canceling attacks by 30 and Resistance to de-buff attacks by 20. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>RESIST_DEBUFF_DISPEL</abnormalType>
@@ -1029,13 +2714,19 @@
 		<effectRange>900</effectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<sub stat="cancelVuln">30</sub>
-				<sub stat="debuffVuln">20</sub>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-30</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23249" levels="1" name="Master's Call">
+	<skill id="23249" toLevel="1" name="Master's Call">
 		<!-- Summons the target's party member somewhere near the target. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1046,334 +2737,452 @@
 			<effect name="CallParty" />
 		</effects>
 	</skill>
-	<skill id="23250" levels="1" name="Kau Agathion Cute Trick">
+	<skill id="23250" toLevel="1" name="Kau Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="23251" levels="1" name="Tow Agathion Cute Trick">
+	<skill id="23251" toLevel="1" name="Tow Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="23252" levels="1" name="Griffin Agathion Cute Trick">
+	<skill id="23252" toLevel="1" name="Griffin Agathion Cute Trick">
 		<!-- You can see the summoned spirit's cute tricks. -->
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 	</skill>
-	<skill id="23253" levels="1" name="Master's Blessing - Focus">
+	<skill id="23253" toLevel="1" name="Master's Blessing - Focus">
 		<!-- The GM is always by your side. Increases Critical attack rate by 30% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>CRITICAL_PROB_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23254" levels="1" name="Master's Blessing - Death Whisper">
+	<skill id="23254" toLevel="1" name="Master's Blessing - Death Whisper">
 		<!-- The GM is always by your side. Increases Critical attack power by 35% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>CRITICAL_DMG_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23255" levels="1" name="Master's Blessing - Haste">
+	<skill id="23255" toLevel="1" name="Master's Blessing - Haste">
 		<!-- The GM is always by your side. Increases Atk. Spd. by 33% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>ATTACK_TIME_DOWN</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23256" levels="1" name="Master's Blessing - Guidance">
+	<skill id="23256" toLevel="1" name="Master's Blessing - Guidance">
 		<!-- The GM is always by your side. Increases accuracy by 4 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>HIT_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23257" levels="1" name="Master's Blessing - Blessed Body">
+	<skill id="23257" toLevel="1" name="Master's Blessing - Blessed Body">
 		<!-- The GM is always by your side. Increases Max HP by 35% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>6</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MAX_HP_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.35</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23258" levels="1" name="Master's Blessing - Blessed Soul">
+	<skill id="23258" toLevel="1" name="Master's Blessing - Blessed Soul">
 		<!-- The GM is always by your side. Increases Max MP by 35% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>6</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MAX_MP_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.35</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23259" levels="1" name="Master's Blessing - Agility">
+	<skill id="23259" toLevel="1" name="Master's Blessing - Agility">
 		<!-- The GM is always by your side. Increase Evasion by 4 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>AVOID_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23260" levels="1" name="Master's Blessing - Acumen">
+	<skill id="23260" toLevel="1" name="Master's Blessing - Acumen">
 		<!-- The GM is always by your side. Increases Casting Spd. by 30% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>CASTING_TIME_DOWN</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23261" levels="1" name="Master's Blessing - Decrease Weight">
+	<skill id="23261" toLevel="1" name="Master's Blessing - Decrease Weight">
 		<!-- The GM is always by your side. Increases the weight penalty interval by 9000 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DECREASE_WEIGHT_PENALTY</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="weightPenalty">9000</add>
+			<effect name="StatModify">
+				<stat>weightPenalty</stat>
+				<amount>9000</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23262" levels="1" name="Master's Blessing - Might">
+	<skill id="23262" toLevel="1" name="Master's Blessing - Might">
 		<!-- The GM is always by your side. Increases P. Atk. by 15% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>PA_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23263" levels="1" name="Master's Blessing - Shield">
+	<skill id="23263" toLevel="1" name="Master's Blessing - Shield">
 		<!-- The GM is always by your side. Increases P. Def. by 15% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>PD_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23264" levels="1" name="Master's Blessing - Magic Barrier">
+	<skill id="23264" toLevel="1" name="Master's Blessing - Magic Barrier">
 		<!-- The GM is always by your side. Increases M. Def. by 30% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MD_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">1.3</mul>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23265" levels="1" name="Master's Blessing - Vampiric Rage">
+	<skill id="23265" toLevel="1" name="Master's Blessing - Vampiric Rage">
 		<!-- The GM is always by your side. For 1 hour, 9% of the standard short-range physical damage inflicted on the enemy is recovered as HP. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>VAMPIRIC_ATTACK</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add> <!-- absorb 9% HP from damage inflicted on enemies -->
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23266" levels="1" name="Master's Blessing - Empower">
+	<skill id="23266" toLevel="1" name="Master's Blessing - Empower">
 		<!-- The GM is always by your side. Increases M. Atk. by 75% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MA_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23267" levels="1" name="Master's Blessing - Wind Walk">
+	<skill id="23267" toLevel="1" name="Master's Blessing - Wind Walk">
 		<!-- The GM is always by your side. Increases Speed by 33 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23268" levels="1" name="Master's Blessing - Berserker Spirit">
+	<skill id="23268" toLevel="1" name="Master's Blessing - Berserker Spirit">
 		<!-- The GM is always by your side. For 1 hour, decreases a party member's P. Def. by 8%, M. Def. by 16%, and evasion by 4. Increases P. Atk. by 8%, M. Atk. by 16%, Atk. Spd. by 8%, Casting Spd. by 8%, and Speed by 8. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BERSERKER</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.16</mul>
-				<mul stat="pAtk">1.08</mul>
-				<mul stat="mDef">0.84</mul>
-				<mul stat="pDef">0.92</mul>
-				<mul stat="mAtkSpd">1.08</mul>
-				<mul stat="pAtkSpd">1.08</mul>
-				<add stat="runSpd">8</add>
-				<sub stat="rEvas">4</sub>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>-16</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>8</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>-4</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23269" levels="1" name="Master's Blessing - Greater Might">
+	<skill id="23269" toLevel="1" name="Master's Blessing - Greater Might">
 		<!-- The GM is always by your side. Increases P. Atk. by 10% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>PA_PD_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.1</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23270" levels="1" name="Master's Blessing - Greater Shield">
+	<skill id="23270" toLevel="1" name="Master's Blessing - Greater Shield">
 		<!-- The GM is always by your side. Increases P. Def. by 15% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>PA_PD_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23271" levels="1" name="Master's Blessing - Wild Magic">
+	<skill id="23271" toLevel="1" name="Master's Blessing - Wild Magic">
 		<!-- The GM is always by your side. For 1 hour, increases by 2 the occurrence rate of damage that is caused by magic damage. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MAGIC_CRITICAL_UP</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23272" levels="1" name="Master's Blessing - Clarity">
+	<skill id="23272" toLevel="1" name="Master's Blessing - Clarity">
 		<!-- The GM is always by your side. For 1 hour, decreases physical skill MP consumption by 20%, magic skill's MP consumption by 10%, and song/dance skill's MP consumption by 20%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>CHEAP_MAGIC</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicalMpConsumeRate">0.9</mul>
-				<mul stat="physicalMpConsumeRate">0.8</mul>
-				<mul stat="danceMpConsumeRate">0.8</mul>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23273" levels="1" name="Master's Blessing - Prophecy of Water">
+	<skill id="23273" toLevel="1" name="Master's Blessing - Prophecy of Water">
 		<!-- The GM is always by your side. For 1 hour, receives help from a great spirit to increase the chance of prominent damage occurring through magic damage by 2, MP recovery bonus by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and Resistance to de-buffs by 10%. Decreases Speed by 20% and MP consumption for skill use by 5%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
@@ -1381,80 +3190,232 @@
 		<hitTime>500</hitTime>
 		<magicLevel>78</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
-				<mul stat="regMp">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
-				<mul stat="runSpd">0.8</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<mul stat="physicalMpConsumeRate">0.95</mul>
-				<mul stat="danceMpConsumeRate">0.95</mul>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23274" levels="1" name="Master's Blessing - Prophecy of Fire">
+	<skill id="23274" toLevel="1" name="Master's Blessing - Prophecy of Fire">
 		<!-- The GM is always by your side. For 1 hour, receives help from a great spirit to increase Max MP by 20%, HP recovery bonus by 20%, the chance of prominent damage occurring through magic damage by 2, the power of critical attacks by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and Resistance to de-buffs by 10%. Decreases Speed by 20%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="regHp">1.2</mul>
-				<add stat="mCritRate">2</add>
-				<mul stat="critDmg">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<add stat="accCombat">4</add>
-				<sub stat="debuffVuln">10</sub>
-				<mul stat="runSpd">0.8</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23275" levels="1" name="Master's Blessing - Prophecy of Wind">
+	<skill id="23275" toLevel="1" name="Master's Blessing - Prophecy of Wind">
 		<!-- The GM is always by your side. For 1 hour, receives help from a great spirit to increase Max HP by 20%, rate of critical attack by 20%, rate of Prominent Damage through magic damage by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, and Resistance to de-buff by 10%. Decreases Speed by 20%. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="critRate">1.2</mul>
-				<mul stat="mCritPower">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
-				<mul stat="runSpd">0.8</mul>
-				<add stat="absorbDam">5</add> <!-- absorb 5% HP from damage inflicted on enemies -->
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount> <!-- absorb 5% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23276" levels="1" name="Master's Blessing - Chant of Victory">
+	<skill id="23276" toLevel="1" name="Master's Blessing - Chant of Victory">
 		<!-- The GM is always by your side. Recovers HP by 20%, and for 1 hour, receives help from a great spirit to increase Max HP by 20%, the chance of prominent damage occurring through magic damage by 2, the rate of critical attack by 20%, P. Atk. by 10%, P. Def. by 20%, Atk. Spd. by 20%, M. Atk. by 20%, M. Def. by 20%, Casting Spd. by 20%, Resistance to de-buffs by 10%, and accuracy by 4. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
@@ -1462,27 +3423,73 @@
 		<hitTime>500</hitTime>
 		<effects>
 			<effect name="MaxHp">
-				<power>20</power>
-				<type>PER</type>
+				<amount>20</amount>
+				<mode>PER</mode>
 				<heal>true</heal>
-				<add stat="mCritRate">2</add>
-				<mul stat="critDmg">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
-				<add stat="accCombat">4</add>
-				<mul stat="runSpd">0.8</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23277" levels="1" name="Master's Blessing - Improve Combat">
+	<skill id="23277" toLevel="1" name="Master's Blessing - Improve Combat">
 		<!-- The GM is always by your side. Combine P. Atk. increase and P. Def. increase to have more advanced combat power increase effect. For 1 hour, increases P. Atk. by 15% and P. Def. by 15%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_PA_PD_UP</abnormalType>
@@ -1494,9 +3501,15 @@
 		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
-				<mul stat="pDef">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>PA_UP,9;PD_UP,9</dispel>
@@ -1506,10 +3519,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23278" levels="1" name="Master's Blessing - Improve Magic">
+	<skill id="23278" toLevel="1" name="Master's Blessing - Improve Magic">
 		<!-- The GM is always by your side. Combine magic power increase and magic resistance increase to have more advanced magic ability increase effect. For 1 hour, increases M. Atk. by 75% and M. Def. by 30%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_MA_MD_UP</abnormalType>
@@ -1521,9 +3536,15 @@
 		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
-				<mul stat="mDef">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>MA_UP,9;MD_UP,9</dispel>
@@ -1533,10 +3554,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23279" levels="1" name="Master's Blessing - Improve Condition">
+	<skill id="23279" toLevel="1" name="Master's Blessing - Improve Condition">
 		<!-- The GM is always by your side. Combine maximum HP increase and maximum MP increase to have more advanced mental and physical power. For 1 hour, increases Max HP by 35% and Max MP by 35%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_HP_MP_UP</abnormalType>
@@ -1548,9 +3571,15 @@
 		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.35</mul>
-				<mul stat="maxMp">1.35</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>MAX_HP_UP,9;MAX_MP_UP,9</dispel>
@@ -1560,10 +3589,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23280" levels="1" name="Master's Blessing - Improve Critical">
+	<skill id="23280" toLevel="1" name="Master's Blessing - Improve Critical">
 		<!-- The GM is always by your side. Combine Critical Rate increase and Critical Damage increase to have more advanced critical increase effect. For 1 hour, increases Critical Rate by 30% and Critical Damage by 35%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_CRT_RATE_DMG_UP</abnormalType>
@@ -1575,9 +3606,15 @@
 		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>CRITICAL_PROB_UP,9;CRITICAL_DMG_UP,9</dispel>
@@ -1587,10 +3624,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23281" levels="1" name="Master's Blessing - Improve Shield Defense">
+	<skill id="23281" toLevel="1" name="Master's Blessing - Improve Shield Defense">
 		<!-- The GM is always by your side. Combine shield Def. rate increase and shield P. Def. increase to have more advanced shield ability increase effect. For 1 hour, increases shield defense rate by 30% and shield P. Def. by 50%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_SHIELD_RATE_DEFENCE_UP</abnormalType>
@@ -1602,9 +3641,15 @@
 		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="rShld">1.3</mul>
-				<mul stat="sDef">1.5</mul>
+			<effect name="StatModify">
+				<stat>rShld</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>sDef</stat>
+				<amount>50</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>SHIELD_PROB_UP,9;SHIELD_DEFENCE_UP,9</dispel>
@@ -1614,10 +3659,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23282" levels="1" name="Master's Blessing - Improve Movement">
+	<skill id="23282" toLevel="1" name="Master's Blessing - Improve Movement">
 		<!-- The GM is always by your side. Combine Spd. increase and Evasion increase to have more advanced movement increase effect. For 1 hour, increases Speed by 33 and evasion by 4. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_SPEED_AVOID_UP</abnormalType>
@@ -1629,9 +3676,15 @@
 		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
-				<add stat="rEvas">4</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>SPEED_UP,9;AVOID_UP,9</dispel>
@@ -1641,10 +3694,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23283" levels="1" name="Master's Blessing - Sharpen Edge">
+	<skill id="23283" toLevel="1" name="Master's Blessing - Sharpen Edge">
 		<!-- The GM is always by your side. Sharpens a bladed weapon to increase P. Atk. by 5% and Critical Rate by 20% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_ATTACK_BUFF</abnormalType>
@@ -1652,22 +3707,48 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.05</value>
-					<using kind="SWORD,DUAL,ANCIENTSWORD,RAPIER,DAGGER,DUALDAGGER,POLE,DUALFIST" />
-				</mul>
-				<mul stat="critRate">
-					<value>1.2</value>
-					<using kind="SWORD,DUAL,ANCIENTSWORD,RAPIER,DAGGER,DUALDAGGER,POLE,DUALFIST" />
-				</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>SWORD</item>
+					<item>DUAL</item>
+					<item>ANCIENTSWORD</item>
+					<item>RAPIER</item>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+					<item>POLE</item>
+					<item>DUALFIST</item>
+				</weaponType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">20</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>SWORD</item>
+					<item>DUAL</item>
+					<item>ANCIENTSWORD</item>
+					<item>RAPIER</item>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+					<item>POLE</item>
+					<item>DUALFIST</item>
+				</weaponType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23284" levels="1" name="Master's Blessing - Face Harden">
+	<skill id="23284" toLevel="1" name="Master's Blessing - Face Harden">
 		<!-- The GM is always by your side. Enhances the armor surface to increase P. Def. by 10% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_DEFENCE_BUFF</abnormalType>
@@ -1675,32 +3756,40 @@
 		<coolTime>500</coolTime>
 		<hitTime>4000</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">
-					<value>1.1</value>
-					<using kind="HEAVY" />
-				</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">10</value>
+				</amount>
+				<mode>PER</mode>
+				<armorType>
+					<item>HEAVY</item>
+				</armorType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23285" levels="1" name="Master's Blessing - Blessing of Noblesse">
+	<skill id="23285" toLevel="1" name="Master's Blessing - Blessing of Noblesse">
 		<!-- The GM is always by your side. The target's buff/de-buff doesn't disappear at death but is maintained. But the Blessing of Noblesse and the Amulet of Luck disappear. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>PRESERVE_ABNORMAL</abnormalType>
 		<affectRange>200</affectRange>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<hitTime>4000</hitTime>
 		<effects>
 			<effect name="NoblesseBless" />
 		</effects>
 	</skill>
-	<skill id="23286" levels="1" name="Master's Blessing - Eye of Pa'agrio">
+	<skill id="23286" toLevel="1" name="Master's Blessing - Eye of Pa'agrio">
 		<!-- The GM is always by your side. Combines the increased accuracy effect and critical defense effect for a more advanced effect. For 1 hour, increases accuracy by 4 and decreases the rate of being hit by a critical attack by 30%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_HIT_DEFENCE_CRT_RATE_UP</abnormalType>
@@ -1710,9 +3799,15 @@
 		<magicLevel>77</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="accCombat">4</add>
-				<mul stat="defCritRate">0.7</mul>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>defCritRate</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>HIT_UP,9</dispel>
@@ -1722,10 +3817,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23287" levels="1" name="Master's Blessing - Soul of Pa'agrio">
+	<skill id="23287" toLevel="1" name="Master's Blessing - Soul of Pa'agrio">
 		<!-- The GM is always by your side. Combines the increased M. Atk. effect and M. Def. effect for a more advanced effect. For 1 hour, increases nearby clan members' M. Atk. by 75% and M. Def. by 30%. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_MA_MD_UP</abnormalType>
@@ -1735,9 +3832,15 @@
 		<magicLevel>77</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
-				<mul stat="mDef">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>MA_UP,9;MD_UP,9</dispel>
@@ -1747,42 +3850,97 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23288" levels="1" name="Master's Blessing - Chant of Magnus">
+	<skill id="23288" toLevel="1" name="Master's Blessing - Chant of Magnus">
 		<!-- The GM is always by your side. For 1 hour, receives help from a great spirit to increase Max MP of all party members by 15%, MP recovery bonus by 1.5 when wearing light/heavy armor, MP recovery bonus by 4 when wearing a robe, M. Def. by 30%, M. Atk. by 30%, Casting Spd. by 20%, Resistance to fire/water/wind/earth by 10, Resistance to de-buff attacks by 25, and Resistance to buff canceling attacks by 40. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.15</mul>
-				<add stat="regMp">
-					<value>1.5</value>
-					<using kind="HEAVY,LIGHT" />
-				</add>
-				<add stat="regMp">
-					<value>4</value>
-					<using kind="MAGIC" />
-				</add>
-				<mul stat="mDef">1.3</mul>
-				<mul stat="mAtk">1.3</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<add stat="fireRes">10</add>
-				<add stat="waterRes">10</add>
-				<add stat="windRes">10</add>
-				<add stat="earthRes">10</add>
-				<sub stat="debuffVuln">25</sub>
-				<sub stat="cancelVuln">40</sub>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">1.5</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>HEAVY</item>
+					<item>LIGHT</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">4</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-25</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-40</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23289" levels="1" name="Master's Blessing - Chant of Blood Awakening">
+	<skill id="23289" toLevel="1" name="Master's Blessing - Chant of Blood Awakening">
 		<!-- The GM is always by your side. Combines general attack damage absorption and attack speed increase for a more advanced blood awakening effect. For 1 hour, increases Atk. Spd. by 33% and bestows the ability to recover as HP 9% of the standard short-range physical damage inflicted on the enemy. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>IMPROVE_VAMPIRIC_HASTE</abnormalType>
@@ -1792,9 +3950,15 @@
 		<magicLevel>74</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add> <!-- absorb 9% HP from damage inflicted on enemies -->
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DispelBySlot">
 				<dispel>VAMPIRIC_ATTACK,9;ATTACK_TIME_DOWN,9</dispel>
@@ -1804,10 +3968,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23290" levels="1" name="Master's Blessing - Spike">
+	<skill id="23290" toLevel="1" name="Master's Blessing - Spike">
 		<!-- The GM is always by your side. Adds a spike to a blunt weapon to increase P. Atk. by 5% and its weight for shock attacks by 8% for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_ATTACK_BUFF</abnormalType>
@@ -1816,18 +3982,26 @@
 		<hitTime>500</hitTime>
 		<effects>
 			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.05</value>
-					<using kind="BLUNT" />
-				</mul>
 				<!-- TODO:? <add stat="stunProf" val="8"><using kind="BLUNT" /> </add> -->
 			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</effect>
 		</effects>
 	</skill>
-	<skill id="23291" levels="1" name="Master's Blessing - Bowstring">
+	<skill id="23291" toLevel="1" name="Master's Blessing - Bowstring">
 		<!-- The GM is always by your side. Enhances the string of a bow or crossbow to increase P. Atk. by 5% and range by 100 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_ATTACK_BUFF</abnormalType>
@@ -1835,22 +4009,36 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.05</value>
-					<using kind="BOW,CROSSBOW" />
-				</mul>
-				<add stat="pAtkRange">
-					<value>100</value>
-					<using kind="BOW,CROSSBOW" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtkRange</stat>
+				<amount>
+					<value level="1">100</value>
+				</amount>
+				<mode>DIFF</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>CROSSBOW</item>
+				</weaponType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23292" levels="1" name="Master's Blessing - Hard Tanning">
+	<skill id="23292" toLevel="1" name="Master's Blessing - Hard Tanning">
 		<!-- The GM is always by your side. Tans armor to increase P. Def. by 5% and evasion by 2 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_DEFENCE_BUFF</abnormalType>
@@ -1858,22 +4046,34 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">
-					<value>1.05</value>
-					<using kind="LIGHT" />
-				</mul>
-				<add stat="rEvas">
-					<value>2</value>
-					<using kind="LIGHT" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<armorType>
+					<item>LIGHT</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>rEvas</stat>
+				<amount>
+					<value level="1">2</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>LIGHT</item>
+				</armorType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23293" levels="1" name="Master's Blessing - Embroider">
+	<skill id="23293" toLevel="1" name="Master's Blessing - Embroider">
 		<!-- The GM is always by your side. Embroiders a robe to increase P. Def. by 5% and MP recovery bonus by 2 for 1 hour. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>DWARF_DEFENCE_BUFF</abnormalType>
@@ -1881,22 +4081,34 @@
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">
-					<value>1.05</value>
-					<using kind="MAGIC" />
-				</mul>
-				<add stat="regMp">
-					<value>2</value>
-					<using kind="MAGIC" />
-				</add>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">5</value>
+				</amount>
+				<mode>PER</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">2</value>
+				</amount>
+				<mode>DIFF</mode>
+				<armorType>
+					<item>MAGIC</item>
+				</armorType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23294" levels="1" name="Master's Blessing - Counter Critical">
+	<skill id="23294" toLevel="1" name="Master's Blessing - Counter Critical">
 		<!-- The GM is always by your side. For 1 hour, increases P. Def. against critical by 30%. When an attack above a certain amount of damage is received, the Critical Damage of general short-range physical attack is increased for 8 seconds. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>COUNTER_CRITICAL</abnormalType>
@@ -1913,92 +4125,132 @@
 				<skillId>6059</skillId>
 				<skillLevel>1</skillLevel> <!-- Counter Critical -->
 				<targetType>SELF</targetType>
-				<mul stat="defCritDamage">0.7</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>defCritDamage</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23295" levels="1" name="Master's Blessing - Elemental Protection">
+	<skill id="23295" toLevel="1" name="Master's Blessing - Elemental Protection">
 		<!-- The GM is always by your side. For 1 hour, increases Resistance to fire/water/wind/earth attacks by 20. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>MD_UP_ATTR</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">20</add>
-				<add stat="fireRes">20</add>
-				<add stat="windRes">20</add>
-				<add stat="earthRes">20</add>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23296" levels="1" name="Master's Blessing - Arcane Protection">
+	<skill id="23296" toLevel="1" name="Master's Blessing - Arcane Protection">
 		<!-- The GM is always by your side. For 1 hour, increases Resistance to buff canceling attacks by 30 and Resistance to de-buff attacks by 20. -->
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>RESIST_DEBUFF_DISPEL</abnormalType>
 		<affectRange>200</affectRange>
 		<hitTime>500</hitTime>
 		<effects>
-			<effect name="Buff">
-				<sub stat="cancelVuln">30</sub>
-				<sub stat="debuffVuln">20</sub>
+			<effect name="StatModify">
+				<stat>cancelVuln</stat>
+				<amount>-30</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23297" levels="1" name="Santa Claus's Blessing">
+	<skill id="23297" toLevel="1" name="Santa Claus's Blessing">
 		<!-- Rudolph's Blessing. For 20 minutes, increases Atk. Spd. by 10%, Casting Spd. by 10%, and Speed by 10. Rudolph consumes 2 fresh herbs. -->
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.1</mul>
-				<mul stat="mAtkSpd">1.1</mul>
-				<add stat="runSpd">10</add>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23298" levels="1" name="Flame Hawk">
+	<skill id="23298" toLevel="1" name="Flame Hawk">
 		<!-- Envelops in flames to inflict 300 fire damage every second for 10 seconds. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
-		<abnormalType>FLAME_HAWK</abnormalType>
+		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicLevel>83</magicLevel>
 		<effects>
-			<effect name="DamOverTime" ticks="5">
+			<effect name="DamOverTime">
 				<power>300</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="23299" levels="1" name="Arrow Rain">
+	<skill id="23299" toLevel="1" name="Arrow Rain">
 		<!-- Envelops in a hurricane to inflict 300 wind damage every second for 10 seconds. -->
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
-		<abnormalType>ARROW_RAIN</abnormalType>
+		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<isDebuff>true</isDebuff>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicLevel>83</magicLevel>
 		<effects>
-			<effect name="DamOverTime" ticks="5">
+			<effect name="DamOverTime">
 				<power>300</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>

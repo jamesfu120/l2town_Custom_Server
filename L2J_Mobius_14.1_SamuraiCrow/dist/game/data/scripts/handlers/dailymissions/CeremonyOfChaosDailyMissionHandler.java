@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.ceremonyofchaos.OnCerem
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * Handles the logic for daily missions related to the Ceremony of Chaos.<br>
+ * It processes match results and updates player progress within {@code DailyMissionDataHolder}.
  * @author UnAfraid
  */
 public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHandler
@@ -43,6 +45,11 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 	private final boolean _winOnly;
 	private final int _requiredMissionCompleteId;
 	
+	/**
+	 * Initializes the handler for Ceremony of Chaos daily missions.<br>
+	 * It sets up the required completion amount from the provided data.
+	 * @param holder The {@code DailyMissionDataHolder} containing mission details.
+	 */
 	public CeremonyOfChaosDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -56,12 +63,24 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		_requiredMissionCompleteId = holder.getRequiredMissionCompleteId();
 	}
 	
+	/**
+	 * Initializes the handler for daily missions.<br>
+	 * This method registers the necessary event listeners.<br>
+	 * It ensures that match results are correctly captured.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Players().addListener(new ConsumerEventListener(this, EventType.ON_CEREMONY_OF_CHAOS_MATCH_RESULT, (OnCeremonyOfChaosMatchResult event) -> onCeremonyOfChaosMatchResult(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is ready for the player.<br>
+	 * It verifies if the player has met the required progress amount.<br>
+	 * The method returns {@code true} if the mission status is {@code AVAILABLE}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if available, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -89,6 +108,12 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		return false;
 	}
 	
+	/**
+	 * Handles the results of a Ceremony of Chaos match.<br>
+	 * It updates the progress for all members involved in the event.<br>
+	 * If a player reaches the required amount, their mission status changes to {@code AVAILABLE}.
+	 * @param event The {@code OnCeremonyOfChaosMatchResult} containing the match details.
+	 */
 	private void onCeremonyOfChaosMatchResult(OnCeremonyOfChaosMatchResult event)
 	{
 		List<Player> members;
@@ -127,6 +152,13 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		});
 	}
 	
+	/**
+	 * Updates the progress for a specific player's daily mission.<br>
+	 * It checks if the {@code DailyMissionStatus} is {@code NOT_AVAILABLE}.<br>
+	 * If the required amount is met, it changes the status to {@code AVAILABLE}.<br>
+	 * The updated entry is then saved to the database.
+	 * @param player The {@code Player} whose progress needs to be processed.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);
@@ -141,6 +173,13 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		}
 	}
 	
+	/**
+	 * Verifies if the player meets the level requirements.<br>
+	 * It checks if the {@code Player} level is within the allowed range.<br>
+	 * Returns {@code false} if the {@code Player} object is {@code null}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the level is valid, otherwise {@code false}.
+	 */
 	private boolean checkPlayerLevel(Player player)
 	{
 		if (player == null)
@@ -151,6 +190,13 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		return ((player.getLevel() >= _minLevel)) || (player.getLevel() <= _maxLevel);
 	}
 	
+	/**
+	 * Verifies if the player belongs to a clan that meets the required level and mastery.<br>
+	 * This method checks both the clan level and the specific mastery level.<br>
+	 * It returns {@code false} if the player is {@code null}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if the clan requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkClan(Player player)
 	{
 		if (player == null)
@@ -163,6 +209,13 @@ public class CeremonyOfChaosDailyMissionHandler extends AbstractDailyMissionHand
 		return ((clan.getLevel() >= _minClanLevel) && (clanMastery >= _minClanMasteryLevel));
 	}
 	
+	/**
+	 * Checks if the player has completed a specific required mission.<br>
+	 * It verifies that the mission entry exists and matches the required ID.<br>
+	 * The status must be set to {@code DailyMissionStatus.COMPLETED}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		final DailyMissionPlayerEntry missionEntry = getPlayerEntry(player.getObjectId(), false);

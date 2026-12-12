@@ -21,6 +21,9 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the different ways a skill can conclude its execution.<br>
+ * This enumeration is used to determine the final state or behavior of a {@code Skill} after it finishes.<br>
+ * It helps the game engine decide whether to trigger specific effects, animations, or cooldowns.
  * @author Mobius
  */
 public enum SkillFinishType

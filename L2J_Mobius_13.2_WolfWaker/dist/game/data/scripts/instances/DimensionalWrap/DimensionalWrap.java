@@ -42,7 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Dimensional Wrap instance
+ * This class handles the logic for the {@code DimensionalWrap} instance.<br>
+ * It manages the progression and events within this specific dungeon area.
  * @URL https://l2wiki.com/Dimensional_Warp
  * @Video https://www.youtube.com/watch?v=hOnzk0ELwIg
  * @author Gigi, Mobius
@@ -109,6 +110,11 @@ public class DimensionalWrap extends InstanceScript
 	private static final int DIMENSIONAL_DARK_FORCES = 16415;
 	private static final int WARP_CRYSTAL = 39597;
 	
+	/**
+	 * Initializes the {@code DimensionalWrap} instance script.<br>
+	 * This constructor sets up the required NPCs and IDs for the instance.<br>
+	 * It registers starting entities and specific kill events.
+	 */
 	public DimensionalWrap()
 	{
 		super(TEMPLATE_ID);
@@ -120,6 +126,15 @@ public class DimensionalWrap extends InstanceScript
 		addFirstTalkId(EINSTER);
 	}
 	
+	/**
+	 * Handles various events for the Dimensional Wrap instance.<br>
+	 * It manages entry requirements, crystal spawning logic, and stage transitions.<br>
+	 * The method checks player status and party leadership before executing actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the interaction.
+	 * @return A {@code String} containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -317,9 +332,9 @@ public class DimensionalWrap extends InstanceScript
 				if (world.getStatus() < 5)
 				{
 					world.setStatus(5);
-					cancelQuestTimer("SECOND_SPAWN", null, world.getFirstPlayer());
-					cancelQuestTimer("THIRD_SPAWN", null, world.getFirstPlayer());
-					startQuestTimer("START_STAGE", 5000, null, world.getFirstPlayer());
+					cancelScriptTimer("SECOND_SPAWN", world.getFirstPlayer());
+					cancelScriptTimer("THIRD_SPAWN", world.getFirstPlayer());
+					startScriptTimer("START_STAGE", 5000, world.getFirstPlayer());
 				}
 				
 				for (Player pl : world.getPlayers())
@@ -359,9 +374,9 @@ public class DimensionalWrap extends InstanceScript
 				if (world.getStatus() < 10)
 				{
 					world.setStatus(10);
-					cancelQuestTimer("SECOND_SPAWN", null, world.getFirstPlayer());
-					cancelQuestTimer("THIRD_SPAWN", null, world.getFirstPlayer());
-					startQuestTimer("START_STAGE", 5000, null, world.getFirstPlayer());
+					cancelScriptTimer("SECOND_SPAWN", world.getFirstPlayer());
+					cancelScriptTimer("THIRD_SPAWN", world.getFirstPlayer());
+					startScriptTimer("START_STAGE", 5000, world.getFirstPlayer());
 				}
 				
 				for (Player pl : world.getPlayers())
@@ -401,9 +416,9 @@ public class DimensionalWrap extends InstanceScript
 				if (world.getStatus() < 15)
 				{
 					world.setStatus(15);
-					cancelQuestTimer("SECOND_SPAWN", null, world.getFirstPlayer());
-					cancelQuestTimer("THIRD_SPAWN", null, world.getFirstPlayer());
-					startQuestTimer("START_STAGE", 5000, null, world.getFirstPlayer());
+					cancelScriptTimer("SECOND_SPAWN", world.getFirstPlayer());
+					cancelScriptTimer("THIRD_SPAWN", world.getFirstPlayer());
+					startScriptTimer("START_STAGE", 5000, world.getFirstPlayer());
 				}
 				
 				for (Player pl : world.getPlayers())
@@ -443,9 +458,9 @@ public class DimensionalWrap extends InstanceScript
 				if (world.getStatus() < 20)
 				{
 					world.setStatus(20);
-					cancelQuestTimer("SECOND_SPAWN", null, world.getFirstPlayer());
-					cancelQuestTimer("THIRD_SPAWN", null, world.getFirstPlayer());
-					startQuestTimer("START_STAGE", 5000, null, world.getFirstPlayer());
+					cancelScriptTimer("SECOND_SPAWN", world.getFirstPlayer());
+					cancelScriptTimer("THIRD_SPAWN", world.getFirstPlayer());
+					startScriptTimer("START_STAGE", 5000, world.getFirstPlayer());
 				}
 				
 				for (Player pl : world.getPlayers())
@@ -485,9 +500,9 @@ public class DimensionalWrap extends InstanceScript
 				if (world.getStatus() < 25)
 				{
 					world.setStatus(25);
-					cancelQuestTimer("SECOND_SPAWN", null, world.getFirstPlayer());
-					cancelQuestTimer("THIRD_SPAWN", null, world.getFirstPlayer());
-					startQuestTimer("START_STAGE", 5000, null, world.getFirstPlayer());
+					cancelScriptTimer("SECOND_SPAWN", world.getFirstPlayer());
+					cancelScriptTimer("THIRD_SPAWN", world.getFirstPlayer());
+					startScriptTimer("START_STAGE", 5000, world.getFirstPlayer());
 				}
 				
 				for (Player pl : world.getPlayers())
@@ -515,13 +530,30 @@ public class DimensionalWrap extends InstanceScript
 				player.teleToLocation(TELEPORTS, world.getTemplateId());
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timers of the Dimensional Wrap instance.<br>
+	 * It manages the monster and imp spawns, the debuffs, the stage transitions and the location changes.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} instance the timer runs on.
+	 * @param player The {@code Player} the timer runs for.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "SALAMANDRA_SPAWN":
 			case "SALAMANDRA_SPAWN_DUMMY":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (getRandom(100) < (world.getParameters().getInt("worldState", 0) / 2))
@@ -537,46 +569,46 @@ public class DimensionalWrap extends InstanceScript
 					});
 				}
 				
-				startQuestTimer(event, event.equals("SALAMANDRA_SPAWN") ? 25000 : 20000, npc, player);
+				startScriptTimer(event, event.equals("SALAMANDRA_SPAWN") ? 25000 : 20000, npc, player);
 				break;
 			}
 			case "START_STAGE":
 			{
 				if (player == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.incStatus();
 				world.setParameter("worldState", world.getStatus());
 				world.broadcastPacket(new ExShowScreenMessage(NpcStringId.DIMENSIONAL_WARP_LV_S1, ExShowScreenMessage.TOP_CENTER, 10000, true, String.valueOf(world.getStatus())));
-				startQuestTimer("FIRST_SPAWN", 1500, null, world.getFirstPlayer());
+				startScriptTimer("FIRST_SPAWN", 1500, world.getFirstPlayer());
 				break;
 			}
 			case "FIRST_SPAWN":
 			{
 				if (player == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				final int worldState = world.getParameters().getInt("worldState", 0);
 				world.spawnGroup(worldState + "_first_spawn");
 				world.spawnGroup(worldState + "_trap_spawn");
-				startQuestTimer("SECOND_SPAWN", 40000, null, world.getFirstPlayer());
-				startQuestTimer("DEBUFF_TASK", 10000, null, world.getFirstPlayer());
+				startScriptTimer("SECOND_SPAWN", 40000, world.getFirstPlayer());
+				startScriptTimer("DEBUFF_TASK", 10000, world.getFirstPlayer());
 				break;
 			}
 			case "DEBUFF_TASK":
@@ -584,7 +616,7 @@ public class DimensionalWrap extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				int skilllevel = 1;
@@ -615,7 +647,7 @@ public class DimensionalWrap extends InstanceScript
 					}
 				}
 				
-				startQuestTimer("DEBUFF_TASK", 10000, null, world.getFirstPlayer());
+				startScriptTimer("DEBUFF_TASK", 10000, world.getFirstPlayer());
 				break;
 			}
 			case "SECOND_SPAWN":
@@ -623,11 +655,11 @@ public class DimensionalWrap extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.spawnGroup(world.getParameters().getInt("worldState", 0) + "_second_spawn");
-				startQuestTimer("THIRD_SPAWN", 40000, null, world.getFirstPlayer());
+				startScriptTimer("THIRD_SPAWN", 40000, world.getFirstPlayer());
 				break;
 			}
 			case "THIRD_SPAWN":
@@ -635,7 +667,7 @@ public class DimensionalWrap extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.spawnGroup(world.getParameters().getInt("worldState", 0) + "_third_spawn");
@@ -645,36 +677,36 @@ public class DimensionalWrap extends InstanceScript
 			{
 				if (player == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.getAliveNpcs(TRAPS).forEach(Npc::deleteMe);
 				world.spawnGroup(world.getParameters().getInt("worldState", 0) + "_trap_spawn");
-				startQuestTimer("CHANGE_LOCATION", 60000 - (world.getParameters().getInt("worldState", 0) * 1430), null, world.getFirstPlayer());
+				startScriptTimer("CHANGE_LOCATION", 60000 - (world.getParameters().getInt("worldState", 0) * 1430), world.getFirstPlayer());
 				break;
 			}
 			case "NEXT_STAGE":
 			{
 				if (player == null)
 				{
-					return null;
+					return;
 				}
 				
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.broadcastPacket(new ExShowScreenMessage(NpcStringId.S1_SECONDS_HAVE_BEEN_ADDED_TO_THE_INSTANCE_ZONE_DURATION, ExShowScreenMessage.TOP_CENTER, 5000, true, String.valueOf(180)));
 				world.setDuration((int) ((world.getRemainingTime() / 60000) + 3));
-				startQuestTimer("START_STAGE", 10000, null, world.getFirstPlayer());
+				startScriptTimer("START_STAGE", 10000, world.getFirstPlayer());
 				for (Npc n : world.getAliveNpcs())
 				{
 					if (n.getId() != EINSTER)
@@ -685,10 +717,16 @@ public class DimensionalWrap extends InstanceScript
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special events like spawning new monsters or finishing the instance.<br>
+	 * It checks the current world state and triggers specific rewards or transitions.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -696,9 +734,11 @@ public class DimensionalWrap extends InstanceScript
 		if (isInInstance(world))
 		{
 			final int worldState = world.getParameters().getInt("worldState", 0);
-			if (ArrayUtil.contains(MONSTERS, npc.getId()) && (worldState < 35))
+			final int npcId = npc.getId();
+			if (ArrayUtil.contains(MONSTERS, npcId) && (worldState < 35))
 			{
-				if (getRandom(100) < world.getParameters().getDouble("chance", 0))
+				final double chance = world.getParameters().getDouble("chance", 0);
+				if (getRandom(100) < chance)
 				{
 					if (worldState < 9)
 					{
@@ -728,11 +768,12 @@ public class DimensionalWrap extends InstanceScript
 					world.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_SURROUNDING_ENERGY_HAS_DISSIPATED, ExShowScreenMessage.TOP_CENTER, 5000, true));
 					world.broadcastPacket(new Earthquake(killer, 50, 5));
 					world.openCloseDoor(world.getTemplateParameters().getInt(worldState + "_st_door"), true);
-					clean(world.getFirstPlayer());
-					startQuestTimer("NEXT_STAGE", 7000, null, world.getFirstPlayer());
+					final Player firstPlayer = world.getFirstPlayer();
+					clean(firstPlayer);
+					startScriptTimer("NEXT_STAGE", 7000, firstPlayer);
 				}
 			}
-			else if (npc.getId() == ABYSSAL_MAKKUM)
+			else if (npcId == ABYSSAL_MAKKUM)
 			{
 				world.broadcastPacket(new ExShowScreenMessage(NpcStringId.THE_INSTANCED_ZONE_WILL_CLOSE_SOON, ExShowScreenMessage.TOP_CENTER, 10000, true));
 				world.finishInstance(3);
@@ -741,13 +782,22 @@ public class DimensionalWrap extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Determines the correct HTML message to display when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks the current instance world state and wave progress.<br>
+	 * It returns different dialogue based on whether specific conditions are met.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the ID of the HTML message to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			if (world.getParameters().getInt("worldState", 0) >= 20)
+			final int worldState = world.getParameters().getInt("worldState", 0);
+			if (worldState >= 20)
 			{
 				if (!world.getParameters().getBoolean("20thThirdWaveFinished", false))
 				{
@@ -761,6 +811,12 @@ public class DimensionalWrap extends InstanceScript
 		return "33975.html";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the world.<br>
+	 * It checks if the spawn occurs inside an instance.<br>
+	 * It triggers specific quest timers or state changes based on the NPC ID.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -771,13 +827,14 @@ public class DimensionalWrap extends InstanceScript
 			{
 				case SALAMANDRA_GENERATOR:
 				{
-					startQuestTimer("SALAMANDRA_SPAWN", 25000, npc, world.getFirstPlayer());
-					startQuestTimer("CHANGE_LOCATION", 60000 - (world.getParameters().getInt("worldState", 0) * 1300), null, world.getFirstPlayer());
+					final Player firstPlayer = world.getFirstPlayer();
+					startScriptTimer("SALAMANDRA_SPAWN", 25000, npc, firstPlayer);
+					startScriptTimer("CHANGE_LOCATION", 60000 - (world.getParameters().getInt("worldState", 0) * 1300), firstPlayer);
 					break;
 				}
 				case SALAMANDRA_GENERATOR_DUMMY:
 				{
-					startQuestTimer("SALAMANDRA_SPAWN_DUMMY", 20000, npc, world.getFirstPlayer());
+					startScriptTimer("SALAMANDRA_SPAWN_DUMMY", 20000, npc, world.getFirstPlayer());
 					break;
 				}
 				case DIMENSIONAL_INVISIBLE_FRAGMENT:
@@ -789,18 +846,26 @@ public class DimensionalWrap extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Verifies if all players have the required number of crystals.<br>
+	 * If a player lacks items, it sends an error message to everyone.<br>
+	 * It starts the quest timer and removes crystals if requirements are met.
+	 * @param world The {@code Instance} where the check occurs.
+	 * @param npc The {@code Npc} triggering the check.
+	 */
 	public void checkCrystallCount(Instance world, Npc npc)
 	{
 		boolean canStart = true;
 		for (Player p : world.getPlayers())
 		{
-			if (p.getInventory().getInventoryItemCount(WARP_CRYSTAL, -1) < world.getParameters().getInt("count", 0))
+			final int countParam = world.getParameters().getInt("count", 0);
+			if (p.getInventory().getInventoryItemCount(WARP_CRYSTAL, -1) < countParam)
 			{
 				for (Player ps : world.getPlayers())
 				{
 					final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 					packet.setHtml(getHtm(ps, "33975-03.html"));
-					packet.replace("%count%", Integer.toString(world.getParameters().getInt("count", 0)));
+					packet.replace("%count%", Integer.toString(countParam));
 					ps.sendPacket(packet);
 					ps.sendPacket(new SystemMessage(SystemMessageId.C1_DOES_NOT_MEET_ITEM_REQUIREMENTS_AND_CANNOT_ENTER).addString(ps.getName()));
 					canStart = false;
@@ -813,21 +878,31 @@ public class DimensionalWrap extends InstanceScript
 			return;
 		}
 		
-		startQuestTimer("START_STAGE", 1000, null, world.getFirstPlayer());
+		startScriptTimer("START_STAGE", 1000, world.getFirstPlayer());
 		for (Player p : world.getPlayers())
 		{
 			takeItems(p, WARP_CRYSTAL, world.getParameters().getInt("count", 0));
 		}
 	}
 	
+	/**
+	 * Resets specific quest timers for the given {@code Player}.<br>
+	 * This method clears several active tasks including location changes and debuff tasks.
+	 * @param player The {@code Player} whose timers need to be cleared.
+	 */
 	protected void clean(Player player)
 	{
-		cancelQuestTimer("SALAMANDRA_SPAWN", null, player);
-		cancelQuestTimer("SALAMANDRA_SPAWN_DUMMY", null, player);
-		cancelQuestTimer("CHANGE_LOCATION", null, player);
-		cancelQuestTimer("DEBUFF_TASK", null, player);
+		cancelScriptTimer("SALAMANDRA_SPAWN", player);
+		cancelScriptTimer("SALAMANDRA_SPAWN_DUMMY", player);
+		cancelScriptTimer("CHANGE_LOCATION", player);
+		cancelScriptTimer("DEBUFF_TASK", player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code DimensionalWrap} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DimensionalWrap();

@@ -5,6 +5,7 @@
 		<set name="icon" val="BranchSys2.icon.br_wedding_bouquet_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="ETC" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="soulshots" val="1" />
@@ -125,7 +126,7 @@
 		<!-- A mask which formerly belonged to Looters. -->
 		<set name="icon" val="BranchSys.icon.br_mask_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="brooch_jewel" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -139,7 +140,7 @@
 		<set name="icon" val="icon.accessory_dwarf_goggle_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="HEAVY" />
-		<set name="bodypart" val="alldress" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -152,7 +153,7 @@
 		<!-- A lovely hair accessory shaped as antennae with starlets. -->
 		<set name="icon" val="icon.accessory_hair_feeler_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rear;lear" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -168,7 +169,7 @@
 		<!-- A hat made from bulrush. Occupies 2 Hair Accessory slots. -->
 		<set name="icon" val="BranchSys.icon.br_Bamboo_Hat_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rear;lear" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -184,7 +185,7 @@
 		<!-- A hair accessory shaped as a little white wing. -->
 		<set name="icon" val="icon.accessory_hair_ring_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rear;lear" />
+		<set name="bodypart" val="hair2" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -200,7 +201,7 @@
 		<!-- A mask decorated with black gemstones. -->
 		<set name="icon" val="BranchSys.icon.br_black_gem_mask_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rear;lear" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -229,7 +230,7 @@
 		<!-- Purple eyepatch. -->
 		<set name="icon" val="icon.accessory_outlaw_eyepatch_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -242,7 +243,7 @@
 		<!-- A circular lens with an attached wire. -->
 		<set name="icon" val="icon.accessory_glasses_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -265,7 +266,7 @@
 		<!-- Equipping it in the main slot summons Agathion Bugbear. -->
 		<set name="icon" val="BranchSys.icon.br_aga_bugbear_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -278,7 +279,7 @@
 		<!-- Equipping it in the main slot summons Agathion Dryad. -->
 		<set name="icon" val="BranchSys.icon.br_aga_dryad_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -291,7 +292,7 @@
 		<!-- Equipping it in the main slot summons Agathion Griffin. -->
 		<set name="icon" val="BranchIcon.icon.Item_g_rbracelet_griffin" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="is_tradable" val="false" />
@@ -366,6 +367,7 @@
 		<!-- Enables to summon Agathion Mermaid when equipped. -->
 		<set name="icon" val="icon.agathion_base" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="is_tradable" val="false" />
@@ -451,6 +453,7 @@
 		<!-- Made specifically for our most valuable players that helped us a lot in the testing and bug-searching in the Russian and European Lineage II versions. Max HP/ MP/ CP +5%, P. Def. +3, M. Def. +5%, Speed +10. -->
 		<set name="icon" val="icon.amor_goodness_cloak" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="is_tradable" val="false" />
@@ -462,6 +465,7 @@
 		<!-- Made specifically for our most valuable players that helped us a lot in the testing and bug-searching in the Russian and European Lineage II versions. Max HP/ MP/ CP +5%, P. Def. +3, M. Def. +5%, Speed +10. -->
 		<set name="icon" val="icon.amor_evilness_cloak" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="back" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="is_tradable" val="false" />
@@ -886,7 +890,7 @@
 		<!-- Activates the power of Agathion Meliodas. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Meliodas Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_meliodas_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -900,7 +904,7 @@
 		<!-- Activates the power of Agathion Elizabeth. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Elizabeth Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_elizabeth_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -914,7 +918,7 @@
 		<!-- Activates the power of Agathion Hawk. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Hawk Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_hawk_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -928,7 +932,7 @@
 		<!-- Activates the power of Agathion Ban. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Ban Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_ban_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -942,7 +946,7 @@
 		<!-- Activates the power of Agathion Diane. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Diane Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_diane_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -956,7 +960,7 @@
 		<!-- Activates the power of Agathion King. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: King Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_king_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -970,7 +974,7 @@
 		<!-- Activates the power of Agathion Merlin. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Merlin Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_merlin_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -984,7 +988,7 @@
 		<!-- Activates the power of Agathion Gowther. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Gowther Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_gowther_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -998,7 +1002,7 @@
 		<!-- Activates the power of Agathion Escanor. Special abilities may be activated if the Agathion is summoned from the main slot. Can be enchanted up to +7 with the Seven Sins Agathion Charm Growth Book. <Conditions for upgrade>. Enchant to +7 to upgrade to Agathion Charm: Escanor Lv. 2. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_escanor_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1012,7 +1016,7 @@
 		<!-- Can be used to obtain the power of Agathion Meliodas. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion Meliodas Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_meliodas_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1026,7 +1030,7 @@
 		<!-- Can be used to obtain the power of Agathion Elizabeth. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion Elizabeth Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_elizabeth_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1040,7 +1044,7 @@
 		<!-- Can be used to obtain the power of Agathion Hawk. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion Hawk Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_hawk_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1054,7 +1058,7 @@
 		<!-- Can be used to obtain the power of Agathion Ban. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion Ban Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_ban_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1068,7 +1072,7 @@
 		<!-- Can be used to obtain the power of Agathion Diane. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion Diane Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_diane_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1082,7 +1086,7 @@
 		<!-- Can be used to obtain the power of Agathion King. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion King Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_king_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />
@@ -1096,7 +1100,7 @@
 		<!-- Can be used to obtain the power of Agathion Merlin. Activates special and additional abilities when Agathion is summoned from the main slot, and only additional ones if it is summoned from the additional slot. Can be enchanted up to +7 with the Seven Sins Agathion Growth Book. <Upgrade Requirements>. Enchant to +7 to upgrade to Agathion Merlin Lv. 3. -->
 		<set name="icon" val="BranchIcon.icon.g_bm_merlin_agathion_charm_lv1_jp" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="gloves" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="weight" val="5" />

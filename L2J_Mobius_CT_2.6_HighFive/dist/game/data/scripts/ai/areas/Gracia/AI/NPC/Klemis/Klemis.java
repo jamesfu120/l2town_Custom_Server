@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Klemis AI.
+ * This class defines the artificial intelligence behavior for the {@code Klemis} NPC.<br>
+ * It handles the logic and actions performed by this entity within the game world.
  * @author St3eT
  */
 public class Klemis extends Script
@@ -36,6 +37,10 @@ public class Klemis extends Script
 	// Misc
 	private static final int MIN_LV = 80;
 	
+	/**
+	 * Initializes the {@code Klemis} script.<br>
+	 * Registers the NPC and talk IDs for this entity.
+	 */
 	public Klemis()
 	{
 		addStartNpc(KLEMIS);
@@ -43,6 +48,15 @@ public class Klemis extends Script
 		addFirstTalkId(KLEMIS);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Klemis} script.<br>
+	 * It checks for the {@code portInside} event to teleport players.<br>
+	 * Players must meet the minimum level requirement to be moved.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the result or a path to an HTML file.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -58,9 +72,16 @@ public class Klemis extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

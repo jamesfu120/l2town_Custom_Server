@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeItemBuy;
 
 /**
+ * This packet is sent by the client to request the purchase of an item from a pledge shop.<br>
+ * It handles the logic for processing {@code ClanShopProductHolder} data and updating player inventory.
  * @author Mobius
  */
 public class RequestExPledgeItemBuy extends ClientPacket
@@ -86,24 +88,30 @@ public class RequestExPledgeItemBuy extends ClientPacket
 			return;
 		}
 		
-		if ((player.getAdena() < (product.getAdena() * _count)) || (player.getFame() < (product.getFame() * _count)))
+		// Serialize on the player and re-check costs under the lock so two concurrent clan-shop buys cannot both spend fame/adena.
+		synchronized (player)
 		{
-			player.sendPacket(new ExPledgeItemBuy(3));
-			return;
+			final long adena = product.getAdena();
+			final int fame = product.getFame();
+			if ((player.getAdena() < (adena * _count)) || (player.getFame() < (fame * _count)))
+			{
+				player.sendPacket(new ExPledgeItemBuy(3));
+				return;
+			}
+			
+			if (adena > 0)
+			{
+				player.reduceAdena(ItemProcessType.FEE, adena * _count, player, true);
+			}
+			
+			if (fame > 0)
+			{
+				player.setFame(player.getFame() - (fame * _count));
+				player.broadcastUserInfo();
+			}
+			
+			player.addItem(ItemProcessType.BUY, _itemId, product.getCount() * _count, player, true);
+			player.sendPacket(new ExPledgeItemBuy(0));
 		}
-		
-		if (product.getAdena() > 0)
-		{
-			player.reduceAdena(ItemProcessType.FEE, product.getAdena() * _count, player, true);
-		}
-		
-		if (product.getFame() > 0)
-		{
-			player.setFame(player.getFame() - (product.getFame() * _count));
-			player.broadcastUserInfo();
-		}
-		
-		player.addItem(ItemProcessType.BUY, _itemId, product.getCount() * _count, player, true);
-		player.sendPacket(new ExPledgeItemBuy(0));
 	}
 }

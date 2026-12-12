@@ -75,7 +75,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="156" /> <!-- rhand: Hand Axe -->
 		<acquire exp="878" sp="42" />
@@ -144,7 +144,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<acquire exp="954" sp="47" />
@@ -502,7 +502,7 @@
 			<skill name="DDMagic2" id="4002" level="1" /> <!-- NPC HP Drain -->
 			<skill name="DeBuff" id="4038" level="2" /> <!-- Decrease Atk. Spd. -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="640" sp="28" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -1626,7 +1626,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<param name="HalfAggressive" value="2" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="462" sp="18" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4033,7 +4033,7 @@
 			<param name="MoveAroundSocial2" value="0" />
 			<param name="HalfAggressive" value="2" />
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="356" sp="12" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">

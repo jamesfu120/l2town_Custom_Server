@@ -41,7 +41,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Jumble, Tumble, Diamond Fuss (108)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00108_JumbleTumbleDiamondFuss extends Quest
 {
@@ -120,7 +120,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 		
 		switch (event)
 		{
-			case "30523-04.htm":
+			case "collector_gouph_q0108_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -130,7 +130,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 				}
 				break;
 			}
-			case "30555-02.html":
+			case "carrier_torocco_q0108_02.html":
 			{
 				if (qs.isCond(2) && hasQuestItems(player, REEPS_CONTRACT))
 				{
@@ -141,7 +141,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 				}
 				break;
 			}
-			case "30526-02.html":
+			case "blacksmith_bronp_q0108_02.html":
 			{
 				if (qs.isCond(4) && hasQuestItems(player, BRUNONS_DICE))
 				{
@@ -173,15 +173,15 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (talker.getRace() != Race.DWARF)
 						{
-							htmltext = "30523-01.htm";
+							htmltext = "collector_gouph_q0108_00.htm";
 						}
 						else if (talker.getLevel() < MIN_LEVEL)
 						{
-							htmltext = "30523-02.htm";
+							htmltext = "collector_gouph_q0108_01.htm";
 						}
 						else
 						{
-							htmltext = "30523-03.htm";
+							htmltext = "collector_gouph_q0108_02.htm";
 						}
 						break;
 					}
@@ -193,7 +193,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							{
 								if (hasQuestItems(talker, GOUPHS_CONTRACT))
 								{
-									htmltext = "30523-05.html";
+									htmltext = "collector_gouph_q0108_04.html";
 								}
 								break;
 							}
@@ -205,7 +205,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							{
 								if (hasAtLeastOneQuestItem(talker, REEPS_CONTRACT, ELVEN_WINE, BRUNONS_DICE, BRUNONS_CONTRACT))
 								{
-									htmltext = "30523-06.html";
+									htmltext = "collector_gouph_q0108_05.html";
 								}
 								break;
 							}
@@ -216,7 +216,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 									takeItems(talker, GEM_BOX, -1);
 									giveItems(talker, COAL_PIECE, 1);
 									qs.setCond(8, true);
-									htmltext = "30523-07.html";
+									htmltext = "collector_gouph_q0108_06.html";
 								}
 								break;
 							}
@@ -227,7 +227,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							{
 								if (hasAtLeastOneQuestItem(talker, COAL_PIECE, BRUNONS_LETTER, BERRY_TART, BAT_DIAGRAM))
 								{
-									htmltext = "30523-08.html";
+									htmltext = "collector_gouph_q0108_07.html";
 								}
 								break;
 							}
@@ -281,7 +281,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 									giveItems(talker, SILVERSMITH_HAMMER, 1);
 									qs.exitQuest(false, true);
 									talker.sendPacket(new SocialAction(talker.getObjectId(), 3));
-									htmltext = "30523-09.html";
+									htmltext = "collector_gouph_q0108_08.html";
 								}
 								break;
 							}
@@ -298,7 +298,8 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 			}
 			case TRADER_REEP:
 			{
-				switch (qs.getCond())
+				final int cond = qs.getCond();
+				switch (cond)
 				{
 					case 1:
 					{
@@ -307,7 +308,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							takeItems(talker, GOUPHS_CONTRACT, -1);
 							giveItems(talker, REEPS_CONTRACT, 1);
 							qs.setCond(2, true);
-							htmltext = "30516-01.html";
+							htmltext = "trader_reep_q0108_01.html";
 						}
 						break;
 					}
@@ -315,15 +316,15 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, REEPS_CONTRACT))
 						{
-							htmltext = "30516-02.html";
+							htmltext = "trader_reep_q0108_03.html";
 						}
 						break;
 					}
 					default:
 					{
-						if (qs.getCond() > 2)
+						if (cond > 2)
 						{
-							htmltext = "30516-02.html";
+							htmltext = "trader_reep_q0108_03.html";
 						}
 						break;
 					}
@@ -338,7 +339,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, REEPS_CONTRACT))
 						{
-							htmltext = "30555-01.html";
+							htmltext = "carrier_torocco_q0108_01.html";
 						}
 						break;
 					}
@@ -346,7 +347,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, ELVEN_WINE))
 						{
-							htmltext = "30555-03.html";
+							htmltext = "carrier_torocco_q0108_03.html";
 						}
 						break;
 					}
@@ -354,7 +355,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, GEM_BOX))
 						{
-							htmltext = "30555-04.html";
+							htmltext = "carrier_torocco_q0108_04.html";
 						}
 						break;
 					}
@@ -362,7 +363,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (qs.isStarted())
 						{
-							htmltext = "30555-05.html";
+							htmltext = "carrier_torocco_q0108_05.html";
 						}
 						break;
 					}
@@ -371,7 +372,8 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 			}
 			case MINER_MARON:
 			{
-				switch (qs.getCond())
+				final int cond = qs.getCond();
+				switch (cond)
 				{
 					case 3:
 					{
@@ -380,7 +382,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							takeItems(talker, ELVEN_WINE, -1);
 							giveItems(talker, BRUNONS_DICE, 1);
 							qs.setCond(4, true);
-							htmltext = "30529-01.html";
+							htmltext = "miner_maron_q0108_01.html";
 						}
 						break;
 					}
@@ -388,15 +390,15 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, BRUNONS_DICE))
 						{
-							htmltext = "30529-02.html";
+							htmltext = "miner_maron_q0108_02.html";
 						}
 						break;
 					}
 					default:
 					{
-						if (qs.getCond() > 4)
+						if (cond > 4)
 						{
-							htmltext = "30529-03.html";
+							htmltext = "miner_maron_q0108_03.html";
 						}
 						break;
 					}
@@ -411,7 +413,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, BRUNONS_DICE))
 						{
-							htmltext = "30526-01.html";
+							htmltext = "blacksmith_bronp_q0108_01.html";
 						}
 						break;
 					}
@@ -419,7 +421,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, BRUNONS_CONTRACT))
 						{
-							htmltext = "30526-03.html";
+							htmltext = "blacksmith_bronp_q0108_03.html";
 						}
 						break;
 					}
@@ -430,7 +432,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							takeItems(talker, -1, BRUNONS_CONTRACT, AQUAMARINE, CHRYSOBERYL);
 							giveItems(talker, GEM_BOX, 1);
 							qs.setCond(7, true);
-							htmltext = "30526-04.html";
+							htmltext = "blacksmith_bronp_q0108_04.html";
 						}
 						break;
 					}
@@ -438,7 +440,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, GEM_BOX))
 						{
-							htmltext = "30526-05.html";
+							htmltext = "blacksmith_bronp_q0108_05.html";
 						}
 						break;
 					}
@@ -449,7 +451,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							takeItems(talker, COAL_PIECE, -1);
 							giveItems(talker, BRUNONS_LETTER, 1);
 							qs.setCond(9, true);
-							htmltext = "30526-06.html";
+							htmltext = "blacksmith_bronp_q0108_06.html";
 						}
 						break;
 					}
@@ -457,7 +459,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, BRUNONS_LETTER))
 						{
-							htmltext = "30526-07.html";
+							htmltext = "blacksmith_bronp_q0108_07.html";
 						}
 						break;
 					}
@@ -467,7 +469,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasAtLeastOneQuestItem(talker, BERRY_TART, BAT_DIAGRAM, STAR_DIAMOND))
 						{
-							htmltext = "30526-08.html";
+							htmltext = "blacksmith_bronp_q0108_08.html";
 						}
 						break;
 					}
@@ -485,7 +487,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							takeItems(talker, BRUNONS_LETTER, -1);
 							giveItems(talker, BERRY_TART, 1);
 							qs.setCond(10, true);
-							htmltext = "30521-01.html";
+							htmltext = "warehouse_murphrin_q0108_01.html";
 						}
 						break;
 					}
@@ -493,14 +495,14 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, BERRY_TART))
 						{
-							htmltext = "30521-02.html";
+							htmltext = "warehouse_murphrin_q0108_02.html";
 						}
 						break;
 					}
 					case 11:
 					case 12:
 					{
-						htmltext = "30521-03.html";
+						htmltext = "warehouse_murphrin_q0108_03.html";
 						break;
 					}
 				}
@@ -517,7 +519,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 							takeItems(talker, BERRY_TART, -1);
 							giveItems(talker, BAT_DIAGRAM, 1);
 							qs.setCond(11, true);
-							htmltext = "30522-01.html";
+							htmltext = "warehouse_airy_q0108_01.html";
 						}
 						break;
 					}
@@ -525,7 +527,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, BAT_DIAGRAM))
 						{
-							htmltext = "30522-02.html";
+							htmltext = "warehouse_airy_q0108_02.html";
 						}
 						break;
 					}
@@ -533,7 +535,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (hasQuestItems(talker, STAR_DIAMOND))
 						{
-							htmltext = "30522-03.html";
+							htmltext = "warehouse_airy_q0108_03.html";
 						}
 						break;
 					}
@@ -541,7 +543,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 					{
 						if (qs.isStarted())
 						{
-							htmltext = "30522-04.html";
+							htmltext = "warehouse_airy_q0108_04.html";
 						}
 						break;
 					}
@@ -557,55 +559,58 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
 		{
-			switch (npc.getId())
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		switch (npcId)
+		{
+			case GOBLIN_BRIGAND_LEADER:
+			case GOBLIN_BRIGAND_LIEUTENANT:
 			{
-				case GOBLIN_BRIGAND_LEADER:
-				case GOBLIN_BRIGAND_LIEUTENANT:
+				if (qs.isCond(5) && hasQuestItems(killer, BRUNONS_CONTRACT))
 				{
-					if (qs.isCond(5) && hasQuestItems(killer, BRUNONS_CONTRACT))
+					final Double dropChance = GOBLIN_DROP_CHANCES.get(npcId);
+					boolean playSound = false;
+					if (giveItemRandomly(killer, npc, AQUAMARINE, 1, MAX_GEM_COUNT, dropChance, false))
 					{
-						final double dropChance = GOBLIN_DROP_CHANCES.get(npc.getId());
-						boolean playSound = false;
-						if (giveItemRandomly(killer, npc, AQUAMARINE, 1, MAX_GEM_COUNT, dropChance, false))
+						if (getQuestItemsCount(killer, CHRYSOBERYL) >= MAX_GEM_COUNT)
 						{
-							if (getQuestItemsCount(killer, CHRYSOBERYL) >= MAX_GEM_COUNT)
-							{
-								qs.setCond(6, true);
-								break;
-							}
-							
-							playSound = true;
+							qs.setCond(6, true);
+							break;
 						}
 						
-						if (giveItemRandomly(killer, npc, CHRYSOBERYL, 1, MAX_GEM_COUNT, dropChance, false))
+						playSound = true;
+					}
+					
+					if (giveItemRandomly(killer, npc, CHRYSOBERYL, 1, MAX_GEM_COUNT, dropChance, false))
+					{
+						if (getQuestItemsCount(killer, AQUAMARINE) >= MAX_GEM_COUNT)
 						{
-							if (getQuestItemsCount(killer, AQUAMARINE) >= MAX_GEM_COUNT)
-							{
-								qs.setCond(6, true);
-								break;
-							}
-							
-							playSound = true;
+							qs.setCond(6, true);
+							break;
 						}
 						
-						if (playSound)
-						{
-							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						}
+						playSound = true;
 					}
-					break;
-				}
-				case BLADE_BAT:
-				{
-					if (qs.isCond(11) && hasQuestItems(killer, BAT_DIAGRAM) && giveItemRandomly(killer, npc, STAR_DIAMOND, 1, 1, 0.2, true))
+					
+					if (playSound)
 					{
-						takeItems(killer, BAT_DIAGRAM, -1);
-						qs.setCond(12);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
-					break;
 				}
+				break;
+			}
+			case BLADE_BAT:
+			{
+				if (qs.isCond(11) && hasQuestItems(killer, BAT_DIAGRAM) && giveItemRandomly(killer, npc, STAR_DIAMOND, 1, 1, 0.2, true))
+				{
+					takeItems(killer, BAT_DIAGRAM, -1);
+					qs.setCond(12);
+				}
+				break;
 			}
 		}
 	}

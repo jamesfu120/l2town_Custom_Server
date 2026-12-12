@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPledgeWaitingList;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeWaitingUser;
 
 /**
+ * This packet is sent by the client to request a user be added to the pledge waiting list.<br>
+ * It allows players to manage who is currently awaiting entry into their clan.
  * @author Sdw
  */
 public class RequestPledgeWaitingUser extends ClientPacket

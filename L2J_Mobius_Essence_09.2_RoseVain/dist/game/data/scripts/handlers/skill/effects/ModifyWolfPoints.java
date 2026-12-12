@@ -28,23 +28,43 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of wolf points for a creature.<br>
+ * It is triggered as an effect when a {@code Skill} is executed.
  * @author Mobius
  */
 public class ModifyWolfPoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new instance of the {@code ModifyWolfPoints} effect.<br>
+	 * This constructor initializes the amount to be modified.
+	 * @param params A {@code StatSet} containing the configuration values.
+	 */
 	public ModifyWolfPoints(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method updates the wolf points of a {@code Player}.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -24,9 +24,9 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
@@ -70,7 +70,7 @@ public class Q00180_InfernalFlamesBurningInCrystalPrison extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if ("33044-06.html".equals(event))
+		if ("33044-06.html".equals(event) && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 		}
@@ -98,7 +98,7 @@ public class Q00180_InfernalFlamesBurningInCrystalPrison extends Quest
 				takeItems(player, BELETH_MARK, -1);
 				giveItems(player, ENCHANT_SROLL_R, 1);
 				addExpAndSp(player, 14000000, 6400000);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				htmltext = "33044-08.html";
 			}
 		}

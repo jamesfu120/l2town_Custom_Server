@@ -32,6 +32,11 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.mechanics.variables.AbstractVariables;
 
+/**
+ * Manages global variables that are shared across the entire game server.<br>
+ * This class provides a centralized way to store and retrieve persistent configuration data.<br>
+ * It handles the synchronization between these variables and the database.
+ */
 public class GlobalVariablesManager extends AbstractVariables
 {
 	private static final Logger LOGGER = Logger.getLogger(GlobalVariablesManager.class.getName());
@@ -51,11 +56,22 @@ public class GlobalVariablesManager extends AbstractVariables
 	public static final String COC_TRUE_HERO_REWARDED = "COC_TRUE_HERO_REWARDED";
 	public static final String BATHIN_ALIVE = "BATHIN_ALIVE";
 	
+	/**
+	 * Initializes a new instance of the {@code GlobalVariablesManager}.<br>
+	 * This constructor automatically calls {@code restoreMe} to load data.
+	 */
 	protected GlobalVariablesManager()
 	{
 		restoreMe();
 	}
 	
+	/**
+	 * Loads all global variables from the database.<br>
+	 * This method populates the current instance with values stored in the table.<br>
+	 * It returns {@code true} if the operation succeeds.<br>
+	 * It returns {@code false} if a {@code SQLException} occurs.
+	 * @return {@code true} if variables were successfully restored, otherwise {@code false}.
+	 */
 	public boolean restoreMe()
 	{
 		// Restore previous variables.
@@ -78,6 +94,13 @@ public class GlobalVariablesManager extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * Saves all current global variables to the database.<br>
+	 * This method clears existing entries before inserting new ones.<br>
+	 * It returns {@code true} if the operation succeeds.<br>
+	 * It returns {@code false} if a {@code SQLException} occurs.
+	 * @return {@code true} if the data was saved successfully, otherwise {@code false}.
+	 */
 	public boolean storeMe()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -107,6 +130,11 @@ public class GlobalVariablesManager extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * Deletes all entries from the global variables table in the database.<br>
+	 * This method clears all stored data for this manager.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	public boolean deleteMe()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -124,8 +152,9 @@ public class GlobalVariablesManager extends AbstractVariables
 	}
 	
 	/**
-	 * Gets the single instance of {@code GlobalVariablesManager}.
-	 * @return single instance of {@code GlobalVariablesManager}
+	 * Retrieves the singleton instance of {@code GlobalVariablesManager}.<br>
+	 * This method provides a global access point to manage server-wide variables.
+	 * @return The active instance of {@code GlobalVariablesManager}.
 	 */
 	public static GlobalVariablesManager getInstance()
 	{

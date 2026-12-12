@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaPotenOpenslotProbInfo;
 
 /**
+ * This packet is sent by the client to request information regarding the probability of opening a slot for new henna.<br>
+ * It allows the client to retrieve specific data from {@code NewHennaPotenOpenslotProbInfo}.
  * @author smo2015
  */
 public class RequestNewHennaPotenOpenslotProbInfo extends ClientPacket

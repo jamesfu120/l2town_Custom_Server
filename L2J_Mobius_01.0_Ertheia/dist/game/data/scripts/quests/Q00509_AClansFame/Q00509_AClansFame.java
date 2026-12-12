@@ -30,9 +30,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
@@ -41,7 +41,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * A Clan's Fame (509)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q00509_AClansFame extends Quest
 {
@@ -51,6 +51,7 @@ public class Q00509_AClansFame extends Quest
 	private static final Map<Integer, List<Integer>> REWARD_POINTS = new HashMap<>();
 	static
 	{
+		REWARD_POINTS.put(1, Arrays.asList(25290, 8489, 1378)); // Daimon The White-Eyed
 		REWARD_POINTS.put(2, Arrays.asList(25293, 8490, 1378)); // Hestia, Guardian Deity Of The Hot Springs
 		REWARD_POINTS.put(3, Arrays.asList(25523, 8491, 1070)); // Plague Golem
 		REWARD_POINTS.put(4, Arrays.asList(25322, 8492, 782)); // Demon's Agent Falston
@@ -58,6 +59,7 @@ public class Q00509_AClansFame extends Quest
 	
 	private static final int[] RAID_BOSS =
 	{
+		25290,
 		25293,
 		25523,
 		25322
@@ -82,8 +84,22 @@ public class Q00509_AClansFame extends Quest
 		
 		switch (event)
 		{
+			case "31331-0c.htm":
+			{
+				if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < 5))
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "31331-0.html":
 			{
+				if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < 5))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -113,6 +129,11 @@ public class Q00509_AClansFame extends Quest
 			}
 			case "31331-5.html":
 			{
+				if (!qs.isStarted())
+				{
+					return null;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
@@ -171,7 +192,7 @@ public class Q00509_AClansFame extends Quest
 			{
 				if ((clan == null) || !player.isClanLeader())
 				{
-					qs.exitQuest(QuestType.REPEATABLE);
+					qs.exitQuest(QuestFinishType.REPEATABLE);
 					return "31331-6.html";
 				}
 				
@@ -201,10 +222,6 @@ public class Q00509_AClansFame extends Quest
 				{
 					htmltext = "31331-0.html";
 				}
-				break;
-			}
-			default:
-			{
 				break;
 			}
 		}

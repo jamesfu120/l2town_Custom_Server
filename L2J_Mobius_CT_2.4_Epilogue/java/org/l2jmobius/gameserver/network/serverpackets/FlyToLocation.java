@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to teleport a creature to a specific location.<br>
+ * It is typically used when an entity gains the ability to fly or moves via special mechanics.
  * @author KenM
  */
 public class FlyToLocation extends ServerPacket
@@ -37,6 +39,16 @@ public class FlyToLocation extends ServerPacket
 	private final int _orgZ;
 	private final FlyType _type;
 	
+	/**
+	 * Creates a packet to move a creature to a specific location.<br>
+	 * This method sets the destination coordinates and flight type.<br>
+	 * It also enables blinking for player characters.
+	 * @param creature The {@code Creature} that will perform the movement.
+	 * @param destX The target X coordinate.
+	 * @param destY The target Y coordinate.
+	 * @param destZ The target Z coordinate.
+	 * @param type The {@code FlyType} used for the flight animation.
+	 */
 	public FlyToLocation(Creature creature, int destX, int destY, int destZ, FlyType type)
 	{
 		_chaObjId = creature.getObjectId();
@@ -53,6 +65,14 @@ public class FlyToLocation extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code FlyToLocation} packet for a specific creature.<br>
+	 * This method uses the coordinates from an {@code ILocational} object.<br>
+	 * It simplifies creating a flight movement request.
+	 * @param creature The {@code Creature} that will perform the flight.
+	 * @param dest The destination location of the flight.
+	 * @param type The {@code FlyType} used for this movement.
+	 */
 	public FlyToLocation(Creature creature, ILocational dest, FlyType type)
 	{
 		this(creature, dest.getX(), dest.getY(), dest.getZ(), type);

@@ -28,17 +28,32 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import instances.PaganTemple.PaganTempleManager;
 
 /**
+ * This class defines the behavior for the Jul NPC within the {@code PaganTemple} instance.<br>
+ * It handles specific interactions and logic triggered by players interacting with this entity.
  * @author Index
  */
 public class PaganTempleJulNpc extends Script
 {
 	private static final int JUL_NPC_ID = 34382;
 	
+	/**
+	 * Creates a new instance of the {@code PaganTempleJulNpc} class.<br>
+	 * This constructor initializes the NPC with its default script settings.<br>
+	 * It registers the specific ID for the first talk interaction.
+	 */
 	public PaganTempleJulNpc()
 	{
 		addFirstTalkId(JUL_NPC_ID);
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is allowed to enter the temple area.<br>
+	 * It returns the appropriate HTML file path based on the access check.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -56,6 +71,11 @@ public class PaganTempleJulNpc extends Script
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code PaganTempleJulNpc} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganTempleJulNpc();

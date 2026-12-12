@@ -21,7 +21,6 @@
 package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.BonusExpType;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
@@ -30,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to update specific user boost statistics.<br>
+ * It allows the game server to synchronize {@code PlayerStat} values with the user interface.
  * @author Mobius
  */
 public class ExUserBoostStat extends ServerPacket
@@ -37,6 +38,12 @@ public class ExUserBoostStat extends ServerPacket
 	private final Player _player;
 	private final BonusExpType _type;
 	
+	/**
+	 * Creates a new {@code ExUserBoostStat} packet.<br>
+	 * This packet sends information about a specific experience boost to the client.
+	 * @param player The {@code Player} who owns the boost.
+	 * @param type The {@code BonusExpType} of the boost.
+	 */
 	public ExUserBoostStat(Player player, BonusExpType type)
 	{
 		_player = player;
@@ -57,7 +64,7 @@ public class ExUserBoostStat extends ServerPacket
 				if (stat.getVitalityPoints() > 0)
 				{
 					count = (int) (stat.getValue(Stat.VITALITY_SKILLS, 0) + 1);
-					bonus = (int) (((stat.getMul(Stat.VITALITY_EXP_RATE, 1)) + (_player.hasPremiumStatus() ? RatesConfig.RATE_VITALITY_EXP_PREMIUM_MULTIPLIER : RatesConfig.RATE_VITALITY_EXP_MULTIPLIER)) * 1000d);
+					bonus = (int) Math.round(stat.getVitalityExpBonus() * 1000); // Whole vitality multiplier like retail (200% base), so the XP bar total is the real XP multiplier.
 				}
 				break;
 			}

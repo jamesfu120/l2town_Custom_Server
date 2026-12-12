@@ -31,28 +31,48 @@ import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Represents a {@code Teleporter} NPC that allows players to travel between different locations.<br>
+ * This class handles the logic for teleportation requests and interacts with {@code TeleporterData}.
  * @author NightMarez
  */
 public class Teleporter extends Merchant
 {
 	private static final Logger LOGGER = Logger.getLogger(Teleporter.class.getName());
 	
+	/**
+	 * Creates a new {@code Teleporter} instance using the provided template.<br>
+	 * This constructor initializes the entity as a teleporter type.
+	 * @param template The {@code NpcTemplate} used to create this teleporter.
+	 */
 	public Teleporter(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.Teleporter);
 	}
 	
+	/**
+	 * Checks if the creature can be attacked automatically.<br>
+	 * This method returns {@code true} if the attacker is a monster or meets the parent class criteria.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the attack is allowed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
 		return attacker.isMonster() || super.isAutoAttackable(attacker);
 	}
 	
+	/**
+	 * Handles bypass commands sent by a {@code Player}.<br>
+	 * It checks for forbidden transformations before processing the request.<br>
+	 * The method supports specific actions like showing teleport lists or chatting.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command to be processed.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
-		// Process bypass
+		// Process bypass.
 		final StringTokenizer st = new StringTokenizer(command, " ");
 		switch (st.nextToken())
 		{
@@ -64,10 +84,11 @@ public class Teleporter extends Merchant
 			case "showTeleports":
 			{
 				final String listName = (st.hasMoreTokens()) ? st.nextToken() : TeleportType.NORMAL.name();
-				final TeleportHolder holder = TeleporterData.getInstance().getHolder(getId(), listName);
+				final int id = getId();
+				final TeleportHolder holder = TeleporterData.getInstance().getHolder(id, listName);
 				if (holder == null)
 				{
-					LOGGER.warning(player + " requested show teleports for list with name " + listName + " at NPC " + getId() + "!");
+					LOGGER.warning(player + " requested show teleports for list with name " + listName + " at NPC " + id + "!");
 					return;
 				}
 				
@@ -84,10 +105,11 @@ public class Teleporter extends Merchant
 				}
 				
 				final String listName = st.nextToken();
-				final TeleportHolder holder = TeleporterData.getInstance().getHolder(getId(), listName);
+				final int id = getId();
+				final TeleportHolder holder = TeleporterData.getInstance().getHolder(id, listName);
 				if (holder == null)
 				{
-					LOGGER.warning(player + " requested unknown teleport list: " + listName + " for npc: " + getId() + "!");
+					LOGGER.warning(player + " requested unknown teleport list: " + listName + " for npc: " + id + "!");
 					return;
 				}
 				
@@ -111,10 +133,18 @@ public class Teleporter extends Merchant
 			default:
 			{
 				super.onBypassFeedback(player, command);
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the next integer from a {@code StringTokenizer}.<br>
+	 * It returns the {@code defaultVal} if no numeric token is found.
+	 * @param st The {@code StringTokenizer} to read from.
+	 * @param defaultVal The value to return if parsing fails.
+	 * @return The parsed integer or the provided default value.
+	 */
 	private int parseNextInt(StringTokenizer st, int defaultVal)
 	{
 		if (st.hasMoreTokens())
@@ -129,6 +159,13 @@ public class Teleporter extends Merchant
 		return defaultVal;
 	}
 	
+	/**
+	 * Gets the file path for a teleporter HTML message.<br>
+	 * This method constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{
@@ -145,6 +182,12 @@ public class Teleporter extends Merchant
 		return "data/html/teleporter/" + pom + ".htm";
 	}
 	
+	/**
+	 * Displays a chat window to the player based on the teleporter's current status.<br>
+	 * It checks if the teleporter is in a castle and determines the correct HTML file to show.<br>
+	 * The logic handles cases for clan ownership and active sieges.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -169,11 +212,19 @@ public class Teleporter extends Merchant
 		sendHtmlMessage(player, filename);
 	}
 	
+	/**
+	 * Sends an HTML message to a specific player.<br>
+	 * This method creates an {@code NpcHtmlMessage} using the current NPC object ID.<br>
+	 * It replaces placeholders with the correct names and files before sending it to the {@code Player}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param filename The name of the HTML file to display.
+	 */
 	private void sendHtmlMessage(Player player, String filename)
 	{
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%npcname%", getName());
 		player.sendPacket(html);
 	}

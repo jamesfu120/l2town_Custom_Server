@@ -17,10 +17,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_castle;1};{ec_castle_num;{2}}}" />
 		<conditions msgId="1518">
-			<and>
-				<player castle="2" />
-				<player pledgeClass="2" /> <!-- Heir -->
-			</and>
+			<player castle="2" />
 		</conditions>
 		<skills>
 			<skill id="3633" level="1" /> <!-- Residential Stun Immunity -->
@@ -43,10 +40,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_castle;1};{ec_castle_num;{4}}}" />
 		<conditions msgId="1518">
-			<and>
-				<player castle="4" />
-				<player pledgeClass="2" /> <!-- Heir -->
-			</and>
+			<player castle="4" />
 		</conditions>
 		<skills>
 			<skill id="3633" level="1" /> <!-- Residential Stun Immunity -->
@@ -69,10 +63,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_castle;1};{ec_castle_num;{1}}}" />
 		<conditions msgId="1518">
-			<and>
-				<player castle="1" />
-				<player pledgeClass="2" /> <!-- Heir -->
-			</and>
+			<player castle="1" />
 		</conditions>
 		<skills>
 			<skill id="3633" level="1" /> <!-- Residential Stun Immunity -->
@@ -95,10 +86,7 @@
 		<set name="isAppearanceable" val="true" />
 		<set name="equip_condition" val="{{ec_castle;1};{ec_castle_num;{3}}}" />
 		<conditions msgId="1518">
-			<and>
-				<player castle="3" />
-				<player pledgeClass="2" /> <!-- Heir -->
-			</and>
+			<player castle="3" />
 		</conditions>
 		<skills>
 			<skill id="3633" level="1" /> <!-- Residential Stun Immunity -->

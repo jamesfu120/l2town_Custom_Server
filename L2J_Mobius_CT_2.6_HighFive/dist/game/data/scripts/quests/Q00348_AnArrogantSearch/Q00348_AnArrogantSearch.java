@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00348_AnArrogantSearch;
 
@@ -29,8 +33,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * An Arrogant Search (348)
- * @author Adry_85
- * @since 2.6.0.0
+ * @author Adry_85, Mobius
  */
 public class Q00348_AnArrogantSearch extends Quest
 {
@@ -126,20 +129,6 @@ public class Q00348_AnArrogantSearch extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		switch (npc.getId())
-		{
-			case ARK_GUARDIAN_ELBEROTH:
-			case ARK_GUARDIAN_SHADOWFANG:
-			case ANGEL_KILLER:
-			{
-				if ("DESPAWN".equals(event))
-				{
-					npc.deleteMe();
-					return super.onEvent(event, npc, player);
-				}
-			}
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -198,7 +187,7 @@ public class Q00348_AnArrogantSearch extends Quest
 			}
 			case "30864-26.html":
 			{
-				if (qs.isMemoState(10) && (getQuestItemsCount(player, WHITE_FABRIC_1) == 1))
+				if (qs.isMemoState(10) && (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1))
 				{
 					qs.setMemoState(11);
 					htmltext = event;
@@ -207,7 +196,7 @@ public class Q00348_AnArrogantSearch extends Quest
 			}
 			case "30864-27.html":
 			{
-				if (qs.isMemoState(11) && (getQuestItemsCount(player, WHITE_FABRIC_1) == 1) && (qs.getMemoStateEx(1) > 0))
+				if (qs.isMemoState(11) && (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1) && (qs.getMemoStateEx(1) > 0))
 				{
 					switch (qs.getMemoStateEx(1))
 					{
@@ -241,7 +230,7 @@ public class Q00348_AnArrogantSearch extends Quest
 			}
 			case "30864-29.html":
 			{
-				if (qs.isMemoState(11) && (qs.getMemoStateEx(1) == 0) && (getQuestItemsCount(player, WHITE_FABRIC_1) == 1))
+				if (qs.isMemoState(11) && (qs.getMemoStateEx(1) == 0) && (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1))
 				{
 					giveAdena(player, 49000, true);
 					qs.setMemoState(12); // Custom line
@@ -254,7 +243,7 @@ public class Q00348_AnArrogantSearch extends Quest
 			}
 			case "30864-30.html":
 			{
-				if (qs.isMemoState(11) && (qs.getMemoStateEx(1) == 0) && (getQuestItemsCount(player, WHITE_FABRIC_1) == 1))
+				if (qs.isMemoState(11) && (qs.getMemoStateEx(1) == 0) && (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1))
 				{
 					qs.setMemoState(13); // Custom line
 					qs.setMemoStateEx(0, 13);
@@ -285,13 +274,13 @@ public class Q00348_AnArrogantSearch extends Quest
 					{
 						giveItems(player, WHITE_FABRIC_1, 10);
 					}
+					
+					qs.setMemoState(17); // Custom line
+					qs.setMemoStateEx(0, 17);
+					qs.setMemoStateEx(1, 0);
+					qs.setCond(26);
+					htmltext = event;
 				}
-				
-				qs.setMemoState(17); // Custom line
-				qs.setMemoStateEx(0, 17);
-				qs.setMemoStateEx(1, 0);
-				qs.setCond(26);
-				htmltext = event;
 				break;
 			}
 			case "30864-47.html":
@@ -331,285 +320,18 @@ public class Q00348_AnArrogantSearch extends Quest
 	}
 	
 	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (npc.getId())
 		{
 			case ARK_GUARDIAN_ELBEROTH:
-			{
-				if (!npc.getVariables().getBoolean(I_QUEST0, false))
-				{
-					npc.getVariables().set(I_QUEST0, true);
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.SORRY_ABOUT_THIS_BUT_I_MUST_KILL_YOU_NOW));
-				}
-				break;
-			}
 			case ARK_GUARDIAN_SHADOWFANG:
-			{
-				if (!npc.getVariables().getBoolean(I_QUEST0, false))
-				{
-					npc.getVariables().set(I_QUEST0, true);
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.I_SHALL_DRENCH_THIS_MOUNTAIN_WITH_YOUR_BLOOD));
-				}
-				break;
-			}
 			case ANGEL_KILLER:
 			{
-				final QuestState qs = getQuestState(attacker, false);
-				if ((qs.getMemoStateEx(0) < 8) && !hasQuestItems(attacker, FIRST_KEY_OF_ARK) && !hasQuestItems(attacker, BLOOD_OF_SAINT))
+				if ("DESPAWN".equals(event))
 				{
-					if ((((qs.getMemoStateEx(1) % 100) / 10) == 1))
-					{
-						if (npc.getCurrentHp() < (npc.getMaxHp() * MIN_HP_PERCENTAGE))
-						{
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
-							if ((qs.getMemoStateEx(1) % 10) == 0)
-							{
-								clearRadar(attacker);
-								addRadar(attacker, -2908, 44128, -2712);
-							}
-							else
-							{
-								qs.setCond(19, true);
-							}
-							
-							npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.HA_THAT_WAS_FUN_IF_YOU_WISH_TO_FIND_THE_KEY_SEARCH_THE_CORPSE));
-							npc.deleteMe();
-						}
-					}
-					else if ((((qs.getMemoStateEx(1) % 100) / 10) == 2))
-					{
-						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.WE_DON_T_HAVE_ANY_FURTHER_BUSINESS_TO_DISCUSS_HAVE_YOU_SEARCHED_THE_CORPSE_FOR_THE_KEY));
-						npc.deleteMe();
-					}
-				}
-				else if (hasAtLeastOneQuestItem(attacker, FIRST_KEY_OF_ARK, BLOOD_OF_SAINT))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.WE_DON_T_HAVE_ANY_FURTHER_BUSINESS_TO_DISCUSS_HAVE_YOU_SEARCHED_THE_CORPSE_FOR_THE_KEY));
 					npc.deleteMe();
 				}
-				break;
-			}
-			case PLATINUM_TRIBE_SHAMAN:
-			{
-				final QuestState qs = getRandomPartyMemberState(attacker, -1, 3, npc);
-				if ((qs != null) && npc.isInsideRadius3D(attacker, PlayerConfig.ALT_PARTY_RANGE) && ((qs.getMemoStateEx(0) == 12) || (qs.getMemoStateEx(0) == 13)) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
-				{
-					if (qs.getMemoStateEx(0) == 12)
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 60);
-						if ((qs.getMemoStateEx(1) + 60) > 80000)
-						{
-							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-							qs.exitQuest(true, true);
-						}
-					}
-					
-					if (qs.getMemoStateEx(0) == 13)
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 60);
-						if ((qs.getMemoStateEx(1) + 60) > 100000)
-						{
-							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-							qs.setMemoState(14); // Custom line
-							qs.setMemoStateEx(0, 14);
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-					}
-				}
-				break;
-			}
-			case PLATINUM_TRIBE_OVERLORD:
-			{
-				final QuestState qs = getRandomPartyMemberState(attacker, -1, 3, npc);
-				if ((qs != null) && npc.isInsideRadius3D(attacker, PlayerConfig.ALT_PARTY_RANGE) && ((qs.getMemoStateEx(0) == 12) || (qs.getMemoStateEx(0) == 13)) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
-				{
-					if (qs.getMemoStateEx(0) == 12)
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 70);
-						if ((qs.getMemoStateEx(1) + 70) > 80000)
-						{
-							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-							qs.exitQuest(true, true);
-						}
-					}
-					
-					if (qs.getMemoStateEx(0) == 13)
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 70);
-						if ((qs.getMemoStateEx(1) + 70) > 100000)
-						{
-							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-							qs.setMemoState(14); // Custom line
-							qs.setMemoStateEx(0, 14);
-							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						}
-					}
-				}
-				break;
-			}
-		}
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
-		if ((qs != null) && npc.isInsideRadius3D(player, PlayerConfig.ALT_PARTY_RANGE))
-		{
-			switch (npc.getId())
-			{
-				case ARK_GUARDIAN_ELBEROTH:
-				{
-					if (npc.isInsideRadius3D(player, PlayerConfig.ALT_PARTY_RANGE) && (qs.getMemoStateEx(0) < 8) && (((qs.getMemoStateEx(1) % 1000) / 100) == 1) && !hasQuestItems(qs.getPlayer(), SECOND_KEY_OF_ARK) && !hasQuestItems(qs.getPlayer(), BOOK_OF_SAINT))
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 100);
-						if ((qs.getMemoStateEx(1) % 10) != 0)
-						{
-							qs.setCond(11);
-						}
-						
-						giveItems(qs.getPlayer(), SECOND_KEY_OF_ARK, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.YOU_FOOLS_WILL_GET_WHAT_S_COMING_TO_YOU));
-					}
-					break;
-				}
-				case ARK_GUARDIAN_SHADOWFANG:
-				{
-					if (npc.isInsideRadius3D(player, PlayerConfig.ALT_PARTY_RANGE) && (qs.getMemoStateEx(0) < 8) && (((qs.getMemoStateEx(1) % 10000) / 1000) == 1) && !hasQuestItems(qs.getPlayer(), THIRD_KEY_OF_ARK) && !hasQuestItems(qs.getPlayer(), BOUGH_OF_SAINT))
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1000);
-						if ((qs.getMemoStateEx(1) % 10) != 0)
-						{
-							qs.setCond(15);
-						}
-						
-						giveItems(qs.getPlayer(), THIRD_KEY_OF_ARK, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.YOU_GUYS_WOULDN_T_KNOW_THE_SEVEN_SEALS_ARE_ARRRGH));
-					}
-					break;
-				}
-				case YINTZU:
-				case PALIOTE:
-				{
-					if (npc.isInsideRadius3D(player, PlayerConfig.ALT_PARTY_RANGE) && qs.isMemoState(1) && !hasQuestItems(qs.getPlayer(), SHELL_OF_MONSTERS))
-					{
-						giveItems(qs.getPlayer(), SHELL_OF_MONSTERS, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					break;
-				}
-				case PLATINUM_TRIBE_SHAMAN:
-				{
-					if (((qs.getMemoStateEx(0) == 12) || (qs.getMemoStateEx(0) == 13)) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
-					{
-						if (qs.getMemoStateEx(0) == 12)
-						{
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 600);
-							if ((qs.getMemoStateEx(1) + 600) > 80000)
-							{
-								giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-								takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-								qs.exitQuest(true, true);
-							}
-						}
-						
-						if (qs.getMemoStateEx(0) == 13)
-						{
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 600);
-							if ((qs.getMemoStateEx(1) + 600) > 100000)
-							{
-								giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-								takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-								qs.setMemoState(14); // Custom line
-								qs.setMemoStateEx(0, 14);
-								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							}
-						}
-					}
-					break;
-				}
-				case PLATINUM_TRIBE_OVERLORD:
-				{
-					if (((qs.getMemoStateEx(0) == 12) || (qs.getMemoStateEx(0) == 13)) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
-					{
-						if (qs.getMemoStateEx(0) == 12)
-						{
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 700);
-							if ((qs.getMemoStateEx(1) + 700) > 80000)
-							{
-								giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-								takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-								qs.exitQuest(true, true);
-							}
-						}
-						
-						if (qs.getMemoStateEx(0) == 13)
-						{
-							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 700);
-							if ((qs.getMemoStateEx(1) + 700) > 100000)
-							{
-								giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-								takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-								qs.setMemoState(14); // Custom line
-								qs.setMemoStateEx(0, 14);
-								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							}
-						}
-					}
-					break;
-				}
-				case GUARDIAN_ANGEL:
-				case SEAL_ANGEL_1:
-				case SEAL_ANGEL_2:
-				{
-					if ((qs.getMemoStateEx(0) == 17) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
-					{
-						final int i0 = qs.getMemoStateEx(1) + getRandom(100) + 100;
-						qs.setMemoStateEx(1, i0);
-						if ((qs.getMemoStateEx(1) + i0) > 750)
-						{
-							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
-							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
-							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							qs.setMemoStateEx(1, 0);
-						}
-					}
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
-	public void onSpawn(Npc npc)
-	{
-		switch (npc.getId())
-		{
-			case ARK_GUARDIAN_ELBEROTH:
-			{
-				npc.getVariables().set(I_QUEST0, false);
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_DOESN_T_BELONG_TO_YOU_DON_T_TOUCH_IT));
-				startQuestTimer("DESPAWN", 600000, npc, null);
-				break;
-			}
-			case ARK_GUARDIAN_SHADOWFANG:
-			{
-				npc.getVariables().set(I_QUEST0, false);
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GET_OUT_OF_MY_SIGHT_YOU_INFIDELS));
-				startQuestTimer("DESPAWN", 600000, npc, null);
-				break;
-			}
-			case ANGEL_KILLER:
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.I_HAVE_THE_KEY_WHY_DON_T_YOU_COME_AND_TAKE_IT));
-				startQuestTimer("DESPAWN", 600000, npc, null);
 			}
 		}
 	}
@@ -803,7 +525,7 @@ public class Q00348_AnArrogantSearch extends Quest
 								htmltext = "30864-40.html";
 							}
 							
-							if ((getQuestItemsCount(player, WHITE_FABRIC_2) == 1) && (qs.getMemoStateEx(1) > 0) && !hasQuestItems(player, BOOK_OF_SAINT, BLOOD_OF_SAINT, BOUGH_OF_SAINT))
+							if ((getQuestItemsCount(player, WHITE_FABRIC_2) >= 1) && (qs.getMemoStateEx(1) > 0) && !hasQuestItems(player, BOOK_OF_SAINT, BLOOD_OF_SAINT, BOUGH_OF_SAINT))
 							{
 								giveItems(player, WHITE_FABRIC_1, 1);
 								takeItems(player, WHITE_FABRIC_2, 1);
@@ -843,7 +565,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						case 10:
 						{
-							if (getQuestItemsCount(player, WHITE_FABRIC_1) == 1)
+							if (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1)
 							{
 								htmltext = "30864-25.html";
 							}
@@ -853,7 +575,7 @@ public class Q00348_AnArrogantSearch extends Quest
 								htmltext = "30864-40.html";
 							}
 							
-							if ((getQuestItemsCount(player, WHITE_FABRIC_2) == 1) && (qs.getMemoStateEx(1) > 0) && !hasQuestItems(player, BOOK_OF_SAINT, BLOOD_OF_SAINT, BOUGH_OF_SAINT))
+							if ((getQuestItemsCount(player, WHITE_FABRIC_2) >= 1) && (qs.getMemoStateEx(1) > 0) && !hasQuestItems(player, BOOK_OF_SAINT, BLOOD_OF_SAINT, BOUGH_OF_SAINT))
 							{
 								giveItems(player, WHITE_FABRIC_1, 1);
 								takeItems(player, WHITE_FABRIC_2, 1);
@@ -864,7 +586,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						case 11:
 						{
-							if (getQuestItemsCount(player, WHITE_FABRIC_1) == 1)
+							if (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1)
 							{
 								if ((qs.getMemoStateEx(1) > 0))
 								{
@@ -901,7 +623,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						case 12:
 						{
-							if (getQuestItemsCount(player, WHITE_FABRIC_1) == 1)
+							if (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1)
 							{
 								htmltext = "30864-31.html";
 							}
@@ -909,7 +631,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						case 13:
 						{
-							if (getQuestItemsCount(player, WHITE_FABRIC_1) == 1)
+							if (getQuestItemsCount(player, WHITE_FABRIC_1) >= 1)
 							{
 								htmltext = "30864-32.html";
 							}
@@ -1079,7 +801,7 @@ public class Q00348_AnArrogantSearch extends Quest
 							qs.setCond(20, true);
 						}
 						
-						takeItems(player, FIRST_KEY_OF_ARK, 1);
+						takeItems(player, FIRST_KEY_OF_ARK, -1);
 						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 20);
 						if ((((qs.getMemoStateEx(1) - 20) % 100) / 10) == 0)
 						{
@@ -1111,7 +833,7 @@ public class Q00348_AnArrogantSearch extends Quest
 					if (hasQuestItems(player, SECOND_KEY_OF_ARK))
 					{
 						giveItems(player, BOOK_OF_SAINT, 1);
-						takeItems(player, SECOND_KEY_OF_ARK, 1);
+						takeItems(player, SECOND_KEY_OF_ARK, -1);
 						clearRadar(player);
 						if ((qs.getMemoStateEx(1) % 10) == 0)
 						{
@@ -1164,7 +886,7 @@ public class Q00348_AnArrogantSearch extends Quest
 					if (hasQuestItems(player, THIRD_KEY_OF_ARK))
 					{
 						giveItems(player, BOUGH_OF_SAINT, 1);
-						takeItems(player, THIRD_KEY_OF_ARK, 1);
+						takeItems(player, THIRD_KEY_OF_ARK, -1);
 						clearRadar(player);
 						if ((qs.getMemoStateEx(1) % 10) == 0)
 						{
@@ -1254,7 +976,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						
 						qs.setMemoStateEx(1, i0);
-						takeItems(player, HANELLINS_2ND_LETTER, 1);
+						takeItems(player, HANELLINS_2ND_LETTER, -1);
 						htmltext = "31001-01.html";
 					}
 					else if ((qs.getMemoState() < 8) && (((qs.getMemoStateEx(1) % 1000) / 100) == 1) && !hasQuestItems(player, SECOND_KEY_OF_ARK))
@@ -1297,7 +1019,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						
 						qs.setMemoStateEx(1, i0);
-						takeItems(player, HANELLINS_1ST_LETTER, 1);
+						takeItems(player, HANELLINS_1ST_LETTER, -1);
 						htmltext = "30144-01.html";
 					}
 					else if ((qs.getMemoState() < 8) && (((qs.getMemoStateEx(1) % 100) / 10) == 1) && !hasQuestItems(player, FIRST_KEY_OF_ARK))
@@ -1340,7 +1062,7 @@ public class Q00348_AnArrogantSearch extends Quest
 						}
 						
 						qs.setMemoStateEx(1, i0);
-						takeItems(player, HANELLINS_3RD_LETTER, 1);
+						takeItems(player, HANELLINS_3RD_LETTER, -1);
 						htmltext = "30645-01.html";
 					}
 					else if ((qs.getMemoState() < 8) && (((qs.getMemoStateEx(1) % 10000) / 1000) == 1) && !hasQuestItems(player, THIRD_KEY_OF_ARK))
@@ -1420,6 +1142,313 @@ public class Q00348_AnArrogantSearch extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		switch (npc.getId())
+		{
+			case ARK_GUARDIAN_ELBEROTH:
+			{
+				if (!npc.getVariables().getBoolean(I_QUEST0, false))
+				{
+					npc.getVariables().set(I_QUEST0, true);
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.SORRY_ABOUT_THIS_BUT_I_MUST_KILL_YOU_NOW));
+				}
+				break;
+			}
+			case ARK_GUARDIAN_SHADOWFANG:
+			{
+				if (!npc.getVariables().getBoolean(I_QUEST0, false))
+				{
+					npc.getVariables().set(I_QUEST0, true);
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.I_SHALL_DRENCH_THIS_MOUNTAIN_WITH_YOUR_BLOOD));
+				}
+				break;
+			}
+			case ANGEL_KILLER:
+			{
+				final QuestState qs = getQuestState(attacker, false);
+				if (qs == null)
+				{
+					break;
+				}
+				
+				if ((qs.getMemoStateEx(0) < 8) && !hasQuestItems(attacker, FIRST_KEY_OF_ARK) && !hasQuestItems(attacker, BLOOD_OF_SAINT))
+				{
+					if ((((qs.getMemoStateEx(1) % 100) / 10) == 1))
+					{
+						if (npc.getCurrentHp() < (npc.getMaxHp() * MIN_HP_PERCENTAGE))
+						{
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 10);
+							if ((qs.getMemoStateEx(1) % 10) == 0)
+							{
+								clearRadar(attacker);
+								addRadar(attacker, -2908, 44128, -2712);
+							}
+							else
+							{
+								qs.setCond(19, true);
+							}
+							
+							npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.HA_THAT_WAS_FUN_IF_YOU_WISH_TO_FIND_THE_KEY_SEARCH_THE_CORPSE));
+							npc.deleteMe();
+						}
+					}
+					else if ((((qs.getMemoStateEx(1) % 100) / 10) == 2))
+					{
+						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.WE_DON_T_HAVE_ANY_FURTHER_BUSINESS_TO_DISCUSS_HAVE_YOU_SEARCHED_THE_CORPSE_FOR_THE_KEY));
+						npc.deleteMe();
+					}
+				}
+				else if (hasAtLeastOneQuestItem(attacker, FIRST_KEY_OF_ARK, BLOOD_OF_SAINT))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.WE_DON_T_HAVE_ANY_FURTHER_BUSINESS_TO_DISCUSS_HAVE_YOU_SEARCHED_THE_CORPSE_FOR_THE_KEY));
+					npc.deleteMe();
+				}
+				break;
+			}
+			case PLATINUM_TRIBE_SHAMAN:
+			{
+				final QuestState qs = getRandomPartyMemberState(attacker, -1, 3, npc);
+				if (qs == null)
+				{
+					break;
+				}
+				
+				final int deliveryStep = qs.getMemoStateEx(0);
+				if (npc.isInsideRadius3D(attacker, PlayerConfig.ALT_PARTY_RANGE) && ((deliveryStep == 12) || (deliveryStep == 13)) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
+				{
+					if (deliveryStep == 12)
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 60);
+						if ((qs.getMemoStateEx(1) + 60) > 80000)
+						{
+							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
+							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
+							qs.exitQuest(true, true);
+						}
+					}
+					
+					if (deliveryStep == 13)
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 60);
+						if ((qs.getMemoStateEx(1) + 60) > 100000)
+						{
+							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
+							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
+							qs.setMemoState(14); // Custom line
+							qs.setMemoStateEx(0, 14);
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+					}
+				}
+				break;
+			}
+			case PLATINUM_TRIBE_OVERLORD:
+			{
+				final QuestState qs = getRandomPartyMemberState(attacker, -1, 3, npc);
+				if (qs == null)
+				{
+					break;
+				}
+				
+				final int deliveryStep = qs.getMemoStateEx(0);
+				if (npc.isInsideRadius3D(attacker, PlayerConfig.ALT_PARTY_RANGE) && ((deliveryStep == 12) || (deliveryStep == 13)) && hasQuestItems(qs.getPlayer(), WHITE_FABRIC_1))
+				{
+					if (deliveryStep == 12)
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 70);
+						if ((qs.getMemoStateEx(1) + 70) > 80000)
+						{
+							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
+							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
+							qs.exitQuest(true, true);
+						}
+					}
+					
+					if (deliveryStep == 13)
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 70);
+						if ((qs.getMemoStateEx(1) + 70) > 100000)
+						{
+							giveItems(qs.getPlayer(), BLOODED_FABRIC, 1);
+							takeItems(qs.getPlayer(), WHITE_FABRIC_1, 1);
+							qs.setMemoState(14); // Custom line
+							qs.setMemoStateEx(0, 14);
+							playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						}
+					}
+				}
+				break;
+			}
+		}
+	}
+	
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		switch (npc.getId())
+		{
+			case ARK_GUARDIAN_ELBEROTH:
+			{
+				npc.getVariables().set(I_QUEST0, false);
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_DOESN_T_BELONG_TO_YOU_DON_T_TOUCH_IT));
+				startScriptTimer("DESPAWN", 600000, npc);
+				break;
+			}
+			case ARK_GUARDIAN_SHADOWFANG:
+			{
+				npc.getVariables().set(I_QUEST0, false);
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GET_OUT_OF_MY_SIGHT_YOU_INFIDELS));
+				startScriptTimer("DESPAWN", 600000, npc);
+				break;
+			}
+			case ANGEL_KILLER:
+			{
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.I_HAVE_THE_KEY_WHY_DON_T_YOU_COME_AND_TAKE_IT));
+				startScriptTimer("DESPAWN", 600000, npc);
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// Retail credits the ark guardians and the lesser giants to the killer, only the platinum tribe and the angels build a party candidate list.
+		final int npcId = npc.getId();
+		final QuestState qs = ((npcId == ARK_GUARDIAN_ELBEROTH) || (npcId == ARK_GUARDIAN_SHADOWFANG) || (npcId == YINTZU) || (npcId == PALIOTE)) ? getQuestState(player, false) : getRandomPartyMemberState(player, -1, 3, npc);
+		if ((qs != null) && npc.isInsideRadius3D(player, PlayerConfig.ALT_PARTY_RANGE))
+		{
+			final Player rewarded = qs.getPlayer();
+			
+			switch (npcId)
+			{
+				case ARK_GUARDIAN_ELBEROTH:
+				{
+					if ((qs.getMemoStateEx(0) < 8) && (((qs.getMemoStateEx(1) % 1000) / 100) == 1) && !hasQuestItems(rewarded, SECOND_KEY_OF_ARK) && !hasQuestItems(rewarded, BOOK_OF_SAINT))
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 100);
+						if ((qs.getMemoStateEx(1) % 10) != 0)
+						{
+							qs.setCond(11);
+						}
+						
+						giveItems(rewarded, SECOND_KEY_OF_ARK, 1);
+						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.YOU_FOOLS_WILL_GET_WHAT_S_COMING_TO_YOU));
+					}
+					break;
+				}
+				case ARK_GUARDIAN_SHADOWFANG:
+				{
+					if ((qs.getMemoStateEx(0) < 8) && (((qs.getMemoStateEx(1) % 10000) / 1000) == 1) && !hasQuestItems(rewarded, THIRD_KEY_OF_ARK) && !hasQuestItems(rewarded, BOUGH_OF_SAINT))
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1000);
+						if ((qs.getMemoStateEx(1) % 10) != 0)
+						{
+							qs.setCond(15);
+						}
+						
+						giveItems(rewarded, THIRD_KEY_OF_ARK, 1);
+						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.YOU_GUYS_WOULDN_T_KNOW_THE_SEVEN_SEALS_ARE_ARRRGH));
+					}
+					break;
+				}
+				case YINTZU:
+				case PALIOTE:
+				{
+					if (qs.isMemoState(1) && !hasQuestItems(rewarded, SHELL_OF_MONSTERS))
+					{
+						giveItems(rewarded, SHELL_OF_MONSTERS, 1);
+						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
+				}
+				case PLATINUM_TRIBE_SHAMAN:
+				{
+					final int deliveryStep = qs.getMemoStateEx(0);
+					if (((deliveryStep == 12) || (deliveryStep == 13)) && hasQuestItems(rewarded, WHITE_FABRIC_1))
+					{
+						if (deliveryStep == 12)
+						{
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 600);
+							if ((qs.getMemoStateEx(1) + 600) > 80000)
+							{
+								giveItems(rewarded, BLOODED_FABRIC, 1);
+								takeItems(rewarded, WHITE_FABRIC_1, 1);
+								qs.exitQuest(true, true);
+							}
+						}
+						
+						if (deliveryStep == 13)
+						{
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 600);
+							if ((qs.getMemoStateEx(1) + 600) > 100000)
+							{
+								giveItems(rewarded, BLOODED_FABRIC, 1);
+								takeItems(rewarded, WHITE_FABRIC_1, 1);
+								qs.setMemoState(14); // Custom line
+								qs.setMemoStateEx(0, 14);
+								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+						}
+					}
+					break;
+				}
+				case PLATINUM_TRIBE_OVERLORD:
+				{
+					final int deliveryStep = qs.getMemoStateEx(0);
+					if (((deliveryStep == 12) || (deliveryStep == 13)) && hasQuestItems(rewarded, WHITE_FABRIC_1))
+					{
+						if (deliveryStep == 12)
+						{
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 700);
+							if ((qs.getMemoStateEx(1) + 700) > 80000)
+							{
+								giveItems(rewarded, BLOODED_FABRIC, 1);
+								takeItems(rewarded, WHITE_FABRIC_1, 1);
+								qs.exitQuest(true, true);
+							}
+						}
+						
+						if (deliveryStep == 13)
+						{
+							qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 700);
+							if ((qs.getMemoStateEx(1) + 700) > 100000)
+							{
+								giveItems(rewarded, BLOODED_FABRIC, 1);
+								takeItems(rewarded, WHITE_FABRIC_1, 1);
+								qs.setMemoState(14); // Custom line
+								qs.setMemoStateEx(0, 14);
+								playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+						}
+					}
+					break;
+				}
+				case GUARDIAN_ANGEL:
+				case SEAL_ANGEL_1:
+				case SEAL_ANGEL_2:
+				{
+					if ((qs.getMemoStateEx(0) == 17) && hasQuestItems(rewarded, WHITE_FABRIC_1))
+					{
+						final int i0 = qs.getMemoStateEx(1) + getRandom(100) + 100;
+						qs.setMemoStateEx(1, i0);
+						if (i0 > 750)
+						{
+							giveItems(rewarded, BLOODED_FABRIC, 1);
+							takeItems(rewarded, WHITE_FABRIC_1, 1);
+							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							qs.setMemoStateEx(1, 0);
+						}
+					}
+					break;
+				}
+			}
+		}
 	}
 	
 	private void getReward(Player player)

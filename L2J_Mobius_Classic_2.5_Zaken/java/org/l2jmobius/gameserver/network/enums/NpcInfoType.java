@@ -16,12 +16,14 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
-import org.l2jmobius.gameserver.interfaces.IUpdateTypeComponent;
+import org.l2jmobius.gameserver.interfaces.MaskComponent;
 
 /**
+ * Defines the types of information updates available for {@code Npc} entities.<br>
+ * This enum is used to categorize different network update packets sent to clients.
  * @author UnAfraid
  */
-public enum NpcInfoType implements IUpdateTypeComponent
+public enum NpcInfoType implements MaskComponent
 {
 	// 0
 	ID(0x00, 4),
@@ -70,18 +72,34 @@ public enum NpcInfoType implements IUpdateTypeComponent
 	private final int _mask;
 	private final int _blockLength;
 	
+	/**
+	 * Creates a new instance of {@code NpcInfoType}.<br>
+	 * This constructor initializes the network mask and data length.
+	 * @param mask The unique identifier for the NPC information type.
+	 * @param blockLength The size in bytes of the data block associated with this type.
+	 */
 	private NpcInfoType(int mask, int blockLength)
 	{
 		_mask = mask;
 		_blockLength = blockLength;
 	}
 	
+	/**
+	 * Retrieves the bitmask associated with this {@code NpcInfoType}.<br>
+	 * This value identifies the specific data type in the network packet.
+	 * @return The integer mask for this enum constant.
+	 */
 	@Override
 	public int getMask()
 	{
 		return _mask;
 	}
 	
+	/**
+	 * Retrieves the size of the data block for this specific {@code NpcInfoType}.<br>
+	 * This value represents the number of bytes used by the information type.
+	 * @return The length of the data block as an {@code int}.
+	 */
 	public int getBlockLength()
 	{
 		return _blockLength;

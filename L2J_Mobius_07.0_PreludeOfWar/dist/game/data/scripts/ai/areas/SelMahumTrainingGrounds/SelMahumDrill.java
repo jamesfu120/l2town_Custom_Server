@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Sel Mahum Training Ground AI for drill groups.
+ * This class handles the AI behavior for drill groups in the Sel Mahum Training Grounds.<br>
+ * It manages how these NPCs interact with players and other entities within their specific area.
  * @author GKR, Mobius
  */
 public class SelMahumDrill extends Script
@@ -122,6 +123,10 @@ public class SelMahumDrill extends Script
 		}
 	}
 	
+	/**
+	 * Private constructor for the {@code SelMahumDrill} class.<br>
+	 * It initializes the required IDs and starts the quest timer.
+	 */
 	private SelMahumDrill()
 	{
 		addAttackId(MAHUM_CHIEFS);
@@ -133,11 +138,19 @@ public class SelMahumDrill extends Script
 		addSpawnId(MAHUM_SOLDIERS);
 		
 		// Start global return home timer
-		startQuestTimer("return_home", 120000, null, null, true);
+		startScriptTimer("return_home", 120000, true);
 	}
 	
+	/**
+	 * Handles specific script events for the training ground.<br>
+	 * It manages social actions for chiefs and soldiers.<br>
+	 * It also handles state resets and returning NPCs to their spawns.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -145,7 +158,8 @@ public class SelMahumDrill extends Script
 			{
 				if ((npc != null) && !npc.isDead())
 				{
-					if (ArrayUtil.contains(MAHUM_CHIEFS, npc.getId()))
+					final int npcId = npc.getId();
+					if (ArrayUtil.contains(MAHUM_CHIEFS, npcId))
 					{
 						if ((npc.getVariables().getInt("BUSY_STATE") == 0) && (npc.getAI().getIntention() == Intention.ACTIVE) && npc.staysInSpawnLoc())
 						{
@@ -158,9 +172,9 @@ public class SelMahumDrill extends Script
 							}
 						}
 						
-						startQuestTimer("do_social_action", 15000, npc, null);
+						startScriptTimer("do_social_action", 15000, npc);
 					}
-					else if (ArrayUtil.contains(MAHUM_SOLDIERS, npc.getId()))
+					else if (ArrayUtil.contains(MAHUM_SOLDIERS, npcId))
 					{
 						handleSocialAction(npc, SOLDIER_SOCIAL_ACTIONS[npc.getVariables().getInt("SOCIAL_ACTION_NEXT_INDEX")], false);
 					}
@@ -193,10 +207,16 @@ public class SelMahumDrill extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the {@code npc} should broadcast an attack event.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -206,6 +226,15 @@ public class SelMahumDrill extends Script
 		}
 	}
 	
+	/**
+	 * Processes specific events received by NPCs within the same spawn group.<br>
+	 * This method handles social actions, chief deaths, and attack notifications.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The NPC that sent the event.
+	 * @param receiver The NPC receiving the event.
+	 * @param reference A reference to the world object involved in the event.
+	 * @return The result of the super class method call or {@code null}.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -246,7 +275,7 @@ public class SelMahumDrill extends Script
 						receiver.getVariables().set("BUSY_STATE", 1);
 						receiver.setRunning();
 						receiver.getAI().setIntentionMoveTo(new Location((receiver.getX() + getRandom(-800, 800)), (receiver.getY() + getRandom(-800, 800)), receiver.getZ(), receiver.getHeading()));
-						startQuestTimer("reset_busy_state", 5000, receiver, null);
+						startScriptTimer("reset_busy_state", 5000, receiver);
 					}
 					break;
 				}
@@ -264,22 +293,36 @@ public class SelMahumDrill extends Script
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It broadcasts a death event to nearby entities.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		npc.broadcastEvent("CHIEF_DIED", TRAINING_RANGE, null);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes quest timers for chief NPCs.<br>
+	 * It sets specific variables for soldier NPCs based on a random chance.<br>
+	 * It enables the core AI for the NPC.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (ArrayUtil.contains(MAHUM_CHIEFS, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(MAHUM_CHIEFS, npcId))
 		{
-			cancelQuestTimer("do_social_action", npc, null);
-			startQuestTimer("do_social_action", 15000, npc, null);
+			startScriptTimer("do_social_action", 15000, npc);
 		}
 		
-		else if ((getRandom(18) < 1) && ArrayUtil.contains(MAHUM_SOLDIERS, npc.getId()))
+		else if ((getRandom(18) < 1) && ArrayUtil.contains(MAHUM_SOLDIERS, npcId))
 		{
 			npc.getVariables().set("SOCIAL_ACTION_ALT_BEHAVIOR", 1);
 		}
@@ -288,6 +331,14 @@ public class SelMahumDrill extends Script
 		npc.disableCoreAI(false);
 	}
 	
+	/**
+	 * Processes social actions for a specific {@code Npc}.<br>
+	 * It checks if the {@code Npc} is available to perform the action.<br>
+	 * The method broadcasts the action and manages its repeat count.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param action The {@code Actions} type to execute.
+	 * @param firstCall A boolean indicating if this is the initial call for the action.
+	 */
 	private void handleSocialAction(Npc npc, Actions action, boolean firstCall)
 	{
 		if ((npc.getVariables().getInt("BUSY_STATE") != 0) || (npc.getAI().getIntention() != Intention.ACTIVE) || !npc.staysInSpawnLoc())
@@ -312,10 +363,15 @@ public class SelMahumDrill extends Script
 		if (remainedCount > 0)
 		{
 			npc.getVariables().set("SOCIAL_ACTION_REMAINED_COUNT", (remainedCount - 1));
-			startQuestTimer("do_social_action", action.getRepeatInterval(), npc, null);
+			startScriptTimer("do_social_action", action.getRepeatInterval(), npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SelMahumDrill} class.<br>
+	 * It initializes a new instance of the script to start the training ground logic.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new SelMahumDrill();

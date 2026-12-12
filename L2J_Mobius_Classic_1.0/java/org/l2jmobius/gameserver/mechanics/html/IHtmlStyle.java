@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.html;
 
 /**
+ * Represents a set of CSS-like styles applied to HTML elements.<br>
+ * This interface allows for the definition and management of visual properties in the game client.
  * @author UnAfraid
  */
 public interface IHtmlStyle

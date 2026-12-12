@@ -29,9 +29,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
@@ -41,7 +41,7 @@ import quests.Q11027_PathOfDestinyOvercome.Q11027_PathOfDestinyOvercome;
 /**
  * Where Fates Intersect (10589)
  * @URL https://l2wiki.com/Where_Fates_Intersect
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q10589_WhereFatesIntersect extends Quest
 {
@@ -66,7 +66,7 @@ public class Q10589_WhereFatesIntersect extends Quest
 	private static final int KILLING_NPCSTRING_ID1 = NpcStringId.LV_85_WHERE_FATES_INTERSECT_IN_PROGRESS.getId();
 	private static final int KILLING_NPCSTRING_ID2 = NpcStringId.LV_85_WHERE_FATES_INTERSECT_2.getId();
 	private static final int REACH_LV_95 = NpcStringId.REACH_LV_95.getId();
-	private static final QuestType QUEST_TYPE = QuestType.ONE_TIME; // REPEATABLE, ONE_TIME, DAILY
+	private static final QuestFinishType QUEST_TYPE = QuestFinishType.ONE_TIME; // REPEATABLE, ONE_TIME, DAILY
 	private static final int KILLING_COND = 3;
 	private static final int FINISH_COND = 4;
 	
@@ -113,6 +113,11 @@ public class Q10589_WhereFatesIntersect extends Quest
 			}
 			case "34505-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 95))
+				{
+					break;
+				}
+				
 				// Show Service/Help/View Map page
 				player.sendPacket(new ExTutorialShowId(12));
 				qs.startQuest();
@@ -129,6 +134,11 @@ public class Q10589_WhereFatesIntersect extends Quest
 			}
 			case "34362-06.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				if (qs.isCond(4))
 				{
 					// Check player level it must be 95+
@@ -139,6 +149,11 @@ public class Q10589_WhereFatesIntersect extends Quest
 			}
 			case "30137-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;

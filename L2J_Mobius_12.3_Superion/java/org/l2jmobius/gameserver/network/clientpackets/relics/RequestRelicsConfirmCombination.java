@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 
 /**
+ * Handles the confirmation signal sent by the client for relic combinations.<br>
+ * This packet is unidirectional and does not require a {@code ServerPacket} response.
  * @author Atronic
  */
 public class RequestRelicsConfirmCombination extends ClientPacket

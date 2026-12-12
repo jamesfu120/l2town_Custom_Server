@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the types of companions that can be used to satisfy skill conditions.<br>
+ * This enum is used by {@code SkillCondition} to determine which companion entities are valid.
  * @author Sdw
  */
 public enum SkillConditionCompanionType

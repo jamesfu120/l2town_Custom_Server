@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom PVP title color related configurations.
+ * This class loads all configuration settings related to custom PVP title colors.<br>
+ * It provides a centralized way to manage how titles are colored during PvP combat.
  * @author Mobius
  */
 public class PvpTitleColorConfig
@@ -49,6 +50,11 @@ public class PvpTitleColorConfig
 	public static String TITLE_FOR_PVP_AMOUNT4;
 	public static String TITLE_FOR_PVP_AMOUNT5;
 	
+	/**
+	 * Loads the PVP title color settings from the configuration file.<br>
+	 * This method populates all static fields in {@code PvpTitleColorConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PVP_TITLE_CONFIG_FILE);

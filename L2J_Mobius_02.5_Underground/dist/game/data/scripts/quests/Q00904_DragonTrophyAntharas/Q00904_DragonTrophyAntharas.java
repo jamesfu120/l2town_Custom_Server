@@ -19,9 +19,9 @@ package quests.Q00904_DragonTrophyAntharas;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -84,6 +84,11 @@ public class Q00904_DragonTrophyAntharas extends Quest
 				}
 				case "30755-07.html":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;
@@ -136,7 +141,7 @@ public class Q00904_DragonTrophyAntharas extends Quest
 					{
 						giveItems(player, MEDAL_OF_GLORY, 30);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						htmltext = "30755-09.html";
 						break;
 					}

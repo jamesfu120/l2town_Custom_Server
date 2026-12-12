@@ -966,10 +966,12 @@
 		<!-- A scroll for enchanting Agathion Mermaid. Increases M. Def. Starting from +4, enables primary skills. The enchanting is safe up to +3, the maximum enchant value is +10. Starting from +1, the agathion's secondary skills are enhanced with each enchant value. -->
 		<set name="icon" val="icon.star_scrl_of_ench_ag" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="29184" name="Mermaid's Trace" type="EtcItem">
 		<!-- Mermaid's traces. Take 20 of these to the Game Assistant to obtain Agathion Mermaid. -->

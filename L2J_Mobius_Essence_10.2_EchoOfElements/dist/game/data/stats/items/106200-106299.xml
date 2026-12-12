@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="106204" name="Spring Scent (Time-limited)" additionalName="Sealed" type="EtcItem">
+		<!-- Double-click to obtain various items. -->
+		<set name="icon" val="icon.ev_2023_whiteday_box" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="2" />
+		<set name="extractableCountMax" val="2" />
+		<capsuled_items>
+			<item id="106205" min="1" max="1" chance="33.333333" /> <!-- Wind Cyclone Pack (Time-limited) -->
+			<item id="106206" min="1" max="1" chance="33.333333" /> <!-- Refreshing Breeze Pack (Time-limited) -->
+			<item id="106228" min="1" max="1" chance="33.333333" /> <!-- Wind Quartz (Time-limited) - Sealed -->
+			<item id="93303" min="1" max="1" chance="100" /> <!-- Package: Cloak of Protection - Sealed -->
+		</capsuled_items>
+	</item>
+	<item id="106205" name="Wind Cyclone Pack (Time-limited)" type="EtcItem">
+		<!-- Double-click to obtain various items. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.sayha2017_box_i03" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="94383" min="1" max="1" chance="12.5" /> <!-- Scroll: Enchant Rare Accessories -->
+			<item id="94385" min="1" max="1" chance="12.5" /> <!-- Improved Scroll: Enchant Rare Accessories -->
+			<item id="103939" min="1" max="1" chance="12.5" /> <!-- Enchant Scroll -->
+			<item id="106081" min="1" max="1" chance="12.5" /> <!-- +5 ~ +7 Rare Armor Pack (Time-limited) - Sealed -->
+			<item id="106082" min="1" max="1" chance="12.5" /> <!-- +5 ~ +7 Berserker's Shield/ Sigil Pack (Time-limited) - Sealed -->
+			<item id="106083" min="1" max="1" chance="12.5" /> <!-- +5 ~ +7 Armor of Protection Coupon Pack (Time-limited) - Sealed -->
+			<item id="106084" min="1" max="1" chance="12.5" /> <!-- +0 ~ +2 Rare Accessory Pack (Time-limited) - Sealed -->
+			<item id="106086" min="1" max="1" chance="12.5" /> <!-- +5 ~ +7 Boss Weapon Coupon Pack (Time-limited) - Sealed -->
+		</capsuled_items>
+	</item>
+	<item id="106206" name="Refreshing Breeze Pack (Time-limited)" type="EtcItem">
+		<!-- Double-click to obtain various items. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.sayha2017_box_i04" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="106211" min="1" max="1" chance="16.666667" /> <!-- Spring Wind's Doll Summon Coupon (Common - Heroic) - 1-time (Time-limited) -->
+			<item id="106212" min="1" max="1" chance="16.666667" /> <!-- Spring Wind's Doll Summon Coupon (Enhanced - Heroic) - 1-time (Time-limited) -->
+			<item id="106213" min="1" max="1" chance="16.666667" /> <!-- Spring Wind's Doll Summon Coupon (Superior - Heroic) - 1-time (Time-limited) -->
+			<item id="106214" min="1" max="1" chance="16.666667" /> <!-- Spring Wind's Doll Summon Coupon (Rare - Heroic) - 1-time (Time-limited) -->
+			<item id="106215" min="1" max="1" chance="16.666667" /> <!-- Spring Wind's Doll Summon Coupon (Heroic - Legendary) - 1-time (Time-limited) -->
+			<item id="106216" min="1" max="1" chance="16.666667" /> <!-- Spring Wind's Doll Summon Coupon (Legendary) - 1-time (Time-limited) -->
+		</capsuled_items>
+	</item>
+	<item id="106209" name="Wind Energy (Time-limited)" type="EtcItem">
+		<!-- Applies a buff when used. <Buff effect>. Max HP/ MP +200. P./ M. Atk. +200. M. Atk./ M. Def. +200. Acquired XP/ SP +5%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. Can be cancelled by yourself.. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.etc_crystal_ball_red_i00" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40687" level="1" /> <!-- Wind Energy (Time-limited) -->
+		</skills>
+	</item>
+	<item id="106211" name="Spring Wind's Doll Summon Coupon (Common - Heroic) - 1-time (Time-limited)" type="EtcItem">
+		<!-- Double-click to summon 1 doll from <font color=DDDDDD>common</font> to <font color=FF6666>heroic</font> grade. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.doll_summon_1_ticket_fixed_lv1" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+	<item id="106212" name="Spring Wind's Doll Summon Coupon (Enhanced - Heroic) - 1-time (Time-limited)" type="EtcItem">
+		<!-- Double-click to summon 1 doll from <font color=77FF99>enhanced</font> to <font color=FF6666>heroic</font> grade. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.doll_summon_1_ticket_fixed_lv3" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+	<item id="106213" name="Spring Wind's Doll Summon Coupon (Superior - Heroic) - 1-time (Time-limited)" type="EtcItem">
+		<!-- Double-click to summon 1 doll from <font color=FF9955>superior</font> to <font color=FF6666>heroic</font> grade. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.doll_summon_1_ticket_fixed_lv3_2" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+	<item id="106214" name="Spring Wind's Doll Summon Coupon (Rare - Heroic) - 1-time (Time-limited)" type="EtcItem">
+		<!-- Double-click to summon 1 doll from <font color=5599FF>rare</font> to <font color=FF6666>heroic</font> grade. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.doll_summon_1_ticket_fixed_lv4" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+	<item id="106215" name="Spring Wind's Doll Summon Coupon (Heroic - Legendary) - 1-time (Time-limited)" type="EtcItem">
+		<!-- Double-click to summon 1 doll from <font color=FF6666>heroic</font> to <font color=F00FFF>legendary</font> grade. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.doll_summon_1_ticket_fixed_lv5" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+	<item id="106216" name="Spring Wind's Doll Summon Coupon (Legendary) - 1-time (Time-limited)" type="EtcItem">
+		<!-- Double-click to summon <font color=F00FFF>1 legendary doll</font>. <font color=ff6666>Can only be sold through the World Trade.</font> -->
+		<set name="icon" val="icon.doll_summon_1_ticket_fixed_lv6" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+	<item id="106228" name="Wind Quartz (Time-limited)" additionalName="Sealed" type="EtcItem">
+		<!-- Double-click to obtain 1 Wind Energy or Package: Cloak of Protection (at choice). -->
+		<set name="icon" val="icon.low_energy_condense_i03" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+	</item>
+</list>

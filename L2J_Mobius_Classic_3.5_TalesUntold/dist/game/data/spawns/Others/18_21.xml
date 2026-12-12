@@ -1,8 +1,652 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q001" minZ="-3614" maxZ="-3114">
+				<node x="-43295" y="118875" />
+				<node x="-43039" y="118944" />
+				<node x="-43001" y="119198" />
+				<node x="-43057" y="119412" />
+				<node x="-43256" y="119457" />
+				<node x="-43496" y="119414" />
+				<node x="-43574" y="119195" />
+				<node x="-43542" y="118952" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q004" minZ="-3649" maxZ="-3149">
+				<node x="-43407" y="116696" />
+				<node x="-43151" y="116765" />
+				<node x="-43113" y="117020" />
+				<node x="-43169" y="117234" />
+				<node x="-43368" y="117278" />
+				<node x="-43608" y="117235" />
+				<node x="-43686" y="117016" />
+				<node x="-43653" y="116773" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q005" minZ="-3677" maxZ="-3177">
+				<node x="-44245" y="116081" />
+				<node x="-43989" y="116150" />
+				<node x="-43951" y="116404" />
+				<node x="-44007" y="116618" />
+				<node x="-44206" y="116663" />
+				<node x="-44446" y="116620" />
+				<node x="-44524" y="116400" />
+				<node x="-44491" y="116157" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q012" minZ="-3583" maxZ="-3083">
+				<node x="-43137" y="114701" />
+				<node x="-42882" y="114770" />
+				<node x="-42843" y="115025" />
+				<node x="-42900" y="115239" />
+				<node x="-43098" y="115283" />
+				<node x="-43338" y="115240" />
+				<node x="-43416" y="115021" />
+				<node x="-43384" y="114778" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q013" minZ="-3596" maxZ="-3096">
+				<node x="-42817" y="113725" />
+				<node x="-42562" y="113794" />
+				<node x="-42523" y="114048" />
+				<node x="-42580" y="114262" />
+				<node x="-42778" y="114307" />
+				<node x="-43019" y="114264" />
+				<node x="-43097" y="114044" />
+				<node x="-43064" y="113801" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q015" minZ="-3581" maxZ="-3081">
+				<node x="-43124" y="112501" />
+				<node x="-42868" y="112570" />
+				<node x="-42830" y="112825" />
+				<node x="-42886" y="113038" />
+				<node x="-43085" y="113083" />
+				<node x="-43325" y="113040" />
+				<node x="-43403" y="112821" />
+				<node x="-43370" y="112578" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="2" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="2" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q017" minZ="-3700" maxZ="-3200">
+				<node x="-45180" y="115097" />
+				<node x="-44925" y="115166" />
+				<node x="-44886" y="115421" />
+				<node x="-44943" y="115634" />
+				<node x="-45141" y="115679" />
+				<node x="-45381" y="115636" />
+				<node x="-45459" y="115417" />
+				<node x="-45427" y="115174" />
+			</territory>
+		</territories>
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q018" minZ="-3614" maxZ="-3114">
+				<node x="-45361" y="116307" />
+				<node x="-45106" y="116376" />
+				<node x="-45067" y="116630" />
+				<node x="-45124" y="116844" />
+				<node x="-45322" y="116889" />
+				<node x="-45562" y="116846" />
+				<node x="-45640" y="116626" />
+				<node x="-45608" y="116383" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q020" minZ="-3774" maxZ="-3274">
+				<node x="-45806" y="114350" />
+				<node x="-45550" y="114419" />
+				<node x="-45512" y="114673" />
+				<node x="-45568" y="114887" />
+				<node x="-45767" y="114932" />
+				<node x="-46007" y="114889" />
+				<node x="-46085" y="114670" />
+				<node x="-46052" y="114427" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q021" minZ="-3744" maxZ="-3244">
+				<node x="-47061" y="114265" />
+				<node x="-46806" y="114334" />
+				<node x="-46767" y="114588" />
+				<node x="-46824" y="114802" />
+				<node x="-47022" y="114846" />
+				<node x="-47262" y="114803" />
+				<node x="-47340" y="114584" />
+				<node x="-47308" y="114341" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q024" minZ="-3711" maxZ="-3211">
+				<node x="-48140" y="112835" />
+				<node x="-47885" y="112904" />
+				<node x="-47846" y="113159" />
+				<node x="-47903" y="113372" />
+				<node x="-48101" y="113417" />
+				<node x="-48341" y="113374" />
+				<node x="-48419" y="113155" />
+				<node x="-48387" y="112912" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q025" minZ="-3892" maxZ="-3392">
+				<node x="-45106" y="111382" />
+				<node x="-44851" y="111451" />
+				<node x="-44812" y="111705" />
+				<node x="-44869" y="111919" />
+				<node x="-45067" y="111964" />
+				<node x="-45308" y="111921" />
+				<node x="-45386" y="111701" />
+				<node x="-45353" y="111458" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20062" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q026" minZ="-3877" maxZ="-3377">
+				<node x="-44984" y="110312" />
+				<node x="-44728" y="110381" />
+				<node x="-44690" y="110635" />
+				<node x="-44746" y="110849" />
+				<node x="-44945" y="110894" />
+				<node x="-45185" y="110851" />
+				<node x="-45263" y="110631" />
+				<node x="-45231" y="110388" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q036" minZ="-3631" maxZ="-3131">
+				<node x="-48476" y="109958" />
+				<node x="-48220" y="110027" />
+				<node x="-48182" y="110281" />
+				<node x="-48238" y="110495" />
+				<node x="-48437" y="110540" />
+				<node x="-48677" y="110497" />
+				<node x="-48755" y="110277" />
+				<node x="-48722" y="110034" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q038" minZ="-3872" maxZ="-3372">
+				<node x="-46698" y="111721" />
+				<node x="-46443" y="111790" />
+				<node x="-46404" y="112044" />
+				<node x="-46461" y="112258" />
+				<node x="-46659" y="112303" />
+				<node x="-46899" y="112260" />
+				<node x="-46977" y="112041" />
+				<node x="-46945" y="111798" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q046" minZ="-3627" maxZ="-3127">
+				<node x="-48528" y="110912" />
+				<node x="-48273" y="110981" />
+				<node x="-48234" y="111235" />
+				<node x="-48291" y="111449" />
+				<node x="-48489" y="111493" />
+				<node x="-48729" y="111450" />
+				<node x="-48807" y="111231" />
+				<node x="-48775" y="110988" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q047" minZ="-3647" maxZ="-3147">
+				<node x="-49335" y="111357" />
+				<node x="-49080" y="111426" />
+				<node x="-49041" y="111680" />
+				<node x="-49098" y="111894" />
+				<node x="-49296" y="111939" />
+				<node x="-49536" y="111896" />
+				<node x="-49614" y="111677" />
+				<node x="-49582" y="111434" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q048" minZ="-3626" maxZ="-3126">
+				<node x="-50431" y="110597" />
+				<node x="-50175" y="110666" />
+				<node x="-50137" y="110920" />
+				<node x="-50193" y="111134" />
+				<node x="-50392" y="111179" />
+				<node x="-50632" y="111136" />
+				<node x="-50710" y="110917" />
+				<node x="-50677" y="110674" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q049" minZ="-3813" maxZ="-3313">
+				<node x="-51952" y="108494" />
+				<node x="-51697" y="108563" />
+				<node x="-51658" y="108817" />
+				<node x="-51715" y="109031" />
+				<node x="-51913" y="109076" />
+				<node x="-52153" y="109033" />
+				<node x="-52231" y="108813" />
+				<node x="-52199" y="108570" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q050" minZ="-3656" maxZ="-3156">
+				<node x="-53290" y="109370" />
+				<node x="-53034" y="109439" />
+				<node x="-52996" y="109693" />
+				<node x="-53052" y="109907" />
+				<node x="-53251" y="109952" />
+				<node x="-53491" y="109909" />
+				<node x="-53569" y="109689" />
+				<node x="-53536" y="109446" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q052" minZ="-3653" maxZ="-3153">
+				<node x="-53514" y="111179" />
+				<node x="-53259" y="111248" />
+				<node x="-53220" y="111502" />
+				<node x="-53277" y="111716" />
+				<node x="-53475" y="111761" />
+				<node x="-53715" y="111718" />
+				<node x="-53793" y="111498" />
+				<node x="-53761" y="111255" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q053" minZ="-3632" maxZ="-3132">
+				<node x="-52569" y="110892" />
+				<node x="-52314" y="110961" />
+				<node x="-52275" y="111216" />
+				<node x="-52332" y="111429" />
+				<node x="-52530" y="111474" />
+				<node x="-52770" y="111431" />
+				<node x="-52848" y="111212" />
+				<node x="-52816" y="110969" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="2" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q054" minZ="-3651" maxZ="-3151">
+				<node x="-51561" y="111366" />
+				<node x="-51306" y="111435" />
+				<node x="-51267" y="111689" />
+				<node x="-51324" y="111903" />
+				<node x="-51522" y="111947" />
+				<node x="-51762" y="111904" />
+				<node x="-51840" y="111685" />
+				<node x="-51808" y="111442" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q055" minZ="-3637" maxZ="-3137">
+				<node x="-50361" y="112118" />
+				<node x="-50105" y="112187" />
+				<node x="-50067" y="112442" />
+				<node x="-50123" y="112656" />
+				<node x="-50322" y="112700" />
+				<node x="-50562" y="112657" />
+				<node x="-50640" y="112438" />
+				<node x="-50608" y="112195" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q056" minZ="-3646" maxZ="-3146">
+				<node x="-52711" y="112072" />
+				<node x="-52456" y="112141" />
+				<node x="-52417" y="112396" />
+				<node x="-52474" y="112609" />
+				<node x="-52672" y="112654" />
+				<node x="-52912" y="112611" />
+				<node x="-52990" y="112392" />
+				<node x="-52958" y="112149" />
+			</territory>
+		</territories>
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q057" minZ="-3624" maxZ="-3124">
+				<node x="-52109" y="112885" />
+				<node x="-51853" y="112954" />
+				<node x="-51815" y="113208" />
+				<node x="-51871" y="113422" />
+				<node x="-52070" y="113467" />
+				<node x="-52310" y="113424" />
+				<node x="-52388" y="113205" />
+				<node x="-52355" y="112962" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q059" minZ="-3628" maxZ="-3128">
+				<node x="-50364" y="113359" />
+				<node x="-50109" y="113428" />
+				<node x="-50070" y="113682" />
+				<node x="-50127" y="113896" />
+				<node x="-50325" y="113940" />
+				<node x="-50565" y="113897" />
+				<node x="-50643" y="113678" />
+				<node x="-50611" y="113435" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q060" minZ="-3719" maxZ="-3219">
+				<node x="-49617" y="114355" />
+				<node x="-49362" y="114424" />
+				<node x="-49323" y="114678" />
+				<node x="-49380" y="114892" />
+				<node x="-49578" y="114936" />
+				<node x="-49818" y="114893" />
+				<node x="-49896" y="114674" />
+				<node x="-49864" y="114431" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="2" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q061" minZ="-3720" maxZ="-3220">
+				<node x="-47937" y="115425" />
+				<node x="-47681" y="115494" />
+				<node x="-47643" y="115749" />
+				<node x="-47699" y="115963" />
+				<node x="-47898" y="116007" />
+				<node x="-48138" y="115964" />
+				<node x="-48216" y="115745" />
+				<node x="-48183" y="115502" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q062" minZ="-3654" maxZ="-3154">
+				<node x="-47332" y="116059" />
+				<node x="-47076" y="116128" />
+				<node x="-47038" y="116382" />
+				<node x="-47094" y="116596" />
+				<node x="-47293" y="116640" />
+				<node x="-47533" y="116597" />
+				<node x="-47611" y="116378" />
+				<node x="-47578" y="116135" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q063" minZ="-3641" maxZ="-3141">
+				<node x="-46513" y="116419" />
+				<node x="-46257" y="116488" />
+				<node x="-46219" y="116742" />
+				<node x="-46275" y="116956" />
+				<node x="-46474" y="117001" />
+				<node x="-46714" y="116958" />
+				<node x="-46792" y="116739" />
+				<node x="-46759" y="116496" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q064" minZ="-3621" maxZ="-3121">
+				<node x="-46106" y="117246" />
+				<node x="-45851" y="117314" />
+				<node x="-45812" y="117569" />
+				<node x="-45869" y="117783" />
+				<node x="-46067" y="117827" />
+				<node x="-46307" y="117784" />
+				<node x="-46385" y="117565" />
+				<node x="-46353" y="117322" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q065" minZ="-3593" maxZ="-3093">
+				<node x="-46038" y="118086" />
+				<node x="-45783" y="118155" />
+				<node x="-45744" y="118409" />
+				<node x="-45801" y="118623" />
+				<node x="-45999" y="118668" />
+				<node x="-46239" y="118625" />
+				<node x="-46317" y="118405" />
+				<node x="-46285" y="118162" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="2" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q066" minZ="-3803" maxZ="-3303">
+				<node x="-54000" y="107413" />
+				<node x="-53745" y="107482" />
+				<node x="-53706" y="107736" />
+				<node x="-53763" y="107950" />
+				<node x="-53961" y="107995" />
+				<node x="-54201" y="107952" />
+				<node x="-54279" y="107733" />
+				<node x="-54247" y="107490" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q067" minZ="-3785" maxZ="-3285">
+				<node x="-54730" y="106927" />
+				<node x="-54474" y="106996" />
+				<node x="-54436" y="107250" />
+				<node x="-54492" y="107464" />
+				<node x="-54691" y="107509" />
+				<node x="-54931" y="107466" />
+				<node x="-55009" y="107247" />
+				<node x="-54976" y="107004" />
+			</territory>
+		</territories>
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q068" minZ="-3791" maxZ="-3291">
+				<node x="-55364" y="107330" />
+				<node x="-55109" y="107399" />
+				<node x="-55070" y="107653" />
+				<node x="-55127" y="107867" />
+				<node x="-55325" y="107912" />
+				<node x="-55566" y="107869" />
+				<node x="-55644" y="107650" />
+				<node x="-55611" y="107407" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q069" minZ="-3838" maxZ="-3338">
+				<node x="-54720" y="108124" />
+				<node x="-54465" y="108193" />
+				<node x="-54426" y="108447" />
+				<node x="-54483" y="108661" />
+				<node x="-54681" y="108706" />
+				<node x="-54921" y="108663" />
+				<node x="-54999" y="108443" />
+				<node x="-54967" y="108200" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+		<npc id="20064" count="1" respawnTime="3sec" /> <!-- Tumran Bugbear Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio03_1821_q072" minZ="-3891" maxZ="-3391">
+				<node x="-45326" y="112704" />
+				<node x="-45070" y="112773" />
+				<node x="-45032" y="113027" />
+				<node x="-45088" y="113241" />
+				<node x="-45287" y="113285" />
+				<node x="-45527" y="113242" />
+				<node x="-45605" y="113023" />
+				<node x="-45573" y="112780" />
+			</territory>
+		</territories>
+		<npc id="20051" count="1" respawnTime="3sec" /> <!-- Skeleton Bowman -->
+		<npc id="20054" count="1" respawnTime="3sec" /> <!-- Ruin Spartoi -->
+		<npc id="20060" count="1" respawnTime="3sec" /> <!-- Raging Spartoi -->
+	</spawn>
 	<spawn name="18_21">
 		<group>
-			<npc id="20051" x="-43208" y="119144" z="-3536" heading="32932" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20051" x="-43461" y="118326" z="-3559" heading="47198" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20051" x="-42825" y="118399" z="-3560" heading="1727" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20051" x="-42840" y="118936" z="-3563" heading="17538" respawnTime="60sec" /> <!-- Skeleton Bowman -->
@@ -15,23 +659,14 @@
 			<npc id="20051" x="-44104" y="117160" z="-3567" heading="46393" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-44104" y="117160" z="-3567" heading="46393" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-44104" y="117160" z="-3567" heading="46393" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-44296" y="116568" z="-3567" heading="46214" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-44296" y="116568" z="-3567" heading="46214" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-44296" y="116568" z="-3567" heading="46214" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-43728" y="116379" z="-3564" heading="63025" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-43592" y="116344" z="-3562" heading="63025" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-43592" y="116344" z="-3562" heading="63025" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-43364" y="116727" z="-3560" heading="10610" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-43311" y="116811" z="-3559" heading="10610" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-43304" y="116824" z="-3559" heading="10610" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-43528" y="118280" z="-3561" heading="15760" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-43528" y="118280" z="-3561" heading="15760" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-45080" y="115784" z="-3622" heading="28999" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-45080" y="115784" z="-3622" heading="28999" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-45080" y="115784" z="-3622" heading="28999" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-45272" y="116424" z="-3559" heading="19167" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-45272" y="116424" z="-3559" heading="19167" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-45272" y="116424" z="-3559" heading="19167" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-45318" y="116964" z="-3559" heading="16683" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-45320" y="117080" z="-3559" heading="16683" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-45320" y="117080" z="-3559" heading="16683" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -43,34 +678,18 @@
 			<npc id="20060" x="-45118" y="118390" z="-3561" heading="15652" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-45603" y="118462" z="-3544" heading="33457" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-45702" y="118458" z="-3540" heading="33457" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-45768" y="118456" z="-3538" heading="33457" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-45943" y="118279" z="-3535" heading="40959" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-46013" y="118209" z="-3534" heading="40959" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-46048" y="118174" z="-3533" heading="40959" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-46391" y="118092" z="-3512" heading="35442" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-46472" y="118072" z="-3506" heading="35442" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-46472" y="118072" z="-3506" heading="35442" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-46295" y="117608" z="-3551" heading="52001" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-46282" y="117561" z="-3554" heading="52001" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-46264" y="117496" z="-3561" heading="52001" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-46360" y="117176" z="-3566" heading="44752" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-46360" y="117176" z="-3566" heading="44752" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-46360" y="117176" z="-3566" heading="44752" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-46372" y="116878" z="-3565" heading="48544" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-46375" y="116828" z="-3565" heading="48544" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-46378" y="116779" z="-3564" heading="48544" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-46724" y="116467" z="-3562" heading="35822" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-46771" y="116452" z="-3562" heading="35822" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-46819" y="116438" z="-3561" heading="35822" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-47207" y="116331" z="-3560" heading="35410" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-47303" y="116307" z="-3560" heading="35410" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-47399" y="116283" z="-3561" heading="35410" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-47939" y="116143" z="-3578" heading="34483" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-47939" y="116143" z="-3578" heading="34483" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-47992" y="116136" z="-3582" heading="34483" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-47941" y="115847" z="-3612" heading="48803" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-47942" y="115798" z="-3619" heading="48803" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-47942" y="115749" z="-3626" heading="48803" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-47922" y="115325" z="-3656" heading="49510" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-47920" y="115275" z="-3659" heading="49510" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-47918" y="115226" z="-3662" heading="49510" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -82,34 +701,19 @@
 			<npc id="20060" x="-48806" y="114806" z="-3675" heading="34709" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-49281" y="114585" z="-3654" heading="37041" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-49326" y="114565" z="-3650" heading="37041" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-49372" y="114546" z="-3646" heading="37041" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-49722" y="114640" z="-3610" heading="24875" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-49758" y="114674" z="-3605" heading="24875" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-49816" y="114728" z="-3598" heading="24875" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-50215" y="114414" z="-3577" heading="38079" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-50215" y="114414" z="-3577" heading="38079" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-50302" y="114366" z="-3576" heading="38079" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-50546" y="113823" z="-3574" heading="49523" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-50546" y="113823" z="-3574" heading="49523" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-50545" y="113774" z="-3575" heading="49523" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-51008" y="113625" z="-3581" heading="29412" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-51008" y="113625" z="-3581" heading="29412" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-51102" y="113657" z="-3580" heading="29412" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-50735" y="112937" z="-3580" heading="51707" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-50723" y="112889" z="-3580" heading="51707" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-50710" y="112841" z="-3580" heading="51707" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-50128" y="112522" z="-3588" heading="63346" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-50128" y="112522" z="-3588" heading="63346" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-50040" y="112504" z="-3594" heading="63346" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-49493" y="112741" z="-3580" heading="4456" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-49493" y="112741" z="-3580" heading="4456" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-49448" y="112762" z="-3580" heading="4456" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-49432" y="111768" z="-3568" heading="47922" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-49432" y="111768" z="-3568" heading="47922" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-49432" y="111768" z="-3568" heading="47922" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-48635" y="111302" z="-3579" heading="63552" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-48635" y="111302" z="-3579" heading="63552" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-48586" y="111292" z="-3579" heading="63552" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-48280" y="111784" z="-3579" heading="13894" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-48280" y="111784" z="-3579" heading="13894" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-48280" y="111784" z="-3579" heading="13894" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -119,32 +723,19 @@
 			<npc id="20054" x="-47048" y="111849" z="-3699" heading="7186" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-47048" y="111849" z="-3699" heading="7186" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-47011" y="111880" z="-3710" heading="7186" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-46496" y="112006" z="-3794" heading="63535" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-46496" y="112006" z="-3794" heading="63535" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-46448" y="111996" z="-3797" heading="63535" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-45935" y="112331" z="-3814" heading="8872" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-45935" y="112331" z="-3814" heading="8872" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-45903" y="112369" z="-3814" heading="8872" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-45845" y="113293" z="-3765" heading="17203" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-45848" y="113320" z="-3763" heading="17203" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-45848" y="113320" z="-3763" heading="17203" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-45249" y="113086" z="-3806" heading="61767" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-45249" y="113086" z="-3806" heading="61767" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-45203" y="113068" z="-3811" heading="61767" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-44856" y="112492" z="-3805" heading="58750" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-44856" y="112492" z="-3805" heading="58750" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-44817" y="112463" z="-3811" heading="58750" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-45058" y="111723" z="-3814" heading="42297" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-45058" y="111723" z="-3814" heading="42297" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-45089" y="111685" z="-3813" heading="42297" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20062" x="-45211" y="111529" z="-3811" heading="42297" respawnTime="60sec" /> <!-- Tumran Bugbear -->
 			<npc id="20054" x="-45497" y="111039" z="-3807" heading="44685" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-45557" y="110903" z="-3809" heading="44685" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-45592" y="110824" z="-3813" heading="44685" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20062" x="-45592" y="110824" z="-3813" heading="44685" respawnTime="60sec" /> <!-- Tumran Bugbear -->
-			<npc id="20051" x="-44941" y="110509" z="-3809" heading="58811" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-44901" y="110480" z="-3810" heading="58811" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-44861" y="110451" z="-3811" heading="58811" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-44639" y="110934" z="-3810" heading="12928" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-44639" y="110934" z="-3810" heading="12928" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-44623" y="110981" z="-3810" heading="12928" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -154,25 +745,15 @@
 			<npc id="20054" x="-44058" y="112005" z="-3814" heading="17267" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-44062" y="112054" z="-3814" heading="17267" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-44065" y="112104" z="-3814" heading="17267" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-43208" y="112536" z="-3541" heading="6809" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-43208" y="112536" z="-3541" heading="6809" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-43208" y="112536" z="-3541" heading="6809" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-42957" y="112900" z="-3530" heading="11282" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-42934" y="112944" z="-3529" heading="11282" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-42840" y="113128" z="-3527" heading="11282" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20054" x="-42552" y="113240" z="-3527" heading="3764" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-42552" y="113240" z="-3527" heading="3764" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-42552" y="113240" z="-3527" heading="3764" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-42481" y="114026" z="-3527" heading="14890" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-42467" y="114124" z="-3527" heading="14890" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-42917" y="114072" z="-3521" heading="38269" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-42917" y="114072" z="-3521" heading="38269" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-42960" y="114047" z="-3520" heading="38269" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-42904" y="114520" z="-3520" heading="16602" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-42904" y="114520" z="-3520" heading="16602" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-42904" y="114520" z="-3520" heading="16602" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20060" x="-42944" y="115111" z="-3520" heading="16974" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-42947" y="115161" z="-3521" heading="16974" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-42968" y="115480" z="-3532" heading="16974" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20054" x="-43725" y="114856" z="-3524" heading="41275" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-43725" y="114856" z="-3524" heading="41275" respawnTime="60sec" /> <!-- Skeleton Bowman -->
@@ -191,24 +772,15 @@
 			<npc id="20054" x="-46678" y="115167" z="-3632" heading="38573" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-46720" y="115141" z="-3638" heading="38573" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-46762" y="115116" z="-3644" heading="38573" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-46868" y="114690" z="-3670" heading="49804" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-46868" y="114690" z="-3670" heading="49804" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-46862" y="114591" z="-3672" heading="49804" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-47334" y="114348" z="-3672" heading="42549" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-47363" y="114307" z="-3672" heading="42549" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-47391" y="114267" z="-3672" heading="42549" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-47878" y="113984" z="-3668" heading="33728" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-47927" y="113980" z="-3667" heading="33728" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-47977" y="113976" z="-3665" heading="33728" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-48199" y="113140" z="-3589" heading="53204" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-48199" y="113140" z="-3589" heading="53204" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-48179" y="113094" z="-3589" heading="53204" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-50186" y="110620" z="-3579" heading="51804" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-50173" y="110572" z="-3579" heading="51804" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-50161" y="110524" z="-3579" heading="51804" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-50587" y="110756" z="-3579" heading="20929" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-50608" y="110801" z="-3579" heading="20929" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-50629" y="110846" z="-3579" heading="20929" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-51160" y="110732" z="-3577" heading="39246" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-51160" y="110732" z="-3577" heading="39246" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-51241" y="110674" z="-3577" heading="39246" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -218,15 +790,10 @@
 			<npc id="20054" x="-52150" y="110121" z="-3579" heading="42353" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-52150" y="110121" z="-3579" heading="42353" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-52210" y="110042" z="-3579" heading="42353" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-53091" y="109587" z="-3579" heading="32016" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-53141" y="109590" z="-3579" heading="32016" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-53160" y="109592" z="-3579" heading="32016" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-53482" y="109964" z="-3579" heading="23320" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-53512" y="110003" z="-3579" heading="23320" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-53543" y="110042" z="-3580" heading="23320" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-53791" y="111293" z="-3581" heading="11346" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-53768" y="111337" z="-3581" heading="11346" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-53752" y="111368" z="-3583" heading="11346" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20926" x="-54447" y="112480" z="-3266" heading="3968" respawnTime="60sec" /> <!-- Arachnid Predator -->
 			<npc id="20926" x="-54232" y="112661" z="-3279" heading="10745" respawnTime="60sec" /> <!-- Arachnid Predator -->
 			<npc id="20926" x="-54084" y="112918" z="-3287" heading="11590" respawnTime="60sec" /> <!-- Arachnid Predator -->
@@ -340,44 +907,24 @@
 			<npc id="20926" x="-54189" y="119922" z="-2906" heading="42509" respawnTime="60sec" /> <!-- Arachnid Predator -->
 			<npc id="20064" x="-46887" y="115091" z="-3659" heading="56622" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-46367" y="114919" z="-3677" heading="62884" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20051" x="-45960" y="114808" z="-3678" heading="62884" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-45960" y="114808" z="-3678" heading="62884" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-45960" y="114808" z="-3678" heading="62884" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20064" x="-45843" y="114900" z="-3676" heading="6960" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-45385" y="115531" z="-3620" heading="11102" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-45295" y="116300" z="-3568" heading="19360" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-45377" y="117221" z="-3559" heading="13657" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-45874" y="117937" z="-3550" heading="23697" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-46264" y="117418" z="-3558" heading="43555" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-46794" y="116836" z="-3554" heading="40354" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-47522" y="116113" z="-3576" heading="39665" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-48417" y="114909" z="-3672" heading="40556" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-49072" y="114554" z="-3675" heading="37989" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-49720" y="114504" z="-3592" heading="33713" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-50231" y="114349" z="-3580" heading="41503" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-50664" y="113841" z="-3579" heading="41751" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-51071" y="113381" z="-3567" heading="41407" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-50984" y="112728" z="-3579" heading="51570" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-50296" y="112456" z="-3596" heading="61013" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20051" x="-51686" y="111731" z="-3596" heading="38793" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-51704" y="111720" z="-3598" heading="38793" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-51704" y="111720" z="-3598" heading="38793" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-52057" y="111081" z="-3589" heading="38427" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-52057" y="111081" z="-3589" heading="38427" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-52100" y="111055" z="-3588" heading="38427" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-52594" y="110962" z="-3585" heading="30388" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-52594" y="110962" z="-3585" heading="30388" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-52642" y="110974" z="-3585" heading="30388" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-52680" y="110984" z="-3585" heading="30388" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-53389" y="110768" z="-3584" heading="20717" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-53389" y="110768" z="-3584" heading="20717" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20064" x="-52518" y="110881" z="-3582" heading="10660" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-51993" y="111272" z="-3591" heading="5411" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-51611" y="111681" z="-3597" heading="6743" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-49304" y="111704" z="-3568" heading="29941" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20060" x="-48283" y="110127" z="-3579" heading="53291" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-48283" y="110127" z="-3579" heading="53291" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20054" x="-48280" y="110120" z="-3579" heading="53291" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-49009" y="109830" z="-3573" heading="36132" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-49009" y="109830" z="-3573" heading="36132" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20060" x="-49056" y="109814" z="-3573" heading="36132" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -400,40 +947,22 @@
 			<npc id="20060" x="-51190" y="108333" z="-3720" heading="44916" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-51190" y="108333" z="-3720" heading="44916" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-51230" y="108242" z="-3720" heading="44916" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-51721" y="108619" z="-3725" heading="23751" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-51752" y="108657" z="-3725" heading="23751" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-51783" y="108695" z="-3727" heading="23751" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-52520" y="108584" z="-3728" heading="38327" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-52520" y="108584" z="-3728" heading="38327" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-52520" y="108584" z="-3728" heading="38327" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20054" x="-53877" y="107917" z="-3732" heading="47935" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-53877" y="107917" z="-3732" heading="47935" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-53884" y="107868" z="-3731" heading="47935" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20054" x="-54337" y="107367" z="-3721" heading="35689" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-54337" y="107367" z="-3721" heading="35689" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-54384" y="107353" z="-3722" heading="35689" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-54836" y="107802" z="-3741" heading="12509" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-54818" y="107848" z="-3741" heading="12509" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20054" x="-54658" y="108211" z="-3736" heading="11776" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20051" x="-54658" y="108211" z="-3736" heading="11776" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-54616" y="108300" z="-3734" heading="11776" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20060" x="-54417" y="108576" z="-3730" heading="7384" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-54417" y="108576" z="-3730" heading="7384" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20054" x="-54380" y="108609" z="-3729" heading="7384" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20064" x="-54375" y="108870" z="-3728" heading="21792" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-54825" y="108315" z="-3721" heading="39508" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-55237" y="107750" z="-3729" heading="43783" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20054" x="-55334" y="107577" z="-3734" heading="43783" respawnTime="60sec" /> <!-- Ruin Spartoi -->
-			<npc id="20060" x="-55334" y="107577" z="-3734" heading="43783" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20051" x="-55336" y="107576" z="-3735" heading="43783" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20064" x="-54779" y="107200" z="-3728" heading="61481" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20060" x="-51432" y="109528" z="-3725" heading="6016" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20051" x="-51432" y="109528" z="-3725" heading="6016" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20064" x="-51232" y="109804" z="-3700" heading="7342" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-50363" y="110553" z="-3582" heading="7416" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20051" x="-51889" y="112954" z="-3572" heading="30555" respawnTime="60sec" /> <!-- Skeleton Bowman -->
-			<npc id="20060" x="-51986" y="112975" z="-3572" heading="30555" respawnTime="60sec" /> <!-- Raging Spartoi -->
-			<npc id="20054" x="-52180" y="113017" z="-3575" heading="30555" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20054" x="-52369" y="112398" z="-3581" heading="48587" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-52369" y="112398" z="-3581" heading="48587" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-52376" y="112312" z="-3583" heading="48587" respawnTime="60sec" /> <!-- Raging Spartoi -->
@@ -442,8 +971,6 @@
 			<npc id="20060" x="-52984" y="111977" z="-3583" heading="41561" respawnTime="60sec" /> <!-- Raging Spartoi -->
 			<npc id="20064" x="-53797" y="111251" z="-3582" heading="35094" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20064" x="-53011" y="111857" z="-3581" heading="6545" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-52564" y="112496" z="-3580" heading="11593" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
-			<npc id="20064" x="-51930" y="112980" z="-3575" heading="6575" respawnTime="60sec" /> <!-- Tumran Bugbear Warrior -->
 			<npc id="20054" x="-49167" y="113724" z="-3580" heading="1922" respawnTime="60sec" /> <!-- Ruin Spartoi -->
 			<npc id="20051" x="-49167" y="113724" z="-3580" heading="1922" respawnTime="60sec" /> <!-- Skeleton Bowman -->
 			<npc id="20060" x="-49118" y="113734" z="-3579" heading="1922" respawnTime="60sec" /> <!-- Raging Spartoi -->

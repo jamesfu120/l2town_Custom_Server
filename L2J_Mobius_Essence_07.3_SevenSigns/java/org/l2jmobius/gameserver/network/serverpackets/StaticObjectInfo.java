@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet sent to the client containing information about a {@code StaticObject}.<br>
+ * It is used to synchronize the state and properties of static world objects with the game client.
  * @author KenM
  */
 public class StaticObjectInfo extends ServerPacket
@@ -39,6 +41,12 @@ public class StaticObjectInfo extends ServerPacket
 	private final boolean _showHp;
 	private final int _damageGrade;
 	
+	/**
+	 * Creates a new {@code StaticObjectInfo} packet from a {@code StaticObject}.<br>
+	 * This constructor initializes the packet with default values.<br>
+	 * It extracts the ID and mesh index from the provided object.
+	 * @param staticObject The {@code StaticObject} to use for initialization.
+	 */
 	public StaticObjectInfo(StaticObject staticObject)
 	{
 		_staticObjectId = staticObject.getId();
@@ -54,6 +62,13 @@ public class StaticObjectInfo extends ServerPacket
 		_damageGrade = 0;
 	}
 	
+	/**
+	 * Creates a new {@code StaticObjectInfo} packet from a {@code Door}.<br>
+	 * This constructor sets the object type to 1.<br>
+	 * It determines if the object is targetable based on both the door and the provided boolean.
+	 * @param door The {@code Door} instance used to populate the packet data.
+	 * @param targetable A boolean value that can be used to override or combine with the door's targetable status.
+	 */
 	public StaticObjectInfo(Door door, boolean targetable)
 	{
 		_staticObjectId = door.getId();

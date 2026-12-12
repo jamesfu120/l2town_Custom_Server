@@ -313,7 +313,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -432,10 +432,10 @@
 			<value level="2">44</value>
 			<value level="3">48</value>
 			<value level="4">52</value>
-			<value level="5">54</value>
+			<value level="5">53</value>
 			<value level="6">55</value>
 			<value level="7">56</value>
-			<value level="8">58</value>
+			<value level="8">57</value>
 			<value level="9">58</value>
 			<value level="10">58</value>
 			<value level="11">59</value>
@@ -443,20 +443,20 @@
 			<value level="13">60</value>
 			<value level="14">60</value>
 			<value level="15">60</value>
-			<value level="16">62</value>
-			<value level="17">62</value>
-			<value level="18">62</value>
-			<value level="19">62</value>
+			<value level="16">61</value>
+			<value level="17">61</value>
+			<value level="18">61</value>
+			<value level="19">61</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">10</value>
 			<value level="2">11</value>
 			<value level="3">12</value>
 			<value level="4">13</value>
-			<value level="5">13</value>
+			<value level="5">14</value>
 			<value level="6">14</value>
 			<value level="7">14</value>
-			<value level="8">14</value>
+			<value level="8">15</value>
 			<value level="9">15</value>
 			<value level="10">15</value>
 			<value level="11">15</value>
@@ -464,13 +464,13 @@
 			<value level="13">15</value>
 			<value level="14">15</value>
 			<value level="15">15</value>
-			<value level="16">15</value>
-			<value level="17">15</value>
-			<value level="18">15</value>
-			<value level="19">15</value>
+			<value level="16">16</value>
+			<value level="17">16</value>
+			<value level="18">16</value>
+			<value level="19">16</value>
 		</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -1319,7 +1319,7 @@
 		<magicLevel>77</magicLevel>
 		<mpConsume>78</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="6264" toLevel="1" name="Golem Boom">
 		<icon>icon.skill0000</icon>
@@ -1334,6 +1334,11 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
 		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>5627</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="6265" toLevel="1" name="Smokescreen">
 		<icon>icon.skill0000</icon>
@@ -1370,7 +1375,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<mpConsume>82</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="6267" toLevel="1" name="Soul Sucking">
 		<!-- Drains HP of the target for yourself. -->
@@ -1436,11 +1441,11 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>94</mpConsume>
-		<mpInitialConsume>23</mpInitialConsume>
+		<mpConsume>93</mpConsume>
+		<mpInitialConsume>24</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6270" toLevel="1" name="Poison Gas">
 		<!-- none. Inflicted status: Infection (Bleed, Poison). -->
@@ -1453,7 +1458,7 @@
 		<hitCancelTime>0</hitCancelTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6271" toLevel="5" name="Grima Power Up">
 		<!-- Level 1: P. Atk. +10%. -->
@@ -1512,7 +1517,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6274" toLevel="1" name="Eternal Blizzard">
 		<icon>icon.skill6274</icon>

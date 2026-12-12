@@ -54,18 +54,23 @@ import org.l2jmobius.loginserver.enums.LoginFailReason;
 import org.l2jmobius.loginserver.enums.LoginResult;
 import org.l2jmobius.loginserver.network.LoginClient;
 
+/**
+ * Handles user authentication and session management between the login server and game servers.
+ * @author Mobius
+ */
 public class LoginController
 {
 	protected static final Logger LOGGER = Logger.getLogger(LoginController.class.getName());
 	
 	// SQL Queries.
-	private static final String USER_INFO_SELECT = "SELECT login, password, IF(? > value OR value IS NULL, accessLevel, -1) AS accessLevel, lastServer FROM accounts LEFT JOIN (account_data) ON (account_data.account_name=accounts.login AND account_data.var=\"ban_temp\") WHERE login=?";
+	private static final String USER_INFO_SELECT = "SELECT login, password, IF(CAST(? AS UNSIGNED) > CAST(value AS UNSIGNED) OR value IS NULL, accessLevel, -1) AS accessLevel, lastServer FROM accounts LEFT JOIN (account_data) ON (account_data.account_name=accounts.login AND account_data.var=\"ban_temp\") WHERE login=?";
 	private static final String AUTOCREATE_ACCOUNTS_INSERT = "INSERT INTO accounts (login, password, lastactive, accessLevel, lastIP) values (?, ?, ?, ?, ?)";
 	private static final String ACCOUNT_INFO_UPDATE = "UPDATE accounts SET lastactive = ?, lastIP = ? WHERE login = ?";
 	private static final String ACCOUNT_LAST_SERVER_UPDATE = "UPDATE accounts SET lastServer = ? WHERE login = ?";
 	private static final String ACCOUNT_ACCESS_LEVEL_UPDATE = "UPDATE accounts SET accessLevel = ? WHERE login = ?";
 	private static final String ACCOUNT_IPS_UPDATE = "UPDATE accounts SET pcIp = ?, hop1 = ?, hop2 = ?, hop3 = ?, hop4 = ? WHERE login = ?";
 	private static final String ACCOUNT_IPAUTH_SELECT = "SELECT * FROM accounts_ipauth WHERE login = ?";
+	private static final String DELETE_EXPIRED_BAN = "DELETE FROM account_data WHERE account_name=? AND var='ban_temp' AND CAST(value AS UNSIGNED) <= CAST(? AS UNSIGNED)";
 	
 	/** Time before kicking the client if he didn't logged yet */
 	public static final int LOGIN_TIMEOUT = 5 * 60 * 1000; // 5 minutes.
@@ -82,6 +87,10 @@ public class LoginController
 	
 	private static LoginController INSTANCE;
 	
+	/**
+	 * Generates RSA key pairs and Blowfish keys, then schedules the timed-out client purge task.
+	 * @throws GeneralSecurityException if security key generation fails
+	 */
 	private LoginController() throws GeneralSecurityException
 	{
 		LOGGER.info("Loading LoginController...");
@@ -109,10 +118,9 @@ public class LoginController
 	}
 	
 	/**
-	 * This is mostly to force the initialization of the Crypto Implementation, avoiding it being done on runtime when its first needed.<br>
-	 * In short it avoids the worst-case execution time on runtime by doing it on loading.
-	 * @param key Any private RSA Key just for testing purposes.
-	 * @throws GeneralSecurityException if a underlying exception was thrown by the Cipher
+	 * Tests the {@code RSA/ECB/nopadding} cipher in decrypt mode to avoid worst-case execution.
+	 * @param key the {@code RSAPrivateKey} used to initialize the cipher
+	 * @throws GeneralSecurityException if cipher initialization fails
 	 */
 	private void testCipher(RSAPrivateKey key) throws GeneralSecurityException
 	{
@@ -121,6 +129,9 @@ public class LoginController
 		rsaCipher.init(Cipher.DECRYPT_MODE, key);
 	}
 	
+	/**
+	 * Populates the internal Blowfish key array with random bytes.
+	 */
 	private void generateBlowFishKeys()
 	{
 		_blowfishKeys = new byte[BLOWFISH_KEYS][16];
@@ -137,13 +148,20 @@ public class LoginController
 	}
 	
 	/**
-	 * @return Returns a random key.
+	 * Returns a random Blowfish key from the internal pool.
+	 * @return a {@code byte[]} containing the selected Blowfish key
 	 */
 	public byte[] getBlowfishKey()
 	{
 		return _blowfishKeys[(int) (Math.random() * BLOWFISH_KEYS)];
 	}
 	
+	/**
+	 * Creates a session key for the account and registers the client in the active list.
+	 * @param account the account identifier
+	 * @param client the connecting {@code LoginClient}
+	 * @return the new {@code SessionKey} assigned to the session
+	 */
 	public SessionKey assignSessionKeyToClient(String account, LoginClient client)
 	{
 		final SessionKey key = new SessionKey(Rnd.nextInt(), Rnd.nextInt(), Rnd.nextInt(), Rnd.nextInt());
@@ -151,6 +169,10 @@ public class LoginController
 		return key;
 	}
 	
+	/**
+	 * Removes the authenticated client for the given account, ignoring a {@code null} account.
+	 * @param account the account identifier to remove
+	 */
 	public void removeAuthedLoginClient(String account)
 	{
 		if (account == null)
@@ -161,16 +183,41 @@ public class LoginController
 		_loginServerClients.remove(account);
 	}
 	
+	/**
+	 * Returns the authenticated {@code LoginClient} for the given account.
+	 * @param account the account identifier
+	 * @return the {@code LoginClient} if found, {@code null} otherwise
+	 */
 	public LoginClient getAuthedClient(String account)
 	{
 		return _loginServerClients.get(account);
 	}
 	
+	/**
+	 * Returns the number of authenticated login clients currently tracked by the controller.
+	 * @return the authenticated login client count
+	 */
+	public int getAuthenticatedClientCount()
+	{
+		return _loginServerClients.size();
+	}
+	
+	/**
+	 * Retrieves account info for the given credentials with auto-creation enabled.
+	 * @param clientAddr the connecting client IP address
+	 * @param login the account login name
+	 * @param password the supplied password
+	 * @return the {@code AccountInfo} for the account, or {@code null} if authentication fails
+	 */
 	public AccountInfo retriveAccountInfo(String clientAddr, String login, String password)
 	{
 		return retriveAccountInfo(clientAddr, login, password, true);
 	}
 	
+	/**
+	 * Increments the failed login count for the address and bans it once the limit is reached.
+	 * @param addr the client IP address attempting to log in
+	 */
 	private void recordFailedLoginAttemp(String addr)
 	{
 		// We need to synchronize this!
@@ -201,6 +248,10 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Clears the recorded failed login attempts for the given address.
+	 * @param clientAddr the client IP address to clear
+	 */
 	private void clearFailedLoginAttemps(String clientAddr)
 	{
 		synchronized (_failedLoginAttemps)
@@ -209,8 +260,23 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Validates credentials, clears expired bans, optionally auto-creates the account, and records failures.
+	 * @param clientAddr the connecting client IP address
+	 * @param login the account login name
+	 * @param password the plain text password
+	 * @param autoCreateIfEnabled whether to create the account if it does not exist
+	 * @return the {@code AccountInfo} if successful, or {@code null} if authentication fails
+	 */
 	private AccountInfo retriveAccountInfo(String clientAddr, String login, String password, boolean autoCreateIfEnabled)
 	{
+		// A field of nothing but spaces trims to empty, which would otherwise be hashed and auto created as an account.
+		if (login.isEmpty() || password.isEmpty())
+		{
+			recordFailedLoginAttemp(clientAddr);
+			return null;
+		}
+		
 		try
 		{
 			final MessageDigest md = MessageDigest.getInstance("SHA");
@@ -220,13 +286,23 @@ public class LoginController
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement ps = con.prepareStatement(USER_INFO_SELECT))
 			{
-				ps.setString(1, Long.toString(System.currentTimeMillis()));
+				final long currentTime = System.currentTimeMillis();
+				ps.setString(1, Long.toString(currentTime));
 				ps.setString(2, login);
 				try (ResultSet rset = ps.executeQuery())
 				{
 					if (rset.next())
 					{
 						final AccountInfo info = new AccountInfo(rset.getString("login"), rset.getString("password"), rset.getInt("accessLevel"), rset.getInt("lastServer"));
+						
+						// Clean up any expired ban_temp rows so they don't persist after the ban period ends.
+						try (PreparedStatement psDel = con.prepareStatement(DELETE_EXPIRED_BAN))
+						{
+							psDel.setString(1, login);
+							psDel.setString(2, Long.toString(currentTime));
+							psDel.executeUpdate();
+						}
+						
 						if (!info.checkPassHash(hashBase64))
 						{
 							// Wrong password.
@@ -273,6 +349,13 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Authenticates the account and verifies it is not banned or already logged in on a login or game server.
+	 * @param client the connecting {@code LoginClient}
+	 * @param address the client IP address
+	 * @param info the {@code AccountInfo} with user credentials and data
+	 * @return a {@code LoginResult} indicating the authentication outcome
+	 */
 	public LoginResult tryCheckinAccount(LoginClient client, String address, AccountInfo info)
 	{
 		if (info.getAccessLevel() < 0)
@@ -287,11 +370,12 @@ public class LoginController
 		{
 			// Login was successful, verify presence on Gameservers.
 			ret = LoginResult.ALREADY_ON_GS;
-			if (!isAccountInAnyGameServer(info.getLogin()))
+			final String login = info.getLogin();
+			if (!isAccountInAnyGameServer(login))
 			{
 				// Account is not on any GS verify LS itself.
 				ret = LoginResult.ALREADY_ON_LS;
-				if (_loginServerClients.putIfAbsent(info.getLogin(), client) == null)
+				if (_loginServerClients.putIfAbsent(login, client) == null)
 				{
 					ret = LoginResult.AUTH_SUCCESS;
 				}
@@ -302,22 +386,27 @@ public class LoginController
 	}
 	
 	/**
-	 * Adds the address to the ban list of the login server, with the given duration.
-	 * @param address The Address to be banned.
-	 * @param duration is milliseconds
+	 * Bans the given IP address for the specified duration, or permanently when the duration is not positive.
+	 * @param address the IP address to ban
+	 * @param duration the time in milliseconds until the ban expires
 	 */
 	public void addBanForAddress(String address, long duration)
 	{
 		if (duration > 0)
 		{
-			_bannedIps.putIfAbsent(address, System.currentTimeMillis() + duration);
+			_bannedIps.put(address, System.currentTimeMillis() + duration);
 		}
 		else // Permanent ban.
 		{
-			_bannedIps.putIfAbsent(address, Long.MAX_VALUE);
+			_bannedIps.put(address, Long.MAX_VALUE);
 		}
 	}
 	
+	/**
+	 * Checks whether the IP address or one of its subnets is banned, removing the entry when expired.
+	 * @param address the IP address to check
+	 * @return {@code true} if the address is banned, {@code false} otherwise
+	 */
 	public boolean isBannedAddress(String address)
 	{
 		final String[] parts = address.split("\\.");
@@ -352,21 +441,30 @@ public class LoginController
 		return false;
 	}
 	
+	/**
+	 * Returns the current banned IP addresses mapped to their expiry timestamps.
+	 * @return a {@code Map<String,Long>} of IP addresses to ban expiry values
+	 */
 	public Map<String, Long> getBannedIps()
 	{
 		return _bannedIps;
 	}
 	
 	/**
-	 * Remove the specified address from the ban list
-	 * @param address The address to be removed from the ban list
-	 * @return true if the ban was removed, false if there was no ban for this ip
+	 * Removes the given IP address from the ban list.
+	 * @param address the IP address to remove from the ban list
+	 * @return {@code true} if the address was removed, {@code false} otherwise
 	 */
 	public boolean removeBanForAddress(String address)
 	{
 		return _bannedIps.remove(address) != null;
 	}
 	
+	/**
+	 * Returns the session key of the active client for the given account.
+	 * @param account the account identifier to look up
+	 * @return the {@code SessionKey} if a client is found, {@code null} otherwise
+	 */
 	public SessionKey getKeyForAccount(String account)
 	{
 		final LoginClient client = _loginServerClients.get(account);
@@ -378,6 +476,11 @@ public class LoginController
 		return null;
 	}
 	
+	/**
+	 * Checks whether the account is logged into any registered game server.
+	 * @param account the account identifier to check
+	 * @return {@code true} if the account is found on any server, {@code false} otherwise
+	 */
 	public boolean isAccountInAnyGameServer(String account)
 	{
 		final Collection<GameServerInfo> serverList = GameServerTable.getInstance().getRegisteredGameServers().values();
@@ -393,6 +496,11 @@ public class LoginController
 		return false;
 	}
 	
+	/**
+	 * Finds the game server on which the account is currently logged in.
+	 * @param account the account login name to search for
+	 * @return the matching {@code GameServerInfo}, or {@code null} if not found
+	 */
 	public GameServerInfo getAccountOnGameServer(String account)
 	{
 		final Collection<GameServerInfo> serverList = GameServerTable.getInstance().getRegisteredGameServers().values();
@@ -408,6 +516,10 @@ public class LoginController
 		return null;
 	}
 	
+	/**
+	 * Requests the account characters from every authenticated game server.
+	 * @param account the account identifier
+	 */
 	public void getCharactersOnAccount(String account)
 	{
 		for (GameServerInfo gsi : GameServerTable.getInstance().getRegisteredGameServers().values())
@@ -419,6 +531,12 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Checks server status and capacity for the client, updating the last used server on success.
+	 * @param client the connecting {@code LoginClient}
+	 * @param serverId the target game server identifier
+	 * @return {@code true} if login is allowed, {@code false} otherwise
+	 */
 	public boolean isLoginPossible(LoginClient client, int serverId)
 	{
 		final GameServerInfo gsi = GameServerTable.getInstance().getRegisteredGameServerById(serverId);
@@ -446,6 +564,11 @@ public class LoginController
 		return false;
 	}
 	
+	/**
+	 * Updates the access level of the given account in the database.
+	 * @param account the account identifier to update
+	 * @param banLevel the new access level or ban value
+	 */
 	public void setAccountAccessLevel(String account, int banLevel)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -461,6 +584,15 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Saves the player IP address and first four network hops for the account in the database.
+	 * @param account the account identifier
+	 * @param pcIp the public IP address of the player computer
+	 * @param hop1 the first network hop
+	 * @param hop2 the second network hop
+	 * @param hop3 the third network hop
+	 * @param hop4 the fourth network hop
+	 */
 	public void setAccountLastTracert(String account, String pcIp, String hop1, String hop2, String hop3, String hop4)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -480,6 +612,13 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Updates the character count and deletion times for the account on the given game server.
+	 * @param account the account identifier
+	 * @param charsNum the number of characters on this account
+	 * @param timeToDel timestamps for characters scheduled for deletion
+	 * @param serverId the target game server identifier
+	 */
 	public void setCharactersOnServer(String account, int charsNum, long[] timeToDel, int serverId)
 	{
 		final LoginClient client = _loginServerClients.get(account);
@@ -500,8 +639,8 @@ public class LoginController
 	}
 	
 	/**
-	 * This method returns one of the cached {@link ScrambledKeyPair ScrambledKeyPairs} for communication with Login Clients.
-	 * @return a scrambled keypair
+	 * Returns a random RSA key pair from the internal collection.
+	 * @return the selected {@code ScrambledKeyPair}
 	 */
 	public ScrambledKeyPair getScrambledRSAKeyPair()
 	{
@@ -509,10 +648,11 @@ public class LoginController
 	}
 	
 	/**
-	 * @param client the client
-	 * @param address client host address
-	 * @param info the account info to checkin
-	 * @return true when ok to checkin, false otherwise
+	 * Validates the client address against the account IP whitelist and blacklist, updating access level and last server on success.
+	 * @param client the connecting {@code LoginClient}
+	 * @param address the client IP address
+	 * @param info the {@code AccountInfo} with account details
+	 * @return {@code true} if the checkin succeeds, {@code false} otherwise
 	 */
 	public boolean canCheckin(LoginClient client, String address, AccountInfo info)
 	{
@@ -550,15 +690,17 @@ public class LoginController
 			}
 			
 			// Check IP.
-			if (!ipWhiteList.isEmpty() || !ipBlackList.isEmpty())
+			final boolean whiteEmpty = ipWhiteList.isEmpty();
+			final boolean blackEmpty = ipBlackList.isEmpty();
+			if (!whiteEmpty || !blackEmpty)
 			{
-				if (!ipWhiteList.isEmpty() && !ipWhiteList.contains(address))
+				if (!whiteEmpty && !ipWhiteList.contains(address))
 				{
 					LOGGER.warning("Account checkin attemp from address(" + address + ") not present on whitelist for account '" + info.getLogin() + "'.");
 					return false;
 				}
 				
-				if (!ipBlackList.isEmpty() && ipBlackList.contains(address))
+				if (!blackEmpty && ipBlackList.contains(address))
 				{
 					LOGGER.warning("Account checkin attemp from address(" + address + ") on blacklist for account '" + info.getLogin() + "'.");
 					return false;
@@ -585,6 +727,11 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Checks whether the string is a valid IPv4 address of four parts between 0 and 255.
+	 * @param ipAddress the string to validate
+	 * @return {@code true} if the string is a valid IP address, {@code false} otherwise
+	 */
 	public boolean isValidIPAddress(String ipAddress)
 	{
 		final String[] parts = ipAddress.split("\\.");
@@ -605,6 +752,9 @@ public class LoginController
 		return true;
 	}
 	
+	/**
+	 * Closes and removes clients that have timed out without joining a game server or have disconnected.
+	 */
 	private void purge()
 	{
 		if (_loginServerClients.isEmpty())
@@ -625,6 +775,10 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Initializes the singleton instance, allowing it to be loaded only once.
+	 * @throws GeneralSecurityException if security key generation fails
+	 */
 	public static void load() throws GeneralSecurityException
 	{
 		synchronized (LoginController.class)
@@ -640,6 +794,10 @@ public class LoginController
 		}
 	}
 	
+	/**
+	 * Returns the singleton {@code LoginController} instance.
+	 * @return the single {@code LoginController} instance
+	 */
 	public static LoginController getInstance()
 	{
 		return INSTANCE;

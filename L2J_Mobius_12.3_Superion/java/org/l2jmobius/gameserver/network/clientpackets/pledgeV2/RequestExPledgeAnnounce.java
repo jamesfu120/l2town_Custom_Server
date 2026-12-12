@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeAnnounce;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeShowInfoUpdate;
 
 /**
+ * This packet is sent by the client to request an announcement regarding a pledge.<br>
+ * It triggers the server to broadcast information about a {@code Clan} or specific pledge status.
  * @author Mobius
  */
 public class RequestExPledgeAnnounce extends ClientPacket

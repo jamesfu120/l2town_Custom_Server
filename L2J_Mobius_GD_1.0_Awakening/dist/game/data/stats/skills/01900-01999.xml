@@ -1,0 +1,1217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
+	<skill id="1901" toLevel="1" name="Aim">
+		<!-- 4 Attributes + 10. -->
+		<icon>icon.skill1901</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceAttribute">
+				<amount>10</amount>
+				<attribute>FIRE</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>10</amount>
+				<attribute>WATER</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>10</amount>
+				<attribute>WIND</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>10</amount>
+				<attribute>EARTH</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1902" toLevel="1" name="Mental Fortress">
+		<!-- Debuff Resistance + 1%. -->
+		<icon>icon.skill1902</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="ResistAbnormalByCategory">
+				<amount>-1</amount>
+				<slot>DEBUFF</slot>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1903" toLevel="1" name="Fitness">
+		<!-- Increases HP Recovery bonus by 1 and MP Recovery bonus by 1. -->
+		<icon>icon.skill1903</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="HpRegen">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MpRegen">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1904" toLevel="1" name="Unbind">
+		<!-- Cancels all debuffs and renders immune for 10 seconds. -->
+		<icon>icon.skill1904</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>
+			<value level="1">10</value>
+		</abnormalTime>
+		<abnormalType>RACE_HUMAN1</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>600000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<targetConditions>
+			<condition name="OpTargetPc" />
+		</targetConditions>
+		<effects>
+			<effect name="CallSkill">
+				<skillId>7002</skillId> <!-- Dispel Debuff -->
+				<skillLevel>1</skillLevel>
+			</effect>
+			<effect name="DebuffBlock" />
+		</effects>
+	</skill>
+	<skill id="1905" toLevel="1" name="Swiftness">
+		<!-- Increases Atk. Spd. by 4, Casting Spd. by 3, and Speed when not in combat by 13. -->
+		<icon>icon.skill1905</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="PhysicalAttackSpeed">
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>3</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Speed">
+				<amount>13</amount>
+				<mode>DIFF</mode>
+				<inCombat>false</inCombat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1906" toLevel="1" name="Blessing of Water">
+		<!-- Increases Water resistance by 20. -->
+		<icon>icon.skill1906</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceAttribute">
+				<amount>20</amount>
+				<attribute>WATER</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1907" toLevel="1" name="Prevision">
+		<!-- For 15 sec., P. Evasion/ M. Evasion + 90, and Speed + 50. -->
+		<icon>icon.skill1907</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>15</abnormalTime>
+		<abnormalType>RACE_ELF1</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>600000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<effects>
+			<effect name="Speed">
+				<amount>50</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalEvasion">
+				<amount>90</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicalEvasion">
+				<amount>90</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1908" toLevel="1" name="Delicacy">
+		<!-- P. Critical Rate + 10 and M. Critical Rate + 10. -->
+		<icon>icon.skill1908</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="CriticalRate">
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1909" toLevel="1" name="Sharpness">
+		<!-- Increases P. Critical Damage and M. Critical Damage by 1%. -->
+		<icon>icon.skill1909</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="CriticalDamage">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalDamage">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1910" toLevel="1" name="Dark Presence">
+		<!-- STR and INT + 1 at night. -->
+		<icon>icon.skill1910</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>STR</stat>
+			</effect>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>INT</stat>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1911" toLevel="1" name="Blessing of Wind">
+		<!-- Increases Wind resistance by 20. -->
+		<icon>icon.skill1911</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceAttribute">
+				<amount>20</amount>
+				<attribute>WIND</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1912" toLevel="1" name="Disparition">
+		<!-- Cancels all your debuffs. For 5 seconds, you cannot be targeted. -->
+		<icon>icon.skill1912</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>
+			<value level="1">5</value>
+		</abnormalTime>
+		<abnormalType>RACE_DARKELF1</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0.2</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>600000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<effects>
+			<effect name="DebuffBlock" />
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>10</max>
+			</effect>
+			<effect name="Untargetable" />
+			<effect name="ResistDispelByCategory">
+				<amount>-80</amount>
+				<slot>BUFF</slot>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1913" toLevel="1" name="Life Siphon">
+		<!-- Absorbs 1% of the damage inflicted as HP. -->
+		<icon>icon.skill1913</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="VampiricAttack">
+				<amount>1</amount>
+				<chance>80</chance>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1914" toLevel="1" name="Savage">
+		<!-- For 60 sec., P. Atk. + 10%, M. Atk. + 20%, Atk. Spd., + 10%, and Casting Spd. + 10%. P. Def. / M. Def. - 10%. -->
+		<icon>icon.skill1914</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>60</abnormalTime>
+		<abnormalType>RACE_ORC1</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0.2</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>600000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>
+					<value level="1">-10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>
+					<value level="1">-10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1915" toLevel="1" name="Blessing of Fire">
+		<!-- Increases Fire resistance by 20. -->
+		<icon>icon.skill1915</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceAttribute">
+				<amount>20</amount>
+				<attribute>FIRE</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1916" toLevel="1" name="Energetic">
+		<!-- HP/MP/CP + 1%. -->
+		<icon>icon.skill1916</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="MaxHp">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1917" toLevel="1" name="Undying Will">
+		<!-- When receiving damage while HP is below 30%, becomes invincible for 5 seconds. 1 time every 5 minutes only. -->
+		<icon>icon.skill1917</icon>
+		<operateType>P</operateType>
+		<excludedFromCheck>true</excludedFromCheck>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="TriggerSkillByDamageReceived">
+				<attackerType>Creature</attackerType>
+				<chance>100</chance>
+				<targetType>SELF</targetType>
+				<minDamage>1</minDamage>
+				<hpPercent>30</hpPercent>
+				<skillId>1918</skillId> <!-- Undying Will -->
+				<skillLevel>1</skillLevel>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1918" toLevel="2" name="Undying Will">
+		<!-- Becomes invincible. -->
+		<icon>icon.skill1917</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>5</abnormalTime>
+		<abnormalType>RACE_ORC2</abnormalType>
+		<abnormalVisualEffect>INVINCIBILITY</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<hitCancelTime>0.2</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>300000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<conditions>
+			<condition name="RemainHpPer">
+				<amount>30</amount>
+				<percentType>LESS</percentType>
+				<affectType>CASTER</affectType>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="DamageBlock">
+				<type>BLOCK_HP</type>
+			</effect>
+			<effect name="DamageBlock">
+				<type>BLOCK_MP</type>
+			</effect>
+			<effect name="DebuffBlock" />
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>10</max>
+			</effect>
+			<effect name="ResistDispelByCategory">
+				<amount>-100</amount>
+				<slot>ALL</slot>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1919" toLevel="1" name="Dexterity">
+		<!-- Skill Cooldown - 1%. -->
+		<icon>icon.skill1919</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="Reuse">
+				<amount>-1</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-1</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-1</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1920" toLevel="1" name="Endurance">
+		<!-- For 5 sec., reflects 50% of received damage to attacker and recovers 460 HP every second. -->
+		<icon>icon.skill1920</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>
+			<value level="1">5</value>
+		</abnormalTime>
+		<abnormalType>RACE_DWAF1</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0.2</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>600000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<effects>
+			<effect name="HealOverTime">
+				<power>460</power>
+				<ticks>1</ticks>
+			</effect>
+			<effect name="DamageShield">
+				<amount>50</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1921" toLevel="1" name="Blessing of Earth">
+		<!-- Increases Earth resistance by 20. -->
+		<icon>icon.skill1921</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceAttribute">
+				<amount>20</amount>
+				<attribute>EARTH</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1922" toLevel="1" name="Earth Tremor">
+		<!-- Knocks Down nearby enemies for 3 sec., and decreases their P. Def./ M. Def. by 50%. -->
+		<icon>icon.skill1922</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>
+			<value level="1">3</value>
+		</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<abnormalVisualEffect>KNOCKDOWN</abnormalVisualEffect>
+		<activateRate>100</activateRate>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>200</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<effectPoint>-2</effectPoint>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0.2</hitCancelTime>
+		<hitTime>200</hitTime>
+		<isDebuff>true</isDebuff>
+		<lvlBonusRate>20</lvlBonusRate>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>300000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<trait>KNOCKDOWN</trait>
+		<effects>
+			<effect name="KnockBack">
+				<distance>50</distance>
+				<speed>400</speed>
+				<knockDown>true</knockDown>
+			</effect>
+			<effect name="DefenceTrait">
+				<DERANGEMENT>100</DERANGEMENT>
+				<SLEEP>100</SLEEP>
+				<HOLD>100</HOLD>
+				<SHOCK>100</SHOCK>
+				<CHANGEBODY>100</CHANGEBODY>
+			</effect>
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1923" toLevel="1" name="Battle Instinct">
+		<!-- Increases PvP damage by 1%. -->
+		<icon>icon.skill1923</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="PvpPhysicalAttackDamageBonus">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1924" toLevel="1" name="Dark Silence">
+		<!-- Increases Dark Attack Resistance by 20. -->
+		<icon>icon.skill1924</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<effects>
+			<effect name="DefenceAttribute">
+				<amount>20</amount>
+				<attribute>DARK</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1925" toLevel="1" name="Soul Protection">
+		<!-- For 60 seconds, blocks debuff attacks 2 times. -->
+		<icon>icon.skill1925</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>60</abnormalTime>
+		<abnormalType>RACE_KAMAEL1</abnormalType>
+		<activateRate>0</activateRate>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<effectPoint>2</effectPoint>
+		<excludedFromCheck>true</excludedFromCheck>
+		<hitCancelTime>0.2</hitCancelTime>
+		<hitTime>200</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<reuseDelay>600000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<effects>
+			<effect name="AbnormalShield">
+				<times>
+					<value level="1">2</value>
+				</times>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">0</value>
+				</amount>
+				<attribute>FIRE</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">0</value>
+				</amount>
+				<attribute>WATER</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">0</value>
+				</amount>
+				<attribute>WIND</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">0</value>
+				</amount>
+				<attribute>EARTH</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">0</value>
+				</amount>
+				<attribute>HOLY</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">0</value>
+				</amount>
+				<attribute>DARK</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1926" toLevel="1" name="Body Reinforcement">
+		<!-- For 5 minutes, transforms into ultimate combat form. -->
+		<icon>icon.skill1926</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>300</abnormalTime>
+		<abnormalType>TRANSFORM</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<coolTime>200</coolTime>
+		<effectPoint>2</effectPoint>
+		<hitTime>2500</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<reuseDelay>3600000</reuseDelay>
+		<specialLevel>-1</specialLevel>
+		<staticReuse>true</staticReuse>
+		<conditions>
+			<condition name="CanTransform">
+				<transformId>506</transformId>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="TargetCancel" />
+			<effect name="Transformation">
+				<transformationId>506</transformationId>
+			</effect>
+			<effect name="DispelBySlot">
+				<dispel>CHANGEBODY,-1;TURN_STONE,-1;BUFF_SPECIAL_MULTI,-1</dispel>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1927" toLevel="1" name="Sigel Aura">
+		<!-- Gives Sigel Force that increases P. Atk. by 1% to a party member. -->
+		<icon>icon.icon_sigel</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Sigel Force -->
+				<skillId>1928</skillId> <!-- Sigel Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1928" toLevel="1" name="Sigel Force">
+		<!-- Increases P. Atk. by 1%. -->
+		<icon>icon.icon_sigel_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_SIGEL</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Synergy">
+				<!-- Party Solidarity -->
+				<optionalSlots>SYNERGY_FEOH;SYNERGY_LENKER;SYNERGY_OTHEL;SYNERGY_SEER;SYNERGY_TIR;SYNERGY_WYNN;SYNERGY_YR</optionalSlots>
+				<requiredSlots>SYNERGY_SIGEL;SYNERGY_EOLH</requiredSlots>
+				<partyBuffSkillId>1955</partyBuffSkillId>
+				<minSlot>2</minSlot>
+				<skillLevelScaleTo>3</skillLevelScaleTo>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1929" toLevel="1" name="Tyrr Aura">
+		<!-- Gives Tyrr Force that increases P. Critical Rate by 1% to a party member. -->
+		<icon>icon.icon_tir</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Tyrr Force -->
+				<skillId>1930</skillId> <!-- Tyrr Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1930" toLevel="1" name="Tyrr Force">
+		<!-- Increases P. Critical Rate by 1%. -->
+		<icon>icon.icon_tir_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_TIR</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="CriticalRate">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1931" toLevel="1" name="Othell Aura">
+		<!-- Gives Othell Force that increases Atk. Spd. by 1% to a party member. -->
+		<icon>icon.icon_othel</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Othell Force -->
+				<skillId>1932</skillId> <!-- Othell Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1932" toLevel="1" name="Othell Force">
+		<!-- Increases Atk. Spd. by 1%. -->
+		<icon>icon.icon_othel_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_OTHEL</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttackSpeed">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1933" toLevel="1" name="Yul Aura">
+		<!-- Gives Yul Force that increases MP Recovery Bonus by 50% to a party member. -->
+		<icon>icon.icon_yr</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Yul Force -->
+				<skillId>1934</skillId> <!-- Yul Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1934" toLevel="1" name="Yul Force">
+		<!-- Increases MP Recovery Bonus by 50%. -->
+		<icon>icon.icon_yr_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_YR</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MpRegen">
+				<amount>50</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1935" toLevel="1" name="Feoh Aura">
+		<!-- Gives Feoh Force that increases Casting Spd. by 1% to a party member. -->
+		<icon>icon.icon_feoh</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Feoh Force -->
+				<skillId>1936</skillId> <!-- Feoh Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1936" toLevel="1" name="Feoh Force">
+		<!-- Increases Casting Spd. by 1%. -->
+		<icon>icon.icon_feoh_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_FEOH</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MagicalAttackSpeed">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1937" toLevel="1" name="Wynn Aura">
+		<!-- Gives Wynn Force that decreases physical and magic skill MP consumption by 3% to a party member. -->
+		<icon>icon.icon_wynn</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Wynn Force -->
+				<skillId>1938</skillId> <!-- Wynn Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1938" toLevel="1" name="Wynn Force">
+		<!-- Physical and magic skill MP consumption is decreased by 3%. -->
+		<icon>icon.icon_wynn_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_WYNN</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MagicMpCost">
+				<amount>-3</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-3</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1939" toLevel="1" name="Aeore Aura">
+		<!-- Gives Aeore Force that increases M. Atk. by 1% to a party member. -->
+		<icon>icon.icon_eolh</icon>
+		<operateType>AU</operateType>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>5000</reuseDelay>
+		<toggleGroupId>0</toggleGroupId>
+		<effects>
+			<effect name="CallSkillOnActionTime">
+				<!-- Aeore Force -->
+				<skillId>1940</skillId> <!-- Aeore Force -->
+				<skillLevel>1</skillLevel>
+				<ticks>5</ticks>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1940" toLevel="1" name="Aeore Force">
+		<!-- Increases M. Atk. by 1%. -->
+		<icon>icon.icon_eolh_01</icon>
+		<operateType>A6</operateType>
+		<targetType>MY_PARTY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>6</abnormalTime>
+		<abnormalType>SYNERGY_EOLH</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>1600</affectRange>
+		<affectScope>PARTY</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
+		<effectPoint>2</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>3</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MagicalAttack">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1941" toLevel="1" name="Physical Nail Attack">
+		<!-- Inflicts consecutive attacks using a Demon's claws. -->
+		<icon>icon.skill0539</icon>
+		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectScope>SINGLE</affectScope>
+		<coolTime>720</coolTime>
+		<effectPoint>-1</effectPoint>
+		<effectRange>400</effectRange>
+		<hitTime>1080</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>13158</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1942" toLevel="1" name="Wing Storm">
+		<!-- Attacks nearby enemies with spread wings. -->
+		<icon>icon.skill0492</icon>
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>150</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<castRange>40</castRange>
+		<coolTime>720</coolTime>
+		<effectPoint>-1</effectPoint>
+		<effectRange>400</effectRange>
+		<hitTime>1080</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>4000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>9000</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1943" toLevel="1" name="Wing Rush">
+		<!-- Attacks with spread wings. Strikes all in the target rush area. -->
+		<icon>icon.skill0540</icon>
+		<operateType>DA1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>150</affectRange>
+		<affectScope>RANGE</affectScope>
+		<castRange>600</castRange>
+		<coolTime>200</coolTime>
+		<effectPoint>-1</effectPoint>
+		<effectRange>600</effectRange>
+		<hitTime>800</hitTime>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>5000</reuseDelay>
+		<conditions>
+			<condition name="OpCheckCastRange">
+				<distance>200</distance>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>5841</power>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1944" toLevel="1" name="Death Arrow">
+		<!-- Shoots a death arrow at the enemy. -->
+		<icon>icon.skill1431</icon>
+		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectScope>SINGLE</affectScope>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
+		<castRange>600</castRange>
+		<effectPoint>-1</effectPoint>
+		<effectRange>1100</effectRange>
+		<hitTime>1200</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>2000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamageRange">
+				<power>182</power>
+				<shieldDefPercent>40</shieldDefPercent>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1945" toLevel="1" name="Power Death Beam">
+		<!-- Attack enemies at the front. -->
+		<icon>icon.skill1471</icon>
+		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectLimit>5-12</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>400</affectRange>
+		<affectScope>FAN</affectScope>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
+		<castRange>40</castRange>
+		<effectPoint>-1</effectPoint>
+		<effectRange>400</effectRange>
+		<fanRange>0;0;400;180</fanRange>
+		<hitTime>1500</hitTime>
+		<isMagic>1</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>4000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamageRange">
+				<power>212</power>
+				<shieldDefPercent>40</shieldDefPercent>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="1946" toLevel="1" name="Block Sigel Force">
+		<!-- Sigel Momentum is not applied. -->
+		<icon>icon.icon_sigel</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1947" toLevel="1" name="Block Tyrr Force">
+		<!-- Tyrr Momentum is not applied. -->
+		<icon>icon.icon_tir</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1948" toLevel="1" name="Block Othell Force">
+		<!-- Othell Momentum is not applied. -->
+		<icon>icon.icon_othel</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1949" toLevel="1" name="Block Yul Force">
+		<!-- Yul Momentum is not applied. -->
+		<icon>icon.icon_yr</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1950" toLevel="1" name="Block Feoh Force">
+		<!-- Feoh Momentum is not applied. -->
+		<icon>icon.icon_feoh</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1951" toLevel="1" name="Block Iss Force">
+		<!-- Iss Momentum is not applied. -->
+		<icon>icon.icon_is</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1952" toLevel="1" name="Block Wynn Force">
+		<!-- Wynn Momentum is not applied. -->
+		<icon>icon.icon_wynn</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1953" toLevel="1" name="Block Aeore Force">
+		<!-- Aeore Momentum is not applied. -->
+		<icon>icon.icon_eolh</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+	</skill>
+	<skill id="1954" toLevel="1" name="Flying Body Reinforcement">
+		<!-- Transforms into final flying combat form. -->
+		<icon>icon.skill0840</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>-1</abnormalTime>
+		<abnormalType>TRANSFORM</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<coolTime>200</coolTime>
+		<effectPoint>1</effectPoint>
+		<hitTime>2500</hitTime>
+		<irreplaceableBuff>true</irreplaceableBuff>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>-2</magicLevel>
+		<reuseDelay>10000</reuseDelay>
+		<specialLevel>-2</specialLevel>
+		<staticReuse>true</staticReuse>
+		<conditions>
+			<condition name="CanTransform">
+				<transformId>507</transformId>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="TargetCancel" />
+			<effect name="Transformation">
+				<transformationId>507</transformationId>
+			</effect>
+			<effect name="DispelBySlot">
+				<dispel>CHANGEBODY,-1;TURN_STONE,-1;BUFF_SPECIAL_MULTI,-1</dispel>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>-30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ReduceDropPenalty">
+				<deathPenalty>-90</deathPenalty>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ReduceDropPenalty">
+				<deathPenalty>-90</deathPenalty>
+				<mode>PER</mode>
+				<type>PK</type>
+			</effect>
+			<effect name="ReduceDropPenalty">
+				<deathPenalty>-90</deathPenalty>
+				<mode>RAID</mode>
+				<type>PK</type>
+			</effect>
+		</effects>
+	</skill>
+</list>

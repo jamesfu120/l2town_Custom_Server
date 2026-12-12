@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10856_SuperionAppears.Q10856_SuperionAppears;
@@ -34,7 +34,7 @@ import quests.Q10856_SuperionAppears.Q10856_SuperionAppears;
 /**
  * The Superion Giants (792)
  * @URL https://l2wiki.com/The_Superion_Giants
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00792_TheSuperionGiants extends Quest
 {
@@ -102,6 +102,11 @@ public class Q00792_TheSuperionGiants extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.GIANT_TRACKERS) >= 6) && (player.getFactionLevel(Faction.GIANT_TRACKERS) < 7))
 				{
@@ -135,18 +140,33 @@ public class Q00792_TheSuperionGiants extends Quest
 			}
 			case "34243-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34243-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34243-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -158,7 +178,7 @@ public class Q00792_TheSuperionGiants extends Quest
 				{
 					case 5:
 					{
-						if ((getQuestItemsCount(player, TRACES_OF_THE_SCATTERED_GIANT) == 100) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, TRACES_OF_THE_SCATTERED_GIANT) >= 100) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -175,7 +195,7 @@ public class Q00792_TheSuperionGiants extends Quest
 							
 							addExpAndSp(player, 22_221_427_950L, 22_221_360);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -186,7 +206,7 @@ public class Q00792_TheSuperionGiants extends Quest
 					}
 					case 6:
 					{
-						if ((getQuestItemsCount(player, TRACES_OF_THE_SCATTERED_GIANT) == 200) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, TRACES_OF_THE_SCATTERED_GIANT) >= 200) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -203,7 +223,7 @@ public class Q00792_TheSuperionGiants extends Quest
 							
 							addExpAndSp(player, 44_442_855_900L, 44_442_720);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -214,7 +234,7 @@ public class Q00792_TheSuperionGiants extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, TRACES_OF_THE_SCATTERED_GIANT) == 300) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, TRACES_OF_THE_SCATTERED_GIANT) >= 300) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -231,7 +251,7 @@ public class Q00792_TheSuperionGiants extends Quest
 							
 							addExpAndSp(player, 66_664_283_850L, 66_664_080);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -309,7 +329,7 @@ public class Q00792_TheSuperionGiants extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

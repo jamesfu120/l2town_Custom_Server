@@ -23,6 +23,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * Defines the required level range for an NPC to trigger a specific event.<br>
+ * This annotation is applied to methods that should only execute when the player's level falls within the specified bounds.
  * @author UnAfraid
  */
 @Repeatable(NpcLevelRanges.class)

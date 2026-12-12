@@ -2548,7 +2548,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>150</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Consumes 150 Crystals (R-grade) -->
-		<mpConsume>500</mpConsume>
+		<mpConsume>102</mpConsume>
+		<mpInitialConsume>398</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -2570,9 +2571,10 @@
 		<coolTime>500</coolTime>
 		<excludedFromCheck>true</excludedFromCheck>
 		<hitTime>1000</hitTime>
-		<itemConsumeCount>150</itemConsumeCount>
+		<itemConsumeCount>270</itemConsumeCount>
 		<itemConsumeId>17371</itemConsumeId> <!-- Consumes 150 Crystals (R-grade) -->
-		<mpConsume>500</mpConsume>
+		<mpConsume>102</mpConsume>
+		<mpInitialConsume>398</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="OpEncumbered">
@@ -3625,6 +3627,9 @@
 		<!-- Disarms nearby enemies for 5 sec. forcing them to flee for 5 sec. Consumes 1000 Spirit Ore. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>BranchIcon.icon.g_bm_ring_of_light_horrorarm</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1000</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="29470" toLevel="1" name="Expedition Supplies">
 		<icon>icon.skill0000</icon>

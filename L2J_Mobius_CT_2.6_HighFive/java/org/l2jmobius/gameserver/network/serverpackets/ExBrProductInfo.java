@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about a specific product to the client.<br>
+ * It is used to display details for items within the {@code PrimeShop}.
  * @author Mobius
  */
 public class ExBrProductInfo extends ServerPacket
 {
 	private final PrimeShopProductHolder _product;
 	
+	/**
+	 * Creates a new {@code ExBrProductInfo} object.<br>
+	 * This constructor retrieves the product data based on the provided ID.
+	 * @param id The unique identifier of the product to load.
+	 */
 	public ExBrProductInfo(int id)
 	{
 		_product = PrimeShopData.getInstance().getProduct(id);

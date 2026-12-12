@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.ClanPrivileges;
 import org.l2jmobius.gameserver.network.serverpackets.ManagePledgePower;
 
+/**
+ * This packet is sent by the client to request a change in pledge power.<br>
+ * It allows players to manage their influence within a {@code Clan}.
+ */
 public class RequestPledgePower extends ClientPacket
 {
 	private int _clanMemberId;
@@ -73,7 +77,6 @@ public class RequestPledgePower extends ClientPacket
 				
 				case 2:
 				{
-					
 					if (member != null)
 					{
 						player.sendPacket(new ManagePledgePower(member.getClanPrivileges().getMask()));
@@ -86,7 +89,7 @@ public class RequestPledgePower extends ClientPacket
 					{
 						if (member != null)
 						{
-							member.setClanPrivileges(new ClanPrivileges(_privs));
+							member.setClanPrivileges(new ClanPrivileges(ClanPrivileges.fromClientMask(_privs)));
 						}
 					}
 					break;

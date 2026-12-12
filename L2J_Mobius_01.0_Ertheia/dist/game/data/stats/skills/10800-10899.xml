@@ -149,7 +149,7 @@
 		<abnormalVisualEffect>REAL_TARGET</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="8">100</value>
-			<value fromLevel="4" toLevel="8" fromSubLevel="1001" toSubLevel="1030">{base + base / 100 * subIndex}</value>
+			<value fromLevel="4" toLevel="8" fromSubLevel="101" toSubLevel="130">{base + base / 100 * subIndex}</value>
 		</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
@@ -244,15 +244,15 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="4" toLevel="8" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="PhysicalDefence" fromLevel="4" toLevel="8" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="4" toLevel="8" fromSubLevel="2001" toSubLevel="2030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="4" toLevel="8" fromSubLevel="201" toSubLevel="230">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="4" toLevel="8" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="4" toLevel="8" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="4" toLevel="8" fromSubLevel="3001" toSubLevel="3030">{-2 * subIndex}</value>
+					<value fromLevel="4" toLevel="8" fromSubLevel="301" toSubLevel="330">{-2 * subIndex}</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -319,7 +319,7 @@
 		<abnormalVisualEffect>REAL_TARGET</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="4">100</value>
-			<value fromLevel="1" toLevel="4" fromSubLevel="2001" toSubLevel="2030">{base + base / 100 * subIndex}</value>
+			<value fromLevel="1" toLevel="4" fromSubLevel="201" toSubLevel="230">{base + base / 100 * subIndex}</value>
 		</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -351,15 +351,15 @@
 				<amount>-25</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="PhysicalDefence" fromLevel="1" toLevel="4" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="PhysicalDefence" fromLevel="1" toLevel="4" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="4" fromSubLevel="2001" toSubLevel="2030">{-0.6 - 0.4 * subIndex}</value>
+					<value fromLevel="1" toLevel="4" fromSubLevel="201" toSubLevel="230">{-0.6 - 0.4 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="4" fromSubLevel="3001" toSubLevel="3030">
+			<effect name="Speed" fromLevel="1" toLevel="4" fromSubLevel="301" toSubLevel="330">
 				<amount>
-					<value fromLevel="1" toLevel="4" fromSubLevel="3001" toSubLevel="3030">{-2 * subIndex}</value>
+					<value fromLevel="1" toLevel="4" fromSubLevel="301" toSubLevel="330">{-2 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -444,7 +444,7 @@
 			<value level="2">600</value>
 			<value level="3">700</value>
 			<value level="4">800</value>
-			<value fromLevel="3" toLevel="4" fromSubLevel="1001" toSubLevel="1030">{base + 10 * subIndex}</value>
+			<value fromLevel="3" toLevel="4" fromSubLevel="101" toSubLevel="130">{base + 10 * subIndex}</value>
 		</castRange>
 		<coolTime>400</coolTime>
 		<effectPoint>2</effectPoint>

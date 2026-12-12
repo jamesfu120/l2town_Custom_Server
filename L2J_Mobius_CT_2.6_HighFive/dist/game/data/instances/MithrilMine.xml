@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<instance id="138" allowRandomWalk="false" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="20" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="20" />
-	<exitPoint x="178823" y="-184303" z="-347" />
+<instance id="138" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
+	<time duration="20" empty="1" />
+	<locations>
+		<exit type="FIXED">
+			<location x="178823" y="-184303" z="-347" />
+		</exit>
+	</locations>
 	<spawnlist>
 		<group name="general">
 			<!-- Kegor -->
-			<npc id="18846" x="185198" y="-184818" z="-3288" heading="6800" allowRandomWalk="true" />
+			<npc id="18846" x="185198" y="-184818" z="-3288" heading="6800" />
 			<!-- Mithril Millipede -->
 			<!-- TODO: random spawn -->
 			<npc id="22766" x="186828" y="-175615" z="-3500" heading="0" />

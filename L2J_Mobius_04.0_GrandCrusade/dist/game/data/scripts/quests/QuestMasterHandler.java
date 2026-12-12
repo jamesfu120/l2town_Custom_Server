@@ -161,10 +161,12 @@ import quests.Q00642_APowerfulPrimevalCreature.Q00642_APowerfulPrimevalCreature;
 import quests.Q00643_RiseAndFallOfTheElrokiTribe.Q00643_RiseAndFallOfTheElrokiTribe;
 import quests.Q00645_GhostsOfBatur.Q00645_GhostsOfBatur;
 import quests.Q00648_AnIceMerchantsDream.Q00648_AnIceMerchantsDream;
+import quests.Q00655_AGrandPlanForTamingWildBeasts.Q00655_AGrandPlanForTamingWildBeasts;
 import quests.Q00662_AGameOfCards.Q00662_AGameOfCards;
 import quests.Q00663_SeductiveWhispers.Q00663_SeductiveWhispers;
 import quests.Q00665_BasicTrainingForHunterGuildMember.Q00665_BasicTrainingForHunterGuildMember;
 import quests.Q00666_HunterGuildMembersKnowledge.Q00666_HunterGuildMembersKnowledge;
+import quests.Q00667_HowToCoverShilensEyes.Q00667_HowToCoverShilensEyes;
 import quests.Q00668_ABattleWithTheGiants.Q00668_ABattleWithTheGiants;
 import quests.Q00669_DesperateFightWithTheDragons.Q00669_DesperateFightWithTheDragons;
 import quests.Q00670_DefeatingTheLordOfSeed.Q00670_DefeatingTheLordOfSeed;
@@ -172,10 +174,47 @@ import quests.Q00671_PathToFindingThePast.Q00671_PathToFindingThePast;
 import quests.Q00672_ArchenemyEmbryo.Q00672_ArchenemyEmbryo;
 import quests.Q00673_BelethAmbition.Q00673_BelethAmbition;
 import quests.Q00688_DefeatTheElrokianRaiders.Q00688_DefeatTheElrokianRaiders;
+import quests.Q00690_AttackBeginAllianceBaseDefense1.Q00690_AttackBeginAllianceBaseDefense1;
+import quests.Q00691_AttackBeginAllianceBaseDefense2.Q00691_AttackBeginAllianceBaseDefense2;
+import quests.Q00693_DefenseProtectingMilitaryPower1.Q00693_DefenseProtectingMilitaryPower1;
+import quests.Q00694_DefenseProtectingMilitaryPower2.Q00694_DefenseProtectingMilitaryPower2;
+import quests.Q00696_SupportDefenseBatteryCraftingSupport1.Q00696_SupportDefenseBatteryCraftingSupport1;
+import quests.Q00697_SupportDefenseBatteryCraftingSupport2.Q00697_SupportDefenseBatteryCraftingSupport2;
+import quests.Q00698_SupportDefenseBatteryCraftingSupport3.Q00698_SupportDefenseBatteryCraftingSupport3;
+import quests.Q00699_AttackSabotageEmbryoSoldier1.Q00699_AttackSabotageEmbryoSoldier1;
+import quests.Q00700_AttackSabotageEmbryoSoldier2.Q00700_AttackSabotageEmbryoSoldier2;
+import quests.Q00701_AttackSabotageEmbryoSoldier3.Q00701_AttackSabotageEmbryoSoldier3;
+import quests.Q00702_DefenseGracianSoldierSupport1.Q00702_DefenseGracianSoldierSupport1;
+import quests.Q00703_DefenseGracianSoldierSupport2.Q00703_DefenseGracianSoldierSupport2;
+import quests.Q00705_SupportDefenseBatteryCannonballCrafting1.Q00705_SupportDefenseBatteryCannonballCrafting1;
+import quests.Q00706_SupportDefenseBatteryCannonballCrafting2.Q00706_SupportDefenseBatteryCannonballCrafting2;
+import quests.Q00707_SupportDefenseBatteryCannonballCrafting3.Q00707_SupportDefenseBatteryCannonballCrafting3;
+import quests.Q00708_AttackNeutralizeEmbryo1.Q00708_AttackNeutralizeEmbryo1;
+import quests.Q00709_AttackNeutralizeEmbryo2.Q00709_AttackNeutralizeEmbryo2;
+import quests.Q00710_AttackNeutralizeEmbryo3.Q00710_AttackNeutralizeEmbryo3;
+import quests.Q00711_DefenseAllOutBattle1.Q00711_DefenseAllOutBattle1;
+import quests.Q00712_DefenseAllOutBattle2.Q00712_DefenseAllOutBattle2;
+import quests.Q00714_SupportInstallingDefenseBattery1.Q00714_SupportInstallingDefenseBattery1;
+import quests.Q00715_SupportInstallingDefenseBattery2.Q00715_SupportInstallingDefenseBattery2;
+import quests.Q00716_SupportInstallingDefenseBattery3.Q00716_SupportInstallingDefenseBattery3;
+import quests.Q00717_AttackEliminateEmbryoCaptain1.Q00717_AttackEliminateEmbryoCaptain1;
+import quests.Q00718_AttackEliminateEmbryoCaptain2.Q00718_AttackEliminateEmbryoCaptain2;
+import quests.Q00719_AttackEliminateEmbryoCaptain3.Q00719_AttackEliminateEmbryoCaptain3;
+import quests.Q00720_DefenseEliminateEmbryoCaptain1.Q00720_DefenseEliminateEmbryoCaptain1;
+import quests.Q00721_DefenseEliminateEmbryoCaptain2.Q00721_DefenseEliminateEmbryoCaptain2;
+import quests.Q00723_SupportEliminateEnemyWithDefenseBattery1.Q00723_SupportEliminateEnemyWithDefenseBattery1;
 import quests.Q00726_LightWithinTheDarkness.Q00726_LightWithinTheDarkness;
 import quests.Q00727_HopeWithinTheDarkness.Q00727_HopeWithinTheDarkness;
+import quests.Q00729_AttackImpedeKain.Q00729_AttackImpedeKain;
+import quests.Q00731_SupportImpedeKain.Q00731_SupportImpedeKain;
+import quests.Q00732_RedLibrasRequestKartiasLabyrinth.Q00732_RedLibrasRequestKartiasLabyrinth;
+import quests.Q00733_RedLibrasRequestCrystalPrisonBaylor.Q00733_RedLibrasRequestCrystalPrisonBaylor;
+import quests.Q00734_RedLibraRequestNightmareKamaloka.Q00734_RedLibraRequestNightmareKamaloka;
+import quests.Q00735_RedLibraRequestEmbryoCommandPost.Q00735_RedLibraRequestEmbryoCommandPost;
+import quests.Q00736_RedLibraRequestAltarOfShilen.Q00736_RedLibraRequestAltarOfShilen;
 import quests.Q00744_TheAlligatorHunterReturns.Q00744_TheAlligatorHunterReturns;
 import quests.Q00745_TheOutlawsAreIncoming.Q00745_TheOutlawsAreIncoming;
+import quests.Q00746_TheReasonOneCannotWait.Q00746_TheReasonOneCannotWait;
 import quests.Q00747_DefendingTheForsakenPlains.Q00747_DefendingTheForsakenPlains;
 import quests.Q00748_EndlessRevenge.Q00748_EndlessRevenge;
 import quests.Q00751_LiberatingTheSpirits.Q00751_LiberatingTheSpirits;
@@ -193,6 +232,7 @@ import quests.Q00762_AnOminousRequest.Q00762_AnOminousRequest;
 import quests.Q00763_ADauntingTask.Q00763_ADauntingTask;
 import quests.Q00764_WeakeningTheVarkaSilenosForces.Q00764_WeakeningTheVarkaSilenosForces;
 import quests.Q00765_WeakeningTheKetraOrcForces.Q00765_WeakeningTheKetraOrcForces;
+import quests.Q00766_10DayAdventure.Q00766_10DayAdventure;
 import quests.Q00772_PurifyingSouls.Q00772_PurifyingSouls;
 import quests.Q00773_ToCalmTheFlood.Q00773_ToCalmTheFlood;
 import quests.Q00774_DreamingOfPeace.Q00774_DreamingOfPeace;
@@ -206,41 +246,83 @@ import quests.Q00781_UtilizeTheDarknessSeedOfAnnihilation.Q00781_UtilizeTheDarkn
 import quests.Q00782_UtilizeTheDarknessSeedOfHellfire.Q00782_UtilizeTheDarknessSeedOfHellfire;
 import quests.Q00783_VestigeOfTheMagicPower.Q00783_VestigeOfTheMagicPower;
 import quests.Q00787_TheRoleOfAWatcher.Q00787_TheRoleOfAWatcher;
+import quests.Q00788_RedLibraRequestAltarOfEvil.Q00788_RedLibraRequestAltarOfEvil;
 import quests.Q00789_WaitingForPaagrio.Q00789_WaitingForPaagrio;
 import quests.Q00790_ObtainingFerinsTrust.Q00790_ObtainingFerinsTrust;
+import quests.Q00791_RedLibraRequestFairySettlement.Q00791_RedLibraRequestFairySettlement;
 import quests.Q00792_TheSuperionGiants.Q00792_TheSuperionGiants;
+import quests.Q00800_HunterGuildRequestAltarOfEvil.Q00800_HunterGuildRequestAltarOfEvil;
+import quests.Q00801_HunterGuildRequestGludioTerritory.Q00801_HunterGuildRequestGludioTerritory;
+import quests.Q00802_HunterGuildRequestTurekOrcCampsite.Q00802_HunterGuildRequestTurekOrcCampsite;
+import quests.Q00803_HunterGuildRequestElvenForest.Q00803_HunterGuildRequestElvenForest;
+import quests.Q00804_HunterGuildRequestFairySettlement.Q00804_HunterGuildRequestFairySettlement;
+import quests.Q00805_HunterGuildRequestGardenOfBeasts.Q00805_HunterGuildRequestGardenOfBeasts;
+import quests.Q00806_HunterGuildRequestNorthOfTheTownOfGiran.Q00806_HunterGuildRequestNorthOfTheTownOfGiran;
+import quests.Q00807_HunterGuildRequestCrumaMarshlands.Q00807_HunterGuildRequestCrumaMarshlands;
+import quests.Q00808_HunterGuildRequestTheFields.Q00808_HunterGuildRequestTheFields;
+import quests.Q00809_HunterGuildRequestTheImmortalPlateau.Q00809_HunterGuildRequestTheImmortalPlateau;
+import quests.Q00810_HunterGuildRequestIsleOfSouls.Q00810_HunterGuildRequestIsleOfSouls;
+import quests.Q00811_HunterGuildRequestCemetery.Q00811_HunterGuildRequestCemetery;
 import quests.Q00816_PlansToRepairTheStronghold.Q00816_PlansToRepairTheStronghold;
 import quests.Q00817_BlackAteliaResearch.Q00817_BlackAteliaResearch;
 import quests.Q00823_DisappearedRaceNewFairy.Q00823_DisappearedRaceNewFairy;
 import quests.Q00824_AttackTheCommandPost.Q00824_AttackTheCommandPost;
+import quests.Q00825_HunterGuildRequestValleyOfSaints.Q00825_HunterGuildRequestValleyOfSaints;
 import quests.Q00826_InSearchOfTheSecretWeapon.Q00826_InSearchOfTheSecretWeapon;
 import quests.Q00827_EinhasadsOrder.Q00827_EinhasadsOrder;
 import quests.Q00828_EvasBlessing.Q00828_EvasBlessing;
 import quests.Q00829_MaphrsSalvation.Q00829_MaphrsSalvation;
 import quests.Q00830_TheWayOfTheGiantsPawn.Q00830_TheWayOfTheGiantsPawn;
 import quests.Q00831_SayhasScheme.Q00831_SayhasScheme;
+import quests.Q00832_HunterGuildRequestSouthernRegionIsleOfPrayer.Q00832_HunterGuildRequestSouthernRegionIsleOfPrayer;
 import quests.Q00833_DevilsTreasureTauti.Q00833_DevilsTreasureTauti;
+import quests.Q00834_AgainstDragonclaw.Q00834_AgainstDragonclaw;
 import quests.Q00835_PitiableMelisa.Q00835_PitiableMelisa;
+import quests.Q00836_RequestFromTheBlackbirdClan.Q00836_RequestFromTheBlackbirdClan;
+import quests.Q00837_RequestFromTheGiantTrackers.Q00837_RequestFromTheGiantTrackers;
+import quests.Q00838_RequestFromTheMotherTreeGuardians.Q00838_RequestFromTheMotherTreeGuardians;
+import quests.Q00839_RequestFromTheUnworldlyVisitors.Q00839_RequestFromTheUnworldlyVisitors;
+import quests.Q00840_RequestFromTheKingdomsRoyalGuard.Q00840_RequestFromTheKingdomsRoyalGuard;
 import quests.Q00841_ContaminationContainment.Q00841_ContaminationContainment;
 import quests.Q00842_CaptiveDemons.Q00842_CaptiveDemons;
 import quests.Q00843_GiantEvolutionControl.Q00843_GiantEvolutionControl;
 import quests.Q00844_GiantsTreasure.Q00844_GiantsTreasure;
 import quests.Q00845_SabotageTheEmbryoSupplies.Q00845_SabotageTheEmbryoSupplies;
 import quests.Q00846_BuildingUpStrength.Q00846_BuildingUpStrength;
+import quests.Q00861_KainsChoice.Q00861_KainsChoice;
 import quests.Q00901_HowLavasaurusesAreMade.Q00901_HowLavasaurusesAreMade;
 import quests.Q00902_ReclaimOurEra.Q00902_ReclaimOurEra;
 import quests.Q00903_TheCallOfAntharas.Q00903_TheCallOfAntharas;
 import quests.Q00905_RefinedDragonBlood.Q00905_RefinedDragonBlood;
 import quests.Q00906_TheCallOfValakas.Q00906_TheCallOfValakas;
+import quests.Q00910_RedLibraRequestLv1.Q00910_RedLibraRequestLv1;
+import quests.Q00911_RedLibrasRequestSealOfShilen.Q00911_RedLibrasRequestSealOfShilen;
+import quests.Q00912_RedLibraRequestMonstersFromThreeAreas.Q00912_RedLibraRequestMonstersFromThreeAreas;
+import quests.Q00913_RedLibraRequestRaidersCrossroads.Q00913_RedLibraRequestRaidersCrossroads;
+import quests.Q00914_RedLibraRequestHellbound.Q00914_RedLibraRequestHellbound;
+import quests.Q00915_RedLibraRequestEnchantedValley.Q00915_RedLibraRequestEnchantedValley;
+import quests.Q00916_RedLibraRequestGiantsCave.Q00916_RedLibraRequestGiantsCave;
+import quests.Q00917_RedLibraRequestGardenOfSpirits.Q00917_RedLibraRequestGardenOfSpirits;
+import quests.Q00918_RedLibraRequestAteliaFortress.Q00918_RedLibraRequestAteliaFortress;
+import quests.Q00919_RedLibraRequestSuperion.Q00919_RedLibraRequestSuperion;
+import quests.Q00922_HunterGuildRequestNorthernRegionIsleOfPrayer.Q00922_HunterGuildRequestNorthernRegionIsleOfPrayer;
 import quests.Q00923_ShinedustExtraction.Q00923_ShinedustExtraction;
 import quests.Q00924_GiantOfTheRestorationRoom.Q00924_GiantOfTheRestorationRoom;
+import quests.Q00925_HunterGuildRequestGardenOfSpirits.Q00925_HunterGuildRequestGardenOfSpirits;
 import quests.Q00926_30DaySearchOperation.Q00926_30DaySearchOperation;
 import quests.Q00928_100DaySubjugationOperation.Q00928_100DaySubjugationOperation;
+import quests.Q00929_SeekerRescue.Q00929_SeekerRescue;
 import quests.Q00930_DisparagingThePhantoms.Q00930_DisparagingThePhantoms;
 import quests.Q00931_MemoriesOfTheWind.Q00931_MemoriesOfTheWind;
 import quests.Q00932_SayhasEnergy.Q00932_SayhasEnergy;
 import quests.Q00937_ToReviveTheFishingGuild.Q00937_ToReviveTheFishingGuild;
 import quests.Q00938_TheFishermansOtherHobby.Q00938_TheFishermansOtherHobby;
+import quests.Q00940_HunterGuildRequestAteliaFortress.Q00940_HunterGuildRequestAteliaFortress;
+import quests.Q00985_AdventureGuildsSpecialRequestLv1.Q00985_AdventureGuildsSpecialRequestLv1;
+import quests.Q00986_AdventureGuildsSpecialRequestLv2.Q00986_AdventureGuildsSpecialRequestLv2;
+import quests.Q00987_AdventureGuildsSpecialRequestLv3.Q00987_AdventureGuildsSpecialRequestLv3;
+import quests.Q00988_AdventureGuildsSpecialRequestLv4.Q00988_AdventureGuildsSpecialRequestLv4;
+import quests.Q00989_AdventureGuildsSpecialRequestLv5.Q00989_AdventureGuildsSpecialRequestLv5;
 import quests.Q10273_GoodDayToFly.Q10273_GoodDayToFly;
 import quests.Q10274_CollectingInTheAir.Q10274_CollectingInTheAir;
 import quests.Q10275_ContainingTheAttributePower.Q10275_ContainingTheAttributePower;
@@ -260,6 +342,7 @@ import quests.Q10294_SevenSignsToTheMonasteryOfSilence.Q10294_SevenSignsToTheMon
 import quests.Q10295_SevenSignsSolinasTomb.Q10295_SevenSignsSolinasTomb;
 import quests.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal;
 import quests.Q10297_GrandOpeningComeToOurPub.Q10297_GrandOpeningComeToOurPub;
+import quests.Q10298_WastelandQueen.Q10298_WastelandQueen;
 import quests.Q10301_ShadowOfTerrorBlackishRedFog.Q10301_ShadowOfTerrorBlackishRedFog;
 import quests.Q10302_UnsettlingShadowAndRumors.Q10302_UnsettlingShadowAndRumors;
 import quests.Q10303_CrossroadsBetweenLightAndDarkness.Q10303_CrossroadsBetweenLightAndDarkness;
@@ -309,6 +392,7 @@ import quests.Q10369_NoblesseSoulTesting.Q10369_NoblesseSoulTesting;
 import quests.Q10370_MenacingTimes.Q10370_MenacingTimes;
 import quests.Q10371_GraspThyPower.Q10371_GraspThyPower;
 import quests.Q10372_PurgatoryVolvere.Q10372_PurgatoryVolvere;
+import quests.Q10373_ExploringTheDimensionSealingTheDimension.Q10373_ExploringTheDimensionSealingTheDimension;
 import quests.Q10374_ThatPlaceSuccubus.Q10374_ThatPlaceSuccubus;
 import quests.Q10375_SuccubusDisciples.Q10375_SuccubusDisciples;
 import quests.Q10376_BloodyGoodTime.Q10376_BloodyGoodTime;
@@ -331,6 +415,7 @@ import quests.Q10392_FailureAndItsConsequences.Q10392_FailureAndItsConsequences;
 import quests.Q10393_KekropusLetterAClueCompleted.Q10393_KekropusLetterAClueCompleted;
 import quests.Q10394_MutualBenefit.Q10394_MutualBenefit;
 import quests.Q10395_NotATraitor.Q10395_NotATraitor;
+import quests.Q10396_WitchOfSpores.Q10396_WitchOfSpores;
 import quests.Q10397_KekropusLetterASuspiciousBadge.Q10397_KekropusLetterASuspiciousBadge;
 import quests.Q10398_ASuspiciousBadge.Q10398_ASuspiciousBadge;
 import quests.Q10399_TheAlphabetOfTheGiants.Q10399_TheAlphabetOfTheGiants;
@@ -356,6 +441,7 @@ import quests.Q10419_KekropusLetterKampfsWhereabouts.Q10419_KekropusLetterKampfs
 import quests.Q10420_TheVarkaSilenosSupporters.Q10420_TheVarkaSilenosSupporters;
 import quests.Q10421_AssassinationOfTheVarkaSilenosCommander.Q10421_AssassinationOfTheVarkaSilenosCommander;
 import quests.Q10422_AssassinationOfTheVarkaSilenosChief.Q10422_AssassinationOfTheVarkaSilenosChief;
+import quests.Q10423_EmbryoStrongholdAmbush.Q10423_EmbryoStrongholdAmbush;
 import quests.Q10424_KekropusLetterBelosWhereabouts.Q10424_KekropusLetterBelosWhereabouts;
 import quests.Q10425_TheKetraOrcSupporters.Q10425_TheKetraOrcSupporters;
 import quests.Q10426_AssassinationOfTheKetraOrcCommander.Q10426_AssassinationOfTheKetraOrcCommander;
@@ -383,6 +469,7 @@ import quests.Q10502_FreyaEmbroideredSoulCloak.Q10502_FreyaEmbroideredSoulCloak;
 import quests.Q10503_FrintezzaEmbroideredSoulCloak.Q10503_FrintezzaEmbroideredSoulCloak;
 import quests.Q10504_JewelOfAntharas.Q10504_JewelOfAntharas;
 import quests.Q10505_JewelOfValakas.Q10505_JewelOfValakas;
+import quests.Q10506_DianasRequest.Q10506_DianasRequest;
 import quests.Q10521_QueenNavarisLetterVarkaSilenosBarracks.Q10521_QueenNavarisLetterVarkaSilenosBarracks;
 import quests.Q10522_TheDarkSecretOfVarkaSilenos.Q10522_TheDarkSecretOfVarkaSilenos;
 import quests.Q10523_TheAssassinationOfTheVarkaSilenosCommander.Q10523_TheAssassinationOfTheVarkaSilenosCommander;
@@ -414,6 +501,12 @@ import quests.Q10707_FlamesOfSorrow.Q10707_FlamesOfSorrow;
 import quests.Q10708_StrengthenTheBarrier.Q10708_StrengthenTheBarrier;
 import quests.Q10709_TheStolenSeed.Q10709_TheStolenSeed;
 import quests.Q10710_LifeEnergyRepository.Q10710_LifeEnergyRepository;
+import quests.Q10712_TheMinstrelsSongPart1.Q10712_TheMinstrelsSongPart1;
+import quests.Q10717_TheMinstrelsSongPart2.Q10717_TheMinstrelsSongPart2;
+import quests.Q10720_TheMinstrelsSongPart3.Q10720_TheMinstrelsSongPart3;
+import quests.Q10723_TheMinstrelsSongPart4.Q10723_TheMinstrelsSongPart4;
+import quests.Q10726_TheMinstrelsSongPart5.Q10726_TheMinstrelsSongPart5;
+import quests.Q10731_TheMinstrelsSongPart6.Q10731_TheMinstrelsSongPart6;
 import quests.Q10732_AForeignLand.Q10732_AForeignLand;
 import quests.Q10733_TheTestForSurvival.Q10733_TheTestForSurvival;
 import quests.Q10734_DoOrDie.Q10734_DoOrDie;
@@ -532,26 +625,7 @@ import quests.Q10881_ForThePride.Q10881_ForThePride;
 import quests.Q10882_VictoryCollection.Q10882_VictoryCollection;
 import quests.Q10883_ImmortalHonor.Q10883_ImmortalHonor;
 import quests.not_done.Q00504_CompetitionForTheBanditStronghold;
-import quests.not_done.Q00655_AGrandPlanForTamingWildBeasts;
-import quests.not_done.Q00667_HowToCoverShilensEyes;
-import quests.not_done.Q00746_TheReasonOneCannotWait;
 import quests.not_done.Q00750_SevenFlowers;
-import quests.not_done.Q00766_10DayAdventure;
-import quests.not_done.Q00836_RequestFromTheBlackbirdClan;
-import quests.not_done.Q00837_RequestFromTheGiantTrackers;
-import quests.not_done.Q00838_RequestFromTheMotherTreeGuardians;
-import quests.not_done.Q00839_RequestFromTheUnworldlyVisitors;
-import quests.not_done.Q00840_RequestFromTheKingdomsRoyalGuard;
-import quests.not_done.Q00929_SeekerRescue;
-import quests.not_done.Q00985_AdventureGuildsSpecialRequestLv1;
-import quests.not_done.Q00986_AdventureGuildsSpecialRequestLv2;
-import quests.not_done.Q00987_AdventureGuildsSpecialRequestLv3;
-import quests.not_done.Q00988_AdventureGuildsSpecialRequestLv4;
-import quests.not_done.Q00989_AdventureGuildsSpecialRequestLv5;
-import quests.not_done.Q10298_WastelandQueen;
-import quests.not_done.Q10396_WitchOfSpores;
-import quests.not_done.Q10423_EmbryoStrongholdAmbush;
-import quests.not_done.Q10506_DianasRequest;
 
 /**
  * @author NosBit, Mobius
@@ -701,12 +775,12 @@ public class QuestMasterHandler
 		Q00643_RiseAndFallOfTheElrokiTribe.class,
 		Q00645_GhostsOfBatur.class,
 		Q00648_AnIceMerchantsDream.class,
-		Q00655_AGrandPlanForTamingWildBeasts.class, // TODO: Not done.
+		Q00655_AGrandPlanForTamingWildBeasts.class,
 		Q00662_AGameOfCards.class,
 		Q00663_SeductiveWhispers.class,
 		Q00665_BasicTrainingForHunterGuildMember.class,
 		Q00666_HunterGuildMembersKnowledge.class,
-		Q00667_HowToCoverShilensEyes.class, // TODO: Not done.
+		Q00667_HowToCoverShilensEyes.class,
 		Q00668_ABattleWithTheGiants.class,
 		Q00669_DesperateFightWithTheDragons.class,
 		Q00670_DefeatingTheLordOfSeed.class,
@@ -714,11 +788,47 @@ public class QuestMasterHandler
 		Q00672_ArchenemyEmbryo.class,
 		Q00673_BelethAmbition.class,
 		Q00688_DefeatTheElrokianRaiders.class,
+		Q00690_AttackBeginAllianceBaseDefense1.class,
+		Q00691_AttackBeginAllianceBaseDefense2.class,
+		Q00693_DefenseProtectingMilitaryPower1.class,
+		Q00694_DefenseProtectingMilitaryPower2.class,
+		Q00696_SupportDefenseBatteryCraftingSupport1.class,
+		Q00697_SupportDefenseBatteryCraftingSupport2.class,
+		Q00698_SupportDefenseBatteryCraftingSupport3.class,
+		Q00699_AttackSabotageEmbryoSoldier1.class,
+		Q00700_AttackSabotageEmbryoSoldier2.class,
+		Q00701_AttackSabotageEmbryoSoldier3.class,
+		Q00702_DefenseGracianSoldierSupport1.class,
+		Q00703_DefenseGracianSoldierSupport2.class,
+		Q00705_SupportDefenseBatteryCannonballCrafting1.class,
+		Q00706_SupportDefenseBatteryCannonballCrafting2.class,
+		Q00707_SupportDefenseBatteryCannonballCrafting3.class,
+		Q00708_AttackNeutralizeEmbryo1.class,
+		Q00709_AttackNeutralizeEmbryo2.class,
+		Q00710_AttackNeutralizeEmbryo3.class,
+		Q00711_DefenseAllOutBattle1.class,
+		Q00712_DefenseAllOutBattle2.class,
+		Q00714_SupportInstallingDefenseBattery1.class,
+		Q00715_SupportInstallingDefenseBattery2.class,
+		Q00716_SupportInstallingDefenseBattery3.class,
+		Q00717_AttackEliminateEmbryoCaptain1.class,
+		Q00718_AttackEliminateEmbryoCaptain2.class,
+		Q00719_AttackEliminateEmbryoCaptain3.class,
+		Q00720_DefenseEliminateEmbryoCaptain1.class,
+		Q00721_DefenseEliminateEmbryoCaptain2.class,
+		Q00723_SupportEliminateEnemyWithDefenseBattery1.class,
 		Q00726_LightWithinTheDarkness.class,
 		Q00727_HopeWithinTheDarkness.class,
+		Q00729_AttackImpedeKain.class,
+		Q00731_SupportImpedeKain.class,
+		Q00732_RedLibrasRequestKartiasLabyrinth.class,
+		Q00733_RedLibrasRequestCrystalPrisonBaylor.class,
+		Q00734_RedLibraRequestNightmareKamaloka.class,
+		Q00735_RedLibraRequestEmbryoCommandPost.class,
+		Q00736_RedLibraRequestAltarOfShilen.class,
 		Q00744_TheAlligatorHunterReturns.class,
 		Q00745_TheOutlawsAreIncoming.class,
-		Q00746_TheReasonOneCannotWait.class, // TODO: Not done.
+		Q00746_TheReasonOneCannotWait.class,
 		Q00747_DefendingTheForsakenPlains.class,
 		Q00748_EndlessRevenge.class,
 		Q00750_SevenFlowers.class, // TODO: Not done.
@@ -737,7 +847,7 @@ public class QuestMasterHandler
 		Q00763_ADauntingTask.class,
 		Q00764_WeakeningTheVarkaSilenosForces.class,
 		Q00765_WeakeningTheKetraOrcForces.class,
-		Q00766_10DayAdventure.class, // TODO: Not done.
+		Q00766_10DayAdventure.class,
 		Q00772_PurifyingSouls.class,
 		Q00773_ToCalmTheFlood.class,
 		Q00774_DreamingOfPeace.class,
@@ -751,52 +861,83 @@ public class QuestMasterHandler
 		Q00782_UtilizeTheDarknessSeedOfHellfire.class,
 		Q00783_VestigeOfTheMagicPower.class,
 		Q00787_TheRoleOfAWatcher.class,
+		Q00788_RedLibraRequestAltarOfEvil.class,
 		Q00789_WaitingForPaagrio.class,
 		Q00790_ObtainingFerinsTrust.class,
+		Q00791_RedLibraRequestFairySettlement.class,
 		Q00792_TheSuperionGiants.class,
+		Q00800_HunterGuildRequestAltarOfEvil.class,
+		Q00801_HunterGuildRequestGludioTerritory.class,
+		Q00802_HunterGuildRequestTurekOrcCampsite.class,
+		Q00803_HunterGuildRequestElvenForest.class,
+		Q00804_HunterGuildRequestFairySettlement.class,
+		Q00805_HunterGuildRequestGardenOfBeasts.class,
+		Q00806_HunterGuildRequestNorthOfTheTownOfGiran.class,
+		Q00807_HunterGuildRequestCrumaMarshlands.class,
+		Q00808_HunterGuildRequestTheFields.class,
+		Q00809_HunterGuildRequestTheImmortalPlateau.class,
+		Q00810_HunterGuildRequestIsleOfSouls.class,
+		Q00811_HunterGuildRequestCemetery.class,
 		Q00816_PlansToRepairTheStronghold.class,
 		Q00817_BlackAteliaResearch.class,
 		Q00823_DisappearedRaceNewFairy.class,
 		Q00824_AttackTheCommandPost.class,
+		Q00825_HunterGuildRequestValleyOfSaints.class,
 		Q00826_InSearchOfTheSecretWeapon.class,
 		Q00827_EinhasadsOrder.class,
 		Q00828_EvasBlessing.class,
 		Q00829_MaphrsSalvation.class,
 		Q00830_TheWayOfTheGiantsPawn.class,
 		Q00831_SayhasScheme.class,
+		Q00832_HunterGuildRequestSouthernRegionIsleOfPrayer.class,
 		Q00833_DevilsTreasureTauti.class,
+		Q00834_AgainstDragonclaw.class,
 		Q00835_PitiableMelisa.class,
-		Q00836_RequestFromTheBlackbirdClan.class, // TODO: Not done.
-		Q00837_RequestFromTheGiantTrackers.class, // TODO: Not done.
-		Q00838_RequestFromTheMotherTreeGuardians.class, // TODO: Not done.
-		Q00839_RequestFromTheUnworldlyVisitors.class, // TODO: Not done.
-		Q00840_RequestFromTheKingdomsRoyalGuard.class, // TODO: Not done.
+		Q00836_RequestFromTheBlackbirdClan.class,
+		Q00837_RequestFromTheGiantTrackers.class,
+		Q00838_RequestFromTheMotherTreeGuardians.class,
+		Q00839_RequestFromTheUnworldlyVisitors.class,
+		Q00840_RequestFromTheKingdomsRoyalGuard.class,
 		Q00841_ContaminationContainment.class,
 		Q00842_CaptiveDemons.class,
 		Q00843_GiantEvolutionControl.class,
 		Q00844_GiantsTreasure.class,
 		Q00845_SabotageTheEmbryoSupplies.class,
 		Q00846_BuildingUpStrength.class,
+		Q00861_KainsChoice.class,
 		Q00901_HowLavasaurusesAreMade.class,
 		Q00902_ReclaimOurEra.class,
 		Q00903_TheCallOfAntharas.class,
 		Q00905_RefinedDragonBlood.class,
 		Q00906_TheCallOfValakas.class,
+		Q00910_RedLibraRequestLv1.class,
+		Q00911_RedLibrasRequestSealOfShilen.class,
+		Q00912_RedLibraRequestMonstersFromThreeAreas.class,
+		Q00913_RedLibraRequestRaidersCrossroads.class,
+		Q00914_RedLibraRequestHellbound.class,
+		Q00915_RedLibraRequestEnchantedValley.class,
+		Q00916_RedLibraRequestGiantsCave.class,
+		Q00917_RedLibraRequestGardenOfSpirits.class,
+		Q00918_RedLibraRequestAteliaFortress.class,
+		Q00919_RedLibraRequestSuperion.class,
+		Q00922_HunterGuildRequestNorthernRegionIsleOfPrayer.class,
 		Q00923_ShinedustExtraction.class,
 		Q00924_GiantOfTheRestorationRoom.class,
+		Q00925_HunterGuildRequestGardenOfSpirits.class,
 		Q00926_30DaySearchOperation.class,
 		Q00928_100DaySubjugationOperation.class,
-		Q00929_SeekerRescue.class, // TODO: Not done.
+		Q00929_SeekerRescue.class,
 		Q00930_DisparagingThePhantoms.class,
 		Q00931_MemoriesOfTheWind.class,
 		Q00932_SayhasEnergy.class,
 		Q00937_ToReviveTheFishingGuild.class,
 		Q00938_TheFishermansOtherHobby.class,
-		Q00985_AdventureGuildsSpecialRequestLv1.class, // TODO: Not done.
-		Q00986_AdventureGuildsSpecialRequestLv2.class, // TODO: Not done.
-		Q00987_AdventureGuildsSpecialRequestLv3.class, // TODO: Not done.
-		Q00988_AdventureGuildsSpecialRequestLv4.class, // TODO: Not done.
-		Q00989_AdventureGuildsSpecialRequestLv5.class, // TODO: Not done.
+		Q00940_HunterGuildRequestAteliaFortress.class,
+		Q00985_AdventureGuildsSpecialRequestLv1.class,
+		Q00986_AdventureGuildsSpecialRequestLv2.class,
+		Q00987_AdventureGuildsSpecialRequestLv3.class,
+		Q00988_AdventureGuildsSpecialRequestLv4.class,
+		Q00989_AdventureGuildsSpecialRequestLv5.class,
 		Q10273_GoodDayToFly.class,
 		Q10274_CollectingInTheAir.class,
 		Q10275_ContainingTheAttributePower.class,
@@ -816,7 +957,7 @@ public class QuestMasterHandler
 		Q10295_SevenSignsSolinasTomb.class,
 		Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.class,
 		Q10297_GrandOpeningComeToOurPub.class,
-		Q10298_WastelandQueen.class, // TODO: Not done.
+		Q10298_WastelandQueen.class,
 		Q10301_ShadowOfTerrorBlackishRedFog.class,
 		Q10302_UnsettlingShadowAndRumors.class,
 		Q10303_CrossroadsBetweenLightAndDarkness.class,
@@ -866,6 +1007,7 @@ public class QuestMasterHandler
 		Q10370_MenacingTimes.class,
 		Q10371_GraspThyPower.class,
 		Q10372_PurgatoryVolvere.class,
+		Q10373_ExploringTheDimensionSealingTheDimension.class,
 		Q10374_ThatPlaceSuccubus.class,
 		Q10375_SuccubusDisciples.class,
 		Q10376_BloodyGoodTime.class,
@@ -888,7 +1030,7 @@ public class QuestMasterHandler
 		Q10393_KekropusLetterAClueCompleted.class,
 		Q10394_MutualBenefit.class,
 		Q10395_NotATraitor.class,
-		Q10396_WitchOfSpores.class, // TODO: Not done.
+		Q10396_WitchOfSpores.class,
 		Q10397_KekropusLetterASuspiciousBadge.class,
 		Q10398_ASuspiciousBadge.class,
 		Q10399_TheAlphabetOfTheGiants.class,
@@ -914,7 +1056,7 @@ public class QuestMasterHandler
 		Q10420_TheVarkaSilenosSupporters.class,
 		Q10421_AssassinationOfTheVarkaSilenosCommander.class,
 		Q10422_AssassinationOfTheVarkaSilenosChief.class,
-		Q10423_EmbryoStrongholdAmbush.class, // TODO: Not done.
+		Q10423_EmbryoStrongholdAmbush.class,
 		Q10424_KekropusLetterBelosWhereabouts.class,
 		Q10425_TheKetraOrcSupporters.class,
 		Q10426_AssassinationOfTheKetraOrcCommander.class,
@@ -942,7 +1084,7 @@ public class QuestMasterHandler
 		Q10503_FrintezzaEmbroideredSoulCloak.class,
 		Q10504_JewelOfAntharas.class,
 		Q10505_JewelOfValakas.class,
-		Q10506_DianasRequest.class, // TODO: Not done.
+		Q10506_DianasRequest.class,
 		Q10521_QueenNavarisLetterVarkaSilenosBarracks.class,
 		Q10522_TheDarkSecretOfVarkaSilenos.class,
 		Q10523_TheAssassinationOfTheVarkaSilenosCommander.class,
@@ -974,6 +1116,12 @@ public class QuestMasterHandler
 		Q10708_StrengthenTheBarrier.class,
 		Q10709_TheStolenSeed.class,
 		Q10710_LifeEnergyRepository.class,
+		Q10712_TheMinstrelsSongPart1.class,
+		Q10717_TheMinstrelsSongPart2.class,
+		Q10720_TheMinstrelsSongPart3.class,
+		Q10723_TheMinstrelsSongPart4.class,
+		Q10726_TheMinstrelsSongPart5.class,
+		Q10731_TheMinstrelsSongPart6.class,
 		Q10732_AForeignLand.class,
 		Q10733_TheTestForSurvival.class,
 		Q10734_DoOrDie.class,

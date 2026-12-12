@@ -6,7 +6,7 @@
 			<param name="MoveAroundSocial1" value="40" />
 			<param name="MoveAroundSocial2" value="40" />
 			<minions name="Privates">
-				<npc id="22099" count="9" respawnTime="0" weightPoint="1" />
+				<npc id="22099" count="9" respawnTime="0" weightPoint="1" /> <!-- Freya's Buffalo -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -55,22 +55,23 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="205" max="477" chance="70" /> <!-- Adena -->
-				<item id="36516" min="3" max="9" chance="16.88" /> <!-- Worn Leather -->
-				<item id="36521" min="2" max="6" chance="10.05" /> <!-- Iron Ore -->
-				<item id="36536" min="2" max="6" chance="5.365" /> <!-- Worn Leather Braid -->
-				<item id="36551" min="1" max="1" chance="4.756" /> <!-- Armor Fragment (Low-grade) -->
-				<item id="36561" min="1" max="1" chance="4.012" /> <!-- Cokes -->
-				<item id="36542" min="1" max="1" chance="0.3" /> <!-- Silver Wire -->
+				<group chance="70">
+					<item id="57" min="205" max="477" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="42.4371">
+					<item id="36516" min="3" max="9" chance="41.7479" /> <!-- Worn Leather -->
+					<item id="36536" min="2" max="6" chance="12.5244" /> <!-- Worn Leather Braid -->
+					<item id="36551" min="1" max="1" chance="11.2985" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36521" min="2" max="6" chance="24.0853" /> <!-- Iron Ore -->
+					<item id="36542" min="1" max="1" chance="0.9763" /> <!-- Silver Wire -->
+					<item id="36561" min="1" max="1" chance="9.3676" /> <!-- Cokes -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="74.39" /> <!-- Thread -->
-				<item id="36532" min="1" max="1" chance="1.608" /> <!-- Thin Braid -->
-				<item id="36880" min="1" max="1" chance="0.0075" /> <!-- Recipe: Thread - Downgrade -->
+				<item id="36531" min="1" max="1" chance="75.0022" /> <!-- Thread -->
+				<item id="36532" min="1" max="1" chance="1.6398" /> <!-- Thin Braid -->
+				<item id="36880" min="1" max="1" chance="0.0065" /> <!-- Recipe: Thread - Downgrade -->
 			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -123,26 +124,30 @@
 				<clan>ICE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="179" max="418" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="8.2415">
+					<item id="36517" min="1" max="1" chance="24.6726" /> <!-- Leather -->
+					<item id="36537" min="1" max="1" chance="6.1681" /> <!-- Leather Braid -->
+					<item id="36552" min="1" max="1" chance="1.1126" /> <!-- Armor Fragment -->
+					<item id="36522" min="1" max="1" chance="9.458" /> <!-- Silver -->
+					<item id="36546" min="1" max="1" chance="57.666" /> <!-- Weapon Fragment (Low-grade) -->
+					<item id="36562" min="1" max="1" chance="0.9227" /> <!-- Greater Cokes -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="65.624" /> <!-- Thread -->
+				<item id="36532" min="1" max="1" chance="1.4347" /> <!-- Thin Braid -->
+				<item id="36880" min="1" max="1" chance="0.0057" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="179" max="418" chance="70" /> <!-- Adena -->
-				<item id="36546" min="1" max="1" chance="4.787" /> <!-- Weapon Fragment (Low-grade) -->
-				<item id="36517" min="1" max="1" chance="1.981" /> <!-- Leather -->
-				<item id="36522" min="1" max="1" chance="0.75" /> <!-- Silver -->
-				<item id="36537" min="1" max="1" chance="0.75" /> <!-- Leather Braid -->
-				<item id="36552" min="1" max="1" chance="0.075" /> <!-- Armor Fragment -->
-				<item id="36562" min="1" max="1" chance="0.075" /> <!-- Greater Cokes -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="65.52" /> <!-- Thread -->
-				<item id="36532" min="1" max="1" chance="1.451" /> <!-- Thin Braid -->
-				<item id="36880" min="1" max="1" chance="0.0075" /> <!-- Recipe: Thread - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22102" level="58" type="Monster" name="Freya's Servant">
 		<parameters>
@@ -150,7 +155,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="22101" count="9" respawnTime="0" weightPoint="1" />
+				<npc id="22101" count="9" respawnTime="0" weightPoint="1" /> <!-- Freya's Servant -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="20" />
@@ -187,24 +192,29 @@
 			<skill id="4416" level="2" /> <!-- Magic Creatures -->
 			<skill id="4417" level="5" /> <!-- Beast -->
 		</skillList>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="179" max="418" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="35.3399">
+					<item id="36521" min="2" max="6" chance="30.367" /> <!-- Iron Ore -->
+					<item id="36541" min="3" max="9" chance="9.3993" /> <!-- Steel Wire -->
+					<item id="36556" min="1" max="1" chance="48.4382" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36526" min="15" max="45" chance="11.4426" /> <!-- Fiber -->
+					<item id="36547" min="1" max="1" chance="0.3529" /> <!-- Weapon Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="65.624" /> <!-- Thread -->
+				<item id="36532" min="1" max="1" chance="1.4347" /> <!-- Thin Braid -->
+				<item id="36880" min="1" max="1" chance="0.0057" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22103" level="57" type="Monster" name="Freya's White Bear">
 		<parameters>
@@ -254,25 +264,29 @@
 				<clan>ICE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="181" max="421" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="9.529">
+					<item id="36522" min="1" max="1" chance="9.8967" /> <!-- Silver -->
+					<item id="36542" min="1" max="1" chance="4.6027" /> <!-- Silver Wire -->
+					<item id="36557" min="1" max="1" chance="3.9585" /> <!-- Accessory Gem -->
+					<item id="36527" min="1" max="1" chance="28.2776" /> <!-- Synthetic Fiber -->
+					<item id="36551" min="1" max="1" chance="53.2645" /> <!-- Armor Fragment (Low-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="66.1627" /> <!-- Thread -->
+				<item id="36532" min="1" max="1" chance="1.4465" /> <!-- Thin Braid -->
+				<item id="36880" min="1" max="1" chance="0.0058" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="40" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="181" max="421" chance="70" /> <!-- Adena -->
-				<item id="36551" min="1" max="1" chance="5.056" /> <!-- Armor Fragment (Low-grade) -->
-				<item id="36527" min="1" max="1" chance="2.72" /> <!-- Synthetic Fiber -->
-				<item id="36522" min="1" max="1" chance="0.75" /> <!-- Silver -->
-				<item id="36542" min="1" max="1" chance="0.3" /> <!-- Silver Wire -->
-				<item id="36557" min="1" max="1" chance="0.3" /> <!-- Accessory Gem -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="64.65" /> <!-- Thread -->
-				<item id="36532" min="1" max="1" chance="1.487" /> <!-- Thin Braid -->
-				<item id="36880" min="1" max="1" chance="0.0075" /> <!-- Recipe: Thread - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22104" level="58" type="Monster" name="Freya's Dog">
 		<parameters>
@@ -280,7 +294,7 @@
 			<param name="MoveAroundSocial1" value="78" />
 			<param name="MoveAroundSocial2" value="78" />
 			<minions name="Privates">
-				<npc id="22103" count="9" respawnTime="0" weightPoint="1" />
+				<npc id="22103" count="9" respawnTime="0" weightPoint="1" /> <!-- Freya's White Bear -->
 			</minions>
 			<param name="SoulShot" value="100" />
 			<param name="SoulShotRate" value="10" />
@@ -323,24 +337,29 @@
 				<clan>ICE</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="189" max="440" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="39.1524">
+					<item id="36526" min="3" max="9" chance="54.3792" /> <!-- Fiber -->
+					<item id="36546" min="1" max="1" chance="15.3384" /> <!-- Weapon Fragment (Low-grade) -->
+					<item id="36561" min="1" max="1" chance="11.2256" /> <!-- Cokes -->
+					<item id="36536" min="2" max="6" chance="18.7608" /> <!-- Worn Leather Braid -->
+					<item id="36552" min="1" max="1" chance="0.296" /> <!-- Armor Fragment -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="69.1022" /> <!-- Thread -->
+				<item id="36532" min="1" max="1" chance="1.5108" /> <!-- Thin Braid -->
+				<item id="36880" min="1" max="1" chance="0.006" /> <!-- Recipe: Thread - Downgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22122" level="78" type="Monster" name="Monastic Pilgrim">
 		<parameters>
@@ -357,7 +376,7 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2974.13249211356" hpRegen="8.5" mp="1607.46147607461" mpRegen="3" />
 			<attack physical="1229.04191616766" magical="569.427113373419" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="332.934131736527" magical="243.794649144533" evasion="2" />
+			<defence physical="332.934131736527" magical="243.794649144533" evasion="0" />
 			<speed>
 				<walk ground="30" />
 				<run ground="120" />
@@ -383,6 +402,29 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="52" max="121" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.9654">
+					<item id="5313" min="1" max="1" chance="0.2166" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="24.7834" /> <!-- Sealed Gauntlets of Nightmare Design -->
+					<item id="5314" min="1" max="1" chance="0.2166" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="24.7834" /> <!-- Sealed Boots of Nightmare Lining -->
+					<item id="5318" min="1" max="1" chance="0.2166" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="24.7834" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5319" min="1" max="1" chance="0.2166" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="24.7834" /> <!-- Sealed Majestic Boot Lining -->
+				</group>
+				<group chance="0.0113">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6346" min="1" max="1" chance="4.2886" /> <!-- Sealed Majestic Ring Gemstone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="27.8" />
@@ -431,6 +473,31 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="51" max="119" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0126">
+					<item id="5312" min="1" max="1" chance="29.1632" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5315" min="1" max="1" chance="41.6735" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5317" min="1" max="1" chance="29.1633" /> <!-- Sealed Majestic Circlet -->
+				</group>
+				<group chance="0.1871">
+					<item id="5527" min="1" max="1" chance="29.7293" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5495" min="1" max="1" chance="37.758" /> <!-- Sealed Shield of Nightmares Fragment -->
+					<item id="5528" min="1" max="1" chance="29.7293" /> <!-- Sealed Majestic Circlet Design -->
+					<item id="45929" min="1" max="1" chance="0.9278" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.9278" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.9278" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6342" min="1" max="1" chance="0.9387" /> <!-- Sealed Majestic Earring Gemstone -->
+				<item id="5282" min="1" max="1" chance="0.0109" /> <!-- Recipe: Greater Blessed Spiritshot Compressed Package (S-grade) -->
+				<item id="6344" min="1" max="1" chance="0.7038" /> <!-- Sealed Majestic Necklace Beads -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="37.5" />
@@ -482,6 +549,31 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="41" max="94" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0128">
+					<item id="6326" min="1" max="1" chance="23.0746" /> <!-- Sealed Majestic Necklace -->
+					<item id="6327" min="1" max="1" chance="30.7763" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="46.1491" /> <!-- Sealed Majestic Ring -->
+				</group>
+				<group chance="0.1996">
+					<item id="6344" min="1" max="1" chance="22.6508" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6342" min="1" max="1" chance="30.2111" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6346" min="1" max="1" chance="45.3016" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="959" min="1" max="1" chance="0.0634" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="45929" min="1" max="1" chance="0.591" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.591" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.5911" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="0.2627" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="1808" min="1" max="1" chance="0.013" /> <!-- Recipe: Soulshot (S-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23.4" />
@@ -531,6 +623,20 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="109" max="255" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0927">
+					<item id="960" min="1" max="1" chance="64.2857" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="3036" min="1" max="1" chance="35.7143" /> <!-- Recipe: Spiritshot (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="9551" min="1" max="1" chance="0.1262" /> <!-- Holy Stone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23.4" />
@@ -582,6 +688,27 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="41" max="94" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.002">
+					<item id="5311" min="1" max="1" chance="50" /> <!-- Sealed Armor of Nightmare -->
+					<item id="5316" min="1" max="1" chance="50" /> <!-- Sealed Majestic Plate Armor -->
+				</group>
+				<group chance="0.0351">
+					<item id="5522" min="1" max="1" chance="42.9424" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="42.9424" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="45929" min="1" max="1" chance="4.7051" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="4.7051" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="4.705" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5488" min="1" max="1" chance="0.5273" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25.4" />
@@ -631,6 +758,29 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="40" max="92" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2087">
+					<item id="164" min="1" max="1" chance="0.0499" /> <!-- Elysian -->
+					<item id="5533" min="1" max="1" chance="8.3169" /> <!-- Elysian Head -->
+					<item id="213" min="1" max="1" chance="0.0499" /> <!-- Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="8.3169" /> <!-- Branch of the Mother Tree Head -->
+					<item id="7895" min="1" max="1" chance="0.0499" /> <!-- Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="41.5833" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="7902" min="1" max="1" chance="0.0499" /> <!-- Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="41.5833" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="0.0009">
+					<item id="959" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6688" min="1" max="1" chance="0.0891" /> <!-- Forgotten Blade Edge -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25.4" />
@@ -676,6 +826,23 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="12" max="27" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0206">
+					<item id="289" min="1" max="1" chance="0.5964" /> <!-- Soul Bow -->
+					<item id="5534" min="1" max="1" chance="99.4036" /> <!-- Soul Bow Shaft -->
+				</group>
+				<group chance="0.0025">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6695" min="1" max="1" chance="0.0262" /> <!-- Demon Splinter Blade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="15.6" />
@@ -727,6 +894,24 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="41" max="94" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.25">
+					<item id="5320" min="1" max="1" chance="0.3352" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.6648" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.3352" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.6648" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6698" min="1" max="1" chance="0.3411" /> <!-- Sealed Tateossian Earring Part -->
+				<item id="6699" min="1" max="1" chance="0.5116" /> <!-- Sealed Tateossian Ring Gem -->
+				<item id="6700" min="1" max="1" chance="0.2557" /> <!-- Sealed Tateossian Necklace Chain -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="28.4" />
@@ -773,6 +958,26 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="58" max="136" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0012">
+					<item id="236" min="1" max="1" chance="100" /> <!-- Soul Separator -->
+				</group>
+				<group chance="0.0176">
+					<item id="5537" min="1" max="1" chance="58.0917" /> <!-- Soul Separator Head -->
+					<item id="959" min="1" max="1" chance="1.4459" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="45929" min="1" max="1" chance="13.4875" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="13.4875" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="13.4874" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="959" min="1" max="1" chance="0.0067" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" grown="9" />
 			<height normal="30" grown="36.5" />
@@ -827,6 +1032,27 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="63" max="146" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.31">
+					<item id="5326" min="1" max="1" chance="0.3341" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.6659" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.3341" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.6659" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="0.0137">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6704" min="1" max="1" chance="0.6293" /> <!-- Sealed Imperial Crusader Boot Design -->
+				<item id="6705" min="1" max="1" chance="0.5993" /> <!-- Sealed Imperial Crusader Shield Fragment -->
+				<item id="6706" min="1" max="1" chance="0.4195" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" grown="13" />
 			<height normal="38.5" grown="46.5" />
@@ -873,24 +1099,35 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="40" max="93" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0008">
+					<item id="81" min="1" max="1" chance="33.3333" /> <!-- Dragon Slayer -->
+					<item id="151" min="1" max="1" chance="33.3333" /> <!-- Sword of Miracles -->
+					<item id="2500" min="1" max="1" chance="33.3334" /> <!-- Dark Legion's Edge -->
+				</group>
+				<group chance="0.0215">
+					<item id="5529" min="1" max="1" chance="27.0524" /> <!-- Dragon Slayer Edge -->
+					<item id="5546" min="1" max="1" chance="27.0524" /> <!-- Sword of Miracles Edge -->
+					<item id="5545" min="1" max="1" chance="27.0524" /> <!-- Dark Legion's Edge Blade -->
+					<item id="45929" min="1" max="1" chance="6.2809" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="6.2809" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="6.281" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6701" min="1" max="1" chance="0.0999" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+				<item id="6702" min="1" max="1" chance="0.1599" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
+				<item id="13099" min="1" max="1" chance="0.2672" /> <!-- Sealed Arcana Sigil Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6327" min="1" max="1" chance="0.03" /> <!-- Sealed Majestic Earring -->
-				<item id="57" min="61" max="143" chance="70" /> <!-- Adena -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.3" /> <!-- Thin Braid -->
-				<item id="36882" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="9" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22133" level="78" type="Monster" name="Guardian of the Grail">
 		<parameters>
@@ -938,6 +1175,25 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="15" max="36" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0273">
+					<item id="236" min="1" max="1" chance="0.5964" /> <!-- Soul Separator -->
+					<item id="5537" min="1" max="1" chance="99.4036" /> <!-- Soul Separator Head -->
+				</group>
+				<group chance="0.0003">
+					<item id="959" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6688" min="1" max="1" chance="0.0116" /> <!-- Forgotten Blade Edge -->
+				<item id="6689" min="1" max="1" chance="0.0116" /> <!-- Basalt Battlehammer Head -->
+				<item id="6690" min="1" max="1" chance="0.0116" /> <!-- Imperial Staff Head -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="22" />
@@ -987,6 +1243,29 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="40" max="92" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0699">
+					<item id="81" min="1" max="1" chance="0.1988" /> <!-- Dragon Slayer -->
+					<item id="5529" min="1" max="1" chance="33.1345" /> <!-- Dragon Slayer Edge -->
+					<item id="151" min="1" max="1" chance="0.1988" /> <!-- Sword of Miracles -->
+					<item id="5546" min="1" max="1" chance="33.1345" /> <!-- Sword of Miracles Edge -->
+					<item id="2500" min="1" max="1" chance="0.1988" /> <!-- Dark Legion's Edge -->
+					<item id="5545" min="1" max="1" chance="33.1346" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="0.0086">
+					<item id="960" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6707" min="1" max="1" chance="0.0815" /> <!-- Sealed Draconic Leather Armor Part -->
+				<item id="6708" min="1" max="1" chance="0.3976" /> <!-- Sealed Draconic Leather Glove Fabric -->
+				<item id="6709" min="1" max="1" chance="0.3976" /> <!-- Sealed Draconic Leather Boot Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="34.5" />
@@ -995,8 +1274,8 @@
 	<npc id="22135" level="78" type="Monster" name="Beholder of Light">
 		<parameters>
 			<minions name="Privates">
-				<npc id="22130" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22131" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="22130" count="1" respawnTime="360" weightPoint="1" /> <!-- Divine Advocate -->
+				<npc id="22131" count="1" respawnTime="360" weightPoint="1" /> <!-- Pilgrim of Light -->
 			</minions>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1037,6 +1316,31 @@
 				<clan>SOLINA</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="64" max="149" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0201">
+					<item id="6326" min="1" max="1" chance="23.0746" /> <!-- Sealed Majestic Necklace -->
+					<item id="6327" min="1" max="1" chance="30.7763" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="46.1491" /> <!-- Sealed Majestic Ring -->
+				</group>
+				<group chance="0.3663">
+					<item id="6344" min="1" max="1" chance="22.6652" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6342" min="1" max="1" chance="30.2303" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6346" min="1" max="1" chance="45.3303" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="45929" min="1" max="1" chance="0.5914" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.5914" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.5914" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6691" min="1" max="1" chance="0.0479" /> <!-- Angel Slayer Blade -->
+				<item id="6693" min="1" max="1" chance="0.0479" /> <!-- Dragon Hunter Axe Blade -->
+				<item id="6694" min="1" max="1" chance="0.0479" /> <!-- Saint Spear Blade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47" />
@@ -1058,10 +1362,10 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="15841.0094637224" hpRegen="8.5" mp="2355.23114355231" mpRegen="3" />
 			<attack physical="9309.39716312057" magical="1083.58169090317" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.795686388808" magical="358.947456020956" evasion="5" />
+			<defence physical="420.795686388808" magical="358.947456020956" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="33" />
@@ -1099,20 +1403,6 @@
 			<radius normal="17" />
 			<height normal="30.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22137" level="99" type="Monster" name="Anteroom Gatekeeper">
 		<parameters>
@@ -1130,10 +1420,10 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="15841.0094637224" hpRegen="8.5" mp="2355.23114355231" mpRegen="3" />
 			<attack physical="9309.39716312057" magical="1083.88757642891" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.795686388808" magical="358.947456020956" evasion="3" />
+			<defence physical="420.795686388808" magical="358.947456020956" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="33" />
@@ -1172,20 +1462,6 @@
 			<radius normal="40" />
 			<height normal="30.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22138" level="99" type="Monster" name="Chapel Gatekeeper">
 		<parameters>
@@ -1203,10 +1479,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.092485549" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.795686388808" magical="358.947033627017" evasion="7" />
+			<defence physical="420.795686388808" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="33" />
@@ -1244,20 +1520,6 @@
 			<radius normal="40" />
 			<height normal="30.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22139" level="98" type="Monster" name="Old Aristocrat's Soldier">
 		<parameters>
@@ -1276,10 +1538,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="341.185309585893" magical="349.884064457392" evasion="3" />
+			<defence physical="341.185309585893" magical="349.884064457392" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -1312,22 +1574,29 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.8158">
+					<item id="36523" min="1" max="1" chance="91.1962" /> <!-- Adamantite -->
+					<item id="36524" min="1" max="1" chance="8.4523" /> <!-- Orichalcum -->
+					<item id="17526" min="1" max="1" chance="0.3515" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="7.3889" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0002" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="2.614" /> <!-- Adamantite -->
-				<item id="36524" min="1" max="1" chance="0.3" /> <!-- Orichalcum -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="7.452" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22140" level="98" type="Monster" name="Resurrected Worker">
 		<parameters>
@@ -1346,10 +1615,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="341.185309585893" magical="349.884064457392" evasion="2" />
+			<defence physical="341.185309585893" magical="349.884064457392" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -1381,22 +1650,29 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.8158">
+					<item id="36523" min="1" max="1" chance="91.1962" /> <!-- Adamantite -->
+					<item id="36524" min="1" max="1" chance="8.4523" /> <!-- Orichalcum -->
+					<item id="17526" min="1" max="1" chance="0.3515" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="7.3889" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0002" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="24.6" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="2.547" /> <!-- Adamantite -->
-				<item id="36524" min="1" max="1" chance="0.3" /> <!-- Orichalcum -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="7.367" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22141" level="98" type="Monster" name="Forgotten Victim">
 		<parameters>
@@ -1415,10 +1691,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="341.185309585893" magical="349.884064457392" evasion="2" />
+			<defence physical="341.185309585893" magical="349.884064457392" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="36" />
@@ -1450,25 +1726,34 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0206">
+					<item id="17436" min="1" max="1" chance="2.9126" /> <!-- Eternal Leather Helmet - Light Armor -->
+					<item id="35344" min="1" max="1" chance="97.0874" /> <!-- Eternal Leather Helmet Ingredient -->
+				</group>
+				<group chance="0.0428">
+					<item id="36563" min="1" max="1" chance="87.8083" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1382" /> <!-- Greater Synthetic Cokes -->
+					<item id="35468" min="1" max="1" chance="0.5842" /> <!-- Recipe:  Eternal Leather Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="3.4693" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="7.3889" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0002" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="24.6" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17436" min="1" max="1" chance="0.0009" /> <!-- Eternal Leather Helmet - Light Armor -->
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35344" min="1" max="1" chance="0.03" /> <!-- Eternal Leather Helmet Ingredient -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35468" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Leather Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="7.407" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22142" level="98" type="Monster" name="Triol's Layperson">
 		<parameters>
@@ -1498,10 +1783,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="511.336014495956" magical="258.609960685898" evasion="3" />
+			<defence physical="511.336014495956" magical="258.609960685898" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="58" />
@@ -1534,26 +1819,35 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0309">
+					<item id="17433" min="1" max="1" chance="2.9126" /> <!-- Eternal Gauntlets - Heavy Armor -->
+					<item id="35341" min="1" max="1" chance="97.0874" /> <!-- Eternal Gauntlet Ingredient -->
+				</group>
+				<group chance="0.4227">
+					<item id="36523" min="1" max="1" chance="91.1153" /> <!-- Adamantite -->
+					<item id="36524" min="1" max="1" chance="8.4448" /> <!-- Orichalcum -->
+					<item id="35465" min="1" max="1" chance="0.0887" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+					<item id="17526" min="1" max="1" chance="0.3512" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36523" min="1" max="1" chance="1.9968" /> <!-- Adamantite -->
+				<item id="36524" min="1" max="1" chance="0.1851" /> <!-- Orichalcum -->
+				<item id="19447" min="1" max="1" chance="0.0008" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17433" min="1" max="1" chance="0.0009" /> <!-- Eternal Gauntlets - Heavy Armor -->
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="0.3" /> <!-- Adamantite -->
-				<item id="35341" min="1" max="1" chance="0.03" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="36524" min="1" max="1" chance="0.03" /> <!-- Orichalcum -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35465" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-			</drop>
-			<spoil>
-				<item id="36523" min="1" max="1" chance="1.991" /> <!-- Adamantite -->
-				<item id="36524" min="1" max="1" chance="0.3" /> <!-- Orichalcum -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22143" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -1584,10 +1878,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="511.336014495956" magical="258.609960685898" evasion="4" />
+			<defence physical="511.336014495956" magical="258.609960685898" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1621,22 +1915,31 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.04">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0035">
+					<item id="35462" min="1" max="1" chance="14.4128" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="85.5872" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0012" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0103" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22144" level="98" type="Monster" name="Resurrected Temple Knight">
 		<parameters>
@@ -1654,10 +1957,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="341.185309585893" magical="349.884064457392" evasion="4" />
+			<defence physical="341.185309585893" magical="349.884064457392" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -1689,25 +1992,34 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0244">
+					<item id="35331" min="1" max="1" chance="100" /> <!-- Helios Fighter Fragment -->
+				</group>
+				<group chance="0.0427">
+					<item id="36563" min="1" max="1" chance="88.0087" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1567" /> <!-- Greater Synthetic Cokes -->
+					<item id="35455" min="1" max="1" chance="0.3574" /> <!-- Recipe:  Helios Fighter (60%) -->
+					<item id="17526" min="1" max="1" chance="3.4772" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.1948" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0181" /> <!-- Greater Synthetic Cokes -->
+				<item id="19448" min="1" max="1" chance="0.0068" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35331" min="1" max="1" chance="0.03" /> <!-- Helios Fighter Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35455" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Fighter (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22145" level="98" type="Monster" name="Ritual Sacrifice">
 		<parameters>
@@ -1726,10 +2038,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15761.0404624277" hpRegen="8.5" mp="2317.49174917492" mpRegen="3" />
 			<attack physical="8876.846782921" magical="947.829689139778" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="511.336014495956" magical="258.609960685898" evasion="3" />
+			<defence physical="511.336014495956" magical="258.609960685898" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -1760,25 +2072,34 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1303" max="3042" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0244">
+					<item id="35333" min="1" max="1" chance="100" /> <!-- Helios Thrower Fragment -->
+				</group>
+				<group chance="0.0425">
+					<item id="36563" min="1" max="1" chance="88.35" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1884" /> <!-- Greater Synthetic Cokes -->
+					<item id="19448" min="1" max="1" chance="3.1028" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="35457" min="1" max="1" chance="0.3588" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.1948" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0181" /> <!-- Greater Synthetic Cokes -->
+				<item id="17526" min="1" max="1" chance="0.0077" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22146" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -1808,10 +2129,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.851063829787" magical="265.308677028665" evasion="2" />
+			<defence physical="630.851063829787" magical="265.308677028665" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -1845,32 +2166,39 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.014">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0036">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="6.88" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0001" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.873" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22147" level="99" type="Monster" name="Ritual Offering">
 		<parameters>
@@ -1888,10 +2216,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="5" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -1924,32 +2252,37 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1988">
+					<item id="36563" min="1" max="1" chance="87.9968" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1556" /> <!-- Greater Synthetic Cokes -->
+					<item id="17526" min="1" max="1" chance="3.4767" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="0.3709" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="6.88" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0001" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.922" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22148" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -1969,10 +2302,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15681.0299527063" hpRegen="8.5" mp="2331.32646597993" mpRegen="3" />
 			<attack physical="9215.37303677614" magical="981.019470321114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="624.47883086181" magical="262.628791402113" evasion="4" />
+			<defence physical="624.47883086181" magical="262.628791402113" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2006,25 +2339,40 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0372">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.003">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0011" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0096" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22149" level="99" type="Monster" name="Ritual Offering">
 		<parameters>
@@ -2043,10 +2391,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="4" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -2079,32 +2427,39 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0227">
+					<item id="35327" min="1" max="1" chance="100" /> <!-- Helios Shaper Fragment -->
+				</group>
+				<group chance="0.0022">
+					<item id="35451" min="1" max="1" chance="8.4988" /> <!-- Recipe:  Helios Shaper (60%) -->
+					<item id="17526" min="1" max="1" chance="82.6818" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="8.8194" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="6.88" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0001" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35327" min="1" max="1" chance="0.03" /> <!-- Helios Shaper Fragment -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="35451" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Shaper (60%) -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.919" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22150" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -2125,10 +2480,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15681.0299527063" hpRegen="8.5" mp="2331.32646597993" mpRegen="3" />
 			<attack physical="9215.37303677614" magical="981.019470321114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="624.47883086181" magical="262.628791402113" evasion="5" />
+			<defence physical="624.47883086181" magical="262.628791402113" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2163,25 +2518,40 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0372">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.003">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0011" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0096" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22151" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -2212,10 +2582,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.851063829787" magical="265.308677028665" evasion="7" />
+			<defence physical="630.851063829787" magical="265.308677028665" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2250,26 +2620,39 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.014">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0036">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="6.88" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0001" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22152" level="99" type="Monster" name="Temple Guard">
 		<parameters>
@@ -2288,10 +2671,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="2" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -2324,32 +2707,39 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0223">
+					<item id="35340" min="1" max="1" chance="100" /> <!-- Eternal Gaiter Ingredient -->
+				</group>
+				<group chance="0.0037">
+					<item id="35464" min="1" max="1" chance="5.0775" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+					<item id="17526" min="1" max="1" chance="50.2531" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="44.6694" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="6.88" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0001" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35340" min="1" max="1" chance="0.03" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35464" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Gaiters (60%) -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.886" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22153" level="99" type="Monster" name="Temple Guard Captain">
 		<parameters>
@@ -2369,10 +2759,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="2" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -2408,19 +2798,32 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35329" min="1" max="1" chance="0.03" /> <!-- Helios Slasher Fragment -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="35453" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Slasher (60%) -->
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0227">
+					<item id="35329" min="1" max="1" chance="100" /> <!-- Helios Slasher Fragment -->
+				</group>
+				<group chance="0.002">
+					<item id="35453" min="1" max="1" chance="9.3585" /> <!-- Recipe:  Helios Slasher (60%) -->
+					<item id="19447" min="1" max="1" chance="9.7116" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="80.9299" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40207" min="1" max="1" chance="6.903" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
+				<item id="40207" min="1" max="1" chance="6.88" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0001" /> <!-- Recipe: R99 (100%) -->
 			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="17" />
@@ -2444,10 +2847,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15681.0299527063" hpRegen="8.5" mp="2331.32646597993" mpRegen="3" />
 			<attack physical="9215.37303677614" magical="981.019470321114" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="624.47883086181" magical="262.628791402113" evasion="7" />
+			<defence physical="624.47883086181" magical="262.628791402113" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -2479,28 +2882,39 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="1213" max="2830" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1596">
+					<item id="36563" min="1" max="1" chance="87.6834" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1266" /> <!-- Greater Synthetic Cokes -->
+					<item id="17526" min="1" max="1" chance="3.4643" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="0.3695" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="35457" min="1" max="1" chance="0.3562" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.1814" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0168" /> <!-- Greater Synthetic Cokes -->
+				<item id="17526" min="1" max="1" chance="0.0072" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22155" level="99" type="Monster" name="Triol's High Priest">
 		<parameters>
@@ -2508,9 +2922,9 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22156" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22157" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22158" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22156" count="2" respawnTime="0" weightPoint="1" /> <!-- Triol's Priest -->
+				<npc id="22157" count="1" respawnTime="0" weightPoint="1" /> <!-- Triol's Priest -->
+				<npc id="22158" count="2" respawnTime="0" weightPoint="1" /> <!-- Triol's Believer -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="PhysicalSpecial" id="15432" level="1" />
@@ -2526,10 +2940,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="525.700934579439" magical="304.990765674876" evasion="7" />
+			<defence physical="525.700934579439" magical="304.990765674876" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -2565,20 +2979,26 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="17449" min="1" max="1" chance="0.003" /> <!-- Eternal Ring -->
-				<item id="57" min="4001" max="9338" chance="20" /> <!-- Adena -->
-				<item id="35357" min="1" max="1" chance="0.075" /> <!-- Eternal Ring Gem -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35481" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Ring (60%) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="17449" min="1" max="1" chance="5.6606" /> <!-- Eternal Ring -->
+					<item id="35357" min="1" max="1" chance="94.3394" /> <!-- Eternal Ring Gem -->
+				</group>
+				<group chance="0.0072">
+					<item id="35481" min="1" max="1" chance="16.3078" /> <!-- Recipe:  Eternal Ring (60%) -->
+					<item id="19447" min="1" max="1" chance="8.967" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="74.7252" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40207" min="1" max="1" chance="23.23" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
 			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="8" />
@@ -2601,10 +3021,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.841121495327" magical="265.209361456414" evasion="8" />
+			<defence physical="630.841121495327" magical="265.209361456414" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2636,26 +3056,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22157" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -2673,10 +3099,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.841121495327" magical="265.209361456414" evasion="7" />
+			<defence physical="630.841121495327" magical="265.209361456414" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2708,26 +3134,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22158" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -2747,10 +3179,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="624.46898895497" magical="262.53047901746" evasion="7" />
+			<defence physical="624.46898895497" magical="262.53047901746" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="58" />
@@ -2784,25 +3216,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1229">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0099">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0038" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0315" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22159" level="99" type="Monster" name="Triol's High Priest">
 		<parameters>
@@ -2810,9 +3250,9 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22160" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22161" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22162" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22160" count="1" respawnTime="0" weightPoint="1" /> <!-- Triol's Priest -->
+				<npc id="22161" count="2" respawnTime="0" weightPoint="1" /> <!-- Ritual Sacrifice -->
+				<npc id="22162" count="2" respawnTime="0" weightPoint="1" /> <!-- Triol's Believer -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="PhysicalSpecial" id="15432" level="1" />
@@ -2828,10 +3268,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="525.700934579439" magical="304.990765674876" evasion="8" />
+			<defence physical="525.700934579439" magical="304.990765674876" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -2865,27 +3305,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="17449" min="1" max="1" chance="5.6606" /> <!-- Eternal Ring -->
+					<item id="35357" min="1" max="1" chance="94.3394" /> <!-- Eternal Ring Gem -->
+				</group>
+				<group chance="0.0072">
+					<item id="35481" min="1" max="1" chance="16.3078" /> <!-- Recipe:  Eternal Ring (60%) -->
+					<item id="19447" min="1" max="1" chance="8.967" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="74.7252" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="19.1" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17449" min="1" max="1" chance="0.003" /> <!-- Eternal Ring -->
-				<item id="57" min="4001" max="9338" chance="20" /> <!-- Adena -->
-				<item id="35357" min="1" max="1" chance="0.075" /> <!-- Eternal Ring Gem -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35481" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Ring (60%) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="23.23" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22160" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -2903,10 +3349,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.560747663551" magical="358.812665499854" evasion="8" />
+			<defence physical="420.560747663551" magical="358.812665499854" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -2938,26 +3384,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22161" level="98" type="Monster" name="Ritual Sacrifice">
 		<parameters>
@@ -2975,10 +3427,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="624.46898895497" magical="262.53047901746" evasion="7" />
+			<defence physical="624.46898895497" magical="262.53047901746" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -3011,28 +3463,35 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="35333" min="1" max="1" chance="100" /> <!-- Helios Thrower Fragment -->
+				</group>
+				<group chance="0.1053">
+					<item id="36563" min="1" max="1" chance="87.6834" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1266" /> <!-- Greater Synthetic Cokes -->
+					<item id="17526" min="1" max="1" chance="3.4643" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="0.3695" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="35457" min="1" max="1" chance="0.3562" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.5985" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0555" /> <!-- Greater Synthetic Cokes -->
+				<item id="17526" min="1" max="1" chance="0.0236" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22162" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -3052,10 +3511,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="416.312659303314" magical="355.188295141269" evasion="7" />
+			<defence physical="416.312659303314" magical="355.188295141269" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="58" />
@@ -3089,25 +3548,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1229">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0099">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0038" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0315" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22163" level="99" type="Monster" name="Triol's High Priest">
 		<parameters>
@@ -3115,9 +3582,9 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22164" count="1" respawnTime="2" weightPoint="1" />
-				<npc id="22165" count="2" respawnTime="1" weightPoint="1" />
-				<npc id="22166" count="2" respawnTime="2" weightPoint="1" />
+				<npc id="22164" count="1" respawnTime="2" weightPoint="1" /> <!-- Triol's Believer -->
+				<npc id="22165" count="2" respawnTime="1" weightPoint="1" /> <!-- Triol's Priest -->
+				<npc id="22166" count="2" respawnTime="2" weightPoint="1" /> <!-- Triol's Believer -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="SpecialDDMagicUse" value="30" />
@@ -3136,10 +3603,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="525.700934579439" magical="304.990765674876" evasion="8" />
+			<defence physical="525.700934579439" magical="304.990765674876" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -3175,27 +3642,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="17449" min="1" max="1" chance="5.6606" /> <!-- Eternal Ring -->
+					<item id="35357" min="1" max="1" chance="94.3394" /> <!-- Eternal Ring Gem -->
+				</group>
+				<group chance="0.0072">
+					<item id="35481" min="1" max="1" chance="16.3078" /> <!-- Recipe:  Eternal Ring (60%) -->
+					<item id="19447" min="1" max="1" chance="8.967" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="74.7252" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="19.1" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17449" min="1" max="1" chance="0.003" /> <!-- Eternal Ring -->
-				<item id="57" min="4001" max="9338" chance="20" /> <!-- Adena -->
-				<item id="35357" min="1" max="1" chance="0.075" /> <!-- Eternal Ring Gem -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35481" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Ring (60%) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="23.23" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22164" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -3213,10 +3686,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="416.312659303314" magical="355.188295141269" evasion="8" />
+			<defence physical="416.312659303314" magical="355.188295141269" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="58" />
@@ -3248,25 +3721,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1229">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0099">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0038" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0315" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22165" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -3286,10 +3767,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.841121495327" magical="265.209361456414" evasion="7" />
+			<defence physical="630.841121495327" magical="265.209361456414" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3323,26 +3804,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22166" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -3361,10 +3848,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="624.46898895497" magical="262.53047901746" evasion="7" />
+			<defence physical="624.46898895497" magical="262.53047901746" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3397,25 +3884,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1229">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0099">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0038" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0315" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22167" level="99" type="Monster" name="Triol's High Priest">
 		<parameters>
@@ -3423,9 +3918,9 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22168" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22169" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22170" count="3" respawnTime="0" weightPoint="1" />
+				<npc id="22168" count="1" respawnTime="0" weightPoint="1" /> <!-- Triol's Priest -->
+				<npc id="22169" count="1" respawnTime="0" weightPoint="1" /> <!-- Ritual Sacrifice -->
+				<npc id="22170" count="3" respawnTime="0" weightPoint="1" /> <!-- Triol's Believer -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="PhysicalSpecial" id="15432" level="1" />
@@ -3441,10 +3936,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="525.700934579439" magical="304.990765674876" evasion="9" />
+			<defence physical="525.700934579439" magical="304.990765674876" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -3478,27 +3973,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="17449" min="1" max="1" chance="5.6606" /> <!-- Eternal Ring -->
+					<item id="35357" min="1" max="1" chance="94.3394" /> <!-- Eternal Ring Gem -->
+				</group>
+				<group chance="0.0072">
+					<item id="35481" min="1" max="1" chance="16.3078" /> <!-- Recipe:  Eternal Ring (60%) -->
+					<item id="19447" min="1" max="1" chance="8.967" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="74.7252" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="19.1" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17449" min="1" max="1" chance="0.003" /> <!-- Eternal Ring -->
-				<item id="57" min="4001" max="9338" chance="20" /> <!-- Adena -->
-				<item id="35357" min="1" max="1" chance="0.075" /> <!-- Eternal Ring Gem -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35481" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Ring (60%) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="23.23" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22168" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -3518,10 +4019,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.841121495327" magical="265.209361456414" evasion="9" />
+			<defence physical="630.841121495327" magical="265.209361456414" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3555,26 +4056,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22169" level="98" type="Monster" name="Ritual Sacrifice">
 		<parameters>
@@ -3592,10 +4099,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="624.46898895497" magical="262.53047901746" evasion="8" />
+			<defence physical="624.46898895497" magical="262.53047901746" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -3628,28 +4135,35 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="35333" min="1" max="1" chance="100" /> <!-- Helios Thrower Fragment -->
+				</group>
+				<group chance="0.1053">
+					<item id="36563" min="1" max="1" chance="87.6834" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1266" /> <!-- Greater Synthetic Cokes -->
+					<item id="17526" min="1" max="1" chance="3.4643" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="0.3695" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="35457" min="1" max="1" chance="0.3562" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.5985" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0555" /> <!-- Greater Synthetic Cokes -->
+				<item id="17526" min="1" max="1" chance="0.0236" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22170" level="98" type="Monster" name="Triol's Believer">
 		<parameters>
@@ -3667,10 +4181,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="416.312659303314" magical="355.188295141269" evasion="8" />
+			<defence physical="416.312659303314" magical="355.188295141269" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="58" />
@@ -3702,25 +4216,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1229">
+					<item id="35338" min="1" max="1" chance="100" /> <!-- Eternal Helmet Ingredient -->
+				</group>
+				<group chance="0.0099">
+					<item id="35462" min="1" max="1" chance="7.782" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="46.2117" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="4.9292" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.0771" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="19447" min="1" max="1" chance="0.0038" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.0315" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-			</drop>
-			<spoil>
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22171" level="99" type="Monster" name="Triol's High Priest">
 		<parameters>
@@ -3728,9 +4250,9 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22172" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22173" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="22174" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22172" count="2" respawnTime="0" weightPoint="1" /> <!-- Ritual Sacrifice -->
+				<npc id="22173" count="1" respawnTime="0" weightPoint="1" /> <!-- Triol's Priest -->
+				<npc id="22174" count="2" respawnTime="0" weightPoint="1" /> <!-- Triol's Priest -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="SpecialDDMagicUse" value="30" />
@@ -3749,10 +4271,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="525.700934579439" magical="304.990765674876" evasion="9" />
+			<defence physical="525.700934579439" magical="304.990765674876" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -3788,27 +4310,33 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="17449" min="1" max="1" chance="5.6606" /> <!-- Eternal Ring -->
+					<item id="35357" min="1" max="1" chance="94.3394" /> <!-- Eternal Ring Gem -->
+				</group>
+				<group chance="0.0072">
+					<item id="35481" min="1" max="1" chance="16.3078" /> <!-- Recipe:  Eternal Ring (60%) -->
+					<item id="19447" min="1" max="1" chance="8.967" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="74.7252" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="19.1" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17449" min="1" max="1" chance="0.003" /> <!-- Eternal Ring -->
-				<item id="57" min="4001" max="9338" chance="20" /> <!-- Adena -->
-				<item id="35357" min="1" max="1" chance="0.075" /> <!-- Eternal Ring Gem -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35481" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Ring (60%) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="23.23" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22172" level="98" type="Monster" name="Ritual Sacrifice">
 		<parameters>
@@ -3826,10 +4354,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352650.084661645" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="129011.56537893" magical="13733.6813117891" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="624.46898895497" magical="262.53047901746" evasion="8" />
+			<defence physical="624.46898895497" magical="262.53047901746" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -3862,28 +4390,35 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.075">
+					<item id="35333" min="1" max="1" chance="100" /> <!-- Helios Thrower Fragment -->
+				</group>
+				<group chance="0.1053">
+					<item id="36563" min="1" max="1" chance="87.6834" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.1266" /> <!-- Greater Synthetic Cokes -->
+					<item id="17526" min="1" max="1" chance="3.4643" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="0.3695" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="35457" min="1" max="1" chance="0.3562" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.5985" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0555" /> <!-- Greater Synthetic Cokes -->
+				<item id="17526" min="1" max="1" chance="0.0236" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22173" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -3903,10 +4438,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.841121495327" magical="265.209361456414" evasion="8" />
+			<defence physical="630.841121495327" magical="265.209361456414" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -3940,26 +4475,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22174" level="99" type="Monster" name="Triol's Priest">
 		<parameters>
@@ -3979,10 +4520,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.554913295" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="130328.009923613" magical="13873.8209170114" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.841121495327" magical="265.209361456414" evasion="7" />
+			<defence physical="630.841121495327" magical="265.209361456414" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4016,26 +4557,32 @@
 				<clan>TRIOLL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="4001" max="9338" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0461">
+					<item id="35339" min="1" max="1" chance="100" /> <!-- Eternal Breastplate Ingredient -->
+				</group>
+				<group chance="0.0119">
+					<item id="35463" min="1" max="1" chance="3.2351" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="19448" min="1" max="1" chance="45.5364" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="51.2285" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="22.7009" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0005" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7.7" />
 			<height normal="28.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1213" max="2830" chance="20" /> <!-- Adena -->
-				<item id="35339" min="1" max="1" chance="0.03" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="6.813" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22175" level="99" type="Monster" name="Andreas' Escort Captain">
 		<parameters>
@@ -4066,10 +4613,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="3" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="7" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -4100,24 +4647,33 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="5332" max="12445" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1">
+					<item id="35336" min="1" max="1" chance="100" /> <!-- Helios Caster Fragment -->
+				</group>
+				<group chance="0.0128">
+					<item id="35460" min="1" max="1" chance="4.8986" /> <!-- Recipe:  Helios Caster (60%) -->
+					<item id="17526" min="1" max="1" chance="47.6566" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="5.0834" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="42.3614" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="30.2539" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0006" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5332" max="12445" chance="20" /> <!-- Adena -->
-				<item id="35336" min="1" max="1" chance="0.3" /> <!-- Helios Caster Fragment -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="35460" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Caster (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="30.32" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22176" level="99" type="Monster" name="Andreas' Escort">
 		<parameters>
@@ -4136,10 +4692,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="3" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="7" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="38" />
@@ -4169,23 +4725,32 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="5332" max="12445" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2457">
+					<item id="35353" min="1" max="1" chance="100" /> <!-- Eternal Shoe Ingredient -->
+				</group>
+				<group chance="0.0174">
+					<item id="35477" min="1" max="1" chance="11.7955" /> <!-- Recipe:  Eternal Shoes (60%) -->
+					<item id="17526" min="1" max="1" chance="46.6965" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.508" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="40207" min="1" max="1" chance="30.2539" /> <!-- Helios Fragment -->
+				<item id="40212" min="1" max="1" chance="0.0006" /> <!-- Recipe: R99 (100%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="22.3" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5332" max="12445" chance="20" /> <!-- Adena -->
-				<item id="35353" min="1" max="1" chance="0.3" /> <!-- Eternal Shoe Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35477" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Shoes (60%) -->
-			</drop>
-			<spoil>
-				<item id="40207" min="1" max="1" chance="30.96" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="0.0009" /> <!-- Recipe: R99 (100%) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22188" level="99" type="Monster" name="Andreas' Escort Captain">
 		<parameters>
@@ -4193,8 +4758,8 @@
 			<param name="MoveAroundSocial1" value="80" />
 			<param name="MoveAroundSocial2" value="98" />
 			<minions name="Privates">
-				<npc id="22189" count="2" respawnTime="0" weightPoint="1" />
-				<npc id="22190" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="22189" count="2" respawnTime="0" weightPoint="1" /> <!-- Andreas' Escort -->
+				<npc id="22190" count="1" respawnTime="0" weightPoint="1" /> <!-- Ritual Sacrifice -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="PhysicalSpecial" id="15432" level="1" />
@@ -4208,10 +4773,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="30" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="9" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -4243,20 +4808,25 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="5332" max="12445" chance="20" /> <!-- Adena -->
-				<item id="35336" min="1" max="1" chance="0.3" /> <!-- Helios Caster Fragment -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.0075" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="35460" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Caster (60%) -->
+				<group chance="20">
+					<item id="57" min="5332" max="12445" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1">
+					<item id="35336" min="1" max="1" chance="100" /> <!-- Helios Caster Fragment -->
+				</group>
+				<group chance="0.0134">
+					<item id="35460" min="1" max="1" chance="9.3208" /> <!-- Recipe:  Helios Caster (60%) -->
+					<item id="17526" min="1" max="1" chance="90.6792" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40207" min="1" max="1" chance="31.66" /> <!-- Helios Fragment -->
-				<item id="40212" min="1" max="1" chance="9" /> <!-- Recipe: R99 (100%) -->
+				<item id="36533" min="1" max="1" chance="7.1095" /> <!-- Synthetic Braid -->
+				<item id="19447" min="1" max="1" chance="0.0034" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				<item id="19448" min="1" max="1" chance="0.028" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
 			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="13" />
@@ -4279,10 +4849,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="3" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="8" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4311,25 +4881,34 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="5332" max="12445" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2457">
+					<item id="35353" min="1" max="1" chance="100" /> <!-- Eternal Shoe Ingredient -->
+				</group>
+				<group chance="1.7309">
+					<item id="36523" min="1" max="1" chance="91.1153" /> <!-- Adamantite -->
+					<item id="36524" min="1" max="1" chance="8.4448" /> <!-- Orichalcum -->
+					<item id="35477" min="1" max="1" chance="0.0887" /> <!-- Recipe:  Eternal Shoes (60%) -->
+					<item id="17526" min="1" max="1" chance="0.3512" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36523" min="1" max="1" chance="8.1757" /> <!-- Adamantite -->
+				<item id="36524" min="1" max="1" chance="0.7577" /> <!-- Orichalcum -->
+				<item id="19448" min="1" max="1" chance="0.028" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="5332" max="12445" chance="20" /> <!-- Adena -->
-				<item id="36523" min="1" max="1" chance="1.514" /> <!-- Adamantite -->
-				<item id="35353" min="1" max="1" chance="0.3" /> <!-- Eternal Shoe Ingredient -->
-				<item id="36524" min="1" max="1" chance="0.3" /> <!-- Orichalcum -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35477" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Shoes (60%) -->
-			</drop>
-			<spoil>
-				<item id="36523" min="1" max="1" chance="8.179" /> <!-- Adamantite -->
-				<item id="36524" min="1" max="1" chance="0.75" /> <!-- Orichalcum -->
-				<item id="19448" min="1" max="1" chance="0.03" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22190" level="98" type="Monster" name="Ritual Sacrifice">
 		<parameters>
@@ -4347,10 +4926,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="352649.798563671" hpRegen="8.5" mp="23312.6112611261" mpRegen="30" />
 			<attack physical="64505.885631069" magical="6866.90201157992" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="624.47883086181" magical="262.628791402113" evasion="8" />
+			<defence physical="624.47883086181" magical="262.628791402113" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -4380,28 +4959,34 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="20">
+					<item id="57" min="5332" max="12445" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1">
+					<item id="35333" min="1" max="1" chance="100" /> <!-- Helios Thrower Fragment -->
+				</group>
+				<group chance="0.1694">
+					<item id="36563" min="1" max="1" chance="90.8301" /> <!-- Synthetic Cokes -->
+					<item id="36564" min="1" max="1" chance="8.4182" /> <!-- Greater Synthetic Cokes -->
+					<item id="19447" min="1" max="1" chance="0.3828" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="35457" min="1" max="1" chance="0.3689" /> <!-- Recipe:  Helios Thrower (60%) -->
+				</group>
+				<group chance="5">
+					<item id="80306" min="21" max="41" chance="100" /> <!-- Red Libra Coin -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36563" min="1" max="1" chance="0.7976" /> <!-- Synthetic Cokes -->
+				<item id="36564" min="1" max="1" chance="0.0739" /> <!-- Greater Synthetic Cokes -->
+				<item id="17526" min="1" max="1" chance="0.0315" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22191" level="99" type="Monster" name="Andreas' Escort Captain">
 		<parameters>
@@ -4421,10 +5006,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="3" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="9" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -4456,33 +5041,39 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1912" max="4454" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1084">
+					<item id="35338" min="1" max="1" chance="15.444" /> <!-- Eternal Helmet Ingredient -->
+					<item id="35339" min="1" max="1" chance="5.7915" /> <!-- Eternal Breastplate Ingredient -->
+					<item id="35340" min="1" max="1" chance="9.2664" /> <!-- Eternal Gaiter Ingredient -->
+					<item id="35341" min="1" max="1" chance="23.166" /> <!-- Eternal Gauntlet Ingredient -->
+					<item id="35342" min="1" max="1" chance="23.166" /> <!-- Eternal Boot Ingredient -->
+					<item id="35343" min="1" max="1" chance="23.1661" /> <!-- Eternal Shield Ingredient -->
+				</group>
+				<group chance="0.0051">
+					<item id="35462" min="1" max="1" chance="5.457" /> <!-- Recipe:  Eternal Helmet (60%) -->
+					<item id="35463" min="1" max="1" chance="2.0464" /> <!-- Recipe:  Eternal Breastplate (60%) -->
+					<item id="35464" min="1" max="1" chance="3.2742" /> <!-- Recipe:  Eternal Gaiters (60%) -->
+					<item id="35465" min="1" max="1" chance="8.1855" /> <!-- Recipe:  Eternal Gauntlets (60%) -->
+					<item id="35466" min="1" max="1" chance="8.1855" /> <!-- Recipe:  Eternal Boots (60%) -->
+					<item id="35467" min="1" max="1" chance="8.1855" /> <!-- Recipe: Eternal Shield (60%) -->
+					<item id="17526" min="1" max="1" chance="32.4051" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="3.4565" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="28.8043" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="17526" min="1" max="1" chance="0.058" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="23.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1912" max="4454" chance="70" /> <!-- Adena -->
-				<item id="35343" min="1" max="1" chance="0.03" /> <!-- Eternal Shield Ingredient -->
-				<item id="35342" min="1" max="1" chance="0.03" /> <!-- Eternal Boot Ingredient -->
-				<item id="35341" min="1" max="1" chance="0.03" /> <!-- Eternal Gauntlet Ingredient -->
-				<item id="35340" min="1" max="1" chance="0.03" /> <!-- Eternal Gaiter Ingredient -->
-				<item id="35338" min="1" max="1" chance="0.03" /> <!-- Eternal Helmet Ingredient -->
-				<item id="35339" min="1" max="1" chance="0.0075" /> <!-- Eternal Breastplate Ingredient -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35466" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Boots (60%) -->
-				<item id="35465" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Gauntlets (60%) -->
-				<item id="35464" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Gaiters (60%) -->
-				<item id="35463" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Breastplate (60%) -->
-				<item id="35462" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Helmet (60%) -->
-				<item id="19447" min="1" max="1" chance="0.0009" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
-				<item id="35467" min="1" max="1" chance="0.0009" /> <!-- Recipe: Eternal Shield (60%) -->
-			</drop>
-			<spoil>
-				<item id="17526" min="1" max="1" chance="0.075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22192" level="99" type="Monster" name="Andreas' Escort">
 		<parameters>
@@ -4502,10 +5093,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="3" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="8" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4535,22 +5126,28 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2068" max="4816" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.163">
+					<item id="35348" min="1" max="1" chance="100" /> <!-- Eternal Leather Boot Ingredient -->
+				</group>
+				<group chance="0.0115">
+					<item id="35472" min="1" max="1" chance="11.7955" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+					<item id="17526" min="1" max="1" chance="46.6965" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.508" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="17526" min="1" max="1" chance="0.0627" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="2068" max="4816" chance="70" /> <!-- Adena -->
-				<item id="35348" min="1" max="1" chance="0.3" /> <!-- Eternal Leather Boot Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35472" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Leather Boots (60%) -->
-			</drop>
-			<spoil>
-				<item id="17526" min="1" max="1" chance="0.075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22193" level="99" type="Monster" name="Andreas' Escort">
 		<parameters>
@@ -4569,10 +5166,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="356248.265895954" hpRegen="8.5" mp="23550.495049505" mpRegen="3" />
 			<attack physical="65164.108953835" magical="6936.97244026951" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="420.744680851064" magical="358.947033627017" evasion="8" />
+			<defence physical="420.744680851064" magical="358.947033627017" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -4601,22 +5198,28 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1912" max="4454" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1507">
+					<item id="35347" min="1" max="1" chance="100" /> <!-- Eternal Leather Glove Ingredient -->
+				</group>
+				<group chance="0.0106">
+					<item id="35471" min="1" max="1" chance="11.7955" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+					<item id="17526" min="1" max="1" chance="46.6965" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19448" min="1" max="1" chance="41.508" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="17526" min="1" max="1" chance="0.058" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1912" max="4454" chance="70" /> <!-- Adena -->
-				<item id="35347" min="1" max="1" chance="0.3" /> <!-- Eternal Leather Glove Ingredient -->
-				<item id="17526" min="1" max="1" chance="0.003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="35471" min="1" max="1" chance="0.003" /> <!-- Recipe: Eternal Leather Gloves (60%) -->
-			</drop>
-			<spoil>
-				<item id="17526" min="1" max="1" chance="0.075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22194" level="99" type="Monster" name="Anteroom Gatekeeper">
 		<parameters>
@@ -4632,10 +5235,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15841.0404624277" hpRegen="8.5" mp="2355.11551155116" mpRegen="3" />
 			<attack physical="9309.40745551875" magical="991.029873079492" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="630.851063829787" magical="265.308677028665" evasion="3" />
+			<defence physical="630.851063829787" magical="265.308677028665" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="33" />
@@ -4672,20 +5275,6 @@
 			<radius normal="40" />
 			<height normal="22" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22195" level="98" type="Monster" name="Ritual Sacrifice">
 		<parameters>
@@ -4704,10 +5293,10 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="15681.0299527063" hpRegen="8.5" mp="2331.32646597993" mpRegen="3" />
 			<attack physical="9215.37303677614" magical="981.019470321114" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="624.47883086181" magical="262.628791402113" evasion="3" />
+			<defence physical="624.47883086181" magical="262.628791402113" evasion="0" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<speed>
 				<walk ground="30" />
@@ -4738,37 +5327,33 @@
 				<clan>ANDREAS</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1912" max="4454" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0413">
+					<item id="17526" min="1" max="1" chance="90.3614" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="19447" min="1" max="1" chance="9.6386" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="17526" min="1" max="1" chance="0.058" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="25.8" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1303" max="3042" chance="20" /> <!-- Adena -->
-				<item id="35333" min="1" max="1" chance="0.03" /> <!-- Helios Thrower Fragment -->
-				<item id="36563" min="1" max="1" chance="0.03" /> <!-- Synthetic Cokes -->
-				<item id="19448" min="1" max="1" chance="0.003" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
-				<item id="36564" min="1" max="1" chance="0.003" /> <!-- Greater Synthetic Cokes -->
-				<item id="35457" min="1" max="1" chance="0.0009" /> <!-- Recipe: Helios Thrower (60%) -->
-			</drop>
-			<spoil>
-				<item id="36563" min="1" max="1" chance="0.3" /> <!-- Synthetic Cokes -->
-				<item id="36564" min="1" max="1" chance="0.03" /> <!-- Greater Synthetic Cokes -->
-				<item id="17526" min="1" max="1" chance="0.0075" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="22196" level="80" type="Monster" name="Velociraptor">
 		<parameters>
 			<param name="ag_type" value="1" />
 			<minions name="Privates">
-				<npc id="22218" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22223" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22197" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22197" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="22218" count="1" respawnTime="360" weightPoint="1" /> <!-- Velociraptor -->
+				<npc id="22223" count="1" respawnTime="360" weightPoint="1" /> <!-- Velociraptor -->
+				<npc id="22197" count="1" respawnTime="360" weightPoint="1" /> <!-- Velociraptor -->
+				<npc id="22197" count="2" respawnTime="0" weightPoint="1" /> <!-- Velociraptor -->
 			</minions>
 			<param name="ProbSelfRangeBuff1" value="100" />
 			<param name="ProbPhysicalSpecial1" value="10" />
@@ -4801,6 +5386,7 @@
 		<status undying="false" />
 		<skillList>
 			<skill id="4071" level="3" /> <!-- Bow/ Crossbow Resistance -->
+			<skill id="4073" level="10" /> <!-- Stun -->
 			<skill id="4084" level="9" /> <!-- Physical Attack Resistance -->
 			<skill id="4285" level="5" /> <!-- Sleep Resistance -->
 			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
@@ -4811,7 +5397,7 @@
 			<skill id="4416" level="24" /> <!-- Unknown Creature -->
 			<skill id="4417" level="4" /> <!-- Beast -->
 			<skill id="4439" level="2" /> <!-- Greater Hold Resistance -->
-			<skill id="4445" level="1" /> <!-- Greater Spear Resistance -->
+			<skill id="4445" level="2" /> <!-- Greater Spear Resistance -->
 			<skill id="5079" level="1" /> <!-- Haste Focus -->
 			<skill id="5081" level="2" /> <!-- Silence -->
 			<skill id="5082" level="2" /> <!-- Spinning Slasher -->
@@ -4824,25 +5410,31 @@
 				<clan>VELOCIRAPTOR</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="140" max="327" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.827">
+					<item id="36537" min="1" max="1" chance="18.2157" /> <!-- Leather Braid -->
+					<item id="36527" min="1" max="1" chance="79.8073" /> <!-- Synthetic Fiber -->
+					<item id="45929" min="1" max="1" chance="0.6218" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.6218" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="0.1116" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="0.6218" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.4756" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.2855" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0011" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0059" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="47.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="140" max="327" chance="70" /> <!-- Adena -->
-				<item id="36528" min="1" max="1" chance="0.75" /> <!-- Metallic Fiber -->
-				<item id="36538" min="1" max="1" chance="0.3" /> <!-- Durable Leather Braid -->
-				<item id="45929" min="1" max="3" chance="0.03" /> <!-- Spirit Stone -->
-				<item id="45930" min="1" max="1" chance="0.003" /> <!-- Mid-grade Spirit Stone -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="1.451" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.0075" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22197" level="80" type="Monster" name="Velociraptor">
 		<parameters>
@@ -4892,33 +5484,40 @@
 				<clan>VELOCIRAPTOR</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="140" max="327" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8014">
+					<item id="36538" min="1" max="1" chance="16.8297" /> <!-- Durable Leather Braid -->
+					<item id="36528" min="1" max="1" chance="73.7293" /> <!-- Metallic Fiber -->
+					<item id="45929" min="1" max="1" chance="2.9693" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="2.9693" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="0.5332" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="2.9692" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.4756" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.2855" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0011" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0059" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="47.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22198" level="80" type="Monster" name="Velociraptor">
 		<parameters>
 			<param name="mobile_type" value="1" />
 			<minions name="Privates">
-				<npc id="22197" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22218" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22223" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="22197" count="4" respawnTime="0" weightPoint="1" />
+				<npc id="22197" count="1" respawnTime="360" weightPoint="1" /> <!-- Velociraptor -->
+				<npc id="22218" count="1" respawnTime="360" weightPoint="1" /> <!-- Velociraptor -->
+				<npc id="22223" count="1" respawnTime="360" weightPoint="1" /> <!-- Velociraptor -->
+				<npc id="22197" count="4" respawnTime="0" weightPoint="1" /> <!-- Velociraptor -->
 			</minions>
 			<param name="ProbSelfRangeBuff1" value="100" />
 			<param name="ProbPhysicalSpecial1" value="10" />
@@ -4959,7 +5558,7 @@
 			<skill id="4416" level="24" /> <!-- Unknown Creature -->
 			<skill id="4417" level="4" /> <!-- Beast -->
 			<skill id="4439" level="2" /> <!-- Greater Hold Resistance -->
-			<skill id="4445" level="1" /> <!-- Greater Spear Resistance -->
+			<skill id="4445" level="2" /> <!-- Greater Spear Resistance -->
 			<skill id="5079" level="1" /> <!-- Haste Focus -->
 			<skill id="5081" level="2" /> <!-- Silence -->
 			<skill id="5082" level="2" /> <!-- Spinning Slasher -->
@@ -4972,24 +5571,31 @@
 				<clan>VELOCIRAPTOR</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="140" max="327" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2699">
+					<item id="36542" min="1" max="1" chance="39.1471" /> <!-- Silver Wire -->
+					<item id="36537" min="1" max="1" chance="54.895" /> <!-- Leather Braid -->
+					<item id="45929" min="1" max="1" chance="1.8738" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="1.8738" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="0.3365" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="1.8738" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.4756" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.2855" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0011" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0059" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="47.2" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22199" level="80" type="Monster" name="Pterosaur">
 		<parameters>
@@ -5053,24 +5659,30 @@
 				<clan>ALL</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="140" max="327" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3067">
+					<item id="36543" min="1" max="1" chance="31.3603" /> <!-- Adamantite Wire -->
+					<item id="36538" min="1" max="1" chance="43.9726" /> <!-- Durable Leather Braid -->
+					<item id="45929" min="1" max="1" chance="7.758" /> <!-- Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="7.758" /> <!-- Spirit Stone -->
+					<item id="45930" min="1" max="1" chance="1.393" /> <!-- Mid-grade Spirit Stone -->
+					<item id="45929" min="1" max="1" chance="7.7581" /> <!-- Spirit Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="1.4756" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.2855" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0011" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0059" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="36" />
 			<height normal="43.7" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="140" max="327" chance="70" /> <!-- Adena -->
-				<item id="36538" min="1" max="1" chance="0.3" /> <!-- Durable Leather Braid -->
-				<item id="36543" min="1" max="1" chance="0.075" /> <!-- Adamantite Wire -->
-				<item id="45929" min="1" max="3" chance="0.03" /> <!-- Spirit Stone -->
-				<item id="45930" min="1" max="1" chance="0.003" /> <!-- Mid-grade Spirit Stone -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="1.492" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.3" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.0075" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.003" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 </list>

@@ -31,10 +31,18 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Formats log records for enchantment events.
+ */
 public class EnchantFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd MMM H:mm:ss");
 	
+	/**
+	 * Formats an enchantment log record, prefixing a timestamp and rendering player, item and skill parameters specially.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{

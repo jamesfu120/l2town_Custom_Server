@@ -95,6 +95,11 @@ public class Q11033_AntidoteIngredients extends Quest
 			}
 			case "34505-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

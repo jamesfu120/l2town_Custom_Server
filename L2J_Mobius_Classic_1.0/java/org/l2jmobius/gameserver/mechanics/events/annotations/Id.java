@@ -23,6 +23,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * This annotation is used to assign a unique identifier to specific methods.<br>
+ * It helps the system distinguish between different event handlers or actions.
  * @author UnAfraid
  */
 @Repeatable(Ids.class)

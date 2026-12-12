@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the packet sent when a player dismisses an ally from their group.<br>
+ * This class processes the request to remove a specific {@code Player} from a {@code Clan}.
+ */
 public class AllyDismiss extends ClientPacket
 {
 	private String _clanName;
@@ -50,20 +54,23 @@ public class AllyDismiss extends ClientPacket
 			return;
 		}
 		
-		if (player.getClan() == null)
+		final Clan clanObj = player.getClan();
+		if (clanObj == null)
 		{
 			player.sendPacket(SystemMessageId.YOU_ARE_NOT_A_CLAN_MEMBER_AND_CANNOT_PERFORM_THIS_ACTION);
 			return;
 		}
 		
-		final Clan leaderClan = player.getClan();
-		if (leaderClan.getAllyId() == 0)
+		final Clan leaderClan = clanObj;
+		final int allyId = leaderClan.getAllyId();
+		if (allyId == 0)
 		{
 			player.sendPacket(SystemMessageId.YOU_ARE_NOT_CURRENTLY_ALLIED_WITH_ANY_CLANS);
 			return;
 		}
 		
-		if (!player.isClanLeader() || (leaderClan.getId() != leaderClan.getAllyId()))
+		final int leaderClanId = leaderClan.getId();
+		if (!player.isClanLeader() || (leaderClanId != allyId))
 		{
 			player.sendPacket(SystemMessageId.THIS_FEATURE_IS_ONLY_AVAILABLE_TO_ALLIANCE_LEADERS);
 			return;
@@ -76,15 +83,21 @@ public class AllyDismiss extends ClientPacket
 			return;
 		}
 		
-		if (clan.getId() == leaderClan.getId())
+		if (clan.getId() == leaderClanId)
 		{
 			player.sendPacket(SystemMessageId.ALLIANCE_LEADERS_CANNOT_WITHDRAW);
 			return;
 		}
 		
-		if (clan.getAllyId() != leaderClan.getAllyId())
+		if (clan.getAllyId() != allyId)
 		{
 			player.sendPacket(SystemMessageId.DIFFERENT_ALLIANCE);
+			return;
+		}
+		
+		if (clan.isInSiegeBattle())
+		{
+			player.sendPacket(SystemMessageId.YOU_CANNOT_BANISH_A_CLAN_FROM_AN_ALLIANCE_WHILE_THE_CLAN_IS_PARTICIPATING_IN_A_SIEGE);
 			return;
 		}
 		

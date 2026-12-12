@@ -26,7 +26,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 
 import quests.Q10021_EssenceOfTheProphecy.Q10021_EssenceOfTheProphecy;
 import quests.Q10031_ProphecyMachineRestoration.Q10031_ProphecyMachineRestoration;

@@ -480,6 +480,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18266" level="1" /> <!-- Spellbook: Fate of the Exalted -->
 		</skills>
@@ -493,6 +494,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46038" name="Indomitable Hero's Olympiad Gift" type="EtcItem">
 		<!-- An Olympiad gift for heroes who have participated in 50 Olympiad matches. -->
@@ -502,6 +504,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46039" name="Player Commendation Talisman - STR" additionalName="PC-exclusive" type="Armor">
 		<!-- STR +5 when wearing the Talisman. Effect does not stack with identical ones. -->
@@ -1037,6 +1040,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46075" name="Dimensional Augment Pack" type="EtcItem">
 		<!-- Double-click to get 1 of the following: High-grade Spirit Stone, Top-grade Spirit Stone, Spirit Stone: Hair Accessory, Life Stone Instilled with Giants' Power. -->
@@ -1047,6 +1051,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46076" name="Dimensional Enhancement Pack" type="EtcItem">
 		<!-- Double-click to get 1 of the following: Scroll: Enchant Armor (R-grade), Lucky Enchant Stone: Armor (S-grade), Scroll: Enchant Weapon (R-grade), Blessed Scroll: Enchant Armor (R-grade), Lucky Enchant Stone: Armor (R-grade), Lucky Enchant Stone: Weapon (S-grade), Blessed Scroll: Enchant Weapon (R-grade), or Lucky Enchant Stone: Weapon (R-grade). -->
@@ -1057,6 +1062,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46077" name="Lucky Enchant Stone: Weapon (R-grade)" type="EtcItem">
 		<!-- Enchant success rate +10% for weapons (R-grade). Only for items enchanted between +3 and +9. -->
@@ -1082,6 +1088,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46080" name="Recipe: Mysterious Soulshot (R-grade)" type="EtcItem">
 		<!-- For Tyrr Maestros only. Recipe for making a Mysterious Soulshot (R-grade). Requires Create Item level 14. Success rate is 100%. -->
@@ -1149,6 +1156,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46085" name="Treasure Map Piece - 1" type="EtcItem">
 		<!-- A Map Piece obtained using a Premium Account Special Bait. Collect Treasure Map Pieces 1 - 4 and exchange them through a Fishing Guild Member. Then collect Treasure Map Pieces 1 - 5and take them to Fishing Guild Leader Santiago to exchange them for a Treasure Chest. -->
@@ -1158,6 +1166,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46086" name="Treasure Map Piece - 2" type="EtcItem">
 		<!-- A Map Piece obtained using a Premium Account Special Bait. Collect Treasure Map Pieces 1 - 4 and exchange them through a Fishing Guild Member. Then collect Treasure Map Pieces 1 - 5and take them to Fishing Guild Leader Santiago to exchange them for a Treasure Chest. -->
@@ -1167,6 +1176,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46087" name="Treasure Map Piece - 3" type="EtcItem">
 		<!-- A Map Piece obtained using a Premium Account Special Bait. Collect Treasure Map Pieces 1 - 4 and exchange them through a Fishing Guild Member. Then collect Treasure Map Pieces 1 - 5and take them to Fishing Guild Leader Santiago to exchange them for a Treasure Chest. -->
@@ -1176,6 +1186,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46088" name="Treasure Map Piece - 4" type="EtcItem">
 		<!-- A Map Piece obtained using a Premium Account Special Bait. Collect Treasure Map Pieces 1 - 4 and exchange them through a Fishing Guild Member. Then collect Treasure Map Pieces 1 - 5and take them to Fishing Guild Leader Santiago to exchange them for a Treasure Chest. -->
@@ -1185,6 +1196,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46089" name="Treasure Map Piece - 5" type="EtcItem">
 		<!-- A Map Piece obtained using a Premium Account Special Bait. Collect Treasure Map Pieces 1 - 4 and exchange them through a Fishing Guild Member. Then collect Treasure Map Pieces 1 - 5and take them to Fishing Guild Leader Santiago to exchange them for a Treasure Chest. -->
@@ -1194,6 +1206,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46090" name="Treasure Map - Great Pirate Zaken" type="EtcItem">
 		<!-- A map showing the location of some treasure. Seeing that Zaken's signature is at the bottom, it looks like it's Zaken's treasure. Double-click to receive the quest. -->
@@ -1204,6 +1217,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46091" name="Treasure Map - Leona Blackbird" type="EtcItem">
 		<!-- A map showing the location of some treasure. The name Leona Blackbird is written next to the location, so it's probably a treasure for Leona. Double-click to receive the quest. -->
@@ -1214,6 +1228,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46092" name="Treasure Map - Beora" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says, "The legacy of the great Elf queen Beora is here…". Double-click to receive the quest. -->
@@ -1224,6 +1239,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46093" name="Treasure Map - Unknown Gladiator" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says, "He lived a bloody life, but he was a good man. I leave his treasure here". Double-click to receive the quest. -->
@@ -1234,6 +1250,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46094" name="Treasure Map - High Priest Raymond" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says "For the High Priest", so it's probably a gift for the temple. Double-click to receive the quest. -->
@@ -1244,6 +1261,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46095" name="Treasure Map - Turek Orc's Legacy" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says, "Glory to the Turek Orcs". It looks like it is related to the Turek Orcs. Double-click to receive the quest. -->
@@ -1254,6 +1272,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="1" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46096" name="Treasure Map - Great Pirate Zaken" type="EtcItem">
 		<!-- A map showing the location of some treasure. Seeing that Zaken's signature is at the bottom, it looks like it's Zaken's treasure. -->
@@ -1264,6 +1283,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46097" name="Treasure Map - Leona Blackbird" type="EtcItem">
 		<!-- A map showing the location of some treasure. The name Leona Blackbird is written next to the location, so it's probably a treasure for Leona. -->
@@ -1274,6 +1294,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46098" name="Treasure Map - Beora" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says, "The legacy of the great Elf queen Beora is here…". -->
@@ -1284,6 +1305,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46099" name="Treasure Map - Unknown Gladiator" type="EtcItem">
 		<!-- A map showing the location of some treasure. It says, "He lived a bloody life, but he was a good man. I leave his treasure here". -->
@@ -1294,5 +1316,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

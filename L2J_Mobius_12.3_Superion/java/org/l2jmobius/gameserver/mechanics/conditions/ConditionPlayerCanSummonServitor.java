@@ -22,18 +22,30 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Player Can Summon condition implementation.
+ * Condition checking whether the player may summon a servitor.
  * @author Sdw
  */
 public class ConditionPlayerCanSummonServitor extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a condition matching the given expected state.
+	 * @param value The required summon-allowed state.
+	 */
 	public ConditionPlayerCanSummonServitor(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks whether the player may summon a servitor, requiring no mount, flight, observer mode or teleport and fewer than four servitors.
+	 * @param effector The acting {@code Creature}.
+	 * @param effected The target {@code Creature}.
+	 * @param skill The {@code Skill} used.
+	 * @param item The {@code ItemTemplate} involved.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -44,7 +56,7 @@ public class ConditionPlayerCanSummonServitor extends Condition
 		}
 		
 		boolean canSummon = true;
-		if (player.isFlyingMounted() || player.isMounted() || player.inObserverMode() || player.isTeleporting())
+		if (player.isFlyingMounted() || player.isMounted() || player.getObserverMode().isActive() || player.isTeleporting())
 		{
 			canSummon = false;
 		}

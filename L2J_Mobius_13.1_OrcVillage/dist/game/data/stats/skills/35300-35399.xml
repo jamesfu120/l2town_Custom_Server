@@ -1517,7 +1517,7 @@
 				<stat>LUC</stat>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -1529,9 +1529,9 @@
 					<value level="9">40</value>
 					<value level="10">40</value>
 					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</PARALYZE>
-				<POISON>
+					<value level="12">40</value>
+				</CONFUSION>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -1543,39 +1543,11 @@
 					<value level="9">40</value>
 					<value level="10">40</value>
 					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</POISON>
-				<SHOCK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</SHOCK>
-				<BLEED>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</BLEED>
+					<value level="12">40</value>
+				</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -1587,9 +1559,9 @@
 					<value level="9">40</value>
 					<value level="10">40</value>
 					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</PARALYZE>
-				<POISON>
+					<value level="12">40</value>
+				</CONFUSION>
+				<INFECTION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -1601,36 +1573,8 @@
 					<value level="9">40</value>
 					<value level="10">40</value>
 					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</POISON>
-				<SHOCK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</SHOCK>
-				<BLEED>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</BLEED>
+					<value level="12">40</value>
+				</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -1994,7 +1938,7 @@
 				<stat>LUC</stat>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -2007,7 +1951,7 @@
 					<value level="10">40</value>
 					<value level="11">40</value>
 					<value level="12">40</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">15</value>
@@ -2022,7 +1966,7 @@
 					<value level="11">40</value>
 					<value level="12">40</value>
 				</PULL>
-				<SHOCK>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -2035,24 +1979,10 @@
 					<value level="10">40</value>
 					<value level="11">40</value>
 					<value level="12">40</value>
-				</SHOCK>
-				<SLEEP>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -2065,7 +1995,7 @@
 					<value level="10">40</value>
 					<value level="11">40</value>
 					<value level="12">40</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 				<PULL>
 					<value level="1">0</value>
 					<value level="2">15</value>
@@ -2080,7 +2010,7 @@
 					<value level="11">40</value>
 					<value level="12">40</value>
 				</PULL>
-				<SHOCK>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -2093,21 +2023,7 @@
 					<value level="10">40</value>
 					<value level="11">40</value>
 					<value level="12">40</value>
-				</SHOCK>
-				<SLEEP>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -2418,7 +2334,7 @@
 				<stat>LUC</stat>
 			</effect>
 			<effect name="AttackTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -2430,67 +2346,11 @@
 					<value level="9">40</value>
 					<value level="10">40</value>
 					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</KNOCKDOWN>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</KNOCKBACK>
-				<SHOCK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</SHOCK>
-				<AIRBIND>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</AIRBIND>
-				<DERANGEMENT>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</DERANGEMENT>
+					<value level="12">40</value>
+				</CONFUSION>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKDOWN>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
@@ -2502,64 +2362,8 @@
 					<value level="9">40</value>
 					<value level="10">40</value>
 					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</KNOCKDOWN>
-				<KNOCKBACK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</KNOCKBACK>
-				<SHOCK>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</SHOCK>
-				<AIRBIND>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</AIRBIND>
-				<DERANGEMENT>
-					<value level="1">0</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-					<value level="4">30</value>
-					<value level="5">30</value>
-					<value level="6">30</value>
-					<value level="7">40</value>
-					<value level="8">40</value>
-					<value level="9">40</value>
-					<value level="10">40</value>
-					<value level="11">40</value>
-					<value level="12">40</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-				</DERANGEMENT>
+					<value level="12">40</value>
+				</CONFUSION>
 			</effect>
 			<effect name="ImmobileDamageBonus">
 				<amount>
@@ -2624,7 +2428,7 @@
 		<lvlBonusRate>10</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -4330,7 +4134,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</DAGGER>
 				<DUALDAGGER>
 					<value level="1">0</value>
@@ -4352,7 +4156,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</DUALDAGGER>
 				<BOW>
 					<value level="1">0</value>
@@ -4374,7 +4178,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</BOW>
 				<CROSSBOW>
 					<value level="1">0</value>
@@ -4396,7 +4200,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</CROSSBOW>
 				<TWOHANDCROSSBOW>
 					<value level="1">0</value>
@@ -4418,7 +4222,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</TWOHANDCROSSBOW>
 				<SWORD>
 					<value level="1">0</value>
@@ -4440,7 +4244,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</SWORD>
 				<ANCIENTSWORD>
 					<value level="1">0</value>
@@ -4462,7 +4266,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</ANCIENTSWORD>
 				<DUAL>
 					<value level="1">0</value>
@@ -4484,7 +4288,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</DUAL>
 				<POLE>
 					<value level="1">0</value>
@@ -4506,7 +4310,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</POLE>
 				<DUALFIST>
 					<value level="1">0</value>
@@ -4528,7 +4332,7 @@
 					<value level="17">5</value>
 					<value level="18">5</value>
 					<value level="19">5</value>
-					<value level="20">5</value>
+					<value level="20">7</value>
 				</DUALFIST>
 			</effect>
 			<effect name="DefenceCriticalRate">
@@ -4559,8 +4363,20 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
+			<effect name="DefencePhysicalSkillCriticalRate">
+				<amount>
+					<value fromLevel="1" toLevel="16">0</value>
+					<value fromLevel="17" toLevel="19">10</value>
+					<value level="20">15</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
 			<effect name="DefencePhysicalSkillCriticalDamage">
-				<amount>15</amount>
+				<amount>
+					<value fromLevel="1" toLevel="18">0</value>
+					<value level="19">10</value>
+					<value level="20">15</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -4640,7 +4456,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>500</amount>
+				<amount>50</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="Speed">
@@ -4727,7 +4543,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>500</amount>
+				<amount>50</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="Speed">

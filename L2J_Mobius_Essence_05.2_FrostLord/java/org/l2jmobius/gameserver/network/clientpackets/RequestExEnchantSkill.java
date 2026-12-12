@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillResult;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to perform an enchanted skill on an item.<br>
+ * This packet processes the logic for applying specific skills to equipment based on {@code EnchantSkillGroupsData}.<br>
+ * It validates the player's requirements and sends back the result via {@code ExEnchantSkillResult}.
  * @author Mobius
  */
 public class RequestExEnchantSkill extends ClientPacket
@@ -129,21 +132,22 @@ public class RequestExEnchantSkill extends ClientPacket
 			return;
 		}
 		
-		if (skill.getSubLevel() > 0)
+		final int skillSubLevel = skill.getSubLevel();
+		if (skillSubLevel > 0)
 		{
 			if (_type == SkillEnchantType.CHANGE)
 			{
 				final int group1 = (_skillSubLevel % 1000);
-				final int group2 = (skill.getSubLevel() % 1000);
+				final int group2 = (skillSubLevel % 1000);
 				if (group1 != group2)
 				{
 					LOGGER.warning(getClass().getSimpleName() + ": Client: " + getClient() + " send incorrect sub level group: " + group1 + " expected: " + group2 + " for skill " + _skillId);
 					return;
 				}
 			}
-			else if ((skill.getSubLevel() + 1) != _skillSubLevel)
+			else if ((skillSubLevel + 1) != _skillSubLevel)
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": Client: " + getClient() + " send incorrect sub level: " + _skillSubLevel + " expected: " + (skill.getSubLevel() + 1) + " for skill " + _skillId);
+				LOGGER.warning(getClass().getSimpleName() + ": Client: " + getClient() + " send incorrect sub level: " + _skillSubLevel + " expected: " + (skillSubLevel + 1) + " for skill " + _skillId);
 				return;
 			}
 		}
@@ -208,8 +212,9 @@ public class RequestExEnchantSkill extends ClientPacket
 				}
 				else
 				{
-					final int newSubLevel = ((skill.getSubLevel() > 0) && (enchantSkillHolder.getEnchantFailLevel() > 0)) ? ((skill.getSubLevel() - (skill.getSubLevel() % 1000)) + enchantSkillHolder.getEnchantFailLevel()) : 0;
-					final Skill enchantedSkill = SkillData.getInstance().getSkill(_skillId, _skillLevel, _type == SkillEnchantType.NORMAL ? newSubLevel : skill.getSubLevel());
+					final int currentSubLevel = skill.getSubLevel();
+					final int newSubLevel = ((currentSubLevel > 0) && (enchantSkillHolder.getEnchantFailLevel() > 0)) ? ((currentSubLevel - (currentSubLevel % 1000)) + enchantSkillHolder.getEnchantFailLevel()) : 0;
+					final Skill enchantedSkill = SkillData.getInstance().getSkill(_skillId, _skillLevel, _type == SkillEnchantType.NORMAL ? newSubLevel : currentSubLevel);
 					if (_type == SkillEnchantType.NORMAL)
 					{
 						final long reuse = player.getSkillRemainingReuseTime(skill.getReuseHashCode());
@@ -289,8 +294,11 @@ public class RequestExEnchantSkill extends ClientPacket
 		player.sendSkillList();
 		
 		skill = player.getKnownSkill(_skillId);
-		player.sendPacket(new ExEnchantSkillInfo(skill.getId(), skill.getLevel(), skill.getSubLevel(), skill.getSubLevel()));
-		player.sendPacket(new ExEnchantSkillInfoDetail(_type, skill.getId(), skill.getLevel(), Math.min(skill.getSubLevel() + 1, EnchantSkillGroupsData.MAX_ENCHANT_LEVEL), player));
-		player.updateShortcuts(skill.getId(), skill.getLevel(), skill.getSubLevel());
+		final int finalSkillId = skill.getId();
+		final int finalSkillLevel = skill.getLevel();
+		final int finalSkillSubLevel = skill.getSubLevel();
+		player.sendPacket(new ExEnchantSkillInfo(finalSkillId, finalSkillLevel, finalSkillSubLevel, finalSkillSubLevel));
+		player.sendPacket(new ExEnchantSkillInfoDetail(_type, finalSkillId, finalSkillLevel, Math.min(finalSkillSubLevel + 1, EnchantSkillGroupsData.MAX_ENCHANT_LEVEL), player));
+		player.updateShortcuts(finalSkillId, finalSkillLevel, finalSkillSubLevel);
 	}
 }

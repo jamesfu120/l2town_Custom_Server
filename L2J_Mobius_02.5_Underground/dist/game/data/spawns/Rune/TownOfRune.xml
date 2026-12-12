@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="rune09_2116_20" minZ="-3365" maxZ="-1965">
+				<node x="50050" y="-44770" />
+				<node x="50552" y="-42189" />
+				<node x="48201" y="-42970" />
+				<node x="47781" y="-44506" />
+				<node x="48779" y="-45614" />
+			</territory>
+		</territories>
+		<npc id="21572" count="1" respawnTime="30sec" /> <!-- Bone Sweeper -->
+	</spawn>
 	<spawn name="TownOfRune">
 		<group>
 			<npc id="18343" x="35035" y="-49850" z="-760" heading="9207" respawnTime="60sec" /> <!-- Gatekeeper Zombie -->
@@ -11,7 +23,6 @@
 			<npc id="19405" x="35349" y="-49662" z="-760" heading="53828" respawnTime="60sec" /> <!-- Gatekeeper Zombie -->
 			<npc id="19405" x="35713" y="-50050" z="-760" heading="27210" respawnTime="60sec" /> <!-- Gatekeeper Zombie -->
 			<npc id="19405" x="35517" y="-50049" z="-760" heading="19827" respawnTime="60sec" /> <!-- Gatekeeper Zombie -->
-			<npc id="21572" x="48816" y="-45035" z="-2744" heading="15653" respawnTime="60sec" /> <!-- Bone Sweeper -->
 			<npc id="30767" x="42984" y="-47792" z="-792" heading="1000" respawnTime="60sec"> <!-- Auctioneer -->
 				<parameters>
 					<param name="fnAgitMap" value="rune" />
@@ -108,7 +119,7 @@
 			<npc id="32009" x="35996" y="-48756" z="896" heading="16500" respawnTime="60sec" /> <!-- Devorin -->
 			<npc id="32010" x="36432" y="-51296" z="712" respawnTime="60sec" /> <!-- Flauron -->
 			<npc id="32024" x="45728" y="-48400" z="-792" heading="16500" respawnTime="60sec" /> <!-- Mulia -->
-			<npc id="32039" x="34876" y="-49761" z="-760" respawnTime="60sec" /> <!-- Triol's Mirror -->
+			<npc id="32040" x="34876" y="-49761" z="-760" respawnTime="60sec" /> <!-- Triol's Mirror -->
 			<npc id="32229" x="43021" y="-51704" z="-776" heading="20480" respawnTime="60sec" /> <!-- Hagel -->
 			<npc id="32230" x="43071" y="-51683" z="-776" heading="20480" respawnTime="60sec" /> <!-- Ceci -->
 			<npc id="32231" x="42983" y="-51691" z="-776" heading="16384" respawnTime="60sec" /> <!-- Luben -->

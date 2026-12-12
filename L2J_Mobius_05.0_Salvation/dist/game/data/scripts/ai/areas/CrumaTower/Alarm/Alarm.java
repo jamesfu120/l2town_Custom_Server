@@ -21,6 +21,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
+import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
@@ -28,7 +29,8 @@ import quests.Q00184_ArtOfPersuasion.Q00184_ArtOfPersuasion;
 import quests.Q00185_NikolasCooperation.Q00185_NikolasCooperation;
 
 /**
- * Alarm AI for quests Art of Persuasion (184) and Nikola's Cooperation (185).
+ * This class handles the alarm AI logic.<br>
+ * It is used for quests {@code 184} and {@code 185}.
  * @author Zoey76
  */
 public class Alarm extends Script
@@ -40,6 +42,10 @@ public class Alarm extends Script
 	private static final int ART_OF_PERSUASION_ID = 184;
 	private static final int NIKOLAS_COOPERATION_ID = 185;
 	
+	/**
+	 * Initializes the {@code Alarm} script.<br>
+	 * This constructor registers all necessary NPC IDs for the quest scripts.
+	 */
 	private Alarm()
 	{
 		addStartNpc(ALARM);
@@ -48,6 +54,15 @@ public class Alarm extends Script
 		addSpawnId(ALARM);
 	}
 	
+	/**
+	 * Handles various events for the alarm script.<br>
+	 * It manages quest timers, NPC broadcasts, and HTML text responses.<br>
+	 * This method updates quest states based on specific event triggers.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return The HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -56,46 +71,6 @@ public class Alarm extends Script
 		final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 		switch (event)
 		{
-			case "SELF_DESTRUCT_IN_60":
-			{
-				startQuestTimer("SELF_DESTRUCT_IN_30", 30000, npc, null);
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ALARM_WILL_SELF_DESTRUCT_IN_60_SECONDS_ENTER_PASSCODE_TO_OVERRIDE);
-				break;
-			}
-			case "SELF_DESTRUCT_IN_30":
-			{
-				startQuestTimer("SELF_DESTRUCT_IN_10", 20000, npc, null);
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ALARM_WILL_SELF_DESTRUCT_IN_30_SECONDS_ENTER_PASSCODE_TO_OVERRIDE);
-				break;
-			}
-			case "SELF_DESTRUCT_IN_10":
-			{
-				startQuestTimer("RECORDER_CRUSHED", 10000, npc, null);
-				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ALARM_WILL_SELF_DESTRUCT_IN_10_SECONDS_ENTER_PASSCODE_TO_OVERRIDE);
-				break;
-			}
-			case "RECORDER_CRUSHED":
-			{
-				if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
-				{
-					npc0.getVariables().set("SPAWNED", false);
-					if (player0 != null)
-					{
-						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.RECORDER_CRUSHED);
-						if (verifyMemoState(player0, ART_OF_PERSUASION_ID, -1))
-						{
-							setMemoState(player0, ART_OF_PERSUASION_ID, 5);
-						}
-						else if (verifyMemoState(player0, NIKOLAS_COOPERATION_ID, -1))
-						{
-							setMemoState(player0, NIKOLAS_COOPERATION_ID, 5);
-						}
-					}
-				}
-				
-				npc.deleteMe();
-				break;
-			}
 			case "32367-184_04.html":
 			case "32367-184_06.html":
 			case "32367-184_08.html":
@@ -209,6 +184,80 @@ public class Alarm extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timers of the alarm script.<br>
+	 * It manages the self-destruct countdown and the crushing of the recorder.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance triggering the timer.
+	 * @param player The {@code Player} involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final NpcVariables variables = npc.getVariables();
+		final Player player0 = variables.getObject("player0", Player.class);
+		final Npc npc0 = variables.getObject("npc0", Npc.class);
+		switch (event)
+		{
+			case "SELF_DESTRUCT_IN_60":
+			{
+				startScriptTimer("SELF_DESTRUCT_IN_30", 30000, npc);
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ALARM_WILL_SELF_DESTRUCT_IN_60_SECONDS_ENTER_PASSCODE_TO_OVERRIDE);
+				break;
+			}
+			case "SELF_DESTRUCT_IN_30":
+			{
+				startScriptTimer("SELF_DESTRUCT_IN_10", 20000, npc);
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ALARM_WILL_SELF_DESTRUCT_IN_30_SECONDS_ENTER_PASSCODE_TO_OVERRIDE);
+				break;
+			}
+			case "SELF_DESTRUCT_IN_10":
+			{
+				startScriptTimer("RECORDER_CRUSHED", 10000, npc);
+				npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_ALARM_WILL_SELF_DESTRUCT_IN_10_SECONDS_ENTER_PASSCODE_TO_OVERRIDE);
+				break;
+			}
+			case "RECORDER_CRUSHED":
+			{
+				if (npc0 != null)
+				{
+					final NpcVariables deviceVariables = npc0.getVariables();
+					if (deviceVariables.getBoolean("SPAWNED"))
+					{
+						deviceVariables.set("SPAWNED", false);
+						if (player0 != null)
+						{
+							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.RECORDER_CRUSHED);
+							if (verifyMemoState(player0, ART_OF_PERSUASION_ID, -1))
+							{
+								setMemoState(player0, ART_OF_PERSUASION_ID, 5);
+							}
+							else if (verifyMemoState(player0, NIKOLAS_COOPERATION_ID, -1))
+							{
+								setMemoState(player0, NIKOLAS_COOPERATION_ID, 5);
+							}
+						}
+					}
+				}
+				
+				npc.deleteMe();
+				break;
+			}
+			default:
+			{
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the initial dialogue when a player speaks to an {@code Npc}.<br>
+	 * It determines which HTML text to display based on quest progress.<br>
+	 * The method checks if the {@code talker} has completed specific quest milestones.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to be displayed as a string.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player talker)
 	{
@@ -229,11 +278,17 @@ public class Alarm extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} spawns.<br>
+	 * It resets and starts a self-destruct timer for the quest.<br>
+	 * It also broadcasts an alert message to nearby players.<br>
+	 * If a player is linked to the NPC, it plays a siren sound.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		cancelQuestTimer("SELF_DESTRUCT_IN_60", npc, null);
-		startQuestTimer("SELF_DESTRUCT_IN_60", 60000, npc, null);
+		startScriptTimer("SELF_DESTRUCT_IN_60", 60000, npc);
 		npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.INTRUDER_ALERT_THE_ALARM_WILL_SELF_DESTRUCT_IN_2_MINUTES);
 		final Player player = npc.getVariables().getObject("player0", Player.class);
 		if (player != null)
@@ -243,11 +298,13 @@ public class Alarm extends Script
 	}
 	
 	/**
-	 * Verifies if the given player has the require memo state.
-	 * @param player the player
-	 * @param questId the quest ID
-	 * @param memoState the memo state, if memo state is less than zero, only quest state is checked
-	 * @return {@code true} if the player has the memo state, {@code false} otherwise
+	 * Checks if a player has reached a specific quest memo state.<br>
+	 * This method validates the progress for specific quest IDs.<br>
+	 * It returns {@code true} if the state is valid or if the state is less than {@code 0}.
+	 * @param player The {@code Player} object to check.
+	 * @param questId The unique identifier for the quest.
+	 * @param memoState The specific state value to verify.
+	 * @return {@code true} if the state is valid, otherwise {@code false}.
 	 */
 	private static boolean verifyMemoState(Player player, int questId, int memoState)
 	{
@@ -270,10 +327,12 @@ public class Alarm extends Script
 	}
 	
 	/**
-	 * Sets the memo state for the given player and quest.
-	 * @param player the player
-	 * @param questId the quest ID
-	 * @param memoState the memo state
+	 * Updates the memo state for a specific quest.<br>
+	 * This method identifies the correct {@code QuestState} based on the provided {@code questId}.<br>
+	 * It then applies the new {@code memoState} to that quest object.
+	 * @param player The {@code Player} whose quest progress is being updated.
+	 * @param questId The unique identifier for the quest.
+	 * @param memoState The new state value to assign to the quest.
 	 */
 	private void setMemoState(Player player, int questId, int memoState)
 	{
@@ -299,11 +358,13 @@ public class Alarm extends Script
 	}
 	
 	/**
-	 * Gets the memo state ex for the given player, quest and slot.
-	 * @param player the player
-	 * @param questId the quest ID
-	 * @param slot the slot
-	 * @return the memo state ex
+	 * Retrieves the extended memo state for a specific quest and slot.<br>
+	 * It checks if the player has the required quest active.<br>
+	 * If the quest is not found, it returns -1.
+	 * @param player The {@code Player} object to check.
+	 * @param questId The unique identifier for the quest.
+	 * @param slot The specific slot index for the memo state.
+	 * @return The integer value of the extended memo state or -1 if null.
 	 */
 	private static int getMemoStateEx(Player player, int questId, int slot)
 	{
@@ -326,11 +387,13 @@ public class Alarm extends Script
 	}
 	
 	/**
-	 * Sets the memo state ex for the given player and quest.
-	 * @param player the player
-	 * @param questId the quest ID
-	 * @param slot the slot
-	 * @param memoStateEx the memo state ex
+	 * Updates the extended memory state for a specific quest.<br>
+	 * This method identifies the correct {@code QuestState} based on the provided {@code questId}.<br>
+	 * It then applies the new value to the specified slot.
+	 * @param player The {@code Player} whose quest data is being updated.
+	 * @param questId The unique identifier for the quest.
+	 * @param slot The specific memory slot index to update.
+	 * @param memoStateEx The new integer value to store in the memory slot.
 	 */
 	private void setMemoStateEx(Player player, int questId, int slot, int memoStateEx)
 	{
@@ -355,6 +418,11 @@ public class Alarm extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Alarm} class.<br>
+	 * It initializes a new instance of the {@code Alarm} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Alarm();

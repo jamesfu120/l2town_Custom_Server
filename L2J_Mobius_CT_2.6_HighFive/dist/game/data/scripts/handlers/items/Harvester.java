@@ -27,10 +27,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the logic for harvesting items from world objects.<br>
+ * This class manages how {@code Player} entities interact with harvestable resources.
  * @author l3x
  */
 public class Harvester implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item on a target.<br>
+	 * This method checks if the user is allowed to use the item.<br>
+	 * It also verifies that the target is a dead monster.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used.
+	 * @param forceUse A flag indicating if the use should be forced.
+	 * @return {@code true} if the item was used successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -62,7 +73,7 @@ public class Harvester implements IItemHandler
 		
 		for (SkillHolder sk : skills)
 		{
-			player.useMagic(sk.getSkill(), false, false);
+			player.useMagic(sk.getSkill(), item, false, false);
 		}
 		
 		return true;

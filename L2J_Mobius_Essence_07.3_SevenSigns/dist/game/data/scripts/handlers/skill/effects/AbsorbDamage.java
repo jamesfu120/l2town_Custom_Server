@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for an effect that allows a creature to absorb incoming damage.<br>
+ * It listens for {@code OnCreatureDamageReceived} events and modifies the resulting damage based on specific stats.
  * @author Sdw, Mobius
  */
 public class AbsorbDamage extends AbstractEffect
@@ -49,6 +51,11 @@ public class AbsorbDamage extends AbstractEffect
 	private final int _hits;
 	private final double _casterHpMod;
 	
+	/**
+	 * Initializes a new {@code AbsorbDamage} effect.<br>
+	 * This constructor sets the damage amount and the modifier mode from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AbsorbDamage(StatSet params)
 	{
 		_damage = params.getDouble("damage", 0);
@@ -57,6 +64,16 @@ public class AbsorbDamage extends AbstractEffect
 		_casterHpMod = params.getDouble("casterHpMod", 0); // % from caster Max HP to _damage
 	}
 	
+	/**
+	 * Handles damage reduction for different types of events.<br>
+	 * This method ignores damage over time effects.<br>
+	 * It calculates the remaining damage based on a stored value.<br>
+	 * If the absorbed amount is exhausted, it stops the skill effect.
+	 * @param event The {@code OnCreatureDamageReceived} event containing damage details.
+	 * @param effected The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @return A {@code DamageReturn} object with the calculated remaining damage.
+	 */
 	private DamageReturn onDamageReceivedDiffEvent(OnCreatureDamageReceived event, Creature effected, Skill skill)
 	{
 		// DOT effects are not taken into account.
@@ -97,6 +114,13 @@ public class AbsorbDamage extends AbstractEffect
 		return new DamageReturn(false, true, false, newDamage);
 	}
 	
+	/**
+	 * Processes the damage received by a creature for this effect.<br>
+	 * It ignores damage over time effects.<br>
+	 * It calculates and returns the modified damage amount based on stored percentages.
+	 * @param event The {@code OnCreatureDamageReceived} event containing the current damage details.
+	 * @return A {@code DamageReturn} object containing the new calculated damage value.
+	 */
 	private DamageReturn onDamageReceivedPerEvent(OnCreatureDamageReceived event)
 	{
 		// DOT effects are not taken into account.
@@ -114,20 +138,29 @@ public class AbsorbDamage extends AbstractEffect
 		return new DamageReturn(false, true, false, newDamage);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the damage listener from the {@code effected} creature.<br>
+	 * It also clears any stored damage values from the internal maps.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill used to apply this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_DAMAGE_RECEIVED, listener -> listener.getOwner() == this);
+		final int objectId = effected.getObjectId();
 		if (_mode == StatModifierType.DIFF)
 		{
-			DIFF_DAMAGE_HOLDER.remove(effected.getObjectId());
+			DIFF_DAMAGE_HOLDER.remove(objectId);
 		}
 		else
 		{
-			PER_DAMAGE_HOLDER.remove(effected.getObjectId());
+			PER_DAMAGE_HOLDER.remove(objectId);
 		}
 		
-		HITS_HOLDER.remove(effected.getObjectId());
+		HITS_HOLDER.remove(objectId);
 		
 		// Stop other effects when shield is removed.
 		if (skill != null)
@@ -136,6 +169,15 @@ public class AbsorbDamage extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method initializes the effect when it is first applied.<br>
+	 * It registers a listener to handle damage received by the target.<br>
+	 * The behavior depends on whether the mode is {@code DIFF} or another type.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The item used to trigger the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

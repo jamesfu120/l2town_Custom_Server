@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Orc Raider (414)
+ */
 public class Q00414_PathOfTheOrcRaider extends Quest
 {
 	// NPCs
@@ -49,67 +52,53 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 	private static final int HEAD_OF_BETRAYER = 1591;
 	private static final int MARK_OF_RAIDER = 1592;
 	
+	// Misc
+	private static final String FIRST_ATTACKER = "FIRST_ATTACKER";
+	
 	public Q00414_PathOfTheOrcRaider()
 	{
 		super(414, "Path to an Orc Raider");
 		registerQuestItems(GREEN_BLOOD, GOBLIN_DWELLING_MAP, KURUKA_RATMAN_TOOTH, BETRAYER_REPORT_1, BETRAYER_REPORT_2, HEAD_OF_BETRAYER);
 		addStartNpc(KARUKIA);
 		addTalkId(KARUKIA, KASMAN);
+		addAttackId(GOBLIN_TOMB_RAIDER_LEADER, KURUKA_RATMAN_LEADER, UMBAR_ORC);
 		addKillId(GOBLIN_TOMB_RAIDER_LEADER, KURUKA_RATMAN_LEADER, UMBAR_ORC);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		if ((st == null) || !event.equals("30570-05.htm"))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		switch (event)
+		final PlayerClass playerClass = player.getPlayerClass();
+		if (playerClass != PlayerClass.ORC_FIGHTER)
 		{
-			case "30570-05.htm":
-			{
-				if (player.getPlayerClass() != PlayerClass.ORC_FIGHTER)
-				{
-					htmltext = (player.getPlayerClass() == PlayerClass.ORC_RAIDER) ? "30570-02a.htm" : "30570-03.htm";
-				}
-				else if (player.getLevel() < 19)
-				{
-					htmltext = "30570-02.htm";
-				}
-				else if (hasQuestItems(player, MARK_OF_RAIDER))
-				{
-					htmltext = "30570-04.htm";
-				}
-				else
-				{
-					st.startQuest();
-					giveItems(player, GOBLIN_DWELLING_MAP, 1);
-				}
-				break;
-			}
-			case "30570-07a.htm":
-			{
-				st.setCond(3, true);
-				takeItems(player, GOBLIN_DWELLING_MAP, 1);
-				takeItems(player, KURUKA_RATMAN_TOOTH, -1);
-				giveItems(player, BETRAYER_REPORT_1, 1);
-				giveItems(player, BETRAYER_REPORT_2, 1);
-				break;
-			}
-			case "30570-07b.htm":
-			{
-				st.setCond(5, true);
-				takeItems(player, GOBLIN_DWELLING_MAP, 1);
-				takeItems(player, KURUKA_RATMAN_TOOTH, -1);
-				break;
-			}
+			return (playerClass == PlayerClass.ORC_RAIDER) ? "30570-02a.htm" : "30570-03.htm";
 		}
 		
-		return htmltext;
+		if (player.getLevel() < 19)
+		{
+			return "30570-02.htm";
+		}
+		
+		if (hasQuestItems(player, MARK_OF_RAIDER))
+		{
+			return "30570-04.htm";
+		}
+		
+		// Retail refuses a second accept while the map handed out by the first one is still in the bag.
+		if (hasQuestItems(player, GOBLIN_DWELLING_MAP))
+		{
+			return null;
+		}
+		
+		st.startQuest();
+		giveItems(player, GOBLIN_DWELLING_MAP, 1);
+		return event;
 	}
 	
 	@Override
@@ -122,7 +111,10 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = "30570-01.htm";
+				if (npc.getId() == KARUKIA)
+				{
+					htmltext = "30570-01.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -139,14 +131,15 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 						else if (cond == 2)
 						{
 							htmltext = "30570-07.htm";
+							st.setCond(3, true);
+							takeItems(player, GOBLIN_DWELLING_MAP, -1);
+							takeItems(player, KURUKA_RATMAN_TOOTH, -1);
+							giveItems(player, BETRAYER_REPORT_1, 1);
+							giveItems(player, BETRAYER_REPORT_2, 1);
 						}
 						else if ((cond == 3) || (cond == 4))
 						{
 							htmltext = "30570-08.htm";
-						}
-						else if (cond == 5)
-						{
-							htmltext = "30570-07b.htm";
 						}
 						break;
 					}
@@ -159,8 +152,8 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 						else if (cond == 4)
 						{
 							htmltext = "30501-03.htm";
-							takeItems(player, BETRAYER_REPORT_1, 1);
-							takeItems(player, BETRAYER_REPORT_2, 1);
+							takeItems(player, BETRAYER_REPORT_1, -1);
+							takeItems(player, BETRAYER_REPORT_2, -1);
 							takeItems(player, HEAD_OF_BETRAYER, -1);
 							giveItems(player, MARK_OF_RAIDER, 1);
 							addExpAndSp(player, 3200, 2360);
@@ -178,10 +171,31 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 	}
 	
 	@Override
+	public void onAttack(Npc npc, Player player, int damage, boolean isPet)
+	{
+		// Retail tags the first attacker and voids the drop as soon as anyone else joins in.
+		final QuestState st = getQuestState(player, false);
+		if ((st == null) || !st.isStarted())
+		{
+			return;
+		}
+		
+		if (npc.isScriptValue(0))
+		{
+			npc.setScriptValue(1);
+			npc.getVariables().set(FIRST_ATTACKER, player.getObjectId());
+		}
+		else if (npc.isScriptValue(1) && (npc.getVariables().getInt(FIRST_ATTACKER) != player.getObjectId()))
+		{
+			npc.setScriptValue(2);
+		}
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
 		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		if ((st == null) || !st.isStarted() || !npc.isScriptValue(1))
 		{
 			return;
 		}
@@ -211,6 +225,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				{
 					if (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) < 10)
 					{
+						takeItems(player, GREEN_BLOOD, -1);
 						giveItems(player, KURUKA_RATMAN_TOOTH, 1);
 						
 						if (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) >= 10)
@@ -230,6 +245,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 				if (st.isCond(3) && (getQuestItemsCount(player, HEAD_OF_BETRAYER) < 2) && (getRandom(10) < 2))
 				{
 					giveItems(player, HEAD_OF_BETRAYER, 1);
+					takeItems(player, hasQuestItems(player, BETRAYER_REPORT_2) ? BETRAYER_REPORT_2 : BETRAYER_REPORT_1, 1);
 					
 					if (getQuestItemsCount(player, HEAD_OF_BETRAYER) >= 2)
 					{

@@ -1090,6 +1090,7 @@
 		<lvlBonusRate>10</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>-23</amount>
@@ -1252,7 +1253,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="8757" toLevel="1" name="Special Property: Infinity Duals">
 		<!-- Blocks the enemy's P. skills on a critical attack. Increases Max HP, Max MP, Max CP, Critical Rate for basic attacks and PvP damage. Reflects debuffs back to the enemy. -->
@@ -1318,7 +1319,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="8759" toLevel="1" name="Special Property: Infinity Fighter">
 		<!-- Shocks the enemy on a critical attack. Increases Max HP, Max MP, Max CP, P. Evasion and PvP damage. Reflects debuffs back to the enemy. -->
@@ -1384,7 +1385,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="8761" toLevel="1" name="Special Property: Infinity Dagger">
 		<!-- Blocks the enemy's M. skills on a critical attack. Increases Max MP, Max CP, Atk. Spd., MP Recovery Rate, Critical Rate for basic attacks from behind. Absorbs some of inflicted damage as HP. Increases PvP damage. -->
@@ -1449,7 +1450,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="8763" toLevel="1" name="Special Property: Infinity Stormer">
 		<!-- On a critical attack, removes one or more of the enemy's buffs. Increases Max HP/ CP, Atk. Spd., P. Accuracy and PvP damage. Reflects debuffs back to the enemy. Increases the number of targets hit on attack. -->
@@ -1560,6 +1561,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-30</amount>
@@ -1980,10 +1982,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<BLEED>5</BLEED>
+				<INFECTION>5</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2001,10 +2003,10 @@
 				<attribute>HOLY</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2022,10 +2024,10 @@
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<BLEED>5</BLEED>
+				<INFECTION>5</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2043,10 +2045,10 @@
 				<attribute>DARK</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<PARALYZE>5</PARALYZE>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2064,10 +2066,10 @@
 				<attribute>EARTH</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<DERANGEMENT>5</DERANGEMENT>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2085,10 +2087,10 @@
 				<attribute>WATER</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<SLEEP>5</SLEEP>
+				<STUPOR>5</STUPOR>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2106,10 +2108,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>5</SLEEP>
+				<STUPOR>5</STUPOR>
 			</effect>
 			<effect name="AttackTrait">
-				<SHOCK>5</SHOCK>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2127,10 +2129,10 @@
 				<attribute>FIRE</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="AttackTrait">
-				<POISON>5</POISON>
+				<INFECTION>5</INFECTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>
@@ -2148,10 +2150,10 @@
 				<attribute>WIND</attribute>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT>
+				<CONFUSION>5</CONFUSION>
 			</effect>
 			<effect name="AttackTrait">
-				<HOLD>5</HOLD>
+				<OBSTRUCTION>5</OBSTRUCTION>
 			</effect>
 			<effect name="MaxCp">
 				<amount>5</amount>

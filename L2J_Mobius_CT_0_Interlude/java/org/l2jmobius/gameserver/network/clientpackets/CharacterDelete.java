@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CharDeleteSuccess;
 import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 
 /**
- * @version $Revision: 1.8.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a client to delete a character.<br>
+ * This packet triggers the deletion logic and sends back either a {@code CharDeleteSuccess} or {@code CharDeleteFail} response.
  */
 public class CharacterDelete extends ClientPacket
 {

@@ -32,14 +32,32 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExAcquirableSkillListByClass;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a specialized merchant NPC that handles fishing mechanics.<br>
+ * This class extends {@code Merchant} to provide unique behaviors for players interacting with fishing spots.
+ */
 public class Fisherman extends Merchant
 {
+	/**
+	 * Creates a new {@code Fisherman} instance.<br>
+	 * This constructor initializes the actor using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Fisherman}.
+	 * @param template The {@code NpcTemplate} used to create this fisherman.
+	 */
 	public Fisherman(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.Fisherman);
 	}
 	
+	/**
+	 * Retrieves the file path for a specific fisherman HTML template.<br>
+	 * It constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate templates.
+	 * @param player The {@code Player} object associated with the request.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value, Player player)
 	{
@@ -56,6 +74,14 @@ public class Fisherman extends Merchant
 		return "data/html/fisherman/" + pom + ".htm";
 	}
 	
+	/**
+	 * Handles feedback from a bypass command sent by a player.<br>
+	 * It checks if the {@code command} is "FishSkillList".<br>
+	 * If it matches, it displays the fish skill list to the {@code player}.<br>
+	 * Otherwise, it passes the request to the superclass method.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string content of the bypass command.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -69,6 +95,13 @@ public class Fisherman extends Merchant
 		}
 	}
 	
+	/**
+	 * Displays the list of available fishing skills to a player.<br>
+	 * It checks if the {@code Player} has any new skills to learn.<br>
+	 * If no skills are available, it sends a message regarding the required level.<br>
+	 * Otherwise, it sends the list of acquirable skills.
+	 * @param player The {@code Player} who will view the skill list.
+	 */
 	public static void showFishSkillList(Player player)
 	{
 		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailableFishingSkills(player);

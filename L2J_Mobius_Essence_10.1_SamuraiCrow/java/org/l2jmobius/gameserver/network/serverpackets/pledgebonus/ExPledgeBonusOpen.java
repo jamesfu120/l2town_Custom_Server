@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open the pledge bonus interface.<br>
+ * It allows players to view and interact with their clan's reward bonuses.
  * @author Mobius
  */
 public class ExPledgeBonusOpen extends ServerPacket
@@ -44,6 +46,11 @@ public class ExPledgeBonusOpen extends ServerPacket
 	private boolean _canClaimMemberReward;
 	private boolean _canClaimHuntingReward;
 	
+	/**
+	 * Opens the pledge bonus window for a specific player.<br>
+	 * This packet is sent to the client to display rewards.
+	 * @param player The {@code Player} object who will receive the packet.
+	 */
 	public ExPledgeBonusOpen(Player player)
 	{
 		_clan = player.getClan();

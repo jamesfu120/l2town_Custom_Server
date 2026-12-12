@@ -26,7 +26,6 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
@@ -37,9 +36,11 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Harnak Underground Ruins
+ * Defines the logic and behavior for the {@code HarnakUndergroundRuinsZone} area.<br>
+ * This class handles zone-specific scripts such as spawning, NPC behaviors, and environmental events.
  * @video https://www.youtube.com/watch?v=0IdcAB3aYO0
  * @author LasTravel, Gigi
  * @date 2017-03-10 - [13:09:05]
@@ -52,15 +53,29 @@ public class HarnakUndergroundRuinsZone extends Script
 	static Map<ZoneType, zoneInfo> _roomInfo = new HashMap<>(24);
 	static final Set<SpawnTemplate> _templates = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Initializes the {@code HarnakUndergroundRuinsZone} script.<br>
+	 * This constructor registers the default monster IDs for kills and spawns.<br>
+	 * It also starts the quest timer for the {@code HARNAK_SPAWN} event.
+	 */
 	public HarnakUndergroundRuinsZone()
 	{
 		addKillId(NORMAL_MOBS);
 		addSpawnId(NORMAL_MOBS);
-		startQuestTimer("HARNAK_SPAWN", 15000, null, null, false);
+		startScriptTimer("HARNAK_SPAWN", 15000, false);
 	}
 	
+	/**
+	 * Handles specific events for the Harnak Underground Ruins zone.<br>
+	 * This method processes the {@code HARNAK_SPAWN} event to initialize room data and spawn templates.<br>
+	 * It also advances the stage of a room for the zone stage timers.
+	 * @param event The name of the event being triggered.
+	 * @param params The room of the zone stage timers, {@code null} for the other timers.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
 		if (event.equals("HARNAK_SPAWN"))
 		{
@@ -72,8 +87,92 @@ public class HarnakUndergroundRuinsZone extends Script
 				_templates.forEach(t -> t.spawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName), null));
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
+		else if (event.startsWith("ZONE_STAGE_"))
+		{
+			try
+			{
+				final ZoneType zone = params.getObject("zone", ZoneType.class);
+				final zoneInfo currentInfo = _roomInfo.get(zone);
+				switch (currentInfo.getZoneStage())
+				{
+					case 0:
+					{
+						zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.MONITOR_THE_DAMAGE_FOR_30_SEC, ExShowScreenMessage.TOP_CENTER, 3000));
+						break;
+					}
+					case 1:
+					{
+						zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.TWENTY_FIVE_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
+						break;
+					}
+					case 2:
+					{
+						zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.TWENTY_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
+						break;
+					}
+					case 3:
+					{
+						zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.FIFTEEN_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
+						break;
+					}
+					case 4:
+					{
+						zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.TEN_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
+						break;
+					}
+					case 5:
+					{
+						zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.FIVE_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
+						break;
+					}
+					case 6:
+					{
+						if (currentInfo.getCurrentMonitorizedDamage() >= 10)
+						{
+							zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.DEMONIC_SYSTEM_WILL_ACTIVATE, ExShowScreenMessage.TOP_CENTER, 3000));
+							final String zoneName = zone.getName().toLowerCase().replace(' ', '_');
+							_templates.forEach(t -> t.despawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName)));
+							_templates.forEach(t -> t.spawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName + "_demonic"), null));
+							zone.getPlayersInside().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, false, false, 600, 0, NpcStringId.DEMONIC_SYSTEM_ACTIVATED)));
+							currentInfo.setZoneStage(7);
+							// Ten minutes before the next zone stage.
+							startScriptTimer("ZONE_STAGE_" + zone.getId(), params, 600000);
+						}
+						else
+						{
+							currentInfo.reset();
+							return;
+						}
+						break;
+					}
+					case 7:
+					{
+						currentInfo.reset();
+						for (Player zonePlayer : zone.getPlayersInside())
+						{
+							if (zonePlayer != null)
+							{
+								zonePlayer.sendPacket(new ExSendUIEvent(zonePlayer));
+							}
+						}
+						
+						final String zoneName = zone.getName().toLowerCase().replace(' ', '_');
+						_templates.forEach(t -> t.despawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName + "_demonic")));
+						_templates.forEach(t -> t.spawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName), null));
+						return;
+					}
+				}
+				
+				if (currentInfo.getZoneStage() < 6)
+				{
+					currentInfo.setZoneStage(currentInfo.getZoneStage() + 1);
+					startScriptTimer("ZONE_STAGE_" + zone.getId(), params, 5000);
+				}
+			}
+			catch (Exception e)
+			{
+			}
+		}
 	}
 	
 	private static class zoneInfo
@@ -124,102 +223,14 @@ public class HarnakUndergroundRuinsZone extends Script
 		}
 	}
 	
-	private static class changeZoneStage implements Runnable
-	{
-		private final ZoneType _zone;
-		
-		public changeZoneStage(ZoneType zone)
-		{
-			_zone = zone;
-		}
-		
-		@Override
-		public void run()
-		{
-			try
-			{
-				final zoneInfo currentInfo = _roomInfo.get(_zone);
-				switch (currentInfo.getZoneStage())
-				{
-					case 0:
-					{
-						_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.MONITOR_THE_DAMAGE_FOR_30_SEC, ExShowScreenMessage.TOP_CENTER, 3000));
-						break;
-					}
-					case 1:
-					{
-						_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.TWENTY_FIVE_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
-						break;
-					}
-					case 2:
-					{
-						_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.TWENTY_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
-						break;
-					}
-					case 3:
-					{
-						_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.FIFTEEN_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
-						break;
-					}
-					case 4:
-					{
-						_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.TEN_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
-						break;
-					}
-					case 5:
-					{
-						_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.FIVE_SECONDS_LEFT, ExShowScreenMessage.TOP_CENTER, 3000));
-						break;
-					}
-					case 6:
-					{
-						if (currentInfo.getCurrentMonitorizedDamage() >= 10)
-						{
-							_zone.broadcastPacket(new ExShowScreenMessage(NpcStringId.DEMONIC_SYSTEM_WILL_ACTIVATE, ExShowScreenMessage.TOP_CENTER, 3000));
-							final String zoneName = _zone.getName().toLowerCase().replace(' ', '_');
-							_templates.forEach(t -> t.despawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName)));
-							_templates.forEach(t -> t.spawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName + "_demonic"), null));
-							_zone.getPlayersInside().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, false, false, 600, 0, NpcStringId.DEMONIC_SYSTEM_ACTIVATED)));
-							currentInfo.setZoneStage(7);
-							ThreadPool.schedule(new changeZoneStage(_zone), 600000); // 10min
-						}
-						else
-						{
-							currentInfo.reset();
-							return;
-						}
-						break;
-					}
-					case 7:
-					{
-						currentInfo.reset();
-						for (Player player : _zone.getPlayersInside())
-						{
-							if (player != null)
-							{
-								player.sendPacket(new ExSendUIEvent(player));
-							}
-						}
-						
-						final String zoneName = _zone.getName().toLowerCase().replace(' ', '_');
-						_templates.forEach(t -> t.despawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName + "_demonic")));
-						_templates.forEach(t -> t.spawn(g -> String.valueOf(g.getName()).equalsIgnoreCase(zoneName), null));
-						return;
-					}
-				}
-				
-				if (currentInfo.getZoneStage() < 6)
-				{
-					currentInfo.setZoneStage(currentInfo.getZoneStage() + 1);
-					ThreadPool.schedule(new changeZoneStage(_zone), 5000);
-				}
-			}
-			catch (Exception e)
-			{
-			}
-		}
-	}
-	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates zone progress points and handles special effects.<br>
+	 * It also manages damage monitoring and monster spawning based on specific conditions.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the {@code Npc} was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -258,7 +269,9 @@ public class HarnakUndergroundRuinsZone extends Script
 				if (calcPoints >= 300)
 				{
 					calcPoints = 300;
-					ThreadPool.schedule(new changeZoneStage(currentZone.getKey()), 1000);
+					final StatSet params = new StatSet();
+					params.set("zone", currentZone.getKey());
+					startScriptTimer("ZONE_STAGE_" + currentZone.getKey().getId(), params, 1000);
 				}
 				
 				currentInfo.setCurrentPoint(calcPoints);
@@ -281,6 +294,11 @@ public class HarnakUndergroundRuinsZone extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It has a chance to apply a display effect to the entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -290,12 +308,22 @@ public class HarnakUndergroundRuinsZone extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a new spawn is activated.<br>
+	 * It adds the provided {@code SpawnTemplate} to the internal set of templates.
+	 * @param template The {@code SpawnTemplate} to be registered.
+	 */
 	@Override
 	public void onSpawnActivate(SpawnTemplate template)
 	{
 		_templates.add(template);
 	}
 	
+	/**
+	 * This is the entry point for the {@code HarnakUndergroundRuinsZone} class.<br>
+	 * It initializes a new instance of the zone script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HarnakUndergroundRuinsZone();

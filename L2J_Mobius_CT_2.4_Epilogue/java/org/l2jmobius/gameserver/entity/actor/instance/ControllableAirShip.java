@@ -32,6 +32,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.DeleteObject;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents an airship entity that can be controlled by a player.<br>
+ * This class handles the specific logic for player-driven aerial transportation.
+ */
 public class ControllableAirShip extends AirShip
 {
 	private static final int HELM = 13556;
@@ -48,9 +52,11 @@ public class ControllableAirShip extends AirShip
 	private Future<?> _checkTask;
 	
 	/**
-	 * Creates a controllable air ship.
-	 * @param template the controllable air ship template
-	 * @param ownerId the owner ID
+	 * Creates a new instance of a {@code ControllableAirShip}.<br>
+	 * This constructor initializes the ship using a specific template and owner.<br>
+	 * It also assigns a unique ID for the helm.
+	 * @param template The {@code CreatureTemplate} used to define the ship's properties.
+	 * @param ownerId The unique identifier of the player who owns this ship.
 	 */
 	public ControllableAirShip(CreatureTemplate template, int ownerId)
 	{
@@ -60,24 +66,46 @@ public class ControllableAirShip extends AirShip
 		_helmId = IdManager.getInstance().getNextId(); // not forget to release !
 	}
 	
+	/**
+	 * Retrieves the statistics for this airship.<br>
+	 * This method returns a {@code ControllableAirShipStat} object.
+	 * @return the current {@code ControllableAirShipStat} of the ship.
+	 */
 	@Override
 	public ControllableAirShipStat getStat()
 	{
 		return (ControllableAirShipStat) super.getStat();
 	}
 	
+	/**
+	 * Initializes the statistics for this {@code ControllableAirShip}.<br>
+	 * It creates a new {@code ControllableAirShipStat} object.<br>
+	 * This method sets the stats using the {@code setStat} method.
+	 */
 	@Override
 	public void initCharStat()
 	{
 		setStat(new ControllableAirShipStat(this));
 	}
 	
+	/**
+	 * Checks if the airship is currently available for control.<br>
+	 * It verifies that the base conditions are met and the ship is not in a dock.
+	 * @return {@code true} if the ship can be controlled, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canBeControlled()
 	{
 		return super.canBeControlled() && !isInDock();
 	}
 	
+	/**
+	 * Checks if the given {@code Player} is the owner of this airship.<br>
+	 * It returns {@code true} if the player's clan ID or object ID matches the owner ID.<br>
+	 * If no owner exists, it returns {@code false}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is the owner, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isOwner(Player player)
 	{
@@ -89,36 +117,70 @@ public class ControllableAirShip extends AirShip
 		return (player.getClanId() == _ownerId) || (player.getObjectId() == _ownerId);
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the owner.<br>
+	 * This ID is assigned when the {@code ControllableAirShip} is created.
+	 * @return The {@code int} value representing the owner's ID.
+	 */
 	@Override
 	public int getOwnerId()
 	{
 		return _ownerId;
 	}
 	
+	/**
+	 * Checks if the given {@code Player} is the captain of this ship.<br>
+	 * It returns {@code true} only if the player matches the current captain.<br>
+	 * Returns {@code false} if there is no captain or the player is not the captain.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is the captain, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isCaptain(Player player)
 	{
 		return (_captain != null) && (player == _captain);
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the current captain.<br>
+	 * Returns {@code 0} if no captain is assigned to this ship.
+	 * @return The {@code int} object ID of the captain or {@code 0}.
+	 */
 	@Override
 	public int getCaptainId()
 	{
 		return _captain != null ? _captain.getObjectId() : 0;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the helm.<br>
+	 * This ID is used to identify the specific helm object associated with this air ship.
+	 * @return The {@code int} value of the helm object ID.
+	 */
 	@Override
 	public int getHelmObjectId()
 	{
 		return _helmId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the helm item.<br>
+	 * This value is used to identify the steering component of the airship.
+	 * @return The {@code int} ID of the helm item.
+	 */
 	@Override
 	public int getHelmItemId()
 	{
 		return HELM;
 	}
 	
+	/**
+	 * Sets the current captain of the airship.<br>
+	 * This method checks if the {@code Player} meets all requirements to control the helm.<br>
+	 * It validates conditions such as distance, combat status, and active skills.
+	 * @param player The {@code Player} attempting to become the captain.
+	 * @return {@code true} if the captain was successfully set, otherwise {@code false}.
+	 */
 	@Override
 	public boolean setCaptain(Player player)
 	{
@@ -138,7 +200,6 @@ public class ControllableAirShip extends AirShip
 					player.sendPacket(SystemMessageId.YOU_CANNOT_CONTROL_BECAUSE_YOU_ARE_TOO_FAR);
 					return false;
 				}
-				// TODO: Missing message ID: 2739 Message: You cannot control the helm because you do not meet the requirements.
 				else if (player.isInCombat())
 				{
 					player.sendPacket(SystemMessageId.YOU_CANNOT_CONTROL_THE_TARGET_WHILE_IN_A_BATTLE);
@@ -195,6 +256,7 @@ public class ControllableAirShip extends AirShip
 			}
 			else
 			{
+				player.sendPacket(SystemMessageId.YOU_CANNOT_CONTROL_BECAUSE_YOU_DO_NOT_MEET_THE_REQUIREMENTS);
 				return false;
 			}
 		}
@@ -203,12 +265,23 @@ public class ControllableAirShip extends AirShip
 		return true;
 	}
 	
+	/**
+	 * Retrieves the current amount of fuel.<br>
+	 * This value represents how much fuel is currently available in the {@code ControllableAirShip}.
+	 * @return The current fuel level as an {@code int}.
+	 */
 	@Override
 	public int getFuel()
 	{
 		return _fuel;
 	}
 	
+	/**
+	 * Sets the current fuel level of the airship.<br>
+	 * The value is clamped between {@code 0} and {@code _maxFuel}.<br>
+	 * This method also triggers system messages for low or empty fuel.
+	 * @param f The new fuel amount to set.
+	 */
 	@Override
 	public void setFuel(int f)
 	{
@@ -236,18 +309,34 @@ public class ControllableAirShip extends AirShip
 		}
 	}
 	
+	/**
+	 * Returns the maximum fuel capacity of the air ship.<br>
+	 * This value is retrieved from the internal {@code _maxFuel} field.
+	 * @return The maximum amount of fuel the ship can hold as an {@code int}.
+	 */
 	@Override
 	public int getMaxFuel()
 	{
 		return _maxFuel;
 	}
 	
+	/**
+	 * Sets the maximum fuel capacity for this air ship.<br>
+	 * This updates the internal {@code _maxFuel} value.
+	 * @param mf The new maximum fuel amount.
+	 */
 	@Override
 	public void setMaxFuel(int mf)
 	{
 		_maxFuel = mf;
 	}
 	
+	/**
+	 * Removes a {@code Player} from the airship.<br>
+	 * If the player is the current captain, their role is cleared.<br>
+	 * This method calls the superclass implementation to handle removal.
+	 * @param player The {@code Player} to be removed from the ship.
+	 */
 	@Override
 	public void oustPlayer(Player player)
 	{
@@ -259,6 +348,11 @@ public class ControllableAirShip extends AirShip
 		super.oustPlayer(player);
 	}
 	
+	/**
+	 * This method is called when the {@code ControllableAirShip} instance is created.<br>
+	 * It initializes the background tasks for fuel consumption and status checks.<br>
+	 * It also calls the parent class {@code onSpawn} method.
+	 */
 	@Override
 	public void onSpawn()
 	{
@@ -267,6 +361,11 @@ public class ControllableAirShip extends AirShip
 		_consumeFuelTask = ThreadPool.scheduleAtFixedRate(new ConsumeFuelTask(), 60000, 60000);
 	}
 	
+	/**
+	 * Removes this airship from the game world.<br>
+	 * This method cancels all active tasks and broadcasts a deletion packet.
+	 * @return {@code true} if the object was successfully deleted, otherwise {@code false}.
+	 */
 	@Override
 	public boolean deleteMe()
 	{
@@ -291,6 +390,11 @@ public class ControllableAirShip extends AirShip
 		return true;
 	}
 	
+	/**
+	 * Updates the unique identifier for this object.<br>
+	 * This method calls {@code super.refreshId()} to update the base ID.<br>
+	 * It also releases the old {@code _helmId} and assigns a new one from {@code IdManager}.
+	 */
 	@Override
 	public void refreshId()
 	{
@@ -299,6 +403,11 @@ public class ControllableAirShip extends AirShip
 		_helmId = IdManager.getInstance().getNextId();
 	}
 	
+	/**
+	 * Sends the ship information to a specific player.<br>
+	 * This method also sends the information to the captain if one exists.
+	 * @param player The {@code Player} who will receive the information.
+	 */
 	@Override
 	public void sendInfo(Player player)
 	{

@@ -227,8 +227,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>88</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
@@ -250,8 +250,8 @@
 		<hitTime>3500</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -294,15 +294,15 @@
 			<value level="5">89</value>
 			<value level="6">90</value>
 		</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>
-			<value level="1">15</value>
-			<value level="2">15</value>
-			<value level="3">15</value>
-			<value level="4">16</value>
-			<value level="5">16</value>
-			<value level="6">16</value>
-		</mpInitialConsume>
+		<mpConsume>
+			<value level="1">61</value>
+			<value level="2">61</value>
+			<value level="3">61</value>
+			<value level="4">62</value>
+			<value level="5">62</value>
+			<value level="6">62</value>
+		</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -348,15 +348,15 @@
 			<value level="5">89</value>
 			<value level="6">90</value>
 		</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>
-			<value level="1">15</value>
-			<value level="2">15</value>
-			<value level="3">15</value>
-			<value level="4">16</value>
-			<value level="5">16</value>
-			<value level="6">16</value>
-		</mpInitialConsume>
+		<mpConsume>
+			<value level="1">61</value>
+			<value level="2">61</value>
+			<value level="3">61</value>
+			<value level="4">62</value>
+			<value level="5">62</value>
+			<value level="6">62</value>
+		</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -457,11 +457,11 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>498</power>
@@ -496,10 +496,11 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>77</mpConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>475</power>
@@ -581,8 +582,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -621,8 +622,8 @@
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
@@ -661,7 +662,7 @@
 		<reuseDelay>2000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage"> <!-- FIX ME : Should be i_m_attack_by_dist -->
 				<power>377</power>
@@ -695,8 +696,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>62</mpConsume>
-		<mpInitialConsume>15</mpInitialConsume>
+		<mpConsume>61</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1065,7 +1066,7 @@
 		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>3000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>304</power>
@@ -1241,7 +1242,7 @@
 		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1375,10 +1376,10 @@
 		</magicLevel>
 		<mpConsume>62</mpConsume>
 		<mpInitialConsume>16</mpInitialConsume>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1417,7 +1418,7 @@
 		</magicLevel>
 		<mpConsume>62</mpConsume>
 		<mpInitialConsume>16</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Fear" />
 			<effect name="BlockControl" />
@@ -1669,7 +1670,7 @@
 		</magicLevel>
 		<mpConsume>85</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2098,8 +2099,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>16</magicLevel>
-		<mpConsume>14</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>13</mpConsume>
+		<mpInitialConsume>4</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -2131,8 +2132,8 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>16</magicLevel>
-		<mpConsume>14</mpConsume>
-		<mpInitialConsume>3</mpInitialConsume>
+		<mpConsume>13</mpConsume>
+		<mpInitialConsume>4</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2215,7 +2216,7 @@
 		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2</power>
@@ -2386,8 +2387,7 @@
 		<hitTime>1500</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>20</magicLevel>
-		<mpConsume>16</mpConsume>
-		<mpInitialConsume>4</mpInitialConsume>
+		<mpInitialConsume>20</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -2494,7 +2494,7 @@
 		<mpConsume>121</mpConsume>
 		<reuseDelay>500</reuseDelay>
 		<specialLevel>-1</specialLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5286</power>
@@ -2504,11 +2504,9 @@
 				<speed>500</speed>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2674,7 +2672,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>90</magicLevel>
-		<mpConsume>2</mpConsume>
+		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>5400000</reuseDelay>
 		<conditions>
 			<condition name="CanSummon" />
@@ -2826,17 +2825,13 @@
 			<effect name="BuffBlock" />
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="HpRegen">
 				<amount>-100</amount>
@@ -2887,7 +2882,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>95</magicLevel>
 		<mpConsume>1</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -3012,18 +3007,16 @@
 		<mpConsume>177</mpConsume>
 		<reuseDelay>500</reuseDelay>
 		<specialLevel>-1</specialLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<distance>100</distance>
 				<speed>500</speed>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<AIRBIND>100</AIRBIND>
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<SHOCK>100</SHOCK>
+				<CONFUSION>100</CONFUSION>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
 			</effect>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>

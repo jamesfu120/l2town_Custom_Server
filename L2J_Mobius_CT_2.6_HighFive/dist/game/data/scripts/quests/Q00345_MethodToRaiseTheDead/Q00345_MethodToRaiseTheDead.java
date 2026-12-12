@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00345_MethodToRaiseTheDead;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Method to Raise the Dead (345)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00345_MethodToRaiseTheDead extends Quest
 {
@@ -54,6 +58,18 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 	// Monsters
 	private static final int CROKIAN = 20789;
 	private static final int CROKIAN_WARRIOR = 20791;
+	
+	// Roll ceiling out of 100 and the bone it drops, a piece instead when that bone is already held.
+	private static final int[][] BONE_DROPS =
+	{
+		// @formatter:off
+		{ 5, VICTIMS_ARM_BONE },
+		{ 11, VICTIMS_THIGH_BONE },
+		{ 17, VICTIMS_SKULL },
+		{ 23, VICTIMS_RIB_BONE },
+		{ 29, VICTIMS_SPINE }
+		// @formatter:on
+	};
 	
 	public Q00345_MethodToRaiseTheDead()
 	{
@@ -84,13 +100,16 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 			}
 			case "30970-03.html":
 			{
-				qs.setMemoState(1);
-				htmltext = event;
+				if (qs.isMemoState(0))
+				{
+					qs.setMemoState(1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30970-07.html":
 			{
-				if (hasQuestItems(player, VICTIMS_ARM_BONE, VICTIMS_THIGH_BONE, VICTIMS_SKULL, VICTIMS_RIB_BONE, VICTIMS_SPINE))
+				if (qs.isMemoState(1) && hasQuestItems(player, VICTIMS_ARM_BONE, VICTIMS_THIGH_BONE, VICTIMS_SKULL, VICTIMS_RIB_BONE, VICTIMS_SPINE))
 				{
 					qs.setMemoState(2);
 					qs.setCond(2, true);
@@ -117,18 +136,23 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 			}
 			case "30973-02.html":
 			{
-				final int memoStateEx = qs.getMemoStateEx(1);
-				if (memoStateEx == 1)
+				switch (qs.getMemoStateEx(1))
 				{
-					htmltext = event;
-				}
-				else if (memoStateEx == 2)
-				{
-					htmltext = "30973-04.html";
-				}
-				else if (memoStateEx == 3)
-				{
-					htmltext = "30973-06.html";
+					case 1:
+					{
+						htmltext = event;
+						break;
+					}
+					case 2:
+					{
+						htmltext = "30973-04.html";
+						break;
+					}
+					case 3:
+					{
+						htmltext = "30973-06.html";
+						break;
+					}
 				}
 				break;
 			}
@@ -192,87 +216,6 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if ((qs == null) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			return;
-		}
-		
-		final int random = getRandom(100);
-		if (random <= 5)
-		{
-			if (!hasQuestItems(qs.getPlayer(), VICTIMS_ARM_BONE))
-			{
-				giveItems(qs.getPlayer(), VICTIMS_ARM_BONE, 1);
-			}
-			else
-			{
-				giveItems(qs.getPlayer(), USELESS_BONE_PIECES, 1);
-			}
-			
-			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		else if (random <= 11)
-		{
-			if (!hasQuestItems(qs.getPlayer(), VICTIMS_THIGH_BONE))
-			{
-				giveItems(qs.getPlayer(), VICTIMS_THIGH_BONE, 1);
-			}
-			else
-			{
-				giveItems(qs.getPlayer(), USELESS_BONE_PIECES, 1);
-			}
-			
-			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		else if (random <= 17)
-		{
-			if (!hasQuestItems(qs.getPlayer(), VICTIMS_SKULL))
-			{
-				giveItems(qs.getPlayer(), VICTIMS_SKULL, 1);
-			}
-			else
-			{
-				giveItems(qs.getPlayer(), USELESS_BONE_PIECES, 1);
-			}
-			
-			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		else if (random <= 23)
-		{
-			if (!hasQuestItems(qs.getPlayer(), VICTIMS_RIB_BONE))
-			{
-				giveItems(qs.getPlayer(), VICTIMS_RIB_BONE, 1);
-			}
-			else
-			{
-				giveItems(qs.getPlayer(), USELESS_BONE_PIECES, 1);
-			}
-			
-			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		else if (random <= 29)
-		{
-			if (!hasQuestItems(qs.getPlayer(), VICTIMS_SPINE))
-			{
-				giveItems(qs.getPlayer(), VICTIMS_SPINE, 1);
-			}
-			else
-			{
-				giveItems(qs.getPlayer(), USELESS_BONE_PIECES, 1);
-			}
-			
-			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		else if (random <= 60)
-		{
-			giveItems(qs.getPlayer(), USELESS_BONE_PIECES, 1);
-		}
 	}
 	
 	@Override
@@ -385,18 +328,23 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 						}
 						case 7:
 						{
-							final int memoStateEx = qs.getMemoStateEx(1);
-							if (memoStateEx == 1)
+							switch (qs.getMemoStateEx(1))
 							{
-								htmltext = "30973-08.html";
-							}
-							else if (memoStateEx == 2)
-							{
-								htmltext = "30973-09.html";
-							}
-							else if (memoStateEx == 3)
-							{
-								htmltext = "30973-10.html";
+								case 1:
+								{
+									htmltext = "30973-08.html";
+									break;
+								}
+								case 2:
+								{
+									htmltext = "30973-09.html";
+									break;
+								}
+								case 3:
+								{
+									htmltext = "30973-10.html";
+									break;
+								}
 							}
 							break;
 						}
@@ -424,5 +372,34 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail rolls for the killer alone, these mobs carry no party candidate list.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isMemoState(1) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			return;
+		}
+		
+		final int random = getRandom(100);
+		for (int[] drop : BONE_DROPS)
+		{
+			if (random > drop[0])
+			{
+				continue;
+			}
+			
+			giveItems(killer, hasQuestItems(killer, drop[1]) ? USELESS_BONE_PIECES : drop[1], 1);
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			return;
+		}
+		
+		if (random <= 60)
+		{
+			giveItems(killer, USELESS_BONE_PIECES, 1);
+		}
 	}
 }

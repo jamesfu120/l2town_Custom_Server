@@ -54,6 +54,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.multi.ExResultSetM
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to perform a multi-enchant process on a list of items.<br>
+ * This packet allows players to submit multiple items for enchantment simultaneously.
  * @author Index
  */
 public class ExRequestMultiEnchantItemList extends ClientPacket
@@ -64,7 +66,7 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 	private final Map<Integer, MultiEnchantResult> _result = new HashMap<>();
 	private final Map<Integer, int[]> _successEnchant = new HashMap<>();
 	private final Map<Integer, Integer> _failureEnchant = new HashMap<>();
-	final Map<Integer, Integer> failChallengePointInfoList = new LinkedHashMap<>();
+	final Map<Integer, Integer> _failChallengePointInfoList = new LinkedHashMap<>();
 	
 	/**
 	 * @code slot_id @code item_holder
@@ -169,7 +171,16 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 				return;
 			}
 			
-			iu.addRemovedItem(destroyedScrollItem);
+			// If there is still scroll left in the inventory, update the quantity.
+			if (destroyedScrollItem.getCount() > 0)
+			{
+				iu.addModifiedItem(destroyedScrollItem);
+			}
+			else
+			{
+				// If the scroll stack is finished, remove it from the client's inventory.
+				iu.addRemovedItem(destroyedScrollItem);
+			}
 			
 			// final InventoryUpdate iu = new InventoryUpdate();
 			synchronized (enchantItem)
@@ -281,7 +292,7 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 							final int[] challengePoints = EnchantChallengePointData.getInstance().handleFailure(player, enchantItem);
 							if ((challengePoints[0] != -1) && (challengePoints[1] != -1))
 							{
-								failChallengePointInfoList.compute(challengePoints[0], (_, v) -> v == null ? challengePoints[1] : v + challengePoints[1]);
+								_failChallengePointInfoList.compute(challengePoints[0], (_, v) -> v == null ? challengePoints[1] : v + challengePoints[1]);
 							}
 							
 							BlackCouponManager.getInstance().createNewRecord(player.getObjectId(), enchantItem.getId(), (short) enchantItem.getEnchantLevel());
@@ -403,7 +414,7 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 			}
 			else
 			{
-				player.sendPacket(new ExResultMultiEnchantItemList(player, _successEnchant, _failureEnchant, failChallengePointInfoList, true));
+				player.sendPacket(new ExResultMultiEnchantItemList(player, _successEnchant, _failureEnchant, _failChallengePointInfoList, true));
 				player.sendPacket(new ShortcutInit(player));
 				return;
 			}
@@ -426,17 +437,26 @@ public class ExRequestMultiEnchantItemList extends ClientPacket
 			request.setMultiFailureEnchantList(_failureEnchant);
 		}
 		
-		player.sendPacket(new ExResultMultiEnchantItemList(player, _successEnchant, _failureEnchant, failChallengePointInfoList, true));
+		player.sendPacket(new ExResultMultiEnchantItemList(player, _successEnchant, _failureEnchant, _failChallengePointInfoList, true));
 		player.sendPacket(new ShortcutInit(player));
 		player.sendPacket(new ExEnchantChallengePointInfo(player));
 	}
 	
+	/**
+	 * Finds the specific slot index for a multi-enchanting item based on its unique ID.<br>
+	 * This method iterates through the items provided in the request to match the given {@code objectId}.<br>
+	 * It returns the position of the matching item or -1 if no match is found.
+	 * @param request The {@code EnchantItemRequest} containing the list of multi-enchanting items.
+	 * @param objectId The unique identifier of the item to locate.
+	 * @return The slot index of the matched item, or -1 if not found.
+	 */
 	public int getMultiEnchantingSlotByObjectId(EnchantItemRequest request, int objectId)
 	{
 		int slotId = -1;
-		for (int i = 1; i <= request.getMultiEnchantingItemsCount(); i++)
+		final int multiEnchantingItemsCount = request.getMultiEnchantingItemsCount();
+		for (int i = 1; i <= multiEnchantingItemsCount; i++)
 		{
-			if ((request.getMultiEnchantingItemsCount() == 0) || (objectId == 0))
+			if ((multiEnchantingItemsCount == 0) || (objectId == 0))
 			{
 				return slotId;
 			}

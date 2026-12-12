@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Universal (VIP) chat handler.
+ * Handles the logic for the Universal (VIP) chat channel.<br>
+ * This class manages how messages are processed and broadcasted for VIP users.
  * @author Griunvaldas
  */
 public class ChatUniversal implements IChatHandler
@@ -50,6 +51,16 @@ public class ChatUniversal implements IChatHandler
 		ChatType.UNIVERSAL,
 	};
 	
+	/**
+	 * Processes a chat message sent by a player.<br>
+	 * This method checks for premium status, jail restrictions, and currency requirements.<br>
+	 * It handles location sharing costs and enforces world chat intervals.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} sending the message.
+	 * @param target The recipient of the message, if any.
+	 * @param text The content of the message.
+	 * @param shareLocation Whether to include the player's location in the message.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -73,16 +84,18 @@ public class ChatUniversal implements IChatHandler
 		{
 			activeChar.sendPacket(SystemMessageId.THERE_ARE_NOT_ENOUGH_L_COINS);
 		}
-		else if (shareLocation && ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.inObserverMode() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE)))
+		else if (shareLocation && ((activeChar.getMovieHolder() != null) || activeChar.isFishing() || activeChar.isInInstance() || activeChar.isOnEvent() || activeChar.isInOlympiadMode() || activeChar.getObserverMode().isActive() || activeChar.isInTraingCamp() || activeChar.isInTimedHuntingZone() || activeChar.isInsideZone(ZoneId.SIEGE)))
 		{
 			activeChar.sendPacket(SystemMessageId.LOCATION_CANNOT_BE_SHARED_SINCE_THE_CONDITIONS_ARE_NOT_MET);
 		}
 		else
 		{
 			// Verify if player is not spaming.
-			if (GeneralConfig.WORLD_CHAT_INTERVAL.getSeconds() > 0)
+			final long intervalSeconds = GeneralConfig.WORLD_CHAT_INTERVAL.getSeconds();
+			final int objectId = activeChar.getObjectId();
+			if (intervalSeconds > 0)
 			{
-				final Instant instant = REUSE.get(activeChar.getObjectId());
+				final Instant instant = REUSE.get(objectId);
 				if ((instant != null) && instant.isAfter(now) && !activeChar.getAccessLevel().isGm())
 				{
 					final Duration timeDiff = Duration.between(now, instant);
@@ -107,13 +120,18 @@ public class ChatUniversal implements IChatHandler
 				}
 			}
 			
-			if (GeneralConfig.WORLD_CHAT_INTERVAL.getSeconds() > 0)
+			if (intervalSeconds > 0)
 			{
-				REUSE.put(activeChar.getObjectId(), now.plus(GeneralConfig.WORLD_CHAT_INTERVAL));
+				REUSE.put(objectId, now.plus(GeneralConfig.WORLD_CHAT_INTERVAL));
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types.<br>
+	 * This method returns the internal array of {@code ChatType} constants.
+	 * @return an array of {@code ChatType} objects.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

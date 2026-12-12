@@ -22,8 +22,9 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Fortune Telling AI.<br>
- * Original Jython script by Kerberos.
+ * This class handles the artificial intelligence for the Fortune Telling NPC.<br>
+ * It manages the logic for interacting with players to provide fortune readings.<br>
+ * This is a Java port of the original Jython script by Kerberos.
  * @author Nyaran
  */
 public class FortuneTelling extends Script
@@ -34,12 +35,25 @@ public class FortuneTelling extends Script
 	// Misc
 	private static final int COST = 1000;
 	
+	/**
+	 * Initializes the {@code FortuneTelling} script.<br>
+	 * It registers the required NPC and talk ID.
+	 */
 	public FortuneTelling()
 	{
 		addStartNpc(MINE);
 		addTalkId(MINE);
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the player has enough adena to pay for a fortune.<br>
+	 * If they can afford it, it deducts the cost and generates a random result.<br>
+	 * Otherwise, it returns a message about low funds.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{

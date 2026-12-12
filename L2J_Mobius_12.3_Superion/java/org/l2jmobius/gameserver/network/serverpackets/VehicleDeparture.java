@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a vehicle departs from its current location.<br>
+ * It informs the {@code GameClient} that a {@code Boat} instance has moved or left a specific point.
  * @author Maktakien
  */
 public class VehicleDeparture extends ServerPacket
@@ -33,6 +35,12 @@ public class VehicleDeparture extends ServerPacket
 	private final int _moveSpeed;
 	private final int _rotationSpeed;
 	
+	/**
+	 * Creates a new {@code VehicleDeparture} packet.<br>
+	 * This method initializes the packet data using information from a {@code Boat}.<br>
+	 * It captures the destination coordinates and movement speeds.
+	 * @param boat The {@code Boat} object used to populate the packet data.
+	 */
 	public VehicleDeparture(Boat boat)
 	{
 		_objId = boat.getObjectId();

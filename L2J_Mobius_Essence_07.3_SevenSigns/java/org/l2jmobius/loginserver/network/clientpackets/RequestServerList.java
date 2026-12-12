@@ -25,12 +25,8 @@ import org.l2jmobius.loginserver.network.LoginClient;
 import org.l2jmobius.loginserver.network.serverpackets.ServerList;
 
 /**
- * <pre>
- * Format: ddc
- * d: fist part of session id
- * d: second part of session id
- * c: ?
- * </pre>
+ * This packet is sent by the client to request a list of available game servers.<br>
+ * It contains two {@code double} values representing parts of the session ID.
  */
 public class RequestServerList extends LoginClientPacket
 {

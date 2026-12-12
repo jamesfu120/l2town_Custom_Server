@@ -11,6 +11,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4601" name="Greater STR Dye (STR +3 CON -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -23,6 +24,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4602" name="Greater STR Dye (STR +3 DEX -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -35,6 +37,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4603" name="Greater CON Dye (CON +3 STR -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -47,6 +50,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4604" name="Greater CON Dye (CON +3 DEX -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -59,6 +63,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4605" name="Greater DEX Dye (DEX +3 STR -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -71,6 +76,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4606" name="Greater DEX Dye (DEX +3 CON -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -83,6 +89,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4607" name="Greater INT Dye (INT +3 MEN -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -95,6 +102,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4608" name="Greater INT Dye (INT +3 WIT -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -107,6 +115,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4609" name="Greater MEN Dye (MEN +3 INT -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -119,6 +128,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4610" name="Greater MEN Dye (MEN +3 WIT -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -131,6 +141,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4611" name="Greater WIT Dye (WIT +3 INT -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -143,6 +154,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4612" name="Greater WIT Dye (WIT +3 MEN -3)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -155,6 +167,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4613" name="Greater STR Dye (STR +4 CON -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -167,6 +180,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4614" name="Greater STR Dye (STR +4 DEX -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -179,6 +193,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4615" name="Greater CON Dye (CON +4 STR -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -191,6 +206,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4616" name="Greater CON Dye (CON +4 DEX -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -203,6 +219,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4617" name="Greater DEX Dye (DEX +4 STR -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -215,6 +232,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4618" name="Greater DEX Dye (DEX +4 CON -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -227,6 +245,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4619" name="Greater INT Dye (INT +4 MEN -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -239,6 +258,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4620" name="Greater INT Dye (INT +4 WIT -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -251,6 +271,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4621" name="Greater MEN Dye (MEN +4 INT -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -263,6 +284,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4622" name="Greater MEN Dye (MEN +4 WIT -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -275,6 +297,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4623" name="Greater WIT Dye (WIT +4 INT -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -287,6 +310,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4624" name="Greater WIT Dye (WIT +4 MEN -4)" additionalName="2nd Class" type="EtcItem">
 		<!-- A faded dye that is not used anymore. Can be sold to a shop or used to acquire regular craft points. -->
@@ -299,6 +323,7 @@
 		<set name="commissionItemType" val="DYES" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4625" name="Dice (Heart)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Simple game of chance! Roll 'em!! -->
@@ -311,6 +336,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="RollingDice" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4626" name="Dice (Spade)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Simple game of chance! Roll 'em!! -->
@@ -323,6 +349,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="RollingDice" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4627" name="Dice (Clover)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Simple game of chance! Roll 'em!! -->
@@ -335,6 +362,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="RollingDice" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4628" name="Dice (Diamond)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Simple game of chance! Roll 'em!! -->
@@ -347,6 +375,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_dropable" val="false" />
 		<set name="handler" val="RollingDice" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4630" name="Red Soul Crystal Lv. 1" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Red crystal that contains the light of absorbed souls. Level 1. Once saturated, it bestows special abilities to a weapon. -->
@@ -1013,6 +1042,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4675" name="Medal of Friendship" type="EtcItem">
 		<set name="icon" val="icon.etc_magic_coin_silver_i00" />
@@ -1024,6 +1054,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4676" name="Medal of Victory" type="EtcItem">
 		<set name="icon" val="icon.etc_magic_coin_blood_i00" />
@@ -1035,6 +1066,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="4677" name="Potion of Critical Escape" type="EtcItem">
 		<!-- Allows to evade enemies' attacks, but decreases Speed. -->

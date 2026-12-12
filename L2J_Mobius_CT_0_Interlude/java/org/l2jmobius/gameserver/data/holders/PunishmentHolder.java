@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.punishment.PunishmentTask;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentType;
 
 /**
+ * This class acts as a container for managing active punishments within the game server.<br>
+ * It stores and tracks {@code PunishmentTask} objects to ensure they are processed correctly.
  * @author UnAfraid
  */
 public class PunishmentHolder
@@ -31,8 +33,10 @@ public class PunishmentHolder
 	private final Map<String, Map<PunishmentType, PunishmentTask>> _holder = new ConcurrentHashMap<>();
 	
 	/**
-	 * Stores the punishment task in the Map.
-	 * @param task
+	 * Adds a {@code PunishmentTask} to the internal storage.<br>
+	 * This method checks if the task is expired before saving it.<br>
+	 * It organizes tasks by their unique key and type.
+	 * @param task The {@code PunishmentTask} to be added.
 	 */
 	public void addPunishment(PunishmentTask task)
 	{
@@ -43,8 +47,10 @@ public class PunishmentHolder
 	}
 	
 	/**
-	 * Removes previously stopped task from the Map.
-	 * @param task
+	 * Stops a specific punishment task.<br>
+	 * This method calls the {@code stopPunishment()} method on the provided {@code PunishmentTask}.<br>
+	 * It also removes the task from the internal storage map.
+	 * @param task The {@code PunishmentTask} to be stopped.
 	 */
 	public void stopPunishment(PunishmentTask task)
 	{
@@ -62,9 +68,12 @@ public class PunishmentHolder
 	}
 	
 	/**
-	 * @param key
-	 * @param type
-	 * @return {@code true} if Map contains the current key and type, {@code false} otherwise.
+	 * Checks if a specific punishment exists for a given key.<br>
+	 * This method returns {@code true} if the task is found.<br>
+	 * It returns {@code false} if no such punishment exists.
+	 * @param key The unique identifier for the entity or object.
+	 * @param type The category of the punishment to check.
+	 * @return {@code true} if the punishment exists, otherwise {@code false}.
 	 */
 	public boolean hasPunishment(String key, PunishmentType type)
 	{
@@ -72,9 +81,12 @@ public class PunishmentHolder
 	}
 	
 	/**
-	 * @param key
-	 * @param type
-	 * @return {@link PunishmentTask} by specified key and type if exists, null otherwise.
+	 * Retrieves a specific punishment task based on its unique identifier and type.<br>
+	 * This method looks up the {@code key} in the internal storage.<br>
+	 * It then finds the task associated with the provided {@code type}.
+	 * @param key The unique string identifier for the entity being punished.
+	 * @param type The specific category of punishment to retrieve.
+	 * @return The {@code PunishmentTask} if found, or {@code null} if it does not exist.
 	 */
 	public PunishmentTask getPunishment(String key, PunishmentType type)
 	{

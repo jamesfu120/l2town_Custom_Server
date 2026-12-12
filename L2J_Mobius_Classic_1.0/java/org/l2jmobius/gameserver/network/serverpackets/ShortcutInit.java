@@ -26,11 +26,14 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet initializes the shortcut data for a {@code Player}.<br>
+ * It sends the list of available {@code Shortcut} objects to the client.<br>
+ * Use this to synchronize the player's shortcuts upon login or state change.
  * @author Mobius
  */
 public class ShortcutInit extends ServerPacket
@@ -38,6 +41,11 @@ public class ShortcutInit extends ServerPacket
 	private final Player _player;
 	private final Collection<Shortcut> _shortcuts;
 	
+	/**
+	 * Initializes the shortcut data for a specific player.<br>
+	 * This constructor retrieves all shortcuts belonging to the {@code Player}.
+	 * @param player The {@code Player} instance whose shortcuts need to be initialized.
+	 */
 	public ShortcutInit(Player player)
 	{
 		_player = player;
@@ -53,20 +61,21 @@ public class ShortcutInit extends ServerPacket
 		{
 			buffer.writeInt(sc.getType().ordinal());
 			buffer.writeInt(sc.getSlot() + (sc.getPage() * 12));
+			final int scId = sc.getId();
 			switch (sc.getType())
 			{
 				case ITEM:
 				{
-					buffer.writeInt(sc.getId());
-					buffer.writeInt(1); // Enabled or not
+					buffer.writeInt(scId);
+					buffer.writeInt(1); // Enabled or not.
 					buffer.writeInt(sc.getSharedReuseGroup());
 					buffer.writeInt(0);
 					buffer.writeInt(0);
 					
-					final Item item = _player.getInventory().getItemByObjectId(sc.getId());
+					final Item item = _player.getInventory().getItemByObjectId(scId);
 					if (item != null)
 					{
-						final VariationInstance augment = item.getAugmentation();
+						final AugmentationInstance augment = item.getAugmentation();
 						if (augment != null)
 						{
 							buffer.writeShort(augment.getOption1Id());
@@ -90,12 +99,12 @@ public class ShortcutInit extends ServerPacket
 				}
 				case SKILL:
 				{
-					buffer.writeInt(sc.getId());
+					buffer.writeInt(scId);
 					buffer.writeShort(sc.getLevel());
 					buffer.writeShort(sc.getSubLevel());
 					buffer.writeInt(sc.getSharedReuseGroup());
-					buffer.writeByte(0); // C5
-					buffer.writeInt(1); // C6
+					buffer.writeByte(0); // C5.
+					buffer.writeInt(1); // C6.
 					break;
 				}
 				case ACTION:
@@ -103,8 +112,9 @@ public class ShortcutInit extends ServerPacket
 				case RECIPE:
 				case BOOKMARK:
 				{
-					buffer.writeInt(sc.getId());
-					buffer.writeInt(1); // C6
+					buffer.writeInt(scId);
+					buffer.writeInt(1); // C6.
+					break;
 				}
 			}
 		}

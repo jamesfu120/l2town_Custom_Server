@@ -37,16 +37,12 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDeath;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
-import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdate;
 
 /**
- * This class represents all Playable characters in the world.<br>
- * Playable:
- * <ul>
- * <li>Player</li>
- * <li>Summon</li>
- * </ul>
+ * This class represents all playable characters within the game world.<br>
+ * It serves as a base for entities such as {@code Player} and {@code Summon}.
  */
 public abstract class Playable extends Creature
 {
@@ -54,14 +50,12 @@ public abstract class Playable extends Creature
 	private Player transferDmgTo = null;
 	
 	/**
-	 * Constructor of Playable.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Call the Creature constructor to create an empty _skills slot and link copy basic Calculator set to this Playable</li>
-	 * </ul>
-	 * @param objectId the object id
-	 * @param template The CreatureTemplate to apply to the Playable
+	 * Creates a new {@code Playable} instance using an ID and a template.<br>
+	 * This constructor initializes the entity as a playable character.<br>
+	 * It sets the {@code InstanceType} to {@code Playable}.<br>
+	 * It ensures that invulnerability is set to {@code false}.
+	 * @param objectId The unique identifier for the object.
+	 * @param template The {@code CreatureTemplate} used to define the character properties.
 	 */
 	public Playable(int objectId, CreatureTemplate template)
 	{
@@ -70,6 +64,12 @@ public abstract class Playable extends Creature
 		setInvul(false);
 	}
 	
+	/**
+	 * Creates a new {@code Playable} instance using the provided template.<br>
+	 * This constructor initializes the entity as a playable character type.<br>
+	 * It sets the invulnerability status to {@code false}.
+	 * @param template The {@code CreatureTemplate} used to define the properties of the new character.
+	 */
 	public Playable(CreatureTemplate template)
 	{
 		super(template);
@@ -77,30 +77,55 @@ public abstract class Playable extends Creature
 		setInvul(false);
 	}
 	
+	/**
+	 * Retrieves the {@code PlayableStat} for this entity.<br>
+	 * This method casts the base stat to a {@code PlayableStat}.
+	 * @return the {@code PlayableStat} associated with this object.
+	 */
 	@Override
 	public PlayableStat getStat()
 	{
 		return (PlayableStat) super.getStat();
 	}
 	
+	/**
+	 * Initializes the {@code PlayableStat} for this character.<br>
+	 * This method creates and sets a new instance of {@code PlayableStat}.
+	 */
 	@Override
 	public void initCharStat()
 	{
 		setStat(new PlayableStat(this));
 	}
 	
+	/**
+	 * Retrieves the current status of the playable character.<br>
+	 * This method returns a {@code PlayableStatus} object.
+	 * @return The current {@code PlayableStatus}.
+	 */
 	@Override
 	public PlayableStatus getStatus()
 	{
 		return (PlayableStatus) super.getStatus();
 	}
 	
+	/**
+	 * Initializes the status of the character.<br>
+	 * This method creates a new {@code PlayableStatus} instance for this object.
+	 */
 	@Override
 	public void initCharStatus()
 	{
 		setStatus(new PlayableStatus(this));
 	}
 	
+	/**
+	 * Handles the logic for when a {@code Playable} entity dies.<br>
+	 * It updates health, stops actions, and notifies relevant systems like quests and instances.<br>
+	 * This method ensures that death only occurs once.
+	 * @param killer The {@code Creature} responsible for the death, or {@code null}.
+	 * @return {@code true} if the entity died successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -155,21 +180,21 @@ public abstract class Playable extends Creature
 		final Player player = asPlayer();
 		if (isPlayer())
 		{
-			if (player.hasCharmOfCourage())
+			if (player.hasCharmOfCourage() && player.isInSiege())
 			{
-				if (player.isInSiege())
-				{
-					player.reviveRequest(player, false, 0, 0, 0, 0);
-				}
-				
-				player.setCharmOfCourage(false);
-				player.sendPacket(new EtcStatusUpdate(player));
+				// The charm lasts through death until its time runs out (Kamael notes).
+				player.reviveRequest(player, false, 0, 0, 0, 0);
 			}
 		}
 		
 		if (deleteBuffs)
 		{
 			stopAllEffectsExceptThoseThatLastThroughDeath();
+		}
+		else
+		{
+			// Buffs are kept, but Lucky Charm is lost as normal.
+			getEffectList().stopEffects(AbnormalType.REDUCE_DROP_PENALTY);
 		}
 		
 		// Send the Server->Client packet StatusUpdate with current HP and MP to all other Player to inform.
@@ -210,6 +235,13 @@ public abstract class Playable extends Creature
 		return true;
 	}
 	
+	/**
+	 * Checks if the target player can be attacked in PvP.<br>
+	 * This method evaluates conditions like reputation, flags, and clan wars.<br>
+	 * It returns {@code true} if the target is valid for PvP combat.
+	 * @param target The {@code Player} to check against.
+	 * @return {@code true} if PvP is allowed, {@code false} otherwise.
+	 */
 	public boolean checkIfPvP(Player target)
 	{
 		final Player player = asPlayer();
@@ -238,7 +270,9 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * Return True.
+	 * Checks if the actor can be targeted for an attack.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the actor is targetable.
 	 */
 	@Override
 	public boolean canBeAttacked()
@@ -247,13 +281,20 @@ public abstract class Playable extends Creature
 	}
 	
 	// Support for Noblesse Blessing skill, where buffs are retained after resurrect.
+	/**
+	 * Checks if the character is currently affected by a Noblesse Blessing.<br>
+	 * This method returns {@code true} if the specific effect flag is active.
+	 * @return {@code true} if the blessing is active, {@code false} otherwise.
+	 */
 	public boolean isNoblesseBlessedAffected()
 	{
 		return isAffected(EffectFlag.NOBLESS_BLESSING);
 	}
 	
 	/**
-	 * @return {@code true} if char can resurrect by himself, {@code false} otherwise
+	 * Checks if the character is affected by a special resurrection effect.<br>
+	 * This method verifies the presence of the {@code RESURRECTION_SPECIAL} flag.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isResurrectSpecialAffected()
 	{
@@ -261,7 +302,9 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * @return {@code true} if the Silent Moving mode is active, {@code false} otherwise
+	 * Checks if the character is affected by the silent moving effect.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.SILENT_MOVE} flag is active.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isSilentMovingAffected()
 	{
@@ -269,40 +312,72 @@ public abstract class Playable extends Creature
 	}
 	
 	/**
-	 * For Newbie Protection Blessing skill, keeps you safe from an attack by a chaotic character >= 10 levels apart from you.
-	 * @return
+	 * Checks if the character is currently affected by a protection blessing.<br>
+	 * This method returns {@code true} if the {@code EffectFlag.PROTECTION_BLESSING} is active.
+	 * @return {@code true} if the effect is active, {@code false} otherwise.
 	 */
 	public boolean isProtectionBlessingAffected()
 	{
 		return isAffected(EffectFlag.PROTECTION_BLESSING);
 	}
 	
+	/**
+	 * Updates the visual icons for active effects.<br>
+	 * This method refreshes the display of status effects on the character.
+	 * @param partyOnly Set to {@code true} to update only for party members.
+	 */
 	@Override
 	public void updateEffectIcons(boolean partyOnly)
 	{
 		getEffectList().updateEffectIcons(partyOnly);
 	}
 	
+	/**
+	 * Checks if the character currently has a locked target.<br>
+	 * It returns {@code true} if the internal target is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if there is a locked target, {@code false} otherwise.
+	 */
 	public boolean isLockedTarget()
 	{
 		return _lockedTarget != null;
 	}
 	
+	/**
+	 * Retrieves the current locked target of this entity.<br>
+	 * This method returns the {@code Creature} that is currently being targeted.
+	 * @return the {@code Creature} object representing the locked target, or {@code null} if none exists.
+	 */
 	public Creature getLockedTarget()
 	{
 		return _lockedTarget;
 	}
 	
+	/**
+	 * Sets the specific target that this character is currently locked onto.<br>
+	 * This value will be used by {@code getLockedTarget}.
+	 * @param creature The {@code Creature} to set as the locked target.
+	 */
 	public void setLockedTarget(Creature creature)
 	{
 		_lockedTarget = creature;
 	}
 	
+	/**
+	 * Sets the target player for damage transfer.<br>
+	 * This method updates the {@code transferDmgTo} field.
+	 * @param val The {@code Player} who will receive the transferred damage.
+	 */
 	public void setTransferDamageTo(Player val)
 	{
 		transferDmgTo = val;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who receives transferred damage.<br>
+	 * This value is set via the {@code setTransferDamageTo} method.
+	 * @return the {@code Player} receiving the damage, or {@code null} if none.
+	 */
 	public Player getTransferingDamageTo()
 	{
 		return transferDmgTo;
@@ -318,17 +393,32 @@ public abstract class Playable extends Creature
 	
 	public abstract void restoreEffects();
 	
+	/**
+	 * Checks if the character is currently participating in an event.<br>
+	 * This method always returns {@code false} at this time.
+	 * @return {@code true} if the character is on an event, otherwise {@code false}.
+	 */
 	public boolean isOnEvent()
 	{
 		return false;
 	}
 	
+	/**
+	 * Checks if the entity is a playable character.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the entity is playable.
+	 */
 	@Override
 	public boolean isPlayable()
 	{
 		return true;
 	}
 	
+	/**
+	 * Converts the current object into a {@code Playable} instance.<br>
+	 * This method returns the current object itself.
+	 * @return the current object cast as {@code Playable}
+	 */
 	@Override
 	public Playable asPlayable()
 	{

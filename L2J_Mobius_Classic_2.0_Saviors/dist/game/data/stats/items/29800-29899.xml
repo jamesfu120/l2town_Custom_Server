@@ -268,6 +268,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="reuse_delay" val="60000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39085" level="1" /> <!-- Special Pirate Fruit -->
 		</skills>
@@ -278,6 +279,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29819" name="Sigel's Rune - Lv. 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -285,6 +287,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29820" name="Sigel's Rune - Lv. 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -292,6 +295,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29821" name="Sigel's Rune - Lv. 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -299,6 +303,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29822" name="Sigel's Rune - Lv. 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -306,6 +311,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29823" name="Sigel's Rune - Lv. 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -313,6 +319,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29824" name="Sigel's Rune - Lv. 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -320,6 +327,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29825" name="Sigel's Rune - Lv. 8" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -327,6 +335,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29826" name="Sigel's Rune - Lv. 9" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -334,6 +343,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29827" name="Sigel's Rune - Lv. 10" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -341,6 +351,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29828" name="Sigel's Rune - Lv. 11" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -348,6 +359,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29829" name="Sigel's Rune - Lv. 12" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -355,6 +367,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29830" name="Sigel's Rune - Lv. 13" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -362,6 +375,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29831" name="Sigel's Rune - Lv. 14" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -369,6 +383,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29832" name="Sigel's Rune - Lv. 15" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -376,6 +391,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29833" name="Sigel's Rune - Lv. 16" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -383,6 +399,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29834" name="Sigel's Rune - Lv. 17" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -390,6 +407,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29835" name="Sigel's Rune - Lv. 18" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -397,6 +415,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29836" name="Sigel's Rune - Lv. 19" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -404,6 +423,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29837" name="Sigel's Rune - Lv. 20" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -411,6 +431,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29838" name="Tyrr's Rune - Lv. 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -418,6 +439,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29839" name="Tyrr's Rune - Lv. 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -425,6 +447,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29840" name="Tyrr's Rune - Lv. 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -432,6 +455,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29841" name="Tyrr's Rune - Lv. 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -439,6 +463,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29842" name="Tyrr's Rune - Lv. 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -446,6 +471,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29843" name="Tyrr's Rune - Lv. 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -453,6 +479,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29844" name="Tyrr's Rune - Lv. 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -460,6 +487,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29845" name="Tyrr's Rune - Lv. 8" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -467,6 +495,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29846" name="Tyrr's Rune - Lv. 9" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -474,6 +503,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29847" name="Tyrr's Rune - Lv. 10" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -481,6 +511,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29848" name="Tyrr's Rune - Lv. 11" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -488,6 +519,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29849" name="Tyrr's Rune - Lv. 12" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -495,6 +527,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29850" name="Tyrr's Rune - Lv. 13" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -502,6 +535,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29851" name="Tyrr's Rune - Lv. 14" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -509,6 +543,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29852" name="Tyrr's Rune - Lv. 15" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -516,6 +551,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29853" name="Tyrr's Rune - Lv. 16" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -523,6 +559,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29854" name="Tyrr's Rune - Lv. 17" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -530,6 +567,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29855" name="Tyrr's Rune - Lv. 18" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -537,6 +575,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29856" name="Tyrr's Rune - Lv. 19" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -544,6 +583,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29857" name="Tyrr's Rune - Lv. 20" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -551,6 +591,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29858" name="Othell's Rune - Lv. 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -558,6 +599,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29859" name="Othell's Rune - Lv. 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -565,6 +607,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29860" name="Othell's Rune - Lv. 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -572,6 +615,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29861" name="Othell's Rune - Lv. 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -579,6 +623,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29862" name="Othell's Rune - Lv. 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -586,6 +631,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29863" name="Othell's Rune - Lv. 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -593,6 +639,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29864" name="Othell's Rune - Lv. 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -600,6 +647,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29865" name="Othell's Rune - Lv. 8" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -607,6 +655,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29866" name="Othell's Rune - Lv. 9" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -614,6 +663,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29867" name="Othell's Rune - Lv. 10" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -621,6 +671,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29868" name="Othell's Rune - Lv. 11" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -628,6 +679,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29869" name="Othell's Rune - Lv. 12" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -635,6 +687,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29870" name="Othell's Rune - Lv. 13" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -642,6 +695,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29871" name="Othell's Rune - Lv. 14" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -649,6 +703,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29872" name="Othell's Rune - Lv. 15" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -656,6 +711,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29873" name="Othell's Rune - Lv. 16" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -663,6 +719,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29874" name="Othell's Rune - Lv. 17" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -670,6 +727,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29875" name="Othell's Rune - Lv. 18" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -677,6 +735,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29876" name="Othell's Rune - Lv. 19" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -684,6 +743,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29877" name="Othell's Rune - Lv. 20" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -691,6 +751,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29878" name="Yul's Rune - Lv. 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -698,6 +759,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29879" name="Yul's Rune - Lv. 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -705,6 +767,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29880" name="Yul's Rune - Lv. 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -712,6 +775,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29881" name="Yul's Rune - Lv. 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -719,6 +783,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29882" name="Yul's Rune - Lv. 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -726,6 +791,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29883" name="Yul's Rune - Lv. 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -733,6 +799,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29884" name="Yul's Rune - Lv. 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -740,6 +807,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29885" name="Yul's Rune - Lv. 8" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -747,6 +815,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29886" name="Yul's Rune - Lv. 9" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -754,6 +823,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29887" name="Yul's Rune - Lv. 10" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -761,6 +831,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29888" name="Yul's Rune - Lv. 11" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -768,6 +839,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29889" name="Yul's Rune - Lv. 12" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -775,6 +847,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29890" name="Yul's Rune - Lv. 13" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -782,6 +855,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29891" name="Yul's Rune - Lv. 14" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -789,6 +863,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29892" name="Yul's Rune - Lv. 15" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -796,6 +871,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29893" name="Yul's Rune - Lv. 16" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -803,6 +879,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29894" name="Yul's Rune - Lv. 17" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -810,6 +887,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29895" name="Yul's Rune - Lv. 18" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -817,6 +895,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29896" name="Yul's Rune - Lv. 19" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -824,6 +903,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29897" name="Yul's Rune - Lv. 20" additionalName="Not in Use" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -831,6 +911,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29898" name="Feoh's Rune - Lv. 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -838,6 +919,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29899" name="Feoh's Rune - Lv. 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. When put in the slot, the weapon is endowed with the Rune's power. Only a top-rank blacksmith can do this. -->
@@ -845,5 +927,6 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="20" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

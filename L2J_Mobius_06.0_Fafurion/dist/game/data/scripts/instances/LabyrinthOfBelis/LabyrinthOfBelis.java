@@ -40,12 +40,12 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
-import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q10331_StartOfFate.Q10331_StartOfFate;
 
 /**
- * Labyrinth of Belis Instance Zone.
+ * Defines the logic and behavior for the {@code LabyrinthOfBelis} instance zone.<br>
+ * This class handles specific scripts, events, and mechanics unique to this area.
  * @author Gladicek, Mobius
  */
 public class LabyrinthOfBelis extends InstanceScript
@@ -87,6 +87,11 @@ public class LabyrinthOfBelis extends InstanceScript
 	private static final int DOOR_ID_ROOM_4_2 = 16240008;
 	private static final int DAMAGE_ZONE = 12014;
 	
+	/**
+	 * Initializes the {@code LabyrinthOfBelis} instance script.<br>
+	 * This constructor sets up all required NPCs and event triggers.<br>
+	 * It registers starting points, talk IDs, and zone mechanics.
+	 */
 	public LabyrinthOfBelis()
 	{
 		super(TEMPLATE_ID);
@@ -101,6 +106,15 @@ public class LabyrinthOfBelis extends InstanceScript
 		addExitZoneId(DAMAGE_ZONE);
 	}
 	
+	/**
+	 * Handles specific events within the Labyrinth of Belis instance.<br>
+	 * This method processes logic for room progression and quest items.<br>
+	 * It updates world statuses and triggers NPC behaviors based on the event name.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} object involved in the current event.
+	 * @param player The {@code Player} object interacting with the instance.
+	 * @return A {@code String} representing the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -138,7 +152,7 @@ public class LabyrinthOfBelis extends InstanceScript
 							npc.getAI().startFollow(player);
 							
 							showOnScreenMsg(player, NpcStringId.MARK_OF_BELIS_CAN_BE_ACQUIRED_FROM_ENEMIES_NUSE_THEM_IN_THE_BELIS_VERIFICATION_SYSTEM, ExShowScreenMessage.TOP_CENTER, 4500);
-							getTimers().addRepeatingTimer("MESSAGE", 10000, npc, player);
+							startScriptTimer("MESSAGE", 10000, npc, player, true);
 						}
 						break;
 					}
@@ -156,9 +170,9 @@ public class LabyrinthOfBelis extends InstanceScript
 							npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.DON_T_COME_BACK_HERE);
 							npc.setTarget(generator);
 							npc.getAI().setIntentionMoveTo(INFILTRATION_OFFICER_ROOM_3_INSIDE);
-							getTimers().addTimer("GENERATOR_EFFECT", 300, generator, null);
-							getTimers().addRepeatingTimer("MESSAGE", 7000, npc, null);
-							getTimers().addRepeatingTimer("ATTACKERS", 12500, npc, player);
+							startScriptTimer("GENERATOR_EFFECT", 300, generator);
+							startScriptTimer("MESSAGE", 7000, npc, true);
+							startScriptTimer("ATTACKERS", 12500, npc, player, true);
 							npc.asAttackable().addDamageHate(generator, 0, 9999); // TODO: Find better way for attack
 							npc.reduceCurrentHp(1, generator, null);
 						}
@@ -172,7 +186,7 @@ public class LabyrinthOfBelis extends InstanceScript
 							world.openCloseDoor(DOOR_ID_ROOM_4_2, true);
 							npc.setScriptValue(1);
 							playMovie(player, Movie.SC_TALKING_ISLAND_BOSS_OPENING);
-							getTimers().addTimer("SPAWN_NEMERTESS", 50000, npc, null);
+							startScriptTimer("SPAWN_NEMERTESS", 50000, npc);
 						}
 						break;
 					}
@@ -199,7 +213,7 @@ public class LabyrinthOfBelis extends InstanceScript
 									case 2:
 									{
 										world.setStatus(5);
-										getTimers().addTimer("ROOM_2_DONE", 500, npc, null);
+										startScriptTimer("ROOM_2_DONE", 500, npc);
 										return "33215-03.html";
 									}
 								}
@@ -219,9 +233,16 @@ public class LabyrinthOfBelis extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If the player is in an instance with status 6, it starts a repeating timer for a debuff.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of the {@code ZoneType} entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -232,11 +253,18 @@ public class LabyrinthOfBelis extends InstanceScript
 			final Instance world = player.getInstanceWorld();
 			if ((world != null) && world.isStatus(6))
 			{
-				getTimers().addRepeatingTimer("DEBUFF", 1500, world.getNpc(ELECTRICITY_GENERATOR), player);
+				startScriptTimer("DEBUFF", 1500, world.getNpc(ELECTRICITY_GENERATOR), player, true);
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * It cancels certain timers if the player's instance world has specific statuses.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 * @param zone The type of the {@code ZoneType} being exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -247,11 +275,17 @@ public class LabyrinthOfBelis extends InstanceScript
 			final Instance world = player.getInstanceWorld();
 			if ((world != null) && (world.isStatus(6) || world.isStatus(7)))
 			{
-				getTimers().cancelTimer("DEBUFF", world.getNpc(ELECTRICITY_GENERATOR), player);
+				cancelScriptTimer("DEBUFF", world.getNpc(ELECTRICITY_GENERATOR), player);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes moving.<br>
+	 * It updates the NPC behavior based on the current world status.<br>
+	 * The NPC may play a specific animation or broadcast a message depending on the state.
+	 * @param npc The {@code Npc} that finished its movement.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -295,6 +329,13 @@ public class LabyrinthOfBelis extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC ID and world status.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to be displayed, or {@code null} if no dialogue exists.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -362,6 +403,14 @@ public class LabyrinthOfBelis extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance status and rewards based on the specific NPC type.<br>
+	 * It also manages quest progress and timers for different rooms.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the NPC.
+	 * @param isSummon Indicates if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -377,7 +426,7 @@ public class LabyrinthOfBelis extends InstanceScript
 						if (world.getAliveNpcs(OPERATIVE).isEmpty())
 						{
 							world.setStatus(2);
-							getTimers().addTimer("ROOM_1_DONE", 500, npc, null);
+							startScriptTimer("ROOM_1_DONE", 500, npc);
 						}
 					}
 					else if (world.isStatus(6) && npc.isScriptValue(1))
@@ -385,7 +434,7 @@ public class LabyrinthOfBelis extends InstanceScript
 						final int counter = world.getParameters().getInt("counter", 0);
 						if (counter == 6)
 						{
-							getTimers().addTimer("ROOM_3_DONE", 2000, npc, player);
+							startScriptTimer("ROOM_3_DONE", 2000, npc, player);
 						}
 					}
 					break;
@@ -404,7 +453,7 @@ public class LabyrinthOfBelis extends InstanceScript
 						final int counter = world.getParameters().getInt("counter", 0);
 						if (counter == 6)
 						{
-							getTimers().addTimer("ROOM_3_DONE", 2000, npc, player);
+							startScriptTimer("ROOM_3_DONE", 2000, npc, player);
 						}
 					}
 					break;
@@ -425,13 +474,19 @@ public class LabyrinthOfBelis extends InstanceScript
 					
 					npc.deleteMe();
 					playMovie(player, Movie.SC_TALKING_ISLAND_BOSS_ENDING);
-					getTimers().addTimer("ROOM_4_DONE", 30000, npc, null);
+					startScriptTimer("ROOM_4_DONE", 30000, npc);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is triggered when a creature dies.<br>
+	 * It checks if the target is an {@code Npc}.<br>
+	 * If the {@code Npc} belongs to an instance, it finishes that instance.
+	 * @param event The {@code OnCreatureDeath} event containing the target data.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(INFILTRATION_OFFICER)
@@ -446,17 +501,31 @@ public class LabyrinthOfBelis extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It sets up specific behaviors for the spawned NPC.<br>
+	 * The NPC is set to run and cannot return to its spawn point.<br>
+	 * A repeating timer named "MESSAGE" is added to the NPC.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		final Attackable officer = npc.asAttackable();
 		officer.setRunning();
 		officer.setCanReturnToSpawnPoint(false);
-		getTimers().addRepeatingTimer("MESSAGE", 6000, npc, null);
+		startScriptTimer("MESSAGE", 6000, npc, true);
 	}
 	
+	/**
+	 * Handles various timed events within the Labyrinth of Belis instance.<br>
+	 * It processes logic for messages, enemy spawns, and room progression based on the event name.
+	 * @param event The unique identifier for the timer event to be executed.
+	 * @param npc The {@code Npc} entity that triggered or is associated with the timer.
+	 * @param player The {@code Player} entity involved in the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
@@ -484,7 +553,7 @@ public class LabyrinthOfBelis extends InstanceScript
 						}
 						default:
 						{
-							getTimers().cancelTimer("MESSAGE", npc, null);
+							cancelScriptTimer("MESSAGE", npc);
 							break;
 						}
 					}
@@ -497,7 +566,7 @@ public class LabyrinthOfBelis extends InstanceScript
 						final int counter = world.getParameters().getInt("counter", 0) + 1;
 						if (counter == 6)
 						{
-							getTimers().cancelTimer("ATTACKERS", npc, player);
+							cancelScriptTimer("ATTACKERS", npc, player);
 						}
 						
 						world.setParameter("counter", counter);
@@ -512,7 +581,7 @@ public class LabyrinthOfBelis extends InstanceScript
 					}
 					else
 					{
-						getTimers().cancelTimer("ATTACKERS", npc, player);
+						cancelScriptTimer("ATTACKERS", npc, player);
 					}
 					break;
 				}
@@ -550,7 +619,7 @@ public class LabyrinthOfBelis extends InstanceScript
 						final Npc officer = world.getNpc(INFILTRATION_OFFICER);
 						generator.doDie(officer);
 						generator.deleteMe();
-						getTimers().addTimer("MOVE_TO_ROOM_4", 3000, officer, null);
+						startScriptTimer("MOVE_TO_ROOM_4", 3000, officer);
 					}
 					break;
 				}
@@ -591,6 +660,11 @@ public class LabyrinthOfBelis extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code LabyrinthOfBelis} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new LabyrinthOfBelis();

@@ -26,17 +26,32 @@ import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the logic for the {@code HolyGrailsRaider} NPC within the Benedicts Monastery instance.<br>
+ * This script manages specific interactions and behaviors for this entity during gameplay.
  * @author Index
  */
 public class HolyGrailsRaider extends Script
 {
 	private static final int HOLY_GRAILS_RIDER = 34313;
 	
+	/**
+	 * This is a private constructor for the {@code HolyGrailsRaider} class.<br>
+	 * It initializes the script by registering the first talk ID.<br>
+	 * The registered ID is {@code 34313}.
+	 */
 	private HolyGrailsRaider()
 	{
 		addFirstTalkId(HOLY_GRAILS_RIDER);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method updates the instance status based on current progress.<br>
+	 * It ensures the interaction only happens within the correct instance zone.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The result of the base {@code onFirstTalk} method.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -68,6 +83,11 @@ public class HolyGrailsRaider extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code HolyGrailsRaider} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HolyGrailsRaider();

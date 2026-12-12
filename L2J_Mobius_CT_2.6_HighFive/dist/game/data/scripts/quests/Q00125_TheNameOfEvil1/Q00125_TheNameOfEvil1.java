@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00125_TheNameOfEvil1;
 
@@ -31,7 +35,7 @@ import quests.Q00124_MeetingTheElroki.Q00124_MeetingTheElroki;
 
 /**
  * The Name of Evil - 1 (125)
- * @author Adry_85
+ * @author Adry_85, Mobius, Altur
  */
 public class Q00125_TheNameOfEvil1 extends Quest
 {
@@ -89,50 +93,137 @@ public class Q00125_TheNameOfEvil1 extends Quest
 		String htmltext = event;
 		switch (event)
 		{
+			case "32114-02.htm":
+			case "32114-03.htm":
+			case "32114-04.htm":
+			{
+				if (!qs.isCreated())
+				{
+					htmltext = null;
+				}
+				
+				break;
+			}
 			case "32114-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 76))
+				{
+					htmltext = null;
+				}
+				
 				qs.startQuest();
+				break;
+			}
+			case "32114-06.html":
+			case "32114-07.html":
+			{
+				if (!qs.isCond(1))
+				{
+					htmltext = null;
+				}
+				
 				break;
 			}
 			case "32114-08.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					giveItems(player, GAZKH_FRAGMENT, 1);
-					qs.setCond(2, true);
+					htmltext = null;
+					break;
 				}
+				
+				giveItems(player, GAZKH_FRAGMENT, 1);
+				qs.setCond(2, true);
+				break;
+			}
+			case "32117-03.html":
+			case "32117-04.html":
+			case "32117-05.html":
+			case "32117-06.html":
+			case "32117-07.html":
+			case "32117-08.html":
+			{
+				if (!qs.isCond(2))
+				{
+					htmltext = null;
+				}
+				
 				break;
 			}
 			case "32117-09.html":
 			{
-				if (qs.isCond(2))
+				if (!qs.isCond(2))
 				{
-					qs.setCond(3, true);
+					htmltext = null;
+					break;
 				}
+				
+				qs.setCond(3, true);
+				break;
+			}
+			case "32117-12.html":
+			case "32117-13.html":
+			case "32117-14.html":
+			{
+				if (!qs.isCond(4))
+				{
+					htmltext = null;
+				}
+				
 				break;
 			}
 			case "32117-15.html":
 			{
-				if (qs.isCond(4))
+				if (!qs.isCond(4))
 				{
-					qs.setCond(5, true);
+					htmltext = null;
+					break;
 				}
+				
+				qs.setCond(5, true);
+				break;
+			}
+			case "32119-03.html":
+			case "32119-04.html":
+			case "32119-05.html":
+			case "32119-06.html":
+			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+				}
+				
 				break;
 			}
 			case "T_One":
 			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("T", "1");
 				htmltext = "32119-04.html";
 				break;
 			}
 			case "E_One":
 			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("E", "1");
 				htmltext = "32119-05.html";
 				break;
 			}
 			case "P_One":
 			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("P", "1");
 				htmltext = "32119-06.html";
 				break;
@@ -158,35 +249,87 @@ public class Q00125_TheNameOfEvil1 extends Quest
 			}
 			case "32119-07.html":
 			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+				}
+				
 				qs.unset("T");
 				qs.unset("E");
 				qs.unset("P");
 				qs.unset("U");
 				break;
 			}
+			case "32119-09.html":
+			case "32119-10.html":
+			case "32119-11.html":
+			case "32119-12.html":
+			case "32119-13.html":
+			case "32119-14.html":
+			case "32119-15.html":
+			case "32119-16.html":
+			case "32119-17.html":
+			{
+				if (!qs.isCond(5))
+				{
+					htmltext = null;
+				}
+				
+				break;
+			}
 			case "32119-18.html":
 			{
-				if (qs.isCond(5))
+				if (!qs.isCond(5))
 				{
-					qs.setCond(6, true);
-					qs.unset("Memo");
+					htmltext = null;
+					break;
 				}
+				
+				qs.setCond(6, true);
+				qs.unset("Memo");
+				break;
+			}
+			case "32120-03.html":
+			case "32120-04.html":
+			case "32120-05.html":
+			case "32120-06.html":
+			{
+				if (!qs.isCond(6))
+				{
+					htmltext = null;
+				}
+				
 				break;
 			}
 			case "T_Two":
 			{
+				if (!qs.isCond(6))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("T", "1");
 				htmltext = "32120-04.html";
 				break;
 			}
 			case "O_Two":
 			{
+				if (!qs.isCond(6))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("O", "1");
 				htmltext = "32120-05.html";
 				break;
 			}
 			case "O2_Two":
 			{
+				if (!qs.isCond(6))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("O2", "1");
 				htmltext = "32120-06.html";
 				break;
@@ -212,35 +355,86 @@ public class Q00125_TheNameOfEvil1 extends Quest
 			}
 			case "32120-07.html":
 			{
+				if (!qs.isCond(6))
+				{
+					htmltext = null;
+				}
+				
 				qs.unset("T");
 				qs.unset("O");
 				qs.unset("O2");
 				qs.unset("N");
 				break;
 			}
+			case "32120-09.html":
+			case "32120-10.html":
+			case "32120-11.html":
+			case "32120-12.html":
+			case "32120-13.html":
+			case "32120-14.html":
+			case "32120-15.html":
+			case "32120-16.html":
+			{
+				if (!qs.isCond(6))
+				{
+					htmltext = null;
+				}
+				
+				break;
+			}
 			case "32120-17.html":
 			{
-				if (qs.isCond(6))
+				if (!qs.isCond(6))
 				{
-					qs.setCond(7, true);
-					qs.unset("Memo");
+					htmltext = null;
+					break;
 				}
+				
+				qs.setCond(7, true);
+				qs.unset("Memo");
+				break;
+			}
+			case "32121-03.html":
+			case "32121-04.html":
+			case "32121-05.html":
+			case "32121-06.html":
+			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				break;
 			}
 			case "W_Three":
 			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("W", "1");
 				htmltext = "32121-04.html";
 				break;
 			}
 			case "A_Three":
 			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("A", "1");
 				htmltext = "32121-05.html";
 				break;
 			}
 			case "G_Three":
 			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("G", "1");
 				htmltext = "32121-06.html";
 				break;
@@ -266,68 +460,74 @@ public class Q00125_TheNameOfEvil1 extends Quest
 			}
 			case "32121-07.html":
 			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				qs.unset("W");
 				qs.unset("A");
 				qs.unset("G");
 				qs.unset("U");
 				break;
 			}
+			case "32121-09.html":
+			case "32121-10.html":
+			case "32121-12.html":
+			case "32121-13.html":
+			case "32121-14.html":
+			case "32121-15.html":
+			case "32121-17.html":
+			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
+				break;
+			}
 			case "32121-11.html":
 			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("Memo", "2");
 				break;
 			}
 			case "32121-16.html":
 			{
+				if (!qs.isCond(7))
+				{
+					htmltext = null;
+				}
+				
 				qs.set("Memo", "3");
 				break;
 			}
 			case "32121-18.html":
 			{
-				if (qs.isCond(7) && hasQuestItems(player, GAZKH_FRAGMENT))
+				if (!qs.isCond(7) || !hasQuestItems(player, GAZKH_FRAGMENT))
 				{
-					giveItems(player, EPITAPH_OF_WISDOM, 1);
-					takeItems(player, GAZKH_FRAGMENT, -1);
-					qs.setCond(8, true);
-					qs.unset("Memo");
+					htmltext = null;
+					break;
 				}
+				
+				giveItems(player, EPITAPH_OF_WISDOM, 1);
+				takeItems(player, GAZKH_FRAGMENT, -1);
+				qs.setCond(8, true);
+				qs.unset("Memo");
+				break;
+			}
+			default:
+			{
+				htmltext = null;
 				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 3);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(partyMember, false);
-		final int npcId = npc.getId();
-		final Integer ornithomimusChance = ORNITHOMIMUS.get(npcId);
-		if (ornithomimusChance != null)
-		{
-			if ((getQuestItemsCount(player, ORNITHOMIMUS_CLAW) < 2) && (getRandom(1000) < ornithomimusChance))
-			{
-				giveItems(player, ORNITHOMIMUS_CLAW, 1);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-		else if (DEINONYCHUS.containsKey(npcId) && (getQuestItemsCount(player, DEINONYCHUS_BONE) < 2) && (getRandom(1000) < DEINONYCHUS.get(npcId)))
-		{
-			giveItems(player, DEINONYCHUS_BONE, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-		
-		if ((getQuestItemsCount(player, ORNITHOMIMUS_CLAW) == 2) && (getQuestItemsCount(player, DEINONYCHUS_BONE) == 2))
-		{
-			qs.setCond(4, true);
-		}
 	}
 	
 	@Override
@@ -603,5 +803,36 @@ public class Q00125_TheNameOfEvil1 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player partyMember = getRandomPartyMember(player, 3);
+		if (partyMember == null)
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		final Integer ornithomimusChance = ORNITHOMIMUS.get(npcId);
+		if (ornithomimusChance != null)
+		{
+			if ((getQuestItemsCount(player, ORNITHOMIMUS_CLAW) < 2) && (getRandom(1000) < ornithomimusChance))
+			{
+				giveItems(player, ORNITHOMIMUS_CLAW, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
+		else if (DEINONYCHUS.containsKey(npcId) && (getQuestItemsCount(player, DEINONYCHUS_BONE) < 2) && (getRandom(1000) < DEINONYCHUS.get(npcId)))
+		{
+			giveItems(player, DEINONYCHUS_BONE, 1);
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		
+		if ((getQuestItemsCount(player, ORNITHOMIMUS_CLAW) >= 2) && (getQuestItemsCount(player, DEINONYCHUS_BONE) >= 2))
+		{
+			getQuestState(partyMember, false).setCond(4, true);
+		}
 	}
 }

@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.managers.RevengeHistoryManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request sharing the location of a revenge killer.<br>
+ * It allows players to see where their target was last located in the world.<br>
+ * The {@code RequestExPvpBookShareRevengeKillerLocation} class handles this specific network request.
  * @author Mobius
  */
 public class RequestExPvpBookShareRevengeKillerLocation extends ClientPacket

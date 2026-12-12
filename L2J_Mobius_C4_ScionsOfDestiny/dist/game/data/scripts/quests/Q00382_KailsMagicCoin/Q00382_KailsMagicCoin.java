@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Kail's Magic Coin (382)
+ */
 public class Q00382_KailsMagicCoin extends Quest
 {
 	// Monsters
@@ -60,7 +63,7 @@ public class Q00382_KailsMagicCoin extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30687-03.htm"))
+		if (event.equals("30687-03.htm") && st.isCreated() && (player.getLevel() >= 55) && hasQuestItems(player, ROYAL_MEMBERSHIP))
 		{
 			st.startQuest();
 		}
@@ -95,7 +98,7 @@ public class Q00382_KailsMagicCoin extends Quest
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
 		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isCond(1))
+		if ((st == null) || !st.isCond(1) || !hasQuestItems(player, ROYAL_MEMBERSHIP))
 		{
 			return;
 		}

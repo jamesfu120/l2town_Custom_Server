@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers;
 
@@ -37,6 +41,8 @@ import org.l2jmobius.gameserver.config.custom.WeddingConfig;
 import org.l2jmobius.gameserver.handler.ActionClickHandler;
 import org.l2jmobius.gameserver.handler.ActionShiftHandler;
 import org.l2jmobius.gameserver.handler.AdminCommandHandler;
+import org.l2jmobius.gameserver.handler.AffectObjectHandler;
+import org.l2jmobius.gameserver.handler.AffectScopeHandler;
 import org.l2jmobius.gameserver.handler.BypassHandler;
 import org.l2jmobius.gameserver.handler.ChatHandler;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
@@ -142,6 +148,7 @@ import handlers.chat.commands.admin.AdminFakePlayers;
 import handlers.chat.commands.admin.AdminFence;
 import handlers.chat.commands.admin.AdminFightCalculator;
 import handlers.chat.commands.admin.AdminFortSiege;
+import handlers.chat.commands.admin.AdminFreeCam;
 import handlers.chat.commands.admin.AdminGamePoints;
 import handlers.chat.commands.admin.AdminGeodata;
 import handlers.chat.commands.admin.AdminGm;
@@ -157,6 +164,7 @@ import handlers.chat.commands.admin.AdminHtml;
 import handlers.chat.commands.admin.AdminHwid;
 import handlers.chat.commands.admin.AdminInstance;
 import handlers.chat.commands.admin.AdminInstanceZone;
+import handlers.chat.commands.admin.AdminInventory;
 import handlers.chat.commands.admin.AdminInvul;
 import handlers.chat.commands.admin.AdminKick;
 import handlers.chat.commands.admin.AdminKill;
@@ -260,44 +268,63 @@ import handlers.items.TeleportBookmark;
 import handlers.punishments.BanHandler;
 import handlers.punishments.ChatBanHandler;
 import handlers.punishments.JailHandler;
-import handlers.skill.targets.Area;
-import handlers.skill.targets.AreaCorpseMob;
-import handlers.skill.targets.AreaFriendly;
-import handlers.skill.targets.AreaSummon;
-import handlers.skill.targets.Aura;
-import handlers.skill.targets.AuraCorpseMob;
-import handlers.skill.targets.AuraFriendly;
-import handlers.skill.targets.BehindArea;
-import handlers.skill.targets.BehindAura;
-import handlers.skill.targets.Clan;
-import handlers.skill.targets.ClanMember;
-import handlers.skill.targets.CommandChannel;
-import handlers.skill.targets.CorpseClan;
-import handlers.skill.targets.CorpseMob;
-import handlers.skill.targets.EnemySummon;
-import handlers.skill.targets.FlagPole;
-import handlers.skill.targets.FrontArea;
-import handlers.skill.targets.FrontAura;
+import handlers.skill.targets.AdvanceBase;
+import handlers.skill.targets.Artillery;
+import handlers.skill.targets.DoorTreasure;
+import handlers.skill.targets.Enemy;
+import handlers.skill.targets.EnemyNot;
+import handlers.skill.targets.EnemyOnly;
+import handlers.skill.targets.FortressFlagpole;
 import handlers.skill.targets.Ground;
-import handlers.skill.targets.Holy;
-import handlers.skill.targets.One;
+import handlers.skill.targets.HolyThing;
+import handlers.skill.targets.Item;
+import handlers.skill.targets.MyParty;
+import handlers.skill.targets.None;
+import handlers.skill.targets.NpcBody;
+import handlers.skill.targets.Others;
 import handlers.skill.targets.OwnerPet;
-import handlers.skill.targets.Party;
-import handlers.skill.targets.PartyClan;
-import handlers.skill.targets.PartyMember;
-import handlers.skill.targets.PartyNotMe;
-import handlers.skill.targets.PartyOther;
 import handlers.skill.targets.PcBody;
-import handlers.skill.targets.Pet;
 import handlers.skill.targets.Self;
-import handlers.skill.targets.Servitor;
 import handlers.skill.targets.Summon;
-import handlers.skill.targets.TargetParty;
-import handlers.skill.targets.Unlockable;
+import handlers.skill.targets.Target;
+import handlers.skill.targets.WyvernTarget;
+import handlers.skill.targets.affectobject.All;
+import handlers.skill.targets.affectobject.Clan;
+import handlers.skill.targets.affectobject.Friend;
+import handlers.skill.targets.affectobject.FriendPc;
+import handlers.skill.targets.affectobject.HiddenPlace;
+import handlers.skill.targets.affectobject.Invisible;
+import handlers.skill.targets.affectobject.NotFriend;
+import handlers.skill.targets.affectobject.NotFriendPc;
+import handlers.skill.targets.affectobject.ObjectDeadNpcBody;
+import handlers.skill.targets.affectobject.UndeadRealEnemy;
+import handlers.skill.targets.affectobject.WyvernObject;
+import handlers.skill.targets.affectscope.DeadParty;
+import handlers.skill.targets.affectscope.DeadPartyPledge;
+import handlers.skill.targets.affectscope.DeadPledge;
+import handlers.skill.targets.affectscope.DeadUnion;
+import handlers.skill.targets.affectscope.Fan;
+import handlers.skill.targets.affectscope.FanPB;
+import handlers.skill.targets.affectscope.Party;
+import handlers.skill.targets.affectscope.PartyPledge;
+import handlers.skill.targets.affectscope.PartyPledgeAlly;
+import handlers.skill.targets.affectscope.Pledge;
+import handlers.skill.targets.affectscope.PointBlank;
+import handlers.skill.targets.affectscope.Range;
+import handlers.skill.targets.affectscope.RangeSortByHp;
+import handlers.skill.targets.affectscope.RingRange;
+import handlers.skill.targets.affectscope.Single;
+import handlers.skill.targets.affectscope.Square;
+import handlers.skill.targets.affectscope.SquarePB;
+import handlers.skill.targets.affectscope.StaticObjectScope;
+import handlers.skill.targets.affectscope.SummonExceptMaster;
+import handlers.skill.targets.affectscope.ValakasScope;
 
 /**
- * Master handler.
- * @author UnAfraid
+ * This class serves as the master handler for managing various game actions and commands.<br>
+ * It coordinates the registration and execution of multiple {@code IHandler} implementations.<br>
+ * Use this class to access core logic for user interactions, chat systems, and administrative commands.
+ * @author UnAfraid, Mobius
  */
 public class MasterHandler
 {
@@ -316,6 +343,8 @@ public class MasterHandler
 		UserCommandHandler.getInstance(),
 		VoicedCommandHandler.getInstance(),
 		TargetHandler.getInstance(),
+		AffectObjectHandler.getInstance(),
+		AffectScopeHandler.getInstance(),
 	};
 	
 	private static final Class<?>[][] HANDLERS =
@@ -369,6 +398,7 @@ public class MasterHandler
 			AdminFence.class,
 			AdminFightCalculator.class,
 			AdminFortSiege.class,
+			AdminFreeCam.class,
 			AdminGamePoints.class,
 			AdminGeodata.class,
 			AdminGm.class,
@@ -384,6 +414,7 @@ public class MasterHandler
 			AdminHwid.class,
 			AdminInstance.class,
 			AdminInstanceZone.class,
+			AdminInventory.class,
 			AdminInvul.class,
 			AdminKick.class,
 			AdminKill.class,
@@ -567,43 +598,72 @@ public class MasterHandler
 		},
 		{
 			// Target Handlers
-			Area.class,
-			AreaCorpseMob.class,
-			AreaFriendly.class,
-			AreaSummon.class,
-			Aura.class,
-			AuraCorpseMob.class,
-			AuraFriendly.class,
-			BehindArea.class,
-			BehindAura.class,
-			Clan.class,
-			ClanMember.class,
-			CommandChannel.class,
-			CorpseClan.class,
-			CorpseMob.class,
-			EnemySummon.class,
-			FlagPole.class,
-			FrontArea.class,
-			FrontAura.class,
+			AdvanceBase.class,
+			Artillery.class,
+			DoorTreasure.class,
+			Enemy.class,
+			EnemyNot.class,
+			EnemyOnly.class,
+			FortressFlagpole.class,
 			Ground.class,
-			Holy.class,
-			One.class,
+			HolyThing.class,
+			Item.class,
+			MyParty.class,
+			None.class,
+			NpcBody.class,
+			Others.class,
 			OwnerPet.class,
-			Party.class,
-			PartyClan.class,
-			PartyMember.class,
-			PartyNotMe.class,
-			PartyOther.class,
 			PcBody.class,
-			Pet.class,
 			Self.class,
-			Servitor.class,
 			Summon.class,
-			TargetParty.class,
-			Unlockable.class,
+			Target.class,
+			WyvernTarget.class,
+		},
+		{
+			// Affect Objects
+			All.class,
+			Clan.class,
+			Friend.class,
+			FriendPc.class,
+			HiddenPlace.class,
+			Invisible.class,
+			NotFriend.class,
+			NotFriendPc.class,
+			ObjectDeadNpcBody.class,
+			UndeadRealEnemy.class,
+			WyvernObject.class,
+		},
+		{
+			// Affect Scopes
+			ValakasScope.class,
+			DeadParty.class,
+			DeadPartyPledge.class,
+			DeadPledge.class,
+			DeadUnion.class,
+			Fan.class,
+			FanPB.class,
+			Party.class,
+			PartyPledge.class,
+			PartyPledgeAlly.class,
+			Pledge.class,
+			PointBlank.class,
+			Range.class,
+			RangeSortByHp.class,
+			RingRange.class,
+			Single.class,
+			Square.class,
+			SquarePB.class,
+			StaticObjectScope.class,
+			SummonExceptMaster.class,
 		},
 	};
 	
+	/**
+	 * This is the main entry point for loading game handlers.<br>
+	 * It initializes all required {@code IHandler} instances and registers them.<br>
+	 * The method logs the progress of the loading process to the console.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		LOGGER.log(Level.INFO, "Loading Handlers...");

@@ -18,15 +18,22 @@ package org.l2jmobius.gameserver.entity.actor.tasks.npc.trap;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
+import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Trap trigger task.
+ * This class handles the logic for triggering a {@code Trap} instance.<br>
+ * It is executed as a task to process interactions when an entity enters a trap.
  * @author Zoey76
  */
 public class TrapTriggerTask implements Runnable
 {
 	private final Trap _trap;
 	
+	/**
+	 * Creates a new task to handle a specific trap trigger.<br>
+	 * This constructor initializes the task with the provided {@code Trap} object.
+	 * @param trap The {@code Trap} instance associated with this task.
+	 */
 	public TrapTriggerTask(Trap trap)
 	{
 		_trap = trap;
@@ -37,8 +44,9 @@ public class TrapTriggerTask implements Runnable
 	{
 		try
 		{
-			_trap.doCast(_trap.getSkill());
-			ThreadPool.schedule(new TrapUnsummonTask(_trap), _trap.getSkill().getHitTime() + 300);
+			final Skill trapSkill = _trap.getSkill();
+			_trap.doCast(trapSkill);
+			ThreadPool.schedule(new TrapUnsummonTask(_trap), trapSkill.getHitTime() + 300);
 		}
 		catch (Exception e)
 		{

@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
+/**
+ * Defines the different types of flight mechanics available in the game.<br>
+ * This enum is used to categorize how skills or entities move through the air.
+ */
 public enum FlyType
 {
 	THROW_UP,

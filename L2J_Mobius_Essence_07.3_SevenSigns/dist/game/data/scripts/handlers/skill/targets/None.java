@@ -23,16 +23,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
+ * This class handles skills that do not require a specific target.<br>
+ * It is used when the {@code TargetType} is set to {@code NONE}.
  * @author Sdw
  */
 public class None implements ITargetTypeHandler
 {
+	/**
+	 * Determines the target object for a specific skill.<br>
+	 * This method returns the {@code Creature} that initiated the action.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param selectedTarget The {@code WorldObject} currently selected by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to bypass normal usage requirements.
+	 * @param dontMove Whether to prevent the character from moving during the action.
+	 * @param sendMessage Whether to send a confirmation message to the user.
+	 * @return The {@code WorldObject} representing the target.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
 		return creature;
 	}
 	
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns a constant value from the {@code TargetType} enum.
+	 * @return The {@code TargetType} for this specific handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{

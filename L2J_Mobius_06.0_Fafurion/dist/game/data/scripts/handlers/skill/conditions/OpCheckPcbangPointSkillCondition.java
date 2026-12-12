@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if a player has enough PC Bang points to use a specific skill.<br>
+ * This condition validates the required point balance before allowing the {@code Skill} to execute.
+ */
 public class OpCheckPcbangPointSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check for PC Bang points.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics used to validate the skill condition.
+	 */
 	public OpCheckPcbangPointSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for the skill execution.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} that is receiving the skill.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

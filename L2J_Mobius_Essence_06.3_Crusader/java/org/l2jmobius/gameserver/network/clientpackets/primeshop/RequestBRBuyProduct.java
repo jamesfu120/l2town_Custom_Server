@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRBuyProduct;
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRGamePoint;
 
 /**
+ * Handles the client request to purchase a product from the Prime Shop.<br>
+ * It validates the transaction and sends the appropriate {@code ExBRBuyProduct} response.
  * @author Mobius
  */
 public class RequestBRBuyProduct extends ClientPacket
@@ -76,7 +78,7 @@ public class RequestBRBuyProduct extends ClientPacket
 		final PrimeShopGroup item = PrimeShopData.getInstance().getItem(_brId);
 		if (validatePlayer(item, _count, player))
 		{
-			final int price = item.getPrice() * _count;
+			final long price = (long) item.getPrice() * _count;
 			if (price < 1)
 			{
 				player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.LACK_OF_POINT));
@@ -102,14 +104,15 @@ public class RequestBRBuyProduct extends ClientPacket
 			}
 			else if (paymentId == 0)
 			{
-				if (player.getPrimePoints() < price)
+				final int primePoints = player.getPrimePoints();
+				if (primePoints < price)
 				{
 					player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.LACK_OF_POINT));
 					player.removeRequest(PrimeShopRequest.class);
 					return;
 				}
 				
-				player.setPrimePoints(player.getPrimePoints() - price);
+				player.setPrimePoints((int) (primePoints - price));
 				if (VipSystemConfig.VIP_SYSTEM_PRIME_AFFECT)
 				{
 					player.updateVipPoints(price);
@@ -129,11 +132,13 @@ public class RequestBRBuyProduct extends ClientPacket
 			// Update account variables.
 			if (item.getAccountDailyLimit() > 0)
 			{
-				player.getAccountVariables().set(AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId(), player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId(), 0) + (item.getCount() * _count));
+				final String dailyCountKey = AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId();
+				player.getAccountVariables().set(dailyCountKey, player.getAccountVariables().getInt(dailyCountKey, 0) + (item.getCount() * _count));
 			}
 			else if (item.getAccountBuyLimit() > 0)
 			{
-				player.getAccountVariables().set(AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId(), player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId(), 0) + (item.getCount() * _count));
+				final String buyCountKey = AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId();
+				player.getAccountVariables().set(buyCountKey, player.getAccountVariables().getInt(buyCountKey, 0) + (item.getCount() * _count));
 			}
 			
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.SUCCESS));
@@ -144,10 +149,13 @@ public class RequestBRBuyProduct extends ClientPacket
 	}
 	
 	/**
-	 * @param item
-	 * @param count
-	 * @param player
-	 * @return
+	 * Checks if a player is allowed to purchase a specific item group.<br>
+	 * This method verifies level requirements, birthday limits, sale dates, and inventory capacity.<br>
+	 * It also checks daily and total account purchase limits for the product.
+	 * @param item The {@code PrimeShopGroup} being purchased.
+	 * @param count The amount of items requested by the player.
+	 * @param player The {@code Player} attempting to make the purchase.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	private static boolean validatePlayer(PrimeShopGroup item, int count, Player player)
 	{
@@ -217,10 +225,11 @@ public class RequestBRBuyProduct extends ClientPacket
 		}
 		
 		final int weight = item.getWeight() * count;
-		final long slots = item.getCount() * count;
+		final long itemCount = item.getCount();
+		final long slots = itemCount * count;
 		if (player.getInventory().validateWeight(weight))
 		{
-			if (item.getCount() == 1)
+			if (itemCount == 1)
 			{
 				if (!player.getInventory().validateCapacity(slots))
 				{
@@ -244,10 +253,12 @@ public class RequestBRBuyProduct extends ClientPacket
 	}
 	
 	/**
-	 * Check if player can receive Gift from L2 Store
-	 * @param player player in question
-	 * @param item requested item.
-	 * @return true if player can receive gift item.
+	 * Checks if a {@code Player} is eligible to receive a gift from a {@code PrimeShopGroup}.<br>
+	 * It verifies that the VIP system is enabled and the player has the correct VIP tier.<br>
+	 * It also ensures the player has not already purchased this specific item.
+	 * @param player The {@code Player} attempting to receive the gift.
+	 * @param item The {@code PrimeShopGroup} containing the gift information.
+	 * @return {@code true} if the player can receive the gift, otherwise {@code false}.
 	 */
 	private static boolean canReceiveGift(Player player, PrimeShopGroup item)
 	{
@@ -256,11 +267,12 @@ public class RequestBRBuyProduct extends ClientPacket
 			return false;
 		}
 		
-		if (player.getVipTier() <= 0)
+		final byte playerVipTier = player.getVipTier();
+		if (playerVipTier <= 0)
 		{
 			return false;
 		}
-		else if (item.getVipTier() != player.getVipTier())
+		else if (item.getVipTier() != playerVipTier)
 		{
 			player.sendMessage("This item is not for your vip tier!");
 			return false;
@@ -271,6 +283,13 @@ public class RequestBRBuyProduct extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Determines the correct payment identifier for a given item group.<br>
+	 * It checks the {@code PaymentType} of the {@code PrimeShopGroup}.<br>
+	 * The result depends on whether the item uses points, adena, or hero coins.
+	 * @param item The {@code PrimeShopGroup} to check.
+	 * @return The integer ID for the payment type, or -1 if unknown.
+	 */
 	private static int validatePaymentId(PrimeShopGroup item)
 	{
 		switch (item.getPaymentType())
@@ -287,8 +306,10 @@ public class RequestBRBuyProduct extends ClientPacket
 			{
 				return HERO_COINS;
 			}
+			default:
+			{
+				return -1;
+			}
 		}
-		
-		return -1;
 	}
 }

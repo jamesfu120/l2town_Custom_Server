@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the removal of a {@code ShieldDefenceIgnore} effect from a target.<br>
+ * It ensures that specific defensive modifiers are correctly cleared when their duration expires.
  * @author Geremy
  */
 public class ShieldDefenceIgnoreRemoval extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code ShieldDefenceIgnoreRemoval}.<br>
+	 * This effect handles the removal of shield defense ignore.
+	 * @param params The {@code StatSet} containing the necessary parameters.
+	 */
 	public ShieldDefenceIgnoreRemoval(StatSet params)
 	{
 		super(params, Stat.SHIELD_DEFENCE_IGNORE_REMOVAL, Stat.SHIELD_DEFENCE_IGNORE_REMOVAL_ADD);

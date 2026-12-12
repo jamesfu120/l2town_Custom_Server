@@ -75,7 +75,7 @@ public class Q00381_LetsBecomeARoyalMember extends Quest
 		
 		switch (event)
 		{
-			case "30232-03.htm":
+			case "warehouse_keeper_sorint_q0381_03.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -85,7 +85,7 @@ public class Q00381_LetsBecomeARoyalMember extends Quest
 				}
 				break;
 			}
-			case "30090-02.html":
+			case "sandra_q0381_02.html":
 			{
 				if (qs.isMemoState(1) && !hasQuestItems(player, COIN_ALBUM))
 				{
@@ -113,11 +113,11 @@ public class Q00381_LetsBecomeARoyalMember extends Quest
 				{
 					if ((talker.getLevel() < MIN_LEVEL) || !hasQuestItems(talker, COLLECTOR_MEMBERSHIP_1))
 					{
-						htmltext = "30232-02.html";
+						htmltext = "warehouse_keeper_sorint_q0381_02.html";
 					}
 					else if (!hasQuestItems(talker, ROYAL_MEMBERSHIP))
 					{
-						htmltext = "30232-01.htm";
+						htmltext = "warehouse_keeper_sorint_q0381_01.htm";
 					}
 					
 					// TODO this quest is not visible in quest list if neither of these IF blocks are true
@@ -131,11 +131,11 @@ public class Q00381_LetsBecomeARoyalMember extends Quest
 						takeItems(talker, 1, KAILS_COIN, COIN_ALBUM);
 						giveItems(talker, ROYAL_MEMBERSHIP, 1);
 						qs.exitQuest(false, true);
-						htmltext = "30232-06.html";
+						htmltext = "warehouse_keeper_sorint_q0381_06.html";
 					}
 					else
 					{
-						htmltext = hasAlbum || hasCoin ? "30232-05.html" : "30232-04.html";
+						htmltext = hasAlbum || hasCoin ? "warehouse_keeper_sorint_q0381_05.html" : "warehouse_keeper_sorint_q0381_04.html";
 					}
 				}
 				else
@@ -150,25 +150,25 @@ public class Q00381_LetsBecomeARoyalMember extends Quest
 				{
 					case 1:
 					{
-						htmltext = "30090-01.html";
+						htmltext = "sandra_q0381_01.html";
 						break;
 					}
 					case 2:
 					{
 						if (hasQuestItems(talker, COIN_ALBUM))
 						{
-							htmltext = "30090-05.html";
+							htmltext = "sandra_q0381_05.html";
 						}
 						else if (hasQuestItems(talker, FOUR_LEAF_COIN))
 						{
 							takeItems(talker, FOUR_LEAF_COIN, 1);
 							giveItems(talker, COIN_ALBUM, 1);
 							playSound(talker, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							htmltext = "30090-04.html";
+							htmltext = "sandra_q0381_04.html";
 						}
 						else
 						{
-							htmltext = "30090-03.html";
+							htmltext = "sandra_q0381_03.html";
 						}
 						break;
 					}

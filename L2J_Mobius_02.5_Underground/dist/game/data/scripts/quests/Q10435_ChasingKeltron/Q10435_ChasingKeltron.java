@@ -42,7 +42,7 @@ public class Q10435_ChasingKeltron extends Quest
 	private static final int SEL_MAHUM_CHIEF_KELTRON = 27498;
 	
 	// Reward
-	private static final int EAS = 960;
+	private static final int EAS = 26353;
 	
 	// Misc
 	private static final int MIN_LEVEL = 81;
@@ -79,6 +79,11 @@ public class Q10435_ChasingKeltron extends Quest
 			}
 			case "33841-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -40,6 +40,11 @@ import org.l2jmobius.gameserver.network.serverpackets.SortedWareHouseWithdrawalL
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
+/**
+ * Handles bypass requests for the {@code ClanWarehouse} NPC.<br>
+ * This class manages interactions related to clan warehouse deposits and withdrawals.<br>
+ * It ensures that players can interact with the warehouse based on their clan permissions.
+ */
 public class ClanWarehouse implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -49,6 +54,15 @@ public class ClanWarehouse implements IBypassHandler
 		"depositc"
 	};
 	
+	/**
+	 * Processes commands for interacting with a clan warehouse.<br>
+	 * This method checks if the player has the required permissions and clan level.<br>
+	 * It handles both deposit and withdraw actions for the warehouse.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance sending the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -77,13 +91,15 @@ public class ClanWarehouse implements IBypassHandler
 		
 		try
 		{
-			if (command.toLowerCase().startsWith(COMMANDS[0])) // WithdrawC
+			final String lowerCommand = command.toLowerCase();
+			if (lowerCommand.startsWith(COMMANDS[0])) // WithdrawC
 			{
 				if (WarehouseSortingConfig.ENABLE_WAREHOUSESORTING_CLAN)
 				{
-					final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
+					final int objectId = target.asNpc().getObjectId();
+					final NpcHtmlMessage msg = new NpcHtmlMessage(objectId);
 					msg.setFile(player, "data/html/mods/WhSortedC.htm");
-					msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
+					msg.replace("%objectId%", String.valueOf(objectId));
 					player.sendPacket(msg);
 				}
 				else
@@ -93,7 +109,7 @@ public class ClanWarehouse implements IBypassHandler
 				
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[1])) // WithdrawSortedC
+			else if (lowerCommand.startsWith(COMMANDS[1])) // WithdrawSortedC
 			{
 				final String[] param = command.split(" ");
 				if (param.length > 2)
@@ -111,7 +127,7 @@ public class ClanWarehouse implements IBypassHandler
 				
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[2])) // DepositC
+			else if (lowerCommand.startsWith(COMMANDS[2])) // DepositC
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				player.setActiveWarehouse(clan.getWarehouse());
@@ -130,6 +146,14 @@ public class ClanWarehouse implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Opens the warehouse withdrawal window for a specific player.<br>
+	 * This method checks for proper permissions and active items before sending the packet.<br>
+	 * It handles both standard and sorted item lists based on the provided parameters.
+	 * @param player The {@code Player} who will view the warehouse window.
+	 * @param itemtype The type of items to display in the list, or {@code null} for all items.
+	 * @param sortorder The byte value used to determine the sorting order of the items.
+	 */
 	private void showWithdrawWindow(Player player, WarehouseListType itemtype, byte sortorder)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -166,6 +190,11 @@ public class ClanWarehouse implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -1,7 +1,1163 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/EnchantItemOptions.xsd">
 
-	<item id="23085"> <!-- Power Shirt (Event) -->
+	<!-- Weaver's Colorful Dress - 7-day -->
+	<item id="15383">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress - 30-day -->
+	<item id="15384">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress - 60-day -->
+	<item id="15385">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress - 90-day -->
+	<item id="15386">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress - Permanent -->
+	<item id="15387">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress (Event) - 7-day -->
+	<item id="15388">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress (Event) - 30-day -->
+	<item id="15389">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress (Event) - 60-day -->
+	<item id="15390">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress (Event) - 90-day -->
+	<item id="15391">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Weaver's Colorful Dress (Event) - Permanent -->
+	<item id="15392">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Vitality Belt - 7-day -->
+	<item id="15393">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt - 30-day -->
+	<item id="15394">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt - 60-day -->
+	<item id="15395">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt - 90-day -->
+	<item id="15396">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt - Permanent -->
+	<item id="15397">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt (Event) - 7-day -->
+	<item id="15398">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt (Event) - 30-day -->
+	<item id="15399">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt (Event) - 60-day -->
+	<item id="15400">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt (Event) - 90-day -->
+	<item id="15401">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Vitality Belt (Event) - Permanent -->
+	<item id="15402">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" />
+		<options level="5" option1="24809" />
+		<options level="6" option1="24810" />
+		<options level="7" option1="24811" />
+		<options level="8" option1="24812" />
+		<options level="9" option1="24813" />
+		<options level="10" option1="24814" />
+		<options level="11" option1="24815" />
+		<options level="12" option1="24816" />
+		<options level="13" option1="24817" />
+		<options level="14" option1="24818" />
+		<options level="15" option1="24819" />
+		<options level="16" option1="24820" />
+		<options level="17" option1="24821" />
+		<options level="18" option1="24822" />
+		<options level="19" option1="24823" />
+		<options level="20" option1="24824" />
+		<options level="21" option1="24825" />
+		<options level="22" option1="24826" />
+		<options level="23" option1="24827" />
+		<options level="24" option1="24828" />
+		<options level="25" option1="24829" />
+		<options level="26" option1="24830" />
+		<options level="27" option1="24831" />
+		<options level="28" option1="24832" />
+		<options level="29" option1="24833" />
+		<options level="30" option1="24834" />
+		<options level="31" option1="24835" />
+		<options level="32" option1="24836" />
+		<options level="33" option1="24837" />
+		<options level="34" option1="24838" />
+		<options level="35" option1="24839" />
+		<options level="36" option1="24840" />
+		<options level="37" option1="24841" />
+		<options level="38" option1="24842" />
+		<options level="39" option1="24843" />
+		<options level="40" option1="24844" />
+		<options level="41" option1="24845" />
+		<options level="42" option1="24846" />
+		<options level="43" option1="24847" />
+		<options level="44" option1="24848" />
+		<options level="45" option1="24849" />
+		<options level="46" option1="24850" />
+		<options level="47" option1="24851" />
+		<options level="48" option1="24852" />
+		<options level="49" option1="24853" />
+		<options level="50" option1="24854" />
+	</item>
+
+	<!-- Holiday Shirt - 24-hour -->
+	<item id="20759">
+		<options level="0" option1="24949" />
+		<options level="1" option1="24805" />
+		<options level="2" option1="24806" />
+		<options level="3" option1="24807" />
+		<options level="4" option1="24808" option2="24855" option3="24902" />
+		<options level="5" option1="24809" option2="24856" option3="24903" />
+		<options level="6" option1="24810" option2="24857" option3="24904" />
+		<options level="7" option1="24811" option2="24858" option3="24905" />
+		<options level="8" option1="24812" option2="24859" option3="24906" />
+		<options level="9" option1="24813" option2="24860" option3="24907" />
+		<options level="10" option1="24814" option2="24861" option3="24908" />
+		<options level="11" option1="24815" option2="24862" option3="24909" />
+		<options level="12" option1="24816" option2="24863" option3="24910" />
+		<options level="13" option1="24817" option2="24864" option3="24911" />
+		<options level="14" option1="24818" option2="24865" option3="24912" />
+		<options level="15" option1="24819" option2="24866" option3="24913" />
+		<options level="16" option1="24820" option2="24867" option3="24914" />
+		<options level="17" option1="24821" option2="24868" option3="24915" />
+		<options level="18" option1="24822" option2="24869" option3="24916" />
+		<options level="19" option1="24823" option2="24870" option3="24917" />
+		<options level="20" option1="24824" option2="24871" option3="24918" />
+		<options level="21" option1="24825" option2="24872" option3="24919" />
+		<options level="22" option1="24826" option2="24873" option3="24920" />
+		<options level="23" option1="24827" option2="24874" option3="24921" />
+		<options level="24" option1="24828" option2="24875" option3="24922" />
+		<options level="25" option1="24829" option2="24876" option3="24923" />
+		<options level="26" option1="24830" option2="24877" option3="24924" />
+		<options level="27" option1="24831" option2="24878" option3="24925" />
+		<options level="28" option1="24832" option2="24879" option3="24926" />
+		<options level="29" option1="24833" option2="24880" option3="24927" />
+		<options level="30" option1="24834" option2="24881" option3="24928" />
+		<options level="31" option1="24835" option2="24882" option3="24929" />
+		<options level="32" option1="24836" option2="24883" option3="24930" />
+		<options level="33" option1="24837" option2="24884" option3="24931" />
+		<options level="34" option1="24838" option2="24885" option3="24932" />
+		<options level="35" option1="24839" option2="24886" option3="24933" />
+		<options level="36" option1="24840" option2="24887" option3="24934" />
+		<options level="37" option1="24841" option2="24888" option3="24935" />
+		<options level="38" option1="24842" option2="24889" option3="24936" />
+		<options level="39" option1="24843" option2="24890" option3="24937" />
+		<options level="40" option1="24844" option2="24891" option3="24938" />
+		<options level="41" option1="24845" option2="24892" option3="24939" />
+		<options level="42" option1="24846" option2="24893" option3="24940" />
+		<options level="43" option1="24847" option2="24894" option3="24941" />
+		<options level="44" option1="24848" option2="24895" option3="24942" />
+		<options level="45" option1="24849" option2="24896" option3="24943" />
+		<options level="46" option1="24850" option2="24897" option3="24944" />
+		<options level="47" option1="24851" option2="24898" option3="24945" />
+		<options level="48" option1="24852" option2="24899" option3="24946" />
+		<options level="49" option1="24853" option2="24900" option3="24947" />
+		<options level="50" option1="24854" option2="24901" option3="24948" />
+	</item>
+
+	<!-- Power Shirt -->
+	<item id="21580">
 		<options level="0" option1="24965" />
 		<options level="1" option1="24966" />
 		<options level="2" option1="24967" />
@@ -14,61 +1170,9 @@
 		<options level="9" option1="24974" option2="24980" option3="24983" />
 		<options level="10" option1="24984" option2="24985" option3="24983" />
 	</item>
-	
-	<item id="34770"> <!-- Pa'agrio's Shirt (Event) -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" option2="30247" />
-		<options level="4" option1="30231" option2="30248" />
-		<options level="5" option1="30232" option2="30249" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30238" />
-		<options level="8" option1="30235" option2="30238" />
-		<options level="9" option1="30236" option2="30239" />
-		<options level="10" option1="30237" option2="30239" />
-	</item>
-	<item id="34771"> <!-- Sayha's Shirt (Event) -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" option2="30253" />
-		<options level="4" option1="30231" option2="30254" />
-		<options level="5" option1="30232" option2="30255" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30240" option3="30241" />
-		<options level="8" option1="30235" option2="30240" option3="30241" />
-		<options level="9" option1="30236" option2="30240" option3="30242" />
-		<options level="10" option1="30237" option2="30240" option3="30242" />
-	</item>
-	<item id="34772"> <!-- Eva's Shirt (Event) -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" option2="30250" />
-		<options level="4" option1="30231" option2="30251" />
-		<options level="5" option1="30232" option2="30252" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30243" />
-		<options level="8" option1="30235" option2="30243" />
-		<options level="9" option1="30236" option2="30244" />
-		<options level="10" option1="30237" option2="30244" />
-	</item>
-	<item id="34773"> <!-- Maphr's Shirt (Event) -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" option2="30256" />
-		<options level="4" option1="30231" option2="30257" />
-		<options level="5" option1="30232" option2="30258" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30245" />
-		<options level="8" option1="30235" option2="30245" />
-		<options level="9" option1="30236" option2="30246" />
-		<options level="10" option1="30237" option2="30246" />
-	</item>
-	
-	<item id="34732"> <!-- Exchanged Power Shirt -->
+
+	<!-- Power Shirt - Event -->
+	<item id="21706">
 		<options level="0" option1="24965" />
 		<options level="1" option1="24966" />
 		<options level="2" option1="24967" />
@@ -81,1121 +1185,9 @@
 		<options level="9" option1="24974" option2="24980" option3="24983" />
 		<options level="10" option1="24984" option2="24985" option3="24983" />
 	</item>
-	
-	<item id="15383"> <!-- Weaver's Multi-colored Clothes - 7-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15384"> <!-- Weaver's Multi-colored Clothes - 30-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15385"> <!-- Weaver's Multi-colored Clothes - 60-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15386"> <!-- Weaver's Multi-colored Clothes - 90-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15387"> <!-- Weaver's Multi-colored Clothes - Permanent Use -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15388"> <!-- Weaver's Multi-colored Clothes (Event) - 7-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15389"> <!-- Weaver's Multi-colored Clothes (Event) - 30-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15390"> <!-- Weaver's Multi-colored Clothes (Event) - 60-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15391"> <!-- Weaver's Multi-colored Clothes (Event) - 90-day limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15392"> <!-- Weaver's Multi-colored Clothes (Event) - Permanent Use -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="20759"> <!-- Christmas Shirt - 24-hour limited period -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" option2="24855" option3="24902" />
-		<options level="5" option1="24809" option2="24856" option3="24903" />
-		<options level="6" option1="24810" option2="24857" option3="24904" />
-		<options level="7" option1="24811" option2="24858" option3="24905" />
-		<options level="8" option1="24812" option2="24859" option3="24906" />
-		<options level="9" option1="24813" option2="24860" option3="24907" />
-		<options level="10" option1="24814" option2="24861" option3="24908" />
-		<options level="11" option1="24815" option2="24862" option3="24909" />
-		<options level="12" option1="24816" option2="24863" option3="24910" />
-		<options level="13" option1="24817" option2="24864" option3="24911" />
-		<options level="14" option1="24818" option2="24865" option3="24912" />
-		<options level="15" option1="24819" option2="24866" option3="24913" />
-		<options level="16" option1="24820" option2="24867" option3="24914" />
-		<options level="17" option1="24821" option2="24868" option3="24915" />
-		<options level="18" option1="24822" option2="24869" option3="24916" />
-		<options level="19" option1="24823" option2="24870" option3="24917" />
-		<options level="20" option1="24824" option2="24871" option3="24918" />
-		<options level="21" option1="24825" option2="24872" option3="24919" />
-		<options level="22" option1="24826" option2="24873" option3="24920" />
-		<options level="23" option1="24827" option2="24874" option3="24921" />
-		<options level="24" option1="24828" option2="24875" option3="24922" />
-		<options level="25" option1="24829" option2="24876" option3="24923" />
-		<options level="26" option1="24830" option2="24877" option3="24924" />
-		<options level="27" option1="24831" option2="24878" option3="24925" />
-		<options level="28" option1="24832" option2="24879" option3="24926" />
-		<options level="29" option1="24833" option2="24880" option3="24927" />
-		<options level="30" option1="24834" option2="24881" option3="24928" />
-		<options level="31" option1="24835" option2="24882" option3="24929" />
-		<options level="32" option1="24836" option2="24883" option3="24930" />
-		<options level="33" option1="24837" option2="24884" option3="24931" />
-		<options level="34" option1="24838" option2="24885" option3="24932" />
-		<options level="35" option1="24839" option2="24886" option3="24933" />
-		<options level="36" option1="24840" option2="24887" option3="24934" />
-		<options level="37" option1="24841" option2="24888" option3="24935" />
-		<options level="38" option1="24842" option2="24889" option3="24936" />
-		<options level="39" option1="24843" option2="24890" option3="24937" />
-		<options level="40" option1="24844" option2="24891" option3="24938" />
-		<options level="41" option1="24845" option2="24892" option3="24939" />
-		<options level="42" option1="24846" option2="24893" option3="24940" />
-		<options level="43" option1="24847" option2="24894" option3="24941" />
-		<options level="44" option1="24848" option2="24895" option3="24942" />
-		<options level="45" option1="24849" option2="24896" option3="24943" />
-		<options level="46" option1="24850" option2="24897" option3="24944" />
-		<options level="47" option1="24851" option2="24898" option3="24945" />
-		<options level="48" option1="24852" option2="24899" option3="24946" />
-		<options level="49" option1="24853" option2="24900" option3="24947" />
-		<options level="50" option1="24854" option2="24901" option3="24948" />
-	</item>
-	<item id="15393"> <!-- Vitality Belt (7-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15394"> <!-- Vitality Belt (30-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15395"> <!-- Vitality Belt (60-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15396"> <!-- Vitality Belt (90-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15397"> <!-- Vitality Belt (Permanent Use) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15398"> <!-- Vitality Belt (Event) (7-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15399"> <!-- Vitality Belt (Event) (30-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15400"> <!-- Vitality Belt (Event) (60-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15401"> <!-- Vitality Belt (Event) (90-day limited period) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="15402"> <!-- Vitality Belt (Event) (Permanent Use) -->
-		<options level="0" option1="24949" />
-		<options level="1" option1="24805" />
-		<options level="2" option1="24806" />
-		<options level="3" option1="24807" />
-		<options level="4" option1="24808" />
-		<options level="5" option1="24809" />
-		<options level="6" option1="24810" />
-		<options level="7" option1="24811" />
-		<options level="8" option1="24812" />
-		<options level="9" option1="24813" />
-		<options level="10" option1="24814" />
-		<options level="11" option1="24815" />
-		<options level="12" option1="24816" />
-		<options level="13" option1="24817" />
-		<options level="14" option1="24818" />
-		<options level="15" option1="24819" />
-		<options level="16" option1="24820" />
-		<options level="17" option1="24821" />
-		<options level="18" option1="24822" />
-		<options level="19" option1="24823" />
-		<options level="20" option1="24824" />
-		<options level="21" option1="24825" />
-		<options level="22" option1="24826" />
-		<options level="23" option1="24827" />
-		<options level="24" option1="24828" />
-		<options level="25" option1="24829" />
-		<options level="26" option1="24830" />
-		<options level="27" option1="24831" />
-		<options level="28" option1="24832" />
-		<options level="29" option1="24833" />
-		<options level="30" option1="24834" />
-		<options level="31" option1="24835" />
-		<options level="32" option1="24836" />
-		<options level="33" option1="24837" />
-		<options level="34" option1="24838" />
-		<options level="35" option1="24839" />
-		<options level="36" option1="24840" />
-		<options level="37" option1="24841" />
-		<options level="38" option1="24842" />
-		<options level="39" option1="24843" />
-		<options level="40" option1="24844" />
-		<options level="41" option1="24845" />
-		<options level="42" option1="24846" />
-		<options level="43" option1="24847" />
-		<options level="44" option1="24848" />
-		<options level="45" option1="24849" />
-		<options level="46" option1="24850" />
-		<options level="47" option1="24851" />
-		<options level="48" option1="24852" />
-		<options level="49" option1="24853" />
-		<options level="50" option1="24854" />
-	</item>
-	<item id="21580"> <!-- Power Shirt -->
+
+	<!-- Power Shirt - Event -->
+	<item id="23085">
 		<options level="0" option1="24965" />
 		<options level="1" option1="24966" />
 		<options level="2" option1="24967" />
@@ -1208,20 +1200,9 @@
 		<options level="9" option1="24974" option2="24980" option3="24983" />
 		<options level="10" option1="24984" option2="24985" option3="24983" />
 	</item>
-	<item id="37718"> <!-- Shiny Elemental Shirt -->
-		<options level="0" option1="30299" />
-		<options level="1" option1="30300" />
-		<options level="2" option1="30301" />
-		<options level="3" option1="30302" />
-		<options level="4" option1="30303" />
-		<options level="5" option1="30304" />
-		<options level="6" option1="30305" option2="30310" />
-		<options level="7" option1="30306" option2="30311" />
-		<options level="8" option1="30307" option2="30312" />
-		<options level="9" option1="30308" option2="30313" />
-		<options level="10" option1="30309" option2="30314" />
-	</item>
-	<item id="23240"> <!-- Pa'agrio Shirt -->
+
+	<!-- Pa'agrio's Shirt -->
+	<item id="23240">
 		<options level="0" option1="30227" />
 		<options level="1" option1="30228" />
 		<options level="2" option1="30229" />
@@ -1234,7 +1215,9 @@
 		<options level="9" option1="30236" option2="30238" />
 		<options level="10" option1="30237" option2="30239" />
 	</item>
-	<item id="23301"> <!-- Sayha Shirt -->
+
+	<!-- Sayha's Shirt -->
+	<item id="23301">
 		<options level="0" option1="30227" />
 		<options level="1" option1="30228" />
 		<options level="2" option1="30229" />
@@ -1247,7 +1230,9 @@
 		<options level="9" option1="30236" option2="30241" option3="30241" />
 		<options level="10" option1="30237" option2="30241" option3="30241" />
 	</item>
-	<item id="23304"> <!-- Eva's Shirt -->
+
+	<!-- Eva's Shirt -->
+	<item id="23304">
 		<options level="0" option1="30227" />
 		<options level="1" option1="30228" />
 		<options level="2" option1="30229" />
@@ -1260,7 +1245,9 @@
 		<options level="9" option1="30236" option2="30244" />
 		<options level="10" option1="30237" option2="30244" />
 	</item>
-	<item id="23307"> <!-- Maphr Shirt -->
+
+	<!-- Maphr's Shirt -->
+	<item id="23307">
 		<options level="0" option1="30227" />
 		<options level="1" option1="30228" />
 		<options level="2" option1="30229" />
@@ -1273,8 +1260,9 @@
 		<options level="9" option1="30236" option2="30246" />
 		<options level="10" option1="30237" option2="30246" />
 	</item>
-	<!-- Ancient Cloaks -->
-	<item id="28585"> <!-- Elmoreden Cloak -->
+
+	<!-- Elmoreden Cloak -->
+	<item id="28585">
 		<options level="0" option1="40229" />
 		<options level="1" option1="40230" />
 		<options level="2" option1="40231" />
@@ -1297,7 +1285,24 @@
 		<options level="19" option1="40248" />
 		<options level="20" option1="40249" />
 	</item>
-	<item id="28586"> <!-- Aden Cloak -->
+
+	<!-- Elmoreden Cloak -->
+	<item id="28585">
+		<options level="0" option1="40229" />
+		<options level="1" option1="40230" />
+		<options level="2" option1="40231" />
+		<options level="3" option1="40232" />
+		<options level="4" option1="40233" />
+		<options level="5" option1="40234" />
+		<options level="6" option1="40235" />
+		<options level="7" option1="40236" />
+		<options level="8" option1="40237" />
+		<options level="9" option1="40238" />
+		<options level="10" option1="40239" />
+	</item>
+
+	<!-- Aden Cloak -->
+	<item id="28586">
 		<options level="0" option1="40252" />
 		<options level="1" option1="40253" />
 		<options level="2" option1="40254" />
@@ -1320,7 +1325,24 @@
 		<options level="19" option1="40271" />
 		<options level="20" option1="40272" />
 	</item>
-	<item id="28587"> <!-- Elmore Cloak -->
+
+	<!-- Aden Cloak -->
+	<item id="28586">
+		<options level="0" option1="40252" />
+		<options level="1" option1="40253" />
+		<options level="2" option1="40254" />
+		<options level="3" option1="40255" />
+		<options level="4" option1="40256" />
+		<options level="5" option1="40257" />
+		<options level="6" option1="40258" />
+		<options level="7" option1="40259" />
+		<options level="8" option1="40260" />
+		<options level="9" option1="40261" />
+		<options level="10" option1="40262" />
+	</item>
+
+	<!-- Elmore Cloak -->
+	<item id="28587">
 		<options level="0" option1="40275" />
 		<options level="1" option1="40276" />
 		<options level="2" option1="40277" />
@@ -1343,7 +1365,24 @@
 		<options level="19" option1="40294" />
 		<options level="20" option1="40295" />
 	</item>
-	<item id="28588"> <!-- Ferios Cloak -->
+
+	<!-- Elmore Cloak -->
+	<item id="28587">
+		<options level="0" option1="40275" />
+		<options level="1" option1="40276" />
+		<options level="2" option1="40277" />
+		<options level="3" option1="40278" />
+		<options level="4" option1="40279" />
+		<options level="5" option1="40280" />
+		<options level="6" option1="40281" />
+		<options level="7" option1="40282" />
+		<options level="8" option1="40283" />
+		<options level="9" option1="40284" />
+		<options level="10" option1="40285" />
+	</item>
+
+	<!-- Ferios Cloak -->
+	<item id="28588">
 		<options level="0" option1="40298" />
 		<options level="1" option1="40299" />
 		<options level="2" option1="40300" />
@@ -1366,7 +1405,24 @@
 		<options level="19" option1="40317" />
 		<options level="20" option1="40318" />
 	</item>
-	<item id="28589"> <!-- Elmoreden Cloak - Legendary -->
+
+	<!-- Ferios Cloak -->
+	<item id="28588">
+		<options level="0" option1="40298" />
+		<options level="1" option1="40299" />
+		<options level="2" option1="40300" />
+		<options level="3" option1="40301" />
+		<options level="4" option1="40302" />
+		<options level="5" option1="40303" />
+		<options level="6" option1="40304" />
+		<options level="7" option1="40305" />
+		<options level="8" option1="40306" />
+		<options level="9" option1="40307" />
+		<options level="10" option1="40308" />
+	</item>
+
+	<!-- Elmoreden Cloak - Legendary -->
+	<item id="28589">
 		<options level="0" option1="40229" />
 		<options level="1" option1="40230" />
 		<options level="2" option1="40231" />
@@ -1389,219 +1445,9 @@
 		<options level="19" option1="40248" />
 		<options level="20" option1="40249" />
 	</item>
-	<item id="28590"> <!-- Aden Cloak - Legendary -->
-		<options level="0" option1="40252" />
-		<options level="1" option1="40253" />
-		<options level="2" option1="40254" />
-		<options level="3" option1="40255" />
-		<options level="4" option1="40256" />
-		<options level="5" option1="40257" />
-		<options level="6" option1="40258" />
-		<options level="7" option1="40259" />
-		<options level="8" option1="40260" />
-		<options level="9" option1="40261" />
-		<options level="10" option1="40262" />
-		<options level="11" option1="40263" />
-		<options level="12" option1="40264" />
-		<options level="13" option1="40265" />
-		<options level="14" option1="40266" />
-		<options level="15" option1="40267" />
-		<options level="16" option1="40268" />
-		<options level="17" option1="40269" />
-		<options level="18" option1="40270" />
-		<options level="19" option1="40271" />
-		<options level="20" option1="40272" />
-	</item>
-	<item id="28591"> <!-- Elmore Cloak - Legendary -->
-		<options level="0" option1="40275" />
-		<options level="1" option1="40276" />
-		<options level="2" option1="40277" />
-		<options level="3" option1="40278" />
-		<options level="4" option1="40279" />
-		<options level="5" option1="40280" />
-		<options level="6" option1="40281" />
-		<options level="7" option1="40282" />
-		<options level="8" option1="40283" />
-		<options level="9" option1="40284" />
-		<options level="10" option1="40285" />
-		<options level="11" option1="40286" />
-		<options level="12" option1="40287" />
-		<options level="13" option1="40288" />
-		<options level="14" option1="40289" />
-		<options level="15" option1="40290" />
-		<options level="16" option1="40291" />
-		<options level="17" option1="40292" />
-		<options level="18" option1="40293" />
-		<options level="19" option1="40294" />
-		<options level="20" option1="40295" />
-	</item>
-	<item id="28592"> <!-- Ferios Cloak - Legendary -->
-		<options level="0" option1="40298" />
-		<options level="1" option1="40299" />
-		<options level="2" option1="40300" />
-		<options level="3" option1="40301" />
-		<options level="4" option1="40302" />
-		<options level="5" option1="40303" />
-		<options level="6" option1="40304" />
-		<options level="7" option1="40305" />
-		<options level="8" option1="40306" />
-		<options level="9" option1="40307" />
-		<options level="10" option1="40308" />
-		<options level="11" option1="40309" />
-		<options level="12" option1="40310" />
-		<options level="13" option1="40311" />
-		<options level="14" option1="40312" />
-		<options level="15" option1="40313" />
-		<options level="16" option1="40314" />
-		<options level="17" option1="40315" />
-		<options level="18" option1="40316" />
-		<options level="19" option1="40317" />
-		<options level="20" option1="40318" />
-	</item>
-	<item id="34623"> <!-- Pa'agrio's Shirt -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" />
-		<options level="4" option1="30231" />
-		<options level="5" option1="30232" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30238" />
-		<options level="8" option1="30235" option2="30239" />
-		<options level="9" option1="30236" option2="30238" />
-		<options level="10" option1="30237" option2="30239" />
-	</item>
-	<item id="34624"> <!-- Sayha's Shirt -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" />
-		<options level="4" option1="30231" />
-		<options level="5" option1="30232" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30240" option3="30240" />
-		<options level="8" option1="30235" option2="30240" option3="30240" />
-		<options level="9" option1="30236" option2="30241" option3="30241" />
-		<options level="10" option1="30237" option2="30241" option3="30241" />
-	</item>
-	<item id="34625"> <!-- Eva's Shirt -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" />
-		<options level="4" option1="30231" />
-		<options level="5" option1="30232" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30243" />
-		<options level="8" option1="30235" option2="30243" />
-		<options level="9" option1="30236" option2="30244" />
-		<options level="10" option1="30237" option2="30244" />
-	</item>
-	<item id="34626"> <!-- Maphr's Shirt -->
-		<options level="0" option1="30227" />
-		<options level="1" option1="30228" />
-		<options level="2" option1="30229" />
-		<options level="3" option1="30230" />
-		<options level="4" option1="30231" />
-		<options level="5" option1="30232" />
-		<options level="6" option1="30233" />
-		<options level="7" option1="30234" option2="30245" />
-		<options level="8" option1="30235" option2="30245" />
-		<options level="9" option1="30236" option2="30246" />
-		<options level="10" option1="30237" option2="30246" />
-	</item>
-	<item id="37718"> <!-- Shiny Elemental Shirt -->
-		<options level="0" option1="30299" />
-		<options level="1" option1="30300" />
-		<options level="2" option1="30301" />
-		<options level="3" option1="30302" />
-		<options level="4" option1="30303" />
-		<options level="5" option1="30304" />
-		<options level="6" option1="30305" option2="30310" />
-		<options level="7" option1="30306" option2="30311" />
-		<options level="8" option1="30307" option2="30312" />
-		<options level="9" option1="30308" option2="30313" />
-		<options level="10" option1="30309" option2="30314" />
-	</item>
-	<item id="46193"> <!-- Physycal Reflect Shirt -->
-		<options level="0" option1="32839" />
-		<options level="1" option1="32840" />
-		<options level="2" option1="32841" />
-		<options level="3" option1="32842" />
-		<options level="4" option1="32843" />
-		<options level="5" option1="32844" />
-		<options level="6" option1="32845" />
-		<options level="7" option1="32846" />
-		<options level="8" option1="32847" />
-		<options level="9" option1="32848" />
-		<options level="10" option1="32849" />
-	</item>
-	<item id="46194"> <!-- Magical Reflect Shirt -->
-		<options level="0" option1="32850" />
-		<options level="1" option1="32851" />
-		<options level="2" option1="32852" />
-		<options level="3" option1="32853" />
-		<options level="4" option1="32854" />
-		<options level="5" option1="32855" />
-		<options level="6" option1="32856" />
-		<options level="7" option1="32857" />
-		<options level="8" option1="32858" />
-		<options level="9" option1="32859" />
-		<options level="10" option1="32860" />
-	</item>
-	<item id="28585"> <!-- Elmoreden Cloak -->
-		<options level="0" option1="40229" />
-		<options level="1" option1="40230" />
-		<options level="2" option1="40231" />
-		<options level="3" option1="40232" />
-		<options level="4" option1="40233" />
-		<options level="5" option1="40234" />
-		<options level="6" option1="40235" />
-		<options level="7" option1="40236" />
-		<options level="8" option1="40237" />
-		<options level="9" option1="40238" />
-		<options level="10" option1="40239" />
-	</item>
-	<item id="28586"> <!-- Aden Cloak -->
-		<options level="0" option1="40252" />
-		<options level="1" option1="40253" />
-		<options level="2" option1="40254" />
-		<options level="3" option1="40255" />
-		<options level="4" option1="40256" />
-		<options level="5" option1="40257" />
-		<options level="6" option1="40258" />
-		<options level="7" option1="40259" />
-		<options level="8" option1="40260" />
-		<options level="9" option1="40261" />
-		<options level="10" option1="40262" />
-	</item>
-	<item id="28587"> <!-- Elmore Cloak -->
-		<options level="0" option1="40275" />
-		<options level="1" option1="40276" />
-		<options level="2" option1="40277" />
-		<options level="3" option1="40278" />
-		<options level="4" option1="40279" />
-		<options level="5" option1="40280" />
-		<options level="6" option1="40281" />
-		<options level="7" option1="40282" />
-		<options level="8" option1="40283" />
-		<options level="9" option1="40284" />
-		<options level="10" option1="40285" />
-	</item>
-	<item id="28588"> <!-- Ferios Cloak -->
-		<options level="0" option1="40298" />
-		<options level="1" option1="40299" />
-		<options level="2" option1="40300" />
-		<options level="3" option1="40301" />
-		<options level="4" option1="40302" />
-		<options level="5" option1="40303" />
-		<options level="6" option1="40304" />
-		<options level="7" option1="40305" />
-		<options level="8" option1="40306" />
-		<options level="9" option1="40307" />
-		<options level="10" option1="40308" />
-	</item>
-	<item id="28589"> <!-- Elmoreden Cloak - Legendary -->
+
+	<!-- Elmoreden Cloak - Legendary -->
+	<item id="28589">
 		<options level="10" option1="40239" />
 		<options level="11" option1="40240" />
 		<options level="12" option1="40241" />
@@ -1614,7 +1460,34 @@
 		<options level="19" option1="40248" option2="40250" />
 		<options level="20" option1="40249" option2="40251" />
 	</item>
-	<item id="28590"> <!-- Aden Cloak - Legendary -->
+
+	<!-- Aden Cloak - Legendary -->
+	<item id="28590">
+		<options level="0" option1="40252" />
+		<options level="1" option1="40253" />
+		<options level="2" option1="40254" />
+		<options level="3" option1="40255" />
+		<options level="4" option1="40256" />
+		<options level="5" option1="40257" />
+		<options level="6" option1="40258" />
+		<options level="7" option1="40259" />
+		<options level="8" option1="40260" />
+		<options level="9" option1="40261" />
+		<options level="10" option1="40262" />
+		<options level="11" option1="40263" />
+		<options level="12" option1="40264" />
+		<options level="13" option1="40265" />
+		<options level="14" option1="40266" />
+		<options level="15" option1="40267" />
+		<options level="16" option1="40268" />
+		<options level="17" option1="40269" />
+		<options level="18" option1="40270" />
+		<options level="19" option1="40271" />
+		<options level="20" option1="40272" />
+	</item>
+
+	<!-- Aden Cloak - Legendary -->
+	<item id="28590">
 		<options level="10" option1="40262" />
 		<options level="11" option1="40263" />
 		<options level="12" option1="40264" />
@@ -1627,7 +1500,34 @@
 		<options level="19" option1="40271" option2="40273" />
 		<options level="20" option1="40272" option2="40274" />
 	</item>
-	<item id="28591"> <!-- Elmore Cloak - Legendary -->
+
+	<!-- Elmore Cloak - Legendary -->
+	<item id="28591">
+		<options level="0" option1="40275" />
+		<options level="1" option1="40276" />
+		<options level="2" option1="40277" />
+		<options level="3" option1="40278" />
+		<options level="4" option1="40279" />
+		<options level="5" option1="40280" />
+		<options level="6" option1="40281" />
+		<options level="7" option1="40282" />
+		<options level="8" option1="40283" />
+		<options level="9" option1="40284" />
+		<options level="10" option1="40285" />
+		<options level="11" option1="40286" />
+		<options level="12" option1="40287" />
+		<options level="13" option1="40288" />
+		<options level="14" option1="40289" />
+		<options level="15" option1="40290" />
+		<options level="16" option1="40291" />
+		<options level="17" option1="40292" />
+		<options level="18" option1="40293" />
+		<options level="19" option1="40294" />
+		<options level="20" option1="40295" />
+	</item>
+
+	<!-- Elmore Cloak - Legendary -->
+	<item id="28591">
 		<options level="10" option1="40285" />
 		<options level="11" option1="40286" />
 		<options level="12" option1="40287" />
@@ -1640,7 +1540,34 @@
 		<options level="19" option1="40294" option2="40296" />
 		<options level="20" option1="40295" option2="40297" />
 	</item>
-	<item id="28592"> <!-- Ferios Cloak - Legendary -->
+
+	<!-- Ferios Cloak - Legendary -->
+	<item id="28592">
+		<options level="0" option1="40298" />
+		<options level="1" option1="40299" />
+		<options level="2" option1="40300" />
+		<options level="3" option1="40301" />
+		<options level="4" option1="40302" />
+		<options level="5" option1="40303" />
+		<options level="6" option1="40304" />
+		<options level="7" option1="40305" />
+		<options level="8" option1="40306" />
+		<options level="9" option1="40307" />
+		<options level="10" option1="40308" />
+		<options level="11" option1="40309" />
+		<options level="12" option1="40310" />
+		<options level="13" option1="40311" />
+		<options level="14" option1="40312" />
+		<options level="15" option1="40313" />
+		<options level="16" option1="40314" />
+		<options level="17" option1="40315" />
+		<options level="18" option1="40316" />
+		<options level="19" option1="40317" />
+		<options level="20" option1="40318" />
+	</item>
+
+	<!-- Ferios Cloak - Legendary -->
+	<item id="28592">
 		<options level="10" option1="40308" />
 		<options level="11" option1="40309" />
 		<options level="12" option1="40310" />
@@ -1653,20 +1580,69 @@
 		<options level="19" option1="40317" />
 		<options level="20" option1="40318" option2="40319" />
 	</item>
-	<item id="21706"> <!-- Power Shirt (Event) -->
-		<options level="0" option1="24965" />
-		<options level="1" option1="24966" />
-		<options level="2" option1="24967" />
-		<options level="3" option1="24968" />
-		<options level="4" option1="24969" option2="24975" />
-		<options level="5" option1="24970" option2="24976" />
-		<options level="6" option1="24971" option2="24977" />
-		<options level="7" option1="24972" option2="24978" option3="24982" />
-		<options level="8" option1="24973" option2="24979" option3="24982" />
-		<options level="9" option1="24974" option2="24980" option3="24983" />
-		<options level="10" option1="24984" option2="24985" option3="24983" />
+
+	<!-- Pa'agrio's Shirt -->
+	<item id="34623">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" />
+		<options level="4" option1="30231" />
+		<options level="5" option1="30232" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30238" />
+		<options level="8" option1="30235" option2="30239" />
+		<options level="9" option1="30236" option2="30238" />
+		<options level="10" option1="30237" option2="30239" />
 	</item>
-	<item id="34717"> <!-- Refined Devil Horn -->
+
+	<!-- Sayha's Shirt -->
+	<item id="34624">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" />
+		<options level="4" option1="30231" />
+		<options level="5" option1="30232" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30240" option3="30240" />
+		<options level="8" option1="30235" option2="30240" option3="30240" />
+		<options level="9" option1="30236" option2="30241" option3="30241" />
+		<options level="10" option1="30237" option2="30241" option3="30241" />
+	</item>
+
+	<!-- Eva's Shirt -->
+	<item id="34625">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" />
+		<options level="4" option1="30231" />
+		<options level="5" option1="30232" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30243" />
+		<options level="8" option1="30235" option2="30243" />
+		<options level="9" option1="30236" option2="30244" />
+		<options level="10" option1="30237" option2="30244" />
+	</item>
+
+	<!-- Maphr's Shirt -->
+	<item id="34626">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" />
+		<options level="4" option1="30231" />
+		<options level="5" option1="30232" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30245" />
+		<options level="8" option1="30235" option2="30245" />
+		<options level="9" option1="30236" option2="30246" />
+		<options level="10" option1="30237" option2="30246" />
+	</item>
+
+	<!-- Refined Devil Horn - M. Atk. -->
+	<item id="34717">
 		<options level="1" option1="30178" />
 		<options level="2" option1="30180" />
 		<options level="3" option1="30182" />
@@ -1682,138 +1658,114 @@
 		<options level="13" option1="30222" />
 		<options level="14" option1="30226" />
 	</item>
-	<!-- Shadow Weapons Option Data -->
-	<item id="46317"> <!-- Shadow Shaper -->
-		<options level="0" option1="32921" />
-		<options level="1" option1="32922" />
-		<options level="2" option1="32923" />
-		<options level="3" option1="32924" />
-		<options level="4" option1="32925" />
-		<options level="5" option1="32926" />
-		<options level="6" option1="32927" />
-		<options level="7" option1="32928" />
-		<options level="8" option1="32929" />
-		<options level="9" option1="32930" />
-		<options level="10" option1="32931" />
+
+	<!-- Exchanged Power Shirt -->
+	<item id="34732">
+		<options level="0" option1="24965" />
+		<options level="1" option1="24966" />
+		<options level="2" option1="24967" />
+		<options level="3" option1="24968" />
+		<options level="4" option1="24969" option2="24975" />
+		<options level="5" option1="24970" option2="24976" />
+		<options level="6" option1="24971" option2="24977" />
+		<options level="7" option1="24972" option2="24978" option3="24982" />
+		<options level="8" option1="24973" option2="24979" option3="24982" />
+		<options level="9" option1="24974" option2="24980" option3="24983" />
+		<options level="10" option1="24984" option2="24985" option3="24983" />
 	</item>
-	<item id="46318"> <!-- Shadow Cutter -->
-		<options level="0" option1="32873" />
-		<options level="1" option1="32874" />
-		<options level="2" option1="32875" />
-		<options level="3" option1="32876" />
-		<options level="4" option1="32877" />
-		<options level="5" option1="32878" />
-		<options level="6" option1="32879" />
-		<options level="7" option1="32880" />
-		<options level="8" option1="32881" />
-		<options level="9" option1="32882" />
-		<options level="10" option1="32883" />
+
+	<!-- Pa'agrio's Shirt - Event -->
+	<item id="34770">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" option2="30247" />
+		<options level="4" option1="30231" option2="30248" />
+		<options level="5" option1="30232" option2="30249" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30238" />
+		<options level="8" option1="30235" option2="30238" />
+		<options level="9" option1="30236" option2="30239" />
+		<options level="10" option1="30237" option2="30239" />
 	</item>
-	<item id="46319"> <!-- Shadow Slasher -->
-		<options level="0" option1="32885" />
-		<options level="1" option1="32886" />
-		<options level="2" option1="32887" />
-		<options level="3" option1="32888" />
-		<options level="4" option1="32889" />
-		<options level="5" option1="32890" />
-		<options level="6" option1="32891" />
-		<options level="7" option1="32892" />
-		<options level="8" option1="32893" />
-		<options level="9" option1="32894" />
-		<options level="10" option1="32895" />
+
+	<!-- Sayha's Shirt - Event -->
+	<item id="34771">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" option2="30253" />
+		<options level="4" option1="30231" option2="30254" />
+		<options level="5" option1="30232" option2="30255" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30240" option3="30241" />
+		<options level="8" option1="30235" option2="30240" option3="30241" />
+		<options level="9" option1="30236" option2="30240" option3="30242" />
+		<options level="10" option1="30237" option2="30240" option3="30242" />
 	</item>
-	<item id="46320"> <!-- Shadow Fighter -->
-		<options level="0" option1="32897" />
-		<options level="1" option1="32898" />
-		<options level="2" option1="32899" />
-		<options level="3" option1="32900" />
-		<options level="4" option1="32901" />
-		<options level="5" option1="32902" />
-		<options level="6" option1="32903" />
-		<options level="7" option1="32904" />
-		<options level="8" option1="32905" />
-		<options level="9" option1="32906" />
-		<options level="10" option1="32907" />
+
+	<!-- Eva's Shirt - Event -->
+	<item id="34772">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" option2="30250" />
+		<options level="4" option1="30231" option2="30251" />
+		<options level="5" option1="30232" option2="30252" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30243" />
+		<options level="8" option1="30235" option2="30243" />
+		<options level="9" option1="30236" option2="30244" />
+		<options level="10" option1="30237" option2="30244" />
 	</item>
-	<item id="46321"> <!-- Shadow Stormer -->
-		<options level="0" option1="32909" />
-		<options level="1" option1="32910" />
-		<options level="2" option1="32911" />
-		<options level="3" option1="32912" />
-		<options level="4" option1="32913" />
-		<options level="5" option1="32914" />
-		<options level="6" option1="32915" />
-		<options level="7" option1="32916" />
-		<options level="8" option1="32917" />
-		<options level="9" option1="32918" />
-		<options level="10" option1="32919" />
+
+	<!-- Maphr's Shirt - Event -->
+	<item id="34773">
+		<options level="0" option1="30227" />
+		<options level="1" option1="30228" />
+		<options level="2" option1="30229" />
+		<options level="3" option1="30230" option2="30256" />
+		<options level="4" option1="30231" option2="30257" />
+		<options level="5" option1="30232" option2="30258" />
+		<options level="6" option1="30233" />
+		<options level="7" option1="30234" option2="30245" />
+		<options level="8" option1="30235" option2="30245" />
+		<options level="9" option1="30236" option2="30246" />
+		<options level="10" option1="30237" option2="30246" />
 	</item>
-	<item id="46322"> <!-- Shadow Thrower -->
-		<options level="0" option1="32933" />
-		<options level="1" option1="32934" />
-		<options level="2" option1="32935" />
-		<options level="3" option1="32936" />
-		<options level="4" option1="32937" />
-		<options level="5" option1="32938" />
-		<options level="6" option1="32939" />
-		<options level="7" option1="32940" />
-		<options level="8" option1="32941" />
-		<options level="9" option1="32942" />
-		<options level="10" option1="32943" />
+
+	<!-- Shiny Elemental Shirt -->
+	<item id="37718">
+		<options level="0" option1="30299" />
+		<options level="1" option1="30300" />
+		<options level="2" option1="30301" />
+		<options level="3" option1="30302" />
+		<options level="4" option1="30303" />
+		<options level="5" option1="30304" />
+		<options level="6" option1="30305" option2="30310" />
+		<options level="7" option1="30306" option2="30311" />
+		<options level="8" option1="30307" option2="30312" />
+		<options level="9" option1="30308" option2="30313" />
+		<options level="10" option1="30309" option2="30314" />
 	</item>
-	<item id="46323"> <!-- Shadow Shooter -->
-		<options level="0" option1="32945" />
-		<options level="1" option1="32946" />
-		<options level="2" option1="32947" />
-		<options level="3" option1="32948" />
-		<options level="4" option1="32949" />
-		<options level="5" option1="32950" />
-		<options level="6" option1="32951" />
-		<options level="7" option1="32952" />
-		<options level="8" option1="32953" />
-		<options level="9" option1="32954" />
-		<options level="10" option1="32955" />
+
+	<!-- Shiny Elemental Shirt -->
+	<item id="37718">
+		<options level="0" option1="30299" />
+		<options level="1" option1="30300" />
+		<options level="2" option1="30301" />
+		<options level="3" option1="30302" />
+		<options level="4" option1="30303" />
+		<options level="5" option1="30304" />
+		<options level="6" option1="30305" option2="30310" />
+		<options level="7" option1="30306" option2="30311" />
+		<options level="8" option1="30307" option2="30312" />
+		<options level="9" option1="30308" option2="30313" />
+		<options level="10" option1="30309" option2="30314" />
 	</item>
-	<item id="46324"> <!-- Shadow Buster -->
-		<options level="0" option1="32957" />
-		<options level="1" option1="32958" />
-		<options level="2" option1="32959" />
-		<options level="3" option1="32960" />
-		<options level="4" option1="32961" />
-		<options level="5" option1="32962" />
-		<options level="6" option1="32963" />
-		<options level="7" option1="32964" />
-		<options level="8" option1="32965" />
-		<options level="9" option1="32966" />
-		<options level="10" option1="32967" />
-	</item>
-	<item id="46325"> <!-- Shadow Retributer -->
-		<options level="0" option1="32969" />
-		<options level="1" option1="32970" />
-		<options level="2" option1="32971" />
-		<options level="3" option1="32972" />
-		<options level="4" option1="32973" />
-		<options level="5" option1="32974" />
-		<options level="6" option1="32975" />
-		<options level="7" option1="32976" />
-		<options level="8" option1="32977" />
-		<options level="9" option1="32978" />
-		<options level="10" option1="32979" />
-	</item>
-	<item id="46326"> <!-- Shadow Dualsword -->
-		<options level="0" option1="32861" />
-		<options level="1" option1="32862" />
-		<options level="2" option1="32863" />
-		<options level="3" option1="32864" />
-		<options level="4" option1="32865" />
-		<options level="5" option1="32866" />
-		<options level="6" option1="32867" />
-		<options level="7" option1="32868" />
-		<options level="8" option1="32869" />
-		<options level="9" option1="32870" />
-		<options level="10" option1="32871" />
-	</item>
-	<item id="46193"> <!-- Physical Reflect Shirt -->
+
+	<!-- Physical Reflect Shirt -->
+	<item id="46193">
 		<options level="0" option1="32839" />
 		<options level="1" option1="32840" />
 		<options level="2" option1="32841" />
@@ -1826,7 +1778,24 @@
 		<options level="9" option1="32848" />
 		<options level="10" option1="32849" />
 	</item>
-	<item id="46194"> <!-- Magical Reflect Shirt -->
+
+	<!-- Physical Reflect Shirt -->
+	<item id="46193">
+		<options level="0" option1="32839" />
+		<options level="1" option1="32840" />
+		<options level="2" option1="32841" />
+		<options level="3" option1="32842" />
+		<options level="4" option1="32843" />
+		<options level="5" option1="32844" />
+		<options level="6" option1="32845" />
+		<options level="7" option1="32846" />
+		<options level="8" option1="32847" />
+		<options level="9" option1="32848" />
+		<options level="10" option1="32849" />
+	</item>
+
+	<!-- Magical Reflect Shirt -->
+	<item id="46194">
 		<options level="0" option1="32850" />
 		<options level="1" option1="32851" />
 		<options level="2" option1="32852" />
@@ -1840,8 +1809,173 @@
 		<options level="10" option1="32860" />
 	</item>
 
-	<!-- Circlets -->
-	<item id="48202"> <!-- Warrior Circlet -->
+	<!-- Magical Reflect Shirt -->
+	<item id="46194">
+		<options level="0" option1="32850" />
+		<options level="1" option1="32851" />
+		<options level="2" option1="32852" />
+		<options level="3" option1="32853" />
+		<options level="4" option1="32854" />
+		<options level="5" option1="32855" />
+		<options level="6" option1="32856" />
+		<options level="7" option1="32857" />
+		<options level="8" option1="32858" />
+		<options level="9" option1="32859" />
+		<options level="10" option1="32860" />
+	</item>
+
+	<!-- Shadow Shaper -->
+	<item id="46317">
+		<options level="0" option1="32921" />
+		<options level="1" option1="32922" />
+		<options level="2" option1="32923" />
+		<options level="3" option1="32924" />
+		<options level="4" option1="32925" />
+		<options level="5" option1="32926" />
+		<options level="6" option1="32927" />
+		<options level="7" option1="32928" />
+		<options level="8" option1="32929" />
+		<options level="9" option1="32930" />
+		<options level="10" option1="32931" />
+	</item>
+
+	<!-- Shadow Cutter -->
+	<item id="46318">
+		<options level="0" option1="32873" />
+		<options level="1" option1="32874" />
+		<options level="2" option1="32875" />
+		<options level="3" option1="32876" />
+		<options level="4" option1="32877" />
+		<options level="5" option1="32878" />
+		<options level="6" option1="32879" />
+		<options level="7" option1="32880" />
+		<options level="8" option1="32881" />
+		<options level="9" option1="32882" />
+		<options level="10" option1="32883" />
+	</item>
+
+	<!-- Shadow Slasher -->
+	<item id="46319">
+		<options level="0" option1="32885" />
+		<options level="1" option1="32886" />
+		<options level="2" option1="32887" />
+		<options level="3" option1="32888" />
+		<options level="4" option1="32889" />
+		<options level="5" option1="32890" />
+		<options level="6" option1="32891" />
+		<options level="7" option1="32892" />
+		<options level="8" option1="32893" />
+		<options level="9" option1="32894" />
+		<options level="10" option1="32895" />
+	</item>
+
+	<!-- Shadow Fighter -->
+	<item id="46320">
+		<options level="0" option1="32897" />
+		<options level="1" option1="32898" />
+		<options level="2" option1="32899" />
+		<options level="3" option1="32900" />
+		<options level="4" option1="32901" />
+		<options level="5" option1="32902" />
+		<options level="6" option1="32903" />
+		<options level="7" option1="32904" />
+		<options level="8" option1="32905" />
+		<options level="9" option1="32906" />
+		<options level="10" option1="32907" />
+	</item>
+
+	<!-- Shadow Stormer -->
+	<item id="46321">
+		<options level="0" option1="32909" />
+		<options level="1" option1="32910" />
+		<options level="2" option1="32911" />
+		<options level="3" option1="32912" />
+		<options level="4" option1="32913" />
+		<options level="5" option1="32914" />
+		<options level="6" option1="32915" />
+		<options level="7" option1="32916" />
+		<options level="8" option1="32917" />
+		<options level="9" option1="32918" />
+		<options level="10" option1="32919" />
+	</item>
+
+	<!-- Shadow Thrower -->
+	<item id="46322">
+		<options level="0" option1="32933" />
+		<options level="1" option1="32934" />
+		<options level="2" option1="32935" />
+		<options level="3" option1="32936" />
+		<options level="4" option1="32937" />
+		<options level="5" option1="32938" />
+		<options level="6" option1="32939" />
+		<options level="7" option1="32940" />
+		<options level="8" option1="32941" />
+		<options level="9" option1="32942" />
+		<options level="10" option1="32943" />
+	</item>
+
+	<!-- Shadow Shooter -->
+	<item id="46323">
+		<options level="0" option1="32945" />
+		<options level="1" option1="32946" />
+		<options level="2" option1="32947" />
+		<options level="3" option1="32948" />
+		<options level="4" option1="32949" />
+		<options level="5" option1="32950" />
+		<options level="6" option1="32951" />
+		<options level="7" option1="32952" />
+		<options level="8" option1="32953" />
+		<options level="9" option1="32954" />
+		<options level="10" option1="32955" />
+	</item>
+
+	<!-- Shadow Buster -->
+	<item id="46324">
+		<options level="0" option1="32957" />
+		<options level="1" option1="32958" />
+		<options level="2" option1="32959" />
+		<options level="3" option1="32960" />
+		<options level="4" option1="32961" />
+		<options level="5" option1="32962" />
+		<options level="6" option1="32963" />
+		<options level="7" option1="32964" />
+		<options level="8" option1="32965" />
+		<options level="9" option1="32966" />
+		<options level="10" option1="32967" />
+	</item>
+
+	<!-- Shadow Retributer -->
+	<item id="46325">
+		<options level="0" option1="32969" />
+		<options level="1" option1="32970" />
+		<options level="2" option1="32971" />
+		<options level="3" option1="32972" />
+		<options level="4" option1="32973" />
+		<options level="5" option1="32974" />
+		<options level="6" option1="32975" />
+		<options level="7" option1="32976" />
+		<options level="8" option1="32977" />
+		<options level="9" option1="32978" />
+		<options level="10" option1="32979" />
+	</item>
+
+	<!-- Shadow Dual Sword -->
+	<item id="46326">
+		<options level="0" option1="32861" />
+		<options level="1" option1="32862" />
+		<options level="2" option1="32863" />
+		<options level="3" option1="32864" />
+		<options level="4" option1="32865" />
+		<options level="5" option1="32866" />
+		<options level="6" option1="32867" />
+		<options level="7" option1="32868" />
+		<options level="8" option1="32869" />
+		<options level="9" option1="32870" />
+		<options level="10" option1="32871" />
+	</item>
+
+	<!-- Warrior's Circlet -->
+	<item id="48202">
 		<options level="0" option1="33280" />
 		<options level="1" option1="33280" option2="33235" />
 		<options level="2" option1="33280" option2="33236" />
@@ -1849,7 +1983,9 @@
 		<options level="4" option1="33280" option2="33238" />
 		<options level="5" option1="33280" option2="33239" />
 	</item>
-	<item id="48203"> <!-- Noble Warrior Circlet -->
+
+	<!-- Noble Warrior's Circlet -->
+	<item id="48203">
 		<options level="0" option1="33281" />
 		<options level="1" option1="33281" option2="33240" />
 		<options level="2" option1="33281" option2="33241" />
@@ -1857,7 +1993,9 @@
 		<options level="4" option1="33281" option2="33243" />
 		<options level="5" option1="33281" option2="33244" />
 	</item>
-	<item id="48204"> <!-- Radiant Warrior Circlet -->
+
+	<!-- Radiant Warrior's Circlet -->
+	<item id="48204">
 		<options level="0" option1="33282" />
 		<options level="1" option1="33282" option2="33245" />
 		<options level="2" option1="33282" option2="33246" />
@@ -1865,7 +2003,9 @@
 		<options level="4" option1="33282" option2="33248" />
 		<options level="5" option1="33282" option2="33249" />
 	</item>
-	<item id="48205"> <!-- Wizard Circlet -->
+
+	<!-- Wizard's Circlet -->
+	<item id="48205">
 		<options level="0" option1="33283" />
 		<options level="1" option1="33283" option2="33250" />
 		<options level="2" option1="33283" option2="33251" />
@@ -1873,7 +2013,9 @@
 		<options level="4" option1="33283" option2="33253" />
 		<options level="5" option1="33283" option2="33254" />
 	</item>
-	<item id="48206"> <!-- Noble Wizard Circlet -->
+
+	<!-- Noble Wizard's Circlet -->
+	<item id="48206">
 		<options level="0" option1="33284" />
 		<options level="1" option1="33284" option2="33255" />
 		<options level="2" option1="33284" option2="33256" />
@@ -1881,7 +2023,9 @@
 		<options level="4" option1="33284" option2="33258" />
 		<options level="5" option1="33284" option2="33259" />
 	</item>
-	<item id="48207"> <!-- Radiant Wizard Circlet -->
+
+	<!-- Radiant Wizard's Circlet -->
+	<item id="48207">
 		<options level="0" option1="33285" />
 		<options level="1" option1="33285" option2="33260" />
 		<options level="2" option1="33285" option2="33261" />
@@ -1889,7 +2033,9 @@
 		<options level="4" option1="33285" option2="33263" />
 		<options level="5" option1="33285" option2="33264" />
 	</item>
-	<item id="48208"> <!-- Knight Circlet -->
+
+	<!-- Knight's Circlet -->
+	<item id="48208">
 		<options level="0" option1="33286" />
 		<options level="1" option1="33286" option2="33265" />
 		<options level="2" option1="33286" option2="33266" />
@@ -1897,7 +2043,9 @@
 		<options level="4" option1="33286" option2="33268" />
 		<options level="5" option1="33286" option2="33269" />
 	</item>
-	<item id="48209"> <!-- Noble Knight Circlet -->
+
+	<!-- Noble Knight's Circlet -->
+	<item id="48209">
 		<options level="0" option1="33287" />
 		<options level="1" option1="33287" option2="33270" />
 		<options level="2" option1="33287" option2="33271" />
@@ -1905,7 +2053,9 @@
 		<options level="4" option1="33287" option2="33273" />
 		<options level="5" option1="33287" option2="33274" />
 	</item>
-	<item id="48210"> <!-- Radiant Knight Circlet -->
+
+	<!-- Radiant Knight's Circlet -->
+	<item id="48210">
 		<options level="0" option1="33288" />
 		<options level="1" option1="33288" option2="33275" />
 		<options level="2" option1="33288" option2="33276" />
@@ -1913,7 +2063,9 @@
 		<options level="4" option1="33288" option2="33278" />
 		<options level="5" option1="33288" option2="33279" />
 	</item>
-	<item id="48491"> <!-- Dragon Shirt -->
+
+	<!-- Dragon Skin Shirt -->
+	<item id="48491">
 		<options level="0" option1="33337" />
 		<options level="1" option1="33338" />
 		<options level="2" option1="33339" />
@@ -1921,7 +2073,9 @@
 		<options level="4" option1="33341" />
 		<options level="5" option1="33342" />
 	</item>
-	<item id="48492"> <!-- Dragon Leather Shirt -->
+
+	<!-- Dragon Leather Shirt -->
+	<item id="48492">
 		<options level="0" option1="33343" />
 		<options level="1" option1="33344" />
 		<options level="2" option1="33345" />
@@ -1929,7 +2083,9 @@
 		<options level="4" option1="33347" />
 		<options level="5" option1="33348" />
 	</item>
-	<item id="48493"> <!-- Dragon Rind Leather Shirt -->
+
+	<!-- Dragon Rind Leather Shirt -->
+	<item id="48493">
 		<options level="0" option1="33349" />
 		<options level="1" option1="33350" />
 		<options level="2" option1="33351" />
@@ -1937,7 +2093,9 @@
 		<options level="4" option1="33353" />
 		<options level="5" option1="33354" />
 	</item>
-	<item id="48584"> <!-- Savior's Mask -->
+
+	<!-- Savior's Mask -->
+	<item id="48584">
 		<options level="0" option1="33429" />
 		<options level="1" option1="33430" />
 		<options level="2" option1="33431" />
@@ -1950,7 +2108,9 @@
 		<options level="9" option1="33438" />
 		<options level="10" option1="33439" />
 	</item>
-	<item id="48669"> <!-- Angel's necklace -->
+
+	<!-- Angel's Necklace -->
+	<item id="48669">
 		<options level="0" option1="33440" />
 		<options level="1" option1="33441" />
 		<options level="2" option1="33442" />
@@ -1963,7 +2123,9 @@
 		<options level="9" option1="33449" />
 		<options level="10" option1="33450" />
 	</item>
-	<item id="48841"> <!-- Angel's earring -->
+
+	<!-- Angel's Earring -->
+	<item id="48841">
 		<options level="0" option1="33451" />
 		<options level="1" option1="33452" />
 		<options level="2" option1="33453" />
@@ -1976,7 +2138,9 @@
 		<options level="9" option1="33460" />
 		<options level="10" option1="33461" />
 	</item>
-	<item id="48864"> <!-- Fallen Angels Ring -->
+
+	<!-- Fallen Angel's Ring -->
+	<item id="48864">
 		<options level="0" option1="33495" />
 		<options level="1" option1="33496" />
 		<options level="2" option1="33497" />
@@ -1989,7 +2153,9 @@
 		<options level="9" option1="33504" />
 		<options level="10" option1="33505" />
 	</item>
-	<item id="48957"> <!-- Artifact - P. Atk. -->
+
+	<!-- Artifact - P. Atk. - Fighting Spirit -->
+	<item id="48957">
 		<options level="0" option1="63000" />
 		<options level="1" option1="63001" />
 		<options level="2" option1="63002" />
@@ -2002,7 +2168,9 @@
 		<options level="9" option1="63009" />
 		<options level="10" option1="63010" />
 	</item>
-	<item id="48958"> <!-- Artifact - M. Atk. -->
+
+	<!-- Artifact - M. Atk. - Fighting Spirit -->
+	<item id="48958">
 		<options level="0" option1="63011" />
 		<options level="1" option1="63012" />
 		<options level="2" option1="63013" />
@@ -2015,7 +2183,9 @@
 		<options level="9" option1="63020" />
 		<options level="10" option1="63021" />
 	</item>
-	<item id="48959"> <!-- Artifact - Atk. Spd. -->
+
+	<!-- Artifact - Atk. Spd. - Fighting Spirit -->
+	<item id="48959">
 		<options level="0" option1="63022" />
 		<options level="1" option1="63023" />
 		<options level="2" option1="63024" />
@@ -2028,7 +2198,9 @@
 		<options level="9" option1="63031" />
 		<options level="10" option1="63032" />
 	</item>
-	<item id="48960"> <!-- Artifact - Casting Spd. -->
+
+	<!-- Artifact - Casting Spd. - Fighting Spirit -->
+	<item id="48960">
 		<options level="0" option1="63033" />
 		<options level="1" option1="63034" />
 		<options level="2" option1="63035" />
@@ -2041,7 +2213,9 @@
 		<options level="9" option1="63042" />
 		<options level="10" option1="63043" />
 	</item>
-	<item id="48961"> <!-- Artifact - P. Def. -->
+
+	<!-- Artifact - P. Def. - Protection -->
+	<item id="48961">
 		<options level="0" option1="63044" />
 		<options level="1" option1="63045" />
 		<options level="2" option1="63046" />
@@ -2054,7 +2228,9 @@
 		<options level="9" option1="63053" />
 		<options level="10" option1="63054" />
 	</item>
-	<item id="48962"> <!-- Artifact - M. Def. -->
+
+	<!-- Artifact - M. Def. - Protection -->
+	<item id="48962">
 		<options level="0" option1="63055" />
 		<options level="1" option1="63056" />
 		<options level="2" option1="63057" />
@@ -2067,7 +2243,9 @@
 		<options level="9" option1="63064" />
 		<options level="10" option1="63065" />
 	</item>
-	<item id="48963"> <!-- Artifact - Max HP -->
+
+	<!-- Artifact - Max HP - Protection -->
+	<item id="48963">
 		<options level="0" option1="63066" />
 		<options level="1" option1="63067" />
 		<options level="2" option1="63068" />
@@ -2080,7 +2258,9 @@
 		<options level="9" option1="63075" />
 		<options level="10" option1="63076" />
 	</item>
-	<item id="48964"> <!-- Artifact - Max MP -->
+
+	<!-- Artifact - Max MP - Protection -->
+	<item id="48964">
 		<options level="0" option1="63077" />
 		<options level="1" option1="63078" />
 		<options level="2" option1="63079" />
@@ -2093,7 +2273,9 @@
 		<options level="9" option1="63086" />
 		<options level="10" option1="63087" />
 	</item>
-	<item id="48965"> <!-- Artifact - XP and SP bonus -->
+
+	<!-- Artifact - XP - Support -->
+	<item id="48965">
 		<options level="0" option1="63088" />
 		<options level="1" option1="63089" />
 		<options level="2" option1="63090" />
@@ -2106,7 +2288,9 @@
 		<options level="9" option1="63097" />
 		<options level="10" option1="63098" />
 	</item>
-	<item id="48966"> <!-- Artifact - Vampiric Rage -->
+
+	<!-- Artifact Vampiric Rage - Support -->
+	<item id="48966">
 		<options level="0" option1="63099" />
 		<options level="1" option1="63100" />
 		<options level="2" option1="63101" />
@@ -2119,7 +2303,9 @@
 		<options level="9" option1="63108" />
 		<options level="10" option1="63109" />
 	</item>
-	<item id="48967"> <!-- Artifact - Speed -->
+
+	<!-- Artifact - Speed - Support -->
+	<item id="48967">
 		<options level="0" option1="63110" />
 		<options level="1" option1="63111" />
 		<options level="2" option1="63112" />
@@ -2132,7 +2318,9 @@
 		<options level="9" option1="63119" />
 		<options level="10" option1="63120" />
 	</item>
-	<item id="48968"> <!-- Artifact - Received Healing -->
+
+	<!-- Artifact - Received Healing - Support -->
+	<item id="48968">
 		<options level="0" option1="63121" />
 		<options level="1" option1="63122" />
 		<options level="2" option1="63123" />
@@ -2145,7 +2333,9 @@
 		<options level="9" option1="63130" />
 		<options level="10" option1="63131" />
 	</item>
-	<item id="48969"> <!-- Artifact - P. Atk. -->
+
+	<!-- Artifact - P. Atk. - Balance -->
+	<item id="48969">
 		<options level="0" option1="63132" />
 		<options level="1" option1="63133" />
 		<options level="2" option1="63134" />
@@ -2158,7 +2348,9 @@
 		<options level="9" option1="63141" />
 		<options level="10" option1="63142" />
 	</item>
-	<item id="48970"> <!-- Artifact - M. Atk. -->
+
+	<!-- Artifact - M. Atk. - Balance -->
+	<item id="48970">
 		<options level="0" option1="63143" />
 		<options level="1" option1="63144" />
 		<options level="2" option1="63145" />
@@ -2171,7 +2363,9 @@
 		<options level="9" option1="63152" />
 		<options level="10" option1="63153" />
 	</item>
-	<item id="48971"> <!-- Artifact - P. Accuracy -->
+
+	<!-- Artifact - P. Accuracy - Balance -->
+	<item id="48971">
 		<options level="0" option1="63154" />
 		<options level="1" option1="63155" />
 		<options level="2" option1="63156" />
@@ -2184,7 +2378,9 @@
 		<options level="9" option1="63163" />
 		<options level="10" option1="63164" />
 	</item>
-	<item id="48972"> <!-- Artifact - M. Accuracy -->
+
+	<!-- Artifact - M. Accuracy - Balance -->
+	<item id="48972">
 		<options level="0" option1="63165" />
 		<options level="1" option1="63166" />
 		<options level="2" option1="63167" />
@@ -2197,7 +2393,9 @@
 		<options level="9" option1="63174" />
 		<options level="10" option1="63175" />
 	</item>
-	<item id="48973"> <!-- Artifact - Normal Attack Critical Rate -->
+
+	<!-- Artifact Normal Attack Critical Rate - Balance -->
+	<item id="48973">
 		<options level="0" option1="63176" />
 		<options level="1" option1="63177" />
 		<options level="2" option1="63178" />
@@ -2210,7 +2408,9 @@
 		<options level="9" option1="63185" />
 		<options level="10" option1="63186" />
 	</item>
-	<item id="48974"> <!-- Artifact - P. Skill Critical Rate -->
+
+	<!-- Artifact - P. Skill Critical Rate - Balance -->
+	<item id="48974">
 		<options level="0" option1="63187" />
 		<options level="1" option1="63188" />
 		<options level="2" option1="63189" />
@@ -2223,7 +2423,9 @@
 		<options level="9" option1="63196" />
 		<options level="10" option1="63197" />
 	</item>
-	<item id="48975"> <!-- Artifact - M. Critical Rate -->
+
+	<!-- Artifact - M. Skill Critical Rate - Balance -->
+	<item id="48975">
 		<options level="0" option1="63198" />
 		<options level="1" option1="63199" />
 		<options level="2" option1="63200" />
@@ -2236,7 +2438,9 @@
 		<options level="9" option1="63207" />
 		<options level="10" option1="63208" />
 	</item>
-	<item id="48976"> <!-- Artifact - Potion/ Elixir Effect Bonus -->
+
+	<!-- Artifact - Potion/ Elixir Effect Bonus - Balance -->
+	<item id="48976">
 		<options level="0" option1="63209" />
 		<options level="1" option1="63210" />
 		<options level="2" option1="63211" />
@@ -2249,7 +2453,9 @@
 		<options level="9" option1="63218" />
 		<options level="10" option1="63219" />
 	</item>
-	<item id="48977"> <!-- Artifact - Received Damage When Immobilized -->
+
+	<!-- Artifact - Received Damage When Immobilized - Balance -->
+	<item id="48977">
 		<options level="0" option1="63220" />
 		<options level="1" option1="63221" />
 		<options level="2" option1="63222" />
@@ -2262,7 +2468,9 @@
 		<options level="9" option1="63229" />
 		<options level="10" option1="63230" />
 	</item>
-	<item id="80333"> <!-- Dragon Necklace -->
+
+	<!-- Dragon Necklace -->
+	<item id="80333">
 		<options level="0" option1="33885" />
 		<options level="1" option1="33886" />
 		<options level="2" option1="33887" />
@@ -2275,7 +2483,9 @@
 		<options level="9" option1="33894" />
 		<options level="10" option1="33895" />
 	</item>
-	<item id="80334"> <!-- Dragon Earring -->
+
+	<!-- Dragon Earring -->
+	<item id="80334">
 		<options level="0" option1="33896" />
 		<options level="1" option1="33897" />
 		<options level="2" option1="33898" />
@@ -2288,7 +2498,9 @@
 		<options level="9" option1="33905" />
 		<options level="10" option1="33906" />
 	</item>
-	<item id="80335"> <!-- Dragon Ring -->
+
+	<!-- Dragon Ring -->
+	<item id="80335">
 		<options level="0" option1="33907" />
 		<options level="1" option1="33908" />
 		<options level="2" option1="33909" />
@@ -2301,16 +2513,24 @@
 		<options level="9" option1="33916" />
 		<options level="10" option1="33917" />
 	</item>
-	<item id="80749"> <!-- PA Artifact - P. Atk. (Balance) -->
+
+	<!-- PA Artifact - P. Atk. (Balance) -->
+	<item id="80749">
 		<options level="0" option1="33643" /> <!-- P. Atk. +4% -->
 	</item>
-	<item id="80750"> <!-- PA Artifact - M. Atk. (Balance) -->
+
+	<!-- PA Artifact - M. Atk. (Balance) -->
+	<item id="80750">
 		<options level="0" option1="33654" /> <!-- M. Atk. +4% -->
 	</item>
-	<item id="80751"> <!-- PA Artifact - P. Def. (Balance) -->
+
+	<!-- PA Artifact - P. Def. (Balance) -->
+	<item id="80751">
 		<options level="0" option1="34047" /> <!-- P. Def. +5% -->
 	</item>
-	<item id="80752"> <!-- PA Artifact - M. Def. (Balance) -->
+
+	<!-- PA Artifact - M. Def. (Balance) -->
+	<item id="80752">
 		<options level="0" option1="34058" /> <!-- M. Def. +5% -->
 	</item>
 </list>

@@ -39,7 +39,7 @@ import quests.Q10873_ExaltedReachingAnotherLevel.Q10873_ExaltedReachingAnotherLe
 /**
  * Break Through Crisis (10877)
  * @URL https://l2wiki.com/Break_Through_Crisis
- * @author CostyKiller
+ * @author CostyKiller, Mobius
  */
 public class Q10877_BreakThroughCrisis extends Quest
 {
@@ -85,6 +85,11 @@ public class Q10877_BreakThroughCrisis extends Quest
 			}
 			case "34267-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_4))
 				{
 					qs.startQuest();
@@ -94,12 +99,22 @@ public class Q10877_BreakThroughCrisis extends Quest
 			}
 			case "34267-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				htmltext = event;
 				break;
 			}
 			case "34267-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// 64 to 103 card ids of hunters guild mobs
 				final List<Integer> killedMobs = new ArrayList<>();
 				for (MonsterBookCardHolder card : MonsterBookData.getInstance().getMonsterBookCards())

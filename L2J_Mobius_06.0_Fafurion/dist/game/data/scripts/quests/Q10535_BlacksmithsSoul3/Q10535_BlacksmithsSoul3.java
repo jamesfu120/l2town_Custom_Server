@@ -226,7 +226,6 @@ public class Q10535_BlacksmithsSoul3 extends Quest
 					{
 						giveItems(killer, CRYSTAL_WITH_MAGOCAL_POWER, 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						
 					}
 				}
 				

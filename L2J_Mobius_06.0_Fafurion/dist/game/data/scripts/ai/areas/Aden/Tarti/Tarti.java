@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Tarti AI
+ * This class defines the artificial intelligence behavior for NPCs in the {@code Tarti} area.<br>
+ * It handles specific actions and logic for entities within this region.
  * @author Gigi
  * @date 2019-08-17 - [22:44:02]
  */
@@ -43,12 +44,24 @@ public class Tarti extends Script
 		"Npcdialog1.tarti_ep50_greeting_10"
 	};
 	
+	/**
+	 * Private constructor for the {@code Tarti} class.<br>
+	 * This constructor initializes the NPC data and talk IDs.
+	 */
 	private Tarti()
 	{
 		addStartNpc(TARTI);
 		addFirstTalkId(TARTI);
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It plays a random voice sound for the NPC.<br>
+	 * It returns the path to the dialogue file.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -56,6 +69,11 @@ public class Tarti extends Script
 		return "34360.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Tarti} class.<br>
+	 * It initializes a new instance of the {@code Tarti} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Tarti();

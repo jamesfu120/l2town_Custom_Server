@@ -30,8 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * A dedicated thread to periodically monitor for deadlocks and provide detailed reports when detected.<br>
- * Allows for custom action when a deadlock is found by executing a user-defined callback.
+ * Monitoring thread that periodically detects deadlocks and reports them.
  * @author Mobius
  */
 public class DeadlockWatcher extends Thread
@@ -45,6 +44,11 @@ public class DeadlockWatcher extends Thread
 	private final Runnable _deadlockCallback;
 	private final ThreadMXBean _threadMXBean;
 	
+	/**
+	 * Creates a deadlock-monitoring thread with the given check interval and callback.
+	 * @param checkInterval the wait time between deadlock checks
+	 * @param deadlockCallback the task run when a deadlock is detected
+	 */
 	public DeadlockWatcher(Duration checkInterval, Runnable deadlockCallback)
 	{
 		super("DeadlockWatcher");
@@ -109,6 +113,10 @@ public class DeadlockWatcher extends Thread
 		LOGGER.info("DeadlockWatcher: Thread terminated.");
 	}
 	
+	/**
+	 * Logs a full report of the deadlocked threads with states, stack traces and held locks.
+	 * @param deadlockedThreadIds the IDs of the deadlocked threads
+	 */
 	private void generateDeadlockReport(long[] deadlockedThreadIds)
 	{
 		LOGGER.warning("========== DEADLOCK REPORT ==========");
@@ -165,6 +173,10 @@ public class DeadlockWatcher extends Thread
 		LOGGER.warning("========== END DEADLOCK REPORT ==========");
 	}
 	
+	/**
+	 * Logs a condensed summary of the deadlocked threads with truncated stack traces.
+	 * @param deadlockedThreadIds the IDs of the deadlocked threads
+	 */
 	private void generateMinimalDeadlockReport(long[] deadlockedThreadIds)
 	{
 		LOGGER.warning("========== MINIMAL DEADLOCK REPORT ==========");

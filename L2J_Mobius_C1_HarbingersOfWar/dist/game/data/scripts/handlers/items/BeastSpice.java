@@ -30,8 +30,22 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles the logic for the {@code BeastSpice} item.<br>
+ * This class manages how players interact with and use this specific item in the game world.
+ */
 public class BeastSpice implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item on a target.<br>
+	 * This method checks if the user is a {@code Player}.<br>
+	 * It verifies that the target is a {@code FeedableBeast}.<br>
+	 * It then executes all skills associated with the item.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used.
+	 * @param forceUse Whether to bypass normal usage requirements.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -58,7 +72,7 @@ public class BeastSpice implements IItemHandler
 		
 		for (SkillHolder sk : skills)
 		{
-			activeChar.useMagic(sk.getSkill(), false, false);
+			activeChar.useMagic(sk.getSkill(), item, false, false);
 		}
 		
 		return true;

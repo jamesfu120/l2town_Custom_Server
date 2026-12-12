@@ -1260,32 +1260,127 @@
 	<skill id="50839" toLevel="1" name="Blessing of Immortality">
 		<!-- PvE damage +1%. Acquired XP +5% -->
 		<icon>icon.skill30820</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalTime>5</abnormalTime>
 		<isMagic>5</isMagic>
+		<isTriggeredSkill>true</isTriggeredSkill>
+		<effects>
+			<effect name="PvePhysicalAttackDamageBonus">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalSkillDamageBonus">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PveMagicalSkillDamageBonus">
+				<amount>1</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ExpModify">
+				<amount>5</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="50840" toLevel="1" name="Blessing of Immortality">
 		<!-- PvE damage +2%. Acquired XP +10% -->
 		<icon>icon.skill30820</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalTime>5</abnormalTime>
 		<isMagic>5</isMagic>
+		<isTriggeredSkill>true</isTriggeredSkill>
+		<effects>
+			<effect name="PvePhysicalAttackDamageBonus">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalSkillDamageBonus">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PveMagicalSkillDamageBonus">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ExpModify">
+				<amount>10</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="50841" toLevel="1" name="Blessing of Immortality">
 		<!-- PvE damage +3%. Acquired XP +15% -->
 		<icon>icon.skill30820</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalTime>5</abnormalTime>
 		<isMagic>5</isMagic>
+		<isTriggeredSkill>true</isTriggeredSkill>
+		<effects>
+			<effect name="PvePhysicalAttackDamageBonus">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalSkillDamageBonus">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PveMagicalSkillDamageBonus">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ExpModify">
+				<amount>15</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="50842" toLevel="1" name="Blessing of Immortality">
 		<!-- PvE damage +4%. Acquired XP +20% -->
 		<icon>icon.skill30820</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalTime>5</abnormalTime>
 		<isMagic>5</isMagic>
+		<isTriggeredSkill>true</isTriggeredSkill>
+		<effects>
+			<effect name="PvePhysicalAttackDamageBonus">
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalSkillDamageBonus">
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PveMagicalSkillDamageBonus">
+				<amount>4</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ExpModify">
+				<amount>20</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="50843" toLevel="1" name="Blessing of Immortality">
 		<!-- PvE damage +5%. Acquired XP +30% -->
 		<icon>icon.skill30820</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalTime>5</abnormalTime>
 		<isMagic>5</isMagic>
+		<isTriggeredSkill>true</isTriggeredSkill>
+		<effects>
+			<effect name="PvePhysicalAttackDamageBonus">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalSkillDamageBonus">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PveMagicalSkillDamageBonus">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ExpModify">
+				<amount>30</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="50844" toLevel="1" name="Flame Sword's Blessing">
 		<!-- PvE damage +1%. Acquired XP +5% -->

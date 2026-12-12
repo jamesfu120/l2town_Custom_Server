@@ -1,61 +1,83 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10405_KartiasSeed;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Kartia's Seed (10405)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10405_KartiasSeed extends Quest
 {
 	// NPCs
 	private static final int SHUVANN = 33867;
+	private static final int ARCHER_OF_DESTRUCTION = 21001;
+	private static final int DOOM_SCOUT = 21002;
+	private static final int GRAVEYARD_LICH = 21003;
+	private static final int DISMAL_POLE = 21004;
+	private static final int GRAVEYARD_PREDATOR = 21005;
+	private static final int DOOM_SERVANT = 21006;
+	private static final int DOOM_GUARD = 21007;
+	private static final int DOOM_ARCHER = 21008;
+	private static final int DOOM_TROOPER = 21009;
+	private static final int DOOM_WARRIOR = 21010;
+	private static final int DOOM_KNIGHT = 20674;
+	private static final int SPITEFUL_SOUL_LEADER = 20974;
+	private static final int SPITEFUL_SOUL_WIZARD = 20975;
+	private static final int SPITEFUL_SOUL_WARRIOR = 20976;
 	private static final int[] MONSTERS =
 	{
-		21001, // Archer of Destruction
-		21003, // Graveyard Lich
-		21004, // Dismal Pole
-		21005, // Graveyard Predator
-		21002, // Doom Scout
-		21006, // Doom Servant
-		21007, // Doom Guard
-		21008, // Doom Archer
-		21009, // Doom Trooper
-		21010, // Doom Warrior
-		20674, // Doom Knight
-		20974, // Spiteful Soul Leader
-		20975, // Spiteful Soul Wizard
-		20976, // Spiteful Soul Warrior
+		ARCHER_OF_DESTRUCTION,
+		DOOM_SCOUT,
+		GRAVEYARD_LICH,
+		DISMAL_POLE,
+		GRAVEYARD_PREDATOR,
+		DOOM_SERVANT,
+		DOOM_GUARD,
+		DOOM_ARCHER,
+		DOOM_TROOPER,
+		DOOM_WARRIOR,
+		DOOM_KNIGHT,
+		SPITEFUL_SOUL_LEADER,
+		SPITEFUL_SOUL_WIZARD,
+		SPITEFUL_SOUL_WARRIOR,
 	};
 	
 	// Items
-	private static final int KARTIA_SEED = 36714; // Kartia's Mutated Seed
-	private static final int EAA = 730; // Scroll: Enchant Armor (A-grade)
+	private static final int KARTIAS_MUTATED_SEED = 36714;
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 61;
 	private static final int MAX_LEVEL = 65;
+	
+	// Rewards
+	private static final int EXP_REWARD = 6251174;
+	private static final int SP_REWARD = 1500;
+	private static final int GUILD_COINS_REWARD = 57;
 	
 	public Q10405_KartiasSeed()
 	{
@@ -63,8 +85,7 @@ public class Q10405_KartiasSeed extends Quest
 		addStartNpc(SHUVANN);
 		addTalkId(SHUVANN);
 		addKillId(MONSTERS);
-		registerQuestItems(KARTIA_SEED);
-		addCondNotRace(Race.ERTHEIA, "33867-09.html");
+		registerQuestItems(KARTIAS_MUTATED_SEED);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33867-08.htm");
 	}
 	
@@ -88,6 +109,11 @@ public class Q10405_KartiasSeed extends Quest
 			}
 			case "33867-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -97,13 +123,8 @@ public class Q10405_KartiasSeed extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAA, 5);
-					giveStoryQuestReward(player, 57);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 6_251_174, 1_500);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -147,7 +168,7 @@ public class Q10405_KartiasSeed extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
-			if (giveItemRandomly(killer, KARTIA_SEED, 1, 50, 1, true))
+			if (giveItemRandomly(killer, KARTIAS_MUTATED_SEED, 1, 50, 1, true))
 			{
 				qs.setCond(2);
 			}

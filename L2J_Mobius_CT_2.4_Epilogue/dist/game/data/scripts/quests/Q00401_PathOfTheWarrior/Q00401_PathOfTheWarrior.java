@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00401_PathOfTheWarrior;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Warrior (401)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00401_PathOfTheWarrior extends Quest
 {
@@ -88,29 +92,29 @@ public class Q00401_PathOfTheWarrior extends Quest
 					{
 						if (hasQuestItems(player, MEDALLION_OF_WARRIOR))
 						{
-							htmltext = "30010-04.htm";
+							htmltext = "ein_q0401_04.htm";
 						}
 						else
 						{
-							htmltext = "30010-05.htm";
+							htmltext = "ein_q0401_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30010-02.htm";
+						htmltext = "ein_q0401_02.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.WARRIOR)
 				{
-					htmltext = "30010-02a.htm";
+					htmltext = "ein_q0401_02a.htm";
 				}
 				else
 				{
-					htmltext = "30010-03.htm";
+					htmltext = "ein_q0401_03.htm";
 				}
 				break;
 			}
-			case "30010-06.htm":
+			case "ein_q0401_06.htm":
 			{
 				if (!hasQuestItems(player, AURONS_LETTER))
 				{
@@ -120,33 +124,132 @@ public class Q00401_PathOfTheWarrior extends Quest
 				}
 				break;
 			}
-			case "30010-10.html":
+			case "ein_q0401_10.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30010-11.html":
+			case "ein_q0401_11.html":
 			{
 				if (hasQuestItems(player, SIMPLONS_LETTER, RUSTED_BRONZE_SWORD2))
 				{
-					takeItems(player, RUSTED_BRONZE_SWORD2, 1);
+					takeItems(player, RUSTED_BRONZE_SWORD2, -1);
 					giveItems(player, RUSTED_BRONZE_SWORD3, 1);
-					takeItems(player, SIMPLONS_LETTER, 1);
+					takeItems(player, SIMPLONS_LETTER, -1);
 					qs.setCond(5, true);
 					htmltext = event;
 				}
 				break;
 			}
-			case "30253-02.html":
+			case "trader_simplon_q0401_02.html":
 			{
 				if (hasQuestItems(player, AURONS_LETTER))
 				{
-					takeItems(player, AURONS_LETTER, 1);
+					takeItems(player, AURONS_LETTER, -1);
 					giveItems(player, WARRIOR_GUILD_MARK, 1);
 					qs.setCond(2, true);
 					htmltext = event;
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == MASTER_AURON)
+			{
+				htmltext = "ein_q0401_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case MASTER_AURON:
+				{
+					if (hasQuestItems(player, AURONS_LETTER))
+					{
+						htmltext = "ein_q0401_07.html";
+					}
+					else if (hasQuestItems(player, WARRIOR_GUILD_MARK))
+					{
+						htmltext = "ein_q0401_08.html";
+					}
+					else if (hasQuestItems(player, SIMPLONS_LETTER, RUSTED_BRONZE_SWORD2) && !hasAtLeastOneQuestItem(player, WARRIOR_GUILD_MARK, AURONS_LETTER))
+					{
+						htmltext = "ein_q0401_09.html";
+					}
+					else if (hasQuestItems(player, RUSTED_BRONZE_SWORD3) && !hasAtLeastOneQuestItem(player, WARRIOR_GUILD_MARK, AURONS_LETTER))
+					{
+						if (getQuestItemsCount(player, VENOMOUS_SPIDERS_LEG) < 20)
+						{
+							htmltext = "ein_q0401_12.html";
+						}
+						else
+						{
+							giveAdena(player, 163800, true);
+							giveItems(player, MEDALLION_OF_WARRIOR, 1);
+							final int level = player.getLevel();
+							if (level >= 20)
+							{
+								addExpAndSp(player, 320534, 21012);
+							}
+							else if (level == 19)
+							{
+								addExpAndSp(player, 456128, 27710);
+							}
+							else
+							{
+								addExpAndSp(player, 160267, 34408);
+							}
+							
+							qs.exitQuest(false, true);
+							player.sendPacket(new SocialAction(player.getObjectId(), 3));
+							htmltext = "ein_q0401_13.html";
+						}
+					}
+					break;
+				}
+				case TRADER_SIMPLON:
+				{
+					if (hasQuestItems(player, AURONS_LETTER))
+					{
+						htmltext = "trader_simplon_q0401_01.html";
+					}
+					else if (hasQuestItems(player, WARRIOR_GUILD_MARK))
+					{
+						if (!hasQuestItems(player, RUSTED_BRONZE_SWORD1))
+						{
+							htmltext = "trader_simplon_q0401_03.html";
+						}
+						else if (getQuestItemsCount(player, RUSTED_BRONZE_SWORD1) < 10)
+						{
+							htmltext = "trader_simplon_q0401_04.html";
+						}
+						else
+						{
+							takeItems(player, WARRIOR_GUILD_MARK, -1);
+							takeItems(player, RUSTED_BRONZE_SWORD1, -1);
+							giveItems(player, RUSTED_BRONZE_SWORD2, 1);
+							giveItems(player, SIMPLONS_LETTER, 1);
+							qs.setCond(4, true);
+							htmltext = "trader_simplon_q0401_05.html";
+						}
+					}
+					else if (hasQuestItems(player, SIMPLONS_LETTER))
+					{
+						htmltext = "trader_simplon_q0401_06.html";
+					}
+					break;
+				}
 			}
 		}
 		
@@ -204,7 +307,8 @@ public class Q00401_PathOfTheWarrior extends Quest
 					if (hasQuestItems(killer, WARRIOR_GUILD_MARK) && (getQuestItemsCount(killer, RUSTED_BRONZE_SWORD1) < 10) && (getRandom(10) < 4))
 					{
 						giveItems(killer, RUSTED_BRONZE_SWORD1, 1);
-						if (getQuestItemsCount(killer, RUSTED_BRONZE_SWORD1) == 10)
+						
+						if (getQuestItemsCount(killer, RUSTED_BRONZE_SWORD1) >= 10)
 						{
 							qs.setCond(3, true);
 						}
@@ -221,7 +325,8 @@ public class Q00401_PathOfTheWarrior extends Quest
 					if ((getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) < 20) && npc.isScriptValue(1))
 					{
 						giveItems(killer, VENOMOUS_SPIDERS_LEG, 1);
-						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) == 20)
+						
+						if (getQuestItemsCount(killer, VENOMOUS_SPIDERS_LEG) >= 20)
 						{
 							qs.setCond(6, true);
 						}
@@ -234,105 +339,6 @@ public class Q00401_PathOfTheWarrior extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == MASTER_AURON)
-			{
-				htmltext = "30010-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case MASTER_AURON:
-				{
-					if (hasQuestItems(player, AURONS_LETTER))
-					{
-						htmltext = "30010-07.html";
-					}
-					else if (hasQuestItems(player, WARRIOR_GUILD_MARK))
-					{
-						htmltext = "30010-08.html";
-					}
-					else if (hasQuestItems(player, SIMPLONS_LETTER, RUSTED_BRONZE_SWORD2) && !hasAtLeastOneQuestItem(player, WARRIOR_GUILD_MARK, AURONS_LETTER))
-					{
-						htmltext = "30010-09.html";
-					}
-					else if (hasQuestItems(player, RUSTED_BRONZE_SWORD3) && !hasAtLeastOneQuestItem(player, WARRIOR_GUILD_MARK, AURONS_LETTER))
-					{
-						if (getQuestItemsCount(player, VENOMOUS_SPIDERS_LEG) < 20)
-						{
-							htmltext = "30010-12.html";
-						}
-						else
-						{
-							giveAdena(player, 163800, true);
-							giveItems(player, MEDALLION_OF_WARRIOR, 1);
-							final int level = player.getLevel();
-							if (level >= 20)
-							{
-								addExpAndSp(player, 320534, 21012);
-							}
-							else if (level == 19)
-							{
-								addExpAndSp(player, 456128, 27710);
-							}
-							else
-							{
-								addExpAndSp(player, 160267, 34408);
-							}
-							
-							qs.exitQuest(false, true);
-							player.sendPacket(new SocialAction(player.getObjectId(), 3));
-							htmltext = "30010-13.html";
-						}
-					}
-					break;
-				}
-				case TRADER_SIMPLON:
-				{
-					if (hasQuestItems(player, AURONS_LETTER))
-					{
-						htmltext = "30253-01.html";
-					}
-					else if (hasQuestItems(player, WARRIOR_GUILD_MARK))
-					{
-						if (!hasQuestItems(player, RUSTED_BRONZE_SWORD1))
-						{
-							htmltext = "30253-03.html";
-						}
-						else if (getQuestItemsCount(player, RUSTED_BRONZE_SWORD1) < 10)
-						{
-							htmltext = "30253-04.html";
-						}
-						else
-						{
-							takeItems(player, WARRIOR_GUILD_MARK, 1);
-							takeItems(player, RUSTED_BRONZE_SWORD1, -1);
-							giveItems(player, RUSTED_BRONZE_SWORD2, 1);
-							giveItems(player, SIMPLONS_LETTER, 1);
-							qs.setCond(4, true);
-							htmltext = "30253-05.html";
-						}
-					}
-					else if (hasQuestItems(player, SIMPLONS_LETTER))
-					{
-						htmltext = "30253-06.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 	
 	private static boolean checkWeapon(Player player)

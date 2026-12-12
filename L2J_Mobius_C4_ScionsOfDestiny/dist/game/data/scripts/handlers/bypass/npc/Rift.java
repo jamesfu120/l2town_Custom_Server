@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.managers.DimensionalRiftManager;
 
+/**
+ * Handles the bypass logic for {@code DimensionalRift} NPCs.<br>
+ * This class manages interactions related to rift mechanics within the game world.
+ */
 public class Rift implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -37,6 +41,15 @@ public class Rift implements IBypassHandler
 		"exitrift"
 	};
 	
+	/**
+	 * Processes bypass commands for the Dimensional Rift.<br>
+	 * This method checks if the {@code target} is an NPC before executing logic.<br>
+	 * It handles entering, changing rooms, and exiting the rift.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -45,7 +58,8 @@ public class Rift implements IBypassHandler
 			return false;
 		}
 		
-		if (command.toLowerCase().startsWith(COMMANDS[0])) // EnterRift
+		final String lowerCommand = command.toLowerCase();
+		if (lowerCommand.startsWith(COMMANDS[0])) // EnterRift
 		{
 			try
 			{
@@ -62,7 +76,7 @@ public class Rift implements IBypassHandler
 		{
 			final Party party = player.getParty();
 			final boolean inRift = player.isInParty() && party.isInDimensionalRift();
-			if (command.toLowerCase().startsWith(COMMANDS[1])) // ChangeRiftRoom
+			if (lowerCommand.startsWith(COMMANDS[1])) // ChangeRiftRoom
 			{
 				if (inRift)
 				{
@@ -75,7 +89,7 @@ public class Rift implements IBypassHandler
 				
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[2])) // ExitRift
+			else if (lowerCommand.startsWith(COMMANDS[2])) // ExitRift
 			{
 				if (inRift)
 				{
@@ -93,6 +107,11 @@ public class Rift implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These commands are used to interact with the {@code Rift}.
+	 * @return an array of {@code String} containing all available commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

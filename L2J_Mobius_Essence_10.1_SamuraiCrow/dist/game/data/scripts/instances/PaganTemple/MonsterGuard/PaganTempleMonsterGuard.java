@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import instances.PaganTemple.PaganTempleManager;
 
 /**
+ * Handles the logic for monster guards within the {@code PaganTemple} instance.<br>
+ * This script manages how these entities behave and interact with players.
  * @author Index
  */
 public class PaganTempleMonsterGuard extends Script
@@ -49,6 +51,10 @@ public class PaganTempleMonsterGuard extends Script
 	private static final int ANDREAS_PRAETORIAN_02 = 29216;
 	private static final int ANDREAS_PRAETORIAN_03 = 29226;
 	
+	/**
+	 * Initializes the monster guard script.<br>
+	 * This constructor registers specific attack and kill IDs for the instance.
+	 */
 	public PaganTempleMonsterGuard()
 	{
 		addAttackId(TRIOL_PRIEST);
@@ -57,6 +63,15 @@ public class PaganTempleMonsterGuard extends Script
 		addKillId(ANDREAS_PRAETORIAN_01, ANDREAS_PRAETORIAN_02, ANDREAS_PRAETORIAN_03);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method spawns additional guards if the {@code Npc} health falls below 80%.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summoned unit.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -73,9 +88,14 @@ public class PaganTempleMonsterGuard extends Script
 			}
 			
 			npc.getVariables().set("GUARD_SPAWNED", true);
+			final int npcX = npc.getX();
+			final int npcY = npc.getY();
+			final int npcZ = npc.getZ();
+			final int npcInstanceId = npc.getInstanceId();
+			
 			for (int index = 0; index < 3; index++)
 			{
-				final Npc guard = addSpawn(npc, TRIOL_PRIEST_GUARD_01, npc.getX()/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npc.getY()/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npc.getZ(), LocationUtil.calculateHeadingFrom(npc.getX(), npc.getY()), true, 0L, false, npc.getInstanceId());
+				final Npc guard = addSpawn(npc, TRIOL_PRIEST_GUARD_01, npcX/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npcY/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npcZ, LocationUtil.calculateHeadingFrom(npcX, npcY), true, 0L, false, npcInstanceId);
 				
 				// npc.addSummonedNpc(guard);
 				addAttackPlayerDesire(guard, aggroPlayers.get(Rnd.get(aggroPlayers.size())));
@@ -83,7 +103,7 @@ public class PaganTempleMonsterGuard extends Script
 			
 			for (int index = 0; index < 2; index++)
 			{
-				final Npc guard = addSpawn(npc, TRIOL_PRIEST_GUARD_WARRIOR_02, npc.getX()/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npc.getY()/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npc.getZ(), LocationUtil.calculateHeadingFrom(npc.getX(), npc.getY()), true, 0L, false, npc.getInstanceId());
+				final Npc guard = addSpawn(npc, TRIOL_PRIEST_GUARD_WARRIOR_02, npcX/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npcY/* + (Rnd.nextBoolean() ? Rnd.get(20, 50) : Rnd.get(-50, -20)) */, npcZ, LocationUtil.calculateHeadingFrom(npcX, npcY), true, 0L, false, npcInstanceId);
 				
 				// npc.addSummonedNpc(guard);
 				addAttackPlayerDesire(guard, aggroPlayers.get(Rnd.get(aggroPlayers.size())));
@@ -91,6 +111,13 @@ public class PaganTempleMonsterGuard extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages specific spawn behaviors for the Pagan Temple instance.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -100,30 +127,44 @@ public class PaganTempleMonsterGuard extends Script
 			return;
 		}
 		
-		if ((npc.getId() == TRIOL_PRIEST) || (npc.getId() == TRIOL_HIGH_PRIEST))
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
-			for (Npc guard : npc.getSummonedNpcs())
+			case TRIOL_PRIEST:
+			case TRIOL_HIGH_PRIEST:
 			{
-				guard.deleteMe();
-			}
-		}
-		else if ((npc.getId() == ANDREAS_PRAETORIAN_01) || (npc.getId() == ANDREAS_PRAETORIAN_02) || (npc.getId() == ANDREAS_PRAETORIAN_03))
-		{
-			for (int index = 1; index <= 10; index++)
-			{
-				if (world.getNpcsOfGroup("TRIOLS_REVALATION_" + index).isEmpty())
+				for (Npc guard : npc.getSummonedNpcs())
 				{
-					final Npc triolRevalation = PaganTempleManager.spawnNpcGroup(world, "TRIOLS_REVALATION_" + index, false, true);
-					if (triolRevalation != null)
+					guard.deleteMe();
+				}
+				break;
+			}
+			case ANDREAS_PRAETORIAN_01:
+			case ANDREAS_PRAETORIAN_02:
+			case ANDREAS_PRAETORIAN_03:
+			{
+				for (int index = 1; index <= 10; index++)
+				{
+					if (world.getNpcsOfGroup("TRIOLS_REVALATION_" + index).isEmpty())
 					{
-						triolRevalation.setScriptValue(index);
-						break;
+						final Npc triolRevalation = PaganTempleManager.spawnNpcGroup(world, "TRIOLS_REVALATION_" + index, false, true);
+						if (triolRevalation != null)
+						{
+							triolRevalation.setScriptValue(index);
+							break;
+						}
 					}
 				}
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PaganTempleMonsterGuard} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PaganTempleMonsterGuard();

@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display or hide the mini-map.<br>
+ * It informs the {@code GameClient} whether the mini-map should be visible.
+ */
 public class ShowMiniMap extends ServerPacket
 {
 	private final int _mapId;
 	
+	/**
+	 * This constructor creates a new {@code ShowMiniMap} packet.<br>
+	 * It sets the specific map identifier for the client to display.
+	 * @param mapId The unique ID of the map to show.
+	 */
 	public ShowMiniMap(int mapId)
 	{
 		_mapId = mapId;

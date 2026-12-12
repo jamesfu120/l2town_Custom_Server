@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillInfo;
 
 /**
+ * This packet is sent by the client to request information about extra enchantment skills.<br>
+ * It allows the server to identify which {@code Skill} data should be displayed based on specific categories.
  * @author Mobius
  */
 public class RequestExEnchantSkillInfo extends ClientPacket

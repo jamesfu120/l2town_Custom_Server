@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a login attempt fails.<br>
+ * It informs the user that they cannot enter the game due to invalid credentials or other errors.
  * @author Mobius
  */
 public class LoginFail extends ServerPacket
@@ -46,12 +48,23 @@ public class LoginFail extends ServerPacket
 	private final int _reason;
 	private final int _success;
 	
+	/**
+	 * Creates a new {@code LoginFail} packet.<br>
+	 * This packet informs the client that login was unsuccessful.
+	 * @param reason The specific error code for the failed login.
+	 */
 	public LoginFail(int reason)
 	{
 		_success = 0;
 		_reason = reason;
 	}
 	
+	/**
+	 * Creates a new {@code LoginFail} packet.<br>
+	 * This constructor sets the status and the specific error code.
+	 * @param success The success status of the login attempt.
+	 * @param reason The integer code representing why the login failed.
+	 */
 	public LoginFail(int success, int reason)
 	{
 		_success = success;

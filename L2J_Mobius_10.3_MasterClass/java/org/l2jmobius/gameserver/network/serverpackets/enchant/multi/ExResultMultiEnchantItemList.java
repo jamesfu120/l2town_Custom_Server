@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the results of a multi-enchant operation to the client.<br>
+ * It contains a list of items that were processed during the enchantment.<br>
+ * Use {@code ExResultMultiEnchantItemList} to inform the player about successful or failed outcomes.
  * @author Index
  */
 public class ExResultMultiEnchantItemList extends ServerPacket
@@ -47,18 +50,38 @@ public class ExResultMultiEnchantItemList extends ServerPacket
 	private Map<Integer, Integer> _failureEnchant = new HashMap<>();
 	private Map<Integer, ItemHolder> _failureReward = new HashMap<>();
 	
+	/**
+	 * Creates a new packet for multi-enchant results.<br>
+	 * This constructor sets the {@code Player} and an error status.<br>
+	 * The {@code error} parameter should be set to {@code true} if something went wrong.
+	 * @param player The {@code Player} who received the result.
+	 * @param error Whether the operation resulted in an error.
+	 */
 	public ExResultMultiEnchantItemList(Player player, boolean error)
 	{
 		_player = player;
 		_error = error;
 	}
 	
+	/**
+	 * Creates a new packet for multi-enchant results.<br>
+	 * This constructor sets the {@code Player} and the rewards for failed attempts.
+	 * @param player The {@code Player} who performed the action.
+	 * @param failureReward A map containing the items given to players on failure.
+	 */
 	public ExResultMultiEnchantItemList(Player player, Map<Integer, ItemHolder> failureReward)
 	{
 		_player = player;
 		_failureReward = failureReward;
 	}
 	
+	/**
+	 * Creates a new packet for multi-enchant results.<br>
+	 * This constructor sets the player and the enchantment maps.
+	 * @param player The {@code Player} who performed the action.
+	 * @param successEnchant A map containing successful enchantment data.
+	 * @param failureEnchant A map containing failed enchantment data.
+	 */
 	public ExResultMultiEnchantItemList(Player player, Map<Integer, int[]> successEnchant, Map<Integer, Integer> failureEnchant)
 	{
 		_player = player;
@@ -66,6 +89,15 @@ public class ExResultMultiEnchantItemList extends ServerPacket
 		_failureEnchant = failureEnchant;
 	}
 	
+	/**
+	 * Creates a new {@code ExResultMultiEnchantItemList} packet.<br>
+	 * This constructor initializes the data for multiple enchantment results.<br>
+	 * It stores success and failure maps along with the result status.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param successEnchant A map containing successful enchantment details.
+	 * @param failureEnchant A map containing failed enchantment details.
+	 * @param isResult A boolean indicating if this packet represents a final result.
+	 */
 	public ExResultMultiEnchantItemList(Player player, Map<Integer, int[]> successEnchant, Map<Integer, Integer> failureEnchant, boolean isResult)
 	{
 		_player = player;
@@ -94,7 +126,8 @@ public class ExResultMultiEnchantItemList extends ServerPacket
 		buffer.writeByte(1);
 		
 		/* EnchantSuccessItem */
-		if (_failureReward.isEmpty())
+		final boolean successEmpty = _successEnchant.isEmpty();
+		if (successEmpty)
 		{
 			buffer.writeInt(_successEnchant.size());
 			if (!_successEnchant.isEmpty())
@@ -127,9 +160,10 @@ public class ExResultMultiEnchantItemList extends ServerPacket
 		}
 		
 		/* EnchantFailRewardItem */
-		if ((_successEnchant.isEmpty() && (request.getMultiFailItemsCount() != 0)) || (_isResult && (request.getMultiFailItemsCount() != 0)))
+		final int multiFailCount = request.getMultiFailItemsCount();
+		if ((successEmpty && (multiFailCount != 0)) || (_isResult && (multiFailCount != 0)))
 		{
-			buffer.writeInt(request.getMultiFailItemsCount());
+			buffer.writeInt(multiFailCount);
 			_failureReward = request.getMultiEnchantFailItems();
 			for (ItemHolder failure : _failureReward.values())
 			{

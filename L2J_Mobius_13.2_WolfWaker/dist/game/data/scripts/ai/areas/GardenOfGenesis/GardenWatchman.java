@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Garden Watchman AI
+ * This class defines the artificial intelligence behavior for the Garden Watchman.<br>
+ * It handles the specific actions and logic for this NPC within the Garden of Genesis area.
  * @author Gigi
  * @date 2018-08-26 - [12:27:45]
  */
@@ -45,14 +46,25 @@ public class GardenWatchman extends Script
 	private static final SkillHolder HARMFUL_TRAP_1 = new SkillHolder(14075, 1);
 	private static final SkillHolder HARMFUL_TRAP_2 = new SkillHolder(14076, 1);
 	
+	/**
+	 * Initializes the {@code GardenWatchman} script.<br>
+	 * This constructor registers the required spawn IDs and creature see IDs.
+	 */
 	public GardenWatchman()
 	{
 		addSpawnId(GARDEN_WATCHMAN);
 		addCreatureSeeId(GENESIS_TRAP_1, GENESIS_TRAP_2);
 	}
 	
+	/**
+	 * Handles specific timers for the Garden Watchman script.<br>
+	 * This method processes trap spawning and debuff logic based on the provided timer name.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -63,7 +75,7 @@ public class GardenWatchman extends Script
 					npc.doCast(TRAP_SETUP.getSkill());
 					final Npc trap = addSpawn((getRandom(10) < 5) ? GENESIS_TRAP_1 : GENESIS_TRAP_2, npc, true, 90000, false);
 					trap.setDisplayEffect(1);
-					startQuestTimer("SPAWN_TRAP", getRandom(50000, 100000), npc, null);
+					startScriptTimer("SPAWN_TRAP", getRandom(50000, 100000), npc);
 				}
 				break;
 			}
@@ -82,26 +94,41 @@ public class GardenWatchman extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It resets and starts a quest timer for the NPC.<br>
+	 * The timer duration is set to 50000 milliseconds.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		cancelQuestTimer("SPAWN_TRAP", npc, null);
-		startQuestTimer("SPAWN_TRAP", 50000, npc, null);
+		startScriptTimer("SPAWN_TRAP", 50000, npc);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen creature is a {@code Player}.<br>
+	 * If it is a player, it starts a quest timer for a debuff.
+	 * @param npc The {@code Npc} that spotted the creature.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		if (creature.isPlayer())
 		{
-			startQuestTimer("DEBUFF", 3000, npc, null, true);
+			startScriptTimer("DEBUFF", 3000, npc, true);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GardenWatchman} class.<br>
+	 * It initializes a new instance of the {@code GardenWatchman} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GardenWatchman();

@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.item.appearance;
 
 /**
+ * Defines the types of targets that can be affected by an item appearance.<br>
+ * This enum helps determine which entity type receives a specific visual change.
  * @author UnAfraid
  */
 public enum AppearanceTargetType

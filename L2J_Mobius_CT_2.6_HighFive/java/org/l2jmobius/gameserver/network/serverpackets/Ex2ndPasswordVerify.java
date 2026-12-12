@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the verification of a secondary password.<br>
+ * It is sent to the client to confirm that the provided {@code secondPassword} is correct.
  * @author mrTJO
  */
 public class Ex2ndPasswordVerify extends ServerPacket
@@ -32,6 +34,12 @@ public class Ex2ndPasswordVerify extends ServerPacket
 	private final int _wrongTentatives;
 	private final int _mode;
 	
+	/**
+	 * This constructor initializes the {@code Ex2ndPasswordVerify} packet.<br>
+	 * It sets the verification mode and the number of failed attempts.
+	 * @param mode The current password verification mode.
+	 * @param wrongTentatives The total count of incorrect password entries.
+	 */
 	public Ex2ndPasswordVerify(int mode, int wrongTentatives)
 	{
 		_mode = mode;

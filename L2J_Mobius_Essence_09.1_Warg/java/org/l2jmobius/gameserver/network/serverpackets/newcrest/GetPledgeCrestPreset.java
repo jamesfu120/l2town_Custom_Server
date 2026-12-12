@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to request the available pledge crest presets from the server.<br>
+ * It allows the client to retrieve and display a list of saved configurations for the player.
  * @author Serenitty
  */
 public class GetPledgeCrestPreset extends ServerPacket
@@ -33,6 +35,12 @@ public class GetPledgeCrestPreset extends ServerPacket
 	private final int _clanId;
 	private final int _emblemId;
 	
+	/**
+	 * This constructor initializes a new {@code GetPledgeCrestPreset} packet.<br>
+	 * It sets the required IDs for the pledge and the crest.
+	 * @param pledgeId The unique identifier for the pledge.
+	 * @param crestId The unique identifier for the crest.
+	 */
 	public GetPledgeCrestPreset(int pledgeId, int crestId)
 	{
 		_clanId = pledgeId;

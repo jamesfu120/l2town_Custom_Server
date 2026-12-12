@@ -1,5 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="lyonn01_qm2014_02" minZ="-3624" maxZ="-3024">
+				<node x="10900" y="-108040" />
+				<node x="12392" y="-107080" />
+				<node x="12524" y="-106076" />
+				<node x="11524" y="-105636" />
+				<node x="10536" y="-106760" />
+			</territory>
+		</territories>
+		<npc id="20778" count="1" respawnTime="3min" />
+		<npc id="20779" count="1" respawnTime="3min" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="lyonn01_qm2014_03" minZ="-3100" maxZ="-2400">
+				<node x="9688" y="-92960" />
+				<node x="10460" y="-93268" />
+				<node x="11136" y="-90396" />
+				<node x="9608" y="-88708" />
+				<node x="9044" y="-89312" />
+			</territory>
+		</territories>
+		<npc id="20778" count="1" respawnTime="3min" />
+		<npc id="20779" count="2" respawnTime="3min" />
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="schuttgart01_qm2312_0" minZ="-1062" maxZ="-762">
+				<node x="125094" y="-174072" />
+				<node x="125662" y="-174219" />
+				<node x="125684" y="-173852" />
+				<node x="125334" y="-173783" />
+			</territory>
+		</territories>
+		<npc id="27200" count="1" respawnTime="3min" />
+	</spawn>
 	<spawn name="SchuttgartMonsterSpawns">
 		<group>
 			<npc id="27199" x="-16732" y="-79832" z="-3616" heading="0" respawnTime="180sec" />
@@ -136,22 +173,16 @@
 			<npc id="20329" x="22308" y="-119712" z="-3292" heading="28672" respawnTime="68sec" />
 			<npc id="20329" x="22973" y="-119859" z="-3292" heading="1675" respawnTime="68sec" />
 			<npc id="20778" x="10906" y="-108040" z="-3624" heading="0" respawnTime="180sec" />
-			<npc id="20778" x="10805" y="-107506" z="-3624" heading="0" respawnTime="180sec" />
-			<npc id="20779" x="10906" y="-107684" z="-3624" heading="0" respawnTime="180sec" />
 			<npc id="20779" x="11409" y="-107862" z="-3624" heading="0" respawnTime="180sec" />
 			<npc id="27133" x="16156" y="-119917" z="-3196" heading="0" respawnTime="180sec" />
 			<npc id="27041" x="16576" y="-118592" z="-768" heading="0" respawnTime="300sec" />
 			<npc id="20778" x="12064" y="-94809" z="-2744" heading="38503" respawnTime="180sec" />
-			<npc id="20778" x="9660" y="-92734" z="-3100" heading="0" respawnTime="180sec" />
 			<npc id="20778" x="14846" y="-95963" z="-2716" heading="58002" respawnTime="180sec" />
 			<npc id="20778" x="12944" y="-94740" z="-2797" heading="55160" respawnTime="180sec" />
-			<npc id="20779" x="9961" y="-92556" z="-3100" heading="0" respawnTime="180sec" />
-			<npc id="20779" x="10360" y="-90709" z="-2868" heading="19846" respawnTime="180sec" />
 			<npc id="20779" x="13736" y="-92925" z="-2680" heading="6524" respawnTime="180sec" />
 			<npc id="20779" x="11876" y="-93037" z="-2782" heading="58095" respawnTime="180sec" />
 			<npc id="27200" x="125124" y="-174219" z="-1062" heading="0" respawnTime="180sec" />
 			<npc id="27200" x="125526" y="-174219" z="-1062" heading="0" respawnTime="180sec" />
-			<npc id="27200" x="125326" y="-173863" z="-1062" heading="0" respawnTime="180sec" />
 			<npc id="20423" x="140778" y="-170157" z="-1777" heading="32048" respawnTime="34sec" />
 			<npc id="20331" x="136288" y="-173530" z="-1777" heading="50419" respawnTime="34sec" />
 			<npc id="20331" x="137273" y="-174137" z="-1777" heading="31775" respawnTime="34sec" />

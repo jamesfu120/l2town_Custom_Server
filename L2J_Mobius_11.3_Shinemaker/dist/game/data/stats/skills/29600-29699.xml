@@ -217,7 +217,7 @@
 		<mpConsume>100</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>110000</power>
@@ -338,7 +338,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel>
 		<reuseDelay>15000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5000</power>
@@ -370,7 +370,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>6000</power>
@@ -446,6 +446,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="29620" toLevel="1" name="Rush">
 		<!-- Rushes towards the enemy inflicting P. damage. -->
@@ -480,7 +481,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>115</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>KNOCKBACK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5000</power>
@@ -557,7 +558,7 @@
 		<magicLevel>115</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power>
@@ -588,6 +589,7 @@
 		<magicLevel>115</magicLevel>
 		<reuseDelay>45000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />

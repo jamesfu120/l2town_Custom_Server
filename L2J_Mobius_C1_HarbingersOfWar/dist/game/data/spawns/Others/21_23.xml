@@ -1,7 +1,278 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="giran_t21_23_001">
+		<territories>
+			<territory name="giran_t21_23_001" minZ="-3892" maxZ="-2792">
+				<node x="32924" y="163998" />
+				<node x="43224" y="164062" />
+				<node x="35012" y="166042" />
+				<node x="32872" y="164994" />
+			</territory>
+		</territories>
+		<npc id="20066" count="3" respawnTime="95sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20068" count="3" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="3" respawnTime="95sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="giran_t21_23_002">
+		<territories>
+			<territory name="giran_t21_23_002" minZ="-3259" maxZ="-2159">
+				<node x="45372" y="164113" />
+				<node x="50956" y="163993" />
+				<node x="46620" y="166825" />
+				<node x="45032" y="165753" />
+			</territory>
+		</territories>
+		<npc id="20066" count="2" respawnTime="95sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20068" count="3" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="2" respawnTime="95sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="giran_t21_23_003">
+		<territories>
+			<territory name="giran_t21_23_003" minZ="-3816" maxZ="-2816">
+				<node x="33049" y="169229" />
+				<node x="36189" y="171281" />
+				<node x="33861" y="172793" />
+				<node x="33057" y="172437" />
+			</territory>
+		</territories>
+		<npc id="20066" count="1" respawnTime="95sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="2" respawnTime="95sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="giran_t21_23_004">
+		<territories>
+			<territory name="giran_t21_23_004" minZ="-3763" maxZ="-2763">
+				<node x="33061" y="173203" />
+				<node x="37233" y="174315" />
+				<node x="38001" y="175123" />
+				<node x="36377" y="177819" />
+				<node x="33073" y="175715" />
+			</territory>
+		</territories>
+		<npc id="20066" count="3" respawnTime="95sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20068" count="5" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="3" respawnTime="95sec" /> <!-- Glass Jaguar -->
+	</spawn>
+	<spawn name="giran_t21_23_005">
+		<territories>
+			<territory name="giran_t21_23_005" minZ="-3416" maxZ="-2416">
+				<node x="39063" y="168558" />
+				<node x="43195" y="169318" />
+				<node x="41975" y="170338" />
+				<node x="37963" y="169410" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="2" respawnTime="95sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="2" respawnTime="95sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="giran_t21_23_006">
+		<territories>
+			<territory name="giran_t21_23_006" minZ="-3681" maxZ="-2681">
+				<node x="42187" y="170540" />
+				<node x="44703" y="170504" />
+				<node x="46935" y="173540" />
+				<node x="46843" y="175980" />
+				<node x="45171" y="175396" />
+				<node x="42759" y="173120" />
+			</territory>
+		</territories>
+		<npc id="20251" count="5" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="2" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+	</spawn>
+	<spawn name="giran_t21_23_007">
+		<territories>
+			<territory name="giran_t21_23_007" minZ="-3710" maxZ="-2110">
+				<node x="47128" y="175385" />
+				<node x="49920" y="175849" />
+				<node x="48536" y="177613" />
+				<node x="46440" y="178389" />
+				<node x="45100" y="175657" />
+			</territory>
+		</territories>
+		<npc id="20251" count="4" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+	</spawn>
+	<spawn name="giran_t21_23_008">
+		<territories>
+			<territory name="giran_t21_23_008" minZ="-3717" maxZ="-3117">
+				<node x="48664" y="170858" />
+				<node x="51472" y="171194" />
+				<node x="50708" y="172438" />
+				<node x="47096" y="173502" />
+				<node x="46148" y="172530" />
+			</territory>
+		</territories>
+		<npc id="20251" count="3" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="2" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20168" count="3" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t21_23_009">
+		<territories>
+			<territory name="giran_t21_23_009" minZ="-3624" maxZ="-2824">
+				<node x="51831" y="171977" />
+				<node x="53139" y="171741" />
+				<node x="54207" y="172337" />
+				<node x="54223" y="173273" />
+				<node x="52995" y="173393" />
+				<node x="51343" y="172825" />
+			</territory>
+		</territories>
+		<npc id="20251" count="3" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="1" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+	</spawn>
+	<spawn name="giran_t21_23_010">
+		<territories>
+			<territory name="giran_t21_23_010" minZ="-3058" maxZ="-2058">
+				<node x="54786" y="169108" />
+				<node x="58758" y="169812" />
+				<node x="60414" y="172184" />
+				<node x="59710" y="173772" />
+				<node x="57150" y="175748" />
+				<node x="54794" y="171428" />
+			</territory>
+		</territories>
+		<npc id="20251" count="8" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="6" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t21_23_011">
+		<territories>
+			<territory name="giran_t21_23_011" minZ="-3333" maxZ="-2133">
+				<node x="63112" y="165468" />
+				<node x="65276" y="165852" />
+				<node x="65272" y="170256" />
+				<node x="62988" y="171860" />
+				<node x="61688" y="171764" />
+			</territory>
+		</territories>
+		<npc id="20251" count="6" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="2" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="4" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="giran_t21_23_012">
+		<territories>
+			<territory name="giran_t21_23_012" minZ="-2924" maxZ="-2324">
+				<node x="59946" y="174362" />
+				<node x="62066" y="175146" />
+				<node x="63174" y="176486" />
+				<node x="63262" y="178014" />
+				<node x="60926" y="177722" />
+				<node x="58558" y="175958" />
+			</territory>
+		</territories>
+		<npc id="20251" count="4" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="2" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="2" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="3" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="grian_t21_23_013">
+		<territories>
+			<territory name="grian_t21_23_013" minZ="-3246" maxZ="-2446">
+				<node x="55239" y="176934" />
+				<node x="58443" y="176114" />
+				<node x="60879" y="177838" />
+				<node x="59575" y="179354" />
+				<node x="56003" y="181342" />
+			</territory>
+		</territories>
+		<npc id="20251" count="8" respawnTime="95sec" /> <!-- Delu Lizardman -->
+		<npc id="20252" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Scout -->
+		<npc id="20253" count="3" respawnTime="95sec" /> <!-- Delu Lizardman Warrior -->
+		<npc id="20168" count="5" respawnTime="95sec" /> <!-- Silenos -->
+	</spawn>
+	<spawn name="grian_t21_23_014">
+		<territories>
+			<territory name="grian_t21_23_014" minZ="-3679" maxZ="-2579">
+				<node x="33061" y="178311" />
+				<node x="37993" y="182279" />
+				<node x="38049" y="184299" />
+				<node x="33001" y="186667" />
+			</territory>
+		</territories>
+		<npc id="20066" count="4" respawnTime="95sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20068" count="4" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="8" respawnTime="95sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="7" respawnTime="95sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="giran_t21_23_015">
+		<territories>
+			<territory name="giran_t21_23_015" minZ="-3361" maxZ="-2761">
+				<node x="33001" y="186861" />
+				<node x="38093" y="184481" />
+				<node x="37645" y="189277" />
+				<node x="35009" y="190037" />
+				<node x="32993" y="188949" />
+			</territory>
+		</territories>
+		<npc id="20066" count="3" respawnTime="95sec" /> <!-- Ol Mahum Captain -->
+		<npc id="20068" count="3" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20250" count="5" respawnTime="95sec" /> <!-- Glass Jaguar -->
+		<npc id="20251" count="6" respawnTime="95sec" /> <!-- Delu Lizardman -->
+	</spawn>
+	<spawn name="quest_21_23_001">
+		<territories>
+			<territory name="quest_21_23_001" minZ="-3284" maxZ="-2784">
+				<node x="34972" y="174816" />
+				<node x="36672" y="174540" />
+				<node x="37168" y="175460" />
+				<node x="36468" y="176640" />
+				<node x="35144" y="175932" />
+			</territory>
+		</territories>
+		<npc id="27046" count="1" respawnTime="300sec" /> <!-- Sumi -->
+	</spawn>
+	<spawn name="quest_030919_21_23_001">
+		<territories>
+			<territory name="quest_030919_21_23_001" minZ="-2736" maxZ="-2336">
+				<node x="56080" y="179228" />
+				<node x="57616" y="179048" />
+				<node x="57692" y="179788" />
+				<node x="56488" y="180260" />
+			</territory>
+		</territories>
+		<npc id="27093" count="1" respawnTime="180sec" /> <!-- Delu Chief Kalkis -->
+	</spawn>
+	<spawn name="quest_030919_21_23_002">
+		<territories>
+			<territory name="quest_030919_21_23_002" minZ="-3664" maxZ="-3164">
+				<node x="43928" y="171096" />
+				<node x="46960" y="172404" />
+				<node x="46628" y="173876" />
+				<node x="44672" y="174112" />
+				<node x="42944" y="172408" />
+			</territory>
+		</territories>
+		<npc id="20781" count="3" respawnTime="180sec" /> <!-- Delu Lizardman Shaman -->
+	</spawn>
+	<spawn name="quest_030919_21_23_003">
+		<territories>
+			<territory name="quest_030919_21_23_003" minZ="-2976" maxZ="-2276">
+				<node x="56560" y="169164" />
+				<node x="58724" y="170020" />
+				<node x="59264" y="171904" />
+				<node x="57140" y="173784" />
+				<node x="55280" y="171004" />
+			</territory>
+		</territories>
+		<npc id="20781" count="4" respawnTime="180sec" /> <!-- Delu Lizardman Shaman -->
+	</spawn>
+	<spawn name="quest_030919_21_23_004">
+		<territories>
+			<territory name="quest_030919_21_23_004" minZ="-2892" maxZ="-2492">
+				<node x="58692" y="177288" />
+				<node x="59972" y="175288" />
+				<node x="62428" y="176220" />
+				<node x="62304" y="177468" />
+			</territory>
+		</territories>
+		<npc id="20781" count="2" respawnTime="180sec" /> <!-- Delu Lizardman Shaman -->
+	</spawn>
 	<spawn name="21_23">
-		<npc id="30878" x="47984" y="186832" z="-3445" heading="42000" respawnDelay="60" /> <!-- Angelina -->
-		<npc id="30879" x="48564" y="186548" z="-3445" heading="42000" respawnDelay="60" /> <!-- Felton -->
+		<npc id="30878" x="47984" y="186832" z="-3445" heading="42000" respawnTime="60sec" /> <!-- Angelina -->
+		<npc id="30879" x="48564" y="186548" z="-3445" heading="42000" respawnTime="60sec" /> <!-- Felton -->
 	</spawn>
 </list>

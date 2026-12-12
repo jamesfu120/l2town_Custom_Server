@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameShowPlayerState;
 
+/**
+ * Handles the client request to reset the state of a {@code MableGame} instance.<br>
+ * This packet triggers the necessary logic to clear current game data and notify players.
+ */
 public class ExRequestMableGameReset extends ClientPacket
 {
 	@Override

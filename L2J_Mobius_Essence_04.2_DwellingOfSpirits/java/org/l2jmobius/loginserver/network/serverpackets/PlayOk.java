@@ -25,13 +25,9 @@ import org.l2jmobius.loginserver.controller.SessionKey;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * PlayOk packet that authorizes the client to enter the gameserver.<br>
- * Serializes the PlayOk pair required by the protocol.
- * <ul>
- * <li>Opcode 0x07.</li>
- * <li>Writes two PlayOk integers.</li>
- * </ul>
- * author Mobius, BazookaRpm
+ * This packet authorizes the client to enter the gameserver.<br>
+ * It serializes the {@code PlayOk} pair required by the protocol using opcode {@code 0x07}.<br>
+ * The class writes two {@code PlayOk} integers to the buffer.
  */
 public class PlayOk extends LoginServerPacket
 {
@@ -43,8 +39,9 @@ public class PlayOk extends LoginServerPacket
 	private final int _playOkPart2;
 	
 	/**
-	 * Constructs the packet with the PlayOk pair.
-	 * @param sessionKey
+	 * Creates a new {@code PlayOk} packet.<br>
+	 * This method initializes the packet using data from the provided {@code SessionKey}.
+	 * @param sessionKey The {@code SessionKey} containing the required IDs.
 	 */
 	public PlayOk(SessionKey sessionKey)
 	{
@@ -52,11 +49,6 @@ public class PlayOk extends LoginServerPacket
 		_playOkPart2 = sessionKey.getPlayOkID2();
 	}
 	
-	/**
-	 * Writes the PlayOk packet to the client buffer.
-	 * @param client
-	 * @param buffer
-	 */
 	@Override
 	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{

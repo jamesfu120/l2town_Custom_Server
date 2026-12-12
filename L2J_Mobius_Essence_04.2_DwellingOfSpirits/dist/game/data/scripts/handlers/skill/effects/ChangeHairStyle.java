@@ -24,24 +24,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Change Hair Style effect implementation.
+ * This class handles the logic for changing a character's hair style.<br>
+ * It is an implementation of {@code AbstractEffect} used by skills to modify player appearance.
  * @author Zoey76
  */
 public class ChangeHairStyle extends AbstractEffect
 {
 	private final int _value;
 	
+	/**
+	 * This constructor initializes a new {@code ChangeHairStyle} effect.<br>
+	 * It extracts the required value from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public ChangeHairStyle(StatSet params)
 	{
 		_value = params.getInt("value", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the hair style change effect immediately.<br>
+	 * This method updates the appearance of a {@code Player}.<br>
+	 * It broadcasts the new information to other players.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

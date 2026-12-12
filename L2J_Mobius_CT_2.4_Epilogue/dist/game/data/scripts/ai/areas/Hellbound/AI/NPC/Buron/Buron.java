@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Buron AI.
+ * This class defines the artificial intelligence behavior for the {@code Buron} NPC.<br>
+ * It handles the specific logic and actions performed by this entity within the game world.
  * @author DS
  */
 public class Buron extends Script
@@ -35,6 +36,11 @@ public class Buron extends Script
 	private static final int PANTS = 9671;
 	private static final int DARION_BADGE = 9674;
 	
+	/**
+	 * Initializes a new instance of the {@code Buron} class.<br>
+	 * This constructor registers the necessary IDs for NPC interactions.<br>
+	 * It sets up the initial talk and start IDs for the {@code Buron} entity.
+	 */
 	public Buron()
 	{
 		addFirstTalkId(BURON);
@@ -42,6 +48,14 @@ public class Buron extends Script
 		addTalkId(BURON);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Buron} NPC.<br>
+	 * It manages item rewards and dialogue based on player actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The filename of the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,6 +100,13 @@ public class Buron extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to this NPC for the first time.<br>
+	 * The selected file depends on the current level of the {@code HellboundEngine}.
+	 * @param npc The {@code Npc} instance that is being interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

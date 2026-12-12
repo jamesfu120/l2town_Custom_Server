@@ -28,16 +28,16 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Giant of the Restoration Room (924)
  * @URL https://l2wiki.com/Recovered_Giants
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00924_GiantOfTheRestorationRoom extends Quest
 {
@@ -98,6 +98,11 @@ public class Q00924_GiantOfTheRestorationRoom extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.GIANT_TRACKERS) >= 1) && (player.getFactionLevel(Faction.GIANT_TRACKERS) < 3))
 				{
@@ -131,18 +136,33 @@ public class Q00924_GiantOfTheRestorationRoom extends Quest
 			}
 			case "34217-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34217-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34217-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -171,7 +191,7 @@ public class Q00924_GiantOfTheRestorationRoom extends Quest
 							
 							addExpAndSp(player, 14_831_100_000L, 14_831_100);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -199,7 +219,7 @@ public class Q00924_GiantOfTheRestorationRoom extends Quest
 							
 							addExpAndSp(player, 29_662_200_000L, 29_662_200);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -227,7 +247,7 @@ public class Q00924_GiantOfTheRestorationRoom extends Quest
 							
 							addExpAndSp(player, 44_493_300_000L, 44_493_300);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -305,7 +325,7 @@ public class Q00924_GiantOfTheRestorationRoom extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

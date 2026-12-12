@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles effects for skills that have a limited number of uses.<br>
+ * It tracks the remaining charges of a skill and manages their consumption.
  * @author Ofelin
  */
 public class TrackLimitedSkill extends AbstractEffect
@@ -48,10 +50,23 @@ public class TrackLimitedSkill extends AbstractEffect
 	private int limitSigelLevel = 0;
 	private int limitIssLevel = 0;
 	
+	/**
+	 * Creates a new instance of {@code TrackLimitedSkill}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param param The {@code StatSet} used to configure the skill limits.
+	 */
 	public TrackLimitedSkill(StatSet param)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It initializes the tracking for specific skill limits.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} who received the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used to cast the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -60,23 +75,50 @@ public class TrackLimitedSkill extends AbstractEffect
 		trackIssLimit(effector, effected, LIMIT_OF_ISS); // Tracking Iss Limit Debuff
 	}
 	
+	/**
+	 * Handles the logic when a skill effect ends.<br>
+	 * This method updates specific limits based on the {@code Skill} ID.<br>
+	 * It determines which limit to increase by checking the skill type.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill being processed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
-		if ((skill.getId() == BATTLE_RAPSODY) || (skill.getId() == OVERLORDS_DIGNITY))
+		final int skillId = skill.getId();
+		switch (skillId)
 		{
-			increaseLimit(effector, effected, skill, limitIssLevel);
-		}
-		else if ((skill.getId() == PROTECTION_OF_FATE) || (skill.getId() == NINE_AEGIS))
-		{
-			increaseLimit(effector, effected, skill, limitSigelLevel);
-		}
-		else if ((skill.getId() == CELESTIAL_PROTECTION) || (skill.getId() == CELESTIAL_PARTY_PROTECTION))
-		{
-			increaseLimit(effector, effected, skill, limitAeoreLevel);
+			case BATTLE_RAPSODY:
+			case OVERLORDS_DIGNITY:
+			{
+				increaseLimit(effector, effected, skill, limitIssLevel);
+				break;
+			}
+			case PROTECTION_OF_FATE:
+			case NINE_AEGIS:
+			{
+				increaseLimit(effector, effected, skill, limitSigelLevel);
+				break;
+			}
+			case CELESTIAL_PROTECTION:
+			case CELESTIAL_PARTY_PROTECTION:
+			{
+				increaseLimit(effector, effected, skill, limitAeoreLevel);
+				break;
+			}
 		}
 	}
 	
+	/**
+	 * Updates the level of a specific skill and manages related effects.<br>
+	 * This method checks for a debuff on the {@code effected} creature.<br>
+	 * It removes certain protections if the skill level reaches 3.<br>
+	 * Otherwise, it applies the corresponding skill effect based on the current level.
+	 * @param effector The creature casting or initiating the action.
+	 * @param effected The creature receiving the effect or debuff.
+	 * @param limitSkillId The unique identifier of the skill to track.
+	 */
 	private void trackAeoreLimit(Creature effector, Creature effected, int limitSkillId)
 	{
 		limitAeoreLevel = 0;
@@ -100,6 +142,14 @@ public class TrackLimitedSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Tracks the level of a specific Sigel skill on a target.<br>
+	 * It removes certain buffs if the skill reaches level 3.<br>
+	 * Otherwise, it applies the corresponding Sigel effect based on the current level.
+	 * @param effector The creature casting or applying the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param limitSkillId The unique ID of the skill to track.
+	 */
 	private void trackSigelLimit(Creature effector, Creature effected, int limitSkillId)
 	{
 		limitSigelLevel = 0;
@@ -123,6 +173,15 @@ public class TrackLimitedSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Tracks the level of a specific skill to manage limited effects.<br>
+	 * It checks for debuffs on the {@code effected} creature.<br>
+	 * If the skill reaches level {@code 3}, it removes specific buffs.<br>
+	 * Otherwise, it applies the corresponding effect based on the current level.
+	 * @param effector The creature casting or initiating the action.
+	 * @param effected The creature receiving the effects.
+	 * @param limitSkillId The unique identifier of the skill to track.
+	 */
 	private void trackIssLimit(Creature effector, Creature effected, int limitSkillId)
 	{
 		limitIssLevel = 0;
@@ -145,6 +204,15 @@ public class TrackLimitedSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Increases the internal limit level for specific skills.<br>
+	 * This method applies new effects based on the skill type and current level.<br>
+	 * It checks if the {@code limitLevel} is less than {@code 3}.
+	 * @param effector The creature casting the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the increase.
+	 * @param limitLevel The current level of the limit to be incremented.
+	 */
 	private void increaseLimit(Creature effector, Creature effected, Skill skill, int limitLevel)
 	{
 		if (limitLevel < 3)

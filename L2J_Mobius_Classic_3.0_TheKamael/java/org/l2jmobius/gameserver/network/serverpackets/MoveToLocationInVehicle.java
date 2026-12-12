@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client to move a player to a specific {@code Location} while they are inside a vehicle.<br>
+ * It is used to synchronize the position of players who are being transported by other entities.
  * @author Maktakien
  */
 public class MoveToLocationInVehicle extends ServerPacket
@@ -33,9 +35,11 @@ public class MoveToLocationInVehicle extends ServerPacket
 	private final Location _origin;
 	
 	/**
-	 * @param player
-	 * @param destination
-	 * @param origin
+	 * Moves a {@code Player} to a new location while they are inside a vehicle.<br>
+	 * This packet updates the position from an {@code origin} to a {@code destination}.
+	 * @param player The {@code Player} who is currently in the vehicle.
+	 * @param destination The target {@code Location} where the vehicle will move to.
+	 * @param origin The starting {@code Location} of the vehicle.
 	 */
 	public MoveToLocationInVehicle(Player player, Location destination, Location origin)
 	{

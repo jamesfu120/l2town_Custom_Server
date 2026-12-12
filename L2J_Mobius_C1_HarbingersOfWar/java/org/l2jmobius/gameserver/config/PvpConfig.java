@@ -25,7 +25,8 @@ import java.util.Arrays;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the PVP related configurations.
+ * This class handles the loading of all PvP-related configuration settings.<br>
+ * It provides access to various parameters that govern player versus player mechanics.
  * @author Mobius
  */
 public class PvpConfig
@@ -50,7 +51,13 @@ public class PvpConfig
 	public static boolean FLAG_PLAYER_ON_RAID_ATTACK;
 	public static boolean FLAG_PLAYER_ON_CHAMPION_ATTACK;
 	public static boolean FLAG_PLAYER_ON_SUMMON_PET_RAID_CHAMPION_ATTACK;
+	public static boolean SUPPORT_FLAGGED_ALLY_NO_FLAG;
 	
+	/**
+	 * Loads the PVP configuration settings from the file.<br>
+	 * This method populates all static fields in {@code PvpConfig}.<br>
+	 * It reads values for karma, anti-feed, and reputation systems.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PVP_CONFIG_FILE);
@@ -82,5 +89,6 @@ public class PvpConfig
 		FLAG_PLAYER_ON_RAID_ATTACK = config.getBoolean("FlagPlayerOnRaidAttack", true);
 		FLAG_PLAYER_ON_CHAMPION_ATTACK = config.getBoolean("FlagPlayerOnChampionAttack", true);
 		FLAG_PLAYER_ON_SUMMON_PET_RAID_CHAMPION_ATTACK = config.getBoolean("FlagPlayerOnSummonPetRaidChampionAttack", true);
+		SUPPORT_FLAGGED_ALLY_NO_FLAG = config.getBoolean("SupportFlaggedAllyNoFlag", true);
 	}
 }

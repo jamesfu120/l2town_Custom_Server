@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Double Casting effect implementation.
+ * This class handles the {@code DoubleCast} effect logic.<br>
+ * It manages mechanics related to casting skills twice or simultaneously.
  * @author Nik, RootShell
  */
 public class DoubleCast extends AbstractEffect
@@ -49,17 +50,37 @@ public class DoubleCast extends AbstractEffect
 	
 	private final Map<Integer, List<SkillHolder>> _addedToggles;
 	
+	/**
+	 * Creates a new instance of the {@code DoubleCast} effect.<br>
+	 * This constructor initializes the internal state using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public DoubleCast(StatSet params)
 	{
 		_addedToggles = new ConcurrentHashMap<>();
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.DOUBLE_CAST}.
+	 * @return The bitmask of the effect flags as a {@code long}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return EffectFlag.DOUBLE_CAST.getMask();
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effected} creature is a player.<br>
+	 * If it is, it applies specific toggle skills to that player.<br>
+	 * Finally, it calls the super class implementation.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill being used.
+	 * @param item The item used to cast the skill.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -79,6 +100,13 @@ public class DoubleCast extends AbstractEffect
 		super.onStart(effector, effected, skill, item);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes specific skill effects from a player.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} who received the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

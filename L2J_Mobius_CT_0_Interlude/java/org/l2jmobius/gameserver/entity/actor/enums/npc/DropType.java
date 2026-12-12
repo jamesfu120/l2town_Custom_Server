@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.npc;
 
 /**
+ * Defines the different types of loot drops that an {@code NPC} can provide.<br>
+ * This enumeration is used to categorize how items are distributed during combat or interaction.
  * @author Mobius
  */
 public enum DropType

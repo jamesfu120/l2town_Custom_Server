@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 
 /**
- * @version $Revision: 1.1.2.2.2.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to set a specific message for the recipe shop.<br>
+ * This packet allows the client to communicate custom text or information related to recipe shop interactions.
  */
 public class RequestRecipeShopMessageSet extends ClientPacket
 {

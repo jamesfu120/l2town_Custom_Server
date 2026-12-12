@@ -24,9 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SummonRequestHolder;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
-import org.l2jmobius.gameserver.managers.InstanceManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
@@ -36,7 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Call Pc effect implementation.
+ * This class handles the logic for the {@code CallPc} skill effect.<br>
+ * It manages the summoning of a player character to a specific location.
  * @author Adry_85
  */
 public class CallPc extends AbstractEffect
@@ -44,22 +44,40 @@ public class CallPc extends AbstractEffect
 	private final int _itemId;
 	private final int _itemCount;
 	
-	public CallPc(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code CallPc} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts item data from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public CallPc(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_itemId = params.getInt("itemId", 0);
 		_itemCount = params.getInt("itemCount", 0);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when this effect starts.<br>
+	 * It checks if the {@code effected} creature is a player and validates summoning requirements.<br>
+	 * If conditions are met, it may consume items or teleport the target to the {@code effector}.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected == effector)
 		{
@@ -94,7 +112,7 @@ public class CallPc extends AbstractEffect
 				
 				// final ConfirmDlg confirm = new ConfirmDlg(SystemMessageId.S1_WISHES_TO_SUMMON_YOU_FROM_S2_DO_YOU_ACCEPT.getId());
 				// confirm.getSystemMessage().addString(player.getName());
-				// confirm.getSystemMessage().addZoneName(player.getX(), player.getY(), player.getZ());
+				// confirm.addZoneName(player.getX(), player.getY(), player.getZ());
 				// confirm.addTime(30000);
 				// confirm.addRequesterId(player.getObjectId());
 				// target.sendPacket(confirm);
@@ -108,6 +126,14 @@ public class CallPc extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if a target player can be summoned by another player.<br>
+	 * This method validates the status of both players and their current environment.<br>
+	 * It returns {@code false} if any conditions prevent the summon action.
+	 * @param target The player who is being targeted for summoning.
+	 * @param activeChar The player attempting to perform the summon.
+	 * @return {@code true} if the summon is allowed, otherwise {@code false}.
+	 */
 	public static boolean checkSummonTargetStatus(Player target, Player activeChar)
 	{
 		if (target == activeChar)
@@ -115,21 +141,22 @@ public class CallPc extends AbstractEffect
 			return false;
 		}
 		
+		final String targetName = target.getName();
 		if (target.isAlikeDead())
 		{
-			activeChar.sendMessage(target.getName() + " is dead at the moment and cannot be summoned.");
+			activeChar.sendMessage(targetName + " is dead at the moment and cannot be summoned.");
 			return false;
 		}
 		
 		if (target.isInStoreMode())
 		{
-			activeChar.sendMessage(target.getName() + " is currently trading or operating a private store and cannot be summoned.");
+			activeChar.sendMessage(targetName + " is currently trading or operating a private store and cannot be summoned.");
 			return false;
 		}
 		
 		if (target.isRooted() || target.isInCombat())
 		{
-			activeChar.sendMessage(target.getName() + " is engaged in combat and cannot be summoned.");
+			activeChar.sendMessage(targetName + " is engaged in combat and cannot be summoned.");
 			return false;
 		}
 		
@@ -145,22 +172,22 @@ public class CallPc extends AbstractEffect
 			return false;
 		}
 		
-		if (target.inObserverMode())
+		if (target.getObserverMode().isActive())
 		{
-			activeChar.sendMessage(target.getName() + " is in a state which prevents summoning.");
+			activeChar.sendMessage(targetName + " is in a state which prevents summoning.");
 			return false;
 		}
 		
 		if (target.isInsideZone(ZoneId.NO_SUMMON_FRIEND) || target.isInsideZone(ZoneId.JAIL))
 		{
-			activeChar.sendMessage(target.getName() + " is in a state which prevents summoning.");
+			activeChar.sendMessage(targetName + " is in a state which prevents summoning.");
 			return false;
 		}
 		
 		if (activeChar.isInInstance())
 		{
-			final Instance summonerInstance = InstanceManager.getInstance().getInstance(activeChar.getInstanceId());
-			if (!GeneralConfig.ALLOW_SUMMON_IN_INSTANCE || !summonerInstance.isSummonAllowed())
+			final Instance summonerInstance = activeChar.getInstanceWorld();
+			if (!GeneralConfig.ALLOW_SUMMON_IN_INSTANCE || !summonerInstance.isPlayerSummonAllowed())
 			{
 				activeChar.sendPacket(SystemMessageId.YOU_MAY_NOT_SUMMON_FROM_YOUR_CURRENT_LOCATION);
 				return false;

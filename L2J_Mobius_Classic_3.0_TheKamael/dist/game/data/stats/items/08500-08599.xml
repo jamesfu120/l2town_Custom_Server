@@ -11,6 +11,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8544" name="Timora Orc's Head" type="EtcItem">
 		<!-- Severed head of the cowardly Timora Orc who betrayed his own tribe and joined the Ragna Orcs. -->
@@ -22,6 +23,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8545" name="Kasha Spider's Tooth" type="EtcItem">
 		<!-- This crooked spider's tooth was pulled out by hand during close combat. -->
@@ -33,6 +35,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8546" name="Horn of Baar Dre Vanul" type="EtcItem">
 		<!-- This smooth, flawless horn comes from Baar Dre Vanul, who inhabits the Immortal Plateau's Southern Region. -->
@@ -44,6 +47,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="8559" name="Coronet" type="Armor">
 		<!-- A hair accessory worn by a bride at her wedding ceremony. Female only. Takes 2 hair accessory slots. -->

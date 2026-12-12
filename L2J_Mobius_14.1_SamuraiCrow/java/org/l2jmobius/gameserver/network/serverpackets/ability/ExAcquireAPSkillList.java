@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * This packet sends the list of available Active Power skills to the client.<br>
+ * It is used to populate the skill selection interface for the player.
  * @author Atronic
  */
 public class ExAcquireAPSkillList extends ServerPacket
@@ -55,6 +57,12 @@ public class ExAcquireAPSkillList extends ServerPacket
 	private final boolean _enable;
 	private final List<Skill> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new packet containing the list of skills acquired using ability points.<br>
+	 * This method calculates the current costs and checks if the player meets the requirements to enable them.<br>
+	 * It populates the internal skill list based on the {@code Player} data.
+	 * @param player The {@code Player} object used to retrieve skill information and status.
+	 */
 	public ExAcquireAPSkillList(Player player)
 	{
 		_player = player;
@@ -65,10 +73,11 @@ public class ExAcquireAPSkillList extends ServerPacket
 		_remainingAbilityPointsAPresetDual = _abilityPoints - player.getVariables().getInt(PlayerVariables.ABILITY_POINTS_USED_DUAL_CLASS_A, 0);
 		_remainingAbilityPointsBPresetDual = _abilityPoints - player.getVariables().getInt(PlayerVariables.ABILITY_POINTS_USED_DUAL_CLASS_B, 0);
 		
-		_remainingHonorPointsAPresetMain = player.getHonorPoints() - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_MAIN_CLASS_A, 0);
-		_remainingHonorPointsBPresetMain = player.getHonorPoints() - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_MAIN_CLASS_B, 0);
-		_remainingHonorPointsAPresetDual = player.getHonorPoints() - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_DUAL_CLASS_A, 0);
-		_remainingHonorPointsBPresetDual = player.getHonorPoints() - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_DUAL_CLASS_B, 0);
+		final int honorPoints = player.getHonorPoints();
+		_remainingHonorPointsAPresetMain = honorPoints - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_MAIN_CLASS_A, 0);
+		_remainingHonorPointsBPresetMain = honorPoints - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_MAIN_CLASS_B, 0);
+		_remainingHonorPointsAPresetDual = honorPoints - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_DUAL_CLASS_A, 0);
+		_remainingHonorPointsBPresetDual = honorPoints - player.getVariables().getInt(PlayerVariables.HONOR_POINTS_USED_DUAL_CLASS_B, 0);
 		_abilityPreset = player.getAbilityPreset();
 		
 		String learnedSkillsInfo = "";

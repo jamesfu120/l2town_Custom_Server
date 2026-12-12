@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * A Clan's Prestige (510)
+ */
 public class Q00510_AClansPrestige extends Quest
 {
 	// NPC
@@ -41,7 +44,7 @@ public class Q00510_AClansPrestige extends Quest
 	private static final int CLAW = 8767;
 	
 	// Reward
-	private static final int CLAN_POINTS_REWARD = 50; // Quantity of points
+	private static final int CLAN_POINTS_REWARD = 100; // Quantity of points
 	
 	public Q00510_AClansPrestige()
 	{
@@ -62,11 +65,11 @@ public class Q00510_AClansPrestige extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31331-3.htm"))
+		if (event.equals("31331-3.htm") && st.isCreated() && player.isClanLeader() && (player.getClan().getLevel() >= 5))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31331-6.htm"))
+		else if (event.equals("31331-6.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

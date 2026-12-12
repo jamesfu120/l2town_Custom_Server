@@ -90,6 +90,11 @@ public class Q10505_JewelOfValakas extends Quest
 				}
 				case "31540-07.html":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					giveItems(player, EMPTY_CRYSTAL, 1);
 					htmltext = event;

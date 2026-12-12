@@ -20,10 +20,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation of skill mastery rate effects.<br>
+ * It allows for the modification of a character's mastery rate based on specific conditions.<br>
+ * It extends {@code AbstractStatPercentEffect} to apply percentage-based changes.
  * @author Sdw
  */
 public class SkillMasteryRate extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code SkillMasteryRate} effect.<br>
+	 * This constructor initializes the effect using a set of statistics.<br>
+	 * It applies these values to the {@code Stat.SKILL_MASTERY_RATE} stat.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public SkillMasteryRate(StatSet params)
 	{
 		super(params, Stat.SKILL_MASTERY_RATE);

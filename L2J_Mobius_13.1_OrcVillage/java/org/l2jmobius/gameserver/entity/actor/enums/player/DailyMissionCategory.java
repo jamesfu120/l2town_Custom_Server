@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author CostyKiller
+ * Defines the different categories for daily missions available to players.<br>
+ * This enumeration is used to group and organize various types of daily tasks.
+ * @author CostyKiller, Mobius
  */
 public enum DailyMissionCategory
 {
@@ -33,26 +38,43 @@ public enum DailyMissionCategory
 	
 	private final int _clientId;
 	
+	/**
+	 * This is a private constructor for the {@code DailyMissionCategory} enum.<br>
+	 * It initializes the category with a specific client identifier.
+	 * @param clientId The unique ID associated with this mission category.
+	 */
 	private DailyMissionCategory(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code DailyMissionCategory}.<br>
+	 * This ID is used to map categories in the game database.
+	 * @return The integer value of the client ID.
+	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
-	public static DailyMissionCategory valueOf(int clientId)
+	private static final Map<Integer, DailyMissionCategory> BY_CLIENT_ID = new HashMap<>(values().length);
+	static
 	{
 		for (DailyMissionCategory type : values())
 		{
-			if (type.getClientId() == clientId)
-			{
-				return type;
-			}
+			BY_CLIENT_ID.put(type.getClientId(), type);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves a {@code DailyMissionCategory} based on its unique ID.<br>
+	 * This method looks up the category in the internal mapping.
+	 * @param clientId The unique identifier for the mission category.
+	 * @return The corresponding {@code DailyMissionCategory} or null if not found.
+	 */
+	public static DailyMissionCategory valueOf(int clientId)
+	{
+		return BY_CLIENT_ID.get(clientId);
 	}
 }

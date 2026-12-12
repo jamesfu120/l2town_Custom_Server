@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Manages the logic and behavior for the Fairy Invaded Lands area.<br>
+ * This class handles specific script events and NPC interactions within this zone.
  * @author Liamxroy
  * @URL https://l2central.info/essence/articles/540.html?lang=en
  */
@@ -66,6 +68,11 @@ public class FairyInvadedLands extends Script
 	private static boolean LYANSUS_SPAWNED = false;
 	private int[] _spawnHours;
 	
+	/**
+	 * Initializes the {@code FairyInvadedLands} script.<br>
+	 * This constructor registers the required monster IDs for tracking.<br>
+	 * It also generates the initial spawn hours for the area.
+	 */
 	public FairyInvadedLands()
 	{
 		addKillId(LYCARIA, LYANSUS);
@@ -73,8 +80,16 @@ public class FairyInvadedLands extends Script
 		_spawnHours = generateSpawnHours();
 	}
 	
+	/**
+	 * Handles specific script events for the Fairy Invaded Lands area.<br>
+	 * This method manages spawning and despawning logic for Lycaria and Lyansus.<br>
+	 * It also triggers global announcements to all online players.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -99,19 +114,19 @@ public class FairyInvadedLands extends Script
 						LOGGER.info("Fairy Invaded Lands: Spawns Lycaria.");
 						
 						LYCARIA_SPAWN.getGroups().forEach(SpawnGroup::spawnAll);
-						startQuestTimer("announce_lycaria", 1000, null, null);
-						startQuestTimer("despawn_lycaria", 3600000, null, null); // Despawn after 1 hour.
-						startQuestTimer("lycaria_despawned", 3600001, null, null); // Set Available for spawn after 1 hour.
+						startScriptTimer("announce_lycaria", 1000);
+						startScriptTimer("despawn_lycaria", 3600000); // Despawn after 1 hour.
+						startScriptTimer("lycaria_despawned", 3600001); // Set Available for spawn after 1 hour.
 					}
 					
 					if (!LYANSUS_SPAWNED)
 					{
 						LYANSUS_SPAWNED = true;
 						LOGGER.info("Fairy Invaded Lands: Spawns Lyansus.");
-						startQuestTimer("announce_lyansus", 15000, null, null);
+						startScriptTimer("announce_lyansus", 15000);
 						LYANSUS_SPAWN.getGroups().forEach(SpawnGroup::spawnAll);
-						startQuestTimer("despawn_lyansus", 3600000, null, null); // Despawn after 1 hour.
-						startQuestTimer("lyansus_despawned", 3600001, null, null); // Set Available for spawn after 1 hour.
+						startScriptTimer("despawn_lyansus", 3600000); // Despawn after 1 hour.
+						startScriptTimer("lyansus_despawned", 3600001); // Set Available for spawn after 1 hour.
 					}
 				}
 				break;
@@ -141,10 +156,16 @@ public class FairyInvadedLands extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the kill counter and sends a message to the {@code Player}.<br>
+	 * It also handles special rewards for killing specific bosses.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the final blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -152,21 +173,28 @@ public class FairyInvadedLands extends Script
 		killer.sendMessage("Killer count: " + count + " /500");
 		if (count >= 500)
 		{
-			startQuestTimer("spawn", 1000, null, null);
+			startScriptTimer("spawn", 1000);
 		}
 		
-		if (npc.getId() == LYCARIA)
+		final int npcId = npc.getId();
+		if (npcId == LYCARIA)
 		{
 			World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.S1_DEFEATS_GUARDIAN_OF_THE_INVADED_LANDS, 2, 10000, true, killer.getName()));
-			startQuestTimer("despawn_lycaria", 1000, null, null);
+			startScriptTimer("despawn_lycaria", 1000);
 		}
-		else if (npc.getId() == LYANSUS)
+		else if (npcId == LYANSUS)
 		{
 			World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.S1_DEFEATS_GUARDIAN_OF_THE_INVADED_LANDS, 2, 10000, true, killer.getName()));
-			startQuestTimer("despawn_lyansus", 1000, null, null);
+			startScriptTimer("despawn_lyansus", 1000);
 		}
 	}
 	
+	/**
+	 * Generates three random hours for the spawn events.<br>
+	 * Each hour is a random value between {@code 0} and {@code 23}.<br>
+	 * Logs the generated hours to the server console.
+	 * @return an {@code int[]} containing three random hours.
+	 */
 	private int[] generateSpawnHours()
 	{
 		final int[] hours = new int[3];
@@ -177,6 +205,11 @@ public class FairyInvadedLands extends Script
 		return hours;
 	}
 	
+	/**
+	 * Checks if the current time is a valid hour for spawning.<br>
+	 * It compares the current system hour against the allowed hours list.
+	 * @return {@code true} if the current hour matches any value in {@code _spawnHours}, otherwise {@code false}
+	 */
 	private boolean shouldSpawnNow()
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -192,6 +225,11 @@ public class FairyInvadedLands extends Script
 		return false;
 	}
 	
+	/**
+	 * This is the entry point for the {@code FairyInvadedLands} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FairyInvadedLands();

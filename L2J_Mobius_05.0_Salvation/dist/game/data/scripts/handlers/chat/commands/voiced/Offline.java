@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ConfirmDlg;
 
 /**
+ * Handles the {@code /offline} voiced command.<br>
+ * This class manages the logic for players who wish to go offline while maintaining their current status.<br>
+ * It interacts with {@link org.l2jmobius.gameserver.entity.actor.Player} to process the disconnection request.
  * @author Mobius
  */
 public class Offline implements IVoicedCommandHandler
@@ -40,6 +43,15 @@ public class Offline implements IVoicedCommandHandler
 		"offline_trade"
 	};
 	
+	/**
+	 * Handles the execution of voiced commands.<br>
+	 * This method checks if the {@code command} is valid for the current player.<br>
+	 * It manages specific logic for offline trading and crafting.
+	 * @param command The name of the command sent by the player.
+	 * @param player The {@code Player} object who executed the command.
+	 * @param target The target of the command, if applicable.
+	 * @return {@code true} if the command was handled successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String target)
 	{
@@ -65,6 +77,11 @@ public class Offline implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voice commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

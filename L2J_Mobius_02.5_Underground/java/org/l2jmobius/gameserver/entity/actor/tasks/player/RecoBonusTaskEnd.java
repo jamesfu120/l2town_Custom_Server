@@ -20,13 +20,19 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExVoteSystemInfo;
 
 /**
- * Task dedicated to end player's recommendation bonus.
+ * This task handles the completion of a player's recommendation bonus.<br>
+ * It is responsible for ending the active bonus state for the {@code Player}.
  * @author UnAfraid
  */
 public class RecoBonusTaskEnd implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Initializes a new task to end the recommendation bonus.<br>
+	 * This constructor sets the target {@code Player}.
+	 * @param player The {@code Player} who will have their bonus ended.
+	 */
 	public RecoBonusTaskEnd(Player player)
 	{
 		_player = player;

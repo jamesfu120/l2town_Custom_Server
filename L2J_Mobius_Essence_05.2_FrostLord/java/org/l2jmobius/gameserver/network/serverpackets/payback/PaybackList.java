@@ -30,11 +30,22 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This class represents a packet sent to the client containing a list of payback items.<br>
+ * It is used by {@code PaybackManager} to inform players about rewards they have received.
+ */
 public class PaybackList extends ServerPacket
 {
 	private final Player _player;
 	private final int _eventID;
 	
+	/**
+	 * Creates a new {@code PaybackList} packet.<br>
+	 * This packet sends a list of rewards to a specific player.<br>
+	 * It links the reward data to a unique event identifier.
+	 * @param player The {@code Player} who will receive the payback.
+	 * @param EventID The unique identifier for the event.
+	 */
 	public PaybackList(Player player, int EventID)
 	{
 		_player = player;
@@ -55,8 +66,9 @@ public class PaybackList extends ServerPacket
 		buffer.writeInt(manager.getRewards().size());
 		for (int id : manager.getRewards().keySet())
 		{
-			buffer.writeInt(manager.getRewards().get(id).getRewards().size());
-			for (ItemChanceHolder reward : manager.getRewards().get(id).getRewards())
+			final List<ItemChanceHolder> rewardList = manager.getRewards().get(id).getRewards();
+			buffer.writeInt(rewardList.size());
+			for (ItemChanceHolder reward : rewardList)
 			{
 				buffer.writeInt(reward.getId());
 				buffer.writeInt(Math.toIntExact(reward.getCount()));

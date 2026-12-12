@@ -28,12 +28,23 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.TradeItem;
 
+/**
+ * This packet is sent to the client when a player purchases an item from a private store.<br>
+ * It contains the details of the {@code TradeItem} that was successfully bought.
+ */
 public class PrivateStoreListBuy extends ServerPacket
 {
 	private final int _objId;
 	private final long _playerAdena;
 	private final Collection<TradeItem> _items;
 	
+	/**
+	 * Creates a packet to show available items in a private store.<br>
+	 * This method prepares the list of items for the {@code player}.<br>
+	 * It updates the store's inventory and filters items based on what the buyer can carry.
+	 * @param player The player who is viewing the store.
+	 * @param storePlayer The player who owns the private store.
+	 */
 	public PrivateStoreListBuy(Player player, Player storePlayer)
 	{
 		_objId = storePlayer.getObjectId();

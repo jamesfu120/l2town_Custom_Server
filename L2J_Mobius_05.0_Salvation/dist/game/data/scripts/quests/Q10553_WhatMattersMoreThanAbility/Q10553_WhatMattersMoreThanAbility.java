@@ -82,7 +82,7 @@ public final class Q10553_WhatMattersMoreThanAbility extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated())
 		{
 			qs.startQuest();
 			showOnScreenMsg(player, NpcStringId.TALK_TO_HATCHLING_MANAGER_MCCOY, ExShowScreenMessage.TOP_CENTER, 10000, false);

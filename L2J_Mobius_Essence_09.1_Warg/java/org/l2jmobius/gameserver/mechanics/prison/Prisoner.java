@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserDonation;
 
 /**
+ * Represents a player who is currently incarcerated within the prison system.<br>
+ * This class manages the state and actions of a {@code Player} while they are imprisoned.
  * @author Liamxroy
  */
 public class Prisoner
@@ -44,10 +46,22 @@ public class Prisoner
 	private int _currentBail = 0;
 	private int _zoneId = 0;
 	
+	/**
+	 * Creates a new instance of the {@code Prisoner} class.<br>
+	 * This initializes a prisoner with default values.
+	 */
 	public Prisoner()
 	{
 	}
 	
+	/**
+	 * Creates a new {@code Prisoner} instance.<br>
+	 * This constructor initializes the prisoner with their unique ID and location.<br>
+	 * It also sets the initial sentence duration to the provided value.
+	 * @param charId The unique identifier for the character.
+	 * @param zoneId The ID of the prison zone where the character is held.
+	 * @param sentenceTime The total duration of the prisoner's sentence in milliseconds.
+	 */
 	public Prisoner(int charId, int zoneId, long sentenceTime)
 	{
 		_charId = charId;
@@ -58,6 +72,16 @@ public class Prisoner
 		_currentBail = 0;
 	}
 	
+	/**
+	 * Creates a new {@code Prisoner} instance with specific details.<br>
+	 * This constructor initializes the character, zone, and sentence information.<br>
+	 * It also sets the initial bail amount to {@code 0}.
+	 * @param charId The unique identifier for the character.
+	 * @param zoneId The ID of the prison zone.
+	 * @param sentenceTime The total duration of the sentence in milliseconds.
+	 * @param timeSpent The amount of time already served in milliseconds.
+	 * @param bailAmount The initial amount required for bail.
+	 */
 	public Prisoner(int charId, int zoneId, long sentenceTime, long timeSpent, int bailAmount)
 	{
 		_charId = charId;
@@ -68,6 +92,13 @@ public class Prisoner
 		loadBailHolder(zoneId);
 	}
 	
+	/**
+	 * Starts a background timer to track the prisoner's sentence.<br>
+	 * This method updates the time spent every 60 seconds.<br>
+	 * It sends messages to the {@code Player} regarding remaining time.<br>
+	 * The task automatically completes when the sentence time is reached.
+	 * @param player The {@code Player} who is currently serving the sentence.
+	 */
 	public void startSentenceTimer(Player player)
 	{
 		sentenceTask = ThreadPool.scheduleAtFixedRate(() ->
@@ -91,12 +122,21 @@ public class Prisoner
 		}, 60000, 60000);
 	}
 	
+	/**
+	 * Stops the active sentence timer for this prisoner.<br>
+	 * This method cancels the {@code ScheduledFuture} task.<br>
+	 * It also sets the {@code sentenceTask} to {@code null}.
+	 */
 	public void stopSentenceTimer()
 	{
 		sentenceTask.cancel(true);
 		sentenceTask = null;
 	}
 	
+	/**
+	 * Finishes the current sentence for the prisoner.<br>
+	 * This method cancels any active {@code ScheduledFuture} task associated with the sentence.
+	 */
 	public void endSentence()
 	{
 		if (sentenceTask != null)
@@ -105,26 +145,51 @@ public class Prisoner
 		}
 	}
 	
+	/**
+	 * Retrieves the total duration of the prisoner's sentence.<br>
+	 * This value represents the full time assigned to the prisoner.
+	 * @return The total sentence time as a {@code long}.
+	 */
 	public long getSentenceTime()
 	{
 		return _sentenceTime;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the prison zone.<br>
+	 * This value identifies where the prisoner is currently held.
+	 * @return The {@code int} ID of the zone.
+	 */
 	public int getZoneId()
 	{
 		return _zoneId;
 	}
 	
+	/**
+	 * Retrieves the total time a prisoner has spent in prison.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The amount of time spent in prison.
+	 */
 	public long getTimeSpent()
 	{
 		return _timeSpent;
 	}
 	
+	/**
+	 * Calculates the remaining time for the prisoner's sentence.<br>
+	 * The result is returned in seconds.
+	 * @return The number of seconds left until the sentence ends.
+	 */
 	public long getTimeLeft()
 	{
 		return (_sentenceTime - _timeSpent) / 1000;
 	}
 	
+	/**
+	 * Loads the bail holder and donation bail holder based on a zone ID.<br>
+	 * This method sets the correct {@code ItemHolder} objects from {@code PrisonConfig}.
+	 * @param id The zone identifier used to determine which bail holders to load.
+	 */
 	private void loadBailHolder(int id)
 	{
 		switch (id)
@@ -150,6 +215,13 @@ public class Prisoner
 		}
 	}
 	
+	/**
+	 * Allows a player to request freedom from prison by donating an item.<br>
+	 * This method checks if the required donation item exists in the {@code _donationBailHolder}.<br>
+	 * If successful, it processes the prisoner's freedom and sends a success packet.<br>
+	 * If the item is missing, it sends a failure packet to the player.
+	 * @param player The {@code Player} attempting to request freedom.
+	 */
 	public void requestFreedomByDonation(Player player)
 	{
 		if ((_donationBailHolder == null) || !player.destroyItemByItemId(ItemProcessType.FEE, _donationBailHolder.getId(), _donationBailHolder.getCount(), player, true)) // Null before any sentence.
@@ -163,6 +235,12 @@ public class Prisoner
 		}
 	}
 	
+	/**
+	 * Handles the logic for releasing a prisoner from their sentence.<br>
+	 * This method updates the player's reputation and teleports them to the release location.<br>
+	 * It also clears the prisoner's data and removes them from the active list.
+	 * @param fromTimer Indicates if the freedom was granted by the completion of a timer.
+	 */
 	public void processFreedom(boolean fromTimer)
 	{
 		Player player = World.getPlayer(_charId);
@@ -184,16 +262,32 @@ public class Prisoner
 		}
 	}
 	
+	/**
+	 * Retrieves the current bail amount for the prisoner.<br>
+	 * This value represents the total amount of currency currently held as bail.
+	 * @return The current bail amount as an {@code int}.
+	 */
 	public int getCurrentBail()
 	{
 		return _currentBail;
 	}
 	
+	/**
+	 * Updates the amount of bail currently held by the prisoner.<br>
+	 * This method sets the {@code _currentBail} field to a new value.
+	 * @param currentBail The new bail amount to set.
+	 */
 	public void setCurrentBail(int currentBail)
 	{
 		_currentBail = currentBail;
 	}
 	
+	/**
+	 * Increases the current bail amount for the prisoner.<br>
+	 * This method checks if the new total meets the requirements for release.<br>
+	 * If the conditions are met, it triggers the freedom process.
+	 * @param amount The amount to add to the current bail.
+	 */
 	public void increaseCurrentBail(int amount)
 	{
 		_currentBail += amount;
@@ -204,21 +298,41 @@ public class Prisoner
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code ItemHolder} associated with the prisoner's bail.<br>
+	 * This object contains the items used to secure the prisoner's release.
+	 * @return the {@code ItemHolder} for the bail, or {@code null} if none exists.
+	 */
 	public ItemHolder getBailHolder()
 	{
 		return _bailHolder;
 	}
 	
+	/**
+	 * Sets the {@code ItemHolder} for the prisoner's bail.<br>
+	 * This updates the internal reference to the bail item holder.
+	 * @param bailHolder The {@code ItemHolder} to set as the bail holder.
+	 */
 	public void setBailHolder(ItemHolder bailHolder)
 	{
 		_bailHolder = bailHolder;
 	}
 	
+	/**
+	 * Retrieves the holder for items donated as bail.<br>
+	 * This returns the {@code ItemHolder} associated with donations.
+	 * @return the {@code ItemHolder} for donation bail, or {@code null} if none exists.
+	 */
 	public ItemHolder getDonationBailHolder()
 	{
 		return _donationBailHolder;
 	}
 	
+	/**
+	 * Sets the holder for the donation bail.<br>
+	 * This method updates the {@code _donationBailHolder} field.
+	 * @param donationBailHolder The {@code ItemHolder} to be set.
+	 */
 	public void setDonationBailHolder(ItemHolder donationBailHolder)
 	{
 		_donationBailHolder = donationBailHolder;

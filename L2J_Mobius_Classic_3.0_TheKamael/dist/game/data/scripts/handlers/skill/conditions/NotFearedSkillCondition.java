@@ -28,14 +28,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target creature is not currently affected by a fear status.<br>
+ * This condition returns {@code true} only when the entity is free from fear.
  * @author Mobius
  */
 public class NotFearedSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code NotFearedSkillCondition} instance.<br>
+	 * This condition checks if the target is not affected by fear.<br>
+	 * It uses the provided statistics to determine the requirements.
+	 * @param params The {@code StatSet} containing the necessary parameters for this condition.
+	 */
 	public NotFearedSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the skill can be used on a specific target.<br>
+	 * The target must be a {@code Creature}.<br>
+	 * The target must not have the {@code FEAR} effect.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

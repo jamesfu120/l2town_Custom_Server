@@ -98,7 +98,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 				}
 				case "30069-13.html":
 				{
-					if (qs.isCond(9))
+					if (qs.isCond(6))
 					{
 						rewardItems(player, RITRON_RECIPE, 1);
 						qs.exitQuest(true, true);
@@ -130,14 +130,12 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 				{
 					case 1:
 					case 2:
-					case 3:
-					case 4:
 					{
 						if ((getQuestItemsCount(talker, ANTIDOTE) >= 2) && (getQuestItemsCount(talker, RITRON_FRUIT) >= 4) && (getQuestItemsCount(talker, MOON_FLOWER) >= 20) && (getQuestItemsCount(talker, LEECH_FLUIDS) >= 10))
 						{
 							takeItems(talker, ANTIDOTE, 2);
 							takeItems(talker, -1, RITRON_FRUIT, MOON_FLOWER, LEECH_FLUIDS);
-							qs.setCond(5, true);
+							qs.setCond(3, true);
 							htmltext = "30069-08.html";
 						}
 						else
@@ -146,42 +144,37 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 						}
 						break;
 					}
+					case 3:
+					{
+						qs.setCond(4, true);
+						htmltext = "30069-09.html";
+						break;
+					}
+					case 4:
+					{
+						qs.setCond(5, true);
+						htmltext = "30069-10.html";
+						break;
+					}
 					case 5:
 					{
 						qs.setCond(6, true);
-						htmltext = "30069-09.html";
+						htmltext = "30069-11.html";
 						break;
 					}
 					case 6:
 					{
-						qs.setCond(7, true);
-						htmltext = "30069-10.html";
-						break;
-					}
-					case 7:
-					{
-						qs.setCond(8, true);
-						htmltext = "30069-11.html";
-						break;
-					}
-					case 8:
-					{
+						// The dish comes out right just over half the time, and only then is the recipe on offer.
 						rewardItems(talker, RITRON_DESSERT, 1);
 						if (getRandom(100) < 56)
+						{
+							htmltext = "30069-12.html";
+						}
+						else
 						{
 							htmltext = "30069-15.html";
 							qs.exitQuest(true, true);
 						}
-						else
-						{
-							qs.setCond(9, true);
-							htmltext = "30069-12.html";
-						}
-						break;
-					}
-					case 9:
-					{
-						htmltext = "30069-12.html";
 						break;
 					}
 				}
@@ -201,20 +194,26 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if ((qs != null) && (qs.getCond() < 4))
+		if ((qs == null) || !qs.isCond(1))
 		{
-			final ItemChanceHolder item = MONSTER_CHANCES.get(npc.getId());
-			if (giveItemRandomly(qs.getPlayer(), npc, item.getId(), 1, item.getCount(), item.getChance(), false))
-			{
-				if ((getQuestItemsCount(killer, RITRON_FRUIT) >= 3) && (getQuestItemsCount(killer, MOON_FLOWER) >= 20) && (getQuestItemsCount(killer, LEECH_FLUIDS) >= 10))
-				{
-					qs.setCond(qs.getCond() + 1, true);
-				}
-				else
-				{
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
+			return;
+		}
+		
+		final Player rewarded = qs.getPlayer();
+		final ItemChanceHolder item = MONSTER_CHANCES.get(npc.getId());
+		final int itemId = item.getId();
+		if (!giveItemRandomly(rewarded, npc, itemId, 1, item.getCount(), item.getChance(), false))
+		{
+			return;
+		}
+		
+		if ((getQuestItemsCount(rewarded, RITRON_FRUIT) >= 4) && (getQuestItemsCount(rewarded, MOON_FLOWER) >= 20) && (getQuestItemsCount(rewarded, LEECH_FLUIDS) >= 10))
+		{
+			qs.setCond(2, true);
+		}
+		else
+		{
+			playSound(rewarded, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

@@ -46,9 +46,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Queen Ant grand boss AI handler.<br>
- * Controls boss lifecycle, minion healing, raid curse and nest constraints.
- * @author BazookaRpm
+ * This class handles the artificial intelligence for the {@code QueenAnt} grand boss.<br>
+ * It manages the boss lifecycle, minion healing mechanics, raid curses, and nest constraints.
+ * @author BazookaRpm, Mobius
  */
 public class QueenAnt extends Script
 {
@@ -94,18 +94,19 @@ public class QueenAnt extends Script
 	private static final String EVENT_ACTION = "action";
 	private static final String EVENT_QUEEN_UNLOCK = "queen_unlock";
 	private static final String EVENT_DISTANCE_CHECK = "DISTANCE_CHECK";
+	private static final String EVENT_GUARD_CHECK = "GUARD_CHECK";
 	
 	// Timers and behavior thresholds.
 	private static final int HEAL_INTERVAL_MILLIS = 1000;
 	private static final int ACTION_INTERVAL_MILLIS = 10000;
 	private static final int DISTANCE_CHECK_INTERVAL_MILLIS = 5000;
+	private static final int GUARD_CHECK_INTERVAL_MILLIS = 10000;
 	private static final int RAID_CURSE_LEVEL_DIFFERENCE = 8;
 	private static final int RAID_CURSE_CAST_TIME_MILLIS = 300;
 	
 	// Respawn related constants.
 	private static final long MILLIS_PER_HOUR = 3600000L;
-	private static final int ROYAL_RESPAWN_BASE_SECONDS = 280;
-	private static final int ROYAL_RESPAWN_VARIATION_SECONDS = 40;
+	private static final int ROYAL_RESPAWN_SECONDS = 360;
 	private static final int NURSE_RESPAWN_DELAY_MILLIS = 10000;
 	
 	// Skill holders.
@@ -131,7 +132,9 @@ public class QueenAnt extends Script
 	private final Set<Monster> _activeNurses = ConcurrentHashMap.newKeySet();
 	
 	/**
-	 * Initializes Queen Ant AI and restores boss state from the database.
+	 * Private constructor for the {@code QueenAnt} class.<br>
+	 * This constructor initializes the boss state and handles spawning logic.<br>
+	 * It checks if the boss is alive or needs to be respawned based on its status.
 	 */
 	private QueenAnt()
 	{
@@ -152,7 +155,7 @@ public class QueenAnt extends Script
 			final long remainingDelay = respawnTime - System.currentTimeMillis();
 			if (remainingDelay > 0)
 			{
-				startQuestTimer(EVENT_QUEEN_UNLOCK, remainingDelay, null, null);
+				startScriptTimer(EVENT_QUEEN_UNLOCK, remainingDelay);
 			}
 			else
 			{
@@ -184,46 +187,14 @@ public class QueenAnt extends Script
 	}
 	
 	/**
-	 * Spawns the boss, teleports players out of the nest and starts periodic tasks.
-	 * @param boss the queen boss instance.
-	 */
-	private void spawnBoss(GrandBoss boss)
-	{
-		GrandBossManager.getInstance().addBoss(boss);
-		
-		if (_queenNestZone != null)
-		{
-			final int initialRoll = getRandom(100);
-			if (initialRoll < 33)
-			{
-				_queenNestZone.movePlayersTo(TELEPORT_LOCATION_ONE);
-			}
-			else if (getRandom(100) < 50)
-			{
-				_queenNestZone.movePlayersTo(TELEPORT_LOCATION_TWO);
-			}
-			else
-			{
-				_queenNestZone.movePlayersTo(TELEPORT_LOCATION_THREE);
-			}
-		}
-		
-		GrandBossManager.getInstance().addBoss(boss);
-		
-		startQuestTimer(EVENT_ACTION, ACTION_INTERVAL_MILLIS, boss, null, true);
-		startQuestTimer(EVENT_HEAL, HEAL_INTERVAL_MILLIS, null, null, true);
-		
-		boss.broadcastPacket(new PlaySound(1, SOUND_SPAWN, 1, boss.getObjectId(), boss.getX(), boss.getY(), boss.getZ()));
-		
-		_queenInstance = boss;
-		_larvaInstance = addSpawn(LARVA_ID, LARVA_SPAWN_X, LARVA_SPAWN_Y, LARVA_SPAWN_Z, getRandom(360), false, 0).asMonster();
-	}
-	
-	/**
-	 * Handles scheduled events such as healing, social actions, respawn and distance checks.
+	 * Handles specific events for the Queen Ant boss logic.<br>
+	 * This method processes healing actions, social behaviors, and distance checks.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} instance involved in the timer.
 	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -241,13 +212,14 @@ public class QueenAnt extends Script
 					
 					final boolean nurseNotCasting = nurse.getAI().getIntention() != Intention.CAST;
 					
-					if (larvaNeedsHeal)
+					// The queen comes first, her nurses only tend the larva when she is at full health.
+					if (queenNeedsHeal && (nurse.getLeader() != _larvaInstance))
 					{
-						if ((nurse.getTarget() != _larvaInstance) || nurseNotCasting)
+						if ((_queenInstance != null) && ((nurse.getTarget() != _queenInstance) || nurseNotCasting))
 						{
-							nurse.setTarget(_larvaInstance);
+							nurse.setTarget(_queenInstance);
 							
-							final Skill healSkill = getRandomBoolean() ? NURSE_HEAL_SKILL_ONE.getSkill() : NURSE_HEAL_SKILL_TWO.getSkill();
+							final Skill healSkill = NURSE_HEAL_SKILL_ONE.getSkill();
 							if (healSkill != null)
 							{
 								nurse.useMagic(healSkill);
@@ -256,18 +228,13 @@ public class QueenAnt extends Script
 						continue;
 					}
 					
-					if (queenNeedsHeal)
+					if (larvaNeedsHeal)
 					{
-						if (nurse.getLeader() == _larvaInstance)
+						if ((nurse.getTarget() != _larvaInstance) || nurseNotCasting)
 						{
-							continue;
-						}
-						
-						if ((_queenInstance != null) && ((nurse.getTarget() != _queenInstance) || nurseNotCasting))
-						{
-							nurse.setTarget(_queenInstance);
+							nurse.setTarget(_larvaInstance);
 							
-							final Skill healSkill = NURSE_HEAL_SKILL_ONE.getSkill();
+							final Skill healSkill = getRandomBoolean() ? NURSE_HEAL_SKILL_ONE.getSkill() : NURSE_HEAL_SKILL_TWO.getSkill();
 							if (healSkill != null)
 							{
 								nurse.useMagic(healSkill);
@@ -309,7 +276,7 @@ public class QueenAnt extends Script
 			{
 				if ((_queenInstance == null) || _queenInstance.isDead())
 				{
-					cancelQuestTimers(EVENT_DISTANCE_CHECK);
+					cancelScriptTimers(EVENT_DISTANCE_CHECK);
 				}
 				else if ((_queenNestZone != null) && !_queenNestZone.isInsideZone(_queenInstance))
 				{
@@ -318,13 +285,67 @@ public class QueenAnt extends Script
 				}
 				break;
 			}
+			case EVENT_GUARD_CHECK:
+			{
+				if ((npc == null) || npc.isDead())
+				{
+					cancelScriptTimer(EVENT_GUARD_CHECK, npc);
+				}
+				else if ((_queenNestZone != null) && !_queenNestZone.isInsideZone(npc) && (npc.getSpawn() != null))
+				{
+					// A Guard Ant that left the nest returns to its spawn point and forgets its targets.
+					npc.asMonster().clearAggroList();
+					npc.teleToLocation(npc.getSpawn(), false);
+				}
+				break;
+			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
 	/**
-	 * Applies initial configuration when an NPC of this script spawns.
+	 * Initializes and spawns a new {@code GrandBoss} instance.<br>
+	 * This method registers the boss with the manager and sets up initial script timers.<br>
+	 * It also handles player teleportation logic and spawns the initial larva.
+	 * @param boss The {@code GrandBoss} entity to be spawned.
+	 */
+	private void spawnBoss(GrandBoss boss)
+	{
+		GrandBossManager.getInstance().addBoss(boss);
+		
+		if (_queenNestZone != null)
+		{
+			final int initialRoll = getRandom(100);
+			if (initialRoll < 33)
+			{
+				_queenNestZone.movePlayersTo(TELEPORT_LOCATION_ONE);
+			}
+			else if (getRandom(100) < 50)
+			{
+				_queenNestZone.movePlayersTo(TELEPORT_LOCATION_TWO);
+			}
+			else
+			{
+				_queenNestZone.movePlayersTo(TELEPORT_LOCATION_THREE);
+			}
+		}
+		
+		GrandBossManager.getInstance().addBoss(boss);
+		
+		startScriptTimer(EVENT_ACTION, ACTION_INTERVAL_MILLIS, boss, true);
+		startScriptTimer(EVENT_HEAL, HEAL_INTERVAL_MILLIS, true);
+		
+		boss.broadcastPacket(new PlaySound(1, SOUND_SPAWN, 1, boss.getObjectId(), boss.getX(), boss.getY(), boss.getZ()));
+		
+		_queenInstance = boss;
+		_larvaInstance = addSpawn(LARVA_ID, LARVA_SPAWN_X, LARVA_SPAWN_Y, LARVA_SPAWN_Z, getRandom(360), false, 0).asMonster();
+	}
+	
+	/**
+	 * Handles the initial setup for an {@code Npc} when it enters the world.<br>
+	 * This method configures specific behaviors based on the NPC's unique ID.<br>
+	 * It sets properties like immobilization, undying status, and raid minion flags.<br>
+	 * It also triggers minion spawning or timer initialization for specific boss types.
+	 * @param npc The {@code Npc} instance that was just spawned.
 	 */
 	@Override
 	public void onSpawn(Npc npc)
@@ -348,27 +369,43 @@ public class QueenAnt extends Script
 				break;
 			}
 			case ROYAL_ID:
-			case GUARD_ID:
 			{
 				monster.setIsRaidMinion(true);
 				break;
 			}
+			case GUARD_ID:
+			{
+				monster.setIsRaidMinion(true);
+				startScriptTimer(EVENT_GUARD_CHECK, GUARD_CHECK_INTERVAL_MILLIS, npc, true);
+				break;
+			}
 			case QUEEN_ANT_ID:
 			{
-				cancelQuestTimer(EVENT_DISTANCE_CHECK, npc, null);
-				startQuestTimer(EVENT_DISTANCE_CHECK, DISTANCE_CHECK_INTERVAL_MILLIS, npc, null, true);
+				startScriptTimer(EVENT_DISTANCE_CHECK, DISTANCE_CHECK_INTERVAL_MILLIS, npc, true);
 				break;
 			}
 		}
 	}
 	
 	/**
-	 * Handles faction calls, typically healing requests from allied NPCs.
+	 * Handles logic when an {@code Npc} receives a faction call.<br>
+	 * This method checks if the caller needs healing and triggers a skill if applicable.
+	 * @param npc The {@code Npc} receiving the call.
+	 * @param caller The {@code Npc} making the call.
+	 * @param attacker The {@code Player} who initiated the attack.
+	 * @param isSummon A boolean indicating if the action was a summon.
 	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
 	{
 		if ((caller == null) || (npc == null))
+		{
+			return;
+		}
+		
+		// Nurses only tend the queen and her larva.
+		final int callerId = caller.getId();
+		if ((callerId != QUEEN_ANT_ID) && (callerId != LARVA_ID))
 		{
 			return;
 		}
@@ -386,7 +423,12 @@ public class QueenAnt extends Script
 	}
 	
 	/**
-	 * Handles raid curse logic when a player or summon enters aggro range.
+	 * Handles logic when an entity enters the {@code Npc} aggro range.<br>
+	 * This method checks if a raid curse should be applied based on level differences.<br>
+	 * It also handles specific logic for mages and summoned pets.
+	 * @param npc The {@code Npc} that is being attacked.
+	 * @param player The {@code Player} who triggered the aggro.
+	 * @param isSummon A boolean indicating if the attacker is a summon.
 	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
@@ -447,7 +489,12 @@ public class QueenAnt extends Script
 	}
 	
 	/**
-	 * Handles kill events for Queen Ant and her minions.
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * This method manages respawn timers and cleans up active instances for specific boss entities.<br>
+	 * It also handles minion death logic for royal and nurse types.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was a summon.
 	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
@@ -465,9 +512,9 @@ public class QueenAnt extends Script
 			final long nextRespawnTime = System.currentTimeMillis() + respawnDelay;
 			LOGGER.info("Queen Ant will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer(EVENT_QUEEN_UNLOCK, respawnDelay, null, null);
-			cancelQuestTimer(EVENT_ACTION, npc, null);
-			cancelQuestTimer(EVENT_HEAL, null, null);
+			startScriptTimer(EVENT_QUEEN_UNLOCK, respawnDelay);
+			cancelScriptTimer(EVENT_ACTION, npc);
+			cancelScriptTimer(EVENT_HEAL);
 			
 			final StatSet bossInfo = GrandBossManager.getInstance().getStatSet(QUEEN_ANT_ID);
 			bossInfo.set(VAR_RESPAWN_TIME, nextRespawnTime);
@@ -483,17 +530,18 @@ public class QueenAnt extends Script
 			_larvaInstance = null;
 			_queenInstance = null;
 			
-			cancelQuestTimers(EVENT_DISTANCE_CHECK);
+			cancelScriptTimers(EVENT_DISTANCE_CHECK);
 		}
 		else if ((_queenInstance != null) && !_queenInstance.isAlikeDead())
 		{
 			if (npcId == ROYAL_ID)
 			{
 				final Monster royal = npc.asMonster();
-				if (royal.getLeader() != null)
+				final Monster leader = royal.getLeader();
+				if (leader != null)
 				{
-					int respawnDelay = (ROYAL_RESPAWN_BASE_SECONDS + getRandom(ROYAL_RESPAWN_VARIATION_SECONDS)) * 1000;
-					royal.getLeader().getMinionList().onMinionDie(royal, respawnDelay);
+					int respawnDelay = ROYAL_RESPAWN_SECONDS * 1000;
+					leader.getMinionList().onMinionDie(royal, respawnDelay);
 				}
 			}
 			else if (npcId == NURSE_ID)
@@ -501,14 +549,20 @@ public class QueenAnt extends Script
 				final Monster nurse = npc.asMonster();
 				_activeNurses.remove(nurse);
 				
-				if (nurse.getLeader() != null)
+				final Monster leader = nurse.getLeader();
+				if (leader != null)
 				{
-					nurse.getLeader().getMinionList().onMinionDie(nurse, NURSE_RESPAWN_DELAY_MILLIS);
+					leader.getMinionList().onMinionDie(nurse, NURSE_RESPAWN_DELAY_MILLIS);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code QueenAnt} class.<br>
+	 * It initializes a new instance of the boss AI handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new QueenAnt();

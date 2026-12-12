@@ -1,279 +1,119 @@
 <?php
-error_reporting(0);
-include 'includes/config.php';
-
-if(empty($_SESSION['account']))
+require 'includes/config.php';
+header('Cache-Control: no-store');
+if (empty($_SESSION['account']))
 {
-	header('Location: index.php');
+	header('Location: index.php?view=login');
+	exit;
 }
 
-$error = "";
-	if(isset($_POST['changePassword'])) 
+require 'includes/account-menu.php';
+$view = $_GET['view'] ?? 'overview';
+if (!is_string($view) || !isset(ACCOUNT_VIEWS[$view]))
+{
+	$view = 'overview';
+}
+
+$_SESSION['accountCsrf'] ??= bin2hex(random_bytes(32));
+$message = '';
+$profile = null;
+$characters = null;
+try
+{
+	$db = new mysqli($server_host, $db_user_name, $db_user_password, $db_database);
+	$db->set_charset('utf8mb4');
+	$query = $db->prepare('SELECT login, password, email, lastactive, created_time, lastIP, accessLevel FROM accounts WHERE login = ?');
+	$query->bind_param('s', $_SESSION['account']);
+	$query->execute();
+	$profile = $query->get_result()->fetch_assoc();
+	if (!$profile || !hash_equals($profile['password'], $_SESSION['password'] ?? ''))
 	{
-		$conn = new mysqli($server_host, $db_user_name, $db_user_password, $db_database);
-		// Check connection
-		if (mysqli_connect_errno())
-		{
-			$error = "Can't Connect to MySQL <h5>". mysqli_connect_error()."</h5>";
-			echo "Failed to connect to MySQL: " . mysqli_connect_error();
-			exit();
-		}
-		  
-		$account = mysqli_real_escape_string($conn, $_SESSION['account']);
-		$password = base64_encode(sha1($_POST['password'], true));
-		$passwordOld = base64_encode(sha1($_POST['passwordOld'], true));
-		
-		if($_POST['password']!=$_POST['passwordVerify']){
-			$error .= "Password does not match.<br>"; 
-		}
-		if(mb_strlen($_POST['passwordOld'])<4 || mb_strlen($_POST['passwordOld'])>16){
-			$error .= "Old Password length must be 4 to 16 characters long.";
-		}	
-			
-		if(mb_strlen($_POST['password'])<4 || mb_strlen($_POST['password'])>16){
-			$error .= "Password length must be 4 to 16 characters long.";
-		}	
-		if($password == '')
-			$error = 'Enter password';
-		
-		if($passwordOld == '')
-			$error = 'Enter old password';
-		
-		$sql = "SELECT * FROM `accounts` WHERE `login`='".$account."'";
-		$result = $conn->query($sql);
-
-			if ($result->num_rows > 0) {
-				while($row = $result->fetch_assoc()) 
-				{
-					
-					if ($passwordOld == $row['password']) 
-						{
-							$error = "";
-						}
-					else
-						{
-							$error = 'Incorrect Old password';
-						}
-				}
-			} 
-			else 
-			{
-				$error = 'Something went wrong [1]';
-			}
-		if(empty($error)){
-			$sqlupdate = "UPDATE `accounts` SET `password`='".$password."' WHERE (`login`='".$account."')";
-			if ($conn->query($sqlupdate) === TRUE) {
-				$error = "Password Successfuly Updated";
-				$_SESSION['password'] = $password;
-				header( "refresh:2;url=dashboard.php" );
-			} 
-			else {
-				$error = "Something went wrong [2]";
-			}
-		}
-		
-		$conn->close();
+		session_destroy();
+		header('Location: index.php?view=login');
+		exit;
 	}
+
+	if ($view !== 'security')
+	{
+		$query = $db->prepare('SELECT char_name, level, online, onlinetime, pvpkills, pkkills FROM characters WHERE account_name = ? ORDER BY level DESC, char_name');
+		$query->bind_param('s', $profile['login']);
+		$query->execute();
+		$characters = $query->get_result()->fetch_all(MYSQLI_ASSOC);
+	}
+	elseif (isset($_POST['changePassword']))
+	{
+		$password = $_POST['password'] ?? '';
+		$old = $_POST['passwordOld'] ?? '';
+		if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['accountCsrf'], $_POST['csrf']))
+		{
+			http_response_code(403);
+			$message = 'Reload the page and try again.';
+		}
+		elseif (!is_string($old) || !hash_equals($profile['password'], base64_encode(sha1($old, true))))
+		{
+			$message = 'The current password is incorrect.';
+		}
+		elseif (!is_string($password) || mb_strlen($password) < 4 || mb_strlen($password) > 16 || $password !== ($_POST['passwordVerify'] ?? null))
+		{
+			$message = 'Enter the same new password twice, using 4 to 16 characters.';
+		}
+		elseif ($old === $password)
+		{
+			$message = 'Choose a different password.';
+		}
+		else
+		{
+			$hash = base64_encode(sha1($password, true));
+			$query = $db->prepare('UPDATE accounts SET password = ? WHERE login = ? AND BINARY password = ?');
+			$query->bind_param('sss', $hash, $profile['login'], $profile['password']);
+			$query->execute();
+			if ($query->affected_rows === 1)
+			{
+				$_SESSION['password'] = $hash;
+				session_regenerate_id(true);
+				$message = 'Password updated.';
+			}
+			else
+			{
+				$message = 'Your account changed. Sign in again.';
+			}
+		}
+	}
+}
+catch (mysqli_sql_exception $exception)
+{
+	error_log('Account dashboard: ' . $exception->getMessage());
+	$message = 'Account data is temporarily unavailable. Please try again.';
+}
+
+$page = 'dashboard';
+require 'includes/town-header.php';
 ?>
-
-<!DOCTYPE html>
-
-<html lang="en">
-<head>
-	<meta content="text/html; charset=utf-8" http-equiv="content-type">
-	<meta charset="utf-8">
-	<meta content="IE=edge" http-equiv="X-UA-Compatible">
-	<meta content="" name="description">
-	<meta content="" name="keywords">
-	<script src="js/jquery.min.js" type="text/javascript">
-	</script>
-
-	<title>Mobius Underground - Dashboard</title>
-	<link href="css/style.css" rel="stylesheet">
-	<link href="images/loader.png" rel="icon" type="image/png">
-	<script src='https://www.google.com/recaptcha/api.js'>
-	</script>
-	<link href='https://fonts.googleapis.com/css?family=Lato:300,400,500' rel='stylesheet' type='text/css'>
-	<script src="js/bootstrap.min.js">
-	</script>
-	<meta content="width=device-width, initial-scale=1, maximum-scale=1" name="viewport">
-	<script language="javascript">
-	                   $(document).ready(function(){
-
-
-	                    $('#changePassword').submit(function() {
-	                      
-	                    if($('#password').val() != $('#passwordVerify').val()){
-	                       alert("Please re-enter confirm password");
-	                       $('#passwordVerify').val('');
-	                       $('#passwordVerify').focus();
-	                       return false;
-	                    }
-
-	                        function clear_form()
-	                        {
-	                           $("#password").val('');
-							   $("#passwordOld").val('');
-	                           $("#passwordVerify").val('');
-	                        }
-	                   });
-	                });
-	</script>
-</head>
-
-<body>
-	<div id="preloader">
-		<div id="preloader-image">
-		</div>
-	</div>
-
-
-	<div class="p-anim">
-	</div>
-	<video playsinline autoplay muted loop id="bgvid">
-		<source src="media/bg.webm" type="video/webm">
-		<source src="media/bg.mp4" type="video/mp4">
-	</video>
-
-	<header>
-		<div class="container">
-			<div class="header-left">
-			</div>
-
-			<div class="header-right">
-				<div class="logo">
-				</div>
-
-
-				<div class="menu">
-					<a href="index.php">MAIN</a> <a href="download.php">DOWNLOAD</a> <a href="#">DONATE</a> <a href="<?php echo $forum;?>">FORUM</a>
-				</div>
-				<br>
-				<div class="entercp">
-					Welcome <?php echo $_SESSION['account']; ?>  <a href="logout.php">X</a>
-				</div>
-
-				<div class="statuses">
-					<div align="left" class="info">
-						<div class="message">
-						<?php
-						// Create connection
-						$conn = new mysqli($server_host, $db_user_name, $db_user_password, $db_database);
-						// Check connection
-						if ($conn->connect_error) {
-							die("Connection failed: " . $conn->connect_error);
-						} 
-						$account = mysqli_real_escape_string($conn, $_SESSION['account']);
-						$sql = "SELECT * FROM `accounts` WHERE `login`='".$account."'";
-						$result = $conn->query($sql);
-
-						if ($result->num_rows > 0) {
-							// output data of each row
-							while($row = $result->fetch_assoc()) {
-								$mil = $row["lastactive"];
-								$seconds = $mil / 1000;
-								$date =  date("d/m/Y H:i:s", $seconds);
-								echo "	<p>Last Login: " . $date. "</p>
-										<p>Email: " . $row["email"]. "</p>
-										<p>Created : " . $row["created_time"]. "</p>
-										<p>Last IP : " . $row["lastIP"]. "</p>";
-							}
-						} else {
-							echo "0 results";
-						}
-						$conn->close();
-						?>
-						</div>
-					</div>
-					<br>
-					<div class="register">
-						<a data-target="#modalChangePassword" data-toggle="modal" type="button">Change Password</a>
-					</div>
-					<div class="register">
-						<a href="logout.php" type="button">Logout</a>
-					</div>
-					<div class="messages">
-							<h4><font color="#FFFFFF"><?php
-								echo (!empty($error)?"<label><strong>".$error."</strong></label>":'');
-								?></font>
-							</h4>
-						</div>
-				</div>
-			</div>
-		</div>
-	</header>
-	<div class="modal fade" id="modalChangePassword" role="dialog">
-		<div class="container">
-			<br>
-			<!-- Modal content-->
-
-
-			<div class="form">
-				<div class="modal-body">
-					<div class="modal-header">
-						<button class="close" data-dismiss="modal" type="button">&times;</button>
-
-						<h4 class="modal-title">Change Password</h4>
-					</div>
-
-
-					<div>
-						<form id="changePassword" method="post">
-							<div class="form-group">
-								<input class="form-control" data-error="Old Password is required." id="passwordOld" name="passwordOld" placeholder="Please enter your Old Password" required="required" type="password" value="<?php if(isset($_POST['passwordOld'])) echo $_POST['passwordOld'] ?>">
-
-								<div class="help-block with-errors">
-								</div>
-							</div>
-						
-
-							<div class="form-group">
-								<input class="form-control" data-error="Password is required." id="password" name="password" placeholder="Please enter your New Password" required="required" type="password" value="<?php if(isset($_POST['password'])) echo $_POST['password'] ?>">
-
-								<div class="help-block with-errors">
-								</div>
-							</div>
-
-
-							<div class="form-group">
-								<input class="form-control" data-error="Verify Password is required." id="passwordVerify" name="passwordVerify" placeholder="Please re-enter your New Password" required="required" type="password" value="<?php if(isset($_POST['password'])) echo $_POST['password'] ?>">
-
-								<div class="help-block with-errors">
-								</div>
-							</div>
-							<input class="form-btn btn" id="submit" name="changePassword" type="submit" value="Change Password">
-						</form>
-						
-					</div>
-
-
-					<div class="modal-footer">
-						<div class="messages">
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
-	<div class="footer">
-		<a href="http://l2jmobius.org"><img alt="" src="images/l2jmobius.png" title=""></a>
-	</div>
-	<script>
-	               var url = 'dashboard.php';
-	</script> 
-	<script src="js/jquery.cookie.min.js">
-	</script> 
-	<script src="js/scripts.js">
-	</script> 
-	<script src="js/validator.js">
-	</script> 
-	<script src="js/register.js">
-	</script>
-<!--[if lt IE 9]>
-<script src="//oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-<script src="//oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-<![endif]-->
-</body>
-</html>
+<main class="interior realm-guide"><div class="account-layout">
+<?php accountMenu($view, $profile && (int) $profile['accessLevel'] === ($dashboardEditAccessLevel ?? $newsAdminLevel ?? 100)); ?>
+<section class="panel account-panel"><p class="kicker">PLAYER ACCOUNT</p><h1><?= ACCOUNT_VIEWS[$view] ?></h1>
+<?php if ($message !== ''): ?><p role="status"><?= htmlspecialchars($message) ?></p><?php endif; ?>
+<?php if ($profile && $view === 'overview'): ?>
+<?php if ($characters !== null): ?>
+<dl class="account-totals"><div><dt>Characters</dt><dd><?= count($characters) ?></dd></div><div><dt>Highest level</dt><dd><?= (int) ($characters[0]['level'] ?? 0) ?: '&mdash;' ?></dd></div><div><dt>Total playtime</dt><dd><?= intdiv((int) array_sum(array_column($characters, 'onlinetime')), 3600) ?>h</dd></div></dl>
+<p><a class="textlink" href="dashboard.php?view=characters">View character roster &rarr;</a></p>
+<?php endif; ?>
+<h2>Account details</h2><dl class="rules">
+<?php foreach (['Email' => $profile['email'], 'Created' => $profile['created_time'], 'Last game login (UTC)' => $profile['lastactive'] ? gmdate('Y-m-d H:i', intdiv((int) $profile['lastactive'], 1000)) : 'No login recorded', 'Last IP' => $profile['lastIP']] as $label => $value): ?>
+<div><dt><?= $label ?></dt><dd><?= htmlspecialchars($value ?: 'Not recorded') ?></dd></div>
+<?php endforeach; ?></dl>
+<?php elseif ($view === 'characters' && $characters !== null): ?>
+<?php if (!$characters): ?><p>This account has no characters yet. Create your first character in the game.</p><a class="textlink" href="download.php">Get the game client</a><?php endif; ?>
+<?php foreach ($characters as $character): ?>
+<article class="roster-entry"><header><h2><?= htmlspecialchars($character['char_name']) ?></h2><span><?= (int) $character['online'] ? 'Online' : 'Offline' ?></span></header>
+<p>Level <?= (int) $character['level'] ?> &middot; <?= intdiv((int) $character['onlinetime'], 3600) ?>h <?= intdiv((int) $character['onlinetime'] % 3600, 60) ?>m played</p>
+<p>PvP kills <b><?= (int) $character['pvpkills'] ?></b> &middot; PK kills <b><?= (int) $character['pkkills'] ?></b></p></article>
+<?php endforeach; ?>
+<?php elseif ($profile && $view === 'security'): ?>
+<h2>Change password</h2><form method="post"><input type="hidden" name="csrf" value="<?= $_SESSION['accountCsrf'] ?>">
+<label>Current password<input type="password" name="passwordOld" autocomplete="current-password" required></label>
+<label>New password<input type="password" name="password" minlength="4" maxlength="16" autocomplete="new-password" required></label>
+<label>Confirm new password<input type="password" name="passwordVerify" autocomplete="new-password" required></label>
+<button class="button primary" name="changePassword">Change password</button></form>
+<?php endif; ?></section></div></main>
+<?php require 'includes/town-footer.php'; ?>

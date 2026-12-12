@@ -27,14 +27,30 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the skill can be cast based on specific "Op Sweeper" requirements.<br>
+ * This condition validates whether the target and caster meet the necessary criteria for this unique skill.
  * @author Zoey76
  */
 public class OpSweeperSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpSweeperSkillCondition} instance.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public OpSweeperSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use the specified {@code skill} on a {@code target}.<br>
+	 * This method validates conditions for sweeping corpses.<br>
+	 * It ensures the target is spoiled and that the player has enough inventory space.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

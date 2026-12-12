@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectEnchantNormalSkill;
 
 /**
+ * Handles the client request to apply a dye effect using a normal skill.<br>
+ * This packet processes the logic for enchanting an {@code Item} with specific visual effects.
  * @author CostyKiller, Mobius
  */
 public class RequestDyeEffectEnchantNormalSkill extends ClientPacket

@@ -24,11 +24,22 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
 
+/**
+ * Represents the freight container associated with a {@code Player}.<br>
+ * This class manages items stored in the player's cargo space.<br>
+ * It extends {@code ItemContainer} to provide specific functionality for player-owned goods.
+ */
 public class PlayerFreight extends ItemContainer
 {
 	private final Player _owner;
 	private final int _ownerId;
 	
+	/**
+	 * Creates a new {@code PlayerFreight} instance.<br>
+	 * This constructor initializes the freight with a specific owner ID.<br>
+	 * It also calls the {@code restore()} method to load existing data.
+	 * @param objectId The unique identifier of the player who owns this freight.
+	 */
 	public PlayerFreight(int objectId)
 	{
 		_owner = null;
@@ -36,42 +47,77 @@ public class PlayerFreight extends ItemContainer
 		restore();
 	}
 	
+	/**
+	 * Creates a new {@code PlayerFreight} instance for a specific player.<br>
+	 * This constructor sets the owner and their unique object ID.
+	 * @param owner The {@code Player} who owns this freight container.
+	 */
 	public PlayerFreight(Player owner)
 	{
 		_owner = owner;
 		_ownerId = owner.getObjectId();
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the owner.<br>
+	 * This ID belongs to the {@code Player} who owns this freight.
+	 * @return The {@code int} ID of the owner.
+	 */
 	@Override
 	public int getOwnerId()
 	{
 		return _ownerId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this freight.<br>
+	 * This method returns the owner associated with the container.
+	 * @return the {@code Player} owner of this freight.
+	 */
 	@Override
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Returns the default location for this freight container.<br>
+	 * This method always returns the {@code ItemLocation.FREIGHT} value.
+	 * @return the base {@code ItemLocation} of the freight.
+	 */
 	@Override
 	public ItemLocation getBaseLocation()
 	{
 		return ItemLocation.FREIGHT;
 	}
 	
+	/**
+	 * Returns the display name of this freight container.<br>
+	 * The value returned is always {@code "Freight"}.
+	 * @return The name of the freight.
+	 */
 	@Override
 	public String getName()
 	{
 		return "Freight";
 	}
 	
+	/**
+	 * Checks if adding more items will exceed the maximum allowed capacity.<br>
+	 * It compares the current size plus the new {@code slots} against a configuration limit.
+	 * @param slots The number of additional slots to check.
+	 * @return {@code true} if the total fits within the limit, otherwise {@code false}.
+	 */
 	@Override
 	public boolean validateCapacity(long slots)
 	{
 		return ((getSize() + slots) <= PlayerConfig.ALT_FREIGHT_SLOTS);
 	}
 	
+	/**
+	 * Recalculates the total weight of all items in this container.<br>
+	 * This method updates the internal weight value based on current contents.
+	 */
 	@Override
 	public void refreshWeight()
 	{

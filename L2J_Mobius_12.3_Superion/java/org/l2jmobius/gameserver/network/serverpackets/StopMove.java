@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to instruct a {@code Creature} to stop moving.<br>
+ * It is used by the server to synchronize movement states and prevent continuous walking.
+ */
 public class StopMove extends ServerPacket
 {
 	private final int _objectId;
@@ -33,17 +37,24 @@ public class StopMove extends ServerPacket
 	private final int _z;
 	private final int _heading;
 	
+	/**
+	 * This constructor creates a {@code StopMove} packet for a specific entity.<br>
+	 * It extracts the position and orientation data from the provided {@code Creature}.
+	 * @param creature The {@code Creature} whose movement should be stopped.
+	 */
 	public StopMove(Creature creature)
 	{
 		this(creature.getObjectId(), creature.getX(), creature.getY(), creature.getZ(), creature.getHeading());
 	}
 	
 	/**
-	 * @param objectId
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @param heading
+	 * This constructor initializes a {@code StopMove} packet.<br>
+	 * It sets the position and orientation for an object to stop moving.
+	 * @param objectId The unique identifier of the object.
+	 * @param x The X coordinate of the object.
+	 * @param y The Y coordinate of the object.
+	 * @param z The Z coordinate of the object.
+	 * @param heading The rotation angle of the object.
 	 */
 	public StopMove(int objectId, int x, int y, int z, int heading)
 	{

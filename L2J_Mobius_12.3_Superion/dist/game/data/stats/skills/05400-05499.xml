@@ -31,7 +31,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="FlyAway">
 				<radius>300</radius>
@@ -249,17 +249,14 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -280,17 +277,14 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -325,17 +319,14 @@
 		<effects>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -381,6 +372,7 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -457,7 +449,7 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -528,7 +520,7 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -720,6 +712,7 @@
 		<magicLevel>40</magicLevel>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>8000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="5432" toLevel="2" name="Weapon Supply">
 		<icon>icon.skill0000</icon>
@@ -892,23 +885,23 @@
 		<mpConsume>
 			<value level="1">20</value>
 			<value level="2">35</value>
-			<value level="3">54</value>
-			<value level="4">74</value>
+			<value level="3">53</value>
+			<value level="4">73</value>
 			<value level="5">96</value>
-			<value level="6">118</value>
+			<value level="6">117</value>
 			<value level="7">136</value>
-			<value level="8">146</value>
+			<value level="8">145</value>
 			<value level="9">151</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">5</value>
 			<value level="2">9</value>
-			<value level="3">13</value>
-			<value level="4">18</value>
+			<value level="3">14</value>
+			<value level="4">19</value>
 			<value level="5">24</value>
-			<value level="6">29</value>
+			<value level="6">30</value>
 			<value level="7">34</value>
-			<value level="8">36</value>
+			<value level="8">37</value>
 			<value level="9">38</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -953,23 +946,23 @@
 		<mpConsume>
 			<value level="1">20</value>
 			<value level="2">35</value>
-			<value level="3">54</value>
-			<value level="4">74</value>
+			<value level="3">53</value>
+			<value level="4">73</value>
 			<value level="5">96</value>
-			<value level="6">118</value>
+			<value level="6">117</value>
 			<value level="7">136</value>
-			<value level="8">146</value>
+			<value level="8">145</value>
 			<value level="9">151</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">5</value>
 			<value level="2">9</value>
-			<value level="3">13</value>
-			<value level="4">18</value>
+			<value level="3">14</value>
+			<value level="4">19</value>
 			<value level="5">24</value>
-			<value level="6">29</value>
+			<value level="6">30</value>
 			<value level="7">34</value>
-			<value level="8">36</value>
+			<value level="8">37</value>
 			<value level="9">38</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -1082,6 +1075,7 @@
 			<value level="4">71</value>
 		</mpConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
 				<amount>-23</amount>
@@ -1120,7 +1114,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>11000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -1312,7 +1306,7 @@
 			<value level="6">72</value>
 			<value level="7">74</value>
 		</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1402,6 +1396,7 @@
 			<value level="7">74</value>
 		</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1615,7 +1610,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5460" toLevel="1" name="Fear">
 		<!-- The target runs away in fear. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1635,7 +1630,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>99</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="5461" toLevel="12" name="Power Shot">
 		<icon>icon.skill0000</icon>
@@ -1906,7 +1901,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<TURN_STONE>10</TURN_STONE>
+				<PETRIFICATION>10</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>
@@ -2238,7 +2233,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>2616</power>
@@ -2294,6 +2289,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>2319</power>

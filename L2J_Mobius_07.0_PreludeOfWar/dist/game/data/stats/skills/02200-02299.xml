@@ -1975,7 +1975,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>30000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -2521,6 +2521,15 @@
 			<value level="3">70</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_FIRE,2</value>
+					<value level="2">ARMOR_FIRE,3</value>
+					<value level="3">ARMOR_FIRE,4</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2255" toLevel="3" name="Water Crystal">
 		<icon>icon.skill0000</icon>
@@ -2538,6 +2547,15 @@
 			<value level="3">70</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_WATER,2</value>
+					<value level="2">ARMOR_WATER,3</value>
+					<value level="3">ARMOR_WATER,4</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2256" toLevel="3" name="Wind Crystal">
 		<icon>icon.skill0000</icon>
@@ -2555,6 +2573,15 @@
 			<value level="3">70</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_WIND,2</value>
+					<value level="2">ARMOR_WIND,3</value>
+					<value level="3">ARMOR_WIND,4</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2257" toLevel="3" name="Earth Crystal">
 		<icon>icon.skill0000</icon>
@@ -2572,6 +2599,15 @@
 			<value level="3">70</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_EARTH,2</value>
+					<value level="2">ARMOR_EARTH,3</value>
+					<value level="3">ARMOR_EARTH,4</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2258" toLevel="3" name="Dark Shard">
 		<icon>icon.skill0000</icon>
@@ -2589,6 +2625,15 @@
 			<value level="3">70</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_UNHOLY,2</value>
+					<value level="2">ARMOR_UNHOLY,3</value>
+					<value level="3">ARMOR_UNHOLY,4</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2259" toLevel="3" name="Holy Crystal">
 		<icon>icon.skill0000</icon>
@@ -2606,6 +2651,15 @@
 			<value level="3">70</value>
 		</magicLevel>
 		<reuseDelay>10000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_HOLY,2</value>
+					<value level="2">ARMOR_HOLY,3</value>
+					<value level="3">ARMOR_HOLY,4</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2260" toLevel="1" name="Key of Enigma">
 		<icon>icon.skill0000</icon>

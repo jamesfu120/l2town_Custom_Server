@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if the target is within a specific range for an enchanted skill.<br>
+ * This condition validates the distance between the caster and the {@code WorldObject} or {@code Creature}.
+ */
 public class OpEnchantRangeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for skills that require specific stats.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics required to use the skill.
+	 */
 	public OpEnchantRangeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates all requirements for the skill execution.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the effect.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

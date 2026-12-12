@@ -20,10 +20,12 @@
  */
 package quests.Q10432_ChasingVarangka;
 
-import org.l2jmobius.gameserver.data.enums.CategoryType;
+import java.util.HashSet;
+import java.util.Set;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -33,7 +35,7 @@ import quests.Q10431_TheSealOfPunishmentDenOfEvil.Q10431_TheSealOfPunishmentDenO
 /**
  * Chasing Varangka (10432)
  * @URL https://l2wiki.com/Chasing_Varangka
- * @author Gigi
+ * @author Gigi, Trevor The Third
  */
 public class Q10432_ChasingVarangka extends Quest
 {
@@ -42,12 +44,36 @@ public class Q10432_ChasingVarangka extends Quest
 	private static final int JOKEL = 33868;
 	private static final int DARK_SHAMAN_VARANGKA = 18808;
 	
+	// Items
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
+	
 	// Misc
 	private static final int MIN_LEVEL = 81;
 	private static final int MAX_LEVEL = 84;
+	private static final Set<Integer> TRACKING_EVIL_CATEGORY = new HashSet<>();
+	static
+	{
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.DUELIST.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.PHOENIX_KNIGHT.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.HELL_KNIGHT.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.ADVENTURER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.EVA_TEMPLAR.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.SWORD_MUSE.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.WIND_RIDER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.SHILLIEN_TEMPLAR.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.SPECTRAL_DANCER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.GHOST_HUNTER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.GRAND_KHAVATARI.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.DOOMBRINGER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.MALE_SOUL_HOUND.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.FEMALE_SOUL_HOUND.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.JUDICATOR.getId());
+	}
 	
 	// Rewards
-	private static final int EAS = 960;
+	private static final int EXP_REWARD = 14120400;
+	private static final int SP_REWARD = 3388;
+	private static final int GUILD_COINS_REWARD = 30;
 	
 	public Q10432_ChasingVarangka()
 	{
@@ -55,10 +81,9 @@ public class Q10432_ChasingVarangka extends Quest
 		addStartNpc(CHAIREN);
 		addTalkId(CHAIREN, JOKEL);
 		addKillId(DARK_SHAMAN_VARANGKA);
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "32655-00.htm");
-		addCondNotRace(Race.ERTHEIA, "noErtheia.html");
-		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "32655-00.htm");
-		addCondCompletedQuest(Q10431_TheSealOfPunishmentDenOfEvil.class.getSimpleName(), "32655-00.htm");
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "conditions.htm");
+		addCondStart(p -> TRACKING_EVIL_CATEGORY.contains(p.getPlayerClass().getId()), "conditions.htm");
+		addCondCompletedQuest(Q10431_TheSealOfPunishmentDenOfEvil.class.getSimpleName(), "conditions.htm");
 	}
 	
 	@Override
@@ -82,26 +107,23 @@ public class Q10432_ChasingVarangka extends Quest
 			}
 			case "32655-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "reward_9546":
-			case "reward_9547":
-			case "reward_9548":
-			case "reward_9549":
-			case "reward_9550":
-			case "reward_9551":
+			case "33868-03.html":
 			{
 				if (qs.isCond(2))
 				{
-					final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
-					giveItems(player, stoneId, 15);
-					giveItems(player, EAS, 2);
-					giveStoryQuestReward(player, 30);
-					addExpAndSp(player, 14120400, 3388);
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
-					htmltext = "33868-03.html";
+					htmltext = event;
 				}
 				break;
 			}

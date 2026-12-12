@@ -16,22 +16,33 @@
  */
 package org.l2jmobius.loginserver.network.serverpackets;
 
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.loginserver.enums.AccountKickedReason;
+import org.l2jmobius.loginserver.network.LoginClient;
 
-public class AccountKicked extends AbstractServerPacket
+/**
+ * This packet is sent to the client when an account has been kicked from the login server.<br>
+ * It contains the specific {@code AccountKickedReason} for the disconnection.
+ * @author KenM
+ */
+public class AccountKicked extends LoginServerPacket
 {
-	public static int REASON_ILLEGAL_USE = 0x01;
-	public static int REASON_GENERAL_VIOLATION = 0x08;
+	private final AccountKickedReason _reason;
 	
-	public AccountKicked(int reason)
+	/**
+	 * Creates a new {@code AccountKicked} packet.<br>
+	 * This packet informs the user why they were disconnected.
+	 * @param reason The specific {@code AccountKickedReason} for the kick.
+	 */
+	public AccountKicked(AccountKickedReason reason)
 	{
-		writeByte(0x02);
-		writeInt(reason);
+		_reason = reason;
 	}
 	
 	@Override
-	public byte[] getContent()
+	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{
-		return getBytes();
+		buffer.writeByte(0x02);
+		buffer.writeInt(_reason.getCode());
 	}
 }

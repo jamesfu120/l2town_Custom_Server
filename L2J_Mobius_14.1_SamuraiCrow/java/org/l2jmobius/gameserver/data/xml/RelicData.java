@@ -54,6 +54,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and management of relic data from XML files.<br>
+ * It parses configuration settings to define various relic properties and attributes.
  * @author CostyKiller, Brado
  */
 public class RelicData implements IXmlReader
@@ -76,6 +78,11 @@ public class RelicData implements IXmlReader
 	private static int GUARANTEED_COMPOUND_MAX_POINTS = 220;
 	private static int GUARANTEED_COMPOUND_POINTS_PER_ATTEMPT = 20;
 	
+	/**
+	 * Initializes a new instance of the {@code RelicData} class.<br>
+	 * This constructor checks if the relic system is enabled in the configuration.<br>
+	 * If enabled, it automatically calls the {@code load()} method to populate data.
+	 */
 	protected RelicData()
 	{
 		if (RelicSystemConfig.RELIC_SYSTEM_ENABLED)
@@ -84,6 +91,11 @@ public class RelicData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Loads the relic data from the configuration files.<br>
+	 * This method clears existing data and parses the XML file if enabled.<br>
+	 * It logs the total number of relics loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -118,6 +130,12 @@ public class RelicData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the relic data.<br>
+	 * It reads all entries from the XML file and stores them in a map.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -276,37 +294,35 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Populates the {@code GRADE_RELICS}, {@code GRADE_COMMON_RELICS} and {@code GRADE_SHINING_RELICS} maps with relic data grouped by grade and type.
+	 * Populates the internal maps with relics grouped by their grade.<br>
+	 * This method categorizes every {@code RelicDataHolder} into common and shining sets.<br>
+	 * It ensures that all relics are indexed correctly for easy retrieval.
 	 */
 	private void generateGradeRelics()
 	{
 		for (RelicDataHolder holder : RELICS.values())
 		{
+			final RelicGrade holderGrade = holder.getGrade();
 			// All relics by grade
-			Set<RelicDataHolder> existingSet = GRADE_RELICS.get(holder.getGrade());
-			if (existingSet == null)
-			{
-				existingSet = new HashSet<>();
-				GRADE_RELICS.put(holder.getGrade(), existingSet);
-			}
-			existingSet.add(holder);
+			GRADE_RELICS.computeIfAbsent(holderGrade, _ -> new HashSet<>()).add(holder);
 			
 			// Split by type
 			if (holder.isShining())
 			{
-				GRADE_SHINING_RELICS.computeIfAbsent(holder.getGrade(), _ -> new HashSet<>()).add(holder);
+				GRADE_SHINING_RELICS.computeIfAbsent(holderGrade, _ -> new HashSet<>()).add(holder);
 			}
 			else
 			{
-				GRADE_COMMON_RELICS.computeIfAbsent(holder.getGrade(), _ -> new HashSet<>()).add(holder);
+				GRADE_COMMON_RELICS.computeIfAbsent(holderGrade, _ -> new HashSet<>()).add(holder);
 			}
 		}
 	}
 	
 	/**
-	 * Retrieves all relics of the specified grade.
-	 * @param grade the grade of the relics to retrieve
-	 * @return a collection of {@code RelicDataHolder} objects of the specified grade, or {@code null} if no relics exist for that grade
+	 * Retrieves a collection of relics based on the specified grade.<br>
+	 * This method looks up the data for all relics associated with a {@code RelicGrade}.
+	 * @param grade The {@code RelicGrade} to filter by.
+	 * @return A {@code Collection} of {@code RelicDataHolder} objects matching the grade.
 	 */
 	public Collection<RelicDataHolder> getRelicsByGrade(RelicGrade grade)
 	{
@@ -314,9 +330,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves only COMMON-type relics of the specified grade.
-	 * @param grade the grade of the relics to retrieve
-	 * @return a collection of common {@code RelicDataHolder} objects, or {@code null} if none exist
+	 * Retrieves a collection of common relics for a specific grade.<br>
+	 * This method looks up the data based on the provided {@code RelicGrade}.
+	 * @param grade The {@code RelicGrade} to filter by.
+	 * @return A {@code Collection} of {@code RelicDataHolder} objects matching the grade.
 	 */
 	public Collection<RelicDataHolder> getCommonRelicsByGrade(RelicGrade grade)
 	{
@@ -324,9 +341,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves only SHINING-type relics of the specified grade.
-	 * @param grade the grade of the relics to retrieve
-	 * @return a collection of shining {@code RelicDataHolder} objects, or {@code null} if none exist
+	 * Retrieves a collection of shining relics for a specific grade.<br>
+	 * This method looks up the data based on the provided {@code RelicGrade}.
+	 * @param grade The {@code RelicGrade} to filter by.
+	 * @return A {@code Collection} of {@code RelicDataHolder} objects matching the grade.
 	 */
 	public Collection<RelicDataHolder> getShiningRelicsByGrade(RelicGrade grade)
 	{
@@ -334,9 +352,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the compound chance configuration for the specified grade.
-	 * @param grade the relic grade
-	 * @return the {@code RelicCompoundChanceHolder}, or {@code null} if not configured
+	 * Retrieves the compound chances for a specific relic grade.<br>
+	 * This method looks up the data in the {@code GRADE_COMPOUND_CHANCES} map.
+	 * @param grade The {@code RelicGrade} to look up.
+	 * @return A {@code RelicCompoundChanceHolder} containing the chances for the given grade.
 	 */
 	public RelicCompoundChanceHolder getCompoundChances(RelicGrade grade)
 	{
@@ -344,9 +363,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the replace chance configuration for the specified grade.
-	 * @param grade the relic grade
-	 * @return the {@code RelicReplaceChanceHolder}, or {@code null} if not configured
+	 * Retrieves the replacement chances for a specific relic grade.<br>
+	 * This method looks up the data in the {@code GRADE_REPLACE_CHANCES} map.
+	 * @param grade The {@code RelicGrade} to check.
+	 * @return A {@code RelicReplaceChanceHolder} containing the chances.
 	 */
 	public RelicReplaceChanceHolder getReplaceChances(RelicGrade grade)
 	{
@@ -354,9 +374,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the replace category configuration (attempts + fees) for the specified grade.
-	 * @param grade the relic grade
-	 * @return the {@code RelicReplaceCategoryHolder}, or {@code null} if not configured
+	 * Retrieves the replacement category for a specific relic grade.<br>
+	 * This method looks up the data based on the provided {@code RelicGrade}.
+	 * @param grade The {@code RelicGrade} to check.
+	 * @return The corresponding {@code RelicReplaceCategoryHolder} for the given grade.
 	 */
 	public RelicReplaceCategoryHolder getReplaceCategory(RelicGrade grade)
 	{
@@ -364,9 +385,11 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the maximum replacement attempts for the specified grade.
-	 * @param grade the relic grade
-	 * @return the number of allowed replace attempts, or 0 if not configured
+	 * Retrieves the number of replacement attempts allowed for a specific grade.<br>
+	 * This value is determined by the category associated with the provided {@code RelicGrade}.<br>
+	 * It returns 0 if no category is found for that grade.
+	 * @param grade The {@code RelicGrade} to check.
+	 * @return The number of allowed replacement attempts as an {@code int}.
 	 */
 	public int getReplaceAttempts(RelicGrade grade)
 	{
@@ -375,9 +398,11 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the ordered replacement fee list for the specified grade.
-	 * @param grade the relic grade
-	 * @return list of {@code ItemHolder} fees, or an empty list if not configured
+	 * Retrieves the list of items required as fees for a specific relic grade.<br>
+	 * This method looks up the replacement category based on the provided {@code RelicGrade}.<br>
+	 * If no category is found, it returns an empty {@code List} of {@code ItemHolder}.
+	 * @param grade The {@code RelicGrade} to check for fees.
+	 * @return A {@code List} of {@code ItemHolder} objects representing the required fees.
 	 */
 	public List<ItemHolder> getReplaceFees(RelicGrade grade)
 	{
@@ -386,8 +411,9 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the maximum pity points before a guaranteed compound is available.
-	 * @return the max points value from {@code <guaranteedCompound maxPoints="...">}
+	 * Retrieves the maximum number of points allowed for a guaranteed compound.<br>
+	 * This value is used to cap the point accumulation system.
+	 * @return The maximum integer value for guaranteed compound points.
 	 */
 	public int getGuaranteedCompoundMaxPoints()
 	{
@@ -395,8 +421,9 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the points awarded per compound attempt toward the guaranteed compound.
-	 * @return the points-per-attempt value from {@code <guaranteedCompound pointsPerAttempt="...">}
+	 * Retrieves the number of points awarded for each compound attempt.<br>
+	 * This value is used to calculate progress toward a guaranteed compound.
+	 * @return The amount of points granted per attempt.
 	 */
 	public int getGuaranteedCompoundPointsPerAttempt()
 	{
@@ -404,8 +431,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the number of guaranteed compound attempts available at max points. Derived as maxPoints / pointsPerAttempt.
-	 * @return the guaranteed compound limit
+	 * Calculates the maximum number of attempts allowed for a guaranteed compound.<br>
+	 * This value is derived by dividing {@code GUARANTEED_COMPOUND_MAX_POINTS} by {@code GUARANTEED_COMPOUND_POINTS_PER_ATTEMPT}.<br>
+	 * It returns {@code 0} if the points per attempt is not greater than {@code 0}.
+	 * @return The total number of guaranteed compound attempts.
 	 */
 	public int getGuaranteedCompoundLimit()
 	{
@@ -413,9 +442,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the relic data associated with a specified relic ID.
-	 * @param id the unique ID of the relic to retrieve
-	 * @return the {@code RelicDataHolder} containing the details of the relic, or {@code null} if no relic is associated with the specified ID
+	 * Retrieves a specific relic based on its unique identifier.<br>
+	 * This method looks up the data in the internal registry.
+	 * @param id The unique integer ID of the relic to find.
+	 * @return The {@code RelicDataHolder} associated with the given ID, or {@code null} if not found.
 	 */
 	public RelicDataHolder getRelic(int id)
 	{
@@ -423,10 +453,12 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the skill ID associated with a specified relic ID.
-	 * @param id the unique ID of the relic to retrieve the skill ID for
-	 * @param enchant
-	 * @return the skill ID of the relic, or {@code 0} if no relic is associated with the specified ID
+	 * Retrieves the skill ID for a specific relic based on its enchantment level.<br>
+	 * This method looks up the relic data using the provided {@code id}.<br>
+	 * It then finds the corresponding skill associated with the {@code enchant} value.
+	 * @param id The unique identifier of the relic.
+	 * @param enchant The current enchantment level of the relic.
+	 * @return The integer ID of the relic skill.
 	 */
 	public int getRelicSkillId(int id, int enchant)
 	{
@@ -434,10 +466,11 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the skill level associated with a specified relic ID.
-	 * @param id the unique ID of the relic to retrieve the skill level for
-	 * @param enchant
-	 * @return the skill level of the relic, or {@code 0} if no relic is associated with the specified ID
+	 * Retrieves the skill level for a specific relic.<br>
+	 * This method looks up the relic by its unique identifier and enchantment level.
+	 * @param id The unique identification number of the relic.
+	 * @param enchant The current enchantment level of the relic.
+	 * @return The integer value representing the skill level.
 	 */
 	public int getRelicSkillLevel(int id, int enchant)
 	{
@@ -445,9 +478,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the compound fee holder for the specified relic grade.
-	 * @param grade the grade of the relic
-	 * @return the {@code RelicCompoundFeeHolder} associated with the grade, or {@code null} if no fee holder is defined for that grade
+	 * Retrieves the compound fee holder for a specific grade.<br>
+	 * This method looks up the fees associated with the provided {@code RelicGrade}.
+	 * @param grade The {@code RelicGrade} to look up.
+	 * @return The {@code RelicCompoundFeeHolder} corresponding to the given grade.
 	 */
 	public RelicCompoundFeeHolder getCompoundFeeHolderByGrade(RelicGrade grade)
 	{
@@ -455,8 +489,9 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a collection of all available relic data.
-	 * @return a collection of {@code RelicDataHolder} objects representing all relics
+	 * Retrieves all loaded relic data.<br>
+	 * This method returns a collection of every {@code RelicDataHolder} in the system.
+	 * @return A {@code Collection} containing all {@code RelicDataHolder} objects.
 	 */
 	public Collection<RelicDataHolder> getRelics()
 	{
@@ -464,8 +499,9 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the relic summon categories.
-	 * @return a map of category IDs to {@code RelicSummonCategoryHolder} objects
+	 * Retrieves the map of relic summon categories.<br>
+	 * This method returns the internal collection of {@code RelicSummonCategoryHolder} objects.
+	 * @return A {@code Map} where the key is an {@code Integer} and the value is a {@code RelicSummonCategoryHolder}.
 	 */
 	public Map<Integer, RelicSummonCategoryHolder> getRelicSummonCategories()
 	{
@@ -473,8 +509,9 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the active relic summon categories.
-	 * @return a collection of {@code RelicSummonCategoryHolder} objects representing active summon categories
+	 * Retrieves the list of active summon categories.<br>
+	 * This method returns all categories currently enabled for relic summons.
+	 * @return A {@code Collection} of {@code RelicSummonCategoryHolder} objects.
 	 */
 	public Collection<RelicSummonCategoryHolder> getRelicActiveCategories()
 	{
@@ -482,9 +519,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a specific relic summon category by its ID.
-	 * @param categoryId the ID of the summon category
-	 * @return the {@code RelicSummonCategoryHolder} object, or {@code null} if no category exists for the specified ID
+	 * Retrieves a specific summon category based on its unique ID.<br>
+	 * This method looks up the data in the internal {@code SUMMON_CATEGORIES} map.
+	 * @param categoryId The unique identifier for the relic summon category.
+	 * @return The {@code RelicSummonCategoryHolder} associated with the provided ID, or {@code null} if not found.
 	 */
 	public RelicSummonCategoryHolder getRelicSummonCategory(int categoryId)
 	{
@@ -492,9 +530,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the enchant fee details for a specific relic grade.
-	 * @param grade the grade of the relic being enchanted
-	 * @return the {@code ItemHolder} containing enchant fee information for that grade
+	 * Retrieves the enchantment fee for a specific relic grade.<br>
+	 * This method looks up the {@code ItemHolder} associated with the provided grade.
+	 * @param grade The {@code RelicGrade} to check for fees.
+	 * @return The {@code ItemHolder} containing the enchantment fee.
 	 */
 	public ItemHolder getEnchantFee(RelicGrade grade)
 	{
@@ -502,9 +541,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the enchant rate based on the count of ingredients.
-	 * @param count the number of ingredients
-	 * @return the enchant rate for the given ingredient count
+	 * Calculates the enchantment success rate based on the number of ingredients.<br>
+	 * This method retrieves the chance from the internal {@code ENCHANT_CHANCES} map.
+	 * @param count The total number of ingredients used for the enchantment.
+	 * @return The integer value representing the enchantment success rate.
 	 */
 	public int getEnchantRateByIngredientCount(int count)
 	{
@@ -512,8 +552,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a relic ID for summoning based on weighted random selection.
-	 * @return the relic ID selected for summoning, or {@code 0} if no valid relics are available
+	 * Selects a random relic based on its summon chance.<br>
+	 * This method calculates the total weight of all relics with a positive chance.<br>
+	 * It then picks one relic using a weighted random distribution.
+	 * @return The {@code int} ID of the selected relic, or 0 if no valid relics exist.
 	 */
 	public int getRelicBySummon()
 	{
@@ -540,9 +582,11 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a relic for compounding based on its grade and the configured combineData chances. Uses the COMMON/SHINING type split defined in the XML to pick the result pool.
-	 * @param grade the ingredient grade being compounded
-	 * @return an {@code Entry} containing a success flag and the ID of the resulting relic
+	 * Calculates the result of a relic compound attempt based on the provided grade.<br>
+	 * It determines if the attempt succeeded and selects a resulting relic ID.<br>
+	 * If no valid relics are found, it returns a failure status with an ID of 0.
+	 * @param grade The {@code RelicGrade} used to determine chances and result pools.
+	 * @return An {@code Entry} containing a {@code Boolean} for success and an {@code Integer} for the relic ID.
 	 */
 	public Entry<Boolean, Integer> getRelicByCompound(RelicGrade grade)
 	{
@@ -605,10 +649,11 @@ public class RelicData implements IXmlReader
 		long cumulativeWeight = 0;
 		for (RelicDataHolder relic : relicList)
 		{
-			cumulativeWeight += calculateCompoundChance(relic.getRelicId(), grade);
+			final int relicId = relic.getRelicId();
+			cumulativeWeight += calculateCompoundChance(relicId, grade);
 			if (relicRng < cumulativeWeight)
 			{
-				return new SimpleEntry<>(success, relic.getRelicId());
+				return new SimpleEntry<>(success, relicId);
 			}
 		}
 		
@@ -616,10 +661,12 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Calculates the compound chance for a relic based on its ID and grade. Returns 0 for relics that cannot be compounded (modifier = 0).
-	 * @param relicId the ID of the relic
-	 * @param grade the ingredient grade being compounded
-	 * @return the calculated compound chance as a long value, or 0 if not compoundable
+	 * Calculates the compound chance for a specific relic based on its grade.<br>
+	 * This method determines if a relic can be compounded and returns the resulting probability.<br>
+	 * It handles modifiers for both same-grade and different-grade compounding.
+	 * @param relicId The unique identifier of the relic to check.
+	 * @param grade The {@code RelicGrade} of the relic being processed.
+	 * @return The calculated compound chance as a {@code long}.
 	 */
 	public long calculateCompoundChance(int relicId, RelicGrade grade)
 	{
@@ -633,7 +680,8 @@ public class RelicData implements IXmlReader
 			return 0;
 		}
 		
-		final long combineChance = relic.getSummonChance() == 0 ? (sameGrade ? 1000000000L : 100000000L) : relic.getSummonChance();
+		final long summonChance = relic.getSummonChance();
+		final long combineChance = summonChance == 0 ? (sameGrade ? 1000000000L : 100000000L) : summonChance;
 		final double raw = (combineChance / div) / 100000000.0;
 		
 		if (Double.isNaN(raw) || Double.isInfinite(raw) || (raw <= 0))
@@ -645,9 +693,11 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a guaranteed relic for compounding based on its grade (always returns a higher grade relic).
-	 * @param grade the grade of the relic
-	 * @return the ID of the resulting higher grade relic
+	 * Retrieves a random relic ID for a compound success.<br>
+	 * This method calculates the weight of each possible relic based on its chance.<br>
+	 * It returns a valid {@code int} ID or 0 if no relics are available.
+	 * @param grade The current {@code RelicGrade} of the item being compounded.
+	 * @return The unique identifier of the resulting relic, or 0 if none exist.
 	 */
 	public int getGuaranteedRelicByCompound(RelicGrade grade)
 	{
@@ -680,9 +730,10 @@ public class RelicData implements IXmlReader
 	}
 	
 	/**
-	 * Generates a list of relics obtained through summoning.
-	 * @param summonCount the number of relics to summon
-	 * @return a list of relic IDs obtained through summoning
+	 * Generates a list of random relic IDs based on the specified count.<br>
+	 * This method calls {@code getRelicBySummon()} for each iteration.
+	 * @param summonCount The number of relics to generate.
+	 * @return A {@code List} containing the generated relic IDs.
 	 */
 	public List<Integer> generateSummonRelics(int summonCount)
 	{
@@ -696,6 +747,12 @@ public class RelicData implements IXmlReader
 		return relics;
 	}
 	
+	/**
+	 * Retrieves a list of {@code RelicDataHolder} objects that belong to a specific parent.<br>
+	 * This method filters all registered relics based on their {@code parentRelicId}.
+	 * @param parentRelicId The unique identifier of the parent relic.
+	 * @return A {@code List} containing the matching {@code RelicDataHolder} objects.
+	 */
 	public List<RelicDataHolder> getRelicsByParentId(int parentRelicId)
 	{
 		final List<RelicDataHolder> relics = new ArrayList<>();
@@ -710,6 +767,11 @@ public class RelicData implements IXmlReader
 		return relics;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code RelicData}.<br>
+	 * This method provides a global access point to the relic data.
+	 * @return The single instance of {@code RelicData}.
+	 */
 	public static RelicData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to initiate an Ex Duel request.<br>
+ * It informs the player that a duel challenge has been received.
  * @author KenM
  */
 public class ExDuelAskStart extends ServerPacket
@@ -28,6 +30,13 @@ public class ExDuelAskStart extends ServerPacket
 	private final String _requestorName;
 	private final int _partyDuel;
 	
+	/**
+	 * This constructor initializes a new {@code ExDuelAskStart} packet.<br>
+	 * It sets the name of the player requesting the duel.<br>
+	 * It also stores the specific party duel ID.
+	 * @param requestor The name of the player who started the request.
+	 * @param partyDuel The unique identifier for the party duel.
+	 */
 	public ExDuelAskStart(String requestor, int partyDuel)
 	{
 		_requestorName = requestor;

@@ -103,6 +103,11 @@ public class Q10969_SporeInfestedPlace extends Quest
 			}
 			case "30120-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 45))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -114,6 +119,11 @@ public class Q10969_SporeInfestedPlace extends Quest
 			}
 			case "30857-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				htmltext = event;
 				break;

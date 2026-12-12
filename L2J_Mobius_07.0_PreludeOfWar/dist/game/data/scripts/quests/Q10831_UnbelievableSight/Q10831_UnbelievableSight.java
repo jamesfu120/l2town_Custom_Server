@@ -32,7 +32,7 @@ import quests.Q10830_TheLostGardenOfSpirits.Q10830_TheLostGardenOfSpirits;
 /**
  * Unbelievable Sight (10831)
  * @URL https://l2wiki.com/Unbelievable_Sight
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10831_UnbelievableSight extends Quest
 {
@@ -90,12 +90,22 @@ public class Q10831_UnbelievableSight extends Quest
 			}
 			case "34056-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34056-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, SOE, 1); // Scroll of Escape: Blackbird Campsite
 				addExpAndSp(player, 44442855900L, 44442720);
 				qs.exitQuest(false, true);

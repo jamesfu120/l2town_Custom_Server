@@ -727,7 +727,7 @@
 		<set name="duration" val="90" />
 		<stats>
 			<stat type="pAtk">62</stat>
-			<stat type="mAtk">57</stat>
+			<stat type="mAtk">52</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -952,7 +952,7 @@
 		<set name="duration" val="300" />
 		<stats>
 			<stat type="pAtk">119</stat>
-			<stat type="mAtk">100</stat>
+			<stat type="mAtk">91</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1228,7 +1228,7 @@
 		<set name="duration" val="300" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1256,7 +1256,7 @@
 		<set name="duration" val="300" />
 		<stats>
 			<stat type="pAtk">135</stat>
-			<stat type="mAtk">111</stat>
+			<stat type="mAtk">101</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1472,7 +1472,7 @@
 		<set name="duration" val="300" />
 		<stats>
 			<stat type="pAtk">170</stat>
-			<stat type="mAtk">134</stat>
+			<stat type="mAtk">122</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1748,7 +1748,7 @@
 		<set name="duration" val="300" />
 		<stats>
 			<stat type="pAtk">207</stat>
-			<stat type="mAtk">157</stat>
+			<stat type="mAtk">143</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1923,7 +1923,7 @@
 		<set name="icon" val="icon.etc_jewel_red_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CRYSTAL" />
-		<set name="price" val="200000000" />
+		<set name="price" val="2" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="8869" type="EtcItem" name="Shadow Item Exchange Coupon: D Grade">
@@ -1931,6 +1931,7 @@
 		<set name="icon" val="icon.etc_lottery_card_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1941,6 +1942,7 @@
 		<set name="icon" val="icon.etc_lottery_card_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1964,7 +1966,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="20" />
-		<set name="price" val="1500" />
+		<set name="price" val="1000" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="8873" type="EtcItem" name="Phoenix Blood">
@@ -2129,7 +2131,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8893" type="EtcItem" name="Ancient Tactical Manual: Symbol of Noise">
 		<!-- Ancient Tactical Manual needed to master the Symbol of Noise. Can be used by a Sword Muse and Spectral Dancer. -->
@@ -2137,7 +2139,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8894" type="EtcItem" name="Ancient Tactical Manual: Symbol of Resistance">
 		<!-- Ancient Tactical Manual needed to master the Symbol of Resistance. Can be used by a Titan and Fortune Seeker. -->
@@ -2145,7 +2147,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8895" type="EtcItem" name="Ancient Tactical Manual: Symbol of Honor">
 		<!-- Ancient Tactical Manual needed to master the Symbol of Honor. Can be used by a Dreadnought and Maestro. -->
@@ -2153,7 +2155,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8896" type="EtcItem" name="Ancient Tactical Manual: Symbol of Energy">
 		<!-- Ancient Tactical Manual needed to master the Symbol of Energy. Can be used by a Duelist and Grand Khavatari. -->
@@ -2161,7 +2163,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8897" type="EtcItem" name="Ancient Tactical Manual: Symbol of the Sniper">
 		<!-- Ancient Tactical Manual needed to master the Symbol of the Sniper. Can be used by a Sagittarius and Moonlight Sentinel. -->
@@ -2169,7 +2171,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8898" type="EtcItem" name="Ancient Tactical Manual: Symbol of the Assassin">
 		<!-- Ancient Tactical Manual needed to master the Symbol of Assassin. Can be used by an Adventurer, Windrider, and Ghost Sentinel. -->
@@ -2177,7 +2179,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 	<item id="8899" type="EtcItem" name="Ancient Spellbook: Volcano">
 		<!-- Ancient Spellbook needed to learn Volcano. Can be used by an Archmage. -->
@@ -2185,6 +2187,6 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="40000" />
+		<set name="price" val="120000" />
 	</item>
 </list>

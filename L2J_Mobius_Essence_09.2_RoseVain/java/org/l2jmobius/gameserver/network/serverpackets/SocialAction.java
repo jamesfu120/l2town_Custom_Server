@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles social actions performed by players in the game world.<br>
+ * It informs the client about specific interactions such as emotes or group activities.
+ */
 public class SocialAction extends ServerPacket
 {
 	// TODO: Enum
@@ -32,6 +36,12 @@ public class SocialAction extends ServerPacket
 	private final int _objectId;
 	private final int _actionId;
 	
+	/**
+	 * Creates a new {@code SocialAction} packet.<br>
+	 * This constructor initializes the required IDs for a social interaction.
+	 * @param objectId The unique identifier of the target object.
+	 * @param actionId The specific ID representing the type of social action.
+	 */
 	public SocialAction(int objectId, int actionId)
 	{
 		_objectId = objectId;
@@ -47,6 +57,12 @@ public class SocialAction extends ServerPacket
 		buffer.writeInt(0); // TODO: Find me!
 	}
 	
+	/**
+	 * Checks if the social action can be dropped by a specific client.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the action can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

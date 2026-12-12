@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet contains the complete list of items available in the world exchange.<br>
+ * It is sent to the client to populate the exchange interface.
  * @author Mobius
  */
 public class WorldExchangeTotalList extends ServerPacket
 {
 	private final Collection<Integer> _itemIds;
 	
+	/**
+	 * Creates a new {@code WorldExchangeTotalList} packet.<br>
+	 * This constructor initializes the list of items to be sent.
+	 * @param itemIds A {@code Collection} of unique identifiers for the items.
+	 */
 	public WorldExchangeTotalList(Collection<Integer> itemIds)
 	{
 		_itemIds = itemIds;

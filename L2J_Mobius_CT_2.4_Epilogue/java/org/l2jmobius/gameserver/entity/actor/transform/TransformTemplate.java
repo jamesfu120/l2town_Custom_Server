@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExBasicActionList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class serves as a data template for defining the properties of a transformation.<br>
+ * It stores configuration details such as required items, stats, and visual effects.<br>
+ * Use this class to initialize {@code Transform} instances within the game world.
  * @author UnAfraid
  */
 public class TransformTemplate
@@ -51,6 +54,12 @@ public class TransformTemplate
 	private ExBasicActionList _list;
 	private final Map<Integer, TransformLevelData> _data = new LinkedHashMap<>(100);
 	
+	/**
+	 * Creates a new {@code TransformTemplate} using the provided data.<br>
+	 * This constructor initializes collision values and base attack types.<br>
+	 * It also populates various stats and defenses based on the contents of the {@code StatSet}.
+	 * @param set The {@code StatSet} containing all configuration values for this template.
+	 */
 	public TransformTemplate(StatSet set)
 	{
 		_collisionRadius = set.getFloat("radius", 0);
@@ -92,6 +101,12 @@ public class TransformTemplate
 		addDefense(Inventory.PAPERDOLL_NECK, set.getInt("neck", 0));
 	}
 	
+	/**
+	 * Adds a speed value to the base speed map.<br>
+	 * This method updates the {@code _baseSpeed} collection for a specific move type.
+	 * @param type The {@code MoveType} category to update.
+	 * @param value The numeric amount to assign to this speed type.
+	 */
 	private void addSpeed(MoveType type, double value)
 	{
 		if (_baseSpeed == null)
@@ -102,16 +117,30 @@ public class TransformTemplate
 		_baseSpeed.put(type.ordinal(), value);
 	}
 	
+	/**
+	 * Retrieves the base move speed for a specific movement type.<br>
+	 * This method checks if the {@code MoveType} exists in the internal speed map.<br>
+	 * It returns 0 if no value is found.
+	 * @param type The {@code MoveType} to look up.
+	 * @return The base move speed as a {@code double}.
+	 */
 	public double getBaseMoveSpeed(MoveType type)
 	{
-		if ((_baseSpeed == null) || !_baseSpeed.containsKey(type.ordinal()))
+		final int typeOrdinal = type.ordinal();
+		if ((_baseSpeed == null) || !_baseSpeed.containsKey(typeOrdinal))
 		{
 			return 0;
 		}
 		
-		return _baseSpeed.get(type.ordinal());
+		return _baseSpeed.get(typeOrdinal);
 	}
 	
+	/**
+	 * Adds a defense value to the base defense map.<br>
+	 * This method updates or inserts a specific defense type.
+	 * @param type The unique identifier for the defense category.
+	 * @param value The numerical amount of defense to apply.
+	 */
 	private void addDefense(int type, int value)
 	{
 		if (_baseDefense == null)
@@ -122,6 +151,12 @@ public class TransformTemplate
 		_baseDefense.put(type, value);
 	}
 	
+	/**
+	 * Retrieves the base defense value for a specific type.<br>
+	 * It returns {@code 0} if the type is not found or the map is null.
+	 * @param type The defense type to look up.
+	 * @return The integer defense value for the given type.
+	 */
 	public int getDefense(int type)
 	{
 		if ((_baseDefense == null) || !_baseDefense.containsKey(type))
@@ -132,6 +167,13 @@ public class TransformTemplate
 		return _baseDefense.get(type);
 	}
 	
+	/**
+	 * Adds a specific value to a {@code Stat}.<br>
+	 * This method updates the internal map of base statistics.<br>
+	 * It ensures the internal map is initialized before adding the data.
+	 * @param stat The {@code Stat} type to update.
+	 * @param value The numerical value to assign to the statistic.
+	 */
 	private void addStats(Stat stat, double value)
 	{
 		if (_baseStats == null)
@@ -142,41 +184,80 @@ public class TransformTemplate
 		_baseStats.put(stat.ordinal(), value);
 	}
 	
+	/**
+	 * Retrieves the base value for a specific statistic.<br>
+	 * It looks up the value using the {@code Stat} ordinal.<br>
+	 * Returns 0 if the statistic is not found or null.
+	 * @param stat The {@code Stat} type to retrieve.
+	 * @return The double value of the requested statistic.
+	 */
 	public double getStats(Stat stat)
 	{
-		if ((_baseStats == null) || !_baseStats.containsKey(stat.ordinal()))
+		final int statOrdinal = stat.ordinal();
+		if ((_baseStats == null) || !_baseStats.containsKey(statOrdinal))
 		{
 			return 0;
 		}
 		
-		return _baseStats.get(stat.ordinal());
+		return _baseStats.get(statOrdinal);
 	}
 	
+	/**
+	 * Gets the collision radius of this transform.<br>
+	 * This value determines the horizontal size used for physical collisions.
+	 * @return The collision radius as a {@code float}.
+	 */
 	public float getCollisionRadius()
 	{
 		return _collisionRadius;
 	}
 	
+	/**
+	 * Gets the collision height of the transform.<br>
+	 * This value determines how tall the physical hit box is.
+	 * @return The {@code float} height used for collision detection.
+	 */
 	public float getCollisionHeight()
 	{
 		return _collisionHeight;
 	}
 	
+	/**
+	 * Returns the primary attack type for this transform.<br>
+	 * This value determines how the entity interacts with targets.
+	 * @return the {@code WeaponType} of the base attack.
+	 */
 	public WeaponType getBaseAttackType()
 	{
 		return _baseAttackType;
 	}
 	
+	/**
+	 * Retrieves the base attack range for this transform.<br>
+	 * This value determines how far the entity can reach during an attack.
+	 * @return The {@code int} value of the base attack range.
+	 */
 	public int getBaseAttackRange()
 	{
 		return _baseAttackRange;
 	}
 	
+	/**
+	 * Retrieves the base random damage value for this transform.<br>
+	 * This value is used as a starting point for calculating damage.
+	 * @return The {@code double} value of the base random damage.
+	 */
 	public double getBaseRandomDamage()
 	{
 		return _baseRandomDamage;
 	}
 	
+	/**
+	 * Adds a new skill to the {@code TransformTemplate}.<br>
+	 * This method initializes the internal list if it is currently {@code null}.<br>
+	 * The provided {@code SkillHolder} is added to the collection.
+	 * @param holder The {@code SkillHolder} object to be added.
+	 */
 	public void addSkill(SkillHolder holder)
 	{
 		if (_skills == null)
@@ -187,11 +268,21 @@ public class TransformTemplate
 		_skills.add(holder);
 	}
 	
+	/**
+	 * Retrieves the list of skills associated with this template.<br>
+	 * Returns an empty {@code List} if no skills are present.
+	 * @return a {@code List} of {@code SkillHolder} objects.
+	 */
 	public List<SkillHolder> getSkills()
 	{
 		return _skills != null ? _skills : Collections.<SkillHolder> emptyList();
 	}
 	
+	/**
+	 * Adds a new skill to the list of additional skills.<br>
+	 * This method initializes the internal list if it is currently {@code null}.
+	 * @param holder The {@code AdditionalSkillHolder} object to be added.
+	 */
 	public void addAdditionalSkill(AdditionalSkillHolder holder)
 	{
 		if (_additionalSkills == null)
@@ -202,11 +293,22 @@ public class TransformTemplate
 		_additionalSkills.add(holder);
 	}
 	
+	/**
+	 * Retrieves the list of additional skills for this transform.<br>
+	 * Returns an empty {@code List} if no additional skills exist.
+	 * @return a {@code List} of {@code AdditionalSkillHolder} objects.
+	 */
 	public List<AdditionalSkillHolder> getAdditionalSkills()
 	{
 		return _additionalSkills != null ? _additionalSkills : Collections.<AdditionalSkillHolder> emptyList();
 	}
 	
+	/**
+	 * Adds a new item to the list of additional items.<br>
+	 * This method initializes the internal list if it is currently {@code null}.<br>
+	 * The provided {@code holder} is then added to the collection.
+	 * @param holder The {@code AdditionalItemHolder} object to be added.
+	 */
 	public void addAdditionalItem(AdditionalItemHolder holder)
 	{
 		if (_additionalItems == null)
@@ -217,31 +319,64 @@ public class TransformTemplate
 		_additionalItems.add(holder);
 	}
 	
+	/**
+	 * Retrieves the list of additional items for this transform.<br>
+	 * Returns an empty {@code List} if no items are present.
+	 * @return a {@code List} of {@code AdditionalItemHolder} objects.
+	 */
 	public List<AdditionalItemHolder> getAdditionalItems()
 	{
 		return _additionalItems != null ? _additionalItems : Collections.<AdditionalItemHolder> emptyList();
 	}
 	
+	/**
+	 * Sets the basic action list for this template.<br>
+	 * This method updates the internal {@code _list} field with the provided data.
+	 * @param list The {@code ExBasicActionList} to assign.
+	 */
 	public void setBasicActionList(ExBasicActionList list)
 	{
 		_list = list;
 	}
 	
+	/**
+	 * Retrieves the basic action list for this transform.<br>
+	 * This list contains the actions available to the entity.
+	 * @return the {@code ExBasicActionList} associated with this template.
+	 */
 	public ExBasicActionList getBasicActionList()
 	{
 		return _list;
 	}
 	
+	/**
+	 * Checks if the transform has a list of basic actions.<br>
+	 * It returns {@code true} if the internal action array is not {@code null}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if an action list exists, {@code false} otherwise.
+	 */
 	public boolean hasBasicActionList()
 	{
 		return _list != null;
 	}
 	
+	/**
+	 * Adds new level information to the template.<br>
+	 * This method stores the {@code TransformLevelData} in the internal map.<br>
+	 * The data is indexed by its level value.
+	 * @param data The {@code TransformLevelData} object to be added.
+	 */
 	public void addLevelData(TransformLevelData data)
 	{
 		_data.put(data.getLevel(), data);
 	}
 	
+	/**
+	 * Retrieves the data for a specific transform level.<br>
+	 * This method looks up the information based on the provided level number.
+	 * @param level The level to retrieve data for.
+	 * @return The {@code TransformLevelData} associated with the given level, or {@code null} if not found.
+	 */
 	public TransformLevelData getData(int level)
 	{
 		return _data.get(level);

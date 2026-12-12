@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * Handles the event triggered when a {@code Player} summons Sacred Fire.<br>
+ * This class manages the logic associated with this specific action.
  * @author CostyKiller
  */
 public class OnPlayerSummonSacredFire implements IBaseEvent
@@ -32,22 +34,42 @@ public class OnPlayerSummonSacredFire implements IBaseEvent
 	private final Player _player;
 	private final int _npcId;
 	
+	/**
+	 * Creates a new event for when a {@code Player} summons sacred fire.<br>
+	 * This constructor stores the player and the specific NPC identifier.
+	 * @param player The {@code Player} who performed the action.
+	 * @param npcId The unique ID of the NPC associated with the fire.
+	 */
 	public OnPlayerSummonSacredFire(Player player, int npcId)
 	{
 		_player = player;
 		_npcId = npcId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the NPC. <br>
+	 * This ID was provided when the {@code OnPlayerSummonSacredFire} event was created.
+	 * @return The {@code int} value of the NPC ID.
+	 */
 	public int getNpcId()
 	{
 		return _npcId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a specific {@code EventType} constant.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

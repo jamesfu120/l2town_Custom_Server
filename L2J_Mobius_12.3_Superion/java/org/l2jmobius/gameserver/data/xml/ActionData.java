@@ -32,8 +32,8 @@ import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
 
 /**
- * Loads and manages player action data from XML.<br>
- * Maps action IDs to handlers and maintains relationships between skills and actions.
+ * This class loads and manages player action data from XML files.<br>
+ * It maps action IDs to their respective handlers and maintains relationships between skills and actions.
  * @author UnAfraid, Mobius
  */
 public class ActionData implements IXmlReader
@@ -45,11 +45,20 @@ public class ActionData implements IXmlReader
 	private final Map<Integer, Integer> _actionSkillData = new HashMap<>();
 	private int[] _actionIds;
 	
+	/**
+	 * Initializes a new instance of the {@code ActionData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected ActionData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the action data from the XML file.<br>
+	 * This method clears existing maps and populates them with new data.<br>
+	 * It also initializes the {@code _actionIds} array for caching.
+	 */
 	@Override
 	public void load()
 	{
@@ -63,6 +72,12 @@ public class ActionData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _actionData.size() + " player actions.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load action data.<br>
+	 * This method reads XML nodes and populates internal maps.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -83,9 +98,10 @@ public class ActionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the action data associated with the specified action ID.
-	 * @param id the unique identifier of the action
-	 * @return the {@link ActionDataHolder} associated with the given ID, or {@code null} if not found
+	 * Retrieves the data holder for a specific action.<br>
+	 * This method looks up the {@code ActionDataHolder} using the provided ID.
+	 * @param id The unique identifier of the action to retrieve.
+	 * @return The {@code ActionDataHolder} associated with the given ID, or {@code null} if not found.
 	 */
 	public ActionDataHolder getActionData(int id)
 	{
@@ -93,9 +109,10 @@ public class ActionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the action ID associated with a specific skill ID.
-	 * @param skillId the unique identifier of the skill
-	 * @return the action ID associated with the specified skill ID, or {@code -1} if not found
+	 * Retrieves the action ID associated with a specific skill.<br>
+	 * This method looks up the mapping in the internal data map.
+	 * @param skillId The unique identifier of the skill to look up.
+	 * @return The corresponding action ID, or -1 if no mapping exists.
 	 */
 	public int getSkillActionId(int skillId)
 	{
@@ -103,14 +120,20 @@ public class ActionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a list of all action IDs from the cached array.
-	 * @return an array of all action IDs available in the action data
+	 * Retrieves the list of all available action IDs.<br>
+	 * This method returns the internal array used to track actions.
+	 * @return an {@code int[]} containing all action IDs.
 	 */
 	public int[] getActionIdList()
 	{
 		return _actionIds;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code ActionData}.<br>
+	 * Use this method to access the global action data manager.
+	 * @return The single instance of {@code ActionData}.
+	 */
 	public static ActionData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -21,8 +21,8 @@
 package org.l2jmobius.gameserver.ai;
 
 /**
- * Represents a queued action that can be triggered by a specific {@link Action} and removed by a specific {@link Intention}.<br>
- * When triggered, it executes a callback provided by the {@link Callback} interface.
+ * Represents a queued action that can be triggered by a specific {@code Action} and removed by a specific {@code Intention}.<br>
+ * When triggered, it executes a callback provided by the {@code Callback} interface.
  * @author Mobius
  */
 public class NextAction
@@ -40,10 +40,11 @@ public class NextAction
 	private final Callback _callback;
 	
 	/**
-	 * Constructs a new NextAction with the specified action, intention and callback.
-	 * @param action The {@link Action} that will trigger this next action.
-	 * @param intention The {@link Intention} that can remove this next action.
-	 * @param callback The {@link Callback} that will be executed when this next action is triggered.
+	 * Creates a new instance of {@code NextAction}.<br>
+	 * This constructor initializes the required action, intention, and callback.
+	 * @param action The {@code Action} that triggers this next action.
+	 * @param intention The {@code Intention} that can remove this next action.
+	 * @param callback The {@code Callback} to execute when triggered.
 	 */
 	public NextAction(Action action, Intention intention, Callback callback)
 	{
@@ -53,9 +54,10 @@ public class NextAction
 	}
 	
 	/**
-	 * Checks if this next action can be triggered by the specified {@link Action}.
-	 * @param action The {@link Action} to check.
-	 * @return if the provided action matches the action associated with this next action.
+	 * Checks if this action was triggered by a specific {@code Action}.<br>
+	 * It compares the provided {@code action} with the internal action.
+	 * @param action The {@code Action} to check against.
+	 * @return {@code true} if the actions match, otherwise {@code false}.
 	 */
 	public boolean isTriggeredBy(Action action)
 	{
@@ -63,9 +65,10 @@ public class NextAction
 	}
 	
 	/**
-	 * Checks if this next action can be removed by the specified {@link Intention}.
-	 * @param intention The {@link Intention} to check.
-	 * @return if the provided intention matches the intention associated with this next action.
+	 * Checks if this action was removed by a specific {@code Intention}.<br>
+	 * It compares the stored {@code Intention} with the one provided.
+	 * @param intention The {@code Intention} to check against.
+	 * @return {@code true} if the intentions match, otherwise {@code false}.
 	 */
 	public boolean isRemovedBy(Intention intention)
 	{
@@ -73,7 +76,8 @@ public class NextAction
 	}
 	
 	/**
-	 * Executes the next action by invoking the {@link Callback#doAction()} method.
+	 * Executes the callback associated with this {@code NextAction}.<br>
+	 * This method triggers the logic defined in the {@code Callback} interface.
 	 */
 	public void doAction()
 	{

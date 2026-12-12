@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Let's Become a Royal Member! (381)
+ */
 public class Q00381_LetsBecomeARoyalMember extends Quest
 {
 	// NPCs
@@ -65,7 +68,7 @@ public class Q00381_LetsBecomeARoyalMember extends Quest
 		{
 			st.set("aCond", "1"); // Alternative cond used for Sandra.
 		}
-		else if (event.equals("30232-03.htm"))
+		else if (event.equals("30232-03.htm") && st.isCreated() && (player.getLevel() >= 55) && hasQuestItems(player, COIN_COLLECTOR_MEMBERSHIP))
 		{
 			st.startQuest();
 		}

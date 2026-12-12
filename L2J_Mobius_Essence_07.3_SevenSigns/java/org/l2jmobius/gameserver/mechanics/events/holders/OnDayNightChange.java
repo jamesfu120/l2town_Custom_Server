@@ -19,22 +19,39 @@ package org.l2jmobius.gameserver.mechanics.events.holders;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 
 /**
+ * This class represents an event triggered when the world time changes between day and night.<br>
+ * It allows for handling specific logic related to these environmental transitions.
  * @author UnAfraid
  */
 public class OnDayNightChange implements IBaseEvent
 {
 	private final boolean _isNight;
 	
+	/**
+	 * Creates a new instance of {@code OnDayNightChange}.<br>
+	 * This method sets the current time state.
+	 * @param isNight The value to set for whether it is currently night.
+	 */
 	public OnDayNightChange(boolean isNight)
 	{
 		_isNight = isNight;
 	}
 	
+	/**
+	 * Checks if the current time state is night.<br>
+	 * This method returns the value stored in the {@code _isNight} field.
+	 * @return {@code true} if it is currently night, {@code false} otherwise.
+	 */
 	public boolean isNight()
 	{
 		return _isNight;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the change.
+	 * @return The {@code EventType} for day and night changes.
+	 */
 	@Override
 	public EventType getType()
 	{

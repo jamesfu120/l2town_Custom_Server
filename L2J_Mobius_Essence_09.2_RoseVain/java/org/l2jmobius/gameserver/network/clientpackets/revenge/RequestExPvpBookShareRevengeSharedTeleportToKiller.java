@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.managers.RevengeHistoryManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles a request from the client to teleport to a killer while sharing an XP PvP book.<br>
+ * This packet is used specifically within the revenge system mechanics.
  * @author Mobius
  */
 public class RequestExPvpBookShareRevengeSharedTeleportToKiller extends ClientPacket

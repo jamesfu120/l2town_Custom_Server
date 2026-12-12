@@ -9,7 +9,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="38577" hpRegen="39.4112754681274" mp="30347" mpRegen="2.1" />
-			<attack physical="583.088791057736" magical="119.062093508884" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="583.088791057736" magical="119.062093508884" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="253.701255" magical="247.54" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -45,7 +45,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="38577" hpRegen="39.4112754681274" mp="30347" mpRegen="2.1" />
-			<attack physical="583.088791057736" magical="119.062093508884" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="583.088791057736" magical="119.062093508884" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="253.701255" magical="247.54" evasion="-18" />
 			<speed>
 				<walk ground="55" />
@@ -107,33 +107,44 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="38">
+					<item id="187" min="1" max="1" chance="14.28" /> <!-- Atuba Hammer -->
+					<item id="159" min="1" max="1" chance="14.28" /> <!-- Bonebreaker -->
+					<item id="70" min="1" max="1" chance="14.28" /> <!-- Claymore -->
+					<item id="262" min="1" max="1" chance="14.28" /> <!-- Scallop Jamadhr -->
+					<item id="280" min="1" max="1" chance="14.28" /> <!-- Light Bow -->
+					<item id="297" min="1" max="1" chance="14.28" /> <!-- Glaive -->
+					<item id="2499" min="1" max="1" chance="14.32" /> <!-- Elven Long Sword -->
+				</group>
+				<group chance="30">
+					<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="2" max="8" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42" />
 			<height normal="94" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="262" min="1" max="1" chance="5.446" /> <!-- Scallop Jamadhr -->
-				<item id="159" min="1" max="1" chance="5.417" /> <!-- Bonebreaker -->
-				<item id="187" min="1" max="1" chance="5.398" /> <!-- Atuba Hammer -->
-				<item id="70" min="1" max="1" chance="5.397" /> <!-- Claymore -->
-				<item id="2499" min="1" max="1" chance="5.394" /> <!-- Elven Long Sword -->
-				<item id="280" min="1" max="1" chance="5.385" /> <!-- Light Crossbow -->
-				<item id="297" min="1" max="1" chance="5.385" /> <!-- Glaive -->
-				<item id="956" min="2" max="8" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="6" max="18" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="955" min="1" max="1" chance="28.84" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="91526" min="1" max="1" chance="10.059" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="10.046" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="10.028" /> <!-- Armor Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25103" level="55" type="RaidBoss" name="Wizard Isirr" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25104" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25105" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25104" count="1" respawnTime="360" weightPoint="1" /> <!-- Isirr's Escort -->
+				<npc id="25105" count="4" respawnTime="360" weightPoint="1" /> <!-- Isirr's Escorts -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="DDMagic_a" id="4191" level="5" />
@@ -175,32 +186,45 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="65">
+					<item id="73" min="1" max="1" chance="7.1" /> <!-- Shamshir -->
+					<item id="91898" min="1" max="1" chance="7.1" /> <!-- Chevalier Rapier -->
+					<item id="91883" min="1" max="1" chance="7.1" /> <!-- Immortal Edge -->
+					<item id="74" min="1" max="1" chance="7.1" /> <!-- Katana -->
+					<item id="94" min="1" max="1" chance="7.1" /> <!-- Bec de Corbin -->
+					<item id="131" min="1" max="1" chance="7.1" /> <!-- Spirit Sword -->
+					<item id="133" min="1" max="1" chance="7.1" /> <!-- Raid Sword -->
+					<item id="195" min="1" max="1" chance="7.1" /> <!-- Cursed Staff -->
+					<item id="227" min="1" max="1" chance="7.2" /> <!-- Stiletto -->
+					<item id="242" min="1" max="1" chance="7.2" /> <!-- Soulfire Dirk -->
+					<item id="282" min="1" max="1" chance="7.2" /> <!-- Elemental Bow -->
+					<item id="285" min="1" max="1" chance="7.2" /> <!-- Noble Elven Bow -->
+					<item id="325" min="1" max="1" chance="7.2" /> <!-- Horn of Glory -->
+					<item id="2502" min="1" max="1" chance="7.2" /> <!-- Dwarven War Hammer -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="100">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" grown="36" />
 			<height normal="63" grown="76" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="195" min="1" max="1" chance="5.485" /> <!-- Cursed Staff -->
-				<item id="282" min="1" max="1" chance="5.478" /> <!-- Elemental Bow -->
-				<item id="74" min="1" max="1" chance="5.47" /> <!-- Katana -->
-				<item id="325" min="1" max="1" chance="5.461" /> <!-- Horn of Glory -->
-				<item id="94" min="1" max="1" chance="5.45" /> <!-- Bec de Corbin -->
-				<item id="131" min="1" max="1" chance="5.44" /> <!-- Spirit Sword -->
-				<item id="2502" min="1" max="1" chance="5.436" /> <!-- Dwarven War Hammer -->
-				<item id="242" min="1" max="1" chance="5.404" /> <!-- Soulfire Dirk -->
-				<item id="227" min="1" max="1" chance="5.399" /> <!-- Stiletto -->
-				<item id="73" min="1" max="1" chance="5.396" /> <!-- Shamshir -->
-				<item id="285" min="1" max="1" chance="5.366" /> <!-- Noble Elven Bow -->
-				<item id="133" min="1" max="1" chance="5.358" /> <!-- Raid Sword -->
-				<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="9" max="27" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91528" min="1" max="1" chance="9.969" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91542" min="1" max="1" chance="9.969" /> <!-- Accessory Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="9.944" /> <!-- Armor Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25104" level="54" type="Monster" name="Isirr's Escort" title="Raid Fighter">
 		<parameters>
@@ -279,8 +303,8 @@
 	<npc id="25106" level="60" type="RaidBoss" name="Ghost of the Well Lidia" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25107" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25108" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25107" count="3" respawnTime="360" weightPoint="1" /> <!-- Lidia's Archer -->
+				<npc id="25108" count="2" respawnTime="360" weightPoint="1" /> <!-- Lidia's Warrior -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4741" level="6" />
@@ -319,60 +343,75 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="90">
+					<item id="60" min="1" max="1" chance="6.25" /> <!-- Compound Armor -->
+					<item id="64" min="1" max="3" chance="6.25" /> <!-- Compound Boots -->
+					<item id="103" min="1" max="3" chance="6.25" /> <!-- Tower Shield -->
+					<item id="107" min="1" max="3" chance="6.25" /> <!-- Compound Shield -->
+					<item id="441" min="1" max="1" chance="6.25" /> <!-- Demon's Tunic -->
+					<item id="472" min="1" max="1" chance="6.25" /> <!-- Demon's Stockings -->
+					<item id="517" min="1" max="3" chance="6.25" /> <!-- Compound Helmet -->
+					<item id="608" min="1" max="3" chance="6.25" /> <!-- Mithril Gauntlets -->
+					<item id="1127" min="1" max="3" chance="6.25" /> <!-- Forgotten Boots -->
+					<item id="1149" min="1" max="3" chance="6.25" /> <!-- Shining Circlet -->
+					<item id="2435" min="1" max="3" chance="6.25" /> <!-- Demon's Boots -->
+					<item id="2459" min="1" max="1" chance="6.25" /> <!-- Demon's Gloves -->
+					<item id="400" min="1" max="1" chance="6.25" /> <!-- Theca Leather Armor -->
+					<item id="420" min="1" max="1" chance="6.25" /> <!-- Theca Leather Gaiters -->
+					<item id="2436" min="1" max="3" chance="6.25" /> <!-- Theca Leather Boots -->
+					<item id="2460" min="1" max="1" chance="6.25" /> <!-- Theca Leather Gloves -->
+				</group>
+				<group chance="45">
+					<item id="303" min="1" max="1" chance="3.9" /> <!-- Widow Maker -->
+					<item id="75" min="1" max="1" chance="3.9" /> <!-- Caliburs -->
+					<item id="76" min="1" max="1" chance="3.9" /> <!-- Sword of Delusion -->
+					<item id="77" min="1" max="1" chance="3.9" /> <!-- Tsurugi -->
+					<item id="84" min="1" max="1" chance="3.9" /> <!-- Homunkulus' Sword -->
+					<item id="95" min="1" max="1" chance="3.9" /> <!-- Poleaxe -->
+					<item id="203" min="1" max="1" chance="3.9" /> <!-- Pa'agrio Axe -->
+					<item id="301" min="1" max="1" chance="3.9" /> <!-- Scorpio -->
+					<item id="132" min="1" max="1" chance="3.9" /> <!-- Ultimate Sword -->
+					<item id="134" min="1" max="1" chance="3.9" /> <!-- Sword of Nightmare -->
+					<item id="145" min="1" max="1" chance="3.9" /> <!-- Sword of Whispering Death -->
+					<item id="162" min="1" max="1" chance="3.9" /> <!-- War Axe -->
+					<item id="174" min="1" max="1" chance="3.8" /> <!-- Nirvana Axe -->
+					<item id="196" min="1" max="1" chance="3.8" /> <!-- Stick of Eternity -->
+					<item id="197" min="1" max="1" chance="3.8" /> <!-- Paradia Staff -->
+					<item id="198" min="1" max="1" chance="3.8" /> <!-- Inferno Staff -->
+					<item id="199" min="1" max="1" chance="3.8" /> <!-- Pa'agrio Hammer -->
+					<item id="200" min="1" max="1" chance="3.8" /> <!-- Sage's Staff -->
+					<item id="201" min="1" max="1" chance="3.8" /> <!-- Club of Nature -->
+					<item id="202" min="1" max="1" chance="3.8" /> <!-- Mace of Underworld -->
+					<item id="231" min="1" max="1" chance="3.8" /> <!-- Grace Dagger -->
+					<item id="233" min="1" max="1" chance="3.8" /> <!-- Dark Screamer -->
+					<item id="265" min="1" max="1" chance="3.8" /> <!-- Fisted Blade -->
+					<item id="91883" min="1" max="1" chance="3.8" /> <!-- Immortal Edge -->
+					<item id="91897" min="1" max="1" chance="3.8" /> <!-- Blinzlasher -->
+					<item id="283" min="1" max="1" chance="3.8" /> <!-- Akat Longbow -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="100">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="85" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="1127" min="1" max="3" chance="5.6655" /> <!-- Forgotten Boots -->
-				<item id="608" min="1" max="3" chance="5.6505" /> <!-- Mithril Gauntlets -->
-				<item id="107" min="1" max="3" chance="5.6335" /> <!-- Compound Shield -->
-				<item id="400" min="1" max="1" chance="5.6265" /> <!-- Theca Leather Armor -->
-				<item id="2436" min="1" max="3" chance="5.625" /> <!-- Theca Leather Boots -->
-				<item id="103" min="1" max="3" chance="5.6105" /> <!-- Tower Shield -->
-				<item id="517" min="1" max="3" chance="5.6085" /> <!-- Compound Helmet -->
-				<item id="2435" min="1" max="3" chance="5.6085" /> <!-- Demon's Boots -->
-				<item id="1149" min="1" max="3" chance="5.5845" /> <!-- Shining Circlet -->
-				<item id="441" min="1" max="1" chance="5.5835" /> <!-- Demon's Tunic -->
-				<item id="60" min="1" max="1" chance="5.5785" /> <!-- Compound Armor -->
-				<item id="2460" min="1" max="1" chance="5.5785" /> <!-- Theca Leather Gloves -->
-				<item id="64" min="1" max="3" chance="5.5755" /> <!-- Compound Boots -->
-				<item id="472" min="1" max="1" chance="5.5755" /> <!-- Demon's Stockings -->
-				<item id="2459" min="1" max="1" chance="5.5735" /> <!-- Demon's Gloves -->
-				<item id="420" min="1" max="1" chance="5.5545" /> <!-- Theca Leather Gaiters -->
-				<item id="283" min="1" max="1" chance="1.965" /> <!-- Akat Longbow -->
-				<item id="201" min="1" max="1" chance="1.892" /> <!-- Club of Nature -->
-				<item id="162" min="1" max="1" chance="1.888" /> <!-- War Axe -->
-				<item id="77" min="1" max="1" chance="1.884" /> <!-- Tsurugi -->
-				<item id="199" min="1" max="1" chance="1.884" /> <!-- Pa'agrio Hammer -->
-				<item id="134" min="1" max="1" chance="1.882" /> <!-- Sword of Nightmare -->
-				<item id="75" min="1" max="1" chance="1.879" /> <!-- Caliburs -->
-				<item id="233" min="1" max="1" chance="1.879" /> <!-- Dark Screamer -->
-				<item id="145" min="1" max="1" chance="1.878" /> <!-- Sword of Whispering Death -->
-				<item id="303" min="1" max="1" chance="1.864" /> <!-- Widow Maker -->
-				<item id="196" min="1" max="1" chance="1.86" /> <!-- Stick of Eternity -->
-				<item id="202" min="1" max="1" chance="1.854" /> <!-- Mace of Underworld -->
-				<item id="265" min="1" max="1" chance="1.854" /> <!-- Fisted Blade -->
-				<item id="231" min="1" max="1" chance="1.854" /> <!-- Grace Dagger -->
-				<item id="174" min="1" max="1" chance="1.829" /> <!-- Nirvana Axe -->
-				<item id="301" min="1" max="1" chance="1.829" /> <!-- Scorpion -->
-				<item id="132" min="1" max="1" chance="1.819" /> <!-- Ultimate Sword -->
-				<item id="198" min="1" max="1" chance="1.809" /> <!-- Inferno Staff -->
-				<item id="84" min="1" max="1" chance="1.808" /> <!-- Homunkulus' Sword -->
-				<item id="203" min="1" max="1" chance="1.805" /> <!-- Pa'agrio Axe -->
-				<item id="200" min="1" max="1" chance="1.805" /> <!-- Sage's Staff -->
-				<item id="76" min="1" max="1" chance="1.804" /> <!-- Sword of Delusion -->
-				<item id="197" min="1" max="1" chance="1.804" /> <!-- Paradia Staff -->
-				<item id="95" min="1" max="1" chance="1.803" /> <!-- Poleaxe -->
-				<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="11" max="32" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91542" min="1" max="1" chance="9.946" /> <!-- Accessory Varnish (C-grade) -->
-				<item id="91528" min="1" max="1" chance="9.944" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="9.935" /> <!-- Armor Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25107" level="59" type="Monster" name="Lidia's Archer" title="Raid Fighter">
 		<parameters>
@@ -455,8 +494,8 @@
 	<npc id="25109" level="80" type="RaidBoss" name="Antharas Priest Cloe" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25110" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25111" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25110" count="3" respawnTime="360" weightPoint="1" /> <!-- Cloe's Servitor -->
+				<npc id="25111" count="1" respawnTime="360" weightPoint="1" /> <!-- Cloe's Servitor -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="7" />
@@ -466,8 +505,8 @@
 		<acquire exp="238359335" sp="7150781" raidPoints="5" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="3582202.704" hpRegen="319.2293199" mp="5803.581" mpRegen="3" />
-			<attack physical="3893.463882" magical="630.9983989" random="30" critical="4.75" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3174.043583" magical="1548.445762" />
+			<attack physical="3893.463882" magical="630.9983989" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="3174.043583" magical="1548.445762" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -476,6 +515,79 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="12">
+					<item id="80" min="1" max="1" chance="4.2" /> <!-- Tallum Blade -->
+					<item id="81" min="1" max="1" chance="4.2" /> <!-- Dragon Slayer -->
+					<item id="98" min="1" max="1" chance="4.2" /> <!-- Halberd -->
+					<item id="150" min="1" max="1" chance="4.2" /> <!-- Elemental Sword -->
+					<item id="151" min="1" max="1" chance="4.2" /> <!-- Sword of Miracles -->
+					<item id="164" min="1" max="1" chance="4.2" /> <!-- Elysian -->
+					<item id="212" min="1" max="1" chance="4.2" /> <!-- Dasparion's Staff -->
+					<item id="213" min="1" max="1" chance="4.2" /> <!-- Branch of the Mother Tree -->
+					<item id="235" min="1" max="1" chance="4.2" /> <!-- Bloody Orchid -->
+					<item id="236" min="1" max="1" chance="4.2" /> <!-- Soul Separator -->
+					<item id="269" min="1" max="1" chance="4.2" /> <!-- Blood Tornado -->
+					<item id="270" min="1" max="1" chance="4.2" /> <!-- Dragon Grinder -->
+					<item id="288" min="1" max="1" chance="4.2" /> <!-- Carnage Bow -->
+					<item id="289" min="1" max="1" chance="4.2" /> <!-- Soul Bow -->
+					<item id="305" min="1" max="1" chance="4.2" /> <!-- Tallum Glaive -->
+					<item id="2500" min="1" max="1" chance="4.2" /> <!-- Dark Legion's Edge -->
+					<item id="2504" min="1" max="1" chance="4.1" /> <!-- Meteor Shower -->
+					<item id="7884" min="1" max="1" chance="4.1" /> <!-- Infernal Master -->
+					<item id="7894" min="1" max="1" chance="4.1" /> <!-- Spiritual Eye -->
+					<item id="7895" min="1" max="1" chance="4.1" /> <!-- Flaming Dragon Skull -->
+					<item id="7899" min="1" max="1" chance="4.1" /> <!-- Destroyer Hammer -->
+					<item id="91903" min="1" max="1" chance="4.1" /> <!-- Lacerator -->
+					<item id="91888" min="1" max="1" chance="4.1" /> <!-- Undertaker -->
+					<item id="7902" min="1" max="1" chance="4.1" /> <!-- Doom Crusher -->
+				</group>
+				<group chance="80">
+					<item id="5287" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5288" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Gaiters -->
+					<item id="5289" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5290" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Gloves -->
+					<item id="5291" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Boots -->
+					<item id="5292" min="1" max="1" chance="7" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5293" min="1" max="1" chance="3" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5294" min="1" max="1" chance="5" /> <!-- Sealed Tallum Helmet -->
+					<item id="5295" min="1" max="1" chance="5" /> <!-- Sealed Tallum Gloves -->
+					<item id="5296" min="1" max="1" chance="5" /> <!-- Sealed Tallum Boots -->
+					<item id="5297" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5298" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5301" min="1" max="1" chance="3" /> <!-- Sealed Tallum Leather Armor -->
+					<item id="5304" min="1" max="1" chance="3" /> <!-- Sealed Tallum Tunic -->
+					<item id="5305" min="1" max="1" chance="3" /> <!-- Sealed Tallum Stockings -->
+					<item id="5308" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Robe -->
+					<item id="5311" min="1" max="1" chance="2" /> <!-- Sealed Armor of Nightmare -->
+					<item id="5312" min="1" max="1" chance="3" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5313" min="1" max="1" chance="3" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5314" min="1" max="1" chance="3" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5315" min="1" max="1" chance="6" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5316" min="1" max="1" chance="2" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5317" min="1" max="1" chance="3" /> <!-- Sealed Majestic Circlet -->
+					<item id="5318" min="1" max="1" chance="3" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5319" min="1" max="1" chance="3" /> <!-- Sealed Majestic Boots -->
+					<item id="5320" min="1" max="1" chance="2" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5323" min="1" max="1" chance="2" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5326" min="1" max="1" chance="2" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5329" min="1" max="1" chance="2" /> <!-- Sealed Majestic Robe -->
+				</group>
+				<group chance="100">
+					<item id="90045" min="2" max="6" chance="100" /> <!-- Magical Tablet -->
+				</group>
+				<group chance="15">
+					<item id="91532" min="1" max="1" chance="100" /> <!-- Weapon Varnish (A-grade) -->
+				</group>
+				<group chance="15">
+					<item id="91539" min="1" max="1" chance="100" /> <!-- Armor Varnish (A-grade) -->
+				</group>
+				<group chance="15">
+					<item id="91546" min="1" max="1" chance="100" /> <!-- Accessory Varnish (A-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="75" />
@@ -491,64 +603,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<dropLists>
-			<drop>
-				<item id="5292" min="1" max="1" chance="5.645" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="5315" min="1" max="1" chance="4.807" /> <!-- Sealed Shield of Nightmare -->
-				<item id="5291" min="1" max="1" chance="4.066" /> <!-- Sealed Dark Crystal Boots -->
-				<item id="5295" min="1" max="1" chance="4.049" /> <!-- Sealed Tallum Gloves -->
-				<item id="5289" min="1" max="1" chance="4.034" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5296" min="1" max="1" chance="4.02" /> <!-- Sealed Tallum Boots -->
-				<item id="5290" min="1" max="1" chance="3.988" /> <!-- Sealed Dark Crystal Gloves -->
-				<item id="5294" min="1" max="1" chance="3.947" /> <!-- Sealed Tallum Helmet -->
-				<item id="5319" min="1" max="1" chance="2.462" /> <!-- Sealed Majestic Boots -->
-				<item id="5313" min="1" max="1" chance="2.462" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5288" min="1" max="1" chance="2.449" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5304" min="1" max="1" chance="2.445" /> <!-- Sealed Tallum Tunic -->
-				<item id="5308" min="1" max="1" chance="2.445" /> <!-- Sealed Dark Crystal Robe -->
-				<item id="5305" min="1" max="1" chance="2.434" /> <!-- Sealed Tallum Stockings -->
-				<item id="5317" min="1" max="1" chance="2.429" /> <!-- Sealed Majestic Circlet -->
-				<item id="5301" min="1" max="1" chance="2.403" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="5293" min="1" max="1" chance="2.399" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="5297" min="1" max="1" chance="2.369" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5312" min="1" max="1" chance="2.368" /> <!-- Sealed Helm of Nightmare -->
-				<item id="5298" min="1" max="1" chance="2.346" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5318" min="1" max="1" chance="2.345" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5314" min="1" max="1" chance="2.341" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5287" min="1" max="1" chance="2.333" /> <!-- Sealed Dark Crystal Breastplate -->
-				<item id="5323" min="1" max="1" chance="1.653" /> <!-- Sealed Majestic Leather Armor -->
-				<item id="5329" min="1" max="1" chance="1.64" /> <!-- Sealed Majestic Robe -->
-				<item id="5316" min="1" max="1" chance="1.615" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="5326" min="1" max="1" chance="1.594" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5311" min="1" max="1" chance="1.573" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5320" min="1" max="1" chance="1.534" /> <!-- Sealed Leather Armor of Nightmare -->
-				<item id="150" min="1" max="1" chance="0.75" /> <!-- Elemental Sword -->
-				<item id="98" min="1" max="1" chance="0.75" /> <!-- Halberd -->
-				<item id="81" min="1" max="1" chance="0.75" /> <!-- Dragon Slayer -->
-				<item id="212" min="1" max="1" chance="0.75" /> <!-- Dasparion's Staff -->
-				<item id="80" min="1" max="1" chance="0.75" /> <!-- Tallum Blade -->
-				<item id="7884" min="1" max="1" chance="0.75" /> <!-- Infernal Master -->
-				<item id="7894" min="1" max="1" chance="0.75" /> <!-- Spiritual Eye -->
-				<item id="7895" min="1" max="1" chance="0.75" /> <!-- Flaming Dragon Skull -->
-				<item id="7899" min="1" max="1" chance="0.75" /> <!-- Destroyer Hammer -->
-				<item id="151" min="1" max="1" chance="0.75" /> <!-- Sword of Miracles -->
-				<item id="164" min="1" max="1" chance="0.75" /> <!-- Elysian -->
-				<item id="2504" min="1" max="1" chance="0.75" /> <!-- Meteor Shower -->
-				<item id="2500" min="1" max="1" chance="0.75" /> <!-- Dark Legion's Edge -->
-				<item id="305" min="1" max="1" chance="0.75" /> <!-- Tallum Glaive -->
-				<item id="289" min="1" max="1" chance="0.75" /> <!-- Soul Bow -->
-				<item id="288" min="1" max="1" chance="0.75" /> <!-- Carnage Bow -->
-				<item id="270" min="1" max="1" chance="0.75" /> <!-- Dragon Grinder -->
-				<item id="269" min="1" max="1" chance="0.75" /> <!-- Blood Tornado -->
-				<item id="236" min="1" max="1" chance="0.75" /> <!-- Soul Separator -->
-				<item id="235" min="1" max="1" chance="0.75" /> <!-- Bloody Orchid -->
-				<item id="213" min="1" max="1" chance="0.75" /> <!-- Branch of the Mother Tree -->
-				<item id="7902" min="1" max="1" chance="0.75" /> <!-- Doom Crusher -->
-				<item id="70000" min="19" max="57" chance="100" /> <!-- Sealed Rune Lv. 1 -->
-				<item id="90045" min="2" max="6" chance="100" /> <!-- Magical Tablet -->
-				<item id="90898" min="1" max="1" chance="0.75" /> <!-- Agathion's Soul -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25110" level="79" type="Monster" name="Cloe's Servitor" title="Raid Fighter">
 		<parameters>
@@ -559,7 +613,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="121.063992487928" mp="1674.8" mpRegen="3" />
-			<attack physical="6239.97653157886" magical="5934.25589445268" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6239.97653157886" magical="5934.25589445268" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="465.044385" magical="453.74" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -600,7 +654,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="121.063992487928" mp="1674.8" mpRegen="3" />
-			<attack physical="9360.19880233835" magical="13352.659941391" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="9360.19880233835" magical="13352.659941391" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="465.044385" magical="453.74" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -635,8 +689,8 @@
 	<npc id="25112" level="30" type="RaidBoss" name="Beleth' Agent Meana" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25113" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25114" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25113" count="3" respawnTime="360" weightPoint="1" /> <!-- Meana's Maid -->
+				<npc id="25114" count="1" respawnTime="360" weightPoint="1" /> <!-- Meana's Guard Doll -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="3" />
@@ -673,22 +727,34 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="37">
+					<item id="127" min="1" max="1" chance="16.66" /> <!-- Crimson Sword -->
+					<item id="130" min="1" max="1" chance="16.66" /> <!-- Elven Sword -->
+					<item id="157" min="1" max="1" chance="16.66" /> <!-- Spiked Club -->
+					<item id="186" min="1" max="1" chance="16.66" /> <!-- Staff of Magic -->
+					<item id="293" min="1" max="1" chance="16.66" /> <!-- Battle Hammer -->
+					<item id="296" min="1" max="1" chance="16.7" /> <!-- Dwarven Pike -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="53" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="296" min="1" max="1" chance="3.4055" /> <!-- Dwarven Pike -->
-				<item id="157" min="1" max="1" chance="3.3995" /> <!-- Spiked Club -->
-				<item id="127" min="1" max="1" chance="3.3945" /> <!-- Crimson Sword -->
-				<item id="130" min="1" max="1" chance="3.3915" /> <!-- Elven Sword -->
-				<item id="293" min="1" max="1" chance="3.3755" /> <!-- War Hammer -->
-				<item id="186" min="1" max="1" chance="3.368" /> <!-- Staff of Magic -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="70000" min="3" max="8" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25113" level="29" type="Monster" name="Meana's Maid" title="Raid Fighter">
 		<parameters>
@@ -775,8 +841,8 @@
 	<npc id="25115" level="40" type="RaidBoss" name="Icarus Sample 1" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25116" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25117" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25116" count="3" respawnTime="360" weightPoint="1" /> <!-- Icarus Sample 2 -->
+				<npc id="25117" count="2" respawnTime="360" weightPoint="1" /> <!-- Icarus Sample 3 -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="PhysicalSpecial_b" id="4740" level="4" />
@@ -786,7 +852,7 @@
 		<acquire exp="3818045" sp="916" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="557483.178142575" hpRegen="85.0969448447131" mp="478.8" mpRegen="1.8" />
-			<attack physical="472.68726669442" magical="74.6516744182408" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="472.68726669442" magical="74.6516744182408" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="469.65105" magical="229.12" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -823,7 +889,6 @@
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="273" /> <!-- Compound Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="12518.7694823552" hpRegen="32.4117473308651" mp="463.32" mpRegen="1.8" />
 			<attack physical="439.938707656487" magical="69.1975609087206" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
@@ -861,7 +926,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="9342.36528533969" hpRegen="32.4117473308651" mp="463.32" mpRegen="1.8" />
-			<attack physical="439.938707656487" magical="69.1975609087206" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="439.938707656487" magical="69.1975609087206" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="228.70128" magical="223.14" evasion="-18" />
 			<speed>
 				<walk ground="90" />
@@ -903,7 +968,7 @@
 		<acquire exp="4762800" sp="142884" raidPoints="5" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="267644.14065" hpRegen="53.11445383" mp="410092.185" mpRegen="1.8" />
-			<attack physical="327.391297293902" magical="51.7199871013021" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="327.391297293902" magical="51.7199871013021" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="410.18844" magical="200.1" evasion="-18" />
 			<speed>
 				<walk ground="50" />
@@ -924,29 +989,43 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="25">
+					<item id="88" min="1" max="1" chance="14.28" /> <!-- Morning Star -->
+					<item id="90" min="1" max="1" chance="14.28" /> <!-- Goat Head Staff -->
+					<item id="93" min="1" max="1" chance="14.28" /> <!-- Winged Spear -->
+					<item id="129" min="1" max="1" chance="14.28" /> <!-- Sword of Revolution -->
+					<item id="158" min="1" max="1" chance="14.28" /> <!-- Tarbar -->
+					<item id="169" min="1" max="1" chance="14.28" /> <!-- Skull Breaker -->
+					<item id="172" min="1" max="1" chance="14.32" /> <!-- Heavy Bone Club -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="58" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="129" min="1" max="1" chance="3.636" /> <!-- Sword of Revolution -->
-				<item id="90" min="1" max="1" chance="3.625" /> <!-- Goat Head Staff -->
-				<item id="93" min="1" max="1" chance="3.611" /> <!-- Winged Spear -->
-				<item id="172" min="1" max="1" chance="3.576" /> <!-- Heavy Bone Club -->
-				<item id="169" min="1" max="1" chance="3.568" /> <!-- Skull Breaker -->
-				<item id="158" min="1" max="1" chance="3.567" /> <!-- Tarbar -->
-				<item id="88" min="1" max="1" chance="3.562" /> <!-- Morning Star -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="4" max="11" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25119" level="50" type="RaidBoss" name="Fairy Queen's Messenger Berun" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25120" count="3" respawnTime="360" weightPoint="1" /> <!-- Berun's Officer -->
+				<npc id="25120" count="3" respawnTime="360" weightPoint="1" /> <!-- Berun's Servant -->
 				<npc id="25121" count="1" respawnTime="360" weightPoint="1" /> <!-- Berun's Prattler -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
@@ -958,7 +1037,7 @@
 		<acquire exp="29160000" sp="874800" raidPoints="5" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="310726.96168" hpRegen="145.2219912" mp="476105.22" mpRegen="2.1" />
-			<attack physical="857.796934516553" magical="196.056732211217" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="857.796934516553" magical="196.056732211217" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="600.71532" magical="293.06" evasion="-18" />
 			<speed>
 				<walk ground="45" />
@@ -984,59 +1063,74 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="62" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Boots -->
+					<item id="354" min="1" max="3" chance="5.55" /> <!-- Chain Mail Shirt -->
+					<item id="381" min="1" max="3" chance="5.55" /> <!-- Chain Gaiters -->
+					<item id="397" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Shirt -->
+					<item id="439" min="1" max="3" chance="5.55" /> <!-- Karmian Tunic -->
+					<item id="471" min="1" max="3" chance="5.55" /> <!-- Karmian Stockings -->
+					<item id="631" min="1" max="3" chance="5.55" /> <!-- Eldarake -->
+					<item id="2387" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gaiters -->
+					<item id="2413" min="1" max="3" chance="5.55" /> <!-- Chain Hood -->
+					<item id="2429" min="1" max="3" chance="5.55" /> <!-- Chain Boots -->
+					<item id="2430" min="1" max="3" chance="5.55" /> <!-- Karmian Boots -->
+					<item id="2431" min="1" max="3" chance="5.55" /> <!-- Plated Leather Boots -->
+					<item id="2432" min="1" max="3" chance="5.55" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="3" chance="5.55" /> <!-- Boots of Seal -->
+					<item id="2452" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2453" min="1" max="3" chance="5.55" /> <!-- Chain Gloves -->
+					<item id="2454" min="1" max="3" chance="5.55" /> <!-- Karmian Gloves -->
+					<item id="2495" min="1" max="3" chance="5.65" /> <!-- Chain Shield -->
+				</group>
+				<group chance="90">
+					<item id="852" min="1" max="3" chance="33.33" /> <!-- Moonstone Earring -->
+					<item id="883" min="1" max="3" chance="33.33" /> <!-- Aquastone Ring -->
+					<item id="915" min="1" max="3" chance="33.34" /> <!-- Aquastone Necklace -->
+				</group>
+				<group chance="15">
+					<item id="71" min="1" max="1" chance="5.55" /> <!-- Flamberge -->
+					<item id="72" min="1" max="1" chance="5.55" /> <!-- Stormbringer -->
+					<item id="89" min="1" max="1" chance="5.55" /> <!-- Big Hammer -->
+					<item id="96" min="1" max="1" chance="5.55" /> <!-- Scythe -->
+					<item id="160" min="1" max="1" chance="5.55" /> <!-- Battle Axe -->
+					<item id="161" min="1" max="1" chance="5.55" /> <!-- Silver Axe -->
+					<item id="173" min="1" max="1" chance="5.55" /> <!-- Skull Graver -->
+					<item id="191" min="1" max="1" chance="5.55" /> <!-- Heavy Doom Hammer -->
+					<item id="192" min="1" max="1" chance="5.55" /> <!-- Crystal Staff -->
+					<item id="193" min="1" max="1" chance="5.55" /> <!-- Stick of Faith -->
+					<item id="194" min="1" max="1" chance="5.55" /> <!-- Heavy Doom Axe -->
+					<item id="226" min="1" max="1" chance="5.55" /> <!-- Cursed Dagger -->
+					<item id="230" min="1" max="1" chance="5.55" /> <!-- Needle Wolverine -->
+					<item id="232" min="1" max="1" chance="5.55" /> <!-- Dark Elven Dagger -->
+					<item id="263" min="1" max="1" chance="5.55" /> <!-- Chakram -->
+					<item id="281" min="1" max="1" chance="5.55" /> <!-- Crystallized Ice Bow -->
+					<item id="298" min="1" max="1" chance="5.55" /> <!-- Orcish Glaive -->
+					<item id="302" min="1" max="1" chance="5.65" /> <!-- Body Slasher -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="30">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42" />
 			<height normal="73" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="883" min="1" max="3" chance="29.31" /> <!-- Aquastone Ring -->
-				<item id="915" min="1" max="3" chance="29.04" /> <!-- Aquastone Necklace -->
-				<item id="852" min="1" max="3" chance="28.53" /> <!-- Moonstone Earring -->
-				<item id="2495" min="1" max="3" chance="5.422" /> <!-- Chain Shield -->
-				<item id="2432" min="1" max="3" chance="5.34" /> <!-- Dwarven Chain Boots -->
-				<item id="2387" min="1" max="3" chance="5.325" /> <!-- Reinforced Mithril Gaiters -->
-				<item id="2430" min="1" max="3" chance="5.315" /> <!-- Karmian Boots -->
-				<item id="2433" min="1" max="3" chance="5.314" /> <!-- Boots of Seal -->
-				<item id="2452" min="1" max="3" chance="5.307" /> <!-- Reinforced Mithril Gloves -->
-				<item id="2431" min="1" max="3" chance="5.307" /> <!-- Plated Leather Boots -->
-				<item id="2413" min="1" max="3" chance="5.303" /> <!-- Chain Hood -->
-				<item id="631" min="1" max="3" chance="5.298" /> <!-- Eldarake -->
-				<item id="2429" min="1" max="3" chance="5.294" /> <!-- Chain Boots -->
-				<item id="381" min="1" max="3" chance="5.293" /> <!-- Chain Gaiters -->
-				<item id="2454" min="1" max="3" chance="5.283" /> <!-- Karmian Gloves -->
-				<item id="397" min="1" max="3" chance="5.255" /> <!-- Reinforced Mithril Shirt -->
-				<item id="62" min="1" max="3" chance="5.252" /> <!-- Reinforced Mithril Boots -->
-				<item id="354" min="1" max="3" chance="5.249" /> <!-- Chain Mail Shirt -->
-				<item id="439" min="1" max="3" chance="5.249" /> <!-- Karmian Tunic -->
-				<item id="2453" min="1" max="3" chance="5.229" /> <!-- Chain Gloves -->
-				<item id="471" min="1" max="3" chance="5.205" /> <!-- Karmian Stockings -->
-				<item id="89" min="1" max="1" chance="0.75" /> <!-- Big Hammer -->
-				<item id="72" min="1" max="1" chance="0.75" /> <!-- Stormbringer -->
-				<item id="71" min="1" max="1" chance="0.75" /> <!-- Flamberge -->
-				<item id="96" min="1" max="1" chance="0.75" /> <!-- Scythe -->
-				<item id="160" min="1" max="1" chance="0.75" /> <!-- Battle Axe -->
-				<item id="161" min="1" max="1" chance="0.75" /> <!-- Silver Axe -->
-				<item id="173" min="1" max="1" chance="0.75" /> <!-- Skull Graver -->
-				<item id="191" min="1" max="1" chance="0.75" /> <!-- Heavy Doom Hammer -->
-				<item id="192" min="1" max="1" chance="0.75" /> <!-- Crystal Staff -->
-				<item id="302" min="1" max="1" chance="0.75" /> <!-- Body Slasher -->
-				<item id="281" min="1" max="1" chance="0.75" /> <!-- Crystallized Ice Bow -->
-				<item id="263" min="1" max="1" chance="0.75" /> <!-- Chakram -->
-				<item id="232" min="1" max="1" chance="0.75" /> <!-- Dark Elven Dagger -->
-				<item id="230" min="1" max="1" chance="0.75" /> <!-- Needle Wolverine -->
-				<item id="226" min="1" max="1" chance="0.75" /> <!-- Cursed Dagger -->
-				<item id="194" min="1" max="1" chance="0.75" /> <!-- Heavy Doom Axe -->
-				<item id="193" min="1" max="1" chance="0.75" /> <!-- Stick of Faith -->
-				<item id="298" min="1" max="1" chance="0.75" /> <!-- Orcish Glaive -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="8" max="23" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="951" min="1" max="1" chance="30.84" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="91528" min="1" max="1" chance="10.057" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91542" min="1" max="1" chance="10.055" /> <!-- Accessory Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="10.003" /> <!-- Armor Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25120" level="49" type="Monster" name="Berun's Servant" title="Raid Fighter">
 		<parameters>
@@ -1048,7 +1142,7 @@
 		<equipment rhand="90" /> <!-- rhand: Goat Head Staff -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35283" hpRegen="70.8842869727447" mp="27756" mpRegen="2.1" />
-			<attack physical="2151.29691858599" magical="1280.42760048861" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2151.29691858599" magical="1280.42760048861" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="293.49453" magical="286.36" evasion="-18" />
 			<speed>
 				<walk ground="45" />
@@ -1086,7 +1180,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35283" hpRegen="70.8842869727447" mp="27756" mpRegen="2.1" />
-			<attack physical="3227.02605353032" magical="2881.08814870588" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3227.02605353032" magical="2881.08814870588" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="293.49453" magical="286.36" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -1118,8 +1212,8 @@
 	<npc id="25122" level="56" type="RaidBoss" name="Refugee Applicant Leo" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25123" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25124" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25123" count="1" respawnTime="360" weightPoint="1" /> <!-- Leo's Servant -->
+				<npc id="25124" count="4" respawnTime="360" weightPoint="1" /> <!-- Leo's Steward -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="DDMagic_a" id="4196" level="5" />
@@ -1161,32 +1255,45 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="72">
+					<item id="73" min="1" max="1" chance="7.1" /> <!-- Shamshir -->
+					<item id="91898" min="1" max="1" chance="7.1" /> <!-- Chevalier Rapier -->
+					<item id="91883" min="1" max="1" chance="7.1" /> <!-- Immortal Edge -->
+					<item id="74" min="1" max="1" chance="7.1" /> <!-- Katana -->
+					<item id="94" min="1" max="1" chance="7.1" /> <!-- Bec de Corbin -->
+					<item id="131" min="1" max="1" chance="7.1" /> <!-- Spirit Sword -->
+					<item id="133" min="1" max="1" chance="7.1" /> <!-- Raid Sword -->
+					<item id="195" min="1" max="1" chance="7.1" /> <!-- Cursed Staff -->
+					<item id="227" min="1" max="1" chance="7.2" /> <!-- Stiletto -->
+					<item id="242" min="1" max="1" chance="7.2" /> <!-- Soulfire Dirk -->
+					<item id="282" min="1" max="1" chance="7.2" /> <!-- Elemental Bow -->
+					<item id="285" min="1" max="1" chance="7.2" /> <!-- Noble Elven Bow -->
+					<item id="325" min="1" max="1" chance="7.2" /> <!-- Horn of Glory -->
+					<item id="2502" min="1" max="1" chance="7.2" /> <!-- Dwarven War Hammer -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="100">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22.5" />
 			<height normal="54" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="242" min="1" max="1" chance="6.04" /> <!-- Soulfire Dirk -->
-				<item id="195" min="1" max="1" chance="6.029" /> <!-- Cursed Staff -->
-				<item id="74" min="1" max="1" chance="6.02" /> <!-- Katana -->
-				<item id="285" min="1" max="1" chance="6.017" /> <!-- Noble Elven Bow -->
-				<item id="325" min="1" max="1" chance="5.99" /> <!-- Horn of Glory -->
-				<item id="73" min="1" max="1" chance="5.98" /> <!-- Shamshir -->
-				<item id="282" min="1" max="1" chance="5.978" /> <!-- Elemental Bow -->
-				<item id="94" min="1" max="1" chance="5.975" /> <!-- Bec de Corbin -->
-				<item id="2502" min="1" max="1" chance="5.977" /> <!-- Dwarven War Hammer -->
-				<item id="133" min="1" max="1" chance="5.964" /> <!-- Raid Sword -->
-				<item id="227" min="1" max="1" chance="5.957" /> <!-- Stiletto -->
-				<item id="131" min="1" max="1" chance="5.944" /> <!-- Spirit Sword -->
-				<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="9" max="27" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91528" min="1" max="1" chance="10.029" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="9.979" /> <!-- Armor Varnish (C-grade) -->
-				<item id="91542" min="1" max="1" chance="9.937" /> <!-- Accessory Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25123" level="55" type="Monster" name="Leo's Servant" title="Raid Fighter">
 		<parameters>
@@ -1294,32 +1401,44 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="55">
+					<item id="78" min="1" max="1" chance="10" /> <!-- Great Sword -->
+					<item id="91" min="1" max="1" chance="10" /> <!-- Heavy War Axe -->
+					<item id="142" min="1" max="1" chance="10" /> <!-- Keshanberk -->
+					<item id="229" min="1" max="1" chance="10" /> <!-- Kris -->
+					<item id="243" min="1" max="1" chance="10" /> <!-- Twilight Knife -->
+					<item id="267" min="1" max="1" chance="10" /> <!-- Arthro Nail -->
+					<item id="284" min="1" max="1" chance="10" /> <!-- Dark Elven Longbow -->
+					<item id="91901" min="1" max="1" chance="10" /> <!-- Military Fleuret -->
+					<item id="91886" min="1" max="1" chance="10" /> <!-- Innominate Victory -->
+					<item id="300" min="1" max="1" chance="10" /> <!-- Great Axe -->
+				</group>
+				<group chance="90">
+					<item id="856" min="1" max="1" chance="33.33" /> <!-- Adamantite Earring -->
+					<item id="887" min="1" max="3" chance="33.33" /> <!-- Adamantite Ring -->
+					<item id="918" min="1" max="1" chance="33.34" /> <!-- Adamantite Necklace -->
+				</group>
+				<group chance="100">
+					<item id="948" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Armor (B-grade) -->
+					<item id="947" min="1" max="1" chance="50" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="72" />
 			<height normal="87" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="918" min="1" max="1" chance="31.27" /> <!-- Adamantite Necklace -->
-				<item id="856" min="1" max="1" chance="31.08" /> <!-- Adamantite Earring -->
-				<item id="887" min="1" max="3" chance="31.02" /> <!-- Adamantite Ring -->
-				<item id="229" min="1" max="1" chance="6.9085" /> <!-- Kris -->
-				<item id="267" min="1" max="1" chance="6.8895" /> <!-- Arthro Nail -->
-				<item id="284" min="1" max="1" chance="6.8875" /> <!-- Dark Elven Longbow -->
-				<item id="300" min="1" max="1" chance="6.8605" /> <!-- Great Axe -->
-				<item id="243" min="1" max="1" chance="6.8335" /> <!-- Twilight Knife -->
-				<item id="78" min="1" max="1" chance="6.8315" /> <!-- Great Sword -->
-				<item id="142" min="1" max="1" chance="6.8175" /> <!-- Keshanberk -->
-				<item id="91" min="1" max="1" chance="6.8045" /> <!-- Heavy War Axe -->
-				<item id="70000" min="13" max="38" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="947" min="1" max="1" chance="50.45" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-				<item id="948" min="1" max="1" chance="50.06" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<item id="91535" min="1" max="1" chance="10.055" /> <!-- Armor Varnish (C-grade) -->
-				<item id="91528" min="1" max="1" chance="10.018" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91542" min="1" max="1" chance="10.013" /> <!-- Accessory Varnish (C-grade) -->
-				<item id="90898" min="1" max="1" chance="0.3" /> <!-- Agathion's Soul -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25126" level="80" type="RaidBoss" name="Longhorn Golkonda" title="Raid Boss">
 		<parameters>
@@ -1334,7 +1453,7 @@
 		<acquire exp="238359334" sp="7150780" raidPoints="5" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1393889.96528" hpRegen="319.2293199" mp="5687.895" mpRegen="3" />
-			<attack physical="5267.04651101713" magical="3790.2949006429" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5267.04651101713" magical="3790.2949006429" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1011.21024" magical="493.3" evasion="-18" />
 			<speed>
 				<walk ground="40" />
@@ -1354,71 +1473,83 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="12">
+					<item id="80" min="1" max="1" chance="4.2" /> <!-- Tallum Blade -->
+					<item id="81" min="1" max="1" chance="4.2" /> <!-- Dragon Slayer -->
+					<item id="98" min="1" max="1" chance="4.2" /> <!-- Halberd -->
+					<item id="150" min="1" max="1" chance="4.2" /> <!-- Elemental Sword -->
+					<item id="151" min="1" max="1" chance="4.2" /> <!-- Sword of Miracles -->
+					<item id="164" min="1" max="1" chance="4.2" /> <!-- Elysian -->
+					<item id="212" min="1" max="1" chance="4.2" /> <!-- Dasparion's Staff -->
+					<item id="213" min="1" max="1" chance="4.2" /> <!-- Branch of the Mother Tree -->
+					<item id="235" min="1" max="1" chance="4.2" /> <!-- Bloody Orchid -->
+					<item id="236" min="1" max="1" chance="4.2" /> <!-- Soul Separator -->
+					<item id="269" min="1" max="1" chance="4.2" /> <!-- Blood Tornado -->
+					<item id="270" min="1" max="1" chance="4.2" /> <!-- Dragon Grinder -->
+					<item id="288" min="1" max="1" chance="4.2" /> <!-- Carnage Bow -->
+					<item id="289" min="1" max="1" chance="4.2" /> <!-- Soul Bow -->
+					<item id="305" min="1" max="1" chance="4.2" /> <!-- Tallum Glaive -->
+					<item id="2500" min="1" max="1" chance="4.2" /> <!-- Dark Legion's Edge -->
+					<item id="2504" min="1" max="1" chance="4.1" /> <!-- Meteor Shower -->
+					<item id="7884" min="1" max="1" chance="4.1" /> <!-- Infernal Master -->
+					<item id="7894" min="1" max="1" chance="4.1" /> <!-- Spiritual Eye -->
+					<item id="7895" min="1" max="1" chance="4.1" /> <!-- Flaming Dragon Skull -->
+					<item id="7899" min="1" max="1" chance="4.1" /> <!-- Destroyer Hammer -->
+					<item id="91903" min="1" max="1" chance="4.1" /> <!-- Lacerator -->
+					<item id="91888" min="1" max="1" chance="4.1" /> <!-- Undertaker -->
+					<item id="7902" min="1" max="1" chance="4.1" /> <!-- Doom Crusher -->
+				</group>
+				<group chance="80">
+					<item id="5287" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal breastplate -->
+					<item id="5288" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Gaiters -->
+					<item id="5289" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5290" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Gloves -->
+					<item id="5291" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Boots -->
+					<item id="5292" min="1" max="1" chance="7" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5293" min="1" max="1" chance="3" /> <!-- Sealed Tallum Plate Armor -->
+					<item id="5294" min="1" max="1" chance="5" /> <!-- Sealed Tallum Helmet -->
+					<item id="5295" min="1" max="1" chance="5" /> <!-- Sealed Tallum Gloves -->
+					<item id="5296" min="1" max="1" chance="5" /> <!-- Sealed Tallum Boots -->
+					<item id="5297" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5298" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5301" min="1" max="1" chance="3" /> <!-- Sealed Tallum Leather Armor -->
+					<item id="5304" min="1" max="1" chance="3" /> <!-- Sealed Tallum Tunic -->
+					<item id="5305" min="1" max="1" chance="3" /> <!-- Sealed Tallum Stockings -->
+					<item id="5308" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Robe -->
+					<item id="5311" min="1" max="1" chance="2" /> <!-- Sealed Armor of Nightmare -->
+					<item id="5312" min="1" max="1" chance="3" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5313" min="1" max="1" chance="3" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5314" min="1" max="1" chance="3" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5315" min="1" max="1" chance="6" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5316" min="1" max="1" chance="2" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5317" min="1" max="1" chance="3" /> <!-- Sealed Majestic Circlet -->
+					<item id="5318" min="1" max="1" chance="3" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5319" min="1" max="1" chance="3" /> <!-- Sealed Majestic Boots -->
+					<item id="5320" min="1" max="1" chance="2" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5323" min="1" max="1" chance="2" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5326" min="1" max="1" chance="2" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5329" min="1" max="1" chance="2" /> <!-- Sealed Majestic Robe -->
+				</group>
+				<group chance="100">
+					<item id="90045" min="2" max="6" chance="100" /> <!-- Magical Tablet -->
+				</group>
+				<group chance="15">
+					<item id="91532" min="1" max="1" chance="100" /> <!-- Weapon Varnish (A-grade) -->
+				</group>
+				<group chance="15">
+					<item id="91539" min="1" max="1" chance="100" /> <!-- Armor Varnish (A-grade) -->
+				</group>
+				<group chance="15">
+					<item id="91546" min="1" max="1" chance="100" /> <!-- Accessory Varnish (A-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="42" />
 			<height normal="94" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5292" min="1" max="1" chance="5.563" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="5315" min="1" max="1" chance="4.741" /> <!-- Sealed Shield of Nightmare -->
-				<item id="5294" min="1" max="1" chance="4.051" /> <!-- Sealed Tallum Helmet -->
-				<item id="5291" min="1" max="1" chance="4.04" /> <!-- Sealed Dark Crystal Boots -->
-				<item id="5289" min="1" max="1" chance="4.023" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5295" min="1" max="1" chance="4.018" /> <!-- Sealed Tallum Gloves -->
-				<item id="5296" min="1" max="1" chance="4.01" /> <!-- Sealed Tallum Boots -->
-				<item id="5290" min="1" max="1" chance="3.999" /> <!-- Sealed Dark Crystal Gloves -->
-				<item id="5312" min="1" max="1" chance="2.452" /> <!-- Sealed Helm of Nightmare -->
-				<item id="5318" min="1" max="1" chance="2.444" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5319" min="1" max="1" chance="2.443" /> <!-- Sealed Majestic Boots -->
-				<item id="5297" min="1" max="1" chance="2.436" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5317" min="1" max="1" chance="2.397" /> <!-- Sealed Majestic Circlet -->
-				<item id="5308" min="1" max="1" chance="2.396" /> <!-- Sealed Dark Crystal Robe -->
-				<item id="5313" min="1" max="1" chance="2.393" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5304" min="1" max="1" chance="2.38" /> <!-- Sealed Tallum Tunic -->
-				<item id="5314" min="1" max="1" chance="2.377" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5301" min="1" max="1" chance="2.375" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="5287" min="1" max="1" chance="2.367" /> <!-- Sealed Dark Crystal Breastplate -->
-				<item id="5305" min="1" max="1" chance="2.356" /> <!-- Sealed Tallum Stockings -->
-				<item id="5288" min="1" max="1" chance="2.352" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5293" min="1" max="1" chance="2.35" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="5298" min="1" max="1" chance="2.343" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5326" min="1" max="1" chance="1.67" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5329" min="1" max="1" chance="1.618" /> <!-- Sealed Majestic Robe -->
-				<item id="5311" min="1" max="1" chance="1.611" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5316" min="1" max="1" chance="1.605" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="5320" min="1" max="1" chance="1.561" /> <!-- Sealed Leather Armor of Nightmare -->
-				<item id="5323" min="1" max="1" chance="1.533" /> <!-- Sealed Majestic Leather Armor -->
-				<item id="98" min="1" max="1" chance="0.75" /> <!-- Halberd -->
-				<item id="81" min="1" max="1" chance="0.75" /> <!-- Dragon Slayer -->
-				<item id="212" min="1" max="1" chance="0.75" /> <!-- Dasparion's Staff -->
-				<item id="80" min="1" max="1" chance="0.75" /> <!-- Tallum Blade -->
-				<item id="7884" min="1" max="1" chance="0.75" /> <!-- Infernal Master -->
-				<item id="7894" min="1" max="1" chance="0.75" /> <!-- Spiritual Eye -->
-				<item id="7895" min="1" max="1" chance="0.75" /> <!-- Flaming Dragon Skull -->
-				<item id="7899" min="1" max="1" chance="0.75" /> <!-- Destroyer Hammer -->
-				<item id="150" min="1" max="1" chance="0.75" /> <!-- Elemental Sword -->
-				<item id="151" min="1" max="1" chance="0.75" /> <!-- Sword of Miracles -->
-				<item id="164" min="1" max="1" chance="0.75" /> <!-- Elysian -->
-				<item id="2504" min="1" max="1" chance="0.75" /> <!-- Meteor Shower -->
-				<item id="2500" min="1" max="1" chance="0.75" /> <!-- Dark Legion's Edge -->
-				<item id="305" min="1" max="1" chance="0.75" /> <!-- Tallum Glaive -->
-				<item id="289" min="1" max="1" chance="0.75" /> <!-- Soul Bow -->
-				<item id="288" min="1" max="1" chance="0.75" /> <!-- Carnage Bow -->
-				<item id="270" min="1" max="1" chance="0.75" /> <!-- Dragon Grinder -->
-				<item id="269" min="1" max="1" chance="0.75" /> <!-- Blood Tornado -->
-				<item id="236" min="1" max="1" chance="0.75" /> <!-- Soul Separator -->
-				<item id="235" min="1" max="1" chance="0.75" /> <!-- Bloody Orchid -->
-				<item id="213" min="1" max="1" chance="0.75" /> <!-- Branch of the Mother Tree -->
-				<item id="7902" min="1" max="1" chance="0.75" /> <!-- Doom Crusher -->
-				<item id="70000" min="19" max="57" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="90045" min="2" max="6" chance="100" /> <!-- Magical Tablet -->
-				<item id="91532" min="1" max="1" chance="15.56" /> <!-- Weapon Varnish (A-grade) -->
-				<item id="91539" min="1" max="1" chance="15.31" /> <!-- Armor Varnish (A-grade) -->
-				<item id="91546" min="1" max="1" chance="14.39" /> <!-- Accessory Varnish (A-grade) -->
-				<item id="90898" min="1" max="1" chance="0.75" /> <!-- Agathion's Soul -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25127" level="24" type="RaidBoss" name="Langk Matriarch Rashkos" title="Raid Boss">
 		<parameters>
@@ -1454,35 +1585,47 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="80">
+					<item id="40" min="2" max="6" chance="10" /> <!-- Leather Boots -->
+					<item id="45" min="2" max="6" chance="10" /> <!-- Bone Helmet -->
+					<item id="347" min="1" max="3" chance="10" /> <!-- Ring Breastplate -->
+					<item id="376" min="1" max="3" chance="10" /> <!-- Iron Plate Gaiters -->
+					<item id="391" min="1" max="3" chance="10" /> <!-- Puma Skin Shirt -->
+					<item id="413" min="1" max="3" chance="10" /> <!-- Puma Skin Gaiters -->
+					<item id="432" min="1" max="3" chance="10" /> <!-- Cursed Tunic -->
+					<item id="465" min="1" max="3" chance="10" /> <!-- Cursed Stockings -->
+					<item id="604" min="2" max="6" chance="10" /> <!-- Quality Leather Gloves -->
+					<item id="626" min="2" max="6" chance="10" /> <!-- Bronze Shield -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="57" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="40" min="2" max="6" chance="8.016" /> <!-- Leather Boots -->
-				<item id="347" min="1" max="3" chance="8.015" /> <!-- Ring Breastplate -->
-				<item id="465" min="1" max="3" chance="8.009" /> <!-- Cursed Stockings -->
-				<item id="626" min="2" max="6" chance="8" /> <!-- Bronze Shield -->
-				<item id="432" min="1" max="3" chance="7.987" /> <!-- Cursed Tunic -->
-				<item id="413" min="1" max="3" chance="7.981" /> <!-- Puma Skin Gaiters -->
-				<item id="391" min="1" max="3" chance="7.974" /> <!-- Puma Skin Shirt -->
-				<item id="45" min="2" max="6" chance="7.949" /> <!-- Bone Helmet -->
-				<item id="376" min="1" max="3" chance="7.947" /> <!-- Iron Plate Gaiters -->
-				<item id="604" min="2" max="6" chance="7.936" /> <!-- Quality Leather Gloves -->
-				<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="91526" min="1" max="1" chance="5.037" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="4.976" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="4.931" /> <!-- Armor Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25128" level="33" type="RaidBoss" name="Vuku Grand Priest Gharmash" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25129" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25130" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25129" count="3" respawnTime="360" weightPoint="1" /> <!-- Vuku Shaman -->
+				<npc id="25130" count="1" respawnTime="360" weightPoint="1" /> <!-- Gharmash's Pet Trimden -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="3" />
@@ -1520,23 +1663,37 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="30">
+					<item id="127" min="1" max="1" chance="16.66" /> <!-- Crimson Sword -->
+					<item id="130" min="1" max="1" chance="16.66" /> <!-- Elven Sword -->
+					<item id="157" min="1" max="1" chance="16.66" /> <!-- Spiked Club -->
+					<item id="186" min="1" max="1" chance="16.66" /> <!-- Staff of Magic -->
+					<item id="293" min="1" max="1" chance="16.66" /> <!-- Battle Hammer -->
+					<item id="296" min="1" max="1" chance="16.7" /> <!-- Dwarven Pike -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="22" />
 			<height normal="35" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="296" min="1" max="1" chance="2.787" /> <!-- Dwarven Pike -->
-				<item id="293" min="1" max="1" chance="2.78" /> <!-- War Hammer -->
-				<item id="186" min="1" max="1" chance="2.769" /> <!-- Staff of Magic -->
-				<item id="130" min="1" max="1" chance="2.755" /> <!-- Elven Sword -->
-				<item id="157" min="1" max="1" chance="2.7205" /> <!-- Spiked Club -->
-				<item id="127" min="1" max="1" chance="2.718" /> <!-- Crimson Sword -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="3" max="9" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25129" level="32" type="Monster" name="Vuku Shaman" title="Raid Fighter">
 		<parameters>
@@ -1620,8 +1777,8 @@
 	<npc id="25131" level="50" type="RaidBoss" name="Slaughter Lord Gato" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25132" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25133" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25132" count="3" respawnTime="360" weightPoint="1" /> <!-- Gato's Sniper -->
+				<npc id="25133" count="2" respawnTime="360" weightPoint="1" /> <!-- Gato's Troop Captain -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4741" level="5" />
@@ -1659,59 +1816,74 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="62" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Boots -->
+					<item id="354" min="1" max="3" chance="5.55" /> <!-- Chain Mail Shirt -->
+					<item id="381" min="1" max="3" chance="5.55" /> <!-- Chain Gaiters -->
+					<item id="397" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Shirt -->
+					<item id="439" min="1" max="3" chance="5.55" /> <!-- Karmian Tunic -->
+					<item id="471" min="1" max="3" chance="5.55" /> <!-- Karmian Stockings -->
+					<item id="631" min="1" max="3" chance="5.55" /> <!-- Eldarake -->
+					<item id="2387" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gaiters -->
+					<item id="2413" min="1" max="3" chance="5.55" /> <!-- Chain Hood -->
+					<item id="2429" min="1" max="3" chance="5.55" /> <!-- Chain Boots -->
+					<item id="2430" min="1" max="3" chance="5.55" /> <!-- Karmian Boots -->
+					<item id="2431" min="1" max="3" chance="5.55" /> <!-- Plated Leather Boots -->
+					<item id="2432" min="1" max="3" chance="5.55" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="3" chance="5.55" /> <!-- Boots of Seal -->
+					<item id="2452" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2453" min="1" max="3" chance="5.55" /> <!-- Chain Gloves -->
+					<item id="2454" min="1" max="3" chance="5.55" /> <!-- Karmian Gloves -->
+					<item id="2495" min="1" max="3" chance="5.65" /> <!-- Chain Shield -->
+				</group>
+				<group chance="90">
+					<item id="852" min="1" max="3" chance="33.33" /> <!-- Moonstone Earring -->
+					<item id="883" min="1" max="3" chance="33.33" /> <!-- Aquastone Ring -->
+					<item id="915" min="1" max="3" chance="33.34" /> <!-- Aquastone Necklace -->
+				</group>
+				<group chance="15">
+					<item id="71" min="1" max="1" chance="5.55" /> <!-- Flamberge -->
+					<item id="72" min="1" max="1" chance="5.55" /> <!-- Stormbringer -->
+					<item id="89" min="1" max="1" chance="5.55" /> <!-- Big Hammer -->
+					<item id="96" min="1" max="1" chance="5.55" /> <!-- Scythe -->
+					<item id="160" min="1" max="1" chance="5.55" /> <!-- Battle Axe -->
+					<item id="161" min="1" max="1" chance="5.55" /> <!-- Silver Axe -->
+					<item id="173" min="1" max="1" chance="5.55" /> <!-- Skull Graver -->
+					<item id="191" min="1" max="1" chance="5.55" /> <!-- Heavy Doom Hammer -->
+					<item id="192" min="1" max="1" chance="5.55" /> <!-- Crystal Staff -->
+					<item id="193" min="1" max="1" chance="5.55" /> <!-- Stick of Faith -->
+					<item id="194" min="1" max="1" chance="5.55" /> <!-- Heavy Doom Axe -->
+					<item id="226" min="1" max="1" chance="5.55" /> <!-- Cursed Dagger -->
+					<item id="230" min="1" max="1" chance="5.55" /> <!-- Needle Wolverine -->
+					<item id="232" min="1" max="1" chance="5.55" /> <!-- Dark Elven Dagger -->
+					<item id="263" min="1" max="1" chance="5.55" /> <!-- Chakram -->
+					<item id="281" min="1" max="1" chance="5.55" /> <!-- Crystallized Ice Bow -->
+					<item id="298" min="1" max="1" chance="5.55" /> <!-- Orcish Glaive -->
+					<item id="302" min="1" max="1" chance="5.65" /> <!-- Body Slasher -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="30">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="57" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="915" min="1" max="3" chance="31.28" /> <!-- Aquastone Necklace -->
-				<item id="852" min="1" max="3" chance="30.94" /> <!-- Moonstone Earring -->
-				<item id="883" min="1" max="3" chance="30.68" /> <!-- Aquastone Ring -->
-				<item id="2495" min="1" max="3" chance="5.369" /> <!-- Chain Shield -->
-				<item id="2387" min="1" max="3" chance="5.341" /> <!-- Reinforced Mithril Gaiters -->
-				<item id="381" min="1" max="3" chance="5.339" /> <!-- Chain Gaiters -->
-				<item id="2430" min="1" max="3" chance="5.334" /> <!-- Karmian Boots -->
-				<item id="2453" min="1" max="3" chance="5.33" /> <!-- Chain Gloves -->
-				<item id="397" min="1" max="3" chance="5.324" /> <!-- Reinforced Mithril Shirt -->
-				<item id="471" min="1" max="3" chance="5.319" /> <!-- Karmian Stockings -->
-				<item id="2429" min="1" max="3" chance="5.313" /> <!-- Chain Boots -->
-				<item id="2454" min="1" max="3" chance="5.31" /> <!-- Karmian Gloves -->
-				<item id="62" min="1" max="3" chance="5.309" /> <!-- Reinforced Mithril Boots -->
-				<item id="2432" min="1" max="3" chance="5.296" /> <!-- Dwarven Chain Boots -->
-				<item id="2431" min="1" max="3" chance="5.293" /> <!-- Plated Leather Boots -->
-				<item id="354" min="1" max="3" chance="5.285" /> <!-- Chain Mail Shirt -->
-				<item id="2433" min="1" max="3" chance="5.285" /> <!-- Boots of Seal -->
-				<item id="631" min="1" max="3" chance="5.274" /> <!-- Eldarake -->
-				<item id="2413" min="1" max="3" chance="5.258" /> <!-- Chain Hood -->
-				<item id="439" min="1" max="3" chance="5.236" /> <!-- Karmian Tunic -->
-				<item id="2452" min="1" max="3" chance="5.22" /> <!-- Reinforced Mithril Gloves -->
-				<item id="160" min="1" max="1" chance="0.75" /> <!-- Battle Axe -->
-				<item id="96" min="1" max="1" chance="0.75" /> <!-- Scythe -->
-				<item id="89" min="1" max="1" chance="0.75" /> <!-- Big Hammer -->
-				<item id="72" min="1" max="1" chance="0.75" /> <!-- Stormbringer -->
-				<item id="71" min="1" max="1" chance="0.75" /> <!-- Flamberge -->
-				<item id="161" min="1" max="1" chance="0.75" /> <!-- Silver Axe -->
-				<item id="173" min="1" max="1" chance="0.75" /> <!-- Skull Graver -->
-				<item id="232" min="1" max="1" chance="0.75" /> <!-- Dark Elven Dagger -->
-				<item id="263" min="1" max="1" chance="0.75" /> <!-- Chakram -->
-				<item id="281" min="1" max="1" chance="0.75" /> <!-- Crystallized Ice Bow -->
-				<item id="298" min="1" max="1" chance="0.75" /> <!-- Orcish Glaive -->
-				<item id="302" min="1" max="1" chance="0.75" /> <!-- Body Slasher -->
-				<item id="226" min="1" max="1" chance="0.75" /> <!-- Cursed Dagger -->
-				<item id="194" min="1" max="1" chance="0.75" /> <!-- Heavy Doom Axe -->
-				<item id="193" min="1" max="1" chance="0.75" /> <!-- Stick of Faith -->
-				<item id="192" min="1" max="1" chance="0.75" /> <!-- Crystal Staff -->
-				<item id="191" min="1" max="1" chance="0.75" /> <!-- Heavy Doom Hammer -->
-				<item id="230" min="1" max="1" chance="0.75" /> <!-- Needle Wolverine -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="8" max="23" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="951" min="1" max="1" chance="31.47" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="91535" min="1" max="1" chance="10.009" /> <!-- Armor Varnish (C-grade) -->
-				<item id="91528" min="1" max="1" chance="9.946" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91542" min="1" max="1" chance="9.935" /> <!-- Accessory Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25132" level="49" type="Monster" name="Gato's Sniper" title="Raid Fighter">
 		<parameters>
@@ -1790,8 +1962,8 @@
 	<npc id="25134" level="40" type="RaidBoss" name="Leto Chief Talkin" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25135" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25136" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25135" count="2" respawnTime="360" weightPoint="1" /> <!-- Talkin's Priest -->
+				<npc id="25136" count="2" respawnTime="360" weightPoint="1" /> <!-- Talkin's Escort -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="4" />
@@ -1827,27 +1999,40 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="72">
+					<item id="438" min="1" max="3" chance="25" /> <!-- Sage's Rags -->
+					<item id="2451" min="1" max="3" chance="25" /> <!-- Sage's Worn Gloves -->
+					<item id="1125" min="1" max="3" chance="25" /> <!-- Assault Boots -->
+					<item id="630" min="1" max="3" chance="25" /> <!-- Square Shield -->
+				</group>
+				<group chance="40">
+					<item id="851" min="1" max="1" chance="33.33" /> <!-- Onyx Beast's Eye Earring -->
+					<item id="882" min="1" max="1" chance="33.33" /> <!-- Mithril Ring -->
+					<item id="914" min="1" max="1" chance="33.34" /> <!-- Dark Necklace -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="6" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="37.5" />
 			<height normal="30" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="438" min="1" max="3" chance="18.49" /> <!-- Sage's Rags -->
-				<item id="630" min="1" max="3" chance="18.08" /> <!-- Square Shield -->
-				<item id="2451" min="1" max="3" chance="17.59" /> <!-- Sage's Worn Gloves -->
-				<item id="1125" min="1" max="3" chance="17.36" /> <!-- Assault Boots -->
-				<item id="914" min="1" max="1" chance="13.88" /> <!-- Dark Necklace -->
-				<item id="882" min="1" max="1" chance="13.44" /> <!-- Mithril Ring -->
-				<item id="851" min="1" max="1" chance="12.81" /> <!-- Onyx Beast's Eye Earring -->
-				<item id="955" min="2" max="6" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="5" max="14" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91533" min="1" max="1" chance="10.038" /> <!-- Armor Varnish (D-grade) -->
-				<item id="91526" min="1" max="1" chance="10.031" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="9.958" /> <!-- Accessory Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25135" level="39" type="Monster" name="Talkin's Priest" title="Raid Fighter">
 		<parameters>
@@ -1928,8 +2113,8 @@
 	<npc id="25137" level="55" type="RaidBoss" name="Beleth' Seer Sephia" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25138" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25139" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25138" count="3" respawnTime="360" weightPoint="1" /> <!-- Soul Drinker -->
+				<npc id="25139" count="1" respawnTime="360" weightPoint="1" /> <!-- Sephia's Salve -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="5" />
@@ -1939,7 +2124,7 @@
 		<acquire exp="52925400" sp="1587762" raidPoints="5" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="420467.42646" hpRegen="178.4276342" mp="515402.76" mpRegen="2.4" />
-			<attack physical="610.439011291351" magical="93.5186493178929" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="610.439011291351" magical="93.5186493178929" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="670.9086" magical="327.3" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -1968,32 +2153,45 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="73" min="1" max="1" chance="7.2" /> <!-- Shamshir -->
+					<item id="74" min="1" max="1" chance="7.2" /> <!-- Katana -->
+					<item id="94" min="1" max="1" chance="7.2" /> <!-- Bec de Corbin -->
+					<item id="131" min="1" max="1" chance="7.2" /> <!-- Spirit Sword -->
+					<item id="133" min="1" max="1" chance="7.2" /> <!-- Raid Sword -->
+					<item id="195" min="1" max="1" chance="7.2" /> <!-- Cursed Staff -->
+					<item id="227" min="1" max="1" chance="7.1" /> <!-- Stiletto -->
+					<item id="242" min="1" max="1" chance="7.1" /> <!-- Soulfire Dirk -->
+					<item id="282" min="1" max="1" chance="7.1" /> <!-- Elemental Bow -->
+					<item id="285" min="1" max="1" chance="7.1" /> <!-- Noble Elven Bow -->
+					<item id="325" min="1" max="1" chance="7.1" /> <!-- Horn of Glory -->
+					<item id="2502" min="1" max="1" chance="7.1" /> <!-- Dwarven War Hammer -->
+					<item id="91898" min="1" max="1" chance="7.1" /> <!-- Chevalier Rapier -->
+					<item id="91883" min="1" max="1" chance="7.1" /> <!-- Immortal Edge -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="100">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="85" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="227" min="1" max="1" chance="5.901" /> <!-- Stiletto -->
-				<item id="133" min="1" max="1" chance="5.888" /> <!-- Raid Sword -->
-				<item id="195" min="1" max="1" chance="5.884" /> <!-- Cursed Staff -->
-				<item id="285" min="1" max="1" chance="5.881" /> <!-- Noble Elven Bow -->
-				<item id="325" min="1" max="1" chance="5.864" /> <!-- Horn of Glory -->
-				<item id="94" min="1" max="1" chance="5.85" /> <!-- Bec de Corbin -->
-				<item id="74" min="1" max="1" chance="5.845" /> <!-- Katana -->
-				<item id="73" min="1" max="1" chance="5.843" /> <!-- Shamshir -->
-				<item id="242" min="1" max="1" chance="5.827" /> <!-- Soulfire Dirk -->
-				<item id="2502" min="1" max="1" chance="5.822" /> <!-- Dwarven War Hammer -->
-				<item id="131" min="1" max="1" chance="5.809" /> <!-- Spirit Sword -->
-				<item id="282" min="1" max="1" chance="5.786" /> <!-- Elemental Bow -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="9" max="27" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="951" min="1" max="1" chance="31.5" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="91542" min="1" max="1" chance="10.063" /> <!-- Accessory Varnish (C-grade) -->
-				<item id="91528" min="1" max="1" chance="10.055" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="9.958" /> <!-- Armor Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25138" level="54" type="Monster" name="Soul Drinker" title="Raid Fighter">
 		<parameters>
@@ -2004,7 +2202,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="62.194388632129" mp="29752" mpRegen="2.4" />
-			<attack physical="1541.34859291827" magical="619.460361738035" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1541.34859291827" magical="619.460361738035" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="328.343835" magical="320.36" evasion="-18" />
 			<speed>
 				<walk ground="90" />
@@ -2043,7 +2241,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="62.194388632129" mp="29752" mpRegen="2.4" />
-			<attack physical="2312.08069139469" magical="1393.84679470785" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2312.08069139469" magical="1393.84679470785" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="328.343835" magical="320.36" evasion="-18" />
 			<speed>
 				<walk ground="37" />
@@ -2078,8 +2276,8 @@
 	<npc id="25140" level="80" type="RaidBoss" name="Hekaton Press" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25141" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25142" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25141" count="1" respawnTime="360" weightPoint="1" /> <!-- Hekaton Cottus -->
+				<npc id="25142" count="4" respawnTime="360" weightPoint="1" /> <!-- Hekaton Chires -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4195" level="9" />
@@ -2120,10 +2318,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="20" grown="25" />
-			<height normal="35" grown="41.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -2153,7 +2347,7 @@
 					<item id="7902" min="1" max="1" chance="4.1" /> <!-- Doom Crusher -->
 				</group>
 				<group chance="80">
-					<item id="5287" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Breastplate -->
+					<item id="5287" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal breastplate -->
 					<item id="5288" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Gaiters -->
 					<item id="5289" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Helmet -->
 					<item id="5290" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Gloves -->
@@ -2197,6 +2391,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="20" grown="25" />
+			<height normal="35" grown="41.5" />
+		</collision>
 	</npc>
 	<npc id="25141" level="80" type="Monster" name="Hekaton Cottus" title="Raid Fighter">
 		<parameters>
@@ -2239,7 +2437,6 @@
 	<npc id="25142" level="80" type="Monster" name="Hekaton Chires" title="Raid Fighter">
 		<race>GIANT</race>
 		<sex>MALE</sex>
-		<equipment rhand="3937" /> <!-- Monster Only (Lesser Giant) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
@@ -2274,8 +2471,8 @@
 	<npc id="25143" level="80" type="RaidBoss" name="Fire of Wrath Shuriel" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25144" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25145" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25144" count="2" respawnTime="360" weightPoint="1" /> <!-- Shuriel's Oracle -->
+				<npc id="25145" count="2" respawnTime="360" weightPoint="1" /> <!-- Shuriel's Paladin -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="8" />
@@ -2317,67 +2514,6 @@
 			<radius normal="13.5" grown="16" />
 			<height normal="36.5" grown="42.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5292" min="1" max="1" chance="5.549" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="5315" min="1" max="1" chance="4.837" /> <!-- Sealed Shield of Nightmare -->
-				<item id="5294" min="1" max="1" chance="4.048" /> <!-- Sealed Tallum Helmet -->
-				<item id="5291" min="1" max="1" chance="4.033" /> <!-- Sealed Dark Crystal Boots -->
-				<item id="5296" min="1" max="1" chance="4.006" /> <!-- Sealed Tallum Boots -->
-				<item id="5290" min="1" max="1" chance="4.003" /> <!-- Sealed Dark Crystal Gloves -->
-				<item id="5295" min="1" max="1" chance="3.995" /> <!-- Sealed Tallum Gloves -->
-				<item id="5289" min="1" max="1" chance="3.975" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5301" min="1" max="1" chance="2.454" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="5293" min="1" max="1" chance="2.451" /> <!-- Sealed Tallum Plate Armor -->
-				<item id="5287" min="1" max="1" chance="2.445" /> <!-- Sealed Dark Crystal Breastplate -->
-				<item id="5312" min="1" max="1" chance="2.434" /> <!-- Sealed Helm of Nightmare -->
-				<item id="5298" min="1" max="1" chance="2.425" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5305" min="1" max="1" chance="2.415" /> <!-- Sealed Tallum Stockings -->
-				<item id="5314" min="1" max="1" chance="2.415" /> <!-- Sealed Boots of Nightmare -->
-				<item id="5288" min="1" max="1" chance="2.414" /> <!-- Sealed Dark Crystal Gaiters -->
-				<item id="5308" min="1" max="1" chance="2.411" /> <!-- Sealed Dark Crystal Robe -->
-				<item id="5297" min="1" max="1" chance="2.402" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5304" min="1" max="1" chance="2.393" /> <!-- Sealed Tallum Tunic -->
-				<item id="5318" min="1" max="1" chance="2.374" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5313" min="1" max="1" chance="2.339" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="5319" min="1" max="1" chance="2.331" /> <!-- Sealed Majestic Boots -->
-				<item id="5317" min="1" max="1" chance="2.33" /> <!-- Sealed Majestic Circlet -->
-				<item id="5316" min="1" max="1" chance="1.669" /> <!-- Sealed Majestic Plate Armor -->
-				<item id="5323" min="1" max="1" chance="1.669" /> <!-- Sealed Majestic Leather Armor -->
-				<item id="5311" min="1" max="1" chance="1.578" /> <!-- Sealed Armor of Nightmare -->
-				<item id="5326" min="1" max="1" chance="1.564" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5320" min="1" max="1" chance="1.55" /> <!-- Sealed Leather Armor of Nightmare -->
-				<item id="5329" min="1" max="1" chance="1.547" /> <!-- Sealed Majestic Robe -->
-				<item id="98" min="1" max="1" chance="0.75" /> <!-- Halberd -->
-				<item id="81" min="1" max="1" chance="0.75" /> <!-- Dragon Slayer -->
-				<item id="80" min="1" max="1" chance="0.75" /> <!-- Tallum Blade -->
-				<item id="212" min="1" max="1" chance="0.75" /> <!-- Dasparion's Staff -->
-				<item id="7884" min="1" max="1" chance="0.75" /> <!-- Infernal Master -->
-				<item id="7894" min="1" max="1" chance="0.75" /> <!-- Spiritual Eye -->
-				<item id="7895" min="1" max="1" chance="0.75" /> <!-- Flaming Dragon Skull -->
-				<item id="7899" min="1" max="1" chance="0.75" /> <!-- Destroyer Hammer -->
-				<item id="150" min="1" max="1" chance="0.75" /> <!-- Elemental Sword -->
-				<item id="151" min="1" max="1" chance="0.75" /> <!-- Sword of Miracles -->
-				<item id="164" min="1" max="1" chance="0.75" /> <!-- Elysian -->
-				<item id="2504" min="1" max="1" chance="0.75" /> <!-- Meteor Shower -->
-				<item id="2500" min="1" max="1" chance="0.75" /> <!-- Dark Legion's Edge -->
-				<item id="305" min="1" max="1" chance="0.75" /> <!-- Tallum Glaive -->
-				<item id="289" min="1" max="1" chance="0.75" /> <!-- Soul Bow -->
-				<item id="288" min="1" max="1" chance="0.75" /> <!-- Carnage Bow -->
-				<item id="270" min="1" max="1" chance="0.75" /> <!-- Dragon Grinder -->
-				<item id="269" min="1" max="1" chance="0.75" /> <!-- Blood Tornado -->
-				<item id="236" min="1" max="1" chance="0.75" /> <!-- Soul Separator -->
-				<item id="235" min="1" max="1" chance="0.75" /> <!-- Bloody Orchid -->
-				<item id="213" min="1" max="1" chance="0.75" /> <!-- Branch of the Mother Tree -->
-				<item id="7902" min="1" max="1" chance="0.75" /> <!-- Doom Crusher -->
-				<item id="70000" min="19" max="57" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="90045" min="2" max="6" chance="100" /> <!-- Magical Tablet -->
-				<item id="91532" min="1" max="1" chance="15.42" /> <!-- Weapon Varnish (A-grade) -->
-				<item id="91539" min="1" max="1" chance="14.99" /> <!-- Armor Varnish (A-grade) -->
-				<item id="91546" min="1" max="1" chance="14.52" /> <!-- Accessory Varnish (A-grade) -->
-				<item id="90898" min="1" max="1" chance="0.75" /> <!-- Agathion's Soul -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25144" level="79" type="Monster" name="Shuriel's Oracle" title="Raid Fighter">
 		<parameters>
@@ -2426,7 +2562,7 @@
 		<equipment rhand="73" /> <!-- Tear of Darkness -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="126.536105676163" mp="1674.8" mpRegen="3" />
-			<attack physical="5185.43773771605" magical="3718.48344055363" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5185.43773771605" magical="3718.48344055363" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="499.050915" magical="486.92" evasion="-18" />
 			<speed>
 				<walk ground="50" />
@@ -2458,8 +2594,8 @@
 	<npc id="25146" level="21" type="RaidBoss" name="Evil Spirit Bifrons" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25147" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25148" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25147" count="3" respawnTime="360" weightPoint="1" /> <!-- Assassin of Bifrons -->
+				<npc id="25148" count="2" respawnTime="360" weightPoint="1" /> <!-- Butcher of Bifrons -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="PhysicalSpecial_b" id="4743" level="5" />
@@ -2497,39 +2633,51 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="90">
+					<item id="26" min="1" max="1" chance="10" /> <!-- Bronze Breastplate -->
+					<item id="27" min="1" max="1" chance="10" /> <!-- Durable Leather Shirt -->
+					<item id="33" min="1" max="1" chance="10" /> <!-- Durable Leather Gaiters -->
+					<item id="34" min="1" max="1" chance="10" /> <!-- Bronze Gaiters -->
+					<item id="39" min="1" max="1" chance="10" /> <!-- Boots -->
+					<item id="51" min="1" max="1" chance="10" /> <!-- Bracer -->
+					<item id="625" min="1" max="1" chance="10" /> <!-- Bone Shield -->
+					<item id="1102" min="1" max="1" chance="10" /> <!-- Tunic of Magic -->
+					<item id="1105" min="1" max="1" chance="10" /> <!-- Stockings of Magic -->
+					<item id="1148" min="1" max="1" chance="10" /> <!-- Durable Leather Helmet -->
+				</group>
+				<group chance="50">
+					<item id="16" min="1" max="1" chance="9.09" /> <!-- Great Spear -->
+					<item id="68" min="1" max="1" chance="9.09" /> <!-- Falchion -->
+					<item id="100" min="1" max="1" chance="9.09" /> <!-- Voodoo Doll -->
+					<item id="155" min="1" max="1" chance="9.09" /> <!-- Flanged Mace -->
+					<item id="177" min="1" max="1" chance="9.09" /> <!-- Mage Staff -->
+					<item id="219" min="1" max="1" chance="9.09" /> <!-- Sword Breaker -->
+					<item id="257" min="1" max="1" chance="9.09" /> <!-- Viper Fang -->
+					<item id="273" min="1" max="1" chance="9.09" /> <!-- Compound Bow -->
+					<item id="311" min="1" max="1" chance="9.09" /> <!-- Crucifix of Blessing -->
+					<item id="5284" min="1" max="1" chance="9.09" /> <!-- Zweihander -->
+					<item id="87" min="1" max="1" chance="9.1" /> <!-- Iron Hammer -->
+				</group>
+				<group chance="100">
+					<item id="956" min="2" max="6" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="72" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="1148" min="1" max="1" chance="9.069" /> <!-- Durable Leather Helmet -->
-				<item id="1105" min="1" max="1" chance="9.065" /> <!-- Stockings of Magic -->
-				<item id="27" min="1" max="1" chance="9.041" /> <!-- Durable Leather Shirt -->
-				<item id="33" min="1" max="1" chance="9.038" /> <!-- Durable Leather Gaiters -->
-				<item id="51" min="1" max="1" chance="9.031" /> <!-- Bracer -->
-				<item id="26" min="1" max="1" chance="9.027" /> <!-- Bronze Breastplate -->
-				<item id="625" min="1" max="1" chance="8.996" /> <!-- Bone Shield -->
-				<item id="1102" min="1" max="1" chance="8.99" /> <!-- Tunic of Magic -->
-				<item id="34" min="1" max="1" chance="8.978" /> <!-- Bronze Gaiters -->
-				<item id="39" min="1" max="1" chance="8.932" /> <!-- Boots -->
-				<item id="87" min="1" max="1" chance="4.614" /> <!-- Iron Hammer -->
-				<item id="311" min="1" max="1" chance="4.585" /> <!-- Crucifix of Blessing -->
-				<item id="257" min="1" max="1" chance="4.577" /> <!-- Viper Fang -->
-				<item id="5284" min="1" max="1" chance="4.5515" /> <!-- Zweihander -->
-				<item id="68" min="1" max="1" chance="4.547" /> <!-- Falchion -->
-				<item id="100" min="1" max="1" chance="4.5415" /> <!-- Voodoo Doll -->
-				<item id="177" min="1" max="1" chance="4.535" /> <!-- Mage Staff -->
-				<item id="16" min="1" max="1" chance="4.521" /> <!-- Great Spear -->
-				<item id="219" min="1" max="1" chance="4.4885" /> <!-- Sword Breaker -->
-				<item id="273" min="1" max="1" chance="4.478" /> <!-- Compound Bow -->
-				<item id="155" min="1" max="1" chance="4.476" /> <!-- Flanged Mace -->
-				<item id="956" min="2" max="6" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="91526" min="1" max="1" chance="5.053" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="4.995" /> <!-- Armor Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="4.93" /> <!-- Accessory Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25147" level="20" type="Monster" name="Assassin of Bifrons" title="Raid Fighter">
 		<parameters>
@@ -2564,7 +2712,7 @@
 			<skill id="4778" level="2" /> <!-- BOSS Spear Attack -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai clanHelpRange="300" />
+		<ai type="ARCHER" clanHelpRange="300" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
@@ -2608,8 +2756,8 @@
 	<npc id="25149" level="25" type="RaidBoss" name="Zombie Lord Crowl" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25150" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25151" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25150" count="3" respawnTime="360" weightPoint="1" /> <!-- Evil Spirit Archer -->
+				<npc id="25151" count="2" respawnTime="360" weightPoint="1" /> <!-- Evil Spirit Warrior -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="PhysicalSpecial_b" id="4741" level="2" />
@@ -2648,27 +2796,34 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="51">
+					<item id="123" min="1" max="1" chance="11.11" /> <!-- Saber -->
+					<item id="168" min="1" max="1" chance="11.11" /> <!-- Work Hammer -->
+					<item id="178" min="1" max="1" chance="11.11" /> <!-- Bone Staff -->
+					<item id="220" min="1" max="1" chance="11.11" /> <!-- Crafted Dagger -->
+					<item id="258" min="1" max="1" chance="11.11" /> <!-- Bagh-Nakh -->
+					<item id="274" min="1" max="1" chance="11.11" /> <!-- Reinforced Bow -->
+					<item id="291" min="1" max="1" chance="11.11" /> <!-- Trident -->
+					<item id="313" min="1" max="1" chance="11.11" /> <!-- Temptation of Abyss -->
+					<item id="314" min="1" max="1" chance="11.12" /> <!-- Proof of Revenge -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="21.25" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="274" min="1" max="1" chance="5.725" /> <!-- Reinforced Bow -->
-				<item id="123" min="1" max="1" chance="5.716" /> <!-- Saber -->
-				<item id="313" min="1" max="1" chance="5.672" /> <!-- Temptation of Abyss -->
-				<item id="168" min="1" max="1" chance="5.664" /> <!-- Work Hammer -->
-				<item id="291" min="1" max="1" chance="5.655" /> <!-- Trident -->
-				<item id="314" min="1" max="1" chance="5.649" /> <!-- Proof of Revenge -->
-				<item id="178" min="1" max="1" chance="5.644" /> <!-- Bone Staff -->
-				<item id="258" min="1" max="1" chance="5.618" /> <!-- Bagh-Nakh -->
-				<item id="220" min="1" max="1" chance="5.614" /> <!-- Crafted Dagger -->
-				<item id="70000" min="3" max="8" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91526" min="1" max="1" chance="5.066" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="5.063" /> <!-- Armor Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="5.038" /> <!-- Accessory Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25150" level="24" type="Monster" name="Evil Spirit Archer" title="Raid Fighter">
 		<parameters>
@@ -2751,8 +2906,8 @@
 	<npc id="25152" level="35" type="RaidBoss" name="Flame Lord Shadar" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25153" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25154" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25153" count="1" respawnTime="360" weightPoint="1" /> <!-- Claws of Shadar -->
+				<npc id="25154" count="4" respawnTime="360" weightPoint="1" /> <!-- Whip of Shadar -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="DDMagic_a" id="4192" level="3" />
@@ -2795,26 +2950,42 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="80">
+					<item id="2426" min="1" max="3" chance="16.66" /> <!-- Elven Mithril Boots -->
+					<item id="2450" min="1" max="3" chance="16.66" /> <!-- Elven Mithril Gloves -->
+					<item id="2396" min="1" max="3" chance="16.66" /> <!-- Elven Mithril Tunic -->
+					<item id="2401" min="1" max="3" chance="16.66" /> <!-- Elven Mithril Stockings -->
+					<item id="629" min="1" max="3" chance="16.66" /> <!-- Kite Shield -->
+					<item id="2493" min="1" max="3" chance="16.7" /> <!-- Brigandine Shield -->
+				</group>
+				<group chance="85">
+					<item id="850" min="1" max="3" chance="33.33" /> <!-- Elven Earring -->
+					<item id="881" min="1" max="3" chance="33.33" /> <!-- Elven Ring -->
+					<item id="913" min="1" max="1" chance="33.34" /> <!-- Elven Necklace -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="28" />
 			<height normal="75" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="850" min="1" max="3" chance="15.695" /> <!-- Elven Earring -->
-				<item id="881" min="1" max="3" chance="15.545" /> <!-- Elven Ring -->
-				<item id="913" min="1" max="1" chance="15.25" /> <!-- Elven Necklace -->
-				<item id="2450" min="1" max="3" chance="7.45" /> <!-- Elven Mithril Gloves -->
-				<item id="629" min="1" max="3" chance="7.41" /> <!-- Kite Shield -->
-				<item id="2401" min="1" max="3" chance="7.405" /> <!-- Elven Mithril Stockings -->
-				<item id="2493" min="1" max="3" chance="7.345" /> <!-- Brigandine Shield -->
-				<item id="2396" min="1" max="3" chance="7.25" /> <!-- Elven Mithril Tunic -->
-				<item id="2426" min="1" max="3" chance="7.025" /> <!-- Elven Mithril Boots -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="4" max="11" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25153" level="34" type="Monster" name="Claws of Shadar" title="Raid Fighter">
 		<parameters>
@@ -2893,8 +3064,8 @@
 	<npc id="25155" level="40" type="RaidBoss" name="Shaman King Selu" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25156" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25157" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25156" count="3" respawnTime="360" weightPoint="1" /> <!-- Fanatic Wizard -->
+				<npc id="25157" count="1" respawnTime="360" weightPoint="1" /> <!-- Fanatic Soldier -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="4" />
@@ -2932,28 +3103,41 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="75">
+					<item id="61" min="1" max="3" chance="20" /> <!-- Mithril Gloves -->
+					<item id="396" min="1" max="3" chance="20" /> <!-- Salamander Skin Mail -->
+					<item id="497" min="1" max="3" chance="20" /> <!-- Chain Helmet -->
+					<item id="607" min="1" max="3" chance="20" /> <!-- Ogre Power Gauntlets -->
+					<item id="2427" min="1" max="3" chance="20" /> <!-- Salamander Skin Boots -->
+				</group>
+				<group chance="40">
+					<item id="851" min="1" max="1" chance="33.33" /> <!-- Onyx Beast's Eye Earring -->
+					<item id="882" min="1" max="1" chance="33.33" /> <!-- Mithril Ring -->
+					<item id="914" min="1" max="1" chance="33.34" /> <!-- Dark Necklace -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="52" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="607" min="1" max="3" chance="15.11" /> <!-- Ogre Power Gauntlets -->
-				<item id="61" min="1" max="3" chance="15.1" /> <!-- Mithril Gloves -->
-				<item id="2427" min="1" max="3" chance="14.97" /> <!-- Salamander Skin Boots -->
-				<item id="497" min="1" max="3" chance="14.64" /> <!-- Chain Helmet -->
-				<item id="396" min="1" max="3" chance="14.54" /> <!-- Salamander Skin Mail -->
-				<item id="851" min="1" max="1" chance="13.33" /> <!-- Onyx Beast's Eye Earring -->
-				<item id="914" min="1" max="1" chance="12.81" /> <!-- Dark Necklace -->
-				<item id="882" min="1" max="1" chance="12.67" /> <!-- Mithril Ring -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="5" max="14" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91526" min="1" max="1" chance="10.012" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="9.999" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="9.937" /> <!-- Armor Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25156" level="39" type="Monster" name="Fanatic Wizard" title="Raid Fighter">
 		<parameters>
@@ -3068,41 +3252,54 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="62" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Boots -->
+					<item id="354" min="1" max="3" chance="5.55" /> <!-- Chain Mail Shirt -->
+					<item id="381" min="1" max="3" chance="5.55" /> <!-- Chain Gaiters -->
+					<item id="397" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Shirt -->
+					<item id="439" min="1" max="3" chance="5.55" /> <!-- Karmian Tunic -->
+					<item id="471" min="1" max="3" chance="5.55" /> <!-- Karmian Stockings -->
+					<item id="631" min="1" max="3" chance="5.55" /> <!-- Eldarake -->
+					<item id="2387" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gaiters -->
+					<item id="2413" min="1" max="3" chance="5.55" /> <!-- Chain Hood -->
+					<item id="2429" min="1" max="3" chance="5.55" /> <!-- Chain Boots -->
+					<item id="2430" min="1" max="3" chance="5.55" /> <!-- Karmian Boots -->
+					<item id="2431" min="1" max="3" chance="5.55" /> <!-- Plated Leather Boots -->
+					<item id="2432" min="1" max="3" chance="5.55" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="3" chance="5.55" /> <!-- Boots of Seal -->
+					<item id="2452" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2453" min="1" max="3" chance="5.55" /> <!-- Chain Gloves -->
+					<item id="2454" min="1" max="3" chance="5.55" /> <!-- Karmian Gloves -->
+					<item id="2495" min="1" max="3" chance="5.65" /> <!-- Chain Shield -->
+				</group>
+				<group chance="95">
+					<item id="852" min="1" max="3" chance="33.33" /> <!-- Moonstone Earring -->
+					<item id="883" min="1" max="3" chance="33.33" /> <!-- Aquastone Ring -->
+					<item id="915" min="1" max="1" chance="33.34" /> <!-- Aquastone Necklace -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="30">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="45" />
 			<height normal="126" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="852" min="1" max="3" chance="32.62" /> <!-- Moonstone Earring -->
-				<item id="883" min="1" max="3" chance="31.8" /> <!-- Aquastone Ring -->
-				<item id="915" min="1" max="1" chance="30.16" /> <!-- Aquastone Necklace -->
-				<item id="2495" min="1" max="3" chance="5.363" /> <!-- Chain Shield -->
-				<item id="2413" min="1" max="3" chance="5.342" /> <!-- Chain Hood -->
-				<item id="2431" min="1" max="3" chance="5.33" /> <!-- Plated Leather Boots -->
-				<item id="439" min="1" max="3" chance="5.309" /> <!-- Karmian Tunic -->
-				<item id="2454" min="1" max="3" chance="5.297" /> <!-- Karmian Gloves -->
-				<item id="2453" min="1" max="3" chance="5.288" /> <!-- Chain Gloves -->
-				<item id="2387" min="1" max="3" chance="5.264" /> <!-- Reinforced Mithril Gaiters -->
-				<item id="62" min="1" max="3" chance="5.254" /> <!-- Reinforced Mithril Boots -->
-				<item id="2433" min="1" max="3" chance="5.254" /> <!-- Boots of Seal -->
-				<item id="2432" min="1" max="3" chance="5.254" /> <!-- Dwarven Chain Boots -->
-				<item id="354" min="1" max="3" chance="5.242" /> <!-- Chain Mail Shirt -->
-				<item id="631" min="1" max="3" chance="5.242" /> <!-- Eldarake -->
-				<item id="381" min="1" max="3" chance="5.236" /> <!-- Chain Gaiters -->
-				<item id="2452" min="1" max="3" chance="5.234" /> <!-- Reinforced Mithril Gloves -->
-				<item id="2430" min="1" max="3" chance="5.231" /> <!-- Karmian Boots -->
-				<item id="397" min="1" max="3" chance="5.221" /> <!-- Reinforced Mithril Shirt -->
-				<item id="2429" min="1" max="3" chance="5.216" /> <!-- Chain Boots -->
-				<item id="471" min="1" max="3" chance="5.207" /> <!-- Karmian Stockings -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="7" max="20" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="951" min="1" max="1" chance="30.77" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="91533" min="1" max="1" chance="10.026" /> <!-- Armor Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="9.986" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91526" min="1" max="1" chance="9.97" /> <!-- Weapon Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25159" level="54" type="RaidBoss" name="Paniel the Unicorn" title="Raid Boss">
 		<parameters>
@@ -3118,7 +3315,7 @@
 		<acquire exp="47617113" sp="1428513" raidPoints="5" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="395734.20781" hpRegen="178.4276342" mp="505296.06" mpRegen="2.4" />
-			<attack physical="578.020172848672" magical="87.1154246692405" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="578.020172848672" magical="87.1154246692405" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="656.68767" magical="320.36" evasion="-18" />
 			<speed>
 				<walk ground="46" />
@@ -3144,59 +3341,74 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="62" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Boots -->
+					<item id="354" min="1" max="3" chance="5.55" /> <!-- Chain Mail Shirt -->
+					<item id="381" min="1" max="3" chance="5.55" /> <!-- Chain Gaiters -->
+					<item id="397" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Shirt -->
+					<item id="439" min="1" max="3" chance="5.55" /> <!-- Karmian Tunic -->
+					<item id="471" min="1" max="3" chance="5.55" /> <!-- Karmian Stockings -->
+					<item id="631" min="1" max="3" chance="5.55" /> <!-- Eldarake -->
+					<item id="2387" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gaiters -->
+					<item id="2413" min="1" max="3" chance="5.55" /> <!-- Chain Hood -->
+					<item id="2429" min="1" max="3" chance="5.55" /> <!-- Chain Boots -->
+					<item id="2430" min="1" max="3" chance="5.55" /> <!-- Karmian Boots -->
+					<item id="2431" min="1" max="3" chance="5.55" /> <!-- Plated Leather Boots -->
+					<item id="2432" min="1" max="3" chance="5.55" /> <!-- Dwarven Chain Boots -->
+					<item id="2433" min="1" max="3" chance="5.55" /> <!-- Boots of Seal -->
+					<item id="2452" min="1" max="3" chance="5.55" /> <!-- Reinforced Mithril Gloves -->
+					<item id="2453" min="1" max="3" chance="5.55" /> <!-- Chain Gloves -->
+					<item id="2454" min="1" max="3" chance="5.55" /> <!-- Karmian Gloves -->
+					<item id="2495" min="1" max="3" chance="5.65" /> <!-- Chain Shield -->
+				</group>
+				<group chance="90">
+					<item id="852" min="1" max="3" chance="33.33" /> <!-- Moonstone Earring -->
+					<item id="883" min="1" max="3" chance="33.33" /> <!-- Aquastone Ring -->
+					<item id="915" min="1" max="3" chance="33.34" /> <!-- Aquastone Necklace -->
+				</group>
+				<group chance="40">
+					<item id="71" min="1" max="1" chance="5.55" /> <!-- Flamberge -->
+					<item id="72" min="1" max="1" chance="5.55" /> <!-- Stormbringer -->
+					<item id="89" min="1" max="1" chance="5.55" /> <!-- Big Hammer -->
+					<item id="96" min="1" max="1" chance="5.55" /> <!-- Scythe -->
+					<item id="160" min="1" max="1" chance="5.55" /> <!-- Battle Axe -->
+					<item id="161" min="1" max="1" chance="5.55" /> <!-- Silver Axe -->
+					<item id="173" min="1" max="1" chance="5.55" /> <!-- Skull Graver -->
+					<item id="191" min="1" max="1" chance="5.55" /> <!-- Heavy Doom Hammer -->
+					<item id="192" min="1" max="1" chance="5.55" /> <!-- Crystal Staff -->
+					<item id="193" min="1" max="1" chance="5.55" /> <!-- Stick of Faith -->
+					<item id="194" min="1" max="1" chance="5.55" /> <!-- Heavy Doom Axe -->
+					<item id="226" min="1" max="1" chance="5.55" /> <!-- Cursed Dagger -->
+					<item id="230" min="1" max="1" chance="5.55" /> <!-- Needle Wolverine -->
+					<item id="232" min="1" max="1" chance="5.55" /> <!-- Dark Elven Dagger -->
+					<item id="263" min="1" max="1" chance="5.55" /> <!-- Chakram -->
+					<item id="281" min="1" max="1" chance="5.55" /> <!-- Crystallized Ice Bow -->
+					<item id="298" min="1" max="1" chance="5.55" /> <!-- Orcish Glaive -->
+					<item id="302" min="1" max="1" chance="5.65" /> <!-- Body Slasher -->
+				</group>
+				<group chance="100">
+					<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="30">
+					<item id="951" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="30" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="915" min="1" max="3" chance="30.48" /> <!-- Aquastone Necklace -->
-				<item id="852" min="1" max="3" chance="29.79" /> <!-- Moonstone Earring -->
-				<item id="883" min="1" max="3" chance="28.54" /> <!-- Aquastone Ring -->
-				<item id="2387" min="1" max="3" chance="5.338" /> <!-- Reinforced Mithril Gaiters -->
-				<item id="354" min="1" max="3" chance="5.335" /> <!-- Chain Mail Shirt -->
-				<item id="631" min="1" max="3" chance="5.333" /> <!-- Eldarake -->
-				<item id="2431" min="1" max="3" chance="5.331" /> <!-- Plated Leather Boots -->
-				<item id="2454" min="1" max="3" chance="5.315" /> <!-- Karmian Gloves -->
-				<item id="2495" min="1" max="3" chance="5.314" /> <!-- Chain Shield -->
-				<item id="62" min="1" max="3" chance="5.279" /> <!-- Reinforced Mithril Boots -->
-				<item id="2452" min="1" max="3" chance="5.268" /> <!-- Reinforced Mithril Gloves -->
-				<item id="2453" min="1" max="3" chance="5.262" /> <!-- Chain Gloves -->
-				<item id="381" min="1" max="3" chance="5.25" /> <!-- Chain Gaiters -->
-				<item id="397" min="1" max="3" chance="5.247" /> <!-- Reinforced Mithril Shirt -->
-				<item id="471" min="1" max="3" chance="5.245" /> <!-- Karmian Stockings -->
-				<item id="2429" min="1" max="3" chance="5.235" /> <!-- Chain Boots -->
-				<item id="2413" min="1" max="3" chance="5.221" /> <!-- Chain Hood -->
-				<item id="2433" min="1" max="3" chance="5.221" /> <!-- Boots of Seal -->
-				<item id="2432" min="1" max="3" chance="5.217" /> <!-- Dwarven Chain Boots -->
-				<item id="439" min="1" max="3" chance="5.216" /> <!-- Karmian Tunic -->
-				<item id="2430" min="1" max="3" chance="5.204" /> <!-- Karmian Boots -->
-				<item id="191" min="1" max="1" chance="2.289" /> <!-- Heavy Doom Hammer -->
-				<item id="193" min="1" max="1" chance="2.282" /> <!-- Stick of Faith -->
-				<item id="71" min="1" max="1" chance="2.276" /> <!-- Flamberge -->
-				<item id="96" min="1" max="1" chance="2.27" /> <!-- Scythe -->
-				<item id="89" min="1" max="1" chance="2.253" /> <!-- Big Hammer -->
-				<item id="161" min="1" max="1" chance="2.25" /> <!-- Silver Axe -->
-				<item id="173" min="1" max="1" chance="2.238" /> <!-- Skull Graver -->
-				<item id="230" min="1" max="1" chance="2.227" /> <!-- Needle Wolverine -->
-				<item id="281" min="1" max="1" chance="2.226" /> <!-- Crystallized Ice Bow -->
-				<item id="263" min="1" max="1" chance="2.216" /> <!-- Chakram -->
-				<item id="302" min="1" max="1" chance="2.219" /> <!-- Body Slasher -->
-				<item id="226" min="1" max="1" chance="2.213" /> <!-- Cursed Dagger -->
-				<item id="194" min="1" max="1" chance="2.205" /> <!-- Heavy Doom Axe -->
-				<item id="192" min="1" max="1" chance="2.202" /> <!-- Crystal Staff -->
-				<item id="298" min="1" max="1" chance="2.196" /> <!-- Orcish Glaive -->
-				<item id="160" min="1" max="1" chance="2.183" /> <!-- Battle Axe -->
-				<item id="232" min="1" max="1" chance="2.158" /> <!-- Dark Elven Dagger -->
-				<item id="72" min="1" max="1" chance="2.153" /> <!-- Stormbringer -->
-				<item id="952" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="9" max="26" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="951" min="1" max="1" chance="29.33" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="91528" min="1" max="1" chance="10.069" /> <!-- Weapon Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="10.06" /> <!-- Armor Varnish (C-grade) -->
-				<item id="91542" min="1" max="1" chance="10.044" /> <!-- Accessory Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25160" level="53" type="Monster" name="Rapini the Unicorn" title="Raid Fighter">
 		<parameters>
@@ -3207,7 +3419,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37079" hpRegen="60.1633937196702" mp="29169" mpRegen="2.4" />
-			<attack physical="1093.15424907494" magical="322.489091733196" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1093.15424907494" magical="322.489091733196" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="321.27489" magical="313.46" evasion="-18" />
 			<speed>
 				<walk ground="27" />
@@ -3242,7 +3454,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37079" hpRegen="60.1633937196702" mp="29169" mpRegen="2.4" />
-			<attack physical="1093.15424907494" magical="322.489091733196" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1093.15424907494" magical="322.489091733196" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="321.27489" magical="313.46" evasion="-18" />
 			<speed>
 				<walk ground="27" />
@@ -3303,10 +3515,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="50" />
-			<height normal="91" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -3336,7 +3544,7 @@
 					<item id="7902" min="1" max="1" chance="4.1" /> <!-- Doom Crusher -->
 				</group>
 				<group chance="80">
-					<item id="5287" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Breastplate -->
+					<item id="5287" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal breastplate -->
 					<item id="5288" min="1" max="1" chance="3" /> <!-- Sealed Dark Crystal Gaiters -->
 					<item id="5289" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Helmet -->
 					<item id="5290" min="1" max="1" chance="5" /> <!-- Sealed Dark Crystal Gloves -->
@@ -3380,6 +3588,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="50" />
+			<height normal="91" />
+		</collision>
 	</npc>
 	<npc id="25163" level="70" type="RaidBoss" name="Roaring Skylancer" title="Raid Boss">
 		<parameters>
@@ -3413,70 +3625,84 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="51">
+					<item id="78" min="1" max="1" chance="4.8" /> <!-- Great Sword -->
+					<item id="79" min="1" max="1" chance="4.8" /> <!-- Damascus -->
+					<item id="91" min="1" max="1" chance="4.8" /> <!-- Heavy War Axe -->
+					<item id="92" min="1" max="1" chance="4.8" /> <!-- Spirit's Staff -->
+					<item id="97" min="1" max="1" chance="4.8" /> <!-- Lance -->
+					<item id="142" min="1" max="1" chance="4.8" /> <!-- Keshanberk -->
+					<item id="148" min="1" max="1" chance="4.8" /> <!-- Sword of Valhalla -->
+					<item id="171" min="1" max="1" chance="4.8" /> <!-- Deadman's Glory -->
+					<item id="175" min="1" max="1" chance="4.8" /> <!-- Art of Battle Axe -->
+					<item id="210" min="1" max="1" chance="4.8" /> <!-- Staff of Evil Spirits -->
+					<item id="229" min="1" max="1" chance="4.8" /> <!-- Kris -->
+					<item id="234" min="1" max="1" chance="4.8" /> <!-- Demon's Dagger -->
+					<item id="243" min="1" max="1" chance="4.8" /> <!-- Twilight Knife -->
+					<item id="264" min="1" max="1" chance="4.7" /> <!-- Pata -->
+					<item id="267" min="1" max="1" chance="4.7" /> <!-- Arthro Nail -->
+					<item id="268" min="1" max="1" chance="4.7" /> <!-- Bellion Cestus -->
+					<item id="284" min="1" max="1" chance="4.7" /> <!-- Dark Elven Longbow -->
+					<item id="287" min="1" max="1" chance="4.7" /> <!-- Bow of Peril -->
+					<item id="91885" min="1" max="1" chance="4.7" /> <!-- Dismantler -->
+					<item id="91900" min="1" max="1" chance="4.7" /> <!-- Colichemarde -->
+					<item id="300" min="1" max="1" chance="4.7" /> <!-- Great Axe -->
+				</group>
+				<group chance="80">
+					<item id="110" min="1" max="1" chance="4.77" /> <!-- Doom Shield -->
+					<item id="357" min="1" max="1" chance="4.76" /> <!-- Zubei's Breastplate -->
+					<item id="383" min="1" max="1" chance="4.76" /> <!-- Zubei's Gaiters -->
+					<item id="503" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Helmet -->
+					<item id="554" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Boots -->
+					<item id="600" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Boots -->
+					<item id="612" min="1" max="1" chance="4.76" /> <!-- Sealed Zubei's Gauntlets -->
+					<item id="633" min="1" max="1" chance="4.76" /> <!-- Zubei's Shield -->
+					<item id="673" min="1" max="1" chance="4.76" /> <!-- Avadon Shield -->
+					<item id="2376" min="1" max="1" chance="4.76" /> <!-- Avadon Breastplate -->
+					<item id="2379" min="1" max="1" chance="4.76" /> <!-- Avadon Gaiters -->
+					<item id="2384" min="1" max="1" chance="4.76" /> <!-- Zubei's Leather Shirt -->
+					<item id="2388" min="1" max="1" chance="4.76" /> <!-- Zubei's Leather Gaiters -->
+					<item id="2390" min="1" max="1" chance="4.76" /> <!-- Avadon Leather Armor -->
+					<item id="2397" min="1" max="1" chance="4.76" /> <!-- Tunic of Zubei -->
+					<item id="2399" min="1" max="1" chance="4.77" /> <!-- Doom Tunic -->
+					<item id="2402" min="1" max="1" chance="4.77" /> <!-- Stockings of Zubei -->
+					<item id="2404" min="1" max="1" chance="4.77" /> <!-- Doom Stockings -->
+					<item id="2406" min="1" max="1" chance="4.76" /> <!-- Avadon Robe -->
+					<item id="2415" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Circlet -->
+					<item id="2464" min="1" max="1" chance="4.76" /> <!-- Sealed Avadon Gloves -->
+				</group>
+				<group chance="95">
+					<item id="856" min="1" max="1" chance="33.33" /> <!-- Adamantite Earring -->
+					<item id="887" min="1" max="1" chance="33.34" /> <!-- Adamantite Ring -->
+					<item id="918" min="1" max="1" chance="33.33" /> <!-- Adamantite Necklace -->
+				</group>
+				<group chance="100">
+					<item id="947" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+					<item id="948" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91530" min="1" max="1" chance="100" /> <!-- Weapon Varnish (B-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91537" min="1" max="1" chance="100" /> <!-- Armor Varnish (B-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91544" min="1" max="1" chance="100" /> <!-- Accessory Varnish (B-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="44" />
 			<height normal="51.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="918" min="1" max="1" chance="31.52" /> <!-- Adamantite Necklace -->
-				<item id="887" min="1" max="1" chance="30.94" /> <!-- Adamantite Ring -->
-				<item id="856" min="1" max="1" chance="30.26" /> <!-- Adamantite Earring -->
-				<item id="2388" min="1" max="1" chance="3.875" /> <!-- Zubei's Leather Gaiters -->
-				<item id="554" min="1" max="1" chance="3.874" /> <!-- Sealed Zubei's Boots -->
-				<item id="2406" min="1" max="1" chance="3.871" /> <!-- Avadon Robe -->
-				<item id="2397" min="1" max="1" chance="3.87" /> <!-- Tunic of Zubei -->
-				<item id="2464" min="1" max="1" chance="3.869" /> <!-- Sealed Avadon Gloves -->
-				<item id="600" min="1" max="1" chance="3.866" /> <!-- Sealed Avadon Boots -->
-				<item id="357" min="1" max="1" chance="3.839" /> <!-- Zubei's Breastplate -->
-				<item id="2399" min="1" max="1" chance="3.837" /> <!-- Tunic of Doom -->
-				<item id="110" min="1" max="1" chance="3.827" /> <!-- Doom Shield -->
-				<item id="2376" min="1" max="1" chance="3.826" /> <!-- Avadon Breastplate -->
-				<item id="633" min="1" max="1" chance="3.824" /> <!-- Zubei's Shield -->
-				<item id="2390" min="1" max="1" chance="3.809" /> <!-- Avadon Leather Armor -->
-				<item id="2402" min="1" max="1" chance="3.802" /> <!-- Stockings of Zubei -->
-				<item id="673" min="1" max="1" chance="3.798" /> <!-- Avadon Shield -->
-				<item id="2415" min="1" max="1" chance="3.797" /> <!-- Sealed Avadon Circlet -->
-				<item id="2384" min="1" max="1" chance="3.791" /> <!-- Zubei's Leather Shirt -->
-				<item id="2404" min="1" max="1" chance="3.788" /> <!-- Stockings of Doom -->
-				<item id="383" min="1" max="1" chance="3.768" /> <!-- Zubei's Gaiters -->
-				<item id="612" min="1" max="1" chance="3.761" /> <!-- Sealed Zubei's Gauntlets -->
-				<item id="2379" min="1" max="1" chance="3.76" /> <!-- Avadon Gaiters -->
-				<item id="503" min="1" max="1" chance="3.739" /> <!-- Sealed Zubei's Helmet -->
-				<item id="300" min="1" max="1" chance="2.7735" /> <!-- Great Axe -->
-				<item id="243" min="1" max="1" chance="2.746" /> <!-- Twilight Knife -->
-				<item id="264" min="1" max="1" chance="2.739" /> <!-- Pata -->
-				<item id="287" min="1" max="1" chance="2.724" /> <!-- Bow of Peril -->
-				<item id="234" min="1" max="1" chance="2.722" /> <!-- Demon's Dagger -->
-				<item id="171" min="1" max="1" chance="2.72" /> <!-- Deadman's Glory -->
-				<item id="268" min="1" max="1" chance="2.714" /> <!-- Bellion Cestus -->
-				<item id="210" min="1" max="1" chance="2.712" /> <!-- Staff of Evil Spirits -->
-				<item id="175" min="1" max="1" chance="2.712" /> <!-- Art of Battle Axe -->
-				<item id="92" min="1" max="1" chance="2.709" /> <!-- Spirit's Staff -->
-				<item id="229" min="1" max="1" chance="2.696" /> <!-- Kris -->
-				<item id="267" min="1" max="1" chance="2.686" /> <!-- Arthro Nail -->
-				<item id="142" min="1" max="1" chance="2.684" /> <!-- Keshanberk -->
-				<item id="284" min="1" max="1" chance="2.682" /> <!-- Dark Elven Longbow -->
-				<item id="78" min="1" max="1" chance="2.666" /> <!-- Great Sword -->
-				<item id="91" min="1" max="1" chance="2.66" /> <!-- Heavy War Axe -->
-				<item id="148" min="1" max="1" chance="2.658" /> <!-- Sword of Valhalla -->
-				<item id="97" min="1" max="1" chance="2.641" /> <!-- Lance -->
-				<item id="79" min="1" max="1" chance="2.611" /> <!-- Damascus -->
-				<item id="70000" min="15" max="45" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="948" min="1" max="1" chance="80.28" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<item id="947" min="1" max="1" chance="20.04" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-				<item id="91537" min="1" max="1" chance="5.036" /> <!-- Armor Varnish (B-grade) -->
-				<item id="91544" min="1" max="1" chance="5.008" /> <!-- Accessory Varnish (B-grade) -->
-				<item id="91530" min="1" max="1" chance="4.965" /> <!-- Weapon Varnish (B-grade) -->
-				<item id="90898" min="1" max="1" chance="0.75" /> <!-- Agathion's Soul -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25166" level="25" type="RaidBoss" name="Ikuntai" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25167" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25168" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25167" count="2" respawnTime="360" weightPoint="1" /> <!-- Ikuntai's Servitor -->
+				<npc id="25168" count="2" respawnTime="360" weightPoint="1" /> <!-- Ikuntai's Pawn -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="2" />
@@ -3516,25 +3742,34 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="45">
+					<item id="101" min="1" max="1" chance="16.66" /> <!-- Scroll of Wisdom -->
+					<item id="167" min="1" max="1" chance="16.66" /> <!-- Scalpel -->
+					<item id="221" min="1" max="1" chance="16.66" /> <!-- Assassin Knife -->
+					<item id="312" min="1" max="1" chance="16.66" /> <!-- Branch of Life -->
+					<item id="156" min="1" max="1" chance="16.66" /> <!-- Hand Axe -->
+					<item id="166" min="1" max="1" chance="16.7" /> <!-- Heavy Mace -->
+				</group>
+				<group chance="50">
+					<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="39" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="312" min="1" max="1" chance="7.559" /> <!-- Branch of Life -->
-				<item id="221" min="1" max="1" chance="7.529" /> <!-- Assassin Knife -->
-				<item id="156" min="1" max="1" chance="7.511" /> <!-- Hand Axe -->
-				<item id="167" min="1" max="1" chance="7.51" /> <!-- Scalpel -->
-				<item id="166" min="1" max="1" chance="7.5045" /> <!-- Heavy Mace -->
-				<item id="101" min="1" max="1" chance="7.491" /> <!-- Scroll of Wisdom -->
-				<item id="70000" min="3" max="8" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="955" min="1" max="1" chance="50.82" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="91526" min="1" max="1" chance="4.993" /> <!-- Weapon Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="4.97" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="4.942" /> <!-- Armor Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25167" level="24" type="Monster" name="Ikuntai's Servitor" title="Raid Fighter">
 		<parameters>
@@ -3648,31 +3883,47 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="436" min="1" max="3" chance="20" /> <!-- Tunic of Knowledge -->
+					<item id="469" min="1" max="3" chance="20" /> <!-- Stockings of Knowledge -->
+					<item id="2423" min="1" max="3" chance="20" /> <!-- Boots of Knowledge -->
+					<item id="2447" min="1" max="3" chance="20" /> <!-- Gloves of Knowledge -->
+					<item id="47" min="1" max="3" chance="20" /> <!-- Helmet -->
+				</group>
+				<group chance="95">
+					<item id="849" min="1" max="3" chance="33.33" /> <!-- Tiger's Eye -->
+					<item id="880" min="1" max="3" chance="33.33" /> <!-- Black Pearl Ring -->
+					<item id="912" min="1" max="1" chance="33.34" /> <!-- Near Forest Necklace -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="5">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="24" />
 			<height normal="52" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="849" min="1" max="3" chance="32.34" /> <!-- Tiger's Eye -->
-				<item id="880" min="1" max="3" chance="31.32" /> <!-- Black Pearl Ring -->
-				<item id="912" min="1" max="1" chance="30.39" /> <!-- Near Forest Necklace -->
-				<item id="469" min="1" max="3" chance="19.67" /> <!-- Stockings of Knowledge -->
-				<item id="436" min="1" max="3" chance="19.64" /> <!-- Tunic of Knowledge -->
-				<item id="2423" min="1" max="3" chance="19.28" /> <!-- Boots of Knowledge -->
-				<item id="47" min="1" max="3" chance="19.25" /> <!-- Helmet -->
-				<item id="2447" min="1" max="3" chance="18.1" /> <!-- Gloves of Knowledge -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="3" max="8" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25170" level="38" type="RaidBoss" name="Lizardmen Captain Hellion" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25171" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25172" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25171" count="3" respawnTime="360" weightPoint="1" /> <!-- Hellion's Archers -->
+				<npc id="25172" count="2" respawnTime="360" weightPoint="1" /> <!-- Hellion's Escort -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4752" level="3" />
@@ -3710,40 +3961,56 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="351" min="1" max="3" chance="5" /> <!-- Breastplate -->
+					<item id="378" min="1" max="3" chance="5" /> <!-- Compound Scale Gaiters -->
+					<item id="379" min="1" max="3" chance="5" /> <!-- Dwarven Scale Gaiters -->
+					<item id="553" min="1" max="3" chance="5" /> <!-- Iron Boots -->
+					<item id="349" min="1" max="3" chance="5" /> <!-- Compound Scale Mail -->
+					<item id="350" min="1" max="3" chance="5" /> <!-- Dwarven Scale Mail -->
+					<item id="47" min="1" max="3" chance="5" /> <!-- Helmet -->
+					<item id="63" min="1" max="3" chance="5" /> <!-- Gauntlets -->
+					<item id="393" min="1" max="3" chance="5" /> <!-- Mithril Banded Mail -->
+					<item id="415" min="1" max="3" chance="5" /> <!-- Mithril Banded Gaiters -->
+					<item id="58" min="1" max="3" chance="5" /> <!-- Mithril Breastplate -->
+					<item id="59" min="1" max="3" chance="5" /> <!-- Mithril Gaiters -->
+					<item id="436" min="1" max="3" chance="5" /> <!-- Tunic of Knowledge -->
+					<item id="469" min="1" max="3" chance="5" /> <!-- Stockings of Knowledge -->
+					<item id="2423" min="1" max="3" chance="5" /> <!-- Boots of Knowledge -->
+					<item id="2447" min="1" max="3" chance="5" /> <!-- Gloves of Knowledge -->
+					<item id="2422" min="1" max="3" chance="5" /> <!-- Reinforced Leather Boots -->
+					<item id="2446" min="1" max="3" chance="5" /> <!-- Reinforced Leather Gloves -->
+					<item id="416" min="1" max="3" chance="5" /> <!-- Reinforced Leather Gaiters -->
+					<item id="394" min="1" max="3" chance="5" /> <!-- Reinforced Leather Shirt -->
+				</group>
+				<group chance="80">
+					<item id="849" min="1" max="3" chance="33.33" /> <!-- Tiger's Eye -->
+					<item id="880" min="1" max="3" chance="33.33" /> <!-- Black Pearl Ring -->
+					<item id="912" min="1" max="1" chance="33.34" /> <!-- Near Forest Necklace -->
+				</group>
+				<group chance="100">
+					<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" grown="36" />
 			<height normal="63" grown="76" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="912" min="1" max="1" chance="14.605" /> <!-- Near Forest Necklace -->
-				<item id="849" min="1" max="3" chance="14.605" /> <!-- Tiger's Eye -->
-				<item id="880" min="1" max="3" chance="14.6" /> <!-- Black Pearl Ring -->
-				<item id="378" min="1" max="3" chance="2.647" /> <!-- Compound Scale Gaiters -->
-				<item id="349" min="1" max="3" chance="2.6465" /> <!-- Compound Scale Mail -->
-				<item id="393" min="1" max="3" chance="2.6445" /> <!-- Mithril Banded Mail -->
-				<item id="63" min="1" max="3" chance="2.6435" /> <!-- Gauntlets -->
-				<item id="47" min="1" max="3" chance="2.6405" /> <!-- Helmet -->
-				<item id="379" min="1" max="3" chance="2.64" /> <!-- Dwarven Scale Gaiters -->
-				<item id="2446" min="1" max="3" chance="2.636" /> <!-- Reinforced Leather Gloves -->
-				<item id="2447" min="1" max="3" chance="2.6355" /> <!-- Gloves of Knowledge -->
-				<item id="416" min="1" max="3" chance="2.635" /> <!-- Reinforced Leather Gaiters -->
-				<item id="469" min="1" max="3" chance="2.633" /> <!-- Stockings of Knowledge -->
-				<item id="350" min="1" max="3" chance="2.6325" /> <!-- Dwarven Scale Mail -->
-				<item id="553" min="1" max="3" chance="2.623" /> <!-- Iron Boots -->
-				<item id="351" min="1" max="3" chance="2.6185" /> <!-- Breastplate -->
-				<item id="415" min="1" max="3" chance="2.607" /> <!-- Mithril Banded Gaiters -->
-				<item id="2422" min="1" max="3" chance="2.5995" /> <!-- Reinforced Leather Boots -->
-				<item id="58" min="1" max="3" chance="2.595" /> <!-- Mithril Breastplate -->
-				<item id="59" min="1" max="3" chance="2.5935" /> <!-- Mithril Gaiters -->
-				<item id="2423" min="1" max="3" chance="2.5855" /> <!-- Boots of Knowledge -->
-				<item id="436" min="1" max="3" chance="2.5835" /> <!-- Tunic of Knowledge -->
-				<item id="394" min="1" max="3" chance="2.58" /> <!-- Reinforced Leather Shirt -->
-				<item id="955" min="2" max="4" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="5" max="15" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="4" max="12" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25171" level="37" type="Monster" name="Hellion's Archers" title="Raid Fighter">
 		<parameters>
@@ -3822,8 +4089,8 @@
 	<npc id="25173" level="45" type="RaidBoss" name="Tiger King Karuta" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25174" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25175" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25174" count="2" respawnTime="360" weightPoint="1" /> <!-- Karuta's Follower -->
+				<npc id="25175" count="2" respawnTime="360" weightPoint="1" /> <!-- Karuta's Subordinate -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="4" />
@@ -3860,28 +4127,41 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="90">
+					<item id="61" min="2" max="4" chance="20" /> <!-- Mithril Gloves -->
+					<item id="396" min="2" max="4" chance="20" /> <!-- Salamander Skin Mail -->
+					<item id="497" min="2" max="4" chance="20" /> <!-- Chain Helmet -->
+					<item id="607" min="2" max="4" chance="20" /> <!-- Ogre Power Gauntlets -->
+					<item id="2427" min="2" max="4" chance="20" /> <!-- Salamander Skin Boots -->
+				</group>
+				<group chance="95">
+					<item id="851" min="1" max="3" chance="33.33" /> <!-- Onyx Beast's Eye Earring -->
+					<item id="882" min="1" max="3" chance="33.33" /> <!-- Mithril Ring -->
+					<item id="914" min="1" max="1" chance="33.34" /> <!-- Dark Necklace -->
+				</group>
+				<group chance="100">
+					<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="2" max="8" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="72" />
 			<height normal="87" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="882" min="1" max="3" chance="33.23" /> <!-- Mithril Ring -->
-				<item id="914" min="1" max="1" chance="30.46" /> <!-- Dark Necklace -->
-				<item id="851" min="1" max="3" chance="30.29" /> <!-- Onyx Beast's Eye Earring -->
-				<item id="607" min="2" max="4" chance="18.33" /> <!-- Ogre Power Gauntlets -->
-				<item id="497" min="2" max="4" chance="18.24" /> <!-- Chain Helmet -->
-				<item id="61" min="2" max="4" chance="18.11" /> <!-- Mithril Gloves -->
-				<item id="396" min="2" max="4" chance="17.74" /> <!-- Salamander Skin Mail -->
-				<item id="2427" min="2" max="4" chance="17.29" /> <!-- Salamander Skin Boots -->
-				<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="2" max="8" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="6" max="18" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91533" min="1" max="1" chance="10.067" /> <!-- Armor Varnish (D-grade) -->
-				<item id="91540" min="1" max="1" chance="9.997" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91526" min="1" max="1" chance="9.968" /> <!-- Weapon Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25174" level="44" type="Monster" name="Karuta's Follower" title="Raid Fighter">
 		<parameters>
@@ -3961,8 +4241,8 @@
 	<npc id="25176" level="55" type="RaidBoss" name="Black Lily" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25177" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25178" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25177" count="1" respawnTime="360" weightPoint="1" /> <!-- Guardian Knight of Black Lily -->
+				<npc id="25178" count="4" respawnTime="360" weightPoint="1" /> <!-- Servitor of Black Lily -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="DDMagic_a" id="4192" level="5" />
@@ -3974,7 +4254,7 @@
 		<acquire exp="52925400" sp="1587762" raidPoints="5" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="420467.42646" hpRegen="178.4276342" mp="515402.76" mpRegen="2.4" />
-			<attack physical="610.439011291351" magical="93.5186493178929" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="610.439011291351" magical="93.5186493178929" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="670.9086" magical="327.3" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -4004,38 +4284,51 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="498" min="2" max="4" chance="6.66" /> <!-- Steel Plate Helmet -->
+					<item id="398" min="1" max="3" chance="6.66" /> <!-- Plated Leather Armor -->
+					<item id="418" min="1" max="3" chance="6.66" /> <!-- Plated Leather Gaiters -->
+					<item id="2434" min="2" max="4" chance="6.66" /> <!-- Rind Leather Boots -->
+					<item id="2456" min="2" max="4" chance="6.66" /> <!-- Dwarven Chain Gloves -->
+					<item id="2457" min="2" max="4" chance="6.66" /> <!-- Gloves of Seal -->
+					<item id="2458" min="2" max="4" chance="6.66" /> <!-- Rind Leather Gloves -->
+					<item id="355" min="1" max="3" chance="6.66" /> <!-- Dwarven Chain Mail Shirt -->
+					<item id="382" min="1" max="3" chance="6.66" /> <!-- Dwarven Chain Gaiters -->
+					<item id="399" min="1" max="3" chance="6.66" /> <!-- Rind Leather Armor -->
+					<item id="419" min="1" max="3" chance="6.66" /> <!-- Rind Leather Gaiters -->
+					<item id="440" min="1" max="3" chance="6.66" /> <!-- Robe of Seal -->
+					<item id="500" min="2" max="4" chance="6.66" /> <!-- Great Helmet -->
+					<item id="632" min="2" max="4" chance="6.66" /> <!-- Knight's Shield -->
+					<item id="1126" min="2" max="4" chance="6.76" /> <!-- Crimson Boots -->
+				</group>
+				<group chance="95">
+					<item id="853" min="3" max="5" chance="33.33" /> <!-- Earring of Protection -->
+					<item id="884" min="3" max="5" chance="33.33" /> <!-- Ring of Protection -->
+					<item id="916" min="1" max="3" chance="33.34" /> <!-- Necklace of Protection -->
+				</group>
+				<group chance="100">
+					<item id="952" min="8" max="12" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="100">
+					<item id="951" min="4" max="6" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91528" min="1" max="1" chance="100" /> <!-- Weapon Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91535" min="1" max="1" chance="100" /> <!-- Armor Varnish (C-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91542" min="1" max="1" chance="100" /> <!-- Accessory Varnish (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="30.7" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="916" min="1" max="3" chance="33.25" /> <!-- Necklace of Protection -->
-				<item id="884" min="3" max="5" chance="32.52" /> <!-- Ring of Protection -->
-				<item id="853" min="3" max="5" chance="31.14" /> <!-- Earring of Protection -->
-				<item id="1126" min="2" max="4" chance="6.482" /> <!-- Crimson Boots -->
-				<item id="355" min="1" max="3" chance="6.384" /> <!-- Dwarven Chain Mail Shirt -->
-				<item id="2456" min="2" max="4" chance="6.374" /> <!-- Dwarven Chain Gloves -->
-				<item id="398" min="1" max="3" chance="6.368" /> <!-- Plated Leather Armor -->
-				<item id="500" min="2" max="4" chance="6.365" /> <!-- Great Helmet -->
-				<item id="382" min="1" max="3" chance="6.329" /> <!-- Dwarven Chain Gaiters -->
-				<item id="418" min="1" max="3" chance="6.327" /> <!-- Plated Leather Gaiters -->
-				<item id="632" min="2" max="4" chance="6.324" /> <!-- Knight's Shield -->
-				<item id="399" min="1" max="3" chance="6.318" /> <!-- Rind Leather Armor -->
-				<item id="2458" min="2" max="4" chance="6.315" /> <!-- Rind Leather Gloves -->
-				<item id="2457" min="2" max="4" chance="6.287" /> <!-- Gloves of Seal -->
-				<item id="440" min="1" max="3" chance="6.279" /> <!-- Robe of Seal -->
-				<item id="498" min="2" max="4" chance="6.275" /> <!-- Steel Plate Helmet -->
-				<item id="2434" min="2" max="4" chance="6.266" /> <!-- Rind Leather Boots -->
-				<item id="419" min="1" max="3" chance="6.261" /> <!-- Rind Leather Gaiters -->
-				<item id="951" min="4" max="6" chance="100" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="952" min="8" max="12" chance="100" /> <!-- Scroll: Enchant Armor (C-grade) -->
-				<item id="70000" min="9" max="27" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91542" min="1" max="1" chance="10.068" /> <!-- Accessory Varnish (C-grade) -->
-				<item id="91535" min="1" max="1" chance="10.057" /> <!-- Armor Varnish (C-grade) -->
-				<item id="91528" min="1" max="1" chance="10.042" /> <!-- Weapon Varnish (C-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25177" level="54" type="Monster" name="Guardian Knight of Black Lily" title="Raid Fighter">
 		<parameters>
@@ -4046,7 +4339,7 @@
 		<equipment rhand="75" /> <!-- Caliburs -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="62.194388632129" mp="29752" mpRegen="2.4" />
-			<attack physical="2312.08069139469" magical="1393.84679470785" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2312.08069139469" magical="1393.84679470785" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="328.343835" magical="320.36" evasion="-18" />
 			<speed>
 				<walk ground="27" />
@@ -4083,7 +4376,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="62.194388632129" mp="29752" mpRegen="2.4" />
-			<attack physical="1156.04034569734" magical="348.461698676962" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1156.04034569734" magical="348.461698676962" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="328.343835" magical="320.36" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -4117,15 +4410,14 @@
 	<npc id="25179" level="60" type="RaidBoss" name="Giant Statue Guardian Karum" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25180" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25181" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25180" count="3" respawnTime="360" weightPoint="1" /> <!-- Karum's Guard -->
+				<npc id="25181" count="1" respawnTime="360" weightPoint="1" /> <!-- Karum's Warrior -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="6" />
 		</parameters>
 		<race>GIANT</race>
 		<sex>MALE</sex>
-		<equipment rhand="4028" /> <!-- Giant Cannon -->
 		<acquire exp="34637834" sp="8313" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1326600.14984958" hpRegen="182.410955849033" mp="1036.8" mpRegen="2.4" />
@@ -4168,10 +4460,9 @@
 		</parameters>
 		<race>GIANT</race>
 		<sex>MALE</sex>
-		<equipment rhand="3938" /> <!-- Monster Only (Lesser Giant Wizard's Weapon) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23070.2557526169" hpRegen="71.371053660127" mp="1007.0" mpRegen="2.4" />
-			<attack physical="1996.68410988141" magical="872.03634502851" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1996.68410988141" magical="872.03634502851" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="364.223895" magical="355.36" evasion="-18" />
 			<speed>
 				<walk ground="15" />
@@ -4210,7 +4501,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34433.2175412192" hpRegen="71.371053660127" mp="1007.0" mpRegen="2.4" />
-			<attack physical="2995.10104234817" magical="1962.16762114757" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2995.10104234817" magical="1962.16762114757" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="364.223895" magical="355.36" evasion="-18" />
 			<speed>
 				<walk ground="27" />
@@ -4243,8 +4534,8 @@
 	<npc id="25182" level="59" type="RaidBoss" name="Demon Kuri" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25183" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25184" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25183" count="2" respawnTime="360" weightPoint="1" /> <!-- Kuri's Wife -->
+				<npc id="25184" count="2" respawnTime="360" weightPoint="1" /> <!-- Devil Blader of Chaos -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="5" />
@@ -4333,7 +4624,6 @@
 	<npc id="25184" level="58" type="Monster" name="Devil Blader of Chaos" title="Raid Fighter">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="1472" /> <!-- Dreadbane -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="16728.062067113" hpRegen="69.6906910362243" mp="977.4" mpRegen="2.4" />
 			<attack physical="1426.0444120344" magical="460.012771989048" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
@@ -4370,15 +4660,14 @@
 	<npc id="25185" level="35" type="RaidBoss" name="Tasaba Patriarch Hellena" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25186" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25187" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25186" count="3" respawnTime="360" weightPoint="1" /> <!-- Hellena's Sniper -->
+				<npc id="25187" count="2" respawnTime="360" weightPoint="1" /> <!-- Hellena's Soldier -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4751" level="3" />
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="225" /> <!-- Mithril Dagger -->
 		<acquire exp="5476116" sp="1314" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="208348.705363847" hpRegen="66.9859801832901" mp="402.6" mpRegen="1.8" />
@@ -4420,7 +4709,6 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="272" /> <!-- Forest Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7052.86747194841" hpRegen="25.6128307622386" mp="387.72" mpRegen="1.8" />
 			<attack physical="303.485602119585" magical="48.1624477605241" random="5" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
@@ -4456,10 +4744,9 @@
 	<npc id="25187" level="34" type="Monster" name="Hellena's Soldier" title="Raid Fighter">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="16" /> <!-- Great Spear -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="5263.33393428986" hpRegen="25.6128307622386" mp="387.72" mpRegen="1.8" />
-			<attack physical="303.485602119585" magical="48.1624477605241" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="303.485602119585" magical="48.1624477605241" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="199.4229" magical="194.58" evasion="-18" />
 			<speed>
 				<walk ground="40" />
@@ -4500,7 +4787,7 @@
 		<acquire exp="2417861" sp="580" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="322140.202131064" hpRegen="54.2850964385025" mp="329.4" mpRegen="1.5" />
-			<attack physical="222.437554766423" magical="28.8595106837795" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="222.437554766423" magical="28.8595106837795" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="355.39281" magical="173.38" evasion="-18" />
 			<speed>
 				<walk ground="100" />
@@ -4537,8 +4824,8 @@
 	<npc id="25189" level="34" type="RaidBoss" name="Cronos' Servitor Mumu" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25190" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25191" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25190" count="3" respawnTime="360" weightPoint="1" /> <!-- Mumu's Wizard -->
+				<npc id="25191" count="1" respawnTime="360" weightPoint="1" /> <!-- Mumu's Warrior -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeHold_a" id="4197" level="3" />
@@ -4548,7 +4835,7 @@
 		<acquire exp="2417862" sp="580" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="197375.02253587" hpRegen="64.0320769055964" mp="387.72" mpRegen="1.8" />
-			<attack physical="303.485602119585" magical="48.1624477605241" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="303.485602119585" magical="48.1624477605241" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="398.8458" magical="194.58" evasion="-18" />
 			<speed>
 				<walk ground="48" />
@@ -4589,7 +4876,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6689.08130706126" hpRegen="24.5170941308607" mp="372.96" mpRegen="1.8" />
-			<attack physical="374.810708687992" magical="79.6018953075482" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="374.810708687992" magical="79.6018953075482" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="193.846425" magical="189.14" evasion="-18" />
 			<speed>
 				<walk ground="48" />
@@ -4628,7 +4915,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="9983.70344337502" hpRegen="24.5170941308607" mp="372.96" mpRegen="1.8" />
-			<attack physical="562.230118784958" magical="179.112100596385" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="562.230118784958" magical="179.112100596385" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="193.846425" magical="189.14" evasion="-18" />
 			<speed>
 				<walk ground="80" />
@@ -4661,8 +4948,8 @@
 	<npc id="25192" level="43" type="RaidBoss" name="Earth Protector Panathen" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25193" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25194" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25193" count="1" respawnTime="360" weightPoint="1" /> <!-- Panathen's Knight -->
+				<npc id="25194" count="4" respawnTime="360" weightPoint="1" /> <!-- Panathen's Protectors -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="DDMagic_a" id="4191" level="4" />
@@ -4704,27 +4991,40 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="95">
+					<item id="438" min="1" max="3" chance="25" /> <!-- Sage's Rags -->
+					<item id="2451" min="1" max="3" chance="25" /> <!-- Sage's Worn Gloves -->
+					<item id="1125" min="1" max="3" chance="25" /> <!-- Assault Boots -->
+					<item id="630" min="1" max="3" chance="25" /> <!-- Square Shield -->
+				</group>
+				<group chance="95">
+					<item id="851" min="1" max="3" chance="33.33" /> <!-- Onyx Beast's Eye Earring -->
+					<item id="882" min="1" max="3" chance="33.33" /> <!-- Mithril Ring -->
+					<item id="914" min="1" max="1" chance="33.34" /> <!-- Dark Necklace -->
+				</group>
+				<group chance="100">
+					<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
+				</group>
+				<group chance="100">
+					<item id="956" min="2" max="8" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91526" min="1" max="1" chance="100" /> <!-- Weapon Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91533" min="1" max="1" chance="100" /> <!-- Armor Varnish (D-grade) -->
+				</group>
+				<group chance="10">
+					<item id="91540" min="1" max="1" chance="100" /> <!-- Accessory Varnish (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="16" />
 			<height normal="31" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="851" min="1" max="3" chance="32.99" /> <!-- Onyx Beast's Eye Earring -->
-				<item id="914" min="1" max="1" chance="31.83" /> <!-- Dark Necklace -->
-				<item id="882" min="1" max="3" chance="30.3" /> <!-- Mithril Ring -->
-				<item id="2451" min="1" max="3" chance="24.855" /> <!-- Sage's Worn Gloves -->
-				<item id="1125" min="1" max="3" chance="24.325" /> <!-- Assault Boots -->
-				<item id="438" min="1" max="3" chance="24.285" /> <!-- Sage's Rags -->
-				<item id="630" min="1" max="3" chance="23.105" /> <!-- Square Shield -->
-				<item id="955" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<item id="956" min="2" max="8" chance="100" /> <!-- Scroll: Enchant Armor (D-grade) -->
-				<item id="70000" min="6" max="17" chance="100" /> <!-- Sealed Rune - Stage 1 -->
-				<item id="91540" min="1" max="1" chance="10.06" /> <!-- Accessory Varnish (D-grade) -->
-				<item id="91533" min="1" max="1" chance="10.051" /> <!-- Armor Varnish (D-grade) -->
-				<item id="91526" min="1" max="1" chance="9.944" /> <!-- Weapon Varnish (D-grade) -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25193" level="42" type="Monster" name="Panathen's Knight" title="Raid Fighter">
 		<parameters>
@@ -4812,7 +5112,7 @@
 		<acquire exp="4596478" sp="1103" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="4480632.85490899" hpRegen="294.21090607215" mp="1345.8" mpRegen="2.7" />
-			<attack physical="4309.76223426093" magical="2869.61548504493" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4309.76223426093" magical="2869.61548504493" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="887.74791" magical="433.08" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -4848,19 +5148,18 @@
 	<npc id="25199" level="72" type="RaidBoss" name="Water Dragon Priest Sheshark" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25200" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25201" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25200" count="3" respawnTime="360" weightPoint="1" /> <!-- Sheshark's Family -->
+				<npc id="25201" count="1" respawnTime="360" weightPoint="1" /> <!-- Sheshark's Escort -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="7" />
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="181" /> <!-- Mace of Miracle -->
 		<acquire exp="5139653" sp="1233" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="2300759.52593767" hpRegen="299.92321639468" mp="1410.0" mpRegen="3" />
-			<attack physical="4561.13268672246" magical="3254.54886115175" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4561.13268672246" magical="3254.54886115175" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="916.07841" magical="446.9" evasion="-18" />
 			<speed>
 				<walk ground="43" />

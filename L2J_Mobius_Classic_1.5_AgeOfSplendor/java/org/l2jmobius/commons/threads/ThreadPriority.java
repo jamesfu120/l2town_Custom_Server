@@ -22,8 +22,8 @@ package org.l2jmobius.commons.threads;
 
 /**
  * Defines different levels of thread priorities.<br>
- * This enum provides a convenient way to set thread priorities in a readable and maintainable manner.<br>
- * The priorities range from 1 (lowest) to 10 (highest), aligning with Java's standard thread priority levels.
+ * This {@code ThreadPriority} enum provides a convenient way to set thread priorities in a readable and maintainable manner.<br>
+ * The priorities range from {@code 1} (lowest) to {@code 10} (highest), aligning with Java's standard thread priority levels.
  * @author Mobius
  * @since December 8th, 2023
  */
@@ -82,8 +82,9 @@ public enum ThreadPriority
 	private final int _id;
 	
 	/**
-	 * Constructs a new {@code ThreadPriority} instance with the specified priority level.
-	 * @param id the priority level, ranging from 1 to 10.
+	 * Creates a new {@code ThreadPriority} with a specific ID.<br>
+	 * The {@code id} represents the numerical priority level.
+	 * @param id The priority level from 1 to 10.
 	 */
 	ThreadPriority(int id)
 	{
@@ -91,8 +92,8 @@ public enum ThreadPriority
 	}
 	
 	/**
-	 * Returns the numerical ID of the priority level.
-	 * @return the priority level as an integer.
+	 * Retrieves the unique priority level associated with this {@code ThreadPriority}.
+	 * @return the integer value of the priority.
 	 */
 	public int getId()
 	{

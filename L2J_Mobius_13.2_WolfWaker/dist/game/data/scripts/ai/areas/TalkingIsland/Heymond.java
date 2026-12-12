@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Heymond AI.
+ * Defines the artificial intelligence behavior for the {@code Heymond} NPC.<br>
+ * This class handles the logic for how this character interacts with players on Talking Island.
  * @author St3eT
  */
 public class Heymond extends Script
@@ -31,13 +32,24 @@ public class Heymond extends Script
 	// NPCs
 	private static final int BANETTE = 33114;
 	
+	/**
+	 * Private constructor for the {@code Heymond} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Heymond()
 	{
 		addSpawnId(BANETTE);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Heymond} script.<br>
+	 * It processes logic for NPC interactions and shouts.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SHOUT"))
 		{
@@ -60,18 +72,26 @@ public class Heymond extends Script
 				}
 			}
 			
-			startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Heymond} application.<br>
+	 * It initializes a new instance of the {@code Heymond} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Heymond();

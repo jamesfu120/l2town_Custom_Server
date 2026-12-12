@@ -21,11 +21,16 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles a request from the client to remove a {@code Henna} item.<br>
+ * This packet is processed by the server to update the player's current status.
+ */
 public class RequestHennaRemove extends ClientPacket
 {
 	private int _symbolId;
@@ -45,7 +50,7 @@ public class RequestHennaRemove extends ClientPacket
 			return;
 		}
 		
-		if (!getClient().getFloodProtectors().canPerformTransaction())
+		if (!getClient().getFloodProtectors().canPerformTransaction() || !RequestHennaEquip.isAtSymbolMaker(player))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
@@ -53,14 +58,15 @@ public class RequestHennaRemove extends ClientPacket
 		
 		Henna henna;
 		boolean found = false;
+		final HennaList hennas = player.getHennaList();
 		for (int i = 1; i <= 4; i++)
 		{
-			henna = player.getHenna(i);
+			henna = hennas.get(i);
 			if ((henna != null) && (henna.getDyeId() == _symbolId))
 			{
 				if (player.getAdena() >= henna.getCancelFee())
 				{
-					player.removeHenna(i);
+					hennas.remove(i);
 				}
 				else
 				{

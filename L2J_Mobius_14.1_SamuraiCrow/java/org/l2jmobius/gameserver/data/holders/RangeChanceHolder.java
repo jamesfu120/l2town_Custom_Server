@@ -17,6 +17,9 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * This class acts as a data holder for range chance values.<br>
+ * It stores the probability of an effect occurring within a specific range.<br>
+ * Use this class to manage and access {@code RangeChance} data throughout the server.
  * @author UnAfraid
  */
 public class RangeChanceHolder
@@ -25,6 +28,13 @@ public class RangeChanceHolder
 	private final int _max;
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code RangeChanceHolder} instance.<br>
+	 * This constructor initializes the range and probability values.
+	 * @param min The minimum value of the range.
+	 * @param max The maximum value of the range.
+	 * @param chance The probability of occurrence as a double.
+	 */
 	public RangeChanceHolder(int min, int max, double chance)
 	{
 		_min = min;
@@ -33,7 +43,9 @@ public class RangeChanceHolder
 	}
 	
 	/**
-	 * @return minimum value.
+	 * Retrieves the minimum value of the range.<br>
+	 * This value is stored in the {@code _min} field.
+	 * @return The minimum integer value.
 	 */
 	public int getMin()
 	{
@@ -41,7 +53,9 @@ public class RangeChanceHolder
 	}
 	
 	/**
-	 * @return maximum value.
+	 * Returns the maximum value of the range.<br>
+	 * This value is stored in the {@code _max} field.
+	 * @return The maximum integer value of the range.
 	 */
 	public int getMax()
 	{
@@ -49,7 +63,9 @@ public class RangeChanceHolder
 	}
 	
 	/**
-	 * @return the chance.
+	 * Retrieves the probability value for this range.<br>
+	 * This value is stored as a {@code double}.
+	 * @return The current chance value.
 	 */
 	public double getChance()
 	{

@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Cruma Tower teleport AI.
+ * This class handles the artificial intelligence for the {@code CrumaTower} area.<br>
+ * It defines specific behaviors and logic for NPCs within this zone.
  * @author Plim, Skache
  */
 public class CrumaTower extends Script
@@ -41,6 +42,11 @@ public class CrumaTower extends Script
 	// Misc
 	private static final int MAX_LEVEL = 55;
 	
+	/**
+	 * Private constructor for the {@code CrumaTower} class.<br>
+	 * This constructor initializes the required NPC IDs and script events.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private CrumaTower()
 	{
 		addFirstTalkId(MOZELLA);
@@ -48,6 +54,15 @@ public class CrumaTower extends Script
 		addTalkId(MOZELLA);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code CrumaTower} script.<br>
+	 * This method processes logic for interactions between an {@code Npc} and a {@code Player}.<br>
+	 * It checks if the {@code event} matches specific criteria to trigger dialogue or timers.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -65,12 +80,24 @@ public class CrumaTower extends Script
 		return null;
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CrumaTower} script.<br>
+	 * It initializes a new instance of the {@code CrumaTower} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CrumaTower();

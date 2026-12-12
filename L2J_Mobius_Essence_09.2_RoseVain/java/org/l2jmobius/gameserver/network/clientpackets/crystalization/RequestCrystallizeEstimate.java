@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.crystalization.ExGetCrystalizingEstimation;
 
 /**
+ * This packet is sent by the client to request an estimation of the crystallization process.<br>
+ * It allows the server to calculate and return potential results based on current game data.
  * @author UnAfraid, Mobius
  */
 public class RequestCrystallizeEstimate extends ClientPacket

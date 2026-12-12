@@ -93,6 +93,11 @@ public class Q11003_PerfectLeatherArmor1 extends Quest
 		{
 			case "30035-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

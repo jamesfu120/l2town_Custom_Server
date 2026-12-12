@@ -26,11 +26,20 @@ import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
+/**
+ * Handles the AI behavior and logic for the {@code EkimusMouth} NPC.<br>
+ * This script manages interactions within the specific area of Gracia.<br>
+ * It ensures the NPC behaves correctly according to game mechanics.
+ */
 public class EkimusMouth extends Script
 {
 	// NPC
 	private static final int EKIMUS_MOUTH = 32537;
 	
+	/**
+	 * Initializes the {@code EkimusMouth} script.<br>
+	 * Registers the NPC ID for start and talk events.
+	 */
 	public EkimusMouth()
 	{
 		addStartNpc(EKIMUS_MOUTH);
@@ -38,6 +47,14 @@ public class EkimusMouth extends Script
 		addTalkId(EKIMUS_MOUTH);
 	}
 	
+	/**
+	 * Handles specific events for the {@code EkimusMouth} script.<br>
+	 * It determines which HTML file to display based on the event type and current quest stage.
+	 * @param event The name of the event triggered by the player.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The filename of the HTML text to be displayed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -50,22 +67,24 @@ public class EkimusMouth extends Script
 		
 		if (event.equalsIgnoreCase("hos_enter"))
 		{
-			if (SeedOfInfinityManager.getCurrentStage() == 1)
+			final int currentStage = SeedOfInfinityManager.getCurrentStage();
+			if (currentStage == 1)
 			{
 				htmltext = "32537-1.htm";
 			}
-			else if (SeedOfInfinityManager.getCurrentStage() == 4)
+			else if (currentStage == 4)
 			{
 				htmltext = "32537-2.htm";
 			}
 		}
 		else if (event.equalsIgnoreCase("hoe_enter"))
 		{
-			if (SeedOfInfinityManager.getCurrentStage() == 1)
+			final int currentStage = SeedOfInfinityManager.getCurrentStage();
+			if (currentStage == 1)
 			{
 				htmltext = "32537-3.htm";
 			}
-			else if (SeedOfInfinityManager.getCurrentStage() == 4)
+			else if (currentStage == 4)
 			{
 				htmltext = "32537-4.htm";
 			}
@@ -74,6 +93,14 @@ public class EkimusMouth extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method initializes the quest state if it does not already exist.<br>
+	 * It returns the filename of the dialogue to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

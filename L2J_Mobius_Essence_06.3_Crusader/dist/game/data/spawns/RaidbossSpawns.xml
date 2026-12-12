@@ -26,7 +26,7 @@
 			<npc id="25749" x="133071" y="6662" z="-4344" heading="46378" dbSave="true" dbName="Tayga Feron King" respawnPattern="0 1-23/2 * * *" />
 			<npc id="25750" x="138820" y="3347" z="-4520" heading="46378" dbSave="true" dbName="Tayga Marga Shaman" respawnPattern="0 1-23/2 * * *" />
 			<npc id="25751" x="135274" y="11909" z="-4144" heading="46378" dbSave="true" dbName="Tayga Septon Champion" respawnPattern="0 1-23/2 * * *" />
-			<npc id="25754" x="155519" y="-20579" z="-1776" heading="46378" dbSave="true" dbName="Flamestone Giant" respawnPattern="0 1-23/2 * * *" />
+			<npc id="25754" x="149351" y="-25104" z="-3320" heading="28952" dbSave="true" dbName="Flamestone Giant" respawnPattern="0 1-23/2 * * *" />
 			<!-- 80 Elite Raid Boss -->
 			<npc id="25163" x="87669" y="108230" z="-3088" heading="46378" dbSave="true" dbName="Roaring Skylancer" respawnPattern="0 1-23/2 * * *" />
 			<npc id="25441" x="81273" y="109691" z="-3056" heading="46378" dbSave="true" dbName="Cyrion" respawnPattern="0 1-23/2 * * *" />
@@ -94,7 +94,7 @@
 			<npc id="25782" x="151096" y="83959" z="-3432" heading="46378" dbSave="true" dbName="Overlord Muscel" respawnTime="22hour" respawnRandom="0hour" />
 			<npc id="25783" x="148726" y="82720" z="-3264" heading="46378" dbSave="true" dbName="Bathus Elbogen" respawnTime="22hour" respawnRandom="0hour" />
 			<npc id="25784" x="154506" y="81675" z="-3160" heading="46378" dbSave="true" dbName="Daumen Kshana" respawnTime="22hour" respawnRandom="0hour" />
-			<npc id="25932" x="127644" y="114568" z="-3520" heading="46378" dbSave="true" dbName="Katuba" respawnTime="22hour" respawnRandom="0hour" />
+			<npc id="25932" x="125949" y="117805" z="-3952" heading="54874" dbSave="true" dbName="Katuba" respawnTime="22hour" respawnRandom="0hour" />
 			<npc id="25948" x="26625" y="183245" z="-3415" heading="5000" dbSave="true" dbName="Beoro" respawnTime="11hour" respawnRandom="0hour" />
 		</group>
 		<group name="SevenSigns">
@@ -106,8 +106,8 @@
 			<npc id="25947" x="-12520" y="273929" z="-9019" heading="0" dbSave="true" dbName="Dark Banshee" respawnPattern="0 1-23/2 * * *" /> <!-- Dark Banshee -->
 		</group>
 		<group name="GordeCanyon">
-			<npc id="29177" x="169099" y="-51124" z="-3441" heading="0" dbSave="true" dbName="Gorde" respawnPattern="0 1-23/2 * * *" /> <!-- Gorde -->
-			<npc id="29178" x="168863" y="-43486" z="-3441" heading="0" dbSave="true" dbName="Immortal Gorde" respawnPattern="0 1-23/2 * * *" /> <!-- Immortal Gorde -->
+			<npc id="29177" x="169099" y="-51124" z="-3441" heading="0" dbSave="true" dbName="Gorde" respawnPattern="0 21 * * *" /> <!-- Gorde -->
+			<npc id="29178" x="168863" y="-43486" z="-3441" heading="0" dbSave="true" dbName="Immortal Gorde" respawnPattern="0 21 * * *" /> <!-- Immortal Gorde -->
 		</group>
 	</spawn>
 </list>

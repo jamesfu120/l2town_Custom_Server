@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a Christmas seal.<br>
+ * It handles the visual notification for holiday-related events.
  * @author devScarlet, mrTJO
  */
 public class ShowXMasSeal extends ServerPacket
 {
 	private final int _item;
 	
+	/**
+	 * This method creates a new {@code ShowXMasSeal} packet.<br>
+	 * It sets the specific item ID to be displayed.
+	 * @param item The unique identifier for the Christmas seal item.
+	 */
 	public ShowXMasSeal(int item)
 	{
 		_item = item;

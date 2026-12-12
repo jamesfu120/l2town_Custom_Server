@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.loginserver.enums;
 
+/**
+ * Defines the various reasons why an account can be kicked from the server.<br>
+ * This enumeration is used to provide clear feedback to users regarding their disconnection status.
+ */
 public enum AccountKickedReason
 {
 	REASON_DATA_STEALER(0x01),
@@ -29,11 +33,21 @@ public enum AccountKickedReason
 	
 	private final int _code;
 	
+	/**
+	 * Creates a new {@code AccountKickedReason} using a specific numeric code.<br>
+	 * This constructor maps the provided integer to an enum constant.
+	 * @param code The unique integer identifier for the kick reason.
+	 */
 	AccountKickedReason(int code)
 	{
 		_code = code;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this kick reason.<br>
+	 * This value is used to identify specific types of violations.
+	 * @return The integer code associated with the {@code AccountKickedReason}.
+	 */
 	public int getCode()
 	{
 		return _code;

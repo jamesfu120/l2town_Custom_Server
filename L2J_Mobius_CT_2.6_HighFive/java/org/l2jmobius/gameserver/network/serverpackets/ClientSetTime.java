@@ -25,10 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
+/**
+ * This packet synchronizes the client's internal clock with the server's current time.<br>
+ * It ensures that time-dependent events are consistent between the {@code GameClient} and the server.
+ */
 public class ClientSetTime extends ServerPacket
 {
 	public static final ClientSetTime STATIC_PACKET = new ClientSetTime();
 	
+	/**
+	 * This is a private constructor for the {@code ClientSetTime} class.<br>
+	 * It prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ClientSetTime.STATIC_PACKET} to access the shared instance.
+	 */
 	private ClientSetTime()
 	{
 	}

@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} destroys an {@code Item}.<br>
+ * It holds the necessary data for handling item destruction logic within the game engine.
  * @author UnAfraid
  */
 public class OnPlayerItemDestroy implements IBaseEvent
@@ -29,22 +31,44 @@ public class OnPlayerItemDestroy implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerItemDestroy} event.<br>
+	 * It stores the {@code Player} who lost the item.<br>
+	 * It also stores the specific {@code Item} that was destroyed.
+	 * @param player The {@code Player} instance associated with this event.
+	 * @param item The {@code Item} instance that was destroyed.
+	 */
 	public OnPlayerItemDestroy(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who destroyed an item.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was destroyed.
+	 * @return The {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

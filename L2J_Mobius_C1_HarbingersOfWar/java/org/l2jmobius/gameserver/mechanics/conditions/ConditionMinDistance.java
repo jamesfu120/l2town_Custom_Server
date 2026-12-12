@@ -26,17 +26,33 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if the distance between two entities is greater than or equal to a specified value.<br>
+ * This condition is used to validate spatial requirements for skills and other mechanics.
  * @author Mobius
  */
 public class ConditionMinDistance extends Condition
 {
 	private final int _distance;
 	
+	/**
+	 * Creates a new {@code ConditionMinDistance} instance.<br>
+	 * This condition checks if the distance between two entities meets a minimum requirement.
+	 * @param distance The minimum distance required for the condition to be met.
+	 */
 	public ConditionMinDistance(int distance)
 	{
 		_distance = distance;
 	}
 	
+	/**
+	 * Checks if the distance between two creatures meets a minimum requirement.<br>
+	 * It also verifies that the target is visible to the effector.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template associated with the action.
+	 * @return {@code true} if the distance is sufficient and the target is visible, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

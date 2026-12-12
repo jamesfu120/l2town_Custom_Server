@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Sel Mahum Training Ground AI for squads and chefs.
+ * This class handles the artificial intelligence for squads in the Sel Mahum Training Grounds.<br>
+ * It manages behaviors for both squads and chefs within this specific area.
  * @author GKR, Mobius
  */
 public class SelMahumSquad extends Script
@@ -68,6 +69,11 @@ public class SelMahumSquad extends Script
 	private static final int MAHUM_EFFECT_SLEEP = 2;
 	private static final int MAHUM_EFFECT_NONE = 3;
 	
+	/**
+	 * Private constructor for the {@code SelMahumSquad} class.<br>
+	 * This constructor initializes the script by registering all necessary event IDs.<br>
+	 * It ensures that the AI correctly handles interactions for chefs and squad leaders.
+	 */
 	private SelMahumSquad()
 	{
 		addAttackId(CHEF);
@@ -84,8 +90,15 @@ public class SelMahumSquad extends Script
 		addSpellFinishedId(CHEF);
 	}
 	
+	/**
+	 * Handles specific script events for the Sel Mahum Training Ground.<br>
+	 * This method processes logic for chef interactions, fire effects, and NPC behaviors.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -122,7 +135,7 @@ public class SelMahumSquad extends Script
 			}
 			case "fire":
 			{
-				startQuestTimer("fire", 30000 + getRandom(5000), npc, null);
+				startScriptTimer("fire", 30000 + getRandom(5000), npc);
 				npc.setDisplayEffect(FIRE_EFFECT_NONE);
 				
 				if (getRandom(GameTimeTaskManager.getInstance().isNight() ? 2 : 4) < 1)
@@ -165,7 +178,7 @@ public class SelMahumSquad extends Script
 					npc.setDisplayEffect(MAHUM_EFFECT_EAT);
 				}
 				
-				startQuestTimer("remove_effects", 300000, npc, null);
+				startScriptTimer("remove_effects", 300000, npc);
 				break;
 			}
 			case "notify_dinner":
@@ -194,38 +207,65 @@ public class SelMahumSquad extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It manages quest timers and states for the chef NPC.<br>
+	 * It also triggers specific motions for squad leaders.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		if ((npc.getId() == CHEF) && (npc.getVariables().getInt("BUSY_STATE") == 0))
+		final int npcId = npc.getId();
+		if ((npcId == CHEF) && (npc.getVariables().getInt("BUSY_STATE") == 0))
 		{
 			if (npc.getVariables().getInt("INVUL_REMOVE_TIMER_STARTED") == 0)
 			{
-				startQuestTimer("chef_remove_invul", 180000, npc, attacker);
-				startQuestTimer("chef_disable_reward", 60000, npc, null);
+				startScriptTimer("chef_remove_invul", 180000, npc, attacker);
+				startScriptTimer("chef_disable_reward", 60000, npc);
 				npc.getVariables().set("INVUL_REMOVE_TIMER_STARTED", 1);
 			}
 			
-			startQuestTimer("chef_heal_player", 1000, npc, attacker);
-			startQuestTimer("chef_set_invul", 60000, npc, null);
+			startScriptTimer("chef_heal_player", 1000, npc, attacker);
+			startScriptTimer("chef_set_invul", 60000, npc);
 			npc.getVariables().set("BUSY_STATE", 1);
 		}
-		else if (ArrayUtil.contains(SQUAD_LEADERS, npc.getId()))
+		else if (ArrayUtil.contains(SQUAD_LEADERS, npcId))
 		{
 			handlePreAttackMotion(npc);
 		}
 	}
 	
+	/**
+	 * Handles the logic when a faction call is received.<br>
+	 * This method triggers specific behaviors for the {@code npc}.<br>
+	 * It executes pre-attack motions before responding to the caller.
+	 * @param npc The {@code Npc} receiving the call.
+	 * @param caller The {@code Npc} who initiated the call.
+	 * @param attacker The {@code Player} currently attacking.
+	 * @param isSummon Whether the action was triggered by a summon.
+	 */
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isSummon)
 	{
 		handlePreAttackMotion(npc);
 	}
 	
+	/**
+	 * Handles specific script events for the Sel Mahum training ground.<br>
+	 * This method processes logic for dinner checks, campfire interactions, and soup failures.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The {@code Npc} that initiated the event.
+	 * @param receiver The {@code Npc} that is receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the superclass method call.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -238,7 +278,7 @@ public class SelMahumSquad extends Script
 					receiver.setDisplayEffect(FIRE_EFFECT_BURN);
 					final Npc stove = addSpawn(STOVE, receiver.getX(), receiver.getY(), receiver.getZ() + 100, 0, false, 0);
 					stove.setSummoner(receiver);
-					startQuestTimer("notify_dinner", 2000, receiver, null); // @SCE_DINNER_EAT
+					startScriptTimer("notify_dinner", 2000, receiver); // @SCE_DINNER_EAT
 					sender.broadcastSay(ChatType.NPC_GENERAL, CHEF_FSTRINGS[getRandom(2)], 1250);
 				}
 				break;
@@ -260,16 +300,17 @@ public class SelMahumSquad extends Script
 			}
 			case "SCE_CAMPFIRE_END":
 			{
-				if ((receiver.getId() == STOVE) && (receiver.getSummoner() == sender))
+				final int receiverId = receiver.getId();
+				if ((receiverId == STOVE) && (receiver.getSummoner() == sender))
 				{
 					receiver.deleteMe();
 				}
-				else if ((receiver.getAI().getIntention() != Intention.ATTACK) && ArrayUtil.contains(SQUAD_LEADERS, receiver.getId()))
+				else if ((receiver.getAI().getIntention() != Intention.ATTACK) && ArrayUtil.contains(SQUAD_LEADERS, receiverId))
 				{
 					receiver.setRandomWalking(true);
 					receiver.getVariables().remove("BUSY_STATE");
 					receiver.setRHandId(THS_Weapon);
-					startQuestTimer("return_from_fire", 3000, receiver, null);
+					startScriptTimer("return_from_fire", 3000, receiver);
 				}
 				break;
 			}
@@ -300,7 +341,7 @@ public class SelMahumSquad extends Script
 				if (ArrayUtil.contains(SQUAD_LEADERS, receiver.getId()))
 				{
 					receiver.getVariables().set("FULL_BARREL_REWARDING_PLAYER", reference.getObjectId()); // TODO: Use it in 289 quest
-					startQuestTimer("reset_full_bottle_prize", 180000, receiver, null);
+					startScriptTimer("reset_full_bottle_prize", 180000, receiver);
 				}
 				break;
 			}
@@ -309,6 +350,13 @@ public class SelMahumSquad extends Script
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles item drops and cancels specific quest timers.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -317,12 +365,18 @@ public class SelMahumSquad extends Script
 			npc.dropItem(killer, 15492, 1);
 		}
 		
-		cancelQuestTimer("chef_remove_invul", npc, null);
-		cancelQuestTimer("chef_disable_reward", npc, null);
-		cancelQuestTimer("chef_heal_player", npc, null);
-		cancelQuestTimer("chef_set_invul", npc, null);
+		cancelScriptTimer("chef_remove_invul", npc);
+		cancelScriptTimer("chef_disable_reward", npc);
+		cancelScriptTimer("chef_heal_player", npc);
+		cancelScriptTimer("chef_set_invul", npc);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes moving.<br>
+	 * It checks if the {@code Npc} has reached its destination coordinates.<br>
+	 * If it has arrived, it updates the weapon ID and starts a quest timer.
+	 * @param npc The {@code Npc} that finished its movement.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -330,16 +384,32 @@ public class SelMahumSquad extends Script
 		if (!npc.isRandomWalkingEnabled() && (npc.getX() == npc.getVariables().getInt("DESTINATION_X")) && (npc.getY() == npc.getVariables().getInt("DESTINATION_Y")))
 		{
 			npc.setRHandId(OHS_Weapon);
-			startQuestTimer("fire_arrived", 3000, npc, null);
+			startScriptTimer("fire_arrived", 3000, npc);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} reaches a specific node.<br>
+	 * It broadcasts the {@code SCE_DINNER_CHECK} event to nearby entities.<br>
+	 * The broadcast has a delay of {@code 300} milliseconds.
+	 * @param npc The {@code Npc} that arrived at the node.
+	 */
 	@Override
 	public void onNodeArrived(Npc npc)
 	{
 		npc.broadcastEvent("SCE_DINNER_CHECK", 300, null);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} sees a skill being cast.<br>
+	 * This method checks if the {@code Stove} NPC is targeted by a specific skill.<br>
+	 * If triggered, it causes the stove to cast a new skill and broadcasts an event.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets The collection of {@code WorldObject} targets hit by the skill.
+	 * @param isSummon Whether the skill was cast by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -350,25 +420,39 @@ public class SelMahumSquad extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors based on the NPC ID.<br>
+	 * It handles invulnerability, quest timers, and display effects.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == CHEF)
+		final int npcId = npc.getId();
+		if (npcId == CHEF)
 		{
 			npc.setInvul(false);
 		}
-		else if (npc.getId() == FIRE)
+		else if (npcId == FIRE)
 		{
-			cancelQuestTimer("fire", npc, null);
-			startQuestTimer("fire", 1000, npc, null);
+			startScriptTimer("fire", 1000, npc);
 		}
-		else if (ArrayUtil.contains(SQUAD_LEADERS, npc.getId()))
+		else if (ArrayUtil.contains(SQUAD_LEADERS, npcId))
 		{
 			npc.setDisplayEffect(3);
 			npc.setRandomWalking(true);
 		}
 	}
 	
+	/**
+	 * This method is called when a spell finishes casting.<br>
+	 * It checks if the {@code Skill} ID is equal to {@code 6330}.<br>
+	 * If it matches, it triggers a healing effect on the player.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who received the spell.
+	 * @param skill The {@code Skill} object used for the spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -378,6 +462,14 @@ public class SelMahumSquad extends Script
 		}
 	}
 	
+	/**
+	 * This method handles the healing logic for a {@code Player}.<br>
+	 * It checks if the {@code Player} is alive and not null.<br>
+	 * The {@code Npc} will cast a specific skill if it is currently attacking or casting.<br>
+	 * If conditions are not met, it resets the {@code Npc} state to walking.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param player The {@code Player} receiving the heal.
+	 */
 	private void healPlayer(Npc npc, Player player)
 	{
 		if ((player != null) && !player.isDead() && (npc.getVariables().getInt("INVUL_REMOVE_TIMER_STARTED") != 1) && ((npc.getAI().getIntention() == Intention.ATTACK) || (npc.getAI().getIntention() == Intention.CAST)))
@@ -387,16 +479,23 @@ public class SelMahumSquad extends Script
 		}
 		else
 		{
-			cancelQuestTimer("chef_set_invul", npc, null);
+			cancelScriptTimer("chef_set_invul", npc);
 			npc.getVariables().remove("BUSY_STATE");
 			npc.getVariables().remove("INVUL_REMOVE_TIMER_STARTED");
 			npc.setWalking();
 		}
 	}
 	
+	/**
+	 * Handles the state changes for an {@code Npc} before it is attacked.<br>
+	 * This method resets quest timers and removes specific variables from the target.<br>
+	 * It also enables random walking and updates the display effect to {@code MAHUM_EFFECT_NONE}.<br>
+	 * If the target holds a specific weapon, it swaps it for another one.
+	 * @param attacked The {@code Npc} being targeted by an attack.
+	 */
 	private void handlePreAttackMotion(Npc attacked)
 	{
-		cancelQuestTimer("remove_effects", attacked, null);
+		cancelScriptTimer("remove_effects", attacked);
 		attacked.getVariables().remove("BUSY_STATE");
 		attacked.setRandomWalking(true);
 		attacked.setDisplayEffect(MAHUM_EFFECT_NONE);
@@ -408,6 +507,11 @@ public class SelMahumSquad extends Script
 		// TODO: Check about i_quest0
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SelMahumSquad} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SelMahumSquad();

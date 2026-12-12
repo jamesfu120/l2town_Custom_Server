@@ -1,16 +1,16 @@
 /*
  * Copyright (c) 2013 L2jMobius
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be
  * included in all copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -20,14 +20,11 @@
  */
 package instances.TimedHunting;
 
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.AttackableAI;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder;
@@ -35,12 +32,11 @@ import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.data.xml.TimedHuntingZoneData;
 import org.l2jmobius.gameserver.entity.Location;
-import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -48,47 +44,46 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.NpcStringId;
+import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangeClientEffectInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneExit;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Berezkin Nikolay, Mobius
+ * Manages the logic for Transcendent Instance Zones (15 minutes total).<br>
+ * Timeline:<br>
+ * Phase 1 (0-5min): Normal difficulty - Specimen spawns after 1 minute<br>
+ * Phase 2 (5-10min): Increased difficulty - Specimen spawns after 1 minute<br>
+ * Hellish Training (10-13min): Maximum difficulty - Specimen spawns after 1 minute<br>
+ * <br>
+ * Specimen selection and progression are defined by the instance XML spawn groups.<br>
+ * The current Hellish specimen is the only NPC that can unlock the next stage.<br>
+ * Waves spawn every 10 seconds until the Hellish Training window ends.<br>
+ * <br>
+ * Integrates with Transcendent Challenge quests (20031-20040).<br>
+ * @author Berezkin Nikolay, Mobius, Galagard
  */
 public class TimedHunting extends InstanceScript
 {
-	// NPCs (on official server random pick of NPC's).
-	private static final int KATE = 34120; // Dragon Valley 80-99
-	private static final int DEEKHIN = 34121; // Cemetery 50-59
-	private static final int BUNCH = 34122; // Giant's Cave 90+
-	private static final int AYAN = 34123; // Sel Mahum Base 85-99
-	private static final int JOON = 34124; // Sea of Spores 40-49
-	private static final int PANJI = 34125; // Plains of Glory 60-69
-	private static final int DEBBIE = 34126; // War-Torn Plains 70-79
-	private static final int[] GUARDIANS =
-	{
-		22292,
-		22331,
-		22332,
-		22333,
-		22334,
-		22335,
-		22424
-	};
+	// NPC Managers
+	private static final int KATE = 34120;
+	private static final int DEEKHIN = 34121;
+	private static final int BUNCH = 34122;
+	private static final int AYAN = 34123;
+	private static final int JOON = 34124;
+	private static final int PANJI = 34125;
+	private static final int DEBBIE = 34126;
 	
-	// Skill
+	// Buffs
+	private static final int RACE_BLESSING = 49700;
 	private static final int BUFF = 45197;
 	private static final int BUFF_FOR_KAMAEL = 45198;
 	private static final int BUFF_FOR_WARG = 52050;
 	private static final int WARG_ANCIENT_POWER = 88460;
-	
-	// Rewards
-	private static final int SPIRIT_ORE_ID = 3031;
-	private static final int SOULSHOT_TICKET_ID = 90907;
-	private static final int SAYHAS_COOKIE_ID = 93274;
 	
 	// Misc
 	private static final Location MANAGER_SPAWN_LOCATION = new Location(-86105, -113905, -10614, 41760);
@@ -104,10 +99,8 @@ public class TimedHunting extends InstanceScript
 		ExChangeClientEffectInfo.TRANSCEDENT_HIGH_ELF,
 		ExChangeClientEffectInfo.TRANSCEDENT_SKY_TOWER
 	};
-	private static final int[] TEMPLATES =
-	{
-		229, // Transcendent Instance Zone
-	};
+	private static final Map<ExChangeClientEffectInfo, Integer> ZONE_EFFECT_VALUES = Map.of(ExChangeClientEffectInfo.TRANSCEDENT_GIRAN, 2, ExChangeClientEffectInfo.TRANSCEDENT_ORC, 3, ExChangeClientEffectInfo.TRANSCEDENT_DWARF, 4, ExChangeClientEffectInfo.TRANSCEDENT_DARK_ELF, 5, ExChangeClientEffectInfo.TRANSCEDENT_GRACIA_AIRSTRIP, 6, ExChangeClientEffectInfo.TRANSCEDENT_ELF, 7, ExChangeClientEffectInfo.TRANSCEDENT_ERTHEIA, 8, ExChangeClientEffectInfo.TRANSCEDENT_HIGH_ELF, 9, ExChangeClientEffectInfo.TRANSCEDENT_SKY_TOWER, 10);
+	private static final String CLIENT_EFFECT_PARAMETER = "TranscendentClientEffect";
 	private static final Map<Integer, Integer> SKILL_REPLACEMENTS = new HashMap<>();
 	static
 	{
@@ -176,23 +169,62 @@ public class TimedHunting extends InstanceScript
 		SKILL_REPLACEMENTS.put(87954, 87834); // Noblesse Purify
 	}
 	
-	private enum KeeperType
+	private static final int[] TEMPLATES =
 	{
-		SPIRIT_ORE(NpcStringId.ENHANCED_WITH_SPIRIT_ORE),
-		SOULSHOT(NpcStringId.ENHANCED_WITH_SPIRIT),
-		GRACE(NpcStringId.ENHANCED_WITH_GRACE),
-		SUPPLY(NpcStringId.ENHANCED_WITH_SUPPLIES);
+		229, // Transcendent Instance Zone
+	};
+	
+	// The training lasts 15 minutes.
+	private static final int TRAINING_DURATION = 900;
+	
+	private static final String START_BUTTON = "<br><br><Button ALIGN=LEFT ICON=\"NORMAL\" action=\"bypass -h Script TimedHunting START_TRAINING\">Start the training</Button>";
+	
+	// Wave spawn tasks by instance id, so a destroyed instance stops its own task.
+	
+	private enum Phase
+	{
+		PHASE_1(0, 300, 60), // 0-5min, specimen at 1min
+		PHASE_2(300, 600, 360), // 5-10min, specimen at 6min
+		HELLISH_TRAINING(600, 780, 660); // 10-13min, specimen at 11min
 		
-		private final NpcStringId _npcStringId;
+		private final int _endTime;
+		private final int _specimenSpawnTime;
 		
-		KeeperType(NpcStringId title)
+		Phase(int startTime, int endTime, int specimenSpawnTime)
 		{
-			_npcStringId = title;
+			_endTime = endTime;
+			_specimenSpawnTime = specimenSpawnTime;
 		}
 		
-		public NpcStringId getTitle()
+		public int getEndTime()
 		{
-			return _npcStringId;
+			return _endTime;
+		}
+		
+		public int getSpecimenSpawnTime()
+		{
+			return _specimenSpawnTime;
+		}
+		
+		public boolean isHellishTraining()
+		{
+			return this == HELLISH_TRAINING;
+		}
+		
+		public static Phase getPhaseByElapsedTime(long elapsedTimeSeconds)
+		{
+			if (elapsedTimeSeconds < PHASE_1._endTime)
+			{
+				return PHASE_1;
+			}
+			else if (elapsedTimeSeconds < PHASE_2._endTime)
+			{
+				return PHASE_2;
+			}
+			else
+			{
+				return HELLISH_TRAINING;
+			}
 		}
 	}
 	
@@ -200,7 +232,7 @@ public class TimedHunting extends InstanceScript
 	{
 		super(TEMPLATES);
 		addFirstTalkId(KATE, DEEKHIN, BUNCH, AYAN, JOON, PANJI, DEBBIE);
-		addKillId(GUARDIANS);
+		addKillId(23193, 23194, 23195, 23196, 23197, 23198, 23199, 23200, 23201, 23202, 23203, 23204, 23205, 23206, 23207, 23208, 23209, 23210, 23211, 23212, 23213);
 		addInstanceLeaveId(TEMPLATES);
 	}
 	
@@ -216,16 +248,26 @@ public class TimedHunting extends InstanceScript
 				return null;
 			}
 			
+			final int instanceId = huntingZone.getInstanceId();
 			if (huntingZone.isSoloInstance())
 			{
-				enterInstance(player, npc, huntingZone.getInstanceId());
+				final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
+				if (world != null)
+				{
+					if (InstanceManager.getInstance().getInstanceTime(player, instanceId) <= System.currentTimeMillis())
+					{
+						world.destroy();
+					}
+				}
+				
+				enterInstance(player, npc, instanceId);
 			}
 			else
 			{
 				Instance world = null;
 				for (Instance instance : InstanceManager.getInstance().getInstances())
 				{
-					if (instance.getTemplateId() == huntingZone.getInstanceId())
+					if (instance.getTemplateId() == instanceId)
 					{
 						world = instance;
 						break;
@@ -234,10 +276,48 @@ public class TimedHunting extends InstanceScript
 				
 				if (world == null)
 				{
-					world = InstanceManager.getInstance().createInstance(huntingZone.getInstanceId(), player);
+					world = InstanceManager.getInstance().createInstance(instanceId, player);
 				}
 				
 				player.teleToLocation(huntingZone.getEnterLocation(), world);
+			}
+		}
+		else if (event.startsWith("START_TRAINING"))
+		{
+			final Instance world = player.getInstanceWorld();
+			if ((world != null) && !world.getParameters().getBoolean("PlayerEntered", false))
+			{
+				world.setParameter("PlayerEntered", true);
+				world.setReenterTime(); // Cooldown applied immediately
+				world.setDuration(15); // 15 minutes total
+				
+				// Determine Transcendent Level based on player level and combat power
+				int transcendentLevel = player.getVariables().getInt(PlayerVariables.TRANSCENDENT_STAGE, -1);
+				if (transcendentLevel < 0)
+				{
+					// Level 0 is the mandatory warmup. The combat power recommendation is kept separate until its current retail behavior is confirmed.
+					transcendentLevel = 0;
+					player.getVariables().set(PlayerVariables.TRANSCENDENT_STAGE, transcendentLevel);
+				}
+				
+				world.setParameter("Stage", transcendentLevel);
+				replaceNormalSkills(player);
+				
+				// Apply zone effect
+				final ExChangeClientEffectInfo effectInfo = getRandomEntry(ZONE_EFFECTS);
+				sendClientEffectIfChanged(world, player, effectInfo);
+				if (isMatchingRace(effectInfo, player.getRace()))
+				{
+					final Skill raceBlessing = SkillData.getInstance().getSkill(RACE_BLESSING, 1);
+					if (raceBlessing != null)
+					{
+						raceBlessing.applyEffects(player, player);
+					}
+				}
+				
+				startInstanceEvents(player);
+				
+				player.sendPacket(ActionFailed.STATIC_PACKET);
 			}
 		}
 		else if (event.startsWith("FINISH"))
@@ -253,27 +333,217 @@ public class TimedHunting extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the spawn, cleanup and finish timers of a timed hunting instance.
+	 * @param event The name of the timer event.
+	 * @param params The {@code StatSet} holding the instance.
+	 * @param npc The {@code Npc} bound to the timer.
+	 * @param player The {@code Player} bound to the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance instance = params.getObject("instance", Instance.class);
+		if (event.startsWith("SPAWN_TASK_"))
+		{
+			if (InstanceManager.getInstance().getInstance(instance.getId()) == null)
+			{
+				cancelSpawnTask(instance);
+				return;
+			}
+			
+			final Instance inst = player.getInstanceWorld();
+			if ((inst == null) || inst.getParameters().getBoolean("PlayerIsOut", false) || inst.getParameters().getBoolean("InstanceStarted", false))
+			{
+				return;
+			}
+			
+			int aliveNormalNpcs = 0;
+			for (Npc instanceNpc : instance.getNpcs())
+			{
+				if (instanceNpc.isAttackable() && !instanceNpc.isRaid() && !instanceNpc.isDead() && !instanceNpc.getVariables().getBoolean("IsSpecimen", false))
+				{
+					aliveNormalNpcs++;
+				}
+			}
+			
+			if (aliveNormalNpcs < 24)
+			{
+				spawnWaveMonsters(player);
+			}
+		}
+		else if (event.startsWith("SPECIMEN_PHASE_1_"))
+		{
+			if (!instance.getParameters().getBoolean("PlayerIsOut", false))
+			{
+				spawnSpecimen(player, Phase.PHASE_1);
+			}
+		}
+		else if (event.startsWith("SPECIMEN_PHASE_2_"))
+		{
+			if (!instance.getParameters().getBoolean("PlayerIsOut", false))
+			{
+				spawnSpecimen(player, Phase.PHASE_2);
+			}
+		}
+		else if (event.startsWith("SPECIMEN_HELLISH_"))
+		{
+			if (!instance.getParameters().getBoolean("PlayerIsOut", false))
+			{
+				spawnSpecimen(player, Phase.HELLISH_TRAINING);
+			}
+		}
+		else if (event.startsWith("HELLISH_UI_"))
+		{
+			if (!instance.getParameters().getBoolean("PlayerIsOut", false))
+			{
+				player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_HELLISH_TRAINING_IS_ABOUT_TO_BEGIN_LET_THE_STRONGEST_SURVIVE, ExShowScreenMessage.TOP_CENTER, 5000));
+				player.sendPacket(new ExSendUIEvent(player, false, false, Phase.HELLISH_TRAINING.getEndTime() - Phase.PHASE_2.getEndTime(), 0, NpcStringId.UNTIL_THE_END_OF_THE_HELLISH_TRAINING));
+				sendClientEffectIfChanged(instance, player, ExChangeClientEffectInfo.TRANSCEDENT_SKY_TOWER);
+			}
+		}
+		else if (event.startsWith("TRAINING_COMPLETE_"))
+		{
+			cancelSpawnTask(instance);
+			
+			instance.getParameters().set("InstanceStarted", true);
+			
+			if (!instance.getParameters().getBoolean("PlayerIsOut", false))
+			{
+				player.sendPacket(new ExSendUIEvent(player, true, false, 0, 0, NpcStringId.TIME_LEFT));
+				
+				// Find manager and show exit HTML
+				Npc manager = null;
+				for (Npc instanceNpc : instance.getNpcs())
+				{
+					if ((instanceNpc.getId() >= KATE) && (instanceNpc.getId() <= DEBBIE))
+					{
+						manager = instanceNpc;
+						break;
+					}
+				}
+				
+				if (manager != null)
+				{
+					final String content = HtmCache.getInstance().getHtm(player, "data/scripts/instances/TimedHunting/" + manager.getId() + "-finished.html");
+					if (content != null)
+					{
+						final NpcHtmlMessage msg = new NpcHtmlMessage(manager.getObjectId());
+						msg.setHtml(content);
+						player.sendPacket(msg);
+					}
+				}
+			}
+		}
+		else if (event.startsWith("FINISH_INSTANCE_"))
+		{
+			instance.finishInstance();
+		}
+	}
+	
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance world = player.getInstanceWorld();
-		if (world.getParameters().getBoolean("TimedHuntingTaskFinished", false))
+		if (world.getParameters().getBoolean("InstanceStarted", false))
 		{
 			return npc.getId() + "-finished.html";
 		}
 		
-		if (!world.getParameters().getBoolean("PlayerEnter", false))
+		// Initialization is now done on START_TRAINING event.
+		
+		// Apply NPC buffs
+		npc.setTarget(player);
+		applyNpcBuffs(npc, player);
+		
+		// Send HTML
+		String content = HtmCache.getInstance().getHtm(player, "data/scripts/instances/TimedHunting/" + npc.getId() + ".html");
+		content = content.replace("%playerClass%", ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName());
+		content = content.replace("%replacedSkill%", getReplacedSkillNames(player));
+		
+		// The Start button only shows until the training starts.
+		content = content.replace("%startButton%", world.getParameters().getBoolean("PlayerEntered", false) ? "" : START_BUTTON);
+		
+		final NpcHtmlMessage msg = new NpcHtmlMessage(npc.getObjectId());
+		msg.setHtml(content);
+		player.sendPacket(msg);
+		
+		return null;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		if (npc.getVariables().getBoolean("IsHellishSpecimen", false))
 		{
-			world.setParameter("PlayerEnter", true);
-			world.setDuration(10);
-			
-			player.sendPacket(getRandomEntry(ZONE_EFFECTS));
+			final Instance instance = npc.getInstanceWorld();
+			if (instance != null)
+			{
+				// Only progression during Hellish Training
+				if (Phase.getPhaseByElapsedTime(getElapsedSeconds(instance)).isHellishTraining())
+				{
+					final int currentLevel = instance.getParameters().getInt("Stage", 0);
+					if (currentLevel < 10)
+					{
+						killer.getVariables().set(PlayerVariables.TRANSCENDENT_STAGE, currentLevel + 1);
+					}
+				}
+			}
+		}
+	}
+	
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		super.onEnter(player, instance, firstEnter);
+		instance.setParameter("PlayerIsOut", false);
+		
+		if (!firstEnter && instance.getParameters().getBoolean("PlayerEntered", false))
+		{
 			replaceNormalSkills(player);
-			startEvent(player);
+			
+			// Resend UI timer based on remaining time
+			final long elapsedTimeSeconds = getElapsedSeconds(instance);
+			if (elapsedTimeSeconds < Phase.PHASE_2.getEndTime())
+			{
+				player.sendPacket(new ExSendUIEvent(player, false, false, (int) (Phase.PHASE_2.getEndTime() - elapsedTimeSeconds), 0, NpcStringId.TIME_UNTIL_THE_HELLISH_TRAINING));
+			}
+			else if (elapsedTimeSeconds < Phase.HELLISH_TRAINING.getEndTime())
+			{
+				player.sendPacket(new ExSendUIEvent(player, false, false, (int) (Phase.HELLISH_TRAINING.getEndTime() - elapsedTimeSeconds), 0, NpcStringId.UNTIL_THE_END_OF_THE_HELLISH_TRAINING));
+			}
+		}
+		else if ((instance.getTemplateId() == 229) && firstEnter)
+		{
+			addSpawn(getRandom(KATE, DEBBIE), MANAGER_SPAWN_LOCATION, false, 0, false, instance.getId());
+		}
+	}
+	
+	@Override
+	public void onInstanceLeave(Player player, Instance instance)
+	{
+		if (instance.getParameters().getBoolean("InstanceStarted", false))
+		{
+			instance.setParameter("InstanceStarted", false);
 		}
 		
-		npc.setTarget(player);
-		if (player.getRace() == Race.KAMAEL)
+		player.sendPacket(new ExSendUIEvent(player, true, false, 600, 0, NpcStringId.TIME_LEFT));
+		player.sendPacket(new TimedHuntingZoneExit(player.getVariables().getInt(PlayerVariables.LAST_HUNTING_ZONE_ID, 0)));
+		
+		final EffectList effectList = player.getEffectList();
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, BUFF);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, BUFF_FOR_KAMAEL);
+		effectList.stopSkillEffects(SkillFinishType.REMOVED, BUFF_FOR_WARG);
+		instance.setParameter("PlayerIsOut", true);
+		for (Entry<Integer, Integer> entry : SKILL_REPLACEMENTS.entrySet())
+		{
+			player.removeReplacedSkill(entry.getKey());
+		}
+	}
+	
+	private void applyNpcBuffs(Npc npc, Player player)
+	{
+		if ((player.getRace() == Race.KAMAEL) && !player.isSamurai())
 		{
 			if (!player.getEffectList().isAffectedBySkill(BUFF_FOR_KAMAEL))
 			{
@@ -294,148 +564,25 @@ public class TimedHunting extends InstanceScript
 				}
 			}
 		}
-		else if (!player.getEffectList().isAffectedBySkill(BUFF))
+		else if ((player.isSamurai() || (player.getRace() != Race.KAMAEL)) && !player.getEffectList().isAffectedBySkill(BUFF))
 		{
 			npc.doCast(new SkillHolder(BUFF, 1).getSkill());
-		}
-		
-		String content = HtmCache.getInstance().getHtm(player, "data/scripts/instances/TimedHunting/" + npc.getId() + ".html");
-		content = content.replace("%playerClass%", ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName());
-		content = content.replace("%replacedSkill%", getReplacedSkillNames(player));
-		final NpcHtmlMessage msg = new NpcHtmlMessage(npc.getObjectId());
-		msg.setHtml(content);
-		player.sendPacket(msg);
-		return null;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final Instance instance = npc.getInstanceWorld();
-		if ((instance == null) || !instance.getParameters().contains("KeeperType"))
-		{
-			return;
-		}
-		
-		giveGuardianReward(killer, KeeperType.valueOf(instance.getParameters().getString("KeeperType", "")));
-	}
-	
-	/**
-	 * Gives a guardian reward to the specified player. Each reward type can be obtained only once.
-	 * @param killer the player who killed the guardian
-	 * @param type the type of guardian reward to give
-	 */
-	private void giveGuardianReward(Player killer, KeeperType type)
-	{
-		final Instance instance = killer.getInstanceWorld();
-		final Map<Integer, Integer> rewardMap = instance.getParameters().getIntegerMap("GuardianReward");
-		if (rewardMap.containsKey(type.ordinal()))
-		{
-			return;
-		}
-		
-		switch (type)
-		{
-			case SPIRIT_ORE:
-			{
-				killer.addItem(ItemProcessType.REWARD, SPIRIT_ORE_ID, getRandomBoolean() ? getRandomBoolean() ? 3000 : 2000 : 1500, null, true);
-				break;
-			}
-			case SOULSHOT:
-			{
-				killer.addItem(ItemProcessType.REWARD, SOULSHOT_TICKET_ID, getRandomBoolean() ? getRandomBoolean() ? 50 : 35 : 30, null, true);
-				break;
-			}
-			case GRACE:
-			{
-				killer.addItem(ItemProcessType.REWARD, SAYHAS_COOKIE_ID, getRandomBoolean() ? getRandomBoolean() ? 300 : 230 : 180, null, true);
-				break;
-			}
-			case SUPPLY:
-			{
-				killer.addItem(ItemProcessType.REWARD, SPIRIT_ORE_ID, 650, null, true);
-				killer.addItem(ItemProcessType.REWARD, SOULSHOT_TICKET_ID, 12, null, true);
-				killer.addItem(ItemProcessType.REWARD, SAYHAS_COOKIE_ID, 75, null, true);
-				break;
-			}
-		}
-		
-		rewardMap.putIfAbsent(type.ordinal(), 1);
-		instance.getParameters().setIntegerMap("GuardianReward", rewardMap);
-	}
-	
-	@Override
-	protected void onEnter(Player player, Instance instance, boolean firstEnter)
-	{
-		super.onEnter(player, instance, firstEnter);
-		
-		instance.setParameter("PlayerIsOut", false);
-		if (!firstEnter)
-		{
-			if (instance.getTemplateId() != 228 /* Training Zone */)
-			{
-				replaceNormalSkills(player);
-				startEvent(player);
-			}
-		}
-		else if (instance.getTemplateId() == 229 /* Transcendent Instance Zone */) // Spawn manager.
-		{
-			addSpawn(getRandom(34120, 34126), MANAGER_SPAWN_LOCATION, false, 0, false, instance.getId());
 		}
 	}
 	
 	private void replaceNormalSkills(Player player)
 	{
-		if (player.getInstanceWorld().getTemplateId() == 228) // Training Zone.
+		if ((player.getInstanceWorld() == null) || (player.getInstanceWorld().getTemplateId() != 229))
 		{
 			return;
 		}
 		
-		// Replace normal skills.
 		for (Entry<Integer, Integer> entry : SKILL_REPLACEMENTS.entrySet())
 		{
-			final Integer normalSkillId = entry.getKey();
-			final Skill knownSkill = player.getKnownSkill(normalSkillId);
-			if (knownSkill == null)
+			if (player.getKnownSkill(entry.getKey()) != null)
 			{
-				continue;
+				player.addReplacedSkill(entry.getKey(), entry.getValue());
 			}
-			
-			final Integer transcendentSkillId = entry.getValue();
-			player.addSkill(SkillData.getInstance().getSkill(transcendentSkillId, knownSkill.getLevel(), knownSkill.getSubLevel()), false);
-			player.addReplacedSkill(normalSkillId, transcendentSkillId);
-		}
-	}
-	
-	@Override
-	public void onInstanceLeave(Player player, Instance instance)
-	{
-		if (instance.getParameters().getBoolean("TimedHuntingTaskFinished", false))
-		{
-			instance.setParameter("TimedHuntingTaskFinished", false);
-		}
-		
-		player.sendPacket(new ExSendUIEvent(player, true, false, 600, 0, NpcStringId.TIME_LEFT));
-		player.sendPacket(new TimedHuntingZoneExit(player.getVariables().getInt(PlayerVariables.LAST_HUNTING_ZONE_ID, 0)));
-		
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF_FOR_KAMAEL);
-		player.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, BUFF_FOR_WARG);
-		instance.setParameter("PlayerIsOut", true);
-		
-		// Restore normal skills.
-		for (Entry<Integer, Integer> entry : SKILL_REPLACEMENTS.entrySet())
-		{
-			final Integer transcendentSkillId = entry.getValue();
-			final Skill knownSkill = player.getKnownSkill(transcendentSkillId);
-			if (knownSkill == null)
-			{
-				continue;
-			}
-			
-			final Integer normalSkillId = entry.getKey();
-			player.addSkill(SkillData.getInstance().getSkill(normalSkillId, knownSkill.getLevel(), knownSkill.getSubLevel()), false);
-			player.removeReplacedSkill(normalSkillId);
 		}
 	}
 	
@@ -443,8 +590,9 @@ public class TimedHunting extends InstanceScript
 	{
 		int count = 0;
 		final StringBuilder sb = new StringBuilder();
-		for (int transcendentSkillId : SKILL_REPLACEMENTS.values())
+		for (int originalSkillId : player.getReplacedSkills())
 		{
+			final int transcendentSkillId = player.getReplacementSkill(originalSkillId);
 			final Skill knownSkill = player.getKnownSkill(transcendentSkillId);
 			if (knownSkill == null)
 			{
@@ -457,7 +605,6 @@ public class TimedHunting extends InstanceScript
 			}
 			
 			count++;
-			
 			sb.append(knownSkill.getName());
 		}
 		
@@ -469,56 +616,169 @@ public class TimedHunting extends InstanceScript
 		return sb.toString();
 	}
 	
-	private void startEvent(Player player)
+	private void startInstanceEvents(Player player)
 	{
-		// Start instance tasks.
-		if (!player.getInstanceWorld().getParameters().getBoolean("TimedHuntingTaskFinished", false))
+		final Instance instance = player.getInstanceWorld();
+		if (instance.getParameters().getBoolean("EventsStarted", false))
 		{
-			final Instance instance = player.getInstanceWorld();
-			final long remainingTime = Math.max(0, instance.getRemainingTime());
-			if (remainingTime > 0)
-			{
-				player.sendPacket(new ExSendUIEvent(player, false, false, Math.min(600, (int) (remainingTime / 1000)), 0, NpcStringId.TIME_LEFT));
-				showSkillMessage(player);
-				
-				final ScheduledFuture<?> spawnTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					if (!instance.getParameters().getBoolean("PlayerIsOut", false) && (instance.getAliveNpcCount() == 1))
-					{
-						if (getRandom(5) == 0)
-						{
-							spawnTreasures(player);
-						}
-						else
-						{
-							if (getRandom(3) == 0)
-							{
-								spawnTreasures(player);
-							}
-							
-							if (getRandom(7) == 0)
-							{
-								spawnGuardian(player);
-							}
-							
-							spawnMonsters(player);
-						}
-					}
-				}, 10000, 5000); // Initial delay 10 seconds. Repeat every 0 to 5 seconds.
-				
-				ThreadPool.schedule(() ->
-				{
-					instance.getNpcs().stream().filter(WorldObject::isAttackable).forEach(Npc::deleteMe);
-					instance.getParameters().set("TimedHuntingTaskFinished", true);
-					if (spawnTask != null)
-					{
-						spawnTask.cancel(false);
-					}
-				}, Math.max(0, remainingTime - 30000));
-			}
-			
-			ThreadPool.schedule(instance::finishInstance, remainingTime);
+			return;
 		}
+		
+		instance.getParameters().set("EventsStarted", true);
+		instance.setReenterTime(); // Lock cooldown immediately when events start
+		
+		final long remainingTime = Math.max(0, instance.getRemainingTime());
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		if (remainingTime > 0)
+		{
+			// Hellish Training starts when Phase 2 ends and lasts until its own end.
+			final long timeUntilHellishMs = Math.max(0, remainingTime - ((TRAINING_DURATION - Phase.PHASE_2.getEndTime()) * 1000L));
+			final int hellishDuration = Phase.HELLISH_TRAINING.getEndTime() - Phase.PHASE_2.getEndTime();
+			player.sendPacket(new ExSendUIEvent(player, false, false, (int) (timeUntilHellishMs / 1000), 0, NpcStringId.TIME_UNTIL_THE_HELLISH_TRAINING));
+			showSkillMessage(player);
+			
+			// Spawn waves every 10 seconds
+			startScriptTimer("SPAWN_TASK_" + instance.getId(), params, 10000, 10000, null, player);
+			
+			// Schedule specimen spawns for each phase
+			startScriptTimer("SPECIMEN_PHASE_1_" + instance.getId(), params, Phase.PHASE_1.getSpecimenSpawnTime() * 1000, null, player);
+			
+			startScriptTimer("SPECIMEN_PHASE_2_" + instance.getId(), params, Phase.PHASE_2.getSpecimenSpawnTime() * 1000, null, player);
+			
+			startScriptTimer("SPECIMEN_HELLISH_" + instance.getId(), params, Phase.HELLISH_TRAINING.getSpecimenSpawnTime() * 1000, null, player);
+			
+			// Schedule Hellish Training UI & Effect changes.
+			startScriptTimer("HELLISH_UI_" + instance.getId(), params, timeUntilHellishMs, null, player);
+			
+			// Schedule Training Complete UI cleanup, cancel spawning, and exit HTML when Hellish Training ends.
+			startScriptTimer("TRAINING_COMPLETE_" + instance.getId(), params, timeUntilHellishMs + (hellishDuration * 1000L), null, player);
+		}
+		
+		startScriptTimer("FINISH_INSTANCE_" + instance.getId(), params, remainingTime, null, player);
+	}
+	
+	/**
+	 * @param instance the training instance
+	 * @return the seconds elapsed since the training started
+	 */
+	private static long getElapsedSeconds(Instance instance)
+	{
+		return TRAINING_DURATION - (instance.getRemainingTime() / 1000);
+	}
+	
+	private void cancelSpawnTask(Instance instance)
+	{
+		cancelScriptTimers("SPAWN_TASK_" + instance.getId());
+	}
+	
+	private void spawnWaveMonsters(Player player)
+	{
+		final Instance instance = player.getInstanceWorld();
+		if (instance == null)
+		{
+			return;
+		}
+		
+		final int stage = instance.getParameters().getInt("Stage", 0);
+		final long elapsedTimeSeconds = getElapsedSeconds(instance);
+		final Phase phase = Phase.getPhaseByElapsedTime(elapsedTimeSeconds);
+		
+		if ((phase == null) || (elapsedTimeSeconds > Phase.HELLISH_TRAINING.getEndTime())) // Do not spawn after Hellish Training ends
+		{
+			return;
+		}
+		
+		int waveCount = instance.getParameters().getInt("WaveCount", 0) + 1;
+		instance.getParameters().set("WaveCount", waveCount);
+		
+		int waveStage = stage;
+		int phaseNum = 1;
+		if (phase == Phase.PHASE_2)
+		{
+			phaseNum = 2;
+		}
+		else if (phase.isHellishTraining() && (stage < 10))
+		{
+			// Hellish Training starts the first wave of the next progression level.
+			waveStage = stage + 1;
+		}
+		else if (phase.isHellishTraining())
+		{
+			// Level 10 has no following stage, so use its dedicated Lava Slayer wave group.
+			phaseNum = 3;
+		}
+		
+		// Spawn normal monsters dynamically from the XML group.
+		// The level 0 Hellish Training uses a dedicated mixed warmup group, because it precedes the regular progression.
+		final String monsterGroupName = (phase.isHellishTraining() && (stage == 0)) ? "stage_0_hellish_monsters" : "stage_" + waveStage + "_phase_" + phaseNum + "_monsters";
+		final List<Npc> npcs = instance.spawnGroup(monsterGroupName);
+		if (npcs != null)
+		{
+			for (Npc npc : npcs)
+			{
+				if (npc.isAttackable())
+				{
+					setupSpawnedNpc(npc, player);
+				}
+			}
+		}
+		
+		// Spawn chests (only from wave 3 for Phase 1, or always for Phase 2/Hellish)
+		if ((phase != Phase.PHASE_1) || (waveCount >= 3))
+		{
+			if (getRandom(100) < 15)
+			{
+				final List<Npc> chests = instance.spawnGroup("stage_" + waveStage + "_phase_" + phaseNum + "_chests");
+				if (chests != null)
+				{
+					for (Npc chest : chests)
+					{
+						if (chest.isAttackable())
+						{
+							setupSpawnedNpc(chest, player);
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	private void spawnSpecimen(Player player, Phase phase)
+	{
+		final Instance instance = player.getInstanceWorld();
+		if (instance == null)
+		{
+			return;
+		}
+		
+		final int stage = Math.max(0, Math.min(10, instance.getParameters().getInt("Stage", 0)));
+		final String groupName = phase.isHellishTraining() ? "stage_" + stage + "_hellish_specimen" : "stage_" + stage + "_phase_" + (phase == Phase.PHASE_1 ? 1 : 2) + "_specimens";
+		final List<Npc> specimens = instance.spawnGroup(groupName);
+		if (specimens == null)
+		{
+			return;
+		}
+		
+		for (Npc boss : specimens)
+		{
+			boss.getVariables().set("IsSpecimen", true);
+			boss.getVariables().set("IsHellishSpecimen", phase.isHellishTraining());
+			
+			setupSpawnedNpc(boss, player);
+			showOnScreenMsg(player, NpcStringId.TRANSCENDENT_SPECIMEN_HAS_APPEARED, ExShowScreenMessage.TOP_CENTER, 5000);
+		}
+	}
+	
+	private void setupSpawnedNpc(Npc npc, Player player)
+	{
+		npc.setCurrentHp(npc.getMaxHp());
+		npc.setRunning();
+		
+		final AttackableAI ai = (AttackableAI) npc.getAI();
+		ai.setGlobalAggro(0);
+		npc.asAttackable().addDamageHate(player, 0, 9999);
+		ai.setIntentionAttack(player);
 	}
 	
 	protected void showSkillMessage(Player player)
@@ -942,6 +1202,26 @@ public class TimedHunting extends InstanceScript
 				npcStringId = NpcStringId.WARG_TRANSCENDENT_SKILLS_DOUBLE_CLAW_STRIKE_TENACIOUS_CLAWS_VORTEX_OF_CLAWS_CLAW_SWEEP_LUNAR_INSANITY_ENORMOUS_WOLF_IMMINENT_PIERCING_ARTFUL_DISARM_2;
 				break;
 			}
+			case BLOOD_ROSE_2:
+			{
+				npcStringId = NpcStringId.BLOOD_ROSE_TRANSCENDENT_SKILLS_ROSE_ATTACK_BLEEDING_ROSE_ATTACK;
+				break;
+			}
+			case BLOOD_ROSE_3:
+			{
+				npcStringId = NpcStringId.BLOOD_ROSE_TRANSCENDENT_SKILLS_ROSE_ATTACK_BLEEDING_ROSE_ATTACK_2;
+				break;
+			}
+			case RONIN:
+			{
+				npcStringId = NpcStringId.SAMURAI_TRANSCENDENT_SKILL_SINGLE_FLASH;
+				break;
+			}
+			case SAMURAI:
+			{
+				npcStringId = NpcStringId.SAMURAI_TRANSCENDENT_SKILL_SINGLE_FLASH_2;
+				break;
+			}
 			default:
 			{
 				npcStringId = null;
@@ -955,188 +1235,58 @@ public class TimedHunting extends InstanceScript
 		}
 	}
 	
-	protected void spawnMonsters(Player player)
+	/**
+	 * Sends a client effect only when it differs from the effect currently stored for the instance. Re-sending the same effect during Hellish Training can leave the client screen in a corrupted state.
+	 * @param instance the active transcendent instance
+	 * @param player the player receiving the effect
+	 * @param effect the effect to apply
+	 */
+	private void sendClientEffectIfChanged(Instance instance, Player player, ExChangeClientEffectInfo effect)
 	{
-		final Instance world = player.getInstanceWorld();
-		if (world == null)
+		final int effectValue = ZONE_EFFECT_VALUES.getOrDefault(effect, 1);
+		if (instance.getParameters().getInt(CLIENT_EFFECT_PARAMETER, 0) != effectValue)
 		{
-			return;
-		}
-		
-		List<Npc> npcs = Collections.emptyList();
-		if (world.getTemplateId() == 229 /* Transcendent Instance Zone */)
-		{
-			final int level = player.getLevel();
-			if (level < 50) // Sea of Spores (40-49)
-			{
-				npcs = world.spawnGroup("monsters_40_49");
-			}
-			else if (level < 60) // Cemetery (50-59)
-			{
-				npcs = world.spawnGroup("monsters_50_59");
-			}
-			else if (level < 70) // Plains of Glory (60-69)
-			{
-				npcs = world.spawnGroup("monsters_60_69");
-			}
-			else if (level < 80) // War-Torn Plains (70-79)
-			{
-				npcs = world.spawnGroup("monsters_70_79");
-			}
-			else if (level < 85) // Dragon Valley (80-99)
-			{
-				npcs = world.spawnGroup("monsters_80_84");
-			}
-			else if (level < 90) // Sel Mahum Base (85-99)
-			{
-				npcs = world.spawnGroup("monsters_85_89");
-			}
-			else // Giant's Cave (90+)
-			{
-				npcs = world.spawnGroup("monsters_90_99");
-			}
-		}
-		else
-		{
-			npcs = world.spawnGroup("monsters");
-		}
-		
-		for (Npc npc : npcs)
-		{
-			if (npc.isAttackable())
-			{
-				((AttackableAI) npc.getAI()).setGlobalAggro(0);
-				npc.asAttackable().addDamageHate(player, 0, 9999);
-				npc.getAI().setIntentionAttack(player);
-			}
+			instance.setParameter(CLIENT_EFFECT_PARAMETER, effectValue);
+			player.sendPacket(effect);
 		}
 	}
 	
-	protected void spawnTreasures(Player player)
+	private boolean isMatchingRace(ExChangeClientEffectInfo effect, Race race)
 	{
-		final Instance world = player.getInstanceWorld();
-		if (world == null)
+		if (effect == ExChangeClientEffectInfo.TRANSCEDENT_GIRAN)
 		{
-			return;
+			return race == Race.HUMAN;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_ORC)
+		{
+			return race == Race.ORC;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_DWARF)
+		{
+			return race == Race.DWARF;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_DARK_ELF)
+		{
+			return race == Race.DARK_ELF;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_ELF)
+		{
+			return race == Race.ELF;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_ERTHEIA)
+		{
+			return race == Race.SYLPH;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_HIGH_ELF)
+		{
+			return race == Race.HIGH_ELF;
+		}
+		else if (effect == ExChangeClientEffectInfo.TRANSCEDENT_GRACIA_AIRSTRIP)
+		{
+			return race == Race.KAMAEL;
 		}
 		
-		List<Npc> npcs = Collections.emptyList();
-		if (world.getTemplateId() == 229 /* Transcendent Instance Zone */)
-		{
-			final int level = player.getLevel();
-			if (level < 50) // Sea of Spores (40-49)
-			{
-				npcs = world.spawnGroup("treasures_40_49");
-			}
-			else if (level < 60) // Cemetery (50-59)
-			{
-				npcs = world.spawnGroup("treasures_50_59");
-			}
-			else if (level < 70) // Plains of Glory (60-69)
-			{
-				npcs = world.spawnGroup("treasures_60_69");
-			}
-			else if (level < 80) // War-Torn Plains (70-79)
-			{
-				npcs = world.spawnGroup("treasures_70_79");
-			}
-			else if (level < 85) // Dragon Valley (80-99)
-			{
-				npcs = world.spawnGroup("treasures_80_84");
-			}
-			else if (level < 90) // Sel Mahum Base (85-99)
-			{
-				npcs = world.spawnGroup("treasures_85_89");
-			}
-			else // Giant's Cave (90+)
-			{
-				npcs = world.spawnGroup("treasures_90_99");
-			}
-		}
-		else
-		{
-			npcs = world.spawnGroup("treasures");
-		}
-		
-		for (Npc npc : npcs)
-		{
-			if (npc.isAttackable())
-			{
-				((AttackableAI) npc.getAI()).setGlobalAggro(0);
-				npc.asAttackable().addDamageHate(player, 0, 9999);
-				npc.getAI().setIntentionAttack(player);
-			}
-		}
-	}
-	
-	protected void spawnGuardian(Player player)
-	{
-		final Instance world = player.getInstanceWorld();
-		if (world == null)
-		{
-			return;
-		}
-		
-		List<Npc> npcs = Collections.emptyList();
-		if (world.getTemplateId() == 229 /* Transcendent Instance Zone */)
-		{
-			final int level = player.getLevel();
-			if (level < 50) // Sea of Spores (40-49)
-			{
-				npcs = world.spawnGroup("guardian_40_49");
-			}
-			else if (level < 60) // Cemetery (50-59)
-			{
-				npcs = world.spawnGroup("guardian_50_59");
-			}
-			else if (level < 70) // Plains of Glory (60-69)
-			{
-				npcs = world.spawnGroup("guardian_60_69");
-			}
-			else if (level < 80) // War-Torn Plains (70-79)
-			{
-				npcs = world.spawnGroup("guardian_70_79");
-			}
-			else if (level < 85) // Dragon Valley (80-99)
-			{
-				npcs = world.spawnGroup("guardian_80_84");
-			}
-			else if (level < 90) // Sel Mahum Base (85-99)
-			{
-				npcs = world.spawnGroup("guardian_85_89");
-			}
-			else // Giant's Cave (90+)
-			{
-				npcs = world.spawnGroup("guardian_90_99");
-			}
-		}
-		else
-		{
-			npcs = world.spawnGroup("guardian");
-		}
-		
-		if (!npcs.isEmpty())
-		{
-			final KeeperType type = getRandomEntry(KeeperType.values());
-			if (type == null)
-			{
-				LOGGER.warning(String.format("[%s]: No KeeperType found for instance %d", getClass().getSimpleName(), world.getId()));
-				return;
-			}
-			
-			final Npc guardianNpc = npcs.get(0);
-			
-			world.setParameter("KeeperType", type.name());
-			guardianNpc.setTitleString(type.getTitle());
-			guardianNpc.broadcastInfo();
-			
-			if (guardianNpc.isAttackable())
-			{
-				((AttackableAI) guardianNpc.getAI()).setGlobalAggro(0);
-				guardianNpc.asAttackable().addDamageHate(player, 0, 9999);
-				guardianNpc.getAI().setIntentionAttack(player);
-			}
-		}
+		return false;
 	}
 	
 	public static void main(String[] args)

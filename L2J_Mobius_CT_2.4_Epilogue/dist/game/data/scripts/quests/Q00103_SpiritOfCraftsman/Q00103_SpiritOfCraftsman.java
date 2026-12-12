@@ -33,7 +33,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Spirit of Craftsman (103)
- * @author Janiko
+ * @author Janiko, Mobius
  */
 public class Q00103_SpiritOfCraftsman extends Quest
 {
@@ -98,12 +98,12 @@ public class Q00103_SpiritOfCraftsman extends Quest
 		
 		switch (event)
 		{
-			case "30307-04.htm":
+			case "blacksmith_karoyd_q0103_04.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30307-05.htm":
+			case "blacksmith_karoyd_q0103_05.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -131,22 +131,22 @@ public class Q00103_SpiritOfCraftsman extends Quest
 				{
 					if (talker.getRace() != Race.DARK_ELF)
 					{
-						htmltext = "30307-01.htm";
+						htmltext = "blacksmith_karoyd_q0103_00.htm";
 					}
 					else if (talker.getLevel() < MIN_LEVEL)
 					{
-						htmltext = "30307-02.htm";
+						htmltext = "blacksmith_karoyd_q0103_02.htm";
 					}
 					else
 					{
-						htmltext = "30307-03.htm";
+						htmltext = "blacksmith_karoyd_q0103_03.htm";
 					}
 				}
 				else if (qs.isStarted())
 				{
 					if (hasAtLeastOneQuestItem(talker, KAROYDS_LETTER, CECKTINONS_VOUCHER1, CECKTINONS_VOUCHER2))
 					{
-						htmltext = "30307-06.html";
+						htmltext = "blacksmith_karoyd_q0103_06.html";
 					}
 					else if (hasQuestItems(talker, STEELBENDERS_HEAD))
 					{
@@ -194,7 +194,7 @@ public class Q00103_SpiritOfCraftsman extends Quest
 						rewardItems(talker, BLOODSABER, 1);
 						qs.exitQuest(false, true);
 						talker.sendPacket(new SocialAction(talker.getObjectId(), 3));
-						htmltext = "30307-07.html";
+						htmltext = "blacksmith_karoyd_q0103_07.html";
 					}
 				}
 				else if (qs.isCompleted())
@@ -210,35 +210,35 @@ public class Q00103_SpiritOfCraftsman extends Quest
 					if (hasQuestItems(talker, KAROYDS_LETTER))
 					{
 						qs.setCond(2, true);
-						takeItems(talker, KAROYDS_LETTER, 1);
+						takeItems(talker, KAROYDS_LETTER, -1);
 						giveItems(talker, CECKTINONS_VOUCHER1, 1);
-						htmltext = "30132-01.html";
+						htmltext = "cecon_q0103_01.html";
 					}
 					else if (hasAtLeastOneQuestItem(talker, CECKTINONS_VOUCHER1, CECKTINONS_VOUCHER2))
 					{
-						htmltext = "30132-02.html";
+						htmltext = "cecon_q0103_02.html";
 					}
 					else if (hasQuestItems(talker, SOUL_CATCHER))
 					{
 						qs.setCond(6, true);
-						takeItems(talker, SOUL_CATCHER, 1);
+						takeItems(talker, SOUL_CATCHER, -1);
 						giveItems(talker, PRESERVE_OIL, 1);
-						htmltext = "30132-03.html";
+						htmltext = "cecon_q0103_03.html";
 					}
 					else if (hasQuestItems(talker, PRESERVE_OIL) && !hasQuestItems(talker, ZOMBIE_HEAD, STEELBENDERS_HEAD))
 					{
-						htmltext = "30132-04.html";
+						htmltext = "cecon_q0103_04.html";
 					}
 					else if (hasQuestItems(talker, ZOMBIE_HEAD))
 					{
 						qs.setCond(8, true);
-						takeItems(talker, ZOMBIE_HEAD, 1);
+						takeItems(talker, ZOMBIE_HEAD, -1);
 						giveItems(talker, STEELBENDERS_HEAD, 1);
-						htmltext = "30132-05.html";
+						htmltext = "cecon_q0103_05.html";
 					}
 					else if (hasQuestItems(talker, STEELBENDERS_HEAD))
 					{
-						htmltext = "30132-06.html";
+						htmltext = "cecon_q0103_06.html";
 					}
 				}
 				break;
@@ -250,28 +250,28 @@ public class Q00103_SpiritOfCraftsman extends Quest
 					if (hasQuestItems(talker, CECKTINONS_VOUCHER1))
 					{
 						qs.setCond(3, true);
-						takeItems(talker, CECKTINONS_VOUCHER1, 1);
+						takeItems(talker, CECKTINONS_VOUCHER1, -1);
 						giveItems(talker, CECKTINONS_VOUCHER2, 1);
-						htmltext = "30144-01.html";
+						htmltext = "harne_q0103_01.html";
 					}
 					else if (hasQuestItems(talker, CECKTINONS_VOUCHER2))
 					{
 						if (getQuestItemsCount(talker, BONE_FRAGMENT) >= 10)
 						{
 							qs.setCond(5, true);
-							takeItems(talker, CECKTINONS_VOUCHER2, 1);
+							takeItems(talker, CECKTINONS_VOUCHER2, -1);
 							takeItems(talker, BONE_FRAGMENT, 10);
 							giveItems(talker, SOUL_CATCHER, 1);
-							htmltext = "30144-03.html";
+							htmltext = "harne_q0103_03.html";
 						}
 						else
 						{
-							htmltext = "30144-02.html";
+							htmltext = "harne_q0103_02.html";
 						}
 					}
 					else if (hasQuestItems(talker, SOUL_CATCHER))
 					{
-						htmltext = "30144-04.html";
+						htmltext = "harne_q0103_04.html";
 					}
 				}
 				break;

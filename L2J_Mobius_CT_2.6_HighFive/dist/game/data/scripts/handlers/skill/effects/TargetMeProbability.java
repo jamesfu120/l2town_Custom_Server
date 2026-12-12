@@ -18,41 +18,68 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Target Me Probability effect implementation.
+ * This class handles the logic for the "Target Me" probability effect.<br>
+ * It determines how likely an entity is to be targeted by others based on specific mechanics.
  * @author Adry_85
  */
 public class TargetMeProbability extends AbstractEffect
 {
 	private final int _chance;
 	
-	public TargetMeProbability(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code TargetMeProbability} effect.<br>
+	 * This constructor initializes the conditions and statistics for the effect.<br>
+	 * It also retrieves the success chance from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TargetMeProbability(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect successfully triggers based on a probability.<br>
+	 * It uses the {@code _chance} value to calculate the result.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, otherwise {@code false}.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when an effect starts.<br>
+	 * It checks if the {@code effected} creature can be targeted.<br>
+	 * If conditions are met, it updates the target of the {@code effected} creature to the {@code effector}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayable() && (effected.getTarget() != effector))
 		{

@@ -34,7 +34,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Certification of Value (10353)
  * @URL https://l2wiki.com/Certification_of_Value
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10353_CertificationOfValue extends Quest
 {
@@ -124,18 +124,33 @@ public class Q10353_CertificationOfValue extends Quest
 			}
 			case "33155-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33358-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "33358-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 3000000, 720);
 				giveItems(player, TOKEN_OF_INSOLENCE_TOWER, 1);
 				qs.exitQuest(false, true);

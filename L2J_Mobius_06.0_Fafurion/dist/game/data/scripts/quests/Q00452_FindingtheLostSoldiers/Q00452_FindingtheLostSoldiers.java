@@ -19,8 +19,8 @@ package quests.Q00452_FindingtheLostSoldiers;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -61,7 +61,7 @@ public class Q00452_FindingtheLostSoldiers extends Quest
 		String htmltext = event;
 		if (npc.getId() == JAKAN)
 		{
-			if (event.equals("32773-3.htm"))
+			if (event.equals("32773-3.htm") && qs.isCreated() && (player.getLevel() >= 84))
 			{
 				qs.startQuest();
 			}
@@ -114,7 +114,7 @@ public class Q00452_FindingtheLostSoldiers extends Quest
 						takeItems(player, TAG_ID, -1);
 						giveAdena(player, 95200, true);
 						addExpAndSp(player, 435024, 50366);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 					}
 					break;
 				}

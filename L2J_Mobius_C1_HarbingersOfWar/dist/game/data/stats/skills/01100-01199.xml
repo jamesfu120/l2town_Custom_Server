@@ -1,122 +1,179 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="1100" levels="2" name="Chill Flame">
+	<skill id="1100" toLevel="2" name="Chill Flame">
 		<!-- Level 1: Freezing flames that continuously drain enemy's HP. Effect 1. -->
 		<!-- Level 2: Freezing flames that continuously drain enemy's HP. Effect 2. -->
-		<table name="#abnormalLevels">1 2</table>
-		<table name="#dot">20 30</table>
-		<table name="#effectPoints">-121 -162</table>
-		<table name="#magicLevel">7 14</table>
-		<table name="#mpConsume">12 18</table>
-		<table name="#mpInitialConsume">3 5</table>
 		<icon>icon.skill1100</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>70</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
+		<basicProperty>WIT</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-121</value>
+			<value level="2">-162</value>
+		</effectPoint>
 		<effectRange>1100</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">7</value>
+			<value level="2">14</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">12</value>
+			<value level="2">18</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">5</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="DamOverTime" ticks="1">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">20</value>
+					<value level="2">30</value>
+				</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1101" levels="2" name="Blaze Quake">
+	<skill id="1101" toLevel="2" name="Blaze Quake">
 		<!-- Level 1: A protective ring of fire that continuously reduces HP of surrounding enemies. Effect 3. -->
 		<!-- Level 2: A protective ring of fire that continuously reduces HP of surrounding enemies. Effect 4. -->
-		<table name="#abnormalLevels">3 4</table>
-		<table name="#dot">44 60</table>
-		<table name="#effectPoints">-243 -331</table>
-		<table name="#magicLevel">25 35</table>
-		<table name="#mpConsume">40 54</table>
-		<table name="#mpInitialConsume">10 14</table>
 		<icon>icon.skill1101</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
+		<abnormalLevel>
+			<value level="1">3</value>
+			<value level="2">4</value>
+		</abnormalLevel>
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>35</activateRate>
 		<affectLimit>10-10</affectLimit>
 		<affectRange>200</affectRange>
-		<basicProperty>MEN</basicProperty>
-		<effectPoint>#effectPoints</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
+		<basicProperty>WIT</basicProperty>
+		<effectPoint>
+			<value level="1">-243</value>
+			<value level="2">-331</value>
+		</effectPoint>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">25</value>
+			<value level="2">35</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">40</value>
+			<value level="2">54</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">14</value>
+		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
-			<effect name="DamOverTime" ticks="1">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">44</value>
+					<value level="2">60</value>
+				</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1102" levels="6" name="Aura Sink">
+	<skill id="1102" toLevel="4" name="Aura Sink">
 		<!-- Level 1: Slowly drains enemy's MP. Effect 3. -->
 		<!-- Level 2: Slowly drains enemy's MP. Effect 4. -->
 		<!-- Level 3: Slowly drains enemy's MP. Effect 5. -->
 		<!-- Level 4: Slowly drains enemy's MP. Effect 6. -->
 		<!-- Level 5: Slowly drains enemy's MP. Effect 7. -->
 		<!-- Level 6: Slowly drains enemy's MP. Effect 8. -->
-		<table name="#abnormalLevels">3 4 5 6 7 8</table>
-		<table name="#effectPoints">-243 -331 -418 -495 -597 -635</table>
-		<table name="#magicLevel">25 35 44 52 64 70</table>
-		<table name="#mdot">4 5 7 8 10 11</table>
-		<table name="#mpConsume">27 36 47 55 71 78</table>
-		<table name="#mpInitialConsume">7 9 12 15 18 20</table>
-		<table name="#power">16 22 29 36 46 51</table>
 		<icon>icon.skill1102</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">6</value>
+		</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>DOT_MP</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>80</activateRate>
 		<basicProperty>MEN</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectPoint>
+			<value level="1">-243</value>
+			<value level="2">-331</value>
+			<value level="3">-418</value>
+			<value level="4">-495</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">25</value>
+			<value level="2">35</value>
+			<value level="3">44</value>
+			<value level="4">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">18</value>
+			<value level="2">24</value>
+			<value level="3">31</value>
+			<value level="4">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">5</value>
+			<value level="2">6</value>
+			<value level="3">8</value>
+			<value level="4">10</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">16</value>
+			<value level="2">22</value>
+			<value level="3">29</value>
+			<value level="4">36</value>
+		</power>
 		<reuseDelay>12000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageMp" />
-			<effect name="ManaDamOverTime" ticks="5">
-				<power>#mdot</power>
+			<effect name="ManaDamOverTime">
+				<power>
+					<value level="1">4</value>
+					<value level="2">5</value>
+					<value level="3">7</value>
+					<value level="4">8</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1104" levels="14" name="Seal of Winter" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1104" toLevel="5" name="Seal of Winter">
 		<!-- Instantly decreases Atk. Spd. of surrounding enemies. Effect 3. -->
 		<!-- Level 101 (+1 Chance): Instantly decreases Atk. Spd. of surrounding enemies. Enchant Chance: the success rate is increased. Effect 3. -->
 		<!-- Level 102 (+2 Chance): Instantly decreases Atk. Spd. of surrounding enemies. Enchant Chance: the success rate is increased. Effect 3. -->
@@ -178,152 +235,221 @@
 		<!-- Level 168 (+28 Cost): Instantly decreases Atk. Spd. of surrounding enemies. Enchant Cost: MP consumption is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Instantly decreases Atk. Spd. of surrounding enemies. Enchant Cost: MP consumption is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Instantly decreases Atk. Spd. of surrounding enemies. Enchant Cost: MP consumption is decreased. Effect 3. -->
-		<table name="#effectPoints">-379 -418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">42 47 52 56 61 64 66 69 71 74 76 78 80 82</table>
-		<table name="#mpInitialConsume">11 12 13 14 16 16 17 18 18 19 19 20 20 21</table>
-		<table name="#ench1ActivateRates">60 60 61 61 61 62 62 62 63 63 63 64 64 64 65 65 65 66 66 66 67 67 67 68 68 68 69 69 69 70</table>
-		<table name="#ench2mpConsume">81 80 79 78 77 76 75 74 73 72 71 70 69 68 67 66 65 65 64 63 62 61 60 59 58 57 56 55 54 53</table>
-		<table name="#ench2mpInitialConsume">20 20 19 19 19 19 18 18 18 18 17 17 17 17 16 16 16 16 16 15 15 15 15 14 14 14 14 13 13 13</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1104</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
-		<abnormalLevel>3</abnormalLevel>
-		<abnormalTime>15</abnormalTime>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+		</abnormalLevel>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>ATTACK_TIME_UP</abnormalType>
-		<activateRate>60</activateRate>
+		<activateRate>40</activateRate>
 		<affectLimit>10-10</affectLimit>
-		<affectRange>450</affectRange>
-		<basicProperty>MEN</basicProperty>
-		<effectPoint>#effectPoints</effectPoint>
-		<hitTime>1500</hitTime>
+		<affectRange>200</affectRange>
+		<basicProperty>DEX</basicProperty>
+		<effectPoint>
+			<value level="1">-379</value>
+			<value level="2">-418</value>
+			<value level="3">-457</value>
+			<value level="4">-495</value>
+			<value level="5">-532</value>
+		</effectPoint>
+		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>8000</reuseDelay>
-		<enchant1 name="activateRate">#ench1ActivateRates</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">44</value>
+			<value level="3">48</value>
+			<value level="4">52</value>
+			<value level="5">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">42</value>
+			<value level="2">47</value>
+			<value level="3">52</value>
+			<value level="4">56</value>
+			<value level="5">61</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">11</value>
+			<value level="2">12</value>
+			<value level="3">13</value>
+			<value level="4">14</value>
+			<value level="5">16</value>
+		</mpInitialConsume>
+		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtkSpd">0.77</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">-10</value>
+					<value level="2">-20</value>
+					<value level="3">-30</value>
+					<value level="4">-40</value>
+					<value level="5">-50</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1105" levels="18" name="Madness">
+	<skill id="1105" toLevel="3" name="Madness">
 		<!-- Throws one's enemy into confusion so that the enemy attacks anyone randomly. -->
-		<table name="#effectPoints">-204 -243 -285 -331 -379 -418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">20 25 30 35 40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">16 18 21 24 28 31 35 38 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">4 5 6 6 7 8 9 10 11 11 11 12 12 13 13 13 14 14</table>
 		<icon>icon.skill1105</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectPoint>
+			<value level="1">-203</value>
+			<value level="2">-331</value>
+			<value level="3">-457</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>40000</reuseDelay>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">35</value>
+			<value level="3">48</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">16</value>
+			<value level="2">24</value>
+			<value level="3">35</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">4</value>
+			<value level="2">6</value>
+			<value level="3">9</value>
+		</mpInitialConsume>
+		<reuseDelay>120000</reuseDelay>
 		<effects>
 			<effect name="Confuse" abnormalTime="20">
 				<chance>20</chance>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1107" levels="2" name="Frost Flame">
+	<skill id="1107" toLevel="2" name="Frost Flame">
 		<!-- Level 1: Freezing flames that continuously drain enemy's HP. Effect 3. -->
 		<!-- Level 2: Freezing flames that continuously drain enemy's HP. Effect 4. -->
-		<table name="#abnormalLevels">3 4</table>
-		<table name="#dot">44 60</table>
-		<table name="#effectPoints">-204 -285</table>
-		<table name="#magicLevel">20 30</table>
-		<table name="#mpConsume">23 32</table>
-		<table name="#mpInitialConsume">6 8</table>
 		<icon>icon.skill1107</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">3</value>
+			<value level="2">4</value>
+		</abnormalLevel>
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>70</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
+		<basicProperty>WIT</basicProperty>
 		<castRange>750</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1250</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-203</value>
+			<value level="2">-285</value>
+		</effectPoint>
+		<effectRange>1000</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">30</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">23</value>
+			<value level="2">32</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">8</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="DamOverTime" ticks="1">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">44</value>
+					<value level="2">60</value>
+				</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1108" levels="4" name="Seal of Flame">
+	<skill id="1108" toLevel="2" name="Seal of Flame">
 		<!-- Level 1: A protective ring of fire that continuously reduces HP of surrounding enemies. Effect 5. -->
 		<!-- Level 2: A protective ring of fire that continuously reduces HP of surrounding enemies. Effect 6. -->
 		<!-- Level 3: A protective ring of fire that continuously reduces HP of surrounding enemies. Effect 7. -->
 		<!-- Level 4: A protective ring of fire that continuously reduces HP of surrounding enemies. Effect 8. -->
-		<table name="#abnormalLevels">5 6 7 8</table>
-		<table name="#dot">77 94 108 118</table>
-		<table name="#effectPoints">-286 -333 -390 -409</table>
-		<table name="#magicLevel">48 56 68 74</table>
-		<table name="#mpConsume">78 92 114 122</table>
-		<table name="#mpInitialConsume">19 23 28 31</table>
 		<icon>icon.skill1108</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
+		<abnormalLevel>
+			<value level="1">5</value>
+			<value level="2">6</value>
+		</abnormalLevel>
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
-		<activateRate>55</activateRate>
+		<activateRate>35</activateRate>
 		<affectLimit>10-10</affectLimit>
-		<affectRange>450</affectRange>
-		<basicProperty>MEN</basicProperty>
-		<effectPoint>#effectPoints</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
+		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
+		<basicProperty>WIT</basicProperty>
+		<effectPoint>
+			<value level="1">-286</value>
+			<value level="2">-333</value>
+		</effectPoint>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<mpConsume>#mpConsume</mpConsume>
+		<magicLevel>
+			<value level="1">48</value>
+			<value level="2">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">77</value>
+			<value level="2">92</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">20</value>
+			<value level="2">23</value>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="DamOverTime" ticks="1">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">77</value>
+					<value level="2">94</value>
+				</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1111" levels="18" name="Summon Kat the Cat" enchantGroup1="1">
-		<!-- Level 1: Summons Kat the Cat, who provides an additional supply of MP. Requires 3 Crystals: D Grade. Consumes 30% of acquired Exp. -->
-		<!-- Level 2: Summons Kat the Cat, who provides an additional supply of MP. Requires 4 Crystals: D Grade. Consumes 30% of acquired Exp. -->
-		<!-- Level 3: Summons Kat the Cat, who provides an additional supply of MP. Requires 1 Crystal: D Grade. Afterwards, 1 additional crystal will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
-		<!-- Level 4: Summons Kat the Cat, who provides an additional supply of MP. Requires 3 Crystals: D Grade. Afterwards, 1 additional crystal will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
-		<!-- Level 5: Summons Kat the Cat, who provides an additional supply of MP. Requires 5 Crystals: D Grade. Afterwards, 1 additional crystal will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
-		<!-- Level 6: Summons Kat the Cat, who provides an additional supply of MP. Requires 3 Crystals: D Grade. Afterwards, 2 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
-		<!-- Level 7: Summons Kat the Cat, who provides an additional supply of MP. Requires 4 Crystals: D Grade. Afterwards, 2 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
-		<!-- Level 8: Summons Kat the Cat, who provides an additional supply of MP. Requires 4 Crystals: D Grade. Afterwards, 3 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
-		<!-- Level 9: Summons Kat the Cat, who provides an additional supply of MP. Requires 5 Crystals: D Grade. Afterwards, 3 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
+	<skill id="1111" toLevel="9" name="Summon Kat the Cat">
+		<!-- Level 1: Summons black cat. Black cat supplements MP. Crystal needed when summoning - 3 D grade crystals. -->
+		<!-- Level 2: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 4 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 3: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 5 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 4: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 7 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 5: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 9 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 6: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 11 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 7: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 12 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 8: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 16 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
+		<!-- Level 9: Summons Kat the Cat who will provide an additional supply of MP. When summoning it, 17 Crystals: D Grade are needed. Consumes 30% of one's acquired Exp. -->
 		<!-- Level 10: Summons Kat the Cat, who provides an additional supply of MP. Requires 6 Crystals: D Grade. Afterwards, 3 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
 		<!-- Level 11: Summons Kat the Cat, who provides an additional supply of MP. Requires 6 Crystals: D Grade. Afterwards, 4 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
 		<!-- Level 12: Summons Kat the Cat, who provides an additional supply of MP. Requires 7 Crystals: D Grade. Afterwards, 4 additional crystals will be consumed at a regular interval. In Addition, 30% of acquired Exp will be consumed. -->
@@ -363,51 +489,90 @@
 		<!-- Level 128 (+28 Power): Summons a cat. The cat provides an additional supply of MP. Requires 8 Crystals: D Grade. Afterwards, 6 additional crystals will be consumed at a regular interval for four times. 30% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 129 (+29 Power): Summons a cat. The cat provides an additional supply of MP. Requires 8 Crystals: D Grade. Afterwards, 6 additional crystals will be consumed at a regular interval for four times. 30% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 130 (+30 Power): Summons a cat. The cat provides an additional supply of MP. Requires 8 Crystals: D Grade. Afterwards, 6 additional crystals will be consumed at a regular interval for four times. 30% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
-		<table name="#magicLevel">20 25 30 35 40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
-		<table name="#mpConsume">31 35 42 48 56 62 70 75 82 86 88 92 95 98 102 104 106 110</table>
-		<table name="#mpInitialConsume">8 9 11 12 14 16 17 19 21 21 22 23 24 25 25 26 27 27</table>
-		<table name="#reuseDelay">21600000 21600000 21600000 21600000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000</table>
-		<table name="#itemConsumeCount">3 4 1 3 5 3 4 4 5 6 6 7 5 6 7 9 7 8</table>
-		<table name="#itemConsumeCountOT">0 0 1 1 1 2 2 3 3 3 4 4 5 5 5 5 6 6</table>
-		<table name="#npcIds">14111 14112 14113 14114 14115 14116 14117 14118 14119 14120 14121 14122 14123 14124 14125 14126 14127 14128</table>
-		<table name="#summonLifeTime">1200 1200 1200 1200 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600</table>
-		<table name="#enchNpcId">14129 14130 14131 14132 14133 14134 14135 14136 14137 14138 14139 14140 14141 14142 14143 14144 14145 14146 14147 14148 14149 14150 14151 14152 14153 14154 14155 14156 14157 14158</table>
 		<icon>icon.skill1111</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
-		<hitTime>15000</hitTime>
+		<effectPoint>0</effectPoint>
+		<hitTime>6000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>#itemConsumeCount</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">12</value>
+			<value level="8">16</value>
+			<value level="9">17</value>
+		</itemConsumeCount>
 		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D-Grade -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>#reuseDelay</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">25</value>
+			<value level="3">30</value>
+			<value level="4">35</value>
+			<value level="5">40</value>
+			<value level="6">44</value>
+			<value level="7">48</value>
+			<value level="8">52</value>
+			<value level="9">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">31</value>
+			<value level="2">35</value>
+			<value level="3">42</value>
+			<value level="4">48</value>
+			<value level="5">56</value>
+			<value level="6">62</value>
+			<value level="7">69</value>
+			<value level="8">75</value>
+			<value level="9">82</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">9</value>
+			<value level="3">11</value>
+			<value level="4">12</value>
+			<value level="5">14</value>
+			<value level="6">16</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+			<value level="9">21</value>
+		</mpInitialConsume>
+		<reuseDelay>
+			<value level="1">21600000</value>
+			<value level="2">21600000</value>
+			<value level="3">21600000</value>
+			<value level="4">21600000</value>
+			<value level="5">20000</value>
+			<value level="6">20000</value>
+			<value level="7">20000</value>
+			<value level="8">20000</value>
+			<value level="9">20000</value>
+		</reuseDelay>
 		<conditions>
-			<player canSummon="true" />
+			<condition name="CanSummon" />
 		</conditions>
 		<effects>
 			<effect name="Summon">
-				<npcId>#npcIds</npcId>
-				<consumeItemId>1458</consumeItemId>
-				<consumeItemCount>#itemConsumeCountOT</consumeItemCount> <!-- Crystal: D-Grade -->
-				<lifeTime>#summonLifeTime</lifeTime>
+				<npcId>
+					<value level="1">14111</value>
+					<value level="2">14116</value>
+					<value level="3">14112</value>
+					<value level="4">14117</value>
+					<value level="5">14113</value>
+					<value level="6">14118</value>
+					<value level="7">14114</value>
+					<value level="8">14119</value>
+					<value level="9">14115</value>
+				</npcId>
+				<lifeTime>1200</lifeTime>
 				<expMultiplier>0.70</expMultiplier>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Summon">
-				<npcId>#enchNpcId</npcId>
-				<consumeItemId>1458</consumeItemId>
-				<consumeItemCount>6</consumeItemCount> <!-- Crystal: D-Grade -->
-				<lifeTime>3600</lifeTime>
-				<expMultiplier>0.70</expMultiplier>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1126" levels="34" name="Servitor Recharge" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1126" toLevel="16" name="Servitor Recharge">
 		<!-- Level 1: Recovers a Servitor's MP. Power 41. -->
 		<!-- Level 2: Recovers a Servitor's MP. Power 44. -->
 		<!-- Level 3: Recovers a Servitor's MP. Power 49. -->
@@ -502,43 +667,110 @@
 		<!-- Level 168 (+28 Cost): Regenerates a Servitor's MP. Enchant Cost: MP consumption is decreased. Power 136. -->
 		<!-- Level 169 (+29 Cost): Regenerates a Servitor's MP. Enchant Cost: MP consumption is decreased. Power 136. -->
 		<!-- Level 170 (+30 Cost): Regenerates a Servitor's MP. Enchant Cost: MP consumption is decreased. Power 136. -->
-		<table name="#amount">41 44 49 52 57 60 66 70 73 77 81 86 90 94 98 102 104 106 108 110 113 115 116 118 120 122 124 126 128 129 131 133 134 136</table>
-		<table name="#effectPoints">227 243 268 285 313 331 360 379 399 418 438 457 477 495 514 532 541 549 558 566 574 582 590 597 604 611 617 624 630 635 641 646 650 655</table>
-		<table name="#magicLevel">23 25 28 30 33 35 38 40 42 44 46 48 50 52 54 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74</table>
-		<table name="#mpConsume">33 35 39 42 45 48 53 56 59 62 65 69 72 75 78 82 83 85 87 88 90 92 93 95 96 98 99 101 102 104 105 106 108 109</table>
-		<table name="#mpInitialConsume">9 9 10 11 12 12 14 14 15 16 17 18 18 19 20 21 21 22 22 22 23 23 24 24 24 25 25 26 26 26 27 27 27 28</table>
-		<table name="#ench1amount">137 137 138 139 139 140 141 141 142 143 143 144 145 146 146 147 148 148 149 150 150 151 152 152 153 154 154 155 156 156</table>
-		<table name="#ench2mpConsume">108 107 106 105 104 103 102 100 99 98 97 96 95 94 93 92 91 90 89 88 87 86 85 84 83 82 81 80 79 78</table>
-		<table name="#ench2mpInitialConsume">27 26 26 26 26 25 25 25 24 24 24 24 23 23 23 23 22 22 22 22 21 21 21 21 20 20 20 20 19 19</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1126</icon>
 		<operateType>A1</operateType>
-		<targetType>SERVITOR</targetType>
+		<targetType>SUMMON</targetType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">226</value>
+			<value level="2">243</value>
+			<value level="3">268</value>
+			<value level="4">285</value>
+			<value level="5">313</value>
+			<value level="6">331</value>
+			<value level="7">360</value>
+			<value level="8">379</value>
+			<value level="9">399</value>
+			<value level="10">418</value>
+			<value level="11">438</value>
+			<value level="12">457</value>
+			<value level="13">476</value>
+			<value level="14">495</value>
+			<value level="15">514</value>
+			<value level="16">532</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">23</value>
+			<value level="2">25</value>
+			<value level="3">28</value>
+			<value level="4">30</value>
+			<value level="5">33</value>
+			<value level="6">35</value>
+			<value level="7">38</value>
+			<value level="8">40</value>
+			<value level="9">42</value>
+			<value level="10">44</value>
+			<value level="11">46</value>
+			<value level="12">48</value>
+			<value level="13">50</value>
+			<value level="14">52</value>
+			<value level="15">54</value>
+			<value level="16">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">33</value>
+			<value level="2">35</value>
+			<value level="3">39</value>
+			<value level="4">42</value>
+			<value level="5">45</value>
+			<value level="6">48</value>
+			<value level="7">53</value>
+			<value level="8">56</value>
+			<value level="9">59</value>
+			<value level="10">62</value>
+			<value level="11">65</value>
+			<value level="12">69</value>
+			<value level="13">72</value>
+			<value level="14">75</value>
+			<value level="15">78</value>
+			<value level="16">82</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">9</value>
+			<value level="2">9</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+			<value level="5">12</value>
+			<value level="6">12</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">16</value>
+			<value level="11">17</value>
+			<value level="12">18</value>
+			<value level="13">18</value>
+			<value level="14">19</value>
+			<value level="15">20</value>
+			<value level="16">21</value>
+		</mpInitialConsume>
 		<reuseDelay>12000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
 			<effect name="ManaHealByLevel">
-				<power>#amount</power>
+				<power>
+					<value level="1">41</value>
+					<value level="2">44</value>
+					<value level="3">49</value>
+					<value level="4">52</value>
+					<value level="5">57</value>
+					<value level="6">60</value>
+					<value level="7">66</value>
+					<value level="8">70</value>
+					<value level="9">73</value>
+					<value level="10">77</value>
+					<value level="11">81</value>
+					<value level="12">86</value>
+					<value level="13">90</value>
+					<value level="14">94</value>
+					<value level="15">98</value>
+					<value level="16">102</value>
+				</power>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="ManaHealByLevel">
-				<power>#ench1amount</power>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1127" levels="45" name="Servitor Heal" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1127" toLevel="27" name="Servitor Heal">
 		<!-- Level 1: Recovers servitor's HP. Power 145. -->
 		<!-- Level 2: Recovers servitor's HP. Power 162. -->
 		<!-- Level 3: Recovers servitor's HP. Power 181. -->
@@ -644,52 +876,174 @@
 		<!-- Level 168 (+28 Cost): Regenerates servitor's HP. Enchant Cost: MP consumption is decreased. Power 936. -->
 		<!-- Level 169 (+29 Cost): Regenerates servitor's HP. Enchant Cost: MP consumption is decreased. Power 936. -->
 		<!-- Level 170 (+30 Cost): Regenerates servitor's HP. Enchant Cost: MP consumption is decreased. Power 936. -->
-		<table name="#amount">145 162 181 212 222 234 269 281 294 333 347 361 404 419 434 465 481 496 528 544 561 593 609 626 658 674 690 706 722 737 753 768 783 798 812 826 840 854 867 879 892 904 915 926 936</table>
-		<table name="#effectPoints">121 135 151 176 185 195 224 234 245 278 289 301 337 349 362 388 401 414 440 454 467 494 508 521 549 562 575 589 602 615 628 640 653 665 677 689 700 711 722 733 743 753 763 772 780</table>
-		<table name="#magicLevel">16 18 20 23 24 25 28 29 30 33 34 35 38 39 40 42 43 44 46 47 48 50 51 52 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74</table>
-		<table name="#mpConsume">19 21 24 26 28 29 33 35 35 38 40 41 46 48 49 51 52 54 57 59 61 64 64 66 69 71 72 74 76 77 78 78 80 81 83 84 86 87 89 90 91 92 93 95 96</table>
-		<table name="#mpInitialConsume">5 6 6 7 7 8 9 9 9 10 10 11 12 12 13 13 13 14 15 15 16 16 16 17 18 18 18 19 19 20 20 20 20 21 21 21 22 22 23 23 23 23 24 24 24</table>
-		<table name="#ench1amount">942 947 952 957 962 968 973 978 983 989 994 999 1004 1010 1015 1020 1025 1031 1036 1041 1046 1051 1057 1062 1067 1072 1078 1083 1088 1093</table>
-		<table name="#ench2mpConsume">95 94 93 92 91 90 89 89 88 87 86 85 84 83 83 82 81 80 79 78 77 77 76 75 74 73 72 71 70 70</table>
-		<table name="#ench2mpInitialConsume">23 23 23 23 22 22 22 22 22 21 21 21 21 20 20 20 20 20 19 19 19 19 19 18 18 18 18 17 17 17</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1127</icon>
 		<operateType>A1</operateType>
-		<targetType>SERVITOR</targetType>
+		<targetType>SUMMON</targetType>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectPoint>
+			<value level="1">121</value>
+			<value level="2">135</value>
+			<value level="3">151</value>
+			<value level="4">176</value>
+			<value level="5">185</value>
+			<value level="6">195</value>
+			<value level="7">224</value>
+			<value level="8">234</value>
+			<value level="9">245</value>
+			<value level="10">278</value>
+			<value level="11">289</value>
+			<value level="12">301</value>
+			<value level="13">337</value>
+			<value level="14">349</value>
+			<value level="15">362</value>
+			<value level="16">388</value>
+			<value level="17">401</value>
+			<value level="18">414</value>
+			<value level="19">440</value>
+			<value level="20">454</value>
+			<value level="21">467</value>
+			<value level="22">494</value>
+			<value level="23">508</value>
+			<value level="24">521</value>
+			<value level="25">548</value>
+			<value level="26">562</value>
+			<value level="27">575</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">16</value>
+			<value level="2">18</value>
+			<value level="3">20</value>
+			<value level="4">23</value>
+			<value level="5">24</value>
+			<value level="6">25</value>
+			<value level="7">28</value>
+			<value level="8">29</value>
+			<value level="9">30</value>
+			<value level="10">33</value>
+			<value level="11">34</value>
+			<value level="12">35</value>
+			<value level="13">38</value>
+			<value level="14">39</value>
+			<value level="15">40</value>
+			<value level="16">42</value>
+			<value level="17">43</value>
+			<value level="18">44</value>
+			<value level="19">46</value>
+			<value level="20">47</value>
+			<value level="21">48</value>
+			<value level="22">50</value>
+			<value level="23">51</value>
+			<value level="24">52</value>
+			<value level="25">54</value>
+			<value level="26">55</value>
+			<value level="27">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">19</value>
+			<value level="2">21</value>
+			<value level="3">24</value>
+			<value level="4">26</value>
+			<value level="5">28</value>
+			<value level="6">29</value>
+			<value level="7">33</value>
+			<value level="8">35</value>
+			<value level="9">35</value>
+			<value level="10">38</value>
+			<value level="11">40</value>
+			<value level="12">41</value>
+			<value level="13">46</value>
+			<value level="14">48</value>
+			<value level="15">49</value>
+			<value level="16">51</value>
+			<value level="17">52</value>
+			<value level="18">54</value>
+			<value level="19">57</value>
+			<value level="20">59</value>
+			<value level="21">61</value>
+			<value level="22">64</value>
+			<value level="23">64</value>
+			<value level="24">66</value>
+			<value level="25">69</value>
+			<value level="26">71</value>
+			<value level="27">72</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">5</value>
+			<value level="2">6</value>
+			<value level="3">6</value>
+			<value level="4">7</value>
+			<value level="5">7</value>
+			<value level="6">8</value>
+			<value level="7">9</value>
+			<value level="8">9</value>
+			<value level="9">9</value>
+			<value level="10">10</value>
+			<value level="11">10</value>
+			<value level="12">11</value>
+			<value level="13">12</value>
+			<value level="14">12</value>
+			<value level="15">13</value>
+			<value level="16">13</value>
+			<value level="17">13</value>
+			<value level="18">14</value>
+			<value level="19">15</value>
+			<value level="20">15</value>
+			<value level="21">16</value>
+			<value level="22">16</value>
+			<value level="23">16</value>
+			<value level="24">17</value>
+			<value level="25">18</value>
+			<value level="26">18</value>
+			<value level="27">18</value>
+		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
 			<effect name="Heal">
-				<power>#amount</power>
+				<power>
+					<value level="1">145</value>
+					<value level="2">162</value>
+					<value level="3">181</value>
+					<value level="4">212</value>
+					<value level="5">222</value>
+					<value level="6">234</value>
+					<value level="7">269</value>
+					<value level="8">281</value>
+					<value level="9">294</value>
+					<value level="10">333</value>
+					<value level="11">347</value>
+					<value level="12">361</value>
+					<value level="13">404</value>
+					<value level="14">419</value>
+					<value level="15">434</value>
+					<value level="16">465</value>
+					<value level="17">481</value>
+					<value level="18">496</value>
+					<value level="19">528</value>
+					<value level="20">544</value>
+					<value level="21">561</value>
+					<value level="22">593</value>
+					<value level="23">609</value>
+					<value level="24">626</value>
+					<value level="25">658</value>
+					<value level="26">674</value>
+					<value level="27">690</value>
+				</power>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Heal">
-				<power>#ench1amount</power>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1128" levels="18" name="Summon Shadow" enchantGroup1="1">
-		<!-- Level 1: Summons a Shadow. Requires 3 Crystals: D Grade. 30% of acquired Exp will be consumed. -->
-		<!-- Level 2: Summons a Shadow. Requires 4 Crystals: D Grade. 30% of acquired Exp will be consumed. -->
-		<!-- Level 3: Summons a Shadow. Requires 1 Crystal: D Grade. 30% of acquired Exp will be consumed. Afterwards, 1 additional crystal will be consumed at a regular interval. -->
-		<!-- Level 4: Summons a Shadow. Requires 3 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 1 additional crystal will be consumed at a regular interval. -->
-		<!-- Level 5: Summons a Shadow. Requires 5 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 1 additional crystal will be consumed at a regular interval. -->
-		<!-- Level 6: Summons a Shadow. Requires 3 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 2 additional crystals will be consumed at a regular interval. -->
-		<!-- Level 7: Summons a Shadow. Requires 4 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 2 additional crystals will be consumed at a regular interval. -->
-		<!-- Level 8: Summons a Shadow. Requires 4 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 3 additional crystals will be consumed at a regular interval. -->
-		<!-- Level 9: Summons a Shadow. Requires 5 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 3 additional crystals will be consumed at a regular interval. -->
+	<skill id="1128" toLevel="9" name="Summon Shadow">
+		<!-- Level 1: Summons a shadow. Crystal needed when summoning - 3 D grade crystals. -->
+		<!-- Level 2: Summons a Shadow. In order to summon it, 4 Crystals: D Grade are needed. 30% of one’s acquired Exp will be consumed. -->
+		<!-- Level 3: Summons a Shadow. In order to summon it, 5 Crystals: D Grade are needed. 30% of one’s acquired Exp will be consumed. -->
+		<!-- Level 4: Summons a Shadow. In order to summon it, 7 Crystals: D Grade are needed. 30% of one’s acquired Exp will be consumed. -->
+		<!-- Level 5: Summons a Shadow. In order to summon it, 9 Crystals: D Grade are needed. 30% of one’s acquired Exp will be consumed. -->
+		<!-- Level 6: Summons a Shadow. In order to summon it, 11 Crystals: D Grade are needed. Consumes 30% of one’s acquired Exp. -->
+		<!-- Level 7: Summons a Shadow. In order to summon it, 12 Crystals: D Grade are needed. Consumes 30% of one’s acquired Exp. -->
+		<!-- Level 8: Summons a Shadow. In order to summon it, 16 Crystals: D Grade are needed. Consumes 30% of one’s acquired Exp. -->
+		<!-- Level 9: Summons a Shadow. In order to summon it, 17 Crystals: D Grade are needed. Consumes 30% of one’s acquired Exp. -->
 		<!-- Level 10: Summons a Shadow. Requires 6 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 3 additional crystals will be consumed at a regular interval. -->
 		<!-- Level 11: Summons a Shadow. Requires 6 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 4 additional crystals will be consumed at a regular interval. -->
 		<!-- Level 12: Summons a Shadow. Requires 7 Crystals: D Grade. 30% of acquired Exp will be consumed. Afterwards, 4 additional crystals will be consumed at a regular interval. -->
@@ -729,53 +1083,92 @@
 		<!-- Level 128 (+28 Power): Summons a Shadow. Requires 8 Crystals: D Grade. Afterwards, 6 additional crystals will be consumed at a regular interval for four times. 30% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 129 (+29 Power): Summons a Shadow. Requires 8 Crystals: D Grade. Afterwards, 6 additional crystals will be consumed at a regular interval for four times. 30% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 130 (+30 Power): Summons a Shadow. Requires 8 Crystals: D Grade. Afterwards, 6 additional crystals will be consumed at a regular interval for four times. 30% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
-		<table name="#magicLevel">20 25 30 35 40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
-		<table name="#mpConsume">31 35 42 48 56 62 70 75 82 86 88 92 95 98 102 104 106 110</table>
-		<table name="#mpInitialConsume">8 9 11 12 14 16 17 19 21 21 22 23 24 25 25 26 27 27</table>
-		<table name="#reuseDelay">21600000 21600000 21600000 21600000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000 20000</table>
-		<table name="#enchNpcId">14497 14498 14499 14500 14501 14502 14503 14504 14505 14506 14507 14508 14509 14510 14511 14512 14513 14514 14515 14516 14517 14518 14519 14520 14521 14522 14523 14524 14525 14526</table>
-		<table name="#itemConsumeCount">3 4 1 3 5 3 4 4 5 6 6 7 5 6 7 9 7 8</table>
-		<table name="#itemConsumeCountOT">0 0 1 1 1 2 2 3 3 3 4 4 5 5 5 5 6 6</table>
-		<table name="#npcIds">14479 14480 14481 14482 14483 14484 14485 14486 14487 14488 14489 14490 14491 14492 14493 14494 14495 14496</table>
-		<table name="#summonLifeTime">1200 1200 1200 1200 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600</table>
 		<icon>icon.skill1128</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
-		<hitTime>15000</hitTime>
+		<effectPoint>0</effectPoint>
+		<hitTime>6000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>#itemConsumeCount</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">12</value>
+			<value level="8">16</value>
+			<value level="9">17</value>
+		</itemConsumeCount>
 		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D-Grade -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>#reuseDelay</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">25</value>
+			<value level="3">30</value>
+			<value level="4">35</value>
+			<value level="5">40</value>
+			<value level="6">44</value>
+			<value level="7">48</value>
+			<value level="8">52</value>
+			<value level="9">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">31</value>
+			<value level="2">35</value>
+			<value level="3">42</value>
+			<value level="4">48</value>
+			<value level="5">56</value>
+			<value level="6">62</value>
+			<value level="7">69</value>
+			<value level="8">75</value>
+			<value level="9">82</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">9</value>
+			<value level="3">11</value>
+			<value level="4">12</value>
+			<value level="5">14</value>
+			<value level="6">16</value>
+			<value level="7">18</value>
+			<value level="8">19</value>
+			<value level="9">21</value>
+		</mpInitialConsume>
+		<reuseDelay>
+			<value level="1">21600000</value>
+			<value level="2">21600000</value>
+			<value level="3">21600000</value>
+			<value level="4">21600000</value>
+			<value level="5">20000</value>
+			<value level="6">20000</value>
+			<value level="7">20000</value>
+			<value level="8">20000</value>
+			<value level="9">20000</value>
+		</reuseDelay>
 		<conditions>
-			<player canSummon="true" />
+			<condition name="CanSummon" />
 		</conditions>
 		<effects>
 			<effect name="Summon">
-				<npcId>#npcIds</npcId>
-				<consumeItemId>1458</consumeItemId>
-				<consumeItemCount>#itemConsumeCountOT</consumeItemCount> <!-- Crystal: D-Grade -->
-				<lifeTime>#summonLifeTime</lifeTime>
+				<npcId>
+					<value level="1">14479</value>
+					<value level="2">14484</value>
+					<value level="3">14480</value>
+					<value level="4">14485</value>
+					<value level="5">14481</value>
+					<value level="6">14486</value>
+					<value level="7">14482</value>
+					<value level="8">14487</value>
+					<value level="9">14483</value>
+				</npcId>
+				<lifeTime>1200</lifeTime>
 				<expMultiplier>0.70</expMultiplier>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Summon">
-				<npcId>#enchNpcId</npcId>
-				<consumeItemId>1458</consumeItemId>
-				<consumeItemCount>6</consumeItemCount> <!-- Crystal: D-Grade -->
-				<lifeTime>3600</lifeTime>
-				<expMultiplier>0.70</expMultiplier>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1129" levels="7" name="Summon Reanimated Man" enchantGroup1="1">
-		<!-- Level 1: Summons a Reanimated Man. Requires 2 Crystals: C Grade. Afterwards, an additional 1 crystal will be consumed at a regular interval for 4 times. 15% of acquired Exp will be consumed. -->
-		<!-- Level 2: Summons a Reanimated Man. Requires 3 Crystals: C Grade. Afterwards, an additional 1 crystal will be consumed at a regular interval for 4 times. 15% of acquired Exp will be consumed. -->
+	<skill id="1129" toLevel="2" name="Summon Reanimated Man">
+		<!-- Level 1: Summons the raised dead. Summoning Crystal - 15 Grade Ds. -->
+		<!-- Level 2: Summons the raised dead. Summoning Crystal - 21 Grade Ds. -->
 		<!-- Level 3: Summons a Reanimated Man. Requires 3 Crystals: C Grade. Afterwards, an additional 2 crystals will be consumed at a regular interval for 4 times. 15% of acquired Exp will be consumed. -->
 		<!-- Level 4: Summons a Reanimated Man. Requires 2 Crystals: C Grade. Afterwards, an additional 3 crystals will be consumed at a regular interval for 4 times. 15% of acquired Exp will be consumed. -->
 		<!-- Level 5: Summons a Reanimated Man. Requires 4 Crystals: C Grade. Afterwards, an additional 3 crystals will be consumed at a regular interval for 4 times. 15% of acquired Exp will be consumed. -->
@@ -811,54 +1204,53 @@
 		<!-- Level 128 (+28 Power): Summons a Reanimated Man out of a corpse. When summoning it, 4 Crystals: C Grade are consumed. Afterwards, 4 crystals will be consumed at a regular interval for an additional 4 times. 15% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 129 (+29 Power): Summons a Reanimated Man out of a corpse. When summoning it, 4 Crystals: C Grade are consumed. Afterwards, 4 crystals will be consumed at a regular interval for an additional 4 times. 15% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 130 (+30 Power): Summons a Reanimated Man out of a corpse. When summoning it, 4 Crystals: C Grade are consumed. Afterwards, 4 crystals will be consumed at a regular interval for an additional 4 times. 15% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
-		<table name="#magicLevel">44 52 60 64 68 72 74</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
-		<table name="#itemConsumeCount">2 3 3 2 4 2 4</table>
-		<table name="#itemConsumeCountOT">1 1 2 3 3 4 4</table>
-		<table name="#mpConsume">62 75 88 95 102 106 110</table>
-		<table name="#mpInitialConsume">16 19 22 24 25 27 27</table>
-		<table name="#npcIds">14001 14002 14003 14004 14005 14006 14007</table>
-		<table name="#enchNpcId">14008 14009 14010 14011 14012 14013 14014 14015 14016 14017 14018 14019 14020 14021 14022 14023 14024 14025 14026 14027 14028 14029 14030 14031 14032 14033 14034 14035 14036 14037</table>
 		<icon>icon.skill1129</icon>
 		<operateType>A1</operateType>
-		<targetType>CORPSE_MOB</targetType>
-		<castRange>40</castRange>
-		<effectRange>400</effectRange>
-		<hitTime>15000</hitTime>
+		<targetType>NPC_BODY</targetType>
+		<castRange>50</castRange>
+		<effectPoint>0</effectPoint>
+		<effectRange>200</effectRange>
+		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>#itemConsumeCount</itemConsumeCount>
-		<itemConsumeId>1459</itemConsumeId> <!-- Crystal: C-Grade -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<itemConsumeCount>
+			<value level="1">15</value>
+			<value level="2">21</value>
+		</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">1458</value>
+			<value level="2">1458</value>
+		</itemConsumeId>
+		<magicLevel>
+			<value level="1">44</value>
+			<value level="2">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">62</value>
+			<value level="2">75</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">16</value>
+			<value level="2">19</value>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<conditions>
-			<player canSummon="true" />
-		</conditions>
 		<startEffects>
 			<effect name="ConsumeBody" />
 		</startEffects>
+		<conditions>
+			<condition name="CanSummon" />
+		</conditions>
 		<effects>
 			<effect name="Summon">
-				<npcId>#npcIds</npcId>
-				<consumeItemId>1459</consumeItemId>
-				<consumeItemCount>#itemConsumeCountOT</consumeItemCount> <!-- Crystal: C-Grade -->
-				<lifeTime>3600</lifeTime>
-				<expMultiplier>0.85</expMultiplier>
+				<npcId>
+					<value level="1">14001</value>
+					<value level="2">14002</value>
+				</npcId>
+				<lifeTime>1200</lifeTime>
+				<expMultiplier>0.70</expMultiplier>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Summon">
-				<npcId>#enchNpcId</npcId>
-				<consumeItemId>1459</consumeItemId>
-				<consumeItemCount>4</consumeItemCount> <!-- Crystal: C-Grade -->
-				<lifeTime>3600</lifeTime>
-				<expMultiplier>0.85</expMultiplier>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1139" levels="2" name="Servitor Magic Shield" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1139" toLevel="2" name="Servitor Magic Shield">
 		<!-- Level 1: Temporarily increases servitor's M. Def. Effect 2. -->
 		<!-- Level 2: Temporarily increases servitor's M. Def. Effect 3. -->
 		<!-- Level 101 (+1 Time): Temporarily increases servitor's M. Def. Enchant Time: the duration of one's skill usage is increased. Effect 3. -->
@@ -921,41 +1313,48 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases servitor's M. Def. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases servitor's M. Def. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases servitor's M. Def. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">2 3</table>
-		<table name="#effectPoints">418 495</table>
-		<table name="#mDef">1.23 1.3</table>
-		<table name="#mpConsume">31 38</table>
-		<table name="#mpInitialConsume">8 10</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">37 36 36 35 34 34 33 32 32 31 31 30 29 29 28 27 27 26 25 25 24 24 23 22 22 21 20 20 19 19</table>
-		<table name="#ench2mpInitialConsume">9 9 9 9 9 9 8 8 8 8 8 8 7 7 7 7 7 7 6 6 6 6 6 6 5 5 5 5 5 5</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1139</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>
+			<value level="1">2</value>
+			<value level="2">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>MD_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">418</value>
+			<value level="2">495</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">44</value>
+			<value level="2">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">32</value>
+			<value level="2">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">10</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mDef">#mDef</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>mDef</stat>
+				<amount>
+					<value level="1">23</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1140" levels="3" name="Servitor Physical Shield" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1140" toLevel="3" name="Servitor Physical Shield">
 		<!-- Level 1: Temporarily increases servitor's P. Def. Effect 1. -->
 		<!-- Level 2: Temporarily increases servitor's P. Def. Effect 2. -->
 		<!-- Level 3: Temporarily increases servitor's P. Def. Effect 3. -->
@@ -1019,41 +1418,54 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases servitor's P. Def. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases servitor's P. Def. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases servitor's P. Def. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">379 457 532</table>
-		<table name="#mpConsume">28 35 42</table>
-		<table name="#mpInitialConsume">7 9 10</table>
-		<table name="#pDef">1.08 1.12 1.15</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">40 39 38 38 37 36 36 35 34 34 33 32 32 31 30 30 29 28 28 27 26 25 25 24 23 23 22 21 21 20</table>
-		<table name="#ench2mpInitialConsume">10 10 10 10 10 9 9 9 9 9 8 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6 6 5 5 5</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1140</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>PD_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">379</value>
+			<value level="2">457</value>
+			<value level="3">532</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">48</value>
+			<value level="3">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">28</value>
+			<value level="2">36</value>
+			<value level="3">42</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">10</value>
+			<value level="3">12</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pDef">#pDef</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">8</value>
+					<value level="2">12</value>
+					<value level="3">15</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1141" levels="2" name="Servitor Haste" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1141" toLevel="2" name="Servitor Haste">
 		<!-- Level 1: Temporarily increases servitor's Atk. Spd. Effect 1. -->
 		<!-- Level 2: Temporarily increases servitor's Atk. Spd. Effect 2. -->
 		<!-- Level 101 (+1 Time): Temporarily increases servitor's Atk. Spd. Enchant Time: the duration of one's skill usage is increased. Effect 2. -->
@@ -1116,41 +1528,48 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases servitor's Atk. Spd. Enchant Cost: the MP consumption of one's skill is decreased. Effect 2. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases servitor's Atk. Spd. Enchant Cost: the MP consumption of one's skill is decreased. Effect 2. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases servitor's Atk. Spd. Enchant Cost: the MP consumption of one's skill is decreased. Effect 2. -->
-		<table name="#abnormalLevels">1 2</table>
-		<table name="#effectPoints">418 495</table>
-		<table name="#mpConsume">31 38</table>
-		<table name="#mpInitialConsume">8 10</table>
-		<table name="#pAtkSpd">1.15 1.33</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">37 36 36 35 34 34 33 32 32 31 31 30 29 29 28 27 27 26 25 25 24 24 23 22 22 21 20 20 19 19</table>
-		<table name="#ench2mpInitialConsume">9 9 9 9 9 9 8 8 8 8 8 8 7 7 7 7 7 7 6 6 6 6 6 6 5 5 5 5 5 5</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1141</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>ATTACK_TIME_DOWN</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">418</value>
+			<value level="2">495</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">44</value>
+			<value level="2">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">32</value>
+			<value level="2">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">10</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">#pAtkSpd</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">15</value>
+					<value level="2">33</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1144" levels="2" name="Servitor Wind Walk" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1144" toLevel="2" name="Fast Servitor">
 		<!-- Level 1: Temporarily increases servitor's movement speed. Effect 1. -->
 		<!-- Level 2: Temporarily increases servitor's movement speed. Effect 2. -->
 		<!-- Level 101 (+1 Time): Temporarily increases servitor's movement speed. Enchant Time: the duration of one's skill usage is increased. Effect 2. -->
@@ -1213,41 +1632,48 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases servitor's movement speed. Enchant Cost: the MP consumption of one's skill is decreased. Effect 2. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases servitor's movement speed. Enchant Cost: the MP consumption of one's skill is decreased. Effect 2. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases servitor's movement speed. Enchant Cost: the MP consumption of one's skill is decreased. Effect 2. -->
-		<table name="#abnormalLevels">1 2</table>
-		<table name="#effectPoints">331 457</table>
-		<table name="#mpConsume">24 36</table>
-		<table name="#mpInitialConsume">6 10</table>
-		<table name="#runSpd">20 33</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">35 34 34 33 33 32 31 31 30 30 29 28 28 27 27 26 25 25 24 24 23 22 22 21 21 20 19 19 18 18</table>
-		<table name="#ench2mpInitialConsume">9 9 9 9 9 9 8 8 8 8 8 8 7 7 7 7 7 7 6 6 6 6 6 6 5 5 5 5 5 5</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1144</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">331</value>
+			<value level="2">457</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">35</value>
+			<value level="2">48</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">36</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">10</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">#runSpd</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">20</value>
+					<value level="2">33</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1145" levels="3" name="Bright Servitor" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1145" toLevel="3" name="Bright Servitor">
 		<!-- Level 1: Temporarily increases servitor's M. Atk. Effect 1. -->
 		<!-- Level 2: Temporarily increases servitor's M. Atk. Effect 2. -->
 		<!-- Level 3: Temporarily increases servitor's M. Atk. Effect 3. -->
@@ -1311,41 +1737,54 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases a servitor's M. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases a servitor's M. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases a servitor's M. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">331 457 532</table>
-		<table name="#mAtk">1.55 1.65 1.75</table>
-		<table name="#mpConsume">24 36 42</table>
-		<table name="#mpInitialConsume">6 10 12</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">41 40 39 39 38 37 37 36 35 35 34 33 32 32 31 30 30 29 28 28 27 26 25 25 24 23 23 22 21 21</table>
-		<table name="#ench2mpInitialConsume">11 11 11 11 11 10 10 10 10 10 9 9 9 9 9 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1145</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>MA_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">331</value>
+			<value level="2">457</value>
+			<value level="3">532</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">35</value>
+			<value level="2">48</value>
+			<value level="3">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">36</value>
+			<value level="3">42</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">10</value>
+			<value level="3">12</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">#mAtk</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>mAtk</stat>
+				<amount>
+					<value level="1">55</value>
+					<value level="2">65</value>
+					<value level="3">75</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1146" levels="3" name="Mighty Servitor" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1146" toLevel="3" name="Mighty Servitor">
 		<!-- Level 1: Temporarily increases servitor's P. Atk. Effect 1. -->
 		<!-- Level 2: Temporarily increases servitor's P. Atk. Effect 2. -->
 		<!-- Level 3: Temporarily increases servitor's P. Atk. Effect 3. -->
@@ -1409,66 +1848,109 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases one's servitor's P. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases one's servitor's P. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases one's servitor's P. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">331 457 532</table>
-		<table name="#mpConsume">24 36 42</table>
-		<table name="#mpInitialConsume">6 10 12</table>
-		<table name="#pAtk">1.08 1.12 1.15</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">41 40 39 39 38 37 37 36 35 35 34 33 32 32 31 30 30 29 28 28 27 26 25 25 24 23 23 22 21 21</table>
-		<table name="#ench2mpInitialConsume">11 11 11 11 11 10 10 10 10 10 9 9 9 9 9 8 8 8 8 8 7 7 7 7 7 6 6 6 6 6</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1146</icon>
 		<operateType>A2</operateType>
-		<targetType>SERVITOR</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>SUMMON</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>PA_UP</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">331</value>
+			<value level="2">457</value>
+			<value level="3">532</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">35</value>
+			<value level="2">48</value>
+			<value level="3">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">36</value>
+			<value level="3">42</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">10</value>
+			<value level="3">12</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">#pAtk</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">8</value>
+					<value level="2">12</value>
+					<value level="3">15</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1147" levels="6" name="Vampiric Touch">
+	<skill id="1147" toLevel="6" name="Vampiric Touch">
 		<!-- Level 1: Absorbs HP. Power 18. -->
 		<!-- Level 2: Absorbs HP. Power 21. -->
 		<!-- Level 3: Absorbs HP. Power 23. -->
 		<!-- Level 4: Absorbs HP. Power 26. -->
 		<!-- Level 5: Absorbs HP. Power 29. -->
 		<!-- Level 6: Absorbs HP. Power 32. -->
-		<table name="#effectPoints">-143 -162 -182 -204 -227 -243</table>
-		<table name="#magicLevel">11 14 17 20 23 25</table>
-		<table name="#mpConsume">20 22 25 28 30 32</table>
-		<table name="#mpInitialConsume">5 6 7 7 8 8</table>
-		<table name="#power">18 21 23 26 29 32</table>
 		<icon>icon.skill1147</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-143</value>
+			<value level="2">-162</value>
+			<value level="3">-182</value>
+			<value level="4">-203</value>
+			<value level="5">-226</value>
+			<value level="6">-243</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">11</value>
+			<value level="2">14</value>
+			<value level="3">17</value>
+			<value level="4">20</value>
+			<value level="5">23</value>
+			<value level="6">25</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">16</value>
+			<value level="2">18</value>
+			<value level="3">21</value>
+			<value level="4">23</value>
+			<value level="5">25</value>
+			<value level="6">27</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">4</value>
+			<value level="2">5</value>
+			<value level="3">6</value>
+			<value level="4">6</value>
+			<value level="5">7</value>
+			<value level="6">7</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">18</value>
+			<value level="2">21</value>
+			<value level="3">23</value>
+			<value level="4">26</value>
+			<value level="5">29</value>
+			<value level="6">32</value>
+		</power>
 		<reuseDelay>12000</reuseDelay>
 		<effects>
 			<effect name="HpDrain">
@@ -1476,7 +1958,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1148" levels="13" name="Death Spike" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1148" toLevel="4" name="Death Spike">
 		<!-- Level 1: Damages an enemy by throwing a bone. Power 58. 1 Cursed Bone needed. -->
 		<!-- Level 2: Damages an enemy by throwing a bone. Power 65. 1 Cursed Bone needed. -->
 		<!-- Level 3: Damages an enemy by throwing a bone. Power 72. 1 Cursed Bone needed. -->
@@ -1550,43 +2032,46 @@
 		<!-- Level 168 (+28 Cost): Damages an enemy by throwing a bone. One Cursed Bone is needed. Enchant Cost: the MP consumption of one's skill is decreased. Power 108. -->
 		<!-- Level 169 (+29 Cost): Damages an enemy by throwing a bone. One Cursed Bone is needed. Enchant Cost: the MP consumption of one's skill is decreased. Power 108. -->
 		<!-- Level 170 (+30 Cost): Damages an enemy by throwing a bone. One Cursed Bone is needed. Enchant Cost: the MP consumption of one's skill is decreased. Power 108. -->
-		<table name="#effectPoints">-418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">18 22 24 28 29 30 32 33 34 36 37 38 40</table>
-		<table name="#mpInitialConsume">5 5 6 7 7 8 8 8 9 9 9 9 10</table>
-		<table name="#power">58 65 72 78 82 85 89 92 96 99 102 105 108</table>
-		<table name="#ench1Power">108 109 109 110 110 110 111 111 111 112 112 112 113 113 113 114 114 114 115 115 116 116 116 117 117 117 118 118 118 119</table>
-		<table name="#ench2mpConsume">38 38 38 38 37 37 36 36 34 34 34 34 33 33 32 32 30 30 30 30 29 29 28 28 26 26 26 26 25 25</table>
-		<table name="#ench2mpInitialConsume">10 10 9 9 9 9 9 9 9 9 8 8 8 8 8 8 8 8 7 7 7 7 7 7 7 7 6 6 6 6</table>
-		<table name="#ench2Power">108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1148</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
 		<castRange>900</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1400</effectRange>
-		<element>5</element> <!-- Dark -->
+		<effectPoint>
+			<value level="1">-418</value>
+			<value level="2">-457</value>
+			<value level="3">-495</value>
+			<value level="4">-532</value>
+		</effectPoint>
+		<effectRange>1100</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>2508</itemConsumeId> <!-- Cursed Bone -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">44</value>
+			<value level="2">48</value>
+			<value level="3">52</value>
+			<value level="4">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">28</value>
+			<value level="3">31</value>
+			<value level="4">35</value>
+		</mpConsume>
+		<power>
+			<value level="1">58</value>
+			<value level="2">65</value>
+			<value level="3">72</value>
+			<value level="4">78</value>
+		</power>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant1 name="power">#ench1Power</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
-		<enchant2 name="power">#ench2Power</enchant2>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1151" levels="16" name="Corpse Life Drain" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1151" toLevel="7" name="Corpse Life Drain">
 		<!-- Absorbs HP from a corpse to regenerate one's HP. -->
 		<!-- Level 101 (+1 Power): Absorbs HP from a corpse and restores one's own HP with it. Enchant Power: the skill's power is increased. -->
 		<!-- Level 102 (+2 Power): Absorbs HP from a corpse and restores one's own HP with it. Enchant Power: the skill's power is increased. -->
@@ -1648,45 +2133,62 @@
 		<!-- Level 168 (+28 Cost): Absorbs HP from a corpse and restores one's own HP with it. Enchant Cost: MP consumption is decreased. -->
 		<!-- Level 169 (+29 Cost): Absorbs HP from a corpse and restores one's own HP with it. Enchant Cost: MP consumption is decreased. -->
 		<!-- Level 170 (+30 Cost): Absorbs HP from a corpse and restores one's own HP with it. Enchant Cost: MP consumption is decreased. -->
-		<table name="#drain">260 299 347 384 426 467 509 529 550 571 590 609 628 645 662 678</table>
-		<table name="#magicLevel">30 35 40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">11 12 14 16 18 19 21 22 22 23 24 25 26 26 27 28</table>
-		<table name="#mpInitialConsume">3 3 4 4 5 5 6 6 6 6 6 7 7 7 7 7</table>
-		<table name="#ench1Drain">682 685 688 692 695 699 702 705 709 712 715 719 722 726 729 732 736 739 743 746 749 753 756 760 763 766 770 773 776 780</table>
-		<table name="#ench2mpConsume">26 26 26 26 26 26 26 25 25 25 25 24 24 24 24 22 22 22 22 22 22 22 21 21 21 21 20 20 20 20</table>
-		<table name="#ench2mpInitialConsume">7 7 7 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 5 5 5 5</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1151</icon>
 		<operateType>A1</operateType>
-		<targetType>CORPSE_MOB</targetType>
+		<targetType>NPC_BODY</targetType>
 		<castRange>400</castRange>
-		<effectRange>900</effectRange>
+		<effectPoint>0</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">30</value>
+			<value level="2">35</value>
+			<value level="3">40</value>
+			<value level="4">44</value>
+			<value level="5">48</value>
+			<value level="6">52</value>
+			<value level="7">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">11</value>
+			<value level="2">12</value>
+			<value level="3">14</value>
+			<value level="4">16</value>
+			<value level="5">18</value>
+			<value level="6">19</value>
+			<value level="7">21</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+			<value level="6">5</value>
+			<value level="7">6</value>
+		</mpInitialConsume>
 		<power>100</power>
 		<reuseDelay>20000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
 			<effect name="HpByLevel">
-				<power>#drain</power>
+				<power>
+					<value level="1">260</value>
+					<value level="2">299</value>
+					<value level="3">347</value>
+					<value level="4">384</value>
+					<value level="5">426</value>
+					<value level="6">467</value>
+					<value level="7">509</value>
+				</power>
 			</effect>
 			<effect name="ConsumeBody" />
 		</effects>
-		<enchant2effects>
-			<effect name="HpByLevel">
-				<power>#ench1Drain</power>
-			</effect>
-			<effect name="ConsumeBody" />
-		</enchant2effects>
 	</skill>
-	<skill id="1154" levels="6" name="Summon Corrupted Man" enchantGroup1="1">
-		<!-- Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. -->
+	<skill id="1154" toLevel="3" name="Summon Corrupted Man">
+		<!-- Level 1: Summons the decayed dead. Summoning Crystal - 9 Grade Ds. -->
+		<!-- Level 2: Summons the decayed dead. Summoning Crystal - 12 Grade Ds. -->
+		<!-- Level 3: Summons the decayed dead. Summoning Crystal - 17 Grade Ds. -->
 		<!-- Level 101 (+1 Power): Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 102 (+2 Power): Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 103 (+3 Power): Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
@@ -1717,49 +2219,55 @@
 		<!-- Level 128 (+28 Power): Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 129 (+29 Power): Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
 		<!-- Level 130 (+30 Power): Summons a Corrupted Man out of a corpse. Requires 3 Crystals: D Grade. 90% of acquired Exp will be consumed. Enchant Power: the power of one's servitor is enhanced. -->
-		<table name="#magicLevel">40 48 56 62 66 70</table>
-		<table name="#itemConsumeCount">3 3 3 3 3 3</table>
-		<table name="#mpConsume">56 70 82 92 98 104</table>
-		<table name="#mpInitialConsume">14 17 21 23 25 26</table>
-		<table name="#npcIds">14038 14039 14040 14041 14042 14043</table>
-		<table name="#enchNpcId">14044 14045 14046 14047 14048 14049 14050 14051 14052 14053 14054 14055 14056 14057 14058 14059 14060 14061 14062 14063 14064 14065 14066 14067 14068 14069 14070 14071 14072 14073</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1154</icon>
 		<operateType>A1</operateType>
-		<targetType>CORPSE_MOB</targetType>
-		<castRange>40</castRange>
-		<effectRange>400</effectRange>
-		<hitTime>15000</hitTime>
+		<targetType>NPC_BODY</targetType>
+		<castRange>50</castRange>
+		<effectPoint>0</effectPoint>
+		<effectRange>200</effectRange>
+		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">9</value>
+			<value level="2">12</value>
+			<value level="3">17</value>
+		</itemConsumeCount>
 		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D-Grade -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">48</value>
+			<value level="3">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">56</value>
+			<value level="2">69</value>
+			<value level="3">82</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">18</value>
+			<value level="3">21</value>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<conditions>
-			<player canSummon="true" />
-		</conditions>
 		<startEffects>
 			<effect name="ConsumeBody" />
 		</startEffects>
+		<conditions>
+			<condition name="CanSummon" />
+		</conditions>
 		<effects>
 			<effect name="Summon">
-				<npcId>#npcIds</npcId>
-				<lifeTime>3600</lifeTime>
+				<npcId>
+					<value level="1">14038</value>
+					<value level="2">14039</value>
+					<value level="3">14040</value>
+				</npcId>
+				<lifeTime>1200</lifeTime>
 				<expMultiplier>0.1</expMultiplier>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Summon">
-				<npcId>#enchNpcId</npcId>
-				<lifeTime>3600</lifeTime>
-				<expMultiplier>0.1</expMultiplier>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1155" levels="15" name="Corpse Burst" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1155" toLevel="6" name="Corpse Burst">
 		<!-- Level 1: Explodes a dead body to attack a nearby enemy. Power 31. -->
 		<!-- Level 2: Explodes a dead body to attack a nearby enemy. Power 33. -->
 		<!-- Level 3: Explodes a dead body to attack a nearby enemy. Power 34. -->
@@ -1835,84 +2343,113 @@
 		<!-- Level 168 (+28 Cost): Explodes a dead body to attack a nearby enemy. Enchant Cost: the MP consumption of one's skill is decreased. Power 54. -->
 		<!-- Level 169 (+29 Cost): Explodes a dead body to attack a nearby enemy. Enchant Cost: the MP consumption of one's skill is decreased. Power 54. -->
 		<!-- Level 170 (+30 Cost): Explodes a dead body to attack a nearby enemy. Enchant Cost: the MP consumption of one's skill is decreased. Power 54. -->
-		<table name="#effectPoints">-219 -229 -239 -248 -257 -266 -275 -283 -291 -299 -306 -312 -318 -323 -328</table>
-		<table name="#magicLevel">46 48 50 52 54 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">33 35 36 38 39 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">9 9 9 10 10 11 11 11 12 12 13 13 13 14 14</table>
-		<table name="#power">61 65 68 72 75 78 82 85 89 92 96 99 102 105 108</table>
-		<table name="#ench1Power">109 109 110 111 111 112 113 113 114 115 115 116 116 117 118 118 119 120 120 121 122 122 123 124 124 125 125 126 127 127</table>
-		<table name="#ench2mpConsume">54 53 52 50 50 50 49 48 48 46 46 45 44 44 42 42 41 41 40 38 38 38 37 36 34 34 34 33 32 30</table>
-		<table name="#ench2mpInitialConsume">13 13 13 13 13 12 12 12 12 12 11 11 11 11 11 10 10 10 10 10 9 9 9 9 9 8 8 8 8 8</table>
-		<table name="#ench2Power">108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1155</icon>
 		<operateType>A1</operateType>
-		<targetType>AREA_CORPSE_MOB</targetType>
+		<targetType>NPC_BODY</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
+		<affectLimit>6-12</affectLimit>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">-219</value>
+			<value level="2">-229</value>
+			<value level="3">-238</value>
+			<value level="4">-248</value>
+			<value level="5">-257</value>
+			<value level="6">-266</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">46</value>
+			<value level="2">48</value>
+			<value level="3">50</value>
+			<value level="4">52</value>
+			<value level="5">54</value>
+			<value level="6">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">33</value>
+			<value level="2">35</value>
+			<value level="3">36</value>
+			<value level="4">38</value>
+			<value level="5">39</value>
+			<value level="6">41</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">9</value>
+			<value level="2">9</value>
+			<value level="3">9</value>
+			<value level="4">10</value>
+			<value level="5">10</value>
+			<value level="6">11</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">31</value>
+			<value level="2">33</value>
+			<value level="3">34</value>
+			<value level="4">36</value>
+			<value level="5">38</value>
+			<value level="6">39</value>
+		</power>
 		<reuseDelay>20000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant1 name="power">#ench1Power</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
-		<enchant2 name="power">#ench2Power</enchant2>
 		<effects>
 			<effect name="MagicalDamage" />
 			<effect name="ConsumeBody" />
 		</effects>
 	</skill>
-	<skill id="1156" levels="13" name="Forget">
+	<skill id="1156" toLevel="1" name="Forget">
 		<!-- Takes away the enemy's will to attack. -->
-		<table name="#magicLevel">44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">31 35 38 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">8 9 10 11 11 11 12 12 13 13 13 14 14</table>
 		<icon>icon.skill1156</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
-		<effectRange>900</effectRange>
+		<effectPoint>0</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>20000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<magicLevel>44</magicLevel>
+		<mpConsume>31</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
+		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="DeleteHateOfMe">
-				<chance>50</chance>
+				<chance>40</chance>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1157" levels="5" name="Body To Mind">
+	<skill id="1157" toLevel="3" name="Body To Mind">
 		<!-- Sacrifices one's HP to regenerate MP. -->
-		<table name="#amount">22 35 47 53 61</table>
-		<table name="#effectPoints">243 379 495 549 611</table>
-		<table name="#hpConsume">131 209 280 318 366</table>
 		<icon>icon.skill1157</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>0</effectPoint>
 		<hitTime>4000</hitTime>
-		<hpConsume>#hpConsume</hpConsume>
+		<hpConsume>
+			<value level="1">131</value>
+			<value level="2">209</value>
+			<value level="3">280</value>
+		</hpConsume>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicLevel>
+			<value level="1">25</value>
+			<value level="2">40</value>
+			<value level="3">52</value>
+		</magicLevel>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
 			<effect name="ManaHeal">
-				<power>#amount</power>
+				<power>
+					<value level="1">22</value>
+					<value level="2">35</value>
+					<value level="3">47</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1159" levels="22" name="Curse Death Link" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1159" toLevel="4" name="Curse Death Link">
 		<!-- Level 1: Transfers one's pain to the enemy. The lower one's HP, the greater its power. Power 68. -->
 		<!-- Level 2: Transfers one's pain to the enemy. The lower one's HP, the greater its power. Power 72. -->
 		<!-- Level 3: Transfers one's pain to the enemy. The lower one's HP, the greater its power. Power 75. -->
@@ -1995,42 +2532,51 @@
 		<!-- Level 168 (+28 Cost): Transfers one's pain to the enemy. The lower one's HP, the greater its power. Enchant Cost: the MP consumption of one's skill is decreased. Power 108. -->
 		<!-- Level 169 (+29 Cost): Transfers one's pain to the enemy. The lower one's HP, the greater its power. Enchant Cost: the MP consumption of one's skill is decreased. Power 108. -->
 		<!-- Level 170 (+30 Cost): Transfers one's pain to the enemy. The lower one's HP, the greater its power. Enchant Cost: the MP consumption of one's skill is decreased. Power 108. -->
-		<table name="#effectPoints">-477 -495 -514 -532 -541 -549 -558 -566 -574 -582 -590 -597 -604 -611 -617 -624 -630 -635 -641 -646 -650 -655</table>
-		<table name="#magicLevel">50 52 54 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74</table>
-		<table name="#mpConsume">36 38 39 41 42 43 44 44 45 46 47 48 48 49 50 51 51 52 53 53 54 55</table>
-		<table name="#mpInitialConsume">9 10 10 11 11 11 11 11 12 12 12 12 12 13 13 13 13 13 14 14 14 14</table>
-		<table name="#power">68 72 75 78 80 82 84 85 87 89 90 92 94 96 97 99 100 102 104 105 107 108</table>
-		<table name="#ench1Power">109 109 110 111 111 112 113 113 114 115 115 116 116 117 118 118 119 120 120 121 122 122 123 124 124 125 125 126 127 127</table>
-		<table name="#ench2mpConsume">54 53 52 50 50 50 49 48 48 46 46 45 44 44 42 42 41 41 40 38 38 38 37 36 34 34 34 33 32 30</table>
-		<table name="#ench2mpInitialConsume">13 13 13 13 13 12 12 12 12 12 11 11 11 11 11 10 10 10 10 10 9 9 9 9 9 8 8 8 8 8</table>
-		<table name="#ench2Power">108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108 108</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1159</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>DARK</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>900</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1400</effectRange>
-		<element>5</element> <!-- Dark -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-476</value>
+			<value level="2">-495</value>
+			<value level="3">-514</value>
+			<value level="4">-532</value>
+		</effectPoint>
+		<effectRange>1100</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">50</value>
+			<value level="2">52</value>
+			<value level="3">54</value>
+			<value level="4">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">36</value>
+			<value level="2">38</value>
+			<value level="3">39</value>
+			<value level="4">41</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">9</value>
+			<value level="2">10</value>
+			<value level="3">10</value>
+			<value level="4">11</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">68</value>
+			<value level="2">72</value>
+			<value level="3">75</value>
+			<value level="4">78</value>
+		</power>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant1 name="power">#ench1Power</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
-		<enchant2 name="power">#ench2Power</enchant2>
 		<effects>
 			<effect name="DeathLink" />
 		</effects>
 	</skill>
-	<skill id="1160" levels="15" name="Slow" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1160" toLevel="3" name="Slow">
 		<!-- Level 1: Temporarily reduces target's Speed. Effect 2. -->
 		<!-- Level 2: Temporarily reduces target's Speed. Effect 3. -->
 		<!-- Level 3: Temporarily reduces target's Speed. Effect 3. -->
@@ -2106,76 +2652,93 @@
 		<!-- Level 168 (+28 Cost): Temporarily reduces target's Speed. Enchant Cost: MP consumption is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily reduces target's Speed. Enchant Cost: MP consumption is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily reduces target's Speed. Enchant Cost: MP consumption is decreased. Effect 3. -->
-		<table name="#abnormalLevels">2 3 3 3 3 3 3 3 3 3 3 3 3 3 3</table>
-		<table name="#effectPoints">-331 -379 -418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">35 40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">24 28 31 35 38 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">6 7 8 9 10 11 11 11 12 12 13 13 13 14 14</table>
-		<table name="#runSpd">0.7 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55 0.55</table>
-		<table name="#ench1ActivateRates">80 81 82 82 83 84 84 85 86 86 87 88 88 89 90 90 91 92 92 93 94 94 95 96 96 97 98 98 99 100</table>
-		<table name="#ench2mpConsume">54 54 53 53 52 52 51 51 50 50 49 49 48 48 47 47 46 46 45 45 44 44 43 43 42 42 41 41 40 40</table>
-		<table name="#ench2mpInitialConsume">13 13 13 13 13 13 12 12 12 12 12 12 12 12 11 11 11 11 11 11 11 11 10 10 10 10 10 10 10 10</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1160</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
-		<abnormalTime>30</abnormalTime>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
 		<activateRate>80</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<basicProperty>DEX</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectPoint>
+			<value level="1">-331</value>
+			<value level="2">-418</value>
+			<value level="3">-495</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">35</value>
+			<value level="2">44</value>
+			<value level="3">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">31</value>
+			<value level="3">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">8</value>
+			<value level="3">10</value>
+		</mpInitialConsume>
 		<reuseDelay>7000</reuseDelay>
-		<enchant1 name="activateRate">#ench1ActivateRates</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="runSpd">#runSpd</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">-15</value>
+					<value level="2">-30</value>
+					<value level="3">-50</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1163" levels="14" name="Curse Discord">
+	<skill id="1163" toLevel="2" name="Curse Discord">
 		<!-- Confuses an enemy to attack its ally. -->
-		<table name="#effectPoints">-379 -418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">28 31 35 38 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">7 8 9 10 11 11 11 12 12 13 13 13 14 14</table>
-		<table name="#abnormalLevels">1 2 2 2 2 3 3 3 3 3 3 3 3 3</table>
 		<icon>icon.skill1163</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
 		<abnormalTime>20</abnormalTime>
 		<abnormalType>DISTRUST</abnormalType>
 		<activateRate>20</activateRate>
 		<basicProperty>MEN</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectPoint>
+			<value level="1">-379</value>
+			<value level="2">-495</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>40000</reuseDelay>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">28</value>
+			<value level="2">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">7</value>
+			<value level="2">10</value>
+		</mpInitialConsume>
+		<reuseDelay>120000</reuseDelay>
 		<effects>
 			<effect name="Distrust" />
 		</effects>
 	</skill>
-	<skill id="1164" levels="19" name="Curse: Weakness" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1164" toLevel="2" name="Curse: Weakness">
 		<!-- Level 1: Instantaneous curse that reduces target's P. Atk. Effect 1. -->
 		<!-- Level 2: Instantaneous curse that reduces target's P. Atk. Effect 2. -->
 		<!-- Level 3: Instantaneous curse that reduces target's P. Atk. Effect 2. -->
@@ -2255,89 +2818,121 @@
 		<!-- Level 168 (+28 Cost): Instantaneous curse that reduces target's P. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Instantaneous curse that reduces target's P. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Instantaneous curse that reduces target's P. Atk. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 2 2 2 3 3 3 3 3 3 3 3 3 3 3 3 3 3</table>
-		<table name="#effectPoints">-162 -204 -243 -285 -331 -379 -418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">14 20 25 30 35 40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">2 8 9 11 12 28 31 35 38 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">1 2 3 3 3 7 8 9 10 11 11 11 12 12 13 13 13 14 14</table>
-		<table name="#pAtk">0.83 0.8 0.8 0.8 0.8 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77 0.77</table>
-		<table name="#ench1ActivateRates">80 81 82 82 83 84 84 85 86 86 87 88 88 89 90 90 91 92 92 93 94 94 95 96 96 97 98 98 99 100</table>
-		<table name="#ench2mpConsume">54 53 52 50 50 49 48 46 46 45 44 44 42 42 41 40 38 38 37 36 34 34 33 33 32 30 30 29 28 26</table>
-		<table name="#ench2mpInitialConsume">13 13 13 13 12 12 12 12 11 11 11 11 11 10 10 10 10 9 9 9 9 8 8 8 8 8 7 7 7 7</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1164</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
-		<abnormalTime>15</abnormalTime>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>PA_DOWN</abnormalType>
 		<activateRate>80</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<basicProperty>STR</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
-		<hitTime>1500</hitTime>
+		<effectPoint>
+			<value level="1">-162</value>
+			<value level="2">-243</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
+		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>8000</reuseDelay>
-		<enchant1 name="activateRate">#ench1ActivateRates</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
+		<magicLevel>
+			<value level="1">14</value>
+			<value level="2">25</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">12</value>
+			<value level="2">18</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">5</value>
+		</mpInitialConsume>
+		<reuseDelay>15000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtk">#pAtk</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">-15</value>
+					<value level="2">-30</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1167" levels="6" name="Poisonous Cloud">
+	<skill id="1167" toLevel="4" name="Poisonous Cloud">
 		<!-- Level 1: Instantaneous poison cloud attack. Effect 3. -->
 		<!-- Level 2: Instantaneous poison cloud attack. Effect 4. -->
 		<!-- Level 3: Instantaneous poison cloud attack. Effect 5. -->
 		<!-- Level 4: Instantaneous poison cloud attack. Effect 6. -->
 		<!-- Level 5: Instantaneous poison cloud attack. Effect 7. -->
 		<!-- Level 6: Instantaneous poison cloud attack. Effect 8. -->
-		<table name="#abnormalLevels">3 4 5 6 7 8</table>
-		<table name="#dot">18 24 31 38 44 48</table>
-		<table name="#effectPoints">-243 -331 -457 -532 -597 -655</table>
-		<table name="#magicLevel">25 35 48 56 64 74</table>
-		<table name="#mpConsume">27 36 52 61 71 82</table>
-		<table name="#mpInitialConsume">7 9 13 16 18 21</table>
 		<icon>icon.skill1167</icon>
 		<operateType>A2</operateType>
-		<targetType>AREA</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
+		<abnormalLevel>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">6</value>
+		</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
 		<activateRate>35</activateRate>
 		<affectLimit>9-10</affectLimit>
 		<affectRange>200</affectRange>
-		<basicProperty>CON</basicProperty>
+		<basicProperty>MEN</basicProperty>
 		<castRange>500</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1000</effectRange>
+		<effectPoint>
+			<value level="1">-243</value>
+			<value level="2">-331</value>
+			<value level="3">-457</value>
+			<value level="4">-532</value>
+		</effectPoint>
+		<effectRange>700</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">25</value>
+			<value level="2">35</value>
+			<value level="3">48</value>
+			<value level="4">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">27</value>
+			<value level="2">36</value>
+			<value level="3">52</value>
+			<value level="4">61</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">7</value>
+			<value level="2">9</value>
+			<value level="3">13</value>
+			<value level="4">16</value>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<trait>POISON</trait>
 		<effects>
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">18</value>
+					<value level="2">24</value>
+					<value level="3">31</value>
+					<value level="4">38</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1168" levels="7" name="Curse: Poison">
+	<skill id="1168" toLevel="5" name="Curse: Poison">
 		<!-- Level 1: Instantaneous poisonous curse. Effect 1. -->
 		<!-- Level 2: Instantaneous poisonous curse. Effect 3. -->
 		<!-- Level 3: Instantaneous poisonous curse. Effect 4. -->
@@ -2345,70 +2940,112 @@
 		<!-- Level 5: Instantaneous poisonous curse. Effect 6. -->
 		<!-- Level 6: Instantaneous poisonous curse. Effect 7. -->
 		<!-- Level 7: Instantaneous poisonous curse. Effect 8. -->
-		<table name="#abnormalLevels">1 3 4 5 6 7 8</table>
-		<table name="#dot">8 18 24 31 38 44 48</table>
-		<table name="#effectPoints">-121 -204 -285 -418 -495 -582 -646</table>
-		<table name="#magicLevel">7 20 30 44 52 62 72</table>
-		<table name="#mpConsume">8 16 21 31 38 46 53</table>
-		<table name="#mpInitialConsume">2 4 6 8 10 12 14</table>
 		<icon>icon.skill1168</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">3</value>
+			<value level="3">4</value>
+			<value level="4">5</value>
+			<value level="5">6</value>
+		</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>POISON</abnormalType>
 		<abnormalVisualEffect>DOT_POISON</abnormalVisualEffect>
 		<activateRate>70</activateRate>
-		<basicProperty>CON</basicProperty>
+		<basicProperty>MEN</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
+		<effectPoint>
+			<value level="1">-121</value>
+			<value level="2">-203</value>
+			<value level="3">-285</value>
+			<value level="4">-418</value>
+			<value level="5">-495</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">7</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">44</value>
+			<value level="5">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">8</value>
+			<value level="2">16</value>
+			<value level="3">21</value>
+			<value level="4">31</value>
+			<value level="5">38</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">8</value>
+			<value level="5">10</value>
+		</mpInitialConsume>
 		<reuseDelay>12000</reuseDelay>
 		<trait>POISON</trait>
 		<effects>
-			<effect name="DamOverTime" ticks="5">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">8</value>
+					<value level="2">18</value>
+					<value level="3">24</value>
+					<value level="4">31</value>
+					<value level="5">38</value>
+				</power>
+				<ticks>5</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1169" levels="14" name="Curse Fear">
+	<skill id="1169" toLevel="3" name="Curse Fear">
 		<!-- Instills fear into an enemy causing it to flee. -->
-		<table name="#magicLevel">40 44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">28 31 35 38 41 43 44 46 48 49 51 52 53 55</table>
-		<table name="#mpInitialConsume">7 8 9 10 11 11 11 12 12 13 13 13 14 14</table>
 		<icon>icon.skill1169</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>10</abnormalTime>
+		<targetType>TARGET</targetType>
+		<abnormalTime>20</abnormalTime>
 		<abnormalType>TURN_FLEE</abnormalType>
 		<abnormalVisualEffect>TURN_FLEE</abnormalVisualEffect>
-		<activateRate>40</activateRate>
+		<activateRate>20</activateRate>
 		<basicProperty>MEN</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>-100</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">-379</value>
+			<value level="2">-457</value>
+			<value level="3">-532</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>30000</reuseDelay>
+		<magicLevel>
+			<value level="1">40</value>
+			<value level="2">48</value>
+			<value level="3">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">28</value>
+			<value level="2">35</value>
+			<value level="3">41</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">7</value>
+			<value level="2">9</value>
+			<value level="3">11</value>
+		</mpInitialConsume>
+		<reuseDelay>120000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="Fear" />
 		</effects>
 	</skill>
-	<skill id="1170" levels="13" name="Anchor" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1170" toLevel="2" name="Anchor">
 		<!-- Temporarily paralyzes a target. The target doesn't get an additional paralysis while it takes effect. -->
 		<!-- Level 101 (+1 Chance): Temporarily paralyzes a target. The target doesn't get an additional paralysis while this takes effect. Enchant Chance: the success rate is increased. -->
 		<!-- Level 102 (+2 Chance): Temporarily paralyzes a target. The target doesn't get an additional paralysis while this takes effect. Enchant Chance: the success rate is increased. -->
@@ -2470,47 +3107,44 @@
 		<!-- Level 168 (+28 Cost): Temporarily paralyzes a target. The target doesn't get an additional paralysis while this takes effect. Enchant Cost: MP consumption is decreased. -->
 		<!-- Level 169 (+29 Cost): Temporarily paralyzes a target. The target doesn't get an additional paralysis while this takes effect. Enchant Cost: MP consumption is decreased. -->
 		<!-- Level 170 (+30 Cost): Temporarily paralyzes a target. The target doesn't get an additional paralysis while this takes effect. Enchant Cost: MP consumption is decreased. -->
-		<table name="#effectPoints">-418 -457 -495 -532 -549 -566 -582 -597 -611 -624 -635 -646 -655</table>
-		<table name="#magicLevel">44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">31 35 38 42 43 44 46 48 50 51 52 54 55</table>
-		<table name="#mpInitialConsume">8 9 10 10 11 11 12 12 12 13 13 13 14</table>
-		<table name="#activateRate">20 20 25 25 25 25 25 25 25 25 25 25 25</table>
-		<table name="#reuseDelay">180000 180000 120000 120000 120000 120000 120000 120000 120000 120000 120000 120000 120000</table>
-		<table name="#ench1ActivateRates">25 25 25 25 25 26 26 26 26 26 26 27 27 27 27 27 27 28 28 28 28 28 28 29 29 29 29 29 29 30</table>
-		<table name="#ench2mpConsume">54 54 53 53 52 52 50 50 50 50 49 49 48 48 46 46 46 46 45 45 44 44 42 42 42 42 41 41 40 40</table>
-		<table name="#ench2mpInitialConsume">13 13 13 13 13 13 13 13 12 12 12 12 12 12 12 12 11 11 11 11 11 11 11 11 10 10 10 10 10 10</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalTime>30</abnormalTime>
+		<targetType>TARGET</targetType>
+		<abnormalTime>120</abnormalTime>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalType>PARALYZE</abnormalType>
 		<abnormalVisualEffect>FLESH_STONE</abnormalVisualEffect>
-		<activateRate>#activateRate</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<activateRate>10</activateRate>
+		<basicProperty>CON</basicProperty>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">-418</value>
+			<value level="2">-532</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>6000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<reuseDelay>#reuseDelay</reuseDelay>
+		<lvlBonusRate>1</lvlBonusRate>
+		<magicLevel>
+			<value level="1">44</value>
+			<value level="2">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">31</value>
+			<value level="2">41</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">8</value>
+			<value level="2">11</value>
+		</mpInitialConsume>
+		<reuseDelay>180000</reuseDelay>
 		<trait>PARALYZE</trait>
-		<enchant1 name="activateRate">#ench1ActivateRates</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="1171" levels="19" name="Blazing Circle" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1171" toLevel="10" name="Blazing Circle">
 		<!-- Level 1: Sends out a ring of flames around oneself. Power 29. -->
 		<!-- Level 2: Sends out a ring of flames around oneself. Power 30. -->
 		<!-- Level 3: Sends out a ring of flames around oneself. Power 32. -->
@@ -2590,42 +3224,83 @@
 		<!-- Level 168 (+28 Cost): Sends out a ring of flames around oneself. Enchant Cost: the MP consumption of one's skill is decreased. Power 64. -->
 		<!-- Level 169 (+29 Cost): Sends out a ring of flames around oneself. Enchant Cost: the MP consumption of one's skill is decreased. Power 64. -->
 		<!-- Level 170 (+30 Cost): Sends out a ring of flames around oneself. Enchant Cost: the MP consumption of one's skill is decreased. Power 64. -->
-		<table name="#effectPoints">-180 -190 -200 -209 -219 -229 -239 -248 -257 -266 -275 -283 -291 -299 -306 -312 -318 -323 -328</table>
-		<table name="#magicLevel">38 40 42 44 46 48 50 52 54 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">40 42 44 47 49 52 54 56 59 61 64 66 69 71 74 76 78 80 82</table>
-		<table name="#mpInitialConsume">10 11 11 12 13 13 14 14 15 16 16 17 18 18 19 19 20 20 21</table>
-		<table name="#power">29 30 32 34 36 38 40 42 44 46 48 50 52 55 57 58 60 62 64</table>
-		<table name="#ench1Power">65 66 66 67 67 67 68 68 69 69 69 70 70 70 71 71 72 72 72 73 73 74 74 74 75 75 75 76 76 77</table>
-		<table name="#ench2mpConsume">80 78 78 76 74 73 72 70 69 68 66 65 64 62 61 60 58 57 56 54 53 52 50 49 46 46 45 42 42 41</table>
-		<table name="#ench2mpInitialConsume">20 20 19 19 19 18 18 18 17 17 17 16 16 15 15 15 14 14 14 13 13 13 12 12 12 11 11 11 10 10</table>
-		<table name="#ench2Power">64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64 64</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1171</icon>
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>6-12</affectLimit>
 		<affectRange>200</affectRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
+		<effectPoint>
+			<value level="1">-180</value>
+			<value level="2">-190</value>
+			<value level="3">-200</value>
+			<value level="4">-209</value>
+			<value level="5">-219</value>
+			<value level="6">-229</value>
+			<value level="7">-238</value>
+			<value level="8">-248</value>
+			<value level="9">-257</value>
+			<value level="10">-266</value>
+		</effectPoint>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">38</value>
+			<value level="2">40</value>
+			<value level="3">42</value>
+			<value level="4">44</value>
+			<value level="5">46</value>
+			<value level="6">48</value>
+			<value level="7">50</value>
+			<value level="8">52</value>
+			<value level="9">54</value>
+			<value level="10">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">40</value>
+			<value level="2">42</value>
+			<value level="3">44</value>
+			<value level="4">47</value>
+			<value level="5">49</value>
+			<value level="6">52</value>
+			<value level="7">54</value>
+			<value level="8">56</value>
+			<value level="9">59</value>
+			<value level="10">61</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">11</value>
+			<value level="3">11</value>
+			<value level="4">12</value>
+			<value level="5">13</value>
+			<value level="6">13</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">29</value>
+			<value level="2">30</value>
+			<value level="3">32</value>
+			<value level="4">34</value>
+			<value level="5">36</value>
+			<value level="6">38</value>
+			<value level="7">40</value>
+			<value level="8">42</value>
+			<value level="9">44</value>
+			<value level="10">46</value>
+		</power>
 		<reuseDelay>15000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant1 name="power">#ench1Power</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
-		<enchant2 name="power">#ench2Power</enchant2>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1172" levels="8" name="Aura Burn">
+	<skill id="1172" toLevel="8" name="Aura Burn">
 		<!-- Level 1: A short range magical attack. Power 19. -->
 		<!-- Level 2: A short range magical attack. Power 21. -->
 		<!-- Level 3: A short range magical attack. Power 24. -->
@@ -2634,29 +3309,69 @@
 		<!-- Level 6: A short range magical attack. Power 30. -->
 		<!-- Level 7: A short range magical attack. Power 33. -->
 		<!-- Level 8: A short range magical attack. Power 36. -->
-		<table name="#effectPoints">-146 -163 -181 -194 -214 -228 -250 -265</table>
-		<table name="#magicLevel">17 20 23 25 28 30 33 35</table>
-		<table name="#mpConsume">14 16 17 18 20 21 23 24</table>
-		<table name="#mpInitialConsume">4 4 5 5 5 6 6 6</table>
-		<table name="#power">19 21 24 25 28 30 33 36</table>
 		<icon>icon.skill1172</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>150</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-146</value>
+			<value level="2">-163</value>
+			<value level="3">-181</value>
+			<value level="4">-194</value>
+			<value level="5">-214</value>
+			<value level="6">-228</value>
+			<value level="7">-250</value>
+			<value level="8">-265</value>
+		</effectPoint>
 		<effectRange>650</effectRange>
 		<hitTime>1500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">17</value>
+			<value level="2">20</value>
+			<value level="3">23</value>
+			<value level="4">25</value>
+			<value level="5">28</value>
+			<value level="6">30</value>
+			<value level="7">33</value>
+			<value level="8">35</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">14</value>
+			<value level="2">16</value>
+			<value level="3">17</value>
+			<value level="4">18</value>
+			<value level="5">20</value>
+			<value level="6">21</value>
+			<value level="7">23</value>
+			<value level="8">24</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">4</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">5</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">6</value>
+			<value level="8">6</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">19</value>
+			<value level="2">21</value>
+			<value level="3">24</value>
+			<value level="4">25</value>
+			<value level="5">28</value>
+			<value level="6">30</value>
+			<value level="7">33</value>
+			<value level="8">36</value>
+		</power>
 		<reuseDelay>2500</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1174" levels="22" name="Frost Wall" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1174" toLevel="4" name="Frost Wall">
 		<!-- Level 1: Attacks your target with a wall of ice. Power 48. -->
 		<!-- Level 2: Attacks your target with a wall of ice. Power 50. -->
 		<!-- Level 3: Attacks your target with a wall of ice. Power 53. -->
@@ -2739,45 +3454,55 @@
 		<!-- Level 168 (+28 Cost): Attacks the targets in front of you with a wall of ice that rushes forward. Enchant Cost: the MP consumption of one's skill is decreased. Power 76. -->
 		<!-- Level 169 (+29 Cost): Attacks the targets in front of you with a wall of ice that rushes forward. Enchant Cost: the MP consumption of one's skill is decreased. Power 76. -->
 		<!-- Level 170 (+30 Cost): Attacks the targets in front of you with a wall of ice that rushes forward. Enchant Cost: the MP consumption of one's skill is decreased. Power 76. -->
-		<table name="#effectPoints">-286 -297 -309 -319 -325 -330 -335 -340 -345 -349 -354 -358 -363 -367 -371 -374 -378 -381 -385 -388 -390 -393</table>
-		<table name="#magicLevel">50 52 54 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74</table>
-		<table name="#mpConsume">54 56 59 61 63 64 65 66 68 69 70 71 72 74 75 76 77 78 79 80 81 82</table>
-		<table name="#mpInitialConsume">14 14 15 16 16 16 17 17 17 18 18 18 18 19 19 19 20 20 20 20 21 21</table>
-		<table name="#power">48 50 53 55 56 57 59 60 61 62 63 65 66 67 68 69 70 72 73 74 75 76</table>
-		<table name="#ench1Power">76 77 77 78 78 79 79 79 80 80 81 81 82 82 83 83 83 84 84 85 85 86 86 87 87 88 88 88 89 89</table>
-		<table name="#ench2mpConsume">80 78 77 76 74 73 72 70 69 68 66 65 64 62 61 60 58 57 54 54 53 50 50 49 46 46 44 42 42 40</table>
-		<table name="#ench2mpInitialConsume">20 20 19 19 19 18 18 18 17 17 16 16 16 15 15 15 14 14 14 13 13 13 12 12 12 11 11 11 10 10</table>
-		<table name="#ench2Power">76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76 76</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1174</icon>
 		<operateType>A1</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>FAN</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-12</affectLimit>
-		<affectRange>200</affectRange>
-		<castRange>40</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>400</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
-		<fanRange>0,0,200,180</fanRange>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
+		<castRange>50</castRange>
+		<effectPoint>
+			<value level="1">-286</value>
+			<value level="2">-297</value>
+			<value level="3">-309</value>
+			<value level="4">-319</value>
+		</effectPoint>
+		<effectRange>200</effectRange>
+		<fanRange>0;0;200;180</fanRange>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">50</value>
+			<value level="2">52</value>
+			<value level="3">54</value>
+			<value level="4">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">54</value>
+			<value level="2">56</value>
+			<value level="3">59</value>
+			<value level="4">61</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">14</value>
+			<value level="2">14</value>
+			<value level="3">15</value>
+			<value level="4">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">48</value>
+			<value level="2">50</value>
+			<value level="3">53</value>
+			<value level="4">55</value>
+		</power>
 		<reuseDelay>15000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant1 name="power">#ench1Power</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
-		<enchant2 name="power">#ench2Power</enchant2>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1175" levels="8" name="Aqua Swirl">
+	<skill id="1175" toLevel="8" name="Aqua Swirl">
 		<!-- Level 1: Attacks target with a burst of water. Power 23. -->
 		<!-- Level 2: Attacks target with a burst of water. Power 26. -->
 		<!-- Level 3: Attacks target with a burst of water. Power 29. -->
@@ -2786,31 +3511,71 @@
 		<!-- Level 6: Attacks target with a burst of water. Power 38. -->
 		<!-- Level 7: Attacks target with a burst of water. Power 42. -->
 		<!-- Level 8: Attacks target with a burst of water. Power 44. -->
-		<table name="#effectPoints">-182 -204 -227 -243 -268 -285 -313 -331</table>
-		<table name="#magicLevel">17 20 23 25 28 30 33 35</table>
-		<table name="#mpConsume">14 16 17 18 20 21 23 24</table>
-		<table name="#mpInitialConsume">4 4 5 5 5 6 6 6</table>
-		<table name="#power">23 26 29 32 35 38 42 44</table>
 		<icon>icon.skill1175</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>750</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1250</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-182</value>
+			<value level="2">-203</value>
+			<value level="3">-226</value>
+			<value level="4">-243</value>
+			<value level="5">-268</value>
+			<value level="6">-285</value>
+			<value level="7">-313</value>
+			<value level="8">-331</value>
+		</effectPoint>
+		<effectRange>1000</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">17</value>
+			<value level="2">20</value>
+			<value level="3">23</value>
+			<value level="4">25</value>
+			<value level="5">28</value>
+			<value level="6">30</value>
+			<value level="7">33</value>
+			<value level="8">35</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">14</value>
+			<value level="2">16</value>
+			<value level="3">17</value>
+			<value level="4">18</value>
+			<value level="5">20</value>
+			<value level="6">21</value>
+			<value level="7">23</value>
+			<value level="8">24</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">4</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">5</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">6</value>
+			<value level="8">6</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">23</value>
+			<value level="2">26</value>
+			<value level="3">29</value>
+			<value level="4">32</value>
+			<value level="5">35</value>
+			<value level="6">38</value>
+			<value level="7">42</value>
+			<value level="8">44</value>
+		</power>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1176" levels="15" name="Tempest" enchantGroup1="2" enchantGroup2="2">
+	<skill id="1176" toLevel="6" name="Tempest">
 		<!-- Level 1: Calls forth a severe storm to attack multiple enemies. Power 31. -->
 		<!-- Level 2: Calls forth a severe storm to attack multiple enemies. Power 33. -->
 		<!-- Level 3: Calls forth a severe storm to attack multiple enemies. Power 34. -->
@@ -2886,72 +3651,120 @@
 		<!-- Level 168 (+28 Cost): Calls forth a severe storm to attack multiple enemies. Enchant Cost: the MP consumption of one's skill is decreased. Power 54. -->
 		<!-- Level 169 (+29 Cost): Calls forth a severe storm to attack multiple enemies. Enchant Cost: the MP consumption of one's skill is decreased. Power 54. -->
 		<!-- Level 170 (+30 Cost): Calls forth a severe storm to attack multiple enemies. Enchant Cost: the MP consumption of one's skill is decreased. Power 54. -->
-		<table name="#effectPoints">-219 -229 -239 -248 -257 -266 -275 -283 -291 -299 -306 -312 -318 -323 -328</table>
-		<table name="#magicLevel">46 48 50 52 54 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">49 52 54 56 59 61 64 66 69 71 74 76 78 80 82</table>
-		<table name="#mpInitialConsume">13 13 14 14 15 16 16 17 18 18 19 19 20 20 21</table>
-		<table name="#power">31 33 34 36 38 39 41 43 45 46 48 50 51 53 54</table>
-		<table name="#ench1Power">55 55 55 56 56 56 57 57 57 58 58 58 58 59 59 59 60 60 60 61 61 61 62 62 62 63 63 63 64 64</table>
-		<table name="#ench2mpConsume">80 79 78 77 76 75 74 72 71 70 69 68 66 65 64 63 62 61 65 59 58 56 55 54 53 52 50 49 48 47</table>
-		<table name="#ench2mpInitialConsume">20 19 19 19 19 18 18 18 17 17 17 17 16 16 16 15 15 15 15 14 14 14 13 13 13 13 12 12 12 11</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1176</icon>
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-12</affectLimit>
 		<affectRange>200</affectRange>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1000</effectRange>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-219</value>
+			<value level="2">-229</value>
+			<value level="3">-238</value>
+			<value level="4">-248</value>
+			<value level="5">-257</value>
+			<value level="6">-266</value>
+		</effectPoint>
+		<effectRange>700</effectRange>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">46</value>
+			<value level="2">48</value>
+			<value level="3">50</value>
+			<value level="4">52</value>
+			<value level="5">54</value>
+			<value level="6">56</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">49</value>
+			<value level="2">52</value>
+			<value level="3">54</value>
+			<value level="4">56</value>
+			<value level="5">59</value>
+			<value level="6">61</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">13</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">15</value>
+			<value level="6">16</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">31</value>
+			<value level="2">33</value>
+			<value level="3">34</value>
+			<value level="4">36</value>
+			<value level="5">38</value>
+			<value level="6">39</value>
+		</power>
 		<reuseDelay>15000</reuseDelay>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant1 name="power">#ench1Power</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1177" levels="5" name="Wind Strike">
+	<skill id="1177" toLevel="5" name="Wind Strike">
 		<!-- Level 1: Attacks target with a strong blast of wind. Power 12. -->
 		<!-- Level 2: Attacks target with a strong blast of wind. Power 13. -->
 		<!-- Level 3: Attacks target with a strong blast of wind. Power 15. -->
 		<!-- Level 4: Attacks target with a strong blast of wind. Power 18. -->
 		<!-- Level 5: Attacks target with a strong blast of wind. Power 21. -->
-		<table name="#effectPoints">-92 -106 -121 -143 -162</table>
-		<table name="#magicLevel">1 4 7 11 14</table>
-		<table name="#mpConsume">7 7 8 11 12</table>
-		<table name="#mpInitialConsume">2 2 2 3 3</table>
-		<table name="#power">12 13 15 18 21</table>
 		<icon>icon.skill1177</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-92</value>
+			<value level="2">-106</value>
+			<value level="3">-121</value>
+			<value level="4">-143</value>
+			<value level="5">-162</value>
+		</effectPoint>
 		<effectRange>1100</effectRange>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">1</value>
+			<value level="2">4</value>
+			<value level="3">7</value>
+			<value level="4">11</value>
+			<value level="5">14</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">7</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+			<value level="4">11</value>
+			<value level="5">12</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">2</value>
+			<value level="4">3</value>
+			<value level="5">3</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">12</value>
+			<value level="2">13</value>
+			<value level="3">15</value>
+			<value level="4">18</value>
+			<value level="5">21</value>
+		</power>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1178" levels="8" name="Twister">
+	<skill id="1178" toLevel="8" name="Twister">
 		<!-- Level 1: Attacks target with a. Power 23. -->
 		<!-- Level 2: The blades of wind radiate in chain form. Power 26. -->
 		<!-- Level 3: The blades of wind radiate in chain form. Power 29. -->
@@ -2960,61 +3773,118 @@
 		<!-- Level 6: The blades of wind radiate in chain form. Power 38. -->
 		<!-- Level 7: The blades of wind radiate in chain form. Power 42. -->
 		<!-- Level 8: The blades of wind radiate in chain form. Power 44. -->
-		<table name="#effectPoints">-182 -204 -227 -243 -268 -285 -313 -331</table>
-		<table name="#magicLevel">17 20 23 25 28 30 33 35</table>
-		<table name="#mpConsume">14 16 17 18 20 21 23 24</table>
-		<table name="#mpInitialConsume">4 4 5 5 5 6 6 6</table>
-		<table name="#power">23 26 29 32 35 38 42 44</table>
 		<icon>icon.skill1178</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
+		<attributeType>WIND</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>750</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1250</effectRange>
-		<element>2</element> <!-- Wind -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-182</value>
+			<value level="2">-203</value>
+			<value level="3">-226</value>
+			<value level="4">-243</value>
+			<value level="5">-268</value>
+			<value level="6">-285</value>
+			<value level="7">-313</value>
+			<value level="8">-331</value>
+		</effectPoint>
+		<effectRange>1000</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">17</value>
+			<value level="2">20</value>
+			<value level="3">23</value>
+			<value level="4">25</value>
+			<value level="5">28</value>
+			<value level="6">30</value>
+			<value level="7">33</value>
+			<value level="8">35</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">14</value>
+			<value level="2">16</value>
+			<value level="3">17</value>
+			<value level="4">18</value>
+			<value level="5">20</value>
+			<value level="6">21</value>
+			<value level="7">23</value>
+			<value level="8">24</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">4</value>
+			<value level="2">4</value>
+			<value level="3">5</value>
+			<value level="4">5</value>
+			<value level="5">5</value>
+			<value level="6">6</value>
+			<value level="7">6</value>
+			<value level="8">6</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">23</value>
+			<value level="2">26</value>
+			<value level="3">29</value>
+			<value level="4">32</value>
+			<value level="5">35</value>
+			<value level="6">38</value>
+			<value level="7">42</value>
+			<value level="8">44</value>
+		</power>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1181" levels="3" name="Flame Strike">
+	<skill id="1181" toLevel="3" name="Flame Strike">
 		<!-- Level 1: Toss flame that causes wide area to catch fire. Power 13. -->
 		<!-- Level 2: Toss flame that causes wide area to catch fire. Power 16. -->
 		<!-- Level 3: Toss flame that causes wide area to catch fire. Power 19. -->
-		<table name="#effectPoints">-204 -243 -285</table>
-		<table name="#magicLevel">20 25 30</table>
-		<table name="#mpConsume">23 27 32</table>
-		<table name="#mpInitialConsume">6 7 8</table>
-		<table name="#power">13 16 19</table>
 		<icon>icon.skill1181</icon>
 		<operateType>A1</operateType>
-		<targetType>AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>RANGE</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-12</affectLimit>
 		<affectRange>200</affectRange>
+		<attributeType>FIRE</attributeType>
+		<attributeValue>20</attributeValue>
 		<castRange>500</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1000</effectRange>
-		<element>0</element> <!-- Fire -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-203</value>
+			<value level="2">-243</value>
+			<value level="3">-285</value>
+		</effectPoint>
+		<effectRange>700</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">20</value>
+			<value level="2">25</value>
+			<value level="3">30</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">23</value>
+			<value level="2">27</value>
+			<value level="3">32</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">13</value>
+			<value level="2">16</value>
+			<value level="3">19</value>
+		</power>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
 		</effects>
 	</skill>
-	<skill id="1182" levels="3" name="Resist Aqua" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1182" toLevel="3" name="Resist Aqua">
 		<!-- Level 1: Temporarily increases tolerance to attack by water. Effect 1. -->
 		<!-- Level 2: Temporarily increases tolerance to attack by water. Effect 2. -->
 		<!-- Level 3: Temporarily increases tolerance to attack by water. Effect 3. -->
@@ -3078,127 +3948,180 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases tolerance to attack by water. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases tolerance to attack by water. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases tolerance to attack by water. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">243 379 418</table>
-		<table name="#mpConsume">18 28 31</table>
-		<table name="#mpInitialConsume">5 7 8</table>
-		<table name="#vuln">15 23 30</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">30 29 29 28 28 27 27 26 26 25 25 24 24 23 23 22 22 21 21 20 20 19 19 18 18 17 17 16 16 15</table>
-		<table name="#ench2mpInitialConsume">7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 4 4 4 4 4 4 4 4</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1182</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>ARMOR_WATER</abnormalType>
+		<abnormalType>MD_UP_ATTR</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">331</value>
+			<value level="2">379</value>
+			<value level="3">418</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">25</value>
+			<value level="2">40</value>
+			<value level="3">44</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">18</value>
+			<value level="2">28</value>
+			<value level="3">31</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">5</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">#vuln</add>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>waterRes</stat>
+				<amount>
+					<value level="1">15</value>
+					<value level="2">23</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Buff">
-				<add stat="waterRes">30</add>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1183" levels="4" name="Freezing Shackle">
+	<skill id="1183" toLevel="2" name="Freezing Shackle">
 		<!-- Level 1: Powerful freezing attack that reduces enemy's HP while in effect. Effect 5. -->
 		<!-- Level 2: Powerful freezing attack that reduces enemy's HP while in effect. Effect 6. -->
 		<!-- Level 3: Powerful freezing attack that reduces enemy's HP while in effect. Effect 7. -->
 		<!-- Level 4: Powerful freezing attack that reduces enemy's HP while in effect. Effect 8. -->
-		<table name="#abnormalLevels">5 6 7 8</table>
-		<table name="#dot">77 94 108 118</table>
-		<table name="#effectPoints">-523 -619 -746 -818</table>
-		<table name="#magicLevel">44 52 64 74</table>
-		<table name="#mpConsume">47 56 71 82</table>
-		<table name="#mpInitialConsume">12 14 18 21</table>
 		<icon>icon.skill1183</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">5</value>
+			<value level="2">6</value>
+		</abnormalLevel>
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>70</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
+		<basicProperty>WIT</basicProperty>
 		<castRange>600</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-523</value>
+			<value level="2">-619</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>4000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">44</value>
+			<value level="2">52</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">47</value>
+			<value level="2">56</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">12</value>
+			<value level="2">14</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
-			<effect name="DamOverTime" ticks="1">
-				<power>#dot</power>
+			<effect name="DamOverTime">
+				<power>
+					<value level="1">77</value>
+					<value level="2">94</value>
+				</power>
+				<ticks>1</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1184" levels="6" name="Ice Bolt">
+	<skill id="1184" toLevel="6" name="Ice Bolt">
 		<!-- Level 1: Freezing attack that temporarily slows enemy's Speed. Effect 2. Power 8. -->
 		<!-- Level 2: Freezing attack that temporarily slows enemy's Speed. Effect 2. Power 9. -->
 		<!-- Level 3: Freezing attack that temporarily slows enemy's Speed. Effect 2. Power 11. -->
 		<!-- Level 4: Freezing attack that temporarily slows enemy's Speed. Effect 2. Power 13. -->
 		<!-- Level 5: Freezing attack that temporarily slows enemy's Speed. Effect 2. Power 14. -->
 		<!-- Level 6: Freezing attack that temporarily slows enemy's Speed. Effect 2. Power 16. -->
-		<table name="#effectPoints">-106 -121 -143 -162 -182 -204</table>
-		<table name="#magicLevel">4 7 11 14 17 20</table>
-		<table name="#mpConsume">7 8 11 12 14 16</table>
-		<table name="#mpInitialConsume">2 2 3 3 4 4</table>
-		<table name="#power">8 9 11 13 14 16</table>
 		<icon>icon.skill1184</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>2</abnormalLevel>
-		<abnormalTime>30</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
 		<activateRate>60</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<attributeType>WATER</attributeType>
+		<attributeValue>20</attributeValue>
+		<basicProperty>WIT</basicProperty>
 		<castRange>600</castRange>
 		<coolTime>200</coolTime>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>1100</effectRange>
-		<element>1</element> <!-- Water -->
-		<elementPower>20</elementPower>
+		<effectPoint>
+			<value level="1">-106</value>
+			<value level="2">-121</value>
+			<value level="3">-143</value>
+			<value level="4">-162</value>
+			<value level="5">-182</value>
+			<value level="6">-203</value>
+		</effectPoint>
+		<effectRange>800</effectRange>
 		<hitTime>3100</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">4</value>
+			<value level="2">7</value>
+			<value level="3">11</value>
+			<value level="4">14</value>
+			<value level="5">17</value>
+			<value level="6">20</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">7</value>
+			<value level="2">8</value>
+			<value level="3">11</value>
+			<value level="4">12</value>
+			<value level="5">14</value>
+			<value level="6">16</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">2</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">3</value>
+			<value level="5">4</value>
+			<value level="6">4</value>
+		</mpInitialConsume>
+		<power>
+			<value level="1">8</value>
+			<value level="2">9</value>
+			<value level="3">11</value>
+			<value level="4">13</value>
+			<value level="5">14</value>
+			<value level="6">16</value>
+		</power>
 		<reuseDelay>8000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage" />
-			<effect name="Debuff">
-				<mul stat="runSpd">0.8</mul>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="1189" levels="3" name="Resist Wind" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1189" toLevel="3" name="Resist Wind">
 		<!-- Level 1: Temporarily increases resistance to attack by wind. Effect 1. -->
 		<!-- Level 2: Temporarily increases resistance to attack by wind. Effect 2. -->
 		<!-- Level 3: Temporarily increases resistance to attack by wind. Effect 3. -->
@@ -3262,46 +4185,54 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases resistance to attack by wind. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases resistance to attack by wind. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases resistance to attack by wind. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">331 379 418</table>
-		<table name="#mpConsume">24 28 31</table>
-		<table name="#mpInitialConsume">6 7 8</table>
-		<table name="#vuln">15 23 30</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">30 29 29 28 28 27 27 26 26 25 25 24 24 23 23 22 22 21 21 20 20 19 19 18 18 17 17 16 16 15</table>
-		<table name="#ench2mpInitialConsume">7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 4 4 4 4 4 4 4 4</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1189</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>ARMOR_WIND</abnormalType>
+		<abnormalType>MD_UP_ATTR</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">331</value>
+			<value level="2">379</value>
+			<value level="3">418</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">35</value>
+			<value level="2">40</value>
+			<value level="3">44</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">24</value>
+			<value level="2">28</value>
+			<value level="3">31</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">#vuln</add>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>windRes</stat>
+				<amount>
+					<value level="1">15</value>
+					<value level="2">23</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Buff">
-				<add stat="windRes">30</add>
-			</effect>
-		</enchant1effects>
 	</skill>
-	<skill id="1191" levels="3" name="Resist Fire" enchantGroup1="1" enchantGroup2="1">
+	<skill id="1191" toLevel="3" name="Resist Fire">
 		<!-- Level 1: Temporarily increases resistance to attacks by fire. Effect 1. -->
 		<!-- Level 2: Temporarily increases resistance to attacks by fire. Effect 2. -->
 		<!-- Level 3: Temporarily increases resistance to attacks by fire. Effect 3. -->
@@ -3365,43 +4296,51 @@
 		<!-- Level 168 (+28 Cost): Temporarily increases resistance to attacks by fire. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 169 (+29 Cost): Temporarily increases resistance to attacks by fire. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
 		<!-- Level 170 (+30 Cost): Temporarily increases resistance to attacks by fire. Enchant Cost: the MP consumption of one's skill is decreased. Effect 3. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#effectPoints">285 379 418</table>
-		<table name="#mpConsume">22 28 31</table>
-		<table name="#mpInitialConsume">5 7 8</table>
-		<table name="#vuln">15 23 30</table>
-		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
-		<table name="#ench2mpConsume">30 29 29 28 28 27 27 26 26 25 25 24 24 23 23 22 22 21 21 20 20 19 19 18 18 17 17 16 16 15</table>
-		<table name="#ench2mpInitialConsume">7 7 7 7 7 7 7 6 6 6 6 6 6 6 6 5 5 5 5 5 5 5 4 4 4 4 4 4 4 4</table>
-		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
 		<icon>icon.skill1191</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>ARMOR_FIRE</abnormalType>
+		<abnormalType>MD_UP_ATTR</abnormalType>
 		<castRange>400</castRange>
-		<effectPoint>#effectPoints</effectPoint>
-		<effectRange>900</effectRange>
+		<effectPoint>
+			<value level="1">285</value>
+			<value level="2">379</value>
+			<value level="3">418</value>
+		</effectPoint>
+		<effectRange>600</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>#mpConsume</mpConsume>
-		<mpInitialConsume>#mpInitialConsume</mpInitialConsume>
+		<magicLevel>
+			<value level="1">30</value>
+			<value level="2">40</value>
+			<value level="3">44</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">21</value>
+			<value level="2">28</value>
+			<value level="3">31</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">6</value>
+			<value level="2">7</value>
+			<value level="3">8</value>
+		</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
-		<enchant1 name="abnormalTime">#ench1AbnormalTimes</enchant1>
-		<enchant1 name="magicLevel">#enchMagicLvl</enchant1>
-		<enchant2 name="magicLevel">#enchMagicLvl</enchant2>
-		<enchant2 name="mpConsume">#ench2mpConsume</enchant2>
-		<enchant2 name="mpInitialConsume">#ench2mpInitialConsume</enchant2>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">#vuln</add>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>fireRes</stat>
+				<amount>
+					<value level="1">15</value>
+					<value level="2">23</value>
+					<value level="3">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
-		<enchant1effects>
-			<effect name="Buff">
-				<add stat="fireRes">30</add>
-			</effect>
-		</enchant1effects>
 	</skill>
 </list>

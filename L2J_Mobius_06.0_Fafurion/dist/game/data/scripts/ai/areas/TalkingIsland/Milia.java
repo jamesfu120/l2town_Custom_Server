@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Milia AI.
+ * Defines the artificial intelligence behavior for the {@code Milia} NPC.<br>
+ * This class handles the logic and interactions for this specific character on Talking Island.
  * @author St3eT
  */
 public class Milia extends Script
@@ -35,6 +36,11 @@ public class Milia extends Script
 	// Locations
 	private static final Location GLUDIO_AIRSHIP = new Location(-149406, 255247, -80);
 	
+	/**
+	 * Private constructor for the {@code Milia} class.<br>
+	 * This constructor initializes the required IDs for the NPC.<br>
+	 * It registers the spawn, start, and talk IDs.
+	 */
 	private Milia()
 	{
 		addSpawnId(MILIA);
@@ -42,6 +48,14 @@ public class Milia extends Script
 		addTalkId(MILIA);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Milia} script.<br>
+	 * It processes teleportation and text broadcast logic based on the event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the superclass {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -49,20 +63,42 @@ public class Milia extends Script
 		{
 			player.teleToLocation(GLUDIO_AIRSHIP);
 		}
-		else if (event.equals("TEXT_SPAM") && (npc != null))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the {@code Milia} script.<br>
+	 * It broadcasts a travel message from the NPC.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("TEXT_SPAM") && (npc != null))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.SPEAK_WITH_ME_ABOUT_TRAVELING_AROUND_ADEN, 1000);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes specific timers for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("TEXT_SPAM", 10000, npc, null, true);
+		startScriptTimer("TEXT_SPAM", 10000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Milia} class.<br>
+	 * It initializes a new instance of the {@code Milia} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Milia();

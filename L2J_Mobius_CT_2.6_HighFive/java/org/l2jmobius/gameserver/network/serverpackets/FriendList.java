@@ -20,15 +20,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Support for "Chat with Friends" dialog. <br />
- * This packet is sent only at login.
+ * Supports the "Chat with Friends" dialog functionality.<br>
+ * This {@code FriendList} packet is sent to the client only during the login process.
  * @author Tempy
  */
 public class FriendList extends ServerPacket
@@ -49,12 +50,18 @@ public class FriendList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code FriendList} for a specific player.<br>
+	 * This method populates the friend list with names and online statuses.
+	 * @param player The {@code Player} object used to retrieve the friend data.
+	 */
 	public FriendList(Player player)
 	{
-		_info = new ArrayList<>(player.getFriendList().size());
-		for (int objId : player.getFriendList())
+		final Friends friends = player.getFriends();
+		_info = new ArrayList<>(friends.getIds().size());
+		for (int objId : friends.getIds())
 		{
-			final String name = CharInfoTable.getInstance().getNameById(objId);
+			final String name = PlayerInfoTable.getInstance().getNameById(objId);
 			final Player player1 = World.getPlayer(objId);
 			boolean online = false;
 			if ((player1 != null) && player1.isOnline())

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 
 /**
- * @version $Revision: 1.2.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a client to exit a private store. <br>
+ * This packet is used when a player wants to stop buying or selling items in their current {@code PrivateStore}.
  */
 public class RequestPrivateStoreQuitBuy extends ClientPacket
 {

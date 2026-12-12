@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingBuffZoneN
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExRankingBuffZoneNpcPosition;
 
 /**
+ * Handles the client request to spawn a buff zone NPC for an exceptional ranking character.<br>
+ * This packet triggers the creation of a specific NPC in a designated zone.<br>
+ * It interacts with {@code RankingPowerManager} to manage the spawning logic.
  * @author Serenitty
  */
 public class RequestExRankingCharSpawnBuffzoneNpc extends ClientPacket

@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Hadel AI.
+ * This class defines the artificial intelligence behavior for the {@code Hadel} NPC.<br>
+ * It handles the specific logic and actions for this entity within its designated area.
  * @author St3eT
  */
 public class Hadel extends Script
@@ -35,6 +36,11 @@ public class Hadel extends Script
 	private static final Location GIANTS = new Location(-114562, 227307, -2864);
 	private static final Location HARNAK = new Location(-114700, 147909, -7720);
 	
+	/**
+	 * Private constructor for the {@code Hadel} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Hadel()
 	{
 		addStartNpc(HADEL);
@@ -42,6 +48,14 @@ public class Hadel extends Script
 		addFirstTalkId(HADEL);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Hadel} NPC.<br>
+	 * This method processes teleport requests and dialogue responses.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display, or {@code null} if no text is returned.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -75,12 +89,24 @@ public class Hadel extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Hadel} class.<br>
+	 * It initializes a new instance of the {@code Hadel} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Hadel();

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.Weapon;
 
 /**
+ * Defines the different types of crystallization available in the game.<br>
+ * This enum is used to categorize items that can be crystallized or modified.
  * @author Nik, Mobius
  */
 public enum CrystallizationType
@@ -34,6 +36,12 @@ public enum CrystallizationType
 	ARMOR,
 	ACCESORY;
 	
+	/**
+	 * Determines the {@code CrystallizationType} based on a given {@code ItemTemplate}.<br>
+	 * It checks if the item is a {@code Weapon}, {@code Armor}, or an accessory.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return The corresponding {@code CrystallizationType}.
+	 */
 	public static CrystallizationType getByItem(ItemTemplate item)
 	{
 		if (item instanceof Weapon)

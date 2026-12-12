@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
- * Ye Segira Teleport Device AI.
+ * This class handles the artificial intelligence for the Ye Segira Teleport Device.<br>
+ * It manages the logic required to teleport players when they interact with the device.
  * @author St3eT
  */
 public class YeSegiraTeleportDevice extends Script
@@ -75,6 +76,11 @@ public class YeSegiraTeleportDevice extends Script
 	// Misc
 	private static final String MOVIE_VAR = "TI_YESEGIRA_MOVIE";
 	
+	/**
+	 * Private constructor for the {@code YeSegiraTeleportDevice} class.<br>
+	 * This constructor initializes the script by registering NPC IDs.<br>
+	 * It sets up the required talk and start IDs for teleportation devices.
+	 */
 	private YeSegiraTeleportDevice()
 	{
 		addFirstTalkId(TELEPORT_DEVICES);
@@ -82,6 +88,15 @@ public class YeSegiraTeleportDevice extends Script
 		addTalkId(TELEPORT_DEVICES);
 	}
 	
+	/**
+	 * Handles specific events for the teleport device.<br>
+	 * It teleports the {@code Player} to a location based on the provided {@code event}.<br>
+	 * This method also handles special movie playback and quest notifications.
+	 * @param event The name of the location or action to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -108,9 +123,15 @@ public class YeSegiraTeleportDevice extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when a new player enters the game.<br>
+	 * It checks if the {@code Player} belongs to the {@code Race.ERTHEIA} race.<br>
+	 * If they are not an Ertheia, it sets a specific movie variable to {@code true}.
+	 * @param event The {@code OnPlayerCreate} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_CREATE)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerCreate(OnPlayerCreate event)
@@ -122,12 +143,24 @@ public class YeSegiraTeleportDevice extends Script
 		}
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue to be displayed.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code YeSegiraTeleportDevice} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new YeSegiraTeleportDevice();

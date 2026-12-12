@@ -52,6 +52,12 @@
 	</npc>
 	<npc id="25701" level="84" type="RaidBoss" name="Anais" title="Lord of Splendor">
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="6324" level="1" />
 			<skill name="Skill02_ID" id="6323" level="1" />
 			<skill name="Skill03_ID" id="6325" level="1" />
@@ -63,7 +69,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="937564.048719026" hpRegen="240.220217981479" mp="21812.1878121878" mpRegen="500" />
 			<attack physical="15310.7945720786" magical="886.754844320321" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1429.47976878613" magical="576.302310406357" evasion="-18" />
+			<defence physical="1429.47976878613" magical="576.302310406357" evasion="-11" />
 			<attribute>
 				<attack type="HOLY" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="150" />
@@ -92,24 +98,28 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="15484" min="1" max="1" chance="5" /> <!-- Archangel Circlet -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="13145" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Circlet -->
-				<item id="14117" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Shoes -->
-				<item id="14113" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Gloves -->
-				<item id="14109" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Boots -->
-				<item id="13144" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="13887" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Sigil -->
-				<item id="13143" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Helmet -->
-				<item id="14111" min="1" max="1" chance="1.5" /> <!-- Sealed Vesper Shield -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				<group chance="16.2313">
+					<item id="14109" min="1" max="1" chance="7.2496" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="7.2496" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="7.2496" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="7.2496" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="7.2496" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="7.2496" /> <!-- Sealed Vesper Shoes -->
+					<item id="15484" min="1" max="1" chance="28.1937" /> <!-- Archangel Circlet -->
+					<item id="13143" min="1" max="1" chance="4.8332" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="4.8332" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="4.8332" /> <!-- Sealed Vesper Circlet -->
+					<item id="14111" min="1" max="1" chance="6.9046" /> <!-- Sealed Vesper Shield -->
+					<item id="13887" min="1" max="1" chance="6.9045" /> <!-- Sealed Vesper Sigil -->
+				</group>
+				<group chance="17.2526">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.77" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -163,10 +173,10 @@
 	<npc id="25703" level="76" type="RaidBoss" name="Gigantic Golem" title="Chaos">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25704" count="3" respawnTime="420" weightPoint="1" />
+				<npc id="25704" count="3" respawnTime="420" weightPoint="1" /> <!-- Gigantic Golem Subordinate -->
 			</minions>
 			<minions name="Privates2">
-				<npc id="25705" count="6" respawnTime="360" weightPoint="1" />
+				<npc id="25705" count="6" respawnTime="360" weightPoint="1" /> <!-- Gigantic Boom Golem -->
 			</minions>
 			<param name="Party_Type" value="2" />
 			<param name="Party_Loyalty" value="2" />
@@ -180,7 +190,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="402092.398152037" hpRegen="172.748301603872" mp="15408.0919080919" mpRegen="300" />
 			<attack physical="12471.8010009711" magical="673.349556598051" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1166.06060606061" magical="412.235985358515" evasion="-18" />
+			<defence physical="1166.06060606061" magical="412.235985358515" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -209,17 +219,21 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="960" min="1" max="1" chance="7.5" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6365" min="1" max="1" chance="0.75187969924812" /> <!-- Basalt Battlehammer -->
-				<item id="6364" min="1" max="1" chance="0.75187969924812" /> <!-- Forgotten Blade -->
-				<item id="6366" min="1" max="1" chance="0.75187969924812" /> <!-- Imperial Staff -->
-				<item id="6579" min="1" max="1" chance="0.75187969924812" /> <!-- Arcana Mace -->
-				<item id="6372" min="1" max="1" chance="0.75187969924812" /> <!-- Heaven's Divider -->
-				<item id="6369" min="1" max="1" chance="0.75187969924812" /> <!-- Dragon Hunter Axe -->
+				<group chance="2.7245">
+					<item id="6364" min="1" max="1" chance="16.6667" /> <!-- Forgotten Blade -->
+					<item id="6372" min="1" max="1" chance="16.6667" /> <!-- Heaven's Divider -->
+					<item id="6366" min="1" max="1" chance="16.6667" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="16.6667" /> <!-- Dragon Hunter Axe -->
+					<item id="6365" min="1" max="1" chance="16.6667" /> <!-- Basalt Battlehammer -->
+					<item id="6579" min="1" max="1" chance="16.6665" /> <!-- Arcana Mace -->
+				</group>
+				<group chance="8.61">
+					<item id="959" min="1" max="1" chance="9.0909" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="90.9091" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="81.62" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="80" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -493,7 +507,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="495083.158336833" hpRegen="190.27343998533" mp="1777.22277722278" mpRegen="20" />
 			<attack physical="12005.3123387667" magical="1315.36164982961" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1061.62790697674" magical="518.086564598193" evasion="-18" />
+			<defence physical="1061.62790697674" magical="518.086564598193" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -527,8 +541,8 @@
 	<npc id="25710" level="83" type="RaidBoss" name="Lost Guard Captain">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25711" count="2" respawnTime="150" weightPoint="1" />
-				<npc id="25712" count="2" respawnTime="150" weightPoint="1" />
+				<npc id="25711" count="2" respawnTime="150" weightPoint="1" /> <!-- Lost Guard -->
+				<npc id="25712" count="2" respawnTime="150" weightPoint="1" /> <!-- Lost Assistant Guard -->
 			</minions>
 			<param name="PCCafe_Reward" value="13002" />
 			<param name="PCCafe_Number" value="19" />
@@ -543,7 +557,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="224729.105417892" hpRegen="29.5135110219823" mp="17774.2257742258" mpRegen="400" />
 			<attack physical="11293.0194339875" magical="1001.65417307426" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3184.88372093023" magical="1553.67887926027" />
+			<defence physical="3184.88372093023" magical="1553.67887926027" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -574,17 +588,21 @@
 		<ai clanHelpRange="300" aggroRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6578" min="1" max="1" chance="7.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="15766" min="1" max="1" chance="4" /> <!-- Sealed Moirai Ring -->
-				<item id="15767" min="1" max="1" chance="3" /> <!-- Sealed Moirai Earring -->
-				<item id="6577" min="1" max="1" chance="2.5" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="15768" min="1" max="1" chance="2" /> <!-- Sealed Moirai Necklace -->
-				<item id="10217" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Spirit -->
-				<item id="10215" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Sawsword -->
-				<item id="10216" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Disperser -->
+				<group chance="15.5011">
+					<item id="15766" min="1" max="1" chance="13.0914" /> <!-- Sealed Moirai Ring -->
+					<item id="15767" min="1" max="1" chance="23.2737" /> <!-- Sealed Moirai Earring -->
+					<item id="15768" min="1" max="1" chance="52.3658" /> <!-- Sealed Moirai Necklace -->
+					<item id="10216" min="1" max="1" chance="3.7564" /> <!-- Icarus Disperser -->
+					<item id="10215" min="1" max="1" chance="3.7564" /> <!-- Icarus Sawsword -->
+					<item id="10217" min="1" max="1" chance="3.7563" /> <!-- Icarus Spirit -->
+				</group>
+				<group chance="6.4958">
+					<item id="6578" min="1" max="1" chance="86.9565" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="13.0435" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.585" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -695,7 +713,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1395831.16337673" hpRegen="159.893968662935" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="7411.62053946737" magical="2784.88219632132" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="644.508670520231" magical="346.185606301213" />
+			<defence physical="644.508670520231" magical="346.185606301213" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -722,22 +740,29 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="9.1138">
+					<item id="15694" min="1" max="1" chance="16.7247" /> <!-- Sealed Moirai Helmet -->
+					<item id="15695" min="1" max="1" chance="16.7247" /> <!-- Sealed Moirai Leather Helmet -->
+					<item id="15696" min="1" max="1" chance="16.7247" /> <!-- Sealed Moirai Circlet -->
+					<item id="15710" min="1" max="1" chance="23.8922" /> <!-- Sealed Moirai Shield -->
+					<item id="15709" min="1" max="1" chance="23.8922" /> <!-- Sealed Moirai Sigil -->
+					<item id="10223" min="1" max="1" chance="2.0415" /> <!-- Icarus Spitter -->
+				</group>
+				<group chance="17.8696">
+					<item id="959" min="1" max="1" chance="9.0909" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="90.9091" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="40.5985" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="960" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="15709" min="1" max="1" chance="2.5" /> <!-- Sealed Moirai Sigil -->
-				<item id="15710" min="1" max="1" chance="2.5" /> <!-- Sealed Moirai Shield -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="15696" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Circlet -->
-				<item id="15695" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Leather Helmet -->
-				<item id="15694" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Helmet -->
-				<item id="10223" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Spitter -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25714" level="84" type="RaidBoss" name="Kechi" title="Flaming">
 		<parameters>
@@ -750,7 +775,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="344947.081058379" hpRegen="196.415209791805" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="6442.76182425931" magical="2350.2059393481" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="773.410404624277" magical="301.030962001055" />
+			<defence physical="773.410404624277" magical="301.030962001055" evasion="7" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -781,24 +806,31 @@
 				<clan>GRANISKO</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="8.1194">
+					<item id="15703" min="1" max="1" chance="16.2265" /> <!-- Sealed Moirai Gauntlets -->
+					<item id="15704" min="1" max="1" chance="16.2265" /> <!-- Sealed Moirai Leather Gloves -->
+					<item id="15705" min="1" max="1" chance="16.2265" /> <!-- Sealed Moirai Gloves -->
+					<item id="15706" min="1" max="1" chance="16.2265" /> <!-- Sealed Moirai Boots -->
+					<item id="15707" min="1" max="1" chance="16.2265" /> <!-- Sealed Moirai Leather Boots -->
+					<item id="15708" min="1" max="1" chance="16.2265" /> <!-- Sealed Moirai Shoes -->
+					<item id="10222" min="1" max="1" chance="1.3205" /> <!-- Icarus Hall -->
+					<item id="10220" min="1" max="1" chance="1.3205" /> <!-- Icarus Hammer -->
+				</group>
+				<group chance="13.7294">
+					<item id="959" min="1" max="1" chance="9.0909" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="90.9091" /> <!-- Scroll: Enchant Armor (S-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="960" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="15708" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Shoes -->
-				<item id="15704" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Leather Gloves -->
-				<item id="15707" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Leather Boots -->
-				<item id="15705" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Gloves -->
-				<item id="15703" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Gauntlets -->
-				<item id="15706" min="1" max="1" chance="1.5" /> <!-- Sealed Moirai Boots -->
-				<item id="10220" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hammer -->
-				<item id="10222" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Hall -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25715" level="84" type="Monster" name="Kechi's Subordinate">
 		<!-- Confirmed CT2.5 -->
@@ -867,7 +899,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1360985.30029399" hpRegen="154.089581103435" mp="18120.3796203796" mpRegen="30" />
 			<attack physical="7425.63206216366" magical="2737.25923368837" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="644.508670520231" magical="346.185606301213" />
+			<defence physical="644.508670520231" magical="346.185606301213" evasion="7" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -895,19 +927,26 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="4.5881">
+					<item id="15698" min="1" max="1" chance="35.1594" /> <!-- Sealed Moirai Leather Breastplate -->
+					<item id="15701" min="1" max="1" chance="56.2563" /> <!-- Sealed Moirai Leather Leggings -->
+					<item id="10223" min="1" max="1" chance="8.5843" /> <!-- Icarus Spitter -->
+				</group>
+				<group chance="6.6863">
+					<item id="6578" min="1" max="1" chance="28.5714" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="6570" min="1" max="1" chance="71.4286" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="27.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6570" min="1" max="1" chance="5" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
-				<item id="6578" min="1" max="1" chance="2.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="15698" min="1" max="1" chance="2.5" /> <!-- Sealed Moirai Leather Breastplate -->
-				<item id="15701" min="1" max="1" chance="2.5" /> <!-- Sealed Moirai Leather Leggings -->
-				<item id="10223" min="1" max="1" chance="0.75187969924812" /> <!-- Icarus Spitter -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25717" level="84" type="Monster" name="Tears" title="Ice">
 		<race>ELEMENTAL</race>
@@ -946,6 +985,12 @@
 	<npc id="25718" level="84" type="RaidBoss" name="Emerald Horn" title="Raid Boss">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="6821" level="1" />
 			<skill name="Skill02_ID" id="6821" level="1" />
 			<skill name="Skill03_ID" id="6822" level="1" />
@@ -956,7 +1001,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3750258.04416404" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="24776.493256262" magical="24978.0453175601" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-18" />
+			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="200" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -989,15 +1034,19 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="959" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="14105" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Breastplate -->
-				<item id="14106" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Breastplate -->
-				<item id="14112" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Leggings -->
-				<item id="14108" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gaiters -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
+				<group chance="2.3218">
+					<item id="14105" min="1" max="1" chance="10.1253" /> <!-- Sealed Vesper Breastplate -->
+					<item id="14108" min="1" max="1" chance="16.2002" /> <!-- Sealed Vesper Gaiters -->
+					<item id="13887" min="1" max="1" chance="38.5736" /> <!-- Sealed Vesper Sigil -->
+					<item id="14106" min="1" max="1" chance="13.5008" /> <!-- Sealed Vesper Leather Breastplate -->
+					<item id="14112" min="1" max="1" chance="21.6001" /> <!-- Sealed Vesper Leather Leggings -->
+				</group>
+				<group chance="1.5434">
+					<item id="959" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.28" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1019,7 +1068,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3187719.24290221" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="27529.8651252408" magical="24978.0453175601" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-18" />
+			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-11" />
 			<attribute>
 				<attack type="WIND" value="200" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -1048,16 +1097,20 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="14105" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Breastplate -->
-				<item id="14106" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Breastplate -->
-				<item id="14112" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Leggings -->
-				<item id="14108" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gaiters -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
+				<group chance="2.8442">
+					<item id="14106" min="1" max="1" chance="13.5008" /> <!-- Sealed Vesper Leather Breastplate -->
+					<item id="14112" min="1" max="1" chance="21.6002" /> <!-- Sealed Vesper Leather Leggings -->
+					<item id="14105" min="1" max="1" chance="10.1253" /> <!-- Sealed Vesper Breastplate -->
+					<item id="14108" min="1" max="1" chance="16.2002" /> <!-- Sealed Vesper Gaiters -->
+					<item id="13887" min="1" max="1" chance="38.5735" /> <!-- Sealed Vesper Sigil -->
+				</group>
+				<group chance="1.9957">
+					<item id="959" min="1" max="1" chance="47.3684" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6578" min="1" max="1" chance="52.6316" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="92.34" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1069,6 +1122,12 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill03_Probablity" value="1111" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="6829" level="1" />
 			<skill name="Skill02_ID" id="6829" level="1" />
 			<skill name="Skill03_ID" id="6831" level="1" />
@@ -1080,7 +1139,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3750258.04416404" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="27529.8651252408" magical="27753.295532623" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-18" />
+			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-11" />
 			<attribute>
 				<attack type="WIND" value="200" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -1108,22 +1167,26 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="13145" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Circlet -->
-				<item id="14117" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shoes -->
-				<item id="14113" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gloves -->
-				<item id="14109" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Boots -->
-				<item id="13144" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
-				<item id="13143" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Helmet -->
-				<item id="14111" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shield -->
+				<group chance="5.8213">
+					<item id="13143" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Circlet -->
+					<item id="14111" min="1" max="1" chance="9.6156" /> <!-- Sealed Vesper Shield -->
+					<item id="13887" min="1" max="1" chance="9.6156" /> <!-- Sealed Vesper Sigil -->
+					<item id="14109" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="10.0961" /> <!-- Sealed Vesper Shoes -->
+				</group>
+				<group chance="2.24">
+					<item id="959" min="1" max="1" chance="47.3684" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6578" min="1" max="1" chance="52.6316" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="88.71" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1134,6 +1197,9 @@
 	<npc id="25721" level="84" type="RaidBoss" name="Blackdagger Wing" title="Raid Boss">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill02_ID" id="6833" level="1" />
 		</parameters>
 		<race>DRAGON</race>
@@ -1142,7 +1208,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3750258.04416404" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="27529.8651252408" magical="22202.7951024972" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-18" />
+			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1170,22 +1236,26 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="6578" min="1" max="1" chance="1.5" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="13145" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Circlet -->
-				<item id="14117" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shoes -->
-				<item id="14113" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gloves -->
-				<item id="14109" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Boots -->
-				<item id="13144" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
-				<item id="13143" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Helmet -->
-				<item id="14111" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shield -->
+				<group chance="6.3506">
+					<item id="14109" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Shoes -->
+					<item id="13143" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Circlet -->
+					<item id="14111" min="1" max="1" chance="9.6156" /> <!-- Sealed Vesper Shield -->
+					<item id="13887" min="1" max="1" chance="9.6157" /> <!-- Sealed Vesper Sigil -->
+				</group>
+				<group chance="2.4437">
+					<item id="959" min="1" max="1" chance="47.3684" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6578" min="1" max="1" chance="52.6316" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="90.645" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1206,7 +1276,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3750258.04416404" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="24776.493256262" magical="24978.0453175601" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-18" />
+			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="200" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1235,22 +1305,26 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="13145" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Circlet -->
-				<item id="14117" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shoes -->
-				<item id="14113" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gloves -->
-				<item id="14109" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Boots -->
-				<item id="13144" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
-				<item id="13143" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Helmet -->
-				<item id="14111" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shield -->
+				<group chance="6.8798">
+					<item id="13143" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Circlet -->
+					<item id="14111" min="1" max="1" chance="9.6156" /> <!-- Sealed Vesper Shield -->
+					<item id="13887" min="1" max="1" chance="9.6156" /> <!-- Sealed Vesper Sigil -->
+					<item id="14109" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="10.0961" /> <!-- Sealed Vesper Shoes -->
+				</group>
+				<group chance="1.463">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.665" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1271,7 +1345,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="2625180.44164038" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="24776.493256262" magical="22202.7951024972" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-18" />
+			<defence physical="1073.98843930636" magical="523.954149113354" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="200" />
 				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1299,22 +1373,26 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="13145" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Circlet -->
-				<item id="14117" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shoes -->
-				<item id="14113" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Gloves -->
-				<item id="14114" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Boots -->
-				<item id="14116" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gloves -->
-				<item id="14109" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gauntlets -->
-				<item id="14110" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Boots -->
-				<item id="13144" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Leather Helmet -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
-				<item id="13143" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Helmet -->
-				<item id="14111" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Shield -->
+				<group chance="7.409">
+					<item id="14109" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gauntlets -->
+					<item id="14113" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Gloves -->
+					<item id="14116" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Gloves -->
+					<item id="14110" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Boots -->
+					<item id="14114" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Leather Boots -->
+					<item id="14117" min="1" max="1" chance="10.096" /> <!-- Sealed Vesper Shoes -->
+					<item id="13143" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Helmet -->
+					<item id="13144" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Leather Helmet -->
+					<item id="13145" min="1" max="1" chance="6.7309" /> <!-- Sealed Vesper Circlet -->
+					<item id="14111" min="1" max="1" chance="9.6156" /> <!-- Sealed Vesper Shield -->
+					<item id="13887" min="1" max="1" chance="9.6157" /> <!-- Sealed Vesper Sigil -->
+				</group>
+				<group chance="1.5755">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="91.33" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1333,7 +1411,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3750258.04416404" hpRegen="240.220217981479" mp="18120" mpRegen="30" />
 			<attack physical="33035.6454720617" magical="26643.3541229967" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1288.43930635838" magical="628.588223768002" evasion="-18" />
+			<defence physical="1288.43930635838" magical="628.588223768002" evasion="-11" />
 			<attribute>
 				<attack type="FIRE" value="200" />
 				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
@@ -1362,16 +1440,20 @@
 		<dropLists>
 			<drop>
 				<item id="17267" min="1" max="1" chance="10" /> <!-- Sealed Blood Crystal -->
-				<item id="959" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="6577" min="1" max="1" chance="0.75187969924812" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="14105" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Breastplate -->
-				<item id="14107" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Tunic -->
-				<item id="14108" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Gaiters -->
-				<item id="14115" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Stockings -->
-				<item id="13887" min="1" max="1" chance="0.75187969924812" /> <!-- Sealed Vesper Sigil -->
+				<group chance="4.3534">
+					<item id="14107" min="1" max="1" chance="13.5008" /> <!-- Sealed Vesper Tunic -->
+					<item id="14115" min="1" max="1" chance="21.6002" /> <!-- Sealed Vesper Stockings -->
+					<item id="14105" min="1" max="1" chance="10.1253" /> <!-- Sealed Vesper Breastplate -->
+					<item id="14108" min="1" max="1" chance="16.2002" /> <!-- Sealed Vesper Gaiters -->
+					<item id="13887" min="1" max="1" chance="38.5735" /> <!-- Sealed Vesper Sigil -->
+				</group>
+				<group chance="1.688">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="1" max="1" chance="89" /> <!-- Fortune Pocket - Stage 1 -->
+				<item id="39629" min="1" max="1" chance="90" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
 		<collision>
@@ -1394,7 +1476,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3902308.51735016" hpRegen="8.5" mp="18468.4745762712" mpRegen="3" />
 			<attack physical="21176.7831837506" magical="19958.6542116847" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-18" />
+			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="280" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -1424,7 +1506,6 @@
 		<dropLists>
 			<drop>
 				<item id="17266" min="1" max="1" chance="20" /> <!-- Will of Antharas -->
-				<item id="22775" min="1" max="1" chance="0.3003003003003" /> <!-- Drake Maul -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -1449,7 +1530,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3902308.51735016" hpRegen="8.5" mp="18468.4745762712" mpRegen="3" />
 			<attack physical="21176.7831837506" magical="19958.6542116847" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-18" />
+			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -1502,7 +1583,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3902308.51735016" hpRegen="556.482123682282" mp="18468.4745762712" mpRegen="500" />
 			<attack physical="15882.6693958957" magical="12474.1099227532" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-18" />
+			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -1733,7 +1814,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="3902308.51735016" hpRegen="8.5" mp="18468.4745762712" mpRegen="3" />
 			<attack physical="15882.6693958957" magical="12474.1099227532" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-18" />
+			<defence physical="1876.4367816092" magical="529.514903565167" evasion="-11" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -1760,15 +1841,15 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="1000" />
+		<dropLists>
+			<drop>
+				<item id="17266" min="1" max="1" chance="6.6666" /> <!-- Will of Antharas -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="50" />
 			<height normal="84" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17266" min="1" max="1" chance="20" /> <!-- Will of Antharas -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25733" level="83" type="Monster" name="Gem Dragon">
 		<!-- Confirmed CT2.5 -->
@@ -2367,7 +2448,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="145533" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="8000.98508337826" magical="606.709328604428" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="365.6202" magical="267.545" />
+			<defence physical="365.6202" magical="267.545" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="280" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -2414,7 +2495,7 @@
 		<!-- TODO: Must be confirmed -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="25746" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25746" count="4" respawnTime="360" weightPoint="1" /> <!-- Kimerian Ghost -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="14061" level="1" />
@@ -2429,7 +2510,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="648663.09148265" hpRegen="8.5" mp="1917.28813559322" mpRegen="3" />
 			<attack physical="11040.0552486188" magical="535.658962350159" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="369.613259668508" magical="270.437306863939" />
+			<defence physical="369.613259668508" magical="270.437306863939" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -2468,47 +2549,52 @@
 				<clan>B_FAIRY</clan>
 			</clanList>
 		</ai>
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="8" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="2" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17353" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Shoes - Robe -->
-				<item id="17349" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Circlet - Robe -->
-				<item id="17339" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Breastplate - Heavy Armor -->
-				<item id="17346" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Leather Leggings - Light Armor -->
-				<item id="17347" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Leather Gloves - Light Armor -->
-				<item id="17348" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Leather Boots - Light Armor -->
-				<item id="17345" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Leather Armor - Light Armor -->
-				<item id="17344" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Leather Helmet - Light Armor -->
-				<item id="17357" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Ring -->
-				<item id="17340" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Gaiters - Heavy Armor -->
-				<item id="17355" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Necklace -->
-				<item id="17352" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Gloves - Robe -->
-				<item id="17341" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Gauntlets - Heavy Armor -->
-				<item id="17342" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Boots - Heavy Armor -->
-				<item id="17356" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Earring -->
-				<item id="17354" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Sigil - Robe -->
-				<item id="17350" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Tunic - Robe -->
-				<item id="17338" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Helmet - Heavy Armor -->
-				<item id="17351" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Stockings - Robe -->
-				<item id="17343" min="1" max="1" chance="0.0750187546886722" /> <!-- Twilight Shield - Heavy Armor -->
-				<item id="17330" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Thrower -->
-				<item id="17329" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Stormer -->
-				<item id="17334" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Retributer -->
-				<item id="17328" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Fighter -->
-				<item id="17333" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Caster -->
-				<item id="17327" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Avenger -->
-				<item id="17324" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Shaper -->
-				<item id="17332" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Buster -->
-				<item id="17325" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Cutter -->
-				<item id="17331" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Shooter -->
-				<item id="17326" min="1" max="1" chance="0.03000300030003" /> <!-- Apocalypse Slasher -->
+				<group chance="1.9284">
+					<item id="17324" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Shaper -->
+					<item id="17325" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Cutter -->
+					<item id="17326" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Slasher -->
+					<item id="17327" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Avenger -->
+					<item id="17328" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Fighter -->
+					<item id="17329" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Stormer -->
+					<item id="17330" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Thrower -->
+					<item id="17331" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Shooter -->
+					<item id="17332" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Buster -->
+					<item id="17333" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Caster -->
+					<item id="17334" min="1" max="1" chance="0.5032" /> <!-- Apocalypse Retributer -->
+					<item id="17338" min="1" max="1" chance="4.1221" /> <!-- Twilight Helmet - Heavy Armor -->
+					<item id="17339" min="1" max="1" chance="1.5458" /> <!-- Twilight Breastplate - Heavy Armor -->
+					<item id="17340" min="1" max="1" chance="2.4732" /> <!-- Twilight Gaiters - Heavy Armor -->
+					<item id="17341" min="1" max="1" chance="6.1831" /> <!-- Twilight Gauntlets - Heavy Armor -->
+					<item id="17342" min="1" max="1" chance="6.1831" /> <!-- Twilight Boots - Heavy Armor -->
+					<item id="17343" min="1" max="1" chance="6.1831" /> <!-- Twilight Shield - Heavy Armor -->
+					<item id="17345" min="1" max="1" chance="1.5458" /> <!-- Twilight Leather Armor - Light Armor -->
+					<item id="17344" min="1" max="1" chance="4.1221" /> <!-- Twilight Leather Helmet - Light Armor -->
+					<item id="17346" min="1" max="1" chance="2.4732" /> <!-- Twilight Leather Leggings - Light Armor -->
+					<item id="17347" min="1" max="1" chance="6.1831" /> <!-- Twilight Leather Gloves - Light Armor -->
+					<item id="17348" min="1" max="1" chance="6.1831" /> <!-- Twilight Leather Boots - Light Armor -->
+					<item id="17349" min="1" max="1" chance="4.1221" /> <!-- Twilight Circlet - Robe -->
+					<item id="17350" min="1" max="1" chance="1.5458" /> <!-- Twilight Tunic - Robe -->
+					<item id="17351" min="1" max="1" chance="2.4732" /> <!-- Twilight Stockings - Robe -->
+					<item id="17352" min="1" max="1" chance="6.1831" /> <!-- Twilight Gloves - Robe -->
+					<item id="17353" min="1" max="1" chance="6.1831" /> <!-- Twilight Shoes - Robe -->
+					<item id="17354" min="1" max="1" chance="6.1831" /> <!-- Twilight Sigil - Robe -->
+					<item id="17355" min="1" max="1" chance="4.7485" /> <!-- Twilight Necklace -->
+					<item id="17356" min="1" max="1" chance="6.3313" /> <!-- Twilight Earring -->
+					<item id="17357" min="1" max="1" chance="9.4969" /> <!-- Twilight Ring -->
+				</group>
+				<group chance="8.53">
+					<item id="17527" min="1" max="1" chance="48.1203" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="3.7594" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17527" min="1" max="1" chance="48.1203" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="22" />
 			<height normal="52" />
@@ -2525,7 +2611,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="20790" hpRegen="8.5" mp="1881" mpRegen="3" />
 			<attack physical="3033.98508337826" magical="606.709328604428" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="365.6202" magical="267.545" />
+			<defence physical="365.6202" magical="267.545" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -2567,8 +2653,8 @@
 		<acquire exp="2541012" sp="95136" />
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="187114.195583596" hpRegen="18.438531" mp="2023.05084745763" mpRegen="1.5" />
-			<attack physical="9660.18518518518" magical="596.583333924853" attackSpeed="253" range="40" />
-			<defence physical="380" magical="278.34274952919" />
+			<attack physical="9660.18518518518" magical="596.583333924853" random="10" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="380" magical="278.34274952919" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3126,7 +3212,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="335704" hpRegen="8.5" mp="2023" mpRegen="3" />
 			<attack physical="10000.727429849" magical="699.999316951203" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="379.98257" magical="278.05475" />
+			<defence physical="379.98257" magical="278.05475" evasion="7" />
 			<attribute>
 				<attack type="DARK" value="280" />
 				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
@@ -3172,7 +3258,7 @@
 		<!-- TODO: Must be confirmed -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="25759" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25759" count="4" respawnTime="360" weightPoint="1" /> <!-- Kimerian Ghost -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="14061" level="2" />
@@ -3188,7 +3274,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="1040959.6214511" hpRegen="8.5" mp="2059.66101694915" mpRegen="3" />
 			<attack physical="15456.0688405797" magical="614.554158057459" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="383.695652173913" magical="280.766396462786" />
+			<defence physical="383.695652173913" magical="280.766396462786" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="430" />
 				<defence fire="350" water="350" wind="300" earth="350" holy="350" dark="350" />
@@ -3224,47 +3310,53 @@
 				<clan>B_FAIRY</clan>
 			</clanList>
 		</ai>
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="16" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="4" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17411" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Shoes - Robe -->
-				<item id="17407" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Circlet - Robe -->
-				<item id="17397" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17404" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17405" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Gloves - Light Armor -->
-				<item id="17406" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Boots - Light Armor -->
-				<item id="17403" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17402" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Helmet - Light Armor -->
-				<item id="17415" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Ring -->
-				<item id="17398" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="17413" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Necklace -->
-				<item id="17410" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Gloves - Robe -->
-				<item id="17399" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Gauntlets - Heavy Armor -->
-				<item id="17400" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Boots - Heavy Armor -->
-				<item id="17414" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Earring -->
-				<item id="17412" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Sigil - Robe -->
-				<item id="17408" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Tunic - Robe -->
-				<item id="17396" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Helmet - Heavy Armor -->
-				<item id="17409" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Stockings - Robe -->
-				<item id="17401" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Shield - Heavy Armor -->
-				<item id="17388" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Thrower -->
-				<item id="17387" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Stormer -->
-				<item id="17392" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Retributer -->
-				<item id="17386" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Fighter -->
-				<item id="17391" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Caster -->
-				<item id="17385" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Avenger -->
-				<item id="17382" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Shaper -->
-				<item id="17390" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Buster -->
-				<item id="17383" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Cutter -->
-				<item id="17389" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Shooter -->
-				<item id="17384" min="1" max="1" chance="0.03000300030003" /> <!-- Specter Slasher -->
+				<group chance="0.4722">
+					<item id="17382" min="1" max="1" chance="0.5032" /> <!-- Specter Shaper -->
+					<item id="17383" min="1" max="1" chance="0.5032" /> <!-- Specter Cutter -->
+					<item id="17384" min="1" max="1" chance="0.5032" /> <!-- Specter Slasher -->
+					<item id="17385" min="1" max="1" chance="0.5032" /> <!-- Specter Avenger -->
+					<item id="17386" min="1" max="1" chance="0.5032" /> <!-- Specter Fighter -->
+					<item id="17387" min="1" max="1" chance="0.5032" /> <!-- Specter Stormer -->
+					<item id="17388" min="1" max="1" chance="0.5032" /> <!-- Specter Thrower -->
+					<item id="17389" min="1" max="1" chance="0.5032" /> <!-- Specter Shooter -->
+					<item id="17390" min="1" max="1" chance="0.5032" /> <!-- Specter Buster -->
+					<item id="17391" min="1" max="1" chance="0.5032" /> <!-- Specter Caster -->
+					<item id="17392" min="1" max="1" chance="0.5032" /> <!-- Specter Retributer -->
+					<item id="17396" min="1" max="1" chance="4.1221" /> <!-- Seraph Helmet - Heavy Armor -->
+					<item id="17397" min="1" max="1" chance="1.5458" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17398" min="1" max="1" chance="2.4732" /> <!-- Seraph Gaiters - Heavy Armor -->
+					<item id="17399" min="1" max="1" chance="6.1831" /> <!-- Seraph Gauntlets - Heavy Armor -->
+					<item id="17400" min="1" max="1" chance="6.1831" /> <!-- Seraph Boots - Heavy Armor -->
+					<item id="17401" min="1" max="1" chance="6.1831" /> <!-- Seraph Shield - Heavy Armor -->
+					<item id="17403" min="1" max="1" chance="1.5458" /> <!-- Seraph Leather Armor - Light Armor -->
+					<item id="17402" min="1" max="1" chance="4.1221" /> <!-- Seraph Leather Helmet - Light Armor -->
+					<item id="17404" min="1" max="1" chance="2.4732" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17405" min="1" max="1" chance="6.1831" /> <!-- Seraph Leather Gloves - Light Armor -->
+					<item id="17406" min="1" max="1" chance="6.1831" /> <!-- Seraph Leather Boots - Light Armor -->
+					<item id="17407" min="1" max="1" chance="4.1221" /> <!-- Seraph Circlet - Robe -->
+					<item id="17408" min="1" max="1" chance="1.5458" /> <!-- Seraph Tunic - Robe -->
+					<item id="17409" min="1" max="1" chance="2.4732" /> <!-- Seraph Stockings - Robe -->
+					<item id="17410" min="1" max="1" chance="6.1831" /> <!-- Seraph Gloves - Robe -->
+					<item id="17411" min="1" max="1" chance="6.1831" /> <!-- Seraph Shoes - Robe -->
+					<item id="17412" min="1" max="1" chance="6.1831" /> <!-- Seraph Sigil - Robe -->
+					<item id="17413" min="1" max="1" chance="4.7485" /> <!-- Seraph Necklace -->
+					<item id="17414" min="1" max="1" chance="6.3313" /> <!-- Seraph Earring -->
+					<item id="17415" min="1" max="1" chance="9.4969" /> <!-- Seraph Ring -->
+				</group>
+				<group chance="7.0114">
+					<item id="17527" min="1" max="1" chance="46.3768" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="3.6232" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17526" min="1" max="1" chance="3.6232" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17527" min="1" max="1" chance="46.3768" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="22" />
 			<height normal="52" />
@@ -3281,7 +3373,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="31979" hpRegen="8.5" mp="1988" mpRegen="3" />
 			<attack physical="4000.9465290736" magical="676.015375166032" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="376.54444" magical="275.53888" />
+			<defence physical="376.54444" magical="275.53888" evasion="7" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -3335,7 +3427,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="957078.118437631" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="32628.5804496238" magical="5802.89828311159" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -3365,21 +3457,25 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="30297" min="1" max="1" chance="7.5" /> <!-- Superior Giant's Codex -->
-				<item id="9552" min="1" max="1" chance="7.5" /> <!-- Fire Crystal -->
-				<item id="17526" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17446" min="1" max="1" chance="0.75187969924812" /> <!-- Eternal Sigil - Robe -->
-				<item id="17431" min="1" max="1" chance="0.3003003003003" /> <!-- Eternal Breastplate - Heavy Armor -->
-				<item id="17438" min="1" max="1" chance="0.3003003003003" /> <!-- Eternal Leather Leggings - Light Armor -->
-				<item id="17442" min="1" max="1" chance="0.3003003003003" /> <!-- Eternal Tunic - Robe -->
+				<group chance="1.0463">
+					<item id="17431" min="1" max="1" chance="13.1579" /> <!-- Eternal Breastplate - Heavy Armor -->
+					<item id="17438" min="1" max="1" chance="21.0526" /> <!-- Eternal Leather Leggings - Light Armor -->
+					<item id="17442" min="1" max="1" chance="13.1579" /> <!-- Eternal Tunic - Robe -->
+					<item id="17446" min="1" max="1" chance="52.6316" /> <!-- Eternal Sigil - Robe -->
+				</group>
+				<group chance="15.5429">
+					<item id="17526" min="1" max="1" chance="11.6883" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9552" min="1" max="1" chance="46.7532" /> <!-- Fire Crystal -->
+					<item id="30297" min="1" max="1" chance="41.5585" /> <!-- Superior Giant's Codex -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="65" />
 			<height normal="84" />
@@ -3404,7 +3500,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="663776.14447711" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="43559.3481212407" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -3435,19 +3531,26 @@
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<status undying="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.086">
+					<item id="17387" min="1" max="1" chance="33.3333" /> <!-- Specter Stormer -->
+					<item id="17390" min="1" max="1" chance="33.3333" /> <!-- Specter Buster -->
+					<item id="17391" min="1" max="1" chance="33.3334" /> <!-- Specter Caster -->
+				</group>
+				<group chance="2.9664">
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9557" min="1" max="1" chance="80" /> <!-- Holy Crystal -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="80" />
 			<height normal="91" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9557" min="1" max="1" chance="2.5" /> <!-- Holy Crystal -->
-				<item id="17526" min="1" max="1" chance="0.75187969924812" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17387" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Stormer -->
-				<item id="17391" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Caster -->
-				<item id="17390" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Buster -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25762" level="97" type="RaidBoss" name="Angelos" title="Raid Boss">
 		<!-- TODO: Must be confirmed -->
@@ -3467,7 +3570,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62227.5029774675" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -3498,22 +3601,29 @@
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
 		<status undying="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.0253">
+					<item id="17384" min="1" max="1" chance="2.796" /> <!-- Specter Slasher -->
+					<item id="17386" min="1" max="1" chance="2.796" /> <!-- Specter Fighter -->
+					<item id="17389" min="1" max="1" chance="2.796" /> <!-- Specter Shooter -->
+					<item id="17396" min="1" max="1" chance="22.903" /> <!-- Seraph Helmet - Heavy Armor -->
+					<item id="17405" min="1" max="1" chance="34.3546" /> <!-- Seraph Leather Gloves - Light Armor -->
+					<item id="17411" min="1" max="1" chance="34.3544" /> <!-- Seraph Shoes - Robe -->
+				</group>
+				<group chance="19.9343">
+					<item id="17527" min="1" max="1" chance="76.1905" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="9553" min="1" max="1" chance="23.8095" /> <!-- Water Crystal -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="40" />
 			<height normal="78" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17527" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="9553" min="1" max="1" chance="5" /> <!-- Water Crystal -->
-				<item id="17411" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Shoes - Robe -->
-				<item id="17405" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Gloves - Light Armor -->
-				<item id="17396" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Helmet - Heavy Armor -->
-				<item id="17386" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Fighter -->
-				<item id="17389" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Shooter -->
-				<item id="17384" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Slasher -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25763" level="97" type="RaidBoss" name="Theofanis" title="Raid Boss">
 		<!-- TODO: Must be confirmed -->
@@ -3532,7 +3642,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62227.5029774675" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -3562,20 +3672,24 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="9554" min="1" max="1" chance="5" /> <!-- Earth Crystal -->
-				<item id="17526" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17412" min="1" max="1" chance="0.75187969924812" /> <!-- Seraph Sigil - Robe -->
-				<item id="17401" min="1" max="1" chance="0.75187969924812" /> <!-- Seraph Shield - Heavy Armor -->
-				<item id="17388" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Thrower -->
-				<item id="17383" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Cutter -->
+				<group chance="1.1428">
+					<item id="17383" min="1" max="1" chance="3.763" /> <!-- Specter Cutter -->
+					<item id="17388" min="1" max="1" chance="3.763" /> <!-- Specter Thrower -->
+					<item id="17412" min="1" max="1" chance="46.237" /> <!-- Seraph Sigil - Robe -->
+					<item id="17401" min="1" max="1" chance="46.237" /> <!-- Seraph Shield - Heavy Armor -->
+				</group>
+				<group chance="5.9328">
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9554" min="1" max="1" chance="80" /> <!-- Earth Crystal -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="40" />
 			<height normal="78" />
@@ -3598,7 +3712,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="118505.977151642" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -3629,21 +3743,27 @@
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
 		<status undying="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.5348">
+					<item id="17382" min="1" max="1" chance="8.041" /> <!-- Specter Shaper -->
+					<item id="17385" min="1" max="1" chance="8.041" /> <!-- Specter Avenger -->
+					<item id="17392" min="1" max="1" chance="8.041" /> <!-- Specter Retributer -->
+					<item id="17413" min="1" max="1" chance="75.877" /> <!-- Seraph Necklace -->
+				</group>
+				<group chance="19.9343">
+					<item id="17527" min="1" max="1" chance="76.1905" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="9556" min="1" max="1" chance="23.8095" /> <!-- Dark Crystal -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="35" />
 			<height normal="67" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17527" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="9556" min="1" max="1" chance="5" /> <!-- Dark Crystal -->
-				<item id="17413" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Necklace -->
-				<item id="17392" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Retributer -->
-				<item id="22821" min="1" max="1" chance="0.0750187546886722" /> <!-- Steregos' Dagger -->
-				<item id="17385" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Avenger -->
-				<item id="17382" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Shaper -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25765" level="96" type="Monster" name="Beast" title="Raid Fighter">
 		<!-- TODO: Must be confirmed -->
@@ -3713,7 +3833,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="957078.118437631" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62137.9828543055" magical="5802.89828311159" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -3743,21 +3863,25 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="22.5" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="30297" min="1" max="1" chance="7.5" /> <!-- Superior Giant's Codex -->
-				<item id="9555" min="1" max="1" chance="7.5" /> <!-- Wind Crystal -->
-				<item id="17437" min="1" max="1" chance="0.75187969924812" /> <!-- Eternal Leather Armor - Light Armor -->
-				<item id="17432" min="1" max="1" chance="0.75187969924812" /> <!-- Eternal Gaiters - Heavy Armor -->
-				<item id="17443" min="1" max="1" chance="0.75187969924812" /> <!-- Eternal Stockings - Robe -->
-				<item id="17435" min="1" max="1" chance="0.75187969924812" /> <!-- Eternal Shield - Heavy Armor -->
+				<group chance="1.1289">
+					<item id="17432" min="1" max="1" chance="19.5122" /> <!-- Eternal Gaiters - Heavy Armor -->
+					<item id="17437" min="1" max="1" chance="12.1951" /> <!-- Eternal Leather Armor - Light Armor -->
+					<item id="17443" min="1" max="1" chance="19.5122" /> <!-- Eternal Stockings - Robe -->
+					<item id="17435" min="1" max="1" chance="48.7805" /> <!-- Eternal Shield - Heavy Armor -->
+				</group>
+				<group chance="36.9801">
+					<item id="17527" min="1" max="1" chance="62.8821" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="9555" min="1" max="1" chance="19.6507" /> <!-- Wind Crystal -->
+					<item id="30297" min="1" max="1" chance="17.4672" /> <!-- Superior Giant's Codex -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="40" />
 			<height normal="77" />
@@ -3781,7 +3905,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62227.5029774675" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -3811,19 +3935,23 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="9552" min="1" max="1" chance="2.5" /> <!-- Fire Crystal -->
-				<item id="17526" min="1" max="1" chance="1.5" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17397" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17404" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17408" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Tunic - Robe -->
+				<group chance="0.317">
+					<item id="17397" min="1" max="1" chance="27.7778" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17404" min="1" max="1" chance="44.4444" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17408" min="1" max="1" chance="27.7778" /> <!-- Seraph Tunic - Robe -->
+				</group>
+				<group chance="2.9664">
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9552" min="1" max="1" chance="80" /> <!-- Fire Crystal -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="45" />
 			<height normal="86" />
@@ -3847,7 +3975,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="118505.977151642" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -3878,19 +4006,26 @@
 		</skillList>
 		<ai type="ARCHER" clanHelpRange="300" aggroRange="300" />
 		<status undying="false" />
+		<dropLists>
+			<drop>
+				<group chance="0.7397">
+					<item id="17398" min="1" max="1" chance="38.0952" /> <!-- Seraph Gaiters - Heavy Armor -->
+					<item id="17403" min="1" max="1" chance="23.8095" /> <!-- Seraph Leather Armor - Light Armor -->
+					<item id="17409" min="1" max="1" chance="38.0953" /> <!-- Seraph Stockings - Robe -->
+				</group>
+				<group chance="19.9343">
+					<item id="17527" min="1" max="1" chance="76.1905" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="9555" min="1" max="1" chance="23.8095" /> <!-- Wind Crystal -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="45" />
 			<height normal="59" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17527" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="9555" min="1" max="1" chance="5" /> <!-- Wind Crystal -->
-				<item id="17403" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17398" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="17409" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Stockings - Robe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25769" level="97" type="RaidBoss" name="Sotiris" title="Raid Boss">
 		<!-- TODO: Must be confirmed -->
@@ -3911,7 +4046,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="118505.977151642" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -3942,22 +4077,29 @@
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
 		<status undying="false" />
+		<dropLists>
+			<drop>
+				<group chance="1.2564">
+					<item id="17399" min="1" max="1" chance="28.0374" /> <!-- Seraph Gauntlets - Heavy Armor -->
+					<item id="17406" min="1" max="1" chance="28.0374" /> <!-- Seraph Leather Boots - Light Armor -->
+					<item id="17407" min="1" max="1" chance="18.6916" /> <!-- Seraph Circlet - Robe -->
+					<item id="17397" min="1" max="1" chance="7.0093" /> <!-- Seraph Breastplate - Heavy Armor -->
+					<item id="17404" min="1" max="1" chance="11.215" /> <!-- Seraph Leather Leggings - Light Armor -->
+					<item id="17408" min="1" max="1" chance="7.0093" /> <!-- Seraph Tunic - Robe -->
+				</group>
+				<group chance="5.9328">
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9557" min="1" max="1" chance="80" /> <!-- Holy Crystal -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="45" />
 			<height normal="59" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9557" min="1" max="1" chance="5" /> <!-- Holy Crystal -->
-				<item id="17526" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17407" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Circlet - Robe -->
-				<item id="17397" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Breastplate - Heavy Armor -->
-				<item id="17404" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Leggings - Light Armor -->
-				<item id="17406" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Boots - Light Armor -->
-				<item id="17399" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Gauntlets - Heavy Armor -->
-				<item id="17408" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Tunic - Robe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25770" level="97" type="RaidBoss" name="Lazaros" title="Raid Boss">
 		<!-- TODO: Must be confirmed -->
@@ -3978,7 +4120,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="948252.414951701" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="118505.977151642" magical="5549.61994289209" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.09677419355" magical="2031.03348264639" />
+			<defence physical="3537.09677419355" magical="2031.03348264639" evasion="-11" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -4008,22 +4150,26 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" aggroRange="300" />
+		<status undying="false" />
 		<dropLists>
 			<drop>
-				<item id="17527" min="1" max="1" chance="15" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="9553" min="1" max="1" chance="5" /> <!-- Water Crystal -->
-				<item id="17403" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Armor - Light Armor -->
-				<item id="17402" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Helmet - Light Armor -->
-				<item id="17398" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Gaiters - Heavy Armor -->
-				<item id="17410" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Gloves - Robe -->
-				<item id="17400" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Boots - Heavy Armor -->
-				<item id="17409" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Stockings - Robe -->
+				<group chance="1.3092">
+					<item id="17400" min="1" max="1" chance="26.9058" /> <!-- Seraph Boots - Heavy Armor -->
+					<item id="17402" min="1" max="1" chance="17.9372" /> <!-- Seraph Leather Helmet - Light Armor -->
+					<item id="17410" min="1" max="1" chance="26.9058" /> <!-- Seraph Gloves - Robe -->
+					<item id="17398" min="1" max="1" chance="10.7623" /> <!-- Seraph Gaiters - Heavy Armor -->
+					<item id="17403" min="1" max="1" chance="6.7265" /> <!-- Seraph Leather Armor - Light Armor -->
+					<item id="17409" min="1" max="1" chance="10.7624" /> <!-- Seraph Stockings - Robe -->
+				</group>
+				<group chance="19.9343">
+					<item id="17527" min="1" max="1" chance="76.1905" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="9553" min="1" max="1" chance="23.8095" /> <!-- Water Crystal -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" />
 		<collision>
 			<radius normal="45" />
 			<height normal="59" />
@@ -4032,10 +4178,10 @@
 	<npc id="25772" level="87" type="Monster" name="Harnak's Wraith" title="Greater Giant King">
 		<parameters>
 			<minions name="Privates">
-				<npc id="22939" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="22940" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="22941" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="22942" count="3" respawnTime="360" weightPoint="1" />
+				<npc id="22939" count="3" respawnTime="360" weightPoint="1" /> <!-- Demonic Bathus -->
+				<npc id="22940" count="3" respawnTime="360" weightPoint="1" /> <!-- Demonic Carcass -->
+				<npc id="22941" count="3" respawnTime="360" weightPoint="1" /> <!-- Demonic Lotus -->
+				<npc id="22942" count="3" respawnTime="360" weightPoint="1" /> <!-- Demonic Rakzan -->
 			</minions>
 		</parameters>
 		<race>HUMANOID</race>
@@ -4047,8 +4193,8 @@
 				<walk ground="50" />
 				<run ground="150" />
 			</speed>
-			<attack physical="38567.2667513259" magical="3707.65271662458" critical="4" attackSpeed="180" range="40" />
-			<defence physical="2959.65909090909" magical="1626.21469439651" />
+			<attack physical="38567.2667513259" magical="3707.65271662458" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="2959.65909090909" magical="1626.21469439651" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4064,20 +4210,27 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="4.7521">
+					<item id="17307" min="1" max="1" chance="31.5789" /> <!-- Immortal Gauntlets - Heavy Armor -->
+					<item id="17314" min="1" max="1" chance="31.5789" /> <!-- Immortal Leather Boots - Light Armor -->
+					<item id="17315" min="1" max="1" chance="21.0526" /> <!-- Immortal Circlet - Robe -->
+					<item id="17305" min="1" max="1" chance="7.8947" /> <!-- Immortal Breastplate - Heavy Armor -->
+					<item id="17316" min="1" max="1" chance="7.8949" /> <!-- Immortal Tunic - Robe -->
+				</group>
+				<group chance="0.8064">
+					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+			</drop>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="50" />
 			<height normal="100" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17526" min="1" max="1" chance="2.5" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17315" min="1" max="1" chance="1" /> <!-- Immortal Circlet - Robe -->
-				<item id="17305" min="1" max="1" chance="1" /> <!-- Immortal Breastplate - Heavy Armor -->
-				<item id="17314" min="1" max="1" chance="1" /> <!-- Immortal Leather Boots - Light Armor -->
-				<item id="17307" min="1" max="1" chance="1" /> <!-- Immortal Gauntlets - Heavy Armor -->
-				<item id="17316" min="1" max="1" chance="1" /> <!-- Immortal Tunic - Robe -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25775" level="94" type="RaidBoss" name="Apherus">
 		<!-- TODO: Must be confirmed -->
@@ -4093,7 +4246,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1726809.32381352" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="51314.9328052948" magical="4842.52032732453" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3333.33333333333" magical="1885.81909893385" />
+			<defence physical="3333.33333333333" magical="1885.81909893385" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4115,11 +4268,6 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="800" />
-		<dropLists>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 		<status undying="false" />
 		<collision>
 			<radius normal="35" />
@@ -4130,8 +4278,8 @@
 		<!-- TODO: Must be confirmed -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="25778" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25777" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25778" count="3" respawnTime="360" weightPoint="1" /> <!-- Escort -->
+				<npc id="25777" count="1" respawnTime="360" weightPoint="1" /> <!-- Chasseur -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="6599" level="25" />
@@ -4285,7 +4433,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="863404.031919362" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="14820.0120790842" magical="4842.52032732453" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3333.33333333333" magical="1885.81909893385" />
+			<defence physical="3333.33333333333" magical="1885.81909893385" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4315,48 +4463,54 @@
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="true" aggroRange="2000" />
+		<status undying="false" isDeathPenalty="true" />
 		<dropLists>
 			<drop>
-				<item id="36513" min="2" max="3" chance="90" /> <!-- Elcyum Powder -->
-				<item id="36586" min="1" max="1" chance="50" /> <!-- Scroll: Modify Armor (R-grade) -->
-				<item id="36574" min="1" max="1" chance="50" /> <!-- Scroll: Modify Weapon (R-grade) -->
-				<item id="17526" min="1" max="1" chance="30" /> <!-- Scroll: Enchant Weapon (R-grade) -->
 				<item id="17747" min="1" max="1" chance="1" /> <!-- Trace of Decaying Darkness -->
-				<item id="37992" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Helmet Crafting Pack - Heavy Armor -->
-				<item id="38007" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Shoes Crafting Pack - Robe -->
-				<item id="38003" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Circlet Crafting Pack - Robe -->
-				<item id="37993" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38000" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38001" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38002" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Leather Boots Crafting Pack - Light Armor -->
-				<item id="37999" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Leather Armor Crafting Pack - Light Armor -->
-				<item id="37998" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Leather Helmet Crafting Pack - Light Armor -->
-				<item id="37994" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38006" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Gloves Crafting Pack - Robe -->
-				<item id="37995" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="37996" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Boots Crafting Pack - Heavy Armor -->
-				<item id="38008" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Sigil Crafting Pack - Robe -->
-				<item id="38004" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Tunic Crafting Pack - Robe -->
-				<item id="38005" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Stockings Crafting Pack - Robe -->
-				<item id="37997" min="1" max="1" chance="0.75187969924812" /> <!-- Twilight Shield Crafting Pack - Heavy Armor -->
-				<item id="37987" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Thrower Crafting Pack -->
-				<item id="37986" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Stormer Crafting Pack -->
-				<item id="37991" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Retributer Crafting Pack -->
-				<item id="37985" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Fighter Crafting Pack -->
-				<item id="37990" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Caster Crafting Pack -->
-				<item id="37984" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Avenger Crafting Pack -->
-				<item id="37981" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Shaper Crafting Pack -->
-				<item id="37989" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Buster Crafting Pack -->
-				<item id="37982" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Cutter Crafting Pack -->
-				<item id="37988" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Shooter Crafting Pack -->
-				<item id="37983" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Slasher Crafting Pack -->
-				<item id="22807" min="1" max="1" chance="0.149925037481259" /> <!-- Spezion's Claw -->
+				<group chance="1">
+					<item id="37981" min="1" max="1" chance="9.09" /> <!-- Apocalypse Shaper Crafting Pack -->
+					<item id="37982" min="1" max="1" chance="9.09" /> <!-- Apocalypse Cutter Crafting Pack -->
+					<item id="37983" min="1" max="1" chance="9.09" /> <!-- Apocalypse Slasher Crafting Pack -->
+					<item id="37986" min="1" max="1" chance="9.09" /> <!-- Apocalypse Stormer Crafting Pack -->
+					<item id="37989" min="1" max="1" chance="9.09" /> <!-- Apocalypse Buster Crafting Pack -->
+					<item id="37990" min="1" max="1" chance="9.09" /> <!-- Apocalypse Caster Crafting Pack -->
+					<item id="37991" min="1" max="1" chance="9.09" /> <!-- Apocalypse Retributer Crafting Pack -->
+					<item id="37984" min="1" max="1" chance="9.09" /> <!-- Apocalypse Avenger Crafting Pack -->
+					<item id="37987" min="1" max="1" chance="9.09" /> <!-- Apocalypse Thrower Crafting Pack -->
+					<item id="37988" min="1" max="1" chance="9.09" /> <!-- Apocalypse Shooter Crafting Pack -->
+					<item id="37985" min="1" max="1" chance="9.1" /> <!-- Apocalypse Fighter Crafting Pack -->
+				</group>
+				<group chance="20">
+					<item id="37992" min="1" max="1" chance="5.88" /> <!-- Twilight Helmet Crafting Pack - Heavy Armor -->
+					<item id="37993" min="1" max="1" chance="5.88" /> <!-- Twilight Breastplate Crafting Pack - Heavy Armor -->
+					<item id="37994" min="1" max="1" chance="5.88" /> <!-- Twilight Gaiters Crafting Pack - Heavy Armor -->
+					<item id="37995" min="1" max="1" chance="5.88" /> <!-- Twilight Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="37996" min="1" max="1" chance="5.88" /> <!-- Twilight Boots Crafting Pack - Heavy Armor -->
+					<item id="37997" min="1" max="1" chance="5.88" /> <!-- Twilight Shield Crafting Pack - Heavy Armor -->
+					<item id="37998" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Helmet Crafting Pack - Light Armor -->
+					<item id="37999" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Armor Crafting Pack - Light Armor -->
+					<item id="38000" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38001" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38002" min="1" max="1" chance="5.88" /> <!-- Twilight Leather Boots Crafting Pack - Light Armor -->
+					<item id="38003" min="1" max="1" chance="5.88" /> <!-- Twilight Circlet Crafting Pack - Robe -->
+					<item id="38004" min="1" max="1" chance="5.88" /> <!-- Twilight Tunic Crafting Pack - Robe -->
+					<item id="38005" min="1" max="1" chance="5.88" /> <!-- Twilight Stockings Crafting Pack - Robe -->
+					<item id="38006" min="1" max="1" chance="5.88" /> <!-- Twilight Gloves Crafting Pack - Robe -->
+					<item id="38007" min="1" max="1" chance="5.88" /> <!-- Twilight Shoes Crafting Pack - Robe -->
+					<item id="38008" min="1" max="1" chance="5.92" /> <!-- Twilight Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="30">
+					<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="36574" min="1" max="1" chance="50" /> <!-- Scroll: Modify Weapon (R-grade) -->
+					<item id="36586" min="1" max="1" chance="50" /> <!-- Scroll: Modify Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" isDeathPenalty="true" />
 		<collision>
 			<radius normal="40" />
 			<height normal="81" />
@@ -4398,11 +4552,6 @@
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="17611" min="1" max="1" chance="10" /> <!-- Giant Cannonball -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25781" level="94" type="Monster" name="Spezion's Subordinate">
 		<!-- TODO: Must be confirmed -->
@@ -4586,7 +4735,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1093126.41747165" hpRegen="8.5" mp="22800.1998001998" mpRegen="3" />
 			<attack physical="38567.3300558472" magical="3703.30419211755" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="2959.88700564972" magical="1626.05755826095" />
+			<defence physical="2959.88700564972" magical="1626.05755826095" evasion="-18" />
 			<attribute>
 				<attack type="EARTH" value="280" />
 				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
@@ -4625,19 +4774,24 @@
 				<clan>TRAJAN</clan>
 			</clanList>
 		</ai>
+		<status undying="false" isDeathPenalty="true" />
 		<dropLists>
 			<drop>
-				<item id="17527" min="3" max="9" chance="20" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17305" min="1" max="1" chance="5" /> <!-- Immortal Breastplate - Heavy Armor -->
-				<item id="17311" min="1" max="1" chance="5" /> <!-- Immortal Leather Armor - Light Armor -->
-				<item id="17316" min="1" max="1" chance="5" /> <!-- Immortal Tunic - Robe -->
+				<group chance="13.3275">
+					<item id="17316" min="1" max="1" chance="14.6341" /> <!-- Immortal Tunic - Robe -->
+					<item id="17311" min="1" max="1" chance="48.7805" /> <!-- Immortal Leather Armor - Light Armor -->
+					<item id="17305" min="1" max="1" chance="36.5854" /> <!-- Immortal Breastplate - Heavy Armor -->
+				</group>
+				<group chance="34.6572">
+					<item id="17526" min="1" max="1" chance="24.1935" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17526" min="1" max="1" chance="24.1935" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17527" min="3" max="9" chance="51.613" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" isDeathPenalty="true" />
 		<collision>
 			<radius normal="90" />
 			<height normal="190" />
@@ -4657,7 +4811,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="607779.179810726" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="59253.3143939394" magical="4325.62333970578" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.5" magical="2031.20184899846" />
+			<defence physical="3537.5" magical="2031.20184899846" evasion="-11" />
 			<attribute>
 				<attack type="WIND" value="280" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -4687,8 +4841,8 @@
 		<!-- TODO: Must be confirmed -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="25788" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25789" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25788" count="1" respawnTime="360" weightPoint="1" /> <!-- Lachikios -->
+				<npc id="25789" count="1" respawnTime="360" weightPoint="1" /> <!-- Lachikios -->
 			</minions>
 			<skill name="Skill01_ID" id="14100" level="3" />
 			<skill name="Skill04_ID" id="14105" level="3" />
@@ -4702,7 +4856,7 @@
 		<stats str="79" int="74" dex="42" wit="65" con="75" men="72">
 			<vitals hp="607779.179810726" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="59253.3143939394" magical="4325.62333970578" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.5" magical="2031.20184899846" />
+			<defence physical="3537.5" magical="2031.20184899846" evasion="-11" />
 			<attribute>
 				<attack type="WIND" value="280" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -4743,7 +4897,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="607779" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="42936.9452133851" magical="5052.96" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537" magical="2031" />
+			<defence physical="3537" magical="2031" evasion="-11" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 				<attack type="WIND" value="280" />
@@ -4791,7 +4945,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="607779" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="42936.9452133851" magical="5052.96" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537" magical="2031" />
+			<defence physical="3537" magical="2031" evasion="-11" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 				<attack type="WIND" value="280" />
@@ -4948,7 +5102,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1215559" hpRegen="8.5" mp="22800" mpRegen="30" />
 			<attack physical="42936.9452133851" magical="5052.96" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537" magical="2031" />
+			<defence physical="3537" magical="2031" evasion="-18" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 				<attack type="WIND" value="280" />
@@ -5001,7 +5155,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1215559.00881982" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="59253.0952745707" magical="3738.33353924072" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.28813559322" magical="2031.01982763" />
+			<defence physical="3537.28813559322" magical="2031.01982763" evasion="-18" />
 			<attribute>
 				<attack type="WIND" value="280" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -5045,7 +5199,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1215559.00881982" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="59252.9941287992" magical="3729.63140850406" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.43016759777" magical="2031.20901444924" />
+			<defence physical="3537.43016759777" magical="2031.20901444924" evasion="-18" />
 			<attribute>
 				<attack type="WIND" value="280" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -5091,7 +5245,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="1215559.00881982" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="59252.9941287992" magical="3729.63140850406" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3537.43016759777" magical="2031.20901444924" />
+			<defence physical="3537.43016759777" magical="2031.20901444924" evasion="-18" />
 			<attribute>
 				<attack type="WIND" value="280" />
 				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
@@ -5130,7 +5284,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62137.9828543055" magical="5802.89828311159" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="WATER" value="430" />
 				<defence fire="300" water="350" wind="350" earth="350" holy="350" dark="350" />
@@ -5161,71 +5315,77 @@
 				<clan>EMAMVIPY</clan>
 			</clanList>
 		</ai>
+		<status undying="false" isDeathPenalty="true" />
 		<dropLists>
 			<drop>
-				<item id="36513" min="2" max="5" chance="100" /> <!-- Elcyum Powder -->
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="3" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="3" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="3" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="3" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="3" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="3" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="3" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="3" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="3" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="3" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="3" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="3" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="3" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.2" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.2" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.2" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.2" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.2" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.2" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.2" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.2" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.2" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.2" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.2" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.2" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+				<group chance="5">
+					<item id="35307" min="1" max="1" chance="2.94" /> <!-- Seraph Helmet Ingredient -->
+					<item id="35308" min="1" max="1" chance="2.94" /> <!-- Seraph Breastplate Ingredient -->
+					<item id="35309" min="1" max="1" chance="2.94" /> <!-- Seraph Gaiter Ingredient -->
+					<item id="35310" min="1" max="1" chance="2.94" /> <!-- Seraph Gauntlet Ingredient -->
+					<item id="35311" min="1" max="1" chance="2.94" /> <!-- Seraph Boot Ingredient -->
+					<item id="35312" min="1" max="1" chance="2.94" /> <!-- Seraph Shield Ingredient -->
+					<item id="35313" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Helmet Ingredient -->
+					<item id="35314" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Armor Ingredient -->
+					<item id="35315" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Legging Ingredient -->
+					<item id="35316" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Glove Ingredient -->
+					<item id="35317" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Boot Ingredient -->
+					<item id="35318" min="1" max="1" chance="2.94" /> <!-- Seraph Circlet Ingredient -->
+					<item id="35319" min="1" max="1" chance="2.94" /> <!-- Seraph Tunic Ingredient -->
+					<item id="35320" min="1" max="1" chance="2.94" /> <!-- Seraph Stocking Ingredient -->
+					<item id="35321" min="1" max="1" chance="2.94" /> <!-- Seraph Glove Ingredient -->
+					<item id="35322" min="1" max="1" chance="2.94" /> <!-- Seraph Shoe Ingredient -->
+					<item id="35323" min="1" max="1" chance="2.94" /> <!-- Seraph Sigil Ingredient -->
+					<item id="35431" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Helmet (60%) -->
+					<item id="35432" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Breastplate (60%) -->
+					<item id="35433" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gaiters (60%) -->
+					<item id="35434" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gauntlets (60%) -->
+					<item id="35435" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Boots (60%) -->
+					<item id="35436" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Shield (60%) -->
+					<item id="35437" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Helmet (60%) -->
+					<item id="35438" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Armor (60%) -->
+					<item id="35439" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Leggings (60%) -->
+					<item id="35440" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Gloves (60%) -->
+					<item id="35441" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Boots (60%) -->
+					<item id="35442" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Circlet (60%) -->
+					<item id="35443" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Tunic (60%) -->
+					<item id="35444" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Stockings (60%) -->
+					<item id="35445" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gloves (60%) -->
+					<item id="35446" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Shoes (60%) -->
+					<item id="35447" min="1" max="1" chance="2.98" /> <!-- Recipe:  Seraph Sigil (60%) -->
+				</group>
+				<group chance="1">
+					<item id="38023" min="1" max="1" chance="5.88" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="5.88" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="5.88" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="5.88" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="5.88" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="5.88" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="5.88" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="5.88" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="5.88" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="5.88" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="5.88" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="5.92" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="43">
+					<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="36586" min="1" max="1" chance="80" /> <!-- Scroll: Modify Armor (R-grade) -->
+					<item id="36574" min="1" max="1" chance="20" /> <!-- Scroll: Modify Weapon (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
-		<status undying="false" isDeathPenalty="true" />
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
@@ -5246,7 +5406,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62883.2413026412" magical="5802.89828311159" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="4329.41176470588" magical="1810.09411420944" />
+			<defence physical="4329.41176470588" magical="1810.09411420944" evasion="-18" />
 			<attribute>
 				<attack type="FIRE" value="430" />
 				<defence fire="350" water="300" wind="350" earth="350" holy="350" dark="350" />
@@ -5280,65 +5440,71 @@
 		<status undying="false" isDeathPenalty="true" />
 		<dropLists>
 			<drop>
-				<item id="36513" min="4" max="10" chance="100" /> <!-- Elcyum Powder -->
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="1" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="1" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="1" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="1" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="1" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="1" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="1" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="1" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="1" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="1" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="1" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="1" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.2" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.2" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.2" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.2" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.2" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.2" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.2" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.2" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.2" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.2" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.2" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.2" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+				<group chance="10">
+					<item id="35307" min="1" max="1" chance="2.94" /> <!-- Seraph Helmet Ingredient -->
+					<item id="35308" min="1" max="1" chance="2.94" /> <!-- Seraph Breastplate Ingredient -->
+					<item id="35309" min="1" max="1" chance="2.94" /> <!-- Seraph Gaiter Ingredient -->
+					<item id="35310" min="1" max="1" chance="2.94" /> <!-- Seraph Gauntlet Ingredient -->
+					<item id="35311" min="1" max="1" chance="2.94" /> <!-- Seraph Boot Ingredient -->
+					<item id="35312" min="1" max="1" chance="2.94" /> <!-- Seraph Shield Ingredient -->
+					<item id="35313" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Helmet Ingredient -->
+					<item id="35314" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Armor Ingredient -->
+					<item id="35315" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Legging Ingredient -->
+					<item id="35316" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Glove Ingredient -->
+					<item id="35317" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Boot Ingredient -->
+					<item id="35318" min="1" max="1" chance="2.94" /> <!-- Seraph Circlet Ingredient -->
+					<item id="35319" min="1" max="1" chance="2.94" /> <!-- Seraph Tunic Ingredient -->
+					<item id="35320" min="1" max="1" chance="2.94" /> <!-- Seraph Stocking Ingredient -->
+					<item id="35321" min="1" max="1" chance="2.94" /> <!-- Seraph Glove Ingredient -->
+					<item id="35322" min="1" max="1" chance="2.94" /> <!-- Seraph Shoe Ingredient -->
+					<item id="35323" min="1" max="1" chance="2.94" /> <!-- Seraph Sigil Ingredient -->
+					<item id="35431" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Helmet (60%) -->
+					<item id="35432" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Breastplate (60%) -->
+					<item id="35433" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gaiters (60%) -->
+					<item id="35434" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gauntlets (60%) -->
+					<item id="35435" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Boots (60%) -->
+					<item id="35436" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Shield (60%) -->
+					<item id="35437" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Helmet (60%) -->
+					<item id="35438" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Armor (60%) -->
+					<item id="35439" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Leggings (60%) -->
+					<item id="35440" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Gloves (60%) -->
+					<item id="35441" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Boots (60%) -->
+					<item id="35442" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Circlet (60%) -->
+					<item id="35443" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Tunic (60%) -->
+					<item id="35444" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Stockings (60%) -->
+					<item id="35445" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gloves (60%) -->
+					<item id="35446" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Shoes (60%) -->
+					<item id="35447" min="1" max="1" chance="2.98" /> <!-- Recipe:  Seraph Sigil (60%) -->
+				</group>
+				<group chance="2">
+					<item id="38023" min="1" max="1" chance="5.88" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="5.88" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="5.88" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="5.88" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="5.88" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="5.88" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="5.88" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="5.88" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="5.88" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="5.88" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="5.88" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="5.92" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="86">
+					<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="36586" min="2" max="2" chance="80" /> <!-- Scroll: Modify Armor (R-grade) -->
+					<item id="36574" min="2" max="2" chance="20" /> <!-- Scroll: Modify Weapon (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>
@@ -5399,7 +5565,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="745704.325913482" hpRegen="8.5" mp="22800.1998001998" mpRegen="30" />
 			<attack physical="62137.9828543055" magical="5802.89828311159" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" critical="4" accuracy="5" />
-			<defence physical="3608.02139037433" magical="2081.60823134085" />
+			<defence physical="3608.02139037433" magical="2081.60823134085" evasion="-18" />
 			<attribute>
 				<attack type="DARK" value="430" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
@@ -5433,65 +5599,71 @@
 		<status undying="false" isDeathPenalty="true" />
 		<dropLists>
 			<drop>
-				<item id="36513" min="4" max="10" chance="100" /> <!-- Elcyum Powder -->
-				<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35322" min="1" max="1" chance="0.5" /> <!-- Seraph Shoe Ingredient -->
-				<item id="35318" min="1" max="1" chance="0.5" /> <!-- Seraph Circlet Ingredient -->
-				<item id="35308" min="1" max="1" chance="0.5" /> <!-- Seraph Breastplate Ingredient -->
-				<item id="35313" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Helmet Ingredient -->
-				<item id="35314" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="35315" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35316" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Glove Ingredient -->
-				<item id="35317" min="1" max="1" chance="0.5" /> <!-- Seraph Leather Boot Ingredient -->
-				<item id="35309" min="1" max="1" chance="0.5" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35321" min="1" max="1" chance="0.5" /> <!-- Seraph Glove Ingredient -->
-				<item id="35310" min="1" max="1" chance="0.5" /> <!-- Seraph Gauntlet Ingredient -->
-				<item id="35311" min="1" max="1" chance="0.5" /> <!-- Seraph Boot Ingredient -->
-				<item id="35323" min="1" max="1" chance="0.5" /> <!-- Seraph Sigil Ingredient -->
-				<item id="35319" min="1" max="1" chance="0.5" /> <!-- Seraph Tunic Ingredient -->
-				<item id="35307" min="1" max="1" chance="0.5" /> <!-- Seraph Helmet Ingredient -->
-				<item id="35320" min="1" max="1" chance="0.5" /> <!-- Seraph Stocking Ingredient -->
-				<item id="35312" min="1" max="1" chance="0.5" /> <!-- Seraph Shield Ingredient -->
-				<item id="35446" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shoes (60%) -->
-				<item id="35442" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Circlet (60%) -->
-				<item id="35432" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Breastplate (60%) -->
-				<item id="35438" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35439" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35440" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Gloves (60%) -->
-				<item id="35441" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Boots (60%) -->
-				<item id="35437" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Leather Helmet (60%) -->
-				<item id="35433" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="35445" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gloves (60%) -->
-				<item id="35434" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Gauntlets (60%) -->
-				<item id="35435" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Boots (60%) -->
-				<item id="35447" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Sigil (60%) -->
-				<item id="35443" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Tunic (60%) -->
-				<item id="35431" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Helmet (60%) -->
-				<item id="35444" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Stockings (60%) -->
-				<item id="35436" min="1" max="1" chance="0.5" /> <!-- Recipe: Seraph Shield (60%) -->
-				<item id="38038" min="1" max="1" chance="0.2" /> <!-- Seraph Shoes Crafting Pack - Robe -->
-				<item id="38034" min="1" max="1" chance="0.2" /> <!-- Seraph Circlet Crafting Pack - Robe -->
-				<item id="38024" min="1" max="1" chance="0.2" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
-				<item id="38031" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
-				<item id="38032" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
-				<item id="38033" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
-				<item id="38030" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
-				<item id="38029" min="1" max="1" chance="0.2" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
-				<item id="38025" min="1" max="1" chance="0.2" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
-				<item id="38037" min="1" max="1" chance="0.2" /> <!-- Seraph Gloves Crafting Pack - Robe -->
-				<item id="38026" min="1" max="1" chance="0.2" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
-				<item id="38027" min="1" max="1" chance="0.2" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
-				<item id="38039" min="1" max="1" chance="0.2" /> <!-- Seraph Sigil Crafting Pack - Robe -->
-				<item id="38035" min="1" max="1" chance="0.2" /> <!-- Seraph Tunic Crafting Pack - Robe -->
-				<item id="38023" min="1" max="1" chance="0.2" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
-				<item id="38036" min="1" max="1" chance="0.2" /> <!-- Seraph Stockings Crafting Pack - Robe -->
-				<item id="38028" min="1" max="1" chance="0.2" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+				<group chance="10">
+					<item id="35307" min="1" max="1" chance="2.94" /> <!-- Seraph Helmet Ingredient -->
+					<item id="35308" min="1" max="1" chance="2.94" /> <!-- Seraph Breastplate Ingredient -->
+					<item id="35309" min="1" max="1" chance="2.94" /> <!-- Seraph Gaiter Ingredient -->
+					<item id="35310" min="1" max="1" chance="2.94" /> <!-- Seraph Gauntlet Ingredient -->
+					<item id="35311" min="1" max="1" chance="2.94" /> <!-- Seraph Boot Ingredient -->
+					<item id="35312" min="1" max="1" chance="2.94" /> <!-- Seraph Shield Ingredient -->
+					<item id="35313" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Helmet Ingredient -->
+					<item id="35314" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Armor Ingredient -->
+					<item id="35315" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Legging Ingredient -->
+					<item id="35316" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Glove Ingredient -->
+					<item id="35317" min="1" max="1" chance="2.94" /> <!-- Seraph Leather Boot Ingredient -->
+					<item id="35318" min="1" max="1" chance="2.94" /> <!-- Seraph Circlet Ingredient -->
+					<item id="35319" min="1" max="1" chance="2.94" /> <!-- Seraph Tunic Ingredient -->
+					<item id="35320" min="1" max="1" chance="2.94" /> <!-- Seraph Stocking Ingredient -->
+					<item id="35321" min="1" max="1" chance="2.94" /> <!-- Seraph Glove Ingredient -->
+					<item id="35322" min="1" max="1" chance="2.94" /> <!-- Seraph Shoe Ingredient -->
+					<item id="35323" min="1" max="1" chance="2.94" /> <!-- Seraph Sigil Ingredient -->
+					<item id="35431" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Helmet (60%) -->
+					<item id="35432" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Breastplate (60%) -->
+					<item id="35433" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gaiters (60%) -->
+					<item id="35434" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gauntlets (60%) -->
+					<item id="35435" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Boots (60%) -->
+					<item id="35436" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Shield (60%) -->
+					<item id="35437" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Helmet (60%) -->
+					<item id="35438" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Armor (60%) -->
+					<item id="35439" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Leggings (60%) -->
+					<item id="35440" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Gloves (60%) -->
+					<item id="35441" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Leather Boots (60%) -->
+					<item id="35442" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Circlet (60%) -->
+					<item id="35443" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Tunic (60%) -->
+					<item id="35444" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Stockings (60%) -->
+					<item id="35445" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Gloves (60%) -->
+					<item id="35446" min="1" max="1" chance="2.94" /> <!-- Recipe:  Seraph Shoes (60%) -->
+					<item id="35447" min="1" max="1" chance="2.98" /> <!-- Recipe:  Seraph Sigil (60%) -->
+				</group>
+				<group chance="2">
+					<item id="38023" min="1" max="1" chance="5.88" /> <!-- Seraph Helmet Crafting Pack - Heavy Armor -->
+					<item id="38024" min="1" max="1" chance="5.88" /> <!-- Seraph Breastplate Crafting Pack - Heavy Armor -->
+					<item id="38025" min="1" max="1" chance="5.88" /> <!-- Seraph Gaiters Crafting Pack - Heavy Armor -->
+					<item id="38026" min="1" max="1" chance="5.88" /> <!-- Seraph Gauntlets Crafting Pack - Heavy Armor -->
+					<item id="38027" min="1" max="1" chance="5.88" /> <!-- Seraph Boots Crafting Pack - Heavy Armor -->
+					<item id="38028" min="1" max="1" chance="5.88" /> <!-- Seraph Shield Crafting Pack - Heavy Armor -->
+					<item id="38029" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Helmet Crafting Pack - Light Armor -->
+					<item id="38030" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Armor Crafting Pack - Light Armor -->
+					<item id="38031" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Leggings Crafting Pack - Light Armor -->
+					<item id="38032" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Gloves Crafting Pack - Light Armor -->
+					<item id="38033" min="1" max="1" chance="5.88" /> <!-- Seraph Leather Boots Crafting Pack - Light Armor -->
+					<item id="38034" min="1" max="1" chance="5.88" /> <!-- Seraph Circlet Crafting Pack - Robe -->
+					<item id="38035" min="1" max="1" chance="5.88" /> <!-- Seraph Tunic Crafting Pack - Robe -->
+					<item id="38036" min="1" max="1" chance="5.88" /> <!-- Seraph Stockings Crafting Pack - Robe -->
+					<item id="38037" min="1" max="1" chance="5.88" /> <!-- Seraph Gloves Crafting Pack - Robe -->
+					<item id="38038" min="1" max="1" chance="5.88" /> <!-- Seraph Shoes Crafting Pack - Robe -->
+					<item id="38039" min="1" max="1" chance="5.92" /> <!-- Seraph Sigil Crafting Pack - Robe -->
+				</group>
+				<group chance="86">
+					<item id="17527" min="1" max="1" chance="80" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="17526" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="100">
+					<item id="36586" min="2" max="2" chance="80" /> <!-- Scroll: Modify Armor (R-grade) -->
+					<item id="36574" min="2" max="2" chance="20" /> <!-- Scroll: Modify Weapon (R-grade) -->
+				</group>
 			</drop>
 			<lucky>
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 				<item id="39629" min="2" max="2" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
 			</lucky>
 		</dropLists>

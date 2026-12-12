@@ -24,9 +24,9 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -97,6 +97,11 @@ public class Q00779_UtilizeTheDarknessSeedOfDestruction extends Quest
 			}
 			case "32526-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -109,7 +114,7 @@ public class Q00779_UtilizeTheDarknessSeedOfDestruction extends Quest
 					giveItems(player, TIATS_CHARM, (int) (itemCount / 5));
 				}
 				
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -129,7 +134,7 @@ public class Q00779_UtilizeTheDarknessSeedOfDestruction extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					break;
 				}
 				
@@ -181,7 +186,7 @@ public class Q00779_UtilizeTheDarknessSeedOfDestruction extends Quest
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 			
-			if ((getQuestItemsCount(player, TIATS_TOTEM) == 50))
+			if ((getQuestItemsCount(player, TIATS_TOTEM) >= 50))
 			{
 				qs.setCond(2, true);
 			}

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00021_HiddenTruth;
 
@@ -21,19 +25,19 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 import quests.Q00022_TragedyInVonHellmannForest.Q00022_TragedyInVonHellmannForest;
 
 /**
  * Hidden Truth (21)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00021_HiddenTruth extends Quest
 {
@@ -59,10 +63,12 @@ public class Q00021_HiddenTruth extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 63;
 	private static final String PAGE_ROUTE_NAME = "rune_ghost1b";
+	private static final String GUIDE_COUNT_VAR = "GUIDE_COUNT";
+	private static final String ARRIVED_VAR = "ARRIVED";
+	private static final int MAX_GUIDES = 20;
+	private static final int MAX_PAGES = 5;
 	private static int PAGE_COUNT = 0;
 	private static boolean GHOST_SPAWNED = false;
-	private boolean PAGE_SPAWNED = false;
-	private boolean MOVE_ENDED = false;
 	
 	public Q00021_HiddenTruth()
 	{
@@ -106,7 +112,7 @@ public class Q00021_HiddenTruth extends Quest
 				}
 				case "31328-05.html":
 				{
-					if (qs.isCond(7))
+					if (qs.isCond(7) && hasQuestItems(player, CROSS_OF_EINHASAD))
 					{
 						giveItems(player, CROSS_OF_EINHASAD2, 1);
 						addExpAndSp(player, 131228, 11978);
@@ -117,7 +123,7 @@ public class Q00021_HiddenTruth extends Quest
 				}
 				case "31522-02.htm":
 				{
-					if (player.getLevel() < MIN_LEVEL)
+					if ((player.getLevel() < MIN_LEVEL) || !qs.isCreated())
 					{
 						htmltext = "31522-03.htm";
 					}
@@ -130,33 +136,34 @@ public class Q00021_HiddenTruth extends Quest
 				}
 				case "31523-03.html":
 				{
-					if (GHOST_SPAWNED)
+					// Retail only conjures the ghost while the tombstone branch is still live.
+					if (qs.getCond() < 4)
 					{
-						htmltext = "31523-04.html";
-						playSound(player, QuestSound.SKILLSOUND_HORROR_2);
-					}
-					else
-					{
-						final Npc ghost = addSpawn(GHOST_OF_VON_HELLMAN, GHOST_LOC, false, 0);
-						ghost.broadcastPacket(new NpcSay(ghost.getObjectId(), ChatType.GENERAL, ghost.getId(), "Who awoke me?"));
-						GHOST_SPAWNED = true;
-						startQuestTimer("DESPAWN_GHOST", 1000 * 300, ghost, player);
-						qs.setCond(2);
-						playSound(player, QuestSound.SKILLSOUND_HORROR_2);
-						htmltext = event;
+						if (GHOST_SPAWNED)
+						{
+							htmltext = "31523-04.html";
+							playSound(player, QuestSound.SKILLSOUND_HORROR_2);
+						}
+						else
+						{
+							final Npc ghost = addSpawn(GHOST_OF_VON_HELLMAN, GHOST_LOC, false, 0);
+							ghost.broadcastPacket(new NpcSay(ghost.getObjectId(), ChatType.GENERAL, ghost.getId(), "Who awoke me?"));
+							GHOST_SPAWNED = true;
+							startScriptTimer("DESPAWN_GHOST", 1000 * 300, ghost);
+							qs.setCond(2);
+							playSound(player, QuestSound.SKILLSOUND_HORROR_2);
+							htmltext = event;
+						}
 					}
 					break;
 				}
 				case "31524-06.html":
 				{
-					if (PAGE_COUNT < 5)
+					if (PAGE_COUNT <= MAX_PAGES)
 					{
-						final Npc page = addSpawn(GHOST_OF_VON_HELLMANS_PAGE, PAGE_LOC, false, 0);
-						page.setScriptValue(player.getObjectId());
-						page.broadcastPacket(new NpcSay(page.getObjectId(), ChatType.NPC_GENERAL, page.getId(), "My master has instructed me to be your guide, " + player.getName() + "."));
-						WalkingManager.getInstance().startMoving(page, PAGE_ROUTE_NAME);
-						PAGE_COUNT++;
+						spawnGuide(player, qs);
 						qs.setCond(3);
+						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						htmltext = event;
 					}
 					else
@@ -179,13 +186,13 @@ public class Q00021_HiddenTruth extends Quest
 				}
 				case "31526-08.html":
 				{
-					if (!qs.isCond(5))
+					if (qs.isCond(4))
 					{
 						playSound(player, QuestSound.AMDSOUND_ED_CHIMES);
 						qs.setCond(5);
 						htmltext = event;
 					}
-					else
+					else if (qs.isCond(5))
 					{
 						htmltext = "31526-09.html";
 					}
@@ -198,22 +205,36 @@ public class Q00021_HiddenTruth extends Quest
 					htmltext = event;
 					break;
 				}
-				case "DESPAWN_GHOST":
-				{
-					GHOST_SPAWNED = false;
-					npc.deleteMe();
-					break;
-				}
-				case "DESPAWN":
-				{
-					PAGE_COUNT--;
-					npc.deleteMe();
-					break;
-				}
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DESPAWN_GHOST":
+			{
+				GHOST_SPAWNED = false;
+				npc.deleteMe();
+				return;
+			}
+			case "DESPAWN":
+			{
+				PAGE_COUNT--;
+				cancelScriptTimer("SAY_GUIDE", npc);
+				npc.deleteMe();
+				return;
+			}
+			case "SAY_GUIDE":
+			{
+				sayGuide(npc);
+				return;
+			}
+		}
 	}
 	
 	@Override
@@ -247,7 +268,10 @@ public class Q00021_HiddenTruth extends Quest
 			}
 			case TOMBSTONE:
 			{
-				htmltext = "31523-01.html";
+				if (qs.isStarted() && (qs.getCond() < 4))
+				{
+					htmltext = "31523-01.html";
+				}
 				break;
 			}
 			case GHOST_OF_VON_HELLMAN:
@@ -261,25 +285,22 @@ public class Q00021_HiddenTruth extends Quest
 					}
 					case 3:
 					{
-						if (PAGE_SPAWNED)
+						// After enough guides the ghost stops sending them and points the way himself.
+						if (qs.getInt(GUIDE_COUNT_VAR) > MAX_GUIDES)
 						{
+							qs.setCond(4);
+							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							htmltext = "31524-07b.html";
+						}
+						else if (PAGE_COUNT <= MAX_PAGES)
+						{
+							spawnGuide(player, qs);
+							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							htmltext = "31524-07.html";
 						}
 						else
 						{
-							if (PAGE_COUNT < 5)
-							{
-								final Npc page = addSpawn(GHOST_OF_VON_HELLMANS_PAGE, PAGE_LOC, true, 0);
-								PAGE_COUNT++;
-								PAGE_SPAWNED = true;
-								page.setScriptValue(player.getObjectId());
-								WalkingManager.getInstance().startMoving(page, PAGE_ROUTE_NAME);
-								htmltext = "31524-07.html";
-							}
-							else
-							{
-								htmltext = "31524-07a.html";
-							}
+							htmltext = "31524-07a.html";
 						}
 						break;
 					}
@@ -295,10 +316,10 @@ public class Q00021_HiddenTruth extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					if (MOVE_ENDED)
+					if (npc.getVariables().getBoolean(ARRIVED_VAR, false))
 					{
 						htmltext = "31525-02.html";
-						startQuestTimer("DESPAWN", 3000, npc, player);
+						startScriptTimer("DESPAWN", 3000, npc);
 					}
 					else
 					{
@@ -341,12 +362,14 @@ public class Q00021_HiddenTruth extends Quest
 				if (hasQuestItems(player, CROSS_OF_EINHASAD) && qs.isCond(6))
 				{
 					qs.set("AGRIPEL", "1");
-					if ((qs.getInt("AGRIPEL") == 1) && (qs.getInt("DOMINIC") == 1) && (qs.getInt("BENEDICT") == 1))
+					final int dominic = qs.getInt("DOMINIC");
+					final int benedict = qs.getInt("BENEDICT");
+					if ((qs.getInt("AGRIPEL") == 1) && (dominic == 1) && (benedict == 1))
 					{
 						htmltext = "31348-03.html";
 						qs.setCond(7);
 					}
-					else if ((qs.getInt("DOMINIC") == 1) || (qs.getInt("BENEDICT") == 1))
+					else if ((dominic == 1) || (benedict == 1))
 					{
 						htmltext = "31348-02.html";
 					}
@@ -367,12 +390,15 @@ public class Q00021_HiddenTruth extends Quest
 				if (hasQuestItems(player, CROSS_OF_EINHASAD) && qs.isCond(6))
 				{
 					qs.set("BENEDICT", "1");
-					if ((qs.getInt("AGRIPEL") == 1) && (qs.getInt("DOMINIC") == 1) && (qs.getInt("BENEDICT") == 1))
+					
+					final int agripel = qs.getInt("AGRIPEL");
+					final int dominic = qs.getInt("DOMINIC");
+					if ((agripel == 1) && (dominic == 1) && (qs.getInt("BENEDICT") == 1))
 					{
 						htmltext = "31349-03.html";
 						qs.setCond(7);
 					}
-					else if ((qs.getInt("AGRIPEL") == 1) || (qs.getInt("DOMINIC") == 1))
+					else if ((agripel == 1) || (dominic == 1))
 					{
 						htmltext = "31349-02.html";
 					}
@@ -392,12 +418,15 @@ public class Q00021_HiddenTruth extends Quest
 				if (hasQuestItems(player, CROSS_OF_EINHASAD) && qs.isCond(6))
 				{
 					qs.set("DOMINIC", "1");
-					if ((qs.getInt("AGRIPEL") == 1) && (qs.getInt("DOMINIC") == 1) && (qs.getInt("BENEDICT") == 1))
+					
+					final int agripel = qs.getInt("AGRIPEL");
+					final int benedict = qs.getInt("BENEDICT");
+					if ((agripel == 1) && (qs.getInt("DOMINIC") == 1) && (benedict == 1))
 					{
 						htmltext = "31350-03.html";
 						qs.setCond(7);
 					}
-					else if ((qs.getInt("AGRIPEL") == 1) || (qs.getInt("BENEDICT") == 1))
+					else if ((agripel == 1) || (benedict == 1))
 					{
 						htmltext = "31350-02.html";
 					}
@@ -445,11 +474,37 @@ public class Q00021_HiddenTruth extends Quest
 	@Override
 	public void onRouteFinished(Npc npc)
 	{
-		final QuestState qs = World.getPlayer(npc.getScriptValue()).getQuestState(getName());
-		if (qs != null)
+		npc.getVariables().set(ARRIVED_VAR, true);
+		startScriptTimer("DESPAWN", 15000, npc);
+	}
+	
+	private void spawnGuide(Player player, QuestState qs)
+	{
+		final Npc page = addSpawn(GHOST_OF_VON_HELLMANS_PAGE, PAGE_LOC, false, 0);
+		page.setScriptValue(player.getObjectId());
+		
+		WalkingTaskManager.getInstance().startMoving(page, PAGE_ROUTE_NAME);
+		startScriptTimer("SAY_GUIDE", 500, page);
+		startScriptTimer("DESPAWN", 1000 * 120, page);
+		
+		PAGE_COUNT++;
+		qs.set(GUIDE_COUNT_VAR, qs.getInt(GUIDE_COUNT_VAR) + 1);
+	}
+	
+	private void sayGuide(Npc npc)
+	{
+		final Player owner = World.getPlayer(npc.getScriptValue());
+		if (owner != null)
 		{
-			startQuestTimer("DESPAWN", 15000, npc, null);
-			MOVE_ENDED = true;
+			String message = "My master has instructed me to be your guide, " + owner.getName() + ".";
+			if (npc.getVariables().getBoolean(ARRIVED_VAR, false))
+			{
+				message = "Please check this bookcase, " + owner.getName() + ".";
+			}
+			
+			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), message));
 		}
+		
+		startScriptTimer("SAY_GUIDE", 9000, npc);
 	}
 }

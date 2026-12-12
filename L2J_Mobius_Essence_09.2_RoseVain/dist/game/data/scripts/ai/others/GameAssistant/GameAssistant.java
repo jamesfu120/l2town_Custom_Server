@@ -41,12 +41,13 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPremiumManagerShowHtml;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.PackageToList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
+import org.l2jmobius.gameserver.network.serverpackets.augmentation.ExShowVariationCancelWindow;
 import org.l2jmobius.gameserver.network.serverpackets.ensoul.ExShowEnsoulExtractionWindow;
 import org.l2jmobius.gameserver.network.serverpackets.ensoul.ExShowEnsoulWindow;
-import org.l2jmobius.gameserver.network.serverpackets.variation.ExShowVariationCancelWindow;
 
 /**
- * Dimensional Merchant AI.
+ * This class handles the artificial intelligence for the Dimensional Merchant.<br>
+ * It manages interactions related to various game services and items.
  * @author Mobius, QuangNguyen, Manax
  */
 public class GameAssistant extends Script
@@ -101,6 +102,10 @@ public class GameAssistant extends Script
 	// Others
 	private static final String COMMAND_BYPASS = "Script GameAssistant ";
 	
+	/**
+	 * Private constructor for the {@code GameAssistant} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private GameAssistant()
 	{
 		addStartNpc(MERCHANT);
@@ -108,6 +113,14 @@ public class GameAssistant extends Script
 		addTalkId(MERCHANT);
 	}
 	
+	/**
+	 * Handles various events triggered by the Game Assistant NPC.<br>
+	 * It processes requests for items, minions, and warehouse actions.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -1726,6 +1739,13 @@ public class GameAssistant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -1733,6 +1753,12 @@ public class GameAssistant extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the event when a player uses a bypass command.<br>
+	 * This method checks if the command starts with {@code COMMAND_BYPASS}.<br>
+	 * If it does, it triggers the corresponding event for that player.
+	 * @param event The {@code OnPlayerBypass} event containing the player and command.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -1744,6 +1770,11 @@ public class GameAssistant extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GameAssistant} class.<br>
+	 * It initializes a new instance of the {@code GameAssistant} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GameAssistant();

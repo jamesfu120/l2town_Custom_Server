@@ -23,17 +23,22 @@ package org.l2jmobius.log;
 import java.util.logging.LogManager;
 
 /**
- * Specialized {@link LogManager} class.<br>
- * Prevents log devices to close before shutdown sequence so the shutdown sequence can make logging.
+ * LogManager that defers handler shutdown so logs are still recorded during server shutdown.
  */
 public class ServerLogManager extends LogManager
 {
+	/**
+	 * No-op override that prevents log handlers from closing before shutdown completes.
+	 */
 	@Override
 	public void reset()
 	{
 		// Do nothing.
 	}
 	
+	/**
+	 * Performs the actual reset by delegating to the superclass.
+	 */
 	public void doReset()
 	{
 		super.reset();

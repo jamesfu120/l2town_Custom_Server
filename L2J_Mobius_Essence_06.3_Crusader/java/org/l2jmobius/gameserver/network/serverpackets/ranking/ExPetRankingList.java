@@ -26,11 +26,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RankingCategory;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RankingScope;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
@@ -38,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet is sent to the client to display a list of rankings for ExPets.<br>
+ * It contains data retrieved from the {@code RankManager} based on specific categories and scopes.
  * @author Mobius
  */
 public class ExPetRankingList extends ServerPacket
@@ -50,6 +54,15 @@ public class ExPetRankingList extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new ranking list packet for extra pets.<br>
+	 * This constructor initializes the data needed to send rankings to a player.
+	 * @param player The {@code Player} who will receive this packet.
+	 * @param season The current ranking season number.
+	 * @param tabId The specific UI tab identifier for the ranking.
+	 * @param type The category or type of pet being ranked.
+	 * @param petItemObjectId The unique object ID for the pet item.
+	 */
 	public ExPetRankingList(Player player, int season, int tabId, int type, int petItemObjectId)
 	{
 		_player = player;
@@ -88,6 +101,14 @@ public class ExPetRankingList extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Writes the filtered ranking data into the provided buffer.<br>
+	 * This method selects data based on the specified category and scope.<br>
+	 * It handles filtering for server, race, clan, and friend categories.
+	 * @param buffer The {@code WriteBuffer} to write the data into.
+	 * @param category The {@code RankingCategory} used to determine the filter type.
+	 * @param scope The {@code RankingScope} used to define the visibility of the data.
+	 */
 	private void writeFilteredRankingData(WriteBuffer buffer, RankingCategory category, RankingScope scope)
 	{
 		switch (category)
@@ -104,18 +125,29 @@ public class ExPetRankingList extends ServerPacket
 			}
 			case CLAN:
 			{
-				writeScopeData(buffer, scope, _player.getClan() == null ? Collections.emptyList() : _playerList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(_player.getClan().getName())).toList(), _player.getClan() == null ? Collections.emptyList() : _snapshotList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(_player.getClan().getName())).toList());
+				final Clan playerClan = _player.getClan();
+				writeScopeData(buffer, scope, playerClan == null ? Collections.emptyList() : _playerList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(playerClan.getName())).toList(), playerClan == null ? Collections.emptyList() : _snapshotList.entrySet().stream().filter(it -> it.getValue().getString("clanName").equals(playerClan.getName())).toList());
 				break;
 			}
 			case FRIEND:
 			{
 				// Pet rows store the owner as "ownerId"; reading "charId" threw and the tab never filled.
-				writeScopeData(buffer, scope, _playerList.entrySet().stream().filter(it -> _player.getFriendList().contains(it.getValue().getInt("ownerId"))).toList(), _snapshotList.entrySet().stream().filter(it -> _player.getFriendList().contains(it.getValue().getInt("ownerId"))).toList());
+				final Set<Integer> friendList = _player.getFriends().getIds();
+				writeScopeData(buffer, scope, _playerList.entrySet().stream().filter(it -> friendList.contains(it.getValue().getInt("ownerId"))).toList(), _snapshotList.entrySet().stream().filter(it -> friendList.contains(it.getValue().getInt("ownerId"))).toList());
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Writes the ranking data to the provided {@code WriteBuffer}.<br>
+	 * It filters and sorts the list based on the specified {@code RankingScope}.<br>
+	 * The method handles different display limits like top ranks or a self-centered view.
+	 * @param buffer The buffer used to write the packet data.
+	 * @param scope The ranking scope determining which entries are included.
+	 * @param list The full list of ranking entries.
+	 * @param snapshot A secondary list of snapshots for comparison.
+	 */
 	private void writeScopeData(WriteBuffer buffer, RankingScope scope, List<Entry<Integer, StatSet>> list, List<Entry<Integer, StatSet>> snapshot)
 	{
 		// SELF centres on the requested pet (else the player's first); "charId" is not in pet rows, so it was always empty.
@@ -147,6 +179,7 @@ public class ExPetRankingList extends ServerPacket
 			default:
 			{
 				limited = Collections.emptyList();
+				break;
 			}
 		}
 		

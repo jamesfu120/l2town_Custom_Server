@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculu
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * Handles the client request to summon an exceptional homunculus.<br>
+ * This packet triggers the summoning process based on the player's available data.
  * @author Mobius
  */
 public class RequestExHomunculusSummon extends ClientPacket

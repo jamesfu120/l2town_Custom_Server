@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
 
 /**
+ * Handles the client response for a party loot modification request.<br>
+ * This packet confirms whether the player accepts or rejects changes to shared loot settings.
  * @author JIV
  */
 public class AnswerPartyLootModification extends ClientPacket

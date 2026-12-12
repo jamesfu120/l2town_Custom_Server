@@ -31,11 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
 
 /**
- * This class handles following admin commands:
- * <ul>
- * <li>gmshop = shows menu</li>
- * <li>buy id = shows shop with respective id</li>
- * </ul>
+ * This class handles administrative commands for the game shop.<br>
+ * It allows users to view the general shop menu using {@code gmshop}.<br>
+ * It also enables viewing specific shops by providing a {@code buy id} command.
  */
 public class AdminShop implements IAdminCommandHandler
 {
@@ -49,6 +47,13 @@ public class AdminShop implements IAdminCommandHandler
 		"admin_exc_multisell"
 	};
 	
+	/**
+	 * Processes admin commands related to shop management.<br>
+	 * This method checks the {@code command} string and executes the corresponding action for the {@code activeChar}.
+	 * @param command The raw command string sent by the player.
+	 * @param activeChar The {@code Player} instance who executed the command.
+	 * @return Always returns {@code true} to indicate the command was handled.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -95,12 +100,25 @@ public class AdminShop implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes a request to open a specific shop for an admin.<br>
+	 * It parses the {@code command} string into an integer ID.<br>
+	 * If the list exists, it sends the shop data to the {@code activeChar}.<br>
+	 * Otherwise, it sends a failure packet and logs a warning.
+	 * @param activeChar The {@code Player} who sent the request.
+	 * @param command The string ID of the shop to open.
+	 */
 	private void handleBuyRequest(Player activeChar, String command)
 	{
 		int val = -1;

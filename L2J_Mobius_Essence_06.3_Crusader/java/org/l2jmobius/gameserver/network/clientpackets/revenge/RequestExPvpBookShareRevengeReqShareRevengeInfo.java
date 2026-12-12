@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This packet is sent by the client to request sharing revenge information.<br>
+ * It allows players to share their {@code Revenge} data with others.
  * @author Mobius
  */
 public class RequestExPvpBookShareRevengeReqShareRevengeInfo extends ClientPacket

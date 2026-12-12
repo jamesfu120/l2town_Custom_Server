@@ -1820,7 +1820,7 @@
 			<height normal="30.5" />
 		</collision>
 	</npc>
-	<npc id="32350" level="84" type="Folk" name="Sandstorm">
+	<npc id="32350" level="84" type="Monster" name="Sandstorm">
 		<!-- Confirmed CT2.5 -->
 		<race>ETC</race>
 		<sex>ETC</sex>
@@ -1837,7 +1837,7 @@
 				<run ground="220" />
 			</speed>
 		</stats>
-		<status attackable="false" />
+		<status attackable="false" undying="true" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 			<skill id="4390" level="1" /> <!-- NPC Abnormal Immunity -->
@@ -2131,7 +2131,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="32358" level="70" type="QuestGuard" name="Native Prisoner">
+	<npc id="32358" level="70" type="FriendlyNpc" name="Native Prisoner">
 		<!-- Confirmed CT2.5 -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>

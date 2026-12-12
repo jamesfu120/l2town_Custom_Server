@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Scent of Death (319)
+ */
 public class Q00319_ScentOfDeath extends Quest
 {
 	// Item
@@ -51,7 +54,7 @@ public class Q00319_ScentOfDeath extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30138-04.htm"))
+		if (event.equals("30138-04.htm") && st.isCreated() && (player.getLevel() >= 11))
 		{
 			st.startQuest();
 		}

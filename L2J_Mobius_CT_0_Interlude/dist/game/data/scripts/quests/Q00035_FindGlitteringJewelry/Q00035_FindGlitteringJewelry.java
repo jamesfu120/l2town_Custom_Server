@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00037_MakeFormalWear.Q00037_MakeFormalWear;
 
+/**
+ * Find Glittering Jewelry (35)
+ */
 public class Q00035_FindGlitteringJewelry extends Quest
 {
 	// NPCs
@@ -67,22 +70,42 @@ public class Q00035_FindGlitteringJewelry extends Quest
 		{
 			case "30091-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30879-1.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30091-3.htm":
 			{
+				if (!st.isCond(3) || (getQuestItemsCount(player, ROUGH_JEWEL) < 10))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, ROUGH_JEWEL, 10);
 				break;
 			}
 			case "30091-5.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, ORIHARUKON) >= 5) && (getQuestItemsCount(player, SILVER_NUGGET) >= 500) && (getQuestItemsCount(player, THONS) >= 150))
 				{
 					takeItems(player, ORIHARUKON, 5);

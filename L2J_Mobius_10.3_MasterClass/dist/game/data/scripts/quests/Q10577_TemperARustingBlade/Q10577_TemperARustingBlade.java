@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerAugment;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 
@@ -37,7 +37,7 @@ import quests.Q10566_BestChoice.Q10566_BestChoice;
 /**
  * Temper a Rusting Blade (10577)
  * @URL https://l2wiki.com/Temper_a_Rusting_Blade
- * @author NightBR
+ * @author NightBR, Mobius
  * @html by Werum
  */
 public class Q10577_TemperARustingBlade extends Quest
@@ -90,6 +90,11 @@ public class Q10577_TemperARustingBlade extends Quest
 			}
 			case "30677-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -103,6 +108,11 @@ public class Q10577_TemperARustingBlade extends Quest
 			}
 			case "30677-06.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				// show Service/Help/Augmentation page
 				player.sendPacket(new ExTutorialShowId(39));
 				giveItems(player, AUGMENTATION_PRACTICE_STORMBRINGER, 1);
@@ -114,9 +124,19 @@ public class Q10577_TemperARustingBlade extends Quest
 			}
 			case "30677-08.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, XP, SP);
 				giveItems(player, CERTIFICATE_FROM_FLUTTER, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				htmltext = event;
 				break;
 			}

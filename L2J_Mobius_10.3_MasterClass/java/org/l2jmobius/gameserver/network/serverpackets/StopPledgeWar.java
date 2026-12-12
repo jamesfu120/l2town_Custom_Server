@@ -24,11 +24,21 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to stop a pledge war.<br>
+ * It is used to synchronize the end of a war state between the server and the player.
+ */
 public class StopPledgeWar extends ServerPacket
 {
 	private final String _pledgeName;
 	private final String _playerName;
 	
+	/**
+	 * This constructor initializes a new {@code StopPledgeWar} packet.<br>
+	 * It sets the name of the pledge and the character involved in the action.
+	 * @param pledge The name of the pledge to stop.
+	 * @param charName The name of the character associated with the action.
+	 */
 	public StopPledgeWar(String pledge, String charName)
 	{
 		_pledgeName = pledge;

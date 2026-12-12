@@ -111,6 +111,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="BLESS_ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70810" name="Blessed Scroll: Enchant Armor (A-grade)" additionalName="Event" type="EtcItem">
 		<!-- P. Def. +1 for A-grade armor and accessories. Increases by 3 starting from +4. For one-piece armor, it can safely be enchanted up to +4. HP gradually increases with each enchant level starting from +4. If enchanting fails, the item will not be crystallized but the enchant value will be reset to 0. -->
@@ -122,6 +125,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70811" name="Red Cat's Eye" additionalName="Lv. 1" type="Armor">
 		<!-- P. Critical Damage +2% when equipped. Effects of two identical jewels do not stack, the higher-level jewel takes precedence. -->
@@ -981,6 +987,8 @@
 		<set name="material" val="PAPER" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM_DOWN" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70886" name="Scroll: Enchant Cloak - Legendary" type="EtcItem">
 		<!-- Enchant scroll for the Ancient Kingdom's Cloak. Can be used when the enchant level is at least +10, up to +20. Enchant level goes up by 1 when it succeeds, and if it fails, the item remains and the level goes down by 1. -->
@@ -988,6 +996,8 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="BLESS_ENCHT_AM_DOWN" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70887" name="Scroll: Ancient Cloak" type="EtcItem">
 		<!-- Enchant scroll for the Ancient Kingdom's Cloak. Can be used when the enchant level is at least +7, up to +20. Success rate is 10% better than normal Cloak Scrolls. Enchant level goes up by 1 when it succeeds, and if it fails, the item remains and the level goes down by 1. -->

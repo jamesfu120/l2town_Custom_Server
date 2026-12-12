@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.enums;
 
 /**
+ * Defines the different types of elemental properties that items can possess.<br>
+ * This enumeration is used to categorize items based on their elemental affinities.
  * @author Mobius
  */
 public enum ElementalItemType
@@ -33,11 +35,21 @@ public enum ElementalItemType
 	
 	private final int _maxLevel;
 	
+	/**
+	 * Creates a new {@code ElementalItemType} with a specific level limit.<br>
+	 * This constructor sets the maximum level for the item type.
+	 * @param maxLevel The maximum level allowed for this item type.
+	 */
 	ElementalItemType(int maxLevel)
 	{
 		_maxLevel = maxLevel;
 	}
 	
+	/**
+	 * Returns the maximum level allowed for this {@code ElementalItemType}.<br>
+	 * This value is defined during the initialization of the enum.
+	 * @return The integer value representing the maximum level.
+	 */
 	public int getMaxLevel()
 	{
 		return _maxLevel;

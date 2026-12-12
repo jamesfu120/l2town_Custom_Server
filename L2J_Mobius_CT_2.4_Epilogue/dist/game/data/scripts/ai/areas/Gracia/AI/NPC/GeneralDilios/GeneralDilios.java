@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Dilios AI
+ * This class defines the artificial intelligence behavior for the {@code GeneralDilios} NPC.<br>
+ * It handles the logic and interactions for this specific character within the game world.
  * @author JIV, Sephiroth, Apocalipce
  */
 public class GeneralDilios extends Script
@@ -50,17 +51,28 @@ public class GeneralDilios extends Script
 		// "Messenger, inform the brothers in Kucereus' clan outpost! Sweeping the Seed of Infinity is currently complete to the Heart of the Seed. Ekimus is being directly attacked, and the Undead remaining in the Hall of Suffering are being eradicated!",
 		"Messenger, inform the patrons of the Keucereus Alliance Base! The Seed of Infinity is currently secured under the flag of the Keucereus Alliance!"
 		
-		// "Messenger, inform the patrons of the Keucereus Alliance Base! The resurrected Undead in the Seed of Infinity are pouring into the Hall of Suffering and the Hall of Erosion!"
-		// "Messenger, inform the brothers in Kucereus' clan outpost! Ekimus is about to be revived by the resurrected Undead in Seed of Infinity. Send all reinforcements to the Heart and the Hall of Suffering!"
+		// Messenger, inform the patrons of the Keucereus Alliance Base and the brothers in the clan outpost that the resurrected Undead from the Seed of Infinity are pouring into the Hall of Suffering and the Hall of Erosion, and send all reinforcements to the Heart as Ekimus is about to be revived.
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code GeneralDilios} class.<br>
+	 * This constructor registers the required spawn IDs for the NPC logic.
+	 */
 	public GeneralDilios()
 	{
 		addSpawnId(GENERAL_ID, GUARD_ID);
 	}
 	
+	/**
+	 * Handles specific events for the Dilios NPC.<br>
+	 * This method processes commands and animation triggers.<br>
+	 * It manages broadcasts and script timers based on the event type.
+	 * @param event The name of the timer that fired.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.startsWith("command_"))
 		{
@@ -68,7 +80,7 @@ public class GeneralDilios extends Script
 			if (value < 6)
 			{
 				_general.broadcastPacket(new NpcSay(_general.getObjectId(), ChatType.NPC_GENERAL, GENERAL_ID, "Stabbing three times!"));
-				startQuestTimer("guard_animation_0", 3400, null, null);
+				startScriptTimer("guard_animation_0", 3400);
 			}
 			else
 			{
@@ -76,7 +88,7 @@ public class GeneralDilios extends Script
 				_general.broadcastPacket(new NpcSay(_general.getObjectId(), ChatType.NPC_SHOUT, GENERAL_ID, getRandomEntry(DILIOS_TEXT)));
 			}
 			
-			startQuestTimer("command_" + (value + 1), 60000, null, null);
+			startScriptTimer("command_" + (value + 1), 60000);
 		}
 		else if (event.startsWith("guard_animation_"))
 		{
@@ -88,22 +100,27 @@ public class GeneralDilios extends Script
 			
 			if (value < 2)
 			{
-				startQuestTimer("guard_animation_" + (value + 1), 1500, null, null);
+				startScriptTimer("guard_animation_" + (value + 1), 1500);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the script timer if the NPC is a general.<br>
+	 * It adds the spawn location to the guard set if the NPC is a guard.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == GENERAL_ID)
+		final int npcId = npc.getId();
+		if (npcId == GENERAL_ID)
 		{
-			startQuestTimer("command_0", 60000, null, null);
+			startScriptTimer("command_0", 60000);
 			_general = npc;
 		}
-		else if (npc.getId() == GUARD_ID)
+		else if (npcId == GUARD_ID)
 		{
 			_guards.add(npc.getSpawn());
 		}

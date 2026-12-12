@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.clientpackets.RequestAcquireSkill;
 
 /**
- * Gallias AI. (Based on Trandon AI)
+ * Defines the artificial intelligence behavior for the {@code Gallias} NPC.<br>
+ * This script is based on the {@code Trandon} AI logic.
  * @author Mobius
  */
 public class Gallias extends Script
@@ -64,6 +65,10 @@ public class Gallias extends Script
 	private static final String SUB_CERTIFICATE_COUNT_VAR = "SUB_CERTIFICATE_COUNT";
 	private static final String DUAL_CERTIFICATE_COUNT_VAR = "DUAL_CERTIFICATE_COUNT";
 	
+	/**
+	 * Private constructor for the {@code Gallias} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private Gallias()
 	{
 		addStartNpc(NPC_ID);
@@ -71,6 +76,15 @@ public class Gallias extends Script
 		addTalkId(NPC_ID);
 	}
 	
+	/**
+	 * Handles various events for the Gallias NPC script.<br>
+	 * It processes logic for sub-class and dual-class certificates, skills, and item rewards.<br>
+	 * The method returns the appropriate HTML text based on the player's status and actions.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML string to display, or {@code null} if no text is applicable.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -359,6 +373,11 @@ public class Gallias extends Script
 	}
 	
 	// TODO: Move this to char skills
+	/**
+	 * Handles the logic when a player changes their subclass.<br>
+	 * This method grants skills based on whether the player is dual-classing or sub-classing.
+	 * @param event The {@code OnPlayerSubChange} event containing the affected player.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_SUB_CHANGE)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onSubChange(OnPlayerSubChange event)
@@ -372,6 +391,12 @@ public class Gallias extends Script
 		giveSkills(player, "SubSkillList");
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the game.<br>
+	 * This method checks if the player has active sub-classes or dual-classes.<br>
+	 * It grants the appropriate skills based on those statuses.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onLogin(OnPlayerLogin event)
@@ -386,9 +411,10 @@ public class Gallias extends Script
 	}
 	
 	/**
-	 * Checks if player has any sub certification
-	 * @param player
-	 * @return
+	 * Checks if the player possesses any sub-class certificates.<br>
+	 * It verifies this by looking for specific skill variables in the {@code PlayerVariables}.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if at least one certificate is found, otherwise {@code false}.
 	 */
 	private boolean hasSubCertificate(Player player)
 	{
@@ -409,9 +435,10 @@ public class Gallias extends Script
 	}
 	
 	/**
-	 * Checks if player has any dual certification
-	 * @param player
-	 * @return
+	 * Checks if the player possesses any dual skills.<br>
+	 * It iterates through all required levels to find a matching variable.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if at least one dual skill is found, otherwise {@code false}.
 	 */
 	private boolean hasDualCertificate(Player player)
 	{
@@ -427,16 +454,36 @@ public class Gallias extends Script
 		return false;
 	}
 	
+	/**
+	 * Generates a unique variable name for a sub-skill.<br>
+	 * The name is based on the {@code Player} class index and the skill level.
+	 * @param player The {@code Player} object used to retrieve the class index.
+	 * @param level The level of the skill.
+	 * @return A formatted string representing the sub-skill variable name.
+	 */
 	private String getSubSkillVariableName(Player player, int level)
 	{
 		return "SubSkill-" + player.getClassIndex() + "-" + level;
 	}
 	
+	/**
+	 * Generates the variable name for a dual skill based on its level.<br>
+	 * The result follows the format {@code DualSkill-level}.
+	 * @param level The current level of the dual skill.
+	 * @return A {@code String} containing the formatted variable name.
+	 */
 	private String getDualSkillVariableName(int level)
 	{
 		return "DualSkill-" + level;
 	}
 	
+	/**
+	 * Removes specific skills from a {@code Player}.<br>
+	 * This method reads a list of skills from the player variables based on the provided type.<br>
+	 * It removes each skill found in that list and clears the variable.
+	 * @param player The {@code Player} who will have their skills removed.
+	 * @param type The variable name used to identify the group of skills to remove.
+	 */
 	private void takeSkills(Player player, String type)
 	{
 		final PlayerVariables vars = player.getVariables();
@@ -456,6 +503,13 @@ public class Gallias extends Script
 		}
 	}
 	
+	/**
+	 * Grants skills to a {@code Player} based on a variable type.<br>
+	 * This method reads a semicolon-separated list from the player's variables.<br>
+	 * It parses each entry and adds the corresponding {@code Skill} to the player.
+	 * @param player The {@code Player} who will receive the skills.
+	 * @param type The name of the variable containing the skill data.
+	 */
 	private void giveSkills(Player player, String type)
 	{
 		final String list = player.getVariables().getString(type, "");
@@ -471,12 +525,24 @@ public class Gallias extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Gallias} class.<br>
+	 * It initializes a new instance of the {@code Gallias} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Gallias();

@@ -58,7 +58,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>83</mpConsume>
+		<mpConsume>66</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="ManaHealOverTime">
@@ -146,7 +147,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -202,7 +203,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>139</power>
@@ -885,7 +886,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -919,7 +920,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -1046,7 +1047,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -1080,7 +1081,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -1542,7 +1543,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 	</skill>
 	<skill id="6377" toLevel="10" name="Speed Up">
 		<!-- Level 1: Atk. Spd. +5%. -->
@@ -1634,7 +1636,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="6380" toLevel="1" name="Bistakon Roar">
 		<!-- Blocks physical and magic skills for 20 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1661,8 +1663,11 @@
 		<mpConsume>56</mpConsume>
 		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>39113</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1696,8 +1701,11 @@
 		<mpConsume>56</mpConsume>
 		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>39113</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1728,7 +1736,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>93</power>
@@ -1760,8 +1768,11 @@
 		<mpConsume>56</mpConsume>
 		<mpInitialConsume>14</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>47285</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1817,7 +1828,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>95</power>
@@ -1850,7 +1861,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9125</power>
@@ -1929,7 +1940,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 		<effects>
 			<effect name="Speed">
 				<amount>-50</amount>
@@ -1989,7 +2001,7 @@
 		<magicLevel>85</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>4563</power>
@@ -2104,7 +2116,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>1000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>93</power>
@@ -2136,7 +2148,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -2167,7 +2179,7 @@
 		<magicLevel>83</magicLevel>
 		<mpConsume>121</mpConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>9125</power>
@@ -2202,7 +2214,7 @@
 		<mpConsume>88</mpConsume>
 		<mpInitialConsume>22</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />

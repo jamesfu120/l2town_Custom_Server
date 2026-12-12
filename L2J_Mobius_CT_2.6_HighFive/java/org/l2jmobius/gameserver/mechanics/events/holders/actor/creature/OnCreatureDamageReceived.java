@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.events.holders.actor.creature;
 
@@ -22,8 +26,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * An instantly executed event when Creature is attacked by Creature.
- * @author UnAfraid
+ * This class represents an instantly executed event triggered when a {@code Creature} is attacked by another {@code Creature}.<br>
+ * It provides the necessary context for handling damage logic between two entities.
+ * @author UnAfraid, Mobius
  */
 public class OnCreatureDamageReceived implements IBaseEvent
 {
@@ -34,46 +39,90 @@ public class OnCreatureDamageReceived implements IBaseEvent
 	private final boolean _crit;
 	private final boolean _damageOverTime;
 	
-	public OnCreatureDamageReceived(Creature attacker, Creature target, double damage, Skill skill, boolean crit, boolean damageOverTime)
+	/**
+	 * Creates the event for one hit.
+	 * @param attacker the creature that dealt the damage
+	 * @param target the creature that received the damage
+	 * @param damage the damage amount
+	 * @param skill the skill that dealt the damage, {@code null} for a normal attack
+	 * @param critical whether the hit was critical
+	 * @param damageOverTime whether the damage came from a damage over time effect
+	 */
+	public OnCreatureDamageReceived(Creature attacker, Creature target, double damage, Skill skill, boolean critical, boolean damageOverTime)
 	{
 		_attacker = attacker;
 		_target = target;
 		_damage = damage;
 		_skill = skill;
-		_crit = crit;
+		_crit = critical;
 		_damageOverTime = damageOverTime;
 	}
 	
+	/**
+	 * Retrieves the creature that initiated the attack.<br>
+	 * This method returns the {@code Creature} object responsible for the damage event.
+	 * @return the {@code Creature} who performed the attack.
+	 */
 	public Creature getAttacker()
 	{
 		return _attacker;
 	}
 	
+	/**
+	 * Retrieves the creature that was targeted by the attack.
+	 * @return the {@code Creature} object representing the target.
+	 */
 	public Creature getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Retrieves the amount of damage dealt in this event.<br>
+	 * This value is stored as a {@code double}.
+	 * @return The total damage amount.
+	 */
 	public double getDamage()
 	{
 		return _damage;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} used to deal damage.<br>
+	 * This method returns the skill object associated with this event.
+	 * @return the {@code Skill} instance, or {@code null} if no skill is assigned.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Checks if the damage was a critical hit.<br>
+	 * Returns {@code true} if it was a critical hit.<br>
+	 * Returns {@code false} otherwise.
+	 * @return The critical hit status.
+	 */
 	public boolean isCritical()
 	{
 		return _crit;
 	}
 	
+	/**
+	 * Checks if the damage was dealt over time.<br>
+	 * This is used to identify effects like poison or burns.
+	 * @return {@code true} if it is a damage over time effect, {@code false} otherwise.
+	 */
 	public boolean isDamageOverTime()
 	{
 		return _damageOverTime;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

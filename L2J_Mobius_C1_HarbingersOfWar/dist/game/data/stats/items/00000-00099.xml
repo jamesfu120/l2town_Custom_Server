@@ -171,7 +171,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">11</stat>
-			<stat type="mAtk">13</stat>
+			<stat type="mAtk">12</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -194,7 +194,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">16</stat>
-			<stat type="mAtk">18</stat>
+			<stat type="mAtk">16</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -281,8 +281,8 @@
 		<set name="material" val="WOOD" />
 		<set name="weight" val="1950" />
 		<set name="price" val="768" />
-		<set name="soulshots" val="1" />
-		<set name="spiritshots" val="1" />
+		<set name="soulshots" val="0" />
+		<set name="spiritshots" val="0" />
 		<set name="mp_consume" val="1" />
 		<set name="reuse_delay" val="1500" />
 		<stats>
@@ -305,9 +305,9 @@
 		<set name="material" val="WOOD" />
 		<set name="weight" val="1930" />
 		<set name="price" val="12500" />
-		<set name="soulshots" val="1" />
-		<set name="spiritshots" val="1" />
-		<set name="mp_consume" val="1" />
+		<set name="soulshots" val="0" />
+		<set name="spiritshots" val="0" />
+		<set name="mp_consume" val="2" />
 		<set name="reuse_delay" val="1500" />
 		<stats>
 			<stat type="pAtk">23</stat>
@@ -382,7 +382,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1430" />
-		<set name="price" val="30" />
+		<set name="price" val="39" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -839,7 +839,7 @@
 	</item>
 	<item id="52" type="Armor" name="Hemp Cloak">
 		<set name="icon" val="icon.armor_back01" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="back" />
 		<set name="weight" val="260" />
 		<set name="price" val="37" />
 		<stats>
@@ -848,7 +848,7 @@
 	</item>
 	<item id="53" type="Armor" name="Cotton Cloak">
 		<set name="icon" val="icon.armor_back02" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="back" />
 		<set name="weight" val="250" />
 		<set name="price" val="607" />
 		<stats>
@@ -857,7 +857,7 @@
 	</item>
 	<item id="54" type="Armor" name="Silk Cloak">
 		<set name="icon" val="icon.armor_back03" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="back" />
 		<set name="weight" val="250" />
 		<set name="price" val="2650" />
 		<stats>
@@ -975,7 +975,7 @@
 		<set name="crystal_type" val="C" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1230" />
-		<set name="price" val="126000" />
+		<set name="price" val="45900" />
 		<set name="enchant_enabled" val="true" />
 		<stats>
 			<stat type="pDef">32</stat>
@@ -1023,7 +1023,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
-		<set name="for_npc" val="true" />
 		<skills>
 			<skill id="2031" level="1" /> <!-- Lesser Healing Potion -->
 		</skills>
@@ -1633,7 +1632,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">77</stat>
-			<stat type="mAtk">69</stat>
+			<stat type="mAtk">63</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1686,7 +1685,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">170</stat>
-			<stat type="mAtk">134</stat>
+			<stat type="mAtk">122</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>

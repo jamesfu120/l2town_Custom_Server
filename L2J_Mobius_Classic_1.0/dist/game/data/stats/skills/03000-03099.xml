@@ -1155,7 +1155,7 @@
 			<value level="6">61</value>
 			<value level="7">70</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">0</value>
 			<value level="2">0</value>
 			<value level="3">0</value>
@@ -1163,7 +1163,7 @@
 			<value level="5">0</value>
 			<value level="6">0</value>
 			<value level="7">0</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<effects>
 			<effect name="HpDrain">
 				<power>

@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to inform the client about the current number of pledges.<br>
+ * It updates the UI to reflect the correct count for a {@code Clan}.
  * @author UnAfraid
  */
 public class ExPledgeCount extends ServerPacket
 {
 	private final int _count;
 	
+	/**
+	 * Creates a new {@code ExPledgeCount} packet for a specific clan.<br>
+	 * This constructor retrieves the current online member count from the {@code Clan}.
+	 * @param clan The {@code Clan} object used to determine the member count.
+	 */
 	public ExPledgeCount(Clan clan)
 	{
 		_count = clan.getOnlineMembersCount();

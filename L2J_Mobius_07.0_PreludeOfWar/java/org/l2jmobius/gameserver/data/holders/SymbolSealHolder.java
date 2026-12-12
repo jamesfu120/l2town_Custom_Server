@@ -23,6 +23,9 @@ package org.l2jmobius.gameserver.data.holders;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class acts as a data container for {@code SymbolSeal} information.<br>
+ * It holds the necessary properties and state associated with a specific seal.<br>
+ * Use this holder to manage seal-related data throughout the game server.
  * @author NviX
  */
 public class SymbolSealHolder
@@ -30,17 +33,32 @@ public class SymbolSealHolder
 	private final int _symbolId;
 	private final Skill _skill;
 	
+	/**
+	 * Creates a new instance of {@code SymbolSealHolder}.<br>
+	 * This constructor initializes the holder with a specific ID and skill.
+	 * @param symbolId The unique identifier for the symbol.
+	 * @param skill The {@code Skill} associated with this seal.
+	 */
 	public SymbolSealHolder(int symbolId, Skill skill)
 	{
 		_symbolId = symbolId;
 		_skill = skill;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this symbol.<br>
+	 * This value was assigned during the creation of the {@code SymbolSealHolder}.
+	 * @return The {@code int} ID of the symbol.
+	 */
 	public int getSymbolId()
 	{
 		return _symbolId;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this holder.
+	 * @return the {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;

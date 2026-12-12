@@ -112,7 +112,7 @@
 		</magicLevel>
 		<mpConsume>
 			<value level="1">16</value>
-			<value level="2">22</value>
+			<value level="2">21</value>
 			<value level="3">31</value>
 			<value level="4">38</value>
 			<value level="5">44</value>
@@ -120,7 +120,7 @@
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">4</value>
-			<value level="2">5</value>
+			<value level="2">6</value>
 			<value level="3">8</value>
 			<value level="4">10</value>
 			<value level="5">11</value>
@@ -191,7 +191,7 @@
 			<value level="12">43</value>
 		</mpConsume>
 		<reuseDelay>6000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -247,7 +247,7 @@
 			<value level="12">43</value>
 		</mpConsume>
 		<reuseDelay>6000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -300,6 +300,7 @@
 		<mpConsume>62</mpConsume>
 		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-15</amount>
@@ -330,6 +331,7 @@
 		<mpConsume>62</mpConsume>
 		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalAttackSpeed">
 				<amount>-15</amount>
@@ -615,7 +617,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>43</mpConsume>
 		<reuseDelay>6000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -647,7 +649,7 @@
 		<magicLevel>95</magicLevel>
 		<mpConsume>43</mpConsume>
 		<reuseDelay>6000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -764,17 +766,14 @@
 			</effect>
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="ResistDispelByCategory">
 				<amount>-100</amount>
@@ -823,7 +822,13 @@
 			<value level="4">98</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 			<value level="5">98</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 		</magicLevel>
-		<mpConsume>187</mpConsume>
+		<mpConsume>
+			<value level="1">187</value>
+			<value level="2">188</value>
+			<value level="3">188</value>
+			<value level="4">188</value>
+			<value level="5">188</value>
+		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -866,7 +871,13 @@
 			<value level="4">98</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 			<value level="5">98</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 		</magicLevel>
-		<mpConsume>373</mpConsume>
+		<mpConsume>
+			<value level="1">373</value>
+			<value level="2">375</value>
+			<value level="3">375</value>
+			<value level="4">375</value>
+			<value level="5">375</value>
+		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -922,7 +933,7 @@
 		</magicLevel>
 		<mpConsume>75</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -963,7 +974,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>195</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>2784</power>
@@ -994,7 +1005,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>390</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>5704</power>
@@ -1025,7 +1036,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>779</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>11407</power>
@@ -1164,10 +1175,11 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<mpConsume>90</mpConsume>
-		<mpInitialConsume>22</mpInitialConsume>
+		<mpConsume>89</mpConsume>
+		<mpInitialConsume>23</mpInitialConsume>
 		<reuseDelay>6000</reuseDelay>
 		<specialLevel>-1</specialLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>298</power>
@@ -1225,7 +1237,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<mpConsume>221</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>6723</power>
@@ -1257,7 +1269,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>84</magicLevel>
 		<mpConsume>368</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>11205</power>
@@ -1288,6 +1300,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="5243" toLevel="1" name="Blind">
 		<!-- Momentarily cannot see. Inflicted status: Debilitation. -->
@@ -1309,6 +1322,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>1</mpConsume>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="5244" toLevel="1" name="Physical Up">
 		<!-- Increases P. Atk. and P. Def. -->
@@ -1488,7 +1502,7 @@
 			<value level="12">87</value>
 		</mpConsume>
 		<reuseDelay>6000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1614,7 +1628,7 @@
 			<value level="9">87</value>
 			<value level="10">90</value>
 			<value level="11">92</value>
-			<value level="12">94</value>
+			<value level="12">93</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">4</value>
@@ -1628,7 +1642,7 @@
 			<value level="9">22</value>
 			<value level="10">23</value>
 			<value level="11">23</value>
-			<value level="12">23</value>
+			<value level="12">24</value>
 		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
@@ -1672,7 +1686,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>87</magicLevel>
 		<mpConsume>76</mpConsume>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1752,7 +1766,7 @@
 		</mpConsume>
 		<reuseDelay>6000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -1823,7 +1837,7 @@
 			<value level="11">90</value>
 			<value level="12">95</value>
 		</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -1905,7 +1919,7 @@
 		</mpConsume>
 		<reuseDelay>6000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -2016,6 +2030,7 @@
 			<value level="11">115</value>
 			<value level="12">116</value>
 		</mpConsume>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -2176,7 +2191,7 @@
 		<mpConsume>
 			<value level="1">10</value>
 			<value level="2">16</value>
-			<value level="3">22</value>
+			<value level="3">21</value>
 			<value level="4">28</value>
 			<value level="5">36</value>
 			<value level="6">44</value>
@@ -2184,13 +2199,13 @@
 			<value level="8">55</value>
 			<value level="9">58</value>
 			<value level="10">60</value>
-			<value level="11">62</value>
+			<value level="11">61</value>
 			<value level="12">62</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">3</value>
 			<value level="2">4</value>
-			<value level="3">5</value>
+			<value level="3">6</value>
 			<value level="4">7</value>
 			<value level="5">9</value>
 			<value level="6">11</value>
@@ -2198,7 +2213,7 @@
 			<value level="8">14</value>
 			<value level="9">15</value>
 			<value level="10">15</value>
-			<value level="11">15</value>
+			<value level="11">16</value>
 			<value level="12">16</value>
 		</mpInitialConsume>
 		<effects>
@@ -2260,7 +2275,7 @@
 		<mpConsume>
 			<value level="1">10</value>
 			<value level="2">16</value>
-			<value level="3">22</value>
+			<value level="3">21</value>
 			<value level="4">28</value>
 			<value level="5">36</value>
 			<value level="6">44</value>
@@ -2268,13 +2283,13 @@
 			<value level="8">55</value>
 			<value level="9">58</value>
 			<value level="10">60</value>
-			<value level="11">62</value>
+			<value level="11">61</value>
 			<value level="12">62</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">3</value>
 			<value level="2">4</value>
-			<value level="3">5</value>
+			<value level="3">6</value>
 			<value level="4">7</value>
 			<value level="5">9</value>
 			<value level="6">11</value>
@@ -2282,10 +2297,10 @@
 			<value level="8">14</value>
 			<value level="9">15</value>
 			<value level="10">15</value>
-			<value level="11">15</value>
+			<value level="11">16</value>
 			<value level="12">16</value>
 		</mpInitialConsume>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -2338,7 +2353,7 @@
 			<value level="11">84</value>
 			<value level="12">85</value>
 		</mpConsume>
-		<trait>DISARM</trait>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="Disarm" />
 		</effects>
@@ -2469,7 +2484,7 @@
 			<value level="9">87</value>
 			<value level="10">90</value>
 			<value level="11">92</value>
-			<value level="12">94</value>
+			<value level="12">93</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">4</value>
@@ -2483,7 +2498,7 @@
 			<value level="9">22</value>
 			<value level="10">23</value>
 			<value level="11">23</value>
-			<value level="12">23</value>
+			<value level="12">24</value>
 		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
@@ -2562,7 +2577,7 @@
 			<value level="9">87</value>
 			<value level="10">90</value>
 			<value level="11">92</value>
-			<value level="12">94</value>
+			<value level="12">93</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">4</value>
@@ -2576,9 +2591,10 @@
 			<value level="9">22</value>
 			<value level="10">23</value>
 			<value level="11">23</value>
-			<value level="12">23</value>
+			<value level="12">24</value>
 		</mpInitialConsume>
 		<reuseDelay>9000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="5265" toLevel="12" name="Soul Emission">
 		<icon>icon.skill0000</icon>
@@ -2622,7 +2638,7 @@
 			<value level="9">87</value>
 			<value level="10">90</value>
 			<value level="11">92</value>
-			<value level="12">94</value>
+			<value level="12">93</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">4</value>
@@ -2636,7 +2652,7 @@
 			<value level="9">22</value>
 			<value level="10">23</value>
 			<value level="11">23</value>
-			<value level="12">23</value>
+			<value level="12">24</value>
 		</mpInitialConsume>
 		<effects>
 			<effect name="MagicalDamage">
@@ -2713,7 +2729,7 @@
 			<value level="9">87</value>
 			<value level="10">90</value>
 			<value level="11">92</value>
-			<value level="12">94</value>
+			<value level="12">93</value>
 		</mpConsume>
 		<mpInitialConsume>
 			<value level="1">4</value>
@@ -2727,9 +2743,10 @@
 			<value level="9">22</value>
 			<value level="10">23</value>
 			<value level="11">23</value>
-			<value level="12">23</value>
+			<value level="12">24</value>
 		</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicMpCost">
 				<amount>
@@ -2891,7 +2908,7 @@
 			<value level="17">86</value>
 		</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -2955,6 +2972,7 @@
 			<value level="16">85</value>
 			<value level="17">86</value>
 		</magicLevel>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-30</amount>
@@ -3008,7 +3026,7 @@
 			<value level="15">85</value>
 			<value level="16">86</value>
 		</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -3060,30 +3078,30 @@
 			<value level="19">86</value>
 		</magicLevel>
 		<trait>
-			<value level="1">NONE</value>
-			<value level="2">HOLD</value>
-			<value level="3">HOLD</value>
-			<value level="4">HOLD</value>
-			<value level="5">HOLD</value>
-			<value level="6">HOLD</value>
-			<value level="7">HOLD</value>
-			<value level="8">HOLD</value>
-			<value level="9">HOLD</value>
-			<value level="10">HOLD</value>
-			<value level="11">HOLD</value>
-			<value level="12">HOLD</value>
-			<value level="13">HOLD</value>
-			<value level="14">HOLD</value>
-			<value level="15">HOLD</value>
-			<value level="16">HOLD</value>
-			<value level="17">HOLD</value>
-			<value level="18">HOLD</value>
-			<value level="19">HOLD</value>
+			<value level="1">DEBILITATION</value>
+			<value level="2">OBSTRUCTION</value>
+			<value level="3">OBSTRUCTION</value>
+			<value level="4">OBSTRUCTION</value>
+			<value level="5">OBSTRUCTION</value>
+			<value level="6">OBSTRUCTION</value>
+			<value level="7">OBSTRUCTION</value>
+			<value level="8">OBSTRUCTION</value>
+			<value level="9">OBSTRUCTION</value>
+			<value level="10">OBSTRUCTION</value>
+			<value level="11">OBSTRUCTION</value>
+			<value level="12">OBSTRUCTION</value>
+			<value level="13">OBSTRUCTION</value>
+			<value level="14">OBSTRUCTION</value>
+			<value level="15">OBSTRUCTION</value>
+			<value level="16">OBSTRUCTION</value>
+			<value level="17">OBSTRUCTION</value>
+			<value level="18">OBSTRUCTION</value>
+			<value level="19">OBSTRUCTION</value>
 		</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>

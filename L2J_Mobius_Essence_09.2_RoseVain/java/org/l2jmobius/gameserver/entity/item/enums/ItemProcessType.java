@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.enums;
 
 /**
+ * Defines the different types of processes that can be applied to an item.<br>
+ * This enum is used by {@code Item} to determine how specific actions should be handled.
  * @author Mobius
  */
 public enum ItemProcessType

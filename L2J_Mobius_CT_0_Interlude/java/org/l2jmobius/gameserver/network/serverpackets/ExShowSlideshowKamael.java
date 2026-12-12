@@ -21,13 +21,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Format: ch
+ * This packet handles the display of a slideshow for the Kamael race.<br>
+ * It sends the necessary data to the client to trigger the specific visual sequence.
  * @author devScarlet, mrTJO
  */
 public class ExShowSlideshowKamael extends ServerPacket
 {
 	public static final ExShowSlideshowKamael STATIC_PACKET = new ExShowSlideshowKamael();
 	
+	/**
+	 * This is a private constructor for the {@code ExShowSlideshowKamael} class.<br>
+	 * It is used to initialize the static packet instance.
+	 */
 	private ExShowSlideshowKamael()
 	{
 	}

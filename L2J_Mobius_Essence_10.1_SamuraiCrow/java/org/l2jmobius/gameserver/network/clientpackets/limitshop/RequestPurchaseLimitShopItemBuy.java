@@ -49,6 +49,8 @@ import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExPurchaseLimitS
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRBuyProduct;
 
 /**
+ * Handles the client request to purchase an item from the Limit Shop.<br>
+ * This packet processes the transaction and sends a {@code ExPurchaseLimitShopItemResult} back to the player.
  * @author Mobius
  */
 public class RequestPurchaseLimitShopItemBuy extends ClientPacket
@@ -86,6 +88,7 @@ public class RequestPurchaseLimitShopItemBuy extends ClientPacket
 			default:
 			{
 				_product = null;
+				break;
 			}
 		}
 	}
@@ -125,15 +128,13 @@ public class RequestPurchaseLimitShopItemBuy extends ClientPacket
 			return;
 		}
 		
-		if (player.hasItemRequest() || player.hasRequest(PrimeShopRequest.class))
+		// Atomically claim the purchase request; fail if the player already has an item request or a concurrent purchase is in progress.
+		if (player.hasItemRequest() || !player.addRequest(new PrimeShopRequest(player)))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER_STATE));
 			player.sendPacket(new ExPurchaseLimitShopItemResult(false, _shopIndex, _productId, 0, Collections.emptyList()));
 			return;
 		}
-		
-		// Add request.
-		player.addRequest(new PrimeShopRequest(player));
 		
 		// Check limits.
 		if (_product.getAccountDailyLimit() > 0) // Sale period.
@@ -331,29 +332,30 @@ public class RequestPurchaseLimitShopItemBuy extends ClientPacket
 			}
 			
 			final long ingredientQuantity = _product.getIngredientQuantities()[i];
+			final long toRemove = ingredientQuantity * _amount;
 			if (_product.getIngredientIds()[i] == Inventory.ADENA_ID)
 			{
-				player.reduceAdena(ItemProcessType.FEE, ingredientQuantity * _amount, player, true);
+				player.reduceAdena(ItemProcessType.FEE, toRemove, player, true);
 			}
 			else if (_product.getIngredientIds()[i] == SpecialItemType.HONOR_COINS.getClientId())
 			{
-				player.setHonorCoins(player.getHonorCoins() - (ingredientQuantity * _amount));
+				player.setHonorCoins(player.getHonorCoins() - toRemove);
 			}
 			else if (_product.getIngredientIds()[i] == SpecialItemType.PC_CAFE_POINTS.getClientId())
 			{
-				final int newPoints = (int) (player.getPcCafePoints() - (ingredientQuantity * _amount));
+				final int newPoints = (int) (player.getPcCafePoints() - toRemove);
 				player.setPcCafePoints(newPoints);
-				player.sendPacket(new ExPCCafePointInfo(player.getPcCafePoints(), (int) (-(ingredientQuantity * _amount)), 1));
+				player.sendPacket(new ExPCCafePointInfo(player.getPcCafePoints(), (int) (-toRemove), 1));
 			}
 			else
 			{
 				if (_product.getIngredientEnchants()[i] > 0)
 				{
-					int count = 0;
+					long count = 0;
 					final Collection<Item> items = player.getInventory().getAllItemsByItemId(_product.getIngredientIds()[i], _product.getIngredientEnchants()[i]);
 					for (Item item : items)
 					{
-						if (count == (ingredientQuantity * _amount))
+						if (count == toRemove)
 						{
 							break;
 						}
@@ -364,8 +366,7 @@ public class RequestPurchaseLimitShopItemBuy extends ClientPacket
 				}
 				else
 				{
-					final long amount = ingredientQuantity * _amount;
-					if (amount < 1)
+					if (toRemove < 1)
 					{
 						player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
 						player.removeRequest(PrimeShopRequest.class);
@@ -373,7 +374,7 @@ public class RequestPurchaseLimitShopItemBuy extends ClientPacket
 						return;
 					}
 					
-					player.destroyItemByItemId(ItemProcessType.FEE, _product.getIngredientIds()[i], amount, player, true);
+					player.destroyItemByItemId(ItemProcessType.FEE, _product.getIngredientIds()[i], toRemove, player, true);
 				}
 			}
 		}

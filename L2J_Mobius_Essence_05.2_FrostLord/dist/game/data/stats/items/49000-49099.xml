@@ -32,6 +32,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49000" min="1" max="1" chance="100" /> <!-- Agathion Singer and Dancer - Not Available -->
 		</capsuled_items>
@@ -68,6 +69,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49002" min="1" max="1" chance="100" /> <!-- Agathion Singer and Dancer - Not Available -->
 		</capsuled_items>
@@ -80,6 +82,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49005" name="Turek Orc Memo" additionalName="Sealed" type="EtcItem">
 		<!-- A 10-year-old memo from the Turek Orcs. Take 10 of these to Turek Orc Elder to obtain a chest with adena (can be done only once). Cannot be exchanged/ dropped/ sold in the private store or to NPC. -->
@@ -89,6 +92,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49006" name="Ol Mahum Adena Bank - Not Available" additionalName="Not available. An item for 15 d." type="EtcItem">
 		<!-- The item is not available. Shake and pour. Sometimes you get items, and sometimes you get money! Once a day only. Available for 15 days. -->
@@ -99,6 +103,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49007" name="Turek Orc Adena Bank - Not Available" additionalName="Not available. An item for 30 d." type="EtcItem">
 		<!-- The item is not available. Shake and pour. Sometimes you get items, and sometimes you get money! Once a day only. Available for 30 days. -->
@@ -109,6 +114,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49008" name="No-grade Soulshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Increases a weapon's physical power. Used with No-grade weapons. Take it to the Game Assistant to exchange for a new Soulshot. -->
@@ -173,6 +179,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49015" name="Facelifting Potion B" type="EtcItem">
 		<!-- Beauty potion that changes one's facial appearance to Type B. Both genders. The results may be viewed on the Character Creation Screen. -->
@@ -181,6 +188,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49016" name="Facelifting Potion C" type="EtcItem">
 		<!-- Beauty potion that changes one's facial appearance to Type C. Both genders. The results may be viewed on the Character Creation Screen. -->
@@ -189,6 +197,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49017" name="Dye Potion A" type="EtcItem">
 		<!-- Beauty potion that changes one's hair color to Type A. Both genders. The results may be viewed on the Character Creation Screen. -->
@@ -197,6 +206,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49018" name="Dye Potion B" type="EtcItem">
 		<!-- Beauty potion that changes one's hair color to Type B. Both genders. The results may be viewed on the Character Creation Screen. -->
@@ -205,6 +215,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49019" name="Dye Potion C" type="EtcItem">
 		<!-- Beauty potion that changes one's hair color to Type C. Both genders. The results may be viewed on the Character Creation Screen. -->
@@ -213,6 +224,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49020" name="Dye Potion D" type="EtcItem">
 		<!-- Beauty potion that changes one's hair color to Type D. Both genders. The results may be viewed on the Character Creation Screen. -->
@@ -221,6 +233,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49021" name="Facelifting Potion Pack" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Facelifting Potion A/ B/ C. -->
@@ -230,6 +243,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49014" min="1" max="1" chance="33.33" /> <!-- Facelifting Potion A -->
 			<item id="49015" min="1" max="1" chance="33.33" /> <!-- Facelifting Potion B -->
@@ -244,6 +258,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49017" min="1" max="1" chance="25" /> <!-- Dye Potion A -->
 			<item id="49018" min="1" max="1" chance="25" /> <!-- Dye Potion B -->
@@ -426,6 +441,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49032" min="1" max="1" chance="100" /> <!-- Eva's Mark - 30-day -->
 		</capsuled_items>
@@ -438,6 +454,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49035" name="Turek Orc Adena Bank" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Shake and pour. Sometimes you get items, and sometimes you get money! Once a day only. -->
@@ -447,6 +464,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49036" name="Wind Walk Potion (Novice)" additionalName="Sealed" type="EtcItem">
 		<!-- Increases Speed, when used. -->
@@ -479,6 +497,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49038" name="Classic Inventory 2" additionalName="Sealed" type="EtcItem">
 		<set name="material" val="PAPER" />
@@ -487,6 +506,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49039" name="Necklace (Novice)" additionalName="Sealed" type="Armor">
 		<!-- Novice Necklace. -->
@@ -797,6 +817,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49055" name="Thunder Charge" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. When Spirit Thunder Rifle is charged with a Soulshot/ Spiritshot/ Blessed Spiritshot, 3 Magic Bombs are produced. Can be created once per day using a Thunder Charge. Can be received again after 6:30 PM. -->
@@ -806,6 +827,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49056" name="Lucky Package: No-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 100-10,000 Mysterious No-grade Soulshots. -->
@@ -818,6 +840,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49057" name="Lucky Package: D-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 100-10,000 Mysterious D-grade Soulshots. -->
@@ -830,6 +853,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49058" name="Lucky Package: C-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 50-5000 Mysterious C-grade Soulshots. -->
@@ -842,6 +866,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49059" name="Lucky Package: No-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 50-1000 Mysterious No-grade Spiritshots. -->
@@ -854,6 +879,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49060" name="Lucky Package: D-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 80-3000 Mysterious D-grade Spiritshots. -->
@@ -866,6 +892,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49061" name="Lucky Package: C-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 30-1000 Mysterious C-grade Spiritshots. -->
@@ -878,6 +905,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49062" name="Mysterious No-grade Spiritshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Increases weapons' magic power. Used with No-grade weapons. Take it to the Game Assistant to exchange for a new Spiritshot. -->
@@ -937,6 +965,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49066" name="Lucky Package: Blessed D-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 100-10,000 Mysterious Blessed D-grade Spiritshots. -->
@@ -949,6 +978,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49067" name="Lucky Package: Blessed C-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 50-5000 Mysterious Blessed C-grade Spiritshots. -->
@@ -961,6 +991,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49068" name="Stone of Speed" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For 20 min., Acquired XP/ SP +10%, Speed +20. Cooldown: 10 min. Note! Stone of Speed will have no effect, if used when the Quick Step or a speed-increasing potion effect is active. -->
@@ -982,6 +1013,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49070" name="Spirit Thunder Chest: D-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 1350 Soulshots or Lucky Package: D-grade Soulshots. -->
@@ -993,6 +1025,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49071" name="Spirit Thunder Chest: C-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 900 Soulshots or Lucky Package: C-grade Soulshots. -->
@@ -1004,6 +1037,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49072" name="Spirit Thunder Chest: No-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 270 Spiritshots or Lucky Package: No-grade Spiritshots. -->
@@ -1015,6 +1049,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49073" name="Spirit Thunder Chest: D-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 750 Spiritshots or Lucky Package: D-grade Spiritshots. -->
@@ -1026,6 +1061,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49074" name="Spirit Thunder Chest: C-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 390 Spiritshots or Lucky Package: C-grade Spiritshots. -->
@@ -1037,6 +1073,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49075" name="Spirit Thunder Chest: Blessed No-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 120 Blessed No-grade Spiritshots or Lucky Package: Blessed No-grade Spiritshots. -->
@@ -1048,6 +1085,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49076" name="Spirit Thunder Chest: Blessed D-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 300 Blessed Spiritshots or Lucky Package: Blessed D-grade Spiritshots. -->
@@ -1059,6 +1097,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49077" name="Spirit Thunder Chest: Blessed C-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 150 Blessed Spiritshots or Lucky Package: Blessed C-grade Spiritshots. -->
@@ -1070,6 +1109,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49078" name="Package: Romantic Chapeau (100-day)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain the following. -->
@@ -1082,6 +1122,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37662" min="1" max="1" chance="100" /> <!-- Refined Romantic Chapeau: Gold - 100 days -->
 		</capsuled_items>
@@ -1097,6 +1138,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37665" min="1" max="1" chance="100" /> <!-- Refined Romantic Chapeau: Yellow - 33-day -->
 		</capsuled_items>
@@ -1134,6 +1176,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32003" level="1" /> <!-- Rich Supplies -->
 		</skills>
@@ -1182,6 +1225,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="32005" level="1" /> <!-- Battle Support Chest -->
 		</skills>
@@ -1211,6 +1255,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39075" level="1" /> <!-- Blessed Scroll of Escape -->
 		</skills>
@@ -1222,6 +1267,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49089" name="Scroll of Escape: Entrance to Cruma Tower" additionalName="Sealed" type="EtcItem">
 		<!-- Can be used to teleport to the entrance to Cruma Tower. -->

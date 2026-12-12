@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.AllianceInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1479 $ $Date: 2005-11-09 00:47:42 +0100 (mer., 09 nov. 2005) $
+ * This packet is sent by the client to request information about an ally.<br>
+ * It allows the server to identify which {@code ClanInfo} data needs to be retrieved and sent back.
  */
 public class RequestAllyInfo extends ClientPacket
 {

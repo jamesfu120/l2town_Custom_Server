@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to procure a list of crops.<br>
+ * This packet is used by players to interact with crop procurement mechanics.
  * @author l3x
  */
 public class RequestProcureCropList extends ClientPacket
@@ -140,7 +142,8 @@ public class RequestProcureCropList extends ClientPacket
 			}
 		}
 		
-		if (!player.getInventory().validateWeight(weight))
+		final boolean validateWeight = player.getInventory().validateWeight(weight);
+		if (!validateWeight)
 		{
 			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_WEIGHT_LIMIT);
 			return;

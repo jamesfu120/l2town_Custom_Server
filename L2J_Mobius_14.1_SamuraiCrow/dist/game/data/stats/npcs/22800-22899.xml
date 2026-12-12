@@ -3,6 +3,13 @@
 	<npc id="22800" level="84" type="Monster" name="Divine Magus">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
+			<param name="Skill03_Probablity" value="1000" />
 			<skill name="Skill01_ID" id="6321" level="1" />
 			<skill name="Skill02_ID" id="6322" level="1" />
 			<skill name="Skill03_ID" id="6320" level="1" />
@@ -842,6 +849,8 @@
 				<npc id="22847" count="2" respawnTime="360" weightPoint="1" /> <!-- Dragon Knight Pytan -->
 			</minions>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6763" level="1" />
 			<skill name="Skill02_ID" id="6761" level="1" />
 		</parameters>
@@ -902,6 +911,8 @@
 				<npc id="22847" count="4" respawnTime="360" weightPoint="1" /> <!-- Dragon Knight Pytan -->
 			</minions>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6763" level="1" />
 			<skill name="Skill02_ID" id="6761" level="1" />
 		</parameters>
@@ -962,6 +973,8 @@
 				<npc id="22847" count="8" respawnTime="360" weightPoint="1" /> <!-- Dragon Knight Pytan -->
 			</minions>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6763" level="1" />
 			<skill name="Skill02_ID" id="6761" level="1" />
 		</parameters>
@@ -1018,6 +1031,8 @@
 	</npc>
 	<npc id="22847" level="85" type="Monster" name="Dragon Knight Pytan">
 		<parameters>
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6760" level="1" />
 			<skill name="Skill02_ID" id="6762" level="1" />
 		</parameters>
@@ -1302,6 +1317,7 @@
 	<npc id="22852" level="85" type="Monster" name="Drake Guard">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
 			<skill name="Skill01_ID" id="6768" level="1" />
 		</parameters>
 		<race>DRAGON</race>
@@ -1358,6 +1374,9 @@
 	<npc id="22853" level="85" type="Monster" name="Dragon Mystic">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill02_Probablity" value="5000" />
+			<param name="Skill02_Check_Dist" value="1" />
 			<skill name="Skill01_ID" id="6769" level="1" />
 			<skill name="Skill02_ID" id="6770" level="1" />
 		</parameters>
@@ -1415,6 +1434,9 @@
 	<npc id="22854" level="85" type="Monster" name="Bloody Karik">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
+			<param name="Skill03_Probability" value="30" />
 			<skill name="Skill01_ID" id="6771" level="1" />
 			<skill name="Skill02_ID" id="6772" level="1" />
 			<skill name="Skill03_ID" id="6773" level="1" />
@@ -1475,6 +1497,8 @@
 	<npc id="22855" level="85" type="Monster" name="Bloody Berserker">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
 			<skill name="Skill01_ID" id="6774" level="1" />
 			<skill name="Skill02_ID" id="6775" level="1" />
 		</parameters>
@@ -1534,6 +1558,9 @@
 	<npc id="22856" level="85" type="Monster" name="Bloody Karinness">
 		<parameters>
 			<param name="IsAggressive" value="1" />
+			<param name="Skill01_Probability" value="30" />
+			<param name="Skill02_Probability" value="30" />
+			<param name="Skill03_Probability" value="30" />
 			<skill name="Skill01_ID" id="6776" level="1" />
 			<skill name="Skill02_ID" id="6777" level="1" />
 			<skill name="Skill03_ID" id="6778" level="1" />

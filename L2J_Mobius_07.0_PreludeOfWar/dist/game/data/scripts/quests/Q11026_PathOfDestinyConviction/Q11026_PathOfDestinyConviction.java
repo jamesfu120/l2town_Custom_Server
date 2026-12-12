@@ -89,6 +89,11 @@ public class Q11026_PathOfDestinyConviction extends Quest
 			}
 			case "34505-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

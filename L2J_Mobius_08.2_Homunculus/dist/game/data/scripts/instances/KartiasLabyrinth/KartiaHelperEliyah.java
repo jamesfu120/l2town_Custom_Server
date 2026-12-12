@@ -33,10 +33,10 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStatusChange;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Kartia Helper Eliyah AI. Summoner
+ * This class defines the AI behavior for the {@code KartiaHelperEliyah} NPC.<br>
+ * It functions as a summoner within the {@code KartiasLabyrinth} instance.
  * @author flanagak, Notorion
  */
 public class KartiaHelperEliyah extends Script
@@ -84,6 +84,10 @@ public class KartiaHelperEliyah extends Script
 		207, // Solo 95
 	};
 	
+	/**
+	 * Initializes the helper script for Eliyah.<br>
+	 * This constructor registers all necessary event listeners and IDs.
+	 */
 	private KartiaHelperEliyah()
 	{
 		addCreatureSeeId(KARTIA_ELIYAH);
@@ -92,8 +96,15 @@ public class KartiaHelperEliyah extends Script
 		setInstanceStatusChangeId(this::onInstanceStatusChange, KARTIA_SOLO_INSTANCES);
 	}
 	
+	/**
+	 * Handles periodic timer events for the NPC.<br>
+	 * This method manages movement and targeting logic based on specific event triggers.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that is triggering the event.
+	 * @param player The {@code Player} associated with this action.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if ((instance != null) && event.equals("CHECK_ACTION"))
@@ -145,6 +156,11 @@ public class KartiaHelperEliyah extends Script
 		}
 	}
 	
+	/**
+	 * Handles changes to the status of an instance.<br>
+	 * This method checks if the instance is active and spawns guardians if required.
+	 * @param event The {@code OnInstanceStatusChange} event containing the current world and status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -160,7 +176,7 @@ public class KartiaHelperEliyah extends Script
 				}
 			}
 			
-			instance.getAliveNpcs(KARTIA_ELIYAH).forEach(eliyah -> getTimers().addRepeatingTimer("CHECK_ACTION", 3000, eliyah, null));
+			instance.getAliveNpcs(KARTIA_ELIYAH).forEach(eliyah -> startScriptTimer("CHECK_ACTION", 3000, eliyah, true));
 			if ((instance.getAliveNpcs(KARTIA_ELIYAH) != null) && !instance.getAliveNpcs(KARTIA_ELIYAH).isEmpty())
 			{
 				instance.spawnGroup("GUARDIANS");
@@ -168,6 +184,14 @@ public class KartiaHelperEliyah extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It updates the NPC variables based on the type of creature seen.<br>
+	 * If the creature is a player, it stores the player object.<br>
+	 * If the creature is Adolph, it stores the specific Adolph object.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -181,6 +205,12 @@ public class KartiaHelperEliyah extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method checks if an {@code Npc} was attacked by a non-playable entity.<br>
+	 * If the conditions are met, the {@code Npc} will set its target to the attacker.
+	 * @param event The {@code OnCreatureAttacked} event containing details about the attack.
+	 */
 	public void onCreatureAttacked(OnCreatureAttacked event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -196,18 +226,29 @@ public class KartiaHelperEliyah extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature dies.<br>
+	 * This method cancels timers for the target npc.<br>
+	 * It also despawns the "GUARDIANS" group and kills the npc.
+	 * @param event The {@code OnCreatureDeath} event containing death details.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
 		{
-			getTimers().cancelTimersOf(npc);
+			cancelScriptTimersOf(npc);
 			world.despawnGroup("GUARDIANS");
 			npc.doDie(event.getAttacker());
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code KartiaHelperEliyah} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KartiaHelperEliyah();

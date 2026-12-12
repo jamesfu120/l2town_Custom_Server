@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00218_TestimonyOfLife;
 
@@ -29,7 +33,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Testimony Of Life (218)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00218_TestimonyOfLife extends Quest
 {
@@ -168,7 +172,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, CARDIENS_LETTER))
 				{
-					takeItems(player, CARDIENS_LETTER, 1);
+					takeItems(player, CARDIENS_LETTER, -1);
 					giveItems(player, HIERARCHS_LETTER, 1);
 					giveItems(player, MOONFLOWER_CHARM, 1);
 					qs.setCond(2, true);
@@ -180,7 +184,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, GRAIL_DIAGRAM))
 				{
-					takeItems(player, GRAIL_DIAGRAM, 1);
+					takeItems(player, GRAIL_DIAGRAM, -1);
 					giveItems(player, PUSHKINS_LIST, 1);
 					qs.setCond(4, true);
 					htmltext = event;
@@ -191,7 +195,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, PUSHKINS_LIST))
 				{
-					takeItems(player, PUSHKINS_LIST, 1);
+					takeItems(player, PUSHKINS_LIST, -1);
 					giveItems(player, PURE_MITHRIL_CUP, 1);
 					takeItems(player, PURE_MITHRIL_ORE, -1);
 					takeItems(player, ANT_SOLDIER_ACID, -1);
@@ -205,7 +209,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, HIERARCHS_LETTER))
 				{
-					takeItems(player, HIERARCHS_LETTER, 1);
+					takeItems(player, HIERARCHS_LETTER, -1);
 					giveItems(player, GRAIL_DIAGRAM, 1);
 					qs.setCond(3, true);
 					htmltext = event;
@@ -217,7 +221,7 @@ public class Q00218_TestimonyOfLife extends Quest
 				if (hasQuestItems(player, STARDUST))
 				{
 					giveItems(player, THALIAS_2ND_LETTER, 1);
-					takeItems(player, STARDUST, 1);
+					takeItems(player, STARDUST, -1);
 					qs.setCond(14, true);
 					htmltext = event;
 				}
@@ -227,7 +231,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, THALIAS_1ST_LETTER))
 				{
-					takeItems(player, THALIAS_1ST_LETTER, 1);
+					takeItems(player, THALIAS_1ST_LETTER, -1);
 					giveItems(player, ARKENIAS_CONTRACT, 1);
 					giveItems(player, ARKENIAS_INSTRUCTIONS, 1);
 					qs.setCond(8, true);
@@ -239,7 +243,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, ARKENIAS_INSTRUCTIONS))
 				{
-					takeItems(player, ARKENIAS_INSTRUCTIONS, 1);
+					takeItems(player, ARKENIAS_INSTRUCTIONS, -1);
 					giveItems(player, ADONIUS_LIST, 1);
 					qs.setCond(9, true);
 					htmltext = event;
@@ -250,7 +254,7 @@ public class Q00218_TestimonyOfLife extends Quest
 			{
 				if (hasQuestItems(player, THALIAS_2ND_LETTER))
 				{
-					takeItems(player, THALIAS_2ND_LETTER, 1);
+					takeItems(player, THALIAS_2ND_LETTER, -1);
 					giveItems(player, ISAELS_INSTRUCTIONS, 1);
 					qs.setCond(15, true);
 					htmltext = event;
@@ -279,7 +283,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					if (hasQuestItems(killer, MOONFLOWER_CHARM, PUSHKINS_LIST) && (getQuestItemsCount(killer, ANT_SOLDIER_ACID) < 20))
 					{
 						giveItems(killer, ANT_SOLDIER_ACID, 2);
-						if (getQuestItemsCount(killer, ANT_SOLDIER_ACID) == 20)
+						if (getQuestItemsCount(killer, ANT_SOLDIER_ACID) >= 20)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if ((getQuestItemsCount(killer, PURE_MITHRIL_ORE) >= 10) && (getQuestItemsCount(killer, WYRMS_TALON) >= 20))
@@ -299,7 +303,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					if (hasQuestItems(killer, MOONFLOWER_CHARM, ADONIUS_LIST) && (getQuestItemsCount(killer, HARPYS_DOWN) < 20))
 					{
 						giveItems(killer, HARPYS_DOWN, 4);
-						if (getQuestItemsCount(killer, HARPYS_DOWN) == 20)
+						if (getQuestItemsCount(killer, HARPYS_DOWN) >= 20)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if (getQuestItemsCount(killer, SPIDER_ICHOR) >= 20)
@@ -319,7 +323,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					if (hasQuestItems(killer, MOONFLOWER_CHARM, PUSHKINS_LIST) && (getQuestItemsCount(killer, WYRMS_TALON) < 20))
 					{
 						giveItems(killer, WYRMS_TALON, 4);
-						if (getQuestItemsCount(killer, WYRMS_TALON) == 20)
+						if (getQuestItemsCount(killer, WYRMS_TALON) >= 20)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if ((getQuestItemsCount(killer, PURE_MITHRIL_ORE) >= 10) && (getQuestItemsCount(killer, ANT_SOLDIER_ACID) >= 20))
@@ -339,7 +343,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					if (hasQuestItems(killer, MOONFLOWER_CHARM, ADONIUS_LIST) && (getQuestItemsCount(killer, SPIDER_ICHOR) < 20))
 					{
 						giveItems(killer, SPIDER_ICHOR, 4);
-						if (getQuestItemsCount(killer, SPIDER_ICHOR) == 20)
+						if (getQuestItemsCount(killer, SPIDER_ICHOR) >= 20)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if (getQuestItemsCount(killer, HARPYS_DOWN) >= 20)
@@ -359,7 +363,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					if (hasQuestItems(killer, MOONFLOWER_CHARM, PUSHKINS_LIST) && (getQuestItemsCount(killer, PURE_MITHRIL_ORE) < 10))
 					{
 						giveItems(killer, PURE_MITHRIL_ORE, 2);
-						if (getQuestItemsCount(killer, PURE_MITHRIL_ORE) == 10)
+						if (getQuestItemsCount(killer, PURE_MITHRIL_ORE) >= 10)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 							if ((getQuestItemsCount(killer, WYRMS_TALON) >= 20) && (getQuestItemsCount(killer, ANT_SOLDIER_ACID) >= 20))
@@ -417,7 +421,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					if (!hasQuestItems(killer, TEARS_OF_UNICORN) && hasQuestItems(killer, MOONFLOWER_CHARM, TALINS_SPEAR, GRAIL_OF_PURITY) && (npc.getKillingBlowWeapon() == TALINS_SPEAR))
 					{
 						takeItems(killer, TALINS_SPEAR, 1);
-						takeItems(killer, GRAIL_OF_PURITY, 1);
+						takeItems(killer, GRAIL_OF_PURITY, -1);
 						giveItems(killer, TEARS_OF_UNICORN, 1);
 						qs.setCond(19, true);
 					}
@@ -475,7 +479,7 @@ public class Q00218_TestimonyOfLife extends Quest
 					{
 						giveAdena(player, 342288, true);
 						giveItems(player, MARK_OF_LIFE, 1);
-						addExpAndSp(player, 1886832, 125918);
+						addExpAndSp(player, 943416, 62959);
 						qs.exitQuest(false, true);
 						player.sendPacket(new SocialAction(player.getObjectId(), 3));
 						htmltext = "30460-07.html";
@@ -497,8 +501,8 @@ public class Q00218_TestimonyOfLife extends Quest
 						else
 						{
 							giveItems(player, CAMOMILE_CHARM, 1);
-							takeItems(player, MOONFLOWER_CHARM, 1);
-							takeItems(player, WATER_OF_LIFE, 1);
+							takeItems(player, MOONFLOWER_CHARM, -1);
+							takeItems(player, WATER_OF_LIFE, -1);
 							qs.setCond(21, true);
 							htmltext = "30154-09.html";
 						}
@@ -558,7 +562,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						else if (hasQuestItems(player, PURE_MITHRIL_CUP))
 						{
 							giveItems(player, THALIAS_1ST_LETTER, 1);
-							takeItems(player, PURE_MITHRIL_CUP, 1);
+							takeItems(player, PURE_MITHRIL_CUP, -1);
 							qs.setCond(7, true);
 							htmltext = "30371-06.html";
 						}
@@ -598,7 +602,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						}
 						else if (hasQuestItems(player, TALINS_SPEAR, ISAELS_LETTER))
 						{
-							takeItems(player, ISAELS_LETTER, 1);
+							takeItems(player, ISAELS_LETTER, -1);
 							giveItems(player, GRAIL_OF_PURITY, 1);
 							qs.setCond(18, true);
 							htmltext = "30371-16.html";
@@ -609,7 +613,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						}
 						else if (hasQuestItems(player, TEARS_OF_UNICORN))
 						{
-							takeItems(player, TEARS_OF_UNICORN, 1);
+							takeItems(player, TEARS_OF_UNICORN, -1);
 							giveItems(player, WATER_OF_LIFE, 1);
 							qs.setCond(20, true);
 							htmltext = "30371-18.html";
@@ -635,8 +639,8 @@ public class Q00218_TestimonyOfLife extends Quest
 						}
 						else if (hasQuestItems(player, ANDARIEL_SCRIPTURE_COPY))
 						{
-							takeItems(player, ARKENIAS_CONTRACT, 1);
-							takeItems(player, ANDARIEL_SCRIPTURE_COPY, 1);
+							takeItems(player, ARKENIAS_CONTRACT, -1);
+							takeItems(player, ANDARIEL_SCRIPTURE_COPY, -1);
 							giveItems(player, STARDUST, 1);
 							qs.setCond(12, true);
 							htmltext = "30419-06.html";
@@ -664,7 +668,7 @@ public class Q00218_TestimonyOfLife extends Quest
 						{
 							if ((getQuestItemsCount(player, SPIDER_ICHOR) >= 20) && (getQuestItemsCount(player, HARPYS_DOWN) >= 20))
 							{
-								takeItems(player, ADONIUS_LIST, 1);
+								takeItems(player, ADONIUS_LIST, -1);
 								giveItems(player, ANDARIEL_SCRIPTURE_COPY, 1);
 								takeItems(player, SPIDER_ICHOR, -1);
 								takeItems(player, HARPYS_DOWN, -1);
@@ -700,14 +704,14 @@ public class Q00218_TestimonyOfLife extends Quest
 							if (hasQuestItems(player, TALINS_SPEAR_BLADE, TALINS_SPEAR_SHAFT, TALINS_RUBY, TALINS_AQUAMARINE, TALINS_AMETHYST, TALINS_PERIDOT))
 							{
 								giveItems(player, TALINS_SPEAR, 1);
-								takeItems(player, ISAELS_INSTRUCTIONS, 1);
+								takeItems(player, ISAELS_INSTRUCTIONS, -1);
 								giveItems(player, ISAELS_LETTER, 1);
-								takeItems(player, TALINS_SPEAR_BLADE, 1);
-								takeItems(player, TALINS_SPEAR_SHAFT, 1);
-								takeItems(player, TALINS_RUBY, 1);
-								takeItems(player, TALINS_AQUAMARINE, 1);
-								takeItems(player, TALINS_AMETHYST, 1);
-								takeItems(player, TALINS_PERIDOT, 1);
+								takeItems(player, TALINS_SPEAR_BLADE, -1);
+								takeItems(player, TALINS_SPEAR_SHAFT, -1);
+								takeItems(player, TALINS_RUBY, -1);
+								takeItems(player, TALINS_AQUAMARINE, -1);
+								takeItems(player, TALINS_AMETHYST, -1);
+								takeItems(player, TALINS_PERIDOT, -1);
 								qs.setCond(17, true);
 								htmltext = "30655-04.html";
 							}

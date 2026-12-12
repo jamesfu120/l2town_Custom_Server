@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when an {@code Item} is added to a player's clan warehouse.<br>
+ * It handles the logic for updating the warehouse contents and notifying relevant systems.
  * @author UnAfraid
  */
 public class OnPlayerClanWHItemAdd implements IBaseEvent
@@ -31,6 +33,13 @@ public class OnPlayerClanWHItemAdd implements IBaseEvent
 	private final Item _item;
 	private final ItemContainer _container;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanWHItemAdd} event.<br>
+	 * It stores the player, the item added, and the target container.
+	 * @param player The {@code Player} who triggered the action.
+	 * @param item The {@code Item} that was added to the warehouse.
+	 * @param container The {@code ItemContainer} where the item was placed.
+	 */
 	public OnPlayerClanWHItemAdd(Player player, Item item, ItemContainer container)
 	{
 		_player = player;
@@ -38,21 +47,41 @@ public class OnPlayerClanWHItemAdd implements IBaseEvent
 		_container = container;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was added to the clan warehouse.
+	 * @return The {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemContainer} associated with this event.<br>
+	 * This is the container where the item was added.
+	 * @return the {@code ItemContainer} instance.
+	 */
 	public ItemContainer getContainer()
 	{
 		return _container;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a specific {@code EventType} constant.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

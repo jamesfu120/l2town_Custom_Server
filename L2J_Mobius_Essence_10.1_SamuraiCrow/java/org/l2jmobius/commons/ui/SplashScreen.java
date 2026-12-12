@@ -33,6 +33,8 @@ import javax.swing.JFrame;
 import javax.swing.JWindow;
 
 /**
+ * This class handles the display of the initial splash screen during application startup.<br>
+ * It manages the visual presentation and lifecycle of the {@code JWindow} component.
  * @author Mobius
  */
 public class SplashScreen extends JWindow
@@ -40,16 +42,20 @@ public class SplashScreen extends JWindow
 	private final Image _image;
 	
 	/**
-	 * @param path of image file
-	 * @param time in milliseconds
-	 * @param parent frame to set visible after time ends
+	 * Creates a new {@code SplashScreen} instance.<br>
+	 * This constructor initializes the splash screen with an image and sets a timer to hide it.<br>
+	 * It also handles making the parent frame visible after the display time ends.
+	 * @param path The file path of the image to display.
+	 * @param time The duration to show the splash screen in milliseconds.
+	 * @param parent The {@code JFrame} to make visible once the splash screen is closed.
 	 */
 	public SplashScreen(String path, long time, JFrame parent)
 	{
 		setBackground(new Color(0, 255, 0, 0)); // Transparency.
 		_image = Toolkit.getDefaultToolkit().getImage(path);
 		final ImageIcon imageIcon = new ImageIcon(_image);
-		setSize(imageIcon.getIconWidth(), imageIcon.getIconHeight());
+		final int iconWidth = imageIcon.getIconWidth();
+		setSize(iconWidth, imageIcon.getIconHeight());
 		setLocationRelativeTo(null);
 		setAlwaysOnTop(true);
 		setVisible(true);
@@ -73,9 +79,14 @@ public class SplashScreen extends JWindow
 				
 				dispose();
 			}
-		}, imageIcon.getIconWidth() > 0 ? time : 100);
+		}, iconWidth > 0 ? time : 100);
 	}
 	
+	/**
+	 * Draws the splash screen image onto the component.<br>
+	 * This method uses the provided {@code Graphics} object to render the visual content.
+	 * @param g The {@code Graphics} context used for drawing.
+	 */
 	@Override
 	public void paint(Graphics g)
 	{

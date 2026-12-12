@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Creature} enters a new zone.<br>
+ * It holds the necessary data for handling logic related to zone transitions.
  * @author UnAfraid
  */
 public class OnCreatureZoneEnter implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnCreatureZoneEnter implements IBaseEvent
 	private final Creature _creature;
 	private final ZoneType _zone;
 	
+	/**
+	 * Creates a new {@code OnCreatureZoneEnter} event.<br>
+	 * This method initializes the event with a specific creature and zone type.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the area entered.
+	 */
 	public OnCreatureZoneEnter(Creature creature, ZoneType zone)
 	{
 		_creature = creature;
 		_zone = zone;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} associated with this event.<br>
+	 * This method returns the entity that triggered the zone entry.
+	 * @return the {@code Creature} object.
+	 */
 	public Creature getCreature()
 	{
 		return _creature;
 	}
 	
+	/**
+	 * Retrieves the {@code ZoneType} associated with this event.<br>
+	 * This identifies which zone the creature entered.
+	 * @return the {@code ZoneType} of the current event.
+	 */
 	public ZoneType getZone()
 	{
 		return _zone;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneRankingInfo;
 
 /**
+ * This packet is sent by the client to request ranking information for ExDethrone.<br>
+ * It allows the server to identify which specific data needs to be returned to the player.
  * @author Lefteris
  */
 public class RequestExDethroneRankingInfo extends ClientPacket

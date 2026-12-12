@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.entity.cubic.conditions.ICubicCondition;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class serves as the base template for {@code Cubic} entities.<br>
+ * It defines the default properties and behaviors for cubic-based actors in the game world.
  * @author UnAfraid
  */
 public class CubicTemplate extends CreatureTemplate implements ICubicConditionHolder
@@ -45,6 +47,12 @@ public class CubicTemplate extends CreatureTemplate implements ICubicConditionHo
 	private final List<ICubicCondition> _conditions = new ArrayList<>();
 	private final List<CubicSkill> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code CubicTemplate} using the provided data.<br>
+	 * This constructor initializes all internal fields from a {@code StatSet}.<br>
+	 * It sets values for properties like level, duration, and power.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	public CubicTemplate(StatSet set)
 	{
 		super(set);
@@ -59,63 +67,127 @@ public class CubicTemplate extends CreatureTemplate implements ICubicConditionHo
 		_targetType = set.getEnum("targetType", CubicTargetType.class, CubicTargetType.TARGET);
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code CubicTemplate}.<br>
+	 * This ID is used to distinguish between different templates.
+	 * @return The unique integer ID of the template.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the level of this {@code CubicTemplate}.<br>
+	 * This value represents the base level assigned to the template.
+	 * @return The current level as an {@code int}.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the slot index of this {@code CubicTemplate}.<br>
+	 * This value identifies where the template is located.
+	 * @return The integer value of the slot.
+	 */
 	public int getSlot()
 	{
 		return _slot;
 	}
 	
+	/**
+	 * Retrieves the duration of the {@code CubicTemplate}.<br>
+	 * This value represents how long the effect lasts.
+	 * @return The duration as an {@code int}.
+	 */
 	public int getDuration()
 	{
 		return _duration;
 	}
 	
+	/**
+	 * Retrieves the delay value for this {@code CubicTemplate}.<br>
+	 * This value represents the time interval between actions.
+	 * @return The current delay as an {@code int}.
+	 */
 	public int getDelay()
 	{
 		return _delay;
 	}
 	
+	/**
+	 * Retrieves the maximum number of allowed instances.<br>
+	 * This value is stored in the {@code _maxCount} field.
+	 * @return The maximum count as an {@code int}.
+	 */
 	public int getMaxCount()
 	{
 		return _maxCount;
 	}
 	
+	/**
+	 * Retrieves the maximum number of uses for this {@code CubicTemplate}.<br>
+	 * This value determines how many times the cubic can be activated.
+	 * @return The total number of allowed uses.
+	 */
 	public int getUseUp()
 	{
 		return _useUp;
 	}
 	
+	/**
+	 * Retrieves the target type for this cubic template.<br>
+	 * This determines what kind of entities can be affected by the cubic.
+	 * @return the {@code CubicTargetType} associated with this template.
+	 */
 	public CubicTargetType getTargetType()
 	{
 		return _targetType;
 	}
 	
+	/**
+	 * Retrieves the list of skills associated with this {@code CubicTemplate}.<br>
+	 * This method returns all {@code CubicSkill} objects defined for this template.
+	 * @return a {@code List} containing all {@code CubicSkill} objects.
+	 */
 	public List<CubicSkill> getCubicSkills()
 	{
 		return _skills;
 	}
 	
+	/**
+	 * Retrieves the base physical attack power.<br>
+	 * This value is cast from a {@code double} to an {@code int}.
+	 * @return The base physical attack power as an {@code int}.
+	 */
 	@Override
 	public int getBasePAtk()
 	{
 		return (int) _power;
 	}
 	
+	/**
+	 * Retrieves the base magic attack power.<br>
+	 * This value is cast from a {@code double} to an {@code int}.
+	 * @return The base magic attack power as an {@code int}.
+	 */
 	@Override
 	public int getBaseMAtk()
 	{
 		return (int) _power;
 	}
 	
+	/**
+	 * Checks if all required conditions for a {@code Cubic} are met.<br>
+	 * This method iterates through the list of conditions defined in the template.<br>
+	 * It returns {@code false} if any single condition fails to be satisfied.
+	 * @param cubic The {@code Cubic} object being validated.
+	 * @param owner The {@code Creature} who owns the {@code Cubic}.
+	 * @param target The {@code WorldObject} that is the target of the action.
+	 * @return {@code true} if all conditions pass or if there are no conditions, and {@code false} otherwise.
+	 */
 	@Override
 	public boolean validateConditions(Cubic cubic, Creature owner, WorldObject target)
 	{
@@ -135,12 +207,22 @@ public class CubicTemplate extends CreatureTemplate implements ICubicConditionHo
 		return true;
 	}
 	
+	/**
+	 * Adds a new condition to the template.<br>
+	 * This method stores the provided {@code ICubicCondition} in the internal list.
+	 * @param condition The {@code ICubicCondition} to be added.
+	 */
 	@Override
 	public void addCondition(ICubicCondition condition)
 	{
 		_conditions.add(condition);
 	}
 	
+	/**
+	 * Returns a string representation of the {@code CubicTemplate}.<br>
+	 * This includes all primary attributes and lists.
+	 * @return A formatted string containing the template data.
+	 */
 	@Override
 	public String toString()
 	{

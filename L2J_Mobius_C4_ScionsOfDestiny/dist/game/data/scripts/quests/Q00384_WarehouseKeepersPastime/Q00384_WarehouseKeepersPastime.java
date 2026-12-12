@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00384_WarehouseKeepersPastime;
 
@@ -32,7 +36,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Warehouse Keeper's Pastime (384)
- * @author Zealar
+ * @author Zealar, Mobius
  * @since 2.6.0.0
  */
 public class Q00384_WarehouseKeepersPastime extends Quest
@@ -96,7 +100,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 		super(384, "Warehouse Keeper's Pastime");
 		addStartNpc(CLIFF);
 		addTalkId(CLIFF, WAREHOUSE_CHIEF_BAXT);
-		addKillId(WAREHOUSE_CHIEF_BAXT, DUST_WIND, INNERSEN, CLIFF, CONGERER, CARINKAIN, CONNABI, HUNTER_GARGOYLE, NIGHTMARE_GUIDE, DRAGON_BEARER_WARRIOR, DRAGON_BEARER_CHIEF, DUST_WIND_HOLD, WEIRD_DRAKE, THUNDER_WYRM_HOLD, CADEINE, CONGERER_LORD, DRAGON_BEARER_ARCHER, NIGHTMARE_LORD, SANHIDRO, GIANT_MONSTEREYE, BARTAL, HUNTER_GARGOYLE_HOLD, ROT_GOLEM, GRAVE_GUARD, TULBEN, NIGHTMARE_KEEPER, LUMINUN, THUNDER_WYRM);
+		addKillId(DUST_WIND, INNERSEN, CONGERER, CARINKAIN, CONNABI, HUNTER_GARGOYLE, NIGHTMARE_GUIDE, DRAGON_BEARER_WARRIOR, DRAGON_BEARER_CHIEF, DUST_WIND_HOLD, WEIRD_DRAKE, THUNDER_WYRM_HOLD, CADEINE, CONGERER_LORD, DRAGON_BEARER_ARCHER, NIGHTMARE_LORD, SANHIDRO, GIANT_MONSTEREYE, BARTAL, HUNTER_GARGOYLE_HOLD, ROT_GOLEM, GRAVE_GUARD, TULBEN, NIGHTMARE_KEEPER, LUMINUN, THUNDER_WYRM);
 		registerQuestItems(Q_IRONGATE_MEDAL);
 	}
 	
@@ -161,6 +165,11 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				{
 					if (event.equals("QUEST_ACCEPTED"))
 					{
+						if (!qs.isCreated() || (player.getLevel() < 40))
+						{
+							return null;
+						}
+						
 						playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
 						qs.setMemoState(384);
 						qs.startQuest();
@@ -191,6 +200,11 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 						}
 						case 6:
 						{
+							if (!qs.isStarted())
+							{
+								return null;
+							}
+							
 							qs.exitQuest(true);
 							return "30182-08.html";
 						}
@@ -273,6 +287,11 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 						}
 						case 6:
 						{
+							if (!qs.isStarted())
+							{
+								return null;
+							}
+							
 							qs.exitQuest(true);
 							return "30685-08.html";
 						}
@@ -347,7 +366,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	private String takeHtml(Player player, QuestState qs, int num, int npcId)
@@ -705,7 +724,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 			{
 				case HUNTER_GARGOYLE:
 				{
-					if (getRandom(1000) < 328)
+					if (getRandom(100) < 22)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -713,7 +732,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case DUST_WIND:
 				{
-					if (getRandom(100) < 35)
+					if (getRandom(100) < 22)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -721,7 +740,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case THUNDER_WYRM:
 				{
-					if (getRandom(1000) < 312)
+					if (getRandom(100) < 21)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -729,7 +748,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case DUST_WIND_HOLD:
 				{
-					if (getRandom(100) < 35)
+					if (getRandom(100) < 22)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -737,7 +756,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case THUNDER_WYRM_HOLD:
 				{
-					if (getRandom(1000) < 312)
+					if (getRandom(100) < 21)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -745,7 +764,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case HUNTER_GARGOYLE_HOLD:
 				{
-					if (getRandom(1000) < 328)
+					if (getRandom(100) < 22)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -753,7 +772,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case GIANT_MONSTEREYE:
 				{
-					if (getRandom(1000) < 176)
+					if (getRandom(100) < 14)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -761,7 +780,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case ROT_GOLEM:
 				{
-					if (getRandom(1000) < 226)
+					if (getRandom(100) < 14)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -769,7 +788,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case WEIRD_DRAKE:
 				{
-					if (getRandom(1000) < 218)
+					if (getRandom(100) < 15)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -777,7 +796,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case CARINKAIN:
 				{
-					if (getRandom(1000) < 216)
+					if (getRandom(100) < 15)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -785,7 +804,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case GRAVE_GUARD:
 				{
-					if (getRandom(1000) < 312)
+					if (getRandom(100) < 21)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -793,7 +812,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case TULBEN:
 				{
-					if (getRandom(1000) < 522)
+					if (getRandom(100) < 34)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -801,7 +820,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case DRAGON_BEARER_CHIEF:
 				{
-					if (getRandom(100) < 38)
+					if (getRandom(100) < 24)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -809,7 +828,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case DRAGON_BEARER_WARRIOR:
 				{
-					if (getRandom(100) < 39)
+					if (getRandom(100) < 23)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -817,7 +836,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case DRAGON_BEARER_ARCHER:
 				{
-					if (getRandom(1000) < 372)
+					if (getRandom(100) < 24)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -825,7 +844,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case CONGERER_LORD:
 				{
-					if (getRandom(1000) < 802)
+					if (getRandom(100) < 61)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -833,7 +852,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case CONGERER:
 				{
-					if (getRandom(1000) < 844)
+					if (getRandom(100) < 60)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -841,7 +860,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case NIGHTMARE_GUIDE:
 				{
-					if (getRandom(1000) < 118)
+					if (getRandom(100) < 9)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -849,7 +868,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case NIGHTMARE_KEEPER:
 				{
-					if (getRandom(100) < 17)
+					if (getRandom(100) < 12)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -857,7 +876,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case NIGHTMARE_LORD:
 				{
-					if (getRandom(1000) < 144)
+					if (getRandom(100) < 11)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -865,7 +884,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case CADEINE:
 				{
-					if (getRandom(1000) < 162)
+					if (getRandom(100) < 12)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -873,7 +892,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case SANHIDRO:
 				{
-					if (getRandom(100) < 25)
+					if (getRandom(100) < 15)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -881,7 +900,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case CONNABI:
 				{
-					if (getRandom(1000) < 272)
+					if (getRandom(100) < 16)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -889,7 +908,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case BARTAL:
 				{
-					if (getRandom(100) < 27)
+					if (getRandom(100) < 18)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -897,7 +916,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case LUMINUN:
 				{
-					if (getRandom(100) < 32)
+					if (getRandom(100) < 19)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}
@@ -905,7 +924,7 @@ public class Q00384_WarehouseKeepersPastime extends Quest
 				}
 				case INNERSEN:
 				{
-					if (getRandom(1000) < 346)
+					if (getRandom(100) < 20)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_IRONGATE_MEDAL, 1, 0, 1, true);
 					}

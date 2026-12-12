@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
+/**
+ * Represents the possible outcomes of a duel between two players.<br>
+ * This enum is used to determine which player won or if the duel ended in a draw.
+ */
 public enum DuelResult
 {
 	CONTINUE,

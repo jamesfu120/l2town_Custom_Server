@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.EnchantResult;
 
 /**
- * @version $Revision: 1.3.4.4 $ $Date: 2005/03/29 23:15:33 $
+ * Handles a request from the client to retrieve an item from a pet.<br>
+ * This packet allows players to interact with their pets to access stored items.
  */
 public class RequestGetItemFromPet extends ClientPacket
 {
@@ -74,15 +75,21 @@ public class RequestGetItemFromPet extends ClientPacket
 		}
 		
 		final Pet pet = player.getSummon().asPet();
+		if (pet.isDead())
+		{
+			return;
+		}
+		
 		final Item item = pet.getInventory().getItemByObjectId(_objectId);
 		if (item == null)
 		{
 			return;
 		}
 		
-		if (_amount > item.getCount())
+		final long itemCount = item.getCount();
+		if (_amount > itemCount)
 		{
-			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to get item with oid " + _objectId + " from pet but has invalid count " + _amount + " item count: " + item.getCount(), GeneralConfig.DEFAULT_PUNISH);
+			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to get item with oid " + _objectId + " from pet but has invalid count " + _amount + " item count: " + itemCount, GeneralConfig.DEFAULT_PUNISH);
 			return;
 		}
 		

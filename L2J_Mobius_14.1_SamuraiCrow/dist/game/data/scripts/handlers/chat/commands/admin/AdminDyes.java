@@ -24,6 +24,7 @@ import java.util.StringTokenizer;
 
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -32,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectList;
 
 /**
+ * Handles administrative commands for applying dyes to objects.<br>
+ * This class allows administrators to modify the visual appearance of items in the game world.
  * @author CostyKiller
  */
 public class AdminDyes implements IAdminCommandHandler
@@ -43,15 +46,27 @@ public class AdminDyes implements IAdminCommandHandler
 		"admin_dye_reset"
 	};
 	
+	/**
+	 * Processes administrative commands for managing player tattoos.<br>
+	 * This method handles menu display, level updates, and resets for dye slots.<br>
+	 * It validates the target before applying any changes to account variables or skills.
+	 * @param command The command string sent by the administrator.
+	 * @param activeChar The {@code Player} object who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
-		if ((activeChar.getTarget() == null) || !activeChar.getTarget().isPlayer())
+		final Player target;
+		final WorldObject activeCharTarget = activeChar.getTarget();
+		if ((activeCharTarget == null) || !activeCharTarget.isPlayer())
 		{
-			activeChar.sendMessage("Invalid target!");
-			return false;
+			target = activeChar;
 		}
-		Player target = activeChar.getTarget() != null ? activeChar.getTarget().asPlayer() : activeChar.asPlayer();
+		else
+		{
+			target = activeCharTarget.asPlayer();
+		}
 		
 		if (command.startsWith("admin_dye_menu"))
 		{
@@ -239,9 +254,11 @@ public class AdminDyes implements IAdminCommandHandler
 	}
 	
 	/**
-	 * Helper method to build and send the dye menu HTML
-	 * @param activeChar the admin character
-	 * @param target the target player
+	 * Displays the dye menu to an administrator.<br>
+	 * This method retrieves the target's current dye levels from {@code AccountVariables}.<br>
+	 * It then sends a formatted HTML message to the {@code activeChar}.
+	 * @param activeChar The player who will view the menu.
+	 * @param target The player whose dye information will be displayed.
 	 */
 	private void showDyeMenu(Player activeChar, Player target)
 	{
@@ -264,6 +281,11 @@ public class AdminDyes implements IAdminCommandHandler
 		activeChar.sendPacket(new NpcHtmlMessage(0, 1, content));
 	}
 	
+	/**
+	 * Retrieves the list of available admin dye commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

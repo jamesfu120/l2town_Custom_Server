@@ -44,6 +44,10 @@ import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.siege.TowerSpawn;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Manages the logic and state for siege mechanics within the game world.<br>
+ * This class handles {@code Castle} ownership, {@code TowerSpawn} management, and related siege events.
+ */
 public class SiegeManager
 {
 	private static final Logger LOGGER = Logger.getLogger(SiegeManager.class.getName());
@@ -60,13 +64,25 @@ public class SiegeManager
 	private int _flagMaxCount = 1; // Changeable in siege.config.
 	private int _siegeClanMinLevel = 4; // Changeable in siege.config.
 	private int _siegeLength = 120; // Time in minute. Changeable in siege.config.
+	private boolean _defendersCanDamageGates = false;
+	private boolean _petsCanDamageGates = false;
 	private int _bloodAllianceReward = 0; // Number of Blood Alliance items reward for successful castle defending.
 	
+	/**
+	 * Initializes a new instance of the {@code SiegeManager}.<br>
+	 * This constructor calls the internal {@code load()} method to populate data.
+	 */
 	protected SiegeManager()
 	{
 		load();
 	}
 	
+	/**
+	 * Grants siege skills to a specific player.<br>
+	 * The skills are determined by the character's noble status.<br>
+	 * It uses {@code SkillData} to fetch and add the correct skills.
+	 * @param character The {@code Player} who will receive the new skills.
+	 */
 	public void addSiegeSkills(Player character)
 	{
 		for (Skill sk : SkillData.getInstance().getSiegeSkills(character.isNoble(), character.getClan().getCastleId() > 0))
@@ -76,9 +92,12 @@ public class SiegeManager
 	}
 	
 	/**
-	 * @param clan The Clan of the player
-	 * @param castleid
-	 * @return true if the clan is registered or owner of a castle
+	 * Checks if a specific clan is registered for a siege.<br>
+	 * This method verifies the registration status in the database.<br>
+	 * It returns {@code true} if the clan owns the castle or is registered for it.
+	 * @param clan The {@code Clan} object to check.
+	 * @param castleid The unique identifier of the castle.
+	 * @return {@code true} if the clan is registered, {@code false} otherwise.
 	 */
 	public boolean checkIsRegistered(Clan clan, int castleid)
 	{
@@ -115,6 +134,12 @@ public class SiegeManager
 		return register;
 	}
 	
+	/**
+	 * Removes all siege skills from a specific player.<br>
+	 * This method checks if the character is a noble to determine which skills to remove.<br>
+	 * It iterates through the relevant skills and calls {@code removeSkill} on the {@code Player}.
+	 * @param character The {@code Player} whose skills will be removed.
+	 */
 	public void removeSiegeSkills(Player character)
 	{
 		for (Skill sk : SkillData.getInstance().getSiegeSkills(character.isNoble(), character.getClan().getCastleId() > 0))
@@ -123,6 +148,11 @@ public class SiegeManager
 		}
 	}
 	
+	/**
+	 * Loads the siege configuration from the {@code SIEGE_CONFIG_FILE}.<br>
+	 * It populates various siege settings and tower data.<br>
+	 * This method also initializes control towers and flame towers for each castle.
+	 */
 	private void load()
 	{
 		final ConfigReader siegeConfig = new ConfigReader(SIEGE_CONFIG_FILE);
@@ -136,13 +166,16 @@ public class SiegeManager
 		_siegeClanMinLevel = siegeConfig.getInt("SiegeClanMinLevel", 5);
 		_siegeLength = siegeConfig.getInt("SiegeLength", 120);
 		_bloodAllianceReward = siegeConfig.getInt("BloodAllianceReward", 1);
+		_defendersCanDamageGates = siegeConfig.getBoolean("DefendersCanDamageGates", false);
+		_petsCanDamageGates = siegeConfig.getBoolean("PetsCanDamageGates", false);
 		
 		for (Castle castle : CastleManager.getInstance().getCastles())
 		{
 			final List<TowerSpawn> controlTowers = new ArrayList<>();
+			final String name = castle.getName();
 			for (int i = 1; i < 0xFF; i++)
 			{
-				final String configKey = castle.getName() + "ControlTower" + i;
+				final String configKey = name + "ControlTower" + i;
 				if (!siegeConfig.containsKey(configKey))
 				{
 					break;
@@ -160,14 +193,14 @@ public class SiegeManager
 				}
 				catch (Exception e)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": Error while loading control tower(s) for " + castle.getName() + " castle.");
+					LOGGER.warning(getClass().getSimpleName() + ": Error while loading control tower(s) for " + name + " castle.");
 				}
 			}
 			
 			final List<TowerSpawn> flameTowers = new ArrayList<>();
 			for (int i = 1; i < 0xFF; i++)
 			{
-				final String configKey = castle.getName() + "FlameTower" + i;
+				final String configKey = name + "FlameTower" + i;
 				if (!siegeConfig.containsKey(configKey))
 				{
 					break;
@@ -191,94 +224,192 @@ public class SiegeManager
 				}
 				catch (Exception e)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": Error while loading flame tower(s) for " + castle.getName() + " castle.");
+					LOGGER.warning(getClass().getSimpleName() + ": Error while loading flame tower(s) for " + name + " castle.");
 				}
 			}
 			
-			_controlTowers.put(castle.getResidenceId(), controlTowers);
-			_flameTowers.put(castle.getResidenceId(), flameTowers);
-			MercTicketManager.MERCS_MAX_PER_CASTLE[castle.getResidenceId() - 1] = siegeConfig.getInt(castle.getName() + "MaxMercenaries", MercTicketManager.MERCS_MAX_PER_CASTLE[castle.getResidenceId() - 1]);
+			final int residenceId = castle.getResidenceId();
+			_controlTowers.put(residenceId, controlTowers);
+			_flameTowers.put(residenceId, flameTowers);
+			MercTicketManager.MERCS_MAX_PER_CASTLE[residenceId - 1] = siegeConfig.getInt(name + "MaxMercenaries", MercTicketManager.MERCS_MAX_PER_CASTLE[residenceId - 1]);
 			
 			if (castle.getOwnerId() != 0)
 			{
-				loadTrapUpgrade(castle.getResidenceId());
+				loadTrapUpgrade(residenceId);
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the list of control towers for a specific castle.<br>
+	 * This method looks up the towers based on the provided ID.
+	 * @param castleId The unique identifier of the castle.
+	 * @return A {@code List} of {@code TowerSpawn} objects or {@code null} if none exist.
+	 */
 	public List<TowerSpawn> getControlTowers(int castleId)
 	{
 		return _controlTowers.get(castleId);
 	}
 	
+	/**
+	 * Retrieves the list of flame towers for a specific castle.<br>
+	 * This method looks up the data based on the provided {@code castleId}.
+	 * @param castleId The unique identifier of the castle.
+	 * @return A {@code List} of {@code TowerSpawn} objects, or {@code null} if none exist.
+	 */
 	public List<TowerSpawn> getFlameTowers(int castleId)
 	{
 		return _flameTowers.get(castleId);
 	}
 	
+	/**
+	 * Retrieves the current siege cycle value.<br>
+	 * This value is used to determine the progression of the siege event.
+	 * @return The current {@code int} value of the siege cycle.
+	 */
 	public int getSiegeCycle()
 	{
 		return _siegeCycle;
 	}
 	
+	/**
+	 * Retrieves the maximum number of clans allowed to attack.<br>
+	 * This value is loaded from the configuration settings.
+	 * @return The maximum number of attacking clans as an {@code int}.
+	 */
 	public int getAttackerMaxClans()
 	{
 		return _attackerMaxClans;
 	}
 	
+	/**
+	 * Retrieves the time delay for attackers to respawn.<br>
+	 * This value is used during siege mechanics.
+	 * @return The respawn delay as an {@code int}.
+	 */
 	public int getAttackerRespawnDelay()
 	{
 		return _attackerRespawnDelay;
 	}
 	
+	/**
+	 * Retrieves the maximum number of clans allowed to defend a siege.<br>
+	 * This value is loaded from the configuration settings.
+	 * @return The maximum number of defender clans as an {@code int}.
+	 */
 	public int getDefenderMaxClans()
 	{
 		return _defenderMaxClans;
 	}
 	
+	/**
+	 * Retrieves the maximum number of flags allowed.<br>
+	 * This value is used to limit flag counts during a siege.
+	 * @return The maximum count of flags as an {@code int}.
+	 */
 	public int getFlagMaxCount()
 	{
 		return _flagMaxCount;
 	}
 	
+	/**
+	 * Retrieves the {@code Siege} object at a specific location.<br>
+	 * This method uses the coordinates from the provided {@code ILocational} object.
+	 * @param loc The location to check for an active siege.
+	 * @return The {@code Siege} instance at the location, or {@code null} if none exists.
+	 */
 	public Siege getSiege(ILocational loc)
 	{
 		return getSiege(loc.getX(), loc.getY(), loc.getZ());
 	}
 	
+	/**
+	 * Retrieves the {@code Siege} object at the location of a specific world object.<br>
+	 * This method uses the coordinates of the provided {@code WorldObject}.
+	 * @param activeObject The {@code WorldObject} used to determine the current location.
+	 * @return The {@code Siege} instance located at the object's position, or {@code null} if none exists.
+	 */
 	public Siege getSiege(WorldObject activeObject)
 	{
 		return getSiege(activeObject.getX(), activeObject.getY(), activeObject.getZ());
 	}
 	
+	/**
+	 * Retrieves the {@code Siege} object for a specific set of coordinates.<br>
+	 * This method checks all castles to see if the location is within their zone.<br>
+	 * It returns {@code null} if no siege is found at the given position.
+	 * @param x The x-coordinate of the location.
+	 * @param y The y-coordinate of the location.
+	 * @param z The z-coordinate of the location.
+	 * @return The {@code Siege} object for the area, or {@code null} if none exists.
+	 */
 	public Siege getSiege(int x, int y, int z)
 	{
 		for (Castle castle : CastleManager.getInstance().getCastles())
 		{
-			if (castle.getSiege().checkIfInZone(x, y, z))
+			final Siege siege = castle.getSiege();
+			if (siege.checkIfInZone(x, y, z))
 			{
-				return castle.getSiege();
+				return siege;
 			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Retrieves the minimum level required for a clan to participate in a siege.<br>
+	 * This value is loaded from the configuration settings.
+	 * @return The minimum level as an {@code int}.
+	 */
 	public int getSiegeClanMinLevel()
 	{
 		return _siegeClanMinLevel;
 	}
 	
+	/**
+	 * Retrieves the total duration of a siege.<br>
+	 * This value is used to determine how long a siege event lasts.
+	 * @return The length of the siege as an {@code int}.
+	 */
 	public int getSiegeLength()
 	{
 		return _siegeLength;
 	}
 	
+	/**
+	 * Retrieves the reward amount for a Blood Alliance.<br>
+	 * This value is loaded from the configuration files.
+	 * @return The integer reward value.
+	 */
 	public int getBloodAllianceReward()
 	{
 		return _bloodAllianceReward;
 	}
 	
+	/**
+	 * Checks whether the castle owner and defender clans can damage the castle gates and walls.
+	 * @return {@code true} if the defending side can damage the castle gates, {@code false} otherwise.
+	 */
+	public boolean canDefendersDamageGates()
+	{
+		return _defendersCanDamageGates;
+	}
+	
+	/**
+	 * Checks whether pets can damage the castle gates and walls.
+	 * @return {@code true} if pets can damage the castle gates, {@code false} otherwise.
+	 */
+	public boolean canPetsDamageGates()
+	{
+		return _petsCanDamageGates;
+	}
+	
+	/**
+	 * Retrieves a list of all active {@code Siege} objects.<br>
+	 * This method iterates through every castle provided by the {@code CastleManager}.
+	 * @return A {@code List} containing all {@code Siege} instances.
+	 */
 	public List<Siege> getSieges()
 	{
 		final List<Siege> sieges = new ArrayList<>();
@@ -290,6 +421,11 @@ public class SiegeManager
 		return sieges;
 	}
 	
+	/**
+	 * Loads the trap upgrade levels from the database for a specific castle.<br>
+	 * It updates the level of each tower in the {@code _flameTowers} map.
+	 * @param castleId The unique identifier of the castle to load.
+	 */
 	private void loadTrapUpgrade(int castleId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -310,6 +446,11 @@ public class SiegeManager
 		}
 	}
 	
+	/**
+	 * Provides the global instance of the {@code SiegeManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The active {@code SiegeManager} instance.
+	 */
 	public static SiegeManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

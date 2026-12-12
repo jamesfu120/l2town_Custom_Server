@@ -607,8 +607,8 @@
 		<hitTime>1000</hitTime>
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>0</isMagic> <!-- Auto generated with parser -->
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeCount>100</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>150</mpConsume>
 		<reuseDelay>300000</reuseDelay>
@@ -684,8 +684,8 @@
 		<coolTime>2000</coolTime>
 		<effectPoint>-1010</effectPoint>
 		<hitTime>2000</hitTime>
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>90</magicLevel>
 		<mpConsume>352</mpConsume>
 		<reuseDelay>8000</reuseDelay>
@@ -727,13 +727,13 @@
 		<effectPoint>-15000</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
-		<itemConsumeCount>2</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicLevel>90</magicLevel>
 		<mpConsume>103</mpConsume>
 		<reuseDelay>15000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>KNOCKBACK</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -770,6 +770,7 @@
 		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId>
 		<magicLevel>90</magicLevel>
+		<mpConsume>113</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -870,10 +871,11 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitTime>1000</hitTime>
-		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
+		<mpConsume>70</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkillByDamageDealt">
@@ -1037,6 +1039,15 @@
 		</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">78</value>
+			<value level="2">80</value>
+			<value level="3">82</value>
+			<value level="4">84</value>
+			<value level="5">86</value>
+			<value level="6">88</value>
+			<value level="7">90</value>
+		</magicLevel>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -1069,6 +1080,14 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">81</value>
+			<value level="2">83</value>
+			<value level="3">85</value>
+			<value level="4">87</value>
+			<value level="5">89</value>
+			<value level="6">90</value>
+		</magicLevel>
 		<trait>ANOMALY</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -1355,6 +1374,7 @@
 		<!-- Attacks the target with 5891 power. Ignores Shield Defense. Ignores 10% of the target's defense. Critical. Can be used only in the transcendent instance zones. -->
 		<icon>icon.hero_attack</icon>
 		<operateType>A1</operateType>
+		<mpConsume>35</mpConsume>
 	</skill>
 	<skill id="47240" toLevel="1" name="Glorious Warrior's Resurrection Cost Decrease">
 		<!-- XP Recovery Cost -10% -->
@@ -1379,11 +1399,12 @@
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>100</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>103</mpConsume>
+		<mpConsume>83</mpConsume>
+		<mpInitialConsume>20</mpInitialConsume>
 		<reuseDelay>900000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -1406,11 +1427,12 @@
 		<effectPoint>398</effectPoint>
 		<hitTime>5000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>5</itemConsumeCount>
+		<itemConsumeCount>3</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>249</mpConsume>
+		<mpConsume>198</mpConsume>
+		<mpInitialConsume>51</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<effects>
 			<effect name="RebalanceHP" />
@@ -1429,11 +1451,12 @@
 		<effectRange>1100</effectRange>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>78</magicLevel>
-		<mpConsume>55</mpConsume>
+		<mpConsume>39</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
@@ -1521,7 +1544,8 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>152</mpConsume>
+		<mpConsume>120</mpConsume>
+		<mpInitialConsume>32</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlot">
@@ -1545,11 +1569,12 @@
 		<effectRange>1100</effectRange>
 		<hitTime>3000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeCount>40</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>297</mpConsume>
+		<mpConsume>232</mpConsume>
+		<mpInitialConsume>65</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
@@ -1577,6 +1602,69 @@
 		<!-- <Sleep Skill>. The effect lasts for 5 sec. Inflicts Sleep on the target. -->
 		<icon>icon.skill4046_a</icon>
 		<operateType>A1</operateType>
+		<mpConsume>
+			<value level="1">11</value>
+			<value level="2">12</value>
+			<value level="3">13</value>
+			<value level="4">14</value>
+			<value level="5">15</value>
+			<value level="6">16</value>
+			<value level="7">17</value>
+			<value level="8">18</value>
+			<value level="9">19</value>
+			<value level="10">20</value>
+			<value level="11">21</value>
+			<value level="12">22</value>
+			<value level="13">23</value>
+			<value level="14">24</value>
+			<value level="15">25</value>
+			<value level="16">26</value>
+			<value level="17">27</value>
+			<value level="18">28</value>
+			<value level="19">29</value>
+			<value level="20">30</value>
+			<value level="21">31</value>
+			<value level="22">32</value>
+			<value level="23">33</value>
+			<value level="24">34</value>
+			<value level="25">35</value>
+			<value level="26">36</value>
+			<value level="27">37</value>
+			<value level="28">38</value>
+			<value level="29">39</value>
+			<value level="30">40</value>
+			<value level="31">41</value>
+			<value level="32">42</value>
+			<value level="33">43</value>
+			<value level="34">44</value>
+			<value level="35">45</value>
+			<value level="36">46</value>
+			<value level="37">47</value>
+			<value level="38">48</value>
+			<value level="39">49</value>
+			<value level="40">50</value>
+			<value level="41">51</value>
+			<value level="42">52</value>
+			<value level="43">53</value>
+			<value level="44">54</value>
+			<value level="45">55</value>
+			<value level="46">56</value>
+			<value level="47">57</value>
+			<value level="48">58</value>
+			<value level="49">59</value>
+			<value level="50">60</value>
+			<value level="51">61</value>
+			<value level="52">62</value>
+			<value level="53">63</value>
+			<value level="54">64</value>
+			<value level="55">65</value>
+			<value level="56">66</value>
+			<value level="57">67</value>
+			<value level="58">68</value>
+			<value level="59">69</value>
+			<value level="60">70</value>
+		</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 	</skill>
 	<skill id="47251" toLevel="27" name="Improved Wind Shackle">
 		<!-- Level 1: <Suppression skill>. Slows the enemy down. The effect lasts for 30 sec. Atk. Spd. -17%. Casting Spd. -17% -->
@@ -1608,11 +1696,117 @@
 		<!-- Level 27: <Suppression skill>. Slows the enemy down. The effect lasts for 30 sec. Atk. Spd. -23%. Casting Spd. -23% -->
 		<icon>icon.skill4038_a</icon>
 		<operateType>A1</operateType>
+		<mpConsume>
+			<value level="1">2</value>
+			<value level="2">8</value>
+			<value level="3">9</value>
+			<value level="4">11</value>
+			<value level="5">12</value>
+			<value level="6">28</value>
+			<value level="7">31</value>
+			<value level="8">35</value>
+			<value level="9">38</value>
+			<value level="10">41</value>
+			<value level="11">43</value>
+			<value level="12">44</value>
+			<value level="13">46</value>
+			<value level="14">48</value>
+			<value level="15">49</value>
+			<value level="16">51</value>
+			<value level="17">52</value>
+			<value level="18">53</value>
+			<value level="19">55</value>
+			<value level="20">60</value>
+			<value level="21">64</value>
+			<value level="22">65</value>
+			<value level="23">66</value>
+			<value level="24">67</value>
+			<value level="25">68</value>
+			<value level="26">69</value>
+			<value level="27">70</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">3</value>
+			<value level="5">3</value>
+			<value level="6">7</value>
+			<value level="7">8</value>
+			<value level="8">9</value>
+			<value level="9">10</value>
+			<value level="10">11</value>
+			<value level="11">11</value>
+			<value level="12">11</value>
+			<value level="13">12</value>
+			<value level="14">12</value>
+			<value level="15">13</value>
+			<value level="16">13</value>
+			<value level="17">13</value>
+			<value level="18">14</value>
+			<value level="19">14</value>
+			<value level="20">15</value>
+			<value level="21">15</value>
+			<value level="22">16</value>
+			<value level="23">17</value>
+			<value level="24">18</value>
+			<value level="25">19</value>
+			<value level="26">20</value>
+			<value level="27">21</value>
+		</mpInitialConsume>
 	</skill>
 	<skill id="47252" toLevel="45" name="Improved Dryad Root">
 		<!-- <Hold Skill>. The effect lasts for 5 sec. Holds the enemy. -->
 		<icon>icon.skill4047_a</icon>
 		<operateType>A1</operateType>
+		<mpConsume>
+			<value level="1">12</value>
+			<value level="2">14</value>
+			<value level="3">16</value>
+			<value level="4">18</value>
+			<value level="5">20</value>
+			<value level="6">22</value>
+			<value level="7">24</value>
+			<value level="8">26</value>
+			<value level="9">28</value>
+			<value level="10">30</value>
+			<value level="11">32</value>
+			<value level="12">34</value>
+			<value level="13">36</value>
+			<value level="14">38</value>
+			<value level="15">40</value>
+			<value level="16">42</value>
+			<value level="17">44</value>
+			<value level="18">46</value>
+			<value level="19">48</value>
+			<value level="20">50</value>
+			<value level="21">52</value>
+			<value level="22">54</value>
+			<value level="23">56</value>
+			<value level="24">58</value>
+			<value level="25">60</value>
+			<value level="26">62</value>
+			<value level="27">64</value>
+			<value level="28">66</value>
+			<value level="29">68</value>
+			<value level="30">70</value>
+			<value level="31">72</value>
+			<value level="32">74</value>
+			<value level="33">76</value>
+			<value level="34">78</value>
+			<value level="35">80</value>
+			<value level="36">82</value>
+			<value level="37">84</value>
+			<value level="38">86</value>
+			<value level="39">88</value>
+			<value level="40">90</value>
+			<value level="41">92</value>
+			<value level="42">94</value>
+			<value level="43">96</value>
+			<value level="44">98</value>
+			<value level="45">100</value>
+		</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 	</skill>
 	<skill id="47253" toLevel="3" name="Duress">
 		<!-- Level 1: <Hold skill>. For the target and nearby enemies:. Holds for5 sec. P. Atk. -30%. M. Atk. -30% -->
@@ -1637,11 +1831,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>
-			<value level="1">3</value>
-			<value level="2">4</value>
-			<value level="3">5</value>
-		</itemConsumeCount>
+		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
@@ -1650,10 +1840,15 @@
 			<value level="3">89</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">150</value>
-			<value level="2">158</value>
-			<value level="3">166</value>
+			<value level="1">113</value>
+			<value level="2">119</value>
+			<value level="3">125</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">37</value>
+			<value level="2">39</value>
+			<value level="3">41</value>
+		</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<trait>IMPRISON</trait>
 		<effects>
@@ -1704,6 +1899,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">87</value>
+			<value level="3">89</value>
+		</magicLevel>
 		<trait>IMPRISON</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -1733,11 +1933,10 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>5</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>82</magicLevel>
-		<mpConsume>91</mpConsume>
+		<mpConsume>68</mpConsume>
+		<mpInitialConsume>23</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<trait>ANOMALY</trait>
 		<effects>
@@ -1795,11 +1994,12 @@
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<itemConsumeCount>6</itemConsumeCount>
+		<itemConsumeCount>5</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>58</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>18</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalAttack">
@@ -1853,7 +2053,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>80</magicLevel>
-		<mpConsume>80</mpConsume>
+		<mpConsume>64</mpConsume>
+		<mpInitialConsume>16</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<effects>
 			<effect name="MagicalAttack">

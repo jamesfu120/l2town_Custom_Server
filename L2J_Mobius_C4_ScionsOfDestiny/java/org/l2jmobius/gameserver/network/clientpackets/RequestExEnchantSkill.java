@@ -40,7 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ShortcutRegister;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format chdd c: (id) 0xD0 h: (subid) 0x06 d: skill id d: skill level
+ * Handles the client request to perform an enchanted skill on an item.<br>
+ * This packet processes the logic for applying specific skills to equipment based on {@code EnchantSkillGroupsData}.<br>
+ * It validates the player's requirements and sends back the result via {@code ExEnchantSkillResult}.
  * @author -Wooden-
  */
 public class RequestExEnchantSkill extends ClientPacket
@@ -77,12 +79,14 @@ public class RequestExEnchantSkill extends ClientPacket
 			return;
 		}
 		
-		if (!player.isInsideRadius2D(trainer, Npc.INTERACTION_DISTANCE) && !player.isGM())
+		if (!player.isInsideRadius3D(trainer, Npc.INTERACTION_DISTANCE) && !player.isGM())
 		{
 			return;
 		}
 		
-		if (player.getSkillLevel(_skillId) >= _skillLevel)
+		final Skill knownSkill = player.getKnownSkill(_skillId);
+		final int knownValue = knownSkill == null ? 0 : (knownSkill.getSubLevel() > 0 ? knownSkill.getSubLevel() : knownSkill.getLevel());
+		if (knownValue >= _skillLevel)
 		{
 			return;
 		}
@@ -97,7 +101,7 @@ public class RequestExEnchantSkill extends ClientPacket
 			return;
 		}
 		
-		final Skill skill = SkillData.getInstance().getSkill(_skillId, _skillLevel);
+		final Skill skill = _skillLevel > 100 ? SkillData.getInstance().getSkill(_skillId, SkillData.getInstance().getMaxLevel(_skillId), _skillLevel) : SkillData.getInstance().getSkill(_skillId, _skillLevel);
 		int counts = 0;
 		int requiredSp = 10000000;
 		int requiredExp = 100000;
@@ -106,7 +110,7 @@ public class RequestExEnchantSkill extends ClientPacket
 		
 		for (EnchantSkillLearn s : EnchantSkillTreeData.getInstance().getAvailableEnchantSkills(player))
 		{
-			final Skill sk = SkillData.getInstance().getSkill(s.getId(), s.getLevel());
+			final Skill sk = s.getLevel() > 100 ? SkillData.getInstance().getSkill(s.getId(), SkillData.getInstance().getMaxLevel(s.getId()), s.getLevel()) : SkillData.getInstance().getSkill(s.getId(), s.getLevel());
 			if ((sk == null) || (sk != skill) || !trainer.getTemplate().canTeach(player.getPlayerClass()))
 			{
 				continue;
@@ -175,7 +179,7 @@ public class RequestExEnchantSkill extends ClientPacket
 		}
 		else
 		{
-			if (skill.getLevel() > 100)
+			if (skill.getSubLevel() > 0)
 			{
 				_skillLevel = baseLevel;
 				player.addSkill(SkillData.getInstance().getSkill(_skillId, _skillLevel), true);

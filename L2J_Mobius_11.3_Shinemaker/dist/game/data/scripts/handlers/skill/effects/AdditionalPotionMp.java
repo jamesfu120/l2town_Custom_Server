@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of extra {@code MP} when a potion is consumed.<br>
+ * It allows for specific modifications to the mana recovery provided by potions.
  * @author Mobius
  */
 public class AdditionalPotionMp extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code AdditionalPotionMp}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public AdditionalPotionMp(StatSet params)
 	{
 		super(params, Stat.ADDITIONAL_POTION_MP);

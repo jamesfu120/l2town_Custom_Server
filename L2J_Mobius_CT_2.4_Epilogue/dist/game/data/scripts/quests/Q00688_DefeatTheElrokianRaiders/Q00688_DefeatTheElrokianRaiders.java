@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00688_DefeatTheElrokianRaiders;
 
@@ -21,11 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Defeat the Elrokian Raiders! (688)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00688_DefeatTheElrokianRaiders extends Quest
 {
@@ -39,6 +42,8 @@ public class Q00688_DefeatTheElrokianRaiders extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 75;
 	private static final int DROP_RATE = 448;
+	private static final int ADENA_PER_NECKLACE = 3000;
+	private static final int DONATION_COUNT = 100;
 	
 	public Q00688_DefeatTheElrokianRaiders()
 	{
@@ -58,105 +63,108 @@ public class Q00688_DefeatTheElrokianRaiders extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (event.equals("32105-02.htm") || event.equals("32105-03.html"))
 		{
-			case "32105-02.htm":
-			case "32105-10.html":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				htmltext = event;
-				break;
+				return null;
 			}
-			case "32105-03.html":
+			
+			// The first page only puts the case; the accept lands on the second.
+			if (event.equals("32105-03.html"))
 			{
 				qs.startQuest();
-				htmltext = event;
-				break;
+			}
+			
+			return event;
+		}
+		
+		if (!qs.isStarted())
+		{
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "32105-10.html":
+			{
+				return event;
 			}
 			case "32105-06.html":
 			{
-				if (hasQuestItems(player, DINOSAUR_FANG_NECKLACE))
+				final long necklaces = getQuestItemsCount(player, DINOSAUR_FANG_NECKLACE);
+				if (necklaces == 0)
 				{
-					giveAdena(player, 3000 * getQuestItemsCount(player, DINOSAUR_FANG_NECKLACE), true);
-					takeItems(player, DINOSAUR_FANG_NECKLACE, -1);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				giveAdena(player, ADENA_PER_NECKLACE * necklaces, true);
+				takeItems(player, DINOSAUR_FANG_NECKLACE, -1);
+				return event;
 			}
 			case "donation":
 			{
-				if (getQuestItemsCount(player, DINOSAUR_FANG_NECKLACE) < 100)
+				if (getQuestItemsCount(player, DINOSAUR_FANG_NECKLACE) < DONATION_COUNT)
 				{
-					htmltext = "32105-07.html";
+					return "32105-07.html";
 				}
-				else
-				{
-					if (getRandom(1000) < 500)
-					{
-						giveAdena(player, 450000, true);
-						htmltext = "32105-08.html";
-					}
-					else
-					{
-						giveAdena(player, 150000, true);
-						htmltext = "32105-09.html";
-					}
-					
-					takeItems(player, DINOSAUR_FANG_NECKLACE, 100);
-				}
-				break;
+				
+				// The merchants scrape together whatever they can, so the bounty is a coin toss.
+				final boolean generous = getRandom(1000) < 500;
+				giveAdena(player, generous ? 450000 : 150000, true);
+				takeItems(player, DINOSAUR_FANG_NECKLACE, DONATION_COUNT);
+				return generous ? "32105-08.html" : "32105-09.html";
 			}
 			case "32105-11.html":
 			{
-				if (hasQuestItems(player, DINOSAUR_FANG_NECKLACE))
+				final long necklaces = getQuestItemsCount(player, DINOSAUR_FANG_NECKLACE);
+				if (necklaces > 0)
 				{
-					giveAdena(player, 3000 * getQuestItemsCount(player, DINOSAUR_FANG_NECKLACE), true);
+					giveAdena(player, ADENA_PER_NECKLACE * necklaces, true);
 				}
 				
 				qs.exitQuest(true, true);
-				htmltext = event;
-				break;
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		if (getRandom(1000) < DROP_RATE)
-		{
-			rewardItems(partyMember, DINOSAUR_FANG_NECKLACE, 1);
-			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "32105-01.htm" : "32105-04.html";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = hasQuestItems(player, DINOSAUR_FANG_NECKLACE) ? "32105-05.html" : "32105-12.html";
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32105-01.htm" : "32105-04.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		return hasQuestItems(player, DINOSAUR_FANG_NECKLACE) ? "32105-05.html" : "32105-12.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (getRandom(1000) >= DROP_RATE)
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, DINOSAUR_FANG_NECKLACE, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

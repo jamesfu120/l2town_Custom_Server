@@ -22,12 +22,18 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when an attempt to retry placing an item during an enchantment fails.<br>
+ * It informs the user that the action could not be completed.
  * @author Sdw
  */
 public class ExEnchantRetryToPutItemFail extends ServerPacket
 {
 	public static final ExEnchantRetryToPutItemFail STATIC_PACKET = new ExEnchantRetryToPutItemFail();
 	
+	/**
+	 * Creates a new instance of the {@code ExEnchantRetryToPutItemFail} packet.<br>
+	 * This constructor is used to initialize the packet for sending to the client.
+	 */
 	private ExEnchantRetryToPutItemFail()
 	{
 	}

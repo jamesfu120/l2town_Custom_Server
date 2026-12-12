@@ -80,6 +80,11 @@ public class Q10426_AssassinationOfTheKetraOrcCommander extends Quest
 			}
 			case "33852-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

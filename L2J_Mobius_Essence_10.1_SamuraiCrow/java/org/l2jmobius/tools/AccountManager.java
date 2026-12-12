@@ -93,9 +93,14 @@ import org.l2jmobius.commons.config.InterfaceConfig;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
+import org.l2jmobius.commons.ui.WindowSize;
 
 /**
+ * Provides a graphical user interface for managing game accounts.<br>
+ * This tool allows administrators to view, create, and modify account data via a {@code JFrame}.<br>
+ * It interacts with the database to perform various account-related operations.
  * @author Skache
  */
 public class AccountManager extends JFrame
@@ -117,7 +122,7 @@ public class AccountManager extends JFrame
 	private JButton _deleteButton;
 	private JTextField _searchAccount;
 	private JPasswordField _changePassword;
-	private JComboBox<String> _accuntSelcet;
+	private JComboBox<String> _accountSelect;
 	private JComboBox<String> _changeAccessLevelBox;
 	private JLabel _accountCount;
 	private JLabel _selectedAccount;
@@ -133,6 +138,10 @@ public class AccountManager extends JFrame
 	private static final int PAGE_SIZE = 1000; // Page limit.
 	private int currentPage = 1; // Initial page.
 	
+	/**
+	 * Initializes the {@code AccountManager} instance.<br>
+	 * This constructor determines whether to launch the graphical user interface or the console based on configuration settings. It sets system properties for hardware acceleration and activates themes if required.
+	 */
 	public AccountManager()
 	{
 		// GUI
@@ -147,6 +156,10 @@ public class AccountManager extends JFrame
 			{
 				DarkTheme.activate();
 			}
+			else
+			{
+				LightTheme.activate();
+			}
 			
 			gui();
 		}
@@ -156,6 +169,11 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Initializes and configures the main graphical user interface.<br>
+	 * This method sets up the window properties, tabbed panels, and event listeners.<br>
+	 * It also handles the splash screen display and resource cleanup on exit.
+	 */
 	private void gui()
 	{
 		// Show Splash Screen for 3 seconds.
@@ -164,6 +182,7 @@ public class AccountManager extends JFrame
 		setTitle("Mobius - Account Manager");
 		setMinimumSize(new Dimension(600, 400));
 		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		WindowSize.applyDefault(this);
 		setLocationRelativeTo(null);
 		
 		// Create tab panel.
@@ -206,6 +225,12 @@ public class AccountManager extends JFrame
 		setIconImages(icons);
 	}
 	
+	/**
+	 * Creates and initializes the UI panel for account creation.<br>
+	 * This method builds a {@code JPanel} containing fields for username, password, and access levels.<br>
+	 * It also includes buttons for creating accounts and testing database connections.
+	 * @return A configured {@code JPanel} object.
+	 */
 	private JPanel createAccountPanel()
 	{
 		final JPanel panel = new JPanel(new GridBagLayout());
@@ -305,6 +330,12 @@ public class AccountManager extends JFrame
 		return panel;
 	}
 	
+	/**
+	 * Creates and initializes the main UI panel for managing accounts.<br>
+	 * This method builds a layout containing search fields, account selection dropdowns, and action buttons.<br>
+	 * It sets up interactive components like password fields and access level selectors.
+	 * @return A {@code JPanel} containing the full account management interface.
+	 */
 	private JPanel manageAccountsPanel()
 	{
 		// Create the main panel.
@@ -467,28 +498,32 @@ public class AccountManager extends JFrame
 		centerPanel.add(new JLabel("Select Account:"), gbc);
 		
 		// Create a new combo box for account selection.
-		_accuntSelcet = new JComboBox<>();
-		_accuntSelcet.setPreferredSize(new Dimension(200, 25));
-		_accuntSelcet.setToolTipText("Select an account.");
-		_accuntSelcet.setEnabled(false); // Initially disabled until account is found.
-		_accuntSelcet.addActionListener(_ ->
+		_accountSelect = new JComboBox<>();
+		_accountSelect.setPreferredSize(new Dimension(200, 25));
+		_accountSelect.setToolTipText("Select an account.");
+		_accountSelect.setEnabled(false); // Initially disabled until account is found.
+		_accountSelect.addActionListener(_ ->
 		{
+			final String selectedAccount = (String) _accountSelect.getSelectedItem();
+			
 			// Enable password field when an account is selected.
-			if (_accuntSelcet.getSelectedItem() != null)
+			if (selectedAccount != null)
 			{
 				_changePassword.setEnabled(true);
 				_updateButton.setEnabled(true); // Enable the update button as well when account is selected.
 				_changeAccessLevelBox.setEnabled(true);
+				_selectedAccount.setText(selectedAccount);
 			}
 			else
 			{
 				_changePassword.setEnabled(false); // Disable the password field if no account is selected.
 				_updateButton.setEnabled(false); // Disable the update button if no account is selected.
 				_changeAccessLevelBox.setEnabled(false);
+				_selectedAccount.setText("");
 			}
 		});
 		gbc.gridx = 1;
-		centerPanel.add(_accuntSelcet, gbc);
+		centerPanel.add(_accountSelect, gbc);
 		
 		// New password field.
 		gbc.gridx = 0;
@@ -547,6 +582,12 @@ public class AccountManager extends JFrame
 		return panel;
 	}
 	
+	/**
+	 * Creates and initializes the UI panel for listing accounts.<br>
+	 * This method builds a table with search functionality and pagination controls.<br>
+	 * It sets up the {@code _accountsTable}, search fields, and navigation buttons.
+	 * @return A {@code JPanel} containing the account list interface.
+	 */
 	private JPanel listAccountsPanel()
 	{
 		final JPanel panel = new JPanel(new BorderLayout());
@@ -651,6 +692,11 @@ public class AccountManager extends JFrame
 		return panel;
 	}
 	
+	/**
+	 * Updates the account list in the user interface.<br>
+	 * This method fetches data from the database using a {@code SwingWorker}.<br>
+	 * It refreshes the table model and updates the total count label.
+	 */
 	private void refreshAccountsList()
 	{
 		_refreshButton.setEnabled(false);
@@ -693,6 +739,12 @@ public class AccountManager extends JFrame
 		}.execute();
 	}
 	
+	/**
+	 * Filters the accounts displayed in the table based on a search string.<br>
+	 * If the {@code query} is empty, it clears all filters.<br>
+	 * Otherwise, it applies a case-insensitive regex filter to the first column.
+	 * @param query The search text used to filter the account list.
+	 */
 	private void filterAccounts(String query)
 	{
 		final DefaultTableModel model = (DefaultTableModel) _accountsTable.getModel();
@@ -709,6 +761,13 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Updates the UI to display a specific page of accounts.<br>
+	 * This method validates the requested page number against the total pages available.<br>
+	 * It updates the status text and enables or disables navigation buttons.<br>
+	 * Finally, it calls {@code refreshAccountsList()} to reload the data.
+	 * @param newPage The page number to load.
+	 */
 	private void loadPage(int newPage)
 	{
 		if (newPage < 1)
@@ -734,12 +793,24 @@ public class AccountManager extends JFrame
 		refreshAccountsList();
 	}
 	
+	/**
+	 * Calculates the total number of pages available for accounts.<br>
+	 * This method uses the total account count and divides it by the page size.
+	 * @return The total number of pages as an {@code int}.
+	 */
 	private int getTotalPages()
 	{
 		final int totalAccounts = getTotalAccountsCount();
 		return Math.ceilDiv(totalAccounts, PAGE_SIZE);
 	}
 	
+	/**
+	 * Retrieves the total number of accounts from the database.<br>
+	 * It executes a {@code SELECT COUNT(*)} query on the accounts table.<br>
+	 * Returns the count as an {@code int}.<br>
+	 * Returns -1 if a {@code SQLException} occurs.
+	 * @return The total number of accounts or -1 on error.
+	 */
 	private int getTotalAccountsCount()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -759,6 +830,13 @@ public class AccountManager extends JFrame
 		return -1;
 	}
 	
+	/**
+	 * Fetches a specific page of account data from the database.<br>
+	 * It calculates the correct offset based on the provided page number.<br>
+	 * The method returns a 2D array containing account details.
+	 * @param page The page number to retrieve.
+	 * @return A 2D array of {@code Object} representing the accounts, or an empty array if no data is found.
+	 */
 	private Object[][] loadAccountsData(int page)
 	{
 		final int offset = (page - 1) * PAGE_SIZE;
@@ -767,7 +845,6 @@ public class AccountManager extends JFrame
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement("SELECT login, accessLevel, email, lastIP, lastServer, pcIp, hop1, hop2, hop3, hop4, created_time, lastactive " + "FROM accounts LIMIT ? OFFSET ?"))
 		{
-			
 			statement.setInt(1, PAGE_SIZE);
 			statement.setInt(2, offset);
 			
@@ -801,6 +878,11 @@ public class AccountManager extends JFrame
 		return accountList.isEmpty() ? new Object[0][0] : accountList.toArray(new Object[0][0]);
 	}
 	
+	/**
+	 * Displays a popup window with details for the currently selected account.<br>
+	 * It fetches data from the database using the name in {@code _selectedAccount}.<br>
+	 * The information includes login, access level, email, IP, and timestamps.
+	 */
 	private void showAccountInfoPopup()
 	{
 		// Get the selected account name.
@@ -842,6 +924,12 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Searches for accounts based on a partial username.<br>
+	 * Updates the UI components with the search results.<br>
+	 * Enables or disables buttons depending on whether an account is found.
+	 * @param username The string used to filter the account list.
+	 */
 	private void searchAccount(String username)
 	{
 		final List<String> accountList = new ArrayList<>();
@@ -872,29 +960,20 @@ public class AccountManager extends JFrame
 		final int resultsCount = accountList.size();
 		if (resultsCount > 0)
 		{
-			_accuntSelcet.setEnabled(true);
-			_accuntSelcet.removeAllItems();
+			_accountSelect.setEnabled(true);
+			_accountSelect.removeAllItems();
 			
 			for (String account : accountList)
 			{
-				_accuntSelcet.addItem(account);
+				_accountSelect.addItem(account);
 			}
 			
-			_accuntSelcet.setSelectedIndex(-1);
+			_accountSelect.setSelectedIndex(-1);
 			_accountCount.setText(resultsCount + " account(s) found.");
 			_accountCount.setForeground(Color.GREEN);
 			_selectedAccount.setText("");
 			_updateButton.setEnabled(true);
 			_deleteButton.setEnabled(true);
-			_accuntSelcet.addActionListener(_ ->
-			{
-				final String selectedAccount = (String) _accuntSelcet.getSelectedItem();
-				if (selectedAccount != null)
-				{
-					// Update _selectedAccount label to show the selected account.
-					_selectedAccount.setText(selectedAccount);
-				}
-			});
 		}
 		else
 		{
@@ -903,7 +982,7 @@ public class AccountManager extends JFrame
 			_accountCount.setForeground(Color.RED);
 			
 			// Disable account management actions.
-			_accuntSelcet.setEnabled(false);
+			_accountSelect.setEnabled(false);
 			_changePassword.setEnabled(false);
 			_updateButton.setEnabled(false);
 			_deleteButton.setEnabled(false);
@@ -911,6 +990,13 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Handles the creation of a new user account.<br>
+	 * This method retrieves input from the UI fields and validates them.<br>
+	 * It checks for existing usernames before inserting a new record into the database.<br>
+	 * The password is hashed using SHA before being saved.
+	 * @param event The {@code ActionEvent} triggered by the create button.
+	 */
 	private void createAccount(ActionEvent event)
 	{
 		final String username = _usernameField.getText().trim();
@@ -971,6 +1057,12 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Updates the details of a selected account.<br>
+	 * This method validates the input and updates the password or access level in the database.<br>
+	 * It shows confirmation dialogs to the user before performing any changes.
+	 * @param event The {@code ActionEvent} triggered by the update button.
+	 */
 	private void updateAccount(ActionEvent event)
 	{
 		// Ensure a valid access level is selected.
@@ -981,7 +1073,7 @@ public class AccountManager extends JFrame
 			return;
 		}
 		
-		final String selectedUsername = (String) _accuntSelcet.getSelectedItem();
+		final String selectedUsername = (String) _accountSelect.getSelectedItem();
 		if ((selectedUsername == null) || selectedUsername.isEmpty())
 		{
 			JOptionPane.showMessageDialog(this, "No account selected!", "Error", JOptionPane.ERROR_MESSAGE);
@@ -1058,9 +1150,15 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Deletes the currently selected account from the database.<br>
+	 * It prompts the user for confirmation before proceeding.<br>
+	 * If successful, it removes the account from the selection list.
+	 * @param event The {@code ActionEvent} triggered by the delete button.
+	 */
 	private void deleteAccount(ActionEvent event)
 	{
-		final String username = (String) _accuntSelcet.getSelectedItem(); // Get selected username
+		final String username = (String) _accountSelect.getSelectedItem(); // Get selected username
 		if ((username == null) || username.trim().isEmpty())
 		{
 			JOptionPane.showMessageDialog(this, "Please select an account to delete.", "Warning", JOptionPane.WARNING_MESSAGE);
@@ -1087,7 +1185,7 @@ public class AccountManager extends JFrame
 						JOptionPane.showMessageDialog(this, "Account '" + username + "' deleted successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
 						
 						// Remove the deleted account from the dropdown.
-						_accuntSelcet.removeItem(username);
+						_accountSelect.removeItem(username);
 					}
 					else
 					{
@@ -1108,6 +1206,13 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * This method tests the database connection.<br>
+	 * It updates the UI to show progress during the test.<br>
+	 * It uses a {@code SwingWorker} to run the check in the background.<br>
+	 * The status is updated based on whether {@code databaseConnection()} succeeds.
+	 * @param event The {@code ActionEvent} that triggered this method.
+	 */
 	private void testConnection(ActionEvent event)
 	{
 		_progressBar.setString("Testing...");
@@ -1176,6 +1281,11 @@ public class AccountManager extends JFrame
 		worker.execute();
 	}
 	
+	/**
+	 * Checks if a connection to the database can be established.<br>
+	 * It attempts to retrieve a {@code Connection} using {@code DatabaseFactory}.
+	 * @return {@code true} if the connection is successful, otherwise {@code false}.
+	 */
 	private boolean databaseConnection()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -1193,6 +1303,11 @@ public class AccountManager extends JFrame
 		return false; // Failed connection.
 	}
 	
+	/**
+	 * Starts the command-line interface for the account manager.<br>
+	 * Displays the main menu and handles user input via a {@code Scanner}.<br>
+	 * Executes actions like creating, deleting, or listing accounts based on user choice.
+	 */
 	private void console()
 	{
 		System.out.println("=========================================================");
@@ -1279,6 +1394,10 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Displays the available commands to the console.<br>
+	 * This method prints a numbered list of actions for the user.
+	 */
 	private void showMenu()
 	{
 		System.out.println(System.lineSeparator() + "=========================================================");
@@ -1292,6 +1411,12 @@ public class AccountManager extends JFrame
 		System.out.println("---------------------------------------------------------");
 	}
 	
+	/**
+	 * Prompts the user to create a new account via the console.<br>
+	 * It collects the username, password, and access level from the {@code Scanner}.<br>
+	 * The method validates inputs and saves the new account to the database.
+	 * @param scanner The {@code Scanner} object used to read user input.
+	 */
 	private void createAccountCmd(Scanner scanner)
 	{
 		String username = "";
@@ -1417,6 +1542,12 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Prompts the user to delete an account via the console.<br>
+	 * It asks for a username and requires confirmation before deletion.<br>
+	 * The method checks if the account exists before removing it from the database.
+	 * @param scanner The {@code Scanner} object used to read user input.
+	 */
 	private void deleteAccountCmd(Scanner scanner)
 	{
 		System.out.print("Enter the username of the account to delete: ");
@@ -1488,6 +1619,11 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Prompts the user to update an existing account's password and access level via the console.<br>
+	 * It validates the username and checks if it exists in the database before applying changes.<br>
+	 * If no new values are provided, the method exits without modifying any data.
+	 */
 	private void updateAccountCmd()
 	{
 		try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in)))
@@ -1621,6 +1757,11 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * Displays a list of all accounts from the database to the console.<br>
+	 * It shows the username and access level for each account.<br>
+	 * The method also prints the total count of accounts found.
+	 */
 	private void listAccountsCmd()
 	{
 		try (Connection con = DatabaseFactory.getConnection())
@@ -1653,7 +1794,6 @@ public class AccountManager extends JFrame
 					// Print the total accounts count.
 					final int totalAccounts = getTotalAccountsCount();
 					System.out.println(System.lineSeparator() + "Total Accounts: " + (totalAccounts >= 0 ? totalAccounts : "Error retrieving count"));
-					
 				}
 				catch (Exception e)
 				{
@@ -1669,6 +1809,12 @@ public class AccountManager extends JFrame
 		}
 	}
 	
+	/**
+	 * This is the entry point for the application.<br>
+	 * It initializes the configuration and database.<br>
+	 * It then starts the {@code AccountManager} GUI on the event dispatch thread.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		InterfaceConfig.load();

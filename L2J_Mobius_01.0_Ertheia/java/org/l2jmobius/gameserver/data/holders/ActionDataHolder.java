@@ -21,8 +21,8 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
- * Holds action data related to skills, handlers, and option identifiers.<br>
- * Used for mapping player actions to appropriate handlers.
+ * This class holds action data related to skills, handlers, and option identifiers.<br>
+ * It is used for mapping player actions to their appropriate handlers.
  * @author UnAfraid, Mobius
  */
 public class ActionDataHolder
@@ -32,10 +32,11 @@ public class ActionDataHolder
 	private final int _optionId;
 	
 	/**
-	 * Creates a new action data holder with the specified parameters.
-	 * @param id the unique identifier for this action
-	 * @param handler the handler name for this action
-	 * @param optionId the option identifier for this action
+	 * Creates a new instance of {@code ActionDataHolder}.<br>
+	 * This constructor initializes the action data with specific identifiers.
+	 * @param id The unique identifier for the action.
+	 * @param handler The name of the handler associated with this action.
+	 * @param optionId The specific option identifier for the action.
 	 */
 	public ActionDataHolder(int id, String handler, int optionId)
 	{
@@ -45,8 +46,9 @@ public class ActionDataHolder
 	}
 	
 	/**
-	 * Gets the unique identifier for this action.
-	 * @return the action identifier
+	 * Retrieves the unique identifier for this action.<br>
+	 * This value is used to distinguish between different actions.
+	 * @return the {@code int} id of the action.
 	 */
 	public int getId()
 	{
@@ -54,8 +56,9 @@ public class ActionDataHolder
 	}
 	
 	/**
-	 * Gets the handler name for this action.
-	 * @return the handler name
+	 * Retrieves the name of the handler associated with this action.<br>
+	 * This value is used to map actions to their specific logic.
+	 * @return the {@code String} representing the handler name.
 	 */
 	public String getHandler()
 	{
@@ -63,8 +66,9 @@ public class ActionDataHolder
 	}
 	
 	/**
-	 * Gets the option identifier for this action.
-	 * @return the option identifier
+	 * Retrieves the unique identifier for this specific action option.<br>
+	 * This value is used to distinguish between different variations of an action.
+	 * @return the {@code int} value representing the option ID.
 	 */
 	public int getOptionId()
 	{

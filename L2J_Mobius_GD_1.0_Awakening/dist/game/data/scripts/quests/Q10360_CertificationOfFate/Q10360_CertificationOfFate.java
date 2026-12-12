@@ -1,0 +1,585 @@
+/*
+ * Copyright (c) 2013 L2jMobius
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+package quests.Q10360_CertificationOfFate;
+
+import org.l2jmobius.gameserver.config.GeneralConfig;
+import org.l2jmobius.gameserver.config.PlayerConfig;
+import org.l2jmobius.gameserver.data.enums.CategoryType;
+import org.l2jmobius.gameserver.data.xml.MultisellData;
+import org.l2jmobius.gameserver.entity.Location;
+import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
+import org.l2jmobius.gameserver.managers.PunishmentManager;
+import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
+import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
+import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLevelChanged;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerPressTutorialMark;
+import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
+import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.network.serverpackets.ExShowUsm;
+import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
+import org.l2jmobius.gameserver.network.serverpackets.TutorialShowQuestionMark;
+
+/**
+ * Certification of Fate (10360)
+ * @author St3eT, Trevor The Third, Mobius
+ */
+public class Q10360_CertificationOfFate extends Quest
+{
+	// NPCs
+	private static final int SAKUM = 27453;
+	private static final int REGENERATED_KANILOV = 27459;
+	private static final int REGENERATED_POSLOF = 27460;
+	private static final int ELLENIA = 30155;
+	private static final int ESRANDELL = 30158;
+	private static final int RAINS = 30288;
+	private static final int RAYMOND = 30289;
+	private static final int TOBIAS = 30297;
+	private static final int MENDIO = 30504;
+	private static final int DRIKUS = 30505;
+	private static final int GERSHWIN = 32196;
+	private static final int JOEL = 33516;
+	private static final int SCHUAZEN = 33517;
+	private static final int SELON = 33518;
+	private static final int RENFAD = 33524;
+	
+	// Items
+	private static final int SHINE_STONE = 17587;
+	private static final int PROOF_OF_JUSTICE = 17822;
+	
+	// Locations
+	private static final Location WASTELANDS_TELEPORT = new Location(-24795, 188754, -3960);
+	
+	// Misc
+	private static final int MIN_LEVEL = 38;
+	private static final int CLASS_CHANGE_LEVEL = 40;
+	
+	// Rewards
+	private static final int EXP_REWARD = 2700000;
+	private static final int SP_REWARD = 250000;
+	private static final int ADENA_REWARD = 110000;
+	private static final int PROOF_OF_JUSTICE_REWARD = 40;
+	
+	public Q10360_CertificationOfFate()
+	{
+		super(10360);
+		addStartNpc(RAYMOND, RAINS, TOBIAS, DRIKUS, MENDIO, GERSHWIN, ESRANDELL, ELLENIA);
+		addTalkId(RAYMOND, RAINS, TOBIAS, DRIKUS, MENDIO, GERSHWIN, ESRANDELL, ELLENIA, RENFAD, JOEL, SCHUAZEN, SELON);
+		addFirstTalkId(JOEL, SCHUAZEN);
+		addKillId(REGENERATED_KANILOV, REGENERATED_POSLOF, SAKUM);
+		registerQuestItems(SHINE_STONE);
+		addCondMinLevel(MIN_LEVEL, "");
+		addCondInCategory(CategoryType.SECOND_CLASS_GROUP, "");
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "30155-03.htm":
+			case "30158-03.htm":
+			case "32196-03.htm":
+			case "30504-03.htm":
+			case "30505-03.htm":
+			case "30297-03.htm":
+			case "30288-03.htm":
+			case "30289-03.htm":
+			case "33524-02.htm":
+			case "33516-02.htm":
+			case "33517-02.htm":
+			case "33518-03.htm":
+			case "33518-04.htm":
+			case "33518-05.htm":
+			{
+				htmltext = event;
+				break;
+			}
+			case "30155-04.htm":
+			case "30158-04.htm":
+			case "32196-04.htm":
+			case "30504-04.htm":
+			case "30505-04.htm":
+			case "30297-04.htm":
+			case "30288-04.htm":
+			case "30289-04.htm":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
+				if (!player.isSubClassActive())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
+			}
+			case "teleport":
+			{
+				player.teleToLocation(WASTELANDS_TELEPORT);
+				break;
+			}
+			case "33524-03.htm":
+			{
+				if (qs.isCond(1))
+				{
+					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+					qs.setCond(2);
+					htmltext = event;
+				}
+				break;
+			}
+			case "33516-03.htm":
+			{
+				if (qs.isCond(3))
+				{
+					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+					qs.setCond(4);
+					htmltext = event;
+				}
+				break;
+			}
+			case "33517-03.htm":
+			{
+				if (qs.isCond(5))
+				{
+					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+					qs.setCond(6);
+					player.sendPacket(ExShowUsm.SECOND_TRANSFER_QUEST);
+					htmltext = event;
+				}
+				break;
+			}
+			case "33518-06.htm":
+			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
+				switch (player.getRace())
+				{
+					case HUMAN:
+					{
+						qs.setCond(player.isMageClass() ? 9 : 8);
+						htmltext = player.isMageClass() ? "33518-06.htm" : "33518-07.htm";
+						break;
+					}
+					case DARK_ELF:
+					{
+						qs.setCond(12);
+						htmltext = "33518-08.htm";
+						break;
+					}
+					case ORC:
+					{
+						qs.setCond(13);
+						htmltext = "33518-09.htm";
+						break;
+					}
+					case DWARF:
+					{
+						qs.setCond(14);
+						htmltext = "33518-10.htm";
+						break;
+					}
+					case KAMAEL:
+					{
+						qs.setCond(15);
+						htmltext = "33518-11.htm";
+						break;
+					}
+					case ELF:
+					{
+						qs.setCond(player.isMageClass() ? 11 : 10);
+						htmltext = player.isMageClass() ? "33518-12.htm" : "33518-13.htm";
+						break;
+					}
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+				break;
+			}
+			default:
+			{
+				if (event.startsWith("class_preview_"))
+				{
+					htmltext = event;
+				}
+				else if (event.startsWith("classChange;") && (player.getLevel() >= CLASS_CHANGE_LEVEL))
+				{
+					if (player.isSubClassActive())
+					{
+						return null;
+					}
+					
+					final PlayerClass newClassId = PlayerClass.getPlayerClass(Integer.parseInt(event.replace("classChange;", "")));
+					final PlayerClass currentPlayerClass = player.getPlayerClass();
+					if (currentPlayerClass.childOf(newClassId) || (qs.getCond() < 8))
+					{
+						PunishmentManager.handleIllegalPlayerAction(player, "Player " + player.getName() + " tried to cheat the 2nd class transfer!", GeneralConfig.DEFAULT_PUNISH);
+						return null;
+					}
+					
+					player.setBaseClass(newClassId);
+					player.setPlayerClass(newClassId.getId());
+					player.store(false);
+					player.broadcastUserInfo();
+					player.sendSkillList();
+					player.broadcastSocialAction(3);
+					giveAdena(player, ADENA_REWARD, true);
+					giveItems(player, PROOF_OF_JUSTICE, PROOF_OF_JUSTICE_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					MultisellData.getInstance().separateAndSend(718, player, npc, false);
+					qs.exitQuest(false, true);
+					htmltext = "transfer_complete_" + player.getPlayerClass().toString().toLowerCase() + ".html";
+				}
+				else
+				{
+					htmltext = npc.getId() + "-no_level.html";
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		String htmltext = null;
+		final QuestState qs = getQuestState(player, true);
+		if ((qs == null) || qs.isCompleted())
+		{
+			npc.showChatWindow(player);
+			return super.onFirstTalk(npc, player);
+		}
+		
+		if ((npc.getId() == JOEL) && (qs.getCond() < 3))
+		{
+			htmltext = "33516.html";
+		}
+		else if ((npc.getId() == SCHUAZEN) && (qs.getCond() < 5))
+		{
+			htmltext = "33517.html";
+		}
+		
+		if (htmltext == null)
+		{
+			npc.showChatWindow(player);
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		if (player.getLevel() < MIN_LEVEL)
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		String htmltext = getNoQuestMsg(player);
+		final QuestState qs = getQuestState(player, true);
+		
+		switch (qs.getState())
+		{
+			case State.CREATED:
+			{
+				switch (npc.getId())
+				{
+					case RAYMOND:
+					case ESRANDELL:
+					case RAINS:
+					case ELLENIA:
+					case TOBIAS:
+					case DRIKUS:
+					case MENDIO:
+					case GERSHWIN:
+					{
+						htmltext = isRightMaster(npc, player) ? npc.getId() + "-02.htm" : npc.getId() + "-01.html";
+						break;
+					}
+				}
+				break;
+			}
+			case State.STARTED:
+			{
+				switch (npc.getId())
+				{
+					case RAYMOND:
+					case ESRANDELL:
+					case RAINS:
+					case ELLENIA:
+					case TOBIAS:
+					case DRIKUS:
+					case MENDIO:
+					case GERSHWIN:
+					{
+						if (qs.isCond(1) && isRightMaster(npc, player))
+						{
+							htmltext = npc.getId() + "-05.htm";
+						}
+						else if ((qs.getCond() >= 8) && (qs.getCond() <= 15))
+						{
+							htmltext = isRightMaster(npc, player) ? ("class_select_" + player.getPlayerClass().toString().toLowerCase() + ".html") : (npc.getId() + "-06.html");
+						}
+						break;
+					}
+					case RENFAD:
+					{
+						if (qs.isCond(1))
+						{
+							htmltext = "33524-01.htm";
+						}
+						else if (qs.isCond(2))
+						{
+							htmltext = "33524-04.htm";
+						}
+						break;
+					}
+					case JOEL:
+					{
+						if (qs.isCond(3))
+						{
+							htmltext = "33516-01.htm";
+						}
+						else if (qs.isCond(4))
+						{
+							htmltext = "33516-04.htm";
+						}
+						break;
+					}
+					case SCHUAZEN:
+					{
+						if (qs.isCond(5))
+						{
+							htmltext = "33517-01.htm";
+						}
+						else if (qs.isCond(6))
+						{
+							htmltext = "33517-04.htm";
+						}
+						break;
+					}
+					case SELON:
+					{
+						if (qs.isCond(6))
+						{
+							htmltext = "33518-01.htm";
+						}
+						else if (qs.isCond(7))
+						{
+							htmltext = "33518-02.htm";
+						}
+						break;
+					}
+				}
+				break;
+			}
+			case State.COMPLETED:
+			{
+				switch (npc.getId())
+				{
+					case RAYMOND:
+					case ESRANDELL:
+					case RAINS:
+					case ELLENIA:
+					case TOBIAS:
+					case DRIKUS:
+					case MENDIO:
+					case GERSHWIN:
+					{
+						htmltext = npc.getId() + "-07.html";
+						break;
+					}
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case REGENERATED_KANILOV:
+				{
+					if (qs.isCond(2))
+					{
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						qs.setCond(3);
+					}
+					break;
+				}
+				case REGENERATED_POSLOF:
+				{
+					if (qs.isCond(4))
+					{
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						qs.setCond(5);
+					}
+					break;
+				}
+				case SAKUM:
+				{
+					if (qs.isCond(6))
+					{
+						giveItems(killer, SHINE_STONE, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						qs.setCond(7);
+					}
+					break;
+				}
+			}
+		}
+	}
+	
+	private boolean isRightMaster(Npc npc, Player player)
+	{
+		switch (npc.getId())
+		{
+			case RAYMOND:
+			case ESRANDELL:
+			{
+				if ((npc.getRace() == player.getRace()) && player.isMageClass())
+				{
+					return true;
+				}
+				break;
+			}
+			case RAINS:
+			case ELLENIA:
+			{
+				if ((npc.getRace() == player.getRace()) && !player.isMageClass())
+				{
+					return true;
+				}
+				break;
+			}
+			case TOBIAS:
+			case DRIKUS:
+			case MENDIO:
+			case GERSHWIN:
+			{
+				if (npc.getRace() == player.getRace())
+				{
+					return true;
+				}
+				break;
+			}
+		}
+		
+		return false;
+	}
+	
+	@RegisterEvent(EventType.ON_PLAYER_PRESS_TUTORIAL_MARK)
+	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
+	public void onPlayerPressTutorialMark(OnPlayerPressTutorialMark event)
+	{
+		final Player player = event.getPlayer();
+		final QuestState qs = getQuestState(player, true);
+		if ((event.getMarkId() == getId()) && super.canStartQuest(player) && !qs.isStarted() && !qs.isCompleted())
+		{
+			String fileName = "";
+			switch (player.getRace())
+			{
+				case DARK_ELF:
+				case DWARF:
+				case KAMAEL:
+				case ORC:
+				{
+					fileName = "popup-" + player.getRace().toString().toLowerCase() + ".htm";
+					break;
+				}
+				case ELF:
+				case HUMAN:
+				{
+					fileName = "popup-" + player.getRace().toString().toLowerCase() + "-" + (player.isMageClass() ? "m" : "f") + ".htm";
+					break;
+				}
+			}
+			
+			player.sendPacket(new TutorialShowHtml(getHtm(player, fileName)));
+		}
+	}
+	
+	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
+	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
+	public void onPlayerLevelChanged(OnPlayerLevelChanged event)
+	{
+		if (PlayerConfig.DISABLE_TUTORIAL)
+		{
+			return;
+		}
+		
+		final Player player = event.getPlayer();
+		final QuestState qs = getQuestState(player, true);
+		final int oldLevel = event.getOldLevel();
+		final int newLevel = event.getNewLevel();
+		if ((oldLevel < newLevel) && super.canStartQuest(player) && !qs.isStarted() && !qs.isCompleted())
+		{
+			player.sendPacket(new TutorialShowQuestionMark(getId()));
+			playSound(player, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
+		}
+	}
+	
+	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
+	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
+	public void onPlayerLogin(OnPlayerLogin event)
+	{
+		if (PlayerConfig.DISABLE_TUTORIAL)
+		{
+			return;
+		}
+		
+		final Player player = event.getPlayer();
+		final QuestState qs = getQuestState(player, true);
+		if (super.canStartQuest(player) && !qs.isStarted() && !qs.isCompleted())
+		{
+			player.sendPacket(new TutorialShowQuestionMark(getId()));
+			playSound(player, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
+		}
+	}
+}

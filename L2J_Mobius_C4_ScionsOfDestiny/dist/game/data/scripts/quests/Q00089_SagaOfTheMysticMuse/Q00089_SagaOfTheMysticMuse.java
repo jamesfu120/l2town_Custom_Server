@@ -19,6 +19,7 @@ package quests.Q00089_SagaOfTheMysticMuse;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Mystic Muse (89)
  * @author Emperorc
  */
 public class Q00089_SagaOfTheMysticMuse extends AbstractSagaQuest

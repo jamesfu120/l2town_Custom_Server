@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.HennaItemRemoveInfo;
 
 /**
+ * This packet is sent by the client to request information about unequipping a {@code Henna} item.<br>
+ * It allows the server to process the removal of specific henna effects from the player.
  * @author Index
  */
 public class RequestNewHennaUnequipInfo extends ClientPacket
@@ -52,7 +54,7 @@ public class RequestNewHennaUnequipInfo extends ClientPacket
 		Henna henna = null;
 		for (int slot = 1; slot <= 4; slot++)
 		{
-			final Henna equipedHenna = player.getHenna(slot);
+			final Henna equipedHenna = player.getHennaList().get(slot);
 			if ((equipedHenna != null) && (equipedHenna.getDyeId() == _hennaId))
 			{
 				henna = equipedHenna;

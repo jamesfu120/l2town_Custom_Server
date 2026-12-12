@@ -25,6 +25,7 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.Weapon;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.enums.ItemSkillType;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
@@ -35,8 +36,22 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
+/**
+ * Handles the logic for the {@code BlessedSpiritShot} item.<br>
+ * This class processes the special effects and actions triggered when using this specific item.<br>
+ * It ensures that the correct skills or mechanics are executed on the target.
+ */
 public class BlessedSpiritShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a Blessed SpiritShot item.<br>
+	 * This method validates requirements such as weapon grade and charges the shot.<br>
+	 * It also handles item consumption and visual effects.
+	 * @param playable The {@code Playable} entity attempting to use the item.
+	 * @param item The {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -57,9 +72,10 @@ public class BlessedSpiritShot implements IItemHandler
 		final Item weaponInst = player.getActiveWeaponInstance();
 		final Weapon weaponItem = player.getActiveWeaponItem();
 		final int itemId = item.getId();
+		final int spiritShotCount = weaponItem.getSpiritShotCount();
 		
 		// Check if Blessed SpiritShot can be used.
-		if ((weaponInst == null) || (weaponItem.getSpiritShotCount() == 0))
+		if ((weaponInst == null) || (spiritShotCount == 0))
 		{
 			if (!player.getAutoSoulShot().contains(itemId))
 			{
@@ -76,13 +92,14 @@ public class BlessedSpiritShot implements IItemHandler
 		}
 		
 		// Check for correct grade
-		if (!item.isEtcItem() || (item.getEtcItem().getDefaultAction() != ActionType.SPIRITSHOT) || (weaponInst.getTemplate().getCrystalTypePlus() != item.getTemplate().getCrystalTypePlus()))
+		final boolean isEtcItem = item.isEtcItem();
+		if (!isEtcItem || (item.getEtcItem().getDefaultAction() != ActionType.SPIRITSHOT) || (weaponInst.getTemplate().getCrystalTypePlus() != item.getTemplate().getCrystalTypePlus()))
 		{
 			return false;
 		}
 		
 		// Consume Blessed SpiritShot if player has enough of them.
-		if (!player.destroyItem(ItemProcessType.NONE, item.getObjectId(), weaponItem.getSpiritShotCount(), null, false))
+		if (!player.destroyItem(ItemProcessType.NONE, item.getObjectId(), spiritShotCount, null, false))
 		{
 			if (!player.disableAutoShot(itemId))
 			{
@@ -96,15 +113,16 @@ public class BlessedSpiritShot implements IItemHandler
 		player.chargeShot(ShotType.BLESSED_SPIRITSHOTS);
 		
 		// Send message to client.
-		if (!player.getAutoSoulShot().contains(item.getId()))
+		if (!player.getAutoSoulShot().contains(itemId))
 		{
 			player.sendPacket(SystemMessageId.YOUR_SPIRITSHOT_HAS_BEEN_ENABLED);
 		}
 		
 		// Visual effect change if player has equipped Sapphire level 3 or higher.
-		if (player.getActiveShappireJewel() != null)
+		final BroochJewel sapphire = player.getActiveSapphireJewel();
+		if (sapphire != null)
 		{
-			player.broadcastSkillPacket(new MagicSkillUse(player, player, player.getActiveShappireJewel().getSkillId(), player.getActiveShappireJewel().getSkillLevel(), 0, 0), player);
+			player.broadcastSkillPacket(new MagicSkillUse(player, player, sapphire.getSkillId(), sapphire.getSkillLevel(), 0, 0), player);
 		}
 		else
 		{

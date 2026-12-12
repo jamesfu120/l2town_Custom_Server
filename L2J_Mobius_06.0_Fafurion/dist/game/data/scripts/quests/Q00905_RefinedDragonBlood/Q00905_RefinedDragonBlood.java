@@ -23,9 +23,9 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -128,23 +128,38 @@ public class Q00905_RefinedDragonBlood extends Quest
 				}
 				case "32864-05.htm":
 				{
+					if (!qs.isCreated())
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;
 				}
 				case "32864-11.html":
 				{
+					if (!qs.isCond(2))
+					{
+						break;
+					}
+					
 					giveItems(player, REFINED_RED_DRAGON_BLOOD, 1);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}
 				case "32864-12.html":
 				{
+					if (!qs.isCond(2))
+					{
+						break;
+					}
+					
 					giveItems(player, REFINED_BLUE_DRAGON_BLOOD, 1);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

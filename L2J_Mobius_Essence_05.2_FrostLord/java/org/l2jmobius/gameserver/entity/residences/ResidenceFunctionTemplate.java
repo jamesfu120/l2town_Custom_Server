@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class serves as a template for defining various functions and behaviors associated with residences.<br>
+ * It allows the system to store and manage specific logic or properties that can be applied to different residence types.
  * @author UnAfraid
  */
 public class ResidenceFunctionTemplate
@@ -33,6 +35,11 @@ public class ResidenceFunctionTemplate
 	private final Duration _duration;
 	private final double _value;
 	
+	/**
+	 * Creates a new {@code ResidenceFunctionTemplate} from a {@code StatSet}.<br>
+	 * This constructor populates all fields using the data stored in the provided set.
+	 * @param set The {@code StatSet} containing the template configuration.
+	 */
 	public ResidenceFunctionTemplate(StatSet set)
 	{
 		_id = set.getInt("id");
@@ -44,7 +51,9 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return the function id
+	 * Retrieves the unique identifier for this residence function.<br>
+	 * This value is used to distinguish between different templates.
+	 * @return The {@code int} ID of the template.
 	 */
 	public int getId()
 	{
@@ -52,7 +61,9 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return the function level
+	 * Returns the current level of this residence function.<br>
+	 * This value is used to determine the progression status.
+	 * @return The integer level of the template.
 	 */
 	public int getLevel()
 	{
@@ -60,7 +71,9 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return the function type
+	 * Retrieves the function type of this residence template.<br>
+	 * This identifies what specific action or effect the residence provides.
+	 * @return The {@code ResidenceFunctionType} associated with this template.
 	 */
 	public ResidenceFunctionType getType()
 	{
@@ -68,7 +81,9 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return the cost of the function
+	 * Retrieves the cost associated with this residence function.<br>
+	 * The cost is returned as an {@code ItemHolder}.
+	 * @return the {@code ItemHolder} representing the cost.
 	 */
 	public ItemHolder getCost()
 	{
@@ -76,7 +91,9 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return the duration of the function
+	 * Returns the total time for this residence function.<br>
+	 * The value is returned as a {@code Duration} object.
+	 * @return the duration of the function.
 	 */
 	public Duration getDuration()
 	{
@@ -84,7 +101,10 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return the duration of the function as days
+	 * Returns the duration of this template in days.<br>
+	 * This method converts the internal {@code Duration} into a long value.<br>
+	 * The result represents the total number of full days.
+	 * @return The duration expressed as a {@code long} count of days.
 	 */
 	public long getDurationAsDays()
 	{
@@ -92,7 +112,9 @@ public class ResidenceFunctionTemplate
 	}
 	
 	/**
-	 * @return value of the function
+	 * Returns the numerical value of this residence function.<br>
+	 * This value is used for internal calculations.
+	 * @return The {@code double} value associated with this template.
 	 */
 	public double getValue()
 	{

@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of a character's physical attack range.<br>
+ * It applies changes to the {@code Stat} values associated with physical reach.
  * @author Sdw
  */
 public class PhysicalAttackRange extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code PhysicalAttackRange} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PhysicalAttackRange(StatSet params)
 	{
 		super(params, Stat.PHYSICAL_ATTACK_RANGE);

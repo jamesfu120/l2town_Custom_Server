@@ -21,7 +21,9 @@
 package org.l2jmobius.gameserver.network.clientpackets.dethrone;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
@@ -29,6 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneConnect
 import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneServerInfo;
 
 /**
+ * Handles the client request to connect to a specific castle for the ExDethrone event.<br>
+ * This packet allows players to initiate the connection process to participate in the siege.
  * @author CostyKiller
  */
 public class RequestExDethroneConnectCastle extends ClientPacket
@@ -50,16 +54,28 @@ public class RequestExDethroneConnectCastle extends ClientPacket
 		
 		if (!GlobalVariablesManager.getInstance().getBoolean("CONQUEST_CONNECTED", false))
 		{
+			// Verify the required items before consuming anything.
+			final PlayerInventory inventory = player.getInventory();
+			if ((inventory.getInventoryItemCount(3031, -1) < 500000) || (inventory.getInventoryItemCount(81981, -1) < 1))
+			{
+				player.sendMessage("You do not have the required items to connect.");
+				return;
+			}
+			
 			player.sendMessage("Conquest connection is active.");
 			
 			// Take items and connect to conquest.
-			player.destroyItemByItemId(ItemProcessType.FEE, 3031, 500000, player, true); // 500k Spirit Ore
-			player.destroyItemByItemId(ItemProcessType.FEE, 81981, 1, player, true); // 1 Dimensional Chain
+			if (!player.destroyItemByItemId(ItemProcessType.FEE, 3031, 500000, player, true) || !player.destroyItemByItemId(ItemProcessType.FEE, 81981, 1, player, true)) // 500k Spirit Ore, 1 Dimensional Chain
+			{
+				return;
+			}
+			
 			GlobalVariablesManager.getInstance().set("CONQUEST_CONNECTED", true);
 			
 			final long serverPoints = GlobalVariablesManager.getInstance().getLong("CONQUEST_SERVER_POINTS", 0L);
 			final long serverSoulOrbs = GlobalVariablesManager.getInstance().getLong("CONQUEST_SERVER_SOUL_ORBS", 0L);
-			final boolean _bAdenCastleOwner = (player.getClan() != null) && (player.getObjectId() == player.getClan().getLeaderId()) && (player.getClan().getCastleId() == 5); // Aden Castle Id is 5 _bConnected = true
+			final Clan clan = player.getClan();
+			final boolean _bAdenCastleOwner = (clan != null) && (player.getObjectId() == clan.getLeaderId()) && (clan.getCastleId() == 5); // Aden Castle Id is 5 _bConnected = true
 			
 			player.sendPacket(new ExDethroneConnectCastle(true));
 			player.sendPacket(new ExDethroneServerInfo(serverPoints, serverSoulOrbs, _bAdenCastleOwner, true));

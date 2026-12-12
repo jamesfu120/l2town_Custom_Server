@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 import quests.Q00121_PavelTheGiant.Q00121_PavelTheGiant;
 
+/**
+ * Resurrection of an Old Manager (114)
+ */
 public class Q00114_ResurrectionOfAnOldManager extends Quest
 {
 	// NPCs
@@ -73,6 +76,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 		{
 			case "32041-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 49))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("golemSpawned", "0");
 				break;
@@ -84,6 +92,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32041-07.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				st.set("talk", "0");
 				break;
@@ -117,20 +130,35 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32041-20.htm":
 			{
+				if ((st.getCond() < 3) || (st.getCond() > 5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				st.set("talk", "0");
 				break;
 			}
 			case "32041-25.htm":
 			{
+				if (!st.isCond(16))
+				{
+					break;
+				}
+				
 				st.setCond(17, true);
 				giveItems(player, DETECTOR, 1);
 				break;
 			}
 			case "32041-28.htm":
 			{
+				if (!st.isCond(19) || !hasQuestItems(player, DETECTOR_2))
+				{
+					break;
+				}
+				
 				st.set("talk", "1");
-				takeItems(player, DETECTOR_2, 1);
+				takeItems(player, DETECTOR_2, -1);
 				break;
 			}
 			case "32041-31.htm":
@@ -143,22 +171,43 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32041-32.htm":
 			{
+				if (!st.isCond(20))
+				{
+					break;
+				}
+				
 				st.setCond(21, true);
 				giveItems(player, LETTER, 1);
 				break;
 			}
 			case "32041-36.htm":
 			{
+				if (!st.isCond(19))
+				{
+					break;
+				}
+				
 				st.setCond(20, true);
 				break;
 			}
 			case "32046-02.htm":
 			{
+				if (!st.isCond(18))
+				{
+					break;
+				}
+				
 				st.setCond(19, true);
 				break;
 			}
 			case "32046-06.htm":
 			{
+				if (!st.isCond(27))
+				{
+					break;
+				}
+				
+				addExpAndSp(player, 410358, 32060);
 				st.exitQuest(false, true);
 				break;
 			}
@@ -194,6 +243,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-05.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				st.set("talk", "0");
 				st.set("choice", "1");
@@ -202,6 +256,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-06.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				st.set("talk", "0");
 				st.set("choice", "2");
@@ -210,6 +269,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-07.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				st.set("talk", "0");
 				st.set("choice", "3");
@@ -218,11 +282,21 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-13.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
 			case "32047-13a.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
 				break;
 			}
@@ -243,7 +317,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					golem.asAttackable().addDamageHate(player, 0, 999);
 					golem.getAI().setIntentionAttack(player);
 					st.set("golemSpawned", "1");
-					startQuestTimer("golemDespawn", 900000, golem, player, false);
+					startScriptTimer("golemDespawn", 900000, golem, player, false);
 				}
 				else
 				{
@@ -253,6 +327,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-17a.htm":
 			{
+				if (!st.isCond(11))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
 				break;
 			}
@@ -263,14 +342,24 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-23.htm":
 			{
+				if (!st.isCond(12))
+				{
+					break;
+				}
+				
 				st.setCond(13, true);
 				st.set("talk", "0");
 				break;
 			}
 			case "32047-25.htm":
 			{
+				if (!st.isCond(14) || !hasQuestItems(player, STARSTONE))
+				{
+					break;
+				}
+				
 				st.setCond(15, true);
-				takeItems(player, STARSTONE, 1);
+				takeItems(player, STARSTONE, -1);
 				break;
 			}
 			case "32047-30.htm":
@@ -295,11 +384,21 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-34.htm":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				break;
 			}
 			case "32047-38.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, 57) >= 3000)
 				{
 					st.setCond(26, true);
@@ -320,6 +419,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32050-04.htm":
 			{
+				if (!st.isCond(13))
+				{
+					break;
+				}
+				
 				st.setCond(14, true);
 				st.set("talk", "0");
 				giveItems(player, STARSTONE, 1);
@@ -327,19 +431,34 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "31961-02.htm":
 			{
+				if (!st.isCond(21) || !hasQuestItems(player, LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(22, true);
-				takeItems(player, LETTER, 1);
+				takeItems(player, LETTER, -1);
 				giveItems(player, STARSTONE_2, 1);
 				break;
-			}
-			case "golemDespawn":
-			{
-				st.unset("golemSpawned");
-				return null;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, false);
+		if (st == null)
+		{
+			return;
+		}
+		
+		if (event.equals("golemDespawn"))
+		{
+			st.unset("golemSpawned");
+		}
 	}
 	
 	@Override
@@ -578,7 +697,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						if (cond == 17)
 						{
 							st.setCond(18, true);
-							takeItems(player, DETECTOR, 1);
+							takeItems(player, DETECTOR, -1);
 							giveItems(player, DETECTOR_2, 1);
 							player.sendPacket(new ExShowScreenMessage("The radio signal detector is responding. # A suspicious pile of stones catches your eye.", 4500));
 							return null;

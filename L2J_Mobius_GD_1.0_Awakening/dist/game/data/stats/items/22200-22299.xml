@@ -1,0 +1,1578 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
+	<item id="22200" name="Agathion Seal Bracelet - Lantern" additionalName="33-day (Event)" type="Armor">
+		<!-- A bracelet that can summon a Lantern Agathion. The Lantern Agathion's gift cannot be received if there is no room in the inventory and carried item weight. Cannot be exchanged, dropped, or destroyed. Item that can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon.event_agathion_han_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="47520" />
+		<skills>
+			<skill id="21259" level="1" /> <!-- Release Seal on Agathion - Chorong -->
+			<skill id="21260" level="1" /> <!-- Notifier -->
+			<skill id="23334" level="1" /> <!-- Lantern Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="22201" name="Lantern Agathion Pack" additionalName="Event" type="EtcItem">
+		<!-- Double-click to receive a Lantern Agathion. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i03" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22200" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Lantern - 33-Day Limited Period (event) -->
+		</capsuled_items>
+	</item>
+	<item id="22202" name="S84 High-Grade Weapon Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing an S84 high-grade weapon. Which one could it be? -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22357" level="1" /> <!-- S84 High-Grade Weapon Box -->
+		</skills>
+	</item>
+	<item id="22203" name="Vorpal Armor Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing a Vorpal armor. Which one could it be? -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22358" level="1" /> <!-- Vorpal Armor Box -->
+		</skills>
+	</item>
+	<item id="22204" name="Attribute Stone Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing an Attribute Stone. Which one could it be? -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22381" level="1" /> <!-- Attribute Stone Box -->
+		</skills>
+	</item>
+	<item id="22205" name="Attribute Crystal Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing an Attribute Crystal. Which one could it be? -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22382" level="1" /> <!-- Attribute Crystal Box -->
+		</skills>
+	</item>
+	<item id="22206" name="Soul Crystal - Step 17 Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing a Soul Crystal - Step 17. Which one could it be? -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22355" level="1" /> <!-- Soul Crystal Box - Level 17 -->
+		</skills>
+	</item>
+	<item id="22207" name="Soul Crystal - Step 18 Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing a Soul Crystal - Step 18. Which one could it be? -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22356" level="1" /> <!-- Soul Crystal Box - Level 18 -->
+		</skills>
+	</item>
+	<item id="22208" name="Bad Bunny's Necklace Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing a 7 day or 30 day Bad Bunny's Necklace. Which one could it be? It will be automatically deleted after the regular maintenance on 2/23/2011 (Wed). -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22377" level="1" /> <!-- Bad Bunny's Necklace Box -->
+		</skills>
+	</item>
+	<item id="22209" name="Bad Bunny's Earring Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing a 7 day or 30 day Bad Bunny's Earring. Which one could it be? It will be automatically deleted after the regular maintenance on 2/23/2011 (Wed). -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22378" level="1" /> <!-- Bad Bunny's Earring Box -->
+		</skills>
+	</item>
+	<item id="22210" name="Bad Bunny's Ring Box" additionalName="Event" type="EtcItem">
+		<!-- Box containing a 7 day or 30 day Bad Bunny's Ring. Which one could it be? It will be automatically deleted after the regular maintenance on 2/23/2011 (Wed). -->
+		<set name="icon" val="icon.etc_jewel_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22379" level="1" /> <!-- Bad Bunny's Ring Box -->
+		</skills>
+	</item>
+	<item id="22211" name="Bad Bunny's Necklace" additionalName="7-day (Event)" type="Armor">
+		<!-- Its effects are MP+300, HP+500, CP+1035, increased P. Atk., increased M. Atk., wild magic effect, and increased Critical attack power. Can be used for 7 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="branchsys2.icon2.g_accessory_event_necklace" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="neck" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="mDef">125</stat>
+			<stat type="maxMp">50</stat>
+		</stats>
+		<skills>
+			<skill id="21261" level="1" /> <!-- Bad Bunny's Necklace -->
+		</skills>
+	</item>
+	<item id="22212" name="Bad Bunny's Earring" additionalName="7-day (Event)" type="Armor">
+		<!-- Its effects are MP+37, HP+250, Vampiric Rage effect, increased accuracy, decreased re-use time for magic skills, and decreased MP consumption for magic skills. When two identical earrings are equipped, only one effect is applied. Can be used for 7 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="branchsys2.icon2.g_accessory_event_earring" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="mDef">94</stat>
+			<stat type="maxMp">37</stat>
+		</stats>
+		<skills>
+			<skill id="21262" level="1" /> <!-- Bad Bunny's Earring -->
+		</skills>
+	</item>
+	<item id="22213" name="Bad Bunny's Ring" additionalName="7-day (Event)" type="Armor">
+		<!-- Its effects are MP+25, increased Atk. Spd., and increased Casting Spd. When two identical rings are equipped, only one effect is applied. Can be used for 7 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="branchsys2.icon2.g_accessory_event_ring" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="mDef">62</stat>
+			<stat type="maxMp">25</stat>
+		</stats>
+		<skills>
+			<skill id="21263" level="1" /> <!-- Bad Bunny's Ring -->
+		</skills>
+	</item>
+	<item id="22214" name="Bad Bunny's Necklace" additionalName="30-day (Event)" type="Armor">
+		<!-- Its effects are MP+300, HP+500, CP+1035, increased P. Atk., increased M. Atk., wild magic effect, and increased Critical attack power. Can be used for 30 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="branchsys2.icon2.g_accessory_event_necklace" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="neck" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="43200" />
+		<stats>
+			<stat type="mDef">125</stat>
+			<stat type="maxMp">50</stat>
+		</stats>
+		<skills>
+			<skill id="21261" level="1" /> <!-- Bad Bunny's Necklace -->
+		</skills>
+	</item>
+	<item id="22215" name="Bad Bunny's Earring" additionalName="30-day (Event)" type="Armor">
+		<!-- Its effects are MP+37, HP+250, Vampiric Rage effect, increased accuracy, decreased re-use time for magic skills, and decreased MP consumption for magic skills. When two identical earrings are equipped, only one effect is applied. Can be used for 30 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="branchsys2.icon2.g_accessory_event_earring" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rear;lear" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="43200" />
+		<stats>
+			<stat type="mDef">94</stat>
+			<stat type="maxMp">37</stat>
+		</stats>
+		<skills>
+			<skill id="21262" level="1" /> <!-- Bad Bunny's Earring -->
+		</skills>
+	</item>
+	<item id="22216" name="Bad Bunny's Ring" additionalName="30-day (Event)" type="Armor">
+		<!-- Its effects are MP+25, increased Atk. Spd., and increased Casting Spd. When two identical rings are equipped, only one effect is applied. Can be used for 30 days. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="branchsys2.icon2.g_accessory_event_ring" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="30" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="43200" />
+		<stats>
+			<stat type="mDef">62</stat>
+			<stat type="maxMp">25</stat>
+		</stats>
+		<skills>
+			<skill id="21263" level="1" /> <!-- Bad Bunny's Ring -->
+		</skills>
+	</item>
+	<item id="22217" name="Lantern Agathion's Gift Set" additionalName="Event" type="EtcItem">
+		<!-- When used, you can receive 2~5 Lantern Agathion's gifts> Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22380" level="1" /> <!-- Lantern Agathion's Gift Set -->
+		</skills>
+	</item>
+	<item id="22218" name="Scroll: Enchant Destruction Box" additionalName="Event" type="EtcItem">
+		<!-- Gift box containing one Scroll: Enchant Weapon of Destruction (S-Grade). Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22221" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
+		</capsuled_items>
+	</item>
+	<item id="22219" name="Scroll: Destruction Enchant S-Grade Set" additionalName="Event" type="EtcItem">
+		<!-- Gift box containing 3 Scrolls: Enchant Weapon of Destruction (S-Grade) and 3 Scrolls: Enchant Armor of Destruction (S-Grade). Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i01" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22221" min="3" max="3" chance="100" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) - Event -->
+			<item id="22222" min="3" max="3" chance="100" /> <!-- Scroll: Enchant Armor of Destruction (S-Grade) - Event -->
+		</capsuled_items>
+	</item>
+	<item id="22220" name="Lantern Agathion's Gift" additionalName="Event" type="EtcItem">
+		<!-- Lantern Agathion's gift. Double-click to get a random item. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i03" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22354" level="1" /> <!-- Lantern Agathion's Gift -->
+		</skills>
+	</item>
+	<item id="22221" name="Scroll: Enchant Weapon of Destruction (S-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Atk. by 5 for S-Grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 6 for two-handed swords, two-handed blunts, dual swords, and fist weapons. Increases P. Atk. by 10 for bows. Increases P. Atk. by 4 for all weapons. From +4, P. Atk. and M. Atk. increase by 2 times. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. Cannot be used on weapons that are +15 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_wp_s_i05" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_WEAPON" />
+		<skills>
+			<skill id="22359" level="1" /> <!-- Scroll: Enchant Weapon of Destruction (S-Grade) -->
+		</skills>
+	</item>
+	<item id="22222" name="Scroll: Enchant Armor of Destruction (S-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Def. by 1 for S-Grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. When armor is enchanted up to +4, HP increases according to the enchant value. Cannot be used on armor that are +6 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_am_s_i05" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<skills>
+			<skill id="22360" level="1" /> <!-- Scroll: Enchant Armor of Destruction (S-Grade) -->
+		</skills>
+	</item>
+	<item id="22223" name="Scroll: Enchant Weapon of Destruction (A-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Atk. by 4 for A-Grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 5 for two-handed swords, two-handed blunts, dual swords, and fist weapons. Increases P. Atk. by 8 for bows. Increases P. Atk. by 3 for all weapons. From +4, P. Atk. and M. Atk. increase by 2 times. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. Cannot be used on weapons that are +15 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_wp_a_i04" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_WEAPON" />
+		<skills>
+			<skill id="22361" level="1" /> <!-- Scroll: Enchant Weapon of Destruction (A-Grade) -->
+		</skills>
+	</item>
+	<item id="22224" name="Scroll: Enchant Armor of Destruction (A-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Def. by 1 for A-Grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. When armor is enchanted up to +4, HP increases according to the enchant value. Cannot be used on armor that are +6 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_am_a_i04" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<skills>
+			<skill id="22362" level="1" /> <!-- Scroll: Enchant Armor of Destruction (A-Grade) -->
+		</skills>
+	</item>
+	<item id="22225" name="Scroll: Enchant Weapon of Destruction (B-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Atk. by 3 for B-Grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 4 for two-handed swords, two-handed blunts, dual swords, and fist weapons. Increases P. Atk. by 6 for bows. Increases P. Atk. by 3 for all weapons. From +4, P. Atk. and M. Atk. increase by 2 times. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. Cannot be used on weapons that are +15 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_wp_b_i03" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_WEAPON" />
+		<skills>
+			<skill id="22363" level="1" /> <!-- Scroll: Enchant Weapon of Destruction (B-Grade) -->
+		</skills>
+	</item>
+	<item id="22226" name="Scroll: Enchant Armor of Destruction (B-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Def. by 1 for B-Grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. When armor is enchanted up to +4, HP increases according to the enchant value. Cannot be used on armor that are +6 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_am_b_i03" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<skills>
+			<skill id="22364" level="1" /> <!-- Scroll: Enchant Armor of Destruction (B-Grade) -->
+		</skills>
+	</item>
+	<item id="22227" name="Scroll: Enchant Weapon of Destruction (C-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Atk. by 3 for C-Grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 4 for two-handed swords, two-handed blunts, dual swords, and fist weapons. Increases P. Atk. by 6 for bows. Increases P. Atk. by 3 for all weapons. From +4, P. Atk. and M. Atk. increase by 2 times. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. Cannot be used on weapons that are +15 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_wp_c_i02" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_WEAPON" />
+		<skills>
+			<skill id="22365" level="1" /> <!-- Scroll: Enchant Weapon of Destruction (C-Grade) -->
+		</skills>
+	</item>
+	<item id="22228" name="Scroll: Enchant Armor of Destruction (C-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Def. by 1 for C-Grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. When armor is enchanted up to +4, HP increases according to the enchant value. Cannot be used on armor that are +6 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_am_c_i02" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<skills>
+			<skill id="22366" level="1" /> <!-- Scroll: Enchant Armor of Destruction (C-Grade) -->
+		</skills>
+	</item>
+	<item id="22229" name="Scroll: Enchant Weapon of Destruction (D-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Atk. by 2 for D-Grade one-handed swords, one-handed blunts, daggers, spears, and other weapons. Increases P. Atk. by 2 for two-handed swords, two-handed blunts, dual swords, and fist weapons. Increases P. Atk. by 4 for bows. Increases P. Atk. by 2 for all weapons. From +4, P. Atk. and M. Atk. increase by 2 times. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. Cannot be used on weapons that are +15 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_wp_d_i01" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_WEAPON" />
+		<skills>
+			<skill id="22367" level="1" /> <!-- Scroll: Enchant Weapon of Destruction (D-Grade) -->
+		</skills>
+	</item>
+	<item id="22230" name="Scroll: Enchant Armor of Destruction (D-Grade)" additionalName="Event" type="EtcItem">
+		<!-- When enchanted, increases P. Def. by 1 for D-Grade armor and accessories. Increases by 3 starting from +4. It can safely be enchanted up to +3. For one-piece armor, it can safely be enchanted up to +4. When enchant fails, the item is not crystallized by the power of the goddess of destruction, and the existing enchant value is maintained. When armor is enchanted up to +4, HP increases according to the enchant value. Cannot be used on armor that are +6 or above. -->
+		<set name="icon" val="icon.etc_blessed_scrl_of_ench_am_d_i01" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_ATTR_ANCIENT_CRYSTAL_ENCHANT_AM" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="PAPER" />
+		<set name="is_stackable" val="true" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="EnchantScrolls" />
+		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<skills>
+			<skill id="22368" level="1" /> <!-- Scroll: Enchant Armor of Destruction (D-Grade) -->
+		</skills>
+	</item>
+	<item id="22231" name="Mysterious Blessed Spiritshot (S-Grade)" additionalName="Event" type="EtcItem">
+		<!-- High-level spirit light is infused into a weapon, instantly and greatly increasing its M. Atk.. Can be used on S-grade weapons. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_spell_shot_gold_i01" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="crystal_type" val="S" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<skills>
+			<skill id="22369" level="1" /> <!-- Blessed Spiritshot - S grade -->
+		</skills>
+	</item>
+	<item id="22232" name="Mysterious Soulshot Pack (S-Grade)" additionalName="Event" type="EtcItem">
+		<!-- Double-click to receive 1,000 rounds of Mysterious Soulshot (S-Grade). -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_soulshot_s_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="crystal_type" val="S" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22370" level="1" /> <!-- Mysterious Soulshot Pack (S-Grade) -->
+		</skills>
+	</item>
+	<item id="22233" name="Mysterious Blessed Spiritshot Pack (S-Grade)" additionalName="Event" type="EtcItem">
+		<!-- Double-click to receive 1,000 rounds of Mysterious Blessed Spiritshot (S-Grade). -->
+		<set name="icon" val="br_cashtex.item.br_cash_pack_of_blessed_spiritshot_s_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="500" />
+		<set name="crystal_type" val="S" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22371" level="1" /> <!-- Mysterious Blessed Spiritshot Pack (S-Grade) -->
+		</skills>
+	</item>
+	<item id="22234" name="Sweet Chocolate Box" type="EtcItem">
+		<!-- Dimensional item. Gift box containing 3 Sweet Chocolates and 1 Valentine's Day Love Pouch. Cannot be dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="PAPER" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22235" min="3" max="3" chance="100" /> <!-- Sweet Chocolate -->
+			<item id="22236" min="1" max="1" chance="100" /> <!-- Valentine's Day Love Pouch -->
+		</capsuled_items>
+	</item>
+	<item id="22235" name="Sweet Chocolate" type="EtcItem">
+		<!-- Dimensional Item. When used, for 30 minute(s), Vitality is replenished when XP is acquired through hunting. Cannot be used when already receiving the same effect. Re-use time is 60 minutes. Cannot be exchanged or dropped. Can be stored in a private warehouse. Vitality item with a limited number of use. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_darkchoco_i00" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22374" level="1" /> <!-- Sweet Chocolate -->
+		</skills>
+	</item>
+	<item id="22236" name="Valentine's Day Love Pouch" type="EtcItem">
+		<!-- Dimensional item. When used, can receive 1 of the following: Formal Wear - 14-day limited period, Agathion Seal Bracelet - Juju (14-day limited period), Wild Rose Pig Candy - 14-day limited period, and Scroll: Enchant Hair Accessory (warrior or wizard use). Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_lucky_bag_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22375" level="1" /> <!-- Valentine's Day Love Pouch -->
+		</skills>
+	</item>
+	<item id="22237" name="Shiny Couple Ring" type="Armor">
+		<!-- Dimensional item. Summons another player. Both the summoner and the one being summoned must have it equipped. Re-use waiting time is 1 hour. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.accessory_shiny_couple_ring" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="material" val="GOLD" />
+		<set name="is_tradable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_dropable" val="false" />
+		<stats>
+			<stat type="mDef">7</stat>
+		</stats>
+		<skills>
+			<skill id="21264" level="1" /> <!-- Summon Friend -->
+		</skills>
+	</item>
+	<item id="22238" name="Scroll: Hair Accessory - Warrior Use" type="EtcItem">
+		<!-- Dimensional item. A scroll to add the options for a Warrior to a hair accessory. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="material" val="PAPER" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="2007" level="1" /> <!-- Scroll: Enchant Armor (Grade A) -->
+		</skills>
+	</item>
+	<item id="22239" name="Scroll: Hair Accessory - Wizard Use" type="EtcItem">
+		<!-- Dimensional item. A scroll to add the options for a Mystic to a hair accessory. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_scroll_of_transformation_i00" />
+		<set name="material" val="PAPER" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="2007" level="1" /> <!-- Scroll: Enchant Armor (Grade A) -->
+		</skills>
+	</item>
+	<item id="22240" name="Rose Spirit Coupon" additionalName="Event" type="EtcItem">
+		<!-- Dimensional item. Coupon that can be exchanged for a necklace (5 hour) that summons an improved rose spirit. Can be exchanged through the Dimensional Merchant. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_ticket_red_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="22241" name="Sweet Chocolate Box" additionalName="Event" type="EtcItem">
+		<!-- Dimensional item. Gift box containing 3 Sweet Chocolates and 1 Valentine's Day Love Pouch. Cannot be dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="PAPER" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22242" min="3" max="3" chance="100" /> <!-- Sweet Chocolate - Event -->
+			<item id="22236" min="1" max="1" chance="100" /> <!-- Valentine's Day Love Pouch -->
+		</capsuled_items>
+	</item>
+	<item id="22242" name="Sweet Chocolate" additionalName="Event" type="EtcItem">
+		<!-- Dimensional Item. When used, for 30 minute(s), Vitality is replenished when XP is acquired through hunting. Cannot be used when already receiving the same effect. Re-use time is 60 minutes. Cannot be exchanged or dropped. Can be stored in a private warehouse. Vitality item with a limited number of use. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_darkchoco_i00" />
+		<set name="material" val="LIQUID" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22376" level="1" /> <!-- Sweet Chocolate -->
+		</skills>
+	</item>
+	<item id="22243" name="(Not In Use)" additionalName="Event" type="Armor">
+		<!-- Not In Use -->
+		<set name="icon" val="icon.accessory_shiny_couple_ring" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="GOLD" />
+		<stats>
+			<stat type="mDef">7</stat>
+		</stats>
+		<skills>
+			<skill id="21264" level="1" /> <!-- Summon Friend -->
+		</skills>
+	</item>
+	<item id="22244" name="Mysterious Soulshot (C-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its attack power significantly. Can be used with a C-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spirit_bullet_green" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="C" />
+		<set name="commissionItemType" val="SOULSHOT" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="SoulShots" />
+		<skills>
+			<skill id="2151" level="1" /> <!-- Soulshot: C-Grade -->
+		</skills>
+	</item>
+	<item id="22245" name="Mysterious Soulshot (B-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its attack power significantly. Can be used with a B-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spirit_bullet_red" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="B" />
+		<set name="commissionItemType" val="SOULSHOT" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="SoulShots" />
+		<skills>
+			<skill id="2152" level="1" /> <!-- Soulshot: B-Grade -->
+		</skills>
+	</item>
+	<item id="22246" name="Mysterious Soulshot (A-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its attack power significantly. Can be used with an A-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spirit_bullet_silver" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="A" />
+		<set name="commissionItemType" val="SOULSHOT" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="SoulShots" />
+		<skills>
+			<skill id="2153" level="1" /> <!-- Soulshot: A-Grade -->
+		</skills>
+	</item>
+	<item id="22247" name="Mysterious Soulshot (S-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its attack power significantly. Can be used with a S-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spirit_bullet_gold" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="S" />
+		<set name="commissionItemType" val="SOULSHOT" />
+		<set name="default_action" val="SOULSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="SoulShots" />
+		<skills>
+			<skill id="2154" level="1" /> <!-- Soulshot: S-Grade -->
+		</skills>
+	</item>
+	<item id="22248" name="Mysterious Soulshot Pack" type="EtcItem">
+		<!-- Dimensional Item. If used, can obtain 10,000 each of Mysterious Soulshots (C~S grades). Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22244" min="10000" max="10000" chance="100" /> <!-- Mysterious Soulshot (C-Grade) -->
+			<item id="22245" min="10000" max="10000" chance="100" /> <!-- Mysterious Soulshot (B-Grade) -->
+			<item id="22246" min="10000" max="10000" chance="100" /> <!-- Mysterious Soulshot (A-Grade) -->
+			<item id="22247" min="10000" max="10000" chance="100" /> <!-- Mysterious Soulshot (S-Grade) -->
+		</capsuled_items>
+	</item>
+	<item id="22249" name="Mysterious Blessed Spiritshot (C-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its magic power significantly. Can be used with a C-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spell_shot_green" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="C" />
+		<set name="commissionItemType" val="SPIRITSHOT" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<skills>
+			<skill id="2161" level="1" /> <!-- Blessed Spiritshot: C-Grade -->
+		</skills>
+	</item>
+	<item id="22250" name="Mysterious Blessed Spiritshot (B-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its magic power significantly. Can be used with a B-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spell_shot_red" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="B" />
+		<set name="commissionItemType" val="SPIRITSHOT" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<skills>
+			<skill id="2162" level="1" /> <!-- Blessed Spiritshot: B-Grade -->
+		</skills>
+	</item>
+	<item id="22251" name="Mysterious Blessed Spiritshot (A-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its magic power significantly. Can be used with an A-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spell_shot_silver" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="A" />
+		<set name="commissionItemType" val="SPIRITSHOT" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<skills>
+			<skill id="2163" level="1" /> <!-- Blessed Spiritshot: A-Grade -->
+		</skills>
+	</item>
+	<item id="22252" name="Mysterious Blessed Spiritshot (S-Grade)" type="EtcItem">
+		<!-- Dimensional Item. The power of a higher-level spirit is bestowed upon a weapon, temporarily increasing its magic power significantly. Can be used with a S-grade weapon. Cannot be exchanged or dropped. Can be shared between characters within the same account through the Dimensional Merchant. -->
+		<set name="icon" val="icon.bm_spell_shot_gold" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="crystal_type" val="S" />
+		<set name="commissionItemType" val="SPIRITSHOT" />
+		<set name="default_action" val="SPIRITSHOT" />
+		<set name="etcitem_type" val="SOULSHOT" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="BlessedSpiritShot" />
+		<skills>
+			<skill id="2164" level="1" /> <!-- Blessed Spiritshot: S-Grade -->
+		</skills>
+	</item>
+	<item id="22253" name="Mysterious Blessed Spiritshot Pack" type="EtcItem">
+		<!-- Dimensional Item. If used, can obtain 2,000 each of Mysterious Spiritshots (C~S grades). Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22249" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (C-Grade) -->
+			<item id="22250" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (B-Grade) -->
+			<item id="22251" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (A-Grade) -->
+			<item id="22252" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (S-Grade) -->
+		</capsuled_items>
+	</item>
+	<item id="22254" name="Mysterious Friend Summon Bracelet" additionalName="30-day" type="Armor">
+		<!-- Dimensional item. Summons another player. Both the summoner and the one being summoned must have it equipped. Can be used for 30 days. Re-use waiting time is 1 hour. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.bm_ring_of_friendship" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="material" val="SILVER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="43200" />
+		<skills>
+			<skill id="21265" level="1" /> <!-- Summon Friend -->
+		</skills>
+	</item>
+	<item id="22255" name="Mysterious Friend Summon Bracelet 30 day Pack" type="EtcItem">
+		<!-- Dimensional item. When used, you can receive 1 Mysterious Friend Summon Bracelet (30-day limited period). Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22254" min="1" max="1" chance="100" /> <!-- Mysterious Friend Summon Bracelet - 30-Day Limited Period -->
+		</capsuled_items>
+	</item>
+	<item id="22256" name="Chic Silver Chapeau" type="Armor">
+		<!-- Chic Silver Chapeau. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_silverchaperon" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22257" name="Fancy Flower Hat" type="Armor">
+		<!-- Fancy Flower Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_flowerhat_for_lady" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22258" name="Unicorn Horn Circlet" type="Armor">
+		<!-- Unicorn Horn Circlet. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_horncirclet_of_unicorn" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22259" name="Forest Forget-me-not Hat" type="Armor">
+		<!-- Forest Forget-me-not Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_forgetmenot_cap" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22260" name="White Uniform Hat" type="Armor">
+		<!-- White Uniform Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_navy_cap" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22261" name="Golden Viking Circlet" type="Armor">
+		<!-- Golden Viking Circlet. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_vikingcirclet_gold" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22262" name="Mischievous Bee Hat" type="Armor">
+		<!-- Mischievous Bee Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_bee_cap" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22263" name="Chic Silver Chapeau" additionalName="Event" type="Armor">
+		<!-- Chic Silver Chapeau. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_silverchaperon" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22264" name="Fancy Flower Hat" additionalName="Event" type="Armor">
+		<!-- Fancy Flower Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_flowerhat_for_lady" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22265" name="Unicorn Horn Circlet" additionalName="Event" type="Armor">
+		<!-- Unicorn Horn Circlet. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_horncirclet_of_unicorn" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22266" name="Forest Forget-me-not Hat" additionalName="Event" type="Armor">
+		<!-- Forest Forget-me-not Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_forgetmenot_cap" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22267" name="White Uniform Hat" additionalName="Event" type="Armor">
+		<!-- White Uniform Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_navy_cap" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22268" name="Golden Viking Circlet" additionalName="Event" type="Armor">
+		<!-- Golden Viking Circlet. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_vikingcirclet_gold" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22269" name="Mischievous Bee Hat" additionalName="Event" type="Armor">
+		<!-- Mischievous Bee Hat. Uses 2 hair accessory slots. Cannot be exchanged, dropped, or destroyed. Can be shared between characters within the same account through the Dimensional Merchant. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys2.icon2.pi_bee_cap" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+	</item>
+	<item id="22270" name="Pathfinder Supplies (Level 42)" type="EtcItem">
+		<!-- Faded box of supplies. Double-click for a chance to receive an item. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_treasure_box_i07" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22383" level="1" /> <!-- Pathfinder Supplies -->
+		</skills>
+	</item>
+	<item id="22271" name="Pathfinder Supplies (Level 43)" type="EtcItem">
+		<!-- Faded box of supplies. Double-click for a chance to receive an item. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_treasure_box_i07" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22384" level="1" /> <!-- Pathfinder Supplies -->
+		</skills>
+	</item>
+	<item id="22272" name="Pathfinder Supplies (Level 44)" type="EtcItem">
+		<!-- Faded box of supplies. Double-click for a chance to receive an item. Cannot be exchanged or dropped. -->
+		<set name="icon" val="icon.etc_treasure_box_i07" />
+		<set name="material" val="FISH" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22385" level="1" /> <!-- Pathfinder Supplies -->
+		</skills>
+	</item>
+	<item id="22273" name="Infected Kanabion Tissue Research Paper" type="EtcItem">
+		<!-- Research report about the infected kanabion. Deliver it to the Pathfinder in Rune Castle. -->
+		<set name="icon" val="icon.etc_scroll_gray_i00" />
+		<set name="material" val="STEEL" />
+		<set name="is_depositable" val="false" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="22274" name="PC Transformation Scroll Box" additionalName="Event" type="EtcItem">
+		<!-- Gift that can be received after accumulating two hours worth of PC Points. The box contains 1 random Transformation Scroll. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22386" level="1" /> <!-- PC Cafe Transformation Scroll Box -->
+		</skills>
+	</item>
+	<item id="22275" name="PC Gift Box" additionalName="Event" type="EtcItem">
+		<!-- Gift that can be received after accumulating one hour worth of PC Points. Double click to receive a special gift. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22279" min="1" max="1" chance="100" /> <!-- PC Vitality - 1 hour - Event -->
+			<item id="22280" min="1" max="1" chance="100" /> <!-- PC Blessing - 1 hour - Event -->
+		</capsuled_items>
+	</item>
+	<item id="22276" name="PC Transformation Stick Box" additionalName="Event" type="EtcItem">
+		<!-- Double click to receive a transformation stick. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22388" level="1" /> <!-- PC Cafe Transformation Stick Box -->
+		</skills>
+	</item>
+	<item id="22277" name="PC Hair Accessory Box" additionalName="Event" type="EtcItem">
+		<!-- Double click to receive a hair accessory. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22389" level="1" /> <!-- PC Cafe Hair Accessory Box -->
+		</skills>
+	</item>
+	<item id="22278" name="PC Luxury Gift Box" additionalName="Event" type="EtcItem">
+		<!-- Double click to receive a special gift. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i04" />
+		<set name="material" val="COTTON" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22390" level="1" /> <!-- PC Cafe Luxury Gift Box -->
+		</skills>
+	</item>
+	<item id="22279" name="PC Vitality - 1 hour" additionalName="Event" type="EtcItem">
+		<!-- Upon use, for 1 hour(s), energy is replenished when Exp. is acquired through hunting. Re-use time is 60 minutes. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pccafe_point_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="shared_reuse_group" val="107" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="reuse_delay" val="3600000" />
+		<skills>
+			<skill id="22407" level="1" /> <!-- PC Cafe Energy -->
+		</skills>
+	</item>
+	<item id="22280" name="PC Blessing - 1 hour" additionalName="Event" type="EtcItem">
+		<!-- When used, HP Recovery Bonus, Max MP, and Critical Rate +20%, and you can feel the effects of Prophecy of Water, Might, Haste, Empower, Acumen, Wind Walk, Vampiric Rage, Berserker Spirit, Shield, Focus, Death Whisper, Guidance, Clarity, Wild Magic, and Concentration for 1 hour. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_xmas_miracle_i00" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="5" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="reuse_delay" val="3000" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="POTION" />
+		<set name="handler" val="ItemSkills" />
+		<set name="immediate_effect" val="true" />
+		<skills>
+			<skill id="22256" level="1" /> <!-- Might -->
+			<skill id="22257" level="1" /> <!-- Wind Walk -->
+			<skill id="22258" level="1" /> <!-- Haste -->
+			<skill id="22259" level="1" /> <!-- Vampiric Rage -->
+			<skill id="22260" level="1" /> <!-- Berserker Spirit -->
+			<skill id="22261" level="1" /> <!-- Empower -->
+			<skill id="22262" level="1" /> <!-- Acumen -->
+			<skill id="22263" level="1" /> <!-- Shield -->
+			<skill id="22264" level="1" /> <!-- Focus -->
+			<skill id="22265" level="1" /> <!-- Death Whisper -->
+			<skill id="22266" level="1" /> <!-- Guidance -->
+			<skill id="22267" level="1" /> <!-- Clarity -->
+			<skill id="22268" level="1" /> <!-- Wild Magic -->
+			<skill id="22269" level="6" /> <!-- Concentration -->
+			<skill id="22253" level="1" /> <!-- Prophecy of Water -->
+		</skills>
+	</item>
+	<item id="22281" name="Sujin Transformation Stick" additionalName="7-day (Event)" type="Weapon">
+		<!-- Stick that transforms you into the Blessed Child Sujin. The transformation ends when you de-equip the item. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. Special skill re-use delay is 4 hour(s). -->
+		<set name="icon" val="BranchSys2.icon.br_blessed_taigirl_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="material" val="STEEL" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">1</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="839" level="1" type="ON_UNEQUIP" /> <!-- Dismount -->
+			<skill id="21196" level="1" /> <!-- Blessed Child Transformation Skill - Sujin -->
+		</skills>
+	</item>
+	<item id="22282" name="Sujin Transformation Stick 7-Day Pack" additionalName="Event" type="EtcItem">
+		<!-- It contains a stick that transforms you into the Blessed Child Sujin. -->
+		<set name="icon" val="BranchSys2.icon.br_blessed_taiboy_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22281" min="1" max="1" chance="100" /> <!-- Sujin Transformation Stick - 7-Day Limited Period (event) -->
+		</capsuled_items>
+	</item>
+	<item id="22283" name="Trejuo Transformation Stick" additionalName="7-day (Event)" type="Weapon">
+		<!-- Stick that transforms you into the Blessed Child Trejuo. The transformation ends when you de-equip the item. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. Special skill re-use delay is 4 hour(s). -->
+		<set name="icon" val="BranchSys2.icon.br_blessed_taiboy_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="weapon_type" val="SWORD" />
+		<set name="bodypart" val="rhand" />
+		<set name="material" val="STEEL" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="damage_range" val="0;0;40;120" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="10080" />
+		<stats>
+			<stat type="pAtk">1</stat>
+			<stat type="mAtk">1</stat>
+			<stat type="critRate">8</stat>
+			<stat type="pAtkSpd">379</stat>
+			<stat type="randomDamage">10</stat>
+			<stat type="pAtkRange">40</stat>
+		</stats>
+		<skills>
+			<skill id="839" level="1" type="ON_UNEQUIP" /> <!-- Dismount -->
+			<skill id="21195" level="1" /> <!-- Blessed Child Transformation Skill - Trejuo -->
+		</skills>
+	</item>
+	<item id="22284" name="Trejuo Transformation Stick 7-Day Pack" additionalName="Event" type="EtcItem">
+		<!-- It contains a stick that transforms you into the Blessed Child Trejuo. -->
+		<set name="icon" val="BranchSys2.icon.br_blessed_taiboy_i00" />
+		<set name="material" val="FISH" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22283" min="1" max="1" chance="100" /> <!-- Trejuo Transformation Stick - 7-Day Limited Period (event) -->
+		</capsuled_items>
+	</item>
+	<item id="22285" name="Eva's Circlet" additionalName="Event" type="Armor">
+		<!-- Circlet containing the mysterious power of Eva. Uses 2 accessory slots. Cannot be exchanged, dropped, or sold. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_circlet_of_eva_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hairall" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="is_freightable" val="true" />
+		<set name="enchant_enabled" val="true" />
+		<set name="isAppearanceable" val="true" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_sellable" val="false" />
+	</item>
+	<item id="22286" name="Jewelry Box - Talisman" type="EtcItem">
+		<!-- Jewelry box containing precious treasure. When used, you can obtain a Talisman with a certain rate of chance. -->
+		<set name="icon" val="icon.etc_treasure_box_i06" />
+		<set name="material" val="CRYSTAL" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22391" level="1" /> <!-- Jewelry Box - Talisman -->
+		</skills>
+	</item>
+	<item id="22287" name="Agathion Seal Bracelet - Juju" additionalName="33-day (Event)" type="Armor">
+		<!-- A bracelet that can summon a Juju Agathion. Requires room in the inventory and the weight limit to receive a gift from the Juju Agathion. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.high_agathion_bracelet_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lbracelet" />
+		<set name="material" val="SILVER" />
+		<set name="weight" val="150" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_destroyable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="47520" />
+		<skills>
+			<skill id="21266" level="1" /> <!-- Release Seal on Agathion - Juju -->
+			<skill id="21267" level="1" /> <!-- Notifier -->
+			<skill id="23336" level="1" /> <!-- Juju Agathion Cute Trick -->
+			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Dismiss Agathion -->
+		</skills>
+	</item>
+	<item id="22288" name="Juju Agathion Pack" additionalName="Event" type="EtcItem">
+		<!-- Double click to receive a Juju Agathion. Cannot be exchanged, dropped, or destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i03" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22287" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Juju - 33-Day Limited Period (event) -->
+		</capsuled_items>
+	</item>
+	<item id="22289" name="Juju Agathion's Gift" additionalName="Event" type="EtcItem">
+		<!-- Juju Agathion's gift. Double click to receive one random item. -->
+		<set name="icon" val="icon.etc_pi_gift_box_i03" />
+		<set name="material" val="COTTON" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="22402" level="1" /> <!-- Juju Agathion's Gift -->
+		</skills>
+	</item>
+	<item id="22290" name="Recipe: Valentine Cake" additionalName="Event" type="EtcItem">
+		<!-- The recipe for Valentine Cake. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_recipe_i00" />
+		<set name="material" val="LIQUID" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="RECIPE" />
+		<set name="etcitem_type" val="RECIPE" />
+		<set name="immediate_effect" val="true" />
+		<set name="recipe_id" val="3001" /> <!-- mk_ev_happy_cake_racipe -->
+		<set name="handler" val="Recipes" />
+	</item>
+	<item id="22291" name="Valentine Cake" additionalName="Event" type="EtcItem">
+		<!-- A simple and sweet Valentine Cake. The magic in this cake might give you a reward, or change into a Tasty Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cake_1_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="22392" level="1" /> <!-- Cake of Happiness: Low-grade -->
+		</skills>
+	</item>
+	<item id="22292" name="Tasty Valentine Cake" additionalName="Event" type="EtcItem">
+		<!-- A very tasty Valentine Cake. The magic in this cake might give you a reward, or change into a Delicious Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cake_2_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="22393" level="1" /> <!-- Cake of Happiness: Mid-grade -->
+		</skills>
+	</item>
+	<item id="22293" name="Delicious Valentine Cake" additionalName="Event" type="EtcItem">
+		<!-- A very delicious Valentine Cake. The magic in this cake might give you a reward, or change into a Perfect Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cake_3_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="22394" level="1" /> <!-- Cake of Happiness: High-grade -->
+		</skills>
+	</item>
+	<item id="22294" name="Perfect Valentine Cake" additionalName="Event" type="EtcItem">
+		<!-- The best Valentine Cake you can make from the recipe. You can either see what reward this cake might have for you, or you can take this along with a Miraculous Valentine Cake: Special Ingredient to the Valentine Messenger Queen of Hearts to receive a Miraculous Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cake_4_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="22395" level="1" /> <!-- Cake of Happiness: Top-grade -->
+		</skills>
+	</item>
+	<item id="22295" name="Miraculous Valentine Cake" additionalName="30-day (Event)" type="EtcItem">
+		<!-- Ultimate cake received from the Valentine Messenger Queen of Hearts. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cake_5_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="100" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="default_action" val="CAPSULE" />
+		<set name="immediate_effect" val="true" />
+		<set name="time" val="43200" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="22396" level="1" /> <!-- Fresh Cake of Happiness -->
+		</skills>
+	</item>
+	<item id="22296" name="Cake Ingredient: Dark Chocolate" additionalName="Event" type="EtcItem">
+		<!-- Ingredient for making a Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_darkchoco_i00" />
+		<set name="material" val="PAPER" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="is_freightable" val="true" />
+	</item>
+	<item id="22297" name="Cake Ingredient: White Chocolate" additionalName="Event" type="EtcItem">
+		<!-- Ingredient for making a Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_whitechoco_i00" />
+		<set name="material" val="PAPER" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="is_freightable" val="true" />
+	</item>
+	<item id="22298" name="Cake Ingredient: Crème Fraiche" additionalName="Event" type="EtcItem">
+		<!-- Ingredient for making a Valentine Cake. -->
+		<set name="icon" val="BranchSys.icon.br_valentine_cream_i00" />
+		<set name="material" val="PAPER" />
+		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="immediate_effect" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="is_freightable" val="true" />
+	</item>
+	<item id="22299" name="Miraculous Valentine Cake: Special Ingredient Pack" additionalName="Event" type="EtcItem">
+		<!-- Wrapped pack containing Miraculous Valentine Cake: Special Ingredient. Cannot be exchanged or dropped. Can be destroyed. Can be stored in a private warehouse. -->
+		<set name="icon" val="BranchSys.icon.br_four_leaf_clover_box_i00" />
+		<set name="material" val="PAPER" />
+		<set name="weight" val="10" />
+		<set name="is_tradable" val="false" />
+		<set name="is_dropable" val="false" />
+		<set name="is_sellable" val="false" />
+		<set name="is_freightable" val="true" />
+		<set name="is_stackable" val="true" />
+		<set name="default_action" val="PEEL" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="22300" min="1" max="1" chance="100" /> <!-- Miraculous Valentine Cake: Special Ingredient - 15-Day (Event) -->
+		</capsuled_items>
+	</item>
+</list>

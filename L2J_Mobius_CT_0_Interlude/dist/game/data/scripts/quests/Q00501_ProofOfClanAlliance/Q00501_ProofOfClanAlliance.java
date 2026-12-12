@@ -39,6 +39,7 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
+ * Proof of Clan Alliance (501)
  * @author Rootware, Skache
  */
 public class Q00501_ProofOfClanAlliance extends Quest
@@ -93,9 +94,9 @@ public class Q00501_ProofOfClanAlliance extends Quest
 	}
 	
 	// Chests spawns
-	// @formatter:off
 	private static final int[][] CHESTS_SPAWN =
 	{
+		// @formatter:off
 		{102273, 103433, -3512},
 		{102190, 103379, -3524},
 		{102107, 103325, -3533},
@@ -112,8 +113,8 @@ public class Q00501_ProofOfClanAlliance extends Quest
 		{102352, 103130, -3522},
 		{102269, 103076, -3533},
 		{102186, 103022, -3541}
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Chests
 	private static final List<Integer> CHEST_IDS = new ArrayList<>();
@@ -153,18 +154,33 @@ public class Q00501_ProofOfClanAlliance extends Quest
 		{
 			case "30756-07.htm":
 			{
+				if (!st.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() != 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("state", "1");
 				break;
 			}
 			case "30759-03.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				st.set("state", "2");
 				break;
 			}
 			case "30759-07.htm":
 			{
+				if (!st.isCond(2) || (getQuestItemsCount(player, SYMBOL_OF_LOYALTY) < 3))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				st.set("state", "3");
 				st.set(NEED_HARIT, "1");
@@ -173,7 +189,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				takeItems(player, SYMBOL_OF_LOYALTY, 3);
 				giveItems(player, ANTIDOTE_RECIPE_LIST, 1);
 				SkillData.getInstance().getSkill(4082, 1).applyEffects(npc, player);
-				startQuestTimer("poison", 60000, npc, player, true);
+				startScriptTimer("poison", 60000, npc, player, true);
 				break;
 			}
 			case "30757-03.htm":
@@ -191,7 +207,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				else
 				{
 					castSkill(npc, player, 4083);
-					startQuestTimer("die", 4000, npc, player, false);
+					startScriptTimer("die", 4000, npc, player, false);
 				}
 				break;
 			}
@@ -219,7 +235,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 					}
 					
 					_isSpawned = true;
-					startQuestTimer("despawn", 300000, null, player, false);
+					startScriptTimer("despawn", 300000, player, false);
 				}
 				else
 				{
@@ -242,6 +258,22 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, false);
+		if (st == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "die":
 			{
 				final QuestState st2 = getClanLeaderQuestState(player, npc);
@@ -250,25 +282,23 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				st2.set("symbols", String.valueOf(st2.getInt("symbols") + 1));
 				giveItems(player, SYMBOL_OF_LOYALTY, 1);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
-				return null;
+				return;
 			}
 			case "poison":
 			{
 				if (!hasAbnormal(player))
 				{
-					cancelQuestTimer("poison", npc, player); // Cancel check timer
+					cancelScriptTimer("poison", npc, player); // Cancel check timer
 				}
 				
-				return null;
+				return;
 			}
 			case "despawn":
 			{
 				_isSpawned = false;
-				return null;
+				return;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -454,7 +484,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 								takeItems(player, BLOOD_OF_EVA, -1);
 								giveItems(player, VOUCHER_OF_FAITH, 1);
 								giveItems(player, POTION_OF_RECOVERY, 1);
-								cancelQuestTimer("poison", npc, player); // Cancel check timer
+								cancelScriptTimer("poison", npc, player); // Cancel check timer
 								htmltext = "30759-08.htm";
 							}
 							else if ((state > 2) && (state < 6) && hasAbnormal(player) && !hasQuestItems(player, HERB_OF_HARIT, HERB_OF_VANOR, HERB_OF_OEL_MAHUM, BLOOD_OF_EVA))
@@ -483,6 +513,12 @@ public class Q00501_ProofOfClanAlliance extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
+		// Clan quest items only drop for the character's own killing blow, not a pet's or servitor's.
+		if (isPet)
+		{
+			return;
+		}
+		
 		final QuestState st = player.getQuestState(getName());
 		final QuestState cl = getClanLeaderQuestState(player, npc);
 		if ((st == null) || (cl == null))
@@ -553,7 +589,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 	 */
 	private static boolean hasAbnormal(Player player)
 	{
-		return player.getEffectList().getBuffInfoByAbnormalType(AbnormalType.FATAL_POISON) != null;
+		return player.getEffectList().getFirstBuffInfoByAbnormalType(AbnormalType.FATAL_POISON) != null;
 	}
 	
 	public void castSkill(Npc npc, Player player, int skillId)

@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of {@code Stat} power to a character.<br>
+ * It is used to modify specific attributes when a skill effect is triggered.
  * @author Mobius
  */
 public class SkillPowerAdd extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code SkillPowerAdd} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.SKILL_POWER_ADD} stat.
+	 * @param params The set of statistics to be applied.
+	 */
 	public SkillPowerAdd(StatSet params)
 	{
 		super(params, Stat.SKILL_POWER_ADD);

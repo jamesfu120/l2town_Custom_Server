@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to cancel an active {@code ExDivideAdena} process.<br>
+ * It informs the user that the adena distribution action has been stopped.
  * @author Sdw
  */
 public class ExDivideAdenaCancel extends ServerPacket
 {
 	public static final ExDivideAdenaCancel STATIC_PACKET = new ExDivideAdenaCancel();
 	
+	/**
+	 * This is a private constructor for the {@code ExDivideAdenaCancel} class.<br>
+	 * It is used to instantiate the {@code STATIC_PACKET} instance.<br>
+	 * It does not take any parameters.
+	 */
 	private ExDivideAdenaCancel()
 	{
 	}

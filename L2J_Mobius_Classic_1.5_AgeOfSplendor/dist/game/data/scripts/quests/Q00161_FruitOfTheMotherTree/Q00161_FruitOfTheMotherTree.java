@@ -62,6 +62,11 @@ public class Q00161_FruitOfTheMotherTree extends Quest
 		{
 			case "30362-04.htm":
 			{
+				if (!qs.isCreated() || (player.getRace() != Race.ELF) || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, ANDELLRIAS_LETTER, 1);
 				break;

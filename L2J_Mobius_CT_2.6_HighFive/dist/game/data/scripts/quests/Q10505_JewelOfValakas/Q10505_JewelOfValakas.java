@@ -1,22 +1,25 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10505_JewelOfValakas;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,7 +30,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Jewel of Valakas (10505)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q10505_JewelOfValakas extends Quest
 {
@@ -44,7 +47,7 @@ public class Q10505_JewelOfValakas extends Quest
 	private static final int VACUALITE_FLOATING_STONE = 7267;
 	
 	// Misc
-	private static final int MIN_LEVEL = 83;
+	private static final int MIN_LEVEL = 84;
 	
 	public Q10505_JewelOfValakas()
 	{
@@ -59,13 +62,20 @@ public class Q10505_JewelOfValakas extends Quest
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		if ((qs == null) || !qs.isCond(1) || !hasQuestItems(player, EMPTY_CRYSTAL))
 		{
-			takeItems(player, EMPTY_CRYSTAL, -1);
-			giveItems(player, FILLED_CRYSTAL_VALAKAS_ENERGY, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			qs.setCond(2, true);
+			return;
 		}
+		
+		if (!LocationUtil.checkIfInRange(8000, npc, player, false))
+		{
+			return;
+		}
+		
+		takeItems(player, EMPTY_CRYSTAL, -1);
+		giveItems(player, FILLED_CRYSTAL_VALAKAS_ENERGY, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		qs.setCond(2, true);
 	}
 	
 	@Override
@@ -77,28 +87,28 @@ public class Q10505_JewelOfValakas extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		if ((player.getLevel() >= MIN_LEVEL) && hasQuestItems(player, VACUALITE_FLOATING_STONE))
+		// Klein only opens the gate to someone of level and holding a Floating Stone.
+		if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasQuestItems(player, VACUALITE_FLOATING_STONE))
 		{
-			switch (event)
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "31540-05.htm":
+			case "31540-06.htm":
 			{
-				case "31540-05.htm":
-				case "31540-06.htm":
-				{
-					htmltext = event;
-					break;
-				}
-				case "31540-07.html":
-				{
-					qs.startQuest();
-					giveItems(player, EMPTY_CRYSTAL, 1);
-					htmltext = event;
-					break;
-				}
+				return event;
+			}
+			case "31540-07.html":
+			{
+				qs.startQuest();
+				giveItems(player, EMPTY_CRYSTAL, 1);
+				return event;
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
@@ -132,29 +142,25 @@ public class Q10505_JewelOfValakas extends Quest
 			}
 			case State.STARTED:
 			{
-				switch (qs.getCond())
+				if (qs.isCond(1))
 				{
-					case 1:
+					// Klein hands out a fresh crystal to anyone who turned up without one.
+					if (hasQuestItems(player, EMPTY_CRYSTAL))
 					{
-						if (hasQuestItems(player, EMPTY_CRYSTAL))
-						{
-							htmltext = "31540-08.html";
-						}
-						else
-						{
-							giveItems(player, EMPTY_CRYSTAL, 1);
-							htmltext = "31540-09.html";
-						}
-						break;
+						htmltext = "31540-08.html";
 					}
-					case 2:
+					else
 					{
-						giveItems(player, JEWEL_OF_VALAKAS, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						qs.exitQuest(false, true);
-						htmltext = "31540-10.html";
-						break;
+						giveItems(player, EMPTY_CRYSTAL, 1);
+						htmltext = "31540-09.html";
 					}
+				}
+				else if (qs.isCond(2))
+				{
+					giveItems(player, JEWEL_OF_VALAKAS, 1);
+					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					qs.exitQuest(false, true);
+					htmltext = "31540-10.html";
 				}
 				break;
 			}

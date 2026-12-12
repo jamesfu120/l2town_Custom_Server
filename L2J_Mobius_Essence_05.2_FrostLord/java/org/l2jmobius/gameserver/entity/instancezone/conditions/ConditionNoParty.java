@@ -22,16 +22,34 @@ import org.l2jmobius.gameserver.entity.instancezone.InstanceTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance no party condition
+ * Checks if the player is not currently in a party.<br>
+ * This {@code ConditionNoParty} class ensures that an action can only be performed by solo players.
  * @author St3eT
  */
 public class ConditionNoParty extends Condition
 {
+	/**
+	 * Creates a new {@code ConditionNoParty} instance.<br>
+	 * This condition checks if a player is not in a party.<br>
+	 * It uses the provided template and parameters to define the logic.
+	 * @param template The {@code InstanceTemplate} for this condition.
+	 * @param parameters The {@code StatSet} containing specific values.
+	 * @param onlyLeader Determines if the check applies only to the party leader.
+	 * @param showMessageAndHtml Determines if a message and HTML should be displayed.
+	 */
 	public ConditionNoParty(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, true, showMessageAndHtml);
 	}
 	
+	/**
+	 * Checks if the {@code Player} is currently in a party.<br>
+	 * This method returns {@code true} if the player is not in any party.<br>
+	 * It ignores the {@code Npc} parameter during the check.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @return {@code true} if the player is not in a party, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Player player, Npc npc)
 	{

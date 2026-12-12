@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.ItemContainer;
 import org.l2jmobius.gameserver.entity.itemcontainer.PlayerFreight;
 import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.handler.ItemHandler;
@@ -42,7 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PackageToList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
 /**
- * Game Assistant AI.
+ * This class handles the artificial intelligence for the Dimensional Merchant.<br>
+ * It manages interactions related to various game services and items.
  * @author St3eT, Mobius, CostyKiller
  */
 public class GameAssistant extends Script
@@ -84,6 +86,10 @@ public class GameAssistant extends Script
 		MINION_EXCHANGE.put("mafum", 20920); // Enhanced Rose Necklace: Mafum
 	}
 	
+	/**
+	 * Private constructor for the {@code GameAssistant} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private GameAssistant()
 	{
 		addStartNpc(MERCHANT);
@@ -91,6 +97,14 @@ public class GameAssistant extends Script
 		addTalkId(MERCHANT);
 	}
 	
+	/**
+	 * Handles various events triggered by the Game Assistant NPC.<br>
+	 * It processes requests for items, minions, and warehouse actions.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -136,7 +150,7 @@ public class GameAssistant extends Script
 			case "Chat_ClaimItemsShop":
 			case "getDimensonalItem":
 			{
-				if (player.getPremiumItemList().isEmpty())
+				if (player.getPremiumItemList().getItems().isEmpty())
 				{
 					player.sendPacket(SystemMessageId.THERE_ARE_NO_MORE_DIMENSIONAL_ITEMS_TO_BE_FOUND);
 				}
@@ -191,11 +205,12 @@ public class GameAssistant extends Script
 				if ((freight != null) && (freight.getSize() > 0))
 				{
 					player.setActiveWarehouse(freight);
-					for (Item i : player.getActiveWarehouse().getItems())
+					final ItemContainer warehouse = player.getActiveWarehouse();
+					for (Item i : warehouse.getItems())
 					{
 						if (i.isTimeLimitedItem() && (i.getRemainingTime() <= 0))
 						{
-							player.getActiveWarehouse().destroyItem(ItemProcessType.DESTROY, i, player, null);
+							warehouse.destroyItem(ItemProcessType.DESTROY, i, player, null);
 						}
 					}
 					
@@ -220,6 +235,16 @@ public class GameAssistant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the process of giving a minion to a player.<br>
+	 * It checks if the player has the required coupon items.<br>
+	 * If valid, it removes the coupon and grants the corresponding minion.
+	 * @param player The {@code Player} receiving the minion.
+	 * @param event The name of the specific event being processed.
+	 * @param couponId The standard item ID for the coupon.
+	 * @param eventCouponId The special item ID for the event coupon.
+	 * @return The HTML text file to display to the player.
+	 */
 	private String giveMinion(Player player, String event, int couponId, int eventCouponId)
 	{
 		String htmltext = null;
@@ -245,6 +270,12 @@ public class GameAssistant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the event when a player uses a bypass command.<br>
+	 * This method checks if the command starts with {@code COMMAND_BYPASS}.<br>
+	 * If it does, it triggers the corresponding event for that player.
+	 * @param event The {@code OnPlayerBypass} event containing the player and command.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -256,12 +287,24 @@ public class GameAssistant extends Script
 		}
 	}
 	
+	/**
+	 * Determines the HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code GameAssistant} class.<br>
+	 * It initializes a new instance of the {@code GameAssistant} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GameAssistant();

@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles the request from a client to use a magic skill.<br>
+ * This packet is processed by the server to execute the corresponding {@code Skill} logic.
+ */
 public class RequestMagicSkillUse extends ClientPacket
 {
 	private int _magicId;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00409_PathOfTheElvenOracle;
 
@@ -30,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path of the Elven Oracle (409)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00409_PathOfTheElvenOracle extends Quest
 {
@@ -89,38 +93,38 @@ public class Q00409_PathOfTheElvenOracle extends Quest
 					{
 						if (hasQuestItems(player, LEAF_OF_ORACLE))
 						{
-							htmltext = "30293-04.htm";
+							htmltext = "father_manuell_q0409_04.htm";
 						}
 						else
 						{
 							qs.startQuest();
 							qs.setMemoState(1);
 							giveItems(player, CRYSTAL_MEDALLION, 1);
-							htmltext = "30293-05.htm";
+							htmltext = "father_manuell_q0409_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30293-03.htm";
+						htmltext = "father_manuell_q0409_03.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.ORACLE)
 				{
-					htmltext = "30293-02a.htm";
+					htmltext = "father_manuell_q0409_02a.htm";
 				}
 				else
 				{
-					htmltext = "30293-02.htm";
+					htmltext = "father_manuell_q0409_02.htm";
 				}
 				break;
 			}
-			case "30424-08.html":
-			case "30424-09.html":
+			case "allana_q0409_08.html":
+			case "allana_q0409_09.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30424-07.html":
+			case "allana_q0409_07.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -136,8 +140,8 @@ public class Q00409_PathOfTheElvenOracle extends Quest
 				addAttackDesire(addSpawn(LIZARDMAN_SOLDIER, npc, true, 0, false), player);
 				break;
 			}
-			case "30428-02.html":
-			case "30428-03.html":
+			case "perrin_q0409_02.html":
+			case "perrin_q0409_03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -153,6 +157,162 @@ public class Q00409_PathOfTheElvenOracle extends Quest
 					addAttackDesire(addSpawn(TAMIL, npc, true, 0, true), player);
 				}
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == PRIEST_MANUEL)
+			{
+				if (!hasQuestItems(player, LEAF_OF_ORACLE))
+				{
+					htmltext = "father_manuell_q0409_01.htm";
+				}
+				else
+				{
+					htmltext = "father_manuell_q0409_04.htm";
+				}
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case PRIEST_MANUEL:
+				{
+					if (hasQuestItems(player, CRYSTAL_MEDALLION))
+					{
+						if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
+						{
+							if (qs.isMemoState(2))
+							{
+								qs.setMemoState(1);
+								qs.setCond(8);
+								htmltext = "father_manuell_q0409_09.html";
+							}
+							else
+							{
+								qs.setMemoState(1);
+								htmltext = "father_manuell_q0409_06.html";
+							}
+						}
+						else if (hasQuestItems(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, LIZARD_CAPTAIN_ORDER))
+						{
+							if (!hasQuestItems(player, HALF_OF_DAIRY))
+							{
+								giveAdena(player, 163800, true);
+								giveItems(player, LEAF_OF_ORACLE, 1);
+								final int level = player.getLevel();
+								if (level >= 20)
+								{
+									addExpAndSp(player, 320534, 20392);
+								}
+								else if (level == 19)
+								{
+									addExpAndSp(player, 456128, 27090);
+								}
+								else
+								{
+									addExpAndSp(player, 591724, 33788);
+								}
+								
+								qs.exitQuest(false, true);
+								player.sendPacket(new SocialAction(player.getObjectId(), 3));
+								htmltext = "father_manuell_q0409_08.html";
+							}
+						}
+						else
+						{
+							htmltext = "father_manuell_q0409_07.html";
+						}
+					}
+					break;
+				}
+				case ALLANA:
+				{
+					if (hasQuestItems(player, CRYSTAL_MEDALLION))
+					{
+						if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
+						{
+							if (qs.isMemoState(2))
+							{
+								htmltext = "allana_q0409_05.html";
+							}
+							else if (qs.isMemoState(1))
+							{
+								qs.setCond(2, true);
+								htmltext = "allana_q0409_01.html";
+							}
+						}
+						else if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, HALF_OF_DAIRY) && hasQuestItems(player, LIZARD_CAPTAIN_ORDER))
+						{
+							qs.setMemoState(2);
+							giveItems(player, HALF_OF_DAIRY, 1);
+							qs.setCond(4, true);
+							htmltext = "allana_q0409_02.html";
+						}
+						else if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY) && hasQuestItems(player, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
+						{
+							if ((qs.isMemoState(3)) && !hasQuestItems(player, TAMIL_NECKLACE))
+							{
+								qs.setMemoState(2);
+								qs.setCond(4, true);
+								htmltext = "allana_q0409_06.html";
+							}
+							else
+							{
+								htmltext = "allana_q0409_03.html";
+							}
+						}
+						else if (hasQuestItems(player, SWINDLERS_MONEY, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY) && !hasQuestItems(player, ALLANA_OF_DAIRY))
+						{
+							giveItems(player, ALLANA_OF_DAIRY, 1);
+							takeItems(player, HALF_OF_DAIRY, -1);
+							qs.setCond(9, true);
+							htmltext = "allana_q0409_04.html";
+						}
+						else if (hasQuestItems(player, SWINDLERS_MONEY, LIZARD_CAPTAIN_ORDER, ALLANA_OF_DAIRY))
+						{
+							qs.setCond(7, true);
+							htmltext = "allana_q0409_05.html";
+						}
+					}
+					break;
+				}
+				case PERRIN:
+				{
+					if (hasQuestItems(player, CRYSTAL_MEDALLION, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
+					{
+						if (hasQuestItems(player, TAMIL_NECKLACE))
+						{
+							giveItems(player, SWINDLERS_MONEY, 1);
+							takeItems(player, TAMIL_NECKLACE, -1);
+							qs.setCond(6, true);
+							htmltext = "perrin_q0409_04.html";
+						}
+						else if (hasQuestItems(player, SWINDLERS_MONEY))
+						{
+							htmltext = "perrin_q0409_05.html";
+						}
+						else if (qs.isMemoState(3))
+						{
+							htmltext = "perrin_q0409_06.html";
+						}
+						else
+						{
+							htmltext = "perrin_q0409_01.html";
+						}
+					}
+					break;
+				}
 			}
 		}
 		
@@ -247,161 +407,5 @@ public class Q00409_PathOfTheElvenOracle extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == PRIEST_MANUEL)
-			{
-				if (!hasQuestItems(player, LEAF_OF_ORACLE))
-				{
-					htmltext = "30293-01.htm";
-				}
-				else
-				{
-					htmltext = "30293-04.htm";
-				}
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case PRIEST_MANUEL:
-				{
-					if (hasQuestItems(player, CRYSTAL_MEDALLION))
-					{
-						if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
-						{
-							if (qs.isMemoState(2))
-							{
-								qs.setMemoState(1);
-								qs.setCond(8);
-								htmltext = "30293-09.html";
-							}
-							else
-							{
-								qs.setMemoState(1);
-								htmltext = "30293-06.html";
-							}
-						}
-						else if (hasQuestItems(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, LIZARD_CAPTAIN_ORDER))
-						{
-							if (!hasQuestItems(player, HALF_OF_DAIRY))
-							{
-								giveAdena(player, 163800, true);
-								giveItems(player, LEAF_OF_ORACLE, 1);
-								final int level = player.getLevel();
-								if (level >= 20)
-								{
-									addExpAndSp(player, 320534, 20392);
-								}
-								else if (level == 19)
-								{
-									addExpAndSp(player, 456128, 27090);
-								}
-								else
-								{
-									addExpAndSp(player, 591724, 33788);
-								}
-								
-								qs.exitQuest(false, true);
-								player.sendPacket(new SocialAction(player.getObjectId(), 3));
-								htmltext = "30293-08.html";
-							}
-						}
-						else
-						{
-							htmltext = "30293-07.html";
-						}
-					}
-					break;
-				}
-				case ALLANA:
-				{
-					if (hasQuestItems(player, CRYSTAL_MEDALLION))
-					{
-						if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
-						{
-							if (qs.isMemoState(2))
-							{
-								htmltext = "30424-05.html";
-							}
-							else if (qs.isMemoState(1))
-							{
-								qs.setCond(2, true);
-								htmltext = "30424-01.html";
-							}
-						}
-						else if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY, HALF_OF_DAIRY) && hasQuestItems(player, LIZARD_CAPTAIN_ORDER))
-						{
-							qs.setMemoState(2);
-							giveItems(player, HALF_OF_DAIRY, 1);
-							qs.setCond(4, true);
-							htmltext = "30424-02.html";
-						}
-						else if (!hasAtLeastOneQuestItem(player, SWINDLERS_MONEY, ALLANA_OF_DAIRY) && hasQuestItems(player, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
-						{
-							if ((qs.isMemoState(3)) && !hasQuestItems(player, TAMIL_NECKLACE))
-							{
-								qs.setMemoState(2);
-								qs.setCond(4, true);
-								htmltext = "30424-06.html";
-							}
-							else
-							{
-								htmltext = "30424-03.html";
-							}
-						}
-						else if (hasQuestItems(player, SWINDLERS_MONEY, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY) && !hasQuestItems(player, ALLANA_OF_DAIRY))
-						{
-							giveItems(player, ALLANA_OF_DAIRY, 1);
-							takeItems(player, HALF_OF_DAIRY, 1);
-							qs.setCond(9, true);
-							htmltext = "30424-04.html";
-						}
-						else if (hasQuestItems(player, SWINDLERS_MONEY, LIZARD_CAPTAIN_ORDER, ALLANA_OF_DAIRY))
-						{
-							qs.setCond(7, true);
-							htmltext = "30424-05.html";
-						}
-					}
-					break;
-				}
-				case PERRIN:
-				{
-					if (hasQuestItems(player, CRYSTAL_MEDALLION, LIZARD_CAPTAIN_ORDER, HALF_OF_DAIRY))
-					{
-						if (hasQuestItems(player, TAMIL_NECKLACE))
-						{
-							giveItems(player, SWINDLERS_MONEY, 1);
-							takeItems(player, TAMIL_NECKLACE, 1);
-							qs.setCond(6, true);
-							htmltext = "30428-04.html";
-						}
-						else if (hasQuestItems(player, SWINDLERS_MONEY))
-						{
-							htmltext = "30428-05.html";
-						}
-						else if (qs.isMemoState(3))
-						{
-							htmltext = "30428-06.html";
-						}
-						else
-						{
-							htmltext = "30428-01.html";
-						}
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 }

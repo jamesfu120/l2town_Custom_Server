@@ -34,6 +34,11 @@ import org.l2jmobius.gameserver.network.serverpackets.SortedWareHouseWithdrawalL
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
+/**
+ * Handles the bypass logic for private warehouse interactions.<br>
+ * This class allows players to access and manage their personal storage via an NPC.<br>
+ * It processes requests for depositing and withdrawing items from the {@code WareHouse} system.
+ */
 public class PrivateWarehouse implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -43,6 +48,15 @@ public class PrivateWarehouse implements IBypassHandler
 		"depositp"
 	};
 	
+	/**
+	 * Handles specific commands for the private warehouse system.<br>
+	 * This method checks if the player is interacting with a valid NPC.<br>
+	 * It processes {@code withdrawp} and {@code depositp} actions.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} instance who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -58,13 +72,15 @@ public class PrivateWarehouse implements IBypassHandler
 		
 		try
 		{
-			if (command.toLowerCase().startsWith(COMMANDS[0])) // WithdrawP
+			final String lowerCommand = command.toLowerCase();
+			if (lowerCommand.startsWith(COMMANDS[0])) // WithdrawP
 			{
 				if (WarehouseSortingConfig.ENABLE_WAREHOUSESORTING_PRIVATE)
 				{
-					final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
+					final int objectId = target.asNpc().getObjectId();
+					final NpcHtmlMessage msg = new NpcHtmlMessage(objectId);
 					msg.setFile(player, "data/html/mods/WhSortedP.htm");
-					msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
+					msg.replace("%objectId%", String.valueOf(objectId));
 					player.sendPacket(msg);
 				}
 				else
@@ -74,7 +90,7 @@ public class PrivateWarehouse implements IBypassHandler
 				
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[1])) // WithdrawSortedP
+			else if (lowerCommand.startsWith(COMMANDS[1])) // WithdrawSortedP
 			{
 				final String[] param = command.split(" ");
 				if (param.length > 2)
@@ -92,7 +108,7 @@ public class PrivateWarehouse implements IBypassHandler
 				
 				return true;
 			}
-			else if (command.toLowerCase().startsWith(COMMANDS[2])) // DepositP
+			else if (lowerCommand.startsWith(COMMANDS[2])) // DepositP
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				player.setActiveWarehouse(player.getWarehouse());
@@ -111,6 +127,14 @@ public class PrivateWarehouse implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Opens the private warehouse withdrawal window for a specific player.<br>
+	 * It checks if the warehouse is empty before sending the packet.<br>
+	 * The window content depends on whether an item type filter is provided.
+	 * @param player The {@code Player} who will view the warehouse.
+	 * @param itemtype The {@code WarehouseListType} to filter items by, or {@code null}.
+	 * @param sortorder The byte value used to determine the sorting of the list.
+	 */
 	private void showWithdrawWindow(Player player, WarehouseListType itemtype, byte sortorder)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -132,6 +156,11 @@ public class PrivateWarehouse implements IBypassHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

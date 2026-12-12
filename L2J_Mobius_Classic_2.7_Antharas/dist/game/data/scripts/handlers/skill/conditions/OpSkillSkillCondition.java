@@ -23,6 +23,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class checks if a specific skill is currently active or available for use.<br>
+ * It implements the {@code ISkillCondition} interface to validate skill requirements.<br>
+ * Use this condition when a skill's execution depends on another skill's state.
  * @author UnAfraid
  */
 public class OpSkillSkillCondition implements ISkillCondition
@@ -31,6 +34,12 @@ public class OpSkillSkillCondition implements ISkillCondition
 	private final int _skillLevel;
 	private final boolean _hasLearned;
 	
+	/**
+	 * Creates a new {@code OpSkillSkillCondition} using the provided parameters.<br>
+	 * This constructor extracts required values from a {@code StatSet}.<br>
+	 * It initializes the skill ID, level, and learning status.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpSkillSkillCondition(StatSet params)
 	{
 		_skillId = params.getInt("skillId");
@@ -38,6 +47,14 @@ public class OpSkillSkillCondition implements ISkillCondition
 		_hasLearned = params.getBoolean("hasLearned");
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the requirements to use a specific skill.<br>
+	 * This method validates the skill level and ownership based on pre-defined conditions.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used by the caster.
+	 * @param target The {@code WorldObject} that is being targeted.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

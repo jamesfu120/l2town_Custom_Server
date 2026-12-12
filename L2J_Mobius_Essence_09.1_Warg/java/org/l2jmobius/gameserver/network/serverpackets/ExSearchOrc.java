@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the {@code ExSearchOrc} request from the client.<br>
+ * It processes specific search queries related to Orc entities in the game world.
  * @author -Wooden-
  */
 public class ExSearchOrc extends ServerPacket
 {
 	public static final ExSearchOrc STATIC_PACKET = new ExSearchOrc();
 	
+	/**
+	 * Private constructor for the {@code ExSearchOrc} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET} constant.
+	 */
 	private ExSearchOrc()
 	{
 	}

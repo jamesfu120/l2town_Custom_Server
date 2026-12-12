@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
 /**
+ * This packet is sent to the client after a successful reply has been received.<br>
+ * It informs the player that their action was processed successfully.
  * @author Migi, DS
  */
 public class ExReplyReceivedPost extends AbstractItemPacket
@@ -34,6 +36,12 @@ public class ExReplyReceivedPost extends AbstractItemPacket
 	private final MailMessage _msg;
 	private Collection<Item> _items = null;
 	
+	/**
+	 * Creates a new {@code ExReplyReceivedPost} packet.<br>
+	 * This constructor initializes the packet with a {@code MailMessage}.<br>
+	 * It also extracts any attached items from the message if they exist.
+	 * @param msg The {@code MailMessage} containing the reply data.
+	 */
 	public ExReplyReceivedPost(MailMessage msg)
 	{
 		_msg = msg;

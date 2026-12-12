@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:complexType name="traitValueType" mixed="true">
+		<xs:sequence minOccurs="0">
+			<xs:element maxOccurs="unbounded" name="value">
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:decimal">
+							<xs:attribute name="level" type="xs:unsignedByte" use="optional" />
+							<xs:attribute name="fromLevel" type="xs:unsignedByte" use="optional" />
+							<xs:attribute name="toLevel" type="xs:unsignedByte" use="optional" />
+							<xs:attribute name="fromSubLevel" type="xs:unsignedShort" use="optional" />
+							<xs:attribute name="toSubLevel" type="xs:unsignedShort" use="optional" />
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
 	<xs:element name="list">
 		<xs:complexType>
 			<xs:sequence>
@@ -882,7 +899,6 @@
 																</xs:complexType>
 															</xs:element>
 															<xs:element name="overHit" type="xs:boolean" />
-															<xs:element name="maxPoints" type="xs:boolean" />
 															<xs:element name="pDefMod">
 																<xs:complexType mixed="true">
 																	<xs:sequence minOccurs="0">
@@ -2122,6 +2138,12 @@
 															<xs:element name="partyBuffSkillId" type="xs:unsignedShort" />
 															<xs:element name="minSlot" type="xs:unsignedByte" />
 															<xs:element name="skillLevelScaleTo" type="xs:unsignedByte" />
+															<xs:element name="CONFUSION" type="traitValueType" />
+															<xs:element name="DEBILITATION" type="traitValueType" />
+															<xs:element name="DANGER_ZONE" type="traitValueType" />
+															<xs:element name="OBSTRUCTION" type="traitValueType" />
+															<xs:element name="PETRIFICATION" type="traitValueType" />
+															<xs:element name="STUPOR" type="traitValueType" />
 															<xs:element name="PULL">
 																<xs:complexType mixed="true">
 																	<xs:sequence minOccurs="0">
@@ -2139,21 +2161,7 @@
 																	</xs:sequence>
 																</xs:complexType>
 															</xs:element>
-															<xs:element name="PHYSICAL_BLOCKADE">
-																<xs:complexType mixed="true">
-																	<xs:sequence minOccurs="0">
-																		<xs:element maxOccurs="unbounded" name="value">
-																			<xs:complexType>
-																				<xs:simpleContent>
-																					<xs:extension base="xs:unsignedByte">
-																						<xs:attribute name="level" type="xs:unsignedByte" use="required" />
-																					</xs:extension>
-																				</xs:simpleContent>
-																			</xs:complexType>
-																		</xs:element>
-																	</xs:sequence>
-																</xs:complexType>
-															</xs:element>
+															<xs:element name="PHYSICAL_BLOCKADE" type="xs:unsignedByte" />
 															<xs:element name="DISARM">
 																<xs:complexType mixed="true">
 																	<xs:sequence minOccurs="0">
@@ -2423,10 +2431,10 @@
 															<xs:element name="xp">
 																<xs:complexType mixed="true">
 																	<xs:sequence minOccurs="0">
-																		<xs:element name="value">
+																		<xs:element maxOccurs="unbounded" name="value">
 																			<xs:complexType>
 																				<xs:simpleContent>
-																					<xs:extension base="xs:unsignedInt">
+																					<xs:extension base="xs:unsignedLong">
 																						<xs:attribute name="level" type="xs:unsignedByte" use="required" />
 																					</xs:extension>
 																				</xs:simpleContent>
@@ -2526,6 +2534,7 @@
 															<xs:element name="skills" type="xs:string" />
 															<xs:element name="percentTo" type="xs:unsignedByte" />
 															<xs:element name="replacementSkillId" type="xs:unsignedInt" />
+															<xs:element name="replacementSkillPriority" type="xs:int" />
 															<xs:element name="mAtkAmount">
 																<xs:complexType>
 																	<xs:sequence>
@@ -3155,6 +3164,21 @@
 										</xs:sequence>
 									</xs:complexType>
 								</xs:element>
+								<xs:element name="ignoreDebuffResist">
+									<xs:complexType mixed="true">
+										<xs:sequence minOccurs="0">
+											<xs:element maxOccurs="unbounded" name="value">
+												<xs:complexType>
+													<xs:simpleContent>
+														<xs:extension base="xs:boolean">
+															<xs:attribute name="level" type="xs:unsignedByte" use="required" />
+														</xs:extension>
+													</xs:simpleContent>
+												</xs:complexType>
+											</xs:element>
+										</xs:sequence>
+									</xs:complexType>
+								</xs:element>
 								<xs:element name="isDebuff">
 									<xs:complexType mixed="true">
 										<xs:sequence minOccurs="0">
@@ -3575,7 +3599,6 @@
 								<xs:element name="mpPerChanneling" type="xs:unsignedByte" />
 								<xs:element name="removedOnDamage" type="xs:boolean" />
 								<xs:element name="removedOnAnyActionExceptMove" type="xs:boolean" />
-								<xs:element name="itemConsumeSteps" type="xs:unsignedByte" />
 								<xs:element name="soulMaxConsumeCount" type="xs:unsignedByte" />
 								<xs:element name="endEffects">
 									<xs:complexType>

@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Lydia AI.
+ * This class defines the artificial intelligence behavior for the boss {@code Lydia}.<br>
+ * It handles the logic and actions performed by this entity during combat.
  * @author St3eT
  */
 public class Lydia extends Script
@@ -35,6 +36,11 @@ public class Lydia extends Script
 	private static final int OCTAVIS_TEMPLATE_ID = 180;
 	private static final int OCTAVIS_EXTREME_TEMPLATE_ID = 181;
 	
+	/**
+	 * Private constructor for the {@code Lydia} class.<br>
+	 * This constructor initializes the NPC IDs and talk scripts.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Lydia()
 	{
 		addStartNpc(LYDIA);
@@ -42,6 +48,13 @@ public class Lydia extends Script
 		addTalkId(LYDIA);
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the current instance.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML file containing the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -59,6 +72,14 @@ public class Lydia extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles specific events for the {@code Lydia} script.<br>
+	 * It checks the {@code event} string to determine which HTML content to return.
+	 * @param event The name of the event or HTML file to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file as a {@code String}, or {@code null} if no match is found.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -77,6 +98,11 @@ public class Lydia extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lydia} class.<br>
+	 * It initializes a new instance of the {@code Lydia} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Lydia();

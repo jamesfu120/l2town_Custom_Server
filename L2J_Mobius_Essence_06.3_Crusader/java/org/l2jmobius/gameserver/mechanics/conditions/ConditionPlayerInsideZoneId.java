@@ -25,17 +25,30 @@ import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Condition checking whether the player is inside one of the given zone ids.
  * @author UnAfraid
  */
 public class ConditionPlayerInsideZoneId extends Condition
 {
 	private final Set<Integer> _zones;
 	
+	/**
+	 * Creates a condition matching the given zone ids.
+	 * @param zones The allowed zone ids.
+	 */
 	public ConditionPlayerInsideZoneId(Set<Integer> zones)
 	{
 		_zones = zones;
 	}
 	
+	/**
+	 * Checks whether the effector is a player inside one of the allowed zones.
+	 * @param effector The acting {@code Creature}.
+	 * @param effected The target {@code Creature}.
+	 * @param skill The {@code Skill} used.
+	 * @param item The {@code ItemTemplate} involved.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

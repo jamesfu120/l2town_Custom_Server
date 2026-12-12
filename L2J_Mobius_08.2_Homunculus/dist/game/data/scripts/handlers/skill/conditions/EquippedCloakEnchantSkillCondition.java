@@ -29,17 +29,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player is currently wearing a cloak with a specific enchantment.<br>
+ * This condition is used to validate skill requirements based on equipped gear.
  * @author CostyKiller
  */
 public class EquippedCloakEnchantSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition for checking cloak enchantments.<br>
+	 * This constructor initializes the required amount from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public EquippedCloakEnchantSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the caster can use a specific skill based on their cloak enchantment.<br>
+	 * The caster must be a player and have a cloak equipped.<br>
+	 * The cloak's enchantment level must meet the required amount.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

@@ -124,7 +124,8 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<trait>PSYCHIC</trait>
+		<magicLevel>99</magicLevel>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="Compelling" />
 			<effect name="BlockControl" />
@@ -202,8 +203,6 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>112</mpConsume>
@@ -277,8 +276,6 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>112</mpConsume>
@@ -291,8 +288,7 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>50</BLEED>
-				<POISON>50</POISON>
+				<INFECTION>50</INFECTION>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</dispel>
@@ -348,8 +344,6 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
 		<mpConsume>112</mpConsume>
@@ -362,9 +356,9 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<DERANGEMENT>50</DERANGEMENT>
-				<SLEEP>50</SLEEP>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<CONFUSION>50</CONFUSION>
+				<STUPOR>50</STUPOR>
 			</effect>
 			<effect name="DispelBySlotProbability">
 				<dispel>DANCE_OF_PROTECTION;RESIST_DEBUFF_DISPEL</dispel>
@@ -478,7 +472,8 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>696</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>252</mpConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<effects>
 			<effect name="ReuseSkillById">
 				<skillId>10509</skillId> <!-- Heart Breaker -->
@@ -558,7 +553,7 @@
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -597,8 +592,8 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>89</magicLevel>
-		<mpConsume>733</mpConsume>
-		<mpInitialConsume>183</mpInitialConsume>
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -781,36 +776,11 @@
 		<targetType>SELF</targetType>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">15</value>
 					<value level="3">20</value>
-				</SHOCK>
-				<PARALYZE>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</PARALYZE>
-				<DERANGEMENT>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</DERANGEMENT>
-				<AIRBIND>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</AIRBIND>
-				<KNOCKBACK>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</KNOCKBACK>
-				<KNOCKDOWN>
-					<value level="1">10</value>
-					<value level="2">15</value>
-					<value level="3">20</value>
-				</KNOCKDOWN>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1326,20 +1296,21 @@
 		<!-- Level 13: Wields the burning chain to draw nearby enemies to you with 30303 power. Ignites them for 10 sec. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<icon>icon.skill19556</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<abnormalLevel>5</abnormalLevel>
-		<abnormalTime>10</abnormalTime>
-		<abnormalType>STUN</abnormalType>
-		<activateRate>60</activateRate>
+		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>600</affectRange>
-		<affectScope>POINT_BLANK</affectScope>
+		<affectRange>200</affectRange>
+		<affectScope>RANGE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-20000</effectPoint>
+		<effectRange>1100</effectRange>
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
@@ -1389,6 +1360,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">15166</value>
@@ -1424,14 +1396,15 @@
 		<!-- Level 8: Attacks nearby enemies with thorns with 67583 power pulling them to you. Recovers 5% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<!-- Level 9: Attacks nearby enemies with thorns with 74341 power pulling them to you. Recovers 5% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<icon>icon.skill19553</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>300</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<coolTime>500</coolTime>
@@ -1490,6 +1463,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -1508,14 +1482,15 @@
 		<!-- Level 8: Attacks nearby enemies with thorns with 80034 power pulling them to you. Recovers 10% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<!-- Level 9: Attacks nearby enemies with thorns with 88037 power pulling them to you. Recovers 10% HP. If cast while Grand Fortress Lv. 5 is active, the skill has increased power and range. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<icon>icon.skill19553</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>500</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<coolTime>500</coolTime>
@@ -1568,6 +1543,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -1586,11 +1562,12 @@
 		<!-- Level 8: Creates a cyclone that pulls nearby enemies to you with 80396 power. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<!-- Level 9: Creates a cyclone that pulls nearby enemies to you with 88436 power. Requires a sword or a blunt weapon. Critical. Over-hit. Inflicted status: Pull. -->
 		<icon>icon.skill19554</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
@@ -1652,6 +1629,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="19556" toLevel="9" name="Inhale Soul">
@@ -1667,11 +1645,14 @@
 		<icon>icon.skill19555</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalTime>5</abnormalTime>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>300</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<coolTime>500</coolTime>
@@ -1717,6 +1698,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">49310</value>
@@ -1737,6 +1719,10 @@
 		<icon>icon.skill19555</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -1775,6 +1761,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">35222</value>
@@ -1827,6 +1814,7 @@
 		</magicLevel>
 		<mpConsume>185</mpConsume>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1882,11 +1870,12 @@
 		<!-- Level 12: Swings the black thorn chain to attack the target and nearby enemies with 27548 power pulling them to you. Restores 10% HP. Requires a sword or a blunt weapon. Inflicted status: Pull. -->
 		<!-- Level 13: Swings the black thorn chain to attack the target and nearby enemies with 30303 power pulling them to you. Restores 10% HP. Requires a sword or a blunt weapon. Inflicted status: Pull. -->
 		<icon>icon.skill19557</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
 		<affectScope>FAN</affectScope>
@@ -1967,6 +1956,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -2091,7 +2081,10 @@
 		<icon>icon.skill19559</icon>
 		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
@@ -2149,6 +2142,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">15166</value>
@@ -2265,6 +2259,7 @@
 		<castRange>80</castRange>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalDamageMute" />
 		</effects>
@@ -2347,11 +2342,12 @@
 		<!-- Level 12: Summons a huge wave that attacks the target and nearby enemies with 27548 power pulling them to you. Requires a sword or a blunt weapon. Inflicted status: Pull. -->
 		<!-- Level 13: Summons a huge wave that attacks the target and nearby enemies with 30303 power pulling them to you. Requires a sword or a blunt weapon. Inflicted status: Pull. -->
 		<icon>icon.skill19558</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
 		<affectScope>FAN</affectScope>
@@ -2430,6 +2426,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="19568" toLevel="1" name="Nine Aegis">
@@ -2463,12 +2460,10 @@
 				<amount>25</amount>
 			</effect>
 			<effect name="DefenceTrait">
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
+				<CONFUSION>100</CONFUSION>
 				<BOW>50</BOW>
 				<CROSSBOW>50</CROSSBOW>
 				<TWOHANDCROSSBOW>50</TWOHANDCROSSBOW>
-				<DERANGEMENT>50</DERANGEMENT>
 			</effect>
 			<effect name="TransferDamageToPlayer">
 				<amount>25</amount>
@@ -2820,6 +2815,7 @@
 		</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -2888,8 +2884,9 @@
 		<basicProperty>MAGIC</basicProperty>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -2992,7 +2989,24 @@
 		<activateRate>30</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
-		<trait>DERANGEMENT</trait>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+			<value level="14">112</value>
+			<value level="15">117</value>
+		</magicLevel>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
@@ -3007,6 +3021,7 @@
 		<abnormalTime>7</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">

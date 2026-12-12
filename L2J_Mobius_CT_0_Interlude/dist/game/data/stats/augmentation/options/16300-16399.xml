@@ -1,407 +1,567 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/optionsData.xsd">
 	<option id="16300" name="o_s_75_2u_14">
-		<!-- Active: Reduces MP consumption of song/dance skills for a fixed time. -->
-		<active_skill id="3163" level="3" /> <!-- Item Skill: Music Clarity -->
+		<!-- Active: Temporarily decreases MP Consumption for s\nong/dance skills. -->
+		<active_skill id="3163" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16301" name="o_s_75_2u_15">
-		<!-- Active: Temporarily decreases magic reuse time. -->
-		<active_skill id="3200" level="3" /> <!-- Item Skill: Spell Refresh -->
+		<!-- Active: Temporarily decreases magic cooldown. -->
+		<active_skill id="3200" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16302" name="o_s_75_2u_16">
-		<!-- Active: Reduces MP consumption of magic for a fixed time. -->
-		<active_skill id="3162" level="3" /> <!-- Item Skill: Spell Clarity -->
+		<!-- Active: Temporarily decreases MP Consumption for m\nagic skills. -->
+		<active_skill id="3162" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16303" name="o_s_75_2u_17">
-		<!-- Active: You can momentarily avoid a monster's preemptive attack. Your attack abilities are greatly decreased while the effect lasts. -->
-		<active_skill id="3159" level="3" /> <!-- Item Skill: Stealth -->
+		<!-- Active: Temporarily blocks a monster's pre-emptive\n attack. Greatly decreases attack abilities while \nthe effect lasts. -->
+		<active_skill id="3159" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16304" name="o_s_75_2u_18">
-		<!-- Active: Increases the ability to restore HP as part of the damage inflicted on the enemy for a fixed time. Excludes damage by skill or long-range attacks. -->
-		<active_skill id="3148" level="10" /> <!-- Item Skill: Vampiric Rage -->
+		<!-- Active: Temporarily absorbs the damage inflicted o\nn the enemy as HP. Excludes damage by skill or lon\ng-range attacks. -->
+		<active_skill id="3148" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16305" name="o_s_75_2u_19">
-		<!-- Chance: During a physical attack, blocks all of the target's physical/magic skills by a fixed rate. -->
-		<attack_skill id="3094" level="10" chance="1.0" /> <!-- Item Skill: Doom -->
+		<!-- Effect: During a physical attack, has a chance of \nblocking the target's physical/magic skills -->
+		<attack_skill id="3094" level="10" chance="1.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16306" name="o_s_75_2u_20">
-		<!-- Chance: During a physical attack, burns up the target's MP by a fixed rate. -->
-		<attack_skill id="3082" level="10" chance="1.0" /> <!-- Item Skill: Mana Burn -->
+		<!-- Effect: During a physical attack, has a chance of \nburning up the target's MP. -->
+		<attack_skill id="3082" level="10" chance="1.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16307" name="o_s_75_2u_21">
-		<!-- Chance: During a physical attack, inflicts paralysis on the target by a fixed rate. -->
-		<attack_skill id="3088" level="10" chance="1.0" /> <!-- Item Skill: Paralyze -->
+		<!-- Effect: During a physical attack, has a chance of \ninflicting paralysis on the target. -->
+		<attack_skill id="3088" level="10" chance="1.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16308" name="o_s_75_2u_22">
-		<!-- Chance: During a physical attack, blocks the target's magic skills by a fixed rate. -->
-		<attack_skill id="3093" level="10" chance="1.0" /> <!-- Item Skill: Silence -->
+		<!-- Effect: During a physical attack, has a chance of \nblocking the target's magic skills. -->
+		<attack_skill id="3093" level="10" chance="1.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16309" name="o_s_75_2u_23">
-		<!-- Chance: During a physical attack, inflicts sleep on the target by a fixed rate. Additional sleep is not available while the effect lasts. -->
-		<attack_skill id="3087" level="10" chance="1.0" /> <!-- Item Skill: Sleep -->
+		<!-- Effect: During a physical attack, has a chance of \ninflicting sleep on the target. The target cannot \nbe affected by any additional sleep attacks while \nthe effect lasts. -->
+		<attack_skill id="3087" level="10" chance="1.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16310" name="o_s_75_2u_24">
-		<!-- Chance: During a physical attack, inflicts shock on the target by a fixed rate. -->
-		<attack_skill id="3085" level="10" chance="1.0" /> <!-- Item Skill: Stun -->
+		<!-- Effect: During a physical attack, has a chance of \ninflicting shock on the target. -->
+		<attack_skill id="3085" level="10" chance="1.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16311" name="o_s_75_2u_25">
-		<!-- Chance: During a critical attack, blocks all of the target's physical/magic skills by a fixed rate. -->
-		<critical_skill id="3122" level="10" chance="5.0" /> <!-- Item Skill: Doom -->
+		<!-- Effect: During a critical attack, has a chance of \nblocking the target's physical/magic skills -->
+		<critical_skill id="3122" level="10" chance="5.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16312" name="o_s_75_2u_26">
-		<!-- Chance: During a critical attack, burns up the target's MP by a fixed rate. -->
-		<critical_skill id="3110" level="10" chance="5.0" /> <!-- Item Skill: Mana Burn -->
+		<!-- Effect: During a critical attack, has a chance of \nburning up the target's MP. -->
+		<critical_skill id="3110" level="10" chance="5.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16313" name="o_s_75_2u_27">
-		<!-- Chance: During a critical attack, inflicts paralysis on the target by a fixed rate. -->
-		<critical_skill id="3116" level="10" chance="5.0" /> <!-- Item Skill: Paralyze -->
+		<!-- Effect: During a critical attack, has a chance of \ninflicting paralysis on the target. -->
+		<critical_skill id="3116" level="10" chance="5.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16314" name="o_s_75_2u_28">
-		<!-- Chance: During a critical attack, blocks the target's magic skills by a fixed rate. -->
-		<critical_skill id="3121" level="10" chance="5.0" /> <!-- Item Skill: Silence -->
+		<!-- Effect: During a critical attack, has a chance of \nblocking the target's magic skills. -->
+		<critical_skill id="3121" level="10" chance="5.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16315" name="o_s_75_2u_29">
-		<!-- Chance: During a critical attack, inflicts sleep on the target by a fixed rate. Additional sleep is not available while the effect lasts. -->
-		<critical_skill id="3115" level="10" chance="5.0" /> <!-- Item Skill: Sleep -->
+		<!-- Effect: During a critical attack, has a chance of \ninflicting sleep on the target. The target cannot \nbe affected by any additional sleep attacks while \nthe effect lasts. -->
+		<critical_skill id="3115" level="10" chance="5.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16316" name="o_s_75_2u_30">
-		<!-- Chance: During a critical attack, inflicts shock on the target by a fixed rate. -->
-		<critical_skill id="3113" level="10" chance="5.0" /> <!-- Item Skill: Stun -->
+		<!-- Effect: During a critical attack, has a chance of \ninflicting shock on the target. -->
+		<critical_skill id="3113" level="10" chance="5.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16317" name="o_s_75_2u_31">
-		<!-- Chance: Blocks all the physical/magic skills of the target who attacks you by a fixed rate. -->
-		<passive_skill id="3237" level="10" /> <!-- Item Skill: Doom -->
+		<!-- Effect: Has a chance of blocking all of the attack\ning target's physical/magic skills. -->
+		<passive_skill id="3237" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16318" name="o_s_75_2u_32">
-		<!-- Chance: Inflicts fear on the target who attacks you by a fixed rate and causes him to flee. -->
-		<passive_skill id="3233" level="10" /> <!-- Item Skill: Fear -->
+		<!-- Effect: Has a chance of inflicting fear on the att\nacking target and causing him to flee. -->
+		<passive_skill id="3233" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16319" name="o_s_75_2u_33">
-		<!-- Chance: In case of receiving damage, the restoring amount increases at a constant rate when receiving MP regeneration magic. -->
-		<passive_skill id="3212" level="10" /> <!-- Item Skill: Mana Gain -->
+		<!-- Effect: When receiving damage, has a chance of inc\nreasing the recovery amount of MP recovery magics. -->
+		<passive_skill id="3212" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16320" name="o_s_75_2u_34">
-		<!-- Chance: Restores one's own MP at a constant rate when receiving damage. -->
-		<passive_skill id="3210" level="10" /> <!-- Item Skill: Recharge -->
+		<!-- Effect: When receiving damage, has a chance of res\ntoring MP. -->
+		<passive_skill id="3210" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16321" name="o_s_75_2u_35">
-		<!-- Chance: Inflicts paralysis on the target who attacks you by a fixed rate. -->
-		<passive_skill id="3231" level="10" /> <!-- Item Skill: Paralyze -->
+		<!-- Effect: Has a chance of inflicting paralysis on th\ne attacking target. -->
+		<passive_skill id="3231" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16322" name="o_s_75_2u_36">
-		<!-- Chance: Blocks the magic skills of the target who attacks you by a fixed rate. -->
-		<passive_skill id="3236" level="10" /> <!-- Item Skill: Silence -->
+		<!-- Effect: Has a chance of blocking magic skills of t\nhe attacking target. -->
+		<passive_skill id="3236" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16323" name="o_s_75_2u_37">
-		<!-- Chance: Inflicts shock on the target who attacks you by a fixed rate. -->
-		<passive_skill id="3228" level="10" /> <!-- Item Skill: Stun -->
+		<!-- Effect: Has a chance of inflicting shock on the at\ntacking target. -->
+		<passive_skill id="3228" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16324" name="o_s_75_2u_38">
-		<!-- Chance: Inflicts flint on the target who attacks you by a fixed rate. -->
-		<passive_skill id="3232" level="10" /> <!-- Item Skill: Medusa -->
+		<!-- Effect: Has a chance of petrifying the attacking t\narget. -->
+		<passive_skill id="3232" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16325" name="o_s_75_2u_39">
-		<!-- Chance: During a magic attack, blocks all of the target's physical/magic skills by a fixed rate. -->
-		<magic_skill id="3107" level="10" chance="2.0" /> <!-- Item Skill: Doom -->
+		<!-- Effect: During a magic attack, has a chance of blo\ncking the target's physical/magic skills -->
+		<magic_skill id="3107" level="10" chance="2.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16326" name="o_s_75_2u_40">
-		<!-- Chance: During a magic attack, burns up the target's MP by a fixed rate. -->
-		<magic_skill id="3095" level="10" chance="2.0" /> <!-- Item Skill: Mana Burn -->
+		<!-- Effect: During a magic attack, has a chance of bur\nning up the target's MP. -->
+		<magic_skill id="3095" level="10" chance="2.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16327" name="o_s_75_2u_41">
-		<!-- Chance: During a magic attack, inflicts paralysis on the target by a fixed rate. -->
-		<magic_skill id="3101" level="10" chance="2.0" /> <!-- Item Skill: Paralyze -->
+		<!-- Effect: During a magic attack, has a chance of inf\nlicting paralysis on the target. -->
+		<magic_skill id="3101" level="10" chance="2.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16328" name="o_s_75_2u_42">
-		<!-- Chance: During a magic attack, blocks the target's magic skills by a fixed rate. -->
-		<magic_skill id="3106" level="10" chance="2.0" /> <!-- Item Skill: Silence -->
+		<!-- Effect: During a magic attack, has a chance of blo\ncking the target's magic skills. -->
+		<magic_skill id="3106" level="10" chance="2.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16329" name="o_s_75_2u_43">
-		<!-- Chance: During a magic attack, inflicts sleep on the target by a fixed rate. Additional sleep is not available while the effect lasts. -->
-		<magic_skill id="3100" level="10" chance="2.0" /> <!-- Item Skill: Sleep -->
+		<!-- Effect: During a magic attack, has a chance of inf\nlicting sleep on the target. The target cannot be \naffected by any additional sleep attacks while the\n effect lasts. -->
+		<magic_skill id="3100" level="10" chance="2.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16330" name="o_s_75_2u_44">
-		<!-- Chance: During a magic attack, inflicts shock on the target by a fixed rate. -->
-		<magic_skill id="3098" level="10" chance="2.0" /> <!-- Item Skill: Stun -->
+		<!-- Effect: During a magic attack, has a chance of inf\nlicting shock on the target. -->
+		<magic_skill id="3098" level="10" chance="2.0" /> <!-- unknown skill -->
 	</option>
 	<option id="16331" name="o_s_75_2u_45">
-		<!-- Passive: Reduces MP consumption of all skills. -->
-		<passive_skill id="3258" level="3" /> <!-- Item Skill: Clarity -->
+		<!-- Passive: Decreases MP Consumption for all skills. -->
+		<passive_skill id="3258" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16332" name="o_s_75_2u_46">
-		<!-- Passive: Increases evasion. -->
-		<passive_skill id="3247" level="10" /> <!-- Item Skill: Agility -->
+		<!-- Passive: Increases Evasion. -->
+		<passive_skill id="3247" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16333" name="o_s_75_2u_47">
-		<!-- Passive: Increases the rate of critical attacks. -->
-		<passive_skill id="3249" level="10" /> <!-- Item Skill: Focus -->
+		<!-- Passive: Increases Critical Rate. -->
+		<passive_skill id="3249" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16334" name="o_s_75_2u_48">
-		<!-- Passive : Reflects part of the damage back to the opponent. -->
-		<passive_skill id="3259" level="3" /> <!-- Item Skill: Reflect Damage -->
+		<!-- Passive: Returns a portion of received damage back\n to the enemy. -->
+		<passive_skill id="3259" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16335" name="o_s_75_2u_49">
-		<!-- Passive: Increases one's own accuracy. -->
-		<passive_skill id="3248" level="10" /> <!-- Item Skill: Guidance -->
+		<!-- Passive: Increases Accuracy. -->
+		<passive_skill id="3248" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16336" name="o_s_75_2u_50">
-		<!-- Passive: Increases the Critical Rate of attack magic. -->
-		<passive_skill id="3250" level="10" /> <!-- Item Skill: Wild Magic -->
+		<!-- Passive: Increases Critical Rate of attack magics. -->
+		<passive_skill id="3250" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16337" name="o_s_75_2u_51">
-		<!-- Passive: Increases the recovery rate when MP is being recovered by recharge. -->
-		<passive_skill id="3239" level="10" /> <!-- Item Skill: Mana Gain -->
+		<!-- Passive: Increases MP recovery amount of the recha\nrge. -->
+		<passive_skill id="3239" level="10" /> <!-- unknown skill -->
 	</option>
 	<option id="16338" name="o_s_75_2u_52">
-		<!-- Passive: Decreases skill MP consumption. -->
-		<passive_skill id="3255" level="3" /> <!-- Item Skill: Skill Clarity -->
+		<!-- Passive: Decreases MP Consumption for skills. -->
+		<passive_skill id="3255" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16339" name="o_s_75_2u_53">
-		<!-- Passive: Reduces MP consumption of song/dance skills. -->
-		<passive_skill id="3257" level="3" /> <!-- Item Skill: Music Clarity -->
+		<!-- Passive: Decreases MP consumption for song/dance s\nkills. -->
+		<passive_skill id="3257" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16340" name="o_s_75_2u_54">
-		<!-- Passive: Reduces MP consumption of magic. -->
-		<passive_skill id="3256" level="3" /> <!-- Item Skill: Spell Clarity -->
+		<!-- Passive: Decreases MP Consumption for magic skills\n. -->
+		<passive_skill id="3256" level="3" /> <!-- unknown skill -->
 	</option>
 	<option id="16341" name="o_f_46_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16342" name="o_f_46_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16343" name="o_f_46_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16344" name="o_f_46_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16345" name="o_f_49_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16346" name="o_f_49_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16347" name="o_f_49_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16348" name="o_f_49_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16349" name="o_f_52_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16350" name="o_f_52_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16351" name="o_f_52_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16352" name="o_f_52_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16353" name="o_f_55_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16354" name="o_f_55_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16355" name="o_f_55_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16356" name="o_f_55_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16357" name="o_f_58_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16358" name="o_f_58_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16359" name="o_f_58_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16360" name="o_f_58_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16361" name="o_f_61_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16362" name="o_f_61_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16363" name="o_f_61_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16364" name="o_f_61_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16365" name="o_f_64_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16366" name="o_f_64_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16367" name="o_f_64_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16368" name="o_f_64_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16369" name="o_f_67_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16370" name="o_f_67_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16371" name="o_f_67_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16372" name="o_f_67_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16373" name="o_f_70_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16374" name="o_f_70_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16375" name="o_f_70_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16376" name="o_f_70_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16377" name="o_f_75_1u_92">
 		<!-- STR +1 -->
-		<stats>
-			<add stat="STR" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>STR</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16378" name="o_f_75_1u_93">
 		<!-- CON +1 -->
-		<stats>
-			<add stat="CON" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>CON</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16379" name="o_f_75_1u_94">
 		<!-- INT +1 -->
-		<stats>
-			<add stat="INT" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</option>
 	<option id="16380" name="o_f_75_1u_95">
 		<!-- MEN +1 -->
-		<stats>
-			<add stat="MEN" val="1" />
-		</stats>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+				<stat>MEN</stat>
+			</effect>
+		</effects>
 	</option>
 </list>

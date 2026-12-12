@@ -123,7 +123,7 @@
 			<skill name="Heal1" id="4717" level="1" /> <!-- Heal Trick -->
 			<skill name="Heal2" id="4718" level="1" /> <!-- Greater Heal Trick -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="460.96247" hpRegen="3.5" mp="259.2" mpRegen="1.5" />
@@ -143,7 +143,7 @@
 			<skill id="4718" level="1" /> <!-- Greater Heal Trick -->
 		</skillList>
 		<shots soul="2" spirit="2" />
-		<corpseTime>86400</corpseTime>
+		<corpseTime>1200</corpseTime>
 		<exCrtEffect>false</exCrtEffect>
 		<collision>
 			<radius normal="12" />
@@ -155,7 +155,7 @@
 			<skill name="Heal1" id="4717" level="1" /> <!-- Heal Trick -->
 			<skill name="Heal2" id="4718" level="1" /> <!-- Greater Heal Trick -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="460.96247" hpRegen="3.5" mp="259.2" mpRegen="1.5" />
@@ -175,7 +175,7 @@
 			<skill id="4718" level="1" /> <!-- Greater Heal Trick -->
 		</skillList>
 		<shots soul="2" spirit="2" />
-		<corpseTime>86400</corpseTime>
+		<corpseTime>1200</corpseTime>
 		<exCrtEffect>false</exCrtEffect>
 		<collision>
 			<radius normal="7" />
@@ -187,7 +187,7 @@
 			<skill name="Heal1" id="4717" level="1" /> <!-- Heal Trick -->
 			<skill name="Heal2" id="4718" level="1" /> <!-- Greater Heal Trick -->
 		</parameters>
-		<race>BEAST</race>
+		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="25">
 			<vitals hp="460.96247" hpRegen="3.5" mp="259.2" mpRegen="1.5" />
@@ -207,7 +207,7 @@
 			<skill id="4718" level="1" /> <!-- Greater Heal Trick -->
 		</skillList>
 		<shots soul="2" spirit="2" />
-		<corpseTime>86400</corpseTime>
+		<corpseTime>1200</corpseTime>
 		<exCrtEffect>false</exCrtEffect>
 		<collision>
 			<radius normal="11" />

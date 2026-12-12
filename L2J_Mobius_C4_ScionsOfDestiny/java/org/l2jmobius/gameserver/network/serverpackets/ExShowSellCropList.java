@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the list of crops available for sale.<br>
+ * It provides information regarding {@code Seed} types and their corresponding values.
  * @author l3x
  */
 public class ExShowSellCropList extends ServerPacket
@@ -37,6 +39,13 @@ public class ExShowSellCropList extends ServerPacket
 	private final Map<Integer, Item> _cropsItems = new HashMap<>();
 	private final Map<Integer, CropProcure> _castleCrops = new HashMap<>();
 	
+	/**
+	 * Creates a packet to show the list of crops available for sale.<br>
+	 * It checks the {@code PlayerInventory} for specific crop items.<br>
+	 * It filters these items based on the data from the manor identified by {@code manorId}.
+	 * @param inventory The inventory of the player who is viewing the list.
+	 * @param manorId The unique identifier of the manor to check.
+	 */
 	public ExShowSellCropList(PlayerInventory inventory, int manorId)
 	{
 		_manorId = manorId;
@@ -51,9 +60,10 @@ public class ExShowSellCropList extends ServerPacket
 		
 		for (CropProcure crop : CastleManorManager.getInstance().getCropProcure(_manorId, false))
 		{
-			if (_cropsItems.containsKey(crop.getId()) && (crop.getAmount() > 0))
+			final int cropId = crop.getId();
+			if (_cropsItems.containsKey(cropId) && (crop.getAmount() > 0))
 			{
-				_castleCrops.put(crop.getId(), crop);
+				_castleCrops.put(cropId, crop);
 			}
 		}
 	}
@@ -67,16 +77,17 @@ public class ExShowSellCropList extends ServerPacket
 		for (Item item : _cropsItems.values())
 		{
 			final Seed seed = CastleManorManager.getInstance().getSeedByCrop(item.getId());
+			final int itemId = item.getId();
 			buffer.writeInt(item.getObjectId()); // Object id
-			buffer.writeInt(item.getId()); // crop id
+			buffer.writeInt(itemId); // crop id
 			buffer.writeInt(seed.getLevel()); // seed level
 			buffer.writeByte(1);
 			buffer.writeInt(seed.getReward(1)); // reward 1 id
 			buffer.writeByte(1);
 			buffer.writeInt(seed.getReward(2)); // reward 2 id
-			if (_castleCrops.containsKey(item.getId()))
+			if (_castleCrops.containsKey(itemId))
 			{
-				final CropProcure crop = _castleCrops.get(item.getId());
+				final CropProcure crop = _castleCrops.get(itemId);
 				buffer.writeInt(_manorId); // manor
 				buffer.writeInt(crop.getAmount()); // buy residual
 				buffer.writeInt(crop.getPrice()); // buy price

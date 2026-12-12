@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.sayune.ExFlyMove;
 import org.l2jmobius.gameserver.network.serverpackets.sayune.ExFlyMoveBroadcast;
 
 /**
+ * Handles requests related to the {@code Sayune} entity movement and actions.<br>
+ * This class processes incoming network packets to update the state of a {@code Sayune}.
  * @author UnAfraid, Notorion
  */
 public class SayuneRequest extends AbstractRequest
@@ -45,6 +47,13 @@ public class SayuneRequest extends AbstractRequest
 	private boolean _isSelecting;
 	private final Deque<SayuneEntry> _possibleEntries = new ArrayDeque<>();
 	
+	/**
+	 * Creates a new {@code SayuneRequest} for a specific player and map.<br>
+	 * This constructor initializes the request with data from the provided {@code mapId}.<br>
+	 * It populates the possible entries based on the map's inner entries.
+	 * @param player The {@code Player} who initiated the request.
+	 * @param mapId The unique identifier for the map.
+	 */
 	public SayuneRequest(Player player, int mapId)
 	{
 		super(player);
@@ -57,12 +66,25 @@ public class SayuneRequest extends AbstractRequest
 		_possibleEntries.addAll(map.getInnerEntries());
 	}
 	
+	/**
+	 * Checks if the request is currently using a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code false} regardless of the input.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{
 		return false;
 	}
 	
+	/**
+	 * Retrieves a {@code SayuneEntry} based on the provided position.<br>
+	 * It checks if the entry matches the {@code pos} when selection is active.<br>
+	 * If no selection is active, it removes and returns the first available entry.
+	 * @param pos The position identifier to search for.
+	 * @return The matching {@code SayuneEntry} or {@code null} if not found.
+	 */
 	private SayuneEntry findEntry(int pos)
 	{
 		if (_possibleEntries.isEmpty())
@@ -85,6 +107,12 @@ public class SayuneRequest extends AbstractRequest
 		return _possibleEntries.removeFirst();
 	}
 	
+	/**
+	 * Moves the player to a specific position within the current request.<br>
+	 * This method updates the player's location and handles path selection logic.
+	 * @param player The {@code Player} object to move.
+	 * @param pos The position index to move to.
+	 */
 	public synchronized void move(Player player, int pos)
 	{
 		final SayuneEntry map = SayuneData.getInstance().getMap(_mapId);
@@ -130,6 +158,11 @@ public class SayuneRequest extends AbstractRequest
 		player.setXYZ(activeEntry);
 	}
 	
+	/**
+	 * Handles the logic when a player logs out while using this request.<br>
+	 * It resets the player's position to a valid location on the map.<br>
+	 * This ensures the player does not get stuck in an invalid state.
+	 */
 	public void onLogout()
 	{
 		getPlayer().setXYZ(_startLocation);

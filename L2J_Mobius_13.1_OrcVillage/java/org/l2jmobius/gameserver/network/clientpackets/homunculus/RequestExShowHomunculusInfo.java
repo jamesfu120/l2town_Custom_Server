@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculu
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * This packet is sent by the client to request detailed information about a homunculus.<br>
+ * It allows the server to return specific data such as birth info or list details for an {@code ExHomunculusPointInfo}.
  * @author Mobius
  */
 public class RequestExShowHomunculusInfo extends ClientPacket

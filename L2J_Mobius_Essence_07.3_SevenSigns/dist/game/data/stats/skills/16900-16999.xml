@@ -16,6 +16,7 @@
 		<effectPoint>1</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>PARALYZE</trait>
 	</skill>
 	<skill id="16996" toLevel="1" name="Blowing up Magical Flame">
 		<!-- Makes the Bundle of Magical Firewood burn brighter. -->

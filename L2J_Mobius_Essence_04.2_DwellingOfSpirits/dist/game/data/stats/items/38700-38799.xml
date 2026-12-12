@@ -9,6 +9,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38751" name="Uldie's Business Card" type="EtcItem">
 		<!-- A business card obtained from captain Uldie. Gather 15 cards to participate in a prize giveaway. Can come in handy at any moment, so keep it in your inventory. -->
@@ -19,6 +20,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="38753" name="Uldie's Elite Gift" type="EtcItem">
 		<!-- An elite gift from captain Uldie. Double-click to obtain various items. -->
@@ -27,5 +29,6 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

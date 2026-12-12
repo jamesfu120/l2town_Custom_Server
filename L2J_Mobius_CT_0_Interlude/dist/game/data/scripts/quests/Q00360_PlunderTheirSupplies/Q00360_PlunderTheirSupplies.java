@@ -32,6 +32,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Plunder Supplies (360)
+ */
 public class Q00360_PlunderTheirSupplies extends Quest
 {
 	// Items
@@ -66,11 +69,11 @@ public class Q00360_PlunderTheirSupplies extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30873-2.htm"))
+		if (event.equals("30873-2.htm") && st.isCreated() && (player.getLevel() >= 52))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30873-6.htm"))
+		else if (event.equals("30873-6.htm") && st.isStarted())
 		{
 			takeItems(player, SUPPLY_ITEM, -1);
 			takeItems(player, SUSPICIOUS_DOCUMENT, -1);

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
+ * Handles the admin command to toggle invulnerability for a target creature.<br>
+ * This allows administrators to make a {@code Player} or {@code Creature} immune to damage.
  * @author Skache
  */
 public class AdminInvul implements IAdminCommandHandler
@@ -35,6 +37,13 @@ public class AdminInvul implements IAdminCommandHandler
 		"admin_setinvul"
 	};
 	
+	/**
+	 * Processes administrative commands for toggling invulnerability and undying states.<br>
+	 * This method handles specific command strings to affect the sender or a targeted entity.
+	 * @param command The string name of the command being executed.
+	 * @param activeChar The {@code Player} who is currently executing the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -63,6 +72,13 @@ public class AdminInvul implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Toggles the invulnerability status of a player.<br>
+	 * This method switches the {@code isInvul} state between {@code true} and {@code false}.<br>
+	 * It sends a confirmation message to both the target and the admin.
+	 * @param target The {@code Player} whose invulnerability will be changed.
+	 * @param admin The {@code Player} who executed the command.
+	 */
 	private void toggleInvul(Player target, Player admin)
 	{
 		final boolean invul = !target.isInvul();
@@ -78,6 +94,11 @@ public class AdminInvul implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available administrative commands.<br>
+	 * This method returns all command strings associated with this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

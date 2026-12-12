@@ -88,30 +88,35 @@
 		<set name="icon" val="icon.dragon_blood" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93907" name="Orfen's Crystal" type="EtcItem">
 		<!-- Required for creating Ruler's Crystal. <font color=bbaa88>Acquisition:</font>. Orfen -->
 		<set name="icon" val="icon.orfen_crystal" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93908" name="Core's Crystal" type="EtcItem">
 		<!-- Required for creating Ruler's Crystal. <font color=bbaa88>Acquisition:</font>. Core -->
 		<set name="icon" val="icon.core_crystal" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93909" name="Baium's Crystal" type="EtcItem">
 		<!-- Required for creating Ruler's Crystal. <font color=bbaa88>Acquisition:</font>. Baium -->
 		<set name="icon" val="icon.baium_crystal" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93910" name="Queen Ant's Crystal" type="EtcItem">
 		<!-- Required for creating Ruler's Crystal. <font color=bbaa88>Acquisition:</font>. Queen Ant -->
 		<set name="icon" val="icon.queen_ant_crystal" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93911" name="Flame Sword's Blade" type="EtcItem">
 		<!-- Key material for Dwarves to make Flame Sword. -->
@@ -120,6 +125,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="60" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93912" name="Recipe: Flame Sword's Blade (10%)" type="EtcItem">
 		<!-- A recipe that is no longer used. <Usage>. Selling in a store. Special Craft → Special Weapon → Cursed Holy Grail's Diagram -->
@@ -131,6 +137,7 @@
 		<set name="weight" val="30" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93913" name="Recipe: Death Knight's Flame Sword (100%)" type="EtcItem">
 		<!-- For Dwarves only. A recipe for Flame Sword. Requires Create Item Lv. 8. The success rate is 100%. -->
@@ -142,6 +149,7 @@
 		<set name="weight" val="30" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93914" name="Dragon Blood" additionalName="Sealed" type="EtcItem">
 		<!-- A blood that contains dragon power. Collect a certain amount of it to create Evil Energy through the special craft. <font color=bbaa88>Acquisition:</font>. Behemoth -->
@@ -151,6 +159,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93915" name="Common Card - Frederick the Destroyer (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.card_orc" />
@@ -173,6 +182,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93918" min="1" max="1" chance="9.090909" /> <!-- Lucky Energy Card (Time-limited) - Sealed -->
 			<item id="93890" min="1" max="1" chance="9.090909" /> <!-- Legendary Card: Astair van Halter (Time-limited) - Sealed -->
@@ -200,6 +210,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93918" min="1" max="1" chance="7.142857" /> <!-- Lucky Energy Card (Time-limited) - Sealed -->
 			<item id="93887" min="1" max="1" chance="7.142857" /> <!-- Legendary Card: Antharas (Time-limited) - Sealed -->
@@ -244,6 +255,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="50" max="100" chance="3" /> <!-- L-Coin -->
 			<item id="92991" min="1" max="1" chance="7" /> <!-- Einhasad's Blessing Scroll - Sealed -->
@@ -269,6 +281,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91663" min="300" max="500" chance="10" /> <!-- L-Coin -->
 			<item id="91663" min="100" max="200" chance="10" /> <!-- L-Coin -->
@@ -299,6 +312,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90045" min="1" max="1" chance="16.66667" /> <!-- Magic Tablet -->
 			<item id="92988" min="1" max="1" chance="16.66667" /> <!-- Orcish Treasure - Sealed -->
@@ -321,6 +335,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49416" min="1" max="1" chance="14.285714" /> <!-- Razor Spirit (Time-limited) - Sealed -->
 			<item id="91012" min="1" max="1" chance="14.285714" /> <!-- Top-grade A-grade Weapon Pack -->
@@ -341,6 +356,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93924" name="Einhasad's Treasure Chest (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain one of the useful items. -->
@@ -355,6 +371,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="10" max="10" chance="40" /> <!-- Soulshot Ticket - Sealed -->
 			<item id="91712" min="10" max="10" chance="10" /> <!-- Sayha's Storm (Time-limited) - Sealed -->
@@ -402,6 +419,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="100" max="100" chance="100" /> <!-- Sayha's Blessing - Sealed -->
 			<item id="91780" min="50" max="50" chance="100" /> <!-- Old Battle Scroll - Sealed -->
@@ -419,6 +437,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91952" min="1" max="1" chance="100" /> <!-- Ring of Insolence -->
 			<item id="91966" min="4" max="4" chance="100" /> <!-- Scroll: Enchant Ring of Insolence -->
@@ -433,6 +452,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91953" min="1" max="1" chance="100" /> <!-- Dragon Valley's Earring -->
 			<item id="91967" min="4" max="4" chance="100" /> <!-- Scroll: Enchant Dragon Valley's Earring -->
@@ -468,6 +488,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93931" name="Scroll: Enchant Death Knight's Flame Sword" type="EtcItem">
 		<!-- <font color=bbaa88>Required for enchanting Death Knight's Flame Sword, Weapon of Immortality, and Dragon Weapon.</font>. <font color=EEAA22>In case of failure, the item disappears.</font> -->
@@ -513,6 +534,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" chance="20" /> <!-- Queen Ant's Ring -->
 			<item id="6661" min="1" max="1" chance="20" /> <!-- Orfen's Earring -->
@@ -528,6 +550,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93935" name="Best Dye Pack +3/-1" additionalName="3rd Class" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -542,6 +565,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49959" min="1" max="1" chance="8.333333" /> <!-- Faded Best STR Colorant (STR +3 CON -1) - Lv. 0 -->
 			<item id="49960" min="1" max="1" chance="8.333333" /> <!-- Faded Best STR Colorant (STR +3 DEX -1) - Lv. 0 -->
@@ -570,6 +594,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49995" min="1" max="1" chance="8.333333" /> <!-- Faded Best STR Colorant (STR +4 CON -2) - Lv. 0 -->
 			<item id="49996" min="1" max="1" chance="8.333333" /> <!-- Faded Best STR Colorant (STR +4 DEX -2) - Lv. 0 -->
@@ -598,6 +623,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49983" min="1" max="1" chance="8.333333" /> <!-- Faded Best STR Colorant (STR +4 CON -3) - Lv. 0 -->
 			<item id="49984" min="1" max="1" chance="8.333333" /> <!-- Faded Best STR Colorant (STR +4 DEX -3) - Lv. 0 -->
@@ -684,6 +710,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93943" name="Aden's Defenders Challenge - B (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain Aden's Defenders Challenge - B that can be completed in the Silent Valley and the Plains of the Lizardmen. -->
@@ -694,6 +721,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93944" name="Aden's Defenders Challenge - C (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain Aden's Defenders Challenge - C that can be completed in the Plains of the Lizardmen and the Dragon Valley. -->
@@ -704,6 +732,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93945" name="Fluffy Reinforcement Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Sealed Guardian Necklace, Improved Scroll: Enchant A-grade Weapon. -->
@@ -808,6 +837,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40196" level="1" /> <!-- Scroll of Escape: Ancient Ruins -->
 		</skills>
@@ -821,6 +851,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93952" name="Anniversary Time Capsule (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain Sayha's Cookie, Combat Scroll, XP Growth Scroll (16 pcs.), Spirit Ore, Soulshot Ticket (160 pcs.). Required level: 40+. -->
@@ -1156,6 +1187,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93969" name="Best CON Dye (CON +3)" additionalName="3rd Class" type="EtcItem">
 		<!-- Required for applying Best CON Pattern. Can be exchanged for CON Colorant Lv. 2 or Colorant Booster through the Game Assistant. Note!. Applying the pattern requires 10 colorants. Requirements: all classes after the 3rd class change. Hidden power is not available. -->
@@ -1166,6 +1198,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93970" name="Best DEX Dye (DEX +3)" additionalName="3rd Class" type="EtcItem">
 		<!-- Required for applying Best DEX Pattern. Can be exchanged for DEX Colorant Lv. 2 or Colorant Booster through the Game Assistant. Note!. Applying the pattern requires 10 colorants. Requirements: all classes after the 3rd class change. Hidden power is not available. -->
@@ -1176,6 +1209,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93971" name="Best INT Dye (INT +3)" additionalName="3rd Class" type="EtcItem">
 		<!-- Required for applying Best INT Pattern. Can be exchanged for INT Colorant Lv. 2 or Colorant Booster through the Game Assistant. Note!. Applying the pattern requires 10 colorants. Requirements: all classes after the 3rd class change. Hidden power is not available. -->
@@ -1186,6 +1220,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93972" name="Best MEN Dye (MEN +3)" additionalName="3rd Class" type="EtcItem">
 		<!-- Required for applying Best MEN Pattern. Can be exchanged for MEN Colorant Lv. 2 or Colorant Booster through the Game Assistant. Note!. Applying the pattern requires 10 colorants. Requirements: all classes after the 3rd class change. Hidden power is not available. -->
@@ -1196,6 +1231,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93973" name="Best WIT Dye (WIT +3)" additionalName="3rd Class" type="EtcItem">
 		<!-- Required for applying Best WIT Pattern. Can be exchanged for WIT Colorant Lv. 2 or Colorant Booster through the Game Assistant. Note!. Applying the pattern requires 10 colorants. Requirements: all classes after the 3rd class change. Hidden power is not available. -->
@@ -1206,6 +1242,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93974" name="Best Dye Coupon" additionalName="Sealed" type="EtcItem">
 		<!-- Can be exchanged for STR/ CON/ DEX/ INT/ MEN/ WIT Dye Lv. 2 through the Game Assistant. <How to use>. Game Assistant - Items -->
@@ -1215,6 +1252,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93975" name="Quiz Reward (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A reward for participating in the Anniversary Quiz. Double-click to obtain one of the specified items. -->
@@ -1229,6 +1267,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91136" min="3" max="3" chance="25" /> <!-- Dandy's Golden Ball - Sealed -->
 			<item id="93073" min="5" max="5" chance="25" /> <!-- Sayha's Storm (Time-limited) - Sealed -->
@@ -1285,6 +1324,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90045" min="1" max="1" chance="20" /> <!-- Magic Tablet -->
 			<item id="93886" min="1" max="1" chance="20" /> <!-- Enhanced Dice (Time-limited) - Sealed -->
@@ -1306,6 +1346,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93121" min="1" max="1" chance="14.28" /> <!-- Dim Life Stone Lv. 1 - Shield/ Sigil - Sealed -->
 			<item id="93406" min="1" max="1" chance="14.28" /> <!-- Scroll: Enchant B-grade Weapon - Sealed -->
@@ -1331,6 +1372,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93073" min="1" max="1" chance="100" /> <!-- Sayha's Storm (Time-limited) - Sealed -->
 			<item id="93886" min="1" max="1" chance="100" /> <!-- Enhanced Dice (Time-limited) - Sealed -->
@@ -1349,6 +1391,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="3" max="3" chance="34.44" /> <!-- Soulshot Ticket - Sealed -->
 			<item id="91840" min="1" max="1" chance="34.44" /> <!-- XP Growth Scroll (Time-limited) - Sealed -->
@@ -1374,6 +1417,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2133" min="1" max="1" chance="27.98" /> <!-- A-grade Gemstone -->
 			<item id="90907" min="3" max="3" chance="27.96" /> <!-- Soulshot Ticket - Sealed -->
@@ -1402,6 +1446,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91840" min="1" max="1" chance="50" /> <!-- XP Growth Scroll (Time-limited) - Sealed -->
 			<item id="93370" min="1" max="1" chance="20" /> <!-- Einhasad's Blessing Scroll (Time-limited) - Sealed -->
@@ -1431,6 +1476,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="3" max="3" chance="25" /> <!-- Soulshot Ticket - Sealed -->
 			<item id="91840" min="1" max="1" chance="25" /> <!-- XP Growth Scroll (Time-limited) - Sealed -->
@@ -1463,6 +1509,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2133" min="25" max="25" chance="38.94" /> <!-- A-grade Gemstone -->
 			<item id="93701" min="1" max="1" chance="38.94" /> <!-- Charging Stone of Common Craft - 1 Charge (Time-limited) - Sealed -->
@@ -1489,6 +1536,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="50" max="50" chance="24.365" /> <!-- Soulshot Ticket - Sealed -->
 			<item id="93073" min="3" max="3" chance="24.365" /> <!-- Sayha's Storm (Time-limited) - Sealed -->
@@ -1520,6 +1568,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91745" min="1" max="1" chance="12.5" /> <!-- Talisman of Aden - Sealed -->
 			<item id="92036" min="1" max="1" chance="12.5" /> <!-- Amber Lv. 1 - Sealed -->
@@ -1544,6 +1593,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" chance="12.5" /> <!-- Talisman of Eva - Sealed -->
 			<item id="92036" min="1" max="1" chance="12.5" /> <!-- Amber Lv. 1 - Sealed -->
@@ -1568,6 +1618,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="12.5" /> <!-- Talisman of Speed - Sealed -->
 			<item id="92036" min="1" max="1" chance="12.5" /> <!-- Amber Lv. 1 - Sealed -->
@@ -1590,6 +1641,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92409" min="200" max="200" chance="100" /> <!-- Special Dragon Fruit Lv. 2 - Sealed -->
 			<item id="92410" min="200" max="200" chance="100" /> <!-- Special Dragon's Potion Lv. 2 - Sealed -->
@@ -1610,6 +1662,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93848" min="3" max="3" chance="10" /> <!-- Sayha's Cookie (Sealed) - Sealed -->
 			<item id="93976" min="1" max="1" chance="10" /> <!-- Scroll: Enchant Weapon - Sealed -->
@@ -1636,6 +1689,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="95660" min="1" max="1" chance="16.666667" /> <!-- Boss' Weapon Pack - Sealed -->
 			<item id="49580" min="1" max="1" chance="16.666667" /> <!-- Baium's Ring -->
@@ -1656,6 +1710,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49674" min="60" max="60" chance="100" /> <!-- XP Growth Scroll - Sealed -->
 			<item id="91780" min="60" max="60" chance="100" /> <!-- Old Battle Scroll - Sealed -->
@@ -1719,13 +1774,14 @@
 		<!-- A head accessory for the anniversary of Lineage II. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="BranchSys.icon.br_party_hat_gold_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93997" name="Spellbook: Air Bike" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to learn how to ride Air Bike. -->
@@ -1737,6 +1793,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40207" level="1" /> <!-- Spellbook: Air Bike -->
 		</skills>
@@ -1765,5 +1822,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

@@ -24,7 +24,6 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -36,11 +35,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
-import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystemBaseInfo;
-import org.l2jmobius.gameserver.network.serverpackets.virtualItem.ExVirtualItemSystemPointInfo;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code LurinSecretWorkshop} instance.<br>
+ * This script manages player interactions and events within this specific zone.
  * @author CostyKiller, Tanatos, Notorion
  */
 public class LurinSecretWorkshop extends InstanceScript
@@ -116,20 +115,23 @@ public class LurinSecretWorkshop extends InstanceScript
 	
 	// Misc
 	private static final int TEMPLATE_ID = 5000;
-	private static final int ILLUSORY_POINTS_REWARD = 30;
 	private static final SkillHolder TRANSFORM_SKILL = new SkillHolder(29608, 1); // Grimnir's Siege Golem
 	// Instance Status
 	private static final int SPAWNING_MONSTERS = 1;
 	private static final int FIGHTING_MONSTERS = 2;
 	private static final int FIGHTING_BOSS = 3;
 	
+	/**
+	 * Initializes the {@code LurinSecretWorkshop} instance script.<br>
+	 * This constructor sets up all required NPCs, monsters, and events.<br>
+	 * It registers starting conditions and spawn IDs for the workshop.
+	 */
 	public LurinSecretWorkshop()
 	{
 		super(TEMPLATE_ID);
 		addStartNpc(HESED);
 		addFirstTalkId(GRIMNIR);
 		addTalkId(HESED, GRIMNIR);
-		addKillId(BOSSES);
 		addSpawnId(MONSTERS_105);
 		addSpawnId(MONSTERS_110);
 		addSpawnId(MONSTERS_115);
@@ -145,6 +147,14 @@ public class LurinSecretWorkshop extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles the NPC interactions and the entry and exit of the Lurin Secret Workshop instance.<br>
+	 * It manages the transformation of the player and the start of the monster spawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object interacting with the instance.
+	 * @return The HTML content to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -197,16 +207,17 @@ public class LurinSecretWorkshop extends InstanceScript
 					return null;
 				}
 				
+				final int playerLevel = player.getLevel();
 				final int instanceLevel;
-				if (player.getLevel() <= 109)
+				if (playerLevel <= 109)
 				{
 					instanceLevel = 105;
 				}
-				else if ((player.getLevel() >= 110) && (player.getLevel() <= 114))
+				else if ((playerLevel >= 110) && (playerLevel <= 114))
 				{
 					instanceLevel = 110;
 				}
-				else if ((player.getLevel() >= 115) && (player.getLevel() <= 119))
+				else if ((playerLevel >= 115) && (playerLevel <= 119))
 				{
 					instanceLevel = 115;
 				}
@@ -229,29 +240,46 @@ public class LurinSecretWorkshop extends InstanceScript
 				
 				player.doCast(TRANSFORM_SKILL.getSkill());
 				world.setStatus(SPAWNING_MONSTERS);
-				startQuestTimer("check_status", 10000, null, player); // 10s delay after transformation to spawn monsters
+				startScriptTimer("check_status", 10000, player); // 10s delay after transformation to spawn monsters
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Lurin Secret Workshop instance.<br>
+	 * It spawns the monsters, the copy golem and the boss, and ends the fight when the time runs out.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} object involved in the timer.
+	 * @param player The {@code Player} object interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "check_status":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() == SPAWNING_MONSTERS)
 				{
-					final StatSet params = world.getParameters();
-					if (!params.getBoolean("MONSTERS_SPAWNED", false))
+					final StatSet worldParams = world.getParameters();
+					if (!worldParams.getBoolean("MONSTERS_SPAWNED", false))
 					{
 						world.setStatus(FIGHTING_MONSTERS);
-						params.set("MONSTERS_SPAWNED", true);
+						worldParams.set("MONSTERS_SPAWNED", true);
 						player.sendPacket(new ExSendUIEvent(player, false, false, 600, 0, NpcStringId.TIME_LEFT));
-						startQuestTimer("spawn_copy", 180 * 1000, null, player); // Copy Golem appears in 3 minutes.
-						startQuestTimer("spawn_boss", 420 * 1000, null, player); // Boss Lurin appears in 7 minutes.
-						startQuestTimer("end_fight", 600 * 1000, null, player); // End fight timer (10 minutes).
-						switch (params.getInt("INSTANCE_LEVEL", 105))
+						startScriptTimer("spawn_copy", 180 * 1000, player); // Copy Golem appears in 3 minutes.
+						startScriptTimer("spawn_boss", 420 * 1000, player); // Boss Lurin appears in 7 minutes.
+						startScriptTimer("end_fight", 600 * 1000, player); // End fight timer (10 minutes).
+						switch (worldParams.getInt("INSTANCE_LEVEL", 105))
 						{
 							case 105:
 							{
@@ -295,7 +323,7 @@ public class LurinSecretWorkshop extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (getRandom(100) < ADDITIONAL_MONSTER_SPAWN_CHANCE)
@@ -333,7 +361,7 @@ public class LurinSecretWorkshop extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getParameters().getInt("INSTANCE_LEVEL", 105))
@@ -369,7 +397,7 @@ public class LurinSecretWorkshop extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getParameters().getInt("INSTANCE_LEVEL", 105))
@@ -427,10 +455,15 @@ public class LurinSecretWorkshop extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the {@code Creature} is a {@code Player} and within range.<br>
+	 * If conditions are met, it makes the {@code Npc} aggressive toward the player.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param player The {@code Creature} being seen by the {@code Npc}.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature player)
 	{
@@ -447,31 +480,12 @@ public class LurinSecretWorkshop extends InstanceScript
 		}
 	}
 	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isPet)
-	{
-		final Instance world = killer.getInstanceWorld();
-		if (!isInInstance(world))
-		{
-			return;
-		}
-		
-		if (IllusoryEquipmentManager.getInstance().isEventActive())
-		{
-			final int cap = IllusoryEquipmentManager.getInstance().getPointCap(killer);
-			final int current = killer.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
-			final int updated = Math.min(cap, current + ILLUSORY_POINTS_REWARD);
-			final int diff = updated - current;
-			if (diff > 0)
-			{
-				killer.getVariables().set(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, updated);
-				killer.sendPacket(new SystemMessage(SystemMessageId.ILLUSORY_EQUIPMENT_POINTS_RECEIVED_S1).addInt(diff));
-				killer.sendPacket(new ExVirtualItemSystemBaseInfo(killer));
-				killer.sendPacket(new ExVirtualItemSystemPointInfo(killer, diff));
-			}
-		}
-	}
-	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the NPC is inside an instance.<br>
+	 * If it is, it disables random animations and enables walking for the NPC.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -485,6 +499,14 @@ public class LurinSecretWorkshop extends InstanceScript
 		npc.setWalking();
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks the current status of the instance world.<br>
+	 * The method returns different HTML files based on whether the player is fighting a boss, monsters, or neither.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the HTML file to display, or {@code null} if the world is invalid.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -521,6 +543,13 @@ public class LurinSecretWorkshop extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It checks if the player is currently transformed.<br>
+	 * If they are, it reverts them to their original form.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} being exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
@@ -530,6 +559,15 @@ public class LurinSecretWorkshop extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves and creates an {@code NpcHtmlMessage} from a specific file.<br>
+	 * It loads the HTML content based on the provided {@code fileName}.<br>
+	 * If the file is not found, it logs an error and returns {@code null}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param npc The {@code Npc} sending the message.
+	 * @param fileName The name of the HTML file to load.
+	 * @return The created {@code NpcHtmlMessage} or {@code null} if the file is missing.
+	 */
 	private NpcHtmlMessage getNpcHtmlMessage(Player player, Npc npc, String fileName)
 	{
 		final String text = getHtm(player, fileName);
@@ -545,6 +583,11 @@ public class LurinSecretWorkshop extends InstanceScript
 		return html;
 	}
 	
+	/**
+	 * This is the entry point for the {@code LurinSecretWorkshop} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LurinSecretWorkshop();

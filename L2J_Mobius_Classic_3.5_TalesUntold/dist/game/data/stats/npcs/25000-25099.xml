@@ -16,7 +16,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="428585" hpRegen="423" mp="214293" mpRegen="10" />
 			<attack physical="465" magical="81" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="286" magical="139" />
+			<defence physical="286" magical="139" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -43,10 +43,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="21" />
-			<height normal="43.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -71,6 +67,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="21" />
+			<height normal="43.5" />
+		</collision>
 	</npc>
 	<npc id="25002" level="22" type="Monster" name="Kutus' Escort" title="Raid Fighter">
 		<parameters>
@@ -83,7 +83,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="26970" hpRegen="7" mp="21217" mpRegen="10" />
 			<attack physical="144" magical="80" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="249" magical="217" />
+			<defence physical="249" magical="217" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -123,7 +123,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="26970" hpRegen="7" mp="21217" mpRegen="10" />
 			<attack physical="144" magical="80" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="277" magical="196" />
+			<defence physical="277" magical="196" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -168,7 +168,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="459501" hpRegen="427" mp="229751" mpRegen="10" />
 			<attack physical="832" magical="150" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355" magical="173" />
+			<defence physical="355" magical="173" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -195,10 +195,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="24" grown="12" />
-			<height normal="47" grown="27.6" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="38">
@@ -226,6 +222,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="24" grown="12" />
+			<height normal="47" grown="27.6" />
+		</collision>
 	</npc>
 	<npc id="25005" level="29" type="Monster" name="Turek Mercenary Archer" title="Raid Fighter">
 		<parameters>
@@ -237,7 +237,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28916" hpRegen="7" mp="22747" mpRegen="10" />
 			<attack physical="195" magical="148" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="345" magical="244" />
+			<defence physical="345" magical="244" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -273,7 +273,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28916" hpRegen="7" mp="22747" mpRegen="10" />
 			<attack physical="261" magical="148" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="345" magical="244" />
+			<defence physical="345" magical="244" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -316,7 +316,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="517778" hpRegen="437" mp="258889" mpRegen="10" />
 			<attack physical="2034" magical="562" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="494" magical="241" />
+			<defence physical="494" magical="241" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -343,10 +343,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="27" />
-			<height normal="25.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="60">
@@ -378,6 +374,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="27" />
+			<height normal="25.5" />
+		</collision>
 	</npc>
 	<npc id="25008" level="41" type="Monster" name="Cletu's Confidant" title="Raid Fighter">
 		<parameters>
@@ -389,7 +389,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="32583" hpRegen="11" mp="25632" mpRegen="10" />
 			<attack physical="644" magical="549" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="433" magical="379" />
+			<defence physical="433" magical="379" evasion="-18" />
 			<speed>
 				<walk ground="72" />
 				<run ground="170" />
@@ -425,7 +425,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="32583" hpRegen="11" mp="25632" mpRegen="10" />
 			<attack physical="644" magical="549" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="482" magical="341" />
+			<defence physical="482" magical="341" evasion="-18" />
 			<speed>
 				<walk ground="72" />
 				<run ground="170" />
@@ -468,7 +468,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
 			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="670" magical="327" />
+			<defence physical="670" magical="327" evasion="-18" />
 			<speed>
 				<walk ground="12" />
 				<run ground="50" />
@@ -495,10 +495,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="23" />
-			<height normal="90" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="65">
@@ -534,6 +530,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="90" />
+		</collision>
 	</npc>
 	<npc id="25011" level="54" type="Monster" name="Thieles' Escort" title="Raid Fighter">
 		<parameters>
@@ -545,7 +545,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="13" mp="29752" mpRegen="10" />
 			<attack physical="1103" magical="1974" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="656" magical="465" />
+			<defence physical="656" magical="465" evasion="-18" />
 			<speed>
 				<walk ground="37" />
 				<run ground="170" />
@@ -580,7 +580,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="13" mp="29752" mpRegen="10" />
 			<attack physical="1471" magical="1974" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="656" magical="465" />
+			<defence physical="656" magical="465" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -626,7 +626,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="560679" hpRegen="892" mp="280340" mpRegen="10" />
 			<attack physical="3516.775" magical="1187.76" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="600" magical="293" />
+			<defence physical="600" magical="293" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -655,10 +655,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="25" />
-			<height normal="47" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -723,6 +719,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="47" />
+		</collision>
 	</npc>
 	<npc id="25014" level="49" type="Monster" name="Ghost of Peasant" title="Raid Fighter">
 		<parameters>
@@ -734,7 +734,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35283" hpRegen="11" mp="27756" mpRegen="10" />
 			<attack physical="1097" magical="1176" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="586" magical="415" />
+			<defence physical="586" magical="415" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -770,7 +770,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35283" hpRegen="11" mp="27756" mpRegen="10" />
 			<attack physical="822" magical="1176" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="586" magical="415" />
+			<defence physical="586" magical="415" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -813,7 +813,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1842747.45440544" hpRegen="101.297743589404" mp="1036.8" mpRegen="2.4" />
 			<attack physical="1468.52522558981" magical="462.900273177621" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742.95024" magical="362.44" />
+			<defence physical="742.95024" magical="362.44" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="150" />
@@ -854,7 +854,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="47798.5553646109" hpRegen="99.0136088444146" mp="1007" mpRegen="2.4" />
 			<attack physical="2801.82135034424" magical="1701.37043744442" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="364.223895" magical="355.36" />
+			<defence physical="364.223895" magical="355.36" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -890,7 +890,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="23899.2776823054" hpRegen="99.0136088444146" mp="1007" mpRegen="2.4" />
 			<attack physical="2801.82135034424" magical="1701.37043744442" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="364.223895" magical="355.36" />
+			<defence physical="364.223895" magical="355.36" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -932,7 +932,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="437200" hpRegen="424" mp="218600" mpRegen="10" />
 			<attack physical="552" magical="96" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="305" magical="149" />
+			<defence physical="305" magical="149" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -961,10 +961,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="42" />
-			<height normal="73" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="45">
@@ -989,6 +985,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="42" />
+			<height normal="73" />
+		</collision>
 	</npc>
 	<npc id="25020" level="34" type="RaidBoss" name="Breka Warlock Pastu" title="Raid Boss">
 		<parameters>
@@ -1006,7 +1006,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="478159" hpRegen="430" mp="239080" mpRegen="10" />
 			<attack physical="1136" magical="250" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="398" magical="194" />
+			<defence physical="398" magical="194" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -1033,10 +1033,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="22" />
-			<height normal="35" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="35">
@@ -1064,6 +1060,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="22" />
+			<height normal="35" />
+		</collision>
 	</npc>
 	<npc id="25021" level="33" type="Monster" name="Pastu's Silhouette" title="Raid Fighter">
 		<parameters>
@@ -1075,7 +1075,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30090" hpRegen="9" mp="23671" mpRegen="10" />
 			<attack physical="357" magical="253" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="348" magical="305" />
+			<defence physical="348" magical="305" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1111,7 +1111,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30090" hpRegen="9" mp="23671" mpRegen="10" />
 			<attack physical="357" magical="253" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="387" magical="274" />
+			<defence physical="387" magical="274" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1157,7 +1157,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="478159" hpRegen="430" mp="239080" mpRegen="10" />
 			<attack physical="1136" magical="250" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="398" magical="194" />
+			<defence physical="398" magical="194" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -1186,10 +1186,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="30" />
-			<height normal="76" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="85">
@@ -1221,6 +1217,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="76" />
+		</collision>
 	</npc>
 	<npc id="25024" level="33" type="Monster" name="Jeruna's Escort Captain" title="Raid Fighter">
 		<parameters>
@@ -1232,7 +1232,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30090" hpRegen="9" mp="23671" mpRegen="10" />
 			<attack physical="357" magical="253" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="387" magical="274" />
+			<defence physical="387" magical="274" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1268,7 +1268,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30090" hpRegen="9" mp="23671" mpRegen="10" />
 			<attack physical="357" magical="253" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="387" magical="274" />
+			<defence physical="387" magical="274" evasion="-18" />
 			<speed>
 				<walk ground="30" />
 				<run ground="170" />
@@ -1312,7 +1312,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="555128" hpRegen="445" mp="277564" mpRegen="10" />
 			<attack physical="3227" magical="1080" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="586" magical="286" />
+			<defence physical="586" magical="286" evasion="-18" />
 			<speed>
 				<walk ground="33" />
 				<run ground="170" />
@@ -1339,10 +1339,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="18" />
-			<height normal="37" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="34">
@@ -1382,6 +1378,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="18" />
+			<height normal="37" />
+		</collision>
 	</npc>
 	<npc id="25027" level="48" type="Monster" name="Ketra Marksman" title="Raid Fighter">
 		<parameters>
@@ -1393,7 +1393,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34934" hpRegen="11" mp="27481" mpRegen="10" />
 			<attack physical="772" magical="1083" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="573" magical="405" />
+			<defence physical="573" magical="405" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -1429,7 +1429,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34934" hpRegen="11" mp="27481" mpRegen="10" />
 			<attack physical="1030" magical="1083" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="573" magical="405" />
+			<defence physical="573" magical="405" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -1472,7 +1472,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1457622.66796526" hpRegen="82.9561669443548" mp="832.4" mpRegen="2.4" />
 			<attack physical="1023.10031543056" magical="279.752902373776" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="642.54978" magical="313.46" />
+			<defence physical="642.54978" magical="313.46" evasion="-18" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -1513,7 +1513,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37286.7258398904" hpRegen="79.9874690783067" mp="804" mpRegen="2.4" />
 			<attack physical="1932.0542318512" magical="1016.89723572951" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.25159" magical="306.6" />
+			<defence physical="314.25159" magical="306.6" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -1549,7 +1549,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="18643.3629199452" hpRegen="79.9874690783067" mp="804" mpRegen="2.4" />
 			<attack physical="1932.0542318512" magical="1016.89723572951" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="314.25159" magical="306.6" />
+			<defence physical="314.25159" magical="306.6" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1588,12 +1588,11 @@
 		</parameters>
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="3939" /> <!-- Monster Only (Bensh) -->
 		<acquire exp="24815015" sp="5955" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1740302.63496234" hpRegen="96.6048021593169" mp="977.4" mpRegen="2.4" />
 			<attack physical="1334.36258276291" magical="398.973953284864" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="713.98287" magical="348.3" />
+			<defence physical="713.98287" magical="348.3" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1631,11 +1630,10 @@
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="5131" /> <!-- Monster Only (Parhit Staff) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30131.1742931153" hpRegen="94.0766869878181" mp="948" mpRegen="2.4" />
 			<attack physical="3384.055936281" magical="2642.16795390522" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="349.782585" magical="341.28" />
+			<defence physical="349.782585" magical="341.28" evasion="-18" />
 			<speed>
 				<walk ground="29" />
 				<run ground="170" />
@@ -1671,11 +1669,10 @@
 		</parameters>
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="946" lhand="945" /> <!-- Skeleton Dagger / Skeleton Buckler -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44971.9019300228" hpRegen="94.0766869878181" mp="948" mpRegen="2.4" />
 			<attack physical="5076.21080969174" magical="5945.13799607407" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="349.782585" magical="341.28" />
+			<defence physical="349.782585" magical="341.28" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1720,7 +1717,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1337781" hpRegen="6200" mp="445927" mpRegen="10" />
 			<attack physical="13143.975" magical="5207.84" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="887" magical="433" />
+			<defence physical="887" magical="433" evasion="-18" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -1746,10 +1743,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="18" />
-			<height normal="63" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="51">
@@ -1818,6 +1811,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="18" />
+			<height normal="63" />
+		</collision>
 	</npc>
 	<npc id="25036" level="69" type="Monster" name="Cabrio Captor" title="Raid Fighter">
 		<parameters>
@@ -1829,7 +1826,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="55034" hpRegen="15" mp="43293" mpRegen="10" />
 			<attack physical="2131" magical="4529" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="873" magical="619" />
+			<defence physical="873" magical="619" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -1865,7 +1862,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="55034" hpRegen="15" mp="43293" mpRegen="10" />
 			<attack physical="2841" magical="4529" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="873" magical="619" />
+			<defence physical="873" magical="619" evasion="-18" />
 			<speed>
 				<walk ground="22" />
 				<run ground="170" />
@@ -1910,7 +1907,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="450448" hpRegen="426" mp="225224" mpRegen="10" />
 			<attack physical="708" magical="125" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="334" magical="163" />
+			<defence physical="334" magical="163" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -1939,10 +1936,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="28" />
-			<height normal="75" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -1967,6 +1960,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="28" />
+			<height normal="75" />
+		</collision>
 	</npc>
 	<npc id="25039" level="27" type="Monster" name="Tirak's Escort" title="Raid Fighter">
 		<parameters>
@@ -1978,7 +1975,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28346" hpRegen="7" mp="22299" mpRegen="10" />
 			<attack physical="221" magical="126" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="324" magical="229" />
+			<defence physical="324" magical="229" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -2014,7 +2011,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28346" hpRegen="7" mp="22299" mpRegen="10" />
 			<attack physical="221" magical="126" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="324" magical="229" />
+			<defence physical="324" magical="229" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -2058,7 +2055,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="482940" hpRegen="431" mp="241470" mpRegen="10" />
 			<attack physical="1225" magical="269" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="410" magical="200" />
+			<defence physical="410" magical="200" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -2085,10 +2082,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="30" />
-			<height normal="76" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -2120,6 +2113,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="76" />
+		</collision>
 	</npc>
 	<npc id="25042" level="34" type="Monster" name="Remmel's Archer" title="Raid Fighter">
 		<parameters>
@@ -2131,7 +2128,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30391" hpRegen="9" mp="23908" mpRegen="10" />
 			<attack physical="289" magical="272" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="398" magical="281" />
+			<defence physical="398" magical="281" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -2167,7 +2164,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="30391" hpRegen="9" mp="23908" mpRegen="10" />
 			<attack physical="386" magical="272" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="398" magical="281" />
+			<defence physical="398" magical="281" evasion="-18" />
 			<speed>
 				<walk ground="21" />
 				<run ground="170" />
@@ -2211,7 +2208,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="544190" hpRegen="443" mp="272095" mpRegen="10" />
 			<attack physical="2844" magical="892" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="559" magical="273" />
+			<defence physical="559" magical="273" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -2238,10 +2235,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="15" />
-			<height normal="39" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="35">
@@ -2270,6 +2263,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="39" />
+		</collision>
 	</npc>
 	<npc id="25045" level="46" type="Monster" name="Barion's Dark Wizard" title="Raid Fighter">
 		<parameters>
@@ -2282,7 +2279,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34245" hpRegen="11" mp="26940" mpRegen="10" />
 			<attack physical="906" magical="883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="491" magical="429" />
+			<defence physical="491" magical="429" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2319,7 +2316,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34245" hpRegen="11" mp="26940" mpRegen="10" />
 			<attack physical="906" magical="883" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="546" magical="386" />
+			<defence physical="546" magical="386" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -2365,7 +2362,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="555128" hpRegen="445" mp="277564" mpRegen="10" />
 			<attack physical="3227" magical="1080" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="586" magical="286" />
+			<defence physical="586" magical="286" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="170" />
@@ -2394,10 +2391,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="25" />
-			<height normal="47" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="34">
@@ -2437,6 +2430,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="47" />
+		</collision>
 	</npc>
 	<npc id="25048" level="48" type="Monster" name="Karte's Chief Knight" title="Raid Fighter">
 		<parameters>
@@ -2448,7 +2445,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34934" hpRegen="11" mp="27481" mpRegen="10" />
 			<attack physical="1030" magical="1083" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="573" magical="405" />
+			<defence physical="573" magical="405" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -2484,7 +2481,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34934" hpRegen="11" mp="27481" mpRegen="10" />
 			<attack physical="1030" magical="1083" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="573" magical="405" />
+			<defence physical="573" magical="405" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -2526,7 +2523,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="594600.3" hpRegen="1341" mp="283143" mpRegen="10" />
 			<attack physical="3825.15" magical="1442.28" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="614" magical="299" />
+			<defence physical="614" magical="299" evasion="-18" />
 			<speed>
 				<walk ground="100" />
 				<run ground="170" />
@@ -2555,10 +2552,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="25" />
-			<height normal="47" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="68">
@@ -2598,6 +2591,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="47" />
+		</collision>
 	</npc>
 	<npc id="25051" level="65" type="RaidBoss" name="Rahha" title="Raid Boss">
 		<parameters>
@@ -2614,7 +2611,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1153981.5" hpRegen="5520" mp="384661" mpRegen="10" />
 			<attack physical="10166.8" magical="4218.92" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="815" magical="397" />
+			<defence physical="815" magical="397" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -2641,10 +2638,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="11" />
-			<height normal="34" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="55">
@@ -2679,6 +2672,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="11" />
+			<height normal="34" />
+		</collision>
 	</npc>
 	<npc id="25052" level="64" type="Monster" name="Priestess of Rahha" title="Raid Fighter">
 		<parameters>
@@ -2690,7 +2687,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="47473" hpRegen="15" mp="37345" mpRegen="10" />
 			<attack physical="2373" magical="3840" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="720" magical="629" />
+			<defence physical="720" magical="629" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -2726,7 +2723,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="47473" hpRegen="15" mp="37345" mpRegen="10" />
 			<attack physical="2373" magical="3840" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="801" magical="566" />
+			<defence physical="801" magical="566" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -2771,7 +2768,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2515150.16450965" hpRegen="2647.36823225113" mp="3349.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -2799,10 +2796,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="24" grown="29" />
-			<height normal="40" grown="48" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -2876,6 +2869,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="24" grown="29" />
+			<height normal="40" grown="48" />
+		</collision>
 	</npc>
 	<npc id="25055" level="80" type="Monster" name="Taliadon" title="Raid Fighter">
 		<parameters>
@@ -2887,7 +2884,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1024.125" magical="499.6" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<speed>
 				<walk ground="100" />
 				<run ground="170" />
@@ -2923,7 +2920,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1024.125" magical="499.6" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<speed>
 				<walk ground="27" />
 				<run ground="170" />
@@ -2966,7 +2963,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="533467" hpRegen="440" mp="266734" mpRegen="10" />
 			<attack physical="2495" magical="742" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="533" magical="260" />
+			<defence physical="533" magical="260" evasion="-18" />
 			<speed>
 				<walk ground="100" />
 				<run ground="170" />
@@ -2993,10 +2990,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="40" />
-			<height normal="53.5" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="90">
@@ -3028,6 +3021,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="40" />
+			<height normal="53.5" />
+		</collision>
 	</npc>
 	<npc id="25058" level="44" type="Monster" name="Beacon's Shooter" title="Raid Fighter">
 		<parameters>
@@ -3039,7 +3036,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33571" hpRegen="11" mp="26409" mpRegen="10" />
 			<attack physical="594" magical="738" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="520" magical="367" />
+			<defence physical="520" magical="367" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -3075,7 +3072,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33571" hpRegen="11" mp="26409" mpRegen="10" />
 			<attack physical="793" magical="738" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="520" magical="367" />
+			<defence physical="520" magical="367" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="160" />
@@ -3118,7 +3115,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="125252.987071669" hpRegen="17.9607701717791" mp="245.52" mpRegen="1.5" />
 			<attack physical="68.3204528618992" magical="4.30075262894831" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="296.12757" magical="144.46" />
+			<defence physical="296.12757" magical="144.46" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -3159,7 +3156,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4323.40384233133" hpRegen="17.5347470979605" mp="231.96" mpRegen="1.5" />
 			<attack physical="167.604547021169" magical="28.1742719135878" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="143.47464" magical="139.98" />
+			<defence physical="143.47464" magical="139.98" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -3198,7 +3195,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="6452.8415557184" hpRegen="17.5347470979605" mp="231.96" mpRegen="1.5" />
 			<attack physical="251.4131058594" magical="63.3948853318057" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="143.47464" magical="139.98" />
+			<defence physical="143.47464" magical="139.98" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -3241,7 +3238,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="482940" hpRegen="431" mp="241470" mpRegen="10" />
 			<attack physical="1225" magical="269" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="410" magical="200" />
+			<defence physical="410" magical="200" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -3270,10 +3267,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="24" />
-			<height normal="51" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="32">
@@ -3300,6 +3293,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="51" />
+		</collision>
 	</npc>
 	<npc id="25064" level="40" type="RaidBoss" name="Wizard of Storm Teruk" title="Raid Boss">
 		<parameters>
@@ -3319,7 +3316,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="507576" hpRegen="435" mp="253788" mpRegen="10" />
 			<attack physical="1767" magical="388" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="469" magical="229" />
+			<defence physical="469" magical="229" evasion="-18" />
 			<speed>
 				<walk ground="43" />
 				<run ground="170" />
@@ -3348,10 +3345,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="19" />
-			<height normal="55" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="25">
@@ -3383,6 +3376,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="19" />
+			<height normal="55" />
+		</collision>
 	</npc>
 	<npc id="25065" level="39" type="Monster" name="Teruk's Escort" title="Raid Fighter">
 		<parameters>
@@ -3394,7 +3391,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31941" hpRegen="9" mp="25127" mpRegen="10" />
 			<attack physical="559" magical="390" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="457" magical="324" />
+			<defence physical="457" magical="324" evasion="-18" />
 			<speed>
 				<walk ground="37" />
 				<run ground="170" />
@@ -3430,7 +3427,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31941" hpRegen="9" mp="25127" mpRegen="10" />
 			<attack physical="559" magical="390" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="457" magical="324" />
+			<defence physical="457" magical="324" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -3474,7 +3471,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="629143.9" hpRegen="1796" mp="285975" mpRegen="10" />
 			<attack physical="4153.8" magical="1570.75" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="628" magical="306" />
+			<defence physical="628" magical="306" evasion="-18" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -3501,10 +3498,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="30" />
-			<height normal="60" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -3569,6 +3562,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="60" />
+		</collision>
 	</npc>
 	<npc id="25068" level="51" type="Monster" name="Shaka's Sniper" title="Raid Fighter">
 		<parameters>
@@ -3580,7 +3577,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35992" hpRegen="13" mp="28314" mpRegen="10" />
 			<attack physical="928" magical="1539" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="614" magical="434" />
+			<defence physical="614" magical="434" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -3616,7 +3613,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="35992" hpRegen="13" mp="28314" mpRegen="10" />
 			<attack physical="1238" magical="1539" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="614" magical="434" />
+			<defence physical="614" magical="434" evasion="-18" />
 			<speed>
 				<walk ground="67" />
 				<run ground="170" />
@@ -3659,7 +3656,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="758696.25" hpRegen="2330" mp="303479" mpRegen="10" />
 			<attack physical="5256.65" magical="2063.82" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="670" magical="327" />
+			<defence physical="670" magical="327" evasion="-18" />
 			<speed>
 				<walk ground="12" />
 				<run ground="50" />
@@ -3686,10 +3683,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
-		<collision>
-			<radius normal="23" />
-			<height normal="90" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="65">
@@ -3725,6 +3718,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="23" />
+			<height normal="90" />
+		</collision>
 	</npc>
 	<npc id="25071" level="54" type="Monster" name="Ruell's Wind" title="Raid Fighter">
 		<parameters>
@@ -3736,7 +3733,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="13" mp="29752" mpRegen="10" />
 			<attack physical="1471" magical="1974" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="590" magical="516" />
+			<defence physical="590" magical="516" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -3775,7 +3772,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="37821" hpRegen="13" mp="29752" mpRegen="10" />
 			<attack physical="1471" magical="1974" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="656" magical="465" />
+			<defence physical="656" magical="465" evasion="-18" />
 			<speed>
 				<walk ground="46" />
 				<run ground="170" />
@@ -3819,7 +3816,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2515150.16450965" hpRegen="2647.36823225113" mp="3349.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="37" />
 				<run ground="170" />
@@ -3828,27 +3825,6 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" />
-		<collision>
-			<radius normal="31" />
-			<height normal="110" />
-		</collision>
-		<skillList>
-			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="4816" level="1" /> <!-- Lv. 80 Raid Boss -->
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-			<skill id="4178" level="6" /> <!-- BOSS Flamestrike -->
-		</skillList>
-		<exCrtEffect>true</exCrtEffect>
-		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -3922,6 +3898,27 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="31" />
+			<height normal="110" />
+		</collision>
+		<skillList>
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4816" level="1" /> <!-- Lv. 80 Raid Boss -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="4178" level="6" /> <!-- BOSS Flamestrike -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" />
 	</npc>
 	<npc id="25074" level="80" type="Monster" name="Rudelto's Banshee" title="Raid Fighter">
 		<parameters>
@@ -3933,7 +3930,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1024.125" magical="499.6" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -3969,7 +3966,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1024.125" magical="499.6" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -4014,7 +4011,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="437200" hpRegen="424" mp="218600" mpRegen="10" />
 			<attack physical="552" magical="96" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="305" magical="149" />
+			<defence physical="305" magical="149" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -4043,10 +4040,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="40" />
-			<height normal="20" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="51">
@@ -4071,6 +4064,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="40" />
+			<height normal="20" />
+		</collision>
 	</npc>
 	<npc id="25077" level="24" type="Monster" name="Escort Captain Dogun" title="Raid Fighter">
 		<parameters>
@@ -4081,7 +4078,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="27512" hpRegen="7" mp="21643" mpRegen="10" />
 			<attack physical="172" magical="95" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="296" magical="209" />
+			<defence physical="296" magical="209" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -4116,7 +4113,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="27512" hpRegen="7" mp="21643" mpRegen="10" />
 			<attack physical="172" magical="95" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="296" magical="209" />
+			<defence physical="296" magical="209" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -4159,7 +4156,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="459501" hpRegen="427" mp="229751" mpRegen="10" />
 			<attack physical="832" magical="150" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="355" magical="173" />
+			<defence physical="355" magical="173" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -4186,10 +4183,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="15" />
-			<height normal="25" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="80">
@@ -4221,6 +4214,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="25" />
+		</collision>
 	</npc>
 	<npc id="25080" level="29" type="Monster" name="Mercenary" title="Raid Fighter">
 		<parameters>
@@ -4233,7 +4230,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28916" hpRegen="7" mp="22747" mpRegen="10" />
 			<attack physical="261" magical="148" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="310" magical="271" />
+			<defence physical="310" magical="271" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -4270,7 +4267,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28916" hpRegen="7" mp="22747" mpRegen="10" />
 			<attack physical="261" magical="148" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="345" magical="244" />
+			<defence physical="345" magical="244" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -4313,7 +4310,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="502550" hpRegen="434" mp="251275" mpRegen="10" />
 			<attack physical="1645" magical="359" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="457" magical="223" />
+			<defence physical="457" magical="223" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -4340,10 +4337,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="13.5" />
-			<height normal="26" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="33">
@@ -4382,6 +4375,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="13.5" />
+			<height normal="26" />
+		</collision>
 	</npc>
 	<npc id="25083" level="38" type="Monster" name="Cat Gang" title="Raid Fighter">
 		<parameters>
@@ -4393,7 +4390,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31625" hpRegen="9" mp="24878" mpRegen="10" />
 			<attack physical="520" magical="364" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="400" magical="350" />
+			<defence physical="400" magical="350" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -4432,7 +4429,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="31625" hpRegen="9" mp="24878" mpRegen="10" />
 			<attack physical="520" magical="364" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="445" magical="315" />
+			<defence physical="445" magical="315" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -4477,7 +4474,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="528185" hpRegen="439" mp="264093" mpRegen="10" />
 			<attack physical="2333" magical="678" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="520" magical="253" />
+			<defence physical="520" magical="253" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -4504,10 +4501,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="24" />
-			<height normal="51" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -4539,6 +4532,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="51" />
+		</collision>
 	</npc>
 	<npc id="25086" level="43" type="Monster" name="Timak Orc Ranger" title="Raid Fighter">
 		<parameters>
@@ -4550,7 +4547,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33238" hpRegen="11" mp="26147" mpRegen="10" />
 			<attack physical="555" magical="672" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="507" magical="358" />
+			<defence physical="507" magical="358" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -4586,7 +4583,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="33238" hpRegen="11" mp="26147" mpRegen="10" />
 			<attack physical="740" magical="672" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="507" magical="358" />
+			<defence physical="507" magical="358" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="170" />
@@ -4627,7 +4624,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="522956" hpRegen="438" mp="261478" mpRegen="10" />
 			<attack physical="2179" magical="618" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="507" magical="247" />
+			<defence physical="507" magical="247" evasion="-18" />
 			<speed>
 				<walk ground="30" />
 				<run ground="150" />
@@ -4656,10 +4653,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="15" />
-			<height normal="63" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -4690,6 +4683,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="63" />
+		</collision>
 	</npc>
 	<npc id="25089" level="59" type="RaidBoss" name="Soulless Wild Boar" title="Raid Boss">
 		<parameters>
@@ -4706,7 +4703,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="952634.05" hpRegen="4419" mp="328495" mpRegen="10" />
 			<attack physical="7003.75" magical="2807.2" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="728" magical="355" />
+			<defence physical="728" magical="355" evasion="-18" />
 			<speed>
 				<walk ground="35" />
 				<run ground="170" />
@@ -4733,10 +4730,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="35" />
-			<height normal="27" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="90">
@@ -4802,6 +4795,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="35" />
+			<height normal="27" />
+		</collision>
 	</npc>
 	<npc id="25090" level="58" type="Monster" name="Soulless Wolf" title="Raid Fighter">
 		<parameters>
@@ -4813,7 +4810,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="40939" hpRegen="13" mp="32205" mpRegen="10" />
 			<attack physical="1814" magical="2605" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="641" magical="561" />
+			<defence physical="641" magical="561" evasion="-18" />
 			<speed>
 				<walk ground="24" />
 				<run ground="170" />
@@ -4852,7 +4849,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="40939" hpRegen="13" mp="32205" mpRegen="10" />
 			<attack physical="1814" magical="2605" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="713" magical="505" />
+			<defence physical="713" magical="505" evasion="-18" />
 			<speed>
 				<walk ground="37" />
 				<run ground="170" />
@@ -4899,7 +4896,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2515150.16450965" hpRegen="2647.36823225113" mp="3349.6" mpRegen="6" />
 			<attack physical="27330.336" magical="9145.973" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2048.25" magical="999.2" />
+			<defence physical="2048.25" magical="999.2" evasion="-18" />
 			<speed>
 				<walk ground="29" />
 				<run ground="170" />
@@ -4927,10 +4924,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="19.5" />
-			<height normal="51" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -5004,6 +4997,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="19.5" />
+			<height normal="51" />
+		</collision>
 	</npc>
 	<npc id="25093" level="80" type="Monster" name="Korim Guard Captain Kaywon" title="Raid Fighter">
 		<parameters>
@@ -5015,7 +5012,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1024.125" magical="499.6" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="170" />
@@ -5051,7 +5048,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1101947.04427217" hpRegen="529.473646450226" mp="1674.8" mpRegen="3" />
 			<attack physical="11680.3916467087" magical="7953.02" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1024.125" magical="499.6" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
 			<speed>
 				<walk ground="34" />
 				<run ground="170" />
@@ -5094,7 +5091,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="454952" hpRegen="427" mp="227476" mpRegen="10" />
 			<attack physical="768" magical="136" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="345" magical="168" />
+			<defence physical="345" magical="168" evasion="-18" />
 			<speed>
 				<walk ground="80" />
 				<run ground="170" />
@@ -5121,10 +5118,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="7" />
-			<height normal="21" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="51">
@@ -5149,6 +5142,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="7" />
+			<height normal="21" />
+		</collision>
 	</npc>
 	<npc id="25096" level="28" type="Monster" name="Renoa's Elpy" title="Raid Fighter">
 		<parameters>
@@ -5160,7 +5157,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28630" hpRegen="7" mp="22522" mpRegen="10" />
 			<attack physical="240" magical="136" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="300" magical="263" />
+			<defence physical="300" magical="263" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -5199,7 +5196,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="28630" hpRegen="7" mp="22522" mpRegen="10" />
 			<attack physical="240" magical="136" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="334" magical="236" />
+			<defence physical="334" magical="236" evasion="-18" />
 			<speed>
 				<walk ground="35" />
 				<run ground="170" />
@@ -5241,7 +5238,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="482940" hpRegen="431" mp="241470" mpRegen="10" />
 			<attack physical="1225" magical="269" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="410" magical="200" />
+			<defence physical="410" magical="200" evasion="-18" />
 			<speed>
 				<walk ground="25" />
 				<run ground="170" />
@@ -5270,10 +5267,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="30" />
-			<height normal="43" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="95">
@@ -5305,6 +5298,10 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="30" />
+			<height normal="43" />
+		</collision>
 	</npc>
 	<npc id="25099" level="56" type="RaidBoss" name="Rotting Tree Repiro" title="Raid Boss">
 		<parameters>
@@ -5321,7 +5318,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="804824.8" hpRegen="2832" mp="309548" mpRegen="10" />
 			<attack physical="5663.5" magical="2230.95" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="685" magical="334" />
+			<defence physical="685" magical="334" evasion="-18" />
 			<speed>
 				<walk ground="55" />
 				<run ground="55" />
@@ -5348,10 +5345,6 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
-		<collision>
-			<radius normal="35" grown="42" />
-			<height normal="80" grown="96" />
-		</collision>
 		<dropLists>
 			<drop>
 				<group chance="72">
@@ -5387,5 +5380,9 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="35" grown="42" />
+			<height normal="80" grown="96" />
+		</collision>
 	</npc>
 </list>

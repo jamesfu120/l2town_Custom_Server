@@ -43,11 +43,15 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.StopMove;
 
-// While a tamed beast behaves a lot like a pet (ingame) and does have
-// an owner, in all other aspects, it acts like a mob.
+// While a tamed beast behaves like a pet and has an owner in-game, it acts like a mob in all other respects.
 // In addition, it can be fed in order to increase its duration.
 // This class handles the running tasks, AI, and feed of the mob.
 // The (mostly optional) AI on feeding the spawn is handled by the datapack ai script.
+/**
+ * Represents a beast that has been tamed by a {@code Player} to act as a pet.<br>
+ * This class handles the behavior, AI, and feeding mechanics of the creature.<br>
+ * It functions like a standard mob but maintains an owner relationship.
+ */
 public class TamedBeast extends FeedableBeast
 {
 	private int _foodSkillId;
@@ -67,6 +71,13 @@ public class TamedBeast extends FeedableBeast
 	protected boolean _isFreyaBeast;
 	private Collection<Skill> _beastSkills = null;
 	
+	/**
+	 * Creates a new {@code TamedBeast} instance based on a template.<br>
+	 * This constructor initializes the beast with its default properties.<br>
+	 * It sets the instance type to {@code InstanceType.TamedBeast}.<br>
+	 * The home location is automatically set to the current position.
+	 * @param npcTemplateId The unique identifier for the NPC template.
+	 */
 	public TamedBeast(int npcTemplateId)
 	{
 		super(NpcData.getInstance().getTemplate(npcTemplateId));
@@ -74,6 +85,16 @@ public class TamedBeast extends FeedableBeast
 		setHome(this);
 	}
 	
+	/**
+	 * Creates a new {@code TamedBeast} instance with specific owner and location data.<br>
+	 * This constructor initializes the beast as a pet that can be fed to extend its duration.
+	 * @param npcTemplateId The unique identifier for the NPC template.
+	 * @param owner The {@code Player} who owns this beast.
+	 * @param foodSkillId The skill ID associated with the food used to feed the beast.
+	 * @param x The X coordinate for spawning.
+	 * @param y The Y coordinate for spawning.
+	 * @param z The Z coordinate for spawning.
+	 */
 	public TamedBeast(int npcTemplateId, Player owner, int foodSkillId, int x, int y, int z)
 	{
 		super(NpcData.getInstance().getTemplate(npcTemplateId));
@@ -86,6 +107,18 @@ public class TamedBeast extends FeedableBeast
 		spawnMe(x, y, z);
 	}
 	
+	/**
+	 * Creates a new {@code TamedBeast} instance with specific owner and location data.<br>
+	 * This constructor initializes the beast's stats, home position, and food type.<br>
+	 * It also sets up special behavior if the beast is a Freya beast.
+	 * @param npcTemplateId The ID of the NPC template to use for this beast.
+	 * @param owner The {@code Player} who owns this tamed beast.
+	 * @param food The item ID used as food for this beast.
+	 * @param x The X coordinate for spawning.
+	 * @param y The Y coordinate for spawning.
+	 * @param z The Z coordinate for spawning.
+	 * @param isFreyaBeast Set to {@code true} if the beast should follow its owner automatically.
+	 */
 	public TamedBeast(int npcTemplateId, Player owner, int food, int x, int y, int z, boolean isFreyaBeast)
 	{
 		super(NpcData.getInstance().getTemplate(npcTemplateId));
@@ -102,6 +135,11 @@ public class TamedBeast extends FeedableBeast
 		}
 	}
 	
+	/**
+	 * Handles the logic when the beast receives food.<br>
+	 * This method increases the remaining duration of the beast.<br>
+	 * The duration is capped at a maximum value.
+	 */
 	public void onReceiveFood()
 	{
 		// Eating food extends the duration by 20secs, to a max of 20minutes.
@@ -112,11 +150,23 @@ public class TamedBeast extends FeedableBeast
 		}
 	}
 	
+	/**
+	 * Retrieves the home location of this beast.<br>
+	 * It returns a new {@code Location} object based on the stored coordinates.
+	 * @return the current home {@code Location}.
+	 */
 	public Location getHome()
 	{
 		return new Location(_homeX, _homeY, _homeZ);
 	}
 	
+	/**
+	 * Sets the home coordinates for this beast.<br>
+	 * This updates the internal location values used to determine where the beast returns.
+	 * @param x The new X coordinate.
+	 * @param y The new Y coordinate.
+	 * @param z The new Z coordinate.
+	 */
 	public void setHome(int x, int y, int z)
 	{
 		_homeX = x;
@@ -124,26 +174,52 @@ public class TamedBeast extends FeedableBeast
 		_homeZ = z;
 	}
 	
+	/**
+	 * Sets the home location of this beast to the current position of a {@code Creature}.<br>
+	 * This method updates the internal coordinates based on the provided entity.
+	 * @param c The {@code Creature} used to determine the new home location.
+	 */
 	public void setHome(Creature c)
 	{
 		setHome(c.getX(), c.getY(), c.getZ());
 	}
 	
+	/**
+	 * Gets the time remaining for the tamed beast.<br>
+	 * This value represents how much longer the beast will remain active.
+	 * @return The amount of time left as an {@code int}.
+	 */
 	public int getRemainingTime()
 	{
 		return _remainingTime;
 	}
 	
+	/**
+	 * Sets the remaining time for the tamed beast.<br>
+	 * This value determines how long the beast stays active.
+	 * @param duration The new time duration to set.
+	 */
 	public void setRemainingTime(int duration)
 	{
 		_remainingTime = duration;
 	}
 	
+	/**
+	 * Retrieves the ID of the food skill associated with this beast.<br>
+	 * This value is used to determine which skill is triggered when feeding.
+	 * @return the {@code int} ID of the food skill.
+	 */
 	public int getFoodType()
 	{
 		return _foodSkillId;
 	}
 	
+	/**
+	 * Sets the specific food item used to feed this beast.<br>
+	 * This method updates the {@code _foodSkillId} and restarts the duration check task.<br>
+	 * The update only occurs if the provided ID is greater than {@code 0}.
+	 * @param foodItemId The unique identifier for the food item.
+	 */
 	public void setFoodType(int foodItemId)
 	{
 		if (foodItemId > 0)
@@ -161,6 +237,13 @@ public class TamedBeast extends FeedableBeast
 		}
 	}
 	
+	/**
+	 * Handles the logic for when this beast dies.<br>
+	 * It stops following behaviors and cancels active tasks.<br>
+	 * It also cleans up references to the owner and other variables.
+	 * @param killer The {@code Creature} that killed this beast.
+	 * @return {@code true} if the death was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -194,17 +277,34 @@ public class TamedBeast extends FeedableBeast
 		return true;
 	}
 	
+	/**
+	 * Checks if this beast can be attacked automatically.<br>
+	 * This method returns {@code false} if the beast is a Freya beast.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param attacker The {@code Creature} attempting to attack.
+	 * @return {@code true} if auto-attackable, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
 	{
 		return !_isFreyaBeast;
 	}
 	
+	/**
+	 * Checks if this beast is a Freya beast.<br>
+	 * This property determines specific behavior for the tamed creature.
+	 * @return {@code true} if it is a Freya beast, {@code false} otherwise.
+	 */
 	public boolean isFreyaBeast()
 	{
 		return _isFreyaBeast;
 	}
 	
+	/**
+	 * Adds a new skill to the beast's list of available skills.<br>
+	 * This method initializes the internal collection if it is {@code null}.
+	 * @param skill The {@code Skill} object to be added.
+	 */
 	public void addBeastSkill(Skill skill)
 	{
 		if (_beastSkills == null)
@@ -215,6 +315,11 @@ public class TamedBeast extends FeedableBeast
 		_beastSkills.add(skill);
 	}
 	
+	/**
+	 * This method triggers the skills of a tamed beast.<br>
+	 * It checks if the beast has an owner and active skills.<br>
+	 * Skills are scheduled to be cast with specific delays based on their hit time.
+	 */
 	public void castBeastSkills()
 	{
 		if ((_owner == null) || (_beastSkills == null))
@@ -255,11 +360,21 @@ public class TamedBeast extends FeedableBeast
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who owns this beast.
+	 * @return the {@code Player} owner of this beast.
+	 */
 	public Player getOwner()
 	{
 		return _owner;
 	}
 	
+	/**
+	 * Sets the {@code Player} who owns this tamed beast.<br>
+	 * If the provided {@code owner} is {@code null}, this beast will be deleted.<br>
+	 * This method updates the title, starts following behavior, and manages buff tasks.
+	 * @param owner The {@code Player} that becomes the new owner of this beast.
+	 */
 	public void setOwner(Player owner)
 	{
 		if (owner != null)
@@ -302,11 +417,24 @@ public class TamedBeast extends FeedableBeast
 		}
 	}
 	
+	/**
+	 * Checks if the beast is outside its allowed home radius.<br>
+	 * It compares the current position to the home coordinates.<br>
+	 * Returns {@code true} if the distance exceeds the maximum limit.<br>
+	 * Returns {@code false} if the beast is within the safe zone.
+	 * @return {@code true} if too far from home, {@code false} otherwise.
+	 */
 	public boolean isTooFarFromHome()
 	{
 		return !isInsideRadius3D(_homeX, _homeY, _homeZ, MAX_DISTANCE_FROM_HOME);
 	}
 	
+	/**
+	 * Removes this beast from the game world.<br>
+	 * This method cleans up all active tasks and references to the owner.<br>
+	 * It resets internal variables like duration and target before deletion.
+	 * @return {@code true} if the beast was successfully deleted, otherwise {@code false}.
+	 */
 	@Override
 	public boolean deleteMe()
 	{
@@ -337,6 +465,13 @@ public class TamedBeast extends FeedableBeast
 	
 	// Notification triggered by the owner when the owner is attacked.
 	// Tamed mobs will heal/recharge or debuff the enemy according to their skills.
+	/**
+	 * This method is called when the owner of the beast is attacked by a {@code Creature}.<br>
+	 * It handles the beast's reaction based on the owner's current health.<br>
+	 * If the owner is far away, the beast will start following them.<br>
+	 * The beast may cast debuffs on the attacker or healing skills on the owner depending on their HP ratio.
+	 * @param attacker The {@code Creature} that attacked the owner.
+	 */
 	public void onOwnerGotAttacked(Creature attacker)
 	{
 		// Check if the owner is no longer around...if so, despawn.
@@ -404,12 +539,12 @@ public class TamedBeast extends FeedableBeast
 	}
 	
 	/**
-	 * Prepare and cast a skill:<br>
-	 * First smoothly prepare the beast for casting, by abandoning other actions.<br>
-	 * Next, call super.doCast(skill) in order to actually cast the spell.<br>
-	 * Finally, return to auto-following the owner.
-	 * @param skill
-	 * @param target
+	 * Stops the current movement and sets the AI to an idle state.<br>
+	 * Sets the target for the specified {@code Skill}.<br>
+	 * Executes the skill cast on the {@code Creature}.<br>
+	 * Changes the AI intention to follow the owner.
+	 * @param skill The {@code Skill} to be cast by the beast.
+	 * @param target The {@code Creature} that will be targeted by the skill.
 	 */
 	protected void sitCastAndFollow(Skill skill, Creature target)
 	{
@@ -573,6 +708,13 @@ public class TamedBeast extends FeedableBeast
 		}
 	}
 	
+	/**
+	 * Handles actions performed by a {@code Player} on this beast.<br>
+	 * It updates the player's target if they are not already targeting it.<br>
+	 * If the player interacts, it may trigger an attack intention based on distance and reachability.
+	 * @param player The {@code Player} performing the action.
+	 * @param interact Whether the player is currently interacting with the beast.
+	 */
 	@Override
 	public void onAction(Player player, boolean interact)
 	{

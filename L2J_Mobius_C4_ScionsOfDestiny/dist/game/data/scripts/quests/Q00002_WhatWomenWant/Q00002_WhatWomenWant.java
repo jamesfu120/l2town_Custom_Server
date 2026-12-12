@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * What Women Want (2)
+ */
 public class Q00002_WhatWomenWant extends Quest
 {
 	// NPCs
@@ -67,20 +70,35 @@ public class Q00002_WhatWomenWant extends Quest
 		{
 			case "30223-04.htm":
 			{
+				if (!st.isCreated() || ((player.getRace() != Race.ELF) && (player.getRace() != Race.HUMAN)) || (player.getLevel() < 2))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, ARUJIEN_LETTER_1, 1);
 				break;
 			}
 			case "30223-08.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, ARUJIEN_LETTER_3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, ARUJIEN_LETTER_3, 1);
+				takeItems(player, ARUJIEN_LETTER_3, -1);
 				giveItems(player, POETRY_BOOK, 1);
 				break;
 			}
 			case "30223-09.htm":
 			{
-				takeItems(player, ARUJIEN_LETTER_3, 1);
+				if (!st.isStarted() || !hasQuestItems(player, ARUJIEN_LETTER_3))
+				{
+					break;
+				}
+				
+				takeItems(player, ARUJIEN_LETTER_3, -1);
 				giveAdena(player, 450, true);
 				st.exitQuest(false, true);
 				break;
@@ -140,7 +158,7 @@ public class Q00002_WhatWomenWant extends Quest
 						else if (hasQuestItems(player, GREENIS_LETTER))
 						{
 							htmltext = "30223-10.htm";
-							takeItems(player, GREENIS_LETTER, 1);
+							takeItems(player, GREENIS_LETTER, -1);
 							giveItems(player, MYSTICS_EARRING, 1);
 							st.exitQuest(false, true);
 						}
@@ -152,7 +170,7 @@ public class Q00002_WhatWomenWant extends Quest
 						{
 							htmltext = "30146-01.htm";
 							st.setCond(2, true);
-							takeItems(player, ARUJIEN_LETTER_1, 1);
+							takeItems(player, ARUJIEN_LETTER_1, -1);
 							giveItems(player, ARUJIEN_LETTER_2, 1);
 						}
 						else if (cond > 1)
@@ -167,7 +185,7 @@ public class Q00002_WhatWomenWant extends Quest
 						{
 							htmltext = "30150-01.htm";
 							st.setCond(3, true);
-							takeItems(player, ARUJIEN_LETTER_2, 1);
+							takeItems(player, ARUJIEN_LETTER_2, -1);
 							giveItems(player, ARUJIEN_LETTER_3, 1);
 						}
 						else if (cond > 2)
@@ -186,7 +204,7 @@ public class Q00002_WhatWomenWant extends Quest
 						{
 							htmltext = "30157-02.htm";
 							st.setCond(5, true);
-							takeItems(player, POETRY_BOOK, 1);
+							takeItems(player, POETRY_BOOK, -1);
 							giveItems(player, GREENIS_LETTER, 1);
 						}
 						else if (cond == 5)

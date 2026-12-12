@@ -19,11 +19,14 @@ package org.l2jmobius.gameserver.network.serverpackets;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client about the maximum storage capacity.<br>
+ * It is used to synchronize the {@code max_count} limit for external storage.
  * @author -Wooden-, KenM
  */
 public class ExStorageMaxCount extends ServerPacket
@@ -37,6 +40,12 @@ public class ExStorageMaxCount extends ServerPacket
 	private final int _recipe;
 	private final int _inventoryExtraSlots;
 	
+	/**
+	 * Creates a new {@code ExStorageMaxCount} packet for a specific player.<br>
+	 * This method populates the storage limits based on the {@code Player} data.<br>
+	 * It checks if the player's class is unlocked before setting values.
+	 * @param player The {@code Player} object used to retrieve storage limits.
+	 */
 	public ExStorageMaxCount(Player player)
 	{
 		_inventory = player.getInventoryLimit();
@@ -44,9 +53,10 @@ public class ExStorageMaxCount extends ServerPacket
 		_privateSell = player.getPrivateSellStoreLimit();
 		_privateBuy = player.getPrivateBuyStoreLimit();
 		_clan = PlayerConfig.WAREHOUSE_SLOTS_CLAN;
-		_receipeD = player.getDwarfRecipeLimit();
-		_recipe = player.getCommonRecipeLimit();
-		_inventoryExtraSlots = (int) player.getStat().calcStat(Stat.INV_LIM, 0, null, null);
+		final RecipeBook recipeBook = player.getRecipeBook();
+		_receipeD = recipeBook.getDwarfLimit();
+		_recipe = recipeBook.getCommonLimit();
+		_inventoryExtraSlots = (int) player.getStat().getValue(Stat.INV_LIM, 0);
 	}
 	
 	@Override

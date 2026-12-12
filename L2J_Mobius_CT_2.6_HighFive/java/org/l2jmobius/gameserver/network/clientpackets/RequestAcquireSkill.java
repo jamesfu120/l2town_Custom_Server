@@ -1,22 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import java.util.List;
+import java.util.Set;
 
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.config.GeneralConfig;
@@ -28,7 +33,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmentType;
 import org.l2jmobius.gameserver.entity.actor.instance.Fisherman;
 import org.l2jmobius.gameserver.entity.actor.instance.Folk;
-import org.l2jmobius.gameserver.entity.actor.instance.VillageMaster;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
@@ -55,8 +59,10 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeSkillList;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Request Acquire Skill client packet implementation.
- * @author Zoey76
+ * Handles the request from a client to acquire a new skill.<br>
+ * This packet processes the logic for learning skills based on various requirements.<br>
+ * It validates player eligibility and updates the {@code SkillHolder} accordingly.
+ * @author Zoey76, Mobius
  */
 public class RequestAcquireSkill extends ClientPacket
 {
@@ -196,7 +202,7 @@ public class RequestAcquireSkill extends ClientPacket
 							{
 								// Doesn't have required item.
 								player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_THE_NECESSARY_MATERIALS_OR_PREREQUISITES_TO_LEARN_THIS_SKILL);
-								VillageMaster.showPledgeSkillList(player);
+								Folk.showPledgeSkillList(player);
 								return;
 							}
 							
@@ -217,12 +223,12 @@ public class RequestAcquireSkill extends ClientPacket
 					
 					clan.broadcastToOnlineMembers(new PledgeSkillList(clan));
 					player.sendPacket(new AcquireSkillDone());
-					VillageMaster.showPledgeSkillList(player);
+					Folk.showPledgeSkillList(player);
 				}
 				else
 				{
 					player.sendPacket(SystemMessageId.THE_ATTEMPT_TO_ACQUIRE_THE_SKILL_HAS_FAILED_BECAUSE_OF_AN_INSUFFICIENT_CLAN_REPUTATION_SCORE);
-					VillageMaster.showPledgeSkillList(player);
+					Folk.showPledgeSkillList(player);
 				}
 				break;
 			}
@@ -386,6 +392,13 @@ public class RequestAcquireSkill extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Displays the list of available sub-pledge skills to the player.<br>
+	 * It checks the skills available for the player's {@code Clan}.<br>
+	 * If no skills are found, it sends a system message to the player.<br>
+	 * Otherwise, it sends a packet containing the list of learnable skills.
+	 * @param player The {@code Player} who will receive the skill list.
+	 */
 	public static void showSubUnitSkillList(Player player)
 	{
 		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailableSubPledgeSkills(player.getClan());
@@ -393,9 +406,11 @@ public class RequestAcquireSkill extends ClientPacket
 		int count = 0;
 		for (SkillLearn s : skills)
 		{
-			if (SkillData.getInstance().getSkill(s.getSkillId(), s.getSkillLevel()) != null)
+			final int skillId = s.getSkillId();
+			final int skillLevel = s.getSkillLevel();
+			if (SkillData.getInstance().getSkill(skillId, skillLevel) != null)
 			{
-				asl.addSkill(s.getSkillId(), s.getSkillLevel(), s.getSkillLevel(), s.getLevelUpSp(), 0);
+				asl.addSkill(skillId, skillLevel, skillLevel, s.getLevelUpSp(), 0);
 				++count;
 			}
 		}
@@ -411,29 +426,31 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Perform a simple check for current player and skill.<br>
-	 * Takes the needed SP if the skill require it and all requirements are meet.<br>
-	 * Consume required items if the skill require it and all requirements are meet.
-	 * @param player the skill learning player.
-	 * @param trainer the skills teaching Npc.
-	 * @param skillLearn the skill to be learn.
-	 * @return {@code true} if all requirements are meet, {@code false} otherwise.
+	 * Validates if a {@code Player} meets all requirements to learn a specific skill.<br>
+	 * This method checks the player level, dual class level, SP, prerequisites, and required items.<br>
+	 * It also handles the consumption of items and SP upon successful validation.
+	 * @param player The {@code Player} attempting to learn the skill.
+	 * @param trainer The {@code Npc} providing the training service.
+	 * @param skillLearn The {@code SkillLearn} data object containing requirements for the skill.
+	 * @return {@code true} if all requirements are met and the skill can be learned, otherwise {@code false}.
 	 */
 	private boolean checkPlayerSkill(Player player, Npc trainer, SkillLearn skillLearn)
 	{
 		if ((skillLearn != null) && (skillLearn.getSkillId() == _id) && (skillLearn.getSkillLevel() == _level))
 		{
 			// Hack check.
-			if (skillLearn.getGetLevel() > player.getLevel())
+			final int playerLevel = player.getLevel();
+			if (skillLearn.getGetLevel() > playerLevel)
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_SKILL_LEVEL_REQUIREMENTS);
-				PunishmentManager.handleIllegalPlayerAction(player, player + ", level " + player.getLevel() + " is requesting skill Id: " + _id + " level " + _level + " without having minimum required level, " + skillLearn.getGetLevel() + "!", IllegalActionPunishmentType.NONE);
+				PunishmentManager.handleIllegalPlayerAction(player, player + ", level " + playerLevel + " is requesting skill Id: " + _id + " level " + _level + " without having minimum required level, " + skillLearn.getGetLevel() + "!", IllegalActionPunishmentType.NONE);
 				return false;
 			}
 			
 			// First it checks that the skill require SP and the player has enough SP to learn it.
 			final int levelUpSp = skillLearn.getCalculatedLevelUpSp(player.getPlayerClass(), player.getLearningClass());
-			if ((levelUpSp > 0) && (levelUpSp > player.getSp()))
+			final long playerSp = player.getSp();
+			if ((levelUpSp > 0) && (levelUpSp > playerSp))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_SP_TO_LEARN_THIS_SKILL);
 				showSkillList(trainer, player);
@@ -446,9 +463,10 @@ public class RequestAcquireSkill extends ClientPacket
 			}
 			
 			// Check for required skills.
-			if (!skillLearn.getPreReqSkills().isEmpty())
+			final Set<SkillHolder> preReqSkills = skillLearn.getPreReqSkills();
+			if (!preReqSkills.isEmpty())
 			{
-				for (SkillHolder skill : skillLearn.getPreReqSkills())
+				for (SkillHolder skill : preReqSkills)
 				{
 					if (player.getSkillLevel(skill.getSkillId()) < skill.getSkillLevel())
 					{
@@ -467,11 +485,12 @@ public class RequestAcquireSkill extends ClientPacket
 			}
 			
 			// Check for required items.
-			if (!skillLearn.getRequiredItems().isEmpty())
+			final Set<ItemHolder> requiredItems = skillLearn.getRequiredItems();
+			if (!requiredItems.isEmpty())
 			{
 				// Then checks that the player has all the items.
 				long reqItemCount = 0;
-				for (ItemHolder item : skillLearn.getRequiredItems())
+				for (ItemHolder item : requiredItems)
 				{
 					reqItemCount = player.getInventory().getInventoryItemCount(item.getId(), -1);
 					if (reqItemCount < item.getCount())
@@ -484,11 +503,11 @@ public class RequestAcquireSkill extends ClientPacket
 				}
 				
 				// If the player has all required items, they are consumed.
-				for (ItemHolder itemIdCount : skillLearn.getRequiredItems())
+				for (ItemHolder itemIdCount : requiredItems)
 				{
 					if (!player.destroyItemByItemId(ItemProcessType.FEE, itemIdCount.getId(), itemIdCount.getCount(), trainer, true))
 					{
-						PunishmentManager.handleIllegalPlayerAction(player, "Somehow " + player + ", level " + player.getLevel() + " lose required item Id: " + itemIdCount.getId() + " to learn skill while learning skill Id: " + _id + " level " + _level + "!", IllegalActionPunishmentType.NONE);
+						PunishmentManager.handleIllegalPlayerAction(player, "Somehow " + player + ", level " + playerLevel + " lose required item Id: " + itemIdCount.getId() + " to learn skill while learning skill Id: " + _id + " level " + _level + "!", IllegalActionPunishmentType.NONE);
 					}
 				}
 			}
@@ -496,7 +515,7 @@ public class RequestAcquireSkill extends ClientPacket
 			// If the player has SP and all required items then consume SP.
 			if (levelUpSp > 0)
 			{
-				player.setSp(player.getSp() - levelUpSp);
+				player.setSp(playerSp - levelUpSp);
 				player.updateUserInfo();
 			}
 			
@@ -507,10 +526,12 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Add the skill to the player and makes proper updates.
-	 * @param player the player acquiring a skill.
-	 * @param trainer the Npc teaching a skill.
-	 * @param skill the skill to be learn.
+	 * Grants a specific skill to a {@code Player}.<br>
+	 * This method handles the logic for teaching a skill via an {@code Npc} trainer.<br>
+	 * It automatically stores the skill in the player's data.
+	 * @param player The {@code Player} who will receive the new skill.
+	 * @param trainer The {@code Npc} acting as the skill instructor.
+	 * @param skill The {@code Skill} object to be granted.
 	 */
 	private void giveSkill(Player player, Npc trainer, Skill skill)
 	{
@@ -540,9 +561,10 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Wrapper for returning the skill list to the player after it's done with current skill.
-	 * @param trainer the Npc which the {@code player} is interacting
-	 * @param player the active character
+	 * Displays the appropriate skill list to the player based on the trainer type.<br>
+	 * This method checks the {@code _skillType} and handles specific logic for subclasses, dual classes, or fishermen.
+	 * @param trainer The {@code Npc} acting as the skill trainer.
+	 * @param player The {@code Player} who will view the skills.
 	 */
 	private void showSkillList(Npc trainer, Player player)
 	{
@@ -563,9 +585,11 @@ public class RequestAcquireSkill extends ClientPacket
 	}
 	
 	/**
-	 * Verify if the player can transform.
-	 * @param player the player to verify
-	 * @return {@code true} if the player meets the required conditions to learn a transformation, {@code false} otherwise
+	 * Checks if the {@code Player} is allowed to use a transformation.<br>
+	 * This method returns {@code true} if transformations are enabled in the configuration.<br>
+	 * Otherwise, it checks if the player has completed the required quest.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the transformation is allowed, {@code false} otherwise.
 	 */
 	public static boolean canTransform(Player player)
 	{

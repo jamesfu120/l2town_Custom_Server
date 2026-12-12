@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * An Obvious Lie (32).
+ */
 public class Q00032_AnObviousLie extends Quest
 {
 	// NPCs
@@ -69,29 +72,54 @@ public class Q00032_AnObviousLie extends Quest
 		{
 			case "30120-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 45))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30094-1.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, MAP, 1);
 				break;
 			}
 			case "31706-1.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, MAP))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, MAP, 1);
+				takeItems(player, MAP, -1);
 				break;
 			}
 			case "30094-4.htm":
 			{
+				if (!st.isCond(4) || (getQuestItemsCount(player, MEDICINAL_HERB) < 20))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				takeItems(player, MEDICINAL_HERB, 20);
 				break;
 			}
 			case "30094-7.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, SPIRIT_ORE) < 500)
 				{
 					htmltext = "30094-5.htm";
@@ -105,11 +133,21 @@ public class Q00032_AnObviousLie extends Quest
 			}
 			case "31706-4.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
 			case "30094-10.htm":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				break;
 			}
@@ -120,6 +158,11 @@ public class Q00032_AnObviousLie extends Quest
 			}
 			case "cat":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, THREAD) < 1000) || (getQuestItemsCount(player, SUEDE) < 500))
 				{
 					htmltext = "30094-11.htm";
@@ -136,6 +179,11 @@ public class Q00032_AnObviousLie extends Quest
 			}
 			case "racoon":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, THREAD) < 1000) || (getQuestItemsCount(player, SUEDE) < 500))
 				{
 					htmltext = "30094-11.htm";
@@ -152,6 +200,11 @@ public class Q00032_AnObviousLie extends Quest
 			}
 			case "rabbit":
 			{
+				if (!st.isCond(8))
+				{
+					break;
+				}
+				
 				if ((getQuestItemsCount(player, THREAD) < 1000) || (getQuestItemsCount(player, SUEDE) < 500))
 				{
 					htmltext = "30094-11.htm";

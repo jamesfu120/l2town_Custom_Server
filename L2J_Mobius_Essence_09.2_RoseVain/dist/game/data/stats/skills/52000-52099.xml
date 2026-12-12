@@ -50,6 +50,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>10000</reuseDelay>
+		<trait>BOSS</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-30</amount>
@@ -161,9 +162,6 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>10000</reuseDelay>
 		<trait>SLEEP</trait>
@@ -195,9 +193,6 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>48</reuseDelayGroup>
 		<trait>SHOCK</trait>
@@ -230,9 +225,6 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>10000</reuseDelay>
 		<trait>SLEEP</trait>
@@ -264,9 +256,6 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">53</value>
-		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<trait>ANOMALY</trait>
 		<effects>
@@ -295,9 +284,6 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">59</value>
-		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>48</reuseDelayGroup>
 		<trait>SHOCK</trait>
@@ -329,9 +315,6 @@
 		<isMagic>1</isMagic>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>
-			<value level="1">54</value>
-		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>
@@ -813,9 +796,47 @@
 		<!-- Level 1: The Grand Master's power has pushed you beyond the limits of your class. HP Recovery Potions' Effect +50. With a certain chance, absorbs 3% of inflicted damage as MP. -->
 		<!-- Level 2: The Grand Master's power has pushed you beyond the limits of your class. -->
 		<icon>icon.skill19428</icon>
-		<operateType>A1</operateType>
-		<castRange>700</castRange>
+		<operateType>A2</operateType>
 		<isMagic>5</isMagic>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>960</abnormalTime>
+		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<abnormalVisualEffect>U_ER_WI_WINDHIDE_AVE</abnormalVisualEffect>
+		<targetType>TARGET</targetType>
+		<affectScope>SINGLE</affectScope>
+		<effects>
+			<effect name="BlockAbnormalSlot">
+				<slot>TRANSFORM</slot>
+			</effect>
+			<effect name="AdditionalPotionHp">
+				<amount>50</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MpVampiricAttack">
+				<amount>3</amount>
+				<chance>50</chance>
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>1028</existingSkillId> <!-- Might of Heaven -->
+				<replacementSkillId>45224</replacementSkillId> <!-- Transcendent Might of Heaven -->
+				<replacementSkillPriority>0</replacementSkillPriority>
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45241</existingSkillId> <!-- Divine Beam -->
+				<replacementSkillId>45527</replacementSkillId> <!-- Transcendent Shining Beam -->
+				<replacementSkillPriority>0</replacementSkillPriority>
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>45566</existingSkillId> <!-- Shining Beam -->
+				<replacementSkillId>45527</replacementSkillId> <!-- Transcendent Shining Beam -->
+				<replacementSkillPriority>0</replacementSkillPriority>
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>88306</existingSkillId> <!-- Abyss Beam -->
+				<replacementSkillId>45527</replacementSkillId> <!-- Transcendent Shining Beam -->
+				<replacementSkillPriority>0</replacementSkillPriority>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="52044" toLevel="2" name="Grand Master's Transcendent Blessing">
 		<!-- Level 1: The Grand Master's power has pushed you beyond the limits of your class. HP Recovery Potions' Effect +50. With a certain chance, absorbs 3% of inflicted damage as MP. -->
@@ -913,11 +934,8 @@
 		<affectScope>SINGLE</affectScope>
 		<isMagic>5</isMagic>
 		<effects>
-			<effect name="Transformation" fromLevel="1" toLevel="1">
-				<transformationId>302</transformationId>
-			</effect>
-			<effect name="Transformation" fromLevel="2" toLevel="2">
-				<transformationId>303</transformationId>
+			<effect name="Transformation">
+				<transformationId>304</transformationId>
 			</effect>
 			<effect name="AdditionalPotionHp">
 				<amount>50</amount>
@@ -930,50 +948,62 @@
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88401</existingSkillId> <!-- Direct Strike -->
 				<replacementSkillId>88431</replacementSkillId> <!-- Transcendent Double Claw Strike -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88402</existingSkillId> <!-- Upward Strike -->
 				<replacementSkillId>88546</replacementSkillId> <!-- Transcendent Claw Sweep -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88412</existingSkillId> <!-- Upward Strike -->
 				<replacementSkillId>88547</replacementSkillId> <!-- Transcendent Claw Sweep -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88403</existingSkillId> <!-- Devastating Assault -->
 				<replacementSkillId>88544</replacementSkillId> <!-- Transcendent Vortex of Claws -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88413</existingSkillId> <!-- Devastating Assault -->
 				<replacementSkillId>88545</replacementSkillId> <!-- Transcendent Vortex of Claws -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88404</existingSkillId> <!-- Quick Dash -->
 				<replacementSkillId>88548</replacementSkillId> <!-- Transcendent Lunar Insanity -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88474</existingSkillId> <!-- Howling -->
 				<replacementSkillId>88484</replacementSkillId> <!-- Howling -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88475</existingSkillId> <!-- Improved Speed -->
 				<replacementSkillId>88485</replacementSkillId> <!-- Improved Speed -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88420</existingSkillId> <!-- Powerful Fists -->
 				<replacementSkillId>88541</replacementSkillId> <!-- Transcendent Tenacious Claws -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88441</existingSkillId> <!-- Enormous Wolf -->
 				<replacementSkillId>88549</replacementSkillId> <!-- Transcendent Enormous Wolf -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88408</existingSkillId> <!-- Imminent Piercing -->
 				<replacementSkillId>88542</replacementSkillId> <!-- Transcendent Imminent Piercing -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 			<effect name="ReplaceSkillBySkill">
 				<existingSkillId>88407</existingSkillId> <!-- Artful Disarm -->
 				<replacementSkillId>88543</replacementSkillId> <!-- Transcendent Artful Disarm -->
+				<replacementSkillPriority>0</replacementSkillPriority>
 			</effect>
 		</effects>
 	</skill>

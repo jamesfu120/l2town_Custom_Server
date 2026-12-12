@@ -84,6 +84,11 @@ public class Q10446_HitAndRun extends Quest
 			}
 			case "33840-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dispel By Category effect implementation.
+ * This class handles the logic for removing effects based on a specific category.<br>
+ * It allows skills to dispel multiple buffs or debuffs at once by filtering them by type.
  * @author DS, Adry_85, Naker
  */
 public class DispelByCategory extends AbstractEffect
@@ -45,6 +46,11 @@ public class DispelByCategory extends AbstractEffect
 	private final int _rate;
 	private final int _max;
 	
+	/**
+	 * Creates a new instance of the {@code DispelByCategory} effect.<br>
+	 * This constructor initializes the dispel settings from a configuration set.
+	 * @param params The {@code StatSet} containing the required configuration values.
+	 */
 	public DispelByCategory(StatSet params)
 	{
 		_slot = params.getEnum("slot", DispelSlotType.class, DispelSlotType.BUFF);
@@ -52,18 +58,36 @@ public class DispelByCategory extends AbstractEffect
 		_max = params.getInt("max", 0);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from the {@code EffectType} enum.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DISPEL;
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for a skill dispel.<br>
+	 * This method handles the logic for removing and potentially returning skills based on configuration.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -118,14 +142,15 @@ public class DispelByCategory extends AbstractEffect
 					continue;
 				}
 				
-				if (effected.getEffectList().isAffectedBySkill(sk.getId()))
+				final int skId = sk.getId();
+				if (effected.getEffectList().isAffectedBySkill(skId))
 				{
 					continue;
 				}
 				
 				sk.applyEffects(effected, effected);
 				
-				final BuffInfo newInfo = effected.getEffectList().getBuffInfoBySkillId(sk.getId());
+				final BuffInfo newInfo = effected.getEffectList().getBuffInfoBySkillId(skId);
 				if (newInfo != null)
 				{
 					newInfo.setAbnormalTime(timeLeft);
@@ -135,6 +160,14 @@ public class DispelByCategory extends AbstractEffect
 		}, CancelReturnConfig.TIME_TO_RETURN);
 	}
 	
+	/**
+	 * Handles the removal of skill effects from a target.<br>
+	 * This method calculates which buffs should be canceled based on specific rules.<br>
+	 * It then stops those effects on the affected creature.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the cancellation.
+	 */
 	private void normalCancel(Creature effector, Creature effected, Skill skill)
 	{
 		final List<BuffInfo> canceled = Formulas.calcCancelStealEffects(effector, effected, skill, _slot, _rate, _max);

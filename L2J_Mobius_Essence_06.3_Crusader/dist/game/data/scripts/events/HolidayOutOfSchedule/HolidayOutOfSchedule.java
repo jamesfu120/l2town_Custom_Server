@@ -47,6 +47,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillLaunched;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles holiday events that occur outside of the standard scheduled times.<br>
+ * This class manages special activities and interactions for these specific periods.
  * @author Index
  */
 public class HolidayOutOfSchedule extends LongTimeEvent
@@ -161,6 +163,10 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 	private static boolean _santaActive = false;
 	private static String _santaLocation = null;
 	
+	/**
+	 * Private constructor for the {@code HolidayOutOfSchedule} class.<br>
+	 * This constructor is not intended to be called directly by other classes.
+	 */
 	private HolidayOutOfSchedule()
 	{
 		if (!isEventPeriod())
@@ -171,10 +177,19 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 		addFirstTalkId(RUDOLPH_HUMANIZED_NPC_ID, SANTA_CLAUS_NPC_ID);
 		addTalkId(RUDOLPH_HUMANIZED_NPC_ID, SANTA_CLAUS_NPC_ID);
 		addSpawnId(RUDOLPH_HUMANIZED_NPC_ID, LARGE_CHRISTMAS_TREE_NPC_ID, SANTA_CLAUS_NPC_ID);
-		startQuestTimer("BUFF_AROUND_PLAYERS", 7_000, null, null, true);
+		startScriptTimer("BUFF_AROUND_PLAYERS", 7_000, true);
 		despawnSanta();
 	}
 	
+	/**
+	 * Handles specific logic for events triggered by NPCs or the world.<br>
+	 * It processes dialogues and actions for Rudolph and Santa Claus.<br>
+	 * It also manages global effects like buffs and NPC spawning.
+	 * @param event The identifier of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The response string or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -211,10 +226,11 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 					if (event.equalsIgnoreCase("GET_SANTA_GIFT"))
 					{
 						final int currentDay = Calendar.getInstance().get(Calendar.DAY_OF_MONTH);
-						if (player.getAccountVariables().getInt(getClass().getSimpleName() + "_SANTA_GIFT", 0) != currentDay)
+						final String accountVarKey = getClass().getSimpleName() + "_SANTA_GIFT";
+						if (player.getAccountVariables().getInt(accountVarKey, 0) != currentDay)
 						{
 							SANTA_GIFT.forEach(g -> player.addItem(ItemProcessType.REWARD, g, npc, true));
-							player.getAccountVariables().set(getClass().getSimpleName() + "_SANTA_GIFT", currentDay);
+							player.getAccountVariables().set(accountVarKey, currentDay);
 						}
 						else
 						{
@@ -226,49 +242,77 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 				}
 			}
 		}
-		else
-		{
-			if (event.equalsIgnoreCase("BUFF_AROUND_PLAYERS"))
-			{
-				for (Npc tree : TREE_NPCs)
-				{
-					final List<Player> aroundPlayers = World.getVisibleObjectsInRange(tree, Player.class, 300);
-					if (aroundPlayers.isEmpty())
-					{
-						continue;
-					}
-					
-					aroundPlayers.forEach(p ->
-					{
-						SkillCaster.triggerCast(tree, p, TREE_SKILL.getSkill());
-						p.sendPacket(new MagicSkillLaunched(tree, TREE_SKILL.getSkillId(), TREE_SKILL.getSkillLevel(), SkillCastingType.NORMAL, new HashSet<>(aroundPlayers)));
-					});
-				}
-			}
-			else if (event.equalsIgnoreCase("SANTA_SPAWN"))
-			{
-				activateSanta();
-			}
-			else if (event.equalsIgnoreCase("SANTA_DESPAWN"))
-			{
-				despawnSanta();
-			}
-		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Runs the global timers of the event: the buffs around the trees, and the Santa spawn and despawn.
+	 * @param event The name of the timer to process.
+	 * @param npc The {@code Npc} instance involved in the event, unused.
+	 * @param player The {@code Player} instance involved in the event, unused.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("BUFF_AROUND_PLAYERS"))
+		{
+			for (Npc tree : TREE_NPCs)
+			{
+				final List<Player> aroundPlayers = World.getVisibleObjectsInRange(tree, Player.class, 300);
+				if (aroundPlayers.isEmpty())
+				{
+					continue;
+				}
+				
+				aroundPlayers.forEach(p ->
+				{
+					SkillCaster.triggerCast(tree, p, TREE_SKILL.getSkill());
+					p.sendPacket(new MagicSkillLaunched(tree, TREE_SKILL.getSkillId(), TREE_SKILL.getSkillLevel(), SkillCastingType.NORMAL, new HashSet<>(aroundPlayers)));
+				});
+			}
+		}
+		else if (event.equalsIgnoreCase("SANTA_SPAWN"))
+		{
+			activateSanta();
+		}
+		else if (event.equalsIgnoreCase("SANTA_DESPAWN"))
+		{
+			despawnSanta();
+		}
+	}
+	
+	/**
+	 * Determines the dialogue to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Npc} is the specific Rudolph NPC.<br>
+	 * If it is Rudolph, it returns his unique dialogue.<br>
+	 * Otherwise, it returns a default HTML file based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the path to the dialogue file or the specific dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() == RUDOLPH_HUMANIZED_NPC_ID ? getRudolphDialogue() : npc.getId() + "-00.htm";
 	}
 	
+	/**
+	 * Retrieves the specific dialogue file path for Rudolph.<br>
+	 * It checks if Santa is currently active to choose the correct version.
+	 * @return a {@code String} representing the filename.
+	 */
 	private String getRudolphDialogue()
 	{
 		return RUDOLPH_HUMANIZED_NPC_ID + "-00_" + (_santaActive ? "b" : "a") + ".htm";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It checks if the {@code Npc} matches a specific ID.<br>
+	 * If it matches, the {@code Npc} is added to a tracking list.
+	 * @param npc The {@code Npc} instance that just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -278,6 +322,11 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Activates the Santa Claus event.<br>
+	 * This method handles the initial spawning of NPCs and sends a system message to all players.<br>
+	 * It also sets the active status and calculates the remaining time for the quest timer.
+	 */
 	private void activateSanta()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -290,7 +339,7 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 				despawnSanta();
 			}
 			
-			startQuestTimer("SANTA_DESPAWN", endTimer.next(currentTime) - currentTime, null, null);
+			startScriptTimer("SANTA_DESPAWN", endTimer.next(currentTime) - currentTime);
 			return;
 		}
 		
@@ -305,9 +354,14 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 		TREE_NPCs.add(SCHEDULE_NPCS[1]);
 		
 		World.getPlayers().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.SANTA_CLAUS_HAS_ARRIVED_ON_THE_ADEN_TERRITORY_FIND_RUDOLPH_IN_THE_CITY_HE_WILL_SEND_YOU_TO_SANTA, ExShowScreenMessage.TOP_CENTER, 10000, true)));
-		startQuestTimer("SANTA_DESPAWN", endTimer.next(currentTime) - currentTime, null, null);
+		startScriptTimer("SANTA_DESPAWN", endTimer.next(currentTime) - currentTime);
 	}
 	
+	/**
+	 * Removes the Santa NPC from the game world.<br>
+	 * This method updates the {@code _santaActive} flag to {@code false}.<br>
+	 * It also clears the {@code _santaLocation} and resets the spawn timer.
+	 */
 	private void despawnSanta()
 	{
 		final long currentTime = System.currentTimeMillis();
@@ -329,9 +383,14 @@ public class HolidayOutOfSchedule extends LongTimeEvent
 		}
 		
 		_santaLocation = null;
-		startQuestTimer("SANTA_SPAWN", respawnTimer.next(currentTime) - currentTime, null, null, false);
+		startScriptTimer("SANTA_SPAWN", respawnTimer.next(currentTime) - currentTime, false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code HolidayOutOfSchedule} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HolidayOutOfSchedule();

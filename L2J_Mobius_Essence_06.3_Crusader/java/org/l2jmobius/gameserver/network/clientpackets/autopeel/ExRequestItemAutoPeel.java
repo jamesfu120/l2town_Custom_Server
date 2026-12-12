@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.autopeel.ExResultItemAutoPeel;
 
 /**
+ * Handles the client request to automatically peel an item.<br>
+ * This packet is sent when a player initiates the {@code AutoPeel} action on an {@code Item}.
  * @author Mobius
  */
 public class ExRequestItemAutoPeel extends ClientPacket

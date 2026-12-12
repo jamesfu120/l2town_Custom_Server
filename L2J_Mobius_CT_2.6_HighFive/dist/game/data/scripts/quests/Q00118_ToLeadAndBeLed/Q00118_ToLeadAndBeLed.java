@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00118_ToLeadAndBeLed;
 
@@ -29,7 +33,7 @@ import quests.Q00123_TheLeaderAndTheFollower.Q00123_TheLeaderAndTheFollower;
 
 /**
  * To Lead And Be Led (118)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00118_ToLeadAndBeLed extends Quest
 {
@@ -79,9 +83,10 @@ public class Q00118_ToLeadAndBeLed extends Quest
 		String htmltext = null;
 		
 		// Manage Sponsor's quest events.
-		if (player.getApprentice() > 0)
+		final int apprenticeObjId = player.getApprentice();
+		if (apprenticeObjId > 0)
 		{
-			final Player apprentice = World.getPlayer(player.getApprentice());
+			final Player apprentice = World.getPlayer(apprenticeObjId);
 			if (apprentice == null)
 			{
 				return htmltext;
@@ -227,40 +232,6 @@ public class Q00118_ToLeadAndBeLed extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case MAILLE_LIZARDMAN:
-				case MAILLE_LIZARDMAN_SCOUT:
-				case MAILLE_LIZARDMAN_GUARD:
-				{
-					if (qs.isMemoState(1) && giveItemRandomly(killer, npc, BLOOD_OF_MAILLE_LIZARDMAN, 1, 10, 7, true))
-					{
-						qs.setCond(2);
-					}
-					break;
-				}
-				case KING_OF_THE_ARANEID:
-				{
-					if (qs.isMemoState(4) && (killer.getSponsor() > 0))
-					{
-						final Player c0 = World.getPlayer(killer.getSponsor());
-						if ((c0 != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, c0, true) && giveItemRandomly(killer, npc, LEG_OF_KING_ARANEID, 1, 8, 7, true))
-						{
-							qs.setCond(8);
-						}
-					}
-					break;
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -303,39 +274,41 @@ public class Q00118_ToLeadAndBeLed extends Quest
 				}
 				else if (qs.isMemoState(2))
 				{
-					if (player.getSponsor() == 0)
+					final int sponsorObjId = player.getSponsor();
+					final int memoEx = qs.getMemoStateEx(1);
+					if (sponsorObjId == 0)
 					{
-						if (qs.getMemoStateEx(1) == 1)
+						if (memoEx == 1)
 						{
 							htmltext = "30298-06a.html";
 						}
-						else if (qs.getMemoStateEx(1) == 2)
+						else if (memoEx == 2)
 						{
 							htmltext = "30298-06b.html";
 						}
-						else if (qs.getMemoStateEx(1) == 3)
+						else if (memoEx == 3)
 						{
 							htmltext = "30298-06c.html";
 						}
 					}
 					else
 					{
-						final Player c0 = World.getPlayer(player.getSponsor());
+						final Player c0 = World.getPlayer(sponsorObjId);
 						if ((c0 != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, c0, true))
 						{
 							htmltext = "30298-07.html";
 						}
 						else
 						{
-							if (qs.getMemoStateEx(1) == 1)
+							if (memoEx == 1)
 							{
 								htmltext = "30298-06.html";
 							}
-							else if (qs.getMemoStateEx(1) == 2)
+							else if (memoEx == 2)
 							{
 								htmltext = "30298-06d.html";
 							}
-							else if (qs.getMemoStateEx(1) == 3)
+							else if (memoEx == 3)
 							{
 								htmltext = "30298-06e.html";
 							}
@@ -356,7 +329,8 @@ public class Q00118_ToLeadAndBeLed extends Quest
 					}
 					else
 					{
-						if (qs.getMemoStateEx(1) == 1)
+						final int memoEx = qs.getMemoStateEx(1);
+						if (memoEx == 1)
 						{
 							giveItems(player, CLAN_OATH_HELM, 1);
 							giveItems(player, CLAN_OATH_ARMOR, 1);
@@ -364,7 +338,7 @@ public class Q00118_ToLeadAndBeLed extends Quest
 							giveItems(player, CLAN_OATH_SABATON_HEAVY_ARMOR, 1);
 							takeItems(player, LEG_OF_KING_ARANEID, -1);
 						}
-						else if (qs.getMemoStateEx(1) == 2)
+						else if (memoEx == 2)
 						{
 							giveItems(player, CLAN_OATH_HELM, 1);
 							giveItems(player, CLAN_OATH_BRIGANDINE, 1);
@@ -372,7 +346,7 @@ public class Q00118_ToLeadAndBeLed extends Quest
 							giveItems(player, CLAN_OATH_BOOTS_LIGHT_ARMOR, 1);
 							takeItems(player, LEG_OF_KING_ARANEID, -1);
 						}
-						else if (qs.getMemoStateEx(1) == 3)
+						else if (memoEx == 3)
 						{
 							giveItems(player, CLAN_OATH_HELM, 1);
 							giveItems(player, CLAN_OATH_AKETON, 1);
@@ -395,5 +369,45 @@ public class Q00118_ToLeadAndBeLed extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted())
+		{
+			return;
+		}
+		
+		switch (npc.getId())
+		{
+			case MAILLE_LIZARDMAN:
+			case MAILLE_LIZARDMAN_SCOUT:
+			case MAILLE_LIZARDMAN_GUARD:
+			{
+				if (qs.isMemoState(1) && giveItemRandomly(killer, npc, BLOOD_OF_MAILLE_LIZARDMAN, 1, 10, 0.7, true))
+				{
+					qs.setCond(2);
+				}
+				break;
+			}
+			case KING_OF_THE_ARANEID:
+			{
+				if (qs.isMemoState(4))
+				{
+					final int sponsorObjId = killer.getSponsor();
+					if (sponsorObjId > 0)
+					{
+						final Player c0 = World.getPlayer(sponsorObjId);
+						if ((c0 != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, c0, true) && giveItemRandomly(killer, npc, LEG_OF_KING_ARANEID, 1, 8, 0.7, true))
+						{
+							qs.setCond(8);
+						}
+					}
+				}
+				break;
+			}
+		}
 	}
 }

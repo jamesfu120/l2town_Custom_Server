@@ -85,6 +85,11 @@ public class Q00177_SplitDestiny extends Quest
 		{
 			case "33344-14.htm":
 			{
+				if (!qs.isCreated() || !player.isSubClassActive() || (player.getLevel() < 80))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set(VAR_SUB_INDEX, player.getClassIndex());
 				htmltext = event;

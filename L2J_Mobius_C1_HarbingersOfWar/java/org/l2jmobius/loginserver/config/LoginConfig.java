@@ -28,7 +28,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the server related configurations.
+ * This class is responsible for loading all server-related configurations.<br>
+ * It provides global access to settings used by the {@code LoginServer}.
  * @author Mobius
  */
 public class LoginConfig
@@ -57,6 +58,11 @@ public class LoginConfig
 	public static int FAST_CONNECTION_TIME;
 	public static int MAX_CONNECTION_PER_IP;
 	
+	/**
+	 * Loads the server configuration from the file system.<br>
+	 * This method populates all static fields in {@code LoginConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SERVER_CONFIG_FILE);

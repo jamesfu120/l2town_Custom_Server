@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client that a target has been deselected.<br>
+ * It is used to clear the current target state in the game UI.
+ */
 public class TargetUnselected extends ServerPacket
 {
 	private final int _targetObjId;
@@ -33,7 +37,10 @@ public class TargetUnselected extends ServerPacket
 	private final int _z;
 	
 	/**
-	 * @param creature
+	 * Creates a new {@code TargetUnselected} packet.<br>
+	 * This packet informs the client that a target has been removed.<br>
+	 * It captures the position and ID of the {@code Creature}.
+	 * @param creature The {@code Creature} whose selection is being cleared.
 	 */
 	public TargetUnselected(Creature creature)
 	{

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.holders.AlchemyResult;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the result of an extended Mix Cube attempt.<br>
+ * It informs the client about the outcome of the alchemy process.
  * @author Sdw
  */
 public class ExTryMixCube extends ServerPacket
@@ -34,11 +36,21 @@ public class ExTryMixCube extends ServerPacket
 	private final TryMixCubeType _type;
 	private final List<AlchemyResult> _items = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code ExTryMixCube} packet.<br>
+	 * This constructor initializes the packet with a specific cube type.
+	 * @param type The {@code TryMixCubeType} to assign to this packet.
+	 */
 	public ExTryMixCube(TryMixCubeType type)
 	{
 		_type = type;
 	}
 	
+	/**
+	 * Adds a new result to the list of items.<br>
+	 * This method updates the internal collection of {@code AlchemyResult} objects.
+	 * @param item The {@code AlchemyResult} object to be added.
+	 */
 	public void addItem(AlchemyResult item)
 	{
 		_items.add(item);

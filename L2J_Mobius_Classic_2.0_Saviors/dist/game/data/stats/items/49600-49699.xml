@@ -9,6 +9,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49663" name="Melissa's Recovery Potion" type="EtcItem">
 		<!-- Instant HP recovery. Provides HP +500 and uses the remaining points to recover CP. -->
@@ -17,6 +18,11 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39123" level="1" /> <!-- Melissa's Healing Potion -->
+		</skills>
 	</item>
 	<item id="49664" name="Weapon Supply Box (B-grade)" type="EtcItem">
 		<!-- Double-click to receive one of B-grade Weapons. -->
@@ -25,6 +31,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39125" level="1" /> <!-- Weapon Supply Box (B-grade) -->
 		</skills>
@@ -36,6 +43,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39127" level="1" /> <!-- Armor Supply Box (B-grade) -->
 		</skills>
@@ -47,6 +55,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39129" level="1" /> <!-- Ornament Supply Box - B-grade -->
 		</skills>
@@ -58,6 +67,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39124" level="1" /> <!-- Weapon Supply Box (C-grade) -->
 		</skills>
@@ -69,6 +79,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39126" level="1" /> <!-- Armor Supply Box (C-grade) -->
 		</skills>
@@ -80,6 +91,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39128" level="1" /> <!-- Ornament Supply Box (C-grade) -->
 		</skills>
@@ -90,6 +102,11 @@
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39131" level="1" /> <!-- Weapons Ingredient Box - B-grade -->
+		</skills>
 	</item>
 	<item id="49671" name="Armor/Ornament Ingredient Box (B-grade)" type="EtcItem">
 		<!-- Double-click to receive one of B-grade Weapon Armor/Ornament Ingredients. -->
@@ -97,6 +114,11 @@
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39133" level="1" /> <!-- Armor/Ornament Ingredient Box - B-grade -->
+		</skills>
 	</item>
 	<item id="49672" name="Weapons Ingredient Box (C-grade)" type="EtcItem">
 		<!-- Double-click to receive one of C-grade Weapon Ingredients. -->
@@ -104,6 +126,7 @@
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49673" name="Armor/Ornament Ingredient Box (C-grade)" type="EtcItem">
 		<!-- Double-click to receive one of C-grade Weapon Armor/Ornament Ingredients. -->
@@ -111,6 +134,7 @@
 		<set name="default_action" val="SKILL_REDUCE_ON_SKILL_SUCCESS" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49674" name="Rice Cake of Flaming Fighting Spirit" additionalName="Event" type="EtcItem">
 		<!-- Increases XP and SP gain by 30% for 20 minutes. The effect remains after character's death. Reuse Time: 10 minutes. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. <Note> The effect does not change if Rice Cake of Fighting Spirit is used throughout the duration time of Rice Cake of Flaming Fighting Spirit. -->
@@ -123,6 +147,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39134" level="1" /> <!-- Rice Cake of Flaming Fighting Spirit - Event -->
 		</skills>
@@ -140,6 +165,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49534" min="1" max="1" chance="100" /> <!-- Hero Cube - 7-day -->
 		</capsuled_items>
@@ -248,6 +274,7 @@
 		<set name="icon" val="icon.high_energy_condense_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49683" name="Talisman of Baium" type="Armor">
 		<!-- P. Atk. +135, M. Atk. +218, Magic Attack Resistance +10%, Skill Power +5%, all kinds of Weapon Resistance +5%, CON +1, MEN +1, STR +1, INT +1, DEX +1, WIT +1. P. / M. Critical Rate +20. MP Consumption for skill use -5%. Skill Reuse Time -3%. Available only for Lv. 60 and higher. Effects from two such Talismans do not stack. -->
@@ -273,12 +300,14 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49685" name="Energy of Insolence" type="EtcItem">
 		<!-- Required to create the Talisman of Insolence. If you take the Crystal along with an Elemental Stone / Talisman Crystal to Baggins in Giran, you will receive the Talisman of Insolence. -->
 		<set name="icon" val="icon.ensoul_sommon" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49686" name="Refined Silver Chapeau" additionalName="30-day" type="Armor">
 		<!-- STR +1, INT +1, allows using the Refined Silver Chapeau skill: Teleport (Cooldown: 2 hours). Occupies 2 Hair Accessory slots. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. (30-day) -->
@@ -312,6 +341,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49686" min="1" max="1" chance="100" /> <!-- Refined Silver Chapeau (STR+1 INT+1) - 30-day -->
 		</capsuled_items>
@@ -323,6 +353,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49690" name="Blue Dynasty Transformation Potion" type="EtcItem">
 		<!-- Makes you armor look like it is of Blue Dynasty for one hour. Cannot be exchanged, dropped, destroyed, or sold in a private store. Can be stored in a private warehouse. This item will be deleted after the event is over. -->
@@ -335,6 +366,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49691" name="Red Zubei Transformation Potion" type="EtcItem">
 		<!-- Makes you armor look like it is of Red Zubei for one hour. Cannot be exchanged, dropped, destroyed, or sold in a private store. Can be stored in a private warehouse. This item will be deleted after the event is over. -->
@@ -347,6 +379,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49692" name="Samurai Black Long Sword" additionalName="15-day" type="Weapon">
 		<!-- Cannot be enchanted or endued with special characteristics. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. Duration is 15 days. The item will be removed after the event is over. -->
@@ -384,6 +417,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49694" name="Magical Potion of Leaping" additionalName="Lv. 2" type="EtcItem">
 		<!-- Provides 7.8 million XP / 240 thousand SP. Intended for Lv. 20 and higher. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. Can be transferred between characters on the same account. The item will be removed after the event is over. -->
@@ -396,6 +430,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49695" name="Magical Potion of Leaping" additionalName="Lv. 3" type="EtcItem">
 		<!-- Provides 34.2 million XP / 1.04 million SP. Intended for Lv. 20 and higher. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. Can be transferred between characters on the same account. The item will be removed after the event is over. -->
@@ -408,6 +443,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49696" name="Gift from a Returned Friend" type="EtcItem">
 		<!-- Provides 37 million XP / 1.11 million SP. Intended for Lv. 20 and higher. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. Can be transferred to between characters on the same account. The item will be removed after the event is over. -->
@@ -420,6 +456,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49697" name="Special Pirate Fruit" additionalName="Event" type="EtcItem">
 		<!-- For 20 minutes, P./M. Atk. +7%, P./M. Def. +10%, Max. HP/CP/MP +15%, HP/MP Regeneration +20%. At a certain chance absorbs 3% of the damage inflicted on target as HP. Increases XP/SP gain by 5%. Cooldown is 1 minute. Buff remains after death. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a warehouse and transferred between characters on the same account. -->
@@ -435,6 +472,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="reuse_delay" val="60000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55160" level="1" /> <!-- Special Pirate Fruit -->
 		</skills>
@@ -449,6 +487,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49699" name="Master's Book Skill" type="EtcItem">
 		<!-- Take it to Luck Cat to receive all the skills corresponding to your level or class. Intended for Lv. 45-50. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. Can be transferred between characters on the same account. The item will be removed after the event is over. -->
@@ -460,5 +499,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

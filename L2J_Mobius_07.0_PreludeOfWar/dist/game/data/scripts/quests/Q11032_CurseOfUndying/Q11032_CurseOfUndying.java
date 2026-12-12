@@ -102,6 +102,11 @@ public class Q11032_CurseOfUndying extends Quest
 			}
 			case "33178-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(5)); // Adventurers Guide
 				htmltext = event;
@@ -109,6 +114,11 @@ public class Q11032_CurseOfUndying extends Quest
 			}
 			case "34505-04.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				showOnScreenMsg(player, NpcStringId.CLASS_TRANSFER_IS_AVAILABLE_NCLICK_THE_CLASS_TRANSFER_ICON_IN_THE_NOTIFICATION_WINDOW_TO_TRANSFER_YOUR_CLASS, ExShowScreenMessage.TOP_CENTER, 10000);
 				htmltext = event;
@@ -116,6 +126,11 @@ public class Q11032_CurseOfUndying extends Quest
 			}
 			case "34505-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				player.sendPacket(new ExTutorialShowId(22)); // Adventurers Guide
 				htmltext = event;

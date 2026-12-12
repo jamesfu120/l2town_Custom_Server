@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Hunting for Wild Beasts (341)
+ */
 public class Q00341_HuntingForWildBeasts extends Quest
 {
 	// Item
@@ -64,7 +67,7 @@ public class Q00341_HuntingForWildBeasts extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30078-02.htm"))
+		if (event.equals("30078-02.htm") && st.isCreated() && (player.getLevel() >= 20))
 		{
 			st.startQuest();
 		}
@@ -108,16 +111,17 @@ public class Q00341_HuntingForWildBeasts extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		// The skin goes to a random party member on the quest.
+		final Player member = getRandomPartyMember(player, 1);
+		if (member == null)
 		{
 			return;
 		}
 		
-		if ((getQuestItemsCount(player, BEAR_SKIN) < 20) && (getRandom(1000000) < CHANCES.get(npc.getId())))
+		if ((getQuestItemsCount(member, BEAR_SKIN) < 20) && (getRandom(1000000) < CHANCES.get(npc.getId())))
 		{
-			giveItems(player, BEAR_SKIN, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			giveItems(member, BEAR_SKIN, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.data.enums.LampType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class acts as a data container for {@code MagicLamp} information.<br>
+ * It stores various attributes and properties related to different types of magic lamps.
  * @author L2CCCP
  */
 public class MagicLampDataHolder
@@ -35,6 +37,11 @@ public class MagicLampDataHolder
 	private final long _sp;
 	private final double _chance;
 	
+	/**
+	 * Creates a new {@code MagicLampDataHolder} instance.<br>
+	 * This constructor initializes the lamp data using values from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MagicLampDataHolder(StatSet params)
 	{
 		_mode = params.getEnum("mode", LampMode.class);
@@ -44,26 +51,51 @@ public class MagicLampDataHolder
 		_chance = params.getDouble("chance");
 	}
 	
+	/**
+	 * Retrieves the current mode of the magic lamp.<br>
+	 * This method returns the {@code LampMode} associated with this holder.
+	 * @return the current {@code LampMode}
+	 */
 	public LampMode getMode()
 	{
 		return _mode;
 	}
 	
+	/**
+	 * Retrieves the type of the magic lamp.<br>
+	 * This method returns the {@code LampType} associated with this holder.
+	 * @return the {@code LampType} of the lamp.
+	 */
 	public LampType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the experience points for the magic lamp.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The current experience amount.
+	 */
 	public long getExp()
 	{
 		return _exp;
 	}
 	
+	/**
+	 * Retrieves the current SP value.<br>
+	 * This value represents the soul points associated with the lamp.
+	 * @return The amount of SP as a {@code long}.
+	 */
 	public long getSp()
 	{
 		return _sp;
 	}
 	
+	/**
+	 * Retrieves the success chance for this lamp.<br>
+	 * The value is returned as a {@code double}.
+	 * @return the current chance value.
+	 */
 	public double getChance()
 	{
 		return _chance;

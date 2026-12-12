@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.mechanics.script;
 
 /**
+ * Types of quest dialogs that determine how a quest presents information.
  * @author Magik
  */
 public enum QuestDialogType
@@ -34,11 +35,19 @@ public enum QuestDialogType
 	
 	private final int _id;
 	
+	/**
+	 * Associates the given client id with this dialog type.
+	 * @param id The dialog type id.
+	 */
 	QuestDialogType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves the dialog type id.
+	 * @return The id as an {@code int}.
+	 */
 	public int getId()
 	{
 		return _id;

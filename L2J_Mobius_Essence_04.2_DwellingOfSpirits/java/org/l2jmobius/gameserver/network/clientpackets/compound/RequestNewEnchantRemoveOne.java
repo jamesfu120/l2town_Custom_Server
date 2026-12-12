@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneRemov
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneRemoveOK;
 
 /**
+ * Handles the client request to remove a single enchantment from an item.<br>
+ * This packet is sent when a player attempts to modify an existing enchantment.<br>
+ * It triggers the server-side logic to validate and process the removal.
  * @author UnAfraid
  */
 public class RequestNewEnchantRemoveOne extends ClientPacket

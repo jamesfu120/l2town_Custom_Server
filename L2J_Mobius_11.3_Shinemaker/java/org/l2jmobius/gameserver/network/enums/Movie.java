@@ -20,8 +20,12 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * This file contains all movies.
+ * This enumeration defines the collection of available movies.<br>
+ * It is used to identify and manage cinematic content within the game server.
  * @author St3eT, Mobius
  */
 public enum Movie
@@ -159,6 +163,12 @@ public enum Movie
 	private final int _clientId;
 	private final boolean _isEscapable;
 	
+	/**
+	 * Creates a new instance of the {@code Movie} enum.<br>
+	 * This constructor initializes the movie with its unique ID and escape status.
+	 * @param clientId The unique identifier for the movie.
+	 * @param isEscapable Determines if the player can exit the movie early.
+	 */
 	private Movie(int clientId, boolean isEscapable)
 	{
 		_clientId = clientId;
@@ -166,7 +176,9 @@ public enum Movie
 	}
 	
 	/**
-	 * @return the client id.
+	 * Retrieves the unique identifier for this movie.<br>
+	 * This value corresponds to the {@code clientId} assigned to the movie.
+	 * @return The integer ID of the movie.
 	 */
 	public int getClientId()
 	{
@@ -174,28 +186,31 @@ public enum Movie
 	}
 	
 	/**
-	 * @return {@code true} if movie can be escaped (skipped), {@code false} otherwise.
+	 * Checks if the movie can be skipped by the player.
+	 * @return {@code true} if the movie is escapable, {@code false} otherwise.
 	 */
 	public boolean isEscapable()
 	{
 		return _isEscapable;
 	}
 	
-	/**
-	 * Finds the {@code Movie} by its clientId
-	 * @param clientId the clientId
-	 * @return the {@code Movie} if it is found, {@code null} otherwise.
-	 */
-	public static Movie findByClientId(int clientId)
+	private static final Map<Integer, Movie> BY_CLIENT_ID = new HashMap<>(values().length);
+	static
 	{
 		for (Movie movie : values())
 		{
-			if (movie.getClientId() == clientId)
-			{
-				return movie;
-			}
+			BY_CLIENT_ID.put(movie.getClientId(), movie);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves a {@code Movie} based on its unique client identifier.<br>
+	 * This method searches the internal map for the matching ID.
+	 * @param clientId The unique integer ID of the movie to find.
+	 * @return The corresponding {@code Movie} object or {@code null} if not found.
+	 */
+	public static Movie findByClientId(int clientId)
+	{
+		return BY_CLIENT_ID.get(clientId);
 	}
 }

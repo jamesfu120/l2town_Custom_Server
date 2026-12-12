@@ -43,13 +43,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
- * Scheme Buffer NPC handler supporting scheme management and manual buff casting.<br>
- * Provides extra pages (Buffs/Dances/Songs/etc.) and auto-buff presets without exposing internal groups in the edit UI.
- * <ul>
- * <li>Creates, edits, deletes and casts player schemes.</li>
- * <li>Manually casts skills by category with pagination and target selection.</li>
- * <li>Applies class-based auto-buffs using MAGE_GROUP / FIGHTER_GROUP.</li>
- * </ul>
+ * This class handles the {@code SchemeBuffer} NPC functionality for managing and casting player schemes.<br>
+ * It allows players to create, edit, and delete schemes while providing manual skill casting by category.<br>
+ * The handler also supports applying class-based auto-buffs using predefined groups.
  * @Author Mobius, BazookaRpm
  */
 public class SchemeBuffer extends Npc
@@ -60,8 +56,9 @@ public class SchemeBuffer extends Npc
 	private static final int TYPES_PER_ROW = 4;
 	
 	/**
-	 * Creates a SchemeBuffer instance.
-	 * @param template
+	 * Creates a new {@code SchemeBuffer} instance using the provided template.<br>
+	 * This constructor initializes the handler with data from an {@code NpcTemplate}.
+	 * @param template The {@code NpcTemplate} used to initialize this object.
 	 */
 	public SchemeBuffer(NpcTemplate template)
 	{
@@ -69,9 +66,11 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Handles Scheme Buffer bypass commands.
-	 * @param player
-	 * @param commandValue
+	 * Processes bypass commands sent by the player.<br>
+	 * This method handles various actions such as creating, editing, and deleting schemes.<br>
+	 * It also manages manual buff casting and automated scheme execution.
+	 * @param player The {@code Player} who sent the command.
+	 * @param commandValue The string containing the command to execute.
 	 */
 	@Override
 	public void onBypassFeedback(Player player, String commandValue)
@@ -290,7 +289,8 @@ public class SchemeBuffer extends Npc
 					return;
 				}
 				
-				final Map<String, List<Integer>> schemes = SchemeBufferTable.getInstance().getPlayerSchemes(player.getObjectId());
+				final int playerId = player.getObjectId();
+				final Map<String, List<Integer>> schemes = SchemeBufferTable.getInstance().getPlayerSchemes(playerId);
 				if (schemes != null)
 				{
 					if (schemes.size() == SchemeBufferConfig.BUFFER_MAX_SCHEMES)
@@ -305,7 +305,7 @@ public class SchemeBuffer extends Npc
 					}
 				}
 				
-				SchemeBufferTable.getInstance().setScheme(player.getObjectId(), schemeName, new ArrayList<>());
+				SchemeBufferTable.getInstance().setScheme(playerId, schemeName, new ArrayList<>());
 				showGiveBuffsWindow(player);
 			}
 			catch (Exception e)
@@ -408,10 +408,11 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Returns the HTML path used by this NPC.
-	 * @param npcId
-	 * @param value
-	 * @return the HTML file path.
+	 * Constructs the file path for a specific NPC HTML page.<br>
+	 * It combines the {@code npcId} and {@code value} to build a unique filename.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value The page index or modifier for the HTML.
+	 * @return A {@code String} representing the full path to the .htm file.
 	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
@@ -420,20 +421,25 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Shows the main menu window.
-	 * @param player
+	 * Displays the main menu interface to the specified player.<br>
+	 * It sends an {@code NpcHtmlMessage} containing the correct HTML path.<br>
+	 * The message replaces the {@code %objectId%} placeholder with the actual ID.
+	 * @param player The {@code Player} who will view the menu.
 	 */
 	private void showMainMenu(Player player)
 	{
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, getHtmlPath(getId(), 0));
-		html.replace("%objectId%", getObjectId());
+		html.replace("%objectId%", objectId);
 		player.sendPacket(html);
 	}
 	
 	/**
-	 * Shows the scheme list and actions window.
-	 * @param player
+	 * Displays the buff schemes window to the player.<br>
+	 * It lists all defined schemes with their skill counts and costs.<br>
+	 * The window provides options to use, edit, or delete each scheme.
+	 * @param player The {@code Player} who will view the window.
 	 */
 	private void showGiveBuffsWindow(Player player)
 	{
@@ -444,7 +450,8 @@ public class SchemeBuffer extends Npc
 		final String COLOR_DELETE = "FF0000"; // red
 		
 		final StringBuilder sb = new StringBuilder(1024);
-		final Map<String, List<Integer>> schemes = SchemeBufferTable.getInstance().getPlayerSchemes(player.getObjectId());
+		final int objectId = getObjectId();
+		final Map<String, List<Integer>> schemes = SchemeBufferTable.getInstance().getPlayerSchemes(objectId);
 		
 		if ((schemes == null) || schemes.isEmpty())
 		{
@@ -455,8 +462,9 @@ public class SchemeBuffer extends Npc
 			for (Entry<String, List<Integer>> scheme : schemes.entrySet())
 			{
 				final String schemeName = scheme.getKey();
-				final int buffCount = scheme.getValue().size();
-				final int cost = getFee(scheme.getValue());
+				final List<Integer> schemeSkills = scheme.getValue();
+				final int buffCount = schemeSkills.size();
+				final int cost = getFee(schemeSkills);
 				
 				sb.append("<table width=270 cellpadding=1 cellspacing=0>").append("<tr>").append("<td width=70 align=left><font color=\"LEVEL\">").append(schemeName).append("</font>").append(" <font color=\"AAAAAA\">[").append(buffCount).append("]</font></td>")
 					
@@ -470,20 +478,22 @@ public class SchemeBuffer extends Npc
 			}
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, getHtmlPath(getId(), 1));
 		html.replace("%schemes%", sb.toString());
 		html.replace("%max_schemes%", SchemeBufferConfig.BUFFER_MAX_SCHEMES);
-		html.replace("%objectId%", getObjectId());
+		html.replace("%objectId%", objectId);
 		player.sendPacket(html);
 	}
 	
 	/**
-	 * Shows the scheme edit window for adding and removing skills.
-	 * @param player
-	 * @param groupType
-	 * @param schemeName
-	 * @param page
+	 * Opens the editing window for a specific player scheme.<br>
+	 * It sends an {@code NpcHtmlMessage} to the {@code Player}.<br>
+	 * The message contains the skill list and count based on the provided parameters.
+	 * @param player The {@code Player} who will view the window.
+	 * @param groupType The type of skills to display in the group.
+	 * @param schemeName The name of the specific scheme to edit.
+	 * @param page The current page number for the skill list.
 	 */
 	private void showEditSchemeWindow(Player player, String groupType, String schemeName, int page)
 	{
@@ -495,16 +505,19 @@ public class SchemeBuffer extends Npc
 		html.replace("%count%", (getCountOf(schemeSkills, false) + getCountOf(schemeSkills, true)) + " / " + player.getStat().getMaxBuffCount() + " buffs");
 		html.replace("%typesframe%", getTypesFrame(groupType, schemeName));
 		html.replace("%skilllistframe%", getGroupSkillList(player, groupType, schemeName, page));
-		html.replace("%objectId%", getObjectId());
+		final int objectId = getObjectId();
+		html.replace("%objectId%", objectId);
 		player.sendPacket(html);
 	}
 	
 	/**
-	 * Shows manual casting window by category with pagination and target selection.
-	 * @param player
-	 * @param category
-	 * @param pageValue
-	 * @param targetType
+	 * Displays the manual buff casting window for a specific category.<br>
+	 * It handles pagination and filters skills based on the target type.<br>
+	 * The method constructs an HTML message containing the skill list and buttons.
+	 * @param player The {@code Player} who will view the window.
+	 * @param category The name of the skill category to display.
+	 * @param pageValue The page number to show in the list.
+	 * @param targetType The type of target for the buffs, such as "me" or "pet".
 	 */
 	private void showManualWindow(Player player, String category, int pageValue, String targetType)
 	{
@@ -526,8 +539,9 @@ public class SchemeBuffer extends Npc
 			page = 1;
 		}
 		
-		skills = skills.subList((page - 1) * PAGE_LIMIT, Math.min(page * PAGE_LIMIT, skills.size()));
-		final StringBuilder sb = new StringBuilder(skills.size() * 220);
+		final int skillSize = skills.size();
+		skills = skills.subList((page - 1) * PAGE_LIMIT, Math.min(page * PAGE_LIMIT, skillSize));
+		final StringBuilder sb = new StringBuilder(skillSize * 220);
 		
 		// Category tabs removed (main menu already provides category navigation).
 		// Target selector
@@ -539,7 +553,8 @@ public class SchemeBuffer extends Npc
 		}
 		else
 		{
-			sb.append("<a action=\"bypass -h npc_").append(getObjectId()).append("_manual;").append(category).append(';').append(page).append(";me\">Me</a>");
+			final int objectId = getObjectId();
+			sb.append("<a action=\"bypass -h npc_").append(objectId).append("_manual;").append(category).append(';').append(page).append(";me\">Me</a>");
 		}
 		sb.append("</td>");
 		sb.append("<td width=135 align=center>");
@@ -549,7 +564,8 @@ public class SchemeBuffer extends Npc
 		}
 		else
 		{
-			sb.append("<a action=\"bypass -h npc_").append(getObjectId()).append("_manual;").append(category).append(';').append(page).append(";pet\">Pet</a>");
+			final int objectId = getObjectId();
+			sb.append("<a action=\"bypass -h npc_").append(objectId).append("_manual;").append(category).append(';').append(page).append(";pet\">Pet</a>");
 		}
 		sb.append("</td>");
 		sb.append("</tr></table><br1>");
@@ -589,7 +605,8 @@ public class SchemeBuffer extends Npc
 		sb.append("<table width=270 cellpadding=2 cellspacing=0><tr>");
 		if (page > 1)
 		{
-			sb.append("<td align=left width=70><a action=\"bypass -h npc_").append(getObjectId()).append("_manual;").append(category).append(';').append(page - 1).append(';').append(targetType).append("\">Previous</a></td>");
+			final int objectId = getObjectId();
+			sb.append("<td align=left width=70><a action=\"bypass -h npc_").append(objectId).append("_manual;").append(category).append(';').append(page - 1).append(';').append(targetType).append("\">Previous</a></td>");
 		}
 		else
 		{
@@ -600,7 +617,8 @@ public class SchemeBuffer extends Npc
 		
 		if (page < max)
 		{
-			sb.append("<td align=right width=70><a action=\"bypass -h npc_").append(getObjectId()).append("_manual;").append(category).append(';').append(page + 1).append(';').append(targetType).append("\">Next</a></td>");
+			final int objectId = getObjectId();
+			sb.append("<td align=right width=70><a action=\"bypass -h npc_").append(objectId).append("_manual;").append(category).append(';').append(page + 1).append(';').append(targetType).append("\">Next</a></td>");
 		}
 		else
 		{
@@ -610,18 +628,22 @@ public class SchemeBuffer extends Npc
 		sb.append("<img src=\"L2UI.SquareGray\" width=270 height=1><br1>");
 		sb.append("<center><a action=\"bypass -h npc_").append(getObjectId()).append("_menu\">Back</a></center>");
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, getHtmlPath(getId(), 3));
 		html.replace("%category%", category);
 		html.replace("%skills%", sb.toString());
-		html.replace("%objectId%", getObjectId());
+		html.replace("%objectId%", objectId);
 		player.sendPacket(html);
 	}
 	
 	/**
-	 * Applies auto-buff preset based on player class to player or pet.
-	 * @param player
-	 * @param targetType
+	 * Applies auto-buffs to the specified target type.<br>
+	 * It checks if the player has a valid pet for summon targets.<br>
+	 * The method identifies skills based on the player's class category.<br>
+	 * All available buffs are then applied to the player or their summons.
+	 * @param player The {@code Player} receiving the buff effects.
+	 * @param targetType The type of target to apply buffs to, such as "pet".
 	 */
 	private void applyAutoBuff(Player player, String targetType)
 	{
@@ -663,12 +685,14 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Builds paginated skill list for scheme edit window.
-	 * @param player
-	 * @param groupType
-	 * @param schemeName
-	 * @param pageValue
-	 * @return the HTML fragment.
+	 * Generates the HTML content for a list of skills based on the group type and scheme.<br>
+	 * It handles pagination and checks if each skill is currently selected in the player's scheme.<br>
+	 * The method returns an empty message if no skills are found in the specified group.
+	 * @param player The {@code Player} object who is requesting the list.
+	 * @param groupType The type of skill group to display.
+	 * @param schemeName The name of the specific scheme being edited.
+	 * @param pageValue The page number to retrieve from the results.
+	 * @return A {@code String} containing the formatted HTML for the skill list.
 	 */
 	private String getGroupSkillList(Player player, String groupType, String schemeName, int pageValue)
 	{
@@ -678,7 +702,8 @@ public class SchemeBuffer extends Npc
 			return "<center><font color=\"LEVEL\">That group doesn't contain any skills.</font></center>";
 		}
 		
-		final int max = HtmlUtil.countPageNumber(skills.size(), PAGE_LIMIT);
+		final int skillSize = skills.size();
+		final int max = HtmlUtil.countPageNumber(skillSize, PAGE_LIMIT);
 		int page = pageValue;
 		if (page > max)
 		{
@@ -689,10 +714,10 @@ public class SchemeBuffer extends Npc
 			page = 1;
 		}
 		
-		skills = skills.subList((page - 1) * PAGE_LIMIT, Math.min(page * PAGE_LIMIT, skills.size()));
+		skills = skills.subList((page - 1) * PAGE_LIMIT, Math.min(page * PAGE_LIMIT, skillSize));
 		final List<Integer> schemeSkills = SchemeBufferTable.getInstance().getScheme(player.getObjectId(), schemeName);
 		
-		final StringBuilder sb = new StringBuilder(skills.size() * 220);
+		final StringBuilder sb = new StringBuilder(skillSize * 220);
 		
 		for (int skillId : skills)
 		{
@@ -754,10 +779,11 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Builds the category selector frame for scheme editing.
-	 * @param groupType
-	 * @param schemeName
-	 * @return the HTML fragment.
+	 * Generates an HTML table of skill types for the scheme editor.<br>
+	 * It creates links to different schemes based on the provided group and name.
+	 * @param groupType The type of group currently being edited.
+	 * @param schemeName The name of the specific scheme being viewed.
+	 * @return A {@code String} containing the HTML table markup.
 	 */
 	private static String getTypesFrame(String groupType, String schemeName)
 	{
@@ -799,9 +825,11 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Computes the total fee for a skill list.
-	 * @param list
-	 * @return the fee.
+	 * Calculates the total cost for a list of skills.<br>
+	 * It checks if a static cost is configured in {@code SchemeBufferConfig}.<br>
+	 * If no static cost exists, it sums the prices from {@code SchemeBufferTable}.
+	 * @param list The list of skill IDs to calculate the fee for.
+	 * @return The total calculated fee as an {@code int}.
 	 */
 	private static int getFee(List<Integer> list)
 	{
@@ -823,10 +851,11 @@ public class SchemeBuffer extends Npc
 	}
 	
 	/**
-	 * Counts skills in a list as dances/songs or non-dances.
-	 * @param skills
-	 * @param dances
-	 * @return the count.
+	 * Calculates the number of skills that match a specific type.<br>
+	 * It checks if each skill in the list is a dance based on the {@code dances} flag.
+	 * @param skills The list of skill IDs to check.
+	 * @param dances A boolean indicating whether to count dance skills as {@code true} or non-dance skills as {@code false}.
+	 * @return The total count of matching skills.
 	 */
 	private static int getCountOf(List<Integer> skills, boolean dances)
 	{

@@ -20,7 +20,6 @@
  */
 package quests.Q00376_ExplorationOfTheGiantsCavePart1;
 
-import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -28,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Exploration of the Giants' Cave Part 1 (376)
+ */
 public class Q00376_ExplorationOfTheGiantsCavePart1 extends Quest
 {
 	// NPCs
@@ -91,6 +93,11 @@ public class Q00376_ExplorationOfTheGiantsCavePart1 extends Quest
 		{
 			case "31147-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 51))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.set("condBook", "1");
 				giveItems(player, DICTIONARY_BASIC, 1);
@@ -103,11 +110,21 @@ public class Q00376_ExplorationOfTheGiantsCavePart1 extends Quest
 			}
 			case "31147-09.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
 			case "30182-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, MYSTERIOUS_BOOK))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, MYSTERIOUS_BOOK, -1);
 				giveItems(player, DICTIONARY_INTERMEDIATE, 1);
@@ -164,40 +181,27 @@ public class Q00376_ExplorationOfTheGiantsCavePart1 extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		// Drop parchment to anyone
-		Player partyMember = getRandomPartyMemberState(player, State.STARTED);
+		// Drop the mysterious book and parchment to a random party member.
+		final Player partyMember = getRandomPartyMemberState(player, State.STARTED);
 		if (partyMember == null)
 		{
 			return;
 		}
 		
-		QuestState st = partyMember.getQuestState(getName());
+		final QuestState st = partyMember.getQuestState(getName());
 		if (st == null)
 		{
 			return;
 		}
 		
-		giveItemRandomly(partyMember, npc, PARCHMENT, 1, 0, 0.2, true);
-		
-		// Drop mysterious book to person who still need it
-		partyMember = getRandomPartyMember(player, "condBook", "1");
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		st = partyMember.getQuestState(getName());
-		if (st == null)
-		{
-			return;
-		}
-		
-		if (Rnd.get(100d) < 0.1)
+		if ("1".equals(st.get("condBook")) && (getRandom(1000) < 9))
 		{
 			giveItems(partyMember, MYSTERIOUS_BOOK, 1);
 			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			st.unset("condBook");
 		}
+		
+		giveItemRandomly(partyMember, npc, PARCHMENT, 1, 0, 0.12, true);
 	}
 	
 	private static String checkItems(Player player, QuestState st)

@@ -21118,7 +21118,7 @@ public class SystemMessageId
 		for (int i = _localisations.length; i-- > 0;)
 		{
 			sml = _localisations[i];
-			if (sml.getLanguage().hashCode() == lang.hashCode())
+			if (sml.getLanguage().equals(lang))
 			{
 				return sml;
 			}

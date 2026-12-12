@@ -1,25 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10286_ReunionWithSirra;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -32,7 +36,7 @@ import quests.Q10285_MeetingSirra.Q10285_MeetingSirra;
 
 /**
  * Reunion with Sirra (10286)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q10286_ReunionWithSirra extends Quest
 {
@@ -44,9 +48,6 @@ public class Q10286_ReunionWithSirra extends Quest
 	
 	// Item
 	private static final int BLACK_FROZEN_CORE = 15470;
-	
-	// Misc
-	private static final int MIN_LEVEL = 82;
 	
 	// Location
 	private static final Location EXIT_LOC = new Location(113793, -109342, -845, 0);
@@ -73,9 +74,12 @@ public class Q10286_ReunionWithSirra extends Quest
 		{
 			case "32020-02.htm":
 			{
-				qs.startQuest();
-				qs.setMemoState(1);
-				htmltext = event;
+				if (qs.isCreated() && canStart(player))
+				{
+					qs.startQuest();
+					qs.setMemoState(1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "32020-03.html":
@@ -91,7 +95,7 @@ public class Q10286_ReunionWithSirra extends Quest
 			}
 			case "32760-05.html":
 			{
-				if (qs.isMemoState(1))
+				if (qs.isMemoState(1) && (qs.getInt("ex") == 0))
 				{
 					final Npc sirra = addSpawn(SIRRA, -23905, -8790, -5384, 56238, false, 0, false, npc.getInstanceId());
 					sirra.broadcastPacket(new NpcSay(sirra.getObjectId(), ChatType.NPC_GENERAL, sirra.getId(), NpcStringId.YOU_ADVANCED_BRAVELY_BUT_GOT_SUCH_A_TINY_RESULT_HOHOHO));
@@ -107,9 +111,12 @@ public class Q10286_ReunionWithSirra extends Quest
 				{
 					qs.unset("ex");
 					qs.setMemoState(2);
-					final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-					world.removeAllowed(player);
-					player.setInstanceId(0);
+					final Instance world = InstanceManager.getInstance().getPlayerInstance(player, true);
+					if (world != null)
+					{
+						world.finishInstance(0);
+					}
+					
 					htmltext = event;
 				}
 				break;
@@ -120,7 +127,7 @@ public class Q10286_ReunionWithSirra extends Quest
 				{
 					qs.setCond(5, true);
 					player.teleToLocation(EXIT_LOC, 0);
-					htmltext = event; // TODO: missing "jinia_npc_q10286_10.htm"
+					htmltext = event;
 				}
 				break;
 			}
@@ -148,8 +155,8 @@ public class Q10286_ReunionWithSirra extends Quest
 				}
 				break;
 			}
-			case "32781-02.html":
 			case "32781-03.html":
+			case "32781-04.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -165,13 +172,14 @@ public class Q10286_ReunionWithSirra extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		QuestState qs = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(player);
 		switch (qs.getState())
 		{
 			case State.COMPLETED:
 			{
-				if (npc.getId() == RAFFORTY)
+				if (npcId == RAFFORTY)
 				{
 					htmltext = "32020-05.html";
 				}
@@ -179,22 +187,21 @@ public class Q10286_ReunionWithSirra extends Quest
 			}
 			case State.CREATED:
 			{
-				if (npc.getId() == RAFFORTY)
+				if (npcId == RAFFORTY)
 				{
-					qs = player.getQuestState(Q10285_MeetingSirra.class.getSimpleName());
-					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "32020-01.htm" : "32020-04.htm";
+					htmltext = canStart(player) ? "32020-01.htm" : "32020-04.htm";
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (npc.getId())
+				switch (npcId)
 				{
 					case RAFFORTY:
 					{
 						if (qs.isMemoState(1))
 						{
-							htmltext = (player.getLevel() >= MIN_LEVEL) ? "32020-06.html" : "32020-08.html";
+							htmltext = "32020-06.html";
 						}
 						else if (qs.isMemoState(2))
 						{
@@ -245,7 +252,11 @@ public class Q10286_ReunionWithSirra extends Quest
 					}
 					case JINIA2:
 					{
-						if (qs.isMemoState(10))
+						if (qs.isMemoState(2))
+						{
+							htmltext = "32781-02.html";
+						}
+						else if (qs.isMemoState(10))
 						{
 							addExpAndSp(player, 2152200, 181070);
 							qs.exitQuest(false, true);
@@ -259,5 +270,11 @@ public class Q10286_ReunionWithSirra extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q10285_MeetingSirra.class.getSimpleName());
+		return (player.getLevel() >= 82) && (previous != null) && previous.isCompleted();
 	}
 }

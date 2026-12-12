@@ -20,6 +20,9 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
+/**
+ * Reply types for brand product interactions in the network protocol.
+ */
 public enum ExBrProductReplyType
 {
 	SUCCESS(1),
@@ -40,11 +43,19 @@ public enum ExBrProductReplyType
 	
 	private final int _id;
 	
+	/**
+	 * Assigns the network identifier to this reply type.
+	 * @param id unique integer identifier for the reply type
+	 */
 	ExBrProductReplyType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Returns the network identifier of this reply type.
+	 * @return the {@code int} identifier
+	 */
 	public int getId()
 	{
 		return _id;

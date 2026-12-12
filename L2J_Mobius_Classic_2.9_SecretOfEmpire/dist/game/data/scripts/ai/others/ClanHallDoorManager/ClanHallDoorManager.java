@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.residences.ClanHall;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Clan Hall Door Manager AI.
+ * Manages the artificial intelligence for doors within a {@code ClanHall}.<br>
+ * This class handles how NPCs interact with and operate clan hall entrances.
  * @author St3eT
  */
 public class ClanHallDoorManager extends Script
@@ -48,6 +49,10 @@ public class ClanHallDoorManager extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code ClanHallDoorManager} script.<br>
+	 * Registers the required NPCs and talk IDs for door management.
+	 */
 	private ClanHallDoorManager()
 	{
 		addStartNpc(DOOR_MANAGERS);
@@ -55,6 +60,15 @@ public class ClanHallDoorManager extends Script
 		addFirstTalkId(DOOR_MANAGERS);
 	}
 	
+	/**
+	 * Handles specific events for the clan hall door manager.<br>
+	 * This method processes actions like indexing or managing doors.<br>
+	 * It returns the path to an HTML file based on the action performed.
+	 * @param event The event string containing the action to perform.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param player The {@code Player} entity interacting with the NPC.
+	 * @return A {@code String} representing the HTML file path or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -91,6 +105,14 @@ public class ClanHallDoorManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial dialogue when a player speaks to a door manager.<br>
+	 * It determines which HTML template to display based on the player's clan ownership.<br>
+	 * The method returns the formatted HTML text for the NPC to speak.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return The resulting HTML string to be displayed in the chat window.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -115,12 +137,24 @@ public class ClanHallDoorManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the {@code Player} belongs to the clan that owns the hall associated with the {@code Npc}.<br>
+	 * It verifies that the {@code ClanHall} exists and matches the player's clan ID.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} representing the door manager.
+	 * @return {@code true} if the player belongs to the owning clan, {@code false} otherwise.
+	 */
 	private boolean isOwningClan(Player player, Npc npc)
 	{
 		final ClanHall clanHall = npc.getClanHall();
 		return ((clanHall != null) && (clanHall.getOwnerId() == player.getClanId()) && (player.getClanId() != 0));
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClanHallDoorManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanHallDoorManager();

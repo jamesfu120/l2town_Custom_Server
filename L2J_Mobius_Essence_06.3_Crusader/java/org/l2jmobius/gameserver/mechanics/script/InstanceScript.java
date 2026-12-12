@@ -37,14 +37,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Abstract base class for instance zone management and player entry handling.<br>
- * Provides core functionality for creating, entering and managing dungeon instances.
- * <ul>
- * <li>Multi-template instance support with flexible configuration.</li>
- * <li>Group-based entry validation and condition checking.</li>
- * <li>Screen message broadcasting and player communication.</li>
- * <li>Instance lifecycle management with teleportation handling.</li>
- * </ul>
+ * Abstract base for instance-zone creation, entry and lifecycle handling.
  * @author FallenAngel, Mobius
  */
 public abstract class InstanceScript extends Script
@@ -53,10 +46,9 @@ public abstract class InstanceScript extends Script
 	private final Set<Integer> _templateIds = new HashSet<>();
 	
 	/**
-	 * Creates an abstract instance handler for specified template identifiers.<br>
-	 * Validates that at least one template ID is provided during initialization.
-	 * @param templateIds the instance template identifiers to handle
-	 * @throws IllegalStateException if no template IDs are provided
+	 * Creates an instance script bound to the given template ids.
+	 * @param templateIds The instance template ids to manage.
+	 * @throws IllegalStateException If no template ids are provided.
 	 */
 	protected InstanceScript(int... templateIds)
 	{
@@ -72,8 +64,8 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Returns the set of template identifiers managed by this instance handler.
-	 * @return immutable set of template IDs
+	 * Retrieves the set of managed template ids.
+	 * @return A {@code Set} of managed template ids.
 	 */
 	public Set<Integer> getTemplateId()
 	{
@@ -81,9 +73,9 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Checks if the specified instance is managed by this handler.
-	 * @param instance the instance to check
-	 * @return true if this handler manages the instance template
+	 * Determines whether the instance is managed by this script.
+	 * @param instance The instance to test.
+	 * @return {@code true} if non-null and its template id is managed, {@code false} otherwise.
 	 */
 	public boolean isInInstance(Instance instance)
 	{
@@ -91,9 +83,9 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Retrieves the active instance world associated with the specified player.
-	 * @param player the player to get instance world for
-	 * @return active instance if found, otherwise null
+	 * Retrieves the active instance for the player.
+	 * @param player The player to query.
+	 * @return The active instance, or {@code null} if none.
 	 */
 	public Instance getPlayerInstance(Player player)
 	{
@@ -101,12 +93,12 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Broadcasts an on-screen message to all players inside the instance.
-	 * @param instance the instance to broadcast to
-	 * @param npcStringId the NPC string identifier to display
-	 * @param position the screen position for the message
-	 * @param timeInMilliseconds the display duration in milliseconds
-	 * @param parameters values to replace NPC string parameters
+	 * Broadcasts an on-screen message to all players in the instance.
+	 * @param instance The target instance.
+	 * @param npcStringId The message string id.
+	 * @param position The screen position.
+	 * @param timeInMilliseconds The display duration in milliseconds.
+	 * @param parameters The message placeholder values.
 	 */
 	public void showOnScreenMsg(Instance instance, NpcStringId npcStringId, int position, int timeInMilliseconds, String... parameters)
 	{
@@ -114,14 +106,13 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Broadcasts an on-screen message with optional visual effects to all players.<br>
-	 * Provides enhanced visual feedback with configurable effect display.
-	 * @param instance the instance to broadcast to
-	 * @param npcStringId the NPC string identifier to display
-	 * @param position the screen position for the message
-	 * @param timeInMilliseconds the display duration in milliseconds
-	 * @param showVisualEffect whether to show visual effects with the message
-	 * @param parameters values to replace NPC string parameters
+	 * Broadcasts an on-screen message, optionally with a visual effect, to all players in the instance.
+	 * @param instance The target instance.
+	 * @param npcStringId The message string id.
+	 * @param position The screen position.
+	 * @param timeInMilliseconds The display duration in milliseconds.
+	 * @param showVisualEffect {@code true} to show a visual effect.
+	 * @param parameters The message placeholder values.
 	 */
 	public void showOnScreenMsg(Instance instance, NpcStringId npcStringId, int position, int timeInMilliseconds, boolean showVisualEffect, String... parameters)
 	{
@@ -129,11 +120,10 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Handles player entry into instance world through NPC interaction.<br>
-	 * Creates new instance if needed or enters existing one with full validation.
-	 * @param player the player requesting entry
-	 * @param npc the NPC handling the entry request
-	 * @param templateId the instance template identifier
+	 * Validates entry conditions and moves the player group into a new or existing instance.
+	 * @param player The player attempting entry.
+	 * @param npc The npc triggering entry.
+	 * @param templateId The instance template id.
 	 */
 	protected void enterInstance(Player player, Npc npc, int templateId)
 	{
@@ -176,7 +166,8 @@ public abstract class InstanceScript extends Script
 			}
 			
 			// Check if maximum world count limit is exceeded.
-			if ((instanceTemplate.getMaxWorlds() != -1 /* unlimited instances */) && (instanceManager.getWorldCount(templateId) >= instanceTemplate.getMaxWorlds()))
+			final int maxWorlds = instanceTemplate.getMaxWorlds();
+			if ((maxWorlds != -1 /* unlimited instances */) && (instanceManager.getWorldCount(templateId) >= maxWorlds))
 			{
 				player.sendPacket(SystemMessageId.THE_NUMBER_OF_INSTANCE_ZONES_THAT_CAN_BE_CREATED_HAS_BEEN_EXCEEDED_PLEASE_TRY_AGAIN_LATER);
 				return;
@@ -199,6 +190,9 @@ public abstract class InstanceScript extends Script
 				}
 			}
 			
+			// Apply condition success effects, so entry fees are taken before anyone is moved inside.
+			instanceTemplate.applyConditionEffects(group);
+			
 			// Create new instance for enter player group.
 			instance = instanceManager.createInstance(instanceTemplate, player);
 			
@@ -209,9 +203,6 @@ public abstract class InstanceScript extends Script
 				onEnter(member, instance, true);
 			}
 			
-			// Apply condition success effects.
-			instanceTemplate.applyConditionEffects(group);
-			
 			// Set re-enter for instances with re-enter on start.
 			if (instance.getReenterType() == InstanceReenterType.ON_ENTER)
 			{
@@ -221,11 +212,10 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Called when a player enters the instance through NPC interaction.<br>
-	 * Default implementation handles player teleportation to instance entrance.
-	 * @param player the player entering the instance
-	 * @param instance the instance world being entered
-	 * @param isFirstEntry true if this is the player's first time entering
+	 * Handles a player entering the instance.
+	 * @param player The entering player.
+	 * @param instance The entered instance.
+	 * @param isFirstEntry {@code true} on first entry.
 	 */
 	protected void onEnter(Player player, Instance instance, boolean isFirstEntry)
 	{
@@ -233,10 +223,9 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Teleports a player into the instance using configured entrance location.<br>
-	 * Uses XML teleport data from instance template configuration.
-	 * @param player the player to teleport
-	 * @param instance the destination instance
+	 * Teleports the player to the instance enter location, logging a warning if absent.
+	 * @param player The player to teleport.
+	 * @param instance The destination instance.
 	 */
 	protected void teleportPlayerIn(Player player, Instance instance)
 	{
@@ -252,10 +241,9 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Teleports a player out of the instance world using standard ejection.<br>
-	 * Handles cleanup and removal from instance player list.
-	 * @param player the player to remove from instance
-	 * @param instance the instance to eject the player from
+	 * Ejects the player from the instance.
+	 * @param player The player to eject.
+	 * @param instance The instance to leave.
 	 */
 	protected void teleportPlayerOut(Player player, Instance instance)
 	{
@@ -263,8 +251,8 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Sets the player's current instance to finished state with default timing.
-	 * @param player the player whose instance should be finished
+	 * Finishes the instance the player is in.
+	 * @param player The player whose instance is finished.
 	 */
 	protected void finishInstance(Player player)
 	{
@@ -276,10 +264,9 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Sets the player's current instance to finished state with custom delay.<br>
-	 * Allows specific control over instance cleanup timing.
-	 * @param player the player whose instance should be finished
-	 * @param delayInMinutes the delay before instance cleanup in minutes
+	 * Finishes the instance the player is in after a delay.
+	 * @param player The player whose instance is finished.
+	 * @param delayInMinutes The minutes to wait before finishing.
 	 */
 	protected void finishInstance(Player player, int delayInMinutes)
 	{
@@ -291,12 +278,11 @@ public abstract class InstanceScript extends Script
 	}
 	
 	/**
-	 * Validates additional instance-specific conditions for player group entry.<br>
-	 * Called after XML template conditions are validated successfully.
-	 * @param group the group of players requesting entry
-	 * @param npc the NPC handling the entry request
-	 * @param template the template for the instance being created
-	 * @return true if additional conditions are met
+	 * Validates whether the group may enter the instance.
+	 * @param group The players attempting entry.
+	 * @param npc The npc triggering entry.
+	 * @param template The instance template.
+	 * @return {@code true} if conditions are met, {@code false} otherwise.
 	 */
 	protected boolean validateConditions(List<Player> group, Npc npc, InstanceTemplate template)
 	{

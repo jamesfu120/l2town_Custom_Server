@@ -28,15 +28,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.network.serverpackets.RadarControl;
-import org.l2jmobius.gameserver.util.ArrayUtil;
 
 import quests.Q00239_WontYouJoinUs.Q00239_WontYouJoinUs;
 import quests.Q00308_ReedFieldMaintenance.Q00308_ReedFieldMaintenance;
 
 /**
  * For A Good Cause (309)
- * @author nonom, Zoey76, Joxit
+ * @author nonom, Zoey76, Joxit, Mobius
  * @version 2011/09/30 based on official server Naia
  */
 public class Q00309_ForAGoodCause extends Quest
@@ -104,18 +102,220 @@ public class Q00309_ForAGoodCause extends Quest
 		addKillId(MUCROKIANS.keySet());
 	}
 	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "pro_agitator_q0309_03.htm":
+			case "pro_agitator_q0309_05.htm":
+			case "pro_agitator_q0309_06.htm":
+			case "pro_agitator_q0309_08.html":
+			case "pro_agitator_q0309_07.html":
+			{
+				final QuestState qs308 = player.getQuestState(Q00308_ReedFieldMaintenance.class.getSimpleName());
+				if (!qs.isCreated() || ((qs308 != null) && qs308.isCompleted()))
+				{
+					break;
+				}
+				
+				// The level is checked on the reply, not on the first talk.
+				if (player.getLevel() < MIN_LEVEL)
+				{
+					htmltext = "pro_agitator_q0309_04.html";
+					break;
+				}
+				
+				if (event.equals("pro_agitator_q0309_08.html"))
+				{
+					qs.startQuest();
+				}
+				
+				htmltext = event;
+				break;
+			}
+			case "pro_agitator_q0309_10.html":
+			case "pro_agitator_q0309_13.html":
+			{
+				if (qs.isCond(1))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "pro_agitator_q0309_22.html":
+			{
+				if (qs.isCond(1) && hasAnyHide(player) && !hasCompletedPurificationQuest(player))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "pro_agitator_q0309_14.html":
+			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				// Retail ends the task on the spot when there is nothing left to hand in.
+				if (!hasAnyHide(player))
+				{
+					qs.exitQuest(true, true);
+					htmltext = "pro_agitator_q0309_16.html";
+					break;
+				}
+				
+				htmltext = event;
+				break;
+			}
+			case "claimreward":
+			{
+				if (qs.isCond(1) && hasAnyHide(player))
+				{
+					htmltext = hasCompletedPurificationQuest(player) ? "pro_agitator_q0309_23.html" : "pro_agitator_q0309_12.html";
+				}
+				break;
+			}
+			case "100":
+			{
+				htmltext = onPieceExchangeRequest(player, qs, 100, true);
+				break;
+			}
+			case "120":
+			{
+				htmltext = onPieceExchangeRequest(player, qs, 120, false);
+				break;
+			}
+			case "192":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_EARRINGS_70, 192, true);
+				break;
+			}
+			case "230":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_EARRINGS_70, 230, false);
+				break;
+			}
+			case "256":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_NECKLACE_70, 256, true);
+				break;
+			}
+			case "308":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_NECKLACE_70, 308, false);
+				break;
+			}
+			case "128":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_RING_70, 128, true);
+				break;
+			}
+			case "154":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_RING_70, 154, false);
+				break;
+			}
+			case "206":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_SIGIL_60, 206, true);
+				break;
+			}
+			case "248":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_SIGIL_60, 248, false);
+				break;
+			}
+			case "180":
+			{
+				htmltext = onItemExchangeRequest(player, qs, getRandomEntry(MOIRAI_RECIPES), 180, true);
+				break;
+			}
+			case "216":
+			{
+				htmltext = onItemExchangeRequest(player, qs, getRandomEntry(MOIRAI_RECIPES), 216, false);
+				break;
+			}
+			case "pro_agitator_q0309_16.html":
+			{
+				if (qs.isCond(1))
+				{
+					qs.exitQuest(true, true);
+					htmltext = event;
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		if (getQuestState(talker, true).isStarted())
+		{
+			return hasAnyHide(talker) ? "pro_agitator_q0309_10.html" : "pro_agitator_q0309_09.html";
+		}
+		
+		final QuestState qs308 = talker.getQuestState(Q00308_ReedFieldMaintenance.class.getSimpleName());
+		if ((qs308 != null) && qs308.isStarted())
+		{
+			return "pro_agitator_q0309_02.html";
+		}
+		
+		return "pro_agitator_q0309_01.htm";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final Player partyMember = getRandomPartyMember(killer, 1);
+		if (partyMember == null)
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		if (getRandom(1000) < MUCROKIANS.get(npcId))
+		{
+			giveItems(partyMember, (npcId == CORRUPTED_MUCROKIAN) ? FALLEN_MUCROKIAN_HIDE : MUCROKIAN_HIDE, 1);
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+	}
+	
+	private static boolean hasAnyHide(Player player)
+	{
+		return hasQuestItems(player, MUCROKIAN_HIDE) || hasQuestItems(player, FALLEN_MUCROKIAN_HIDE);
+	}
+	
+	private static boolean hasCompletedPurificationQuest(Player player)
+	{
+		final QuestState qs = player.getQuestState(Q00239_WontYouJoinUs.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
+	}
+	
 	private boolean canGiveItem(Player player, int quanty)
 	{
-		final long mucrokian = getQuestItemsCount(player, MUCROKIAN_HIDE);
 		final long fallen = getQuestItemsCount(player, FALLEN_MUCROKIAN_HIDE);
+		if (fallen >= (quanty / 2))
+		{
+			takeItems(player, FALLEN_MUCROKIAN_HIDE, (quanty / 2));
+			return true;
+		}
+		
+		final long mucrokian = getQuestItemsCount(player, MUCROKIAN_HIDE);
 		if (fallen > 0)
 		{
-			if (fallen >= (quanty / 2))
-			{
-				takeItems(player, FALLEN_MUCROKIAN_HIDE, (quanty / 2));
-				return true;
-			}
-			else if (mucrokian >= (quanty - (fallen * 2)))
+			if (mucrokian >= (quanty - (fallen * 2)))
 			{
 				takeItems(player, FALLEN_MUCROKIAN_HIDE, fallen);
 				takeItems(player, MUCROKIAN_HIDE, (quanty - (fallen * 2)));
@@ -131,157 +331,47 @@ public class Q00309_ForAGoodCause extends Quest
 		return false;
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	private String onItemExchangeRequest(Player player, QuestState qs, int item, int quanty, boolean afterPurificationQuest)
 	{
-		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		if (!canExchange(player, qs, afterPurificationQuest))
 		{
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (!canGiveItem(player, quanty))
 		{
-			case "32647-02.htm":
-			case "32647-03.htm":
-			case "32647-04.htm":
-			case "32647-08.html":
-			case "32647-10.html":
-			case "32647-12.html":
-			case "32647-13.html":
-			{
-				htmltext = event;
-				break;
-			}
-			case "32647-05.html":
-			{
-				qs.startQuest();
-				player.sendPacket(new RadarControl(0, 2, 77325, 205773, -3432));
-				htmltext = event;
-				break;
-			}
-			case "claimreward":
-			{
-				final QuestState q239 = player.getQuestState(Q00239_WontYouJoinUs.class.getSimpleName());
-				htmltext = ((q239 != null) && q239.isCompleted()) ? "32647-11.html" : "32647-09.html";
-				break;
-			}
-			case "100":
-			case "120":
-			{
-				htmltext = onItemExchangeRequest(player, MOIRAI_PIECES[getRandom(MOIRAI_PIECES.length - 1)], Integer.parseInt(event));
-				break;
-			}
-			case "192":
-			case "230":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_EARRINGS_70, Integer.parseInt(event));
-				break;
-			}
-			case "256":
-			case "308":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_NECKLACE_70, Integer.parseInt(event));
-				break;
-			}
-			case "128":
-			case "154":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_RING_70, Integer.parseInt(event));
-				break;
-			}
-			case "206":
-			case "246":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_SIGIL_60, Integer.parseInt(event));
-				break;
-			}
-			case "180":
-			case "216":
-			{
-				htmltext = onItemExchangeRequest(player, MOIRAI_RECIPES[getRandom(MOIRAI_RECIPES.length - 1)], Integer.parseInt(event));
-				break;
-			}
-			case "32647-14.html":
-			case "32647-07.html":
-			{
-				qs.exitQuest(true, true);
-				htmltext = event;
-				break;
-			}
+			return "pro_agitator_q0309_21.html";
 		}
 		
-		return htmltext;
+		giveItems(player, item, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
+		return "pro_agitator_q0309_24.html";
 	}
 	
-	private String onItemExchangeRequest(Player player, int item, int quanty)
+	private String onPieceExchangeRequest(Player player, QuestState qs, int quanty, boolean afterPurificationQuest)
 	{
-		String htmltext;
-		if (canGiveItem(player, quanty))
+		if (!canExchange(player, qs, afterPurificationQuest))
 		{
-			if (ArrayUtil.contains(MOIRAI_PIECES, item))
-			{
-				giveItems(player, item, getRandom(1, 4));
-			}
-			else
-			{
-				giveItems(player, item, 1);
-			}
-			
-			playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
-			htmltext = "32646-16.htm";
-		}
-		else
-		{
-			htmltext = "32646-15.htm";
+			return null;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(killer, 1);
-		if (partyMember != null)
+		if (!canGiveItem(player, quanty))
 		{
-			if (getRandom(1000) < MUCROKIANS.get(npc.getId()))
-			{
-				if (npc.getId() == CORRUPTED_MUCROKIAN)
-				{
-					giveItems(partyMember, FALLEN_MUCROKIAN_HIDE, 1);
-					rewardItems(partyMember, FALLEN_MUCROKIAN_HIDE, 1);
-				}
-				else
-				{
-					giveItems(partyMember, MUCROKIAN_HIDE, 1);
-				}
-				
-				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player talker)
-	{
-		String htmltext;
-		final QuestState qs = getQuestState(talker, true);
-		final QuestState qs308 = talker.getQuestState(Q00308_ReedFieldMaintenance.class.getSimpleName());
-		if ((qs308 != null) && qs308.isStarted())
-		{
-			htmltext = "32647-17.html";
-		}
-		else if (qs.isStarted())
-		{
-			htmltext = (hasQuestItems(talker, MUCROKIAN_HIDE) || hasQuestItems(talker, FALLEN_MUCROKIAN_HIDE)) ? "32647-08.html" : "32647-06.html";
-		}
-		else
-		{
-			htmltext = (talker.getLevel() >= MIN_LEVEL) ? "32647-01.htm" : "32647-00.html";
+			return "pro_agitator_q0309_21.html";
 		}
 		
-		return htmltext;
+		// Retail rolls the piece anew for each of the five items it hands over.
+		for (int i = 0; i < 5; i++)
+		{
+			giveItems(player, getRandomEntry(MOIRAI_PIECES), 1);
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
+		return "pro_agitator_q0309_24.html";
+	}
+	
+	private static boolean canExchange(Player player, QuestState qs, boolean afterPurificationQuest)
+	{
+		return qs.isCond(1) && hasAnyHide(player) && (afterPurificationQuest == hasCompletedPurificationQuest(player));
 	}
 }

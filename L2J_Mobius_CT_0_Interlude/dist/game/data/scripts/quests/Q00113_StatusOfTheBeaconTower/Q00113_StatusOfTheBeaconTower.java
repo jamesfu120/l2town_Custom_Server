@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Status of the Beacon Tower (113)
+ */
 public class Q00113_StatusOfTheBeaconTower extends Quest
 {
 	// NPCs
@@ -53,15 +56,21 @@ public class Q00113_StatusOfTheBeaconTower extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31979-02.htm"))
+		if (event.equals("31979-02.htm") && st.isCreated() && (player.getLevel() >= 40))
 		{
 			st.startQuest();
 			giveItems(player, BOX, 1);
 		}
-		else if (event.equals("32016-02.htm"))
+		else if (event.equals("32016-02.htm") && hasQuestItems(player, BOX))
 		{
-			takeItems(player, BOX, 1);
+			if (!st.isCond(1))
+			{
+				return htmltext;
+			}
+			
+			takeItems(player, BOX, -1);
 			giveAdena(player, 21578, true);
+			addExpAndSp(player, 76665, 5333);
 			st.exitQuest(false, true);
 		}
 		

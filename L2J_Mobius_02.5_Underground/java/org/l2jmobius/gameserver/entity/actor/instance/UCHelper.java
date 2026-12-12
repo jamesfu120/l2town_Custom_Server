@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 
+/**
+ * This class provides utility methods for handling {@code UCHelper} specific logic.<br>
+ * It serves as a helper class to simplify common operations within the game world.
+ */
 public class UCHelper extends Folk
 {
 	private static final Location[][] LOCATIONS =
@@ -53,11 +57,23 @@ public class UCHelper extends Folk
 		}
 	};
 	
+	/**
+	 * Creates a new instance of {@code UCHelper}.<br>
+	 * This constructor initializes the helper using the provided template.
+	 * @param template The {@code NpcTemplate} used to create this helper.
+	 */
 	public UCHelper(NpcTemplate template)
 	{
 		super(template);
 	}
 	
+	/**
+	 * Handles feedback commands sent by a {@code Player}.<br>
+	 * This method processes specific bypass commands like coliseum teleportation.<br>
+	 * If the command is not recognized, it falls back to the default behavior.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The raw string command received from the player.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -75,6 +91,14 @@ public class UCHelper extends Folk
 		}
 	}
 	
+	/**
+	 * Retrieves the file path for a specific HTML template.<br>
+	 * This method constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional numeric value used to differentiate templates.
+	 * @param player The {@code Player} object associated with the request.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value, Player player)
 	{

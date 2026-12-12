@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerSex.
+ * This condition checks the gender of a {@code Player}.<br>
+ * It is used to verify if a player meets specific sex requirements for skills or mechanics.
  */
 public class ConditionPlayerSex extends Condition
 {
@@ -34,14 +35,26 @@ public class ConditionPlayerSex extends Condition
 	private final int _sex;
 	
 	/**
-	 * Instantiates a new condition player sex.
-	 * @param sex the sex
+	 * Creates a new instance of {@code ConditionPlayerSex}.<br>
+	 * This condition checks the gender of a player.<br>
+	 * Use {@code 0} for male and {@code 1} for female.
+	 * @param sex The gender value to assign.
 	 */
 	public ConditionPlayerSex(int sex)
 	{
 		_sex = sex;
 	}
 	
+	/**
+	 * Checks if the effector meets the gender requirement.<br>
+	 * This method verifies if the {@code Creature} performing the action matches the required sex.<br>
+	 * It returns {@code false} if the effector is not a {@code Player}.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if the player's sex matches the condition, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

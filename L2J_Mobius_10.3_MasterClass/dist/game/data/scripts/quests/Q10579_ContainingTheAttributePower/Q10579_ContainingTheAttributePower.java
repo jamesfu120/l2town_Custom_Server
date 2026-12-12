@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemAttributeAdd;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 
@@ -37,7 +37,7 @@ import quests.Q10566_BestChoice.Q10566_BestChoice;
 /**
  * Containing the Attribute Power (10579)
  * @URL https://l2wiki.com/Containing_the_Attribute_Power
- * @author Werum, NightBR
+ * @author Werum, NightBR, Mobius
  */
 public class Q10579_ContainingTheAttributePower extends Quest
 {
@@ -97,6 +97,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -110,6 +115,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-08.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
@@ -130,6 +140,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-fire.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// show Service/Help/Applying Elemental Attribute page
 				player.sendPacket(new ExTutorialShowId(41));
 				giveItems(player, ATTRIBUTE_PRACTICE_LONG_SWORD, 1);
@@ -140,6 +155,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-water.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// show Service/Help/Applying Elemental Attribute page
 				player.sendPacket(new ExTutorialShowId(41));
 				giveItems(player, ATTRIBUTE_PRACTICE_LONG_SWORD, 1);
@@ -150,6 +170,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-earth.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// show Service/Help/Applying Elemental Attribute page
 				player.sendPacket(new ExTutorialShowId(41));
 				giveItems(player, ATTRIBUTE_PRACTICE_LONG_SWORD, 1);
@@ -160,6 +185,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-wind.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// show Service/Help/Applying Elemental Attribute page
 				player.sendPacket(new ExTutorialShowId(41));
 				giveItems(player, ATTRIBUTE_PRACTICE_LONG_SWORD, 1);
@@ -170,6 +200,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-holy.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// show Service/Help/Applying Elemental Attribute page
 				player.sendPacket(new ExTutorialShowId(41));
 				giveItems(player, ATTRIBUTE_PRACTICE_LONG_SWORD, 1);
@@ -180,6 +215,11 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-dark.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// show Service/Help/Applying Elemental Attribute page
 				player.sendPacket(new ExTutorialShowId(41));
 				giveItems(player, ATTRIBUTE_PRACTICE_LONG_SWORD, 1);
@@ -190,9 +230,14 @@ public class Q10579_ContainingTheAttributePower extends Quest
 			}
 			case "30847-10.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, XP, SP);
 				giveItems(player, CERTIFICATE_FROM_FERRIS, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				htmltext = event;
 				break;
 			}

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to a {@code Player} to display pledge information.<br>
+ * It allows Game Masters to view the details of a specific {@code Clan}.
  * @author Mobius
  */
 public class GMViewPledgeInfo extends ServerPacket
@@ -35,6 +37,13 @@ public class GMViewPledgeInfo extends ServerPacket
 	private final Clan _clan;
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code GMViewPledgeInfo} packet.<br>
+	 * This packet is used to show pledge information to a specific player.<br>
+	 * It links the data of a {@code Clan} with a {@code Player}.
+	 * @param clan The {@code Clan} whose pledge information will be displayed.
+	 * @param player The {@code Player} who will receive this packet.
+	 */
 	public GMViewPledgeInfo(Clan clan, Player player)
 	{
 		_clan = clan;

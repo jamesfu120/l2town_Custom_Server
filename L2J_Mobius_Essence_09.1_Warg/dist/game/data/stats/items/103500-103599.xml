@@ -865,6 +865,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="2046" level="1" /> <!-- Summon Guardian -->
+		</skills>
 	</item>
 	<item id="103578" name="Sealed Contract: Glassika" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

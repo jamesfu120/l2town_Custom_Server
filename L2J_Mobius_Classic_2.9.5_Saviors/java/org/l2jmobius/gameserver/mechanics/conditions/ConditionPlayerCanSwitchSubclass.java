@@ -25,17 +25,34 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Checks if a {@code Player} is allowed to change their current subclass.<br>
+ * This condition validates the requirements for switching character classes.
  * @author Sdw
  */
 public class ConditionPlayerCanSwitchSubclass extends Condition
 {
 	private final int _subIndex;
 	
+	/**
+	 * Checks if a player is allowed to switch to a specific subclass.<br>
+	 * This condition uses the provided index to identify the target subclass.
+	 * @param subIndex The index of the subclass to check against.
+	 */
 	public ConditionPlayerCanSwitchSubclass(int subIndex)
 	{
 		_subIndex = subIndex;
 	}
 	
+	/**
+	 * Checks if a {@code Player} is allowed to switch their subclass.<br>
+	 * This method validates several conditions such as inventory space, weight limits, and active status.<br>
+	 * It returns {@code false} if any restriction prevents the change.
+	 * @param effector The creature attempting to perform the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the transaction.
+	 * @return {@code true} if the subclass can be switched, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -55,7 +72,7 @@ public class ConditionPlayerCanSwitchSubclass extends Condition
 			player.sendPacket(SystemMessageId.A_SUBCLASS_CANNOT_BE_CREATED_OR_CHANGED_BECAUSE_YOU_HAVE_EXCEEDED_YOUR_INVENTORY_LIMIT);
 			canSwitchSub = false;
 		}
-		else if (player.getWeightPenalty() >= 2)
+		else if (player.getWeightPenalty() >= 3)
 		{
 			player.sendPacket(SystemMessageId.A_SUBCLASS_CANNOT_BE_CREATED_OR_CHANGED_WHILE_YOU_ARE_OVER_YOUR_WEIGHT_LIMIT);
 			canSwitchSub = false;

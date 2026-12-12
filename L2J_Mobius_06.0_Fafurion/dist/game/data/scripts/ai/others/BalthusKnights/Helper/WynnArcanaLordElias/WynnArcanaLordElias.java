@@ -20,7 +20,6 @@
  */
 package ai.others.BalthusKnights.Helper.WynnArcanaLordElias;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -31,9 +30,11 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Wynn Arcana Lord Elias AI
+ * This class defines the artificial intelligence behavior for the {@code WynnArcanaLordElias} NPC.<br>
+ * It handles the logic and actions performed by this specific boss during encounters.
  * @author Kazumi
  */
 public final class WynnArcanaLordElias extends Script
@@ -54,12 +55,123 @@ public final class WynnArcanaLordElias extends Script
 	private static final int p_CheckInterval = 3000;
 	private static final int p_TalkInterval = 15000;
 	
+	/**
+	 * Initializes the {@code WynnArcanaLordElias} script.<br>
+	 * This constructor registers the required NPC IDs for spawning and dialogue.
+	 */
 	public WynnArcanaLordElias()
 	{
 		addSpawnId(ELIAS, INVISIBLE_NPC);
 		addFirstTalkId(ELIAS);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "START_ATTACK":
+			{
+				final Npc antharas = params.getObject("antharas", Npc.class);
+				startScriptTimer("CHECK", p_CheckInterval, p_CheckInterval, npc);
+				npc.setRandomWalking(false);
+				npc.setTargetable(false);
+				npc.setTarget(antharas);
+				npc.setRunning();
+				addAttackDesire(npc, antharas);
+				break;
+			}
+			case "CHECK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						if (Rnd.get(1000) <= 333)
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							npc.setTarget(antharas);
+							switch (Rnd.get(3))
+							{
+								case 1:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), ArcaneRageSkill, 20000);
+									break;
+								}
+								case 2:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), ArcanasCallSkill, 20000);
+									break;
+								}
+								default:
+								{
+									addSkillCastDesire(npc, npc.getTarget(), InvokeSkill, 20000);
+									break;
+								}
+							}
+						}
+						else
+						{
+							final Npc antharas = instance.getNpc(ANTHARAS);
+							addAttackDesire(npc, antharas);
+						}
+					}
+				}
+				break;
+			}
+			case "TALK":
+			{
+				final Instance instance = npc.getInstanceWorld();
+				if ((instance != null) && (instance.getStatus() < 4))
+				{
+					if (!npc.isDead() && !npc.isDecayed())
+					{
+						switch (Rnd.get(1, 4))
+						{
+							case 1:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_1", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_RE_IN_MY_WAY_DON_T_STAY_TOO_CLOSE);
+								break;
+							}
+							case 2:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_2", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_NEED_TO_CONCENTRATE_DURING_BATTLE_SHOULDN_T_YOU_TAKE_CARE_OF_YOUR_SERVITOR);
+								break;
+							}
+							case 3:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_3", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_AND_YOUR_SERVITOR_ARE_ONE_DON_T_LET_DOWN_YOUR_GUARD_BECAUSE_YOU_RE_NOT_HURT);
+								break;
+							}
+							case 4:
+							{
+								instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_4", 0, 0, 0, 0, 0));
+								npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IDIOT_NOW_I_M_GETTING_PISSED_OFF);
+								break;
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "DECAY_ELIAS":
+			{
+				npc.decayMe();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the behavior for specific NPC IDs based on the current instance.<br>
+	 * It handles special logic for the {@code ELIAS} and {@code INVISIBLE_NPC} entities.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -73,21 +185,15 @@ public final class WynnArcanaLordElias extends Script
 				{
 					npc.setInvul(true);
 					npc.setTalkable(false);
-					final Npc antharas = instance.getNpc(ANTHARAS);
+					final StatSet params = new StatSet();
+					params.set("antharas", instance.getNpc(ANTHARAS));
 					if (instance.getFirstPlayer().getPlayerClass() == PlayerClass.WYNN_SUMMONER)
 					{
-						ThreadPool.schedule(new TalkTask(npc, instance), p_TalkInterval);
+						startScriptTimer("TALK", p_TalkInterval, p_TalkInterval, npc);
 					}
 					
-					ThreadPool.schedule(() ->
-					{
-						ThreadPool.schedule(new CheckTask(npc, instance), p_CheckInterval);
-						npc.setRandomWalking(false);
-						npc.setTargetable(false);
-						npc.setTarget(antharas);
-						npc.setRunning();
-						addAttackDesire(npc, antharas);
-					}, 14000L); // 14 sec
+					// Fourteen seconds before Elias attacks Antharas.
+					startScriptTimer("START_ATTACK", params, 14000L, npc);
 				}
 				break;
 			}
@@ -107,10 +213,8 @@ public final class WynnArcanaLordElias extends Script
 					}
 					else
 					{
-						ThreadPool.schedule(() ->
-						{
-							elias.decayMe();
-						}, 5000L); // 5 sec
+						// Five seconds before Elias decays.
+						startScriptTimer("DECAY_ELIAS", 5000L, elias);
 					}
 				}
 				break;
@@ -118,110 +222,13 @@ public final class WynnArcanaLordElias extends Script
 		}
 	}
 	
-	private class CheckTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public CheckTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new CheckTask(_npc, _instance), p_CheckInterval);
-					if (Rnd.get(1000) <= 333)
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						_npc.setTarget(antharas);
-						switch (Rnd.get(3))
-						{
-							case 1:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), ArcaneRageSkill, 20000);
-								break;
-							}
-							case 2:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), ArcanasCallSkill, 20000);
-								break;
-							}
-							default:
-							{
-								addSkillCastDesire(_npc, _npc.getTarget(), InvokeSkill, 20000);
-								break;
-							}
-						}
-					}
-					else
-					{
-						final Npc antharas = _instance.getNpc(ANTHARAS);
-						addAttackDesire(_npc, antharas);
-					}
-				}
-			}
-		}
-	}
-	
-	private class TalkTask implements Runnable
-	{
-		private final Npc _npc;
-		private final Instance _instance;
-		
-		public TalkTask(Npc npc, Instance instance)
-		{
-			_npc = npc;
-			_instance = instance;
-		}
-		
-		@Override
-		public void run()
-		{
-			
-			if ((_instance != null) && (_instance.getStatus() < 4))
-			{
-				if ((_npc != null) && !_npc.isDead() && !_npc.isDecayed())
-				{
-					ThreadPool.schedule(new TalkTask(_npc, _instance), p_TalkInterval);
-					switch (Rnd.get(1, 4))
-					{
-						case 1:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_1", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_RE_IN_MY_WAY_DON_T_STAY_TOO_CLOSE);
-							break;
-						}
-						case 2:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_2", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_NEED_TO_CONCENTRATE_DURING_BATTLE_SHOULDN_T_YOU_TAKE_CARE_OF_YOUR_SERVITOR);
-							break;
-						}
-						case 3:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_3", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_AND_YOUR_SERVITOR_ARE_ONE_DON_T_LET_DOWN_YOUR_GUARD_BECAUSE_YOU_RE_NOT_HURT);
-							break;
-						}
-						case 4:
-						{
-							_instance.broadcastPacket(new PlaySound(3, "Npcdialog1.elias_ep50_battle_4", 0, 0, 0, 0, 0));
-							_npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.IDIOT_NOW_I_M_GETTING_PISSED_OFF);
-							break;
-						}
-					}
-				}
-			}
-		}
-	}
-	
+	/**
+	 * Handles the dialogue for the first interaction between an {@code Npc} and a {@code Player}.<br>
+	 * It returns the identifier for the specific dialogue file to be displayed.
+	 * @param npc The {@code Npc} entity involved in the conversation.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -230,6 +237,11 @@ public final class WynnArcanaLordElias extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code WynnArcanaLordElias} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new WynnArcanaLordElias();

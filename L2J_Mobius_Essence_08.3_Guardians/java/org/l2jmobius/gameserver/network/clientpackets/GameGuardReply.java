@@ -23,7 +23,8 @@ import java.util.Arrays;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * Format: c dddd
+ * This class handles the server's response to a {@code GameGuard} request.<br>
+ * It sends back a specific data value to the client for security verification.
  * @author KenM
  */
 public class GameGuardReply extends ClientPacket

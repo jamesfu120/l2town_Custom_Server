@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="112" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="60" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="60" />
-	<exitPoint x="171895" y="-17501" z="-4903" />
+	<time duration="60" empty="1" />
 	<removeBuffs type="ALL" />
+	<locations>
+		<exit type="FIXED">
+			<location x="171895" y="-17501" z="-4903" />
+		</exit>
+	</locations>
 	<doorlist>
 		<door id="17240101" />
 		<door id="17240102" />
@@ -30,10 +32,10 @@
 			<!-- Disciple's Gatekeeper -->
 			<npc id="32657" x="-84398" y="216106" z="-7504" heading="32768" />
 			<!-- Seal Device -->
-			<npc id="27384" x="-83177" y="217353" z="-7520" heading="32768" allowRandomWalk="false" />
-			<npc id="27384" x="-83177" y="216137" z="-7520" heading="32768" allowRandomWalk="false" />
-			<npc id="27384" x="-82588" y="216754" z="-7520" heading="32768" allowRandomWalk="false" />
-			<npc id="27384" x="-83804" y="216754" z="-7520" heading="32768" allowRandomWalk="false" />
+			<npc id="27384" x="-83177" y="217353" z="-7520" heading="32768" />
+			<npc id="27384" x="-83177" y="216137" z="-7520" heading="32768" />
+			<npc id="27384" x="-82588" y="216754" z="-7520" heading="32768" />
+			<npc id="27384" x="-83804" y="216754" z="-7520" heading="32768" />
 			<!-- First Room -->
 			<npc id="27371" x="-89629" y="217918" z="-7490" heading="1722" />
 			<npc id="27372" x="-89442" y="217915" z="-7493" heading="47429" />

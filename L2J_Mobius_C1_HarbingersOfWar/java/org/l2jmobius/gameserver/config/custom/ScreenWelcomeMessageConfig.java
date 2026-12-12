@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom screen welcome message related configurations.
+ * This class loads all configuration settings related to custom screen welcome messages.<br>
+ * It allows for easy management of the text displayed to players upon joining the game.
  * @author Mobius
  */
 public class ScreenWelcomeMessageConfig
@@ -35,6 +36,11 @@ public class ScreenWelcomeMessageConfig
 	public static boolean WELCOME_MESSAGE_ENABLED;
 	public static String WELCOME_MESSAGE_TEXT;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates the static fields of {@code ScreenWelcomeMessageConfig}.<br>
+	 * It reads values for the welcome message status, text, and duration.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SCREEN_WELCOME_MESSAGE_CONFIG_FILE);

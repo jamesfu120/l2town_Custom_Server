@@ -1184,7 +1184,14 @@
 		<effectPoint>-828</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
-		<itemConsumeCount>6</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">6</value>
+			<value level="2">6</value>
+			<value level="3">6</value>
+			<value level="4">6</value>
+			<value level="5">6</value>
+			<value level="6">0</value>
+		</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>

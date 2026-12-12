@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.data.xml.DoorData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Manages the logic and spawning for the {@code SeedOfInfinity} item.<br>
+ * This class handles related events and interactions within the game world.
+ */
 public class SeedOfInfinityManager
 {
 	protected static final Logger LOGGER = Logger.getLogger(SeedOfInfinityManager.class.getName());
@@ -58,6 +62,11 @@ public class SeedOfInfinityManager
 		new Location(-173727, 218169, -9536)
 	};
 	
+	/**
+	 * Initializes the {@code SeedOfInfinityManager}.<br>
+	 * This constructor triggers the initial stage check and spawning logic.<br>
+	 * It also logs the current stage to the server log.
+	 */
 	protected SeedOfInfinityManager()
 	{
 		checkStageAndSpawn();
@@ -69,11 +78,24 @@ public class SeedOfInfinityManager
 		LOGGER.info("Seed of Infinity Manager: Loaded. Current stage is: " + getCurrentStage());
 	}
 	
+	/**
+	 * Retrieves the current stage of the Seed of Infinity.<br>
+	 * It fetches the value from the {@code GlobalVariablesManager}.<br>
+	 * If no value is set, it defaults to {@code 1}.
+	 * @return The current stage as an {@code int}.
+	 */
 	public static int getCurrentStage()
 	{
 		return GlobalVariablesManager.getInstance().getInt("SoI_stage", 1);
 	}
 	
+	/**
+	 * Returns the remaining time until the Seed of Infinity closes.<br>
+	 * This method checks if the current stage is {@code 3}.<br>
+	 * If the stage is not {@code 3}, it returns {@code 0}.<br>
+	 * Otherwise, it calculates the difference between the opened timestamp and the current system time.
+	 * @return The remaining time in milliseconds or {@code 0} if the seed is not open.
+	 */
 	public static long getOpenedTime()
 	{
 		if (getCurrentStage() != 3)
@@ -84,6 +106,12 @@ public class SeedOfInfinityManager
 		return (GlobalVariablesManager.getInstance().getLong("SoI_opened", 0) * 1000) - System.currentTimeMillis();
 	}
 	
+	/**
+	 * Updates the current progress stage of the Seed of Infinity event.<br>
+	 * This method resets boss counts and triggers opening or closing logic based on the new {@code stage}.<br>
+	 * It also updates the global variable for the current stage.
+	 * @param stage The new stage number to set.
+	 */
 	public static void setCurrentStage(int stage)
 	{
 		if (getCurrentStage() == stage)
@@ -108,11 +136,23 @@ public class SeedOfInfinityManager
 		LOGGER.info("Seed of Infinity Manager: Set to stage " + stage);
 	}
 	
+	/**
+	 * Checks if the Seed of Infinity is currently open.<br>
+	 * It returns {@code true} if the opening time is greater than {@code 0}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the seed is open, {@code false} otherwise.
+	 */
 	public static boolean isSeedOpen()
 	{
 		return getOpenedTime() > 0;
 	}
 	
+	/**
+	 * Opens the Seed of Infinity for a specific duration.<br>
+	 * This method sets the closing time and spawns the seed.<br>
+	 * It also schedules an automatic closure after the given time.
+	 * @param time The duration in milliseconds to keep the seed open.
+	 */
 	public static void openSeed(long time)
 	{
 		if (time <= 0)
@@ -122,7 +162,7 @@ public class SeedOfInfinityManager
 		
 		final long closeTime = System.currentTimeMillis() + time;
 		GlobalVariablesManager.getInstance().set("SoI_opened", closeTime / 1000);
-		LOGGER.info("Seed of Infinity Manager: Opening the seed until " + TimeUtil.getDateTimeString(time));
+		LOGGER.info("Seed of Infinity Manager: Opening the seed until " + TimeUtil.getDateTimeString(closeTime));
 		spawnOpenedSeed();
 		DoorData.getInstance().getDoor(14240102).openMe();
 		
@@ -133,6 +173,11 @@ public class SeedOfInfinityManager
 		}, time);
 	}
 	
+	/**
+	 * Closes the Seed of Infinity event.<br>
+	 * Removes the {@code SoI_opened} variable from {@code GlobalVariablesManager}.<br>
+	 * Closes the specific door and teleports all players out of the zone.
+	 */
 	public static void closeSeed()
 	{
 		LOGGER.info("Seed of Infinity Manager: Closing the seed.");
@@ -149,6 +194,10 @@ public class SeedOfInfinityManager
 		}
 	}
 	
+	/**
+	 * Checks the current stage of the Seed of Infinity.<br>
+	 * Triggers specific spawning logic based on that stage.
+	 */
 	public static void checkStageAndSpawn()
 	{
 		// EnergySeeds.SoiCloseMouthStop();
@@ -179,94 +228,153 @@ public class SeedOfInfinityManager
 		}
 	}
 	
+	/**
+	 * This method is called when a Cohemenes boss is defeated.<br>
+	 * It increments the current count of kills for stage 1.<br>
+	 * If the kill count reaches the configured amount, it advances the game to stage 2.
+	 */
 	public static void notifyCohemenesKill()
 	{
 		if (getCurrentStage() == 1)
 		{
-			if (getCohemenesCount() < 9)
+			final int cohemenesCount = getCohemenesCount() + 1;
+			if (cohemenesCount >= GraciaSeedsConfig.SOI_COHEMENES_KILL_COUNT)
 			{
-				setCohemenesCount(getCohemenesCount() + 1);
+				setCurrentStage(2);
 			}
 			else
 			{
-				setCurrentStage(2);
+				setCohemenesCount(cohemenesCount);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a player kills an Ekimus.<br>
+	 * It checks if the current stage is {@code 2}.<br>
+	 * It increments the total count of Ekimus killed.<br>
+	 * If the required kill count is reached, it advances the game to stage {@code 3}.
+	 */
 	public static void notifyEkimusKill()
 	{
 		if (getCurrentStage() == 2)
 		{
-			if (getEkimusCount() < GraciaSeedsConfig.SOI_EKIMUS_KILL_COUNT)
+			final int ekimusCount = getEkimusCount() + 1;
+			if (ekimusCount >= GraciaSeedsConfig.SOI_EKIMUS_KILL_COUNT)
 			{
-				setEkimusCount(getEkimusCount() + 1);
+				setCurrentStage(3);
 			}
 			else
 			{
-				setCurrentStage(3);
+				setEkimusCount(ekimusCount);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a player successfully defeats the HoE boss.<br>
+	 * It increments the {@code HoEDefCount}.<br>
+	 * If the count reaches the configured amount, it advances the current stage to 5.
+	 */
 	public static void notifyHoEDefSuccess()
 	{
 		if (getCurrentStage() == 4)
 		{
-			if (getHoEDefCount() < 9)
+			final int hoedefCount = getHoEDefCount() + 1;
+			if (hoedefCount >= GraciaSeedsConfig.HALL_OF_EROSION_DEFENCES_COUNT)
 			{
-				setHoEDefCount(getHoEDefCount() + 1);
+				setCurrentStage(5);
 			}
 			else
 			{
-				setCurrentStage(5);
+				setHoEDefCount(hoedefCount);
 			}
 		}
 	}
 	
+	/**
+	 * Updates the current count of Cohemenes killed.<br>
+	 * This value is stored in the global variables manager.
+	 * @param i The new count to set.
+	 */
 	public static void setCohemenesCount(int i)
 	{
 		GlobalVariablesManager.getInstance().set("SoI_CohemenesCount", i);
 	}
 	
+	/**
+	 * Updates the current count of {@code Ekimus} kills.<br>
+	 * This value is stored in the global variables.
+	 * @param i The new count to set.
+	 */
 	public static void setEkimusCount(int i)
 	{
 		GlobalVariablesManager.getInstance().set("SoI_EkimusCount", i);
 	}
 	
+	/**
+	 * Sets the current kill count for the HoE defense.<br>
+	 * This value is stored in the global variables manager.
+	 * @param i The new kill count to set.
+	 */
 	public static void setHoEDefCount(int i)
 	{
 		GlobalVariablesManager.getInstance().set("SoI_hoedefkillcount", i);
 	}
 	
+	/**
+	 * Retrieves the current number of Cohemenes defeated.<br>
+	 * This value is stored in the {@code GlobalVariablesManager}.
+	 * @return The total count of Cohemenes as an {@code int}.
+	 */
 	public static int getCohemenesCount()
 	{
 		return GlobalVariablesManager.getInstance().getInt("SoI_CohemenesCount", 0);
 	}
 	
+	/**
+	 * Retrieves the current number of {@code Ekimus} defeated.<br>
+	 * This value is fetched from the {@code GlobalVariablesManager}.
+	 * @return The total count of {@code Ekimus} as an {@code int}.
+	 */
 	public static int getEkimusCount()
 	{
 		return GlobalVariablesManager.getInstance().getInt("SoI_EkimusCount", 0);
 	}
 	
+	/**
+	 * Retrieves the current count of HoE defense kills.<br>
+	 * This value is fetched from the {@code GlobalVariablesManager}.
+	 * @return The number of successful HoE defense kills as an {@code int}.
+	 */
 	public static int getHoEDefCount()
 	{
 		return GlobalVariablesManager.getInstance().getInt("SoI_hoedefkillcount", 0);
 	}
 	
+	/**
+	 * Spawns the opened seed entity in the game world.<br>
+	 * This method is currently a placeholder for future implementation.
+	 */
 	private static void spawnOpenedSeed()
 	{
 		// EnergySeeds.SoiSeedSpawn();
 	}
 	
+	/**
+	 * Teleports the specified player to a random location within the Seed.<br>
+	 * This method selects a random coordinate from the predefined list of teleport locations.
+	 * @param player The {@code Player} object to be moved.
+	 */
 	public static void teleportInSeed(Player player)
 	{
 		player.teleToLocation(openSeedTeleportLocs[Rnd.get(openSeedTeleportLocs.length)], false);
 	}
 	
 	/**
-	 * Gets the single instance of {@code GraciaSeedsManager}.
-	 * @return single instance of {@code GraciaSeedsManager}
+	 * Retrieves the singleton instance of the {@code SeedOfInfinityManager}.<br>
+	 * This method provides a global access point to manage the Seed of Infinity events.
+	 * @return The active {@code SeedOfInfinityManager} instance.
 	 */
 	public static SeedOfInfinityManager getInstance()
 	{

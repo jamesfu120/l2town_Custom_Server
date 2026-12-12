@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
 /**
- * Chambers of Delusion teleport AI.
+ * Handles the teleportation logic for AI entities within the Chambers of Delusion.<br>
+ * This {@code DelusionTeleport} script manages how NPCs move between specific locations.
  * @author GKR
  */
 public class DelusionTeleport extends Script
@@ -62,12 +63,23 @@ public class DelusionTeleport extends Script
 		RETURN_LOCATIONS.put(70, new Location(42772, -48062, -792)); // Rune
 	}
 	
+	/**
+	 * Initializes the {@code DelusionTeleport} script.<br>
+	 * Registers the required NPCs and talk IDs for the teleport system.
+	 */
 	private DelusionTeleport()
 	{
 		addStartNpc(NPCS);
 		addTalkId(NPCS);
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It manages teleportation between the Hall of Delusion and various towns.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The result of the base {@code onTalk} method.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -87,6 +99,11 @@ public class DelusionTeleport extends Script
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code DelusionTeleport} script.<br>
+	 * It initializes a new instance of the class to start the program.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DelusionTeleport();

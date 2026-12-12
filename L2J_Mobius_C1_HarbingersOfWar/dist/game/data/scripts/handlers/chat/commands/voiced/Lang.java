@@ -33,6 +33,11 @@ import org.l2jmobius.gameserver.network.serverpackets.AbstractNpcInfo.NpcInfo;
 import org.l2jmobius.gameserver.network.serverpackets.DeleteObject;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the {@code /lang} voiced command for players.<br>
+ * It allows users to change their preferred language settings within the game.<br>
+ * This class manages the localization logic and updates the client's display language.
+ */
 public class Lang implements IVoicedCommandHandler
 {
 	private static final String[] VOICED_COMMANDS =
@@ -40,6 +45,16 @@ public class Lang implements IVoicedCommandHandler
 		"lang"
 	};
 	
+	/**
+	 * Handles the language selection command for voiced chat.<br>
+	 * It allows players to switch their supported language.<br>
+	 * If no parameters are provided, it displays a list of available languages.<br>
+	 * If a valid language is provided, it updates the player's language and refreshes NPC names.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @param params The language code or {@code null} to show the selection menu.
+	 * @return {@code true} if the command was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -95,6 +110,11 @@ public class Lang implements IVoicedCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -176,6 +176,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80017" name="Red Mask of Victory" additionalName="2018" type="Armor">
 		<!-- An event hair accessory. Grants you all the Might, Foresight, and Grace Circlet set effects of +7 Savior's Mask. Occupies 1 accessory slot. No Enchantment or Augment allowed. M. Def. +6%, Debuff Resistance +7%, P. Atk./ M. Atk./ P. Def. +1%. -->
@@ -221,6 +222,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80021" name="Paulina Helios Shaper" type="Weapon">
 		<!-- Dimensional item. a Helios Shaper whose grade penalty condition has been eased by Paulina's Blessing. No grade penalty from Lv. 85. <Special option>. Atk. Spd. +15%, P. Critical Rate +50, P. Critical Damage +10%, Max HP +15%, PvE Damage +10%. No Enchantment, Augment, Soul Crystal, Crystallization, Appearance Modification, or Attribute Assignment allowed. -->
@@ -728,6 +730,7 @@
 		<!-- Dimensional item. An Eternal Shield whose grade penalty condition has been eased by Paulina's Blessing. No grade penalty from Lv. 85. No Enchantment or Crystallization allowed. -->
 		<set name="icon" val="icon.bm_polyne_R99_1_heavy_shield" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R" />
 		<set name="material" val="DAMASCUS" />
@@ -1087,6 +1090,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80062" name="Emperor's Special Cocktail" additionalName="Magic" type="EtcItem">
 		<!-- Grants Horn Melody, Guitar Melody, Pipe Organ Melody, Drum Melody Lv. 5/ Wizard's Harmony Lv. 2/ War Drum, Marching Drum, Soothing Drum/ Elemental Resistance, Resistance Debuff, and Mental Attack Resistance effects for 60 min.. <Note> The Emperor's Special Cocktail applies the duration of the last used item. -->
@@ -1096,6 +1100,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80063" name="Emperor's Special Cocktail" additionalName="Defense" type="EtcItem">
 		<!-- Grants Horn Melody, Guitar Melody, Pipe Organ Melody, Drum Melody Lv. 5/ Knight's Harmony Lv. 2/ War Drum, Marching Drum, Soothing Drum/ Elemental Resistance, Resistance Debuff, and Mental Attack Resistance effects for 60 min.. <Note> The Emperor's Special Cocktail applies the duration of the last used item. -->
@@ -1105,6 +1110,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80064" name="Challenger's Scroll of Growth" type="EtcItem">
 		<!-- A scroll for challengers' growth. Hunting Acquired XP/ SP +200%. Remains active after death. Duration 10 min. Cooldown 9 min. Only for characters Lv. 105 or below. Cannot be stacked with Freya's Wind Scroll or Freya's Storm Scroll. -->
@@ -1117,6 +1123,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80065" name="Entrance Pass: Shilen's Altar of the Emperor" type="EtcItem">
 		<!-- Dimensional item. Extra pass to a daily Instanced Zone Dungeon. Double-click to unbind the Altar of Shilen. Cannot be used if the Instanced Zone is not bound. Can be used only once a day outside of the instanced zone. -->
@@ -1125,6 +1132,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80066" name="Fafurion Avenger" additionalName="Fragment" type="Weapon">
 		<!-- Fafurion Avenger Fragment. Can be upgraded to a higher grade through the Fafurion's Watchman Lionel Hunter. Max HP can increase by more than 150,000. Its appearance cannot be changed. Cannot be crystallized, enchanted, augmented, or assigned an attribute. -->

@@ -8,6 +8,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="93501" name="Zubei's Breastplate" additionalName="Sealed" type="Armor">
 		<set name="icon" val="icon.armor_t64_u_i00" />
@@ -988,6 +989,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93501" min="1" max="1" chance="25" /> <!-- Zubei's Breastplate - Sealed -->
 			<item id="93501" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Breastplate - Sealed -->
@@ -1010,6 +1012,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93502" min="1" max="1" chance="25" /> <!-- Blue Wolf Breastplate - Sealed -->
 			<item id="93502" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Breastplate - Sealed -->
@@ -1032,6 +1035,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93503" min="1" max="1" chance="25" /> <!-- Zubei's Gaiters - Sealed -->
 			<item id="93503" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gaiters - Sealed -->
@@ -1054,6 +1058,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93504" min="1" max="1" chance="25" /> <!-- Avadon Breastplate - Sealed -->
 			<item id="93504" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Breastplate - Sealed -->
@@ -1076,6 +1081,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93505" min="1" max="1" chance="25" /> <!-- Avadon Gaiters - Sealed -->
 			<item id="93505" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gaiters - Sealed -->
@@ -1098,6 +1104,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93506" min="1" max="1" chance="25" /> <!-- Blue Wolf Gaiters - Sealed -->
 			<item id="93506" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gaiters - Sealed -->
@@ -1120,6 +1127,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93507" min="1" max="1" chance="25" /> <!-- Doom Plate Armor - Sealed -->
 			<item id="93507" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Plate Armor - Sealed -->
@@ -1142,6 +1150,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93508" min="1" max="1" chance="25" /> <!-- Zubei's Leather Shirt - Sealed -->
 			<item id="93508" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Leather Shirt - Sealed -->
@@ -1164,6 +1173,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93509" min="1" max="1" chance="25" /> <!-- Zubei's Leather Gaiters - Sealed -->
 			<item id="93509" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Leather Gaiters - Sealed -->
@@ -1186,6 +1196,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93510" min="1" max="1" chance="25" /> <!-- Avadon Leather Armor - Sealed -->
 			<item id="93510" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Leather Armor - Sealed -->
@@ -1208,6 +1219,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93511" min="1" max="1" chance="25" /> <!-- Blue Wolf Leather Armor - Sealed -->
 			<item id="93511" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Leather Armor - Sealed -->
@@ -1230,6 +1242,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93512" min="1" max="1" chance="25" /> <!-- Doom Leather Armor - Sealed -->
 			<item id="93512" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Leather Armor - Sealed -->
@@ -1252,6 +1265,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93513" min="1" max="1" chance="25" /> <!-- Zubei's Tunic - Sealed -->
 			<item id="93513" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Tunic - Sealed -->
@@ -1274,6 +1288,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93514" min="1" max="1" chance="25" /> <!-- Blue Wolf Tunic - Sealed -->
 			<item id="93514" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Tunic - Sealed -->
@@ -1296,6 +1311,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93515" min="1" max="1" chance="25" /> <!-- Doom Tunic - Sealed -->
 			<item id="93515" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Tunic - Sealed -->
@@ -1318,6 +1334,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93516" min="1" max="1" chance="25" /> <!-- Zubei's Stockings - Sealed -->
 			<item id="93516" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Stockings - Sealed -->
@@ -1340,6 +1357,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93517" min="1" max="1" chance="25" /> <!-- Blue Wolf Stockings - Sealed -->
 			<item id="93517" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Stockings - Sealed -->
@@ -1362,6 +1380,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93518" min="1" max="1" chance="25" /> <!-- Doom Stockings - Sealed -->
 			<item id="93518" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Stockings - Sealed -->
@@ -1384,6 +1403,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93519" min="1" max="1" chance="25" /> <!-- Avadon Robe - Sealed -->
 			<item id="93519" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Robe - Sealed -->
@@ -1406,6 +1426,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93520" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets (Heavy) - Sealed -->
 			<item id="93520" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gauntlets (Heavy) - Sealed -->
@@ -1428,6 +1449,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93521" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets (Light) - Sealed -->
 			<item id="93521" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gauntlets (Light) - Sealed -->
@@ -1450,6 +1472,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93522" min="1" max="1" chance="25" /> <!-- Zubei's Gauntlets (Robe) - Sealed -->
 			<item id="93522" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Gauntlets (Robe) - Sealed -->
@@ -1472,6 +1495,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93523" min="1" max="1" chance="25" /> <!-- Avadon Gloves (Heavy) - Sealed -->
 			<item id="93523" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gloves (Heavy) - Sealed -->
@@ -1494,6 +1518,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93524" min="1" max="1" chance="25" /> <!-- Avadon Gloves (Light) - Sealed -->
 			<item id="93524" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gloves (Light) - Sealed -->
@@ -1516,6 +1541,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93525" min="1" max="1" chance="25" /> <!-- Avadon Gloves (Robe) - Sealed -->
 			<item id="93525" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Gloves (Robe) - Sealed -->
@@ -1538,6 +1564,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93526" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves (Heavy) - Sealed -->
 			<item id="93526" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gloves (Heavy) - Sealed -->
@@ -1560,6 +1587,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93527" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves (Light) - Sealed -->
 			<item id="93527" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gloves (Light) - Sealed -->
@@ -1582,6 +1610,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93528" min="1" max="1" chance="25" /> <!-- Blue Wolf Gloves (Robe) - Sealed -->
 			<item id="93528" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Gloves (Robe) - Sealed -->
@@ -1604,6 +1633,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93529" min="1" max="1" chance="25" /> <!-- Doom Gloves (Heavy) - Sealed -->
 			<item id="93529" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Gloves (Heavy) - Sealed -->
@@ -1626,6 +1656,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93530" min="1" max="1" chance="25" /> <!-- Doom Gloves (Light) - Sealed -->
 			<item id="93530" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Gloves (Light) - Sealed -->
@@ -1648,6 +1679,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93531" min="1" max="1" chance="25" /> <!-- Doom Gloves (Robe) - Sealed -->
 			<item id="93531" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Gloves (Robe) - Sealed -->
@@ -1670,6 +1702,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93532" min="1" max="1" chance="25" /> <!-- Zubei's Boots (Heavy) - Sealed -->
 			<item id="93532" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Boots (Heavy) - Sealed -->
@@ -1692,6 +1725,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93533" min="1" max="1" chance="25" /> <!-- Zubei's Boots (Light) - Sealed -->
 			<item id="93533" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Boots (Light) - Sealed -->
@@ -1714,6 +1748,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93534" min="1" max="1" chance="25" /> <!-- Zubei's Boots (Robe) - Sealed -->
 			<item id="93534" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Zubei's Boots (Robe) - Sealed -->
@@ -1736,6 +1771,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93535" min="1" max="1" chance="25" /> <!-- Avadon Boots (Heavy) - Sealed -->
 			<item id="93535" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Boots (Heavy) - Sealed -->
@@ -1758,6 +1794,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93536" min="1" max="1" chance="25" /> <!-- Avadon Boots (Light) - Sealed -->
 			<item id="93536" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Boots (Light) - Sealed -->
@@ -1780,6 +1817,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93537" min="1" max="1" chance="25" /> <!-- Avadon Boots (Robe) - Sealed -->
 			<item id="93537" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Boots (Robe) - Sealed -->
@@ -1802,6 +1840,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93538" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots (Heavy) - Sealed -->
 			<item id="93538" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Boots (Heavy) - Sealed -->
@@ -1824,6 +1863,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93539" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots (Light) - Sealed -->
 			<item id="93539" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Boots (Light) - Sealed -->
@@ -1846,6 +1886,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93540" min="1" max="1" chance="25" /> <!-- Blue Wolf Boots (Robe) - Sealed -->
 			<item id="93540" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Blue Wolf Boots (Robe) - Sealed -->
@@ -1868,6 +1909,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93541" min="1" max="1" chance="25" /> <!-- Doom Boots (Heavy) - Sealed -->
 			<item id="93541" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Boots (Heavy) - Sealed -->
@@ -1890,6 +1932,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93542" min="1" max="1" chance="25" /> <!-- Doom Boots (Light) - Sealed -->
 			<item id="93542" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Boots (Light) - Sealed -->
@@ -1912,6 +1955,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93543" min="1" max="1" chance="25" /> <!-- Doom Boots (Robe) - Sealed -->
 			<item id="93543" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Doom Boots (Robe) - Sealed -->
@@ -1934,6 +1978,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93544" min="1" max="1" chance="25" /> <!-- Avadon Circlet (Heavy) - Sealed -->
 			<item id="93544" min="1" max="1" minEnchant="1" maxEnchant="1" chance="20" /> <!-- Avadon Circlet (Heavy) - Sealed -->

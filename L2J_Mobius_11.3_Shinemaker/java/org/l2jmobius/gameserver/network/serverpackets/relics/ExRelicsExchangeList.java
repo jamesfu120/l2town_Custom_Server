@@ -33,12 +33,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of exchangeable relics to the client.<br>
+ * It is used to display available items for relic trading.
  * @author CostyKiller
  */
 public class ExRelicsExchangeList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExRelicsExchangeList} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExRelicsExchangeList(Player player)
 	{
 		_player = player;
@@ -53,7 +60,7 @@ public class ExRelicsExchangeList extends ServerPacket
 		final long defaultReplacementTime = RelicSystemConfig.RELIC_UNCONFIRMED_TIME_LIMIT * 86400000; // 86400000 = 1 day in milliseconds
 		
 		final List<PlayerRelicData> unconfirmedRelics = new ArrayList<>();
-		for (PlayerRelicData relic : _player.getRelics())
+		for (PlayerRelicData relic : _player.getRelicList().getRelics())
 		{
 			if ((relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1)) // Unconfirmed relics are set on summon to index 300 and up.
 			{
@@ -62,8 +69,9 @@ public class ExRelicsExchangeList extends ServerPacket
 		}
 		
 		buffer.writeInt(maxRelicsOnConfirmationList);
-		buffer.writeInt(unconfirmedRelics.size()); // Confirmation relics array size.
-		for (int i = 0; i < unconfirmedRelics.size(); i++)
+		final int unconfirmedRelicsSize = unconfirmedRelics.size();
+		buffer.writeInt(unconfirmedRelicsSize); // Confirmation relics array size.
+		for (int i = 0; i < unconfirmedRelicsSize; i++)
 		{
 			final PlayerRelicData relic = unconfirmedRelics.get(i);
 			final int maxAttempts = RelicData.getInstance().getRelic(relic.getRelicId()).getGrade() == 4 ? RelicSystemConfig.RELIC_REPLACE_ATTEMPTS_B_GRADE : RelicSystemConfig.RELIC_REPLACE_ATTEMPTS_A_GRADE;

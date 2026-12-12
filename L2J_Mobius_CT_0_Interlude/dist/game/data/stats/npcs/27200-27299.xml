@@ -1850,7 +1850,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="27254" level="81" type="Monster" name="Unknown Stopper" title="Quest Monster">
+	<npc id="27254" level="78" type="Monster" name="Unknown Stopper" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -1860,7 +1860,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -1881,7 +1881,7 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="27255" level="81" type="Monster" name="Unknown Stopper" title="Quest Monster">
+	<npc id="27255" level="78" type="Monster" name="Unknown Stopper" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -1891,7 +1891,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -1912,7 +1912,7 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="27256" level="81" type="Monster" name="Unknown Stopper" title="Quest Monster">
+	<npc id="27256" level="78" type="Monster" name="Unknown Stopper" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -1922,7 +1922,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -2116,7 +2116,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="27262" level="81" type="Monster" name="Death Lord Hallate" title="Quest Monster">
+	<npc id="27262" level="78" type="Monster" name="Death Lord Hallate" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2127,7 +2127,7 @@
 		<equipment rhand="78" /> <!-- rhand: Great Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -2148,7 +2148,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="27263" level="81" type="Monster" name="Death Lord Hallate" title="Quest Monster">
+	<npc id="27263" level="78" type="Monster" name="Death Lord Hallate" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2159,7 +2159,7 @@
 		<equipment rhand="78" /> <!-- rhand: Great Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -2180,7 +2180,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="27264" level="81" type="Monster" name="Death Lord Hallate" title="Quest Monster">
+	<npc id="27264" level="78" type="Monster" name="Death Lord Hallate" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2191,7 +2191,7 @@
 		<equipment rhand="78" /> <!-- rhand: Great Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -2212,7 +2212,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="27265" level="81" type="Monster" name="Lich King Icarus" title="Quest Monster">
+	<npc id="27265" level="78" type="Monster" name="Lich King Icarus" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="114" />
 			<param name="MoveAroundSocial1" value="114" />
@@ -2223,7 +2223,7 @@
 		<equipment rhand="205" /> <!-- rhand: Ghoul's Staff -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -2495,7 +2495,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="27273" level="81" type="Monster" name="Assassin Pezel" title="Quest Monster">
+	<npc id="27273" level="78" type="Monster" name="Assassin Pezel" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2506,7 +2506,7 @@
 		<equipment rhand="242" /> <!-- rhand: Soulfire Dirk -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="5" critical="12" accuracy="-3.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -2527,7 +2527,7 @@
 			<height normal="28.5" />
 		</collision>
 	</npc>
-	<npc id="27274" level="81" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
+	<npc id="27274" level="78" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2538,7 +2538,7 @@
 		<equipment rhand="286" /> <!-- rhand: Eminence Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="43" />
@@ -2559,7 +2559,7 @@
 			<height normal="60" />
 		</collision>
 	</npc>
-	<npc id="27275" level="81" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
+	<npc id="27275" level="78" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2570,7 +2570,7 @@
 		<equipment rhand="286" /> <!-- rhand: Eminence Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="43" />
@@ -2591,7 +2591,7 @@
 			<height normal="60" />
 		</collision>
 	</npc>
-	<npc id="27276" level="81" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
+	<npc id="27276" level="78" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2602,7 +2602,7 @@
 		<equipment rhand="286" /> <!-- rhand: Eminence Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="43" />
@@ -2623,7 +2623,7 @@
 			<height normal="60" />
 		</collision>
 	</npc>
-	<npc id="27277" level="81" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
+	<npc id="27277" level="78" type="Monster" name="Fallen Angel Tanakia" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2634,7 +2634,7 @@
 		<equipment rhand="286" /> <!-- rhand: Eminence Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="43" />
@@ -2655,7 +2655,7 @@
 			<height normal="60" />
 		</collision>
 	</npc>
-	<npc id="27278" level="81" type="Monster" name="Shadow of Beleth" title="Quest Monster">
+	<npc id="27278" level="78" type="Monster" name="Shadow of Beleth" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="114" />
 			<param name="MoveAroundSocial1" value="114" />
@@ -2666,7 +2666,7 @@
 		<equipment rhand="205" /> <!-- rhand: Ghoul's Staff -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="70" />
@@ -2687,7 +2687,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="27279" level="81" type="Monster" name="Cursed Kesadein" title="Quest Monster">
+	<npc id="27279" level="78" type="Monster" name="Cursed Kesadein" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2697,7 +2697,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="10" critical="8" accuracy="3" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -2718,7 +2718,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="27280" level="81" type="Monster" name="Fallen Angel Narcissus" title="Quest Monster">
+	<npc id="27280" level="78" type="Monster" name="Fallen Angel Narcissus" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -2728,7 +2728,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -2749,7 +2749,7 @@
 			<height normal="90" grown="109" />
 		</collision>
 	</npc>
-	<npc id="27281" level="81" type="Monster" name="Fallen Angel Metellus" title="Quest Monster">
+	<npc id="27281" level="78" type="Monster" name="Fallen Angel Metellus" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="140" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -2759,7 +2759,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -2780,7 +2780,7 @@
 			<height normal="90" grown="109" />
 		</collision>
 	</npc>
-	<npc id="27282" level="81" type="Monster" name="Dark Angel Othiel" title="Quest Monster">
+	<npc id="27282" level="78" type="Monster" name="Dark Angel Othiel" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="98" />
@@ -2791,7 +2791,7 @@
 		<equipment rhand="97" /> <!-- rhand: Lance -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2812,7 +2812,7 @@
 			<height normal="80" />
 		</collision>
 	</npc>
-	<npc id="27283" level="81" type="Monster" name="Grandpapa Askalius" title="Quest Monster">
+	<npc id="27283" level="78" type="Monster" name="Grandpapa Askalius" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2822,7 +2822,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="78" />
@@ -2843,7 +2843,7 @@
 			<height normal="72" />
 		</collision>
 	</npc>
-	<npc id="27284" level="81" type="Monster" name="Flame Evil Spirit Azira" title="Quest Monster">
+	<npc id="27284" level="78" type="Monster" name="Flame Evil Spirit Azira" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="124" />
 			<param name="MoveAroundSocial1" value="124" />
@@ -2853,7 +2853,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="38" />
@@ -2874,7 +2874,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="27285" level="81" type="Monster" name="Lizard's Totem Sharuhi" title="Quest Monster">
+	<npc id="27285" level="78" type="Monster" name="Lizard's Totem Sharuhi" title="Quest Monster">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -2885,7 +2885,7 @@
 		<equipment rhand="72" /> <!-- rhand: Stormbringer -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0804" />
-			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="938.20801458" magical="656.66638089" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="354.8183475" magical="259.6406685" evasion="3" />
 			<speed>
 				<walk ground="70" />

@@ -27,7 +27,8 @@ import quests.Q10294_SevenSignsToTheMonasteryOfSilence.Q10294_SevenSignsToTheMon
 import quests.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal;
 
 /**
- * Elcadia's Tent instance zone.
+ * Defines the logic and behavior for the Elcadia's Tent instance zone.<br>
+ * This class handles the script execution for this specific instance area.
  * @author Adry_85
  */
 public class SSQElcadiasTent extends InstanceScript
@@ -39,6 +40,10 @@ public class SSQElcadiasTent extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 158;
 	
+	/**
+	 * Initializes the {@code SSQElcadiasTent} instance script.<br>
+	 * This constructor sets up the required NPCs and talk IDs for the zone.
+	 */
 	public SSQElcadiasTent()
 	{
 		super(TEMPLATE_ID);
@@ -47,12 +52,27 @@ public class SSQElcadiasTent extends InstanceScript
 		addTalkId(GRUFF_LOOKING_MAN, ELCADIA);
 	}
 	
+	/**
+	 * Shows the default dialog of the {@code Npc} when a {@code Player} talks to it.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks specific quest progress to determine if the player can enter the instance.<br>
+	 * If requirements are met, it triggers the instance entry for the correct template.<br>
+	 * Otherwise, it returns a default dialogue or finishes the instance.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} initiating the conversation.
+	 * @return A {@code String} containing the dialogue text or null.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
@@ -83,6 +103,11 @@ public class SSQElcadiasTent extends InstanceScript
 		return super.onTalk(npc, talker);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SSQElcadiasTent} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQElcadiasTent();

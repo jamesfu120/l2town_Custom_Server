@@ -28,16 +28,28 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * No PVP Zone
+ * Represents a zone where player-versus-player combat is disabled.<br>
+ * This {@code NoPvPZone} type ensures that players cannot attack each other within its boundaries.
  * @author Edoo
  */
 public class NoPvPZone extends ZoneType
 {
+	/**
+	 * Creates a new {@code NoPvPZone} instance.<br>
+	 * This zone prevents players from attacking each other.
+	 * @param id The unique identifier for this zone.
+	 */
 	public NoPvPZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's status based on the current configuration.<br>
+	 * It also broadcasts information if the creature is a {@code Player}.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -65,6 +77,12 @@ public class NoPvPZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the creature's status regarding the {@code ZoneId.NO_PVP} area.<br>
+	 * If the entity is a {@code Player}, it broadcasts their information to nearby players.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -80,6 +98,12 @@ public class NoPvPZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Enables or disables this zone.<br>
+	 * If set to {@code true}, it updates the status of players and their summons inside the zone.<br>
+	 * If set to {@code false}, it removes all characters currently inside the zone.
+	 * @param value The new enabled state to apply.
+	 */
 	@Override
 	public void setEnabled(boolean value)
 	{

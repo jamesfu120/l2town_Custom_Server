@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Asks the player to join a CC
+ * This packet is sent to the client to request joining a specific MPCC.<br>
+ * It handles the initial communication for entering a custom instance or zone.
  * @author chris_00
  */
 public class ExAskJoinMPCC extends ServerPacket
@@ -29,7 +30,9 @@ public class ExAskJoinMPCC extends ServerPacket
 	private final String _requestorName;
 	
 	/**
-	 * @param requestorName
+	 * Creates a new {@code ExAskJoinMPCC} packet.<br>
+	 * This constructor sets the name of the player requesting to join.
+	 * @param requestorName The name of the player making the request.
 	 */
 	public ExAskJoinMPCC(String requestorName)
 	{

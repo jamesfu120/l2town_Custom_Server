@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPartyRoomMember;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 
 /**
+ * This packet is sent by the client to request specific details about a party match.<br>
+ * It allows the server to provide information regarding a {@code MatchingRoom}.
  * @author Gnacik
  */
 public class RequestPartyMatchDetail extends ClientPacket
@@ -43,8 +45,7 @@ public class RequestPartyMatchDetail extends ClientPacket
 	{
 		_roomid = readInt();
 		
-		// If player click on Room all unk are 0
-		// If player click AutoJoin values are -1 1 1
+		// If the player clicks on Room, all unknowns are 0; if they click AutoJoin, the values are -1, 1, and 1.
 		_unk1 = readInt();
 		_unk2 = readInt();
 		_unk3 = readInt();
@@ -65,7 +66,8 @@ public class RequestPartyMatchDetail extends ClientPacket
 			return;
 		}
 		
-		if ((player.getLevel() >= room.getMinLevel()) && (player.getLevel() <= room.getMaxLevel()))
+		final int playerLevel = player.getLevel();
+		if ((playerLevel >= room.getMinLevel()) && (playerLevel <= room.getMaxLevel()))
 		{
 			// Remove from waiting list
 			PartyMatchWaitingList.getInstance().removePlayer(player);

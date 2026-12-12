@@ -638,6 +638,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="1" /> <!-- Guardian's Rune Lv. 1 -->
+		</skills>
 	</item>
 	<item id="102338" name="Guardian's Rune Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. Acquired XP/ SP <font color="FFBB00">+2%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 1-5: 10,000 adena -->
@@ -647,6 +650,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="2" /> <!-- Guardian's Rune Lv. 2 -->
+		</skills>
 	</item>
 	<item id="102339" name="Guardian's Rune Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. MEN <font color="FFBB00">+1</font>. Acquired XP/ SP <font color="FFBB00">+3%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 1-5: 10,000 adena -->
@@ -656,6 +662,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="3" /> <!-- Guardian's Rune Lv. 3 -->
+		</skills>
 	</item>
 	<item id="102340" name="Guardian's Rune Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. CON <font color="FFBB00">+1</font>. MEN <font color="FFBB00">+1</font>. Acquired XP/ SP <font color="FFBB00">+4%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 1-5: 10,000 adena -->
@@ -665,6 +674,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="4" /> <!-- Guardian's Rune Lv. 4 -->
+		</skills>
 	</item>
 	<item id="102341" name="Guardian's Rune Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. WIT <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. MEN <font color="FFBB00">+1</font>. Acquired XP/ SP <font color="FFBB00">+5%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 1-5: 10,000 adena -->
@@ -674,6 +686,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="5" /> <!-- Guardian's Rune Lv. 5 -->
+		</skills>
 	</item>
 	<item id="102342" name="Guardian's Rune Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. DEX <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. MEN <font color="FFBB00">+1</font>. Acquired XP/ SP <font color="FFBB00">+6%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 6-10: 20,000 adena -->
@@ -683,6 +698,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="6" /> <!-- Guardian's Rune Lv. 6 -->
+		</skills>
 	</item>
 	<item id="102343" name="Guardian's Rune Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. INT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. MEN <font color="FFBB00">+1</font>. Acquired XP/ SP <font color="FFBB00">+7%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 6-10: 20,000 adena -->
@@ -692,6 +710,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="7" /> <!-- Guardian's Rune Lv. 7 -->
+		</skills>
 	</item>
 	<item id="102344" name="Guardian's Rune Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. CON <font color="FFBB00">+1</font>. MEN <font color="FFBB00">+1</font>. Acquired XP/ SP <font color="FFBB00">+8%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 6-10: 20,000 adena -->
@@ -701,6 +722,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="8" /> <!-- Guardian's Rune Lv. 8 -->
+		</skills>
 	</item>
 	<item id="102345" name="Guardian's Rune Lv. 9 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+1</font>. WIT <font color="FFBB00">+1</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+9%</font>. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 6-10: 20,000 adena -->
@@ -710,6 +734,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="9" /> <!-- Guardian's Rune Lv. 9 -->
+		</skills>
 	</item>
 	<item id="102346" name="Guardian's Rune Lv. 10 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+1</font>. INT <font color="FFBB00">+1</font>. DEX <font color="FFBB00">+2</font>. WIT <font color="FFBB00">+2</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+10%</font>. With a 2% chance, triggers <font color="FFFF00">Full Hammer Knockdown</font> on attack. <font color="FFFF00">Full Hammer Knockdown</font>. PvP:. Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE:. Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 6-10: 20,000 adena -->
@@ -719,6 +746,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="10" /> <!-- Guardian's Rune Lv. 10 -->
+		</skills>
 	</item>
 	<item id="102347" name="Guardian's Rune Lv. 11 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+1</font>. INT <font color="FFBB00">+2</font>. DEX <font color="FFBB00">+2</font>. WIT <font color="FFBB00">+2</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+11%</font>. With a 2% chance, triggers <font color="FFFF00">Full Hammer Knockdown</font> on attack. <font color="FFFF00">Full Hammer Knockdown</font>. PvP:. Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE:. Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 11-15: 150,000 adena -->
@@ -728,6 +758,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="11" /> <!-- Guardian's Rune Lv. 11 -->
+		</skills>
 	</item>
 	<item id="102348" name="Guardian's Rune Lv. 12 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+2</font>. INT <font color="FFBB00">+2</font>. DEX <font color="FFBB00">+2</font>. WIT <font color="FFBB00">+2</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+12%</font>. With a 2% chance, triggers <font color="FFFF00">Full Hammer Knockdown</font> on attack. <font color="FFFF00">Full Hammer Knockdown</font>. PvP:. Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE:. Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 11-15: 150,000 adena -->
@@ -737,6 +770,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="12" /> <!-- Guardian's Rune Lv. 12 -->
+		</skills>
 	</item>
 	<item id="102349" name="Guardian's Rune Lv. 13 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+2</font>. INT <font color="FFBB00">+2</font>. DEX <font color="FFBB00">+2</font>. WIT <font color="FFBB00">+2</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+13%</font>. With a 2% chance, triggers <font color="FFFF00">Full Hammer Knockdown</font> on attack. <font color="FFFF00">Full Hammer Knockdown</font>. PvP:. Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE:. Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 11-15: 150,000 adena -->
@@ -746,6 +782,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="13" /> <!-- Guardian's Rune Lv. 13 -->
+		</skills>
 	</item>
 	<item id="102350" name="Guardian's Rune Lv. 14 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Guardian's Coin</font>. <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+2</font>. INT <font color="FFBB00">+2</font>. DEX <font color="FFBB00">+2</font>. WIT <font color="FFBB00">+2</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+14%</font>. With a 3% chance, triggers <font color="FFFF00">Iron Age</font> on attack. <font color="FFFF00">Iron Age</font>. PvP:. Deals 300 fixed damage to the target and nearby enemies (max 4 targets). PvE:. Deals damage to the target and nearby enemies based on your attack type (max 4 targets). - P. Atk.: P. damage. Power 5020. - M. Atk.: M. damage. Power 110. <font color=ff6666><Compounding fee></font>. Guardian's Rune Lv. 11-15: 150,000 adena -->
@@ -755,6 +794,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="14" /> <!-- Guardian's Rune Lv. 14 -->
+		</skills>
 	</item>
 	<item id="102351" name="Guardian's Rune Lv. 15 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- <font color="00FF00"><Base effect></font>. STR <font color="FFBB00">+2</font>. INT <font color="FFBB00">+2</font>. DEX <font color="FFBB00">+2</font>. WIT <font color="FFBB00">+2</font>. CON <font color="FFBB00">+2</font>. MEN <font color="FFBB00">+2</font>. Acquired XP/ SP <font color="FFBB00">+15%</font>. With a 3% chance, triggers <font color="FFFF00">Iron Age</font> on attack. <font color="FFFF00">Iron Age</font>. PvP:. Deals 300 fixed damage to the target and nearby enemies (max 4 targets). PvE:. Deals damage to the target and nearby enemies based on your attack type (max 4 targets). - P. Atk.: P. damage. Power 5020. - M. Atk.: M. damage. Power 110. -->
@@ -764,6 +806,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50812" level="15" /> <!-- Guardian's Rune Lv. 15 -->
+		</skills>
 	</item>
 	<item id="102352" name="Guardian's Coin (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A compound material for upgrading Guardian's Rune. <font color=ff6666>Note!</font>. <font color="FFFF00">The higher a Guardian's Rune's level is, the higher the compounding fee.</font> -->

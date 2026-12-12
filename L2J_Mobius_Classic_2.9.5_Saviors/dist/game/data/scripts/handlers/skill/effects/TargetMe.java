@@ -23,15 +23,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Target Me effect implementation.
+ * This class handles the "Target Me" skill effect.<br>
+ * It manages the logic for applying this specific effect to a {@code Creature}.
  * @author -Nemesiss-
  */
 public class TargetMe extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code TargetMe} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public TargetMe(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes any locked target from the {@code effected} creature.<br>
+	 * This ensures the player can select new targets again.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -41,6 +55,15 @@ public class TargetMe extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It forces the {@code effected} creature to target the {@code effector}.<br>
+	 * The target is locked if the {@code effected} creature is playable.
+	 * @param effector The creature who cast the skill or caused the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used to trigger the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

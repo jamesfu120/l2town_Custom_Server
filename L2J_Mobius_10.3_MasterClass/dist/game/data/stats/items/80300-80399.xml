@@ -74,6 +74,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80308" name="Water Dragon Coin" type="EtcItem">
 		<!-- A coin exchangeable for supply items for the warriors who are going to face the Water Dragon. Can be exchanged for supply items through the Water Dragon's Messenger after the Water Dragon appears. -->
@@ -136,6 +137,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80313" name="Scroll of Escape: Raider's Crossroads" type="EtcItem">
 		<!-- Teleports you to the Raider's Crossroads. -->
@@ -147,6 +149,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80314" name="Scroll of Escape: Parnassus" type="EtcItem">
 		<!-- Teleports you to Parnassus. -->
@@ -158,6 +161,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80315" name="Fafurion Dual Daggers" additionalName="Fragment" type="Weapon">
 		<!-- A fragment of Fafurion Dual Daggers. Can be upgraded through Fafurion's Watcher Lionel Hunter. Max HP can be more than 150,000. Cannot be imbued with an attribute, crystallized, enchanted or enhanced with a soul crystal. The item's appearance cannot be modified. -->
@@ -297,7 +301,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="R110" />
-		<set name="crystal_count" val="4476" />
+		<set name="crystal_count" val="5595" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="920" />
 		<set name="price" val="88681000" />
@@ -355,6 +359,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80323" name="Minion's Symbol" type="EtcItem">
 		<!-- A mark that only a few of Fafurion's best minions can receive. It also indicates that they are still under Fafurion's influence. Gather the marks and take them to Lupicia at the entrance of Fafurion Temple. -->
@@ -367,6 +372,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80324" name="Fragment of Power" type="EtcItem">
 		<!-- A Fragment of Power obtained by defeating Fafurion's minions. It still contains the power that Fafurion bestowed upon his men guarding his temple. Gather the fragments and take them to Lupicia at the entrance of Fafurion Temple. -->
@@ -379,6 +385,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80325" name="Deformed Claw" type="EtcItem">
 		<!-- Proof of the secret relationship between Krofins and Fafurion. The deformed claws indicate that Fafurion has bestowed some of his power upon the Krofins. Gather the claws and take them to Lionel Hunter in Heine. -->
@@ -391,6 +398,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80326" name="Broken Contract Fragments" type="EtcItem">
 		<!-- Proof that the contract between the priestess kin and Fafurion is weakening after the death of Priestess Parme. This fragment of the contract may lead you to find clues to Fafurion. Gather them and take them to Lionel Hunter in Heine. -->
@@ -403,6 +411,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80327" name="Recipe: Krishna Dual Sword (60%)" type="EtcItem">
 		<!-- For Dwarves only. A recipe for Krishna Dual Swords. Requires Create Item Lv. 15. The success rate is 60%. -->
@@ -1622,6 +1631,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80387" name="Giant's Stone: Enchant Bloody Weapon" type="EtcItem">
 		<!-- An item that increases the success rate of the Giant's Weapon Enchant Scroll by 40% when it is used to enchant an R-grade weapon. -->
@@ -1629,6 +1639,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80388" name="Mammon's Adena Box" type="EtcItem">
 		<!-- Double-click to obtain a random amount of adena. -->

@@ -28,8 +28,14 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
+/**
+ * Hidden Truth (21)
+ * @author Skache
+ */
 public class Q00021_HiddenTruth extends Quest
 {
+	private static final int MIN_LEVEL = 63;
+	
 	// NPCs
 	private static final int MYSTERIOUS_WIZARD = 31522;
 	private static final int TOMBSTONE = 31523;
@@ -47,9 +53,13 @@ public class Q00021_HiddenTruth extends Quest
 	
 	private static final Location[] PAGE_LOCS =
 	{
-		new Location(51992, -54424, -3160),
-		new Location(52328, -53400, -3160),
-		new Location(51928, -51656, -3096)
+		new Location(51462, -54539, -3160),
+		new Location(51870, -54398, -3152),
+		new Location(52164, -53964, -3152),
+		new Location(52390, -53282, -3152),
+		new Location(52058, -52071, -3080),
+		new Location(52237, -51483, -3080),
+		new Location(52024, -51262, -3096)
 	};
 	
 	private Npc _duke;
@@ -77,88 +87,156 @@ public class Q00021_HiddenTruth extends Quest
 		{
 			case "31522-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31523-03.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				spawnTheDuke(player);
 				break;
 			}
 			case "31524-06.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				spawnThePage(player);
 				break;
 			}
 			case "31526-08.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "31526-14.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				giveItems(player, CROSS_OF_EINHASAD, 1);
 				break;
 			}
-			case "1":
-			{
-				_page.getAI().setIntentionMoveTo(PAGE_LOCS[0]);
-				_page.broadcastSay(ChatType.GENERAL, "Follow me...");
-				startQuestTimer("2", 5000, _page, player, false);
-				return null;
-			}
-			case "2":
-			{
-				_page.getAI().setIntentionMoveTo(PAGE_LOCS[1]);
-				startQuestTimer("3", 12000, _page, player, false);
-				return null;
-			}
-			case "3":
-			{
-				_page.getAI().setIntentionMoveTo(PAGE_LOCS[2]);
-				startQuestTimer("4", 18000, _page, player, false);
-				return null;
-			}
-			case "4":
-			{
-				st.set("end_walk", "1");
-				_page.broadcastSay(ChatType.GENERAL, "Please check this bookcase, " + player.getName() + ".");
-				startQuestTimer("5", 47000, _page, player, false);
-				return null;
-			}
-			case "5":
-			{
-				_page.broadcastSay(ChatType.GENERAL, "I'm confused! Maybe it's time to go back.");
-				return null;
-			}
 			case "31328-05.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, CROSS_OF_EINHASAD))
 				{
-					takeItems(player, CROSS_OF_EINHASAD, 1);
+					takeItems(player, CROSS_OF_EINHASAD, -1);
 					giveItems(player, CROSS_OF_EINHASAD_NEXT_QUEST, 1);
 					st.exitQuest(false, true);
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState st = getQuestState(player, false);
+		if (st == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "1":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[0]);
+				_page.broadcastSay(ChatType.GENERAL, "Follow me...");
+				startScriptTimer("2", 3000, _page, player, false);
+				return;
+			}
+			case "2":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[1]);
+				startScriptTimer("3", 6000, _page, player, false);
+				return;
+			}
+			case "3":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[2]);
+				startScriptTimer("4", 7000, _page, player, false);
+				return;
+			}
+			case "4":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[3]);
+				startScriptTimer("5", 9000, _page, player, false);
+				return;
+			}
+			case "5":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[4]);
+				startScriptTimer("6", 16000, _page, player, false);
+				return;
+			}
+			case "6":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[5]);
+				startScriptTimer("7", 8000, _page, player, false);
+				return;
+			}
+			case "7":
+			{
+				_page.getAI().setIntentionMoveTo(PAGE_LOCS[6]);
+				startScriptTimer("8", 5000, _page, player, false);
+				return;
+			}
+			case "8":
+			{
+				st.set("end_walk", "1");
+				_page.broadcastSay(ChatType.GENERAL, "Please check this bookcase, " + player.getName() + ".");
+				startScriptTimer("9", 47000, _page, player, false);
+				return;
+			}
+			case "9":
+			{
+				_page.broadcastSay(ChatType.GENERAL, "I'm confused! Maybe it's time to go back.");
+				return;
+			}
 			case "dukeDespawn":
 			{
 				_duke.deleteMe();
 				_duke = null;
-				return null;
+				return;
 			}
 			case "pageDespawn":
 			{
 				_page.deleteMe();
 				_page = null;
-				return null;
+				return;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -171,7 +249,10 @@ public class Q00021_HiddenTruth extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getLevel() < 63) ? "31522-03.htm" : "31522-01.htm";
+				if (npc.getId() == MYSTERIOUS_WIZARD)
+				{
+					htmltext = (player.getLevel() < MIN_LEVEL) ? "31522-03.htm" : "31522-01.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -247,15 +328,15 @@ public class Q00021_HiddenTruth extends Quest
 							
 							if (_page != null)
 							{
-								cancelQuestTimer("5", _page, player);
-								cancelQuestTimer("pageDespawn", _page, player);
+								cancelScriptTimer("9", _page, player);
+								cancelScriptTimer("pageDespawn", _page, player);
 								_page.deleteMe();
 								_page = null;
 							}
 							
 							if (_duke != null)
 							{
-								cancelQuestTimer("dukeDespawn", _duke, player);
+								cancelScriptTimer("dukeDespawn", _duke, player);
 								_duke.deleteMe();
 								_duke = null;
 							}
@@ -347,7 +428,7 @@ public class Q00021_HiddenTruth extends Quest
 		{
 			_duke = addSpawn(VON_HELLMAN_DUKE, 51432, -54570, -3136, 0, false, 0);
 			_duke.broadcastSay(ChatType.GENERAL, "Who awoke me?");
-			startQuestTimer("dukeDespawn", 300000, _duke, player, false);
+			startScriptTimer("dukeDespawn", 300000, _duke, player, false);
 		}
 	}
 	
@@ -357,8 +438,8 @@ public class Q00021_HiddenTruth extends Quest
 		{
 			_page = addSpawn(VON_HELLMAN_PAGE, 51608, -54520, -3168, 0, false, 0);
 			_page.broadcastSay(ChatType.GENERAL, "My master has instructed me to be your guide, " + player.getName() + ".");
-			startQuestTimer("1", 4000, _page, player, false);
-			startQuestTimer("pageDespawn", 90000, _page, player, false);
+			startScriptTimer("1", 4000, _page, player, false);
+			startScriptTimer("pageDespawn", 120000, _page, player, false);
 		}
 	}
 }

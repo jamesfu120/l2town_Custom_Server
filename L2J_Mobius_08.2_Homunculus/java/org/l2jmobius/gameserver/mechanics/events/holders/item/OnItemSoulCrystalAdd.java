@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class handles the event triggered when a {@code SoulCrystal} is added to an item.<br>
+ * It allows for custom logic to be executed during the soul crystal addition process.
  * @author NightBR
  */
 public class OnItemSoulCrystalAdd implements IBaseEvent
@@ -33,22 +35,42 @@ public class OnItemSoulCrystalAdd implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes a new {@code OnItemSoulCrystalAdd} event.<br>
+	 * It sets the {@code Player} and the {@code Item} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @param item The {@code Item} that was added to the soul crystal.
+	 */
 	public OnItemSoulCrystalAdd(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

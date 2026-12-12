@@ -40,7 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Teleport holder
+ * This class acts as a container for teleportation data.<br>
+ * It manages the logic and information required to handle teleports within the game world.
  * @author UnAfraid
  */
 public class TeleportHolder
@@ -52,9 +53,10 @@ public class TeleportHolder
 	private final List<TeleportLocation> _teleportData = new ArrayList<>();
 	
 	/**
-	 * Constructor
-	 * @param name name of teleport list
-	 * @param type type of teleport list
+	 * Creates a new instance of {@code TeleportHolder}.<br>
+	 * This constructor initializes the holder with a specific name and teleport type.
+	 * @param name The display name for this teleport list.
+	 * @param type The category or type of teleport assigned to this holder.
 	 */
 	public TeleportHolder(String name, TeleportType type)
 	{
@@ -63,8 +65,8 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Gets list identification (name).
-	 * @return list name
+	 * Retrieves the name of this teleport holder.
+	 * @return The {@code String} name of the teleport list.
 	 */
 	public String getName()
 	{
@@ -72,8 +74,8 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Gets type of teleport list.
-	 * @return type of list
+	 * Retrieves the teleport type of this holder.
+	 * @return the {@code TeleportType} associated with this instance.
 	 */
 	public TeleportType getType()
 	{
@@ -81,8 +83,9 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Create new teleport location in this holder.
-	 * @param locData information about teleport location
+	 * Adds a new location to the teleport list.<br>
+	 * The method creates a {@code TeleportLocation} object using the provided data.
+	 * @param locData the statistics containing the location information
 	 */
 	public void registerLocation(StatSet locData)
 	{
@@ -90,9 +93,10 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Gets teleport location with specific index.
-	 * @param locationId index of location (begins with {@code 0})
-	 * @return instance of {@link TeleportLocation} if found otherwise {@code null}
+	 * Retrieves a specific teleport location from the list.<br>
+	 * The method uses the provided ID to find the correct data.
+	 * @param locationId The unique identifier for the teleport location.
+	 * @return The {@code TeleportLocation} object corresponding to the ID.
 	 */
 	public TeleportLocation getLocation(int locationId)
 	{
@@ -100,8 +104,8 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Gets all teleport locations registered in current holder.
-	 * @return collection of {@link TeleportLocation}
+	 * Retrieves the list of all registered teleport locations.
+	 * @return a {@code List} containing all {@code TeleportLocation} objects.
 	 */
 	public List<TeleportLocation> getLocations()
 	{
@@ -109,9 +113,10 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Build HTML message from teleport list and send it to player.
-	 * @param player receiver of HTML message
-	 * @param npc teleporter
+	 * Displays the list of available teleports to a specific player.<br>
+	 * This method sends the teleport data associated with an {@code Npc}.
+	 * @param player The {@code Player} who will see the teleport list.
+	 * @param npc The {@code Npc} that owns the teleport list.
 	 */
 	public void showTeleportList(Player player, Npc npc)
 	{
@@ -119,10 +124,12 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Build HTML message from teleport list and send it to player.
-	 * @param player receiver of HTML message
-	 * @param npc teleporter
-	 * @param bypass bypass used while building message
+	 * Displays a list of available teleports to the player.<br>
+	 * This method generates an HTML message containing teleport buttons.<br>
+	 * It handles fee calculations and quest zone filtering.
+	 * @param player The {@code Player} who will view the teleport list.
+	 * @param npc The {@code Npc} that triggers the display.
+	 * @param bypass A {@code String} used as a unique identifier for the bypass action.
 	 */
 	public void showTeleportList(Player player, Npc npc, String bypass)
 	{
@@ -179,10 +186,12 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Teleports player to final location
-	 * @param player player being teleported
-	 * @param npc teleporter
-	 * @param locId destination
+	 * Teleports a {@code Player} to a specific location via an {@code Npc}.<br>
+	 * This method validates the player status, siege conditions, and required fees.<br>
+	 * It also checks for necessary permissions like noblesse status.
+	 * @param player The {@code Player} who wants to teleport.
+	 * @param npc The {@code Npc} providing the teleport service.
+	 * @param locId The unique identifier for the destination location.
 	 */
 	public void doTeleport(Player player, Npc npc, int locId)
 	{
@@ -252,15 +261,16 @@ public class TeleportHolder
 		}
 		
 		// Check if player should pay fee.
-		if (shouldPayFee(player, loc) && !player.destroyItemByItemId(ItemProcessType.FEE, loc.getFeeId(), calculateFee(player, loc), npc, true))
+		final int feeId = loc.getFeeId();
+		if (shouldPayFee(player, loc) && !player.destroyItemByItemId(ItemProcessType.FEE, feeId, calculateFee(player, loc), npc, true))
 		{
-			if (loc.getFeeId() == Inventory.ADENA_ID)
+			if (feeId == Inventory.ADENA_ID)
 			{
 				player.sendPacket(SystemMessageId.NOT_ENOUGH_ADENA);
 			}
 			else
 			{
-				player.sendMessage("You do not have enough " + getItemName(loc.getFeeId(), true) + ".");
+				player.sendMessage("You do not have enough " + getItemName(feeId, true) + ".");
 			}
 			return;
 		}
@@ -269,10 +279,12 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Check if player have to play fee or not.
-	 * @param player player which request teleport
-	 * @param loc location where player should be teleported
-	 * @return {@code true} when all requirements are met otherwise {@code false}
+	 * Determines if the {@code Player} must pay a fee to use a specific teleport.<br>
+	 * It checks if the teleport is not normal or if the player exceeds the free level limit.<br>
+	 * The check also considers active subclasses and the location's fee settings.
+	 * @param player The {@code Player} attempting to teleport.
+	 * @param loc The {@code TeleportLocation} being accessed.
+	 * @return {@code true} if a fee is required, {@code false} otherwise.
 	 */
 	private boolean shouldPayFee(Player player, TeleportLocation loc)
 	{
@@ -280,12 +292,12 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Calculate fee amount for requested teleport.<br>
-	 * For characters below level 77 teleport service is free.<br>
-	 * From 8.00 pm to 00.00 from Monday till Tuesday for all characters there's a 50% discount on teleportation services
-	 * @param player player which request teleport
-	 * @param loc location where player should be teleported
-	 * @return fee amount
+	 * Calculates the cost required for a player to use a teleport.<br>
+	 * It checks if the player qualifies for a free teleport based on their level and subclass.<br>
+	 * It also applies a discount during specific hours on certain days of the week.
+	 * @param player The {@code Player} attempting to teleport.
+	 * @param loc The {@code TeleportLocation} being accessed.
+	 * @return The total fee amount as a {@code long}.
 	 */
 	private long calculateFee(Player player, TeleportLocation loc)
 	{
@@ -308,14 +320,21 @@ public class TeleportHolder
 		return loc.getFeeCount();
 	}
 	
+	/**
+	 * Checks if the teleport type is considered a standard movement.<br>
+	 * This returns {@code true} for both {@code NORMAL} and {@code HUNTING} types.
+	 * @return {@code true} if it is a normal or hunting teleport, {@code false} otherwise.
+	 */
 	private boolean isNormalTeleport()
 	{
 		return (_type == TeleportType.NORMAL) || (_type == TeleportType.HUNTING);
 	}
 	
 	/**
-	 * Check if teleport list is for noblesse or not.
-	 * @return {@code true} if is for noblesse otherwise {@code false}
+	 * Checks if the teleport type belongs to a Noblesse category.<br>
+	 * It returns {@code true} for both {@code NOBLES_ADENA} and {@code NOBLES_TOKEN}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @return {@code true} if the teleport is a Noblesse type, {@code false} otherwise.
 	 */
 	public boolean isNoblesse()
 	{
@@ -323,10 +342,11 @@ public class TeleportHolder
 	}
 	
 	/**
-	 * Gets name of specified item.
-	 * @param itemId template id of item
-	 * @param fstring prefer using client strings
-	 * @return item name
+	 * Retrieves the display name for a specific item ID.<br>
+	 * It handles special cases for currency and unique point types.
+	 * @param itemId The unique identifier of the item to look up.
+	 * @param fstring If {@code true}, it returns formatted strings for specific currencies.
+	 * @return The name of the item as a {@code String}.
 	 */
 	private String getItemName(int itemId, boolean fstring)
 	{

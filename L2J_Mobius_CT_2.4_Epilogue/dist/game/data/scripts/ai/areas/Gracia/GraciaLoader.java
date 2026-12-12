@@ -55,7 +55,8 @@ import ai.areas.Gracia.vehicles.SoDController.SoDController;
 import ai.areas.Gracia.vehicles.SoIController.SoIController;
 
 /**
- * Gracia class-loader.
+ * This class serves as the loader for the {@code Gracia} area scripts.<br>
+ * It initializes and manages the AI, instances, and vehicles specific to this region.
  * @author Mobius
  */
 public class GraciaLoader
@@ -103,9 +104,16 @@ public class GraciaLoader
 		SoDController.class,
 	};
 	
+	/**
+	 * This is the main entry point for the {@code GraciaLoader} class.<br>
+	 * It initializes and loads all required scripts from the {@code SCRIPTS} array.<br>
+	 * Any errors during instantiation are logged as severe errors.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
-		LOGGER.info(GraciaLoader.class.getSimpleName() + ": Loading Gracia related scripts.");
+		final String loaderName = GraciaLoader.class.getSimpleName();
+		LOGGER.info(loaderName + ": Loading Gracia related scripts.");
 		for (Class<?> script : SCRIPTS)
 		{
 			try
@@ -114,7 +122,7 @@ public class GraciaLoader
 			}
 			catch (Exception e)
 			{
-				LOGGER.log(Level.SEVERE, GraciaLoader.class.getSimpleName() + ": Failed loading " + script.getSimpleName() + ":", e);
+				LOGGER.log(Level.SEVERE, loaderName + ": Failed loading " + script.getSimpleName() + ":", e);
 			}
 		}
 	}

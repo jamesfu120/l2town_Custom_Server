@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Focus Energy effect implementation.
+ * This class handles the {@code FocusEnergy} effect.<br>
+ * It manages the logic for applying focus momentum to a creature.
  * @author DS
  */
 public class FocusMomentum extends AbstractEffect
@@ -36,18 +37,38 @@ public class FocusMomentum extends AbstractEffect
 	private final int _amount;
 	private final int _maxCharges;
 	
+	/**
+	 * Creates a new {@code FocusMomentum} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the amount and maximum charges based on provided parameters.
+	 * @param params The {@code StatSet} containing configuration data for this effect.
+	 */
 	public FocusMomentum(StatSet params)
 	{
 		_amount = params.getInt("amount", 1);
 		_maxCharges = params.getInt("maxCharges", 0);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect of this skill to a target.<br>
+	 * This method updates the player's charges based on the defined amount.<br>
+	 * It sends system messages if the charge limit is reached or increased.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

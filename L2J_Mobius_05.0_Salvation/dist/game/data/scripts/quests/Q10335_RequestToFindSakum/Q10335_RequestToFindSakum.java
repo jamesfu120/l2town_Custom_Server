@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10335_RequestToFindSakum;
 
@@ -21,7 +25,6 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -30,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Request To Find Sakum (10335)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10335_RequestToFindSakum extends Quest
 {
@@ -48,13 +51,17 @@ public class Q10335_RequestToFindSakum extends Quest
 	private static final int MIN_LEVEL = 23;
 	private static final int MAX_LEVEL = 40;
 	
+	// Rewards
+	private static final int EXP_REWARD = 350000;
+	private static final int SP_REWARD = 84;
+	private static final int ADENA_REWARD = 90000;
+	
 	public Q10335_RequestToFindSakum()
 	{
 		super(10335);
 		addStartNpc(BATHIS);
 		addTalkId(BATHIS, KALLESIN, ZENATH);
 		addKillId(SKELETON_TRACKER, SKELETON_BOWMAN, RUIN_SPARTOI, RUIN_ZOMBIE, RUIN_ZOMBIE_LEADER);
-		addCondNotRace(Race.ERTHEIA, "30332-08.html");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "30332-07.html");
 	}
 	
@@ -78,7 +85,14 @@ public class Q10335_RequestToFindSakum extends Quest
 			}
 			case "30332-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
@@ -87,6 +101,10 @@ public class Q10335_RequestToFindSakum extends Quest
 				if (qs.isCond(1))
 				{
 					qs.setCond(2);
+					qs.setMemoStateEx(SKELETON_TRACKER, 0);
+					qs.setMemoStateEx(SKELETON_BOWMAN, 0);
+					qs.setMemoStateEx(RUIN_SPARTOI, 0);
+					qs.setMemoStateEx(RUIN_ZOMBIE, 0);
 					htmltext = event;
 				}
 				break;
@@ -95,7 +113,8 @@ public class Q10335_RequestToFindSakum extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					addExpAndSp(player, 350000, 84);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -207,39 +226,34 @@ public class Q10335_RequestToFindSakum extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
-			int killedTracker = qs.getInt("killed_" + SKELETON_TRACKER);
-			int killedBowman = qs.getInt("killed_" + SKELETON_BOWMAN);
-			int killedRuinSpartois = qs.getInt("killed_" + RUIN_SPARTOI);
-			int killedZombie = qs.getInt("killed_" + RUIN_ZOMBIE);
-			
 			switch (npc.getId())
 			{
 				case SKELETON_TRACKER:
 				{
+					final int killedTracker = qs.getMemoStateEx(SKELETON_TRACKER);
 					if (killedTracker < 10)
 					{
-						killedTracker++;
-						qs.set("killed_" + SKELETON_TRACKER, killedTracker);
+						qs.setMemoStateEx(SKELETON_TRACKER, killedTracker + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case SKELETON_BOWMAN:
 				{
+					final int killedBowman = qs.getMemoStateEx(SKELETON_BOWMAN);
 					if (killedBowman < 10)
 					{
-						killedBowman++;
-						qs.set("killed_" + SKELETON_BOWMAN, killedBowman);
+						qs.setMemoStateEx(SKELETON_BOWMAN, killedBowman + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case RUIN_SPARTOI:
 				{
-					if (killedRuinSpartois < 15)
+					final int killedRuinSpartoi = qs.getMemoStateEx(RUIN_SPARTOI);
+					if (killedRuinSpartoi < 15)
 					{
-						killedRuinSpartois++;
-						qs.set("killed_" + RUIN_SPARTOI, killedRuinSpartois);
+						qs.setMemoStateEx(RUIN_SPARTOI, killedRuinSpartoi + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
@@ -247,17 +261,22 @@ public class Q10335_RequestToFindSakum extends Quest
 				case RUIN_ZOMBIE:
 				case RUIN_ZOMBIE_LEADER:
 				{
+					final int killedZombie = qs.getMemoStateEx(RUIN_ZOMBIE);
 					if (killedZombie < 15)
 					{
-						killedZombie++;
-						qs.set("killed_" + RUIN_ZOMBIE, killedZombie);
+						qs.setMemoStateEx(RUIN_ZOMBIE, killedZombie + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 			
-			if ((killedTracker == 10) && (killedBowman == 10) && (killedRuinSpartois == 15) && (killedZombie == 15))
+			final int killedTrackers = qs.getMemoStateEx(SKELETON_TRACKER);
+			final int killedBowmans = qs.getMemoStateEx(SKELETON_BOWMAN);
+			final int killedRuinSpartois = qs.getMemoStateEx(RUIN_SPARTOI);
+			final int killedZombies = qs.getMemoStateEx(RUIN_ZOMBIE);
+			
+			if ((killedTrackers == 10) && (killedBowmans == 10) && (killedRuinSpartois == 15) && (killedZombies == 15))
 			{
 				qs.setCond(3, true);
 			}
@@ -271,10 +290,10 @@ public class Q10335_RequestToFindSakum extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(4);
-			npcLogList.add(new NpcLogListHolder(SKELETON_TRACKER, false, qs.getInt("killed_" + SKELETON_TRACKER)));
-			npcLogList.add(new NpcLogListHolder(SKELETON_BOWMAN, false, qs.getInt("killed_" + SKELETON_BOWMAN)));
-			npcLogList.add(new NpcLogListHolder(RUIN_SPARTOI, false, qs.getInt("killed_" + RUIN_SPARTOI)));
-			npcLogList.add(new NpcLogListHolder(RUIN_ZOMBIE, false, qs.getInt("killed_" + RUIN_ZOMBIE)));
+			npcLogList.add(new NpcLogListHolder(SKELETON_TRACKER, false, qs.getMemoStateEx(SKELETON_TRACKER)));
+			npcLogList.add(new NpcLogListHolder(SKELETON_BOWMAN, false, qs.getMemoStateEx(SKELETON_BOWMAN)));
+			npcLogList.add(new NpcLogListHolder(RUIN_SPARTOI, false, qs.getMemoStateEx(RUIN_SPARTOI)));
+			npcLogList.add(new NpcLogListHolder(RUIN_ZOMBIE, false, qs.getMemoStateEx(RUIN_ZOMBIE)));
 			return npcLogList;
 		}
 		

@@ -30,6 +30,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Base class for named variable storage with change tracking.
  * @author UnAfraid, Mobius
  */
 public abstract class AbstractVariables extends StatSet
@@ -41,13 +42,18 @@ public abstract class AbstractVariables extends StatSet
 	protected final Set<String> _deleted = new HashSet<>(4);
 	protected final Lock _saveLock = new ReentrantLock();
 	
+	/**
+	 * Initializes a new instance backed by a {@code ConcurrentHashMap}.
+	 */
 	protected AbstractVariables()
 	{
 		super(ConcurrentHashMap::new);
 	}
 	
 	/**
-	 * Overriding following methods to prevent from doing useless database operations if there is no changes since player's login.
+	 * Tracks the change then sets the named variable to a {@code boolean} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code boolean} value to assign
 	 */
 	
 	@Override
@@ -56,54 +62,99 @@ public abstract class AbstractVariables extends StatSet
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to a {@code byte} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code byte} value to assign
+	 */
 	@Override
 	public void set(String name, byte value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to a {@code short} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code short} value to assign
+	 */
 	@Override
 	public void set(String name, short value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to an {@code int} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code int} value to assign
+	 */
 	@Override
 	public void set(String name, int value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to a {@code long} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code long} value to assign
+	 */
 	@Override
 	public void set(String name, long value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to a {@code float} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code float} value to assign
+	 */
 	@Override
 	public void set(String name, float value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to a {@code double} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code double} value to assign
+	 */
 	@Override
 	public void set(String name, double value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to a {@code String} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code String} value to assign
+	 */
 	@Override
 	public void set(String name, String value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to an {@code Enum} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code Enum} value to assign
+	 */
 	@Override
 	public void set(String name, Enum<?> value)
 	{
 		setTracked(name, () -> super.set(name, value));
 	}
 	
+	/**
+	 * Tracks the change then sets the named variable to an {@code Object} value.
+	 * @param name unique identifier for the variable
+	 * @param value {@code Object} value to assign
+	 */
 	@Override
 	public void set(String name, Object value)
 	{
@@ -111,8 +162,8 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * Track variable changes for optimized database operations.
-	 * @param name the name of the variable
+	 * Records that the named variable was added or modified and flags pending changes.
+	 * @param name name of the variable to track
 	 */
 	protected void trackChange(String name)
 	{
@@ -139,10 +190,10 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * Put's entry to the variables and marks as changed if required (<i>Useful when restoring to do not save them again</i>).
-	 * @param name the name of the variable
-	 * @param value the value to set
-	 * @param markAsChanged
+	 * Sets the named variable to a {@code String} value, optionally recording the change.
+	 * @param name unique identifier for the variable
+	 * @param value {@code String} value to assign
+	 * @param markAsChanged {@code true} to record this update in the change tracker
 	 */
 	public void set(String name, String value, boolean markAsChanged)
 	{
@@ -164,9 +215,9 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * Return true if there exists a record for the variable name.
-	 * @param name the name of the variable
-	 * @return if the variable exists
+	 * Checks whether a variable with the given name exists.
+	 * @param name name of the variable to search for
+	 * @return {@code true} if the variable exists, {@code false} otherwise
 	 */
 	public boolean hasVariable(String name)
 	{
@@ -174,7 +225,8 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * @return {@code true} if changes are made since last load/save.
+	 * Returns whether any variables have pending changes.
+	 * @return {@code true} if there are pending changes, {@code false} otherwise
 	 */
 	public boolean hasChanges()
 	{
@@ -182,10 +234,10 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * Atomically sets the value to the given updated value if the current value {@code ==} the expected value.
-	 * @param expect the extpected value
-	 * @param update the update value
-	 * @return {@code true} if successful. {@code false} return indicates that the actual value was not equal to the expected value.
+	 * Atomically sets the change-tracking flag to the update value if it currently equals the expected value.
+	 * @param expect expected current value
+	 * @param update new value to set if the expectation holds
+	 * @return {@code true} if the update succeeded, {@code false} otherwise
 	 */
 	public boolean compareAndSetChanges(boolean expect, boolean update)
 	{
@@ -193,8 +245,8 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * Removes the given variable.
-	 * @param name the name of the variable
+	 * Removes the named variable and updates change tracking, scheduling a delete only if it was persisted.
+	 * @param name unique name of the variable to remove
 	 */
 	@Override
 	public void remove(String name)
@@ -230,7 +282,7 @@ public abstract class AbstractVariables extends StatSet
 	}
 	
 	/**
-	 * Clears change tracking sets.
+	 * Clears the added, modified and deleted change-tracking sets.
 	 */
 	protected void clearChangeTracking()
 	{

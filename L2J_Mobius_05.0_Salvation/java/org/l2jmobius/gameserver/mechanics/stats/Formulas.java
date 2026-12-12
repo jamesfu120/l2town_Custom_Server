@@ -37,6 +37,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Position;
 import org.l2jmobius.gameserver.entity.actor.instance.SiegeFlag;
 import org.l2jmobius.gameserver.entity.actor.instance.StaticObject;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.item.Armor;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
@@ -60,7 +61,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * Global calculations.
+ * This class provides global calculation logic for various game mechanics.<br>
+ * It contains utility methods used to determine stats, damage, and other numerical values across the server.
  */
 public class Formulas
 {
@@ -75,15 +77,29 @@ public class Formulas
 	private static final byte MELEE_ATTACK_RANGE = 40;
 	
 	/**
-	 * Return the period between 2 regeneration task (3s for Creature, 5 min for Door).
-	 * @param creature
-	 * @return
+	 * Retrieves the health regeneration period for a specific {@code Creature}.<br>
+	 * This method returns a modified value if the creature is a door.
+	 * @param creature The {@code Creature} to check.
+	 * @return The regeneration period as an {@code int}.
 	 */
 	public static int getRegeneratePeriod(Creature creature)
 	{
 		return creature.isDoor() ? HP_REGENERATE_PERIOD * 100 : HP_REGENERATE_PERIOD;
 	}
 	
+	/**
+	 * Calculates the final physical damage dealt by an attacker to a target.<br>
+	 * This method accounts for defense, critical hits, traits, and class balances.<br>
+	 * It also applies modifiers for backstabs, skill power, and special statuses.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used to perform the attack.
+	 * @param backstab A boolean indicating if the attack is a backstab.
+	 * @param power The base power value of the skill.
+	 * @param shld The shield defense status of the target.
+	 * @param ss A boolean indicating if the special shot bonus applies.
+	 * @return The final calculated damage as a {@code double}.
+	 */
 	public static double calcBlowDamage(Creature attacker, Creature target, Skill skill, boolean backstab, double power, byte shld, boolean ss)
 	{
 		double defence = target.getPDef();
@@ -101,12 +117,15 @@ public class Formulas
 			}
 		}
 		
+		final CreatureStat attackerStat = attacker.getStat();
+		final CreatureStat targetStat = target.getStat();
+		
 		// Critical
-		final double criticalMod = attacker.getStat().getValue(Stat.CRITICAL_DAMAGE, 1);
-		final double criticalPositionMod = attacker.getStat().getPositionTypeValue(Stat.CRITICAL_DAMAGE, Position.getPosition(attacker, target));
-		final double criticalVulnMod = target.getStat().getValue(Stat.DEFENCE_CRITICAL_DAMAGE, 1);
-		final double criticalAddMod = attacker.getStat().getValue(Stat.CRITICAL_DAMAGE_ADD, 0);
-		final double criticalAddVuln = target.getStat().getValue(Stat.DEFENCE_CRITICAL_DAMAGE_ADD, 0);
+		final double criticalMod = attackerStat.getValue(Stat.CRITICAL_DAMAGE, 1);
+		final double criticalPositionMod = attackerStat.getPositionTypeValue(Stat.CRITICAL_DAMAGE, Position.getPosition(attacker, target));
+		final double criticalVulnMod = Math.max(0.2, 2 - targetStat.getValue(Stat.DEFENCE_CRITICAL_DAMAGE, 1)); // The limit for reducing critical damage is 80% (0.2).
+		final double criticalAddMod = attackerStat.getValue(Stat.CRITICAL_DAMAGE_ADD, 0);
+		final double criticalAddVuln = targetStat.getValue(Stat.DEFENCE_CRITICAL_DAMAGE_ADD, 0);
 		final double criticalSkillMod = calcCritDamage(attacker, target, skill) / 2;
 		
 		// Trait, elements
@@ -118,7 +137,7 @@ public class Formulas
 		final double pvpPveMod = calculatePvpPveBonus(attacker, target, skill, true);
 		
 		// Initial damage
-		final double ssmod = ss ? (2 + (attacker.getStat().getValue(Stat.SHOTS_BONUS) / 100)) : 1; // 2.04 for dual weapon?
+		final double ssmod = ss ? 2 * attacker.getStat().getValue(Stat.SHOTS_BONUS) : 1; // 2.04 for dual weapon?
 		final double cdMult = criticalMod * (((criticalPositionMod - 1) / 2) + 1) * (((criticalVulnMod - 1) / 2) + 1);
 		final double cdPatk = (criticalAddMod + criticalAddVuln) * criticalSkillMod;
 		final Position position = Position.getPosition(attacker, target);
@@ -141,10 +160,9 @@ public class Formulas
 			defence *= attacker.isPlayable() ? ClassBalanceConfig.PVP_BLOW_SKILL_DEFENCE_MULTIPLIERS[target.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_BLOW_SKILL_DEFENCE_MULTIPLIERS[target.asPlayer().getPlayerClass().getId()];
 		}
 		
-		final double skillPower = power + attacker.getStat().getValue(Stat.SKILL_POWER_ADD, 0);
+		final double skillPower = power + attackerStat.getValue(Stat.SKILL_POWER_ADD, 0);
 		
-		// ........................_____________________________Initial Damage____________________________...___________Position Additional Damage___________..._CriticalAdd_
-		// ATTACK CALCULATION 77 * [(skillpower+patk) * 0.666 * cdbonus * cdPosBonusHalf * cdVulnHalf * ss + isBack0.2Side0.05 * (skillpower+patk*ss) * random + 6 * cd_patk] / pdef
+		// Calculate the attack value by multiplying the sum of skill power and patk by 0.666, then applying various bonuses and penalties before dividing by pdef.
 		// ````````````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^```^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^```^^^^^^^^^^^^
 		final double baseMod = (77 * (((skillPower + attacker.getPAtk()) * 0.666) + (isPosition * (skillPower + attacker.getPAtk()) * randomMod) + (6 * cdPatk))) / defence;
 		final double damage = baseMod * ssmod * cdMult * weaponTraitMod * generalTraitMod * weaknessMod * attributeMod * randomMod * pvpPveMod * balanceMod;
@@ -152,17 +170,32 @@ public class Formulas
 		return damage;
 	}
 	
+	/**
+	 * Calculates the magic damage dealt by an attacker to a target.<br>
+	 * This method applies various modifiers including skill power, defense, and critical hits.<br>
+	 * It also handles special conditions like spirit shots and magic failure mechanics.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @param mAtk The magic attack value of the attacker.
+	 * @param power The base power of the skill.
+	 * @param mDef The magic defense value of the target.
+	 * @param sps Whether the attack is a spirit shot.
+	 * @param bss Whether the attack is a bonus spirit shot.
+	 * @param mcrit Whether the attack is a critical hit.
+	 * @return The final calculated damage as a {@code double}.
+	 */
 	public static double calcMagicDam(Creature attacker, Creature target, Skill skill, double mAtk, double power, double mDef, boolean sps, boolean bss, boolean mcrit)
 	{
 		// Bonus Spirit shot.
 		final double shotsBonus;
 		if (bss)
 		{
-			shotsBonus = 4 + (attacker.getStat().getValue(Stat.SHOTS_BONUS) / 100);
+			shotsBonus = 4 * attacker.getStat().getValue(Stat.SHOTS_BONUS);
 		}
 		else if (sps)
 		{
-			shotsBonus = 2 + (attacker.getStat().getValue(Stat.SHOTS_BONUS) / 100);
+			shotsBonus = 2 * attacker.getStat().getValue(Stat.SHOTS_BONUS);
 		}
 		else
 		{
@@ -227,12 +260,14 @@ public class Formulas
 	}
 	
 	/**
-	 * Returns true in case of critical hit
-	 * @param rateValue
-	 * @param skill
-	 * @param creature
-	 * @param target
-	 * @return
+	 * Determines if an attack results in a critical hit.<br>
+	 * This method calculates the probability based on whether the action is a magical skill, physical skill, or auto-attack.<br>
+	 * It accounts for creature stats, target defenses, level differences, and class balance multipliers.
+	 * @param rateValue The base critical rate value used for calculations.
+	 * @param creature The entity performing the attack.
+	 * @param target The entity receiving the attack.
+	 * @param skill The {@code Skill} being executed; if {@code null}, it is treated as an auto-attack.
+	 * @return {@code true} if the attack is a critical hit, {@code false} otherwise.
 	 */
 	public static boolean calcCrit(double rateValue, Creature creature, Creature target, Skill skill)
 	{
@@ -251,17 +286,20 @@ public class Formulas
 					return Math.min(magicRate * magicSkillBaseRateMod, 320) > Rnd.get(1000);
 				}
 				
-				final double defenceMagicCriticalRate = target.getStat().getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE, 1) - 1;
-				double magicRateFinal = (magicRate - target.getStat().getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE_ADD, 0)) * (1 - Math.min(0.8, defenceMagicCriticalRate));
+				final CreatureStat targetStat = target.getStat();
+				final double defenceMagicCriticalRate = targetStat.getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE, 1) - 1;
+				double magicRateFinal = (magicRate - targetStat.getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE_ADD, 0)) * (1 - Math.min(0.8, defenceMagicCriticalRate));
 				if ((creature.getLevel() >= 78) || (target.getLevel() >= 78))
 				{
-					magicRateFinal += Math.sqrt(creature.getLevel()) + ((creature.getLevel() - target.getLevel()) / 25);
+					final int creatureLevel = creature.getLevel();
+					magicRateFinal += Math.sqrt(creatureLevel) + ((creatureLevel - target.getLevel()) / 25);
 				}
 				
 				double balanceMod = 1;
 				if (creature.isPlayable())
 				{
-					balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_MAGICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[creature.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_MAGICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[creature.asPlayer().getPlayerClass().getId()];
+					final int playerClassId = creature.asPlayer().getPlayerClass().getId();
+					balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_MAGICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[playerClassId] : ClassBalanceConfig.PVE_MAGICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[playerClassId];
 				}
 				
 				return Math.clamp((magicSkillBaseRateMod * magicRateFinal) * balanceMod, 30, PlayerConfig.MAX_MCRIT_RATE) > Rnd.get(1000);
@@ -289,15 +327,17 @@ public class Formulas
 			double balanceMod = 1;
 			if (creature.isPlayable())
 			{
-				balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[creature.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_PHYSICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[creature.asPlayer().getPlayerClass().getId()];
+				final int playerClassId = creature.asPlayer().getPlayerClass().getId();
+				balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[playerClassId] : ClassBalanceConfig.PVE_PHYSICAL_SKILL_CRITICAL_CHANCE_MULTIPLIERS[playerClassId];
 			}
 			
 			return Math.clamp((((baseRate / 100) + 1) * physicalSkillRateFinal) * balanceMod, 30, PlayerConfig.MAX_PSKILLCRIT_RATE) > Rnd.get(1000);
 		}
 		
 		// Autoattack critical rate.
-		final double defenceCriticalRate = target.getStat().getValue(Stat.DEFENCE_CRITICAL_RATE, 1) - 1;
-		final double attackRateMod = (baseRate - target.getStat().getValue(Stat.DEFENCE_CRITICAL_RATE_ADD, 0)) * (1 - Math.min(0.8, defenceCriticalRate));
+		final CreatureStat targetStat = target.getStat();
+		final double defenceCriticalRate = targetStat.getValue(Stat.DEFENCE_CRITICAL_RATE, 1) - 1;
+		final double attackRateMod = (baseRate - targetStat.getValue(Stat.DEFENCE_CRITICAL_RATE_ADD, 0)) * (1 - Math.min(0.8, defenceCriticalRate));
 		final double criticalPositionBonus = calcCriticalPositionBonus(creature, target);
 		final double criticalHeightBonus = calcCriticalHeightBonus(creature, target);
 		double attackRate = attackRateMod * criticalPositionBonus * criticalHeightBonus;
@@ -305,23 +345,27 @@ public class Formulas
 		// Autoattack critical depends on level difference at high levels as well.
 		if ((creature.getLevel() >= 78) || (target.getLevel() >= 78))
 		{
-			attackRate += (Math.sqrt(creature.getLevel()) * (creature.getLevel() - target.getLevel()) * 0.125);
+			final int creatureLevel = creature.getLevel();
+			attackRate += (Math.sqrt(creatureLevel) * (creatureLevel - target.getLevel()) * 0.125);
 		}
 		
 		double balanceMod = 1;
 		if (creature.isPlayable())
 		{
-			balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_ATTACK_CRITICAL_CHANCE_MULTIPLIERS[creature.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_CRITICAL_CHANCE_MULTIPLIERS[creature.asPlayer().getPlayerClass().getId()];
+			final int playerClassId = creature.asPlayer().getPlayerClass().getId();
+			balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_ATTACK_CRITICAL_CHANCE_MULTIPLIERS[playerClassId] : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_CRITICAL_CHANCE_MULTIPLIERS[playerClassId];
 		}
 		
 		return Math.clamp(attackRate * balanceMod, 30, PlayerConfig.MAX_PCRIT_RATE) > Rnd.get(1000);
 	}
 	
 	/**
-	 * Gets the default (10% for side, 30% for back) positional critical rate bonus and multiplies it by any buffs that give positional critical rate bonus.
-	 * @param creature the attacker.
-	 * @param target the target.
-	 * @return a multiplier representing the positional critical rate bonus. Autoattacks for example get this bonus on top of the already capped critical rate of 500.
+	 * Calculates the critical rate bonus based on the relative position of the attacker to the target.<br>
+	 * It applies a multiplier depending on whether the attack comes from the side or the back.<br>
+	 * Attacks from the front use the base critical rate value.
+	 * @param creature The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} being attacked.
+	 * @return The calculated critical rate as a {@code double}.
 	 */
 	public static double calcCriticalPositionBonus(Creature creature, Creature target)
 	{
@@ -343,16 +387,27 @@ public class Formulas
 		}
 	}
 	
+	/**
+	 * Calculates the critical height bonus based on the vertical distance between two locations.<br>
+	 * This method compares the Z coordinates of the source and target positions.<br>
+	 * It applies a multiplier to the difference and adds a base value.
+	 * @param from The starting location of the action.
+	 * @param target The destination location of the action.
+	 * @return The calculated critical height bonus as a double.
+	 */
 	public static double calcCriticalHeightBonus(ILocational from, ILocational target)
 	{
 		return ((((Math.clamp(from.getZ() - target.getZ(), -25, 25) * 4) / 5) + 10) / 100) + 1;
 	}
 	
 	/**
-	 * @param attacker
-	 * @param target
-	 * @param skill {@code skill} to be used in the calculation, else calculation will result for autoattack.
-	 * @return regular critical damage bonus. Positional bonus is excluded!
+	 * Calculates the final critical damage multiplier for an attack.<br>
+	 * This method determines if the skill is magic or physical to select the correct stats.<br>
+	 * It also applies class balance multipliers and target defense reductions.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used, or {@code null} for auto-attacks.
+	 * @return The calculated critical damage multiplier as a {@code double}.
 	 */
 	public static double calcCritDamage(Creature attacker, Creature target, Skill skill)
 	{
@@ -369,7 +424,8 @@ public class Formulas
 				defenceCriticalDamage = target.getStat().getValue(Stat.DEFENCE_MAGIC_CRITICAL_DAMAGE, 1);
 				if (attacker.isPlayable())
 				{
-					balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_MAGICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_MAGICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()];
+					final int playerId = attacker.asPlayer().getPlayerClass().getId();
+					balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_MAGICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[playerId] : ClassBalanceConfig.PVE_MAGICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[playerId];
 				}
 			}
 			else
@@ -378,18 +434,21 @@ public class Formulas
 				defenceCriticalDamage = target.getStat().getValue(Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_DAMAGE, 1);
 				if (attacker.isPlayable())
 				{
-					balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_PHYSICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()];
+					final int playerId = attacker.asPlayer().getPlayerClass().getId();
+					balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[playerId] : ClassBalanceConfig.PVE_PHYSICAL_SKILL_CRITICAL_DAMAGE_MULTIPLIERS[playerId];
 				}
 			}
 		}
 		else
 		{
 			// Autoattack critical damage.
-			criticalDamage = attacker.getStat().getValue(Stat.CRITICAL_DAMAGE, 1) * attacker.getStat().getPositionTypeValue(Stat.CRITICAL_DAMAGE, Position.getPosition(attacker, target));
+			final CreatureStat attackerStat = attacker.getStat();
+			criticalDamage = attackerStat.getValue(Stat.CRITICAL_DAMAGE, 1) * attackerStat.getPositionTypeValue(Stat.CRITICAL_DAMAGE, Position.getPosition(attacker, target));
 			defenceCriticalDamage = target.getStat().getValue(Stat.DEFENCE_CRITICAL_DAMAGE, 1);
 			if (attacker.isPlayable())
 			{
-				balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_ATTACK_CRITICAL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()] : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_CRITICAL_DAMAGE_MULTIPLIERS[attacker.asPlayer().getPlayerClass().getId()];
+				final int playerId = attacker.asPlayer().getPlayerClass().getId();
+				balanceMod = target.isPlayable() ? ClassBalanceConfig.PVP_PHYSICAL_ATTACK_CRITICAL_DAMAGE_MULTIPLIERS[playerId] : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_CRITICAL_DAMAGE_MULTIPLIERS[playerId];
 			}
 		}
 		
@@ -398,10 +457,14 @@ public class Formulas
 	}
 	
 	/**
-	 * @param attacker
-	 * @param target
-	 * @param skill {@code skill} to be used in the calculation, else calculation will result for autoattack.
-	 * @return critical damage additional bonus, not multiplier!
+	 * Calculates the additional damage from a critical hit.<br>
+	 * This method determines the difference between the attacker's bonus and the target's defense.<br>
+	 * It distinguishes between magic, physical skills, and autoattacks based on the provided {@code Skill}.<br>
+	 * The result is clamped to a minimum value of 0.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used, or {@code null} for autoattacks.
+	 * @return The final calculated critical damage bonus as a {@code double}.
 	 */
 	public static double calcCritDamageAdd(Creature attacker, Creature target, Skill skill)
 	{
@@ -429,13 +492,16 @@ public class Formulas
 			defenceCriticalDamageAdd = target.getStat().getValue(Stat.DEFENCE_CRITICAL_DAMAGE_ADD, 0);
 		}
 		
-		return Math.max(0, criticalDamageAdd - defenceCriticalDamageAdd);
+		return Math.max(0, criticalDamageAdd + defenceCriticalDamageAdd);
 	}
 	
 	/**
-	 * @param target
-	 * @param dmg
-	 * @return true in case when ATTACK is canceled due to hit
+	 * Determines if an attack successfully breaks the target's current action.<br>
+	 * This method checks conditions like channeling and specific status effects.<br>
+	 * It calculates a success rate based on damage and the target's stats.
+	 * @param target The {@code Creature} being attacked.
+	 * @param dmg The amount of damage dealt by the attack.
+	 * @return {@code true} if the attack break succeeds, {@code false} otherwise.
 	 */
 	public static boolean calcAtkBreak(Creature target, double dmg)
 	{
@@ -487,11 +553,13 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculate delay (in milliseconds) for skills cast
-	 * @param attacker
-	 * @param skill
-	 * @param skillTime
-	 * @return
+	 * Calculates the attack speed for a specific skill.<br>
+	 * This method determines the speed based on whether the skill is magic or physical.<br>
+	 * It uses the attacker's stats and the provided skill time to return an integer value.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param skillTime The base time of the {@code Skill}.
+	 * @return The calculated attack speed as an {@code int}.
 	 */
 	public static int calcAtkSpd(Creature attacker, Skill skill, double skillTime)
 	{
@@ -503,13 +571,21 @@ public class Formulas
 		return (int) ((skillTime / attacker.getPAtkSpd()) * 300);
 	}
 	
+	/**
+	 * Calculates the attack speed multiplier for a specific {@code Creature}.<br>
+	 * This calculation considers dexterity bonuses and weapon base values.<br>
+	 * It also applies additional multipliers from creature stats.
+	 * @param creature The {@code Creature} to calculate the multiplier for.
+	 * @return The final calculated attack speed multiplier as a {@code double}.
+	 */
 	public static double calcAtkSpdMultiplier(Creature creature)
 	{
 		final double armorBonus = 1; // EquipedArmorSpeedByCrystal TODO: Implement me!
 		final double dexBonus = BaseStat.DEX.calcBonus(creature);
 		final double weaponAttackSpeed = Stat.weaponBaseValue(creature, Stat.PHYSICAL_ATTACK_SPEED) / armorBonus; // unk868
-		final double attackSpeedPerBonus = creature.getStat().getMul(Stat.PHYSICAL_ATTACK_SPEED);
-		final double attackSpeedDiffBonus = creature.getStat().getAdd(Stat.PHYSICAL_ATTACK_SPEED);
+		final CreatureStat creatureStat = creature.getStat();
+		final double attackSpeedPerBonus = creatureStat.getMul(Stat.PHYSICAL_ATTACK_SPEED);
+		final double attackSpeedDiffBonus = creatureStat.getAdd(Stat.PHYSICAL_ATTACK_SPEED);
 		final double multiplier = (dexBonus * (weaponAttackSpeed / 333) * attackSpeedPerBonus) + (attackSpeedDiffBonus / 333);
 		if (creature.isPlayable())
 		{
@@ -519,12 +595,20 @@ public class Formulas
 		return multiplier;
 	}
 	
+	/**
+	 * Calculates the magic attack speed multiplier for a given {@code Creature}.<br>
+	 * This method combines bonuses from wisdom and specific stat multipliers.<br>
+	 * It also accounts for flat casting speed differences.
+	 * @param creature The {@code Creature} to calculate the multiplier for.
+	 * @return The calculated magic attack speed multiplier as a {@code double}.
+	 */
 	public static double calcMAtkSpdMultiplier(Creature creature)
 	{
 		final double armorBonus = 1; // TODO: Implement me!
 		final double witBonus = BaseStat.WIT.calcBonus(creature);
-		final double castingSpeedPerBonus = creature.getStat().getMul(Stat.MAGIC_ATTACK_SPEED);
-		final double castingSpeedDiffBonus = creature.getStat().getAdd(Stat.MAGIC_ATTACK_SPEED);
+		final CreatureStat creatureStat = creature.getStat();
+		final double castingSpeedPerBonus = creatureStat.getMul(Stat.MAGIC_ATTACK_SPEED);
+		final double castingSpeedDiffBonus = creatureStat.getAdd(Stat.MAGIC_ATTACK_SPEED);
 		final double multiplier = ((1 / armorBonus) * witBonus * castingSpeedPerBonus) + (castingSpeedDiffBonus / 333);
 		if (creature.isPlayable())
 		{
@@ -535,22 +619,28 @@ public class Formulas
 	}
 	
 	/**
-	 * @param creature
-	 * @param skill
-	 * @return factor divisor for skill hit time and cancel time.
+	 * Calculates the time factor for a specific skill based on the creature's stats.<br>
+	 * This method determines how fast a skill can be executed.<br>
+	 * It accounts for attack speed multipliers and special magic types.<br>
+	 * The result is adjusted by NPC hit time factors if applicable.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param skill The {@code Skill} being used to calculate the factor.
+	 * @return The calculated time factor as a {@code double}.
 	 */
 	public static double calcSkillTimeFactor(Creature creature, Skill skill)
 	{
-		if (skill.getOperateType().isChanneling() || (skill.getMagicType() == 2) || (skill.getMagicType() == 4) || (skill.getMagicType() == 21))
+		final int magicType = skill.getMagicType();
+		if (skill.getOperateType().isChanneling() || (magicType == 2) || (magicType == 4) || (magicType == 21))
 		{
 			return 1.0d;
 		}
 		
 		double factor = 0.0;
-		if (skill.getMagicType() == 1)
+		if (magicType == 1)
 		{
 			final double spiritshotHitTime = (creature.isChargedShot(ShotType.SPIRITSHOTS) || creature.isChargedShot(ShotType.BLESSED_SPIRITSHOTS)) ? 0.4 : 0; // TODO: Implement propper values
-			factor = creature.getStat().getMAttackSpeedMultiplier() + (creature.getStat().getMAttackSpeedMultiplier() * spiritshotHitTime); // matkspdmul + (matkspdmul * spiritshot_hit_time)
+			final double matkspdmul = creature.getStat().getMAttackSpeedMultiplier();
+			factor = matkspdmul + (matkspdmul * spiritshotHitTime); // matkspdmul + (matkspdmul * spiritshot_hit_time)
 		}
 		else
 		{
@@ -569,16 +659,26 @@ public class Formulas
 		return Math.max(0.01, factor);
 	}
 	
+	/**
+	 * Calculates the time required to cancel a skill for a specific creature.<br>
+	 * This method takes into account the skill's base hit cancel time and the creature's unique factors.<br>
+	 * It ensures that the result is never lower than the {@code SKILL_LAUNCH_TIME}.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return The calculated cancel time as a double value.
+	 */
 	public static double calcSkillCancelTime(Creature creature, Skill skill)
 	{
 		return Math.max((skill.getHitCancelTime() * 1000) / calcSkillTimeFactor(creature, skill), SKILL_LAUNCH_TIME);
 	}
 	
 	/**
-	 * Formula based on http://l2p.l2wh.com/nonskillattacks.html
-	 * @param attacker
-	 * @param target
-	 * @return {@code true} if hit missed (target evaded), {@code false} otherwise.
+	 * Determines if an attack from one creature successfully hits another.<br>
+	 * This method calculates the hit probability based on accuracy and evasion rates.<br>
+	 * It also applies bonuses from specific combat conditions.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} being attacked.
+	 * @return {@code true} if the attack hits, and {@code false} if it misses.
 	 */
 	public static boolean calcHitMiss(Creature attacker, Creature target)
 	{
@@ -594,16 +694,16 @@ public class Formulas
 	}
 	
 	/**
-	 * Returns:<br>
-	 * 0 = shield defense doesn't succeed<br>
-	 * 1 = shield defense succeed<br>
-	 * 2 = perfect block
-	 * @param attacker
-	 * @param target
-	 * @param sendSysMsg
-	 * @return
+	 * Calculates the shield defense result for a target creature.<br>
+	 * It checks if the target is wearing a valid shield and determines the success of the block.<br>
+	 * The calculation considers the attacker's range, the target's stats, and their relative positions.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} being attacked.
+	 * @param sendSysMsg Whether to send a system message to the player if they succeed in blocking.
+	 * @param crit Whether the attack is a critical hit, which triples the block rate.
+	 * @return A {@code byte} representing the shield defense result.
 	 */
-	public static byte calcShldUse(Creature attacker, Creature target, boolean sendSysMsg)
+	public static byte calcShldUse(Creature attacker, Creature target, boolean sendSysMsg, boolean crit)
 	{
 		final ItemTemplate item = target.getSecondaryWeaponItem();
 		if (!(item instanceof Armor) || (((Armor) item).getItemType() == ArmorType.SIGIL))
@@ -617,6 +717,12 @@ public class Formulas
 		if (attacker.getAttackType().isRanged())
 		{
 			shldRate *= 1.3;
+		}
+		
+		// Critical hits are blocked three times as often.
+		if (crit)
+		{
+			shldRate *= 3;
 		}
 		
 		final int degreeside = target.isAffected(EffectFlag.PHYSICAL_SHIELD_ANGLE_ALL) ? 360 : 120;
@@ -663,11 +769,38 @@ public class Formulas
 		return shldSuccess;
 	}
 	
+	/**
+	 * Calculates the result of a shield block attempt against a non-critical attack.
+	 * @param attacker The creature performing the attack.
+	 * @param target The creature attempting to block with a shield.
+	 * @param sendSysMsg Whether to send a system message to the player if they succeed.
+	 * @return A byte representing the result of the shield defense.
+	 */
+	public static byte calcShldUse(Creature attacker, Creature target, boolean sendSysMsg)
+	{
+		return calcShldUse(attacker, target, sendSysMsg, false);
+	}
+	
+	/**
+	 * Calculates the shield usage value for a specific interaction.<br>
+	 * This method determines how much of the {@code Creature} shield is consumed.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the action.
+	 * @return The calculated shield usage as a {@code byte}.
+	 */
 	public static byte calcShldUse(Creature attacker, Creature target)
 	{
 		return calcShldUse(attacker, target, true);
 	}
 	
+	/**
+	 * Determines if a magic skill successfully hits the target.<br>
+	 * This method checks for debuff blocks and calculates hit probability based on magic attack and defense.
+	 * @param actor The creature performing the action.
+	 * @param target The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the hit is successful, {@code false} otherwise.
+	 */
 	public static boolean calcMagicAffected(Creature actor, Creature target, Skill skill)
 	{
 		double defence = 0;
@@ -695,6 +828,14 @@ public class Formulas
 		return d > 0;
 	}
 	
+	/**
+	 * Calculates the damage modifier based on level differences.<br>
+	 * This method considers both the {@code Skill} level bonus and the difference between the attacker and target levels.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used to calculate the modifier.
+	 * @return The final calculated level bonus multiplier as a {@code double}.
+	 */
 	public static double calcLvlBonusMod(Creature attacker, Creature target, Skill skill)
 	{
 		final int attackerLvl = skill.getMagicLevel() > 0 ? skill.getMagicLevel() : attacker.getLevel();
@@ -704,16 +845,18 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculates the effect landing success.
-	 * @param attacker the attacker
-	 * @param target the target
-	 * @param skill the skill
-	 * @return {@code true} if the effect lands
+	 * Determines if a skill effect successfully applies to a target.<br>
+	 * This method checks for object types, debuff resistances, and activation rates.<br>
+	 * It calculates the final success chance based on various modifiers.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect is successfully applied, {@code false} otherwise.
 	 */
 	public static boolean calcEffectSuccess(Creature attacker, Creature target, Skill skill)
 	{
-		// StaticObjects can not receive continuous effects.
-		if (target.isDoor() || (target instanceof SiegeFlag) || (target instanceof StaticObject))
+		// Dead targets, such as the corpse of Corpse Plague, and static objects can not receive continuous effects.
+		if (target.isDead() || target.isDoor() || (target instanceof SiegeFlag) || (target instanceof StaticObject))
 		{
 			return false;
 		}
@@ -756,17 +899,33 @@ public class Formulas
 		// A target invulnerable to the trait falls through to the resist below, even for effects that always land.
 		if ((traitMod > 0) && ((activateRate == -1) || (activateRate > 99)))
 		{
+			// Debuff Resistance still applies to debuffs that always land (Fluffy Reinforcement notes), unless the skill ignores it.
+			if (skill.isDebuff() && !skill.isIgnoreDebuffResist() && (target != attacker))
+			{
+				final double debuffResist = target.getStat().getValue(Stat.RESIST_ABNORMAL_DEBUFF, 1);
+				if ((debuffResist < 1) && ((debuffResist * 100) <= Rnd.get(100)))
+				{
+					final SystemMessage sm = new SystemMessage(SystemMessageId.C1_HAS_RESISTED_YOUR_S2);
+					sm.addString(target.getName());
+					sm.addSkillName(skill);
+					attacker.sendPacket(sm);
+					attacker.sendPacket(new ExMagicAttackInfo(attacker.getObjectId(), target.getObjectId(), ExMagicAttackInfo.RESISTED));
+					return false;
+				}
+			}
+			
 			return true;
 		}
 		
 		int magicLevel = skill.getMagicLevel();
+		final int targetEffectLevel = target.getLevel();
 		if (magicLevel <= -1)
 		{
-			magicLevel = target.getLevel() + 3;
+			magicLevel = targetEffectLevel + 3;
 		}
 		
 		final double targetBasicProperty = getAbnormalResist(skill.getBasicProperty(), target);
-		final double baseMod = ((((((magicLevel - target.getLevel()) + 3) * skill.getLvlBonusRate()) + activateRate) + 30.0) - targetBasicProperty);
+		final double baseMod = ((((((magicLevel - targetEffectLevel) + 3) * skill.getLvlBonusRate()) + activateRate) + 30.0) - targetBasicProperty);
 		final double elementMod = calcAttributeBonus(attacker, target, skill);
 		final double basicPropertyResist = getBasicPropertyResistBonus(skill.getBasicProperty(), target);
 		final double buffDebuffMod = skill.isDebuff() ? target.getStat().getValue(Stat.RESIST_ABNORMAL_DEBUFF, 1) : 1;
@@ -779,13 +938,22 @@ public class Formulas
 			sm.addString(target.getName());
 			sm.addSkillName(skill);
 			attacker.sendPacket(sm);
-			attacker.sendPacket(new ExMagicAttackInfo(attacker.getObjectId(), target.getObjectId(), ExMagicAttackInfo.RESISTED));
+			attacker.sendPacket(new ExMagicAttackInfo(attacker.getObjectId(), target.getObjectId(), traitMod > 0 ? ExMagicAttackInfo.RESISTED : ExMagicAttackInfo.IMMUNE));
 			return false;
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Determines if a magic skill successfully hits the target.<br>
+	 * This method calculates success based on level differences, accuracy, and resistance.<br>
+	 * It returns {@code true} if the hit is successful and {@code false} otherwise.
+	 * @param attacker The creature performing the attack.
+	 * @param target The creature receiving the attack.
+	 * @param skill The skill being used for the calculation.
+	 * @return {@code true} if the magic hit succeeds, {@code false} otherwise.
+	 */
 	public static boolean calcMagicSuccess(Creature attacker, Creature target, Skill skill)
 	{
 		double lvlModifier = 1;
@@ -793,11 +961,13 @@ public class Formulas
 		int mAccModifier = 1;
 		if (attacker.isAttackable() || target.isAttackable())
 		{
-			lvlModifier = MathUtil.pow(1.3, target.getLevel() - (PlayerConfig.CALCULATE_MAGIC_SUCCESS_BY_SKILL_MAGIC_LEVEL && (skill.getMagicLevel() > 0) ? skill.getMagicLevel() : attacker.getLevel()));
+			final int targetMagicSuccessLevel = target.getLevel();
+			lvlModifier = MathUtil.pow(1.3, targetMagicSuccessLevel - (PlayerConfig.CALCULATE_MAGIC_SUCCESS_BY_SKILL_MAGIC_LEVEL && (skill.getMagicLevel() > 0) ? skill.getMagicLevel() : attacker.getLevel()));
 			
-			if ((attacker.asPlayer() != null) && !target.isRaid() && !target.isRaidMinion() && (target.getLevel() >= NpcConfig.MIN_NPC_LEVEL_MAGIC_PENALTY) && ((target.getLevel() - attacker.asPlayer().getLevel()) >= 3))
+			final Player attackerMagicPlayer = attacker.asPlayer();
+			if ((attackerMagicPlayer != null) && !target.isRaid() && !target.isRaidMinion() && (targetMagicSuccessLevel >= NpcConfig.MIN_NPC_LEVEL_MAGIC_PENALTY) && ((targetMagicSuccessLevel - attackerMagicPlayer.getLevel()) >= 3))
 			{
-				final int levelDiff = target.getLevel() - attacker.asPlayer().getLevel() - 2;
+				final int levelDiff = targetMagicSuccessLevel - attackerMagicPlayer.getLevel() - 2;
 				if (levelDiff >= NpcConfig.NPC_SKILL_CHANCE_PENALTY.length)
 				{
 					targetModifier = NpcConfig.NPC_SKILL_CHANCE_PENALTY[NpcConfig.NPC_SKILL_CHANCE_PENALTY.length - 1];
@@ -837,6 +1007,21 @@ public class Formulas
 		return (Rnd.get(100) < rate);
 	}
 	
+	/**
+	 * Calculates the magic damage dealt by an attacker to a target.<br>
+	 * This method accounts for stats, skills, and various combat modifiers.<br>
+	 * It handles shield defense, spiritshot bonuses, and critical hits.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @param power The base power multiplier of the skill.
+	 * @param shld The shield defense status of the target.
+	 * @param sps Whether the attack is a spiritshot.
+	 * @param bss Whether the attack is a backstab.
+	 * @param mcrit Whether the attack is a magic critical hit.
+	 * @param critLimit The maximum damage allowed for a magic critical hit.
+	 * @return The final calculated magic damage as a {@code double}.
+	 */
 	public static double calcManaDam(Creature attacker, Creature target, Skill skill, double power, byte shld, boolean sps, boolean bss, boolean mcrit, double critLimit)
 	{
 		// Formula: (SQR(M.Atk)*Power*(Target Max MP/97))/M.Def
@@ -858,14 +1043,9 @@ public class Formulas
 		}
 		
 		// Bonus Spiritshot
-		final double shotsBonus = attacker.getStat().getValue(Stat.SHOTS_BONUS) / 100;
-		double sapphireBonus = 0;
-		if (attacker.isPlayer() && (attacker.asPlayer().getActiveShappireJewel() != null))
-		{
-			sapphireBonus = attacker.asPlayer().getActiveShappireJewel().getBonus();
-		}
+		final double shotsBonus = attacker.getStat().getValue(Stat.SHOTS_BONUS);
 		
-		mAtk *= bss ? 4 + (shotsBonus + sapphireBonus) : sps ? 2 + (shotsBonus + sapphireBonus) : 1;
+		mAtk *= bss ? 4 * shotsBonus : sps ? 2 * shotsBonus : 1;
 		
 		double damage = (Math.sqrt(mAtk) * power * (mp / 97)) / mDef;
 		damage *= calcGeneralTraitBonus(attacker, target, skill.getTraitType(), false);
@@ -902,6 +1082,14 @@ public class Formulas
 		return damage;
 	}
 	
+	/**
+	 * Calculates the final percentage of health restored by a skill.<br>
+	 * This method applies bonuses based on the {@code caster}'s Wisdom stat.<br>
+	 * It ensures the result stays within specific bounds and limits extra bonuses.
+	 * @param baseRestorePercent The initial restoration percentage provided by the skill.
+	 * @param caster The {@code Creature} performing the action.
+	 * @return The final calculated restoration percentage as a {@code double}.
+	 */
 	public static double calculateSkillResurrectRestorePercent(double baseRestorePercent, Creature caster)
 	{
 		if ((baseRestorePercent == 0) || (baseRestorePercent == 100))
@@ -921,6 +1109,15 @@ public class Formulas
 		return restorePercent;
 	}
 	
+	/**
+	 * Determines if a {@code Creature} successfully evades an attack from another {@code Creature}.<br>
+	 * This method checks the target's skill evasion value against a random roll.<br>
+	 * It also sends notification messages to players if either party is a {@code Player}.
+	 * @param creature The entity performing the attack.
+	 * @param target The entity attempting to evade the attack.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @return {@code true} if the attack was evaded, {@code false} otherwise.
+	 */
 	public static boolean calcSkillEvasion(Creature creature, Creature target, Skill skill)
 	{
 		if (Rnd.get(100) < target.getStat().getSkillEvasionTypeValue(skill.getMagicType()))
@@ -945,6 +1142,14 @@ public class Formulas
 		return false;
 	}
 	
+	/**
+	 * Checks if the {@code actor} successfully triggers a Skill Mastery effect.<br>
+	 * This calculation only applies to {@code Player} entities.<br>
+	 * It determines the success based on the player's stats and class multipliers.
+	 * @param actor The {@code Creature} performing the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the mastery effect is triggered, {@code false} otherwise.
+	 */
 	public static boolean calcSkillMastery(Creature actor, Skill skill)
 	{
 		// Non players are not affected by Skill Mastery.
@@ -965,16 +1170,13 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculates the attribute bonus with the following formula:<br>
-	 * diff > 0, so AttBonus = 1,025 + sqrt[(diff^3) / 2] * 0,0001, cannot be above 1,25!<br>
-	 * diff < 0, so AttBonus = 0,975 - sqrt[(diff^3) / 2] * 0,0001, cannot be below 0,75!<br>
-	 * diff == 0, so AttBonus = 1<br>
-	 * It has been tested that physical skills do get affected by attack attribute even<br>
-	 * if they don't have any attribute. In that case only the biggest attack attribute is taken.
-	 * @param attacker
-	 * @param target
-	 * @param skill Can be {@code null} if there is no skill used for the attack.
-	 * @return The attribute bonus
+	 * Calculates the damage multiplier based on elemental attributes.<br>
+	 * It compares the attacker's element value against the target's defense.<br>
+	 * The result is a multiplier between {@code 0.75} and {@code 1.25}.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
+	 * @param skill The {@code Skill} being used to perform the attack.
+	 * @return The calculated damage multiplier as a {@code double}.
 	 */
 	public static double calcAttributeBonus(Creature attacker, Creature target, Skill skill)
 	{
@@ -983,13 +1185,15 @@ public class Formulas
 		
 		if ((skill != null) && (skill.getAttributeType() != AttributeType.NONE))
 		{
-			attackAttribute = attacker.getAttackElementValue(skill.getAttributeType()) + skill.getAttributeValue();
-			defenceAttribute = target.getDefenseElementValue(skill.getAttributeType());
+			final AttributeType attrType = skill.getAttributeType();
+			attackAttribute = attacker.getAttackElementValue(attrType) + skill.getAttributeValue();
+			defenceAttribute = target.getDefenseElementValue(attrType);
 		}
 		else
 		{
-			attackAttribute = attacker.getAttackElementValue(attacker.getAttackElement());
-			defenceAttribute = target.getDefenseElementValue(attacker.getAttackElement());
+			final AttributeType attackElem = attacker.getAttackElement();
+			attackAttribute = attacker.getAttackElementValue(attackElem);
+			defenceAttribute = target.getDefenseElementValue(attackElem);
 		}
 		
 		final int diff = attackAttribute - defenceAttribute;
@@ -1005,6 +1209,16 @@ public class Formulas
 		return 1;
 	}
 	
+	/**
+	 * Calculates and applies a counter-attack when a creature is hit.<br>
+	 * This only occurs for melee skills within the correct range.<br>
+	 * It checks the target's vengeance chance before applying damage.<br>
+	 * If successful, it reduces the health of the attacker based on specific formulas.
+	 * @param attacker The creature performing the initial action.
+	 * @param target The creature receiving the hit and potentially counter-attacking.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @param crit Whether the initial attack was a critical hit.
+	 */
 	public static void calcCounterAttack(Creature attacker, Creature target, Skill skill, boolean crit)
 	{
 		// Only melee skills can be reflected.
@@ -1040,10 +1254,12 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculate buff/debuff reflection.
-	 * @param target
-	 * @param skill
-	 * @return {@code true} if reflect, {@code false} otherwise.
+	 * Determines if a debuff reflection occurs on a target.<br>
+	 * This check only applies to skills that are debuffs and have an activation rate.<br>
+	 * It compares the target's reflection stat against a random value between 0 and 100.
+	 * @param target The {@code Creature} being affected by the skill.
+	 * @param skill The {@code Skill} being used to apply the effect.
+	 * @return {@code true} if the debuff is reflected, {@code false} otherwise.
 	 */
 	public static boolean calcBuffDebuffReflection(Creature target, Skill skill)
 	{
@@ -1056,10 +1272,12 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculate damage caused by falling
-	 * @param creature
-	 * @param fallHeight
-	 * @return damage
+	 * Calculates the damage taken by a {@code Creature} from falling.<br>
+	 * This method returns {@code 0} if falling damage is disabled or height is negative.<br>
+	 * The result depends on the creature's fall stat and maximum health.
+	 * @param creature The {@code Creature} receiving the damage.
+	 * @param fallHeight The distance of the fall in units.
+	 * @return The calculated amount of fall damage as a {@code double}.
 	 */
 	public static double calcFallDam(Creature creature, int fallHeight)
 	{
@@ -1072,26 +1290,20 @@ public class Formulas
 	}
 	
 	/**
-	 * Basic chance formula:<br>
-	 * <ul>
-	 * <li>chance = weapon_critical * dex_bonus * crit_height_bonus * crit_pos_bonus * effect_bonus * fatal_blow_rate</li>
-	 * <li>weapon_critical = (12 for daggers)</li>
-	 * <li>dex_bonus = dex modifier bonus for current dex (Seems unused in GOD, so it is not used in formula).</li>
-	 * <li>crit_height_bonus = (z_diff * 4 / 5 + 10) / 100 + 1 or alternatively (z_diff * 0.008) + 1.1. Be aware of z_diff constraint of -25 to 25.</li>
-	 * <li>crit_pos_bonus = crit_pos(front = 1, side = 1.1, back = 1.3) * p_critical_rate_position_bonus</li>
-	 * <li>effect_bonus = (p2 + 100) / 100, p2 - 2nd param of effect. Blow chance of effect.</li>
-	 * </ul>
-	 * Chance cannot be higher than 80%.
-	 * @param creature
-	 * @param target
-	 * @param skill
-	 * @param chanceBoost
-	 * @return
+	 * Determines if a physical blow successfully hits the target.<br>
+	 * This method calculates the hit chance based on weapon stats and positional bonuses.<br>
+	 * It also considers the creature's blow rate and the target's defense.
+	 * @param creature The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
+	 * @param skill The {@code Skill} being used for the attack.
+	 * @param chanceBoost A percentage value to increase the hit chance.
+	 * @return {@code true} if the blow hits, {@code false} otherwise.
 	 */
 	public static boolean calcBlowSuccess(Creature creature, Creature target, Skill skill, double chanceBoost)
 	{
 		final Weapon weapon = creature.getActiveWeaponItem();
-		final double weaponCritical = weapon != null ? weapon.getStats(Stat.CRITICAL_RATE, creature.getTemplate().getBaseCritRate()) : creature.getTemplate().getBaseCritRate();
+		final int baseCritRate = creature.getTemplate().getBaseCritRate();
+		final double weaponCritical = weapon != null ? weapon.getStats(Stat.CRITICAL_RATE, baseCritRate) : baseCritRate;
 		
 		// double dexBonus = BaseStats.DEX.calcBonus(activeChar); Not used in GOD
 		final double critHeightBonus = calcCriticalHeightBonus(creature, target);
@@ -1106,6 +1318,18 @@ public class Formulas
 		return Rnd.get(100) < Math.min(rate, PlayerConfig.BLOW_RATE_CHANCE_LIMIT);
 	}
 	
+	/**
+	 * Calculates which buffs or debuffs are removed from a target based on a skill effect.<br>
+	 * It checks the {@code slot} type to determine if it should process buffs or debuffs.<br>
+	 * The method respects the {@code rate} and {@code max} limits for removal.
+	 * @param creature The creature performing the action.
+	 * @param target The creature receiving the effect.
+	 * @param skill The skill being used to trigger the cancellation.
+	 * @param slot The type of effect to target, such as {@code BUFF} or {@code DEBUFF}.
+	 * @param rate The success chance for removing an effect.
+	 * @param max The maximum number of effects that can be removed at once.
+	 * @return A list of {@code BuffInfo} objects representing the canceled effects.
+	 */
 	public static List<BuffInfo> calcCancelStealEffects(Creature creature, Creature target, Skill skill, DispelSlotType slot, int rate, int max)
 	{
 		final List<BuffInfo> canceled = new ArrayList<>(max);
@@ -1176,6 +1400,17 @@ public class Formulas
 		return canceled;
 	}
 	
+	/**
+	 * Determines if a buff cancellation succeeds based on various factors.<br>
+	 * It calculates the success chance using the base rate, magic level difference, and dispel resistance.<br>
+	 * The final result is clamped between {@code 25} and {@code 75}.
+	 * @param info The {@code BuffInfo} containing details about the buff to be cancelled.
+	 * @param cancelMagicLvl The magic level of the source performing the cancellation.
+	 * @param rate The base success rate for the cancellation.
+	 * @param skill The {@code Skill} being used to attempt the cancellation.
+	 * @param target The {@code Creature} that currently has the buff.
+	 * @return {@code true} if the cancellation is successful, {@code false} otherwise.
+	 */
 	public static boolean calcCancelSuccess(BuffInfo info, int cancelMagicLvl, int rate, Skill skill, Creature target)
 	{
 		final int chance = (int) (rate + ((cancelMagicLvl - info.getSkill().getMagicLevel()) * 2) + ((info.getAbnormalTime() / 120) * target.getStat().getValue(Stat.RESIST_DISPEL_BUFF, 1)));
@@ -1183,12 +1418,13 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculates the abnormal time for an effect.<br>
-	 * The abnormal time is taken from the skill definition, and it's global for all effects present in the skills.
-	 * @param caster the caster
-	 * @param target the target
-	 * @param skill the skill
-	 * @return the time that the effect will last
+	 * Calculates the duration of an abnormal effect for a specific skill.<br>
+	 * It returns -1 if the skill is null, passive, or a toggle.<br>
+	 * The duration is doubled if the caster has mastered the skill.
+	 * @param caster The {@code Creature} casting the skill.
+	 * @param target The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to calculate the time.
+	 * @return The calculated duration as an {@code int}.
 	 */
 	public static int calcEffectAbnormalTime(Creature caster, Creature target, Skill skill)
 	{
@@ -1204,25 +1440,14 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculate Probability in following effects:<br>
-	 * TargetCancel,<br>
-	 * TargetMeProbability,<br>
-	 * SkillTurning,<br>
-	 * Betray,<br>
-	 * Bluff,<br>
-	 * DeleteHate,<br>
-	 * RandomizeHate,<br>
-	 * DeleteHateOfMe,<br>
-	 * TransferHate,<br>
-	 * Confuse<br>
-	 * Compelling,<br>
-	 * Knockback<br>
-	 * Pull
-	 * @param baseChance chance from effect parameter
-	 * @param attacker
-	 * @param target
-	 * @param skill
-	 * @return chance for effect to succeed
+	 * Calculates the success probability of a skill execution.<br>
+	 * This method determines if an effect occurs based on various stats and traits.<br>
+	 * It handles cases where {@code baseChance} is not a valid number by checking trait bonuses.
+	 * @param baseChance The base probability value for the skill.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the probability check succeeds, {@code false} otherwise.
 	 */
 	public static boolean calcProbability(double baseChance, Creature attacker, Creature target, Skill skill)
 	{
@@ -1238,10 +1463,12 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculates karma lost upon death.
-	 * @param player
-	 * @param finalExp
-	 * @return the amount of karma player has lost.
+	 * Calculates the amount of karma lost based on experience gained.<br>
+	 * This method uses the player level to determine the modifier.<br>
+	 * It also accounts for the global karma loss rate.
+	 * @param player The {@code Player} object used to check the current level.
+	 * @param finalExp The amount of experience received by the player.
+	 * @return The total integer value of karma lost.
 	 */
 	public static int calculateKarmaLost(Player player, double finalExp)
 	{
@@ -1255,11 +1482,12 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculates karma gain upon playable kill.</br>
-	 * Updated to High Five on 10.09.2014 by Zealar tested in retail.
-	 * @param pkCount
-	 * @param isSummon
-	 * @return karma points that will be added to the player.
+	 * Calculates the amount of karma gained by a player.<br>
+	 * The calculation depends on the number of kills and whether the target was a summon.<br>
+	 * It applies different multipliers based on specific kill thresholds.
+	 * @param pkCount The total number of kills performed.
+	 * @param isSummon A boolean indicating if the target was a summon.
+	 * @return The final calculated karma gain as an {@code int}.
 	 */
 	public static int calculateKarmaGain(int pkCount, boolean isSummon)
 	{
@@ -1287,6 +1515,16 @@ public class Formulas
 		return result;
 	}
 	
+	/**
+	 * Calculates the damage multiplier based on specific creature traits.<br>
+	 * It checks for invulnerability and applies trait bonuses between the attacker and target.<br>
+	 * The result is a double value representing the final modifier.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
+	 * @param traitType The specific {@code TraitType} to evaluate.
+	 * @param ignoreResistance A boolean indicating if resistance should be ignored.
+	 * @return The calculated damage multiplier as a {@code double}.
+	 */
 	public static double calcGeneralTraitBonus(Creature attacker, Creature target, TraitType traitType, boolean ignoreResistance)
 	{
 		if (traitType == TraitType.NONE)
@@ -1326,25 +1564,52 @@ public class Formulas
 		return Math.max(attacker.getStat().getAttackTrait(traitType) - target.getStat().getDefenceTrait(traitType), 0.05);
 	}
 	
+	/**
+	 * Calculates the damage multiplier based on creature weaknesses.<br>
+	 * This method checks for traits that provide a bonus to the attacker.<br>
+	 * It compares attack and defense traits between both creatures.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the action.
+	 * @param traitType The specific {@code TraitType} being evaluated.
+	 * @return The calculated damage multiplier as a {@code double}.
+	 */
 	public static double calcWeaknessBonus(Creature attacker, Creature target, TraitType traitType)
 	{
 		double result = 1;
+		final CreatureStat attackerStat = attacker.getStat();
+		final CreatureStat targetStat = target.getStat();
 		for (TraitType trait : TraitType.getAllWeakness())
 		{
-			if ((traitType != trait) && target.getStat().hasDefenceTrait(trait) && attacker.getStat().hasAttackTrait(trait) && !target.getStat().isInvulnerableTrait(traitType))
+			if ((traitType != trait) && targetStat.hasDefenceTrait(trait) && attackerStat.hasAttackTrait(trait) && !targetStat.isInvulnerableTrait(traitType))
 			{
-				result *= Math.max(attacker.getStat().getAttackTrait(trait) - target.getStat().getDefenceTrait(trait), 0.05);
+				result *= Math.max(attackerStat.getAttackTrait(trait) - targetStat.getDefenceTrait(trait), 0.05);
 			}
 		}
 		
 		return result;
 	}
 	
+	/**
+	 * Calculates the weapon trait bonus based on the defender's traits.<br>
+	 * This method determines how much damage is mitigated by a specific defense trait.<br>
+	 * It returns a value between 0.22 and 1.0.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the attack.
+	 * @return The calculated weapon trait bonus as a {@code double}.
+	 */
 	public static double calcWeaponTraitBonus(Creature attacker, Creature target)
 	{
 		return Math.max(0.22, 1.0 - target.getStat().getDefenceTrait(attacker.getAttackType().getTraitType()));
 	}
 	
+	/**
+	 * Calculates the attack trait bonus between two creatures.<br>
+	 * This method considers weapon traits and general weakness bonuses.<br>
+	 * It ensures the final result is at least {@code 0.05}.
+	 * @param attacker The creature performing the attack.
+	 * @param target The creature receiving the attack.
+	 * @return The calculated trait bonus as a double.
+	 */
 	public static double calcAttackTraitBonus(Creature attacker, Creature target)
 	{
 		final double weaponTraitBonus = calcWeaponTraitBonus(attacker, target);
@@ -1369,6 +1634,14 @@ public class Formulas
 		return Math.max(weaponTraitBonus * weaknessBonus, 0.05);
 	}
 	
+	/**
+	 * Calculates the damage reduction multiplier based on a creature's basic property resistance.<br>
+	 * This method checks if the {@code target} has a specific {@code BasicProperty} resistance.<br>
+	 * It returns a value between 0.0 and 1.0 depending on the resistance level.
+	 * @param basicProperty The type of basic property to check.
+	 * @param target The creature whose resistance is being evaluated.
+	 * @return A double representing the damage multiplier.
+	 */
 	public static double getBasicPropertyResistBonus(BasicProperty basicProperty, Creature target)
 	{
 		if ((basicProperty == BasicProperty.NONE) || !target.hasBasicPropertyResist())
@@ -1399,14 +1672,16 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculated damage caused by ATTACK of attacker on target.
-	 * @param attacker player or NPC that makes ATTACK
-	 * @param target player or NPC, target of ATTACK
-	 * @param shld
-	 * @param crit if the ATTACK have critical success
-	 * @param ss if weapon item was charged by soulshot
-	 * @param ssBlessed if shot was blessed
-	 * @return
+	 * Calculates the final damage for an auto-attack between two creatures.<br>
+	 * This method accounts for defense, critical hits, and special skills.<br>
+	 * It also applies weapon modifiers and various trait bonuses.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param target The {@code Creature} receiving the damage.
+	 * @param shld The shield defense status of the target.
+	 * @param crit Whether the attack is a critical hit.
+	 * @param ss Whether the special skill bonus is active.
+	 * @param ssBlessed Whether the special skill is blessed.
+	 * @return The final calculated damage as a {@code double}.
 	 */
 	public static double calcAutoAttackDamage(Creature attacker, Creature target, byte shld, boolean crit, boolean ss, boolean ssBlessed)
 	{
@@ -1428,31 +1703,40 @@ public class Formulas
 		
 		final Weapon weapon = attacker.getActiveWeaponItem();
 		final boolean isRanged = (weapon != null) && weapon.getItemType().isRanged();
-		final double shotsBonus = attacker.getStat().getValue(Stat.SHOTS_BONUS) / 100;
+		final CreatureStat attackerStat = attacker.getStat();
+		final double shotsBonus = attackerStat.getValue(Stat.SHOTS_BONUS);
 		
 		final double cAtk = crit ? calcCritDamage(attacker, target, null) : 1;
 		final double cAtkAdd = crit ? calcCritDamageAdd(attacker, target, null) : 0;
 		final double critMod = crit ? (isRanged ? 0.5 : 1) : 0;
-		final double ssBonus = ss ? (ssBlessed ? 2.15 : 2) + shotsBonus : 1;
+		final double ssBonus = ss ? (ssBlessed ? 2.15 : 2) * shotsBonus : 1;
 		final double randomDamage = attacker.getRandomDamageMultiplier();
 		final double proxBonus = (attacker.isInFrontOf(target) ? 0 : (attacker.isBehind(target) ? 0.2 : 0.05)) * attacker.getPAtk();
 		double attack = (attacker.getPAtk() * randomDamage) + proxBonus;
 		
-		// ....................______________Critical Section___________________...._______Non-Critical Section______
-		// ATTACK CALCULATION (((pAtk * cAtk * ss + cAtkAdd) * crit) * weaponMod) + (pAtk (1 - crit) * ss * weaponMod)
-		// ````````````````````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^````^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-		attack = ((((attack * cAtk * ssBonus) + cAtkAdd) * critMod) * (isRanged ? 154 : 77)) + (attack * (1 - critMod) * ssBonus * (isRanged ? 154 : 77));
+		// The attack calculation is (pAtk * cAtk * ss + cAtkAdd) * crit * weaponMod + pAtk * (1 - crit) * ss * weaponMod.
+		// ``^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^`^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+		final double weaponMod = isRanged ? 154 : 77;
+		attack = ((((attack * cAtk * ssBonus) + cAtkAdd) * critMod) * weaponMod) + (attack * (1 - critMod) * ssBonus * weaponMod);
 		
 		// DAMAGE CALCULATION (ATTACK / DEFENCE) * trait bonus * attr bonus * pvp bonus * pve bonus
 		double damage = attack / defence;
 		damage *= calcAttackTraitBonus(attacker, target);
 		damage *= calcAttributeBonus(attacker, target, null);
 		damage *= calculatePvpPveBonus(attacker, target, null, crit);
-		damage *= attacker.getStat().getMul(Stat.AUTO_ATTACK_DAMAGE_BONUS);
+		damage *= attackerStat.getMul(Stat.AUTO_ATTACK_DAMAGE_BONUS);
 		
 		return Math.max(1, damage);
 	}
 	
+	/**
+	 * Retrieves the abnormal resistance value for a specific property.<br>
+	 * It checks if the property is {@code PHYSICAL} or {@code MAGIC}.<br>
+	 * If no matching property is found, it returns {@code 0}.
+	 * @param basicProperty The type of resistance to retrieve.
+	 * @param target The creature whose stats are being checked.
+	 * @return The numerical value of the abnormal resistance.
+	 */
 	public static double getAbnormalResist(BasicProperty basicProperty, Creature target)
 	{
 		switch (basicProperty)
@@ -1473,9 +1757,11 @@ public class Formulas
 	}
 	
 	/**
-	 * Calculates if the specified creature can get its stun effect removed due to damage taken.
-	 * @param creature the creature to be checked
-	 * @return {@code true} if character should get its stun effects removed, {@code false} otherwise.
+	 * Checks if a creature can break out of a stun effect.<br>
+	 * This method evaluates the chance to remove a stun based on configuration and random values.<br>
+	 * It ensures that stuns with double duration from skill mastery are not prematurely removed.
+	 * @param creature The {@code Creature} to check for stun status.
+	 * @return {@code true} if the stun is successfully broken, {@code false} otherwise.
 	 */
 	public static boolean calcStunBreak(Creature creature)
 	{
@@ -1489,6 +1775,12 @@ public class Formulas
 		return false;
 	}
 	
+	/**
+	 * Determines if a real target break occurs.<br>
+	 * This method uses a random chance of {@code 3}.<br>
+	 * It returns {@code true} if the roll is successful.
+	 * @return {@code true} if the target breaks, {@code false} otherwise.
+	 */
 	public static boolean calcRealTargetBreak()
 	{
 		// Real Target breaks at 3% (Rnd > 3.0 doesn't break) probability.
@@ -1496,8 +1788,11 @@ public class Formulas
 	}
 	
 	/**
-	 * @param attackSpeed the attack speed of the Creature.
-	 * @return {@code 500000 / attackSpeed}.
+	 * Calculates the time interval between consecutive attacks.<br>
+	 * This method uses the {@code attackSpeed} to determine the delay.<br>
+	 * The result is clamped to a minimum value of {@code 50}.
+	 * @param attackSpeed The speed at which an entity performs attacks.
+	 * @return The calculated time between attacks as an {@code int}.
 	 */
 	public static int calculateTimeBetweenAttacks(int attackSpeed)
 	{
@@ -1506,19 +1801,19 @@ public class Formulas
 	}
 	
 	/**
-	 * @param totalAttackTime the time needed to make a full attack.
-	 * @param attackType the weapon type used for attack.
-	 * @param twoHanded if the weapon is two handed.
-	 * @param secondHit calculates the second hit for dual attacks.
-	 * @return the time required from the start of the attack until you hit the target.
+	 * Calculates the time required to land a hit based on weapon mechanics.<br>
+	 * This method applies specific multipliers for different {@code WeaponType} categories.<br>
+	 * It accounts for whether the attack is {@code twoHanded} or a {@code secondHit}.
+	 * @param totalAttackTime The base time of the attack.
+	 * @param attackType The type of weapon being used.
+	 * @param twoHanded Whether the weapon is held with two hands.
+	 * @param secondHit Whether this is the second hit in a sequence.
+	 * @return The calculated time to hit as an {@code int}.
 	 */
 	public static int calculateTimeToHit(int totalAttackTime, WeaponType attackType, boolean twoHanded, boolean secondHit)
 	{
 		// Gracia Final Retail confirmed:
-		// Time to damage (1 hand, 1 hit): TotalBasicAttackTime * 0.644
-		// Time to damage (2 hand, 1 hit): TotalBasicAttackTime * 0.735
-		// Time to damage (2 hand, 2 hit): TotalBasicAttackTime * 0.2726 and TotalBasicAttackTime * 0.6
-		// Time to damage (bow/xbow): TotalBasicAttackTime * 0.978
+		// The time to damage for one-handed attacks is TotalBasicAttackTime * 0.644, two-handed single hits are TotalBasicAttackTime * 0.735, two-handed double hits are TotalBasicAttackTime * 0.2726 and TotalBasicAttackTime * 0.6, and bow or crossbow attacks are TotalBasicAttackTime * 0.978.
 		
 		// Measured July 2016 by Nik.
 		// Due to retail packet delay, we are unable to gather too accurate results. Therefore the below formulas are based on original Gracia Final values.
@@ -1557,9 +1852,12 @@ public class Formulas
 	}
 	
 	/**
-	 * @param creature
-	 * @param weapon
-	 * @return {@code 900000 / PAttackSpeed}
+	 * Calculates the reuse time for a ranged weapon attack.<br>
+	 * This method returns {@code 0} if no weapon is provided or if the weapon is not of a ranged type.<br>
+	 * The result is based on the creature's attack speed stat.
+	 * @param creature The {@code Creature} performing the action.
+	 * @param weapon The {@code Weapon} being used for the attack.
+	 * @return The calculated reuse time in milliseconds.
 	 */
 	public static int calculateReuseTime(Creature creature, Weapon weapon)
 	{
@@ -1581,6 +1879,17 @@ public class Formulas
 		return 900000 / creature.getStat().getPAtkSpd();
 	}
 	
+	/**
+	 * Calculates the damage multiplier based on PvP or PvE scenarios.<br>
+	 * It determines if the interaction is between players or against monsters.<br>
+	 * The result accounts for class multipliers, skill types, and raid bonuses.<br>
+	 * It ensures the final bonus value is never lower than 0.05.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param target The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used, or {@code null} for auto-attack.
+	 * @param crit A boolean indicating if the hit is a critical strike.
+	 * @return The calculated damage multiplier as a {@code double}.
+	 */
 	public static double calculatePvpPveBonus(Creature attacker, Creature target, Skill skill, boolean crit)
 	{
 		final Player attackerPlayer = attacker.asPlayer();
@@ -1635,6 +1944,8 @@ public class Formulas
 			final double pveDefense;
 			final double pveRaidAttack;
 			final double pveRaidDefense;
+			final CreatureStat attackerStat = attacker.getStat();
+			final boolean attackerPveIsRaid = attacker.isRaid();
 			
 			double pvePenalty = 1;
 			if (!target.isRaid() && !target.isRaidMinion() && (target.getLevel() >= NpcConfig.MIN_NPC_LEVEL_DMG_PENALTY) && (attackerPlayer != null) && ((target.getLevel() - attackerPlayer.getLevel()) >= 2))
@@ -1655,27 +1966,27 @@ public class Formulas
 				if (skill.isMagic())
 				{
 					// Magical Skill PvE
-					pveAttack = attacker.getStat().getMul(Stat.PVE_MAGICAL_SKILL_DAMAGE, 1) * (attackerPlayer == null ? 1 : ClassBalanceConfig.PVE_MAGICAL_SKILL_DAMAGE_MULTIPLIERS[attackerPlayer.getPlayerClass().getId()]);
+					pveAttack = attackerStat.getMul(Stat.PVE_MAGICAL_SKILL_DAMAGE, 1) * (attackerPlayer == null ? 1 : ClassBalanceConfig.PVE_MAGICAL_SKILL_DAMAGE_MULTIPLIERS[attackerPlayer.getPlayerClass().getId()]);
 					pveDefense = target.getStat().getMul(Stat.PVE_MAGICAL_SKILL_DEFENCE, 1) * (targetPlayer == null ? 1 : ClassBalanceConfig.PVE_MAGICAL_SKILL_DEFENCE_MULTIPLIERS[targetPlayer.getPlayerClass().getId()]);
-					pveRaidAttack = attacker.isRaid() ? attacker.getStat().getMul(Stat.PVE_RAID_MAGICAL_SKILL_DAMAGE, 1) : 1;
-					pveRaidDefense = attacker.isRaid() ? attacker.getStat().getMul(Stat.PVE_RAID_MAGICAL_SKILL_DEFENCE, 1) : 1;
+					pveRaidAttack = attackerPveIsRaid ? attackerStat.getMul(Stat.PVE_RAID_MAGICAL_SKILL_DAMAGE, 1) : 1;
+					pveRaidDefense = attackerPveIsRaid ? attackerStat.getMul(Stat.PVE_RAID_MAGICAL_SKILL_DEFENCE, 1) : 1;
 				}
 				else
 				{
 					// Physical Skill PvE
-					pveAttack = attacker.getStat().getMul(Stat.PVE_PHYSICAL_SKILL_DAMAGE, 1) * (attackerPlayer == null ? 1 : ClassBalanceConfig.PVE_PHYSICAL_SKILL_DAMAGE_MULTIPLIERS[attackerPlayer.getPlayerClass().getId()]);
+					pveAttack = attackerStat.getMul(Stat.PVE_PHYSICAL_SKILL_DAMAGE, 1) * (attackerPlayer == null ? 1 : ClassBalanceConfig.PVE_PHYSICAL_SKILL_DAMAGE_MULTIPLIERS[attackerPlayer.getPlayerClass().getId()]);
 					pveDefense = target.getStat().getMul(Stat.PVE_PHYSICAL_SKILL_DEFENCE, 1) * (targetPlayer == null ? 1 : ClassBalanceConfig.PVE_PHYSICAL_SKILL_DEFENCE_MULTIPLIERS[targetPlayer.getPlayerClass().getId()]);
-					pveRaidAttack = attacker.isRaid() ? attacker.getStat().getMul(Stat.PVE_RAID_PHYSICAL_SKILL_DAMAGE, 1) : 1;
-					pveRaidDefense = attacker.isRaid() ? attacker.getStat().getMul(Stat.PVE_RAID_PHYSICAL_SKILL_DEFENCE, 1) : 1;
+					pveRaidAttack = attackerPveIsRaid ? attackerStat.getMul(Stat.PVE_RAID_PHYSICAL_SKILL_DAMAGE, 1) : 1;
+					pveRaidDefense = attackerPveIsRaid ? attackerStat.getMul(Stat.PVE_RAID_PHYSICAL_SKILL_DEFENCE, 1) : 1;
 				}
 			}
 			else
 			{
 				// Autoattack PvE
-				pveAttack = attacker.getStat().getMul(Stat.PVE_PHYSICAL_ATTACK_DAMAGE, 1) * (attackerPlayer == null ? 1 : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_DAMAGE_MULTIPLIERS[attackerPlayer.getPlayerClass().getId()]);
+				pveAttack = attackerStat.getMul(Stat.PVE_PHYSICAL_ATTACK_DAMAGE, 1) * (attackerPlayer == null ? 1 : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_DAMAGE_MULTIPLIERS[attackerPlayer.getPlayerClass().getId()]);
 				pveDefense = target.getStat().getMul(Stat.PVE_PHYSICAL_ATTACK_DEFENCE, 1) * (targetPlayer == null ? 1 : ClassBalanceConfig.PVE_PHYSICAL_ATTACK_DEFENCE_MULTIPLIERS[targetPlayer.getPlayerClass().getId()]);
-				pveRaidAttack = attacker.isRaid() ? attacker.getStat().getMul(Stat.PVE_RAID_PHYSICAL_ATTACK_DAMAGE, 1) : 1;
-				pveRaidDefense = attacker.isRaid() ? attacker.getStat().getMul(Stat.PVE_RAID_PHYSICAL_ATTACK_DEFENCE, 1) : 1;
+				pveRaidAttack = attackerPveIsRaid ? attackerStat.getMul(Stat.PVE_RAID_PHYSICAL_ATTACK_DAMAGE, 1) : 1;
+				pveRaidDefense = attackerPveIsRaid ? attackerStat.getMul(Stat.PVE_RAID_PHYSICAL_ATTACK_DEFENCE, 1) : 1;
 			}
 			
 			return Math.max(0.05, (1 + ((pveAttack * pveRaidAttack) - (pveDefense * pveRaidDefense))) * pvePenalty); // Bonus should not be negative.

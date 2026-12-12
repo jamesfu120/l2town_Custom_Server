@@ -21,22 +21,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when an {@code Npc} successfully completes its current move route.<br>
+ * It provides a way to execute logic specifically after a pathfinding sequence has finished.
  * @author UnAfraid
  */
 public class OnNpcMoveRouteFinished implements IBaseEvent
 {
 	private final Npc _npc;
 	
+	/**
+	 * This constructor initializes a new {@code OnNpcMoveRouteFinished} event.<br>
+	 * It stores the specific {@code Npc} that completed its route.
+	 * @param npc The {@code Npc} instance associated with this event.
+	 */
 	public OnNpcMoveRouteFinished(Npc npc)
 	{
 		_npc = npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the move route completion.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

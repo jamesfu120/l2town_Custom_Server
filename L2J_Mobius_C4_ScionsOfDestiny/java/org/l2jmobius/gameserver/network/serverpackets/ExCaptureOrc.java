@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player captures an Orc.<br>
+ * It handles the visual and functional updates for the capture event.
  * @author KenM
  */
 public class ExCaptureOrc extends ServerPacket

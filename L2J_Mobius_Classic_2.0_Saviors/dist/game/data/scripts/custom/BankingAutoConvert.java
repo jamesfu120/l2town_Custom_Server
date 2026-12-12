@@ -32,10 +32,17 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerIt
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * This class handles the automatic conversion of items when they are added to a player's bank.<br>
+ * It listens for {@code OnPlayerItemAdd} events and processes items based on the {@code BankingConfig}.
  * @author CostyKiller
  */
 public class BankingAutoConvert
 {
+	/**
+	 * Initializes the {@code BankingAutoConvert} system.<br>
+	 * This constructor checks if auto-conversion is enabled in {@code BankingConfig}.<br>
+	 * It registers a listener to handle items added to player inventories.
+	 */
 	public BankingAutoConvert()
 	{
 		if (BankingConfig.BANKING_SYSTEM_AUTO_CONVERT_ENABLED)
@@ -44,6 +51,13 @@ public class BankingAutoConvert
 		}
 	}
 	
+	/**
+	 * Handles the logic for automatically converting Adena into Gold Bars.<br>
+	 * This method checks if the auto-convert feature is enabled in {@code BankingConfig}.<br>
+	 * It verifies that the added item is Adena and that the player exceeds the required limit.<br>
+	 * If conditions are met, it reduces the player's Adena and adds Gold Bars to their inventory.
+	 * @param event The {@code OnPlayerItemAdd} event containing the item and player data.
+	 */
 	private void onPlayerItemAdd(OnPlayerItemAdd event)
 	{
 		if (!BankingConfig.BANKING_SYSTEM_AUTO_CONVERT_ENABLED)
@@ -71,6 +85,11 @@ public class BankingAutoConvert
 		player.sendMessage("Automatically converted " + BankingConfig.BANKING_SYSTEM_ADENA_COUNT + " Adena to " + BankingConfig.BANKING_SYSTEM_GOLDBAR_COUNT + " Gold " + (BankingConfig.BANKING_SYSTEM_GOLDBAR_COUNT > 1 ? "Bars." : "Bar."));
 	}
 	
+	/**
+	 * This is the main entry point for the {@code BankingAutoConvert} class.<br>
+	 * It initializes a new instance of the converter to start the process.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BankingAutoConvert();

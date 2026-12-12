@@ -23,9 +23,7 @@ package instances.DreamDungeon.BenedictsMonastery;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -35,10 +33,13 @@ import org.l2jmobius.gameserver.mechanics.events.holders.instance.OnInstanceStat
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import instances.DreamDungeon.CatGuildsLair.CatGuildsLair;
 
 /**
+ * This class handles the logic and scripts for the {@code BenedictsMonastery} instance.<br>
+ * It manages world events, NPC behaviors, and specific mechanics unique to this dungeon.
  * @author Index
  */
 public class BenedictsMonastery extends InstanceScript
@@ -82,6 +83,10 @@ public class BenedictsMonastery extends InstanceScript
 	private static final NpcStringId STRING_ID_05 = NpcStringId.GABRIELLE_IS_NOT_NEEDED_I_LL_DEAL_WITH_IT_MYSELF;
 	private static final NpcStringId STRING_ID_06 = NpcStringId.HEHEHE_GABRIELLE_ISN_T_THIS_STUPID_BUT_WHERE_IS_THE_HOLY_GRAIL;
 	
+	/**
+	 * Private constructor for the {@code BenedictsMonastery} class.<br>
+	 * It initializes the instance script with required IDs and listeners.
+	 */
 	private BenedictsMonastery()
 	{
 		super(INSTANCE_ID);
@@ -90,6 +95,25 @@ public class BenedictsMonastery extends InstanceScript
 		setInstanceStatusChangeId(this::onInstanceStatusChange, INSTANCE_ID);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case FIRST_STRING_TIMER:
+			{
+				params.getObject("instance", Instance.class).broadcastPacket(new ExShowScreenMessage(STRING_ID_01, ExShowScreenMessage.TOP_CENTER, 10000, true));
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles changes to the instance status.<br>
+	 * This method updates the world state based on the current progress.<br>
+	 * It manages spawning NPCs and broadcasting messages.
+	 * @param event The {@code OnInstanceStatusChange} object containing the new status.
+	 */
 	public void onInstanceStatusChange(OnInstanceStatusChange event)
 	{
 		final Instance instance = event.getWorld();
@@ -100,10 +124,10 @@ public class BenedictsMonastery extends InstanceScript
 			{
 				instance.setStatus(TALK_WITH_HOLY_GRAILS_RAIDER_NPC_ON_START);
 				
-				// send screen message if player will not talk with Holy Grail's Raider
-				// human, found a holy grail, it has answers to your questions
-				ScheduledFuture<?> showFirstStringOnScreen = ThreadPool.schedule(() -> instance.broadcastPacket(new ExShowScreenMessage(STRING_ID_01, ExShowScreenMessage.TOP_CENTER, 10000, true)), 30000);
-				instance.getParameters().set(FIRST_STRING_TIMER, showFirstStringOnScreen);
+				// Send a screen message if the player refuses to talk to the Holy Grail's Raider human, noting that the grail contains answers to their questions.
+				final StatSet params = new StatSet();
+				params.set("instance", instance);
+				startScriptTimer(FIRST_STRING_TIMER, params, 30000, null, instance.getFirstPlayer());
 				break;
 			}
 			// case TALK_WITH_HOLY_GRAILS_RAIDER_NPC_ON_START:
@@ -149,6 +173,12 @@ public class BenedictsMonastery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns the boss for the current instance.<br>
+	 * It selects a random boss template based on a boolean check.<br>
+	 * A screen message is broadcasted to all players before spawning.
+	 * @param instance The {@code Instance} where the boss will be spawned.
+	 */
 	private void spawnBoss(Instance instance)
 	{
 		final boolean random = Rnd.nextBoolean();
@@ -162,6 +192,13 @@ public class BenedictsMonastery extends InstanceScript
 		instance.spawnGroup(bossTemplate).forEach(n -> n.getSpawn().stopRespawn());
 	}
 	
+	/**
+	 * Assigns random titles to a selection of monsters within the instance.<br>
+	 * This method picks 7 unique monsters from the {@code BenedictMonsters} group.<br>
+	 * It sets their title to {@code DREAM_WATCHER} and updates their information.<br>
+	 * If no monsters are found, it destroys the instance for all players.
+	 * @param instance The {@code Instance} where titles will be assigned.
+	 */
 	private void setRandomTitles(Instance instance)
 	{
 		final List<Npc> monsters = instance.getNpcsOfGroup("BenedictMonsters");
@@ -194,31 +231,33 @@ public class BenedictsMonastery extends InstanceScript
 		randomNpcs.clear();
 	}
 	
-	private static void getScheduleMessageAndMakeAction(Instance instance)
+	/**
+	 * Retrieves the scheduled message and performs the associated action.<br>
+	 * This method ensures a specific screen message is displayed to players.<br>
+	 * It cancels the pending script timer of the message.
+	 * @param instance The {@code Instance} where the action occurs.
+	 */
+	private void getScheduleMessageAndMakeAction(Instance instance)
 	{
-		// make sure message is shown (if will not - send) and trying remove it from memory
-		ScheduledFuture<?> showFirstStringOnScreen = instance.getParameters().getObject(FIRST_STRING_TIMER, ScheduledFuture.class, null);
-		if ((showFirstStringOnScreen == null) || !showFirstStringOnScreen.isDone())
+		// Shows the message now when its script timer has not fired yet.
+		final Player player = instance.getFirstPlayer();
+		if (hasScriptTimer(FIRST_STRING_TIMER, player))
 		{
-			if (showFirstStringOnScreen != null)
-			{
-				showFirstStringOnScreen.cancel(true);
-				showFirstStringOnScreen = null;
-			}
+			cancelScriptTimer(FIRST_STRING_TIMER, player);
 			
 			// I hate that cursed arrogant Ventus! You go ahead and get to the Temple of Ventus.
 			instance.broadcastPacket(new ExShowScreenMessage(STRING_ID_01, ExShowScreenMessage.TOP_CENTER, 10000, true));
 		}
-		
-		if ((showFirstStringOnScreen != null) && showFirstStringOnScreen.isDone())
-		{
-			showFirstStringOnScreen.cancel(true);
-			showFirstStringOnScreen = null;
-		}
-		
-		instance.getParameters().remove(FIRST_STRING_TIMER);
 	}
 	
+	/**
+	 * This method handles logic when an {@code Npc} is killed.<br>
+	 * It updates the instance status based on specific kill counts or conditions.<br>
+	 * It also triggers screen messages for certain monster deaths.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -243,7 +282,8 @@ public class BenedictsMonastery extends InstanceScript
 					break;
 				}
 				
-				if ((npc.getTitleString() == null) || !npc.getTitleString().equals(DREAM_WATCHER))
+				final NpcStringId titleString = npc.getTitleString();
+				if ((titleString == null) || !titleString.equals(DREAM_WATCHER))
 				{
 					return;
 				}
@@ -276,7 +316,8 @@ public class BenedictsMonastery extends InstanceScript
 			}
 			case BOSS_FIGHT:
 			{
-				if ((npc.getTemplate().getId() == GABRIELLE) || (npc.getTemplate().getId() == GABRIELLE_MINION))
+				final int templateId = npc.getTemplate().getId();
+				if ((templateId == GABRIELLE) || (templateId == GABRIELLE_MINION))
 				{
 					if (!CatGuildsLair.calculateChanceForCatLair(instance))
 					{
@@ -288,6 +329,11 @@ public class BenedictsMonastery extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code BenedictsMonastery} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BenedictsMonastery();

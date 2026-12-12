@@ -733,6 +733,20 @@
 				<clan>NPC_TO_PC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="35">
+					<item id="57" min="100" max="200" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="35">
+					<item id="22" min="1" max="1" chance="50" /> <!-- Leather Shirt -->
+					<item id="29" min="1" max="1" chance="50" /> <!-- Leather Pants -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1866" min="1" max="1" chance="35" /> <!-- Corroded Suede -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="30" />
@@ -774,6 +788,20 @@
 				<clan>NPC_TO_PC</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<group chance="50">
+					<item id="57" min="100" max="200" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="50">
+					<item id="22" min="1" max="1" chance="50" /> <!-- Leather Shirt -->
+					<item id="29" min="1" max="1" chance="50" /> <!-- Leather Pants -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1866" min="1" max="1" chance="50" /> <!-- Corroded Suede -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="30" />

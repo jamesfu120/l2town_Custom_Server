@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Format:(ch) dddddc
+ * Handles the client request to use an enhanced magic skill on a specific ground location.<br>
+ * This packet processes the {@code dddddc} format to execute the corresponding skill mechanics.
  * @author -Wooden-
  */
 public class RequestExMagicSkillUseGround extends ClientPacket
@@ -69,7 +70,7 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 		}
 		
 		// Get the Skill template corresponding to the skillID received from the client.
-		final Skill skill = SkillData.getInstance().getSkill(_skillId, level);
+		final Skill skill = SkillData.getInstance().getSkill(_skillId, level, player.getKnownSkill(_skillId).getSubLevel());
 		
 		// Check the validity of the skill.
 		if (skill != null)
@@ -79,7 +80,7 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 			// Normally magicskilluse packet turns char client side but for these skills, it doesn't (even with correct target).
 			player.setHeading(LocationUtil.calculateHeadingFrom(player.getX(), player.getY(), _x, _y));
 			World.broadcastToVisiblePlayers(player, new ValidateLocation(player));
-			player.useMagic(skill, _ctrlPressed, _shiftPressed);
+			player.useMagic(skill, null, _ctrlPressed, _shiftPressed);
 		}
 		else
 		{

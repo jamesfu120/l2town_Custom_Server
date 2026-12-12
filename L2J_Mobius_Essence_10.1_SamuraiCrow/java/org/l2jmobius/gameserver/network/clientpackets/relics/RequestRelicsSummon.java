@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.data.holders.RelicCouponHolder;
 import org.l2jmobius.gameserver.data.xml.RelicCouponData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.actor.request.RelicSummonRequest;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -37,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsSummonResult;
 
 /**
+ * Handles the client request to summon relics.<br>
+ * This packet initiates the process of using a {@code RelicCoupon} to obtain new relics.
  * @author CostyKiller, Brado
  */
 public class RequestRelicsSummon extends ClientPacket
@@ -68,7 +71,7 @@ public class RequestRelicsSummon extends ClientPacket
 		
 		// Counted like RequestRelicsCombination (unconfirmed relics are set on summon to index 300), the account variable is never written.
 		int unconfirmedRelics = 0;
-		for (PlayerRelicData relic : player.getRelics())
+		for (PlayerRelicData relic : player.getRelicList().getRelics())
 		{
 			if ((relic.getRelicIndex() >= 300) && (relic.getRelicCount() == 1))
 			{
@@ -96,16 +99,17 @@ public class RequestRelicsSummon extends ClientPacket
 			return;
 		}
 		
+		final RelicList relicList = player.getRelicList();
 		for (int relicId : obtainedRelics)
 		{
-			player.handleRelicAcquisition(relicId);
+			relicList.handleAcquisition(relicId);
 			if (RelicSystemConfig.RELIC_SYSTEM_DEBUG_ENABLED)
 			{
 				player.sendMessage("Summoned relic ID: " + relicId);
 			}
 		}
 		
-		player.storeRelics();
+		relicList.store();
 		player.sendPacket(new ExRelicsList(player));
 		player.sendCombatPower();
 		

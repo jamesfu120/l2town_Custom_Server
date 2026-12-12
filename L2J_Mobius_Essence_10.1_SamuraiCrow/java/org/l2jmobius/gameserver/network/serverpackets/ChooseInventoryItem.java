@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to request the selection of an item from the inventory.<br>
+ * It allows the game server to prompt a player to choose a specific object for use or interaction.
+ */
 public class ChooseInventoryItem extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ChooseInventoryItem} packet.<br>
+	 * This packet is used to notify the client about an item selection.
+	 * @param itemId The unique identifier of the inventory item.
+	 */
 	public ChooseInventoryItem(int itemId)
 	{
 		_itemId = itemId;

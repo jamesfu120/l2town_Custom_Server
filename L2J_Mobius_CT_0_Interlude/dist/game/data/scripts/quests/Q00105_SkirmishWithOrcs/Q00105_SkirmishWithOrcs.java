@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Skimirish with Orcs (105)
+ */
 public class Q00105_SkirmishWithOrcs extends Quest
 {
 	// Monster
@@ -55,6 +58,8 @@ public class Q00105_SkirmishWithOrcs extends Quest
 	
 	// Rewards
 	private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
+	private static final int SOULSHOT_NO_GRADE = 1835;
+	private static final int SPIRITSHOT_NO_GRADE = 2509;
 	private static final int SOULSHOT_FOR_BEGINNERS = 5789;
 	private static final int RED_SUNSET_STAFF = 754;
 	private static final int RED_SUNSET_SWORD = 981;
@@ -84,7 +89,7 @@ public class Q00105_SkirmishWithOrcs extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30218-03.htm"))
+		if (event.equals("30218-03.htm") && st.isCreated() && (player.getRace() == Race.ELF) && (player.getLevel() >= 10))
 		{
 			st.startQuest();
 			giveItems(player, getRandom(1836, 1839), 1); // Kendell's orders 1 to 4.
@@ -128,7 +133,7 @@ public class Q00105_SkirmishWithOrcs extends Quest
 				{
 					htmltext = "30218-06.htm";
 					st.setCond(3, true);
-					takeItems(player, KABOO_CHIEF_TORC_1, 1);
+					takeItems(player, KABOO_CHIEF_TORC_1, -1);
 					takeItems(player, KENDELL_ORDER_1, 1);
 					takeItems(player, KENDELL_ORDER_2, 1);
 					takeItems(player, KENDELL_ORDER_3, 1);
@@ -142,7 +147,7 @@ public class Q00105_SkirmishWithOrcs extends Quest
 				else if (cond == 4)
 				{
 					htmltext = "30218-08.htm";
-					takeItems(player, KABOO_CHIEF_TORC_2, 1);
+					takeItems(player, KABOO_CHIEF_TORC_2, -1);
 					takeItems(player, KENDELL_ORDER_5, 1);
 					takeItems(player, KENDELL_ORDER_6, 1);
 					takeItems(player, KENDELL_ORDER_7, 1);
@@ -151,10 +156,12 @@ public class Q00105_SkirmishWithOrcs extends Quest
 					if (player.isMageClass())
 					{
 						giveItems(player, RED_SUNSET_STAFF, 1);
+						giveItems(player, SPIRITSHOT_NO_GRADE, 500);
 					}
 					else
 					{
 						giveItems(player, RED_SUNSET_SWORD, 1);
+						giveItems(player, SOULSHOT_NO_GRADE, 1000);
 					}
 					
 					// Give newbie reward if player is eligible

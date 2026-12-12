@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class represents an event triggered when an {@code Npc} perceives a skill being cast.<br>
+ * It holds the necessary data for processing interactions between NPCs and skills.
  * @author UnAfraid
  */
 public class OnNpcSkillSee implements IBaseEvent
@@ -36,6 +38,15 @@ public class OnNpcSkillSee implements IBaseEvent
 	private final List<WorldObject> _targets;
 	private final boolean _isSummon;
 	
+	/**
+	 * Creates a new event for when an {@code Npc} sees a skill.<br>
+	 * This constructor initializes the data needed for the skill interaction.
+	 * @param npc The {@code Npc} that is performing the action.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A list of {@code WorldObject} entities affected by the skill.
+	 * @param isSummon A boolean indicating if the action is a summon.
+	 */
 	public OnNpcSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
 		_npc = npc;
@@ -45,31 +56,59 @@ public class OnNpcSkillSee implements IBaseEvent
 		_isSummon = isSummon;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.<br>
+	 * This method returns the primary NPC involved in the skill action.
+	 * @return The {@code Npc} object.
+	 */
 	public Npc getTarget()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the player who cast the skill.<br>
+	 * This method returns the {@code Player} object associated with this event.
+	 * @return the {@code Player} who performed the action.
+	 */
 	public Player getCaster()
 	{
 		return _caster;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this event.
+	 * @return the {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Retrieves the list of targets for this event.<br>
+	 * This method returns all {@code WorldObject} instances affected by the skill.
+	 * @return a {@code List} of {@code WorldObject} targets.
+	 */
 	public List<WorldObject> getTargets()
 	{
 		return _targets;
 	}
 	
+	/**
+	 * Checks if the skill used by the {@code Npc} is a summon.
+	 * @return {@code true} if it is a summon, {@code false} otherwise.
+	 */
 	public boolean isSummon()
 	{
 		return _isSummon;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

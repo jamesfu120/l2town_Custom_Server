@@ -12,6 +12,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="7605" name="Miracle Potion of Transferred Life" type="EtcItem">
 		<!-- A miraculous Elven potion created by Priest Cerenas. -->
@@ -25,6 +26,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="7606" name="Kaira's Antidote" type="EtcItem">
 		<!-- Medicine created by Magister Kaira to treat Summoner Noctisse. -->
@@ -38,6 +40,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="7607" name="Coolant of the Repaired Wilma #3" type="EtcItem">
 		<!-- A cooling system of the Repaired Wilma #3 machine. -->
@@ -51,6 +54,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="7608" name="Sealed Document" type="EtcItem">
 		<!-- A sealed document from Information Broker Roo-roo. -->
@@ -64,5 +68,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
 		<set name="is_destroyable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

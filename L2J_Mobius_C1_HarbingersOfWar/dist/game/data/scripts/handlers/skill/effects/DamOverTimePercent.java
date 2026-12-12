@@ -17,7 +17,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Damage Over Time Percent effect implementation.
+ * This class implements a damage over time effect based on a percentage.<br>
+ * It calculates periodic damage as a portion of the target's stats.
  * @author Adry_85
  */
 public class DamOverTimePercent extends AbstractEffect
@@ -33,22 +34,42 @@ public class DamOverTimePercent extends AbstractEffect
 	private final boolean _canKill;
 	private final double _power;
 	
-	public DamOverTimePercent(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code DamOverTimePercent} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts power and kill permissions from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public DamOverTimePercent(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_canKill = params.getBoolean("canKill", false);
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this specific effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DMG_OVER_TIME_PERCENT;
 	}
 	
+	/**
+	 * Handles the periodic damage calculation for this effect.<br>
+	 * It checks if the target is alive before applying damage.<br>
+	 * The method ensures that non-lethal skills do not kill the target.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} object used to cast the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{

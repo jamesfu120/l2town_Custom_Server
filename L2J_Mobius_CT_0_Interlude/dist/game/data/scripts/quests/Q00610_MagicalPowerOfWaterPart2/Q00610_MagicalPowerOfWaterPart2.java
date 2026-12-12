@@ -60,9 +60,74 @@ public class Q00610_MagicalPowerOfWaterPart2 extends Quest
 		final long remain = test != 0 ? test - System.currentTimeMillis() : 0;
 		if (remain > 0)
 		{
-			startQuestTimer("spawn_npc", remain, null, null);
+			startScriptTimer("spawn_npc", remain);
 		}
 		else
+		{
+			addSpawn(VARKA_TOTEM, 105452, -36775, -1050, 34000, false, 0, true);
+		}
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = null;
+		if (player != null)
+		{
+			final QuestState qs = getQuestState(player, false);
+			if (qs == null)
+			{
+				return null;
+			}
+			
+			switch (event)
+			{
+				case "31372-02.html":
+				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
+					qs.startQuest();
+					htmltext = event;
+					break;
+				}
+				case "give_heart":
+				{
+					if (hasQuestItems(player, ASHUTAR_HEART))
+					{
+						addExpAndSp(player, 10000, 0);
+						qs.exitQuest(true, true);
+						htmltext = "31372-06.html";
+					}
+					else
+					{
+						htmltext = "31372-07.html";
+					}
+					break;
+				}
+				case "spawn_totem":
+				{
+					htmltext = (hasQuestItems(player, GREEN_TOTEM)) ? spawnAshutar(npc, qs) : "31560-04.html";
+					break;
+				}
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("despawn_ashutar"))
+		{
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "The power of constraint is getting weaker. Your ritual has failed!"));
+			npc.deleteMe();
+			addSpawn(VARKA_TOTEM, 105452, -36775, -1050, 34000, false, 0, true);
+		}
+		else if (event.equals("spawn_npc"))
 		{
 			addSpawn(VARKA_TOTEM, 105452, -36775, -1050, 34000, false, 0, true);
 		}
@@ -99,72 +164,14 @@ public class Q00610_MagicalPowerOfWaterPart2 extends Quest
 	}
 	
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = null;
-		if (player != null)
-		{
-			final QuestState qs = getQuestState(player, false);
-			if (qs == null)
-			{
-				return null;
-			}
-			
-			switch (event)
-			{
-				case "31372-02.html":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-				case "give_heart":
-				{
-					if (hasQuestItems(player, ASHUTAR_HEART))
-					{
-						addExpAndSp(player, 10000, 0);
-						qs.exitQuest(true, true);
-						htmltext = "31372-06.html";
-					}
-					else
-					{
-						htmltext = "31372-07.html";
-					}
-					break;
-				}
-				case "spawn_totem":
-				{
-					htmltext = (hasQuestItems(player, GREEN_TOTEM)) ? spawnAshutar(npc, qs) : "31560-04.html";
-					break;
-				}
-			}
-		}
-		else
-		{
-			if (event.equals("despawn_ashutar"))
-			{
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "The power of constraint is getting weaker. Your ritual has failed!"));
-				npc.deleteMe();
-				addSpawn(VARKA_TOTEM, 105452, -36775, -1050, 34000, false, 0, true);
-			}
-			else if (event.equals("spawn_npc"))
-			{
-				addSpawn(VARKA_TOTEM, 105452, -36775, -1050, 34000, false, 0, true);
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final int respawnMinDelay = (int) (43200000 * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER);
 		final int respawnMaxDelay = (int) (129600000 * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER);
 		final int respawnDelay = getRandom(respawnMinDelay, respawnMaxDelay);
-		cancelQuestTimer("despawn_ashutar", npc, null);
+		cancelScriptTimer("despawn_ashutar", npc);
 		GlobalVariablesManager.getInstance().set("Q00610_respawn", String.valueOf(System.currentTimeMillis() + respawnDelay));
-		startQuestTimer("spawn_npc", respawnDelay, null, null);
+		startScriptTimer("spawn_npc", respawnDelay);
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 	
@@ -224,7 +231,7 @@ public class Q00610_MagicalPowerOfWaterPart2 extends Quest
 	
 	private String spawnAshutar(Npc npc, QuestState qs)
 	{
-		if (getQuestTimer("spawn_npc", null, null) != null)
+		if (hasScriptTimer("spawn_npc"))
 		{
 			return "31560-03.html";
 		}
@@ -238,7 +245,7 @@ public class Q00610_MagicalPowerOfWaterPart2 extends Quest
 		npc.deleteMe();
 		final Npc ashutar = addSpawn(ASHUTAR, 104825, -36926, -1136, 0, false, 0);
 		ashutar.broadcastPacket(new NpcSay(ashutar, ChatType.NPC_GENERAL, "The magical power of water comes from the power of storm and hail! If you dare to confront it, only death will await you!"));
-		startQuestTimer("despawn_ashutar", 1200000, ashutar, null);
+		startScriptTimer("despawn_ashutar", 1200000, ashutar);
 		return "31560-02.html";
 	}
 }

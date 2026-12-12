@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to notify it that an item has been dropped.<br>
+ * It contains the necessary data for the client to render the new {@code Item} in the game world.
  * @author Mobius
  */
 public class DropItem extends ServerPacket
@@ -34,9 +36,10 @@ public class DropItem extends ServerPacket
 	private final int _objectId;
 	
 	/**
-	 * Constructor of the DropItem server packet
-	 * @param item : Item designating the item
-	 * @param playerObjId : int designating the player ID who dropped the item
+	 * Creates a new {@code DropItem} packet.<br>
+	 * This packet informs the client that an item has been dropped.
+	 * @param item The {@code Item} instance being dropped.
+	 * @param playerObjId The unique ID of the player who dropped the item.
 	 */
 	public DropItem(Item item, int playerObjId)
 	{

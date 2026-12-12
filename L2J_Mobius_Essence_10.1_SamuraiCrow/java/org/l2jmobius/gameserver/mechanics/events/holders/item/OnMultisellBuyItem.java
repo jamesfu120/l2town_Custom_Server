@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
+/**
+ * Handles the logic for purchasing items from a multisell NPC.<br>
+ * This event is triggered when a {@code Player} interacts with a multisell vendor to buy an item.
+ */
 public class OnMultisellBuyItem implements IBaseEvent
 {
 	private final Player _player;
@@ -35,6 +39,15 @@ public class OnMultisellBuyItem implements IBaseEvent
 	private final List<ItemChanceHolder> _resourceItems;
 	private final List<ItemChanceHolder> _boughtItems;
 	
+	/**
+	 * Creates a new instance of the {@code OnMultisellBuyItem} event.<br>
+	 * This event handles the logic for purchasing items from a multisell NPC.
+	 * @param player The {@code Player} who is performing the purchase.
+	 * @param multisellId The unique identifier for the multisell NPC.
+	 * @param amount The quantity of items being purchased.
+	 * @param resourceItems A list of {@code ItemChanceHolder} objects representing the required resources.
+	 * @param boughtItems A list of {@code ItemChanceHolder} objects representing the items received from the purchase.
+	 */
 	public OnMultisellBuyItem(Player player, long multisellId, long amount, List<ItemChanceHolder> resourceItems, List<ItemChanceHolder> boughtItems)
 	{
 		_player = player;
@@ -44,31 +57,60 @@ public class OnMultisellBuyItem implements IBaseEvent
 		_boughtItems = boughtItems;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the multisell.<br>
+	 * This ID identifies which specific multisell configuration was used.
+	 * @return The {@code long} value of the multisell ID.
+	 */
 	public long getMultisellId()
 	{
 		return _multisellId;
 	}
 	
+	/**
+	 * Retrieves the quantity of items involved in the multisell transaction.<br>
+	 * This value represents the {@code amount} specified during the event.
+	 * @return The total amount as a {@code long}.
+	 */
 	public long getAmount()
 	{
 		return _amount;
 	}
 	
+	/**
+	 * Retrieves the list of resource items associated with this event.<br>
+	 * These are the items used to perform the multisell action.
+	 * @return a {@code List} of {@code ItemChanceHolder} objects representing the resources.
+	 */
 	public List<ItemChanceHolder> getResourceItems()
 	{
 		return _resourceItems;
 	}
 	
+	/**
+	 * Retrieves the list of items purchased during a multisell event.
+	 * @return A {@code List} containing all {@code ItemChanceHolder} objects that were bought.
+	 */
 	public List<ItemChanceHolder> getBoughtItems()
 	{
 		return _boughtItems;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with this action.
+	 * @return the {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

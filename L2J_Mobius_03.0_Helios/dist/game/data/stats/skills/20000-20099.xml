@@ -102,7 +102,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>38</mpConsume>
+		<mpConsume>30</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>25000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -128,7 +129,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>70</magicLevel>
-		<mpConsume>47</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>1800000</reuseDelay>
 		<effects>
 			<effect name="CriticalRate">
@@ -175,10 +177,11 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>9</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
-		<abnormalType>INVINCIBILITY_SPECIAL</abnormalType>
+		<abnormalType>BLOCK_INVINCIBILITY</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<canBeDispelled>false</canBeDispelled>
 		<effectPoint>1</effectPoint>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<effects>
@@ -191,8 +194,11 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MpRegen">
-				<amount>1</amount>
+				<amount>0.5</amount>
 				<mode>DIFF</mode>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>INVINCIBILITY;INVINCIBILITY_SPECIAL;BLOCK_INVINCIBILITY</slot>
 			</effect>
 		</effects>
 	</skill>

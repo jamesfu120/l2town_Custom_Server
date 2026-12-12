@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Sword Muse (72)
  * @author QuangNguyen
  */
 public class Q00072_SagaOfTheSwordMuse extends Quest

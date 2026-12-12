@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.network.serverpackets.sayune.ExNotifyFlyMoveStart;
 
 /**
+ * Handles the initial logic when a player begins moving while in flight.<br>
+ * This task ensures that {@code ExNotifyFlyMoveStart} is sent to the client.<br>
+ * It manages the transition of movement states for the {@code Player}.
  * @author UnAfraid
  */
 public class FlyMoveStartTask implements Runnable
@@ -32,6 +35,13 @@ public class FlyMoveStartTask implements Runnable
 	private final Player _player;
 	private final ZoneType _zone;
 	
+	/**
+	 * Initializes a new task to handle the start of flight movement.<br>
+	 * This constructor sets up the required {@code Player} and {@code ZoneType}.<br>
+	 * It ensures that neither parameter is {@code null}.
+	 * @param zone The type of zone where the action occurs.
+	 * @param player The player who is starting the flight move.
+	 */
 	public FlyMoveStartTask(ZoneType zone, Player player)
 	{
 		Objects.requireNonNull(zone);

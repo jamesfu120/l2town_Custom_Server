@@ -24,24 +24,45 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Item Effect: Increase/decrease PK count permanently.
+ * This effect handles the permanent modification of a character's {@code PK} count.<br>
+ * It can be used to increase or decrease the count based on specific item effects.
  * @author Nik
  */
 public class PkCount extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new {@code PkCount} effect.<br>
+	 * This constructor initializes the amount to change.<br>
+	 * It retrieves the value from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public PkCount(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect to a target creature immediately.<br>
+	 * This method updates the PK count for a {@code Player}.<br>
+	 * It ensures the new value is not less than 0.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

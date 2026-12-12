@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newskillenchant.ExSpExtractItem;
 
 /**
+ * Handles the client request to extract an item using Ex Sp.<br>
+ * This packet informs the server that a player wants to perform the extraction process.
  * @author Serenitty
  */
 public class RequestExSpExtractItem extends ClientPacket
@@ -48,13 +50,16 @@ public class RequestExSpExtractItem extends ClientPacket
 		
 		if ((player.getSp() >= 5000000000L) && (player.getAdena() >= 3000000) && (player.getVariables().getInt(PlayerVariables.DAILY_EXTRACT_ITEM + Inventory.SP_POUCH, 5) > 0))
 		{
-			player.removeExpAndSp(0, 5000000000L);
-			player.broadcastUserInfo();
-			player.reduceAdena(ItemProcessType.FEE, 3000000, null, true);
-			player.addItem(ItemProcessType.REWARD, Inventory.SP_POUCH, 1, null, true);
 			final int current = player.getVariables().getInt(PlayerVariables.DAILY_EXTRACT_ITEM + Inventory.SP_POUCH, 5);
-			player.getVariables().set(PlayerVariables.DAILY_EXTRACT_ITEM + Inventory.SP_POUCH, current - 1);
-			player.sendPacket(new ExSpExtractItem());
+			if ((player.getSp() >= 5000000000L) && (player.getAdena() >= 3000000) && (current > 0))
+			{
+				player.removeExpAndSp(0, 5000000000L);
+				player.broadcastUserInfo();
+				player.reduceAdena(ItemProcessType.FEE, 3000000, null, true);
+				player.addItem(ItemProcessType.REWARD, Inventory.SP_POUCH, 1, null, true);
+				player.getVariables().set(PlayerVariables.DAILY_EXTRACT_ITEM + Inventory.SP_POUCH, current - 1);
+				player.sendPacket(new ExSpExtractItem());
+			}
 		}
 	}
 }

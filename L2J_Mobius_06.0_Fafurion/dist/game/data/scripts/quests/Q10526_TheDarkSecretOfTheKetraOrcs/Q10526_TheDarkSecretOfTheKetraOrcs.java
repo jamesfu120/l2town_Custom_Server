@@ -29,9 +29,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -102,6 +102,11 @@ public class Q10526_TheDarkSecretOfTheKetraOrcs extends Quest
 			}
 			case "33852-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -113,7 +118,7 @@ public class Q10526_TheDarkSecretOfTheKetraOrcs extends Quest
 					if (player.getLevel() >= MIN_LEVEL)
 					{
 						addExpAndSp(player, 492760460, 5519);
-						qs.exitQuest(QuestType.ONE_TIME, true);
+						qs.exitQuest(QuestFinishType.ONE_TIME, true);
 						htmltext = event;
 					}
 					else

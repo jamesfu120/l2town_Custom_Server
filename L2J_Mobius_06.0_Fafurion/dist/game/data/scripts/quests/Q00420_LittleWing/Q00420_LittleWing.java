@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -33,10 +34,12 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Little Wing (420)
- * @author Stayway
+ * @author Mobius
  */
 public class Q00420_LittleWing extends Quest
 {
@@ -53,9 +56,10 @@ public class Q00420_LittleWing extends Quest
 	private static final int COOPER = 30829;
 	
 	// Items
-	private static final int ACCESSORY_GEM = 36556;
-	private static final int ARMOR_FRAGMENT = 36551;
-	private static final int COKES = 36561;
+	private static final int COAL = 1870;
+	private static final int CHARCOAL = 1871;
+	private static final int SILVER_NUGGET = 1873;
+	private static final int STONE_OF_PURITY = 1875;
 	private static final int GEMSTONE_D = 2130;
 	private static final int GEMSTONE_C = 2131;
 	private static final int FAIRY_DUST = 3499;
@@ -77,26 +81,30 @@ public class Q00420_LittleWing extends Quest
 	private static final int SHAMHAI_EGG = 3831;
 	
 	// Monsters
-	private static final int LESSER_BASILISK = 20070;
-	private static final int BASILISK = 20072;
+	private static final int DEAD_SEEKER = 20202;
 	private static final int TOAD_LORD = 20231;
 	private static final int MARSH_SPIDER = 20233;
-	private static final int BREKA_PREFECT = 20270;
+	private static final int BREKA_OVERLORD = 20270;
 	private static final int ROAD_SCAVENGER = 20551;
 	private static final int LETO_WARRIOR = 20580;
 	private static final int[] DELUXE_STONE_BREAKERS =
 	{
-		23566, // Nymph Rose
-		23567, // Nymph Rose
-		23568, // Nymph Lily
-		23569, // Nymph Lily
-		23570, // Nymph Tulip
-		23571, // Nymph Tulip
-		23572, // Nymph Cosmos
-		23573, // Nymph Cosmos
-		23578, // Nymph Guardian
-		23581, // Apherus
-		23582, // Nymph Rose
+		// 20589, // Fline
+		// 20590, // Liele
+		// 20591, // Valley Treant
+		// 20592, // Satyr
+		// 20593, // Unicorn
+		// 20594, // Forest Runner
+		// 20595, // Fline Elder
+		// 20596, // Liele Elder
+		// 20597, // Valley Treant Elder
+		// 20598, // Satyr Elder
+		// 20599, // Unicorn Elder
+		27185, // Fairy Tree of Wind (Quest Monster)
+		27186, // Fairy Tree of Star (Quest Monster)
+		27187, // Fairy Tree of Twilight (Quest Monster)
+		27188, // Fairy Tree of Abyss (Quest Monster)
+		27189, // Soul of Tree Guardian (Quest Monster)
 	};
 	
 	// Rewards
@@ -111,12 +119,53 @@ public class Q00420_LittleWing extends Quest
 	private static final Map<Integer, Integer> EGG_DROPS = new HashMap<>();
 	static
 	{
-		EGG_DROPS.put(LESSER_BASILISK, SHAMHAI_EGG);
-		EGG_DROPS.put(BASILISK, SHAMHAI_EGG);
+		EGG_DROPS.put(DEAD_SEEKER, SHAMHAI_EGG);
 		EGG_DROPS.put(MARSH_SPIDER, ZWOV_EGG);
-		EGG_DROPS.put(BREKA_PREFECT, SUZET_EGG);
+		EGG_DROPS.put(BREKA_OVERLORD, SUZET_EGG);
 		EGG_DROPS.put(ROAD_SCAVENGER, KALIBRAN_EGG);
 		EGG_DROPS.put(LETO_WARRIOR, EXARION_EGG);
+	}
+	
+	// Dragonflute odds per egg: wind and star ceilings with a fairy dust in hand, then the same pair without one.
+	// A ceiling of 100 means retail never reaches the twilight branch for that egg.
+	private static final Map<Integer, int[]> FLUTE_CHANCES = new HashMap<>();
+	static
+	{
+		FLUTE_CHANCES.put(EXARION_EGG, new int[]
+		{
+			45,
+			75,
+			50,
+			85
+		});
+		FLUTE_CHANCES.put(SUZET_EGG, new int[]
+		{
+			55,
+			85,
+			65,
+			95
+		});
+		FLUTE_CHANCES.put(KALIBRAN_EGG, new int[]
+		{
+			60,
+			90,
+			70,
+			100
+		});
+		FLUTE_CHANCES.put(SHAMHAI_EGG, new int[]
+		{
+			70,
+			100,
+			85,
+			100
+		});
+		FLUTE_CHANCES.put(ZWOV_EGG, new int[]
+		{
+			90,
+			100,
+			100,
+			100
+		});
 	}
 	
 	// Misc
@@ -128,7 +177,7 @@ public class Q00420_LittleWing extends Quest
 		addStartNpc(COOPER);
 		addTalkId(MARIA, CRONOS, BYRON, MIMYU, EXARION, ZWOV, KALIBRAN, SUZET, SHAMHAI, COOPER);
 		addAttackId(DELUXE_STONE_BREAKERS);
-		addKillId(TOAD_LORD, BASILISK, LESSER_BASILISK, MARSH_SPIDER, BREKA_PREFECT, ROAD_SCAVENGER, LETO_WARRIOR);
+		addKillId(TOAD_LORD /* , DEAD_SEEKER */, MARSH_SPIDER, BREKA_OVERLORD, ROAD_SCAVENGER, LETO_WARRIOR);
 		registerQuestItems(FAIRY_DUST, FAIRY_STONE, DELUXE_FAIRY_STONE, FAIRY_STONE_LIST, DELUXE_STONE_LIST, TOAD_SKIN, MONKSHOOD_JUICE, EXARION_SCALE, EXARION_EGG, ZWOV_SCALE, ZWOV_EGG, KALIBRAN_SCALE, KALIBRAN_EGG, SUZET_SCALE, SUZET_EGG, SHAMHAI_SCALE, SHAMHAI_EGG);
 	}
 	
@@ -216,13 +265,13 @@ public class Q00420_LittleWing extends Quest
 			{
 				if (qs.isCond(2))
 				{
-					if ((qs.getInt("fairy_stone") == 1) && (getQuestItemsCount(player, ACCESSORY_GEM) >= 4) && (getQuestItemsCount(player, ARMOR_FRAGMENT) >= 2) && (getQuestItemsCount(player, GEMSTONE_D) >= 1) && (getQuestItemsCount(player, COKES) >= 1) && (getQuestItemsCount(player, TOAD_SKIN) >= 10))
+					if ((qs.getInt("fairy_stone") == 1) && (getQuestItemsCount(player, COAL) >= 10) && (getQuestItemsCount(player, CHARCOAL) >= 10) && (getQuestItemsCount(player, GEMSTONE_D) >= 1) && (getQuestItemsCount(player, SILVER_NUGGET) >= 3) && (getQuestItemsCount(player, TOAD_SKIN) >= 10))
 					{
 						takeItems(player, FAIRY_STONE_LIST, -1);
-						takeItems(player, ACCESSORY_GEM, 4);
-						takeItems(player, ARMOR_FRAGMENT, 2);
+						takeItems(player, COAL, 10);
+						takeItems(player, CHARCOAL, 10);
 						takeItems(player, GEMSTONE_D, 1);
-						takeItems(player, COKES, 1);
+						takeItems(player, SILVER_NUGGET, 3);
 						takeItems(player, TOAD_SKIN, -1);
 						giveItems(player, FAIRY_STONE, 1);
 					}
@@ -236,13 +285,14 @@ public class Q00420_LittleWing extends Quest
 			{
 				if (qs.isCond(2))
 				{
-					if ((qs.getInt("fairy_stone") == 2) && (getQuestItemsCount(player, ACCESSORY_GEM) >= 5) && (getQuestItemsCount(player, ARMOR_FRAGMENT) >= 2) && (getQuestItemsCount(player, GEMSTONE_C) >= 1) && (getQuestItemsCount(player, COKES) >= 1) && (getQuestItemsCount(player, TOAD_SKIN) >= 20))
+					if ((qs.getInt("fairy_stone") == 2) && (getQuestItemsCount(player, COAL) >= 10) && (getQuestItemsCount(player, CHARCOAL) >= 10) && (getQuestItemsCount(player, GEMSTONE_C) >= 1) && (getQuestItemsCount(player, STONE_OF_PURITY) >= 1) && (getQuestItemsCount(player, SILVER_NUGGET) >= 5) && (getQuestItemsCount(player, TOAD_SKIN) >= 20))
 					{
 						takeItems(player, DELUXE_STONE_LIST, -1);
-						takeItems(player, ACCESSORY_GEM, 5);
-						takeItems(player, ARMOR_FRAGMENT, 2);
+						takeItems(player, COAL, 10);
+						takeItems(player, CHARCOAL, 10);
 						takeItems(player, GEMSTONE_C, 1);
-						takeItems(player, COKES, 1);
+						takeItems(player, STONE_OF_PURITY, 1);
+						takeItems(player, SILVER_NUGGET, 5);
 						takeItems(player, TOAD_SKIN, -1);
 						giveItems(player, DELUXE_FAIRY_STONE, 1);
 					}
@@ -401,7 +451,7 @@ public class Q00420_LittleWing extends Quest
 					takeItems(player, MONKSHOOD_JUICE, -1);
 					giveItems(player, SUZET_SCALE, 1);
 					qs.setCond(6, true);
-					qs.set("drake_hunt", BREKA_PREFECT);
+					qs.set("drake_hunt", BREKA_OVERLORD);
 					htmltext = event;
 				}
 				break;
@@ -413,7 +463,7 @@ public class Q00420_LittleWing extends Quest
 					takeItems(player, MONKSHOOD_JUICE, -1);
 					giveItems(player, SHAMHAI_SCALE, 1);
 					qs.setCond(6, true);
-					qs.set("drake_hunt", LESSER_BASILISK);
+					qs.set("drake_hunt", DEAD_SEEKER);
 					htmltext = event;
 				}
 				break;
@@ -421,18 +471,6 @@ public class Q00420_LittleWing extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(attacker, false);
-		if ((qs != null) && (getQuestItemsCount(attacker, DELUXE_FAIRY_STONE) > 0) && (getRandom(100) < 30))
-		{
-			takeItems(attacker, DELUXE_FAIRY_STONE, -1);
-			playSound(attacker, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_STONE_THE_ELVEN_STONE_BROKE);
-		}
 	}
 	
 	@Override
@@ -511,11 +549,11 @@ public class Q00420_LittleWing extends Quest
 						{
 							case 2:
 							{
-								if ((qs.getInt("fairy_stone") == 1) && (getQuestItemsCount(talker, ACCESSORY_GEM) >= 4) && (getQuestItemsCount(talker, ARMOR_FRAGMENT) >= 2) && (getQuestItemsCount(talker, GEMSTONE_D) >= 1) && (getQuestItemsCount(talker, COKES) >= 1) && (getQuestItemsCount(talker, TOAD_SKIN) >= 10))
+								if ((qs.getInt("fairy_stone") == 1) && (getQuestItemsCount(talker, COAL) >= 10) && (getQuestItemsCount(talker, CHARCOAL) >= 10) && (getQuestItemsCount(talker, GEMSTONE_D) >= 1) && (getQuestItemsCount(talker, SILVER_NUGGET) >= 3) && (getQuestItemsCount(talker, TOAD_SKIN) >= 10))
 								{
 									htmltext = "30608-02.html";
 								}
-								else if ((qs.getInt("fairy_stone") == 2) && (getQuestItemsCount(talker, ACCESSORY_GEM) >= 5) && (getQuestItemsCount(talker, ARMOR_FRAGMENT) >= 2) && (getQuestItemsCount(talker, GEMSTONE_C) >= 1) && (getQuestItemsCount(talker, COKES) >= 1) && (getQuestItemsCount(talker, TOAD_SKIN) >= 20))
+								else if ((qs.getInt("fairy_stone") == 2) && (getQuestItemsCount(talker, COAL) >= 10) && (getQuestItemsCount(talker, CHARCOAL) >= 10) && (getQuestItemsCount(talker, GEMSTONE_C) >= 1) && (getQuestItemsCount(talker, STONE_OF_PURITY) >= 1) && (getQuestItemsCount(talker, SILVER_NUGGET) >= 5) && (getQuestItemsCount(talker, TOAD_SKIN) >= 20))
 								{
 									htmltext = "30608-04.html";
 								}
@@ -822,26 +860,35 @@ public class Q00420_LittleWing extends Quest
 	}
 	
 	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(attacker, false);
+		if ((qs != null) && (getQuestItemsCount(attacker, DELUXE_FAIRY_STONE) > 0) && (getRandom(100) < 30))
+		{
+			takeItems(attacker, DELUXE_FAIRY_STONE, -1);
+			playSound(attacker, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.THE_STONE_THE_ELVEN_STONE_BROKE));
+		}
+	}
+	
+	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-		if (qs != null)
+		// Retail hands both drops to the last attacker, never to a drawn party member.
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
 		{
-			if (qs.isCond(2) && (npc.getId() == TOAD_LORD))
-			{
-				if (qs.getInt("fairy_stone") == 1)
-				{
-					giveItemRandomly(qs.getPlayer(), npc, TOAD_SKIN, 1, 10, 0.3, true);
-				}
-				else
-				{
-					giveItemRandomly(qs.getPlayer(), npc, TOAD_SKIN, 1, 20, 0.3, true);
-				}
-			}
-			else if (qs.isCond(6) && (npc.getId() == qs.getInt("drake_hunt")))
-			{
-				giveItemRandomly(qs.getPlayer(), npc, EGG_DROPS.get(npc.getId()), 1, 20, 0.5, true);
-			}
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		if (qs.isCond(2) && (npcId == TOAD_LORD))
+		{
+			giveItemRandomly(killer, npc, TOAD_SKIN, 1, (qs.getInt("fairy_stone") == 1) ? 10 : 20, 0.3, true);
+		}
+		else if (qs.isCond(6) && (npcId == qs.getInt("drake_hunt")))
+		{
+			giveItemRandomly(killer, npc, EGG_DROPS.get(npcId), 1, 20, 0.5, true);
 		}
 	}
 	
@@ -852,42 +899,30 @@ public class Q00420_LittleWing extends Quest
 	private void giveReward(Player player)
 	{
 		final int random = getRandom(100);
-		for (int i : EGGS)
+		final boolean hasDust = hasQuestItems(player, FAIRY_DUST);
+		for (Integer egg : EGGS)
 		{
-			if (hasQuestItems(player, i))
+			if (!hasQuestItems(player, egg))
 			{
-				final int mul = EGGS.indexOf(i) * 5;
-				if (hasQuestItems(player, FAIRY_DUST))
-				{
-					if (random < (45 + mul))
-					{
-						giveItems(player, DRAGONFLUTE_OF_WIND, 1);
-					}
-					else if (random < (75 + mul))
-					{
-						giveItems(player, DRAGONFLUTE_OF_STAR, 1);
-					}
-					else
-					{
-						giveItems(player, DRAGONFLUTE_OF_TWILIGHT, 1);
-					}
-				}
-				else if (random < (50 + mul))
-				{
-					giveItems(player, DRAGONFLUTE_OF_WIND, 1);
-				}
-				else if (random < (85 + mul))
-				{
-					giveItems(player, DRAGONFLUTE_OF_STAR, 1);
-				}
-				else
-				{
-					giveItems(player, DRAGONFLUTE_OF_TWILIGHT, 1);
-				}
-				
-				takeItems(player, i, -1);
-				break;
+				continue;
 			}
+			
+			final int[] chances = FLUTE_CHANCES.get(egg);
+			if (random < (hasDust ? chances[0] : chances[2]))
+			{
+				giveItems(player, DRAGONFLUTE_OF_WIND, 1);
+			}
+			else if (random < (hasDust ? chances[1] : chances[3]))
+			{
+				giveItems(player, DRAGONFLUTE_OF_STAR, 1);
+			}
+			else
+			{
+				giveItems(player, DRAGONFLUTE_OF_TWILIGHT, 1);
+			}
+			
+			takeItems(player, egg, -1);
+			break;
 		}
 	}
 }

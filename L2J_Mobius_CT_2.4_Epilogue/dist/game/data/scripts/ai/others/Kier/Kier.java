@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import quests.Q00115_TheOtherSideOfTruth.Q00115_TheOtherSideOfTruth;
 
 /**
- * Kier AI.
+ * This class handles the artificial intelligence for the {@code Kier} NPC.<br>
+ * It defines the behaviors and logic for this specific character within the game world.
  * @author Adry_85
  * @since 2.6.0.0
  */
@@ -33,11 +34,23 @@ public class Kier extends Script
 	// NPC
 	private static final int KIER = 32022;
 	
+	/**
+	 * Private constructor for the {@code Kier} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the first talk ID to {@code 32022}.
+	 */
 	private Kier()
 	{
 		addFirstTalkId(KIER);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the player's quest progress.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file containing the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -55,6 +68,11 @@ public class Kier extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code Kier} class.<br>
+	 * It initializes a new instance of the {@code Kier} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Kier();

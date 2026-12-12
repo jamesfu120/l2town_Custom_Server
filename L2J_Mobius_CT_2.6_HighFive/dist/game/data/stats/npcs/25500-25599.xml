@@ -1779,11 +1779,13 @@
 			<param name="Skill01_Check_Dist" value="1" />
 			<param name="Skill01_Dist_Min" value="200" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
 			<param name="FieldCycle" value="1" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5380" level="4" /> <!-- NPC(party) -Magic Single Long Range DD - Wind -->
 			<skill name="Skill02_ID" id="5382" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Wind -->
 		</parameters>
@@ -4897,8 +4899,10 @@
 			<param name="Party_Loyalty" value="2" />
 			<param name="Skill01_Type" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="1500" />
 			<param name="Skill02_Target" value="3" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="4047" level="11" /> <!-- Hold -->
 			<skill name="Skill02_ID" id="5315" level="3" /> <!-- NPC(party) -Magic Range Close Range DD - Fire(Self-Destruction) -->
 		</parameters>
@@ -4954,6 +4958,7 @@
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4152" level="11" /> <!-- NPC HP Drain - Magic -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -5005,6 +5010,7 @@
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4153" level="11" /> <!-- Decrease Speed -->
 		</parameters>
 		<race>GIANT</race>
@@ -5055,6 +5061,7 @@
 			<param name="AttackRange" value="2" />
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="11" /> <!-- NPC Blaze - Magic -->
 		</parameters>
 		<race>CONSTRUCT</race>

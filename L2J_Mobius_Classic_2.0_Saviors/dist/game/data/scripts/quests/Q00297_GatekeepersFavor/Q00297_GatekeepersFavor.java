@@ -58,7 +58,7 @@ public class Q00297_GatekeepersFavor extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30540-03.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("30540-03.htm") && qs.isCreated())
 		{
 			if (player.getLevel() < MIN_LEVEL)
 			{

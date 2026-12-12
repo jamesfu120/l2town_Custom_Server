@@ -22,12 +22,15 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.AskJoinPledge;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.3.4.4 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to join a specific pledge.<br>
+ * This packet is processed by the server to validate and execute the joining logic.
  */
 public class RequestJoinPledge extends ClientPacket
 {
@@ -63,6 +66,14 @@ public class RequestJoinPledge extends ClientPacket
 			return;
 		}
 		
+		if (BlockList.isBlocked(target, player))
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_PLACED_YOU_ON_HIS_HER_IGNORE_LIST);
+			sm.addString(target.getName());
+			player.sendPacket(sm);
+			return;
+		}
+		
 		if (!clan.checkClanJoinCondition(player, target, _pledgeType))
 		{
 			return;
@@ -78,6 +89,11 @@ public class RequestJoinPledge extends ClientPacket
 		target.sendPacket(new AskJoinPledge(player.getObjectId(), subPledgeName, _pledgeType, pledgeName));
 	}
 	
+	/**
+	 * Retrieves the type of pledge requested.<br>
+	 * This value is used to identify which pledge a player wants to join.
+	 * @return The {@code int} value representing the pledge type.
+	 */
 	public int getPledgeType()
 	{
 		return _pledgeType;

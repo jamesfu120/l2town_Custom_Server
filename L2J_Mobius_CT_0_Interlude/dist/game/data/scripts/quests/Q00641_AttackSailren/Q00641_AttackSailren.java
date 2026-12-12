@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 import quests.Q00126_TheNameOfEvil2.Q00126_TheNameOfEvil2;
 
+/**
+ * Attack Sailren! (641)
+ */
 public class Q00641_AttackSailren extends Quest
 {
 	// NPC
@@ -59,7 +62,7 @@ public class Q00641_AttackSailren extends Quest
 		
 		String htmltext = event;
 		
-		if (event.equals("32109-5.htm"))
+		if (event.equals("32109-5.htm") && st.isCreated())
 		{
 			st.startQuest();
 		}

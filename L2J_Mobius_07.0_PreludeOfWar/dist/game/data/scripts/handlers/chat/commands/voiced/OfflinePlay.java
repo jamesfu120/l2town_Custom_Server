@@ -54,6 +54,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * Handles the logic for players attempting to enter the game while offline.<br>
+ * It processes requests based on the {@code OfflinePlayConfig} settings.<br>
+ * This handler manages player actions and notifications during the login process.
  * @author Mobius
  */
 public class OfflinePlay implements IVoicedCommandHandler
@@ -74,11 +77,24 @@ public class OfflinePlay implements IVoicedCommandHandler
 		}
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code OfflinePlay} class.<br>
+	 * This constructor sets up the necessary listeners for offline play functionality.
+	 */
 	public OfflinePlay()
 	{
 		Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGIN, ON_PLAYER_LOGIN, this));
 	}
 	
+	/**
+	 * Handles specific voiced chat commands for offline play and skill management.<br>
+	 * It processes the {@code offlineplay} command to initiate auto-play mode.<br>
+	 * It also handles the {@code skills} command to display and toggle auto-skills.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param params Additional parameters provided with the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String params)
 	{
@@ -119,6 +135,14 @@ public class OfflinePlay implements IVoicedCommandHandler
 				{
 					player.sendPacket(new ExShowScreenMessage("You may not log out from this location.", 5000));
 					player.sendPacket(SystemMessageId.YOU_MAY_NOT_LOG_OUT_FROM_THIS_LOCATION);
+					player.sendPacket(ActionFailed.STATIC_PACKET);
+					return false;
+				}
+				
+				if (player.isInInstance())
+				{
+					player.sendPacket(new ExShowScreenMessage("You cannot enter offline play inside an instance.", 5000));
+					player.sendMessage("You cannot enter offline play inside an instance.");
 					player.sendPacket(ActionFailed.STATIC_PACKET);
 					return false;
 				}
@@ -388,6 +412,11 @@ public class OfflinePlay implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voice commands.<br>
+	 * This method returns all command strings registered for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

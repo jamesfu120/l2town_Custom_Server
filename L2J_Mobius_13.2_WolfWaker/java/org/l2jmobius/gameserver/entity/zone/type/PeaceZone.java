@@ -21,20 +21,33 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * A Peace Zone
+ * Represents a zone where hostile actions between players and other entities are restricted.<br>
+ * This {@code PeaceZone} type ensures a safe environment for non-combatant activities.
  * @author durgus
  */
 public class PeaceZone extends ZoneType
 {
+	/**
+	 * Creates a new {@code PeaceZone} instance.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public PeaceZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's zone status based on current configurations.<br>
+	 * It checks for specific siege states and store permissions.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -67,6 +80,12 @@ public class PeaceZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the peace zone.<br>
+	 * It updates the creature's status regarding specific zone flags.<br>
+	 * It checks the {@code GeneralConfig} and store permissions to set internal states.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -87,6 +106,12 @@ public class PeaceZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Enables or disables this peace zone.<br>
+	 * If set to {@code true}, it refreshes the status of all players and their summons inside the zone.<br>
+	 * If set to {@code false}, it removes all characters currently inside the zone.
+	 * @param value The new enabled state for the zone.
+	 */
 	@Override
 	public void setEnabled(boolean value)
 	{
@@ -99,9 +124,10 @@ public class PeaceZone extends ZoneType
 				{
 					revalidateInZone(player);
 					
-					if (player.getPet() != null)
+					final Pet pet = player.getPet();
+					if (pet != null)
 					{
-						revalidateInZone(player.getPet());
+						revalidateInZone(pet);
 					}
 					
 					for (Summon summon : player.getServitors().values())

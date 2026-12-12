@@ -27,7 +27,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom premium system related configurations.
+ * This class loads all configuration settings related to the custom premium system.<br>
+ * It provides easy access to these values throughout the server.
  * @author Mobius
  */
 public class PremiumSystemConfig
@@ -51,6 +52,11 @@ public class PremiumSystemConfig
 	public static Map<Integer, Float> PREMIUM_RATE_DROP_CHANCE_BY_ID;
 	public static Map<Integer, Float> PREMIUM_RATE_DROP_AMOUNT_BY_ID;
 	
+	/**
+	 * Loads the premium system configuration from the external file.<br>
+	 * This method populates all static fields in {@code PremiumSystemConfig}.<br>
+	 * It reads values for rates, multipliers, and PC Cafe settings.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PREMIUM_SYSTEM_CONFIG_FILE);

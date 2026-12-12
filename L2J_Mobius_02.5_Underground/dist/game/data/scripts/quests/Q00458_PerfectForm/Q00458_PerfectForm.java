@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00458_PerfectForm;
 
@@ -20,15 +24,15 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExQuestNpcLogList;
 
 /**
  * Perfect Form (458)
- * @author jurchiks
+ * @author jurchiks, Mobius
  */
 public class Q00458_PerfectForm extends Quest
 {
@@ -99,8 +103,13 @@ public class Q00458_PerfectForm extends Quest
 		
 		switch (event)
 		{
-			case "32768-10.htm":
+			case "keleia_q0458_12.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() <= 81))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -111,15 +120,15 @@ public class Q00458_PerfectForm extends Quest
 					final int overhitsTotal = qs.getInt("overhitsTotal");
 					if (overhitsTotal >= 35)
 					{
-						htmltext = "32768-14a.html";
+						htmltext = "keleia_q0458_16a.html";
 					}
 					else if (overhitsTotal >= 10)
 					{
-						htmltext = "32768-14b.html";
+						htmltext = "keleia_q0458_16b.html";
 					}
 					else
 					{
-						htmltext = "32768-14c.html";
+						htmltext = "keleia_q0458_16c.html";
 					}
 					
 					overHits = overhitsTotal;
@@ -138,15 +147,15 @@ public class Q00458_PerfectForm extends Quest
 					final int overhitsCritical = qs.getInt("overhitsCritical");
 					if (overhitsCritical >= 30)
 					{
-						htmltext = "32768-15a.html";
+						htmltext = "keleia_q0458_17a.html";
 					}
 					else if (overhitsCritical >= 5)
 					{
-						htmltext = "32768-15b.html";
+						htmltext = "keleia_q0458_17b.html";
 					}
 					else
 					{
-						htmltext = "32768-15c.html";
+						htmltext = "keleia_q0458_17c.html";
 					}
 					
 					overHits = overhitsCritical;
@@ -165,15 +174,15 @@ public class Q00458_PerfectForm extends Quest
 					final int overhitsConsecutive = qs.getInt("overhitsConsecutive");
 					if (overhitsConsecutive >= 20)
 					{
-						htmltext = "32768-16a.html";
+						htmltext = "keleia_q0458_18a.html";
 					}
 					else if (overhitsConsecutive >= 7)
 					{
-						htmltext = "32768-16b.html";
+						htmltext = "keleia_q0458_18b.html";
 					}
 					else
 					{
-						htmltext = "32768-16c.html";
+						htmltext = "keleia_q0458_18c.html";
 					}
 					
 					overHits = overhitsConsecutive;
@@ -185,7 +194,7 @@ public class Q00458_PerfectForm extends Quest
 				}
 				break;
 			}
-			case "32768-17.html":
+			case "keleia_q0458_19.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -208,7 +217,7 @@ public class Q00458_PerfectForm extends Quest
 						giveItems(player, 15483, 10); // Crystal Spice Crate
 					}
 					
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 				}
 				else
 				{
@@ -222,6 +231,58 @@ public class Q00458_PerfectForm extends Quest
 		{
 			htmltext = getHtm(player, htmltext);
 			htmltext = htmltext.replace("<?number?>", String.valueOf(overHits));
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (qs.getState())
+		{
+			case State.COMPLETED:
+			{
+				if (!qs.isNowAvailable())
+				{
+					htmltext = "keleia_q0458_02.htm";
+					break;
+				}
+				
+				qs.setState(State.CREATED);
+				// $FALL-THROUGH$
+			}
+			case State.CREATED:
+			{
+				htmltext = (player.getLevel() > 81) ? "keleia_q0458_01.htm" : "keleia_q0458_03.htm";
+				break;
+			}
+			case State.STARTED:
+			{
+				switch (qs.getCond())
+				{
+					case 1:
+					{
+						if ((qs.getInt("18879") == 0) && (qs.getInt("18886") == 0) && (qs.getInt("18893") == 0) && (qs.getInt("18900") == 0))
+						{
+							htmltext = "keleia_q0458_13.html";
+						}
+						else
+						{
+							htmltext = "keleia_q0458_14.html";
+						}
+						break;
+					}
+					case 2:
+					{
+						htmltext = "keleia_q0458_15.html";
+						break;
+					}
+				}
+				break;
+			}
 		}
 		
 		return htmltext;
@@ -288,58 +349,5 @@ public class Q00458_PerfectForm extends Quest
 				player.sendPacket(log);
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		String htmltext = getNoQuestMsg(player);
-		final QuestState qs = getQuestState(player, true);
-		
-		switch (qs.getState())
-		{
-			case State.COMPLETED:
-			{
-				if (!qs.isNowAvailable())
-				{
-					htmltext = "32768-18.htm";
-					break;
-				}
-				
-				qs.setState(State.CREATED);
-				// $FALL-THROUGH$
-			}
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() > 81) ? "32768-01.htm" : "32768-00.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						if ((qs.getInt("18879") == 0) && (qs.getInt("18886") == 0) && (qs.getInt("18893") == 0) && (qs.getInt("18900") == 0))
-						{
-							htmltext = "32768-11.html";
-						}
-						else
-						{
-							htmltext = "32768-12.html";
-						}
-						break;
-					}
-					case 2:
-					{
-						htmltext = "32768-13.html";
-						break;
-					}
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

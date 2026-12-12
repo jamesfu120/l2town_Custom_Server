@@ -26,12 +26,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the small party window for a client.<br>
+ * It synchronizes changes to the party members and their status.<br>
+ * The update type is determined by the {@code PartySmallWindowUpdateType} enum.
  * @author Mobius
  */
 public class PartySmallWindowUpdate extends ServerPacket
 {
 	private final Player _member;
 	
+	/**
+	 * Updates the small party window for a specific player.<br>
+	 * This packet sends information about a {@code Player} to their client.
+	 * @param member The {@code Player} who will receive the update.
+	 */
 	public PartySmallWindowUpdate(Player member)
 	{
 		_member = member;

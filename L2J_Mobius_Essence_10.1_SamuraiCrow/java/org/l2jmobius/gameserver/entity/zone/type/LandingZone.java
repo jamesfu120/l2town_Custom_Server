@@ -21,16 +21,28 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * A landing zone
+ * Represents a specific type of zone designated as a landing area.<br>
+ * This class defines the behavior and properties for zones where players or entities can land.
  * @author Kerberos
  */
 public class LandingZone extends ZoneType
 {
+	/**
+	 * Creates a new instance of a {@code LandingZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public LandingZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It checks if the creature is a player.<br>
+	 * If it is a player, it sets their inside zone status to {@code true}.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -40,6 +52,11 @@ public class LandingZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the zone.<br>
+	 * It updates the status of players who are no longer inside the landing area.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{

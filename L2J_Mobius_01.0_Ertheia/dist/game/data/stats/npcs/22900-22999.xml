@@ -51,17 +51,42 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1262" max="2946" chance="20" /> <!-- Adena -->
 				<item id="17374" min="1" max="1" chance="10" /> <!-- Glimmer -->
-				<item id="9551" min="1" max="1" chance="0.149925037481259" /> <!-- Holy Stone -->
-				<item id="36834" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Caster Fragment -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17333" min="1" max="1" chance="0.005" /> <!-- Apocalypse Caster -->
-				<item id="36772" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Caster (60%) -->
+				<group chance="70">
+					<item id="57" min="748" max="1743" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2038">
+					<item id="17333" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Caster -->
+					<item id="36834" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Caster Fragment -->
+				</group>
+				<group chance="0.0676">
+					<item id="36772" min="1" max="1" chance="4.9953" /> <!-- Recipe: Apocalypse Caster (60%) -->
+					<item id="17526" min="1" max="1" chance="2.8789" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9551" min="1" max="1" chance="92.1258" /> <!-- Holy Stone -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="18.1584" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0039" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -123,15 +148,40 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1143" max="2666" chance="20" /> <!-- Adena -->
-				<item id="9547" min="1" max="1" chance="0.149925037481259" /> <!-- Water Stone -->
-				<item id="36834" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Caster Fragment -->
-				<item id="17333" min="1" max="1" chance="0.005" /> <!-- Apocalypse Caster -->
-				<item id="36772" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Caster (60%) -->
+				<group chance="70">
+					<item id="57" min="682" max="1592" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1861">
+					<item id="17333" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Caster -->
+					<item id="36834" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Caster Fragment -->
+				</group>
+				<group chance="0.0899">
+					<item id="36772" min="1" max="1" chance="5.1433" /> <!-- Recipe: Apocalypse Caster (60%) -->
+					<item id="9547" min="1" max="1" chance="94.8567" /> <!-- Water Stone -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="16.5756" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0035" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -191,16 +241,41 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1034" max="2414" chance="20" /> <!-- Adena -->
-				<item id="36834" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Caster Fragment -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17333" min="1" max="1" chance="0.005" /> <!-- Apocalypse Caster -->
-				<item id="36772" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Caster (60%) -->
+				<group chance="70">
+					<item id="57" min="617" max="1441" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1684">
+					<item id="17333" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Caster -->
+					<item id="36834" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Caster Fragment -->
+				</group>
+				<group chance="0.025">
+					<item id="36772" min="1" max="1" chance="11.169" /> <!-- Recipe: Apocalypse Caster (60%) -->
+					<item id="17526" min="1" max="1" chance="6.437" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="17527" min="1" max="1" chance="82.394" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="15.0054" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0032" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -259,15 +334,40 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="690" max="1610" chance="20" /> <!-- Adena -->
-				<item id="36833" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Buster Fragment -->
-				<item id="36934" min="1" max="1" chance="0.01" /> <!-- Recipe: Accessory Gem (Mid-grade) - Upgrade -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="404" max="941" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.11">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.006">
+					<item id="36771" min="1" max="1" chance="45.7816" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="36934" min="1" max="1" chance="54.2184" /> <!-- Recipe: Accessory Gem (Mid-grade) - Upgrade -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="9.804" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0021" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -328,16 +428,41 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1008" max="2353" chance="20" /> <!-- Adena -->
 				<item id="17374" min="1" max="1" chance="5" /> <!-- Glimmer -->
-				<item id="36833" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Buster Fragment -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="590" max="1377" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1608">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0063">
+					<item id="36771" min="1" max="1" chance="63.4384" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="17526" min="1" max="1" chance="36.5616" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="14.3271" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.003" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -396,15 +521,40 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="877" max="2046" chance="20" /> <!-- Adena -->
-				<item id="36833" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Buster Fragment -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="513" max="1195" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1398">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0291">
+					<item id="36771" min="1" max="1" chance="11.9374" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="17527" min="1" max="1" chance="88.0626" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="12.4567" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0026" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -463,16 +613,41 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="742" max="1732" chance="20" /> <!-- Adena -->
-				<item id="36833" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Buster Fragment -->
-				<item id="9551" min="1" max="1" chance="0.149925037481259" /> <!-- Holy Stone -->
-				<item id="17527" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="434" max="1012" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1183">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0526">
+					<item id="36771" min="1" max="1" chance="3.7286" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="9551" min="1" max="1" chance="68.7653" /> <!-- Holy Stone -->
+					<item id="17527" min="1" max="1" chance="27.5061" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="10.5428" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0022" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -533,15 +708,40 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="899" max="2097" chance="20" /> <!-- Adena -->
-				<item id="36833" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Buster Fragment -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36771" min="1" max="1" chance="0.01" /> <!-- Recipe: Apocalypse Buster (60%) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
+				<group chance="70">
+					<item id="57" min="537" max="1253" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1464">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0057">
+					<item id="36771" min="1" max="1" chance="63.4384" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="17526" min="1" max="1" chance="36.5616" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="13.0417" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0028" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -604,17 +804,42 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1262" max="2946" chance="20" /> <!-- Adena -->
 				<item id="17374" min="1" max="1" chance="10" /> <!-- Glimmer -->
-				<item id="36833" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Buster Fragment -->
-				<item id="30425" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Blessed Spiritshot (R-grade) -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="748" max="1743" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2038">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0226">
+					<item id="36771" min="1" max="1" chance="14.927" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="17526" min="1" max="1" chance="8.6029" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="30425" min="1" max="1" chance="76.4701" /> <!-- Recipe: Blessed Spiritshot (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="18.1584" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0039" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -677,15 +902,40 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1143" max="2666" chance="20" /> <!-- Adena -->
-				<item id="36833" min="1" max="1" chance="0.149925037481259" /> <!-- Apocalypse Buster Fragment -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="682" max="1592" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1861">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0387">
+					<item id="36771" min="1" max="1" chance="11.9374" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="17527" min="1" max="1" chance="88.0626" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="16.5756" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0035" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -746,15 +996,40 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1034" max="2414" chance="20" /> <!-- Adena -->
-				<item id="36833" min="1" max="1" chance="0.3003003003003" /> <!-- Apocalypse Buster Fragment -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17332" min="1" max="1" chance="0.005" /> <!-- Apocalypse Buster -->
-				<item id="36771" min="1" max="1" chance="0.005" /> <!-- Recipe: Apocalypse Buster (60%) -->
+				<group chance="70">
+					<item id="57" min="617" max="1441" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1684">
+					<item id="17332" min="1" max="1" chance="0.5972" /> <!-- Apocalypse Buster -->
+					<item id="36833" min="1" max="1" chance="99.4028" /> <!-- Apocalypse Buster Fragment -->
+				</group>
+				<group chance="0.0351">
+					<item id="36771" min="1" max="1" chance="11.9374" /> <!-- Recipe: Apocalypse Buster (60%) -->
+					<item id="17527" min="1" max="1" chance="88.0626" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36532" min="1" max="1" chance="10" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="2" /> <!-- Synthetic Braid -->
+				<item id="36532" min="1" max="1" chance="10.9353" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="2.1157" /> <!-- Synthetic Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -808,18 +1083,24 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="5119" max="11940" chance="70" /> <!-- Adena -->
-				<item id="36553" min="1" max="1" chance="0.149925037481259" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="35315" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35297" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Cutter Fragment -->
-				<item id="36554" min="1" max="1" chance="0.03000300030003" /> <!-- Armor Fragment (High-grade) -->
-				<item id="35439" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35421" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Cutter (60%) -->
+				<group chance="70">
+					<item id="57" min="2997" max="6989" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2101">
+					<item id="35297" min="1" max="1" chance="50.4295" /> <!-- Specter Cutter Fragment -->
+					<item id="35315" min="1" max="1" chance="49.5705" /> <!-- Seraph Leather Legging Ingredient -->
+				</group>
+				<group chance="0.1976">
+					<item id="36553" min="1" max="1" chance="90.3018" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36554" min="1" max="1" chance="8.3693" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35421" min="1" max="1" chance="0.6702" /> <!-- Recipe:  Specter Cutter (60%) -->
+					<item id="35439" min="1" max="1" chance="0.6587" /> <!-- Recipe:  Seraph Leather Leggings (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36553" min="1" max="1" chance="0.75187969924812" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="19440" min="1" max="1" chance="0.3003003003003" /> <!-- Gemstone (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36553" min="1" max="1" chance="0.925" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36554" min="1" max="1" chance="0.0857" /> <!-- Armor Fragment (High-grade) -->
+				<item id="19440" min="1" max="1" chance="0.4041" /> <!-- Gemstone (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -874,19 +1155,25 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="5233" max="12214" chance="70" /> <!-- Adena -->
-				<item id="36553" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="35315" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35297" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Cutter Fragment -->
-				<item id="36554" min="1" max="1" chance="0.03000300030003" /> <!-- Armor Fragment (High-grade) -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="35439" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35421" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Cutter (60%) -->
+				<group chance="70">
+					<item id="57" min="3057" max="7140" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2148">
+					<item id="35297" min="1" max="1" chance="50.4295" /> <!-- Specter Cutter Fragment -->
+					<item id="35315" min="1" max="1" chance="49.5705" /> <!-- Seraph Leather Legging Ingredient -->
+				</group>
+				<group chance="0.1664">
+					<item id="36553" min="1" max="1" chance="87.7069" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36554" min="1" max="1" chance="8.1288" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35421" min="1" max="1" chance="0.6509" /> <!-- Recipe:  Specter Cutter (60%) -->
+					<item id="17526" min="1" max="1" chance="2.8736" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="35439" min="1" max="1" chance="0.6398" /> <!-- Recipe:  Seraph Leather Leggings (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36553" min="1" max="1" chance="0.75187969924812" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="19440" min="1" max="1" chance="0.3003003003003" /> <!-- Gemstone (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36553" min="1" max="1" chance="0.9457" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36554" min="1" max="1" chance="0.0876" /> <!-- Armor Fragment (High-grade) -->
+				<item id="19440" min="1" max="1" chance="0.4131" /> <!-- Gemstone (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -941,20 +1228,25 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="7986" max="18633" chance="70" /> <!-- Adena -->
-				<item id="35315" min="1" max="1" chance="0.3003003003003" /> <!-- Seraph Leather Legging Ingredient -->
-				<item id="35297" min="1" max="1" chance="0.3003003003003" /> <!-- Specter Cutter Fragment -->
-				<item id="36553" min="1" max="1" chance="0.149925037481259" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="36554" min="1" max="1" chance="0.03000300030003" /> <!-- Armor Fragment (High-grade) -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17724" min="1" max="1" chance="0.0149992500374981" /> <!-- Orbis Ancient Hero's Shield -->
-				<item id="35439" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Leather Leggings (60%) -->
-				<item id="35421" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Cutter (60%) -->
+				<group chance="70">
+					<item id="57" min="4670" max="10901" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3277">
+					<item id="35297" min="1" max="1" chance="50.4295" /> <!-- Specter Cutter Fragment -->
+					<item id="35315" min="1" max="1" chance="49.5705" /> <!-- Seraph Leather Legging Ingredient -->
+				</group>
+				<group chance="0.2539">
+					<item id="36553" min="1" max="1" chance="87.7069" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36554" min="1" max="1" chance="8.1288" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35421" min="1" max="1" chance="0.6509" /> <!-- Recipe:  Specter Cutter (60%) -->
+					<item id="17526" min="1" max="1" chance="2.8736" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="35439" min="1" max="1" chance="0.6398" /> <!-- Recipe:  Seraph Leather Leggings (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36553" min="1" max="1" chance="1.5" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="19440" min="1" max="1" chance="0.75187969924812" /> <!-- Gemstone (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36553" min="1" max="1" chance="1.4431" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36554" min="1" max="1" chance="0.1337" /> <!-- Armor Fragment (High-grade) -->
+				<item id="19440" min="1" max="1" chance="0.6304" /> <!-- Gemstone (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1008,16 +1300,22 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="5119" max="11940" chance="70" /> <!-- Adena -->
-				<item id="35309" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35301" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Stormer Fragment -->
-				<item id="35433" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="17387" min="1" max="1" chance="0.005" /> <!-- Specter Stormer -->
-				<item id="35425" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Stormer (60%) -->
+				<group chance="70">
+					<item id="57" min="2997" max="6989" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1405">
+					<item id="17387" min="1" max="1" chance="0.3017" /> <!-- Specter Stormer -->
+					<item id="35301" min="1" max="1" chance="50.2773" /> <!-- Specter Stormer Fragment -->
+					<item id="35309" min="1" max="1" chance="49.421" /> <!-- Seraph Gaiter Ingredient -->
+				</group>
+				<group chance="0.0053">
+					<item id="35425" min="1" max="1" chance="50.4292" /> <!-- Recipe:  Specter Stormer (60%) -->
+					<item id="35433" min="1" max="1" chance="49.5708" /> <!-- Recipe:  Seraph Gaiters (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36534" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Braid -->
-				<item id="17526" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				<item id="36534" min="1" max="1" chance="0.9505" /> <!-- Durable Braid -->
+				<item id="17526" min="1" max="1" chance="0.0455" /> <!-- Scroll: Enchant Weapon (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1072,16 +1370,22 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="5233" max="12214" chance="70" /> <!-- Adena -->
-				<item id="35309" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35301" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Stormer Fragment -->
-				<item id="35433" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="17387" min="1" max="1" chance="0.005" /> <!-- Specter Stormer -->
-				<item id="35425" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Stormer (60%) -->
+				<group chance="70">
+					<item id="57" min="3057" max="7140" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1436">
+					<item id="17387" min="1" max="1" chance="0.3017" /> <!-- Specter Stormer -->
+					<item id="35301" min="1" max="1" chance="50.2773" /> <!-- Specter Stormer Fragment -->
+					<item id="35309" min="1" max="1" chance="49.421" /> <!-- Seraph Gaiter Ingredient -->
+				</group>
+				<group chance="0.0054">
+					<item id="35425" min="1" max="1" chance="50.4292" /> <!-- Recipe:  Specter Stormer (60%) -->
+					<item id="35433" min="1" max="1" chance="49.5708" /> <!-- Recipe:  Seraph Gaiters (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36534" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Braid -->
-				<item id="17526" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				<item id="36534" min="1" max="1" chance="0.9717" /> <!-- Durable Braid -->
+				<item id="17526" min="1" max="1" chance="0.0465" /> <!-- Scroll: Enchant Weapon (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1136,17 +1440,22 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="7986" max="18633" chance="70" /> <!-- Adena -->
-				<item id="35309" min="1" max="1" chance="0.149925037481259" /> <!-- Seraph Gaiter Ingredient -->
-				<item id="35301" min="1" max="1" chance="0.149925037481259" /> <!-- Specter Stormer Fragment -->
-				<item id="17724" min="1" max="1" chance="0.03000300030003" /> <!-- Orbis Ancient Hero's Shield -->
-				<item id="35433" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Gaiters (60%) -->
-				<item id="17387" min="1" max="1" chance="0.005" /> <!-- Specter Stormer -->
-				<item id="35425" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Stormer (60%) -->
+				<group chance="70">
+					<item id="57" min="4670" max="10901" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2191">
+					<item id="17387" min="1" max="1" chance="0.3017" /> <!-- Specter Stormer -->
+					<item id="35301" min="1" max="1" chance="50.2773" /> <!-- Specter Stormer Fragment -->
+					<item id="35309" min="1" max="1" chance="49.421" /> <!-- Seraph Gaiter Ingredient -->
+				</group>
+				<group chance="0.0082">
+					<item id="35425" min="1" max="1" chance="50.4292" /> <!-- Recipe:  Specter Stormer (60%) -->
+					<item id="35433" min="1" max="1" chance="49.5708" /> <!-- Recipe:  Seraph Gaiters (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36534" min="1" max="1" chance="1.5" /> <!-- Durable Braid -->
-				<item id="17526" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				<item id="36534" min="1" max="1" chance="1.4828" /> <!-- Durable Braid -->
+				<item id="17526" min="1" max="1" chance="0.0709" /> <!-- Scroll: Enchant Weapon (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1202,19 +1511,25 @@
 		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="4095" max="9552" chance="70" /> <!-- Adena -->
-				<item id="36553" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="35314" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
-				<item id="35303" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Shooter Fragment -->
-				<item id="35438" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35427" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Shooter (60%) -->
-				<item id="17389" min="1" max="1" chance="0.005" /> <!-- Specter Shooter -->
+				<group chance="70">
+					<item id="57" min="2397" max="5591" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0915">
+					<item id="17389" min="1" max="1" chance="0.3703" /> <!-- Specter Shooter -->
+					<item id="35303" min="1" max="1" chance="61.7146" /> <!-- Specter Shooter Fragment -->
+					<item id="35314" min="1" max="1" chance="37.9151" /> <!-- Seraph Leather Armor Ingredient -->
+				</group>
+				<group chance="0.1577">
+					<item id="36553" min="1" max="1" chance="90.5254" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36554" min="1" max="1" chance="8.39" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35427" min="1" max="1" chance="0.6718" /> <!-- Recipe:  Specter Shooter (60%) -->
+					<item id="35438" min="1" max="1" chance="0.4128" /> <!-- Recipe:  Seraph Leather Armor (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36553" min="1" max="1" chance="0.75187969924812" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="17527" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36553" min="1" max="1" chance="0.74" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36554" min="1" max="1" chance="0.0686" /> <!-- Armor Fragment (High-grade) -->
+				<item id="17527" min="1" max="1" chance="0.3103" /> <!-- Scroll: Enchant Armor (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1270,19 +1585,25 @@
 		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="4186" max="9771" chance="70" /> <!-- Adena -->
-				<item id="36553" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="35314" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
-				<item id="35303" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Shooter Fragment -->
-				<item id="35438" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35427" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Shooter (60%) -->
-				<item id="17389" min="1" max="1" chance="0.005" /> <!-- Specter Shooter -->
+				<group chance="70">
+					<item id="57" min="2446" max="5712" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0936">
+					<item id="17389" min="1" max="1" chance="0.3703" /> <!-- Specter Shooter -->
+					<item id="35303" min="1" max="1" chance="61.7146" /> <!-- Specter Shooter Fragment -->
+					<item id="35314" min="1" max="1" chance="37.9151" /> <!-- Seraph Leather Armor Ingredient -->
+				</group>
+				<group chance="0.1612">
+					<item id="36553" min="1" max="1" chance="90.5254" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36554" min="1" max="1" chance="8.39" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35427" min="1" max="1" chance="0.6718" /> <!-- Recipe:  Specter Shooter (60%) -->
+					<item id="35438" min="1" max="1" chance="0.4128" /> <!-- Recipe:  Seraph Leather Armor (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36553" min="1" max="1" chance="0.75187969924812" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="17527" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36553" min="1" max="1" chance="0.7565" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36554" min="1" max="1" chance="0.0701" /> <!-- Armor Fragment (High-grade) -->
+				<item id="17527" min="1" max="1" chance="0.3173" /> <!-- Scroll: Enchant Armor (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1339,20 +1660,26 @@
 		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="6389" max="14907" chance="70" /> <!-- Adena -->
-				<item id="36553" min="1" max="1" chance="0.149925037481259" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="35314" min="1" max="1" chance="0.0750187546886722" /> <!-- Seraph Leather Armor Ingredient -->
-				<item id="17527" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (High-grade) -->
-				<item id="35303" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Shooter Fragment -->
-				<item id="35438" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Seraph Leather Armor (60%) -->
-				<item id="35427" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Shooter (60%) -->
-				<item id="17389" min="1" max="1" chance="0.005" /> <!-- Specter Shooter -->
+				<group chance="70">
+					<item id="57" min="3736" max="8721" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1428">
+					<item id="17389" min="1" max="1" chance="0.3703" /> <!-- Specter Shooter -->
+					<item id="35303" min="1" max="1" chance="61.7146" /> <!-- Specter Shooter Fragment -->
+					<item id="35314" min="1" max="1" chance="37.9151" /> <!-- Seraph Leather Armor Ingredient -->
+				</group>
+				<group chance="0.2715">
+					<item id="36553" min="1" max="1" chance="65.6151" /> <!-- Armor Fragment (Mid-grade) -->
+					<item id="36554" min="1" max="1" chance="6.0813" /> <!-- Armor Fragment (High-grade) -->
+					<item id="35427" min="1" max="1" chance="0.4869" /> <!-- Recipe:  Specter Shooter (60%) -->
+					<item id="17527" min="1" max="1" chance="27.5175" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="35438" min="1" max="1" chance="0.2992" /> <!-- Recipe:  Seraph Leather Armor (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36553" min="1" max="1" chance="1" /> <!-- Armor Fragment (Mid-grade) -->
-				<item id="17527" min="1" max="1" chance="0.3003003003003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36554" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment (High-grade) -->
+				<item id="36553" min="1" max="1" chance="1.1545" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36554" min="1" max="1" chance="0.107" /> <!-- Armor Fragment (High-grade) -->
+				<item id="17527" min="1" max="1" chance="0.4842" /> <!-- Scroll: Enchant Armor (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1408,22 +1735,25 @@
 		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="2135" max="4986" chance="70" /> <!-- Adena -->
-				<item id="35312" min="1" max="1" chance="0.149925037481259" /> <!-- Seraph Shield Ingredient -->
-				<item id="35304" min="1" max="1" chance="0.0750187546886722" /> <!-- Specter Buster Fragment -->
-				<item id="35424" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Fighter (60%) -->
+				<group chance="70">
+					<item id="57" min="2135" max="4986" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2615">
+					<item id="35304" min="1" max="1" chance="28.922" /> <!-- Specter Buster Fragment -->
+					<item id="35312" min="1" max="1" chance="71.078" /> <!-- Seraph Shield Ingredient -->
+				</group>
+				<group chance="0.0038">
+					<item id="35424" min="1" max="1" chance="100" /> <!-- Recipe:  Specter Fighter (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="2.5" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.3003003003003" /> <!-- Durable Braid -->
-				<item id="36886" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Durable Braid - Upgrade -->
-				<item id="36885" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Durable Braid - Downgrade -->
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36533" min="1" max="1" chance="2.4405" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.2262" /> <!-- Durable Braid -->
+				<item id="36883" min="1" max="1" chance="0.0011" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0097" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36885" min="1" max="1" chance="0.0001" /> <!-- Recipe: Durable Braid - Downgrade -->
+				<item id="36886" min="1" max="1" chance="0.0011" /> <!-- Recipe: Durable Braid - Upgrade -->
 			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="35" />
@@ -1473,14 +1803,23 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="5119" max="11940" chance="70" /> <!-- Adena -->
-				<item id="35306" min="1" max="1" chance="0.149925037481259" /> <!-- Specter Retributer Fragment -->
-				<item id="35430" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Retributer (60%) -->
+				<group chance="70">
+					<item id="57" min="2997" max="6989" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2119">
+					<item id="35306" min="1" max="1" chance="100" /> <!-- Specter Retributer Fragment -->
+				</group>
+				<group chance="0.0053">
+					<item id="35430" min="1" max="1" chance="100" /> <!-- Recipe:  Specter Retributer (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="10" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Braid -->
+				<item id="36533" min="1" max="1" chance="10.2558" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.9505" /> <!-- Durable Braid -->
 			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="30" />
@@ -1531,14 +1870,23 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="5233" max="12214" chance="70" /> <!-- Adena -->
-				<item id="35306" min="1" max="1" chance="0.75187969924812" /> <!-- Specter Retributer Fragment -->
-				<item id="35430" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Retributer (60%) -->
+				<group chance="70">
+					<item id="57" min="3057" max="7140" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2166">
+					<item id="35306" min="1" max="1" chance="100" /> <!-- Specter Retributer Fragment -->
+				</group>
+				<group chance="0.0054">
+					<item id="35430" min="1" max="1" chance="100" /> <!-- Recipe:  Specter Retributer (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="10" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Braid -->
+				<item id="36533" min="1" max="1" chance="10.4847" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="0.9717" /> <!-- Durable Braid -->
 			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="30" />
@@ -1589,14 +1937,23 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="7986" max="18633" chance="70" /> <!-- Adena -->
-				<item id="35306" min="1" max="1" chance="0.75187969924812" /> <!-- Specter Retributer Fragment -->
-				<item id="35430" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Retributer (60%) -->
+				<group chance="70">
+					<item id="57" min="4670" max="10901" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3305">
+					<item id="35306" min="1" max="1" chance="100" /> <!-- Specter Retributer Fragment -->
+				</group>
+				<group chance="0.0083">
+					<item id="35430" min="1" max="1" chance="100" /> <!-- Recipe:  Specter Retributer (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="15" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="1.5" /> <!-- Durable Braid -->
+				<item id="36533" min="1" max="1" chance="15.9991" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="1.4828" /> <!-- Durable Braid -->
 			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="30" />
@@ -1645,16 +2002,25 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="10939" max="25532" chance="70" /> <!-- Adena -->
-				<item id="35299" min="1" max="1" chance="0.3003003003003" /> <!-- Specter Avenger Fragment -->
-				<item id="17527" min="1" max="1" chance="0.149925037481259" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17385" min="1" max="1" chance="0.005" /> <!-- Specter Avenger -->
-				<item id="35423" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Avenger (60%) -->
+				<group chance="70">
+					<item id="57" min="6390" max="14924" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2278">
+					<item id="17385" min="1" max="1" chance="0.5964" /> <!-- Specter Avenger -->
+					<item id="35299" min="1" max="1" chance="99.4036" /> <!-- Specter Avenger Fragment -->
+				</group>
+				<group chance="0.3255">
+					<item id="35423" min="1" max="1" chance="1.7388" /> <!-- Recipe:  Specter Avenger (60%) -->
+					<item id="17527" min="1" max="1" chance="98.2612" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="20" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="2" /> <!-- Durable Braid -->
+				<item id="36533" min="1" max="1" chance="21.9164" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="2.0312" /> <!-- Durable Braid -->
 			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="40" />
@@ -1704,17 +2070,26 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="12550" max="29283" chance="70" /> <!-- Adena -->
-				<item id="9551" min="1" max="1" chance="0.75187969924812" /> <!-- Holy Stone -->
-				<item id="35299" min="1" max="1" chance="0.3003003003003" /> <!-- Specter Avenger Fragment -->
-				<item id="17385" min="1" max="1" chance="0.005" /> <!-- Specter Avenger -->
-				<item id="35423" min="1" max="1" chance="0.005" /> <!-- Recipe: Specter Avenger (60%) -->
+				<group chance="70">
+					<item id="57" min="7339" max="17132" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2613">
+					<item id="17385" min="1" max="1" chance="0.5964" /> <!-- Specter Avenger -->
+					<item id="35299" min="1" max="1" chance="99.4036" /> <!-- Specter Avenger Fragment -->
+				</group>
+				<group chance="0.9238">
+					<item id="35423" min="1" max="1" chance="0.7029" /> <!-- Recipe:  Specter Avenger (60%) -->
+					<item id="9551" min="1" max="1" chance="99.2971" /> <!-- Holy Stone -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="15" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="1.5" /> <!-- Durable Braid -->
-				<item id="9557" min="1" max="1" chance="0.3003003003003" /> <!-- Holy Crystal -->
+				<item id="36533" min="1" max="1" chance="16.7626" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="1.5536" /> <!-- Durable Braid -->
+				<item id="9557" min="1" max="1" chance="0.2972" /> <!-- Holy Crystal -->
 			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="40" />
@@ -1764,13 +2139,19 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="10939" max="25532" chance="70" /> <!-- Adena -->
-				<item id="35306" min="1" max="1" chance="0.3003003003003" /> <!-- Specter Retributer Fragment -->
-				<item id="35430" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Specter Retributer (60%) -->
+				<group chance="70">
+					<item id="57" min="6390" max="14924" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4528">
+					<item id="35306" min="1" max="1" chance="100" /> <!-- Specter Retributer Fragment -->
+				</group>
+				<group chance="0.0113">
+					<item id="35430" min="1" max="1" chance="100" /> <!-- Recipe:  Specter Retributer (60%) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="20" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="2" /> <!-- Durable Braid -->
+				<item id="36533" min="1" max="1" chance="21.9164" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="2.0312" /> <!-- Durable Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -1825,15 +2206,21 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="12550" max="29283" chance="70" /> <!-- Adena -->
-				<item id="9550" min="1" max="1" chance="0.75187969924812" /> <!-- Dark Stone -->
-				<item id="35306" min="1" max="1" chance="0.75187969924812" /> <!-- Specter Retributer Fragment -->
-				<item id="35430" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Specter Retributer (60%) -->
+				<group chance="70">
+					<item id="57" min="7339" max="17132" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5195">
+					<item id="35306" min="1" max="1" chance="100" /> <!-- Specter Retributer Fragment -->
+				</group>
+				<group chance="0.9238">
+					<item id="35430" min="1" max="1" chance="0.7029" /> <!-- Recipe:  Specter Retributer (60%) -->
+					<item id="9550" min="1" max="1" chance="99.2971" /> <!-- Dark Stone -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36533" min="1" max="1" chance="15" /> <!-- Synthetic Braid -->
-				<item id="36534" min="1" max="1" chance="1.5" /> <!-- Durable Braid -->
-				<item id="9556" min="1" max="1" chance="0.3003003003003" /> <!-- Dark Crystal -->
+				<item id="36533" min="1" max="1" chance="16.7626" /> <!-- Synthetic Braid -->
+				<item id="36534" min="1" max="1" chance="1.5536" /> <!-- Durable Braid -->
+				<item id="9556" min="1" max="1" chance="0.2972" /> <!-- Dark Crystal -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2034,19 +2421,32 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="889" max="2073" chance="20" /> <!-- Adena -->
-				<item id="36797" min="1" max="1" chance="0.3003003003003" /> <!-- Requiem Avenger Fragment -->
-				<item id="9549" min="1" max="1" chance="0.149925037481259" /> <!-- Wind Stone -->
-				<item id="9555" min="1" max="1" chance="0.0750187546886722" /> <!-- Wind Crystal -->
-				<item id="36735" min="1" max="1" chance="0.00750018750468762" /> <!-- Recipe: Requiem Avenger (60%) -->
-				<item id="17293" min="1" max="1" chance="0.005" /> <!-- Requiem Avenger -->
+				<group chance="70">
+					<item id="57" min="520" max="1212" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.386">
+					<item id="17293" min="1" max="1" chance="0.5975" /> <!-- Requiem Avenger -->
+					<item id="36797" min="1" max="1" chance="99.4025" /> <!-- Requiem Avenger Fragment -->
+				</group>
+				<group chance="0.0551">
+					<item id="36735" min="1" max="1" chance="11.5995" /> <!-- Recipe: Requiem Avenger (60%) -->
+					<item id="9549" min="1" max="1" chance="78.5782" /> <!-- Wind Stone -->
+					<item id="9555" min="1" max="1" chance="9.8223" /> <!-- Wind Crystal -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="12.6309" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0027" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2109,20 +2509,33 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="false" />
+		<ai type="ARCHER" aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="889" max="2073" chance="20" /> <!-- Adena -->
-				<item id="36810" min="1" max="1" chance="4.5" /> <!-- Immortal Shield Ingredient -->
-				<item id="36557" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.149925037481259" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36748" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Shield (60%) -->
-				<item id="17309" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Shield - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="520" max="1212" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.66">
+					<item id="17309" min="1" max="1" chance="0.6081" /> <!-- Immortal Shield - Heavy Armor -->
+					<item id="36810" min="1" max="1" chance="99.3919" /> <!-- Immortal Shield Ingredient -->
+				</group>
+				<group chance="0.9437">
+					<item id="36557" min="1" max="1" chance="76.9349" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="14.8852" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="36748" min="1" max="1" chance="8.1799" /> <!-- Recipe: Immortal Shield (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="2.5" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="19440" min="1" max="1" chance="0.0750187546886722" /> <!-- Gemstone (R-grade) -->
+				<item id="36557" min="1" max="1" chance="2.8228" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="0.5461" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="19440" min="1" max="1" chance="0.0702" /> <!-- Gemstone (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2165,7 +2578,7 @@
 				<walk ground="40" />
 				<run ground="120" />
 			</speed>
-			<attack physical="12260.5924595222" magical="1350.06881980794" critical="4" attackSpeed="253" range="40" />
+			<attack physical="12260.5924595222" magical="1350.06881980794" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="265.340909090909" magical="145.139513951395" />
 			<attribute>
 				<attack type="WATER" value="180" />
@@ -2184,18 +2597,31 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="916" max="2136" chance="20" /> <!-- Adena -->
-				<item id="36808" min="1" max="1" chance="4.5" /> <!-- Immortal Gauntlet Ingredient -->
-				<item id="36746" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Gauntlets (60%) -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17307" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Gauntlets - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="535" max="1248" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.8533">
+					<item id="17307" min="1" max="1" chance="0.6011" /> <!-- Immortal Gauntlets - Heavy Armor -->
+					<item id="36808" min="1" max="1" chance="99.3989" /> <!-- Immortal Gauntlet Ingredient -->
+				</group>
+				<group chance="0.1474">
+					<item id="36746" min="1" max="1" chance="81.8438" /> <!-- Recipe: Immortal Gauntlets (60%) -->
+					<item id="17527" min="1" max="1" chance="18.1562" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="13.0035" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0028" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2257,17 +2683,30 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="889" max="2073" chance="20" /> <!-- Adena -->
-				<item id="36796" min="1" max="1" chance="0.3003003003003" /> <!-- Requiem Slasher Fragment -->
-				<item id="36734" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Requiem Slasher (60%) -->
-				<item id="17292" min="1" max="1" chance="0.005" /> <!-- Requiem Slasher -->
+				<group chance="70">
+					<item id="57" min="520" max="1212" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.386">
+					<item id="17292" min="1" max="1" chance="0.5975" /> <!-- Requiem Slasher -->
+					<item id="36796" min="1" max="1" chance="99.4025" /> <!-- Requiem Slasher Fragment -->
+				</group>
+				<group chance="0.0192">
+					<item id="36734" min="1" max="1" chance="100" /> <!-- Recipe: Requiem Slasher (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36532" min="1" max="1" chance="9" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="1.5" /> <!-- Synthetic Braid -->
+				<item id="36532" min="1" max="1" chance="9.2048" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="1.7809" /> <!-- Synthetic Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2311,7 +2750,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="4779.39944901073" magical="529.607913828179" critical="4" attackSpeed="253" range="40" />
+			<attack physical="4779.39944901073" magical="529.607913828179" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="398.850574712644" magical="215.849171124009" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -2329,19 +2768,32 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="867" max="2021" chance="20" /> <!-- Adena -->
-				<item id="36809" min="1" max="1" chance="0.75187969924812" /> <!-- Immortal Boot Ingredient -->
-				<item id="9548" min="1" max="1" chance="0.149925037481259" /> <!-- Earth Stone -->
-				<item id="9554" min="1" max="1" chance="0.0750187546886722" /> <!-- Earth Crystal -->
-				<item id="36747" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Immortal Boots (60%) -->
-				<item id="17308" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Boots - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="507" max="1182" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.2807">
+					<item id="17308" min="1" max="1" chance="0.6187" /> <!-- Immortal Boots - Heavy Armor -->
+					<item id="36809" min="1" max="1" chance="99.3813" /> <!-- Immortal Boot Ingredient -->
+				</group>
+				<group chance="0.0893">
+					<item id="36747" min="1" max="1" chance="60.8892" /> <!-- Recipe: Immortal Boots (60%) -->
+					<item id="9548" min="1" max="1" chance="34.7652" /> <!-- Earth Stone -->
+					<item id="9554" min="1" max="1" chance="4.3456" /> <!-- Earth Crystal -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="12.3149" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0026" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2384,7 +2836,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11693.0273350484" magical="2586.19766043388" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11693.0273350484" magical="2586.19766043388" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.344827586207" magical="177.155646599143" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -2403,30 +2855,33 @@
 			<skill id="14609" level="1" /> <!-- Cry of Destiny - Dark Blast -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="867" max="2021" chance="20" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="3" /> <!-- Leather -->
-				<item id="36805" min="1" max="1" chance="1.5" /> <!-- Immortal Helmet Ingredient -->
-				<item id="36518" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Leather -->
-				<item id="36743" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Immortal Helmet (60%) -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17304" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Helmet - Heavy Armor -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="507" max="1182" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.0422">
+					<item id="17304" min="1" max="1" chance="0.6626" /> <!-- Immortal Helmet - Heavy Armor -->
+					<item id="36805" min="1" max="1" chance="99.3374" /> <!-- Immortal Helmet Ingredient -->
+				</group>
+				<group chance="3.0716">
+					<item id="36517" min="1" max="1" chance="82.8434" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="16.0276" /> <!-- Durable Leather -->
+					<item id="36743" min="1" max="1" chance="0.8258" /> <!-- Recipe: Immortal Helmet (60%) -->
+					<item id="17527" min="1" max="1" chance="0.3032" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="10" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="12.3149" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0026" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2487,20 +2942,33 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="889" max="2073" chance="20" /> <!-- Adena -->
-				<item id="36824" min="1" max="1" chance="7.5" /> <!-- Immortal Ring Gem -->
-				<item id="36557" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.149925037481259" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="36762" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Ring (60%) -->
-				<item id="17323" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Ring -->
-				<item id="17527" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				<group chance="70">
+					<item id="57" min="520" max="1212" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="7.2385">
+					<item id="17323" min="1" max="1" chance="0.6013" /> <!-- Immortal Ring -->
+					<item id="36824" min="1" max="1" chance="99.3987" /> <!-- Immortal Ring Gem -->
+				</group>
+				<group chance="0.7528">
+					<item id="36557" min="1" max="1" chance="72.3325" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="13.9947" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="36762" min="1" max="1" chance="11.9466" /> <!-- Recipe: Immortal Ring (60%) -->
+					<item id="17527" min="1" max="1" chance="1.7262" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="4" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="4.2342" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="0.8192" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2543,7 +3011,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11693.0273350484" magical="2586.19766043388" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11693.0273350484" magical="2586.19766043388" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.344827586207" magical="177.155646599143" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -2561,21 +3029,34 @@
 			<skill id="14448" level="1" /> <!-- Blink -->
 			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="false" />
+		<ai aggroRange="0" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="57" min="867" max="2021" chance="20" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="3" /> <!-- Leather -->
-				<item id="36811" min="1" max="1" chance="1.5" /> <!-- Immortal Leather Helmet Ingredient -->
-				<item id="36518" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Leather -->
-				<item id="36749" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Immortal Leather Helmet (60%) -->
-				<item id="17310" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Leather Helmet - Light Armor -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				<group chance="70">
+					<item id="57" min="507" max="1182" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.2735">
+					<item id="17310" min="1" max="1" chance="0.5952" /> <!-- Immortal Leather Helmet - Light Armor -->
+					<item id="36811" min="1" max="1" chance="99.4048" /> <!-- Immortal Leather Helmet Ingredient -->
+				</group>
+				<group chance="3.066">
+					<item id="36517" min="1" max="1" chance="82.9971" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="16.0574" /> <!-- Durable Leather -->
+					<item id="36749" min="1" max="1" chance="0.9217" /> <!-- Recipe: Immortal Leather Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="0.0238" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36517" min="1" max="1" chance="15" /> <!-- Leather -->
-				<item id="36518" min="1" max="1" chance="3" /> <!-- Durable Leather -->
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36517" min="1" max="1" chance="17.9492" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="3.4726" /> <!-- Durable Leather -->
+				<item id="36884" min="1" max="1" chance="0.0046" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2618,7 +3099,7 @@
 				<walk ground="40" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11693.1143806042" magical="1291.56229355211" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11693.1143806042" magical="1291.56229355211" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.571428571429" magical="141.819896275342" />
 			<attribute>
 				<attack type="WATER" value="180" />
@@ -2643,17 +3124,30 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1051" max="2450" chance="20" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="4" /> <!-- Leather -->
-				<item id="36518" min="1" max="1" chance="1" /> <!-- Durable Leather -->
-				<item id="36797" min="1" max="1" chance="0.3003003003003" /> <!-- Requiem Avenger Fragment -->
-				<item id="30424" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Spiritshot (R-grade) -->
-				<item id="17293" min="1" max="1" chance="0.005" /> <!-- Requiem Avenger -->
-				<item id="36735" min="1" max="1" chance="0.005" /> <!-- Recipe: Requiem Avenger (60%) -->
+				<group chance="70">
+					<item id="57" min="615" max="1432" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4561">
+					<item id="17293" min="1" max="1" chance="0.5975" /> <!-- Requiem Avenger -->
+					<item id="36797" min="1" max="1" chance="99.4025" /> <!-- Requiem Avenger Fragment -->
+				</group>
+				<group chance="5.0243">
+					<item id="36517" min="1" max="1" chance="83.517" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="16.158" /> <!-- Durable Leather -->
+					<item id="36735" min="1" max="1" chance="0.1128" /> <!-- Recipe: Requiem Avenger (60%) -->
+					<item id="30424" min="1" max="1" chance="0.2122" /> <!-- Recipe: Spiritshot (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="14.9247" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0032" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2698,7 +3192,7 @@
 				<walk ground="40" />
 				<run ground="120" />
 			</speed>
-			<attack physical="9541.81125306001" magical="1291.56229355211" critical="8" attackSpeed="253" range="1100" />
+			<attack physical="9541.81125306001" magical="1291.56229355211" random="5" critical="8" accuracy="0" attackSpeed="253" range="1100" />
 			<defence physical="260.571428571429" magical="141.819896275342" />
 			<attribute>
 				<attack type="WATER" value="180" />
@@ -2723,16 +3217,29 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1051" max="2450" chance="20" /> <!-- Adena -->
-				<item id="36810" min="1" max="1" chance="1.5" /> <!-- Immortal Shield Ingredient -->
-				<item id="36748" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Shield (60%) -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17309" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Shield - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="615" max="1432" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.5063">
+					<item id="17309" min="1" max="1" chance="0.6081" /> <!-- Immortal Shield - Heavy Armor -->
+					<item id="36810" min="1" max="1" chance="99.3919" /> <!-- Immortal Shield Ingredient -->
+				</group>
+				<group chance="0.1392">
+					<item id="36748" min="1" max="1" chance="98.2767" /> <!-- Recipe: Immortal Shield (60%) -->
+					<item id="17526" min="1" max="1" chance="1.7233" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36532" min="1" max="1" chance="7.5" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="1.5" /> <!-- Synthetic Braid -->
-				<item id="19440" min="1" max="1" chance="0.0750187546886722" /> <!-- Gemstone (R-grade) -->
+				<item id="36532" min="1" max="1" chance="7.251" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="1.4029" /> <!-- Synthetic Braid -->
+				<item id="19440" min="1" max="1" chance="0.0829" /> <!-- Gemstone (R-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2801,14 +3308,27 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1082" max="2524" chance="20" /> <!-- Adena -->
-				<item id="36808" min="1" max="1" chance="1.5" /> <!-- Immortal Gauntlet Ingredient -->
-				<item id="36746" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Gauntlets (60%) -->
-				<item id="17307" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Gauntlets - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="633" max="1475" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="5.7349">
+					<item id="17307" min="1" max="1" chance="0.6011" /> <!-- Immortal Gauntlets - Heavy Armor -->
+					<item id="36808" min="1" max="1" chance="99.3989" /> <!-- Immortal Gauntlet Ingredient -->
+				</group>
+				<group chance="0.285">
+					<item id="36746" min="1" max="1" chance="100" /> <!-- Recipe: Immortal Gauntlets (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="15.3654" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0033" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2851,7 +3371,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11693.1143806042" magical="1291.56229355211" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11693.1143806042" magical="1291.56229355211" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.571428571429" magical="141.819896275342" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -2877,18 +3397,31 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1051" max="2450" chance="20" /> <!-- Adena -->
-				<item id="36796" min="1" max="1" chance="0.3003003003003" /> <!-- Requiem Slasher Fragment -->
-				<item id="9547" min="1" max="1" chance="0.149925037481259" /> <!-- Water Stone -->
-				<item id="9553" min="1" max="1" chance="0.0750187546886722" /> <!-- Water Crystal -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36734" min="1" max="1" chance="0.005" /> <!-- Recipe: Requiem Slasher (60%) -->
-				<item id="17292" min="1" max="1" chance="0.005" /> <!-- Requiem Slasher -->
+				<group chance="70">
+					<item id="57" min="615" max="1432" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4561">
+					<item id="17292" min="1" max="1" chance="0.5975" /> <!-- Requiem Slasher -->
+					<item id="36796" min="1" max="1" chance="99.4025" /> <!-- Requiem Slasher Fragment -->
+				</group>
+				<group chance="0.0523">
+					<item id="36734" min="1" max="1" chance="8.6637" /> <!-- Recipe: Requiem Slasher (60%) -->
+					<item id="17526" min="1" max="1" chance="1.8341" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="9547" min="1" max="1" chance="58.69" /> <!-- Water Stone -->
+					<item id="9553" min="1" max="1" chance="7.3363" /> <!-- Water Crystal -->
+					<item id="17527" min="1" max="1" chance="23.4759" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="14.9247" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0032" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -2932,7 +3465,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11692.9218252839" magical="1293.12889643176" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11692.9218252839" magical="1293.12889643176" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.344827586207" magical="141.496908311521" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -2957,15 +3490,28 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1025" max="2388" chance="20" /> <!-- Adena -->
-				<item id="36809" min="1" max="1" chance="1.5" /> <!-- Immortal Boot Ingredient -->
-				<item id="36747" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Boots (60%) -->
-				<item id="17527" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17308" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Boots - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="599" max="1397" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="3.8763">
+					<item id="17308" min="1" max="1" chance="0.6187" /> <!-- Immortal Boots - Heavy Armor -->
+					<item id="36809" min="1" max="1" chance="99.3813" /> <!-- Immortal Boot Ingredient -->
+				</group>
+				<group chance="0.1183">
+					<item id="36747" min="1" max="1" chance="81.4078" /> <!-- Recipe: Immortal Boots (60%) -->
+					<item id="17527" min="1" max="1" chance="18.5922" /> <!-- Scroll: Enchant Armor (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36532" min="1" max="1" chance="10" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="2" /> <!-- Synthetic Braid -->
+				<item id="36532" min="1" max="1" chance="10.6039" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="2.0516" /> <!-- Synthetic Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3008,7 +3554,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11692.9218252839" magical="1293.12889643176" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11692.9218252839" magical="1293.12889643176" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.344827586207" magical="141.496908311521" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -3033,16 +3579,29 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1025" max="2388" chance="20" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="5" /> <!-- Leather -->
-				<item id="36805" min="1" max="1" chance="1.5" /> <!-- Immortal Helmet Ingredient -->
-				<item id="36518" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Leather -->
-				<item id="36743" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Immortal Helmet (60%) -->
-				<item id="17304" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Helmet - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="599" max="1397" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.413">
+					<item id="17304" min="1" max="1" chance="0.6626" /> <!-- Immortal Helmet - Heavy Armor -->
+					<item id="36805" min="1" max="1" chance="99.3374" /> <!-- Immortal Helmet Ingredient -->
+				</group>
+				<group chance="4.8244">
+					<item id="36517" min="1" max="1" chance="83.0953" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="16.0764" /> <!-- Durable Leather -->
+					<item id="36743" min="1" max="1" chance="0.8283" /> <!-- Recipe: Immortal Helmet (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="40205" min="1" max="1" chance="15" /> <!-- Requiem Fragment -->
-				<item id="40210" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: R (100%) -->
+				<item id="40205" min="1" max="1" chance="14.5506" /> <!-- Requiem Fragment -->
+				<item id="40210" min="1" max="1" chance="0.0031" /> <!-- Recipe: R (100%) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3085,7 +3644,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11693.1143806042" magical="1291.56229355211" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11693.1143806042" magical="1291.56229355211" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.571428571429" magical="141.819896275342" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -3110,18 +3669,31 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1051" max="2450" chance="20" /> <!-- Adena -->
-				<item id="36824" min="1" max="1" chance="1.5" /> <!-- Immortal Ring Gem -->
-				<item id="36557" min="1" max="1" chance="0.3003003003003" /> <!-- Accessory Gem -->
-				<item id="9546" min="1" max="1" chance="0.149925037481259" /> <!-- Fire Stone -->
-				<item id="9552" min="1" max="1" chance="0.0750187546886722" /> <!-- Fire Crystal -->
-				<item id="36762" min="1" max="1" chance="0.0750187546886722" /> <!-- Recipe: Immortal Ring (60%) -->
-				<item id="36558" min="1" max="1" chance="0.0750187546886722" /> <!-- Accessory Gem (Mid-grade) -->
-				<item id="17323" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Ring -->
+				<group chance="70">
+					<item id="57" min="615" max="1432" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="8.553">
+					<item id="17323" min="1" max="1" chance="0.6013" /> <!-- Immortal Ring -->
+					<item id="36824" min="1" max="1" chance="99.3987" /> <!-- Immortal Ring Gem -->
+				</group>
+				<group chance="0.7339">
+					<item id="36557" min="1" max="1" chance="70.138" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="13.5702" /> <!-- Accessory Gem (Mid-grade) -->
+					<item id="36762" min="1" max="1" chance="11.5842" /> <!-- Recipe: Immortal Ring (60%) -->
+					<item id="9546" min="1" max="1" chance="4.1846" /> <!-- Fire Stone -->
+					<item id="9552" min="1" max="1" chance="0.523" /> <!-- Fire Crystal -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="5" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="0.75187969924812" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="5.0031" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="0.968" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3164,7 +3736,7 @@
 				<walk ground="50" />
 				<run ground="120" />
 			</speed>
-			<attack physical="11692.9218252839" magical="1293.12889643176" critical="4" attackSpeed="253" range="40" />
+			<attack physical="11692.9218252839" magical="1293.12889643176" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="260.344827586207" magical="141.496908311521" />
 			<attribute>
 				<attack type="EARTH" value="180" />
@@ -3189,18 +3761,31 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="1025" max="2388" chance="20" /> <!-- Adena -->
-				<item id="36517" min="1" max="1" chance="3" /> <!-- Leather -->
-				<item id="36811" min="1" max="1" chance="1.5" /> <!-- Immortal Leather Helmet Ingredient -->
-				<item id="36518" min="1" max="1" chance="0.75187969924812" /> <!-- Durable Leather -->
-				<item id="36749" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Immortal Leather Helmet (60%) -->
-				<item id="17310" min="1" max="1" chance="0.0149992500374981" /> <!-- Immortal Leather Helmet - Light Armor -->
-				<item id="17526" min="1" max="1" chance="0.0149992500374981" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				<group chance="70">
+					<item id="57" min="599" max="1397" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="2.6862">
+					<item id="17310" min="1" max="1" chance="0.5952" /> <!-- Immortal Leather Helmet - Light Armor -->
+					<item id="36811" min="1" max="1" chance="99.4048" /> <!-- Immortal Leather Helmet Ingredient -->
+				</group>
+				<group chance="3.6225">
+					<item id="36517" min="1" max="1" chance="82.9971" /> <!-- Leather -->
+					<item id="36518" min="1" max="1" chance="16.0574" /> <!-- Durable Leather -->
+					<item id="36749" min="1" max="1" chance="0.9217" /> <!-- Recipe: Immortal Leather Helmet (60%) -->
+					<item id="17526" min="1" max="1" chance="0.0238" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36518" min="1" max="1" chance="4" /> <!-- Durable Leather -->
-				<item id="36897" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Quality Leather Braid - Upgrade -->
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36518" min="1" max="1" chance="4.103" /> <!-- Durable Leather -->
+				<item id="36884" min="1" max="1" chance="0.0054" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+				<item id="36897" min="1" max="1" chance="0.0005" /> <!-- Recipe: Quality Leather Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3252,13 +3837,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="8149" max="19024" chance="70" /> <!-- Adena -->
-				<item id="36517" min="15" max="45" chance="15" /> <!-- Leather -->
-				<item id="36518" min="12" max="36" chance="3" /> <!-- Durable Leather -->
+				<group chance="70">
+					<item id="57" min="7524" max="17566" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="41.9923">
+					<item id="36517" min="15" max="45" chance="40.7994" /> <!-- Leather -->
+					<item id="36518" min="2" max="6" chance="59.2006" /> <!-- Durable Leather -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36517" min="1" max="9" chance="50" /> <!-- Leather -->
-				<item id="36518" min="1" max="1" chance="50" /> <!-- Durable Leather -->
+				<item id="36517" min="1" max="9" chance="79.9339" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="77.3238" /> <!-- Durable Leather -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3311,13 +3900,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="8149" max="19024" chance="70" /> <!-- Adena -->
-				<item id="36527" min="15" max="45" chance="25" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="12" max="36" chance="5" /> <!-- Metallic Fiber -->
+				<group chance="70">
+					<item id="57" min="7524" max="17566" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="45.993">
+					<item id="36527" min="15" max="45" chance="40.8007" /> <!-- Synthetic Fiber -->
+					<item id="36528" min="2" max="6" chance="59.1993" /> <!-- Metallic Fiber -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36528" min="1" max="1" chance="50" /> <!-- Metallic Fiber -->
-				<item id="36527" min="1" max="9" chance="50" /> <!-- Synthetic Fiber -->
+				<item id="36527" min="1" max="9" chance="87.5522" /> <!-- Synthetic Fiber -->
+				<item id="36528" min="1" max="1" chance="84.6886" /> <!-- Metallic Fiber -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3369,13 +3962,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="8529" max="19911" chance="70" /> <!-- Adena -->
-				<item id="36523" min="2" max="6" chance="10" /> <!-- Adamantite -->
-				<item id="36522" min="15" max="45" chance="10" /> <!-- Silver -->
+				<group chance="70">
+					<item id="57" min="7875" max="18385" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="44.3496">
+					<item id="36522" min="3" max="9" chance="77.5072" /> <!-- Silver -->
+					<item id="36523" min="2" max="6" chance="22.4928" /> <!-- Adamantite -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36522" min="1" max="3" chance="75" /> <!-- Silver -->
-				<item id="36523" min="1" max="1" chance="25" /> <!-- Adamantite -->
+				<item id="36522" min="1" max="3" chance="80.1881" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="31.0278" /> <!-- Adamantite -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3426,13 +4023,17 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="11576" max="27023" chance="70" /> <!-- Adena -->
-				<item id="36527" min="15" max="45" chance="25" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="12" max="36" chance="5" /> <!-- Metallic Fiber -->
+				<group chance="70">
+					<item id="57" min="10688" max="24952" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="33.11">
+					<item id="36527" min="15" max="45" chance="80.5267" /> <!-- Synthetic Fiber -->
+					<item id="36528" min="12" max="36" chance="19.4733" /> <!-- Metallic Fiber -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36532" min="1" max="3" chance="75" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="25" /> <!-- Synthetic Braid -->
+				<item id="36532" min="1" max="3" chance="94.6431" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="36.6221" /> <!-- Synthetic Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3480,13 +4081,17 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="8149" max="19024" chance="70" /> <!-- Adena -->
-				<item id="36547" min="1" max="1" chance="25" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="5" /> <!-- Weapon Fragment (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="7524" max="17566" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="31.3518">
+					<item id="36547" min="1" max="1" chance="83.7886" /> <!-- Weapon Fragment -->
+					<item id="36548" min="1" max="1" chance="16.2114" /> <!-- Weapon Fragment (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36547" min="1" max="1" chance="20" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="4" /> <!-- Weapon Fragment (Mid-grade) -->
+				<item id="36547" min="1" max="1" chance="20.4269" /> <!-- Weapon Fragment -->
+				<item id="36548" min="1" max="1" chance="3.9522" /> <!-- Weapon Fragment (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3534,13 +4139,17 @@
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="8703" max="20317" chance="70" /> <!-- Adena -->
-				<item id="36552" min="1" max="1" chance="25" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="5" /> <!-- Armor Fragment (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="8036" max="18760" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="29.5504">
+					<item id="36552" min="1" max="1" chance="83.7885" /> <!-- Armor Fragment -->
+					<item id="36553" min="1" max="1" chance="16.2115" /> <!-- Armor Fragment (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36552" min="1" max="1" chance="20" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="4" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36552" min="1" max="1" chance="19.2532" /> <!-- Armor Fragment -->
+				<item id="36553" min="1" max="1" chance="3.7251" /> <!-- Armor Fragment (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3590,13 +4199,17 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="8703" max="20317" chance="70" /> <!-- Adena -->
-				<item id="36557" min="4" max="9" chance="20" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="10" /> <!-- Accessory Gem (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="8036" max="18760" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="30.3186">
+					<item id="36557" min="3" max="9" chance="46.2777" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="53.7223" /> <!-- Accessory Gem (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="50" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="10" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="65.462" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="12.6654" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3654,13 +4267,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="12293" max="28684" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="50" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="10" /> <!-- Synthetic Cokes -->
+				<group chance="70">
+					<item id="57" min="11351" max="26486" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="34.6232">
+					<item id="36562" min="1" max="1" chance="83.7885" /> <!-- Greater Cokes -->
+					<item id="36563" min="1" max="1" chance="16.2115" /> <!-- Synthetic Cokes -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36562" min="1" max="1" chance="20" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="4" /> <!-- Synthetic Cokes -->
+				<item id="36562" min="1" max="1" chance="22.5584" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="4.3646" /> <!-- Synthetic Cokes -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3718,13 +4335,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="12293" max="28684" chance="70" /> <!-- Adena -->
-				<item id="36517" min="15" max="45" chance="50" /> <!-- Leather -->
-				<item id="36518" min="12" max="36" chance="10" /> <!-- Durable Leather -->
+				<group chance="70">
+					<item id="57" min="11351" max="26486" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="32.1112">
+					<item id="36517" min="15" max="45" chance="80.5259" /> <!-- Leather -->
+					<item id="36518" min="12" max="36" chance="19.4741" /> <!-- Durable Leather -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36517" min="1" max="13" chance="75" /> <!-- Leather -->
-				<item id="36518" min="1" max="3" chance="25" /> <!-- Durable Leather -->
+				<item id="36517" min="1" max="13" chance="86.1731" /> <!-- Leather -->
+				<item id="36518" min="1" max="3" chance="58.3515" /> <!-- Durable Leather -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3779,13 +4400,17 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="12052" max="28081" chance="70" /> <!-- Adena -->
-				<item id="36527" min="15" max="45" chance="50" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="12" max="36" chance="10" /> <!-- Metallic Fiber -->
+				<group chance="70">
+					<item id="57" min="11128" max="25929" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="34.4267">
+					<item id="36527" min="15" max="45" chance="80.5267" /> <!-- Synthetic Fiber -->
+					<item id="36528" min="12" max="36" chance="19.4733" /> <!-- Metallic Fiber -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36527" min="1" max="13" chance="75" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="1" max="3" chance="25" /> <!-- Metallic Fiber -->
+				<item id="36527" min="1" max="13" chance="92.3878" /> <!-- Synthetic Fiber -->
+				<item id="36528" min="1" max="3" chance="62.5563" /> <!-- Metallic Fiber -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3834,13 +4459,17 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="9061" max="21113" chance="70" /> <!-- Adena -->
-				<item id="36523" min="2" max="6" chance="10" /> <!-- Adamantite -->
-				<item id="36522" min="15" max="44" chance="10" /> <!-- Silver -->
+				<group chance="70">
+					<item id="57" min="8367" max="19494" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="47.0581">
+					<item id="36522" min="3" max="9" chance="77.5072" /> <!-- Silver -->
+					<item id="36523" min="2" max="6" chance="22.4928" /> <!-- Adamantite -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36522" min="1" max="3" chance="75" /> <!-- Silver -->
-				<item id="36523" min="1" max="1" chance="25" /> <!-- Adamantite -->
+				<item id="36522" min="1" max="3" chance="85.0852" /> <!-- Silver -->
+				<item id="36523" min="1" max="1" chance="32.9227" /> <!-- Adamantite -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3854,7 +4483,7 @@
 	<npc id="22958" level="94" type="Monster" name="Moon Garden Manager">
 		<parameters>
 			<minions name="Privates">
-				<npc id="22959" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="22959" count="2" respawnTime="360" weightPoint="1" /> <!-- Garden Protector -->
 			</minions>
 			<param name="MoveAroundSocial" value="93" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -3900,13 +4529,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="12293" max="28684" chance="70" /> <!-- Adena -->
-				<item id="36527" min="15" max="44" chance="40" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="14" max="35" chance="10" /> <!-- Metallic Fiber -->
+				<group chance="70">
+					<item id="57" min="11351" max="26486" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="35.1713">
+					<item id="36527" min="15" max="45" chance="80.5267" /> <!-- Synthetic Fiber -->
+					<item id="36528" min="12" max="36" chance="19.4733" /> <!-- Metallic Fiber -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36527" min="1" max="13" chance="75" /> <!-- Synthetic Fiber -->
-				<item id="36528" min="1" max="3" chance="25" /> <!-- Metallic Fiber -->
+				<item id="36527" min="1" max="13" chance="94.386" /> <!-- Synthetic Fiber -->
+				<item id="36528" min="1" max="3" chance="63.9093" /> <!-- Metallic Fiber -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -3964,13 +4597,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="4919" max="11484" chance="70" /> <!-- Adena -->
-				<item id="36547" min="1" max="1" chance="15" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="3" /> <!-- Weapon Fragment (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="4542" max="10604" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="18.9307">
+					<item id="36547" min="1" max="1" chance="83.7886" /> <!-- Weapon Fragment -->
+					<item id="36548" min="1" max="1" chance="16.2114" /> <!-- Weapon Fragment (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36547" min="1" max="1" chance="10" /> <!-- Weapon Fragment -->
-				<item id="36548" min="1" max="1" chance="2" /> <!-- Weapon Fragment (Mid-grade) -->
+				<item id="36547" min="1" max="1" chance="12.3341" /> <!-- Weapon Fragment -->
+				<item id="36548" min="1" max="1" chance="2.3864" /> <!-- Weapon Fragment (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4028,13 +4665,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="12293" max="28684" chance="70" /> <!-- Adena -->
-				<item id="36552" min="1" max="3" chance="25" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="10" /> <!-- Armor Fragment (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="11351" max="26486" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="41.7515">
+					<item id="36552" min="1" max="1" chance="83.7885" /> <!-- Armor Fragment -->
+					<item id="36553" min="1" max="1" chance="16.2115" /> <!-- Armor Fragment (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36552" min="1" max="1" chance="25" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="5" /> <!-- Armor Fragment (Mid-grade) -->
+				<item id="36552" min="1" max="1" chance="27.2027" /> <!-- Armor Fragment -->
+				<item id="36553" min="1" max="1" chance="5.2632" /> <!-- Armor Fragment (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4086,13 +4727,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="8703" max="20317" chance="70" /> <!-- Adena -->
-				<item id="36557" min="3" max="8" chance="20" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="20" /> <!-- Accessory Gem (Mid-grade) -->
+				<group chance="70">
+					<item id="57" min="8036" max="18760" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="30.3186">
+					<item id="36557" min="3" max="9" chance="46.2777" /> <!-- Accessory Gem -->
+					<item id="36558" min="1" max="1" chance="53.7223" /> <!-- Accessory Gem (Mid-grade) -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36557" min="1" max="1" chance="50" /> <!-- Accessory Gem -->
-				<item id="36558" min="1" max="1" chance="10" /> <!-- Accessory Gem (Mid-grade) -->
+				<item id="36557" min="1" max="1" chance="65.462" /> <!-- Accessory Gem -->
+				<item id="36558" min="1" max="1" chance="12.6654" /> <!-- Accessory Gem (Mid-grade) -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4151,13 +4796,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="12052" max="28081" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="30" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="6" /> <!-- Synthetic Cokes -->
+				<group chance="70">
+					<item id="57" min="11128" max="25929" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="33.8902">
+					<item id="36562" min="1" max="1" chance="83.7885" /> <!-- Greater Cokes -->
+					<item id="36563" min="1" max="1" chance="16.2115" /> <!-- Synthetic Cokes -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36562" min="1" max="1" chance="20" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="4" /> <!-- Synthetic Cokes -->
+				<item id="36562" min="1" max="1" chance="22.0808" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="4.2722" /> <!-- Synthetic Cokes -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4210,13 +4859,17 @@
 		</ai>
 		<dropLists>
 			<drop>
-				<item id="57" min="9061" max="21113" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="25" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="5" /> <!-- Synthetic Cokes -->
+				<group chance="70">
+					<item id="57" min="8367" max="19494" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="25.4799">
+					<item id="36562" min="1" max="1" chance="83.7885" /> <!-- Greater Cokes -->
+					<item id="36563" min="1" max="1" chance="16.2115" /> <!-- Synthetic Cokes -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36562" min="1" max="1" chance="15" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="3" /> <!-- Synthetic Cokes -->
+				<item id="36562" min="1" max="1" chance="16.6012" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="3.212" /> <!-- Synthetic Cokes -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4265,13 +4918,17 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="12052" max="28081" chance="70" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="25" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="5" /> <!-- Synthetic Cokes -->
+				<group chance="70">
+					<item id="57" min="11128" max="25929" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="33.8902">
+					<item id="36562" min="1" max="1" chance="83.7885" /> <!-- Greater Cokes -->
+					<item id="36563" min="1" max="1" chance="16.2115" /> <!-- Synthetic Cokes -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36562" min="1" max="1" chance="20" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="4" /> <!-- Synthetic Cokes -->
+				<item id="36562" min="1" max="1" chance="22.0808" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="4.2722" /> <!-- Synthetic Cokes -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4320,18 +4977,23 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="3444" max="8035" chance="20" /> <!-- Adena -->
-				<item id="17611" min="1" max="1" chance="10" /> <!-- Giant Cannonball -->
-				<item id="36547" min="1" max="1" chance="0.75187969924812" /> <!-- Weapon Fragment -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17345" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Leather Armor - Light Armor -->
-				<item id="17340" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Gaiters - Heavy Armor -->
-				<item id="36872" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Fiber - Downgrade -->
-				<item id="17351" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Stockings - Robe -->
+				<group chance="70">
+					<item id="57" min="2014" max="4701" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0282">
+					<item id="17340" min="1" max="1" chance="38.0952" /> <!-- Twilight Gaiters - Heavy Armor -->
+					<item id="17345" min="1" max="1" chance="23.8095" /> <!-- Twilight Leather Armor - Light Armor -->
+					<item id="17351" min="1" max="1" chance="38.0953" /> <!-- Twilight Stockings - Robe -->
+				</group>
+				<group chance="1.0848">
+					<item id="36547" min="1" max="1" chance="86.433" /> <!-- Weapon Fragment -->
+					<item id="17527" min="1" max="1" chance="6.1882" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36872" min="1" max="1" chance="7.3788" /> <!-- Recipe: Fiber - Downgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0032" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0273" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4380,17 +5042,22 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="3444" max="8035" chance="20" /> <!-- Adena -->
-				<item id="17611" min="1" max="1" chance="10" /> <!-- Giant Cannonball -->
-				<item id="36552" min="1" max="1" chance="0.75187969924812" /> <!-- Armor Fragment -->
-				<item id="17527" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17354" min="1" max="1" chance="0.03000300030003" /> <!-- Twilight Sigil - Robe -->
-				<item id="17343" min="1" max="1" chance="0.03000300030003" /> <!-- Twilight Shield - Heavy Armor -->
-				<item id="36873" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
+				<group chance="70">
+					<item id="57" min="2014" max="4701" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0806">
+					<item id="17354" min="1" max="1" chance="50" /> <!-- Twilight Sigil - Robe -->
+					<item id="17343" min="1" max="1" chance="50" /> <!-- Twilight Shield - Heavy Armor -->
+				</group>
+				<group chance="0.9099">
+					<item id="36552" min="1" max="1" chance="90.9297" /> <!-- Armor Fragment -->
+					<item id="17527" min="1" max="1" chance="7.3782" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36873" min="1" max="1" chance="1.6921" /> <!-- Recipe: Synthetic Fiber - Downgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0032" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0273" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4441,19 +5108,23 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="3444" max="8035" chance="20" /> <!-- Adena -->
-				<item id="17611" min="1" max="1" chance="10.5442" /> <!-- Giant Cannonball -->
-				<item id="17611" min="1" max="1" chance="10" /> <!-- Giant Cannonball -->
-				<item id="36557" min="1" max="1" chance="3.57142" /> <!-- Accessory Gem -->
-				<item id="36874" min="1" max="1" chance="0.136054421768707" /> <!-- Recipe: Synthetic Fiber - Upgrade -->
-				<item id="17346" min="1" max="1" chance="0.0202880908906472" /> <!-- Twilight Leather Leggings - Light Armor -->
-				<item id="17340" min="1" max="1" chance="0.0202880908906472" /> <!-- Twilight Gaiters - Heavy Armor -->
-				<item id="17339" min="1" max="1" chance="0.00549994500054999" /> <!-- Twilight Breastplate - Heavy Armor -->
-				<item id="17526" min="1" max="1" chance="0.00549994500054999" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+				<group chance="70">
+					<item id="57" min="2014" max="4701" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0282">
+					<item id="17339" min="1" max="1" chance="23.8095" /> <!-- Twilight Breastplate - Heavy Armor -->
+					<item id="17346" min="1" max="1" chance="38.0952" /> <!-- Twilight Leather Leggings - Light Armor -->
+					<item id="17340" min="1" max="1" chance="38.0953" /> <!-- Twilight Gaiters - Heavy Armor -->
+				</group>
+				<group chance="2.8983">
+					<item id="36557" min="1" max="1" chance="97.0571" /> <!-- Accessory Gem -->
+					<item id="17526" min="1" max="1" chance="0.181" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="36874" min="1" max="1" chance="2.7619" /> <!-- Recipe: Synthetic Fiber - Upgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0032" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0273" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4503,17 +5174,23 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="4864" max="11350" chance="20" /> <!-- Adena -->
-				<item id="36562" min="1" max="1" chance="0.75187969924812" /> <!-- Greater Cokes -->
-				<item id="17526" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36888" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Worn Leather Braid - Downgrade -->
-				<item id="17333" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Caster -->
-				<item id="17332" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Buster -->
-				<item id="17326" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Slasher -->
+				<group chance="70">
+					<item id="57" min="2845" max="6638" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0093">
+					<item id="17332" min="1" max="1" chance="33.3333" /> <!-- Apocalypse Buster -->
+					<item id="17333" min="1" max="1" chance="33.3333" /> <!-- Apocalypse Caster -->
+					<item id="17326" min="1" max="1" chance="33.3334" /> <!-- Apocalypse Slasher -->
+				</group>
+				<group chance="1.0026">
+					<item id="36562" min="1" max="1" chance="96.686" /> <!-- Greater Cokes -->
+					<item id="17526" min="1" max="1" chance="0.7391" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="36888" min="1" max="1" chance="2.5749" /> <!-- Recipe: Worn Leather Braid - Downgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0045" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0386" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4563,15 +5240,21 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="4758" max="11117" chance="20" /> <!-- Adena -->
-				<item id="17527" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="17345" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Leather Armor - Light Armor -->
-				<item id="17340" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Gaiters - Heavy Armor -->
-				<item id="36889" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Worn Leather Braid - Combination -->
+				<group chance="70">
+					<item id="57" min="2789" max="6498" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0362">
+					<item id="17340" min="1" max="1" chance="61.5385" /> <!-- Twilight Gaiters - Heavy Armor -->
+					<item id="17345" min="1" max="1" chance="38.4615" /> <!-- Twilight Leather Armor - Light Armor -->
+				</group>
+				<group chance="1.8801">
+					<item id="17527" min="1" max="1" chance="7.4074" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36889" min="1" max="1" chance="92.5926" /> <!-- Recipe: Worn Leather Braid - Combination -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0044" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0378" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4620,16 +5303,22 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="57" min="4758" max="11117" chance="20" /> <!-- Adena -->
-				<item id="17527" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36890" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Leather Braid - Downgrade -->
-				<item id="17354" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Sigil - Robe -->
-				<item id="17351" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Stockings - Robe -->
-				<item id="17343" min="1" max="1" chance="0.0149992500374981" /> <!-- Twilight Shield - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="2789" max="6498" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0892">
+					<item id="17354" min="1" max="1" chance="41.6667" /> <!-- Twilight Sigil - Robe -->
+					<item id="17343" min="1" max="1" chance="41.6667" /> <!-- Twilight Shield - Heavy Armor -->
+					<item id="17351" min="1" max="1" chance="16.6666" /> <!-- Twilight Stockings - Robe -->
+				</group>
+				<group chance="0.1466">
+					<item id="17527" min="1" max="1" chance="95.0255" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36890" min="1" max="1" chance="4.9745" /> <!-- Recipe: Leather Braid - Downgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0044" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0378" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4678,20 +5367,24 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="17612" min="1" max="1" chance="80" /> <!-- Memory Fragment -->
-				<item id="57" min="4864" max="11350" chance="20" /> <!-- Adena -->
-				<item id="17613" min="1" max="1" chance="20" /> <!-- Frightening Memory Fragment -->
-				<item id="17526" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="17343" min="1" max="1" chance="0.03000300030003" /> <!-- Twilight Shield - Heavy Armor -->
-				<item id="36915" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Weapon Fragment - Downgrade -->
-				<item id="17330" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Thrower -->
-				<item id="17328" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Fighter -->
-				<item id="17325" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Cutter -->
-				<item id="17326" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Slasher -->
+				<group chance="70">
+					<item id="57" min="2845" max="6638" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0302">
+					<item id="17325" min="1" max="1" chance="6.1398" /> <!-- Apocalypse Cutter -->
+					<item id="17330" min="1" max="1" chance="6.1398" /> <!-- Apocalypse Thrower -->
+					<item id="17326" min="1" max="1" chance="6.1398" /> <!-- Apocalypse Slasher -->
+					<item id="17328" min="1" max="1" chance="6.1398" /> <!-- Apocalypse Fighter -->
+					<item id="17343" min="1" max="1" chance="75.4408" /> <!-- Twilight Shield - Heavy Armor -->
+				</group>
+				<group chance="0.0187">
+					<item id="17526" min="1" max="1" chance="59.3488" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="36915" min="1" max="1" chance="40.6512" /> <!-- Recipe: Weapon Fragment - Downgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0045" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0386" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4740,18 +5433,22 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="17612" min="1" max="1" chance="80" /> <!-- Memory Fragment -->
-				<item id="57" min="4864" max="11350" chance="20" /> <!-- Adena -->
-				<item id="17613" min="1" max="1" chance="20" /> <!-- Frightening Memory Fragment -->
-				<item id="17526" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Weapon (R-grade) -->
-				<item id="36916" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Weapon Fragment - Upgrade -->
-				<item id="17327" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Avenger -->
-				<item id="17324" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Shaper -->
-				<item id="17331" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Shooter -->
+				<group chance="70">
+					<item id="57" min="2845" max="6638" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0093">
+					<item id="17324" min="1" max="1" chance="33.3333" /> <!-- Apocalypse Shaper -->
+					<item id="17327" min="1" max="1" chance="33.3333" /> <!-- Apocalypse Avenger -->
+					<item id="17331" min="1" max="1" chance="33.3334" /> <!-- Apocalypse Shooter -->
+				</group>
+				<group chance="0.0507">
+					<item id="17526" min="1" max="1" chance="21.9238" /> <!-- Scroll: Enchant Weapon (R-grade) -->
+					<item id="36916" min="1" max="1" chance="78.0762" /> <!-- Recipe: Weapon Fragment - Upgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0045" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0386" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4800,19 +5497,23 @@
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="17612" min="1" max="1" chance="80" /> <!-- Memory Fragment -->
-				<item id="57" min="5119" max="11940" chance="20" /> <!-- Adena -->
-				<item id="17613" min="1" max="1" chance="20" /> <!-- Frightening Memory Fragment -->
-				<item id="17527" min="1" max="1" chance="0.0750187546886722" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36922" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Armor Fragment (Low-grade) - Downgrade -->
-				<item id="17346" min="1" max="1" chance="0.01" /> <!-- Twilight Leather Leggings - Light Armor -->
-				<item id="17350" min="1" max="1" chance="0.01" /> <!-- Twilight Tunic - Robe -->
-				<item id="17330" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Thrower -->
-				<item id="17339" min="1" max="1" chance="0.00750018750468762" /> <!-- Twilight Breastplate - Heavy Armor -->
+				<group chance="70">
+					<item id="57" min="2997" max="6989" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0294">
+					<item id="17339" min="1" max="1" chance="25.4742" /> <!-- Twilight Breastplate - Heavy Armor -->
+					<item id="17346" min="1" max="1" chance="40.7587" /> <!-- Twilight Leather Leggings - Light Armor -->
+					<item id="17350" min="1" max="1" chance="25.4742" /> <!-- Twilight Tunic - Robe -->
+					<item id="17330" min="1" max="1" chance="8.2929" /> <!-- Apocalypse Thrower -->
+				</group>
+				<group chance="0.1864">
+					<item id="17527" min="1" max="1" chance="80.2897" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36922" min="1" max="1" chance="19.7103" /> <!-- Recipe: Armor Fragment (Low-grade) - Downgrade -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36883" min="1" max="1" chance="0.0047" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0406" /> <!-- Recipe: Synthetic Braid - Upgrade -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -4857,24 +5558,33 @@
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="355" max="827" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0034">
+					<item id="17351" min="1" max="1" chance="83.0935" /> <!-- Twilight Stockings - Robe -->
+					<item id="17329" min="1" max="1" chance="16.9065" /> <!-- Apocalypse Stormer -->
+				</group>
+				<group chance="0.0221">
+					<item id="17527" min="1" max="1" chance="80.2897" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36924" min="1" max="1" chance="19.7103" /> <!-- Recipe: Armor Fragment - Upgrade -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36562" min="1" max="1" chance="0.4697" /> <!-- Greater Cokes -->
+				<item id="36883" min="1" max="1" chance="0.0004" /> <!-- Recipe: Synthetic Braid - Downgrade -->
+				<item id="36884" min="1" max="1" chance="0.0032" /> <!-- Recipe: Synthetic Braid - Upgrade -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="4864" max="11350" chance="20" /> <!-- Adena -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="36924" min="1" max="1" chance="0.0149992500374981" /> <!-- Recipe: Armor Fragment - Upgrade -->
-				<item id="17351" min="1" max="1" chance="0.01" /> <!-- Twilight Stockings - Robe -->
-				<item id="17329" min="1" max="1" chance="0.00750018750468762" /> <!-- Apocalypse Stormer -->
-			</drop>
-			<spoil>
-				<item id="36562" min="1" max="1" chance="0.3003003003003" /> <!-- Greater Cokes -->
-				<item id="36884" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Upgrade -->
-				<item id="36883" min="1" max="1" chance="0.03000300030003" /> <!-- Recipe: Synthetic Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22984" level="20" type="Monster" name="Nemertess" title="Escort">
 		<parameters>
@@ -4907,26 +5617,33 @@
 			<skill id="14136" level="1" /> <!-- Dark Counter -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="57" max="130" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="11.9867">
+					<item id="3" min="1" max="1" chance="12.5507" /> <!-- Broadsword -->
+					<item id="14" min="1" max="1" chance="12.5507" /> <!-- Bow -->
+					<item id="1333" min="1" max="1" chance="2.8963" /> <!-- Brandish -->
+					<item id="907" min="1" max="1" chance="33.4686" /> <!-- Necklace of Anguish -->
+					<item id="44" min="1" max="1" chance="15.4075" /> <!-- Leather Helmet -->
+					<item id="50" min="1" max="1" chance="23.1262" /> <!-- Leather Gloves -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36516" min="1" max="1" chance="61.141" /> <!-- Worn Leather -->
+				<item id="36517" min="1" max="1" chance="1.3367" /> <!-- Leather -->
+				<item id="36518" min="1" max="1" chance="0.2586" /> <!-- Durable Leather -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="58" max="125" chance="70" /> <!-- Adena -->
-				<item id="907" min="1" max="1" chance="2.5" /> <!-- Necklace of Anguish -->
-				<item id="50" min="1" max="1" chance="1.5" /> <!-- Leather Gloves -->
-				<item id="44" min="1" max="1" chance="1.5" /> <!-- Leather Helmet -->
-				<item id="14" min="1" max="1" chance="0.75187969924812" /> <!-- Bow -->
-				<item id="1333" min="1" max="1" chance="0.75187969924812" /> <!-- Brandish -->
-				<item id="3" min="1" max="1" chance="0.75187969924812" /> <!-- Broadsword -->
-			</drop>
-			<spoil>
-				<item id="36516" min="1" max="1" chance="50" /> <!-- Worn Leather -->
-				<item id="36517" min="1" max="1" chance="1" /> <!-- Leather -->
-				<item id="36518" min="1" max="1" chance="0.3003003003003" /> <!-- Durable Leather -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22985" level="92" type="Monster" name="Spezion's Pawn" title="Prison Raider">
 		<parameters>
@@ -4968,20 +5685,6 @@
 			<radius normal="12" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="22991" level="10" type="Monster" name="Crawler" title="Husk">
 		<parameters>
@@ -5013,21 +5716,49 @@
 			<skill id="14158" level="1" /> <!-- Crawler Spear -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2" max="5" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3025">
+					<item id="8" min="1" max="1" chance="100" /> <!-- Willow Staff -->
+				</group>
+				<group chance="0.0003">
+					<item id="36548" min="1" max="1" chance="100" /> <!-- Weapon Fragment (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="1.2806" /> <!-- Thread -->
+				<item id="36533" min="1" max="1" chance="0.0054" /> <!-- Synthetic Braid -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="6.5" />
 			<height normal="18.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="2" max="5" chance="70" /> <!-- Adena -->
-				<item id="8" min="1" max="1" chance="0.3003003003003" /> <!-- Willow Staff -->
-				<item id="36548" min="1" max="1" chance="0.03000300030003" /> <!-- Weapon Fragment (Mid-grade) -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="0.75187969924812" /> <!-- Thread -->
-				<item id="36533" min="1" max="1" chance="0.0750187546886722" /> <!-- Synthetic Braid -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22992" level="8" type="Monster" name="Stalker" title="Husk">
 		<parameters>
@@ -5060,21 +5791,47 @@
 			<skill id="14156" level="1" /> <!-- Snake -->
 		</skillList>
 		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2" max="4" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.001">
+					<item id="36553" min="1" max="1" chance="100" /> <!-- Armor Fragment (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36561" min="1" max="1" chance="0.0669" /> <!-- Cokes -->
+				<item id="36562" min="1" max="1" chance="0.0015" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.0003" /> <!-- Synthetic Cokes -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="9.4" />
 			<height normal="20" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="2" max="5" chance="70" /> <!-- Adena -->
-				<item id="36553" min="1" max="1" chance="0.03000300030003" /> <!-- Armor Fragment (Mid-grade) -->
-			</drop>
-			<spoil>
-				<item id="36561" min="1" max="1" chance="0.149925037481259" /> <!-- Cokes -->
-				<item id="36562" min="1" max="1" chance="0.0750187546886722" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="0.03000300030003" /> <!-- Synthetic Cokes -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22993" level="16" type="Monster" name="Critter" title="Husk">
 		<parameters>
@@ -5108,22 +5865,50 @@
 			<skill id="14166" level="1" /> <!-- Baelz -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="200" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1" max="2" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0307">
+					<item id="216" min="1" max="1" chance="100" /> <!-- Dirk -->
+				</group>
+				<group chance="0.0004">
+					<item id="36558" min="1" max="1" chance="100" /> <!-- Accessory Gem (Mid-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36561" min="1" max="1" chance="0.0421" /> <!-- Cokes -->
+				<item id="36562" min="1" max="1" chance="0.0009" /> <!-- Greater Cokes -->
+				<item id="36563" min="1" max="1" chance="0.0002" /> <!-- Synthetic Cokes -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="14.5" />
 			<height normal="18" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="1" max="2" chance="70" /> <!-- Adena -->
-				<item id="216" min="1" max="1" chance="0.149925037481259" /> <!-- Dirk -->
-				<item id="36558" min="1" max="1" chance="0.03000300030003" /> <!-- Accessory Gem (Mid-grade) -->
-			</drop>
-			<spoil>
-				<item id="36561" min="1" max="1" chance="0.149925037481259" /> <!-- Cokes -->
-				<item id="36562" min="1" max="1" chance="0.0750187546886722" /> <!-- Greater Cokes -->
-				<item id="36563" min="1" max="1" chance="0.03000300030003" /> <!-- Synthetic Cokes -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22994" level="14" type="Monster" name="Avian" title="Husk">
 		<parameters>
@@ -5155,22 +5940,50 @@
 			<skill id="14161" level="1" /> <!-- Gash -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3" max="7" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0872">
+					<item id="9" min="1" max="1" chance="100" /> <!-- Cedar Staff -->
+				</group>
+				<group chance="0.0003">
+					<item id="36563" min="1" max="1" chance="100" /> <!-- Synthetic Cokes -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36551" min="1" max="1" chance="0.1443" /> <!-- Armor Fragment (Low-grade) -->
+				<item id="36552" min="1" max="1" chance="0.0032" /> <!-- Armor Fragment -->
+				<item id="36553" min="1" max="1" chance="0.0006" /> <!-- Armor Fragment (Mid-grade) -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="16.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="3" max="7" chance="70" /> <!-- Adena -->
-				<item id="9" min="1" max="1" chance="0.149925037481259" /> <!-- Cedar Staff -->
-				<item id="36563" min="1" max="1" chance="0.03000300030003" /> <!-- Synthetic Cokes -->
-			</drop>
-			<spoil>
-				<item id="36551" min="1" max="1" chance="0.3003003003003" /> <!-- Armor Fragment (Low-grade) -->
-				<item id="36552" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment -->
-				<item id="36553" min="1" max="1" chance="0.03000300030003" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22995" level="18" type="Monster" name="Rider" title="Husk">
 		<parameters>
@@ -5203,19 +6016,45 @@
 			<skill id="14162" level="1" /> <!-- Sweep -->
 		</skillList>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3" max="8" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1198">
+					<item id="9" min="1" max="1" chance="100" /> <!-- Cedar Staff -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36553" min="1" max="1" chance="0.002" /> <!-- Armor Fragment (Mid-grade) -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="31" />
 			<height normal="36.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="3" max="7" chance="70" /> <!-- Adena -->
-				<item id="9" min="1" max="1" chance="0.3003003003003" /> <!-- Cedar Staff -->
-			</drop>
-			<spoil>
-				<item id="36553" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (Mid-grade) -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22996" level="14" type="Monster" name="Krapher" title="Husk">
 		<parameters>
@@ -5249,20 +6088,46 @@
 			<skill id="14164" level="1" /> <!-- Arcane Jet -->
 		</skillList>
 		<ai aggroRange="150" isAggressive="true" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3" max="6" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0418">
+					<item id="15" min="1" max="1" chance="100" /> <!-- Short Spear -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36531" min="1" max="1" chance="1.5468" /> <!-- Thread -->
+				<item id="36533" min="1" max="1" chance="0.0065" /> <!-- Synthetic Braid -->
+			</spoil>
+			<lucky>
+				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
+			</lucky>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="3" max="6" chance="70" /> <!-- Adena -->
-				<item id="15" min="1" max="1" chance="0.149925037481259" /> <!-- Short Spear -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="1.5" /> <!-- Thread -->
-				<item id="36533" min="1" max="1" chance="0.0750187546886722" /> <!-- Synthetic Braid -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="22997" level="18" type="Monster" name="Handyman" title="Embryo">
 		<parameters>
@@ -5299,26 +6164,41 @@
 		<ai clanHelpRange="300" aggroRange="100" />
 		<dropLists>
 			<drop>
-				<item id="57" min="25" max="57" chance="70" /> <!-- Adena -->
-				<item id="36526" min="1" max="1" chance="1.5" /> <!-- Fiber -->
-				<item id="30" min="1" max="1" chance="0.149925037481259" /> <!-- Durable Leather Pants -->
-				<item id="66" min="1" max="1" chance="0.0750187546886722" /> <!-- Gladius -->
-				<item id="87" min="1" max="1" chance="0.0750187546886722" /> <!-- Iron Hammer -->
-				<item id="36556" min="1" max="1" chance="0.0750187546886722" /> <!-- Accessory Gem (Low-grade) -->
-				<item id="36551" min="1" max="1" chance="0.0750187546886722" /> <!-- Armor Fragment (Low-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="25" max="57" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1759">
+					<item id="30" min="1" max="1" chance="89.9162" /> <!-- Durable Leather Pants -->
+					<item id="66" min="1" max="1" chance="8.2567" /> <!-- Gladius -->
+					<item id="87" min="1" max="1" chance="1.8271" /> <!-- Iron Hammer -->
+				</group>
+				<group chance="1.9428">
+					<item id="36526" min="1" max="1" chance="84.5593" /> <!-- Fiber -->
+					<item id="36551" min="1" max="1" chance="3.509" /> <!-- Armor Fragment (Low-grade) -->
+					<item id="36556" min="1" max="1" chance="11.9317" /> <!-- Accessory Gem (Low-grade) -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="20" /> <!-- Thread -->
+				<item id="36531" min="1" max="1" chance="16.3754" /> <!-- Thread -->
 			</spoil>
 		</dropLists>
 		<collision>
@@ -5362,27 +6242,42 @@
 		<ai clanHelpRange="300" aggroRange="100" />
 		<dropLists>
 			<drop>
-				<item id="57" min="25" max="57" chance="70" /> <!-- Adena -->
-				<item id="37" min="1" max="1" chance="0.3003003003003" /> <!-- Leather Shoes -->
-				<item id="27" min="1" max="1" chance="0.3003003003003" /> <!-- Durable Leather Shirt -->
-				<item id="9" min="1" max="1" chance="0.149925037481259" /> <!-- Cedar Staff -->
-				<item id="36561" min="1" max="1" chance="0.149925037481259" /> <!-- Cokes -->
-				<item id="155" min="1" max="1" chance="0.149925037481259" /> <!-- Flanged Mace -->
-				<item id="36556" min="1" max="1" chance="0.149925037481259" /> <!-- Accessory Gem (Low-grade) -->
-				<item id="36536" min="1" max="1" chance="0.149925037481259" /> <!-- Worn Leather Braid -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="25" max="57" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2515">
+					<item id="37" min="1" max="1" chance="88.361" /> <!-- Leather Shoes -->
+					<item id="9" min="1" max="1" chance="4.3331" /> <!-- Cedar Staff -->
+					<item id="27" min="1" max="1" chance="6.3471" /> <!-- Durable Leather Shirt -->
+					<item id="155" min="1" max="1" chance="0.9588" /> <!-- Flanged Mace -->
+				</group>
+				<group chance="0.6662">
+					<item id="36556" min="1" max="1" chance="34.7968" /> <!-- Accessory Gem (Low-grade) -->
+					<item id="36536" min="1" max="1" chance="56.7187" /> <!-- Worn Leather Braid -->
+					<item id="36561" min="1" max="1" chance="8.4845" /> <!-- Cokes -->
+				</group>
+				<group chance="20">
+					<item id="8600" min="1" max="1" chance="50" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="40" /> <!-- Major Herb of Life -->
+					<item id="8602" min="1" max="1" chance="10" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="33">
+					<item id="8603" min="1" max="1" chance="60" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="30" /> <!-- Major Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="10" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="0.7">
+					<item id="34849" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Power -->
+				</group>
+				<group chance="0.7">
+					<item id="34850" min="1" max="1" chance="100" /> <!-- Mysterious Herb of Magic -->
+				</group>
+				<group chance="0.1">
+					<item id="13028" min="1" max="1" chance="100" /> <!-- Vitality Replenishing Herb -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36531" min="1" max="1" chance="25" /> <!-- Thread -->
+				<item id="36531" min="1" max="1" chance="16.3754" /> <!-- Thread -->
 			</spoil>
 		</dropLists>
 		<collision>

@@ -222,6 +222,7 @@
 		<set name="icon" val="BranchSys.icon.br_valentine_cream_i00" />
 		<set name="material" val="LIQUID" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21916" type="EtcItem" name="Super Kat the Cat Z Summon Necklace">
 		<!-- Dimensional item. Item that allows you to summon a hunting helper who temporarily casts magician-type battle support magic. Cannot be exchanged or dropped. Can be stored in a private warehouse. -->
@@ -663,7 +664,7 @@
 		</stats>
 		<skills>
 			<skill id="3828" level="1" /> <!-- Sword of Critical Chance -->
-			<skill id="3013" level="3" /> <!-- Special Ability: Health -->
+			<skill id="3566" level="3" /> <!-- Special Ability: Focus -->
 			<skill id="21252" level="1" /> <!-- Hellblade -->
 		</skills>
 	</item>
@@ -2417,6 +2418,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="8521" level="1" /> <!-- Release Seal on Agathion - Antharas -->
 			<skill id="6916" level="1" /> <!-- Antharas's Cute Tricks -->
@@ -2463,6 +2465,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="21990" type="Weapon" name="Warm Bear Paws">
 		<!-- Hand-to-hand combat weapon that looks like cozy bear paws. Very low P. Atk. Cannot be exchanged, dropped, or sold. -->
@@ -2477,6 +2480,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">5</stat>
 			<stat type="mAtk">5</stat>

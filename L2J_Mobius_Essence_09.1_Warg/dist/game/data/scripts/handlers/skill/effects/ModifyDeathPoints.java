@@ -20,6 +20,7 @@
  */
 package handlers.skill.effects;
 
+import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -28,32 +29,55 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of death points of the skill caster.<br>
+ * It allows skills to dynamically adjust how many death points an entity possesses.
  * @author Mobius
  */
 public class ModifyDeathPoints extends AbstractEffect
 {
 	private final int _amount;
+	private final int _chance;
 	
+	/**
+	 * This constructor initializes the effect with specific values.<br>
+	 * It extracts the amount from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public ModifyDeathPoints(StatSet params)
 	{
 		_amount = params.getInt("amount");
+		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect to a target creature immediately.<br>
+	 * This method updates the death points of the affected player.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} involved in the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		if (effected == null)
+		if ((_chance < 100) && (Rnd.get(100) >= _chance))
 		{
 			return;
 		}
 		
-		final Player player = effected.asPlayer();
+		// Death points always belong to the caster, whatever the skill target is.
+		final Player player = effector.asPlayer();
 		if (player == null)
 		{
 			return;

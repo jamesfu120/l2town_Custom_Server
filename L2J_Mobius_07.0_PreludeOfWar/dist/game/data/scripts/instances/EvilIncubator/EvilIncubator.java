@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Evil Incubator instance zone.
+ * This class defines the logic for the {@code EvilIncubator} instance zone.<br>
+ * It handles the scripts and mechanics required for this specific instance.
  * @author St3eT
  */
 public class EvilIncubator extends InstanceScript
@@ -181,6 +182,11 @@ public class EvilIncubator extends InstanceScript
 	}
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code EvilIncubator} instance script.<br>
+	 * This constructor sets up the starting NPCs and talk IDs.<br>
+	 * It also registers the creature kill events for monsters and bosses.
+	 */
 	public EvilIncubator()
 	{
 		super(TEMPLATE_ID);
@@ -191,13 +197,22 @@ public class EvilIncubator extends InstanceScript
 		setCreatureKillId(this::onCreatureKill, BOSSES);
 	}
 	
+	/**
+	 * Handles various script events for the Evil Incubator instance.<br>
+	 * It checks the current quest state before processing any logic.<br>
+	 * The method manages transitions, NPC teleportation, and item rewards.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState st = getQuestState(player);
 		if ((st == null) || !st.isStarted())
 		{
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		String htmltext = null;
@@ -249,7 +264,9 @@ public class EvilIncubator extends InstanceScript
 							st.setCond(8, true);
 							npc.teleToLocation(PLAYER_BATTLE_LOC);
 							player.teleToLocation(PLAYER_BATTLE_LOC);
-							getTimers().addTimer("SPAWN_WAVE", 5000, e -> manageWaveSpawn(world));
+							final StatSet params = new StatSet();
+							params.set("world", world);
+							startScriptTimer("SPAWN_WAVE", params, 5000, null, player);
 						}
 						break;
 					}
@@ -258,9 +275,10 @@ public class EvilIncubator extends InstanceScript
 						if (st.isCond(9))
 						{
 							st.setCond(10, true);
-							if (CLASS_ITEMS.containsKey(player.getPlayerClass()))
+							final PlayerClass playerClass = player.getPlayerClass();
+							if (CLASS_ITEMS.containsKey(playerClass))
 							{
-								final int classItemId = CLASS_ITEMS.get(player.getPlayerClass()).intValue();
+								final int classItemId = CLASS_ITEMS.get(playerClass).intValue();
 								if (!hasQuestItems(player, classItemId))
 								{
 									giveItems(player, classItemId, 1);
@@ -288,6 +306,14 @@ public class EvilIncubator extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue logic when a player talks to an {@code Npc}.<br>
+	 * It checks the current quest state of the {@code Player}.<br>
+	 * It returns specific HTML text based on the NPC ID and quest conditions.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The HTML string to be displayed to the player.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -300,7 +326,8 @@ public class EvilIncubator extends InstanceScript
 		String htmltext = getNoQuestMsg(player);
 		if (st.getState() == State.STARTED)
 		{
-			switch (npc.getId())
+			final int npcId = npc.getId();
+			switch (npcId)
 			{
 				case ADOLPH:
 				{
@@ -308,7 +335,7 @@ public class EvilIncubator extends InstanceScript
 					{
 						case 5:
 						{
-							htmltext = npc.getId() + "-01.html";
+							htmltext = npcId + "-01.html";
 							break;
 						}
 						case 6:
@@ -354,12 +381,12 @@ public class EvilIncubator extends InstanceScript
 					{
 						case 5:
 						{
-							htmltext = npc.getId() + "-01.html";
+							htmltext = npcId + "-01.html";
 							break;
 						}
 						case 6:
 						{
-							htmltext = npc.getId() + "-02.html";
+							htmltext = npcId + "-02.html";
 							break;
 						}
 					}
@@ -371,6 +398,14 @@ public class EvilIncubator extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * This method checks the current quest state to determine which HTML file to display.<br>
+	 * It returns the filename based on the specific NPC and progress conditions.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who is initiating the conversation.
+	 * @return The name of the HTML file to display, or {@code null} if the quest has not started.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -401,6 +436,7 @@ public class EvilIncubator extends InstanceScript
 					default:
 					{
 						htmltext = "33170-04.html";
+						break;
 					}
 				}
 				break;
@@ -410,7 +446,8 @@ public class EvilIncubator extends InstanceScript
 			case ELIYAH:
 			case HAYUK:
 			{
-				htmltext = st.getCond() > 7 ? (npc.getId() + "-03.html") : (npc.getId() + ".html");
+				final int npcId = npc.getId();
+				htmltext = st.getCond() > 7 ? (npcId + "-03.html") : (npcId + ".html");
 				break;
 			}
 		}
@@ -418,6 +455,12 @@ public class EvilIncubator extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles logic when a creature dies in the instance.<br>
+	 * It checks if the dead creature is a boss to update quest conditions.<br>
+	 * It also manages wave spawning and world attacks based on current progress.
+	 * @param event The {@code OnCreatureDeath} event containing the target creature.
+	 */
 	public void onCreatureKill(OnCreatureDeath event)
 	{
 		final Npc npc = event.getTarget().asNpc();
@@ -439,19 +482,51 @@ public class EvilIncubator extends InstanceScript
 			{
 				if (world.getAliveNpcCount(MONSTERS) == 0)
 				{
-					getTimers().addTimer("SPAWN_WAVE", 5000, e -> manageWaveSpawn(world));
+					final StatSet waveParams = new StatSet();
+					waveParams.set("world", world);
+					startScriptTimer("SPAWN_WAVE", waveParams, 5000, null, world.getFirstPlayer());
 				}
 			}
 			
-			getTimers().addTimer("WORLD_ATTACK", 1000, e -> managerWorldAttack(world, null));
+			final StatSet attackParams = new StatSet();
+			attackParams.set("world", world);
+			startScriptTimer("WORLD_ATTACK", attackParams, 1000, null, world.getFirstPlayer());
 		}
 	}
 	
+	/**
+	 * Handles logic for specific timed events within the instance.<br>
+	 * This method is triggered by the script timer system.
+	 * @param event The name of the timer event to process.
+	 * @param params The parameters passed with the timer.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
 	@Override
 	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
+		switch (event)
+		{
+			case "SPAWN_WAVE":
+			{
+				manageWaveSpawn(params.getObject("world", Instance.class));
+				break;
+			}
+			case "WORLD_ATTACK":
+			{
+				managerWorldAttack(params.getObject("world", Instance.class), null);
+				break;
+			}
+		}
 	}
 	
+	/**
+	 * Handles the logic for spawning waves of enemies within the instance.<br>
+	 * It checks the current quest state and the wave ID from the world parameters.<br>
+	 * The method spawns specific NPC groups based on the current wave number.<br>
+	 * It also updates the wave counter and displays messages to the players.
+	 * @param world The {@code Instance} object representing the current game world.
+	 */
 	private void manageWaveSpawn(Instance world)
 	{
 		final QuestState st = getQuestState(world.getFirstPlayer());
@@ -497,7 +572,9 @@ public class EvilIncubator extends InstanceScript
 				waveId++;
 				world.setParameter("WORLD_WAVE", waveId);
 				showOnScreenMsg(world, NpcStringId.CREATURES_RESURRECTED_DEFEND_YOURSELF, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				getTimers().addTimer("SPAWN_WAVE", 20000, e -> manageWaveSpawn(world));
+				final StatSet params = new StatSet();
+				params.set("world", world);
+				startScriptTimer("SPAWN_WAVE", params, 20000, null, world.getFirstPlayer());
 				break;
 			}
 			case 15:
@@ -506,7 +583,9 @@ public class EvilIncubator extends InstanceScript
 				waveId++;
 				world.setParameter("WORLD_WAVE", waveId);
 				showOnScreenMsg(world, NpcStringId.I_DEATH_WOUND_CHAMPION_OF_SHILEN_SHALL_END_YOUR_WORLD, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				getTimers().addTimer("SPAWN_WAVE", 20000, e -> manageWaveSpawn(world));
+				final StatSet params = new StatSet();
+				params.set("world", world);
+				startScriptTimer("SPAWN_WAVE", params, 20000, null, world.getFirstPlayer());
 				final Npc boss = addSpawn(CLASS_BOSS.get(world.getFirstPlayer().getPlayerClass()).intValue(), BOSS_LOC, false, 0, false, world.getId());
 				world.broadcastPacket(new Earthquake(boss, 50, 10));
 				break;
@@ -516,6 +595,13 @@ public class EvilIncubator extends InstanceScript
 		managerWorldAttack(world, spawnedNpcs);
 	}
 	
+	/**
+	 * Manages the combat interactions between spawned NPCs and friendly helpers.<br>
+	 * It applies damage to specific targets based on proximity and helper types.<br>
+	 * This method also updates attack desires for all visible enemies.
+	 * @param world The {@code Instance} where the action takes place.
+	 * @param spawnedNpcs A list of {@code Npc} objects that were recently spawned.
+	 */
 	private void managerWorldAttack(Instance world, List<Npc> spawnedNpcs)
 	{
 		final List<FriendlyNpc> helperList = World.getVisibleObjects(world.getFirstPlayer(), FriendlyNpc.class);
@@ -549,6 +635,13 @@ public class EvilIncubator extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves the current quest state for a specific player.<br>
+	 * It checks if the player has an active race-based quest.<br>
+	 * Returns {@code null} if no quest is found or if the player is {@code null}.
+	 * @param player The {@code Player} to check for quest progress.
+	 * @return The current {@code QuestState} of the player, or {@code null}.
+	 */
 	private QuestState getQuestState(Player player)
 	{
 		if (player == null)
@@ -560,6 +653,11 @@ public class EvilIncubator extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This is the entry point for the {@code EvilIncubator} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new EvilIncubator();

@@ -87,6 +87,11 @@ public class Q10366_ReportOnTheSituationAtTheRuins extends Quest
 			}
 			case "32978-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

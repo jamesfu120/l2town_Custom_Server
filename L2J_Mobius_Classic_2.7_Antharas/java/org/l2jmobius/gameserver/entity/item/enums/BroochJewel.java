@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.enums;
 
 /**
+ * Defines the types of jewels that can be socketed into a brooch.<br>
+ * This enum is used to identify specific jewel variants within the game world.
  * @author Mobius
  */
 public enum BroochJewel
@@ -80,6 +82,16 @@ public enum BroochJewel
 	private final boolean _isRuby;
 	private final boolean _isSapphire;
 	
+	/**
+	 * Initializes a new {@code BroochJewel} instance.<br>
+	 * Sets the internal properties for the jewel type.
+	 * @param itemId The unique identifier for the item.
+	 * @param skillId The ID of the skill associated with this jewel.
+	 * @param skillLevel The level of the skill provided by the jewel.
+	 * @param bonus The numerical bonus value applied to the skill.
+	 * @param isRuby Set to {@code true} if the jewel is a Ruby type.
+	 * @param isSapphire Set to {@code true} if the jewel is a Sapphire type.
+	 */
 	private BroochJewel(int itemId, int skillId, int skillLevel, double bonus, boolean isRuby, boolean isSapphire)
 	{
 		_itemId = itemId;
@@ -90,31 +102,61 @@ public enum BroochJewel
 		_isSapphire = isSapphire;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this jewel.<br>
+	 * This value corresponds to the internal item ID used by the game engine.
+	 * @return The {@code int} representation of the item ID.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the skill associated with this jewel.<br>
+	 * This value corresponds to the {@code _skillId} field.
+	 * @return The integer ID of the skill.
+	 */
 	public int getSkillId()
 	{
 		return _skillId;
 	}
 	
+	/**
+	 * Retrieves the skill level associated with this {@code BroochJewel}.<br>
+	 * This value represents the specific tier of the jewel.
+	 * @return The integer value of the skill level.
+	 */
 	public int getSkillLevel()
 	{
 		return _skillLevel;
 	}
 	
+	/**
+	 * Retrieves the bonus value for this {@code BroochJewel}.<br>
+	 * This value represents the specific multiplier assigned to the jewel.
+	 * @return The bonus as a {@code double}.
+	 */
 	public double getBonus()
 	{
 		return _bonus;
 	}
 	
+	/**
+	 * Checks if the jewel type is a ruby.
+	 * @return {@code true} if it is a ruby, {@code false} otherwise.
+	 */
 	public boolean isRuby()
 	{
 		return _isRuby;
 	}
 	
+	/**
+	 * Checks if the jewel type is a sapphire.<br>
+	 * This method returns {@code true} for any sapphire variant.<br>
+	 * It returns {@code false} for all other types.
+	 * @return {@code true} if this is a sapphire, otherwise {@code false}.
+	 */
 	public boolean isSapphire()
 	{
 		return _isSapphire;

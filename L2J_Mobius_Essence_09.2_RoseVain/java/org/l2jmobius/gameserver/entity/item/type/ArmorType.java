@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.type;
 
 /**
- * Armor Type enumerated.
+ * This enum defines the different categories of armor types available in the game.<br>
+ * It is used to classify equipment for various mechanics and properties.
  */
 public enum ArmorType implements ItemType
 {
@@ -37,7 +38,9 @@ public enum ArmorType implements ItemType
 	final int _mask;
 	
 	/**
-	 * Constructor of the ArmorType.
+	 * Constructs a new {@code ArmorType} instance.<br>
+	 * This constructor initializes the internal bitmask for the armor type.<br>
+	 * The mask is calculated based on the enum ordinal and the length of {@code WeaponType}.
 	 */
 	ArmorType()
 	{
@@ -45,7 +48,9 @@ public enum ArmorType implements ItemType
 	}
 	
 	/**
-	 * @return the ID of the ArmorType after applying a mask.
+	 * Returns the bitmask associated with this {@code ArmorType}.<br>
+	 * This value is used for bitwise operations.
+	 * @return The integer representation of the mask.
 	 */
 	@Override
 	public int mask()

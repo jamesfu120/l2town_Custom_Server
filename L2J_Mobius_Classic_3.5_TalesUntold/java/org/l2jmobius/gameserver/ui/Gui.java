@@ -24,6 +24,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.datatransfer.Clipboard;
 import java.awt.datatransfer.StringSelection;
@@ -49,15 +50,19 @@ import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 
 import org.l2jmobius.commons.config.InterfaceConfig;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.LineLimitListener;
 import org.l2jmobius.commons.ui.SplashScreen;
+import org.l2jmobius.commons.ui.WindowSize;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.Shutdown;
 import org.l2jmobius.gameserver.cache.HtmCache;
@@ -69,6 +74,8 @@ import org.l2jmobius.gameserver.data.xml.PrimeShopData;
 import org.l2jmobius.gameserver.entity.World;
 
 /**
+ * This class manages the graphical user interface for the game server.<br>
+ * It handles the creation and lifecycle of {@code JFrame} components and various UI elements.
  * @author Mobius
  */
 public class Gui
@@ -94,10 +101,21 @@ public class Gui
 		"Cancel"
 	};
 	
-	private final JTextArea _txtrConsole;
+	private static Gui _instance;
 	
+	private final JTextArea _txtrConsole;
+	private final StringBuilder _pendingConsole = new StringBuilder();
+	
+	/**
+	 * Initializes the graphical user interface for the game server.<br>
+	 * This constructor sets up system properties to disable hardware acceleration.<br>
+	 * It activates the dark theme if configured and initializes the console text area.<br>
+	 * It also builds the main menu bar with actions, reload options, and log controls.
+	 */
 	public Gui()
 	{
+		_instance = this;
+		
 		// Disable hardware acceleration.
 		System.setProperty("sun.java2d.opengl", "false");
 		System.setProperty("sun.java2d.d3d", "false");
@@ -106,6 +124,10 @@ public class Gui
 		if (InterfaceConfig.DARK_THEME)
 		{
 			DarkTheme.activate();
+		}
+		else
+		{
+			LightTheme.activate();
 		}
 		
 		// Initialize console.
@@ -343,6 +365,8 @@ public class Gui
 		// Set Panels.
 		final JPanel systemPanel = new SystemPanel();
 		final JScrollPane scrollPanel = new JScrollPane(_txtrConsole);
+		// The scrollbar is always shown, so the console width never changes and printed lines keep their wrapping.
+		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
 		scrollPanel.setBounds(0, 0, 800, 550);
 		final JLayeredPane layeredPanel = new JLayeredPane();
 		layeredPanel.add(scrollPanel, 0, 0);
@@ -374,8 +398,10 @@ public class Gui
 		frame.setJMenuBar(menuBar);
 		frame.setIconImages(icons);
 		frame.add(layeredPanel, BorderLayout.CENTER);
-		frame.getContentPane().setPreferredSize(new Dimension(InterfaceConfig.DARK_THEME ? 815 : 800, 550));
+		// The scroll bar sits beside the 800 wide panel, and both themes size it the same.
+		frame.getContentPane().setPreferredSize(new Dimension(800 + UIManager.getInt("ScrollBar.width"), 550));
 		frame.pack();
+		WindowSize.applyDefault(frame);
 		frame.setLocationRelativeTo(null);
 		
 		// Redirect output to text area.
@@ -386,8 +412,9 @@ public class Gui
 	}
 	
 	/**
-	 * Adds right-click copy functionality to the console text area.<br>
-	 * Shows a popup menu with "Copy selection" or "Copy all messages" depending on whether text is selected.
+	 * Creates and attaches a right-click context menu to the console text area.<br>
+	 * This menu allows users to copy selected or all messages to the system clipboard.<br>
+	 * It dynamically updates the menu item text based on the current content.
 	 */
 	private void addRightClickCopyMenu()
 	{
@@ -444,8 +471,11 @@ public class Gui
 	}
 	
 	/**
-	 * Updates the copy menu item text based on whether text is selected.
-	 * @param copyItem the menu item to update
+	 * Updates the text of a {@code JMenuItem} based on current selection.<br>
+	 * It checks if any text is selected in the console area.<br>
+	 * If text is selected, it sets the label to "Copy selection".<br>
+	 * Otherwise, it sets the label to "Copy all messages".
+	 * @param copyItem The {@code JMenuItem} to be updated.
 	 */
 	private void updateCopyMenuItemText(JMenuItem copyItem)
 	{
@@ -461,20 +491,46 @@ public class Gui
 	}
 	
 	/**
-	 * Set where the text is redirected. In this case, txtrConsole.
-	 * @param text the String text
+	 * Updates the console text area with new content.<br>
+	 * This method ensures the UI updates on the correct thread.<br>
+	 * It appends the provided {@code String} to the end of the text.<br>
+	 * The cursor position is moved to the very end of the text.
+	 * @param text The new text to add to the console.
 	 */
 	void updateTextArea(String text)
 	{
+		// Startup prints faster than the event queue drains, so text waits in a buffer and one event flushes all of it.
+		// One event per print buries the queue behind thousands of them, and everything else on it waits that long too.
+		final boolean pending;
+		synchronized (_pendingConsole)
+		{
+			pending = _pendingConsole.length() > 0;
+			_pendingConsole.append(text);
+		}
+		
+		if (pending)
+		{
+			return;
+		}
+		
 		SwingUtilities.invokeLater(() ->
 		{
-			_txtrConsole.append(text);
-			_txtrConsole.setCaretPosition(_txtrConsole.getText().length());
+			final String buffered;
+			synchronized (_pendingConsole)
+			{
+				buffered = _pendingConsole.toString();
+				_pendingConsole.setLength(0);
+			}
+			
+			_txtrConsole.append(buffered);
+			// Asking the document for its length avoids copying the whole console on every print.
+			_txtrConsole.setCaretPosition(_txtrConsole.getDocument().getLength());
 		});
 	}
 	
 	/**
-	 * Method that manages the redirect.
+	 * Redirects the standard output and error streams to the UI text area.<br>
+	 * This ensures that system messages are displayed in the application window.
 	 */
 	private void redirectSystemStreams()
 	{
@@ -501,5 +557,31 @@ public class Gui
 		
 		System.setOut(new PrintStream(out, true));
 		System.setErr(new PrintStream(out, true));
+	}
+	
+	/**
+	 * Counts how many characters fit on one line of the console.<br>
+	 * Used to draw section headers the full width of the window.
+	 * @return the column count, or zero when there is no console to measure
+	 */
+	public static int getConsoleColumns()
+	{
+		if (_instance == null)
+		{
+			return 0;
+		}
+		
+		// The text area is inset by its margin, which is not part of the reported width.
+		final JTextArea console = _instance._txtrConsole;
+		final Insets insets = console.getInsets();
+		final int width = console.getWidth() - insets.left - insets.right;
+		final int characterWidth = console.getFontMetrics(console.getFont()).charWidth('-');
+		if ((width <= 0) || (characterWidth <= 0))
+		{
+			return 0;
+		}
+		
+		// One column is kept in reserve, since a line that fills the area exactly is wrapped.
+		return (width / characterWidth) - 1;
 	}
 }

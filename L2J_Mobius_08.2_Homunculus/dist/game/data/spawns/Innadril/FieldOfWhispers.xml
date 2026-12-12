@@ -1,5 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_010c" minZ="-3852" maxZ="-3452">
+				<node x="80055" y="207870" />
+				<node x="80130" y="207740" />
+				<node x="79955" y="207437" />
+				<node x="79805" y="207437" />
+			</territory>
+		</territories>
+		<npc id="24306" count="1" respawnTime="26sec" chaseRange="900" /> <!-- Groz Krophy -->
+		<npc id="24307" count="1" respawnTime="26sec" chaseRange="900" /> <!-- Groz Krotany -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_014b" minZ="-3866" maxZ="-3466">
+				<node x="93726" y="210232" />
+				<node x="93651" y="210102" />
+				<node x="93301" y="210102" />
+				<node x="93226" y="210232" />
+			</territory>
+		</territories>
+		<npc id="24304" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Groz Kropiora -->
+		<npc id="24305" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Groz Krotania -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_015a" minZ="-3863" maxZ="-3463">
+				<node x="90740" y="211087" />
+				<node x="90590" y="211087" />
+				<node x="90415" y="211390" />
+				<node x="90490" y="211520" />
+			</territory>
+		</territories>
+		<npc id="24304" count="1" respawnTime="24sec" chaseRange="900" /> <!-- Groz Kropiora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_016e" minZ="-3866" maxZ="-3466">
+				<node x="86245" y="208677" />
+				<node x="86320" y="208807" />
+				<node x="86670" y="208807" />
+				<node x="86745" y="208677" />
+			</territory>
+		</territories>
+		<npc id="24304" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Groz Kropiora -->
+		<npc id="24305" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Groz Krotania -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_018e" minZ="-3866" maxZ="-3466">
+				<node x="76569" y="213310" />
+				<node x="76644" y="213440" />
+				<node x="76994" y="213440" />
+				<node x="77069" y="213310" />
+			</territory>
+		</territories>
+		<npc id="24304" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Groz Kropiora -->
+		<npc id="24305" count="1" respawnTime="15sec" chaseRange="900" /> <!-- Groz Krotania -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_020f" minZ="-3866" maxZ="-3466">
+				<node x="86356" y="211844" />
+				<node x="86281" y="211974" />
+				<node x="86456" y="212278" />
+				<node x="86606" y="212278" />
+			</territory>
+		</territories>
+		<npc id="24306" count="1" respawnTime="26sec" chaseRange="900" /> <!-- Groz Krophy -->
+		<npc id="24307" count="1" respawnTime="26sec" chaseRange="900" /> <!-- Groz Krotany -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_034a" minZ="-3866" maxZ="-3466">
+				<node x="82372" y="221182" />
+				<node x="82222" y="221182" />
+				<node x="82047" y="221485" />
+				<node x="82122" y="221615" />
+			</territory>
+		</territories>
+		<npc id="24304" count="1" respawnTime="24sec" chaseRange="900" /> <!-- Groz Kropiora -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="h_innadril04_2224_035a" minZ="-3866" maxZ="-3466">
+				<node x="85314" y="215600" />
+				<node x="85164" y="215600" />
+				<node x="84989" y="215903" />
+				<node x="85064" y="216033" />
+			</territory>
+		</territories>
+		<npc id="24304" count="1" respawnTime="24sec" chaseRange="900" /> <!-- Groz Kropiora -->
+	</spawn>
 	<spawn name="FieldOfWhispers">
 		<group>
 			<npc id="33383" x="80078" y="209024" z="-3714" heading="945" respawnTime="60sec" /> <!-- Guard -->
@@ -37,7 +130,6 @@
 			<npc id="24306" x="80312" y="222552" z="-3761" heading="19231" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="80488" y="222584" z="-3754" heading="1859" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="80568" y="222376" z="-3766" heading="52766" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
-			<npc id="24304" x="82232" y="221400" z="-3766" heading="57586" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="82088" y="221480" z="-3766" heading="27288" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
 			<npc id="24306" x="82136" y="221576" z="-3766" heading="11466" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="82280" y="221608" z="-3766" heading="2465" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
@@ -97,8 +189,6 @@
 			<npc id="24306" x="78488" y="211880" z="-3682" heading="57479" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="78392" y="211784" z="-3687" heading="40751" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="78152" y="211880" z="-3699" heading="28912" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
-			<npc id="24304" x="76648" y="213368" z="-3766" heading="26923" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
-			<npc id="24305" x="76760" y="213384" z="-3766" heading="1612" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
 			<npc id="24306" x="76904" y="213272" z="-3766" heading="58623" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="76840" y="213176" z="-3766" heading="42944" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="76616" y="213160" z="-3766" heading="33579" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
@@ -342,8 +432,6 @@
 			<npc id="24306" x="93320" y="208600" z="-3772" heading="34677" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="93320" y="208600" z="-3772" heading="34677" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="93320" y="208600" z="-3772" heading="34677" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
-			<npc id="24304" x="93352" y="210216" z="-3772" heading="49657" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
-			<npc id="24305" x="93352" y="210216" z="-3772" heading="49657" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
 			<npc id="24306" x="93352" y="210216" z="-3772" heading="49657" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="93352" y="210216" z="-3772" heading="49657" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="93352" y="210216" z="-3772" heading="49657" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
@@ -352,7 +440,6 @@
 			<npc id="24306" x="91880" y="209656" z="-3624" heading="32010" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="91880" y="209656" z="-3624" heading="32010" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="91880" y="209656" z="-3624" heading="32010" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
-			<npc id="24304" x="90632" y="211128" z="-3772" heading="24956" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="90632" y="211128" z="-3772" heading="24956" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
 			<npc id="24306" x="90632" y="211128" z="-3772" heading="24956" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="90632" y="211128" z="-3772" heading="24956" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
@@ -552,8 +639,6 @@
 			<npc id="24306" x="87544" y="210856" z="-3772" heading="34178" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="87544" y="210856" z="-3772" heading="34178" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="87544" y="210856" z="-3772" heading="34178" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
-			<npc id="24304" x="86456" y="208728" z="-3772" heading="24054" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
-			<npc id="24305" x="86456" y="208728" z="-3772" heading="24054" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
 			<npc id="24306" x="86456" y="208728" z="-3772" heading="24054" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="86456" y="208728" z="-3772" heading="24054" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="86456" y="208728" z="-3772" heading="24054" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
@@ -579,8 +664,6 @@
 			<npc id="24308" x="80776" y="209048" z="-3677" heading="22450" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
 			<npc id="24304" x="80008" y="207592" z="-3772" heading="49736" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="80008" y="207592" z="-3772" heading="49736" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
-			<npc id="24306" x="80008" y="207592" z="-3772" heading="49736" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
-			<npc id="24307" x="80008" y="207592" z="-3772" heading="49736" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="80008" y="207592" z="-3772" heading="49736" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
 			<npc id="24304" x="78360" y="207672" z="-3653" heading="35475" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="78360" y="207672" z="-3653" heading="35475" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
@@ -729,8 +812,6 @@
 			<npc id="24308" x="89640" y="207832" z="-3650" heading="55357" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
 			<npc id="24304" x="86328" y="212024" z="-3772" heading="1835" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="86328" y="212024" z="-3772" heading="1835" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
-			<npc id="24306" x="86328" y="212024" z="-3772" heading="1835" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
-			<npc id="24307" x="86328" y="212024" z="-3772" heading="1835" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="86328" y="212024" z="-3772" heading="1835" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
 			<npc id="24304" x="85880" y="213368" z="-3772" heading="22086" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="85880" y="213368" z="-3772" heading="22086" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
@@ -742,7 +823,6 @@
 			<npc id="24306" x="85496" y="214696" z="-3772" heading="20645" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="85496" y="214696" z="-3772" heading="20645" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->
 			<npc id="24308" x="85496" y="214696" z="-3772" heading="20645" respawnTime="60sec" chaseRange="900" /> <!-- Groz Water Drake -->
-			<npc id="24304" x="85272" y="215624" z="-3772" heading="1792" respawnTime="60sec" chaseRange="900" /> <!-- Groz Kropiora -->
 			<npc id="24305" x="85272" y="215624" z="-3772" heading="1792" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotania -->
 			<npc id="24306" x="85272" y="215624" z="-3772" heading="1792" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krophy -->
 			<npc id="24307" x="85272" y="215624" z="-3772" heading="1792" respawnTime="60sec" chaseRange="900" /> <!-- Groz Krotany -->

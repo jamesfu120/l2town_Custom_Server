@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * This packet is sent by the client to request a normal slot in the Aden Laboratory.<br>
+ * It allows players to interact with the laboratory system via {@code AdenLaboratoryManager}.
  * @author SaltyMike
  */
 public class RequestAdenLabNormalSlot extends ClientPacket

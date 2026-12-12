@@ -282,6 +282,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80534" name="Golden Pig's Entrance Pass - Kartia's Labyrinth Lv. 90 Party" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Kartia's Labyrinth Lv. 90 (Party). Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -292,6 +293,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80535" name="Golden Pig's Entrance Pass - Kartia's Labyrinth Lv. 95 Party" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Kartia's Labyrinth Lv. 95 (Party). Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -302,6 +304,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80536" name="Golden Pig's Entrance Pass - Emperor's Baylor" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Emperor's Labyrinth. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -312,6 +315,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80537" name="Golden Pig's Entrance Pass - Nightmare Kamaloka" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Nightmare Kamaloka. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -323,6 +327,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80538" name="Golden Pig's Entrance Pass - Embryo Command Post" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Embryo Command Post. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -333,6 +338,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80539" name="Golden Pig's Entrance Pass - Altar of Shilen" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Altar of Shillien. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -343,6 +349,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80540" name="Golden Pig's Entrance Pass - Fallen Emperor's Throne" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Fallen Emperor's Throne. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -353,6 +360,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80541" name="Golden Pig's Entrance Pass - Fall of Etina" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for the Hall of Etina. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -363,6 +371,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80542" name="Golden Pig's Entrance Pass - Krofin's Nest" additionalName="Event" type="EtcItem">
 		<!-- Double-click to reset the instance zone timer for Krofin's Nest. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -373,6 +382,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80543" name="Anakim's Protection Rune" additionalName="Event" type="EtcItem">
 		<!-- When in inventory, Received PvP Damage -90%. Cannot be used in the Olympiad. -->
@@ -386,6 +396,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="360" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35363" level="1" /> <!-- Anakim's Protection Rune -->
 		</skills>
@@ -400,6 +411,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80545" name="Snow's Plea for Help - Fairy Settlement" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Fairy Settlement. Characters of level 85-95 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -411,6 +423,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80546" name="Snow's Plea for Help - Isle of Souls" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters on the Isle of Souls. Characters of level 90-99 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -422,6 +435,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80547" name="Snow's Plea for Help - Seal of Shilen" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Seal of Shillien. Characters of level 90-99 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -433,6 +447,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80548" name="Snow's Plea for Help - Monsters from Three Areas" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Cemetery. the Pagan Temple. and Blazing Swamp. Characters of level 95-101 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -444,6 +459,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80549" name="Snow's Plea for Help - Raider's Crossroads" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Raider's Crossroads. Characters of level 95-101 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -455,6 +471,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80550" name="Snow's Plea for Help - Silent Valley" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Silent Valley. Characters of level 95-101 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -466,6 +483,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80551" name="Snow's Plea for Help - Hellbound" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Hellbound. Characters of level 97-103 can receive the request by double-clicking the item. Can be played once a day. -->
@@ -477,6 +495,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80552" name="Snow's Plea for Help - Enchanted Valley" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Enchanted Valley. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -488,6 +507,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80553" name="Snow's Plea for Help - Giant's Cave" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Giant's Cave. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -499,6 +519,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80554" name="Snow's Plea for Help - Garden of Spirits" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Garden of Spirits. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -510,6 +531,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80555" name="Snow's Plea for Help - Atelia Fortress" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Atelia Fortress. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -521,6 +543,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80556" name="Snow's Plea for Help - Superion" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Superion. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -532,6 +555,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80557" name="Snow's Plea for Help - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Shadow of the Mother Tree. Characters of level 103 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -543,6 +567,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80558" name="Snow's Plea for Help - Atelia Refinery" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Atelia Refinery. Characters of level 103 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -554,6 +579,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80559" name="Snow's Plea for Help - Sea of Spores" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Sea of Spores. Characters of level 106 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -565,6 +591,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80560" name="Snow's Plea for Help - Field of Silence" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Field of Silence. Characters of level 106 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -576,6 +603,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80561" name="Snow's Plea for Help - Field of Whispers" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Field of Whispers. Characters of level 108 or higher can receive the request by double-clicking the item. Can be played once a day. -->
@@ -587,6 +615,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80562" name="Snow's Plea for Help - Kartia Labyrinth (Lv. 95 party)" type="EtcItem">
 		<!-- A request from Snow for the 15th Anniversary to defeat Kalios in Kartia's Labyrinth Lv. 95 (Party). Required level: 95-105. Double-click to obtain a quest. The instance zone is available twice a day. -->
@@ -598,6 +627,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80563" name="Snow's Plea for Help - Crystal Prison (Baylor)" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Warden Baylor in the Crystal Prison. Characters of level 97 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
@@ -609,6 +639,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80564" name="Snow's Plea for Help - Nightmare Kamaloka" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating the Betrayed Dark Rider in Nightmare Kamaloka. Characters of level 99 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
@@ -620,6 +651,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80565" name="Snow's Plea for Help - Embryo Command Post" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Commander Burnstein at the Embryo Command Post. Characters of level 100 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
@@ -631,6 +663,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80566" name="Snow's Plea for Help - Altar of Shilen" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Maliss and Isadora at the Altar of Shillien. Characters of level 103 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
@@ -642,6 +675,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80567" name="Snow's Plea for Help - Fallen Emperor's Throne" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Helios in the Fallen Emperor's Throne. Characters of level 103 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
@@ -653,6 +687,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80568" name="Snow's Plea for Help - Fall of Etina" type="EtcItem">
 		<!-- A request from Snow to eliminate Etis van Etina in celebration of the game's anniversary. Required level: 104+. Double-click to obtain a quest. The instance zone is available twice a day. -->
@@ -664,6 +699,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80569" name="Snow's Plea for Help - Krofin's Nest" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Krofin's Nest. Characters of level 107 or higher can receive the request by double-clicking the item. Can be played twice a day. -->
@@ -675,6 +711,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80570" name="Snow's Plea for Help - Altar of Evil" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Altar of Evil and Bloody Swampland. -->
@@ -685,6 +722,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80571" name="Snow's Plea for Help - Fairy Settlement" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Fairy Settlement. -->
@@ -695,6 +733,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80572" name="Snow's Plea for Help - Isle of Souls" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters on the Isle of Souls. -->
@@ -705,6 +744,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80573" name="Snow's Plea for Help - Seal of Shilen" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Seal of Shillien. -->
@@ -715,6 +755,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80574" name="Snow's Plea for Help - Monsters from Three Areas" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Cemetery. Pagan Temple. Blazing Swamp. -->
@@ -725,6 +766,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80575" name="Snow's Plea for Help - Raider's Crossroads" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Raider's Crossroads. -->
@@ -735,6 +777,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80576" name="Snow's Plea for Help - Silent Valley" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Silent Valley. -->
@@ -745,6 +788,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80577" name="Snow's Plea for Help - Hellbound" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Hellbound. -->
@@ -755,6 +799,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80578" name="Snow's Plea for Help - Enchanted Valley" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Enchanted Valley. -->
@@ -765,6 +810,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80579" name="Snow's Plea for Help - Giant's Cave" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Giant's Cave. -->
@@ -775,6 +821,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80580" name="Snow's Plea for Help - Garden of Spirits" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Garden of Spirits. -->
@@ -785,6 +832,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80581" name="Snow's Plea for Help - Atelia Fortress" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Atelia Fortress. -->
@@ -795,6 +843,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80582" name="Snow's Plea for Help - Superion" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in Superion. -->
@@ -805,6 +854,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80583" name="Snow's Plea for Help - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Shadow of the Mother Tree. -->
@@ -815,6 +865,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80584" name="Snow's Plea for Help - Atelia Refinery" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Atelia Refinery. -->
@@ -825,6 +876,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80585" name="Snow's Plea for Help - Sea of Spores" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Sea of Spores. -->
@@ -835,6 +887,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80586" name="Snow's Plea for Help - Field of Silence" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Field of Silence. -->
@@ -845,6 +898,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80587" name="Snow's Plea for Help - Field of Whispers" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by eradicating monsters in the Field of Whispers. -->
@@ -855,6 +909,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80588" name="Snow's Plea for Help - Kartia Labyrinth (Lv. 95 party)" type="EtcItem">
 		<!-- A request from Snow for the 15th Anniversary to defeat Kalios in Kartia's Labyrinth Lv. 95 (Party). -->
@@ -865,6 +920,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80589" name="Snow's Plea for Help - Crystal Prison (Baylor)" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Baylor in the Crystal Prison. -->
@@ -875,6 +931,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80590" name="Snow's Plea for Help - Nightmare Kamaloka" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating the Dark Rider in Nightmare Kamaloka. -->
@@ -885,6 +942,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80591" name="Snow's Plea for Help - Embryo Command Post" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Commander Burnstein at the Command Post. -->
@@ -895,6 +953,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80592" name="Snow's Plea for Help - Altar of Shilen" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Maliss and Isadora at the Altar of Shillien. -->
@@ -905,6 +964,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80593" name="Snow's Plea for Help - Fallen Emperor's Throne" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Helios in the Fallen Emperor's Throne. -->
@@ -915,6 +975,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80594" name="Snow's Plea for Help - Fall of Etina" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Etis van Etina. -->
@@ -925,6 +986,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80595" name="Snow's Plea for Help - Krofin's Nest" type="EtcItem">
 		<!-- A purifying mission requested by Snow for the 15th Anniversary. Snow wishes to celebrate the 15th Anniversary of Lineage by defeating Queen Krosha in Krofin's Nest. -->
@@ -935,6 +997,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80596" name="11th Anniversary Coin" type="EtcItem">
 		<!-- An event coin for Lineage II Anniversary. -->

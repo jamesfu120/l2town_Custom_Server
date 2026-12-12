@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of preview items to the client.<br>
+ * It is used to display available products in a shop interface.
  * @author Mobius
  */
 public class ShopPreviewList extends ServerPacket
@@ -41,6 +43,13 @@ public class ShopPreviewList extends ServerPacket
 	private final long _money;
 	private CrystalType _expertise;
 	
+	/**
+	 * Creates a new {@code ShopPreviewList} packet.<br>
+	 * This constructor initializes the preview with specific products and player stats.
+	 * @param list The {@code ProductList} containing the items to display.
+	 * @param currentMoney The amount of money the player currently has.
+	 * @param expertise The {@code CrystalType} representing the player's expertise.
+	 */
 	public ShopPreviewList(ProductList list, long currentMoney, CrystalType expertise)
 	{
 		_listId = list.getListId();
@@ -49,6 +58,14 @@ public class ShopPreviewList extends ServerPacket
 		_expertise = expertise;
 	}
 	
+	/**
+	 * Creates a new {@code ShopPreviewList} packet.<br>
+	 * This packet sends a preview of products to the client.<br>
+	 * It includes the list of items and the player's available funds.
+	 * @param lst The collection of {@code Product} objects to display.
+	 * @param listId The unique identifier for the shop list.
+	 * @param currentMoney The amount of money the player currently has.
+	 */
 	public ShopPreviewList(Collection<Product> lst, int listId, long currentMoney)
 	{
 		_listId = listId;

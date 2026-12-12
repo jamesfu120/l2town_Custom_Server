@@ -1,23 +1,24 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00168_DeliverSupplies;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -28,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Deliver Supplies (168)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00168_DeliverSupplies extends Quest
 {
@@ -47,12 +48,6 @@ public class Q00168_DeliverSupplies extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 3;
-	private static final Map<Integer, Integer> SENTRIES = new HashMap<>();
-	static
-	{
-		SENTRIES.put(KRISTIN, SENTRY_BLADE3);
-		SENTRIES.put(ROSELYN, SENTRY_BLADE2);
-	}
 	
 	public Q00168_DeliverSupplies()
 	{
@@ -66,22 +61,23 @@ public class Q00168_DeliverSupplies extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30349-03.htm"))
+		if ((qs == null) || !event.equals("sentry_jenine_q0325_03.htm"))
 		{
-			qs.startQuest();
-			giveItems(player, JENNAS_LETTER, 1);
-			return event;
+			return null;
 		}
 		
-		return null;
+		qs.startQuest();
+		giveItems(player, JENNAS_LETTER, 1);
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		switch (npcId)
 		{
 			case JENNA:
 			{
@@ -89,7 +85,7 @@ public class Q00168_DeliverSupplies extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getRace() == Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30349-02.htm" : "30349-01.htm" : "30349-00.htm";
+						htmltext = (player.getRace() == Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "sentry_jenine_q0325_02.htm" : "sentry_jenine_q0325_01.htm" : "sentry_jenine_q0325_00.htm";
 						break;
 					}
 					case State.STARTED:
@@ -100,7 +96,7 @@ public class Q00168_DeliverSupplies extends Quest
 							{
 								if (hasQuestItems(player, JENNAS_LETTER))
 								{
-									htmltext = "30349-04.html";
+									htmltext = "sentry_jenine_q0325_04.html";
 								}
 								break;
 							}
@@ -110,7 +106,7 @@ public class Q00168_DeliverSupplies extends Quest
 								{
 									takeItems(player, SENTRY_BLADE1, -1);
 									qs.setCond(3, true);
-									htmltext = "30349-05.html";
+									htmltext = "sentry_jenine_q0325_05.html";
 								}
 								break;
 							}
@@ -118,7 +114,7 @@ public class Q00168_DeliverSupplies extends Quest
 							{
 								if (hasAtLeastOneQuestItem(player, SENTRY_BLADE2, SENTRY_BLADE3))
 								{
-									htmltext = "30349-07.html";
+									htmltext = "sentry_jenine_q0325_07.html";
 								}
 								break;
 							}
@@ -128,7 +124,7 @@ public class Q00168_DeliverSupplies extends Quest
 								{
 									giveAdena(player, 820, true);
 									qs.exitQuest(false, true);
-									htmltext = "30349-07.html";
+									htmltext = "sentry_jenine_q0325_06.html";
 								}
 								break;
 							}
@@ -152,31 +148,32 @@ public class Q00168_DeliverSupplies extends Quest
 					giveItems(player, SENTRY_BLADE2, 1);
 					giveItems(player, SENTRY_BLADE3, 1);
 					qs.setCond(2, true);
-					htmltext = "30360-01.html";
+					htmltext = "master_harant_q0325_01.html";
 				}
 				else if (qs.isCond(2))
 				{
-					htmltext = "30360-02.html";
+					htmltext = "master_harant_q0325_02.html";
 				}
 				break;
 			}
 			case ROSELYN:
 			case KRISTIN:
 			{
-				if (qs.isCond(3) && hasQuestItems(player, SENTRIES.get(npc.getId())))
+				final int bladeId = (npcId == ROSELYN) ? SENTRY_BLADE2 : SENTRY_BLADE3;
+				if (qs.isCond(3) && hasQuestItems(player, bladeId))
 				{
-					takeItems(player, SENTRIES.get(npc.getId()), -1);
+					takeItems(player, bladeId, -1);
 					giveItems(player, OLD_BRONZE_SWORD, 1);
 					if (getQuestItemsCount(player, OLD_BRONZE_SWORD) >= 2)
 					{
 						qs.setCond(4, true);
 					}
 					
-					htmltext = npc.getId() + "-01.html";
+					htmltext = npcId + "-01.html";
 				}
-				else if (!hasQuestItems(player, SENTRIES.get(npc.getId())) && hasQuestItems(player, OLD_BRONZE_SWORD))
+				else if (!hasQuestItems(player, bladeId) && hasQuestItems(player, OLD_BRONZE_SWORD))
 				{
-					htmltext = npc.getId() + "-02.html";
+					htmltext = npcId + "-02.html";
 				}
 				break;
 			}

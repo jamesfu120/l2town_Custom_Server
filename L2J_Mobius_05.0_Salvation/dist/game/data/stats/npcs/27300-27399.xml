@@ -960,7 +960,7 @@
 		<equipment rhand="6722" /> <!-- Monster Only (Ahrimanes) -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2830.94803254192" hpRegen="8.5" mp="1580.67614291202" mpRegen="3" />
-			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="399.33014354067" magical="211.876738960873" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1228,7 +1228,7 @@
 		<equipment rhand="6722" /> <!-- Monster Only (Ahrimanes) -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="2830.94803254192" hpRegen="8.5" mp="1580.67614291202" mpRegen="3" />
-			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="606.609574000879" magical="536.603043769191" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="399.33014354067" magical="211.876738960873" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -1335,7 +1335,7 @@
 		<equipment rhand="69" /> <!-- Bastard Sword -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="342.586750788644" hpRegen="2.5" mp="192.214111922141" mpRegen="1.2" />
-			<attack physical="61.9266055045872" magical="31.688209507759" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="61.9266055045872" magical="31.688209507759" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="87.1559633027523" magical="63.989523575675" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -2760,6 +2760,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />
@@ -3082,6 +3088,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />

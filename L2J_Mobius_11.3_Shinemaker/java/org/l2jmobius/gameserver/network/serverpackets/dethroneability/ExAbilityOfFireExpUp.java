@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.serverpackets.dethroneability;
 
 import java.text.NumberFormat;
+import java.util.List;
 import java.util.Locale;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
@@ -29,6 +30,7 @@ import org.l2jmobius.gameserver.config.ConquestConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
@@ -37,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This packet handles the experience point increase for the {@code Ability Of Fire} skill.<br>
+ * It informs the client that a player has gained experience from using this specific ability.
  * @author CostyKiller
  */
 public class ExAbilityOfFireExpUp extends ServerPacket
@@ -45,6 +49,12 @@ public class ExAbilityOfFireExpUp extends ServerPacket
 	private final int _type;
 	private int _success = 0;
 	
+	/**
+	 * This packet handles the experience point increase for a fire ability.<br>
+	 * It identifies which player receives the bonus and the specific type of ability used.
+	 * @param player The {@code Player} object who will receive the experience boost.
+	 * @param type The integer representing the specific type of fire ability.
+	 */
 	public ExAbilityOfFireExpUp(Player player, int type)
 	{
 		_player = player;
@@ -62,32 +72,33 @@ public class ExAbilityOfFireExpUp extends ServerPacket
 		}
 		else if (_type == 1) // Life Source
 		{
-			_player.setCurrentHp(_player.getCurrentHp() - ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_HP_POINTS);
-			
-			// Java 18
-			// final NumberFormat formatter = NumberFormat.getInstance(new Locale("en", "US"));
-			// Java 19
-			final NumberFormat formatter = NumberFormat.getInstance(Locale.of("en", "US"));
-			_player.sendMessage("Your HP has decreased by " + formatter.format(ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_HP_POINTS) + ".");
-			
-			for (ItemHolder requiredItems : ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_ITEMS)
+			final PlayerVariables vars = _player.getVariables();
+			if (!hasItems(ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_ITEMS) || !consumeItems(ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_ITEMS))
 			{
-				_player.destroyItemByItemId(ItemProcessType.FEE, requiredItems.getId(), requiredItems.getCount(), _player, true);
+				// Not enough items: report failure without applying any cost.
+				buffer.writeByte(_success); // int Result
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, 0)); // int EXP
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, 500)); // int ExpUpCount
+				buffer.writeInt(0); // array<_ItemInfo> rewards
+				return;
 			}
 			
-			_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, 500) - 1));
-			_player.getVariables().storeMe();
+			_player.setCurrentHp(_player.getCurrentHp() - ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_HP_POINTS);
+			_player.sendMessage("Your HP has decreased by " + NumberFormat.getInstance(Locale.of("en", "US")).format(ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_REQUIRED_HP_POINTS) + ".");
+			
+			vars.set(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, 500) - 1));
+			vars.storeMe();
 			
 			if (Rnd.get(100) < ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADE_CHANCE)
 			{
-				_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_EXP_AMOUNT));
-				_player.getVariables().storeMe();
+				vars.set(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_LIFE_SOURCE_EXP_AMOUNT));
+				vars.storeMe();
 				_success = 1;
 			}
 			
 			buffer.writeByte(_success); // int Result
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, 0)); // int EXP
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, 500)); // int ExpUpCount
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_EXP, 0)); // int EXP
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_LIFE_SOURCE_UPGRADES, 500)); // int ExpUpCount
 			if (_success == 1)
 			{
 				// Rewards Part
@@ -117,24 +128,30 @@ public class ExAbilityOfFireExpUp extends ServerPacket
 		}
 		else if (_type == 2) // Flame Spark
 		{
-			for (ItemHolder requiredItems : ConquestConfig.CONQUEST_ABILITY_FLAME_SPARK_REQUIRED_ITEMS)
+			final PlayerVariables vars = _player.getVariables();
+			if (!hasItems(ConquestConfig.CONQUEST_ABILITY_FLAME_SPARK_REQUIRED_ITEMS) || !consumeItems(ConquestConfig.CONQUEST_ABILITY_FLAME_SPARK_REQUIRED_ITEMS))
 			{
-				_player.destroyItemByItemId(ItemProcessType.FEE, requiredItems.getId(), requiredItems.getCount(), _player, true);
+				// Not enough items: report failure without applying any cost.
+				buffer.writeByte(_success); // int Result
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, 0)); // int EXP
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, 60)); // int ExpUpCount
+				buffer.writeInt(0); // array<_ItemInfo> rewards
+				return;
 			}
 			
-			_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, 60) - 1));
-			_player.getVariables().storeMe();
+			vars.set(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, 60) - 1));
+			vars.storeMe();
 			
 			if (Rnd.get(100) < ConquestConfig.CONQUEST_ABILITY_FLAME_SPARK_UPGRADE_CHANCE)
 			{
-				_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_FLAME_SPARK_EXP_AMOUNT));
-				_player.getVariables().storeMe();
+				vars.set(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_FLAME_SPARK_EXP_AMOUNT));
+				vars.storeMe();
 				_success = 1;
 			}
 			
 			buffer.writeByte(_success); // int Result
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, 0)); // int EXP
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, 60)); // int ExpUpCount
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_EXP, 0)); // int EXP
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FLAME_SPARK_UPGRADES, 60)); // int ExpUpCount
 			if (_success == 1)
 			{
 				// Rewards Part
@@ -164,24 +181,30 @@ public class ExAbilityOfFireExpUp extends ServerPacket
 		}
 		else if (_type == 3) // Fire Totem
 		{
-			for (ItemHolder requiredItems : ConquestConfig.CONQUEST_ABILITY_FIRE_TOTEM_REQUIRED_ITEMS)
+			final PlayerVariables vars = _player.getVariables();
+			if (!hasItems(ConquestConfig.CONQUEST_ABILITY_FIRE_TOTEM_REQUIRED_ITEMS) || !consumeItems(ConquestConfig.CONQUEST_ABILITY_FIRE_TOTEM_REQUIRED_ITEMS))
 			{
-				_player.destroyItemByItemId(ItemProcessType.FEE, requiredItems.getId(), requiredItems.getCount(), _player, true);
+				// Not enough items: report failure without applying any cost.
+				buffer.writeByte(_success); // int Result
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, 0)); // int EXP
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, 100)); // int ExpUpCount
+				buffer.writeInt(0); // array<_ItemInfo> rewards
+				return;
 			}
 			
-			_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, 100) - 1));
-			_player.getVariables().storeMe();
+			vars.set(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, 100) - 1));
+			vars.storeMe();
 			
 			if (Rnd.get(100) < ConquestConfig.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADE_CHANCE)
 			{
-				_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_FIRE_TOTEM_EXP_AMOUNT));
-				_player.getVariables().storeMe();
+				vars.set(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_FIRE_TOTEM_EXP_AMOUNT));
+				vars.storeMe();
 				_success = 1;
 			}
 			
 			buffer.writeByte(_success); // int Result
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, 0)); // int EXP
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, 100)); // int ExpUpCount
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_EXP, 0)); // int EXP
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_FIRE_TOTEM_UPGRADES, 100)); // int ExpUpCount
 			if (_success == 1)
 			{
 				// Rewards Part
@@ -211,29 +234,36 @@ public class ExAbilityOfFireExpUp extends ServerPacket
 		}
 		else if (_type == 4) // Battle Soul
 		{
+			final PlayerVariables vars = _player.getVariables();
+			if (!hasItems(ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_ITEMS) || !consumeItems(ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_ITEMS))
+			{
+				// Not enough items: report failure without applying any cost.
+				buffer.writeByte(_success); // int Result
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, 0)); // int EXP
+				buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, 100)); // int ExpUpCount
+				buffer.writeInt(0); // array<_ItemInfo> rewards
+				return;
+			}
+			
 			_player.setSp(_player.getSp() - ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_SP_POINTS);
 			SystemMessage sm = new SystemMessage(SystemMessageId.YOUR_SP_HAS_DECREASED_BY_S1);
 			sm.addLong(ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_SP_POINTS);
 			_player.sendPacket(sm);
 			_player.broadcastUserInfo();
-			for (ItemHolder requiredItems : ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_REQUIRED_ITEMS)
-			{
-				_player.destroyItemByItemId(ItemProcessType.FEE, requiredItems.getId(), requiredItems.getCount(), _player, true);
-			}
 			
-			_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, 100) - 1));
-			_player.getVariables().storeMe();
+			vars.set(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, 100) - 1));
+			vars.storeMe();
 			
 			if (Rnd.get(100) < ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADE_CHANCE)
 			{
-				_player.getVariables().set(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, (_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_EXP_AMOUNT));
-				_player.getVariables().storeMe();
+				vars.set(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, (vars.getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, 0) + ConquestConfig.CONQUEST_ABILITY_BATTLE_SOUL_EXP_AMOUNT));
+				vars.storeMe();
 				_success = 1;
 			}
 			
 			buffer.writeByte(_success); // int Result
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, 0)); // int EXP
-			buffer.writeInt(_player.getVariables().getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, 100)); // int ExpUpCount
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_EXP, 0)); // int EXP
+			buffer.writeInt(vars.getInt(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES, 100)); // int ExpUpCount
 			if (_success == 1)
 			{
 				// Rewards Part
@@ -261,5 +291,43 @@ public class ExAbilityOfFireExpUp extends ServerPacket
 				buffer.writeInt(0); // array<_ItemInfo> rewards
 			}
 		}
+	}
+	
+	/**
+	 * Verifies the player owns every item in the given requirement list.
+	 * @param requiredItems The list of {@code ItemHolder} requirements.
+	 * @return {@code true} if the player has all required items, otherwise {@code false}.
+	 */
+	private boolean hasItems(List<ItemHolder> requiredItems)
+	{
+		final PlayerInventory inventory = _player.getInventory();
+		for (ItemHolder item : requiredItems)
+		{
+			if (inventory.getInventoryItemCount(item.getId(), -1) < item.getCount())
+			{
+				return false;
+			}
+		}
+		
+		return true;
+	}
+	
+	/**
+	 * Consumes every item in the given requirement list.
+	 * @param requiredItems The list of {@code ItemHolder} requirements.
+	 * @return {@code true} only if all required items were destroyed, otherwise {@code false}.
+	 */
+	private boolean consumeItems(List<ItemHolder> requiredItems)
+	{
+		boolean consumed = true;
+		for (ItemHolder item : requiredItems)
+		{
+			if (!_player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), item.getCount(), _player, true))
+			{
+				consumed = false;
+			}
+		}
+		
+		return consumed;
 	}
 }

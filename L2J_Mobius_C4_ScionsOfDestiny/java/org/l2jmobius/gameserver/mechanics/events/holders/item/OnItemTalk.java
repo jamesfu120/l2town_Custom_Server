@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a player interacts with an item.<br>
+ * It holds the necessary data for processing {@code Item} talk actions.
  * @author UnAfraid
  */
 public class OnItemTalk implements IBaseEvent
@@ -29,22 +31,44 @@ public class OnItemTalk implements IBaseEvent
 	private final Item _item;
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code OnItemTalk} event.<br>
+	 * This event is triggered when a {@code Player} interacts with an {@code Item}.<br>
+	 * It stores both the item and the player involved in the interaction.
+	 * @param item The {@code Item} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 */
 	public OnItemTalk(Item item, Player player)
 	{
 		_item = item;
 		_player = player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that triggered the talk action.
+	 * @return The {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who interacted with the item.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the item talk action.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

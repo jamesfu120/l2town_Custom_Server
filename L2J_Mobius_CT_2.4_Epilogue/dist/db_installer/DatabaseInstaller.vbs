@@ -27,7 +27,7 @@ file.Close
 Set file = Nothing
 
 'Generate command.
-command = path & "java -jar DatabaseInstaller.jar"
+command = path & "java --enable-native-access=ALL-UNNAMED -jar DatabaseInstaller.jar"
 If window = 1 Then
 	command = "cmd /c start ""L2J Mobius - Database Installer"" " & command
 End If

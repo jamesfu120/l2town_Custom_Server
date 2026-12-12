@@ -22,19 +22,40 @@ package org.l2jmobius.gameserver.entity.actor.stat;
 
 import org.l2jmobius.gameserver.entity.actor.instance.ControllableAirShip;
 
+/**
+ * Represents the statistics for a {@code ControllableAirShip}.<br>
+ * This class defines specific attributes and behaviors unique to controllable airships.<br>
+ * It extends {@code VehicleStat} to provide base vehicle functionality.
+ */
 public class ControllableAirShipStat extends VehicleStat
 {
+	/**
+	 * Creates a new {@code ControllableAirShipStat} instance.<br>
+	 * This constructor initializes the statistics for a specific air ship.<br>
+	 * It links the stats to the provided {@code activeChar}.
+	 * @param activeChar The {@code ControllableAirShip} character associated with these stats.
+	 */
 	public ControllableAirShipStat(ControllableAirShip activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the {@code ControllableAirShip} associated with this statistic.<br>
+	 * This method returns the active character instance.
+	 * @return the current {@code ControllableAirShip} object.
+	 */
 	@Override
 	public ControllableAirShip getActiveChar()
 	{
 		return (ControllableAirShip) super.getActiveChar();
 	}
 	
+	/**
+	 * Returns the current movement speed of the airship.<br>
+	 * The speed is reduced if the ship has no fuel and is not in a dock.
+	 * @return the calculated move speed as a {@code double}.
+	 */
 	@Override
 	public double getMoveSpeed()
 	{

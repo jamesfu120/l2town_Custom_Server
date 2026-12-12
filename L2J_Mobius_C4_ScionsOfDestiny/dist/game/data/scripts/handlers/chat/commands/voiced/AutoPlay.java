@@ -39,6 +39,7 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.mechanics.events.Containers;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.ListenersContainer;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogout;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
@@ -56,6 +57,9 @@ import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * Handles the voiced command to enable or disable the auto-play feature for players.<br>
+ * This class manages the activation of automated actions and interacts with {@code AutoPlayTaskManager}.<br>
+ * It ensures that player settings are correctly updated and synchronized with the server state.
  * @author Mobius
  */
 public class AutoPlay implements IVoicedCommandHandler
@@ -151,12 +155,27 @@ public class AutoPlay implements IVoicedCommandHandler
 		player.getVariables().setIntegerList(PlayerVariables.AUTO_USE_SETTINGS, settings);
 	};
 	
+	/**
+	 * Initializes the {@code AutoPlay} command handler.<br>
+	 * Registers login and logout listeners for players.
+	 */
 	public AutoPlay()
 	{
-		Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGIN, ON_PLAYER_LOGIN, this));
-		Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGOUT, ON_PLAYER_LOGOUT, this));
+		final ListenersContainer players = Containers.Players();
+		players.addListener(new ConsumerEventListener(players, EventType.ON_PLAYER_LOGIN, ON_PLAYER_LOGIN, this));
+		players.addListener(new ConsumerEventListener(players, EventType.ON_PLAYER_LOGOUT, ON_PLAYER_LOGOUT, this));
 	}
 	
+	/**
+	 * Handles voice commands for the auto-play system.<br>
+	 * Checks if auto-play is enabled and if the player has required permissions.<br>
+	 * Processes specific sub-commands like attack, loot, range, and start/stop.<br>
+	 * Sends an HTML interface to the player based on their current settings.
+	 * @param command The name of the voice command to execute.
+	 * @param player The {@code Player} who issued the command.
+	 * @param params Additional parameters or sub-commands for the primary command.
+	 * @return {@code true} if the command was successfully processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String params)
 	{
@@ -665,6 +684,11 @@ public class AutoPlay implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all registered command strings.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

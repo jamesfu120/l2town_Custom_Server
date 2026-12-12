@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @version $Revision: 1.3.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to dismiss an ally.<br>
+ * This packet is used when a player wants to remove a companion or party member.
  */
 public class RequestDismissAlly extends ClientPacket
 {

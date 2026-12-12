@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code Ensoul} action.<br>
+ * It contains information regarding whether the process succeeded or failed.
  * @author UnAfraid
  */
 public class ExEnsoulResult extends ServerPacket
@@ -34,6 +36,12 @@ public class ExEnsoulResult extends ServerPacket
 	private final Collection<EnsoulOption> _specialAbilities;
 	private final Collection<EnsoulOption> _additionalSpecialAbilities;
 	
+	/**
+	 * Creates a new {@code ExEnsoulResult} packet.<br>
+	 * This constructor initializes the success status and retrieves abilities from an {@code Item}.
+	 * @param success The result code of the ensoul action.
+	 * @param item The {@code Item} used to determine the special abilities.
+	 */
 	public ExEnsoulResult(int success, Item item)
 	{
 		_success = success;

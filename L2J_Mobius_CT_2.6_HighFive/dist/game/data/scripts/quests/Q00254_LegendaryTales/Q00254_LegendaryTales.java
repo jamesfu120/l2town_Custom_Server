@@ -20,12 +20,14 @@
  */
 package quests.Q00254_LegendaryTales;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Legendary Tales (254)
@@ -93,6 +95,7 @@ public class Q00254_LegendaryTales extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 80;
+	private static final int SKULL_COUNT = 7;
 	
 	public Q00254_LegendaryTales()
 	{
@@ -129,8 +132,11 @@ public class Q00254_LegendaryTales extends Quest
 			}
 			case "30754-05.html":
 			{
-				qs.startQuest();
-				htmltext = event;
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "25718": // Emerald Horn
@@ -180,7 +186,7 @@ public class Q00254_LegendaryTales extends Quest
 			case "13461": // Vesper Fighter
 			case "13462": // Vesper Stormer
 			{
-				if (qs.isCond(2) && (getQuestItemsCount(player, LARGE_DRAGON_SKULL) >= 7))
+				if (qs.isCond(2) && (getQuestItemsCount(player, LARGE_DRAGON_SKULL) >= SKULL_COUNT))
 				{
 					htmltext = "30754-09.html";
 					rewardItems(player, Integer.parseInt(event), 1);
@@ -214,7 +220,7 @@ public class Q00254_LegendaryTales extends Quest
 				}
 				else if (qs.isCond(2))
 				{
-					htmltext = (count < 7) ? "30754-12.htm" : "30754-07.html";
+					htmltext = (count < SKULL_COUNT) ? "30754-12.htm" : "30754-07.html";
 				}
 				break;
 			}
@@ -231,16 +237,19 @@ public class Q00254_LegendaryTales extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		if (player.isInParty())
+		if (!player.isInParty())
 		{
-			for (Player partyMember : player.getParty().getMembers())
+			actionForEachPlayer(player, npc, false);
+			return;
+		}
+		
+		// Retail credits only the party members standing near the raid.
+		for (Player partyMember : player.getParty().getMembers())
+		{
+			if (LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, partyMember, true))
 			{
 				actionForEachPlayer(partyMember, npc, false);
 			}
-		}
-		else
-		{
-			actionForEachPlayer(player, npc, false);
 		}
 	}
 	
@@ -248,23 +257,26 @@ public class Q00254_LegendaryTales extends Quest
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = player.getQuestState(Q00254_LegendaryTales.class.getSimpleName());
-		if ((qs != null) && qs.isCond(1))
+		if ((qs == null) || !qs.isCond(1))
 		{
-			final int raids = qs.getInt("raids");
-			final Bosses boss = Bosses.valueOf(npc.getId());
-			if (!checkMask(qs, boss))
-			{
-				qs.set("raids", raids | boss.getMask());
-				giveItems(player, LARGE_DRAGON_SKULL, 1);
-				if (getQuestItemsCount(player, LARGE_DRAGON_SKULL) < 7)
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				else
-				{
-					qs.setCond(2, true);
-				}
-			}
+			return;
+		}
+		
+		final Bosses boss = Bosses.valueOf(npc.getId());
+		if ((boss == null) || checkMask(qs, boss))
+		{
+			return;
+		}
+		
+		qs.set("raids", qs.getInt("raids") | boss.getMask());
+		giveItems(player, LARGE_DRAGON_SKULL, 1);
+		if (getQuestItemsCount(player, LARGE_DRAGON_SKULL) < SKULL_COUNT)
+		{
+			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+		else
+		{
+			qs.setCond(2, true);
 		}
 	}
 	

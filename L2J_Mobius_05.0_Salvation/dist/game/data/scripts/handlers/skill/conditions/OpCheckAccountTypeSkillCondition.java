@@ -23,14 +23,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player's account type meets the required criteria for using a skill.<br>
+ * This condition ensures that only specific types of accounts can activate certain {@code Skill} effects.
  * @author
  */
 public class OpCheckAccountTypeSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check the account type for a skill.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpCheckAccountTypeSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates account type requirements for skill execution.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} being targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

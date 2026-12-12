@@ -23,10 +23,15 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExVoteSystemInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * This packet is sent by the client to request information about a new vote.<br>
+ * It allows the server to respond with the relevant {@code ExVoteSystemInfo} data.
+ */
 public class RequestVoteNew extends ClientPacket
 {
 	private int _targetId;
@@ -47,6 +52,7 @@ public class RequestVoteNew extends ClientPacket
 		}
 		
 		final WorldObject object = player.getTarget();
+		final Recommendations recommendations = player.getRecommendations();
 		if (!(object instanceof Player))
 		{
 			if (object == null)
@@ -55,7 +61,8 @@ public class RequestVoteNew extends ClientPacket
 			}
 			else if (object.isFakePlayer() && FakePlayerData.getInstance().isTalkable(object.getName()))
 			{
-				if (player.getRecomLeft() <= 0)
+				final int recomLeft = recommendations.getLeft();
+				if (recomLeft <= 0)
 				{
 					player.sendPacket(SystemMessageId.YOU_ARE_OUT_OF_RECOMMENDATIONS_TRY_AGAIN_LATER);
 					return;
@@ -63,10 +70,10 @@ public class RequestVoteNew extends ClientPacket
 				
 				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_RECOMMENDED_C1_YOU_HAVE_S2_RECOMMENDATIONS_LEFT);
 				sm.addString(FakePlayerData.getInstance().getProperName(object.getName()));
-				sm.addInt(player.getRecomLeft());
+				sm.addInt(recomLeft - 1);
 				player.sendPacket(sm);
 				
-				player.setRecomLeft(player.getRecomLeft() - 1);
+				recommendations.setLeft(recomLeft - 1);
 				player.updateUserInfo();
 				player.sendPacket(new ExVoteSystemInfo(player));
 			}
@@ -89,23 +96,24 @@ public class RequestVoteNew extends ClientPacket
 			return;
 		}
 		
-		if (player.getRecomLeft() <= 0)
+		final int recomLeft = recommendations.getLeft();
+		if (recomLeft <= 0)
 		{
 			player.sendPacket(SystemMessageId.YOU_ARE_OUT_OF_RECOMMENDATIONS_TRY_AGAIN_LATER);
 			return;
 		}
 		
-		if (target.getRecomHave() >= 255)
+		if (target.getRecommendations().getHave() >= 255)
 		{
 			player.sendPacket(SystemMessageId.YOUR_SELECTED_TARGET_CAN_NO_LONGER_RECEIVE_A_RECOMMENDATION);
 			return;
 		}
 		
-		player.giveRecom(target);
+		recommendations.give(target);
 		
 		SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_RECOMMENDED_C1_YOU_HAVE_S2_RECOMMENDATIONS_LEFT);
 		sm.addPcName(target);
-		sm.addInt(player.getRecomLeft());
+		sm.addInt(recomLeft - 1);
 		player.sendPacket(sm);
 		
 		sm = new SystemMessage(SystemMessageId.YOU_HAVE_BEEN_RECOMMENDED_BY_C1);

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to initiate a skill enchantment charge.<br>
+ * It informs the player that the charging process for an enchanted skill has begun.
  * @author Serenitty
  */
 public class ExSkillEnchantCharge extends ServerPacket
@@ -33,6 +35,12 @@ public class ExSkillEnchantCharge extends ServerPacket
 	private final int _skillId;
 	private final int _skillresult;
 	
+	/**
+	 * Creates a new {@code ExSkillEnchantCharge} packet.<br>
+	 * This packet carries the results of a skill enchantment.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillresult The result value obtained from the enchantment.
+	 */
 	public ExSkillEnchantCharge(int skillId, int skillresult)
 	{
 		_skillId = skillId;

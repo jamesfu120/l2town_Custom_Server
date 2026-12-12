@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00508_AClansReputation;
 
@@ -26,9 +30,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
@@ -37,7 +41,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * A Clan's Reputation (508)
- * @author Adry_85
+ * @author Adry_85, Mobius, Altur
  */
 public class Q00508_AClansReputation extends Quest
 {
@@ -84,8 +88,22 @@ public class Q00508_AClansReputation extends Quest
 		
 		switch (event)
 		{
+			case "30868-0c.htm":
+			{
+				if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < 5))
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "30868-0.html":
 			{
+				if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < 5))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -127,6 +145,11 @@ public class Q00508_AClansReputation extends Quest
 			}
 			case "30868-7.html":
 			{
+				if (!qs.isStarted())
+				{
+					return null;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
@@ -185,7 +208,7 @@ public class Q00508_AClansReputation extends Quest
 			{
 				if ((clan == null) || !player.isClanLeader())
 				{
-					qs.exitQuest(QuestType.REPEATABLE);
+					qs.exitQuest(QuestFinishType.REPEATABLE);
 					return "30868-8.html";
 				}
 				
@@ -212,10 +235,6 @@ public class Q00508_AClansReputation extends Quest
 				{
 					htmltext = "30868-0.html";
 				}
-				break;
-			}
-			default:
-			{
 				break;
 			}
 		}

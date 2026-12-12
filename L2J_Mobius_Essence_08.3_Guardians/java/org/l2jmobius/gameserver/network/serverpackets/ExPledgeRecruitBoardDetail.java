@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends the details of a specific pledge recruitment board to the client.<br>
+ * It contains information regarding the {@code PledgeRecruitInfo} for the selected board.
  * @author Sdw
  */
 public class ExPledgeRecruitBoardDetail extends ServerPacket
 {
 	final PledgeRecruitInfo _pledgeRecruitInfo;
 	
+	/**
+	 * Creates a new instance of {@code ExPledgeRecruitBoardDetail}.<br>
+	 * This constructor initializes the packet with specific recruitment data.
+	 * @param pledgeRecruitInfo The {@code PledgeRecruitInfo} object containing the recruitment details.
+	 */
 	public ExPledgeRecruitBoardDetail(PledgeRecruitInfo pledgeRecruitInfo)
 	{
 		_pledgeRecruitInfo = pledgeRecruitInfo;

@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide a list of rewards for completed daily missions.<br>
+ * It allows players to view the items or currency they can receive from their {@code DailyMissionData}.
  * @author Mobius
  */
 public class ExOneDayReceiveRewardList extends ServerPacket
@@ -39,6 +41,11 @@ public class ExOneDayReceiveRewardList extends ServerPacket
 	final Player _player;
 	private final Collection<DailyMissionDataHolder> _rewards;
 	
+	/**
+	 * Creates a packet containing the daily rewards for a specific player.<br>
+	 * This method retrieves the reward data from {@code DailyMissionData}.
+	 * @param player The {@code Player} object whose rewards need to be fetched.
+	 */
 	public ExOneDayReceiveRewardList(Player player)
 	{
 		_player = player;

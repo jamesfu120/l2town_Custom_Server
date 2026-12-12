@@ -19,8 +19,7 @@ package instances.SSQElcadiasTent;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
-import org.l2jmobius.gameserver.managers.InstanceManager;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
@@ -30,7 +29,8 @@ import quests.Q10294_SevenSignsToTheMonasteryOfSilence.Q10294_SevenSignsToTheMon
 import quests.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal;
 
 /**
- * Elcadia's Tent instance zone.
+ * Defines the logic and behavior for the Elcadia's Tent instance zone.<br>
+ * This class handles the script execution for this specific instance area.
  * @author Adry_85
  */
 public class SSQElcadiasTent extends InstanceScript
@@ -39,42 +39,61 @@ public class SSQElcadiasTent extends InstanceScript
 	private static final int ELCADIA = 32784;
 	private static final int GRUFF_LOOKING_MAN = 32862;
 	
-	// Locations
+	// Location
 	private static final Location START_LOC = new Location(89797, -238081, -9632);
-	private static final Location EXIT_LOC = new Location(43347, -87923, -2820);
 	
 	// Misc
 	private static final int TEMPLATE_ID = 158;
 	
-	private SSQElcadiasTent()
+	/**
+	 * Initializes the {@code SSQElcadiasTent} instance script.<br>
+	 * This constructor sets up the required NPCs and talk IDs for the zone.
+	 */
+	public SSQElcadiasTent()
 	{
+		super(TEMPLATE_ID);
 		addFirstTalkId(GRUFF_LOOKING_MAN, ELCADIA);
 		addStartNpc(GRUFF_LOOKING_MAN, ELCADIA);
 		addTalkId(GRUFF_LOOKING_MAN, ELCADIA);
 	}
 	
+	/**
+	 * Shows the default dialog of the {@code Npc} when a {@code Player} talks to it.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks specific quest progress to determine if the player can enter the instance.<br>
+	 * If requirements are met, it triggers the instance entry for the correct template.<br>
+	 * Otherwise, it returns a default dialogue or finishes the instance.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param talker The {@code Player} initiating the conversation.
+	 * @return A {@code String} containing the dialogue text or null.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		if (npc.getId() == GRUFF_LOOKING_MAN)
 		{
-			final QuestState qs10292 = talker.getQuestState(Q10292_SevenSignsGirlOfDoubt.class.getSimpleName());
-			final QuestState qs10293 = talker.getQuestState(Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom.class.getSimpleName());
-			final QuestState qs10294 = talker.getQuestState(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName());
-			final QuestState qs10296 = talker.getQuestState(Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.class.getSimpleName());
-			if (((qs10292 != null) && (qs10292.getMemoState() > 1) && (qs10292.getMemoState() < 9)) //
-				|| ((qs10292 != null) && qs10292.isCompleted() && (qs10293 == null)) //
-				|| ((qs10293 != null) && qs10293.isStarted()) //
-				|| ((qs10293 != null) && qs10293.isCompleted() && (qs10294 == null)) //
-				|| ((qs10296 != null) && (qs10296.getMemoState() > 2) && (qs10296.getMemoState() < 4)))
+			final QuestState girlOfDoubt = talker.getQuestState(Q10292_SevenSignsGirlOfDoubt.class.getSimpleName());
+			final QuestState forbiddenBook = talker.getQuestState(Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom.class.getSimpleName());
+			final QuestState monastery = talker.getQuestState(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName());
+			final QuestState powerOfSeal = talker.getQuestState(Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.class.getSimpleName());
+			if (((girlOfDoubt != null) && (girlOfDoubt.getMemoState() > 1) && (girlOfDoubt.getMemoState() < 9)) //
+				|| ((girlOfDoubt != null) && girlOfDoubt.isCompleted() && (forbiddenBook == null)) //
+				|| ((forbiddenBook != null) && forbiddenBook.isStarted()) //
+				|| ((forbiddenBook != null) && forbiddenBook.isCompleted() && (monastery == null)) //
+				|| ((powerOfSeal != null) && (powerOfSeal.getMemoState() > 2) && (powerOfSeal.getMemoState() < 4)))
 			{
-				enterInstance(talker, TEMPLATE_ID);
+				enterInstance(talker, npc, TEMPLATE_ID);
 			}
 			else
 			{
@@ -83,26 +102,30 @@ public class SSQElcadiasTent extends InstanceScript
 		}
 		else
 		{
-			final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(talker);
-			world.removeAllowed(talker);
-			talker.setInstanceId(0);
-			talker.teleToLocation(EXIT_LOC);
+			finishInstance(talker, 0);
 		}
 		
 		return super.onTalk(npc, talker);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It teleports the player to the starting location.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
-		if (firstEntrance)
-		{
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, START_LOC, world.getInstanceId(), false);
+		player.teleToLocation(START_LOC, instance);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SSQElcadiasTent} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQElcadiasTent();

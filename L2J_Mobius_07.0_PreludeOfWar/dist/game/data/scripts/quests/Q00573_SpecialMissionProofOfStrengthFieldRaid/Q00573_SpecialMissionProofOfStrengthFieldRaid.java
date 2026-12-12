@@ -29,16 +29,16 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Special Mission: Proof of Strength (Field Raid) (573)
  * @URL https://l2wiki.com/Special_Mission:_Proof_of_Strength_(Field_Raid)
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00573_SpecialMissionProofOfStrengthFieldRaid extends Quest
 {
@@ -104,16 +104,26 @@ public class Q00573_SpecialMissionProofOfStrengthFieldRaid extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				addExpAndSp(player, 1946405580L, 1946400);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 260);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -148,7 +158,7 @@ public class Q00573_SpecialMissionProofOfStrengthFieldRaid extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

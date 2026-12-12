@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of data for the {@code HuntPass} system from XML files.<br>
+ * It provides a structured way to access configuration values defined in the game's data folders.
  * @author Serenitty
  */
 public class HuntPassData implements IXmlReader
@@ -44,11 +46,21 @@ public class HuntPassData implements IXmlReader
 	private int _rewardCount = 0;
 	private int _premiumRewardCount = 0;
 	
+	/**
+	 * Constructs a new {@code HuntPassData} object.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the data required for hunt passes.
+	 */
 	protected HuntPassData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the hunt pass data from the configuration files.<br>
+	 * This method checks if {@code HuntPassConfig.ENABLE_HUNT_PASS} is true.<br>
+	 * It populates the reward lists and logs the results to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -66,6 +78,13 @@ public class HuntPassData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate reward lists.<br>
+	 * This method reads item data from the XML file structure.<br>
+	 * It validates each item against the global {@code ItemData} registry.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} source used for logging and identification.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -93,8 +112,9 @@ public class HuntPassData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the list of standard rewards.
-	 * @return a {@link List} of {@link ItemHolder} objects representing the standard rewards
+	 * Retrieves the list of standard rewards.<br>
+	 * This method returns all items associated with the hunt pass.
+	 * @return a {@code List} of {@code ItemHolder} objects.
 	 */
 	public List<ItemHolder> getRewards()
 	{
@@ -102,8 +122,9 @@ public class HuntPassData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the total count of standard rewards.
-	 * @return an {@code int} representing the number of standard rewards
+	 * Retrieves the total number of rewards.<br>
+	 * This count represents all standard rewards associated with this {@code HuntPassData}.
+	 * @return The integer count of rewards.
 	 */
 	public int getRewardsCount()
 	{
@@ -111,8 +132,9 @@ public class HuntPassData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the list of premium rewards.
-	 * @return a {@link List} of {@link ItemHolder} objects representing the premium rewards
+	 * Retrieves the list of premium rewards.<br>
+	 * This method returns all items associated with the premium tier.
+	 * @return a {@code List} of {@code ItemHolder} objects.
 	 */
 	public List<ItemHolder> getPremiumRewards()
 	{
@@ -120,14 +142,20 @@ public class HuntPassData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the total count of premium rewards.
-	 * @return an {@code int} representing the number of premium rewards
+	 * Returns the total number of premium rewards.<br>
+	 * This count is retrieved from the internal {@code _premiumRewardCount} variable.
+	 * @return The number of premium rewards available.
 	 */
 	public int getPremiumRewardsCount()
 	{
 		return _premiumRewardCount;
 	}
 	
+	/**
+	 * Retrieves the global instance of {@code HuntPassData}.<br>
+	 * This method ensures that only one instance of the data is used throughout the application.
+	 * @return The singleton instance of {@code HuntPassData}.
+	 */
 	public static HuntPassData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

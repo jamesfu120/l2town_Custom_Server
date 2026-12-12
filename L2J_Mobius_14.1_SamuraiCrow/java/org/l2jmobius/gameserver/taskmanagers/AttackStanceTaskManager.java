@@ -1,25 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -29,8 +33,9 @@ import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.network.serverpackets.AutoAttackStop;
 
 /**
- * Attack stance task manager.
- * @author Luca Baldi
+ * Manages the background tasks related to creature attack stances.<br>
+ * This class handles the logic for updating and maintaining {@code Creature} states during combat.
+ * @author Luca Baldi, Mobius
  */
 public class AttackStanceTaskManager implements Runnable
 {
@@ -39,8 +44,13 @@ public class AttackStanceTaskManager implements Runnable
 	public static final long COMBAT_TIME = 15000;
 	
 	private static final Map<Creature, Long> CREATURE_ATTACK_STANCES = new ConcurrentHashMap<>();
-	private static boolean _working = false;
+	private static final AtomicBoolean WORKING = new AtomicBoolean();
 	
+	/**
+	 * Initializes the {@code AttackStanceTaskManager}.<br>
+	 * This constructor schedules a recurring task to manage creature attack stances.<br>
+	 * It sets up the manager to run every {@code 1000} milliseconds.
+	 */
 	protected AttackStanceTaskManager()
 	{
 		ThreadPool.schedulePriorityTaskAtFixedRate(this, 0, 1000);
@@ -49,29 +59,27 @@ public class AttackStanceTaskManager implements Runnable
 	@Override
 	public void run()
 	{
-		if (_working)
+		if (!WORKING.compareAndSet(false, true))
 		{
 			return;
 		}
 		
-		_working = true;
-		
-		if (!CREATURE_ATTACK_STANCES.isEmpty())
+		try
 		{
-			try
+			if (!CREATURE_ATTACK_STANCES.isEmpty())
 			{
-				final long currentTime = System.currentTimeMillis();
-				final Iterator<Entry<Creature, Long>> iterator = CREATURE_ATTACK_STANCES.entrySet().iterator();
-				Entry<Creature, Long> entry;
-				Creature creature;
-				
-				while (iterator.hasNext())
+				try
 				{
-					entry = iterator.next();
-					if ((currentTime - entry.getValue()) > COMBAT_TIME)
+					final long currentTime = System.currentTimeMillis();
+					final Iterator<Creature> iterator = CREATURE_ATTACK_STANCES.keySet().iterator();
+					Creature creature;
+					Long time;
+					
+					while (iterator.hasNext())
 					{
-						creature = entry.getKey();
-						if (creature != null)
+						creature = iterator.next();
+						time = CREATURE_ATTACK_STANCES.get(creature);
+						if ((time != null) && ((currentTime - time.longValue()) > COMBAT_TIME))
 						{
 							creature.broadcastPacket(new AutoAttackStop(creature.getObjectId()));
 							creature.getAI().setAutoAttacking(false);
@@ -86,25 +94,29 @@ public class AttackStanceTaskManager implements Runnable
 								
 								creature.getServitors().values().forEach(s -> s.broadcastPacket(new AutoAttackStop(s.getObjectId())));
 							}
+							
+							iterator.remove();
 						}
-						
-						iterator.remove();
 					}
 				}
-			}
-			catch (Exception e)
-			{
-				// Unless caught here, players remain in attack positions.
-				LOGGER.log(Level.WARNING, "Error in AttackStanceTaskManager: " + e.getMessage(), e);
+				catch (Exception e)
+				{
+					// Unless caught here, players remain in attack positions.
+					LOGGER.log(Level.WARNING, "Error in AttackStanceTaskManager: " + e.getMessage(), e);
+				}
 			}
 		}
-		
-		_working = false;
+		finally
+		{
+			WORKING.set(false);
+		}
 	}
 	
 	/**
-	 * Adds the attack stance task.
-	 * @param creature the actor
+	 * Registers a {@code Creature} to be tracked for its attack stance.<br>
+	 * This method updates the timestamp in the internal tracking map.<br>
+	 * If the provided {@code creature} is {@code null}, no action is taken.
+	 * @param creature The {@code Creature} to add to the task manager.
 	 */
 	public void addAttackStanceTask(Creature creature)
 	{
@@ -117,8 +129,10 @@ public class AttackStanceTaskManager implements Runnable
 	}
 	
 	/**
-	 * Removes the attack stance task.
-	 * @param creature the actor
+	 * Removes the attack stance task for a specific {@code Creature}.<br>
+	 * This method handles both regular creatures and summons.<br>
+	 * If the creature is a summon, it removes the task for the owner instead.
+	 * @param creature The {@code Creature} to remove from the task manager.
 	 */
 	public void removeAttackStanceTask(Creature creature)
 	{
@@ -135,9 +149,11 @@ public class AttackStanceTaskManager implements Runnable
 	}
 	
 	/**
-	 * Checks for attack stance task.
-	 * @param creature the actor
-	 * @return {@code true} if the character has an attack stance task, {@code false} otherwise
+	 * Checks if a specific creature has an active attack stance task.<br>
+	 * This method handles {@code Summon} objects by checking their owner instead.<br>
+	 * It returns {@code false} if the provided {@code Creature} is {@code null}.
+	 * @param creature The {@code Creature} to check.
+	 * @return {@code true} if the task exists, otherwise {@code false}.
 	 */
 	public boolean hasAttackStanceTask(Creature creature)
 	{
@@ -156,8 +172,10 @@ public class AttackStanceTaskManager implements Runnable
 	}
 	
 	/**
-	 * Gets the single instance of AttackStanceTaskManager.
-	 * @return single instance of AttackStanceTaskManager
+	 * Gets the singleton instance of the {@code AttackStanceTaskManager}.<br>
+	 * This method provides a global access point to the manager.<br>
+	 * Use this instead of creating a new object.
+	 * @return The single instance of {@code AttackStanceTaskManager}.
 	 */
 	public static AttackStanceTaskManager getInstance()
 	{

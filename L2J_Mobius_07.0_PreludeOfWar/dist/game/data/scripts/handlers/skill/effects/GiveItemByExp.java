@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for granting an {@code Item} to a player based on experience changes.<br>
+ * It listens for {@code OnPlayableExpChanged} events to trigger item rewards.
  * @author Mobius
  */
 public class GiveItemByExp extends AbstractEffect
@@ -45,12 +47,26 @@ public class GiveItemByExp extends AbstractEffect
 	private final long _exp;
 	private final int _itemId;
 	
+	/**
+	 * Initializes a new effect that grants an item based on experience gained.<br>
+	 * This constructor extracts the required values from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the {@code exp} and {@code itemId} values.
+	 */
 	public GiveItemByExp(StatSet params)
 	{
 		_exp = params.getLong("exp", 0);
 		_itemId = params.getInt("itemId", 0);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if the {@code effected} creature is a {@code Player}.<br>
+	 * If it is, it adds an experience change listener to them.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with this effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -60,6 +76,14 @@ public class GiveItemByExp extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It cleans up data for the {@code effected} creature.<br>
+	 * It removes specific listeners if the target is a {@code Player}.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -70,6 +94,13 @@ public class GiveItemByExp extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the logic for awarding an item when a {@code Playable} gains experience.<br>
+	 * It tracks accumulated experience for each player.<br>
+	 * If the total reaches the required amount, the player receives one item.
+	 * @param playable The entity receiving the experience.
+	 * @param exp The amount of experience gained.
+	 */
 	private void onExperienceReceived(Playable playable, long exp)
 	{
 		if (exp < 1)

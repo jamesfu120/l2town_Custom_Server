@@ -30,12 +30,14 @@
 		<!-- Changes the appearance of the entire armor to that of Freya's. Used with upper or full-body armor. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="handler" val="Appearance" />
 		<skills>
 			<skill id="28346" level="1" /> <!-- Appearance Stone: Freya's Outfit -->
@@ -45,12 +47,14 @@
 		<!-- An appearance stone that gives a shield/ sigil Freya's Ice Flower Shield appearance. -->
 		<set name="icon" val="Icon.shape_shifting_shield_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
 		<set name="handler" val="Appearance" />
 		<skills>
 			<skill id="28347" level="1" /> <!-- Appearance Stone: Freya's Ice Flower -->

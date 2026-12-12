@@ -16,41 +16,32 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
+import java.util.Collection;
+
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Populates the Siege Defender List in the SiegeInfo Window<br>
- * <br>
- * c = 0xcb<br>
- * d = CastleID<br>
- * d = unknown (0)<br>
- * d = unknown (1)<br>
- * d = unknown (0)<br>
- * d = Number of Defending Clans?<br>
- * d = Number of Defending Clans<br>
- * { //repeats<br>
- * d = ClanID<br>
- * S = ClanName<br>
- * S = ClanLeaderName<br>
- * d = ClanCrestID<br>
- * d = signed time (seconds)<br>
- * d = Type -> Owner = 0x01 || Waiting = 0x02 || Accepted = 0x03<br>
- * d = AllyID<br>
- * S = AllyName<br>
- * S = AllyLeaderName<br>
- * d = AllyCrestID<br>
+ * This packet populates the defender list within the {@code SiegeInfo} window.<br>
+ * It contains details about defending clans, including their names, leaders, and status.
  * @author KenM
  */
 public class SiegeDefenderList extends ServerPacket
 {
 	private final Castle _castle;
 	
+	/**
+	 * Creates a new {@code SiegeDefenderList} for a specific castle.<br>
+	 * This constructor populates the list of defending clans.<br>
+	 * It includes the owner and all confirmed or waiting defenders.
+	 * @param castle The {@code Castle} object used to retrieve siege data.
+	 */
 	public SiegeDefenderList(Castle castle)
 	{
 		_castle = castle;
@@ -64,7 +55,9 @@ public class SiegeDefenderList extends ServerPacket
 		buffer.writeInt(0); // 0
 		buffer.writeInt(1); // 1
 		buffer.writeInt(0); // 0
-		final int size = _castle.getSiege().getDefenderClans().size() + _castle.getSiege().getDefenderWaitingClans().size();
+		final Siege siege = _castle.getSiege();
+		final Collection<SiegeClan> defenderClans = siege.getDefenderClans();
+		final int size = defenderClans.size() + siege.getDefenderWaitingClans().size();
 		if (size > 0)
 		{
 			Clan clan;
@@ -72,7 +65,7 @@ public class SiegeDefenderList extends ServerPacket
 			buffer.writeInt(size);
 			
 			// Listing the Lord and the approved clans.
-			for (SiegeClan siegeclan : _castle.getSiege().getDefenderClans())
+			for (SiegeClan siegeclan : defenderClans)
 			{
 				clan = ClanTable.getInstance().getClan(siegeclan.getClanId());
 				if (clan == null)
@@ -115,7 +108,7 @@ public class SiegeDefenderList extends ServerPacket
 				buffer.writeInt(clan.getAllyCrestId());
 			}
 			
-			for (SiegeClan siegeclan : _castle.getSiege().getDefenderWaitingClans())
+			for (SiegeClan siegeclan : siege.getDefenderWaitingClans())
 			{
 				clan = ClanTable.getInstance().getClan(siegeclan.getClanId());
 				buffer.writeInt(clan.getId());

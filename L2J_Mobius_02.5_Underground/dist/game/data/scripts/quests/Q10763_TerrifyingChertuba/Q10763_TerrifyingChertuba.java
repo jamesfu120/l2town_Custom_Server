@@ -74,6 +74,11 @@ public class Q10763_TerrifyingChertuba extends Quest
 			}
 			case "33966-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

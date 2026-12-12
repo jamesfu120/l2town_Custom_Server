@@ -22,25 +22,49 @@ package org.l2jmobius.gameserver.entity.actor.stat;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 
+/**
+ * Represents the statistics for an {@code Npc} entity.<br>
+ * This class handles specific attributes and data related to non-player characters.
+ */
 public class NpcStat extends CreatureStat
 {
+	/**
+	 * Creates a new {@code NpcStat} instance for a specific NPC.<br>
+	 * This constructor initializes the statistics based on the provided character.
+	 * @param activeChar The {@code Npc} object to associate with these stats.
+	 */
 	public NpcStat(Npc activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the current level of the NPC.<br>
+	 * This value is fetched from the active character's template.
+	 * @return The level as a {@code byte}.
+	 */
 	@Override
 	public byte getLevel()
 	{
 		return getActiveChar().getTemplate().getLevel();
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this stat.<br>
+	 * This method returns the active character cast as an {@code Npc}.
+	 * @return The current {@code Npc} object.
+	 */
 	@Override
 	public Npc getActiveChar()
 	{
 		return super.getActiveChar().asNpc();
 	}
 	
+	/**
+	 * Retrieves the physical attack angle for the NPC.<br>
+	 * This value is taken from the base template of the active character.
+	 * @return The physical attack angle as an {@code int}.
+	 */
 	@Override
 	public int getPhysicalAttackAngle()
 	{

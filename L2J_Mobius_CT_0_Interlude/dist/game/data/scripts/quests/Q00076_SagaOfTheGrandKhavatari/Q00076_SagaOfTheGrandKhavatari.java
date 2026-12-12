@@ -19,6 +19,7 @@ package quests.Q00076_SagaOfTheGrandKhavatari;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Grand Khavatari (76)
  * @author Emperorc
  */
 public class Q00076_SagaOfTheGrandKhavatari extends AbstractSagaQuest

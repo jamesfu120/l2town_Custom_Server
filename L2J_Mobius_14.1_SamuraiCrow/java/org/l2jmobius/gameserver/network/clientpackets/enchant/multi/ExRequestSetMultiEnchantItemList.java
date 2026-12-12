@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.multi.ExResultSetM
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to set a list of items for multi-enchanting.<br>
+ * This packet allows the server to process multiple items simultaneously during the enchantment process.
  * @author Index
  */
 public class ExRequestSetMultiEnchantItemList extends ClientPacket

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to set a specific pledge crest preset.<br>
+ * This packet allows players to apply saved visual configurations to their crests.
  * @author Serenitty
  */
 public class RequestSetPledgeCrestPreset extends ClientPacket

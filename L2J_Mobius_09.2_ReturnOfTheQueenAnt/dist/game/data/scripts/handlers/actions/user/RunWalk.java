@@ -25,11 +25,22 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
 
 /**
- * Run/Walk player action handler.
+ * Handles the logic for a player's run and walk actions.<br>
+ * This {@code RunWalk} class manages movement states for the user.
  * @author Mobius
  */
 public class RunWalk implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for toggling between running and walking.<br>
+	 * It checks the current movement state of the {@code Player}.<br>
+	 * The player will switch to walking if they are currently running.<br>
+	 * Otherwise, the player will switch to running.
+	 * @param player The {@code Player} performing the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed Whether the {@code Ctrl} key is pressed.
+	 * @param shiftPressed Whether the {@code Shift} key is pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

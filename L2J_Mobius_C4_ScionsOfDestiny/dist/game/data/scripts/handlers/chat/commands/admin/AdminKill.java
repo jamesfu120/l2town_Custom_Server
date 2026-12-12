@@ -31,9 +31,9 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * This class handles following admin commands: - kill = kills target Creature - kill_monster = kills target non-player - kill <radius> = If radius is specified, then ALL players only in that radius will be killed. - kill_monster <radius> = If radius is specified, then ALL non-players only in that
- * radius will be killed.
- * @version $Revision: 1.2.4.5 $ $Date: 2007/07/31 10:06:06 $
+ * This class handles administrative commands for killing entities.<br>
+ * It supports the {@code kill} and {@code kill_monster} commands to target specific creatures or non-players.<br>
+ * If a radius is provided, it kills all relevant entities within that specified range.
  */
 public class AdminKill implements IAdminCommandHandler
 {
@@ -43,6 +43,13 @@ public class AdminKill implements IAdminCommandHandler
 		"admin_kill_monster"
 	};
 	
+	/**
+	 * Processes the admin kill command.<br>
+	 * This method handles killing specific targets or entities within a radius.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -125,6 +132,13 @@ public class AdminKill implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Kills a specific {@code Creature} target.<br>
+	 * This method handles special logic for players, champions, and invincible entities.<br>
+	 * It ensures the target is reduced to zero health based on its type.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @param target The {@code Creature} to be killed.
+	 */
 	private void kill(Player activeChar, Creature target)
 	{
 		if (target.isPlayer())
@@ -157,6 +171,11 @@ public class AdminKill implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns the internal {@code ADMIN_COMMANDS} array.
+	 * @return an array of {@code String} containing all supported command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

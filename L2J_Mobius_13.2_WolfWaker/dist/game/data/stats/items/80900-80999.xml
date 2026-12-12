@@ -124,6 +124,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39542" level="1" /> <!-- Fioren's Crystal Prison's Time Stone -->
 		</skills>
@@ -141,6 +142,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39543" level="1" /> <!-- Jamoa's Camp's Time Stone -->
 		</skills>
@@ -157,6 +159,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39544" level="1" /> <!-- PA Summoning Stick -->
 		</skills>
@@ -235,6 +238,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48202" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Warrior's Circlet -->
 		</capsuled_items>
@@ -253,6 +257,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48205" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Wizard's Circlet -->
 		</capsuled_items>
@@ -271,6 +276,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48208" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Knight's Circlet -->
 		</capsuled_items>
@@ -288,6 +294,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80915" name="Red Libra Request - Breka's Stronghold" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters in Breka's Stronghold. Double-click to accept. Can only be used once a day. -->
@@ -299,6 +306,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80916" name="Red Libra Request - Isle of Prayer" type="EtcItem">
 		<!-- A request from the Red Libra Guild calling on you to defeat powerful monsters on the Isle of Prayer. Double-click to accept. Can only be used once a day. -->
@@ -310,6 +318,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80917" name="Red Libra Request - Ivory Tower Crater" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Ivory Tower Crater. -->
@@ -320,6 +329,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80918" name="Red Libra Request - Breka's Stronghold" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Breka's Stronghold. -->
@@ -330,6 +340,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80919" name="Red Libra Request - Isle of Prayer" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Isle of Prayer. -->
@@ -340,6 +351,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80920" name="Emperor's Vitality Tonic" additionalName="Event" type="EtcItem">
 		<!-- Contains the strength of the emperor. Recovers 1 of the 4 Vitality bars. Cannot be used in the Olympiad. -->
@@ -353,6 +365,7 @@
 		<set name="reuse_delay" val="60000" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -379,6 +392,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39549" level="1" /> <!-- Caring Rok's Icy Candy -->
 		</skills>
@@ -393,6 +407,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39550" level="1" /> <!-- Caring Rok's Candy Full of Passion -->
 		</skills>
@@ -407,6 +422,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -425,6 +441,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39553" level="1" /> <!-- Potion of Protection - Confusion -->
 		</skills>
@@ -437,6 +454,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39555" level="1" /> <!-- Potion of Protection - Infection -->
 		</skills>
@@ -518,6 +536,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80936" min="1" max="1" chance="8.33" /> <!-- Greater Agathion Charm: Virgo -->
 			<item id="80937" min="1" max="1" chance="8.33" /> <!-- Greater Agathion Charm: Capricorn -->
@@ -543,6 +562,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35551" level="1" /> <!-- Greater Zodiac Agathion's Book of Growth -->
 		</skills>
@@ -611,17 +631,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35045" level="1" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Virgo -->
-			<skill id="35045" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Virgo -->
+			<skill id="35045" level="12" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Virgo -->
+			<skill id="35045" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Virgo -->
 			<skill id="28130" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Virgo -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -638,17 +658,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35046" level="1" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Capricorn -->
-			<skill id="35046" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Capricorn -->
+			<skill id="35046" level="12" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
+			<skill id="35046" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Capricorn -->
 			<skill id="28131" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Capricorn -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -665,17 +685,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35047" level="1" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Libra -->
-			<skill id="35047" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Libra -->
+			<skill id="35047" level="12" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Libra -->
+			<skill id="35047" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Libra -->
 			<skill id="28132" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Libra -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -692,17 +712,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35048" level="1" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Aries -->
-			<skill id="35048" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Aries -->
+			<skill id="35048" level="12" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Aries -->
+			<skill id="35048" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Aries -->
 			<skill id="28133" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Aries -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -719,17 +739,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35049" level="1" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Taurus -->
-			<skill id="35049" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Taurus -->
+			<skill id="35049" level="12" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Taurus -->
+			<skill id="35049" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Taurus -->
 			<skill id="28134" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Taurus -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -746,17 +766,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35050" level="1" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Leo -->
-			<skill id="35050" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Leo -->
+			<skill id="35050" level="12" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Leo -->
+			<skill id="35050" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Leo -->
 			<skill id="28135" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Leo -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -773,17 +793,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35051" level="1" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Gemini -->
-			<skill id="35051" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Gemini -->
+			<skill id="35051" level="12" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Gemini -->
+			<skill id="35051" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Gemini -->
 			<skill id="28136" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Gemini -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -800,17 +820,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35052" level="1" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Scorpio -->
-			<skill id="35052" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Scorpio -->
+			<skill id="35052" level="12" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
+			<skill id="35052" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Scorpio -->
 			<skill id="28137" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Scorpio -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -827,17 +847,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35053" level="1" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Aquarius -->
-			<skill id="35053" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Aquarius -->
+			<skill id="35053" level="12" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
+			<skill id="35053" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Aquarius -->
 			<skill id="28138" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Aquarius -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -854,17 +874,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35054" level="1" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Pisces -->
-			<skill id="35054" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Pisces -->
+			<skill id="35054" level="12" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Pisces -->
+			<skill id="35054" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Pisces -->
 			<skill id="28139" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Pisces -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -881,17 +901,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35055" level="1" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Sagittarius -->
-			<skill id="35055" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Sagittarius -->
+			<skill id="35055" level="12" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
+			<skill id="35055" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Sagittarius -->
 			<skill id="28140" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Sagittarius -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -908,17 +928,17 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
-			<skill id="35056" level="1" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="7" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Agathion Cancer -->
-			<skill id="35056" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Agathion Cancer -->
+			<skill id="35056" level="12" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="13" type="ON_ENCHANT" type_value="1" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="14" type="ON_ENCHANT" type_value="2" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="15" type="ON_ENCHANT" type_value="3" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="16" type="ON_ENCHANT" type_value="4" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="17" type="ON_ENCHANT" type_value="5" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="18" type="ON_ENCHANT" type_value="6" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="19" type="ON_ENCHANT" type_value="7" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="20" type="ON_ENCHANT" type_value="8" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="21" type="ON_ENCHANT" type_value="9" /> <!-- Secondary Skill: Greater Agathion Cancer -->
+			<skill id="35056" level="22" type="ON_ENCHANT" type_value="10" /> <!-- Secondary Skill: Greater Agathion Cancer -->
 			<skill id="28141" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Cancer -->
 			<skill id="28064" level="1" type="ON_UNEQUIP" /> <!-- Release Seal -->
 		</skills>
@@ -1054,6 +1074,7 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="8864" level="8" /> <!-- Heavenly Talisman -->
+			<skill id="36277" level="1" /> <!-- Heavenly Talisman: Enchant Effect -->
 			<skill id="36277" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Heavenly Talisman: Enchant Effect -->
 			<skill id="36277" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Heavenly Talisman: Enchant Effect -->
 			<skill id="36277" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Heavenly Talisman: Enchant Effect -->
@@ -1077,6 +1098,7 @@
 		<set name="weight" val="100" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="80957" min="1" max="1" chance="100" /> <!-- Heavenly Talisman -->
 		</capsuled_items>
@@ -1094,6 +1116,7 @@
 		<set name="enchant_enabled" val="true" />
 		<skills>
 			<skill id="13569" level="4" /> <!-- Epic Talisman -->
+			<skill id="36315" level="1" /> <!-- Epic Talisman: Enchant Effect -->
 			<skill id="36315" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Epic Talisman: Enchant Effect -->
 			<skill id="36315" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Epic Talisman: Enchant Effect -->
 			<skill id="36315" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Epic Talisman: Enchant Effect -->
@@ -1119,6 +1142,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39562" level="1" /> <!-- Pantheon's Museum's Time Stone -->
 		</skills>
@@ -1199,6 +1223,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39564" level="1" /> <!-- Scroll of Aden Green Squad -->
 		</skills>
@@ -1209,6 +1234,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80969" name="Master Engineer's Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain 1 of the following items: Forgotten Spellbook Chapter 1, Rune Stone, Superior Giant's Codex - Chapter 1, Superior Giant's Codex Manuscript, My Teleport Scroll. -->
@@ -1221,6 +1247,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80970" name="Spellbook: Dignity of the Exalted" additionalName="Lv. 6" type="EtcItem">
 		<!-- Required for learning Dignity of the Exalted Lv. 6. Only for the main class. -->
@@ -1233,6 +1260,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -1489,6 +1517,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39565" level="1" /> <!-- Fioren's Crystal Prison's Time Stone -->
 		</skills>
@@ -1502,6 +1531,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39566" level="1" /> <!-- Jamoa's Camp's Time Stone -->
 		</skills>
@@ -1515,6 +1545,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39567" level="1" /> <!-- Pantheon's Museum's Time Stone -->
 		</skills>
@@ -1529,6 +1560,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39568" level="1" /> <!-- My Teleport Book Lv. 2 -->
 		</skills>

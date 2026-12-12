@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExHomunculusPoi
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * This packet is sent by the client to request an experience enchantment for a homunculus.<br>
+ * It triggers the server to process the enchantment logic and return the result to the player.
  * @author Mobius
  */
 public class RequestExHomunculusEnchantExp extends ClientPacket
@@ -52,15 +54,17 @@ public class RequestExHomunculusEnchantExp extends ClientPacket
 			return;
 		}
 		
-		if ((player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0) == 0) || (player.getHomunculusList().get(_slot).getExp() >= player.getHomunculusList().get(_slot).getTemplate().getExpToLevel6()))
+		final int upgradePoints = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0);
+		final Homunculus homunculusAtSlot = player.getHomunculusList().get(_slot);
+		if ((upgradePoints == 0) || (homunculusAtSlot != null && homunculusAtSlot.getExp() >= homunculusAtSlot.getTemplate().getExpToLevel6()))
 		{
 			player.sendPacket(new ExHomunculusEnchantEXPResult(false, false));
 		}
 		else
 		{
-			final int points = player.getVariables().getInt(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, 0) - 1;
+			final int points = upgradePoints - 1;
 			player.getVariables().set(PlayerVariables.HOMUNCULUS_UPGRADE_POINTS, points);
-			final Homunculus homunculus = player.getHomunculusList().get(_slot);
+			final Homunculus homunculus = homunculusAtSlot;
 			if (homunculus == null)
 			{
 				player.sendPacket(new ExHomunculusEnchantEXPResult(false, false));
@@ -129,13 +133,14 @@ public class RequestExHomunculusEnchantExp extends ClientPacket
 				}
 				case 5:
 				{
-					if ((homunculus.getTemplate().getExpToLevel6() - homunculus.getExp()) < EXP_PER_POINT)
+					final int expToLevel = homunculus.getTemplate().getExpToLevel6();
+					if ((expToLevel - homunculus.getExp()) < EXP_PER_POINT)
 					{
-						homunculus.setExp(homunculus.getExp() + (homunculus.getTemplate().getExpToLevel6() - homunculus.getExp()));
+						homunculus.setExp(homunculus.getExp() + (expToLevel - homunculus.getExp()));
 						player.sendPacket(new ExHomunculusPointInfo(player));
 					}
 					
-					if (homunculus.getExp() >= homunculus.getTemplate().getExpToLevel6())
+					if (homunculus.getExp() >= expToLevel)
 					{
 						return;
 					}

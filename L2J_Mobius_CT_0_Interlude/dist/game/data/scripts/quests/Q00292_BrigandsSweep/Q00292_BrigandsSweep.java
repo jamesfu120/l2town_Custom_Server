@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Brigands Sweep (292)
+ */
 public class Q00292_BrigandsSweep extends Quest
 {
 	// NPCs
@@ -68,11 +71,11 @@ public class Q00292_BrigandsSweep extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30532-03.htm"))
+		if (event.equals("30532-03.htm") && st.isCreated() && (player.getRace() == Race.DWARF) && (player.getLevel() >= 5))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30532-06.htm"))
+		else if (event.equals("30532-06.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

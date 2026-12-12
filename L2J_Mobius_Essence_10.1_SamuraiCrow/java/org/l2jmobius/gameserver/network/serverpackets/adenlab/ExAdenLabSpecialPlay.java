@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the special play mechanics within the Aden Lab.<br>
+ * It communicates specific game state updates to the client regarding these activities.
  * @author SaltyMike
  */
 public class ExAdenLabSpecialPlay extends ServerPacket
@@ -38,6 +40,15 @@ public class ExAdenLabSpecialPlay extends ServerPacket
 	private final byte _result;
 	private final Map<Integer, Integer> _drawnOptionGrades;
 	
+	/**
+	 * Creates a new {@code ExAdenLabSpecialPlay} packet.<br>
+	 * This packet handles the results of a special play action in the Aden Lab.<br>
+	 * It stores the boss details and the options drawn during the process.
+	 * @param bossID The unique identifier for the boss involved.
+	 * @param pageIndex The current page index of the selection.
+	 * @param result The outcome of the special play action.
+	 * @param drawnOptionGrades A map containing the grades of the options drawn.
+	 */
 	public ExAdenLabSpecialPlay(int bossID, int pageIndex, byte result, Map<Integer, Integer> drawnOptionGrades)
 	{
 		_bossId = bossID;

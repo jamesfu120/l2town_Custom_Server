@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the client regarding the {@code ExSteadyOneBox} achievement.<br>
+ * It synchronizes the current progress and status of this specific achievement for the player.
  * @author Serenitty
  */
 public class ExSteadyOneBoxUpdate extends ServerPacket
@@ -36,6 +38,12 @@ public class ExSteadyOneBoxUpdate extends ServerPacket
 	private final AchievementBoxHolder _achievementBox;
 	private final int _slotId;
 	
+	/**
+	 * Updates the achievement box for a specific player.<br>
+	 * This packet sends information about a single slot to the client.
+	 * @param player The {@code Player} who owns the achievement box.
+	 * @param slotId The unique identifier for the slot being updated.
+	 */
 	public ExSteadyOneBoxUpdate(Player player, int slotId)
 	{
 		_achievementBox = player.getAchievementBox();

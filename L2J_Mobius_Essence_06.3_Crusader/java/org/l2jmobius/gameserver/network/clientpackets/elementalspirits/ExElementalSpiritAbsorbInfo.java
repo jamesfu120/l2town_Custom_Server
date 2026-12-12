@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritAbsorbInfo;
 
 /**
+ * This packet handles the information sent to the client regarding an elemental spirit absorption.<br>
+ * It allows the client to display relevant details when a player interacts with these entities.
  * @author JoeAlisson
  */
 public class ExElementalSpiritAbsorbInfo extends ClientPacket

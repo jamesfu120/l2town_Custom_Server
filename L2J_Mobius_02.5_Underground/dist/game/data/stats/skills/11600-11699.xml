@@ -88,7 +88,7 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -214,7 +214,7 @@
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -347,7 +347,7 @@
 		<effectPoint>696</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -425,11 +425,17 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<mpConsume>
-			<value level="1">252</value>
-			<value level="2">278</value>
-			<value level="3">306</value>
-			<value level="4">332</value>
+			<value level="1">202</value>
+			<value level="2">222</value>
+			<value level="3">245</value>
+			<value level="4">266</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">50</value>
+			<value level="2">56</value>
+			<value level="3">61</value>
+			<value level="4">66</value>
+		</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<effects>
 			<effect name="LimitHp">
@@ -485,14 +491,23 @@
 			<value level="7">102</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">252</value>
-			<value level="2">278</value>
-			<value level="3">306</value>
-			<value level="4">332</value>
-			<value level="5">358</value>
-			<value level="6">385</value>
-			<value level="7">412</value>
+			<value level="1">202</value>
+			<value level="2">222</value>
+			<value level="3">245</value>
+			<value level="4">266</value>
+			<value level="5">287</value>
+			<value level="6">309</value>
+			<value level="7">330</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">50</value>
+			<value level="2">56</value>
+			<value level="3">61</value>
+			<value level="4">66</value>
+			<value level="5">71</value>
+			<value level="6">76</value>
+			<value level="7">82</value>
+		</mpInitialConsume>
 		<reuseDelay>120000</reuseDelay>
 		<conditions>
 			<condition name="OpTargetPc" />
@@ -804,7 +819,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -930,7 +946,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1067,7 +1084,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1204,7 +1222,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -1330,7 +1349,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1467,7 +1487,8 @@
 		<hitTime>700</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="DispelBySlotProbability">
@@ -1597,11 +1618,17 @@
 		<hitTime>3000</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<mpConsume>
-			<value level="1">319</value>
-			<value level="2">427</value>
-			<value level="3">534</value>
-			<value level="4">640</value>
+			<value level="1">256</value>
+			<value level="2">342</value>
+			<value level="3">427</value>
+			<value level="4">513</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">63</value>
+			<value level="2">85</value>
+			<value level="3">107</value>
+			<value level="4">127</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="Heal">
@@ -1702,11 +1729,17 @@
 		<hitTime>3000</hitTime>
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<mpConsume>
-			<value level="1">319</value>
-			<value level="2">427</value>
-			<value level="3">534</value>
-			<value level="4">640</value>
+			<value level="1">256</value>
+			<value level="2">342</value>
+			<value level="3">427</value>
+			<value level="4">513</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">63</value>
+			<value level="2">85</value>
+			<value level="3">107</value>
+			<value level="4">127</value>
+		</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1795,7 +1828,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>181</mpConsume>
+		<mpConsume>145</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -1872,7 +1906,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>181</mpConsume>
+		<mpConsume>145</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyParty">
@@ -1950,7 +1985,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>181</mpConsume>
+		<mpConsume>145</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyPledge" />
@@ -2025,7 +2061,8 @@
 		<hitTime>1000</hitTime>
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>181</mpConsume>
+		<mpConsume>145</mpConsume>
+		<mpInitialConsume>36</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
 			<condition name="TargetMyPledge" />
@@ -2068,7 +2105,16 @@
 		<coolTime>300</coolTime>
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
-		<mpConsume>140</mpConsume>
+		<mpConsume>
+			<value level="1">112</value>
+			<value level="2">140</value>
+			<value level="3">140</value>
+		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">28</value>
+			<value level="2">0</value>
+			<value level="3">0</value>
+		</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">

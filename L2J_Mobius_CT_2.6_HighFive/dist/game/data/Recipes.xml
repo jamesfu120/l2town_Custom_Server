@@ -10500,7 +10500,7 @@
 		<productionRare id="16253" count="1" rarity="4" />
 		<statUse name="MP" value="252" />
 	</item>
-	<item id="971" recipeId="15809" name="mk_sealed_vesper_ring" craftLevel="9" type="dwarven" successRate="70">
+	<item id="971" recipeId="15809" name="mk_sealed_vesper_ring" craftLevel="10" type="dwarven" successRate="70">
 		<ingredient id="15809" count="1" />
 		<ingredient id="15769" count="19" />
 		<ingredient id="4048" count="1" />
@@ -10514,7 +10514,7 @@
 		<productionRare id="16357" count="1" rarity="4" />
 		<statUse name="MP" value="252" />
 	</item>
-	<item id="972" recipeId="15810" name="mk_sealed_vesper_earring" craftLevel="9" type="dwarven" successRate="70">
+	<item id="972" recipeId="15810" name="mk_sealed_vesper_earring" craftLevel="10" type="dwarven" successRate="70">
 		<ingredient id="15810" count="1" />
 		<ingredient id="15770" count="19" />
 		<ingredient id="5552" count="1" />
@@ -10528,7 +10528,7 @@
 		<productionRare id="16358" count="1" rarity="4" />
 		<statUse name="MP" value="252" />
 	</item>
-	<item id="973" recipeId="15811" name="mk_sealed_vesper_necklace" craftLevel="9" type="dwarven" successRate="70">
+	<item id="973" recipeId="15811" name="mk_sealed_vesper_necklace" craftLevel="10" type="dwarven" successRate="70">
 		<ingredient id="15811" count="1" />
 		<ingredient id="15771" count="19" />
 		<ingredient id="5552" count="1" />
@@ -10760,7 +10760,7 @@
 		<ingredient id="16110" count="1" />
 		<ingredient id="16122" count="10" />
 		<ingredient id="1462" count="10" />
-		<production id="16098" count="1" />
+		<production id="14965" count="1" />
 		<statUse name="MP" value="168" />
 	</item>
 	<item id="989" recipeId="16111" name="mk_oldgold_skeleton_circlet" craftLevel="6" type="common" successRate="10">

@@ -25,7 +25,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
@@ -46,6 +45,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangeClientEffectInfo;
 
 /**
+ * This class handles the logic for chaotic boss events within the game.<br>
+ * It manages specific behaviors and mechanics for these unique encounters.
  * @URL https://l2central.info/essence/articles/23.html?lang=en
  * @URL https://l2central.info/essence/updates/2882.html?lang=en#19010
  * @author NasSeKa, Mobius
@@ -92,6 +93,11 @@ public final class ChaoticBosses extends Script
 	private static final Location SPAWN_LOCATION = new Location(191512, 21855, -3680);
 	private static ExChangeClientEffectInfo _zoneEffect = ExChangeClientEffectInfo.SEAL_OF_SHILLEN_DEFAULT;
 	
+	/**
+	 * Initializes the {@code ChaoticBosses} script.<br>
+	 * Registers raid boss IDs and schedules a daily spawn task.<br>
+	 * The task runs every 24 hours starting at 20:00.
+	 */
 	private ChaoticBosses()
 	{
 		addKillId(RAID_BOSSES);
@@ -103,7 +109,7 @@ public final class ChaoticBosses extends Script
 		final long startDelay = nextReset.getTimeInMillis() - System.currentTimeMillis();
 		
 		// Daily reset task.
-		ThreadPool.scheduleAtFixedRate(this::onSpawn, startDelay, RESPAWN_DELAY);
+		startScriptTimer("DAILY_RESET", startDelay, RESPAWN_DELAY);
 		
 		// Check boss respawn.
 		for (Entry<Integer, SpawnTemplate> entry : SPAWNS.entrySet())
@@ -123,6 +129,31 @@ public final class ChaoticBosses extends Script
 		SPAWNS.get(chaosBossId).getGroups().forEach(SpawnGroup::spawnAll);
 	}
 	
+	/**
+	 * Handles the timer events of the {@code ChaoticBosses} script.<br>
+	 * It runs the daily reset that spawns a new random chaotic boss.
+	 * @param event The name of the timer event.
+	 * @param npc The {@code Npc} bound to the timer, or {@code null}.
+	 * @param player The {@code Player} bound to the timer, or {@code null}.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "DAILY_RESET":
+			{
+				onSpawn();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method handles the initial setup for chaotic bosses.<br>
+	 * It removes existing raid bosses from the world.<br>
+	 * It then spawns a new random boss at a specific location.
+	 */
 	private void onSpawn()
 	{
 		for (int npcId : RAID_BOSSES)
@@ -164,6 +195,12 @@ public final class ChaoticBosses extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a new {@code Npc} spawns.<br>
+	 * It clears all existing spawn groups from the global configuration.<br>
+	 * It then activates the specific spawn group associated with the current NPC ID.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -175,6 +212,14 @@ public final class ChaoticBosses extends Script
 		SPAWNS.get(npc.getId()).getGroups().forEach(SpawnGroup::spawnAll);
 	}
 	
+	/**
+	 * Handles the logic that occurs when a boss is killed.<br>
+	 * This method checks if the {@code npc} belongs to specific raid bosses.<br>
+	 * If it does, it removes all remaining instances of those bosses from the world.
+	 * @param npc The {@code Npc} instance that was just killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the {@code npc} was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -195,6 +240,13 @@ public final class ChaoticBosses extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player}.<br>
+	 * If it is a player, it sends a visual effect packet.
+	 * @param creature The entity entering the zone.
+	 * @param zone The type of zone being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -204,6 +256,11 @@ public final class ChaoticBosses extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ChaoticBosses} class.<br>
+	 * It initializes a new instance of the script to start execution.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ChaoticBosses();

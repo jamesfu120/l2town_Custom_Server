@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles effects that modify a specific {@code Stat} based on the value of another {@code Stat}.<br>
+ * It allows for dynamic stat scaling where one attribute influences the growth or total of another.<br>
+ * The effect is applied to a {@code Creature} when triggered by a {@code Skill}.
  * @author Mobius
  */
 public class StatAddForStat extends AbstractEffect
@@ -38,6 +41,12 @@ public class StatAddForStat extends AbstractEffect
 	private final Stat _addStat;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code StatAddForStat} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It requires the mode to be set to {@code StatModifierType.DIFF}.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public StatAddForStat(StatSet params)
 	{
 		_stat = params.getEnum("stat", Stat.class);
@@ -52,12 +61,24 @@ public class StatAddForStat extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect should be delayed before pumping.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the pump action is allowed to proceed.
+	 */
 	@Override
 	public boolean delayPump()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies a stat modification to a target creature.<br>
+	 * This method checks if the current stat value is within a specific range.<br>
+	 * If the condition is met, it merges an additional amount into the specified stat.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

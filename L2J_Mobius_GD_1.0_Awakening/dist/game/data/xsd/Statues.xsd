@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:element name="list">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="statue" maxOccurs="unbounded" minOccurs="0">
+					<xs:complexType>
+						<xs:attribute type="xs:positiveInteger" name="id" use="required" />
+						<xs:attribute type="xs:nonNegativeInteger" name="stat" use="required" />
+						<xs:attribute type="xs:nonNegativeInteger" name="param" use="optional" />
+						<xs:attribute type="xs:integer" name="x" use="required" />
+						<xs:attribute type="xs:integer" name="y" use="required" />
+						<xs:attribute type="xs:integer" name="z" use="required" />
+						<xs:attribute type="xs:integer" name="heading" use="optional" />
+						<xs:attribute type="xs:positiveInteger" name="social" use="optional" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

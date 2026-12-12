@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.transform;
 
 /**
+ * Defines the different types of {@code Transform} entities in the game.<br>
+ * This enumeration is used to categorize actors such as players, NPCs, and monsters.
  * @author UnAfraid
  */
 public enum TransformType

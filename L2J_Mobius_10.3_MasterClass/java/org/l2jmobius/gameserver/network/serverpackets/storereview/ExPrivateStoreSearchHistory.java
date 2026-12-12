@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to send the search history of a private store to the client.<br>
+ * It contains a list of {@code ItemHistoryTransaction} objects representing previous searches.
  * @author Mobius
  */
 public class ExPrivateStoreSearchHistory extends AbstractItemPacket
@@ -38,6 +40,14 @@ public class ExPrivateStoreSearchHistory extends AbstractItemPacket
 	private final int _maxPage;
 	private final List<ItemHistoryTransaction> _history;
 	
+	/**
+	 * Creates a new {@code ExPrivateStoreSearchHistory} packet.<br>
+	 * This packet contains the search results for private store history.<br>
+	 * It includes pagination data and the list of transactions.
+	 * @param page The current page number to display.
+	 * @param maxPage The total number of pages available.
+	 * @param history The list of {@code ItemHistoryTransaction} objects to send.
+	 */
 	public ExPrivateStoreSearchHistory(int page, int maxPage, List<ItemHistoryTransaction> history)
 	{
 		_page = page;
@@ -53,8 +63,9 @@ public class ExPrivateStoreSearchHistory extends AbstractItemPacket
 		buffer.writeByte(_page); // cPage
 		buffer.writeByte(_maxPage); // cMaxPage
 		
-		buffer.writeInt(_history.size()); // nSize -> Items count for loop below
-		for (int i = 0; i < _history.size(); i++)
+		final int historySize = _history.size();
+		buffer.writeInt(historySize); // nSize -> Items count for loop below
+		for (int i = 0; i < historySize; i++)
 		{
 			final ItemHistoryTransaction transaction = _history.get(i);
 			buffer.writeInt(transaction.getItemId()); // itemId

@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Frightened Ragna Orc AI.
+ * This class defines the artificial intelligence for the {@code FrightenedRagnaOrc} NPC.<br>
+ * It handles the specific behaviors and actions of this mob within the {@code DenOfEvil} area.
  * @author Gladicek, malyelfik
  */
 public class FrightenedRagnaOrc extends Script
@@ -42,48 +43,36 @@ public class FrightenedRagnaOrc extends Script
 	// Skill
 	private static final SkillHolder SKILL = new SkillHolder(6234, 1);
 	
+	/**
+	 * Initializes the {@code FrightenedRagnaOrc} script.<br>
+	 * Registers the required attack and kill IDs for the mob.<br>
+	 * This constructor sets up the basic behavior for this NPC.
+	 */
 	private FrightenedRagnaOrc()
 	{
 		addAttackId(MOB_ID);
 		addKillId(MOB_ID);
 	}
 	
+	/**
+	 * Handles specific script events for the frightened Ragna Orc.<br>
+	 * Processes logic for saying dialogue, giving rewards, and despawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
-	{
-		if (npc.isScriptValue(0))
-		{
-			npc.setScriptValue(1);
-			startQuestTimer("say", (getRandom(5) + 3) * 1000, npc, null, true);
-		}
-		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.2)) && npc.isScriptValue(1))
-		{
-			startQuestTimer("reward", 10000, npc, attacker);
-			npc.broadcastSay(ChatType.NPC_GENERAL, "Wait... Wait! Stop! Save me, and I'll give you 10,000,000 adena!!");
-			npc.setScriptValue(2);
-		}
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final String msg = getRandomBoolean() ? "Ugh... A curse upon you...!" : "I really... didn't want... to fight...";
-		npc.broadcastSay(ChatType.NPC_GENERAL, msg);
-		cancelQuestTimer("say", npc, null);
-		cancelQuestTimer("reward", npc, player);
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
 			case "say":
 			{
-				if (npc.isDead() || !npc.isScriptValue(1))
+				final boolean dead = npc.isDead();
+				if (dead || !npc.isScriptValue(1))
 				{
-					cancelQuestTimer("say", npc, null);
-					return null;
+					cancelScriptTimer("say", npc);
+					return;
 				}
 				
 				final String msg = getRandomBoolean() ? "I... don't want to fight..." : "Is this really necessary...?";
@@ -121,7 +110,7 @@ public class FrightenedRagnaOrc extends Script
 						npc.broadcastSay(ChatType.NPC_GENERAL, getRandomBoolean() ? "Thanks, but that thing about 10,000,000 adena was a lie! See ya!!" : "You're pretty dumb to believe me!");
 					}
 					
-					startQuestTimer("despawn", 1000, npc, null);
+					startScriptTimer("despawn", 1000, npc);
 				}
 				break;
 			}
@@ -133,10 +122,54 @@ public class FrightenedRagnaOrc extends Script
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It checks the health of the {@code Npc} to trigger specific quest events.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		if (npc.isScriptValue(0))
+		{
+			npc.setScriptValue(1);
+			startScriptTimer("say", (getRandom(5) + 3) * 1000, npc, true);
+		}
+		else if ((npc.getCurrentHp() < (npc.getMaxHp() * 0.2)) && npc.isScriptValue(1))
+		{
+			startScriptTimer("reward", 10000, npc, attacker);
+			npc.broadcastSay(ChatType.NPC_GENERAL, "Wait... Wait! Stop! Save me, and I'll give you 10,000,000 adena!!");
+			npc.setScriptValue(2);
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It triggers a random dialogue message from the NPC.<br>
+	 * It also cancels specific quest timers for the NPC and the player.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the action was performed by a summon.
+	 */
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final String msg = getRandomBoolean() ? "Ugh... A curse upon you...!" : "I really... didn't want... to fight...";
+		npc.broadcastSay(ChatType.NPC_GENERAL, msg);
+		cancelScriptTimer("say", npc);
+		cancelScriptTimer("reward", npc, player);
+	}
+	
+	/**
+	 * This is the entry point for the {@code FrightenedRagnaOrc} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FrightenedRagnaOrc();

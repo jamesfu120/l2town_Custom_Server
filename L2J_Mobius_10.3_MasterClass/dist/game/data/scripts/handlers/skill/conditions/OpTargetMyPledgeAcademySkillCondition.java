@@ -24,14 +24,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a skill is a member of the player's Pledge Academy.<br>
+ * This condition ensures that the {@code Skill} can only be cast on valid academy targets.
  * @author UnAfraid
  */
 public class OpTargetMyPledgeAcademySkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for the Pledge Academy skill.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics used to validate the condition.
+	 */
 	public OpTargetMyPledgeAcademySkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} can use a specific {@code skill} on a {@code target}.<br>
+	 * The {@code target} must be a {@code Player} who is an academy member.<br>
+	 * Both the {@code caster} and the {@code target} must belong to the same clan.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being used.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

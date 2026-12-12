@@ -5,7 +5,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2444" mp="1345" />
-			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<attack physical="500" magical="500" random="5" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="500" magical="500" />
 			<speed>
 				<walk ground="48" />

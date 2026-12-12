@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00101_SwordOfSolidarity;
 
@@ -31,7 +35,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Sword of Solidarity (101)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00101_SwordOfSolidarity extends Quest
 {
@@ -84,116 +88,85 @@ public class Q00101_SwordOfSolidarity extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "30008-03.html":
+			case "30008-09.html":
 			{
-				case "30008-03.html":
-				case "30008-09.html":
+				htmltext = event;
+				break;
+			}
+			case "30008-04.htm":
+			{
+				qs.startQuest();
+				giveItems(player, ROIENS_LETTER, 1);
+				htmltext = event;
+				break;
+			}
+			case "30283-02.html":
+			{
+				if (qs.isCond(1) && hasQuestItems(player, ROIENS_LETTER))
 				{
+					takeItems(player, ROIENS_LETTER, -1);
+					giveItems(player, DIRECTIONS_TO_RUINS, 1);
+					qs.setCond(2, true);
 					htmltext = event;
-					break;
 				}
-				case "30008-04.htm":
+				break;
+			}
+			case "30283-07.html":
+			{
+				if (qs.isCond(5) && hasQuestItems(player, BROKEN_SWORD_HANDLE))
 				{
-					qs.startQuest();
-					giveItems(player, ROIENS_LETTER, 1);
+					if ((player.getLevel() < 25) && !player.isMageClass())
+					{
+						giveItems(player, SOULSHOTS_NO_GRADE_FOR_ROOKIES);
+						playSound(player, "tutorial_voice_026");
+					}
+					
+					for (ItemHolder reward : REWARDS)
+					{
+						giveItems(player, reward);
+					}
+					
+					addExpAndSp(player, 25747, 2171);
+					giveAdena(player, 10981, true);
+					qs.exitQuest(false, true);
+					
+					player.sendPacket(new SocialAction(player.getObjectId(), 3));
+					
+					// Newbie Guide.
+					final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+					if (newbieGuide != null)
+					{
+						final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+						if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
+						{
+							setNRMemo(newbieGuideQs, GUIDE_MISSION);
+							setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
+							showOnScreenMsg(player, "Acquisition of race-specific weapon complete. \\n Go find the Newbie Guide.", 2, 5000);
+						}
+						else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 1000000) / 100000) != 1)
+						{
+							setNRMemo(newbieGuideQs, GUIDE_MISSION);
+							setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 100000);
+							showOnScreenMsg(player, "Acquisition of race-specific weapon complete. \\n Go find the Newbie Guide.", 2, 5000);
+						}
+					}
+					
 					htmltext = event;
-					break;
 				}
-				case "30283-02.html":
-				{
-					if (qs.isCond(1) && hasQuestItems(player, ROIENS_LETTER))
-					{
-						takeItems(player, ROIENS_LETTER, -1);
-						giveItems(player, DIRECTIONS_TO_RUINS, 1);
-						qs.setCond(2, true);
-						htmltext = event;
-					}
-					break;
-				}
-				case "30283-07.html":
-				{
-					if (qs.isCond(5) && hasQuestItems(player, BROKEN_SWORD_HANDLE))
-					{
-						if ((player.getLevel() < 25) && !player.isMageClass())
-						{
-							giveItems(player, SOULSHOTS_NO_GRADE_FOR_ROOKIES);
-							playSound(player, "tutorial_voice_026");
-						}
-						
-						for (ItemHolder reward : REWARDS)
-						{
-							giveItems(player, reward);
-						}
-						
-						addExpAndSp(player, 25747, 2171);
-						giveAdena(player, 10981, true);
-						qs.exitQuest(false, true);
-						
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						
-						// Newbie Guide.
-						final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-						if (newbieGuide != null)
-						{
-							final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-							if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-							{
-								setNRMemo(newbieGuideQs, GUIDE_MISSION);
-								setNRMemoState(newbieGuideQs, GUIDE_MISSION, 100000);
-								showOnScreenMsg(player, "Acquisition of race-specific weapon complete. \\n Go find the Newbie Guide.", 2, 5000);
-							}
-							else if (((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 1000000) / 100000) != 1)
-							{
-								setNRMemo(newbieGuideQs, GUIDE_MISSION);
-								setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 100000);
-								showOnScreenMsg(player, "Acquisition of race-specific weapon complete. \\n Go find the Newbie Guide.", 2, 5000);
-							}
-						}
-						
-						htmltext = event;
-					}
-					break;
-				}
+				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(2) && (getRandom(5) == 0))
-		{
-			if (!hasQuestItems(killer, BROKEN_BLADE_TOP))
-			{
-				giveItems(killer, BROKEN_BLADE_TOP, 1);
-				if (hasQuestItems(killer, BROKEN_BLADE_BOTTOM))
-				{
-					qs.setCond(3, true);
-				}
-				else
-				{
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-			else if (!hasQuestItems(killer, BROKEN_BLADE_BOTTOM))
-			{
-				giveItems(killer, BROKEN_BLADE_BOTTOM, 1);
-				if (hasQuestItems(killer, BROKEN_BLADE_TOP))
-				{
-					qs.setCond(3, true);
-				}
-				else
-				{
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -331,5 +304,38 @@ public class Q00101_SwordOfSolidarity extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(2) && (getRandom(5) == 0))
+		{
+			if (!hasQuestItems(killer, BROKEN_BLADE_TOP))
+			{
+				giveItems(killer, BROKEN_BLADE_TOP, 1);
+				if (hasQuestItems(killer, BROKEN_BLADE_BOTTOM))
+				{
+					qs.setCond(3, true);
+				}
+				else
+				{
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			else if (!hasQuestItems(killer, BROKEN_BLADE_BOTTOM))
+			{
+				giveItems(killer, BROKEN_BLADE_BOTTOM, 1);
+				if (hasQuestItems(killer, BROKEN_BLADE_TOP))
+				{
+					qs.setCond(3, true);
+				}
+				else
+				{
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+		}
 	}
 }

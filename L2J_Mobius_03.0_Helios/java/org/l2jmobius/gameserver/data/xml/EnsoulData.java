@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
@@ -37,29 +38,78 @@ import org.l2jmobius.gameserver.mechanics.ensoul.EnsoulOption;
 import org.l2jmobius.gameserver.mechanics.ensoul.EnsoulStone;
 
 /**
+ * This class handles the loading and storage of data for {@code EnsoulStone} objects from XML files.<br>
+ * It provides configuration details such as fees, options, and types used by the ensoul mechanics.
  * @author UnAfraid, BazookaRpm
  */
 public class EnsoulData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(EnsoulData.class.getName());
-	private final Map<CrystalType, EnsoulFee> _ensoulFees = new ConcurrentHashMap<>();
-	private final Map<Integer, EnsoulOption> _ensoulOptions = new ConcurrentHashMap<>();
-	private final Map<Integer, EnsoulStone> _ensoulStones = new ConcurrentHashMap<>();
+	private volatile Map<CrystalType, EnsoulFee> _ensoulFees = Collections.emptyMap();
+	private volatile Map<Integer, EnsoulOption> _ensoulOptions = Collections.emptyMap();
+	private volatile Map<Integer, EnsoulStone> _ensoulStones = Collections.emptyMap();
 	
+	private volatile Map<CrystalType, EnsoulFee> _loadingFees;
+	private volatile Map<Integer, EnsoulOption> _loadingOptions;
+	private volatile Map<Integer, EnsoulStone> _loadingStones;
+	
+	/**
+	 * Initializes a new instance of {@code EnsoulData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It prepares the data for use by the game server.
+	 */
 	protected EnsoulData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the ensoul data from the configuration files.<br>
+	 * This method reads all necessary fees, options, and stones into memory.<br>
+	 * It logs the total number of items loaded for each category.
+	 */
 	@Override
-	public void load()
+	public synchronized void load()
 	{
-		parseDatapackDirectory("data/stats/ensoul", true);
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _ensoulFees.size() + " fees.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _ensoulOptions.size() + " options.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _ensoulStones.size() + " stones.");
+		final Map<CrystalType, EnsoulFee> loadedFees = new ConcurrentHashMap<>();
+		final Map<Integer, EnsoulOption> loadedOptions = new ConcurrentHashMap<>();
+		final Map<Integer, EnsoulStone> loadedStones = new ConcurrentHashMap<>();
+		_loadingFees = loadedFees;
+		_loadingOptions = loadedOptions;
+		_loadingStones = loadedStones;
+		try
+		{
+			parseDatapackDirectory("data/stats/ensoul", true);
+			if (loadedFees.isEmpty() || loadedOptions.isEmpty() || loadedStones.isEmpty())
+			{
+				LOGGER.warning(getClass().getSimpleName() + ": Incomplete ensoul data. Keeping previous data.");
+				return;
+			}
+			
+			_ensoulFees = loadedFees;
+			_ensoulOptions = loadedOptions;
+			_ensoulStones = loadedStones;
+			
+			final String simpleName = getClass().getSimpleName();
+			LOGGER.info(simpleName + ": Loaded " + loadedFees.size() + " fees.");
+			LOGGER.info(simpleName + ": Loaded " + loadedOptions.size() + " options.");
+			LOGGER.info(simpleName + ": Loaded " + loadedStones.size() + " stones.");
+		}
+		finally
+		{
+			_loadingFees = null;
+			_loadingOptions = null;
+			_loadingStones = null;
+		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load ensoul data.<br>
+	 * This method iterates through all nodes in the XML file.<br>
+	 * It identifies and processes fee, option, and stone entries.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -86,6 +136,12 @@ public class EnsoulData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Parses the ensoul fees from an XML node.<br>
+	 * It identifies the {@code CrystalType} and populates the corresponding {@code EnsoulFee}.<br>
+	 * This method handles both normal and re-enchantment fee categories.
+	 * @param ensoulNode The {@code Node} containing the fee data to be parsed.
+	 */
 	private void parseFees(Node ensoulNode)
 	{
 		final CrystalType type = parseEnum(ensoulNode.getAttributes(), CrystalType.class, "crystalType");
@@ -128,15 +184,37 @@ public class EnsoulData implements IXmlReader
 		});
 	}
 	
+	/**
+	 * Parses the attributes of an {@code ensoulNode} to set a specific fee.<br>
+	 * It extracts the item ID and count from the XML node.<br>
+	 * The resulting {@code ItemHolder} is saved into the {@code EnsoulFee} object.
+	 * @param ensoulNode The XML node containing the fee data.
+	 * @param fee The {@code EnsoulFee} object to update.
+	 * @param index The position of the fee within the crystal type.
+	 */
 	private void parseFee(Node ensoulNode, EnsoulFee fee, int index)
 	{
 		final NamedNodeMap attrs = ensoulNode.getAttributes();
 		final int id = parseInteger(attrs, "itemId");
 		final int count = parseInteger(attrs, "count");
 		fee.setEnsoul(index, new ItemHolder(id, count));
-		_ensoulFees.put(fee.getCrystalType(), fee);
+		final Map<CrystalType, EnsoulFee> loadingFees = _loadingFees;
+		if (loadingFees == null)
+		{
+			LOGGER.warning(getClass().getSimpleName() + ": Skipping ensoul fee outside loading context.");
+			return;
+		}
+		
+		loadingFees.put(fee.getCrystalType(), fee);
 	}
 	
+	/**
+	 * Parses the re-ensoul fee from an XML node.<br>
+	 * This method extracts the item ID and count to set a resoul value.
+	 * @param ensoulNode The {@code Node} containing the fee data.
+	 * @param fee The {@code EnsoulFee} object to update.
+	 * @param index The specific index for the resoul entry.
+	 */
 	private void parseReFee(Node ensoulNode, EnsoulFee fee, int index)
 	{
 		final NamedNodeMap attrs = ensoulNode.getAttributes();
@@ -145,6 +223,12 @@ public class EnsoulData implements IXmlReader
 		fee.setResoul(index, new ItemHolder(id, count));
 	}
 	
+	/**
+	 * Parses the {@code ensoulNode} to create and store {@code EnsoulOption} objects.<br>
+	 * It extracts attributes like {@code id}, {@code name}, and {@code skillId} from the XML node.<br>
+	 * The resulting options are saved into the internal map.
+	 * @param ensoulNode The {@code Node} containing the option data to be parsed.
+	 */
 	private void parseOptions(Node ensoulNode)
 	{
 		final NamedNodeMap attrs = ensoulNode.getAttributes();
@@ -154,9 +238,23 @@ public class EnsoulData implements IXmlReader
 		final int skillId = parseInteger(attrs, "skillId");
 		final int skillLevel = parseInteger(attrs, "skillLevel");
 		final EnsoulOption option = new EnsoulOption(id, name, desc, skillId, skillLevel);
-		_ensoulOptions.put(option.getId(), option);
+		final Map<Integer, EnsoulOption> loadingOptions = _loadingOptions;
+		if (loadingOptions == null)
+		{
+			LOGGER.warning(getClass().getSimpleName() + ": Skipping ensoul option outside loading context.");
+			return;
+		}
+		
+		loadingOptions.put(option.getId(), option);
 	}
 	
+	/**
+	 * This method parses the {@code ensoulStone} data from an XML node.<br>
+	 * It extracts the unique ID and slot type to create a new {@code EnsoulStone}.<br>
+	 * It also processes all associated options for the stone.<br>
+	 * Finally, it stores the completed stone in the internal map.
+	 * @param ensoulNode The {@code Node} containing the stone data to be parsed.
+	 */
 	private void parseStones(Node ensoulNode)
 	{
 		final NamedNodeMap attrs = ensoulNode.getAttributes();
@@ -164,34 +262,71 @@ public class EnsoulData implements IXmlReader
 		final int slotType = parseInteger(attrs, "slotType");
 		final EnsoulStone stone = new EnsoulStone(id, slotType);
 		forEach(ensoulNode, "option", optionNode -> stone.addOption(parseInteger(optionNode.getAttributes(), "id")));
-		_ensoulStones.put(stone.getId(), stone);
+		final Map<Integer, EnsoulStone> loadingStones = _loadingStones;
+		if (loadingStones == null)
+		{
+			LOGGER.warning(getClass().getSimpleName() + ": Skipping ensoul stone outside loading context.");
+			return;
+		}
+		
+		loadingStones.put(stone.getId(), stone);
 	}
 	
+	/**
+	 * Retrieves the item required for an ensoul fee.<br>
+	 * This method looks up the fee based on the crystal type and its specific index.<br>
+	 * It returns {@code null} if no fee is found.
+	 * @param type The {@code CrystalType} used to identify the category of the fee.
+	 * @param index The specific position or ID of the fee within that type.
+	 * @return The {@code ItemHolder} representing the required item, or {@code null}.
+	 */
 	public ItemHolder getEnsoulFee(CrystalType type, int index)
 	{
 		final EnsoulFee fee = _ensoulFees.get(type);
 		return fee != null ? fee.getEnsoul(index) : null;
 	}
 	
+	/**
+	 * Retrieves the item required for a resoul fee.<br>
+	 * This method looks up the fee based on the provided {@code CrystalType}.<br>
+	 * It returns the specific item at the given {@code index}.
+	 * @param type The category of the crystal to check.
+	 * @param index The position of the item in the resoul list.
+	 * @return The {@code ItemHolder} for the fee, or {@code null} if not found.
+	 */
 	public ItemHolder getResoulFee(CrystalType type, int index)
 	{
 		final EnsoulFee fee = _ensoulFees.get(type);
 		return fee != null ? fee.getResoul(index) : null;
 	}
 	
+	/**
+	 * Retrieves an {@code EnsoulOption} based on its unique identifier.<br>
+	 * This method looks up the option in the internal data map.
+	 * @param id The unique integer ID of the option to find.
+	 * @return The {@code EnsoulOption} associated with the given ID, or {@code null} if not found.
+	 */
 	public EnsoulOption getOption(int id)
 	{
 		return _ensoulOptions.get(id);
 	}
 	
+	/**
+	 * Retrieves an {@code EnsoulStone} based on its unique identifier.<br>
+	 * This method looks up the stone in the internal data map.
+	 * @param id The unique ID of the stone to retrieve.
+	 * @return The {@code EnsoulStone} object associated with the given {@code id}, or {@code null} if not found.
+	 */
 	public EnsoulStone getStone(int id)
 	{
 		return _ensoulStones.get(id);
 	}
 	
 	/**
-	 * Gets the single instance of EnsoulData.
-	 * @return single instance of EnsoulData
+	 * Retrieves the global instance of {@code EnsoulData}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access ensoul configuration data throughout the game server.
+	 * @return The single instance of {@code EnsoulData}.
 	 */
 	public static EnsoulData getInstance()
 	{

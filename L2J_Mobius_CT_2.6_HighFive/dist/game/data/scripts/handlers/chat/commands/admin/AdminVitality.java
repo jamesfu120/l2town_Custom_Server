@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 
 /**
+ * This class handles the admin command for modifying player vitality.<br>
+ * It allows administrators to set or adjust {@code PlayerStat} values for a specific {@code Player}.
  * @author Psychokiller1888
  */
 public class AdminVitality implements IAdminCommandHandler
@@ -37,6 +39,14 @@ public class AdminVitality implements IAdminCommandHandler
 		"admin_get_vitality"
 	};
 	
+	/**
+	 * Processes admin commands related to player vitality.<br>
+	 * Checks if the command is valid and if the target is a {@code Player}.<br>
+	 * Executes actions like setting, filling, or checking vitality points.
+	 * @param command The full command string entered by the administrator.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was executed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -58,8 +68,7 @@ public class AdminVitality implements IAdminCommandHandler
 		final String cmd = st.nextToken();
 		if ((activeChar.getTarget() != null) && activeChar.getTarget().isPlayer())
 		{
-			Player target;
-			target = activeChar.getTarget().asPlayer();
+			final Player target = activeChar.getTarget().asPlayer();
 			if (cmd.equals("admin_set_vitality"))
 			{
 				try
@@ -129,12 +138,22 @@ public class AdminVitality implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * This is the entry point for the {@code AdminVitality} class.<br>
+	 * It initializes a new instance of the handler.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new AdminVitality();

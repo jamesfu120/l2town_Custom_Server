@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Asher AI.
+ * This class defines the artificial intelligence behavior for the {@code Asher} NPC.<br>
+ * It handles the specific logic and actions performed by this character within the game world.
  * @author Adry_85
  * @since 2.6.0.0
  */
@@ -38,12 +39,24 @@ public class Asher extends Script
 	// Misc
 	private static final int ADENA = 50000;
 	
+	/**
+	 * Private constructor for the {@code Asher} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Asher()
 	{
 		addFirstTalkId(ASHER);
 		addStartNpc(ASHER);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Asher} script.<br>
+	 * It processes teleport requests and returns HTML content based on conditions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} representing the HTML response or the result of the super method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -64,15 +77,27 @@ public class Asher extends Script
 			return event;
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Asher} class.<br>
+	 * It initializes a new instance of the {@code Asher} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Asher();

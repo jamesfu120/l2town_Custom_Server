@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.FriendAddRequest;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * This packet is sent by a client to request a friend invitation from another player.<br>
+ * It handles the initial communication for adding a new user to a player's friends list.
+ */
 public class RequestFriendInvite extends ClientPacket
 {
 	private String _name;
@@ -86,9 +90,16 @@ public class RequestFriendInvite extends ClientPacket
 		}
 		
 		// Target already in friend list.
-		if (player.getFriendList().contains(friend.getObjectId()))
+		if (player.getFriends().contains(friend.getObjectId()))
 		{
 			player.sendPacket(SystemMessageId.ALREADY_REGISTERED_ON_THE_FRIENDS_LIST);
+			return;
+		}
+		
+		// Friend list is full.
+		if (player.getFriends().getIds().size() >= 64)
+		{
+			player.sendPacket(SystemMessageId.YOU_MAY_REGISTER_UP_TO_64_PEOPLE_ON_YOUR_LIST);
 			return;
 		}
 		
@@ -103,12 +114,13 @@ public class RequestFriendInvite extends ClientPacket
 		
 		// Friend request sent.
 		player.onTransactionRequest(friend);
-		friend.sendPacket(new FriendAddRequest(player.getName()));
+		final String playerName = player.getName();
+		friend.sendPacket(new FriendAddRequest(playerName));
 		player.sendMessage("You've requested " + _name + " to be on your Friends List.");
 		
 		// Notify the friend about the request.
 		sm = new SystemMessage(SystemMessageId.S1_HAS_REQUESTED_TO_BECOME_FRIENDS);
-		sm.addString(player.getName());
+		sm.addString(playerName);
 		friend.sendPacket(sm);
 	}
 }

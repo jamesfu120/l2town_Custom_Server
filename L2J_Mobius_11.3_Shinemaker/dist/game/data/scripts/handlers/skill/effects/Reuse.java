@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the reuse logic for skills.<br>
+ * This class determines if a skill can be cast again based on specific conditions.
  * @author Sdw, Mobius
  */
 public class Reuse extends AbstractEffect
@@ -36,18 +38,40 @@ public class Reuse extends AbstractEffect
 	private final int _magicType;
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code Reuse} effect instance.<br>
+	 * This constructor initializes the magic type and amount from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Reuse(StatSet params)
 	{
 		_magicType = params.getInt("magicType", 0);
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It modifies the reuse value of the {@code effected} creature.<br>
+	 * The change is based on the {@code _magicType} and {@code _amount} fields.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item involved in the skill execution, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.getStat().mergeReuseTypeValue(_magicType, (_amount / 100) + 1, MathUtil::mul);
 	}
 	
+	/**
+	 * This method is called when a {@code Reuse} effect ends.<br>
+	 * It removes the effect from the target creature.<br>
+	 * It handles special cases for 100% resistance values.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

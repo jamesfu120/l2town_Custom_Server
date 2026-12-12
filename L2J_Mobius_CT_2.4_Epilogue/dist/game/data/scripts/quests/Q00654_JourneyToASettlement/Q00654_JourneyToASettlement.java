@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00654_JourneyToASettlement;
 
@@ -22,13 +26,14 @@ import java.util.Map;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 import quests.Q00119_LastImperialPrince.Q00119_LastImperialPrince;
 
 /**
  * Journey to a Settlement (654)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00654_JourneyToASettlement extends Quest
 {
@@ -42,11 +47,12 @@ public class Q00654_JourneyToASettlement extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 74;
 	
-	private static final Map<Integer, Double> MOBS_SKIN = new HashMap<>();
+	// The chance out of 1000 of the skin dropping.
+	private static final Map<Integer, Integer> MOBS_SKIN = new HashMap<>();
 	static
 	{
-		MOBS_SKIN.put(21294, 0.840); // Canyon Antelope
-		MOBS_SKIN.put(21295, 0.893); // Canyon Antelope Slave
+		MOBS_SKIN.put(21294, 840); // Canyon Antelope
+		MOBS_SKIN.put(21295, 893); // Canyon Antelope Slave
 	}
 	
 	public Q00654_JourneyToASettlement()
@@ -67,75 +73,94 @@ public class Q00654_JourneyToASettlement extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
 		switch (event)
 		{
 			case "31453-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasLaidThePrinceToRest(player))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
-				htmltext = event;
-				break;
+				return event;
 			}
 			case "31453-03.html":
 			{
-				if (qs.isMemoState(1))
+				if (!qs.isMemoState(1))
 				{
-					qs.setMemoState(2);
-					qs.setCond(2, true);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				qs.setMemoState(2);
+				qs.setCond(2, true);
+				return event;
 			}
 			case "31453-07.html":
 			{
-				if (qs.isMemoState(2) && hasQuestItems(player, ANTELOPE_SKIN))
+				if (!qs.isMemoState(2) || !hasQuestItems(player, ANTELOPE_SKIN))
 				{
-					giveItems(player, FRINTEZZAS_SCROLL, 1);
-					qs.exitQuest(true, true);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				giveItems(player, FRINTEZZAS_SCROLL, 1);
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getRandomPartyMemberState(player, 2, 3, npc);
-		if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, ANTELOPE_SKIN, 1, 1, MOBS_SKIN.get(npc.getId()), true))
-		{
-			qs.setCond(3);
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
+		final QuestState qs = getQuestState(player, true);
 		if (qs.isCreated())
 		{
-			qs = player.getQuestState(Q00119_LastImperialPrince.class.getSimpleName());
-			htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && (qs.isCompleted())) ? "31453-01.htm" : "31453-04.htm";
-		}
-		else if (qs.isStarted())
-		{
-			if (qs.isMemoState(1))
-			{
-				qs.setMemoState(2);
-				qs.setCond(2, true);
-				htmltext = "31453-03.html";
-			}
-			else if (qs.isMemoState(2))
-			{
-				htmltext = (hasQuestItems(player, ANTELOPE_SKIN) ? "31453-06.html" : "31453-05.html");
-			}
+			return (player.getLevel() >= MIN_LEVEL) && hasLaidThePrinceToRest(player) ? "31453-01.htm" : "31453-04.htm";
 		}
 		
-		return htmltext;
+		if (qs.isMemoState(1))
+		{
+			qs.setMemoState(2);
+			qs.setCond(2, true);
+			return "31453-03.html";
+		}
+		
+		if (qs.isMemoState(2))
+		{
+			return hasQuestItems(player, ANTELOPE_SKIN) ? "31453-06.html" : "31453-05.html";
+		}
+		
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(killer, 2, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (getRandom(1000) >= MOBS_SKIN.get(npc.getId()))
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, ANTELOPE_SKIN, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		qs.setCond(3);
+	}
+	
+	private static boolean hasLaidThePrinceToRest(Player player)
+	{
+		final QuestState qs = player.getQuestState(Q00119_LastImperialPrince.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
 	}
 }

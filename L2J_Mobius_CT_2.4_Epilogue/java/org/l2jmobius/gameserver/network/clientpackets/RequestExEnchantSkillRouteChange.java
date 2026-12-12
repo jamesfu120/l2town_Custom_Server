@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExEnchantSkillResult;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Format (ch) dd c: (id) 0xD0 h: (subid) 0x34 d: skill id d: skill level
+ * Handles the client request to change the route of an enchanting skill.<br>
+ * This packet contains the {@code skill id} and {@code skill level} for the requested change.
  * @author -Wooden-
  */
 public class RequestExEnchantSkillRouteChange extends ClientPacket
@@ -87,7 +88,7 @@ public class RequestExEnchantSkillRouteChange extends ClientPacket
 			return;
 		}
 		
-		Skill skill = SkillData.getInstance().getSkill(_skillId, _skillLevel);
+		Skill skill = _skillLevel > 100 ? SkillData.getInstance().getSkill(_skillId, SkillData.getInstance().getMaxLevel(_skillId), _skillLevel) : SkillData.getInstance().getSkill(_skillId, _skillLevel);
 		if (skill == null)
 		{
 			return;
@@ -100,7 +101,8 @@ public class RequestExEnchantSkillRouteChange extends ClientPacket
 			return;
 		}
 		
-		final int beforeEnchantSkillLevel = player.getSkillLevel(_skillId);
+		final Skill knownBefore = player.getKnownSkill(_skillId);
+		final int beforeEnchantSkillLevel = knownBefore == null ? 0 : (knownBefore.getSubLevel() > 0 ? knownBefore.getSubLevel() : knownBefore.getLevel());
 		
 		// do you have this skill enchanted?
 		if (beforeEnchantSkillLevel <= 100)
@@ -158,7 +160,7 @@ public class RequestExEnchantSkillRouteChange extends ClientPacket
 				_skillLevel = s.getBaseLevel();
 			}
 			
-			skill = SkillData.getInstance().getSkill(_skillId, _skillLevel);
+			skill = _skillLevel > 100 ? SkillData.getInstance().getSkill(_skillId, SkillData.getInstance().getMaxLevel(_skillId), _skillLevel) : SkillData.getInstance().getSkill(_skillId, _skillLevel);
 			if (skill != null)
 			{
 				if (GeneralConfig.LOG_SKILL_ENCHANTS)
@@ -186,7 +188,8 @@ public class RequestExEnchantSkillRouteChange extends ClientPacket
 			}
 			
 			player.sendSkillList();
-			final int afterEnchantSkillLevel = player.getSkillLevel(_skillId);
+			final Skill knownAfter = player.getKnownSkill(_skillId);
+			final int afterEnchantSkillLevel = knownAfter == null ? 0 : (knownAfter.getSubLevel() > 0 ? knownAfter.getSubLevel() : knownAfter.getLevel());
 			player.sendPacket(new ExEnchantSkillInfo(_skillId, afterEnchantSkillLevel));
 			player.sendPacket(new ExEnchantSkillInfoDetail(3, _skillId, afterEnchantSkillLevel, player));
 			player.updateShortcuts(_skillId, afterEnchantSkillLevel);

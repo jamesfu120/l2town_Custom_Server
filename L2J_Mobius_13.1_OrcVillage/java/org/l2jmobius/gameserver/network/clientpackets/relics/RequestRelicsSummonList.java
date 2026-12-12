@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsSummonList;
 
 /**
+ * This packet is sent by the client to request a list of available relics.<br>
+ * It allows the server to provide the necessary data for summoning relics.
  * @author Mobius
  */
 public class RequestRelicsSummonList extends ClientPacket

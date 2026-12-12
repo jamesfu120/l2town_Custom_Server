@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when an actor enters the aggro range of an {@code Npc}.<br>
+ * It handles the initial logic for identifying and reacting to nearby hostile entities.
  * @author UnAfraid
  */
 public class OnAttackableAggroRangeEnter implements IBaseEvent
@@ -30,6 +32,13 @@ public class OnAttackableAggroRangeEnter implements IBaseEvent
 	private final Player _player;
 	private final boolean _isSummon;
 	
+	/**
+	 * This constructor initializes the event when a player enters an NPC's aggro range.<br>
+	 * It stores the target {@code Npc}, the {@code Player} who triggered it, and the summon status.
+	 * @param npc The {@code Npc} that is being approached.
+	 * @param attacker The {@code Player} entering the aggro range.
+	 * @param isSummon A boolean indicating if the action involves a summon.
+	 */
 	public OnAttackableAggroRangeEnter(Npc npc, Player attacker, boolean isSummon)
 	{
 		_npc = npc;
@@ -37,21 +46,41 @@ public class OnAttackableAggroRangeEnter implements IBaseEvent
 		_isSummon = isSummon;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.<br>
+	 * This method returns the target entity that was entered.
+	 * @return the {@code Npc} object.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who triggered this event.<br>
+	 * This method returns the attacker associated with the aggro range entry.
+	 * @return The {@code Player} instance.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Checks if the event was triggered by a summon.<br>
+	 * This helps distinguish between normal players and summoned entities.
+	 * @return {@code true} if the entity is a summon, {@code false} otherwise.
+	 */
 	public boolean isSummon()
 	{
 		return _isSummon;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 
 /**
- * Tarti AI
+ * This class defines the artificial intelligence behavior for the {@code Tarti} NPC.<br>
+ * It handles the logic and interactions for this specific entity within the game world.
  * @author Kazumi
  */
 public final class Tarti extends Script
@@ -56,12 +57,23 @@ public final class Tarti extends Script
 		Inventory.PAPERDOLL_NECK
 	};
 	
+	/**
+	 * Initializes the {@code Tarti} script.<br>
+	 * This constructor registers the required IDs for first talk and aggro range events.
+	 */
 	public Tarti()
 	{
 		addFirstTalkId(TARTI);
 		addAggroRangeEnterId(TARTI);
 	}
 	
+	/**
+	 * Handles the logic when a player talks to this NPC for the first time.<br>
+	 * It checks the player's phase and equipment to show specific tutorials or messages.
+	 * @param npc The {@code Npc} instance that was interacted with.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return The name of the HTML file to be displayed as a tutorial.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -118,6 +130,13 @@ public final class Tarti extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It triggers a tutorial popup and updates the player's phase variable.
+	 * @param npc The {@code Npc} that the player has entered the range of.
+	 * @param player The {@code Player} who entered the range.
+	 * @param isSummon A boolean indicating if the {@code Npc} was summoned.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -138,6 +157,11 @@ public final class Tarti extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Tarti} class.<br>
+	 * It initializes a new instance of the {@code Tarti} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Tarti();

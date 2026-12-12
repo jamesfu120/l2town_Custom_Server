@@ -1,23 +1,32 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.commission;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author NosBit
+ * Defines the types of items that can be used or required for commissions.<br>
+ * This enum helps categorize different item behaviors within the commission system.
+ * @author NosBit, Mobius
  */
 public enum CommissionItemType
 {
@@ -92,35 +101,43 @@ public enum CommissionItemType
 	
 	private final int _clientId;
 	
+	/**
+	 * Creates a new {@code CommissionItemType} with a specific ID.<br>
+	 * This constructor assigns the provided integer to the internal client identifier.
+	 * @param clientId The unique identification number for the item type.
+	 */
 	CommissionItemType(int clientId)
 	{
 		_clientId = clientId;
 	}
 	
 	/**
-	 * Gets the client id.
-	 * @return the client id
+	 * Retrieves the unique identifier for this item type.<br>
+	 * This value is used to identify the item in the game client.
+	 * @return The {@code int} ID of the commission item type.
 	 */
 	public int getClientId()
 	{
 		return _clientId;
 	}
 	
-	/**
-	 * Finds the commission item type by the client id
-	 * @param clientId the client id
-	 * @return the commission item type if it is found, {@code null} otherwise
-	 */
-	public static CommissionItemType findByClientId(int clientId)
+	private static final Map<Integer, CommissionItemType> BY_CLIENT_ID = new HashMap<>(values().length);
+	static
 	{
 		for (CommissionItemType value : values())
 		{
-			if (value.getClientId() == clientId)
-			{
-				return value;
-			}
+			BY_CLIENT_ID.put(value.getClientId(), value);
 		}
-		
-		return null;
+	}
+	
+	/**
+	 * Retrieves a {@code CommissionItemType} based on its unique ID.<br>
+	 * This method searches the internal mapping for the provided {@code clientId}.
+	 * @param clientId The unique identifier of the commission item.
+	 * @return The corresponding {@code CommissionItemType} or {@code null} if not found.
+	 */
+	public static CommissionItemType findByClientId(int clientId)
+	{
+		return BY_CLIENT_ID.get(clientId);
 	}
 }

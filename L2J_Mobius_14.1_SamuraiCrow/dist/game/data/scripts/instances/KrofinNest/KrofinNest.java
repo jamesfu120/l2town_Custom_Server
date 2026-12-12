@@ -24,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
@@ -37,9 +36,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
-import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Handles the logic and progression for the {@code KrofinNest} instance.<br>
+ * This script manages NPC spawns, rewards, and specific event triggers within the zone.
  * @author CostyKiller, NasSeKa, Tanatos
  * @URL https://www.youtube.com/watch?v=0qM7YZ27T-Q
  * @URL https://l2central.info/main/locations/instance_zones/party/krofin_nest/?lang=ru
@@ -156,20 +156,6 @@ public class KrofinNest extends InstanceScript
 		KROTANION_120,
 		KROPION_120
 	};
-	private static final int[] KROTANION_MINION =
-	{
-		KROTANION_105,
-		KROTANION_110,
-		KROTANION_115,
-		KROTANION_120
-	};
-	private static final int[] KROPION_MINION =
-	{
-		KROPION_105,
-		KROPION_110,
-		KROPION_115,
-		KROPION_120
-	};
 	private static final int DUMMY = 19276;
 	
 	// Skills
@@ -210,6 +196,11 @@ public class KrofinNest extends InstanceScript
 	private static final int DOOR4_OPENING = 24257732;
 	private static final int BOSS_WATERFALL = 24257780;
 	
+	/**
+	 * Initializes the {@code KrofinNest} instance script.<br>
+	 * Sets up the starting NPCs and required talk IDs.<br>
+	 * Configures attack and kill IDs for all areas of the nest.
+	 */
 	public KrofinNest()
 	{
 		super(TEMPLATE_ID);
@@ -219,6 +210,13 @@ public class KrofinNest extends InstanceScript
 		addKillId(KROSHA_105, KROSHA_110, KROSHA_115, KROSHA_120, KROTANION_105, KROPION_105, KROTANION_110, KROPION_110, KROTANION_115, KROPION_115, KROTANION_120, KROPION_120);
 	}
 	
+	/**
+	 * Handles the dialogue, the party entry and the difficulty choice of the Krofin Nest instance.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -272,48 +270,8 @@ public class KrofinNest extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("check_status", 10000, null, player);
-					startQuestTimer("door_closed_effects", 1000, null, player);
-				}
-				break;
-			}
-			case "benusta_texts":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
-				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
-				{
-					switch (benustaText)
-					{
-						case 0:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 1);
-							break;
-						}
-						case 1:
-						{
-							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
-							startQuestTimer("benusta_texts", 4000, null, player);
-							world.getParameters().set("BENUSTA_TEXT", 2);
-							break;
-						}
-						case 2:
-						{
-							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
-							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
-							world.getParameters().set("BENUSTA_TEXT", 0);
-							break;
-						}
-					}
+					startScriptTimer("check_status", 10000, player);
+					startScriptTimer("door_closed_effects", 1000, player);
 				}
 				break;
 			}
@@ -329,7 +287,7 @@ public class KrofinNest extends InstanceScript
 				showOnScreenMsg(world, NpcStringId.LV_105_IS_SELECTED_PREPARE_FOR_BATTLE, ExShowScreenMessage.TOP_CENTER, 8000, true);
 				world.getNpc(INNER_BENUSTA).deleteMe();
 				world.setStatus(1);
-				startQuestTimer("door_closed_effects", 100, null, player);
+				startScriptTimer("door_closed_effects", 100, player);
 				break;
 			}
 			case "mediumInstance":
@@ -344,7 +302,7 @@ public class KrofinNest extends InstanceScript
 				showOnScreenMsg(world, NpcStringId.LV_110_IS_SELECTED_PREPARE_FOR_BATTLE, ExShowScreenMessage.TOP_CENTER, 8000, true);
 				world.getNpc(INNER_BENUSTA).deleteMe();
 				world.setStatus(1);
-				startQuestTimer("door_closed_effects", 100, null, player);
+				startScriptTimer("door_closed_effects", 100, player);
 				break;
 			}
 			case "hardInstance":
@@ -359,7 +317,7 @@ public class KrofinNest extends InstanceScript
 				showOnScreenMsg(world, NpcStringId.LV_115_IS_SELECTED_PREPARE_FOR_BATTLE, ExShowScreenMessage.TOP_CENTER, 8000, true);
 				world.getNpc(INNER_BENUSTA).deleteMe();
 				world.setStatus(1);
-				startQuestTimer("door_closed_effects", 100, null, player);
+				startScriptTimer("door_closed_effects", 100, player);
 				break;
 			}
 			case "extremeInstance":
@@ -374,7 +332,64 @@ public class KrofinNest extends InstanceScript
 				showOnScreenMsg(world, NpcStringId.LV_120_IS_SELECTED_PREPARE_FOR_BATTLE, ExShowScreenMessage.TOP_CENTER, 8000, true);
 				world.getNpc(INNER_BENUSTA).deleteMe();
 				world.setStatus(1);
-				startQuestTimer("door_closed_effects", 100, null, player);
+				startScriptTimer("door_closed_effects", 100, player);
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Krofin Nest instance.<br>
+	 * It manages the Benusta texts, the door animations, the Krosha fight and the instance status.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "benusta_texts":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final int benustaText = world.getParameters().getInt("BENUSTA_TEXT", 0);
+				if (world.getAliveNpcCount(INNER_BENUSTA) > 0)
+				{
+					switch (benustaText)
+					{
+						case 0:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_PARTY_LEADER_SHOULD_TALK_TO_ME_AND_SELECT_THE_DIFFICULTY_LEVEL);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 1);
+							break;
+						}
+						case 1:
+						{
+							showOnScreenMsg(world, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TAKE_INTO_ACCOUNT_THE_ABILITIES_OF_YOUR_PARTY_MEMBERS_WHEN_SELECTING_THE_DIFFICULTY);
+							startScriptTimer("benusta_texts", 4000, player);
+							world.getParameters().set("BENUSTA_TEXT", 2);
+							break;
+						}
+						case 2:
+						{
+							showOnScreenMsg(world, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY, ExShowScreenMessage.TOP_CENTER, 5000, true);
+							world.getNpc(INNER_BENUSTA).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THE_SELECTED_DIFFICULTY_CANNOT_BE_CHANGED_SO_CHOOSE_WISELY);
+							world.getParameters().set("BENUSTA_TEXT", 0);
+							break;
+						}
+					}
+				}
 				break;
 			}
 			case "door_closed_effects":
@@ -382,7 +397,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -416,7 +431,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -453,7 +468,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				switch (world.getStatus())
@@ -490,17 +505,22 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.getNpcsOfGroup("KROSHA_VORTEX").forEach(vortex ->
 				{
 					if (vortex != null)
 					{
-						ThreadPool.schedule(() -> addSkillCastDesire(vortex, vortex, WATER_VORTEX, 23), getRandom(300));
+						startScriptTimer("VORTEX_SKILL", getRandom(300), vortex);
 					}
 				});
-				startQuestTimer("first_room_skill", 6000, null, player);
+				startScriptTimer("first_room_skill", 6000, player);
+				break;
+			}
+			case "VORTEX_SKILL":
+			{
+				addSkillCastDesire(npc, npc, WATER_VORTEX, 23);
 				break;
 			}
 			case "third_room_skill":
@@ -508,13 +528,13 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				final Npc dummy = world.getNpc(DUMMY);
 				if ((dummy == null) || !isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				if (world.getStatus() < 7)
@@ -530,7 +550,7 @@ public class KrofinNest extends InstanceScript
 						dummy.broadcastPacket(new ExShowScreenMessage(NpcStringId.A_POWERFUL_AND_DANGEROUS_ENERGY_CAN_BE_FELT_OUTSIDE, ExShowScreenMessage.TOP_CENTER, 5000, true));
 					}
 					
-					startQuestTimer("third_room_skill", 15000, null, player);
+					startScriptTimer("third_room_skill", 15000, player);
 				}
 				break;
 			}
@@ -539,7 +559,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.getNpcs(KROSHA).forEach(krosha ->
@@ -552,21 +572,19 @@ public class KrofinNest extends InstanceScript
 						{
 							addSkillCastDesire(krosha, krosha, KROSHA_WAVE, 23);
 							world.getParameters().set("KROSHA_SKILL_USED", 1);
-							startQuestTimer("krosha_skills_start", 4500, krosha, player);
-							
+							startScriptTimer("krosha_skills_start", 4500, krosha, player);
 						}
 						else if (kroshnaSkillUsed == 1)
 						{
 							addSkillCastDesire(krosha, krosha, KROSHA_STAMP, 23);
 							world.getParameters().set("KROSHA_SKILL_USED", 2);
-							startQuestTimer("krosha_skills_start", 4500, krosha, player);
-							
+							startScriptTimer("krosha_skills_start", 4500, krosha, player);
 						}
 						else if (kroshnaSkillUsed == 2)
 						{
 							addSkillCastDesire(krosha, krosha, KROSHA_BEAM, 23);
 							world.getParameters().set("KROSHA_SKILL_USED", 0);
-							startQuestTimer("krosha_skills_start", 25000, krosha, player);
+							startScriptTimer("krosha_skills_start", 25000, krosha, player);
 						}
 					}
 				});
@@ -577,7 +595,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.getNpcs(KROSHA).forEach(krosha ->
@@ -589,7 +607,7 @@ public class KrofinNest extends InstanceScript
 					}
 				});
 				showOnScreenMsg(world, NpcStringId.IF_THE_WATER_BARRIER_IS_NOT_DESTROYED_IN_30_SEC_QUEEN_KROSHA_WILL_BE_FULLY_HEALED, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				startQuestTimer("krosha_restore_hp", 10000, null, player);
+				startScriptTimer("krosha_restore_hp", 10000, player);
 				break;
 			}
 			case "krosha_restore_hp":
@@ -597,7 +615,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				final boolean seconds20 = world.getParameters().getBoolean("SECONDS_20", false);
@@ -609,13 +627,13 @@ public class KrofinNest extends InstanceScript
 					{
 						showOnScreenMsg(world, NpcStringId.TWENTY_SECONDS_ARE_REMAINING_2, ExShowScreenMessage.TOP_CENTER, 5000, true);
 						world.getParameters().set("SECONDS_20", true);
-						startQuestTimer("krosha_restore_hp", 10000, null, player);
+						startScriptTimer("krosha_restore_hp", 10000, player);
 					}
 					else if (!seconds10)
 					{
 						showOnScreenMsg(world, NpcStringId.TEN_SECONDS_ARE_REMAINING_2, ExShowScreenMessage.TOP_CENTER, 5000, true);
 						world.getParameters().set("SECONDS_10", true);
-						startQuestTimer("krosha_restore_hp", 10000, null, player);
+						startScriptTimer("krosha_restore_hp", 10000, player);
 					}
 					else
 					{
@@ -628,7 +646,7 @@ public class KrofinNest extends InstanceScript
 								world.getParameters().set("KROSHA_BARRIER", false);
 								world.getParameters().set("SECONDS_20", false);
 								world.getParameters().set("SECONDS_10", false);
-								startQuestTimer("krosha_destroy_barrier", 1000, null, player);
+								startScriptTimer("krosha_destroy_barrier", 1000, player);
 							}
 						});
 					}
@@ -636,7 +654,7 @@ public class KrofinNest extends InstanceScript
 				else
 				{
 					showOnScreenMsg(world, NpcStringId.WATER_BARRIER_IS_DESTROYED, ExShowScreenMessage.TOP_CENTER, 7000, true);
-					startQuestTimer("krosha_destroy_barrier", 1000, null, player);
+					startScriptTimer("krosha_destroy_barrier", 1000, player);
 				}
 				break;
 			}
@@ -645,7 +663,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				world.getNpcs(KROSHA).forEach(krosha ->
@@ -663,7 +681,7 @@ public class KrofinNest extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (!isInInstance(world))
 				{
-					return null;
+					return;
 				}
 				
 				final String instanceLv = world.getParameters().getString("INSTANCE_LEVEL", null);
@@ -676,8 +694,8 @@ public class KrofinNest extends InstanceScript
 							world.spawnGroup("BENUSTA");
 						}
 						
-						startQuestTimer("benusta_texts", 5000, null, player);
-						startQuestTimer("check_status", 5000, null, player);
+						startScriptTimer("benusta_texts", 5000, player);
+						startScriptTimer("check_status", 5000, player);
 						break;
 					}
 					case 1:
@@ -736,8 +754,8 @@ public class KrofinNest extends InstanceScript
 						}
 						
 						world.spawnGroup("KROSHA_VORTEX");
-						startQuestTimer("first_room_skill", 1000, null, player);
-						startQuestTimer("check_status", 5000, null, player);
+						startScriptTimer("first_room_skill", 1000, player);
+						startScriptTimer("check_status", 5000, player);
 						world.setReenterTime();
 						break;
 					}
@@ -746,14 +764,14 @@ public class KrofinNest extends InstanceScript
 						if ((world.getAliveNpcCount(FIRST_AREA_105) == 0) && (world.getAliveNpcCount(FIRST_AREA_110) == 0) && (world.getAliveNpcCount(FIRST_AREA_115) == 0) && (world.getAliveNpcCount(FIRST_AREA_120) == 0))
 						{
 							world.setStatus(3);
-							startQuestTimer("door_closed_effects", 10000, null, player);
-							startQuestTimer("door_opening_effects", 5000, null, player);
-							startQuestTimer("door_effects_off", 8000, null, player);
-							startQuestTimer("check_status", 20000, null, player);
+							startScriptTimer("door_closed_effects", 10000, player);
+							startScriptTimer("door_opening_effects", 5000, player);
+							startScriptTimer("door_effects_off", 8000, player);
+							startScriptTimer("check_status", 20000, player);
 						}
 						else
 						{
-							startQuestTimer("check_status", 1000, null, player);
+							startScriptTimer("check_status", 1000, player);
 						}
 						break;
 					}
@@ -871,7 +889,7 @@ public class KrofinNest extends InstanceScript
 							}
 						}
 						
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 4:
@@ -879,18 +897,18 @@ public class KrofinNest extends InstanceScript
 						if ((world.getAliveNpcCount(SECOND_AREA_105) == 0) && (world.getAliveNpcCount(SECOND_AREA_110) == 0) && (world.getAliveNpcCount(SECOND_AREA_115) == 0) && (world.getAliveNpcCount(SECOND_AREA_120) == 0))
 						{
 							world.setStatus(5);
-							startQuestTimer("door_closed_effects", 5000, null, player);
-							startQuestTimer("door_opening_effects", 5000, null, player);
-							startQuestTimer("door_effects_off", 8000, null, player);
+							startScriptTimer("door_closed_effects", 5000, player);
+							startScriptTimer("door_opening_effects", 5000, player);
+							startScriptTimer("door_effects_off", 8000, player);
 							world.getParameters().set("FIRST_WAVE", false);
 							world.getParameters().set("SECOND_WAVE", false);
 							world.getParameters().set("THRID_WAVE", false);
 							world.getParameters().set("FOURTH_WAVE", false);
-							startQuestTimer("check_status", 20000, null, player);
+							startScriptTimer("check_status", 20000, player);
 						}
 						else
 						{
-							startQuestTimer("check_status", 1000, null, player);
+							startScriptTimer("check_status", 1000, player);
 						}
 						break;
 					}
@@ -909,7 +927,7 @@ public class KrofinNest extends InstanceScript
 									world.spawnGroup("THIRD_AREA_105");
 									world.getParameters().set("FIRST_WAVE", true);
 									showOnScreenMsg(world, NpcStringId.EXCELLENT_BUT_THAT_S_IT, ExShowScreenMessage.TOP_CENTER, 7000, true);
-									startQuestTimer("third_room_skill", 5000, null, player);
+									startScriptTimer("third_room_skill", 5000, player);
 								}
 								else if (!secondWave)
 								{
@@ -936,7 +954,7 @@ public class KrofinNest extends InstanceScript
 									world.spawnGroup("THIRD_AREA_110");
 									world.getParameters().set("FIRST_WAVE", true);
 									showOnScreenMsg(world, NpcStringId.EXCELLENT_BUT_THAT_S_IT, ExShowScreenMessage.TOP_CENTER, 7000, true);
-									startQuestTimer("third_room_skill", 5000, null, player);
+									startScriptTimer("third_room_skill", 5000, player);
 								}
 								else if (!secondWave)
 								{
@@ -963,7 +981,7 @@ public class KrofinNest extends InstanceScript
 									world.spawnGroup("THIRD_AREA_115");
 									world.getParameters().set("FIRST_WAVE", true);
 									showOnScreenMsg(world, NpcStringId.EXCELLENT_BUT_THAT_S_IT, ExShowScreenMessage.TOP_CENTER, 7000, true);
-									startQuestTimer("third_room_skill", 5000, null, player);
+									startScriptTimer("third_room_skill", 5000, player);
 								}
 								else if (!secondWave)
 								{
@@ -990,7 +1008,7 @@ public class KrofinNest extends InstanceScript
 									world.spawnGroup("THIRD_AREA_120");
 									world.getParameters().set("FIRST_WAVE", true);
 									showOnScreenMsg(world, NpcStringId.EXCELLENT_BUT_THAT_S_IT, ExShowScreenMessage.TOP_CENTER, 7000, true);
-									startQuestTimer("third_room_skill", 5000, null, player);
+									startScriptTimer("third_room_skill", 5000, player);
 								}
 								else if (!secondWave)
 								{
@@ -1013,7 +1031,7 @@ public class KrofinNest extends InstanceScript
 						}
 						
 						world.spawnGroup("THIRD_AREA_DUMMY");
-						startQuestTimer("check_status", 10000, null, player);
+						startScriptTimer("check_status", 10000, player);
 						break;
 					}
 					case 6:
@@ -1021,14 +1039,14 @@ public class KrofinNest extends InstanceScript
 						if ((world.getAliveNpcCount(THIRD_AREA_105) == 0) && (world.getAliveNpcCount(THIRD_AREA_110) == 0) && (world.getAliveNpcCount(THIRD_AREA_115) == 0) && (world.getAliveNpcCount(THIRD_AREA_120) == 0))
 						{
 							world.setStatus(7);
-							startQuestTimer("door_closed_effects", 5000, null, player);
-							startQuestTimer("door_opening_effects", 5000, null, player);
-							startQuestTimer("door_effects_off", 8000, null, player);
-							startQuestTimer("check_status", 20000, null, player);
+							startScriptTimer("door_closed_effects", 5000, player);
+							startScriptTimer("door_opening_effects", 5000, player);
+							startScriptTimer("door_effects_off", 8000, player);
+							startScriptTimer("check_status", 20000, player);
 						}
 						else
 						{
-							startQuestTimer("check_status", 1000, null, player);
+							startScriptTimer("check_status", 1000, player);
 						}
 						break;
 					}
@@ -1088,7 +1106,7 @@ public class KrofinNest extends InstanceScript
 						}
 						
 						showOnScreenMsg(world, NpcStringId.WE_ARE_TWO_IN_ONE_WE_WON_T_LOSE_TO_YOU_2, ExShowScreenMessage.TOP_CENTER, 7000, true);
-						startQuestTimer("check_status", 1000, null, player);
+						startScriptTimer("check_status", 1000, player);
 						break;
 					}
 					case 8:
@@ -1096,8 +1114,8 @@ public class KrofinNest extends InstanceScript
 						if ((world.getAliveNpcCount(FOURTH_AREA_105) == 0) && (world.getAliveNpcCount(FOURTH_AREA_110) == 0) && (world.getAliveNpcCount(FOURTH_AREA_115) == 0) && (world.getAliveNpcCount(FOURTH_AREA_120) == 0))
 						{
 							world.setStatus(9);
-							startQuestTimer("door_opening_effects", 5000, null, player);
-							startQuestTimer("door_effects_off", 8000, null, player);
+							startScriptTimer("door_opening_effects", 5000, player);
+							startScriptTimer("door_effects_off", 8000, player);
 							switch (instanceLv)
 							{
 								case "105":
@@ -1125,17 +1143,23 @@ public class KrofinNest extends InstanceScript
 							world.broadcastPacket(new OnEventTrigger(BOSS_WATERFALL, true));
 						}
 						
-						startQuestTimer("check_status", 1000, null, player);
+						startScriptTimer("check_status", 1000, player);
 						break;
 					}
 				}
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Determines the correct dialogue to show when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is in an instance and identifies their role.<br>
+	 * It returns different HTML files based on whether the player is a party leader or a GM.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the path to the dialogue file, or {@code null} if no dialogue should play.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -1161,6 +1185,15 @@ public class KrofinNest extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if specific bosses are being hit to spawn minions.<br>
+	 * It ensures that minion groups only spawn once per instance status.
+	 * @param npc The {@code Npc} entity that was attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt during the attack.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -1174,13 +1207,13 @@ public class KrofinNest extends InstanceScript
 			{
 				if (!kroshnaSkills)
 				{
-					startQuestTimer("krosha_skills_start", 25000, npc, attacker);
+					startScriptTimer("krosha_skills_start", 25000, npc, attacker);
 					world.getParameters().set("KROSHA_SKILLS", true);
 				}
 				
 				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)) && !kroshnaUD)
 				{
-					startQuestTimer("krosha_barrier_start", 100, null, attacker);
+					startScriptTimer("krosha_barrier_start", 100, attacker);
 					world.getParameters().set("KROSHA_BARRIER", true);
 				}
 				
@@ -1198,40 +1231,62 @@ public class KrofinNest extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages special spawns and instance completion based on the defeated enemy.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (isInInstance(world))
 		{
-			final Party party = world.getFirstPlayer().getParty();
+			final Player firstPlayer = world.getFirstPlayer();
+			final Party party = firstPlayer != null ? firstPlayer.getParty() : null;
 			final Player randomPlayer = party != null ? party.getRandomPlayer() : null;
 			final boolean minionKilled = world.getParameters().getBoolean("MINION_KILLED", false);
 			if (world.getStatus() == 8)
 			{
-				if (ArrayUtil.contains(KROTANION_MINION, npc.getId()) && !minionKilled)
+				if (!minionKilled)
 				{
-					showOnScreenMsg(world, NpcStringId.IN_ANGER_KROPION_PROTECTS_HIMSELF_WITH_A_CURSE, ExShowScreenMessage.TOP_CENTER, 7000, true);
-					world.getParameters().set("MINION_KILLED", true);
-					world.getPlayers().forEach(player ->
+					switch (npc.getId())
 					{
-						if (player != null)
+						case KROTANION_105:
+						case KROTANION_110:
+						case KROTANION_115:
+						case KROTANION_120:
 						{
-							KROPION_CURSE.getSkill().applyEffects(player, player);
+							showOnScreenMsg(world, NpcStringId.IN_ANGER_KROPION_PROTECTS_HIMSELF_WITH_A_CURSE, ExShowScreenMessage.TOP_CENTER, 7000, true);
+							world.getParameters().set("MINION_KILLED", true);
+							world.getPlayers().forEach(player ->
+							{
+								if (player != null)
+								{
+									KROPION_CURSE.getSkill().applyEffects(player, player);
+								}
+							});
+							break;
 						}
-					});
-				}
-				else if (ArrayUtil.contains(KROPION_MINION, npc.getId()) && !minionKilled)
-				{
-					showOnScreenMsg(world, NpcStringId.IN_ANGER_KROTANION_PUTS_A_CURSE_ON_THOSE_AROUND_HIM, ExShowScreenMessage.TOP_CENTER, 7000, true);
-					world.getParameters().set("MINION_KILLED", true);
-					world.getPlayers().forEach(player ->
-					{
-						if (player != null)
+						case KROPION_105:
+						case KROPION_110:
+						case KROPION_115:
+						case KROPION_120:
 						{
-							KROTANION_CURSE.getSkill().applyEffects(player, player);
+							showOnScreenMsg(world, NpcStringId.IN_ANGER_KROTANION_PUTS_A_CURSE_ON_THOSE_AROUND_HIM, ExShowScreenMessage.TOP_CENTER, 7000, true);
+							world.getParameters().set("MINION_KILLED", true);
+							world.getPlayers().forEach(player ->
+							{
+								if (player != null)
+								{
+									KROTANION_CURSE.getSkill().applyEffects(player, player);
+								}
+							});
+							break;
 						}
-					});
+					}
 				}
 			}
 			else if (world.getStatus() == 9)
@@ -1315,12 +1370,24 @@ public class KrofinNest extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the initial party member count in the instance parameters.<br>
+	 * If the {@code player} is not in a party, it defaults to 1.
+	 * @param instance The {@code Instance} being created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
 		instance.getParameters().set("INITIAL_PARTY_MEMBERS", player.getParty() != null ? player.getParty().getMemberCount() : 1);
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code KrofinNest} class.<br>
+	 * It initializes a new instance of {@code KrofinNest}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KrofinNest();

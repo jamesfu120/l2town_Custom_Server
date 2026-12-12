@@ -27,10 +27,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.herobook.ExHeroBookShowUI;
 
 /**
+ * Handles the logic for {@code HeroBook} items.<br>
+ * This class manages interactions when a player uses or views a hero book.<br>
+ * It ensures that the correct UI is displayed to the user.
  * @author Fakee
  */
 public class HeroBook implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a player before opening the hero book UI.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use action should be forced.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

@@ -36,6 +36,8 @@ import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents the data structure for a specific level within a mission.<br>
+ * This class handles the parsing and storage of mission requirements and rewards from XML files.
  * @author Index
  */
 public class MissionLevel implements IXmlReader
@@ -45,11 +47,20 @@ public class MissionLevel implements IXmlReader
 	private final Map<Integer, MissionLevelHolder> _template = new HashMap<>();
 	private int _currentSeason;
 	
+	/**
+	 * Initializes a new instance of the {@code MissionLevel} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected MissionLevel()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the mission level data from the XML file.<br>
+	 * This method clears existing templates and parses the configuration.<br>
+	 * It logs the number of seasons loaded if any exist.
+	 */
 	@Override
 	public void load()
 	{
@@ -65,6 +76,12 @@ public class MissionLevel implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML document to populate mission level data.<br>
+	 * This method reads rewards and experience tables from the provided file.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -109,26 +126,43 @@ public class MissionLevel implements IXmlReader
 					bonusReward.set(new ItemHolder(bonusRewardSet.getInt("itemId"), bonusRewardSet.getLong("itemCount")));
 				});
 				int bonusLevel = normalReward.get().keySet().stream().max(Integer::compare).orElse(maxLevel.get());
-				if (bonusLevel == maxLevel.get())
+				final int currentMaxLevel = maxLevel.get();
+				if (bonusLevel == currentMaxLevel)
 				{
 					bonusLevel = bonusLevel - 1;
 				}
 				
-				_template.put(season.get(), new MissionLevelHolder(maxLevel.get(), bonusLevel + 1, xpForLevel.get(), normalReward.get(), keyReward.get(), specialReward.get(), bonusReward.get(), bonusRewardByLevelUp.get(), bonusRewardIsAvailable.get()));
+				_template.put(season.get(), new MissionLevelHolder(currentMaxLevel, bonusLevel + 1, xpForLevel.get(), normalReward.get(), keyReward.get(), specialReward.get(), bonusReward.get(), bonusRewardByLevelUp.get(), bonusRewardIsAvailable.get()));
 			});
 		});
 	}
 	
+	/**
+	 * Retrieves the current active season.<br>
+	 * This value is loaded from the configuration data.
+	 * @return The {@code int} representing the current season.
+	 */
 	public int getCurrentSeason()
 	{
 		return _currentSeason;
 	}
 	
+	/**
+	 * Retrieves the mission data for a specific season.<br>
+	 * This method looks up the {@code MissionLevelHolder} using the provided ID.
+	 * @param season The unique identifier for the season.
+	 * @return The {@code MissionLevelHolder} associated with the given season, or {@code null} if not found.
+	 */
 	public MissionLevelHolder getMissionBySeason(int season)
 	{
 		return _template.get(season);
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code MissionLevel}.<br>
+	 * Use this method to get the global manager for mission levels.
+	 * @return The single instance of {@code MissionLevel}.
+	 */
 	public static MissionLevel getInstance()
 	{
 		return MissionLevel.SingletonHolder.INSTANCE;

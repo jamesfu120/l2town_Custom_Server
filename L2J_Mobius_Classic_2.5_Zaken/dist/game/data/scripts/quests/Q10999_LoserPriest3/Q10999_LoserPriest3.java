@@ -96,6 +96,11 @@ public class Q10999_LoserPriest3 extends Quest
 			}
 			case "30650-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2);
 				showOnScreenMsg(player, NpcStringId.GO_HUNTING_AND_KILL_RED_EYE_BARBED_BATS, ExShowScreenMessage.TOP_CENTER, 10000);

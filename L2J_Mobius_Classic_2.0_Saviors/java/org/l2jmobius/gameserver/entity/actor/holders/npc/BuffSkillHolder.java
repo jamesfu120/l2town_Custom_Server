@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.npc;
 
 /**
- * A container used for schemes buffer.
+ * This class serves as a container for the {@code schemes} buffer.<br>
+ * It is used to manage and store specific buff-related data for NPCs.
  */
 public class BuffSkillHolder
 {
@@ -31,6 +32,15 @@ public class BuffSkillHolder
 	private final String _type;
 	private final String _description;
 	
+	/**
+	 * Creates a new instance of {@code BuffSkillHolder}.<br>
+	 * This constructor initializes all fields for a specific buff skill.
+	 * @param id The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param price The cost required to obtain the skill.
+	 * @param type The category or classification of the skill.
+	 * @param description A text summary explaining what the skill does.
+	 */
 	public BuffSkillHolder(int id, int level, int price, String type, String description)
 	{
 		_id = id;
@@ -40,26 +50,51 @@ public class BuffSkillHolder
 		_description = description;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code BuffSkillHolder}.<br>
+	 * This value is used to identify a specific skill in the system.
+	 * @return The unique integer ID of the buff skill.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the current level of the buff skill.<br>
+	 * This value is stored in the {@code BuffSkillHolder} instance.
+	 * @return The integer level of the skill.
+	 */
 	public int getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Retrieves the cost of the buff skill.<br>
+	 * This value is returned as an {@code int}.
+	 * @return The price of the skill.
+	 */
 	public int getPrice()
 	{
 		return _price;
 	}
 	
+	/**
+	 * Retrieves the type of the buff skill.<br>
+	 * This value identifies the category of the skill.
+	 * @return The {@code String} representing the skill type.
+	 */
 	public String getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Retrieves the descriptive text for this buff skill.<br>
+	 * This string provides details about what the skill does.
+	 * @return The description of the buff skill as a {@code String}.
+	 */
 	public String getDescription()
 	{
 		return _description;

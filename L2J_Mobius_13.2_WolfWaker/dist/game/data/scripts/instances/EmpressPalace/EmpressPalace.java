@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the logic and progression for the {@code EmpressPalace} instance.<br>
+ * This class handles all script events, NPC interactions, and cinematic triggers within this specific zone.
  * @author Tanatos
  * @URL https://www.youtube.com/watch?v=IfSt5NeTelc
  * @URL https://l2central.info/main/articles/2934.html
@@ -57,9 +59,7 @@ public class EmpressPalace extends InstanceScript
 	private static final int RAMONA_2_NORMAL = 26544;
 	private static final int RAMONA_FINAL_NORMAL = 26545;
 	
-	// Skills
-	// private static final SkillHolder RAMONA_SPAWN = new SkillHolder(62102, 1); // Giant Empress' Teleport
-	// 1st Ramona
+	// Giant Empress' Teleport 1st Ramona.
 	private static final SkillHolder RAMONA_MAGIC = new SkillHolder(62101, 1); // Giant Empress' Magic
 	private static final SkillHolder RAMONA_THUNDER_EASY = new SkillHolder(62103, 1); // Giant Empress' Slow
 	private static final SkillHolder RAMONA_THUNDER_NORMAL = new SkillHolder(62103, 2); // Giant Empress' Slow
@@ -96,6 +96,10 @@ public class EmpressPalace extends InstanceScript
 	private static final int TEMPLATE_ID_EASY = 344;
 	private static final int TEMPLATE_ID_NORMAL = 345;
 	
+	/**
+	 * Initializes the {@code EmpressPalace} instance script.<br>
+	 * Sets up the required attack, kill, and spawn IDs for both easy and normal modes.
+	 */
 	public EmpressPalace()
 	{
 		super(TEMPLATE_ID_EASY, TEMPLATE_ID_NORMAL);
@@ -104,6 +108,15 @@ public class EmpressPalace extends InstanceScript
 		addSpawnId(CONTROLLER, DUMMY, RAMONA_DUMMY, RAMONA_1_EASY, RAMONA_2_EASY, RAMONA_1_NORMAL, RAMONA_2_NORMAL, RAMONA_FINAL_NORMAL);
 	}
 	
+	/**
+	 * Handles various events within the Empress Palace instance.<br>
+	 * It manages entry requirements for parties and GMs.<br>
+	 * It also handles quest timers, cinematic triggers, and NPC actions.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} value or {@code null} if the event is not handled.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -177,298 +190,316 @@ public class EmpressPalace extends InstanceScript
 			
 			if (player.getInstanceWorld() != null)
 			{
-				startQuestTimer("startInstance", 10000, null, player);
-				startQuestTimer("startTimer", 10000, null, player);
-			}
-		}
-		else
-		{
-			final Instance world = player.getInstanceWorld();
-			if (!isInInstance(world))
-			{
-				return null;
-			}
-			
-			switch (event)
-			{
-				case "startInstance":
-				{
-					
-					showOnScreenMsg(world, NpcStringId.YOU_CAN_STAY_IN_THE_ZONE_FOR_6_MIN_DESTROY_THE_MAGIC_DEVICE, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "startTimer":
-				{
-					startQuestTimer("fiveMin", 60000, null, player);
-					startQuestTimer("fourMin", 120000, null, player);
-					startQuestTimer("threeMin", 180000, null, player);
-					startQuestTimer("twoMin", 240000, null, player);
-					startQuestTimer("oneMin", 300000, null, player);
-					startQuestTimer("tenSec", 350000, null, player);
-					startQuestTimer("nineSec", 351000, null, player);
-					startQuestTimer("eightSec", 352000, null, player);
-					startQuestTimer("sevenSec", 353000, null, player);
-					startQuestTimer("sixSec", 354000, null, player);
-					startQuestTimer("fiveSec", 355000, null, player);
-					startQuestTimer("fourSec", 356000, null, player);
-					startQuestTimer("threeSec", 357000, null, player);
-					startQuestTimer("twoSec", 358000, null, player);
-					startQuestTimer("oneSec", 359000, null, player);
-					startQuestTimer("endInstance", 360000, null, player);
-					break;
-				}
-				case "fiveMin":
-				{
-					showOnScreenMsg(world, NpcStringId.FIVE_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "fourMin":
-				{
-					showOnScreenMsg(world, NpcStringId.FOUR_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "threeMin":
-				{
-					showOnScreenMsg(world, NpcStringId.THREE_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "twoMin":
-				{
-					showOnScreenMsg(world, NpcStringId.TWO_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "oneMin":
-				{
-					showOnScreenMsg(world, NpcStringId.ONE_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "tenSec":
-				{
-					showOnScreenMsg(world, NpcStringId.TEN_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "nineSec":
-				{
-					showOnScreenMsg(world, NpcStringId.NINE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "eightSec":
-				{
-					showOnScreenMsg(world, NpcStringId.EIGHT_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "sevenSec":
-				{
-					showOnScreenMsg(world, NpcStringId.SEVEN_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "sixSec":
-				{
-					showOnScreenMsg(world, NpcStringId.SIX_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "fiveSec":
-				{
-					showOnScreenMsg(world, NpcStringId.FIVE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "fourSec":
-				{
-					showOnScreenMsg(world, NpcStringId.FOUR_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "threeSec":
-				{
-					showOnScreenMsg(world, NpcStringId.THREE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "twoSec":
-				{
-					showOnScreenMsg(world, NpcStringId.TWO_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "oneSec":
-				{
-					showOnScreenMsg(world, NpcStringId.ONE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "endInstance":
-				{
-					world.destroy();
-					break;
-				}
-				case "spawnRamona":
-				{
-					world.spawnGroup("RAMONA_1");
-					startQuestTimer("ramonaFirstMsg", 10000, null, player);
-					break;
-				}
-				case "ramonaFirstTransform":
-				{
-					playMovie(world, Movie.SC_RAMONA_TRANS_A);
-					world.spawnGroup("RAMONA_2");
-					startQuestTimer("ramonaSecondMsg", 10000, null, player);
-					break;
-				}
-				case "ramonaLastTransform":
-				{
-					if (isEasyMode(world))
-					{
-						playMovie(world, Movie.SC_RAMONA_TRANS_A);
-						startQuestTimer("ramonaSecondtMsg", 10000, null, player);
-					}
-					else
-					{
-						playMovie(world, Movie.SC_RAMONA_TRANS_B);
-						startQuestTimer("ramonaThirdMsg", 10000, null, player);
-					}
-					
-					world.spawnGroup("RAMONA_FINAL");
-					break;
-				}
-				case "ramonaFirstMsg":
-				{
-					showOnScreenMsg(world, NpcStringId.THE_GIANTS_WILL_RETURN_YOU_CAN_T_STOP_US, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "ramonaSecondMsg":
-				{
-					showOnScreenMsg(world, NpcStringId.THERE_IS_ENOUGH_SUFFERING_FOR_EVERYONE, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "ramonaThirdMsg":
-				{
-					showOnScreenMsg(world, NpcStringId.CAN_YOU_FEEL_IT_IT_S_TRUE_DESPAIR, ExShowScreenMessage.TOP_CENTER, 10000);
-					break;
-				}
-				case "ramonaThunder":
-				{
-					for (int i = 0; i < (getRandom(7) + 2); i++)
-					{
-						addSpawn(DUMMY, player.getX() + getRandom(-800, 800), player.getY() + getRandom(-800, 800), player.getZ() + 20, 0, false, 5000, false, world.getId());
-					}
-					
-					startQuestTimer("ramonaThunderCast", 500, null, player);
-					break;
-				}
-				case "ramonaThunderCast":
-				{
-					world.getAliveNpcs(DUMMY).forEach(dummy ->
-					{
-						if (dummy != null)
-						{
-							dummy.doCast(isEasyMode(world) ? RAMONA_THUNDER_EASY.getSkill() : RAMONA_THUNDER_NORMAL.getSkill());
-						}
-					});
-					break;
-				}
-				case "ramonaChain":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_1_EASY) : world.getNpc(RAMONA_1_NORMAL);
-					if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_CHAIN.getSkill()))
-					{
-						ramona.doCast(RAMONA_CHAIN.getSkill());
-						showOnScreenMsg(world, NpcStringId.YOU_CAN_RUN_FROM_ME_BUT_YOU_CAN_T_ESCAPE_THE_SUFFERING, ExShowScreenMessage.TOP_CENTER, 10000);
-						startQuestTimer("ramonaChaos", 1700, null, player);
-					}
-					break;
-				}
-				case "ramonaChaos":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_1_EASY) : world.getNpc(RAMONA_1_NORMAL);
-					if (ramona != null)
-					{
-						ramona.abortCast();
-						ramona.doCast(RAMONA_CHAOS.getSkill());
-					}
-					break;
-				}
-				case "ramonaYellowArrowCast":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_YELLOW_ARROW_CAST.getSkill()))
-					{
-						ramona.doCast(RAMONA_YELLOW_ARROW_CAST.getSkill());
-						startQuestTimer("ramonaYellowArrow", 2700, null, player);
-					}
-					break;
-				}
-				case "ramonaYellowArrow":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if (ramona != null)
-					{
-						ramona.abortCast();
-						ramona.doCast(isEasyMode(world) ? RAMONA_YELLOW_ARROW_EASY.getSkill() : RAMONA_YELLOW_ARROW_NORMAL.getSkill());
-					}
-					break;
-				}
-				case "ramonaBlueArrowCast":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_BLUE_ARROW_CAST.getSkill()))
-					{
-						ramona.doCast(RAMONA_BLUE_ARROW_CAST.getSkill());
-						startQuestTimer("ramonaBlueArrow", 2700, null, player);
-					}
-					break;
-				}
-				case "ramonaBlueArrow":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if (ramona != null)
-					{
-						ramona.abortCast();
-						ramona.doCast(isEasyMode(world) ? RAMONA_BLUE_ARROW_EASY.getSkill() : RAMONA_BLUE_ARROW_NORMAL.getSkill());
-					}
-					break;
-				}
-				case "ramonaPurpleArrowCast":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_PURPLE_ARROW_CAST.getSkill()))
-					{
-						ramona.doCast(RAMONA_PURPLE_ARROW_CAST.getSkill());
-						startQuestTimer("ramonaPurpleArrow", 2700, null, player);
-					}
-					break;
-				}
-				case "ramonaPurpleArrow":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if (ramona != null)
-					{
-						ramona.abortCast();
-						ramona.doCast(isEasyMode(world) ? RAMONA_PURPLE_ARROW_EASY.getSkill() : RAMONA_PURPLE_ARROW_NORMAL.getSkill());
-					}
-					break;
-				}
-				case "ramonaRedArrowCast":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_RED_ARROW_CAST.getSkill()))
-					{
-						ramona.doCast(RAMONA_RED_ARROW_CAST.getSkill());
-						startQuestTimer("ramonaRedArrow", 2700, null, player);
-					}
-					break;
-				}
-				case "ramonaRedArrow":
-				{
-					final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
-					if (ramona != null)
-					{
-						ramona.abortCast();
-						ramona.doCast(isEasyMode(world) ? RAMONA_RED_ARROW_EASY.getSkill() : RAMONA_RED_ARROW_NORMAL.getSkill());
-					}
-					break;
-				}
+				startScriptTimer("startInstance", 10000, player);
+				startScriptTimer("startTimer", 10000, player);
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timed events of the Empress Palace instance.<br>
+	 * It shows the remaining time, spawns the Ramona groups and runs the Ramona skill casts.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = player.getInstanceWorld();
+		if (!isInInstance(world))
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "startInstance":
+			{
+				showOnScreenMsg(world, NpcStringId.YOU_CAN_STAY_IN_THE_ZONE_FOR_6_MIN_DESTROY_THE_MAGIC_DEVICE, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "startTimer":
+			{
+				startScriptTimer("fiveMin", 60000, player);
+				startScriptTimer("fourMin", 120000, player);
+				startScriptTimer("threeMin", 180000, player);
+				startScriptTimer("twoMin", 240000, player);
+				startScriptTimer("oneMin", 300000, player);
+				startScriptTimer("tenSec", 350000, player);
+				startScriptTimer("nineSec", 351000, player);
+				startScriptTimer("eightSec", 352000, player);
+				startScriptTimer("sevenSec", 353000, player);
+				startScriptTimer("sixSec", 354000, player);
+				startScriptTimer("fiveSec", 355000, player);
+				startScriptTimer("fourSec", 356000, player);
+				startScriptTimer("threeSec", 357000, player);
+				startScriptTimer("twoSec", 358000, player);
+				startScriptTimer("oneSec", 359000, player);
+				startScriptTimer("endInstance", 360000, player);
+				break;
+			}
+			case "fiveMin":
+			{
+				showOnScreenMsg(world, NpcStringId.FIVE_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "fourMin":
+			{
+				showOnScreenMsg(world, NpcStringId.FOUR_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "threeMin":
+			{
+				showOnScreenMsg(world, NpcStringId.THREE_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "twoMin":
+			{
+				showOnScreenMsg(world, NpcStringId.TWO_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "oneMin":
+			{
+				showOnScreenMsg(world, NpcStringId.ONE_MIN_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "tenSec":
+			{
+				showOnScreenMsg(world, NpcStringId.TEN_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "nineSec":
+			{
+				showOnScreenMsg(world, NpcStringId.NINE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "eightSec":
+			{
+				showOnScreenMsg(world, NpcStringId.EIGHT_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "sevenSec":
+			{
+				showOnScreenMsg(world, NpcStringId.SEVEN_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "sixSec":
+			{
+				showOnScreenMsg(world, NpcStringId.SIX_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "fiveSec":
+			{
+				showOnScreenMsg(world, NpcStringId.FIVE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "fourSec":
+			{
+				showOnScreenMsg(world, NpcStringId.FOUR_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "threeSec":
+			{
+				showOnScreenMsg(world, NpcStringId.THREE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "twoSec":
+			{
+				showOnScreenMsg(world, NpcStringId.TWO_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "oneSec":
+			{
+				showOnScreenMsg(world, NpcStringId.ONE_SEC_LEFT, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "endInstance":
+			{
+				world.destroy();
+				break;
+			}
+			case "spawnRamona":
+			{
+				world.spawnGroup("RAMONA_1");
+				startScriptTimer("ramonaFirstMsg", 10000, player);
+				break;
+			}
+			case "ramonaFirstTransform":
+			{
+				playMovie(world, Movie.SC_RAMONA_TRANS_A);
+				world.spawnGroup("RAMONA_2");
+				startScriptTimer("ramonaSecondMsg", 10000, player);
+				break;
+			}
+			case "ramonaLastTransform":
+			{
+				if (isEasyMode(world))
+				{
+					playMovie(world, Movie.SC_RAMONA_TRANS_A);
+					startScriptTimer("ramonaSecondtMsg", 10000, player);
+				}
+				else
+				{
+					playMovie(world, Movie.SC_RAMONA_TRANS_B);
+					startScriptTimer("ramonaThirdMsg", 10000, player);
+				}
+				
+				world.spawnGroup("RAMONA_FINAL");
+				break;
+			}
+			case "ramonaFirstMsg":
+			{
+				showOnScreenMsg(world, NpcStringId.THE_GIANTS_WILL_RETURN_YOU_CAN_T_STOP_US, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "ramonaSecondMsg":
+			{
+				showOnScreenMsg(world, NpcStringId.THERE_IS_ENOUGH_SUFFERING_FOR_EVERYONE, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "ramonaThirdMsg":
+			{
+				showOnScreenMsg(world, NpcStringId.CAN_YOU_FEEL_IT_IT_S_TRUE_DESPAIR, ExShowScreenMessage.TOP_CENTER, 10000);
+				break;
+			}
+			case "ramonaThunder":
+			{
+				for (int i = 0; i < (getRandom(7) + 2); i++)
+				{
+					addSpawn(DUMMY, player.getX() + getRandom(-800, 800), player.getY() + getRandom(-800, 800), player.getZ() + 20, 0, false, 5000, false, world.getId());
+				}
+				
+				startScriptTimer("ramonaThunderCast", 500, player);
+				break;
+			}
+			case "ramonaThunderCast":
+			{
+				world.getAliveNpcs(DUMMY).forEach(dummy ->
+				{
+					if (dummy != null)
+					{
+						dummy.doCast(isEasyMode(world) ? RAMONA_THUNDER_EASY.getSkill() : RAMONA_THUNDER_NORMAL.getSkill());
+					}
+				});
+				break;
+			}
+			case "ramonaChain":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_1_EASY) : world.getNpc(RAMONA_1_NORMAL);
+				if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_CHAIN.getSkill()))
+				{
+					ramona.doCast(RAMONA_CHAIN.getSkill());
+					showOnScreenMsg(world, NpcStringId.YOU_CAN_RUN_FROM_ME_BUT_YOU_CAN_T_ESCAPE_THE_SUFFERING, ExShowScreenMessage.TOP_CENTER, 10000);
+					startScriptTimer("ramonaChaos", 1700, player);
+				}
+				break;
+			}
+			case "ramonaChaos":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_1_EASY) : world.getNpc(RAMONA_1_NORMAL);
+				if (ramona != null)
+				{
+					ramona.abortCast();
+					ramona.doCast(RAMONA_CHAOS.getSkill());
+				}
+				break;
+			}
+			case "ramonaYellowArrowCast":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_YELLOW_ARROW_CAST.getSkill()))
+				{
+					ramona.doCast(RAMONA_YELLOW_ARROW_CAST.getSkill());
+					startScriptTimer("ramonaYellowArrow", 2700, player);
+				}
+				break;
+			}
+			case "ramonaYellowArrow":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if (ramona != null)
+				{
+					ramona.abortCast();
+					ramona.doCast(isEasyMode(world) ? RAMONA_YELLOW_ARROW_EASY.getSkill() : RAMONA_YELLOW_ARROW_NORMAL.getSkill());
+				}
+				break;
+			}
+			case "ramonaBlueArrowCast":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_BLUE_ARROW_CAST.getSkill()))
+				{
+					ramona.doCast(RAMONA_BLUE_ARROW_CAST.getSkill());
+					startScriptTimer("ramonaBlueArrow", 2700, player);
+				}
+				break;
+			}
+			case "ramonaBlueArrow":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if (ramona != null)
+				{
+					ramona.abortCast();
+					ramona.doCast(isEasyMode(world) ? RAMONA_BLUE_ARROW_EASY.getSkill() : RAMONA_BLUE_ARROW_NORMAL.getSkill());
+				}
+				break;
+			}
+			case "ramonaPurpleArrowCast":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_PURPLE_ARROW_CAST.getSkill()))
+				{
+					ramona.doCast(RAMONA_PURPLE_ARROW_CAST.getSkill());
+					startScriptTimer("ramonaPurpleArrow", 2700, player);
+				}
+				break;
+			}
+			case "ramonaPurpleArrow":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if (ramona != null)
+				{
+					ramona.abortCast();
+					ramona.doCast(isEasyMode(world) ? RAMONA_PURPLE_ARROW_EASY.getSkill() : RAMONA_PURPLE_ARROW_NORMAL.getSkill());
+				}
+				break;
+			}
+			case "ramonaRedArrowCast":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if ((ramona != null) && SkillCaster.checkUseConditions(ramona, RAMONA_RED_ARROW_CAST.getSkill()))
+				{
+					ramona.doCast(RAMONA_RED_ARROW_CAST.getSkill());
+					startScriptTimer("ramonaRedArrow", 2700, player);
+				}
+				break;
+			}
+			case "ramonaRedArrow":
+			{
+				final Npc ramona = isEasyMode(world) ? world.getNpc(RAMONA_2_EASY) : world.getNpc(RAMONA_2_NORMAL);
+				if (ramona != null)
+				{
+					ramona.abortCast();
+					ramona.doCast(isEasyMode(world) ? RAMONA_RED_ARROW_EASY.getSkill() : RAMONA_RED_ARROW_NORMAL.getSkill());
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages special behaviors, skill casting, and transformations for specific bosses.<br>
+	 * It checks health thresholds to trigger quest timers or delete the NPC.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -486,11 +517,11 @@ public class EmpressPalace extends InstanceScript
 						world.getParameters().set("RAMONA_50", true);
 						if (isEasyMode(world))
 						{
-							startQuestTimer("ramonaLastTransform", 500, null, attacker);
+							startScriptTimer("ramonaLastTransform", 500, attacker);
 						}
 						else
 						{
-							startQuestTimer("ramonaFirstTransform", 500, null, attacker);
+							startScriptTimer("ramonaFirstTransform", 500, attacker);
 						}
 						
 						npc.deleteMe();
@@ -508,11 +539,11 @@ public class EmpressPalace extends InstanceScript
 						}
 						else if ((getRandom(100) < 98) && (getRandom(100) >= 90))
 						{
-							startQuestTimer("ramonaThunder", 1000, null, attacker);
+							startScriptTimer("ramonaThunder", 1000, attacker);
 						}
 						else
 						{
-							startQuestTimer("ramonaChain", 1000, null, attacker);
+							startScriptTimer("ramonaChain", 1000, attacker);
 						}
 					}
 					break;
@@ -526,26 +557,26 @@ public class EmpressPalace extends InstanceScript
 						if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.2)) && !ramona20)
 						{
 							world.getParameters().set("RAMONA_20", true);
-							startQuestTimer("ramonaLastTransform", 500, null, attacker);
+							startScriptTimer("ramonaLastTransform", 500, attacker);
 							npc.deleteMe();
 						}
 					}
 					
 					if (getRandom(100) < 10)
 					{
-						startQuestTimer("ramonaYellowArrowCast", 1000, null, attacker);
+						startScriptTimer("ramonaYellowArrowCast", 1000, attacker);
 					}
 					else if ((getRandom(100) < 20) && (getRandom(100) >= 10))
 					{
-						startQuestTimer("ramonaBlueArrowCast", 1000, null, attacker);
+						startScriptTimer("ramonaBlueArrowCast", 1000, attacker);
 					}
 					else if ((getRandom(100) < 30) && (getRandom(100) >= 20))
 					{
-						startQuestTimer("ramonaPurpleArrowCast", 1000, null, attacker);
+						startScriptTimer("ramonaPurpleArrowCast", 1000, attacker);
 					}
 					else if ((getRandom(100) < 40) && (getRandom(100) >= 30))
 					{
-						startQuestTimer("ramonaRedArrowCast", 1000, null, attacker);
+						startScriptTimer("ramonaRedArrowCast", 1000, attacker);
 					}
 					else if ((getRandom(100) < 50) && (getRandom(100) >= 40))
 					{
@@ -591,11 +622,13 @@ public class EmpressPalace extends InstanceScript
 					{
 						if (SkillCaster.checkUseConditions(npc, RAMONA_DESPAIR_1.getSkill()))
 						{
-							if (npc.getCurrentHp() < (npc.getMaxHp() * 0.05))
+							final double currentHp = npc.getCurrentHp();
+							final long maxHp = npc.getMaxHp();
+							if (currentHp < (maxHp * 0.05))
 							{
 								npc.doCast(RAMONA_DESPAIR_3.getSkill());
 							}
-							else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.1))
+							else if (currentHp < (maxHp * 0.1))
 							{
 								npc.doCast(RAMONA_DESPAIR_2.getSkill());
 							}
@@ -613,6 +646,13 @@ public class EmpressPalace extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks the specific NPC ID to trigger rewards or instance completion.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -624,7 +664,7 @@ public class EmpressPalace extends InstanceScript
 				case CONTROLLER:
 				{
 					world.despawnGroup("CONTROLLER");
-					startQuestTimer("spawnRamona", 500, null, killer);
+					startScriptTimer("spawnRamona", 500, killer);
 					break;
 				}
 				case RAMONA_2_EASY:
@@ -647,11 +687,23 @@ public class EmpressPalace extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Checks if the current instance is set to easy mode.<br>
+	 * It compares the template ID of the {@code Instance} with a predefined constant.
+	 * @param world The {@code Instance} object to check.
+	 * @return {@code true} if it is easy mode, {@code false} otherwise.
+	 */
 	private boolean isEasyMode(Instance world)
 	{
 		return world.getTemplateId() == TEMPLATE_ID_EASY;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the initial state of specific NPCs based on their IDs.<br>
+	 * For example, it sets health values and visual effects for certain bosses.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -687,6 +739,11 @@ public class EmpressPalace extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EmpressPalace} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new EmpressPalace();

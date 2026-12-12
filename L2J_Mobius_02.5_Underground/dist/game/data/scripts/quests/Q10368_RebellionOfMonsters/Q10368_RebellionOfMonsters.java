@@ -51,7 +51,7 @@ public class Q10368_RebellionOfMonsters extends Quest
 	// Rewards
 	private static final int EXP_REWARD = 750000;
 	private static final int SP_REWARD = 180;
-	private static final int ADENA_REWARD = 990;
+	private static final int ADENA_REWARD = 99000;
 	
 	public Q10368_RebellionOfMonsters()
 	{
@@ -81,7 +81,16 @@ public class Q10368_RebellionOfMonsters extends Quest
 			}
 			case "33179-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoStateEx(WEARY_JAGUAR, 0);
+				qs.setMemoStateEx(WEARY_JAGUAR_SCOUT, 0);
+				qs.setMemoStateEx(ANT_SOLDIER, 0);
+				qs.setMemoStateEx(ANT_WARRIOR_CAPTAIN, 0);
 				htmltext = event;
 				break;
 			}
@@ -142,56 +151,56 @@ public class Q10368_RebellionOfMonsters extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
-			int killedJaguar = qs.getInt("killed_" + WEARY_JAGUAR);
-			int killedJaguarScout = qs.getInt("killed_" + WEARY_JAGUAR_SCOUT);
-			int killedSoldier = qs.getInt("killed_" + ANT_SOLDIER);
-			int killedCaptain = qs.getInt("killed_" + ANT_WARRIOR_CAPTAIN);
-			
 			switch (npc.getId())
 			{
 				case WEARY_JAGUAR:
 				{
+					final int killedJaguar = qs.getMemoStateEx(WEARY_JAGUAR);
 					if (killedJaguar < 10)
 					{
-						killedJaguar++;
-						qs.set("killed_" + WEARY_JAGUAR, killedJaguar);
+						qs.setMemoStateEx(WEARY_JAGUAR, killedJaguar + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case WEARY_JAGUAR_SCOUT:
 				{
+					final int killedJaguarScout = qs.getMemoStateEx(WEARY_JAGUAR_SCOUT);
 					if (killedJaguarScout < 15)
 					{
-						killedJaguarScout++;
-						qs.set("killed_" + WEARY_JAGUAR_SCOUT, killedJaguarScout);
+						qs.setMemoStateEx(WEARY_JAGUAR_SCOUT, killedJaguarScout + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case ANT_SOLDIER:
 				{
-					if (killedSoldier < 15)
+					final int killedAntSoldier = qs.getMemoStateEx(ANT_SOLDIER);
+					if (killedAntSoldier < 15)
 					{
-						killedSoldier++;
-						qs.set("killed_" + ANT_SOLDIER, killedSoldier);
+						qs.setMemoStateEx(ANT_SOLDIER, killedAntSoldier + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 				case ANT_WARRIOR_CAPTAIN:
 				{
-					if (killedCaptain < 20)
+					final int killedAntCaptain = qs.getMemoStateEx(ANT_WARRIOR_CAPTAIN);
+					if (killedAntCaptain < 20)
 					{
-						killedCaptain++;
-						qs.set("killed_" + ANT_WARRIOR_CAPTAIN, killedCaptain);
+						qs.setMemoStateEx(ANT_WARRIOR_CAPTAIN, killedAntCaptain + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
 			
-			if ((killedJaguar == 10) && (killedJaguarScout == 15) && (killedSoldier == 15) && (killedCaptain == 20))
+			final int killedJaguars = qs.getMemoStateEx(WEARY_JAGUAR);
+			final int killedJaguarScouts = qs.getMemoStateEx(WEARY_JAGUAR_SCOUT);
+			final int killedAntSoldiers = qs.getMemoStateEx(ANT_SOLDIER);
+			final int killedAntCaptains = qs.getMemoStateEx(ANT_WARRIOR_CAPTAIN);
+			
+			if ((killedJaguars == 10) && (killedJaguarScouts == 15) && (killedAntSoldiers == 15) && (killedAntCaptains == 20))
 			{
 				qs.setCond(2, true);
 			}
@@ -205,10 +214,10 @@ public class Q10368_RebellionOfMonsters extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(1))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(4);
-			npcLogList.add(new NpcLogListHolder(WEARY_JAGUAR, false, qs.getInt("killed_" + WEARY_JAGUAR)));
-			npcLogList.add(new NpcLogListHolder(WEARY_JAGUAR_SCOUT, false, qs.getInt("killed_" + WEARY_JAGUAR_SCOUT)));
-			npcLogList.add(new NpcLogListHolder(ANT_SOLDIER, false, qs.getInt("killed_" + ANT_SOLDIER)));
-			npcLogList.add(new NpcLogListHolder(ANT_WARRIOR_CAPTAIN, false, qs.getInt("killed_" + ANT_WARRIOR_CAPTAIN)));
+			npcLogList.add(new NpcLogListHolder(WEARY_JAGUAR, false, qs.getMemoStateEx(WEARY_JAGUAR)));
+			npcLogList.add(new NpcLogListHolder(WEARY_JAGUAR_SCOUT, false, qs.getMemoStateEx(WEARY_JAGUAR_SCOUT)));
+			npcLogList.add(new NpcLogListHolder(ANT_SOLDIER, false, qs.getMemoStateEx(ANT_SOLDIER)));
+			npcLogList.add(new NpcLogListHolder(ANT_WARRIOR_CAPTAIN, false, qs.getMemoStateEx(ANT_WARRIOR_CAPTAIN)));
 			return npcLogList;
 		}
 		

@@ -22,6 +22,7 @@ package ai.areas.Rune.Roiental;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.managers.InstanceManager;
@@ -29,7 +30,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Roiental AI.
+ * This class defines the artificial intelligence behavior for NPCs in the {@code Roiental} area.<br>
+ * It handles specific logic and interactions for entities within this region.
  * @author CostyKiller
  */
 public class Roiental extends Script
@@ -46,6 +48,11 @@ public class Roiental extends Script
 	private static final int CLAN_MIN_LVL_MR = 10;
 	private static final int CLAN_MIN_LVL_TA = 13;
 	
+	/**
+	 * Private constructor for the {@code Roiental} class.<br>
+	 * This constructor initializes the NPC IDs and talk events.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Roiental()
 	{
 		addStartNpc(ROIENTAL);
@@ -53,6 +60,15 @@ public class Roiental extends Script
 		addTalkId(ROIENTAL);
 	}
 	
+	/**
+	 * Handles specific events for the Roiental area.<br>
+	 * It checks player requirements like level, clan status, and permissions.<br>
+	 * Returns the appropriate HTML file path based on the event type.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} containing the path to the HTML file or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -67,21 +83,25 @@ public class Roiental extends Script
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_BELONG_TO_ANY_CLAN);
 			}
-			else if ((player.getClan().getLevel() < CLAN_MIN_LVL_GB))
-			{
-				htmltext = "Roiental-03a.html";
-			}
-			else if (player.getClan().getVariables().hasVariable("TOH_DONE"))
-			{
-				htmltext = "Roiental-AlreadyDone.html";
-			}
-			else if (!player.hasAccess(ClanAccess.THRONE_OF_HEROES))
-			{
-				player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
-			}
 			else
 			{
-				htmltext = "Roiental-01a.html";
+				final Clan playerClan = player.getClan();
+				if (playerClan.getLevel() < CLAN_MIN_LVL_GB)
+				{
+					htmltext = "Roiental-03a.html";
+				}
+				else if (playerClan.getVariables().hasVariable("TOH_DONE"))
+				{
+					htmltext = "Roiental-AlreadyDone.html";
+				}
+				else if (!player.hasAccess(ClanAccess.THRONE_OF_HEROES))
+				{
+					player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
+				}
+				else
+				{
+					htmltext = "Roiental-01a.html";
+				}
 			}
 		}
 		
@@ -95,21 +115,25 @@ public class Roiental extends Script
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_BELONG_TO_ANY_CLAN);
 			}
-			else if ((player.getClan().getLevel() < CLAN_MIN_LVL_MR))
-			{
-				htmltext = "Roiental-03b.html";
-			}
-			else if (player.getClan().getVariables().hasVariable("TOH_DONE"))
-			{
-				htmltext = "Roiental-AlreadyDone.html";
-			}
-			else if (!player.hasAccess(ClanAccess.THRONE_OF_HEROES))
-			{
-				player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
-			}
 			else
 			{
-				htmltext = "Roiental-01b.html";
+				final Clan playerClan = player.getClan();
+				if (playerClan.getLevel() < CLAN_MIN_LVL_MR)
+				{
+					htmltext = "Roiental-03b.html";
+				}
+				else if (playerClan.getVariables().hasVariable("TOH_DONE"))
+				{
+					htmltext = "Roiental-AlreadyDone.html";
+				}
+				else if (!player.hasAccess(ClanAccess.THRONE_OF_HEROES))
+				{
+					player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
+				}
+				else
+				{
+					htmltext = "Roiental-01b.html";
+				}
 			}
 		}
 		
@@ -123,27 +147,39 @@ public class Roiental extends Script
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_BELONG_TO_ANY_CLAN);
 			}
-			else if ((player.getClan().getLevel() < CLAN_MIN_LVL_TA))
-			{
-				htmltext = "Roiental-03c.html";
-			}
-			else if (player.getClan().getVariables().hasVariable("TOH_DONE"))
-			{
-				htmltext = "Roiental-AlreadyDone.html";
-			}
-			else if (!player.hasAccess(ClanAccess.THRONE_OF_HEROES))
-			{
-				player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
-			}
 			else
 			{
-				htmltext = "Roiental-01c.html";
+				final Clan playerClan = player.getClan();
+				if (playerClan.getLevel() < CLAN_MIN_LVL_TA)
+				{
+					htmltext = "Roiental-03c.html";
+				}
+				else if (playerClan.getVariables().hasVariable("TOH_DONE"))
+				{
+					htmltext = "Roiental-AlreadyDone.html";
+				}
+				else if (!player.hasAccess(ClanAccess.THRONE_OF_HEROES))
+				{
+					player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
+				}
+				else
+				{
+					htmltext = "Roiental-01c.html";
+				}
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML text to display when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks the current instance template ID of the {@code Player}.<br>
+	 * It returns different files based on whether the player is in Goldberg, Mary Reed, or Tauti instances.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -169,6 +205,11 @@ public class Roiental extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Roiental} class.<br>
+	 * It initializes a new instance of the {@code Roiental} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Roiental();

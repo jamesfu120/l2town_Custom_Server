@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify that a trade has been successfully completed.<br>
+ * It informs the player that the exchange of items or currency between two characters is finished.
+ */
 public class TradeDone extends ServerPacket
 {
 	private final int _num;
 	
+	/**
+	 * This constructor initializes a new {@code TradeDone} packet.<br>
+	 * It sets the internal count value based on the provided input.
+	 * @param num The number of items involved in the trade.
+	 */
 	public TradeDone(int num)
 	{
 		_num = num;

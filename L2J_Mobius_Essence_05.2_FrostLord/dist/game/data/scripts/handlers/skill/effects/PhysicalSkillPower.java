@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of physical skill power effects.<br>
+ * It modifies a character's {@code Stat} values to increase their overall physical damage.
  * @author Sdw
  */
 public class PhysicalSkillPower extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code PhysicalSkillPower} effect.<br>
+	 * This constructor initializes the power based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PhysicalSkillPower(StatSet params)
 	{
 		super(params, Stat.PHYSICAL_SKILL_POWER, Stat.SKILL_POWER_ADD);

@@ -11,6 +11,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>5000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32501" toLevel="1" name="Tabeth Spike">
 		<!-- Single Target Magic Attack -->
@@ -122,7 +123,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>10000</power> <!-- Fix: Retail Missed -->
@@ -198,6 +199,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32511" toLevel="4" name="Death Bomber">
 		<!-- Inflicts a powerful physical attack and Knockdown for 3 sec.. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -209,6 +211,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32512" toLevel="4" name="Aggression">
 		<!-- Provokes the enemy to change the target and attack the character for 3 sec.. power into attacking you.Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -220,6 +223,7 @@
 		<hitTime>700</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32513" toLevel="4" name="Blood Blow">
 		<!-- Attacks the enemy's vital spot dealing physical damage and inflicting Bleed for 15 sec.. Inflicted status: Infection (Bleed, Poison). -->
@@ -231,6 +235,7 @@
 		<hitTime>700</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32514" toLevel="4" name="Death Rage">
 		<!-- Unleashes deathly energy at the enemy, dealing physical damage and decreasing their P. Def. by 30% for 5 sec. -->
@@ -284,6 +289,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32519" toLevel="3" name="Rush">
 		<!-- Charges at the enemy and inflicts physical damage. -->
@@ -349,6 +355,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32526" toLevel="3" name="Raise Death Squad">
 		<icon>icon.skill32526</icon>
@@ -365,6 +372,7 @@
 		<coolTime>500</coolTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>3000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32528" toLevel="1" name="Liberation">
 		<!-- Liberates shackled powers, increasing M. Atk. and M. Def. 4-fold, Casting Spd. 2-fold, and HP Recovery 10-fold for 1 h. -->
@@ -395,7 +403,7 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="KnockBack">
 				<speed>200</speed>
@@ -550,7 +558,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -671,7 +679,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>400000</power>
@@ -717,7 +725,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />
@@ -785,7 +793,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -807,6 +815,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32551" toLevel="1" name="Darkness Aggression Aura">
 		<!-- Forces the enemies to attack themselves. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -816,6 +825,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32552" toLevel="1" name="Darkness Skull Crash">
 		<!-- Deals strong attack. P. Def. -10% for 20 sec. -->
@@ -835,6 +845,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32554" toLevel="1" name="Darkness Jump Shot">
 		<icon>icon.skill0000</icon>
@@ -882,6 +893,7 @@
 		</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32559" toLevel="1" name="Darkness Front Attack">
 		<icon>icon.skill0096</icon>
@@ -915,6 +927,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32563" toLevel="1" name="Darkness Berserk">
 		<!-- Explodes your power to increase P. Atk. -->
@@ -932,6 +945,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32565" toLevel="1" name="Darkness Hyper Magic Burst">
 		<icon>icon.skill0000</icon>
@@ -1004,7 +1018,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -1084,6 +1098,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -1128,6 +1143,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -1181,7 +1197,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>25000</power>
@@ -1276,6 +1292,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32581" toLevel="1" name="Light Aggression Aura">
 		<!-- Forces the enemies to attack themselves. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1285,6 +1302,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32582" toLevel="1" name="Light Double Blade Swing">
 		<icon>icon.skill0000</icon>
@@ -1302,6 +1320,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32584" toLevel="1" name="Light Sharp Shot">
 		<icon>icon.skill0000</icon>
@@ -1371,6 +1390,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32592" toLevel="1" name="Light Shield">
 		<!-- Temporarily increases your P. Def. -->
@@ -1387,6 +1407,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32594" toLevel="1" name="Light Might">
 		<!-- Increases your P. Atk. -->
@@ -1411,6 +1432,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32597" toLevel="1" name="Light Paralyze Field">
 		<!-- Inflicts Paralysis on nearby enemies and deals magic damage. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown, Pull). -->
@@ -1421,6 +1443,7 @@
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32598" toLevel="1" name="Light Power Overwhelming">
 		<icon>icon.skill0000</icon>

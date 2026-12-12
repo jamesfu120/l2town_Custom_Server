@@ -20,9 +20,6 @@
  */
 package quests.Q00220_TestimonyOfGlory;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
@@ -31,8 +28,11 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Testimony Of Glory (220)
+ * @author Mobius
+ */
 public class Q00220_TestimonyOfGlory extends Quest
 {
 	// NPCs
@@ -107,12 +107,15 @@ public class Q00220_TestimonyOfGlory extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_GLORY = 3203;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
-	// Checks & Instances
-	private static final List<Npc> _sonsOfVoltar = new ArrayList<>(2);
-	private static final List<Npc> _enkuOrcOverlords = new ArrayList<>(4);
-	private static final List<Npc> _makumBugbearThugs = new ArrayList<>(2);
+	// Misc
+	private static final int MIN_LEVEL = 37;
+	private static final int CHIANTA_LEVEL = 38;
+	private static final int VOKIAN_PART_COUNT = 10;
+	private static final int CHIANTA_PART_COUNT = 20;
+	private static final int HUSK_COUNT = 30;
+	private static final int ENKU_HEAD_COUNT = 4;
+	private static final int MAKUM_HEAD_COUNT = 2;
 	
 	public Q00220_TestimonyOfGlory()
 	{
@@ -127,225 +130,243 @@ public class Q00220_TestimonyOfGlory extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
+			case "30514-04.htm":
+			case "30514-07a.htm":
+			case "30571-02.htm":
+			case "30615-03.htm":
+			case "30616-03.htm":
+			case "30616-04.htm":
+			case "30617-03.htm":
+			case "30642-02.htm":
+			{
+				return event;
+			}
 			case "30514-05.htm":
 			{
-				st.startQuest();
-				giveItems(player, VOKIAN_ORDER_1, 1);
-				if (!player.getVariables().getBoolean("secondClassChange37", false))
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					htmltext = "30514-05a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_37.get(player.getRace().ordinal()));
-					player.getVariables().set("secondClassChange37", true);
+					return null;
 				}
-				break;
+				
+				qs.startQuest();
+				giveItems(player, VOKIAN_ORDER_1, 1);
+				return event;
 			}
 			case "30642-03.htm":
 			{
-				st.setCond(4, true);
-				takeItems(player, VOKIAN_ORDER_2, 1);
+				if (!qs.isStarted() || !hasQuestItems(player, VOKIAN_ORDER_2))
+				{
+					return null;
+				}
+				
+				qs.setCond(4, true);
+				takeItems(player, VOKIAN_ORDER_2, -1);
 				giveItems(player, CHIANTA_ORDER_1, 1);
-				break;
+				return event;
 			}
 			case "30642-07.htm":
 			{
-				takeItems(player, CHIANTA_ORDER_1, 1);
-				takeItems(player, KASMAN_LETTER_1, 1);
-				takeItems(player, MANAKIA_LETTER_1, 1);
-				takeItems(player, MANAKIA_LETTER_2, 1);
-				takeItems(player, SCEPTER_OF_BREKA, 1);
-				takeItems(player, SCEPTER_OF_ENKU, 1);
-				takeItems(player, SCEPTER_OF_TUNATH, 1);
-				takeItems(player, SCEPTER_OF_TUREK, 1);
-				takeItems(player, SCEPTER_OF_VUKU, 1);
-				if (player.getLevel() >= 37)
+				if (!qs.isStarted() || !hasQuestItems(player, CHIANTA_ORDER_1) || !hasQuestItems(player, SCEPTER_OF_BREKA, SCEPTER_OF_ENKU, SCEPTER_OF_VUKU, SCEPTER_OF_TUREK, SCEPTER_OF_TUNATH))
 				{
-					st.setCond(6, true);
-					giveItems(player, CHIANTA_ORDER_3, 1);
+					return null;
 				}
-				else
+				
+				takeItems(player, CHIANTA_ORDER_1, -1);
+				takeItems(player, KASMAN_LETTER_1, -1);
+				takeItems(player, MANAKIA_LETTER_1, -1);
+				takeItems(player, MANAKIA_LETTER_2, -1);
+				takeItems(player, SCEPTER_OF_BREKA, -1);
+				takeItems(player, SCEPTER_OF_ENKU, -1);
+				takeItems(player, SCEPTER_OF_TUNATH, -1);
+				takeItems(player, SCEPTER_OF_TUREK, -1);
+				takeItems(player, SCEPTER_OF_VUKU, -1);
+				if (player.getLevel() < CHIANTA_LEVEL)
 				{
-					htmltext = "30642-06.htm";
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					giveItems(player, CHIANTA_ORDER_2, 1);
+					return "30642-06.htm";
 				}
-				break;
+				
+				qs.setCond(6, true);
+				giveItems(player, CHIANTA_ORDER_3, 1);
+				return event;
 			}
 			case "30501-02.htm":
 			{
-				if (!hasQuestItems(player, SCEPTER_OF_VUKU))
+				if (hasQuestItems(player, SCEPTER_OF_VUKU))
 				{
-					if (hasQuestItems(player, KASMAN_LETTER_1))
-					{
-						htmltext = "30501-04.htm";
-					}
-					else
-					{
-						htmltext = "30501-03.htm";
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						giveItems(player, KASMAN_LETTER_1, 1);
-					}
-					
-					// addRadar(player, -2150, 124443, -3724);
+					return null;
 				}
-				break;
+				
+				if (hasQuestItems(player, KASMAN_LETTER_1))
+				{
+					return "30501-04.htm";
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				giveItems(player, KASMAN_LETTER_1, 1);
+				return "30501-03.htm";
 			}
 			case "30501-05.htm":
 			{
-				if (!hasQuestItems(player, SCEPTER_OF_TUREK))
+				if (hasQuestItems(player, SCEPTER_OF_TUREK))
 				{
-					if (hasQuestItems(player, KASMAN_LETTER_2))
-					{
-						htmltext = "30501-07.htm";
-					}
-					else
-					{
-						htmltext = "30501-06.htm";
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						giveItems(player, KASMAN_LETTER_2, 1);
-					}
-					
-					// addRadar(player, -94294, 110818, -3563);
+					return null;
 				}
-				break;
+				
+				if (hasQuestItems(player, KASMAN_LETTER_2))
+				{
+					return "30501-07.htm";
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				giveItems(player, KASMAN_LETTER_2, 1);
+				return "30501-06.htm";
 			}
 			case "30501-08.htm":
 			{
-				if (!hasQuestItems(player, SCEPTER_OF_TUNATH))
+				if (hasQuestItems(player, SCEPTER_OF_TUNATH))
 				{
-					if (hasQuestItems(player, KASMAN_LETTER_3))
-					{
-						htmltext = "30501-10.htm";
-					}
-					else
-					{
-						htmltext = "30501-09.htm";
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						giveItems(player, KASMAN_LETTER_3, 1);
-					}
-					
-					// addRadar(player, -55217, 200628, -3724);
+					return null;
 				}
-				break;
+				
+				if (hasQuestItems(player, KASMAN_LETTER_3))
+				{
+					return "30501-10.htm";
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				giveItems(player, KASMAN_LETTER_3, 1);
+				return "30501-09.htm";
 			}
 			case "30515-02.htm":
 			{
-				if (!hasQuestItems(player, SCEPTER_OF_BREKA))
+				if (hasQuestItems(player, SCEPTER_OF_BREKA))
 				{
-					if (hasQuestItems(player, MANAKIA_LETTER_1))
-					{
-						htmltext = "30515-04.htm";
-					}
-					else
-					{
-						htmltext = "30515-03.htm";
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						giveItems(player, MANAKIA_LETTER_1, 1);
-					}
-					
-					// addRadar(player, 80100, 119991, -2264);
+					return null;
 				}
-				break;
+				
+				if (hasQuestItems(player, MANAKIA_LETTER_1))
+				{
+					return "30515-04.htm";
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				giveItems(player, MANAKIA_LETTER_1, 1);
+				return "30515-03.htm";
 			}
 			case "30515-05.htm":
 			{
-				if (!hasQuestItems(player, SCEPTER_OF_ENKU))
+				if (hasQuestItems(player, SCEPTER_OF_ENKU))
 				{
-					if (hasQuestItems(player, MANAKIA_LETTER_2))
-					{
-						htmltext = "30515-07.htm";
-					}
-					else
-					{
-						htmltext = "30515-06.htm";
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-						giveItems(player, MANAKIA_LETTER_2, 1);
-					}
-					
-					// addRadar(player, 19815, 189703, -3032);
+					return null;
 				}
-				break;
+				
+				if (hasQuestItems(player, MANAKIA_LETTER_2))
+				{
+					return "30515-07.htm";
+				}
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				giveItems(player, MANAKIA_LETTER_2, 1);
+				return "30515-06.htm";
 			}
 			case "30615-04.htm":
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, MANAKIA_LETTER_1, 1);
-				giveItems(player, GLOVE_OF_VOLTAR, 1);
-				if (!isGroupAlive(_sonsOfVoltar))
+				if (!qs.isStarted() || !hasQuestItems(player, MANAKIA_LETTER_1))
 				{
-					_sonsOfVoltar.clear();
-					_sonsOfVoltar.add(addSpawn(PASHIKA_SON_OF_VOLTAR, 80117, 120039, -2259, 0, false, 200000));
-					_sonsOfVoltar.add(addSpawn(VULTUS_SON_OF_VOLTAR, 80058, 120038, -2259, 0, false, 200000));
+					return null;
 				}
-				break;
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				takeItems(player, MANAKIA_LETTER_1, -1);
+				giveItems(player, GLOVE_OF_VOLTAR, 1);
+				spawnSonsOfVoltar();
+				return event;
 			}
 			case "30616-05.htm":
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, MANAKIA_LETTER_2, 1);
-				giveItems(player, GLOVE_OF_KEPRA, 1);
-				if (!isGroupAlive(_enkuOrcOverlords))
+				if (!qs.isStarted() || !hasQuestItems(player, MANAKIA_LETTER_2))
 				{
-					_enkuOrcOverlords.clear();
-					_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19894, 189743, -3074, 0, false, 200000));
-					_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19869, 189800, -3059, 0, false, 200000));
-					_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19818, 189818, -3047, 0, false, 200000));
-					_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19753, 189837, -3027, 0, false, 200000));
+					return null;
 				}
-				break;
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				takeItems(player, MANAKIA_LETTER_2, -1);
+				giveItems(player, GLOVE_OF_KEPRA, 1);
+				spawnEnkuOverlords();
+				return event;
 			}
 			case "30617-04.htm":
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, KASMAN_LETTER_2, 1);
-				giveItems(player, GLOVE_OF_BURAI, 1);
-				if (!isGroupAlive(_makumBugbearThugs))
+				if (!qs.isStarted() || !hasQuestItems(player, KASMAN_LETTER_2))
 				{
-					_makumBugbearThugs.clear();
-					_makumBugbearThugs.add(addSpawn(MAKUM_BUGBEAR_THUG, -94292, 110781, -3701, 0, false, 200000));
-					_makumBugbearThugs.add(addSpawn(MAKUM_BUGBEAR_THUG, -94293, 110861, -3701, 0, false, 200000));
+					return null;
 				}
-				break;
+				
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				takeItems(player, KASMAN_LETTER_2, -1);
+				giveItems(player, GLOVE_OF_BURAI, 1);
+				spawnMakumThugs();
+				return event;
 			}
 			case "30618-03.htm":
 			{
-				takeItems(player, KASMAN_LETTER_3, 1);
+				if (!qs.isStarted() || !hasQuestItems(player, KASMAN_LETTER_3))
+				{
+					return null;
+				}
+				
+				takeItems(player, KASMAN_LETTER_3, -1);
 				giveItems(player, SCEPTER_OF_TUNATH, 1);
 				if (hasQuestItems(player, SCEPTER_OF_BREKA, SCEPTER_OF_ENKU, SCEPTER_OF_VUKU, SCEPTER_OF_TUREK))
 				{
-					st.setCond(5, true);
+					qs.setCond(5, true);
 				}
 				else
 				{
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
-				break;
+				
+				return event;
 			}
 			case "30619-03.htm":
 			{
+				if (!qs.isStarted() || !hasQuestItems(player, KASMAN_LETTER_1))
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				takeItems(player, KASMAN_LETTER_1, 1);
+				takeItems(player, KASMAN_LETTER_1, -1);
 				giveItems(player, DRIKO_CONTRACT, 1);
-				break;
+				return event;
 			}
 			case "30571-03.htm":
 			{
-				st.setCond(9, true);
-				takeItems(player, SCEPTER_BOX, 1);
+				if (!hasQuestItems(player, SCEPTER_BOX))
+				{
+					return null;
+				}
+				
+				qs.setCond(9, true);
+				takeItems(player, SCEPTER_BOX, -1);
 				giveItems(player, TANAPI_ORDER, 1);
-				break;
+				return event;
+			}
+			default:
+			{
+				return null;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -362,7 +383,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					htmltext = "30514-01.htm";
 				}
-				else if (player.getLevel() < 37)
+				else if (player.getLevel() < MIN_LEVEL)
 				{
 					htmltext = "30514-02.htm";
 				}
@@ -383,83 +404,104 @@ public class Q00220_TestimonyOfGlory extends Quest
 				{
 					case VOKIAN:
 					{
-						if (cond == 1)
+						switch (cond)
 						{
-							htmltext = "30514-06.htm";
-						}
-						else if (cond == 2)
-						{
-							htmltext = "30514-08.htm";
-							st.setCond(3, true);
-							takeItems(player, GUARDIAN_BASILISK_FANG, 10);
-							takeItems(player, MANASHEN_SHARD, 10);
-							takeItems(player, TYRANT_TALON, 10);
-							takeItems(player, VOKIAN_ORDER_1, 1);
-							giveItems(player, NECKLACE_OF_AUTHORITY, 1);
-							giveItems(player, VOKIAN_ORDER_2, 1);
-						}
-						else if (cond == 3)
-						{
-							htmltext = "30514-09.htm";
-						}
-						else if (cond == 8)
-						{
-							htmltext = "30514-10.htm";
+							case 1:
+							{
+								htmltext = "30514-06.htm";
+								break;
+							}
+							case 2:
+							{
+								htmltext = "30514-08.htm";
+								st.setCond(3, true);
+								takeItems(player, GUARDIAN_BASILISK_FANG, VOKIAN_PART_COUNT);
+								takeItems(player, MANASHEN_SHARD, VOKIAN_PART_COUNT);
+								takeItems(player, TYRANT_TALON, VOKIAN_PART_COUNT);
+								takeItems(player, VOKIAN_ORDER_1, -1);
+								giveItems(player, NECKLACE_OF_AUTHORITY, 1);
+								giveItems(player, VOKIAN_ORDER_2, 1);
+								break;
+							}
+							case 3:
+							{
+								htmltext = "30514-09.htm";
+								break;
+							}
+							case 8:
+							{
+								htmltext = "30514-10.htm";
+								break;
+							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case CHIANTA:
 					{
-						if (cond == 3)
+						switch (cond)
 						{
-							htmltext = "30642-01.htm";
-						}
-						else if (cond == 4)
-						{
-							htmltext = "30642-04.htm";
-						}
-						else if (cond == 5)
-						{
-							if (hasQuestItems(player, CHIANTA_ORDER_2))
+							case 3:
 							{
-								if (player.getLevel() >= 37)
+								htmltext = "30642-01.htm";
+								break;
+							}
+							case 4:
+							{
+								htmltext = "30642-04.htm";
+								break;
+							}
+							case 5:
+							{
+								if (!hasQuestItems(player, CHIANTA_ORDER_2))
 								{
-									htmltext = "30642-09.htm";
-									st.setCond(6, true);
-									takeItems(player, CHIANTA_ORDER_2, 1);
-									giveItems(player, CHIANTA_ORDER_3, 1);
+									htmltext = "30642-05.htm";
 								}
-								else
+								else if (player.getLevel() < CHIANTA_LEVEL)
 								{
 									htmltext = "30642-08.htm";
 								}
+								else
+								{
+									htmltext = "30642-09.htm";
+									st.setCond(6, true);
+									takeItems(player, CHIANTA_ORDER_2, -1);
+									giveItems(player, CHIANTA_ORDER_3, 1);
+								}
+								break;
 							}
-							else
+							case 6:
 							{
-								htmltext = "30642-05.htm";
+								htmltext = "30642-10.htm";
+								break;
 							}
-						}
-						else if (cond == 6)
-						{
-							htmltext = "30642-10.htm";
-						}
-						else if (cond == 7)
-						{
-							htmltext = "30642-11.htm";
-							st.setCond(8, true);
-							takeItems(player, CHIANTA_ORDER_3, 1);
-							takeItems(player, NECKLACE_OF_AUTHORITY, 1);
-							takeItems(player, TAMLIN_ORC_SKULL, 20);
-							takeItems(player, TIMAK_ORC_HEAD, 20);
-							giveItems(player, SCEPTER_BOX, 1);
-						}
-						else if (cond == 8)
-						{
-							htmltext = "30642-12.htm";
-						}
-						else if (cond > 8)
-						{
-							htmltext = "30642-13.htm";
+							case 7:
+							{
+								htmltext = "30642-11.htm";
+								st.setCond(8, true);
+								takeItems(player, CHIANTA_ORDER_3, -1);
+								takeItems(player, NECKLACE_OF_AUTHORITY, -1);
+								takeItems(player, TAMLIN_ORC_SKULL, CHIANTA_PART_COUNT);
+								takeItems(player, TIMAK_ORC_HEAD, CHIANTA_PART_COUNT);
+								giveItems(player, SCEPTER_BOX, 1);
+								break;
+							}
+							case 8:
+							{
+								htmltext = "30642-12.htm";
+								break;
+							}
+							default:
+							{
+								if (cond > 8)
+								{
+									htmltext = "30642-13.htm";
+								}
+								break;
+							}
 						}
 						break;
 					}
@@ -499,18 +541,13 @@ public class Q00220_TestimonyOfGlory extends Quest
 							else if (hasQuestItems(player, GLOVE_OF_VOLTAR))
 							{
 								htmltext = "30615-05.htm";
-								if (!isGroupAlive(_sonsOfVoltar))
-								{
-									_sonsOfVoltar.clear();
-									_sonsOfVoltar.add(addSpawn(PASHIKA_SON_OF_VOLTAR, 80117, 120039, -2259, 0, false, 200000));
-									_sonsOfVoltar.add(addSpawn(VULTUS_SON_OF_VOLTAR, 80058, 120038, -2259, 0, false, 200000));
-								}
+								spawnSonsOfVoltar();
 							}
 							else if (hasQuestItems(player, PASHIKA_HEAD, VULTUS_HEAD))
 							{
 								htmltext = "30615-06.htm";
-								takeItems(player, PASHIKA_HEAD, 1);
-								takeItems(player, VULTUS_HEAD, 1);
+								takeItems(player, PASHIKA_HEAD, -1);
+								takeItems(player, VULTUS_HEAD, -1);
 								giveItems(player, SCEPTER_OF_BREKA, 1);
 								
 								if (hasQuestItems(player, SCEPTER_OF_ENKU, SCEPTER_OF_VUKU, SCEPTER_OF_TUREK, SCEPTER_OF_TUNATH))
@@ -549,15 +586,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 							else if (hasQuestItems(player, GLOVE_OF_KEPRA))
 							{
 								htmltext = "30616-05.htm";
-								
-								if (!isGroupAlive(_enkuOrcOverlords))
-								{
-									_enkuOrcOverlords.clear();
-									_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19894, 189743, -3074, 0, false, 200000));
-									_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19869, 189800, -3059, 0, false, 200000));
-									_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19818, 189818, -3047, 0, false, 200000));
-									_enkuOrcOverlords.add(addSpawn(ENKU_ORC_OVERLORD, 19753, 189837, -3027, 0, false, 200000));
-								}
+								spawnEnkuOverlords();
 							}
 							else if (getQuestItemsCount(player, ENKU_OVERLORD_HEAD) >= 4)
 							{
@@ -601,15 +630,9 @@ public class Q00220_TestimonyOfGlory extends Quest
 							else if (hasQuestItems(player, GLOVE_OF_BURAI))
 							{
 								htmltext = "30617-04.htm";
-								
-								if (!isGroupAlive(_makumBugbearThugs))
-								{
-									_makumBugbearThugs.clear();
-									_makumBugbearThugs.add(addSpawn(MAKUM_BUGBEAR_THUG, -94292, 110781, -3701, 0, false, 200000));
-									_makumBugbearThugs.add(addSpawn(MAKUM_BUGBEAR_THUG, -94293, 110861, -3701, 0, false, 200000));
-								}
+								spawnMakumThugs();
 							}
-							else if (getQuestItemsCount(player, MAKUM_BUGBEAR_HEAD) == 2)
+							else if (getQuestItemsCount(player, MAKUM_BUGBEAR_HEAD) >= 2)
 							{
 								htmltext = "30617-05.htm";
 								takeItems(player, MAKUM_BUGBEAR_HEAD, 2);
@@ -674,10 +697,10 @@ public class Q00220_TestimonyOfGlory extends Quest
 							}
 							else if (hasQuestItems(player, DRIKO_CONTRACT))
 							{
-								if (getQuestItemsCount(player, STAKATO_DRONE_HUSK) == 30)
+								if (getQuestItemsCount(player, STAKATO_DRONE_HUSK) >= 30)
 								{
 									htmltext = "30619-05.htm";
-									takeItems(player, DRIKO_CONTRACT, 1);
+									takeItems(player, DRIKO_CONTRACT, -1);
 									takeItems(player, STAKATO_DRONE_HUSK, 30);
 									giveItems(player, SCEPTER_OF_VUKU, 1);
 									
@@ -712,25 +735,36 @@ public class Q00220_TestimonyOfGlory extends Quest
 					}
 					case TANAPI:
 					{
-						if (cond == 8)
+						switch (cond)
 						{
-							htmltext = "30571-01.htm";
-						}
-						else if (cond == 9)
-						{
-							htmltext = "30571-04.htm";
-						}
-						else if (cond == 10)
-						{
-							htmltext = "30571-05.htm";
-							st.setCond(11, true);
-							takeItems(player, SCEPTER_OF_TANTOS, 1);
-							takeItems(player, TANAPI_ORDER, 1);
-							giveItems(player, RITUAL_BOX, 1);
-						}
-						else if (cond == 11)
-						{
-							htmltext = "30571-06.htm";
+							case 8:
+							{
+								htmltext = "30571-01.htm";
+								break;
+							}
+							case 9:
+							{
+								htmltext = "30571-04.htm";
+								break;
+							}
+							case 10:
+							{
+								htmltext = "30571-05.htm";
+								st.setCond(11, true);
+								takeItems(player, SCEPTER_OF_TANTOS, -1);
+								takeItems(player, TANAPI_ORDER, -1);
+								giveItems(player, RITUAL_BOX, 1);
+								break;
+							}
+							case 11:
+							{
+								htmltext = "30571-06.htm";
+								break;
+							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -743,12 +777,15 @@ public class Q00220_TestimonyOfGlory extends Quest
 						else if (cond == 11)
 						{
 							htmltext = "30565-02.htm";
-							takeItems(player, RITUAL_BOX, 1);
+							takeItems(player, RITUAL_BOX, -1);
 							giveItems(player, MARK_OF_GLORY, 1);
-							addExpAndSp(player, 91457, 2500);
-							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
+							addExpAndSp(player, 40000, 5000);
 							st.exitQuest(false, true);
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -767,8 +804,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
-		final QuestState st = getQuestState(attacker, false);
-		if (st == null)
+		if (!hasQuestItems(attacker, TANAPI_ORDER) || hasQuestItems(attacker, SCEPTER_OF_TANTOS))
 		{
 			return;
 		}
@@ -778,7 +814,7 @@ public class Q00220_TestimonyOfGlory extends Quest
 			case RAGNA_ORC_OVERLORD:
 			case RAGNA_ORC_SEER:
 			{
-				if (st.isCond(9) && npc.isScriptValue(0))
+				if (npc.isScriptValue(0))
 				{
 					npc.broadcastSay(ChatType.GENERAL, "Is it a lackey of Kakai?!");
 					npc.setScriptValue(1);
@@ -787,46 +823,30 @@ public class Q00220_TestimonyOfGlory extends Quest
 			}
 			case REVENANT_OF_TANTOS_CHIEF:
 			{
-				if (st.isCond(9))
+				if (npc.isScriptValue(0))
 				{
-					if (npc.isScriptValue(0))
-					{
-						npc.broadcastSay(ChatType.GENERAL, "How regretful! Unjust dishonor!");
-						npc.setScriptValue(1);
-					}
-					else if (npc.isScriptValue(1) && ((npc.getCurrentHp() / npc.getMaxHp()) < 0.33))
-					{
-						npc.broadcastSay(ChatType.GENERAL, "Indignant and unfair death!");
-						npc.setScriptValue(2);
-					}
+					npc.broadcastSay(ChatType.GENERAL, "How regretful! Unjust dishonor!");
+					npc.setScriptValue(1);
 				}
+				else if (npc.isScriptValue(1) && ((npc.getCurrentHp() / npc.getMaxHp()) < 0.33))
+				{
+					npc.broadcastSay(ChatType.GENERAL, "Indignant and unfair death!");
+					npc.setScriptValue(2);
+				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
 	}
 	
-	/**
-	 * @param group the monsters spawned for a quest step
-	 * @return {@code true} while any of them is still alive, a new group is spawned only after the previous one is gone
-	 */
-	private static boolean isGroupAlive(List<Npc> group)
-	{
-		for (Npc npc : group)
-		{
-			if (!npc.isDead() && npc.isSpawned())
-			{
-				return true;
-			}
-		}
-		
-		return false;
-	}
-	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted())
 		{
 			return;
 		}
@@ -835,125 +855,103 @@ public class Q00220_TestimonyOfGlory extends Quest
 		{
 			case TYRANT:
 			{
-				if (st.isCond(1) && (getQuestItemsCount(player, TYRANT_TALON) < 10) && (getRandom(10) < 5))
+				if (hasQuestItems(killer, VOKIAN_ORDER_1) && (getQuestItemsCount(killer, TYRANT_TALON) < VOKIAN_PART_COUNT) && (getRandom(20) < 10))
 				{
-					giveItems(player, TYRANT_TALON, 1);
-					if ((getQuestItemsCount(player, TYRANT_TALON) >= 10) && ((getQuestItemsCount(player, GUARDIAN_BASILISK_FANG) + getQuestItemsCount(player, MANASHEN_SHARD)) == 20))
-					{
-						st.setCond(2, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					collect(killer, TYRANT_TALON, VOKIAN_PART_COUNT);
+					checkVokianParts(qs, killer);
 				}
 				break;
 			}
 			case GUARDIAN_BASILISK:
 			{
-				if (st.isCond(1) && (getQuestItemsCount(player, GUARDIAN_BASILISK_FANG) < 10) && (getRandom(10) < 5))
+				if (hasQuestItems(killer, VOKIAN_ORDER_1) && (getQuestItemsCount(killer, GUARDIAN_BASILISK_FANG) < VOKIAN_PART_COUNT) && (getRandom(20) < 10))
 				{
-					giveItems(player, GUARDIAN_BASILISK_FANG, 1);
-					if ((getQuestItemsCount(player, GUARDIAN_BASILISK_FANG) >= 10) && ((getQuestItemsCount(player, TYRANT_TALON) + getQuestItemsCount(player, MANASHEN_SHARD)) == 20))
-					{
-						st.setCond(2, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					collect(killer, GUARDIAN_BASILISK_FANG, VOKIAN_PART_COUNT);
+					checkVokianParts(qs, killer);
 				}
 				break;
 			}
 			case MANASHEN_GARGOYLE:
 			{
-				if (st.isCond(1) && (getQuestItemsCount(player, MANASHEN_SHARD) < 10) && (getRandom(100) < 75))
+				if (hasQuestItems(killer, VOKIAN_ORDER_1) && (getQuestItemsCount(killer, MANASHEN_SHARD) < VOKIAN_PART_COUNT) && (getRandom(20) < 15))
 				{
-					giveItems(player, MANASHEN_SHARD, 1);
-					if ((getQuestItemsCount(player, MANASHEN_SHARD) >= 10) && ((getQuestItemsCount(player, TYRANT_TALON) + getQuestItemsCount(player, GUARDIAN_BASILISK_FANG)) == 20))
-					{
-						st.setCond(2, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					collect(killer, MANASHEN_SHARD, VOKIAN_PART_COUNT);
+					checkVokianParts(qs, killer);
 				}
 				break;
 			}
 			case MARSH_STAKATO_DRONE:
 			{
-				if (hasQuestItems(player, DRIKO_CONTRACT) && (getQuestItemsCount(player, STAKATO_DRONE_HUSK) < 30) && (getRandom(100) < 75))
+				if (hasQuestItems(killer, DRIKO_CONTRACT) && !hasQuestItems(killer, SCEPTER_OF_VUKU) && (getQuestItemsCount(killer, STAKATO_DRONE_HUSK) < HUSK_COUNT) && (getRandom(20) < 15))
 				{
-					giveItems(player, STAKATO_DRONE_HUSK, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					collect(killer, STAKATO_DRONE_HUSK, HUSK_COUNT);
 				}
 				break;
 			}
 			case PASHIKA_SON_OF_VOLTAR:
 			{
-				if (hasQuestItems(player, GLOVE_OF_VOLTAR) && !hasQuestItems(player, PASHIKA_HEAD))
+				if (hasQuestItems(killer, GLOVE_OF_VOLTAR) && !hasQuestItems(killer, PASHIKA_HEAD))
 				{
-					giveItems(player, PASHIKA_HEAD, 1);
-					if (hasQuestItems(player, VULTUS_HEAD))
+					giveItems(killer, PASHIKA_HEAD, 1);
+					if (hasQuestItems(killer, VULTUS_HEAD))
 					{
-						takeItems(player, GLOVE_OF_VOLTAR, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						takeItems(killer, GLOVE_OF_VOLTAR, -1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 				}
 				break;
 			}
 			case VULTUS_SON_OF_VOLTAR:
 			{
-				if (hasQuestItems(player, GLOVE_OF_VOLTAR) && !hasQuestItems(player, VULTUS_HEAD))
+				if (hasQuestItems(killer, GLOVE_OF_VOLTAR) && !hasQuestItems(killer, VULTUS_HEAD))
 				{
-					giveItems(player, VULTUS_HEAD, 1);
-					if (hasQuestItems(player, PASHIKA_HEAD))
+					giveItems(killer, VULTUS_HEAD, 1);
+					if (hasQuestItems(killer, PASHIKA_HEAD))
 					{
-						takeItems(player, GLOVE_OF_VOLTAR, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						takeItems(killer, GLOVE_OF_VOLTAR, -1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 				}
 				break;
 			}
 			case ENKU_ORC_OVERLORD:
 			{
-				if (hasQuestItems(player, GLOVE_OF_KEPRA))
+				if (hasQuestItems(killer, GLOVE_OF_KEPRA) && (getQuestItemsCount(killer, ENKU_OVERLORD_HEAD) < ENKU_HEAD_COUNT))
 				{
-					giveItems(player, ENKU_OVERLORD_HEAD, 1);
-					if ((getQuestItemsCount(player, ENKU_OVERLORD_HEAD) >= 4))
+					giveItems(killer, ENKU_OVERLORD_HEAD, 1);
+					if (getQuestItemsCount(killer, ENKU_OVERLORD_HEAD) < ENKU_HEAD_COUNT)
 					{
-						takeItems(player, GLOVE_OF_KEPRA, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						takeItems(killer, GLOVE_OF_KEPRA, -1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 				}
 				break;
 			}
 			case MAKUM_BUGBEAR_THUG:
 			{
-				if (hasQuestItems(player, GLOVE_OF_BURAI))
+				if (hasQuestItems(killer, GLOVE_OF_BURAI) && (getQuestItemsCount(killer, MAKUM_BUGBEAR_HEAD) < MAKUM_HEAD_COUNT))
 				{
-					giveItems(player, MAKUM_BUGBEAR_HEAD, 1);
-					if ((getQuestItemsCount(player, MAKUM_BUGBEAR_HEAD) >= 2))
+					giveItems(killer, MAKUM_BUGBEAR_HEAD, 1);
+					if (getQuestItemsCount(killer, MAKUM_BUGBEAR_HEAD) < MAKUM_HEAD_COUNT)
 					{
-						takeItems(player, GLOVE_OF_BURAI, 1);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					else
 					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+						takeItems(killer, GLOVE_OF_BURAI, -1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
 				}
 				break;
@@ -965,56 +963,27 @@ public class Q00220_TestimonyOfGlory extends Quest
 			case TIMAK_ORC_SHAMAN:
 			case TIMAK_ORC_OVERLORD:
 			{
-				if (st.isCond(6) && (getQuestItemsCount(player, TIMAK_ORC_HEAD) < 20) && (getRandom(1000000) < (500000 + ((npc.getId() - 20583) * 100000))))
+				if (hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_ORDER_3) && (getQuestItemsCount(killer, TIMAK_ORC_HEAD) < CHIANTA_PART_COUNT) && (getRandom(10) < timakChance(npc.getId())))
 				{
-					giveItems(player, TIMAK_ORC_HEAD, 1);
-					if ((getQuestItemsCount(player, TIMAK_ORC_HEAD) >= 20) && (getQuestItemsCount(player, TAMLIN_ORC_SKULL) >= 20))
-					{
-						st.setCond(7, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					collect(killer, TIMAK_ORC_HEAD, CHIANTA_PART_COUNT);
+					checkChiantaParts(qs, killer);
 				}
 				break;
 			}
 			case TAMLIN_ORC:
-			{
-				if (st.isCond(6) && (getQuestItemsCount(player, TAMLIN_ORC_SKULL) < 20) && (getRandom(1000000) < 500000))
-				{
-					giveItems(player, TAMLIN_ORC_SKULL, 1);
-					if ((getQuestItemsCount(player, TAMLIN_ORC_SKULL) >= 20) && (getQuestItemsCount(player, TIMAK_ORC_HEAD) >= 20))
-					{
-						st.setCond(7, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-				}
-				break;
-			}
 			case TAMLIN_ORC_ARCHER:
 			{
-				if (st.isCond(6) && (getQuestItemsCount(player, TAMLIN_ORC_SKULL) < 20) && (getRandom(1000000) < 600000))
+				if (hasQuestItems(killer, NECKLACE_OF_AUTHORITY, CHIANTA_ORDER_3) && (getQuestItemsCount(killer, TAMLIN_ORC_SKULL) < CHIANTA_PART_COUNT) && (getRandom(10) < (npc.getId() == TAMLIN_ORC ? 5 : 6)))
 				{
-					giveItems(player, TAMLIN_ORC_SKULL, 1);
-					if ((getQuestItemsCount(player, TAMLIN_ORC_SKULL) >= 20) && (getQuestItemsCount(player, TIMAK_ORC_HEAD) >= 20))
-					{
-						st.setCond(7, true);
-					}
-					else
-					{
-						playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
+					collect(killer, TAMLIN_ORC_SKULL, CHIANTA_PART_COUNT);
+					checkChiantaParts(qs, killer);
 				}
 				break;
 			}
 			case RAGNA_ORC_OVERLORD:
 			case RAGNA_ORC_SEER:
 			{
-				if (st.isCond(9))
+				if (hasQuestItems(killer, TANAPI_ORDER) && !hasQuestItems(killer, SCEPTER_OF_TANTOS))
 				{
 					npc.broadcastSay(ChatType.GENERAL, "Too late!");
 					addSpawn(REVENANT_OF_TANTOS_CHIEF, npc, true, 200000);
@@ -1023,14 +992,121 @@ public class Q00220_TestimonyOfGlory extends Quest
 			}
 			case REVENANT_OF_TANTOS_CHIEF:
 			{
-				if (st.isCond(9))
+				if (hasQuestItems(killer, TANAPI_ORDER) && !hasQuestItems(killer, SCEPTER_OF_TANTOS))
 				{
-					st.setCond(10, true);
-					giveItems(player, SCEPTER_OF_TANTOS, 1);
+					giveItems(killer, SCEPTER_OF_TANTOS, 1);
+					qs.setCond(10, true);
 					npc.broadcastSay(ChatType.GENERAL, "I'll get revenge someday!!");
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
+	}
+	
+	/**
+	 * Hands over one collection item and plays the sound retail plays for it.
+	 * @param player the killer
+	 * @param itemId the collection item
+	 * @param goal how many of it the quest asks for
+	 */
+	private void collect(Player player, int itemId, int goal)
+	{
+		giveItems(player, itemId, 1);
+		playSound(player, getQuestItemsCount(player, itemId) < goal ? QuestSound.ITEMSOUND_QUEST_ITEMGET : QuestSound.ITEMSOUND_QUEST_MIDDLE);
+	}
+	
+	/**
+	 * Moves the journal on once all three parts on the first order are gathered.
+	 * @param qs the quest state of the killer
+	 * @param player the killer
+	 */
+	private void checkVokianParts(QuestState qs, Player player)
+	{
+		if ((getQuestItemsCount(player, TYRANT_TALON) >= VOKIAN_PART_COUNT) && (getQuestItemsCount(player, GUARDIAN_BASILISK_FANG) >= VOKIAN_PART_COUNT) && (getQuestItemsCount(player, MANASHEN_SHARD) >= VOKIAN_PART_COUNT))
+		{
+			qs.setCond(2, false);
+		}
+	}
+	
+	/**
+	 * Moves the journal on once both trophies on the third order are gathered.
+	 * @param qs the quest state of the killer
+	 * @param player the killer
+	 */
+	private void checkChiantaParts(QuestState qs, Player player)
+	{
+		if ((getQuestItemsCount(player, TIMAK_ORC_HEAD) >= CHIANTA_PART_COUNT) && (getQuestItemsCount(player, TAMLIN_ORC_SKULL) >= CHIANTA_PART_COUNT))
+		{
+			qs.setCond(7, false);
+		}
+	}
+	
+	/**
+	 * Retail hand writes one drop chance per Timak rank, richest for the overlord.
+	 * @param npcId the slain Timak orc
+	 * @return the number of favourable outcomes out of ten
+	 */
+	private int timakChance(int npcId)
+	{
+		switch (npcId)
+		{
+			case TIMAK_ORC:
+			{
+				return 5;
+			}
+			case TIMAK_ORC_ARCHER:
+			{
+				return 6;
+			}
+			case TIMAK_ORC_SOLDIER:
+			{
+				return 7;
+			}
+			case TIMAK_ORC_WARRIOR:
+			{
+				return 8;
+			}
+			case TIMAK_ORC_SHAMAN:
+			{
+				return 9;
+			}
+			default:
+			{
+				return 10;
+			}
+		}
+	}
+	
+	/**
+	 * Calls out the two sons of Voltar. They leave again on their own despawn timer.
+	 */
+	private void spawnSonsOfVoltar()
+	{
+		addSpawn(PASHIKA_SON_OF_VOLTAR, 80117, 120039, -2259, 0, false, 200000);
+		addSpawn(VULTUS_SON_OF_VOLTAR, 80058, 120038, -2259, 0, false, 200000);
+	}
+	
+	/**
+	 * Calls out the four Enku overlords. They leave again on their own despawn timer.
+	 */
+	private void spawnEnkuOverlords()
+	{
+		addSpawn(ENKU_ORC_OVERLORD, 19894, 189743, -3074, 0, false, 200000);
+		addSpawn(ENKU_ORC_OVERLORD, 19869, 189800, -3059, 0, false, 200000);
+		addSpawn(ENKU_ORC_OVERLORD, 19818, 189818, -3047, 0, false, 200000);
+		addSpawn(ENKU_ORC_OVERLORD, 19753, 189837, -3027, 0, false, 200000);
+	}
+	
+	/**
+	 * Calls out the two Makum bugbear thugs. They leave again on their own despawn timer.
+	 */
+	private void spawnMakumThugs()
+	{
+		addSpawn(MAKUM_BUGBEAR_THUG, -94292, 110781, -3701, 0, false, 200000);
+		addSpawn(MAKUM_BUGBEAR_THUG, -94293, 110861, -3701, 0, false, 200000);
 	}
 }

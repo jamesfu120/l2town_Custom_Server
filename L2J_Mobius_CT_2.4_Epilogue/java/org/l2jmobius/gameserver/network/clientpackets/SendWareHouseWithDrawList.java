@@ -39,7 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
- * @version $Revision: 1.2.2.1.2.4 $ $Date: 2005/03/29 23:15:16 $
+ * This packet sends the list of items that can be withdrawn from a warehouse to the client.<br>
+ * It is used to update the user interface when interacting with {@code ClanWarehouse} or {@code PlayerWarehouse}.
  */
 public class SendWareHouseWithDrawList extends ClientPacket
 {
@@ -94,6 +95,13 @@ public class SendWareHouseWithDrawList extends ClientPacket
 		final ItemContainer warehouse = player.getActiveWarehouse();
 		if (warehouse == null)
 		{
+			return;
+		}
+		
+		// A clan warehouse is only reachable while the player belongs to that very clan.
+		if ((warehouse instanceof ClanWarehouse) && ((player.getClan() == null) || (player.getClan().getId() != warehouse.getOwnerId())))
+		{
+			player.setActiveWarehouse(null);
 			return;
 		}
 		

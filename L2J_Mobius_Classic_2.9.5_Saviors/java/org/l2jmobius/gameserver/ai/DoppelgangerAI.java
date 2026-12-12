@@ -30,17 +30,33 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
+/**
+ * Handles the artificial intelligence logic for {@code Doppelganger} entities.<br>
+ * This class defines how these creatures behave and interact with the world.<br>
+ * It extends {@code CreatureAI} to provide specific behaviors for this mob type.
+ */
 public class DoppelgangerAI extends CreatureAI
 {
 	private volatile boolean _thinking; // To prevent recursive thinking.
 	private volatile boolean _startFollow;
 	private Creature _lastAttack = null;
 	
+	/**
+	 * Creates a new {@code DoppelgangerAI} instance.<br>
+	 * This constructor initializes the AI using an existing {@code Doppelganger} object.
+	 * @param clone The {@code Doppelganger} entity to associate with this AI.
+	 */
 	public DoppelgangerAI(Doppelganger clone)
 	{
 		super(clone);
 	}
 	
+	/**
+	 * Sets the AI state to idle.<br>
+	 * This method stops any current following behavior.<br>
+	 * It resets the {@code _startFollow} flag to {@code false}.<br>
+	 * It then switches the intention to active.
+	 */
 	@Override
 	public void setIntentionIdle()
 	{
@@ -49,6 +65,11 @@ public class DoppelgangerAI extends CreatureAI
 		setIntentionActive();
 	}
 	
+	/**
+	 * Sets the AI intention to an active state.<br>
+	 * This method determines if the actor should follow its summoner or perform a default action.<br>
+	 * It checks the {@code _startFollow} flag before deciding which behavior to trigger.
+	 */
 	@Override
 	public void setIntentionActive()
 	{
@@ -62,6 +83,11 @@ public class DoppelgangerAI extends CreatureAI
 		}
 	}
 	
+	/**
+	 * Handles the logic for initiating an attack on a target.<br>
+	 * It checks if the current target is valid and alive.<br>
+	 * The method moves the actor into range or triggers {@code doAutoAttack}.
+	 */
 	private void thinkAttack()
 	{
 		final WorldObject target = getTarget();
@@ -81,6 +107,12 @@ public class DoppelgangerAI extends CreatureAI
 		_actor.doAutoAttack(attackTarget);
 	}
 	
+	/**
+	 * Handles the logic for casting a skill.<br>
+	 * It checks if the actor is already casting.<br>
+	 * It validates the current target and moves the actor to the correct range.<br>
+	 * Finally, it executes the cast action.
+	 */
 	private void thinkCast()
 	{
 		if (_actor.isCastingNow(SkillCaster::isAnyNormalType))
@@ -108,6 +140,12 @@ public class DoppelgangerAI extends CreatureAI
 		_actor.doCast(_skill, _item, _forceUse, _dontMove);
 	}
 	
+	/**
+	 * Handles the logic for interacting with a target.<br>
+	 * It checks if the current target is still valid.<br>
+	 * It determines if the actor should move toward the target.<br>
+	 * If no action is taken, it sets the intention to idle.
+	 */
 	private void thinkInteract()
 	{
 		final WorldObject target = getTarget();
@@ -124,6 +162,12 @@ public class DoppelgangerAI extends CreatureAI
 		setIntentionIdle();
 	}
 	
+	/**
+	 * This method triggers the AI thinking process for the {@code Doppelganger}.<br>
+	 * It checks if the actor is currently busy before executing a new action.<br>
+	 * The logic selects an action based on the current intention.<br>
+	 * It handles {@code ATTACK}, {@code CAST}, and {@code INTERACT} behaviors.
+	 */
 	@Override
 	public void notifyActionThink()
 	{
@@ -160,6 +204,12 @@ public class DoppelgangerAI extends CreatureAI
 		}
 	}
 	
+	/**
+	 * This method is called when a casting action finishes.<br>
+	 * It determines the next behavior for the {@code Doppelganger}.<br>
+	 * If no previous attack exists, it follows the summoner.<br>
+	 * Otherwise, it switches back to attacking the last target.
+	 */
 	@Override
 	public void notifyActionFinishCasting()
 	{
@@ -174,6 +224,11 @@ public class DoppelgangerAI extends CreatureAI
 		}
 	}
 	
+	/**
+	 * Toggles the follow status of the actor.<br>
+	 * This method flips the value of {@code _startFollow}.<br>
+	 * It then updates the summoner's behavior based on the current intention.
+	 */
 	public void notifyFollowStatusChange()
 	{
 		_startFollow = !_startFollow;
@@ -186,21 +241,38 @@ public class DoppelgangerAI extends CreatureAI
 			case PICK_UP:
 			{
 				getActor().followSummoner(_startFollow);
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Sets whether the AI should start following a target.<br>
+	 * This updates the {@code _startFollow} flag.
+	 * @param value The new follow status to set.
+	 */
 	public void setStartFollowController(boolean value)
 	{
 		_startFollow = value;
 	}
 	
+	/**
+	 * Sets the current intention of the AI to casting a specific skill.<br>
+	 * This method updates the internal state for casting actions.<br>
+	 * It also handles tracking the last attacked creature if the previous intention was {@code ATTACK}.
+	 * @param skill The {@code Skill} to be cast.
+	 * @param target The {@code WorldObject} that is being targeted by the skill.
+	 * @param item The {@code Item} involved in the casting action, or {@code null} if none.
+	 * @param forceUse Whether to force the use of the skill.
+	 * @param dontMove Whether the AI should remain stationary while casting.
+	 */
 	@Override
 	public void setIntentionCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove)
 	{
 		if (getIntention() == Intention.ATTACK)
 		{
-			_lastAttack = (getTarget() != null) && getTarget().isCreature() ? getTarget().asCreature() : null;
+			final WorldObject currentTarget = getTarget();
+			_lastAttack = (currentTarget != null) && currentTarget.isCreature() ? currentTarget.asCreature() : null;
 		}
 		else
 		{
@@ -210,6 +282,13 @@ public class DoppelgangerAI extends CreatureAI
 		super.setIntentionCast(skill, target, item, forceUse, dontMove);
 	}
 	
+	/**
+	 * Moves the actor toward a specific {@code WorldObject}.<br>
+	 * This method calculates a random position near the target based on an offset.<br>
+	 * It ensures the actor is capable of movement before updating its path.
+	 * @param pawn The {@code WorldObject} to move towards.
+	 * @param offsetValue The maximum distance from the target to allow for randomization.
+	 */
 	@Override
 	public void moveToPawn(WorldObject pawn, int offsetValue)
 	{
@@ -224,7 +303,8 @@ public class DoppelgangerAI extends CreatureAI
 			
 			// Prevent possible extra calls to this function (there is none?), also don't send movetopawn packets too often.
 			boolean sendPacket = true;
-			if (_actor.isMoving() && (getTarget() == pawn))
+			final boolean actorMoving = _actor.isMoving();
+			if (actorMoving && (getTarget() == pawn))
 			{
 				if (_clientMovingToPawnOffset == offset)
 				{
@@ -259,7 +339,7 @@ public class DoppelgangerAI extends CreatureAI
 			// _actor.moveToLocation(pawn.getX(), pawn.getY(), pawn.getZ(), offset);
 			final Location loc = new Location(pawn.getX() + Rnd.get(-offset, offset), pawn.getY() + Rnd.get(-offset, offset), pawn.getZ());
 			_actor.moveToLocation(loc.getX(), loc.getY(), loc.getZ(), 0);
-			if (!_actor.isMoving())
+			if (!actorMoving)
 			{
 				clientActionFailed();
 				return;
@@ -277,6 +357,11 @@ public class DoppelgangerAI extends CreatureAI
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Doppelganger} associated with this AI.<br>
+	 * This method casts the base actor to a {@code Doppelganger} type.
+	 * @return The {@code Doppelganger} instance.
+	 */
 	@Override
 	public Doppelganger getActor()
 	{

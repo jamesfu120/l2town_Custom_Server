@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to initiate a class change request.<br>
+ * It handles the communication required for the awakening system's class transition.
  * @author Sdw
  */
 public class ExCallToChangeClass extends ServerPacket
@@ -29,6 +31,12 @@ public class ExCallToChangeClass extends ServerPacket
 	private final int _classId;
 	private final boolean _showMessage;
 	
+	/**
+	 * This packet is used to change a character's class.<br>
+	 * It sends the new class information to the client.
+	 * @param classId The unique identifier for the new class.
+	 * @param showMessage Whether to display a message to the player during the change.
+	 */
 	public ExCallToChangeClass(int classId, boolean showMessage)
 	{
 		_classId = classId;

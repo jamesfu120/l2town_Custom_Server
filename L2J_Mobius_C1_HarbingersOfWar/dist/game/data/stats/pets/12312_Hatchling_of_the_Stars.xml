@@ -13,1482 +13,1482 @@
 			<stat level="1">
 				<set name="exp" val="0" />
 				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="2" />
+				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="696" />
+				<set name="max_meal" val="348" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="31" />
-				<set name="org_mp" val="51" />
-				<set name="org_pdefend" val="44" />
-				<set name="org_mdefend" val="32" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="2" />
+				<set name="org_hp" val="79.4903846153846" />
+				<set name="org_mp" val="20" />
+				<set name="org_pdefend" val="65.495778090447" />
+				<set name="org_mdefend" val="8.13062889692864" />
+				<set name="org_pattack" val="2.75486440693927" />
+				<set name="org_mattack" val="0.988618827160494" />
 				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
+				<set name="org_mp_regen" val="0.9" />
 			</stat>
 			<stat level="2">
-				<set name="exp" val="7" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="2" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="676" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="37" />
-				<set name="org_mp" val="60" />
-				<set name="org_pdefend" val="46" />
-				<set name="org_mdefend" val="33" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="3" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="3">
-				<set name="exp" val="42" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="3" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="892" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="45" />
-				<set name="org_mp" val="69" />
-				<set name="org_pdefend" val="47" />
-				<set name="org_mdefend" val="35" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="3" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="4">
-				<set name="exp" val="140" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="4" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="1112" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="53" />
-				<set name="org_mp" val="79" />
-				<set name="org_pdefend" val="49" />
-				<set name="org_mdefend" val="36" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="3" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="5">
-				<set name="exp" val="357" />
+				<set name="exp" val="17" />
 				<set name="get_exp_type" val="80" />
 				<set name="consume_meal_in_battle" val="5" />
 				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="1428" />
+				<set name="max_meal" val="338" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="63" />
-				<set name="org_mp" val="89" />
-				<set name="org_pdefend" val="51" />
-				<set name="org_mdefend" val="37" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="4" />
+				<set name="org_hp" val="96.1833653846154" />
+				<set name="org_mp" val="23.64" />
+				<set name="org_pdefend" val="66.3504789451479" />
+				<set name="org_mdefend" val="8.44334539296436" />
+				<set name="org_pattack" val="2.81842372897316" />
+				<set name="org_mattack" val="1.08748070987654" />
 				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
+				<set name="org_mp_regen" val="0.9" />
 			</stat>
-			<stat level="6">
-				<set name="exp" val="769" />
+			<stat level="3">
+				<set name="exp" val="96" />
 				<set name="get_exp_type" val="80" />
 				<set name="consume_meal_in_battle" val="7" />
 				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="1740" />
+				<set name="max_meal" val="446" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="73" />
-				<set name="org_mp" val="98" />
-				<set name="org_pdefend" val="53" />
-				<set name="org_mdefend" val="39" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="4" />
+				<set name="org_hp" val="115.097472297139" />
+				<set name="org_mp" val="27.32" />
+				<set name="org_pdefend" val="67.23181673779" />
+				<set name="org_mdefend" val="8.76580776658088" />
+				<set name="org_pattack" val="2.88763983066808" />
+				<set name="org_mattack" val="1.19514130015432" />
 				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
+				<set name="org_mp_regen" val="0.9" />
+			</stat>
+			<stat level="4">
+				<set name="exp" val="314" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="9" />
+				<set name="consume_meal_in_normal" val="2" />
+				<set name="max_meal" val="556" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="136.419704876498" />
+				<set name="org_mp" val="31.04" />
+				<set name="org_pdefend" val="68.1402727714506" />
+				<set name="org_mdefend" val="9.09819211613003" />
+				<set name="org_pattack" val="2.96293995778672" />
+				<set name="org_mattack" val="1.31226514756944" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
+			</stat>
+			<stat level="5">
+				<set name="exp" val="782" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="11" />
+				<set name="consume_meal_in_normal" val="2" />
+				<set name="max_meal" val="714" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="160.346374068654" />
+				<set name="org_mp" val="34.8" />
+				<set name="org_pdefend" val="69.076319485178" />
+				<set name="org_mdefend" val="9.44067129680784" />
+				<set name="org_pattack" val="3.04477582859181" />
+				<set name="org_mattack" val="1.43955486688368" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
+			</stat>
+			<stat level="6">
+				<set name="exp" val="1649" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="14" />
+				<set name="consume_meal_in_normal" val="2" />
+				<set name="max_meal" val="870" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="187.083150918795" />
+				<set name="org_mp" val="38.6" />
+				<set name="org_pdefend" val="70.0404193771226" />
+				<set name="org_mdefend" val="9.79341452665152" />
+				<set name="org_pattack" val="3.13362427422299" />
+				<set name="org_mattack" val="1.57775213410451" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
 			</stat>
 			<stat level="7">
-				<set name="exp" val="1481" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="8" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="1944" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="85" />
-				<set name="org_mp" val="108" />
-				<set name="org_pdefend" val="55" />
-				<set name="org_mdefend" val="40" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="4" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="8">
-				<set name="exp" val="2629" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="9" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2228" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="98" />
-				<set name="org_mp" val="118" />
-				<set name="org_pdefend" val="57" />
-				<set name="org_mdefend" val="42" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="5" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="9">
-				<set name="exp" val="4388" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="9" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2392" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="113" />
-				<set name="org_mp" val="128" />
-				<set name="org_pdefend" val="59" />
-				<set name="org_mdefend" val="43" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="5" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="10">
-				<set name="exp" val="6980" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="10" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2584" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="128" />
-				<set name="org_mp" val="138" />
-				<set name="org_pdefend" val="61" />
-				<set name="org_mdefend" val="45" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="6" />
-				<set name="org_hp_regen" val="2" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="11">
-				<set name="exp" val="10682" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2840" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="146" />
-				<set name="org_mp" val="148" />
-				<set name="org_pdefend" val="64" />
-				<set name="org_mdefend" val="46" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="6" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="12">
-				<set name="exp" val="15295" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2824" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="157" />
-				<set name="org_mp" val="159" />
-				<set name="org_pdefend" val="66" />
-				<set name="org_mdefend" val="48" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="7" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="13">
-				<set name="exp" val="21417" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2788" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="169" />
-				<set name="org_mp" val="169" />
-				<set name="org_pdefend" val="68" />
-				<set name="org_mdefend" val="50" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="8" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="14">
-				<set name="exp" val="29393" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2772" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="182" />
-				<set name="org_mp" val="180" />
-				<set name="org_pdefend" val="71" />
-				<set name="org_mdefend" val="52" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="8" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="15">
-				<set name="exp" val="39618" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2760" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="195" />
-				<set name="org_mp" val="190" />
-				<set name="org_pdefend" val="73" />
-				<set name="org_mdefend" val="53" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="9" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="16">
-				<set name="exp" val="51729" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2716" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="208" />
-				<set name="org_mp" val="201" />
-				<set name="org_pdefend" val="76" />
-				<set name="org_mdefend" val="55" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="10" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="17">
-				<set name="exp" val="67878" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2700" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="223" />
-				<set name="org_mp" val="212" />
-				<set name="org_pdefend" val="78" />
-				<set name="org_mdefend" val="57" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="11" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="18">
-				<set name="exp" val="87835" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2664" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="238" />
-				<set name="org_mp" val="223" />
-				<set name="org_pdefend" val="81" />
-				<set name="org_mdefend" val="59" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="12" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="19">
-				<set name="exp" val="112262" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2636" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="254" />
-				<set name="org_mp" val="234" />
-				<set name="org_pdefend" val="84" />
-				<set name="org_mdefend" val="61" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="13" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="20">
-				<set name="exp" val="141904" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="11" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="2620" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="270" />
-				<set name="org_mp" val="245" />
-				<set name="org_pdefend" val="86" />
-				<set name="org_mdefend" val="63" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="14" />
-				<set name="org_hp_regen" val="3" />
-				<set name="org_mp_regen" val="1" />
-			</stat>
-			<stat level="21">
-				<set name="exp" val="177595" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="12" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3040" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="287" />
-				<set name="org_mp" val="262" />
-				<set name="org_pdefend" val="89" />
-				<set name="org_mdefend" val="65" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="15" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="22">
-				<set name="exp" val="212623" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="12" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3112" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="305" />
-				<set name="org_mp" val="279" />
-				<set name="org_pdefend" val="92" />
-				<set name="org_mdefend" val="67" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="16" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="23">
-				<set name="exp" val="409075" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="12" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3004" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="324" />
-				<set name="org_mp" val="296" />
-				<set name="org_pdefend" val="95" />
-				<set name="org_mdefend" val="69" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="18" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="24">
-				<set name="exp" val="501816" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="13" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3208" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="343" />
-				<set name="org_mp" val="314" />
-				<set name="org_pdefend" val="98" />
-				<set name="org_mdefend" val="72" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="19" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="25">
-				<set name="exp" val="605973" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="13" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3256" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="364" />
-				<set name="org_mp" val="331" />
-				<set name="org_pdefend" val="101" />
-				<set name="org_mdefend" val="74" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="21" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="26">
-				<set name="exp" val="722379" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="13" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3312" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="385" />
-				<set name="org_mp" val="349" />
-				<set name="org_pdefend" val="105" />
-				<set name="org_mdefend" val="76" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="22" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="27">
-				<set name="exp" val="851883" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="13" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3344" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="406" />
-				<set name="org_mp" val="367" />
-				<set name="org_pdefend" val="108" />
-				<set name="org_mdefend" val="79" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="24" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="28">
-				<set name="exp" val="995357" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3396" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="429" />
-				<set name="org_mp" val="385" />
-				<set name="org_pdefend" val="111" />
-				<set name="org_mdefend" val="81" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="26" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="29">
-				<set name="exp" val="1153690" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3432" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="453" />
-				<set name="org_mp" val="403" />
-				<set name="org_pdefend" val="115" />
-				<set name="org_mdefend" val="84" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="28" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="30">
-				<set name="exp" val="1327790" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="14" />
-				<set name="consume_meal_in_normal" val="2" />
-				<set name="max_meal" val="3472" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="477" />
-				<set name="org_mp" val="421" />
-				<set name="org_pdefend" val="118" />
-				<set name="org_mdefend" val="86" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="30" />
-				<set name="org_hp_regen" val="4" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="31">
-				<set name="exp" val="1518582" />
+				<set name="exp" val="3102" />
 				<set name="get_exp_type" val="80" />
 				<set name="consume_meal_in_battle" val="16" />
 				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="3992" />
+				<set name="max_meal" val="972" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="502" />
-				<set name="org_mp" val="440" />
-				<set name="org_pdefend" val="121" />
-				<set name="org_mdefend" val="89" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="32" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
+				<set name="org_hp" val="216.845081187097" />
+				<set name="org_mp" val="42.44" />
+				<set name="org_pdefend" val="71.0330238989109" />
+				<set name="org_mdefend" val="10.1565869820148" />
+				<set name="org_pattack" val="3.22998781754715" />
+				<set name="org_mattack" val="1.72763858684444" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
 			</stat>
-			<stat level="32">
-				<set name="exp" val="1727007" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="17" />
-				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4100" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="528" />
-				<set name="org_mp" val="458" />
-				<set name="org_pdefend" val="125" />
-				<set name="org_mdefend" val="91" />
-				<set name="org_pattack" val="1" />
-				<set name="org_mattack" val="34" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="33">
-				<set name="exp" val="1954023" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="17" />
-				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4224" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="554" />
-				<set name="org_mp" val="477" />
-				<set name="org_pdefend" val="129" />
-				<set name="org_mdefend" val="94" />
-				<set name="org_pattack" val="2" />
-				<set name="org_mattack" val="37" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="34">
-				<set name="exp" val="2200605" />
+			<stat level="8">
+				<set name="exp" val="5369" />
 				<set name="get_exp_type" val="80" />
 				<set name="consume_meal_in_battle" val="18" />
 				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4324" />
+				<set name="max_meal" val="1114" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="582" />
-				<set name="org_mp" val="496" />
-				<set name="org_pdefend" val="132" />
-				<set name="org_mdefend" val="97" />
-				<set name="org_pattack" val="2" />
-				<set name="org_mattack" val="39" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
+				<set name="org_hp" val="249.856563486174" />
+				<set name="org_mp" val="46.32" />
+				<set name="org_pdefend" val="72.0545723224402" />
+				<set name="org_mdefend" val="10.530349382953" />
+				<set name="org_pattack" val="3.33439518085616" />
+				<set name="org_mattack" val="1.89003661400782" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
+			</stat>
+			<stat level="9">
+				<set name="exp" val="8719" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="19" />
+				<set name="consume_meal_in_normal" val="3" />
+				<set name="max_meal" val="1196" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="286.351288550265" />
+				<set name="org_mp" val="50.24" />
+				<set name="org_pdefend" val="73.1054905803969" />
+				<set name="org_mdefend" val="10.9148575689934" />
+				<set name="org_pattack" val="3.44740171232195" />
+				<set name="org_mattack" val="2.06581001911055" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
+			</stat>
+			<stat level="10">
+				<set name="exp" val="13469" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="21" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1292" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="326.572137289127" />
+				<set name="org_mp" val="54.2" />
+				<set name="org_pdefend" val="74.1861900819296" />
+				<set name="org_mdefend" val="11.310262065816" />
+				<set name="org_pattack" val="3.56958972068835" />
+				<set name="org_mattack" val="2.25586454086872" />
+				<set name="org_hp_regen" val="2" />
+				<set name="org_mp_regen" val="0.9" />
+			</stat>
+			<stat level="11">
+				<set name="exp" val="19981" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="23" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1420" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="370.771035338623" />
+				<set name="org_mp" val="58.2" />
+				<set name="org_pdefend" val="75.2970665050333" />
+				<set name="org_mdefend" val="11.7167076434132" />
+				<set name="org_pattack" val="3.70156870729036" />
+				<set name="org_mattack" val="2.46114821408777" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="12">
+				<set name="exp" val="28388" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="23" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1412" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="399.246439900959" />
+				<set name="org_mp" val="62.24" />
+				<set name="org_pdefend" val="76.4384985673354" />
+				<set name="org_mdefend" val="12.1343328663467" />
+				<set name="org_pattack" val="3.84397548415247" />
+				<set name="org_mattack" val="2.68265155335567" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="13">
+				<set name="exp" val="39353" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="23" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1394" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="429.231555201169" />
+				<set name="org_mp" val="66.32" />
+				<set name="org_pdefend" val="77.6108467770993" />
+				<set name="org_mdefend" val="12.5632696367673" />
+				<set name="org_pattack" val="3.99747416663461" />
+				<set name="org_mattack" val="2.92140754160433" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="14">
+				<set name="exp" val="53377" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="23" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1386" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="460.770957649934" />
+				<set name="org_mp" val="70.44" />
+				<set name="org_pdefend" val="78.8144521663944" />
+				<set name="org_mdefend" val="13.0036427309089" />
+				<set name="org_pattack" val="4.16275602887763" />
+				<set name="org_mattack" val="3.17849140526551" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="15">
+				<set name="exp" val="71017" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="23" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1380" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="493.90844855986" />
+				<set name="org_mp" val="74.6" />
+				<set name="org_pdefend" val="80.0496350085108" />
+				<set name="org_mdefend" val="13.4555693298185" />
+				<set name="org_pattack" val="4.34053921015576" />
+				<set name="org_mattack" val="3.45502015752361" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="16">
+				<set name="exp" val="91502" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="22" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1358" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="528.686893959951" />
+				<set name="org_mp" val="78.8" />
+				<set name="org_pdefend" val="81.3166935218241" />
+				<set name="org_mdefend" val="13.9191585451285" />
+				<set name="org_pattack" val="4.53156826018154" />
+				<set name="org_mattack" val="3.75215189107063" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="17">
+				<set name="exp" val="118268" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="22" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1350" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="565.148059060637" />
+				<set name="org_mp" val="83.04" />
+				<set name="org_pdefend" val="82.615902562447" />
+				<set name="org_mdefend" val="14.3945109407263" />
+				<set name="org_pattack" val="4.73661351143594" />
+				<set name="org_mattack" val="4.07108480181164" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="18">
+				<set name="exp" val="150662" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="22" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1332" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="603.332437737001" />
+				<set name="org_mp" val="87.32" />
+				<set name="org_pdefend" val="83.9475123081274" />
+				<set name="org_mdefend" val="14.881718051221" />
+				<set name="org_pattack" val="4.95647026672214" />
+				<set name="org_mattack" val="4.41305592516382" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="19">
+				<set name="exp" val="189474" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="21" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1318" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="643.279077439183" />
+				<set name="org_mp" val="91.64" />
+				<set name="org_pdefend" val="85.3117469359783" />
+				<set name="org_mdefend" val="15.3808618981538" />
+				<set name="org_pattack" val="5.19195779037225" />
+				<set name="org_mattack" val="4.77933956695242" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="20">
+				<set name="exp" val="235560" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="21" />
+				<set name="consume_meal_in_normal" val="4" />
+				<set name="max_meal" val="1310" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="685.025399980281" />
+				<set name="org_mp" val="96" />
+				<set name="org_pdefend" val="86.7088032967474" />
+				<set name="org_mdefend" val="15.8920145049416" />
+				<set name="org_pattack" val="5.44391809188155" />
+				<set name="org_mattack" val="5.17124541144251" />
+				<set name="org_hp_regen" val="2.5" />
+				<set name="org_mp_regen" val="1.2" />
+			</stat>
+			<stat level="21">
+				<set name="exp" val="289839" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="25" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1520" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="728.607018693237" />
+				<set name="org_mp" val="102.6" />
+				<set name="org_pdefend" val="88.1388495884486" />
+				<set name="org_mdefend" val="16.4152374115879" />
+				<set name="org_pattack" val="5.71321449120933" />
+				<set name="org_mattack" val="5.59011628976936" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="22">
+				<set name="exp" val="350380" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="25" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1556" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="774.05755248888" />
+				<set name="org_mp" val="109.26" />
+				<set name="org_pdefend" val="89.6020240322974" />
+				<set name="org_mdefend" val="16.9505811902361" />
+				<set name="org_pattack" val="6.00072995557806" />
+				<set name="org_mattack" val="6.03732559295091" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="23">
+				<set name="exp" val="420737" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="25" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1502" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="821.408437387394" />
+				<set name="org_mp" val="115.98" />
+				<set name="org_pdefend" val="91.0984335539969" />
+				<set name="org_mdefend" val="17.4980849626807" />
+				<set name="org_pattack" val="6.3073651983273" />
+				<set name="org_mattack" val="6.51427431479403" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="24">
+				<set name="exp" val="502000" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="26" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1604" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="870.688736134479" />
+				<set name="org_mp" val="122.76" />
+				<set name="org_pdefend" val="92.6281524735319" />
+				<set name="org_mdefend" val="18.0577759209915" />
+				<set name="org_pattack" val="6.63403653124201" />
+				<set name="org_mattack" val="7.02238771134796" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="25">
+				<set name="exp" val="595330" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="27" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1628" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="921.924946551417" />
+				<set name="org_mp" val="129.6" />
+				<set name="org_pdefend" val="94.1912212067232" />
+				<set name="org_mdefend" val="18.6296688524401" />
+				<set name="org_pattack" val="6.98167346277942" />
+				<set name="org_mattack" val="7.56311156512175" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="26">
+				<set name="exp" val="701959" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="27" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1656" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="975.140809304542" />
+				<set name="org_mp" val="136.5" />
+				<set name="org_pdefend" val="95.7876449818926" />
+				<set name="org_mdefend" val="19.2137656699563" />
+				<set name="org_pattack" val="7.35121603576904" />
+				<set name="org_mattack" val="8.13790804407101" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="27">
+				<set name="exp" val="823195" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="27" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1672" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1030.35711581431" />
+				<set name="org_mp" val="143.46" />
+				<set name="org_pdefend" val="97.4173925750754" />
+				<set name="org_mdefend" val="19.8100549493687" />
+				<set name="org_pattack" val="7.7436118994567" />
+				<set name="org_mattack" val="8.74825114737633" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="28">
+				<set name="exp" val="960421" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="28" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1698" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1087.59151705661" />
+				<set name="org_mp" val="150.48" />
+				<set name="org_pdefend" val="99.0803950672954" />
+				<set name="org_mdefend" val="20.4185114747196" />
+				<set name="org_pattack" val="8.15981311220807" />
+				<set name="org_mattack" val="9.39562173228218" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="29">
+				<set name="exp" val="1115098" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="28" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1716" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1146.85833403936" />
+				<set name="org_mp" val="157.56" />
+				<set name="org_pdefend" val="100.776544627495" />
+				<set name="org_mdefend" val="21.0390957929648" />
+				<set name="org_pattack" val="8.60077267277744" />
+				<set name="org_mattack" val="10.0815021187388" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="30">
+				<set name="exp" val="1288766" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="28" />
+				<set name="consume_meal_in_normal" val="5" />
+				<set name="max_meal" val="1736" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1208.16837076473" />
+				<set name="org_mp" val="164.7" />
+				<set name="org_pdefend" val="102.505693324774" />
+				<set name="org_mdefend" val="21.671753779398" />
+				<set name="org_pattack" val="9.06744077978219" />
+				<set name="org_mattack" val="10.807370271288" />
+				<set name="org_hp_regen" val="3.5" />
+				<set name="org_mp_regen" val="1.5" />
+			</stat>
+			<stat level="31">
+				<set name="exp" val="1483043" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="33" />
+				<set name="consume_meal_in_normal" val="6" />
+				<set name="max_meal" val="1996" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1271.52873051263" />
+				<set name="org_mp" val="171.9" />
+				<set name="org_pdefend" val="104.267651973648" />
+				<set name="org_mdefend" val="22.3164162151558" />
+				<set name="org_pattack" val="9.56076082089811" />
+				<set name="org_mattack" val="11.5746935605494" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
+			</stat>
+			<stat level="32">
+				<set name="exp" val="1692280" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="34" />
+				<set name="consume_meal_in_normal" val="6" />
+				<set name="max_meal" val="2050" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1336.94263630201" />
+				<set name="org_mp" val="179.16" />
+				<set name="org_pdefend" val="106.062189016088" />
+				<set name="org_mdefend" val="22.9729983781802" />
+				<set name="org_pattack" val="10.081665095299" />
+				<set name="org_mattack" val="12.3849221097879" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
+			</stat>
+			<stat level="33">
+				<set name="exp" val="1924908" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="35" />
+				<set name="consume_meal_in_normal" val="7" />
+				<set name="max_meal" val="2112" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1404.40925640535" />
+				<set name="org_mp" val="186.48" />
+				<set name="org_pdefend" val="107.889029444135" />
+				<set name="org_mdefend" val="23.641399649026" />
+				<set name="org_pattack" val="10.6310702749992" />
+				<set name="org_mattack" val="13.2394817353632" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
+			</stat>
+			<stat level="34">
+				<set name="exp" val="2182757" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="36" />
+				<set name="consume_meal_in_normal" val="7" />
+				<set name="max_meal" val="2162" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1473.92353580588" />
+				<set name="org_mp" val="193.86" />
+				<set name="org_pdefend" val="109.747853766907" />
+				<set name="org_mdefend" val="24.3215031329131" />
+				<set name="org_pattack" val="11.2098726130103" />
+				<set name="org_mattack" val="14.1397664933679" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
 			</stat>
 			<stat level="35">
 				<set name="exp" val="2467742" />
 				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="18" />
-				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4436" />
+				<set name="consume_meal_in_battle" val="36" />
+				<set name="consume_meal_in_normal" val="7" />
+				<set name="max_meal" val="2218" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="610" />
-				<set name="org_mp" val="515" />
-				<set name="org_pdefend" val="136" />
-				<set name="org_mdefend" val="100" />
-				<set name="org_pattack" val="3" />
-				<set name="org_mattack" val="42" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
+				<set name="org_hp" val="1545.47603449771" />
+				<set name="org_mp" val="201.3" />
+				<set name="org_pdefend" val="111.638297025858" />
+				<set name="org_mdefend" val="25.0131752994285" />
+				<set name="org_pattack" val="11.8189429085798" />
+				<set name="org_mattack" val="15.0871308484236" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
 			</stat>
 			<stat level="36">
-				<set name="exp" val="2756437" />
+				<set name="exp" val="2781866" />
 				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="18" />
-				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4548" />
+				<set name="consume_meal_in_battle" val="37" />
+				<set name="consume_meal_in_normal" val="7" />
+				<set name="max_meal" val="2274" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="639" />
-				<set name="org_mp" val="534" />
-				<set name="org_pdefend" val="140" />
-				<set name="org_mdefend" val="102" />
-				<set name="org_pattack" val="3" />
-				<set name="org_mattack" val="45" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
+				<set name="org_hp" val="1619.0527735359" />
+				<set name="org_mp" val="208.8" />
+				<set name="org_pdefend" val="115.001185989298" />
+				<set name="org_mdefend" val="25.7162656412851" />
+				<set name="org_pattack" val="12.796993140546" />
+				<set name="org_mattack" val="16.0828814844196" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
 			</stat>
 			<stat level="37">
-				<set name="exp" val="3067709" />
+				<set name="exp" val="3127218" />
 				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="19" />
-				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4652" />
+				<set name="consume_meal_in_battle" val="38" />
+				<set name="consume_meal_in_normal" val="7" />
+				<set name="max_meal" val="2326" />
 				<set name="soulshot_count" val="1" />
 				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="669" />
-				<set name="org_mp" val="553" />
-				<set name="org_pdefend" val="144" />
-				<set name="org_mdefend" val="105" />
-				<set name="org_pattack" val="4" />
-				<set name="org_mattack" val="48" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
+				<set name="org_hp" val="1694.6350897452" />
+				<set name="org_mp" val="216.36" />
+				<set name="org_pdefend" val="118.417885600112" />
+				<set name="org_mdefend" val="26.430606353543" />
+				<set name="org_pattack" val="13.8237976946815" />
+				<set name="org_mattack" val="17.1282687809068" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
 			</stat>
 			<stat level="38">
-				<set name="exp" val="3402590" />
+				<set name="exp" val="3505977" />
 				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="19" />
-				<set name="consume_meal_in_normal" val="3" />
-				<set name="max_meal" val="4752" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="700" />
-				<set name="org_mp" val="573" />
-				<set name="org_pdefend" val="148" />
-				<set name="org_mdefend" val="108" />
-				<set name="org_pattack" val="5" />
-				<set name="org_mattack" val="51" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="39">
-				<set name="exp" val="3762126" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="20" />
-				<set name="consume_meal_in_normal" val="4" />
-				<set name="max_meal" val="4860" />
-				<set name="soulshot_count" val="1" />
-				<set name="spiritshot_count" val="1" />
-				<set name="org_hp" val="731" />
-				<set name="org_mp" val="593" />
-				<set name="org_pdefend" val="152" />
-				<set name="org_mdefend" val="111" />
-				<set name="org_pattack" val="5" />
-				<set name="org_mattack" val="54" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="40">
-				<set name="exp" val="4147374" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="20" />
-				<set name="consume_meal_in_normal" val="4" />
-				<set name="max_meal" val="4952" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="763" />
-				<set name="org_mp" val="612" />
-				<set name="org_pdefend" val="156" />
-				<set name="org_mdefend" val="114" />
-				<set name="org_pattack" val="6" />
-				<set name="org_mattack" val="57" />
-				<set name="org_hp_regen" val="5" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="41">
-				<set name="exp" val="4559407" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="23" />
-				<set name="consume_meal_in_normal" val="4" />
-				<set name="max_meal" val="5584" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="796" />
-				<set name="org_mp" val="646" />
-				<set name="org_pdefend" val="160" />
-				<set name="org_mdefend" val="117" />
-				<set name="org_pattack" val="7" />
-				<set name="org_mattack" val="61" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="42">
-				<set name="exp" val="4999307" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="23" />
-				<set name="consume_meal_in_normal" val="4" />
-				<set name="max_meal" val="5700" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="830" />
-				<set name="org_mp" val="679" />
-				<set name="org_pdefend" val="164" />
-				<set name="org_mdefend" val="120" />
-				<set name="org_pattack" val="8" />
-				<set name="org_mattack" val="64" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="43">
-				<set name="exp" val="5468169" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="24" />
-				<set name="consume_meal_in_normal" val="4" />
-				<set name="max_meal" val="5828" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="864" />
-				<set name="org_mp" val="713" />
-				<set name="org_pdefend" val="169" />
-				<set name="org_mdefend" val="123" />
-				<set name="org_pattack" val="8" />
-				<set name="org_mattack" val="68" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="44">
-				<set name="exp" val="5967101" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="24" />
-				<set name="consume_meal_in_normal" val="4" />
-				<set name="max_meal" val="5944" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="899" />
-				<set name="org_mp" val="747" />
-				<set name="org_pdefend" val="173" />
-				<set name="org_mdefend" val="126" />
-				<set name="org_pattack" val="9" />
-				<set name="org_mattack" val="72" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="45">
-				<set name="exp" val="6497220" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="25" />
-				<set name="consume_meal_in_normal" val="5" />
-				<set name="max_meal" val="6068" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="935" />
-				<set name="org_mp" val="781" />
-				<set name="org_pdefend" val="177" />
-				<set name="org_mdefend" val="130" />
-				<set name="org_pattack" val="10" />
-				<set name="org_mattack" val="76" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="46">
-				<set name="exp" val="7059654" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="25" />
-				<set name="consume_meal_in_normal" val="5" />
-				<set name="max_meal" val="6184" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="971" />
-				<set name="org_mp" val="816" />
-				<set name="org_pdefend" val="182" />
-				<set name="org_mdefend" val="133" />
-				<set name="org_pattack" val="11" />
-				<set name="org_mattack" val="81" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="47">
-				<set name="exp" val="7655543" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="26" />
-				<set name="consume_meal_in_normal" val="5" />
-				<set name="max_meal" val="6292" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1008" />
-				<set name="org_mp" val="851" />
-				<set name="org_pdefend" val="186" />
-				<set name="org_mdefend" val="136" />
-				<set name="org_pattack" val="12" />
-				<set name="org_mattack" val="85" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="48">
-				<set name="exp" val="8286036" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="26" />
-				<set name="consume_meal_in_normal" val="5" />
-				<set name="max_meal" val="6408" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1045" />
-				<set name="org_mp" val="886" />
-				<set name="org_pdefend" val="191" />
-				<set name="org_mdefend" val="139" />
-				<set name="org_pattack" val="13" />
-				<set name="org_mattack" val="90" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="49">
-				<set name="exp" val="8952291" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="27" />
-				<set name="consume_meal_in_normal" val="5" />
-				<set name="max_meal" val="6520" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1084" />
-				<set name="org_mp" val="921" />
-				<set name="org_pdefend" val="195" />
-				<set name="org_mdefend" val="143" />
-				<set name="org_pattack" val="14" />
-				<set name="org_mattack" val="95" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="50">
-				<set name="exp" val="9655478" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="27" />
-				<set name="consume_meal_in_normal" val="5" />
-				<set name="max_meal" val="6636" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1122" />
-				<set name="org_mp" val="957" />
-				<set name="org_pdefend" val="200" />
-				<set name="org_mdefend" val="146" />
-				<set name="org_pattack" val="15" />
-				<set name="org_mattack" val="99" />
-				<set name="org_hp_regen" val="6" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="51">
-				<set name="exp" val="10767423" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="30" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="7380" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1161" />
-				<set name="org_mp" val="993" />
-				<set name="org_pdefend" val="204" />
-				<set name="org_mdefend" val="149" />
-				<set name="org_pattack" val="16" />
-				<set name="org_mattack" val="105" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="52">
-				<set name="exp" val="11938312" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="31" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="7512" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1201" />
-				<set name="org_mp" val="1029" />
-				<set name="org_pdefend" val="209" />
-				<set name="org_mdefend" val="153" />
-				<set name="org_pattack" val="17" />
-				<set name="org_mattack" val="110" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="53">
-				<set name="exp" val="13169940" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="31" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="7648" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1240" />
-				<set name="org_mp" val="1065" />
-				<set name="org_pdefend" val="214" />
-				<set name="org_mdefend" val="156" />
-				<set name="org_pattack" val="19" />
-				<set name="org_mattack" val="113" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="54">
-				<set name="exp" val="14464112" />
-				<set name="get_exp_type" val="80" />
-				<set name="consume_meal_in_battle" val="32" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="7788" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1281" />
-				<set name="org_mp" val="1102" />
-				<set name="org_pdefend" val="218" />
-				<set name="org_mdefend" val="160" />
-				<set name="org_pattack" val="20" />
-				<set name="org_mattack" val="116" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="55">
-				<set name="exp" val="15822648" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="33" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="7920" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1321" />
-				<set name="org_mp" val="1138" />
-				<set name="org_pdefend" val="223" />
-				<set name="org_mdefend" val="163" />
-				<set name="org_pattack" val="21" />
-				<set name="org_mattack" val="119" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="56">
-				<set name="exp" val="17722290" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="33" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="8056" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1362" />
-				<set name="org_mp" val="1176" />
-				<set name="org_pdefend" val="228" />
-				<set name="org_mdefend" val="167" />
-				<set name="org_pattack" val="22" />
-				<set name="org_mattack" val="121" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="57">
-				<set name="exp" val="19712649" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="34" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="8196" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1403" />
-				<set name="org_mp" val="1213" />
-				<set name="org_pdefend" val="233" />
-				<set name="org_mdefend" val="170" />
-				<set name="org_pattack" val="24" />
-				<set name="org_mattack" val="124" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="58">
-				<set name="exp" val="21796197" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="34" />
-				<set name="consume_meal_in_normal" val="6" />
-				<set name="max_meal" val="8328" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1444" />
-				<set name="org_mp" val="1251" />
-				<set name="org_pdefend" val="237" />
-				<set name="org_mdefend" val="174" />
-				<set name="org_pattack" val="25" />
-				<set name="org_mattack" val="130" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="59">
-				<set name="exp" val="23975421" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="35" />
-				<set name="consume_meal_in_normal" val="7" />
-				<set name="max_meal" val="8464" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1485" />
-				<set name="org_mp" val="1288" />
-				<set name="org_pdefend" val="242" />
-				<set name="org_mdefend" val="177" />
-				<set name="org_pattack" val="26" />
-				<set name="org_mattack" val="136" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="60">
-				<set name="exp" val="26252824" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="35" />
-				<set name="consume_meal_in_normal" val="7" />
-				<set name="max_meal" val="8600" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1527" />
-				<set name="org_mp" val="1327" />
-				<set name="org_pdefend" val="247" />
-				<set name="org_mdefend" val="181" />
-				<set name="org_pattack" val="28" />
-				<set name="org_mattack" val="141" />
-				<set name="org_hp_regen" val="7" />
-				<set name="org_mp_regen" val="2" />
-			</stat>
-			<stat level="61">
-				<set name="exp" val="29819969" />
-				<set name="get_exp_type" val="85" />
 				<set name="consume_meal_in_battle" val="39" />
 				<set name="consume_meal_in_normal" val="7" />
-				<set name="max_meal" val="9468" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1568" />
-				<set name="org_mp" val="1365" />
-				<set name="org_pdefend" val="252" />
-				<set name="org_mdefend" val="184" />
-				<set name="org_pattack" val="29" />
-				<set name="org_mattack" val="147" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="max_meal" val="2376" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1772.19949999425" />
+				<set name="org_mp" val="223.98" />
+				<set name="org_pdefend" val="121.887509080803" />
+				<set name="org_mdefend" val="27.1560120346919" />
+				<set name="org_pattack" val="14.9005207471411" />
+				<set name="org_mattack" val="18.2244779828849" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
 			</stat>
-			<stat level="62">
-				<set name="exp" val="33541949" />
-				<set name="get_exp_type" val="85" />
+			<stat level="39">
+				<set name="exp" val="3920414" />
+				<set name="get_exp_type" val="80" />
 				<set name="consume_meal_in_battle" val="40" />
 				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="9632" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1609" />
-				<set name="org_mp" val="1404" />
-				<set name="org_pdefend" val="257" />
-				<set name="org_mdefend" val="188" />
-				<set name="org_pattack" val="30" />
-				<set name="org_mattack" val="153" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="max_meal" val="2430" />
+				<set name="soulshot_count" val="1" />
+				<set name="spiritshot_count" val="1" />
+				<set name="org_hp" val="1851.71757593491" />
+				<set name="org_mp" val="231.66" />
+				<set name="org_pdefend" val="125.409084170757" />
+				<set name="org_mdefend" val="27.8922794109824" />
+				<set name="org_pattack" val="16.028253554211" />
+				<set name="org_mattack" val="19.3726200958066" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
 			</stat>
-			<stat level="63">
-				<set name="exp" val="37422578" />
-				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="40" />
-				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="9796" />
-				<set name="soulshot_count" val="2" />
-				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1651" />
-				<set name="org_mp" val="1443" />
-				<set name="org_pdefend" val="262" />
-				<set name="org_mdefend" val="191" />
-				<set name="org_pattack" val="32" />
-				<set name="org_mattack" val="159" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
-			</stat>
-			<stat level="64">
-				<set name="exp" val="41465690" />
-				<set name="get_exp_type" val="85" />
+			<stat level="40">
+				<set name="exp" val="4372891" />
+				<set name="get_exp_type" val="80" />
 				<set name="consume_meal_in_battle" val="41" />
 				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="9964" />
+				<set name="max_meal" val="2476" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1692" />
-				<set name="org_mp" val="1482" />
-				<set name="org_pdefend" val="267" />
-				<set name="org_mdefend" val="195" />
-				<set name="org_pattack" val="33" />
-				<set name="org_mattack" val="165" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="1933.15583009426" />
+				<set name="org_mp" val="239.4" />
+				<set name="org_pdefend" val="128.981551925481" />
+				<set name="org_mdefend" val="28.6391870853801" />
+				<set name="org_pattack" val="17.2080052745721" />
+				<set name="org_mattack" val="20.5737225417466" />
+				<set name="org_hp_regen" val="4.5" />
+				<set name="org_mp_regen" val="1.8" />
+			</stat>
+			<stat level="41">
+				<set name="exp" val="4865863" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="46" />
+				<set name="consume_meal_in_normal" val="9" />
+				<set name="max_meal" val="2792" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2016.4756141905" />
+				<set name="org_mp" val="252.4" />
+				<set name="org_pdefend" val="132.603765640089" />
+				<set name="org_mdefend" val="29.3964953124932" />
+				<set name="org_pattack" val="18.440693596321" />
+				<set name="org_mattack" val="21.8287196167932" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="42">
+				<set name="exp" val="5387648" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="47" />
+				<set name="consume_meal_in_normal" val="9" />
+				<set name="max_meal" val="2850" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2101.63303052157" />
+				<set name="org_mp" val="265.5" />
+				<set name="org_pdefend" val="136.274489903365" />
+				<set name="org_mdefend" val="30.1639458008041" />
+				<set name="org_pattack" val="19.7271352121003" />
+				<set name="org_mattack" val="23.1384427938007" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="43">
+				<set name="exp" val="5954091" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="48" />
+				<set name="consume_meal_in_normal" val="9" />
+				<set name="max_meal" val="2914" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2188.57885724866" />
+				<set name="org_mp" val="278.7" />
+				<set name="org_pdefend" val="139.992399788632" />
+				<set name="org_mdefend" val="30.9412615435012" />
+				<set name="org_pattack" val="21.0680361896142" />
+				<set name="org_mattack" val="24.503610918635" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="44">
+				<set name="exp" val="6567888" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="49" />
+				<set name="consume_meal_in_normal" val="9" />
+				<set name="max_meal" val="2972" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2277.25848836456" />
+				<set name="org_mp" val="292" />
+				<set name="org_pdefend" val="143.756080187467" />
+				<set name="org_mdefend" val="31.7281466791759" />
+				<set name="org_pattack" val="22.4639822886118" />
+				<set name="org_mattack" val="25.9248203519158" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="45">
+				<set name="exp" val="7231831" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="50" />
+				<set name="consume_meal_in_normal" val="10" />
+				<set name="max_meal" val="3034" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2367.61188909922" />
+				<set name="org_mp" val="305.4" />
+				<set name="org_pdefend" val="147.564025292111" />
+				<set name="org_mdefend" val="32.5242863836092" />
+				<set name="org_pattack" val="23.9154292790627" />
+				<set name="org_mattack" val="27.402535111975" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="46">
+				<set name="exp" val="7948811" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="51" />
+				<set name="consume_meal_in_normal" val="10" />
+				<set name="max_meal" val="3092" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2459.57356747279" />
+				<set name="org_mp" val="318.9" />
+				<set name="org_pdefend" val="151.414638232231" />
+				<set name="org_mdefend" val="33.3293467938275" />
+				<set name="org_pattack" val="25.4226933186902" />
+				<set name="org_mattack" val="28.9370770782456" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="47">
+				<set name="exp" val="8721818" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="52" />
+				<set name="consume_meal_in_normal" val="10" />
+				<set name="max_meal" val="3146" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2553.07256265848" />
+				<set name="org_mp" val="332.5" />
+				<set name="org_pdefend" val="155.306230871429" />
+				<set name="org_mdefend" val="34.1429749655591" />
+				<set name="org_pattack" val="26.9859414512181" />
+				<set name="org_mattack" val="30.5286163175491" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="48">
+				<set name="exp" val="9553941" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="53" />
+				<set name="consume_meal_in_normal" val="10" />
+				<set name="max_meal" val="3204" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2648.03245076516" />
+				<set name="org_mp" val="346.2" />
+				<set name="org_pdefend" val="159.237023768667" />
+				<set name="org_mdefend" val="34.9647988651681" />
+				<set name="org_pattack" val="28.6051822895839" />
+				<set name="org_mattack" val="32.1771615986968" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="49">
+				<set name="exp" val="10448368" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="54" />
+				<set name="consume_meal_in_normal" val="10" />
+				<set name="max_meal" val="3260" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2744.37136859229" />
+				<set name="org_mp" val="360" />
+				<set name="org_pdefend" val="163.205146309451" />
+				<set name="org_mdefend" val="35.7944273970819" />
+				<set name="org_pattack" val="30.2802569509319" />
+				<set name="org_mattack" val="33.8825511634277" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="50">
+				<set name="exp" val="11408392" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="55" />
+				<set name="consume_meal_in_normal" val="11" />
+				<set name="max_meal" val="3318" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2842.00205584721" />
+				<set name="org_mp" val="373.9" />
+				<set name="org_pdefend" val="167.208637011352" />
+				<set name="org_mdefend" val="36.6314504676681" />
+				<set name="org_pattack" val="32.0108303123803" />
+				<set name="org_mattack" val="35.644443823926" />
+				<set name="org_hp_regen" val="5.5" />
+				<set name="org_mp_regen" val="2.1" />
+			</stat>
+			<stat level="51">
+				<set name="exp" val="12951914" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="61" />
+				<set name="consume_meal_in_normal" val="12" />
+				<set name="max_meal" val="3690" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="2940.83191624864" />
+				<set name="org_mp" val="387.9" />
+				<set name="org_pdefend" val="171.245444008094" />
+				<set name="org_mdefend" val="37.4754390864431" />
+				<set name="org_pattack" val="33.7963826583117" />
+				<set name="org_mattack" val="37.4623104589462" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="52">
+				<set name="exp" val="14568248" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="62" />
+				<set name="consume_meal_in_normal" val="12" />
+				<set name="max_meal" val="3756" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3040.76309786874" />
+				<set name="org_mp" val="402" />
+				<set name="org_pdefend" val="175.313425716079" />
+				<set name="org_mdefend" val="38.3259455054262" />
+				<set name="org_pattack" val="35.6362017912273" />
+				<set name="org_mattack" val="39.3354259818935" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="53">
+				<set name="exp" val="16296595" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="63" />
+				<set name="consume_meal_in_normal" val="12" />
+				<set name="max_meal" val="3824" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3141.69259299154" />
+				<set name="org_mp" val="416.2" />
+				<set name="org_pdefend" val="179.410351686871" />
+				<set name="org_mdefend" val="39.18250339737" />
+				<set name="org_pattack" val="37.5293756789975" />
+				<set name="org_mattack" val="41.2628618550063" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="54">
+				<set name="exp" val="18142432" />
+				<set name="get_exp_type" val="80" />
+				<set name="consume_meal_in_battle" val="64" />
+				<set name="consume_meal_in_normal" val="12" />
+				<set name="max_meal" val="3894" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3243.51235768646" />
+				<set name="org_mp" val="430.5" />
+				<set name="org_pdefend" val="183.533903648742" />
+				<set name="org_mdefend" val="40.0446280735203" />
+				<set name="org_pattack" val="39.4747857115893" />
+				<set name="org_mattack" val="43.2434792240466" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="55">
+				<set name="exp" val="20111393" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="66" />
+				<set name="consume_meal_in_normal" val="13" />
+				<set name="max_meal" val="3960" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3346.10945121369" />
+				<set name="org_mp" val="444.9" />
+				<set name="org_pdefend" val="187.68167673998" />
+				<set name="org_mdefend" val="40.911816741468" />
+				<set name="org_pattack" val="41.471100640034" />
+				<set name="org_mattack" val="45.2759227475768" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="56">
+				<set name="exp" val="22908562" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="67" />
+				<set name="consume_meal_in_normal" val="13" />
+				<set name="max_meal" val="4028" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3449.36619529306" />
+				<set name="org_mp" val="459.4" />
+				<set name="org_pdefend" val="191.851180936227" />
+				<set name="org_mdefend" val="41.7835488035675" />
+				<set name="org_pattack" val="43.5167712694756" />
+				<set name="org_mattack" val="47.3586151939653" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="57">
+				<set name="exp" val="25885549" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="68" />
+				<set name="consume_meal_in_normal" val="13" />
+				<set name="max_meal" val="4098" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3553.16035317996" />
+				<set name="org_mp" val="474" />
+				<set name="org_pdefend" val="196.039842673658" />
+				<set name="org_mdefend" val="42.6592861962998" />
+				<set name="org_pattack" val="45.610025976602" />
+				<set name="org_mattack" val="49.4897528776937" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="58">
+				<set name="exp" val="29050499" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="69" />
+				<set name="consume_meal_in_normal" val="13" />
+				<set name="max_meal" val="4164" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3657.36532840229" />
+				<set name="org_mp" val="488.7" />
+				<set name="org_pdefend" val="200.245006669332" />
+				<set name="org_mdefend" val="43.5384737708598" />
+				<set name="org_pattack" val="47.7488671195725" />
+				<set name="org_mattack" val="51.6673020043123" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="59">
+				<set name="exp" val="32411767" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="70" />
+				<set name="consume_meal_in_normal" val="14" />
+				<set name="max_meal" val="4232" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3761.85038292015" />
+				<set name="org_mp" val="503.5" />
+				<set name="org_pdefend" val="204.463937939584" />
+				<set name="org_mdefend" val="44.4205397151473" />
+				<set name="org_pattack" val="49.9310684057141" />
+				<set name="org_mattack" val="53.8889959904977" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="60">
+				<set name="exp" val="35977924" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="71" />
+				<set name="consume_meal_in_normal" val="14" />
+				<set name="max_meal" val="4300" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3866.48087437722" />
+				<set name="org_mp" val="518.4" />
+				<set name="org_pdefend" val="208.693824016792" />
+				<set name="org_mdefend" val="45.3048960172346" />
+				<set name="org_pattack" val="52.1541732787541" />
+				<set name="org_mattack" val="56.1523338220986" />
+				<set name="org_hp_regen" val="6.5" />
+				<set name="org_mp_regen" val="2.4" />
+			</stat>
+			<stat level="61">
+				<set name="exp" val="41647669" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="78" />
+				<set name="consume_meal_in_normal" val="15" />
+				<set name="max_meal" val="4734" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="3971.11851201859" />
+				<set name="org_mp" val="533.4" />
+				<set name="org_pdefend" val="212.931777364363" />
+				<set name="org_mdefend" val="46.1909389702756" />
+				<set name="org_pattack" val="54.415494383183" />
+				<set name="org_mattack" val="58.4545795088046" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
+			</stat>
+			<stat level="62">
+				<set name="exp" val="47540081" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="80" />
+				<set name="consume_meal_in_normal" val="16" />
+				<set name="max_meal" val="4816" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="4075.62163075592" />
+				<set name="org_mp" val="548.5" />
+				<set name="org_pdefend" val="217.174837989242" />
+				<set name="org_mdefend" val="47.0780497187114" />
+				<set name="org_pattack" val="56.7121141585103" />
+				<set name="org_mattack" val="60.7927626891568" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
+			</stat>
+			<stat level="63">
+				<set name="exp" val="53774662" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="81" />
+				<set name="consume_meal_in_normal" val="16" />
+				<set name="max_meal" val="4898" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="4179.8454827664" />
+				<set name="org_mp" val="563.7" />
+				<set name="org_pdefend" val="221.419976250702" />
+				<set name="org_mdefend" val="47.9655948455136" />
+				<set name="org_pattack" val="59.0408866106922" />
+				<set name="org_mattack" val="63.1636804340339" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
+			</stat>
+			<stat level="64">
+				<set name="exp" val="60365352" />
+				<set name="get_exp_type" val="85" />
+				<set name="consume_meal_in_battle" val="83" />
+				<set name="consume_meal_in_normal" val="16" />
+				<set name="max_meal" val="4982" />
+				<set name="soulshot_count" val="2" />
+				<set name="spiritshot_count" val="2" />
+				<set name="org_hp" val="4283.64254591914" />
+				<set name="org_mp" val="579" />
+				<set name="org_pdefend" val="225.664095863643" />
+				<set name="org_mdefend" val="48.8529270000936" />
+				<set name="org_pattack" val="61.3984403018985" />
+				<set name="org_mattack" val="65.5639002905272" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="65">
-				<set name="exp" val="45675137" />
+				<set name="exp" val="67326410" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="42" />
-				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="10136" />
+				<set name="consume_meal_in_battle" val="84" />
+				<set name="consume_meal_in_normal" val="16" />
+				<set name="max_meal" val="5068" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1732" />
-				<set name="org_mp" val="1521" />
-				<set name="org_pdefend" val="271" />
-				<set name="org_mdefend" val="198" />
-				<set name="org_pattack" val="35" />
-				<set name="org_mattack" val="171" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="4386.86284823044" />
+				<set name="org_mp" val="594.4" />
+				<set name="org_pdefend" val="229.904037094042" />
+				<set name="org_mdefend" val="49.7393855663862" />
+				<set name="org_pattack" val="63.7811825930688" />
+				<set name="org_mattack" val="67.9897646012767" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="66">
-				<set name="exp" val="51514675" />
+				<set name="exp" val="77121082" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="42" />
-				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="10308" />
+				<set name="consume_meal_in_battle" val="85" />
+				<set name="consume_meal_in_normal" val="17" />
+				<set name="max_meal" val="5154" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1773" />
-				<set name="org_mp" val="1561" />
-				<set name="org_pdefend" val="276" />
-				<set name="org_mdefend" val="202" />
-				<set name="org_pattack" val="36" />
-				<set name="org_mattack" val="177" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="4489.35430745957" />
+				<set name="org_mp" val="609.9" />
+				<set name="org_pdefend" val="234.136580143658" />
+				<set name="org_mdefend" val="50.6242973705015" />
+				<set name="org_pattack" val="66.1853051664193" />
+				<set name="org_mattack" val="70.4373961269227" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="67">
-				<set name="exp" val="57586339" />
+				<set name="exp" val="87448875" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="43" />
-				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="10480" />
+				<set name="consume_meal_in_battle" val="87" />
+				<set name="consume_meal_in_normal" val="17" />
+				<set name="max_meal" val="5240" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1813" />
-				<set name="org_mp" val="1601" />
-				<set name="org_pdefend" val="281" />
-				<set name="org_mdefend" val="206" />
-				<set name="org_pattack" val="38" />
-				<set name="org_mattack" val="184" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="4590.96308486875" />
+				<set name="org_mp" val="625.5" />
+				<set name="org_pdefend" val="238.358448720522" />
+				<set name="org_mdefend" val="51.5069774272179" />
+				<set name="org_pattack" val="68.6067908472439" />
+				<set name="org_mattack" val="72.902704991365" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="68">
-				<set name="exp" val="63895339" />
+				<set name="exp" val="98330072" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="44" />
-				<set name="consume_meal_in_normal" val="8" />
-				<set name="max_meal" val="10656" />
+				<set name="consume_meal_in_battle" val="88" />
+				<set name="consume_meal_in_normal" val="17" />
+				<set name="max_meal" val="5328" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1853" />
-				<set name="org_mp" val="1641" />
-				<set name="org_pdefend" val="286" />
-				<set name="org_mdefend" val="209" />
-				<set name="org_pattack" val="39" />
-				<set name="org_mattack" val="190" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="4691.53395208683" />
+				<set name="org_mp" val="641.2" />
+				<set name="org_pdefend" val="242.566313791152" />
+				<set name="org_mdefend" val="52.3867297244717" />
+				<set name="org_pattack" val="71.0414217360502" />
+				<set name="org_mattack" val="75.3813969610714" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="69">
-				<set name="exp" val="70446906" />
+				<set name="exp" val="109785378" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="45" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="10832" />
+				<set name="consume_meal_in_battle" val="90" />
+				<set name="consume_meal_in_normal" val="18" />
+				<set name="max_meal" val="5416" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1892" />
-				<set name="org_mp" val="1681" />
-				<set name="org_pdefend" val="291" />
-				<set name="org_mdefend" val="213" />
-				<set name="org_pattack" val="41" />
-				<set name="org_mattack" val="196" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="4790.91066993455" />
+				<set name="org_mp" val="657" />
+				<set name="org_pdefend" val="246.756797509897" />
+				<set name="org_mdefend" val="53.2628480448763" />
+				<set name="org_pattack" val="73.4847886533399" />
+				<set name="org_mattack" val="77.8689830607868" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="70">
-				<set name="exp" val="77246293" />
+				<set name="exp" val="121835919" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="45" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="11024" />
+				<set name="consume_meal_in_battle" val="91" />
+				<set name="consume_meal_in_normal" val="18" />
+				<set name="max_meal" val="5512" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1931" />
-				<set name="org_mp" val="1722" />
-				<set name="org_pdefend" val="295" />
-				<set name="org_mdefend" val="216" />
-				<set name="org_pattack" val="42" />
-				<set name="org_mattack" val="202" />
-				<set name="org_hp_regen" val="8" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="4888.93637799255" />
+				<set name="org_mp" val="672.9" />
+				<set name="org_pdefend" val="250.92647732021" />
+				<set name="org_mdefend" val="54.1346168231907" />
+				<set name="org_pattack" val="75.9323018902468" />
+				<set name="org_mattack" val="80.360790518732" />
+				<set name="org_hp_regen" val="7.5" />
+				<set name="org_mp_regen" val="2.7" />
 			</stat>
 			<stat level="71">
-				<set name="exp" val="84298776" />
+				<set name="exp" val="134503241" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="45" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="10864" />
+				<set name="consume_meal_in_battle" val="90" />
+				<set name="consume_meal_in_normal" val="18" />
+				<set name="max_meal" val="5432" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1969" />
-				<set name="org_mp" val="1763" />
-				<set name="org_pdefend" val="300" />
-				<set name="org_mdefend" val="220" />
-				<set name="org_pattack" val="44" />
-				<set name="org_mattack" val="209" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="4985.45399362074" />
+				<set name="org_mp" val="688.9" />
+				<set name="org_pdefend" val="255.071890222107" />
+				<set name="org_mdefend" val="55.00131203853" />
+				<set name="org_pattack" val="78.3792032488444" />
+				<set name="org_mattack" val="82.8519750248126" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="72">
-				<set name="exp" val="93437370" />
+				<set name="exp" val="150862465" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="46" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="11048" />
+				<set name="consume_meal_in_battle" val="92" />
+				<set name="consume_meal_in_normal" val="18" />
+				<set name="max_meal" val="5524" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2006" />
-				<set name="org_mp" val="1804" />
-				<set name="org_pdefend" val="305" />
-				<set name="org_mdefend" val="223" />
-				<set name="org_pattack" val="45" />
-				<set name="org_mattack" val="215" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5080.30661907015" />
+				<set name="org_mp" val="705" />
+				<set name="org_pdefend" val="259.189537199496" />
+				<set name="org_mdefend" val="55.8622021400027" />
+				<set name="org_pattack" val="80.8205793463097" />
+				<set name="org_mattack" val="85.337534275557" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="73">
-				<set name="exp" val="104799246" />
+				<set name="exp" val="171470223" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="46" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="11240" />
+				<set name="consume_meal_in_battle" val="93" />
+				<set name="consume_meal_in_normal" val="18" />
+				<set name="max_meal" val="5620" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2043" />
-				<set name="org_mp" val="1846" />
-				<set name="org_pdefend" val="310" />
-				<set name="org_mdefend" val="226" />
-				<set name="org_pattack" val="47" />
-				<set name="org_mattack" val="221" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5173.3379552666" />
+				<set name="org_mp" val="721.2" />
+				<set name="org_pdefend" val="263.275887800518" />
+				<set name="org_mdefend" val="56.7165490043365" />
+				<set name="org_pattack" val="83.2513761473527" />
+				<set name="org_mattack" val="87.8123227695482" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="74">
-				<set name="exp" val="118525598" />
+				<set name="exp" val="196691344" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="47" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="11428" />
+				<set name="consume_meal_in_battle" val="95" />
+				<set name="consume_meal_in_normal" val="19" />
+				<set name="max_meal" val="5714" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2079" />
-				<set name="org_mp" val="1888" />
-				<set name="org_pdefend" val="314" />
-				<set name="org_mdefend" val="230" />
-				<set name="org_pattack" val="48" />
-				<set name="org_mattack" val="227" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5264.39272078999" />
+				<set name="org_mp" val="737.5" />
+				<set name="org_pdefend" val="267.327384863472" />
+				<set name="org_mdefend" val="57.5636089239448" />
+				<set name="org_pattack" val="85.6664146794786" />
+				<set name="org_mattack" val="90.2710678070955" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="75">
-				<set name="exp" val="134761662" />
+				<set name="exp" val="226908277" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="48" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="11628" />
+				<set name="consume_meal_in_battle" val="96" />
+				<set name="consume_meal_in_normal" val="19" />
+				<set name="max_meal" val="5814" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2114" />
-				<set name="org_mp" val="1929" />
-				<set name="org_pdefend" val="319" />
-				<set name="org_mdefend" val="233" />
-				<set name="org_pattack" val="50" />
-				<set name="org_mattack" val="234" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5353.31707452329" />
+				<set name="org_mp" val="753.9" />
+				<set name="org_pdefend" val="271.340449380409" />
+				<set name="org_mdefend" val="58.4026336237728" />
+				<set name="org_pattack" val="88.0604078758245" />
+				<set name="org_mattack" val="92.7083866378871" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="76">
-				<set name="exp" val="153656733" />
+				<set name="exp" val="262521484" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="49" />
-				<set name="consume_meal_in_normal" val="9" />
-				<set name="max_meal" val="11824" />
+				<set name="consume_meal_in_battle" val="98" />
+				<set name="consume_meal_in_normal" val="19" />
+				<set name="max_meal" val="5912" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2148" />
-				<set name="org_mp" val="1972" />
-				<set name="org_pdefend" val="323" />
-				<set name="org_mdefend" val="236" />
-				<set name="org_pattack" val="51" />
-				<set name="org_mattack" val="240" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5439.95904040328" />
+				<set name="org_mp" val="770.4" />
+				<set name="org_pdefend" val="275.311485489904" />
+				<set name="org_mdefend" val="59.2328713051541" />
+				<set name="org_pattack" val="90.427978480596" />
+				<set name="org_mattack" val="95.1188046904722" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="77">
-				<set name="exp" val="179705679" />
+				<set name="exp" val="312235489" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="50" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="12028" />
+				<set name="consume_meal_in_battle" val="100" />
+				<set name="consume_meal_in_normal" val="20" />
+				<set name="max_meal" val="6014" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2182" />
-				<set name="org_mp" val="2014" />
-				<set name="org_pdefend" val="328" />
-				<set name="org_mdefend" val="240" />
-				<set name="org_pattack" val="53" />
-				<set name="org_mattack" val="246" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5524.16893266958" />
+				<set name="org_mp" val="787" />
+				<set name="org_pdefend" val="279.236885590065" />
+				<set name="org_mdefend" val="60.0535677148039" />
+				<set name="org_pattack" val="92.7636779426109" />
+				<set name="org_mattack" val="97.496774807734" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="78">
-				<set name="exp" val="208869769" />
+				<set name="exp" val="368585873" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="50" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="12236" />
+				<set name="consume_meal_in_battle" val="101" />
+				<set name="consume_meal_in_normal" val="20" />
+				<set name="max_meal" val="6118" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2214" />
-				<set name="org_mp" val="2057" />
-				<set name="org_pdefend" val="332" />
-				<set name="org_mdefend" val="243" />
-				<set name="org_pattack" val="54" />
-				<set name="org_mattack" val="252" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5605.79977998116" />
+				<set name="org_mp" val="803.7" />
+				<set name="org_pdefend" val="283.113035562316" />
+				<set name="org_mdefend" val="60.863967236972" />
+				<set name="org_pattack" val="95.0620062132336" />
+				<set name="org_mattack" val="99.8366974031196" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="79">
-				<set name="exp" val="241313302" />
+				<set name="exp" val="432041590" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="51" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="12448" />
+				<set name="consume_meal_in_battle" val="103" />
+				<set name="consume_meal_in_normal" val="20" />
+				<set name="max_meal" val="6224" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2245" />
-				<set name="org_mp" val="2100" />
-				<set name="org_pdefend" val="337" />
-				<set name="org_mdefend" val="246" />
-				<set name="org_pattack" val="56" />
-				<set name="org_mattack" val="257" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5684.70774674934" />
+				<set name="org_mp" val="820.5" />
+				<set name="org_pdefend" val="286.936320096034" />
+				<set name="org_mdefend" val="61.6633140066843" />
+				<set name="org_pattack" val="97.3174323561379" />
+				<set name="org_mattack" val="102.132941443391" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="80">
-				<set name="exp" val="277204713" />
+				<set name="exp" val="503091283" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="52" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="12664" />
+				<set name="consume_meal_in_battle" val="105" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6332" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2275" />
-				<set name="org_mp" val="2143" />
-				<set name="org_pdefend" val="341" />
-				<set name="org_mdefend" val="249" />
-				<set name="org_pattack" val="57" />
-				<set name="org_mattack" val="263" />
-				<set name="org_hp_regen" val="9" />
+				<set name="org_hp" val="5760.75255002488" />
+				<set name="org_mp" val="837.4" />
+				<set name="org_pdefend" val="290.703128103698" />
+				<set name="org_mdefend" val="62.4508530419034" />
+				<set name="org_pattack" val="99.5244158679729" />
+				<set name="org_mattack" val="104.379866155146" />
+				<set name="org_hp_regen" val="8.5" />
 				<set name="org_mp_regen" val="3" />
 			</stat>
 			<stat level="81">
-				<set name="exp" val="316716590" />
+				<set name="exp" val="9503091283" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="53" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="12917" />
+				<set name="consume_meal_in_battle" val="105" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6332" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2304" />
-				<set name="org_mp" val="2187" />
-				<set name="org_pdefend" val="345" />
-				<set name="org_mdefend" val="252" />
-				<set name="org_pattack" val="59" />
-				<set name="org_mattack" val="268" />
-				<set name="org_hp_regen" val="10" />
+				<set name="org_hp" val="5833.79787027324" />
+				<set name="org_mp" val="838.4" />
+				<set name="org_pdefend" val="291.703128103698" />
+				<set name="org_mdefend" val="63.4508530419034" />
+				<set name="org_pattack" val="100.524415867973" />
+				<set name="org_mattack" val="105.379866155146" />
+				<set name="org_hp_regen" val="9.5" />
 				<set name="org_mp_regen" val="4" />
 			</stat>
 			<stat level="82">
-				<set name="exp" val="363801568" />
+				<set name="exp" val="10915877535" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="54" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="13175" />
+				<set name="consume_meal_in_battle" val="107" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6458" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2340" />
-				<set name="org_mp" val="2229" />
-				<set name="org_pdefend" val="350" />
-				<set name="org_mdefend" val="255" />
-				<set name="org_pattack" val="60" />
-				<set name="org_mattack" val="275" />
-				<set name="org_hp_regen" val="10" />
-				<set name="org_mp_regen" val="4" />
+				<set name="org_hp" val="5924.950961996259" />
+				<set name="org_mp" val="854.500960219479" />
+				<set name="org_pdefend" val="295.930709670418" />
+				<set name="org_mdefend" val="64.206220340021" />
+				<set name="org_pattack" val="102.228219526752" />
+				<set name="org_mattack" val="108.132325345765" />
+				<set name="org_hp_regen" val="9.5" />
+				<set name="org_mp_regen" val="4.0" />
 			</stat>
 			<stat level="83">
-				<set name="exp" val="406520248" />
+				<set name="exp" val="12197652877" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="55" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="13438" />
+				<set name="consume_meal_in_battle" val="109" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6587" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2372" />
-				<set name="org_mp" val="2271" />
-				<set name="org_pdefend" val="354" />
-				<set name="org_mdefend" val="259" />
-				<set name="org_pattack" val="62" />
-				<set name="org_mattack" val="280" />
-				<set name="org_hp_regen" val="10" />
-				<set name="org_mp_regen" val="4" />
+				<set name="org_hp" val="6005.975932416721" />
+				<set name="org_mp" val="870.601920438957" />
+				<set name="org_pdefend" val="299.312774923795" />
+				<set name="org_mdefend" val="65.213376737512" />
+				<set name="org_pattack" val="105.635826844311" />
+				<set name="org_mattack" val="110.098367624779" />
+				<set name="org_hp_regen" val="9.5" />
+				<set name="org_mp_regen" val="4.0" />
 			</stat>
 			<stat level="84">
-				<set name="exp" val="451110124" />
+				<set name="exp" val="13535573514" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="56" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="13706" />
+				<set name="consume_meal_in_battle" val="111" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6719" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2404" />
-				<set name="org_mp" val="2314" />
-				<set name="org_pdefend" val="359" />
-				<set name="org_mdefend" val="262" />
-				<set name="org_pattack" val="63" />
-				<set name="org_mattack" val="286" />
-				<set name="org_hp_regen" val="10" />
-				<set name="org_mp_regen" val="4" />
+				<set name="org_hp" val="6087.000902837182" />
+				<set name="org_mp" val="887.086236854138" />
+				<set name="org_pdefend" val="303.540356490515" />
+				<set name="org_mdefend" val="65.96874403563" />
+				<set name="org_pattack" val="107.33963050309" />
+				<set name="org_mattack" val="112.457618359596" />
+				<set name="org_hp_regen" val="9.5" />
+				<set name="org_mp_regen" val="4.0" />
 			</stat>
 			<stat level="85">
-				<set name="exp" val="497369192" />
+				<set name="exp" val="14923578310" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="57" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="13980" />
+				<set name="consume_meal_in_battle" val="113" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6853" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2436" />
-				<set name="org_mp" val="2357" />
-				<set name="org_pdefend" val="363" />
-				<set name="org_mdefend" val="265" />
-				<set name="org_pattack" val="65" />
-				<set name="org_mattack" val="292" />
-				<set name="org_hp_regen" val="10" />
-				<set name="org_mp_regen" val="4" />
+				<set name="org_hp" val="6168.025873257645" />
+				<set name="org_mp" val="903.570553269319" />
+				<set name="org_pdefend" val="306.922421743891" />
+				<set name="org_mdefend" val="66.724111333748" />
+				<set name="org_pattack" val="110.747237820648" />
+				<set name="org_mattack" val="114.816869094413" />
+				<set name="org_hp_regen" val="9.5" />
+				<set name="org_mp_regen" val="4.0" />
 			</stat>
 			<stat level="86">
-				<set name="exp" val="545595316" />
+				<set name="exp" val="16370604683" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="58" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="14259" />
+				<set name="consume_meal_in_battle" val="115" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="6990" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="2469" />
-				<set name="org_mp" val="2400" />
-				<set name="org_pdefend" val="368" />
-				<set name="org_mdefend" val="268" />
-				<set name="org_pattack" val="66" />
-				<set name="org_mattack" val="298" />
-				<set name="org_hp_regen" val="10" />
-				<set name="org_mp_regen" val="4" />
+				<set name="org_hp" val="6251.582874003745" />
+				<set name="org_mp" val="920.054869684499" />
+				<set name="org_pdefend" val="311.150003310611" />
+				<set name="org_mdefend" val="67.479478631866" />
+				<set name="org_pattack" val="112.451041479427" />
+				<set name="org_mattack" val="117.17611982923" />
+				<set name="org_hp_regen" val="9.5" />
+				<set name="org_mp_regen" val="4.0" />
 			</stat>
 			<!-- plain retail stats - need recheck ingame -->
 			<stat level="87">
-				<set name="exp" val="595572717" />
+				<set name="exp" val="17870178178" />
 				<set name="get_exp_type" val="85" />
-				<set name="consume_meal_in_battle" val="59" />
-				<set name="consume_meal_in_normal" val="10" />
-				<set name="max_meal" val="14544" />
+				<set name="consume_meal_in_battle" val="117" />
+				<set name="consume_meal_in_normal" val="21" />
+				<set name="max_meal" val="7130" />
 				<set name="soulshot_count" val="2" />
 				<set name="spiritshot_count" val="2" />
-				<set name="org_hp" val="1551" />
-				<set name="org_mp" val="1917" />
-				<set name="org_pdefend" val="369" />
-				<set name="org_mdefend" val="270" />
-				<set name="org_pattack" val="80" />
-				<set name="org_mattack" val="299" />
-				<set name="org_hp_regen" val="9" />
-				<set name="org_mp_regen" val="3" />
+				<set name="org_hp" val="6251.582874003745" />
+				<set name="org_mp" val="920.054869684499" />
+				<set name="org_pdefend" val="311.995519623955" />
+				<set name="org_mdefend" val="67.983056830611" />
+				<set name="org_pattack" val="136.304292702336" />
+				<set name="org_mattack" val="117.569328285032" />
+				<set name="org_hp_regen" val="9.5" />
+				<set name="org_mp_regen" val="4.0" />
 			</stat>
 		</stats>
 	</pet>

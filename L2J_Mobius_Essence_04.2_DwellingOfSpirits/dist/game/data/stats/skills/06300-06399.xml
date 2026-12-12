@@ -49,7 +49,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>83</mpConsume>
+		<mpConsume>66</mpConsume>
+		<mpInitialConsume>17</mpInitialConsume>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="ManaHealOverTime">
@@ -1498,7 +1499,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>110</mpConsume>
+		<mpConsume>88</mpConsume>
+		<mpInitialConsume>22</mpInitialConsume>
 	</skill>
 	<skill id="6377" toLevel="10" name="Speed Up">
 		<!-- Level 1: Atk. Spd. +5%. -->
@@ -1619,6 +1621,9 @@
 		<reuseDelay>1000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>39113</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1654,6 +1659,9 @@
 		<reuseDelay>1000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>39113</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>
@@ -1718,6 +1726,9 @@
 		<reuseDelay>1000</reuseDelay>
 		<trait>DERANGEMENT</trait>
 		<effects>
+			<effect name="PhysicalDamage">
+				<power>47285</power>
+			</effect>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
 		</effects>

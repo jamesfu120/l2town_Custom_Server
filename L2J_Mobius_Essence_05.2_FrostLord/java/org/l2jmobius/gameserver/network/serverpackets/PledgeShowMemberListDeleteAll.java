@@ -24,10 +24,18 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to clear all members from a pledge show list.<br>
+ * It ensures that the local UI updates by removing every entry in the current display.
+ */
 public class PledgeShowMemberListDeleteAll extends ServerPacket
 {
 	public static final PledgeShowMemberListDeleteAll STATIC_PACKET = new PledgeShowMemberListDeleteAll();
 	
+	/**
+	 * This is a private constructor for the {@code PledgeShowMemberListDeleteAll} packet.<br>
+	 * It is used to initialize the packet object without any parameters.
+	 */
 	private PledgeShowMemberListDeleteAll()
 	{
 	}

@@ -30,11 +30,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles following admin commands:
- * <li>add_exp_sp_to_character <i>shows menu for add or remove</i>
- * <li>add_exp_sp exp sp <i>Adds exp & sp to target, displays menu if a parameter is missing</i>
- * <li>remove_exp_sp exp sp <i>Removes exp & sp from target, displays menu if a parameter is missing</i>
- * @version $Revision: 1.2.4.6 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles admin commands for modifying character experience and SP.<br>
+ * It supports adding or removing values via the {@code add_exp_sp} and {@code remove_exp_sp} commands.<br>
+ * If required parameters are missing, it displays a menu to the administrator.
  */
 public class AdminExpSp implements IAdminCommandHandler
 {
@@ -45,6 +43,14 @@ public class AdminExpSp implements IAdminCommandHandler
 		"admin_remove_exp_sp"
 	};
 	
+	/**
+	 * Processes admin commands for adding or removing experience and SP.<br>
+	 * It checks the {@code command} string to determine which action to take.<br>
+	 * If parameters are missing, it sends a usage message to the {@code activeChar}.
+	 * @param command The full command string entered by the user.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -83,12 +89,23 @@ public class AdminExpSp implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Displays a menu to add or remove experience and SP from a target player.<br>
+	 * This method checks if the current target is a {@code Player}.<br>
+	 * It sends an {@code NpcHtmlMessage} containing the target's stats to the admin.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void addExpSp(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -113,6 +130,14 @@ public class AdminExpSp implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Adds experience points and SP to a target player.<br>
+	 * This method validates the target and parses the provided values.<br>
+	 * It sends confirmation messages to both the admin and the target.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param expSp A string containing two space-separated numbers for EXP and SP.
+	 * @return {@code true} if the operation succeeded, otherwise {@code false}.
+	 */
 	private boolean adminAddExpSp(Player activeChar, String expSp)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -160,6 +185,14 @@ public class AdminExpSp implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Removes experience and SP from a target player.<br>
+	 * This method validates the target and parses the provided values.<br>
+	 * It sends notifications to both the admin and the affected player.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param expSp A string containing two tokens for experience and SP.
+	 * @return {@code true} if the operation succeeded, otherwise {@code false}.
+	 */
 	private boolean adminRemoveExpSP(Player activeChar, String expSp)
 	{
 		final WorldObject target = activeChar.getTarget();

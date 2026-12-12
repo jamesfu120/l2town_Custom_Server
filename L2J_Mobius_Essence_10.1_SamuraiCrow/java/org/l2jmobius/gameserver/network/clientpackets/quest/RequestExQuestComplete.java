@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request the completion of an exceptional quest.<br>
+ * It informs the server that the player has met all requirements for a specific {@code Quest}.
  * @author Magik, Mobius
  */
 public class RequestExQuestComplete extends ClientPacket

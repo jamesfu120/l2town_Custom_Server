@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00501_ProofOfClanAlliance;
 
@@ -28,8 +32,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -39,7 +43,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Proof of Clan Alliance (501)
- * @author Zoey76
+ * @author Zoey76, Mobius
  */
 public class Q00501_ProofOfClanAlliance extends Quest
 {
@@ -159,7 +163,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				{
 					npc.setTarget(player);
 					npc.doCast(DIE_YOU_FOOL.getSkill());
-					startQuestTimer("SYMBOL_OF_LOYALTY", 4000, npc, player);
+					startScriptTimer("SYMBOL_OF_LOYALTY", 4000, npc, player);
 					htmltext = "30757-03.html";
 				}
 				break;
@@ -167,7 +171,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 			case "30758-03.html":
 			{
 				final QuestState lqs = getLeaderQuestState(player, getName());
-				if (lqs != null)
+				if ((lqs != null) && lqs.isMemoState(3))
 				{
 					if (npc.getSummonedNpcCount() < 4)
 					{
@@ -192,6 +196,12 @@ public class Q00501_ProofOfClanAlliance extends Quest
 			}
 			case "30758-07.html":
 			{
+				final QuestState leaderQs = getLeaderQuestState(player, getName());
+				if ((leaderQs == null) || !leaderQs.isMemoState(4))
+				{
+					break;
+				}
+				
 				if (player.getAdena() >= ADENA_TO_RESTART_GAME)
 				{
 					if (npc.getSummonedNpcCount() < 4)
@@ -231,6 +241,22 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "SYMBOL_OF_LOYALTY":
 			{
 				if (player.isDead() && (qs.getInt("flag") != 2501))
@@ -241,13 +267,17 @@ public class Q00501_ProofOfClanAlliance extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
+		// Clan quest items only drop for the character's own killing blow, not a pet's or servitor's.
+		if (isSummon)
+		{
+			return;
+		}
+		
 		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
 		if (qs == null)
 		{
@@ -381,7 +411,7 @@ public class Q00501_ProofOfClanAlliance extends Quest
 							takeItems(player, VOUCHER_OF_FAITH, -1);
 							giveItems(player, ALLIANCE_MANIFESTO, 1);
 							addExpAndSp(player, 0, 120000);
-							qs.exitQuest(QuestType.ONE_TIME);
+							qs.exitQuest(QuestFinishType.ONE_TIME);
 							htmltext = "30756-09.html";
 						}
 						else

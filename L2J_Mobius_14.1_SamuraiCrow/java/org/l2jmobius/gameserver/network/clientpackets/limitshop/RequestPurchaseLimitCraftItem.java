@@ -48,6 +48,9 @@ import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExPurchaseLimitS
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRBuyProduct;
 
 /**
+ * Handles the client request to purchase a craftable item from the Limit Shop.<br>
+ * This packet initiates the process of crafting an item based on {@code LimitShopCraftData}.<br>
+ * It validates the player's requirements and processes the reward logic.
  * @author Galagard
  */
 public class RequestPurchaseLimitCraftItem extends ClientPacket
@@ -65,6 +68,13 @@ public class RequestPurchaseLimitCraftItem extends ClientPacket
 	private int _cost5SID;
 	private LimitShopProductHolder _product;
 	
+	/**
+	 * Retrieves the specific {@code SID} for a given slot.<br>
+	 * This method maps an index to its corresponding cost identifier.<br>
+	 * It returns {@code 0} if the provided slot is out of range.
+	 * @param slot The index of the slot to check.
+	 * @return The {@code SID} associated with the requested slot.
+	 */
 	private int getSIDForSlot(int slot)
 	{
 		switch (slot)
@@ -147,14 +157,13 @@ public class RequestPurchaseLimitCraftItem extends ClientPacket
 			return;
 		}
 		
-		if (player.hasItemRequest() || player.hasRequest(PrimeShopRequest.class))
+		// Atomically claim the purchase request; fail if the player already has an item request or a concurrent purchase is in progress.
+		if (player.hasItemRequest() || !player.addRequest(new PrimeShopRequest(player)))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER_STATE));
 			player.sendPacket(new ExPurchaseLimitShopItemResult(false, 4, _productId, 0, Collections.emptyList()));
 			return;
 		}
-		
-		player.addRequest(new PrimeShopRequest(player));
 		
 		// Check limits.
 		if (_product.getAccountDailyLimit() > 0)

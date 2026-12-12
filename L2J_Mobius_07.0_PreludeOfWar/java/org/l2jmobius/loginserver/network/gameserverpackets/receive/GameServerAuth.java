@@ -34,12 +34,8 @@ import org.l2jmobius.loginserver.network.gameserverpackets.send.LoginServerFail;
 
 /**
  * Authenticates a game server connection and binds it to a registered server entry.<br>
- * The request publishes the server id, hexId and host pairs used for network routing, then completes registration.
- * <ul>
- * <li>Reads and validates packet sizes to avoid oversized allocations.</li>
- * <li>Matches or registers the server entry and attaches connection metadata.</li>
- * <li>Replies with AuthResponse and transitions the connection to AUTHED on success.</li>
- * </ul>
+ * This class handles the registration of server IDs, hex IDs, and host pairs for network routing.<br>
+ * It validates packet sizes, attaches metadata, and transitions the connection state to {@code AUTHED} upon success.
  * @author BazookaRpm
  */
 public class GameServerAuth extends SimpleReadablePacket
@@ -64,10 +60,11 @@ public class GameServerAuth extends SimpleReadablePacket
 	private final String[] _hosts;
 	
 	/**
-	 * Reads the authentication packet and completes the registration process when valid.<br>
-	 * Invalid payload sizes are rejected early to reduce DoS impact.
-	 * @param decrypt
-	 * @param server
+	 * Initializes a new {@code GameServerAuth} packet.<br>
+	 * This constructor reads the server identification and connection details from the decrypted data.<br>
+	 * It validates the provided sizes to prevent memory issues during registration.
+	 * @param decrypt The raw byte array containing the encrypted packet data.
+	 * @param server The {@code GameServerThread} instance associated with this connection.
 	 */
 	public GameServerAuth(byte[] decrypt, GameServerThread server)
 	{
@@ -145,6 +142,12 @@ public class GameServerAuth extends SimpleReadablePacket
 		}
 	}
 	
+	/**
+	 * Handles the registration process for a game server connection.<br>
+	 * It validates the server ID and hex ID against the registered table.<br>
+	 * The method manages new registrations, existing sessions, and alternative IDs.
+	 * @return {@code true} if the registration was successful, or {@code false} otherwise.
+	 */
 	private boolean handleRegProcess()
 	{
 		final GameServerTable gameServerTable = GameServerTable.getInstance();

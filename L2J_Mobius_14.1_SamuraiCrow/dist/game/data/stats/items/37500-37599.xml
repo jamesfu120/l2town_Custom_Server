@@ -412,6 +412,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17085" level="1" /> <!-- Kisung's Power Up -->
 		</skills>
@@ -424,6 +425,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17101" level="1" /> <!-- Passion Treasure Chest -->
 		</skills>
@@ -438,6 +440,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17086" level="1" /> <!-- Summon Agathion Bae Kisung -->
 			<skill id="17089" level="1" /> <!-- Kisung's Charm -->
@@ -459,6 +462,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17091" level="1" /> <!-- Transformation Scroll: One-eyed ParaPara Cat -->
 		</skills>
@@ -470,6 +474,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17092" level="1" /> <!-- Transformation Scroll: Smiling ParaPara Cat -->
 		</skills>
@@ -481,6 +486,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17093" level="1" /> <!-- Transformation Scroll: Charming ParaPara Cat -->
 		</skills>
@@ -492,6 +498,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17094" level="1" /> <!-- Transformation Scroll: Ferocious ParaPara Cat -->
 		</skills>
@@ -503,6 +510,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17095" level="1" /> <!-- Transformation Scroll: Merchant ParaPara Cat -->
 		</skills>
@@ -517,6 +525,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17895" level="1" /> <!-- Lindvior's Egg -->
 		</skills>
@@ -566,6 +575,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17103" level="1" /> <!-- Santa's Blessing -->
 		</skills>
@@ -579,6 +589,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="20904" min="10" max="10" chance="100" /> <!-- Rose Essence -->
 			<!-- TODO: Add change for treasure chest -->
@@ -593,6 +604,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37525" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Bae Kisung - 90-day -->
 		</capsuled_items>
@@ -605,6 +617,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant R-grade Weapon -->
 			<item id="17527" min="1" max="1" chance="100" /> <!-- Scroll: Enchant R-grade Armor -->
@@ -618,6 +631,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36386" min="1" max="1" chance="100" /> <!-- Giant's Scroll: Enchant R-grade Weapon -->
 			<item id="36389" min="1" max="1" chance="100" /> <!-- Giant's Scroll: Enchant R-grade Armor -->
@@ -631,6 +645,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19447" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant R-grade Weapon -->
 			<item id="19448" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant R-grade Armor -->
@@ -644,6 +659,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17102" level="1" /> <!-- Passion Gift Box -->
 			<skill id="17085" level="1" /> <!-- Kisung's Power Up -->
@@ -656,6 +672,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17110" level="1" /> <!-- Snow Pumpkin Nectar -->
 		</skills>
@@ -666,6 +683,7 @@
 		<set name="price" val="5000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37545" name="Large Snowball" type="EtcItem">
 		<!-- Obtained from Large Squash. They say it brings good luck. Can be sold in any store or given to Aden Reconstruction Society. -->
@@ -673,6 +691,7 @@
 		<set name="price" val="30000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37546" name="Rudolph's Gift 2012 Lv. 1" type="EtcItem">
 		<!-- A Christmas gift for 2012. Double-click to obtain Snowy Pumpkin Nectar (10 pcs.). -->
@@ -726,6 +745,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17108" level="1" /> <!-- Holiday Blessing -->
 		</skills>
@@ -737,6 +757,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17113" level="1" /> <!-- Christmas Buff Kit -->
 		</skills>
@@ -747,6 +768,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17111" level="1" /> <!-- Snow Pumpkin Seed -->
 		</skills>
@@ -757,6 +779,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17112" level="1" /> <!-- Large Snowy Squash Seed -->
 		</skills>
@@ -773,6 +796,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="15000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17087" level="1" /> <!-- Kisung's Power Up - Event -->
 		</skills>
@@ -799,6 +823,7 @@
 		<set name="time" val="144000" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17114" level="1" /> <!-- Promise Cube -->
 		</skills>
@@ -814,6 +839,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17116" level="1" /> <!-- Promise Cube Pack -->
 		</skills>
@@ -826,6 +852,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37097" min="1" max="1" chance="100" /> <!-- High-grade Elixir of Life -->
 			<item id="37098" min="1" max="1" chance="100" /> <!-- High-grade Elixir of Mind -->
@@ -838,6 +865,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37560" name="Emperor's Vitality Tonic" type="EtcItem">
 		<!-- Contains the strength of the emperor. Recovers 1 of the 4 Vitality bars. Cannot be used in the Olympiad. -->
@@ -850,6 +878,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -868,6 +897,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -886,6 +916,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MaximumVitalityPoints="140000" />
 		</conditions>
@@ -901,6 +932,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17118" level="1" /> <!-- Emperor's Growth Scroll -->
 		</skills>
@@ -926,6 +958,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37564" min="1" max="1" chance="100" /> <!-- Emperor's Rune -->
 		</capsuled_items>
@@ -940,6 +973,7 @@
 		<set name="etcitem_type" val="BLESSED_ENCHT_ATTR_INC_PROP_ENCHT_WP" />
 		<set name="commissionItemType" val="WEAPON_ENCHANT_STONE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9207" level="1" /> <!-- R-grade Lucky Clover -->
 		</skills>
@@ -954,6 +988,7 @@
 		<set name="etcitem_type" val="BLESSED_ENCHT_ATTR_INC_PROP_ENCHT_AM" />
 		<set name="commissionItemType" val="ARMOR_ENCHANT_STONE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9208" level="1" /> <!-- R-grade Lucky Clover -->
 		</skills>
@@ -966,6 +1001,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17149" level="1" /> <!-- Legendary Card Pouch - Dragon -->
 		</skills>
@@ -978,6 +1014,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17150" level="1" /> <!-- Legendary Card Pouch - Hero -->
 		</skills>
@@ -990,6 +1027,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17151" level="1" /> <!-- Legendary Card Pouch - Evil -->
 		</skills>
@@ -1129,6 +1167,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17131" level="1" /> <!-- Treasure Chest -->
 		</skills>
@@ -1141,6 +1180,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17127" level="1" /> <!-- Wind Lord -->
 		</skills>
@@ -1153,6 +1193,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17128" level="1" /> <!-- Successor of Destiny -->
 		</skills>
@@ -1165,6 +1206,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17129" level="1" /> <!-- Dragon Rising -->
 		</skills>
@@ -1177,6 +1219,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17130" level="1" /> <!-- Awakening Darkness -->
 		</skills>
@@ -1191,6 +1234,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17122" level="1" /> <!-- Inert Energy - 1-bar Replenishment -->
 		</skills>
@@ -1204,6 +1248,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37593" min="4" max="4" chance="100" /> <!-- Returning Hero's Vitality Replenishing Juice - Event -->
 		</capsuled_items>
@@ -1217,6 +1262,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36022" min="30" max="30" chance="100" /> <!-- Returning Hero's Red Bottle -->
 			<item id="46178" min="6" max="6" chance="100" /> <!-- Heavenly Cocktail -->

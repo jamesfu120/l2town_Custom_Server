@@ -35,6 +35,10 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is used to send the results of an Olympiad event to the client.<br>
+ * It contains information regarding the records achieved during the competition.
+ */
 public class ExOlympiadRecord extends ServerPacket
 {
 	private static final String GET_PREVIOUS_CYCLE_DATA = "SELECT charId, class_id, olympiad_points, competitions_won, competitions_lost, " + "(SELECT COUNT(*) FROM olympiad_nobles_eom WHERE olympiad_points > t.olympiad_points) AS previousPlaceTotal " + "FROM olympiad_nobles_eom t WHERE class_id = ? ORDER BY olympiad_points DESC LIMIT " + RankManager.PLAYER_LIMIT;
@@ -54,16 +58,25 @@ public class ExOlympiadRecord extends ServerPacket
 	private final boolean _inCompPeriod;
 	private final int _currentCycle;
 	
+	/**
+	 * Creates a new {@code ExOlympiadRecord} for a specific player.<br>
+	 * This constructor initializes the record with current and historical olympiad data.<br>
+	 * It fetches statistics from the {@code Olympiad} instance and the database.
+	 * @param player The {@code Player} whose data is being recorded.
+	 * @param gameRuleType The type of game rule to apply.
+	 * @param type The specific record type identifier.
+	 */
 	public ExOlympiadRecord(Player player, int gameRuleType, int type)
 	{
 		_gameRuleType = gameRuleType;
 		_type = type;
 		
 		final Olympiad olympiad = Olympiad.getInstance();
+		final int objectId = player.getObjectId();
 		_noblePoints = olympiad.getNoblePoints(player);
-		_competitionWon = olympiad.getCompetitionWon(player.getObjectId());
-		_competitionLost = olympiad.getCompetitionLost(player.getObjectId());
-		_remainingWeeklyMatches = olympiad.getRemainingWeeklyMatches(player.getObjectId());
+		_competitionWon = olympiad.getCompetitionWon(objectId);
+		_competitionLost = olympiad.getCompetitionLost(objectId);
+		_remainingWeeklyMatches = olympiad.getRemainingWeeklyMatches(objectId);
 		_inCompPeriod = olympiad.inCompPeriod();
 		_currentCycle = olympiad.getCurrentCycle();
 		

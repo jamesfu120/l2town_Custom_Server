@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserInfo;
 
 /**
+ * This packet is sent by the client to request information about a specific prison.<br>
+ * It allows the server to identify which player's data needs to be retrieved and sent back as an {@code ExPrisonUserInfo} packet.
  * @author Fakee
  */
 public class RequestPrisonUserInfo extends ClientPacket

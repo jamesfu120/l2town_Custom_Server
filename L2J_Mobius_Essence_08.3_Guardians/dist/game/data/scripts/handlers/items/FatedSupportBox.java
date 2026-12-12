@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the logic for the {@code FatedSupportBox} item.<br>
+ * This class manages what happens when a player interacts with or uses this specific box.<br>
+ * It ensures that rewards are distributed correctly to the {@code Player}.
  * @author Mobius
  */
 public class FatedSupportBox implements IItemHandler
@@ -49,6 +52,15 @@ public class FatedSupportBox implements IItemHandler
 	private static final int FATED_BOX_ORC_FIGHTER = 37320;
 	private static final int FATED_BOX_ORC_WIZARD = 37321;
 	
+	/**
+	 * Handles the logic for using a Fated Support Box.<br>
+	 * Checks if the user is a {@code Player} and meets level or race requirements.<br>
+	 * Rewards the player with a specific box based on their class and race.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The item being used.
+	 * @param forceUse Whether the use is forced by the system.
+	 * @return {@code true} if the item was successfully processed, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -91,15 +103,16 @@ public class FatedSupportBox implements IItemHandler
 			case DARK_ELF:
 			case DWARF:
 			{
+				final int playerClassId = playerClass.getId();
 				if (player.isMageClass())
 				{
 					player.addItem(ItemProcessType.REWARD, FATED_BOX_WIZARD, 1, player, true);
 				}
-				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_ROGUE, playerClass.getId()))
+				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_ROGUE, playerClassId))
 				{
 					player.addItem(ItemProcessType.REWARD, FATED_BOX_ROGUE, 1, player, true);
 				}
-				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_KNIGHT, playerClass.getId()))
+				else if (CategoryData.getInstance().isInCategory(CategoryType.SUB_GROUP_KNIGHT, playerClassId))
 				{
 					player.addItem(ItemProcessType.REWARD, FATED_BOX_FIGHTER, 1, player, true);
 				}

@@ -37,6 +37,7 @@ import org.l2jmobius.gameserver.handler.BypassHandler;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.managers.CaptchaManager;
+import org.l2jmobius.gameserver.managers.PinSecurityManager;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcManorBypass;
@@ -44,6 +45,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSele
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerBypass;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
+import org.l2jmobius.gameserver.network.ConnectionState;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
@@ -52,7 +54,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * @version $Revision: 1.12.4.5 $ $Date: 2005/04/11 10:06:11 $
+ * Handles the request from a client to execute a bypass command on the server.<br>
+ * This packet is used to trigger various game mechanics, scripts, and administrative actions.<br>
+ * It processes the provided bypass string through the {@code IBypassHandler} system.
  */
 public class RequestBypassToServer extends ClientPacket
 {
@@ -123,6 +127,19 @@ public class RequestBypassToServer extends ClientPacket
 			}
 		}
 		
+		if (getClient().getConnectionState() == ConnectionState.DISABLED)
+		{
+			if (_command.startsWith("pinsecurity_"))
+			{
+				PinSecurityManager.getInstance().handleBypass(player, _command);
+			}
+			else
+			{
+				player.sendPacket(ActionFailed.STATIC_PACKET);
+			}
+			return;
+		}
+		
 		if (!getClient().getFloodProtectors().canUseServerBypass())
 		{
 			return;
@@ -167,7 +184,7 @@ public class RequestBypassToServer extends ClientPacket
 				if (StringUtil.isNumeric(id))
 				{
 					final WorldObject object = World.findObject(Integer.parseInt(id));
-					if ((object != null) && object.isNpc() && (endOfId > 0) && player.isInsideRadius2D(object, Npc.INTERACTION_DISTANCE))
+					if ((object != null) && object.isNpc() && (endOfId > 0) && player.isInsideRadius3D(object, Npc.INTERACTION_DISTANCE))
 					{
 						object.asNpc().onBypassFeedback(player, _command.substring(endOfId + 1));
 					}
@@ -327,7 +344,10 @@ public class RequestBypassToServer extends ClientPacket
 	}
 	
 	/**
-	 * @param player
+	 * Teleports an {@code Npc} to the location of a {@code Player}.<br>
+	 * This happens if the {@code Player} has a valid target that is an {@code Npc}.<br>
+	 * The {@code Npc} will then set its target to the {@code Player}.
+	 * @param player The {@code Player} who is requesting the action.
 	 */
 	private void comeHere(Player player)
 	{

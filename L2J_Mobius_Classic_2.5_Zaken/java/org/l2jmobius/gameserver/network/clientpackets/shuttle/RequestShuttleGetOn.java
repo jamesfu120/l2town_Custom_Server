@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.Shuttle;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request boarding a {@code Shuttle}.<br>
+ * It allows a {@code Player} to enter the shuttle instance.
  * @author UnAfraid
  */
 public class RequestShuttleGetOn extends ClientPacket

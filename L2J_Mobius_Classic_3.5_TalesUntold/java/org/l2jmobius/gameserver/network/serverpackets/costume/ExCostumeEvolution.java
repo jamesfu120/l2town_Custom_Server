@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the evolution of an {@code ExCostume}.<br>
+ * It informs the client about the results of a costume evolution process.
  * @author JoeAlisson
  */
 public class ExCostumeEvolution extends ServerPacket
@@ -38,15 +40,32 @@ public class ExCostumeEvolution extends ServerPacket
 	private Collection<CostumeTable> _targetCostumes;
 	private CostumeTable _resultCostume;
 	
+	/**
+	 * Private constructor for the {@code ExCostumeEvolution} class.<br>
+	 * This constructor is not intended to be called directly by other classes.
+	 */
 	private ExCostumeEvolution()
 	{
 	}
 	
+	/**
+	 * Creates a failed evolution packet.<br>
+	 * This is used when a costume evolution process does not succeed.
+	 * @return A new {@code ExCostumeEvolution} object with the success state set to false.
+	 */
 	public static ExCostumeEvolution failed()
 	{
 		return new ExCostumeEvolution();
 	}
 	
+	/**
+	 * Creates a successful {@code ExCostumeEvolution} packet.<br>
+	 * This method sets the success status to {@code true}.<br>
+	 * It maps the provided costumes and the resulting costume to the packet.
+	 * @param costume The set of costumes used in the evolution.
+	 * @param resultCostume The costume produced by the evolution.
+	 * @return A new {@code ExCostumeEvolution} instance with success data.
+	 */
 	public static ExCostumeEvolution success(Set<CostumeTable> costume, CostumeTable resultCostume)
 	{
 		final ExCostumeEvolution packet = new ExCostumeEvolution();

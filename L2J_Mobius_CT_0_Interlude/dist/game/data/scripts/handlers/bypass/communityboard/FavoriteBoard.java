@@ -34,17 +34,19 @@ import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IParseBoardHandler;
 
 /**
- * Favorite board.
+ * Handles the logic for the favorite community board.<br>
+ * This class allows players to interact with a specific board designated as their favorite.
  * @author Zoey76, Skache
  */
 public class FavoriteBoard implements IParseBoardHandler
 {
 	private static final DateTimeFormatter FAVORITE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+	private static final int MAX_FAVORITES = 100;
 	
 	// SQL Queries
-	private static final String SELECT_FAVORITES = "SELECT * FROM `bbs_favorites` WHERE `playerId`=? ORDER BY `favAddDate` DESC";
+	private static final String SELECT_FAVORITES = "SELECT * FROM `bbs_favorites` WHERE `playerId`=? ORDER BY `favAddDate` DESC LIMIT " + MAX_FAVORITES;
 	private static final String DELETE_FAVORITE = "DELETE FROM `bbs_favorites` WHERE `playerId`=? AND `favId`=?";
-	private static final String ADD_FAVORITE = "REPLACE INTO `bbs_favorites`(`playerId`, `favTitle`, `favBypass`) VALUES(?, ?, ?)";
+	private static final String ADD_FAVORITE = "INSERT INTO `bbs_favorites`(`playerId`, `favTitle`, `favBypass`) SELECT ?, ?, ? FROM `bbs_favorites` WHERE `playerId`=? HAVING COUNT(*) < " + MAX_FAVORITES;
 	
 	private static final String[] COMMANDS =
 	{
@@ -53,6 +55,13 @@ public class FavoriteBoard implements IParseBoardHandler
 		"_bbsdelfav_"
 	};
 	
+	/**
+	 * Processes commands related to the community board favorites.<br>
+	 * This method handles adding, deleting, and viewing favorite links.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -105,6 +114,7 @@ public class FavoriteBoard implements IParseBoardHandler
 					ps.setInt(1, player.getObjectId());
 					ps.setString(2, parts[0].trim());
 					ps.setString(3, parts[1].trim());
+					ps.setInt(4, player.getObjectId());
 					ps.execute();
 					
 					// Callback
@@ -144,6 +154,11 @@ public class FavoriteBoard implements IParseBoardHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported commands.<br>
+	 * This method returns all valid strings for this board type.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

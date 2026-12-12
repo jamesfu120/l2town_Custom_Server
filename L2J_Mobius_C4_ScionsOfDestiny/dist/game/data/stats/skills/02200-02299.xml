@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2200" levels="3" name="Item - Jade Treasue Box">
-		<table name="#itemConsumeId">6495 6496 6497</table>
+	<skill id="2200" toLevel="3" name="Item - Jade Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6495</value>
+			<value level="2">6496</value>
+			<value level="3">6497</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -45,20 +42,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2201" levels="3" name="Item - Blue Treasue Box">
-		<table name="#itemConsumeId">6498 6499 6500</table>
+	<skill id="2201" toLevel="3" name="Item - Blue Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6498</value>
+			<value level="2">6499</value>
+			<value level="3">6500</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -102,20 +96,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2202" levels="3" name="Item - Yellow Treasue Box">
-		<table name="#itemConsumeId">6501 6502 6503</table>
+	<skill id="2202" toLevel="3" name="Item - Yellow Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6501</value>
+			<value level="2">6502</value>
+			<value level="3">6503</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -165,20 +156,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2203" levels="3" name="Item - Orange Treasue Box">
-		<table name="#itemConsumeId">6504 6505 6506</table>
+	<skill id="2203" toLevel="3" name="Item - Orange Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6504</value>
+			<value level="2">6505</value>
+			<value level="3">6506</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -210,20 +198,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2204" levels="3" name="Item - Violet Treasue Box">
-		<table name="#itemConsumeId">6507 6508 6509</table>
+	<skill id="2204" toLevel="3" name="Item - Violet Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6507</value>
+			<value level="2">6508</value>
+			<value level="3">6509</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -246,20 +231,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2205" levels="3" name="Item - Red Treasue Box">
-		<table name="#itemConsumeId">6510 6511 6512</table>
+	<skill id="2205" toLevel="3" name="Item - Red Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6510</value>
+			<value level="2">6511</value>
+			<value level="3">6512</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -282,20 +264,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2206" levels="3" name="Item - White Treasue Box">
-		<table name="#itemConsumeId">6513 6514 6515</table>
+	<skill id="2206" toLevel="3" name="Item - White Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6513</value>
+			<value level="2">6514</value>
+			<value level="3">6515</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -318,20 +297,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2207" levels="3" name="Item - Black Treasue Box">
-		<table name="#itemConsumeId">6516 6517 6518</table>
+	<skill id="2207" toLevel="3" name="Item - Black Treasue Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6516</value>
+			<value level="2">6517</value>
+			<value level="3">6518</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -354,103 +330,225 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2208" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2208" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2209" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2209" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2210" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2210" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2211" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2211" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2212" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2212" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2213" levels="21" name="Escape - Talking Island Village">
-		<table name="#coordX">-84200 46915 9723 -45208 115158 -80831 -12728 15633 17860 83378 105760 111388 82916 85289 117052 146818 147922 43840 87326 149800 107946</table>
-		<table name="#coordY">244566 51441 15576 -112502 -178170 149808 122726 142962 170191 147999 113064 219331 53210 16225 76884 25807 -55316 -47779 -143370 -79999 -52280</table>
-		<table name="#coordZ">-3728 -2976 -4568 -240 -880 -3040 -3112 -2696 -3496 -3400 -3176 -3544 -1488 -3672 -2688 -2008 -2728 -792 -1319 -5568 -2408</table>
-		<table name="#itemConsumeId">7117 7118 7119 7120 7121 7122 7123 7124 7125 7126 7127 7128 7129 7130 7131 7132 7133 7134 7135 7618 7619</table>
+	<skill id="2213" toLevel="21" name="Escape - Talking Island Village">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7117</value>
+			<value level="2">7118</value>
+			<value level="3">7119</value>
+			<value level="4">7120</value>
+			<value level="5">7121</value>
+			<value level="6">7122</value>
+			<value level="7">7123</value>
+			<value level="8">7124</value>
+			<value level="9">7125</value>
+			<value level="10">7126</value>
+			<value level="11">7127</value>
+			<value level="12">7128</value>
+			<value level="13">7129</value>
+			<value level="14">7130</value>
+			<value level="15">7131</value>
+			<value level="16">7132</value>
+			<value level="17">7133</value>
+			<value level="18">7134</value>
+			<value level="19">7135</value>
+			<value level="20">7618</value>
+			<value level="21">7619</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
-				<x>#coordX</x>
-				<y>#coordY</y>
-				<z>#coordZ</z>
+				<x>
+					<value level="1">-84200</value>
+					<value level="2">46915</value>
+					<value level="3">9723</value>
+					<value level="4">-45208</value>
+					<value level="5">115158</value>
+					<value level="6">-80831</value>
+					<value level="7">-12728</value>
+					<value level="8">15633</value>
+					<value level="9">17860</value>
+					<value level="10">83378</value>
+					<value level="11">105760</value>
+					<value level="12">111388</value>
+					<value level="13">82916</value>
+					<value level="14">85289</value>
+					<value level="15">117052</value>
+					<value level="16">146818</value>
+					<value level="17">147922</value>
+					<value level="18">43840</value>
+					<value level="19">87326</value>
+					<value level="20">149800</value>
+					<value level="21">107946</value>
+				</x>
+				<y>
+					<value level="1">244566</value>
+					<value level="2">51441</value>
+					<value level="3">15576</value>
+					<value level="4">-112502</value>
+					<value level="5">-178170</value>
+					<value level="6">149808</value>
+					<value level="7">122726</value>
+					<value level="8">142962</value>
+					<value level="9">170191</value>
+					<value level="10">147999</value>
+					<value level="11">113064</value>
+					<value level="12">219331</value>
+					<value level="13">53210</value>
+					<value level="14">16225</value>
+					<value level="15">76884</value>
+					<value level="16">25807</value>
+					<value level="17">-55316</value>
+					<value level="18">-47779</value>
+					<value level="19">-143370</value>
+					<value level="20">-79999</value>
+					<value level="21">-52280</value>
+				</y>
+				<z>
+					<value level="1">-3728</value>
+					<value level="2">-2976</value>
+					<value level="3">-4568</value>
+					<value level="4">-240</value>
+					<value level="5">-880</value>
+					<value level="6">-3040</value>
+					<value level="7">-3112</value>
+					<value level="8">-2696</value>
+					<value level="9">-3496</value>
+					<value level="10">-3400</value>
+					<value level="11">-3176</value>
+					<value level="12">-3544</value>
+					<value level="13">-1488</value>
+					<value level="14">-3672</value>
+					<value level="15">-2688</value>
+					<value level="16">-2008</value>
+					<value level="17">-2728</value>
+					<value level="18">-792</value>
+					<value level="19">-1319</value>
+					<value level="20">-5568</value>
+					<value level="21">-2408</value>
+				</z>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2214" levels="10" name="Scroll of Escape to Giran Castle Town">
-		<table name="#coordX">-84200 46915 9723 -45208 115158 -118092 0 0 0 83378</table>
-		<table name="#coordY">244566 51441 15576 -112502 -178170 46955 0 0 0 147999</table>
-		<table name="#coordZ">-3728 -2976 -4568 -240 -880 342 0 0 0 -3400</table>
-		<table name="#itemConsumeId">7554 7555 7556 7557 7558 9716 0 0 0 7559</table>
+	<skill id="2214" toLevel="10" name="Scroll of Escape to Giran Castle Town">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7554</value>
+			<value level="2">7555</value>
+			<value level="3">7556</value>
+			<value level="4">7557</value>
+			<value level="5">7558</value>
+			<value level="6">9716</value>
+			<value level="7">0</value>
+			<value level="8">0</value>
+			<value level="9">0</value>
+			<value level="10">7559</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
-				<x>#coordX</x>
-				<y>#coordY</y>
-				<z>#coordZ</z>
+				<x>
+					<value level="1">-84200</value>
+					<value level="2">46915</value>
+					<value level="3">9723</value>
+					<value level="4">-45208</value>
+					<value level="5">115158</value>
+					<value level="6">-118092</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">83378</value>
+				</x>
+				<y>
+					<value level="1">244566</value>
+					<value level="2">51441</value>
+					<value level="3">15576</value>
+					<value level="4">-112502</value>
+					<value level="5">-178170</value>
+					<value level="6">46955</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">147999</value>
+				</y>
+				<z>
+					<value level="1">-3728</value>
+					<value level="2">-2976</value>
+					<value level="3">-4568</value>
+					<value level="4">-240</value>
+					<value level="5">-880</value>
+					<value level="6">342</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">-3400</value>
+				</z>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2215" levels="4" name="Item - Quest Special Box">
+	<skill id="2215" toLevel="4" name="Item - Quest Special Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -562,17 +660,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2216" levels="4" name="Item - Quest Special Fish">
+	<skill id="2216" toLevel="4" name="Item - Quest Special Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -624,17 +716,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2217" levels="5" name="Item - Quest Treasure Box">
+	<skill id="2217" toLevel="5" name="Item - Quest Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -787,17 +873,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2218" levels="3" name="Item - Quest Sac">
+	<skill id="2218" toLevel="3" name="Item - Quest Sac">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -871,17 +951,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2219" levels="2" name="Item - Quest Sac">
+	<skill id="2219" toLevel="2" name="Item - Quest Sac">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -941,20 +1015,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2220" levels="9" name="Item - Easy Green Fish">
-		<table name="#itemConsumeId">7726 7727 7728 7729 7730 7731 7732 7733 7734</table>
+	<skill id="2220" toLevel="9" name="Item - Easy Green Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7726</value>
+			<value level="2">7727</value>
+			<value level="3">7728</value>
+			<value level="4">7729</value>
+			<value level="5">7730</value>
+			<value level="6">7731</value>
+			<value level="7">7732</value>
+			<value level="8">7733</value>
+			<value level="9">7734</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1007,20 +1084,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2221" levels="9" name="Item - Easy Jade Fish">
-		<table name="#itemConsumeId">7735 7736 7737 7738 7739 7740 7741 7742 7743</table>
+	<skill id="2221" toLevel="9" name="Item - Easy Jade Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7735</value>
+			<value level="2">7736</value>
+			<value level="3">7737</value>
+			<value level="4">7738</value>
+			<value level="5">7739</value>
+			<value level="6">7740</value>
+			<value level="7">7741</value>
+			<value level="8">7742</value>
+			<value level="9">7743</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1073,20 +1153,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2222" levels="9" name="Item - Easy Blue Fish">
-		<table name="#itemConsumeId">7744 7745 7746 7747 7748 7749 7750 7751 7752</table>
+	<skill id="2222" toLevel="9" name="Item - Easy Blue Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7744</value>
+			<value level="2">7745</value>
+			<value level="3">7746</value>
+			<value level="4">7747</value>
+			<value level="5">7748</value>
+			<value level="6">7749</value>
+			<value level="7">7750</value>
+			<value level="8">7751</value>
+			<value level="9">7752</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1175,20 +1258,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2223" levels="9" name="Item - Easy Yellow Fish">
-		<table name="#itemConsumeId">7753 7754 7755 7756 7757 7758 7759 7760 7761</table>
+	<skill id="2223" toLevel="9" name="Item - Easy Yellow Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7753</value>
+			<value level="2">7754</value>
+			<value level="3">7755</value>
+			<value level="4">7756</value>
+			<value level="5">7757</value>
+			<value level="6">7758</value>
+			<value level="7">7759</value>
+			<value level="8">7760</value>
+			<value level="9">7761</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1295,20 +1381,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2224" levels="9" name="Item - Easy Orange Fish">
-		<table name="#itemConsumeId">7762 7763 7764 7765 7766 7767 7768 7769 7770</table>
+	<skill id="2224" toLevel="9" name="Item - Easy Orange Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7762</value>
+			<value level="2">7763</value>
+			<value level="3">7764</value>
+			<value level="4">7765</value>
+			<value level="5">7766</value>
+			<value level="6">7767</value>
+			<value level="7">7768</value>
+			<value level="8">7769</value>
+			<value level="9">7770</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1379,20 +1468,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2225" levels="9" name="Item - Easy Violet Fish">
-		<table name="#itemConsumeId">7771 7772 7773 7774 7775 7776 7777 7778 7779</table>
+	<skill id="2225" toLevel="9" name="Item - Easy Violet Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7771</value>
+			<value level="2">7772</value>
+			<value level="3">7773</value>
+			<value level="4">7774</value>
+			<value level="5">7775</value>
+			<value level="6">7776</value>
+			<value level="7">7777</value>
+			<value level="8">7778</value>
+			<value level="9">7779</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1445,20 +1537,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2226" levels="9" name="Item - Easy Red Fish">
-		<table name="#itemConsumeId">7780 7781 7782 7783 7784 7785 7786 7787 7788</table>
+	<skill id="2226" toLevel="9" name="Item - Easy Red Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7780</value>
+			<value level="2">7781</value>
+			<value level="3">7782</value>
+			<value level="4">7783</value>
+			<value level="5">7784</value>
+			<value level="6">7785</value>
+			<value level="7">7786</value>
+			<value level="8">7787</value>
+			<value level="9">7788</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1511,20 +1606,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2227" levels="9" name="Item - Easy White Fish">
-		<table name="#itemConsumeId">7789 7790 7791 7792 7793 7794 7795 7796 7797</table>
+	<skill id="2227" toLevel="9" name="Item - Easy White Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7789</value>
+			<value level="2">7790</value>
+			<value level="3">7791</value>
+			<value level="4">7792</value>
+			<value level="5">7793</value>
+			<value level="6">7794</value>
+			<value level="7">7795</value>
+			<value level="8">7796</value>
+			<value level="9">7797</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1577,20 +1675,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2228" levels="9" name="Item - Easy Black Fish">
-		<table name="#itemConsumeId">7798 7799 7800 7801 7802 7803 7804 7805 7806</table>
+	<skill id="2228" toLevel="9" name="Item - Easy Black Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7798</value>
+			<value level="2">7799</value>
+			<value level="3">7800</value>
+			<value level="4">7801</value>
+			<value level="5">7802</value>
+			<value level="6">7803</value>
+			<value level="7">7804</value>
+			<value level="8">7805</value>
+			<value level="9">7806</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1643,34 +1744,56 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2229" levels="8" name="Key of Treasure Chest - 1">
-		<table name="#effectPoints">-1 -2 -3 -4 -5 -6 -7 -8</table>
-		<table name="#itemConsumeId">6665 6666 6667 6668 6669 6670 6671 6672</table>
+	<skill id="2229" toLevel="8" name="Key of Treasure Chest - 1">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-1</value>
+			<value level="2">-2</value>
+			<value level="3">-3</value>
+			<value level="4">-4</value>
+			<value level="5">-5</value>
+			<value level="6">-6</value>
+			<value level="7">-7</value>
+			<value level="8">-8</value>
+		</effectPoint>
 		<effectRange>400</effectRange>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
-		<magicLevel>10</magicLevel>
+		<itemConsumeId>
+			<value level="1">6665</value>
+			<value level="2">6666</value>
+			<value level="3">6667</value>
+			<value level="4">6668</value>
+			<value level="5">6669</value>
+			<value level="6">6670</value>
+			<value level="7">6671</value>
+			<value level="8">6672</value>
+		</itemConsumeId>
+		<magicLevel>
+			<value level="1">10</value>
+			<value level="2">20</value>
+			<value level="3">30</value>
+			<value level="4">40</value>
+			<value level="5">50</value>
+			<value level="6">60</value>
+			<value level="7">70</value>
+			<value level="8">80</value>
+		</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="109">
-			<target npcType="Chest" />
-		</conditions>
 		<effects>
 			<effect name="OpenChest" />
 		</effects>
 	</skill>
-	<skill id="2230" levels="1" name="Item - Theme Sound Crystal">
+	<skill id="2230" toLevel="1" name="Item - Theme Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2231" levels="1" name="Amulet: Protection of Valakas">
+	<skill id="2231" toLevel="1" name="Amulet: Protection of Valakas">
 		<!-- Amulet: Protection of Valakas. Increases one's resistance to attack when Valakas' attacks with its front claws. -->
 		<icon>icon.etc_blesscharm_ward_val_i00</icon>
 		<operateType>A2</operateType>
@@ -1690,7 +1813,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2232" levels="1" name="Amulet: Slay Valakas">
+	<skill id="2232" toLevel="1" name="Amulet: Slay Valakas">
 		<!-- Amulet: Slay Valakas. Increases one's P. Atk. when fighting against Valakas. -->
 		<icon>icon.etc_blesscharm_slay_val_i00</icon>
 		<operateType>A2</operateType>
@@ -1710,7 +1833,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2233" levels="1" name="Amulet: Flames of Valakas">
+	<skill id="2233" toLevel="1" name="Amulet: Flames of Valakas">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>

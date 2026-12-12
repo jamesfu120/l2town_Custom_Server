@@ -88,7 +88,7 @@
 		<!-- Formal wear appears as a wedding dress for female characters and as a tuxedo for male characters. -->
 		<set name="icon" val="icon.armor_t2000_ul_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="armor_type" val="HEAVY" />
+		<set name="armor_type" val="MAGIC" />
 		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CLOTH" />

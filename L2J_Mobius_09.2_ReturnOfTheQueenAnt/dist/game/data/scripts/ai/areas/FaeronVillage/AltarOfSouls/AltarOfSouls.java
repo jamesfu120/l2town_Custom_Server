@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Altar of Souls AI.
+ * Handles the artificial intelligence for the {@code AltarOfSouls} area.<br>
+ * This class defines the behaviors and logic for NPCs within this specific location.
  * @author Mobius
  */
 public class AltarOfSouls extends Script
@@ -46,6 +47,11 @@ public class AltarOfSouls extends Script
 	private Npc BOSS_93;
 	private Npc BOSS_98;
 	
+	/**
+	 * Private constructor for the {@code AltarOfSouls} class.<br>
+	 * This constructor initializes the required NPC IDs and talk events.<br>
+	 * It sets up the starting conditions for the script.
+	 */
 	private AltarOfSouls()
 	{
 		addStartNpc(ALTAR_OF_SOULS);
@@ -53,6 +59,14 @@ public class AltarOfSouls extends Script
 		addTalkId(ALTAR_OF_SOULS);
 	}
 	
+	/**
+	 * Handles specific script events for the Altar of Souls.<br>
+	 * It manages boss spawning and item checks based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return A {@code String} representing the HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -108,15 +122,27 @@ public class AltarOfSouls extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "33920.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code AltarOfSouls} script.<br>
+	 * It initializes a new instance of the {@code AltarOfSouls} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AltarOfSouls();

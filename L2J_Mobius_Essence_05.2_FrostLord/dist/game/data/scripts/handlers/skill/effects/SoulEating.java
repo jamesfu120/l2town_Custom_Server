@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSpawnEmitter;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Soul Eating effect implementation.
+ * This class handles the logic for the {@code SoulEating} skill effect.<br>
+ * It manages how experience is transferred between entities when this effect is active.
  * @author UnAfraid
  */
 public class SoulEating extends AbstractEffect
@@ -42,6 +43,11 @@ public class SoulEating extends AbstractEffect
 	private final int _expNeeded;
 	private final Double _maxSouls;
 	
+	/**
+	 * Creates a new instance of the {@code SoulEating} effect.<br>
+	 * It initializes the required experience and maximum souls from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values like "expNeeded" and "maxSouls".
+	 */
 	public SoulEating(StatSet params)
 	{
 		_type = params.getEnum("type", SoulType.class, SoulType.LIGHT);
@@ -49,6 +55,14 @@ public class SoulEating extends AbstractEffect
 		_maxSouls = params.getDouble("maxSouls");
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It sets up listeners for experience changes if the target is a player.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -58,6 +72,13 @@ public class SoulEating extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the experience change listener from the {@code effected} creature if it is a {@code Player}.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -67,12 +88,25 @@ public class SoulEating extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Increases the maximum souls of a creature.<br>
+	 * This method updates the {@code Stat.MAX_SOULS} for the target.
+	 * @param effected The {@code Creature} to receive the effect.
+	 * @param skill The {@code Skill} used to trigger this action.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
 		effected.getStat().mergeAdd(Stat.MAX_SOULS, _maxSouls);
 	}
 	
+	/**
+	 * This method handles the logic when a {@code Playable} entity gains experience.<br>
+	 * It checks if the player has enough experience to absorb a soul.<br>
+	 * If successful, it increases the player's souls and triggers an effect on their target.
+	 * @param playable The {@code Playable} entity that received the experience.
+	 * @param exp The amount of experience gained by the entity.
+	 */
 	private void onExperienceReceived(Playable playable, long exp)
 	{
 		// TODO: Verify logic.

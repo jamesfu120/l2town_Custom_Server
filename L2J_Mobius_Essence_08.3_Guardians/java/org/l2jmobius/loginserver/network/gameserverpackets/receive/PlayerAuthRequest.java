@@ -28,17 +28,21 @@ import org.l2jmobius.loginserver.controller.SessionKey;
 import org.l2jmobius.loginserver.network.gameserverpackets.send.PlayerAuthResponse;
 
 /**
- * Reads an authentication request from a game server and validates it against the stored session key.<br>
- * On success, the login client is removed from the authenticated list and a positive response is sent.
- * <ul>
- * <li>Consumes already-processed packet id.</li>
- * <li>Builds a {@link SessionKey} from four 32-bit integers.</li>
- * <li>Compares using {@code SessionKey.equals(Object)}.</li>
- * </ul>
+ * This class handles authentication requests received from a game server.<br>
+ * It validates the request against a stored {@code SessionKey} and sends a response to the client.<br>
+ * Upon successful validation, it removes the login client from the authenticated list.
  * @author -Wooden-, BazookaRpm
  */
 public class PlayerAuthRequest extends SimpleReadablePacket
 {
+	/**
+	 * Initializes a new {@code PlayerAuthRequest} from decrypted data.<br>
+	 * This constructor reads the account details and session keys from the packet.<br>
+	 * It validates the keys against the stored session in the {@code LoginController}.<br>
+	 * If valid, it removes the client from the authenticated list and sends a success response.
+	 * @param decrypt The decrypted byte array containing the packet data.
+	 * @param server The {@code GameServerThread} used to send responses back to the client.
+	 */
 	public PlayerAuthRequest(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);

@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Rumiese AI.
+ * This class defines the artificial intelligence behavior for the boss {@code Rumiese}.<br>
+ * It handles the logic and actions performed by this entity during combat.
  * @author St3eT
  */
 public class Rumiese extends Script
@@ -32,6 +33,10 @@ public class Rumiese extends Script
 	// Item
 	private static final int CONTROL_DEVICE = 17608; // Energy Control Device
 	
+	/**
+	 * Initializes the {@code Rumiese} script.<br>
+	 * This constructor registers the required NPC and talk IDs.
+	 */
 	public Rumiese()
 	{
 		addStartNpc(RUMIESE);
@@ -39,6 +44,14 @@ public class Rumiese extends Script
 		addFirstTalkId(RUMIESE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Rumiese} script.<br>
+	 * It processes interactions and item rewards based on the provided event name.
+	 * @param event The unique identifier for the current script event.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the path to the HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -68,12 +81,24 @@ public class Rumiese extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rumiese} class.<br>
+	 * It initializes a new instance of the {@code Rumiese} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Rumiese();

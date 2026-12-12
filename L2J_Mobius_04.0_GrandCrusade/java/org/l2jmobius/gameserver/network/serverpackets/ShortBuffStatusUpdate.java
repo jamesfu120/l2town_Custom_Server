@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the client on the current status of a {@code ShortBuff}.<br>
+ * It is used to synchronize buff information between the server and the player.
  * @author Mobius
  */
 public class ShortBuffStatusUpdate extends ServerPacket
@@ -36,6 +38,14 @@ public class ShortBuffStatusUpdate extends ServerPacket
 	private final int _skillSubLevel;
 	private final int _duration;
 	
+	/**
+	 * Creates a new {@code ShortBuffStatusUpdate} packet.<br>
+	 * This packet updates the status of a short buff for the client.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @param skillSubLevel The sub-level of the skill.
+	 * @param duration The remaining duration of the buff.
+	 */
 	public ShortBuffStatusUpdate(int skillId, int skillLevel, int skillSubLevel, int duration)
 	{
 		_skillId = skillId;

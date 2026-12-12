@@ -43,7 +43,7 @@ import org.l2jmobius.gameserver.network.serverpackets.classchange.ExRequestClass
 /**
  * Path of Destiny - Proving (11025)
  * @URL https://l2wiki.com/Path_of_Destiny_-_Proving
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q11025_PathOfDestinyProving extends Quest
 {
@@ -128,6 +128,11 @@ public class Q11025_PathOfDestinyProving extends Quest
 			}
 			case "34505-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				if (player.getLevel() >= 40)
@@ -139,6 +144,11 @@ public class Q11025_PathOfDestinyProving extends Quest
 			}
 			case "30289-03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				giveItems(player, WIND_SPIRIT, 1);
 				htmltext = event;

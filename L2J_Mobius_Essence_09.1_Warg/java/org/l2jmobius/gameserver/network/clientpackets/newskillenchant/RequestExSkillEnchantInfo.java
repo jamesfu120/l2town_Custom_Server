@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newskillenchant.ExSkillEnchantInfo;
 
 /**
+ * This packet is sent by the client to request information about a specific skill enchantment.<br>
+ * It allows the server to provide details regarding {@code SkillEnchantData} for an existing skill.
  * @author Serenitty
  */
 public class RequestExSkillEnchantInfo extends ClientPacket

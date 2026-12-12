@@ -101,6 +101,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="price" val="500" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5708" name="Lord's Certificate of Approval" type="EtcItem">
 		<!-- When one possesses this item, although one does not belong to a castle owning clan, one can join the Lords of Dawn. -->
@@ -109,6 +110,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5710" name="Zubei's Gauntlets (Heavy)" type="Armor">
 		<set name="icon" val="icon.armor_t64_g_i00" />

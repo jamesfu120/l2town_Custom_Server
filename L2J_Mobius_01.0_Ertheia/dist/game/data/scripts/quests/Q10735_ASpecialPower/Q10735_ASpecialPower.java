@@ -76,7 +76,7 @@ public class Q10735_ASpecialPower extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("33942-02.htm"))
+		if ((qs != null) && event.equals("33942-02.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

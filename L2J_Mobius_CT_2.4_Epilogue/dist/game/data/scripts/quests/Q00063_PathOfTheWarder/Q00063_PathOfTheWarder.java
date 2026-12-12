@@ -119,7 +119,7 @@ public class Q00063_PathOfTheWarder extends Quest
 			{
 				if (qs.isMemoState(3))
 				{
-					takeItems(player, GOBIES_ORDERS, 1);
+					takeItems(player, GOBIES_ORDERS, -1);
 					giveItems(player, LETTER_TO_HUMANS, 1);
 					qs.setMemoState(4);
 					qs.setCond(5, true);
@@ -182,7 +182,7 @@ public class Q00063_PathOfTheWarder extends Quest
 			{
 				if (qs.isMemoState(4))
 				{
-					takeItems(player, LETTER_TO_HUMANS, 1);
+					takeItems(player, LETTER_TO_HUMANS, -1);
 					giveItems(player, HUMANS_REOLY, 1);
 					qs.setMemoState(5);
 					htmltext = event;
@@ -306,7 +306,7 @@ public class Q00063_PathOfTheWarder extends Quest
 				{
 					if (qs.isMemoState(16) && !hasQuestItems(killer, TAKS_CAPTURED_SOUL))
 					{
-						takeItems(killer, EMPTY_SOUL_CRYSTAL, 1);
+						takeItems(killer, EMPTY_SOUL_CRYSTAL, -1);
 						giveItems(killer, TAKS_CAPTURED_SOUL, 1);
 						qs.setCond(12, true);
 					}
@@ -383,7 +383,7 @@ public class Q00063_PathOfTheWarder extends Quest
 					}
 					else if (memoState == 13)
 					{
-						takeItems(player, REPORT_TO_SIONE, 1);
+						takeItems(player, REPORT_TO_SIONE, -1);
 						qs.setMemoState(14);
 						qs.setCond(10, true);
 						htmltext = "32195-13.html";
@@ -406,7 +406,7 @@ public class Q00063_PathOfTheWarder extends Quest
 					}
 					else if (memoState == 6)
 					{
-						takeItems(player, HUMANS_REOLY, 1);
+						takeItems(player, HUMANS_REOLY, -1);
 						qs.setMemoState(7);
 						htmltext = "32198-05.html";
 					}
@@ -420,7 +420,7 @@ public class Q00063_PathOfTheWarder extends Quest
 					}
 					else if (memoState == 11)
 					{
-						takeItems(player, DARK_ELVES_REPLY, 1);
+						takeItems(player, DARK_ELVES_REPLY, -1);
 						qs.setMemoState(12);
 						htmltext = "32198-10.html";
 					}
@@ -456,7 +456,7 @@ public class Q00063_PathOfTheWarder extends Quest
 						else
 						{
 							giveAdena(player, 163800, true);
-							takeItems(player, TAKS_CAPTURED_SOUL, 1);
+							takeItems(player, TAKS_CAPTURED_SOUL, -1);
 							giveItems(player, STEELRAZOR_EVALUTION, 1);
 							final int level = player.getLevel();
 							if (level >= 20)
@@ -507,7 +507,7 @@ public class Q00063_PathOfTheWarder extends Quest
 				{
 					if (memoState == 8)
 					{
-						takeItems(player, LETTER_TO_THE_DARKELVES, 1);
+						takeItems(player, LETTER_TO_THE_DARKELVES, -1);
 						qs.setMemoState(9);
 						htmltext = "30297-01.html";
 					}

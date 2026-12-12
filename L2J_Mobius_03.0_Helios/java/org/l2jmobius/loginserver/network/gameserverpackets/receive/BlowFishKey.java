@@ -32,8 +32,8 @@ import org.l2jmobius.loginserver.GameServerThread;
 import org.l2jmobius.loginserver.network.GameServerPacketHandler.GameServerState;
 
 /**
- * Receives the Blowfish session key from the game server, encrypted with RSA.<br>
- * The decrypted RSA block may contain leading zero bytes that must be stripped before use.
+ * Receives the Blowfish session key from the game server, encrypted with {@code RSA}.<br>
+ * The decrypted {@code RSA} block may contain leading zero bytes that must be stripped before use.
  * @author BazookaRpm
  */
 public class BlowFishKey extends SimpleReadablePacket
@@ -41,10 +41,10 @@ public class BlowFishKey extends SimpleReadablePacket
 	private static final Logger LOGGER = Logger.getLogger(BlowFishKey.class.getName());
 	
 	/**
-	 * Constructor that processes the Blowfish key packet received from the game server.<br>
-	 * Decrypts the RSA key and configures Blowfish encryption for the connection.
-	 * @param decrypt Byte array containing the received encrypted packet
-	 * @param server Game server thread instance that will process the key
+	 * Initializes a new {@code BlowFishKey} packet.<br>
+	 * This constructor decrypts the RSA block and sets up the Blowfish encryption for the session.
+	 * @param decrypt The encrypted byte array received from the server.
+	 * @param server The {@code GameServerThread} instance to update with the new key.
 	 */
 	public BlowFishKey(byte[] decrypt, GameServerThread server)
 	{
@@ -88,12 +88,12 @@ public class BlowFishKey extends SimpleReadablePacket
 	}
 	
 	/**
-	 * Decrypts a data block encrypted with RSA using the server's private key.<br>
-	 * Uses the RSA/ECB/NoPadding algorithm for decryption.
-	 * @param encryptedBlock Byte array containing the RSA encrypted block
-	 * @param server Server instance that provides the RSA private key
-	 * @return Byte array with the decrypted block
-	 * @throws GeneralSecurityException If an error occurs during the decryption process
+	 * Decrypts an RSA encrypted block using the private key from a {@code GameServerThread}.<br>
+	 * This method is used to retrieve the session key sent by the game server.
+	 * @param encryptedBlock The raw bytes of the encrypted data received from the network.
+	 * @param server The thread instance containing the necessary private key for decryption.
+	 * @return A byte array containing the decrypted data.
+	 * @throws GeneralSecurityException If an error occurs during the RSA decryption process.
 	 */
 	private static byte[] decryptRsaBlock(byte[] encryptedBlock, GameServerThread server) throws GeneralSecurityException
 	{
@@ -103,10 +103,10 @@ public class BlowFishKey extends SimpleReadablePacket
 	}
 	
 	/**
-	 * Extracts the useful key material from a decrypted block by removing leading zeros.<br>
-	 * RSA encryption with NoPadding may add zeros at the beginning of the block that must be removed.
-	 * @param decryptedBlock Byte array containing the decrypted block
-	 * @return Byte array with the Blowfish key without leading zeros, or an empty array if no valid material exists
+	 * This method removes leading zero bytes from a decrypted block.<br>
+	 * It extracts the actual key material for use in encryption.
+	 * @param decryptedBlock The {@code byte[]} containing the raw decrypted data.
+	 * @return A new {@code byte[]} containing only the useful key material.
 	 */
 	private static byte[] extractKeyMaterial(byte[] decryptedBlock)
 	{

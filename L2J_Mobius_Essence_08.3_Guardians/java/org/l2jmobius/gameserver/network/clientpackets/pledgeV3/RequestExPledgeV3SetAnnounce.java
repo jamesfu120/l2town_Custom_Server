@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeV3Info;
 
 /**
+ * This packet is sent by the client to set the announcement for an {@code ExPledgeV3}.<br>
+ * It allows players to customize the display text associated with their pledge.
  * @author Berezkin Nikolay
  */
 public class RequestExPledgeV3SetAnnounce extends ClientPacket

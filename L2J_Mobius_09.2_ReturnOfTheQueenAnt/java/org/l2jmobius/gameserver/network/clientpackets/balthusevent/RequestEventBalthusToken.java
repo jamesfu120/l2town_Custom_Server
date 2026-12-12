@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.balthusevent.ExBalthusEvent;
 
 /**
+ * This packet is sent by the client to request a {@code BalthusToken}.<br>
+ * It triggers the logic handled by the {@code BalthusEventManager} to process the token request.
  * @author Index
  */
 public class RequestEventBalthusToken extends ClientPacket

@@ -75,6 +75,11 @@ public class Q00034_InSearchOfCloth extends Quest
 		{
 			case "30088-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -125,7 +130,7 @@ public class Q00034_InSearchOfCloth extends Quest
 					{
 						if ((player.getLevel() >= MIN_LEVEL))
 						{
-							takeItems(player, SKEIN_OF_YARN, 1);
+							takeItems(player, SKEIN_OF_YARN, -1);
 							takeItems(player, ARMOR_FRAGMENT_LOW_GRADE, ARMOR_FRAGMENT_COUNT);
 							takeItems(player, ACCESSORY_GEM_LOW_GRADE, ACCESSORY_GEM_COUNT);
 							giveItems(player, MYSTERIOUS_CLOTH, 1);

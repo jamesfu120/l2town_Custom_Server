@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about the visual effects of a {@code Henna} item.<br>
+ * It is sent to the client to handle how the henna drawing appears on a character.
  * @author Mobius
  */
 public class HennaItemDrawInfo extends ServerPacket
@@ -35,6 +37,12 @@ public class HennaItemDrawInfo extends ServerPacket
 	private final Player _player;
 	private final Henna _henna;
 	
+	/**
+	 * Creates a new {@code HennaItemDrawInfo} packet.<br>
+	 * This constructor initializes the data for displaying a {@code Henna} item to a specific {@code Player}.
+	 * @param henna The {@code Henna} item object to be displayed.
+	 * @param player The {@code Player} who will receive this information.
+	 */
 	public HennaItemDrawInfo(Henna henna, Player player)
 	{
 		_henna = henna;
@@ -52,17 +60,17 @@ public class HennaItemDrawInfo extends ServerPacket
 		buffer.writeInt(_henna.isAllowedClass(_player.getPlayerClass())); // able to draw or not 0 is false and 1 is true
 		buffer.writeLong(_player.getAdena());
 		buffer.writeInt(_player.getINT()); // current INT
-		buffer.writeShort(_player.getINT() + _player.getHennaValue(BaseStat.INT)); // equip INT
+		buffer.writeShort(_player.getINT() + _henna.getBaseStats(BaseStat.INT)); // equip INT
 		buffer.writeInt(_player.getSTR()); // current STR
-		buffer.writeShort(_player.getSTR() + _player.getHennaValue(BaseStat.STR)); // equip STR
+		buffer.writeShort(_player.getSTR() + _henna.getBaseStats(BaseStat.STR)); // equip STR
 		buffer.writeInt(_player.getCON()); // current CON
-		buffer.writeShort(_player.getCON() + _player.getHennaValue(BaseStat.CON)); // equip CON
+		buffer.writeShort(_player.getCON() + _henna.getBaseStats(BaseStat.CON)); // equip CON
 		buffer.writeInt(_player.getMEN()); // current MEN
-		buffer.writeShort(_player.getMEN() + _player.getHennaValue(BaseStat.MEN)); // equip MEN
+		buffer.writeShort(_player.getMEN() + _henna.getBaseStats(BaseStat.MEN)); // equip MEN
 		buffer.writeInt(_player.getDEX()); // current DEX
-		buffer.writeShort(_player.getDEX() + _player.getHennaValue(BaseStat.DEX)); // equip DEX
+		buffer.writeShort(_player.getDEX() + _henna.getBaseStats(BaseStat.DEX)); // equip DEX
 		buffer.writeInt(_player.getWIT()); // current WIT
-		buffer.writeShort(_player.getWIT() + _player.getHennaValue(BaseStat.WIT)); // equip WIT
+		buffer.writeShort(_player.getWIT() + _henna.getBaseStats(BaseStat.WIT)); // equip WIT
 		buffer.writeInt(0); // TODO: Find me!
 	}
 }

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package instances.DarkCloudMansion;
 
@@ -29,8 +33,9 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dark Cloud Mansion instance.
- * @author malyelfik
+ * This class handles the logic for the {@code DarkCloudMansion} instance.<br>
+ * It manages the scripts and events specific to this dungeon area.
+ * @author malyelfik, Mobius
  */
 public class DarkCloudMansion extends InstanceScript
 {
@@ -112,6 +117,11 @@ public class DarkCloudMansion extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 9;
 	
+	/**
+	 * Initializes the {@code DarkCloudMansion} instance script.<br>
+	 * This constructor sets up the starting NPCs and initial interaction IDs.<br>
+	 * It also registers specific attack and kill behaviors for various entities.
+	 */
 	public DarkCloudMansion()
 	{
 		super(TEMPLATE_ID);
@@ -125,8 +135,15 @@ public class DarkCloudMansion extends InstanceScript
 		addKillId(BELETH_SUBORDINATE);
 	}
 	
+	/**
+	 * Handles specific timer events triggered within the instance.<br>
+	 * This method processes logic for deleting NPCs and broadcasting chat messages.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance world = npc.getInstanceWorld();
 		if (world != null)
@@ -152,10 +169,16 @@ public class DarkCloudMansion extends InstanceScript
 				}
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * If the NPC is {@code YIYEN}, the player enters the instance.<br>
+	 * Otherwise, the player is teleported out of the current world.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the talk.
+	 * @return A {@code null} value.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -175,6 +198,14 @@ public class DarkCloudMansion extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to an NPC for the first time.<br>
+	 * This method triggers specific events based on the {@code Npc} ID.<br>
+	 * It can open doors, spawn mobs, or give items to the {@code Player}.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code null} value after processing the logic.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -250,6 +281,15 @@ public class DarkCloudMansion extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the specific ID of the {@code Npc} to trigger world events.<br>
+	 * It can open doors or spawn new entities based on current instance statuses.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -271,8 +311,9 @@ public class DarkCloudMansion extends InstanceScript
 					if (world.isStatus(7))
 					{
 						world.openCloseDoor(ROOM_D_DOOR, false);
-						if (npc.isHpBlocked() && (getRandom(100) < 12))
+						if (npc.isHpBlocked() && (getRandom(100) < 12) && !npc.getVariables().getBoolean("DCM_GUARD_SPAWNED", false))
 						{
+							npc.getVariables().set("DCM_GUARD_SPAWNED", true);
 							addSpawn(getRandomEntry(BELETH_SUBORDINATE), npc, false, 0, false, world.getId());
 						}
 					}
@@ -289,6 +330,14 @@ public class DarkCloudMansion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It checks the current instance status and triggers progression events.<br>
+	 * Progression includes spawning new groups, opening doors, or changing room statuses.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -392,6 +441,12 @@ public class DarkCloudMansion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Spawns the NPCs for room E in the instance.<br>
+	 * This method initializes a group of NPCs and assigns them random chat messages.<br>
+	 * It also selects three random NPCs to receive a specific script value.
+	 * @param world The {@code Instance} where the NPCs will be spawned.
+	 */
 	private void spawnRoomE(Instance world)
 	{
 		final List<Npc> npcs = world.spawnGroup("roomE");
@@ -407,6 +462,13 @@ public class DarkCloudMansion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the interaction logic for specific NPCs in Room E.<br>
+	 * It checks if the NPC is part of the {@code BELETH_SAMPLE} group.<br>
+	 * This method manages quest progress, success messages, and room transitions.
+	 * @param world The {@code Instance} where the action occurs.
+	 * @param npc The {@code Npc} interacting with the player.
+	 */
 	private void handleRoomE(Instance world, Npc npc)
 	{
 		if (ArrayUtil.contains(BELETH_SAMPLE, npc.getId()))
@@ -422,7 +484,7 @@ public class DarkCloudMansion extends InstanceScript
 					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(SUCCESS_CHAT));
 					if (found != 3)
 					{
-						startQuestTimer("DELETE_ONE", 1500, npc, null);
+						startScriptTimer("DELETE_ONE", 1500, npc);
 					}
 					else
 					{
@@ -437,8 +499,8 @@ public class DarkCloudMansion extends InstanceScript
 					world.setParameter("found", 0);
 					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(FAIL_CHAT));
 					npc.setScriptValue(-1);
-					startQuestTimer("CHAT", 4000, npc, null);
-					startQuestTimer("DELETE", 4500, npc, null);
+					startScriptTimer("CHAT", 4000, npc);
+					startScriptTimer("DELETE", 4500, npc);
 				}
 				
 				world.openCloseDoor(ROOM_E_DOOR, false);
@@ -446,6 +508,11 @@ public class DarkCloudMansion extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code DarkCloudMansion} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new DarkCloudMansion();

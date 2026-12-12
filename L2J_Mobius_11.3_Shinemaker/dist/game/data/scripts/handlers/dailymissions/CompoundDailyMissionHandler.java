@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.mechanics.events.holders.item.OnItemCompound;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 
 /**
+ * This class handles daily missions that require multiple conditions to be met.<br>
+ * It processes complex requirements by checking various {@code EventType} triggers.<br>
+ * It manages the progression of compound tasks for players.
  * @author CostyKiller
  */
 public class CompoundDailyMissionHandler extends AbstractDailyMissionHandler
@@ -45,6 +48,12 @@ public class CompoundDailyMissionHandler extends AbstractDailyMissionHandler
 	private final Set<Integer> _itemIds = new HashSet<>();
 	private final int _itemId;
 	
+	/**
+	 * Initializes a new instance of the {@code CompoundDailyMissionHandler}.<br>
+	 * This constructor sets up the mission requirements from the provided holder.<br>
+	 * It extracts level limits, required amounts, and item IDs for tracking progress.
+	 * @param holder The {@code DailyMissionDataHolder} containing the configuration data.
+	 */
 	public CompoundDailyMissionHandler(DailyMissionDataHolder holder)
 	{
 		super(holder);
@@ -71,12 +80,23 @@ public class CompoundDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Initializes the handler by registering a global listener.<br>
+	 * This allows the system to track {@code ON_ITEM_COMPOUND} events.<br>
+	 * It connects the {@code ConsumerEventListener} to the {@code Containers.Global()} instance.
+	 */
 	@Override
 	public void init()
 	{
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_ITEM_COMPOUND, (OnItemCompound event) -> onItemCompound(event), this));
 	}
 	
+	/**
+	 * Checks if the daily mission is currently available for a specific player.<br>
+	 * It verifies the player's progress and current status.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the mission is ready, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isAvailable(Player player)
 	{
@@ -104,6 +124,13 @@ public class CompoundDailyMissionHandler extends AbstractDailyMissionHandler
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for when a player interacts with an item compound.<br>
+	 * It checks if the {@code Player} meets the required level range.<br>
+	 * It verifies if the necessary prerequisite missions are completed.<br>
+	 * It updates progress if the item matches the required IDs.
+	 * @param event The {@code OnItemCompound} event containing player and item data.
+	 */
 	private void onItemCompound(OnItemCompound event)
 	{
 		final Player player = event.getPlayer();
@@ -132,6 +159,13 @@ public class CompoundDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Updates the progress for a specific player's daily mission.<br>
+	 * It checks if the player has met the required amount to unlock the mission.<br>
+	 * If the requirements are met, it changes the status to {@code DailyMissionStatus.AVAILABLE}.<br>
+	 * The updated entry is then saved to the database.
+	 * @param player The {@code Player} object to process.
+	 */
 	private void processPlayerProgress(Player player)
 	{
 		final DailyMissionPlayerEntry entry = getPlayerEntry(player.getObjectId(), true);
@@ -146,6 +180,13 @@ public class CompoundDailyMissionHandler extends AbstractDailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Checks if the player has completed a specific required mission.<br>
+	 * It verifies that the mission entry exists and matches the required ID.<br>
+	 * The status must be set to {@code DailyMissionStatus.COMPLETED}.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code true} if all requirements are met, otherwise {@code false}.
+	 */
 	private boolean checkRequiredMission(Player player)
 	{
 		final DailyMissionPlayerEntry missionEntry = getPlayerEntry(player.getObjectId(), false);

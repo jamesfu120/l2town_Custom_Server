@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Heal Over Time effect implementation.
+ * This class handles the {@code ManaHealOverTime} effect.<br>
+ * It restores mana to a target creature over a period of time.
  */
 public class ManaHealOverTime extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code ManaHealOverTime} effect.<br>
+	 * This constructor initializes the healing power and duration from a {@code StatSet}.<br>
+	 * It will throw an exception if the {@code amount} key is present instead of {@code power}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ManaHealOverTime(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -45,6 +52,16 @@ public class ManaHealOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the periodic update for a mana heal or drain effect over time.<br>
+	 * This method checks if the target is alive and updates their current MP.<br>
+	 * It accounts for potion bonuses and ensures MP stays within valid limits.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used, if any.
+	 * @return {@code true} if the action was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

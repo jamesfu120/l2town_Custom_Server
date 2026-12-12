@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00175_TheWayOfTheWarrior;
 
@@ -30,7 +34,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * The Way of the Warrior (175)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00175_TheWayOfTheWarrior extends Quest
 {
@@ -97,12 +101,12 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32138-02.htm":
+			case "kekrops_q0175_02.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "32138-05.htm":
+			case "kekrops_q0175_05.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -112,14 +116,19 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 				}
 				break;
 			}
-			case "32138-10.html":
+			case "kekrops_q0175_10.html":
 			{
+				if (!qs.isMemoState(5) || !qs.isCond(6))
+				{
+					break;
+				}
+				
 				qs.setMemoState(6);
 				qs.setCond(7, true);
 				htmltext = event;
 				break;
 			}
-			case "32138-13.html":
+			case "kekrops_q0175_13.html":
 			{
 				if (hasItem(player, MUERTOS_CLAW))
 				{
@@ -164,13 +173,144 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 				}
 				break;
 			}
-			case "32133-06.html":
+			case "subelder_perwan_q0175_06.html":
 			{
+				if (!qs.isMemoState(4) || !qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setMemoState(5);
 				qs.setCond(6, true);
 				npc.setTarget(player);
 				npc.doCast(UNSEALED_ALTAR.getSkill());
 				htmltext = event;
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (npc.getId())
+		{
+			case KEKROPUS:
+			{
+				if (qs.isCreated())
+				{
+					if (player.getRace() != Race.KAMAEL)
+					{
+						htmltext = "kekrops_q0175_04.htm";
+					}
+					else if (player.getLevel() >= MIN_LEVEL)
+					{
+						htmltext = "kekrops_q0175_01.htm";
+					}
+					else
+					{
+						htmltext = "kekrops_q0175_03.htm";
+					}
+					break;
+				}
+				else if (qs.isStarted())
+				{
+					switch (qs.getCond())
+					{
+						case 1:
+						case 2:
+						case 3:
+						{
+							htmltext = "kekrops_q0175_06.html";
+							break;
+						}
+						case 4:
+						{
+							qs.setMemoState(4);
+							qs.setCond(5, true);
+							htmltext = "kekrops_q0175_07.html";
+							break;
+						}
+						case 5:
+						{
+							htmltext = "kekrops_q0175_08.html";
+							break;
+						}
+						case 6:
+						{
+							htmltext = "kekrops_q0175_09.html";
+							break;
+						}
+						case 7:
+						{
+							htmltext = "kekrops_q0175_11.html";
+							break;
+						}
+						case 8:
+						{
+							if (hasItem(player, MUERTOS_CLAW))
+							{
+								htmltext = "kekrops_q0175_12.html";
+							}
+							break;
+						}
+					}
+					break;
+				}
+				else if (qs.isCompleted())
+				{
+					htmltext = getAlreadyCompletedMsg(player);
+					break;
+				}
+				break;
+			}
+			case PERWAN:
+			{
+				switch (qs.getCond())
+				{
+					case 1:
+					{
+						qs.setMemoState(2);
+						qs.setCond(2, true);
+						htmltext = "subelder_perwan_q0175_01.html";
+						break;
+					}
+					case 2:
+					{
+						htmltext = "subelder_perwan_q0175_02.html";
+						break;
+					}
+					case 3:
+					{
+						if (hasItem(player, WOLF_TAIL))
+						{
+							takeItem(player, WOLF_TAIL);
+							qs.setMemoState(3);
+							qs.setCond(4, true);
+							htmltext = "subelder_perwan_q0175_03.html";
+						}
+						break;
+					}
+					case 4:
+					{
+						htmltext = "subelder_perwan_q0175_04.html";
+						break;
+					}
+					case 5:
+					{
+						htmltext = "subelder_perwan_q0175_05.html";
+						break;
+					}
+					case 6:
+					{
+						htmltext = "subelder_perwan_q0175_07.html";
+						break;
+					}
+				}
 				break;
 			}
 		}
@@ -197,131 +337,5 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 				qs.setCond(8, true);
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case KEKROPUS:
-			{
-				if (qs.isCreated())
-				{
-					if (player.getRace() != Race.KAMAEL)
-					{
-						htmltext = "32138-04.htm";
-					}
-					else if (player.getLevel() >= MIN_LEVEL)
-					{
-						htmltext = "32138-01.htm";
-					}
-					else
-					{
-						htmltext = "32138-03.htm";
-					}
-					break;
-				}
-				else if (qs.isStarted())
-				{
-					switch (qs.getCond())
-					{
-						case 1:
-						case 2:
-						case 3:
-						{
-							htmltext = "32138-06.html";
-							break;
-						}
-						case 4:
-						{
-							qs.setMemoState(4);
-							qs.setCond(5, true);
-							htmltext = "32138-07.html";
-							break;
-						}
-						case 5:
-						{
-							htmltext = "32138-08.html";
-							break;
-						}
-						case 6:
-						{
-							htmltext = "32138-09.html";
-							break;
-						}
-						case 7:
-						{
-							htmltext = "32138-11.html";
-							break;
-						}
-						case 8:
-						{
-							if (hasItem(player, MUERTOS_CLAW))
-							{
-								htmltext = "32138-12.html";
-							}
-							break;
-						}
-					}
-					break;
-				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(player);
-					break;
-				}
-				break;
-			}
-			case PERWAN:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						qs.setMemoState(2);
-						qs.setCond(2, true);
-						htmltext = "32133-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "32133-02.html";
-						break;
-					}
-					case 3:
-					{
-						if (hasItem(player, WOLF_TAIL))
-						{
-							takeItem(player, WOLF_TAIL);
-							qs.setMemoState(3);
-							qs.setCond(4, true);
-							htmltext = "32133-03.html";
-						}
-						break;
-					}
-					case 4:
-					{
-						htmltext = "32133-04.html";
-						break;
-					}
-					case 5:
-					{
-						htmltext = "32133-05.html";
-						break;
-					}
-					case 6:
-					{
-						htmltext = "32133-07.html";
-						break;
-					}
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

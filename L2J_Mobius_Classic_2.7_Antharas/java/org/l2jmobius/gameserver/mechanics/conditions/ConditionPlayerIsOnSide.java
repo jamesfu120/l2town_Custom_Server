@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.siege.CastleSide;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerIsOnSide.
+ * Checks if a player is currently on a specific side.<br>
+ * This condition is typically used for siege mechanics involving {@code CastleSide}.
  * @author St3eT
  */
 public class ConditionPlayerIsOnSide extends Condition
@@ -30,14 +31,25 @@ public class ConditionPlayerIsOnSide extends Condition
 	private final CastleSide _side;
 	
 	/**
-	 * Instantiates a new condition player race.
-	 * @param side the allowed Castle side.
+	 * Creates a new condition to check if a player is on a specific side.<br>
+	 * This condition uses the {@code CastleSide} provided during construction.
+	 * @param side The {@code CastleSide} that the player must be on.
 	 */
 	public ConditionPlayerIsOnSide(CastleSide side)
 	{
 		_side = side;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is on the correct side.<br>
+	 * This method returns {@code false} if the {@code effector} is {@code null} or not a player.<br>
+	 * It verifies that the player's side matches the required {@code CastleSide}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the player is on the correct side, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

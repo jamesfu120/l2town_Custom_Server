@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.managers.events.UniqueGachaManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaInvenGetItem;
 
+/**
+ * Handles the client request to retrieve a specific item from the unique gacha inventory.<br>
+ * This packet communicates with {@code UniqueGachaManager} to process the retrieval logic.
+ */
 public class ExUniqueGachaInvenGetItem extends ClientPacket
 {
 	private List<ItemHolder> _requestedItems;

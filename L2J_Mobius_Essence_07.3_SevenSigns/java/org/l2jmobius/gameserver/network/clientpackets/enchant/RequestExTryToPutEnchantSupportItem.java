@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.enchant.ExPutEnchantSuppor
 import org.l2jmobius.gameserver.network.serverpackets.enchant.single.ChangedEnchantTargetItemProbabilityList;
 
 /**
+ * Handles the client request to attempt placing an {@code EnchantSupportItem} onto a target item.<br>
+ * This packet initiates the process for applying support enchantments during the enchantment sequence.
  * @author KenM
  */
 public class RequestExTryToPutEnchantSupportItem extends ClientPacket

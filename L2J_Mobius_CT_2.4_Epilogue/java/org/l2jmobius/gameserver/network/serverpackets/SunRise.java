@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to trigger the sunrise visual effect.<br>
+ * It handles the transition of the game world's lighting and atmosphere.
+ */
 public class SunRise extends ServerPacket
 {
 	public static final SunRise STATIC_PACKET = new SunRise();
 	
+	/**
+	 * Private constructor for the {@code SunRise} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code SunRise.STATIC_PACKET} to access the shared instance.
+	 */
 	private SunRise()
 	{
 	}

@@ -42,6 +42,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.FormatUtil;
 
 /**
+ * Handles the admin command to scan for specific entities in the game world.<br>
+ * It allows administrators to locate {@code Npc} or {@code Player} objects based on criteria.<br>
+ * The results are displayed via an HTML page for easy navigation.
  * @author NosBit, Mobius
  */
 public class AdminScan implements IAdminCommandHandler
@@ -55,6 +58,13 @@ public class AdminScan implements IAdminCommandHandler
 	
 	private static final int DEFAULT_RADIUS = 1000;
 	
+	/**
+	 * Processes administrative commands for scanning and deleting NPCs.<br>
+	 * This method handles the {@code admin_scan} and {@code admin_deleteNpcByObjectId} actions.
+	 * @param command The full command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -115,6 +125,13 @@ public class AdminScan implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Processes the bypass command to list NPCs.<br>
+	 * It parses parameters like id, name, radius, and page from the {@code command}.<br>
+	 * The method then filters NPCs based on these values and sends the results to the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @param command The raw {@code String} command containing the arguments.
+	 */
 	private void processBypass(Player activeChar, String command)
 	{
 		final int id = parseInt(command, "id", 0);
@@ -139,6 +156,14 @@ public class AdminScan implements IAdminCommandHandler
 		sendNpcList(activeChar, radius, page, condition);
 	}
 	
+	/**
+	 * Sends a paginated list of NPCs to the specified player.<br>
+	 * The list is filtered by distance, page number, and a custom condition.
+	 * @param activeChar The {@code Player} who will receive the HTML message.
+	 * @param radius The search radius around the {@code activeChar}.
+	 * @param page The current page number to display.
+	 * @param condition A {@code Predicate} used to filter which {@code Npc} objects are included.
+	 */
 	private void sendNpcList(Player activeChar, int radius, int page, Predicate<Npc> condition)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -175,6 +200,15 @@ public class AdminScan implements IAdminCommandHandler
 		activeChar.sendPacket(html);
 	}
 	
+	/**
+	 * Parses an integer value from a command string.<br>
+	 * It looks for a specific parameter name followed by an equals sign.<br>
+	 * If the value is not found or invalid, it returns the default value.
+	 * @param command The full command string to search within.
+	 * @param paramName The name of the parameter to extract.
+	 * @param defaultValue The value to return if parsing fails.
+	 * @return The parsed integer or the {@code defaultValue}.
+	 */
 	private int parseInt(String command, String paramName, int defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(paramName + "=([^\\s]+)");
@@ -194,6 +228,15 @@ public class AdminScan implements IAdminCommandHandler
 		return defaultValue;
 	}
 	
+	/**
+	 * Extracts a specific value from a command string based on a parameter name.<br>
+	 * It looks for the pattern {@code paramName=value}.<br>
+	 * If the parameter is not found, it returns the provided default value.
+	 * @param command The full command string to search within.
+	 * @param paramName The name of the parameter to look for.
+	 * @param defaultValue The value to return if the parameter is missing.
+	 * @return The extracted value as a {@code String} or the {@code defaultValue}.
+	 */
 	private String parseString(String command, String paramName, String defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(paramName + "=([^\\s]+)");
@@ -206,6 +249,11 @@ public class AdminScan implements IAdminCommandHandler
 		return defaultValue;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns the internal array of command strings.
+	 * @return an array of {@code String} containing all registered commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

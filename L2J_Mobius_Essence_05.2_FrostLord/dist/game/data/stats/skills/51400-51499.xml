@@ -112,46 +112,64 @@
 		<!-- Double-click to obtain D-grade Glaive enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_long_spear_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51405" toLevel="1" name="Reinforced Falchion's Power I">
 		<!-- Double-click to obtain D-grade Elven Long Sword enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. Influences the cooldown of Reinforced Falchion's Power II. -->
 		<icon>icon.weapon_falchion_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51406" toLevel="1" name="Reinforced Falchion's Power II">
 		<!-- Double-click to obtain D-grade Bastard Sword*Crimson Sword enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. Influences the cooldown of Reinforced Falchion's Power I. -->
 		<icon>icon.weapon_falchion_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51407" toLevel="1" name="Reinforced Iron Hammer's Power">
 		<!-- Double-click to obtain D-grade Bonebreaker enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_iron_hammer_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51408" toLevel="1" name="Reinforced Voodoo Doll's Power">
 		<!-- Double-click to obtain D-grade Staff of Life enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_voodoo_doll_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51409" toLevel="1" name="Reinforced Flanged Mace's Power">
 		<!-- Double-click to obtain D-grade Claymore enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_buzdygan_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51410" toLevel="1" name="Reinforced Sword Breaker's Power">
 		<!-- Double-click to obtain D-grade Mithril Dagger enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_sword_breaker_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51411" toLevel="1" name="Reinforced Viper Fang's Power">
 		<!-- Double-click to obtain D-grade Scallop Jamadhr enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_vipers_canine_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51412" toLevel="1" name="Reinforced Compound Bow's Power">
 		<!-- Double-click to obtain D-grade Light Bow enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
 		<icon>icon.weapon_composition_bow_i00</icon>
 		<operateType>A1</operateType>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>91710</itemConsumeId> <!-- Weapon Ticket -->
 	</skill>
 	<skill id="51413" toLevel="1" name="Blessed Scroll of Escape (Event)">
 		<icon>icon.skill0000</icon>
@@ -186,7 +204,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="HpCpHeal">
-				<power>1000</power>
+				<power>500</power>
 			</effect>
 		</effects>
 	</skill>
@@ -203,7 +221,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ManaHeal">
-				<power>500</power>
+				<power>100</power>
 			</effect>
 		</effects>
 	</skill>
@@ -985,7 +1003,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>20</amount>
+				<amount>2</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="VitalityPointsRate">
@@ -1093,7 +1111,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>50</amount>
+				<amount>5</amount>
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="VitalityPointsRate">
@@ -1179,6 +1197,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<reuseDelay>60000</reuseDelay>
+		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>

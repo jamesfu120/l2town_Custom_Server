@@ -19,7 +19,8 @@ package instances.ChambersOfDelusion;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Chamber of Delusion East.
+ * Represents the {@code ChamberOfDelusionEast} instance.<br>
+ * This class defines the layout and properties for the eastern section of the Chambers of Delusion dungeon.
  * @author GKR
  */
 public class ChamberOfDelusionEast extends Chamber
@@ -42,12 +43,22 @@ public class ChamberOfDelusionEast extends Chamber
 	};
 	private static final int INSTANCEID = 127;
 	
+	/**
+	 * Private constructor for the {@code ChamberOfDelusionEast} class.<br>
+	 * It initializes the instance with specific IDs and locations.<br>
+	 * This method sets up the required room entry points.
+	 */
 	private ChamberOfDelusionEast()
 	{
 		super(INSTANCEID, ENTRANCE_GATEKEEPER, ROOM_GATEKEEPER_FIRST, ROOM_GATEKEEPER_LAST, AENKINEL, BOX);
 		ROOM_ENTER_POINTS = ENTER_POINTS;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ChamberOfDelusionEast} class.<br>
+	 * It initializes a new instance of the chamber.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ChamberOfDelusionEast();

@@ -25,6 +25,11 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 
+/**
+ * Handles voiced chat commands specifically related to clan functionality.<br>
+ * This class processes requests sent by players within the {@code voiced} channel.<br>
+ * It ensures that clan-specific actions are executed correctly for members.
+ */
 public class ClanHandler implements IVoicedCommandHandler
 {
 	private static final String[] VOICED_COMMANDS =
@@ -34,6 +39,15 @@ public class ClanHandler implements IVoicedCommandHandler
 		"set group"
 	};
 	
+	/**
+	 * Processes voiced commands for clan management.<br>
+	 * This method handles setting privileges and titles for other players.<br>
+	 * It validates the target player and required permissions.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who is sending the command.
+	 * @param params The additional parameters provided with the command.
+	 * @return {@code true} if the command was executed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -88,6 +102,11 @@ public class ClanHandler implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

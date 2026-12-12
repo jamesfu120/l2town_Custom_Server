@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about classic raids to the client.<br>
+ * It is used to update the UI with specific raid details for {@code PledgeV3}.
  * @author Index
  */
 public class ExPledgeClassicRaidInfo extends ServerPacket
@@ -36,6 +38,11 @@ public class ExPledgeClassicRaidInfo extends ServerPacket
 	private final Clan _clan;
 	private final int _stage;
 	
+	/**
+	 * Creates a new {@code ExPledgeClassicRaidInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal state using the provided {@code Player} object.
+	 * @param player The {@code Player} instance associated with this packet.
+	 */
 	public ExPledgeClassicRaidInfo(Player player)
 	{
 		_clan = player.getClan();

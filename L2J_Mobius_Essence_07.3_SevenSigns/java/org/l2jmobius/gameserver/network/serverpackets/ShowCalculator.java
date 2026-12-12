@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to display the calculator interface.<br>
+ * It handles the visual representation of calculation tools for the player.
+ */
 public class ShowCalculator extends ServerPacket
 {
 	private final int _calculatorId;
 	
+	/**
+	 * Creates a new {@code ShowCalculator} packet.<br>
+	 * This constructor sets the unique identifier for the calculator.
+	 * @param calculatorId The unique ID of the calculator to display.
+	 */
 	public ShowCalculator(int calculatorId)
 	{
 		_calculatorId = calculatorId;

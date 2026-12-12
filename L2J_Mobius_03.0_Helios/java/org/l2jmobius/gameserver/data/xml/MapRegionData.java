@@ -56,14 +56,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 
 /**
- * Manages map regions, spawn points and teleportation locations across the game world.<br>
- * Handles player respawning based on location, karma status, clan ownership and race restrictions.
- * <ul>
- * <li>Region-based spawn point management for towns and special locations.</li>
- * <li>Karma and chaotic player respawn handling.</li>
- * <li>Castle, fortress and clan hall teleportation.</li>
- * <li>Race-based region restrictions and alternate spawn points.</li>
- * </ul>
+ * Manages map regions, spawn points, and teleportation locations across the game world.<br>
+ * This class handles player respawning logic based on location, karma status, clan ownership, and race restrictions.
  * @author Mobius
  */
 public class MapRegionData implements IXmlReader
@@ -114,11 +108,20 @@ public class MapRegionData implements IXmlReader
 	private RegionData _defaultRespawnRegion;
 	private RegionData _fallbackFlyingRegion;
 	
+	/**
+	 * Initializes a new instance of the {@code MapRegionData} class.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected MapRegionData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all map region data from the configuration files.<br>
+	 * This method clears existing data and rebuilds the spatial index.<br>
+	 * It also initializes default respawn regions for use by the server.
+	 */
 	@Override
 	public void load()
 	{
@@ -146,8 +149,9 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Builds spatial grid index for O(1) coordinate lookups.<br>
-	 * Maps region coordinates directly to grid cells for instant access.
+	 * Initializes the spatial grid for fast location lookups.<br>
+	 * Iterates through all regions to map their coordinates into a 2D array.<br>
+	 * This allows the system to quickly find region data based on x and y positions.
 	 */
 	private void buildSpatialIndex()
 	{
@@ -168,6 +172,13 @@ public class MapRegionData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate region data.<br>
+	 * This method reads XML nodes to identify regions and their properties.<br>
+	 * It extracts information such as spawn locations, maps, and banned races.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -272,10 +283,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a normal spawn location for the specified region.<br>
-	 * Returns random spawn if configuration enabled, otherwise first spawn point.
-	 * @param region
-	 * @return the spawn location or {@code null} if region has no spawns.
+	 * Retrieves a spawn location for the given {@code RegionData}.<br>
+	 * It returns a random location if random respawns are enabled.<br>
+	 * Otherwise, it returns the first available location in the list.
+	 * @param region The {@code RegionData} containing the spawn locations.
+	 * @return The selected {@code Location}, or {@code null} if no locations exist.
 	 */
 	private Location getSpawnLoc(RegionData region)
 	{
@@ -293,10 +305,12 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a chaotic spawn location for karma players in the specified region.<br>
-	 * Falls back to normal spawn if no chaotic spawn exists.
-	 * @param region
-	 * @return the spawn location.
+	 * Retrieves a chaotic spawn location for the given region.<br>
+	 * It checks if any chaotic locations are defined in {@code RegionData}.<br>
+	 * If enabled, it returns a random location from the list.<br>
+	 * Otherwise, it returns the first available chaotic location or falls back to the default spawn.
+	 * @param region The {@code RegionData} containing the spawn information.
+	 * @return The determined {@code Location} for spawning.
 	 */
 	private Location getChaoticSpawnLoc(RegionData region)
 	{
@@ -314,10 +328,12 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Finds the region containing the specified coordinates using spatial grid for O(1) lookup.
-	 * @param locX
-	 * @param locY
-	 * @return the region or {@code null} if no region found.
+	 * Retrieves the {@code RegionData} for a specific set of coordinates.<br>
+	 * This method uses a spatial grid to find the region at the given location.<br>
+	 * It returns {@code null} if the coordinates are outside the valid map boundaries.
+	 * @param locX The X coordinate of the location.
+	 * @param locY The Y coordinate of the location.
+	 * @return The {@code RegionData} object for the specified coordinates, or {@code null}.
 	 */
 	public RegionData getMapRegion(int locX, int locY)
 	{
@@ -334,10 +350,12 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the location ID for the region at the specified coordinates.
-	 * @param locX
-	 * @param locY
-	 * @return the location ID or {@code 0} if no region found.
+	 * Retrieves the unique location ID for a specific set of coordinates.<br>
+	 * This method finds the {@code RegionData} at the given position.<br>
+	 * If no region is found, it returns {@code 0}.
+	 * @param locX The X coordinate of the location.
+	 * @param locY The Y coordinate of the location.
+	 * @return The unique location ID or {@code 0} if not found.
 	 */
 	public int getMapRegionLocId(int locX, int locY)
 	{
@@ -346,9 +364,10 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Finds the region containing the specified world object.
-	 * @param obj
-	 * @return the region or {@code null} if no region found.
+	 * Retrieves the {@code RegionData} for a specific world object.<br>
+	 * This method uses the X and Y coordinates of the provided {@code WorldObject}.
+	 * @param obj The {@code WorldObject} to check for its region.
+	 * @return The {@code RegionData} associated with the object's location.
 	 */
 	public RegionData getMapRegion(WorldObject obj)
 	{
@@ -356,9 +375,10 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the location ID for the region containing the specified world object.
-	 * @param obj
-	 * @return the location ID or {@code 0} if no region found.
+	 * Retrieves the region location ID for a specific world object.<br>
+	 * This method uses the X and Y coordinates of the provided {@code WorldObject}.
+	 * @param obj The {@code WorldObject} to check for its location.
+	 * @return The integer ID of the map region.
 	 */
 	public int getMapRegionLocId(WorldObject obj)
 	{
@@ -366,9 +386,10 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Calculates the map region X-coordinate index from world position.
-	 * @param posX
-	 * @return the region X index.
+	 * Calculates the map region identifier for a given X coordinate.<br>
+	 * This method uses bitwise shifting and an offset to determine the region.
+	 * @param posX The X coordinate of the location.
+	 * @return The calculated map region ID for the provided X position.
 	 */
 	public int getMapRegionX(int posX)
 	{
@@ -376,9 +397,10 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Calculates the map region Y-coordinate index from world position.
-	 * @param posY
-	 * @return the region Y index.
+	 * Calculates the map region identifier for a given Y coordinate.<br>
+	 * This method uses bitwise shifting and an offset to determine the correct region.
+	 * @param posY The raw Y coordinate of the location.
+	 * @return The calculated map region ID for the specified Y position.
 	 */
 	public int getMapRegionY(int posY)
 	{
@@ -386,9 +408,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the closest town name based on creature position.
-	 * @param creature
-	 * @return the town name or default town if no region found.
+	 * Finds the name of the town closest to a specific creature.<br>
+	 * It checks the current map region for a town association.<br>
+	 * If no region is found, it returns a default value.
+	 * @param creature The {@code Creature} used to determine the location.
+	 * @return The name of the nearest town as a {@code String}.
 	 */
 	public String getClosestTownName(Creature creature)
 	{
@@ -397,11 +421,13 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Determines the teleportation location based on creature type, status and teleport destination.<br>
-	 * Handles castle, fortress, clan hall teleports, siege flags, karma spawns and faction bases.
-	 * @param creature
-	 * @param teleportWhere
-	 * @return the teleport destination location.
+	 * Determines the destination location for a creature based on the teleport type.<br>
+	 * This method handles specific logic for players such as clan halls, castles, and fortresses.<br>
+	 * It also accounts for karma status, siege events, and faction systems.<br>
+	 * If no specific location is found, it defaults to the nearest town respawn.
+	 * @param creature The {@code Creature} attempting to teleport.
+	 * @param teleportWhere The {@code TeleportWhereType} specifying the destination category.
+	 * @return The {@code Location} of the destination or {@code null} if unavailable.
 	 */
 	public Location getTeleToLocation(Creature creature, TeleportWhereType teleportWhere)
 	{
@@ -422,91 +448,104 @@ public class MapRegionData implements IXmlReader
 			if ((clan != null) && !player.isFlyingMounted() && !player.isFlying())
 			{
 				// Clan hall teleportation.
-				if (teleportWhere == TeleportWhereType.CLANHALL)
+				switch (teleportWhere)
 				{
-					clanhall = ClanHallData.getInstance().getClanHallByClan(clan);
-					if ((clanhall != null) && !player.isFlyingMounted())
+					case CLANHALL:
 					{
-						return clanhall.getOwnerLocation();
+						clanhall = ClanHallData.getInstance().getClanHallByClan(clan);
+						if ((clanhall != null) && !player.isFlyingMounted())
+						{
+							return clanhall.getOwnerLocation();
+						}
+						break;
 					}
-				}
-				
-				// Castle teleportation.
-				if (teleportWhere == TeleportWhereType.CASTLE)
-				{
-					// Check if player is on castle ground and clan is defender.
-					castle = CastleManager.getInstance().getCastleByOwner(clan);
-					if (castle == null)
+					case CASTLE:
+					{
+						// Check if player is on castle ground and clan is defender.
+						castle = CastleManager.getInstance().getCastleByOwner(clan);
+						if (castle == null)
+						{
+							castle = CastleManager.getInstance().getCastle(player);
+							if (castle != null)
+							{
+								final org.l2jmobius.gameserver.mechanics.siege.Siege castleSiege = castle.getSiege();
+								if (!(castleSiege.isInProgress() && (castleSiege.getDefenderClan(clan) != null)))
+								{
+									castle = null;
+								}
+							}
+						}
+						
+						if ((castle != null) && (castle.getResidenceId() > 0))
+						{
+							final org.l2jmobius.gameserver.entity.zone.type.CastleZone castleZone = castle.getResidenceZone();
+							if (player.getReputation() < 0)
+							{
+								return castleZone.getChaoticSpawnLoc();
+							}
+							
+							return castleZone.getSpawnLoc();
+						}
+						break;
+					}
+					case FORTRESS:
+					{
+						// Check if player is on fortress ground and clan is defender.
+						fort = FortManager.getInstance().getFortByOwner(clan);
+						if (fort == null)
+						{
+							fort = FortManager.getInstance().getFort(player);
+							if (fort != null)
+							{
+								final org.l2jmobius.gameserver.mechanics.siege.FortSiege fortSiege = fort.getSiege();
+								if (!(fortSiege.isInProgress() && (fort.getOwnerClan() == clan)))
+								{
+									fort = null;
+								}
+							}
+						}
+						
+						if ((fort != null) && (fort.getResidenceId() > 0))
+						{
+							final org.l2jmobius.gameserver.entity.zone.type.FortZone fortZone = fort.getResidenceZone();
+							if (player.getReputation() < 0)
+							{
+								return fortZone.getChaoticSpawnLoc();
+							}
+							
+							return fortZone.getSpawnLoc();
+						}
+						break;
+					}
+					case SIEGEFLAG:
 					{
 						castle = CastleManager.getInstance().getCastle(player);
-						if (!((castle != null) && castle.getSiege().isInProgress() && (castle.getSiege().getDefenderClan(clan) != null)))
-						{
-							castle = null;
-						}
-					}
-					
-					if ((castle != null) && (castle.getResidenceId() > 0))
-					{
-						if (player.getReputation() < 0)
-						{
-							return castle.getResidenceZone().getChaoticSpawnLoc();
-						}
-						
-						return castle.getResidenceZone().getSpawnLoc();
-					}
-				}
-				
-				// Fortress teleportation.
-				if (teleportWhere == TeleportWhereType.FORTRESS)
-				{
-					// Check if player is on fortress ground and clan is defender.
-					fort = FortManager.getInstance().getFortByOwner(clan);
-					if (fort == null)
-					{
 						fort = FortManager.getInstance().getFort(player);
-						if (!((fort != null) && fort.getSiege().isInProgress() && (fort.getOwnerClan() == clan)))
+						if (castle != null)
 						{
-							fort = null;
-						}
-					}
-					
-					if ((fort != null) && (fort.getResidenceId() > 0))
-					{
-						if (player.getReputation() < 0)
-						{
-							return fort.getResidenceZone().getChaoticSpawnLoc();
-						}
-						
-						return fort.getResidenceZone().getSpawnLoc();
-					}
-				}
-				
-				// Siege flag teleportation.
-				if (teleportWhere == TeleportWhereType.SIEGEFLAG)
-				{
-					castle = CastleManager.getInstance().getCastle(player);
-					fort = FortManager.getInstance().getFort(player);
-					if (castle != null)
-					{
-						if (castle.getSiege().isInProgress())
-						{
-							final Set<Npc> flags = castle.getSiege().getFlag(clan);
-							if ((flags != null) && !flags.isEmpty())
+							final org.l2jmobius.gameserver.mechanics.siege.Siege castleSiege = castle.getSiege();
+							if (castleSiege.isInProgress())
 							{
-								return flags.stream().findAny().get().getLocation();
+								final Set<Npc> flags = castleSiege.getFlag(clan);
+								if ((flags != null) && !flags.isEmpty())
+								{
+									return flags.stream().findAny().get().getLocation();
+								}
 							}
 						}
-					}
-					else if (fort != null)
-					{
-						if (fort.getSiege().isInProgress())
+						else if (fort != null)
 						{
-							final Set<Npc> flags = fort.getSiege().getFlag(clan);
-							if ((flags != null) && !flags.isEmpty())
+							final org.l2jmobius.gameserver.mechanics.siege.FortSiege fortSiege = fort.getSiege();
+							if (fortSiege.isInProgress())
 							{
-								return flags.stream().findAny().get().getLocation();
+								final Set<Npc> flags = fortSiege.getFlag(clan);
+								if ((flags != null) && !flags.isEmpty())
+								{
+									return flags.stream().findAny().get().getLocation();
+								}
 							}
 						}
+						break;
 					}
 				}
 			}
@@ -554,10 +593,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the nearest karma respawn location for a player with negative reputation.<br>
-	 * Checks respawn zones first, then falls back to region-based spawns.
-	 * @param player
-	 * @return the karma respawn location.
+	 * Finds the closest karma respawn location for a specific player.<br>
+	 * This method checks for active respawn zones and handles race restrictions.<br>
+	 * It falls back to default regions if no specific zone is found.
+	 * @param player The {@code Player} object to check for respawn logic.
+	 * @return The {@code Location} of the nearest karma respawn point, or {@code null} if none exist.
 	 */
 	public Location getNearestKarmaRespawn(Player player)
 	{
@@ -573,13 +613,18 @@ public class MapRegionData implements IXmlReader
 			if (region != null)
 			{
 				// Check for banned races and redirect to alternate region.
-				if ((region.bannedRaces != null) && region.bannedRaces.containsKey(player.getRace()))
+				final Map<Race, String> bannedRaces = region.bannedRaces;
+				if (bannedRaces != null)
 				{
-					final String alternateRegionName = region.bannedRaces.get(player.getRace());
-					final RegionData alternateRegion = _regions.get(alternateRegionName);
-					if (alternateRegion != null)
+					final Race playerRace = player.getRace();
+					if (bannedRaces.containsKey(playerRace))
 					{
-						return getChaoticSpawnLoc(alternateRegion);
+						final String alternateRegionName = bannedRaces.get(playerRace);
+						final RegionData alternateRegion = _regions.get(alternateRegionName);
+						if (alternateRegion != null)
+						{
+							return getChaoticSpawnLoc(alternateRegion);
+						}
 					}
 				}
 				
@@ -607,10 +652,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the nearest town respawn location for the specified creature.<br>
-	 * Checks respawn zones first, then falls back to region-based spawns.
-	 * @param creature
-	 * @return the town respawn location.
+	 * Finds the nearest town respawn location for a given creature.<br>
+	 * It checks for specific respawn zones and region rules first.<br>
+	 * If no specific rule applies, it returns the default respawn location.
+	 * @param creature The {@code Creature} to calculate the respawn for.
+	 * @return The {@code Location} of the nearest town respawn or {@code null}.
 	 */
 	public Location getNearestTownRespawn(Creature creature)
 	{
@@ -629,13 +675,18 @@ public class MapRegionData implements IXmlReader
 				if (creature.isPlayer())
 				{
 					final Player player = creature.asPlayer();
-					if ((region.bannedRaces != null) && region.bannedRaces.containsKey(player.getRace()))
+					final Map<Race, String> bannedRaces = region.bannedRaces;
+					if (bannedRaces != null)
 					{
-						final String alternateRegionName = region.bannedRaces.get(player.getRace());
-						final RegionData alternateRegion = _regions.get(alternateRegionName);
-						if (alternateRegion != null)
+						final Race playerRace = player.getRace();
+						if (bannedRaces.containsKey(playerRace))
 						{
-							return getSpawnLoc(alternateRegion);
+							final String alternateRegionName = bannedRaces.get(playerRace);
+							final RegionData alternateRegion = _regions.get(alternateRegionName);
+							if (alternateRegion != null)
+							{
+								return getSpawnLoc(alternateRegion);
+							}
 						}
 					}
 				}
@@ -658,11 +709,13 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the restart region spawn location accounting for race restrictions.<br>
-	 * Redirects to alternate region if creature's race is banned.
-	 * @param creature
-	 * @param point
-	 * @return the restart spawn location.
+	 * Retrieves the spawn location for a creature in a specific region.<br>
+	 * It checks if the player's race is banned in the requested point.<br>
+	 * If the race is banned, it finds an alternative spawn point.<br>
+	 * Returns the default respawn location if no valid region is found.
+	 * @param creature The {@code Creature} requesting a spawn location.
+	 * @param point The name of the region point to check.
+	 * @return The {@code Location} where the creature should spawn.
 	 */
 	public Location getRestartRegionSpawnLoc(Creature creature, String point)
 	{
@@ -675,9 +728,14 @@ public class MapRegionData implements IXmlReader
 				region = _defaultRespawnRegion;
 			}
 			
-			if ((region.bannedRaces != null) && region.bannedRaces.containsKey(player.getRace()))
+			final Map<Race, String> bannedRaces = region.bannedRaces;
+			if (bannedRaces != null)
 			{
-				return getRestartRegionSpawnLoc(player, region.bannedRaces.get(player.getRace()));
+				final Race playerRace = player.getRace();
+				if (bannedRaces.containsKey(playerRace))
+				{
+					return getRestartRegionSpawnLoc(player, bannedRaces.get(playerRace));
+				}
 			}
 			
 			return getSpawnLoc(region);
@@ -694,11 +752,13 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the restart region chaotic spawn location accounting for race restrictions.<br>
-	 * Redirects to alternate region if creature's race is banned.
-	 * @param creature
-	 * @param point
-	 * @return the restart chaotic spawn location.
+	 * Retrieves the chaotic spawn location for a creature based on a specific region point.<br>
+	 * This method checks if the player's race is banned in the specified region.<br>
+	 * If the race is banned, it returns a fallback location for that race.<br>
+	 * Otherwise, it returns the standard chaotic spawn location for the region.
+	 * @param creature The {@code Creature} requesting the spawn location.
+	 * @param point The unique identifier for the region.
+	 * @return The {@code Location} of the chaotic spawn or {@code null} if no region is found.
 	 */
 	public Location getRestartRegionChaoticSpawnLoc(Creature creature, String point)
 	{
@@ -711,9 +771,14 @@ public class MapRegionData implements IXmlReader
 			}
 			
 			final Player player = creature.asPlayer();
-			if ((region.bannedRaces != null) && region.bannedRaces.containsKey(player.getRace()))
+			final Map<Race, String> bannedRaces = region.bannedRaces;
+			if (bannedRaces != null)
 			{
-				return getRestartRegionChaoticSpawnLoc(player, region.bannedRaces.get(player.getRace()));
+				final Race playerRace = player.getRace();
+				if (bannedRaces.containsKey(playerRace))
+				{
+					return getRestartRegionChaoticSpawnLoc(player, bannedRaces.get(playerRace));
+				}
 			}
 			
 			return getChaoticSpawnLoc(region);
@@ -730,11 +795,13 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the location ID for the restart region based on creature's race and point.<br>
-	 * If the creature's race is banned in the specified region, an alternate region is provided.
-	 * @param creature
-	 * @param point
-	 * @return the location ID of the restart region, or {@code 0} if not found.
+	 * Retrieves the location ID for a restart region based on a creature and a specific point.<br>
+	 * This method checks if the player's race is banned in the specified region.<br>
+	 * If it is banned, it recursively finds the correct location ID for that race.<br>
+	 * It returns 0 or the default respawn ID if no valid region is found.
+	 * @param creature The {@code Creature} entity to check.
+	 * @param point The name of the restart region point.
+	 * @return The integer ID of the location.
 	 */
 	public int getRestartRegionLocId(Creature creature, String point)
 	{
@@ -747,9 +814,14 @@ public class MapRegionData implements IXmlReader
 			}
 			
 			final Player player = creature.asPlayer();
-			if ((region.bannedRaces != null) && region.bannedRaces.containsKey(player.getRace()))
+			final Map<Race, String> bannedRaces = region.bannedRaces;
+			if (bannedRaces != null)
 			{
-				return getRestartRegionLocId(player, region.bannedRaces.get(player.getRace()));
+				final Race playerRace = player.getRace();
+				if (bannedRaces.containsKey(playerRace))
+				{
+					return getRestartRegionLocId(player, bannedRaces.get(playerRace));
+				}
 			}
 			
 			return region.locId;
@@ -761,11 +833,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the location ID for the restart region based on player's race and point.<br>
-	 * Convenience overload for Player parameter.
-	 * @param player
-	 * @param point
-	 * @return the location ID of the restart region, or {@code 0} if not found.
+	 * Retrieves the unique identifier for a restart region based on a specific point.<br>
+	 * This method is specifically used when the entity is a {@code Player}.
+	 * @param player The {@code Player} object requesting the location ID.
+	 * @param point The name of the specific point within the restart region.
+	 * @return The integer ID of the restart region location.
 	 */
 	public int getRestartRegionLocId(Player player, String point)
 	{
@@ -773,10 +845,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the spawn location for the specified region name.<br>
-	 * Returns random spawn if configuration enabled, otherwise first spawn point.
-	 * @param regionName
-	 * @return the spawn location or {@code null} if region not found or has no spawns.
+	 * Retrieves a spawn location based on the provided region name.<br>
+	 * It returns a random location if random respawns are enabled in {@code PlayerConfig}.<br>
+	 * Otherwise, it returns the first available location for that region.
+	 * @param regionName The unique name of the region to look up.
+	 * @return A {@code Location} object or {@code null} if the region or its locations are not found.
 	 */
 	public Location getSpawnLocByRegionName(String regionName)
 	{
@@ -800,9 +873,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the town name for the specified region.
-	 * @param regionName
-	 * @return the town name or {@code null} if region not found.
+	 * Retrieves the name of the town associated with a specific map region.<br>
+	 * This method looks up the {@code RegionData} using the provided name.<br>
+	 * If the region is not found, it returns {@code null}.
+	 * @param regionName The unique name of the map region to search for.
+	 * @return The name of the town as a {@code String}, or {@code null} if no region exists.
 	 */
 	public String getMapRegionTown(String regionName)
 	{
@@ -811,10 +886,11 @@ public class MapRegionData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the bulletin board system ID for the specified location.<br>
-	 * Falls back to default respawn region BBS if location has no region.
-	 * @param loc
-	 * @return the BBS ID.
+	 * Retrieves the number of BBs for a specific location.<br>
+	 * It checks the map region at the given coordinates.<br>
+	 * If no region is found, it returns the value from the default respawn region or 0.
+	 * @param loc The {@code ILocational} object containing the coordinates.
+	 * @return The number of BBs as an {@code int}.
 	 */
 	public int getBBs(ILocational loc)
 	{
@@ -828,6 +904,11 @@ public class MapRegionData implements IXmlReader
 		return _defaultRespawnRegion != null ? _defaultRespawnRegion.bbs : 0;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code MapRegionData}.<br>
+	 * This method provides global access to the map region data manager.
+	 * @return The singleton instance of {@code MapRegionData}.
+	 */
 	public static MapRegionData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

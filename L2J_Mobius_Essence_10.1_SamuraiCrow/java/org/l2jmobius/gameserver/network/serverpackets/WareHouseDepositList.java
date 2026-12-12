@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items stored in a warehouse.<br>
+ * It contains information about all {@code Item} instances currently deposited by the player.
  * @author Mobius
  */
 public class WareHouseDepositList extends AbstractItemPacket
@@ -54,6 +56,14 @@ public class WareHouseDepositList extends AbstractItemPacket
 	 */
 	private final int _whType;
 	
+	/**
+	 * Creates a new {@code WareHouseDepositList} packet.<br>
+	 * This constructor populates the list of items based on the player's inventory.<br>
+	 * It filters items that are allowed to be deposited into the specified warehouse type.
+	 * @param sendType The type of message being sent.
+	 * @param player The {@code Player} instance whose inventory is checked.
+	 * @param type The specific warehouse type identifier.
+	 */
 	public WareHouseDepositList(int sendType, Player player, int type)
 	{
 		_sendType = sendType;

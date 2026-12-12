@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 
 /**
- * The classical custom L2J implementation of the old //gmspeed GM command.
+ * This class handles the {@code //gmspeed} admin command.<br>
+ * It provides a custom implementation to modify player movement speed.<br>
+ * It is based on the classical L2J style for handling super haste.
  * @author lord_rex
  */
 public class AdminSuperHaste implements IAdminCommandHandler
@@ -40,6 +42,13 @@ public class AdminSuperHaste implements IAdminCommandHandler
 	
 	private static final int SUPER_HASTE_ID = 7029;
 	
+	/**
+	 * Processes the admin command sent by a player.<br>
+	 * It handles speed and super haste modifications.
+	 * @param command The raw string input from the player.
+	 * @param player The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{
@@ -84,6 +93,11 @@ public class AdminSuperHaste implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

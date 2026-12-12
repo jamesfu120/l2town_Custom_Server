@@ -22,13 +22,21 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import static org.l2jmobius.gameserver.data.xml.MultisellData.PAGE_SIZE;
 
+import java.util.List;
+
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.multisell.Entry;
 import org.l2jmobius.gameserver.mechanics.multisell.Ingredient;
+import org.l2jmobius.gameserver.mechanics.multisell.ItemInfo;
 import org.l2jmobius.gameserver.mechanics.multisell.ListContainer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send a list of items from a multisell NPC to the client.<br>
+ * It contains information about the available items and their respective quantities.
+ */
 public class MultiSellList extends ServerPacket
 {
 	private int _size;
@@ -36,6 +44,13 @@ public class MultiSellList extends ServerPacket
 	private final ListContainer _list;
 	private final boolean _finished;
 	
+	/**
+	 * Creates a new {@code MultiSellList} packet.<br>
+	 * This constructor initializes the list and calculates the number of items to display.<br>
+	 * It determines if there are more pages remaining based on the {@code PAGE_SIZE}.
+	 * @param list The {@code ListContainer} containing the items.
+	 * @param index The starting position in the list for this page.
+	 */
 	public MultiSellList(ListContainer list, int index)
 	{
 		_list = list;
@@ -78,15 +93,17 @@ public class MultiSellList extends ServerPacket
 			buffer.writeShort(0); // T1
 			buffer.writeShort(0); // T1
 			buffer.writeShort(0); // T1
-			buffer.writeShort(ent.getProducts().size());
+			final List<Ingredient> products = ent.getProducts();
+			buffer.writeShort(products.size());
 			buffer.writeShort(ent.getIngredients().size());
-			for (Ingredient ing : ent.getProducts())
+			for (Ingredient ing : products)
 			{
-				if (ing.getTemplate() != null)
+				final ItemTemplate ingTemplate = ing.getTemplate();
+				if (ingTemplate != null)
 				{
-					buffer.writeInt(ing.getTemplate().getDisplayId());
-					buffer.writeInt(ing.getTemplate().getBodyPart().getMask());
-					buffer.writeShort(ing.getTemplate().getType2());
+					buffer.writeInt(ingTemplate.getDisplayId());
+					buffer.writeInt(ingTemplate.getBodyPart().getMask());
+					buffer.writeShort(ingTemplate.getType2());
 				}
 				else
 				{
@@ -96,19 +113,21 @@ public class MultiSellList extends ServerPacket
 				}
 				
 				buffer.writeLong(ing.getItemCount());
-				if (ing.getItemInfo() != null)
+				final ItemInfo ingItemInfo = ing.getItemInfo();
+				if (ingItemInfo != null)
 				{
-					buffer.writeShort(ing.getItemInfo().getEnchantLevel()); // enchant level
-					buffer.writeInt(ing.getItemInfo().getAugmentId()); // augment id
+					final int[] elementals = ingItemInfo.getElementals();
+					buffer.writeShort(ingItemInfo.getEnchantLevel()); // enchant level
+					buffer.writeInt(ingItemInfo.getAugmentId()); // augment id
 					buffer.writeInt(0); // mana
-					buffer.writeShort(ing.getItemInfo().getElementId()); // attack element
-					buffer.writeShort(ing.getItemInfo().getElementPower()); // element power
-					buffer.writeShort(ing.getItemInfo().getElementals()[0]); // fire
-					buffer.writeShort(ing.getItemInfo().getElementals()[1]); // water
-					buffer.writeShort(ing.getItemInfo().getElementals()[2]); // wind
-					buffer.writeShort(ing.getItemInfo().getElementals()[3]); // earth
-					buffer.writeShort(ing.getItemInfo().getElementals()[4]); // holy
-					buffer.writeShort(ing.getItemInfo().getElementals()[5]); // dark
+					buffer.writeShort(ingItemInfo.getElementId()); // attack element
+					buffer.writeShort(ingItemInfo.getElementPower()); // element power
+					buffer.writeShort(elementals[0]); // fire
+					buffer.writeShort(elementals[1]); // water
+					buffer.writeShort(elementals[2]); // wind
+					buffer.writeShort(elementals[3]); // earth
+					buffer.writeShort(elementals[4]); // holy
+					buffer.writeShort(elementals[5]); // dark
 				}
 				else
 				{
@@ -128,22 +147,25 @@ public class MultiSellList extends ServerPacket
 			
 			for (Ingredient ing : ent.getIngredients())
 			{
-				buffer.writeInt(ing.getTemplate() != null ? ing.getTemplate().getDisplayId() : ing.getItemId());
-				buffer.writeShort(ing.getTemplate() != null ? ing.getTemplate().getType2() : 65535);
+				final ItemTemplate ingTemplate = ing.getTemplate();
+				buffer.writeInt(ingTemplate != null ? ingTemplate.getDisplayId() : ing.getItemId());
+				buffer.writeShort(ingTemplate != null ? ingTemplate.getType2() : 65535);
 				buffer.writeLong(ing.getItemCount());
-				if (ing.getItemInfo() != null)
+				final ItemInfo ingItemInfo = ing.getItemInfo();
+				if (ingItemInfo != null)
 				{
-					buffer.writeShort(ing.getItemInfo().getEnchantLevel()); // enchant level
-					buffer.writeInt(ing.getItemInfo().getAugmentId()); // augment id
+					final int[] elementals = ingItemInfo.getElementals();
+					buffer.writeShort(ingItemInfo.getEnchantLevel()); // enchant level
+					buffer.writeInt(ingItemInfo.getAugmentId()); // augment id
 					buffer.writeInt(0); // mana
-					buffer.writeShort(ing.getItemInfo().getElementId()); // attack element
-					buffer.writeShort(ing.getItemInfo().getElementPower()); // element power
-					buffer.writeShort(ing.getItemInfo().getElementals()[0]); // fire
-					buffer.writeShort(ing.getItemInfo().getElementals()[1]); // water
-					buffer.writeShort(ing.getItemInfo().getElementals()[2]); // wind
-					buffer.writeShort(ing.getItemInfo().getElementals()[3]); // earth
-					buffer.writeShort(ing.getItemInfo().getElementals()[4]); // holy
-					buffer.writeShort(ing.getItemInfo().getElementals()[5]); // dark
+					buffer.writeShort(ingItemInfo.getElementId()); // attack element
+					buffer.writeShort(ingItemInfo.getElementPower()); // element power
+					buffer.writeShort(elementals[0]); // fire
+					buffer.writeShort(elementals[1]); // water
+					buffer.writeShort(elementals[2]); // wind
+					buffer.writeShort(elementals[3]); // earth
+					buffer.writeShort(elementals[4]); // holy
+					buffer.writeShort(elementals[5]); // dark
 				}
 				else
 				{

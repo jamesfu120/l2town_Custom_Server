@@ -193,6 +193,7 @@
 		<set name="price" val="240" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="2509" name="Spiritshot (No-grade)" type="EtcItem">
 		<!-- The power of a higher-level spirit is bestowed upon a weapon causing its M. Atk. to momentarily increase. Used with a No-grade weapon. Exchange for a new Spiritshot through the Dimensional Merchant. -->

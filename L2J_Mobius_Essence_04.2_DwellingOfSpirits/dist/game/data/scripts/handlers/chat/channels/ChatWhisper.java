@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.chat.channels;
 
@@ -32,8 +36,9 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Tell chat handler.
- * @author durgus
+ * Handles the logic for private whisper messages between players.<br>
+ * This class processes incoming {@code ChatType} requests to ensure only the intended recipient receives the message.
+ * @author durgus, Mobius
  */
 public class ChatWhisper implements IChatHandler
 {
@@ -42,6 +47,16 @@ public class ChatWhisper implements IChatHandler
 		ChatType.WHISPER
 	};
 	
+	/**
+	 * Handles the logic for sending a whisper message between players.<br>
+	 * This method checks for bans, jail status, and faction restrictions before delivering the text.<br>
+	 * It also manages interactions with fake players and handles silence mode exclusions.
+	 * @param type The {@code ChatType} of the message.
+	 * @param activeChar The {@code Player} who is sending the message.
+	 * @param target The name of the player receiving the message.
+	 * @param text The content of the message to be sent.
+	 * @param shareLocation Whether to share the location with the receiver.
+	 */
 	@Override
 	public void onChat(ChatType type, Player activeChar, String target, String text, boolean shareLocation)
 	{
@@ -82,6 +97,13 @@ public class ChatWhisper implements IChatHandler
 			{
 				activeChar.sendPacket(SystemMessageId.THAT_PLAYER_IS_NOT_ONLINE);
 			}
+			return;
+		}
+		
+		// Nobody can whisper while blocking everything.
+		if (activeChar.getMessageRefusal())
+		{
+			activeChar.sendPacket(SystemMessageId.WHILE_BLOCKING_EVERYTHING_WHISPERING_IS_NOT_POSSIBLE);
 			return;
 		}
 		
@@ -126,7 +148,7 @@ public class ChatWhisper implements IChatHandler
 					activeChar.addSilenceModeExcluded(receiver.getObjectId());
 				}
 				
-				receiver.getWhisperers().add(activeChar.getObjectId());
+				receiver.getWhisperers().add(receiver.getObjectId());
 				receiver.sendPacket(new CreatureSay(activeChar, receiver, activeChar.getName(), type, text));
 				activeChar.sendPacket(new CreatureSay(activeChar, receiver, "->" + receiver.getName(), type, text));
 			}
@@ -141,6 +163,11 @@ public class ChatWhisper implements IChatHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the list of supported chat types for this handler.<br>
+	 * This method returns an array of {@code ChatType}.
+	 * @return An array containing all valid {@code ChatType} values.
+	 */
 	@Override
 	public ChatType[] getChatTypeList()
 	{

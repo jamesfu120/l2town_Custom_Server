@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendManorList;
 
 /**
+ * This packet is sent by the client to request a list of available manors.<br>
+ * It triggers the server to send back the relevant manor data via {@code ExSendManorList}.
  * @author l3x
  */
 public class RequestManorList extends ClientPacket

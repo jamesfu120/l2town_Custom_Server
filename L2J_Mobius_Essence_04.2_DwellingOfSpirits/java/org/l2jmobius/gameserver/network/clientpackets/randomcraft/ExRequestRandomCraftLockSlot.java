@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftRandomI
 import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftRandomLockSlot;
 
 /**
+ * This packet is sent by the client to request locking a specific slot in the random crafting interface.<br>
+ * It ensures that a player can interact with a craft slot without it being modified by other actions.
  * @author Mode
  */
 public class ExRequestRandomCraftLockSlot extends ClientPacket

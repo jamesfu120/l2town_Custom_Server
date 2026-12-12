@@ -82,6 +82,11 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 			}
 			case "33853-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

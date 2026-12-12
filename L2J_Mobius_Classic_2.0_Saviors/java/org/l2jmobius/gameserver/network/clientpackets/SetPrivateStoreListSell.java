@@ -35,7 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgSell;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * @version $Revision: 1.2.2.1.2.5 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to set a specific list of items for sale in a private store.<br>
+ * This packet updates the {@code PrivateStoreType} and manages the associated trade list.<br>
+ * It ensures that the player's actions comply with server rules before updating the store state.
  */
 public class SetPrivateStoreListSell extends ClientPacket
 {

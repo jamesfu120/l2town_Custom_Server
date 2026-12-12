@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Teleport Device AI.
+ * This class handles the artificial intelligence for the {@code ConquestTeleportDevice}.<br>
+ * It manages how players interact with teleportation devices within conquest areas.
  * @author CostyKiller
  */
 public class ConquestTeleportDevice extends Script
@@ -67,12 +68,25 @@ public class ConquestTeleportDevice extends Script
 		new Location(17955, -215075, -4174), // Fire Source (Central Area)
 	};
 	
+	/**
+	 * Private constructor for the {@code ConquestTeleportDevice} class.<br>
+	 * This constructor initializes the required talk IDs.<br>
+	 * It registers {@code DEVICE1}, {@code DEVICE2}, and {@code DEVICE3} as valid talk IDs.
+	 */
 	private ConquestTeleportDevice()
 	{
 		addTalkId(DEVICE1, DEVICE2, DEVICE3);
 		addFirstTalkId(DEVICE1, DEVICE2, DEVICE3);
 	}
 	
+	/**
+	 * Handles specific events for the teleport device.<br>
+	 * It teleports a {@code Player} to different locations based on the provided event string.
+	 * @param event The name of the event to trigger, such as "goHunting1".
+	 * @param npc The {@code Npc} entity that triggered the event.
+	 * @param player The {@code Player} who will be teleported.
+	 * @return A {@code null} value or an HTML string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -202,6 +216,12 @@ public class ConquestTeleportDevice extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Verifies if a {@code Player} has permission to use the teleport device.<br>
+	 * It checks global configuration settings and specific clan membership.
+	 * @param player The {@code Player} whose permissions are being checked.
+	 * @return {@code true} if the player is allowed to use the device, {@code false} otherwise.
+	 */
 	private boolean checkPrivs(Player player)
 	{
 		if (ConquestConfig.CONQUEST_TELEPORTS_FOR_ALL)
@@ -217,7 +237,8 @@ public class ConquestTeleportDevice extends Script
 			final int currentSeasonRank1Id = RankManager.getInstance().getCurrentConquestRankList().get(1) != null ? RankManager.getInstance().getCurrentConquestRankList().get(1).getInt("charId") : 0;
 			for (ClanMember member : player.getClan().getMembers())
 			{
-				if ((member.getObjectId() == prevSeasonRank1Id) || (member.getObjectId() == (currentSeasonRank1Id)))
+				final int objectId = member.getObjectId();
+				if ((objectId == prevSeasonRank1Id) || (objectId == currentSeasonRank1Id))
 				{
 					player.sendMessage("You are free to use this teleport device.");
 					return true;
@@ -233,12 +254,25 @@ public class ConquestTeleportDevice extends Script
 		return false;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is a specific teleport device.<br>
+	 * If it matches, it returns the corresponding HTML file path.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} containing the HTML filename or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ConquestTeleportDevice} class.<br>
+	 * It initializes a new instance of the script to start the application.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new ConquestTeleportDevice();

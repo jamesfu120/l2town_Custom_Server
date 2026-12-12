@@ -31,6 +31,11 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Manages the logic for rewarding players with items or currency based on specific events.<br>
+ * This class handles the distribution of rewards to {@code Player} entities.<br>
+ * It ensures that payback mechanics are processed consistently across the game server.
+ */
 public class PaybackManager
 {
 	private static final Logger LOGGER = Logger.getLogger(PaybackManager.class.getName());
@@ -45,80 +50,161 @@ public class PaybackManager
 	private final Map<Integer, StatSet> _playerProgress = new HashMap<>();
 	private static final String GOLDEN_WHEEL_VAR = "GOLDEN_WHEEL_VAR";
 	
+	/**
+	 * Initializes a new instance of the {@code PaybackManager} class.<br>
+	 * This constructor sets up the default state for managing payback rewards.
+	 */
 	protected PaybackManager()
 	{
 	}
 	
+	/**
+	 * Initializes the {@code PaybackManager}.<br>
+	 * This method prepares the internal reward data.<br>
+	 * It logs the total number of loaded rewards to the logger.
+	 */
 	public void init()
 	{
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _rewards.size() + " rewards.");
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the coin.<br>
+	 * This value is used to identify which specific coin type is associated with this manager.
+	 * @return The {@code int} ID of the coin.
+	 */
 	public int getCoinID()
 	{
 		return _coinID;
 	}
 	
+	/**
+	 * Sets the unique identifier for the coin.<br>
+	 * This value is used to identify which coin type this manager handles.
+	 * @param coinID The {@code int} ID of the coin to set.
+	 */
 	public void setCoinID(int coinID)
 	{
 		_coinID = coinID;
 	}
 	
+	/**
+	 * Retrieves the minimum level required for this manager.
+	 * @return the current {@code minLevel} value.
+	 */
 	public int getMinLevel()
 	{
 		return _minLevel;
 	}
 	
+	/**
+	 * Sets the minimum level required for this manager.<br>
+	 * This value is used to filter eligible players.
+	 * @param minLevel The minimum level requirement.
+	 */
 	public void setMinLevel(int minLevel)
 	{
 		_minLevel = minLevel;
 	}
 	
+	/**
+	 * Retrieves the maximum level allowed for this manager.<br>
+	 * This value is used to determine if a player meets the requirements.
+	 * @return The current {@code int} value of the maximum level.
+	 */
 	public int getMaxLevel()
 	{
 		return _maxLevel;
 	}
 	
+	/**
+	 * Sets the maximum level allowed for this manager.<br>
+	 * This value determines the upper limit of the level range.
+	 * @param maxLevel The maximum level to set.
+	 */
 	public void setMaxLevel(int maxLevel)
 	{
 		_maxLevel = maxLevel;
 	}
 	
+	/**
+	 * Retrieves the collection of rewards.<br>
+	 * This map links unique identifiers to their respective {@code PaybackManagerHolder} objects.
+	 * @return a {@code ConcurrentHashMap} containing all reward holders.
+	 */
 	public ConcurrentHashMap<Integer, PaybackManagerHolder> getRewards()
 	{
 		return _rewards;
 	}
 	
+	/**
+	 * Retrieves a specific reward holder from the rewards map.<br>
+	 * This method looks up the data using the provided unique identifier.
+	 * @param id The unique ID of the reward to retrieve.
+	 * @return The {@code PaybackManagerHolder} associated with the given {@code id}, or {@code null} if not found.
+	 */
 	public PaybackManagerHolder getRewardsById(int id)
 	{
 		return _rewards.get(id);
 	}
 	
+	/**
+	 * Adds a set of rewards to a specific holder.<br>
+	 * This method creates a new {@code PaybackManagerHolder} and stores it in the internal map.
+	 * @param id The unique identifier for the reward holder.
+	 * @param count The quantity associated with these rewards.
+	 * @param rewards A list of {@code ItemChanceHolder} objects to be included.
+	 */
 	public void addRewardsToHolder(int id, long count, List<ItemChanceHolder> rewards)
 	{
 		_rewards.put(id, new PaybackManagerHolder(rewards, count));
 	}
 	
+	/**
+	 * Retrieves the list of multisell identifiers.<br>
+	 * This method returns all IDs currently stored in the {@code _multisells} list.
+	 * @return a {@code List<Long>} containing the multisell IDs.
+	 */
 	public List<Long> getMultisells()
 	{
 		return _multisells;
 	}
 	
+	/**
+	 * Adds a list of IDs to the internal multisell collection.<br>
+	 * This method updates the {@code _multisells} list with all elements provided in the input.
+	 * @param ids The {@code List<Long>} containing the IDs to be added.
+	 */
 	public void addToMultisells(List<Long> ids)
 	{
 		_multisells.addAll(ids);
 	}
 	
+	/**
+	 * Retrieves the end time of the event.<br>
+	 * The value is returned as a {@code long}.
+	 * @return The current end time.
+	 */
 	public long getEndTime()
 	{
 		return _endTime;
 	}
 	
+	/**
+	 * Sets the expiration time for this event.<br>
+	 * The value is stored in the {@code _endTime} field.
+	 * @param endTime The timestamp when the event will end.
+	 */
 	public void setEndTime(long endTime)
 	{
 		_endTime = endTime;
 	}
 	
+	/**
+	 * Resets the internal fields of the {@code PaybackManager}.<br>
+	 * This method restores default values for {@code _coinID}, {@code _minLevel}, and {@code _maxLevel}.<br>
+	 * It also clears the {@code _multisells} list and the {@code _rewards} map.
+	 */
 	public void resetField()
 	{
 		_coinID = 94834;
@@ -128,6 +214,13 @@ public class PaybackManager
 		_rewards.clear();
 	}
 	
+	/**
+	 * Adds a localized string to the internal storage.<br>
+	 * This method maps a specific message type to a language code.
+	 * @param lang The language identifier for the string.
+	 * @param type The category or key for the message.
+	 * @param message The actual text content to store.
+	 */
 	public void addLocalString(String lang, String type, String message)
 	{
 		_local.putIfAbsent(lang, null);
@@ -136,6 +229,13 @@ public class PaybackManager
 		_local.replace(lang, strings);
 	}
 	
+	/**
+	 * Retrieves the local strings for a specific language.<br>
+	 * This method returns the map of messages associated with the provided {@code lang}.<br>
+	 * It returns {@code null} if the requested language is not found.
+	 * @param lang The language code to look up.
+	 * @return A {@code Map} containing the local strings, or {@code null} if not found.
+	 */
 	public Map<String, String> getLocalString(String lang)
 	{
 		if (!_local.isEmpty() && !_local.containsKey(lang))
@@ -146,12 +246,26 @@ public class PaybackManager
 		return _local.get(lang);
 	}
 	
+	/**
+	 * Retrieves the amount of progress a player has consumed for a specific object.<br>
+	 * It looks up the {@code StatSet} associated with the provided {@code objectID}.<br>
+	 * If no progress exists, it returns {@code 0}.
+	 * @param objectID The unique identifier for the object or mission.
+	 * @return The total amount of consumed progress as a {@code long}.
+	 */
 	public long getPlayerConsumedProgress(int objectID)
 	{
 		final StatSet set = _playerProgress.get(objectID);
 		return set == null ? 0 : set.getInt("CONSUMED_COINS", 0);
 	}
 	
+	/**
+	 * Updates the amount of coins a player has consumed for a specific object.<br>
+	 * This method modifies the {@code CONSUMED_COINS} value in the progress map.<br>
+	 * If the {@code objectID} does not exist, no changes are made.
+	 * @param objectID The unique identifier for the object or mission.
+	 * @param newValue The new amount of consumed coins to set.
+	 */
 	public void changePlayerConsumedProgress(int objectID, long newValue)
 	{
 		if (_playerProgress.get(objectID) == null)
@@ -165,11 +279,26 @@ public class PaybackManager
 		_playerProgress.replace(objectID, set);
 	}
 	
+	/**
+	 * Retrieves the list of progress values for a specific player mission.<br>
+	 * This method looks up the {@code StatSet} associated with the provided {@code objectID}.<br>
+	 * It returns the integers stored under the {@code MISSION_PROGRESS} key.
+	 * @param objectID The unique identifier for the player's progress data.
+	 * @return A {@code List<Integer>} containing the mission progress values.
+	 */
 	public List<Integer> getPlayerMissionProgress(int objectID)
 	{
 		return _playerProgress.get(objectID).getIntegerList("MISSION_PROGRESS");
 	}
 	
+	/**
+	 * Updates the progress status for a specific mission.<br>
+	 * This method modifies the {@code MISSION_PROGRESS} list for a player.<br>
+	 * It only works if the player already has an entry in the progress map.
+	 * @param objectID The unique identifier of the player or object.
+	 * @param missionID The specific ID of the mission to update.
+	 * @param status The new status value to assign to the mission.
+	 */
 	public void changeMissionProgress(int objectID, int missionID, int status)
 	{
 		if (_playerProgress.get(objectID) == null)
@@ -182,11 +311,22 @@ public class PaybackManager
 		_playerProgress.get(objectID).setIntegerList("MISSION_PROGRESS", currentProgress);
 	}
 	
+	/**
+	 * Saves the current progress of a {@code Player}.<br>
+	 * This method updates the {@code GOLDEN_WHEEL_VAR} in the player's variables.
+	 * @param player The {@code Player} whose progress needs to be saved.
+	 */
 	public void storePlayerProgress(Player player)
 	{
 		player.getVariables().set(GOLDEN_WHEEL_VAR, getStringVariable(_playerProgress.get(player.getObjectId())));
 	}
 	
+	/**
+	 * Retrieves a formatted string containing mission and coin progress.<br>
+	 * This method combines the {@code MISSION_PROGRESS} and {@code CONSUMED_COINS} values.
+	 * @param progress The {@code StatSet} object containing the player's current statistics.
+	 * @return A formatted {@code String} representing the combined progress data.
+	 */
 	private String getStringVariable(StatSet progress)
 	{
 		final StringBuilder returnString = new StringBuilder();
@@ -196,6 +336,12 @@ public class PaybackManager
 		return returnString.toString();
 	}
 	
+	/**
+	 * Retrieves a {@code StatSet} based on a formatted variable string.<br>
+	 * This method parses the input to extract progress and consumed values.
+	 * @param variable The raw string containing mission data and consumed counts.
+	 * @return A new {@code StatSet} populated with parsed progress and coin data.
+	 */
 	private StatSet getStatSetVariable(String variable)
 	{
 		final String[] splitsVariable = variable.split(":");
@@ -212,6 +358,12 @@ public class PaybackManager
 		return returnSet;
 	}
 	
+	/**
+	 * Adds a {@code Player} to the internal progress tracking system.<br>
+	 * This method initializes or retrieves the progress data for the player.<br>
+	 * It uses the {@code GOLDEN_WHEEL_VAR} variable to identify existing stats.
+	 * @param player The {@code Player} object to be added to the list.
+	 */
 	public void addPlayerToList(Player player)
 	{
 		final String variable = player.getVariables().getString(GOLDEN_WHEEL_VAR, null);
@@ -232,6 +384,11 @@ public class PaybackManager
 		_playerProgress.put(player.getObjectId(), progress);
 	}
 	
+	/**
+	 * Removes a player from the internal progress tracking map.<br>
+	 * This method deletes the entry associated with the provided {@code objectID}.
+	 * @param objectID The unique identifier of the player to remove.
+	 */
 	public void removePlayerFromList(int objectID)
 	{
 		_playerProgress.remove(objectID);
@@ -259,6 +416,11 @@ public class PaybackManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code PaybackManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The single instance of {@code PaybackManager}.
+	 */
 	public static PaybackManager getInstance()
 	{
 		return PaybackManager.SingletonHolder.INSTANCE;

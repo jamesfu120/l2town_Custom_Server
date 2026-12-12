@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Merciless Punishment (107)
+ */
 public class Q00107_MercilessPunishment extends Quest
 {
 	// NPCs
@@ -76,26 +79,46 @@ public class Q00107_MercilessPunishment extends Quest
 		{
 			case "30568-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.ORC) || (player.getLevel() < 12))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, HATOS_ORDER_1, 1);
 				break;
 			}
 			case "30568-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
 			case "30568-07.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, HATOS_ORDER_1))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, HATOS_ORDER_1, 1);
+				takeItems(player, HATOS_ORDER_1, -1);
 				giveItems(player, HATOS_ORDER_2, 1);
 				break;
 			}
 			case "30568-09.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, HATOS_ORDER_2))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, HATOS_ORDER_2, 1);
+				takeItems(player, HATOS_ORDER_2, -1);
 				giveItems(player, HATOS_ORDER_3, 1);
 				break;
 			}

@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles voiced chat commands related to {@code Castle} mechanics.<br>
+ * This class processes specific interactions for players within a castle environment.
+ */
 public class CastleHandler implements IVoicedCommandHandler
 {
 	private static final String[] VOICED_COMMANDS =
@@ -36,6 +40,14 @@ public class CastleHandler implements IVoicedCommandHandler
 		"ridewyvern"
 	};
 	
+	/**
+	 * Processes voiced commands for castle interactions and wyvern riding.<br>
+	 * This method handles logic for opening doors, closing doors, and mounting a wyvern.
+	 * @param command The name of the command to execute.
+	 * @param activeChar The {@code Player} who issued the command.
+	 * @param params Additional parameters required by specific commands.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -136,6 +148,11 @@ public class CastleHandler implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

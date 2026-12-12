@@ -30,17 +30,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a {@code Skill} is an open door.<br>
+ * This condition ensures that the skill can only be executed on doors with a state of {@code true}.
  * @author Mobius
  */
 public class OpTargetDoorSkillCondition implements ISkillCondition
 {
 	private final Set<Integer> _doorIds = new HashSet<>();
 	
+	/**
+	 * Creates a new condition to check if a target is a specific door.<br>
+	 * It initializes the allowed doors from the provided parameters.
+	 * @param params The {@code StatSet} containing the list of valid door IDs.
+	 */
 	public OpTargetDoorSkillCondition(StatSet params)
 	{
 		_doorIds.addAll(params.getList("doorIds", Integer.class));
 	}
 	
+	/**
+	 * Checks if a {@code Skill} can be used on a specific {@code WorldObject}.<br>
+	 * The target must not be {@code null}.<br>
+	 * The target must be a door.<br>
+	 * The door's ID must exist in the allowed list.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} that is the target of the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

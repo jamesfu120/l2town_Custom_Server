@@ -20,125 +20,120 @@
  */
 package quests.Q00257_TheGuardIsBusy;
 
-import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * The Guard is Busy (257)
+ * @author Mobius
+ */
 public class Q00257_TheGuardIsBusy extends Quest
 {
+	// NPC
+	private static final int GILBERT = 30039;
+	
+	// Monsters
+	private static final int ORC_ARCHER = 20006;
+	private static final int ORC_FIGHTER = 20093;
+	private static final int ORC_FIGHTER_SUB_LEADER = 20096;
+	private static final int ORC_FIGHTER_LEADER = 20098;
+	private static final int ORC = 20130;
+	private static final int ORC_GRUNT = 20131;
+	private static final int WEREWOLF = 20132;
+	private static final int WEREWOLF_CHIEFTAIN = 20342;
+	private static final int WEREWOLF_HUNTER = 20343;
+	
 	// Items
-	private static final int GLUDIO_LORD_MARK = 1084;
 	private static final int ORC_AMULET = 752;
+	private static final int GLUDIO_LORD_MARK = 1084;
 	private static final int ORC_NECKLACE = 1085;
 	private static final int WEREWOLF_FANG = 1086;
 	
-	// Newbie Items
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
+	// Misc
+	private static final int MIN_LEVEL = 6;
 	
 	public Q00257_TheGuardIsBusy()
 	{
 		super(257, "The Guard is Busy");
 		registerQuestItems(ORC_AMULET, ORC_NECKLACE, WEREWOLF_FANG, GLUDIO_LORD_MARK);
-		addStartNpc(30039); // Gilbert
-		addTalkId(30039);
-		addKillId(20006, 20093, 20096, 20098, 20130, 20131, 20132, 20342, 20343);
+		addStartNpc(GILBERT);
+		addTalkId(GILBERT);
+		addKillId(ORC_ARCHER, ORC_FIGHTER, ORC_FIGHTER_SUB_LEADER, ORC_FIGHTER_LEADER, ORC, ORC_GRUNT, WEREWOLF, WEREWOLF_CHIEFTAIN, WEREWOLF_HUNTER);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30039-03.htm"))
+		switch (event)
 		{
-			st.startQuest();
-			giveItems(player, GLUDIO_LORD_MARK, 1);
+			case "30039-06.htm":
+			{
+				return event;
+			}
+			case "30039-03.htm":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
+				giveItems(player, GLUDIO_LORD_MARK, 1);
+				return event;
+			}
+			case "30039-05.htm":
+			{
+				if (!qs.isStarted() || !hasQuestItems(player, GLUDIO_LORD_MARK))
+				{
+					return null;
+				}
+				
+				takeItems(player, GLUDIO_LORD_MARK, -1);
+				qs.exitQuest(true, true);
+				return event;
+			}
+			default:
+			{
+				return null;
+			}
 		}
-		else if (event.equals("30039-05.htm"))
-		{
-			takeItems(player, GLUDIO_LORD_MARK, 1);
-			st.exitQuest(true, true);
-		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		
-		switch (st.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			htmltext = player.getLevel() < MIN_LEVEL ? "30039-01.htm" : "30039-02.htm";
+		}
+		else if (qs.isStarted())
+		{
+			final int amulets = getQuestItemsCount(player, ORC_AMULET);
+			final int necklaces = getQuestItemsCount(player, ORC_NECKLACE);
+			final int fangs = getQuestItemsCount(player, WEREWOLF_FANG);
+			if ((amulets + necklaces + fangs) == 0)
 			{
-				htmltext = (player.getLevel() < 6) ? "30039-01.htm" : "30039-02.htm";
-				break;
+				htmltext = "30039-04.htm";
 			}
-			case State.STARTED:
+			else
 			{
-				final int amulets = getQuestItemsCount(player, ORC_AMULET);
-				final int necklaces = getQuestItemsCount(player, ORC_NECKLACE);
-				final int fangs = getQuestItemsCount(player, WEREWOLF_FANG);
-				
-				if ((amulets + necklaces + fangs) == 0)
-				{
-					htmltext = "30039-04.htm";
-				}
-				else
-				{
-					htmltext = "30039-07.htm";
-					
-					int reward = (10 * amulets) + (20 * fangs) + (20 * necklaces);
-					if (!GeneralConfig.ALT_VILLAGES_REPEATABLE_QUEST_REWARD && ((amulets + necklaces + fangs) >= 10))
-					{
-						reward += 1000;
-					}
-					
-					takeItems(player, ORC_AMULET, -1);
-					takeItems(player, ORC_NECKLACE, -1);
-					takeItems(player, WEREWOLF_FANG, -1);
-					giveAdena(player, reward, true);
-					
-					// Give newbie reward if player is eligible.
-					if (player.isNewbie() && (st.getInt("Reward") == 0))
-					{
-						int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-						if (newPlayerRewardsReceived < 1)
-						{
-							st.showQuestionMark(26);
-							st.set("Reward", "1");
-							
-							if (player.isMageClass() && (player.getRace() != Race.ORC))
-							{
-								st.playTutorialVoice("tutorial_voice_027");
-								// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-							else
-							{
-								st.playTutorialVoice("tutorial_voice_026");
-								// giveItems(player, SOULSHOT_FOR_BEGINNERS, 6000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-						}
-					}
-				}
-				break;
+				htmltext = "30039-07.htm";
+				takeItems(player, ORC_AMULET, -1);
+				takeItems(player, ORC_NECKLACE, -1);
+				takeItems(player, WEREWOLF_FANG, -1);
+				giveAdena(player, (5 * amulets) + (15 * necklaces) + (10 * fangs), true);
 			}
 		}
 		
@@ -146,63 +141,67 @@ public class Q00257_TheGuardIsBusy extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !hasQuestItems(killer, GLUDIO_LORD_MARK))
 		{
 			return;
 		}
 		
 		switch (npc.getId())
 		{
-			case 20006:
-			case 20130:
-			case 20131:
+			case ORC_ARCHER:
+			case ORC:
+			case ORC_GRUNT:
 			{
-				if (Rnd.get(10) < 5)
+				if (getRandom(10) < 5)
 				{
-					giveItems(player, ORC_AMULET, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(killer, ORC_AMULET, 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}
-			case 20093:
-			case 20096:
-			case 20098:
+			case ORC_FIGHTER:
+			case ORC_FIGHTER_SUB_LEADER:
+			case ORC_FIGHTER_LEADER:
 			{
-				if (Rnd.get(10) < 5)
+				if (getRandom(10) < 5)
 				{
-					giveItems(player, ORC_NECKLACE, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(killer, ORC_NECKLACE, 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}
-			case 20342:
+			case WEREWOLF:
 			{
-				if (Rnd.get(10) < 2)
+				if (getRandom(10) < 5)
 				{
-					giveItems(player, WEREWOLF_FANG, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(killer, WEREWOLF_FANG, 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}
-			case 20343:
+			case WEREWOLF_CHIEFTAIN:
 			{
-				if (Rnd.get(10) < 4)
+				if (getRandom(10) < 2)
 				{
-					giveItems(player, WEREWOLF_FANG, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(killer, WEREWOLF_FANG, 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
 				break;
 			}
-			case 20132:
+			case WEREWOLF_HUNTER:
 			{
-				if (Rnd.get(10) < 5)
+				if (getRandom(10) < 4)
 				{
-					giveItems(player, WEREWOLF_FANG, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					giveItems(killer, WEREWOLF_FANG, 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

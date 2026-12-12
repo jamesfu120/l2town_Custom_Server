@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
+ * Handles the request from the client to enable or disable the auto-use feature.<br>
+ * This packet allows the server to process the player's toggle for automatic item consumption.
  * @author NviX
  */
 public class RequestAutoUse extends ClientPacket

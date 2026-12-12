@@ -78,6 +78,11 @@ public class Q00608_SlayTheEnemyCommanderKetra extends Quest
 		{
 			case "31370-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
 import org.l2jmobius.gameserver.entity.cubic.conditions.ICubicCondition;
 
 /**
- * Cubic condition holder contract.
+ * This interface defines a container for {@code ICubicCondition} objects.<br>
+ * It allows entities to hold and manage various conditions related to the cubic system.
  * @author UnAfraid
  */
 public interface ICubicConditionHolder

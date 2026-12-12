@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Rakun AI.
+ * This class defines the artificial intelligence behavior for the {@code Rakun} NPC.<br>
+ * It handles the specific actions and logic for this creature within the Dragon Valley area.
  * @author Mobius
  */
 public class Rakun extends Script
@@ -37,31 +38,53 @@ public class Rakun extends Script
 	// NPC
 	private static final int RAKUN = 33972;
 	
+	/**
+	 * Private constructor for the {@code Rakun} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Rakun()
 	{
 		addCreatureSeeId(RAKUN);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Rakun} script.<br>
+	 * It checks for a {@code BROADCAST_TEXT} event to send a message.<br>
+	 * The method then calls the parent {@code onEvent} logic.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("BROADCAST_TEXT") && (npc != null))
 		{
 			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THIS_PLACE_SWARMS_WITH_DRAGONS_BY_DAY_AND_UNDEAD_BY_NIGHT));
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen creature is a {@code Player}.<br>
+	 * If it is a player, it starts a quest timer to broadcast text.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		if (creature.isPlayer())
 		{
-			startQuestTimer("BROADCAST_TEXT", 3000, npc, null, true);
+			startScriptTimer("BROADCAST_TEXT", 3000, npc, true);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rakun} class.<br>
+	 * It initializes a new instance of the {@code Rakun} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Rakun();

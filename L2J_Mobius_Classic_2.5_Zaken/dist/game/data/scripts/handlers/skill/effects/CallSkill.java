@@ -30,7 +30,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Call Skill effect implementation.
+ * This class handles the logic for the {@code CallSkill} effect.<br>
+ * It manages how the skill behaves when triggered in the game world.
  * @author NosBit
  */
 public class CallSkill extends AbstractEffect
@@ -39,6 +40,12 @@ public class CallSkill extends AbstractEffect
 	private final int _skillLevelScaleTo;
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code CallSkill} effect.<br>
+	 * This constructor initializes the skill data from a provided set of parameters.<br>
+	 * It sets the skill ID, level, scale, and success chance.
+	 * @param params The {@code StatSet} containing all necessary configuration values.
+	 */
 	public CallSkill(StatSet params)
 	{
 		_skill = new SkillHolder(params.getInt("skillId"), params.getInt("skillLevel", 1), params.getInt("skillSubLevel", 0));
@@ -46,12 +53,26 @@ public class CallSkill extends AbstractEffect
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers an instant skill effect between two creatures.<br>
+	 * This method handles the logic for executing a secondary skill based on specific conditions.<br>
+	 * It checks for success chances and determines the correct skill level to cast.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The primary skill being used.
+	 * @param item The item involved in the interaction.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -66,10 +87,11 @@ public class CallSkill extends AbstractEffect
 			// Mobius: Use 0 to trigger max effector learned skill level.
 			if (_skill.getSkillLevel() == 0)
 			{
-				final int knownLevel = effector.getSkillLevel(_skill.getSkillId());
+				final int skillId = _skill.getSkillId();
+				final int knownLevel = effector.getSkillLevel(skillId);
 				if (knownLevel > 0)
 				{
-					triggerSkill = SkillData.getInstance().getSkill(_skill.getSkillId(), knownLevel, _skill.getSkillSubLevel());
+					triggerSkill = SkillData.getInstance().getSkill(skillId, knownLevel, _skill.getSkillSubLevel());
 				}
 				else
 				{
@@ -84,10 +106,11 @@ public class CallSkill extends AbstractEffect
 		}
 		else
 		{
-			final BuffInfo buffInfo = effected.getEffectList().getBuffInfoBySkillId(_skill.getSkillId());
+			final int skillId = _skill.getSkillId();
+			final BuffInfo buffInfo = effected.getEffectList().getBuffInfoBySkillId(skillId);
 			if (buffInfo != null)
 			{
-				triggerSkill = SkillData.getInstance().getSkill(_skill.getSkillId(), Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
+				triggerSkill = SkillData.getInstance().getSkill(skillId, Math.min(_skillLevelScaleTo, buffInfo.getSkill().getLevel() + 1));
 			}
 			else
 			{

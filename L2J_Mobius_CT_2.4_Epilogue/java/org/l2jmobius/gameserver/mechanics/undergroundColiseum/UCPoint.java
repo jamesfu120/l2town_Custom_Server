@@ -28,18 +28,35 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * Represents a specific location point within the Underground Coliseum.<br>
+ * This class is used to manage spatial data for mechanics related to the coliseum area.
+ */
 public class UCPoint
 {
 	private final Location _loc;
 	private final List<Door> _doors;
 	private final List<Player> _players = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code UCPoint} instance.<br>
+	 * This constructor initializes the point with specific doors and a location.
+	 * @param doors The list of {@code Door} objects associated with this point.
+	 * @param loc The {@code Location} where this point is situated.
+	 */
 	public UCPoint(List<Door> doors, Location loc)
 	{
 		_doors = doors;
 		_loc = loc;
 	}
 	
+	/**
+	 * Moves a {@code Player} to the location of this point.<br>
+	 * Saves the current coordinates into the {@code RESTORE_LOCATION} variable.<br>
+	 * Resets the player if they are currently dead.<br>
+	 * Adds the {@code Player} to the internal list of players.
+	 * @param player The {@code Player} object to teleport.
+	 */
 	public void teleportPlayer(Player player)
 	{
 		if (player == null)
@@ -58,6 +75,11 @@ public class UCPoint
 		_players.add(player);
 	}
 	
+	/**
+	 * Updates the state of all doors associated with this point.<br>
+	 * It iterates through the {@code _doors} list to trigger an action.
+	 * @param open Set to {@code true} to open the doors, or {@code false} to close them.
+	 */
 	public void actionDoors(boolean open)
 	{
 		if (_doors.isEmpty())
@@ -78,16 +100,32 @@ public class UCPoint
 		}
 	}
 	
+	/**
+	 * Retrieves the current location of this point.<br>
+	 * This method returns the {@code Location} object stored in the private field.
+	 * @return The {@code Location} associated with this {@code UCPoint}.
+	 */
 	public Location getLocation()
 	{
 		return _loc;
 	}
 	
+	/**
+	 * Retrieves the list of all players currently at this point.<br>
+	 * This method returns a {@code List} containing {@code Player} objects.
+	 * @return A {@code List} of {@code Player} instances.
+	 */
 	public List<Player> getPlayers()
 	{
 		return _players;
 	}
 	
+	/**
+	 * Checks if a specific {@code Player} is currently inside this point.<br>
+	 * If the player is found, it opens the doors and updates their state.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player was found, otherwise {@code false}.
+	 */
 	public boolean checkPlayer(Player player)
 	{
 		if (_players.contains(player))

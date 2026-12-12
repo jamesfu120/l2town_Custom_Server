@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Orbis Temple Statue AI.
+ * This class handles the artificial intelligence for the statues located in the Orbis Temple.<br>
+ * It defines the behaviors and actions these NPCs perform within their specific area.
  * @author Mobius
  */
 public class OrbisTempleStatues extends Script
@@ -55,6 +56,10 @@ public class OrbisTempleStatues extends Script
 	private static final SkillHolder SPAWN_SKILL = new SkillHolder(14277, 1); // Orbis Spawn
 	private static final SkillHolder DESPAWN_SKILL = new SkillHolder(14278, 1); // Orbis De-spawn
 	
+	/**
+	 * Initializes the script for {@code OrbisTempleStatues}.<br>
+	 * Registers all necessary IDs for attack, move, spawn, and kill events.
+	 */
 	public OrbisTempleStatues()
 	{
 		addAttackId(VICTIM_1, VICTIM_2, VICTIM_3, GUARD_1, GUARD_2, GUARD_3, THROWER_1, THROWER_2, THROWER_3, CURATOR);
@@ -63,6 +68,15 @@ public class OrbisTempleStatues extends Script
 		addKillId(VICTIM_1, VICTIM_2, VICTIM_3, GUARD_1, GUARD_2, GUARD_3, THROWER_1, THROWER_2, THROWER_3, CURATOR, ANCIENT_HERO, CHIEF_CURATOR);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked.<br>
+	 * This method updates the NPC state based on specific IDs.<br>
+	 * It ensures NPCs are not immobilized and sets their correct weapon IDs.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isPet Whether the attack was performed by a pet.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet)
 	{
@@ -97,6 +111,12 @@ public class OrbisTempleStatues extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} finishes moving.<br>
+	 * It checks if the {@code Npc} has no target and an empty right hand.<br>
+	 * If both conditions are met, it ensures the right hand ID is set to {@code 0}.
+	 * @param npc The {@code Npc} instance that finished its movement.
+	 */
 	@Override
 	public void onMoveFinished(Npc npc)
 	{
@@ -106,6 +126,13 @@ public class OrbisTempleStatues extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables random walking for the entity.<br>
+	 * It immobilizes certain NPCs based on their ID.<br>
+	 * It triggers a spawn skill effect if the NPC is a monster.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -122,6 +149,13 @@ public class OrbisTempleStatues extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It triggers a de-spawn skill if the victim was a monster.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the killer used a summon to perform the action.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -131,6 +165,11 @@ public class OrbisTempleStatues extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code OrbisTempleStatues} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new OrbisTempleStatues();

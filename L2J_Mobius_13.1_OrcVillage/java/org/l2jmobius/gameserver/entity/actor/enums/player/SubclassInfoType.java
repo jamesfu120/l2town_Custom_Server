@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of subclass information available for a player.<br>
+ * This enum is used to categorize and identify specific subclass data within the game system.
  * @author malyelfik
  */
 public enum SubclassInfoType

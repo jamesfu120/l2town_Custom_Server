@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Bones Tell The Future (320)
+ */
 public class Q00320_BonesTellTheFuture extends Quest
 {
 	// Item
@@ -52,7 +55,7 @@ public class Q00320_BonesTellTheFuture extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30359-04.htm"))
+		if (event.equals("30359-04.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 10))
 		{
 			st.startQuest();
 		}

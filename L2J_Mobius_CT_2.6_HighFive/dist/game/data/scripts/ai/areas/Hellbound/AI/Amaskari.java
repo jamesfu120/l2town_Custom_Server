@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Manages Amaskari's and minions' chat and some skill usage.
+ * This class manages the dialogue and specific skill behaviors for {@code Amaskari} and its minions.<br>
+ * It handles automated chat sequences and triggers certain skills during interactions.
  * @author GKR
  */
 public class Amaskari extends Script
@@ -64,6 +65,10 @@ public class Amaskari extends Script
 		NpcStringId.EEEK_I_FEEL_SICK_YOW
 	};
 	
+	/**
+	 * Initializes the {@code Amaskari} script.<br>
+	 * Registers the required IDs for attacks, kills, and spawns.
+	 */
 	public Amaskari()
 	{
 		addKillId(AMASKARI, AMASKARI_PRISONER);
@@ -71,8 +76,15 @@ public class Amaskari extends Script
 		addSpawnId(AMASKARI_PRISONER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Amaskari} script.<br>
+	 * It processes logic for stopping toggles and spawning messages.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} instance involved in the timer.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("stop_toggle"))
 		{
@@ -93,12 +105,20 @@ public class Amaskari extends Script
 				npc.broadcastSay(ChatType.NPC_GENERAL, MINIONS_NPCSTRING_ID[3]);
 			}
 			
-			startQuestTimer("onspawn_msg", (getRandom(8) + 1) * 30000, npc, null);
+			startScriptTimer("onspawn_msg", (getRandom(8) + 1) * 30000, npc);
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific dialogue and effects for the boss.<br>
+	 * It also manages reactions for any active minions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the target.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -110,16 +130,27 @@ public class Amaskari extends Script
 				if ((minion != null) && !minion.isDead() && (getRandom(10) == 0))
 				{
 					minion.broadcastSay(ChatType.NPC_GENERAL, MINIONS_NPCSTRING_ID[0]);
-					minion.setCurrentHp(minion.getCurrentHp() - (minion.getCurrentHp() / 5));
+					final double currentHp = minion.getCurrentHp();
+					minion.setCurrentHp(currentHp - (currentHp / 5));
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for prisoners and minions.<br>
+	 * Prisoners trigger specific dialogue and buffs on their masters.<br>
+	 * Minions may speak before being deleted.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == AMASKARI_PRISONER)
+		final int npcId = npc.getId();
+		if (npcId == AMASKARI_PRISONER)
 		{
 			final Monster master = npc.asMonster().getLeader();
 			if ((master != null) && !master.isDead())
@@ -128,7 +159,8 @@ public class Amaskari extends Script
 				final BuffInfo info = master.getEffectList().getBuffInfoBySkillId(BUFF_ID);
 				if ((info != null) && (info.getSkill().getAbnormalLevel() == 3) && master.isInvul())
 				{
-					master.setCurrentHp(master.getCurrentHp() + (master.getCurrentHp() / 5));
+					final double currentHp = master.getCurrentHp();
+					master.setCurrentHp(currentHp + (currentHp / 5));
 				}
 				else
 				{
@@ -147,12 +179,12 @@ public class Amaskari extends Script
 						master.broadcastSay(ChatType.NPC_GENERAL, AMASKARI_NPCSTRING_ID[3]);
 						// master.doCast(INVINCIBILITY.getSkill())
 						master.setInvul(true);
-						startQuestTimer("stop_toggle", 10000, master, null);
+						startScriptTimer("stop_toggle", 10000, master);
 					}
 				}
 			}
 		}
-		else if (npc.getId() == AMASKARI)
+		else if (npcId == AMASKARI)
 		{
 			for (Monster minion : npc.asMonster().getMinionList().getSpawnedMinions())
 			{
@@ -170,9 +202,15 @@ public class Amaskari extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It starts a quest timer for the specific NPC.<br>
+	 * The timer duration is randomized between 3 and 12 seconds.
+	 * @param npc The {@code Npc} instance that just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("onspawn_msg", (getRandom(3) + 1) * 30000, npc, null);
+		startScriptTimer("onspawn_msg", (getRandom(3) + 1) * 30000, npc);
 	}
 }

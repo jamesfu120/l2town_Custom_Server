@@ -28,6 +28,7 @@ import org.l2jmobius.gameserver.data.enums.CharacterStyleCategoryType;
 import org.l2jmobius.gameserver.data.holders.CharacterStyleDataHolder;
 import org.l2jmobius.gameserver.data.xml.CharacterStylesData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CharacterStyles;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -40,6 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacter
 import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacterStyleRegister;
 
 /**
+ * Handles the client request to register a new character style.<br>
+ * This packet processes the registration of styles and updates the player's inventory accordingly.
  * @author Brado, Galagard
  */
 public class ExRequestCharacterStyleRegister extends ClientPacket
@@ -122,7 +125,8 @@ public class ExRequestCharacterStyleRegister extends ClientPacket
 		player.sendInventoryUpdate(iu);
 		
 		// 6. Unlock style (Update DB/Variables).
-		player.modifyCharacterStyle(category, _styleId, false, true);
+		final CharacterStyles characterStyles = player.getCharacterStyles();
+		characterStyles.modify(category, _styleId, false, true);
 		
 		// 7. Send success confirmation (This closes the purchase dialog).
 		player.sendPacket(ExCharacterStyleRegister.success(_styleId));
@@ -130,12 +134,12 @@ public class ExRequestCharacterStyleRegister extends ClientPacket
 		final Map<Integer, Integer> activeMap = new HashMap<>();
 		if (category == CharacterStyleCategoryType.APPEARANCE_WEAPON)
 		{
-			activeMap.put(0, player.getActiveCharacterStyleId(category, 0));
-			activeMap.put(1, player.getActiveCharacterStyleId(category, 1));
+			activeMap.put(0, characterStyles.getActiveId(category, 0));
+			activeMap.put(1, characterStyles.getActiveId(category, 1));
 		}
 		else
 		{
-			activeMap.put(0, player.getActiveCharacterStyleId(category));
+			activeMap.put(0, characterStyles.getActiveId(category));
 		}
 		
 		final List<Integer> availableStyles = player.getVariables().getIntegerList(PlayerVariables.AVAILABLE_CHARACTER_STYLES + category);

@@ -23,7 +23,6 @@ package quests.Q10422_AssassinationOfTheVarkaSilenosChief;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -32,33 +31,35 @@ import quests.Q10421_AssassinationOfTheVarkaSilenosCommander.Q10421_Assassinatio
 
 /**
  * Assassination of the Varka Silenos Chief (10422)
- * @author Stayway
+ * @author Stayway, Trevor The Third
  */
 public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 {
 	// NPCs
 	private static final int HANSEN = 33853;
-	private static final int CHIEF_HORUS = 27503;
+	private static final int VARKAS_CHIEF_HORUS = 27503;
 	private static final int KAMPF = 27516;
 	
 	// Items
-	private static final int EAS = 26353; // Scroll: Enchant Armor (S-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 80;
+	
+	// Rewards
+	private static final int EXP_REWARD = 7665840;
+	private static final int SP_REWARD = 1839;
+	private static final int GUILD_COINS_REWARD = 30;
 	
 	public Q10422_AssassinationOfTheVarkaSilenosChief()
 	{
 		super(10422);
 		addStartNpc(HANSEN);
 		addTalkId(HANSEN);
-		addKillId(CHIEF_HORUS);
-		addSpawnId(KAMPF);
-		addCondNotRace(Race.ERTHEIA, "33853-08.html");
+		addKillId(VARKAS_CHIEF_HORUS, KAMPF);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33853-09.htm");
 		addCondInCategory(CategoryType.FIGHTER_GROUP, "33853-09.htm");
-		addCondMinLevel(MIN_LEVEL, "33853-09.htm");
-		addCondMaxLevel(MAX_LEVEL, "33853-09.htm");
 		addCondCompletedQuest(Q10421_AssassinationOfTheVarkaSilenosCommander.class.getSimpleName(), "33853-09.htm");
 	}
 	
@@ -82,30 +83,23 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 			}
 			case "33853-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
-			case "reward_9546":
-			case "reward_9547":
-			case "reward_9548":
-			case "reward_9549":
-			case "reward_9550":
-			case "reward_9551":
+			case "33853-07.html":
 			{
 				if (qs.isCond(2))
 				{
-					final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
 					qs.exitQuest(false, true);
-					giveItems(player, stoneId, 15);
-					giveItems(player, EAS, 2);
-					giveStoryQuestReward(player, 30);
-					if ((player.getLevel() >= MIN_LEVEL) && (player.getLevel() <= MAX_LEVEL))
-					{
-						addExpAndSp(player, 7_665_840, 1839);
-					}
-					
-					htmltext = "33853-07.html";
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					htmltext = event;
 				}
 				break;
 			}
@@ -119,22 +113,22 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		if (npc.getId() == HANSEN)
+		switch (qs.getState())
 		{
-			if (qs.getState() == State.CREATED)
+			case State.CREATED:
 			{
 				htmltext = "33853-01.htm";
+				break;
 			}
-			else if (qs.getState() == State.STARTED)
+			case State.STARTED:
 			{
-				if (qs.isCond(1))
-				{
-					htmltext = "33853-05.html";
-				}
-				else if (qs.isCond(2))
-				{
-					htmltext = "33853-06.html";
-				}
+				htmltext = qs.isCond(1) ? "33853-05.html" : "33853-06.html";
+				break;
+			}
+			case State.COMPLETED:
+			{
+				htmltext = getAlreadyCompletedMsg(player);
+				break;
 			}
 		}
 		
@@ -147,12 +141,14 @@ public class Q10422_AssassinationOfTheVarkaSilenosChief extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isCond(1))
 		{
-			qs.setCond(2, true);
-		}
-		
-		if ((qs != null) && qs.isCond(2))
-		{
-			addSpawn(KAMPF, 105626, -43053, -1721, 0, true, 60000);
+			if (npc.getId() == VARKAS_CHIEF_HORUS)
+			{
+				addSpawn(KAMPF, npc, false, 60000);
+			}
+			else
+			{
+				qs.setCond(2, true);
+			}
 		}
 	}
 }

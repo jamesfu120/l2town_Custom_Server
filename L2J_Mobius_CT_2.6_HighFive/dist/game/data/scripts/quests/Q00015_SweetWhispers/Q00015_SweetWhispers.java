@@ -27,9 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Sweet Whisper (15)<br>
- * Original jython script by disKret.
- * @author nonom
+ * Sweet Whispers (15)
+ * @author nonom, Mobius
  */
 public class Q00015_SweetWhispers extends Quest
 {
@@ -37,6 +36,8 @@ public class Q00015_SweetWhispers extends Quest
 	private static final int VLADIMIR = 31302;
 	private static final int HIERARCH = 31517;
 	private static final int M_NECROMANCER = 31518;
+	// Misc
+	private static final int MIN_LEVEL = 60;
 	
 	public Q00015_SweetWhispers()
 	{
@@ -48,40 +49,52 @@ public class Q00015_SweetWhispers extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
 		switch (event)
 		{
 			case "31302-01.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "31518-01.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					qs.setCond(2);
+					return null;
 				}
+				
+				qs.setCond(2);
 				break;
 			}
 			case "31517-01.html":
 			{
-				if (qs.isCond(2))
+				if (!qs.isCond(2))
 				{
-					addExpAndSp(player, 350531, 28204);
-					qs.exitQuest(false, true);
+					return null;
 				}
+				
+				addExpAndSp(player, 350531, 28204);
+				qs.exitQuest(false, true);
 				break;
+			}
+			default:
+			{
+				return null;
 			}
 		}
 		
-		return htmltext;
+		return event;
 	}
 	
 	@Override
@@ -89,7 +102,6 @@ public class Q00015_SweetWhispers extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		final int npcId = npc.getId();
 		
 		switch (qs.getState())
 		{
@@ -100,15 +112,15 @@ public class Q00015_SweetWhispers extends Quest
 			}
 			case State.CREATED:
 			{
-				if (npcId == VLADIMIR)
+				if (npc.getId() == VLADIMIR)
 				{
-					htmltext = (player.getLevel() >= 60) ? "31302-00.htm" : "31302-00a.html";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "31302-00.htm" : "31302-00a.html";
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (npcId)
+				switch (npc.getId())
 				{
 					case VLADIMIR:
 					{

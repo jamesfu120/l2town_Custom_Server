@@ -270,6 +270,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="33776" min="10000" max="10000" chance="100" /> <!-- C-grade Soulshot - Event -->
 			<item id="33777" min="10000" max="10000" chance="100" /> <!-- B-grade Soulshot - Event -->
@@ -287,6 +288,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="33790" min="10000" max="10000" chance="100" /> <!-- Blessed C-grade Spiritshot - Event -->
 			<item id="33791" min="10000" max="10000" chance="100" /> <!-- Blessed B-grade Spiritshot - Event -->
@@ -306,6 +308,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="16" max="16" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -321,6 +324,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="17" max="17" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -336,6 +340,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="18" max="18" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -351,6 +356,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="19" max="19" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -366,6 +372,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="20" max="20" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -381,6 +388,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36094" min="21" max="21" chance="100" /> <!-- Vitality Replenishing Star Candy -->
 		</capsuled_items>
@@ -1482,6 +1490,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45866" name="Golden Festival Coin" additionalName="Event" type="EtcItem">
 		<!-- Can be obtained with a small chance from Kableon's game during the Talkity Talk Troupe Festival. -->
@@ -1490,6 +1499,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45867" name="Scroll: Summon Kableon" additionalName="Event" type="EtcItem">
 		<!-- Summons Kableon and grants a reward. You can obtain up to 6 Swift Attack Cookies depending on the amount of received stars. Can be used only in peaceful zones. -->
@@ -1502,6 +1512,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18359" level="1" /> <!-- Summon Kableon -->
 		</skills>
@@ -1512,6 +1523,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45869" name="Premium Lucky Tarot Card" additionalName="Event" type="EtcItem">
 		<!-- An item for playing the premium Lucky Game. If you want to play, talk to Foreteller Gibbs. -->
@@ -1519,6 +1531,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45870" name="Spellbook: Favor of the Exalted" additionalName="Lv. 2" type="EtcItem">
 		<!-- Required for learning Favor of the Exalted Lv. 2. Only for the main class. -->
@@ -1531,6 +1544,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LEATHER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<and>
 				<player subclass="false" />
@@ -1585,6 +1599,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17160" level="1" /> <!-- Summon Friend -->
 		</skills>
@@ -1600,6 +1615,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45492" min="1" max="1" chance="100" /> <!-- Common Fishing Rod - 30-day -->
 		</capsuled_items>
@@ -1615,6 +1631,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38154" min="30" max="30" chance="100" /> <!-- Fishing Shot -->
 		</capsuled_items>
@@ -1630,6 +1647,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45495" min="30" max="30" chance="100" /> <!-- Common Bait -->
 		</capsuled_items>
@@ -1645,6 +1663,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45646" min="1" max="1" chance="100" /> <!-- Mysterious Egg - Event -->
 			<item id="37313" min="1" max="1" chance="100" /> <!-- Toma's Support Pack -->

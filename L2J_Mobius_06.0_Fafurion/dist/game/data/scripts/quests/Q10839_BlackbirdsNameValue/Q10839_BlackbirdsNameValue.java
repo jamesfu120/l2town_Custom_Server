@@ -35,7 +35,7 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 /**
  * Blackbird's Name Value (10839)
  * @URL https://l2wiki.com/Blackbird%27s_Name_Value
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10839_BlackbirdsNameValue extends Quest
 {
@@ -87,12 +87,22 @@ public class Q10839_BlackbirdsNameValue extends Quest
 			}
 			case "34065-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34065-09.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, BLACKBIRD_REPORT_LAFFIAN, 1);
 				addExpAndSp(player, 12103836150L, 2904900);
 				qs.exitQuest(false, true);

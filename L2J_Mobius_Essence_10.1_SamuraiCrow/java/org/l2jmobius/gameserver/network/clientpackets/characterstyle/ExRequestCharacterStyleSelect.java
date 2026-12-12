@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.characterstyle.ExCharacterStyleSelect;
 
 /**
+ * Handles a request from the client to select a specific character style.<br>
+ * This packet allows players to choose and apply styles from the available categories.
  * @author Brado
  */
 public class ExRequestCharacterStyleSelect extends ClientPacket
@@ -63,13 +65,15 @@ public class ExRequestCharacterStyleSelect extends ClientPacket
 			final ItemHolder applyCostHolder = CharacterStylesData.getInstance().getSwapCostItemByCategory(category);
 			if (applyCostHolder != null)
 			{
-				if (player.getInventory().getInventoryItemCount(applyCostHolder.getId(), -1) < applyCostHolder.getCount())
+				final long costCount = applyCostHolder.getCount();
+				final int applyCostHolderId = applyCostHolder.getId();
+				if (player.getInventory().getInventoryItemCount(applyCostHolderId, -1) < costCount)
 				{
 					player.sendPacket(new SystemMessage(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_REQUIRED_ITEMS));
 					return;
 				}
 				
-				if (player.getInventory().destroyItemByItemId(ItemProcessType.DESTROY, applyCostHolder.getId(), applyCostHolder.getCount(), player, null) == null)
+				if (player.getInventory().destroyItemByItemId(ItemProcessType.DESTROY, applyCostHolderId, costCount, player, null) == null)
 				{
 					player.sendPacket(new SystemMessage(SystemMessageId.YOU_DO_NOT_HAVE_ENOUGH_REQUIRED_ITEMS));
 					return;
@@ -77,7 +81,7 @@ public class ExRequestCharacterStyleSelect extends ClientPacket
 			}
 		}
 		
-		player.setActiveCharacterStyle(category, _styleId);
+		player.getCharacterStyles().setActive(category, _styleId);
 		player.sendPacket(ExCharacterStyleSelect.STATIC_PACKET);
 		
 		if (category == CharacterStyleCategoryType.APPEARANCE_ARMOR)

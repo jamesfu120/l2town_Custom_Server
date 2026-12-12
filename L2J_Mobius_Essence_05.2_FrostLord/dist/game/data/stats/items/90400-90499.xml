@@ -10,6 +10,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90357" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -22,6 +23,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90402" name="+6 Fire Dragon Pendant" additionalName="15-day" type="Armor">
 		<!-- Available for 15 d. M. Def. +16, acquired XP/ SP +10%, P./ M. Atk. +20. -->
@@ -50,6 +52,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90404" min="1" max="1" chance="100" /> <!-- My Teleport Book - Sealed -->
 			<item id="90405" min="10" max="10" chance="100" /> <!-- My Teleport Scroll - Sealed -->
@@ -80,6 +83,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90406" name="Melodys Fish Stew Pouch" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain the following. -->
@@ -93,6 +97,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90407" min="1" max="1" chance="100" /> <!-- Chef's Fish Stew - Victory - Sealed -->
 			<item id="90408" min="1" max="1" chance="100" /> <!-- Chef's Fish Stew - Fire - Sealed -->
@@ -186,6 +191,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49500" min="3" max="3" chance="100" /> <!-- Blessed Scroll of Escape -->
 			<item id="49542" min="1" max="1" chance="100" /> <!-- Improved Scroll of Resurrection - Sealed -->
@@ -204,6 +210,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49416" min="2" max="2" chance="100" /> <!-- Blade Spirit (Time-limited) - Sealed -->
 			<item id="94209" min="1" max="1" chance="100" /> <!-- Life Stone Lv. 1 - Weapon - Sealed -->
@@ -222,6 +229,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49086" min="2" max="2" chance="100" /> <!-- Rice Cake of Fighting Spirit - Sealed -->
 			<item id="35669" min="1" max="1" chance="100" /> <!-- Angel Cat's Blessing - 30-day -->
@@ -240,6 +248,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49488" min="30" max="30" chance="100" /> <!-- Hero's Top-grade HP Replenishing Potion - Sealed -->
 			<item id="90415" min="30" max="30" chance="100" /> <!-- Hero's MP Recovery Potion - Sealed -->
@@ -278,6 +287,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49495" min="1" max="1" chance="100" /> <!-- Hero's Dual Swords - 15-day -->
 			<item id="49507" min="1" max="1" chance="100" /> <!-- Fishing Rod Pack - 10-day -->
@@ -299,6 +309,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90139" min="2160" max="2160" chance="100" /> <!-- Silver Bait - Sealed -->
 			<item id="49585" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Tears - 7-day -->
@@ -316,6 +327,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39259" level="1" /> <!-- Savior's Experience Box -->
 		</skills>
@@ -685,6 +697,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39047" level="2" /> <!-- Fish Stew - Might -->
+		</skills>
 	</item>
 	<item id="90439" name="Fish Stew - Might Lv. 3" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Atk. +15%. Duration: 20 min. -->
@@ -694,6 +710,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39047" level="3" /> <!-- Fish Stew - Might -->
+		</skills>
 	</item>
 	<item id="90440" name="Fish Stew - Shield Lv. 2" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. +12%. Duration: 20 min. -->
@@ -703,6 +723,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39048" level="2" /> <!-- Fish Stew - Shield -->
+		</skills>
 	</item>
 	<item id="90441" name="Fish Stew - Shield Lv. 3" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. +15%. Duration: 20 min. -->
@@ -712,6 +736,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39048" level="3" /> <!-- Fish Stew - Shield -->
+		</skills>
 	</item>
 	<item id="90442" name="Fish Stew - Empower Lv. 2" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. M. Atk. +65%. Duration: 20 min. -->
@@ -721,6 +749,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39051" level="2" /> <!-- Fish Stew - Empower -->
+		</skills>
 	</item>
 	<item id="90443" name="Fish Stew - Empower Lv. 3" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. M. Atk. +75%. Duration: 20 min. -->
@@ -730,6 +762,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39051" level="3" /> <!-- Fish Stew - Empower -->
+		</skills>
 	</item>
 	<item id="90444" name="Fish Stew - Magic Barrier Lv. 2" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. M. Def. +30%. Duration: 20 min. -->
@@ -739,6 +775,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39049" level="2" /> <!-- Fish Stew - Magic Barrier -->
+		</skills>
 	</item>
 	<item id="90445" name="Fish Stew - Vampiric Rage Lv. 2" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. A chance to absorb 7% of the inflicted damage as HP. Duration: 20 min. -->
@@ -748,6 +788,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39050" level="2" /> <!-- Fish Stew - Vampiric Rage -->
+		</skills>
 	</item>
 	<item id="90446" name="Fish Stew - Vampiric Rage Lv. 3" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. A chance to absorb 8% of the inflicted damage as HP. Duration: 20 min. -->
@@ -757,6 +801,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39050" level="3" /> <!-- Fish Stew - Vampiric Rage -->
+		</skills>
 	</item>
 	<item id="90447" name="Fish Stew - Greater Might Lv. 1" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Atk. +4%. Duration: 20 min. -->
@@ -766,6 +814,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39261" level="1" /> <!-- Fish Stew - Greater Might -->
+		</skills>
 	</item>
 	<item id="90448" name="Fish Stew - Greater Shield Lv. 1" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. +5%. Duration: 20 min. -->
@@ -775,6 +828,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39262" level="1" /> <!-- Fish Stew - Greater Shield -->
+		</skills>
 	</item>
 	<item id="90449" name="Fish Stew - Wild Magic Lv. 1" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. M. Critical Rate +10%. Duration: 20 min. -->
@@ -784,6 +842,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39263" level="1" /> <!-- Fish Stew - Wild Magic -->
+		</skills>
 	</item>
 	<item id="90450" name="Fish Stew - Berserker Spirit Lv. 1" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. -5%. M. Def. -10%. P. Evasion -2. P. Atk. +5%. M. Atk. +10%. Atk. Spd. +5%. Casting Spd. +5%. Speed +5. Duration: 20 min. -->
@@ -793,6 +856,11 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39264" level="1" /> <!-- Fish Stew - Berserker Spirit -->
+		</skills>
 	</item>
 	<item id="90451" name="Fish Stew - Berserker Spirit Lv. 2" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. P. Def. -8%. M. Def. -16%. P. Evasion -4. P. Atk. +8%. M. Atk. +16%. Atk. Spd. +8%. Casting Spd. +8%. Speed +8. Duration: 20 min. -->
@@ -802,6 +870,11 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39264" level="2" /> <!-- Fish Stew - Berserker Spirit -->
+		</skills>
 	</item>
 	<item id="90452" name="Fish Stew - Decrease Weight Lv. 1" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Overweight limit +3000. Duration: 20 min. -->
@@ -811,6 +884,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39265" level="1" /> <!-- Fish Stew - Decrease Weight -->
+		</skills>
 	</item>
 	<item id="90453" name="Fish Stew - Decrease Weight Lv. 2" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Overweight limit +6000. Duration: 20 min. -->
@@ -820,6 +898,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39265" level="2" /> <!-- Fish Stew - Decrease Weight -->
+		</skills>
 	</item>
 	<item id="90454" name="Fish Stew - Decrease Weight Lv. 3" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Overweight limit +9000. Duration: 20 min. -->
@@ -829,6 +912,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39265" level="3" /> <!-- Fish Stew - Decrease Weight -->
+		</skills>
 	</item>
 	<item id="90455" name="Avadon Circlet (Heavy)" type="Armor">
 		<set name="icon" val="icon.armor_leather_helmet_i00" />
@@ -1239,6 +1327,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90353" min="1" max="1" chance="12.5" /> <!-- Vital Stone Lv. 1 - Sealed -->
 			<item id="90343" min="1" max="1" chance="12.5" /> <!-- Pearl Lv. 1 - Sealed -->
@@ -1257,6 +1346,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90481" name="Stone: Save C-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for C-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is reset to 0. -->
@@ -1265,6 +1355,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90482" name="Stone: Save B-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for B-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is reset to 0. -->
@@ -1273,6 +1364,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90483" name="Stone: Save A-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for A-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is reset to 0. -->
@@ -1281,6 +1373,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90484" name="Stone: Enchant A-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for D-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is decreased by 1. -->
@@ -1289,6 +1382,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90485" name="Stone: Enchant B-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for C-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is decreased by 1. -->
@@ -1297,6 +1391,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90486" name="Stone: Enchant C-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for B-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is decreased by 1. -->
@@ -1305,6 +1400,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90487" name="Stone: Enchant D-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for A-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). In case of failure, the item is not crystallized but its enchant value is decreased by 1. -->
@@ -1313,6 +1409,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90488" name="Stone: Protect A-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for D-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -1321,6 +1418,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90489" name="Stone: Protect B-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for C-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -1329,6 +1427,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90490" name="Stone: Protect C-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for B-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -1337,6 +1436,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90491" name="Stone: Protect D-grade Armor" type="EtcItem">
 		<!-- Enchant success rate +10% for A-grade armor when using a basic scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -1345,6 +1445,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90492" name="Giant's A-grade Enchant Stone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Enchant success rate +10% for A-grade armor when using an improved scroll. Only for items enchanted from +3 to +8 (from +4 to +8 for one-piece armor). -->
@@ -1353,6 +1454,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90493" name="Blessed A-grade Enchant Stone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. The enchant success rate +10% for A-grade armor with a protecting scroll. Only for items enchanted between +3 and +8 (between +4 and +8 for one-piece armor). -->
@@ -1361,6 +1463,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90494" name="Eva's Scroll: Enchant Hair Accessory" type="EtcItem">
 		<!-- M. Def. +2. Starting from +5, an additional effect is activated and HP/ MP/ CP are increased. Can be safely enchanted up to +3. -->
@@ -1423,6 +1526,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39268" level="1" /> <!-- Mysterious Jewelry Box -->
 		</skills>

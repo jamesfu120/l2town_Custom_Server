@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
+ * Handles the admin command to display detailed server information.<br>
+ * It provides statistics such as memory usage, thread counts, and active player data.<br>
+ * This class uses {@code ManagementFactory} to gather system metrics.
  * @author St3eT
  */
 public class AdminServerInfo implements IAdminCommandHandler
@@ -53,6 +56,13 @@ public class AdminServerInfo implements IAdminCommandHandler
 		"admin_serverinfo"
 	};
 	
+	/**
+	 * Processes the admin command to display server information.<br>
+	 * It sends a formatted HTML message containing system stats to the player.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -80,9 +90,9 @@ public class AdminServerInfo implements IAdminCommandHandler
 			html.replace("%offlineTrade%", getPlayersCount("OFF_TRADE"));
 			html.replace("%onlineGM%", getPlayersCount("GM"));
 			html.replace("%onlineReal%", getPlayersCount("ALL_REAL"));
-			html.replace("%usedMem%", (MEMORY_MX_BEAN.getHeapMemoryUsage().getUsed() / 0x100000) + " Mb");
+			html.replace("%usedMem%", (heapMemoryUsage.getUsed() / 0x100000) + " Mb");
 			html.replace("%freeMem%", (freeMemory / 0x100000) + " Mb");
-			html.replace("%totalMem%", (MEMORY_MX_BEAN.getHeapMemoryUsage().getMax() / 0x100000) + " Mb");
+			html.replace("%totalMem%", (heapMemoryUsage.getMax() / 0x100000) + " Mb");
 			html.replace("%live%", threadCount);
 			html.replace("%nondaemon%", nonDaemonCount);
 			html.replace("%daemon%", daemonCount);
@@ -101,6 +111,11 @@ public class AdminServerInfo implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Calculates how long the server has been running.<br>
+	 * It converts the elapsed time into a readable format.
+	 * @return A {@code String} representing the days, hours, and minutes of uptime.
+	 */
 	private String getServerUpTime()
 	{
 		long time = System.currentTimeMillis() - GameServer.getStartTime();
@@ -112,6 +127,12 @@ public class AdminServerInfo implements IAdminCommandHandler
 		return days + " Days, " + hours + " Hours, " + TimeUnit.MILLISECONDS.toMinutes(time) + " Minutes";
 	}
 	
+	/**
+	 * Retrieves the number of players based on a specific category.<br>
+	 * The count depends on the value provided in the {@code type} parameter.
+	 * @param type The category to filter by, such as "ALL", "OFF_TRADE", "GM", or "ALL_REAL".
+	 * @return The total number of players matching the specified type.
+	 */
 	private int getPlayersCount(String type)
 	{
 		switch (type)
@@ -166,6 +187,11 @@ public class AdminServerInfo implements IAdminCommandHandler
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

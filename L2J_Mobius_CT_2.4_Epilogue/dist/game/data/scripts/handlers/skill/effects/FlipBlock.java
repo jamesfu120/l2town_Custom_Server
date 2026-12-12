@@ -24,31 +24,50 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ArenaParticipantsHolder;
 import org.l2jmobius.gameserver.entity.actor.instance.Block;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.HandysBlockCheckerManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Flip Block effect implementation.
+ * Handles the logic for the {@code FlipBlock} skill effect.<br>
+ * This class manages how blocks are flipped or manipulated in the game world.
  * @author Mobius
  */
 public class FlipBlock extends AbstractEffect
 {
-	public FlipBlock(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code FlipBlock} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public FlipBlock(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if a {@code Player} and a {@code Block} are involved.<br>
+	 * It updates the block color based on the player's team in an arena.
+	 * @param effector The creature that triggered the skill.
+	 * @param effected The creature or object receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		final Block block = effected instanceof Block ? (Block) effected : null;
 		final Player player = effector.isPlayer() ? effector.asPlayer() : null;

@@ -20,6 +20,8 @@
  */
 package quests.Q00640_TheZeroHour;
 
+import java.util.List;
+
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -29,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00109_InSearchOfTheNest.Q00109_InSearchOfTheNest;
 
+/**
+ * The Zero Hour (640)
+ */
 public class Q00640_TheZeroHour extends Quest
 {
 	// NPC
@@ -36,6 +41,7 @@ public class Q00640_TheZeroHour extends Quest
 	
 	// Item
 	private static final int FANG_OF_STAKATO = 8085;
+	private static final int DROP_CHANCE = 40;
 	private static final int[][] REWARDS =
 	{
 		// @formatter:off
@@ -72,7 +78,7 @@ public class Q00640_TheZeroHour extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31554-02.htm"))
+		if (event.equals("31554-02.htm") && st.isCreated())
 		{
 			st.startQuest();
 		}
@@ -83,7 +89,7 @@ public class Q00640_TheZeroHour extends Quest
 				htmltext = "31554-06.htm";
 			}
 		}
-		else if (event.equals("31554-08.htm"))
+		else if (event.equals("31554-08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -139,10 +145,14 @@ public class Q00640_TheZeroHour extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
-		if (qs != null)
+		// Every party member on the quest near the monster rolls for a Fang of Stakato.
+		for (Player member : killer.isInParty() ? killer.getParty().getMembers() : List.of(killer))
 		{
-			giveItemRandomly(qs.getPlayer(), npc, FANG_OF_STAKATO, 1, 0, 1, true);
+			final QuestState qs = member.getQuestState(getName());
+			if ((qs != null) && qs.isCond(1) && member.isInsideRadius3D(npc, 1500) && (getRandom(100) < DROP_CHANCE))
+			{
+				giveItemRandomly(member, npc, FANG_OF_STAKATO, 1, 0, 1, true);
+			}
 		}
 	}
 }

@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
- * This class handles following admin commands: - delete = deletes target
- * @version $Revision: 1.2.2.1.2.4 $ $Date: 2005/04/11 10:05:56 $
+ * This class handles specific administrative commands for interacting with game elements.<br>
+ * It includes the {@code delete} command to remove a target from the world.
  */
 public class AdminElement implements IAdminCommandHandler
 {
@@ -46,6 +46,14 @@ public class AdminElement implements IAdminCommandHandler
 		"admin_setls"
 	};
 	
+	/**
+	 * Processes admin commands to set specific attributes on equipment slots.<br>
+	 * This method parses the command string to identify the target slot and values.<br>
+	 * It validates the input before calling {@code setElement}.
+	 * @param command The full command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -104,12 +112,27 @@ public class AdminElement implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Updates the elemental attribute of a target player's equipped armor.<br>
+	 * It identifies the correct item based on the provided slot type.<br>
+	 * The method handles unequipping, modifying, and re-equipping the item.<br>
+	 * It also sends system messages to both the admin and the affected player.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param type The elemental type identifier.
+	 * @param value The new numerical value for the element.
+	 * @param armorType The slot index of the armor being modified.
+	 */
 	private void setElement(Player activeChar, byte type, int value, int armorType)
 	{
 		// get the target
@@ -181,10 +204,11 @@ public class AdminElement implements IAdminCommandHandler
 			player.sendInventoryUpdate(iu);
 			
 			// informations
-			activeChar.sendSysMessage("Changed elemental power of " + player.getName() + "'s " + itemInstance.getTemplate().getName() + " from " + old + " to " + current + ".");
+			final String templateName = itemInstance.getTemplate().getName();
+			activeChar.sendSysMessage("Changed elemental power of " + player.getName() + "'s " + templateName + " from " + old + " to " + current + ".");
 			if (player != activeChar)
 			{
-				player.sendMessage(activeChar.getName() + " has changed the elemental power of your " + itemInstance.getTemplate().getName() + " from " + old + " to " + current + ".");
+				player.sendMessage(activeChar.getName() + " has changed the elemental power of your " + templateName + " from " + old + " to " + current + ".");
 			}
 		}
 	}

@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to attempt an enchanted artifact process.<br>
+ * This packet is sent when a player tries to use an item for enchantment.<br>
+ * It triggers the server-side logic to determine the success or failure of the operation.
  * @author Bonux
  */
 public class RequestExTryEnchantArtifact extends ClientPacket

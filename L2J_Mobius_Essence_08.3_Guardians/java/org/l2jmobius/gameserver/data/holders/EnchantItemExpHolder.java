@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.data.holders;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class acts as a data holder for enchantment experience values.<br>
+ * It stores the progress required to level up enchantments on items.
  * @author Serenitty
  */
 public class EnchantItemExpHolder
@@ -31,6 +33,12 @@ public class EnchantItemExpHolder
 	private final int _exp;
 	private final int _starLevel;
 	
+	/**
+	 * Creates a new {@code EnchantItemExpHolder} instance.<br>
+	 * This constructor initializes the holder using values from a {@code StatSet}.<br>
+	 * It sets default values if specific keys are missing.
+	 * @param set The {@code StatSet} containing the item data.
+	 */
 	public EnchantItemExpHolder(StatSet set)
 	{
 		_id = set.getInt("id", 1);
@@ -38,16 +46,31 @@ public class EnchantItemExpHolder
 		_starLevel = set.getInt("starLevel", 1);
 	}
 	
+	/**
+	 * Retrieves the current star level of the enchantment.<br>
+	 * This value represents the progression tier of the item.
+	 * @return The integer value of the {@code _starLevel}.
+	 */
 	public int getStarLevel()
 	{
 		return _starLevel;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this enchantment item.<br>
+	 * This value is used to identify the specific record in the database.
+	 * @return The {@code int} ID of the enchantment item.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the experience value of the enchantment.<br>
+	 * This method returns the current {@code exp} stored in this holder.
+	 * @return The experience value as an {@code int}.
+	 */
 	public int getExp()
 	{
 		return _exp;

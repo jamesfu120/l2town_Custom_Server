@@ -147,7 +147,7 @@ import quests.Q00419_GetAPet.Q00419_GetAPet;
 import quests.Q00420_LittleWing.Q00420_LittleWing;
 import quests.Q00501_ProofOfClanAlliance.Q00501_ProofOfClanAlliance;
 import quests.Q00503_PursuitOfClanAmbition.Q00503_PursuitOfClanAmbition;
-import quests.Q00999_T0Tutorial.Q00999_T0Tutorial;
+import quests.Q00999_Tutorial.Q00999_Tutorial;
 
 /**
  * @author NosBit, Mobius
@@ -283,7 +283,7 @@ public class QuestMasterHandler
 		Q00420_LittleWing.class,
 		Q00501_ProofOfClanAlliance.class,
 		Q00503_PursuitOfClanAmbition.class,
-		Q00999_T0Tutorial.class
+		Q00999_Tutorial.class
 	};
 	
 	public static void main(String[] args)

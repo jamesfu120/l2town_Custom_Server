@@ -26,10 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to update the talent set of an {@code ElementalSpirit}.<br>
+ * It synchronizes the selected talents between the server and the client.
  * @author JoeAlisson
  */
 public class ElementalSpiritSetTalent extends UpdateElementalSpiritPacket
 {
+	/**
+	 * This constructor creates a new {@code ElementalSpiritSetTalent} packet.<br>
+	 * It initializes the data for updating an elemental spirit talent.
+	 * @param player The {@code Player} who is receiving the update.
+	 * @param type The specific type of the talent being updated.
+	 * @param result The success or failure status of the action.
+	 */
 	public ElementalSpiritSetTalent(Player player, byte type, boolean result)
 	{
 		super(player, type, result);

@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the AI behavior for runner orcs within the Orc Fortress.<br>
+ * This script manages how these specific creatures interact with players and other entities.
  * @author Serenitty
  */
 public class RunnersOrcs extends Script
@@ -45,7 +47,6 @@ public class RunnersOrcs extends Script
 		ORC_GUARDS.add(22179);
 		ORC_GUARDS.add(22180);
 		ORC_GUARDS.add(22181);
-		
 	}
 	private static final Set<Integer> ORC_GUARDS_ALL = new HashSet<>();
 	static
@@ -68,16 +69,25 @@ public class RunnersOrcs extends Script
 		ORC_GUARDS_ALL.add(22179);
 		ORC_GUARDS_ALL.add(22180);
 		ORC_GUARDS_ALL.add(22181);
-		
 	}
 	private static final int ORC_FORTRESS_FLAG = 18397;
 	
+	/**
+	 * Initializes the {@code RunnersOrcs} script.<br>
+	 * This constructor registers all required NPC IDs for creature detection.
+	 */
 	public RunnersOrcs()
 	{
 		addSpawnId(ORC_GUARDS);
 		addCreatureSeeId(ORC_GUARDS_ALL);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It searches for visible objects with the {@code ORC_FORTRESS_FLAG} ID.<br>
+	 * If found, it makes the {@code Npc} run toward that object and attack it.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -92,6 +102,14 @@ public class RunnersOrcs extends Script
 		});
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the seen creature is a {@code Player}.<br>
+	 * If true, it makes all nearby players visible to the {@code Npc}.<br>
+	 * The {@code Npc} then starts running and targets those players.
+	 * @param npc The {@code Npc} that spotted the target.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -106,6 +124,11 @@ public class RunnersOrcs extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code RunnersOrcs} script.<br>
+	 * It initializes a new instance of the {@code RunnersOrcs} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RunnersOrcs();

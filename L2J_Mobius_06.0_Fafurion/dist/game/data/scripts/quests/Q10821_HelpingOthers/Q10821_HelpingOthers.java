@@ -81,6 +81,11 @@ public class Q10821_HelpingOthers extends Quest
 			}
 			case "30868-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

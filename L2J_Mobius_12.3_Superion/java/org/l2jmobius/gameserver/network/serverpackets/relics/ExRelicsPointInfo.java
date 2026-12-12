@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the relic points of a player.<br>
+ * It is used to synchronize the current point status with the client.
  * @author Atronic
  */
 public class ExRelicsPointInfo extends ServerPacket
@@ -35,6 +37,12 @@ public class ExRelicsPointInfo extends ServerPacket
 	private final int _relicCombinationGrade3Points;
 	private final int _relicCombinationGrade4Points;
 	
+	/**
+	 * Creates a new {@code ExRelicsPointInfo} packet for a specific player.<br>
+	 * This constructor retrieves the current relic combination points from the {@code Player}.<br>
+	 * It fetches values for both grade 3 and grade 4 points.
+	 * @param player The {@code Player} object used to fetch the required variables.
+	 */
 	public ExRelicsPointInfo(Player player)
 	{
 		_relicCombinationGrade3Points = player.getVariables().getInt(PlayerVariables.RELICS_COMBINATION_GRADE_3_POINTS, 0);

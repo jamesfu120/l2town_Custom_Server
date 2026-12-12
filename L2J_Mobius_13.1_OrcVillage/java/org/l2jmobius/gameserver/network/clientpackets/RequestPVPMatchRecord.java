@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
+ * This packet is sent by the client to request a record of a PvP match.<br>
+ * It allows players to view historical data regarding previous combat encounters.
  * @author KenM
  */
 public class RequestPVPMatchRecord extends ClientPacket

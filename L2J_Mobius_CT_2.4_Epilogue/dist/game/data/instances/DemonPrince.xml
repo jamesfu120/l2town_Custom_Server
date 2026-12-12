@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="142" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="30" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="600" />
-	<exitPoint x="-22213" y="277138" z="-9930" />
-	<reenter additionStyle="ON_FINISH">
-		<reset day="Wednesday" hour="6" minute="30" />
-		<reset day="Saturday" hour="6" minute="30" />
+	<time duration="30" empty="10" />
+	<locations>
+		<exit type="FIXED">
+			<location x="-22213" y="277138" z="-9930" />
+		</exit>
+	</locations>
+	<reenter apply="ON_FINISH">
+		<reset day="WEDNESDAY" hour="6" minute="30" />
+		<reset day="SATURDAY" hour="6" minute="30" />
 	</reenter>
 	<spawnlist>
 		<group name="general">

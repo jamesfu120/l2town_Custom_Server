@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.request.RelicSummonRequest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to close the relics summon user interface.<br>
+ * It informs the server that the player wants to exit the current {@code RelicSummonRequest} menu.
  * @author Mobius
  */
 public class RequestRelicsSummonCloseUI extends ClientPacket

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00249_PoisonedPlainsOfTheLizardmen;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Poisoned Plains of the Lizardmen (249)
- * @author Gnacik
+ * @author Gnacik, Mobius
  * @version 2010-08-04 Based on Freya PTS
  */
 public class Q00249_PoisonedPlainsOfTheLizardmen extends Quest
@@ -32,6 +36,9 @@ public class Q00249_PoisonedPlainsOfTheLizardmen extends Quest
 	// NPCs
 	private static final int MOUEN = 30196;
 	private static final int JOHNNY = 32744;
+	
+	// Misc
+	private static final int MIN_LEVEL = 82;
 	
 	public Q00249_PoisonedPlainsOfTheLizardmen()
 	{
@@ -43,25 +50,41 @@ public class Q00249_PoisonedPlainsOfTheLizardmen extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (npc.getId() == MOUEN)
+		String htmltext = null;
+		switch (event)
 		{
-			if (event.equalsIgnoreCase("30196-03.htm"))
+			case "mouen_q0249_03.htm":
+			case "johny_q0249_04.htm":
 			{
-				qs.startQuest();
+				htmltext = event;
+				break;
 			}
-		}
-		else if ((npc.getId() == JOHNNY) && event.equalsIgnoreCase("32744-03.htm"))
-		{
-			giveAdena(player, 83056, true);
-			addExpAndSp(player, 477496, 58743);
-			qs.exitQuest(false, true);
+			case "mouen_q0249_04.htm":
+			{
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
+			}
+			case "johny_q0249_05.htm":
+			{
+				if (qs.isCond(1))
+				{
+					giveAdena(player, 83056, true);
+					addExpAndSp(player, 477496, 58743);
+					qs.exitQuest(false, true);
+					htmltext = event;
+				}
+				break;
+			}
 		}
 		
 		return htmltext;
@@ -71,40 +94,41 @@ public class Q00249_PoisonedPlainsOfTheLizardmen extends Quest
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(player);
-		if (npc.getId() == MOUEN)
+		if (npcId == MOUEN)
 		{
 			switch (qs.getState())
 			{
 				case State.CREATED:
 				{
-					htmltext = (player.getLevel() >= 82) ? "30196-01.htm" : "30196-00.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "mouen_q0249_01.htm" : "mouen_q0249_02.htm";
 					break;
 				}
 				case State.STARTED:
 				{
 					if (qs.isCond(1))
 					{
-						htmltext = "30196-04.htm";
+						htmltext = "mouen_q0249_05.htm";
 					}
 					break;
 				}
 				case State.COMPLETED:
 				{
-					htmltext = "30196-05.htm";
+					htmltext = "mouen_q0249_06.htm";
 					break;
 				}
 			}
 		}
-		else if (npc.getId() == JOHNNY)
+		else if (npcId == JOHNNY)
 		{
 			if (qs.isCond(1))
 			{
-				htmltext = "32744-01.htm";
+				htmltext = "johny_q0249_01.htm";
 			}
 			else if (qs.isCompleted())
 			{
-				htmltext = "32744-04.htm";
+				htmltext = "johny_q0249_03.htm";
 			}
 		}
 		

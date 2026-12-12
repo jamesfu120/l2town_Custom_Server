@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Last Imperial Tomb -->
 <instance id="136" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="120" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="1800" />
-	<exitPoint x="181381" y="-80883" z="-2730" />
-	<reenter additionStyle="NONE">
-		<reset day="Wednesday" hour="6" minute="30" />
-		<reset day="Saturday" hour="6" minute="30" />
+	<time duration="120" empty="30" />
+	<locations>
+		<exit type="FIXED">
+			<location x="181381" y="-80883" z="-2730" />
+		</exit>
+	</locations>
+	<reenter apply="NONE">
+		<reset day="WEDNESDAY" hour="6" minute="30" />
+		<reset day="SATURDAY" hour="6" minute="30" />
 	</reenter>
 	<doorlist>
 		<door id="17130045" />
@@ -34,10 +36,10 @@
 		<door id="17130070" />
 	</doorlist>
 	<spawnlist>
-		<group name="alarm">
+		<group name="alarm" spawnByDefault="false">
 			<npc id="18328" x="-87904" y="-141296" z="-9168" heading="0" /> <!-- Hall Alarm -->
 		</group>
-		<group name="room1">
+		<group name="room1" spawnByDefault="false">
 			<!-- Hall Keeper Captain -->
 			<npc id="18329" x="-87361" y="-142312" z="-9176" heading="43694" />
 			<npc id="18329" x="-86916" y="-142136" z="-9176" heading="47013" />
@@ -144,14 +146,14 @@
 			<npc id="18333" x="-88832" y="-142304" z="-9176" heading="8012" />
 			<npc id="18333" x="-89289" y="-141379" z="-9176" heading="1221" />
 		</group>
-		<group name="room2_part1">
+		<group name="room2_part1" spawnByDefault="false">
 			<!-- Dark Choir Player -->
 			<npc id="18339" x="-87882" y="-146943" z="-9188" heading="9083" />
 			<npc id="18339" x="-87914" y="-146981" z="-9188" heading="51455" />
 			<npc id="18339" x="-87925" y="-146932" z="-9188" heading="15755" />
 			<npc id="18339" x="-87971" y="-146885" z="-9188" heading="3538" />
 		</group>
-		<group name="room2_part2">
+		<group name="room2_part2" spawnByDefault="false">
 			<!-- Dark Choir Captain -->
 			<npc id="18334" x="-87016" y="-147940" z="-9172" heading="23515" />
 			<npc id="18334" x="-86769" y="-147555" z="-9172" heading="31470" />

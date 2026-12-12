@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to handle post-item fees.<br>
+ * It informs the player about specific costs associated with an item transaction.
  * @author Mobius
  */
 public class ExPostItemFee extends ServerPacket
 {
 	private final long _fee;
 	
+	/**
+	 * Creates a new {@code ExPostItemFee} packet.<br>
+	 * This constructor sets the fee amount for the item transaction.
+	 * @param fee The cost of the item as a {@code long}.
+	 */
 	public ExPostItemFee(long fee)
 	{
 		_fee = fee;

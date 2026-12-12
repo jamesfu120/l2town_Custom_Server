@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a static physical attack speed bonus.<br>
+ * It modifies the {@code Stat.PHYSICAL_ATTACK_SPEED} value for an entity.
  * @author Liamxroy
  */
 public class StaticPhysicalAttackSpeed extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code StaticPhysicalAttackSpeed}.<br>
+	 * This effect modifies the static physical attack speed.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public StaticPhysicalAttackSpeed(StatSet params)
 	{
 		super(params, Stat.STATIC_PHYSICAL_ATTACK_SPEED);

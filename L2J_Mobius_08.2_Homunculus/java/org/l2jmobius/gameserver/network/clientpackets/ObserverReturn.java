@@ -21,9 +21,11 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 
 /**
- * @version $Revision: 1.7.4.4 $ $Date: 2005/03/27 18:46:19 $
+ * This packet is sent to the client when an observer action is completed.<br>
+ * It informs the player that they have returned from their current observation state.
  */
 public class ObserverReturn extends ClientPacket
 {
@@ -41,9 +43,10 @@ public class ObserverReturn extends ClientPacket
 			return;
 		}
 		
-		if (player.inObserverMode())
+		final ObserverMode observerMode = player.getObserverMode();
+		if (observerMode.isActive())
 		{
-			player.leaveObserverMode();
+			observerMode.leave();
 			// player.teleToLocation(activeChar.getObsX(), activeChar.getObsY(), activeChar.getObsZ());
 		}
 	}

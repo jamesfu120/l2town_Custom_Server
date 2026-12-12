@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * AI for Kamaloka (33) - Crimson Hatu Otis
+ * This class defines the artificial intelligence behavior for the NPC {@code Crimson Hatu Otis} in the Kamaloka (33) area.<br>
+ * It handles the specific actions and logic for this mob using the {@code Script} system.
  * @author Gladicek
  */
 public class CrimsonHatuOtis extends Script
@@ -35,14 +36,26 @@ public class CrimsonHatuOtis extends Script
 	private static final SkillHolder BOSS_SPINING_SLASH = new SkillHolder(4737, 1);
 	private static final SkillHolder BOSS_HASTE = new SkillHolder(4175, 1);
 	
+	/**
+	 * Private constructor for the {@code CrimsonHatuOtis} class.<br>
+	 * This constructor initializes the required attack and kill IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private CrimsonHatuOtis()
 	{
 		addAttackId(CRIMSON_HATU_OTIS);
 		addKillId(CRIMSON_HATU_OTIS);
 	}
 	
+	/**
+	 * Handles specific events for the Crimson Hatu Otis NPC.<br>
+	 * It processes skill usage and buff logic based on the event type.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -50,13 +63,13 @@ public class CrimsonHatuOtis extends Script
 			{
 				if (npc.isDead())
 				{
-					cancelQuestTimer("SKILL", npc, null);
-					return null;
+					cancelScriptTimer("SKILL", npc);
+					return;
 				}
 				
 				npc.setTarget(player);
 				npc.doCast(BOSS_SPINING_SLASH.getSkill());
-				startQuestTimer("SKILL", 60000, npc, null);
+				startScriptTimer("SKILL", 60000, npc);
 				break;
 			}
 			case "BUFF":
@@ -69,33 +82,51 @@ public class CrimsonHatuOtis extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages specific script values and quest timers based on health.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		if (npc.isScriptValue(0))
 		{
 			npc.setScriptValue(1);
-			startQuestTimer("SKILL", 5000, npc, null);
+			startScriptTimer("SKILL", 5000, npc);
 		}
 		else if (npc.isScriptValue(1) && (npc.getCurrentHp() < (npc.getMaxHp() * 0.3)))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, "I've had it up to here with you! I'll take care of you!");
 			npc.setScriptValue(2);
-			startQuestTimer("BUFF", 1000, npc, null);
+			startScriptTimer("BUFF", 1000, npc);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method cancels specific quest timers for the target.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill occurred on a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		cancelQuestTimer("SKILL", npc, null);
-		cancelQuestTimer("BUFF", npc, null);
+		cancelScriptTimer("SKILL", npc);
+		cancelScriptTimer("BUFF", npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code CrimsonHatuOtis} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new CrimsonHatuOtis();

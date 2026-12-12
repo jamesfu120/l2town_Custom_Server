@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the calculation for critical damage received based on defense stats.<br>
+ * This effect modifies how {@code Stat} values influence incoming critical hits.
  * @author Sdw
  */
 public class DefenceCriticalDamage extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code DefenceCriticalDamage} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public DefenceCriticalDamage(StatSet params)
 	{
 		super(params, Stat.DEFENCE_CRITICAL_DAMAGE, Stat.DEFENCE_CRITICAL_DAMAGE_ADD);

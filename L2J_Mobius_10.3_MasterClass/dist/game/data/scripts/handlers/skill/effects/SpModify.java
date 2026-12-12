@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of character stats via skill effects.<br>
+ * It allows for dynamic changes to {@code Stat} values during gameplay.
  * @author Sdw
  */
 public class SpModify extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code SpModify} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It specifically targets the {@code Stat.BONUS_SP} stat.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public SpModify(StatSet params)
 	{
 		super(params, Stat.BONUS_SP);

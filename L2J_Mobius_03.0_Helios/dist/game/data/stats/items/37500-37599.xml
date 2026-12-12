@@ -394,6 +394,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37524" name="Passion Treasure Chest" type="EtcItem">
 		<!-- Treasure Chest with Pomona's gift. -->
@@ -402,6 +403,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37525" name="Agathion - Pomona" additionalName="90-day" type="Armor">
 		<!-- Bracelet for summoning Pomona Agathion. 90-day. <Active Skill>. Pomona Agathion Teleport. Lets you teleport to various strongholds. (Cooldown is 30 min.) -->
@@ -413,6 +415,7 @@
 		<set name="time" val="129600" />
 		<set name="material" val="SILVER" />
 		<set name="bodypart" val="lbracelet" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17088" level="1" /> <!-- Kisung's Emote 2 -->
 			<skill id="17089" level="1" /> <!-- Kisung's Cuteness -->
@@ -430,6 +433,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37528" name="Transformation Sealbook: Part-time Seller" additionalName="Smiling ParaPara Cat" type="EtcItem">
 		<!-- Sealbook for learning the skill of transforming yourself into a Smiling ParaPara Cat. -->
@@ -437,6 +441,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37529" name="Transformation Sealbook: Part-time Seller" additionalName="Charming ParaPara Cat" type="EtcItem">
 		<!-- Sealbook for learning the skill of transforming yourself into a Charming ParaPara Cat. -->
@@ -444,6 +449,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37530" name="Transformation Sealbook: Part-time Seller" additionalName="Ferocious ParaPara Cat" type="EtcItem">
 		<!-- Sealbook for learning the skill of transforming yourself into a Ferocious ParaPara Cat. -->
@@ -451,6 +457,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37531" name="Transformation Sealbook: Part-time Seller" additionalName="Merchant ParaPara Cat" type="EtcItem">
 		<!-- Sealbook for learning the skill of transforming yourself into a Merchant ParaPara Cat. -->
@@ -458,6 +465,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37532" name="Lindvior's Egg" type="EtcItem">
 		<!-- Wind Dragon's egg. 10th anniversary item that brings you luck. -->
@@ -468,6 +476,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37533" name="NC Messenger's Hat" type="Armor">
 		<!-- NC Messenger's Hat. Uses 2 hair accessory slots. When equipped, STR/DEX/INT/WIT each increase by 1. -->
@@ -513,6 +522,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17103" level="1" /> <!-- Santa's Blessing -->
 		</skills>
@@ -526,6 +536,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="20904" min="10" max="10" chance="100" /> <!-- Rose Essence -->
 		</capsuled_items>
@@ -539,6 +550,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37525" min="1" max="1" chance="100" /> <!-- Agathion - Pomona - 90-day -->
 		</capsuled_items>
@@ -551,6 +563,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17526" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Weapon (R-grade) -->
 			<item id="17527" min="1" max="1" chance="100" /> <!-- Scroll: Enchant Armor (R-grade) -->
@@ -564,6 +577,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36386" min="1" max="1" chance="100" /> <!-- Giant's Scroll: Enchant Weapon (R-grade) -->
 			<item id="36389" min="1" max="1" chance="100" /> <!-- Giant's Scroll: Enchant Armor (R-grade) -->
@@ -577,6 +591,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="19447" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Weapon (R-grade) -->
 			<item id="19448" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (R-grade) -->
@@ -589,6 +604,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37543" name="Nectar" type="EtcItem">
 		<!-- Go to Santa to trade in for Wintermelon Seed or Large Wintermelon Seed. You can also use it to grow Wintermelon and Large Wintermelon. -->
@@ -596,6 +612,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37544" name="Snowball" type="EtcItem">
 		<!-- Shaken off of a Wintermelon, this snow lump is popular among merchants as a bringer of fortune. Perhaps you could invest this in Aden Reconstruction for the future? -->
@@ -604,6 +621,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37545" name="Large Snowball" type="EtcItem">
 		<!-- Shaken off of a Large Wintermelon, this snow lump is popular among merchants as a bringer of fortune. Perhaps you could invest this in Aden Reconstruction for the future? -->
@@ -612,6 +630,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37546" name="Rudolph's Gift" additionalName="Stage 1" type="EtcItem">
 		<!-- Winter Holiday Gift for 2013. Gives 10 Nectars for the Wintermelon Event. Deleted after event. -->
@@ -664,6 +683,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37551" name="Winter Holiday Gift" type="EtcItem">
 		<!-- Double click to acquire one of the following: Bottle of Orfen's Soul, Bottle of Frintezza's Soul, Bottle of Queen Ant's Soul, or Bottle of Baium's Soul. -->
@@ -671,18 +691,21 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37552" name="Wintermelon Seed" type="EtcItem">
 		<!-- Double-click to have a Young Wintermelon appear. -->
 		<set name="icon" val="icon.etc_gourd_i10" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37553" name="Large Wintermelon Seed" type="EtcItem">
 		<!-- Double-click to have a Young Large Wintermelon appear. -->
 		<set name="icon" val="icon.etc_gourd_i11" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37554" name="Kisung's Cherry Nose Buff Scroll" additionalName="Event" type="EtcItem">
 		<!-- Double-click to receive Bae Kisung's Power Up buff for 30 min. Cooldown is 15 sec. Cannot be used in the Olympiad. -->
@@ -696,6 +719,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="15000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17085" level="1" /> <!-- Kisung's Power Up -->
 		</skills>
@@ -721,6 +745,7 @@
 		<set name="etcitem_type" val="ELIXIR" />
 		<set name="time" val="144000" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37557" name="Promise Cube (1-time use)" type="EtcItem">
 		<!-- Double click to acquire one of the following: Dark/Bloody Eternal Enhancement Stone (Annihilation/Hellfire/Desire), Blessed Scroll of Resurrection, High-grade Elixir Box, or Energy of Destruction. Cannot be used in the Olympiad. (disappears after 1 time use) -->
@@ -732,6 +757,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37558" name="High-grade Elixir Pack" additionalName="Event" type="EtcItem">
 		<!-- Double click to acquire 5 each of high-grade elixirs of life, mind, and CP. Cannot be used in the Olympiad. -->
@@ -741,6 +767,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37097" min="1" max="1" chance="100" /> <!-- High-grade Elixir of Life (R-grade) -->
 			<item id="37098" min="1" max="1" chance="100" /> <!-- High-grade Elixir of Mind (R-grade) -->
@@ -753,6 +780,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37560" name="Emperor's Vitality Tonic" type="EtcItem">
 		<!-- Vitality extract containing the emperor's strength. 1 out of 4 bars on the vitality gauge are replenished. Cooldown is 60 minutes. Cannot be used in the Olympiad. -->
@@ -764,6 +792,7 @@
 		<set name="reuse_delay" val="60000" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17119" level="1" /> <!-- Emperor's Vitality Tonic -->
 		</skills>
@@ -778,6 +807,7 @@
 		<set name="reuse_delay" val="60000" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17120" level="1" /> <!-- Emperor's Vitality Tonic (Medium) -->
 		</skills>
@@ -792,6 +822,7 @@
 		<set name="reuse_delay" val="60000" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17121" level="1" /> <!-- Emperor's Special Vitality Tonic (3 bars) -->
 		</skills>
@@ -803,6 +834,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37564" name="Emperor's Rune" type="EtcItem">
 		<!-- 8-hour limited item. While in possession, the character's acquired XP and SP increase by 30%. -->
@@ -824,6 +856,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37565" min="1" max="1" chance="100" /> <!-- Emperor's Rune Pack -->
 		</capsuled_items>
@@ -838,6 +871,7 @@
 		<set name="etcitem_type" val="BLESSED_ENCHT_ATTR_INC_PROP_ENCHT_WP" />
 		<set name="commissionItemType" val="WEAPON_ENCHANT_STONE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22965" level="1" /> <!-- Blessed Lucky Enchant Stone: Weapon (R-grade) -->
 		</skills>
@@ -852,6 +886,7 @@
 		<set name="etcitem_type" val="BLESSED_ENCHT_ATTR_INC_PROP_ENCHT_AM" />
 		<set name="commissionItemType" val="ARMOR_ENCHANT_STONE" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22971" level="1" /> <!-- Blessed Lucky Enchant Stone: Armor (R-grade) -->
 		</skills>
@@ -863,6 +898,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37569" name="Legendary Card Pouch: Hero" type="EtcItem">
 		<!-- Pouch of legendary cards brimming with magic. Double-click to obtain either the Astair van Halter, Amadeo Cadmus, Lionel Hunter, or Elcadia. -->
@@ -871,6 +907,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37570" name="Legendary Card Pouch: Demon" type="EtcItem">
 		<!-- Pouch of legendary cards brimming with magic. Double-click to obtain either the Baium, Beleth, or Tiat card. -->
@@ -879,6 +916,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37571" name="Legendary Card: Antharas" type="EtcItem">
 		<set name="icon" val="icon.card_dragon_anta" />
@@ -1014,6 +1052,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37589" name="Lord of the Western Winds" type="EtcItem">
 		<!-- Golden card obtained from combining the Lord of the Western Winds. For 30 min., CON + 5, MEN + 5, and Damage Reflect + 20%. -->
@@ -1022,6 +1061,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37590" name="Successors of Destiny" type="EtcItem">
 		<!-- Red card obtained from combining the Successors of Destiny. For 30 min., STR + 5, INT + 5, and P. Def. + 10%. -->
@@ -1030,6 +1070,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37591" name="Dragon Rising" type="EtcItem">
 		<!-- Black card obtained from combining the Dragon Rising. For 30 min., STR + 5, INT + 5, and M. Def. + 10%. -->
@@ -1038,6 +1079,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37592" name="Awakening Darkness" type="EtcItem">
 		<!-- Blue card obtained from combining the Awakening Darkness. For 30 min., STR + 5, INT + 5, and Attribute Resistance + 100. -->
@@ -1046,6 +1088,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37593" name="Returning Hero's Vitality Replenishing Juice" additionalName="Event" type="EtcItem">
 		<!-- 1 out of 4 bars on the vitality gauge are replenished. -->
@@ -1056,6 +1099,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37594" name="Returning Hero's Vitality Replenishing Juice 4-unit Pack" additionalName="Event" type="EtcItem">
 		<!-- It contains 4 Returning Hero's Vitality Replenishing Juices that can replenish 1 out of 4 bars on the vitality gauge. -->
@@ -1066,6 +1110,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37593" min="4" max="4" chance="100" /> <!-- Returning Hero's Vitality Replenishing Juice - Event -->
 		</capsuled_items>
@@ -1079,6 +1124,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36022" min="30" max="30" chance="100" /> <!-- Returning Hero's Health Potion -->
 			<item id="46178" min="6" max="6" chance="100" /> <!-- Heavenly Cocktail -->

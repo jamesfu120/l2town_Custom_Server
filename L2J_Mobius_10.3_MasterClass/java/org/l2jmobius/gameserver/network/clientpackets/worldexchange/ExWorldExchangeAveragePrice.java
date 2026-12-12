@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchangeAveragePrice;
 
 /**
+ * This packet handles the receipt of average price information from the server.<br>
+ * It is used to update the client's view of market trends in the {@code WorldExchange}.
  * @author Mobius
  */
 public class ExWorldExchangeAveragePrice extends ClientPacket

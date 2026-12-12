@@ -21,9 +21,10 @@
 package org.l2jmobius.gameserver.geoengine.pathfinding;
 
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.geoengine.geodata.Cell;
+import org.l2jmobius.gameserver.geoengine.regions.Region;
 
 /**
+ * A pathfinding node holding a geo coordinate and its NSWE movement flags.
  * @author Mobius
  */
 public class GeoLocation
@@ -33,11 +34,23 @@ public class GeoLocation
 	private int _nswe;
 	private int _geoHeight;
 	
+	/**
+	 * Creates a {@code GeoLocation} at the given world coordinate.
+	 * @param x The world X coordinate.
+	 * @param y The world Y coordinate.
+	 * @param z The world Z coordinate.
+	 */
 	public GeoLocation(int x, int y, int z)
 	{
 		set(x, y, z);
 	}
 	
+	/**
+	 * Moves this location to the given coordinate, recomputing its NSWE flags and geo height from the {@code GeoEngine}.
+	 * @param x The world X coordinate.
+	 * @param y The world Y coordinate.
+	 * @param z The world Z coordinate.
+	 */
 	public void set(int x, int y, int z)
 	{
 		_x = x;
@@ -46,88 +59,140 @@ public class GeoLocation
 		
 		// Set the NSWE bitmask based on movement possibilities.
 		final GeoEngine geoEngine = GeoEngine.getInstance();
-		if (geoEngine.checkNearestNswe(x, y, z, Cell.NSWE_NORTH))
+		if (geoEngine.checkNearestNswe(x, y, z, Region.NSWE_NORTH))
 		{
-			_nswe |= Cell.NSWE_NORTH;
+			_nswe |= Region.NSWE_NORTH;
 		}
 		
-		if (geoEngine.checkNearestNswe(x, y, z, Cell.NSWE_EAST))
+		if (geoEngine.checkNearestNswe(x, y, z, Region.NSWE_EAST))
 		{
-			_nswe |= Cell.NSWE_EAST;
+			_nswe |= Region.NSWE_EAST;
 		}
 		
-		if (geoEngine.checkNearestNswe(x, y, z, Cell.NSWE_SOUTH))
+		if (geoEngine.checkNearestNswe(x, y, z, Region.NSWE_SOUTH))
 		{
-			_nswe |= Cell.NSWE_SOUTH;
+			_nswe |= Region.NSWE_SOUTH;
 		}
 		
-		if (geoEngine.checkNearestNswe(x, y, z, Cell.NSWE_WEST))
+		if (geoEngine.checkNearestNswe(x, y, z, Region.NSWE_WEST))
 		{
-			_nswe |= Cell.NSWE_WEST;
+			_nswe |= Region.NSWE_WEST;
 		}
 		
 		_geoHeight = geoEngine.getNearestZ(x, y, z);
 	}
 	
+	/**
+	 * Checks whether movement to the north is allowed from this location.
+	 * @return {@code true} if movement north is allowed, {@code false} otherwise.
+	 */
 	public boolean canGoNorth()
 	{
-		return (_nswe & Cell.NSWE_NORTH) != 0;
+		return (_nswe & Region.NSWE_NORTH) != 0;
 	}
 	
+	/**
+	 * Checks whether movement to the east is allowed from this location.
+	 * @return {@code true} if movement east is allowed, {@code false} otherwise.
+	 */
 	public boolean canGoEast()
 	{
-		return (_nswe & Cell.NSWE_EAST) != 0;
+		return (_nswe & Region.NSWE_EAST) != 0;
 	}
 	
+	/**
+	 * Checks whether movement to the south is allowed from this location.
+	 * @return {@code true} if movement south is allowed, {@code false} otherwise.
+	 */
 	public boolean canGoSouth()
 	{
-		return (_nswe & Cell.NSWE_SOUTH) != 0;
+		return (_nswe & Region.NSWE_SOUTH) != 0;
 	}
 	
+	/**
+	 * Checks whether movement to the west is allowed from this location.
+	 * @return {@code true} if movement west is allowed, {@code false} otherwise.
+	 */
 	public boolean canGoWest()
 	{
-		return (_nswe & Cell.NSWE_WEST) != 0;
+		return (_nswe & Region.NSWE_WEST) != 0;
 	}
 	
+	/**
+	 * Checks whether movement is blocked in every direction.
+	 * @return {@code true} if no direction is allowed, {@code false} otherwise.
+	 */
 	public boolean canGoNone()
 	{
 		return _nswe == 0;
 	}
 	
+	/**
+	 * Checks whether movement is allowed in every direction.
+	 * @return {@code true} if all directions are allowed, {@code false} otherwise.
+	 */
 	public boolean canGoAll()
 	{
-		return _nswe == Cell.NSWE_ALL;
+		return _nswe == Region.NSWE_ALL;
 	}
 	
+	/**
+	 * Retrieves the world X coordinate of this location.
+	 * @return The world X coordinate as an {@code int}.
+	 */
 	public int getX()
 	{
 		return GeoEngine.getWorldX(_x);
 	}
 	
+	/**
+	 * Retrieves the world Y coordinate of this location.
+	 * @return The world Y coordinate as an {@code int}.
+	 */
 	public int getY()
 	{
 		return GeoEngine.getWorldY(_y);
 	}
 	
+	/**
+	 * Retrieves the geo height of this location.
+	 * @return The geo height as an {@code int}.
+	 */
 	public int getZ()
 	{
 		return _geoHeight;
 	}
 	
+	/**
+	 * No-op; the height is derived from geodata when the location is set.
+	 * @param z The height value (ignored).
+	 */
 	public void setZ(short z)
 	{
 	}
 	
+	/**
+	 * Retrieves the geo X coordinate of this node.
+	 * @return The geo X coordinate as an {@code int}.
+	 */
 	public int getNodeX()
 	{
 		return _x;
 	}
 	
+	/**
+	 * Retrieves the geo Y coordinate of this node.
+	 * @return The geo Y coordinate as an {@code int}.
+	 */
 	public int getNodeY()
 	{
 		return _y;
 	}
 	
+	/**
+	 * Returns a hash code derived from the coordinate, geo height and NSWE flags.
+	 * @return The hash code as an {@code int}.
+	 */
 	@Override
 	public int hashCode()
 	{
@@ -142,6 +207,11 @@ public class GeoLocation
 		return result;
 	}
 	
+	/**
+	 * Compares this location with another for equal coordinate, geo height and NSWE flags.
+	 * @param obj The object to compare against.
+	 * @return {@code true} if the objects are equal, {@code false} otherwise.
+	 */
 	@Override
 	public boolean equals(Object obj)
 	{

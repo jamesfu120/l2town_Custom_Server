@@ -29,16 +29,16 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Special Mission: Proof of Courage (Field Raid) (572)
  * @URL https://l2wiki.com/Special_Mission:_Proof_of_Courage_(Field_Raid)
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00572_SpecialMissionProofOfCourageFieldRaid extends Quest
 {
@@ -104,6 +104,11 @@ public class Q00572_SpecialMissionProofOfCourageFieldRaid extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.ADVENTURE_GUILD) >= 3) && (player.getFactionLevel(Faction.ADVENTURE_GUILD) <= 4))
 				{
@@ -116,10 +121,15 @@ public class Q00572_SpecialMissionProofOfCourageFieldRaid extends Quest
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				addExpAndSp(player, 859052940, 859020);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 240);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -154,7 +164,7 @@ public class Q00572_SpecialMissionProofOfCourageFieldRaid extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Raidboss Info AI.<br>
- * Original Jython script Kerberos.
+ * This class handles the artificial intelligence for raid boss information.<br>
+ * It is a Java implementation of the original {@code Kerberos} Jython script.
  * @author Nyaran
  */
 public class RaidbossInfo extends Script
@@ -55,6 +55,10 @@ public class RaidbossInfo extends Script
 	// @formatter:on
 	private static final List<Integer> RAIDS = new ArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code RaidbossInfo} class.<br>
+	 * This constructor initializes the script by registering NPCs and populating the raid list.
+	 */
 	private RaidbossInfo()
 	{
 		addStartNpc(NPC);
@@ -67,6 +71,14 @@ public class RaidbossInfo extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the raid boss information script.<br>
+	 * If the {@code event} is a numeric ID, it adds a marker to the player's radar.
+	 * @param event The event identifier or boss ID to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} who will receive the radar update.
+	 * @return The original {@code event} string, or {@code null} if it was a numeric ID.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -89,12 +101,24 @@ public class RaidbossInfo extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method returns the name of the information page to display.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the filename of the info page.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		return "info.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code RaidbossInfo} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new RaidbossInfo();

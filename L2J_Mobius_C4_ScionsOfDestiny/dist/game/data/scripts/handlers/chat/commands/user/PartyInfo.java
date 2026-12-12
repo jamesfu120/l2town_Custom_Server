@@ -23,7 +23,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Party Info user command.
+ * Handles the {@code /partyinfo} user command.<br>
+ * This class displays information about the player's current party.<br>
+ * It allows users to see details regarding their group status.
  * @author Tempy
  */
 public class PartyInfo implements IUserCommandHandler
@@ -33,6 +35,14 @@ public class PartyInfo implements IUserCommandHandler
 		81
 	};
 	
+	/**
+	 * Handles the execution of a user command.<br>
+	 * It checks if the {@code id} matches the expected command ID.<br>
+	 * If valid, it sends party information to the {@code Player}.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -88,6 +98,11 @@ public class PartyInfo implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing all valid command IDs.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

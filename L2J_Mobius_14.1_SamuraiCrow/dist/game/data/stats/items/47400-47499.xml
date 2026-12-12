@@ -111,6 +111,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18639" level="1" /> <!-- XP Book Lv. 1 -->
 		</skills>
@@ -125,6 +126,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18639" level="2" /> <!-- Scroll of Experience - Lv2 -->
 		</skills>
@@ -139,6 +141,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18639" level="3" /> <!-- Scroll of Experience (Dual Class) -->
 		</skills>
@@ -151,6 +154,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47409" name="+6 Eternal Armor Set Coupon" additionalName="30-day" type="EtcItem">
 		<!-- Can be exchanged for +6 Eternal armor set (30-day) through the Game Assistant. -->
@@ -160,6 +164,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47410" name="Duo Growth Rune 30% (30-day)" type="EtcItem">
 		<!-- When in inventory, acquired XP/ SP +30%. -->
@@ -197,6 +202,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18637" level="1" /> <!-- Duo Vital Compression Stone -->
 		</skills>
@@ -243,6 +249,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="1800000" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions>
 			<player MinimumVitalityPoints="35000" />
 		</conditions>
@@ -262,6 +269,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35567" min="1" max="1" chance="5.5" /> <!-- Dark Armor Upgrade Stone -->
 			<item id="27598" min="1" max="1" chance="2.5" /> <!-- Scroll of Blessing - R99-grade Weapon -->
@@ -364,6 +372,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47421" name="Freya's Ice Crystal" type="EtcItem">
 		<!-- Take to the Freya at Town of Schuttgart to exchange for special items. -->
@@ -371,6 +380,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47422" name="Freya's Luxury Shopping Bag" type="EtcItem">
 		<!-- Double-click to obtain one of each of the following items: Freya's Frozen Scroll, Freya's Art of Seduction, Freya's Recovery Potion. Additionally, there is a chance to obtain one of the folloing items: Freya's/ Sirra's/ Snowman's Gift Box. -->
@@ -454,6 +464,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="reuse_delay" val="600" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18646" level="1" /> <!-- Freya's Scroll of Storm -->
 		</skills>
@@ -469,6 +480,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47430" min="1" max="1" chance="100" /> <!-- Freya's Bloody Rune - 2-hour -->
 		</capsuled_items>
@@ -500,6 +512,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47432" min="1" max="1" chance="100" /> <!-- Freya's Rune - 30-day -->
 		</capsuled_items>
@@ -531,6 +544,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="47434" min="1" max="1" chance="100" /> <!-- Freya's Vital Rune - 30-min -->
 		</capsuled_items>
@@ -792,7 +806,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<skills>
-			<skill id="18651" level="1" /> <!-- +7 T-shirt Pack (Shining/ Attack/ Magic) -->
+			<skill id="18651" level="2" /> <!-- +8 T-shirt Pack (Shiny/ Attack/ Magic) -->
 		</skills>
 	</item>
 	<item id="47452" name="+9 Shirt Pack (Shiny/ Attack/ Magic)" type="EtcItem">
@@ -804,7 +818,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<skills>
-			<skill id="18651" level="1" /> <!-- +7 T-shirt Pack (Shining/ Attack/ Magic) -->
+			<skill id="18651" level="3" /> <!-- +9 T-shirt Pack (Shiny/ Attack/ Magic) -->
 		</skills>
 	</item>
 	<item id="47453" name="Seven Signs' Soul Crystal Box Lv. 4-8" type="EtcItem">
@@ -816,7 +830,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<skills>
-			<skill id="18651" level="1" /> <!-- +7 T-shirt Pack (Shining/ Attack/ Magic) -->
+			<skill id="18651" level="4" /> <!-- Soul Crystal of Seven Signs Pack (Lv. 4-8) -->
 		</skills>
 	</item>
 	<item id="47454" name="Lilith' Soul Crystal Box Lv. 5-8" type="EtcItem">
@@ -828,7 +842,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<skills>
-			<skill id="18651" level="1" /> <!-- +7 T-shirt Pack (Shining/ Attack/ Magic) -->
+			<skill id="18651" level="5" /> <!-- Lilith's Soul Crystal Pack (Lv. 5-8) -->
 		</skills>
 	</item>
 	<item id="47455" name="Anakim's Soul Crystal Box Lv. 5-8" type="EtcItem">
@@ -840,7 +854,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<skills>
-			<skill id="18651" level="1" /> <!-- +7 T-shirt Pack (Shining/ Attack/ Magic) -->
+			<skill id="18651" level="6" /> <!-- Anakim's Soul Crystal Pack (Lv. 5-8) -->
 		</skills>
 	</item>
 	<item id="47456" name="Jewel Box Lv. 4" type="EtcItem">
@@ -1025,6 +1039,7 @@
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37494" min="1" max="1" chance="100" /> <!-- Chaos Essence - Dual Class -->
 		</capsuled_items>
@@ -1641,6 +1656,7 @@
 		<set name="price" val="5000000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="47494" name="Selenite" type="EtcItem">
 		<!-- A precious ore in which the strong power of monsters is condensed. Denign needs this material to upgrade rare accessories. -->
@@ -1648,5 +1664,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

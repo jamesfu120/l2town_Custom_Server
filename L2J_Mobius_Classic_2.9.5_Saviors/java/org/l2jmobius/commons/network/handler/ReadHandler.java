@@ -22,6 +22,7 @@ package org.l2jmobius.commons.network.handler;
 
 import java.nio.ByteBuffer;
 import java.nio.channels.CompletionHandler;
+import java.util.logging.Logger;
 
 import org.l2jmobius.commons.network.Client;
 import org.l2jmobius.commons.network.Connection;
@@ -32,17 +33,14 @@ import org.l2jmobius.commons.network.packet.PacketHandler;
 import org.l2jmobius.commons.network.packet.ReadablePacket;
 
 /**
- * {@link CompletionHandler} for async read operations.<br>
- * Processes completed reads, assembles the header/payload pair into a {@link ReadablePacket}, decrypts it and dispatches it to the {@link PacketExecutor}.<br>
- * <br>
- * <b>Packet size validation:</b> the 2-byte header encodes the total packet length (header + payload).<br>
- * Packets whose declared payload size is 0 are silently skipped (keep-alive / heartbeat).<br>
- * Packets whose declared size exceeds {@link #MAX_PACKET_SIZE} cause immediate disconnection to protect against memory exhaustion from malformed or malicious data.
- * @param <T> the client type associated with this handler
+ * Asynchronous read {@code CompletionHandler} that assembles, decrypts and dispatches incoming packets, guarding against oversized data and excessive packet rates.
+ * @param <T> The client type handled.
  * @author JoeAlisson, Mobius
  */
 public class ReadHandler<T extends Client<Connection<T>>> implements CompletionHandler<Integer, T>
 {
+	private static final Logger LOGGER = Logger.getLogger(ReadHandler.class.getName());
+	
 	/** Maximum accepted payload size (65533 bytes = 0xFFFF total − 2-byte header). */
 	private static final int MAX_PACKET_SIZE = 65533;
 	
@@ -50,9 +48,9 @@ public class ReadHandler<T extends Client<Connection<T>>> implements CompletionH
 	private final PacketExecutor<T> _executor;
 	
 	/**
-	 * Creates a read handler backed by the given packet factory and executor.
-	 * @param packetHandler factory that maps opcode bytes to {@link ReadablePacket} instances
-	 * @param executor pool that will run accepted packets off the I/O thread
+	 * Creates a {@code ReadHandler} with the given packet handler and executor.
+	 * @param packetHandler The {@code PacketHandler} processing incoming packets.
+	 * @param executor The {@code PacketExecutor} running packet logic.
 	 */
 	public ReadHandler(PacketHandler<T> packetHandler, PacketExecutor<T> executor)
 	{
@@ -60,6 +58,11 @@ public class ReadHandler<T extends Client<Connection<T>>> implements CompletionH
 		_executor = executor;
 	}
 	
+	/**
+	 * Handles a completed read, validating the byte count and dispatching to header or payload handling.
+	 * @param bytesRead The number of bytes read.
+	 * @param client The {@code T} client for this connection.
+	 */
 	@Override
 	public void completed(Integer bytesRead, T client)
 	{
@@ -92,8 +95,20 @@ public class ReadHandler<T extends Client<Connection<T>>> implements CompletionH
 		}
 	}
 	
+	/**
+	 * Reads the packet header, handling keep-alives and disconnecting on oversized payloads.
+	 * @param client The {@code T} client to process.
+	 */
 	private void handleHeader(T client)
 	{
+		// Exactly one header is read per packet, so metering here counts packets rather than TCP segments.
+		if (!client.getFloodGuard().allow())
+		{
+			LOGGER.warning("ReadHandler: Packet rate limit exceeded, disconnecting " + client.getHostAddress() + ".");
+			client.disconnect();
+			return;
+		}
+		
 		final ByteBuffer buffer = client.getConnection().getReadingBuffer();
 		if (buffer == null)
 		{
@@ -122,6 +137,10 @@ public class ReadHandler<T extends Client<Connection<T>>> implements CompletionH
 		client.readPayload(dataSize);
 	}
 	
+	/**
+	 * Reads the packet payload and starts the next read.
+	 * @param client The {@code T} client to process.
+	 */
 	private void handlePayload(T client)
 	{
 		final ByteBuffer buffer = client.getConnection().getReadingBuffer();
@@ -138,6 +157,11 @@ public class ReadHandler<T extends Client<Connection<T>>> implements CompletionH
 		client.read();
 	}
 	
+	/**
+	 * Decrypts, parses and executes a packet from the buffer.
+	 * @param client The {@code T} client receiving the packet.
+	 * @param incomingBuffer The {@code ByteBuffer} with the raw packet.
+	 */
 	private void parseAndExecutePacket(T client, ByteBuffer incomingBuffer)
 	{
 		try
@@ -162,6 +186,11 @@ public class ReadHandler<T extends Client<Connection<T>>> implements CompletionH
 		}
 	}
 	
+	/**
+	 * Disconnects the client on a read failure.
+	 * @param e The {@code Throwable} that occurred.
+	 * @param client The {@code T} client to disconnect.
+	 */
 	@Override
 	public void failed(Throwable e, T client)
 	{

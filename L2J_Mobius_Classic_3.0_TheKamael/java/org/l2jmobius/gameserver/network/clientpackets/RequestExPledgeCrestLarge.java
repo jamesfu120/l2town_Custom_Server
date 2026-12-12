@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.clan.enums.Crest;
 import org.l2jmobius.gameserver.network.serverpackets.ExPledgeEmblem;
 
 /**
+ * Handles the client request to display a large version of a clan crest.<br>
+ * This packet is used to fetch and render high-quality emblem details for the player.
  * @author Sdw
  */
 public class RequestExPledgeCrestLarge extends ClientPacket

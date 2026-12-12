@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet notifies the client about an {@code ExVipAttendance} event.<br>
+ * It is used to synchronize attendance status updates between the server and the player.
  * @author Serenitty
  */
 public class ExVipAttendanceNotify extends ServerPacket

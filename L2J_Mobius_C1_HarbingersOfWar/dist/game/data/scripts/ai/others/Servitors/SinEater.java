@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
- * Sin Eater AI.
+ * Handles the artificial intelligence for the {@code SinEater} NPC.<br>
+ * This script defines the behaviors and reactions of this specific creature.
  * @author St3eT
  */
 public class SinEater extends Script
@@ -39,14 +40,26 @@ public class SinEater extends Script
 	// NPCs
 	private static final int SIN_EATER = 12564;
 	
+	/**
+	 * Private constructor for the {@code SinEater} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private SinEater()
 	{
 		addSummonSpawnId(SIN_EATER);
 		addSummonTalkId(SIN_EATER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code SinEater} script.<br>
+	 * This method processes logic based on the provided event type.<br>
+	 * It handles special dialogue and timers when a player talks to an NPC.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("TALK") && (player != null) && (player.getSummon() != null))
 		{
@@ -76,12 +89,16 @@ public class SinEater extends Script
 				}
 			}
 			
-			startQuestTimer("TALK", 60000, null, player);
+			startScriptTimer("TALK", 60000, player);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when a creature dies.<br>
+	 * This method triggers random dialogue for the {@code Summon}.<br>
+	 * It selects one of three possible messages based on a random chance.
+	 * @param event The {@code OnCreatureDeath} event containing the target data.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(SIN_EATER)
@@ -103,6 +120,11 @@ public class SinEater extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a creature is attacked.<br>
+	 * This method triggers random dialogue for summons based on an attack event.
+	 * @param event The {@code OnCreatureAttacked} event containing target information.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_ATTACKED)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(SIN_EATER)
@@ -127,13 +149,24 @@ public class SinEater extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a new {@code Summon} is spawned.<br>
+	 * It triggers a random dialogue for the summon.<br>
+	 * It also starts a quest timer for the owner of the summon.
+	 * @param summon The {@code Summon} instance that was just created.
+	 */
 	@Override
 	public void onSummonSpawn(Summon summon)
 	{
 		broadcastSummonSay(summon, getRandomBoolean() ? "Hey, it seems like you need my help, doesn't it?" : "Almost got it... Ouch! Stop! Damn these bloody manacles!");
-		startQuestTimer("TALK", 60000, null, summon.getOwner());
+		startScriptTimer("TALK", 60000, summon.getOwner());
 	}
 	
+	/**
+	 * Handles the logic for when a player talks to a {@code Summon}.<br>
+	 * This method triggers random dialogue lines based on a small chance.
+	 * @param summon The {@code Summon} entity that is being interacted with.
+	 */
 	@Override
 	public void onSummonTalk(Summon summon)
 	{
@@ -159,11 +192,22 @@ public class SinEater extends Script
 		}
 	}
 	
+	/**
+	 * Sends a general chat message from a specific summon to all players.<br>
+	 * This method creates an {@code NpcSay} packet with the provided text.
+	 * @param summon The {@code Summon} entity that will speak.
+	 * @param string The message content to be broadcasted.
+	 */
 	private void broadcastSummonSay(Summon summon, String string)
 	{
 		summon.broadcastPacket(new NpcSay(summon.getObjectId(), ChatType.NPC_GENERAL, summon.getId(), string));
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SinEater} class.<br>
+	 * It initializes a new instance of the {@code SinEater} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SinEater();

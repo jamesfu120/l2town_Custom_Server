@@ -1182,6 +1182,7 @@
 	<skill id="48079" toLevel="1" name="Triple Slash">
 		<icon>icon.skill0001</icon>
 		<operateType>A1</operateType>
+		<trait>BOSS</trait>
 	</skill>
 	<skill id="48080" toLevel="1" name="Karim's Ranged Attack">
 		<icon>icon.skill0036</icon>
@@ -1257,7 +1258,6 @@
 		<magicLevel>90</magicLevel>
 		<mpConsume>57</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />

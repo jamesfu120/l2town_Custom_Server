@@ -42,6 +42,10 @@ import org.l2jmobius.gameserver.network.serverpackets.ExPVPMatchUserDie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * Manages the logic and lifecycle of the Underground Coliseum arena.<br>
+ * This class handles player matchmaking, team assignment, and match progression for the {@code UCArena} system.
+ */
 public class UCArena
 {
 	private static final long MINUTES_IN_MILISECONDS = 10 * 60000;
@@ -59,6 +63,15 @@ public class UCArena
 	private final List<UCReward> _rewards = new ArrayList<>();
 	private boolean _isBattleNow = false;
 	
+	/**
+	 * Creates a new instance of {@code UCArena}.<br>
+	 * This constructor initializes the arena with specific level requirements.<br>
+	 * It also sets up the manager based on the provided curator ID.
+	 * @param id The unique identifier for this arena.
+	 * @param curator The ID used to determine the arena manager spawn.
+	 * @param minLevel The minimum player level required to enter.
+	 * @param maxLevel The maximum player level allowed in the arena.
+	 */
 	public UCArena(int id, int curator, int minLevel, int maxLevel)
 	{
 		_id = id;
@@ -73,26 +86,50 @@ public class UCArena
 		_rewards.clear();
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code UCArena}.
+	 * @return the {@code int} id of the arena.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Returns the minimum level required to enter this arena.<br>
+	 * This value is used to filter eligible players.
+	 * @return the minimum level as an {@code int}.
+	 */
 	public int getMinLevel()
 	{
 		return _minLevel;
 	}
 	
+	/**
+	 * Retrieves the maximum level allowed for this arena.
+	 * @return the {@code int} value of the maximum level.
+	 */
 	public int getMaxLevel()
 	{
 		return _maxLevel;
 	}
 	
+	/**
+	 * Retrieves the manager associated with this arena.
+	 * @return the {@code Npc} instance that manages the arena.
+	 */
 	public Npc getManager()
 	{
 		return _manager;
 	}
 	
+	/**
+	 * Sets a specific {@code UCPoint} at the given index.<br>
+	 * This method updates the internal points array.<br>
+	 * It ignores any index greater than 4.
+	 * @param index The position in the points array to update.
+	 * @param point The {@code UCPoint} object to assign.
+	 */
 	public void setUCPoint(int index, UCPoint point)
 	{
 		if (index > 4)
@@ -103,6 +140,13 @@ public class UCArena
 		_points[index] = point;
 	}
 	
+	/**
+	 * Sets the {@code UCTeam} for a specific index.<br>
+	 * This method updates the team at the given position in the internal array.<br>
+	 * It only accepts indices between 0 and 2 inclusive.
+	 * @param index The position of the team to update.
+	 * @param team The {@code UCTeam} object to assign.
+	 */
 	public void setUCTeam(int index, UCTeam team)
 	{
 		if (index > 2)
@@ -113,21 +157,39 @@ public class UCArena
 		_teams[index] = team;
 	}
 	
+	/**
+	 * Retrieves all teams associated with this arena.
+	 * @return an array of {@code UCTeam} objects.
+	 */
 	public UCTeam[] getTeams()
 	{
 		return _teams;
 	}
 	
+	/**
+	 * Retrieves all points associated with this arena.
+	 * @return an array of {@code UCPoint} objects.
+	 */
 	public UCPoint[] getPoints()
 	{
 		return _points;
 	}
 	
+	/**
+	 * Retrieves the list of parties currently waiting for a match.
+	 * @return A {@code List} containing all {@code UCWaiting} objects.
+	 */
 	public List<UCWaiting> getWaitingList()
 	{
 		return _waitingPartys;
 	}
 	
+	/**
+	 * Changes the current state of the arena.<br>
+	 * If {@code start} is {@code true}, it initiates a new task if one is not already running.<br>
+	 * If {@code start} is {@code false}, it cancels the current task and resets all arena elements.
+	 * @param start The boolean flag indicating whether to start or stop the arena activity.
+	 */
 	public void switchStatus(boolean start)
 	{
 		if ((_taskFuture == null) && start)
@@ -159,12 +221,23 @@ public class UCArena
 		}
 	}
 	
+	/**
+	 * Starts a new task for the arena.<br>
+	 * This method schedules an {@code UCRunningTask} to execute after a specific delay.<br>
+	 * The duration depends on whether the match is full time or not.
+	 * @param isFullTime Determines if the task should run after 10 minutes or 9 minutes.
+	 */
 	public void runNewTask(boolean isFullTime)
 	{
 		final long time = isFullTime ? MINUTES_IN_MILISECONDS : MINUTES_IN_MILISECONDS - 60000L;
 		_taskFuture = ThreadPool.schedule(new UCRunningTask(this), time);
 	}
 	
+	/**
+	 * Executes the current arena task immediately.<br>
+	 * This method cancels any existing scheduled task.<br>
+	 * It then schedules a new {@code UCRunningTask} to run now.
+	 */
 	public void runTaskNow()
 	{
 		if (_taskFuture != null)
@@ -176,6 +249,12 @@ public class UCArena
 		_taskFuture = ThreadPool.schedule(new UCRunningTask(this), 0);
 	}
 	
+	/**
+	 * Determines the winner of the current match.<br>
+	 * Checks team statuses, party existence, and kill counts to decide the result.<br>
+	 * Updates the status of both teams based on the outcome.<br>
+	 * Broadcasts the final match record to all players.
+	 */
 	public void generateWinner()
 	{
 		final UCTeam blueTeam = _teams[0];
@@ -200,19 +279,21 @@ public class UCArena
 			}
 			else if ((redTeam.getParty() != null) && (blueTeam.getParty() != null))
 			{
-				if (blueTeam.getKillCount() > redTeam.getKillCount())
+				final int blueKillCount = blueTeam.getKillCount();
+				final int redKillCount = redTeam.getKillCount();
+				if (blueKillCount > redKillCount)
 				{
 					blueTeam.setStatus(UCTeam.WIN);
 					redTeam.setStatus(UCTeam.FAIL);
 					winnerTeam = blueTeam;
 				}
-				else if (redTeam.getKillCount() > blueTeam.getKillCount())
+				else if (redKillCount > blueKillCount)
 				{
 					blueTeam.setStatus(UCTeam.FAIL);
 					redTeam.setStatus(UCTeam.WIN);
 					winnerTeam = redTeam;
 				}
-				else if (blueTeam.getKillCount() == redTeam.getKillCount())
+				else if (blueKillCount == redKillCount)
 				{
 					if (blueTeam.getRegisterTime() > redTeam.getRegisterTime())
 					{
@@ -243,6 +324,12 @@ public class UCArena
 		redTeam.setLastParty(blueTeam.getParty());
 	}
 	
+	/**
+	 * Sends a specific packet to every player in all teams.<br>
+	 * This method iterates through each {@code UCTeam} and delivers the {@code ServerPacket} to every member.<br>
+	 * It ensures that only non-null players receive the data.
+	 * @param packet The {@code ServerPacket} to be sent to all participants.
+	 */
 	public void broadcastToAll(ServerPacket packet)
 	{
 		for (UCTeam team : getTeams())
@@ -261,6 +348,12 @@ public class UCArena
 		}
 	}
 	
+	/**
+	 * Prepares the arena for a new match by starting a countdown.<br>
+	 * It validates that all teams are present and near the manager.<br>
+	 * If validation fails, the match is canceled automatically.<br>
+	 * Otherwise, it splits members, teleports them, and starts the fight.
+	 */
 	public void prepareStart()
 	{
 		_isBattleNow = true;
@@ -386,6 +479,11 @@ public class UCArena
 		startFight();
 	}
 	
+	/**
+	 * Splits the players into different teams and teleports them to their starting positions.<br>
+	 * This method clears all current points and assigns each player to a {@code UCPoint}.<br>
+	 * It also broadcasts the start of the match to all participants.
+	 */
 	public void splitMembersAndTeleport()
 	{
 		final UCPoint[] positions = getPoints();
@@ -421,6 +519,12 @@ public class UCArena
 		broadcastRecord(ExPVPMatchRecord.UPDATE, 0);
 	}
 	
+	/**
+	 * Sends a match record packet to all players in the arena.<br>
+	 * It also sends a death notification if the {@code type} is {@code ExPVPMatchRecord.UPDATE}.
+	 * @param type The type of the match record to broadcast.
+	 * @param teamType The specific team type associated with the record.
+	 */
 	public void broadcastRecord(int type, int teamType)
 	{
 		final ExPVPMatchRecord packet = new ExPVPMatchRecord(type, teamType, this);
@@ -445,6 +549,11 @@ public class UCArena
 		}
 	}
 	
+	/**
+	 * Initiates the combat phase of the arena.<br>
+	 * This method spawns towers for every {@code UCTeam}.<br>
+	 * It also assigns a {@code Team} color to each {@code Player} based on their team index.
+	 */
 	public void startFight()
 	{
 		for (UCTeam team : _teams)
@@ -460,6 +569,11 @@ public class UCArena
 		}
 	}
 	
+	/**
+	 * Clears all team assignments for players in the arena.<br>
+	 * Resets player stats and states to their default values.<br>
+	 * Teleports players back to their original location or to town.
+	 */
 	public void removeTeams()
 	{
 		for (UCTeam team : _teams)
@@ -485,7 +599,7 @@ public class UCArena
 					if (!restore.isEmpty())
 					{
 						final String[] split = restore.split(";");
-						player.teleToLocation(Integer.parseInt(split[0]), Integer.parseInt(split[1]), Integer.parseInt(split[2]), true);
+						player.teleToLocation(Integer.parseInt(split[0]), Integer.parseInt(split[1]), Integer.parseInt(split[2]), 0, true);
 					}
 					else
 					{
@@ -496,21 +610,39 @@ public class UCArena
 		}
 	}
 	
+	/**
+	 * Checks if a battle is currently in progress.
+	 * @return {@code true} if the battle is active, {@code false} otherwise.
+	 */
 	public boolean isBattleNow()
 	{
 		return _isBattleNow;
 	}
 	
+	/**
+	 * Updates the current battle status of the arena.<br>
+	 * Sets whether a fight is currently taking place.
+	 * @param value The new status to set as {@code true} for active battles or {@code false} otherwise.
+	 */
 	public void setIsBattleNow(boolean value)
 	{
 		_isBattleNow = value;
 	}
 	
+	/**
+	 * Adds a new reward to the arena.<br>
+	 * This method updates the list of rewards for this {@code UCArena}.
+	 * @param ucReward The {@code UCReward} object to add.
+	 */
 	public void setReward(UCReward ucReward)
 	{
 		_rewards.add(ucReward);
 	}
 	
+	/**
+	 * Retrieves the list of rewards for this arena.
+	 * @return a {@code List} containing all {@code UCReward} objects.
+	 */
 	public List<UCReward> getRewards()
 	{
 		return _rewards;

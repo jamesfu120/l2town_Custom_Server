@@ -30,10 +30,21 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for adding experience to an {@code ElementalSpirit}.<br>
+ * This class is triggered when a player uses an item that grants spirit experience.
  * @author Mobius
  */
 public class AddSpiritExp implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item to provide experience to a spirit.<br>
+	 * This method checks if the user is a {@code Player}.<br>
+	 * It identifies the correct spirit based on the {@code Item} ID and applies experience.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean indicating if the action should be forced.
+	 * @return {@code true} if the item was successfully used and experience was added, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -84,6 +95,14 @@ public class AddSpiritExp implements IItemHandler
 		return false;
 	}
 	
+	/**
+	 * Verifies if the player can interact with the spirit.<br>
+	 * Checks if the player is currently in combat.<br>
+	 * Checks if the spirit has reached its maximum level and experience.
+	 * @param player The {@code Player} attempting the action.
+	 * @param spirit The {@code ElementalSpirit} being interacted with.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	private boolean checkConditions(Player player, ElementalSpirit spirit)
 	{
 		if (player.isInBattle())

@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.creature;
 
 /**
+ * Defines the different types of attacks that a {@code creature} can perform.<br>
+ * This enumeration is used to categorize combat actions for mechanics and animations.
  * @author UnAfraid
  */
 public enum AttackType
@@ -28,11 +30,21 @@ public enum AttackType
 	
 	private final int _mask;
 	
+	/**
+	 * Creates a new {@code AttackType} instance.<br>
+	 * This constructor assigns the bitwise mask to the internal field.
+	 * @param mask The integer value representing the specific attack type.
+	 */
 	private AttackType(int mask)
 	{
 		_mask = mask;
 	}
 	
+	/**
+	 * Returns the bitmask value associated with this {@code AttackType}.<br>
+	 * This value is used to identify specific attack properties.
+	 * @return The integer mask for the current attack type.
+	 */
 	public int getMask()
 	{
 		return _mask;

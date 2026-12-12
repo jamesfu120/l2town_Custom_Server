@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Rooney AI
+ * Defines the artificial intelligence behavior for the {@code Rooney} NPC.<br>
+ * This class handles how the entity interacts with players and other creatures within its area.
  * @author malyelfik
  */
 public class Rooney extends Script
@@ -76,14 +77,25 @@ public class Rooney extends Script
 		new Location(186074, -118154, -3312)
 	};
 	
+	/**
+	 * Initializes the {@code Rooney} script.<br>
+	 * Registers the creature ID and sets up spawn locations.
+	 */
 	private Rooney()
 	{
 		addCreatureSeeId(ROONEY);
 		addSpawn(ROONEY, getRandomEntry(LOCATIONS), false, 0);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Rooney} NPC.<br>
+	 * This method processes teleport logic and dialogue based on script values.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("TELEPORT") && !npc.isDecayed())
 		{
@@ -114,28 +126,38 @@ public class Rooney extends Script
 				{
 					npc.teleToLocation(getRandomEntry(LOCATIONS), false);
 					npc.setScriptValue(0);
-					return null;
+					return;
 				}
 			}
 			
 			npc.setScriptValue(aiVal + 1);
-			startQuestTimer("TELEPORT", 60000, npc, null);
+			startScriptTimer("TELEPORT", 60000, npc);
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player} and if the NPC has a specific script value.<br>
+	 * If both conditions are met, it welcomes the player and starts a teleport timer.
+	 * @param npc The {@code Npc} instance that sees the creature.
+	 * @param creature The {@code Creature} instance that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		if (creature.isPlayer() && npc.isScriptValue(0))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, "Welcome!");
-			startQuestTimer("TELEPORT", 60000, npc, null);
+			startScriptTimer("TELEPORT", 60000, npc);
 			npc.setScriptValue(1);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rooney} class.<br>
+	 * It initializes a new instance of the {@code Rooney} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Rooney();

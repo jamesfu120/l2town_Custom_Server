@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.clan.enums;
 
 /**
+ * Represents the various possible states of a {@code ClanWar}.<br>
+ * This enum is used to track the current progress and status of clan warfare events.
  * @author Mobius
  */
 public enum ClanWarState

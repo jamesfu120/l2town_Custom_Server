@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="35100" level="70" type="Merchant" name="Sayres" title="Chamberlain">
+	<npc id="35100" level="75" type="Merchant" name="Sayres" title="Chamberlain">
 		<parameters>
 			<param name="fnAgitBuff" value="castlebuff" />
 			<param name="MoveAroundSocial" value="0" />
@@ -22,10 +22,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -44,16 +44,16 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35101" level="70" type="Folk" name="Grad" title="Wyvern Manager">
+	<npc id="35101" level="75" type="Folk" name="Grad" title="Wyvern Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -72,17 +72,17 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35102" level="70" type="Merchant" name="Greenspan" title="Mercenary Manager">
+	<npc id="35102" level="75" type="Merchant" name="Greenspan" title="Mercenary Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -101,7 +101,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="35103" level="70" type="Merchant" name="Manor Manager" title="Gludio">
+	<npc id="35103" level="75" type="Merchant" name="Manor Manager" title="Gludio">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="150" />
@@ -109,9 +109,9 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -130,7 +130,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35104" level="70" type="Folk" name="Tyron" title="Sir">
+	<npc id="35104" level="75" type="Folk" name="Tyron" title="Sir">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -138,10 +138,10 @@
 		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<equipment rhand="74" /> <!-- rhand: Katana -->
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -163,8 +163,8 @@
 	<npc id="35105" level="20" type="Artefact" name="Dion Holy Artifact">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="40" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="342.5127" hpRegen="2.5" mp="192" mpRegen="1.2" />
 			<attack physical="44.32863" magical="30.2707" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="86.87049" magical="63.56806" />
@@ -185,14 +185,14 @@
 			<height normal="98" />
 		</collision>
 	</npc>
-	<npc id="35106" level="65" type="Defender" name="Duke Byron Ashton">
+	<npc id="35106" level="83" type="Defender" name="Duke Byron Ashton">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="79" /> <!-- rhand: Sword of Damascus -->
 		<acquire exp="688" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="38355.9060587002" hpRegen="8.5" mp="5332.2" mpRegen="3" />
-			<attack physical="3298.27085008098" magical="750.763809564873" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3298.27085008098" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="353.86144" magical="258.94045" />
 			<speed>
 				<walk ground="50" />
@@ -217,14 +217,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35107" level="62" type="Defender" name="Ivano" title="Sir">
+	<npc id="35107" level="81" type="Defender" name="Ivano" title="Sir">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="142" /> <!-- rhand: Keshanberk -->
-		<acquire exp="655" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="656" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34617.7253215841" hpRegen="8.5" mp="5126.4" mpRegen="3" />
-			<attack physical="3036.96805390282" magical="691.285164307598" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3036.96805390282" magical="691.285164307598" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.61127" magical="252.90333" />
 			<speed>
 				<walk ground="50" />
@@ -249,14 +249,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35108" level="60" type="Defender" name="Royal Knight" title="Dion">
+	<npc id="35108" level="79" type="Defender" name="Royal Knight" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="76" lhand="2497" /> <!-- rhand: Sword of Delusion lhand: Full Plate Shield -->
 		<acquire exp="624" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3127.82459333517" hpRegen="8.5" mp="1641" mpRegen="3" />
-			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="246.65326" shield="124" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
@@ -281,7 +281,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35109" level="58" type="Defender" name="Court Sorcerer" title="Dion">
+	<npc id="35109" level="77" type="Defender" name="Court Sorcerer" title="Dion">
 		<parameters>
 			<skill name="DDMagic" id="4026" level="1" /> <!-- Gludio Flame -->
 		</parameters>
@@ -289,7 +289,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="325" /> <!-- rhand: Horn of Glory -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
@@ -317,7 +317,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35110" level="58" type="Defender" name="Court Sorcerer" title="Dion">
+	<npc id="35110" level="77" type="Defender" name="Court Sorcerer" title="Dion">
 		<parameters>
 			<skill name="MagicHeal" id="4027" level="1" /> <!-- Gludio Heal -->
 		</parameters>
@@ -325,9 +325,9 @@
 		<sex>FEMALE</sex>
 		<equipment rhand="193" /> <!-- rhand: Stick of Faith -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -353,14 +353,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35111" level="58" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35111" level="77" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="94" /> <!-- rhand: Bec de Corbin -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -385,14 +385,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35112" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35112" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -417,14 +417,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35113" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35113" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2499" /> <!-- rhand: Elven Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -449,14 +449,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35114" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35114" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="276" /> <!-- rhand: Elven Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -481,14 +481,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35115" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35115" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -513,14 +513,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35116" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35116" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -545,14 +545,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35117" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35117" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -577,14 +577,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35118" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35118" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -609,14 +609,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35119" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35119" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -641,14 +641,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35120" level="56" type="Defender" name="Guard" title="Dion">
+	<npc id="35120" level="75" type="Defender" name="Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -673,14 +673,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35121" level="60" type="Defender" name="Royal Knight" title="Dion">
+	<npc id="35121" level="79" type="Defender" name="Royal Knight" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="76" lhand="2497" /> <!-- rhand: Sword of Delusion lhand: Full Plate Shield -->
 		<acquire exp="624" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3127.82459333517" hpRegen="8.5" mp="1641" mpRegen="3" />
-			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="246.65326" shield="124" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
@@ -705,7 +705,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35122" level="58" type="Defender" name="Court Sorcerer" title="Dion">
+	<npc id="35122" level="77" type="Defender" name="Court Sorcerer" title="Dion">
 		<parameters>
 			<skill name="DDMagic" id="4026" level="1" /> <!-- Gludio Flame -->
 		</parameters>
@@ -713,7 +713,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="325" /> <!-- rhand: Horn of Glory -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
@@ -741,7 +741,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35123" level="58" type="Defender" name="Court Sorcerer" title="Dion">
+	<npc id="35123" level="77" type="Defender" name="Court Sorcerer" title="Dion">
 		<parameters>
 			<skill name="MagicHeal" id="4027" level="1" /> <!-- Gludio Heal -->
 		</parameters>
@@ -749,9 +749,9 @@
 		<sex>FEMALE</sex>
 		<equipment rhand="193" /> <!-- rhand: Stick of Faith -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -777,14 +777,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35124" level="58" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35124" level="77" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="94" /> <!-- rhand: Bec de Corbin -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -809,14 +809,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35125" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35125" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="93" /> <!-- rhand: Winged Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -841,14 +841,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35126" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35126" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2499" /> <!-- rhand: Elven Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -873,14 +873,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35127" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35127" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="276" /> <!-- rhand: Elven Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -905,14 +905,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35128" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35128" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -937,14 +937,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35129" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35129" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -969,14 +969,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35130" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35130" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1001,14 +1001,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35131" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35131" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1033,14 +1033,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35132" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35132" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1065,14 +1065,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35133" level="56" type="Defender" name="Court Guard" title="Dion">
+	<npc id="35133" level="75" type="Defender" name="Court Guard" title="Dion">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1097,7 +1097,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35134" level="56" type="CastleDoorman" name="Gatekeeper" title="Dion">
+	<npc id="35134" level="75" type="CastleDoorman" name="Gatekeeper" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1122,10 +1122,10 @@
 		</parameters>
 		<race>MERCENARY</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1149,7 +1149,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35135" level="56" type="CastleDoorman" name="Gatekeeper" title="Dion">
+	<npc id="35135" level="75" type="CastleDoorman" name="Gatekeeper" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1174,10 +1174,10 @@
 		</parameters>
 		<race>MERCENARY</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1201,7 +1201,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35136" level="56" type="CastleDoorman" name="Gatekeeper" title="Dion">
+	<npc id="35136" level="75" type="CastleDoorman" name="Gatekeeper" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1226,10 +1226,10 @@
 		</parameters>
 		<race>MERCENARY</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1253,7 +1253,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35137" level="70" type="Folk" name="Mass Gatekeeper" title="Dion">
+	<npc id="35137" level="75" type="Folk" name="Mass Gatekeeper" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1263,10 +1263,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1285,7 +1285,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35138" level="70" type="CastleDoorman" name="Outer Doorman" title="Dion">
+	<npc id="35138" level="75" type="CastleDoorman" name="Outer Doorman" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1301,10 +1301,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1323,7 +1323,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35139" level="70" type="CastleDoorman" name="Inner Doorman" title="Dion">
+	<npc id="35139" level="75" type="CastleDoorman" name="Inner Doorman" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1339,10 +1339,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1361,7 +1361,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35140" level="70" type="Folk" name="Blacksmith" title="Dion">
+	<npc id="35140" level="75" type="Folk" name="Blacksmith" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -1369,9 +1369,9 @@
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<equipment rhand="89" /> <!-- rhand: Big Hammer -->
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1390,16 +1390,16 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="35141" level="70" type="Warehouse" name="Warehouse Keeper" title="Dion">
+	<npc id="35141" level="75" type="Warehouse" name="Warehouse Keeper" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="150" />
 		</parameters>
 		<race>DWARF</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1418,7 +1418,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="35142" level="70" type="Merchant" name="Crosby" title="Chamberlain">
+	<npc id="35142" level="75" type="Merchant" name="Crosby" title="Chamberlain">
 		<parameters>
 			<param name="fnAgitBuff" value="castlebuff" />
 			<param name="MoveAroundSocial" value="0" />
@@ -1440,10 +1440,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1462,16 +1462,16 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35143" level="70" type="Folk" name="Hodler" title="Wyvern Manager">
+	<npc id="35143" level="75" type="Folk" name="Hodler" title="Wyvern Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1490,17 +1490,17 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35144" level="70" type="Merchant" name="Mercenary Manager Sanford" title="Mercenary Manager">
+	<npc id="35144" level="75" type="Merchant" name="Mercenary Manager Sanford" title="Mercenary Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1519,7 +1519,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="35145" level="70" type="Merchant" name="Manor Manager" title="Dion">
+	<npc id="35145" level="75" type="Merchant" name="Manor Manager" title="Dion">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="150" />
@@ -1527,9 +1527,9 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1548,7 +1548,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35146" level="70" type="Folk" name="Gibbson" title="Herald">
+	<npc id="35146" level="75" type="Folk" name="Gibbson" title="Herald">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -1556,10 +1556,10 @@
 		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<equipment rhand="74" /> <!-- rhand: Katana -->
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1581,8 +1581,8 @@
 	<npc id="35147" level="20" type="Artefact" name="Giran Holy Artifact">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="40" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="342.5127" hpRegen="2.5" mp="192" mpRegen="1.2" />
 			<attack physical="44.32863" magical="30.2707" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="86.87049" magical="63.56806" />
@@ -1603,14 +1603,14 @@
 			<height normal="98" />
 		</collision>
 	</npc>
-	<npc id="35148" level="65" type="Defender" name="Baron Carmon Esthus">
+	<npc id="35148" level="83" type="Defender" name="Baron Carmon Esthus">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="79" /> <!-- rhand: Sword of Damascus -->
 		<acquire exp="688" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="38355.9060587002" hpRegen="8.5" mp="5332.2" mpRegen="3" />
-			<attack physical="3298.27085008098" magical="750.763809564873" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3298.27085008098" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="353.86144" magical="258.94045" />
 			<speed>
 				<walk ground="50" />
@@ -1635,14 +1635,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35149" level="62" type="Defender" name="Ulric" title="Sir">
+	<npc id="35149" level="81" type="Defender" name="Ulric" title="Sir">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="142" /> <!-- rhand: Keshanberk -->
-		<acquire exp="655" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="656" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34617.7253215841" hpRegen="8.5" mp="5126.4" mpRegen="3" />
-			<attack physical="3036.96805390282" magical="691.285164307598" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3036.96805390282" magical="691.285164307598" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.61127" magical="252.90333" />
 			<speed>
 				<walk ground="50" />
@@ -1667,14 +1667,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35150" level="60" type="Defender" name="Royal Knight" title="Giran">
+	<npc id="35150" level="79" type="Defender" name="Royal Knight" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="76" lhand="2497" /> <!-- rhand: Sword of Delusion lhand: Full Plate Shield -->
 		<acquire exp="624" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3127.82459333517" hpRegen="8.5" mp="1641" mpRegen="3" />
-			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="246.65326" shield="124" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
@@ -1699,7 +1699,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35151" level="58" type="Defender" name="Court Sorcerer" title="Giran">
+	<npc id="35151" level="77" type="Defender" name="Court Sorcerer" title="Giran">
 		<parameters>
 			<skill name="DDMagic" id="4026" level="1" /> <!-- Gludio Flame -->
 		</parameters>
@@ -1707,7 +1707,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="325" /> <!-- rhand: Horn of Glory -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
@@ -1735,7 +1735,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35152" level="58" type="Defender" name="Court Sorcerer" title="Giran">
+	<npc id="35152" level="77" type="Defender" name="Court Sorcerer" title="Giran">
 		<parameters>
 			<skill name="MagicHeal" id="4027" level="1" /> <!-- Gludio Heal -->
 		</parameters>
@@ -1743,9 +1743,9 @@
 		<sex>FEMALE</sex>
 		<equipment rhand="193" /> <!-- rhand: Stick of Faith -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -1771,14 +1771,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35153" level="58" type="Defender" name="Court Guard" title="Giran">
+	<npc id="35153" level="77" type="Defender" name="Court Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="94" /> <!-- rhand: Bec de Corbin -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -1803,14 +1803,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35154" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35154" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1835,14 +1835,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35155" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35155" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2499" /> <!-- rhand: Elven Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1867,14 +1867,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35156" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35156" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="276" /> <!-- rhand: Elven Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1899,14 +1899,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35157" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35157" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1931,14 +1931,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35158" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35158" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1963,14 +1963,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35159" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35159" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -1995,14 +1995,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35160" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35160" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2027,14 +2027,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35161" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35161" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2059,14 +2059,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35162" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35162" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2091,14 +2091,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35163" level="60" type="Defender" name="Royal Knight" title="Giran">
+	<npc id="35163" level="79" type="Defender" name="Royal Knight" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="76" lhand="2497" /> <!-- rhand: Sword of Delusion lhand: Full Plate Shield -->
 		<acquire exp="624" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3127.82459333517" hpRegen="8.5" mp="1641" mpRegen="3" />
-			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="246.65326" shield="124" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
@@ -2123,7 +2123,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35164" level="58" type="Defender" name="Court Sorcerer" title="Giran">
+	<npc id="35164" level="77" type="Defender" name="Court Sorcerer" title="Giran">
 		<parameters>
 			<skill name="DDMagic" id="4026" level="1" /> <!-- Gludio Flame -->
 		</parameters>
@@ -2131,7 +2131,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="325" /> <!-- rhand: Horn of Glory -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
@@ -2159,7 +2159,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35165" level="58" type="Defender" name="Court Sorcerer" title="Giran">
+	<npc id="35165" level="77" type="Defender" name="Court Sorcerer" title="Giran">
 		<parameters>
 			<skill name="MagicHeal" id="4027" level="1" /> <!-- Gludio Heal -->
 		</parameters>
@@ -2167,9 +2167,9 @@
 		<sex>FEMALE</sex>
 		<equipment rhand="193" /> <!-- rhand: Stick of Faith -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -2195,14 +2195,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35166" level="58" type="Defender" name="Court Guard" title="Giran">
+	<npc id="35166" level="77" type="Defender" name="Court Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="94" /> <!-- rhand: Bec de Corbin -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -2227,14 +2227,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35167" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35167" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="93" /> <!-- rhand: Winged Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2259,14 +2259,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35168" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35168" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2499" /> <!-- rhand: Elven Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2291,14 +2291,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35169" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35169" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="276" /> <!-- rhand: Elven Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2323,14 +2323,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35170" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35170" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2355,14 +2355,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35171" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35171" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2387,14 +2387,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35172" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35172" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2419,14 +2419,14 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35173" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35173" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2451,14 +2451,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35174" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35174" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2" /> <!-- rhand: Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2483,14 +2483,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35175" level="56" type="Defender" name="Guard" title="Giran">
+	<npc id="35175" level="75" type="Defender" name="Guard" title="Giran">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="14" /> <!-- rhand: Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2515,7 +2515,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35176" level="56" type="CastleDoorman" name="Gatekeeper" title="Giran">
+	<npc id="35176" level="75" type="CastleDoorman" name="Gatekeeper" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2540,10 +2540,10 @@
 		</parameters>
 		<race>MERCENARY</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2567,7 +2567,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35177" level="56" type="CastleDoorman" name="Gatekeeper" title="Giran">
+	<npc id="35177" level="75" type="CastleDoorman" name="Gatekeeper" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2592,10 +2592,10 @@
 		</parameters>
 		<race>MERCENARY</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2619,7 +2619,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35178" level="56" type="CastleDoorman" name="Gatekeeper" title="Giran">
+	<npc id="35178" level="75" type="CastleDoorman" name="Gatekeeper" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2644,10 +2644,10 @@
 		</parameters>
 		<race>MERCENARY</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2671,7 +2671,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35179" level="70" type="Folk" name="Mass Gatekeeper" title="Giran">
+	<npc id="35179" level="75" type="Folk" name="Mass Gatekeeper" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2681,10 +2681,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2703,7 +2703,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35180" level="70" type="CastleDoorman" name="Outer Doorman" title="Giran">
+	<npc id="35180" level="75" type="CastleDoorman" name="Outer Doorman" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2719,10 +2719,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2741,7 +2741,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35181" level="70" type="CastleDoorman" name="Inner Doorman" title="Giran">
+	<npc id="35181" level="75" type="CastleDoorman" name="Inner Doorman" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2757,10 +2757,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2779,7 +2779,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35182" level="70" type="Folk" name="Blacksmith" title="Giran">
+	<npc id="35182" level="75" type="Folk" name="Blacksmith" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="93" />
@@ -2787,9 +2787,9 @@
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<equipment rhand="89" /> <!-- rhand: Big Hammer -->
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2808,16 +2808,16 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="35183" level="70" type="Warehouse" name="Warehouse Keeper" title="Giran">
+	<npc id="35183" level="75" type="Warehouse" name="Warehouse Keeper" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="150" />
 		</parameters>
 		<race>DWARF</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="500" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="500" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2836,7 +2836,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="35184" level="70" type="Merchant" name="Saul" title="Chamberlain">
+	<npc id="35184" level="75" type="Merchant" name="Saul" title="Chamberlain">
 		<parameters>
 			<param name="fnAgitBuff" value="castlebuff" />
 			<param name="MoveAroundSocial" value="0" />
@@ -2859,10 +2859,10 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="12" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2881,16 +2881,16 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35185" level="70" type="Folk" name="Bryce" title="Wyvern Manager">
+	<npc id="35185" level="75" type="Folk" name="Bryce" title="Wyvern Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2909,17 +2909,17 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="35186" level="70" type="Merchant" name="Arvid" title="Mercenary Manager">
+	<npc id="35186" level="75" type="Merchant" name="Arvid" title="Mercenary Manager">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2938,7 +2938,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="35187" level="70" type="Merchant" name="Manor Manager" title="Giran">
+	<npc id="35187" level="75" type="Merchant" name="Manor Manager" title="Giran">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="150" />
@@ -2946,9 +2946,9 @@
 		</parameters>
 		<race>HUMAN</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -2967,7 +2967,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35188" level="70" type="Folk" name="Holmes" title="Sir">
+	<npc id="35188" level="75" type="Folk" name="Holmes" title="Sir">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2975,10 +2975,10 @@
 		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<equipment rhand="74" /> <!-- rhand: Katana -->
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -3000,8 +3000,8 @@
 	<npc id="35189" level="20" type="Artefact" name="Oren Holy Artifact">
 		<race>ETC</race>
 		<sex>ETC</sex>
-		<acquire sp="10" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="40" sp="10" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="342.5127" hpRegen="2.5" mp="192" mpRegen="1.2" />
 			<attack physical="44.32863" magical="30.2707" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="86.87049" magical="63.56806" />
@@ -3022,14 +3022,14 @@
 			<height normal="98" />
 		</collision>
 	</npc>
-	<npc id="35190" level="56" type="Defender" name="Balthus Van Dyke" title="Duke">
+	<npc id="35190" level="83" type="Defender" name="Balthus Van Dyke" title="Duke">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="79" /> <!-- rhand: Sword of Damascus -->
 		<acquire exp="688" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="38355.9060587002" hpRegen="8.5" mp="5332.2" mpRegen="3" />
-			<attack physical="3298.27085008098" magical="750.763809564873" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="3298.27085008098" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="353.86144" magical="258.94045" />
 			<speed>
 				<walk ground="50" />
@@ -3054,14 +3054,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35191" level="62" type="Defender" name="Quant" title="Sir">
+	<npc id="35191" level="81" type="Defender" name="Quant" title="Sir">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="142" /> <!-- rhand: Keshanberk -->
-		<acquire exp="655" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="656" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34617.7253215841" hpRegen="8.5" mp="5126.4" mpRegen="3" />
-			<attack physical="3036.96805390282" magical="691.285164307598" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3036.96805390282" magical="691.285164307598" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="345.61127" magical="252.90333" />
 			<speed>
 				<walk ground="50" />
@@ -3086,14 +3086,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35192" level="60" type="Defender" name="Royal Knight" title="Oren">
+	<npc id="35192" level="79" type="Defender" name="Royal Knight" title="Oren">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="76" lhand="2497" /> <!-- rhand: Sword of Delusion lhand: Full Plate Shield -->
 		<acquire exp="624" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3127.82459333517" hpRegen="8.5" mp="1641" mpRegen="3" />
-			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="929.930814318487" magical="635.022195830619" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="246.65326" shield="124" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
@@ -3118,7 +3118,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35193" level="58" type="Defender" name="Court Sorcerer" title="Oren">
+	<npc id="35193" level="77" type="Defender" name="Court Sorcerer" title="Oren">
 		<parameters>
 			<skill name="DDMagic" id="4026" level="1" /> <!-- Gludio Flame -->
 		</parameters>
@@ -3126,7 +3126,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="325" /> <!-- rhand: Horn of Glory -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
@@ -3154,7 +3154,7 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
-	<npc id="35194" level="58" type="Defender" name="Court Sorcerer" title="Oren">
+	<npc id="35194" level="77" type="Defender" name="Court Sorcerer" title="Oren">
 		<parameters>
 			<skill name="MagicHeal" id="4027" level="1" /> <!-- Gludio Heal -->
 		</parameters>
@@ -3162,9 +3162,9 @@
 		<sex>FEMALE</sex>
 		<equipment rhand="193" /> <!-- rhand: Stick of Faith -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="22" int="41" dex="21" wit="20" con="27" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -3190,14 +3190,14 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="35195" level="58" type="Defender" name="Court Guard" title="Oren">
+	<npc id="35195" level="77" type="Defender" name="Court Guard" title="Oren">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="94" /> <!-- rhand: Bec de Corbin -->
 		<acquire exp="592" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2856.7687256316" hpRegen="8.5" mp="1574" mpRegen="3" />
-			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="856.44055895414" magical="584.837886935576" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="328.27073" magical="240.21427" />
 			<speed>
 				<walk ground="50" />
@@ -3222,14 +3222,14 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35196" level="56" type="Defender" name="Guard" title="Oren">
+	<npc id="35196" level="75" type="Defender" name="Guard" title="Oren">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -3254,14 +3254,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35197" level="56" type="Defender" name="Guard" title="Oren">
+	<npc id="35197" level="75" type="Defender" name="Guard" title="Oren">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="2499" /> <!-- rhand: Elven Long Sword -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -3286,14 +3286,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35198" level="56" type="Defender" name="Guard" title="Oren">
+	<npc id="35198" level="75" type="Defender" name="Guard" title="Oren">
 		<race>CASTLE_GUARD</race>
 		<sex>MALE</sex>
 		<equipment rhand="276" /> <!-- rhand: Elven Bow -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />
@@ -3318,14 +3318,14 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35199" level="56" type="Defender" name="Guard" title="Oren">
+	<npc id="35199" level="75" type="Defender" name="Guard" title="Oren">
 		<race>CASTLE_GUARD</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="16" /> <!-- rhand: Great Spear -->
-		<acquire exp="561" sp="1" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<acquire exp="562" sp="1" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="30" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<speed>
 				<walk ground="50" />

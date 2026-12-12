@@ -20,56 +20,91 @@
  */
 package quests.Q10431_TheSealOfPunishmentDenOfEvil;
 
-import org.l2jmobius.gameserver.data.enums.CategoryType;
+import java.util.HashSet;
+import java.util.Set;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * The Seal of Punishment: Den of Evil (10431)
- * @author Stayway
+ * @author Stayway, Trevor The Third, Mobius
  */
 public class Q10431_TheSealOfPunishmentDenOfEvil extends Quest
 {
 	// NPCs
 	private static final int JOKEL = 33868;
 	private static final int CHAIREN = 32655;
-	private static final int[] RAGNA_ORC =
+	private static final int RAGNA_ORC_WARRIOR = 22692;
+	private static final int RAGNA_ORC_HERO = 22693;
+	private static final int RAGNA_ORC_COMMANDER = 22694;
+	private static final int RAGNA_ORC_HEALER = 22695;
+	private static final int RAGNA_ORC_SHAMAN = 22696;
+	private static final int RANGA_ORC_PRIEST = 22697;
+	private static final int RAGNA_ORC_ARCHER = 22698;
+	private static final int RAGNA_ORC_SNIPER = 22699;
+	private static final int VARANGKAS_DRE_VANUL = 22701;
+	private static final int VARANGKAS_DESTROYER = 22702;
+	private static final int[] MONSTERS =
 	{
-		22692, // Ragna Orc Warriors
-		22693, // Ragna Orc Heroes
-		22694, // Ragna Orc Commanders
-		22695, // Ragna Orc Healers
-		22696, // Ragna Orc Shamans
-		22697, // Ragna Orc Priests
-		22698, // Ragna Orc Archers
-		22699, // Ragna Orc Snipers
-		22701, // Varangka's Dre Vanuls
-		22702, // Varangka's Destroyers
+		RAGNA_ORC_WARRIOR,
+		RAGNA_ORC_HERO,
+		RAGNA_ORC_COMMANDER,
+		RAGNA_ORC_HEALER,
+		RAGNA_ORC_SHAMAN,
+		RANGA_ORC_PRIEST,
+		RAGNA_ORC_ARCHER,
+		RAGNA_ORC_SNIPER,
+		VARANGKAS_DRE_VANUL,
+		VARANGKAS_DESTROYER,
 	};
 	
-	// Item
+	// Items
 	private static final int EVIL_FREED_SOUL = 36715;
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 81;
 	private static final int MAX_LEVEL = 84;
+	private static final Set<Integer> TRACKING_EVIL_CATEGORY = new HashSet<>();
+	static
+	{
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.DUELIST.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.PHOENIX_KNIGHT.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.HELL_KNIGHT.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.ADVENTURER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.EVA_TEMPLAR.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.SWORD_MUSE.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.WIND_RIDER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.SHILLIEN_TEMPLAR.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.SPECTRAL_DANCER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.GHOST_HUNTER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.GRAND_KHAVATARI.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.DOOMBRINGER.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.MALE_SOUL_HOUND.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.FEMALE_SOUL_HOUND.getId());
+		TRACKING_EVIL_CATEGORY.add(PlayerClass.JUDICATOR.getId());
+	}
+	
+	// Rewards
+	private static final int EXP_REWARD = 28240800;
+	private static final int SP_REWARD = 6777;
+	private static final int GUILD_COINS_REWARD = 60;
 	
 	public Q10431_TheSealOfPunishmentDenOfEvil()
 	{
 		super(10431);
 		addStartNpc(JOKEL);
 		addTalkId(JOKEL, CHAIREN);
-		addKillId(RAGNA_ORC);
+		addKillId(MONSTERS);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "conditions.htm");
+		addCondStart(p -> TRACKING_EVIL_CATEGORY.contains(p.getPlayerClass().getId()), "conditions.htm");
 		registerQuestItems(EVIL_FREED_SOUL);
-		addCondMaxLevel(MAX_LEVEL, "33868-06.html");
-		addCondMinLevel(MIN_LEVEL, "33868-06.html");
-		addCondNotRace(Race.ERTHEIA, "noErtheia.html");
-		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "nocond.html");
 	}
 	
 	@Override
@@ -93,75 +128,39 @@ public class Q10431_TheSealOfPunishmentDenOfEvil extends Quest
 			}
 			case "33868-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
 			case "32655-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
-			case "reward_9546":
-			case "reward_9547":
-			case "reward_9548":
-			case "reward_9549":
-			case "reward_9550":
-			case "reward_9551":
+			case "32655-06.html":
 			{
 				if (!qs.isCond(3))
 				{
 					break;
 				}
 				
-				final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
-				giveItems(player, stoneId, 15);
-				giveStoryQuestReward(player, 60);
-				final long count = getQuestItemsCount(player, EVIL_FREED_SOUL);
-				if ((count >= 50) && (count < 100))
-				{
-					addExpAndSp(player, 28240800, 6777);
-				}
-				else if ((count >= 100) && (count < 200))
-				{
-					addExpAndSp(player, 56481600, 13554);
-				}
-				else if ((count >= 200) && (count < 300))
-				{
-					addExpAndSp(player, 84722400, 20331);
-				}
-				else if ((count >= 300) && (count < 400))
-				{
-					addExpAndSp(player, 112963200, 27108);
-				}
-				else if ((count >= 400) && (count < 500))
-				{
-					addExpAndSp(player, 141204000, 33835);
-				}
-				else if ((count >= 500) && (count < 600))
-				{
-					addExpAndSp(player, 169444800, 40662);
-				}
-				else if ((count >= 600) && (count < 700))
-				{
-					addExpAndSp(player, 197685600, 47439);
-				}
-				else if ((count >= 700) && (count < 800))
-				{
-					addExpAndSp(player, 225926400, 54216);
-				}
-				else if ((count >= 800) && (count < 900))
-				{
-					addExpAndSp(player, 254167200, 60993);
-				}
-				else if (count >= 900)
-				{
-					addExpAndSp(player, 282408000, 67770);
-				}
-				
+				giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+				addExpAndSp(player, EXP_REWARD, SP_REWARD);
 				qs.exitQuest(false, true);
-				htmltext = "32655-06.html";
+				htmltext = event;
 				break;
 			}
 		}
@@ -174,38 +173,48 @@ public class Q10431_TheSealOfPunishmentDenOfEvil extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		switch (qs.getState())
 		{
-			case JOKEL:
+			case State.CREATED:
 			{
-				if (qs.isCreated())
+				if (npc.getId() == JOKEL)
 				{
 					htmltext = "33868-01.htm";
 				}
-				else if (qs.isCond(1))
+				break;
+			}
+			case State.STARTED:
+			{
+				if ((npc.getId() == JOKEL) && (qs.isCond(1)))
 				{
 					htmltext = "33868-05.html";
 				}
-				else if (qs.isCompleted())
+				else if (npc.getId() == CHAIREN)
 				{
-					htmltext = getAlreadyCompletedMsg(player);
+					switch (qs.getCond())
+					{
+						case 1:
+						{
+							htmltext = "32655-01.html";
+							break;
+						}
+						case 2:
+						{
+							htmltext = "32655-04.html";
+							break;
+						}
+						case 3:
+						{
+							htmltext = "32655-05.html";
+							break;
+						}
+					}
 				}
 				break;
 			}
-			case CHAIREN:
+			case State.COMPLETED:
 			{
-				if (qs.isCond(1))
-				{
-					htmltext = "32655-01.html";
-				}
-				else if (qs.isCond(2))
-				{
-					htmltext = "32655-04.html";
-				}
-				else if (qs.isCond(3))
-				{
-					htmltext = "32655-05.html";
-				}
+				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}
@@ -216,19 +225,11 @@ public class Q10431_TheSealOfPunishmentDenOfEvil extends Quest
 	private void giveItem(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if (qs != null)
+		if ((qs != null) && qs.isCond(2))
 		{
-			giveItems(player, EVIL_FREED_SOUL, 1);
-			if (qs.isCond(2))
+			if (giveItemRandomly(player, EVIL_FREED_SOUL, 1, 50, 1, true))
 			{
-				if (getQuestItemsCount(player, EVIL_FREED_SOUL) >= 50)
-				{
-					qs.setCond(3, true);
-				}
-				else
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
+				qs.setCond(3, true);
 			}
 		}
 	}

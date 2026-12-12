@@ -16,8 +16,6 @@
  */
 package org.l2jmobius.gameserver.mechanics.conditions;
 
-import java.util.List;
-
 import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
@@ -28,26 +26,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Checks Sweeper conditions:
- * <ul>
- * <li>Minimum checks, player not null, skill not null.</li>
- * <li>Checks if the target isn't null, is dead and spoiled.</li>
- * <li>Checks if the sweeper player is the target spoiler, or is in the spoiler party.</li>
- * <li>Checks if the corpse is too old.</li>
- * <li>Checks inventory limit and weight max load won't be exceed after sweep.</li>
- * </ul>
- * If two or more conditions aren't meet at the same time, one message per condition will be shown.
+ * Validates whether a player meets all requirements to perform a sweep action.<br>
+ * It checks for valid targets, party membership, corpse age, and inventory capacity.<br>
+ * If multiple conditions fail, it provides specific feedback messages for each failure.
  * @author Zoey76
  */
 public class ConditionPlayerCanSweep extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new instance of {@code ConditionPlayerCanSweep}.<br>
+	 * This constructor sets the internal state for the sweep condition.
+	 * @param value The boolean value to be used by the condition.
+	 */
 	public ConditionPlayerCanSweep(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Validates if a player can perform the sweep action on a target.<br>
+	 * This method checks for ownership, corpse age, and inventory capacity.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being targeted by the action.
+	 * @param skill The {@code Skill} used to perform the sweep.
+	 * @param item The {@code ItemTemplate} associated with the action.
+	 * @return {@code true} if all conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -55,11 +61,11 @@ public class ConditionPlayerCanSweep extends Condition
 		if (effector.isPlayer() && (skill != null))
 		{
 			final Player sweeper = effector.asPlayer();
-			final List<WorldObject> targets = skill.getTargetList(sweeper);
-			if (targets != null)
+			final WorldObject mainTarget = skill.getTarget(sweeper, false, false, false);
+			if (mainTarget != null)
 			{
 				Attackable target;
-				for (WorldObject objTarget : targets)
+				for (WorldObject objTarget : skill.getTargetsAffected(sweeper, mainTarget))
 				{
 					if ((objTarget != null) && objTarget.isAttackable())
 					{

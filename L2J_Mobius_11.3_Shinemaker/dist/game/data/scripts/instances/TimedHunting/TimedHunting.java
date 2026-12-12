@@ -35,12 +35,13 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * Manages the logic for timed hunting instances.<br>
+ * This class handles the lifecycle of a {@code TimedHuntingZone} and manages player interactions within it.
  * @author Mobius, Tanatos, Notorion
  */
 public class TimedHunting extends InstanceScript
 {
-	// NPCs
-	// Fioren's Crystal Prison
+	// NPCs are in Fioren's Crystal Prison.
 	private static final int FIOREN = 34634;
 	private static final int RESEARCHERS_TELEPORTER_105 = 34529; // Storm Isle
 	private static final int RESEARCHERS_TELEPORTER_110 = 34618; // Isle of Prayer
@@ -138,6 +139,11 @@ public class TimedHunting extends InstanceScript
 		1020, // Tower of Insolence
 	};
 	
+	/**
+	 * Initializes the {@code TimedHunting} script.<br>
+	 * This constructor sets up the required NPC templates and talk IDs.<br>
+	 * It prepares the instance for hunting events.
+	 */
 	public TimedHunting()
 	{
 		super(TEMPLATE_IDS);
@@ -165,6 +171,14 @@ public class TimedHunting extends InstanceScript
 		addKillId(PANTHEON_MONSTERS);
 	}
 	
+	/**
+	 * Handles specific events triggered within the timed hunting instance.<br>
+	 * This method processes logic such as entering a zone based on an event string.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -201,124 +215,144 @@ public class TimedHunting extends InstanceScript
 				player.teleToLocation(huntingZone.getEnterLocation(), world);
 			}
 		}
-		else if (event.equals("toFieldOfSilence"))
+		else
 		{
-			player.teleToLocation(FIELD_OF_SILENCE);
-		}
-		else if (event.equals("toFieldOfWhispers"))
-		{
-			if (player.getLevel() < 110)
+			switch (event)
 			{
-				return "34646-1.html";
-			}
-			
-			player.teleToLocation(FIELD_OF_WHISPERS);
-		}
-		else if (event.equals("toAlligatorBeach"))
-		{
-			if (player.getLevel() < 115)
-			{
-				return "34646-1.html";
-			}
-			
-			player.teleToLocation(ALLIGATOR_BEACH);
-		}
-		else if (event.equals("toAlligatorIsland"))
-		{
-			if (player.getLevel() < 120)
-			{
-				return "34646-1.html";
-			}
-			
-			player.teleToLocation(ALLIGATOR_ISLAND);
-		}
-		else if (event.equals("BAIUM_ENTER")) // Logic to allow entry into Baium zone.
-		{
-			// 1. Time Validation
-			final Calendar now = Calendar.getInstance();
-			final int day = now.get(Calendar.DAY_OF_WEEK);
-			final int hour = now.get(Calendar.HOUR_OF_DAY);
-			final int minute = now.get(Calendar.MINUTE);
-			final int second = now.get(Calendar.SECOND);
-			
-			boolean isOpen = false;
-			final int targetDay = Calendar.WEDNESDAY;
-			final int startHour = 22;
-			final int startMinute = 0;
-			final int endHour = 23;
-			final int endMinute = 0;
-			
-			if (day == targetDay)
-			{
-				long currentTotalSeconds = (hour * 3600) + (minute * 60) + second;
-				long startTotalSeconds = (startHour * 3600) + (startMinute * 60);
-				long endTotalSeconds = (endHour * 3600) + (endMinute * 60);
-				
-				if ((currentTotalSeconds >= startTotalSeconds) && (currentTotalSeconds < endTotalSeconds))
+				case "toFieldOfSilence":
 				{
-					isOpen = true;
-				}
-			}
-			
-			if (!isOpen && !player.isGM())
-			{
-				return "34616.html";
-			}
-			
-			// 2. Baium Status Validation
-			final int status = GrandBossManager.getInstance().getStatus(BAIUM_BOSS_ID);
-			if (status == 3) // DEAD
-			{
-				return "34616.html";
-			}
-			
-			// 3. Castle Validation
-			boolean hasCastle = false;
-			if (player.getClan() != null)
-			{
-				final int castleId = player.getClan().getCastleId();
-				if ((castleId == 5) || (castleId == 8))
-				{
-					hasCastle = true;
-				}
-			}
-			
-			if (!hasCastle && !player.isGM())
-			{
-				player.sendMessage("You don't belong here!");
-				return null;
-			}
-			
-			// 4. Instance Management (Template ID 1020)
-			Instance world = null;
-			for (Instance instance : InstanceManager.getInstance().getInstances())
-			{
-				if (instance.getTemplateId() == 1020)
-				{
-					world = instance;
+					player.teleToLocation(FIELD_OF_SILENCE);
 					break;
 				}
-			}
-			
-			if (world == null)
-			{
-				world = InstanceManager.getInstance().createInstance(1020, player);
-			}
-			
-			if (world != null)
-			{
-				player.setInstance(world);
-				player.teleToLocation(BAIUM_TELEPORT_LOC, world);
-			}
-			else
-			{
-				player.sendMessage("Error creating Baium instance.");
+				case "toFieldOfWhispers":
+				{
+					if (player.getLevel() < 110)
+					{
+						return "34646-1.html";
+					}
+					
+					player.teleToLocation(FIELD_OF_WHISPERS);
+					break;
+				}
+				case "toAlligatorBeach":
+				{
+					if (player.getLevel() < 115)
+					{
+						return "34646-1.html";
+					}
+					
+					player.teleToLocation(ALLIGATOR_BEACH);
+					break;
+				}
+				case "toAlligatorIsland":
+				{
+					if (player.getLevel() < 120)
+					{
+						return "34646-1.html";
+					}
+					
+					player.teleToLocation(ALLIGATOR_ISLAND);
+					break;
+				}
+				case "BAIUM_ENTER": // Logic to allow entry into Baium zone.
+				{
+					// 1. Time Validation.
+					final Calendar now = Calendar.getInstance();
+					final int day = now.get(Calendar.DAY_OF_WEEK);
+					final int hour = now.get(Calendar.HOUR_OF_DAY);
+					final int minute = now.get(Calendar.MINUTE);
+					final int second = now.get(Calendar.SECOND);
+					
+					boolean isOpen = false;
+					final int targetDay = Calendar.WEDNESDAY;
+					final int startHour = 22;
+					final int startMinute = 0;
+					final int endHour = 23;
+					final int endMinute = 0;
+					
+					if (day == targetDay)
+					{
+						long currentTotalSeconds = (hour * 3600) + (minute * 60) + second;
+						long startTotalSeconds = (startHour * 3600) + (startMinute * 60);
+						long endTotalSeconds = (endHour * 3600) + (endMinute * 60);
+						
+						if ((currentTotalSeconds >= startTotalSeconds) && (currentTotalSeconds < endTotalSeconds))
+						{
+							isOpen = true;
+						}
+					}
+					
+					final boolean isGM = player.isGM();
+					if (!isOpen && !isGM)
+					{
+						return "34616.html";
+					}
+					
+					// 2. Baium Status Validation.
+					final int status = GrandBossManager.getInstance().getStatus(BAIUM_BOSS_ID);
+					if (status == 3) // DEAD
+					{
+						return "34616.html";
+					}
+					
+					// 3. Castle Validation.
+					boolean hasCastle = false;
+					if (player.getClan() != null)
+					{
+						final int castleId = player.getClan().getCastleId();
+						if ((castleId == 5) || (castleId == 8))
+						{
+							hasCastle = true;
+						}
+					}
+					
+					if (!hasCastle && !isGM)
+					{
+						player.sendMessage("You don't belong here!");
+						return null;
+					}
+					
+					// 4. Instance Management (Template ID 1020).
+					Instance world = null;
+					for (Instance instance : InstanceManager.getInstance().getInstances())
+					{
+						if (instance.getTemplateId() == 1020)
+						{
+							world = instance;
+							break;
+						}
+					}
+					
+					if (world == null)
+					{
+						world = InstanceManager.getInstance().createInstance(1020, player);
+					}
+					
+					if (world != null)
+					{
+						player.setInstance(world);
+						player.teleToLocation(BAIUM_TELEPORT_LOC, world);
+					}
+					else
+					{
+						player.sendMessage("Error creating Baium instance.");
+					}
+					break;
+				}
 			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the kill happened in a specific instance and grants a bonus to the {@code Player}.<br>
+	 * The reward is only given based on a random chance and certain conditions.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet instead of the player.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -329,10 +363,18 @@ public class TimedHunting extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the instance context.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == SPACETEMPORAL_RIFT)
+		final int npcId = npc.getId();
+		if (npcId == SPACETEMPORAL_RIFT)
 		{
 			return "34616.html";
 		}
@@ -341,12 +383,17 @@ public class TimedHunting extends InstanceScript
 		final String htmltext = null;
 		if (isInInstance(instance))
 		{
-			return npc.getId() + ".html";
+			return npcId + ".html";
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TimedHunting} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TimedHunting();

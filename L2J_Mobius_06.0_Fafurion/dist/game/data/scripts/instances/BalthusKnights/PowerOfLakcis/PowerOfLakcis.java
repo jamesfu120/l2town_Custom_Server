@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10556_ForgottenPowerStartOfFate.Q10556_ForgottenPowerStartOfFate;
 
 /**
- * Power of Lakcis instance zone.
+ * This class defines the logic for the {@code PowerOfLakcis} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Kazumi
  */
 public final class PowerOfLakcis extends InstanceScript
@@ -40,12 +41,25 @@ public final class PowerOfLakcis extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 279;
 	
+	/**
+	 * Initializes the {@code PowerOfLakcis} instance script.<br>
+	 * Sets the template ID to {@code 279}.<br>
+	 * Registers the first talk NPC with ID {@code 34393}.
+	 */
 	public PowerOfLakcis()
 	{
 		super(TEMPLATE_ID);
 		addFirstTalkId(MASTER_HEALER);
 	}
 	
+	/**
+	 * Handles the dialogue when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks the race of the {@code Player}.<br>
+	 * It returns a specific HTML file based on whether the player is a Human, Elf, or Dark Elf.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the path to the dialogue HTML file, or {@code null} if no instance is found.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -72,6 +86,14 @@ public final class PowerOfLakcis extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method checks for the {@code enterInstance} event to move players into the zone.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} object involved in the event.
+	 * @param player The {@code Player} object involved in the event.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -88,6 +110,11 @@ public final class PowerOfLakcis extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PowerOfLakcis} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PowerOfLakcis();

@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 
 /**
- * @version $Revision: 1.1.2.2.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a player to quit managing their recipe shop.<br>
+ * This packet is sent when a user chooses to close the recipe shop interface.
  */
 public class RequestRecipeShopManageQuit extends ClientPacket
 {

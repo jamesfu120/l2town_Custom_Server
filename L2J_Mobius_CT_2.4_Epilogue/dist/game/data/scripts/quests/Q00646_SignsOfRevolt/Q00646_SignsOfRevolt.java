@@ -44,8 +44,13 @@ public class Q00646_SignsOfRevolt extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState qs = getQuestState(player, true);
-		qs.exitQuest(true);
-		return (player.getLevel() >= MIN_LEVEL) ? "32016-01.html" : "32016-02.html";
+		// Only a character carrying a state left over from before the field was rebalanced has one to drop.
+		final QuestState qs = getQuestState(player, false);
+		if (qs != null)
+		{
+			qs.exitQuest(true);
+		}
+		
+		return player.getLevel() >= MIN_LEVEL ? "32016-01.html" : "32016-02.html";
 	}
 }

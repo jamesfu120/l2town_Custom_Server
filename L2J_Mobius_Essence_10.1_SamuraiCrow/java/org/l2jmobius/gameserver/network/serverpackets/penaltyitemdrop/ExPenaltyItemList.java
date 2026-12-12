@@ -32,10 +32,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This class represents a server packet containing a list of items dropped as a penalty.<br>
+ * It is used to inform the client about specific {@code Item} instances resulting from a penalty action.
+ */
 public class ExPenaltyItemList extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPenaltyItemList} for a specific player.<br>
+	 * This packet is used to send penalty item information to the client.
+	 * @param player The {@code Player} who will receive this packet.
+	 */
 	public ExPenaltyItemList(Player player)
 	{
 		_player = player;
@@ -64,7 +73,8 @@ public class ExPenaltyItemList extends ServerPacket
 			for (ItemPenaltyHolder holder : listItems.reversed())
 			{
 				final Item item = _player.getItemPenalty().getItemByObjectId(holder.getItemObjectId());
-				buffer.writeInt(item.getObjectId()); // On/off unknown value specific to an item, possibly ID used to restore the global list.
+				final int objectId = item.getObjectId();
+				buffer.writeInt(objectId); // On/off unknown value specific to an item, possibly ID used to restore the global list.
 				buffer.writeInt((int) (holder.getDateLost().getTime() / 1000)); // Time when the item was lost, in seconds
 				buffer.writeLong(FeatureConfig.ITEM_PENALTY_RESTORE_ADENA); // Adena price for restoration
 				buffer.writeInt(FeatureConfig.ITEM_PENALTY_RESTORE_LCOIN); // Lcoin price for restoration
@@ -83,7 +93,7 @@ public class ExPenaltyItemList extends ServerPacket
 				buffer.writeInt(-9999); // Observed as -9999 on JP servers; purpose unclear.
 				buffer.writeShort(1); // Unknown
 				buffer.writeByte(0); // Unknown
-				buffer.writeInt(item.getObjectId()); // On/off unknown value specific to the item, possibly ID used to restore the global list.
+				buffer.writeInt(objectId); // On/off unknown value specific to the item, possibly ID used to restore the global list.
 			}
 		}
 	}

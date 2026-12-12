@@ -29,6 +29,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a magic skill is successfully launched.<br>
+ * It contains information about the {@code Creature} who cast the skill and the target {@code WorldObject}.
+ */
 public class MagicSkillLaunched extends ServerPacket
 {
 	private final int _objectId;
@@ -36,6 +40,15 @@ public class MagicSkillLaunched extends ServerPacket
 	private final int _skillLevel;
 	private final Collection<WorldObject> _targets;
 	
+	/**
+	 * This constructor initializes a new {@code MagicSkillLaunched} packet.<br>
+	 * It sets the data for a magic skill being cast by a creature.<br>
+	 * If the {@code targets} collection is {@code null}, it defaults to the casting creature.
+	 * @param creature The {@code Creature} who is performing the action.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being used.
+	 * @param targets A {@code Collection} of {@code WorldObject} entities affected by the skill.
+	 */
 	public MagicSkillLaunched(Creature creature, int skillId, int skillLevel, Collection<WorldObject> targets)
 	{
 		_objectId = creature.getObjectId();
@@ -50,11 +63,28 @@ public class MagicSkillLaunched extends ServerPacket
 		_targets = targets;
 	}
 	
+	/**
+	 * Creates a new {@code MagicSkillLaunched} packet for a single target.<br>
+	 * This constructor handles the logic of targeting a specific {@code WorldObject}.<br>
+	 * If the provided {@code target} is {@code null}, it defaults to the {@code creature} itself.
+	 * @param creature The {@code Creature} who launched the skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being used.
+	 * @param target The {@code WorldObject} that is being targeted by the skill.
+	 */
 	public MagicSkillLaunched(Creature creature, int skillId, int skillLevel, WorldObject target)
 	{
 		this(creature, skillId, skillLevel, Collections.singletonList(target == null ? creature : target));
 	}
 	
+	/**
+	 * This constructor creates a {@code MagicSkillLaunched} packet for a basic skill.<br>
+	 * It uses the default {@code SkillCastingType.NORMAL}.<br>
+	 * The creature itself is set as the primary target.
+	 * @param creature The {@code Creature} that launched the skill.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being used.
+	 */
 	public MagicSkillLaunched(Creature creature, int skillId, int skillLevel)
 	{
 		this(creature, skillId, skillLevel, Collections.singletonList(creature));

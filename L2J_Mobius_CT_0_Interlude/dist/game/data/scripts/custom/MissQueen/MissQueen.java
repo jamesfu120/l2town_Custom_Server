@@ -27,6 +27,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * This class handles the logic for the {@code MissQueen} quest script.<br>
+ * It manages player interactions and state transitions related to this specific quest.
+ */
 public class MissQueen extends Script
 {
 	// NPC
@@ -52,6 +56,11 @@ public class MissQueen extends Script
 		new Location(-82032, 150160, -3127, 16500) // Gludin Village
 	};
 	
+	/**
+	 * Initializes the {@code MissQueen} script.<br>
+	 * This constructor spawns NPCs at predefined locations.<br>
+	 * It also registers the starting NPC and talk IDs.
+	 */
 	public MissQueen()
 	{
 		// Spawn the 11 NPCs.
@@ -65,13 +74,22 @@ public class MissQueen extends Script
 		addFirstTalkId(MISS_QUEEN);
 	}
 	
+	/**
+	 * Handles specific script events for the Miss Queen NPC.<br>
+	 * It checks player requirements to distribute coupons and returns the correct HTML file.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The filename of the HTML text to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = event;
 		if (event.equals("newbie_coupon"))
 		{
-			if ((player.getPlayerClass().level() == 0) && (player.getLevel() >= 6) && (player.getLevel() <= 25) && (player.getPkKills() <= 0))
+			final int playerLevel = player.getLevel();
+			if ((player.getPlayerClass().level() == 0) && (playerLevel >= 6) && (playerLevel <= 25) && (player.getPkKills() <= 0))
 			{
 				final QuestState qs = getQuestState(player, true);
 				if (qs.getInt("reward_1") == 1)
@@ -93,7 +111,8 @@ public class MissQueen extends Script
 		}
 		else if (event.equals("traveller_coupon"))
 		{
-			if ((player.getPlayerClass().level() == 1) && (player.getLevel() >= 6) && (player.getLevel() <= 25) && (player.getPkKills() <= 0))
+			final int playerLevel = player.getLevel();
+			if ((player.getPlayerClass().level() == 1) && (playerLevel >= 6) && (playerLevel <= 25) && (player.getPkKills() <= 0))
 			{
 				final QuestState qs = getQuestState(player, true);
 				if (qs.getInt("reward_2") == 1)
@@ -117,12 +136,24 @@ public class MissQueen extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the filename of the dialogue window.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "31760.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code MissQueen} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new MissQueen();

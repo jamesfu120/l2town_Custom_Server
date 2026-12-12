@@ -37,6 +37,7 @@
 		<fanRange>0;0;900;40</fanRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>80</magicLevel>
 		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
@@ -65,6 +66,7 @@
 		<effectRange>1100</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>80</magicLevel>
 		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">

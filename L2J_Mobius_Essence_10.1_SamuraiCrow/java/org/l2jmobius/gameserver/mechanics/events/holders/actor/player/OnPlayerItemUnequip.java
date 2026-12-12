@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} removes an item from their equipment.<br>
+ * It provides the necessary context for handling logic related to unequipping items.
  * @author Mobius
  */
 public class OnPlayerItemUnequip implements IBaseEvent
@@ -33,22 +35,43 @@ public class OnPlayerItemUnequip implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This event is triggered when a {@code Player} removes an {@code Item} from their equipment.<br>
+	 * It stores the specific player and the item involved in the action.
+	 * @param player The {@code Player} who unequipped the item.
+	 * @param item The {@code Item} that was removed from the player's equipment.
+	 */
 	public OnPlayerItemUnequip(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who unequipped an item.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} that was unequipped.<br>
+	 * This method returns the specific item instance associated with this event.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

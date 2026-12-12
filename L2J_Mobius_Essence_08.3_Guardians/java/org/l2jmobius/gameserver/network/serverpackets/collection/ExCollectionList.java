@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a server packet used to send a list of collections to the client.<br>
+ * It handles the serialization of collection data for display in the user interface.
  * @author Berezkin Nikolay
  */
 public class ExCollectionList extends ServerPacket
 {
 	private final int _category;
 	
+	/**
+	 * Creates a new {@code ExCollectionList} instance.<br>
+	 * This constructor initializes the collection with a specific category.
+	 * @param category The unique identifier for the collection category.
+	 */
 	public ExCollectionList(int category)
 	{
 		_category = category;

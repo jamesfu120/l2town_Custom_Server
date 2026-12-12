@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowSellCropList;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Manor manager AI.
+ * This class handles the artificial intelligence for the manor manager.<br>
+ * It manages interactions related to crop information and seed trading.
  * @author malyelfik
  */
 public class ManorManager extends Script
@@ -61,6 +62,11 @@ public class ManorManager extends Script
 		35187
 	};
 	
+	/**
+	 * Initializes the {@code ManorManager} instance.<br>
+	 * Registers the required NPC IDs for manor interactions.<br>
+	 * Sets up the initial talk and bypass triggers.
+	 */
 	public ManorManager()
 	{
 		addStartNpc(NPC);
@@ -68,6 +74,14 @@ public class ManorManager extends Script
 		addTalkId(NPC);
 	}
 	
+	/**
+	 * Handles specific events for the manor manager.<br>
+	 * It returns HTML text based on the provided event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The HTML text for the event or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,6 +100,15 @@ public class ManorManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML file to display based on manor settings.<br>
+	 * If the player is a clan leader of the correct castle, it shows the lord menu.<br>
+	 * Otherwise, it displays the standard manager menu or default NPC text.
+	 * @param npc The {@code Npc} entity interacting with the player.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The name of the HTML file to be displayed to the player.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -104,6 +127,12 @@ public class ManorManager extends Script
 	}
 	
 	// @formatter:off
+	/**
+	 * Handles requests sent to the manor NPC.<br>
+	 * This method processes actions like buying seeds, selling crops, and viewing manor information.<br>
+	 * It checks if the system is under maintenance before responding to the player.
+	 * @param event The {@code OnNpcManorBypass} event containing request details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MANOR_BYPASS)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id({35644, 35645, 35319, 35366, 36456, 35512, 35558, 35229, 35230, 35231, 35277, 35103, 35145, 35187})
@@ -166,10 +195,16 @@ public class ManorManager extends Script
 			default:
 			{
 				LOGGER.warning(getClass().getSimpleName() + ": " + player + " send unknown request id " + event.getRequest() + "!");
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code ManorManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ManorManager();

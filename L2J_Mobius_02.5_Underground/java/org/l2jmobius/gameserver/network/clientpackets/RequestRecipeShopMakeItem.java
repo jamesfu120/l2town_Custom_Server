@@ -26,6 +26,11 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.managers.RecipeManager;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Handles the client request to craft an item from a recipe shop.<br>
+ * This packet triggers the creation of an item based on the selected recipe.<br>
+ * It validates the player's actions and updates the game world accordingly.
+ */
 public class RequestRecipeShopMakeItem extends ClientPacket
 {
 	private int _id;

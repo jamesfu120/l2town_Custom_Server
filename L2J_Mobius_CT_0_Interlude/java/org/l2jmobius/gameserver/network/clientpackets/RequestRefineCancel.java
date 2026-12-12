@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExVariationCancelResult;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 
 /**
- * Format(ch) d
+ * Handles the request from a client to cancel an ongoing item refinement process.<br>
+ * This packet is used to stop the refining action before it completes.
  * @author -Wooden-, JankisLT
  */
 public class RequestRefineCancel extends ClientPacket
@@ -87,11 +88,12 @@ public class RequestRefineCancel extends ClientPacket
 		{
 			case C:
 			{
-				if (targetItem.getCrystalCount() < 1720)
+				final int crystalCount = targetItem.getCrystalCount();
+				if (crystalCount < 1720)
 				{
 					price = 95000;
 				}
-				else if (targetItem.getCrystalCount() < 2452)
+				else if (crystalCount < 2452)
 				{
 					price = 150000;
 				}
@@ -115,11 +117,12 @@ public class RequestRefineCancel extends ClientPacket
 			}
 			case A:
 			{
-				if (targetItem.getCrystalCount() < 2160)
+				final int crystalCount = targetItem.getCrystalCount();
+				if (crystalCount < 2160)
 				{
 					price = 330000;
 				}
-				else if (targetItem.getCrystalCount() < 2824)
+				else if (crystalCount < 2824)
 				{
 					price = 390000;
 				}
@@ -143,31 +146,41 @@ public class RequestRefineCancel extends ClientPacket
 			}
 		}
 		
-		// try to reduce the players adena
-		if (!player.reduceAdena(ItemProcessType.FEE, price, null, true))
+		// Serialize on the item and re-check augmentation under the lock so two concurrent cancels cannot both charge the fee.
+		synchronized (targetItem)
 		{
-			player.sendPacket(new ExVariationCancelResult(0));
-			return;
-		}
-		
-		// unequip item
-		final InventoryUpdate iu = new InventoryUpdate();
-		if (targetItem.isEquipped())
-		{
-			for (Item itm : player.getInventory().unEquipItemInSlotAndRecord(targetItem.getLocationSlot()))
+			if (!targetItem.isAugmented())
 			{
-				iu.addModifiedItem(itm);
+				player.sendPacket(new ExVariationCancelResult(0));
+				return;
 			}
+			
+			// try to reduce the players adena
+			if (!player.reduceAdena(ItemProcessType.FEE, price, null, true))
+			{
+				player.sendPacket(new ExVariationCancelResult(0));
+				return;
+			}
+			
+			// unequip item
+			final InventoryUpdate iu = new InventoryUpdate();
+			if (targetItem.isEquipped())
+			{
+				for (Item itm : player.getInventory().unEquipItemInSlotAndRecord(targetItem.getLocationSlot()))
+				{
+					iu.addModifiedItem(itm);
+				}
+			}
+			
+			// remove the augmentation
+			targetItem.removeAugmentation();
+			
+			// send ExVariationCancelResult
+			player.sendPacket(new ExVariationCancelResult(1));
+			
+			// send inventory update
+			iu.addModifiedItem(targetItem);
+			player.sendInventoryUpdate(iu);
 		}
-		
-		// remove the augmentation
-		targetItem.removeAugmentation();
-		
-		// send ExVariationCancelResult
-		player.sendPacket(new ExVariationCancelResult(1));
-		
-		// send inventory update
-		iu.addModifiedItem(targetItem);
-		player.sendInventoryUpdate(iu);
 	}
 }

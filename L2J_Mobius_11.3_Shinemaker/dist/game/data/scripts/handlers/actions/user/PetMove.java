@@ -17,17 +17,29 @@
 package handlers.actions.user;
 
 import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Pet move to target player action handler.
+ * Handles the action where a {@code Pet} moves toward a target {@code Player}.<br>
+ * This class processes the movement logic for pets following their owners.
  * @author Nik
  */
 public class PetMove implements IActionUserHandler
 {
+	/**
+	 * Handles the action for moving a pet to a target.<br>
+	 * It checks if the {@code Player} has a valid pet.<br>
+	 * It verifies if the pet is controllable and not disabled.<br>
+	 * If conditions are met, it moves the pet to the player's target location.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed True if the {@code Ctrl} key is pressed.
+	 * @param shiftPressed True if the {@code Shift} key is pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -46,13 +58,22 @@ public class PetMove implements IActionUserHandler
 		{
 			player.sendPacket(SystemMessageId.YOUR_PET_SERVITOR_IS_UNRESPONSIVE_AND_WILL_NOT_OBEY_ANY_ORDERS);
 		}
-		else if ((player.getTarget() != null) && (pet != player.getTarget()) && !pet.isMovementDisabled())
+		else
 		{
-			pet.setFollowStatus(false);
-			pet.getAI().setIntentionMoveTo(player.getTarget().getLocation());
+			final WorldObject target = player.getTarget();
+			if ((target != null) && (pet != target) && !pet.isMovementDisabled())
+			{
+				pet.setFollowStatus(false);
+				pet.getAI().setIntentionMoveTo(target.getLocation());
+			}
 		}
 	}
 	
+	/**
+	 * Checks if the current action belongs to a {@code Pet}.<br>
+	 * This method identifies actions performed by pets.
+	 * @return {@code true} if it is a pet action, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isPetAction()
 	{

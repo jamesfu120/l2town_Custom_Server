@@ -36,6 +36,9 @@ import org.l2jmobius.gameserver.network.serverpackets.attributechange.ExChangeAt
 import org.l2jmobius.gameserver.network.serverpackets.attributechange.ExChangeAttributeOk;
 
 /**
+ * Handles the client request to exchange attributes on an item.<br>
+ * This packet initiates the process of swapping {@code AttributeType} values between items.<br>
+ * It validates the requirements and sends back either a success or failure response.
  * @author Mobius
  */
 public class RequestChangeAttributeItem extends ClientPacket

@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to add a new member to the pledge show list.<br>
+ * It is used to update the visual display of members within a pledge group.
+ */
 public class PledgeShowMemberListAdd extends ServerPacket
 {
 	private final String _name;
@@ -34,6 +38,11 @@ public class PledgeShowMemberListAdd extends ServerPacket
 	private final int _isOnline;
 	private final int _pledgeType;
 	
+	/**
+	 * Creates a new {@code PledgeShowMemberListAdd} packet for a specific player.<br>
+	 * This method extracts the name, level, class ID, online status, and pledge type from the {@code Player}.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public PledgeShowMemberListAdd(Player player)
 	{
 		_name = player.getName();
@@ -43,6 +52,12 @@ public class PledgeShowMemberListAdd extends ServerPacket
 		_pledgeType = player.getPledgeType();
 	}
 	
+	/**
+	 * This constructor creates a new {@code PledgeShowMemberListAdd} packet.<br>
+	 * It extracts data from a {@code ClanMember} object to populate the packet fields.<br>
+	 * The packet is used to update the list of members in a pledge show.
+	 * @param cm The {@code ClanMember} whose information will be added to the packet.
+	 */
 	public PledgeShowMemberListAdd(ClanMember cm)
 	{
 		_name = cm.getName();

@@ -111,6 +111,11 @@ public class Q11024_PathOfDestinyBeginning extends Quest
 			}
 			case "34505-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 20))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(1, true);
 				htmltext = event;
@@ -237,35 +242,45 @@ public class Q11024_PathOfDestinyBeginning extends Quest
 				}
 				break;
 			}
-			case "shotsreward":
-			{
-				if (qs.isCond(1))
-				{
-					qs.setCond(2, true);
-					if (!player.getVariables().getBoolean(SHOTS_REWARD_CHECK_VAR, false))
-					{
-						player.getVariables().set(SHOTS_REWARD_CHECK_VAR, true);
-						
-						if (player.getRace() == Race.KAMAEL)
-						{
-							giveItems(player, SS_NG_NOVICE, 3000);
-							giveItems(player, BSS_NG_NOVICE, 3000);
-						}
-						else if (player.isMageClass())
-						{
-							giveItems(player, BSS_NG_NOVICE, 3000);
-						}
-						else
-						{
-							giveItems(player, SS_NG_NOVICE, 3000);
-						}
-					}
-				}
-				break;
-			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (event.equals("shotsreward"))
+		{
+			if (qs.isCond(1))
+			{
+				qs.setCond(2, true);
+				if (!player.getVariables().getBoolean(SHOTS_REWARD_CHECK_VAR, false))
+				{
+					player.getVariables().set(SHOTS_REWARD_CHECK_VAR, true);
+					
+					if (player.getRace() == Race.KAMAEL)
+					{
+						giveItems(player, SS_NG_NOVICE, 3000);
+						giveItems(player, BSS_NG_NOVICE, 3000);
+					}
+					else if (player.isMageClass())
+					{
+						giveItems(player, BSS_NG_NOVICE, 3000);
+					}
+					else
+					{
+						giveItems(player, SS_NG_NOVICE, 3000);
+					}
+				}
+			}
+		}
 	}
 	
 	@Override
@@ -294,7 +309,7 @@ public class Q11024_PathOfDestinyBeginning extends Quest
 						{
 							if (!player.isSimulatingTalking())
 							{
-								startQuestTimer("shotsreward", 100, npc, player);
+								startScriptTimer("shotsreward", 100, npc, player);
 								player.sendPacket(new ExTutorialShowId(14)); // Soulshots and Spiritshots
 							}
 						}

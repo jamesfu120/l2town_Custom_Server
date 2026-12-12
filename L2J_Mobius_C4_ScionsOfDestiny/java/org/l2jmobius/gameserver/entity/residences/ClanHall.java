@@ -42,6 +42,9 @@ import org.l2jmobius.gameserver.entity.zone.type.ClanHallZone;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Represents a clan-owned residence and headquarters in the game world.
+ */
 public abstract class ClanHall
 {
 	protected static final Logger LOGGER = Logger.getLogger(ClanHall.class.getName());
@@ -207,6 +210,10 @@ public abstract class ClanHall
 		}
 	}
 	
+	/**
+	 * Creates a clan hall from the given configuration, linking it to its owner clan or freeing it if the clan is missing.
+	 * @param set The {@code StatSet} with the hall configuration.
+	 */
 	public ClanHall(StatSet set)
 	{
 		_clanHallId = set.getInt("id");
@@ -232,7 +239,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return Id Of Clan hall
+	 * Retrieves the unique id of this hall.
+	 * @return The hall id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -240,7 +248,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return the Clan Hall name.
+	 * Retrieves the name of this hall.
+	 * @return The name as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -248,7 +257,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return OwnerId
+	 * Retrieves the owning clan id, or {@code 0} if unowned.
+	 * @return The owner clan id, or {@code 0}.
 	 */
 	public int getOwnerId()
 	{
@@ -256,7 +266,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return Desc
+	 * Retrieves the description of this hall.
+	 * @return The description as a {@code String}.
 	 */
 	public String getDesc()
 	{
@@ -264,7 +275,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return Location
+	 * Retrieves the location of this hall.
+	 * @return The location as a {@code String}.
 	 */
 	public String getLocation()
 	{
@@ -272,7 +284,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return all Door
+	 * Retrieves the doors of this hall, creating an empty list if none exist.
+	 * @return A {@code List} of {@code Door}.
 	 */
 	public List<Door> getDoors()
 	{
@@ -285,8 +298,9 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @param doorId
-	 * @return Door
+	 * Retrieves a door by its id.
+	 * @param doorId The door id.
+	 * @return The matching {@code Door}, or {@code null} if none.
 	 */
 	public Door getDoor(int doorId)
 	{
@@ -307,8 +321,9 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @param type
-	 * @return function with id
+	 * Retrieves the function of the given type.
+	 * @param type The function type id.
+	 * @return The {@code ClanHallFunction}, or {@code null} if absent.
 	 */
 	public ClanHallFunction getFunction(int type)
 	{
@@ -316,8 +331,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * Sets this clan halls zone
-	 * @param zone
+	 * Sets the zone of this hall.
+	 * @param zone The {@code ClanHallZone} to assign.
 	 */
 	public void setZone(ClanHallZone zone)
 	{
@@ -325,10 +340,11 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @param x
-	 * @param y
-	 * @param z
-	 * @return true if object is inside the zone
+	 * Checks whether the given coordinates lie inside this hall zone.
+	 * @param x The X coordinate.
+	 * @param y The Y coordinate.
+	 * @param z The Z coordinate.
+	 * @return {@code true} if inside the zone, {@code false} otherwise.
 	 */
 	public boolean checkIfInZone(int x, int y, int z)
 	{
@@ -336,14 +352,17 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * @return the zone of this clan hall
+	 * Retrieves the zone of this hall.
+	 * @return The {@code ClanHallZone}.
 	 */
 	public ClanHallZone getZone()
 	{
 		return _zone;
 	}
 	
-	/** Free this clan hall */
+	/**
+	 * Resets the hall, removing functions, clearing ownership, marking it free and persisting the change.
+	 */
 	public void free()
 	{
 		_ownerId = 0;
@@ -358,8 +377,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * Set owner if clan hall is free
-	 * @param clan
+	 * Assigns the given clan as owner when the hall is free, updating the hideout and broadcasting the change.
+	 * @param clan The {@code Clan} to set as owner.
 	 */
 	public void setOwner(Clan clan)
 	{
@@ -379,10 +398,10 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * Open or Close Door
-	 * @param player
-	 * @param doorId
-	 * @param open
+	 * Opens or closes a door, only if the player owns this hall.
+	 * @param player The interacting {@code Player}.
+	 * @param doorId The door id.
+	 * @param open {@code true} to open, {@code false} to close.
 	 */
 	public void openCloseDoor(Player player, int doorId, boolean open)
 	{
@@ -392,11 +411,21 @@ public abstract class ClanHall
 		}
 	}
 	
+	/**
+	 * Opens or closes the door with the given id.
+	 * @param doorId The door id.
+	 * @param open {@code true} to open, {@code false} to close.
+	 */
 	public void openCloseDoor(int doorId, boolean open)
 	{
 		openCloseDoor(getDoor(doorId), open);
 	}
 	
+	/**
+	 * Opens or closes the given door.
+	 * @param door The {@code Door} to modify.
+	 * @param open {@code true} to open, {@code false} to close.
+	 */
 	public void openCloseDoor(Door door, boolean open)
 	{
 		if (door != null)
@@ -412,6 +441,11 @@ public abstract class ClanHall
 		}
 	}
 	
+	/**
+	 * Opens or closes all doors, only if the player owns this hall.
+	 * @param player The {@code Player} toggling the doors.
+	 * @param open {@code true} to open, {@code false} to close.
+	 */
 	public void openCloseDoors(Player player, boolean open)
 	{
 		if ((player != null) && (player.getClanId() == _ownerId))
@@ -420,6 +454,10 @@ public abstract class ClanHall
 		}
 	}
 	
+	/**
+	 * Opens or closes every door of this hall.
+	 * @param open {@code true} to open, {@code false} to close.
+	 */
 	public void openCloseDoors(boolean open)
 	{
 		for (Door door : getDoors())
@@ -438,7 +476,9 @@ public abstract class ClanHall
 		}
 	}
 	
-	/** Banish Foreigner */
+	/**
+	 * Banishes players not in the owner clan from the zone.
+	 */
 	public void banishForeigners()
 	{
 		if (_zone != null)
@@ -451,7 +491,9 @@ public abstract class ClanHall
 		}
 	}
 	
-	/** Load All Functions */
+	/**
+	 * Loads this hall functions from the database into the functions map.
+	 */
 	protected void loadFunctions()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -473,8 +515,8 @@ public abstract class ClanHall
 	}
 	
 	/**
-	 * Remove function In List and in DB
-	 * @param functionType
+	 * Removes the given function from the map and the database.
+	 * @param functionType The function type id.
 	 */
 	public void removeFunction(int functionType)
 	{
@@ -492,6 +534,16 @@ public abstract class ClanHall
 		}
 	}
 	
+	/**
+	 * Adds or updates a function, charging the lease to the player.
+	 * @param player The acting {@code Player}.
+	 * @param type The function type id.
+	 * @param level The function level.
+	 * @param lease The lease fee to deduct.
+	 * @param rate The function rate.
+	 * @param addNew {@code true} to add a new function, {@code false} to update.
+	 * @return {@code true} on success, {@code false} otherwise.
+	 */
 	public boolean updateFunctions(Player player, int type, int level, int lease, long rate, boolean addNew)
 	{
 		if ((player == null) || ((lease > 0) && !player.destroyItemByItemId(null, Inventory.ADENA_ID, lease, null, true)))
@@ -522,26 +574,46 @@ public abstract class ClanHall
 		return true;
 	}
 	
+	/**
+	 * Retrieves the grade of this hall.
+	 * @return The grade as an {@code int} ({@code 0} in this base class).
+	 */
 	public int getGrade()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the lease paid-until timestamp.
+	 * @return The timestamp as a {@code long} ({@code 0} in this base class).
+	 */
 	public long getPaidUntil()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Retrieves the lease amount of this hall.
+	 * @return The lease as an {@code int} ({@code 0} in this base class).
+	 */
 	public int getLease()
 	{
 		return 0;
 	}
 	
+	/**
+	 * Indicates whether this hall can be sieged.
+	 * @return {@code true} if siegable, {@code false} otherwise ({@code false} in this base class).
+	 */
 	public boolean isSiegableHall()
 	{
 		return false;
 	}
 	
+	/**
+	 * Indicates whether this hall is currently free.
+	 * @return {@code true} if free, {@code false} otherwise.
+	 */
 	public boolean isFree()
 	{
 		return _isFree;

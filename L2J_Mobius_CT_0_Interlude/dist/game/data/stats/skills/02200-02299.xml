@@ -1,19 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2200" levels="3" name="Item - Jade Treasure Box">
-		<table name="#itemConsumeId">6495 6496 6497</table>
+	<skill id="2200" toLevel="3" name="Item - Jade Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6495</value>
+			<value level="2">6496</value>
+			<value level="3">6497</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -45,20 +42,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2201" levels="3" name="Item - Blue Treasure Box">
-		<table name="#itemConsumeId">6498 6499 6500</table>
+	<skill id="2201" toLevel="3" name="Item - Blue Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6498</value>
+			<value level="2">6499</value>
+			<value level="3">6500</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -102,20 +96,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2202" levels="3" name="Item - Yellow Treasure Box">
-		<table name="#itemConsumeId">6501 6502 6503</table>
+	<skill id="2202" toLevel="3" name="Item - Yellow Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6501</value>
+			<value level="2">6502</value>
+			<value level="3">6503</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -165,20 +156,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2203" levels="3" name="Item - Orange Treasure Box">
-		<table name="#itemConsumeId">6504 6505 6506</table>
+	<skill id="2203" toLevel="3" name="Item - Orange Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6504</value>
+			<value level="2">6505</value>
+			<value level="3">6506</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -210,20 +198,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2204" levels="3" name="Item - Violet Treasure Box">
-		<table name="#itemConsumeId">6507 6508 6509</table>
+	<skill id="2204" toLevel="3" name="Item - Violet Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6507</value>
+			<value level="2">6508</value>
+			<value level="3">6509</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -246,20 +231,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2205" levels="3" name="Item - Red Treasure Box">
-		<table name="#itemConsumeId">6510 6511 6512</table>
+	<skill id="2205" toLevel="3" name="Item - Red Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6510</value>
+			<value level="2">6511</value>
+			<value level="3">6512</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -282,20 +264,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2206" levels="3" name="Item - White Treasure Box">
-		<table name="#itemConsumeId">6513 6514 6515</table>
+	<skill id="2206" toLevel="3" name="Item - White Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6513</value>
+			<value level="2">6514</value>
+			<value level="3">6515</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -318,20 +297,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2207" levels="3" name="Item - Black Treasure Box">
-		<table name="#itemConsumeId">6516 6517 6518</table>
+	<skill id="2207" toLevel="3" name="Item - Black Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6516</value>
+			<value level="2">6517</value>
+			<value level="3">6518</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -354,103 +330,225 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2208" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2208" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2209" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2209" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2210" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2210" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2211" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2211" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2212" levels="1" name="Item - Blessed Scroll of Enchant Armor">
+	<skill id="2212" toLevel="1" name="Item - Blessed Scroll of Enchant Armor">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2213" levels="21" name="Escape - Talking Island Village">
-		<table name="#coordX">-84200 46915 9723 -45208 115158 -80831 -12728 15633 17860 83378 105760 111388 82916 85289 117052 146818 147922 43840 87326 149800 107946</table>
-		<table name="#coordY">244566 51441 15576 -112502 -178170 149808 122726 142962 170191 147999 113064 219331 53210 16225 76884 25807 -55316 -47779 -143370 -79999 -52280</table>
-		<table name="#coordZ">-3728 -2976 -4568 -240 -880 -3040 -3112 -2696 -3496 -3400 -3176 -3544 -1488 -3672 -2688 -2008 -2728 -792 -1319 -5568 -2408</table>
-		<table name="#itemConsumeId">7117 7118 7119 7120 7121 7122 7123 7124 7125 7126 7127 7128 7129 7130 7131 7132 7133 7134 7135 7618 7619</table>
+	<skill id="2213" toLevel="21" name="Escape - Talking Island Village">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7117</value>
+			<value level="2">7118</value>
+			<value level="3">7119</value>
+			<value level="4">7120</value>
+			<value level="5">7121</value>
+			<value level="6">7122</value>
+			<value level="7">7123</value>
+			<value level="8">7124</value>
+			<value level="9">7125</value>
+			<value level="10">7126</value>
+			<value level="11">7127</value>
+			<value level="12">7128</value>
+			<value level="13">7129</value>
+			<value level="14">7130</value>
+			<value level="15">7131</value>
+			<value level="16">7132</value>
+			<value level="17">7133</value>
+			<value level="18">7134</value>
+			<value level="19">7135</value>
+			<value level="20">7618</value>
+			<value level="21">7619</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
-				<x>#coordX</x>
-				<y>#coordY</y>
-				<z>#coordZ</z>
+				<x>
+					<value level="1">-84200</value>
+					<value level="2">46915</value>
+					<value level="3">9723</value>
+					<value level="4">-45208</value>
+					<value level="5">115158</value>
+					<value level="6">-80831</value>
+					<value level="7">-12728</value>
+					<value level="8">15633</value>
+					<value level="9">17860</value>
+					<value level="10">83378</value>
+					<value level="11">105760</value>
+					<value level="12">111388</value>
+					<value level="13">82916</value>
+					<value level="14">85289</value>
+					<value level="15">117052</value>
+					<value level="16">146818</value>
+					<value level="17">147922</value>
+					<value level="18">43840</value>
+					<value level="19">87326</value>
+					<value level="20">149800</value>
+					<value level="21">107946</value>
+				</x>
+				<y>
+					<value level="1">244566</value>
+					<value level="2">51441</value>
+					<value level="3">15576</value>
+					<value level="4">-112502</value>
+					<value level="5">-178170</value>
+					<value level="6">149808</value>
+					<value level="7">122726</value>
+					<value level="8">142962</value>
+					<value level="9">170191</value>
+					<value level="10">147999</value>
+					<value level="11">113064</value>
+					<value level="12">219331</value>
+					<value level="13">53210</value>
+					<value level="14">16225</value>
+					<value level="15">76884</value>
+					<value level="16">25807</value>
+					<value level="17">-55316</value>
+					<value level="18">-47779</value>
+					<value level="19">-143370</value>
+					<value level="20">-79999</value>
+					<value level="21">-52280</value>
+				</y>
+				<z>
+					<value level="1">-3728</value>
+					<value level="2">-2976</value>
+					<value level="3">-4568</value>
+					<value level="4">-240</value>
+					<value level="5">-880</value>
+					<value level="6">-3040</value>
+					<value level="7">-3112</value>
+					<value level="8">-2696</value>
+					<value level="9">-3496</value>
+					<value level="10">-3400</value>
+					<value level="11">-3176</value>
+					<value level="12">-3544</value>
+					<value level="13">-1488</value>
+					<value level="14">-3672</value>
+					<value level="15">-2688</value>
+					<value level="16">-2008</value>
+					<value level="17">-2728</value>
+					<value level="18">-792</value>
+					<value level="19">-1319</value>
+					<value level="20">-5568</value>
+					<value level="21">-2408</value>
+				</z>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2214" levels="10" name="Scroll of Escape to Giran Castle Town">
-		<table name="#coordX">-84200 46915 9723 -45208 115158 -118092 0 0 0 83378</table>
-		<table name="#coordY">244566 51441 15576 -112502 -178170 46955 0 0 0 147999</table>
-		<table name="#coordZ">-3728 -2976 -4568 -240 -880 342 0 0 0 -3400</table>
-		<table name="#itemConsumeId">7554 7555 7556 7557 7558 9716 0 0 0 7559</table>
+	<skill id="2214" toLevel="10" name="Scroll of Escape to Giran Castle Town">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7554</value>
+			<value level="2">7555</value>
+			<value level="3">7556</value>
+			<value level="4">7557</value>
+			<value level="5">7558</value>
+			<value level="6">9716</value>
+			<value level="7">0</value>
+			<value level="8">0</value>
+			<value level="9">0</value>
+			<value level="10">7559</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
-				<x>#coordX</x>
-				<y>#coordY</y>
-				<z>#coordZ</z>
+				<x>
+					<value level="1">-84200</value>
+					<value level="2">46915</value>
+					<value level="3">9723</value>
+					<value level="4">-45208</value>
+					<value level="5">115158</value>
+					<value level="6">-118092</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">83378</value>
+				</x>
+				<y>
+					<value level="1">244566</value>
+					<value level="2">51441</value>
+					<value level="3">15576</value>
+					<value level="4">-112502</value>
+					<value level="5">-178170</value>
+					<value level="6">46955</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">147999</value>
+				</y>
+				<z>
+					<value level="1">-3728</value>
+					<value level="2">-2976</value>
+					<value level="3">-4568</value>
+					<value level="4">-240</value>
+					<value level="5">-880</value>
+					<value level="6">342</value>
+					<value level="7">0</value>
+					<value level="8">0</value>
+					<value level="9">0</value>
+					<value level="10">-3400</value>
+				</z>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2215" levels="4" name="Item - Quest Special Box">
+	<skill id="2215" toLevel="4" name="Item - Quest Special Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -562,17 +660,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2216" levels="4" name="Item - Quest Special Fish">
+	<skill id="2216" toLevel="4" name="Item - Quest Special Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -624,17 +716,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2217" levels="5" name="Item - Quest Treasure Box">
+	<skill id="2217" toLevel="5" name="Item - Quest Treasure Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -787,17 +873,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2218" levels="3" name="Item - Quest Sac">
+	<skill id="2218" toLevel="3" name="Item - Quest Sac">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -871,17 +951,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2219" levels="2" name="Item - Quest Sac">
+	<skill id="2219" toLevel="2" name="Item - Quest Sac">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -941,20 +1015,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2220" levels="9" name="Item - Easy Green Fish">
-		<table name="#itemConsumeId">7726 7727 7728 7729 7730 7731 7732 7733 7734</table>
+	<skill id="2220" toLevel="9" name="Item - Easy Green Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7726</value>
+			<value level="2">7727</value>
+			<value level="3">7728</value>
+			<value level="4">7729</value>
+			<value level="5">7730</value>
+			<value level="6">7731</value>
+			<value level="7">7732</value>
+			<value level="8">7733</value>
+			<value level="9">7734</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1007,20 +1084,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2221" levels="9" name="Item - Easy Jade Fish">
-		<table name="#itemConsumeId">7735 7736 7737 7738 7739 7740 7741 7742 7743</table>
+	<skill id="2221" toLevel="9" name="Item - Easy Jade Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7735</value>
+			<value level="2">7736</value>
+			<value level="3">7737</value>
+			<value level="4">7738</value>
+			<value level="5">7739</value>
+			<value level="6">7740</value>
+			<value level="7">7741</value>
+			<value level="8">7742</value>
+			<value level="9">7743</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1073,20 +1153,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2222" levels="9" name="Item - Easy Blue Fish">
-		<table name="#itemConsumeId">7744 7745 7746 7747 7748 7749 7750 7751 7752</table>
+	<skill id="2222" toLevel="9" name="Item - Easy Blue Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7744</value>
+			<value level="2">7745</value>
+			<value level="3">7746</value>
+			<value level="4">7747</value>
+			<value level="5">7748</value>
+			<value level="6">7749</value>
+			<value level="7">7750</value>
+			<value level="8">7751</value>
+			<value level="9">7752</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1175,20 +1258,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2223" levels="9" name="Item - Easy Yellow Fish">
-		<table name="#itemConsumeId">7753 7754 7755 7756 7757 7758 7759 7760 7761</table>
+	<skill id="2223" toLevel="9" name="Item - Easy Yellow Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7753</value>
+			<value level="2">7754</value>
+			<value level="3">7755</value>
+			<value level="4">7756</value>
+			<value level="5">7757</value>
+			<value level="6">7758</value>
+			<value level="7">7759</value>
+			<value level="8">7760</value>
+			<value level="9">7761</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1295,20 +1381,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2224" levels="9" name="Item - Easy Orange Fish">
-		<table name="#itemConsumeId">7762 7763 7764 7765 7766 7767 7768 7769 7770</table>
+	<skill id="2224" toLevel="9" name="Item - Easy Orange Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7762</value>
+			<value level="2">7763</value>
+			<value level="3">7764</value>
+			<value level="4">7765</value>
+			<value level="5">7766</value>
+			<value level="6">7767</value>
+			<value level="7">7768</value>
+			<value level="8">7769</value>
+			<value level="9">7770</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1379,20 +1468,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2225" levels="9" name="Item - Easy Violet Fish">
-		<table name="#itemConsumeId">7771 7772 7773 7774 7775 7776 7777 7778 7779</table>
+	<skill id="2225" toLevel="9" name="Item - Easy Violet Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7771</value>
+			<value level="2">7772</value>
+			<value level="3">7773</value>
+			<value level="4">7774</value>
+			<value level="5">7775</value>
+			<value level="6">7776</value>
+			<value level="7">7777</value>
+			<value level="8">7778</value>
+			<value level="9">7779</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1445,20 +1537,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2226" levels="9" name="Item - Easy Red Fish">
-		<table name="#itemConsumeId">7780 7781 7782 7783 7784 7785 7786 7787 7788</table>
+	<skill id="2226" toLevel="9" name="Item - Easy Red Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7780</value>
+			<value level="2">7781</value>
+			<value level="3">7782</value>
+			<value level="4">7783</value>
+			<value level="5">7784</value>
+			<value level="6">7785</value>
+			<value level="7">7786</value>
+			<value level="8">7787</value>
+			<value level="9">7788</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1511,20 +1606,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2227" levels="9" name="Item - Easy White Fish">
-		<table name="#itemConsumeId">7789 7790 7791 7792 7793 7794 7795 7796 7797</table>
+	<skill id="2227" toLevel="9" name="Item - Easy White Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7789</value>
+			<value level="2">7790</value>
+			<value level="3">7791</value>
+			<value level="4">7792</value>
+			<value level="5">7793</value>
+			<value level="6">7794</value>
+			<value level="7">7795</value>
+			<value level="8">7796</value>
+			<value level="9">7797</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1577,20 +1675,23 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2228" levels="9" name="Item - Easy Black Fish">
-		<table name="#itemConsumeId">7798 7799 7800 7801 7802 7803 7804 7805 7806</table>
+	<skill id="2228" toLevel="9" name="Item - Easy Black Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">7798</value>
+			<value level="2">7799</value>
+			<value level="3">7800</value>
+			<value level="4">7801</value>
+			<value level="5">7802</value>
+			<value level="6">7803</value>
+			<value level="7">7804</value>
+			<value level="8">7805</value>
+			<value level="9">7806</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -1643,34 +1744,47 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2229" levels="8" name="Treasure Chest Key - 1">
-		<table name="#effectPoints">-1 -2 -3 -4 -5 -6 -7 -8</table>
-		<table name="#itemConsumeId">6665 6666 6667 6668 6669 6670 6671 6672</table>
+	<skill id="2229" toLevel="8" name="Treasure Chest Key - 1">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-1</value>
+			<value level="2">-2</value>
+			<value level="3">-3</value>
+			<value level="4">-4</value>
+			<value level="5">-5</value>
+			<value level="6">-6</value>
+			<value level="7">-7</value>
+			<value level="8">-8</value>
+		</effectPoint>
 		<effectRange>400</effectRange>
 		<hitTime>500</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">6665</value>
+			<value level="2">6666</value>
+			<value level="3">6667</value>
+			<value level="4">6668</value>
+			<value level="5">6669</value>
+			<value level="6">6670</value>
+			<value level="7">6671</value>
+			<value level="8">6672</value>
+		</itemConsumeId>
 		<magicLevel>10</magicLevel>
 		<reuseDelay>8000</reuseDelay>
-		<conditions msgId="109">
-			<target npcType="Chest" />
-		</conditions>
 		<effects>
 			<effect name="OpenChest" />
 		</effects>
 	</skill>
-	<skill id="2230" levels="1" name="Item - Theme Sound Crystal">
+	<skill id="2230" toLevel="1" name="Item - Theme Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2231" levels="1" name="Amulet: Protection of Valakas">
+	<skill id="2231" toLevel="1" name="Amulet: Protection of Valakas">
 		<!-- Amulet: Protection of Valakas. Increases one's resistance to attack when Valakas' attacks with its front claws. -->
 		<icon>icon.etc_blesscharm_ward_val_i00</icon>
 		<operateType>A2</operateType>
@@ -1690,7 +1804,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2232" levels="1" name="Amulet: Slay Valakas">
+	<skill id="2232" toLevel="1" name="Amulet: Slay Valakas">
 		<!-- Amulet: Slay Valakas. Increases one's P. Atk. when fighting against Valakas. -->
 		<icon>icon.etc_blesscharm_slay_val_i00</icon>
 		<operateType>A2</operateType>
@@ -1710,7 +1824,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2233" levels="1" name="Amulet: Flames of Valakas">
+	<skill id="2233" toLevel="1" name="Amulet: Flames of Valakas">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
@@ -1725,11 +1839,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2234" levels="1" name="Disrupting Arrow">
+	<skill id="2234" toLevel="1" name="Disrupting Arrow">
 		<!-- Shock temporarily Immobilizes target. -->
 		<icon>icon.etc_destory_soul_arrow_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
 		<abnormalType>STUN</abnormalType>
@@ -1737,7 +1851,7 @@
 		<castRange>900</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1400</effectRange>
-		<hitTime>500</hitTime>
+		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -1746,20 +1860,21 @@
 		<power>2320</power>
 		<reuseDelay>30000</reuseDelay>
 		<trait>SHOCK</trait>
-		<conditions msgId="113" addName="1">
-			<and>
-				<using kind="BOW" />
-				<player insideZoneId="2234" />
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2234</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="PhysicalDamage" />
 			<effect name="Stun" />
 		</effects>
 	</skill>
-	<skill id="2235" levels="1" name="Anteroom Door Key">
+	<skill id="2235" toLevel="1" name="Anteroom Door Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>2000</effectRange>
@@ -1770,9 +1885,6 @@
 		<magicLevel>1</magicLevel>
 		<power>100</power>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="19160002,19160003,19160004,19160005,19160006,19160007,19160008,19160009" />
-		</conditions>
 		<effects>
 			<effect name="OpenDoor">
 				<chance>100</chance>
@@ -1780,10 +1892,10 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2236" levels="1" name="Chapel Door Key">
+	<skill id="2236" toLevel="1" name="Chapel Door Key">
 		<castRange>1000</castRange> <!-- Epilogue Modification -->
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<effectPoint>-1</effectPoint>
 		<effectRange>2000</effectRange> <!-- Epilogue Modification -->
 		<hitTime>500</hitTime>
@@ -1792,9 +1904,6 @@
 		<itemConsumeId>8274</itemConsumeId> <!-- Chapel Key -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="19160002,19160003,19160004,19160005,19160006,19160007,19160008,19160009,19160010,19160011" /> <!-- Epilogue Modification -->
-		</conditions>
 		<effects>
 			<effect name="OpenDoor">
 				<chance>100</chance>
@@ -1802,9 +1911,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2237" levels="1" name="Altar Door Key">
+	<skill id="2237" toLevel="1" name="Altar Door Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>2000</effectRange>
@@ -1814,9 +1923,6 @@
 		<itemConsumeId>8275</itemConsumeId> <!-- Key of Darkness -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="19160012,19160013,19160014,19160015,19160016,19160017" /> <!-- Epilogue Modification -->
-		</conditions>
 		<effects>
 			<effect name="OpenDoor">
 				<chance>100</chance>
@@ -1824,9 +1930,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2238" levels="1" name="Room of Splendor Key">
+	<skill id="2238" toLevel="1" name="Room of Splendor Key">
 		<operateType>A1</operateType>
-		<targetType>UNLOCKABLE</targetType>
+		<targetType>DOOR_TREASURE</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>400</effectRange>
@@ -1836,9 +1942,6 @@
 		<itemConsumeId>8056</itemConsumeId> <!-- Key of Splendor Room -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<target npcId="23150003,23150004" />
-		</conditions>
 		<effects>
 			<effect name="OpenDoor">
 				<chance>100</chance>
@@ -1846,11 +1949,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2239" levels="1" name="Petrifaction Scroll">
+	<skill id="2239" toLevel="1" name="Petrifaction Scroll">
 		<!-- Turns target to stone. -->
 		<icon>icon.ect_piece_of_paper_white_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>5</abnormalTime>
 		<abnormalType>TURN_STONE</abnormalType>
@@ -1863,16 +1967,20 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>8379</itemConsumeId> <!-- Petrification Scroll -->
 		<magicLevel>99</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player insideZoneId="2239" />
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2239</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Petrification" />
 		</effects>
 	</skill>
-	<skill id="2240" levels="1" name="Hot Spring Nectar">
+	<skill id="2240" toLevel="1" name="Hot Spring Nectar">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>300</effectRange>
@@ -1881,16 +1989,17 @@
 		<itemConsumeId>8030</itemConsumeId> <!-- Hot Spring Nectar -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player insideZoneId="2240123" />
-				<target race="HUMANOID" />
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2240123</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2241" levels="1" name="Hot Spring Mineral Water">
+	<skill id="2241" toLevel="1" name="Hot Spring Mineral Water">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>300</effectRange>
@@ -1899,16 +2008,17 @@
 		<itemConsumeId>8031</itemConsumeId> <!-- Hot Spring Mineral Water -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player insideZoneId="2240123" />
-				<target race="HUMANOID" />
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2240123</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2242" levels="1" name="Hot Spring Fountain Water">
+	<skill id="2242" toLevel="1" name="Hot Spring Fountain Water">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>300</effectRange>
@@ -1917,16 +2027,17 @@
 		<itemConsumeId>8032</itemConsumeId> <!-- Hot Spring Water -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player insideZoneId="2240123" />
-				<target race="HUMANOID" />
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2240123</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2243" levels="1" name="Hot Spring Sulfur">
+	<skill id="2243" toLevel="1" name="Hot Spring Sulfur">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>300</effectRange>
@@ -1935,14 +2046,15 @@
 		<itemConsumeId>8033</itemConsumeId> <!-- Hot Spring Sulfur -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player insideZoneId="2240123" />
-				<target race="HUMANOID" />
-			</and>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2240123</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2244" levels="1" name="Herb of Life">
+	<skill id="2244" toLevel="1" name="Herb of Life">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -1960,7 +2072,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2245" levels="1" name="Herb of Mana">
+	<skill id="2245" toLevel="1" name="Herb of Mana">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -1978,13 +2090,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2246" levels="1" name="Herb of Power">
+	<skill id="2246" toLevel="1" name="Herb of Power">
 		<!-- Herb increases P. Atk. -->
 		<icon>icon.etc_herb_red_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>PA_UP_HERB</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -1992,25 +2104,43 @@
 		<magicLevel>40</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">
-					<value>1.25</value>
-					<using kind="FIST,SWORD,DAGGER,DUALDAGGER,DUALFIST,DUAL,BLUNT,ETC" />
-				</mul>
-				<mul stat="pAtk">
-					<value>1.15</value>
-					<using kind="BOW,POLE" />
-				</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">25</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>FIST</item>
+					<item>SWORD</item>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+					<item>DUALFIST</item>
+					<item>DUAL</item>
+					<item>BLUNT</item>
+					<item>ETC</item>
+				</weaponType>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="1">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">15</value>
+				</amount>
+				<mode>PER</mode>
+				<weaponType>
+					<item>BOW</item>
+					<item>POLE</item>
+				</weaponType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2247" levels="1" name="Herb of Magic">
+	<skill id="2247" toLevel="1" name="Herb of Magic">
 		<!-- Herb increases M. Atk. -->
 		<icon>icon.etc_herb_blue_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>MA_UP_HERB</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -2018,20 +2148,22 @@
 		<magicLevel>40</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2248" levels="1" name="Bless of Fire">
+	<skill id="2248" toLevel="1" name="Bless of Fire">
 		<!-- Causes normal physical attacks to become fire attacks. -->
 		<icon>icon.etc_fire_crystal_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>0</element> <!-- Fire -->
+		<attributeType>FIRE</attributeType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2039,20 +2171,22 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="firePower">20</add>
+			<effect name="StatModify">
+				<stat>firePower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2249" levels="1" name="Bless of Water">
+	<skill id="2249" toLevel="1" name="Bless of Water">
 		<!-- Causes normal physical attacks to become water attacks. -->
 		<icon>icon.etc_water_crystal_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>1</element> <!-- Water -->
+		<attributeType>WATER</attributeType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2060,20 +2194,22 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterPower">20</add>
+			<effect name="StatModify">
+				<stat>waterPower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2250" levels="1" name="Bless of Wind">
+	<skill id="2250" toLevel="1" name="Bless of Wind">
 		<!-- Causes normal physical attacks to become wind attacks. -->
 		<icon>icon.etc_wind_crystal_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>2</element> <!-- Wind -->
+		<attributeType>WIND</attributeType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2081,20 +2217,22 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="windPower">20</add>
+			<effect name="StatModify">
+				<stat>windPower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2251" levels="1" name="Bless of Earth">
+	<skill id="2251" toLevel="1" name="Bless of Earth">
 		<!-- Causes normal physical attacks to become earth attacks. -->
 		<icon>icon.etc_earth_crystal_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>3</element> <!-- Earth -->
+		<attributeType>EARTH</attributeType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2102,20 +2240,22 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthPower">20</add>
+			<effect name="StatModify">
+				<stat>earthPower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2252" levels="1" name="Bless of Darkness">
+	<skill id="2252" toLevel="1" name="Bless of Darkness">
 		<!-- Causes normal physical attacks to become dark attacks. -->
 		<icon>icon.etc_unholy_crystal_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>5</element> <!-- Dark -->
+		<attributeType>DARK</attributeType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2123,20 +2263,22 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkPower">20</add>
+			<effect name="StatModify">
+				<stat>darkPower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2253" levels="1" name="Bless of Sacredness">
+	<skill id="2253" toLevel="1" name="Bless of Sacredness">
 		<!-- Causes normal physical attacks to become sacred attacks. -->
 		<icon>icon.etc_holy_crystal_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1200</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>HOLY_ATTACK</abnormalType>
-		<element>4</element> <!-- Holy -->
+		<attributeType>HOLY</attributeType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
@@ -2144,84 +2286,134 @@
 		<magicLevel>25</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyPower">20</add>
+			<effect name="StatModify">
+				<stat>holyPower</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2254" levels="3" name="Crystal of Fire">
+	<skill id="2254" toLevel="3" name="Crystal of Fire">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>7912</itemConsumeId> <!-- Fire Crystal -->
-		<magicLevel>20</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_FIRE,1</value>
+					<value level="2">ARMOR_FIRE,2</value>
+					<value level="3">ARMOR_FIRE,3</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="2255" levels="3" name="Crystal of Water">
+	<skill id="2255" toLevel="3" name="Crystal of Water">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>7913</itemConsumeId> <!-- Water Crystal -->
-		<magicLevel>20</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_WATER,1</value>
+					<value level="2">ARMOR_WATER,2</value>
+					<value level="3">ARMOR_WATER,3</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="2256" levels="3" name="Crystal of Wind">
+	<skill id="2256" toLevel="3" name="Crystal of Wind">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>7914</itemConsumeId> <!-- Wind Crystal -->
-		<magicLevel>20</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_WIND,1</value>
+					<value level="2">ARMOR_WIND,2</value>
+					<value level="3">ARMOR_WIND,3</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="2257" levels="3" name="Crystal of Earth">
+	<skill id="2257" toLevel="3" name="Crystal of Earth">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>7915</itemConsumeId> <!-- Earth Crystal -->
-		<magicLevel>20</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_EARTH,1</value>
+					<value level="2">ARMOR_EARTH,2</value>
+					<value level="3">ARMOR_EARTH,3</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="2258" levels="3" name="Crystal of Darkness">
+	<skill id="2258" toLevel="3" name="Crystal of Darkness">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>7916</itemConsumeId> <!-- Dark Crystal -->
-		<magicLevel>20</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_UNHOLY,1</value>
+					<value level="2">ARMOR_UNHOLY,2</value>
+					<value level="3">ARMOR_UNHOLY,3</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="2259" levels="3" name="Crystal of Sacredness">
+	<skill id="2259" toLevel="3" name="Crystal of Sacredness">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<hitTime>1000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>7917</itemConsumeId> <!-- Sanctity Crystal -->
-		<magicLevel>20</magicLevel>
-		<reuseDelay>10000</reuseDelay>
+		<magicLevel>1</magicLevel>
+		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlot">
+				<dispel>
+					<value level="1">ARMOR_HOLY,1</value>
+					<value level="2">ARMOR_HOLY,2</value>
+					<value level="3">ARMOR_HOLY,3</value>
+				</dispel>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="2260" levels="1" name="Key of Riddles">
+	<skill id="2260" toLevel="1" name="Key of Riddles">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>8058</itemConsumeId> <!-- Lockup Research Report -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -2232,119 +2424,122 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2261" levels="9" name="Item - Hard Green Fish">
-		<table name="#itemConsumeId">8403 8404 8405 8406 8407 8408 8409 8410 8411</table>
+	<skill id="2261" toLevel="9" name="Item - Hard Green Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8403</value>
+			<value level="2">8404</value>
+			<value level="3">8405</value>
+			<value level="4">8406</value>
+			<value level="5">8407</value>
+			<value level="6">8408</value>
+			<value level="7">8409</value>
+			<value level="8">8410</value>
+			<value level="9">8411</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
 					<value level="1">
-						<item chance="11.04">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="18.4">
+						<item chance="30">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="27.6">
+						<item chance="21">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="47">
 							<item id="8353" count="2" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="2">
-						<item chance="11.28">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="18.8">
+						<item chance="31">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="28.2">
+						<item chance="20">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="47">
 							<item id="8353" count="2" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="3">
-						<item chance="12.24">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20.4">
+						<item chance="30">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="30.6">
+						<item chance="20">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="48">
 							<item id="8353" count="2" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="4">
-						<item chance="13.36">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="22.2666">
+						<item chance="30">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="16.7">
-							<item id="8353" count="4" /> <!-- Green Colored Fish Scale -->
+						<item chance="20">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="48">
+							<item id="8353" count="2" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="5">
-						<item chance="14.96">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="24.9332">
+						<item chance="43">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="18.7">
+						<item chance="24">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="31">
 							<item id="8353" count="4" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="6">
-						<item chance="16.64">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="27.7332">
+						<item chance="45">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="20.8">
+						<item chance="24">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="29">
 							<item id="8353" count="4" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="7">
-						<item chance="18">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="30">
+						<item chance="40">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="22.5">
+						<item chance="26">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="32">
 							<item id="8353" count="4" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="8">
-						<item chance="19.84">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="33.0666">
+						<item chance="41">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="24.8">
+						<item chance="26">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="32">
 							<item id="8353" count="4" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="9">
-						<item chance="16.96">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="17.6667">
+						<item chance="25">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="26.5">
+						<item chance="29">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="45">
 							<item id="8353" count="4" /> <!-- Green Colored Fish Scale -->
 						</item>
 					</value>
@@ -2352,239 +2547,245 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2262" levels="9" name="Item - Hard Jade Fish">
-		<table name="#itemConsumeId">8412 8413 8414 8415 8416 8417 8418 8419 8420</table>
+	<skill id="2262" toLevel="9" name="Item - Hard Jade Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8412</value>
+			<value level="2">8413</value>
+			<value level="3">8414</value>
+			<value level="4">8415</value>
+			<value level="5">8416</value>
+			<value level="6">8417</value>
+			<value level="7">8418</value>
+			<value level="8">8419</value>
+			<value level="9">8420</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
 					<value level="1">
-						<item chance="22.8">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="28.5">
+						<item chance="44">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="19">
+						<item chance="31">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="23">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="2">
-						<item chance="18.88">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="29.5">
+						<item chance="38">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="19.6666">
+						<item chance="31">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="30">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="3">
-						<item chance="19.84">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="31">
+						<item chance="39">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="20.6666">
+						<item chance="26">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="33">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="4">
-						<item chance="20.8">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="32.5">
+						<item chance="41">
 							<item id="6911" count="2" /> <!-- Fish Scale -->
 						</item>
-						<item chance="21.6666">
+						<item chance="26">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="31">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="5">
-						<item chance="21.76">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="17">
+						<item chance="27">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="22.6666">
+						<item chance="39">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="32">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="6">
-						<item chance="22.72">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="17.75">
+						<item chance="25">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="23.6666">
+						<item chance="39">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="34">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="7">
-						<item chance="23.36">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="18.25">
+						<item chance="24">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="24.3333">
+						<item chance="37">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="38">
 							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="8">
+						<item chance="29">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="33">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="37">
+							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="9">
+						<item chance="20">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="35">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="44">
+							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
+						</item>
+					</value>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="2263" toLevel="9" name="Item - Hard Blue Fish">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">8421</value>
+			<value level="2">8422</value>
+			<value level="3">8423</value>
+			<value level="4">8424</value>
+			<value level="5">8425</value>
+			<value level="6">8426</value>
+			<value level="7">8427</value>
+			<value level="8">8428</value>
+			<value level="9">8429</value>
+		</itemConsumeId>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<value level="1">
+						<item chance="32">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="41">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="25">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="2">
+						<item chance="22">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="45">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="32">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="3">
+						<item chance="40">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="35">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="23">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="4">
+						<item chance="31">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="35">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="32">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="5">
+						<item chance="35">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="38">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="25">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="6">
+						<item chance="34">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="42">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="22">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="7">
+						<item chance="29">
+							<item id="6911" count="4" /> <!-- Fish Scale -->
+						</item>
+						<item chance="37">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="33">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="8">
 						<item chance="24">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="18.75">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="24.9999">
-							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
+						<item chance="45">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="29">
+							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="9">
-						<item chance="24.64">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="19.25">
+						<item chance="33">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="25.6666">
-							<item id="8359" count="4" /> <!-- Jade Colored Fish Scale -->
-						</item>
-					</value>
-				</items>
-			</effect>
-		</effects>
-	</skill>
-	<skill id="2263" levels="9" name="Item - Hard Blue Fish">
-		<table name="#itemConsumeId">8421 8422 8423 8424 8425 8426 8427 8428 8429</table>
-		<operateType>A1</operateType>
-		<targetType>SELF</targetType>
-		<isMagic>2</isMagic> <!-- Static Skill -->
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
-		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<effects>
-			<effect name="RestorationRandom">
-				<items>
-					<value level="1">
-						<item chance="25.28">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="19.75">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="17.5556">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="2">
-						<item chance="25.6">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="17.7778">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="3">
-						<item chance="26.24">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20.5">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="18.2223">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="4">
-						<item chance="26.56">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20.75">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="18.4445">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="5">
-						<item chance="26.752">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20.9">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="18.5778">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="6">
-						<item chance="26.88">
+						<item chance="45">
 							<item id="6913" count="1" /> <!-- Fish Gem -->
 						</item>
 						<item chance="21">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="18.6667">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="7">
-						<item chance="27.2">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="21.25">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="18.8889">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="8">
-						<item chance="27.584">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="21.55">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="19.1556">
-							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="9">
-						<item chance="27.84">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="21.75">
-							<item id="6911" count="4" /> <!-- Fish Scale -->
-						</item>
-						<item chance="19.3334">
 							<item id="8355" count="4" /> <!-- Blue Colored Fish Scale -->
 						</item>
 					</value>
@@ -2592,119 +2793,122 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2264" levels="9" name="Item - Hard Yellow Fish">
-		<table name="#itemConsumeId">8430 8431 8432 8433 8434 8435 8436 8437 8438</table>
+	<skill id="2264" toLevel="9" name="Item - Hard Yellow Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8430</value>
+			<value level="2">8431</value>
+			<value level="3">8432</value>
+			<value level="4">8433</value>
+			<value level="5">8434</value>
+			<value level="6">8435</value>
+			<value level="7">8436</value>
+			<value level="8">8437</value>
+			<value level="9">8438</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
 					<value level="1">
-						<item chance="28.288">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="29.4666">
+						<item chance="39">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="22.1">
+						<item chance="35">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="25">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="2">
-						<item chance="28.608">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="29.7998">
+						<item chance="35">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="22.35">
+						<item chance="36">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="28">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="3">
-						<item chance="28.928">
-							<item id="6913" count="1" /> <!-- Fish Gem -->
-						</item>
-						<item chance="30.1332">
+						<item chance="37">
 							<item id="6911" count="4" /> <!-- Fish Scale -->
 						</item>
-						<item chance="22.6">
+						<item chance="33">
+							<item id="6913" count="1" /> <!-- Fish Gem -->
+						</item>
+						<item chance="28">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="4">
-						<item chance="17.28">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="17.9999">
+						<item chance="25">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="27">
+						<item chance="25">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="45">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="5">
-						<item chance="17.696">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="18.4333">
+						<item chance="29">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="27.65">
+						<item chance="28">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="42">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="6">
-						<item chance="18.176">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="18.9333">
+						<item chance="31">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="28.4">
+						<item chance="25">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="43">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="7">
-						<item chance="18.56">
+						<item chance="32">
+							<item id="6911" count="8" /> <!-- Fish Scale -->
+						</item>
+						<item chance="24">
 							<item id="6913" count="2" /> <!-- Fish Gem -->
 						</item>
-						<item chance="19.3333">
+						<item chance="42">
+							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="8">
+						<item chance="26">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
 						<item chance="29">
-							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="8">
-						<item chance="19.008">
 							<item id="6913" count="2" /> <!-- Fish Gem -->
 						</item>
-						<item chance="19.7999">
-							<item id="6911" count="8" /> <!-- Fish Scale -->
-						</item>
-						<item chance="29.7">
+						<item chance="43">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="9">
-						<item chance="19.456">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20.2666">
+						<item chance="25">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="30.4">
+						<item chance="31">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="43">
 							<item id="8354" count="2" /> <!-- Yellow Colored Fish Scale -->
 						</item>
 					</value>
@@ -2712,776 +2916,792 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2265" levels="9" name="Item - Hard Orange Fish">
-		<table name="#itemConsumeId">8439 8440 8441 8442 8443 8444 8445 8446 8447</table>
+	<skill id="2265" toLevel="9" name="Item - Hard Orange Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8439</value>
+			<value level="2">8440</value>
+			<value level="3">8441</value>
+			<value level="4">8442</value>
+			<value level="5">8443</value>
+			<value level="6">8444</value>
+			<value level="7">8445</value>
+			<value level="8">8446</value>
+			<value level="9">8447</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
 					<value level="1">
-						<item chance="24.88">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="20.7333">
+						<item chance="30">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="19.904">
+						<item chance="38">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="30">
 							<item id="8357" count="2" /> <!-- Orange Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="2">
-						<item chance="25.4">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="21.1666">
+						<item chance="29">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="20.32">
+						<item chance="41">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="29">
 							<item id="8357" count="2" /> <!-- Orange Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="3">
-						<item chance="25.96">
-							<item id="6913" count="2" /> <!-- Fish Gem -->
-						</item>
-						<item chance="21.6333">
+						<item chance="28">
 							<item id="6911" count="8" /> <!-- Fish Scale -->
 						</item>
-						<item chance="20.768">
+						<item chance="39">
+							<item id="6913" count="2" /> <!-- Fish Gem -->
+						</item>
+						<item chance="32">
 							<item id="8357" count="2" /> <!-- Orange Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="4">
-						<item chance="21.216">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="22.1">
+						<item chance="37">
 							<item id="6912" count="4" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="17.68">
+						<item chance="36">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="26">
 							<item id="8357" count="4" /> <!-- Orange Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="5">
-						<item chance="18.624">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="19.4">
+						<item chance="35">
 							<item id="6912" count="4" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="4.656">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						<item chance="29">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="15.5201">
+						<item chance="29">
 							<item id="8357" count="4" /> <!-- Orange Colored Fish Scale -->
+						</item>
+						<item chance="5">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
 						</item>
 					</value>
 					<value level="6">
-						<item chance="19.008">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="19.8">
+						<item chance="28">
 							<item id="6912" count="4" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="4.752">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						<item chance="32">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="15.8401">
+						<item chance="30">
 							<item id="8357" count="4" /> <!-- Orange Colored Fish Scale -->
+						</item>
+						<item chance="8">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
 						</item>
 					</value>
 					<value level="7">
-						<item chance="26.112">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="27.2">
+						<item chance="33">
 							<item id="6912" count="4" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="21.76">
+						<item chance="40">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="25">
 							<item id="8357" count="4" /> <!-- Orange Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="8">
-						<item chance="20.16">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="21">
+						<item chance="35">
 							<item id="6912" count="4" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="5.04">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						<item chance="31">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="16.8001">
+						<item chance="27">
 							<item id="8357" count="4" /> <!-- Orange Colored Fish Scale -->
+						</item>
+						<item chance="6">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
 						</item>
 					</value>
 					<value level="9">
-						<item chance="20.592">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="21.45">
+						<item chance="27">
 							<item id="6912" count="4" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="5.148">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						<item chance="28">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="17.1601">
+						<item chance="32">
 							<item id="8357" count="4" /> <!-- Orange Colored Fish Scale -->
+						</item>
+						<item chance="10">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
 						</item>
 					</value>
 				</items>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2266" levels="9" name="Item - Hard Violet Fish">
-		<table name="#itemConsumeId">8448 8449 8450 8451 8452 8453 8454 8455 8456</table>
+	<skill id="2266" toLevel="9" name="Item - Hard Violet Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8448</value>
+			<value level="2">8449</value>
+			<value level="3">8450</value>
+			<value level="4">8451</value>
+			<value level="5">8452</value>
+			<value level="6">8453</value>
+			<value level="7">8454</value>
+			<value level="8">8455</value>
+			<value level="9">8456</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<value level="1">
+						<item chance="21">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="40">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="37">
+							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="2">
+						<item chance="20">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="34">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="36">
+							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+						</item>
+						<item chance="9">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="3">
+						<item chance="20">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="31">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="39">
+							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+						</item>
+						<item chance="8">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+					<value level="4">
+						<item chance="28">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="36">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="34">
+							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="5">
+						<item chance="25">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="28">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="38">
+							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+						</item>
+						<item chance="8">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="6">
+						<item chance="39">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="26">
+							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="23">
+							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
+						</item>
+						<item chance="10">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+					<value level="7">
+						<item chance="34">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="30">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="34">
+							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="8">
+						<item chance="32">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="26">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="28">
+							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
+						</item>
+						<item chance="12">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="9">
+						<item chance="35">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="24">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="27">
+							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
+						</item>
+						<item chance="11">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="2267" toLevel="9" name="Item - Hard Red Fish">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">8457</value>
+			<value level="2">8458</value>
+			<value level="3">8459</value>
+			<value level="4">8460</value>
+			<value level="5">8461</value>
+			<value level="6">8462</value>
+			<value level="7">8463</value>
+			<value level="8">8464</value>
+			<value level="9">8465</value>
+		</itemConsumeId>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<value level="1">
+						<item chance="33">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="35">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="31">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+					</value>
+					<value level="2">
+						<item chance="29">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="30">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="27">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="12">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="3">
+						<item chance="28">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="27">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="31">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="12">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+					<value level="4">
+						<item chance="41">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="27">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="26">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="4">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
+						</item>
+					</value>
+					<value level="5">
+						<item chance="35">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="27">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="22">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="2">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="12">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="6">
+						<item chance="32">
+							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="25">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="25">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="4">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="11">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+					<value level="7">
+						<item chance="29">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="36">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="30">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="3">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
+						</item>
+					</value>
+					<value level="8">
+						<item chance="25">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="29">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="29">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="2">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="12">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="9">
+						<item chance="26">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="30">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="25">
+							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
+						</item>
+						<item chance="2">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="15">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="2268" toLevel="9" name="Item - Hard White Fish">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">8466</value>
+			<value level="2">8467</value>
+			<value level="3">8468</value>
+			<value level="4">8469</value>
+			<value level="5">8470</value>
+			<value level="6">8471</value>
+			<value level="7">8472</value>
+			<value level="8">8473</value>
+			<value level="9">8474</value>
+		</itemConsumeId>
+		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
 					<value level="1">
 						<item chance="28">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="19.4445">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						<item chance="38">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="29.1666">
-							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+						<item chance="29">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="3">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
 						</item>
 					</value>
 					<value level="2">
-						<item chance="21.432">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						<item chance="24">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="14.8833">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						<item chance="29">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="5.358">
+						<item chance="24">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="4">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="16">
 							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="22.325">
-							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="3">
-						<item chance="21.84">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						<item chance="29">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="15.1667">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						<item chance="32">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="5.46">
+						<item chance="26">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="3">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="9">
 							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="22.75">
-							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="4">
-						<item chance="29.76">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						<item chance="30">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="20.6667">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						<item chance="35">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="27">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="5">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
+						</item>
+					</value>
+					<value level="5">
+						<item chance="27">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="29">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="22">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="3">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="17">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="6">
+						<item chance="27">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="30">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="23">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="4">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="15">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+					<value level="7">
+						<item chance="33">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="37">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="26">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="2">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
+						</item>
+					</value>
+					<value level="8">
+						<item chance="29">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="29">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="20">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="3">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="16">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="9">
+						<item chance="25">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="29">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="27">
+							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+						</item>
+						<item chance="3">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="14">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+				</items>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="2269" toLevel="9" name="Item - Hard Black Fish">
+		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>
+			<value level="1">8475</value>
+			<value level="2">8476</value>
+			<value level="3">8477</value>
+			<value level="4">8478</value>
+			<value level="5">8479</value>
+			<value level="6">8480</value>
+			<value level="7">8481</value>
+			<value level="8">8482</value>
+			<value level="9">8483</value>
+		</itemConsumeId>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<value level="1">
+						<item chance="31">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="38">
+							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="25">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
+						</item>
+						<item chance="4">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
+						</item>
+					</value>
+					<value level="2">
+						<item chance="30">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="22">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="25">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
+						</item>
+						<item chance="5">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="16">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="3">
+						<item chance="33">
+							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="17">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="26">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
+						</item>
+						<item chance="4">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="17">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						</item>
+					</value>
+					<value level="4">
+						<item chance="27">
+							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="24">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="42">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
+						</item>
+						<item chance="5">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
+						</item>
+					</value>
+					<value level="5">
+						<item chance="15">
+							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="23">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
+						</item>
+						<item chance="29">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
+						</item>
+						<item chance="6">
+							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
+						</item>
+						<item chance="25">
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						</item>
+					</value>
+					<value level="6">
+						<item chance="19">
+							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
+						</item>
+						<item chance="22">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
 						</item>
 						<item chance="31">
-							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
 						</item>
-					</value>
-					<value level="5">
-						<item chance="22.752">
-							<item id="6914" count="1" /> <!-- Shiny Fish Gem -->
+						<item chance="5">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
 						</item>
-						<item chance="15.8">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="5.688">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="23.7">
-							<item id="8358" count="2" /> <!-- Purple Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="6">
-						<item chance="13.08">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="18.1667">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="6.54">
+						<item chance="21">
 							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="13.625">
-							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
 						</item>
 					</value>
 					<value level="7">
-						<item chance="17.776">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						<item chance="31">
+							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="16.4592">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
+						<item chance="24">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="18.5167">
-							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
+						<item chance="38">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
+						</item>
+						<item chance="5">
+							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
 						</item>
 					</value>
 					<value level="8">
-						<item chance="13.596">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						<item chance="30">
+							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="18.8833">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						<item chance="22">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="6.798">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
+						<item chance="17">
+							<item id="8351" count="7" /> <!-- Black Colored Fish Scale -->
 						</item>
-						<item chance="14.1625">
-							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
+						<item chance="5">
+							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
+						</item>
+						<item chance="24">
+							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
 						</item>
 					</value>
 					<value level="9">
-						<item chance="13.884">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
+						<item chance="14">
+							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
 						</item>
-						<item chance="19.2833">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
+						<item chance="24">
+							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
 						</item>
-						<item chance="6.942">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
+						<item chance="40">
+							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
 						</item>
-						<item chance="14.4625">
-							<item id="8358" count="4" /> <!-- Purple Colored Fish Scale -->
-						</item>
-					</value>
-				</items>
-			</effect>
-		</effects>
-	</skill>
-	<skill id="2267" levels="9" name="Item - Hard Red Fish">
-		<table name="#itemConsumeId">8457 8458 8459 8460 8461 8462 8463 8464 8465</table>
-		<operateType>A1</operateType>
-		<targetType>SELF</targetType>
-		<isMagic>2</isMagic> <!-- Static Skill -->
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
-		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<effects>
-			<effect name="RestorationRandom">
-				<items>
-					<value level="1">
-						<item chance="20.432">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="18.9184">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="18.2428">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="2">
-						<item chance="15.612">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="14.4556">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="7.806">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="13.9393">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="3">
-						<item chance="15.912">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="14.7332">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="7.956">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="14.2072">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="4">
-						<item chance="16.212">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="22.5166">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="2.0265">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="14.475">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="5">
-						<item chance="13.2096">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="18.3466">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="6.6048">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="1.6512">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="11.7942">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="6">
-						<item chance="13.4592">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="18.6933">
-							<item id="6912" count="8" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="6.7296">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="1.6824">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="12.0171">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="7">
-						<item chance="18.924">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="17.5224">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="2.3655">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="16.8964">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="8">
-						<item chance="15.4368">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="14.2932">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="7.7184">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="1.9296">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="13.7828">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="9">
-						<item chance="16.464">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="15.2444">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="8.232">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="2.058">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="14.6999">
-							<item id="8352" count="4" /> <!-- Red Colored Fish Scale -->
-						</item>
-					</value>
-				</items>
-			</effect>
-		</effects>
-	</skill>
-	<skill id="2268" levels="9" name="Item - Hard White Fish">
-		<table name="#itemConsumeId">8466 8467 8468 8469 8470 8471 8472 8473 8474</table>
-		<operateType>A1</operateType>
-		<targetType>SELF</targetType>
-		<isMagic>2</isMagic> <!-- Static Skill -->
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
-		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<effects>
-			<effect name="RestorationRandom">
-				<items>
-					<value level="1">
-						<item chance="20.964">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="19.4112">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="2.6205">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="16.3781">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="2">
-						<item chance="17.0976">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="15.8312">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="8.5488">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="2.1372">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="13.3575">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="3">
-						<item chance="17.4144">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="16.1244">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="8.7072">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="2.1768">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="13.605">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="4">
-						<item chance="22.188">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="20.5444">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="2.7735">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="17.3344">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="5">
-						<item chance="18.1152">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="16.7732">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="9.0576">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="2.2644">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="14.1525">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="6">
-						<item chance="18.4608">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="17.0932">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="9.2304">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="2.3076">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="14.4225">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="7">
-						<item chance="23.532">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="21.7888">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="2.9415">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="18.3844">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="8">
-						<item chance="19.2">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="17.778">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="9.6">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="2.4">
+						<item chance="4">
 							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
 						</item>
 						<item chance="15">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="9">
-						<item chance="19.5744">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="18.1244">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="9.7872">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="2.4468">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="15.2925">
-							<item id="8356" count="4" /> <!-- White Colored Fish Scale -->
+							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
 						</item>
 					</value>
 				</items>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2269" levels="9" name="Item - Hard Black Fish">
-		<table name="#itemConsumeId">8475 8476 8477 8478 8479 8480 8481 8482 8483</table>
+	<skill id="2270" toLevel="7" name="Item - Adventurer Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8534</value>
+			<value level="2">8535</value>
+			<value level="3">8536</value>
+			<value level="4">8537</value>
+			<value level="5">8538</value>
+			<value level="6">8539</value>
+			<value level="7">8540</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
-		<effects>
-			<effect name="RestorationRandom">
-				<items>
-					<value level="1">
-						<item chance="24.972">
-							<item id="6914" count="2" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="23.1224">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="3.1215">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="17.3416">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="2">
-						<item chance="10.1904">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="18.8712">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="10.1904">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="2.5476">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="14.1534">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="3">
-						<item chance="10.3968">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="19.2532">
-							<item id="6912" count="9" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="10.3968">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="2.5992">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="14.44">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="4">
-						<item chance="13.854">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="12.8278">
-							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="3.4635">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="19.2417">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="5">
-						<item chance="11.3136">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="10.4756">
-							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="11.3136">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="2.8284">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="15.7134">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="6">
-						<item chance="11.5344">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="10.68">
-							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="11.5344">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="2.8836">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="16.0201">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="7">
-						<item chance="14.712">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="13.6222">
-							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="3.678">
-							<item id="8373" count="1" /> <!-- Party Hat Fabric -->
-						</item>
-						<item chance="20.4333">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="8">
-						<item chance="12.0096">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="11.12">
-							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="12.0096">
-							<item id="8377" count="1" /> <!-- Little Angel Wings Piece -->
-						</item>
-						<item chance="3.0024">
-							<item id="8374" count="1" /> <!-- Feathered Hat Fabric -->
-						</item>
-						<item chance="16.6801">
-							<item id="8351" count="4" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-					<value level="9">
-						<item chance="12.2496">
-							<item id="6914" count="4" /> <!-- Shiny Fish Gem -->
-						</item>
-						<item chance="11.3422">
-							<item id="6912" count="18" /> <!-- Shiny Fish Scale -->
-						</item>
-						<item chance="12.2496">
-							<item id="8378" count="1" /> <!-- Fairy Antennae Piece -->
-						</item>
-						<item chance="3.0624">
-							<item id="8375" count="1" /> <!-- Artisan's Goggles Fabric -->
-						</item>
-						<item chance="9.722">
-							<item id="8351" count="7" /> <!-- Black Colored Fish Scale -->
-						</item>
-					</value>
-				</items>
-			</effect>
-		</effects>
-	</skill>
-	<skill id="2270" levels="7" name="Item - Adventurer Box">
-		<table name="#itemConsumeId">8534 8535 8536 8537 8538 8539 8540</table>
-		<operateType>A1</operateType>
-		<targetType>SELF</targetType>
-		<isMagic>2</isMagic> <!-- Static Skill -->
-		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
-		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3560,50 +3780,32 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2271" levels="1" name="Item - Hot Spring Fish">
+	<skill id="2271" toLevel="1" name="Item - Hot Spring Fish">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
-					<item chance="85">
-						<item id="8034" count="3" /> <!-- Rainbow Springs Clan Hall War Decree -->
-					</item>
-					<item chance="4">
-						<item id="2134" count="3" /> <!-- Gemstone S -->
-					</item>
-					<item chance="11">
-						<item id="2133" count="7" /> <!-- Gemstone A -->
+					<item chance="50">
+						<item id="8034" count="1" /> <!-- Rainbow Springs Clan Hall War Decree -->
 					</item>
 				</items>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2272" levels="1" name="Item - Fight Song Crystal">
+	<skill id="2272" toLevel="1" name="Item - Fight Song Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2273" levels="1" name="Item - Red Devil Support Box">
+	<skill id="2273" toLevel="1" name="Item - Red Devil Support Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3644,7 +3846,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2274" levels="8" name="Fisherman's Potion – Green">
+	<skill id="2274" toLevel="8" name="Fisherman's Potion – Green">
 		<!-- Level 1: Fisherman's Potion – Green. Fishing Mastery Level is now reduced.You can now catch green fish. -->
 		<!-- Level 2: Fisherman's Potion – Jade. Fishing Mastery Level is now reduced. You can now catch jade fish. -->
 		<!-- Level 3: Fisherman's Potion – Blue. Fishing Mastery Level is now reduced. You can now catch blue fish. -->
@@ -3653,10 +3855,16 @@
 		<!-- Level 6: Fisherman's Potion – Purple. Fishing Mastery Level is now reduced. You can now catch purple fish. -->
 		<!-- Level 7: Fisherman's Potion – Red. Fishing Mastery Level is now reduced. You can now catch red fish. -->
 		<!-- Level 8: Fisherman's Potion – White. Fishing Mastery Level is now reduced. You can now catch white fish. -->
-		<table name="#active_skill_id_lvl">1315,4 1315,7 1315,10 1315,13 1315,16 1315,19 1315,22 1315,25</table>
-		<table name="#icons">icon.etc_oblivion_green_i00 icon.etc_oblivion_jade_i00 icon.etc_oblivion_blue_i00 icon.etc_oblivion_yellow_i00 icon.etc_oblivion_orange_i00 icon.etc_oblivion_violet_i00 icon.etc_oblivion_red_i00 icon.etc_oblivion_white_i00</table>
-		<table name="#power">2 5 8 11 14 17 20 23</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.etc_oblivion_green_i00</value>
+			<value level="2">icon.etc_oblivion_jade_i00</value>
+			<value level="3">icon.etc_oblivion_blue_i00</value>
+			<value level="4">icon.etc_oblivion_yellow_i00</value>
+			<value level="5">icon.etc_oblivion_orange_i00</value>
+			<value level="6">icon.etc_oblivion_violet_i00</value>
+			<value level="7">icon.etc_oblivion_red_i00</value>
+			<value level="8">icon.etc_oblivion_white_i00</value>
+		</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
@@ -3664,15 +3872,21 @@
 		<abnormalType>FISHING_MASTERY_DOWN</abnormalType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<power>#power</power>
-		<conditions msgId="113" addName="1">
-			<player active_skill_id_lvl="#active_skill_id_lvl" />
-		</conditions>
+		<power>
+			<value level="1">2</value>
+			<value level="2">5</value>
+			<value level="3">8</value>
+			<value level="4">11</value>
+			<value level="5">14</value>
+			<value level="6">17</value>
+			<value level="7">20</value>
+			<value level="8">23</value>
+		</power>
 		<effects>
 			<effect name="ChangeFishingMastery" />
 		</effects>
 	</skill>
-	<skill id="2275" levels="1" name="Fisherman's Recovery Potion">
+	<skill id="2275" toLevel="1" name="Fisherman's Recovery Potion">
 		<icon>icon.etc_oblivion_black_i00</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -3684,9 +3898,9 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2276" levels="1" name="Dewdrop of Destruction">
+	<skill id="2276" toLevel="1" name="Dewdrop of Destruction">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>40</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>400</effectRange>
@@ -3695,24 +3909,28 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>8556</itemConsumeId> <!-- Dewdrop of Destruction -->
 		<magicLevel>80</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player insideZoneId="2276" />
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>2276</item>
+				</zoneIds>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="2277" levels="6" name="Event Gift Box">
-		<table name="#itemConsumeId">8570 8571 8572 8573 8574 8575</table>
+	<skill id="2277" toLevel="6" name="Event Gift Box">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8570</value>
+			<value level="2">8571</value>
+			<value level="3">8572</value>
+			<value level="4">8573</value>
+			<value level="5">8574</value>
+			<value level="6">8575</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -3844,8 +4062,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2278" levels="3" name="Superior Herb of Life">
-		<table name="#amount">15 25 100</table>
+	<skill id="2278" toLevel="3" name="Superior Herb of Life">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -3856,12 +4073,15 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="HealPercent">
-				<power>#amount</power>
+				<power>
+					<value level="1">15</value>
+					<value level="2">25</value>
+					<value level="3">100</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2279" levels="3" name="Superior Herb of Mana">
-		<table name="#amount">11 18 100</table>
+	<skill id="2279" toLevel="3" name="Superior Herb of Mana">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<effectPoint>100</effectPoint>
@@ -3872,18 +4092,22 @@
 		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="ManaHealPercent">
-				<power>#amount</power>
+				<power>
+					<value level="1">11</value>
+					<value level="2">18</value>
+					<value level="3">100</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2280" levels="1" name="Herb of Power">
+	<skill id="2280" toLevel="1" name="Herb of Power">
 		<!-- Temporarily increases P. Atk. Effect 3. -->
 		<icon>icon.etc_herb_red_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalInstant>true</abnormalInstant>
 		<abnormalLevel>3</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>PA_UP</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -3891,19 +4115,21 @@
 		<magicLevel>40</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2281" levels="1" name="Herb of Magic">
+	<skill id="2281" toLevel="1" name="Herb of Magic">
 		<!-- Temporarily increases M. Atk. Effect 3. -->
 		<icon>icon.etc_herb_blue_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalInstant>true</abnormalInstant>
 		<abnormalLevel>3</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>MA_UP</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -3911,19 +4137,21 @@
 		<magicLevel>52</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.75</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2282" levels="1" name="Herb of Atk. Spd.">
+	<skill id="2282" toLevel="1" name="Herb of Atk. Spd.">
 		<!-- Temporarily increases Atk. Spd. Effect 2. -->
 		<icon>icon.etc_attack_sp_herb_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalInstant>true</abnormalInstant>
 		<abnormalLevel>2</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>ATTACK_TIME_DOWN</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -3931,19 +4159,21 @@
 		<magicLevel>52</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.33</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>33</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2283" levels="1" name="Herb of Casting Spd.">
+	<skill id="2283" toLevel="1" name="Herb of Casting Spd.">
 		<!-- Temporarily increases Casting Spd. Effect 3. -->
 		<icon>icon.etc_magic_sp_herb_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalInstant>true</abnormalInstant>
 		<abnormalLevel>3</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>CASTING_TIME_DOWN</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -3951,19 +4181,21 @@
 		<magicLevel>48</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2284" levels="1" name="Herb of Critical Attack">
+	<skill id="2284" toLevel="1" name="Herb of Critical Attack">
 		<!-- Temporarily increases critical attack rate. Effect 3. -->
 		<icon>icon.etc_critical_herb_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalInstant>true</abnormalInstant>
 		<abnormalLevel>3</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>CRITICAL_PROB_UP</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -3971,19 +4203,21 @@
 		<magicLevel>52</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critRate">1.3</mul>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2285" levels="1" name="Herb of Speed">
+	<skill id="2285" toLevel="1" name="Herb of Speed">
 		<!-- Temporarily increases Speed. Effect 2. -->
 		<icon>icon.etc_move_herb_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalInstant>true</abnormalInstant>
 		<abnormalLevel>2</abnormalLevel>
-		<abnormalTime>300</abnormalTime>
+		<abnormalTime>120</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
@@ -3991,93 +4225,119 @@
 		<magicLevel>30</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="runSpd">33</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>33</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2286" levels="6" name="Scroll: Recovery (Grade S)">
-		<table name="#levelRange">1;19 20;39 40;51 52;60 61;75 76;85</table>
-		<table name="#itemConsumeId">8594 8595 8596 8597 8598 8599</table>
+	<skill id="2286" toLevel="6" name="Scroll: Recovery (Grade S)">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>#itemConsumeId</itemConsumeId>
+		<itemConsumeId>
+			<value level="1">8594</value>
+			<value level="2">8595</value>
+			<value level="3">8596</value>
+			<value level="4">8597</value>
+			<value level="5">8598</value>
+			<value level="6">8599</value>
+		</itemConsumeId>
 		<magicLevel>1</magicLevel>
 		<simultaneousCast>true</simultaneousCast>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player chaotic="false" />
-				<player levelRange="#levelRange" />
-			</and>
+		<conditions>
+			<condition name="CheckLevel">
+				<minLevel>
+					<value level="1">1</value>
+					<value level="2">20</value>
+					<value level="3">40</value>
+					<value level="4">52</value>
+					<value level="5">61</value>
+					<value level="6">76</value>
+				</minLevel>
+				<maxLevel>
+					<value level="1">19</value>
+					<value level="2">39</value>
+					<value level="3">51</value>
+					<value level="4">60</value>
+					<value level="5">75</value>
+					<value level="6">85</value>
+				</maxLevel>
+				<affectType>CASTER</affectType>
+			</condition>
+			<condition name="OpAlignment">
+				<affectType>CASTER</affectType>
+				<alignment>LAWFUL</alignment>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Recovery" />
 		</effects>
 	</skill>
-	<skill id="2287" levels="6" name="Elixir of Life (Grade S)">
-		<table name="#amount">250 650 1100 1500 1900 2300</table>
-		<table name="#levelRange">1;19 20;39 40;51 52;60 61;75 76;85</table>
+	<skill id="2287" toLevel="6" name="Elixir of Life (Grade S)">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>300000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="#levelRange" />
-		</conditions>
 		<effects>
 			<effect name="Heal">
-				<power>#amount</power>
+				<power>
+					<value level="1">250</value>
+					<value level="2">650</value>
+					<value level="3">1100</value>
+					<value level="4">1500</value>
+					<value level="5">1900</value>
+					<value level="6">2300</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2288" levels="6" name="Elixir of Mental Strength (Grade S)">
-		<table name="#amount">60 140 220 290 360 420</table>
-		<table name="#levelRange">1;19 20;39 40;51 52;60 61;75 76;85</table>
+	<skill id="2288" toLevel="6" name="Elixir of Mental Strength (Grade S)">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>300000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="#levelRange" />
-		</conditions>
 		<effects>
 			<effect name="ManaHeal">
-				<power>#amount</power>
+				<power>
+					<value level="1">60</value>
+					<value level="2">140</value>
+					<value level="3">220</value>
+					<value level="4">290</value>
+					<value level="5">360</value>
+					<value level="6">420</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2289" levels="6" name="Elixir of CP (Grade S)">
-		<table name="#amount">150 350 600 800 1000 1200</table>
-		<table name="#levelRange">1;19 20;39 40;51 52;60 61;75 76;85</table>
+	<skill id="2289" toLevel="6" name="Elixir of CP (Grade S)">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>300000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player levelRange="#levelRange" />
-		</conditions>
 		<effects>
 			<effect name="CpHeal">
-				<power>#amount</power>
+				<power>
+					<value level="1">150</value>
+					<value level="2">350</value>
+					<value level="3">600</value>
+					<value level="4">800</value>
+					<value level="5">1000</value>
+					<value level="6">1200</value>
+				</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2290" levels="1" name="Coffer of Shadows">
+	<skill id="2290" toLevel="1" name="Coffer of Shadows">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
@@ -4118,7 +4378,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2291" levels="1" name="Facelifting Potion">
+	<skill id="2291" toLevel="1" name="Facelifting Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4130,7 +4390,7 @@
 			<effect name="ChangeFace" />
 		</effects>
 	</skill>
-	<skill id="2292" levels="1" name="Facelifting Potion">
+	<skill id="2292" toLevel="1" name="Facelifting Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4140,11 +4400,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeFace">
-				<value>1</value>
+				<value fromLevel="1" toLevel="1">1</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2293" levels="1" name="Facelifting Potion">
+	<skill id="2293" toLevel="1" name="Facelifting Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4154,11 +4414,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeFace">
-				<value>2</value>
+				<value fromLevel="1" toLevel="1">2</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2294" levels="1" name="Dye Potion">
+	<skill id="2294" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4170,7 +4430,7 @@
 			<effect name="ChangeHairColor" />
 		</effects>
 	</skill>
-	<skill id="2295" levels="1" name="Dye Potion">
+	<skill id="2295" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4180,11 +4440,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairColor">
-				<value>1</value>
+				<value fromLevel="1" toLevel="1">1</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2296" levels="1" name="Dye Potion">
+	<skill id="2296" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4194,11 +4454,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairColor">
-				<value>2</value>
+				<value fromLevel="1" toLevel="1">2</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2297" levels="1" name="Dye Potion">
+	<skill id="2297" toLevel="1" name="Dye Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4208,11 +4468,11 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairColor">
-				<value>3</value>
+				<value fromLevel="1" toLevel="1">3</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2298" levels="1" name="Hair Style Change Potion">
+	<skill id="2298" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4224,7 +4484,7 @@
 			<effect name="ChangeHairStyle" />
 		</effects>
 	</skill>
-	<skill id="2299" levels="1" name="Hair Style Change Potion">
+	<skill id="2299" toLevel="1" name="Hair Style Change Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>500</hitTime>
@@ -4234,7 +4494,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="ChangeHairStyle">
-				<value>1</value>
+				<value fromLevel="1" toLevel="1">1</value>
 			</effect>
 		</effects>
 	</skill>

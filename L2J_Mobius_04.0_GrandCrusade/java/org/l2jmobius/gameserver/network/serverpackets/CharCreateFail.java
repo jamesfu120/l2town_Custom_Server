@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a character creation attempt fails.<br>
+ * It informs the user that the requested name or action was not successful.
+ */
 public class CharCreateFail extends ServerPacket
 {
 	// TODO: Enum
@@ -37,6 +41,11 @@ public class CharCreateFail extends ServerPacket
 																// choose another server."
 	private final int _error;
 	
+	/**
+	 * This constructor initializes a new {@code CharCreateFail} packet.<br>
+	 * It sets the specific error code that caused the character creation to fail.
+	 * @param errorCode The unique integer identifying the reason for the failure.
+	 */
 	public CharCreateFail(int errorCode)
 	{
 		_error = errorCode;

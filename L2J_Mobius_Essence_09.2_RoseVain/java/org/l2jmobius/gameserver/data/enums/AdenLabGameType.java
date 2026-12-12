@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.data.enums;
 
 /**
+ * Defines the different types of games available in the Aden Lab.<br>
+ * This enumeration is used to categorize and identify specific game modes.
  * @author SaltyMike
  */
 public enum AdenLabGameType
@@ -29,6 +31,12 @@ public enum AdenLabGameType
 	SPECIAL,
 	INCREDIBLE;
 	
+	/**
+	 * Checks if the provided string matches a valid {@code AdenLabGameType}.<br>
+	 * The comparison is case-insensitive.
+	 * @param value The string to check.
+	 * @return {@code true} if the value is valid, otherwise {@code false}.
+	 */
 	public static boolean isValidGameType(String value)
 	{
 		for (AdenLabGameType type : values())

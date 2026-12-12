@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.config.custom.DualboxCheckConfig;
 import org.l2jmobius.gameserver.config.custom.FactionSystemConfig;
 import org.l2jmobius.gameserver.config.custom.OfflinePlayConfig;
 import org.l2jmobius.gameserver.data.holders.TimedHuntingZoneHolder;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
 import org.l2jmobius.gameserver.data.sql.OfflinePlayTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.data.xml.SecondaryAuthData;
@@ -56,7 +56,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ServerClose;
 
 /**
- * @version $Revision: 1.5.2.1.2.5 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to select a specific character for login.<br>
+ * This packet processes the transition from the selection screen to the game world.<br>
+ * It validates the character data and initiates the necessary connection state changes.
  */
 public class CharacterSelect extends ClientPacket
 {
@@ -165,7 +167,9 @@ public class CharacterSelect extends ClientPacket
 					
 					if (FactionSystemConfig.FACTION_SYSTEM_ENABLED && FactionSystemConfig.FACTION_BALANCE_ONLINE_PLAYERS)
 					{
-						if (info.isGood() && (World.getAllGoodPlayers().size() >= (World.getAllEvilPlayers().size() + FactionSystemConfig.FACTION_BALANCE_PLAYER_EXCEED_LIMIT)))
+						final int goodPlayerSize = World.getAllGoodPlayers().size();
+						final int evilPlayerSize = World.getAllEvilPlayers().size();
+						if (info.isGood() && (goodPlayerSize >= (evilPlayerSize + FactionSystemConfig.FACTION_BALANCE_PLAYER_EXCEED_LIMIT)))
 						{
 							final NpcHtmlMessage msg = new NpcHtmlMessage();
 							msg.setFile(null, "data/html/mods/Faction/ExceededOnlineLimit.htm");
@@ -175,7 +179,7 @@ public class CharacterSelect extends ClientPacket
 							return;
 						}
 						
-						if (info.isEvil() && (World.getAllEvilPlayers().size() >= (World.getAllGoodPlayers().size() + FactionSystemConfig.FACTION_BALANCE_PLAYER_EXCEED_LIMIT)))
+						if (info.isEvil() && (evilPlayerSize >= (goodPlayerSize + FactionSystemConfig.FACTION_BALANCE_PLAYER_EXCEED_LIMIT)))
 						{
 							final NpcHtmlMessage msg = new NpcHtmlMessage();
 							msg.setFile(null, "data/html/mods/Faction/ExceededOnlineLimit.htm");
@@ -193,7 +197,7 @@ public class CharacterSelect extends ClientPacket
 						return; // handled in GameClient
 					}
 					
-					CharInfoTable.getInstance().addName(cha);
+					PlayerInfoTable.getInstance().addName(cha);
 					
 					// Prevent instant disappear of invisible GMs on login.
 					if (cha.isGM() && GeneralConfig.GM_STARTUP_INVISIBLE && AdminData.getInstance().hasAccess("admin_invisible", cha.getAccessLevel()))

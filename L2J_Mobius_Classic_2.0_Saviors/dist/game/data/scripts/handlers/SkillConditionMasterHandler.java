@@ -21,10 +21,18 @@ import org.l2jmobius.gameserver.handler.SkillConditionHandler;
 import handlers.skill.conditions.*;
 
 /**
+ * This class serves as the primary manager for processing skill conditions.<br>
+ * It coordinates how various {@code SkillCondition} types are evaluated during gameplay.
  * @author NosBit
  */
 public class SkillConditionMasterHandler
 {
+	/**
+	 * This method serves as the entry point for registering skill conditions.<br>
+	 * It initializes various handlers within the {@code SkillConditionHandler} instance.<br>
+	 * Each condition is mapped to its corresponding implementation class.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		SkillConditionHandler.getInstance().registerHandler("BuildAdvanceBase", BuildAdvanceBaseSkillCondition::new);

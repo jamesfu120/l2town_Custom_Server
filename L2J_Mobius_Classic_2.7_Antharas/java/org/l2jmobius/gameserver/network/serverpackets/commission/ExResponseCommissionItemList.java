@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is sent to the client to provide a list of items associated with a commission.<br>
+ * It allows the game client to display the required or rewarded items for a specific task.
  * @author Mobius
  */
 public class ExResponseCommissionItemList extends AbstractItemPacket
@@ -36,6 +38,12 @@ public class ExResponseCommissionItemList extends AbstractItemPacket
 	private final int _sendType;
 	private final Collection<Item> _items;
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionItemList} packet.<br>
+	 * This packet contains a list of items for a commission response.
+	 * @param sendType The type of message being sent.
+	 * @param items A collection of {@code Item} objects to include in the packet.
+	 */
 	public ExResponseCommissionItemList(int sendType, Collection<Item> items)
 	{
 		_sendType = sendType;
@@ -49,8 +57,9 @@ public class ExResponseCommissionItemList extends AbstractItemPacket
 		buffer.writeByte(_sendType);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_items.size());
-			buffer.writeInt(_items.size());
+			final int itemsSize = _items.size();
+			buffer.writeInt(itemsSize);
+			buffer.writeInt(itemsSize);
 			for (Item itemInstance : _items)
 			{
 				writeItem(itemInstance, buffer);

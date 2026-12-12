@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to a {@code Player} when a Game Master views the warehouse withdrawal list.<br>
+ * It contains a collection of {@code Item} instances that are currently being processed for withdrawal.
  * @author Mobius
  */
 public class GMViewWarehouseWithdrawList extends AbstractItemPacket
@@ -39,6 +41,12 @@ public class GMViewWarehouseWithdrawList extends AbstractItemPacket
 	private final String _playerName;
 	private final long _money;
 	
+	/**
+	 * Creates a packet to show the warehouse withdrawal list for a specific player.<br>
+	 * This method retrieves all items and currency from the {@code Player} warehouse.
+	 * @param sendType The type of message being sent.
+	 * @param player The {@code Player} whose warehouse data will be included.
+	 */
 	public GMViewWarehouseWithdrawList(int sendType, Player player)
 	{
 		_sendType = sendType;
@@ -47,6 +55,13 @@ public class GMViewWarehouseWithdrawList extends AbstractItemPacket
 		_money = player.getWarehouse().getAdena();
 	}
 	
+	/**
+	 * Creates a packet to show the items in a warehouse for a specific clan.<br>
+	 * This method retrieves all items and currency from the {@code Clan} warehouse.<br>
+	 * It sets the player name to the leader of the clan.
+	 * @param sendType The type of message being sent.
+	 * @param clan The {@code Clan} object containing the warehouse data.
+	 */
 	public GMViewWarehouseWithdrawList(int sendType, Clan clan)
 	{
 		_sendType = sendType;
@@ -62,8 +77,9 @@ public class GMViewWarehouseWithdrawList extends AbstractItemPacket
 		buffer.writeByte(_sendType);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_items.size());
-			buffer.writeInt(_items.size());
+			final int itemsSize = _items.size();
+			buffer.writeInt(itemsSize);
+			buffer.writeInt(itemsSize);
 			for (Item item : _items)
 			{
 				writeItem(item, buffer);

@@ -25,6 +25,9 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to send the list of members in a house to a client.<br>
+ * It is specifically utilized during the Ceremony of Chaos event.<br>
+ * The {@code ExCuriousHouseMemberList} class handles the serialization of this data.
  * @author UnAfraid
  */
 public class ExCuriousHouseMemberList extends ServerPacket
@@ -33,6 +36,13 @@ public class ExCuriousHouseMemberList extends ServerPacket
 	private final int _maxPlayers;
 	private final Collection<Player> _players;
 	
+	/**
+	 * Creates a new {@code ExCuriousHouseMemberList} packet.<br>
+	 * This packet contains information about the house members.
+	 * @param id The unique identifier for the house.
+	 * @param maxPlayers The maximum number of players allowed in the house.
+	 * @param players A collection of {@code Player} objects currently in the house.
+	 */
 	public ExCuriousHouseMemberList(int id, int maxPlayers, Collection<Player> players)
 	{
 		_id = id;

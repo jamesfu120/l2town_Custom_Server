@@ -1,37 +1,40 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00905_RefinedDragonBlood;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Refined Dragon Blood (905)
- * @author Zoey76
+ * @author Mobius
  */
 public class Q00905_RefinedDragonBlood extends Quest
 {
@@ -55,20 +58,22 @@ public class Q00905_RefinedDragonBlood extends Quest
 	private static final int REFINED_BLUE_DRAGON_BLOOD = 21904;
 	
 	// Monsters
-	private static final Map<Integer, Integer> MONSTERS = new HashMap<>();
+	// One row per drake: the blood it carries, the chance of it, and the range it bleeds over.
+	private static final Map<Integer, int[]> MONSTERS = new HashMap<>();
+	// @formatter:off
 	static
 	{
-		MONSTERS.put(22844, UNREFINED_BLUE_DRAGON_BLOOD); // Dragon Knight
-		MONSTERS.put(22845, UNREFINED_BLUE_DRAGON_BLOOD); // Dragon Knight
-		MONSTERS.put(22846, UNREFINED_BLUE_DRAGON_BLOOD); // Elite Dragon Knight
-		MONSTERS.put(22847, UNREFINED_RED_DRAGON_BLOOD); // Dragon Knight Warrior
-		MONSTERS.put(22848, UNREFINED_RED_DRAGON_BLOOD); // Drake Leader
-		MONSTERS.put(22849, UNREFINED_RED_DRAGON_BLOOD); // Drake Warrior
-		MONSTERS.put(22850, UNREFINED_RED_DRAGON_BLOOD); // Drake Scout
-		MONSTERS.put(22851, UNREFINED_RED_DRAGON_BLOOD); // Drake Mage
-		MONSTERS.put(22852, UNREFINED_BLUE_DRAGON_BLOOD); // Dragon Guard
-		MONSTERS.put(22853, UNREFINED_BLUE_DRAGON_BLOOD); // Dragon Mage
+		MONSTERS.put(22844, new int[]{UNREFINED_BLUE_DRAGON_BLOOD, 20, 0}); // Dragon Knight
+		MONSTERS.put(22845, new int[]{UNREFINED_BLUE_DRAGON_BLOOD, 20, 0}); // Dragon Knight
+		MONSTERS.put(22846, new int[]{UNREFINED_BLUE_DRAGON_BLOOD, 20, 0}); // Elite Dragon Knight
+		MONSTERS.put(22848, new int[]{UNREFINED_RED_DRAGON_BLOOD, 20, 0}); // Drake Leader
+		MONSTERS.put(22849, new int[]{UNREFINED_RED_DRAGON_BLOOD, 20, 0}); // Drake Warrior
+		MONSTERS.put(22850, new int[]{UNREFINED_RED_DRAGON_BLOOD, 20, 0}); // Drake Scout
+		MONSTERS.put(22851, new int[]{UNREFINED_RED_DRAGON_BLOOD, 20, 0}); // Drake Mage
+		MONSTERS.put(22852, new int[]{UNREFINED_BLUE_DRAGON_BLOOD, 20, 0}); // Dragon Guard
+		MONSTERS.put(22853, new int[]{UNREFINED_BLUE_DRAGON_BLOOD, 30, 1500}); // Dragon Mage
 	}
+	// @formatter:on
 	
 	// Misc
 	private static final int MIN_LEVEL = 83;
@@ -84,74 +89,115 @@ public class Q00905_RefinedDragonBlood extends Quest
 	}
 	
 	@Override
-	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
-		{
-			final int itemId = MONSTERS.get(npc.getId());
-			if (getQuestItemsCount(player, itemId) < DRAGON_BLOOD_COUNT)
-			{
-				giveItems(player, itemId, 1);
-				if ((getQuestItemsCount(player, UNREFINED_RED_DRAGON_BLOOD) >= DRAGON_BLOOD_COUNT) && (getQuestItemsCount(player, UNREFINED_BLUE_DRAGON_BLOOD) >= DRAGON_BLOOD_COUNT))
-				{
-					qs.setCond(2, true);
-				}
-				else
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-		}
-	}
-	
-	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		if ((qs == null) || (player.getLevel() < MIN_LEVEL))
 		{
 			return null;
 		}
 		
-		String htmltext = null;
-		if (player.getLevel() >= MIN_LEVEL)
+		switch (event)
 		{
-			switch (event)
+			case "32864-04.htm":
 			{
-				case "32864-04.htm":
-				case "32864-09.html":
-				case "32864-10.html":
+				return qs.isCreated() ? event : null;
+			}
+			case "32864-05.htm":
+			{
+				if (!qs.isCreated())
 				{
-					htmltext = event;
-					break;
+					return null;
 				}
-				case "32864-05.htm":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-				case "32864-11.html":
-				{
-					giveItems(player, REFINED_RED_DRAGON_BLOOD, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					qs.exitQuest(QuestType.DAILY, true);
-					htmltext = event;
-					break;
-				}
-				case "32864-12.html":
-				{
-					giveItems(player, REFINED_BLUE_DRAGON_BLOOD, 1);
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					qs.exitQuest(QuestType.DAILY, true);
-					htmltext = event;
-					break;
-				}
+				
+				qs.startQuest();
+				return event;
+			}
+			case "32864-09.html":
+			case "32864-10.html":
+			{
+				return qs.isCond(2) ? event : null;
+			}
+			case "32864-11.html":
+			{
+				return refineBlood(qs, REFINED_RED_DRAGON_BLOOD, event);
+			}
+			case "32864-12.html":
+			{
+				return refineBlood(qs, REFINED_BLUE_DRAGON_BLOOD, event);
 			}
 		}
 		
-		return htmltext;
+		return null;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCompleted())
+		{
+			if (!qs.isNowAvailable())
+			{
+				return "32864-03.html";
+			}
+			
+			qs.setState(State.CREATED);
+		}
+		
+		if (qs.isCreated())
+		{
+			return player.getLevel() < MIN_LEVEL ? "32864-02.html" : "32864-01.htm";
+		}
+		
+		if (qs.isCond(1))
+		{
+			return "32864-06.html";
+		}
+		
+		if (!qs.isCond(2))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		// The soul explains itself once, then gets to the point.
+		if (qs.isSet("wait"))
+		{
+			return "32864-08.html";
+		}
+		
+		qs.set("wait", 1);
+		return "32864-07.html";
+	}
+	
+	@Override
+	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCond(1))
+		{
+			return;
+		}
+		
+		final int[] drop = MONSTERS.get(npc.getId());
+		if ((drop[2] > 0) && !LocationUtil.checkIfInRange(drop[2], npc, player, true))
+		{
+			return;
+		}
+		
+		if ((getRandom(100) >= drop[1]) || (getQuestItemsCount(player, drop[0]) >= DRAGON_BLOOD_COUNT))
+		{
+			return;
+		}
+		
+		giveItems(player, drop[0], 1);
+		if ((getQuestItemsCount(player, UNREFINED_RED_DRAGON_BLOOD) >= DRAGON_BLOOD_COUNT) && (getQuestItemsCount(player, UNREFINED_BLUE_DRAGON_BLOOD) >= DRAGON_BLOOD_COUNT))
+		{
+			qs.setCond(2, true);
+			return;
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 	
 	@Override
@@ -160,58 +206,17 @@ public class Q00905_RefinedDragonBlood extends Quest
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 	
-	@Override
-	public String onTalk(Npc npc, Player player)
+	private String refineBlood(QuestState qs, int itemId, String page)
 	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (!qs.isCond(2))
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() < MIN_LEVEL) ? "32864-02.html" : "32864-01.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "32864-06.html";
-						break;
-					}
-					case 2:
-					{
-						if (!qs.isSet("wait"))
-						{
-							htmltext = "32864-07.html";
-							qs.set("wait", 1);
-						}
-						else
-						{
-							htmltext = "32864-08.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
-			case State.COMPLETED:
-			{
-				if (!qs.isNowAvailable())
-				{
-					htmltext = "32864-03.html";
-				}
-				else
-				{
-					qs.setState(State.CREATED);
-					htmltext = (player.getLevel() < MIN_LEVEL) ? "32864-02.html" : "32864-01.htm";
-				}
-				break;
-			}
+			return null;
 		}
 		
-		return htmltext;
+		final Player player = qs.getPlayer();
+		giveItems(player, itemId, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		qs.exitQuest(QuestFinishType.DAILY, true);
+		return page;
 	}
 }

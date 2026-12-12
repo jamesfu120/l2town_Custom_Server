@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to notify the client that a specific MPCC room has been dismissed.<br>
+ * It handles the removal of the room from the player's view.
  * @author Sdw
  */
 public class ExDissmissMPCCRoom extends ServerPacket
 {
 	public static final ExDissmissMPCCRoom STATIC_PACKET = new ExDissmissMPCCRoom();
 	
+	/**
+	 * Private constructor for the {@code ExDissmissMPCCRoom} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExDissmissMPCCRoom.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExDissmissMPCCRoom()
 	{
 	}

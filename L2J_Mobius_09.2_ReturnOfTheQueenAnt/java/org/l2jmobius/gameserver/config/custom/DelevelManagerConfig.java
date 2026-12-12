@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom delevel manager related configurations.
+ * This class loads all configuration settings related to the custom {@code DelevelManager}.<br>
+ * It provides the necessary data for managing deleveling mechanics within the game server.
  * @author Mobius
  */
 public class DelevelManagerConfig
@@ -38,6 +39,11 @@ public class DelevelManagerConfig
 	public static int DELEVEL_MANAGER_ITEMCOUNT;
 	public static int DELEVEL_MANAGER_MINIMUM_DELEVEL;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static fields in {@code DelevelManagerConfig}.<br>
+	 * It reads values for enabled status, IDs, and limits.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(DELEVEL_MANAGER_CONFIG_FILE);

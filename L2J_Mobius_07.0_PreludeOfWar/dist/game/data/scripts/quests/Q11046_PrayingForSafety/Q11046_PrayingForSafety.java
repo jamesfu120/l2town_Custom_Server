@@ -95,6 +95,11 @@ public class Q11046_PrayingForSafety extends Quest
 			}
 			case "30648-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

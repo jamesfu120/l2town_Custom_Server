@@ -23,11 +23,22 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Unsummon Pet player action handler.
+ * Handles the user action for unsummoning a pet.<br>
+ * This class manages the logic when a {@code Player} chooses to dismiss their active {@code Summon}.
  * @author St3eT
  */
 public class UnsummonPet implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for unsummoning a player's pet.<br>
+	 * It checks if the pet is available and valid to be returned.<br>
+	 * If requirements are met, it calls {@code pet.unSummon(player)}.<br>
+	 * Otherwise, it sends an appropriate error message to the player.
+	 * @param player The {@code Player} attempting to perform the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed True if the {@code Ctrl} key is held down.
+	 * @param shiftPressed True if the {@code Shift} key is held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
@@ -62,6 +73,11 @@ public class UnsummonPet implements IActionUserHandler
 		}
 	}
 	
+	/**
+	 * Checks if the current action is related to a pet.<br>
+	 * This method identifies actions performed on {@code Summon} entities.
+	 * @return {@code true} if the action involves a pet, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isPetAction()
 	{

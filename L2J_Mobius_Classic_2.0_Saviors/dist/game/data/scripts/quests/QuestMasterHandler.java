@@ -183,13 +183,13 @@ import quests.Q00416_PathOfTheOrcShaman.Q00416_PathOfTheOrcShaman;
 import quests.Q00417_PathOfTheScavenger.Q00417_PathOfTheScavenger;
 import quests.Q00418_PathOfTheArtisan.Q00418_PathOfTheArtisan;
 import quests.Q00662_AGameOfCards.Q00662_AGameOfCards;
+import quests.Q00910_RequestFromTheRedLibraGuildBasic.Q00910_RequestFromTheRedLibraGuildBasic;
+import quests.Q00911_RequestFromTheRedLibraGuildIntermediate.Q00911_RequestFromTheRedLibraGuildIntermediate;
+import quests.Q00912_RequestFromTheRedLibraGuildAdvanced.Q00912_RequestFromTheRedLibraGuildAdvanced;
+import quests.Q00913_RequestFromTheRedLibraGuildSuperAdvanced.Q00913_RequestFromTheRedLibraGuildSuperAdvanced;
 import quests.Q00933_ExploringTheWestWingOfTheDungeonOfAbyss.Q00933_ExploringTheWestWingOfTheDungeonOfAbyss;
 import quests.Q00935_ExploringTheEastWingOfTheDungeonOfAbyss.Q00935_ExploringTheEastWingOfTheDungeonOfAbyss;
 import quests.Q11000_MoonKnight.Q11000_MoonKnight;
-import quests.not_done.Q00910_RequestFromTheRedLibraGuildBasic;
-import quests.not_done.Q00911_RequestFromTheRedLibraGuildIntermediate;
-import quests.not_done.Q00912_RequestFromTheRedLibraGuildAdvanced;
-import quests.not_done.Q00913_RequestFromTheRedLibraGuildSuperAdvanced;
 
 /**
  * @author NosBit, Mobius
@@ -360,10 +360,10 @@ public class QuestMasterHandler
 		Q00417_PathOfTheScavenger.class,
 		Q00418_PathOfTheArtisan.class,
 		Q00662_AGameOfCards.class,
-		Q00910_RequestFromTheRedLibraGuildBasic.class, // TODO: Not done.
-		Q00911_RequestFromTheRedLibraGuildIntermediate.class, // TODO: Not done.
-		Q00912_RequestFromTheRedLibraGuildAdvanced.class, // TODO: Not done.
-		Q00913_RequestFromTheRedLibraGuildSuperAdvanced.class, // TODO: Not done.
+		Q00910_RequestFromTheRedLibraGuildBasic.class,
+		Q00911_RequestFromTheRedLibraGuildIntermediate.class,
+		Q00912_RequestFromTheRedLibraGuildAdvanced.class,
+		Q00913_RequestFromTheRedLibraGuildSuperAdvanced.class,
 		Q00933_ExploringTheWestWingOfTheDungeonOfAbyss.class,
 		Q00935_ExploringTheEastWingOfTheDungeonOfAbyss.class,
 		Q11000_MoonKnight.class,

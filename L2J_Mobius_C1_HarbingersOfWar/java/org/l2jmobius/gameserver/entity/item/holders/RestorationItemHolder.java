@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.holders;
 
 /**
+ * This class manages items that provide restoration effects to entities.<br>
+ * It handles the logic for applying healing or mana recovery when these items are used.
  * @author Mobius
  */
 public class RestorationItemHolder
@@ -30,6 +32,14 @@ public class RestorationItemHolder
 	private final int _minEnchant;
 	private final int _maxEnchant;
 	
+	/**
+	 * Creates a new instance of {@code RestorationItemHolder}.<br>
+	 * This constructor initializes the item properties.
+	 * @param id The unique identifier for the item.
+	 * @param count The total quantity of the item.
+	 * @param minEnchant The minimum enchantment level allowed.
+	 * @param maxEnchant The maximum enchantment level allowed.
+	 */
 	public RestorationItemHolder(int id, int count, int minEnchant, int maxEnchant)
 	{
 		_id = id;
@@ -38,21 +48,41 @@ public class RestorationItemHolder
 		_maxEnchant = maxEnchant;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this restoration item.<br>
+	 * This value is used to identify the specific item type.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Returns the total number of items held.<br>
+	 * This value corresponds to the {@code _count} field.
+	 * @return The current count of items as an {@code int}.
+	 */
 	public int getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the minimum enchantment level for this item.<br>
+	 * This value is stored in the {@code _minEnchant} field.
+	 * @return The minimum enchantment level as an {@code int}.
+	 */
 	public int getMinEnchant()
 	{
 		return _minEnchant;
 	}
 	
+	/**
+	 * Retrieves the maximum enchantment level for this item.<br>
+	 * This value is stored in the {@code _maxEnchant} field.
+	 * @return The maximum enchantment level as an {@code int}.
+	 */
 	public int getMaxEnchant()
 	{
 		return _maxEnchant;

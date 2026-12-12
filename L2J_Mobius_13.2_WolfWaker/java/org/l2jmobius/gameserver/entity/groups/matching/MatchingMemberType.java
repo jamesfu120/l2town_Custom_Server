@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.groups.matching;
 
 /**
+ * Defines the different roles a member can have within a matching group.<br>
+ * This enum helps identify specific behaviors or permissions for players during the matchmaking process.
  * @author Sdw
  */
 public enum MatchingMemberType

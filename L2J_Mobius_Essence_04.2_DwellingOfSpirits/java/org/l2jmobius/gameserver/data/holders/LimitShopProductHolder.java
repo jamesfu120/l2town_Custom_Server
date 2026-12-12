@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.data.holders;
 
 /**
+ * Holds a limited-shop product with its requirements and production options.
  * @author Mobius
  */
 public class LimitShopProductHolder
@@ -55,6 +56,38 @@ public class LimitShopProductHolder
 	private final int _accountMonthlyLimit;
 	private final int _accountBuyLimit;
 	
+	/**
+	 * Creates a holder with the product data, ingredient requirements and production options.
+	 * @param id The product id.
+	 * @param category The product category.
+	 * @param minLevel The minimum level required.
+	 * @param maxLevel The maximum level allowed.
+	 * @param ingredientIds The required ingredient ids.
+	 * @param ingredientQuantities The required ingredient quantities.
+	 * @param ingredientEnchants The required ingredient enchants.
+	 * @param productionId The first production option id.
+	 * @param count The first production quantity.
+	 * @param chance The first production chance.
+	 * @param announce {@code true} to broadcast the first result.
+	 * @param productionId2 The second production option id.
+	 * @param count2 The second production quantity.
+	 * @param chance2 The second production chance.
+	 * @param announce2 {@code true} to broadcast the second result.
+	 * @param productionId3 The third production option id.
+	 * @param count3 The third production quantity.
+	 * @param chance3 The third production chance.
+	 * @param announce3 {@code true} to broadcast the third result.
+	 * @param productionId4 The fourth production option id.
+	 * @param count4 The fourth production quantity.
+	 * @param chance4 The fourth production chance.
+	 * @param announce4 {@code true} to broadcast the fourth result.
+	 * @param productionId5 The fifth production option id.
+	 * @param count5 The fifth production quantity.
+	 * @param announce5 {@code true} to broadcast the fifth result.
+	 * @param accountDailyLimit The daily purchase limit per account.
+	 * @param accountMonthlyLimit The monthly purchase limit per account.
+	 * @param accountBuyLimit The total purchase limit per account.
+	 */
 	public LimitShopProductHolder(int id, int category, int minLevel, int maxLevel, int[] ingredientIds, long[] ingredientQuantities, int[] ingredientEnchants, int productionId, long count, float chance, boolean announce, int productionId2, long count2, float chance2, boolean announce2, int productionId3, long count3, float chance3, boolean announce3, int productionId4, long count4, float chance4, boolean announce4, int productionId5, long count5, boolean announce5, int accountDailyLimit, int accountMonthlyLimit, int accountBuyLimit)
 	{
 		_id = id;
@@ -88,146 +121,262 @@ public class LimitShopProductHolder
 		_accountBuyLimit = accountBuyLimit;
 	}
 	
+	/**
+	 * Retrieves the product id.
+	 * @return The id as an {@code int}.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the product category.
+	 * @return The category as an {@code int}.
+	 */
 	public int getCategory()
 	{
 		return _category;
 	}
 	
+	/**
+	 * Retrieves the minimum level required.
+	 * @return The minimum level as an {@code int}.
+	 */
 	public int getMinLevel()
 	{
 		return _minLevel;
 	}
 	
+	/**
+	 * Retrieves the maximum level allowed.
+	 * @return The maximum level as an {@code int}.
+	 */
 	public int getMaxLevel()
 	{
 		return _maxLevel;
 	}
 	
+	/**
+	 * Retrieves the required ingredient ids.
+	 * @return An {@code int[]} of ingredient ids.
+	 */
 	public int[] getIngredientIds()
 	{
 		return _ingredientIds;
 	}
 	
+	/**
+	 * Retrieves the required quantity for each ingredient.
+	 * @return A {@code long[]} of ingredient amounts.
+	 */
 	public long[] getIngredientQuantities()
 	{
 		return _ingredientQuantities;
 	}
 	
+	/**
+	 * Retrieves the enchant level for each required ingredient.
+	 * @return An {@code int[]} of ingredient enchants.
+	 */
 	public int[] getIngredientEnchants()
 	{
 		return _ingredientEnchants;
 	}
 	
+	/**
+	 * Retrieves the first production option id.
+	 * @return The production id as an {@code int}.
+	 */
 	public int getProductionId()
 	{
 		return _productionId;
 	}
 	
+	/**
+	 * Retrieves the quantity for the first production option.
+	 * @return The count as a {@code long}.
+	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the success chance for the first production option.
+	 * @return The chance as a {@code float}.
+	 */
 	public float getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Indicates whether the first production result is broadcast.
+	 * @return {@code true} if announced, {@code false} otherwise.
+	 */
 	public boolean isAnnounce()
 	{
 		return _announce;
 	}
 	
+	/**
+	 * Retrieves the second production option id.
+	 * @return The production id as an {@code int}.
+	 */
 	public int getProductionId2()
 	{
 		return _productionId2;
 	}
 	
+	/**
+	 * Retrieves the quantity for the second production option.
+	 * @return The count as a {@code long}.
+	 */
 	public long getCount2()
 	{
 		return _count2;
 	}
 	
+	/**
+	 * Retrieves the success chance for the second production option.
+	 * @return The chance as a {@code float}.
+	 */
 	public float getChance2()
 	{
 		return _chance2;
 	}
 	
+	/**
+	 * Indicates whether the second production result is broadcast.
+	 * @return {@code true} if announced, {@code false} otherwise.
+	 */
 	public boolean isAnnounce2()
 	{
 		return _announce2;
 	}
 	
+	/**
+	 * Retrieves the third production option id.
+	 * @return The production id as an {@code int}.
+	 */
 	public int getProductionId3()
 	{
 		return _productionId3;
 	}
 	
+	/**
+	 * Retrieves the quantity for the third production option.
+	 * @return The count as a {@code long}.
+	 */
 	public long getCount3()
 	{
 		return _count3;
 	}
 	
+	/**
+	 * Retrieves the success chance for the third production option.
+	 * @return The chance as a {@code float}.
+	 */
 	public float getChance3()
 	{
 		return _chance3;
 	}
 	
+	/**
+	 * Indicates whether the third production result is broadcast.
+	 * @return {@code true} if announced, {@code false} otherwise.
+	 */
 	public boolean isAnnounce3()
 	{
 		return _announce3;
 	}
 	
+	/**
+	 * Retrieves the fourth production option id.
+	 * @return The production id as an {@code int}.
+	 */
 	public int getProductionId4()
 	{
 		return _productionId4;
 	}
 	
+	/**
+	 * Retrieves the quantity for the fourth production option.
+	 * @return The count as a {@code long}.
+	 */
 	public long getCount4()
 	{
 		return _count4;
 	}
 	
+	/**
+	 * Retrieves the success chance for the fourth production option.
+	 * @return The chance as a {@code float}.
+	 */
 	public float getChance4()
 	{
 		return _chance4;
 	}
 	
+	/**
+	 * Indicates whether the fourth production result is broadcast.
+	 * @return {@code true} if announced, {@code false} otherwise.
+	 */
 	public boolean isAnnounce4()
 	{
 		return _announce4;
 	}
 	
+	/**
+	 * Retrieves the fifth production option id.
+	 * @return The production id as an {@code int}.
+	 */
 	public int getProductionId5()
 	{
 		return _productionId5;
 	}
 	
+	/**
+	 * Retrieves the quantity for the fifth production option.
+	 * @return The count as a {@code long}.
+	 */
 	public long getCount5()
 	{
 		return _count5;
 	}
 	
+	/**
+	 * Indicates whether the fifth production result is broadcast.
+	 * @return {@code true} if announced, {@code false} otherwise.
+	 */
 	public boolean isAnnounce5()
 	{
 		return _announce5;
 	}
 	
+	/**
+	 * Retrieves the daily purchase limit per account.
+	 * @return The daily limit as an {@code int}.
+	 */
 	public int getAccountDailyLimit()
 	{
 		return _accountDailyLimit;
 	}
 	
+	/**
+	 * Retrieves the monthly purchase limit per account.
+	 * @return The monthly limit as an {@code int}.
+	 */
 	public int getAccountMonthlyLimit()
 	{
 		return _accountMonthlyLimit;
 	}
 	
+	/**
+	 * Retrieves the total purchase limit per account.
+	 * @return The buy limit as an {@code int}.
+	 */
 	public int getAccountBuyLimit()
 	{
 		return _accountBuyLimit;

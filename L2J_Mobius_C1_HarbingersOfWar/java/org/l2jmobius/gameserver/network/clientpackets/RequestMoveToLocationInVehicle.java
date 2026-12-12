@@ -30,6 +30,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.MoveToLocationInVehicle;
 import org.l2jmobius.gameserver.network.serverpackets.StopMoveInVehicle;
 
+/**
+ * Handles a request from the client to move a vehicle to a specific location.<br>
+ * This packet is used when a player wants to navigate a {@code Boat} or other vehicle.<br>
+ * It validates the movement and sends back the appropriate server response.
+ */
 public class RequestMoveToLocationInVehicle extends ClientPacket
 {
 	private int _boatId;

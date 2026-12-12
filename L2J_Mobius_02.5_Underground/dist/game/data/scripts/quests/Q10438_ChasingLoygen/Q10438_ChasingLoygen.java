@@ -45,7 +45,7 @@ public class Q10438_ChasingLoygen extends Quest
 	private static final int MIN_LEVEL = 81;
 	
 	// Reward
-	private static final int EAS = 960;
+	private static final int EAS = 26353;
 	
 	public Q10438_ChasingLoygen()
 	{
@@ -80,6 +80,11 @@ public class Q10438_ChasingLoygen extends Quest
 			}
 			case "32742-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -95,7 +100,7 @@ public class Q10438_ChasingLoygen extends Quest
 				{
 					final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
 					giveItems(player, stoneId, 15);
-					giveItems(player, EAS, 5);
+					giveItems(player, EAS, 2);
 					giveStoryQuestReward(player, 30);
 					addExpAndSp(player, 14120400, 3388);
 					qs.exitQuest(false, true);

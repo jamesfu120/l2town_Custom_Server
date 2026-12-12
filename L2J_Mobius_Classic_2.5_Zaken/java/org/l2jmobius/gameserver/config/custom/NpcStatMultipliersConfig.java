@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom NPC stat multiplier related configurations.
+ * This class loads all configuration settings for custom NPC stat multipliers.<br>
+ * It allows for easy adjustment of various NPC attributes via the configuration files.
  * @author Mobius
  */
 public class NpcStatMultipliersConfig
@@ -66,6 +67,11 @@ public class NpcStatMultipliersConfig
 	public static double DEFENDER_AGRRO_RANGE_MULTIPLIER;
 	public static double DEFENDER_CLAN_HELP_RANGE_MULTIPLIER;
 	
+	/**
+	 * Loads the NPC stat multiplier values from the configuration file.<br>
+	 * This method populates all static fields in {@code NpcStatMultipliersConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(NPC_STAT_MULTIPLIERS_CONFIG_FILE);

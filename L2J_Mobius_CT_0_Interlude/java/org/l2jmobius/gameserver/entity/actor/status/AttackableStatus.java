@@ -23,19 +23,44 @@ package org.l2jmobius.gameserver.entity.actor.status;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
+/**
+ * Represents a status effect that can be applied to {@code Attackable} entities.<br>
+ * This class serves as a base for statuses affecting creatures and other attackable actors.
+ */
 public class AttackableStatus extends NpcStatus
 {
+	/**
+	 * Creates a new {@code AttackableStatus} instance.<br>
+	 * This constructor initializes the status for a specific character.
+	 * @param activeChar The {@code Attackable} entity this status belongs to.
+	 */
 	public AttackableStatus(Attackable activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Reduces the current health of the entity.<br>
+	 * This method updates the {@code Creature} health based on a specific amount.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} that performed the attack.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker)
 	{
 		reduceHp(value, attacker, true, false, false);
 	}
 	
+	/**
+	 * Reduces the health points of the target creature.<br>
+	 * This method handles overhit logic and updates the {@code Attackable} state.<br>
+	 * It calls the parent reduction logic based on the provided flags.
+	 * @param value The amount of health to subtract from the target.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param awake Whether the target is currently awake.
+	 * @param isDOT Indicates if the damage is a Damage Over Time effect.
+	 * @param isHpConsumption Indicates if the reduction is due to HP consumption.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker, boolean awake, boolean isDOT, boolean isHpConsumption)
 	{
@@ -70,6 +95,11 @@ public class AttackableStatus extends NpcStatus
 		}
 	}
 	
+	/**
+	 * Retrieves the current {@code Attackable} entity associated with this status.<br>
+	 * This method converts the internal actor to an {@code Attackable} type.
+	 * @return The {@code Attackable} character currently affected by this status.
+	 */
 	@Override
 	public Attackable getActiveChar()
 	{

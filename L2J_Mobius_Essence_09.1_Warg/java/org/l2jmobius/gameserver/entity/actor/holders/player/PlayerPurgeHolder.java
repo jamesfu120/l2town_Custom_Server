@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * This class holds data related to the purging of a {@code Player}.<br>
+ * It is used to manage information during the cleanup process.
  * @author Berezkin Nikolay, Serenitty
  */
 public class PlayerPurgeHolder
@@ -29,6 +31,13 @@ public class PlayerPurgeHolder
 	private final int _keys;
 	private int _remainingKeys;
 	
+	/**
+	 * Creates a new instance of {@code PlayerPurgeHolder}.<br>
+	 * This constructor initializes the player's purge data.
+	 * @param points The total number of points assigned to the player.
+	 * @param keys The total number of keys assigned to the player.
+	 * @param remainingKeys The number of keys currently left for use.
+	 */
 	public PlayerPurgeHolder(int points, int keys, int remainingKeys)
 	{
 		_points = points;
@@ -36,6 +45,12 @@ public class PlayerPurgeHolder
 		_remainingKeys = remainingKeys;
 	}
 	
+	/**
+	 * Retrieves the points associated with this holder.<br>
+	 * This method returns {@code 0} if there are no remaining keys.<br>
+	 * Otherwise, it returns the value of {@code _points}.
+	 * @return The number of points available.
+	 */
 	public int getPoints()
 	{
 		if (_remainingKeys == 0)
@@ -46,11 +61,21 @@ public class PlayerPurgeHolder
 		return _points;
 	}
 	
+	/**
+	 * Retrieves the total number of keys.<br>
+	 * This value represents the initial key count.
+	 * @return The total number of {@code keys}.
+	 */
 	public int getKeys()
 	{
 		return _keys;
 	}
 	
+	/**
+	 * Returns the number of keys currently remaining.<br>
+	 * If both {@code _keys} and {@code _remainingKeys} are 0, it resets to 40.
+	 * @return The current count of remaining keys.
+	 */
 	public int getRemainingKeys()
 	{
 		if ((_keys == 0) && (_remainingKeys == 0))

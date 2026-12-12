@@ -10,6 +10,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48017" name="High Priest Costume" type="Armor">
 		<!-- A healer's outfit. -->
@@ -20,6 +21,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="BRONZE" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48018" name="Chevalier Garment" type="Armor">
 		<set name="icon" val="icon.chevalier_chest_change" />
@@ -48,6 +50,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="BRONZE" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48021" name="Valkyrie Costume" type="Armor">
 		<!-- Valkyrie Costume -->
@@ -58,6 +61,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="BRONZE" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48022" name="Teddy Bear Wear" type="Armor">
 		<!-- When equipped, headgear, weapons and accessories are not removed. -->
@@ -106,6 +110,8 @@
 		<skills>
 			<skill id="54013" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Virgo -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54004" level="1" /> <!-- Agathion Virgo -->
 			<skill id="54004" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Virgo -->
 			<skill id="54004" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Virgo -->
@@ -133,6 +139,8 @@
 		<skills>
 			<skill id="54015" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Capricorn -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54006" level="1" /> <!-- Agathion Capricorn -->
 			<skill id="54006" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Capricorn -->
 			<skill id="54006" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Capricorn -->
@@ -160,6 +168,8 @@
 		<skills>
 			<skill id="54016" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Libra -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54007" level="1" /> <!-- Agathion Libra -->
 			<skill id="54007" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Libra -->
 			<skill id="54007" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Libra -->
@@ -187,6 +197,8 @@
 		<skills>
 			<skill id="54009" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Taurus -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54000" level="1" /> <!-- Agathion Taurus -->
 			<skill id="54000" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Taurus -->
 			<skill id="54000" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Taurus -->
@@ -214,6 +226,8 @@
 		<skills>
 			<skill id="54010" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Leo -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54001" level="1" /> <!-- Agathion Leo -->
 			<skill id="54001" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Leo -->
 			<skill id="54001" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Leo -->
@@ -241,6 +255,8 @@
 		<skills>
 			<skill id="54017" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Gemini -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54008" level="1" /> <!-- Agathion Gemini -->
 			<skill id="54008" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Gemini -->
 			<skill id="54008" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Gemini -->
@@ -268,6 +284,8 @@
 		<skills>
 			<skill id="54011" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Scorpio -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54002" level="1" /> <!-- Agathion Scorpio -->
 			<skill id="54002" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Scorpio -->
 			<skill id="54002" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Scorpio -->
@@ -295,6 +313,8 @@
 		<skills>
 			<skill id="54014" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Aquarius -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54005" level="1" /> <!-- Agathion Aquarius -->
 			<skill id="54005" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Aquarius -->
 			<skill id="54005" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Aquarius -->
@@ -322,6 +342,8 @@
 		<skills>
 			<skill id="54012" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Sagittarius -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="54003" level="1" /> <!-- Agathion Sagittarius -->
 			<skill id="54003" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Sagittarius -->
 			<skill id="54003" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Sagittarius -->
@@ -347,6 +369,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" chance="11.111111" /> <!-- Agathion Virgo -->
 			<item id="48049" min="1" max="1" chance="11.111111" /> <!-- Agathion Capricorn -->

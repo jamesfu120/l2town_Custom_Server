@@ -667,6 +667,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2329" level="1" /> <!-- Fire Stone -->
 		</skills>
@@ -683,6 +684,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2330" level="1" /> <!-- Water Stone -->
 		</skills>
@@ -699,6 +701,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2332" level="1" /> <!-- Earth Stone -->
 		</skills>
@@ -715,6 +718,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2331" level="1" /> <!-- Wind Stone -->
 		</skills>
@@ -731,6 +735,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2334" level="1" /> <!-- Dark Stone -->
 		</skills>
@@ -747,6 +752,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2333" level="1" /> <!-- Holy Stone -->
 		</skills>
@@ -763,6 +769,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2329" level="2" /> <!-- Fire Crystal -->
 		</skills>
@@ -779,6 +786,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2330" level="2" /> <!-- Water Crystal -->
 		</skills>
@@ -795,6 +803,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2332" level="2" /> <!-- Earth Crystal -->
 		</skills>
@@ -811,6 +820,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2331" level="2" /> <!-- Wind Crystal -->
 		</skills>
@@ -827,6 +837,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2334" level="2" /> <!-- Dark Crystal -->
 		</skills>
@@ -843,6 +854,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2333" level="2" /> <!-- Holy Crystal -->
 		</skills>
@@ -858,6 +870,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2329" level="3" /> <!-- Fire Jewel -->
 		</skills>
@@ -873,6 +886,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2330" level="3" /> <!-- Water Jewel -->
 		</skills>
@@ -888,6 +902,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2332" level="3" /> <!-- Earth Jewel -->
 		</skills>
@@ -903,6 +918,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2331" level="3" /> <!-- Wind Jewel -->
 		</skills>
@@ -918,6 +934,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2334" level="3" /> <!-- Dark Jewel -->
 		</skills>
@@ -933,6 +950,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantAttribute" />
 		<set name="commissionItemType" val="ATTRIBUTE_STONE" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2333" level="3" /> <!-- Holy Jewel -->
 		</skills>

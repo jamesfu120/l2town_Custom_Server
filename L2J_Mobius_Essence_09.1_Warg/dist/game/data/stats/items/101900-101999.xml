@@ -8,6 +8,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="20" /> <!-- Swallow Lv. 10 -->
+		</skills>
 	</item>
 	<item id="101901" name="Swallow's Food (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A compound material for upgrading Swallow's Egg/ Birdling Swallow/ Swallow. <font color=ff6666>Note!</font> <font color="FFFF00">The higher a Swallow's level is, the higher the compounding fee.</font> -->
@@ -146,6 +149,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50743" level="1" /> <!-- Magic Rune - Shelter: Master -->
+		</skills>
 	</item>
 	<item id="101912" name="Magic Rune - Mystic Meteor: Master" additionalName="Sealed" type="EtcItem">
 		<!-- When in inventory, triggers a special property on attack. <<font color="00FF00">Special property</font>> For 10 sec., applies the <font color="FFFF00">Mystic Honor</font> buff on attack. Trigger cooldown: 180 sec. <font color="FFFF00">Mystic Honor</font> P. Atk. <font color="FFBB00">+200</font> M. Atk. <font color="FFBB00">+200</font> P. Def. <font color="FFBB00">+200</font> M. Def. <font color="FFBB00">+200</font> Atk. Spd. <font color="FFBB00">+20</font> Casting Spd. <font color="FFBB00">+20</font> Speed <font color="FFBB00">+2</font> Skill Power <font color="FFBB00">+3%</font> When the <font color="FFFF00">Mystic Honor</font> buff is active, triggers <font color="FFFF00">Mystic Meteor: Master</font> on attack. <font color="FFFF00">Mystic Meteor: Master</font> Deals M. damage to the target and nearby enemies. Power <font color="FFBB00">150</font>. <font color="FF0000">Note!</font> If the proper 'Mystic Honor' skill is active, the property is not triggered. -->
@@ -155,6 +161,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50746" level="1" /> <!-- Magic Rune - Mystic Meteor: Master -->
+		</skills>
 	</item>
 	<item id="101913" name="Magic Rune - Time Distortion: Master" additionalName="Sealed" type="EtcItem">
 		<!-- When in inventory, triggers a special property on attack. <<font color="00FF00">Special property</font>> For 10 sec., applies the <font color="FFFF00">Enhanced Time Master</font> buff on attack. Trigger cooldown: 180 sec. <font color="FFFF00">Enhanced Time Master</font> P. Atk. <font color="FFBB00">+200</font> M. Atk. <font color="FFBB00">+200</font> P. Def. <font color="FFBB00">+200</font> M. Def. <font color="FFBB00">+200</font> Atk. Spd. <font color="FFBB00">+20</font> Casting Spd. <font color="FFBB00">+20</font> Speed <font color="FFBB00">+2</font> Skill Evasion <font color="FFBB00">+30%</font> When the <font color="FFFF00">Enhanced Time Master</font> buff is active, triggers <font color="FFFF00">Time Distortion: Master</font> on attack. <font color="FFFF00">Time Distortion: Master</font> Deals P. damage to the target and nearby enemies. Power <font color="FFBB00">6500</font>. Atk. Spd. is <font color="FFBB00">150 (fixed)</font>. Casting Spd. is <font color="FFBB00">150 (fixed)</font>. Speed is <font color="FFBB00">50 (fixed)</font>. Trigger cooldown: 10 sec. <font color="FF0000">Note!</font> If the proper 'Enhanced Time Master' skill is active, the property is not triggered. -->
@@ -164,6 +173,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50749" level="1" /> <!-- Magic Rune - Time Distortion: Master -->
+		</skills>
 	</item>
 	<item id="101914" name="Magic Rune - Holy Circle: Master" additionalName="Sealed" type="EtcItem">
 		<!-- When in inventory, triggers a special property on attack. <<font color="00FF00">Special property</font>> For 10 sec., applies the <font color="FFFF00">Light Protection</font> buff on attack. Trigger cooldown: 180 sec. <font color="FFFF00">Light Protection</font> P. Atk. <font color="FFBB00">+200</font> M. Atk. <font color="FFBB00">+200</font> P. Def. <font color="FFBB00">+200</font> M. Def. <font color="FFBB00">+200</font> Atk. Spd. <font color="FFBB00">+20</font> Casting Spd. <font color="FFBB00">+20</font> Speed <font color="FFBB00">+2</font> Recovers <font color="FFBB00">1000</font> HP every 2 sec. Received damage <font color="FFBB00">-10%</font> When the <font color="FFFF00">Light Protection</font> buff is active, triggers <font color="FFFF00">Holy Circle: Master</font> on attack. <font color="FFFF00">Holy Circle: Master</font> Deals P. damage to the target and nearby enemies. Power <font color="FFBB00">6500</font>. <font color="FF0000">Note!</font> If the proper 'Light Protection' skill is active, the property is not triggered. -->
@@ -173,6 +185,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50752" level="1" /> <!-- Magic Rune - Holy Circle: Master -->
+		</skills>
 	</item>
 	<item id="101915" name="Magic Rune - Apocalypse" additionalName="Sealed" type="EtcItem">
 		<!-- When in inventory, triggers a special property on attack. <<font color="00FF00">Special property</font>> For 10 sec., applies the <font color="FFFF00">Condemnation: Master</font> buff on attack. Trigger cooldown: 180 sec. <font color="FFFF00">Condemnation: Master</font> P. Atk. <font color="FFBB00">+200</font> M. Atk. <font color="FFBB00">+200</font> P. Def. <font color="FFBB00">+200</font> M. Def. <font color="FFBB00">+200</font> Atk. Spd. <font color="FFBB00">+20</font> Casting Spd. <font color="FFBB00">+20</font> Speed <font color="FFBB00">+2</font> When the <font color="FFFF00">Condemnation: Master</font> buff is active, triggers <font color="FFFF00">Apocalypse</font> on attack. <font color="FFFF00">Apocalypse</font> Deals P. damage to the target and nearby enemies <font color="FFBB00">twice</font> and then paralyzes them. Power <font color="FFBB00">5500</font>. Paralysis duration: 2 sec. <font color="FF0000">Note!</font> If the proper 'Condemnation: Master' skill is active (when Apocalypse is available), the property is not triggered. -->
@@ -182,6 +197,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50755" level="1" /> <!-- Magic Rune - Apocalypse -->
+		</skills>
 	</item>
 	<item id="101916" name="Magic Rune - Moonlight Hurricane" additionalName="Sealed" type="EtcItem">
 		<!-- When in inventory, triggers a special property on attack. <<font color="00FF00">Special property</font>> For 5 sec., applies the <font color="FFFF00">Moonlight Hurricane</font> on attack. When the Moonlight Hurricane expires, applies the <font color="FFFF00">Moonlight Hurricane: Full Moon</font> for 5 sec. Trigger cooldown: 180 sec. <font color="FFFF00">Moonlight Hurricane/ Moonlight Hurricane: Full Moon</font> P. Atk. <font color="FFBB00">+200</font> M. Atk. <font color="FFBB00">+200</font> P. Def. <font color="FFBB00">+200</font> M. Def. <font color="FFBB00">+200</font> Atk. Spd. <font color="FFBB00">+20</font> Casting Spd. <font color="FFBB00">+20</font> Speed <font color="FFBB00">+2</font> Skill Power <font color="FFBB00">+3%</font> While the <font color="FFFF00">Moonlight Hurricane</font> buff is active, triggers <font color="FFFF00">Moonlight Arrow</font>. Deals P. damage to the target. Power <font color="FFBB00">2500</font>. Trigger cooldown: 1 sec. While the <font color="FFFF00">Moonlight Hurricane: Full Moon</font> buff is active, triggers <font color="FFBB00">Moonlight Arrow: Full Moon</font>. Deals P. damage to the target. Power <font color="FFFF00">2500</font>. Trigger cooldown: 1 sec. Critical Rate is higher than from <font color="FFFF00">Moonlight Arrow</font>. <font color="FF0000">Note!</font> If the proper 'Moonlight Hurricane' skill is active, the property is not triggered. -->
@@ -191,6 +209,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50758" level="1" /> <!-- Magic Rune - Moonlight Hurricane -->
+		</skills>
 	</item>
 	<item id="101917" name="Selection Coupon: Magic Rune" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain 1 Magic Rune with a special enhanced property, of your choice. -->
@@ -566,6 +587,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="1" /> <!-- Swallow's Egg Lv. 1 -->
+		</skills>
 	</item>
 	<item id="101940" name="Swallow's Egg Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color=ff6666><Compounding fee></font> Swallow's Egg Lv. 1-5: 5000 adena -->
@@ -575,6 +599,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="2" /> <!-- Swallow's Egg Lv. 2 -->
+		</skills>
 	</item>
 	<item id="101941" name="Swallow's Egg Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color=ff6666><Compounding fee></font> Swallow's Egg Lv. 1-5: 5000 adena -->
@@ -584,6 +611,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="3" /> <!-- Swallow's Egg Lv. 3 -->
+		</skills>
 	</item>
 	<item id="101942" name="Swallow's Egg Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color=ff6666><Compounding fee></font> Swallow's Egg Lv. 1-5: 5000 adena -->
@@ -593,6 +623,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="4" /> <!-- Swallow's Egg Lv. 4 -->
+		</skills>
 	</item>
 	<item id="101943" name="Swallow's Egg Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color=ff6666><Compounding fee></font> Swallow's Egg Lv. 5 → Birdling Swallow Lv. 1: 10,000 adena -->
@@ -602,6 +635,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="5" /> <!-- Swallow's Egg Lv. 5 -->
+		</skills>
 	</item>
 	<item id="101944" name="Birdling Swallow Lv. 1 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> Acquired XP/ SP +1% With a 2% chance, triggers <font color="FFFF00">Swallow's Wing Strike</font> on attack. <font color="FFFF00"><Swallow's Wing Strike></font> PvP: Deals 200 fixed damage to the target. PvE: Deals damage to the target based on your attack type. - P. Atk.: P. damage. Power 2800. - M. Atk.: M. damage. Power 60. <font color=ff6666><Compounding fee></font> Birdling Swallow Lv. 1-5: 10,000 adena -->
@@ -611,6 +647,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="6" /> <!-- Birdling Swallow Lv. 1 -->
+		</skills>
 	</item>
 	<item id="101945" name="Birdling Swallow Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> Acquired XP/ SP +2% With a 2% chance, triggers <font color="FFFF00">Swallow's Wing Strike</font> on attack. <font color="FFFF00"><Swallow's Wing Strike></font> PvP: Deals 200 fixed damage to the target. PvE: Deals damage to the target based on your attack type. - P. Atk.: P. damage. Power 2800. - M. Atk.: M. damage. Power 60. <font color=ff6666><Compounding fee></font> Birdling Swallow Lv. 1-5: 10,000 adena -->
@@ -620,6 +659,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="7" /> <!-- Birdling Swallow Lv. 2 -->
+		</skills>
 	</item>
 	<item id="101946" name="Birdling Swallow Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> MEN +1 Acquired XP/ SP +3% With a 2% chance, triggers <font color="FFFF00">Swallow's Wing Strike</font> on attack. <font color="FFFF00"><Swallow's Wing Strike></font> PvP: Deals 200 fixed damage to the target. PvE: Deals damage to the target based on your attack type. - P. Atk.: P. damage. Power 2800. - M. Atk.: M. damage. Power 60. <font color=ff6666><Compounding fee></font> Birdling Swallow Lv. 1-5: 10,000 adena -->
@@ -629,6 +671,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="8" /> <!-- Birdling Swallow Lv. 3 -->
+		</skills>
 	</item>
 	<item id="101947" name="Birdling Swallow Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> CON +1 MEN +1 Acquired XP/ SP +4% With a 2% chance, triggers <font color="FFFF00">Swallow's Wing Strike</font> on attack. <font color="FFFF00"><Swallow's Wing Strike></font> PvP: Deals 200 fixed damage to the target. PvE: Deals damage to the target based on your attack type. - P. Atk.: P. damage. Power 2800. - M. Atk.: M. damage. Power 60. <font color=ff6666><Compounding fee></font> Birdling Swallow Lv. 1-5: 10,000 adena -->
@@ -638,6 +683,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="9" /> <!-- Birdling Swallow Lv. 4 -->
+		</skills>
 	</item>
 	<item id="101948" name="Birdling Swallow Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> WIT +1 CON +1 MEN +1 Acquired XP/ SP +5% With a 2% chance, triggers <font color="FFFF00">Swallow's Wing Strike</font> on attack. <font color="FFFF00"><Swallow's Wing Strike></font> PvP: Deals 200 fixed damage to the target. PvE: Deals damage to the target based on your attack type. - P. Atk.: P. damage. Power 2800. - M. Atk.: M. damage. Power 60. <font color=ff6666><Compounding fee></font> Birdling Swallow Lv. 5 → Swallow Lv. 1: 150,000 adena -->
@@ -647,6 +695,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="10" /> <!-- Birdling Swallow Lv. 5 -->
+		</skills>
 	</item>
 	<item id="101949" name="Swallow Lv. 1 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> DEX +1 WIT +1 CON +1 MEN +1 Acquired XP/ SP +6% With a 2% chance, triggers <font color="FFFF00">Swallow's Hurricane</font> on attack. <font color="FFFF00"><Swallow's Hurricane></font> PvP: Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> Berserker's Scroll (Time-limited) (20 pcs.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -656,6 +707,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="11" /> <!-- Swallow Lv. 1 -->
+		</skills>
 	</item>
 	<item id="101950" name="Swallow Lv. 2 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> INT +1 DEX +1 WIT +1 CON +1 MEN +1 Acquired XP/ SP +7% With a 2% chance, triggers <font color="FFFF00">Swallow's Hurricane</font> on attack. <font color="FFFF00"><Swallow's Hurricane></font> PvP: Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> Special Equipment Lucky Pack (Time-limited) (4 pcs.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -665,6 +719,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="12" /> <!-- Swallow Lv. 2 -->
+		</skills>
 	</item>
 	<item id="101951" name="Swallow Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +1 INT +1 DEX +1 WIT +1 CON +1 MEN +1 Acquired XP/ SP +8% With a 2% chance, triggers <font color="FFFF00">Swallow's Hurricane</font> on attack. <font color="FFFF00"><Swallow's Hurricane></font> PvP: Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> Lucky Package: Augmenting Stone (Time-limited) (6 pcs.) Selection Coupon: Weapon (1 pc.) Selection Coupon: Armor (1 pc.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -674,6 +731,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="13" /> <!-- Swallow Lv. 3 -->
+		</skills>
 	</item>
 	<item id="101952" name="Swallow Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +1 INT +1 DEX +1 WIT +1 CON +2 MEN +2 Acquired XP/ SP +9% With a 2% chance, triggers <font color="FFFF00">Swallow's Hurricane</font> on attack. <font color="FFFF00"><Swallow's Hurricane></font> PvP: Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> Greater Upgrade Stone (5 pcs.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -683,6 +743,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="14" /> <!-- Swallow Lv. 4 -->
+		</skills>
 	</item>
 	<item id="101953" name="Swallow Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +1 INT +1 DEX +2 WIT +2 CON +2 MEN +2 Acquired XP/ SP +10% With a 2% chance, triggers <font color="FFFF00">Swallow's Hurricane</font> on attack. <font color="FFFF00"><Swallow's Hurricane></font> PvP: Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> +8 Spirit Agathion Coupon (1 pc.) <font color=bbaa88><Server-limited craft list></font> +5 Special Armor Coupon (Sealed) (Time-limited) (1 pc.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -692,6 +755,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="15" /> <!-- Swallow Lv. 5 -->
+		</skills>
 	</item>
 	<item id="101954" name="Swallow Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +1 INT +2 DEX +2 WIT +2 CON +2 MEN +2 Acquired XP/ SP +11% With a 2% chance, triggers <font color="FFFF00">Swallow's Hurricane</font> on attack. <font color="FFFF00"><Swallow's Hurricane></font> PvP: Deals 250 fixed damage to the target and nearby enemies (max 3 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 3 targets). - P. Atk.: P. damage. Power 3900. - M. Atk.: M. damage. Power 85. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> Rare Spellbook Coupon (Time-limited) (1 pc.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -701,6 +767,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="16" /> <!-- Swallow Lv. 6 -->
+		</skills>
 	</item>
 	<item id="101955" name="Swallow Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +2 INT +2 DEX +2 WIT +2 CON +2 MEN +2 Acquired XP/ SP +12% With a 3% chance, triggers <font color="FFFF00">Swallow's Wind Breath</font> on attack. <font color="FFFF00"><Swallow's Wind Breath></font> PvP: Deals 300 fixed damage to the target and nearby enemies (max 4 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 4 targets). - P. Atk.: P. damage. Power 5020. - M. Atk.: M. damage. Power 110. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Craft list></font> Jewelry Box Lv. 4-5 (Time-limited) (1 pc.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -710,6 +779,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="17" /> <!-- Swallow Lv. 7 -->
+		</skills>
 	</item>
 	<item id="101956" name="Swallow Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +2 INT +2 DEX +2 WIT +2 CON +2 MEN +2 Acquired XP/ SP +13% With a 3% chance, triggers <font color="FFFF00">Swallow's Wind Breath</font> on attack. <font color="FFFF00"><Swallow's Wind Breath></font> PvP: Deals 300 fixed damage to the target and nearby enemies (max 4 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 4 targets). - P. Atk.: P. damage. Power 5020. - M. Atk.: M. damage. Power 110. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Server-limited craft list></font> Lucky Package: +5 ~ +7 Boss Weapon Coupon (Sealed) (Time-limited) (1 pc.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -719,6 +791,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="18" /> <!-- Swallow Lv. 8 -->
+		</skills>
 	</item>
 	<item id="101957" name="Swallow Lv. 9 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be upgraded through compounding with <font color=EEAA22>Swallow's Food</font> that can be obtained from Food Pack. <font color="00FF00"><Base effect></font> STR +2 INT +2 DEX +2 WIT +2 CON +2 MEN +2 Acquired XP/ SP +14% With a 3% chance, triggers <font color="FFFF00">Swallow's Wind Breath</font> on attack. <font color="FFFF00"><Swallow's Wind Breath></font> PvP: Deals 300 fixed damage to the target and nearby enemies (max 4 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 4 targets). - P. Atk.: P. damage. Power 5020. - M. Atk.: M. damage. Power 110. <font color=ff6666><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Server-limited craft list></font> Spellbook: White Guardian (1 pc.) <font color=bbaa88><Compounding fee></font> Swallow Lv. 1-10: 150,000 adena -->
@@ -728,6 +803,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="19" /> <!-- Swallow Lv. 9 -->
+		</skills>
 	</item>
 	<item id="101958" name="Swallow Lv. 10 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- <font color="00FF00"><Base effect></font> STR +2 INT +2 DEX +2 WIT +2 CON +2 MEN +2 Acquired XP/ SP +15% With a 3% chance, triggers <font color="FFFF00">Swallow's Wind Breath</font> on attack. <font color="FFFF00"><Swallow's Wind Breath></font> PvP: Deals 300 fixed damage to the target and nearby enemies (max 4 targets). PvE: Deals damage to the target and nearby enemies based on your attack type (max 4 targets). - P. Atk.: P. damage. Power 5020. - M. Atk.: M. damage. Power 110. <font color=bbaa88><Craft section></font> Special craft → Events and offers → Swallow's gratitude <font color=bbaa88><Server-limited craft list></font> Heroic Spellbook Coupon (Time-limited) (1 pc.) -->
@@ -737,6 +815,9 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="50736" level="20" /> <!-- Swallow Lv. 10 -->
+		</skills>
 	</item>
 	<item id="101959" name="Lucky Pack: Special Equipment (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1338,6 +1419,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="40568" level="1" /> <!-- Lucky XP Herb Drink -->
+		</skills>
 	</item>
 	<item id="101991" name="Lucky HP Herb Drink" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.four_leaf_clover_i00" />
@@ -1347,6 +1431,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="40569" level="1" /> <!-- Lucky HP Herb Drink -->
+		</skills>
 	</item>
 	<item id="101992" name="Lucky MP Herb Drink" additionalName="Sealed" type="EtcItem">
 		<set name="icon" val="icon.four_leaf_clover_i00" />
@@ -1356,6 +1443,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<skills>
+			<skill id="40570" level="1" /> <!-- Lucky MP Herb Drink -->
+		</skills>
 	</item>
 	<item id="101993" name="Food Pack (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->

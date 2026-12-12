@@ -11,6 +11,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="844" name="Book of Aklantoth P1 ~ P10" type="EtcItem">
 		<set name="icon" val="icon.item_normal07" />
@@ -22,6 +23,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="845" name="Cat's Eye" type="Armor">
 		<set name="icon" val="icon.accessary_catseye_earing_i00" />

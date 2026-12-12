@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when an {@code ExEnchantTwo} attempt fails.<br>
+ * It informs the player that the enchantment process was unsuccessful.
  * @author UnAfraid
  */
 public class ExEnchantTwoFail extends ServerPacket
 {
 	public static final ExEnchantTwoFail STATIC_PACKET = new ExEnchantTwoFail();
 	
+	/**
+	 * Private constructor for the {@code ExEnchantTwoFail} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExEnchantTwoFail.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExEnchantTwoFail()
 	{
 	}

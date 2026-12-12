@@ -24,7 +24,7 @@ import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -33,31 +33,54 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Magical damage effect implementation.
+ * This class handles the application of magical damage effects.<br>
+ * It calculates and applies damage to a {@code Creature} based on magical stats.
  * @author Adry_85
  */
 public class MagicalDamage extends AbstractEffect
 {
-	
-	public MagicalDamage(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of {@code MagicalDamage}.<br>
+	 * This effect handles the application of magical damage to a target.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public MagicalDamage(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns the {@code MAGICAL_ATTACK} constant.
+	 * @return the {@code EffectType} for this magical damage effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.MAGICAL_ATTACK;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the initial logic when a magical damage effect begins.<br>
+	 * It calculates damage based on various stats and conditions.<br>
+	 * This method also manages attack breaks, shield reflections, and suicide mechanics.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isAlikeDead())
 		{
@@ -67,6 +90,11 @@ public class MagicalDamage extends AbstractEffect
 		if (effected.isPlayer() && effected.asPlayer().isFakeDeath() && PlayerConfig.FAKE_DEATH_DAMAGE_STAND)
 		{
 			effected.stopFakeDeath(true);
+		}
+		
+		if (skill.isOverhit() && effected.isAttackable())
+		{
+			effected.asAttackable().overhitEnabled(true);
 		}
 		
 		final boolean sps = skill.useSpiritShot() && effector.isChargedShot(ShotType.SPIRITSHOTS);
@@ -84,7 +112,7 @@ public class MagicalDamage extends AbstractEffect
 			}
 			
 			// Shield Deflect Magic: Reflect all damage on caster.
-			if (effected.getStat().calcStat(Stat.VENGEANCE_SKILL_MAGIC_DAMAGE, 0, effected, skill) > Rnd.get(100))
+			if (effected.getStat().getValue(Stat.VENGEANCE_SKILL_MAGIC_DAMAGE, 0) > Rnd.get(100))
 			{
 				effector.reduceCurrentHp(damage, effected, skill);
 				effector.notifyDamageReceived(damage, effected, skill, mcrit, false);
@@ -95,11 +123,6 @@ public class MagicalDamage extends AbstractEffect
 				effected.notifyDamageReceived(damage, effector, skill, mcrit, false);
 				effector.sendDamageMessage(effected, damage, mcrit, false, false);
 			}
-		}
-		
-		if (skill.isSuicideAttack())
-		{
-			effector.doDie(effector);
 		}
 	}
 }

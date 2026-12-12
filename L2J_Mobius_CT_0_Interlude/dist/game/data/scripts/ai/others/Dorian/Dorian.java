@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.Dorian;
 
@@ -26,8 +30,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import quests.Q00024_InhabitantsOfTheForestOfTheDead.Q00024_InhabitantsOfTheForestOfTheDead;
 
 /**
- * Dorian (Raid Fighter) - Quest AI
- * @author malyelfik
+ * This class handles the quest-related artificial intelligence for the NPC {@code Dorian}.<br>
+ * It manages specific behaviors and interactions required for the Raid Fighter quest line.
+ * @author malyelfik, Mobius
  */
 public class Dorian extends Script
 {
@@ -38,11 +43,23 @@ public class Dorian extends Script
 	private static final int SILVER_CROSS = 7153;
 	private static final int BROKEN_SILVER_CROSS = 7154;
 	
+	/**
+	 * Private constructor for the {@code Dorian} class.<br>
+	 * It initializes the script by registering the NPC ID.<br>
+	 * This prevents other classes from creating new instances.
+	 */
 	private Dorian()
 	{
 		addCreatureSeeId(DORIAN);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player} with a specific quest condition.<br>
+	 * If the conditions are met, it updates the player's items and quest state.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param creature The {@code Creature} that was seen by the NPC.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -50,7 +67,7 @@ public class Dorian extends Script
 		{
 			final Player pl = creature.asPlayer();
 			final QuestState qs = pl.getQuestState(Q00024_InhabitantsOfTheForestOfTheDead.class.getSimpleName());
-			if ((qs != null) && qs.isCond(3))
+			if ((qs != null) && qs.isCond(3) && hasQuestItems(pl, SILVER_CROSS))
 			{
 				takeItems(pl, SILVER_CROSS, -1);
 				giveItems(pl, BROKEN_SILVER_CROSS, 1);
@@ -60,6 +77,11 @@ public class Dorian extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code Dorian} class.<br>
+	 * It initializes a new instance of the {@code Dorian} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Dorian();

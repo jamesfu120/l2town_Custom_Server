@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Represents a non-player character used for player training.<br>
+ * This {@code TrainingDummy} allows players to practice combat skills against a stationary target.
  * @author Mobius
  */
 public class TrainingDummy extends Script
@@ -35,11 +37,21 @@ public class TrainingDummy extends Script
 		22324
 	};
 	
+	/**
+	 * Private constructor for the {@code TrainingDummy} class.<br>
+	 * This constructor registers the spawn ID for the dummy entity.
+	 */
 	private TrainingDummy()
 	{
 		addSpawnId(TRAINING_DUMMIES);
 	}
 	
+	/**
+	 * This method is called when a new {@code Npc} enters the world.<br>
+	 * It disables the core AI for the entity.<br>
+	 * It also sets the entity to an immobilized state.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -47,6 +59,11 @@ public class TrainingDummy extends Script
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code TrainingDummy} class.<br>
+	 * It initializes a new instance of the {@code TrainingDummy}.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TrainingDummy();

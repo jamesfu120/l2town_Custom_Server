@@ -22,17 +22,30 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Manages the queue of parties waiting to be matched in a game session.<br>
+ * It tracks {@code Player} groups that are currently seeking opponents.<br>
+ * This class ensures organized handling of matchmaking requests.
  * @author Gnacik
  */
 public class PartyMatchWaitingList
 {
 	private final Collection<Player> _members;
 	
+	/**
+	 * Initializes a new instance of the {@code PartyMatchWaitingList}.<br>
+	 * This constructor sets up the internal collection for storing players.
+	 */
 	protected PartyMatchWaitingList()
 	{
 		_members = ConcurrentHashMap.newKeySet();
 	}
 	
+	/**
+	 * Adds a {@code Player} to the waiting list.<br>
+	 * This method checks if the player is already in the collection before adding them.<br>
+	 * It ensures that no duplicate players are added to the group.
+	 * @param player The {@code Player} object to be added to the list.
+	 */
 	public void addPlayer(Player player)
 	{
 		// player.setPartyWait(1);
@@ -42,17 +55,32 @@ public class PartyMatchWaitingList
 		}
 	}
 	
+	/**
+	 * Removes a specific {@code Player} from the waiting list.<br>
+	 * This method updates the internal collection of members.
+	 * @param player The {@code Player} object to be removed.
+	 */
 	public void removePlayer(Player player)
 	{
 		// player.setPartyWait(0);
 		_members.remove(player);
 	}
 	
+	/**
+	 * Retrieves all players currently in the waiting list.<br>
+	 * This method returns a {@code Collection} of {@code Player} objects.
+	 * @return A collection containing all {@code Player} instances.
+	 */
 	public Collection<Player> getPlayers()
 	{
 		return _members;
 	}
 	
+	/**
+	 * Provides the global instance of the {@code PartyMatchWaitingList}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The single shared instance of {@code PartyMatchWaitingList}.
+	 */
 	public static PartyMatchWaitingList getInstance()
 	{
 		return SingletonHolder.INSTANCE;

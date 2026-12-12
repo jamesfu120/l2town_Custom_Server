@@ -23,22 +23,30 @@ package org.l2jmobius.gameserver.taskmanagers;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.mechanics.buylist.Product;
 
 /**
+ * Manages the asynchronous processing of buy list updates.<br>
+ * This class handles the background tasks required to update {@code Product} data.<br>
+ * It ensures that buy list calculations do not block the main game thread.
  * @author Mobius
  */
 public class BuyListTaskManager
 {
 	protected static final Map<Product, Long> PRODUCTS = new ConcurrentHashMap<>();
 	protected static final List<Product> PENDING_UPDATES = new ArrayList<>();
-	protected static boolean _workingProducts = false;
-	protected static boolean _workingSaves = false;
+	protected static final AtomicBoolean WORKING_PRODUCTS = new AtomicBoolean();
+	protected static final AtomicBoolean WORKING_SAVES = new AtomicBoolean();
 	
+	/**
+	 * Initializes the {@code BuyListTaskManager}.<br>
+	 * This constructor starts the background tasks for product updates and saving.<br>
+	 * It schedules periodic execution using the {@code ThreadPool}.
+	 */
 	protected BuyListTaskManager()
 	{
 		ThreadPool.scheduleAtFixedRate(new BuyListProductTask(), 1000, 60000);
@@ -50,31 +58,34 @@ public class BuyListTaskManager
 		@Override
 		public void run()
 		{
-			if (_workingProducts)
+			if (!WORKING_PRODUCTS.compareAndSet(false, true))
 			{
 				return;
 			}
 			
-			_workingProducts = true;
-			
-			final long currentTime = System.currentTimeMillis();
-			for (Entry<Product, Long> entry : PRODUCTS.entrySet())
+			try
 			{
-				if (currentTime > entry.getValue().longValue())
+				final long currentTime = System.currentTimeMillis();
+				for (Product product : PRODUCTS.keySet())
 				{
-					final Product product = entry.getKey();
-					PRODUCTS.remove(product);
-					synchronized (PENDING_UPDATES)
+					final Long time = PRODUCTS.get(product);
+					if ((time != null) && (currentTime > time.longValue()))
 					{
-						if (!PENDING_UPDATES.contains(product))
+						PRODUCTS.remove(product);
+						synchronized (PENDING_UPDATES)
 						{
-							PENDING_UPDATES.add(product);
+							if (!PENDING_UPDATES.contains(product))
+							{
+								PENDING_UPDATES.add(product);
+							}
 						}
 					}
 				}
 			}
-			
-			_workingProducts = false;
+			finally
+			{
+				WORKING_PRODUCTS.set(false);
+			}
 		}
 	}
 	
@@ -83,44 +94,72 @@ public class BuyListTaskManager
 		@Override
 		public void run()
 		{
-			if (_workingSaves)
+			if (!WORKING_SAVES.compareAndSet(false, true))
 			{
 				return;
 			}
 			
-			_workingSaves = true;
-			
-			if (!PENDING_UPDATES.isEmpty())
+			try
 			{
-				final Product product;
-				synchronized (PENDING_UPDATES)
+				if (!PENDING_UPDATES.isEmpty())
 				{
-					product = PENDING_UPDATES.get(0);
-					PENDING_UPDATES.remove(product);
+					final Product product;
+					synchronized (PENDING_UPDATES)
+					{
+						product = PENDING_UPDATES.get(0);
+						PENDING_UPDATES.remove(product);
+					}
+					
+					product.restock();
 				}
-				
-				product.restock();
 			}
-			
-			_workingSaves = false;
+			finally
+			{
+				WORKING_SAVES.set(false);
+			}
 		}
 	}
 	
+	/**
+	 * Adds a new {@code Product} to the active list.<br>
+	 * This method sets the expiration time for the product.<br>
+	 * It only adds the product if it is not already present.
+	 * @param product The {@code Product} object to add.
+	 * @param endTime The timestamp when the product expires.
+	 */
 	public void add(Product product, long endTime)
 	{
 		PRODUCTS.putIfAbsent(product, endTime);
 	}
 	
+	/**
+	 * Updates the end time for a specific {@code Product}.<br>
+	 * This method saves the new timestamp into the internal map.
+	 * @param product The {@code Product} to be updated.
+	 * @param endTime The new expiration time as a {@code long}.
+	 */
 	public void update(Product product, long endTime)
 	{
 		PRODUCTS.put(product, endTime);
 	}
 	
+	/**
+	 * Retrieves the time remaining until a product is restocked.<br>
+	 * It looks up the delay in the internal products map.<br>
+	 * If the product is not found, it returns {@code 0L}.
+	 * @param product The {@code Product} to check for its restock delay.
+	 * @return The remaining time in milliseconds as a {@code long}.
+	 */
 	public long getRestockDelay(Product product)
 	{
 		return PRODUCTS.getOrDefault(product, 0L);
 	}
 	
+	/**
+	 * Retrieves the single global instance of {@code BuyListTaskManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The active {@code BuyListTaskManager} instance.
+	 */
 	public static BuyListTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

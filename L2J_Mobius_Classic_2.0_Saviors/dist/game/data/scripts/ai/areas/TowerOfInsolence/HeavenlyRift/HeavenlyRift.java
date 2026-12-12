@@ -41,7 +41,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * TODO: Re-enter time for all players is 20 mins after someone finish the dung.
+ * Manages the logic and behavior for the {@code HeavenlyRift} area.<br>
+ * This script handles specific mechanics and interactions within this dungeon zone.
  * @author GolbergSoft
  */
 public class HeavenlyRift extends Script
@@ -102,6 +103,11 @@ public class HeavenlyRift extends Script
 	private static int _var3; // 40x of Angels
 	private static int _varAngelCount3;
 	
+	/**
+	 * Initializes the {@code HeavenlyRift} script.<br>
+	 * This constructor registers all necessary NPCs and events.<br>
+	 * It sets up the starting points for player interaction.
+	 */
 	public HeavenlyRift()
 	{
 		addStartNpc(DIMENTIONAL_VORTEX);
@@ -110,55 +116,22 @@ public class HeavenlyRift extends Script
 		addSpawnId(BOMB, DIVINE_ANGEL);
 	}
 	
+	/**
+	 * Handles various events for the Heavenly Rift script.<br>
+	 * It manages zone checks, rewards, and dungeon spawning logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the script.
+	 * @return A string representing the HTML page or a status message.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
-			// If player leave party, it will deport.
-			case "ZONE_CHECKER":
-			{
-				if (ZONE.getPlayersInside().isEmpty())
-				{
-					startQuestTimer("CLEAN", 10000, null, null);
-				}
-				else
-				{
-					ZONE.getCharactersInside().stream().filter(creature -> creature.isPlayer() && !creature.isInParty()).forEach(creature ->
-					{
-						creature.teleToLocation(EXIT);
-						creature.sendMessage("You are not in a party. You will be deported out.");
-					});
-					startQuestTimer("ZONE_CHECKER", 10000, null, null);
-				}
-				break;
-			}
-			case "CLEAN":
-			{
-				cancelQuestTimers("ZONE_CHECKER");
-				cancelQuestTimers("BATLLE_TIME");
-				
-				for (Creature creature : ZONE.getCharactersInside())
-				{
-					if (creature.isPlayer())
-					{
-						creature.teleToLocation(EXIT);
-					}
-					else if (creature.isNpc() || creature.isMonster())
-					{
-						if (creature.getId() != ARUSHINAI)
-						{
-							creature.deleteMe();
-						}
-					}
-					
-					resetVars();
-				}
-				break;
-			}
 			case "FINISH":
 			{
-				cancelQuestTimers("ZONE_CHECKER");
+				cancelScriptTimers("ZONE_CHECKER");
 				if (player.isInParty())
 				{
 					for (Player partyMember : player.getParty().getMembers())
@@ -172,7 +145,7 @@ public class HeavenlyRift extends Script
 					player.teleToLocation(EXIT);
 				}
 				
-				startQuestTimer("CLEAN", 1000, null, null);
+				startScriptTimer("CLEAN", 1000);
 				break;
 			}
 			case "GET_REWARD":
@@ -211,7 +184,7 @@ public class HeavenlyRift extends Script
 			{
 				if (ZONE.getPlayersInside().isEmpty())
 				{
-					startQuestTimer("ZONE_CHECKER", 10000, null, null);
+					startScriptTimer("ZONE_CHECKER", 10000);
 					
 					final Party party = player.getParty();
 					if (party == null)
@@ -241,7 +214,7 @@ public class HeavenlyRift extends Script
 					}
 					
 					player.destroyItemByItemId(ItemProcessType.FEE, CELESTIAL_SHARD, 1, npc, true);
-					startQuestTimer("BEFORE_START", 60000 * TIME_FOR_PREPARE, null, player);
+					startScriptTimer("BEFORE_START", 60000 * TIME_FOR_PREPARE, player);
 					
 					party.getMembers().forEach(partyMember ->
 					{
@@ -257,50 +230,10 @@ public class HeavenlyRift extends Script
 				}
 				break;
 			}
-			case "BEFORE_START":
-			{
-				ZONE.broadcastPacket(new ExShowScreenMessage("Your party leader did not start the event, therefore they will be deported.", 2, 5000, 0, false, true));
-				for (Creature creature : ZONE.getCharactersInside())
-				{
-					if (creature.isPlayer())
-					{
-						creature.teleToLocation(EXIT);
-					}
-					
-					if (creature.isNpc() || creature.isMonster())
-					{
-						if (creature.getId() != ARUSHINAI)
-						{
-							creature.deleteMe();
-						}
-					}
-				}
-				break;
-			}
-			case "BATLLE_TIME":
-			{
-				ZONE.broadcastPacket(new ExShowScreenMessage("Your party has run out of " + BATTLE_TIME + " minutes to complete the task, you will be deported away from the rift.", 2, 5000, 0, false, true));
-				for (Creature creature : ZONE.getCharactersInside())
-				{
-					if (creature.isPlayer())
-					{
-						creature.teleToLocation(EXIT);
-					}
-					
-					if (creature.isNpc() || creature.isMonster())
-					{
-						if (creature.getId() != ARUSHINAI)
-						{
-							creature.deleteMe();
-						}
-					}
-				}
-				break;
-			}
 			case "START_DUNG":
 			{
-				cancelQuestTimers("BEFORE_START");
-				startQuestTimer("BATLLE_TIME", 60000 * BATTLE_TIME, null, player);
+				cancelScriptTimers("BEFORE_START");
+				startScriptTimer("BATLLE_TIME", 60000 * BATTLE_TIME, player);
 				ZONE.broadcastPacket(new ExShowScreenMessage("Your party has " + BATTLE_TIME + " minutes to complete the tasks.", 2, 5000, 0, false, true));
 				
 				final int riftLevel = getRandom(1, 3);
@@ -374,9 +307,109 @@ public class HeavenlyRift extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timer events of the Heavenly Rift script.<br>
+	 * It manages zone checks, the battle time limit and the deportation of players.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			// If player leave party, it will deport.
+			case "ZONE_CHECKER":
+			{
+				if (ZONE.getPlayersInside().isEmpty())
+				{
+					startScriptTimer("CLEAN", 10000);
+				}
+				else
+				{
+					ZONE.getCharactersInside().stream().filter(creature -> creature.isPlayer() && !creature.isInParty()).forEach(creature ->
+					{
+						creature.teleToLocation(EXIT);
+						creature.sendMessage("You are not in a party. You will be deported out.");
+					});
+					startScriptTimer("ZONE_CHECKER", 10000);
+				}
+				break;
+			}
+			case "CLEAN":
+			{
+				cancelScriptTimers("ZONE_CHECKER");
+				cancelScriptTimers("BATLLE_TIME");
+				
+				for (Creature creature : ZONE.getCharactersInside())
+				{
+					if (creature.isPlayer())
+					{
+						creature.teleToLocation(EXIT);
+					}
+					else if (creature.isNpc() || creature.isMonster())
+					{
+						if (creature.getId() != ARUSHINAI)
+						{
+							creature.deleteMe();
+						}
+					}
+					
+					resetVars();
+				}
+				break;
+			}
+			case "BEFORE_START":
+			{
+				ZONE.broadcastPacket(new ExShowScreenMessage("Your party leader did not start the event, therefore they will be deported.", 2, 5000, 0, false, true));
+				for (Creature creature : ZONE.getCharactersInside())
+				{
+					if (creature.isPlayer())
+					{
+						creature.teleToLocation(EXIT);
+					}
+					
+					if (creature.isNpc() || creature.isMonster())
+					{
+						if (creature.getId() != ARUSHINAI)
+						{
+							creature.deleteMe();
+						}
+					}
+				}
+				break;
+			}
+			case "BATLLE_TIME":
+			{
+				ZONE.broadcastPacket(new ExShowScreenMessage("Your party has run out of " + BATTLE_TIME + " minutes to complete the task, you will be deported away from the rift.", 2, 5000, 0, false, true));
+				for (Creature creature : ZONE.getCharactersInside())
+				{
+					if (creature.isPlayer())
+					{
+						creature.teleToLocation(EXIT);
+					}
+					
+					if (creature.isNpc() || creature.isMonster())
+					{
+						if (creature.getId() != ARUSHINAI)
+						{
+							creature.deleteMe();
+						}
+					}
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Resets all internal variables to their default values.<br>
+	 * This method is used to clear the state of the script.
+	 */
 	private void resetVars()
 	{
 		_var1 = 0;
@@ -389,6 +422,14 @@ public class HeavenlyRift extends Script
 		_varAngelCount3 = 0;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which HTML dialog to display based on the NPC ID.<br>
+	 * It checks for party leadership requirements and specific quest progress variables.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the ID of the HTML dialog to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -412,7 +453,8 @@ public class HeavenlyRift extends Script
 					return getNoQuestMsg(player);
 				}
 				
-				if (party.getLeader() != player)
+				final Player leader = party.getLeader();
+				if (leader != player)
 				{
 					return "no-party-leader.html";
 				}
@@ -435,6 +477,13 @@ public class HeavenlyRift extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It handles specific logic for the {@code BOMB} and {@code DIVINE_ANGEL} NPCs.<br>
+	 * The {@code BOMB} NPC updates its state via a packet.<br>
+	 * The {@code DIVINE_ANGEL} NPC moves characters toward the center if conditions are met.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -455,6 +504,14 @@ public class HeavenlyRift extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic that occurs when an {@code Npc} is killed.<br>
+	 * This method triggers specific effects based on the unique ID of the {@code Npc}.<br>
+	 * It manages rewards, spawns, and teleportation for players.
+	 * @param npc The {@code Npc} instance that was destroyed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was caused by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -519,6 +576,11 @@ public class HeavenlyRift extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code HeavenlyRift} script.<br>
+	 * It initializes a new instance of the {@code HeavenlyRift} class.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new HeavenlyRift();

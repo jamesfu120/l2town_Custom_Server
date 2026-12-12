@@ -221,7 +221,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="10" />
+		<set name="price" val="2450" />
 	</item>
 	<item id="1521" type="EtcItem" name="Amulet: Chant of Fire">
 		<!-- Amulet required for the Chant of Fire spell. Used by Orc Shamans. -->
@@ -365,7 +365,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
-		<set name="weight" val="12" />
+		<set name="weight" val="120" />
 		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="is_oly_restricted" val="true" />
@@ -401,7 +401,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="weight" val="180" />
 		<set name="price" val="10000" />
-		<set name="reuse_delay" val="500" />
+		<set name="reuse_delay" val="2000" />
 		<set name="is_stackable" val="true" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />

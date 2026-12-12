@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
- * Trap task.
+ * Handles the logic for a {@code Trap} entity.<br>
+ * This task manages how traps interact with players and other actors in the game world.
  * @author Zoey76
  */
 public class TrapTask implements Runnable
@@ -32,6 +33,11 @@ public class TrapTask implements Runnable
 	private static final int TICK = 1000; // 1s
 	private final Trap _trap;
 	
+	/**
+	 * Creates a new {@code TrapTask} for a specific trap.<br>
+	 * This constructor initializes the task with the provided {@code Trap} object.
+	 * @param trap The {@code Trap} instance to be associated with this task.
+	 */
 	public TrapTask(Trap trap)
 	{
 		_trap = trap;
@@ -47,12 +53,14 @@ public class TrapTask implements Runnable
 				if (_trap.hasLifeTime())
 				{
 					_trap.setRemainingTime(_trap.getRemainingTime() - TICK);
-					if (_trap.getRemainingTime() < (_trap.getLifeTime() - 15000))
+					
+					final int newRemainingTime = _trap.getRemainingTime();
+					if (newRemainingTime < (_trap.getLifeTime() - 15000))
 					{
 						_trap.broadcastPacket(new SocialAction(_trap.getObjectId(), 2));
 					}
 					
-					if (_trap.getRemainingTime() <= 0)
+					if (newRemainingTime <= 0)
 					{
 						_trap.triggerTrap(_trap);
 						return;

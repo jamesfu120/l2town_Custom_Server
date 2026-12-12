@@ -25,12 +25,22 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Block the Lord's Escape (698)
+ * @author Mobius
+ */
 public class Q00698_BlockTheLordsEscape extends Quest
 {
+	// NPC
 	private static final int TEPIOS = 32603;
+	
+	// Item
 	private static final int VESPER_STONE = 14052;
+	
+	// Misc
+	private static final int MIN_LEVEL = 80;
+	private static final int RESURRECTION_STAGE = 6;
 	
 	public Q00698_BlockTheLordsEscape()
 	{
@@ -42,63 +52,55 @@ public class Q00698_BlockTheLordsEscape extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState qs = player.getQuestState(getName());
-		if (qs == null)
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equalsIgnoreCase("32603-03.html"))
+		final boolean briefing = event.equals("32603-02.html");
+		if (!briefing && !event.equals("32603-03.html"))
 		{
-			qs.startQuest();
+			return null;
 		}
 		
-		return htmltext;
+		// Ekimus is only worth blocking while he is being resurrected.
+		if (SeedOfInfinityManager.getCurrentStage() != RESURRECTION_STAGE)
+		{
+			return "32603-00a.html";
+		}
+		
+		if (briefing)
+		{
+			return event;
+		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				if ((player.getLevel() < 75) || (player.getLevel() > 85))
-				{
-					htmltext = "32603-00.html";
-					qs.exitQuest(true);
-					break;
-				}
-				
-				if (SeedOfInfinityManager.getCurrentStage() != 5)
-				{
-					htmltext = "32603-00a.html";
-					qs.exitQuest(true);
-					break;
-				}
-				
-				htmltext = "32603-01.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				if (qs.isCond(1) && (qs.getInt("defenceDone") == 1))
-				{
-					rewardItems(player, VESPER_STONE, getRandom(5, 8));
-					qs.exitQuest(true);
-					htmltext = "32603-05.html";
-				}
-				else
-				{
-					htmltext = "32603-04.html";
-				}
-				break;
-			}
+			return player.getLevel() >= MIN_LEVEL ? "32603-01.htm" : "32603-00.html";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted() || !qs.isCond(1))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (qs.getInt("defenceDone") == 0)
+		{
+			return "32603-04.html";
+		}
+		
+		// Half the runs pay off a narrow band and half off a wide one, plus a small flat roll.
+		giveItems(player, VESPER_STONE, 8 + getRandom(getRandom(2) == 0 ? 5 : 19) + getRandom(4));
+		qs.exitQuest(true, true);
+		return "32603-05.html";
 	}
 }

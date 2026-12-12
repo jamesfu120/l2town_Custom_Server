@@ -23,8 +23,8 @@ package quests.Q00772_PurifyingSouls;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -98,6 +98,11 @@ public class Q00772_PurifyingSouls extends Quest
 			}
 			case "33838-4.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -120,7 +125,7 @@ public class Q00772_PurifyingSouls extends Quest
 					giveItems(player, ELEXIR_OF_MIND, 5);
 					giveItems(player, ELEXIR_OF_BLESSING, 5);
 					giveItems(player, SOE_LEND_OF_CHAOS, 1);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 					break;
 				}

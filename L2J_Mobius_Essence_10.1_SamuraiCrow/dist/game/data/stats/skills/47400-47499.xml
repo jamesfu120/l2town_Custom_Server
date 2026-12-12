@@ -39,7 +39,7 @@
 			<value level="8">93</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">76</value>
+			<value level="1">72</value>
 			<value level="2">75</value>
 			<value level="3">78</value>
 			<value level="4">79</value>
@@ -106,6 +106,7 @@
 		<effectRange>1200</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="DisableSkill">
 				<disable>994;45159;45252;45253;47822;47824</disable>
@@ -138,12 +139,12 @@
 		<effectRange>1200</effectRange>
 		<hitTime>2000</hitTime>
 		<itemConsumeCount>
-			<value level="1">0</value>
-			<value level="2">0</value>
-			<value level="3">0</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="3">0</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
@@ -240,6 +241,11 @@
 		<effectPoint>-405</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">85</value>
+			<value level="3">88</value>
+		</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 		<trait>ANOMALY</trait>
 		<effects>
@@ -271,19 +277,22 @@
 		<effectRange>900</effectRange>
 		<hitTime>3000</hitTime>
 		<itemConsumeCount>
-			<value level="1">0</value>
-			<value level="2">0</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="2">0</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
 			<value level="2">89</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">101</value>
-			<value level="2">108</value>
+			<value fromLevel="1" toLevel="1">170</value>
+			<value fromLevel="2" toLevel="2">108</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">180</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">180</value>
 		</mpConsume>
 		<reuseDelay>
 			<value fromLevel="1" toLevel="2">30000</value>
@@ -374,7 +383,6 @@
 				<amount>
 					<value level="1" fromSubLevel="1001" toSubLevel="1001">-1000</value>
 					<value level="2" fromSubLevel="1002" toSubLevel="1002">-2000</value>
-					<value level="3" fromSubLevel="1003" toSubLevel="1003">-3000</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -382,7 +390,6 @@
 				<amount>
 					<value level="1" fromSubLevel="1001" toSubLevel="1001">-1000</value>
 					<value level="2" fromSubLevel="1002" toSubLevel="1002">-2000</value>
-					<value level="3" fromSubLevel="1003" toSubLevel="1003">-3000</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
@@ -413,19 +420,22 @@
 		<effectRange>1400</effectRange>
 		<hitTime>3000</hitTime>
 		<itemConsumeCount>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">2</value>
-			<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">2</value>
-			<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="2">0</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
 			<value level="2">89</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">101</value>
-			<value level="2">108</value>
+			<value fromLevel="1" toLevel="1">170</value>
+			<value fromLevel="2" toLevel="2">108</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">180</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">180</value>
 		</mpConsume>
 		<reuseDelay>
 			<value fromLevel="1" toLevel="2">30000</value>
@@ -556,19 +566,22 @@
 		<effectRange>1400</effectRange>
 		<hitTime>3000</hitTime>
 		<itemConsumeCount>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">2</value>
-			<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">2</value>
-			<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="2">0</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
 			<value level="2">89</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">101</value>
-			<value level="2">108</value>
+			<value fromLevel="1" toLevel="1">170</value>
+			<value fromLevel="2" toLevel="2">108</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">180</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">180</value>
 		</mpConsume>
 		<reuseDelay>
 			<value fromLevel="1" toLevel="2">30000</value>
@@ -662,9 +675,6 @@
 		<abnormalLevel>
 			<value level="1">1</value>
 			<value level="2">2</value>
-			<value toLevel="1" fromLevel="1" fromSubLevel="1001" toSubLevel="1001">400</value>
-			<value toLevel="1" fromLevel="1" fromSubLevel="1001" toSubLevel="1001">700</value>
-			<value toLevel="1" fromLevel="1" fromSubLevel="1001" toSubLevel="1001">1000</value>
 		</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>PD_DOWN</abnormalType>
@@ -2400,19 +2410,19 @@
 			<value level="13">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">60</value>
-			<value level="2">61</value>
-			<value level="3">63</value>
-			<value level="4">64</value>
-			<value level="5">66</value>
-			<value level="6">67</value>
-			<value level="7">69</value>
-			<value level="8">70</value>
-			<value level="9">72</value>
-			<value level="10">73</value>
-			<value level="11">74</value>
-			<value level="12">75</value>
-			<value level="13">76</value>
+			<value level="1">63</value>
+			<value level="2">64</value>
+			<value level="3">66</value>
+			<value level="4">67</value>
+			<value level="5">69</value>
+			<value level="6">70</value>
+			<value level="7">72</value>
+			<value level="8">73</value>
+			<value level="9">75</value>
+			<value level="10">76</value>
+			<value level="11">77</value>
+			<value level="12">78</value>
+			<value level="13">79</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
@@ -2527,27 +2537,49 @@
 			<value level="20">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">56</value>
-			<value level="2">57</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">60</value>
-			<value level="9">62</value>
-			<value level="10">62</value>
-			<value level="11">63</value>
-			<value level="12">63</value>
-			<value level="13">64</value>
-			<value level="14">64</value>
-			<value level="15">65</value>
+			<value level="1">43</value>
+			<value level="2">43</value>
+			<value level="3">44</value>
+			<value level="4">44</value>
+			<value level="5">45</value>
+			<value level="6">45</value>
+			<value level="7">46</value>
+			<value level="8">46</value>
+			<value level="9">47</value>
+			<value level="10">47</value>
+			<value level="11">48</value>
+			<value level="12">48</value>
+			<value level="13">49</value>
+			<value level="14">49</value>
+			<value level="15">50</value>
 			<value level="16">68</value>
 			<value level="17">71</value>
 			<value level="18">74</value>
 			<value level="19">77</value>
 			<value level="20">80</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">15</value>
+			<value level="12">15</value>
+			<value level="13">15</value>
+			<value level="14">15</value>
+			<value level="15">15</value>
+			<value level="16">0</value>
+			<value level="17">0</value>
+			<value level="18">0</value>
+			<value level="19">0</value>
+			<value level="20">0</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
@@ -2627,27 +2659,49 @@
 		</effectPoint>
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>
-			<value level="1">56</value>
-			<value level="2">57</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">60</value>
-			<value level="9">62</value>
-			<value level="10">62</value>
-			<value level="11">63</value>
-			<value level="12">63</value>
-			<value level="13">64</value>
-			<value level="14">64</value>
-			<value level="15">65</value>
-			<value level="16">68</value>
-			<value level="17">71</value>
-			<value level="18">74</value>
-			<value level="19">77</value>
-			<value level="20">80</value>
+			<value level="1">43</value>
+			<value level="2">43</value>
+			<value level="3">44</value>
+			<value level="4">44</value>
+			<value level="5">45</value>
+			<value level="6">45</value>
+			<value level="7">46</value>
+			<value level="8">46</value>
+			<value level="9">47</value>
+			<value level="10">47</value>
+			<value level="11">48</value>
+			<value level="12">48</value>
+			<value level="13">49</value>
+			<value level="14">49</value>
+			<value level="15">50</value>
+			<value level="16">52</value>
+			<value level="17">54</value>
+			<value level="18">56</value>
+			<value level="19">58</value>
+			<value level="20">60</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">15</value>
+			<value level="12">15</value>
+			<value level="13">15</value>
+			<value level="14">15</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
@@ -2783,27 +2837,49 @@
 			<value level="20">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">56</value>
-			<value level="2">57</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">60</value>
-			<value level="9">62</value>
-			<value level="10">62</value>
-			<value level="11">63</value>
-			<value level="12">63</value>
-			<value level="13">64</value>
-			<value level="14">64</value>
-			<value level="15">65</value>
-			<value level="16">68</value>
-			<value level="17">71</value>
-			<value level="18">74</value>
-			<value level="19">77</value>
-			<value level="20">80</value>
+			<value level="1">43</value>
+			<value level="2">43</value>
+			<value level="3">44</value>
+			<value level="4">44</value>
+			<value level="5">45</value>
+			<value level="6">45</value>
+			<value level="7">46</value>
+			<value level="8">46</value>
+			<value level="9">47</value>
+			<value level="10">47</value>
+			<value level="11">48</value>
+			<value level="12">48</value>
+			<value level="13">49</value>
+			<value level="14">49</value>
+			<value level="15">50</value>
+			<value level="16">52</value>
+			<value level="17">54</value>
+			<value level="18">56</value>
+			<value level="19">58</value>
+			<value level="20">60</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">15</value>
+			<value level="12">15</value>
+			<value level="13">15</value>
+			<value level="14">15</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<!--
@@ -2941,22 +3017,49 @@
 			<value level="20">90</value> <!-- FIXME: AUTO GENERATED LEVEL -->
 		</magicLevel>
 		<mpConsume>
-			<value level="1">56</value>
-			<value level="2">57</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">60</value>
-			<value level="9">62</value>
-			<value level="10">62</value>
-			<value level="11">63</value>
-			<value level="12">63</value>
-			<value level="13">64</value>
-			<value level="14">64</value>
-			<value level="15">65</value>
+			<value level="1">43</value>
+			<value level="2">43</value>
+			<value level="3">44</value>
+			<value level="4">44</value>
+			<value level="5">45</value>
+			<value level="6">45</value>
+			<value level="7">46</value>
+			<value level="8">46</value>
+			<value level="9">47</value>
+			<value level="10">47</value>
+			<value level="11">48</value>
+			<value level="12">48</value>
+			<value level="13">49</value>
+			<value level="14">49</value>
+			<value level="15">50</value>
+			<value level="16">52</value>
+			<value level="17">54</value>
+			<value level="18">56</value>
+			<value level="19">58</value>
+			<value level="20">60</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">15</value>
+			<value level="12">15</value>
+			<value level="13">15</value>
+			<value level="14">15</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
@@ -3092,27 +3195,49 @@
 			<value level="20">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">56</value>
-			<value level="2">57</value>
-			<value level="3">58</value>
-			<value level="4">58</value>
-			<value level="5">59</value>
-			<value level="6">59</value>
-			<value level="7">60</value>
-			<value level="8">60</value>
-			<value level="9">62</value>
-			<value level="10">62</value>
-			<value level="11">63</value>
-			<value level="12">63</value>
-			<value level="13">64</value>
-			<value level="14">64</value>
-			<value level="15">65</value>
-			<value level="16">65</value>
-			<value level="17">65</value>
-			<value level="18">65</value>
-			<value level="19">65</value>
-			<value level="20">65</value>
+			<value level="1">43</value>
+			<value level="2">43</value>
+			<value level="3">44</value>
+			<value level="4">44</value>
+			<value level="5">45</value>
+			<value level="6">45</value>
+			<value level="7">46</value>
+			<value level="8">46</value>
+			<value level="9">47</value>
+			<value level="10">47</value>
+			<value level="11">48</value>
+			<value level="12">48</value>
+			<value level="13">49</value>
+			<value level="14">49</value>
+			<value level="15">50</value>
+			<value level="16">52</value>
+			<value level="17">54</value>
+			<value level="18">56</value>
+			<value level="19">58</value>
+			<value level="20">60</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">13</value>
+			<value level="2">14</value>
+			<value level="3">14</value>
+			<value level="4">14</value>
+			<value level="5">14</value>
+			<value level="6">14</value>
+			<value level="7">14</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">15</value>
+			<value level="11">15</value>
+			<value level="12">15</value>
+			<value level="13">15</value>
+			<value level="14">15</value>
+			<value level="15">15</value>
+			<value level="16">16</value>
+			<value level="17">17</value>
+			<value level="18">18</value>
+			<value level="19">19</value>
+			<value level="20">20</value>
+		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
@@ -3188,7 +3313,8 @@
 		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>200</mpConsume>
+		<mpConsume>150</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -3255,7 +3381,8 @@
 		<itemConsumeId>3031</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
-		<mpConsume>125</mpConsume>
+		<mpConsume>100</mpConsume>
+		<mpInitialConsume>25</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -3309,9 +3436,11 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>
 			<value fromLevel="1" toLevel="3">0</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
@@ -3319,10 +3448,15 @@
 			<value level="3">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">116</value>
-			<value level="2">122</value>
-			<value level="3">128</value>
+			<value level="1">93</value>
+			<value level="2">96</value>
+			<value level="3">99</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">23</value>
+			<value level="2">26</value>
+			<value level="3">29</value>
+		</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -3414,6 +3548,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">88</value>
+			<value level="3">90</value>
+		</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="StatUp">
@@ -3423,13 +3562,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>CON</stat>
 			</effect>
@@ -3440,13 +3579,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>MEN</stat>
 			</effect>
@@ -3484,9 +3623,11 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>
 			<value fromLevel="1" toLevel="3">0</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
@@ -3494,10 +3635,15 @@
 			<value level="3">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">116</value>
-			<value level="2">122</value>
-			<value level="3">128</value>
+			<value level="1">93</value>
+			<value level="2">96</value>
+			<value level="3">99</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">23</value>
+			<value level="2">26</value>
+			<value level="3">29</value>
+		</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -3589,6 +3735,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">88</value>
+			<value level="3">90</value>
+		</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="StatUp">
@@ -3598,13 +3749,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>STR</stat>
 			</effect>
@@ -3615,13 +3766,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>MEN</stat>
 			</effect>
@@ -3655,9 +3806,11 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>
 			<value fromLevel="1" toLevel="3">0</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">3</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">5</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">10</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
@@ -3665,10 +3818,15 @@
 			<value level="3">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">116</value>
-			<value level="2">122</value>
-			<value level="3">128</value>
+			<value level="1">93</value>
+			<value level="2">96</value>
+			<value level="3">99</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">23</value>
+			<value level="2">26</value>
+			<value level="3">29</value>
+		</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -3737,13 +3895,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>INT</stat>
 			</effect>
@@ -3754,13 +3912,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>CON</stat>
 			</effect>
@@ -3798,9 +3956,11 @@
 		<isMagic>1</isMagic>
 		<itemConsumeCount>
 			<value fromLevel="1" toLevel="3">0</value>
-			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">1</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">2</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">3</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>
 			<value level="1">76</value>
@@ -3808,10 +3968,15 @@
 			<value level="3">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">116</value>
-			<value level="2">122</value>
-			<value level="3">128</value>
+			<value level="1">93</value>
+			<value level="2">96</value>
+			<value level="3">99</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">23</value>
+			<value level="2">26</value>
+			<value level="3">29</value>
+		</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -3903,6 +4068,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">88</value>
+			<value level="3">90</value>
+		</magicLevel>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="StatUp">
@@ -3912,13 +4082,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>DEX</stat>
 			</effect>
@@ -3929,13 +4099,13 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-6</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-8</value>
 					<value level="2">-4</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-6</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-8</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-10</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-6</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-8</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-10</value>
 					<value level="3">-7</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-9</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">-11</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">-13</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">-9</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">-11</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">-13</value>
 				</amount>
 				<stat>WIT</stat>
 			</effect>
@@ -4440,13 +4610,21 @@
 			<value level="6">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">74</value>
-			<value level="2">77</value>
-			<value level="3">79</value>
-			<value level="4">82</value>
-			<value level="5">83</value>
-			<value level="6">85</value>
+			<value level="1">64</value>
+			<value level="2">66</value>
+			<value level="3">67</value>
+			<value level="4">68</value>
+			<value level="5">69</value>
+			<value level="6">70</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">10</value>
+			<value level="2">11</value>
+			<value level="3">12</value>
+			<value level="4">13</value>
+			<value level="5">14</value>
+			<value level="6">15</value>
+		</mpInitialConsume>
 		<removedOnDamage>false</removedOnDamage>
 		<reuseDelay>15000</reuseDelay>
 		<trait>ANOMALY</trait>
@@ -4504,19 +4682,20 @@
 			<value level="12">90</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">21</value>
-			<value level="2">31</value>
-			<value level="3">50</value>
-			<value level="4">66</value>
-			<value level="5">70</value>
-			<value level="6">72</value>
-			<value level="7">74</value>
-			<value level="8">76</value>
-			<value level="9">77</value>
-			<value level="10">78</value>
-			<value level="11">79</value>
-			<value level="12">80</value>
+			<value level="1">11</value>
+			<value level="2">21</value>
+			<value level="3">40</value>
+			<value level="4">56</value>
+			<value level="5">60</value>
+			<value level="6">62</value>
+			<value level="7">64</value>
+			<value level="8">66</value>
+			<value level="9">67</value>
+			<value level="10">68</value>
+			<value level="11">69</value>
+			<value level="12">70</value>
 		</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>20000</reuseDelay>
 		<trait>ANOMALY</trait>
@@ -5449,6 +5628,16 @@
 			<value level="8">-1940</value>
 		</effectPoint>
 		<isMagic>0</isMagic>
+		<mpConsume>
+			<value level="1">72</value>
+			<value level="2">74</value>
+			<value level="3">76</value>
+			<value level="4">77</value>
+			<value level="5">79</value>
+			<value level="6">81</value>
+			<value level="7">82</value>
+			<value level="8">84</value>
+		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage">
@@ -5495,6 +5684,11 @@
 		<coolTime>200</coolTime>
 		<effectPoint>100</effectPoint>
 		<hitTime>100</hitTime>
+		<itemConsumeCount>
+			<value level="1">2</value>
+			<value level="2">4</value>
+		</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>
 			<value level="1">45</value>
 			<value level="2">60</value>
@@ -5663,7 +5857,6 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>SWORD</item>
-					<item>BLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>

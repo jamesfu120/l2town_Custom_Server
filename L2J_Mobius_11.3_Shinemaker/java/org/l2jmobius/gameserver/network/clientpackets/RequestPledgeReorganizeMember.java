@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles a request from the client to reorganize members within a pledge.<br>
+ * This packet allows for updating the structure or membership of an existing {@code Clan}.
  * @author Mobius
  */
 public class RequestPledgeReorganizeMember extends ClientPacket
@@ -77,7 +79,8 @@ public class RequestPledgeReorganizeMember extends ClientPacket
 			return;
 		}
 		
-		if (clan.getSubPledgeMembersCount(_newPledgeType) >= (_newPledgeType == 0 ? ClanLevelData.getInstance().getCommonMemberLimit(clan.getLevel()) : ClanLevelData.getInstance().getEliteMemberLimit(clan.getLevel())))
+		final int clanLevel = clan.getLevel();
+		if (clan.getSubPledgeMembersCount(_newPledgeType) >= (_newPledgeType == 0 ? ClanLevelData.getInstance().getCommonMemberLimit(clanLevel) : ClanLevelData.getInstance().getEliteMemberLimit(clanLevel)))
 		{
 			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_IS_FULL_AND_CANNOT_ACCEPT_ADDITIONAL_CLAN_MEMBERS_AT_THIS_TIME);
 			sm.addString(_newPledgeType == 0 ? "Common Members" : "Elite Members");

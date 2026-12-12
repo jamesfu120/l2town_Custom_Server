@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Hellbound admin command.
+ * Handles the {@code hellbound} administrator command.<br>
+ * This class allows administrators to interact with the {@link ai.areas.Hellbound.HellboundEngine}.
  * @author DS, Gladicek
  */
 public class AdminHellbound implements IAdminCommandHandler
@@ -36,12 +37,24 @@ public class AdminHellbound implements IAdminCommandHandler
 		"admin_hellbound"
 	};
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Processes admin commands related to the Hellbound system.<br>
+	 * This method handles level setting and menu display.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -81,6 +94,12 @@ public class AdminHellbound implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Displays the Hellbound admin menu to a specific player.<br>
+	 * This method sends an {@code NpcHtmlMessage} containing current engine stats.<br>
+	 * It replaces placeholders with values from {@code HellboundEngine}.
+	 * @param activeChar The {@code Player} who will receive the menu.
+	 */
 	private void showMenu(Player activeChar)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage();

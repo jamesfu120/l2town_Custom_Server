@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Into the City of Humans (9)
+ */
 public class Q00009_IntoTheCityOfHumans extends Quest
 {
 	// NPCs
@@ -59,16 +62,31 @@ public class Q00009_IntoTheCityOfHumans extends Quest
 		{
 			case "30583-01.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.ORC) || (player.getLevel() < 3))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30571-01.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30576-01.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, MARK_OF_TRAVELER, 1);
 				rewardItems(player, SOE_GIRAN, 1);
 				st.exitQuest(false, true);

@@ -29,14 +29,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is currently wearing a specific sigil.<br>
+ * This condition ensures that the {@code Skill} can only be used when the required item is equipped.
  * @author NasSeKa
  */
 public class EquipSigilSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for checking sigil equipment.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics required to satisfy the condition.
+	 */
 	public EquipSigilSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is currently using a valid sigil.<br>
+	 * This method verifies that the secondary weapon item is not {@code null}.<br>
+	 * It also ensures the item type matches {@code ArmorType.SIGIL}.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if a sigil is equipped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

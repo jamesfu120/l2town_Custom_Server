@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the creation of a random craft item.<br>
+ * It is sent to the client to notify them of a successful crafting action.
  * @author Mode
  */
 public class ExCraftRandomMake extends ServerPacket
@@ -33,6 +35,12 @@ public class ExCraftRandomMake extends ServerPacket
 	private final int _itemId;
 	private final long _itemCount;
 	
+	/**
+	 * This method creates a new {@code ExCraftRandomMake} packet.<br>
+	 * It sets the item identifier and the total count for the craft.
+	 * @param itemId The unique ID of the item to be crafted.
+	 * @param itemCount The number of items to be produced.
+	 */
 	public ExCraftRandomMake(int itemId, long itemCount)
 	{
 		_itemId = itemId;

@@ -20,17 +20,20 @@
  */
 package quests.Q00504_CompetitionForTheBanditStronghold;
 
+import java.util.Map;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.CHSiegeManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.mechanics.siege.SiegeClan;
 import org.l2jmobius.gameserver.mechanics.siege.clanhalls.SiegableHall;
 
 /**
- * @author LordWinter
+ * @author Mobius
  */
 public final class Q00504_CompetitionForTheBanditStronghold extends Quest
 {
@@ -49,6 +52,8 @@ public final class Q00504_CompetitionForTheBanditStronghold extends Quest
 	};
 	
 	private static final SiegableHall BANDIT_STRONGHOLD = CHSiegeManager.getInstance().getSiegableHall(35);
+	
+	private static final int CLAN_MIN_LEVEL = 4;
 	
 	public Q00504_CompetitionForTheBanditStronghold()
 	{
@@ -73,11 +78,29 @@ public final class Q00504_CompetitionForTheBanditStronghold extends Quest
 			return htmltext;
 		}
 		
-		switch (st.getState())
+		if (st.isCreated())
 		{
-			case State.CREATED:
+			if (!player.isClanLeader())
 			{
-				if (BANDIT_STRONGHOLD.getSiege().getAttackers().size() >= 5)
+				htmltext = "35437-05.htm";
+			}
+			else
+			{
+				final Clan clan = player.getClan();
+				if (clan.getLevel() < CLAN_MIN_LEVEL)
+				{
+					htmltext = "35437-04.htm";
+				}
+				else if (clan.getHideoutId() != 0)
+				{
+					htmltext = "35437-10.htm";
+				}
+				// The tryouts only run in the hour before the battle.
+				else if (!BANDIT_STRONGHOLD.isWaitingBattle())
+				{
+					htmltext = getHtm(player, "35437-06.htm").replace("%nextSiege%", BANDIT_STRONGHOLD.getSiegeDate().getTime().toString());
+				}
+				else if (getChallengerCount() >= 5)
 				{
 					htmltext = "35437-00.htm";
 				}
@@ -85,23 +108,34 @@ public final class Q00504_CompetitionForTheBanditStronghold extends Quest
 				{
 					htmltext = "35437-01.htm";
 					st.startQuest();
+					st.set("siege", String.valueOf(BANDIT_STRONGHOLD.getNextSiegeTime()));
 				}
-				break;
 			}
-			case State.STARTED:
+		}
+		else if (st.isStarted())
+		{
+			// The quest only counts for the battle it was taken for, a stale one starts over.
+			if (!String.valueOf(BANDIT_STRONGHOLD.getNextSiegeTime()).equals(st.get("siege")))
 			{
-				if (getQuestItemsCount(player, TARLK_AMULET) < 30)
-				{
-					htmltext = "35437-02.htm";
-				}
-				else
-				{
-					takeItems(player, TARLK_AMULET, 30);
-					rewardItems(player, TROPHY_OF_ALLIANCE, 1);
-					st.exitQuest(true);
-					htmltext = "35437-03.htm";
-				}
-				break;
+				takeItems(player, TARLK_AMULET, -1);
+				takeItems(player, TROPHY_OF_ALLIANCE, -1);
+				st.exitQuest(true);
+				return onTalk(npc, player);
+			}
+			
+			if (hasQuestItems(player, TROPHY_OF_ALLIANCE))
+			{
+				htmltext = "35437-03.htm";
+			}
+			else if (getQuestItemsCount(player, TARLK_AMULET) < 30)
+			{
+				htmltext = "35437-02.htm";
+			}
+			else
+			{
+				takeItems(player, TARLK_AMULET, 30);
+				rewardItems(player, TROPHY_OF_ALLIANCE, 1);
+				htmltext = "35437-03.htm";
 			}
 		}
 		
@@ -111,23 +145,32 @@ public final class Q00504_CompetitionForTheBanditStronghold extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(killer, false);
-		if (st == null)
+		// Clan quest items only drop for the character's own killing blow, not a pet's or servitor's.
+		if (isSummon)
 		{
 			return;
 		}
 		
-		if (st.isStarted() && st.isCond(1))
+		final QuestState st = getQuestState(killer, false);
+		if ((st == null) || !st.isStarted() || hasQuestItems(killer, TROPHY_OF_ALLIANCE) || (getRandom(10) >= 6))
+		{
+			return;
+		}
+		
+		final long amulets = getQuestItemsCount(killer, TARLK_AMULET);
+		if (amulets < 30)
 		{
 			giveItems(killer, TARLK_AMULET, 1);
-			if (getQuestItemsCount(killer, TARLK_AMULET) < 30)
-			{
-				playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-			}
-			else
-			{
-				st.setCond(2, true);
-			}
+			playSound(killer, (amulets == 29) ? QuestSound.ITEMSOUND_QUEST_MIDDLE : QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
+	}
+	
+	/**
+	 * @return the number of clans registered for the battle other than the owner clan
+	 */
+	private static int getChallengerCount()
+	{
+		final Map<Integer, SiegeClan> attackers = BANDIT_STRONGHOLD.getSiege().getAttackers();
+		return attackers.size() - (attackers.containsKey(BANDIT_STRONGHOLD.getOwnerId()) ? 1 : 0);
 	}
 }

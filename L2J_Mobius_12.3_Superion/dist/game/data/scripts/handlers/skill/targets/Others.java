@@ -24,17 +24,35 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target other things (skills with this target type appear to be disabled).
+ * Handles the {@code others} target type for skills.<br>
+ * Currently, skills using this target type appear to be disabled.
  * @author Nik
  */
 public class Others implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.OTHERS} value.
+	 * @return The {@code TargetType} enum constant for other targets.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.OTHERS;
 	}
 	
+	/**
+	 * Determines the valid target for a skill based on the provided parameters.<br>
+	 * It prevents a {@code Creature} from targeting itself.<br>
+	 * If the target is invalid, it sends a system message and returns {@code null}.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to bypass normal usage requirements.
+	 * @param dontMove Whether to prevent the character from moving during the action.
+	 * @param sendMessage Whether to send a confirmation message to the player.
+	 * @return The validated {@code WorldObject} target, or {@code null} if invalid.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{

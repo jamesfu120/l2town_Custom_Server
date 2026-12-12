@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExPledgeRankingMyInfo;
 
 /**
+ * This packet is sent by the client to request their own information from the pledge ranking.<br>
+ * It allows the player to view their specific stats and position within the ranking system.
  * @author Berezkin Nikolay
  */
 public class RequestPledgeRankingMyInfo extends ClientPacket

@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to confirm a successful "ExEnchant One" action.<br>
+ * It informs the player that their enchantment request was processed successfully.
  * @author UnAfraid
  */
 public class ExEnchantOneOK extends ServerPacket
 {
 	public static final ExEnchantOneOK STATIC_PACKET = new ExEnchantOneOK();
 	
+	/**
+	 * Private constructor for the {@code ExEnchantOneOK} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * Use {@code ExEnchantOneOK.STATIC_PACKET} to access the singleton instance.
+	 */
 	private ExEnchantOneOK()
 	{
 	}

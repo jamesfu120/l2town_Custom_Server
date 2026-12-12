@@ -1,24 +1,33 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00003_WillTheSealBeBroken;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -26,7 +35,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Will the Seal be Broken? (3)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00003_WillTheSealBeBroken extends Quest
 {
@@ -73,6 +82,11 @@ public class Q00003_WillTheSealBeBroken extends Quest
 		{
 			case "30141-03.htm":
 			{
+				if (!qs.isCreated() || (player.getRace() != Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -91,39 +105,6 @@ public class Q00003_WillTheSealBeBroken extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 1);
-		if (member == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(member, false);
-		switch (npc.getId())
-		{
-			case OMEN_BEAST:
-			{
-				giveItem(member, qs, OMEN_BEAST_EYE, getRegisteredItemIds());
-				break;
-			}
-			case STINK_ZOMBIE:
-			case TAINTED_ZOMBIE:
-			{
-				giveItem(member, qs, TAINT_STONE, getRegisteredItemIds());
-				break;
-			}
-			case LESSER_SUCCUBUS:
-			case LESSER_SUCCUBUS_TILFO:
-			case LESSER_SUCCUBUS_TUREN:
-			{
-				giveItem(member, qs, SUCCUBUS_BLOOD, getRegisteredItemIds());
-				break;
-			}
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -137,7 +118,7 @@ public class Q00003_WillTheSealBeBroken extends Quest
 			}
 			case State.STARTED:
 			{
-				if (qs.isCond(1))
+				if (!hasQuestItems(player, getRegisteredItemIds()))
 				{
 					htmltext = "30141-04.html";
 				}
@@ -159,16 +140,80 @@ public class Q00003_WillTheSealBeBroken extends Quest
 		return htmltext;
 	}
 	
-	private void giveItem(Player player, QuestState qs, int item, int... items)
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		if (!hasQuestItems(player, item))
+		final int item;
+		switch (npc.getId())
 		{
-			giveItems(player, item, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			if (hasQuestItems(player, items))
+			case OMEN_BEAST:
 			{
-				qs.setCond(2, true);
+				item = OMEN_BEAST_EYE;
+				break;
+			}
+			case STINK_ZOMBIE:
+			case TAINTED_ZOMBIE:
+			{
+				item = TAINT_STONE;
+				break;
+			}
+			case LESSER_SUCCUBUS:
+			case LESSER_SUCCUBUS_TILFO:
+			case LESSER_SUCCUBUS_TUREN:
+			{
+				item = SUCCUBUS_BLOOD;
+				break;
+			}
+			default:
+			{
+				return;
 			}
 		}
+		
+		final Player member = getRandomMemberMissing(player, item);
+		if (member == null)
+		{
+			return;
+		}
+		
+		giveItems(member, item, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+		if (hasQuestItems(member, getRegisteredItemIds()))
+		{
+			getQuestState(member, false).setCond(2, true);
+		}
+	}
+	
+	/**
+	 * Picks a random quest holder that does not carry the given item yet, as retail does when building its drop candidate list.
+	 * @param player the player that landed the kill
+	 * @param item the quest item about to drop
+	 * @return a matching member, or {@code null} when nobody qualifies
+	 */
+	private Player getRandomMemberMissing(Player player, int item)
+	{
+		final Party party = player.getParty();
+		if (party == null)
+		{
+			final QuestState playerQs = getQuestState(player, false);
+			return ((playerQs != null) && playerQs.isStarted() && !hasQuestItems(player, item)) ? player : null;
+		}
+		
+		final List<Player> candidates = new ArrayList<>();
+		for (Player member : party.getMembers())
+		{
+			if (member == null)
+			{
+				continue;
+			}
+			
+			final QuestState qs = getQuestState(member, false);
+			if ((qs != null) && qs.isStarted() && !hasQuestItems(member, item) && member.isInsideRadius3D(player, PlayerConfig.ALT_PARTY_RANGE) && (member.getInstanceId() == player.getInstanceId()))
+			{
+				candidates.add(member);
+			}
+		}
+		
+		return candidates.isEmpty() ? null : getRandomEntry(candidates);
 	}
 }

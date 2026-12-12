@@ -38,7 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import quests.Q10327_IntruderWhoWantsTheBookOfGiants.Q10327_IntruderWhoWantsTheBookOfGiants;
 
 /**
- * Museum Dungeon Instance Zone.
+ * Defines the logic and behavior for the {@code MuseumDungeon} instance zone.<br>
+ * This class handles specific scripts and mechanics unique to this dungeon.
  * @author Gladicek
  */
 public class MuseumDungeon extends InstanceScript
@@ -61,6 +62,10 @@ public class MuseumDungeon extends InstanceScript
 		NpcStringId.FINALLY_I_THOUGHT_I_WAS_GOING_TO_DIE_WAITING
 	};
 	
+	/**
+	 * Initializes the {@code MuseumDungeon} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs for the dungeon.
+	 */
 	public MuseumDungeon()
 	{
 		super(TEMPLATE_ID);
@@ -70,6 +75,98 @@ public class MuseumDungeon extends InstanceScript
 		addAttackId(THIEF);
 	}
 	
+	/**
+	 * Handles specific script events for the Museum Dungeon.<br>
+	 * This method processes the instance entry bypass.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 * @return The result of the super class method call.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("enter_instance"))
+		{
+			enterInstance(player, npc, TEMPLATE_ID);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles specific timer events for the Museum Dungeon.<br>
+	 * This method processes actions like spawning enemies and NPC dialogue.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the script.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final Instance world = player.getInstanceWorld();
+		if (world != null)
+		{
+			switch (event)
+			{
+				case "TOYRON_FOLLOW":
+				{
+					npc.getAI().startFollow(player);
+					break;
+				}
+				case "SPAWN_THIEFS_STAGE_1":
+				{
+					final List<Npc> thiefs = world.spawnGroup("thiefs");
+					for (Npc thief : thiefs)
+					{
+						thief.setRunning();
+						addAttackPlayerDesire(thief, player);
+						thief.broadcastSay(ChatType.NPC_GENERAL, THIEF_SHOUT[getRandom(2)]);
+					}
+					
+					final Npc toyron = world.getNpc(TOYRON);
+					toyron.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHEN_DID_THEY_GET_IN_HERE);
+					startScriptTimer("TOYRON_MSG_1", 2500, toyron, player);
+					startScriptTimer("SKILL_MSG", 4500, toyron, player);
+					break;
+				}
+				case "SPAWN_THIEFS_STAGE_2":
+				{
+					final List<Npc> thiefs = world.spawnGroup("thiefs");
+					for (Npc thief : thiefs)
+					{
+						thief.setRunning();
+					}
+					break;
+				}
+				case "SKILL_MSG":
+				{
+					showOnScreenMsg(player, NpcStringId.USE_YOUR_SKILL_ATTACKS_AGAINST_THEM, ExShowScreenMessage.TOP_CENTER, 4500);
+					break;
+				}
+				case "TOYRON_MSG_1":
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOUR_NORMAL_ATTACKS_AREN_T_WORKING);
+					startScriptTimer("TOYRON_MSG_2", 2500, npc, player);
+					break;
+				}
+				case "TOYRON_MSG_2":
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.LOOKS_LIKE_ONLY_SKILL_BASED_ATTACKS_DAMAGE_THEM);
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It initializes the dungeon state if it is the first time the player enters.<br>
+	 * It also checks and updates quest progress for specific conditions.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the first time the player enters.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -97,82 +194,22 @@ public class MuseumDungeon extends InstanceScript
 			}
 			else if (qs.isCond(2))
 			{
-				startQuestTimer("TOYRON_FOLLOW", 500, toyron, player);
+				startScriptTimer("TOYRON_FOLLOW", 500, toyron, player);
 				if (instance.getNpcs(THIEF).isEmpty())
 				{
-					startQuestTimer("SPAWN_THIEFS_STAGE_2", 500, null, player);
+					startScriptTimer("SPAWN_THIEFS_STAGE_2", 500, player);
 				}
 			}
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (event.equals("enter_instance"))
-		{
-			enterInstance(player, npc, TEMPLATE_ID);
-		}
-		else
-		{
-			final Instance world = player.getInstanceWorld();
-			if (world != null)
-			{
-				switch (event)
-				{
-					case "TOYRON_FOLLOW":
-					{
-						npc.getAI().startFollow(player);
-						break;
-					}
-					case "SPAWN_THIEFS_STAGE_1":
-					{
-						final List<Npc> thiefs = world.spawnGroup("thiefs");
-						for (Npc thief : thiefs)
-						{
-							thief.setRunning();
-							addAttackPlayerDesire(thief, player);
-							thief.broadcastSay(ChatType.NPC_GENERAL, THIEF_SHOUT[getRandom(2)]);
-						}
-						
-						final Npc toyron = world.getNpc(TOYRON);
-						toyron.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WHEN_DID_THEY_GET_IN_HERE);
-						startQuestTimer("TOYRON_MSG_1", 2500, toyron, player);
-						startQuestTimer("SKILL_MSG", 4500, toyron, player);
-						break;
-					}
-					case "SPAWN_THIEFS_STAGE_2":
-					{
-						final List<Npc> thiefs = world.spawnGroup("thiefs");
-						for (Npc thief : thiefs)
-						{
-							thief.setRunning();
-						}
-						break;
-					}
-					case "SKILL_MSG":
-					{
-						showOnScreenMsg(player, NpcStringId.USE_YOUR_SKILL_ATTACKS_AGAINST_THEM, ExShowScreenMessage.TOP_CENTER, 4500);
-						break;
-					}
-					case "TOYRON_MSG_1":
-					{
-						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOUR_NORMAL_ATTACKS_AREN_T_WORKING);
-						startQuestTimer("TOYRON_MSG_2", 2500, npc, player);
-						break;
-					}
-					case "TOYRON_MSG_2":
-					{
-						npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.LOOKS_LIKE_ONLY_SKILL_BASED_ATTACKS_DAMAGE_THEM);
-						break;
-					}
-				}
-			}
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It checks the quest progress and returns the appropriate HTML text.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who is initiating the conversation.
+	 * @return The name of the HTML file to display as dialogue, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -198,8 +235,8 @@ public class MuseumDungeon extends InstanceScript
 				htmltext = "33126-01.html";
 				
 				final Npc toyron = world.getNpc(TOYRON);
-				startQuestTimer("SPAWN_THIEFS_STAGE_1", 500, null, player);
-				startQuestTimer("TOYRON_FOLLOW", 500, toyron, player);
+				startScriptTimer("SPAWN_THIEFS_STAGE_1", 500, player);
+				startScriptTimer("TOYRON_FOLLOW", 500, toyron, player);
 			}
 			else
 			{
@@ -210,6 +247,16 @@ public class MuseumDungeon extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player attacks an {@code Npc}.<br>
+	 * This method triggers specific interactions between NPCs and players.<br>
+	 * It manages combat intentions and quest timers.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -224,11 +271,17 @@ public class MuseumDungeon extends InstanceScript
 				toyron.getAI().setIntentionAttack(npc);
 				npc.asAttackable().addDamageHate(toyron, 0, 500);
 				npc.getAI().setIntentionAttack(toyron);
-				startQuestTimer("TOYRON_FOLLOW", 3000, toyron, attacker);
+				startScriptTimer("TOYRON_FOLLOW", 3000, toyron, attacker);
 			}
 		}
 	}
 	
+	/**
+	 * This method handles logic when a creature dies.<br>
+	 * It checks if the player has completed specific quest conditions.<br>
+	 * It updates the quest state and shows a message to the player.
+	 * @param event The {@code OnCreatureDeath} event containing the target creature.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(THIEF)
@@ -248,6 +301,11 @@ public class MuseumDungeon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code MuseumDungeon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MuseumDungeon();

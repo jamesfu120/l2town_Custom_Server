@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillConditionAffectType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player belongs to a specific {@code PlayerClass} before executing a skill.<br>
+ * This condition ensures that only certain classes can trigger the associated {@code Skill}.
  * @author UnAfraid
  */
 public class OpCheckClassSkillCondition implements ISkillCondition
@@ -33,6 +35,12 @@ public class OpCheckClassSkillCondition implements ISkillCondition
 	private final SkillConditionAffectType _affectType;
 	private final boolean _isWithin;
 	
+	/**
+	 * Creates a new {@code OpCheckClassSkillCondition} using the provided data.<br>
+	 * This constructor extracts values from a {@code StatSet} to initialize the condition.<br>
+	 * It sets the required class, affect type, and range check status.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public OpCheckClassSkillCondition(StatSet params)
 	{
 		_classId = params.getEnum("classId", PlayerClass.class);
@@ -40,6 +48,15 @@ public class OpCheckClassSkillCondition implements ISkillCondition
 		_isWithin = params.getBoolean("isWithin");
 	}
 	
+	/**
+	 * Checks if the skill can be used based on class requirements.<br>
+	 * It validates the {@code PlayerClass} of either the caster or the target.<br>
+	 * The result depends on whether the required class matches the specified condition.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

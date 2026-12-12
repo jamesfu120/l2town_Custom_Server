@@ -30,6 +30,10 @@ import org.l2jmobius.gameserver.mechanics.buylist.Product;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of preview items to the client.<br>
+ * It is used to display available products in a shop interface.
+ */
 public class ShopPreviewList extends ServerPacket
 {
 	private final int _listId;
@@ -37,6 +41,14 @@ public class ShopPreviewList extends ServerPacket
 	private final int _money;
 	private int _expertise;
 	
+	/**
+	 * Creates a new {@code ShopPreviewList} packet.<br>
+	 * This constructor initializes the preview with data from a {@code BuyListHolder}.<br>
+	 * It sets the current money and the specific expertise index for the client.
+	 * @param list The holder containing the shop products.
+	 * @param currentMoney The amount of money currently available.
+	 * @param expertiseIndex The index representing the player's expertise level.
+	 */
 	public ShopPreviewList(BuyListHolder list, int currentMoney, int expertiseIndex)
 	{
 		_listId = list.getListId();
@@ -45,6 +57,13 @@ public class ShopPreviewList extends ServerPacket
 		_expertise = expertiseIndex;
 	}
 	
+	/**
+	 * Creates a new {@code ShopPreviewList} packet.<br>
+	 * This constructor initializes the shop preview with specific products and currency.
+	 * @param lst The collection of {@code Product} objects to display.
+	 * @param listId The unique identifier for the shop list.
+	 * @param currentMoney The amount of money currently held by the player.
+	 */
 	public ShopPreviewList(Collection<Product> lst, int listId, int currentMoney)
 	{
 		_listId = listId;

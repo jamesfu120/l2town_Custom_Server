@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles a request from the client to use an item associated with a costume.<br>
+ * This packet triggers the specific effects or skills tied to the costume's items.
  * @author JoeAlisson
  */
 public class ExRequestCostumeUseItem extends ClientPacket

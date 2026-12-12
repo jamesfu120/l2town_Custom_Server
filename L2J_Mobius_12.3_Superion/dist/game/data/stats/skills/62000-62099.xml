@@ -301,6 +301,7 @@
 		<coolTime>500</coolTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>6</isMagic>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="62042" toLevel="1" name="Crog's Interruption">
 		<icon>icon.skill0000</icon>
@@ -335,6 +336,7 @@
 		<operateType>A1</operateType>
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62047" toLevel="6" name="Divine Cooldown Increase">
 		<!-- The target's P./ M. Skill Cooldown +100% for 5 sec. Inflicted status: Debilitation. -->
@@ -342,6 +344,7 @@
 		<operateType>A1</operateType>
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62048" toLevel="6" name="Divine Critical Attack Decrease">
 		<!-- Critical Damage for basic attacks and P./ M. skills -50% for 5 sec. Inflicted status: Debilitation. -->
@@ -350,6 +353,7 @@
 		<castRange>1000</castRange>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="62049" toLevel="9" name="Ancient Battleground">
 		<!-- Level 1: Uses a skill that decreases target's combat stats. -->
@@ -363,6 +367,17 @@
 		<!-- Level 9: Not used. -->
 		<icon>icon.skillraid</icon>
 		<operateType>A2</operateType>
+		<trait>
+			<value level="1">NONE</value>
+			<value level="2">NONE</value>
+			<value level="3">CONFUSION</value>
+			<value level="4">CONFUSION</value>
+			<value level="5">CONFUSION</value>
+			<value level="6">CONFUSION</value>
+			<value level="7">CONFUSION</value>
+			<value level="8">CONFUSION</value>
+			<value level="9">NONE</value>
+		</trait>
 	</skill>
 	<skill id="62050" toLevel="9" name="Ancient Battleground">
 		<!-- Level 1: Uses a skill that decreases target's combat stats. -->
@@ -376,6 +391,17 @@
 		<!-- Level 9: Not used. -->
 		<icon>icon.skillraid</icon>
 		<operateType>A2</operateType>
+		<trait>
+			<value level="1">NONE</value>
+			<value level="2">NONE</value>
+			<value level="3">CONFUSION</value>
+			<value level="4">CONFUSION</value>
+			<value level="5">CONFUSION</value>
+			<value level="6">CONFUSION</value>
+			<value level="7">CONFUSION</value>
+			<value level="8">CONFUSION</value>
+			<value level="9">NONE</value>
+		</trait>
 	</skill>
 	<skill id="62051" toLevel="1" name="Chaos Power">
 		<!-- A mysterious energy of Chaos. -->
@@ -470,7 +496,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>122</magicLevel>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -500,7 +526,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>124</magicLevel>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -530,7 +556,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>124</magicLevel>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -560,7 +586,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>126</magicLevel>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -918,17 +944,14 @@
 				<chance>80</chance>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<DEBILITATION>50</DEBILITATION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<DANGER_ZONE>50</DANGER_ZONE>
+				<PETRIFICATION>50</PETRIFICATION>
 			</effect>
 			<effect name="Speed">
 				<amount>10</amount>
@@ -1181,17 +1204,14 @@
 				<chance>80</chance>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>50</HOLD>
-				<SLEEP>50</SLEEP>
-				<DERANGEMENT>50</DERANGEMENT>
-				<CHANGEBODY>50</CHANGEBODY>
-				<PARALYZE>50</PARALYZE>
-				<SHOCK>50</SHOCK>
-				<CHANGEBODY>50</CHANGEBODY>
-				<KNOCKBACK>50</KNOCKBACK>
-				<KNOCKDOWN>50</KNOCKDOWN>
-				<AIRBIND>50</AIRBIND>
-				<TURN_STONE>50</TURN_STONE>
+				<OBSTRUCTION>50</OBSTRUCTION>
+				<STUPOR>50</STUPOR>
+				<CONFUSION>50</CONFUSION>
+				<DEBILITATION>50</DEBILITATION>
+				<INFECTION>50</INFECTION>
+				<PULL>50</PULL>
+				<DANGER_ZONE>50</DANGER_ZONE>
+				<PETRIFICATION>50</PETRIFICATION>
 			</effect>
 			<effect name="Speed">
 				<amount>10</amount>
@@ -1266,12 +1286,11 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<coolTime>300</coolTime>
+		<castRange>900</castRange>
 		<effectPoint>0</effectPoint>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
 				<amount>115</amount>
@@ -1332,12 +1351,11 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<coolTime>300</coolTime>
+		<castRange>900</castRange>
 		<effectPoint>0</effectPoint>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
 				<amount>85</amount>
@@ -1415,12 +1433,11 @@
 		<affectRange>1100</affectRange>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<coolTime>300</coolTime>
+		<castRange>900</castRange>
 		<effectPoint>0</effectPoint>
 		<hitTime>0</hitTime>
 		<isMagic>22</isMagic>
 		<magicLevel>85</magicLevel>
-		<reuseDelay>2000</reuseDelay>
 		<effects>
 			<effect name="HpRegen">
 				<amount>100</amount>
@@ -1431,17 +1448,14 @@
 				<chance>80</chance>
 			</effect>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 			<effect name="Speed">
 				<amount>10</amount>
@@ -1506,28 +1520,290 @@
 		</effects>
 	</skill>
 	<skill id="62081" toLevel="1" name="Fever Melody - GM's Blessing">
-		<!-- The GM is always by your side. <font color="ECECEC"><Effect></font>. <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font>. P. Atk. +115%. M. Atk. +300%. Attribute Attack +100. Atk. Spd. +150%. Casting Spd. +140%. Critical Rate for basic attacks +170%. M. Skill Critical Rate +110%. Critical Damage for basic attacks +150%. P./ M. Skill Critical Damage 60 min.0 -->
+		<!-- The GM is always by your side. <font color="ECECEC"><Effect></font> <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font> P. Atk. +115% M. Atk. +300% Attribute Attack +100 Atk. Spd. +150% Casting Spd. +140% Critical Rate for basic attacks +170% M. Skill Critical Rate +110% Critical Damage for basic attacks +150% P./ M. Skill Critical Damage +10% -->
 		<icon>icon.skill30991</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
+		<isMagic>22</isMagic>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>115</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>300</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="AttackAttributeAdd">
+				<amount>100</amount>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>150</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttackSpeed">
+				<amount>140</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalRate">
+				<amount>170</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>110</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="CriticalDamage">
+				<amount>150</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalSkillCriticalDamage">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicCriticalDamage">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;IMPROVE_PA_PD_UP;PA_UP;IMPROVE_MA_MD_UP;MD_UP;MA_UP;KAMAEL_SPECIAL;PD_UP;HIT_UP;IMPROVE_HIT_DEFENCE_CRT_RATE_UP;IMPROVE_CRT_RATE_DMG_UP;T_CRT_DMG_DOWN;CRITICAL_DMG_UP;CRITICAL_PROB_UP;IMPROVE_SPEED_AVOID_UP;SPEED_UP;MAX_BREATH_UP;HOLY_ATTACK;AVOID_UP;DECREASE_WEIGHT_PENALTY;RESIST_HOLY_UNHOLY;ATTACK_TIME_DOWN</slot>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="62082" toLevel="1" name="Drumbeat of Serenity - GM's Blessing">
-		<!-- The GM is always by your side. <font color="ECECEC"><Effect></font>. <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font>. Max HP/ MP/ CP +85%. P. Def. +95%. M. Def. +90%. Attribute Resistance +50. All received Critical Rate -25% -->
+		<!-- The GM is always by your side. <font color="ECECEC"><Effect></font> <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font> Max HP/ MP/ CP +85% P. Def. +95% M. Def. +90% Attribute Resistance +50 All received Critical Rate -25% -->
 		<icon>icon.skill31001</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_AURA</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
+		<isMagic>22</isMagic>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="MaxHp">
+				<amount>
+					<value level="1">75</value>
+					<value level="2">85</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>
+					<value level="1">75</value>
+					<value level="2">85</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp">
+				<amount>
+					<value level="1">75</value>
+					<value level="2">85</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>
+					<value level="1">80</value>
+					<value level="2">95</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>
+					<value level="1">75</value>
+					<value level="2">90</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">50</value>
+				</amount>
+				<attribute>FIRE</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">50</value>
+				</amount>
+				<attribute>WATER</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">50</value>
+				</amount>
+				<attribute>WIND</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">50</value>
+				</amount>
+				<attribute>EARTH</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">50</value>
+				</amount>
+				<attribute>HOLY</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>
+					<value level="1">10</value>
+					<value level="2">50</value>
+				</amount>
+				<attribute>DARK</attribute>
+			</effect>
+			<effect name="DefenceCriticalRate">
+				<amount>
+					<value level="1">15</value>
+					<value level="2">25</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefenceMagicCriticalRate">
+				<amount>
+					<value level="1">15</value>
+					<value level="2">25</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DefencePhysicalSkillCriticalRate">
+				<amount>
+					<value level="1">15</value>
+					<value level="2">25</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;BUFF_UNICORN_SERAPHIM;BUFF_QUEEN_OF_CAT;KNIGHT_AURA;DMG_SHIELD;AVOID_UP</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;BUFF_UNICORN_SERAPHIM;BUFF_QUEEN_OF_CAT;KNIGHT_AURA;DMG_SHIELD;AVOID_UP</slot>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="62083" toLevel="1" name="Fantasia Harmony - GM's Blessing">
-		<!-- The GM is always by your side. <font color="ECECEC"><Effect></font>. <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font>. HP/ MP Recovery Rate +100%. Vampiric Rage +10%. Debilitation/ Confusion/ Obstruction/ Stupor/ Infection/ Petrification/ Pull/ Danger Zone Resistance +100. Speed +10. Skill MP Consumption -40%. Skill Cooldown -25%. <font color="ECECEC"><Additional effect - Critical Strike></font>. With a certain chance, Critical Damage for basic attacks +100% for 8 sec. when hit. The cooldown is fixed at 15 sec. -->
+		<!-- The GM is always by your side. <font color="ECECEC"><Effect></font> <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font> HP/ MP Recovery Rate +100% Vampiric Rage +10% Debilitation/ Confusion/ Obstruction/ Stupor/ Infection/ Petrification/ Pull/ Danger Zone Resistance +100 Speed +10 Skill MP Consumption -40% Skill cooldown -25% <font color="ECECEC"><Additional effect - Critical Stroke></font> With a certain chance, Critical Damage for basic attacks +100%% for 8 sec. when hit. The cooldown is fixed at 15 sec. -->
 		<icon>icon.skill30812</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<abnormalLevel>6</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BUFF_SPECIAL_ATTACK</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
+		<isMagic>22</isMagic>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="HpRegen">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="VampiricAttack">
+				<amount>10</amount>
+				<chance>80</chance>
+			</effect>
+			<effect name="DefenceTrait">
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
+			</effect>
+			<effect name="Speed">
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-40</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-40</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-40</amount>
+				<mode>PER</mode>
+				<magicType>3</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>-40</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-25</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-25</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-25</amount>
+				<mode>PER</mode>
+				<magicType>3</magicType>
+			</effect>
+			<effect name="Reuse">
+				<amount>-25</amount>
+				<mode>PER</mode>
+				<magicType>22</magicType>
+			</effect>
+			<effect name="TriggerSkillByDamageReceived">
+				<!-- Critical Damage Increase -->
+				<attackerType>Creature</attackerType>
+				<chance>80</chance>
+				<targetType>SELF</targetType>
+				<minDamage>300</minDamage>
+				<skillId>11569</skillId> <!-- Critical Strike -->
+				<skillLevel>1</skillLevel>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL;MAX_HP_UP;CRITICAL_PROB_UP</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>MULTI_BUFF;DANCE_OF_BLADESTORM;SONG_OF_CHAMPION;SONG_OF_EARTH;SONG_OF_HUNTER;SONG_OF_LIFE;SONG_OF_MEDITATION;SONG_OF_RENEWAL;SONG_OF_VENGEANCE;SONG_OF_VITALITY;SONG_OF_WARDING;SONG_OF_WATER;SONG_OF_WIND;DANCE_OF_BERSERKER;DANCE_OF_CONCENTRATION;DANCE_OF_FIRE;DANCE_OF_FURY;DANCE_OF_INSPIRATION;DANCE_OF_MYSTIC;DANCE_OF_SIREN;DANCE_OF_VAMPIRE;DANCE_OF_WARRIOR;SONG_OF_PURIFICATION;WISPERING_OF_BATTLE;SONG_OF_WINDSTORM;MOTION_OF_DEFENCE;INSTINCT;BERSERKER;PA_PD_UP;IMPROVE_SHIELD_RATE_DEFENCE_UP;SHIELD_PROB_UP;SHIELD_DEFENCE_UP;CANCEL_PROB_DOWN;MA_UP_SPECIAL;MAX_HP_UP;CRITICAL_PROB_UP</slot>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="62084" toLevel="3" name="Fever Melody - Bora">
 		<!-- Level 1: The GM is always by your side. <font color="ECECEC"><Effect></font>. <font color="A3A3A3">Duration:</font> <font color="B09B79">60 min.</font>. P. Atk. +115%. M. Atk. +300%. Attribute Attack +100. Atk. Spd. +150%. Casting Spd. +140%. Critical Rate for basic attacks +170%. M. Skill Critical Rate +110%. Critical Damage for basic attacks +150%. P./ M. Skill Critical Damage 60 min.0 -->

@@ -76,7 +76,7 @@ public final class Q10563_ControlOfPower extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "herphah_q10563_05.htm";
@@ -218,6 +218,11 @@ public final class Q10563_ControlOfPower extends Quest
 				}
 				case 9:
 				{
+					if ((qs == null) || !qs.isCond(3))
+					{
+						break;
+					}
+					
 					qs.exitQuest(false, true);
 					addExpAndSp(player, 11008498436L, 9907649);
 					giveItems(player, SOULSHOT_R_GRADE, 10000);

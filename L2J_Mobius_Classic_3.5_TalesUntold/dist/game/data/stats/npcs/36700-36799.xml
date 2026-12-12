@@ -677,6 +677,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />
@@ -693,13 +700,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36784" level="62" type="Monster" name="Knight" title="Royal Guard">
 		<race>HUMANOID</race>
@@ -717,6 +717,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -733,13 +740,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36785" level="62" type="Monster" name="Knight" title="Royal Guard">
 		<race>HUMANOID</race>
@@ -757,6 +757,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7.5" />
 			<height normal="24" />
@@ -773,13 +780,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36786" level="62" type="Monster" name="Knight" title="Royal Guard">
 		<race>HUMANOID</race>
@@ -797,6 +797,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7.5" />
 			<height normal="23" />
@@ -813,13 +820,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36787" level="58" type="Monster" name="Shield" title="Gludio">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -871,6 +871,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" canMove="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />
@@ -887,13 +894,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36789" level="62" type="Monster" name="Knight" title="Royal Guard">
 		<race>HUMANOID</race>
@@ -911,6 +911,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" canMove="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="23.5" />
@@ -927,13 +934,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36790" level="62" type="Monster" name="Knight" title="Royal Guard">
 		<race>HUMANOID</race>
@@ -951,6 +951,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" canMove="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7.5" />
 			<height normal="24" />
@@ -967,13 +974,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36791" level="62" type="Monster" name="Knight" title="Royal Guard">
 		<race>HUMANOID</race>
@@ -991,6 +991,13 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" canMove="false" />
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="7.5" />
 			<height normal="23" />
@@ -1007,13 +1014,6 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<dropLists>
-			<drop>
-				<group chance="100">
-					<item id="49758" min="3" max="6" chance="100" /> <!-- Blood Crystal -->
-				</group>
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="36792" level="80" type="Monster" name="Giran Castle Lord">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -1022,7 +1022,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="15000000" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2692.68292682927" magical="1794.92939666239" />
+			<defence physical="2692.68292682927" magical="1794.92939666239" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="1" />
@@ -1057,7 +1057,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="50000" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2692.68292682927" magical="1794.92939666239" />
+			<defence physical="2692.68292682927" magical="1794.92939666239" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="1" />

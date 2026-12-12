@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom starting location related configurations.
+ * This class loads all the custom starting location related configurations.<br>
+ * It provides access to settings defined for player spawn points.
  * @author Mobius
  */
 public class StartingLocationConfig
@@ -37,6 +38,11 @@ public class StartingLocationConfig
 	public static int CUSTOM_STARTING_LOC_Y;
 	public static int CUSTOM_STARTING_LOC_Z;
 	
+	/**
+	 * Loads the custom starting location settings from the configuration file.<br>
+	 * This method populates the static variables in {@code StartingLocationConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(STARTING_LOCATION_CONFIG_FILE);

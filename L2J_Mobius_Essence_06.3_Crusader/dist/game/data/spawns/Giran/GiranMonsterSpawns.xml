@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="dion01_qm2223_01" minZ="-3560" maxZ="-3160">
+				<node x="67572" y="166920" />
+				<node x="69300" y="165652" />
+				<node x="70464" y="168184" />
+				<node x="67880" y="169416" />
+			</territory>
+		</territories>
+		<npc id="20781" count="1" respawnTime="3min" /> <!-- Delu Lizardman Shaman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran01_qm2223_01" minZ="-3684" maxZ="-3284">
+				<node x="75020" y="165688" />
+				<node x="75892" y="165920" />
+				<node x="75932" y="166212" />
+				<node x="74872" y="166096" />
+			</territory>
+		</territories>
+		<npc id="27097" count="2" respawnTime="3min" /> <!-- Singing Flower of Darkness - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran_t22_22_003" minZ="-3785" maxZ="-3185">
+				<node x="87482" y="131194" />
+				<node x="96118" y="131206" />
+				<node x="93554" y="133302" />
+				<node x="88718" y="133330" />
+			</territory>
+		</territories>
+		<npc id="20267" count="2" respawnTime="3sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="2" respawnTime="3sec" /> <!-- Breka Orc Archer -->
+	</spawn>
 	<spawn name="GiranMonsterSpawns">
 		<group>
 			<npc id="20832" x="40355" y="196013" z="-4696" heading="0" respawnTime="55sec" /> <!-- Zaken's Pikeman -->
@@ -92,16 +126,9 @@
 			<npc id="20268" x="77280" y="131469" z="-3678" heading="57298" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20269" x="89259" y="131453" z="-3669" heading="27207" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
 			<npc id="20270" x="89021" y="132824" z="-3627" heading="10161" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
-			<npc id="20267" x="91355" y="131730" z="-3700" heading="0" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20267" x="93664" y="131388" z="-3594" heading="53557" respawnTime="33sec" /> <!-- Breka Orc -->
-			<npc id="20268" x="92343" y="133190" z="-3651" heading="13318" respawnTime="33sec" /> <!-- Breka Orc Archer -->
-			<npc id="20268" x="92103" y="131999" z="-3649" heading="41413" respawnTime="33sec" /> <!-- Breka Orc Archer -->
 			<npc id="20781" x="68742" y="165652" z="-3560" heading="0" respawnTime="30sec" /> <!-- Delu Lizardman Shaman -->
-			<npc id="20781" x="68943" y="166008" z="-3560" heading="0" respawnTime="30sec" /> <!-- Delu Lizardman Shaman -->
 			<npc id="20781" x="68440" y="165830" z="-3560" heading="0" respawnTime="30sec" /> <!-- Delu Lizardman Shaman -->
 			<npc id="27097" x="75152" y="165688" z="-3684" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Darkness - Quest Monster -->
-			<npc id="27097" x="75655" y="165866" z="-3684" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Darkness - Quest Monster -->
-			<npc id="27097" x="75555" y="166044" z="-3684" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Darkness - Quest Monster -->
 		</group>
 	</spawn>
 </list>

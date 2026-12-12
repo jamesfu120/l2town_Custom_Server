@@ -59,6 +59,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91800" min="1" max="1" chance="100" /> <!-- Queen Ant's Ring Lv. 4 - 15-day -->
 			<item id="91801" min="1" max="1" chance="100" /> <!-- Orfen's Earring Lv. 4 - 15-day -->
@@ -108,6 +109,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90248" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 5 - 3-day -->
 		</capsuled_items>
@@ -123,6 +125,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90227" min="1" max="1" chance="100" /> <!-- Lv. 5 Jade - 3-day -->
 		</capsuled_items>
@@ -138,6 +141,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91758" min="1" max="1" chance="100" /> <!-- Ruby Lv. 5 - 3-day -->
 		</capsuled_items>
@@ -153,6 +157,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91759" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 5 - 3-day -->
 		</capsuled_items>
@@ -168,6 +173,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90901" min="1" max="1" chance="100" /> <!-- Agathion Bracelet - Lv. 1 - 15-day -->
 		</capsuled_items>
@@ -255,6 +261,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91811" min="1" max="1" chance="100" /> <!-- +3 Capricorn Agathion - 3-day -->
 		</capsuled_items>
@@ -270,6 +277,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91812" min="1" max="1" chance="100" /> <!-- +3 Libra Agathion - 3-day -->
 		</capsuled_items>
@@ -285,6 +293,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91813" min="1" max="1" chance="100" /> <!-- +3 Leo Agathion - 3-day -->
 		</capsuled_items>
@@ -300,6 +309,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91814" min="1" max="1" chance="100" /> <!-- +3 Scorpio Agathion - 3-day -->
 		</capsuled_items>
@@ -315,6 +325,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91815" min="1" max="1" chance="100" /> <!-- +3 Aquarius Agathion - 3-day -->
 		</capsuled_items>
@@ -330,6 +341,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91816" min="1" max="1" chance="100" /> <!-- +3 Sagittarius Agathion - 3-day -->
 		</capsuled_items>
@@ -347,6 +359,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49477" min="1" max="1" chance="33.33333" /> <!-- Queen Ant's Ring Lv. 1 - 15-day -->
 			<item id="49493" min="1" max="1" chance="33.33333" /> <!-- Orfen's Earring Lv. 1 - 15-day -->
@@ -513,6 +526,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="54126" level="1" /> <!-- Sayha's Grace Box -->
 			<skill id="54126" level="2" /> <!-- Sayha's Blessing Box -->
@@ -528,6 +542,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="10" max="10" chance="100" /> <!-- Enhanced Sayha's Blessing -->
 		</capsuled_items>
@@ -544,6 +559,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91216" min="1" max="1" chance="4.166667" /> <!-- +16 B-grade Weapon Pack -->
 			<item id="49790" min="1" max="1" chance="4.166667" /> <!-- +16 Enchanted Weapon Supply Box (C-grade) -->
@@ -578,6 +594,7 @@
 		<set name="price" val="100000" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91838" name="My Teleport Scroll" additionalName="Event" type="EtcItem">
 		<!-- This consumable item allows you to magically transport yourself to a specific location. -->
@@ -587,6 +604,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91839" name="Improved Scroll of Escape" additionalName="Event" type="EtcItem">
 		<!-- Magic scroll used to quickly teleport the character to the nearest town. -->
@@ -599,6 +617,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50133" level="1" /> <!-- Advanced Scroll of Escape -->
 		</skills>
@@ -614,6 +633,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50134" level="1" /> <!-- XP Boost Scroll - Event -->
 		</skills>
@@ -629,6 +649,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="62001" level="1" /> <!-- White Assassin Transformation -->
 		</skills>
@@ -642,6 +663,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91843" name="Hero's HP Recovery Potion" additionalName="Event" type="EtcItem">
 		<!-- After instant 500 HP Recovery, CP Recovery with remaining points. -->
@@ -672,6 +694,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91846" name="Home Furnishing Guide II" additionalName="Event" type="EtcItem">
 		<!-- Guidebook that Little Pig has found to buy a house. Wild Orc spread them all over Aden. It's a set with Buying My House Guide 1 and Buying My House Unsupported Fight. Find them all and take them to Little Pig to receive a Pig Coin Bank. -->
@@ -682,6 +705,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91847" name="Struggle for Better Home" additionalName="Event" type="EtcItem">
 		<!-- Guidebook that Little Pig has found to buy a house. Wild Orc spread them all over Aden. It's a set with Buying My House Guide 1 and Buying My House Guide 2. Find them all and take them to Little Pig to receive a Pig Coin Bank. -->
@@ -692,6 +716,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91848" name="Piggy-Bank" additionalName="Event" type="EtcItem">
 		<!-- Little Pig's precious coin bank. Receive an event reward. -->
@@ -706,6 +731,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91838" min="1" max="1" chance="20" /> <!-- My Teleport Scroll - Event -->
 			<item id="91839" min="1" max="1" chance="20" /> <!-- Advanced Scroll of Escape - Event -->
@@ -727,6 +753,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91838" min="2" max="2" chance="12.5" /> <!-- My Teleport Scroll - Event -->
 			<item id="91839" min="2" max="2" chance="12.5" /> <!-- Advanced Scroll of Escape - Event -->
@@ -751,6 +778,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="50" max="50" chance="33.33333" /> <!-- Soulshot Ticket -->
 			<item id="91843" min="10" max="10" chance="33.33333" /> <!-- Hero's HP Potion - 6,000 Day Celebration -->
@@ -770,6 +798,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90907" min="100" max="100" chance="16.66667" /> <!-- Soulshot Ticket -->
 			<item id="91840" min="3" max="3" chance="16.66667" /> <!-- XP Boost Scroll - Event -->
@@ -807,6 +836,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50128" level="1" /> <!-- Ancient Imperial Treasure Chest -->
 		</skills>
@@ -821,6 +851,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50129" level="1" /> <!-- Ancient Imperial Gold Box -->
 		</skills>
@@ -835,6 +866,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="50130" level="1" /> <!-- Ancient Imperial Silver Box -->
 		</skills>
@@ -975,6 +1007,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" chance="100" /> <!-- Dragon's Belt -->
 			<item id="91863" min="10" max="10" chance="100" /> <!-- Enchant Scroll: Dragon's Belt -->
@@ -988,6 +1021,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91866" name="Caliburs (PA Event)" type="Weapon">
 		<!-- Enchant with the PC Cafe Event Excalibur and get the best enchantment! -->
@@ -1058,6 +1092,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91872" min="1" max="1" chance="100" /> <!-- Castle Siege Event Weapon Support Box -->
 			<item id="91873" min="1" max="1" chance="100" /> <!-- Castle Siege Event Armor Support Box -->
@@ -1088,6 +1123,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90317" min="1" max="1" chance="100" /> <!-- Topaz Lv. 5 -->
 			<item id="90322" min="1" max="1" chance="100" /> <!-- Garnet Lv. 5 -->
@@ -1112,6 +1148,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49477" min="1" max="1" chance="100" /> <!-- Queen Ant's Ring Lv. 1 - 15-day -->
 			<item id="49493" min="1" max="1" chance="100" /> <!-- Orfen's Earring Lv. 1 - 15-day -->
@@ -1131,6 +1168,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="234" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Demon's Dagger -->
 			<item id="79" min="1" max="1" minEnchant="8" maxEnchant="8" chance="100" /> <!-- Damascus Sword -->
@@ -1159,6 +1197,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91987" min="1" max="1" chance="100" /> <!-- +8 Blue Wolf Heavy Armor Set - Event -->
 			<item id="91988" min="1" max="1" chance="100" /> <!-- +8 Blue Wolf Light Armor Set - Event -->
@@ -1182,6 +1221,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48048" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Agathion - Virgo -->
 			<item id="48049" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Agathion - Capricorn -->

@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of products to the client.<br>
+ * It is used to populate the product display in the {@code PrimeShop} interface.
  * @author Mobius
  */
 public class ExBrProductList extends ServerPacket

@@ -28,10 +28,20 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet initializes the shortcut data for a {@code Player}.<br>
+ * It sends the list of available {@code Shortcut} objects to the client.<br>
+ * Use this to synchronize the player's shortcuts upon login or state change.
+ */
 public class ShortcutInit extends ServerPacket
 {
 	private Collection<Shortcut> _shortcuts;
 	
+	/**
+	 * Initializes the shortcut data for a specific player.<br>
+	 * This constructor retrieves all shortcuts belonging to the {@code Player}.
+	 * @param player The {@code Player} instance whose shortcuts need to be initialized.
+	 */
 	public ShortcutInit(Player player)
 	{
 		if (player == null)
@@ -79,6 +89,7 @@ public class ShortcutInit extends ServerPacket
 				{
 					buffer.writeInt(sc.getId());
 					buffer.writeInt(1); // C6
+					break;
 				}
 			}
 		}

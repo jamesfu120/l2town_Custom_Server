@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.bypass.npc;
 
@@ -40,7 +44,10 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * @author DS
+ * Handles the bypass logic for linking with an {@code OlympiadManager}.<br>
+ * It manages interactions between players and the olympiad system.<br>
+ * This class ensures that specific NPC actions correctly interface with the {@code Olympiad} mechanics.
+ * @author DS, Mobius
  */
 public class OlympiadManagerLink implements IBypassHandler
 {
@@ -70,6 +77,15 @@ public class OlympiadManagerLink implements IBypassHandler
 		new SkillHolder(4352, 2), // Berserker Spirit Lv2
 	};
 	
+	/**
+	 * Handles specific bypass commands for the Olympiad system.<br>
+	 * Checks if the target is an {@code OlympiadManager} before processing.<br>
+	 * Supports commands like "olympiaddesc", "olympiadnoble", and "olybuff".
+	 * @param command The command string sent by the player.
+	 * @param player The player who executed the command.
+	 * @param target The creature entity being interacted with.
+	 * @return {@code true} if the command was successfully handled, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -383,10 +399,6 @@ public class OlympiadManagerLink implements IBypassHandler
 								player.sendPacket(reply);
 								break;
 							}
-							default:
-							{
-								break;
-							}
 						}
 						break;
 					}
@@ -397,7 +409,7 @@ public class OlympiadManagerLink implements IBypassHandler
 					}
 					case 5: // Hero Certification
 					{
-						if (Hero.getInstance().isUnclaimedHero(player.getObjectId()))
+						if (Hero.getInstance().isUnclaimedHero(player.getObjectId()) && !player.isSubClassActive() && (player.getLevel() > 75))
 						{
 							Hero.getInstance().claimHero(player);
 							reply.setFile(player, Olympiad.OLYMPIAD_HTML_PATH + "hero_receive.htm");
@@ -426,6 +438,11 @@ public class OlympiadManagerLink implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported commands.<br>
+	 * This method returns all valid bypass commands for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

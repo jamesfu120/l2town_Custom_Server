@@ -84,6 +84,11 @@ public class Q10398_ASuspiciousBadge extends Quest
 			}
 			case "33845-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

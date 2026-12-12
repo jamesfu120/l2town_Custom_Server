@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet sends the player's own information within the PvP ranking system.<br>
+ * It is used to display personal statistics and rank details to the client.
  * @author Berezkin Nikolay
  */
 public class ExPvpRankingMyInfo extends ServerPacket
@@ -41,6 +43,11 @@ public class ExPvpRankingMyInfo extends ServerPacket
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
+	/**
+	 * Creates a new {@code ExPvpRankingMyInfo} packet for a specific player.<br>
+	 * This constructor initializes the ranking data from the {@code RankManager}.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExPvpRankingMyInfo(Player player)
 	{
 		_player = player;
@@ -59,9 +66,10 @@ public class ExPvpRankingMyInfo extends ServerPacket
 			{
 				final Integer id = idEntry.getKey();
 				final StatSet ss = idEntry.getValue();
-				if (ss.getInt("charId") == _player.getObjectId())
+				final int objectId = _player.getObjectId();
+				if (ss.getInt("charId") == objectId)
 				{
-					final Optional<Entry<Integer, StatSet>> snapshotValue = _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("charId") == _player.getObjectId()).findFirst();
+					final Optional<Entry<Integer, StatSet>> snapshotValue = _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("charId") == objectId).findFirst();
 					found = true;
 					buffer.writeLong(ss.getInt("points")); // pvp points
 					buffer.writeInt(id); // current rank

@@ -197,9 +197,9 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, MIRIENS_2ND_SIGIL, SYMBOL_OF_JUREK))
 				{
-					takeItems(player, MIRIENS_2ND_SIGIL, 1);
+					takeItems(player, MIRIENS_2ND_SIGIL, -1);
 					giveItems(player, MIRIENS_3RD_SIGIL, 1);
-					takeItems(player, SYMBOL_OF_JUREK, 1);
+					takeItems(player, SYMBOL_OF_JUREK, -1);
 					qs.setCond(19, true);
 					htmltext = event;
 				}
@@ -217,7 +217,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, CRERAS_PAINTING2))
 				{
-					takeItems(player, CRERAS_PAINTING2, 1);
+					takeItems(player, CRERAS_PAINTING2, -1);
 					giveItems(player, CRERAS_PAINTING3, 1);
 					qs.setCond(10, true);
 					htmltext = event;
@@ -234,7 +234,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, CRONOS_LETTER))
 				{
-					takeItems(player, CRONOS_LETTER, 1);
+					takeItems(player, CRONOS_LETTER, -1);
 					giveItems(player, DIETERS_KEY, 1);
 					qs.setCond(21, true);
 					htmltext = event;
@@ -245,7 +245,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, CRETAS_2ND_LETTER))
 				{
-					takeItems(player, CRETAS_2ND_LETTER, 1);
+					takeItems(player, CRETAS_2ND_LETTER, -1);
 					giveItems(player, DIETERS_LETTER, 1);
 					giveItems(player, DIETERS_DIARY, 1);
 					qs.setCond(23, true);
@@ -265,7 +265,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, DIETERS_LETTER))
 				{
-					takeItems(player, DIETERS_LETTER, 1);
+					takeItems(player, DIETERS_LETTER, -1);
 					giveItems(player, RAUTS_LETTER_ENVELOPE, 1);
 					qs.setCond(24, true);
 					htmltext = event;
@@ -276,7 +276,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, RAUTS_LETTER_ENVELOPE))
 				{
-					takeItems(player, RAUTS_LETTER_ENVELOPE, 1);
+					takeItems(player, RAUTS_LETTER_ENVELOPE, -1);
 					giveItems(player, SCRIPTURE_CHAPTER_1, 1);
 					giveItems(player, STRONG_LIGUOR, 1);
 					qs.setCond(25, true);
@@ -289,7 +289,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (hasQuestItems(player, SYLVAINS_LETTER))
 				{
 					giveItems(player, MARIAS_1ST_LETTER, 1);
-					takeItems(player, SYLVAINS_LETTER, 1);
+					takeItems(player, SYLVAINS_LETTER, -1);
 					qs.setCond(3, true);
 					htmltext = event;
 				}
@@ -300,7 +300,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (hasQuestItems(player, CRETAS_1ST_LETTER))
 				{
 					giveItems(player, LUCILLAS_HANDBAG, 1);
-					takeItems(player, CRETAS_1ST_LETTER, 1);
+					takeItems(player, CRETAS_1ST_LETTER, -1);
 					qs.setCond(7, true);
 					htmltext = event;
 				}
@@ -310,7 +310,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, CRERAS_PAINTING3))
 				{
-					takeItems(player, CRERAS_PAINTING3, 1);
+					takeItems(player, CRERAS_PAINTING3, -1);
 					takeItems(player, BROWN_SCROLL_SCRAP, -1);
 					giveItems(player, CRYSTAL_OF_PURITY1, 1);
 					qs.setCond(13, true);
@@ -322,7 +322,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, MARIAS_2ND_LETTER))
 				{
-					takeItems(player, MARIAS_2ND_LETTER, 1);
+					takeItems(player, MARIAS_2ND_LETTER, -1);
 					giveItems(player, CRETAS_1ST_LETTER, 1);
 					qs.setCond(6, true);
 					htmltext = event;
@@ -333,7 +333,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, LUCILLAS_HANDBAG))
 				{
-					takeItems(player, LUCILLAS_HANDBAG, 1);
+					takeItems(player, LUCILLAS_HANDBAG, -1);
 					giveItems(player, CRERAS_PAINTING1, 1);
 					qs.setCond(8, true);
 					htmltext = event;
@@ -344,7 +344,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, DIETERS_KEY))
 				{
-					takeItems(player, DIETERS_KEY, 1);
+					takeItems(player, DIETERS_KEY, -1);
 					giveItems(player, CRETAS_2ND_LETTER, 1);
 					qs.setCond(22, true);
 					htmltext = event;
@@ -363,13 +363,13 @@ public class Q00214_TrialOfTheScholar extends Quest
 			{
 				if (hasQuestItems(player, SCRIPTURE_CHAPTER_1, SCRIPTURE_CHAPTER_2, SCRIPTURE_CHAPTER_3, SCRIPTURE_CHAPTER_4))
 				{
-					takeItems(player, CRONOS_SIGIL, 1);
-					takeItems(player, DIETERS_DIARY, 1);
-					takeItems(player, TRIFFS_RING, 1);
-					takeItems(player, SCRIPTURE_CHAPTER_1, 1);
-					takeItems(player, SCRIPTURE_CHAPTER_2, 1);
-					takeItems(player, SCRIPTURE_CHAPTER_3, 1);
-					takeItems(player, SCRIPTURE_CHAPTER_4, 1);
+					takeItems(player, CRONOS_SIGIL, -1);
+					takeItems(player, DIETERS_DIARY, -1);
+					takeItems(player, TRIFFS_RING, -1);
+					takeItems(player, SCRIPTURE_CHAPTER_1, -1);
+					takeItems(player, SCRIPTURE_CHAPTER_2, -1);
+					takeItems(player, SCRIPTURE_CHAPTER_3, -1);
+					takeItems(player, SCRIPTURE_CHAPTER_4, -1);
 					giveItems(player, SYMBOL_OF_CRONOS, 1);
 					qs.setCond(31, true);
 					htmltext = event;
@@ -381,7 +381,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 				if (hasQuestItems(player, STRONG_LIGUOR))
 				{
 					giveItems(player, TRIFFS_RING, 1);
-					takeItems(player, STRONG_LIGUOR, 1);
+					takeItems(player, STRONG_LIGUOR, -1);
 					qs.setCond(26, true);
 					htmltext = event;
 				}
@@ -397,8 +397,8 @@ public class Q00214_TrialOfTheScholar extends Quest
 			case "30612-07.html":
 			{
 				giveItems(player, SCRIPTURE_CHAPTER_4, 1);
-				takeItems(player, POITANS_NOTES, 1);
-				takeItems(player, CASIANS_LIST, 1);
+				takeItems(player, POITANS_NOTES, -1);
+				takeItems(player, CASIANS_LIST, -1);
 				takeItems(player, GHOULS_SKIN, -1);
 				takeItems(player, MEDUSAS_BLOOD, -1);
 				takeItems(player, FETTERED_SOULS_ICHOR, -1);
@@ -425,7 +425,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					if (hasQuestItems(killer, MIRIENS_2ND_SIGIL, GRAND_MAGISTER_SIGIL, JUREKS_LIST) && (getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) < 5))
 					{
 						giveItems(killer, MONSTER_EYE_DESTROYER_SKIN, 1);
-						if ((getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) == 5) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) >= 5) && (getQuestItemsCount(killer, SHACKLES_SCALP) >= 2))
+						if ((getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) >= 5) && (getQuestItemsCount(killer, SHACKLES_SCALP) >= 2))
 						{
 							qs.setCond(17, true);
 						}
@@ -441,7 +441,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					if (hasQuestItems(killer, TRIFFS_RING, POITANS_NOTES, CASIANS_LIST) && (getQuestItemsCount(killer, MEDUSAS_BLOOD) < 12))
 					{
 						giveItems(killer, MEDUSAS_BLOOD, 1);
-						if (getQuestItemsCount(killer, MEDUSAS_BLOOD) == 12)
+						if (getQuestItemsCount(killer, MEDUSAS_BLOOD) >= 12)
 						{
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						}
@@ -457,7 +457,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					if (hasQuestItems(killer, TRIFFS_RING, POITANS_NOTES, CASIANS_LIST) && (getQuestItemsCount(killer, GHOULS_SKIN) < 10))
 					{
 						giveItems(killer, GHOULS_SKIN, 1);
-						if (getQuestItemsCount(killer, GHOULS_SKIN) == 10)
+						if (getQuestItemsCount(killer, GHOULS_SKIN) >= 10)
 						{
 							qs.setCond(29, true);
 						}
@@ -474,7 +474,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					if (hasQuestItems(killer, MIRIENS_2ND_SIGIL, GRAND_MAGISTER_SIGIL, JUREKS_LIST) && (getQuestItemsCount(killer, SHACKLES_SCALP) < 2))
 					{
 						giveItems(killer, SHACKLES_SCALP, 1);
-						if ((getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) >= 5) && (getQuestItemsCount(killer, SHACKLES_SCALP) == 2))
+						if ((getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) >= 5) && (getQuestItemsCount(killer, SHACKLES_SCALP) >= 2))
 						{
 							qs.setCond(17, true);
 						}
@@ -490,7 +490,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					if (hasQuestItems(killer, MIRIENS_2ND_SIGIL, GRAND_MAGISTER_SIGIL, JUREKS_LIST) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) < 5))
 					{
 						giveItems(killer, SHAMANS_NECKLACE, 1);
-						if ((getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) == 5) && (getQuestItemsCount(killer, SHACKLES_SCALP) >= 2))
+						if ((getQuestItemsCount(killer, MONSTER_EYE_DESTROYER_SKIN) >= 5) && (getQuestItemsCount(killer, SHAMANS_NECKLACE) >= 5) && (getQuestItemsCount(killer, SHACKLES_SCALP) >= 2))
 						{
 							qs.setCond(17, true);
 						}
@@ -547,7 +547,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					if (hasQuestItems(killer, MIRIENS_1ST_SIGIL, HIGH_PRIESTS_SIGIL, CRERAS_PAINTING3) && (getQuestItemsCount(killer, BROWN_SCROLL_SCRAP) < 5))
 					{
 						giveItems(killer, BROWN_SCROLL_SCRAP, 1);
-						if (getQuestItemsCount(killer, BROWN_SCROLL_SCRAP) == 5)
+						if (getQuestItemsCount(killer, BROWN_SCROLL_SCRAP) >= 5)
 						{
 							qs.setCond(12, true);
 						}
@@ -602,9 +602,9 @@ public class Q00214_TrialOfTheScholar extends Quest
 						}
 						else
 						{
-							takeItems(player, MIRIENS_1ST_SIGIL, 1);
+							takeItems(player, MIRIENS_1ST_SIGIL, -1);
 							giveItems(player, MIRIENS_2ND_SIGIL, 1);
-							takeItems(player, SYMBOL_OF_SYLVAIN, 1);
+							takeItems(player, SYMBOL_OF_SYLVAIN, -1);
 							qs.setCond(15, true);
 							htmltext = "30461-06.html";
 						}
@@ -664,8 +664,8 @@ public class Q00214_TrialOfTheScholar extends Quest
 					}
 					else if (hasQuestItems(player, HIGH_PRIESTS_SIGIL, MIRIENS_1ST_SIGIL, CRYSTAL_OF_PURITY1))
 					{
-						takeItems(player, CRYSTAL_OF_PURITY1, 1);
-						takeItems(player, HIGH_PRIESTS_SIGIL, 1);
+						takeItems(player, CRYSTAL_OF_PURITY1, -1);
+						takeItems(player, HIGH_PRIESTS_SIGIL, -1);
 						giveItems(player, SYMBOL_OF_SYLVAIN, 1);
 						qs.setCond(14, true);
 						htmltext = "30070-04.html";
@@ -686,7 +686,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 					{
 						if (hasQuestItems(player, MARIAS_1ST_LETTER))
 						{
-							takeItems(player, MARIAS_1ST_LETTER, 1);
+							takeItems(player, MARIAS_1ST_LETTER, -1);
 							giveItems(player, LUCASS_LETTER, 1);
 							qs.setCond(4, true);
 							htmltext = "30071-01.html";
@@ -732,7 +732,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						else if (hasQuestItems(player, CRYSTAL_OF_PURITY2) && !hasAtLeastOneQuestItem(player, VALKONS_REQUEST, SCRIPTURE_CHAPTER_2))
 						{
 							giveItems(player, SCRIPTURE_CHAPTER_2, 1);
-							takeItems(player, CRYSTAL_OF_PURITY2, 1);
+							takeItems(player, CRYSTAL_OF_PURITY2, -1);
 							htmltext = "30103-06.html";
 						}
 						else if (hasQuestItems(player, SCRIPTURE_CHAPTER_2) && !hasAtLeastOneQuestItem(player, VALKONS_REQUEST, CRYSTAL_OF_PURITY2))
@@ -800,8 +800,8 @@ public class Q00214_TrialOfTheScholar extends Quest
 							}
 							else
 							{
-								takeItems(player, GRAND_MAGISTER_SIGIL, 1);
-								takeItems(player, JUREKS_LIST, 1);
+								takeItems(player, GRAND_MAGISTER_SIGIL, -1);
+								takeItems(player, JUREKS_LIST, -1);
 								takeItems(player, MONSTER_EYE_DESTROYER_SKIN, -1);
 								takeItems(player, SHAMANS_NECKLACE, -1);
 								takeItems(player, SHACKLES_SCALP, -1);
@@ -898,7 +898,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						else if (hasQuestItems(player, LUCASS_LETTER))
 						{
 							giveItems(player, MARIAS_2ND_LETTER, 1);
-							takeItems(player, LUCASS_LETTER, 1);
+							takeItems(player, LUCASS_LETTER, -1);
 							qs.setCond(5, true);
 							htmltext = "30608-04.html";
 						}
@@ -916,7 +916,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						}
 						else if (hasQuestItems(player, CRERAS_PAINTING1))
 						{
-							takeItems(player, CRERAS_PAINTING1, 1);
+							takeItems(player, CRERAS_PAINTING1, -1);
 							giveItems(player, CRERAS_PAINTING2, 1);
 							qs.setCond(9, true);
 							htmltext = "30608-10.html";
@@ -954,7 +954,7 @@ public class Q00214_TrialOfTheScholar extends Quest
 						}
 						else
 						{
-							takeItems(player, VALKONS_REQUEST, 1);
+							takeItems(player, VALKONS_REQUEST, -1);
 							giveItems(player, CRYSTAL_OF_PURITY2, 1);
 							htmltext = "30608-18.html";
 						}

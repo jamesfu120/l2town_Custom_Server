@@ -23,17 +23,30 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for providing resistance against instant kill effects.<br>
+ * It allows a {@code Creature} to survive skills that would otherwise result in immediate death.
  * @author Sdw
  */
 public class InstantKillResist extends AbstractEffect
 {
 	private final Double _amount;
 	
+	/**
+	 * Creates a new {@code InstantKillResist} effect.<br>
+	 * This constructor initializes the resistance amount from a provided set of statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public InstantKillResist(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * Applies the resistance amount to a target creature.<br>
+	 * This method updates the {@code Stat.INSTANT_KILL_RESIST} stat.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

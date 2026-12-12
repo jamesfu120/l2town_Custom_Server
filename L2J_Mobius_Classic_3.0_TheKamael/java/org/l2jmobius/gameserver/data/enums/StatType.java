@@ -20,6 +20,11 @@
  */
 package org.l2jmobius.gameserver.data.enums;
 
+/**
+ * Defines the different types of character statistics available in the game.<br>
+ * This enumeration is used to identify specific attributes like strength or agility.<br>
+ * It helps the system categorize and apply modifiers to player stats.
+ */
 public enum StatType
 {
 	HP,
@@ -28,7 +33,5 @@ public enum StatType
 	SP,
 	GIM // grab item modifier:
 	
-	// GIM: the default function uses only the skilllevel to determine
-	// how many item is grabbed in each step
-	// with this stat changer you can multiple this
+	// GIM: While the default function uses only the skill level to determine how many items are grabbed in each step, this stat changer allows you to multiply that amount.
 }

@@ -23,14 +23,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the target of a skill is a {@code Creature} that has cast a specific {@code Skill}.<br>
+ * This condition validates whether the target player has used a required ability.
  * @author UnAfraid
  */
 public class OpTargetPcSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code OpTargetPcSkillCondition} instance.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpTargetPcSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the skill can be used on the specified target.<br>
+	 * The target must not be {@code null}.<br>
+	 * The target must be a player character.
+	 * @param caster The creature casting the skill.
+	 * @param skill The skill being attempted.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the target is a valid player, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

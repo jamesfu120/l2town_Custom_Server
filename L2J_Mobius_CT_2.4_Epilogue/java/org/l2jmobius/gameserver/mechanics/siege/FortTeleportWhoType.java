@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.siege;
 
+/**
+ * Defines the types of entities that can be affected by fort teleportation.<br>
+ * This enum is used to determine which {@code Player} or {@code NPC} categories are eligible for movement during siege events.
+ */
 public enum FortTeleportWhoType
 {
 	All,

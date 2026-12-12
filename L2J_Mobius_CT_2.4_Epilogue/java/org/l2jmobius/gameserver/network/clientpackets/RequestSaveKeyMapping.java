@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.ConnectionState;
 
 /**
+ * This packet is sent by the client to request saving the current key mapping.<br>
+ * It allows the server to persist the user's input configuration.
  * @author Mobius
  */
 public class RequestSaveKeyMapping extends ClientPacket

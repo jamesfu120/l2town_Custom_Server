@@ -3,8 +3,8 @@
 	<npc id="25001" level="23" type="RaidBoss" name="Greyclaw Kutus" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25002" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25003" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25002" count="3" respawnTime="360" weightPoint="1" /> <!-- Kutus' Escort -->
+				<npc id="25003" count="1" respawnTime="360" weightPoint="1" /> <!-- Kutus' Pawn -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="2" />
@@ -15,8 +15,8 @@
 		<acquire exp="538022" sp="129" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="26617.387652247" hpRegen="43.8368677449012" mp="231.268731268731" mpRegen="1.5" />
-			<attack physical="173.509214696561" magical="12.9655443022007" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="287.5" magical="140.038532895676" evasion="-18" shield="383" shieldRate="20" />
+			<attack physical="173.509214696561" magical="12.9655443022007" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="287.5" magical="140.038532895676" evasion="-11" shield="383" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -36,6 +36,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="19.6489">
+					<item id="348" min="1" max="1" chance="17.5706" /> <!-- Scale Mail -->
+					<item id="377" min="1" max="1" chance="52.6811" /> <!-- Scale Gaiters -->
+					<item id="69" min="1" max="1" chance="9.0867" /> <!-- Bastard Sword -->
+					<item id="125" min="1" max="1" chance="7.7886" /> <!-- Spinebone Sword -->
+					<item id="126" min="1" max="1" chance="6.8151" /> <!-- Artisan's Sword -->
+					<item id="128" min="1" max="1" chance="6.0579" /> <!-- Knight's Sword -->
+				</group>
+				<group chance="11.8878">
+					<item id="6575" min="1" max="1" chance="10" /> <!-- Blessed Scroll: Enchant Weapon (D-grade) -->
+					<item id="6576" min="1" max="1" chance="90" /> <!-- Blessed Scroll: Enchant Armor (D-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="43.5" />
@@ -52,7 +68,7 @@
 		<equipment rhand="7" /> <!-- Apprentice's Rod -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="2762" hpRegen="17.1576881427546" mp="218" mpRegen="1.5" />
-			<attack physical="154.12029514765" magical="25.8557002815554" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="154.12029514765" magical="25.8557002815554" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="138.98541" magical="135.6" evasion="-18" />
 			<speed>
 				<walk ground="50" />
@@ -93,7 +109,7 @@
 		<equipment rhand="123" /> <!-- Saber -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="4123" hpRegen="17.1576881427546" mp="218" mpRegen="1.5" />
-			<attack physical="231.186222377034" magical="58.1778709153521" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="231.186222377034" magical="58.1778709153521" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="138.98541" magical="135.6" evasion="-18" />
 			<speed>
 				<walk ground="50" />

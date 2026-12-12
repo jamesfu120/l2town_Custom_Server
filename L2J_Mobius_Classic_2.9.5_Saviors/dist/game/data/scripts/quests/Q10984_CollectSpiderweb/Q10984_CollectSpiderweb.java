@@ -115,6 +115,11 @@ public class Q10984_CollectSpiderweb extends Quest
 		{
 			case "30150-01.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowAgitInfo;
 
 /**
+ * This packet is sent by the client to request information about all active Agits.<br>
+ * It triggers the server to send a {@code ExShowAgitInfo} response containing the relevant data.
  * @author KenM
  */
 public class RequestAllAgitInfo extends ClientPacket

@@ -23,6 +23,9 @@ import org.l2jmobius.gameserver.managers.ItemAuctionManager;
 import org.l2jmobius.gameserver.network.serverpackets.ExItemAuctionInfoPacket;
 
 /**
+ * This packet is sent by the client to request information about a specific {@code ItemAuction}.<br>
+ * It allows the server to identify which auction instance the player is inquiring about.<br>
+ * The server responds with an {@code ExItemAuctionInfoPacket} containing the requested details.
  * @author Forsaiken
  */
 public class RequestInfoItemAuction extends ClientPacket

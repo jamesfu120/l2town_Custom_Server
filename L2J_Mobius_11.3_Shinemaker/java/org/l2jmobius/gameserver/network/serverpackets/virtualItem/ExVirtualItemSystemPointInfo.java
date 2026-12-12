@@ -21,14 +21,16 @@
 package org.l2jmobius.gameserver.network.serverpackets.virtualItem;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.config.IllusoryEquipmentConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.IllusoryEquipmentManager;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the system points associated with a virtual item.<br>
+ * It is used to synchronize point data between the server and the client for {@code ExVirtualItem} objects.
  * @author CostyKiller
  */
 public class ExVirtualItemSystemPointInfo extends ServerPacket
@@ -38,22 +40,29 @@ public class ExVirtualItemSystemPointInfo extends ServerPacket
 	private final int _illusoryPointsUsed;
 	private final int _illusoryPointsDiff;
 	
+	/**
+	 * Creates a new {@code ExVirtualItemSystemPointInfo} packet.<br>
+	 * This constructor initializes the point difference and fetches current player statistics.
+	 * @param player The {@code Player} object associated with this packet.
+	 * @param illusoryPointsDiff The change in illusory points to be sent to the client.
+	 */
 	public ExVirtualItemSystemPointInfo(Player player, int illusoryPointsDiff)
 	{
 		_player = player;
 		_illusoryPointsDiff = illusoryPointsDiff;
-		_illusoryPointsAcquired = _player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
-		_illusoryPointsUsed = _player.getVariables().getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0);
+		
+		final PlayerVariables variables = _player.getVariables();
+		_illusoryPointsAcquired = variables.getInt(PlayerVariables.ILLUSORY_POINTS_ACQUIRED, 0);
+		_illusoryPointsUsed = variables.getInt(PlayerVariables.ILLUSORY_POINTS_USED, 0);
 	}
 	
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_VIRTUALITEM_SYSTEM_POINT_INFO.writeId(this, buffer);
-		final int cap = IllusoryEquipmentManager.getInstance().getPointCap(_player);
 		buffer.writeInt(_illusoryPointsDiff); // var int nDiffPoint;
-		buffer.writeInt(Math.min(_illusoryPointsAcquired, cap)); // var int nTotalGetVISPoint; Total Illusory Points acquired
+		buffer.writeInt(_illusoryPointsAcquired); // var int nTotalGetVISPoint; Total Illusory Points acquired
 		buffer.writeInt(_illusoryPointsUsed); // var int nTotalUsedVISPoint; Total Illusory Points used
-		buffer.writeInt(cap); // var int nVISMaxPoint; max available points
+		buffer.writeInt(IllusoryEquipmentConfig.ILLUSORY_EQUIPMENT_EVENT_POINTS_LIMIT); // // var int nVISMaxPoint; max available points default 600
 	}
 }

@@ -65,6 +65,11 @@ public class Q00013_ParcelDelivery extends Quest
 		{
 			case "31274-02.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, PACKAGE, 1);
 				break;

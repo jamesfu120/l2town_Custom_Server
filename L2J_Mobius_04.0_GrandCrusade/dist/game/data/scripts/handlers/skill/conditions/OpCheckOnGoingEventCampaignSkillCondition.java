@@ -26,12 +26,30 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if a specific campaign event is currently active.<br>
+ * This condition ensures that a {@code Skill} can only be used during an ongoing event.<br>
+ * It returns {@code true} if the required campaign status is met.
+ */
 public class OpCheckOnGoingEventCampaignSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check for ongoing event campaign skills.<br>
+	 * This constructor initializes the condition using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpCheckOnGoingEventCampaignSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates the requirements for using skills during an ongoing event campaign.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the effect.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

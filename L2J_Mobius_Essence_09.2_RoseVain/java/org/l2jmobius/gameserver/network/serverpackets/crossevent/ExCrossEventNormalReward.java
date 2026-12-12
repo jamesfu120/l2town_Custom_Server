@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle normal rewards for cross-server events.<br>
+ * It contains the necessary data to display and process these specific rewards.
  * @author Smoto
  */
 public class ExCrossEventNormalReward extends ServerPacket
@@ -34,6 +36,14 @@ public class ExCrossEventNormalReward extends ServerPacket
 	private final int _horizontal;
 	private final int _rewardAmount;
 	
+	/**
+	 * Creates a new {@code ExCrossEventNormalReward} packet.<br>
+	 * This packet handles the rewards for a normal cross event.<br>
+	 * It stores the vertical and horizontal positions along with the amount.
+	 * @param vertical The vertical coordinate of the reward.
+	 * @param horizontal The horizontal coordinate of the reward.
+	 * @param rewardAmount The total amount of the reward.
+	 */
 	public ExCrossEventNormalReward(int vertical, int horizontal, int rewardAmount)
 	{
 		_vertical = vertical;

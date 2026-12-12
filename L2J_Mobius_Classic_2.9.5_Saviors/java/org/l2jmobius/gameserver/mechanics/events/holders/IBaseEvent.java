@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.events.holders;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 
 /**
+ * This interface serves as the base contract for all event objects in the mechanics system.<br>
+ * It provides a common structure that allows different types of events to be handled consistently.
  * @author UnAfraid
  */
 public interface IBaseEvent

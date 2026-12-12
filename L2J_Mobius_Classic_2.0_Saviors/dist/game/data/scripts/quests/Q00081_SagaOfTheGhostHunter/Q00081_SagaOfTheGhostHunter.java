@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Ghost Hunter (81)
  * @author QuangNguyen
  */
 public class Q00081_SagaOfTheGhostHunter extends Quest

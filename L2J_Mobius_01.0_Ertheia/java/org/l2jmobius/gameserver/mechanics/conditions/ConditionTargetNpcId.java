@@ -27,21 +27,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionTargetNpcId.
+ * This condition checks if a target is a specific NPC based on its unique ID.<br>
+ * It allows for precise filtering of NPCs in game mechanics.
  */
 public class ConditionTargetNpcId extends Condition
 {
 	private final Set<Integer> _npcIds;
 	
 	/**
-	 * Instantiates a new condition target npc id.
-	 * @param npcIds the npc ids
+	 * Creates a new instance of {@code ConditionTargetNpcId}.<br>
+	 * This condition checks if an entity matches specific NPC IDs.
+	 * @param npcIds A {@code Set} of unique integer IDs for the target NPCs.
 	 */
 	public ConditionTargetNpcId(Set<Integer> npcIds)
 	{
 		_npcIds = npcIds;
 	}
 	
+	/**
+	 * Checks if the target creature matches a specific NPC ID.<br>
+	 * This method verifies if the {@code effected} entity is an NPC or door.<br>
+	 * It then checks if its ID exists within the allowed set.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the target is a valid NPC from the list, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

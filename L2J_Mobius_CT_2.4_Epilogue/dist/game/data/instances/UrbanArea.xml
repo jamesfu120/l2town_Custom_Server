@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instance id="2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
-	<activityTime val="30" />
-	<allowSummon val="false" />
-	<emptyDestroyTime val="180" />
-	<exitPoint x="13725" y="255403" z="-2023" />
+	<time duration="30" empty="3" />
+	<locations>
+		<exit type="FIXED">
+			<location x="13725" y="255403" z="-2023" />
+		</exit>
+	</locations>
 	<spawnlist>
 		<group name="general">
-			<npc id="32343" x="19604" y="250067" z="-2022" heading="16384" respawn="60" /> <!-- Moonlight Tombstone -->
+			<npc id="32343" x="19604" y="250067" z="-2022" heading="16384" respawnTime="60sec" /> <!-- Moonlight Tombstone -->
 			<npc id="32358" x="14127" y="250622" z="-1940" heading="0" /> <!-- Native Prisoner -->
 			<npc id="32358" x="15724" y="252362" z="-2015" heading="0" /> <!-- Native Prisoner -->
 			<npc id="32358" x="19927" y="256340" z="-2090" heading="0" /> <!-- Native Prisoner -->

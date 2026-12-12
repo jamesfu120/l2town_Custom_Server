@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class acts as a data holder for the {@code DelayedPump} effect.<br>
+ * It stores necessary information to manage the delay and execution of the pump mechanic.
  * @author Mobius
  */
 public class DelayedPumpHolder
@@ -33,6 +35,13 @@ public class DelayedPumpHolder
 	private final Creature _effected;
 	private final Skill _skill;
 	
+	/**
+	 * Creates a new instance of {@code DelayedPumpHolder}.<br>
+	 * This constructor initializes the holder with an effect, a target creature, and a skill.
+	 * @param effect The {@code AbstractEffect} to be applied.
+	 * @param effected The {@code Creature} that is receiving the effect.
+	 * @param skill The {@code Skill} associated with this action.
+	 */
 	public DelayedPumpHolder(AbstractEffect effect, Creature effected, Skill skill)
 	{
 		_effect = effect;
@@ -40,16 +49,30 @@ public class DelayedPumpHolder
 		_skill = skill;
 	}
 	
+	/**
+	 * Retrieves the {@code AbstractEffect} associated with this holder.<br>
+	 * This method returns the effect that is being delayed.
+	 * @return the {@code AbstractEffect} instance.
+	 */
 	public AbstractEffect getEffect()
 	{
 		return _effect;
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} that is currently affected by this holder.<br>
+	 * This method returns the target of the effect.
+	 * @return the {@code Creature} being affected
+	 */
 	public Creature getEffected()
 	{
 		return _effected;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this holder.
+	 * @return the {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;

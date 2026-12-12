@@ -28,20 +28,34 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.siege.FortSiege;
 
 /**
+ * Handles the AI behavior for the Greg Sentry NPC within the Orc Fortress.<br>
+ * This script manages how the sentry interacts with players and other entities during a siege.
  * @author Serenitty
  */
 public class GregSentry extends Script
 {
-	
 	private static final int GREG_SENTRY = 22156;
 	private static final int FLAG = 93331;
 	private static final int FLAG_MAX_COUNT = 3;
 	
+	/**
+	 * Private constructor for the {@code GregSentry} class.<br>
+	 * This constructor initializes the script and registers the NPC ID.<br>
+	 * It prevents other classes from creating new instances of this class.
+	 */
 	private GregSentry()
 	{
 		addKillId(GREG_SENTRY);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for dropping a flag and updating the siege progress.<br>
+	 * The action only occurs if the current flag count is below the maximum limit.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates whether the {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -63,6 +77,11 @@ public class GregSentry extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GregSentry} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GregSentry();

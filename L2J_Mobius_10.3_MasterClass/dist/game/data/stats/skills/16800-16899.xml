@@ -26,6 +26,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16803" toLevel="1" name="Dark Fire">
 		<!-- Inflicts severe magical damage on a single target and decreases P. Atk. and M. Atk. by 20%. -->
@@ -103,6 +104,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>20000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16810" toLevel="1" name="Shield Throwing">
 		<!-- Deals great physical damage to nearby enemies stunning them for 5 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -114,6 +116,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>20000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16811" toLevel="1" name="Abyss Fire">
 		<!-- Inflicts magical damage on a single target and decreases M. Def. by 30%. -->
@@ -157,6 +160,7 @@
 		<hitTime>400</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16815" toLevel="1" name="Abyss Blast">
 		<!-- Inflicts magical damage. P./ M. Atk. -30%. -->
@@ -179,6 +183,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>20000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16817" toLevel="1" name="Atelia Cannon">
 		<!-- Deals powerful magic damage to targets within range. P./ M. Atk. -30%. -->
@@ -202,6 +207,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>20000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16819" toLevel="1" name="Dirty Fighting">
 		<!-- Inflicts physical damage on a single target. -->
@@ -270,6 +276,7 @@
 		<hitTime>830</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16826" toLevel="1" name="Evasive Counterstrike">
 		<!-- Evades physical skill attacks and reflects part of the damage received for 10 sec. -->
@@ -302,6 +309,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>3000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16829" toLevel="1" name="Will of Survival">
 		<!-- P./ M. Def. +30% and P./ M. Atk. +20%. -->
@@ -348,6 +356,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16834" toLevel="1" name="Winged Spear">
 		<!-- For 60 sec., P. Atk. +30%. Additionally, basic attack range +80, there is a 10% chance to shock the target after an attack. -->
@@ -391,6 +400,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>120000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16838" toLevel="1" name="Final Elemental Storm">
 		<!-- Inflicts M. Atk. added with attribute damage on the enemies in the specified range. -->
@@ -413,6 +423,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>10000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16840" toLevel="1" name="Shield Wave">
 		<!-- Attacks nearby enemies stunning them for 9 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -424,6 +435,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>60000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16841" toLevel="1" name="Supreme Defense">
 		<!-- For 30 sec., P. Def. +4000, M. Def. +4000. Skills that deal more than 300 damage, deal only 300 damage, 40% of the damage is reflected back to the enemy. Buff Cancel Resistance +80%. -->
@@ -456,7 +468,7 @@
 		<magicLevel>107</magicLevel>
 		<mpConsume>165</mpConsume>
 		<reuseDelay>30000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -489,7 +501,7 @@
 			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
 			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1020">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
-		<abnormalType>NONE</abnormalType>
+		<abnormalType>GRAVITY_SPACE</abnormalType>
 		<abnormalVisualEffect>SPACEREF</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
@@ -539,6 +551,7 @@
 		<hitTime>1690</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16846" toLevel="1" name="Infinity Strike">
 		<!-- Ignores 30% of the target's Defense and deals severe blow. -->
@@ -612,6 +625,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>30000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16853" toLevel="1" name="Brilliant Heal">
 		<!-- Heals 30% of HP of the allies within your range. -->
@@ -632,6 +646,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>10000</reuseDelay>
+		<trait>STUPOR</trait>
 	</skill>
 	<skill id="16855" toLevel="1" name="Celestial Protection">
 		<!-- Makes the allies near you invincible for 10 sec. -->
@@ -651,6 +666,7 @@
 		<effectPoint>-183</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16857" toLevel="1" name="Hammer Splash">
 		<!-- Stuns nearby enemies for a while. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -660,6 +676,7 @@
 		<effectPoint>-1378</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16858" toLevel="1" name="Aggression Aura">
 		<!-- Bluffs nearby enemies to attack you. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -669,6 +686,7 @@
 		<effectPoint>-10330</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16859" toLevel="1" name="Hammer Earthquake">
 		<!-- Attacks nearby enemies knocking them down. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -678,6 +696,7 @@
 		<effectPoint>-700</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16860" toLevel="1" name="Encouragement">
 		<!-- Encourages the subordinates near you to boost their attack. -->
@@ -705,6 +724,7 @@
 		<effectPoint>-1378</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16863" toLevel="1" name="Hatable Shout">
 		<!-- Bluffs nearby enemies to attack you. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -714,6 +734,7 @@
 		<effectPoint>-10330</effectPoint>
 		<hitTime>500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16864" toLevel="1" name="Holy Fire Shot">
 		<!-- Throws fire blaze to burn down the enemy. Holy attribute. -->
@@ -785,7 +806,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<magicLevel>104</magicLevel>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>100000</power>
@@ -818,7 +839,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>104</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>100000</power>
@@ -854,7 +875,7 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>104</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>100000</power>
@@ -937,6 +958,7 @@
 		<effectPoint>-669</effectPoint>
 		<hitTime>400</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16878" toLevel="1" name="Execution">
 		<!-- Attacks a target to attack the enemy with Half-kill at a low probability. -->
@@ -956,6 +978,7 @@
 		<effectPoint>-111</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16880" toLevel="1" name="Decapitation">
 		<!-- Deals great damage inflicting Bleed. Inflicted status: Infection (Bleed, Poison). -->
@@ -966,6 +989,7 @@
 		<effectPoint>-111</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16881" toLevel="1" name="Power Strike">
 		<!-- Takes away the enemy's target while attacking. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -976,6 +1000,7 @@
 		<effectPoint>-183</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="16882" toLevel="1" name="Testudo">
 		<!-- Casts a buff on you to drastically increase your defense by taking a shield-collecting stance. -->
@@ -1075,6 +1100,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>4</isMagic>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="16893" toLevel="31" name="Messiah's Castle Elite Monster">
 		<!-- Level 1: The Samson and Hanson brothers were low-rank members of the Embryo with duties to watch the Altar of Shillien. When Maliss and Isadora in the altar were about to be killed by the heroes who came to stop the Embryo's plan, they saved them, which promoted them to the position of Guard Captain of Messiah Castle. -->
@@ -1123,6 +1149,7 @@
 		<operateType>A1</operateType>
 		<effectPoint>-700</effectPoint>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="16896" toLevel="1" name="Defense Cannon">
 		<!-- Inflicts severe physical damage on the target in the specified range. -->

@@ -753,17 +753,17 @@
 					<item id="12343" min="1" max="1" chance="6.144" /> <!-- Common Item - Ring of Black Ore -->
 					<item id="4053" min="1" max="1" chance="37.9229" /> <!-- Ring of Black Ore Gemstone -->
 				</group>
-				<group chance="5.40310001373291">
-					<item id="1875" min="1" max="1" chance="10.8559" /> <!-- Stone of Purity -->
-					<item id="1879" min="1" max="1" chance="27.1398" /> <!-- Cokes -->
-					<item id="1885" min="1" max="1" chance="13.5699" /> <!-- High-Grade Suede -->
-					<item id="5550" min="1" max="1" chance="2.1712" /> <!-- Durable Metal Plate -->
-					<item id="5549" min="1" max="1" chance="16.2839" /> <!-- Metallic Thread -->
-					<item id="5466" min="1" max="1" chance="0.0603" /> <!-- Recipe: Sword of Miracles(60%) -->
-					<item id="8729" min="1" max="1" chance="2.1712" /> <!-- Life Stone - Level 64 -->
-					<item id="8739" min="1" max="1" chance="0.5428" /> <!-- Mid-Grade Life Stone - Level 64 -->
-					<item id="8749" min="1" max="1" chance="0.0543" /> <!-- High-Grade Life Stone - Level 64 -->
-					<item id="8759" min="1" max="1" chance="0.0109" /> <!-- Top-Grade Life Stone - Level 64 -->
+				<group chance="3.9367001056671143">
+					<item id="1875" min="1" max="1" chance="14.8996000289917" /> <!-- Stone of Purity -->
+					<item id="1879" min="1" max="1" chance="37.24909973144531" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="18.62459945678711" /> <!-- High-Grade Suede -->
+					<item id="5550" min="1" max="1" chance="2.9800000190734863" /> <!-- Durable Metal Plate -->
+					<item id="5549" min="1" max="1" chance="22.34950065612793" /> <!-- Metallic Thread -->
+					<item id="5466" min="1" max="1" chance="0.0828000009059906" /> <!-- Recipe: Sword of Miracles(60%) -->
+					<item id="8729" min="1" max="1" chance="2.9800000190734863" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="0.7450000047683716" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.07450000196695328" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.014999999664723873" /> <!-- Top-Grade Life Stone - Level 64 -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -1583,18 +1583,18 @@
 					<item id="11951" min="1" max="1" chance="7.4858" /> <!-- Common Item - Bloody Orchid -->
 					<item id="5536" min="1" max="1" chance="92.5142" /> <!-- Bloody Orchid Head -->
 				</group>
-				<group chance="42.27479934692383">
-					<item id="1873" min="1" max="1" chance="9.23" /> <!-- Silver Nugget -->
-					<item id="1868" min="1" max="1" chance="46.1498" /> <!-- Thread -->
-					<item id="1876" min="1" max="1" chance="4.615" /> <!-- Mithril Ore -->
-					<item id="1895" min="1" max="1" chance="6.5928" /> <!-- Metallic Fiber -->
-					<item id="4042" min="1" max="1" chance="0.3846" /> <!-- Enria -->
-					<item id="5277" min="1" max="1" chance="0.0103" /> <!-- Recipe: Greater Spiritshot (S) Compressed Package(100%) -->
-					<item id="8730" min="1" max="1" chance="0.2564" /> <!-- Life Stone - Level 67 -->
-					<item id="8740" min="1" max="1" chance="0.0641" /> <!-- Mid-Grade Life Stone - Level 67 -->
-					<item id="8750" min="1" max="1" chance="0.0064" /> <!-- High-Grade Life Stone - Level 67 -->
-					<item id="8760" min="1" max="1" chance="0.0013" /> <!-- Top-Grade Life Stone - Level 67 -->
-					<item id="1344" min="10" max="30" chance="28.8435" /> <!-- Mithril Arrow -->
+				<group chance="40.64899826049805">
+					<item id="1873" min="1" max="1" chance="9.599200248718262" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="1" chance="47.995601654052734" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="4.799600124359131" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="6.856500148773193" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="0.4000000059604645" /> <!-- Enria -->
+					<item id="5277" min="1" max="1" chance="0.010700000450015068" /> <!-- Recipe: Greater Spiritshot (S) Compressed Package(100%) -->
+					<item id="8730" min="1" max="1" chance="0.26669999957084656" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="0.06669999659061432" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="0.0066999997943639755" /> <!-- High-Grade Life Stone - Level 67 -->
+					<item id="8760" min="1" max="1" chance="0.00139999995008111" /> <!-- Top-Grade Life Stone - Level 67 -->
+					<item id="1344" min="10" max="30" chance="29.997100830078125" /> <!-- Mithril Arrow -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -2549,18 +2549,18 @@
 					<item id="2379" min="1" max="1" chance="0.216" /> <!-- Avadon Gaiters -->
 					<item id="4065" min="1" max="1" chance="30.1442" /> <!-- Avadon Gaiters Material -->
 				</group>
-				<group chance="48.19430160522461">
-					<item id="1864" min="1" max="3" chance="15.702" /> <!-- Stem -->
-					<item id="1865" min="1" max="1" chance="15.702" /> <!-- Varnish -->
-					<item id="1866" min="1" max="1" chance="10.468" /> <!-- Suede -->
-					<item id="1873" min="1" max="1" chance="6.2808" /> <!-- Silver Nugget -->
-					<item id="1868" min="1" max="1" chance="31.404" /> <!-- Thread -->
-					<item id="4160" min="1" max="1" chance="0.0445" /> <!-- Recipe: Leather Armor of Doom (100%) -->
-					<item id="8728" min="1" max="1" chance="0.2617" /> <!-- Life Stone - Level 61 -->
-					<item id="8738" min="1" max="1" chance="0.0654" /> <!-- Mid-Grade Life Stone - Level 61 -->
-					<item id="8748" min="1" max="1" chance="0.0065" /> <!-- High-Grade Life Stone - Level 61 -->
+				<group chance="46.933101654052734">
+					<item id="1864" min="1" max="3" chance="16.124000549316406" /> <!-- Stem -->
+					<item id="1865" min="1" max="1" chance="16.124000549316406" /> <!-- Varnish -->
+					<item id="1866" min="1" max="1" chance="10.749300003051758" /> <!-- Suede -->
+					<item id="1873" min="1" max="1" chance="6.4496002197265625" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="1" chance="32.24789810180664" /> <!-- Thread -->
+					<item id="4160" min="1" max="1" chance="0.04569999873638153" /> <!-- Recipe: Leather Armor of Doom (100%) -->
+					<item id="8728" min="1" max="1" chance="0.2687000036239624" /> <!-- Life Stone - Level 61 -->
+					<item id="8738" min="1" max="1" chance="0.06719999760389328" /> <!-- Mid-Grade Life Stone - Level 61 -->
+					<item id="8748" min="1" max="1" chance="0.0066999997943639755" /> <!-- High-Grade Life Stone - Level 61 -->
 					<item id="8758" min="1" max="1" chance="0.0013" /> <!-- Top-Grade Life Stone - Level 61 -->
-					<item id="1832" min="1" max="1" chance="17.4468" /> <!-- Greater Antidote -->
+					<item id="1832" min="1" max="1" chance="17.915700912475586" /> <!-- Greater Antidote -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -3424,17 +3424,17 @@
 					<item id="11933" min="1" max="1" chance="6.955" /> <!-- Common Item - Bellion Cestus -->
 					<item id="4120" min="1" max="1" chance="93.045" /> <!-- Bellion Cestus Edge -->
 				</group>
-				<group chance="12.021699905395508">
-					<item id="1874" min="1" max="1" chance="4.8172" /> <!-- Oriharukon Ore -->
-					<item id="1878" min="1" max="1" chance="28.9031" /> <!-- Braided Hemp -->
-					<item id="1884" min="1" max="1" chance="44.4664" /> <!-- Cord -->
-					<item id="1889" min="1" max="1" chance="4.8172" /> <!-- Compound Braid -->
-					<item id="5220" min="1" max="1" chance="2.8903" /> <!-- Metal Hardener -->
-					<item id="6333" min="1" max="1" chance="0.8296" /> <!-- Recipe: Sealed Phoenix Ring(70%) -->
-					<item id="8729" min="1" max="1" chance="0.9634" /> <!-- Life Stone - Level 64 -->
-					<item id="8739" min="1" max="1" chance="0.2409" /> <!-- Mid-Grade Life Stone - Level 64 -->
-					<item id="8749" min="1" max="1" chance="0.0241" /> <!-- High-Grade Life Stone - Level 64 -->
-					<item id="8759" min="1" max="1" chance="0.0048" /> <!-- Top-Grade Life Stone - Level 64 -->
+				<group chance="10.57390022277832">
+					<item id="1874" min="1" max="1" chance="5.476799964904785" /> <!-- Oriharukon Ore -->
+					<item id="1878" min="1" max="1" chance="32.86050033569336" /> <!-- Braided Hemp -->
+					<item id="1884" min="1" max="1" chance="50.5546989440918" /> <!-- Cord -->
+					<item id="1889" min="1" max="1" chance="5.476799964904785" /> <!-- Compound Braid -->
+					<item id="5220" min="1" max="1" chance="3.2860000133514404" /> <!-- Metal Hardener -->
+					<item id="6333" min="1" max="1" chance="0.9431999921798706" /> <!-- Recipe: Sealed Phoenix Ring(70%) -->
+					<item id="8729" min="1" max="1" chance="1.0952999591827393" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="0.27390000224113464" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.027400000020861626" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.005499999970197678" /> <!-- Top-Grade Life Stone - Level 64 -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -4172,16 +4172,16 @@
 					<item id="11939" min="1" max="1" chance="6.9442" /> <!-- Common Item - Demon's Dagger -->
 					<item id="4119" min="1" max="1" chance="93.0558" /> <!-- Demon's Dagger Edge -->
 				</group>
-				<group chance="3.245300054550171">
-					<item id="1894" min="1" max="1" chance="11.7228" /> <!-- Crafted Leather -->
-					<item id="4039" min="1" max="1" chance="11.1367" /> <!-- Mold Glue -->
-					<item id="4041" min="1" max="1" chance="2.9052" /> <!-- Mold Hardener -->
-					<item id="4044" min="1" max="1" chance="11.1367" /> <!-- Thons -->
-					<item id="6337" min="1" max="1" chance="1.7133" /> <!-- Recipe: Sealed Majestic Earring(70%) -->
-					<item id="8729" min="1" max="1" chance="4.4547" /> <!-- Life Stone - Level 64 -->
-					<item id="8739" min="1" max="1" chance="1.1137" /> <!-- Mid-Grade Life Stone - Level 64 -->
-					<item id="8749" min="1" max="1" chance="0.1114" /> <!-- High-Grade Life Stone - Level 64 -->
-					<item id="8759" min="1" max="1" chance="0.0222" /> <!-- Top-Grade Life Stone - Level 64 -->
+				<group chance="1.4381999969482422">
+					<item id="1894" min="1" max="1" chance="26.452299118041992" /> <!-- Crafted Leather -->
+					<item id="4039" min="1" max="1" chance="25.12980079650879" /> <!-- Mold Glue -->
+					<item id="4041" min="1" max="1" chance="6.555500030517578" /> <!-- Mold Hardener -->
+					<item id="4044" min="1" max="1" chance="25.12980079650879" /> <!-- Thons -->
+					<item id="6337" min="1" max="1" chance="3.865999937057495" /> <!-- Recipe: Sealed Majestic Earring(70%) -->
+					<item id="8729" min="1" max="1" chance="10.052000045776367" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="2.513000011444092" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.2513999938964844" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.05009999871253967" /> <!-- Top-Grade Life Stone - Level 64 -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -5473,19 +5473,19 @@
 					<item id="11933" min="1" max="1" chance="6.955" /> <!-- Common Item - Bellion Cestus -->
 					<item id="4120" min="1" max="1" chance="93.045" /> <!-- Bellion Cestus Edge -->
 				</group>
-				<group chance="25.374500274658203">
-					<item id="1868" min="1" max="1" chance="47.4325" /> <!-- Thread -->
-					<item id="1873" min="1" max="1" chance="9.4865" /> <!-- Silver Nugget -->
-					<item id="5549" min="1" max="1" chance="2.3716" /> <!-- Metallic Thread -->
-					<item id="1889" min="1" max="1" chance="1.5811" /> <!-- Compound Braid -->
-					<item id="4044" min="1" max="1" chance="0.7905" /> <!-- Thons -->
-					<item id="5281" min="1" max="1" chance="0.0316" /> <!-- Recipe: Greater Blessed Spiritshot (A) Compressed Package(100%) -->
-					<item id="5346" min="1" max="1" chance="0.0683" /> <!-- Recipe: Sealed Tallum Tunic(60%) -->
-					<item id="8729" min="1" max="1" chance="0.3162" /> <!-- Life Stone - Level 64 -->
-					<item id="8739" min="1" max="1" chance="0.0791" /> <!-- Mid-Grade Life Stone - Level 64 -->
-					<item id="8749" min="1" max="1" chance="0.0079" /> <!-- High-Grade Life Stone - Level 64 -->
-					<item id="8759" min="1" max="1" chance="0.0016" /> <!-- Top-Grade Life Stone - Level 64 -->
-					<item id="1343" min="10" max="30" chance="33.8804" /> <!-- Silver Arrow -->
+				<group chance="24.37150001525879">
+					<item id="1868" min="1" max="1" chance="49.384498596191406" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="9.876899719238281" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="2.4691998958587646" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="1.6461999416351318" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="0.8230000138282776" /> <!-- Thons -->
+					<item id="5281" min="1" max="1" chance="0.03290000185370445" /> <!-- Recipe: Greater Blessed Spiritshot (A) Compressed Package(100%) -->
+					<item id="5346" min="1" max="1" chance="0.07109999656677246" /> <!-- Recipe: Sealed Tallum Tunic(60%) -->
+					<item id="8729" min="1" max="1" chance="0.32919999957084656" /> <!-- Life Stone - Level 64 -->
+					<item id="8739" min="1" max="1" chance="0.08240000158548355" /> <!-- Mid-Grade Life Stone - Level 64 -->
+					<item id="8749" min="1" max="1" chance="0.008200000040233135" /> <!-- High-Grade Life Stone - Level 64 -->
+					<item id="8759" min="1" max="1" chance="0.0017000000225380063" /> <!-- Top-Grade Life Stone - Level 64 -->
+					<item id="1343" min="10" max="30" chance="35.27470016479492" /> <!-- Silver Arrow -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
@@ -7097,18 +7097,18 @@
 					<item id="12193" min="1" max="1" chance="4.3191" /> <!-- Common Item - Blue Wolf Gaiters -->
 					<item id="4080" min="1" max="1" chance="41.7117" /> <!-- Blue Wolf Gaiters Material -->
 				</group>
-				<group chance="31.78059959411621">
-					<item id="1865" min="1" max="1" chance="25.8855" /> <!-- Varnish -->
-					<item id="1870" min="1" max="1" chance="25.8855" /> <!-- Coal -->
-					<item id="1879" min="1" max="1" chance="4.3143" /> <!-- Cokes -->
-					<item id="1875" min="1" max="1" chance="1.7257" /> <!-- Stone of Purity -->
-					<item id="4040" min="1" max="1" chance="0.5177" /> <!-- Mold Lubricant -->
-					<item id="5456" min="1" max="1" chance="0.0096" /> <!-- Recipe: Tallum Glaive(60%) -->
-					<item id="8730" min="1" max="1" chance="0.2876" /> <!-- Life Stone - Level 67 -->
-					<item id="8740" min="1" max="1" chance="0.0719" /> <!-- Mid-Grade Life Stone - Level 67 -->
-					<item id="8750" min="1" max="1" chance="0.0072" /> <!-- High-Grade Life Stone - Level 67 -->
-					<item id="8760" min="1" max="1" chance="0.0014" /> <!-- Top-Grade Life Stone - Level 67 -->
-					<item id="1343" min="10" max="30" chance="36.9793" /> <!-- Silver Arrow -->
+				<group chance="30.409500122070312">
+					<item id="1865" min="1" max="1" chance="27.052600860595703" /> <!-- Varnish -->
+					<item id="1870" min="1" max="1" chance="27.052600860595703" /> <!-- Coal -->
+					<item id="1879" min="1" max="1" chance="4.508800029754639" /> <!-- Cokes -->
+					<item id="1875" min="1" max="1" chance="1.8035000562667847" /> <!-- Stone of Purity -->
+					<item id="4040" min="1" max="1" chance="0.5410000085830688" /> <!-- Mold Lubricant -->
+					<item id="5456" min="1" max="1" chance="0.009999999776482582" /> <!-- Recipe: Tallum Glaive(60%) -->
+					<item id="8730" min="1" max="1" chance="0.30059999227523804" /> <!-- Life Stone - Level 67 -->
+					<item id="8740" min="1" max="1" chance="0.07509999722242355" /> <!-- Mid-Grade Life Stone - Level 67 -->
+					<item id="8750" min="1" max="1" chance="0.007499999832361937" /> <!-- High-Grade Life Stone - Level 67 -->
+					<item id="8760" min="1" max="1" chance="0.001500000013038516" /> <!-- Top-Grade Life Stone - Level 67 -->
+					<item id="1343" min="10" max="30" chance="38.64659881591797" /> <!-- Silver Arrow -->
 				</group>
 				<group chance="42.0">
 					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->

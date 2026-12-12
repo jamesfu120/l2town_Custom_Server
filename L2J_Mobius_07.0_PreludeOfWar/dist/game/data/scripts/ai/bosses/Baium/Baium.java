@@ -49,7 +49,9 @@ import org.l2jmobius.gameserver.util.MathUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Baium AI.
+ * This class implements the grand boss AI for {@code Baium} during the tower rooftop encounter.<br>
+ * It manages the entire lifecycle including cinematic sequences, combat logic, and minion spawning.<br>
+ * The controller handles state restoration from {@code GrandBossManager}, arena teleportation, and zone cleanup.
  * @author St3eT, Edoo
  */
 public class Baium extends Script
@@ -105,6 +107,11 @@ public class Baium extends Script
 	private static long _lastAttack = 0;
 	private static Player _standbyPlayer = null;
 	
+	/**
+	 * Private constructor for the {@code Baium} class.<br>
+	 * This constructor initializes the boss logic and handles state transitions.<br>
+	 * It sets up NPC IDs, spawn locations, and restores boss stats from memory.
+	 */
 	private Baium()
 	{
 		addFirstTalkId(DIMENSION_VORTEX_1);
@@ -145,10 +152,10 @@ public class Baium extends Script
 				for (Location loc : ARCHANGEL_LOC)
 				{
 					final Npc archangel = addSpawn(ARCHANGEL, loc, false, 0, true);
-					startQuestTimer("SELECT_TARGET", 5000, archangel, null);
+					startScriptTimer("SELECT_TARGET", 5000, archangel);
 				}
 				
-				startQuestTimer("CHECK_ATTACK", 60000, _baium, null);
+				startScriptTimer("CHECK_ATTACK", 60000, _baium);
 				break;
 			}
 			case DEAD:
@@ -156,7 +163,7 @@ public class Baium extends Script
 				final long remain = info.getLong("respawn_time") - System.currentTimeMillis();
 				if (remain > 0)
 				{
-					startQuestTimer("CLEAR_STATUS", remain, null, null);
+					startScriptTimer("CLEAR_STATUS", remain);
 				}
 				else
 				{
@@ -167,6 +174,14 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * Handles various game events related to the Baium boss logic.<br>
+	 * This method processes actions like player entry, cinematic sequences, and minion management.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return A {@code String} representing the HTML response or the event name.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -210,13 +225,95 @@ public class Baium extends Script
 					_baium.setRandomWalking(false);
 					addBoss(_baium);
 					_lastAttack = System.currentTimeMillis();
-					startQuestTimer("WAKEUP_ACTION", 50, _baium, null);
-					startQuestTimer("MANAGE_EARTHQUAKE", 2000, _baium, player);
-					startQuestTimer("CHECK_ATTACK", 60000, _baium, null);
+					startScriptTimer("WAKEUP_ACTION", 50, _baium);
+					startScriptTimer("MANAGE_EARTHQUAKE", 2000, _baium, player);
+					startScriptTimer("CHECK_ATTACK", 60000, _baium);
 					npc.deleteMe();
 				}
 				break;
 			}
+			case "CLEAR_STATUS":
+			{
+				clearStatus();
+				break;
+			}
+			case "CLEAR_ZONE":
+			{
+				clearZone();
+				break;
+			}
+			case "RESPAWN_BAIUM":
+			{
+				if (getStatus() == DEAD)
+				{
+					setRespawn(0);
+					cancelScriptTimer("CLEAR_STATUS");
+					notifyEvent("CLEAR_STATUS", null, null);
+				}
+				else
+				{
+					player.sendMessage(getClass().getSimpleName() + ": You cannot respawn Baium while Baium is alive!");
+				}
+				break;
+			}
+			case "ABORT_FIGHT":
+			{
+				if (getStatus() == IN_FIGHT)
+				{
+					_baium = null;
+					notifyEvent("CLEAR_ZONE", null, null);
+					notifyEvent("CLEAR_STATUS", null, null);
+					player.sendMessage(getClass().getSimpleName() + ": Aborting fight!");
+				}
+				else
+				{
+					player.sendMessage(getClass().getSimpleName() + ": You cannot abort attack right now!");
+				}
+				
+				cancelScriptTimers("CHECK_ATTACK");
+				cancelScriptTimers("SELECT_TARGET");
+				break;
+			}
+			case "DESPAWN_MINIONS":
+			{
+				if (getStatus() == IN_FIGHT)
+				{
+					for (Creature creature : ZONE.getCharactersInside())
+					{
+						if ((creature != null) && creature.isNpc() && (creature.getId() == ARCHANGEL))
+						{
+							creature.deleteMe();
+						}
+					}
+					
+					if (player != null)
+					{
+						player.sendMessage(getClass().getSimpleName() + ": All archangels has been deleted!");
+					}
+				}
+				else if (player != null)
+				{
+					player.sendMessage(getClass().getSimpleName() + ": You cannot despawn archangels right now!");
+				}
+				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Baium boss logic.<br>
+	 * This method processes cinematic sequences, archangel spawning, target selection and skill management.
+	 * @param event The name of the timer event to be processed.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "WAKEUP_ACTION":
 			{
 				if (npc != null)
@@ -231,7 +328,7 @@ public class Baium extends Script
 				{
 					ZONE.broadcastPacket(new Earthquake(npc.getX(), npc.getY(), npc.getZ(), 40, 10));
 					ZONE.broadcastPacket(new PlaySound("BS02_A"));
-					startQuestTimer("SOCIAL_ACTION", 8000, npc, player);
+					startScriptTimer("SOCIAL_ACTION", 8000, npc, player);
 				}
 				break;
 			}
@@ -240,7 +337,7 @@ public class Baium extends Script
 				if (npc != null)
 				{
 					ZONE.broadcastPacket(new SocialAction(npc.getObjectId(), 3));
-					startQuestTimer("PLAYER_PORT", 6000, npc, player);
+					startScriptTimer("PLAYER_PORT", 6000, npc, player);
 				}
 				break;
 			}
@@ -251,12 +348,12 @@ public class Baium extends Script
 					if ((player != null) && player.isInsideRadius3D(npc, 16000))
 					{
 						player.teleToLocation(BAIUM_GIFT_LOC);
-						startQuestTimer("PLAYER_KILL", 3000, npc, player);
+						startScriptTimer("PLAYER_KILL", 3000, npc, player);
 					}
 					else if ((_standbyPlayer != null) && _standbyPlayer.isInsideRadius3D(npc, 16000))
 					{
 						_standbyPlayer.teleToLocation(BAIUM_GIFT_LOC);
-						startQuestTimer("PLAYER_KILL", 3000, npc, _standbyPlayer);
+						startScriptTimer("PLAYER_KILL", 3000, npc, _standbyPlayer);
 					}
 				}
 				break;
@@ -280,7 +377,7 @@ public class Baium extends Script
 					}
 				}
 				
-				startQuestTimer("SPAWN_ARCHANGEL", 8000, npc, null);
+				startScriptTimer("SPAWN_ARCHANGEL", 8000, npc);
 				break;
 			}
 			case "SPAWN_ARCHANGEL":
@@ -291,7 +388,7 @@ public class Baium extends Script
 				for (Location loc : ARCHANGEL_LOC)
 				{
 					final Npc archangel = addSpawn(ARCHANGEL, loc, false, 0, true);
-					startQuestTimer("SELECT_TARGET", 5000, archangel, null);
+					startScriptTimer("SELECT_TARGET", 5000, archangel);
 				}
 				
 				if ((player != null) && !player.isDead())
@@ -365,7 +462,7 @@ public class Baium extends Script
 						}
 					}
 					
-					startQuestTimer("SELECT_TARGET", 5000, npc, null);
+					startScriptTimer("SELECT_TARGET", 5000, npc);
 				}
 				break;
 			}
@@ -385,87 +482,18 @@ public class Baium extends Script
 						npc.doCast(HEAL_OF_BAIUM.getSkill());
 					}
 					
-					startQuestTimer("CHECK_ATTACK", 60000, npc, null);
+					startScriptTimer("CHECK_ATTACK", 60000, npc);
 				}
 				break;
 			}
 			case "CLEAR_STATUS":
 			{
-				setStatus(ALIVE);
-				addSpawn(BAIUM_STONE, LOCATION_BAIUM_SPAWN, false, 0);
+				clearStatus();
 				break;
 			}
 			case "CLEAR_ZONE":
 			{
-				for (Creature creature : ZONE.getCharactersInside())
-				{
-					if (creature != null)
-					{
-						if (creature.isNpc())
-						{
-							creature.deleteMe();
-						}
-						else if (creature.isPlayer())
-						{
-							notifyEvent("teleportOut", null, creature.asPlayer());
-						}
-					}
-				}
-				break;
-			}
-			case "RESPAWN_BAIUM":
-			{
-				if (getStatus() == DEAD)
-				{
-					setRespawn(0);
-					cancelQuestTimer("CLEAR_STATUS", null, null);
-					notifyEvent("CLEAR_STATUS", null, null);
-				}
-				else
-				{
-					player.sendMessage(getClass().getSimpleName() + ": You cannot respawn Baium while Baium is alive!");
-				}
-				break;
-			}
-			case "ABORT_FIGHT":
-			{
-				if (getStatus() == IN_FIGHT)
-				{
-					_baium = null;
-					notifyEvent("CLEAR_ZONE", null, null);
-					notifyEvent("CLEAR_STATUS", null, null);
-					player.sendMessage(getClass().getSimpleName() + ": Aborting fight!");
-				}
-				else
-				{
-					player.sendMessage(getClass().getSimpleName() + ": You cannot abort attack right now!");
-				}
-				
-				cancelQuestTimers("CHECK_ATTACK");
-				cancelQuestTimers("SELECT_TARGET");
-				break;
-			}
-			case "DESPAWN_MINIONS":
-			{
-				if (getStatus() == IN_FIGHT)
-				{
-					for (Creature creature : ZONE.getCharactersInside())
-					{
-						if ((creature != null) && creature.isNpc() && (creature.getId() == ARCHANGEL))
-						{
-							creature.deleteMe();
-						}
-					}
-					
-					if (player != null)
-					{
-						player.sendMessage(getClass().getSimpleName() + ": All archangels has been deleted!");
-					}
-				}
-				else if (player != null)
-				{
-					player.sendMessage(getClass().getSimpleName() + ": You cannot despawn archangels right now!");
-				}
+				clearZone();
 				break;
 			}
 			case "MANAGE_SKILLS":
@@ -477,44 +505,55 @@ public class Baium extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on health ratios and handles specific boss behaviors.<br>
+	 * It also manages special skill triggers for different NPC types.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null} if it was a basic attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		_lastAttack = System.currentTimeMillis();
 		if (npc.getId() == BAIUM)
 		{
-			if ((attacker.getMountType() == MountType.STRIDER) && !attacker.isAffectedBySkill(ANTI_STRIDER.getSkillId()) && !npc.isSkillDisabled(ANTI_STRIDER.getSkill()))
+			if (npc.getId() == BAIUM)
 			{
-				npc.setTarget(attacker);
-				npc.doCast(ANTI_STRIDER.getSkill());
+				if ((attacker.getMountType() == MountType.STRIDER) && !attacker.isAffectedBySkill(ANTI_STRIDER.getSkillId()) && !npc.isSkillDisabled(ANTI_STRIDER.getSkill()))
+				{
+					npc.setTarget(attacker);
+					npc.doCast(ANTI_STRIDER.getSkill());
+				}
+				
+				if (skill == null)
+				{
+					refreshAiParams(attacker, npc, (damage * 1000));
+				}
+				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+				{
+					refreshAiParams(attacker, npc, ((damage / 3) * 100));
+				}
+				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+				{
+					refreshAiParams(attacker, npc, (damage * 20));
+				}
+				else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+				{
+					refreshAiParams(attacker, npc, (damage * 10));
+				}
+				else
+				{
+					refreshAiParams(attacker, npc, ((damage / 3) * 20));
+				}
+				
+				manageSkills(npc);
 			}
-			
-			if (skill == null)
-			{
-				refreshAiParams(attacker, npc, (damage * 1000));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
-			{
-				refreshAiParams(attacker, npc, ((damage / 3) * 100));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
-			{
-				refreshAiParams(attacker, npc, (damage * 20));
-			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
-			{
-				refreshAiParams(attacker, npc, (damage * 10));
-			}
-			else
-			{
-				refreshAiParams(attacker, npc, ((damage / 3) * 20));
-			}
-			
-			manageSkills(npc);
 		}
 		else
 		{
@@ -542,6 +581,15 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles the death logic for the boss.<br>
+	 * It updates the status to dead and schedules the next respawn time.<br>
+	 * It also manages quest timers and spawns new objects in the zone.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -555,12 +603,19 @@ public class Baium extends Script
 			final long randomRangeMillis = GrandBossConfig.BAIUM_SPAWN_RANDOM * 3600000;
 			final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
 			setRespawn(respawnTime);
-			startQuestTimer("CLEAR_STATUS", respawnTime, null, null);
-			startQuestTimer("CLEAR_ZONE", 900000, null, null);
-			cancelQuestTimer("CHECK_ATTACK", npc, null);
+			startScriptTimer("CLEAR_STATUS", respawnTime);
+			startScriptTimer("CLEAR_ZONE", 900000);
+			cancelScriptTimer("CHECK_ATTACK", npc);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} spots a {@code Creature}.<br>
+	 * This method updates AI parameters based on the health of the {@code Npc} and the category of the target.<br>
+	 * It also triggers skill management for the {@code Npc}.
+	 * @param npc The {@code Npc} that sees the creature.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -576,15 +631,17 @@ public class Baium extends Script
 		
 		if (creature.isInCategory(CategoryType.CLERIC_GROUP))
 		{
-			if (npc.getCurrentHp() < (npc.getMaxHp() * 0.25))
+			final double currentHp = npc.getCurrentHp();
+			final int maxHp = npc.getMaxHp();
+			if (currentHp < (maxHp * 0.25))
 			{
 				refreshAiParams(creature, npc, 10000);
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.5))
+			else if (currentHp < (maxHp * 0.5))
 			{
 				refreshAiParams(creature, npc, 10000, 6000);
 			}
-			else if (npc.getCurrentHp() < (npc.getMaxHp() * 0.75))
+			else if (currentHp < (maxHp * 0.75))
 			{
 				refreshAiParams(creature, npc, 10000, 3000);
 			}
@@ -601,16 +658,29 @@ public class Baium extends Script
 		manageSkills(npc);
 	}
 	
+	/**
+	 * Handles the logic executed after a spell is finished.<br>
+	 * This method manages skill timers and boss teleportation.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} object representing the finished ability.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 		if (!ZONE.isCharacterInZone(npc) && (_baium != null))
 		{
 			_baium.teleToLocation(LOCATION_BAIUM_SPAWN);
 		}
 	}
 	
+	/**
+	 * Removes the boss instance from the game world.<br>
+	 * This method calls {@code deleteMe()} on the internal instance if it exists.<br>
+	 * It then proceeds to call the superclass unload logic.
+	 * @param removeFromList Determines whether to remove this object from the managed list.
+	 */
 	@Override
 	public void unload(boolean removeFromList)
 	{
@@ -622,11 +692,57 @@ public class Baium extends Script
 		super.unload(removeFromList);
 	}
 	
+	/**
+	 * Resets the boss status and respawns the Baium stone.
+	 */
+	private void clearStatus()
+	{
+		setStatus(ALIVE);
+		addSpawn(BAIUM_STONE, LOCATION_BAIUM_SPAWN, false, 0);
+	}
+	
+	/**
+	 * Teleports the players out of the Baium zone and removes the creatures inside it.
+	 */
+	private void clearZone()
+	{
+		for (Creature creature : ZONE.getCharactersInside())
+		{
+			if (creature != null)
+			{
+				if (creature.isNpc())
+				{
+					creature.deleteMe();
+				}
+				else if (creature.isPlayer())
+				{
+					notifyEvent("teleportOut", null, creature.asPlayer());
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Updates the AI parameters for a specific {@code Npc}.<br>
+	 * This method is called when an attack occurs to recalculate behavior.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} whose AI needs updating.
+	 * @param damage The amount of {@code int} damage dealt.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat actions.<br>
+	 * This method calculates a new aggro value and assigns it to the correct quest slot.<br>
+	 * It identifies which creature is currently being targeted by the boss.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} instance whose AI parameters are being updated.
+	 * @param damage The amount of damage dealt during the interaction.
+	 * @param aggro The current base aggro level used for threshold checks.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -649,26 +765,53 @@ public class Baium extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * Retrieves the current status of the boss.<br>
+	 * This method queries the {@code GrandBossManager} for the specific NPC ID.
+	 * @return The integer status value of the boss.
+	 */
 	private int getStatus()
 	{
 		return GrandBossManager.getInstance().getStatus(BAIUM);
 	}
 	
+	/**
+	 * Registers a new boss into the global manager.<br>
+	 * This method updates the {@code GrandBossManager} instance.
+	 * @param grandboss The {@code GrandBoss} object to be added.
+	 */
 	private void addBoss(GrandBoss grandboss)
 	{
 		GrandBossManager.getInstance().addBoss(grandboss);
 	}
 	
+	/**
+	 * Updates the current status of the {@code Baium} NPC.<br>
+	 * This method communicates with the {@code GrandBossManager}.
+	 * @param status The new status value to apply.
+	 */
 	private void setStatus(int status)
 	{
 		GrandBossManager.getInstance().setStatus(BAIUM, status);
 	}
 	
+	/**
+	 * Updates the boss respawn time in the manager.<br>
+	 * This method calculates the new timestamp by adding {@code respawnTime} to the current system time.
+	 * @param respawnTime The amount of time to wait before the boss can respawn.
+	 */
 	private void setRespawn(long respawnTime)
 	{
 		GrandBossManager.getInstance().getStatSet(BAIUM).set("respawn_time", (System.currentTimeMillis() + respawnTime));
 	}
 	
+	/**
+	 * Handles the logic for selecting and casting skills based on the NPC's health.<br>
+	 * It updates quest variables and identifies the primary target from {@code NpcVariables}.<br>
+	 * The method chooses a skill depending on the current health ratio of the {@code npc}.<br>
+	 * If conditions are met, it sets the target and initiates the cast.
+	 * @param npc The {@code Npc} instance to manage skills for.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -697,7 +840,9 @@ public class Baium extends Script
 		SkillHolder skillToCast = null;
 		if ((creature != null) && !creature.isDead())
 		{
-			if (npc.getCurrentHp() > (npc.getMaxHp() * 0.75))
+			final double currentHp = npc.getCurrentHp();
+			final int maxHp = npc.getMaxHp();
+			if (currentHp > (maxHp * 0.75))
 			{
 				if (getRandom(100) < 10)
 				{
@@ -712,7 +857,7 @@ public class Baium extends Script
 					skillToCast = BAIUM_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() > (npc.getMaxHp() * 0.5))
+			else if (currentHp > (maxHp * 0.5))
 			{
 				if (getRandom(100) < 10)
 				{
@@ -731,7 +876,7 @@ public class Baium extends Script
 					skillToCast = BAIUM_ATTACK;
 				}
 			}
-			else if (npc.getCurrentHp() > (npc.getMaxHp() * 0.25))
+			else if (currentHp > (maxHp * 0.25))
 			{
 				if (getRandom(100) < 10)
 				{
@@ -783,12 +928,24 @@ public class Baium extends Script
 		}
 	}
 	
+	/**
+	 * Handles the initial interaction between an {@code Npc} and a {@code Player}.<br>
+	 * It returns the path to the dialogue file for the specific NPC.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML dialogue file path.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Baium} class.<br>
+	 * It initializes a new instance of the {@code Baium} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Baium();

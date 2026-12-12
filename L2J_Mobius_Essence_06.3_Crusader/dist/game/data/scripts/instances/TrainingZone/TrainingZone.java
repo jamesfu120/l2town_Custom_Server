@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.huntingzones.TimedHuntingZoneExit;
 
 /**
+ * Manages the logic and behavior for the {@code TrainingZone} instance.<br>
+ * This script handles player interactions, NPC spawning, and zone events.
  * @author Serenitty
  * @URL https://www.youtube.com/watch?v=SuRXhj79-rI
  */
@@ -127,6 +129,11 @@ public class TrainingZone extends InstanceScript
 		NpcStringId.I_WILL_KILL_EACH_AND_EVERY_ONE_OF_YOU, // 21
 	};
 	
+	/**
+	 * Initializes a new {@code TrainingZone} instance.<br>
+	 * This constructor sets up the required IDs for scripts and NPCs.<br>
+	 * It registers events for talking, seeing creatures, and entering or leaving the zone.
+	 */
 	public TrainingZone()
 	{
 		super(TEMPLATE_ID);
@@ -139,9 +146,17 @@ public class TrainingZone extends InstanceScript
 		addInstanceEnterId(TEMPLATE_ID);
 		addInstanceDestroyId(TEMPLATE_ID);
 		addInstanceLeaveId(TEMPLATE_ID);
-		
 	}
 	
+	/**
+	 * Handles various events triggered within the training zone.<br>
+	 * Processes logic for entering zones, talking to NPCs, and applying buffs.<br>
+	 * Manages specific NPC interactions like spawning mobs or teleporting players.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 * @return A {@code String} representing the next HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -155,141 +170,169 @@ public class TrainingZone extends InstanceScript
 			}
 			
 			enterInstance(player, npc, huntingZone.getInstanceId());
-			
-		}
-		
-		if (event.startsWith("npc_talk"))
-		{
-			final Instance world = npc.getInstanceWorld();
-			if (world != null)
-			{
-				npc.broadcastSay(ChatType.NPC_SHOUT, "I can summon mobs for the training!");
-				startQuestTimer(event, 11000, npc, player);
-			}
-			
 		}
 		
 		if (npc != null)
 		{
 			final Instance instance = npc.getInstanceWorld();
-			if (npc.getId() == TOKA)
+			final int npcId = npc.getId();
+			switch (npcId)
 			{
-				if (event.equals("34305-1.html"))
+				case TOKA:
 				{
-					return event;
-				}
-				else if (event.startsWith("get_buff"))
-				{
-					final int index = Integer.parseInt(event.split(" ")[1]);
-					if ((index < 1) || (index > 12))
+					if (event.equals("34305-1.html"))
 					{
-						return null;
+						return event;
 					}
-					
-					BUFFS[index].getSkill().applyEffects(npc, player);
-				}
-			}
-			else if (npc.getId() == ERI)
-			{
-				if (event.equals("34306-1.html"))
-				{
-					return event;
-				}
-				else if (event.startsWith("get_buff"))
-				{
-					final int index = Integer.parseInt(event.split(" ")[1]);
-					if ((index < 13) || (index > 21))
+					else if (event.startsWith("get_buff"))
 					{
-						return null;
+						final int index = Integer.parseInt(event.split(" ")[1]);
+						if ((index < 1) || (index > 12))
+						{
+							return null;
+						}
+						
+						BUFFS[index].getSkill().applyEffects(npc, player);
 					}
-					
-					BUFFS[index].getSkill().applyEffects(npc, player);
+					break;
 				}
-			}
-			else if (npc.getId() == GROWN)
-			{
-				if (event.equals("34307-tower_of_insolence.html") || event.equals("34307-giant_cave.html"))
+				case ERI:
 				{
-					return event;
+					if (event.equals("34306-1.html"))
+					{
+						return event;
+					}
+					else if (event.startsWith("get_buff"))
+					{
+						final int index = Integer.parseInt(event.split(" ")[1]);
+						if ((index < 13) || (index > 21))
+						{
+							return null;
+						}
+						
+						BUFFS[index].getSkill().applyEffects(npc, player);
+					}
+					break;
 				}
-				else if (event.startsWith("choose_zone"))
+				case GROWN:
 				{
-					final int index = Integer.parseInt(event.split(" ")[1]);
-					if ((index < 1) || (index > 21))
+					if (event.equals("34307-tower_of_insolence.html") || event.equals("34307-giant_cave.html"))
 					{
-						return null;
+						return event;
 					}
-					
-					instance.getParameters().set(SELECTED_ZONE_VAR, index);
-					for (int i = 1; i < 21; i++)
+					else if (event.startsWith("choose_zone"))
 					{
-						instance.despawnGroup("Mobs_" + i);
+						final int index = Integer.parseInt(event.split(" ")[1]);
+						if ((index < 1) || (index > 21))
+						{
+							return null;
+						}
+						
+						instance.getParameters().set(SELECTED_ZONE_VAR, index);
+						for (int i = 1; i < 21; i++)
+						{
+							instance.despawnGroup("Mobs_" + i);
+						}
+						
+						instance.spawnGroup("Mobs_" + index);
+						
+						return "34307-1.html";
 					}
-					
-					instance.spawnGroup("Mobs_" + index);
-					
-					return "34307-1.html";
+					break;
 				}
-			}
-			else if (npc.getId() == TIND)
-			{
-				if (event.equals("teleport_to_farm_zone"))
+				case TIND:
 				{
-					final int index = instance.getParameters().getInt(SELECTED_ZONE_VAR);
-					if (index < 0)
+					if (event.equals("teleport_to_farm_zone"))
 					{
-						return null;
+						final int index = instance.getParameters().getInt(SELECTED_ZONE_VAR);
+						if (index < 0)
+						{
+							return null;
+						}
+						
+						if ((index >= 5) && (index <= 16))
+						{
+							player.teleToLocation(FARM_TOI_LOCATION);
+						}
+						else if ((index > 16) && (index <= 21))
+						{
+							player.teleToLocation(FARM_CRUMA_LOCATION);
+						}
+						else
+						{
+							player.teleToLocation(FARM_COMMON_LOCATION);
+						}
 					}
-					
-					if ((index >= 5) && (index <= 16))
+					else if (event.equals("teleport_to_start_zone"))
 					{
-						player.teleToLocation(FARM_TOI_LOCATION);
+						player.teleToLocation(START_LOCATION);
 					}
-					else if ((index > 16) && (index <= 21))
-					{
-						player.teleToLocation(FARM_CRUMA_LOCATION);
-					}
-					else
-					{
-						player.teleToLocation(FARM_COMMON_LOCATION);
-					}
+					break;
 				}
-				else if (event.equals("teleport_to_start_zone"))
-				{
-					player.teleToLocation(START_LOCATION);
-				}
-			}
-		}
-		else
-		{
-			if (event.equals("SPAWN_BOSS"))
-			{
-				if ((player == null) || (player.getInstanceWorld() == null) || !player.isOnline())
-				{
-					return null;
-				}
-				
-				final Instance instance = player.getInstanceWorld();
-				final int index = instance.getParameters().getInt(SELECTED_ZONE_VAR);
-				if ((index < 1) || (index > 21))
-				{
-					return null;
-				}
-				
-				instance.spawnGroup("Raid_" + index).forEach(m -> m.getSpawn().stopRespawn());
-				instance.broadcastPacket(new ExShowScreenMessage(BOSS_SPAWN_ANNOUNCEMENT[index], 2, 10000, true));
 			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Handles timed events within the training zone.<br>
+	 * It repeats the talk of the training NPC and spawns the zone boss.
+	 * @param event The name of the timer to process.
+	 * @param npc The {@code Npc} entity involved in the timer.
+	 * @param player The {@code Player} entity involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.startsWith("npc_talk"))
+		{
+			final Instance world = npc.getInstanceWorld();
+			if (world != null)
+			{
+				npc.broadcastSay(ChatType.NPC_SHOUT, "I can summon mobs for the training!");
+				startScriptTimer(event, 11000, npc, player);
+			}
+		}
+		
+		if (event.equals("SPAWN_BOSS"))
+		{
+			if ((player == null) || (player.getInstanceWorld() == null) || !player.isOnline())
+			{
+				return;
+			}
+			
+			final Instance instance = player.getInstanceWorld();
+			final int index = instance.getParameters().getInt(SELECTED_ZONE_VAR);
+			if ((index < 1) || (index > 21))
+			{
+				return;
+			}
+			
+			instance.spawnGroup("Raid_" + index).forEach(m -> m.getSpawn().stopRespawn());
+			instance.broadcastPacket(new ExShowScreenMessage(BOSS_SPAWN_ANNOUNCEMENT[index], 2, 10000, true));
+		}
+	}
+	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It starts the quest timer for spawning the boss.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
-		startQuestTimer("SPAWN_BOSS", BOSS_SPAWN_DELAY, null, player, false);
+		startScriptTimer("SPAWN_BOSS", BOSS_SPAWN_DELAY, player, false);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It applies the training time buff to the player.<br>
+	 * It also sends a UI event to show the remaining time of the instance.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} that was entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -297,12 +340,26 @@ public class TrainingZone extends InstanceScript
 		player.sendPacket(new ExSendUIEvent(player, false, false, (int) (instance.getRemainingTime() / 1000), 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This method is called when an {@code Instance} is destroyed.<br>
+	 * It cancels the quest timer for the {@code SPAWN_BOSS} event.
+	 * @param instance The {@code Instance} that is being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
-		cancelQuestTimer("SPAWN_BOSS", null, null);
+		for (Player player : instance.getPlayers())
+		{
+			cancelScriptTimer("SPAWN_BOSS", player);
+		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method updates the UI time, removes buffs, and sends exit packets.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
@@ -312,6 +369,13 @@ public class TrainingZone extends InstanceScript
 		player.sendPacket(new TimedHuntingZoneExit(HUNTING_ZONE_ID));
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If it is a player, it starts a quest timer for the grown NPC.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -319,15 +383,24 @@ public class TrainingZone extends InstanceScript
 		{
 			final Instance world = creature.getInstanceWorld();
 			final Npc grown = world.getNpc(GROWN);
-			startQuestTimer("npc_talk", 2000, grown, null);
+			startScriptTimer("npc_talk", 2000, grown);
 		}
 	}
 	
+	/**
+	 * Handles the dialogue shown when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks specific conditions based on the {@code Npc} ID and location.<br>
+	 * The method returns the path to the appropriate HTML file for display.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case TIND:
 			{
@@ -345,14 +418,24 @@ public class TrainingZone extends InstanceScript
 			}
 		}
 		
-		return npc.getId() + ".html";
+		return npcId + ".html";
 	}
 	
+	/**
+	 * Removes active buffs from a specific creature.<br>
+	 * It filters out skills that stay after death or are marked as non-deletable.
+	 * @param ch The {@code Creature} to clear effects from.
+	 */
 	private void removeBuffs(Creature ch)
 	{
 		ch.getEffectList().stopEffects(info -> (info != null) && !info.getSkill().isStayAfterDeath() && (Arrays.binarySearch(NO_DELETE_BUFFS, info.getSkill().getId()) < 0), true, true);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TrainingZone} class.<br>
+	 * It initializes a new instance of the {@code TrainingZone}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new TrainingZone();

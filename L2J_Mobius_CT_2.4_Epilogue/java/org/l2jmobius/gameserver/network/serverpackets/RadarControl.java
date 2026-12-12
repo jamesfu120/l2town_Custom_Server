@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles the control of the player's radar system.<br>
+ * It is used to update or toggle radar states on the client side.
+ */
 public class RadarControl extends ServerPacket
 {
 	private final int _showRadar;
@@ -32,6 +36,15 @@ public class RadarControl extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * Creates a new {@code RadarControl} packet.<br>
+	 * This packet updates the radar state and position for a client.
+	 * @param showRadar The visibility of the radar, where {@code 0} shows it and {@code 1} deletes it.
+	 * @param type The specific type of the radar.
+	 * @param x The X coordinate of the radar.
+	 * @param y The Y coordinate of the radar.
+	 * @param z The Z coordinate of the radar.
+	 */
 	public RadarControl(int showRadar, int type, int x, int y, int z)
 	{
 		_showRadar = showRadar; // showRader?? 0 = showradar; 1 = delete radar;

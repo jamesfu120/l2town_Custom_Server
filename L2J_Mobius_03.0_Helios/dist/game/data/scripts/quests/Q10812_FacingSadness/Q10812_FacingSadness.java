@@ -115,6 +115,11 @@ public class Q10812_FacingSadness extends Quest
 			}
 			case "31620-04.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

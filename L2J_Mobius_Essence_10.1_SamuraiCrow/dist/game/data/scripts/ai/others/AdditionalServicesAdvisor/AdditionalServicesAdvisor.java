@@ -20,7 +20,6 @@
  */
 package ai.others.AdditionalServicesAdvisor;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.gameserver.data.enums.CategoryType;
@@ -42,7 +41,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSubjobInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeight;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
+import ai.others.ClassChange.ClassChangeManager;
+
 /**
+ * This class provides advice to players regarding additional services and class changes.<br>
+ * It helps users understand the requirements and benefits of different character paths.
  * @author Mobius
  * @URL https://l2.wiki/essence/wiki/gameplay/class-change/en
  */
@@ -69,6 +72,11 @@ public class AdditionalServicesAdvisor extends Script
 	private static final Location TELEPORT_GIRAN_LOCATION = new Location(83386, 148014, -3400);
 	private static final int INSTANCE_ID = 190;
 	
+	/**
+	 * Private constructor for the {@code AdditionalServicesAdvisor} class.<br>
+	 * This constructor initializes the required NPCs and talk IDs.<br>
+	 * It should not be called from outside this class.
+	 */
 	private AdditionalServicesAdvisor()
 	{
 		addStartNpc(JUNI, HERMIN);
@@ -76,6 +84,15 @@ public class AdditionalServicesAdvisor extends Script
 		addTalkId(JUNI, HERMIN);
 	}
 	
+	/**
+	 * Handles specific events for NPCs related to class changes and teleportation.<br>
+	 * It processes requests like choosing a class, selecting gender, and confirming the change.<br>
+	 * The method also manages item consumption, skill resets, and appearance updates during transitions.
+	 * @param event The name of the event or HTML file being requested.
+	 * @param npc The {@code Npc} object triggering the event.
+	 * @param player The {@code Player} object interacting with the NPC.
+	 * @return A {@code String} containing the HTML response or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -176,29 +193,6 @@ public class AdditionalServicesAdvisor extends Script
 					html = html.replace("%class_name%", ClassListData.getInstance().getClass(classId).getClassName());
 					html = html.replace("%sex%", female ? "female" : "male");
 				}
-				else if (event.startsWith("choose_gender_confirm"))
-				{
-					final String[] split = event.split(" ");
-					final int classId = Integer.parseInt(split[1]);
-					final PlayerClass selectedClass = PlayerClass.getPlayerClass(classId);
-					final boolean female = split[2].equals("female");
-					if (female && isMaleOnlyClass(selectedClass))
-					{
-						player.sendMessage("You can't choose female for these classes.");
-						return null;
-					}
-					
-					if (!female && isFemaleOnlyClass(selectedClass))
-					{
-						player.sendMessage("You can't choose male for these classes.");
-						return null;
-					}
-					
-					html = getHtm(player, "34153-choose_gender_unavailable.htm");
-					html = html.replace("%class_id%", String.valueOf(classId));
-					html = html.replace("%class_name%", ClassListData.getInstance().getClass(classId).getClassName());
-					html = html.replace("%sex%", female ? "female" : "male");
-				}
 				else if (event.startsWith("confirm_class"))
 				{
 					html = checkConditions(npc, player);
@@ -232,86 +226,7 @@ public class AdditionalServicesAdvisor extends Script
 					{
 						takeItems(player, CLASS_CHANGE_COUPON, 1);
 						
-						final List<Integer> bookRefunds = new ArrayList<>();
-						if (player.getSkillLevel(54102) > 0) // White Guardian Transformation
-						{
-							bookRefunds.add(95502); // Spellbook: White Guardian (Sealed)
-						}
-						
-						if (player.getSkillLevel(54231) > 0) // Dragon Slayer Appearance
-						{
-							bookRefunds.add(96780); // Spellbook: Dragon Slayer (Sealed)
-						}
-						
-						if (player.getSkillLevel(45269) > 0) // Expanded Potential of Dyes
-						{
-							bookRefunds.add(96614); // Spellbook: Expanded Potential of Dyes (Sealed)
-						}
-						
-						if (player.getSkillLevel(45235) > 0) // Increased Weight Limit of Glory
-						{
-							bookRefunds.add(93064); // Weight Limit Coupon of Glory (Sealed)
-						}
-						
-						if (player.getSkillLevel(45234) > 0) // Expand Inventory of Glory
-						{
-							bookRefunds.add(93063); // Inventory Expansion Coupon of Glory (Sealed)
-						}
-						
-						if (player.getSkillLevel(45361) == 1) // Glorious Warrior's Ability Lv. 1
-						{
-							bookRefunds.add(94046); // Spellbook: Glorious Warrior's Ability Lv. 1 (Sealed)
-						}
-						
-						if (player.getSkillLevel(45361) == 2) // Glorious Warrior's Ability Lv. 2
-						{
-							bookRefunds.add(95890); // Spellbook: Glorious Warrior's Ability Lv. 2 (Sealed)
-						}
-						
-						if (player.getSkillLevel(45361) == 3) // Glorious Warrior's Ability Lv. 3
-						{
-							bookRefunds.add(95891); // Spellbook: Glorious Warrior's Ability Lv. 3 (Sealed)
-						}
-						
-						if (player.getSkillLevel(54200) > 0) // Mount Glorious Steed
-						{
-							bookRefunds.add(93059); // Spellbook: Mount Glorious Steed (Sealed)
-						}
-						
-						if (player.getSkillLevel(47867) > 0) // Wild Health
-						{
-							bookRefunds.add(93059); // Spellbook: Mount Glorious Steed (Sealed)
-						}
-						
-						if (player.getSkillLevel(54202) > 0) // Mount Shining Lady
-						{
-							bookRefunds.add(93061); // Spellbook: Mount Shining Lady (Sealed)
-						}
-						
-						if (player.getSkillLevel(47868) > 0) // Wild Movement
-						{
-							bookRefunds.add(93061); // Spellbook: Mount Shining Lady (Sealed)
-						}
-						
-						if (player.getSkillLevel(40140) > 0) // Mount Wyvern
-						{
-							bookRefunds.add(93485); // Spellbook: Mount Wyvern (Sealed)
-						}
-						
-						if (player.getSkillLevel(54227) > 0) // Mount Black Wyvern
-						{
-							bookRefunds.add(95712); // Spellbook: Mount Black Wyvern (Sealed)
-						}
-						
-						if (player.getSkillLevel(54240) > 0) // Mount Red Wyvern
-						{
-							bookRefunds.add(97203); // Spellbook: Mount Red Wyvern (Sealed)
-						}
-						
-						if (player.getSkillLevel(45472) > 0) // Glorious Warrior: Special Teleport
-						{
-							bookRefunds.add(98838); // Spellbook: Glorious Warrior: Special Teleport (Sealed)
-						}
+						final List<Integer> bookRefunds = ClassChangeManager.getInstance().getSkillBookRefunds(player);
 						
 						player.stopAllEffects();
 						player.getEffectList().stopAllToggles();
@@ -419,7 +334,7 @@ public class AdditionalServicesAdvisor extends Script
 					}
 					else
 					{
-						html = "34152-no_coupon.htm";
+						html = "34153-no_coupon.htm";
 					}
 				}
 				break;
@@ -429,12 +344,26 @@ public class AdditionalServicesAdvisor extends Script
 		return html;
 	}
 	
+	/**
+	 * Determines the dialogue file to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method returns the filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Validates if the {@code Player} meets all requirements for a class change.<br>
+	 * Checks for required items, equipped gear, weight limits, and character status.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} attempting to change classes.
+	 * @return A string containing the HTML file name for the error message, or {@code null} if all conditions are met.
+	 */
 	private String checkConditions(Npc npc, Player player)
 	{
 		if (!hasQuestItems(player, CLASS_CHANGE_COUPON))
@@ -468,6 +397,12 @@ public class AdditionalServicesAdvisor extends Script
 		return null;
 	}
 	
+	/**
+	 * Checks if a specific class is restricted to male characters.<br>
+	 * Returns {@code true} for male-only classes and {@code false} otherwise.
+	 * @param playerClass The {@code PlayerClass} to check.
+	 * @return {@code true} if the class is male only, {@code false} if it is not or if the input is {@code null}.
+	 */
 	private boolean isMaleOnlyClass(PlayerClass playerClass)
 	{
 		if (playerClass == null)
@@ -523,6 +458,13 @@ public class AdditionalServicesAdvisor extends Script
 		}
 	}
 	
+	/**
+	 * Checks if a specific class is restricted to female characters.<br>
+	 * Returns {@code true} for female assassin variants.<br>
+	 * Returns {@code false} for all other classes or if the input is {@code null}.
+	 * @param playerClass The {@code PlayerClass} to check.
+	 * @return {@code true} if the class is female only, otherwise {@code false}.
+	 */
 	private boolean isFemaleOnlyClass(PlayerClass playerClass)
 	{
 		if (playerClass == null)
@@ -554,6 +496,11 @@ public class AdditionalServicesAdvisor extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AdditionalServicesAdvisor} class.<br>
+	 * It initializes a new instance of the advisor script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AdditionalServicesAdvisor();

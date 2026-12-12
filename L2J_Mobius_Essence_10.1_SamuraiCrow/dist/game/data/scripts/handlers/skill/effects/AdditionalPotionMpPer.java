@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of extra MP to a potion.<br>
+ * It allows for modifying the amount of mana granted by specific items.
  * @author Liamxroy
  */
 public class AdditionalPotionMpPer extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code AdditionalPotionMpPer}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AdditionalPotionMpPer(StatSet params)
 	{
 		super(params, Stat.ADDITIONAL_POTION_MP_PER);

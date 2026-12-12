@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Quest for Fishing Shot (426)
+ */
 public class Q00426_QuestForFishingShot extends Quest
 {
 	private static final int SWEET_FLUID = 7586;
@@ -328,11 +331,11 @@ public class Q00426_QuestForFishingShot extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("03.htm"))
+		if (event.equals("03.htm") && st.isCreated())
 		{
 			st.startQuest();
 		}
-		else if (event.equals("08.htm"))
+		else if (event.equals("08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

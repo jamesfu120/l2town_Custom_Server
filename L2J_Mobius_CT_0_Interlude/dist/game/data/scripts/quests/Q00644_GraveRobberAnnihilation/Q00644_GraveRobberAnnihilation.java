@@ -20,6 +20,9 @@
  */
 package quests.Q00644_GraveRobberAnnihilation;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -28,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Grave Robber Annihilation (644)
+ */
 public class Q00644_GraveRobberAnnihilation extends Quest
 {
 	// NPC
@@ -35,6 +41,17 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 	
 	// Item
 	private static final int ORC_GRAVE_GOODS = 8088;
+	
+	// Monsters and their chance out of 1000 of dropping Orc Grave Goods
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
+	{
+		MOBS.put(22003, 714); // Grave Robber Scout
+		MOBS.put(22004, 841); // Grave Robber Lookout
+		MOBS.put(22005, 746); // Grave Robber Ranger
+		MOBS.put(22006, 778); // Grave Robber Guard
+		MOBS.put(22008, 810); // Grave Robber Fighter
+	}
 	
 	// Rewards
 	private static final int[][] REWARDS =
@@ -55,7 +72,7 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 		registerQuestItems(ORC_GRAVE_GOODS);
 		addStartNpc(KARUDA);
 		addTalkId(KARUDA);
-		addKillId(22003, 22004, 22005, 22006, 22008);
+		addKillId(MOBS.keySet());
 	}
 	
 	@Override
@@ -68,11 +85,11 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32017-02.htm"))
+		if (event.equals("32017-02.htm") && st.isCreated() && (player.getLevel() >= 20))
 		{
 			st.startQuest();
 		}
-		else if (StringUtil.isNumeric(event))
+		else if (StringUtil.isNumeric(event) && st.isCond(2) && (Integer.parseInt(event) >= 0) && (Integer.parseInt(event) < 6))
 		{
 			htmltext = "32017-04.htm";
 			takeItems(player, ORC_GRAVE_GOODS, -1);
@@ -133,7 +150,7 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 			return;
 		}
 		
-		if (getRandomBoolean())
+		if (getRandom(1000) < MOBS.get(npc.getId()))
 		{
 			giveItems(partyMember, ORC_GRAVE_GOODS, 1);
 			if (getQuestItemsCount(partyMember, ORC_GRAVE_GOODS) < 120)

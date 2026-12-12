@@ -24,6 +24,7 @@ import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcuts;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -33,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.autoplay.ExActivateAutoSho
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
+ * Handles the client request to register a new shortcut.<br>
+ * This packet allows a {@code Player} to save an item or action to their shortcuts list.
  * @author Mobius
  */
 public class RequestShortcutReg extends ClientPacket
@@ -126,8 +129,9 @@ public class RequestShortcutReg extends ClientPacket
 				{
 					case SKILL:
 					{
-						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcut.getId());
-						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcut.getId());
+						final int oldShortcutId = oldShortcut.getId();
+						AutoUseTaskManager.getInstance().removeAutoBuff(player, oldShortcutId);
+						AutoUseTaskManager.getInstance().removeAutoSkill(player, oldShortcutId);
 						break;
 					}
 					case ITEM:
@@ -161,7 +165,8 @@ public class RequestShortcutReg extends ClientPacket
 		player.sendSkillList();
 		
 		// When id is not auto used, deactivate auto shortcuts.
-		if (!player.getAutoUseSettings().isAutoSkill(_id) && !player.getAutoUseSettings().getAutoSupplyItems().contains(_id))
+		final AutoUseSettingsHolder autoUseSettings = player.getAutoUseSettings();
+		if (!autoUseSettings.isAutoSkill(_id) && !autoUseSettings.getAutoSupplyItems().contains(_id))
 		{
 			final List<Integer> positions = player.getVariables().getIntegerList(PlayerVariables.AUTO_USE_SHORTCUTS);
 			final Integer position = _slot + (_page * Shortcuts.MAX_SHORTCUTS_PER_BAR);

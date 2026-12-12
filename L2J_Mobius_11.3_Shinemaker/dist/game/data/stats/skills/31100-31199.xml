@@ -310,11 +310,12 @@
 		<icon>icon.s_ability_b_resur_hp_bonus</icon>
 		<operateType>P</operateType>
 		<effects>
-			<effect name="Resurrection">
-				<power>
+			<effect name="ResurrectionHpBonus">
+				<amount>
 					<value level="1">10</value>
 					<value level="2">20</value>
-				</power>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -940,7 +941,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -972,7 +974,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage"> <!-- TODO: Damage increases when there are more enemies within range. -->
@@ -1005,7 +1008,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage"> <!-- TODO: Damage increases when there are more enemies within range. -->
@@ -1032,7 +1036,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage"> <!-- TODO: Damage increases when there are more enemies within range. -->
@@ -1060,7 +1065,8 @@
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>213</mpConsume>
+		<mpInitialConsume>57</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="TriggerSkill">
@@ -1098,8 +1104,6 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>SWORD</item>
-					<item>BLUNT</item>
 					<item>DUAL</item>
 					<item>DUALBLUNT</item>
 				</weaponType>
@@ -1134,7 +1138,6 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>BLUNT</item>
-					<item>DUALBLUNT</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -1819,6 +1822,8 @@
 		<castRange>40</castRange>
 		<coolTime>300</coolTime>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<mpConsume>52</mpConsume>
@@ -1843,6 +1848,8 @@
 		<castRange>40</castRange>
 		<coolTime>300</coolTime>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<mpConsume>52</mpConsume>
@@ -1876,6 +1883,8 @@
 		<castRange>40</castRange>
 		<coolTime>300</coolTime>
 		<hitTime>1000</hitTime>
+		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>110</magicLevel>
 		<mpConsume>52</mpConsume>
@@ -1913,7 +1922,8 @@
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>270</mpConsume>
+		<mpConsume>215</mpConsume>
+		<mpInitialConsume>55</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1952,7 +1962,8 @@
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>332</mpConsume>
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1983,7 +1994,7 @@
 		<abnormalType>SONG_WEAPON</abnormalType>
 		<affectObject>FRIEND_PC</affectObject>
 		<affectRange>1000</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
+		<affectScope>PARTY_PLEDGE_ALLY</affectScope>
 		<castRange>800</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>712</effectPoint>
@@ -1991,7 +2002,8 @@
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>332</mpConsume>
+		<mpConsume>266</mpConsume>
+		<mpInitialConsume>66</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -2030,7 +2042,8 @@
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="CriticalDamage">
@@ -2072,7 +2085,8 @@
 		<itemConsumeCount>10</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>110</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
 			<effect name="CriticalDamage">

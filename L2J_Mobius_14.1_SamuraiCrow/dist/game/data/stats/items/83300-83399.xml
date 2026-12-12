@@ -139,6 +139,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39900" level="1" /> <!-- Omega's Fishing Shot -->
+		</skills>
 	</item>
 	<item id="83310" name="Jouri's Bait" type="EtcItem">
 		<!-- Simple bait prepared by Jouri for the competition. Fishing time: around 5 sec. Fishing cooldown: 15 sec. Fishing basic success rate: 40%. Success rate is almost 100% when using Omega's Fishing Shot. -->
@@ -446,6 +449,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39899" level="1" /> <!-- Watermelon -->
+		</skills>
 	</item>
 	<item id="83338" name="Einhasad's Treasure Chest" type="EtcItem">
 		<!-- A chest with Einhasad's treasures. Double-click to obtain 1 rare item. -->
@@ -991,18 +997,23 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="false" />
 		<skills>
-			<skill id="27548" level="3" /> <!-- Superior Garnet - Purify -->
-			<skill id="18566" level="20" /> <!-- Superior Garnet Lv. 10 -->
-			<skill id="17823" level="20" /> <!-- Superior Aquamarine Lv. 10 -->
-			<skill id="27439" level="6" /> <!-- Superior Vital Stone - Vital Wind -->
-			<skill id="18568" level="20" /> <!-- Superior Vital Stone Lv. 10 -->
 			<skill id="18565" level="20" /> <!-- Superior Tanzanite - Barrier -->
+			<skill id="27548" level="3" /> <!-- Superior Garnet - Purify -->
+			<skill id="27439" level="6" /> <!-- Superior Vital Stone - Vital Wind -->
+			<skill id="17823" level="20" /> <!-- Superior Aquamarine Lv. 10 -->
+			<skill id="18568" level="20" /> <!-- Superior Vital Stone Lv. 10 -->
+			<skill id="18566" level="20" /> <!-- Superior Garnet Lv. 10 -->
 			<skill id="18815" level="20" /> <!-- Superior Tanzanite Lv. 10 -->
-			<skill id="37385" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Orb of Air Lv. 1 -->
-			<skill id="37385" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Orb of Air Lv. 2 -->
-			<skill id="37385" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Orb of Air Lv. 3 -->
-			<skill id="37385" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Orb of Air Lv. 4 -->
-			<skill id="37385" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Orb of Air Lv. 5 -->
+			<skill id="37385" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Orb of Air -->
+			<skill id="37385" level="2" type="ON_ENCHANT" type_value="2" /> <!-- Orb of Air -->
+			<skill id="37385" level="3" type="ON_ENCHANT" type_value="3" /> <!-- Orb of Air -->
+			<skill id="37385" level="4" type="ON_ENCHANT" type_value="4" /> <!-- Orb of Air -->
+			<skill id="37385" level="5" type="ON_ENCHANT" type_value="5" /> <!-- Orb of Air -->
+			<skill id="18565" level="21" type="ON_ENCHANT" type_value="1" /> <!-- Wind Barrier -->
+			<skill id="18565" level="22" type="ON_ENCHANT" type_value="2" /> <!-- Wind Barrier -->
+			<skill id="18565" level="23" type="ON_ENCHANT" type_value="3" /> <!-- Wind Barrier -->
+			<skill id="18565" level="24" type="ON_ENCHANT" type_value="4" /> <!-- Wind Barrier -->
+			<skill id="18565" level="25" type="ON_ENCHANT" type_value="5" /> <!-- Wind Barrier -->
 		</skills>
 	</item>
 	<item id="83361" name="Orb of Earth" type="Armor">
@@ -1232,6 +1243,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39902" level="1" /> <!-- Red Maple Scroll -->
+		</skills>
 	</item>
 	<item id="83375" name="Mutant Stakato Crog's Unidentified Fang" additionalName="Event" type="EtcItem">
 		<!-- Double click +30 ~ +32 Mutant Stakato Crog's Fang. <Acquisition rate>. +30: 50%. +31: 30%. +32: 20% -->

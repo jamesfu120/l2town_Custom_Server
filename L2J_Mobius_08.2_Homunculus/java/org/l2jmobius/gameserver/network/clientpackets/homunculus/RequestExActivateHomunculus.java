@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExActivateHomun
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * This packet is sent by the client to request the activation of a specific homunculus.<br>
+ * It handles the logic for transitioning a homunculus into an active state.
  * @author Mobius
  */
 public class RequestExActivateHomunculus extends ClientPacket
@@ -90,7 +92,6 @@ public class RequestExActivateHomunculus extends ClientPacket
 		{
 			if (!homunculus.isActive())
 			{
-				
 				homunculus.setActive(true);
 				player.getHomunculusList().update(homunculus);
 				player.getHomunculusList().refreshStats(true);

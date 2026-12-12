@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Lekon AI.
+ * This class defines the artificial intelligence behavior for the {@code Lekon} NPC.<br>
+ * It handles the logic and actions performed by this entity within the game world.
  * @author St3eT
  */
 public class Lekon extends Script
@@ -40,6 +41,10 @@ public class Lekon extends Script
 	private static final int MIN_CLAN_LV = 5;
 	private static final int STONE_COUNT = 10;
 	
+	/**
+	 * Initializes the {@code Lekon} script.<br>
+	 * Registers the required talk IDs and starting NPC for this AI.
+	 */
 	public Lekon()
 	{
 		addFirstTalkId(LEKON);
@@ -47,6 +52,14 @@ public class Lekon extends Script
 		addStartNpc(LEKON);
 	}
 	
+	/**
+	 * Handles specific events for the Lekon NPC.<br>
+	 * It processes dialogue and license requirements based on player actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -89,6 +102,13 @@ public class Lekon extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

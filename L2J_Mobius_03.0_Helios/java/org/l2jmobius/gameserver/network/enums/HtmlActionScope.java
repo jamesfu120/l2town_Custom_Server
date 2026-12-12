@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the scope of actions that can be performed within HTML elements.<br>
+ * This enum determines how specific interactions are handled by the {@code HtmlAction} system.
  * @author HorridoJoho
  */
 public enum HtmlActionScope

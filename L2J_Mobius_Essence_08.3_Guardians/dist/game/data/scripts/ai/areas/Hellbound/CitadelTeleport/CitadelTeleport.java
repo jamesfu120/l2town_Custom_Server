@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the teleportation logic for players entering the Citadel area.<br>
+ * This {@code Script} manages moving entities to the correct destination coordinates.
  * @author MacuK
  */
 public class CitadelTeleport extends Script
@@ -50,6 +52,10 @@ public class CitadelTeleport extends Script
 		new Location(16679, 244326, 10496),
 	};
 	
+	/**
+	 * Initializes the {@code CitadelTeleport} script.<br>
+	 * Registers the required NPCs and talk IDs for teleportation.
+	 */
 	public CitadelTeleport()
 	{
 		addStartNpc(TELEPORT, CAPTURE_DEVICE);
@@ -57,6 +63,15 @@ public class CitadelTeleport extends Script
 		addFirstTalkId(TELEPORT, CAPTURE_DEVICE);
 	}
 	
+	/**
+	 * Handles specific events for the teleport script.<br>
+	 * It checks if the {@code event} is equal to {@code "teleport"}.<br>
+	 * If true, it moves the {@code Player} to a random location.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} who interacted with the NPC.
+	 * @return A {@code String} result or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -66,15 +81,27 @@ public class CitadelTeleport extends Script
 			return null;
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method determines which HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code CitadelTeleport} class.<br>
+	 * It initializes a new instance of the script to start the application.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new CitadelTeleport();

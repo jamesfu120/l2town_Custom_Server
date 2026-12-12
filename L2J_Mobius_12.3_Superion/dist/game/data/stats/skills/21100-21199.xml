@@ -1175,7 +1175,6 @@
 		<affectRange>1000</affectRange>
 		<affectScope>PARTY</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<blockActionUseSkill>true</blockActionUseSkill>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>486</effectPoint>
 		<hitCancelTime>0</hitCancelTime>
@@ -2029,7 +2028,6 @@
 		<abnormalType>TRANSFORM</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<blockActionUseSkill>true</blockActionUseSkill>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<effectPoint>1</effectPoint>
 		<hitCancelTime>0</hitCancelTime>
@@ -2263,7 +2261,7 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>40</HOLD>
+				<OBSTRUCTION>40</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2283,7 +2281,7 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>40</PARALYZE>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2303,7 +2301,7 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>40</SLEEP>
+				<STUPOR>40</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -2338,7 +2336,7 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<BLEED>40</BLEED>
+				<INFECTION>40</INFECTION>
 			</effect>
 		</effects>
 	</skill>
@@ -2358,7 +2356,7 @@
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>40</SHOCK>
+				<CONFUSION>40</CONFUSION>
 			</effect>
 		</effects>
 	</skill>

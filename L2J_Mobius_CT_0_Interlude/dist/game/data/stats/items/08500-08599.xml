@@ -172,6 +172,7 @@
 		<!-- This strange object may be dropped by the ghosts of ancient Dwarves as they find eternal rest. -->
 		<set name="icon" val="icon.etc_inf_ore_high_i00" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -187,7 +188,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="price" val="2000" />
-		<set name="reuse_delay" val="1200000" />
+		<set name="reuse_delay" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="CharmOfCourage" />
 	</item>
@@ -200,8 +201,8 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
-		<set name="price" val="6600" />
-		<set name="reuse_delay" val="1200000" />
+		<set name="price" val="8000" />
+		<set name="reuse_delay" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="CharmOfCourage" />
 	</item>
@@ -215,7 +216,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="price" val="13200" />
-		<set name="reuse_delay" val="1200000" />
+		<set name="reuse_delay" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="CharmOfCourage" />
 	</item>
@@ -229,7 +230,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="price" val="26000" />
-		<set name="reuse_delay" val="1200000" />
+		<set name="reuse_delay" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="CharmOfCourage" />
 	</item>
@@ -243,7 +244,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="price" val="54000" />
-		<set name="reuse_delay" val="1200000" />
+		<set name="reuse_delay" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="CharmOfCourage" />
 	</item>
@@ -257,7 +258,7 @@
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
 		<set name="price" val="100000" />
-		<set name="reuse_delay" val="1200000" />
+		<set name="reuse_delay" val="10000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="CharmOfCourage" />
 	</item>
@@ -356,9 +357,10 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1870" />
+		<set name="price" val="409000" />
 		<set name="soulshots" val="6" />
 		<set name="spiritshots" val="2" />
-		<set name="mp_consume" val="1" />
+		<set name="mp_consume" val="3" />
 		<set name="enchant_enabled" val="true" />
 		<set name="reuse_delay" val="1500" />
 		<set name="for_npc" val="true" />
@@ -383,6 +385,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1200" />
+		<set name="price" val="644000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -407,6 +410,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="BRONZE" />
 		<set name="weight" val="1140" />
+		<set name="price" val="12500" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="for_npc" val="true" />
@@ -429,11 +433,13 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1600" />
+		<set name="price" val="138" />
 		<set name="soulshots" val="1" />
 		<set name="spiritshots" val="1" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="for_npc" val="true" />
 		<stats>
 			<stat type="pAtk">6</stat>
@@ -455,6 +461,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="BONE" />
 		<set name="weight" val="1060" />
+		<set name="price" val="136000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -481,6 +488,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="BONE" />
 		<set name="weight" val="1510" />
+		<set name="price" val="644000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -505,6 +513,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1490" />
+		<set name="price" val="967000" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="enchant_enabled" val="true" />
@@ -644,6 +653,7 @@
 		<set name="icon" val="icon.accessary_mage_earing_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -654,6 +664,7 @@
 		<!-- Severed head of the cowardly Timora Orc who betrayed his own tribe and joined the Ragna Orcs. -->
 		<set name="icon" val="icon.etc_skull_red_i00" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -664,6 +675,7 @@
 		<!-- This crooked spider's tooth was pulled out by hand during close combat. -->
 		<set name="icon" val="icon.etc_claw_i00" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -674,6 +686,7 @@
 		<!-- This smooth, flawless horn comes from Baar Dre Vanul, who inhabits the Immortal Plateau's Southern Region. -->
 		<set name="icon" val="icon.etc_horn_i00" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -710,6 +723,7 @@
 		<!-- Blood obtained by slaying a Bruin Lizardman. -->
 		<set name="icon" val="icon.etc_lesser_potion_purple_i00" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -720,6 +734,7 @@
 		<!-- Leg obtained by slaying a Picot Araneid. -->
 		<set name="icon" val="icon.etc_sting_b_i00" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -732,6 +747,7 @@
 		<set name="default_action" val="CAPSULE" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="price" val="2" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -754,7 +770,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="60" />
-		<set name="price" val="5000" />
+		<set name="price" val="2" />
 		<set name="is_stackable" val="true" />
 	</item>
 	<item id="8554" type="EtcItem" name="Recipe: Red Mask of Victory (100%)">
@@ -775,6 +791,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="10" />
+		<set name="price" val="2" />
 		<set name="reuse_delay" val="20000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
@@ -788,6 +805,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="3" />
+		<set name="price" val="2" />
 		<!-- <set name="enchant_enabled" val="true" />NOTE: Retail typo. -->
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
@@ -800,7 +818,7 @@
 		<!-- Three year anniversary hair accessory souvenir. Uses two hair accessory slots. -->
 		<set name="icon" val="icon.accessory_party_hat_blue_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -824,7 +842,7 @@
 		<!-- Hair accessory worn by a bride at her wedding ceremony. This hair accessory can only be worn by females only. -->
 		<set name="icon" val="icon.accessory_flower_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -836,7 +854,7 @@
 		<!-- A fun, bear-shaped hair accessory. -->
 		<set name="icon" val="icon.accessory_bear_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -846,7 +864,7 @@
 		<!-- A fun, pig-shaped hair accessory. -->
 		<set name="icon" val="icon.accessory_pig_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -856,7 +874,7 @@
 		<!-- A festive jester hat with a split top. -->
 		<set name="icon" val="icon.accessory_jester_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -866,7 +884,7 @@
 		<!-- A Wizard Hat with a wide brim and bent tip. -->
 		<set name="icon" val="icon.accessory_magic_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -876,7 +894,7 @@
 		<!-- A stylish cap with a visor. -->
 		<set name="icon" val="icon.accessory_dandy_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -886,7 +904,7 @@
 		<!-- An extravagant chapeau adorned with feathers. -->
 		<set name="icon" val="icon.accessory_romantic_chaperon_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
@@ -896,7 +914,7 @@
 		<!-- Hair accessory used in overseas events. This item is designed for use in events only and cannot be exchanged or dropped. -->
 		<set name="icon" val="icon.accessory_iron_circlet_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
@@ -941,6 +959,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="20" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -957,6 +976,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="20" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -973,6 +993,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="20" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -989,6 +1010,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="20" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1005,6 +1027,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="20" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1021,6 +1044,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="20" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1040,6 +1064,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="1070" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1048,7 +1073,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">23</stat>
-			<stat type="mAtk">24</stat>
+			<stat type="mAtk">22</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1066,6 +1091,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1850" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1091,6 +1117,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="MITHRIL" />
 		<set name="weight" val="1120" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1116,6 +1143,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1570" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1141,6 +1169,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="1900" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="7" />
 		<set name="spiritshots" val="2" />
 		<set name="mp_consume" val="3" />
@@ -1168,6 +1197,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1560" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1193,6 +1223,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1300" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1220,6 +1251,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1830" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="6" />
 		<set name="spiritshots" val="2" />
 		<set name="mp_consume" val="4" />
@@ -1248,6 +1280,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1830" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="6" />
 		<set name="spiritshots" val="2" />
 		<set name="mp_consume" val="4" />
@@ -1276,6 +1309,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="1040" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1284,7 +1318,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">50</stat>
-			<stat type="mAtk">47</stat>
+			<stat type="mAtk">43</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1303,6 +1337,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1510" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1328,6 +1363,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="570" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1354,6 +1390,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1550" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1380,6 +1417,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="BRONZE" />
 		<set name="weight" val="1780" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1406,6 +1444,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="1090" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1432,6 +1471,7 @@
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="2090" />
+		<set name="price" val="768" />
 		<set name="soulshots" val="2" />
 		<set name="spiritshots" val="2" />
 		<set name="is_tradable" val="false" />
@@ -1456,6 +1496,7 @@
 		<set name="etcitem_type" val="COUPON" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="1" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
@@ -1466,6 +1507,7 @@
 		<set name="etcitem_type" val="COUPON" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="1" />
+		<set name="price" val="2" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />

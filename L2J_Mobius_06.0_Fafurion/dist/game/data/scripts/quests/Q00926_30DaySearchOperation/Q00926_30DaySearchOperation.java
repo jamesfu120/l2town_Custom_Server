@@ -23,8 +23,8 @@ package quests.Q00926_30DaySearchOperation;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -49,7 +49,7 @@ public class Q00926_30DaySearchOperation extends Quest
 	private static final int REMNANT_OF_THE_RIFT = 46787;
 	
 	// Misc
-	private static final QuestType QUEST_TYPE = QuestType.DAILY; // REPEATABLE, ONE_TIME, DAILY
+	private static final QuestFinishType QUEST_TYPE = QuestFinishType.DAILY; // REPEATABLE, ONE_TIME, DAILY
 	private static final int MIN_LEVEL = 95;
 	private static final int MAX_LEVEL = 102;
 	
@@ -82,11 +82,21 @@ public class Q00926_30DaySearchOperation extends Quest
 			}
 			case "34227-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "34227-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				if (player.getLevel() >= MIN_LEVEL)
 				{
 					if (getQuestItemsCount(player, REMNANT_OF_THE_RIFT) < 29)

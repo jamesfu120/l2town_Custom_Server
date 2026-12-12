@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client that an observation session has ended.<br>
+ * It is used to synchronize the state when a player stops observing another entity.
  * @author Skache
  */
 public class ObservationExit extends ServerPacket
@@ -34,11 +36,23 @@ public class ObservationExit extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * Creates a new {@code ObservationExit} packet using a {@code Location}.<br>
+	 * This constructor extracts the coordinates from the provided object.
+	 * @param location The {@code Location} containing the exit coordinates.
+	 */
 	public ObservationExit(Location location)
 	{
 		this(location.getX(), location.getY(), location.getZ());
 	}
 	
+	/**
+	 * Creates a new {@code ObservationExit} packet using specific coordinates.<br>
+	 * This constructor sets the position of the exit point.
+	 * @param x The x-coordinate of the exit.
+	 * @param y The y-coordinate of the exit.
+	 * @param z The z-coordinate of the exit.
+	 */
 	public ObservationExit(int x, int y, int z)
 	{
 		_x = x;

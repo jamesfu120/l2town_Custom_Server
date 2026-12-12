@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to remove a specific member from the pledge show list.<br>
+ * It is used to synchronize the visual display of pledges with the server state.
+ */
 public class PledgeShowMemberListDelete extends ServerPacket
 {
 	private final String _player;
 	
+	/**
+	 * Removes a player from the pledge show member list.<br>
+	 * This packet is sent to update the client view.
+	 * @param playerName The name of the player to remove.
+	 */
 	public PledgeShowMemberListDelete(String playerName)
 	{
 		_player = playerName;

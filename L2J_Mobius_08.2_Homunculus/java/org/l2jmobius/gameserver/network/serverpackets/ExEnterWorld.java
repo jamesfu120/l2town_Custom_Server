@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when a player successfully enters the game world.<br>
+ * It handles the initial synchronization of the world state for the connected user.
  * @author Mobius
  */
 public class ExEnterWorld extends ServerPacket
@@ -38,6 +40,11 @@ public class ExEnterWorld extends ServerPacket
 	private final int _epochInSeconds;
 	private final int _daylight;
 	
+	/**
+	 * Initializes a new {@code ExEnterWorld} packet.<br>
+	 * This constructor captures the current system time and timezone rules.<br>
+	 * It calculates the epoch seconds, standard offset, and daylight savings.
+	 */
 	public ExEnterWorld()
 	{
 		Instant now = Instant.now();

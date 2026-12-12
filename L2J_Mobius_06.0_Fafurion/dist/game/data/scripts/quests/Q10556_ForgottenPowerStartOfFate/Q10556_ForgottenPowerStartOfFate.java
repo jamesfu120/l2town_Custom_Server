@@ -152,7 +152,7 @@ public final class Q10556_ForgottenPowerStartOfFate extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated())
 		{
 			qs.startQuest();
 			switch (player.getPlayerClass())
@@ -384,6 +384,11 @@ public final class Q10556_ForgottenPowerStartOfFate extends Quest
 		}
 		else if (ask == 10338)
 		{
+			if ((qs == null) || !qs.isStarted())
+			{
+				return;
+			}
+			
 			switch (reply)
 			{
 				case 1:

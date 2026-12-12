@@ -194,6 +194,16 @@
 		<!-- STR+1, INT+1. -->
 		<icon>icon.accessory_jjoro_masj_i00</icon>
 		<operateType>P</operateType>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>STR</stat>
+			</effect>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="35010" toLevel="1" name="Refined Romantic Chapeau">
 		<!-- STR+1, INT+1. -->
@@ -1358,7 +1368,8 @@
 			<value level="3">521</value>
 		</effectPoint>
 		<hitTime>4000</hitTime>
-		<mpConsume>48</mpConsume>
+		<mpConsume>38</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="35034" toLevel="3" name="Item Skill: Fast Spell Casting">
@@ -1373,7 +1384,8 @@
 			<value level="3">521</value>
 		</effectPoint>
 		<hitTime>4000</hitTime>
-		<mpConsume>48</mpConsume>
+		<mpConsume>38</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
 	<skill id="35035" toLevel="1" name="Item Skill: Cleanse">
@@ -1754,15 +1766,15 @@
 			</effect>
 			<effect name="HpRegen">
 				<amount>2.31</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MpRegen">
 				<amount>1.54</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpRegen">
 				<amount>3.07</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MaxHp">
 				<amount>15</amount>
@@ -1811,15 +1823,15 @@
 			</effect>
 			<effect name="HpRegen">
 				<amount>2.31</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MpRegen">
 				<amount>1.54</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpRegen">
 				<amount>3.07</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MaxHp">
 				<amount>10</amount>

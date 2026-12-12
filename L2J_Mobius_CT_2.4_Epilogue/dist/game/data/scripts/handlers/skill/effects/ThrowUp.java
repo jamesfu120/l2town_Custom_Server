@@ -22,8 +22,8 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -33,29 +33,53 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Throw Up effect implementation.
+ * Handles the logic for the {@code ThrowUp} skill effect.<br>
+ * This class manages how a creature is launched into the air when affected by this specific mechanic.
  */
 public class ThrowUp extends AbstractEffect
 {
-	public ThrowUp(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code ThrowUp} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ThrowUp(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the bitmask for the effect flags.<br>
+	 * This method returns the {@code EffectFlag.STUNNED} mask.
+	 * @return The integer representation of the effect flags.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.STUNNED.getMask();
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the initial logic when a throw up effect begins.<br>
+	 * It calculates a new destination based on the distance between the two creatures.<br>
+	 * The affected creature is then moved to that location and updated in the game world.
+	 * @param effector The {@code Creature} who cast the skill.
+	 * @param effected The {@code Creature} who is being moved by the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		// Get current position of the Creature.
 		final int curX = effected.getX();
@@ -63,12 +87,14 @@ public class ThrowUp extends AbstractEffect
 		final int curZ = effected.getZ();
 		
 		// Calculate distance between effector and effected current position.
-		final double dx = effector.getX() - curX;
-		final double dy = effector.getY() - curY;
+		final int effectorX = effector.getX();
+		final int effectorY = effector.getY();
+		final double dx = effectorX - curX;
+		final double dy = effectorY - curY;
 		final double distance = Math.sqrt((dx * dx) + (dy * dy));
 		if (distance > 2000)
 		{
-			LOGGER.info("EffectThrow was going to use invalid coordinates for characters, getEffected: " + curX + "," + curY + " and getEffector: " + effector.getX() + "," + effector.getY());
+			LOGGER.info("EffectThrow was going to use invalid coordinates for characters, getEffected: " + curX + "," + curY + " and getEffector: " + effectorX + "," + effectorY);
 			return;
 		}
 		
@@ -97,10 +123,10 @@ public class ThrowUp extends AbstractEffect
 		cos = dx / distance;
 		
 		// Calculate the new destination with offset included.
-		final int x = effector.getX() - (int) (offset * cos);
-		final int y = effector.getY() - (int) (offset * sin);
-		final int z = effected.getZ();
-		final Location destination = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), x, y, z, effected.getInstanceId());
+		final int x = effectorX - (int) (offset * cos);
+		final int y = effectorY - (int) (offset * sin);
+		final int z = curZ;
+		final Location destination = GeoEngine.getInstance().getValidLocation(curX, curY, curZ, x, y, z, effected.getInstanceWorld());
 		effected.broadcastPacket(new FlyToLocation(effected, destination, FlyType.THROW_UP));
 		effected.setXYZ(destination);
 		effected.broadcastPacket(new ValidateLocation(effected));

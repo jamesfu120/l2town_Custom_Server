@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Special Mission: Nornil's Garden (10567)
  * @URL https://l2wiki.com/Special_Mission:_Nornil%27s_Garden
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10567_SpecialMissionNornilsGarden extends Quest
 {
@@ -84,36 +84,66 @@ public class Q10567_SpecialMissionNornilsGarden extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-08.html": // PENNY
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "30499-03.html": // TAPOY
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "33780-03.html": // HESET
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
 			}
 			case "33780-05.html": // HESET
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				giveItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, 1);
 				htmltext = event;
 				break;
 			}
 			case "usescroll":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				// TODO: force player to use item SCROLL_OF_ESCAPE_TOWN_OF_ADEN
 				player.teleToLocation(TOWN_OF_ADEN); // Town of Aden near Npc Penny - temp solution
 				takeItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, -1); // remove SOE - temp solution
@@ -121,6 +151,11 @@ public class Q10567_SpecialMissionNornilsGarden extends Quest
 			}
 			case "34413-10.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				// Rewards
 				giveItems(player, SCROLL_OF_ESCAPE_NORNIL_CAVE, 1);
 				addExpAndSp(player, 1193302530L, 1193280);

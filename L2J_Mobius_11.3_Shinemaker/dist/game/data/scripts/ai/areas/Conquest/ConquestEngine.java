@@ -29,11 +29,9 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.concurrent.ScheduledFuture;
 import java.util.logging.Level;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.ConquestConfig;
 import org.l2jmobius.gameserver.data.xml.DethroneShopData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -60,14 +58,16 @@ import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneSeasonI
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Conquest Engine.
- * @author CostyKiller
+ * Manages the core logic and mechanics for the conquest system.<br>
+ * This class handles zone ownership, rewards, and related events within {@code ConquestZone} areas.
+ * @author CostyKiller, Mobius
  */
 public class ConquestEngine extends Script
 {
 	private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 	private static final ConquestPointData CONQUEST_POINT_DATA = ConquestPointData.getInstance();
 	private static final int BLOODY_COIN = 80306;
+	private static final ConquestZone CONQUEST_ZONE = ZoneManager.getInstance().getZoneByName("conquest", ConquestZone.class);
 	private static final boolean DEBUG = false; // Set it true to display point related messages into server console.
 	
 	// Queries
@@ -99,10 +99,12 @@ public class ConquestEngine extends Script
 	protected int _currentCycle;
 	protected long _conquestSeasonEnd;
 	
-	// Tasks
-	protected ScheduledFuture<?> _scheduledOpenAccessStartTask;
-	protected ScheduledFuture<?> _scheduledOpenAccessEndTask;
-	
+	/**
+	 * Initializes the {@code ConquestEngine} instance.<br>
+	 * This constructor checks if the conquest system is enabled in the configuration.<br>
+	 * If enabled, it calls {@code init()} and {@code load()} to start the engine.<br>
+	 * If disabled, it logs a message indicating that the system is inactive.
+	 */
 	public ConquestEngine()
 	{
 		if (ConquestConfig.CONQUEST_SYSTEM_ENABLED)
@@ -124,6 +126,105 @@ public class ConquestEngine extends Script
 		}
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "OPEN_ACCESS_START":
+			{
+				if (!ConquestConfig.CONQUEST_SYSTEM_ENABLED)
+				{
+					return;
+				}
+				
+				_isConquestAvailable = true;
+				GlobalVariablesManager.getInstance().set(CONQUEST_AVAILABLE_VAR, true);
+				
+				// Current Conquest Status
+				long millisToEnd = getMillisUntilOpenAccessEnd();
+				final long numDays = millisToEnd / 86400000;
+				millisToEnd %= 86400000;
+				final long numHours = millisToEnd / 3600000;
+				millisToEnd %= 3600000;
+				final long numMins = millisToEnd / 60000;
+				
+				// Message on console when is open
+				LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Access: is Open, Closes in: " + numDays + " days, " + numHours + " hours and " + numMins + " mins.");
+				for (Player onlinePlayer : World.getPlayers())
+				{
+					onlinePlayer.sendPacket(new ExDethroneSeasonInfo(true));
+				}
+				
+				World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THE_PATH_TO_THE_CONQUEST_WORLD_IS_OPEN_YOU_CAN_GET_THERE_ON_MONDAYS_TUESDAYS_WEDNESDAYS_AND_THURSDAYS_FROM_10_00_TILL_14_00_AND_FROM_22_00_TILL_00_00_AND_ON_FRIDAYS_SATURDAYS_AND_SUNDAYS_FROM_20_00_TILL_01_00_OF_THE_FOLLOWING_DAY_SERVER_TIME_PVP_IS_DISABLED_FROM_20_00_TILL_22_00_FOR_2_HOURS_BECAUSE_THE_NEW_WORLD_EXPLORATION_IS_UNDER_WAY));
+				startScriptTimer("OPEN_ACCESS_END", getMillisUntilOpenAccessEnd());
+				break;
+			}
+			case "OPEN_ACCESS_END":
+			{
+				_isConquestAvailable = false;
+				GlobalVariablesManager.getInstance().set(CONQUEST_AVAILABLE_VAR, false);
+				if (!GlobalVariablesManager.getInstance().hasVariable(CONQUEST_CONNECTED_VAR))
+				{
+					GlobalVariablesManager.getInstance().set(CONQUEST_CONNECTED_VAR, false);
+				}
+				
+				// Current Conquest Status
+				long millisToEnd2 = getMillisUntilOpenAccessStart();
+				final long numDays2 = millisToEnd2 / 86400000;
+				millisToEnd2 %= 86400000;
+				final long numHours2 = millisToEnd2 / 3600000;
+				millisToEnd2 %= 3600000;
+				final long numMins2 = millisToEnd2 / 60000;
+				
+				// Message on console when is closed
+				LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Access: is Closed, Opens in: " + numDays2 + " days, " + numHours2 + " hours and " + numMins2 + " mins.");
+				for (Player onlinePlayer : World.getPlayers())
+				{
+					onlinePlayer.sendPacket(new ExDethroneSeasonInfo(false));
+				}
+				
+				World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THE_PATH_TO_THE_CONQUEST_WORLD_IS_CLOSED_YOU_CAN_GET_THERE_ON_MONDAYS_TUESDAYS_WEDNESDAYS_AND_THURSDAYS_FROM_10_00_TILL_14_00_AND_FROM_22_00_TILL_00_00_AND_ON_FRIDAYS_SATURDAYS_AND_SUNDAYS_FROM_20_00_TILL_01_00_OF_THE_FOLLOWING_DAY_SERVER_TIME_PVP_IS_DISABLED_FROM_20_00_TILL_22_00_FOR_2_HOURS_BECAUSE_THE_NEW_WORLD_EXPLORATION_IS_UNDER_WAY));
+				
+				// Teleport players to origin location if Open Access ends.
+				for (Player zonePlayer : CONQUEST_ZONE.getPlayersInside())
+				{
+					if (!zonePlayer.isGM())
+					{
+						final PlayerVariables vars = zonePlayer.getVariables();
+						Location location = new Location(147458, 26903, -2206); // Aden center if no location stored
+						if (vars.contains(PlayerVariables.CONQUEST_ORIGIN))
+						{
+							final int[] loc = vars.getIntArray(PlayerVariables.CONQUEST_ORIGIN, ";");
+							if ((loc != null) && (loc.length == 3))
+							{
+								location = new Location(loc[0], loc[1], loc[2]);
+							}
+							
+							zonePlayer.teleToLocation(location);
+							vars.remove(PlayerVariables.CONQUEST_ORIGIN);
+						}
+						else
+						{
+							zonePlayer.teleToLocation(location);
+						}
+					}
+				}
+				
+				init();
+				
+				// Reset Cycle when access closes if conditions are met
+				setNewConquestSeasonEnd();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Loads the initial conquest data from the database or configuration.<br>
+	 * This method initializes the current cycle and season end values.<br>
+	 * It also logs the current access status and point totals to the logger.
+	 */
 	private void load()
 	{
 		// Current Conquest Status
@@ -134,8 +235,10 @@ public class ConquestEngine extends Script
 		millisToEnd %= 3600000;
 		final long numMins = millisToEnd / 60000;
 		String status = _isConquestAvailable ? "is Open, Closes in: " : "is Closed, Opens in: ";
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Access: " + status + numDays + " days, " + numHours + " hours and " + numMins + " mins.");
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Season End: " + DATE_FORMAT.format(Instant.ofEpochMilli(System.currentTimeMillis() + getMillisToConquestSeasonEnd()).atZone(java.time.ZoneId.systemDefault())));
+		
+		final String simpleName = ConquestEngine.class.getSimpleName();
+		LOGGER.info(simpleName + ": Conquest Access: " + status + numDays + " days, " + numHours + " hours and " + numMins + " mins.");
+		LOGGER.info(simpleName + ": Conquest Season End: " + DATE_FORMAT.format(Instant.ofEpochMilli(System.currentTimeMillis() + getMillisToConquestSeasonEnd()).atZone(java.time.ZoneId.systemDefault())));
 		
 		// Current Cycle Status
 		boolean loaded = false;
@@ -144,29 +247,35 @@ public class ConquestEngine extends Script
 		if ((_currentCycle != 0) && (_conquestSeasonEnd != 0))
 		{
 			loaded = true;
-			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Cycle data loaded from database.");
+			LOGGER.info(simpleName + ": Conquest Cycle data loaded from database.");
 		}
 		
 		if (!loaded)
 		{
 			_currentCycle = ConquestConfig.CONQUEST_CURRENT_CYCLE;
 			_conquestSeasonEnd = ConquestConfig.CONQUEST_SEASON_END;
-			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Cycle data loaded from ConquestConfig.");
+			LOGGER.info(simpleName + ": Conquest Cycle data loaded from ConquestConfig.");
 		}
 		
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Current cycle: " + _currentCycle);
+		LOGGER.info(simpleName + ": Conquest Current cycle: " + _currentCycle);
 		setNewConquestSeasonEnd();
 		
 		// Current Points
 		addKillId(CONQUEST_POINT_DATA.getPointsInfo().keySet());
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Server Points: " + getServerPoints());
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest " + getZoneNameById(1) + " Zone points: " + getZonePoints(1));
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest " + getZoneNameById(2) + " Zone points: " + getZonePoints(2));
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest " + getZoneNameById(3) + " Zone points: " + getZonePoints(3));
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest " + getZoneNameById(4) + " Zone points: " + getZonePoints(4));
-		LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest " + getZoneNameById(5) + " Zone points: " + getZonePoints(5));
+		LOGGER.info(simpleName + ": Conquest Server Points: " + getServerPoints());
+		LOGGER.info(simpleName + ": Conquest " + getZoneNameById(1) + " Zone points: " + getZonePoints(1));
+		LOGGER.info(simpleName + ": Conquest " + getZoneNameById(2) + " Zone points: " + getZonePoints(2));
+		LOGGER.info(simpleName + ": Conquest " + getZoneNameById(3) + " Zone points: " + getZonePoints(3));
+		LOGGER.info(simpleName + ": Conquest " + getZoneNameById(4) + " Zone points: " + getZonePoints(4));
+		LOGGER.info(simpleName + ": Conquest " + getZoneNameById(5) + " Zone points: " + getZonePoints(5));
 	}
 	
+	/**
+	 * Updates the conquest season end timestamp.<br>
+	 * This method checks if a new season end needs to be calculated based on the current time or configuration.<br>
+	 * It handles cycle transitions and broadcasts messages to all players when a cycle ends.<br>
+	 * Database records are updated whenever the season end is refreshed.
+	 */
 	protected void setNewConquestSeasonEnd()
 	{
 		_conquestSeasonEnd = GlobalVariablesManager.getInstance().getLong(CONQUEST_SEASON_END_VAR, 0);
@@ -195,11 +304,13 @@ public class ConquestEngine extends Script
 				final SystemMessage sm = new SystemMessage(SystemMessageId.THE_CONQUEST_CYCLE_S1_IS_OVER);
 				sm.addInt(_currentCycle);
 				World.broadcastToAllOnlinePlayers(sm);
-				LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Cycle: " + _currentCycle + " is now over.");
+				
+				final String simpleName = ConquestEngine.class.getSimpleName();
+				LOGGER.info(simpleName + ": Conquest Cycle: " + _currentCycle + " is now over.");
 				
 				// Update Conquest Season End
 				_conquestSeasonEnd = System.currentTimeMillis() + getMillisToConquestSeasonEnd();
-				LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Season End was updated.");
+				LOGGER.info(simpleName + ": Conquest Season End was updated.");
 				
 				// Update db
 				saveConquestCycleData();
@@ -212,14 +323,17 @@ public class ConquestEngine extends Script
 				final SystemMessage sm2 = new SystemMessage(SystemMessageId.THE_CONQUEST_CYCLE_S1_HAS_BEGUN);
 				sm2.addInt(_nextCycle);
 				World.broadcastToAllOnlinePlayers(sm2);
-				LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Cycle: " + _nextCycle + " has begun.");
+				LOGGER.info(simpleName + ": Conquest Cycle: " + _nextCycle + " has begun.");
 				resetConquestData();
 			}
 		}
 	}
 	
 	/**
-	 * @return time in millis until season ends.
+	 * Calculates the time remaining until the next conquest season ends.<br>
+	 * This method compares the current system time against the scheduled reset date and time.<br>
+	 * It accounts for custom configuration values and month-end logic.
+	 * @return The number of milliseconds remaining until the season ends.
 	 */
 	private long getMillisToConquestSeasonEnd()
 	{
@@ -228,8 +342,10 @@ public class ConquestEngine extends Script
 		
 		// Find the time of the next season end.
 		long millisUntilSeasonEnd = 0;
-		String customConfigDate = String.format("%d-%02d-%02d", now.getYear(), now.getMonthValue(), Integer.parseInt(ConquestConfig.CONQUEST_RESET_DAY));
-		String defaultConfigDate = String.format("%d-%02d-%02d", now.getYear(), now.getMonthValue(), now.toLocalDate().lengthOfMonth());
+		final int year = now.getYear();
+		final int monthValue = now.getMonthValue();
+		String customConfigDate = String.format("%d-%02d-%02d", year, monthValue, Integer.parseInt(ConquestConfig.CONQUEST_RESET_DAY));
+		String defaultConfigDate = String.format("%d-%02d-%02d", year, monthValue, now.toLocalDate().lengthOfMonth());
 		
 		// default config adds one day to last day of month
 		if (Integer.valueOf(ConquestConfig.CONQUEST_RESET_DAY) == 01)
@@ -253,7 +369,10 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * @return time in millis until open access starts.
+	 * Calculates the time remaining until the next open access window begins.<br>
+	 * This method checks the current day and time against the configured conquest schedules.<br>
+	 * It returns 0 if the current time is already within an active window.
+	 * @return The number of milliseconds until the start of the next available window.
 	 */
 	private long getMillisUntilOpenAccessStart()
 	{
@@ -262,7 +381,8 @@ public class ConquestEngine extends Script
 		
 		// Find the closest start time of the next available window.
 		long millisUntilOpenAccessStart = 0;
-		if (ConquestConfig.CONQUEST_AVAILABLE_DAYS1.contains(now.getDayOfWeek().getValue()))
+		final int dayOfWeekValue = now.getDayOfWeek().getValue();
+		if (ConquestConfig.CONQUEST_AVAILABLE_DAYS1.contains(dayOfWeekValue))
 		{
 			final LocalDateTime startTime1 = LocalDateTime.of(now.toLocalDate(), LocalTime.parse(ConquestConfig.CONQUEST_START_HOUR1));
 			final LocalDateTime endTime1 = LocalDateTime.of(now.toLocalDate(), LocalTime.parse(ConquestConfig.CONQUEST_END_HOUR1));
@@ -284,7 +404,7 @@ public class ConquestEngine extends Script
 				millisUntilOpenAccessStart = ChronoUnit.MILLIS.between(now, startTime1);
 			}
 		}
-		else if (ConquestConfig.CONQUEST_AVAILABLE_DAYS2.contains(now.getDayOfWeek().getValue()))
+		else if (ConquestConfig.CONQUEST_AVAILABLE_DAYS2.contains(dayOfWeekValue))
 		{
 			final LocalDateTime startTime3 = LocalDateTime.of(now.toLocalDate(), LocalTime.parse(ConquestConfig.CONQUEST_START_HOUR3));
 			
@@ -304,7 +424,11 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * @return time in millis until open access ends.
+	 * Calculates the remaining time until the current open access window ends.<br>
+	 * This method checks the current day and hour against the configuration settings.<br>
+	 * It returns the difference in milliseconds between now and the end of the active period.<br>
+	 * If no active window is found or if the time has already passed, it returns 0.
+	 * @return the number of milliseconds remaining until the open access period ends.
 	 */
 	private long getMillisUntilOpenAccessEnd()
 	{
@@ -313,7 +437,8 @@ public class ConquestEngine extends Script
 		
 		// Find the closest end time of the next available window.
 		long millisUntilOpenAccessEnd = 0;
-		if (ConquestConfig.CONQUEST_AVAILABLE_DAYS1.contains(now.getDayOfWeek().getValue()))
+		final int dayOfWeekValue = now.getDayOfWeek().getValue();
+		if (ConquestConfig.CONQUEST_AVAILABLE_DAYS1.contains(dayOfWeekValue))
 		{
 			final LocalDateTime startTime1 = LocalDateTime.of(now.toLocalDate(), LocalTime.parse(ConquestConfig.CONQUEST_START_HOUR1));
 			final LocalDateTime endTime1 = LocalDateTime.of(now.toLocalDate(), LocalTime.parse(ConquestConfig.CONQUEST_END_HOUR1));
@@ -333,7 +458,7 @@ public class ConquestEngine extends Script
 				millisUntilOpenAccessEnd = 0;
 			}
 		}
-		else if (ConquestConfig.CONQUEST_AVAILABLE_DAYS2.contains(now.getDayOfWeek().getValue()))
+		else if (ConquestConfig.CONQUEST_AVAILABLE_DAYS2.contains(dayOfWeekValue))
 		{
 			final LocalDateTime startTime3 = LocalDateTime.of(now.toLocalDate(), LocalTime.parse(ConquestConfig.CONQUEST_START_HOUR3));
 			final LocalDateTime endTime3 = LocalDateTime.of(now.toLocalDate().plusDays(1), LocalTime.parse(ConquestConfig.CONQUEST_END_HOUR3));
@@ -350,6 +475,12 @@ public class ConquestEngine extends Script
 		return millisUntilOpenAccessEnd;
 	}
 	
+	/**
+	 * Initializes the conquest availability status.<br>
+	 * This method checks if the conquest schedule is enabled in {@code ConquestConfig}.<br>
+	 * If disabled, it sets the availability to {@code true}.<br>
+	 * Otherwise, it updates the current access status.
+	 */
 	protected void init()
 	{
 		// Schedule not enabled means conquest is available all time
@@ -368,97 +499,20 @@ public class ConquestEngine extends Script
 		updateOpenAccessStatus();
 	}
 	
+	/**
+	 * Schedules tasks to manage the opening and closing of conquest access.<br>
+	 * It updates global variables and notifies all players when status changes.<br>
+	 * This method also handles player teleportation when access ends.
+	 */
 	private synchronized void updateOpenAccessStatus()
 	{
-		_scheduledOpenAccessStartTask = ThreadPool.schedule(() ->
-		{
-			if (!ConquestConfig.CONQUEST_SYSTEM_ENABLED)
-			{
-				return;
-			}
-			
-			_isConquestAvailable = true;
-			GlobalVariablesManager.getInstance().set(CONQUEST_AVAILABLE_VAR, true);
-			
-			// Current Conquest Status
-			long millisToEnd = getMillisUntilOpenAccessEnd();
-			final long numDays = millisToEnd / 86400000;
-			millisToEnd %= 86400000;
-			final long numHours = millisToEnd / 3600000;
-			millisToEnd %= 3600000;
-			final long numMins = millisToEnd / 60000;
-			
-			// Message on console when is open
-			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Access: is Open, Closes in: " + numDays + " days, " + numHours + " hours and " + numMins + " mins.");
-			for (Player player : World.getPlayers())
-			{
-				player.sendPacket(new ExDethroneSeasonInfo(true));
-			}
-			
-			World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THE_PATH_TO_THE_CONQUEST_WORLD_IS_OPEN_YOU_CAN_GET_THERE_ON_MONDAYS_TUESDAYS_WEDNESDAYS_AND_THURSDAYS_FROM_10_00_TILL_14_00_AND_FROM_22_00_TILL_00_00_AND_ON_FRIDAYS_SATURDAYS_AND_SUNDAYS_FROM_20_00_TILL_01_00_OF_THE_FOLLOWING_DAY_SERVER_TIME_PVP_IS_DISABLED_FROM_20_00_TILL_22_00_FOR_2_HOURS_BECAUSE_THE_NEW_WORLD_EXPLORATION_IS_UNDER_WAY));
-			_scheduledOpenAccessEndTask = ThreadPool.schedule(() ->
-			{
-				_isConquestAvailable = false;
-				GlobalVariablesManager.getInstance().set(CONQUEST_AVAILABLE_VAR, false);
-				if (!GlobalVariablesManager.getInstance().hasVariable(CONQUEST_CONNECTED_VAR))
-				{
-					GlobalVariablesManager.getInstance().set(CONQUEST_CONNECTED_VAR, false);
-				}
-				
-				// Current Conquest Status
-				long millisToEnd2 = getMillisUntilOpenAccessStart();
-				final long numDays2 = millisToEnd2 / 86400000;
-				millisToEnd2 %= 86400000;
-				final long numHours2 = millisToEnd2 / 3600000;
-				millisToEnd2 %= 3600000;
-				final long numMins2 = millisToEnd2 / 60000;
-				
-				// Message on console when is closed
-				LOGGER.info(ConquestEngine.class.getSimpleName() + ": Conquest Access: is Closed, Opens in: " + numDays2 + " days, " + numHours2 + " hours and " + numMins2 + " mins.");
-				for (Player player : World.getPlayers())
-				{
-					player.sendPacket(new ExDethroneSeasonInfo(false));
-				}
-				
-				World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.THE_PATH_TO_THE_CONQUEST_WORLD_IS_CLOSED_YOU_CAN_GET_THERE_ON_MONDAYS_TUESDAYS_WEDNESDAYS_AND_THURSDAYS_FROM_10_00_TILL_14_00_AND_FROM_22_00_TILL_00_00_AND_ON_FRIDAYS_SATURDAYS_AND_SUNDAYS_FROM_20_00_TILL_01_00_OF_THE_FOLLOWING_DAY_SERVER_TIME_PVP_IS_DISABLED_FROM_20_00_TILL_22_00_FOR_2_HOURS_BECAUSE_THE_NEW_WORLD_EXPLORATION_IS_UNDER_WAY));
-				
-				// Teleport players to origin location if Open Access ends.
-				ConquestZone conquestZone = (ConquestZone) ZoneManager.getInstance().getZoneByName("conquest");
-				for (Player player : conquestZone.getPlayersInside())
-				{
-					if (!player.isGM())
-					{
-						
-						final PlayerVariables vars = player.getVariables();
-						Location location = new Location(147458, 26903, -2206); // Aden center if no location stored
-						if (vars.contains(PlayerVariables.CONQUEST_ORIGIN))
-						{
-							final int[] loc = vars.getIntArray(PlayerVariables.CONQUEST_ORIGIN, ";");
-							if ((loc != null) && (loc.length == 3))
-							{
-								location = new Location(loc[0], loc[1], loc[2]);
-							}
-							
-							player.teleToLocation(location);
-							vars.remove(PlayerVariables.CONQUEST_ORIGIN);
-						}
-						else
-						{
-							player.teleToLocation(location);
-						}
-					}
-				}
-				
-				init();
-				
-				// Reset Cycle when access closes if conditions are met
-				setNewConquestSeasonEnd();
-			}, getMillisUntilOpenAccessEnd());
-		}, getMillisUntilOpenAccessStart());
+		startScriptTimer("OPEN_ACCESS_START", getMillisUntilOpenAccessStart());
 	}
 	
 	/**
-	 * Reset conquest data in database
+	 * Resets all conquest related data for the current cycle.<br>
+	 * This method saves existing season data before clearing previous records.<br>
+	 * It ensures that old player and server statistics are wiped from memory.
 	 */
 	public void resetConquestData()
 	{
@@ -470,7 +524,8 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Save conquest cycle data to database
+	 * Saves the current conquest cycle information to the database.<br>
+	 * This method updates global variables and persists the {@code ConquestEngine} state.
 	 */
 	public void saveConquestCycleData()
 	{
@@ -481,7 +536,9 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Save conquest previous season rank list data to database
+	 * Saves the ranking data from the previous conquest season to the database.<br>
+	 * This method clears existing temporary records and persists the final results.<br>
+	 * It handles {@code SQLException} by logging a severe error message.
 	 */
 	public void saveConquestPrevSeasonRanklistData()
 	{
@@ -501,7 +558,8 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Save conquest previous season points to database
+	 * Saves the server points and soul orbs from the previous season.<br>
+	 * This method updates the global variables for historical tracking.
 	 */
 	public void saveConquestPrevSeasonServerData()
 	{
@@ -512,7 +570,10 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Reset conquest previous season data from database
+	 * Resets the server-wide conquest data for the next season.<br>
+	 * This method sets {@code CONQUEST_SERVER_POINTS_VAR} and {@code CONQUEST_SERVER_SOUL_ORBS_VAR} to {@code 0}.<br>
+	 * It also resets the points for specific zones like ASA, Anima, and Nox.<br>
+	 * Finally, it saves the updated values using {@code GlobalVariablesManager}.
 	 */
 	public void resetConquestPrevSeasonServerData()
 	{
@@ -531,7 +592,9 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Reset conquest previous season player data from database
+	 * Resets the personal points and rewards received for all players from the previous season.<br>
+	 * This method updates offline player data in the database.<br>
+	 * It also clears these variables for all currently online players.
 	 */
 	public void resetConquestPrevSeasonPlayerData()
 	{
@@ -562,9 +625,10 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Sets the Attack Points.
-	 * @param player the player to set points for
-	 * @param attackPoints the attack points amount to set
+	 * Updates the conquest attack points for a specific player.<br>
+	 * This method adds the provided amount to the current total.
+	 * @param player The {@code Player} whose points are being updated.
+	 * @param attackPoints The number of points to add to the player's total.
 	 */
 	public void setAttackPoints(Player player, int attackPoints)
 	{
@@ -577,9 +641,10 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Sets the Life Points.
-	 * @param player the player to set points for
-	 * @param lifePoints the life points amount to set
+	 * Updates the conquest life points for a specific player.<br>
+	 * This method adds the provided value to the current life points.
+	 * @param player The {@code Player} object to update.
+	 * @param lifePoints The amount of life points to add.
 	 */
 	public void setLifePoints(Player player, int lifePoints)
 	{
@@ -592,9 +657,10 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Sets the Conquest Personal Points.
-	 * @param player the activeChar
-	 * @param personalPoints the personal points amount to set
+	 * Updates the personal points for a specific {@code Player}.<br>
+	 * This method adds the provided {@code personalPoints} to the current total.
+	 * @param player The {@code Player} whose points are being updated.
+	 * @param personalPoints The amount of points to add to the player's total.
 	 */
 	public void setPersonalPoints(Player player, long personalPoints)
 	{
@@ -607,39 +673,45 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Sets the Conquest Server Points.
-	 * @param player the activeChar
-	 * @param serverPoints the server points amount to set
+	 * Updates the total server points for a specific player.<br>
+	 * This method adds the provided amount to the current global server points.
+	 * @param player The {@code Player} object receiving the update.
+	 * @param serverPoints The amount of points to add to the total.
 	 */
 	public void setServerPoints(Player player, long serverPoints)
 	{
 		if (DEBUG)
 		{
-			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Server Points updated from " + getServerPoints() + " to " + (getServerPoints() + serverPoints) + ".");
+			final long currentServerPoints = getServerPoints();
+			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Server Points updated from " + currentServerPoints + " to " + (currentServerPoints + serverPoints) + ".");
 		}
 		
 		GlobalVariablesManager.getInstance().set(CONQUEST_SERVER_POINTS_VAR, getServerPoints() + serverPoints);
 	}
 	
 	/**
-	 * Sets the Conquest Soul Orbs.
-	 * @param player the activeChar
-	 * @param serverSoulOrbs the server soul orbs amount to set
+	 * Updates the total amount of server soul orbs.<br>
+	 * This method adds the specified value to the current global count.
+	 * @param player The {@code Player} object associated with this action.
+	 * @param serverSoulOrbs The amount of soul orbs to add to the total.
 	 */
 	public void setServerSoulOrbs(Player player, long serverSoulOrbs)
 	{
 		if (DEBUG)
 		{
-			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Soul Orbs updated from " + getServerSoulOrbs() + " to " + (getServerSoulOrbs() + serverSoulOrbs) + ".");
+			final long currentServerSoulOrbs = getServerSoulOrbs();
+			LOGGER.info(ConquestEngine.class.getSimpleName() + ": Soul Orbs updated from " + currentServerSoulOrbs + " to " + (currentServerSoulOrbs + serverSoulOrbs) + ".");
 		}
 		
 		GlobalVariablesManager.getInstance().set(CONQUEST_SERVER_SOUL_ORBS_VAR, getServerSoulOrbs() + serverSoulOrbs);
 	}
 	
 	/**
-	 * Gets the Conquest Zone name by id.
-	 * @param zoneId the zone id
-	 * @return
+	 * Retrieves the name of a conquest zone based on its unique identifier.<br>
+	 * This method maps specific {@code int} IDs to their corresponding string names.<br>
+	 * It returns {@code "NONE"} if the provided ID does not match any known zone.
+	 * @param zoneId The unique identifier for the zone.
+	 * @return The name of the zone as a {@code String}.
 	 */
 	public String getZoneNameById(int zoneId)
 	{
@@ -665,15 +737,19 @@ public class ConquestEngine extends Script
 			{
 				return "IGNIS";
 			}
+			default:
+			{
+				return "NONE";
+			}
 		}
-		
-		return "NONE";
 	}
 	
 	/**
-	 * Sets the Conquest Zone Points.
-	 * @param zonePoints the zone points amount to set
-	 * @param zoneId the zone id to set points for
+	 * Updates the points for a specific conquest zone.<br>
+	 * This method adds the specified amount to the current zone total.<br>
+	 * It ignores updates if the zone name is {@code NONE}.
+	 * @param zoneId The unique identifier of the zone.
+	 * @param zonePoints The number of points to add to the zone.
 	 */
 	public void setZonePoints(int zoneId, int zonePoints)
 	{
@@ -689,14 +765,16 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Updates the conquest points.
-	 * @param player the activeChar
-	 * @param personalPoints the personal points
-	 * @param serverPoints the server points
-	 * @param serverSoulOrbs the server soul orbs
-	 * @param zonePoints the zone points
-	 * @param zoneId the zone id
-	 * @param useRates if {@code true} it will use Conquest rates multipliers
+	 * Updates the conquest points for a specific player and zone.<br>
+	 * This method applies optional multipliers based on server configuration.<br>
+	 * It ensures that updates are thread-safe using synchronization.
+	 * @param player The {@code Player} object to receive point updates.
+	 * @param personalPoints The amount of personal points to add.
+	 * @param serverPoints The amount of server points to add.
+	 * @param serverSoulOrbs The amount of server soul orbs to add.
+	 * @param zonePoints The amount of points to add to the specific zone.
+	 * @param zoneId The unique identifier for the {@code ZoneId}.
+	 * @param useRates A boolean flag that determines if configuration multipliers should be applied.
 	 */
 	public synchronized void updatePoints(Player player, int personalPoints, int serverPoints, int serverSoulOrbs, int zonePoints, int zoneId, boolean useRates)
 	{
@@ -724,9 +802,11 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Gets the Conquest attack points.
-	 * @param player the player to get points for
-	 * @return the attack points amount
+	 * Retrieves the current attack points for a specific {@code Player}.<br>
+	 * It looks up the value from the player's variables.<br>
+	 * If no value is found, it returns the default amount from {@code ConquestConfig}.
+	 * @param player The {@code Player} whose attack points are being retrieved.
+	 * @return The current number of attack points as an {@code int}.
 	 */
 	public int getAttackPoints(Player player)
 	{
@@ -734,9 +814,11 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Gets the Conquest life points.
-	 * @param player the player to get points for
-	 * @return the life points amount
+	 * Retrieves the current life points for a specific {@code Player}.<br>
+	 * It looks up the value from the player's variables.<br>
+	 * If no value is found, it returns the default amount from {@code ConquestConfig}.
+	 * @param player The {@code Player} whose life points are being retrieved.
+	 * @return The current life points as an {@code int}.
 	 */
 	public int getLifePoints(Player player)
 	{
@@ -744,9 +826,11 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Gets the Conquest personal points.
-	 * @param player the player to get points for
-	 * @return the personal points amount
+	 * Retrieves the personal conquest points for a specific player.<br>
+	 * It looks up the value from the {@code PlayerVariables} collection.<br>
+	 * If no value is found, it returns {@code 0}.
+	 * @param player The {@code Player} whose points are being retrieved.
+	 * @return The number of personal conquest points as a {@code long}.
 	 */
 	public long getPersonalPoints(Player player)
 	{
@@ -754,8 +838,10 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Gets the Conquest server points.
-	 * @return the server points amount
+	 * Retrieves the current server points.<br>
+	 * This value is fetched from the {@code GlobalVariablesManager}.<br>
+	 * It returns a default value of {@code 0} if no data exists.
+	 * @return The total number of server points as a {@code long}.
 	 */
 	public long getServerPoints()
 	{
@@ -763,8 +849,9 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Gets the Conquest soul orbs.
-	 * @return the soul orbs amount
+	 * Retrieves the current amount of server soul orbs.<br>
+	 * This value is fetched from the global variables manager.
+	 * @return The total number of server soul orbs as a {@code long}.
 	 */
 	public long getServerSoulOrbs()
 	{
@@ -772,15 +859,26 @@ public class ConquestEngine extends Script
 	}
 	
 	/**
-	 * Gets the Conquest zone points.
-	 * @param zoneId the zone id to get point for
-	 * @return the server points amount
+	 * Retrieves the current points for a specific zone.<br>
+	 * This method looks up the value from the global variables manager.<br>
+	 * It returns 0 if no points are found.
+	 * @param zoneId The unique identifier of the zone to check.
+	 * @return The number of points associated with the zone.
 	 */
 	public int getZonePoints(int zoneId)
 	{
 		return GlobalVariablesManager.getInstance().getInt("CONQUEST_ZONE_" + getZoneNameById(zoneId) + "_POINTS", 0);
 	}
 	
+	/**
+	 * This method handles the logic when an {@code Npc} is killed.<br>
+	 * It updates conquest points for the {@code Player} who dealt the killing blow.<br>
+	 * Points are also awarded to nearby party members if they are alive.<br>
+	 * The logic only executes if conquest is currently available.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates whether the kill was from a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -805,6 +903,12 @@ public class ConquestEngine extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for player versus player kills within conquest zones.<br>
+	 * This method awards points and items based on the target's level.<br>
+	 * It also sends system messages to both the winner and the loser.
+	 * @param event The {@code OnPlayerPvPKill} event containing attacker and target details.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_PVP_KILL)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerPvPKill(OnPlayerPvPKill event)
@@ -813,12 +917,14 @@ public class ConquestEngine extends Script
 		{
 			final Player attackerPlayer = event.getPlayer();
 			final Player targetPlayer = event.getTarget();
-			if (CONQUEST_POINT_DATA.getPvpPointsInfo().containsKey(targetPlayer.getLevel()))
+			final int targetLevel = targetPlayer.getLevel();
+			if (CONQUEST_POINT_DATA.getPvpPointsInfo().containsKey(targetLevel))
 			{
-				updatePoints(attackerPlayer, CONQUEST_POINT_DATA.getPvpPersonalPointsAmount(targetPlayer.getLevel()), CONQUEST_POINT_DATA.getPvpServerPointsAmount(targetPlayer.getLevel()), 0, 0, 0, true);
+				updatePoints(attackerPlayer, CONQUEST_POINT_DATA.getPvpPersonalPointsAmount(targetLevel), CONQUEST_POINT_DATA.getPvpServerPointsAmount(targetLevel), 0, 0, 0, true);
 				if ((getAttackPoints(attackerPlayer) >= 1) && (getLifePoints(targetPlayer) >= 1))
 				{
-					attackerPlayer.addItem(ItemProcessType.REWARD, BLOODY_COIN, CONQUEST_POINT_DATA.getCoinsAmount(targetPlayer.getLevel()) * ConquestConfig.CONQUEST_RATE_BLOODY_COINS, attackerPlayer, true);
+					final int coinsAmount = CONQUEST_POINT_DATA.getCoinsAmount(targetLevel) * ConquestConfig.CONQUEST_RATE_BLOODY_COINS;
+					attackerPlayer.addItem(ItemProcessType.REWARD, BLOODY_COIN, coinsAmount, attackerPlayer, true);
 					setAttackPoints(attackerPlayer, -1);
 					setLifePoints(targetPlayer, -1);
 					
@@ -830,15 +936,21 @@ public class ConquestEngine extends Script
 					// Winner Message
 					SystemMessage sm2 = new SystemMessage(SystemMessageId.YOU_HAVE_DEFEATED_C1_AND_GOT_BLOODY_COINS_X_S2_PERSONAL_CONQUEST_POINTS_X_S3_SERVER_CONQUEST_POINTS_X_S4_ATTACK_POINTS_1_TO_CHECK_THEIR_CURRENT_AMOUNT_ENTER_BLOODYCOIN_IN_YOUR_CHAT_WINDOW);
 					sm2.addString(targetPlayer.getName());
-					sm2.addString(Integer.toString(CONQUEST_POINT_DATA.getCoinsAmount(targetPlayer.getLevel()) * ConquestConfig.CONQUEST_RATE_BLOODY_COINS));
-					sm2.addString(Long.toString(CONQUEST_POINT_DATA.getPvpPersonalPointsAmount(targetPlayer.getLevel())));
-					sm2.addString(Long.toString(CONQUEST_POINT_DATA.getPvpServerPointsAmount(targetPlayer.getLevel())));
+					sm2.addString(Integer.toString(coinsAmount));
+					sm2.addString(Long.toString(CONQUEST_POINT_DATA.getPvpPersonalPointsAmount(targetLevel)));
+					sm2.addString(Long.toString(CONQUEST_POINT_DATA.getPvpServerPointsAmount(targetLevel)));
 					attackerPlayer.sendPacket(sm2);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the daily reset of conquest data.<br>
+	 * This method updates points for both online and offline players.<br>
+	 * It also clears ability counters from the database and active sessions.
+	 * @param event The {@code OnDailyReset} event object.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -900,7 +1012,8 @@ public class ConquestEngine extends Script
 			vars.set(PlayerVariables.CONQUEST_LIFE_POINTS, ConquestConfig.CONQUEST_LIFE_POINTS);
 		}
 		
-		LOGGER.info(getClass().getSimpleName() + ": Player points entries have been reset.");
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Player points entries have been reset.");
 		
 		// Abilities Counters
 		for (Player player : World.getPlayers())
@@ -916,9 +1029,14 @@ public class ConquestEngine extends Script
 			vars.remove(PlayerVariables.CONQUEST_ABILITY_BATTLE_SOUL_UPGRADES);
 		}
 		
-		LOGGER.info(getClass().getSimpleName() + ": Ability counter entries have been reset.");
+		LOGGER.info(className + ": Ability counter entries have been reset.");
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes a new instance of {@code ConquestEngine}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ConquestEngine();

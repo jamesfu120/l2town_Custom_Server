@@ -23,15 +23,28 @@ package org.l2jmobius.gameserver.entity.actor.request;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles requests related to the Aden Lab instance.<br>
+ * This class processes player interactions within the {@code AdenLabProgress} environment.
  * @author SaltyMike
  */
 public class AdenLabRequest extends AbstractRequest
 {
+	/**
+	 * Creates a new {@code AdenLabRequest} for a specific player.<br>
+	 * This constructor initializes the request with the provided {@code Player} object.
+	 * @param player The {@code Player} who is initiating the request.
+	 */
 	public AdenLabRequest(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Checks if the request is currently being used by a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is in use, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{

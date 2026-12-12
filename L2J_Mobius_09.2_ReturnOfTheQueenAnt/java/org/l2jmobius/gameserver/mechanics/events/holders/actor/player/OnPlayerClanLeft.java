@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a player leaves a {@code Clan}.<br>
+ * It holds the necessary data for handling logic related to this action.
  * @author UnAfraid
  */
 public class OnPlayerClanLeft implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerClanLeft implements IBaseEvent
 	private final ClanMember _clanMember;
 	private final Clan _clan;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerClanLeft} event.<br>
+	 * It stores the player who left and the clan they departed from.
+	 * @param clanMember The {@code ClanMember} who is leaving the clan.
+	 * @param clan The {@code Clan} that the member is leaving.
+	 */
 	public OnPlayerClanLeft(ClanMember clanMember, Clan clan)
 	{
 		_clanMember = clanMember;
 		_clan = clan;
 	}
 	
+	/**
+	 * Retrieves the {@code ClanMember} associated with this event.<br>
+	 * This method returns the member who left the clan.
+	 * @return the {@code ClanMember} object.
+	 */
 	public ClanMember getClanMember()
 	{
 		return _clanMember;
 	}
 	
+	/**
+	 * Retrieves the {@code Clan} associated with this event.<br>
+	 * This method returns the clan that was left by the player.
+	 * @return The {@code Clan} object.
+	 */
 	public Clan getClan()
 	{
 		return _clan;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with a player leaving a clan.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

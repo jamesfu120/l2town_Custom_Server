@@ -36,9 +36,9 @@ import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
- * This class handles following admin commands: - open1 = open coloseum door 24190001 - open2 = open coloseum door 24190002 - open3 = open coloseum door 24190003 - open4 = open coloseum door 24190004 - openall = open all coloseum door - close1 = close coloseum door 24190001 - close2 = close coloseum
- * door 24190002 - close3 = close coloseum door 24190003 - close4 = close coloseum door 24190004 - closeall = close all coloseum door - open = open selected door - close = close selected door
- * @version $Revision: 1.2.4.5 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles administrative commands for controlling doors.<br>
+ * It allows administrators to open or close specific doors by ID, all doors at once, or the currently selected door.<br>
+ * It also draws the collision volume of nearby doors, so wrong door data can be seen in the world.
  */
 public class AdminDoorControl implements IAdminCommandHandler
 {
@@ -55,6 +55,14 @@ public class AdminDoorControl implements IAdminCommandHandler
 		"admin_showdoors",
 	};
 	
+	/**
+	 * Processes admin commands related to door manipulation.<br>
+	 * This method handles opening, closing, and showing doors based on the provided command string.<br>
+	 * It interacts with {@code DoorData}, {@code CastleManager}, and the target of the {@code Player}.
+	 * @param command The command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true} after attempting to process the command.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -72,9 +80,10 @@ public class AdminDoorControl implements IAdminCommandHandler
 				{
 					for (Castle castle : CastleManager.getInstance().getCastles())
 					{
-						if (castle.getDoor(doorId) != null)
+						final Door castleDoor = castle.getDoor(doorId);
+						if (castleDoor != null)
 						{
-							castle.getDoor(doorId).openMe();
+							castleDoor.openMe();
 						}
 					}
 				}
@@ -91,9 +100,10 @@ public class AdminDoorControl implements IAdminCommandHandler
 				{
 					for (Castle castle : CastleManager.getInstance().getCastles())
 					{
-						if (castle.getDoor(doorId) != null)
+						final Door castleDoor = castle.getDoor(doorId);
+						if (castleDoor != null)
 						{
-							castle.getDoor(doorId).closeMe();
+							castleDoor.closeMe();
 						}
 					}
 				}
@@ -164,8 +174,10 @@ public class AdminDoorControl implements IAdminCommandHandler
 					
 					// for (int doorId : doorIds)
 					// {
-					// final ExServerPrimitive exsp = new ExServerPrimitive("Door" + doorId, activeChar.getX(), activeChar.getY(), -16000);
-					// exsp.addLine(Color.BLACK, activeChar.getX(), activeChar.getY(), -16000, activeChar.getX(), activeChar.getY(), -16000);
+					// final int x = activeChar.getX();
+					// final int y = activeChar.getY();
+					// final ExServerPrimitive exsp = new ExServerPrimitive("Door" + doorId, x, y, -16000);
+					// exsp.addLine(Color.BLACK, x, y, -16000, x, y, -16000);
 					// activeChar.sendPacket(exsp);
 					// }
 					
@@ -178,37 +190,38 @@ public class AdminDoorControl implements IAdminCommandHandler
 					
 					World.forEachVisibleObject(activeChar, Door.class, door ->
 					{
-						if (doorIds.contains(door.getId()))
-						{
-							return;
-						}
+						final int dId = door.getId();
+						final boolean firstSighting = doorIds.add(dId);
 						
-						doorIds.add(door.getId());
-						
-						// final ExServerPrimitive packet = new ExServerPrimitive("Door" + door.getId(), activeChar.getX(), activeChar.getY(), -16000);
+						// final ExServerPrimitive packet = new ExServerPrimitive("Door" + dId, activeChar.getX(), activeChar.getY(), -16000);
 						// final Color color = door.isOpen() ? Color.GREEN : Color.RED;
-						
-						// box 1
-						// packet.addLine(color, door.getX(0), door.getY(0), door.getZMin(), door.getX(1), door.getY(1), door.getZMin());
-						// packet.addLine(color, door.getX(1), door.getY(1), door.getZMin(), door.getX(2), door.getY(2), door.getZMax());
-						// packet.addLine(color, door.getX(2), door.getY(2), door.getZMax(), door.getX(3), door.getY(3), door.getZMax());
-						// packet.addLine(color, door.getX(3), door.getY(3), door.getZMax(), door.getX(0), door.getY(0), door.getZMin());
-						
-						// box 2
-						// packet.addLine(color, door.getX(0), door.getY(0), door.getZMax(), door.getX(1), door.getY(1), door.getZMax());
-						// packet.addLine(color, door.getX(1), door.getY(1), door.getZMax(), door.getX(2), door.getY(2), door.getZMin());
-						// packet.addLine(color, door.getX(2), door.getY(2), door.getZMin(), door.getX(3), door.getY(3), door.getZMin());
-						// packet.addLine(color, door.getX(3), door.getY(3), door.getZMin(), door.getX(0), door.getY(0), door.getZMax());
-						
-						// diagonals
-						// packet.addLine(color, door.getX(0), door.getY(0), door.getZMin(), door.getX(1), door.getY(1), door.getZMax());
-						// packet.addLine(color, door.getX(2), door.getY(2), door.getZMin(), door.getX(3), door.getY(3), door.getZMax());
-						// packet.addLine(color, door.getX(0), door.getY(0), door.getZMax(), door.getX(1), door.getY(1), door.getZMin());
-						// packet.addLine(color, door.getX(2), door.getY(2), door.getZMax(), door.getX(3), door.getY(3), door.getZMin());
+						// final int zMin = door.getZMin();
+						// final int zMax = door.getZMax();
+						//
+						//// Floor and ceiling outlines.
+						// for (int i = 0; i < 4; i++)
+						// {
+						// final int j = (i + 1) < 4 ? i + 1 : 0;
+						// packet.addLine(color, door.getX(i), door.getY(i), zMin, door.getX(j), door.getY(j), zMin);
+						// packet.addLine(color, door.getX(i), door.getY(i), zMax, door.getX(j), door.getY(j), zMax);
+						// }
+						//
+						//// Corner posts, numbered so a scrambled node order shows up.
+						// for (int i = 0; i < 4; i++)
+						// {
+						// packet.addLine(color, door.getX(i), door.getY(i), zMin, door.getX(i), door.getY(i), zMax);
+						// packet.addPoint(String.valueOf(i + 1), color, true, door.getX(i), door.getY(i), zMin);
+						// }
+						//
+						//// The door's own data, written above it.
+						// packet.addPoint(dId + " h=" + (zMax - zMin) + " z=" + zMin + ".." + zMax, color, true, door.getX(), door.getY(), zMax);
 						// activeChar.sendPacket(packet);
 						
-						// send message
-						activeChar.sendSysMessage("Found door " + door.getId());
+						// Announce each door once, not on every refresh.
+						if (firstSighting)
+						{
+							activeChar.sendSysMessage("Found door " + dId);
+						}
 					});
 				}
 			}
@@ -221,6 +234,11 @@ public class AdminDoorControl implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

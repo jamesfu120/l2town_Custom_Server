@@ -25,11 +25,12 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dye.DyeEffectList;
 
 /**
+ * This packet is sent by the client to request a list of available dye effects.<br>
+ * It allows the game client to retrieve and display valid options for dyeing items.
  * @author CostyKiller
  */
 public class RequestDyeEffectList extends ClientPacket
 {
-	
 	@Override
 	protected void readImpl()
 	{

@@ -30,10 +30,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class calculates the final skill critical rate for a {@code Creature}.<br>
+ * It applies specific modifiers to determine the final value of the skill's critical hit chance.
  * @author Atronic
  */
 public class PSkillCritRateFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final physical skill critical rate for a {@code Creature}.<br>
+	 * This method applies bonuses from strength and enchanted body parts.<br>
+	 * It ensures the result stays within the allowed limits for players.
+	 * @param creature The {@code Creature} being evaluated.
+	 * @param base The optional base value for the calculation.
+	 * @param stat The specific {@code Stat} to calculate.
+	 * @return The final calculated critical rate as a {@code double}.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
@@ -61,6 +72,14 @@ public class PSkillCritRateFinalizer implements IStatFunction
 		return validateValue(creature, Stat.defaultValue(creature, stat, baseValue * strBonus * 10), 0, maxPhysicalSkillCritRate);
 	}
 	
+	/**
+	 * Calculates the bonus for a body part based on its enchantment.<br>
+	 * This method considers both the {@code enchantLevel} and whether the item is blessed.<br>
+	 * It returns a {@code double} representing the final calculated bonus.
+	 * @param enchantLevel The current level of the enchantment.
+	 * @param isBlessed A boolean indicating if the item has the blessed property.
+	 * @return The calculated bonus value as a {@code double}.
+	 */
 	@Override
 	public double calcEnchantBodyPartBonus(int enchantLevel, boolean isBlessed)
 	{

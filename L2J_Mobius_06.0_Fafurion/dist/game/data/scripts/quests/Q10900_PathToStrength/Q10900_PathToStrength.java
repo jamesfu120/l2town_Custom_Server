@@ -32,7 +32,7 @@ import quests.Q10899_VeteranAdventurer.Q10899_VeteranAdventurer;
 /**
  * Veteran Adventurer (10900)
  * @URL https://l2wiki.com/Path_to_Strength
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10900_PathToStrength extends Quest
 {
@@ -71,12 +71,22 @@ public class Q10900_PathToStrength extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				addExpAndSp(player, 83054160000L, 83054160);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 100); // add FP points to ADVENTURE_GUILD Faction

@@ -35,6 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Saga of the Storm Screamer (90)
  * @author QuangNguyen
  */
 public class Q00090_SagaOfTheStormScreamer extends Quest

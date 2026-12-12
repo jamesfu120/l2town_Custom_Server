@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Fortress Archer Captain AI.
+ * This class defines the artificial intelligence for the {@code FortressArcherCaptain} NPC.<br>
+ * It handles the behavior and logic for this specific unit within the game world.
  * @author St3eT
  */
 public class FortressArcherCaptain extends Script
@@ -52,12 +53,25 @@ public class FortressArcherCaptain extends Script
 		36358, // Monastic Fortress
 	};
 	
+	/**
+	 * Initializes the {@code FortressArcherCaptain} script.<br>
+	 * Registers the required NPC IDs for starting and talking.
+	 */
 	private FortressArcherCaptain()
 	{
 		addStartNpc(ARCHER_CAPTAIN);
 		addFirstTalkId(ARCHER_CAPTAIN);
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Player} belongs to the clan that owns the fortress.<br>
+	 * If they are in the owner clan, it returns the specific owner message.<br>
+	 * Otherwise, it returns the default greeting.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -65,6 +79,11 @@ public class FortressArcherCaptain extends Script
 		return ((player.getClan() != null) && (player.getClanId() == fortOwner)) ? "FortressArcherCaptain.html" : "FortressArcherCaptain-01.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code FortressArcherCaptain} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new FortressArcherCaptain();

@@ -43,17 +43,29 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles jail punishment.
+ * This class manages the logic for the jail punishment system.<br>
+ * It handles placing players into a {@code JailZone} and managing their restricted status.
  * @author UnAfraid, Skache
  */
 public class JailHandler implements IPunishmentHandler
 {
+	/**
+	 * Initializes a new instance of the {@code JailHandler}.<br>
+	 * This constructor registers the necessary global listeners for handling jail punishments.
+	 */
 	public JailHandler()
 	{
 		// Register global listener.
 		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
 	}
 	
+	/**
+	 * Handles jail punishment logic when a player logs in.<br>
+	 * Checks if the player is jailed and moves them to the correct zone if needed.<br>
+	 * Sends a message to the player regarding their remaining jail time.<br>
+	 * Removes the jail status if a non-GM player is found inside the jail zone.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	private void onPlayerLogin(OnPlayerLogin event)
 	{
 		final Player player = event.getPlayer();
@@ -71,8 +83,7 @@ public class JailHandler implements IPunishmentHandler
 				long timeRemaining = task.getExpirationTime() - System.currentTimeMillis();
 				if (timeRemaining > 0)
 				{
-					// Round up to nearest second to avoid showing 1 second less.
-					timeRemaining = ((timeRemaining + 999) / 1000) * 1000;
+					timeRemaining = TimeUtil.roundUpToSecond(timeRemaining);
 					
 					String message = "Jail time remaining: " + TimeUtil.formatDuration(timeRemaining) + ".";
 					player.sendMessage(message);
@@ -89,6 +100,12 @@ public class JailHandler implements IPunishmentHandler
 		}
 	}
 	
+	/**
+	 * Starts the punishment process for a specific task.<br>
+	 * This method identifies affected players based on the {@code PunishmentTask} type.<br>
+	 * It applies the punishment to characters, accounts, IP addresses, or hardware IDs.
+	 * @param task The {@code PunishmentTask} containing the details of the punishment to apply.
+	 */
 	@Override
 	public void onStart(PunishmentTask task)
 	{
@@ -146,6 +163,12 @@ public class JailHandler implements IPunishmentHandler
 		}
 	}
 	
+	/**
+	 * This method is called when a punishment task finishes.<br>
+	 * It removes the jail effect from the affected player or account.<br>
+	 * The logic depends on whether the affect type is {@code CHARACTER}, {@code ACCOUNT}, {@code IP}, or {@code HWID}.
+	 * @param task The {@code PunishmentTask} that has completed.
+	 */
 	@Override
 	public void onEnd(PunishmentTask task)
 	{
@@ -204,13 +227,14 @@ public class JailHandler implements IPunishmentHandler
 	}
 	
 	/**
-	 * Applies all punishment effects from the player.
-	 * @param task
-	 * @param player
+	 * Executes the jail punishment logic for a specific player.<br>
+	 * This method handles teleportation, olympiad status updates, and UI messages.
+	 * @param task The {@code PunishmentTask} containing details about the punishment.
+	 * @param player The {@code Player} who is receiving the punishment.
 	 */
 	private void applyToPlayer(PunishmentTask task, Player player)
 	{
-		player.setInstanceId(0);
+		player.setInstanceById(0);
 		
 		if (Olympiad.getInstance().isRegisteredInComp(player))
 		{
@@ -241,8 +265,7 @@ public class JailHandler implements IPunishmentHandler
 			long jailDuration = task.getExpirationTime() - System.currentTimeMillis();
 			if (jailDuration > 0)
 			{
-				// Round up to nearest second to avoid showing 1 second less.
-				jailDuration = ((jailDuration + 999) / 1000) * 1000;
+				jailDuration = TimeUtil.roundUpToSecond(jailDuration);
 				
 				String message = "You've been jailed for " + TimeUtil.formatDuration(jailDuration) + "!";
 				player.sendMessage(message);
@@ -255,8 +278,10 @@ public class JailHandler implements IPunishmentHandler
 	}
 	
 	/**
-	 * Removes any punishment effects from the player.
-	 * @param player
+	 * Removes the punishment from a specific player.<br>
+	 * This method schedules a teleport to move the player out of the jail zone.<br>
+	 * It also sends an HTML message to notify the player that they are free.
+	 * @param player The {@code Player} object to be released from jail.
 	 */
 	private void removeFromPlayer(Player player)
 	{
@@ -277,6 +302,11 @@ public class JailHandler implements IPunishmentHandler
 		player.sendPacket(msg);
 	}
 	
+	/**
+	 * Retrieves the punishment type associated with this handler.<br>
+	 * This method returns the {@code JAIL} constant from the {@code PunishmentType} enum.
+	 * @return The {@code PunishmentType} of this handler.
+	 */
 	@Override
 	public PunishmentType getType()
 	{

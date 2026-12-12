@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This class handles the client packet for updating chat background settings.<br>
+ * It allows the server to synchronize visual preferences for the chat interface.
  * @author Liamxroy
  */
 public class ExChatBackgroundSetting extends ClientPacket

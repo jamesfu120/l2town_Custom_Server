@@ -1697,6 +1697,9 @@
 		<set name="time" val="10080" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15384" name="Weaver's Colorful Dress" additionalName="30-day" type="Armor">
@@ -1713,6 +1716,9 @@
 		<set name="time" val="43200" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15385" name="Weaver's Colorful Dress" additionalName="60-day" type="Armor">
@@ -1729,6 +1735,9 @@
 		<set name="time" val="86400" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15386" name="Weaver's Colorful Dress" additionalName="90-day" type="Armor">
@@ -1745,6 +1754,9 @@
 		<set name="time" val="129600" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15387" name="Weaver's Colorful Dress" additionalName="Permanent" type="Armor">
@@ -1760,6 +1772,9 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15388" name="Weaver's Colorful Dress (Event)" additionalName="7-day" type="Armor">
@@ -1776,6 +1791,9 @@
 		<set name="time" val="10080" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15389" name="Weaver's Colorful Dress (Event)" additionalName="30-day" type="Armor">
@@ -1792,6 +1810,9 @@
 		<set name="time" val="43200" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15390" name="Weaver's Colorful Dress (Event)" additionalName="60-day" type="Armor">
@@ -1808,6 +1829,9 @@
 		<set name="time" val="86400" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15391" name="Weaver's Colorful Dress (Event)" additionalName="90-day" type="Armor">
@@ -1824,6 +1848,9 @@
 		<set name="time" val="129600" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15392" name="Weaver's Colorful Dress (Event)" additionalName="Permanent" type="Armor">
@@ -1839,6 +1866,9 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="36062" level="1" /> <!-- Star Festival's Shirt: Base Effect -->
+			<skill id="36063" level="1" type="ON_ENCHANT" type_value="1" /> <!-- Star Festival's Shirt: Enchant Effect -->
+			<skill id="36113" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Attributes -->
+			<skill id="36143" level="1" type="ON_ENCHANT" type_value="4" /> <!-- Star Festival's Shirt: Enchant Effect - Stats -->
 		</skills>
 	</item>
 	<item id="15393" name="Vitality Belt" additionalName="7-day" type="Armor">

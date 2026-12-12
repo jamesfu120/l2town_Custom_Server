@@ -25,21 +25,41 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Detection effect implementation.
+ * This class handles the logic for detection effects in the game.<br>
+ * It manages how entities perceive and interact with each other based on specific skill mechanics.
  * @author UnAfraid
  */
 public class Detection extends AbstractEffect
 {
+	/**
+	 * Creates a new {@code Detection} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Detection(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect for a specific skill.<br>
+	 * This method checks if both creatures are players.<br>
+	 * It removes the {@code HIDE} status from an invisible target if they are not allies.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -51,8 +71,10 @@ public class Detection extends AbstractEffect
 		final Player player = effector.asPlayer();
 		final Player target = effected.asPlayer();
 		final boolean hasParty = player.isInParty();
-		final boolean hasClan = player.getClanId() > 0;
-		final boolean hasAlly = player.getAllyId() > 0;
+		final int clanId = player.getClanId();
+		final boolean hasClan = clanId > 0;
+		final int allyId = player.getAllyId();
+		final boolean hasAlly = allyId > 0;
 		
 		if (target.isInvisible())
 		{
@@ -60,11 +82,11 @@ public class Detection extends AbstractEffect
 			{
 				return;
 			}
-			else if (hasClan && (player.getClanId() == target.getClanId()))
+			else if (hasClan && (clanId == target.getClanId()))
 			{
 				return;
 			}
-			else if (hasAlly && (player.getAllyId() == target.getAllyId()))
+			else if (hasAlly && (allyId == target.getAllyId()))
 			{
 				return;
 			}

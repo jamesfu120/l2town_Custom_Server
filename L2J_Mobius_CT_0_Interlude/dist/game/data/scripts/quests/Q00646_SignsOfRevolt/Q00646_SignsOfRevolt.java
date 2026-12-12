@@ -20,6 +20,9 @@
  */
 package quests.Q00646_SignsOfRevolt;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -28,6 +31,10 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Signs of Revolt (646)<br>
+ * NOTE: This quest is no longer available since Gracia Epilogue
+ */
 public class Q00646_SignsOfRevolt extends Quest
 {
 	// NPC
@@ -35,6 +42,31 @@ public class Q00646_SignsOfRevolt extends Quest
 	
 	// Item
 	private static final int CURSED_DOLL = 8087;
+	
+	// The chance out of 1000 of the doll dropping.
+	private static final Map<Integer, Integer> MOBS = new HashMap<>();
+	static
+	{
+		MOBS.put(22029, 722); // Ragna Orc
+		MOBS.put(22030, 755); // Ragna Orc Shaman
+		MOBS.put(22031, 695); // Ragna Orc Archer
+		MOBS.put(22032, 874); // Ragna Orc Warrior
+		MOBS.put(22033, 119); // Ragna Orc Mage
+		MOBS.put(22034, 26); // Ragna Orc Mage
+		MOBS.put(22035, 119); // Ragna Orc Mage
+		MOBS.put(22036, 788); // Ragna Orc Mage
+		MOBS.put(22037, 868); // Ragna Orc Healer
+		MOBS.put(22038, 40); // Ragna Orc Hero
+		MOBS.put(22039, 86); // Ragna Orc Commander
+		MOBS.put(22040, 834); // Ragna Orc Sniper
+		MOBS.put(22041, 391); // Ragna Orc Sorcerer
+		MOBS.put(22042, 272); // Ragna Orc Sorcerer
+		MOBS.put(22043, 391); // Ragna Orc Sorcerer
+		MOBS.put(22044, 980); // Ragna Orc Sorcerer
+		MOBS.put(22045, 298); // Dark Corpse
+		MOBS.put(22047, 285); // Guardian of the Ghost Town
+		MOBS.put(22049, 371); // Varangka's Succubus
+	}
 	
 	// Rewards
 	private static final int[][] REWARDS =
@@ -53,7 +85,7 @@ public class Q00646_SignsOfRevolt extends Quest
 		registerQuestItems(CURSED_DOLL);
 		addStartNpc(TORRANT);
 		addTalkId(TORRANT);
-		addKillId(22029, 22030, 22031, 22032, 22033, 22034, 22035, 22036, 22037, 22038, 22039, 22040, 22041, 22042, 22043, 22044, 22045, 22047, 22049);
+		addKillId(MOBS.keySet());
 	}
 	
 	@Override
@@ -66,11 +98,11 @@ public class Q00646_SignsOfRevolt extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32016-03.htm"))
+		if (event.equals("32016-03.htm") && st.isCreated() && (player.getLevel() >= 40))
 		{
 			st.startQuest();
 		}
-		else if (StringUtil.isNumeric(event))
+		else if (StringUtil.isNumeric(event) && st.isCond(2) && (Integer.parseInt(event) >= 0) && (Integer.parseInt(event) < 4))
 		{
 			htmltext = "32016-07.htm";
 			takeItems(player, CURSED_DOLL, -1);
@@ -131,7 +163,7 @@ public class Q00646_SignsOfRevolt extends Quest
 			return;
 		}
 		
-		if (getRandom(100) < 75)
+		if (getRandom(1000) < MOBS.get(npc.getId()))
 		{
 			giveItems(partyMember, CURSED_DOLL, 1);
 			if (getQuestItemsCount(partyMember, CURSED_DOLL) < 180)

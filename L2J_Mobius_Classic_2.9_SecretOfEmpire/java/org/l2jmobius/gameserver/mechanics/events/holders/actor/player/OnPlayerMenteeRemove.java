@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Mentee} is removed from a {@code Player}.<br>
+ * It handles the logic required to clean up mentee-related data or states.
  * @author UnAfraid
  */
 public class OnPlayerMenteeRemove implements IBaseEvent
@@ -29,22 +31,44 @@ public class OnPlayerMenteeRemove implements IBaseEvent
 	private final Player _mentor;
 	private final Mentee _mentee;
 	
+	/**
+	 * Creates a new {@code OnPlayerMenteeRemove} event.<br>
+	 * This method initializes the event with specific players.<br>
+	 * It stores the mentor and the mentee who was removed.
+	 * @param mentor The {@code Player} acting as the mentor.
+	 * @param mentee The {@code Mentee} being removed from the mentor.
+	 */
 	public OnPlayerMenteeRemove(Player mentor, Mentee mentee)
 	{
 		_mentor = mentor;
 		_mentee = mentee;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who is acting as a mentor.<br>
+	 * This method returns the mentor associated with this event.
+	 * @return the {@code Player} object representing the mentor.
+	 */
 	public Player getMentor()
 	{
 		return _mentor;
 	}
 	
+	/**
+	 * Retrieves the {@code Mentee} associated with this event.<br>
+	 * This method returns the player who was removed from the mentorship.
+	 * @return the {@code Mentee} object.
+	 */
 	public Mentee getMentee()
 	{
 		return _mentee;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

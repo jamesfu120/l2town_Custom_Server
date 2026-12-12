@@ -23,11 +23,14 @@ import java.util.List;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.ClanHallData;
+import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.residences.ClanHall;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send information about a Clan Hall's Agit to the client.<br>
+ * It allows the game client to display specific details regarding the hall's status.
  * @author KenM
  */
 public class ExShowAgitInfo extends ServerPacket
@@ -36,13 +39,32 @@ public class ExShowAgitInfo extends ServerPacket
 	
 	private final List<ClanHallHolder> _clanHalls;
 	
+	/**
+	 * Private constructor for the {@code ExShowAgitInfo} packet.<br>
+	 * It initializes the internal list of {@code ClanHallHolder} objects.<br>
+	 * This method populates data from {@code ClanHallData} and {@code ClanTable}.
+	 */
 	private ExShowAgitInfo()
 	{
 		final Collection<ClanHall> clanHalls = ClanHallData.getInstance().getClanHalls();
 		_clanHalls = new ArrayList<>(clanHalls.size());
 		for (ClanHall clanHall : clanHalls)
 		{
-			_clanHalls.add(new ClanHallHolder(clanHall.getResidenceId(), clanHall.getOwnerId() <= 0 ? "" : ClanTable.getInstance().getClan(clanHall.getOwnerId()).getName(), clanHall.getOwnerId() <= 0 ? "" : ClanTable.getInstance().getClan(clanHall.getOwnerId()).getLeaderName(), clanHall.getType().getClientVal()));
+			final int ownerId = clanHall.getOwnerId();
+			String name;
+			String leaderName;
+			if (ownerId <= 0)
+			{
+				name = "";
+				leaderName = "";
+			}
+			else
+			{
+				final Clan clan = ClanTable.getInstance().getClan(ownerId);
+				name = clan.getName();
+				leaderName = clan.getLeaderName();
+			}
+			_clanHalls.add(new ClanHallHolder(clanHall.getResidenceId(), name, leaderName, clanHall.getType().getClientVal()));
 		}
 	}
 	

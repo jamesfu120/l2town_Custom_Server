@@ -30,12 +30,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to send a list of items associated with a pledge.<br>
+ * It allows the client to display the specific contents of a {@code Clan} pledge.<br>
+ * The data is serialized into a {@code WriteBuffer} for network transmission.
  * @author Mobius
  */
 public class ExPledgeItemList extends AbstractItemPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPledgeItemList} for a specific player.<br>
+	 * This packet is used to send pledge item information to the client.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExPledgeItemList(Player player)
 	{
 		_player = player;

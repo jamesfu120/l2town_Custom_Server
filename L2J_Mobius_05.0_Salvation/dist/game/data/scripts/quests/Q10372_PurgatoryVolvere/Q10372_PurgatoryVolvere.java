@@ -32,28 +32,26 @@ import quests.Q10371_GraspThyPower.Q10371_GraspThyPower;
 /**
  * Purgatory Volvere (10372)
  * @URL https://l2wiki.com/Purgatory_Volvere
- * @author Gigi
+ * @author Gigi, Trevor The Third, Mobius
  */
 public class Q10372_PurgatoryVolvere extends Quest
 {
 	// NPCs
 	private static final int GERKENSHTEIN = 33648;
 	private static final int ANDREI = 31292;
-	
-	// Monster's
 	private static final int BLOODY_SUCCUBUS = 23185;
 	
 	// Items
 	private static final int SUCCUBUS_ESENCE = 34766;
 	private static final int GERKENSHTEINS_REPORT = 34767;
 	
-	// Reward
-	private static final int EXP_REWARD = 23009000;
-	private static final int SP_REWARD = 5522;
-	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 81;
+	
+	// Rewards
+	private static final int EXP_REWARD = 23009000;
+	private static final int SP_REWARD = 5522;
 	
 	public Q10372_PurgatoryVolvere()
 	{
@@ -61,9 +59,10 @@ public class Q10372_PurgatoryVolvere extends Quest
 		addStartNpc(GERKENSHTEIN);
 		addTalkId(GERKENSHTEIN, ANDREI);
 		addKillId(BLOODY_SUCCUBUS);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "conditions.htm");
+		addCondInCategory(CategoryType.FOURTH_CLASS_GROUP, "conditions.htm");
+		addCondCompletedQuest(Q10371_GraspThyPower.class.getSimpleName(), "conditions.htm");
 		registerQuestItems(SUCCUBUS_ESENCE, GERKENSHTEINS_REPORT);
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "no_level.html");
-		addCondCompletedQuest(Q10371_GraspThyPower.class.getSimpleName(), "restriction.html");
 	}
 	
 	@Override
@@ -88,15 +87,24 @@ public class Q10372_PurgatoryVolvere extends Quest
 			}
 			case "33648-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33648-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, SUCCUBUS_ESENCE, -1);
 				giveItems(player, GERKENSHTEINS_REPORT, 1);
-				qs.setCond(0);
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
@@ -106,9 +114,8 @@ public class Q10372_PurgatoryVolvere extends Quest
 				if (event.startsWith("giveReward_") && qs.isCond(3))
 				{
 					final int itemId = Integer.parseInt(event.replace("giveReward_", ""));
-					addExpAndSp(player, EXP_REWARD, SP_REWARD);
-					takeItems(player, GERKENSHTEINS_REPORT, -1);
 					giveItems(player, itemId, 15);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = "31292-04.html";
 					break;
@@ -126,16 +133,11 @@ public class Q10372_PurgatoryVolvere extends Quest
 		String htmltext = getNoQuestMsg(player);
 		switch (qs.getState())
 		{
-			case State.COMPLETED:
-			{
-				htmltext = "complete.htm";
-				break;
-			}
 			case State.CREATED:
 			{
 				if (npc.getId() == GERKENSHTEIN)
 				{
-					htmltext = (player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) ? "33648-01.htm" : "complete.htm");
+					htmltext = "33648-01.htm";
 				}
 				break;
 			}
@@ -145,23 +147,13 @@ public class Q10372_PurgatoryVolvere extends Quest
 				{
 					case GERKENSHTEIN:
 					{
-						switch (qs.getCond())
+						if (qs.isCond(1))
 						{
-							case 1:
-							{
-								htmltext = "33648-05.html";
-								break;
-							}
-							case 2:
-							{
-								htmltext = "33648-06.html";
-								break;
-							}
-							case 3:
-							{
-								htmltext = "33648-07.html";
-								break;
-							}
+							htmltext = "33648-05.html";
+						}
+						else if (qs.isCond(2))
+						{
+							htmltext = "33648-06.html";
 						}
 						break;
 					}
@@ -174,6 +166,19 @@ public class Q10372_PurgatoryVolvere extends Quest
 						break;
 					}
 				}
+				break;
+			}
+			case State.COMPLETED:
+			{
+				if (npc.getId() == GERKENSHTEIN)
+				{
+					htmltext = "33648-complete.html";
+				}
+				else
+				{
+					htmltext = "31292-complete.html";
+				}
+				break;
 			}
 		}
 		

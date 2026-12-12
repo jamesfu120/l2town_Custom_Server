@@ -1,40 +1,180 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_02" minZ="-3760" maxZ="-3360">
+				<node x="24708" y="48192" />
+				<node x="29288" y="49288" />
+				<node x="29812" y="50876" />
+				<node x="26996" y="53284" />
+				<node x="23660" y="53552" />
+				<node x="22228" y="49220" />
+			</territory>
+		</territories>
+		<npc id="20013" count="2" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_02s" minZ="-3621" maxZ="-3321">
+				<node x="23468" y="49748" />
+				<node x="25588" y="50092" />
+				<node x="26440" y="51980" />
+				<node x="24172" y="51904" />
+			</territory>
+		</territories>
+		<npc id="20013" count="1" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_10" minZ="-3804" maxZ="-3504">
+				<node x="15196" y="50020" />
+				<node x="20712" y="52396" />
+				<node x="22032" y="54148" />
+				<node x="13700" y="54884" />
+				<node x="12552" y="53080" />
+				<node x="13200" y="51224" />
+			</territory>
+		</territories>
+		<npc id="20013" count="1" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_11" minZ="-3744" maxZ="-3344">
+				<node x="9728" y="53812" />
+				<node x="12460" y="53076" />
+				<node x="14072" y="55428" />
+				<node x="11040" y="59600" />
+				<node x="8452" y="58332" />
+			</territory>
+		</territories>
+		<npc id="20308" count="5" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_12" minZ="-3700" maxZ="-3300">
+				<node x="2780" y="59360" />
+				<node x="6188" y="57296" />
+				<node x="11072" y="59652" />
+				<node x="6224" y="63080" />
+			</territory>
+		</territories>
+		<npc id="20308" count="1" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_19" minZ="-3728" maxZ="-3328">
+				<node x="23352" y="55320" />
+				<node x="28100" y="60916" />
+				<node x="24468" y="62076" />
+				<node x="21428" y="58564" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_19s" minZ="-3652" maxZ="-3352">
+				<node x="23300" y="58256" />
+				<node x="25180" y="58048" />
+				<node x="26728" y="59872" />
+				<node x="24956" y="60272" />
+			</territory>
+		</territories>
+		<npc id="20013" count="1" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_20" minZ="-3668" maxZ="-3168">
+				<node x="15564" y="55744" />
+				<node x="23220" y="55496" />
+				<node x="21412" y="58540" />
+				<node x="13952" y="58876" />
+				<node x="12616" y="58324" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_21" minZ="-3676" maxZ="-3276">
+				<node x="12588" y="58332" />
+				<node x="13904" y="58872" />
+				<node x="12968" y="61688" />
+				<node x="11192" y="60712" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_22" minZ="-3844" maxZ="-3444">
+				<node x="7516" y="62884" />
+				<node x="11188" y="60736" />
+				<node x="12948" y="61712" />
+				<node x="10568" y="65244" />
+				<node x="5868" y="65212" />
+			</territory>
+		</territories>
+		<npc id="20308" count="3" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_22s" minZ="-3756" maxZ="-3456">
+				<node x="9200" y="62864" />
+				<node x="10076" y="62928" />
+				<node x="10280" y="63780" />
+				<node x="9448" y="64308" />
+				<node x="8876" y="63800" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2019_241s" minZ="-3540" maxZ="-3140">
+				<node x="26612" y="57152" />
+				<node x="28340" y="56928" />
+				<node x="29132" y="57744" />
+				<node x="28316" y="59252" />
+			</territory>
+		</territories>
+		<npc id="20013" count="3" respawnTime="15sec" /> <!-- Dryad -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_01" minZ="-3792" maxZ="-3592">
+				<node x="5676" y="66908" />
+				<node x="5736" y="65692" />
+				<node x="10336" y="65788" />
+				<node x="7800" y="67508" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_03" minZ="-3540" maxZ="-3240">
+				<node x="5184" y="69420" />
+				<node x="8224" y="69864" />
+				<node x="8464" y="71056" />
+				<node x="5728" y="74060" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren04_2020_05" minZ="-3872" maxZ="-3572">
+				<node x="3612" y="73264" />
+				<node x="4676" y="73120" />
+				<node x="5712" y="75844" />
+				<node x="4052" y="75508" />
+			</territory>
+		</territories>
+		<npc id="20308" count="2" respawnTime="15sec" /> <!-- Hook Spider -->
+	</spawn>
 	<spawn name="ElvenFortress">
 		<group>
-			<npc id="20013" x="13812" y="58199" z="-3336" heading="27350" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="17916" y="57524" z="-3472" heading="65482" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="18369" y="53964" z="-3608" heading="33290" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="18446" y="56003" z="-3544" heading="37153" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="21761" y="58353" z="-3480" heading="41875" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="23426" y="58016" z="-3400" heading="41451" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="23759" y="58016" z="-3400" heading="2430" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="24431" y="51503" z="-3352" heading="45184" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="24881" y="53284" z="-3456" heading="32969" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="26207" y="59491" z="-3552" heading="20503" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="26934" y="52853" z="-3336" heading="21863" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="27872" y="57276" z="-3240" heading="30271" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="28754" y="57624" z="-3320" heading="1282" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20013" x="28754" y="57740" z="-3344" heading="2096" respawnTime="60sec" /> <!-- Dryad -->
-			<npc id="20308" x="10378" y="59526" z="-3320" heading="3054" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="11005" y="61397" z="-3480" heading="46912" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="11331" y="58625" z="-3336" heading="41574" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="11603" y="55390" z="-3464" heading="47002" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="12183" y="60586" z="-3504" heading="12909" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="12407" y="61338" z="-3560" heading="54714" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="12693" y="53794" z="-3568" heading="19895" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="13249" y="55208" z="-3496" heading="60722" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="4347" y="75296" z="-3760" heading="65187" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="4872" y="73664" z="-3632" heading="21291" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="6332" y="70812" z="-3344" heading="33847" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="6660" y="71044" z="-3368" heading="22837" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="7026" y="64015" z="-3536" heading="42439" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="7540" y="67312" z="-3656" heading="43629" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="7780" y="66520" z="-3664" heading="17017" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9197" y="58317" z="-3400" heading="19027" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9296" y="63800" z="-3592" heading="25018" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9704" y="63721" z="-3584" heading="36244" respawnTime="60sec" /> <!-- Hook Spider -->
-			<npc id="20308" x="9796" y="62105" z="-3496" heading="61380" respawnTime="60sec" /> <!-- Hook Spider -->
 			<npc id="30423" x="28928" y="74248" z="-3776" heading="8192" respawnTime="60sec" /> <!-- Northwind -->
 			<npc id="30639" x="17925" y="86183" z="-3608" heading="8192" respawnTime="60sec" /> <!-- Celestiel - Summoner -->
 			<npc id="31033" x="11897" y="90002" z="-3744" heading="10890" respawnTime="60sec" /> <!-- Sentinel -->

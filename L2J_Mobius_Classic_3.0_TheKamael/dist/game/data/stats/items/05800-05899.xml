@@ -160,6 +160,7 @@
 		<set name="price" val="6750" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5810" name="Spellbook: Rain of Fire" type="EtcItem">
 		<!-- Spellbook needed to learn Rain of Fire. Used by Sorcerers and Spellsingers. Required level: 58 -->
@@ -170,6 +171,7 @@
 		<set name="price" val="6750" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5811" name="Spellbook: Mass Slow" type="EtcItem">
 		<!-- Spellbook needed to learn Mass Slow. Used by Necromancers. Required level: 61 -->
@@ -181,6 +183,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5812" name="Spellbook: Servitor Empowerment" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Empowerment. Used by Warlocks, Elemental Summoners and Phantom Summoners. Required level: 52 -->
@@ -191,6 +194,7 @@
 		<set name="price" val="5400" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5813" name="Spellbook: Servitor Cure" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Cure. Used by Warlocks, Elemental Summoners and Phantom Summoners. Required level: 40 -->
@@ -201,6 +205,7 @@
 		<set name="price" val="3200" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5814" name="Spellbook: Servitor Blessing" type="EtcItem">
 		<!-- Spellbook needed to learn Servitor Blessing. Used by Warlocks, Elemental Summoners and Phantom Summoners. Required level: 62 -->
@@ -211,6 +216,7 @@
 		<set name="price" val="7700" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5815" name="Spellbook: Wild Magic" type="EtcItem">
 		<!-- Spellbook needed to learn Wild Magic. Used by Elven Elders and Shillien Elders. Required level: 62 -->
@@ -222,6 +228,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5816" name="Spellbook: Advanced Block" type="EtcItem">
 		<!-- Spellbook needed to learn Advanced Block. Used by Elven Elders. Required level: 42. -->
@@ -233,6 +240,7 @@
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5817" name="Chrono Campana" type="Weapon">
 		<!-- Chronicle III Souvenir! -->
@@ -310,6 +318,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5861" name="Lienrik Egg" type="EtcItem">
 		<!-- Lienrik's shiny red egg. Pet Manager Rood of Heine asked you to find it for him, but...? -->
@@ -322,6 +331,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5862" name="Stone of Contract" type="EtcItem">
 		<!-- In order to obtain the power of darkness, you will first need to secure this item. Take it to Trader Galman in Dragon Valley. -->
@@ -334,6 +344,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5863" name="Alligator Tooth" type="EtcItem">
 		<!-- Sharp tooth of the Alligator. Take it to Morita on the shore of Alligator Island. -->
@@ -346,6 +357,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5864" name="Mysterious Map Piece" type="EtcItem">
 		<!-- Faded piece of paper. Possibly part of a map. -->
@@ -358,6 +370,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5865" name="Zoogenous Spores" type="EtcItem">
 		<!-- Spore sample collected from a Spore Zombie from the Sea of Spores. It is used as research material by Magister Gauen of the Ivory Tower. -->
@@ -370,6 +383,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5866" name="Phytogenic Spores" type="EtcItem">
 		<!-- Spore sample collected from a rotting tree from the Sea of Spores. It is used as research material by Magister Gauen of the Ivory Tower. -->
@@ -382,6 +396,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5867" name="Jade Crystal" type="EtcItem">
 		<!-- Jade crystal collected from the Enchanted Valley. Take it to Warehouse Freightman Silva of Hunter's Village. -->
@@ -394,6 +409,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5868" name="Snake Scale" type="EtcItem">
 		<!-- Snake scale from the bodies of Palibati and Trives. Take it to Priest Ruvard in Aden. -->
@@ -406,6 +422,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5869" name="Remains of Aden Residents" type="EtcItem">
 		<!-- Remains of residents of Aden Castle who were killed during the Aden-Elmore war. Collect 60 of them and take them to High Priest Orven. -->
@@ -418,6 +435,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5870" name="Supply Receipt" type="EtcItem">
 		<!-- Document made from collected mysterious document pieces. Take it to Guard Coleman. -->
@@ -430,6 +448,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5871" name="Suspicious Document Piece" type="EtcItem">
 		<!-- Piece of document that seems to contain some suspicious contents. If you collect 5 of them, you may be able to decipher the information the document conveys. -->
@@ -442,6 +461,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5872" name="Supplies" type="EtcItem">
 		<!-- Supply items of Taik Orcs. Take them to Priest Ruvard and he will reward you. -->
@@ -454,6 +474,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5873" name="Pirate's Treasure Chest" type="EtcItem">
 		<!-- Treasure chest that was obtained by slaying Zaken's followers. Take it to Warehouse Keeper Randolf of Town of Giran. -->
@@ -466,6 +487,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5874" name="Sairon's Silver Hair" type="EtcItem">
 		<!-- Sairon's hair. Take it to Magister Dieter of Town of Giran. -->
@@ -478,6 +500,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5875" name="Lesser Giant's Lamp" type="EtcItem">
 		<!-- It is called a Lesser Giant's Lamp. It is not lit. -->
@@ -490,6 +513,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5876" name="Lesser Giant's Lamp" type="EtcItem">
 		<!-- It is called a Lesser Giant's Lamp. It is burning dimly. -->
@@ -502,6 +526,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5877" name="Lesser Giant's Lamp" type="EtcItem">
 		<!-- It is called a Lesser Giant's Lamp. It is lit. -->
@@ -514,6 +539,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5878" name="Lesser Giant's Lamp" type="EtcItem">
 		<!-- It is called a Lesser Giant's Lamp. It is lit. -->
@@ -526,6 +552,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5879" name="Lesser Giant's Lamp" type="EtcItem">
 		<!-- It is called a Lesser Giant's Lamp. It is shining brightly. -->
@@ -538,6 +565,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5880" name="Broken Lesser Giant's Lamp" type="EtcItem">
 		<!-- Broken Lesser Giant's Lamp. Take it to Lorain. -->
@@ -550,6 +578,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5881" name="Blade Stakato Fang" type="EtcItem">
 		<!-- Fang that was obtained from killing a blade stakato. Take it to Eva's Priestess Restina in Heine. -->
@@ -562,6 +591,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5882" name="Fire Crystal" type="EtcItem">
 		<!-- Flare shard obtained from the Forgotten Temple. Take it to Magister Nell of Gludin Village. -->
@@ -574,6 +604,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5883" name="Ice Shard" type="EtcItem">
 		<!-- Water Crystal obtained from the Forgotten Temple. Take it to Magister Nell of Gludin Village. -->
@@ -586,6 +617,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5884" name="Cave Beast Tooth" type="EtcItem">
 		<!-- Ingredient used by Orc Shamans during a ritual. Take it to Priest Vanutu. -->
@@ -598,6 +630,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5885" name="Death Wave Light" type="EtcItem">
 		<!-- Ingredient used by Orc Shamans during a ritual. Take it to Priest Vanutu. -->
@@ -610,6 +643,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5886" name="Sealed Mysterious Stone" type="EtcItem">
 		<!-- Pebble that radiates a strange aura. It sends out a dim light. -->
@@ -622,6 +656,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5887" name="Mysterious Stone" type="EtcItem">
 		<!-- Pebble that radiates a strange aura. It is shining brightly. -->
@@ -634,6 +669,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5888" name="Karik Horn" type="EtcItem">
 		<!-- Ingredient used by Orc Shamans during a ritual. Take it to Priest Vanutu. -->
@@ -646,6 +682,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5889" name="Limal Karinness Blood" type="EtcItem">
 		<!-- Ingredient used by Orc Shamans during a ritual. Take it to Priest Vanutu. -->
@@ -658,6 +695,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5890" name="Mysterious Book" type="EtcItem">
 		<!-- Book obtained from the Giant's Cave. Written in an ancient language, its contents cannot be deciphered. -->
@@ -670,6 +708,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5891" name="Ancient Language Dictionary: Basic Level" type="EtcItem">
 		<!-- Simple dictionary published by scholars of ancient times. By using this, you can interpret some of the texts of the Lesser Giants. -->
@@ -682,6 +721,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5892" name="Ancient Language Dictionary: Intermediate Level" type="EtcItem">
 		<!-- Dictionary published by scholars of ancient times. By using this, you can interpret the entire texts of the Lesser Giants. -->
@@ -694,6 +734,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5893" name="Leaf of Eucalyptus" type="EtcItem">
 		<!-- One of the ingredients used to make wine. Collect 80 of them and take them to Guard Harlan located in the Town of Dion. -->
@@ -706,6 +747,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5894" name="Stone of Icy Air" type="EtcItem">
 		<!-- Magical stone used by Enku Orc Shamans when they cast ice magic. Collect 100 of these and take them to Guard Harlan located in the Town of Dion. -->
@@ -718,6 +760,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5895" name="Ritron's Fruit" type="EtcItem">
 		<!-- Fruit with a tough, hard outer skin and a fragrant smell. Collect 4 of these and take them to Magister Rollant in the Town of Dion. -->
@@ -730,6 +773,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5896" name="Moon Face Flower" type="EtcItem">
 		<!-- Flower that is said to bloom only under moonlight. Collect 20 of these and take them to Magister Rollant in the Town of Dion. -->
@@ -742,6 +786,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5897" name="Leech Fluids" type="EtcItem">
 		<!-- The bodily fluids of a Leech that can be obtained from the Cruma Marshlands. Collect 10 of these and take them to Magister Rollant in the Town of Dion. -->
@@ -754,6 +799,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5898" name="Royal Membership" type="EtcItem">
 		<!-- It's a coin collectors' dream! Take it to Head Blacksmith Vergara. -->
@@ -766,6 +812,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5899" name="Kail's Coin" type="EtcItem">
 		<!-- Coin owned by Sorcerer Kail who used to be an aid of Beleth. Take it to Warehouse Keeper Sorint. -->
@@ -778,5 +825,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

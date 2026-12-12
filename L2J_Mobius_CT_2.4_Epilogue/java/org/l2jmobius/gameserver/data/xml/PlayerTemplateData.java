@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.entity.actor.templates.PlayerTemplate;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and parsing of player template data from XML files.<br>
+ * It maps configuration values to {@code PlayerTemplate} objects for use in the game server.
  * @author Forsaiken, Mobius
  */
 public class PlayerTemplateData implements IXmlReader
@@ -48,11 +50,21 @@ public class PlayerTemplateData implements IXmlReader
 	private final Map<PlayerClass, PlayerTemplate> _playerTemplates = new ConcurrentHashMap<>();
 	final AtomicInteger _levelUpGainCount = new AtomicInteger();
 	
+	/**
+	 * Initializes a new instance of {@code PlayerTemplateData}.<br>
+	 * This constructor automatically calls the {@code load} method.<br>
+	 * It prepares the data for use by the game server.
+	 */
 	protected PlayerTemplateData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads all player templates from the data directory.<br>
+	 * This method clears existing data and resets internal counters.<br>
+	 * It then parses the template files and logs the results.
+	 */
 	@Override
 	public void load()
 	{
@@ -60,10 +72,18 @@ public class PlayerTemplateData implements IXmlReader
 		_levelUpGainCount.set(0);
 		parseDatapackDirectory("data/stats/players/templates", true);
 		
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _playerTemplates.size() + " player templates.");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _levelUpGainCount.get() + " level up gain records.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": Loaded " + _playerTemplates.size() + " player templates.");
+		LOGGER.info(simpleName + ": Loaded " + _levelUpGainCount.get() + " level up gain records.");
 	}
 	
+	/**
+	 * Parses the player template data from an XML document.<br>
+	 * This method populates the internal template map using the provided file and document.<br>
+	 * It handles static data, level up gains, and auto-generates missing stats.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -77,70 +97,74 @@ public class PlayerTemplateData implements IXmlReader
 			{
 				for (Node d = n.getFirstChild(); d != null; d = d.getNextSibling())
 				{
-					if ("classId".equalsIgnoreCase(d.getNodeName()))
+					final String dName = d.getNodeName();
+					if ("classId".equalsIgnoreCase(dName))
 					{
 						classId = Integer.parseInt(d.getTextContent());
 					}
-					else if ("staticData".equalsIgnoreCase(d.getNodeName()))
+					else if ("staticData".equalsIgnoreCase(dName))
 					{
 						final StatSet set = new StatSet();
 						set.set("classId", classId);
 						final List<Location> creationPoints = new ArrayList<>();
 						for (Node nd = d.getFirstChild(); nd != null; nd = nd.getNextSibling())
 						{
+							final String ndName = nd.getNodeName();
 							// Skip odd nodes.
-							if (nd.getNodeName().equals("#text"))
+							if (ndName.equals("#text"))
 							{
 								continue;
 							}
 							
 							if (nd.getChildNodes().getLength() > 1)
 							{
+								final boolean isCollisionMale = ndName.equalsIgnoreCase("collisionMale");
 								for (Node cnd = nd.getFirstChild(); cnd != null; cnd = cnd.getNextSibling())
 								{
+									final String cndName = cnd.getNodeName();
 									// Use CreatureTemplate(superclass) fields for male collision height and collision radius.
-									if (nd.getNodeName().equalsIgnoreCase("collisionMale"))
+									if (isCollisionMale)
 									{
-										if (cnd.getNodeName().equalsIgnoreCase("radius"))
+										if (cndName.equalsIgnoreCase("radius"))
 										{
 											set.set("collisionRadius", cnd.getTextContent());
 										}
-										else if (cnd.getNodeName().equalsIgnoreCase("height"))
+										else if (cndName.equalsIgnoreCase("height"))
 										{
 											set.set("collisionHeight", cnd.getTextContent());
 										}
 									}
 									
-									if ("node".equalsIgnoreCase(cnd.getNodeName()))
+									if ("node".equalsIgnoreCase(cndName))
 									{
 										attributes = cnd.getAttributes();
 										creationPoints.add(new Location(parseInteger(attributes, "x"), parseInteger(attributes, "y"), parseInteger(attributes, "z")));
 									}
-									else if ("walk".equalsIgnoreCase(cnd.getNodeName()))
+									else if ("walk".equalsIgnoreCase(cndName))
 									{
 										set.set("baseWalkSpd", cnd.getTextContent());
 									}
-									else if ("run".equalsIgnoreCase(cnd.getNodeName()))
+									else if ("run".equalsIgnoreCase(cndName))
 									{
 										set.set("baseRunSpd", cnd.getTextContent());
 									}
-									else if ("slowSwim".equals(cnd.getNodeName()))
+									else if ("slowSwim".equals(cndName))
 									{
 										set.set("baseSwimWalkSpd", cnd.getTextContent());
 									}
-									else if ("fastSwim".equals(cnd.getNodeName()))
+									else if ("fastSwim".equals(cndName))
 									{
 										set.set("baseSwimRunSpd", cnd.getTextContent());
 									}
-									else if (!cnd.getNodeName().equals("#text"))
+									else if (!cndName.equals("#text"))
 									{
-										set.set(nd.getNodeName() + cnd.getNodeName(), cnd.getTextContent());
+										set.set(ndName + cndName, cnd.getTextContent());
 									}
 								}
 							}
 							else
 							{
-								set.set(nd.getNodeName(), nd.getTextContent());
+								set.set(ndName, nd.getTextContent());
 							}
 						}
 						
@@ -149,7 +173,7 @@ public class PlayerTemplateData implements IXmlReader
 						set.set("baseMDef", set.getInt("baseMDefrear", 0) + set.getInt("baseMDeflear", 0) + set.getInt("baseMDefrfinger", 0) + set.getInt("baseMDefrfinger", 0) + set.getInt("baseMDefneck", 0));
 						_playerTemplates.put(PlayerClass.getPlayerClass(classId), new PlayerTemplate(set, creationPoints));
 					}
-					else if ("lvlUpgainData".equalsIgnoreCase(d.getNodeName()))
+					else if ("lvlUpgainData".equalsIgnoreCase(dName))
 					{
 						int level = 0;
 						final PlayerTemplate template = _playerTemplates.get(PlayerClass.getPlayerClass(classId));
@@ -182,9 +206,10 @@ public class PlayerTemplateData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the {@link PlayerTemplate} associated with the specified {@link PlayerClass}.
-	 * @param playerClass the {@link PlayerClass} for which to retrieve the template.
-	 * @return the {@link PlayerTemplate} associated with the given {@link PlayerClass}, or {@code null} if no template is found.
+	 * Retrieves the {@code PlayerTemplate} for a specific player class.<br>
+	 * This method looks up the template in the internal cache.
+	 * @param playerClass The {@code PlayerClass} to search for.
+	 * @return The corresponding {@code PlayerTemplate} or {@code null} if not found.
 	 */
 	public PlayerTemplate getTemplate(PlayerClass playerClass)
 	{
@@ -192,15 +217,21 @@ public class PlayerTemplateData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the {@link PlayerTemplate} associated with the specified class ID.
-	 * @param classId the integer ID of the class for which to retrieve the template.
-	 * @return the {@link PlayerTemplate} associated with the given class ID, or {@code null} if no template is found.
+	 * Retrieves a {@code PlayerTemplate} based on the provided class ID.<br>
+	 * This method looks up the template in the internal cache.
+	 * @param classId The unique identifier for the player class.
+	 * @return The {@code PlayerTemplate} associated with the given ID, or {@code null} if not found.
 	 */
 	public PlayerTemplate getTemplate(int classId)
 	{
 		return _playerTemplates.get(PlayerClass.getPlayerClass(classId));
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code PlayerTemplateData}.<br>
+	 * Use this method to access the global data manager.
+	 * @return The single instance of {@code PlayerTemplateData}.
+	 */
 	public static PlayerTemplateData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

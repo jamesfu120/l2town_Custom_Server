@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Shadow of Light (602)
+ */
 public class Q00602_ShadowOfLight extends Quest
 {
 	private static final int EYE_OF_DARKNESS = 7189;
@@ -59,7 +62,7 @@ public class Q00602_ShadowOfLight extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31683-02.htm"))
+		if (event.equals("31683-02.htm") && st.isCreated())
 		{
 			if (player.getLevel() < 68)
 			{
@@ -70,7 +73,7 @@ public class Q00602_ShadowOfLight extends Quest
 				st.startQuest();
 			}
 		}
-		else if (event.equals("31683-05.htm"))
+		else if (event.equals("31683-05.htm") && st.isCond(2))
 		{
 			takeItems(player, EYE_OF_DARKNESS, -1);
 			

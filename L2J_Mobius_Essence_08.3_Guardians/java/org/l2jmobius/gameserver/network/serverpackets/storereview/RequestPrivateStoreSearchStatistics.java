@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to request statistics for searching items within a private store.<br>
+ * It allows the client to retrieve specific data regarding search history or results.
  * @author Mobius
  */
 public class RequestPrivateStoreSearchStatistics extends AbstractItemPacket
@@ -38,6 +40,10 @@ public class RequestPrivateStoreSearchStatistics extends AbstractItemPacket
 	private final List<PrivateStoreHistoryManager.ItemHistoryTransaction> _mostItems;
 	private final List<PrivateStoreHistoryManager.ItemHistoryTransaction> _highestItems;
 	
+	/**
+	 * Initializes the statistics for a private store search.<br>
+	 * This constructor fetches the most and highest items from {@code PrivateStoreHistoryManager}.
+	 */
 	public RequestPrivateStoreSearchStatistics()
 	{
 		final PrivateStoreHistoryManager manager = PrivateStoreHistoryManager.getInstance();
@@ -50,8 +56,9 @@ public class RequestPrivateStoreSearchStatistics extends AbstractItemPacket
 	{
 		ServerPackets.EX_PRIVATE_STORE_SEARCH_STATISTICS.writeId(this, buffer);
 		
-		buffer.writeInt(Math.min(_mostItems.size(), 5));
-		for (int i = 0; i < Math.min(_mostItems.size(), 5); i++)
+		final int mostItemsSize = Math.min(_mostItems.size(), 5);
+		buffer.writeInt(mostItemsSize);
+		for (int i = 0; i < mostItemsSize; i++)
 		{
 			buffer.writeInt((int) _mostItems.get(i).getCount());
 			final ItemInfo itemInfo = new ItemInfo(new Item(_mostItems.get(i).getItemId()));
@@ -59,8 +66,9 @@ public class RequestPrivateStoreSearchStatistics extends AbstractItemPacket
 			writeItem(itemInfo, _mostItems.get(i).getCount(), buffer);
 		}
 		
-		buffer.writeInt(Math.min(_highestItems.size(), 5));
-		for (int i = 0; i < Math.min(_highestItems.size(), 5); i++)
+		final int highestItemsSize = Math.min(_highestItems.size(), 5);
+		buffer.writeInt(highestItemsSize);
+		for (int i = 0; i < highestItemsSize; i++)
 		{
 			buffer.writeLong(_highestItems.get(i).getPrice());
 			final ItemInfo itemInfo = new ItemInfo(new Item(_highestItems.get(i).getItemId()));

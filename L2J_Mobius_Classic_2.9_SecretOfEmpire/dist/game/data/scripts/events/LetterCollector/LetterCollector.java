@@ -25,7 +25,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Event: Letter Collector
+ * Manages the logic for the {@code LetterCollector} event.<br>
+ * This class handles player interactions and data loading for collecting letters.<br>
+ * It extends {@code LongTimeEvent} to manage the lifecycle of the event.
  * @URL https://eu.4gameforum.com/threads/648400/
  * @author Mobius, Gigi, QuangNguyen
  */
@@ -72,6 +74,10 @@ public class LetterCollector extends LongTimeEvent
 	private static final int MEMMORIES = 29583;
 	private static final int CHRONICLE = 29582;
 	
+	/**
+	 * Private constructor for the {@code LetterCollector} class.<br>
+	 * This constructor initializes the event by registering the required NPCs and talk IDs.
+	 */
 	private LetterCollector()
 	{
 		addStartNpc(ROSALIA);
@@ -79,6 +85,15 @@ public class LetterCollector extends LongTimeEvent
 		addTalkId(ROSALIA);
 	}
 	
+	/**
+	 * Handles the logic for specific event interactions.<br>
+	 * It checks if a {@code Player} has the required items to receive rewards.<br>
+	 * Depending on the {@code event} type, it consumes items and returns the appropriate HTML text.
+	 * @param event The identifier for the current event action.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} participating in the event.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -356,12 +371,24 @@ public class LetterCollector extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the initial dialogue.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code LetterCollector} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LetterCollector();

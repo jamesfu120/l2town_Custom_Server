@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.network.serverpackets.Ex2ndPasswordAck;
 import org.l2jmobius.gameserver.security.SecondaryPasswordAuth;
 
 /**
- * (ch)cS{S} c: change pass? S: current password S: new password
+ * Handles a request from the client to change the secondary password.<br>
+ * It contains a boolean flag for the change request, the current password, and the new password.
  * @author mrTJO
  */
 public class RequestEx2ndPasswordReq extends ClientPacket

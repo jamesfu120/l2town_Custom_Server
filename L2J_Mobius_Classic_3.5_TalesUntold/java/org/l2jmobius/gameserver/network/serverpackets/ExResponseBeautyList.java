@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the response for requesting a list of beauty items.<br>
+ * It sends the available {@code BeautyItem} data to the client.
  * @author Sdw
  */
 public class ExResponseBeautyList extends ServerPacket
@@ -38,6 +40,13 @@ public class ExResponseBeautyList extends ServerPacket
 	private final int _type;
 	private final Map<Integer, BeautyItem> _beautyItem;
 	
+	/**
+	 * This constructor initializes the beauty list response for a specific player.<br>
+	 * It determines which items to include based on the provided type.<br>
+	 * The method fetches data from {@code BeautyShopData} depending on the character's race and sex.
+	 * @param player The {@code Player} who is receiving the beauty list.
+	 * @param type The category of beauty items to display, such as {@code SHOW_HAIRSTYLE} or {@code SHOW_FACESHAPE}.
+	 */
 	public ExResponseBeautyList(Player player, int type)
 	{
 		_player = player;

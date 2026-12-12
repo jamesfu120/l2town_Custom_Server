@@ -17,7 +17,8 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -25,28 +26,51 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Stun effect implementation.
+ * This class handles the {@code Stun} status effect.<br>
+ * It prevents a {@code Creature} from performing actions for a specific duration.
  * @author mkizub
  */
 public class Stun extends AbstractEffect
 {
-	public Stun(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Stun} effect.<br>
+	 * This constructor initializes the stun with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Stun(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the bitmask for this effect's flags.<br>
+	 * This method returns the value associated with {@code EffectFlag.STUNNED}.
+	 * @return The integer mask representing the stun status.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.STUNNED.getMask();
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this stun effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.STUN;
 	}
 	
+	/**
+	 * Handles the logic when a stun effect ends.<br>
+	 * This method removes the stun status from the target.<br>
+	 * It also manages how summons behave after being unstunned.
+	 * @param effector The creature that caused the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -58,33 +82,49 @@ public class Stun extends AbstractEffect
 		effected.stopStunning(false);
 		if (effected.isSummon())
 		{
+			final Player asPlayer = effected.asPlayer();
 			if ((effector != null) && !effector.isDead())
 			{
-				if (effector.isPlayable() && (effected.asPlayer().getPvpFlag() == 0))
+				if (effector.isPlayable() && (asPlayer.getPvpFlag() == 0))
 				{
-					effected.getAI().setIntentionMoveTo(effected.asPlayer());
+					effected.getAI().setIntentionMoveTo(asPlayer);
 				}
 				else
 				{
-					effected.asSummon().doSummonAttack(effector);
+					effected.asSummon().doAttack(effector);
 				}
 			}
 			else
 			{
-				effected.getAI().setIntentionMoveTo(effected.asPlayer());
+				effected.getAI().setIntentionMoveTo(asPlayer);
 			}
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to the target.<br>
+	 * Raid bosses are immune, checked here so that the effect flag is not applied to them either.
+	 * @param effector The {@code Creature} casting the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
-		// Raids are immune, checked here so that the effect flag is not applied to them either.
 		return (effected != null) && !effected.isRaid();
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * If valid, it triggers the stun state on the target.
+	 * @param effector The creature that caused the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		effected.startStunning();
 	}

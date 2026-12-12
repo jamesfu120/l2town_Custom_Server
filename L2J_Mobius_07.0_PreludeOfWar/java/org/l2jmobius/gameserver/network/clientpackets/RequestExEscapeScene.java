@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.MovieHolder;
 
 /**
+ * Handles the client request to exit a cinematic scene.<br>
+ * This packet is processed when a player wants to skip or leave an active movie.
  * @author St3eT
  */
 public class RequestExEscapeScene extends ClientPacket

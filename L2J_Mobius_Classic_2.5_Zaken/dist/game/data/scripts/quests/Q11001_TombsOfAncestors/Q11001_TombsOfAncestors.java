@@ -92,6 +92,11 @@ public class Q11001_TombsOfAncestors extends Quest
 		{
 			case "30598-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

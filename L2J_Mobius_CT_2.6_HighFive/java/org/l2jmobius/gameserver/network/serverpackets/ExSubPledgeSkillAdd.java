@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to add a skill to an existing pledge.<br>
+ * It handles the synchronization of new skills within the {@code ExSubPledge} system.
  * @author VISTALL
  */
 public class ExSubPledgeSkillAdd extends ServerPacket
@@ -29,6 +31,13 @@ public class ExSubPledgeSkillAdd extends ServerPacket
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new {@code ExSubPledgeSkillAdd} packet.<br>
+	 * This packet is used to add a specific skill to a pledge.
+	 * @param type The type of the skill addition.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill being added.
+	 */
 	public ExSubPledgeSkillAdd(int type, int skillId, int skillLevel)
 	{
 		_type = type;

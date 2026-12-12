@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.QuestList;
 
 /**
- * @version $Revision: 1.3.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request a list of available quests.<br>
+ * It allows the server to identify which quest data should be returned to the player.
  */
 public class RequestQuestList extends ClientPacket
 {

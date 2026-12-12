@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for summoning a {@code Guardian} entity.<br>
+ * This effect creates an NPC based on the provided {@code NpcData}.<br>
+ * It is triggered when a skill effect requires spawning a guardian.
  * @author Liamxroy
  */
 public class SummonGuardian extends AbstractEffect
@@ -44,6 +47,12 @@ public class SummonGuardian extends AbstractEffect
 	private final boolean _singleInstance; // Only one instance of this NPC is allowed.
 	private final boolean _isClone;
 	
+	/**
+	 * Creates a new instance of the {@code SummonGuardian} effect.<br>
+	 * This constructor initializes the guardian properties from a configuration set.<br>
+	 * It sets values for despawn time, NPC identity, and count.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public SummonGuardian(StatSet params)
 	{
 		_despawnDelay = params.getInt("despawnDelay", 20000);
@@ -53,18 +62,37 @@ public class SummonGuardian extends AbstractEffect
 		_isClone = params.getBoolean("isClone", false);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing a summon action.
+	 * @return the {@code EffectType} for summoning an NPC.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_NPC;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of summoning a guardian.<br>
+	 * This method handles spawning the NPC at the target location.<br>
+	 * It validates the player state and removes existing summons if required.
+	 * @param effector The {@code Creature} who casts the skill.
+	 * @param effected The {@code Creature} targeted by the skill.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.ExPutEnchantScrollItemResult;
 
 /**
+ * Handles the client request to add an {@code EnchantScroll} item to the enchantment interface.<br>
+ * This packet allows a player to select a scroll for use in the enhancement process.
  * @author Sdw
  */
 public class RequestExAddEnchantScrollItem extends ClientPacket

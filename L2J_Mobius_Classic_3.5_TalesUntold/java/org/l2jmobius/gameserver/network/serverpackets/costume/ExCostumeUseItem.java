@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player uses an item to equip or interact with an {@code ExCostume}.<br>
+ * It handles the synchronization of costume state changes triggered by specific items.
  * @author JoeAlisson
  */
 public class ExCostumeUseItem extends ServerPacket
@@ -33,6 +35,12 @@ public class ExCostumeUseItem extends ServerPacket
 	private final int _costumeId;
 	private final boolean _success;
 	
+	/**
+	 * Creates a new {@code ExCostumeUseItem} packet.<br>
+	 * This packet informs the client about the result of using a costume item.
+	 * @param costumeId The unique identifier for the costume.
+	 * @param success Whether the action was successful.
+	 */
 	public ExCostumeUseItem(int costumeId, boolean success)
 	{
 		_costumeId = costumeId;

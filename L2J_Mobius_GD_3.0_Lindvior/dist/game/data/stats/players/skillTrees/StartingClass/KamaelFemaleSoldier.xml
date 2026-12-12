@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../xsd/skillTrees.xsd">
+	<skillTree type="classSkillTree" classId="124">
+		<skill skillName="Guilted Body" skillId="462" skillLevel="1" getLevel="1" autoGet="true" />
+		
+		<skill skillName="Weapon Mastery" skillId="463" skillLevel="1" getLevel="5" levelUpSp="160" />
+		<skill skillName="Armor Mastery" skillId="464" skillLevel="1" getLevel="5" levelUpSp="160" />
+		<skill skillName="Magic Immunity" skillId="466" skillLevel="1" getLevel="5" levelUpSp="160" />
+		<skill skillName="Soul Mastery" skillId="467" skillLevel="1" getLevel="5" levelUpSp="160" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="1" getLevel="5" levelUpSp="50" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="2" getLevel="5" levelUpSp="50" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="3" getLevel="5" levelUpSp="50" />
+		<skill skillName="Fallen Arrow" skillId="1431" skillLevel="1" getLevel="5" levelUpSp="80" />
+		<skill skillName="Fallen Arrow" skillId="1431" skillLevel="2" getLevel="5" levelUpSp="80" />
+
+		<skill skillName="Weapon Mastery" skillId="463" skillLevel="2" getLevel="10" levelUpSp="790" />
+		<skill skillName="Armor Mastery" skillId="464" skillLevel="2" getLevel="10" levelUpSp="400" />
+		<skill skillName="Armor Mastery" skillId="464" skillLevel="3" getLevel="10" levelUpSp="400" />
+		<skill skillName="Magic Immunity" skillId="466" skillLevel="2" getLevel="10" levelUpSp="400" />
+		<skill skillName="Magic Immunity" skillId="466" skillLevel="3" getLevel="10" levelUpSp="400" />
+		<skill skillName="Soul Mastery" skillId="467" skillLevel="2" getLevel="10" levelUpSp="790" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="4" getLevel="10" levelUpSp="260" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="5" getLevel="10" levelUpSp="260" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="6" getLevel="10" levelUpSp="260" />
+		<skill skillName="Fallen Arrow" skillId="1431" skillLevel="3" getLevel="10" levelUpSp="400" />
+		<skill skillName="Fallen Arrow" skillId="1431" skillLevel="4" getLevel="10" levelUpSp="400" />
+		<skill skillName="Rapid Attack" skillId="469" skillLevel="1" getLevel="10" levelUpSp="790" />
+		
+		<skill skillName="Weapon Mastery" skillId="463" skillLevel="3" getLevel="15" levelUpSp="2500" />
+		<skill skillName="Armor Mastery" skillId="464" skillLevel="4" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Armor Mastery" skillId="464" skillLevel="5" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Magic Immunity" skillId="466" skillLevel="4" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Magic Immunity" skillId="466" skillLevel="5" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Soul Mastery" skillId="467" skillLevel="3" getLevel="15" levelUpSp="2500" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="7" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="8" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Fallen Attack" skillId="468" skillLevel="9" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Fallen Arrow" skillId="1431" skillLevel="5" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Fallen Arrow" skillId="1431" skillLevel="6" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Detect Trap" skillId="470" skillLevel="1" getLevel="15" levelUpSp="1250" />
+		<skill skillName="Defuse Trap" skillId="471" skillLevel="1" getLevel="15" levelUpSp="1250" />
+	</skillTree>
+</list>

@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.OnDayNightChange;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Defines the AI behavior and logic for the NPC {@code EilhalderVonHellmann}.<br>
+ * This script handles specific interactions and actions within the Forest of the Dead area.
  * @author Mobius
  */
 public class EilhalderVonHellmann extends Script
@@ -39,18 +41,30 @@ public class EilhalderVonHellmann extends Script
 	private static final Location SPAWN_LOCATION = new Location(59090, -42188, -3003);
 	private static Npc _npcInstance;
 	
+	/**
+	 * Private constructor for the {@code EilhalderVonHellmann} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private EilhalderVonHellmann()
 	{
 	}
 	
+	/**
+	 * Handles specific events for the {@code EilhalderVonHellmann} script.<br>
+	 * This method checks if the {@code Npc} is in combat to manage its despawn timer.<br>
+	 * If the {@code Npc} is not in combat, it will be deleted from the world.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (npc != null)
 		{
 			if (npc.isInCombat())
 			{
-				startQuestTimer("despawn", 30000, _npcInstance, null);
+				startScriptTimer("despawn", 30000, _npcInstance);
 			}
 			else
 			{
@@ -58,10 +72,15 @@ public class EilhalderVonHellmann extends Script
 				_npcInstance = null;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method handles logic when the game time changes between day and night.<br>
+	 * It manages the spawning and despawning of the NPC based on the current time.<br>
+	 * The NPC will spawn at night if it is not already present.<br>
+	 * The NPC will be removed during the day unless it is currently in combat.
+	 * @param event The {@code OnDayNightChange} object containing the current time state.
+	 */
 	@RegisterEvent(EventType.ON_DAY_NIGHT_CHANGE)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDayNightChange(OnDayNightChange event)
@@ -77,7 +96,7 @@ public class EilhalderVonHellmann extends Script
 				}
 				else
 				{
-					startQuestTimer("despawn", 30000, _npcInstance, null);
+					startScriptTimer("despawn", 30000, _npcInstance);
 				}
 			}
 		}
@@ -87,6 +106,11 @@ public class EilhalderVonHellmann extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EilhalderVonHellmann} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EilhalderVonHellmann();

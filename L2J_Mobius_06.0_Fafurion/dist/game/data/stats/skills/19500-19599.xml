@@ -38,7 +38,7 @@
 		<isMagic>22</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<conditions>
@@ -124,6 +124,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
+		<magicLevel>99</magicLevel>
 		<trait>PSYCHIC</trait>
 		<effects>
 			<effect name="Compelling" />
@@ -203,11 +204,9 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -273,11 +272,9 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -339,11 +336,9 @@
 		<effectPoint>687</effectPoint>
 		<hitTime>700</hitTime>
 		<isMagic>22</isMagic>
-		<itemConsumeCount>50</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>140</mpConsume>
+		<mpConsume>112</mpConsume>
 		<mpInitialConsume>28</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
 		<effects>
@@ -464,7 +459,8 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>696</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>252</mpConsume>
+		<mpConsume>224</mpConsume>
+		<mpInitialConsume>28</mpInitialConsume>
 		<effects>
 			<effect name="ReuseSkillById">
 				<skillId>10509</skillId> <!-- Heart Breaker -->
@@ -582,7 +578,8 @@
 		<isMagic>3</isMagic> <!-- Dance Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>89</magicLevel>
-		<mpConsume>916</mpConsume>
+		<mpConsume>734</mpConsume>
+		<mpInitialConsume>182</mpInitialConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="PhysicalAttack">
@@ -1308,20 +1305,21 @@
 		<!-- Level 11: Wields the Burning Chain to draw nearby enemies with 17889 Power added to P. Atk. and draw them to you. Also puts them into the Ignite state for 10 sec.. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<icon>icon.skill19556</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
-		<abnormalLevel>5</abnormalLevel>
-		<abnormalTime>10</abnormalTime>
-		<abnormalType>STUN</abnormalType>
-		<activateRate>80</activateRate>
+		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
-		<affectScope>POINT_BLANK</affectScope>
+		<affectScope>RANGE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>600</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-20000</effectPoint>
+		<effectRange>1100</effectRange>
 		<hitCancelTime>0</hitCancelTime>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
@@ -1341,17 +1339,17 @@
 			<value level="11">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">159</value>
-			<value level="2">162</value>
-			<value level="3">167</value>
-			<value level="4">173</value>
-			<value level="5">179</value>
-			<value level="6">184</value>
-			<value level="7">190</value>
-			<value level="8">196</value>
-			<value level="9">202</value>
-			<value level="10">206</value>
-			<value level="11">210</value>
+			<value level="1">166</value>
+			<value level="2">173</value>
+			<value level="3">179</value>
+			<value level="4">185</value>
+			<value level="5">191</value>
+			<value level="6">197</value>
+			<value level="7">199</value>
+			<value level="8">201</value>
+			<value level="9">203</value>
+			<value level="10">205</value>
+			<value level="11">207</value>
 		</mpConsume>
 		<reuseDelay>45000</reuseDelay>
 		<trait>PULL</trait>
@@ -1383,6 +1381,11 @@
 					<value level="11">17889</value>
 				</power>
 			</effect>
+			<effect name="CallSkill">
+				<skillId>11139</skillId> <!-- Ignite -->
+				<skillLevel>1</skillLevel>
+				<skillLevelScaleTo>5</skillLevelScaleTo>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="19553" toLevel="7" name="Revenging Thorn">
@@ -1394,15 +1397,15 @@
 		<!-- Level 6: Shoots Revenging Thorns to draw nearby enemies with 42087 Power added to P. Atk. and draw them to you. Recovers 5% HP and has longer range and stronger effect if cast with Lv. 5 Grand Fortress. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<!-- Level 7: Shoots Revenging Thorns to draw nearby enemies with 43885 Power added to P. Atk. and draw them to you. Recovers 5% HP and has longer range and stronger effect if cast with Lv. 5 Grand Fortress. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<icon>icon.skill19553</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>300</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<coolTime>500</coolTime>
@@ -1455,6 +1458,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -1471,15 +1475,16 @@
 		<!-- Level 6: Shoots Revenging Thorns to draw nearby enemies with 49840 Power added to P. Atk. and draw them to you. Recovers 10% HP and has longer range and stronger effect if cast with Lv. 5 Grand Fortress. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<!-- Level 7: Shoots Revenging Thorns to draw nearby enemies with 51970 Power added to P. Atk. and draw them to you. Recovers 10% HP and has longer range and stronger effect if cast with Lv. 5 Grand Fortress. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<icon>icon.skill19553</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>10-10</affectLimit>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>500</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<coolTime>500</coolTime>
@@ -1532,6 +1537,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -1548,12 +1554,12 @@
 		<!-- Level 6: Creates a cyclone to draw nearby enemies with 49958 Power added to P. Atk. and draw them to you. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<!-- Level 7: Creates a cyclone to draw nearby enemies with 52205 Power added to P. Atk. and draw them to you. Requires a sword/ blunt weapon to be equipped. Over-hit. Critical. -->
 		<icon>icon.skill19554</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
@@ -1609,6 +1615,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="19556" toLevel="7" name="Inhale Soul">
@@ -1622,11 +1629,14 @@
 		<icon>icon.skill19555</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
-		<abnormalTime>5</abnormalTime>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>120</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
+		<affectRange>300</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<coolTime>500</coolTime>
@@ -1668,6 +1678,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">35222</value>
@@ -1686,6 +1697,10 @@
 		<icon>icon.skill19555</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
@@ -1724,6 +1739,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">35222</value>
@@ -1770,15 +1786,7 @@
 			<value level="6">107</value>
 			<value level="7">109</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">44</value>
-			<value level="3">48</value>
-			<value level="4">51</value>
-			<value level="5">53</value>
-			<value level="6">55</value>
-			<value level="7">57</value>
-		</mpConsume>
+		<mpConsume>185</mpConsume>
 		<reuseDelay>60000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -1829,12 +1837,12 @@
 		<!-- Level 10: Swings the Black Thorn Chain to attack the target and enemies on the path with 17119 Power added to P. Atk. and draw them to you. Also recovers your HP by 10%. Requires a sword/ blunt weapon to be equipped. -->
 		<!-- Level 11: Swings the Black Thorn Chain to attack the target and enemies on the path with 17889 Power added to P. Atk. and draw them to you. Also recovers your HP by 10%. Requires a sword/ blunt weapon to be equipped. -->
 		<icon>icon.skill19557</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
@@ -1866,17 +1874,17 @@
 			<value level="11">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">44</value>
-			<value level="3">48</value>
-			<value level="4">51</value>
-			<value level="5">53</value>
-			<value level="6">55</value>
-			<value level="7">57</value>
-			<value level="8">57</value>
-			<value level="9">57</value>
-			<value level="10">57</value>
-			<value level="11">57</value>
+			<value level="1">166</value>
+			<value level="2">173</value>
+			<value level="3">179</value>
+			<value level="4">185</value>
+			<value level="5">191</value>
+			<value level="6">197</value>
+			<value level="7">199</value>
+			<value level="8">201</value>
+			<value level="9">203</value>
+			<value level="10">205</value>
+			<value level="11">207</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>45000</reuseDelay>
@@ -1909,6 +1917,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 		<selfEffects>
 			<effect name="HealPercent">
@@ -2031,12 +2040,16 @@
 		<!-- Level 11: Summons a scythe to attack the target and nearby enemies with 17889 Power added to P. Atk. and draw them to you. Requires a sword/ blunt weapon to be equipped. -->
 		<icon>icon.skill19559</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
+		<targetType>ENEMY</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectHeight>-100;200</affectHeight>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
-		<affectScope>POINT_BLANK</affectScope>
+		<affectScope>RANGE</affectScope>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>600</castRange>
 		<coolTime>500</coolTime>
@@ -2086,6 +2099,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">10833</value>
@@ -2344,12 +2358,12 @@
 		<!-- Level 10: Summons a huge wave to attack the target and enemies on the path with 17119 Power added to P. Atk. and draw them to you. Requires a sword/ blunt weapon to be equipped. -->
 		<!-- Level 11: Summons a huge wave to attack the target and enemies on the path with 17889 Power added to P. Atk. and draw them to you. Requires a sword/ blunt weapon to be equipped. -->
 		<icon>icon.skill19558</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1</abnormalTime>
-		<activateRate>60</activateRate>
-		<affectLimit>10-10</affectLimit>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectLimit>5-12</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>600</affectRange>
@@ -2381,17 +2395,17 @@
 			<value level="11">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">40</value>
-			<value level="2">44</value>
-			<value level="3">48</value>
-			<value level="4">51</value>
-			<value level="5">53</value>
-			<value level="6">55</value>
-			<value level="7">57</value>
-			<value level="8">57</value>
-			<value level="9">57</value>
-			<value level="10">57</value>
-			<value level="11">57</value>
+			<value level="1">166</value>
+			<value level="2">173</value>
+			<value level="3">179</value>
+			<value level="4">185</value>
+			<value level="5">191</value>
+			<value level="6">197</value>
+			<value level="7">199</value>
+			<value level="8">201</value>
+			<value level="9">203</value>
+			<value level="10">205</value>
+			<value level="11">207</value>
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>45000</reuseDelay>
@@ -2425,6 +2439,7 @@
 			<effect name="PullBack">
 				<speed>600</speed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="19568" toLevel="1" name="Nine Aegis">
@@ -2884,6 +2899,7 @@
 		<basicProperty>MAGIC</basicProperty>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<trait>PARALYZE</trait>
 		<effects>
@@ -2984,6 +3000,21 @@
 		<activateRate>30</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<magicLevel>
+			<value level="1">85</value>
+			<value level="2">86</value>
+			<value level="3">88</value>
+			<value level="4">90</value>
+			<value level="5">92</value>
+			<value level="6">94</value>
+			<value level="7">96</value>
+			<value level="8">98</value>
+			<value level="9">101</value>
+			<value level="10">103</value>
+			<value level="11">105</value>
+			<value level="12">107</value>
+			<value level="13">109</value>
+		</magicLevel>
 		<effects>
 			<effect name="BlockSkill">
 				<magicTypes>0;1;2;3;4;5;7;22;</magicTypes>
@@ -2999,6 +3030,7 @@
 		<abnormalTime>7</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<isDebuff>true</isDebuff>
+		<magicLevel>85</magicLevel>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDefence">

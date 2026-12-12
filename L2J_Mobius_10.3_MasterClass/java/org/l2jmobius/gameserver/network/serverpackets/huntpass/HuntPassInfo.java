@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class represents a server packet containing information about a {@code HuntPass}.<br>
+ * It is used to synchronize the current status of a player's hunt pass with the client.
  * @author Serenitty
  */
 public class HuntPassInfo extends ServerPacket
@@ -41,6 +43,12 @@ public class HuntPassInfo extends ServerPacket
 	private final int _rewardStep;
 	private final int _premiumRewardStep;
 	
+	/**
+	 * Creates a new {@code HuntPassInfo} packet for a specific player.<br>
+	 * This constructor initializes the packet data from the player's current hunt pass.
+	 * @param player The {@code Player} object used to retrieve hunt pass details.
+	 * @param interfaceType The type of the user interface being displayed.
+	 */
 	public HuntPassInfo(Player player, int interfaceType)
 	{
 		_interfaceType = interfaceType;

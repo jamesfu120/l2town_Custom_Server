@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.mechanics.events.ListenersContainer;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
 
 /**
+ * Serves as the base class for all residence types in the game.<br>
+ * It provides core functionality and common logic shared by different residential areas.
  * @author xban1x
  */
 public abstract class AbstractResidence extends ListenersContainer
@@ -52,6 +54,12 @@ public abstract class AbstractResidence extends ListenersContainer
 	private final Map<Integer, ResidenceFunction> _functions = new ConcurrentHashMap<>();
 	private List<SkillLearn> _residentialSkills = new ArrayList<>();
 	
+	/**
+	 * Creates a new instance of an {@code AbstractResidence}.<br>
+	 * This constructor sets the unique identifier for the residence.<br>
+	 * It also triggers the initialization of residential skills.
+	 * @param residenceId The unique ID assigned to this residence.
+	 */
 	public AbstractResidence(int residenceId)
 	{
 		_residenceId = residenceId;
@@ -64,46 +72,82 @@ public abstract class AbstractResidence extends ListenersContainer
 	
 	public abstract int getOwnerId();
 	
+	/**
+	 * Initializes the list of residential skills for this residence.<br>
+	 * It fetches available skills from {@code SkillTreeData} based on the current residence ID.
+	 */
 	protected void initResidentialSkills()
 	{
 		_residentialSkills = SkillTreeData.getInstance().getAvailableResidentialSkills(getResidenceId());
 	}
 	
 	/**
-	 * Gets the grade of clan hall.
-	 * @return grade of this {@link ClanHall} in {@link ClanHallGrade} enum.
+	 * Retrieves the current grade of the residence.<br>
+	 * This value is stored in the {@code _grade} field.
+	 * @return The {@code ClanHallGrade} of this residence.
 	 */
 	public ClanHallGrade getGrade()
 	{
 		return _grade;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this residence.<br>
+	 * This value is assigned when the {@code AbstractResidence} is created.
+	 * @return The {@code int} ID of the residence.
+	 */
 	public int getResidenceId()
 	{
 		return _residenceId;
 	}
 	
+	/**
+	 * Retrieves the name of the residence.<br>
+	 * This method returns the current {@code String} value stored in the private field.
+	 * @return The name of the residence.
+	 */
 	public String getName()
 	{
 		return _name;
 	}
 	
 	// TODO: Remove it later when both castles and forts are loaded from same table.
+	/**
+	 * Sets the display name for this residence.<br>
+	 * The provided {@code String} is stored in the internal field.
+	 * @param name The new name to assign to the residence.
+	 */
 	public void setName(String name)
 	{
 		_name = name;
 	}
 	
+	/**
+	 * Retrieves the current {@code ResidenceZone} associated with this residence.<br>
+	 * This method returns the zone object or {@code null} if no zone is assigned.
+	 * @return The {@code ResidenceZone} of this residence.
+	 */
 	public ResidenceZone getResidenceZone()
 	{
 		return _zone;
 	}
 	
+	/**
+	 * Sets the {@code ResidenceZone} for this residence.<br>
+	 * This method updates the internal {@code _zone} field.
+	 * @param zone The new {@code ResidenceZone} to assign.
+	 */
 	protected void setResidenceZone(ResidenceZone zone)
 	{
 		_zone = zone;
 	}
 	
+	/**
+	 * Grants residential skills to a specific player.<br>
+	 * This method checks the player's social class against the required requirements.<br>
+	 * If the player meets the criteria, the skill is added to their character.
+	 * @param player The {@code Player} who will receive the skills.
+	 */
 	public void giveResidentialSkills(Player player)
 	{
 		if ((_residentialSkills != null) && !_residentialSkills.isEmpty())
@@ -120,6 +164,12 @@ public abstract class AbstractResidence extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Removes all residential skills from the specified player.<br>
+	 * This method iterates through the {@code _residentialSkills} list.<br>
+	 * It calls {@code player.removeSkill} for each skill found.
+	 * @param player The {@code Player} object to modify.
+	 */
 	public void removeResidentialSkills(Player player)
 	{
 		if ((_residentialSkills != null) && !_residentialSkills.isEmpty())
@@ -132,7 +182,9 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * Initializes all available functions for the current residence
+	 * Initializes the residence functions from the database.<br>
+	 * This method loads all active functions associated with the current {@code _residenceId}.<br>
+	 * It removes any expired functions that cannot be reactivated.
 	 */
 	protected void initFunctions()
 	{
@@ -164,46 +216,60 @@ public abstract class AbstractResidence extends ListenersContainer
 		}
 	}
 	
+	/**
+	 * Adds a new function to the residence.<br>
+	 * This method creates a {@code ResidenceFunction} object using the provided values.
+	 * @param id The unique identifier for the function.
+	 * @param level The level of the function to be added.
+	 */
 	public void addFunction(int id, int level)
 	{
 		addFunction(new ResidenceFunction(id, level, this));
 	}
 	
 	/**
-	 * Adds new function and removes old if matches same id
-	 * @param func
+	 * Adds a new function to the residence.<br>
+	 * This method saves the function data to the database.<br>
+	 * It also updates the internal {@code _functions} map.
+	 * @param func The {@code ResidenceFunction} to be added.
 	 */
 	public void addFunction(ResidenceFunction func)
 	{
+		final int funcId = func.getId();
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("INSERT INTO residence_functions (id, level, expiration, residenceId) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE level = ?, expiration = ?"))
 		{
-			ps.setInt(1, func.getId());
-			ps.setInt(2, func.getLevel());
-			ps.setLong(3, func.getExpiration());
+			final int funcLevel = func.getLevel();
+			final long funcExpiration = func.getExpiration();
+			
+			ps.setInt(1, funcId);
+			ps.setInt(2, funcLevel);
+			ps.setLong(3, funcExpiration);
 			ps.setInt(4, _residenceId);
-			ps.setInt(5, func.getLevel());
-			ps.setLong(6, func.getExpiration());
+			ps.setInt(5, funcLevel);
+			ps.setLong(6, funcExpiration);
 			ps.execute();
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, "Failed to add function: " + func.getId() + " for residence: " + _residenceId, e);
+			LOGGER.log(Level.WARNING, "Failed to add function: " + funcId + " for residence: " + _residenceId, e);
 		}
 		finally
 		{
-			if (_functions.containsKey(func.getId()))
+			if (_functions.containsKey(funcId))
 			{
-				removeFunction(_functions.get(func.getId()));
+				removeFunction(_functions.get(funcId));
 			}
 			
-			_functions.put(func.getId(), func);
+			_functions.put(funcId, func);
 		}
 	}
 	
 	/**
-	 * Removes the specified function
-	 * @param func
+	 * Removes a specific function from the residence.<br>
+	 * This method deletes the entry from the database and cancels its expiration.<br>
+	 * It also removes the function from the internal {@code _functions} map.
+	 * @param func The {@code ResidenceFunction} to be removed.
 	 */
 	public void removeFunction(ResidenceFunction func)
 	{
@@ -226,7 +292,9 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * Removes all functions
+	 * Removes all functions associated with this residence.<br>
+	 * This method deletes the records from the database for the current {@code _residenceId}.<br>
+	 * It also cancels any active expirations and clears the internal {@code _functions} map.
 	 */
 	public void removeFunctions()
 	{
@@ -248,8 +316,10 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @param type
-	 * @return {@code true} if function is available, {@code false} otherwise
+	 * Checks if the residence contains a specific function type.<br>
+	 * It iterates through all active functions to find a match.
+	 * @param type The {@code ResidenceFunctionType} to search for.
+	 * @return {@code true} if the function exists, otherwise {@code false}.
 	 */
 	public boolean hasFunction(ResidenceFunctionType type)
 	{
@@ -266,8 +336,11 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @param type
-	 * @return the function template by type, null if not available
+	 * Retrieves a {@code ResidenceFunction} based on its specific type.<br>
+	 * This method searches through all available functions in the residence.<br>
+	 * It returns the first matching function found or {@code null} if no match exists.
+	 * @param type The {@code ResidenceFunctionType} to search for.
+	 * @return The corresponding {@code ResidenceFunction} or {@code null}.
 	 */
 	public ResidenceFunction getFunction(ResidenceFunctionType type)
 	{
@@ -283,9 +356,12 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @param id
-	 * @param level
-	 * @return the function by id and level, null if not available
+	 * Retrieves a specific {@code ResidenceFunction} based on its unique identifiers.<br>
+	 * This method searches through all available functions in the residence.<br>
+	 * It returns {@code null} if no matching function is found.
+	 * @param id The unique identifier of the function.
+	 * @param level The current level of the function.
+	 * @return The matching {@code ResidenceFunction} object or {@code null}.
 	 */
 	public ResidenceFunction getFunction(int id, int level)
 	{
@@ -301,8 +377,11 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @param id
-	 * @return the function by id, null if not available
+	 * Retrieves a {@code ResidenceFunction} based on its unique identifier.<br>
+	 * This method searches through all registered functions in the residence.<br>
+	 * It returns {@code null} if no function matches the provided ID.
+	 * @param id The unique identifier of the function to find.
+	 * @return The matching {@code ResidenceFunction} object or {@code null}.
 	 */
 	public ResidenceFunction getFunction(int id)
 	{
@@ -318,8 +397,11 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @param type
-	 * @return level of function, 0 if not available
+	 * Retrieves the current level of a specific residence function.<br>
+	 * It looks up the {@code ResidenceFunction} based on the provided type.<br>
+	 * If the function does not exist, it returns {@code 0}.
+	 * @param type The {@code ResidenceFunctionType} to check.
+	 * @return The integer level of the function or {@code 0} if none is found.
 	 */
 	public int getFunctionLevel(ResidenceFunctionType type)
 	{
@@ -328,8 +410,10 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @param type
-	 * @return the expiration of function by type, -1 if not available
+	 * Retrieves the expiration time for a specific residence function.<br>
+	 * It searches through all active functions to find a match for the given type.
+	 * @param type The {@code ResidenceFunctionType} to check.
+	 * @return The expiration timestamp as a {@code long}, or -1 if no such function exists.
 	 */
 	public long getFunctionExpiration(ResidenceFunctionType type)
 	{
@@ -347,19 +431,31 @@ public abstract class AbstractResidence extends ListenersContainer
 	}
 	
 	/**
-	 * @return all avaible functions
+	 * Retrieves all functions associated with this residence.
+	 * @return a {@code Collection} of {@code ResidenceFunction} objects.
 	 */
 	public Collection<ResidenceFunction> getFunctions()
 	{
 		return _functions.values();
 	}
 	
+	/**
+	 * Compares this residence to the specified object.<br>
+	 * Two residences are considered equal if they have the same {@code residenceId}.
+	 * @param obj The object to compare with this one.
+	 * @return {@code true} if the objects are equal, {@code false} otherwise.
+	 */
 	@Override
 	public boolean equals(Object obj)
 	{
 		return (obj instanceof AbstractResidence) && (((AbstractResidence) obj).getResidenceId() == getResidenceId());
 	}
 	
+	/**
+	 * Returns a string representation of the residence.<br>
+	 * This includes the name and the unique identifier.
+	 * @return A {@code String} containing the name and ID.
+	 */
 	@Override
 	public String toString()
 	{

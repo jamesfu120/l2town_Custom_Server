@@ -19,13 +19,14 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Set Skill effect implementation.
+ * This class handles the logic for applying a skill effect that sets a specific skill.<br>
+ * It allows for the modification of character abilities based on defined script data.
  * @author Zoey76
  */
 public class SetSkill extends AbstractEffect
@@ -33,22 +34,39 @@ public class SetSkill extends AbstractEffect
 	private final int _skillId;
 	private final int _skillLevel;
 	
-	public SetSkill(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code SetSkill} effect.<br>
+	 * This constructor initializes the skill with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SetSkill(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_skillId = params.getInt("skillId", 0);
 		_skillLevel = params.getInt("skillLevel", 1);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It grants a new skill to the target player.<br>
+	 * The action only occurs if the target is a {@code Player}.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || !effected.isPlayer())
 		{

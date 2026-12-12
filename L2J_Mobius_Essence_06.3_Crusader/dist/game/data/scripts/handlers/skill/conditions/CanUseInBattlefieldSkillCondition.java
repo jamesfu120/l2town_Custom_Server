@@ -28,14 +28,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be used while the player is in a battlefield.<br>
+ * This condition validates the current zone type before allowing a {@code Skill} to execute.
  * @author Mobius
  */
 public class CanUseInBattlefieldSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code CanUseInBattlefieldSkillCondition}.<br>
+	 * This constructor initializes the condition using specific statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public CanUseInBattlefieldSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific skill.<br>
+	 * This method verifies if the {@code caster} is currently inside a siege zone.
+	 * @param caster The creature attempting to cast the skill.
+	 * @param skill The skill being used.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

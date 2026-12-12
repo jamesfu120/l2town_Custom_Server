@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send a list of items to a Game Master.<br>
+ * It allows the administrator to view specific item instances in the game world.
  * @author Mobius
  */
 public class GMViewItemList extends AbstractItemPacket
@@ -38,6 +40,12 @@ public class GMViewItemList extends AbstractItemPacket
 	private final List<Item> _items = new ArrayList<>();
 	private final String _playerName;
 	
+	/**
+	 * Creates a new {@code GMViewItemList} packet for a specific player.<br>
+	 * This method copies all items from the {@code Player} inventory into the packet.<br>
+	 * It also sets the name and inventory limit of the target player.
+	 * @param player The {@code Player} whose inventory will be displayed.
+	 */
 	public GMViewItemList(Player player)
 	{
 		_playerName = player.getName();
@@ -47,6 +55,12 @@ public class GMViewItemList extends AbstractItemPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code GMViewItemList} packet for a specific pet.<br>
+	 * This method extracts the items from the pet's inventory.<br>
+	 * It also sets the player name and inventory limit from the pet object.
+	 * @param cha The {@code Pet} instance to retrieve data from.
+	 */
 	public GMViewItemList(Pet cha)
 	{
 		_playerName = cha.getName();

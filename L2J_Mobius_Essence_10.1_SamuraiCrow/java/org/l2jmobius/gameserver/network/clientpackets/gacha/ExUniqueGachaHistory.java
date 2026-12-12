@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.managers.events.UniqueGachaManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaHistory;
 
+/**
+ * This packet handles the request to retrieve the history of unique gacha pulls.<br>
+ * It allows a player to view their previous results from the {@code UniqueGachaManager}.
+ */
 public class ExUniqueGachaHistory extends ClientPacket
 {
 	@Override

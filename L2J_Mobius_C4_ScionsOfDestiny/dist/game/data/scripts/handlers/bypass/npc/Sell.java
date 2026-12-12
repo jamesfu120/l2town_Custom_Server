@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.SellList;
 
 /**
+ * Handles the bypass command for selling items to a {@code Merchant}.<br>
+ * It allows players to quickly list and sell their inventory.<br>
+ * This class processes the request and sends the appropriate {@code SellList} packet.
  * @author Mobius
  */
 public class Sell implements IBypassHandler
@@ -37,6 +40,15 @@ public class Sell implements IBypassHandler
 		"Sell"
 	};
 	
+	/**
+	 * Handles the command to open a sell list.<br>
+	 * This method checks if the {@code target} is a {@code Merchant}.<br>
+	 * If valid, it sends the {@code SellList} packet to the {@code player}.
+	 * @param command The command string sent by the player.
+	 * @param player The {@code Player} who executed the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the action was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -51,6 +63,11 @@ public class Sell implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * These commands are used to identify user input.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

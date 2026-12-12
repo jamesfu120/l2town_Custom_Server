@@ -21,15 +21,17 @@
 package org.l2jmobius.commons.util;
 
 /**
- * Utility class for handling operations related to hexadecimal data.
+ * This utility class provides helper methods for manipulating and converting hexadecimal data.<br>
+ * It simplifies common tasks such as converting strings to bytes and formatting hex values.
  * @author Mobius
  */
 public class HexUtil
 {
 	/**
-	 * Generates a byte array of the specified size filled with random non-zero values.
-	 * @param size the size of the byte array to generate
-	 * @return a byte array filled with random non-zero values
+	 * Creates a {@code byte[]} filled with random values.<br>
+	 * This method ensures that no element in the array is equal to {@code 0}.
+	 * @param size The number of bytes to generate.
+	 * @return A new {@code byte[]} containing random non-zero data.
 	 */
 	public static byte[] generateHexBytes(int size)
 	{

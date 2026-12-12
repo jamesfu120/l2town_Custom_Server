@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationList;
 
 /**
+ * This packet is sent by the client to request a list of subjugations.<br>
+ * It allows the player to view available options for the subjugation system.
  * @author Berezkin Nikolay
  */
 public class RequestSubjugationList extends ClientPacket

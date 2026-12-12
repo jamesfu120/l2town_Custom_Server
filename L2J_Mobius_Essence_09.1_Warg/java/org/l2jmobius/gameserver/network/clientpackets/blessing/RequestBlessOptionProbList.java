@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.blessing.ExBlessOptionProbList;
 
 /**
+ * This packet is sent by the client to request a list of blessing options and their probabilities.<br>
+ * It allows the server to provide the necessary data for displaying available blessings.
  * @author Mobius
  */
 public class RequestBlessOptionProbList extends ClientPacket

@@ -29,11 +29,22 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Servitor Attack player action handler.
+ * Handles the action where a player commands a {@code Summon} to attack.<br>
+ * This class manages the logic for initiating an attack from a servitor.
  * @author Mobius
  */
 public class ServitorAttack implements IActionUserHandler
 {
+	/**
+	 * Handles the action where a player commands their servitors to attack.<br>
+	 * It checks if the player owns any servitors and identifies a valid target.<br>
+	 * Servitors will follow the player if the target is too far away.<br>
+	 * Otherwise, they will attempt to attack the target based on the {@code ctrlPressed} state.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing information about the action.
+	 * @param ctrlPressed A boolean indicating if the control key is held down.
+	 * @param shiftPressed A boolean indicating if the shift key is held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

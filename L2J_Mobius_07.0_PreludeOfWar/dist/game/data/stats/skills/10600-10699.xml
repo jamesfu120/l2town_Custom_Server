@@ -132,12 +132,12 @@
 		</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
-				<BLEED>
+				<INFECTION>
 					<value level="1">10</value>
 					<value level="2">11</value>
 					<value level="3">13</value>
 					<value level="4">15</value>
-				</BLEED>
+				</INFECTION>
 			</effect>
 			<effect name="Reuse">
 				<amount>
@@ -272,6 +272,16 @@
 		<!-- Max P. Critical increases. Applies when a dagger or dual dagger is equipped. -->
 		<icon>icon.skill0819</icon>
 		<operateType>P</operateType>
+		<effects>
+			<effect name="AddMaxPhysicalCriticalRate">
+				<amount>50</amount>
+				<mode>DIFF</mode>
+				<weaponType>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+				</weaponType>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="10653" toLevel="1" name="Shadow Evasion">
 		<!-- For 10 sec., becomes immune from all disruption effects and evades Physical and Magic skills at a 50% probability. Unable to cast Shadow Hide. Requires dagger/ dual dagger. -->

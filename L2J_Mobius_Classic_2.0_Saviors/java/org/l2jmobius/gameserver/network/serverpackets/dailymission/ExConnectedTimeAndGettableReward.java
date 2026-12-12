@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client about the player's current connected time.<br>
+ * It also specifies which rewards are currently available for collection.
  * @author Sdw
  */
 public class ExConnectedTimeAndGettableReward extends ServerPacket

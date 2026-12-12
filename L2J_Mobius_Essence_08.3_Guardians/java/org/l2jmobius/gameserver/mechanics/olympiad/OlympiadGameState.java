@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
+/**
+ * Represents the various states of an {@code Olympiad} event.<br>
+ * This enum is used to track whether a competition is currently active, waiting for players, or finished.
+ */
 enum OlympiadGameState
 {
 	BEGIN,

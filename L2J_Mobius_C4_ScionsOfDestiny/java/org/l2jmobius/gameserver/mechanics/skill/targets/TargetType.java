@@ -17,46 +17,52 @@
 package org.l2jmobius.gameserver.mechanics.skill.targets;
 
 /**
+ * This enum defines the different types of targets that a skill can interact with.<br>
+ * It is used to determine how skills are applied to entities in the game world.
  * @author Zoey76
  */
 public enum TargetType
 {
-	AREA,
-	AREA_CORPSE_MOB,
-	AREA_FRIENDLY,
-	AREA_SUMMON,
-	AREA_UNDEAD,
-	AURA,
-	AURA_CORPSE_MOB,
-	AURA_FRIENDLY,
-	BEHIND_AREA,
-	BEHIND_AURA,
-	CLAN,
-	CLAN_MEMBER,
-	COMMAND_CHANNEL,
-	CORPSE,
-	CORPSE_CLAN,
-	CORPSE_MOB,
-	ENEMY_SUMMON,
-	FLAGPOLE,
-	FRONT_AREA,
-	FRONT_AURA,
+	/** Advance Head Quarters (Outposts). */
+	ADVANCE_BASE,
+	/** Enemies in high terrain or protected by castle walls and doors. */
+	ARTILLERY,
+	/** Doors or treasure chests. */
+	DOOR_TREASURE,
+	/** Any enemies (included allies). */
+	ENEMY,
+	/** Friendly. */
+	ENEMY_NOT,
+	/** Only enemies (not included allies). */
+	ENEMY_ONLY,
+	/** Fortress's Flagpole. */
+	FORTRESS_FLAGPOLE,
+	/** Ground. */
 	GROUND,
-	HOLY,
+	/** Holy Artifacts from sieges. */
+	HOLYTHING,
+	/** Items. */
+	ITEM,
+	/** Nothing. */
 	NONE,
-	ONE,
-	OWNER_PET,
-	PARTY,
-	PARTY_CLAN,
-	PARTY_MEMBER,
-	PARTY_NOTME,
-	PARTY_OTHER,
+	/** NPC corpses. */
+	NPC_BODY,
+	/** Others, except caster. */
+	OTHERS,
+	/** Player corpses. */
 	PC_BODY,
-	PET,
+	/** Self. */
 	SELF,
-	SERVITOR,
+	/** Servitor or pet. */
 	SUMMON,
-	TARGET_PARTY,
-	UNDEAD,
-	UNLOCKABLE
+	/** Anything targetable. */
+	TARGET,
+	/** Wyverns. */
+	WYVERN_TARGET,
+	/** Mentee's Mentor. */
+	MY_MENTOR,
+	/** Me or my party (if any). Seen in aura skills. */
+	MY_PARTY,
+	/** Pet's owner. */
+	OWNER_PET,
 }

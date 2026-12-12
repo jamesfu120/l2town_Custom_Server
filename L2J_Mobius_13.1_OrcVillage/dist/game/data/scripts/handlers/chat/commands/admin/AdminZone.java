@@ -22,6 +22,7 @@ package handlers.chat.commands.admin;
 
 import java.util.StringTokenizer;
 
+import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.xml.MapRegionData;
 import org.l2jmobius.gameserver.entity.Location;
@@ -35,7 +36,8 @@ import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Small typo fix by Zoey76 24/02/2011
+ * Handles the admin command for teleporting players to specific zones.<br>
+ * This class allows administrators to move characters to defined {@code ZoneId} locations.
  */
 public class AdminZone implements IAdminCommandHandler
 {
@@ -46,6 +48,13 @@ public class AdminZone implements IAdminCommandHandler
 		"admin_zone_visual_clear"
 	};
 	
+	/**
+	 * Processes administrative commands related to zone visualization and map data.<br>
+	 * This method handles specific admin commands like checking region coordinates or clearing debug items.
+	 * @param command The string input containing the command to execute.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -63,7 +72,9 @@ public class AdminZone implements IAdminCommandHandler
 		if (actualCommand.equalsIgnoreCase("admin_zone_check"))
 		{
 			showHtml(activeChar);
-			activeChar.sendSysMessage("MapRegion: x:" + MapRegionData.getInstance().getMapRegionX(activeChar.getX()) + " y:" + MapRegionData.getInstance().getMapRegionY(activeChar.getY()) + " (" + MapRegionData.getInstance().getMapRegionLocId(activeChar) + ")");
+			final int x = activeChar.getX();
+			final int y = activeChar.getY();
+			activeChar.sendSysMessage("MapRegion: x:" + MapRegionData.getInstance().getMapRegionX(x) + " y:" + MapRegionData.getInstance().getMapRegionY(y) + " (" + MapRegionData.getInstance().getMapRegionLocId(activeChar) + ")");
 			getGeoRegionXY(activeChar);
 			activeChar.sendSysMessage("Closest Town: " + MapRegionData.getInstance().getClosestTownName(activeChar));
 			
@@ -83,25 +94,54 @@ public class AdminZone implements IAdminCommandHandler
 		}
 		else if (actualCommand.equalsIgnoreCase("admin_zone_visual"))
 		{
+			if (!st.hasMoreTokens())
+			{
+				activeChar.sendMessage("Usage: //zone_visual all|<zone id>|<zone name>");
+				return false;
+			}
+			
 			final String next = st.nextToken();
 			if (next.equalsIgnoreCase("all"))
 			{
+				final int z = activeChar.getZ();
 				for (ZoneType zone : ZoneManager.getInstance().getZones(activeChar))
 				{
-					zone.visualizeZone(activeChar.getZ());
+					zone.visualizeZone(z);
 				}
 				
 				for (SpawnTerritory territory : ZoneManager.getInstance().getSpawnTerritories(activeChar))
 				{
-					territory.visualizeZone(activeChar.getZ());
+					territory.visualizeZone(z);
 				}
 				
 				showHtml(activeChar);
 			}
 			else
 			{
-				final int zoneId = Integer.parseInt(next);
-				ZoneManager.getInstance().getZoneById(zoneId).visualizeZone(activeChar.getZ());
+				final ZoneType zone;
+				if (StringUtil.isNumeric(next))
+				{
+					zone = ZoneManager.getInstance().getZoneById(Integer.parseInt(next));
+				}
+				else
+				{
+					// Zones without an id are found by their name, which may contain spaces.
+					final StringBuilder zoneName = new StringBuilder(next);
+					while (st.hasMoreTokens())
+					{
+						zoneName.append(' ').append(st.nextToken());
+					}
+					
+					zone = ZoneManager.getInstance().getZoneByName(zoneName.toString());
+				}
+				
+				if (zone == null)
+				{
+					activeChar.sendMessage("Zone " + next + " not found.");
+					return false;
+				}
+				
+				zone.visualizeZone(activeChar.getZ());
 			}
 		}
 		else if (actualCommand.equalsIgnoreCase("admin_zone_visual_clear"))
@@ -113,6 +153,12 @@ public class AdminZone implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Displays the zone information to the player.<br>
+	 * This method retrieves HTML content and replaces placeholders with current zone data.<br>
+	 * It sends an {@code NpcHtmlMessage} packet to the specified character.
+	 * @param activeChar The {@code Player} who will receive the message.
+	 */
 	private void showHtml(Player activeChar)
 	{
 		final String htmContent = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/zone.htm");
@@ -167,6 +213,12 @@ public class AdminZone implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Calculates the current geographic region coordinates for a player.<br>
+	 * It converts world coordinates into {@code geoX} and {@code geoY} values.<br>
+	 * The result is sent to the player as a system message.
+	 * @param activeChar The {@code Player} object to check the location of.
+	 */
 	private void getGeoRegionXY(Player activeChar)
 	{
 		final int worldX = activeChar.getX();
@@ -176,6 +228,11 @@ public class AdminZone implements IAdminCommandHandler
 		activeChar.sendSysMessage("GeoRegion: " + geoX + "_" + geoY);
 	}
 	
+	/**
+	 * Retrieves the list of available admin zone commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

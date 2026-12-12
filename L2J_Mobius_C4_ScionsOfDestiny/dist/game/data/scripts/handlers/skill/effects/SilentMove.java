@@ -21,7 +21,7 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -29,27 +29,60 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Silent Move effect implementation.
+ * This class handles the {@code SilentMove} effect.<br>
+ * It allows a character to move without making any noise or being detected.<br>
+ * It extends {@code AbstractEffect} to manage its behavior within the game engine.
  */
 public class SilentMove extends AbstractEffect
 {
+	private final int _chance;
 	private final double _power;
 	
-	public SilentMove(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code SilentMove} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It also extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SilentMove(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
+		_chance = params.getInt("chance", 100); // Retail p_avoid_agro.
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * Returns the chance to avoid aggro, the retail p_avoid_agro value (Fake Death uses it for its shake-off roll).
+	 * @return The chance in percent, {@code 100} by default.
+	 */
+	public int getChance()
+	{
+		return _chance;
+	}
+	
+	/**
+	 * Retrieves the bitmask for this effect.<br>
+	 * It returns the value associated with {@code EffectFlag.SILENT_MOVE}.
+	 * @return The integer mask representing the silent move flag.
+	 */
 	@Override
-	public int getEffectFlags()
+	public long getEffectFlags()
 	{
 		return EffectFlag.SILENT_MOVE.getMask();
 	}
 	
+	/**
+	 * Handles the logic for the effect at a specific action time.<br>
+	 * It checks if the target is alive and has enough mana to sustain the effect.<br>
+	 * If requirements are met, it reduces the target's current MP.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the effect continues for a toggle skill, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{

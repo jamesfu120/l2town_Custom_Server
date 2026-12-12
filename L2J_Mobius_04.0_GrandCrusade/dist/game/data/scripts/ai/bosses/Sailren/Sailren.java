@@ -37,14 +37,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.SpecialCamera;
 
 /**
- * Sailren raid boss AI handler.<br>
- * Controls party entry, staged dinosaur spawns, cinematic sequence and timeout logic.
- * <ul>
- * <li>Enforces quest item requirement and single-party access.</li>
- * <li>Spawns Velociraptor -> Pterosaur -> Tyrannosaurus -> Sailren.</li>
- * <li>Handles inactivity checks, instance timeout and respawn scheduling.</li>
- * </ul>
- * This raid is managed as a normal raid using a {@link NoRestartZone} and global variables instead of the grand boss subsystem.
+ * Handles the AI logic for the Sailren raid boss.<br>
+ * This class manages party entry requirements, staged dinosaur spawns, and cinematic sequences.<br>
+ * It also handles inactivity checks, instance timeouts, and respawn scheduling.
  * @author BazookaRpm
  */
 public class Sailren extends Script
@@ -130,9 +125,9 @@ public class Sailren extends Script
 	private static long _lastAttackTime = 0;
 	
 	/**
-	 * Initializes Sailren AI, validates the zone and restores respawn state from global variables.<br>
-	 * If the respawn time is in the future, the raid is marked as dead and a status clear timer is scheduled.<br>
-	 * Otherwise, Sailren is considered available.
+	 * Initializes the {@code Sailren} AI handler.<br>
+	 * This constructor sets up required NPCs and IDs for the raid.<br>
+	 * It also checks if the zone exists and determines the initial raid status.
 	 */
 	public Sailren()
 	{
@@ -154,7 +149,7 @@ public class Sailren extends Script
 		if (remainingDelay > 0)
 		{
 			_raidStatus = STATUS_DEAD;
-			startQuestTimer(EVENT_CLEAR_STATUS, remainingDelay, null, null);
+			startScriptTimer(EVENT_CLEAR_STATUS, remainingDelay);
 		}
 		else
 		{
@@ -163,18 +158,13 @@ public class Sailren extends Script
 	}
 	
 	/**
-	 * Handles quest events and internal timers for Sailren.
-	 * <ul>
-	 * <li>HTML events from the statue.</li>
-	 * <li>Party entry/exit.</li>
-	 * <li>Dinosaur spawn steps and Sailren cinematic.</li>
-	 * <li>Camera sequence and animation loop for the intro.</li>
-	 * <li>Attack unlock, timeout and inactivity checks.</li>
-	 * </ul>
-	 * @param event the event name
-	 * @param npc the NPC associated with the event (may be {@code null} for some timers)
-	 * @param player the player triggering the event, when applicable
-	 * @return HTML filename to send to the client, or the result of the parent implementation
+	 * Processes specific game events for the Sailren raid.<br>
+	 * This method handles the dialogue bypasses, the raid entry and exit, and the timeout event.<br>
+	 * It returns a string to indicate if the event was handled or should be passed to the superclass.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the raid.
+	 * @return A {@code String} representing the result of the event processing.
 	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
@@ -200,6 +190,27 @@ public class Sailren extends Script
 				}
 				break;
 			}
+			case EVENT_TIMEOUT:
+			{
+				handleTimeout();
+				break;
+			}
+		}
+		return null;
+	}
+	
+	/**
+	 * Processes the timer events for the Sailren raid.<br>
+	 * This method handles logic such as spawning enemies, cinematic camera movements, and timeout checks.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case EVENT_SPAWN_VELOCIRAPTORS:
 			{
 				spawnVelociraptors();
@@ -216,7 +227,7 @@ public class Sailren extends Script
 				{
 					npc.setTarget(npc);
 					npc.doCast(CINEMATIC_ANIMATION_SKILL.getSkill());
-					startQuestTimer(EVENT_ANIMATION, ANIMATION_INTERVAL_MILLIS, npc, null);
+					startScriptTimer(EVENT_ANIMATION, ANIMATION_INTERVAL_MILLIS, npc);
 				}
 				break;
 			}
@@ -225,7 +236,7 @@ public class Sailren extends Script
 				if (npc != null)
 				{
 					SAILREN_ZONE.broadcastPacket(new SpecialCamera(npc, 100, 180, 30, 3000, 1500, 20000, 0, 50, 1, 0, 0));
-					startQuestTimer(EVENT_CAMERA_STEP_TWO, CAMERA_STEP_INTERVAL_MILLIS, npc, null);
+					startScriptTimer(EVENT_CAMERA_STEP_TWO, CAMERA_STEP_INTERVAL_MILLIS, npc);
 				}
 				break;
 			}
@@ -234,7 +245,7 @@ public class Sailren extends Script
 				if (npc != null)
 				{
 					SAILREN_ZONE.broadcastPacket(new SpecialCamera(npc, 150, 270, 25, 3000, 1500, 20000, 0, 30, 1, 0, 0));
-					startQuestTimer(EVENT_CAMERA_STEP_THREE, CAMERA_STEP_INTERVAL_MILLIS, npc, null);
+					startScriptTimer(EVENT_CAMERA_STEP_THREE, CAMERA_STEP_INTERVAL_MILLIS, npc);
 				}
 				break;
 			}
@@ -243,7 +254,7 @@ public class Sailren extends Script
 				if (npc != null)
 				{
 					SAILREN_ZONE.broadcastPacket(new SpecialCamera(npc, 160, 360, 20, 3000, 1500, 20000, 10, 15, 1, 0, 0));
-					startQuestTimer(EVENT_CAMERA_STEP_FOUR, CAMERA_STEP_INTERVAL_MILLIS, npc, null);
+					startScriptTimer(EVENT_CAMERA_STEP_FOUR, CAMERA_STEP_INTERVAL_MILLIS, npc);
 				}
 				break;
 			}
@@ -252,7 +263,7 @@ public class Sailren extends Script
 				if (npc != null)
 				{
 					SAILREN_ZONE.broadcastPacket(new SpecialCamera(npc, 160, 450, 10, 3000, 1500, 20000, 0, 10, 1, 0, 0));
-					startQuestTimer(EVENT_CAMERA_STEP_FIVE, CAMERA_STEP_INTERVAL_MILLIS, npc, null);
+					startScriptTimer(EVENT_CAMERA_STEP_FIVE, CAMERA_STEP_INTERVAL_MILLIS, npc);
 				}
 				break;
 			}
@@ -261,7 +272,7 @@ public class Sailren extends Script
 				if (npc != null)
 				{
 					SAILREN_ZONE.broadcastPacket(new SpecialCamera(npc, 160, 560, 0, 3000, 1500, 20000, 0, 10, 1, 0, 0));
-					startQuestTimer(EVENT_CAMERA_STEP_SIX, CAMERA_STEP_FIVE_TO_SIX_DELAY_MILLIS, npc, null);
+					startScriptTimer(EVENT_CAMERA_STEP_SIX, CAMERA_STEP_FIVE_TO_SIX_DELAY_MILLIS, npc);
 				}
 				break;
 			}
@@ -300,20 +311,15 @@ public class Sailren extends Script
 				break;
 			}
 		}
-		return super.onEvent(event, npc, player);
 	}
 	
 	/**
-	 * Handles party entry validation and teleport to Sailren's lair.<br>
-	 * Verifies party presence, raid status, party leader and quest item, then:
-	 * <ul>
-	 * <li>Consumes Gazkh from the party leader.</li>
-	 * <li>Teleports nearby party members to the lair center.</li>
-	 * <li>Schedules Velociraptor spawn, fight timeout and inactivity checks.</li>
-	 * </ul>
-	 * @param npc the statue NPC
-	 * @param player the player requesting entry (usually the party leader)
-	 * @return HTML to show on the statue interaction
+	 * Processes the logic for a player or party attempting to enter the raid.<br>
+	 * It checks requirements like quest items and party leadership.<br>
+	 * If successful, it teleports the party and starts the raid timers.
+	 * @param npc The {@code Npc} instance representing the entry point.
+	 * @param player The {@code Player} attempting to enter the raid.
+	 * @return A {@code String} containing the HTML file name for the dialogue or result.
 	 */
 	private String handleEnterEvent(Npc npc, Player player)
 	{
@@ -356,17 +362,17 @@ public class Sailren extends Script
 				}
 			}
 			
-			startQuestTimer(EVENT_SPAWN_VELOCIRAPTORS, INITIAL_VELOCIRAPTOR_DELAY_MILLIS, null, null);
-			startQuestTimer(EVENT_TIMEOUT, MAX_FIGHT_DURATION_MILLIS, null, null);
-			startQuestTimer(EVENT_CHECK_INACTIVITY, INACTIVITY_CHECK_INTERVAL_MILLIS, null, null);
+			startScriptTimer(EVENT_SPAWN_VELOCIRAPTORS, INITIAL_VELOCIRAPTOR_DELAY_MILLIS);
+			startScriptTimer(EVENT_TIMEOUT, MAX_FIGHT_DURATION_MILLIS);
+			startScriptTimer(EVENT_CHECK_INACTIVITY, INACTIVITY_CHECK_INTERVAL_MILLIS);
 		}
 		
 		return html;
 	}
 	
 	/**
-	 * Spawns the initial Velociraptor wave inside Sailren's lair.<br>
-	 * Three Velociraptors are spawned around {@link #VELOCIRAPTOR_BASE_LOCATION} with a small random offset to avoid stacking.
+	 * Spawns three {@code Velociraptor} NPCs at random locations.<br>
+	 * It calculates positions based on the {@code VELOCIRAPTOR_BASE_LOCATION}.
 	 */
 	private void spawnVelociraptors()
 	{
@@ -379,8 +385,10 @@ public class Sailren extends Script
 	}
 	
 	/**
-	 * Spawns Sailren at the lair center and plays the introductory cinematic.<br>
-	 * Sailren is initially invulnerable and immobilized until the cinematic finishes. A movie NPC is used as the camera pivot, and camera packets are broadcasted to all players inside the zone.
+	 * Spawns the Sailren raid boss and initiates the cinematic sequence.<br>
+	 * This method creates both the boss and a special cinematic NPC.<br>
+	 * It sets the boss to an invulnerable state before starting camera movements.<br>
+	 * It also triggers several quest timers to coordinate animations and effects.
 	 */
 	private void spawnSailrenWithCinematic()
 	{
@@ -406,20 +414,17 @@ public class Sailren extends Script
 		SAILREN_ZONE.broadcastPacket(new SpecialCamera(movieNpc, 60, 110, 30, 4000, 1500, 20000, 0, 65, 1, 0, 0));
 		
 		// Start cinematic sequence.
-		startQuestTimer(EVENT_ATTACK, SAILREN_INTRO_INVUL_DELAY_MILLIS, sailren, null);
-		startQuestTimer(EVENT_ANIMATION, ANIMATION_INTERVAL_MILLIS, movieNpc, null);
-		startQuestTimer(EVENT_CAMERA_STEP_ONE, CAMERA_STEP_ONE_DELAY_MILLIS, movieNpc, null);
+		startScriptTimer(EVENT_ATTACK, SAILREN_INTRO_INVUL_DELAY_MILLIS, sailren);
+		startScriptTimer(EVENT_ANIMATION, ANIMATION_INTERVAL_MILLIS, movieNpc);
+		startScriptTimer(EVENT_CAMERA_STEP_ONE, CAMERA_STEP_ONE_DELAY_MILLIS, movieNpc);
 	}
 	
 	/**
-	 * Handles global timeout of the Sailren encounter.<br>
-	 * This method:
-	 * <ul>
-	 * <li>Resets raid status flags.</li>
-	 * <li>Teleports all players in the zone back to town.</li>
-	 * <li>Removes all NPCs present inside the zone.</li>
-	 * </ul>
-	 * It is invoked either when the fight duration expires or when an inactivity timeout is triggered.
+	 * Handles the logic for when a raid instance times out.<br>
+	 * It resets the {@code _raidStatus} to {@code STATUS_ALIVE}.<br>
+	 * All players in the {@code SAILREN_ZONE} are teleported to town.<br>
+	 * All NPCs in the zone are deleted.<br>
+	 * The {@code _killCount} and {@code _lastAttackTime} are reset to {@code 0}.
 	 */
 	private void handleTimeout()
 	{
@@ -453,8 +458,10 @@ public class Sailren extends Script
 	}
 	
 	/**
-	 * Periodically checks for player inactivity inside the lair.<br>
-	 * If no attacks have occurred during {@link #INACTIVITY_LIMIT_MILLIS}, the fight is forcefully terminated by triggering {@link #handleTimeout()}. If players are still active, the check is rescheduled.
+	 * Checks if the players have been inactive for too long.<br>
+	 * This method runs only when the raid is in a fight status.<br>
+	 * It cancels timers and notifies of a timeout if the inactivity limit is exceeded.<br>
+	 * Otherwise, it restarts the inactivity check timer.
 	 */
 	private void handleInactivityCheck()
 	{
@@ -471,23 +478,23 @@ public class Sailren extends Script
 		
 		if ((_lastAttackTime + INACTIVITY_LIMIT_MILLIS) < System.currentTimeMillis())
 		{
-			cancelQuestTimer(EVENT_TIMEOUT, null, null);
-			cancelQuestTimer(EVENT_CHECK_INACTIVITY, null, null);
+			cancelScriptTimer(EVENT_TIMEOUT);
+			cancelScriptTimer(EVENT_CHECK_INACTIVITY);
 			notifyEvent(EVENT_TIMEOUT, null, null);
 		}
 		else
 		{
-			startQuestTimer(EVENT_CHECK_INACTIVITY, INACTIVITY_CHECK_INTERVAL_MILLIS, null, null);
+			startScriptTimer(EVENT_CHECK_INACTIVITY, INACTIVITY_CHECK_INTERVAL_MILLIS);
 		}
 	}
 	
 	/**
-	 * Handles attack events against Sailren and its staged dinosaurs.<br>
-	 * The only logic required here is updating the last attack timestamp to drive the inactivity timeout checks.
-	 * @param npc the NPC being attacked
-	 * @param attacker the attacking player
-	 * @param damage the inflicted damage
-	 * @param isSummon flag indicating whether the attack came from a summon
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * Updates the last attack timestamp if the {@code Player} is in the correct zone.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
 	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
@@ -499,17 +506,12 @@ public class Sailren extends Script
 	}
 	
 	/**
-	 * Handles kill events for all actors involved in the Sailren encounter.<br>
-	 * Implements the staged progression:
-	 * <ul>
-	 * <li>Three Velociraptors → spawn Pterosaur.</li>
-	 * <li>Pterosaur → spawn Tyrannosaurus.</li>
-	 * <li>Tyrannosaurus → delayed Sailren spawn with cinematic.</li>
-	 * <li>Sailren → spawn teleport cube, schedule respawn and cleanup timers.</li>
-	 * </ul>
-	 * @param npc the NPC that has been killed
-	 * @param killer the killing player
-	 * @param isSummon flag indicating whether the kill came from a summon
+	 * Handles the logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates raid progress and spawns new entities based on the specific NPC ID.<br>
+	 * It manages kill counts, respawn timers, and quest status transitions.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
 	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
@@ -530,11 +532,11 @@ public class Sailren extends Script
 				final long respawnTime = System.currentTimeMillis() + RESPAWN_DELAY_MILLIS;
 				GlobalVariablesManager.getInstance().set(GLOBAL_VAR_RESPAWN_TIME, respawnTime);
 				
-				cancelQuestTimer(EVENT_CHECK_INACTIVITY, null, null);
-				cancelQuestTimer(EVENT_TIMEOUT, null, null);
+				cancelScriptTimer(EVENT_CHECK_INACTIVITY);
+				cancelScriptTimer(EVENT_TIMEOUT);
 				
-				startQuestTimer(EVENT_CLEAR_STATUS, RESPAWN_DELAY_MILLIS, null, null);
-				startQuestTimer(EVENT_TIMEOUT, TELEPORT_CUBE_LIFETIME_MILLIS, null, null);
+				startScriptTimer(EVENT_CLEAR_STATUS, RESPAWN_DELAY_MILLIS);
+				startScriptTimer(EVENT_TIMEOUT, TELEPORT_CUBE_LIFETIME_MILLIS);
 				break;
 			}
 			case VELOCIRAPTOR_NPC_ID:
@@ -562,16 +564,16 @@ public class Sailren extends Script
 			}
 			case TREX_NPC_ID:
 			{
-				startQuestTimer(EVENT_SPAWN_SAILREN, TREX_TO_SAILREN_DELAY_MILLIS, null, null);
+				startScriptTimer(EVENT_SPAWN_SAILREN, TREX_TO_SAILREN_DELAY_MILLIS);
 				break;
 			}
 		}
 	}
 	
 	/**
-	 * Ensures proper cleanup if the script is unloaded while the encounter is active.<br>
-	 * If Sailren is currently in fight status, a timeout event is triggered to reset the lair and teleport players out before the script is fully unloaded.
-	 * @param removeFromList whether the script should be removed from the script list
+	 * Unloads the {@code Sailren} script.<br>
+	 * If the boss is currently in a fight, it forces an instance cleanup by triggering a timeout event.
+	 * @param removeFromList Determines whether to remove this script from the active list.
 	 */
 	@Override
 	public void unload(boolean removeFromList)
@@ -585,12 +587,24 @@ public class Sailren extends Script
 		super.unload(removeFromList);
 	}
 	
+	/**
+	 * Determines the dialogue file to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It returns a string containing the unique ID of the {@code Npc} followed by the .html extension.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A string representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Sailren} class.<br>
+	 * It initializes a new instance of the raid boss handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Sailren();

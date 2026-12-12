@@ -259,7 +259,7 @@
 		<acquire exp="24306" sp="2763" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="8612.3322261" hpRegen="25.755" mp="1657.41" mpRegen="3.03" />
-			<attack physical="884.2525659" magical="609.868172336" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="884.2525659" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="340.4407808" magical="206.231917983858" evasion="1" />
 			<speed>
 				<walk ground="48" />
@@ -614,7 +614,7 @@
 		<acquire exp="24306" sp="2763" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="8527.06161" hpRegen="25.5" mp="1641" mpRegen="3" />
-			<attack physical="875.49759" magical="609.868172336" random="7" critical="4" accuracy="4.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="875.49759" magical="609.868172336" random="50" critical="1" accuracy="10" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="337.07008" magical="204.1900178058" evasion="1" />
 			<speed>
 				<walk ground="48" />
@@ -682,7 +682,7 @@
 			<param name="SayType" value="0" />
 			<skill name="PhysicalSpecial" id="4382" level="1" /> <!-- Curse of Lake Ghost -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="421" sp="14" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -833,7 +833,7 @@
 			<param name="SayType" value="3" />
 			<skill name="PhysicalSpecial" id="4382" level="4" /> <!-- Curse of Lake Ghost -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="131" /> <!-- rhand: Spirit Sword -->
 		<acquire exp="2755" sp="178" />
@@ -1027,7 +1027,7 @@
 			<height normal="34" />
 		</collision>
 	</npc>
-	<npc id="18326" level="80" type="Monster" name="Caught Gigantic Eye">
+	<npc id="18326" level="78" type="Monster" name="Caught Gigantic Eye">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -1040,7 +1040,7 @@
 		<acquire exp="10478" sp="1237" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2880.37628" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="894.75854" magical="635.688655236" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="894.75854" magical="635.688655236" random="50" critical="1" accuracy="11" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="290.16875" magical="206.797845445097" evasion="12" />
 			<speed>
 				<walk ground="30" />

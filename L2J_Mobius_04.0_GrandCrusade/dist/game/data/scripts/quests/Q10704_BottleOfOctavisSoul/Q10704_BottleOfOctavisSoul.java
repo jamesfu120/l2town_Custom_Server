@@ -76,6 +76,11 @@ public class Q10704_BottleOfOctavisSoul extends Quest
 			}
 			case "32892-05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Plains of Glory AI.
+ * This class handles the artificial intelligence for the {@code PlainsOfGlory} area.<br>
+ * It defines the behaviors and logic for NPCs within this specific zone.
  * @author QuangNguyen
  */
 public class PlainsOfGlory extends Script
@@ -43,11 +44,24 @@ public class PlainsOfGlory extends Script
 	// Guard
 	private static final int GUARD_OF_HONOR = 22102;
 	
+	/**
+	 * Private constructor for the {@code PlainsOfGlory} class.<br>
+	 * This constructor initializes the script and registers specific monster IDs.<br>
+	 * It ensures that the {@code addKillId} method is called during instantiation.
+	 */
 	private PlainsOfGlory()
 	{
 		addKillId(VANOR_SILENOS, VANOR_SILENOS_SOLDIER, VANOR_SILENOS_SCOUT, VANOR_SILENOS_WARRIOR, VANOR_SILENOS_SHAMAN, VANOR_SILENOS_CHIEFTAIN, VANOR_MERCENARY_OF_GLORY);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles special logic for spawning a new entity.<br>
+	 * The action occurs based on a random chance.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon A boolean indicating if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -60,6 +74,11 @@ public class PlainsOfGlory extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PlainsOfGlory} class.<br>
+	 * It initializes a new instance of the {@code PlainsOfGlory} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PlainsOfGlory();

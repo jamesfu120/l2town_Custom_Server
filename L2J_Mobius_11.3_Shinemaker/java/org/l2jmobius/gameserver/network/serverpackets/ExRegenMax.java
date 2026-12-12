@@ -24,12 +24,23 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client of the maximum regeneration rate.<br>
+ * It is used to synchronize the character's recovery stats with the game client.
+ */
 public class ExRegenMax extends ServerPacket
 {
 	private final int _time;
 	private final int _tickInterval;
 	private final double _amountPerTick;
 	
+	/**
+	 * Creates a new {@code ExRegenMax} packet.<br>
+	 * This packet defines the regeneration limits for an entity.
+	 * @param time The total duration of the effect.
+	 * @param tickInterval The number of ticks between each update.
+	 * @param amountPerTick The amount to regenerate during each interval.
+	 */
 	public ExRegenMax(int time, int tickInterval, double amountPerTick)
 	{
 		_time = time;

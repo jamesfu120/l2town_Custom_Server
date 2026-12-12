@@ -28,10 +28,16 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to communicate the server version information to the client.<br>
+ * It helps ensure that the client and server are compatible before starting the game.
  * @author Mobius
  */
 public class ExBRVersion extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code ExBRVersion} packet.<br>
+	 * This constructor initializes the packet for use in network communication.
+	 */
 	public ExBRVersion()
 	{
 	}

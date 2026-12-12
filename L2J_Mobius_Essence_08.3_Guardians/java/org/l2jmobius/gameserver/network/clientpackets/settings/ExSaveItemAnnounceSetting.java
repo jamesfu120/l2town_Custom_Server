@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.settings.ExItemAnnounceSetting;
 
 /**
+ * Handles the client packet for updating the {@code ExSaveItemAnnounceSetting} configuration.<br>
+ * This allows the server to synchronize announcement settings regarding saved items with the client.
  * @author Index
  */
 public class ExSaveItemAnnounceSetting extends ClientPacket

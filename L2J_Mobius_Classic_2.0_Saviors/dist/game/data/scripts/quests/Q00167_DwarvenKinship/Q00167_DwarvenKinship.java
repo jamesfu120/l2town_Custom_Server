@@ -96,6 +96,11 @@ public class Q00167_DwarvenKinship extends Quest
 				}
 				case "30350-03.htm":
 				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					giveItems(player, CARLONS_LETTER, 1);
 					htmltext = event;

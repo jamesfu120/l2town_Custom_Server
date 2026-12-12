@@ -25,6 +25,7 @@ import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Central registry mapping identifiers to their {@code ServerPacket} implementations.
  * @author Mobius
  */
 public enum ServerPackets
@@ -38,19 +39,11 @@ public enum ServerPackets
 	ATTACK(0x06),
 	DIE(0x0B),
 	REVIVE(0x0C),
-	// 0D AttackOutofRange
-	// 0E AttackinCoolTime
-	// 0F AttackDeadTarget
-	// 10 LeaveWorld
-	// 11 AuthLoginSuccess
-	// 12 AuthLoginFail
-	// 13 Dummy_13
-	// 14 Dummy_14
+	// The codes are 0D for AttackOutofRange, 0E for AttackinCoolTime, 0F for AttackDeadTarget, 10 for LeaveWorld, 11 for AuthLoginSuccess, 12 for AuthLoginFail, 13 for Dummy_13, and 14 for Dummy_14.
 	SPAWN_ITEM(0x15),
 	DROP_ITEM(0x16),
 	GET_ITEM(0x17),
-	// 18 EquipItem
-	// 19 UnequipItem
+	// Equip and unequip items.
 	STATUS_UPDATE(0x1A),
 	NPC_HTML_MESSAGE(0x1B),
 	SELL_LIST(0x1C),
@@ -67,10 +60,7 @@ public enum ServerPackets
 	ITEM_LIST(0x27),
 	SUNRISE(0x28),
 	SUNSET(0x29),
-	// 2A EquipItemSuccess
-	// 2B EquipItemFail
-	// 2C UnEquipItemSuccess
-	// 2D UnEquipItemFail
+	// The status codes are 2A for EquipItemSuccess, 2B for EquipItemFail, 2C for UnEquipItemSuccess, and 2D for UnEquipItemFail.
 	TRADE_START(0x2E),
 	TRADE_START_OK(0x2F),
 	TRADE_OWN_ADD(0x30),
@@ -89,25 +79,14 @@ public enum ServerPackets
 	SOCIAL_ACTION(0x3D),
 	CHANGE_MOVE_TYPE(0x3E),
 	CHANGE_WAIT_TYPE(0x3F),
-	// 40 NetworkFail
-	// 41 Dummy_41
-	// 42 Dummy_42
+	// Network failure, dummy 41, and dummy 42.
 	MANAGE_PLEDGE_POWER(0x43),
 	ASK_JOIN_PLEDGE(0x44),
 	JOIN_PLEDGE(0x45),
-	// 46 WithdrawalPledge
-	// 47 OustPledgeMember
-	// 48 SetOustPledgeMember
-	// 49 DismissPledge
-	// 4A SetDismissPledge
+	// WithdrawalPledge, OustPledgeMember, SetOustPledgeMember, DismissPledge, and SetDismissPledge.
 	ASK_JOIN_PARTY(0x4B),
 	JOIN_PARTY(0x3C),
-	// 4D WithdrawalParty
-	// 4E OustPartyMember
-	// 4F SetOustPartyMember
-	// 50 DismissParty
-	// 51 SetDismissParty
-	// 52 MagicAndSkillList
+	// The commands are 4D WithdrawalParty, 4E OustPartyMember, 4F SetOustPartyMember, 50 DismissParty, 51 SetDismissParty, and 52 MagicAndSkillList.
 	WAREHOUSE_DEPOSIT_LIST(0x53),
 	WAREHOUSE_WITHDRAW_LIST(0x54),
 	// WAREHOUSE_DONE(0x55),
@@ -147,15 +126,13 @@ public enum ServerPackets
 	BEGIN_ROTATION(0x77),
 	STOP_ROTATION(0x78),
 	SYSTEM_MESSAGE(0x7A),
-	// 7B Dummy
-	// 7C Dummy
+	// The 7B and 7C values are dummy data.
 	START_PLEDGE_WAR(0x7D),
 	// 7E ReplyStartPledgeWar
 	STOP_PLEDGE_WAR(0x7F),
 	// 80 ReplyStopPledgeWar
 	SURRENDER_PLEDGE_WAR(0x81),
-	// 82 ReplySurrenderPledgeWar
-	// 83 SetPledgeCrest
+	// Reply to Surrender Pledge War and set pledge crest.
 	PLEDGE_CREST(0x84),
 	SETUP_GAUGE(0x85),
 	SHOW_BOARD(0x86),
@@ -167,11 +144,7 @@ public enum ServerPackets
 	TRADE_UPDATE(0x8C),
 	TRADE_PRESS_OWN_OK(0x8D),
 	MAGIC_SKILL_LAUNCHED(0x8E),
-	// 8F FriendAddRequestResult
-	// 90 FriendAdd
-	// 91 FriendRemove
-	// 92 FriendList
-	// 93 FriendStatus
+	// The constants represent FriendAddRequestResult (8F), FriendAdd (90), FriendRemove (91), FriendList (92), and FriendStatus (93).
 	TRADE_PRESS_OTHER_OK(0x94),
 	ASK_JOIN_FRIEND(0x95),
 	LEAVE_WORLD(0x96),
@@ -205,22 +178,16 @@ public enum ServerPackets
 	PRIVATE_STORE_LIST_SELL(0xB4),
 	PRIVATE_STORE_MSG_SELL(0xB5),
 	SHOW_MINI_MAP(0xB6),
-	// B7 ReviveRequest
-	// B8 AbnormalVisualEffect
+	// B7 ReviveRequest and B8 AbnormalVisualEffect.
 	TUTORIAL_SHOW_HTML(0xB9),
 	TUTORIAL_SHOW_QUESTION_MARK(0xBA),
 	TUTORIAL_ENABLE_CLIENT_EVENT(0xBB),
 	TUTORIAL_CLOSE_HTML(0xBC),
-	// BD ShowRadar
-	// BE DeleteRadar
+	// Delete the radar from the BD ShowRadar backend.
 	MY_TARGET_SELECTED(0xBF),
 	PARTY_MEMBER_POSITION(0xC0),
 	ASK_JOIN_ALLIANCE(0xC1),
-	// C2 JoinAlliance
-	// C3 WithdrawAlliance
-	// C4 OustAllianceMemberPledge
-	// C5 DismissAlliance
-	// C6 SetAllianceCrest
+	// Join Alliance, withdraw from alliance, oust an alliance member pledge, dismiss an alliance, and set the alliance crest.
 	ALLIANCE_CREST(0xC7),
 	// C8 ServerCloseSocket
 	PET_STATUS_SHOW(0xC9),
@@ -229,25 +196,23 @@ public enum ServerPackets
 	PET_INVENTORY_UPDATE(0xCC),
 	ALLIANCE_INFO(0xCD),
 	PET_STATUS_UPDATE(0xCE),
-	// CD AllianceInfo
-	// CE PetStatusUpdate
+	// CD AllianceInfo updates the CE PetStatus.
 	PET_DELETE(0xCF),
 	PRIVATE_STORE_BUY_MANAGE_LIST(0xD0),
 	PRIVATE_STORE_BUY_LIST(0xD1),
 	PRIVATE_STORE_BUY_MSG(0xD2),
 	VEHICLE_START(0xD3),
-	// D4 RequestTimeCheck
-	// D5 StartAllianceWar
-	// D6 ReplyStartAllianceWar
-	// D7 StopAllianceWar
-	// D8 ReplyStopAllianceWar
-	// D9 SurrenderAllianceWar
+	// D4 RequestTimeCheck.
+	START_ALLIANCE_WAR(0xD5),
+	REPLY_START_ALLIANCE_WAR(0xD6),
+	STOP_ALLIANCE_WAR(0xD7),
+	REPLY_STOP_ALLIANCE_WAR(0xD8),
+	SURRENDER_ALLIANCE_WAR(0xD9),
 	SKILL_COOL_TIME(0xDA),
 	PACKAGE_TO_LIST(0xDB),
 	PACKAGE_SENDABLE_LIST(0xDC),
 	EARTHQUAKE(0xDD),
-	// DE FlyToLocation
-	// DF BlockList
+	// Disable FlyToLocation for the DF BlockList.
 	SPECIAL_CAMERA(0xE0),
 	NORMAL_CAMERA(0xE1),
 	SIEGE_INFO(0xE2),
@@ -266,17 +231,31 @@ public enum ServerPackets
 	private final int _id1;
 	private final int _id2;
 	
+	/**
+	 * Creates a packet entry from a single identifier, defaulting the secondary identifier to -1.
+	 * @param id1 primary packet identifier
+	 */
 	ServerPackets(int id1)
 	{
 		this(id1, -1);
 	}
 	
+	/**
+	 * Creates a packet entry from two identifiers.
+	 * @param id1 first identifier
+	 * @param id2 second identifier
+	 */
 	ServerPackets(int id1, int id2)
 	{
 		_id1 = id1;
 		_id2 = id2;
 	}
 	
+	/**
+	 * Writes the packet identifier to the buffer, optionally logging the packet name when debugging is enabled.
+	 * @param packet the {@code ServerPacket} whose identifier is written
+	 * @param buffer the {@code WriteBuffer} receiving the data
+	 */
 	public void writeId(ServerPacket packet, WriteBuffer buffer)
 	{
 		if (DevelopmentConfig.DEBUG_SERVER_PACKETS)

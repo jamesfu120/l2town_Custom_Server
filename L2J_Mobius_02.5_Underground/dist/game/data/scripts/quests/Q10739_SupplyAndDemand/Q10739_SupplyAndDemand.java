@@ -84,6 +84,11 @@ public class Q10739_SupplyAndDemand extends Quest
 			}
 			case "33935-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, WEAPON_SUPPLY_BOX);
 				break;

@@ -34,12 +34,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the player is wielding a one-handed weapon.<br>
+ * This condition ensures that a skill can only be used when a {@code Weapon} of type {@code WeaponType.ONE_HANDED} is equipped.
  * @author Mobius
  */
 public class Op1hWeaponSkillCondition implements ISkillCondition
 {
 	private final Set<WeaponType> _weaponTypes = EnumSet.noneOf(WeaponType.class);
 	
+	/**
+	 * Creates a new condition for one-handed weapons.<br>
+	 * This constructor initializes the allowed {@code WeaponType} values.<br>
+	 * It reads these types from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the required weapon type strings.
+	 */
 	public Op1hWeaponSkillCondition(StatSet params)
 	{
 		final List<String> weaponTypes = params.getList("weaponType", String.class);
@@ -52,6 +60,15 @@ public class Op1hWeaponSkillCondition implements ISkillCondition
 		}
 	}
 	
+	/**
+	 * Checks if the caster can use a specific skill based on their equipped weapon.<br>
+	 * This method verifies that the active weapon is of an allowed type.<br>
+	 * It also ensures the weapon is not held in the primary hand for certain types.
+	 * @param caster The {@code Creature} attempting to use the skill.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -61,15 +78,12 @@ public class Op1hWeaponSkillCondition implements ISkillCondition
 			return false;
 		}
 		
-		final WeaponType weaponType = weapon.getItemType();
-		for (WeaponType type : _weaponTypes)
+		// An empty type list leaves the slot as the only requirement, the skill declares its weapon types separately.
+		if (!_weaponTypes.isEmpty() && !_weaponTypes.contains(weapon.getItemType()))
 		{
-			if (type == weaponType)
-			{
-				return weapon.getBodyPart() != BodyPart.LR_HAND;
-			}
+			return false;
 		}
 		
-		return false;
+		return weapon.getBodyPart() != BodyPart.LR_HAND;
 	}
 }

@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Handles a request from the client to retrieve an item from a {@code Pet}.<br>
+ * This packet is used to process interactions where a player attempts to access a pet's inventory.
+ */
 public class RequestPetGetItem extends ClientPacket
 {
 	private int _objectId;
@@ -64,13 +68,14 @@ public class RequestPetGetItem extends ClientPacket
 		}
 		
 		final Castle castle = CastleManager.getInstance().getCastle(item);
-		if ((castle != null) && (SiegeGuardManager.getInstance().getSiegeGuardByItem(castle.getResidenceId(), item.getId()) != null))
+		final int itemId = item.getId();
+		if ((castle != null) && (SiegeGuardManager.getInstance().getSiegeGuardByItem(castle.getResidenceId(), itemId) != null))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		if (FortSiegeManager.getInstance().isCombat(item.getId()))
+		if (FortSiegeManager.getInstance().isCombat(itemId))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;

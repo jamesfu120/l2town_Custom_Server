@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/DoorData.xsd">
+	<door id="19210001" name="gludio_castle_outter_001">
+		<nodes nodeZ="-2789">
+			<node x="-18450" y="113061" />
+			<node x="-18320" y="113061" />
+			<node x="-18320" y="113073" />
+			<node x="-18450" y="113073" />
+		</nodes>
+		<location x="-18450" y="113067" z="-2466" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="19210002" name="gludio_castle_outter_002">
+		<nodes nodeZ="-2789">
+			<node x="-18321" y="113061" />
+			<node x="-18190" y="113061" />
+			<node x="-18190" y="113073" />
+			<node x="-18321" y="113073" />
+		</nodes>
+		<location x="-18190" y="113067" z="-2466" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="19210005" name="gludio_castle_inner_001">
+		<nodes nodeZ="-2538">
+			<node x="-18240" y="110514" />
+			<node x="-18110" y="110514" />
+			<node x="-18110" y="110526" />
+			<node x="-18240" y="110526" />
+		</nodes>
+		<location x="-18240" y="110520" z="-2280" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="19210006" name="gludio_castle_inner_002">
+		<nodes nodeZ="-2538">
+			<node x="-18109" y="110514" />
+			<node x="-17978" y="110514" />
+			<node x="-17978" y="110526" />
+			<node x="-18109" y="110526" />
+		</nodes>
+		<location x="-17978" y="110520" z="-2280" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="19210008" name="gludio_castle_station">
+		<nodes nodeZ="-2059">
+			<node x="-19000" y="108058" />
+			<node x="-18988" y="108058" />
+			<node x="-18988" y="108217" />
+			<node x="-19000" y="108217" />
+		</nodes>
+		<location x="-18994" y="108062" z="-1807" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="20220001" name="dion_castle_outter_001">
+		<nodes nodeZ="-2982">
+			<node x="22290" y="156747" />
+			<node x="22420" y="156747" />
+			<node x="22420" y="156760" />
+			<node x="22290" y="156760" />
+		</nodes>
+		<location x="22420" y="156753" z="-2660" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="20220002" name="dion_castle_outter_002">
+		<nodes nodeZ="-2982">
+			<node x="22160" y="156747" />
+			<node x="22291" y="156747" />
+			<node x="22291" y="156759" />
+			<node x="22160" y="156759" />
+		</nodes>
+		<location x="22160" y="156753" z="-2660" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="20220005" name="dion_castle_inner_001">
+		<nodes nodeZ="-2732">
+			<node x="22079" y="159296" />
+			<node x="22210" y="159295" />
+			<node x="22210" y="159307" />
+			<node x="22080" y="159307" />
+		</nodes>
+		<location x="22210" y="159301" z="-2474" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="20220006" name="dion_castle_inner_002">
+		<nodes nodeZ="-2732">
+			<node x="21949" y="159295" />
+			<node x="22080" y="159295" />
+			<node x="22080" y="159307" />
+			<node x="21949" y="159307" />
+		</nodes>
+		<location x="21949" y="159301" z="-2474" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="20220008" name="dion_castle_station">
+		<nodes nodeZ="-2252">
+			<node x="22958" y="161609" />
+			<node x="22971" y="161609" />
+			<node x="22971" y="161768" />
+			<node x="22958" y="161768" />
+		</nodes>
+		<location x="22964" y="161758" z="-2001" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="23220001" name="giran_castle_outter_001">
+		<nodes nodeZ="-2858">
+			<node x="112865" y="144704" />
+			<node x="112865" y="144833" />
+			<node x="112851" y="144833" />
+			<node x="112852" y="144704" />
+		</nodes>
+		<location x="112858" y="144704" z="-2535" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="23220002" name="giran_castle_outter_002">
+		<nodes nodeZ="-2858">
+			<node x="112865" y="144833" />
+			<node x="112864" y="144964" />
+			<node x="112852" y="144964" />
+			<node x="112851" y="144834" />
+		</nodes>
+		<location x="112858" y="144964" z="-2535" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="23220005" name="giran_castle_inner_001">
+		<nodes nodeZ="-2607">
+			<node x="115412" y="144914" />
+			<node x="115412" y="145044" />
+			<node x="115400" y="145044" />
+			<node x="115400" y="144914" />
+		</nodes>
+		<location x="115406" y="144914" z="-2349" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="23220006" name="giran_castle_inner_002">
+		<nodes nodeZ="-2607">
+			<node x="115412" y="145044" />
+			<node x="115412" y="145175" />
+			<node x="115400" y="145175" />
+			<node x="115400" y="145045" />
+		</nodes>
+		<location x="115406" y="145175" z="-2349" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="23220008" name="giran_castle_station">
+		<nodes nodeZ="-2128">
+			<node x="117869" y="144153" />
+			<node x="117870" y="144164" />
+			<node x="117718" y="144164" />
+			<node x="117719" y="144153" />
+		</nodes>
+		<location x="117863" y="144159" z="-1876" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="21210001" name="partisan001" clanhallId="21">
+		<nodes nodeZ="-1970">
+			<node x="43643" y="108846" />
+			<node x="43651" y="108846" />
+			<node x="43651" y="108908" />
+			<node x="43643" y="108908" />
+		</nodes>
+		<location x="43643" y="108908" z="-1970" height="150" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+		<status showHp="false" />
+	</door>
+	<door id="21210002" name="partisan002" clanhallId="21">
+		<nodes nodeZ="-1970">
+			<node x="43643" y="108783" />
+			<node x="43651" y="108783" />
+			<node x="43651" y="108845" />
+			<node x="43643" y="108845" />
+		</nodes>
+		<location x="43643" y="108783" z="-1970" height="150" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+		<status showHp="false" />
+	</door>
+	<door id="20210002" name="kuruma001" level="3" group="kuruma_parent">
+		<nodes nodeZ="-6454">
+			<node x="17713" y="112401" />
+			<node x="17934" y="112406" />
+			<node x="17935" y="112448" />
+			<node x="17712" y="112452" />
+		</nodes>
+		<location x="17822" y="112427" z="-6454" height="150" />
+		<stats basePDef="476" baseMDef="383" baseHpMax="150000" />
+		<status showHp="false" />
+		<openStatus default="close" openMethod="BY_SKILL" closeTime="150000" />
+	</door>
+	<door id="20210001" name="kuruma002" level="3" group="kuruma_parent">
+		<nodes nodeZ="-6454">
+			<node x="17511" y="112406" />
+			<node x="17733" y="112402" />
+			<node x="17734" y="112452" />
+			<node x="17510" y="112448" />
+		</nodes>
+		<location x="17623" y="112427" z="-6454" height="150" />
+		<stats basePDef="476" baseMDef="383" baseHpMax="150000" />
+		<status showHp="false" />
+		<openStatus default="close" openMethod="BY_SKILL" closeTime="300" />
+	</door>
+	<door id="20210003" name="kuruma003" level="3" group="kuruma_parent">
+		<nodes nodeZ="-6579">
+			<node x="17503" y="112396" />
+			<node x="17940" y="112396" />
+			<node x="17940" y="112457" />
+			<node x="17502" y="112458" />
+		</nodes>
+		<location x="17721" y="112427" z="-6579" height="150" />
+		<stats basePDef="476" baseMDef="383" baseHpMax="150000" />
+		<status showHp="false" />
+		<openStatus default="close" openMethod="BY_SKILL" closeTime="300" />
+	</door>
+	<door id="22190001" name="oren_castle_outter_001">
+		<nodes nodeZ="-2579">
+			<node x="78943" y="36852" />
+			<node x="78942" y="36983" />
+			<node x="78930" y="36983" />
+			<node x="78929" y="36852" />
+		</nodes>
+		<location x="78936" y="36851" z="-2256" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="22190002" name="oren_castle_outter_002">
+		<nodes nodeZ="-2579">
+			<node x="78942" y="36981" />
+			<node x="78943" y="37112" />
+			<node x="78929" y="37112" />
+			<node x="78929" y="36982" />
+		</nodes>
+		<location x="78936" y="37111" z="-2256" height="300" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="316500" />
+	</door>
+	<door id="22190005" name="oren_castle_inner_001">
+		<nodes nodeZ="-2333">
+			<node x="81489" y="37062" />
+			<node x="81488" y="37192" />
+			<node x="81477" y="37193" />
+			<node x="81477" y="37062" />
+		</nodes>
+		<location x="81483" y="37062" z="-2075" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="22190006" name="oren_castle_inner_002">
+		<nodes nodeZ="-2333">
+			<node x="81489" y="37194" />
+			<node x="81488" y="37324" />
+			<node x="81477" y="37324" />
+			<node x="81477" y="37194" />
+		</nodes>
+		<location x="81483" y="37324" z="-2075" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="22190008" name="oren_castle_station">
+		<nodes nodeZ="-1854">
+			<node x="83945" y="36302" />
+			<node x="83945" y="36314" />
+			<node x="83796" y="36314" />
+			<node x="83796" y="36302" />
+		</nodes>
+		<location x="83941" y="36308" z="-1602" height="256" />
+		<stats basePDef="644" baseMDef="518" baseHpMax="158250" />
+	</door>
+	<door id="24180001" name="aden_castle_outter_001">
+		<nodes nodeZ="-495">
+			<node x="147457" y="8475" />
+			<node x="147634" y="8476" />
+			<node x="147634" y="8491" />
+			<node x="147457" y="8491" />
+		</nodes>
+		<location x="147634" y="8483" z="-241" height="512" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="339420" />
+	</door>
+	<door id="24180002" name="aden_castle_outter_002">
+		<nodes nodeZ="-495">
+			<node x="147278" y="8475" />
+			<node x="147455" y="8475" />
+			<node x="147455" y="8491" />
+			<node x="147278" y="8490" />
+		</nodes>
+		<location x="147278" y="8483" z="-241" height="512" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="339420" />
+	</door>
+	<door id="24180013" name="aden_castle_left_001">
+		<nodes nodeZ="-427">
+			<node x="145993" y="4493" />
+			<node x="146009" y="4493" />
+			<node x="146009" y="4606" />
+			<node x="145994" y="4606" />
+		</nodes>
+		<location x="146001" y="4493" z="-256" height="300" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180012" name="aden_castle_left_002">
+		<nodes nodeZ="-427">
+			<node x="145994" y="4608" />
+			<node x="146009" y="4608" />
+			<node x="146010" y="4721" />
+			<node x="145992" y="4721" />
+		</nodes>
+		<location x="146001" y="4721" z="-256" height="300" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180014" name="aden_castle_right_001">
+		<nodes nodeZ="-427">
+			<node x="148900" y="4721" />
+			<node x="148916" y="4721" />
+			<node x="148916" y="4608" />
+			<node x="148901" y="4608" />
+		</nodes>
+		<location x="148908" y="4721" z="-256" height="300" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180015" name="aden_castle_right_002">
+		<nodes nodeZ="-427">
+			<node x="148901" y="4606" />
+			<node x="148916" y="4606" />
+			<node x="148917" y="4493" />
+			<node x="148899" y="4493" />
+		</nodes>
+		<location x="148908" y="4493" z="-256" height="300" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180005" name="aden_castle_inner_001">
+		<nodes nodeZ="-430">
+			<node x="147456" y="6202" />
+			<node x="147570" y="6202" />
+			<node x="147570" y="6218" />
+			<node x="147456" y="6218" />
+		</nodes>
+		<location x="147571" y="6210" z="-278" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="84855" />
+	</door>
+	<door id="24180004" name="aden_castle_inner_002">
+		<nodes nodeZ="-430">
+			<node x="147454" y="6202" />
+			<node x="147340" y="6202" />
+			<node x="147340" y="6218" />
+			<node x="147454" y="6218" />
+		</nodes>
+		<location x="147341" y="6210" z="-278" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="84855" />
+	</door>
+	<door id="24180016" name="aden_castle_terrace">
+		<nodes nodeZ="201">
+			<node x="147399" y="2243" />
+			<node x="147511" y="2243" />
+			<node x="147511" y="2244" />
+			<node x="147399" y="2244" />
+		</nodes>
+		<location x="147511" y="2240" z="322" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180008" name="aden_castle_left_003">
+		<nodes nodeZ="-44">
+			<node x="146600" y="5322" />
+			<node x="146600" y="5262" />
+			<node x="146612" y="5262" />
+			<node x="146612" y="5322" />
+		</nodes>
+		<location x="146606" y="5262" z="48" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180007" name="aden_castle_left_004">
+		<nodes nodeZ="-44">
+			<node x="146601" y="5324" />
+			<node x="146601" y="5384" />
+			<node x="146613" y="5384" />
+			<node x="146613" y="5324" />
+		</nodes>
+		<location x="146607" y="5384" z="48" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180009" name="aden_castle_right_003">
+		<nodes nodeZ="-44">
+			<node x="148318" y="5324" />
+			<node x="148318" y="5384" />
+			<node x="148330" y="5384" />
+			<node x="148329" y="5324" />
+		</nodes>
+		<location x="148324" y="5384" z="48" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180010" name="aden_castle_right_004">
+		<nodes nodeZ="-44">
+			<node x="148317" y="5322" />
+			<node x="148317" y="5262" />
+			<node x="148329" y="5262" />
+			<node x="148328" y="5322" />
+		</nodes>
+		<location x="148323" y="5262" z="48" height="256" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="113140" />
+	</door>
+	<door id="24180003" name="aden_castle_wall_in">
+		<nodes nodeZ="-495">
+			<node x="146440" y="6895" />
+			<node x="147099" y="6895" />
+			<node x="147063" y="7104" />
+			<node x="146440" y="7103" />
+		</nodes>
+		<location x="147455" y="5248" z="5775" height="500" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="678840" />
+		<status isWall="true" />
+	</door>
+	<door id="24180011" name="aden_castle_wall_right">
+		<nodes nodeZ="-748">
+			<node x="149888" y="5119" />
+			<node x="150048" y="5119" />
+			<node x="149534" y="5889" />
+			<node x="149374" y="5889" />
+		</nodes>
+		<location x="147456" y="5247" z="5775" height="640" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="678840" />
+		<status isWall="true" />
+	</door>
+	<door id="24180006" name="aden_castle_wall_left">
+		<nodes nodeZ="-749">
+			<node x="144866" y="5119" />
+			<node x="145030" y="5110" />
+			<node x="145532" y="5879" />
+			<node x="145381" y="5882" />
+		</nodes>
+		<location x="147456" y="5247" z="5776" height="640" />
+		<stats basePDef="837" baseMDef="674" baseHpMax="678840" />
+		<status isWall="true" />
+	</door>
+</list>

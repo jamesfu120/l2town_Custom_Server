@@ -156,6 +156,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18491" level="1" /> <!-- Emergency Whistle - Adolph -->
 		</skills>
@@ -172,6 +173,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18492" level="1" /> <!-- Emergency Whistle - Barton -->
 		</skills>
@@ -188,6 +190,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18493" level="1" /> <!-- Emergency Whistle - Hayuk -->
 		</skills>
@@ -204,6 +207,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18494" level="1" /> <!-- Emergency Whistle - Elise -->
 		</skills>
@@ -220,6 +224,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18495" level="1" /> <!-- Emergency Whistle - Eliyah -->
 		</skills>
@@ -234,6 +239,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18501" level="1" /> <!-- System Control Room Key -->
 		</skills>
@@ -1339,6 +1345,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46346" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Virgo - 30-day -->
 		</capsuled_items>
@@ -1354,6 +1361,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46347" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Capricorn - 30-day -->
 		</capsuled_items>
@@ -1369,6 +1377,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46348" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Libra - 30-day -->
 		</capsuled_items>
@@ -1384,6 +1393,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46349" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Aries - 30-day -->
 		</capsuled_items>
@@ -1399,6 +1409,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46350" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Taurus - 30-day -->
 		</capsuled_items>
@@ -1414,6 +1425,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46351" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Leo - 30-day -->
 		</capsuled_items>
@@ -1429,6 +1441,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46352" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Gemini - 30-day -->
 		</capsuled_items>
@@ -1444,6 +1457,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46353" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Scorpio - 30-day -->
 		</capsuled_items>
@@ -1459,6 +1473,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46354" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Aquarius - 30-day -->
 		</capsuled_items>
@@ -1474,6 +1489,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45372" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Pisces - 30-day -->
 		</capsuled_items>
@@ -1489,6 +1505,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46355" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Sagittarius - 30-day -->
 		</capsuled_items>
@@ -1504,6 +1521,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46356" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Blessed Cancer - 30-day -->
 		</capsuled_items>
@@ -1520,6 +1538,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18503" level="1" /> <!-- Blessed Zodiac Agathion Pack (30-day) -->
 		</skills>
@@ -1546,6 +1565,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46372" name="Revolutionaries' Strategic Map Piece" type="EtcItem">
 		<!-- Part of the map that shows the strategy of the Ashen Shadow Revolutionaries. If you've collected them all, take them to Sir Klaus Vasper. -->
@@ -1558,6 +1578,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46373" name="Transport Goods" type="EtcItem">
 		<!-- Goods that Blacksmith Kluto has requested from you. If you've collected them all, take them to Blacksmith Kluto. -->
@@ -1570,6 +1591,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46374" name="Destroyed Mark Fragment" type="EtcItem">
 		<!-- Proof that you've completed that Yuyuria has requested from you. If you've collected them all, take them to Wanderer Yuyuria. -->
@@ -1582,6 +1604,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46375" name="Gludin Hero's Reward Box" type="EtcItem">
 		<!-- Reward box given in exchange for saving Gludin from danger. Double-click to use. -->
@@ -1594,6 +1617,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18496" level="1" /> <!-- Gludin Hero's Reward Box -->
 		</skills>
@@ -1608,6 +1632,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46377" name="Frozen One-handed Sword" type="Weapon">
 		<set name="icon" val="BranchSys3.iconWeapon.g_tears_sword_i00" />

@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.SpecialCamera;
 
 /**
- * Andreas Van Halter raid AI: balcony cleanup -> door swap -> ritual cinematic -> boss combat.
+ * This class handles the raid AI for the {@code AndreasVanHalter} boss.<br>
+ * It manages a sequence including balcony cleanup, door swapping, a ritual cinematic, and final boss combat.
  * @author Altur
  */
 public class AndreasVanHalter extends Script
@@ -103,6 +104,11 @@ public class AndreasVanHalter extends Script
 	private Npc _ritualVictim;
 	private final List<Npc> _spawned = new CopyOnWriteArrayList<>();
 	
+	/**
+	 * Private constructor for the {@code AndreasVanHalter} class.<br>
+	 * This constructor initializes the required spawn, attack, and kill IDs.<br>
+	 * It ensures that the script correctly handles the boss and balcony mobs.
+	 */
 	private AndreasVanHalter()
 	{
 		addSpawnId(BOSS);
@@ -111,6 +117,136 @@ public class AndreasVanHalter extends Script
 		addKillId(BALCONY_MOBS);
 	}
 	
+	/**
+	 * Handles specific script events for the Andreas Van Halter raid.<br>
+	 * This method manages cinematic sequences and raid state transitions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event == null)
+		{
+			return;
+		}
+		switch (event)
+		{
+			case "CINEMATIC_1":
+			{
+				if ((_boss == null) || _boss.isDead() || (_ritualVictim == null))
+				{
+					return;
+				}
+				
+				_boss.setHeading(16384);
+				_camera = addSpawn(CAMERA_DUMMY, CAMERA_SPAWN, false, 30_000);
+				
+				if (_camera != null)
+				{
+					_spawned.add(_camera);
+				}
+				
+				_boss.setTarget(_ritualVictim);
+				_boss.doCast(RITUAL_SKILL.getSkill());
+				_boss.setImmobilized(true);
+				broadcastCinematic(new PlaySound(0, "BS04_A", 1, _boss.getObjectId(), _boss.getX(), _boss.getY(), _boss.getZ()));
+				
+				if (_camera != null)
+				{
+					broadcastCinematic(new SpecialCamera(_camera, 1500, 88, 89, 0, 5000, 0, 0, 1, 0, 0));
+				}
+				
+				startScriptTimer("CINEMATIC_2", 300, _boss);
+				break;
+			}
+			case "CINEMATIC_2":
+			{
+				if ((_ritualVictim != null) && !_ritualVictim.isDead())
+				{
+					_ritualVictim.broadcastPacket(new SocialAction(_ritualVictim.getObjectId(), 1));
+					_ritualVictim.setCurrentHp(0);
+				}
+				
+				if (_camera != null)
+				{
+					broadcastCinematic(new SpecialCamera(_camera, 1500, 88, 89, 0, 5000, 0, 0, 1, 0, 0));
+				}
+				
+				startScriptTimer("CINEMATIC_3", 300, _boss);
+				break;
+			}
+			case "CINEMATIC_3":
+			{
+				if ((_ritualVictim != null) && !_ritualVictim.isDead())
+				{
+					_ritualVictim.deleteMe();
+				}
+				_ritualVictim = null;
+				
+				if (_camera != null)
+				{
+					broadcastCinematic(new SpecialCamera(_camera, 450, 88, 3, 5500, 5000, 0, 0, 1, 0, 0));
+				}
+				
+				startScriptTimer("CINEMATIC_4", 9400, _boss);
+				break;
+			}
+			case "CINEMATIC_4":
+			{
+				if (_camera != null)
+				{
+					broadcastCinematic(new SpecialCamera(_camera, 500, 88, 4, 5000, 5000, 0, 0, 1, 0, 0));
+				}
+				
+				startScriptTimer("CINEMATIC_5", 5000, _boss);
+				break;
+			}
+			case "CINEMATIC_5":
+			{
+				if (_camera != null)
+				{
+					broadcastCinematic(new SpecialCamera(_camera, 3000, 88, 4, 6000, 5000, 0, 0, 1, 0, 0));
+				}
+				
+				startScriptTimer("CINEMATIC_END", 6000, _boss);
+				break;
+			}
+			case "CINEMATIC_END":
+			{
+				// Acolyte minions (29063/29064) are spawned automatically from the boss <minions> stats.
+				if (_boss != null)
+				{
+					_boss.setImmobilized(false);
+				}
+				
+				if (_camera != null)
+				{
+					_camera.deleteMe();
+					_camera = null;
+				}
+				
+				_status = STATUS_FIGHT;
+				break;
+			}
+			case "RESET_CHECK":
+			{
+				if ((_boss != null) && !_boss.isDead() && !_boss.isAttackingNow() && ((System.currentTimeMillis() - _lastAttack) >= RAID_RESET_DELAY))
+				{
+					resetRaid();
+				}
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the boss state if the {@code Npc} ID matches the {@code BOSS} constant.<br>
+	 * It also updates door states and starts a quest timer.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -128,9 +264,18 @@ public class AndreasVanHalter extends Script
 		closeDoor(ALTAR_DOOR_1);
 		closeDoor(ALTAR_DOOR_2);
 		
-		startQuestTimer("RESET_CHECK", 60_000, npc, null, true);
+		startScriptTimer("RESET_CHECK", 60_000, npc, true);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the last attack time and prevents the boss from getting stuck.<br>
+	 * It teleports the boss to fallback locations if it is too close to specific doors.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -160,6 +305,14 @@ public class AndreasVanHalter extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the killed entity is the boss to clean up the raid.<br>
+	 * It also tracks balcony kills to trigger the ritual once a threshold is met.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -181,6 +334,11 @@ public class AndreasVanHalter extends Script
 		}
 	}
 	
+	/**
+	 * Starts the ritual cinematic sequence.<br>
+	 * This method updates the status to {@code STATUS_CINEMATIC}.<br>
+	 * It manages door states and spawns required NPCs for the scene.
+	 */
 	private void triggerRitual()
 	{
 		if ((_boss == null) || _boss.isDead())
@@ -209,132 +367,27 @@ public class AndreasVanHalter extends Script
 			_spawned.add(_ritualVictim);
 		}
 		
-		startQuestTimer("CINEMATIC_1", 3000, _boss, null);
+		startScriptTimer("CINEMATIC_1", 3000, _boss);
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (event == null)
-		{
-			return null;
-		}
-		switch (event)
-		{
-			case "CINEMATIC_1":
-			{
-				if ((_boss == null) || _boss.isDead() || (_ritualVictim == null))
-				{
-					return null;
-				}
-				
-				_boss.setHeading(16384);
-				_camera = addSpawn(CAMERA_DUMMY, CAMERA_SPAWN, false, 30_000);
-				
-				if (_camera != null)
-				{
-					_spawned.add(_camera);
-				}
-				
-				_boss.setTarget(_ritualVictim);
-				_boss.doCast(RITUAL_SKILL.getSkill());
-				_boss.setImmobilized(true);
-				broadcastCinematic(new PlaySound(0, "BS04_A", 1, _boss.getObjectId(), _boss.getX(), _boss.getY(), _boss.getZ()));
-				
-				if (_camera != null)
-				{
-					broadcastCinematic(new SpecialCamera(_camera, 1500, 88, 89, 0, 5000, 0, 0, 1, 0, 0));
-				}
-				
-				startQuestTimer("CINEMATIC_2", 300, _boss, null);
-				break;
-			}
-			case "CINEMATIC_2":
-			{
-				if ((_ritualVictim != null) && !_ritualVictim.isDead())
-				{
-					_ritualVictim.broadcastPacket(new SocialAction(_ritualVictim.getObjectId(), 1));
-					_ritualVictim.setCurrentHp(0);
-				}
-				
-				if (_camera != null)
-				{
-					broadcastCinematic(new SpecialCamera(_camera, 1500, 88, 89, 0, 5000, 0, 0, 1, 0, 0));
-				}
-				
-				startQuestTimer("CINEMATIC_3", 300, _boss, null);
-				break;
-			}
-			case "CINEMATIC_3":
-			{
-				if ((_ritualVictim != null) && !_ritualVictim.isDead())
-				{
-					_ritualVictim.deleteMe();
-				}
-				_ritualVictim = null;
-				
-				if (_camera != null)
-				{
-					broadcastCinematic(new SpecialCamera(_camera, 450, 88, 3, 5500, 5000, 0, 0, 1, 0, 0));
-				}
-				
-				startQuestTimer("CINEMATIC_4", 9400, _boss, null);
-				break;
-			}
-			case "CINEMATIC_4":
-			{
-				if (_camera != null)
-				{
-					broadcastCinematic(new SpecialCamera(_camera, 500, 88, 4, 5000, 5000, 0, 0, 1, 0, 0));
-				}
-				
-				startQuestTimer("CINEMATIC_5", 5000, _boss, null);
-				break;
-			}
-			case "CINEMATIC_5":
-			{
-				if (_camera != null)
-				{
-					broadcastCinematic(new SpecialCamera(_camera, 3000, 88, 4, 6000, 5000, 0, 0, 1, 0, 0));
-				}
-				
-				startQuestTimer("CINEMATIC_END", 6000, _boss, null);
-				break;
-			}
-			case "CINEMATIC_END":
-			{
-				// Acolyte minions (29063/29064) are spawned automatically from the boss <minions> stats.
-				if (_boss != null)
-				{
-					_boss.setImmobilized(false);
-				}
-				
-				if (_camera != null)
-				{
-					_camera.deleteMe();
-					_camera = null;
-				}
-				
-				_status = STATUS_FIGHT;
-				break;
-			}
-			case "RESET_CHECK":
-			{
-				if ((_boss != null) && !_boss.isDead() && !_boss.isAttackingNow() && ((System.currentTimeMillis() - _lastAttack) >= RAID_RESET_DELAY))
-				{
-					resetRaid();
-				}
-				break;
-			}
-		}
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * Resets the raid state to its initial configuration.<br>
+	 * Sets the status to {@code STATUS_DORMANT}.<br>
+	 * Clears the balcony kill count and updates the last attack time.<br>
+	 * Removes ephemeral entities and resets door positions.
+	 */
 	private void resetRaid()
 	{
 		_status = STATUS_DORMANT;
 		_balconyKills.set(0);
 		_lastAttack = System.currentTimeMillis();
+		
+		// After a failed raid the boss returns to its spot.
+		if ((_boss != null) && (_boss.getSpawn() != null))
+		{
+			_boss.teleToLocation(_boss.getSpawn().getLocation(), false);
+		}
+		
 		despawnEphemeral();
 		openDoor(BALCONY_DOOR_1);
 		openDoor(BALCONY_DOOR_2);
@@ -342,6 +395,11 @@ public class AndreasVanHalter extends Script
 		closeDoor(ALTAR_DOOR_2);
 	}
 	
+	/**
+	 * Resets the raid state to its initial dormant configuration.<br>
+	 * This method clears kill counts and resets door positions.<br>
+	 * It also removes ephemeral entities and cancels active timers.
+	 */
 	private void cleanupRaid()
 	{
 		_status = STATUS_DORMANT;
@@ -351,10 +409,15 @@ public class AndreasVanHalter extends Script
 		openDoor(BALCONY_DOOR_2);
 		closeDoor(ALTAR_DOOR_1);
 		closeDoor(ALTAR_DOOR_2);
-		cancelQuestTimer("RESET_CHECK", _boss, null);
+		cancelScriptTimer("RESET_CHECK", _boss);
 		_boss = null;
 	}
 	
+	/**
+	 * Removes all temporarily spawned NPCs from the world.<br>
+	 * Clears the internal list of spawned entities.<br>
+	 * Resets the camera and ritual victim references to {@code null}.
+	 */
 	private void despawnEphemeral()
 	{
 		for (Npc npc : _spawned)
@@ -369,6 +432,12 @@ public class AndreasVanHalter extends Script
 		_ritualVictim = null;
 	}
 	
+	/**
+	 * Sends a specific packet to all players near the boss.<br>
+	 * This method ensures that only active cinematic events are broadcasted.<br>
+	 * It checks if the {@code _boss} instance is not {@code null} before sending.
+	 * @param packet The {@code ServerPacket} to be sent to the clients.
+	 */
 	private void broadcastCinematic(ServerPacket packet)
 	{
 		if (_boss == null)
@@ -379,6 +448,12 @@ public class AndreasVanHalter extends Script
 		_boss.broadcastPacket(packet);
 	}
 	
+	/**
+	 * Opens a specific door based on its unique identifier.<br>
+	 * This method checks if the {@code Door} exists and is currently closed.<br>
+	 * If both conditions are met, it triggers the open action.
+	 * @param doorId The unique ID of the door to be opened.
+	 */
 	private static void openDoor(int doorId)
 	{
 		final Door door = DoorData.getInstance().getDoor(doorId);
@@ -388,6 +463,11 @@ public class AndreasVanHalter extends Script
 		}
 	}
 	
+	/**
+	 * Closes a specific door based on its unique identifier.<br>
+	 * This method checks if the door exists and is currently open before closing it.
+	 * @param doorId The unique ID of the door to be closed.
+	 */
 	private static void closeDoor(int doorId)
 	{
 		final Door door = DoorData.getInstance().getDoor(doorId);
@@ -397,6 +477,11 @@ public class AndreasVanHalter extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AndreasVanHalter} script.<br>
+	 * It initializes a new instance of the class to start the raid logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AndreasVanHalter();

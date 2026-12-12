@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the addition of extra {@code CP} to a character's stats.<br>
+ * It is used as an effect for skills that provide additional potion-based statistics.
  * @author Mobius
  */
 public class AdditionalPotionCp extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new instance of {@code AdditionalPotionCp}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public AdditionalPotionCp(StatSet params)
 	{
 		super(params, Stat.ADDITIONAL_POTION_CP);

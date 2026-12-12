@@ -28,14 +28,27 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.AffectObjectHandler;
 import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.handler.IAffectScopeHandler;
+import org.l2jmobius.gameserver.managers.SiegeManager;
+import org.l2jmobius.gameserver.mechanics.siege.Siege;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
+ * Handles the logic for the {@code DeadPledge} affect scope.<br>
+ * This class determines how the effect interacts with targets within its defined area.
  * @author Nik
  */
 public class DeadPledge implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all affected objects based on the skill's scope.<br>
+	 * This method applies a specific action to each valid target found.<br>
+	 * It filters targets by range, limit, and clan membership.
+	 * @param creature The {@code Creature} who cast the skill.
+	 * @param target The primary {@code WorldObject} targeted by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -62,12 +75,20 @@ public class DeadPledge implements IAffectScopeHandler
 					return false;
 				}
 				
-				if ((p != player) && ((p.getClanId() == 0) || (p.getClanId() != player.getClanId())))
+				final int clanId = p.getClanId();
+				if ((p != player) && ((clanId == 0) || (clanId != player.getClanId())))
 				{
 					return false;
 				}
 				
 				if ((affectObject != null) && !affectObject.checkAffectedObject(creature, p))
+				{
+					return false;
+				}
+				
+				// Siege rules apply to every member lying on an active siege battlefield.
+				final Siege siege = SiegeManager.getInstance().getSiege(p);
+				if ((siege != null) && siege.isInProgress() && (siege.getResurrectionRefusal(p) != null))
 				{
 					return false;
 				}
@@ -93,6 +114,11 @@ public class DeadPledge implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value associated with this handler.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

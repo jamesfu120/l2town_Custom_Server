@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.enums;
 
 /**
+ * Defines the different types of skills that can be associated with an {@code Item}.<br>
+ * This enumeration helps categorize how items interact with character abilities.
  * @author UnAfraid, Mobius
  */
 public enum ItemSkillType

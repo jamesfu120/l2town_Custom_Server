@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Banette AI.
+ * This class defines the artificial intelligence behavior for the {@code Banette} NPC.<br>
+ * It handles the specific actions and logic for this entity within the Talking Island area.
  * @author St3eT
  */
 public class Banette extends Script
@@ -31,13 +32,25 @@ public class Banette extends Script
 	// NPCs
 	private static final int BANETTE = 33114;
 	
+	/**
+	 * Private constructor for the {@code Banette} class.<br>
+	 * This constructor initializes the spawn ID for the NPC.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Banette()
 	{
 		addSpawnId(BANETTE);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Banette} script.<br>
+	 * It processes actions like NPC shouts and manages quest timers.
+	 * @param event The name of the timer being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_SHOUT"))
 		{
@@ -60,18 +73,26 @@ public class Banette extends Script
 				}
 			}
 			
-			startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+			startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes the quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc, null);
+		startScriptTimer("NPC_SHOUT", (10 + getRandom(5)) * 1000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Banette} class.<br>
+	 * It initializes a new instance of the {@code Banette} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Banette();

@@ -37,7 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PackageToList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
 /**
- * Game Assistant AI.
+ * This class handles the artificial intelligence for the Dimensional Merchant.<br>
+ * It manages interactions related to various game services and items.
  * @author St3eT, Mobius, CostyKiller
  */
 public class GameAssistant extends Script
@@ -89,6 +90,10 @@ public class GameAssistant extends Script
 		CIRCLET_EXCHANGE.put("nobleKnight", 48209); // Noble Knight's Circlet
 	}
 	
+	/**
+	 * Private constructor for the {@code GameAssistant} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private GameAssistant()
 	{
 		addStartNpc(MERCHANT);
@@ -96,6 +101,14 @@ public class GameAssistant extends Script
 		addTalkId(MERCHANT);
 	}
 	
+	/**
+	 * Handles various events triggered by the Game Assistant NPC.<br>
+	 * It processes requests for items, minions, and warehouse actions.
+	 * @param event The unique identifier for the event to be processed.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -131,7 +144,7 @@ public class GameAssistant extends Script
 			}
 			case "getDimensonalItem":
 			{
-				if (player.getPremiumItemList().isEmpty())
+				if (player.getPremiumItemList().getItems().isEmpty())
 				{
 					player.sendPacket(SystemMessageId.THERE_ARE_NO_MORE_DIMENSIONAL_ITEMS_TO_BE_FOUND);
 				}
@@ -223,6 +236,16 @@ public class GameAssistant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the process of giving a minion to a player.<br>
+	 * It checks if the player has the required coupon items.<br>
+	 * If valid, it removes the coupon and grants the corresponding minion.
+	 * @param player The {@code Player} receiving the minion.
+	 * @param event The name of the specific event being processed.
+	 * @param couponId The standard item ID for the coupon.
+	 * @param eventCouponId The special item ID for the event coupon.
+	 * @return The HTML text file to display to the player.
+	 */
 	private String giveMinion(Player player, String event, int couponId, int eventCouponId)
 	{
 		String htmltext = null;
@@ -248,15 +271,24 @@ public class GameAssistant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if a {@code Player} can exchange a circlet for an upgrade stone.<br>
+	 * It validates the inventory based on the provided {@code event}.<br>
+	 * Returns the appropriate HTML text file to display to the user.
+	 * @param player The {@code Player} attempting the exchange.
+	 * @param event The type of event determining which circlet is used.
+	 * @return The name of the HTML file to be displayed.
+	 */
 	private String giveCircletStone(Player player, String event)
 	{
 		String htmltext = null;
 		final int circletId = CIRCLET_EXCHANGE.get(event);
 		final Collection<Item> circletNum = player.getInventory().getAllItemsByItemId(circletId);
 		final Collection<Item> enchCircletNum = player.getInventory().getAllItemsByItemId(circletId, 5);
-		if (circletNum.size() == enchCircletNum.size())
+		final int enchSize = enchCircletNum.size();
+		if (circletNum.size() == enchSize)
 		{
-			switch (enchCircletNum.size())
+			switch (enchSize)
 			{
 				case 0:
 				default:
@@ -299,12 +331,24 @@ public class GameAssistant extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code GameAssistant} class.<br>
+	 * It initializes a new instance of the {@code GameAssistant} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GameAssistant();

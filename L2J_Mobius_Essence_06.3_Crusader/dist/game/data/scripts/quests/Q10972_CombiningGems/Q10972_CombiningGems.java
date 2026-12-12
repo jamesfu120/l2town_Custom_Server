@@ -74,6 +74,11 @@ public class Q10972_CombiningGems extends Quest
 			}
 			case "30332-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				player.sendPacket(new ExTutorialShowId(47));
 				player.sendPacket(new TutorialShowHtml(0, "..\\L2text_classic\\eu\\QT_029_jewel_02.htm", 2));

@@ -19,11 +19,12 @@ package instances.SSQHideoutOfTheDawn;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 
 /**
- * Hideout of the Dawn instance zone.
+ * This class defines the logic for the {@code SSQHideoutOfTheDawn} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Adry_85
  */
 public class SSQHideoutOfTheDawn extends InstanceScript
@@ -39,13 +40,28 @@ public class SSQHideoutOfTheDawn extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 113;
 	
+	/**
+	 * Private constructor for the {@code SSQHideoutOfTheDawn} class.<br>
+	 * This constructor initializes the instance script settings.<br>
+	 * It sets up the starting NPCs and their dialogue IDs.
+	 */
 	private SSQHideoutOfTheDawn()
 	{
+		super(TEMPLATE_ID);
 		addFirstTalkId(JAINA);
 		addStartNpc(WOOD);
 		addTalkId(WOOD, JAINA);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It processes interactions between a {@code Player} and an {@code Npc}.<br>
+	 * The method may teleport players or trigger new instances based on the event type.
+	 * @param event The unique identifier for the event being triggered.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} who initiated the action.
+	 * @return The name of the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -60,32 +76,39 @@ public class SSQHideoutOfTheDawn extends InstanceScript
 			}
 			case "32617-02.html":
 			{
-				player.setInstanceId(0);
-				player.teleToLocation(JAINA_LOC, true);
+				player.teleToLocation(JAINA_LOC, true, null);
 				htmltext = event;
 				break;
 			}
 			case "32593-01.html":
 			{
-				enterInstance(player, TEMPLATE_ID);
+				enterInstance(player, npc, TEMPLATE_ID);
 				htmltext = event;
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It teleports the player to a specific location.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
-		if (firstEntrance)
-		{
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, WOOD_LOC, world.getInstanceId(), false);
+		player.teleToLocation(WOOD_LOC, instance);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SSQHideoutOfTheDawn} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SSQHideoutOfTheDawn();

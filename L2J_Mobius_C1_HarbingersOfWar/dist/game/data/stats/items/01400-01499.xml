@@ -14,7 +14,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1402" type="EtcItem" name="Spellbook: Agility">
 		<!-- Spellbook required for Agility magic. Used by Elven Oracles. -->
@@ -30,7 +30,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1404" type="EtcItem" name="Spellbook: Servitor Mana Charge">
 		<!-- Spellbook required for Servitor Recharge magic. Used by Human Wizards, Elven Wizards, and Dark Wizards. -->
@@ -46,7 +46,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1406" type="EtcItem" name="Spellbook: Fast Servitor">
 		<!-- Spellbook required for Servitor Wind Walk magic. Used by Human Wizards. -->
@@ -94,7 +94,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="800" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1412" type="EtcItem" name="Spellbook: Auqa Resistance">
 		<!-- Spellbook required for Resist Aqua magic. Used by Elven Wizards. -->
@@ -740,7 +740,7 @@
 		<set name="crystal_type" val="S" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="2" />
-		<set name="price" val="100" />
+		<set name="price" val="150" />
 		<!-- <set name="enchant_enabled" val="true" />NOTE: Retail typo. -->
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />

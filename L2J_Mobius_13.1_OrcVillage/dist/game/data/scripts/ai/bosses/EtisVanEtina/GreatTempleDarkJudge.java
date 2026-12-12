@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code GreatTempleDarkJudge} boss.<br>
+ * It handles the logic for combat actions and interactions during encounters.
  * @author NviX
  */
 public class GreatTempleDarkJudge extends Script
@@ -42,14 +44,25 @@ public class GreatTempleDarkJudge extends Script
 	private static final SkillHolder ABYSS_BLAST = new SkillHolder(32300, 1);
 	private static final SkillHolder ABYSS_BUSTER = new SkillHolder(32301, 1);
 	
+	/**
+	 * Initializes the {@code GreatTempleDarkJudge} script.<br>
+	 * Registers the required attack and spell finished IDs.
+	 */
 	private GreatTempleDarkJudge()
 	{
 		addAttackId(GREAT_TEMPLE_DARK_JUDGE);
 		addSpellFinishedId(GREAT_TEMPLE_DARK_JUDGE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code GreatTempleDarkJudge} script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"} and calls the corresponding logic.<br>
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -62,10 +75,18 @@ public class GreatTempleDarkJudge extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the AI parameters based on the current health of the boss.<br>
+	 * It also triggers skill management for the specific entity.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -96,11 +117,27 @@ public class GreatTempleDarkJudge extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method is called when a creature deals damage.<br>
+	 * It recalculates behavior based on the current combat state.
+	 * @param attacker The {@code Creature} that initiated the attack.
+	 * @param npc The {@code Npc} whose AI parameters need updating.
+	 * @param damage The amount of damage dealt during the attack.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat actions.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt in the current action.
+	 * @param aggro The current aggro value of the {@code Npc}.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -123,12 +160,26 @@ public class GreatTempleDarkJudge extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} finishes.<br>
+	 * It triggers the logic to manage skills for the boss.
+	 * @param npc The {@code Npc} that finished casting the skill.
+	 * @param player The {@code Player} who was targeted or involved in the action.
+	 * @param skill The {@code Skill} object representing the spell that just ended.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill.<br>
+	 * It identifies the nearest valid target from quest variables.<br>
+	 * It selects between {@code ABYSS_BLAST} and {@code ABYSS_BUSTER} based on random chance.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -175,6 +226,11 @@ public class GreatTempleDarkJudge extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GreatTempleDarkJudge} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GreatTempleDarkJudge();

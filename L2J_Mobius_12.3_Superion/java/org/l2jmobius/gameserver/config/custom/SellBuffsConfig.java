@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom sell buff related configurations.
+ * This class loads all the custom sell buff related configurations.<br>
+ * It provides access to settings for buffs that affect selling items.
  * @author Mobius
  */
 public class SellBuffsConfig
@@ -39,6 +40,10 @@ public class SellBuffsConfig
 	public static long SELLBUFF_MAX_PRICE;
 	public static int SELLBUFF_MAX_BUFFS;
 	
+	/**
+	 * Loads the custom sell buff configurations from the configuration file.<br>
+	 * This method populates all static fields in {@code SellBuffsConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(SELL_BUFFS_CONFIG_FILE);

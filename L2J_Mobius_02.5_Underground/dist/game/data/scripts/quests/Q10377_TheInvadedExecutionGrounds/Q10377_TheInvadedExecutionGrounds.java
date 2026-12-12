@@ -32,7 +32,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 /**
  * The Invaded Execution Grounds (10377)
  * @URL https://l2wiki.com/The_Invaded_Execution_Grounds
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10377_TheInvadedExecutionGrounds extends Quest
 {
@@ -87,6 +87,11 @@ public class Q10377_TheInvadedExecutionGrounds extends Quest
 			}
 			case "sylvain_q10377_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, SYLVAIN, NpcStringId.OH_GODS_THANK_YOU_FOR_SENDING_US_AN_ADVENTURER_LIKE_S1));
@@ -94,6 +99,11 @@ public class Q10377_TheInvadedExecutionGrounds extends Quest
 			}
 			case "hitsran_q10377_03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				giveItems(player, HARLANS_ORDERS, 1);
 				htmltext = event;
@@ -101,6 +111,11 @@ public class Q10377_TheInvadedExecutionGrounds extends Quest
 			}
 			case "warden_roderik_q10377_03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				takeItems(player, HARLANS_ORDERS, -1);
 				giveItems(player, ENDRIGOS_REPORT, 1);

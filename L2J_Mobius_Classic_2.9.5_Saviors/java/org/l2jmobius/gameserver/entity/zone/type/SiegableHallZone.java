@@ -23,17 +23,34 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Represents a specific type of clan hall that can be conquered by other clans.<br>
+ * This class extends {@code ClanHallZone} to provide unique logic for siege mechanics.
  * @author BiggBoss
  */
 public class SiegableHallZone extends ClanHallZone
 {
 	private List<Location> _challengerLocations;
 	
+	/**
+	 * Creates a new instance of {@code SiegableHallZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for this zone.
+	 */
 	public SiegableHallZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Parses a location and adds it to the appropriate list.<br>
+	 * This method handles specific coordinates for different zone types.<br>
+	 * If the {@code type} is {@code challenger}, it saves the point as a spawn.<br>
+	 * Otherwise, it passes the data to the parent class.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 * @param type The category of the location to be parsed.
+	 */
 	@Override
 	public void parseLoc(int x, int y, int z, String type)
 	{
@@ -52,11 +69,21 @@ public class SiegableHallZone extends ClanHallZone
 		}
 	}
 	
+	/**
+	 * Retrieves the list of spawn points for challengers.<br>
+	 * These locations are used to place challenger entities within the zone.
+	 * @return a {@code List} of {@code Location} objects.
+	 */
 	public List<Location> getChallengerSpawns()
 	{
 		return _challengerLocations;
 	}
 	
+	/**
+	 * Removes players from the zone who are not part of the siege.<br>
+	 * It checks every {@code Player} inside the current area.<br>
+	 * Players who are not in a hideout siege are moved to the banish location.
+	 */
 	public void banishNonSiegeParticipants()
 	{
 		for (Player player : getPlayersInside())

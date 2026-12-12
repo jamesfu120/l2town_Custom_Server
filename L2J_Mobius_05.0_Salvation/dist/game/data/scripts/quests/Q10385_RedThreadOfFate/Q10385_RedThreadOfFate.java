@@ -28,7 +28,6 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
@@ -50,7 +49,7 @@ import instances.TalkingIslandPast.TalkingIslandPast;
 
 /**
  * Red Thread of Fate (10385)
- * @author Gladicek, Trevor The Third
+ * @author Gladicek, Trevor The Third, Mobius
  */
 public class Q10385_RedThreadOfFate extends Quest
 {
@@ -84,10 +83,6 @@ public class Q10385_RedThreadOfFate extends Quest
 	private static final int CLEAREST_WATER = 36067;
 	private static final int BRIGHTEST_LIGHT = 36068;
 	private static final int PUREST_SOUL = 36069;
-	private static final int SCROLL_OF_ESCAPE_VALLEY_OF_SAINTS = 39514;
-	private static final int SCROLL_OF_ESCAPE_FORGE_OF_THE_GODS = 39515;
-	private static final int SCROLL_OF_ESCAPE_IVORY_TOWER = 39516;
-	private static final int SCROLL_OF_ESCAPE_DWARVEN_VILLAGE = 40309;
 	private static final int VULCUN_TRUE_GOLD = 36113;
 	private static final int VULCUN_PURE_SILVER = 36114;
 	private static final int VULCUN_BLOOD_FIRE = 36115;
@@ -127,9 +122,8 @@ public class Q10385_RedThreadOfFate extends Quest
 		addKillId(SHILEN_MESSENGER);
 		addCondMinLevel(MIN_LEVEL, "33491-08.htm");
 		addCondInCategory(CategoryType.SIXTH_CLASS_GROUP, "33491-08.htm");
-		addCondNotRace(Race.ERTHEIA, "33491-09.html");
 		addCreatureSeeId(INVISIBLE_ANGHEL_WATERFALL_NPC);
-		registerQuestItems(MYSTERIOUS_LETTER, HEINE_FROM_THE_GARDEN_OF_EVA, CLEAREST_WATER, BRIGHTEST_LIGHT, PUREST_SOUL, FIERCEST_FLAME, FONDEST_HEART, VULCUN_TRUE_GOLD, VULCUN_PURE_SILVER, VULCUN_BLOOD_FIRE, SCROLL_OF_ESCAPE_VALLEY_OF_SAINTS, SCROLL_OF_ESCAPE_FORGE_OF_THE_GODS, SCROLL_OF_ESCAPE_IVORY_TOWER, SCROLL_OF_ESCAPE_DWARVEN_VILLAGE);
+		registerQuestItems(MYSTERIOUS_LETTER, HEINE_FROM_THE_GARDEN_OF_EVA, CLEAREST_WATER, BRIGHTEST_LIGHT, PUREST_SOUL, FIERCEST_FLAME, FONDEST_HEART, VULCUN_TRUE_GOLD, VULCUN_PURE_SILVER, VULCUN_BLOOD_FIRE);
 	}
 	
 	@Override
@@ -165,6 +159,11 @@ public class Q10385_RedThreadOfFate extends Quest
 			}
 			case "33491-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, MYSTERIOUS_LETTER, 1);
 				showOnScreenMsg(player, NpcStringId.READ_THE_MYSTERIOUS_LETTER_IN_YOUR_INVENTORY, ExShowScreenMessage.TOP_CENTER, 5000);
@@ -225,8 +224,8 @@ public class Q10385_RedThreadOfFate extends Quest
 				{
 					qs.setCond(8, true);
 					giveItems(player, BRIGHTEST_LIGHT, 1);
-					giveItems(player, SCROLL_OF_ESCAPE_VALLEY_OF_SAINTS, 1);
-					showOnScreenMsg(player, NpcStringId.TRY_USING_THE_TELEPORT_SCROLL_NERUPA_GAVE_YOUT_O_GO_TO_THE_VALLEY_OF_SAINTS, ExShowScreenMessage.TOP_CENTER, 5000);
+					// giveItems(player, SCROLL_OF_ESCAPE_VALLEY_OF_SAINTS, 1);
+					// showOnScreenMsg(player, NpcStringId.TRY_USING_THE_TELEPORT_SCROLL_NERUPA_GAVE_YOUT_O_GO_TO_THE_VALLEY_OF_SAINTS, ExShowScreenMessage.TOP_CENTER, 5000);
 					htmltext = event;
 				}
 				break;
@@ -246,8 +245,8 @@ public class Q10385_RedThreadOfFate extends Quest
 				if (qs.isCond(9))
 				{
 					qs.setCond(10, true);
-					giveItems(player, SCROLL_OF_ESCAPE_FORGE_OF_THE_GODS, 1);
-					showOnScreenMsg(player, NpcStringId.TRY_USING_THE_TELEPORT_SCROLL_INNOCENTIN_GAVE_YOU_TO_GO_TO_THE_FORGE_OF_THE_GODS, ExShowScreenMessage.TOP_CENTER, 5000);
+					// giveItems(player, SCROLL_OF_ESCAPE_FORGE_OF_THE_GODS, 1);
+					// showOnScreenMsg(player, NpcStringId.TRY_USING_THE_TELEPORT_SCROLL_INNOCENTIN_GAVE_YOU_TO_GO_TO_THE_FORGE_OF_THE_GODS, ExShowScreenMessage.TOP_CENTER, 5000);
 					htmltext = event;
 				}
 				break;
@@ -260,8 +259,8 @@ public class Q10385_RedThreadOfFate extends Quest
 					giveItems(player, VULCUN_TRUE_GOLD, 1);
 					giveItems(player, VULCUN_PURE_SILVER, 1);
 					giveItems(player, VULCUN_BLOOD_FIRE, 1);
-					giveItems(player, SCROLL_OF_ESCAPE_IVORY_TOWER, 1);
-					showOnScreenMsg(player, NpcStringId.TRY_USING_THE_TELEPORT_SCROLL_VULCAN_GAVE_YOU_TO_GO_TO_IVORY_TOWER, ExShowScreenMessage.TOP_CENTER, 5000);
+					// giveItems(player, SCROLL_OF_ESCAPE_IVORY_TOWER, 1);
+					// showOnScreenMsg(player, NpcStringId.TRY_USING_THE_TELEPORT_SCROLL_VULCAN_GAVE_YOU_TO_GO_TO_IVORY_TOWER, ExShowScreenMessage.TOP_CENTER, 5000);
 					htmltext = event;
 				}
 				break;
@@ -271,9 +270,9 @@ public class Q10385_RedThreadOfFate extends Quest
 				if (qs.isCond(11))
 				{
 					qs.setCond(12, true);
-					takeItems(player, VULCUN_TRUE_GOLD, 1);
-					takeItems(player, VULCUN_PURE_SILVER, 1);
-					takeItems(player, VULCUN_BLOOD_FIRE, 1);
+					takeItems(player, VULCUN_TRUE_GOLD, -1);
+					takeItems(player, VULCUN_PURE_SILVER, -1);
+					takeItems(player, VULCUN_BLOOD_FIRE, -1);
 					htmltext = event;
 				}
 				break;
@@ -299,7 +298,7 @@ public class Q10385_RedThreadOfFate extends Quest
 					qs.setCond(14, true);
 					giveItems(player, FIERCEST_FLAME, 1);
 					giveItems(player, FONDEST_HEART, 1);
-					giveItems(player, SCROLL_OF_ESCAPE_DWARVEN_VILLAGE, 1);
+					// giveItems(player, SCROLL_OF_ESCAPE_DWARVEN_VILLAGE, 1);
 					htmltext = event;
 				}
 				// else if (qs.isCond(13))
@@ -356,6 +355,11 @@ public class Q10385_RedThreadOfFate extends Quest
 			}
 			case "33491-06.html":
 			{
+				if (!qs.isCond(21))
+				{
+					break;
+				}
+				
 				if (qs.isCond(22))
 				{
 					showOnScreenMsg(player, NpcStringId.CONGRATULATIONS_YOU_CAN_NOW_ACCESS_A_SUBCLASS, ExShowScreenMessage.TOP_CENTER, 5000);
@@ -398,11 +402,27 @@ public class Q10385_RedThreadOfFate extends Quest
 				if (qs.isCond(21))
 				{
 					playMovie(player, Movie.SC_SUB_QUEST);
-					startQuestTimer("movie_end", 35000, npc, player);
+					startScriptTimer("movie_end", 35000, npc, player);
 					qs.setCond(22, true);
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "movie_end":
 			{
 				if (qs.isCond(22))
@@ -413,8 +433,6 @@ public class Q10385_RedThreadOfFate extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@RegisterEvent(EventType.ON_PLAYER_SOCIAL_ACTION)

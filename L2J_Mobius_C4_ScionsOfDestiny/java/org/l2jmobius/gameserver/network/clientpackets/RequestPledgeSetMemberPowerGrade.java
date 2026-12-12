@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeReceivePowerInfo;
 
 /**
- * Format: (ch) Sd
+ * Handles a request from the client to set the power grade of a specific pledge member.<br>
+ * This packet allows for updating the permissions or status level of members within a {@code Clan}.
  * @author -Wooden-
  */
 public class RequestPledgeSetMemberPowerGrade extends ClientPacket

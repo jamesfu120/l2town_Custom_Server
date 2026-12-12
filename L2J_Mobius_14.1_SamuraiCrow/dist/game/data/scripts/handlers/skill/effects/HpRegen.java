@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for health regeneration effects.<br>
+ * This class manages how a character recovers {@code HP} over time based on specific conditions.
  * @author Sdw
  */
 public class HpRegen extends AbstractConditionalHpEffect
 {
+	/**
+	 * Creates a new {@code HpRegen} effect.<br>
+	 * This constructor initializes the health regeneration based on provided stats.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public HpRegen(StatSet params)
 	{
 		super(params, Stat.REGENERATE_HP_RATE);

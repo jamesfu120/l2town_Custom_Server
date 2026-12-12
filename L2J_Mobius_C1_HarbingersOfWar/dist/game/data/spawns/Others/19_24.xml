@@ -1,77 +1,563 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="party_t19_24_001">
+		<territories>
+			<territory name="party_t19_24_001" minZ="-4024" maxZ="-3624">
+				<node x="-26788" y="196713" />
+				<node x="-24082" y="196706" />
+				<node x="-24503" y="198218" />
+				<node x="-26450" y="197617" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_24_002">
+		<territories>
+			<territory name="party_t19_24_002" minZ="-4257" maxZ="-3857">
+				<node x="-22130" y="199204" />
+				<node x="-20344" y="198624" />
+				<node x="-20418" y="200356" />
+				<node x="-21485" y="200168" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_24_003">
+		<territories>
+			<territory name="party_t19_24_003" minZ="-4257" maxZ="-3857">
+				<node x="-21061" y="196801" />
+				<node x="-19355" y="196714" />
+				<node x="-19876" y="198746" />
+				<node x="-21549" y="197918" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_24_004">
+		<territories>
+			<territory name="party_t19_24_004" minZ="-4257" maxZ="-3857">
+				<node x="-19046" y="196737" />
+				<node x="-17700" y="196757" />
+				<node x="-16921" y="199612" />
+				<node x="-19488" y="200340" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="party_t19_24_005">
+		<territories>
+			<territory name="party_t19_24_005" minZ="-3987" maxZ="-3587">
+				<node x="-15985" y="196746" />
+				<node x="-13199" y="196746" />
+				<node x="-13700" y="198062" />
+				<node x="-15554" y="198630" />
+			</territory>
+		</territories>
+		<npc id="20745" count="1" respawnTime="180sec" /> <!-- Wild Desperado -->
+	</spawn>
+	<spawn name="gludio_t19_24_001">
+		<territories>
+			<territory name="gludio_t19_24_001" minZ="-3800" maxZ="-3300">
+				<node x="-27500" y="211072" />
+				<node x="-24780" y="211948" />
+				<node x="-22924" y="213296" />
+				<node x="-23176" y="215072" />
+				<node x="-27648" y="213856" />
+				<node x="-30192" y="211280" />
+			</territory>
+		</territories>
+		<npc id="20359" count="4" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="4" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="5" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t19_24_002">
+		<territories>
+			<territory name="gludio_t19_24_002" minZ="-3804" maxZ="-3404">
+				<node x="-31088" y="211368" />
+				<node x="-30216" y="211364" />
+				<node x="-27520" y="214008" />
+				<node x="-32648" y="213892" />
+				<node x="-32664" y="212208" />
+			</territory>
+		</territories>
+		<npc id="20359" count="3" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="3" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="4" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t19_24_003">
+		<territories>
+			<territory name="gludio_t19_24_003" minZ="-3696" maxZ="-2996">
+				<node x="-32608" y="209060" />
+				<node x="-30636" y="208560" />
+				<node x="-28120" y="209608" />
+				<node x="-32552" y="211244" />
+			</territory>
+		</territories>
+		<npc id="20359" count="3" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="3" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="3" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t19_24_004">
+		<territories>
+			<territory name="gludio_t19_24_004" minZ="-3808" maxZ="-3208">
+				<node x="-24040" y="211132" />
+				<node x="-21808" y="211748" />
+				<node x="-20084" y="212744" />
+				<node x="-19856" y="213616" />
+				<node x="-22884" y="213300" />
+				<node x="-24248" y="212260" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="2" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t19_24_005">
+		<territories>
+			<territory name="gludio_t19_24_005" minZ="-3780" maxZ="-3380">
+				<node x="-22948" y="213344" />
+				<node x="-19776" y="213664" />
+				<node x="-18468" y="215588" />
+				<node x="-21460" y="215776" />
+				<node x="-23212" y="215088" />
+			</territory>
+		</territories>
+		<npc id="20359" count="2" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="2" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="2" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t19_24_006">
+		<territories>
+			<territory name="gludio_t19_24_006" minZ="-3812" maxZ="-3412">
+				<node x="-19420" y="213196" />
+				<node x="-15888" y="213028" />
+				<node x="-15324" y="214216" />
+				<node x="-18480" y="215592" />
+				<node x="-19776" y="213660" />
+			</territory>
+		</territories>
+		<npc id="20359" count="3" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="3" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20059" count="3" respawnTime="35sec" /> <!-- Hungry Eye -->
+	</spawn>
+	<spawn name="gludio_t19_24_007">
+		<territories>
+			<territory name="gludio_t19_24_007" minZ="-3392" maxZ="-2392">
+				<node x="-15952" y="205280" />
+				<node x="-13704" y="202896" />
+				<node x="-11492" y="206296" />
+				<node x="-13740" y="207780" />
+			</territory>
+		</territories>
+		<npc id="20055" count="4" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="4" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="3" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gluido_t19_24_008">
+		<territories>
+			<territory name="gluido_t19_24_008" minZ="-3740" maxZ="-2940">
+				<node x="-13720" y="207828" />
+				<node x="-11456" y="206336" />
+				<node x="-10960" y="207304" />
+				<node x="-12644" y="209612" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="1" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="1" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_24_009">
+		<territories>
+			<territory name="gludio_t19_24_009" minZ="-3772" maxZ="-2472">
+				<node x="-13440" y="202736" />
+				<node x="-12272" y="201292" />
+				<node x="-9828" y="200712" />
+				<node x="-7020" y="203060" />
+				<node x="-10884" y="207060" />
+			</territory>
+		</territories>
+		<npc id="20055" count="5" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="5" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="3" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="5" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_24_010">
+		<territories>
+			<territory name="gludio_t19_24_010" minZ="-3528" maxZ="-2728">
+				<node x="-9788" y="200564" />
+				<node x="-6544" y="198292" />
+				<node x="-6664" y="200008" />
+				<node x="-8580" y="201756" />
+			</territory>
+		</territories>
+		<npc id="20055" count="2" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="2" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="1" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="1" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_24_011">
+		<territories>
+			<territory name="gludio_t19_24_011" minZ="-3736" maxZ="-2836">
+				<node x="-4644" y="196692" />
+				<node x="-3268" y="196680" />
+				<node x="-4060" y="199028" />
+				<node x="-5892" y="200896" />
+				<node x="-6580" y="200100" />
+				<node x="-6448" y="198248" />
+			</territory>
+		</territories>
+		<npc id="20055" count="4" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20547" count="3" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+		<npc id="20063" count="2" respawnTime="35sec" /> <!-- Ol Mahum Shooter -->
+		<npc id="20066" count="4" respawnTime="35sec" /> <!-- Ol Mahum Captain -->
+	</spawn>
+	<spawn name="gludio_t19_24_012">
+		<territories>
+			<territory name="gludio_t19_24_012" minZ="-3720" maxZ="-3020">
+				<node x="-32604" y="198356" />
+				<node x="-30468" y="198008" />
+				<node x="-27428" y="203952" />
+				<node x="-32608" y="205604" />
+			</territory>
+		</territories>
+		<npc id="20359" count="3" respawnTime="35sec" /> <!-- Ratman Warrior -->
+		<npc id="20050" count="4" respawnTime="35sec" /> <!-- Arachnid Predator -->
+		<npc id="20055" count="5" respawnTime="35sec" /> <!-- Wandering Eye -->
+		<npc id="20548" count="4" respawnTime="35sec" /> <!-- Ol Mahum Deserter -->
+	</spawn>
+	<spawn name="gludio_t19_24_013">
+		<territories>
+			<territory name="gludio_t19_24_013" minZ="-3516" maxZ="-3016">
+				<node x="-32232" y="202228" />
+				<node x="-30748" y="201596" />
+				<node x="-28888" y="203092" />
+				<node x="-30836" y="204840" />
+				<node x="-32508" y="204016" />
+			</territory>
+		</territories>
+		<npc id="20547" count="4" respawnTime="35sec" /> <!-- Ol Mahum Reserve -->
+	</spawn>
+	<spawn name="w19_24_001">
+		<territories>
+			<territory name="w19_24_001" minZ="-3600" maxZ="-3300">
+				<node x="-11268" y="196660" />
+				<node x="-6492" y="196692" />
+				<node x="-11264" y="200212" />
+				<node x="-13640" y="200488" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="4" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_24_002">
+		<territories>
+			<territory name="w19_24_002" minZ="-3544" maxZ="-3344">
+				<node x="-15196" y="202432" />
+				<node x="-13532" y="200624" />
+				<node x="-13104" y="200740" />
+				<node x="-14928" y="202684" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_003">
+		<territories>
+			<territory name="w19_24_003" minZ="-3540" maxZ="-3240">
+				<node x="-16724" y="203512" />
+				<node x="-15616" y="202516" />
+				<node x="-15072" y="202780" />
+				<node x="-16836" y="204480" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_004">
+		<territories>
+			<territory name="w19_24_004" minZ="-3920" maxZ="-3420">
+				<node x="-20472" y="202900" />
+				<node x="-16860" y="202456" />
+				<node x="-17644" y="205328" />
+				<node x="-18152" y="205380" />
+				<node x="-20944" y="204088" />
+			</territory>
+		</territories>
+		<npc id="20067" count="3" respawnTime="95sec" /> <!-- Monster Eye Watcher -->
+		<npc id="20070" count="4" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_005">
+		<territories>
+			<territory name="w19_24_005" minZ="-3980" maxZ="-3580">
+				<node x="-16624" y="196684" />
+				<node x="-12384" y="196684" />
+				<node x="-13280" y="198664" />
+				<node x="-16264" y="198568" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="2" respawnTime="95sec" /> <!-- Ant Captain -->
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w19_24_006">
+		<territories>
+			<territory name="w19_24_006" minZ="-4060" maxZ="-3760">
+				<node x="-16232" y="198596" />
+				<node x="-14120" y="198644" />
+				<node x="-14448" y="200964" />
+				<node x="-15792" y="201516" />
+			</territory>
+		</territories>
+		<npc id="20072" count="3" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="2" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_24_007">
+		<territories>
+			<territory name="w19_24_007" minZ="-4016" maxZ="-3716">
+				<node x="-18424" y="200608" />
+				<node x="-15980" y="200568" />
+				<node x="-15836" y="201496" />
+				<node x="-17748" y="202300" />
+				<node x="-18688" y="201720" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_008">
+		<territories>
+			<territory name="w19_24_008" minZ="-4188" maxZ="-3788">
+				<node x="-21396" y="200616" />
+				<node x="-18592" y="200256" />
+				<node x="-18480" y="202620" />
+				<node x="-20292" y="202840" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_009">
+		<territories>
+			<territory name="w19_24_009" minZ="-4300" maxZ="-4000">
+				<node x="-21312" y="196652" />
+				<node x="-17224" y="196704" />
+				<node x="-16600" y="200224" />
+				<node x="-21344" y="200596" />
+				<node x="-22408" y="199316" />
+			</territory>
+		</territories>
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+		<npc id="20079" count="1" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="w19_24_010">
+		<territories>
+			<territory name="w19_24_010" minZ="-4056" maxZ="-3756">
+				<node x="-23080" y="200080" />
+				<node x="-21312" y="200944" />
+				<node x="-20500" y="202424" />
+				<node x="-22248" y="201984" />
+				<node x="-24384" y="200120" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_011">
+		<territories>
+			<territory name="w19_24_011" minZ="-3760" maxZ="-3560">
+				<node x="-21688" y="202348" />
+				<node x="-20608" y="202960" />
+				<node x="-21008" y="204124" />
+				<node x="-21828" y="204044" />
+				<node x="-23456" y="202552" />
+			</territory>
+		</territories>
+		<npc id="20068" count="1" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="3" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+	</spawn>
+	<spawn name="w19_24_012">
+		<territories>
+			<territory name="w19_24_012" minZ="-3888" maxZ="-3488">
+				<node x="-26616" y="201924" />
+				<node x="-24296" y="200648" />
+				<node x="-22904" y="202068" />
+				<node x="-24980" y="204184" />
+				<node x="-26644" y="202892" />
+			</territory>
+		</territories>
+		<npc id="20068" count="2" respawnTime="95sec" /> <!-- Monster Eye Destroyer -->
+		<npc id="20070" count="5" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="4" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="w19_24_013">
+		<territories>
+			<territory name="w19_24_013" minZ="-3844" maxZ="-3444">
+				<node x="-26592" y="200396" />
+				<node x="-25232" y="201120" />
+				<node x="-26548" y="201836" />
+				<node x="-26816" y="201536" />
+				<node x="-26824" y="200664" />
+			</territory>
+		</territories>
+		<npc id="20070" count="2" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_24_014">
+		<territories>
+			<territory name="w19_24_014" minZ="-3872" maxZ="-3672">
+				<node x="-27476" y="200540" />
+				<node x="-27028" y="200852" />
+				<node x="-26996" y="201660" />
+				<node x="-27272" y="201932" />
+				<node x="-27560" y="201556" />
+				<node x="-27640" y="200884" />
+			</territory>
+		</territories>
+		<npc id="20070" count="1" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_24_015">
+		<territories>
+			<territory name="w19_24_015" minZ="-3824" maxZ="-3424">
+				<node x="-28576" y="198472" />
+				<node x="-25772" y="198684" />
+				<node x="-27152" y="200284" />
+				<node x="-28676" y="199080" />
+			</territory>
+		</territories>
+		<npc id="20190" count="3" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+		<npc id="20191" count="1" respawnTime="95sec" /> <!-- Skeleton Raider -->
+	</spawn>
+	<spawn name="w19_24_016">
+		<territories>
+			<territory name="w19_24_016" minZ="-3864" maxZ="-3464">
+				<node x="-28604" y="199792" />
+				<node x="-28428" y="199532" />
+				<node x="-27552" y="200180" />
+				<node x="-27796" y="200596" />
+			</territory>
+		</territories>
+		<npc id="20070" count="1" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_24_017">
+		<territories>
+			<territory name="w19_24_017" minZ="-3812" maxZ="-3512">
+				<node x="-29776" y="196672" />
+				<node x="-28040" y="196696" />
+				<node x="-27360" y="198232" />
+				<node x="-27360" y="198532" />
+				<node x="-29084" y="198064" />
+			</territory>
+		</territories>
+		<npc id="20070" count="1" respawnTime="95sec" /> <!-- Lesser Basilisk -->
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+		<npc id="20190" count="1" respawnTime="95sec" /> <!-- Skeleton Marauder -->
+	</spawn>
+	<spawn name="w19_24_018">
+		<territories>
+			<territory name="w19_24_018" minZ="-4024" maxZ="-3624">
+				<node x="-27604" y="196672" />
+				<node x="-23912" y="196656" />
+				<node x="-24392" y="198268" />
+				<node x="-27224" y="198156" />
+			</territory>
+		</territories>
+		<npc id="20079" count="1" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20080" count="1" respawnTime="95sec" /> <!-- Ant Captain -->
+	</spawn>
+	<spawn name="w19_24_019">
+		<territories>
+			<territory name="w19_24_019" minZ="-3948" maxZ="-3548">
+				<node x="-23452" y="197652" />
+				<node x="-22744" y="197944" />
+				<node x="-23460" y="198764" />
+				<node x="-24080" y="198860" />
+				<node x="-24024" y="197752" />
+			</territory>
+		</territories>
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w19_24_020">
+		<territories>
+			<territory name="w19_24_020" minZ="-4280" maxZ="-4080">
+				<node x="-20108" y="197104" />
+				<node x="-19744" y="197740" />
+				<node x="-20464" y="198696" />
+				<node x="-21172" y="198424" />
+				<node x="-21100" y="197308" />
+			</territory>
+		</territories>
+		<npc id="20085" count="1" respawnTime="95sec" /> <!-- Puncher -->
+	</spawn>
+	<spawn name="w19_24_021">
+		<territories>
+			<territory name="w19_24_021" minZ="-4252" maxZ="-3852">
+				<node x="-19252" y="197972" />
+				<node x="-17800" y="197808" />
+				<node x="-17668" y="199268" />
+				<node x="-19292" y="199592" />
+			</territory>
+		</territories>
+		<npc id="20083" count="1" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w19_24_022">
+		<territories>
+			<territory name="w19_24_022" minZ="-3548" maxZ="-3348">
+				<node x="-10960" y="197336" />
+				<node x="-9412" y="197296" />
+				<node x="-10168" y="198576" />
+				<node x="-11376" y="199124" />
+			</territory>
+		</territories>
+		<npc id="20083" count="2" respawnTime="95sec" /> <!-- Granite Golem -->
+	</spawn>
+	<spawn name="w19_24_023">
+		<territories>
+			<territory name="w19_24_023" minZ="-3884" maxZ="-3484">
+				<node x="-19048" y="203008" />
+				<node x="-17684" y="203432" />
+				<node x="-18300" y="204400" />
+				<node x="-19568" y="204180" />
+			</territory>
+		</territories>
+		<npc id="20072" count="2" respawnTime="95sec" /> <!-- Basilisk -->
+	</spawn>
+	<spawn name="quest_030919_t19_24_001">
+		<territories>
+			<territory name="quest_030919_t19_24_001" minZ="-3784" maxZ="-3284">
+				<node x="-12316" y="210512" />
+				<node x="-11072" y="208876" />
+				<node x="-8792" y="208660" />
+				<node x="-11024" y="211680" />
+			</territory>
+		</territories>
+		<npc id="27052" count="1" respawnTime="900sec" /> <!-- Minsku -->
+	</spawn>
+	<spawn name="quest_030919_19_24_001">
+		<territories>
+			<territory name="quest_030919_19_24_001" minZ="-3305" maxZ="-3105">
+				<node x="-24003" y="207704" />
+				<node x="-23803" y="207704" />
+				<node x="-23803" y="207904" />
+				<node x="-24003" y="207904" />
+			</territory>
+		</territories>
+		<npc id="27105" count="1" respawnTime="180sec" /> <!-- Mimi The Cat -->
+	</spawn>
 	<spawn name="19_24">
-		<npc id="20059" x="-32528" y="211072" z="-3720" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-32108" y="213187" z="-3704" heading="8523" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-29848" y="213463" z="-3723" heading="3313" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-27686" y="211222" z="-3720" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-27384" y="211044" z="-3720" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-27182" y="211400" z="-3720" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-26719" y="214285" z="-3708" heading="64159" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-26679" y="211578" z="-3720" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-25008" y="209719" z="-3205" heading="45349" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-24832" y="213437" z="-3723" heading="38849" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-24621" y="214731" z="-3723" heading="17074" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-21545" y="215547" z="-3710" heading="4529" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-21108" y="213660" z="-3706" heading="2149" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-21043" y="212401" z="-3704" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-19800" y="214526" z="-3704" heading="36909" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-17434" y="215565" z="-3703" heading="11597" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-12211" y="202490" z="-2770" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11980" y="201872" z="-2760" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11779" y="201872" z="-2768" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11678" y="202050" z="-2792" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-11287" y="198824" z="-3465" heading="17667" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-8176" y="201430" z="-3354" heading="48548" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-5661" y="199673" z="-3566" heading="47795" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20059" x="-4934" y="198705" z="-3780" heading="0" respawnDelay="20" /> <!-- Hungry Eye -->
-		<npc id="20063" x="-12384" y="202940" z="-2800" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-12081" y="202406" z="-2776" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-12081" y="203118" z="-2870" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-11954" y="202830" z="-3504" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-11377" y="202228" z="-2852" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-9191" y="200230" z="-2960" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-8786" y="200789" z="-3123" heading="37852" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-5698" y="201336" z="-3707" heading="27135" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-5438" y="198171" z="-3780" heading="0" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20063" x="-3995" y="198046" z="-3293" heading="33245" respawnDelay="60" /> <!-- Ol Mahum Shooter -->
-		<npc id="20066" x="-13214" y="204534" z="-2701" heading="3009" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-12584" y="202228" z="-2712" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-11578" y="202584" z="-2888" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-11477" y="202050" z="-2816" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-11075" y="202050" z="-2866" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-10476" y="205377" z="-3566" heading="16902" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-10463" y="203058" z="-3159" heading="1479" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-9191" y="202208" z="-3221" heading="55025" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-8948" y="200090" z="-3828" heading="0" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-8089" y="203521" z="-3569" heading="44836" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-7404" y="200373" z="-3389" heading="95" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-6785" y="199477" z="-3346" heading="34730" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-6387" y="198605" z="-3161" heading="53851" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-5171" y="202516" z="-3706" heading="23515" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20066" x="-4602" y="200311" z="-3655" heading="7483" respawnDelay="20" /> <!-- Ol Mahum Captain -->
-		<npc id="20357" x="-31823" y="210182" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-31723" y="210360" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-30062" y="212953" z="-3723" heading="2724" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-27841" y="213972" z="-3723" heading="4675" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-27283" y="211578" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-27182" y="211756" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-27082" y="211222" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-26880" y="211578" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-26378" y="211044" z="-3720" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-25322" y="215468" z="-3704" heading="8072" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-23520" y="214836" z="-3723" heading="61801" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-23153" y="212030" z="-3347" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-21692" y="211867" z="-3285" heading="55978" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-21632" y="214767" z="-3708" heading="22" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-19511" y="215314" z="-3704" heading="5549" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-16601" y="213921" z="-3704" heading="64533" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="20357" x="-15149" y="213639" z="-3704" heading="52388" respawnDelay="20" /> <!-- Langk Lizardman Lieutenant -->
-		<npc id="27105" x="-24003" y="207704" z="-3305" heading="0" respawnDelay="180" /> <!-- Mimi The Cat -->
-		<npc id="30436" x="-16832" y="210256" z="-3661" heading="55000" respawnDelay="60" /> <!-- Sarien -->
-		<npc id="30437" x="-17312" y="208976" z="-3661" heading="3000" respawnDelay="60" /> <!-- Rolento -->
-		<npc id="30638" x="-23896" y="207797" z="-3176" heading="16384" respawnDelay="60" /> <!-- Basilla -->
-		<npc id="30653" x="-6774" y="202086" z="-3649" heading="0" respawnDelay="60" /> <!-- Sir Aron Tanford -->
-		<npc id="30730" x="-17305" y="209742" z="-3660" heading="61440" respawnDelay="60" /> <!-- Jax -->
+		<npc id="30436" x="-16832" y="210256" z="-3661" heading="55000" respawnTime="60sec" /> <!-- Sarien -->
+		<npc id="30437" x="-17312" y="208976" z="-3661" heading="3000" respawnTime="60sec" /> <!-- Rolento -->
+		<npc id="30638" x="-23896" y="207797" z="-3176" heading="16384" respawnTime="60sec" /> <!-- Basilla -->
+		<npc id="30653" x="-6774" y="202086" z="-3649" heading="0" respawnTime="60sec" /> <!-- Sir Aron Tanford -->
+		<npc id="30730" x="-17305" y="209742" z="-3660" heading="61440" respawnTime="60sec" /> <!-- Jax -->
 	</spawn>
 </list>

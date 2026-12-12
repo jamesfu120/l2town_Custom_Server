@@ -32,6 +32,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49000" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Singer and Dancer - Not Available - Not available -->
 		</capsuled_items>
@@ -68,6 +69,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49002" min="1" max="1" chance="100" /> <!-- Agathion Seal Bracelet - Singer and Dancer - Not Available - Not available -->
 		</capsuled_items>
@@ -80,6 +82,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49005" name="Turek Orc Memo" additionalName="Sealed" type="EtcItem">
 		<!-- A 10-year-old memo from the Turek Orcs. Take 10 of these to Turek Orc Elder to obtain a chest with adena (can be done only once). Cannot be exchanged/ dropped/ sold in the private store or to NPC. -->
@@ -89,6 +92,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49006" name="Ol Mahum Adena Bank - Not Available" additionalName="Not available. An item for 15 d." type="EtcItem">
 		<!-- The item is not available. Shake and pour. Sometimes you get items, and sometimes you get money! Once a day only. Available for 15 days. -->
@@ -100,6 +104,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39000" level="1" /> <!-- Ol Mahum's Adena Casket -->
 		</skills>
@@ -114,6 +119,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39001" level="1" /> <!-- Turek Orc's Adena Casket -->
 		</skills>
@@ -198,6 +204,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39004" level="1" /> <!-- Facelifting Potion -->
 		</skills>
@@ -210,6 +217,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39005" level="1" /> <!-- Facelifting Potion -->
 		</skills>
@@ -222,6 +230,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39006" level="1" /> <!-- Facelifting Potion -->
 		</skills>
@@ -234,6 +243,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39007" level="1" /> <!-- Dye Potion -->
 		</skills>
@@ -246,6 +256,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39008" level="1" /> <!-- Dye Potion -->
 		</skills>
@@ -258,6 +269,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39009" level="1" /> <!-- Dye Potion -->
 		</skills>
@@ -270,6 +282,7 @@
 		<set name="weight" val="50" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39010" level="1" /> <!-- Dye Potion -->
 		</skills>
@@ -282,6 +295,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49014" min="1" max="1" chance="33.33" /> <!-- Facelifting Potion A -->
 			<item id="49015" min="1" max="1" chance="33.33" /> <!-- Facelifting Potion B -->
@@ -299,6 +313,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49017" min="1" max="1" chance="25" /> <!-- Dye Potion A -->
 			<item id="49018" min="1" max="1" chance="25" /> <!-- Dye Potion B -->
@@ -496,6 +511,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49032" min="1" max="1" chance="100" /> <!-- Eva's Mark - 30-day -->
 		</capsuled_items>
@@ -509,6 +525,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39026" level="1" /> <!-- Ol Mahum's Adena Casket - Event -->
 		</skills>
@@ -522,6 +539,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39027" level="1" /> <!-- Turek Orc's Adena Casket - Event -->
 		</skills>
@@ -557,6 +575,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49038" name="Classic Inventory 2" additionalName="Sealed" type="EtcItem">
 		<set name="material" val="PAPER" />
@@ -565,6 +584,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49039" name="Necklace (Novice)" additionalName="Sealed" type="Armor">
 		<!-- A novice's necklace. -->
@@ -875,6 +895,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49055" name="Thunder Charge" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. When Spirit Thunder Rifle is charged with a Soulshot/ Spiritshot/ Blessed Spiritshot, 3 Magic Bombs are produced. Can be created once per day using a Thunder Charge. Can be received again after 6:30 PM. -->
@@ -884,6 +905,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49056" name="Lucky Package: No-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Double-click to obtain 100-10,000 Mysterious No-grade Soulshots. -->
@@ -897,6 +919,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39032" level="1" /> <!-- Lucky Package: No-grade Soulshots -->
 		</skills>
@@ -913,6 +936,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39033" level="1" /> <!-- Lucky Package: D-grade Soulshots -->
 		</skills>
@@ -929,6 +953,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39034" level="1" /> <!-- Lucky Package: C-grade Soulshots -->
 		</skills>
@@ -945,6 +970,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39035" level="1" /> <!-- Lucky Package: No-grade Spiritshots -->
 		</skills>
@@ -961,6 +987,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39036" level="1" /> <!-- Lucky Package: D-grade Spiritshots -->
 		</skills>
@@ -977,6 +1004,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39037" level="1" /> <!-- Lucky Package: C-grade Spiritshots -->
 		</skills>
@@ -1040,6 +1068,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39038" level="1" /> <!-- Lucky Package: Blessed No-grade Spiritshots -->
 		</skills>
@@ -1056,6 +1085,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39039" level="1" /> <!-- Lucky Package: Blessed D-grade Spiritshots -->
 		</skills>
@@ -1072,6 +1102,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39040" level="1" /> <!-- Lucky Package: Blessed C-grade Spiritshots -->
 		</skills>
@@ -1100,6 +1131,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49070" name="Spirit Thunder Chest: D-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1111,6 +1143,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49071" name="Spirit Thunder Chest: C-grade Soulshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1122,6 +1155,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49072" name="Spirit Thunder Chest: No-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1133,6 +1167,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49073" name="Spirit Thunder Chest: D-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1144,6 +1179,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49074" name="Spirit Thunder Chest: C-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1155,6 +1191,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49075" name="Spirit Thunder Chest: Blessed No-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1166,6 +1203,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49076" name="Spirit Thunder Chest: Blessed D-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1177,6 +1215,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49077" name="Spirit Thunder Chest: Blessed C-grade Spiritshots" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1188,6 +1227,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49078" name="Package: Romantic Chapeau (100-day)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1200,6 +1240,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37662" min="1" max="1" chance="100" /> <!-- Refined Gold Romantic Chapeau - 100-day -->
 		</capsuled_items>
@@ -1215,6 +1256,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37665" min="1" max="1" chance="100" /> <!-- Refined Yellow Romantic Chapeau - 33-day -->
 		</capsuled_items>
@@ -1254,6 +1296,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="735" min="1" max="1" chance="10" /> <!-- Haste Potion -->
 			<item id="736" min="1" max="1" chance="10" /> <!-- Scroll of Escape -->
@@ -1316,6 +1359,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="2" />
 		<set name="extractableCountMax" val="2" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49082" min="1" max="1" chance="85" /> <!-- Get-Rich-Quick Supply Pack -->
 			<item id="49080" min="2" max="2" chance="100" /> <!-- Rice Pie of Fighting Spirit -->
@@ -1346,6 +1390,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="2013" level="2" /> <!-- Blessed Scroll of Escape -->
 		</skills>
@@ -1357,6 +1402,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49089" name="Scroll of Escape: Entrance to Cruma Tower" additionalName="Sealed" type="EtcItem">
 		<!-- Can be used to teleport to the entrance to Cruma Tower. -->

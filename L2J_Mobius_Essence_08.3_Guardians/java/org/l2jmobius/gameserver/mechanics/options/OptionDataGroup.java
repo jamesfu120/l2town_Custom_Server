@@ -26,6 +26,8 @@ import java.util.List;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
+ * This class serves as a container for grouping related game options.<br>
+ * It allows the server to manage and organize multiple {@code OptionData} objects together.
  * @author Pere, Mobius
  */
 public class OptionDataGroup
@@ -33,22 +35,45 @@ public class OptionDataGroup
 	private final int _order;
 	private final List<OptionDataCategory> _categories;
 	
+	/**
+	 * Creates a new {@code OptionDataGroup} instance.<br>
+	 * This constructor initializes the group with a specific display order and a list of categories.
+	 * @param order The numerical position of this group in the sequence.
+	 * @param categories A {@code List} of {@code OptionDataCategory} objects belonging to this group.
+	 */
 	public OptionDataGroup(int order, List<OptionDataCategory> categories)
 	{
 		_order = order;
 		_categories = categories;
 	}
 	
+	/**
+	 * Retrieves the display order of this {@code OptionDataGroup}.<br>
+	 * This value determines where the group appears in a list.
+	 * @return The integer representing the sort order.
+	 */
 	public int getOrder()
 	{
 		return _order;
 	}
 	
+	/**
+	 * Retrieves the list of categories associated with this group.<br>
+	 * This method returns all {@code OptionDataCategory} objects stored in the internal list.
+	 * @return a {@code List} of {@code OptionDataCategory} objects.
+	 */
 	public List<OptionDataCategory> getCategories()
 	{
 		return _categories;
 	}
 	
+	/**
+	 * Selects a random effect based on an item ID.<br>
+	 * This method iterates through categories to find a valid match.<br>
+	 * It ensures that the selected category is compatible with the provided ID.
+	 * @param itemId The unique identifier of the item to check.
+	 * @return An {@code Options} object containing the effect, or {@code null} if no effect is found.
+	 */
 	public Options getRandomEffect(int itemId)
 	{
 		final List<OptionDataCategory> exclusions = new ArrayList<>();

@@ -23,6 +23,9 @@ import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.handler.VoicedCommandHandler;
 
 /**
+ * Handles voice commands issued to NPCs via the bypass system.<br>
+ * This class processes specific vocal inputs to trigger corresponding actions.<br>
+ * It implements {@code IBypassHandler} to integrate with the game's command logic.
  * @author DS
  */
 public class VoiceCommand implements IBypassHandler
@@ -32,6 +35,15 @@ public class VoiceCommand implements IBypassHandler
 		"voice"
 	};
 	
+	/**
+	 * Processes a voice command issued by a {@code Player}.<br>
+	 * It checks if the {@code command} starts with the required prefix.<br>
+	 * If valid, it delegates the action to the appropriate {@code VoicedCommandHandler}.
+	 * @param command The full string input from the player.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being targeted by the command.
+	 * @return {@code true} if the command was executed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -65,6 +77,11 @@ public class VoiceCommand implements IBypassHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available voice commands.<br>
+	 * This method returns all valid strings that can be processed by this handler.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

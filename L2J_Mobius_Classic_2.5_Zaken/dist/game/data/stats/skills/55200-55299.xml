@@ -582,6 +582,8 @@
 		<coolTime>500</coolTime>
 		<effectPoint>1</effectPoint>
 		<hitTime>5000</hitTime>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>1800000</reuseDelay>
 	</skill>
 	<skill id="55240" toLevel="1" name="Overwhelming Power of a Holiday Hat">
@@ -2084,7 +2086,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>DANCE_OF_FURY</abnormalType>
+		<abnormalType>SYSTEM_EVENT_BUF1</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>
@@ -2112,7 +2114,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
-		<abnormalType>DANCE_OF_CONCENTRATION</abnormalType>
+		<abnormalType>SYSTEM_EVENT_BUF1</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>
@@ -2140,7 +2142,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
-		<abnormalType>SONG_OF_WIND</abnormalType>
+		<abnormalType>SYSTEM_EVENT_BUF1</abnormalType>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>

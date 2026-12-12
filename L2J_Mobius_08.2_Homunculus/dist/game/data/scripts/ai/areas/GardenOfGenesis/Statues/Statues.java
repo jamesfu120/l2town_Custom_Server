@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Statues AI.
+ * This class handles the artificial intelligence for statues in the Garden of Genesis.<br>
+ * It defines the behaviors and logic specific to these entities within the game world.
  * @author St3eT
  */
 public class Statues extends Script
@@ -44,6 +45,11 @@ public class Statues extends Script
 	private static final Location LOC_2 = new Location(217785, 110621, -1344);
 	private static final Location LOC_3 = new Location(217792, 118844, -1760);
 	
+	/**
+	 * Initializes the {@code Statues} script.<br>
+	 * Registers all required NPCs and interaction IDs.<br>
+	 * Sets up the starting conditions for the statues.
+	 */
 	private Statues()
 	{
 		addStartNpc(STATUE_1, STATUE_2, STATUE_3);
@@ -52,6 +58,14 @@ public class Statues extends Script
 		addKillId(STATUE_KEEPER_1, STATUE_KEEPER_2, STATUE_KEEPER_3);
 	}
 	
+	/**
+	 * Handles specific events for the statues.<br>
+	 * This method manages combat triggers and quest timers.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -87,7 +101,7 @@ public class Statues extends Script
 				if ((loc != null) && (npcId != -1))
 				{
 					npc.setScriptValue(1);
-					startQuestTimer("FUNCTION_REUSE", 900000, npc, null);
+					startScriptTimer("FUNCTION_REUSE", 900000, npc);
 					final Npc keeper = addSpawn(npcId, loc, false, 900000);
 					addAttackPlayerDesire(keeper, player);
 				}
@@ -97,20 +111,46 @@ public class Statues extends Script
 				htmltext = npc.getId() + "-no.html";
 			}
 		}
-		else if (event.equals("FUNCTION_REUSE"))
-		{
-			npc.setScriptValue(0);
-		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timer events for the statues.<br>
+	 * This method resets the script value of a statue once its reuse timer expires.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("FUNCTION_REUSE"))
+		{
+			npc.setScriptValue(0);
+		}
+	}
+	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It returns the filename of the specific NPC's dialogue.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the logic for spawning a reward NPC.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon Whether the killed entity was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -119,6 +159,11 @@ public class Statues extends Script
 		addSkillCastDesire(buffNpc, buffNpc, REWARD_BUFF, 23);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Statues} class.<br>
+	 * It initializes a new instance of the {@code Statues} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Statues();

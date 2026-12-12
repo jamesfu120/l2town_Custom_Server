@@ -24,13 +24,20 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trap Detect effect implementation.
+ * This class handles the logic for the {@code TrapDetect} skill effect.<br>
+ * It allows players to identify hidden traps in the game world.
  * @author UnAfraid
  */
 public class TrapDetect extends AbstractEffect
 {
 	private final int _power;
 	
+	/**
+	 * Creates a new instance of the {@code TrapDetect} effect.<br>
+	 * This constructor initializes the effect using provided statistics.<br>
+	 * It requires the {@code power} value to be present in the input set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public TrapDetect(StatSet params)
 	{
 		if (params.isEmpty())
@@ -41,12 +48,26 @@ public class TrapDetect extends AbstractEffect
 		_power = params.getInt("power");
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the immediate application of a trap detection effect.<br>
+	 * It checks if the target is a valid trap and determines if it can be detected based on power.<br>
+	 * If successful, it marks the trap as detected by the effector.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being acted upon.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

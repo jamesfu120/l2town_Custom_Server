@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="7001" levels="1" name="Dispel Buff">
+	<skill id="7001" toLevel="1" name="Dispel Buff">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>900</effectRange>
 		<magicLevel>99</magicLevel>
 		<effects>
 			<effect name="DispelByCategory">
-				<slot>buff</slot>
+				<slot>BUFF</slot>
 				<rate>100</rate>
 				<max>20</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7002" levels="1" name="Dispel Debuff">
+	<skill id="7002" toLevel="1" name="Dispel Debuff">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>900</effectRange>
 		<magicLevel>99</magicLevel>
 		<effects>
 			<effect name="DispelByCategory">
-				<slot>debuff</slot>
+				<slot>DEBUFF</slot>
 				<rate>100</rate>
 				<max>20</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7003" levels="1" name="Dispel All">
+	<skill id="7003" toLevel="1" name="Dispel All">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>900</effectRange>
 		<magicLevel>99</magicLevel>
 		<effects>
 			<effect name="DispelByCategory">
-				<slot>buff</slot>
+				<slot>BUFF</slot>
 				<rate>100</rate>
 				<max>20</max>
 			</effect>
 			<effect name="DispelByCategory">
-				<slot>debuff</slot>
+				<slot>DEBUFF</slot>
 				<rate>100</rate>
 				<max>20</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7004" levels="2" name="Dispel Petrification">
+	<skill id="7004" toLevel="2" name="Dispel Petrification">
 		<!-- Cures petrification with the effect of 2 or less. -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -64,10 +64,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7005" levels="4" name="Greater Chant of Vampire">
+	<skill id="7005" toLevel="4" name="Greater Chant of Vampire">
 		<!-- Temporarily allows party members to partially restore HP using damage inflicted upon the enemy. Excludes damage from skill or range attack. Effect 4. -->
 		<operateType>A2</operateType>
-		<targetType>CLAN_MEMBER</targetType>
+		<targetType>TARGET</targetType>
+		<affectObject>CLAN</affectObject>
 		<abnormalLevel>4</abnormalLevel>
 		<abnormalTime>1200</abnormalTime>
 		<abnormalType>VAMPIRIC_ATTACK</abnormalType>
@@ -81,12 +82,14 @@
 		<mpInitialConsume>55</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add> <!-- absorb 9% HP from damage inflicted on enemies -->
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7006" levels="13" name="Greater Heart of Paagrio">
+	<skill id="7006" toLevel="13" name="Greater Heart of Paagrio">
 		<!-- Greatly enhances alliance members' HP restoration. Effect 6. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -98,10 +101,10 @@
 		<effectRange>900</effectRange>
 		<hitTime>2500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>272</mpConsume>
+		<mpConsume>239</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
-	<skill id="7007" levels="4" name="Greater Seal of Flame">
+	<skill id="7007" toLevel="4" name="Greater Seal of Flame">
 		<!-- A protective ring of fire that continuously reduces HP of surrounding enemies and their alliance members. Effect 8. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -109,7 +112,7 @@
 		<abnormalTime>15</abnormalTime>
 		<abnormalType>DOT_ATTR</abnormalType>
 		<activateRate>35</activateRate>
-		<basicProperty>MEN</basicProperty>
+		<basicProperty>WIT</basicProperty>
 		<castRange>400</castRange>
 		<effectPoint>-409</effectPoint>
 		<effectRange>900</effectRange>
@@ -120,160 +123,224 @@
 		<mpConsume>153</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
-	<skill id="7008" levels="1" name="not_used">
+	<skill id="7008" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7009" levels="1" name="not_used">
+	<skill id="7009" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7010" levels="1" name="not_used">
+	<skill id="7010" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7011" levels="1" name="not_used">
+	<skill id="7011" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7012" levels="1" name="not_used">
+	<skill id="7012" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7013" levels="1" name="not_used">
+	<skill id="7013" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7014" levels="1" name="Test - Critical Damage Up">
+	<skill id="7014" toLevel="1" name="Test - Critical Damage Up">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7015" levels="1" name="Test - Critical Damage Down">
+	<skill id="7015" toLevel="1" name="Test - Critical Damage Down">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7016" levels="1" name="Test - Critical Damage Up">
+	<skill id="7016" toLevel="1" name="Test - Critical Damage Up">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7017" levels="1" name="Test - Critical Damage Down">
+	<skill id="7017" toLevel="1" name="Test - Critical Damage Down">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7018" levels="1" name="Test - Critical Rate Up">
+	<skill id="7018" toLevel="1" name="Test - Critical Rate Up">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7019" levels="1" name="Test - Critical Rate Down">
+	<skill id="7019" toLevel="1" name="Test - Critical Rate Down">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7020" levels="1" name="Test - Critical Rate Up">
+	<skill id="7020" toLevel="1" name="Test - Critical Rate Up">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7021" levels="1" name="Test - Critical Rate Down">
+	<skill id="7021" toLevel="1" name="Test - Critical Rate Down">
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<abnormalVisualEffect>NONE</abnormalVisualEffect>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7022" levels="1" name="Test - Find Hidden Door">
+	<skill id="7022" toLevel="1" name="Test - Find Hidden Door">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<affectLimit>6-12</affectLimit>
 		<hitTime>1000</hitTime>
-		<magicLevel>85</magicLevel>
+		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7023" levels="1" name="not_used">
+	<skill id="7023" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7024" levels="1" name="not_used">
+	<skill id="7024" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7025" levels="1" name="not_used">
+	<skill id="7025" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7026" levels="1" name="not_used">
+	<skill id="7026" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7027" levels="1" name="not_used">
+	<skill id="7027" toLevel="1" name="not_used">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="7028" levels="1" name="For Stationary NPCs">
+	<skill id="7028" toLevel="1" name="For Stationary NPCs">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>99</magicLevel>
+		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
 				<DERANGEMENT>100</DERANGEMENT>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7029" levels="4" name="Super Haste">
+	<skill id="7029" toLevel="4" name="Super Haste">
 		<!-- Level 1: Becomes very quick -->
 		<!-- Level 2: Becomes very very quick -->
 		<!-- Level 3: Really, really gets faster and stronger. -->
 		<!-- Level 4: Gives the battle power of two people to one person. -->
-		<table name="#amount">1 1 1 1</table>
-		<table name="#mAtkSpd">2 3 4 5</table>
-		<table name="#pAtk">250 500 750 1500</table>
-		<table name="#mAtk">250 500 750 1500</table>
-		<table name="#pAtkSpd">2 3 4 5</table>
-		<table name="#reuse">0.01 0.01 0.01 0.01</table>
-		<table name="#runSpd">2 3 4 5</table>
 		<icon>icon.skill7029</icon>
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
 		<effectPoint>1</effectPoint>
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="Buff">
-				<mul stat="pAtkSpd">#pAtkSpd</mul>
-				<mul stat="runSpd">#runSpd</mul>
-				<mul stat="mAtkSpd">#mAtkSpd</mul>
-				<mul stat="pAtk">#pAtk</mul>
-				<mul stat="mAtk">#mAtk</mul> <!-- custom -->
-				<mul stat="pReuse">#reuse</mul>
-				<mul stat="mReuse">#reuse</mul>
-				<mul stat="regHp">#amount</mul>
-				<mul stat="regMp">#amount</mul>
-				<mul stat="maxMp">#amount</mul>
-				<mul stat="weightLimit">#amount</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">300</value>
+					<value level="4">400</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">300</value>
+					<value level="4">400</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>mAtkSpd</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">300</value>
+					<value level="4">400</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">24900</value>
+					<value level="2">49900</value>
+					<value level="3">74900</value>
+					<value level="4">149900</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>mAtk</stat>
+				<amount>
+					<value level="1">24900</value>
+					<value level="2">49900</value>
+					<value level="3">74900</value>
+					<value level="4">149900</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pReuse</stat>
+				<amount>-99</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mReuse</stat>
+				<amount>-99</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>weightLimit</stat>
+				<amount>0</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7030" levels="1" name="Summon King Bugbear">
+	<skill id="7030" toLevel="1" name="Summon King Bugbear">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>4000</hitTime>
@@ -281,10 +348,11 @@
 		<itemConsumeCount>8</itemConsumeCount>
 		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D Grade -->
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
-		<reuseDelay>4000</reuseDelay>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
+		<reuseDelay>4500</reuseDelay>
 		<conditions>
-			<player canSummon="true" />
+			<condition name="CanSummon" />
 		</conditions>
 		<effects>
 			<effect name="Summon">
@@ -293,7 +361,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7031" levels="1" name="Summon Skeleton Royal Guard">
+	<skill id="7031" toLevel="1" name="Summon Skeleton Royal Guard">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>4000</hitTime>
@@ -301,10 +369,11 @@
 		<itemConsumeCount>8</itemConsumeCount>
 		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D Grade -->
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
-		<reuseDelay>4000</reuseDelay>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
+		<reuseDelay>4500</reuseDelay>
 		<conditions>
-			<player canSummon="true" />
+			<condition name="CanSummon" />
 		</conditions>
 		<effects>
 			<effect name="Summon">
@@ -313,7 +382,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="7032" levels="1" name="Summon Hunter Gargoyle">
+	<skill id="7032" toLevel="1" name="Summon Hunter Gargoyle">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>4000</hitTime>
@@ -321,10 +390,11 @@
 		<itemConsumeCount>8</itemConsumeCount>
 		<itemConsumeId>1458</itemConsumeId> <!-- Crystal: D Grade -->
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
-		<reuseDelay>4000</reuseDelay>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
+		<reuseDelay>4500</reuseDelay>
 		<conditions>
-			<player canSummon="true" />
+			<condition name="CanSummon" />
 		</conditions>
 		<effects>
 			<effect name="Summon">

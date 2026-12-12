@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.WareHouseDepositList;
 import org.l2jmobius.gameserver.network.serverpackets.WareHouseWithdrawalList;
 
 /**
- * Fortress Foreman implementation used for: Area Teleports, Support Magic, Clan Warehouse, Exp Loss Reduction
+ * This class handles the logic for the Fortress Foreman NPC.<br>
+ * It manages features such as area teleports, support magic, clan warehouses, and experience loss reduction.
  */
 public class FortManager extends Merchant
 {
@@ -56,18 +57,35 @@ public class FortManager extends Merchant
 	
 	public static final int ORC_FORTRESS_ID = 122;
 	
+	/**
+	 * Creates a new {@code FortManager} instance.<br>
+	 * This constructor initializes the manager using a specific template.<br>
+	 * It sets the instance type to {@code InstanceType.FortManager}.
+	 * @param template The {@code NpcTemplate} used to create this manager.
+	 */
 	public FortManager(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.FortManager);
 	}
 	
+	/**
+	 * Checks if the current entity functions as a warehouse.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if this is a warehouse.
+	 */
 	@Override
 	public boolean isWarehouse()
 	{
 		return true;
 	}
 	
+	/**
+	 * Sends an {@code NpcHtmlMessage} to a specific {@code Player}.<br>
+	 * This method replaces placeholders in the message before sending.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param html The {@code NpcHtmlMessage} content to be sent.
+	 */
 	private void sendHtmlMessage(Player player, NpcHtmlMessage html)
 	{
 		html.replace("%objectId%", String.valueOf(getObjectId()));
@@ -75,6 +93,13 @@ public class FortManager extends Merchant
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Processes bypass commands for the Fortress Foreman NPC.<br>
+	 * This method handles actions like expelling players, managing doors, and accessing vault functions.<br>
+	 * It validates player permissions before sending the corresponding HTML messages.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command to be processed.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -1011,6 +1036,12 @@ public class FortManager extends Merchant
 		}
 	}
 	
+	/**
+	 * Opens the chat window for a specific player.<br>
+	 * This method checks the player's conditions and sends the appropriate HTML message.<br>
+	 * It handles different scenarios like busy status or ownership permissions.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -1030,13 +1061,20 @@ public class FortManager extends Merchant
 			}
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		html.replace("%npcname%", getName());
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Checks if the {@code Player} meets specific requirements for fort actions.<br>
+	 * It verifies the fort status, zone activity, and clan ownership.
+	 * @param player The {@code Player} to validate.
+	 * @return An integer representing the validation result such as {@code COND_OWNER} or {@code COND_BUSY_BECAUSE_OF_SIEGE}.
+	 */
 	protected int validateCondition(Player player)
 	{
 		if ((getFort() != null) && (getFort().getResidenceId() > 0) && (player.getClan() != null))
@@ -1054,6 +1092,12 @@ public class FortManager extends Merchant
 		return COND_ALL_FALSE;
 	}
 	
+	/**
+	 * Opens the vault deposit window for a specific player.<br>
+	 * This method sets the active warehouse to the clan warehouse.<br>
+	 * It then sends the deposit list packet to the client.
+	 * @param player The {@code Player} who will view the vault window.
+	 */
 	private void showVaultWindowDeposit(Player player)
 	{
 		player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -1061,6 +1105,13 @@ public class FortManager extends Merchant
 		player.sendPacket(new WareHouseDepositList(1, player, WareHouseDepositList.CLAN));
 	}
 	
+	/**
+	 * Opens the warehouse withdrawal window for a player.<br>
+	 * Checks if the {@code Player} has the required clan permissions.<br>
+	 * Sends a {@code WareHouseWithdrawalList} packet if access is granted.<br>
+	 * Displays an error message to players without sufficient privileges.
+	 * @param player The {@code Player} who is attempting to view the warehouse.
+	 */
 	private void showVaultWindowWithdraw(Player player)
 	{
 		if (player.isClanLeader() || player.hasAccess(ClanAccess.ACCESS_WAREHOUSE))

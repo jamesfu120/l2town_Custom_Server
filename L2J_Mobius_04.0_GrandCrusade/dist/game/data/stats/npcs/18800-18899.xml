@@ -4,6 +4,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -62,6 +63,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -121,6 +123,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -181,6 +184,7 @@
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4607" level="1" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -668,6 +672,8 @@
 			<param name="MovingAttack" value="0" />
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
 			<skill name="Skill01_ID" id="5313" level="9" />
 		</parameters>
 		<race>CONSTRUCT</race>
@@ -1287,7 +1293,7 @@
 			<attack physical="1188.87259499001" magical="811.84586495282" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
-				<attack type="FIRE" value="180" />
+				<attack type="FIRE" value="200" />
 				<defence fire="100" water="50" wind="100" earth="100" holy="100" dark="100" default="85" />
 			</attribute>
 			<speed>
@@ -1330,7 +1336,7 @@
 			<attack physical="1188.87259499001" magical="811.84586495282" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
-				<attack type="FIRE" value="180" />
+				<attack type="FIRE" value="200" />
 				<defence fire="100" water="50" wind="100" earth="100" holy="100" dark="100" default="85" />
 			</attribute>
 			<speed>
@@ -2102,7 +2108,7 @@
 			<attack physical="5858.11399706027" magical="4000.33245360119" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="578.861024" magical="635.378064" />
 			<attribute>
-				<attack type="WATER" value="180" />
+				<attack type="WATER" value="200" />
 				<defence fire="50" water="100" wind="100" earth="100" holy="100" dark="100" default="200" />
 			</attribute>
 			<speed>
@@ -2157,7 +2163,7 @@
 			<attack physical="16109.8134919157" magical="4000.33245360119" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="578.861024" magical="635.378064" />
 			<attribute>
-				<attack type="WATER" value="180" />
+				<attack type="WATER" value="200" />
 				<defence fire="50" water="100" wind="100" earth="100" holy="100" dark="100" default="200" />
 			</attribute>
 			<speed>
@@ -2432,6 +2438,7 @@
 	</npc>
 	<npc id="18863" level="84" type="Monster" name="Priest Ugoros" title="Tanta Lizardmen">
 		<parameters>
+			<param name="Skill01_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="6426" level="1" />
 		</parameters>
 		<race>HUMANOID</race>
@@ -2508,7 +2515,7 @@
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
 				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" default="50" />
-				<attack type="EARTH" value="180" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<speed>
 				<walk ground="1" />
@@ -2553,7 +2560,7 @@
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
 				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" default="50" />
-				<attack type="EARTH" value="180" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<speed>
 				<walk ground="1" />
@@ -2597,7 +2604,7 @@
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
 				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" default="50" />
-				<attack type="EARTH" value="180" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<speed>
 				<walk ground="15" />
@@ -2639,7 +2646,7 @@
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
 				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" default="50" />
-				<attack type="EARTH" value="180" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<speed>
 				<walk ground="1" />
@@ -2687,7 +2694,7 @@
 			<defence physical="361.78814" magical="264.74086" />
 			<attribute>
 				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" default="50" />
-				<attack type="EARTH" value="180" />
+				<attack type="EARTH" value="200" />
 			</attribute>
 			<speed>
 				<walk ground="1" />

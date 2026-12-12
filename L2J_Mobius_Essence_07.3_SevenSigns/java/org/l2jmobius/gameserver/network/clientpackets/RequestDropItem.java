@@ -40,7 +40,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.GMAudit;
 
 /**
- * @version $Revision: 1.11.2.1.2.7 $ $Date: 2005/04/02 21:25:21 $
+ * Handles the request from a client to drop an item into the game world.<br>
+ * This packet processes the removal of an {@code Item} from the player's inventory and creates its corresponding world instance.
  */
 public class RequestDropItem extends ClientPacket
 {

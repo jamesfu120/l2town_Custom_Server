@@ -38,7 +38,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 /**
  * Escape to the Shadow of the Mother Tree (10597)
  * @URL https://l2wiki.com/Escape_to_the_Shadow_of_the_Mother_Tree
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10597_EscapeToTheShadowOfTheMotherTree extends Quest
 {
@@ -107,18 +107,33 @@ public class Q10597_EscapeToTheShadowOfTheMotherTree extends Quest
 			}
 			case "34411-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34412-04.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34412-08.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;

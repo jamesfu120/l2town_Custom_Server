@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
+import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation of the Magic Defense stat.<br>
+ * It applies specific modifiers to determine the final value used by {@code Creature}.
  * @author UnAfraid, Mobius
  */
 public class MDefenseFinalizer implements IStatFunction
@@ -47,6 +50,15 @@ public class MDefenseFinalizer implements IStatFunction
 		Inventory.PAPERDOLL_NECK
 	};
 	
+	/**
+	 * Calculates the final Magic Defense value for a {@code Creature}.<br>
+	 * This method accounts for base values, enchanted items, and equipment.<br>
+	 * It also applies specific modifiers for players, pets, and raids.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param base An {@code OptionalDouble} representing the base value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated double value for the statistic.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
@@ -96,10 +108,20 @@ public class MDefenseFinalizer implements IStatFunction
 		return defaultValue(creature, stat, baseValue);
 	}
 	
+	/**
+	 * Calculates the default value for a specific stat.<br>
+	 * This method applies multipliers and additions from the {@code Creature}.<br>
+	 * It also considers move type values and template base values.
+	 * @param creature The {@code Creature} to check.
+	 * @param stat The {@code Stat} being calculated.
+	 * @param baseValue The initial {@code double} value for the stat.
+	 * @return The final calculated {@code double} value.
+	 */
 	private double defaultValue(Creature creature, Stat stat, double baseValue)
 	{
-		final double mul = Math.max(creature.getStat().getMul(stat), 0.5);
-		final double add = creature.getStat().getAdd(stat);
-		return Math.max((baseValue * mul) + add + creature.getStat().getMoveTypeValue(stat, creature.getMoveType()), creature.getTemplate().getBaseValue(stat, 0) * 0.2);
+		final CreatureStat creatureStat = creature.getStat();
+		final double mul = Math.max(creatureStat.getMul(stat), 0.5);
+		final double add = creatureStat.getAdd(stat);
+		return Math.max((baseValue * mul) + add + creatureStat.getMoveTypeValue(stat, creature.getMoveType()), creature.getTemplate().getBaseValue(stat, 0) * 0.2);
 	}
 }

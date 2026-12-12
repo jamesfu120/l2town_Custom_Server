@@ -20,10 +20,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the bonus to magical skill defense in PvE scenarios.<br>
+ * It applies a percentage-based increase to the {@code Stat} of the target.<br>
+ * The effect is specifically designed for non-PvP interactions.
  * @author Sdw
  */
 public class PveMagicalSkillDefenceBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PveMagicalSkillDefenceBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided stats.<br>
+	 * It applies the values to the {@code Stat.PVE_MAGICAL_SKILL_DEFENCE} stat.
+	 * @param params The set of statistics used to configure this bonus.
+	 */
 	public PveMagicalSkillDefenceBonus(StatSet params)
 	{
 		super(params, Stat.PVE_MAGICAL_SKILL_DEFENCE);

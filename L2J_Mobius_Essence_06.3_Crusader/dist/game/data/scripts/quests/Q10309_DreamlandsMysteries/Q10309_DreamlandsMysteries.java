@@ -88,6 +88,11 @@ public class Q10309_DreamlandsMysteries extends Quest
 			}
 			case "34304-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

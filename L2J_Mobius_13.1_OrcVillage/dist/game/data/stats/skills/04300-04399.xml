@@ -207,7 +207,7 @@
 			<value level="11">115</value>
 			<value level="12">116</value>
 		</mpConsume>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 		</effects>
@@ -389,8 +389,9 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>60</magicLevel>
-		<mpConsume>50</mpConsume>
-		<trait>PARALYZE</trait>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -454,21 +455,35 @@
 			<value level="12">95</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">13</value>
-			<value level="2">20</value>
-			<value level="3">27</value>
-			<value level="4">35</value>
-			<value level="5">45</value>
-			<value level="6">55</value>
-			<value level="7">65</value>
-			<value level="8">69</value>
-			<value level="9">73</value>
-			<value level="10">83</value>
-			<value level="11">77</value>
-			<value level="12">78</value>
+			<value level="1">10</value>
+			<value level="2">16</value>
+			<value level="3">21</value>
+			<value level="4">28</value>
+			<value level="5">36</value>
+			<value level="6">44</value>
+			<value level="7">52</value>
+			<value level="8">55</value>
+			<value level="9">58</value>
+			<value level="10">60</value>
+			<value level="11">61</value>
+			<value level="12">62</value>
 		</mpConsume>
+		<mpInitialConsume>
+			<value level="1">3</value>
+			<value level="2">4</value>
+			<value level="3">6</value>
+			<value level="4">7</value>
+			<value level="5">9</value>
+			<value level="6">11</value>
+			<value level="7">13</value>
+			<value level="8">14</value>
+			<value level="9">15</value>
+			<value level="10">23</value>
+			<value level="11">16</value>
+			<value level="12">16</value>
+		</mpInitialConsume>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>
@@ -507,7 +522,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>60</magicLevel>
-		<mpConsume>50</mpConsume>
+		<mpConsume>40</mpConsume>
+		<mpInitialConsume>10</mpInitialConsume>
 		<effects>
 			<effect name="PhysicalDefence">
 				<amount>-66</amount>
@@ -753,9 +769,9 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<DERANGEMENT>100</DERANGEMENT>
-				<SLEEP>100</SLEEP>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1109,24 +1125,24 @@
 		</mpConsume>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>
+				<OBSTRUCTION>
 					<value level="1">50</value>
 					<value level="2">60</value>
 					<value level="3">70</value>
 					<value level="4">80</value>
-				</HOLD>
-				<DERANGEMENT>
+				</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">50</value>
 					<value level="2">60</value>
 					<value level="3">70</value>
 					<value level="4">80</value>
-				</DERANGEMENT>
-				<SLEEP>
+				</CONFUSION>
+				<STUPOR>
 					<value level="1">50</value>
 					<value level="2">60</value>
 					<value level="3">70</value>
 					<value level="4">80</value>
-				</SLEEP>
+				</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -1296,12 +1312,12 @@
 		</mpConsume>
 		<effects>
 			<effect name="DefenceTrait">
-				<SHOCK>
+				<CONFUSION>
 					<value level="1">15</value>
 					<value level="2">20</value>
 					<value level="3">30</value>
 					<value level="4">40</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -1779,18 +1795,18 @@
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">50</value>
-				</SLEEP>
-				<SHOCK>
+				</STUPOR>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">50</value>
-				</SHOCK>
-				<HOLD>
+				</CONFUSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">50</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="Accuracy">
 				<amount>-12</amount>
@@ -1823,18 +1839,18 @@
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<SLEEP>
+				<STUPOR>
 					<value level="1">0</value>
 					<value level="2">50</value>
-				</SLEEP>
-				<SHOCK>
+				</STUPOR>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">50</value>
-				</SHOCK>
-				<HOLD>
+				</CONFUSION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">50</value>
-				</HOLD>
+				</OBSTRUCTION>
 			</effect>
 			<effect name="MagicalAttackSpeed">
 				<amount>-30</amount>
@@ -1852,6 +1868,7 @@
 		<abnormalType>HIT_DOWN</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<canBeDispelled>false</canBeDispelled>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<hitCancelTime>0</hitCancelTime>
@@ -1891,20 +1908,15 @@
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>25</POISON>
-				<HOLD>
+				<INFECTION>25</INFECTION>
+				<OBSTRUCTION>
 					<value level="1">0</value>
 					<value level="2">25</value>
-				</HOLD>
-				<PARALYZE>
+				</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">25</value>
-				</PARALYZE>
-				<BLEED>25</BLEED>
-				<SHOCK>
-					<value level="1">0</value>
-					<value level="2">25</value>
-				</SHOCK>
+				</CONFUSION>
 			</effect>
 			<effect name="WeightLimit">
 				<amount>25</amount>
@@ -1936,16 +1948,11 @@
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<HOLD>25</HOLD>
-				<SHOCK>
+				<OBSTRUCTION>25</OBSTRUCTION>
+				<CONFUSION>
 					<value level="1">0</value>
 					<value level="2">25</value>
-				</SHOCK>
-				<DERANGEMENT>25</DERANGEMENT>
-				<PARALYZE>
-					<value level="1">0</value>
-					<value level="2">25</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 			<effect name="ReduceCancel">
 				<amount>-25</amount>
@@ -1973,8 +1980,7 @@
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<POISON>25</POISON>
-				<BLEED>25</BLEED>
+				<INFECTION>25</INFECTION>
 			</effect>
 			<effect name="WeightLimit">
 				<amount>25</amount>
@@ -2397,6 +2403,7 @@
 			<value level="11">84</value>
 			<value level="12">85</value>
 		</mpConsume>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2526,13 +2533,13 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<PARALYZE>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">30</value>
 					<value level="4">40</value>
 					<value level="5">50</value>
-				</PARALYZE>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2544,13 +2551,13 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>
+				<CONFUSION>
 					<value level="1">10</value>
 					<value level="2">20</value>
 					<value level="3">30</value>
 					<value level="4">40</value>
 					<value level="5">50</value>
-				</DERANGEMENT>
+				</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2563,17 +2570,14 @@
 			<effect name="BuffBlock" />
 			<effect name="DebuffBlock" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
-				<SLEEP>100</SLEEP>
-				<DERANGEMENT>100</DERANGEMENT>
-				<CHANGEBODY>100</CHANGEBODY>
-				<PARALYZE>100</PARALYZE>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
-				<KNOCKBACK>100</KNOCKBACK>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<AIRBIND>100</AIRBIND>
-				<TURN_STONE>100</TURN_STONE>
+				<OBSTRUCTION>100</OBSTRUCTION>
+				<STUPOR>100</STUPOR>
+				<CONFUSION>100</CONFUSION>
+				<DEBILITATION>100</DEBILITATION>
+				<INFECTION>100</INFECTION>
+				<PULL>100</PULL>
+				<DANGER_ZONE>100</DANGER_ZONE>
+				<PETRIFICATION>100</PETRIFICATION>
 			</effect>
 		</effects>
 	</skill>

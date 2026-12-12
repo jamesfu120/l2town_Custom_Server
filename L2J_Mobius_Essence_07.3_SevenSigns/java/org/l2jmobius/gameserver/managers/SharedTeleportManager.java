@@ -28,7 +28,9 @@ import org.l2jmobius.gameserver.data.holders.SharedTeleportHolder;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
- * Shared Teleport Manager
+ * Manages the logic for shared teleportation between players.<br>
+ * This class handles the registration and execution of teleport requests using {@code SharedTeleportHolder}.<br>
+ * It ensures that multiple creatures can coordinate their movements to a common destination.
  * @author NasSeKa
  */
 public class SharedTeleportManager
@@ -40,11 +42,21 @@ public class SharedTeleportManager
 	private final Map<Integer, SharedTeleportHolder> _sharedTeleports = new ConcurrentHashMap<>();
 	private int _lastSharedTeleportId = 0;
 	
+	/**
+	 * Initializes a new instance of the {@code SharedTeleportManager}.<br>
+	 * This constructor logs an initialization message to the server log.
+	 */
 	protected SharedTeleportManager()
 	{
 		LOGGER.info(getClass().getSimpleName() + ": initialized.");
 	}
 	
+	/**
+	 * Retrieves a specific shared teleport holder by its unique identifier.<br>
+	 * This method looks up the data in the internal map.
+	 * @param id The unique integer ID of the teleport to retrieve.
+	 * @return The {@code SharedTeleportHolder} associated with the given {@code id}, or {@code null} if not found.
+	 */
 	public SharedTeleportHolder getTeleport(int id)
 	{
 		return _sharedTeleports.get(id);
@@ -59,6 +71,12 @@ public class SharedTeleportManager
 		_sharedTeleports.remove(id);
 	}
 	
+	/**
+	 * Generates a unique identifier for a new shared teleport.<br>
+	 * This method increments the internal counter and creates a new {@code SharedTeleportHolder}.
+	 * @param creature The {@code Creature} associated with the new teleport.
+	 * @return The newly generated unique integer ID.
+	 */
 	public synchronized int nextId(Creature creature)
 	{
 		final int nextId = ++_lastSharedTeleportId;
@@ -67,8 +85,9 @@ public class SharedTeleportManager
 	}
 	
 	/**
-	 * Gets the single instance of {@code SharedTeleportManager}.
-	 * @return single instance of {@code SharedTeleportManager}
+	 * Gets the singleton instance of the {@code SharedTeleportManager}.<br>
+	 * Use this method to access the manager from anywhere in your code.
+	 * @return The global instance of {@code SharedTeleportManager}.
 	 */
 	public static SharedTeleportManager getInstance()
 	{

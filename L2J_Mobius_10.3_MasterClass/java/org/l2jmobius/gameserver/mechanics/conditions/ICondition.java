@@ -20,6 +20,9 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 
 /**
+ * Defines a base contract for checking specific game logic requirements.<br>
+ * This interface is used to determine if certain conditions are met during gameplay.<br>
+ * Implementations can be evaluated to return {@code true} or {@code false}.
  * @author Sdw
  */
 public interface ICondition

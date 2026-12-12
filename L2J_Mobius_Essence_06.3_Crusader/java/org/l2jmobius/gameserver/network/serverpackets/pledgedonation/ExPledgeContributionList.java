@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of contributions to the client.<br>
+ * It is used to display pledged donations within the game interface.
  * @author Berezkin Nikolay
  */
 public class ExPledgeContributionList extends ServerPacket
 {
 	private final Collection<ClanMember> _contributors;
 	
+	/**
+	 * Creates a new {@code ExPledgeContributionList} packet.<br>
+	 * This constructor initializes the list of members who contributed to the pledge.
+	 * @param contributors The collection of {@code ClanMember} objects to include in the packet.
+	 */
 	public ExPledgeContributionList(Collection<ClanMember> contributors)
 	{
 		_contributors = contributors;
@@ -48,8 +55,9 @@ public class ExPledgeContributionList extends ServerPacket
 		for (ClanMember contributor : _contributors)
 		{
 			buffer.writeSizedString(contributor.getName());
-			buffer.writeInt(contributor.getClan().getClanContributionWeekly(contributor.getObjectId()));
-			buffer.writeInt(contributor.getClan().getClanContribution(contributor.getObjectId()));
+			final int objectId = contributor.getObjectId();
+			buffer.writeInt(contributor.getClan().getClanContributionWeekly(objectId));
+			buffer.writeInt(contributor.getClan().getClanContribution(objectId));
 		}
 	}
 }

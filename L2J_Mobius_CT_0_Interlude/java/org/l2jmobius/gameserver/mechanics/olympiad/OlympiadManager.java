@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.olympiad;
 
@@ -26,9 +30,12 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.AntiFeedManager;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @author GodKratos
+ * Manages the logic and state for the {@code Olympiad} system.<br>
+ * It handles player participation, scoring, and rewards during competitions.
+ * @author GodKratos, Mobius
  */
 class OlympiadManager implements Runnable
 {
@@ -61,11 +68,21 @@ class OlympiadManager implements Runnable
 		new OlympiadStadium(-114413, -213241, -3331)
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code OlympiadManager}.<br>
+	 * This constructor sets up the internal storage for olympiad games.
+	 */
 	OlympiadManager()
 	{
 		_olympiadInstances = new HashMap<>();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code OlympiadManager}.<br>
+	 * This method provides a global access point to the manager.<br>
+	 * Use this to interact with olympiad mechanics throughout the server.
+	 * @return The single instance of {@code OlympiadManager}.
+	 */
 	public static OlympiadManager getInstance()
 	{
 		return SingletonHolder._instance;
@@ -80,6 +97,7 @@ class OlympiadManager implements Runnable
 		}
 		
 		final Map<Integer, OlympiadGameTask> gamesQueue = new HashMap<>();
+		int delay = 0;
 		while (Olympiad.getInstance().inCompPeriod())
 		{
 			if (Olympiad.getNobleCount() == 0)
@@ -102,6 +120,8 @@ class OlympiadManager implements Runnable
 			final boolean readyNonClassed = Olympiad.hasEnoughRegisteredNonClassed();
 			if ((readyClasses != null) || readyNonClassed)
 			{
+				delay = 0;
+				
 				// set up the games queue
 				for (int i = 0; i < STADIUMS.length; i++)
 				{
@@ -304,6 +324,28 @@ class OlympiadManager implements Runnable
 					}
 				}
 			}
+			else
+			{
+				// Games are delayed for lack of combatants, notify the waiting nobles every 5 minutes.
+				delay++;
+				if (delay >= 10)
+				{
+					for (Player noble : Olympiad.getRegisteredNonClassBased())
+					{
+						noble.sendPacket(SystemMessageId.THE_GAMES_MAY_BE_DELAYED_DUE_TO_AN_INSUFFICIENT_NUMBER_OF_PLAYERS_WAITING);
+					}
+					
+					for (List<Player> classed : Olympiad.getRegisteredClassBased().values())
+					{
+						for (Player noble : classed)
+						{
+							noble.sendPacket(SystemMessageId.THE_GAMES_MAY_BE_DELAYED_DUE_TO_AN_INSUFFICIENT_NUMBER_OF_PLAYERS_WAITING);
+						}
+					}
+					
+					delay = 0;
+				}
+			}
 			
 			// wait 30 sec for !stress the server
 			try
@@ -316,8 +358,7 @@ class OlympiadManager implements Runnable
 			}
 		}
 		
-		// when comp time finish wait for all games terminated before execute
-		// the cleanup code
+		// Wait for all games to terminate after competition time finishes before executing the cleanup code.
 		boolean allGamesTerminated = false;
 		
 		// wait for all games terminated
@@ -353,6 +394,12 @@ class OlympiadManager implements Runnable
 		AntiFeedManager.getInstance().clear(AntiFeedManager.OLYMPIAD_ID);
 	}
 	
+	/**
+	 * Retrieves a specific {@code OlympiadGame} instance from the internal map.<br>
+	 * It checks if any games are currently active before attempting to fetch the game.
+	 * @param index The unique identifier for the requested game.
+	 * @return The {@code OlympiadGame} at the given index, or {@code null} if no games exist.
+	 */
 	protected OlympiadGame getOlympiadGame(int index)
 	{
 		if ((_olympiadInstances != null) && !_olympiadInstances.isEmpty())
@@ -363,6 +410,12 @@ class OlympiadManager implements Runnable
 		return null;
 	}
 	
+	/**
+	 * Removes a specific game instance from the active list.<br>
+	 * This method checks if the {@code _olympiadInstances} map is not empty.<br>
+	 * It then iterates through the collection to find and remove the provided {@code OlympiadGame}.
+	 * @param game The {@code OlympiadGame} instance to be removed.
+	 */
 	protected void removeGame(OlympiadGame game)
 	{
 		if ((_olympiadInstances != null) && !_olympiadInstances.isEmpty())
@@ -377,11 +430,24 @@ class OlympiadManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Retrieves the current collection of active olympiad games.<br>
+	 * Returns {@code null} if no instances exist.
+	 * @return A {@code Map} where the key is an {@code Integer} and the value is an {@code OlympiadGame}.
+	 */
 	protected Map<Integer, OlympiadGame> getOlympiadGames()
 	{
 		return (_olympiadInstances == null) ? null : _olympiadInstances;
 	}
 	
+	/**
+	 * Selects a random group of players based on a provided class list.<br>
+	 * This method picks a random index from the {@code classList}.<br>
+	 * It then retrieves the corresponding {@code List} of {@code Player} objects from the map.
+	 * @param list A map where keys are class IDs and values are lists of players in that class.
+	 * @param classList A list of class IDs to choose from randomly.
+	 * @return A {@code List} of {@code Player} objects, or {@code null} if inputs are invalid.
+	 */
 	protected List<Player> getRandomClassList(Map<Integer, List<Player>> list, List<Integer> classList)
 	{
 		if ((list == null) || (classList == null) || list.isEmpty() || classList.isEmpty())
@@ -392,6 +458,13 @@ class OlympiadManager implements Runnable
 		return list.get(classList.get(Rnd.get(classList.size())));
 	}
 	
+	/**
+	 * Selects two random players from the provided list to be the next opponents.<br>
+	 * This method removes the selected players from the input list.<br>
+	 * It returns an empty list if there are fewer than two players available.
+	 * @param list The list of players to choose from.
+	 * @return A list containing the two selected {@code Player} objects.
+	 */
 	protected List<Player> nextOpponents(List<Player> list)
 	{
 		final List<Player> opponents = new ArrayList<>();
@@ -400,7 +473,8 @@ class OlympiadManager implements Runnable
 			return opponents;
 		}
 		
-		final int loopCount = (list.size() / 2);
+		final int listSize = list.size();
+		final int loopCount = (listSize / 2);
 		int first;
 		int second;
 		if (loopCount < 1)
@@ -408,17 +482,24 @@ class OlympiadManager implements Runnable
 			return opponents;
 		}
 		
-		first = Rnd.get(list.size());
+		first = Rnd.get(listSize);
 		opponents.add(list.get(first));
 		list.remove(first);
 		
-		second = Rnd.get(list.size());
+		second = Rnd.get(listSize);
 		opponents.add(list.get(second));
 		list.remove(second);
 		
 		return opponents;
 	}
 	
+	/**
+	 * Checks if there are enough players to form the next set of opponents.<br>
+	 * This method verifies that the provided {@code List} is not {@code null}.<br>
+	 * It also ensures the list contains at least two players.
+	 * @param list The list of {@code Player} objects to check.
+	 * @return {@code true} if a next set of opponents can be formed, otherwise {@code false}.
+	 */
 	protected boolean existNextOpponents(List<Player> list)
 	{
 		if (list == null)
@@ -440,6 +521,12 @@ class OlympiadManager implements Runnable
 		return true;
 	}
 	
+	/**
+	 * Retrieves all active olympiad titles.<br>
+	 * This method filters for games that have already started.<br>
+	 * It maps each stadium ID to its corresponding title.
+	 * @return A {@code Map<Integer, String>} containing the stadium IDs and their titles.
+	 */
 	protected Map<Integer, String> getAllTitles()
 	{
 		final Map<Integer, String> titles = new HashMap<>();

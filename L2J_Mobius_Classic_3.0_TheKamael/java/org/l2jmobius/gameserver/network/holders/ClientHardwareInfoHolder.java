@@ -24,6 +24,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.variables.AccountVariables;
 
 /**
+ * Holds the client OS, CPU and graphics hardware specifications reported on login.
  * @author Mobius
  */
 public class ClientHardwareInfoHolder
@@ -48,6 +49,28 @@ public class ClientHardwareInfoHolder
 	private final String _vgaName;
 	private final String _vgaDriverVersion;
 	
+	/**
+	 * Constructs a holder capturing the client OS, CPU and graphics card hardware specifications.
+	 * @param macAddress MAC address of the network interface
+	 * @param windowsPlatformId Windows platform identifier
+	 * @param windowsMajorVersion Windows major version number
+	 * @param windowsMinorVersion Windows minor version number
+	 * @param windowsBuildNumber Windows build number
+	 * @param directxVersion installed DirectX version
+	 * @param directxRevision DirectX revision number
+	 * @param cpuName processor model name
+	 * @param cpuSpeed CPU clock speed
+	 * @param cpuCoreCount total number of CPU cores
+	 * @param vgaCount number of graphics cards detected
+	 * @param vgaPcxSpeed PCX speed of the video card
+	 * @param physMemorySlot1 capacity of the first physical memory slot
+	 * @param physMemorySlot2 capacity of the second physical memory slot
+	 * @param physMemorySlot3 capacity of the third physical memory slot
+	 * @param videoMemory amount of video memory
+	 * @param vgaVersion VGA hardware version
+	 * @param vgaName graphics card name
+	 * @param vgaDriverVersion VGA driver version
+	 */
 	public ClientHardwareInfoHolder(String macAddress, int windowsPlatformId, int windowsMajorVersion, int windowsMinorVersion, int windowsBuildNumber, int directxVersion, int directxRevision, String cpuName, int cpuSpeed, int cpuCoreCount, int vgaCount, int vgaPcxSpeed, int physMemorySlot1, int physMemorySlot2, int physMemorySlot3, int videoMemory, int vgaVersion, String vgaName, String vgaDriverVersion)
 	{
 		_macAddress = macAddress;
@@ -71,6 +94,10 @@ public class ClientHardwareInfoHolder
 		_vgaDriverVersion = vgaDriverVersion;
 	}
 	
+	/**
+	 * Constructs a holder by parsing a delimited raw hardware string.
+	 * @param info raw hardware information string to parse
+	 */
 	public ClientHardwareInfoHolder(String info)
 	{
 		final String[] split = info.split(AccountVariables.HWIDSLIT_VAR);
@@ -96,8 +123,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * Save hardware info to account variables for later use.
-	 * @param player The Player related with this hardware info.
+	 * Builds a delimited hardware id string from all fields and saves it to the player account variable.
+	 * @param player player whose account variables are updated
 	 */
 	public void store(Player player)
 	{
@@ -143,7 +170,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the macAddress
+	 * Returns the client network interface MAC address.
+	 * @return the MAC address
 	 */
 	public String getMacAddress()
 	{
@@ -151,7 +179,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the windowsPlatformId
+	 * Returns the Windows platform identifier.
+	 * @return the Windows platform id
 	 */
 	public int getWindowsPlatformId()
 	{
@@ -159,7 +188,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the windowsMajorVersion
+	 * Returns the Windows major version number.
+	 * @return the Windows major version
 	 */
 	public int getWindowsMajorVersion()
 	{
@@ -167,7 +197,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the windowsMinorVersion
+	 * Returns the Windows minor version number.
+	 * @return the Windows minor version
 	 */
 	public int getWindowsMinorVersion()
 	{
@@ -175,7 +206,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the windowsBuildNumber
+	 * Returns the Windows build number.
+	 * @return the Windows build number
 	 */
 	public int getWindowsBuildNumber()
 	{
@@ -183,7 +215,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the directxVersion
+	 * Returns the installed DirectX version.
+	 * @return the DirectX version
 	 */
 	public int getDirectxVersion()
 	{
@@ -191,7 +224,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the directxRevision
+	 * Returns the DirectX revision number.
+	 * @return the DirectX revision
 	 */
 	public int getDirectxRevision()
 	{
@@ -199,7 +233,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the cpuName
+	 * Returns the processor model name.
+	 * @return the CPU name
 	 */
 	public String getCpuName()
 	{
@@ -207,7 +242,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the cpuSpeed
+	 * Returns the CPU clock speed.
+	 * @return the CPU speed
 	 */
 	public int getCpuSpeed()
 	{
@@ -215,7 +251,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the cpuCoreCount
+	 * Returns the total number of CPU cores.
+	 * @return the CPU core count
 	 */
 	public int getCpuCoreCount()
 	{
@@ -223,7 +260,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the vgaCount
+	 * Returns the number of VGA cards detected.
+	 * @return the VGA card count
 	 */
 	public int getVgaCount()
 	{
@@ -231,7 +269,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the vgaPcxSpeed
+	 * Returns the VGA PCX speed.
+	 * @return the VGA PCX speed
 	 */
 	public int getVgaPcxSpeed()
 	{
@@ -239,7 +278,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the physMemorySlot1
+	 * Returns the capacity of the first physical memory slot.
+	 * @return the first physical memory slot value
 	 */
 	public int getPhysMemorySlot1()
 	{
@@ -247,7 +287,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the physMemorySlot2
+	 * Returns the capacity of the second physical memory slot.
+	 * @return the second physical memory slot value
 	 */
 	public int getPhysMemorySlot2()
 	{
@@ -255,7 +296,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the physMemorySlot3
+	 * Returns the capacity of the third physical memory slot.
+	 * @return the third physical memory slot value
 	 */
 	public int getPhysMemorySlot3()
 	{
@@ -263,7 +305,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the videoMemory
+	 * Returns the amount of video memory.
+	 * @return the video memory
 	 */
 	public int getVideoMemory()
 	{
@@ -271,7 +314,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the vgaVersion
+	 * Returns the VGA hardware version.
+	 * @return the VGA version
 	 */
 	public int getVgaVersion()
 	{
@@ -279,7 +323,8 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the vgaName
+	 * Returns the graphics card name.
+	 * @return the VGA name
 	 */
 	public String getVgaName()
 	{
@@ -287,13 +332,19 @@ public class ClientHardwareInfoHolder
 	}
 	
 	/**
-	 * @return the vgaDriverVersion
+	 * Returns the VGA driver version.
+	 * @return the VGA driver version
 	 */
 	public String getVgaDriverVersion()
 	{
 		return _vgaDriverVersion;
 	}
 	
+	/**
+	 * Compares this holder to another by MAC address equality after a type check.
+	 * @param obj object to compare against
+	 * @return {@code true} if both are holders with equal MAC addresses, {@code false} otherwise
+	 */
 	@Override
 	public boolean equals(Object obj)
 	{

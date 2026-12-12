@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00215_TrialOfThePilgrim;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Trial Of The Pilgrim (215)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00215_TrialOfThePilgrim extends Quest
 {
@@ -126,7 +130,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 			{
 				if (qs.isMemoState(15) && hasQuestItems(player, BOOK_OF_DARKNESS))
 				{
-					takeItems(player, BOOK_OF_DARKNESS, 1);
+					takeItems(player, BOOK_OF_DARKNESS, -1);
 					qs.setMemoState(16);
 					qs.setCond(16, true);
 					htmltext = event;
@@ -148,7 +152,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 				if (qs.isMemoState(4) && hasQuestItems(player, ESSENSE_OF_FLAME))
 				{
 					giveItems(player, SPIRIT_OF_FLAME, 1);
-					takeItems(player, ESSENSE_OF_FLAME, 1);
+					takeItems(player, ESSENSE_OF_FLAME, -1);
 					qs.setMemoState(5);
 					qs.setCond(5, true);
 					htmltext = event;
@@ -186,7 +190,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 				if (qs.isMemoState(14) && hasQuestItems(player, DEBRIS_OF_WILLOW))
 				{
 					giveItems(player, BOOK_OF_DARKNESS, 1);
-					takeItems(player, DEBRIS_OF_WILLOW, 1);
+					takeItems(player, DEBRIS_OF_WILLOW, -1);
 					qs.setMemoState(15);
 					qs.setCond(15, true);
 					htmltext = event;
@@ -280,7 +284,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						{
 							giveAdena(player, 229298, true);
 							giveItems(player, MARK_OF_PILGRIM, 1);
-							addExpAndSp(player, 1258250, 81606);
+							addExpAndSp(player, 629125, 40803);
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
 							htmltext = "30648-10.html";
@@ -303,8 +307,8 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					}
 					else if (memoState == 11)
 					{
-						takeItems(player, PICTURE_OF_NAHIR, 1);
-						takeItems(player, HAIR_OF_NAHIR, 1);
+						takeItems(player, PICTURE_OF_NAHIR, -1);
+						takeItems(player, HAIR_OF_NAHIR, -1);
 						giveItems(player, STATUE_OF_EINHASAD, 1);
 						qs.setMemoState(12);
 						qs.setCond(12, true);
@@ -381,7 +385,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					{
 						if (hasQuestItems(player, SPIRIT_OF_FLAME))
 						{
-							takeItems(player, SPIRIT_OF_FLAME, 1);
+							takeItems(player, SPIRIT_OF_FLAME, -1);
 							giveItems(player, TAG_OF_RUMOR, 1);
 							qs.setMemoState(6);
 							qs.setCond(7, true);
@@ -400,7 +404,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					{
 						if (hasQuestItems(player, VOUCHER_OF_TRIAL))
 						{
-							takeItems(player, VOUCHER_OF_TRIAL, 1);
+							takeItems(player, VOUCHER_OF_TRIAL, -1);
 							qs.setMemoState(2);
 							qs.setCond(2, true);
 							htmltext = "30571-01.html";
@@ -430,13 +434,13 @@ public class Q00215_TrialOfThePilgrim extends Quest
 							giveItems(player, BOOK_OF_SAGE, 1);
 						}
 						
-						takeItems(player, GREY_BADGE, 1);
-						takeItems(player, SPIRIT_OF_FLAME, 1);
-						takeItems(player, STATUE_OF_EINHASAD, 1);
+						takeItems(player, GREY_BADGE, -1);
+						takeItems(player, SPIRIT_OF_FLAME, -1);
+						takeItems(player, STATUE_OF_EINHASAD, -1);
 						if (hasQuestItems(player, BOOK_OF_DARKNESS))
 						{
 							addExpAndSp(player, 5000, 500);
-							takeItems(player, BOOK_OF_DARKNESS, 1);
+							takeItems(player, BOOK_OF_DARKNESS, -1);
 						}
 						
 						htmltext = "30612-01.html";
@@ -481,7 +485,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 					else if (hasQuestItems(player, GREY_BADGE, BOOK_OF_GERALD))
 					{
 						giveAdena(player, 100000, true);
-						takeItems(player, BOOK_OF_GERALD, 1);
+						takeItems(player, BOOK_OF_GERALD, -1);
 						htmltext = "30650-04.html";
 					}
 					break;
@@ -493,7 +497,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						if (hasQuestItems(player, TAG_OF_RUMOR))
 						{
 							giveItems(player, GREY_BADGE, 1);
-							takeItems(player, TAG_OF_RUMOR, 1);
+							takeItems(player, TAG_OF_RUMOR, -1);
 							qs.setMemoState(8);
 							htmltext = "30651-01.html";
 						}
@@ -503,7 +507,7 @@ public class Q00215_TrialOfThePilgrim extends Quest
 						if (hasQuestItems(player, TAG_OF_RUMOR))
 						{
 							giveItems(player, GREY_BADGE, 1);
-							takeItems(player, TAG_OF_RUMOR, 1);
+							takeItems(player, TAG_OF_RUMOR, -1);
 							qs.setMemoState(8);
 							htmltext = "30651-02.html";
 						}

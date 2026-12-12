@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles the packet sent when a player chooses to quit while in snoop mode.<br>
+ * This class ensures that the {@code Player} is properly disconnected from the server.
  * @author -Wooden-
  */
 public class SnoopQuit extends ClientPacket

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10410_EmbryoInTheSwampOfScreams;
 
@@ -22,7 +26,6 @@ import java.util.Set;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -35,33 +38,48 @@ import quests.Q10409_ASuspiciousVagabondInTheSwamp.Q10409_ASuspiciousVagabondInT
 
 /**
  * Embryo in the Swamp of Screams (10410)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10410_EmbryoInTheSwampOfScreams extends Quest
 {
 	// NPCs
 	private static final int DOKARA = 33847;
 	private static final int EMBRYO = 27508;
+	private static final int SPLINTER_STAKATO = 21508;
+	private static final int SPLINTER_STAKATO_WORKER = 21509;
+	private static final int SPLINTER_STAKATO_SOLDIER = 21510;
+	private static final int SPLINTER_STAKATO_DRONE = 21511;
+	private static final int NEEDLE_STAKATO = 21513;
+	private static final int NEEDLE_STAKATO_WORKER = 21514;
+	private static final int NEEDLE_STAKATO_SOLDIER = 21515;
+	private static final int NEEDLE_STAKATO_DRONE = 21516;
+	private static final int NEEDLE_STAKATO_DRONE_II = 21517;
+	private static final int FRENZIED_STAKATO_SOLDIER = 21518;
 	private static final int[] MONSTERS =
 	{
-		21508, // Splinter Stakato
-		21509, // Splinter Stakato Worker
-		21510, // Splinter Stakato Soldier
-		21511, // Splinter Stakato Drone
-		21513, // Needle Stakato
-		21514, // Needle Stakato Worker
-		21515, // Needle Stakato Soldier
-		21516, // Needle Stakato Drone
-		21517, // Needle Stakato Drone
-		21518, // Frenzied Stakato Soldier
+		SPLINTER_STAKATO,
+		SPLINTER_STAKATO_WORKER,
+		SPLINTER_STAKATO_SOLDIER,
+		SPLINTER_STAKATO_DRONE,
+		NEEDLE_STAKATO,
+		NEEDLE_STAKATO_WORKER,
+		NEEDLE_STAKATO_SOLDIER,
+		NEEDLE_STAKATO_DRONE,
+		NEEDLE_STAKATO_DRONE_II,
+		FRENZIED_STAKATO_SOLDIER,
 	};
 	
 	// Items
-	private static final int EAA = 730; // Scroll: Enchant Armor (A-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 65;
 	private static final int MAX_LEVEL = 70;
+	
+	// Rewards
+	private static final int EXP_REWARD = 16968420;
+	private static final int SP_REWARD = 4072;
+	private static final int GUILD_COINS_REWARD = 63;
 	
 	public Q10410_EmbryoInTheSwampOfScreams()
 	{
@@ -70,9 +88,8 @@ public class Q10410_EmbryoInTheSwampOfScreams extends Quest
 		addTalkId(DOKARA);
 		addKillId(MONSTERS);
 		addKillId(EMBRYO);
-		addCondNotRace(Race.ERTHEIA, "33847-09.html");
-		addCondInCategory(CategoryType.FIGHTER_GROUP, "33847-08.htm");
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33847-08.htm");
+		addCondInCategory(CategoryType.FIGHTER_GROUP, "33847-08.htm");
 		addCondCompletedQuest(Q10409_ASuspiciousVagabondInTheSwamp.class.getSimpleName(), "33847-08.htm");
 	}
 	
@@ -96,6 +113,11 @@ public class Q10410_EmbryoInTheSwampOfScreams extends Quest
 			}
 			case "33847-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -105,13 +127,8 @@ public class Q10410_EmbryoInTheSwampOfScreams extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAA, 5);
-					giveStoryQuestReward(player, 63);
-					if (player.getLevel() >= MIN_LEVEL)
-					{
-						addExpAndSp(player, 16_968_420, 4072);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -156,8 +173,8 @@ public class Q10410_EmbryoInTheSwampOfScreams extends Quest
 		{
 			if (npc.getId() == EMBRYO)
 			{
-				int count = qs.getInt("KillCount");
-				qs.set("KillCount", ++count);
+				final int count = qs.getInt("KillCount");
+				
 				if (count >= 50)
 				{
 					qs.setCond(2, true);
@@ -165,6 +182,7 @@ public class Q10410_EmbryoInTheSwampOfScreams extends Quest
 				else
 				{
 					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					qs.set("KillCount", count + 1);
 				}
 			}
 			else

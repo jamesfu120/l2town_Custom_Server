@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles a request from the client to perform a teleport action.<br>
+ * This packet processes various teleport types such as private stores or castle teleports.
  * @author NviX, Mobius
  */
 public class ExRequestTeleport extends ClientPacket
@@ -71,7 +73,7 @@ public class ExRequestTeleport extends ClientPacket
 		}
 		
 		// Players should not be able to teleport if in a special location.
-		if ((player.getMovieHolder() != null) || player.isFishing() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.inObserverMode() || player.isInTraingCamp() || (player.getPrivateStoreType() != PrivateStoreType.NONE) || player.hasRequest(SayuneRequest.class))
+		if ((player.getMovieHolder() != null) || player.isFishing() || player.isInInstance() || player.isOnEvent() || player.isInOlympiadMode() || player.getObserverMode().isActive() || player.isInTraingCamp() || (player.getPrivateStoreType() != PrivateStoreType.NONE) || player.hasRequest(SayuneRequest.class))
 		{
 			player.sendMessage("You cannot teleport right now.");
 			return;

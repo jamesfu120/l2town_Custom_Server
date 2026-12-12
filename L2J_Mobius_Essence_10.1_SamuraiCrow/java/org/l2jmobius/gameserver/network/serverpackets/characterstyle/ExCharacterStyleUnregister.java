@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to unregister an extended character style from the client.<br>
+ * It informs the {@code GameClient} that a specific style is no longer available.
  * @author Galagard
  */
 public class ExCharacterStyleUnregister extends ServerPacket
@@ -35,6 +37,11 @@ public class ExCharacterStyleUnregister extends ServerPacket
 	
 	private final int _result;
 	
+	/**
+	 * This method creates a new {@code ExCharacterStyleUnregister} packet.<br>
+	 * It sets the internal result value based on the provided input.
+	 * @param result The integer code representing the outcome of the operation.
+	 */
 	public ExCharacterStyleUnregister(int result)
 	{
 		_result = result;

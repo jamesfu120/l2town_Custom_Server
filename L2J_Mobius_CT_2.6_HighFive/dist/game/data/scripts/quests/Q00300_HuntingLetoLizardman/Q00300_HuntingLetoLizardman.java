@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00300_HuntingLetoLizardman;
 
@@ -26,11 +30,10 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Hunting Leto Lizardman (300)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00300_HuntingLetoLizardman extends Quest
 {
@@ -76,107 +79,92 @@ public class Q00300_HuntingLetoLizardman extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (event.equals("30126-03.htm"))
 		{
-			case "30126-03.htm":
+			if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 			{
-				if (qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
+				return null;
 			}
-			case "30126-06.html":
-			{
-				if (getQuestItemsCount(player, BRACELET_OF_LIZARDMAN) >= REQUIRED_BRACELET_COUNT)
-				{
-					takeItems(player, BRACELET_OF_LIZARDMAN, -1);
-					final int rand = getRandom(1000);
-					if (rand < 500)
-					{
-						giveItems(player, REWARD_ADENA);
-					}
-					else if (rand < 750)
-					{
-						giveItems(player, REWARD_ANIMAL_SKIN);
-					}
-					else if (rand < 1000)
-					{
-						giveItems(player, REWARD_ANIMAL_BONE);
-					}
-					
-					qs.exitQuest(true, true);
-					htmltext = event;
-				}
-				else
-				{
-					htmltext = "30126-07.html";
-				}
-				break;
-			}
+			
+			qs.startQuest();
+			return event;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember != null)
+		if (!event.equals("30126-06.html") || !qs.isStarted())
 		{
-			final QuestState qs = getQuestState(partyMember, false);
-			if (qs.isCond(1) && (getRandom(1000) < MOBS_SAC.get(npc.getId())))
-			{
-				giveItems(player, BRACELET_OF_LIZARDMAN, 1);
-				if (getQuestItemsCount(player, BRACELET_OF_LIZARDMAN) == REQUIRED_BRACELET_COUNT)
-				{
-					qs.setCond(2, true);
-				}
-				else
-				{
-					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
+			return null;
 		}
+		
+		if (getQuestItemsCount(player, BRACELET_OF_LIZARDMAN) < REQUIRED_BRACELET_COUNT)
+		{
+			return "30126-07.html";
+		}
+		
+		takeItems(player, BRACELET_OF_LIZARDMAN, -1);
+		final int rand = getRandom(1000);
+		if (rand < 500)
+		{
+			giveItems(player, REWARD_ADENA);
+		}
+		else if (rand < 750)
+		{
+			giveItems(player, REWARD_ANIMAL_SKIN);
+		}
+		else
+		{
+			giveItems(player, REWARD_ANIMAL_BONE);
+		}
+		
+		qs.exitQuest(true, true);
+		return event;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30126-01.htm" : "30126-02.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "30126-04.html";
-						break;
-					}
-					case 2:
-					{
-						if (getQuestItemsCount(player, BRACELET_OF_LIZARDMAN) >= REQUIRED_BRACELET_COUNT)
-						{
-							htmltext = "30126-05.html";
-						}
-						break;
-					}
-				}
-				break;
-			}
+			return (player.getLevel() >= MIN_LEVEL) ? "30126-01.htm" : "30126-02.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (qs.isCond(1))
+		{
+			return "30126-04.html";
+		}
+		
+		if (qs.isCond(2) && (getQuestItemsCount(player, BRACELET_OF_LIZARDMAN) >= REQUIRED_BRACELET_COUNT))
+		{
+			return "30126-05.html";
+		}
+		
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Retail registers the killer twice at the top of MY_DYING plus once in the party loop, then picks one within 1500.
+		final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
+		if ((qs == null) || (getRandom(1000) >= MOBS_SAC.get(npc.getId()).intValue()))
+		{
+			return;
+		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, BRACELET_OF_LIZARDMAN, 1);
+		if (getQuestItemsCount(member, BRACELET_OF_LIZARDMAN) >= REQUIRED_BRACELET_COUNT)
+		{
+			qs.setCond(2, true);
+		}
+		else
+		{
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

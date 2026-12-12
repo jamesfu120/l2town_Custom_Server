@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowQuestInfo;
 
 /**
- * Adventurers Guidsman AI.
+ * This class defines the artificial intelligence for the {@code AdventureGuildsman} NPC.<br>
+ * It handles the behavior and logic for this specific entity within the game world.
  * @author St3eT
  */
 public class AdventureGuildsman extends Script
@@ -53,6 +54,11 @@ public class AdventureGuildsman extends Script
 	// @formatter:on
 	// Skills
 	
+	/**
+	 * Private constructor for the {@code AdventureGuildsman} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs.<br>
+	 * It registers the required data into the script system.
+	 */
 	private AdventureGuildsman()
 	{
 		addStartNpc(ADVENTURERS_GUILDSMAN);
@@ -60,6 +66,14 @@ public class AdventureGuildsman extends Script
 		addFirstTalkId(ADVENTURERS_GUILDSMAN);
 	}
 	
+	/**
+	 * Handles specific events for the {@code AdventureGuildsman} script.<br>
+	 * It returns HTML content based on the event name or sends a quest info packet.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -87,18 +101,31 @@ public class AdventureGuildsman extends Script
 			case "questList":
 			{
 				player.sendPacket(ExShowQuestInfo.STATIC_PACKET);
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an NPC.<br>
+	 * It determines which dialogue file to display based on the NPC ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code AdventureGuildsman} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new AdventureGuildsman();

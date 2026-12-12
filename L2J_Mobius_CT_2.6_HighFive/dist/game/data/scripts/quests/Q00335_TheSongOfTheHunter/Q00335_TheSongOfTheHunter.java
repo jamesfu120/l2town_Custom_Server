@@ -1,22 +1,25 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00335_TheSongOfTheHunter;
 
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -31,9 +34,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * The Song of the Hunter (335)
- * @author Zoey76
- * @since 2.6.0.0
+ * Adapted from FirstTeam Interlude
+ * @author Zoey76, Mobius
  */
 public class Q00335_TheSongOfTheHunter extends Quest
 {
@@ -245,8 +247,9 @@ public class Q00335_TheSongOfTheHunter extends Quest
 	private static final int SWORD_OF_CADMUS = 3810;
 	
 	// Rewards
-	// @formatter:off
-	private static final int[][] REWARDS = {
+	private static final int[][] REWARDS =
+	{
+		// @formatter:off
 		{ FIRST_CIRCLE_REQUEST_1C, CHARM_OF_KADESH, 40, 2090 },
 		{ FIRST_CIRCLE_REQUEST_3C, ENCHANTED_GOLEM_SHARD, 50, 9480 },
 		{ FIRST_CIRCLE_REQUEST_4C, GIANT_MONSTER_EYE_MEAT, 30, 9110 },
@@ -288,16 +291,18 @@ public class Q00335_TheSongOfTheHunter extends Quest
 		{ SECOND_CIRCLE_REQUEST_1A, SKULL_OF_EXECUTED, 20, 39100 },
 		{ SECOND_CIRCLE_REQUEST_2A, BUST_OF_TRAVIS, 1, 39550 },
 		{ SECOND_CIRCLE_REQUEST_3A, SWORD_OF_CADMUS, 10, 41200 }
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Monsters drop
-	// @formatter:off
-	private static final int[][] DROPLIST = {
+	private static final int[][] DROPLIST =
+	{
+		// @formatter:off
 		{ BREKA_ORC_SHAMAN, FIRST_CIRCLE_REQUEST_3B, COILED_SERPENT_TOTEM, 1, 50, 93 },
 		{ BREKA_ORC_WARRIOR, FIRST_CIRCLE_REQUEST_3B, COILED_SERPENT_TOTEM, 1, 50, 100 },
 		{ GUARDIAN_BASILISK, TEST_INSTRUCTIONS_1, GUARDIAN_BASILISK_SCALE, 1, 40, 90 },
-		{ GUARDIAN_BASILISK, FIRST_CIRCLE_REQUEST_6C, GUARDIAN_BASILISK_TALON, (getRandom(100) < 60) ? 2 : 1, 100, 100 },
+		// Amount 0 marks a per-kill roll; retail gives 2 talons at Rand(100) < 60, otherwise 1.
+		{ GUARDIAN_BASILISK, FIRST_CIRCLE_REQUEST_6C, GUARDIAN_BASILISK_TALON, 0, 100, 100 },
 		{ FETTERED_SOUL, FIRST_CIRCLE_REQUEST_7C, REVENANTS_CHAINS, 1, 50, 100 },
 		{ WINDSUS, FIRST_CIRCLE_REQUEST_8C, WINDSUS_TUSK, 1, 30, 63 },
 		{ GRANDIS, FIRST_CIRCLE_REQUEST_9C, GRANDISS_SKULL, 2, 100, 100 },
@@ -372,52 +377,52 @@ public class Q00335_TheSongOfTheHunter extends Quest
 		{ HATAR_CHIEFTAIN_KUBEL, SECOND_CIRCLE_REQUEST_2A, BUST_OF_TRAVIS, 1, 1, 100 },
 		{ VANOR_ELDER_KERUNOS, SECOND_CIRCLE_REQUEST_6B, KERUNOSS_GOLD_MANE, 1, 1, 100 },
 		{ KARUL_CHIEF_OROOTO, FIRST_CIRCLE_REQUEST_3A, BOOK_OF_SHUNAIMAN, 1, 1, 100 }
+		// @formatter:on
 	};
-	// @formatter:on
 	
 	// Links
 	private static final Map<Integer, String> LINKS = new HashMap<>();
 	static
 	{
-		LINKS.put(33520, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10a.html\">C: 40 Totems of Kadesh</a><br>");
-		LINKS.put(33521, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10b.html\">C: 50 Jade Necklaces of Timak</a><br>");
-		LINKS.put(33522, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10c.html\">C: 50 Enchanted Golem Shards</a><br>");
-		LINKS.put(33523, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10d.html\">C: 30 Pieces Monster Eye Meat</a><br>");
-		LINKS.put(33524, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10e.html\">C: 40 Eggs of Dire Wyrm</a><br>");
-		LINKS.put(33525, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10f.html\">C: 100 Claws of Guardian Basilisk</a><br>");
-		LINKS.put(33526, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10g.html\">C: 50 Revenant Chains </a><br>");
-		LINKS.put(33527, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10h.html\">C: 30 Windsus Tusks</a><br>");
-		LINKS.put(33528, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10i.html\">C: 100 Skulls of Grandis</a><br>");
-		LINKS.put(33529, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10j.html\">C: 50 Taik Obsidian Amulets</a><br>");
-		LINKS.put(33530, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10k.html\">C: 30 Heads of Karul Bugbear</a><br>");
-		LINKS.put(33531, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-10l.html\">C: 40 Ivory Charms of Tamlin</a><br>");
-		LINKS.put(33532, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-11a.html\">B: Situation Preparation - Leto Chief</a><br>");
-		LINKS.put(33533, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-11b.html\">B: 50 Enchanted Gargoyle Horns</a><br>");
-		LINKS.put(33534, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-11c.html\">B: 50 Coiled Serpent Totems</a><br>");
-		LINKS.put(33535, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-11d.html\">B: Situation Preparation - Sorcerer Catch of Leto</a><br>");
-		LINKS.put(33536, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-11e.html\">B: Situation Preparation - Timak Raider Kaikee</a><br>");
-		LINKS.put(33537, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-11f.html\">B: 30 Kronbe Venom Sacs</a><br>");
-		LINKS.put(33538, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-12a.html\">A: 30 Charms of Eva</a><br>");
-		LINKS.put(33539, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-12b.html\">A: Titan's Tablet</a><br>");
-		LINKS.put(33540, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-12c.html\">A: Book of Shunaiman</a><br>");
-		LINKS.put(33541, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13a.html\">C: 40 Rotted Tree Spores</a><br>");
-		LINKS.put(33542, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13b.html\">C: 40 Trisalim Venom Sacs</a><br>");
-		LINKS.put(33543, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13c.html\">C: 50 Totems of Taik Orc</a><br>");
-		LINKS.put(33544, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13d.html\">C: 40 Harit Barbed Necklaces</a><br>");
-		LINKS.put(33545, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13e.html\">C: 20 Coins of Ancient Empire</a><br>");
-		LINKS.put(33546, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13f.html\">C: 30 Skins of Farkran</a><br>");
-		LINKS.put(33547, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13g.html\">C: 40 Tempest Shards</a><br>");
-		LINKS.put(33548, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13k.html\">C: 30 Vanor Silenos Manes</a><br>");
-		LINKS.put(33549, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13i.html\">C: 40 Manes of Pan Ruem</a><br>");
-		LINKS.put(33550, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13j.html\">C: hamadryad shards</a><br>");
-		LINKS.put(33551, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13k.html\">C: 30 Manes of Vanor Silenos</a><br>");
-		LINKS.put(33552, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-13l.html\">C: 30 Totems of Talk Bugbears</a><br>");
-		LINKS.put(33553, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-14a.html\">B: Situation Preparation - Overlord Okun of Timak</a><br>");
-		LINKS.put(33554, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-14b.html\">B: Situation Preparation - Overlord Kakran of Taik</a><br>");
-		LINKS.put(33555, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-14c.html\">B: 40 Narcissus Soulstones</a><br>");
-		LINKS.put(33556, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-14d.html\">B: 20 Eyes of Deprived</a><br>");
-		LINKS.put(33557, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-14e.html\">B: 20 Unicorn Horns</a><br>");
-		LINKS.put(33558, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter 30745-14f.html\">B: Kerunos's Gold Mane</a><br>");
+		LINKS.put(33520, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10a.html\">C: 40 Totems of Kadesh</a><br>");
+		LINKS.put(33521, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10b.html\">C: 50 Jade Necklaces of Timak</a><br>");
+		LINKS.put(33522, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10c.html\">C: 50 Enchanted Golem Shards</a><br>");
+		LINKS.put(33523, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10d.html\">C: 30 Pieces Monster Eye Meat</a><br>");
+		LINKS.put(33524, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10e.html\">C: 40 Eggs of Dire Wyrm</a><br>");
+		LINKS.put(33525, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10f.html\">C: 100 Claws of Guardian Basilisk</a><br>");
+		LINKS.put(33526, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10g.html\">C: 50 Revenant Chains </a><br>");
+		LINKS.put(33527, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10h.html\">C: 30 Windsus Tusks</a><br>");
+		LINKS.put(33528, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10i.html\">C: 100 Skulls of Grandis</a><br>");
+		LINKS.put(33529, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10j.html\">C: 50 Taik Obsidian Amulets</a><br>");
+		LINKS.put(33530, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10k.html\">C: 30 Heads of Karul Bugbear</a><br>");
+		LINKS.put(33531, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_10l.html\">C: 40 Ivory Charms of Tamlin</a><br>");
+		LINKS.put(33532, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_11a.html\">B: Situation Preparation - Leto Chief</a><br>");
+		LINKS.put(33533, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_11b.html\">B: 50 Enchanted Gargoyle Horns</a><br>");
+		LINKS.put(33534, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_11c.html\">B: 50 Coiled Serpent Totems</a><br>");
+		LINKS.put(33535, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_11d.html\">B: Situation Preparation - Sorcerer Catch of Leto</a><br>");
+		LINKS.put(33536, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_11e.html\">B: Situation Preparation - Timak Raider Kaikee</a><br>");
+		LINKS.put(33537, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_11f.html\">B: 30 Kronbe Venom Sacs</a><br>");
+		LINKS.put(33538, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_12a.html\">A: 30 Charms of Eva</a><br>");
+		LINKS.put(33539, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_12b.html\">A: Titan's Tablet</a><br>");
+		LINKS.put(33540, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_12c.html\">A: Book of Shunaiman</a><br>");
+		LINKS.put(33541, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13a.html\">C: 40 Rotted Tree Spores</a><br>");
+		LINKS.put(33542, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13b.html\">C: 40 Trisalim Venom Sacs</a><br>");
+		LINKS.put(33543, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13c.html\">C: 50 Totems of Taik Orc</a><br>");
+		LINKS.put(33544, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13d.html\">C: 40 Harit Barbed Necklaces</a><br>");
+		LINKS.put(33545, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13e.html\">C: 20 Coins of Ancient Empire</a><br>");
+		LINKS.put(33546, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13f.html\">C: 30 Skins of Farkran</a><br>");
+		LINKS.put(33547, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13g.html\">C: 40 Tempest Shards</a><br>");
+		LINKS.put(33548, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13k.html\">C: 30 Vanor Silenos Manes</a><br>");
+		LINKS.put(33549, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13i.html\">C: 40 Manes of Pan Ruem</a><br>");
+		LINKS.put(33550, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13j.html\">C: hamadryad shards</a><br>");
+		LINKS.put(33551, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13k.html\">C: 30 Manes of Vanor Silenos</a><br>");
+		LINKS.put(33552, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_13l.html\">C: 30 Totems of Talk Bugbears</a><br>");
+		LINKS.put(33553, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_14a.html\">B: Situation Preparation - Overlord Okun of Timak</a><br>");
+		LINKS.put(33554, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_14b.html\">B: Situation Preparation - Overlord Kakran of Taik</a><br>");
+		LINKS.put(33555, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_14c.html\">B: 40 Narcissus Soulstones</a><br>");
+		LINKS.put(33556, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_14d.html\">B: 20 Eyes of Deprived</a><br>");
+		LINKS.put(33557, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_14e.html\">B: 20 Unicorn Horns</a><br>");
+		LINKS.put(33558, "<a action=\"bypass -h Script Q00335_TheSongOfTheHunter tor_q0335_14f.html\">B: Kerunos's Gold Mane</a><br>");
 	}
 	
 	public Q00335_TheSongOfTheHunter()
@@ -427,179 +432,6 @@ public class Q00335_TheSongOfTheHunter extends Quest
 		addTalkId(GREY, TOR, CYBELLIN);
 		addKillId(BREKA_ORC_SHAMAN, BREKA_ORC_WARRIOR, GUARDIAN_BASILISK, FETTERED_SOUL, WINDSUS, GRANDIS, GIANT_FUNGUS, GIANT_MONSTEREYE, DIRE_WYRM, ROTTING_TREE, TRISALIM_SPIDER, TRISALIM_TARANTULA, SPORE_ZOMBIE, MANASHEN_GARGOYLE, ENCHANTED_STONE_GOLEM, ENCHANTED_GARGOYLE, TARLK_BUGBEAR_WARRIOR, LETO_LIZARDMAN_ARCHER, LETO_LIZARDMAN_SOLDIER, LETO_LIZARDMAN_SHAMAN, LETO_LIZARDMAN_OVERLORD, TIMAK_ORC_WARRIOR, TIMAK_ORC_OVERLORD, FLINE, LIELE, VALLEY_TREANT, SATYR, UNICORN, FOREST_RUNNER, VALLEY_TREANT_ELDER, SATYR_ELDER, UNICORN_ELDER, KARUL_BUGBEAR, TAMLIN_ORC, TAMLIN_ORC_ARCHER, KRONBE_SPIDER, TAIK_ORC_ARCHER, TAIK_ORC_WARRIOR, TAIK_ORC_SHAMAN, TAIK_ORC_CAPTAIN, MIRROR, HARIT_LIZARDMAN_GRUNT, HARIT_LIZARDMAN_ARCHER, HARIT_LIZARDMAN_WARRIOR, GRAVE_WANDERER, ARCHER_OF_GREED, HATAR_RATMAN_THIEF, HATAR_RATMAN_BOSS, DEPRIVE, FARCRAN, TAIRIM, JUDGE_OF_MARSH, VANOR_SILENOS_GRUNT, VANOR_SILENOS_SCOUT, VANOR_SILENOS_WARRIOR, BREKA_OVERLORD_HAKA, BREKA_OVERLORD_JAKA, BREKA_OVERLORD_MARKA, WINDSUS_ALEPH, TARLK_RAIDER_ATHU, TARLK_RAIDER_LANKA, TARLK_RAIDER_TRISKA, TARLK_RAIDER_MOTURA, TARLK_RAIDER_KALATH, GREMLIN_FILCHER, LETO_SHAMAN_KETZ, LETO_CHIEF_NARAK, TIMAK_RAIDER_KAIKEE, TIMAK_OVERLORD_OKUN, GOK_MAGOK, TAIK_OVERLORD_KAKRAN, HATAR_CHIEFTAIN_KUBEL, VANOR_ELDER_KERUNOS, KARUL_CHIEF_OROOTO, VANOR_SILENOS_CHIEFTAIN);
 		registerQuestItems(CYBELLINS_DAGGER, FIRST_CIRCLE_HUNTER_LICENSE, SECOND_CIRCLE_HUNTER_LICENSE, LAUREL_LEAF_PIN, TEST_INSTRUCTIONS_1, TEST_INSTRUCTIONS_2, CYBELLINS_REQUEST, BLOOD_CRYSTAL_PURITY_1, BLOOD_CRYSTAL_PURITY_2, BLOOD_CRYSTAL_PURITY_3, BLOOD_CRYSTAL_PURITY_4, BLOOD_CRYSTAL_PURITY_5, BLOOD_CRYSTAL_PURITY_6, BLOOD_CRYSTAL_PURITY_7, BLOOD_CRYSTAL_PURITY_8, BLOOD_CRYSTAL_PURITY_9, BLOOD_CRYSTAL_PURITY_10, BROKEN_BLOOD_CRYSTAL, GUARDIAN_BASILISK_SCALE, KARUT_WEED, HAKAS_HEAD, JAKAS_HEAD, MARKAS_HEAD, WINDSUS_ALEPH_SKIN, INDIGO_SPIRIT_ORE, SPORESEA_SEED, TIMAK_ORC_TOTEM, TRISALIM_SILK, AMBROSIUS_FRUIT, BALEFIRE_CRYSTAL, IMPERIAL_ARROWHEAD, ATHUS_HEAD, LANKAS_HEAD, TRISKAS_HEAD, MOTURAS_HEAD, KALATHS_HEAD, FIRST_CIRCLE_REQUEST_1C, FIRST_CIRCLE_REQUEST_2C, FIRST_CIRCLE_REQUEST_3C, FIRST_CIRCLE_REQUEST_4C, FIRST_CIRCLE_REQUEST_5C, FIRST_CIRCLE_REQUEST_6C, FIRST_CIRCLE_REQUEST_7C, FIRST_CIRCLE_REQUEST_8C, FIRST_CIRCLE_REQUEST_9C, FIRST_CIRCLE_REQUEST_10C, FIRST_CIRCLE_REQUEST_11C, FIRST_CIRCLE_REQUEST_12C, FIRST_CIRCLE_REQUEST_1B, FIRST_CIRCLE_REQUEST_2B, FIRST_CIRCLE_REQUEST_3B, FIRST_CIRCLE_REQUEST_4B, FIRST_CIRCLE_REQUEST_5B, FIRST_CIRCLE_REQUEST_6B, FIRST_CIRCLE_REQUEST_1A, FIRST_CIRCLE_REQUEST_2A, FIRST_CIRCLE_REQUEST_3A, SECOND_CIRCLE_REQUEST_1C, SECOND_CIRCLE_REQUEST_2C, SECOND_CIRCLE_REQUEST_3C, SECOND_CIRCLE_REQUEST_4C, SECOND_CIRCLE_REQUEST_5C, SECOND_CIRCLE_REQUEST_6C, SECOND_CIRCLE_REQUEST_7C, SECOND_CIRCLE_REQUEST_8C, SECOND_CIRCLE_REQUEST_9C, SECOND_CIRCLE_REQUEST_10C, SECOND_CIRCLE_REQUEST_11C, SECOND_CIRCLE_REQUEST_12C, SECOND_CIRCLE_REQUEST_1B, SECOND_CIRCLE_REQUEST_2B, SECOND_CIRCLE_REQUEST_3B, SECOND_CIRCLE_REQUEST_4B, SECOND_CIRCLE_REQUEST_5B, SECOND_CIRCLE_REQUEST_6B, SECOND_CIRCLE_REQUEST_1A, SECOND_CIRCLE_REQUEST_2A, SECOND_CIRCLE_REQUEST_3A, CHARM_OF_KADESH, TIMAK_JADE_NECKLACE, ENCHANTED_GOLEM_SHARD, GIANT_MONSTER_EYE_MEAT, DIRE_WYRM_EGG, GUARDIAN_BASILISK_TALON, REVENANTS_CHAINS, WINDSUS_TUSK, GRANDISS_SKULL, TAIK_OBSIDIAN_AMULET, KARUL_BUGBEAR_HEAD, TAMLIN_IVORY_CHARM, FANG_OF_NARAK, ENCHANTED_GARGOYLES_HORN, COILED_SERPENT_TOTEM, TOTEM_OF_KADESH, KAIKIS_HEAD, KRONBE_VENOM_SAC, EVAS_CHARM, TITANS_TABLET, BOOK_OF_SHUNAIMAN, ROTTING_TREE_SPORES, TRISALIM_VENOM_SAC, TAIK_ORC_TOTEM, HARIT_BARBED_NECKLACE, COIN_OF_OLD_EMPIRE, SKIN_OF_FARCRAN, TEMPEST_SHARD, TSUNAMI_SHARD, SATYR_MANE, HAMADRYAD_SHARD, VANOR_SILENOS_MANE, TALK_BUGBEAR_TOTEM, OKUNS_HEAD, KAKRANS_HEAD, NARCISSUSS_SOULSTONE, DEPRIVE_EYE, UNICORNS_HORN, KERUNOSS_GOLD_MANE, SKULL_OF_EXECUTED, BUST_OF_TRAVIS, SWORD_OF_CADMUS);
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = player.getLevel() < MIN_LEVEL ? "30744-01.htm" : "30744-02.htm";
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case GREY:
-				{
-					if (hasQuestItems(player, TEST_INSTRUCTIONS_1))
-					{
-						final long count = Arrays.asList(getQuestItemsCount(player, GUARDIAN_BASILISK_SCALE) >= 40, getQuestItemsCount(player, KARUT_WEED) >= 20, (getQuestItemsCount(player, HAKAS_HEAD) + getQuestItemsCount(player, JAKAS_HEAD) + getQuestItemsCount(player, MARKAS_HEAD)) >= 3, hasQuestItems(player, WINDSUS_ALEPH_SKIN), getQuestItemsCount(player, INDIGO_SPIRIT_ORE) >= 20, getQuestItemsCount(player, SPORESEA_SEED) >= 30).stream().filter(b -> b).count();
-						if (count < 3)
-						{
-							htmltext = "30744-05.html";
-						}
-						else
-						{
-							qs.setCond(2, true);
-							giveItems(player, FIRST_CIRCLE_HUNTER_LICENSE, 1);
-							takeItems(player, GUARDIAN_BASILISK_SCALE, -1);
-							takeItems(player, KARUT_WEED, -1);
-							takeItems(player, HAKAS_HEAD, -1);
-							takeItems(player, JAKAS_HEAD, -1);
-							takeItems(player, MARKAS_HEAD, -1);
-							takeItems(player, WINDSUS_ALEPH_SKIN, -1);
-							takeItems(player, INDIGO_SPIRIT_ORE, -1);
-							takeItems(player, SPORESEA_SEED, -1);
-							takeItems(player, TEST_INSTRUCTIONS_1, -1);
-							htmltext = "30744-06.html";
-						}
-					}
-					
-					if (hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
-					{
-						if (player.getLevel() < MAX_LEVEL)
-						{
-							htmltext = "30744-07.html";
-						}
-						else if (!hasQuestItems(player, TEST_INSTRUCTIONS_2))
-						{
-							htmltext = "30744-08.html";
-						}
-					}
-					
-					if (hasQuestItems(player, TEST_INSTRUCTIONS_2))
-					{
-						final long count = Arrays.asList(getQuestItemsCount(player, TIMAK_ORC_TOTEM) >= 20, getQuestItemsCount(player, TRISALIM_SILK) >= 20, getQuestItemsCount(player, AMBROSIUS_FRUIT) >= 30, getQuestItemsCount(player, BALEFIRE_CRYSTAL) >= 20, getQuestItemsCount(player, IMPERIAL_ARROWHEAD) >= 20, ((getQuestItemsCount(player, ATHUS_HEAD) + getQuestItemsCount(player, LANKAS_HEAD) + getQuestItemsCount(player, TRISKAS_HEAD) + getQuestItemsCount(player, MOTURAS_HEAD) + getQuestItemsCount(player, KALATHS_HEAD)) >= 5)).stream().filter(b -> b).count();
-						if (count < 3)
-						{
-							htmltext = "30744-11.html";
-						}
-						else
-						{
-							qs.setCond(3, true);
-							giveItems(player, SECOND_CIRCLE_HUNTER_LICENSE, 1);
-							takeItems(player, TRISALIM_SILK, -1);
-							takeItems(player, TIMAK_ORC_TOTEM, -1);
-							takeItems(player, AMBROSIUS_FRUIT, -1);
-							takeItems(player, BALEFIRE_CRYSTAL, -1);
-							takeItems(player, IMPERIAL_ARROWHEAD, -1);
-							takeItems(player, ATHUS_HEAD, -1);
-							takeItems(player, LANKAS_HEAD, -1);
-							takeItems(player, TRISKAS_HEAD, -1);
-							takeItems(player, MOTURAS_HEAD, -1);
-							takeItems(player, KALATHS_HEAD, -1);
-							takeItems(player, TEST_INSTRUCTIONS_2, -1);
-							takeItems(player, FIRST_CIRCLE_HUNTER_LICENSE, -1);
-							htmltext = "30744-12.html";
-						}
-					}
-					
-					if (hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE))
-					{
-						htmltext = "30744-14.html";
-					}
-					break;
-				}
-				case CYBELLIN:
-				{
-					if (!hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE) && !hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
-					{
-						htmltext = "30746-01.html";
-					}
-					else if (!hasQuestItems(player, CYBELLINS_REQUEST))
-					{
-						htmltext = "30746-02.html";
-					}
-					else if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_1))
-					{
-						htmltext = "30746-04.html";
-					}
-					else if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_2) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_3) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_4) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_5) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_6) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_7) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_8) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_9))
-					{
-						htmltext = "30746-05.html";
-					}
-					else if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_10))
-					{
-						giveAdena(player, 870400, true);
-						takeItems(player, BLOOD_CRYSTAL_PURITY_10, -1);
-						htmltext = "30746-05a.html";
-					}
-					else if (!hasQuestItems(player, BROKEN_BLOOD_CRYSTAL))
-					{
-						htmltext = "30746-08.html";
-					}
-					else
-					{
-						takeItems(player, BROKEN_BLOOD_CRYSTAL, -1);
-						htmltext = "30746-09.html";
-					}
-					break;
-				}
-				case TOR:
-				{
-					if (!hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE) && !hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
-					{
-						htmltext = "30745-01a.html";
-					}
-					else
-					{
-						final long requestCount = getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_1C, FIRST_CIRCLE_REQUEST_2C, FIRST_CIRCLE_REQUEST_3C, FIRST_CIRCLE_REQUEST_4C, FIRST_CIRCLE_REQUEST_5C, FIRST_CIRCLE_REQUEST_6C, FIRST_CIRCLE_REQUEST_7C, FIRST_CIRCLE_REQUEST_8C, FIRST_CIRCLE_REQUEST_9C, FIRST_CIRCLE_REQUEST_10C, FIRST_CIRCLE_REQUEST_11C, FIRST_CIRCLE_REQUEST_12C, FIRST_CIRCLE_REQUEST_1B, FIRST_CIRCLE_REQUEST_2B, FIRST_CIRCLE_REQUEST_3B, FIRST_CIRCLE_REQUEST_4B, FIRST_CIRCLE_REQUEST_5B, FIRST_CIRCLE_REQUEST_6B, FIRST_CIRCLE_REQUEST_1A, FIRST_CIRCLE_REQUEST_2A, FIRST_CIRCLE_REQUEST_3A, SECOND_CIRCLE_REQUEST_1C, SECOND_CIRCLE_REQUEST_2C, SECOND_CIRCLE_REQUEST_3C, SECOND_CIRCLE_REQUEST_4C, SECOND_CIRCLE_REQUEST_5C, SECOND_CIRCLE_REQUEST_6C, SECOND_CIRCLE_REQUEST_7C, SECOND_CIRCLE_REQUEST_8C, SECOND_CIRCLE_REQUEST_9C, SECOND_CIRCLE_REQUEST_10C, SECOND_CIRCLE_REQUEST_11C, SECOND_CIRCLE_REQUEST_12C, SECOND_CIRCLE_REQUEST_1B, SECOND_CIRCLE_REQUEST_2B, SECOND_CIRCLE_REQUEST_3B, SECOND_CIRCLE_REQUEST_4B, SECOND_CIRCLE_REQUEST_5B, SECOND_CIRCLE_REQUEST_6B, SECOND_CIRCLE_REQUEST_1A, SECOND_CIRCLE_REQUEST_2A, SECOND_CIRCLE_REQUEST_3A);
-						if (hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
-						{
-							if (requestCount == 0)
-							{
-								if (player.getLevel() < MAX_LEVEL)
-								{
-									htmltext = "30745-01b.html";
-								}
-								else
-								{
-									if (hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE))
-									{
-										htmltext = "30745-03.html";
-									}
-									else
-									{
-										htmltext = "30745-03a.html";
-									}
-								}
-							}
-							else
-							{
-								htmltext = reward(player, qs, REWARDS);
-							}
-						}
-						else if (hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE))
-						{
-							if (requestCount == 0)
-							{
-								htmltext = "30745-03b.html";
-							}
-							else
-							{
-								htmltext = reward(player, qs, REWARDS);
-							}
-						}
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -614,7 +446,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30744-03.htm":
+			case "grey_q0335_03.htm":
 			{
 				qs.startQuest();
 				if (!hasQuestItems(player, TEST_INSTRUCTIONS_1))
@@ -626,43 +458,43 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30744-04.html":
-			case "30744-04a.html":
-			case "30744-04b.html":
-			case "30744-04c.html":
-			case "30744-04d.html":
-			case "30744-04e.html":
-			case "30744-04f.html":
-			case "30744-07.html":
-			case "30744-07a.html":
-			case "30744-07b.html":
-			case "30744-08.html":
-			case "30744-08a.html":
-			case "30744-10.html":
-			case "30744-10a.html":
-			case "30744-10b.html":
-			case "30744-10c.html":
-			case "30744-10d.html":
-			case "30744-10e.html":
-			case "30744-10f.html":
-			case "30744-14.html":
-			case "30744-14a.html":
-			case "30744-15.html":
-			case "30744-18.html":
-			case "30745-09.html":
-			case "30746-03a.html":
-			case "30746-07.html":
-			case "30745-04.html":
-			case "30745-05a.html":
-			case "30745-05c.html":
+			case "grey_q0335_04.html":
+			case "grey_q0335_04a.html":
+			case "grey_q0335_04b.html":
+			case "grey_q0335_04c.html":
+			case "grey_q0335_04d.html":
+			case "grey_q0335_04e.html":
+			case "grey_q0335_04f.html":
+			case "grey_q0335_07.html":
+			case "grey_q0335_07a.html":
+			case "grey_q0335_07b.html":
+			case "grey_q0335_08.html":
+			case "grey_q0335_08a.html":
+			case "grey_q0335_10.html":
+			case "grey_q0335_10a.html":
+			case "grey_q0335_10b.html":
+			case "grey_q0335_10c.html":
+			case "grey_q0335_10d.html":
+			case "grey_q0335_10e.html":
+			case "grey_q0335_10f.html":
+			case "grey_q0335_14.html":
+			case "grey_q0335_14a.html":
+			case "grey_q0335_15.html":
+			case "grey_q0335_18.html":
+			case "tor_q0335_09.html":
+			case "cybellin_q0335_03a.html":
+			case "cybellin_q0335_07.html":
+			case "tor_q0335_04.html":
+			case "tor_q0335_05a.html":
+			case "tor_q0335_05c.html":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30744-09.html":
+			case "grey_q0335_09.html":
 			{
 				if ((getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_1C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_2C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_3C) + //
-					getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_4C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_4C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_6C) + //
+					getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_4C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_5C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_6C) + //
 					getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_7C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_8C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_9C) + //
 					getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_10C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_11C) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_12C) + //
 					getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_1B) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_2B) + getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_3B) + //
@@ -674,11 +506,11 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				}
 				else
 				{
-					htmltext = "30744-09a.html";
+					htmltext = "grey_q0335_09a.html";
 				}
 				break;
 			}
-			case "30744-16.html":
+			case "grey_q0335_16.html":
 			{
 				qs.exitQuest(true, true);
 				takeItems(player, -1, FIRST_CIRCLE_HUNTER_LICENSE, SECOND_CIRCLE_HUNTER_LICENSE, LAUREL_LEAF_PIN, TEST_INSTRUCTIONS_1, TEST_INSTRUCTIONS_2, CYBELLINS_REQUEST, BLOOD_CRYSTAL_PURITY_1, BLOOD_CRYSTAL_PURITY_2, BLOOD_CRYSTAL_PURITY_3, BLOOD_CRYSTAL_PURITY_4, BLOOD_CRYSTAL_PURITY_5, BLOOD_CRYSTAL_PURITY_6, BLOOD_CRYSTAL_PURITY_7, BLOOD_CRYSTAL_PURITY_8, BLOOD_CRYSTAL_PURITY_9, BLOOD_CRYSTAL_PURITY_10, BROKEN_BLOOD_CRYSTAL, CYBELLINS_DAGGER, GUARDIAN_BASILISK_SCALE, KARUT_WEED, HAKAS_HEAD, JAKAS_HEAD, MARKAS_HEAD, WINDSUS_ALEPH_SKIN, INDIGO_SPIRIT_ORE, SPORESEA_SEED, TIMAK_ORC_TOTEM, TRISALIM_SILK, AMBROSIUS_FRUIT, BALEFIRE_CRYSTAL, IMPERIAL_ARROWHEAD, ATHUS_HEAD, LANKAS_HEAD, TRISKAS_HEAD, MOTURAS_HEAD, KALATHS_HEAD, FIRST_CIRCLE_REQUEST_1C, FIRST_CIRCLE_REQUEST_2C, FIRST_CIRCLE_REQUEST_3C, FIRST_CIRCLE_REQUEST_4C, FIRST_CIRCLE_REQUEST_5C, FIRST_CIRCLE_REQUEST_6C, FIRST_CIRCLE_REQUEST_7C, FIRST_CIRCLE_REQUEST_8C, FIRST_CIRCLE_REQUEST_9C, FIRST_CIRCLE_REQUEST_10C, FIRST_CIRCLE_REQUEST_11C, FIRST_CIRCLE_REQUEST_12C, FIRST_CIRCLE_REQUEST_1B, FIRST_CIRCLE_REQUEST_2B, FIRST_CIRCLE_REQUEST_3B, FIRST_CIRCLE_REQUEST_4B, FIRST_CIRCLE_REQUEST_5B, FIRST_CIRCLE_REQUEST_6B, FIRST_CIRCLE_REQUEST_1A, FIRST_CIRCLE_REQUEST_2A, FIRST_CIRCLE_REQUEST_3A, SECOND_CIRCLE_REQUEST_1C, SECOND_CIRCLE_REQUEST_2C, SECOND_CIRCLE_REQUEST_3C, SECOND_CIRCLE_REQUEST_4C, SECOND_CIRCLE_REQUEST_5C, SECOND_CIRCLE_REQUEST_6C, SECOND_CIRCLE_REQUEST_7C, SECOND_CIRCLE_REQUEST_8C, SECOND_CIRCLE_REQUEST_9C, SECOND_CIRCLE_REQUEST_10C, SECOND_CIRCLE_REQUEST_11C, SECOND_CIRCLE_REQUEST_12C, SECOND_CIRCLE_REQUEST_1B, SECOND_CIRCLE_REQUEST_2B, SECOND_CIRCLE_REQUEST_3B, SECOND_CIRCLE_REQUEST_4B, SECOND_CIRCLE_REQUEST_5B, SECOND_CIRCLE_REQUEST_6B, SECOND_CIRCLE_REQUEST_1A, SECOND_CIRCLE_REQUEST_2A, SECOND_CIRCLE_REQUEST_3A, CHARM_OF_KADESH, TIMAK_JADE_NECKLACE, ENCHANTED_GOLEM_SHARD, GIANT_MONSTER_EYE_MEAT, DIRE_WYRM_EGG, GUARDIAN_BASILISK_TALON, REVENANTS_CHAINS, WINDSUS_TUSK, GRANDISS_SKULL, TAIK_OBSIDIAN_AMULET, KARUL_BUGBEAR_HEAD, TAMLIN_IVORY_CHARM, FANG_OF_NARAK, ENCHANTED_GARGOYLES_HORN, COILED_SERPENT_TOTEM, TOTEM_OF_KADESH, KAIKIS_HEAD, KRONBE_VENOM_SAC, EVAS_CHARM, TITANS_TABLET, BOOK_OF_SHUNAIMAN, ROTTING_TREE_SPORES, TRISALIM_VENOM_SAC, TAIK_ORC_TOTEM, HARIT_BARBED_NECKLACE, COIN_OF_OLD_EMPIRE, SKIN_OF_FARCRAN, TEMPEST_SHARD, TSUNAMI_SHARD, SATYR_MANE, HAMADRYAD_SHARD, VANOR_SILENOS_MANE, TALK_BUGBEAR_TOTEM, OKUNS_HEAD, KAKRANS_HEAD, NARCISSUSS_SOULSTONE, DEPRIVE_EYE, UNICORNS_HORN, KERUNOSS_GOLD_MANE, SKULL_OF_EXECUTED, BUST_OF_TRAVIS, SWORD_OF_CADMUS);
@@ -691,11 +523,11 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				else
 				{
 					giveAdena(player, 20000, true);
-					htmltext = "30744-17.html";
+					htmltext = "grey_q0335_17.html";
 				}
 				break;
 			}
-			case "30745-02.html":
+			case "tor_q0335_02.html":
 			{
 				if (!hasQuestItems(player, TEST_INSTRUCTIONS_2))
 				{
@@ -703,7 +535,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				}
 				else
 				{
-					htmltext = "30745-03.html";
+					htmltext = "tor_q0335_03.html";
 				}
 				break;
 			}
@@ -790,7 +622,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 					i2 += 33520;
 					i3 += 33520;
 					i4 += 33520;
-					htmltext = getHtml(player, "30745-16.html", i0, i1, i2, i3, i4);
+					htmltext = getHtml(player, "tor_q0335_16.html", i0, i1, i2, i3, i4);
 				}
 				else
 				{
@@ -810,7 +642,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 					i2 += 33520;
 					i3 += 33520;
 					i4 += 33520;
-					htmltext = getHtml(player, "30745-16.html", i4, i3, i2, i1, i0);
+					htmltext = getHtml(player, "tor_q0335_16.html", i4, i3, i2, i1, i0);
 				}
 				break;
 			}
@@ -897,7 +729,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 					i2 = 33520 + (i2 + 20);
 					i3 = 33520 + (i3 + 20);
 					i4 = 33520 + (i4 + 20);
-					htmltext = getHtml(player, "30745-16.html", i0, i1, i2, i3, i4);
+					htmltext = getHtml(player, "tor_q0335_16.html", i0, i1, i2, i3, i4);
 				}
 				else
 				{
@@ -917,11 +749,11 @@ public class Q00335_TheSongOfTheHunter extends Quest
 					i2 = 33520 + (i2 + 20);
 					i3 = 33520 + (i3 + 20);
 					i4 = 33520 + (i4 + 20);
-					htmltext = getHtml(player, "30745-16.html", i4, i3, i2, i1, i0);
+					htmltext = getHtml(player, "tor_q0335_16.html", i4, i3, i2, i1, i0);
 				}
 				break;
 			}
-			case "30746-03.html":
+			case "cybellin_q0335_03.html":
 			{
 				if (!hasQuestItems(player, CYBELLINS_DAGGER))
 				{
@@ -942,7 +774,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30746-06.html":
+			case "cybellin_q0335_06.html":
 			{
 				if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_2))
 				{
@@ -993,7 +825,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30746-10.html":
+			case "cybellin_q0335_10.html":
 			{
 				takeItems(player, BLOOD_CRYSTAL_PURITY_1, -1);
 				takeItems(player, CYBELLINS_DAGGER, -1);
@@ -1001,7 +833,7 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30745-05b.html":
+			case "tor_q0335_05b.html":
 			{
 				htmltext = event;
 				if (hasQuestItems(player, LAUREL_LEAF_PIN))
@@ -1024,233 +856,418 @@ public class Q00335_TheSongOfTheHunter extends Quest
 				takeItems(player, -1, DEPRIVE_EYE, UNICORNS_HORN, KERUNOSS_GOLD_MANE, SKULL_OF_EXECUTED, BUST_OF_TRAVIS, SWORD_OF_CADMUS);
 				break;
 			}
-			case "30745-10a.html":
+			case "tor_q0335_10a.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_1C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10b.html":
+			case "tor_q0335_10b.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_2C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10c.html":
+			case "tor_q0335_10c.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_3C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10d.html":
+			case "tor_q0335_10d.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_4C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10e.html":
+			case "tor_q0335_10e.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_5C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10f.html":
+			case "tor_q0335_10f.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_6C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10g.html":
+			case "tor_q0335_10g.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_7C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10h.html":
+			case "tor_q0335_10h.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_8C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10i.html":
+			case "tor_q0335_10i.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_9C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10j.html":
+			case "tor_q0335_10j.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_10C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10k.html":
+			case "tor_q0335_10k.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_11C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-10l.html":
+			case "tor_q0335_10l.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_12C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-11a.html":
+			case "tor_q0335_11a.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_1B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-11b.html":
+			case "tor_q0335_11b.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_2B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-11c.html":
+			case "tor_q0335_11c.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_3B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-11d.html":
+			case "tor_q0335_11d.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_4B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-11e.html":
+			case "tor_q0335_11e.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_5B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-11f.html":
+			case "tor_q0335_11f.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_6B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-12a.html":
+			case "tor_q0335_12a.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_1A, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-12b.html":
+			case "tor_q0335_12b.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_2A, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-12c.html":
+			case "tor_q0335_12c.html":
 			{
 				giveItems(player, FIRST_CIRCLE_REQUEST_3A, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13a.html":
+			case "tor_q0335_13a.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_1C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13b.html":
+			case "tor_q0335_13b.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_2C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13c.html":
+			case "tor_q0335_13c.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_3C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13d.html":
+			case "tor_q0335_13d.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_4C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13e.html":
+			case "tor_q0335_13e.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_5C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13f.html":
+			case "tor_q0335_13f.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_6C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13g.html":
+			case "tor_q0335_13g.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_7C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13k.html":
+			case "tor_q0335_13k.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_11C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13i.html":
+			case "tor_q0335_13i.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_9C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13j.html":
+			case "tor_q0335_13j.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_10C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-13l.html":
+			case "tor_q0335_13l.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_12C, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-14a.html":
+			case "tor_q0335_14a.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_1B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-14b.html":
+			case "tor_q0335_14b.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_2B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-14c.html":
+			case "tor_q0335_14c.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_3B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-14d.html":
+			case "tor_q0335_14d.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_4B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-14e.html":
+			case "tor_q0335_14e.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_5B, 1);
 				htmltext = event;
 				break;
 			}
-			case "30745-14f.html":
+			case "tor_q0335_14f.html":
 			{
 				giveItems(player, SECOND_CIRCLE_REQUEST_6B, 1);
 				htmltext = event;
 				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = player.getLevel() < MIN_LEVEL ? "grey_q0335_01.htm" : "grey_q0335_02.htm";
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case GREY:
+				{
+					if (hasQuestItems(player, TEST_INSTRUCTIONS_1))
+					{
+						int count = 0;
+						count += (getQuestItemsCount(player, GUARDIAN_BASILISK_SCALE) >= 40) ? 1 : 0;
+						count += (getQuestItemsCount(player, KARUT_WEED) >= 20) ? 1 : 0;
+						count += ((getQuestItemsCount(player, HAKAS_HEAD) + getQuestItemsCount(player, JAKAS_HEAD) + getQuestItemsCount(player, MARKAS_HEAD)) >= 3) ? 1 : 0;
+						count += hasQuestItems(player, WINDSUS_ALEPH_SKIN) ? 1 : 0;
+						count += (getQuestItemsCount(player, INDIGO_SPIRIT_ORE) >= 20) ? 1 : 0;
+						count += (getQuestItemsCount(player, SPORESEA_SEED) >= 30) ? 1 : 0;
+						if (count < 3)
+						{
+							htmltext = "grey_q0335_05.html";
+						}
+						else
+						{
+							qs.setCond(2, true);
+							giveItems(player, FIRST_CIRCLE_HUNTER_LICENSE, 1);
+							takeItems(player, GUARDIAN_BASILISK_SCALE, -1);
+							takeItems(player, KARUT_WEED, -1);
+							takeItems(player, HAKAS_HEAD, -1);
+							takeItems(player, JAKAS_HEAD, -1);
+							takeItems(player, MARKAS_HEAD, -1);
+							takeItems(player, WINDSUS_ALEPH_SKIN, -1);
+							takeItems(player, INDIGO_SPIRIT_ORE, -1);
+							takeItems(player, SPORESEA_SEED, -1);
+							takeItems(player, TEST_INSTRUCTIONS_1, -1);
+							return "grey_q0335_06.html";
+						}
+					}
+					
+					if (hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
+					{
+						if (player.getLevel() < MAX_LEVEL)
+						{
+							htmltext = "grey_q0335_07.html";
+						}
+						else if (!hasQuestItems(player, TEST_INSTRUCTIONS_2))
+						{
+							htmltext = "grey_q0335_08.html";
+						}
+					}
+					
+					if (hasQuestItems(player, TEST_INSTRUCTIONS_2))
+					{
+						int count = 0;
+						count += (getQuestItemsCount(player, TIMAK_ORC_TOTEM) >= 20) ? 1 : 0;
+						count += (getQuestItemsCount(player, TRISALIM_SILK) >= 20) ? 1 : 0;
+						count += (getQuestItemsCount(player, AMBROSIUS_FRUIT) >= 30) ? 1 : 0;
+						count += (getQuestItemsCount(player, BALEFIRE_CRYSTAL) >= 20) ? 1 : 0;
+						count += (getQuestItemsCount(player, IMPERIAL_ARROWHEAD) >= 20) ? 1 : 0;
+						count += ((getQuestItemsCount(player, ATHUS_HEAD) + getQuestItemsCount(player, LANKAS_HEAD) + getQuestItemsCount(player, TRISKAS_HEAD) + getQuestItemsCount(player, MOTURAS_HEAD) + getQuestItemsCount(player, KALATHS_HEAD)) >= 5) ? 1 : 0;
+						if (count < 3)
+						{
+							htmltext = "grey_q0335_11.html";
+						}
+						else
+						{
+							qs.setCond(3, true);
+							giveItems(player, SECOND_CIRCLE_HUNTER_LICENSE, 1);
+							takeItems(player, TRISALIM_SILK, -1);
+							takeItems(player, TIMAK_ORC_TOTEM, -1);
+							takeItems(player, AMBROSIUS_FRUIT, -1);
+							takeItems(player, BALEFIRE_CRYSTAL, -1);
+							takeItems(player, IMPERIAL_ARROWHEAD, -1);
+							takeItems(player, ATHUS_HEAD, -1);
+							takeItems(player, LANKAS_HEAD, -1);
+							takeItems(player, TRISKAS_HEAD, -1);
+							takeItems(player, MOTURAS_HEAD, -1);
+							takeItems(player, KALATHS_HEAD, -1);
+							takeItems(player, TEST_INSTRUCTIONS_2, -1);
+							takeItems(player, FIRST_CIRCLE_HUNTER_LICENSE, -1);
+							return "grey_q0335_12.html";
+						}
+					}
+					
+					if (hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE))
+					{
+						htmltext = "grey_q0335_14.html";
+					}
+					break;
+				}
+				case CYBELLIN:
+				{
+					if (!hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE) && !hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
+					{
+						htmltext = "cybellin_q0335_01.html";
+					}
+					else if (!hasQuestItems(player, CYBELLINS_REQUEST))
+					{
+						htmltext = "cybellin_q0335_02.html";
+					}
+					else if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_1))
+					{
+						htmltext = "cybellin_q0335_04.html";
+					}
+					else if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_2) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_3) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_4) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_5) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_6) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_7) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_8) || hasQuestItems(player, BLOOD_CRYSTAL_PURITY_9))
+					{
+						htmltext = "cybellin_q0335_05.html";
+					}
+					else if (hasQuestItems(player, BLOOD_CRYSTAL_PURITY_10))
+					{
+						giveAdena(player, 870400, true);
+						takeItems(player, BLOOD_CRYSTAL_PURITY_10, -1);
+						htmltext = "cybellin_q0335_05a.html";
+					}
+					else if (!hasQuestItems(player, BROKEN_BLOOD_CRYSTAL))
+					{
+						htmltext = "cybellin_q0335_08.html";
+					}
+					else
+					{
+						takeItems(player, BROKEN_BLOOD_CRYSTAL, -1);
+						htmltext = "cybellin_q0335_09.html";
+					}
+					break;
+				}
+				case TOR:
+				{
+					if (!hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE) && !hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
+					{
+						htmltext = "tor_q0335_01a.html";
+					}
+					else
+					{
+						final long requestCount = getQuestItemsCount(player, FIRST_CIRCLE_REQUEST_1C, FIRST_CIRCLE_REQUEST_2C, FIRST_CIRCLE_REQUEST_3C, FIRST_CIRCLE_REQUEST_4C, FIRST_CIRCLE_REQUEST_5C, FIRST_CIRCLE_REQUEST_6C, FIRST_CIRCLE_REQUEST_7C, FIRST_CIRCLE_REQUEST_8C, FIRST_CIRCLE_REQUEST_9C, FIRST_CIRCLE_REQUEST_10C, FIRST_CIRCLE_REQUEST_11C, FIRST_CIRCLE_REQUEST_12C, FIRST_CIRCLE_REQUEST_1B, FIRST_CIRCLE_REQUEST_2B, FIRST_CIRCLE_REQUEST_3B, FIRST_CIRCLE_REQUEST_4B, FIRST_CIRCLE_REQUEST_5B, FIRST_CIRCLE_REQUEST_6B, FIRST_CIRCLE_REQUEST_1A, FIRST_CIRCLE_REQUEST_2A, FIRST_CIRCLE_REQUEST_3A, SECOND_CIRCLE_REQUEST_1C, SECOND_CIRCLE_REQUEST_2C, SECOND_CIRCLE_REQUEST_3C, SECOND_CIRCLE_REQUEST_4C, SECOND_CIRCLE_REQUEST_5C, SECOND_CIRCLE_REQUEST_6C, SECOND_CIRCLE_REQUEST_7C, SECOND_CIRCLE_REQUEST_8C, SECOND_CIRCLE_REQUEST_9C, SECOND_CIRCLE_REQUEST_10C, SECOND_CIRCLE_REQUEST_11C, SECOND_CIRCLE_REQUEST_12C, SECOND_CIRCLE_REQUEST_1B, SECOND_CIRCLE_REQUEST_2B, SECOND_CIRCLE_REQUEST_3B, SECOND_CIRCLE_REQUEST_4B, SECOND_CIRCLE_REQUEST_5B, SECOND_CIRCLE_REQUEST_6B, SECOND_CIRCLE_REQUEST_1A, SECOND_CIRCLE_REQUEST_2A, SECOND_CIRCLE_REQUEST_3A);
+						if (hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE))
+						{
+							if (requestCount == 0)
+							{
+								if (player.getLevel() < MAX_LEVEL)
+								{
+									htmltext = "tor_q0335_01b.html";
+								}
+								else
+								{
+									if (hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE))
+									{
+										htmltext = "tor_q0335_03.html";
+									}
+									else
+									{
+										htmltext = "tor_q0335_03a.html";
+									}
+								}
+							}
+							else
+							{
+								htmltext = reward(player, qs, REWARDS);
+							}
+						}
+						else if (hasQuestItems(player, SECOND_CIRCLE_HUNTER_LICENSE))
+						{
+							if (requestCount == 0)
+							{
+								htmltext = "tor_q0335_03b.html";
+							}
+							else
+							{
+								htmltext = reward(player, qs, REWARDS);
+							}
+						}
+					}
+					break;
+				}
 			}
 		}
 		
@@ -1266,7 +1283,13 @@ public class Q00335_TheSongOfTheHunter extends Quest
 			for (int i = DROPLIST.length - 1; i >= 0; i--)
 			{
 				final int[] droplist = DROPLIST[i];
-				if ((npc.getId() == droplist[0]) && hasQuestItems(qs.getPlayer(), droplist[1]) && giveItemRandomly(qs.getPlayer(), npc, droplist[2], droplist[3], droplist[4], droplist[5] / 100d, true))
+				if (npc.getId() != droplist[0])
+				{
+					continue;
+				}
+				
+				final int amount = (droplist[3] == 0) ? ((getRandom(100) < 60) ? 2 : 1) : droplist[3];
+				if (hasQuestItems(qs.getPlayer(), droplist[1]) && giveItemRandomly(qs.getPlayer(), npc, droplist[2], amount, droplist[4], droplist[5] / 100d, true))
 				{
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				}
@@ -1566,10 +1589,10 @@ public class Q00335_TheSongOfTheHunter extends Quest
 						takeItems(player, reward[1], -1);
 					}
 					
-					return (hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE) ? "30745-06a.html" : "30745-06b.html");
+					return (hasQuestItems(player, FIRST_CIRCLE_HUNTER_LICENSE) ? "tor_q0335_06a.html" : "tor_q0335_06b.html");
 				}
 				
-				return "30745-05.html";
+				return "tor_q0335_05.html";
 			}
 		}
 		

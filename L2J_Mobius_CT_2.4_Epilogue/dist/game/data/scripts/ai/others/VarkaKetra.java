@@ -38,7 +38,8 @@ import quests.Q00615_MagicalPowerOfFirePart1.Q00615_MagicalPowerOfFirePart1;
 import quests.Q00616_MagicalPowerOfFirePart2.Q00616_MagicalPowerOfFirePart2;
 
 /**
- * Varka Silenos Barracks and Ketra Orc Outpost AI.
+ * Handles the artificial intelligence for mobs in the Varka Silenos Barracks and Ketra Orc Outpost.<br>
+ * This {@code ClassName} manages specific behaviors for these locations.
  * @author malyelfik
  */
 public class VarkaKetra extends Script
@@ -139,6 +140,11 @@ public class VarkaKetra extends Script
 		Q00616_MagicalPowerOfFirePart2.class.getSimpleName()
 	};
 	
+	/**
+	 * Private constructor for the {@code VarkaKetra} class.<br>
+	 * This constructor initializes the script by registering monster IDs.<br>
+	 * It adds both {@code KETRA} and {@code VARKA} to the kill and hate lists.
+	 */
 	private VarkaKetra()
 	{
 		addKillId(KETRA);
@@ -147,17 +153,26 @@ public class VarkaKetra extends Script
 		addNpcHateId(VARKA);
 	}
 	
+	/**
+	 * Performs specific actions for a {@code Player} based on their proximity to an {@code Npc}.<br>
+	 * This method checks if the player is near the target and updates quest progress.<br>
+	 * It reduces alliance marks and exits quests if the player has required items.
+	 * @param player The {@code Player} who triggers the action.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param isSummon A boolean flag indicating if the action involves a summon.
+	 */
 	@Override
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		if (LocationUtil.checkIfInRange(1500, player, npc, false))
 		{
-			if (ArrayUtil.contains(KETRA, npc.getId()) && hasAtLeastOneQuestItem(player, KETRA_MARKS))
+			final int npcId = npc.getId();
+			if (ArrayUtil.contains(KETRA, npcId) && hasAtLeastOneQuestItem(player, KETRA_MARKS))
 			{
 				decreaseAlliance(player, KETRA_MARKS);
 				exitQuests(player, KETRA_QUESTS);
 			}
-			else if (ArrayUtil.contains(VARKA, npc.getId()) && hasAtLeastOneQuestItem(player, VARKA_MARKS))
+			else if (ArrayUtil.contains(VARKA, npcId) && hasAtLeastOneQuestItem(player, VARKA_MARKS))
 			{
 				decreaseAlliance(player, VARKA_MARKS);
 				exitQuests(player, VARKA_QUESTS);
@@ -165,6 +180,13 @@ public class VarkaKetra extends Script
 		}
 	}
 	
+	/**
+	 * Reduces the alliance progress by consuming quest items.<br>
+	 * This method checks if the {@code Player} has specific items from the {@code marks} array.<br>
+	 * If an item is found, it removes one unit and adds one unit to the previous index in the array.
+	 * @param player The {@code Player} who will have their quest items modified.
+	 * @param marks An array of item IDs used to track alliance progress.
+	 */
 	private void decreaseAlliance(Player player, int[] marks)
 	{
 		for (int i = 0; i < marks.length; i++)
@@ -181,6 +203,13 @@ public class VarkaKetra extends Script
 		}
 	}
 	
+	/**
+	 * This method removes specific quests from a player.<br>
+	 * It checks if each quest in the provided array is currently started.<br>
+	 * If a quest is active, it calls {@code exitQuest(true)} on that quest state.
+	 * @param player The {@code Player} object to modify.
+	 * @param quests An array of {@code String} quest IDs to remove.
+	 */
 	private void exitQuests(Player player, String[] quests)
 	{
 		for (String quest : quests)
@@ -193,12 +222,28 @@ public class VarkaKetra extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It executes specific logic for the player who dealt the killing blow.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates if the kill occurred during a summon action.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 	
+	/**
+	 * Determines if an {@code Attackable} mob should target a {@code Player}.<br>
+	 * This method checks the player's quest items to see if they are exempt from aggro.<br>
+	 * It returns {@code false} if the player has any required quest marks.
+	 * @param mob The {@code Attackable} entity currently being checked.
+	 * @param player The {@code Player} who is interacting with the mob.
+	 * @param isSummon Indicates whether the action was performed by a summon.
+	 * @return {@code true} if the mob should attack the player, and {@code false} otherwise.
+	 */
 	@Override
 	public boolean onNpcHate(Attackable mob, Player player, boolean isSummon)
 	{
@@ -210,6 +255,11 @@ public class VarkaKetra extends Script
 		return !hasAtLeastOneQuestItem(player, VARKA_MARKS);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code VarkaKetra} class.<br>
+	 * It initializes a new instance of the script to start the AI logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new VarkaKetra();

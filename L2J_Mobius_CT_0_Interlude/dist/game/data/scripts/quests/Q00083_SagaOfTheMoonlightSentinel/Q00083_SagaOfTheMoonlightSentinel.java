@@ -19,6 +19,7 @@ package quests.Q00083_SagaOfTheMoonlightSentinel;
 import quests.AbstractSagaQuest;
 
 /**
+ * Saga of the Moonlight Sentinel (83)
  * @author Emperorc
  */
 public class Q00083_SagaOfTheMoonlightSentinel extends AbstractSagaQuest

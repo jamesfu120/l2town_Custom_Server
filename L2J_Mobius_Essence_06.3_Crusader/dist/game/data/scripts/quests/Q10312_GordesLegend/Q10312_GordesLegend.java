@@ -84,6 +84,11 @@ public class Q10312_GordesLegend extends Quest
 		{
 			case "StartGordesLegend":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

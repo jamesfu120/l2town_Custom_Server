@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.GetOnVehicle;
 
 /**
- * @version $Revision: 1.1.4.3 $ $Date: 2005/03/27 15:29:30 $
+ * This packet is sent by the client to request boarding a vehicle.<br>
+ * It allows a {@code Player} to enter a {@code Boat} at a specific {@code Location}.
  */
 public class RequestGetOnVehicle extends ClientPacket
 {

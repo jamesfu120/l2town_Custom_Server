@@ -21,15 +21,27 @@ import java.util.OptionalDouble;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
+import org.l2jmobius.gameserver.entity.item.enums.BroochJewel;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class calculates the final bonus for shots based on specific character stats.<br>
+ * It ensures that shot-related modifiers are correctly applied to a {@code Creature}.
  * @author UnAfraid
  */
 public class ShotsBonusFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final value for a specific statistic.<br>
+	 * This method applies bonuses from weapons and jewels.<br>
+	 * It checks if the {@code creature} is a {@code Player}.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param base The {@code OptionalDouble} containing the base value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated double value.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{
@@ -70,9 +82,10 @@ public class ShotsBonusFinalizer implements IStatFunction
 			
 			if (isMageCaster(player))
 			{
-				if ((player.getActiveShappireJewel() != null))
+				final BroochJewel activeSapphireJewel = player.getActiveSapphireJewel();
+				if ((activeSapphireJewel != null))
 				{
-					baseValue += player.getActiveShappireJewel().getBonus();
+					baseValue += activeSapphireJewel.getBonus();
 				}
 			}
 			else if (player.getActiveRubyJewel() != null)
@@ -84,6 +97,12 @@ public class ShotsBonusFinalizer implements IStatFunction
 		return Stat.defaultValue(creature, stat, baseValue);
 	}
 	
+	/**
+	 * Checks if a {@code Player} is considered a mage caster.<br>
+	 * This method excludes certain classes and the {@code Race}.ORC race.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is a mage caster, {@code false} otherwise.
+	 */
 	private boolean isMageCaster(Player player)
 	{
 		return player.isMageClass() && (player.getRace() != Race.ORC);

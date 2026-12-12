@@ -24,13 +24,15 @@ import java.util.concurrent.ScheduledFuture;
 
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.itemcontainer.Mail;
 import org.l2jmobius.gameserver.managers.IdManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.network.enums.MessageSenderType;
 
 /**
+ * This class represents a data holder for mail messages sent to players.<br>
+ * It contains the necessary information to process and display mail content in the game client.
  * @author Migi, DS
  */
 public class MailMessage
@@ -66,6 +68,12 @@ public class MailMessage
 	/*
 	 * Constructor for restoring from DB.
 	 */
+	/**
+	 * Creates a new {@code MailMessage} instance from a database result set.<br>
+	 * This constructor populates all fields using the data provided in the {@code ResultSet}.
+	 * @param rset The {@code ResultSet} containing the mail data.
+	 * @throws SQLException If an error occurs while accessing the database results.
+	 */
 	public MailMessage(ResultSet rset) throws SQLException
 	{
 		_messageId = rset.getInt("messageId");
@@ -86,6 +94,16 @@ public class MailMessage
 	/*
 	 * This constructor used for creating new message.
 	 */
+	/**
+	 * Creates a new {@code MailMessage} instance with the specified details.<br>
+	 * This constructor initializes the message and calculates its expiration time based on whether it is a COD mail.
+	 * @param senderId The unique identifier of the player sending the mail.
+	 * @param receiverId The unique identifier of the player receiving the mail.
+	 * @param isCod A boolean flag indicating if the mail is a Cash On Delivery message.
+	 * @param subject The title or heading of the mail content.
+	 * @param text The main body text of the mail.
+	 * @param reqAdena The amount of {@code Adena} required for this transaction.
+	 */
 	public MailMessage(int senderId, int receiverId, boolean isCod, String subject, String text, long reqAdena)
 	{
 		_messageId = IdManager.getInstance().getNextId();
@@ -103,6 +121,14 @@ public class MailMessage
 	
 	/*
 	 * This constructor used for System Mails
+	 */
+	/**
+	 * Creates a new {@code MailMessage} instance for a specific receiver.<br>
+	 * This constructor initializes the message with default values and system settings.
+	 * @param receiverId The unique identifier of the player receiving the mail.
+	 * @param subject The title or heading of the mail content.
+	 * @param content The main body text of the mail.
+	 * @param sendBySystem The type of sender used to categorize the message.
 	 */
 	public MailMessage(int receiverId, String subject, String content, MessageSenderType sendBySystem)
 	{
@@ -123,6 +149,13 @@ public class MailMessage
 	
 	/*
 	 * This constructor used for auto-generation of the "return attachments" message
+	 */
+	/**
+	 * Creates a new {@code MailMessage} based on an existing one.<br>
+	 * This constructor initializes a new message with specific properties from the provided object.<br>
+	 * It generates a new unique ID and sets the expiration time.<br>
+	 * The attachments are copied to the new message while being removed from the original.
+	 * @param msg The source {@code MailMessage} to copy data from.
 	 */
 	public MailMessage(MailMessage msg)
 	{
@@ -145,6 +178,14 @@ public class MailMessage
 		_unloadTask = ThreadPool.schedule(new AttachmentsUnloadTask(this), UNLOAD_ATTACHMENTS_INTERVAL + Rnd.get(UNLOAD_ATTACHMENTS_INTERVAL));
 	}
 	
+	/**
+	 * Creates a {@code PreparedStatement} to insert a {@code MailMessage} into the database.<br>
+	 * This method populates all necessary fields from the provided message object.
+	 * @param msg The {@code MailMessage} object containing the data to save.
+	 * @param con The active {@code Connection} used to create the statement.
+	 * @return A prepared {@code PreparedStatement} ready for execution.
+	 * @throws SQLException If a database access error occurs.
+	 */
 	public static PreparedStatement getStatement(MailMessage msg, Connection con) throws SQLException
 	{
 		final PreparedStatement stmt = con.prepareStatement("INSERT INTO messages (messageId, senderId, receiverId, subject, content, expiration, reqAdena, hasAttachments, isUnread, isDeletedBySender, isDeletedByReceiver, sendBySystem, isReturned) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
@@ -164,21 +205,41 @@ public class MailMessage
 		return stmt;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the mail message.<br>
+	 * This value corresponds to the {@code _messageId} field.
+	 * @return The unique ID of the mail message.
+	 */
 	public int getId()
 	{
 		return _messageId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the sender.<br>
+	 * This value corresponds to the {@code _senderId} field.
+	 * @return The {@code int} ID of the sender.
+	 */
 	public int getSenderId()
 	{
 		return _senderId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the message receiver.
+	 * @return the {@code int} ID of the receiver.
+	 */
 	public int getReceiverId()
 	{
 		return _receiverId;
 	}
 	
+	/**
+	 * Retrieves the name of the person who sent the mail.<br>
+	 * If the message is sent by a system, it returns the literal value {@code ****}.<br>
+	 * Otherwise, it fetches the name from {@code PlayerInfoTable} using the sender ID.
+	 * @return The name of the sender as a {@code String}.
+	 */
 	public String getSenderName()
 	{
 		if (_senderName == null)
@@ -188,7 +249,7 @@ public class MailMessage
 				return "****";
 			}
 			
-			_senderName = CharInfoTable.getInstance().getNameById(_senderId);
+			_senderName = PlayerInfoTable.getInstance().getNameById(_senderId);
 			if (_senderName == null)
 			{
 				_senderName = "";
@@ -198,11 +259,17 @@ public class MailMessage
 		return _senderName;
 	}
 	
+	/**
+	 * Retrieves the name of the mail receiver.<br>
+	 * If the name is not stored, it fetches it from {@code PlayerInfoTable}.<br>
+	 * Returns an empty string if no name is found.
+	 * @return The name of the receiver as a {@code String}.
+	 */
 	public String getReceiverName()
 	{
 		if (_receiverName == null)
 		{
-			_receiverName = CharInfoTable.getInstance().getNameById(_receiverId);
+			_receiverName = PlayerInfoTable.getInstance().getNameById(_receiverId);
 			if (_receiverName == null)
 			{
 				_receiverName = "";
@@ -212,36 +279,68 @@ public class MailMessage
 		return _receiverName;
 	}
 	
+	/**
+	 * Retrieves the subject of the mail message.
+	 * @return The {@code String} representing the mail subject.
+	 */
 	public String getSubject()
 	{
 		return _subject;
 	}
 	
+	/**
+	 * Retrieves the main text body of the mail message.
+	 * @return The content string of the {@code MailMessage}.
+	 */
 	public String getContent()
 	{
 		return _content;
 	}
 	
+	/**
+	 * Checks if the mail message is locked.<br>
+	 * A message is considered locked if it requires a positive amount of {@code reqAdena}.
+	 * @return {@code true} if the message is locked, {@code false} otherwise.
+	 */
 	public boolean isLocked()
 	{
 		return _reqAdena > 0;
 	}
 	
+	/**
+	 * Retrieves the expiration time of the mail message.<br>
+	 * The value represents a timestamp in milliseconds.
+	 * @return the expiration time as a {@code long}.
+	 */
 	public long getExpiration()
 	{
 		return _expiration;
 	}
 	
+	/**
+	 * Gets the expiration time in seconds.<br>
+	 * This value is calculated by dividing the internal {@code _expiration} timestamp by {@code 1000}.
+	 * @return The number of seconds until the message expires.
+	 */
 	public int getExpirationSeconds()
 	{
 		return (int) (_expiration / 1000);
 	}
 	
+	/**
+	 * Checks if the mail message has been read.
+	 * @return {@code true} if the message is unread, {@code false} otherwise.
+	 */
 	public boolean isUnread()
 	{
 		return _unread;
 	}
 	
+	/**
+	 * Updates the status of this message to read.<br>
+	 * Sets the {@code _unread} flag to {@code false}.<br>
+	 * Updates the database via {@code markAsReadInDb}.
+	 */
 	public void markAsRead()
 	{
 		if (!_unread)
@@ -253,11 +352,20 @@ public class MailMessage
 		MailManager.getInstance().markAsReadInDb(_messageId);
 	}
 	
+	/**
+	 * Checks if the sender has deleted this message.
+	 * @return {@code true} if the sender deleted it, {@code false} otherwise.
+	 */
 	public boolean isDeletedBySender()
 	{
 		return _deletedBySender;
 	}
 	
+	/**
+	 * Marks the message as deleted by the sender.<br>
+	 * This method updates the {@code _deletedBySender} flag to {@code true}.<br>
+	 * It also synchronizes this change with the database via {@code MailManager}.
+	 */
 	public void setDeletedBySender()
 	{
 		if (_deletedBySender)
@@ -276,11 +384,20 @@ public class MailMessage
 		}
 	}
 	
+	/**
+	 * Checks if the receiver has deleted this mail.
+	 * @return {@code true} if the message was deleted by the receiver, {@code false} otherwise.
+	 */
 	public boolean isDeletedByReceiver()
 	{
 		return _deletedByReceiver;
 	}
 	
+	/**
+	 * Marks the mail as deleted by the receiver.<br>
+	 * This method updates the {@code _deletedByReceiver} flag to {@code true}.<br>
+	 * It also synchronizes this change with the database via {@code MailManager}.
+	 */
 	public void setDeletedByReceiver()
 	{
 		if (_deletedByReceiver)
@@ -299,26 +416,50 @@ public class MailMessage
 		}
 	}
 	
+	/**
+	 * Retrieves the system sender status of the mail.<br>
+	 * This indicates whether the message was sent by the game system.
+	 * @return The integer value representing the {@code _sendBySystem} status.
+	 */
 	public int getSendBySystem()
 	{
 		return _sendBySystem;
 	}
 	
+	/**
+	 * Checks if the mail message has been returned.
+	 * @return {@code true} if the message was returned, {@code false} otherwise.
+	 */
 	public boolean isReturned()
 	{
 		return _returned;
 	}
 	
+	/**
+	 * Sets whether the mail message has been returned.<br>
+	 * This updates the {@code _returned} field of the {@code MailMessage}.
+	 * @param value The status to set for the return flag.
+	 */
 	public void setReturned(boolean value)
 	{
 		_returned = value;
 	}
 	
+	/**
+	 * Retrieves the amount of {@code adena} required for this message.
+	 * @return The required {@code adena} as a {@code long}.
+	 */
 	public long getReqAdena()
 	{
 		return _reqAdena;
 	}
 	
+	/**
+	 * Retrieves the {@code Mail} object associated with this message.<br>
+	 * If no attachments exist, it returns {@code null}.<br>
+	 * This method will initialize and restore the attachment if it is not already loaded.
+	 * @return The {@code Mail} object containing the attachments, or {@code null} if none exist.
+	 */
 	public synchronized Mail getAttachments()
 	{
 		if (!_hasAttachments)
@@ -336,11 +477,20 @@ public class MailMessage
 		return _attachments;
 	}
 	
+	/**
+	 * Checks if the mail message contains any attachments.
+	 * @return {@code true} if there are attachments, {@code false} otherwise.
+	 */
 	public boolean hasAttachments()
 	{
 		return _hasAttachments;
 	}
 	
+	/**
+	 * Removes all attachments from this mail message.<br>
+	 * This method clears the local {@code _attachments} field and updates the database.<br>
+	 * It sets the {@code _hasAttachments} flag to {@code false}.
+	 */
 	public synchronized void removeAttachments()
 	{
 		if (_attachments == null)
@@ -357,6 +507,12 @@ public class MailMessage
 		}
 	}
 	
+	/**
+	 * Creates a new {@code Mail} object for the attachments of this message.<br>
+	 * This method checks if any attachments already exist before creating one.<br>
+	 * It returns {@code null} if an attachment is already present.
+	 * @return A new {@code Mail} instance or {@code null} if it already exists.
+	 */
 	public synchronized Mail createAttachments()
 	{
 		if (_hasAttachments || (_attachments != null))
@@ -370,6 +526,11 @@ public class MailMessage
 		return _attachments;
 	}
 	
+	/**
+	 * Removes the attachments from this message.<br>
+	 * It deletes the {@code Mail} object and removes it from the database.<br>
+	 * The internal {@code _attachments} field is set to {@code null}.
+	 */
 	protected synchronized void unloadAttachments()
 	{
 		if (_attachments == null)

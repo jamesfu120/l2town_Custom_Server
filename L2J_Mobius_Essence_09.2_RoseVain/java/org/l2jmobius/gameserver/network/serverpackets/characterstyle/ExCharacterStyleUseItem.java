@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a character uses an item to change their style.<br>
+ * It informs the client of the successful application of the style effect.
  * @author Brado
  */
 public class ExCharacterStyleUseItem extends ServerPacket
@@ -34,6 +36,12 @@ public class ExCharacterStyleUseItem extends ServerPacket
 	final CharacterStyleCategoryType _type;
 	final int _styleId;
 	
+	/**
+	 * Creates a new {@code ExCharacterStyleUseItem} packet.<br>
+	 * This packet is used to notify the client about character style items.
+	 * @param type The category of the character style.
+	 * @param styleId The unique identifier for the specific style.
+	 */
 	public ExCharacterStyleUseItem(CharacterStyleCategoryType type, int styleId)
 	{
 		_type = type;

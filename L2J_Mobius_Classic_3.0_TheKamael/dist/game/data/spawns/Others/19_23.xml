@@ -1,5 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_02" minZ="-4285" maxZ="-3785">
+				<node x="-11426" y="176573" />
+				<node x="-9253" y="178388" />
+				<node x="-10060" y="179658" />
+				<node x="-13666" y="178177" />
+			</territory>
+		</territories>
+		<npc id="20079" count="7" respawnTime="50sec" /> <!-- Ant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_03" minZ="-4285" maxZ="-3785">
+				<node x="-13370" y="178428" />
+				<node x="-10059" y="179793" />
+				<node x="-12039" y="181146" />
+				<node x="-15623" y="180708" />
+			</territory>
+		</territories>
+		<npc id="20079" count="3" respawnTime="50sec" /> <!-- Ant -->
+		<npc id="20087" count="2" respawnTime="50sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_04" minZ="-4269" maxZ="-3769">
+				<node x="-14347" y="181002" />
+				<node x="-12073" y="181236" />
+				<node x="-11611" y="183440" />
+				<node x="-14210" y="184713" />
+			</territory>
+		</territories>
+		<npc id="20079" count="12" respawnTime="50sec" /> <!-- Ant -->
+		<npc id="20087" count="3" respawnTime="50sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_05" minZ="-4253" maxZ="-3553">
+				<node x="-11249" y="182002" />
+				<node x="-9554" y="180825" />
+				<node x="-7384" y="183299" />
+				<node x="-9732" y="184692" />
+			</territory>
+		</territories>
+		<npc id="20079" count="10" respawnTime="50sec" /> <!-- Ant -->
+		<npc id="20087" count="5" respawnTime="50sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_14" minZ="-4305" maxZ="-3805">
+				<node x="-11420" y="191168" />
+				<node x="-9992" y="189745" />
+				<node x="-8463" y="191801" />
+				<node x="-9042" y="192611" />
+			</territory>
+		</territories>
+		<npc id="20079" count="4" respawnTime="50sec" /> <!-- Ant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio04_1923_16" minZ="-4579" maxZ="-3779">
+				<node x="-20328" y="186637" />
+				<node x="-14798" y="185782" />
+				<node x="-13017" y="187079" />
+				<node x="-14988" y="191948" />
+				<node x="-20047" y="191751" />
+			</territory>
+		</territories>
+		<npc id="20087" count="7" respawnTime="50sec" /> <!-- Ant Soldier -->
+		<npc id="20088" count="2" respawnTime="50sec" /> <!-- Ant Warrior Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="w19_23_001" minZ="-4096" maxZ="-3796">
+				<node x="-16320" y="171060" />
+				<node x="-15988" y="170900" />
+				<node x="-14676" y="172708" />
+				<node x="-15808" y="173740" />
+				<node x="-17144" y="172952" />
+			</territory>
+		</territories>
+		<npc id="20079" count="6" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="w19_23_002" minZ="-4116" maxZ="-3516">
+				<node x="-15796" y="173964" />
+				<node x="-11904" y="173900" />
+				<node x="-11656" y="175392" />
+				<node x="-12592" y="176604" />
+				<node x="-15496" y="174700" />
+			</territory>
+		</territories>
+		<npc id="20079" count="9" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20087" count="3" respawnTime="95sec" /> <!-- Ant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="w19_23_003" minZ="-4112" maxZ="-3712">
+				<node x="-12548" y="171556" />
+				<node x="-12104" y="171372" />
+				<node x="-11844" y="173824" />
+				<node x="-13760" y="173908" />
+				<node x="-13808" y="172916" />
+			</territory>
+		</territories>
+		<npc id="20079" count="5" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="w19_23_004" minZ="-4284" maxZ="-3784">
+				<node x="-7980" y="173912" />
+				<node x="-7624" y="174132" />
+				<node x="-7800" y="175756" />
+				<node x="-8560" y="176448" />
+				<node x="-8660" y="175340" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="w19_23_005" minZ="-4288" maxZ="-3788">
+				<node x="-12072" y="175848" />
+				<node x="-8668" y="176332" />
+				<node x="-9024" y="178264" />
+				<node x="-9764" y="178888" />
+				<node x="-12628" y="177124" />
+			</territory>
+		</territories>
+		<npc id="20079" count="7" respawnTime="95sec" /> <!-- Ant -->
+		<npc id="20087" count="8" respawnTime="95sec" /> <!-- Ant Soldier -->
+	</spawn>
 	<spawn name="19_23">
 		<group>
 			<npc id="20082" x="-23560" y="177368" z="-4167" heading="2661" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -288,7 +421,6 @@
 			<npc id="20079" x="-17753" y="187893" z="-4237" heading="45486" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-17753" y="187893" z="-4237" heading="45486" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-17725" y="187426" z="-4297" heading="57306" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-17407" y="187675" z="-4275" heading="14043" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-17407" y="187675" z="-4275" heading="14043" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-17387" y="188162" z="-4234" heading="18157" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-17406" y="188259" z="-4230" heading="18698" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -299,27 +431,20 @@
 			<npc id="20079" x="-17274" y="188973" z="-4183" heading="49505" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-17032" y="188764" z="-4200" heading="65438" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-16838" y="189002" z="-4191" heading="18124" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-16823" y="189493" z="-4174" heading="15281" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-16823" y="189493" z="-4174" heading="15281" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-16721" y="189974" z="-4183" heading="13187" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-16702" y="190267" z="-4201" heading="15252" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-16600" y="190568" z="-4256" heading="651" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-16584" y="190792" z="-4409" heading="20842" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-16584" y="190792" z="-4409" heading="20842" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-16491" y="190861" z="-4400" heading="20842" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-16491" y="190861" z="-4400" heading="64758" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-16491" y="190861" z="-4400" heading="7940" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-16491" y="190861" z="-4400" heading="3113" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-16491" y="190861" z="-4400" heading="3615" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-16491" y="190861" z="-4400" heading="3870" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-16491" y="190861" z="-4400" heading="44093" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-16491" y="190861" z="-4400" heading="42466" respawnTime="60sec" /> <!-- Ant Guard -->
-			<npc id="20088" x="-15880" y="190344" z="-4216" heading="40959" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-15880" y="190344" z="-4216" heading="40959" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-15880" y="190344" z="-4216" heading="40959" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-15880" y="190344" z="-4216" heading="40959" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-15880" y="190344" z="-4216" heading="40959" respawnTime="60sec" /> <!-- Ant Guard -->
-			<npc id="20088" x="-15880" y="190344" z="-4216" heading="40959" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-15389" y="190426" z="-4196" heading="1219" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20082" x="-15138" y="190315" z="-4178" heading="45718" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-15284" y="189841" z="-4186" heading="46083" respawnTime="60sec" /> <!-- Ant -->
@@ -354,11 +479,8 @@
 			<npc id="20079" x="-11659" y="190072" z="-4159" heading="60828" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-11251" y="190151" z="-4167" heading="6111" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-11153" y="190427" z="-4185" heading="13018" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10990" y="190891" z="-4205" heading="10495" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10672" y="191195" z="-4207" heading="4447" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10250" y="191125" z="-4208" heading="55825" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10103" y="190706" z="-4204" heading="50623" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10400" y="190352" z="-4185" heading="41740" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10489" y="189984" z="-4195" heading="50352" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-10768" y="189622" z="-4204" heading="36770" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11097" y="189564" z="-4191" heading="30156" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -380,7 +502,6 @@
 			<npc id="20086" x="-11456" y="190660" z="-4184" heading="7508" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-11007" y="190968" z="-4186" heading="6131" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-10154" y="191643" z="-4193" heading="8243" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9779" y="191957" z="-4198" heading="3543" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-9685" y="191990" z="-4200" heading="3543" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-9508" y="192369" z="-4206" heading="14878" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-9181" y="192639" z="-4207" heading="2880" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -485,13 +606,11 @@
 			<npc id="20082" x="-8985" y="184295" z="-3934" heading="15162" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-9033" y="184520" z="-3929" heading="42957" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-9248" y="184461" z="-3931" heading="30350" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9161" y="184133" z="-3935" heading="56952" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-9082" y="184071" z="-3935" heading="59131" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-8610" y="184085" z="-3935" heading="3870" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-8564" y="184103" z="-3935" heading="3870" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-8167" y="183919" z="-3927" heading="52696" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-8139" y="183723" z="-3921" heading="49043" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-7920" y="183257" z="-3895" heading="2387" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-7872" y="183269" z="-3888" heading="2387" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-7409" y="183379" z="-3786" heading="2965" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-7360" y="183383" z="-3778" heading="1037" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -537,34 +656,25 @@
 			<npc id="20087" x="-8907" y="178559" z="-3742" heading="25685" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-8943" y="178589" z="-3756" heading="25287" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-9372" y="178657" z="-3888" heading="41000" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-9539" y="178231" z="-3992" heading="48247" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-9463" y="177957" z="-4046" heading="54078" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20082" x="-9220" y="177591" z="-4127" heading="55272" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-9087" y="178486" z="-3832" heading="47655" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-9087" y="178486" z="-3832" heading="20814" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-9087" y="178486" z="-3832" heading="23968" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-9087" y="178486" z="-3832" heading="29373" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-10504" y="177896" z="-4083" heading="29373" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-10504" y="177896" z="-4083" heading="29373" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-10587" y="177964" z="-4064" heading="14581" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-10262" y="178784" z="-4042" heading="15168" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20082" x="-10248" y="178936" z="-4051" heading="15168" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10224" y="179373" z="-4081" heading="17047" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10224" y="179520" z="-4091" heading="15346" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-10318" y="180015" z="-4120" heading="29960" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10581" y="180145" z="-4114" heading="28844" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11025" y="180346" z="-4104" heading="25759" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11179" y="180469" z="-4100" heading="26820" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11585" y="180740" z="-4113" heading="24094" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11676" y="180856" z="-4113" heading="23137" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-12030" y="181196" z="-4116" heading="24406" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12085" y="181278" z="-4116" heading="21110" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12260" y="181656" z="-4105" heading="14271" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12242" y="181753" z="-4099" heading="13727" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12134" y="182233" z="-4094" heading="12478" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12078" y="182370" z="-4099" heading="12424" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11998" y="182853" z="-4121" heading="13398" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-11766" y="183289" z="-4143" heading="12568" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-11751" y="183336" z="-4145" heading="13130" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-11650" y="183764" z="-4155" heading="24236" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11819" y="183864" z="-4165" heading="26379" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -575,83 +685,49 @@
 			<npc id="20082" x="-13606" y="185045" z="-4180" heading="29303" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-13898" y="184817" z="-4176" heading="41815" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13885" y="184614" z="-4174" heading="55662" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13513" y="184362" z="-4171" heading="60115" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13470" y="184337" z="-4171" heading="58843" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13492" y="183949" z="-4170" heading="41520" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13617" y="183795" z="-4170" heading="42180" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13986" y="183479" z="-4166" heading="41866" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-14017" y="183441" z="-4164" heading="47064" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13754" y="183118" z="-4158" heading="879" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13557" y="183150" z="-4154" heading="2306" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13118" y="183135" z="-4138" heading="64688" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12969" y="183134" z="-4136" heading="190" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12921" y="182682" z="-4128" heading="43349" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13058" y="182541" z="-4139" heading="38679" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13509" y="182405" z="-4158" heading="41016" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13628" y="182246" z="-4164" heading="41160" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13864" y="181874" z="-4170" heading="44437" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-14179" y="181862" z="-4175" heading="23713" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-14418" y="181690" z="-4173" heading="43313" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-14434" y="181261" z="-4172" heading="50835" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-14467" y="181184" z="-4172" heading="35415" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-14944" y="181112" z="-4172" heading="41066" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-14897" y="180677" z="-4163" heading="56731" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-14532" y="180691" z="-4167" heading="4597" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-14339" y="180733" z="-4168" heading="1192" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13880" y="180908" z="-4186" heading="6655" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-13475" y="181091" z="-4198" heading="4513" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-13339" y="181153" z="-4201" heading="4931" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-12977" y="181058" z="-4204" heading="52553" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-12759" y="180617" z="-4204" heading="59830" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-12334" y="180483" z="-4177" heading="63345" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-12348" y="179981" z="-4181" heading="47845" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-12369" y="178598" z="-4199" heading="43624" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12578" y="178285" z="-4179" heading="53032" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12543" y="178192" z="-4165" heading="53032" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12158" y="177890" z="-4108" heading="61117" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11974" y="177815" z="-4086" heading="62610" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11585" y="177623" z="-4032" heading="57661" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11549" y="177588" z="-4024" heading="57400" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11685" y="177275" z="-3967" heading="38252" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11951" y="177055" z="-3972" heading="40439" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12204" y="176707" z="-3981" heading="54051" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-11748" y="176653" z="-3933" heading="57956" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-11676" y="176583" z="-3921" heading="56890" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11725" y="176116" z="-3927" heading="44072" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12083" y="175909" z="-3952" heading="33030" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12576" y="175885" z="-3962" heading="33469" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12967" y="175862" z="-3931" heading="34992" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13282" y="175531" z="-3985" heading="45501" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-13370" y="175051" z="-4031" heading="47851" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-13390" y="174903" z="-4033" heading="47851" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13416" y="174728" z="-4040" heading="47851" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13136" y="174518" z="-4027" heading="58573" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12717" y="174248" z="-4007" heading="58802" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-12601" y="174154" z="-4001" heading="58412" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12410" y="173756" z="-3997" heading="53335" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-12203" y="173303" z="-3984" heading="52400" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-12203" y="173303" z="-3984" heading="52400" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12100" y="172817" z="-3974" heading="50748" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-12183" y="172339" z="-3968" heading="44458" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-12204" y="172294" z="-3967" heading="44458" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12614" y="172178" z="-3963" heading="31914" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-13011" y="172354" z="-3953" heading="27427" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-13138" y="172429" z="-3952" heading="27210" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13512" y="172648" z="-3955" heading="21529" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-13746" y="173074" z="-4038" heading="21660" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-13573" y="173484" z="-4037" heading="16782" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-13573" y="173484" z="-4037" heading="16782" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13710" y="173881" z="-4041" heading="27217" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-14083" y="174123" z="-4041" heading="26661" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-14440" y="174120" z="-4041" heading="33358" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-14626" y="174058" z="-4041" heading="34088" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-14863" y="174263" z="-3981" heading="15839" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-14827" y="174494" z="-3900" heading="14544" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-14545" y="174793" z="-3809" heading="9565" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-14515" y="174830" z="-3795" heading="9565" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-14227" y="175196" z="-3777" heading="4696" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-14098" y="175264" z="-3806" heading="5626" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-13851" y="175659" z="-3845" heading="16013" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-13878" y="175753" z="-3833" heading="19374" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-14176" y="175760" z="-3783" heading="33046" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-14601" y="175666" z="-3724" heading="35138" respawnTime="60sec" /> <!-- Ant Soldier -->
@@ -666,21 +742,15 @@
 			<npc id="20086" x="-16509" y="174050" z="-3292" heading="34382" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-16392" y="173864" z="-3277" heading="54398" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-16126" y="173206" z="-3982" heading="42646" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-16385" y="172843" z="-3957" heading="43124" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-16476" y="172668" z="-3939" heading="44972" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-16563" y="172186" z="-3865" heading="49909" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-16425" y="171830" z="-3835" heading="54399" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-16216" y="171448" z="-3827" heading="61998" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-16069" y="171418" z="-3827" heading="64062" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-16029" y="171232" z="-3829" heading="40447" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-16135" y="171274" z="-3827" heading="16709" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-16158" y="171752" z="-3846" heading="11497" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-16050" y="171968" z="-3896" heading="11497" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-15813" y="172420" z="-4061" heading="11085" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-15272" y="172360" z="-4040" heading="65506" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-15100" y="172472" z="-3965" heading="187" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-14912" y="172484" z="-3904" heading="1219" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-14705" y="172694" z="-3818" heading="14991" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-14760" y="173011" z="-3785" heading="21993" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-14811" y="173096" z="-3791" heading="22029" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-15074" y="173509" z="-3844" heading="23061" respawnTime="60sec" /> <!-- Ant -->
@@ -688,8 +758,6 @@
 			<npc id="20079" x="-15368" y="173905" z="-3885" heading="23061" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-15427" y="173984" z="-3895" heading="23061" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20082" x="-15480" y="174056" z="-3907" heading="23061" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-15254" y="174312" z="-3861" heading="9433" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-14951" y="174695" z="-3776" heading="9536" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-14890" y="175042" z="-3684" heading="15317" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-15111" y="175158" z="-3653" heading="26828" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-13324" y="176221" z="-3935" heading="6657" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -701,40 +769,26 @@
 			<npc id="20086" x="-13256" y="178496" z="-4200" heading="8835" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-12973" y="178893" z="-4193" heading="14668" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-12812" y="181039" z="-4174" heading="14200" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-12774" y="181528" z="-4160" heading="15767" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-12565" y="181969" z="-4116" heading="14290" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-12542" y="182446" z="-4115" heading="21514" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-12713" y="182908" z="-4122" heading="20363" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-8344" y="175672" z="-4080" heading="19135" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-8712" y="176440" z="-4214" heading="19135" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-8749" y="176425" z="-4208" heading="35251" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-8836" y="176293" z="-4200" heading="21594" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-8836" y="176293" z="-4200" heading="15913" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-9409" y="177989" z="-4052" heading="23697" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9409" y="177989" z="-4052" heading="34948" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-10536" y="177928" z="-4072" heading="34948" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-10616" y="177063" z="-4078" heading="47052" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10519" y="176696" z="-4121" heading="53194" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10438" y="176515" z="-4133" heading="53805" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9980" y="176279" z="-4140" heading="65121" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-9830" y="176267" z="-4141" heading="64176" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-9340" y="176196" z="-4165" heading="1833" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-8930" y="176449" z="-4201" heading="661" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-8616" y="176472" z="-4211" heading="661" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-8449" y="176112" z="-4160" heading="53850" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-8164" y="175537" z="-4057" heading="53453" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-8271" y="175099" z="-3984" heading="41713" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-8426" y="175075" z="-3971" heading="22646" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-8632" y="175384" z="-4024" heading="22646" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-8582" y="175457" z="-4044" heading="14551" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-8658" y="175924" z="-4132" heading="21357" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-8927" y="176329" z="-4147" heading="25181" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-9465" y="176758" z="-4163" heading="25873" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9687" y="177187" z="-4159" heading="19577" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-9801" y="177669" z="-4140" heading="18886" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-9706" y="178137" z="-4048" heading="18208" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-9721" y="178233" z="-4048" heading="18015" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9624" y="178707" z="-4011" heading="12135" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-9418" y="179146" z="-3960" heading="15872" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-9396" y="179638" z="-3945" heading="14075" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-9390" y="179687" z="-3944" heading="15208" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -742,28 +796,15 @@
 			<npc id="20087" x="-9288" y="180668" z="-3939" heading="15148" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-9185" y="181150" z="-3938" heading="13969" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20082" x="-9174" y="181199" z="-3938" heading="13969" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9286" y="181604" z="-4004" heading="24812" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-9337" y="181982" z="-4103" heading="9623" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-9307" y="182021" z="-4107" heading="9277" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9015" y="182414" z="-4111" heading="12545" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-8963" y="182605" z="-4111" heading="14193" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-8974" y="183091" z="-4122" heading="19359" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-9176" y="183420" z="-4145" heading="26172" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9604" y="183658" z="-4159" heading="28929" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-10076" y="183717" z="-4174" heading="36807" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-10076" y="183717" z="-4174" heading="37552" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10408" y="183387" z="-4125" heading="43537" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-10452" y="183303" z="-4098" heading="45506" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10630" y="182849" z="-4065" heading="44992" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-10858" y="182414" z="-4072" heading="43584" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-10858" y="182414" z="-4072" heading="43221" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-10943" y="181943" z="-4063" heading="54556" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-10538" y="181686" z="-4055" heading="64998" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-10187" y="181898" z="-4140" heading="12912" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-10043" y="182364" z="-4154" heading="14503" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-10051" y="182558" z="-4162" heading="14903" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-9801" y="182926" z="-4167" heading="2425" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-9491" y="182850" z="-4181" heading="51178" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-9479" y="182364" z="-4186" heading="47135" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-9572" y="181876" z="-4159" heading="46663" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-9988" y="181153" z="-4155" heading="43071" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -774,8 +815,6 @@
 			<npc id="20082" x="-11317" y="179677" z="-4083" heading="42754" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-11340" y="179231" z="-4082" heading="53880" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-11200" y="178964" z="-4076" heading="52956" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-11073" y="178434" z="-4061" heading="50535" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-11006" y="177943" z="-4046" heading="50535" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-11000" y="177896" z="-4045" heading="50535" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20088" x="-11000" y="177896" z="-4045" heading="50535" respawnTime="60sec" /> <!-- Ant Warrior Captain -->
 			<npc id="20082" x="-14128" y="192514" z="-4095" heading="4619" respawnTime="60sec" /> <!-- Ant Recruit -->
@@ -871,7 +910,6 @@
 			<npc id="20087" x="-16990" y="191946" z="-4319" heading="64236" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-16943" y="191929" z="-4332" heading="33106" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-17140" y="191868" z="-4269" heading="61662" respawnTime="60sec" /> <!-- Ant -->
-			<npc id="20087" x="-16683" y="191690" z="-4337" heading="63196" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20082" x="-16537" y="191659" z="-4344" heading="63420" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20082" x="-16100" y="191570" z="-4371" heading="63420" respawnTime="60sec" /> <!-- Ant Recruit -->
 			<npc id="20079" x="-15977" y="192042" z="-4394" heading="15521" respawnTime="60sec" /> <!-- Ant -->

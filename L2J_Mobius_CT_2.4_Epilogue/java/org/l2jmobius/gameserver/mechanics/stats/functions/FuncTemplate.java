@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
- * Function template.
+ * This class serves as a base template for defining various functions.<br>
+ * It provides a structured way to handle logic within the stats system.
  * @author mkizub, Zoey76
  */
 public class FuncTemplate
@@ -40,6 +41,17 @@ public class FuncTemplate
 	private final int _order;
 	private final double _value;
 	
+	/**
+	 * Creates a new instance of a {@code FuncTemplate}.<br>
+	 * This constructor initializes the function with specific conditions, stats, and values.<br>
+	 * It also determines the correct class to load based on the provided name.
+	 * @param attachCond The condition required to attach this template.
+	 * @param applyCond The condition required to apply this template.
+	 * @param functionName The name of the function used to identify the class.
+	 * @param order The priority order for this function.
+	 * @param stat The {@code Stat} type associated with this template.
+	 * @param value The numerical value assigned to this template.
+	 */
 	public FuncTemplate(Condition attachCond, Condition applyCond, String functionName, int order, Stat stat, double value)
 	{
 		final StatFunction function = StatFunction.valueOf(functionName.toUpperCase());
@@ -74,8 +86,8 @@ public class FuncTemplate
 	}
 	
 	/**
-	 * Gets the function stat.
-	 * @return the stat.
+	 * Retrieves the {@code Stat} associated with this template.
+	 * @return the {@code Stat} object.
 	 */
 	public Stat getStat()
 	{
@@ -83,8 +95,9 @@ public class FuncTemplate
 	}
 	
 	/**
-	 * Gets the function priority order.
-	 * @return the order
+	 * Retrieves the execution order of this template.<br>
+	 * This value determines the sequence in which functions are processed.
+	 * @return The integer representing the order.
 	 */
 	public int getOrder()
 	{
@@ -92,8 +105,9 @@ public class FuncTemplate
 	}
 	
 	/**
-	 * Gets the function value.
-	 * @return the value
+	 * Retrieves the numerical value associated with this template.<br>
+	 * This value is used during stat calculations.
+	 * @return The {@code double} value of the function.
 	 */
 	public double getValue()
 	{
@@ -101,12 +115,14 @@ public class FuncTemplate
 	}
 	
 	/**
-	 * Gets the functions for skills.
-	 * @param caster the caster
-	 * @param target the target
-	 * @param skill the skill
-	 * @param owner the owner
-	 * @return the function if conditions are met, {@code null} otherwise
+	 * Retrieves the {@code AbstractFunction} associated with a specific skill.<br>
+	 * This method uses the provided {@code caster}, {@code target}, and {@code skill} to find the correct function.<br>
+	 * It also considers the {@code owner} object for context.
+	 * @param caster The creature casting the skill.
+	 * @param target The creature receiving the effect.
+	 * @param skill The skill being executed.
+	 * @param owner The owner of the function or effect.
+	 * @return The resulting {@code AbstractFunction} object.
 	 */
 	public AbstractFunction getFunc(Creature caster, Creature target, Skill skill, Object owner)
 	{
@@ -114,12 +130,13 @@ public class FuncTemplate
 	}
 	
 	/**
-	 * Gets the functions for items.
-	 * @param caster the caster
-	 * @param target the target
-	 * @param item the item
-	 * @param owner the owner
-	 * @return the function if conditions are met, {@code null} otherwise
+	 * Retrieves the {@code AbstractFunction} associated with an {@code Item}.<br>
+	 * This method is used to determine specific logic based on a provided item.
+	 * @param caster The creature performing the action.
+	 * @param target The creature receiving the action.
+	 * @param item The item involved in the calculation.
+	 * @param owner The object that owns the function or item.
+	 * @return The resulting {@code AbstractFunction} for this context.
 	 */
 	public AbstractFunction getFunc(Creature caster, Creature target, Item item, Object owner)
 	{
@@ -127,13 +144,15 @@ public class FuncTemplate
 	}
 	
 	/**
-	 * Gets the functions for skills and items.
-	 * @param caster the caster
-	 * @param target the target
-	 * @param skill the skill
-	 * @param item the item
-	 * @param owner the owner
-	 * @return the function if conditions are met, {@code null} otherwise
+	 * Creates and returns a new {@code AbstractFunction} instance.<br>
+	 * It checks if the {@code caster} meets the required attachment conditions.<br>
+	 * If valid, it uses a constructor to initialize the function with provided values.
+	 * @param caster The creature performing the action.
+	 * @param target The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the calculation.
+	 * @param owner The object that owns the function template.
+	 * @return A new {@code AbstractFunction} instance or {@code null} if conditions fail or an error occurs.
 	 */
 	private AbstractFunction getFunc(Creature caster, Creature target, Skill skill, Item item, Object owner)
 	{

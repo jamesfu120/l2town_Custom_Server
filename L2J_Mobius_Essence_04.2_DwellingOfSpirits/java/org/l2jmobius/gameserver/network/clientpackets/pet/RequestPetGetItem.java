@@ -32,6 +32,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * This packet is sent by the client to request that a {@code Pet} obtain an item.<br>
+ * It handles the logic for interacting with items via pet mechanics.
+ */
 public class RequestPetGetItem extends ClientPacket
 {
 	private int _objectId;
@@ -45,7 +49,6 @@ public class RequestPetGetItem extends ClientPacket
 	@Override
 	protected void runImpl()
 	{
-		
 		final Item item = (Item) World.findObject(_objectId);
 		final Player player = getPlayer();
 		if ((item == null) || (player == null) || !player.hasPet())

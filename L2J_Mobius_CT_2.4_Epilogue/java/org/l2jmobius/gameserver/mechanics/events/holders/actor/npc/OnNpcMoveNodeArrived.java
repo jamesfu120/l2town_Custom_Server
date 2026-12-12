@@ -21,22 +21,38 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when an {@code Npc} successfully reaches a specific node in its path.<br>
+ * It provides data regarding the movement completion for use in custom mechanics or scripts.
  * @author UnAfraid
  */
 public class OnNpcMoveNodeArrived implements IBaseEvent
 {
 	private final Npc _npc;
 	
+	/**
+	 * Creates a new {@code OnNpcMoveNodeArrived} event instance.<br>
+	 * This method initializes the event with a specific {@code Npc}.
+	 * @param npc The {@code Npc} that has arrived at a move node.
+	 */
 	public OnNpcMoveNodeArrived(Npc npc)
 	{
 		_npc = npc;
 	}
 	
+	/**
+	 * Retrieves the {@code Npc} associated with this event.
+	 * @return the {@code Npc} instance.
+	 */
 	public Npc getNpc()
 	{
 		return _npc;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with the move node arrival.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

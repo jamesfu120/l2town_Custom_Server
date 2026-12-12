@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * The Class MultiSellChoose.
+ * Handles the client request to select a specific item from a multisell list.<br>
+ * This packet is used when a player interacts with a multisell NPC to choose which items to sell.
  */
 public class MultiSellChoose extends ClientPacket
 {
@@ -189,15 +190,13 @@ public class MultiSellChoose extends ClientPacket
 				
 				final List<Ingredient> ingredientsList = new ArrayList<>(entry.getIngredients().size());
 				
-				// Generate a list of distinct ingredients and counts in order to check if the correct item-counts
-				// are possessed by the player
+				// Generate a list of distinct ingredients and counts to verify if the player possesses the required items.
 				boolean newIng;
 				for (Ingredient e : entry.getIngredients())
 				{
 					newIng = true;
 					
-					// at this point, the template has already been modified so that enchantments are properly included
-					// whenever they need to be applied. Uniqueness of items is thus judged by item id AND enchantment level
+					// The template has been modified to include enchantments where necessary, so item uniqueness is now judged by both item ID and enchantment level.
 					for (int i = ingredientsList.size(); --i >= 0;)
 					{
 						final Ingredient ex = ingredientsList.get(i);
@@ -249,7 +248,21 @@ public class MultiSellChoose extends ClientPacket
 						// if this is not a list that maintains enchantment, check the count of all items that have the given id.
 						// otherwise, check only the count of items with exactly the needed enchantment level
 						final long required = ((PlayerConfig.ALT_BLACKSMITH_USE_RECIPES || !e.getMaintainIngredient()) ? (e.getItemCount() * _amount) : e.getItemCount());
-						if (inv.getInventoryItemCount(e.getItemId(), (list.getMaintainEnchantment() || (e.getEnchantLevel() > 0)) ? e.getEnchantLevel() : -1, false) < required)
+						final int enchantLevel = (list.getMaintainEnchantment() || (e.getEnchantLevel() > 0)) ? e.getEnchantLevel() : -1;
+						long available = inv.getInventoryItemCount(e.getItemId(), enchantLevel, false);
+						if (list.isNoAugmented())
+						{
+							// Augmented items cannot be exchanged in this list.
+							for (Item item : inv.getAllItemsByItemId(e.getItemId(), false))
+							{
+								if (item.isAugmented() && ((enchantLevel < 0) || (item.getEnchantLevel() == enchantLevel)))
+								{
+									available--;
+								}
+							}
+						}
+						
+						if (available < required)
 						{
 							final SystemMessage sm = new SystemMessage(SystemMessageId.S2_UNIT_S_OF_THE_ITEM_S1_IS_ARE_REQUIRED);
 							sm.addItemName(e.getTemplate());
@@ -304,14 +317,18 @@ public class MultiSellChoose extends ClientPacket
 							else
 							{
 								// for non-stackable items, one of two scenaria are possible:
-								// a) list maintains enchantment: get the instances that exactly match the requested enchantment level
-								// b) list does not maintain enchantment: get the instances with the LOWEST enchantment level
+								// List maintains enchantment returns instances matching the exact level, while list does not maintain enchantment returns instances with the lowest level.
 								
 								// a) if enchantment is maintained, then get a list of items that exactly match this enchantment
 								if (list.getMaintainEnchantment() || (e.getEnchantLevel() > 0))
 								{
 									// loop through this list and remove (one by one) each item until the required amount is taken.
 									final Collection<Item> inventoryContents = inv.getAllItemsByItemId(e.getItemId(), e.getEnchantLevel(), false);
+									if (list.isNoAugmented())
+									{
+										inventoryContents.removeIf(Item::isAugmented);
+									}
+									
 									final Iterator<Item> it = inventoryContents.iterator();
 									for (int i = 0; (i < (e.getItemCount() * _amount)) && it.hasNext(); i++)
 									{
@@ -337,8 +354,7 @@ public class MultiSellChoose extends ClientPacket
 								// b) enchantment is not maintained. Get the instances with the LOWEST enchantment level
 								{
 									// NOTE: There are 2 ways to achieve the above goal.
-									// 1) Get all items that have the correct itemId, loop through them until the lowest enchantment
-									// level is found. Repeat all this for the next item until proper count of items is reached.
+									// Get all items with the correct itemId and find the one with the lowest enchantment level, repeating this process until the required count is reached.
 									// 2) Get all items that have the correct itemId, sort them once based on enchantment level,
 									// and get the range of items that is necessary.
 									// Method 1 is faster for a small number of items to be exchanged.
@@ -346,8 +362,7 @@ public class MultiSellChoose extends ClientPacket
 									//
 									// EXPLANATION:
 									// Worst case scenario for algorithm 1 will make it run in a number of cycles given by:
-									// m*(2n-m+1)/2 where m is the number of items to be exchanged and n is the total
-									// number of inventory items that have a matching id.
+									// Calculate m*(2n-m+1)/2, where m is the number of items to be exchanged and n is the total number of inventory items with a matching ID.
 									// With algorithm 2 (sort), sorting takes n*log(n) time and the choice is done in a single cycle
 									// for case b (just grab the m first items) or in linear time for case a (find the beginning of items
 									// with correct enchantment, index x, and take all items from x to x+m).
@@ -364,16 +379,19 @@ public class MultiSellChoose extends ClientPacket
 									// // do Algorithm 2, sorting
 									//
 									// CURRENT IMPLEMENTATION:
-									// In general, it is going to be very rare for a person to do a massive exchange of non-stackable items
-									// For this reason, we assume that algorithm 1 will always suffice and we keep things simple.
-									// If, in the future, it becomes necessary that we optimize, the above discussion should make it clear
-									// what optimization exactly is necessary (based on the comments under "IDEALLY").
+									// Since it is rare for a person to perform a massive exchange of non-stackable items, we assume that algorithm 1 will always suffice and keep things simple.
+									// If future optimization becomes necessary, the discussion above clarifies which specific optimizations are required based on the comments under "IDEALLY".
 									//
 									
 									// choice 1. Small number of items exchanged. No sorting.
 									for (int i = 1; i <= (e.getItemCount() * _amount); i++)
 									{
 										final Collection<Item> inventoryContents = inv.getAllItemsByItemId(e.getItemId(), false);
+										if (list.isNoAugmented())
+										{
+											inventoryContents.removeIf(Item::isAugmented);
+										}
+										
 										itemToTake = inventoryContents.iterator().next();
 										
 										// get item with the LOWEST enchantment level from the inventory...
@@ -386,8 +404,7 @@ public class MultiSellChoose extends ClientPacket
 												{
 													itemToTake = item;
 													
-													// nothing will have enchantment less than 0. If a zero-enchanted
-													// item is found, just take it
+													// Take any item with an enchantment value of zero or greater.
 													if (itemToTake.getEnchantLevel() == 0)
 													{
 														break;

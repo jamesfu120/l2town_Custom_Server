@@ -24,13 +24,13 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  * @URL https://l2wiki.com/Devils_Strike_Back,_Advent_of_Balok
  */
 public class Q00181_DevilsStrikeBackAdventOfBalok extends Quest
@@ -74,15 +74,25 @@ public class Q00181_DevilsStrikeBackAdventOfBalok extends Quest
 		{
 			case "33044-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "reward":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 886750000, 414855000);
 				giveAdena(player, 37128000, true);
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				switch (getRandom(3))
 				{
 					case 0:

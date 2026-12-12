@@ -26,11 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is sent to the client to display the normal equipment upgrade system interface.<br>
+ * It provides the necessary data for the client to render the standard upgrade UI.
+ */
 public class ExShowUpgradeSystemNormal extends ServerPacket
 {
-	
 	private final UpgradeType _type;
 	
+	/**
+	 * This method creates a new {@code ExShowUpgradeSystemNormal} packet.<br>
+	 * It sets the upgrade type for the client display.
+	 * @param type The {@code UpgradeType} to be displayed.
+	 */
 	public ExShowUpgradeSystemNormal(UpgradeType type)
 	{
 		_type = type;

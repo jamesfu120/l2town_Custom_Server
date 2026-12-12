@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the response for purchasing an item from a commission.<br>
+ * It informs the client about the result of the {@code CommissionItem} purchase.
  * @author NosBit
  */
 public class ExResponseCommissionBuyItem extends ServerPacket
@@ -32,6 +34,12 @@ public class ExResponseCommissionBuyItem extends ServerPacket
 	
 	private final CommissionItem _commissionItem;
 	
+	/**
+	 * Creates a new {@code ExResponseCommissionBuyItem} packet.<br>
+	 * This packet is used to respond to a commission item purchase request.<br>
+	 * It stores the specific {@code CommissionItem} involved in the transaction.
+	 * @param commissionItem The {@code CommissionItem} associated with this response.
+	 */
 	public ExResponseCommissionBuyItem(CommissionItem commissionItem)
 	{
 		_commissionItem = commissionItem;

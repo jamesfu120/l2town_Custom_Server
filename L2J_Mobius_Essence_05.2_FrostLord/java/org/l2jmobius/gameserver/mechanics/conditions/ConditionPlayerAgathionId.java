@@ -25,21 +25,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerAgathionId.
+ * Checks if a player has a specific Agathion ID.<br>
+ * This condition is used to verify the identity of an active Agathion.<br>
+ * It returns {@code true} if the ID matches the required value.
  */
 public class ConditionPlayerAgathionId extends Condition
 {
 	private final int _agathionId;
 	
 	/**
-	 * Instantiates a new condition player agathion id.
-	 * @param agathionId the agathion id
+	 * Creates a new instance of {@code ConditionPlayerAgathionId}.<br>
+	 * This constructor sets the specific ID for the player's Agathion.
+	 * @param agathionId The unique identifier for the Agathion.
 	 */
 	public ConditionPlayerAgathionId(int agathionId)
 	{
 		_agathionId = agathionId;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is a player with a specific Agathion ID.<br>
+	 * This method validates the identity of the creature performing an action.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

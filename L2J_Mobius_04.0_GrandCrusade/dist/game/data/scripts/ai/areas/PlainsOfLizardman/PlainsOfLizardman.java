@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * Plains of Lizardmen AI.
+ * This class defines the artificial intelligence behavior for NPCs in the {@code PlainsOfLizardman} area.<br>
+ * It handles specific logic and interactions for entities within this region.
  * @author Gnacik, malyelfik
  */
 public class PlainsOfLizardman extends Script
@@ -87,14 +88,27 @@ public class PlainsOfLizardman extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code PlainsOfLizardman} class.<br>
+	 * This constructor initializes the attack and kill IDs for the area.<br>
+	 * It registers specific NPCs that can be attacked or killed.
+	 */
 	private PlainsOfLizardman()
 	{
 		addAttackId(FANTASY_MUSHROOM, RAINBOW_FROG, STICKY_MUSHROOM, ENERGY_PLANT, TANTA_SUMMONER);
 		addKillId(TANTA_LIZARDMEN);
 	}
 	
+	/**
+	 * Handles specific events for the Plains of Lizardman area.<br>
+	 * This method processes logic when a {@code fantasy_mushroom} event occurs.<br>
+	 * It triggers skills and updates targets based on nearby objects.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("fantasy_mushroom") && (npc != null) && (player != null))
 		{
@@ -107,10 +121,16 @@ public class PlainsOfLizardman extends Script
 			});
 			npc.doDie(player);
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles special logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method triggers specific skills or behaviors based on the NPC type.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -147,19 +167,27 @@ public class PlainsOfLizardman extends Script
 					npc.setInvul(true);
 					World.forEachVisibleObjectInRange(npc, Attackable.class, 1000, monster ->
 					{
-						if ((monster.getId() == TANTA_MAGICIAN) || (monster.getId() == TANTA_SCOUT))
+						final int monsterId = monster.getId();
+						if ((monsterId == TANTA_MAGICIAN) || (monsterId == TANTA_SCOUT))
 						{
 							monster.setRunning();
 							monster.getAI().setIntentionMoveTo(new Location(npc.getX(), npc.getY(), npc.getZ(), 0));
 						}
 					});
-					startQuestTimer("fantasy_mushroom", 4000, npc, attacker);
+					startScriptTimer("fantasy_mushroom", 4000, npc, attacker);
 				}
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles special logic such as spawning new entities or applying effects.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -216,6 +244,14 @@ public class PlainsOfLizardman extends Script
 		}
 	}
 	
+	/**
+	 * Casts a random buff on an {@code Npc} based on provided probabilities.<br>
+	 * It selects one skill from the {@code buffs} array using weighted chances.
+	 * @param npc The {@code Npc} that will cast the skill.
+	 * @param chance1 The probability threshold for the third buff in the array.
+	 * @param chance2 The probability threshold for the second buff in the array.
+	 * @param buffs A variable number of {@code SkillHolder} objects containing the skills to choose from.
+	 */
 	private void castRandomBuff(Npc npc, int chance1, int chance2, SkillHolder... buffs)
 	{
 		final int rand = getRandom(100);
@@ -233,6 +269,13 @@ public class PlainsOfLizardman extends Script
 		}
 	}
 	
+	/**
+	 * Causes an {@code Npc} to die and cast a specific skill on a {@code Playable} target.<br>
+	 * This method also spawns an invisible NPC to perform the skill execution.
+	 * @param npc The {@code Npc} that will perform the action.
+	 * @param target The {@code Playable} entity receiving the skill.
+	 * @param skill The {@code SkillHolder} representing the skill to be cast.
+	 */
 	@Override
 	protected void castSkill(Npc npc, Playable target, SkillHolder skill)
 	{
@@ -240,6 +283,11 @@ public class PlainsOfLizardman extends Script
 		super.castSkill(addSpawn(INVISIBLE_NPC, npc, false, 6000), target, skill);
 	}
 	
+	/**
+	 * This is the entry point for the {@code PlainsOfLizardman} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new PlainsOfLizardman();

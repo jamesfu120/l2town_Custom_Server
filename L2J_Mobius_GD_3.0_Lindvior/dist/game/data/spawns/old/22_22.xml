@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="giran06_2222_01" minZ="-3720" maxZ="-2920">
+				<node x="70944" y="131260" />
+				<node x="75076" y="131212" />
+				<node x="74152" y="134412" />
+				<node x="72592" y="133828" />
+			</territory>
+		</territories>
+		<npc id="20199" count="2" respawnTime="33sec" /> <!-- Amber Basilisk -->
+		<npc id="20267" count="3" respawnTime="33sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="2" respawnTime="33sec" /> <!-- Breka Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran06_2222_02" minZ="-3728" maxZ="-3128">
+				<node x="75060" y="131224" />
+				<node x="78232" y="131232" />
+				<node x="76840" y="133124" />
+				<node x="74752" y="132472" />
+			</territory>
+		</territories>
+		<npc id="20199" count="2" respawnTime="33sec" /> <!-- Amber Basilisk -->
+		<npc id="20267" count="1" respawnTime="33sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="2" respawnTime="33sec" /> <!-- Breka Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran06_2222_03" minZ="-3768" maxZ="-2968">
+				<node x="88284" y="131212" />
+				<node x="91352" y="131240" />
+				<node x="90252" y="133484" />
+				<node x="88708" y="133620" />
+			</territory>
+		</territories>
+		<npc id="20269" count="2" respawnTime="33sec" /> <!-- Breka Orc Shaman -->
+		<npc id="20270" count="2" respawnTime="33sec" /> <!-- Breka Orc Prefect -->
+		<npc id="20271" count="1" respawnTime="33sec" /> <!-- Breka Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="giran06_2222_04" minZ="-3700" maxZ="-3100">
+				<node x="91436" y="131228" />
+				<node x="95288" y="131196" />
+				<node x="94504" y="133400" />
+				<node x="90596" y="133092" />
+			</territory>
+		</territories>
+		<npc id="20199" count="2" respawnTime="33sec" /> <!-- Amber Basilisk -->
+		<npc id="20267" count="3" respawnTime="33sec" /> <!-- Breka Orc -->
+		<npc id="20268" count="2" respawnTime="33sec" /> <!-- Breka Orc Archer -->
+	</spawn>
+	<spawn name="22_22">
+		<group>
+			<npc id="32252" x="73339" y="133935" z="-3528" heading="20960" respawnTime="60sec" /> <!-- Caravaner Gort -->
+			<npc id="32487" x="72540" y="148050" z="-3312" respawnTime="60sec" /> <!-- Mark -->
+			<npc id="32641" x="86792" y="162422" z="-3584" heading="7560" respawnTime="60sec" /> <!-- Dr. Helvetica -->
+			<npc id="32642" x="86816" y="162256" z="-3568" heading="49152" respawnTime="60sec" /> <!-- Broken Golem Control Device -->
+			<npc id="32646" x="86641" y="162261" z="-3584" heading="8072" respawnTime="60sec" /> <!-- Katensa -->
+		</group>
+	</spawn>
+</list>

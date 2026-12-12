@@ -22,13 +22,27 @@ package org.l2jmobius.gameserver.entity.actor.status;
 
 import org.l2jmobius.gameserver.entity.actor.instance.StaticObject;
 
+/**
+ * Represents the status effects and properties specific to a {@code StaticObject}.<br>
+ * This class handles how static world objects interact with the game's status system.
+ */
 public class StaticObjectStatus extends CreatureStatus
 {
+	/**
+	 * Creates a new {@code StaticObjectStatus} instance.<br>
+	 * This constructor initializes the status for a specific character.
+	 * @param activeChar The {@code StaticObject} associated with this status.
+	 */
 	public StaticObjectStatus(StaticObject activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the {@code StaticObject} associated with this status.<br>
+	 * This method returns the active character object.
+	 * @return the current {@code StaticObject}
+	 */
 	@Override
 	public StaticObject getActiveChar()
 	{

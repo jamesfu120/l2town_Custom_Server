@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.item.type;
 
 /**
- * EtcItem Type enumerated.
+ * This class defines the enumeration of {@code EtcItem} types.<br>
+ * It categorizes various miscellaneous items used within the game world.
  */
 public enum EtcItemType implements ItemType
 {
@@ -46,6 +47,8 @@ public enum EtcItemType implements ItemType
 	MATURECROP,
 	ENCHT_WP,
 	ENCHT_AM,
+	ENCHT_AM_DOWN,
+	ENCHT_WP_DOWN,
 	GIANT_ENCHT_WP,
 	GIANT_ENCHT_AM,
 	BLESS_ENCHT_WP,
@@ -100,7 +103,9 @@ public enum EtcItemType implements ItemType
 	ENSOUL_STONE;
 	
 	/**
-	 * @return the ID of the item after applying the mask.
+	 * Returns the bitmask associated with this item type.<br>
+	 * This value is used for filtering and identification purposes.
+	 * @return The integer mask value.
 	 */
 	@Override
 	public int mask()

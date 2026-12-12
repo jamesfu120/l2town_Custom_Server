@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00365_DevilsLegacy;
 
@@ -28,7 +32,7 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
  * Devil's Legacy (365)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00365_DevilsLegacy extends Quest
 {
@@ -89,20 +93,20 @@ public class Q00365_DevilsLegacy extends Quest
 		
 		switch (event)
 		{
-			case "30095-02.htm":
+			case "landolf_q0365_03.htm":
 			{
 				qs.startQuest();
 				qs.setMemoState(1);
 				htmltext = event;
 				break;
 			}
-			case "30095-05.html":
+			case "landolf_q0365_06.html":
 			{
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
-			case "30095-06.html":
+			case "landolf_q0365_07.html":
 			{
 				htmltext = event;
 				break;
@@ -111,15 +115,15 @@ public class Q00365_DevilsLegacy extends Quest
 			{
 				if (!qs.isMemoState(1))
 				{
-					htmltext = "30092-04.html";
+					htmltext = "collob_q0365_05.html";
 				}
 				else if (!hasQuestItems(player, PIRATES_TREASURE_CHEST))
 				{
-					htmltext = "30092-02.html";
+					htmltext = "collob_q0365_03.html";
 				}
 				else if (player.getAdena() < 600)
 				{
-					htmltext = "30092-03.html";
+					htmltext = "collob_q0365_04.html";
 				}
 				else
 				{
@@ -149,7 +153,7 @@ public class Q00365_DevilsLegacy extends Quest
 							itemId = ANIMAL_BONE;
 						}
 						
-						htmltext = "30092-05.html";
+						htmltext = "collob_q0365_06.html";
 					}
 					else
 					{
@@ -191,12 +195,54 @@ public class Q00365_DevilsLegacy extends Quest
 						npc.doCast(POISON.getSkill());
 						npc.setCurrentMp(npc.getMaxMp());
 						qs.setMemoState(2);
-						htmltext = "30092-06.html";
+						htmltext = "collob_q0365_07.html";
 					}
 					
 					takeItems(player, PIRATES_TREASURE_CHEST, 1);
 					takeItems(player, Inventory.ADENA_ID, 600);
 					rewardItems(player, itemId, 1);
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		switch (npc.getId())
+		{
+			case RANDOLF:
+			{
+				if (qs.isCreated())
+				{
+					htmltext = ((player.getLevel() >= MIN_LEVEL) ? "landolf_q0365_01.htm" : "landolf_q0365_02.html");
+				}
+				else if (qs.isStarted())
+				{
+					if (hasQuestItems(player, PIRATES_TREASURE_CHEST))
+					{
+						final long chestCount = getQuestItemsCount(player, PIRATES_TREASURE_CHEST);
+						giveAdena(player, (chestCount * 400) + 19800, true);
+						takeItems(player, PIRATES_TREASURE_CHEST, -1);
+						htmltext = "landolf_q0365_05.html";
+					}
+					else
+					{
+						htmltext = "landolf_q0365_04.html";
+					}
+				}
+				break;
+			}
+			case COLLOB:
+			{
+				if (qs.isStarted())
+				{
+					htmltext = (qs.isMemoState(1) ? "collob_q0365_01.html" : "collob_q0365_02.html");
 				}
 				break;
 			}
@@ -213,47 +259,5 @@ public class Q00365_DevilsLegacy extends Quest
 		{
 			giveItemRandomly(qs.getPlayer(), npc, PIRATES_TREASURE_CHEST, 1, 0, MOBS.get(npc.getId()), true);
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case RANDOLF:
-			{
-				if (qs.isCreated())
-				{
-					htmltext = ((player.getLevel() >= MIN_LEVEL) ? "30095-01.htm" : "30095-03.html");
-				}
-				else if (qs.isStarted())
-				{
-					if (hasQuestItems(player, PIRATES_TREASURE_CHEST))
-					{
-						final long chestCount = getQuestItemsCount(player, PIRATES_TREASURE_CHEST);
-						giveAdena(player, (chestCount * 400) + 19800, true);
-						takeItems(player, PIRATES_TREASURE_CHEST, -1);
-						htmltext = "30095-04.html";
-					}
-					else
-					{
-						htmltext = "30095-07.html";
-					}
-				}
-				break;
-			}
-			case COLLOB:
-			{
-				if (qs.isStarted())
-				{
-					htmltext = (qs.isMemoState(1) ? "30092-01.html" : "30092-07.html");
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 }

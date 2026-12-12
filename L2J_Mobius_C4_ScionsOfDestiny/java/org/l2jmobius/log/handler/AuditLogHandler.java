@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for audit events.
+ */
 public class AuditLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for processing audit logs.
+	 * @throws IOException if an error occurs during initialization
+	 */
 	public AuditLogHandler() throws IOException
 	{
 		super();

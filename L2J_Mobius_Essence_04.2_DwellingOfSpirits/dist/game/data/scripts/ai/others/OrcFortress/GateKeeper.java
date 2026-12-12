@@ -27,17 +27,33 @@ import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class handles the logic for the gatekeeper NPC in the Orc Fortress.<br>
+ * It manages player interactions and access permissions at the fortress entrance.
  * @author Serenitty
  */
 public class GateKeeper extends Script
 {
 	private static final int GATEKEEPER = 34146;
 	
+	/**
+	 * Private constructor for the {@code GateKeeper} class.<br>
+	 * This constructor registers the unique ID for the first talk script.<br>
+	 * It prevents other classes from creating new instances of this class.
+	 */
 	private GateKeeper()
 	{
 		addFirstTalkId(GATEKEEPER);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method checks if the player belongs to the clan that owns the Orc Fortress.<br>
+	 * If the requirements are not met, it returns a specific HTML file.<br>
+	 * Otherwise, it proceeds with the default script behavior.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} containing the HTML content to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -50,6 +66,11 @@ public class GateKeeper extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code GateKeeper} class.<br>
+	 * It initializes a new instance of the {@code GateKeeper} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GateKeeper();

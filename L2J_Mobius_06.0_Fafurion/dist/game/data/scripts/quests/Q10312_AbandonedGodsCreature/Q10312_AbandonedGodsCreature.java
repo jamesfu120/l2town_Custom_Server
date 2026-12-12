@@ -30,7 +30,7 @@ import quests.Q10310_TwistedCreationTree.Q10310_TwistedCreationTree;
 /**
  * Abandoned God's Creature (10312)
  * @URL https://l2wiki.com/Abandoned_God%27s_Creature
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10312_AbandonedGodsCreature extends Quest
 {
@@ -82,12 +82,22 @@ public class Q10312_AbandonedGodsCreature extends Quest
 			}
 			case "33031-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "gift1":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, WARSMITH_HOLDER, 1);
 				giveItems(player, REORINS_MOLD, 1);
 				giveItems(player, ARCSMITH_ANVIL, 1);
@@ -99,6 +109,11 @@ public class Q10312_AbandonedGodsCreature extends Quest
 			}
 			case "gift2":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, EAR, 2);
 				addExpAndSp(player, 46847289, 11243);
 				qs.exitQuest(false, true);
@@ -107,6 +122,11 @@ public class Q10312_AbandonedGodsCreature extends Quest
 			}
 			case "gift3":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, POUCH, 2);
 				addExpAndSp(player, 46847289, 11243);
 				qs.exitQuest(false, true);

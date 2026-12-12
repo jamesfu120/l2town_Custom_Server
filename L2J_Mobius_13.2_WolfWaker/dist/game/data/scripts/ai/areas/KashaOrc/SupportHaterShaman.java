@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
- * Kasha Orc Elite Shaman AI.<br>
- * Shows strong aggression towards support characters (e.g., healers).
+ * This class defines the AI behavior for a Kasha Orc Elite Shaman.<br>
+ * It causes the NPC to show strong aggression towards support characters like healers.
  * @author Notorion
  */
 public class SupportHaterShaman extends Script
@@ -52,6 +52,10 @@ public class SupportHaterShaman extends Script
 	// Leash reaction time.
 	private static final int CHECK_INTERVAL = 3000;
 	
+	/**
+	 * Initializes a new instance of the {@code SupportHaterShaman} class.<br>
+	 * This constructor registers the required IDs for spawning, attacking, seeing skills, and killing.
+	 */
 	public SupportHaterShaman()
 	{
 		addSpawnId(SHAMAN_ID);
@@ -60,29 +64,28 @@ public class SupportHaterShaman extends Script
 		addKillId(SHAMAN_ID);
 	}
 	
+	/**
+	 * Handles specific script events for the {@code Npc}.<br>
+	 * This method checks if the {@code Npc} has moved too far from its home location.<br>
+	 * If it exceeds the limit, the {@code Npc} will reset its actions and teleport back.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onSpawn(Npc npc)
-	{
-		// Records the initial point.
-		npc.getVariables().set("HomeX", npc.getX());
-		npc.getVariables().set("HomeY", npc.getY());
-		npc.getVariables().set("HomeZ", npc.getZ());
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("check_leash"))
 		{
 			if ((npc == null) || npc.isDead() || !npc.isInCombat())
 			{
-				return super.onEvent(event, npc, player);
+				return;
 			}
 			
 			final int homeX = npc.getVariables().getInt("HomeX", 0);
 			if (homeX == 0)
 			{
-				return super.onEvent(event, npc, player);
+				return;
 			}
 			
 			final int homeY = npc.getVariables().getInt("HomeY", 0);
@@ -100,24 +103,56 @@ public class SupportHaterShaman extends Script
 			}
 			else
 			{
-				startQuestTimer("check_leash", CHECK_INTERVAL, npc, null);
+				startScriptTimer("check_leash", CHECK_INTERVAL, npc);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It saves the initial spawn coordinates into the NPC variables.<br>
+	 * These values are used to track the home position.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		// Records the initial point.
+		npc.getVariables().set("HomeX", npc.getX());
+		npc.getVariables().set("HomeY", npc.getY());
+		npc.getVariables().set("HomeZ", npc.getZ());
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages leash timers and calls the base behavior.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
-		if (getQuestTimer("check_leash", npc, null) == null)
+		if (!hasScriptTimer("check_leash", npc))
 		{
-			startQuestTimer("check_leash", CHECK_INTERVAL, npc, null);
+			startScriptTimer("check_leash", CHECK_INTERVAL, npc);
 		}
 		
 		super.onAttack(npc, attacker, damage, isSummon, skill);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a skill being cast.<br>
+	 * This method checks if the {@code Npc} should switch its target to the {@code Player} caster.<br>
+	 * It triggers a high hatred reaction if the skill was not aimed at the {@code Npc}.
+	 * @param npc The {@code Npc} entity observing the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param targets A collection of {@code WorldObject} entities hit by the skill.
+	 * @param isSummon Whether the skill was performed by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -163,13 +198,26 @@ public class SupportHaterShaman extends Script
 		super.onSkillSee(npc, caster, skill, targets, isSummon);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It cancels the leash check timer for the specific {@code Npc}.<br>
+	 * It then calls the parent {@code onKill} method.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Whether the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimer("check_leash", npc, null);
+		cancelScriptTimer("check_leash", npc);
 		super.onKill(npc, killer, isSummon);
 	}
 	
+	/**
+	 * This method serves as the entry point for the application.<br>
+	 * It initializes a new instance of {@code SupportHaterShaman}.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SupportHaterShaman();

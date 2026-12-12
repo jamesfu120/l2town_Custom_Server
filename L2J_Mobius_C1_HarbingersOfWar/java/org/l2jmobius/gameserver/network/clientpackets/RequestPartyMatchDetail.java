@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMatchDetail;
 
 /**
+ * This packet is sent by the client to request specific details about a party match.<br>
+ * It allows the server to provide information regarding a {@code MatchingRoom}.
  * @author Mobius
  */
 public class RequestPartyMatchDetail extends ClientPacket

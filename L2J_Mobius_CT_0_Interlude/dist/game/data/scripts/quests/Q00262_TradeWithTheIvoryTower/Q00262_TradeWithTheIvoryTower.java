@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Trade With The Ivory Tower (262)
+ */
 public class Q00262_TradeWithTheIvoryTower extends Quest
 {
 	// Item
@@ -51,7 +54,7 @@ public class Q00262_TradeWithTheIvoryTower extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30137-03.htm"))
+		if (event.equals("30137-03.htm") && st.isCreated() && (player.getLevel() >= 8))
 		{
 			st.startQuest();
 		}

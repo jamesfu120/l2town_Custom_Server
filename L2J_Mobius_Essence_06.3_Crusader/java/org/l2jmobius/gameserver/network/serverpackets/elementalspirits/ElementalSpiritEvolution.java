@@ -26,10 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * Handles the packet for evolving an {@code ElementalSpirit}.<br>
+ * This class informs the client about changes occurring during the evolution process.
  * @author JoeAlisson
  */
 public class ElementalSpiritEvolution extends UpdateElementalSpiritPacket
 {
+	/**
+	 * Creates a new {@code ElementalSpiritEvolution} packet.<br>
+	 * This packet updates the evolution status of an elemental spirit for a specific player.
+	 * @param player The {@code Player} who owns the spirit.
+	 * @param type The {@code byte} identifier for the spirit type.
+	 * @param evolved A {@code boolean} indicating if the spirit is currently evolved.
+	 */
 	public ElementalSpiritEvolution(Player player, byte type, boolean evolved)
 	{
 		super(player, type, evolved);

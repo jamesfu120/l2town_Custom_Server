@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IParseBoardHandler;
 
 /**
- * Homepage board.
+ * Handles the logic for the homepage community board.<br>
+ * This class manages how players interact with the main board content.
  * @author Zoey76
  */
 public class HomepageBoard implements IParseBoardHandler
@@ -32,12 +33,25 @@ public class HomepageBoard implements IParseBoardHandler
 		"_bbslink"
 	};
 	
+	/**
+	 * Retrieves the list of valid commands for this board.<br>
+	 * This method returns the internal {@code COMMANDS} array.
+	 * @return an array of {@code String} objects representing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Handles the execution of a specific command.<br>
+	 * This method processes the input from a {@code Player}.<br>
+	 * It sends the corresponding HTML content to the user.
+	 * @param command The string name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{

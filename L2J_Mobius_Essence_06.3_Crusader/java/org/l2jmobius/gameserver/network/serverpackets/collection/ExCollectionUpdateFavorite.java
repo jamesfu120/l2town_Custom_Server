@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet updates the favorite status of an item in a collection.<br>
+ * It informs the client to refresh the visual state of the user's favorites.
  * @author Berezkin Nikolay
  */
 public class ExCollectionUpdateFavorite extends ServerPacket
@@ -33,6 +35,12 @@ public class ExCollectionUpdateFavorite extends ServerPacket
 	private final int _isAdd;
 	private final int _collectionId;
 	
+	/**
+	 * Updates the favorite status of a specific collection.<br>
+	 * This packet handles adding or removing items from favorites.
+	 * @param isAdd The value to determine if the item is being added or removed.
+	 * @param collectionId The unique identifier for the collection.
+	 */
 	public ExCollectionUpdateFavorite(int isAdd, int collectionId)
 	{
 		_isAdd = isAdd;

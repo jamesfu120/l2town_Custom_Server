@@ -30,25 +30,50 @@ import org.l2jmobius.gameserver.entity.actor.enums.npc.AIType;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 
 /**
+ * Handles the artificial intelligence for friendly non-player characters.<br>
+ * This class manages behaviors for {@code NPC} entities that do not attack players.<br>
+ * It extends {@code AttackableAI} to provide basic interaction logic.
  * @author Sdw, Mobius
  */
 public class FriendlyNpcAI extends AttackableAI
 {
+	/**
+	 * Creates a new instance of {@code FriendlyNpcAI}.<br>
+	 * This constructor initializes the AI for a specific entity.
+	 * @param attackable The {@code Attackable} entity that will use this AI.
+	 */
 	public FriendlyNpcAI(Attackable attackable)
 	{
 		super(attackable);
 	}
 	
+	/**
+	 * This method is called when an entity attacks the NPC.<br>
+	 * It allows the AI to react to the {@code attacker}.
+	 * @param attacker The {@code WorldObject} that initiated the attack.
+	 */
 	@Override
 	public void notifyActionAttacked(WorldObject attacker)
 	{
 	}
 	
+	/**
+	 * Notifies the AI that a specific object has become aggressive.<br>
+	 * This method updates the internal state of the NPC based on the target and its aggression level.
+	 * @param target The {@code WorldObject} that is initiating the aggression.
+	 * @param aggro The intensity level of the aggression as an {@code int}.
+	 */
 	@Override
 	public void notifyActionAggression(WorldObject target, int aggro)
 	{
 	}
 	
+	/**
+	 * Sets the AI's current intention to attack a specific target.<br>
+	 * This method updates the {@code _intention} state and starts the attack task.<br>
+	 * It ensures the actor is not currently casting or blocked before proceeding.
+	 * @param target The {@code WorldObject} that the AI will focus on attacking.
+	 */
 	@Override
 	public synchronized void setIntentionAttack(WorldObject target)
 	{
@@ -85,6 +110,11 @@ public class FriendlyNpcAI extends AttackableAI
 		notifyActionThink();
 	}
 	
+	/**
+	 * Handles the logic for an NPC attacking a target.<br>
+	 * It checks if the target is alive and within range.<br>
+	 * The method decides whether to move toward the target or perform an attack.
+	 */
 	@Override
 	protected void thinkAttack()
 	{
@@ -140,8 +170,9 @@ public class FriendlyNpcAI extends AttackableAI
 				
 				if (!npc.isInsideRadius2D(newX, newY, 0, collision))
 				{
-					final int newZ = npc.getZ() + 30;
-					if (GeoEngine.getInstance().canMoveToTarget(npc.getX(), npc.getY(), npc.getZ(), newX, newY, newZ, npc.getInstanceWorld()))
+					final int npcZ = npc.getZ();
+					final int newZ = npcZ + 30;
+					if (GeoEngine.getInstance().canMoveToTarget(npc.getX(), npc.getY(), npcZ, newX, newY, newZ, npc.getInstanceWorld()))
 					{
 						moveTo(newX, newY, newZ);
 					}
@@ -155,9 +186,12 @@ public class FriendlyNpcAI extends AttackableAI
 			final double distance = npc.calculateDistance2D(originalAttackTarget);
 			if (distance <= (60 + combinedCollision))
 			{
-				int posX = npc.getX();
-				int posY = npc.getY();
-				final int posZ = npc.getZ() + 30;
+				final int npcX = npc.getX();
+				final int npcY = npc.getY();
+				final int npcZ = npc.getZ();
+				int posX = npcX;
+				int posY = npcY;
+				final int posZ = npcZ + 30;
 				if (originalAttackTarget.getX() < posX)
 				{
 					posX += 300;
@@ -176,7 +210,7 @@ public class FriendlyNpcAI extends AttackableAI
 					posY -= 300;
 				}
 				
-				if (GeoEngine.getInstance().canMoveToTarget(npc.getX(), npc.getY(), npc.getZ(), posX, posY, posZ, npc.getInstanceWorld()))
+				if (GeoEngine.getInstance().canMoveToTarget(npcX, npcY, npcZ, posX, posY, posZ, npc.getInstanceWorld()))
 				{
 					setIntentionMoveTo(new Location(posX, posY, posZ, 0));
 				}
@@ -187,7 +221,9 @@ public class FriendlyNpcAI extends AttackableAI
 		final double dist = npc.calculateDistance2D(originalAttackTarget);
 		final int dist2 = (int) dist - collision;
 		int range = npc.getPhysicalAttackRange() + combinedCollision;
-		if (originalAttackTarget.isMoving())
+		final boolean targetIsMoving = originalAttackTarget.isMoving();
+		
+		if (targetIsMoving)
 		{
 			range += 50;
 			if (npc.isMoving())
@@ -198,7 +234,7 @@ public class FriendlyNpcAI extends AttackableAI
 		
 		if ((dist2 > range) || !GeoEngine.getInstance().canSeeTarget(npc, originalAttackTarget))
 		{
-			if (originalAttackTarget.isMoving())
+			if (targetIsMoving)
 			{
 				range -= 100;
 			}
@@ -215,6 +251,12 @@ public class FriendlyNpcAI extends AttackableAI
 		_actor.doAutoAttack(originalAttackTarget);
 	}
 	
+	/**
+	 * Handles the logic for performing a skill cast.<br>
+	 * It checks if the target is still valid.<br>
+	 * It moves the actor to the target if necessary.<br>
+	 * Finally, it executes the {@code doCast} action.
+	 */
 	@Override
 	protected void thinkCast()
 	{

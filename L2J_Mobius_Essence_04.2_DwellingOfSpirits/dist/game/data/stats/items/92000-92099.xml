@@ -11,6 +11,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92001" name="Wind Spirit Ore Fragment" type="EtcItem">
 		<!-- Contains the power of Wind. Double-click to acquire 9300 Wind Attribute XP points. -->
@@ -23,6 +24,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92002" name="Earth Spirit Jewel Shard" type="EtcItem">
 		<!-- Contains the power of Earth. Double-click to acquire 9300 Earth Attribute XP points. -->
@@ -35,6 +37,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="AddSpiritExp" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92003" name="Special Shots Pack" type="EtcItem">
 		<!-- Double-click to obtain Sayha's Blessing (Event, required level: 1-75, 10 pcs.), 30 Soulshot Tickets (Event), 500 Spirit Ore. Can be used only once a day per account. -->
@@ -47,6 +50,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="1902">
 			<player levelRange="1;75" />
 		</conditions>
@@ -64,6 +68,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92005" name="Inventory Expansion Ticket Lv. 2" type="EtcItem">
 		<!-- Required for learning Expand Inventory Lv. 2. <Classes>. All classes. <Skill effect>. Inventory slots +20. Note!. You must have the skill of the previous level to upgrade it to the next level. -->
@@ -73,6 +78,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92006" name="Inventory Expansion Ticket Lv. 3" type="EtcItem">
 		<!-- Required for learning Expand Inventory Lv. 3. <Classes>. All classes. <Skill effect>. Inventory slots +30. Note!. You must have the skill of the previous level to upgrade it to the next level. -->
@@ -82,6 +88,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92007" name="Inventory Expansion Ticket Lv. 4" type="EtcItem">
 		<!-- Required for learning Expand Inventory Lv. 4. <Classes>. All classes. <Skill effect>. Inventory slots +40. Note!. You must have the skill of the previous level to upgrade it to the next level. -->
@@ -91,6 +98,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92008" name="Inventory Expansion Ticket Lv. 5" type="EtcItem">
 		<!-- Required for learning Expand Inventory Lv. 5. <Classes>. All classes. <Skill effect>. Inventory slots +50. Note!. You must have the skill of the previous level to upgrade it to the next level. -->
@@ -100,6 +108,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92009" name="Shiny Unidentified Rock" type="EtcItem">
 		<!-- Double-click to obtain one of the specified items. -->
@@ -113,6 +122,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91032" min="1" max="1" chance="11.11111" /> <!-- Fire Spirit Evolution Stone -->
 			<item id="91033" min="1" max="1" chance="11.11111" /> <!-- Wind Spirit Evolution Stone -->
@@ -136,6 +146,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2409" min="1" max="1" chance="100" /> <!-- Majestic Robe -->
 			<item id="90478" min="1" max="1" chance="100" /> <!-- Majestic Circlet (Robe) -->
@@ -154,6 +165,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="5775" min="1" max="1" chance="100" /> <!-- Majestic Gauntlets (Light) -->
 			<item id="5787" min="1" max="1" chance="100" /> <!-- Majestic Boots (Light) -->
@@ -172,6 +184,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2407" min="1" max="1" chance="100" /> <!-- Dark Crystal Robe -->
 			<item id="5767" min="1" max="1" chance="100" /> <!-- Dark Crystal Gloves (Robe) -->
@@ -190,6 +203,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="5766" min="1" max="1" chance="100" /> <!-- Dark Crystal Gloves (Light) -->
 			<item id="5778" min="1" max="1" chance="100" /> <!-- Dark Crystal Boots (Light) -->
@@ -209,6 +223,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="5771" min="1" max="1" chance="100" /> <!-- Gauntlets of Nightmare (Heavy) -->
 			<item id="5783" min="1" max="1" chance="100" /> <!-- Boots of Nightmare (Heavy) -->
@@ -227,6 +242,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2382" min="1" max="1" chance="100" /> <!-- Tallum Plate Armor -->
 			<item id="5768" min="1" max="1" chance="100" /> <!-- Tallum Gloves (Heavy) -->
@@ -245,6 +261,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="2" max="2" chance="100" /> <!-- Sayha's Blessing -->
 		</capsuled_items>
@@ -293,6 +310,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49487" min="20" max="20" chance="4" /> <!-- Soulshot Ticket (Tradable within account) -->
 			<item id="49674" min="5" max="5" chance="4" /> <!-- XP Growth Scroll -->
@@ -333,6 +351,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" chance="100" /> <!-- Talisman of Eva -->
 			<item id="92017" min="10" max="10" chance="100" /> <!-- Scroll: Enchant Talisman of Eva -->
@@ -346,6 +365,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92022" name="Letter P" type="EtcItem">
 		<!-- Combine with other letters to create a special word and get a reward! -->
@@ -355,6 +375,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92023" name="+9 Ring of Insolence Pack" type="EtcItem">
 		<!-- Double-click to obtain Ring of Insolence +9. -->
@@ -365,6 +386,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="92024" name="+9 Dragon Valley's Earring Box" type="EtcItem">
 		<!-- Double-click to obtain Dragon Valley's Earring +9. -->
@@ -376,6 +398,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91953" min="1" max="1" minEnchant="9" maxEnchant="9" chance="100" /> <!-- Dragon Valley's Earring -->
 		</capsuled_items>
@@ -392,6 +415,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90836" min="1" max="1" chance="100" /> <!-- Hero's XP Amulet - 7-day -->
 			<item id="91692" min="1" max="1" chance="100" /> <!-- Blessing of Plenty - 100% (Event) - 3-day -->
@@ -408,6 +432,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2383" min="1" max="1" chance="100" /> <!-- Majestic Plate Armor -->
 			<item id="5774" min="1" max="1" chance="100" /> <!-- Majestic Gauntlets (Heavy) -->
@@ -426,6 +451,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="365" min="1" max="1" chance="100" /> <!-- Dark Crystal Breastplate -->
 			<item id="388" min="1" max="1" chance="100" /> <!-- Dark Crystal Gaiters -->
@@ -445,6 +471,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2393" min="1" max="1" chance="100" /> <!-- Tallum Leather Armor -->
 			<item id="5769" min="1" max="1" chance="100" /> <!-- Tallum Gloves (Light) -->
@@ -465,6 +492,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2400" min="1" max="1" chance="20" /> <!-- Tallum Tunic -->
 			<item id="2405" min="1" max="1" chance="20" /> <!-- Tallum Stockings -->
@@ -484,6 +512,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90836" min="1" max="1" chance="100" /> <!-- Hero's XP Amulet - 7-day -->
 		</capsuled_items>
@@ -548,6 +577,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92176" min="1" max="1" chance="14.2" /> <!-- Amber Jewelry Box Lv. 1 -->
 			<item id="92186" min="1" max="1" chance="14.2" /> <!-- Opal Jewelry Box Lv. 1 -->
@@ -571,6 +601,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92036" min="1" max="1" chance="14.2" /> <!-- Amber - Lv. 1 -->
 			<item id="92046" min="1" max="1" chance="14.2" /> <!-- Opal - Lv. 1 -->

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Celestiel AI
+ * This class defines the artificial intelligence behavior for {@code Celestiel} NPCs.<br>
+ * It handles the logic and actions performed by these entities within their specific area.
  * @author Gigi, Notorion
  * @date 2017-06-13 - [20:09:34]
  */
@@ -46,12 +47,24 @@ public class Celestiel extends Script
 		"Npcdialog1.selestiel_faction_2"
 	};
 	
+	/**
+	 * Private constructor for the {@code Celestiel} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Celestiel()
 	{
 		addTalkId(CELESTIEL);
 		addFirstTalkId(CELESTIEL);
 	}
 	
+	/**
+	 * Handles specific events for the Celestiel NPC.<br>
+	 * Processes teleport requests based on the event name.
+	 * @param event The unique identifier for the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -78,6 +91,13 @@ public class Celestiel extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction when a player talks to an {@code Npc} for the first time.<br>
+	 * This method plays a random voice sound and returns the dialog file path.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialog file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -85,6 +105,11 @@ public class Celestiel extends Script
 		return "34234.html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Celestiel} class.<br>
+	 * It initializes a new instance of the {@code Celestiel} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Celestiel();

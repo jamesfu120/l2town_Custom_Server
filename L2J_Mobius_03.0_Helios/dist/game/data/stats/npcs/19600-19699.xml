@@ -8,8 +8,8 @@
 			<attack physical="30955" magical="12921" random="50" critical="4" accuracy="91" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="4524" magical="1888" />
 			<attribute>
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
-				<attack type="EARTH" value="280" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
+				<attack type="EARTH" value="400" />
 			</attribute>
 			<speed>
 				<walk ground="60" />
@@ -405,8 +405,8 @@
 			<attack physical="10220.2058789866" magical="4304.88513767892" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" /> <!-- Need retail value -->
 			<defence physical="4679.90243035914" magical="3133.38489847112" /> <!-- Need retail value -->
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" /> <!-- TODO -->
-				<attack type="DARK" value="430" /> <!-- TODO -->
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" /> <!-- TODO -->
+				<attack type="EARTH" value="400" /> <!-- TODO -->
 			</attribute>
 			<abnormalResist physical="230" magical="230" /> <!-- TODO -->
 		</stats>
@@ -446,8 +446,8 @@
 			<attack physical="57220.2058789866" magical="9304.88513767892" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" /> <!-- Need retail value -->
 			<defence physical="4679.90243035914" magical="3133.38489847112" /> <!-- Need retail value -->
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" /> <!-- TODO -->
-				<attack type="DARK" value="430" /> <!-- TODO -->
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" /> <!-- TODO -->
+				<attack type="EARTH" value="400" /> <!-- TODO -->
 			</attribute>
 			<abnormalResist physical="230" magical="230" /> <!-- TODO -->
 		</stats>
@@ -474,8 +474,8 @@
 			<attack physical="57220.2058789866" magical="9304.88513767892" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" /> <!-- Need retail value -->
 			<defence physical="4679.90243035914" magical="3133.38489847112" /> <!-- Need retail value -->
 			<attribute>
-				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" /> <!-- TODO -->
-				<attack type="DARK" value="430" /> <!-- TODO -->
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" /> <!-- TODO -->
+				<attack type="EARTH" value="400" /> <!-- TODO -->
 			</attribute>
 			<abnormalResist physical="230" magical="230" /> <!-- TODO -->
 		</stats>

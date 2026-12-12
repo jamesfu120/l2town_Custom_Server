@@ -22,18 +22,25 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
-import org.l2jmobius.gameserver.mechanics.siege.TaxType;
+import org.l2jmobius.gameserver.mechanics.siege.CastleTaxType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends information about a castle to the client.<br>
+ * It is used to display details such as ownership and tax types for siege castles.
  * @author KenM
  */
 public class ExShowCastleInfo extends ServerPacket
 {
 	private final Collection<Castle> _castles;
 	
+	/**
+	 * Initializes a new instance of {@code ExShowCastleInfo}.<br>
+	 * This constructor retrieves all current castles from the {@code CastleManager}.<br>
+	 * It prepares the data needed to send castle information to the client.
+	 */
 	public ExShowCastleInfo()
 	{
 		_castles = CastleManager.getInstance().getCastles();
@@ -49,13 +56,14 @@ public class ExShowCastleInfo extends ServerPacket
 			buffer.writeInt(castle.getResidenceId());
 			if (castle.getOwnerId() > 0)
 			{
-				if (ClanTable.getInstance().getClan(castle.getOwnerId()) != null)
+				final int ownerId = castle.getOwnerId();
+				if (ClanTable.getInstance().getClan(ownerId) != null)
 				{
-					buffer.writeString(ClanTable.getInstance().getClan(castle.getOwnerId()).getName());
+					buffer.writeString(ClanTable.getInstance().getClan(ownerId).getName());
 				}
 				else
 				{
-					PacketLogger.warning("Castle owner with no name! Castle: " + castle.getName() + " has an OwnerId = " + castle.getOwnerId() + " who does not have a  name!");
+					PacketLogger.warning("Castle owner with no name! Castle: " + castle.getName() + " has an OwnerId = " + ownerId + " who does not have a  name!");
 					buffer.writeString("");
 				}
 			}
@@ -64,7 +72,7 @@ public class ExShowCastleInfo extends ServerPacket
 				buffer.writeString("");
 			}
 			
-			buffer.writeInt(castle.getTaxPercent(TaxType.BUY));
+			buffer.writeInt(castle.getTaxPercent(CastleTaxType.BUY));
 			buffer.writeInt((int) (castle.getSiege().getSiegeDate().getTimeInMillis() / 1000));
 		}
 	}

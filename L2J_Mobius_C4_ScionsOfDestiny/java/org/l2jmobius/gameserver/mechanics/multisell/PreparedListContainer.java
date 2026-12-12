@@ -27,10 +27,23 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
+/**
+ * This class manages a collection of items prepared for a multi-sell transaction.<br>
+ * It acts as a temporary container to hold {@code Item} instances before they are processed by the server.
+ */
 public class PreparedListContainer extends ListContainer
 {
 	private int _npcObjectId = 0;
 	
+	/**
+	 * Creates a new {@code PreparedListContainer} based on a provided template.<br>
+	 * This constructor initializes the container with specific tax and inventory rules.<br>
+	 * It handles special logic for items when {@code inventoryOnly} is set to {@code true}.
+	 * @param template The {@code ListContainer} used as a base for this instance.
+	 * @param inventoryOnly If {@code true}, the container will only include items from the player's inventory.
+	 * @param player The {@code Player} whose inventory is checked if {@code inventoryOnly} is enabled.
+	 * @param npc The {@code Npc} associated with this container, used to determine tax rates.
+	 */
 	public PreparedListContainer(ListContainer template, boolean inventoryOnly, Player player, Npc npc)
 	{
 		super(template.getListId());
@@ -93,6 +106,13 @@ public class PreparedListContainer extends ListContainer
 		_npcsAllowed = template._npcsAllowed;
 	}
 	
+	/**
+	 * Checks if the provided ID matches the current NPC object ID.<br>
+	 * It returns {@code true} if the internal ID is {@code 0}.<br>
+	 * Otherwise, it compares the values for equality.
+	 * @param npcObjectId The ID to check against the container's stored ID.
+	 * @return {@code true} if the IDs match or are default, {@code false} otherwise.
+	 */
 	public boolean checkNpcObjectId(int npcObjectId)
 	{
 		return (_npcObjectId == 0) || (_npcObjectId == npcObjectId);

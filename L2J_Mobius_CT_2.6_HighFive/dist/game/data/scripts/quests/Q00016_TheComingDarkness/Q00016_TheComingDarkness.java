@@ -29,10 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00017_LightAndDarkness.Q00017_LightAndDarkness;
 
 /**
- * The Coming Darkness (16)<br>
- * Original jython script by disKret.<br>
- * TODO: Zoey76: This quest is still not retail like, Altars AI is incomplete.
- * @author nonom
+ * The Coming Darkness (16)
+ * @author Mobius
  */
 public class Q00016_TheComingDarkness extends Quest
 {
@@ -47,6 +45,9 @@ public class Q00016_TheComingDarkness extends Quest
 	// Item
 	private static final int CRYSTAL_OF_SEAL = 7167;
 	
+	// Misc
+	private static final int MIN_LEVEL = 62;
+	
 	public Q00016_TheComingDarkness()
 	{
 		super(16);
@@ -58,53 +59,60 @@ public class Q00016_TheComingDarkness extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		final int cond = qs.getCond();
 		switch (event)
 		{
 			case "31517-02.htm":
 			{
+				return event;
+			}
+			case "31517-04.htm":
+			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasFinishedLightAndDarkness(player))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				giveItems(player, CRYSTAL_OF_SEAL, 5);
-				break;
+				return event;
 			}
-			case "31512-01.html":
-			case "31513-01.html":
-			case "31514-01.html":
-			case "31515-01.html":
-			case "31516-01.html":
+			case "31512-02.html":
+			case "31513-02.html":
+			case "31514-02.html":
+			case "31515-02.html":
+			case "31516-02.html":
 			{
-				final int npcId = Integer.parseInt(event.replace("-01.html", ""));
-				if ((cond == (npcId - 31511)) && hasQuestItems(player, CRYSTAL_OF_SEAL))
+				final int npcId = Integer.parseInt(event.substring(0, 5));
+				if (!qs.isCond((npcId - EVIL_ALTAR_1) + 1))
 				{
-					takeItems(player, CRYSTAL_OF_SEAL, 1);
-					qs.setCond(cond + 1, true);
+					return null;
 				}
-				break;
+				
+				if (!hasQuestItems(player, CRYSTAL_OF_SEAL))
+				{
+					return npcId + "-03.html";
+				}
+				
+				takeItems(player, CRYSTAL_OF_SEAL, 1);
+				qs.setCond(qs.getCond() + 1, true);
+				return event;
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState qs2 = player.getQuestState(Q00017_LightAndDarkness.class.getSimpleName());
-		if ((qs2 != null) && !qs2.isCompleted())
-		{
-			return "31517-04.html";
-		}
-		
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		
 		switch (qs.getState())
 		{
 			case State.COMPLETED:
@@ -114,37 +122,53 @@ public class Q00016_TheComingDarkness extends Quest
 			}
 			case State.CREATED:
 			{
-				htmltext = (player.getLevel() >= 62) ? "31517-00.htm" : "31517-05.html";
+				if (hasFinishedLightAndDarkness(player))
+				{
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "31517-01.htm" : "31517-03.html";
+				}
 				break;
 			}
 			case State.STARTED:
 			{
 				final int npcId = npc.getId();
+				final int cond = qs.getCond();
 				if (npcId == HIERARCH)
 				{
-					if (qs.isCond(6))
+					if (cond == 6)
 					{
 						addExpAndSp(player, 865187, 69172);
 						qs.exitQuest(false, true);
-						htmltext = "31517-03.html";
+						htmltext = "31517-07.html";
+					}
+					else if ((cond + getQuestItemsCount(player, CRYSTAL_OF_SEAL)) >= 6)
+					{
+						htmltext = "31517-05.html";
 					}
 					else
 					{
-						htmltext = "31517-02a.html";
+						// The crystals of binding are gone, the Hierarch casts the player out.
+						qs.exitQuest(true, true);
+						htmltext = "31517-06.html";
 					}
 				}
-				else if ((npcId - 31511) == qs.getCond())
+				else if (cond == ((npcId - EVIL_ALTAR_1) + 1))
 				{
-					htmltext = npcId + "-00.html";
+					htmltext = hasQuestItems(player, CRYSTAL_OF_SEAL) ? (npcId + "-01.html") : (npcId + "-04.html");
 				}
-				else
+				else if (cond == ((npcId - EVIL_ALTAR_1) + 2))
 				{
-					htmltext = npcId + "-01.html";
+					htmltext = npcId + "-05.html";
 				}
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	private static boolean hasFinishedLightAndDarkness(Player player)
+	{
+		final QuestState qs = player.getQuestState(Q00017_LightAndDarkness.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
 	}
 }

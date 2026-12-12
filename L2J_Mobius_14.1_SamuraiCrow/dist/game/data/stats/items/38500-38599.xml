@@ -95,6 +95,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38449" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Capricorn Lv. 5 -->
 		</capsuled_items>
@@ -109,6 +110,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38450" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Capricorn Lv. 4 -->
 		</capsuled_items>
@@ -123,6 +125,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38451" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Capricorn Lv. 3 -->
 		</capsuled_items>
@@ -137,6 +140,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38452" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Capricorn Lv. 2 -->
 		</capsuled_items>
@@ -151,6 +155,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38453" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Capricorn Lv. 1 -->
 		</capsuled_items>
@@ -165,6 +170,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38454" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Libra Lv. 5 -->
 		</capsuled_items>
@@ -179,6 +185,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38455" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Libra Lv. 4 -->
 		</capsuled_items>
@@ -193,6 +200,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38456" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Libra Lv. 3 -->
 		</capsuled_items>
@@ -207,6 +215,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38457" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Libra Lv. 2 -->
 		</capsuled_items>
@@ -221,6 +230,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38458" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Libra Lv. 1 -->
 		</capsuled_items>
@@ -235,6 +245,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38459" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aries Lv. 5 -->
 		</capsuled_items>
@@ -249,6 +260,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38460" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aries Lv. 4 -->
 		</capsuled_items>
@@ -263,6 +275,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38461" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aries Lv. 3 -->
 		</capsuled_items>
@@ -277,6 +290,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38462" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aries Lv. 2 -->
 		</capsuled_items>
@@ -291,6 +305,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38463" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aries Lv. 1 -->
 		</capsuled_items>
@@ -305,6 +320,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38464" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Taurus Lv. 5 -->
 		</capsuled_items>
@@ -319,6 +335,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38465" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Taurus Lv. 4 -->
 		</capsuled_items>
@@ -333,6 +350,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38466" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Taurus Lv. 3 -->
 		</capsuled_items>
@@ -347,6 +365,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38467" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Taurus Lv. 2 -->
 		</capsuled_items>
@@ -361,6 +380,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38468" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Taurus Lv. 1 -->
 		</capsuled_items>
@@ -375,6 +395,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38469" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Leo Lv. 5 -->
 		</capsuled_items>
@@ -389,6 +410,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38470" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Leo Lv. 4 -->
 		</capsuled_items>
@@ -403,6 +425,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38471" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Leo Lv. 3 -->
 		</capsuled_items>
@@ -417,6 +440,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38472" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Leo Lv. 2 -->
 		</capsuled_items>
@@ -431,6 +455,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38473" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Leo Lv. 1 -->
 		</capsuled_items>
@@ -445,6 +470,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38474" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Gemini Lv. 5 -->
 		</capsuled_items>
@@ -459,6 +485,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38475" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Gemini Lv. 4 -->
 		</capsuled_items>
@@ -473,6 +500,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38476" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Gemini Lv. 3 -->
 		</capsuled_items>
@@ -487,6 +515,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38477" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Gemini Lv. 2 -->
 		</capsuled_items>
@@ -501,6 +530,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38478" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Gemini Lv. 1 -->
 		</capsuled_items>
@@ -515,6 +545,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38479" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Scorpio Lv. 5 -->
 		</capsuled_items>
@@ -529,6 +560,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38480" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Scorpio Lv. 4 -->
 		</capsuled_items>
@@ -543,6 +575,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38481" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Scorpio Lv. 3 -->
 		</capsuled_items>
@@ -557,6 +590,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38482" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Scorpio Lv. 2 -->
 		</capsuled_items>
@@ -571,6 +605,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38483" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Scorpio Lv. 1 -->
 		</capsuled_items>
@@ -585,6 +620,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38484" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aquarius Lv. 5 -->
 		</capsuled_items>
@@ -599,6 +635,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38485" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aquarius Lv. 4 -->
 		</capsuled_items>
@@ -613,6 +650,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38486" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aquarius Lv. 3 -->
 		</capsuled_items>
@@ -627,6 +665,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38487" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aquarius Lv. 2 -->
 		</capsuled_items>
@@ -641,6 +680,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38488" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Aquarius Lv. 1 -->
 		</capsuled_items>
@@ -655,6 +695,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38489" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Pisces Lv. 5 -->
 		</capsuled_items>
@@ -669,6 +710,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38490" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Pisces Lv. 4 -->
 		</capsuled_items>
@@ -683,6 +725,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38491" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Pisces Lv. 3 -->
 		</capsuled_items>
@@ -697,6 +740,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38492" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Pisces Lv. 2 -->
 		</capsuled_items>
@@ -711,6 +755,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38493" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Pisces Lv. 1 -->
 		</capsuled_items>
@@ -725,6 +770,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38494" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Sagittarius Lv. 5 -->
 		</capsuled_items>
@@ -739,6 +785,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38495" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Sagittarius Lv. 4 -->
 		</capsuled_items>
@@ -753,6 +800,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38496" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Sagittarius Lv. 3 -->
 		</capsuled_items>
@@ -767,6 +815,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38497" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Sagittarius Lv. 2 -->
 		</capsuled_items>
@@ -781,6 +830,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38498" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Sagittarius Lv. 1 -->
 		</capsuled_items>
@@ -795,6 +845,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38499" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Cancer Lv. 5 -->
 		</capsuled_items>
@@ -809,6 +860,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38500" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Cancer Lv. 4 -->
 		</capsuled_items>
@@ -823,6 +875,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38501" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Cancer Lv. 3 -->
 		</capsuled_items>
@@ -837,6 +890,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38502" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Cancer Lv. 2 -->
 		</capsuled_items>
@@ -851,6 +905,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38503" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Cancer Lv. 1 -->
 		</capsuled_items>
@@ -1180,6 +1235,7 @@
 		<set name="for_npc" val="true" />
 		<set name="reuse_delay" val="3000" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39760" level="4" /> <!-- Musician's Melody - Heavenly Cocktail -->
 			<skill id="9569" level="1" /> <!-- Heavenly Attack Cookie -->
@@ -1200,6 +1256,7 @@
 		<set name="for_npc" val="true" />
 		<set name="reuse_delay" val="3000" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39760" level="4" /> <!-- Musician's Melody - Heavenly Cocktail -->
 			<skill id="9571" level="1" /> <!-- Heavenly Magic Cookie -->
@@ -1220,6 +1277,7 @@
 		<set name="for_npc" val="true" />
 		<set name="reuse_delay" val="3000" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39760" level="4" /> <!-- Musician's Melody - Heavenly Cocktail -->
 			<skill id="9570" level="1" /> <!-- Heavenly Defense Cookie -->
@@ -1236,6 +1294,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38581" min="10" max="10" chance="100" /> <!-- Emperor's Dessert Set (Attack Type) -->
 		</capsuled_items>
@@ -1250,6 +1309,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38582" min="10" max="10" chance="100" /> <!-- Emperor's Dessert Set (Magic Type) -->
 		</capsuled_items>
@@ -1264,6 +1324,7 @@
 		<set name="default_action" val="PEEL" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38583" min="10" max="10" chance="100" /> <!-- Emperor's Dessert Set (Defense Type) -->
 		</capsuled_items>

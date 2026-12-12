@@ -26,21 +26,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerIsHero.
+ * Checks if the target entity is a {@code Player} character.<br>
+ * This condition returns {@code true} only when the actor being evaluated is a hero.
  */
 public class ConditionPlayerIsHero extends Condition
 {
 	private final boolean _value;
 	
 	/**
-	 * Instantiates a new condition player is hero.
-	 * @param value the value
+	 * Creates a new {@code ConditionPlayerIsHero} instance.<br>
+	 * This condition checks if the player is considered a hero based on a boolean flag.
+	 * @param value The boolean state to set for this condition.
 	 */
 	public ConditionPlayerIsHero(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets the hero condition.<br>
+	 * This method verifies if the {@code effector} is a {@code Player}.<br>
+	 * It then compares the player's hero status against the stored value.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

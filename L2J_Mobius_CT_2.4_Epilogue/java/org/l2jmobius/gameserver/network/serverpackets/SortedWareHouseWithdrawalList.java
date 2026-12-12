@@ -46,6 +46,10 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.WarehouseListType;
 
+/**
+ * This packet sends a sorted list of items to the client for warehouse withdrawal.<br>
+ * It allows the client to display items in an organized manner based on specific criteria.
+ */
 public class SortedWareHouseWithdrawalList extends ServerPacket
 {
 	public static final int PRIVATE = 1;
@@ -73,11 +77,12 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	private int _whType;
 	
 	/**
-	 * This will instantiate the Warehouselist the Player asked for
-	 * @param player who calls for the itemlist
-	 * @param type is the Warehouse Type
-	 * @param itemtype is the Itemtype to sort for
-	 * @param sortorder is the integer Sortorder like 1 for A..Z (use public constant)
+	 * Creates a sorted list of items for the warehouse withdrawal screen.<br>
+	 * This constructor filters items based on the specified type and applies sorting rules.
+	 * @param player The {@code Player} who owns the warehouse.
+	 * @param type The integer identifier for the warehouse category.
+	 * @param itemtype The {@code WarehouseListType} used to filter specific item categories.
+	 * @param sortorder The byte value determining how the resulting list is sorted.
 	 */
 	public SortedWareHouseWithdrawalList(Player player, int type, WarehouseListType itemtype, byte sortorder)
 	{
@@ -90,72 +95,74 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 			return;
 		}
 		
+		final Collection<Item> warehouseItems = player.getActiveWarehouse().getItems();
+		
 		switch (itemtype)
 		{
 			case WEAPON:
 			{
-				_objects = createWeaponList(player.getActiveWarehouse().getItems());
+				_objects = createWeaponList(warehouseItems);
 				break;
 			}
 			case ARMOR:
 			{
-				_objects = createArmorList(player.getActiveWarehouse().getItems());
+				_objects = createArmorList(warehouseItems);
 				break;
 			}
 			case ETCITEM:
 			{
-				_objects = createEtcItemList(player.getActiveWarehouse().getItems());
+				_objects = createEtcItemList(warehouseItems);
 				break;
 			}
 			case MATERIAL:
 			{
-				_objects = createMatList(player.getActiveWarehouse().getItems());
+				_objects = createMatList(warehouseItems);
 				break;
 			}
 			case RECIPE:
 			{
-				_objects = createRecipeList(player.getActiveWarehouse().getItems());
+				_objects = createRecipeList(warehouseItems);
 				break;
 			}
 			case AMULETT:
 			{
-				_objects = createAmulettList(player.getActiveWarehouse().getItems());
+				_objects = createAmulettList(warehouseItems);
 				break;
 			}
 			case SPELLBOOK:
 			{
-				_objects = createSpellbookList(player.getActiveWarehouse().getItems());
+				_objects = createSpellbookList(warehouseItems);
 				break;
 			}
 			case CONSUMABLE:
 			{
-				_objects = createConsumableList(player.getActiveWarehouse().getItems());
+				_objects = createConsumableList(warehouseItems);
 				break;
 			}
 			case SHOT:
 			{
-				_objects = createShotList(player.getActiveWarehouse().getItems());
+				_objects = createShotList(warehouseItems);
 				break;
 			}
 			case SCROLL:
 			{
-				_objects = createScrollList(player.getActiveWarehouse().getItems());
+				_objects = createScrollList(warehouseItems);
 				break;
 			}
 			case SEED:
 			{
-				_objects = createSeedList(player.getActiveWarehouse().getItems());
+				_objects = createSeedList(warehouseItems);
 				break;
 			}
 			case OTHER:
 			{
-				_objects = createOtherList(player.getActiveWarehouse().getItems());
+				_objects = createOtherList(warehouseItems);
 				break;
 			}
 			case ALL:
 			default:
 			{
-				_objects = createAllList(player.getActiveWarehouse().getItems());
+				_objects = createAllList(warehouseItems);
 				break;
 			}
 		}
@@ -215,9 +222,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This public method return the integer of the Sortorder by its name. If you want to have another, add the Comparator and the Constant.
-	 * @param order
-	 * @return the integer of the sortorder or 1 as default value
+	 * Converts a string representation of an order into its corresponding byte value.<br>
+	 * It checks for specific prefixes like {@code A2Z}, {@code Z2A}, {@code GRADE}, {@code TYPE}, and {@code WEAR}.<br>
+	 * If the input is {@code null} or invalid, it defaults to {@code A2Z}.
+	 * @param order The string representing the desired sort order.
+	 * @return The byte value corresponding to the provided order string.
 	 */
 	public static byte getOrder(String order)
 	{
@@ -449,12 +458,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Weapon</li>
-	 * <li>Arrow</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Filters and converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method specifically identifies weapons, arrows, and money types.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A list of {@code WarehouseItem} objects that match the weapon criteria.
 	 */
 	private List<WarehouseItem> createWeaponList(Collection<Item> items)
 	{
@@ -471,11 +479,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Armor</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Filters and converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method specifically selects armor types or money items.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createArmorList(Collection<Item> items)
 	{
@@ -492,11 +500,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Everything which is no Weapon/Armor</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method filters for items that are considered "Etc" items or money types.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A filtered list of {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createEtcItemList(Collection<Item> items)
 	{
@@ -513,11 +521,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Materials</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method filters for materials and money types.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createMatList(Collection<Item> items)
 	{
@@ -534,11 +542,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Recipes</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method filters for recipe types and money types.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createRecipeList(Collection<Item> items)
 	{
@@ -555,11 +563,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Amulett</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Filters a collection of items to find amulets and money.<br>
+	 * It checks if an item is an {@code EtcItem} starting with "AMULET" or has the {@code TYPE2_MONEY} type.<br>
+	 * The resulting list is capped at {@code MAX_SORT_LIST_ITEMS}.
+	 * @param items The collection of {@code Item} objects to filter.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createAmulettList(Collection<Item> items)
 	{
@@ -576,11 +584,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Spellbook & Dwarven Drafts</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Converts a collection of {@code Item} objects into a list of {@code WarehouseItem} objects.<br>
+	 * This method filters the items to include only specific types like spellbooks or money.<br>
+	 * The resulting list is capped at a maximum size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A filtered list of {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createSpellbookList(Collection<Item> items)
 	{
@@ -610,11 +618,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Consumables (Potions, Shots, ...)</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Filters a collection of items to find consumables.<br>
+	 * This method identifies scrolls, shots, and money types.<br>
+	 * It limits the result size to {@code MAX_SORT_LIST_ITEMS}.
+	 * @param items The collection of {@code Item} objects to filter.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createConsumableList(Collection<Item> items)
 	{
@@ -631,11 +639,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Shots</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Filters and converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method specifically identifies shot items and money types.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createShotList(Collection<Item> items)
 	{
@@ -652,11 +660,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Scrolls/Potions</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Filters and converts a collection of items into a list of {@code WarehouseItem} objects.<br>
+	 * This method specifically identifies scrolls and money types.<br>
+	 * It limits the resulting list to a maximum size defined by {@code MAX_SORT_LIST_ITEMS}.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A filtered list of {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createScrollList(Collection<Item> items)
 	{
@@ -673,11 +681,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Seeds</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Converts a collection of {@code Item} objects into a list of {@code WarehouseItem} objects.<br>
+	 * This method filters for items that are seeds or money types.<br>
+	 * The resulting list is capped at the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A list of filtered {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createSeedList(Collection<Item> items)
 	{
@@ -694,11 +702,11 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>Everything which is no Weapon/Armor, Material, Recipe, Spellbook, Scroll or Shot</li>
-	 * <li>Money</li><br>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Creates a list of {@code WarehouseItem} objects from the provided collection.<br>
+	 * This method filters for specific items like money or certain types of miscellaneous items.<br>
+	 * The resulting list is capped by the maximum allowed size.
+	 * @param items The collection of {@code Item} objects to process.
+	 * @return A filtered list of {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createOtherList(Collection<Item> items)
 	{
@@ -715,10 +723,10 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 	}
 	
 	/**
-	 * This method is used to limit the given Warehouse List to:
-	 * <li>no limit</li> This may sound strange but we return the given Array as a List<L2WarehouseItem>
-	 * @param items complete Warehouse List
-	 * @return limited Item List
+	 * Converts a collection of {@code Item} objects into a list of {@code WarehouseItem} objects.<br>
+	 * This method limits the resulting list size to {@code MAX_SORT_LIST_ITEMS}.
+	 * @param items The collection of {@code Item} instances to process.
+	 * @return A new {@code List} containing the converted {@code WarehouseItem} objects.
 	 */
 	private List<WarehouseItem> createAllList(Collection<Item> items)
 	{
@@ -747,7 +755,8 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 		for (WarehouseItem item : _objects)
 		{
 			buffer.writeShort(item.getItem().getType1());
-			buffer.writeInt(item.getObjectId());
+			final int objectId = item.getObjectId();
+			buffer.writeInt(objectId);
 			buffer.writeInt(item.getItemId());
 			buffer.writeLong(item.getCount());
 			buffer.writeShort(item.getItem().getType2());
@@ -756,11 +765,12 @@ public class SortedWareHouseWithdrawalList extends ServerPacket
 			buffer.writeShort(item.getEnchantLevel());
 			buffer.writeShort(0);
 			buffer.writeShort(item.getCustomType2());
-			buffer.writeInt(item.getObjectId());
+			buffer.writeInt(objectId);
 			if (item.isAugmented())
 			{
-				buffer.writeInt(0x0000FFFF & item.getAugmentationId());
-				buffer.writeInt(item.getAugmentationId() >> 16);
+				final int augmentationId = item.getAugmentationId();
+				buffer.writeInt(0x0000FFFF & augmentationId);
+				buffer.writeInt(augmentationId >> 16);
 			}
 			else
 			{

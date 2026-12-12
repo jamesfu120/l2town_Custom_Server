@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.data.xml.SecondaryAuthData;
 
 /**
- * Format: (ch)S S: numerical password
+ * Handles the client request to verify a secondary password.<br>
+ * The packet contains a numerical password provided by the user.
  * @author mrTJO
  */
 public class RequestEx2ndPasswordVerify extends ClientPacket

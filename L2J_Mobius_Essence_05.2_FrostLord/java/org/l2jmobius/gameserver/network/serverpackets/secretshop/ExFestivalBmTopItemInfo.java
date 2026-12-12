@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends information about the top items from the Ex Festival BM to the client.<br>
+ * It is used to display the ranking of items obtained during the event.
  * @author Serenitty
  */
 public class ExFestivalBmTopItemInfo extends ServerPacket
@@ -37,6 +39,13 @@ public class ExFestivalBmTopItemInfo extends ServerPacket
 	private final boolean _isUseFestivalBm;
 	private final List<SecretShopRewardHolder> _activeRewards;
 	
+	/**
+	 * Creates a new {@code ExFestivalBmTopItemInfo} packet.<br>
+	 * This constructor initializes the festival end time, usage status, and rewards.
+	 * @param endTime The timestamp when the festival ends.
+	 * @param isUseFestivalBm A boolean indicating if the festival bonus mode is active.
+	 * @param activeRewards A list of {@code SecretShopRewardHolder} objects for current rewards.
+	 */
 	public ExFestivalBmTopItemInfo(long endTime, boolean isUseFestivalBm, List<SecretShopRewardHolder> activeRewards)
 	{
 		_endTime = endTime;

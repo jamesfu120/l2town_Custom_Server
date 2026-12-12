@@ -20,6 +20,8 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
+ * This packet acknowledges that the client has accepted the End User License Agreement.<br>
+ * It is sent by the server to confirm the user's agreement during the login process.
  * @author UnAfraid
  */
 public class PIAgreementAck extends LoginServerPacket
@@ -27,6 +29,12 @@ public class PIAgreementAck extends LoginServerPacket
 	private final int _accountId;
 	private final int _status;
 	
+	/**
+	 * Creates a new {@code PIAgreementAck} packet.<br>
+	 * This packet acknowledges the agreement status for a specific account.
+	 * @param accountId The unique identifier of the account.
+	 * @param status The result of the agreement check.
+	 */
 	public PIAgreementAck(int accountId, int status)
 	{
 		_accountId = accountId;

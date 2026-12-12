@@ -44,7 +44,7 @@ public class Q10408_KekropusLetterTheSwampOfScreams extends LetterQuest
 	// Items
 	private static final int SOE_SWAMP_OF_SCREAMS = 37030; // Scroll of Escape: Swamp of Screams
 	private static final int SOE_TOWN_OF_RUNE = 37117; // Scroll of Escape: Town of Rune
-	private static final int EWA = 729; // Scroll: Enchant Weapon (A-grade)
+	private static final int EWA = 26350; // Scroll: Enchant Weapon (A-grade)
 	
 	// Location
 	private static final Location TELEPORT_LOC = new Location(42682, -47986, -792);
@@ -97,7 +97,7 @@ public class Q10408_KekropusLetterTheSwampOfScreams extends LetterQuest
 				if (qs.isCond(3))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EWA, 2);
+					giveItems(player, EWA, 1);
 					giveStoryQuestReward(player, 91);
 					if (player.getLevel() >= MIN_LEVEL)
 					{

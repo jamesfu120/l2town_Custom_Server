@@ -149,6 +149,11 @@ public class Q00386_StolenDignity extends Quest
 		{
 			if (event.equals("QUEST_ACCEPTED"))
 			{
+				if (!qs.isCreated() || (player.getLevel() < 58))
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
 				qs.setMemoState(336);
 				qs.startQuest();
@@ -175,6 +180,11 @@ public class Q00386_StolenDignity extends Quest
 				}
 				case 6:
 				{
+					if (!qs.isStarted())
+					{
+						return null;
+					}
+					
 					qs.exitQuest(true);
 					return "30843-08.html";
 				}
@@ -281,7 +291,7 @@ public class Q00386_StolenDignity extends Quest
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	private String takeHtml(Player player, QuestState qs, int num)

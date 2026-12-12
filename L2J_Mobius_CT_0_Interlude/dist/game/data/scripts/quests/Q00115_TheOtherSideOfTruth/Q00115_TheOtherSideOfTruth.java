@@ -28,6 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * The Other Side of Truth (115)
  * @author Mobius
  * @note Based on python script
  */
@@ -71,46 +72,86 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 		{
 			case "32018-04.htm":
 			{
+				if (!qs.isCond(6) || !hasQuestItems(player, LETTER2))
+				{
+					break;
+				}
+				
 				qs.setCond(7, true);
-				takeItems(player, LETTER2, 1);
+				takeItems(player, LETTER2, -1);
 				break;
 			}
 			case "32020-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 53))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "32020-05.htm":
 			{
+				if (!qs.isCond(2) || !hasQuestItems(player, LETTER))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
-				takeItems(player, LETTER, 1);
+				takeItems(player, LETTER, -1);
 				break;
 			}
 			case "32020-06.htm":
 			case "32020-08a.htm":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
 			case "32020-08.htm":
 			case "32020-07a.htm":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				break;
 			}
 			case "32020-12.htm":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				break;
 			}
 			case "32020-16.htm":
 			{
+				if (!qs.isCond(9) || !hasQuestItems(player, REPORT))
+				{
+					break;
+				}
+				
 				qs.setCond(10, true);
-				takeItems(player, REPORT, 1);
+				takeItems(player, REPORT, -1);
 				break;
 			}
 			case "32020-18.htm":
 			{
+				if (!qs.isCond(10) && !qs.isCond(12))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, TABLET) == 0)
 				{
 					qs.setCond(11, true);
@@ -126,15 +167,25 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 			}
 			case "32020-19.htm":
 			{
+				if (!qs.isCond(10))
+				{
+					break;
+				}
+				
 				qs.setCond(11, true);
 				break;
 			}
 			case "32022-02.htm":
 			{
+				if (!qs.isCond(8))
+				{
+					break;
+				}
+				
 				qs.setCond(9, true);
 				final Npc man = addSpawn(SUSPICIOUS, 104562, -107598, -3688, 0, false, 4000);
 				man.broadcastSay(ChatType.GENERAL, "We meet again.");
-				startQuestTimer("2", 3700, man, player);
+				startScriptTimer("2", 3700, man, player);
 				giveItems(player, REPORT, 1);
 				break;
 			}
@@ -147,10 +198,15 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 			}
 			case "Sculpture-04a.htm":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				qs.setCond(8, true);
 				final Npc man = addSpawn(SUSPICIOUS, 117890, -126478, -2584, 0, false, 4000);
 				man.broadcastSay(ChatType.GENERAL, "This looks like the right place...");
-				startQuestTimer("1", 3700, man, player);
+				startScriptTimer("1", 3700, man, player);
 				htmltext = "Sculpture-04.htm";
 				if ((qs.getInt(String.valueOf(SCULPTURE1)) == 0) && (qs.getInt(String.valueOf(SCULPTURE2)) == 0))
 				{
@@ -163,6 +219,16 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 				qs.set(String.valueOf(npc.getId()), "1");
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "1":
 			{
 				npc.broadcastSay(ChatType.GENERAL, "I see someone. Is this fate?");
@@ -174,8 +240,6 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -247,7 +311,8 @@ public class Q00115_TheOtherSideOfTruth extends Quest
 			{
 				htmltext = "32020-18.htm";
 				qs.exitQuest(false, true);
-				giveAdena(player, 60044, true);
+				giveAdena(player, 115673, true);
+				addExpAndSp(player, 493595, 40442);
 			}
 		}
 		else if (npcId == MISA)

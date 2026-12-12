@@ -21,7 +21,6 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
@@ -35,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This effect allows a skill to be reused based on the amount of damage dealt.<br>
+ * It monitors {@code OnCreatureDamageReceived} events to trigger specific logic when damage thresholds are met.
  * @author NasSeKa
  */
 public class ReuseSkillIdByDamage extends AbstractEffect
@@ -48,6 +49,11 @@ public class ReuseSkillIdByDamage extends AbstractEffect
 	private final int _amount;
 	private final InstanceType _attackerType;
 	
+	/**
+	 * Initializes a new effect that triggers a skill based on damage received.<br>
+	 * This constructor reads all required configuration values from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public ReuseSkillIdByDamage(StatSet params)
 	{
 		_minAttackerLevel = params.getInt("minAttackerLevel", 1);
@@ -60,6 +66,12 @@ public class ReuseSkillIdByDamage extends AbstractEffect
 		_attackerType = params.getEnum("attackerType", InstanceType.class, InstanceType.Creature);
 	}
 	
+	/**
+	 * Handles the logic when a creature receives damage.<br>
+	 * This method checks various conditions such as attacker level, damage amount, and chance.<br>
+	 * If all conditions are met, it may reduce or reset the cooldown of a specific skill for the target player.
+	 * @param event The {@code OnCreatureDamageReceived} event containing details about the damage dealt.
+	 */
 	private void onDamageReceivedEvent(OnCreatureDamageReceived event)
 	{
 		if (event.isDamageOverTime() || (_chance == 0))
@@ -67,12 +79,15 @@ public class ReuseSkillIdByDamage extends AbstractEffect
 			return;
 		}
 		
-		if (event.getAttacker() == event.getTarget())
+		final Creature attacker = event.getAttacker();
+		final Creature target = event.getTarget();
+		if (attacker == target)
 		{
 			return;
 		}
 		
-		if ((event.getAttacker().getLevel() < _minAttackerLevel) || (event.getAttacker().getLevel() > _maxAttackerLevel))
+		final int attackerLevel = attacker.getLevel();
+		if ((attackerLevel < _minAttackerLevel) || (attackerLevel > _maxAttackerLevel))
 		{
 			return;
 		}
@@ -87,52 +102,65 @@ public class ReuseSkillIdByDamage extends AbstractEffect
 			return;
 		}
 		
-		if ((_hpPercent < 100) && (event.getAttacker().getCurrentHpPercent() > _hpPercent))
+		if ((_hpPercent < 100) && (attacker.getCurrentHpPercent() > _hpPercent))
 		{
 			return;
 		}
 		
-		if (!event.getAttacker().getInstanceType().isType(_attackerType))
+		if (!attacker.getInstanceType().isType(_attackerType))
 		{
 			return;
 		}
 		
-		final Player player = event.getTarget().asPlayer();
+		final Player player = target.asPlayer();
 		if (player != null)
 		{
-			final int skillLevel = player.getSkillLevel(_skillId);
-			if (skillLevel > 0)
+			final Skill s = player.getKnownSkill(_skillId);
+			if (s != null)
 			{
-				final Skill s = SkillData.getInstance().getSkill(_skillId, skillLevel);
-				if (s != null)
+				if (_amount > 0)
 				{
-					if (_amount > 0)
-					{
-						final long reuse = player.getSkillRemainingReuseTime(s.getReuseHashCode());
-						if (reuse > 0)
-						{
-							player.removeTimeStamp(s);
-							player.addTimeStamp(s, Math.max(0, reuse - _amount));
-							player.sendPacket(new SkillCoolTime(player));
-						}
-					}
-					else
+					final long reuse = player.getSkillRemainingReuseTime(s.getReuseHashCode());
+					if (reuse > 0)
 					{
 						player.removeTimeStamp(s);
-						player.enableSkill(s);
+						player.addTimeStamp(s, Math.max(0, reuse - _amount));
 						player.sendPacket(new SkillCoolTime(player));
 					}
+				}
+				else
+				{
+					player.removeTimeStamp(s);
+					player.enableSkill(s);
+					player.sendPacket(new SkillCoolTime(player));
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when the effect finishes.<br>
+	 * It removes the damage listener from the {@code effected} creature.<br>
+	 * This ensures that the effect no longer triggers on subsequent hits.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The skill used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.removeListenerIf(EventType.ON_CREATURE_DAMAGE_RECEIVED, listener -> listener.getOwner() == this);
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It attaches a damage listener to the {@code effected} creature.<br>
+	 * The listener triggers the {@code onDamageReceivedEvent} logic.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The item involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{

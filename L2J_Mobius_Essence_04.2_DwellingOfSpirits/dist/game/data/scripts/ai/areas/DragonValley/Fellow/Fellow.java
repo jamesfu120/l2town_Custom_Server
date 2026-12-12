@@ -23,12 +23,15 @@ package ai.areas.DragonValley.Fellow;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.groups.CommandChannel;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
+ * This class handles the AI behavior for the {@code Fellow} NPC in Dragon Valley.<br>
+ * It manages interactions and scripts specific to this entity.
  * @author RobikBobik
  */
 public class Fellow extends Script
@@ -46,6 +49,11 @@ public class Fellow extends Script
 		NpcStringId.BALTHUS_KNIGHTS_ARE_LOOKING_FOR_MERCENARIES
 	};
 	
+	/**
+	 * Private constructor for the {@code Fellow} class.<br>
+	 * This constructor initializes the script IDs.<br>
+	 * It registers the required talk and spawn identifiers.
+	 */
 	private Fellow()
 	{
 		addFirstTalkId(FELLOW);
@@ -53,6 +61,14 @@ public class Fellow extends Script
 		addSpawnId(FELLOW);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Fellow} script.<br>
+	 * It processes teleportation requests.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string representing the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -60,12 +76,13 @@ public class Fellow extends Script
 		{
 			case "teleToAntharas":
 			{
-				if ((player.getCommandChannel() == null) || (player.getCommandChannel().getLeader() != player) || (player.getCommandChannel().getMemberCount() < 27) || (player.getCommandChannel().getMemberCount() > 300))
+				final CommandChannel commandChannel = player.getCommandChannel();
+				if ((commandChannel == null) || (commandChannel.getLeader() != player) || (commandChannel.getMemberCount() < 27) || (commandChannel.getMemberCount() > 300))
 				{
 					return "31713-01.html";
 				}
 				
-				for (Player member : player.getCommandChannel().getMembers())
+				for (Player member : commandChannel.getMembers())
 				{
 					if ((member != null) && (member.getLevel() > 70))
 					{
@@ -74,29 +91,56 @@ public class Fellow extends Script
 				}
 				break;
 			}
-			case "CHAT_TIMER":
-			{
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, getRandomEntry(TEXT)));
-				startQuestTimer("CHAT_TIMER", 30000, npc, null);
-				break;
-			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Handles the periodic chat timer of the {@code Fellow} script.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("CHAT_TIMER"))
+		{
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, getRandomEntry(TEXT)));
+			startScriptTimer("CHAT_TIMER", 30000, npc);
+		}
+	}
+	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method is triggered when a player speaks to the NPC for the first time.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A string representing the HTML file path to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "31713.html";
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes a quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("CHAT_TIMER", 5000, npc, null);
+		startScriptTimer("CHAT_TIMER", 5000, npc);
 	}
 	
+	/**
+	 * This is the entry point for the application.<br>
+	 * It initializes a new instance of the {@code Fellow} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Fellow();

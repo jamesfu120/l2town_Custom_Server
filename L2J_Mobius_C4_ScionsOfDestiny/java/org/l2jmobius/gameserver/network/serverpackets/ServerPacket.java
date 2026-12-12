@@ -29,10 +29,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
+ * This is the base class for all packets sent from the server to the client.<br>
+ * It provides the foundation for handling network communication and data serialization.
  * @author Mobius
  */
 public abstract class ServerPacket extends WritablePacket<GameClient>
 {
+	/**
+	 * Writes the packet data to the specified client.<br>
+	 * This method checks if the {@code GameClient} is active before sending.<br>
+	 * It catches any exceptions during the writing process and logs them.
+	 * @param client The {@code GameClient} receiving the packet.
+	 * @param buffer The {@code WriteBuffer} used to store the data.
+	 * @return {@code true} if the write was successful or the client is disconnected, and {@code false} if an error occurred.
+	 */
 	@Override
 	protected boolean write(GameClient client, WriteBuffer buffer)
 	{
@@ -56,6 +66,11 @@ public abstract class ServerPacket extends WritablePacket<GameClient>
 		return false;
 	}
 	
+	/**
+	 * Executes the core logic for this packet.<br>
+	 * This method is called to process the server-side actions.
+	 * @param player The {@code Player} object associated with this request.
+	 */
 	public void runImpl(Player player)
 	{
 	}

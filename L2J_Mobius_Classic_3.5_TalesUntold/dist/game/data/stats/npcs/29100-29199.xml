@@ -7,7 +7,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="747660" hpRegen="158" mp="1475" mpRegen="3" />
 			<attack physical="4185" magical="371" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="5108" magical="1686" />
+			<defence physical="5108" magical="1686" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -45,7 +45,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="1709400" hpRegen="718" mp="18000" mpRegen="99" />
 			<attack physical="1874.18" magical="1596.95" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3300" magical="2200" />
+			<defence physical="3300" magical="2200" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -78,7 +78,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="44444444" hpRegen="2568.6" mp="2025740.40219378" mpRegen="1000" />
 			<attack physical="19098" magical="3153" random="5" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2087.8612716763" magical="1210.03954974141" />
+			<defence physical="2087.8612716763" magical="1210.03954974141" evasion="7" />
 			<speed>
 				<walk ground="50" />
 				<run ground="279" />
@@ -113,7 +113,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="506329" hpRegen="15" mp="22800" mpRegen="30" />
 			<attack physical="10163" magical="8167" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1245" magical="774" />
+			<defence physical="1245" magical="774" evasion="-18" />
 			<speed>
 				<walk ground="55" />
 				<run ground="180" />
@@ -179,7 +179,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -188,27 +188,6 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" noSleepMode="true" />
-		<collision>
-			<radius normal="40" />
-			<height normal="102" />
-		</collision>
-		<skillList>
-			<skill id="50079" level="1" /> <!-- Lv. 82 Raid Boss -->
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
-			<skill id="50069" level="1" /> <!-- Fire Breath -->
-			<skill id="50070" level="1" /> <!-- Tears of Fire -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -253,32 +232,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="20">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="5">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="10">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -326,29 +305,12 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="29106" level="82" type="RaidBoss" name="Queen Nebula">
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<acquire exp="806880000" sp="21785760" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
-			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
-			<speed>
-				<walk ground="80" />
-				<run ground="190" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" noSleepMode="true" />
 		<collision>
-			<radius normal="42" />
-			<height normal="88.5" />
+			<radius normal="40" />
+			<height normal="102" />
 		</collision>
 		<skillList>
-			<skill id="50080" level="1" /> <!-- Lv. 82 Raid Boss -->
+			<skill id="50079" level="1" /> <!-- Lv. 82 Raid Boss -->
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -361,7 +323,26 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
+			<skill id="50069" level="1" /> <!-- Fire Breath -->
+			<skill id="50070" level="1" /> <!-- Tears of Fire -->
 		</skillList>
+	</npc>
+	<npc id="29106" level="82" type="RaidBoss" name="Queen Nebula">
+		<race>ELEMENTAL</race>
+		<sex>FEMALE</sex>
+		<acquire exp="806880000" sp="21785760" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
+			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="190" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" noSleepMode="true" />
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -406,32 +387,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="20">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="5">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="10">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -479,29 +460,12 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="29107" level="82" type="RaidBoss" name="King Procella">
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<acquire exp="806880000" sp="21785760" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
-			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
-			<speed>
-				<walk ground="60" />
-				<run ground="190" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" noSleepMode="true" />
 		<collision>
-			<radius normal="40" />
-			<height normal="133" />
+			<radius normal="42" />
+			<height normal="88.5" />
 		</collision>
 		<skillList>
-			<skill id="50081" level="1" /> <!-- Lv. 82 Raid Boss -->
+			<skill id="50080" level="1" /> <!-- Lv. 82 Raid Boss -->
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -515,6 +479,23 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
+	</npc>
+	<npc id="29107" level="82" type="RaidBoss" name="King Procella">
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="806880000" sp="21785760" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
+			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="190" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" noSleepMode="true" />
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -559,32 +540,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="20">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="5">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="10">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -632,29 +613,12 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="29108" level="82" type="RaidBoss" name="King Petram">
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<acquire exp="806880000" sp="21785760" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
-			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="150" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
-			<speed>
-				<walk ground="40" />
-				<run ground="190" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" noSleepMode="true" canMove="false" />
 		<collision>
-			<radius normal="80" />
-			<height normal="125" />
+			<radius normal="40" />
+			<height normal="133" />
 		</collision>
 		<skillList>
-			<skill id="50082" level="1" /> <!-- Lv. 82 Raid Boss -->
+			<skill id="50081" level="1" /> <!-- Lv. 82 Raid Boss -->
 			<skill id="4416" level="7" /> <!-- Spirits -->
 			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -668,6 +632,23 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
+	</npc>
+	<npc id="29108" level="82" type="RaidBoss" name="King Petram">
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="806880000" sp="21785760" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="25000000" hpRegen="1" mp="18000" mpRegen="99" />
+			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="150" distance="80" width="120" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="190" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" noSleepMode="true" canMove="false" />
 		<dropLists>
 			<drop>
 				<group chance="12">
@@ -712,32 +693,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="20">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="5">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="10">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -785,6 +766,25 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="80" />
+			<height normal="125" />
+		</collision>
+		<skillList>
+			<skill id="50082" level="1" /> <!-- Lv. 82 Raid Boss -->
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
+		</skillList>
 	</npc>
 	<npc id="29109" level="82" type="Folk" name="Freya" title="Ice Queen">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -793,7 +793,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="12680" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="54" />
 				<run ground="190" />
@@ -826,7 +826,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="12680640" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="1" />
 				<run ground="190" />
@@ -862,7 +862,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="8000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="36" />
@@ -896,7 +896,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2500000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -930,7 +930,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2500000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -963,7 +963,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2500000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -997,7 +997,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2500000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="50" />
@@ -1030,7 +1030,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="400000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1064,7 +1064,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="400000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -1098,7 +1098,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="400000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="13829.6" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2048.8" magical="1365.6" />
+			<defence physical="2048.8" magical="1365.6" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="190" />
@@ -1130,7 +1130,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="19999999.8" hpRegen="1355.01358333333" mp="12240" mpRegen="10" />
 			<attack physical="10122" magical="4400" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2244" magical="1496" />
+			<defence physical="2244" magical="1496" evasion="-18" />
 			<speed>
 				<walk ground="42" />
 				<run ground="190" />
@@ -1164,7 +1164,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1173,26 +1173,6 @@
 			<abnormalResist physical="230" magical="230" />
 		</stats>
 		<status attackable="true" noSleepMode="true" />
-		<collision>
-			<radius normal="40" />
-			<height normal="102" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="7" /> <!-- Spirits -->
-			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
-			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="11" /> <!-- Average M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="3" /> <!-- One-handed Sword -->
-			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
-			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
-			<skill id="50069" level="1" /> <!-- Fire Breath -->
-			<skill id="50070" level="1" /> <!-- Tears of Fire -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="30">
@@ -1237,32 +1217,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="50">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="50">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="100">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -1310,26 +1290,9 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="29121" level="84" type="RaidBoss" name="Queen Nebula" title="Water Spirit Queen">
-		<race>ELEMENTAL</race>
-		<sex>FEMALE</sex>
-		<acquire exp="806880000" sp="21785760" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
-			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
-			<speed>
-				<walk ground="80" />
-				<run ground="190" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" noSleepMode="true" />
 		<collision>
-			<radius normal="42" />
-			<height normal="88.5" />
+			<radius normal="40" />
+			<height normal="102" />
 		</collision>
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
@@ -1344,7 +1307,26 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
+			<skill id="50069" level="1" /> <!-- Fire Breath -->
+			<skill id="50070" level="1" /> <!-- Tears of Fire -->
 		</skillList>
+	</npc>
+	<npc id="29121" level="84" type="RaidBoss" name="Queen Nebula" title="Water Spirit Queen">
+		<race>ELEMENTAL</race>
+		<sex>FEMALE</sex>
+		<acquire exp="806880000" sp="21785760" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
+			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="2505" magical="1452" evasion="-18" />
+			<speed>
+				<walk ground="80" />
+				<run ground="190" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" noSleepMode="true" />
 		<dropLists>
 			<drop>
 				<group chance="30">
@@ -1389,32 +1371,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="50">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="50">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="100">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -1462,26 +1444,9 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="29122" level="84" type="RaidBoss" name="King Procella" title="Wind Spirit King">
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<acquire exp="806880000" sp="21785760" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
-			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
-			<speed>
-				<walk ground="60" />
-				<run ground="190" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" noSleepMode="true" />
 		<collision>
-			<radius normal="40" />
-			<height normal="133" />
+			<radius normal="42" />
+			<height normal="88.5" />
 		</collision>
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
@@ -1497,6 +1462,23 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
+	</npc>
+	<npc id="29122" level="84" type="RaidBoss" name="King Procella" title="Wind Spirit King">
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="806880000" sp="21785760" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
+			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="2505" magical="1452" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="190" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" noSleepMode="true" />
 		<dropLists>
 			<drop>
 				<group chance="30">
@@ -1541,32 +1523,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="50">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="50">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="100">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -1614,26 +1596,9 @@
 				</group>
 			</drop>
 		</dropLists>
-	</npc>
-	<npc id="29123" level="84" type="RaidBoss" name="King Petram" title="Earth Spirit King">
-		<race>ELEMENTAL</race>
-		<sex>MALE</sex>
-		<acquire exp="806880000" sp="21785760" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
-			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="150" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
-			<speed>
-				<walk ground="40" />
-				<run ground="190" />
-			</speed>
-			<hitTime>600</hitTime>
-			<abnormalResist physical="230" magical="230" />
-		</stats>
-		<status attackable="true" noSleepMode="true" canMove="false" />
 		<collision>
-			<radius normal="80" />
-			<height normal="125" />
+			<radius normal="40" />
+			<height normal="133" />
 		</collision>
 		<skillList>
 			<skill id="4416" level="7" /> <!-- Spirits -->
@@ -1649,6 +1614,23 @@
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
 		</skillList>
+	</npc>
+	<npc id="29123" level="84" type="RaidBoss" name="King Petram" title="Earth Spirit King">
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="806880000" sp="21785760" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="300000000" hpRegen="1" mp="18000" mpRegen="99" />
+			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="223" type="SWORD" range="150" distance="80" width="120" />
+			<defence physical="2505" magical="1452" evasion="-18" />
+			<speed>
+				<walk ground="40" />
+				<run ground="190" />
+			</speed>
+			<hitTime>600</hitTime>
+			<abnormalResist physical="230" magical="230" />
+		</stats>
+		<status attackable="true" noSleepMode="true" canMove="false" />
 		<dropLists>
 			<drop>
 				<group chance="30">
@@ -1693,32 +1675,32 @@
 					<item id="8688" min="1" max="1" chance="7.7" /> <!-- Daimon Crystal -->
 				</group>
 				<group chance="50">
-					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 CON -1> - 3rd Class Transfer -->
-					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 STR -1> - 3rd Class Transfer -->
-					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +3 DEX -1> - 3rd Class Transfer -->
-					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 STR -1> - 3rd Class Transfer -->
-					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +3 CON -1> - 3rd Class Transfer -->
-					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 MEN -1> - 3rd Class Transfer -->
-					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 INT -1> - 3rd Class Transfer -->
-					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +3 WIT -1> - 3rd Class Transfer -->
-					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +3 INT -1> - 3rd Class Transfer -->
-					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +2 MEN -1> - 3rd Class Transfer -->
+					<item id="49959" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 CON -1) - 3rd Class Transfer -->
+					<item id="49960" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49961" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 STR -1) - 3rd Class Transfer -->
+					<item id="49962" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +3 DEX -1) - 3rd Class Transfer -->
+					<item id="49963" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 STR -1) - 3rd Class Transfer -->
+					<item id="49964" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +3 CON -1) - 3rd Class Transfer -->
+					<item id="49965" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 MEN -1) - 3rd Class Transfer -->
+					<item id="49966" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49967" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 INT -1) - 3rd Class Transfer -->
+					<item id="49968" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +3 WIT -1) - 3rd Class Transfer -->
+					<item id="49969" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +3 INT -1) - 3rd Class Transfer -->
+					<item id="49970" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +2 MEN -1) - 3rd Class Transfer -->
 				</group>
 				<group chance="50">
-					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 CON -2> - 3rd Class Transfer -->
-					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR <STR +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 STR -2> - 3rd Class Transfer -->
-					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON <CON +4 DEX -2> - 3rd Class Transfer -->
-					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 STR -2> - 3rd Class Transfer -->
-					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX <DEX +4 CON -2> - 3rd Class Transfer -->
-					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 MEN -2> - 3rd Class Transfer -->
-					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT <INT +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 INT -2> - 3rd Class Transfer -->
-					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN <MEN +4 WIT -2> - 3rd Class Transfer -->
-					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT <WIT +4 INT -2> - 3rd Class Transfer -->
-					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT <WIT +4 MEN -2> - 3rd Class Transfer -->
+					<item id="49995" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 CON -2) - 3rd Class Transfer -->
+					<item id="49996" min="1" max="1" chance="8.33" /> <!-- Superior Dye of STR (STR +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49997" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 STR -2) - 3rd Class Transfer -->
+					<item id="49998" min="1" max="1" chance="8.33" /> <!-- Superior Dye of CON (CON +4 DEX -2) - 3rd Class Transfer -->
+					<item id="49999" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 STR -2) - 3rd Class Transfer -->
+					<item id="90000" min="1" max="1" chance="8.33" /> <!-- Superior Dye of DEX (DEX +4 CON -2) - 3rd Class Transfer -->
+					<item id="90001" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 MEN -2) - 3rd Class Transfer -->
+					<item id="90002" min="1" max="1" chance="8.33" /> <!-- Superior Dye of INT (INT +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90003" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 INT -2) - 3rd Class Transfer -->
+					<item id="90004" min="1" max="1" chance="8.33" /> <!-- Superior Dye of MEN (MEN +4 WIT -2) - 3rd Class Transfer -->
+					<item id="90005" min="1" max="1" chance="8.33" /> <!-- Superior Dye of WIT (WIT +4 INT -2) - 3rd Class Transfer -->
+					<item id="90006" min="1" max="1" chance="8.37" /> <!-- Superior Dye of WIT (WIT +4 MEN -2) - 3rd Class Transfer -->
 				</group>
 				<group chance="100">
 					<item id="8619" min="1" max="1" chance="100" /> <!-- Buff Slot Expansion Ticket Lv. 2 -->
@@ -1766,6 +1748,24 @@
 				</group>
 			</drop>
 		</dropLists>
+		<collision>
+			<radius normal="80" />
+			<height normal="125" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="14765" level="4" /> <!-- Blood Siphon Resistance -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
+			<skill id="5620" level="2" /> <!-- Melee Attack Vulnerability -->
+		</skillList>
 	</npc>
 	<npc id="29124" level="84" type="Folk" name="Freya" title="Ice Queen">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
@@ -1774,7 +1774,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="12680" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="54" />
 				<run ground="190" />
@@ -1807,7 +1807,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="12680640" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="1" />
 				<run ground="190" />
@@ -1840,7 +1840,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="80000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="36" />
 				<run ground="36" />
@@ -1873,7 +1873,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="14666666" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1907,7 +1907,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="14666666" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1940,7 +1940,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="14666666" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="60" />
 				<run ground="190" />
@@ -1974,7 +1974,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="2500000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="50" />
 				<run ground="50" />
@@ -2007,7 +2007,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="4000000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -2041,7 +2041,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="4000000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="40" />
 				<run ground="190" />
@@ -2075,7 +2075,7 @@
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="4000000" hpRegen="1" mp="18000" mpRegen="99" />
 			<attack physical="35810" magical="4375.2" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2505" magical="1452" />
+			<defence physical="2505" magical="1452" evasion="-18" />
 			<speed>
 				<walk ground="45" />
 				<run ground="190" />

@@ -86,7 +86,7 @@
 			<skill id="4414" level="1" /> <!-- Heavy Armor -->
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
-		<ai clanHelpRange="700" aggroRange="400">
+		<ai clanHelpRange="700" aggroRange="200">
 			<clanList>
 				<clan>SF_GOOD</clan>
 			</clanList>
@@ -129,7 +129,7 @@
 			<skill id="4414" level="1" /> <!-- Heavy Armor -->
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
-		<ai clanHelpRange="700" aggroRange="400">
+		<ai clanHelpRange="700" aggroRange="200">
 			<clanList>
 				<clan>SF_GOOD</clan>
 			</clanList>
@@ -1009,7 +1009,7 @@
 			<skill id="4390" level="1" /> <!-- Mystic Immunity -->
 			<skill id="4045" level="1" /> <!-- Full Magic Attack Resistance -->
 		</skillList>
-		<ai aggroRange="2000" isAggressive="true" />
+		<ai aggroRange="300" isAggressive="true" />
 		<collision>
 			<radius normal="190" />
 			<height normal="1500" />
@@ -1022,7 +1022,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="133921719" hpRegen="29021" mp="47100" mpRegen="30" />
 			<attack physical="47220" magical="8305" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="11040" magical="5333" />
+			<defence physical="11040" magical="5333" evasion="10" />
 			<speed>
 				<walk ground="270" />
 				<run ground="270" />

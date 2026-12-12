@@ -27,7 +27,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the Aden Laboratory related configurations.
+ * This class loads all the Aden Laboratory related configurations.<br>
+ * It provides access to settings used by the {@code AdenLaboratory} system.
  * @author Mobius
  */
 public class AdenLaboratoryConfig
@@ -45,6 +46,11 @@ public class AdenLaboratoryConfig
 	public static long ADENLAB_SPECIAL_CONFIRM_FEE;
 	public static Map<Integer, Object[]> ADENLAB_INCREDIBLE_ROLL_FEE_TYPE_CACHE;
 	
+	/**
+	 * Loads the configuration settings from the {@code ADENLAB_CONFIG_FILE}.<br>
+	 * This method populates all static fields in {@code AdenLaboratoryConfig}.<br>
+	 * It parses item fees, adena amounts, and enables/disables the laboratory.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ADENLAB_CONFIG_FILE);
@@ -63,7 +69,7 @@ public class AdenLaboratoryConfig
 					final String[] tempString = feeType.split(",", 2); // Must have exactly 2 elements.
 					if (tempString.length < 2)
 					{
-						LOGGER.warning("AdenLab: Incorrect fee type format `" + feeType + "`. Skipping.");
+						LOGGER.warning("AdenLabProgress: Incorrect fee type format `" + feeType + "`. Skipping.");
 						continue;
 					}
 					
@@ -77,7 +83,7 @@ public class AdenLaboratoryConfig
 				}
 				catch (NumberFormatException e)
 				{
-					LOGGER.warning("AdenLab: Invalid fee type structure `" + feeType + "`. Skipping.");
+					LOGGER.warning("AdenLabProgress: Invalid fee type structure `" + feeType + "`. Skipping.");
 				}
 			}
 		}
@@ -116,12 +122,12 @@ public class AdenLaboratoryConfig
 					}
 					else
 					{
-						LOGGER.warning("AdenLab: Invalid fee structure for entry `" + feeType + "`. Skipping.");
+						LOGGER.warning("AdenLabProgress: Invalid fee structure for entry `" + feeType + "`. Skipping.");
 					}
 				}
 				catch (NumberFormatException e)
 				{
-					LOGGER.warning("AdenLab: Invalid fee type structure for entry `" + feeType + "`. Skipping.");
+					LOGGER.warning("AdenLabProgress: Invalid fee type structure for entry `" + feeType + "`. Skipping.");
 				}
 			}
 		}

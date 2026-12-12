@@ -20,32 +20,40 @@
  */
 package org.l2jmobius.loginserver.network.serverpackets;
 
+import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.loginserver.controller.SessionKey;
-import org.l2jmobius.loginserver.network.AbstractServerPacket;
+import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
- * <p>
- * This packet tells the client that he can enter the selected gameserver and gives him a part of the session key.
- * </p>
- * <p>
- * Format: f
- * <ul>
- * <li>f: the loginOk session key</li>
- * </ul>
- * </p>
+ * This packet authorizes the client to enter the gameserver.<br>
+ * It serializes the {@code PlayOk} pair required by the protocol using opcode {@code 0x07}.<br>
+ * The class writes two {@code PlayOk} integers to the buffer.
  */
-public class PlayOk extends AbstractServerPacket
+public class PlayOk extends LoginServerPacket
 {
+	// Constants.
+	private static final int OPCODE_PLAY_OK = 0x07;
+	
+	// Session key parts.
+	private final int _playOkPart1;
+	private final int _playOkPart2;
+	
+	/**
+	 * Creates a new {@code PlayOk} packet.<br>
+	 * This method initializes the packet using data from the provided {@code SessionKey}.
+	 * @param sessionKey The {@code SessionKey} containing the required IDs.
+	 */
 	public PlayOk(SessionKey sessionKey)
 	{
-		writeByte(0x07);
-		writeInt(sessionKey.playOkID1);
-		writeInt(sessionKey.playOkID2);
+		_playOkPart1 = sessionKey.getPlayOkID1();
+		_playOkPart2 = sessionKey.getPlayOkID2();
 	}
 	
 	@Override
-	public byte[] getContent()
+	protected void writeImpl(LoginClient client, WriteBuffer buffer)
 	{
-		return getBytes();
+		buffer.writeByte(OPCODE_PLAY_OK);
+		buffer.writeInt(_playOkPart1);
+		buffer.writeInt(_playOkPart2);
 	}
 }

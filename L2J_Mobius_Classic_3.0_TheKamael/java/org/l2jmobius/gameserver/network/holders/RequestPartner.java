@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * This class manages requests (transactions) between two Player.
+ * This class manages transaction requests between two {@code Player} instances.<br>
+ * It handles the synchronization of actions performed by one player on another.
  * @author kriau
  */
 public class RequestPartner
@@ -36,11 +37,21 @@ public class RequestPartner
 	protected boolean _isAnswerer;
 	protected ClientPacket _requestPacket;
 	
+	/**
+	 * Creates a new {@code RequestPartner} instance.<br>
+	 * This method initializes the object with a specific {@code Player}.
+	 * @param player The {@code Player} who is initiating or receiving the request.
+	 */
 	public RequestPartner(Player player)
 	{
 		_player = player;
 	}
 	
+	/**
+	 * Resets the internal state of this request.<br>
+	 * It sets {@code _partner} and {@code _requestPacket} to {@code null}.<br>
+	 * It also resets the boolean flags for requestor and answerer status.
+	 */
 	protected void clear()
 	{
 		_partner = null;
@@ -50,8 +61,10 @@ public class RequestPartner
 	}
 	
 	/**
-	 * Set the Player member of a transaction (ex : FriendInvite, JoinAlly, JoinParty...).
-	 * @param partner
+	 * Sets the {@code Player} associated with this request.<br>
+	 * This method updates the {@code _partner} field.<br>
+	 * It is synchronized to ensure thread safety.
+	 * @param partner The {@code Player} to be set as the partner.
 	 */
 	private synchronized void setPartner(Player partner)
 	{
@@ -59,7 +72,9 @@ public class RequestPartner
 	}
 	
 	/**
-	 * @return the Player member of a transaction (ex : FriendInvite, JoinAlly, JoinParty...).
+	 * Retrieves the {@code Player} associated with this request.<br>
+	 * Returns {@code null} if no partner has been assigned yet.
+	 * @return The {@code Player} object representing the partner.
 	 */
 	public Player getPartner()
 	{
@@ -67,8 +82,9 @@ public class RequestPartner
 	}
 	
 	/**
-	 * Set the packet that came from requester.
-	 * @param packet
+	 * Updates the internal request packet.<br>
+	 * This method stores the provided {@code ClientPacket} into the {@code _requestPacket} field.
+	 * @param packet The {@code ClientPacket} to be stored.
 	 */
 	private synchronized void setRequestPacket(ClientPacket packet)
 	{
@@ -76,8 +92,9 @@ public class RequestPartner
 	}
 	
 	/**
-	 * Return the packet originally the came from requester.
-	 * @return
+	 * Retrieves the {@code ClientPacket} associated with this request.<br>
+	 * This packet contains the data sent by the player to initiate a transaction.
+	 * @return the {@code ClientPacket} object or {@code null} if no packet exists.
 	 */
 	public ClientPacket getRequestPacket()
 	{
@@ -85,10 +102,12 @@ public class RequestPartner
 	}
 	
 	/**
-	 * Checks if request can be made and in success case puts both PC on request state.
-	 * @param partner
-	 * @param packet
-	 * @return
+	 * Sets the partner and the packet for a new request.<br>
+	 * This method validates if the target is available to receive a request.<br>
+	 * It updates both players involved in the transaction.
+	 * @param partner The {@code Player} who will receive the request.
+	 * @param packet The {@code ClientPacket} being sent as part of the request.
+	 * @return {@code true} if the request was successfully set, otherwise {@code false}.
 	 */
 	public synchronized boolean setRequest(Player partner, ClientPacket packet)
 	{
@@ -121,6 +140,12 @@ public class RequestPartner
 		return true;
 	}
 	
+	/**
+	 * Sets the roles for the players involved in a request.<br>
+	 * It determines who is the requestor and who is the answerer.<br>
+	 * This method also starts a timer to clear the request after a timeout.
+	 * @param isRequestor The boolean value indicating if the player is the one starting the request.
+	 */
 	private void setOnRequestTimer(boolean isRequestor)
 	{
 		_isRequestor = isRequestor;
@@ -129,7 +154,9 @@ public class RequestPartner
 	}
 	
 	/**
-	 * Clears PC request state. Should be called after answer packet receive.
+	 * Handles the logic when a response to a request is received.<br>
+	 * It clears any existing requests for the {@code _partner}.<br>
+	 * This method also calls {@code clear} to reset the current state.
 	 */
 	public void onRequestResponse()
 	{
@@ -142,7 +169,10 @@ public class RequestPartner
 	}
 	
 	/**
-	 * @return {@code true} if a transaction is in progress.
+	 * Checks if a request is currently being handled.<br>
+	 * It returns {@code true} if a partner has been assigned.<br>
+	 * It returns {@code false} if no partner exists.
+	 * @return {@code true} if the request is active, otherwise {@code false}.
 	 */
 	public boolean isProcessingRequest()
 	{

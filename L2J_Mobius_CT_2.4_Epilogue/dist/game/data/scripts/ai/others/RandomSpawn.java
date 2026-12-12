@@ -19,13 +19,14 @@ package ai.others;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Manages spawn of NPCs having several random spawn points.
+ * Manages the spawning of {@code Npc} entities that have multiple possible locations.<br>
+ * It selects a random point from a predefined list to determine where an NPC appears.
  * @author GKR
  */
 public class RandomSpawn extends Script
@@ -44,11 +45,11 @@ public class RandomSpawn extends Script
 		// Keymaster
 		SPAWN_POINTS.put(22361, new Location[]
 		{
-			new Location(14091, 250533, -1940, 0, 2),
-			new Location(15762, 252440, -2015, 0, 2),
-			new Location(19836, 256212, -2090, 0, 2),
-			new Location(21940, 254107, -2010, 0, 2),
-			new Location(17299, 252943, -2015, 0, 2),
+			new Location(14091, 250533, -1940, 0),
+			new Location(15762, 252440, -2015, 0),
+			new Location(19836, 256212, -2090, 0),
+			new Location(21940, 254107, -2010, 0),
+			new Location(17299, 252943, -2015, 0),
 		});
 		// Typhoon
 		SPAWN_POINTS.put(25539, new Location[]
@@ -76,11 +77,35 @@ public class RandomSpawn extends Script
 		});
 	}
 	
+	/**
+	 * Initializes the {@code RandomSpawn} script.<br>
+	 * This method registers all available spawn IDs from the {@code SPAWN_POINTS} map.
+	 */
 	public RandomSpawn()
 	{
 		addSpawnId(SPAWN_POINTS.keySet());
 	}
 	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "TELEPORT":
+			{
+				npc.teleToLocation(npc.getSpawn(), false);
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * This method handles the initial spawning logic for an {@code Npc}.<br>
+	 * It selects a random location from the predefined spawn points.<br>
+	 * If the NPC is too far away, it moves the NPC to the new location.<br>
+	 * A teleport task is scheduled to ensure the NPC appears correctly.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -89,28 +114,15 @@ public class RandomSpawn extends Script
 		if (!npc.isInsideRadius2D(loc, 200))
 		{
 			npc.getSpawn().setLocation(loc);
-			ThreadPool.schedule(new Teleport(npc, loc), 100);
+			startScriptTimer("TELEPORT", 100, npc);
 		}
 	}
 	
-	private static class Teleport implements Runnable
-	{
-		private final Npc _npc;
-		private final Location _loc;
-		
-		public Teleport(Npc npc, Location loc)
-		{
-			_npc = npc;
-			_loc = loc;
-		}
-		
-		@Override
-		public void run()
-		{
-			_npc.teleToLocation(_loc, false);
-		}
-	}
-	
+	/**
+	 * This is the entry point for the {@code RandomSpawn} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new RandomSpawn();

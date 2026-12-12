@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client that an item is ready to be automatically peeled.<br>
+ * It is used by {@code ExReadyItemAutoPeel} to synchronize the auto-peel state with the game client.
  * @author Mobius
  */
 public class ExReadyItemAutoPeel extends ServerPacket
@@ -33,6 +35,12 @@ public class ExReadyItemAutoPeel extends ServerPacket
 	private final boolean _result;
 	private final int _itemObjectId;
 	
+	/**
+	 * This constructor initializes a new {@code ExReadyItemAutoPeel} packet.<br>
+	 * It sets the success status and the specific item ID for the auto-peel action.
+	 * @param result The boolean outcome of the auto-peel operation.
+	 * @param itemObjectId The unique identifier of the item being processed.
+	 */
 	public ExReadyItemAutoPeel(boolean result, int itemObjectId)
 	{
 		_result = result;

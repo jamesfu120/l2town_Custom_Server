@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the execution of a {@code Skill} after a specific time delay.<br>
+ * It allows for delayed skill triggers to be added as an effect on a target or caster.
  * @author Mobius
  */
 public class TriggerSkillWithDelay extends AbstractEffect
@@ -41,6 +43,12 @@ public class TriggerSkillWithDelay extends AbstractEffect
 	private final List<SkillHolder> _triggerSkill;
 	private final List<Integer> _delay;
 	
+	/**
+	 * Creates a new effect that triggers skills after a specific delay.<br>
+	 * This constructor parses skill IDs and timing from the provided {@code StatSet}.<br>
+	 * It handles multiple skills separated by semicolons.
+	 * @param params The {@code StatSet} containing "triggerSkill" and "delay" values.
+	 */
 	public TriggerSkillWithDelay(StatSet params)
 	{
 		final String triggerSkills = params.getString("triggerSkill", "");
@@ -102,12 +110,26 @@ public class TriggerSkillWithDelay extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers a sequence of skills immediately.<br>
+	 * This method schedules the skills from {@code _triggerSkill} to be cast.<br>
+	 * It applies the cumulative delays defined in {@code _delay}.
+	 * @param effector The creature that performs the skill.
+	 * @param effected The creature that receives the skill.
+	 * @param skill The primary skill being used for this effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

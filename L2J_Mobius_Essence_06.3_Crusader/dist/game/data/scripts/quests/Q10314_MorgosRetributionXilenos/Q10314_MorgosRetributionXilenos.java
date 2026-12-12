@@ -79,6 +79,11 @@ public class Q10314_MorgosRetributionXilenos extends Quest
 		{
 			case "StartMorgosRetribution":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

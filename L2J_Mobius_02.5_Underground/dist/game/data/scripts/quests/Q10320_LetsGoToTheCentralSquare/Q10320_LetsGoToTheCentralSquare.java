@@ -1,25 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10320_LetsGoToTheCentralSquare;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
@@ -36,7 +39,7 @@ import org.l2jmobius.gameserver.network.serverpackets.TutorialShowHtml;
 
 /**
  * Let's Go To The Central Square (10320)
- * @author ivantotov, Gladicek
+ * @author ivantotov, Gladicek, Trevor The Third
  */
 public class Q10320_LetsGoToTheCentralSquare extends Quest
 {
@@ -51,6 +54,11 @@ public class Q10320_LetsGoToTheCentralSquare extends Quest
 	private static final int MAX_LEVEL = 20;
 	private static final String MOVIE_VAR = "TI_presentation_movie";
 	
+	// Rewards
+	private static final int EXP_REWARD = 30;
+	private static final int SP_REWARD = 5;
+	private static final int ADENA_REWARD = 3000;
+	
 	public Q10320_LetsGoToTheCentralSquare()
 	{
 		super(10320);
@@ -58,7 +66,6 @@ public class Q10320_LetsGoToTheCentralSquare extends Quest
 		addTalkId(PANTHEON, THEODORE);
 		addEnterZoneId(TALKING_ISLAND_PRESENTATION_MOVIE_ZONE);
 		addCondMaxLevel(MAX_LEVEL, "32972-01a.html");
-		addCondNotRace(Race.ERTHEIA, "32972-01b.html");
 	}
 	
 	@Override
@@ -75,6 +82,11 @@ public class Q10320_LetsGoToTheCentralSquare extends Quest
 		{
 			case "32972-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);
@@ -91,8 +103,8 @@ public class Q10320_LetsGoToTheCentralSquare extends Quest
 			{
 				if (qs.isStarted())
 				{
-					giveAdena(player, 30, true);
-					addExpAndSp(player, 30, 5);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WAIT_WAIT_A_MINUTE_I_STILL_HAVE_TIME);
@@ -155,9 +167,6 @@ public class Q10320_LetsGoToTheCentralSquare extends Quest
 	public void onPlayerCreate(OnPlayerCreate event)
 	{
 		final Player player = event.getPlayer();
-		if (player.getRace() != Race.ERTHEIA)
-		{
-			player.getVariables().set(MOVIE_VAR, true);
-		}
+		player.getVariables().set(MOVIE_VAR, true);
 	}
 }

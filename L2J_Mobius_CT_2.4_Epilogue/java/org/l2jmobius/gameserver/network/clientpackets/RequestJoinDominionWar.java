@@ -24,6 +24,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowDominionRegistry;
 
 /**
+ * Handles the client request to join a Dominion War.<br>
+ * This packet is sent by a {@code Player} to initiate entry into a territory war.<br>
+ * It interacts with the {@code TerritoryWarManager} to validate and process the joining logic.
  * @author Gigiikun
  */
 public class RequestJoinDominionWar extends ClientPacket

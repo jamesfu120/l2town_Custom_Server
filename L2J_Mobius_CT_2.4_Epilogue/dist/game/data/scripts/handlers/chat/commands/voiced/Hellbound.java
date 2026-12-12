@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import ai.areas.Hellbound.HellboundEngine;
 
 /**
- * Hellbound voiced command.
+ * Handles the {@code Hellbound} voiced command.<br>
+ * This class processes requests related to the {@code HellboundEngine}.
  * @author DS
  */
 public class Hellbound implements IVoicedCommandHandler
@@ -32,6 +33,15 @@ public class Hellbound implements IVoicedCommandHandler
 		"hellbound"
 	};
 	
+	/**
+	 * Handles the {@code hellbound} voiced command.<br>
+	 * Checks if the engine is locked and sends a message to the player.<br>
+	 * Displays the current level and trust status of the Hellbound engine.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @param params Additional parameters provided with the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String params)
 	{
@@ -46,6 +56,11 @@ public class Hellbound implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available voiced commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

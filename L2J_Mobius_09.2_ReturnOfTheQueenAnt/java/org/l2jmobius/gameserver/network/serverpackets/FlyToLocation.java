@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to teleport a creature to a specific location.<br>
+ * It is typically used when an entity gains the ability to fly or moves via special mechanics.
  * @author Mobius
  */
 public class FlyToLocation extends ServerPacket
@@ -44,6 +46,16 @@ public class FlyToLocation extends ServerPacket
 	private int _flyDelay;
 	private int _animationSpeed;
 	
+	/**
+	 * Creates a packet to move a creature to a specific location.<br>
+	 * This method sets the destination coordinates and flight type.<br>
+	 * It also enables blinking for player characters.
+	 * @param creature The {@code Creature} that will perform the movement.
+	 * @param destX The target X coordinate.
+	 * @param destY The target Y coordinate.
+	 * @param destZ The target Z coordinate.
+	 * @param type The {@code FlyType} used for the flight animation.
+	 */
 	public FlyToLocation(Creature creature, int destX, int destY, int destZ, FlyType type)
 	{
 		_chaObjId = creature.getObjectId();
@@ -60,6 +72,19 @@ public class FlyToLocation extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code FlyToLocation} packet for a specific creature.<br>
+	 * This packet handles the movement of an entity to a target destination.<br>
+	 * It also enables blinking for players if applicable.
+	 * @param creature The {@code Creature} that will perform the flight.
+	 * @param destX The target X coordinate.
+	 * @param destY The target Y coordinate.
+	 * @param destZ The target Z coordinate.
+	 * @param type The {@code FlyType} of the movement.
+	 * @param flySpeed The speed at which the creature flies.
+	 * @param flyDelay The delay before flight begins.
+	 * @param animationSpeed The speed of the flight animation.
+	 */
 	public FlyToLocation(Creature creature, int destX, int destY, int destZ, FlyType type, int flySpeed, int flyDelay, int animationSpeed)
 	{
 		_chaObjId = creature.getObjectId();
@@ -79,11 +104,30 @@ public class FlyToLocation extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code FlyToLocation} packet for a specific creature.<br>
+	 * This method uses the coordinates from an {@code ILocational} object.<br>
+	 * It simplifies creating a flight movement request.
+	 * @param creature The {@code Creature} that will perform the flight.
+	 * @param dest The destination location of the flight.
+	 * @param type The {@code FlyType} used for this movement.
+	 */
 	public FlyToLocation(Creature creature, ILocational dest, FlyType type)
 	{
 		this(creature, dest.getX(), dest.getY(), dest.getZ(), type);
 	}
 	
+	/**
+	 * Creates a new {@code FlyToLocation} packet for a specific creature.<br>
+	 * This constructor uses an {@code ILocational} object to define the destination coordinates.<br>
+	 * It sets all necessary flight parameters including speed and animation details.
+	 * @param creature The {@code Creature} that is performing the flight action.
+	 * @param dest The {@code ILocational} destination where the creature will fly.
+	 * @param type The {@code FlyType} representing the style of flight.
+	 * @param flySpeed The speed at which the creature flies.
+	 * @param flyDelay The delay before the flight begins.
+	 * @param animationSpeed The speed of the flight animation.
+	 */
 	public FlyToLocation(Creature creature, ILocational dest, FlyType type, int flySpeed, int flyDelay, int animationSpeed)
 	{
 		this(creature, dest.getX(), dest.getY(), dest.getZ(), type, flySpeed, flyDelay, animationSpeed);

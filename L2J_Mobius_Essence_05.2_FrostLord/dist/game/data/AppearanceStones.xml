@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/AppearanceStones.xsd">
-	<appearance_stone id="94041" type="RESTORE"> <!-- Scroll: Restore Equipment -->
+	<!-- Scroll: Restore Equipment -->
+	<appearance_stone id="94041" type="RESTORE">
 		<grade>D</grade>
 		<grade>C</grade>
 		<grade>B</grade>
@@ -9,6 +10,41 @@
 		<targetType>WEAPON</targetType>
 		<targetType>ARMOR</targetType>
 	</appearance_stone>
+
+	<!-- Emerald Chest -->
+	<appearance_stone id="91367" targetType="ARMOR" type="FIXED" visualId="94000">
+		<bodyPart>chest</bodyPart>
+		<bodyPart>fullarmor</bodyPart>
+	</appearance_stone>
+
+	<!-- +10 B-grade Armor Pack -->
+	<appearance_stone id="91628" targetType="WEAPON" type="FIXED" visualId="95725" weaponType="SWORD" />
+
+	<!-- +10 A-grade Accessory Pack -->
+	<appearance_stone id="91629" targetType="WEAPON" type="FIXED" visualId="95726" weaponType="SWORD" />
+
+	<!-- +10 B-grade Accessory Pack -->
+	<appearance_stone id="91630" targetType="WEAPON" type="FIXED" visualId="95727" weaponType="BLUNT" />
+
+	<!-- Crafting Supplies Coupon -->
+	<appearance_stone id="91631" targetType="WEAPON" type="FIXED" visualId="95728" weaponType="DAGGER" />
+
+	<!-- Fire Dragon's Soulstone -->
+	<appearance_stone id="91632" targetType="WEAPON" type="FIXED" visualId="95729" weaponType="POLE" />
+
+	<!-- Earth Dragon's Soulstone -->
+	<appearance_stone id="91633" targetType="WEAPON" type="FIXED" visualId="95730" weaponType="BOW" />
+
+	<!-- Agathion's Soulstone -->
+	<appearance_stone id="91634" targetType="WEAPON" type="FIXED" visualId="95731" weaponType="DUALFIST" />
+
+	<!-- Master Fisherman's Treasure Chest -->
+	<appearance_stone id="91635" targetType="WEAPON" type="FIXED" visualId="95732" weaponType="BLUNT" />
+
+	<!-- Chronicle Cube - Sealed -->
+	<appearance_stone id="91638" targetType="WEAPON" type="FIXED" visualId="95737" weaponType="DUAL" />
+
+	<!-- Emerald Weapon Appearance Stone - Sealed -->
 	<appearance_stone id="94042" targetType="WEAPON" type="FIXED">
 		<visual id="94026" weaponType="SWORD" handType="ONE_HANDED" />
 		<visual id="94027" weaponType="DAGGER" handType="ONE_HANDED" />

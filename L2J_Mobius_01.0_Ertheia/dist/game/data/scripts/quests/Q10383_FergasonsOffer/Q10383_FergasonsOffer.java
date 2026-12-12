@@ -23,13 +23,13 @@ package quests.Q10383_FergasonsOffer;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 import quests.Q10381_ToTheSeedOfHellfire.Q10381_ToTheSeedOfHellfire;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10383_FergasonsOffer extends Quest
 {
@@ -81,20 +81,35 @@ public class Q10383_FergasonsOffer extends Quest
 		{
 			case "sofa_sizraku_q10383_03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "maestro_ferguson_q10383_04.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				break;
 			}
 			case "sofa_aku_q10383_03.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				takeItems(player, UNSTABLE_PETRA, -1L);
 				addExpAndSp(player, 951127800, 435041400);
 				giveAdena(player, 3256740, true);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				break;
 			}
 		}

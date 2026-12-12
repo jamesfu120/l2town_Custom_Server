@@ -80,6 +80,11 @@ public class Q10737_GrakonsWarehouse extends Quest
 			case "33942-03.htm":
 			case "33943-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);

@@ -25,12 +25,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client about an {@code AbnormalVisualEffect} associated with a specific user.<br>
+ * It is used to synchronize visual status effects between the server and the client.
  * @author Sdw
  */
 public class ExUserInfoAbnormalVisualEffect extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExUserInfoAbnormalVisualEffect} packet.<br>
+	 * This packet is used to send abnormal visual effects to a specific user.<br>
+	 * It stores the target {@code Player} who will receive the effect.
+	 * @param player The {@code Player} object associated with this effect.
+	 */
 	public ExUserInfoAbnormalVisualEffect(Player player)
 	{
 		_player = player;

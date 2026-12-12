@@ -9,6 +9,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="23768" name="Luxury Tarot Cards" type="EtcItem">
 		<!-- An item for a luxury “Game of Luck”. It can be bought in Lucky Shop for a special coupon. -->
@@ -19,5 +20,6 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

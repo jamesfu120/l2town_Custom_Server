@@ -28,6 +28,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
 
 /**
+ * This class manages data for fake players used in the game server.<br>
+ * It stores and retrieves information related to {@code FakePlayersConfig}.
  * @author Mobius
  */
 public class FakePlayerData
@@ -38,10 +40,20 @@ public class FakePlayerData
 	private final Map<String, Integer> _fakePlayerIds = new ConcurrentHashMap<>();
 	private final Set<String> _talkableFakePlayerNames = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Creates a new instance of the {@code FakePlayerData} class.<br>
+	 * This constructor initializes the internal data structures for fake players.
+	 */
 	protected FakePlayerData()
 	{
 	}
 	
+	/**
+	 * Logs the status of fake players to the server log.<br>
+	 * It checks if {@code FakePlayersConfig.FAKE_PLAYERS_ENABLED} is true.<br>
+	 * If enabled, it prints the count of loaded templates.<br>
+	 * Otherwise, it logs that the feature is disabled.
+	 */
 	public void report()
 	{
 		if (FakePlayersConfig.FAKE_PLAYERS_ENABLED)
@@ -55,9 +67,10 @@ public class FakePlayerData
 	}
 	
 	/**
-	 * Adds a mapping between a fake player name and its corresponding NPC ID.
-	 * @param name the name of the fake player
-	 * @param npcId the NPC ID to associate with the fake player
+	 * Adds a new fake player to the system.<br>
+	 * This maps a specific name to an {@code npcId}.
+	 * @param name The display name of the fake player.
+	 * @param npcId The unique identifier for the NPC.
 	 */
 	public void addFakePlayerId(String name, int npcId)
 	{
@@ -65,9 +78,11 @@ public class FakePlayerData
 	}
 	
 	/**
-	 * Retrieves the NPC ID associated with the given fake player name.
-	 * @param name the name of the fake player
-	 * @return the NPC ID corresponding to the given name, or {@code null} if no match is found
+	 * Retrieves the unique ID for a fake player based on their name.<br>
+	 * This method looks up the {@code String} name in the internal data map.<br>
+	 * It returns the corresponding integer ID.
+	 * @param name The name of the fake player to search for.
+	 * @return The unique NPC ID associated with the name, or null if not found.
 	 */
 	public int getNpcIdByName(String name)
 	{
@@ -75,9 +90,10 @@ public class FakePlayerData
 	}
 	
 	/**
-	 * Adds a mapping between a lowercase version of a fake player name and its properly formatted name.
-	 * @param lowercaseName the lowercase version of the fake player name
-	 * @param name the properly formatted name of the fake player
+	 * Adds a new fake player name to the system.<br>
+	 * This method maps a lowercase version of a name to its display name.
+	 * @param lowercaseName The unique identifier for the fake player in lowercase.
+	 * @param name The actual name that will be displayed to other players.
 	 */
 	public void addFakePlayerName(String lowercaseName, String name)
 	{
@@ -85,9 +101,11 @@ public class FakePlayerData
 	}
 	
 	/**
-	 * Retrieves the properly formatted name of a fake player, given a case-insensitive name lookup.
-	 * @param name the name of the fake player (case-insensitive)
-	 * @return the correctly formatted name of the fake player, or {@code null} if no match is found
+	 * Retrieves the correct display name for a given input.<br>
+	 * This method converts the input to lowercase to find the matching entry.<br>
+	 * It returns the original name stored in the internal map.
+	 * @param name The name provided by the user to look up.
+	 * @return The proper name associated with the input or {@code null} if not found.
 	 */
 	public String getProperName(String name)
 	{
@@ -95,8 +113,9 @@ public class FakePlayerData
 	}
 	
 	/**
-	 * Adds a fake player name to the set of talkable fake player names.
-	 * @param lowercaseName the lowercase version of the fake player name
+	 * Adds a fake player name to the list of talkable entities.<br>
+	 * This allows players to interact with specific fake characters.
+	 * @param lowercaseName The name of the fake player in lowercase.
 	 */
 	public void addTalkableFakePlayerName(String lowercaseName)
 	{
@@ -104,15 +123,21 @@ public class FakePlayerData
 	}
 	
 	/**
-	 * Checks if a fake player with the given name is marked as talkable.
-	 * @param name the name of the fake player (case-insensitive)
-	 * @return {@code true} if the fake player with the given name is talkable, {@code false} otherwise
+	 * Checks if a fake player can be talked to.<br>
+	 * This method looks up the name in the internal set of talkable names.
+	 * @param name The name of the fake player to check.
+	 * @return {@code true} if the player is talkable, otherwise {@code false}.
 	 */
 	public boolean isTalkable(String name)
 	{
 		return _talkableFakePlayerNames.contains(name.toLowerCase());
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code FakePlayerData}.<br>
+	 * Use this method to get the global data manager for fake players.
+	 * @return The single instance of {@code FakePlayerData}.
+	 */
 	public static FakePlayerData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

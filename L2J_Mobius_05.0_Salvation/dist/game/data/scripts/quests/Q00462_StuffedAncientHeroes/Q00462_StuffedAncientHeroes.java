@@ -27,9 +27,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10317_OrbisWitch.Q10317_OrbisWitch;
@@ -99,6 +99,11 @@ public class Q00462_StuffedAncientHeroes extends Quest
 			}
 			case "32892-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -109,12 +114,12 @@ public class Q00462_StuffedAncientHeroes extends Quest
 				if (qs.isCond(2))
 				{
 					giveItems(player, CERTIFICATE_OF_HERO, 2);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 				}
 				else if (qs.isCond(3))
 				{
 					giveItems(player, CERTIFICATE_OF_HERO, killCount);
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 				}
 				
 				htmltext = event;

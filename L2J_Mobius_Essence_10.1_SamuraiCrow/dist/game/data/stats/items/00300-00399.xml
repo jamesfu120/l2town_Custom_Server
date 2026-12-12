@@ -1013,9 +1013,9 @@
 			<skill id="50260" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Upper/ Lower Armor -->
 			<skill id="50260" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Upper/ Lower Armor -->
 			<skill id="83220" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Upper/ Lower Armor -->
-			<skill id="83119" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper Armor (Heavy/ Light) - 6 Item Effect -->
-			<skill id="83120" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper Armor (Heavy/ Light) - 7 Item Effect -->
-			<skill id="83121" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper Armor (Heavy/ Light) - 8 Item Effect -->
+			<skill id="83167" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper/Lower Armor (Heavy/ Light) - 6 Item Effect -->
+			<skill id="83168" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper/Lower Armor (Heavy/ Light) - 7 Item Effect -->
+			<skill id="83169" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper/Lower Armor (Heavy/ Light) - 8 Item Effect -->
 		</skills>
 	</item>
 	<item id="376" name="Iron Plate Gaiters" type="Armor">

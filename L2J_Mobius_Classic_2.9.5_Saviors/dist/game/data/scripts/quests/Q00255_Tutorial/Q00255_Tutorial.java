@@ -180,18 +180,6 @@ public class Q00255_Tutorial extends Quest
 		final String htmltext = null;
 		switch (event)
 		{
-			case "start_newbie_tutorial":
-			{
-				if (qs.getMemoState() < 4)
-				{
-					qs.startQuest();
-					qs.setMemoState(1);
-					showOnScreenMsg(player, NpcStringId.SPEAK_WITH_THE_NEWBIE_HELPER, ExShowScreenMessage.TOP_CENTER, 5000);
-					playTutorialVoice(player, STARTING_VOICE_HTML.get(player.getPlayerClass().getId()).getSound());
-					showTutorialHtml(player, STARTING_VOICE_HTML.get(player.getPlayerClass().getId()).getHtml());
-				}
-				break;
-			}
 			case "tutorial_02.html":
 			case "tutorial_03.html":
 			{
@@ -243,6 +231,32 @@ public class Q00255_Tutorial extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
+			case "start_newbie_tutorial":
+			{
+				if (qs.getMemoState() < 4)
+				{
+					qs.startQuest();
+					qs.setMemoState(1);
+					showOnScreenMsg(player, NpcStringId.SPEAK_WITH_THE_NEWBIE_HELPER, ExShowScreenMessage.TOP_CENTER, 5000);
+					playTutorialVoice(player, STARTING_VOICE_HTML.get(player.getPlayerClass().getId()).getSound());
+					showTutorialHtml(player, STARTING_VOICE_HTML.get(player.getPlayerClass().getId()).getHtml());
+				}
+				break;
+			}
+		}
 	}
 	
 	@Override
@@ -434,7 +448,7 @@ public class Q00255_Tutorial extends Quest
 		final QuestState qs = getQuestState(player, true);
 		if ((qs != null) && (qs.getMemoState() < 4) && STARTING_VOICE_HTML.containsKey(player.getPlayerClass().getId()))
 		{
-			startQuestTimer("start_newbie_tutorial", 5000, null, player);
+			startScriptTimer("start_newbie_tutorial", 5000, player);
 		}
 	}
 	

@@ -27,11 +27,17 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 import org.l2jmobius.gameserver.managers.events.PaybackManager;
+import org.l2jmobius.gameserver.managers.events.PaybackManager.PaybackManagerHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.payback.PaybackGiveReward;
 
+/**
+ * Handles the client-side packet for receiving a reward from the payback system.<br>
+ * This packet is triggered when a {@code Player} successfully completes a payback action.<br>
+ * It processes the rewards provided by the {@code PaybackManager}.
+ */
 public class ExPaybackGiveReward extends ClientPacket
 {
 	private int _eventId;
@@ -54,34 +60,37 @@ public class ExPaybackGiveReward extends ClientPacket
 		}
 		
 		final PaybackManager manager = PaybackManager.getInstance();
-		final List<Integer> rewardStatus = manager.getPlayerMissionProgress(player.getObjectId());
+		final int objectId = player.getObjectId();
+		final List<Integer> rewardStatus = manager.getPlayerMissionProgress(objectId);
 		if ((rewardStatus == null) || rewardStatus.get(_index - 1).equals(1) || (manager.getRewardsById(_index) == null))
 		{
 			player.sendPacket(new PaybackGiveReward(false, _eventId, _index));
 			return;
 		}
 		
-		final long consumed = manager.getPlayerConsumedProgress(player.getObjectId());
-		final long count = manager.getRewardsById(_index).getCount();
+		final long consumed = manager.getPlayerConsumedProgress(objectId);
+		final PaybackManagerHolder reward = manager.getRewardsById(_index);
+		final long count = reward.getCount();
 		if (count > consumed)
 		{
 			player.sendPacket(new PaybackGiveReward(false, _eventId, _index));
 			return;
 		}
 		
-		for (ItemChanceHolder item : manager.getRewardsById(_index).getRewards())
+		for (ItemChanceHolder item : reward.getRewards())
 		{
-			if (item.getId() == -1)
+			final int itemId = item.getId();
+			if (itemId == -1)
 			{
 				player.sendPacket(new SystemMessage(SystemMessageId.NOTHING_HAPPENED));
 			}
 			else if (Rnd.get(100) <= item.getChance())
 			{
-				player.addItem(ItemProcessType.REWARD, item.getId(), item.getCount(), item.getEnchantmentLevel(), player, true);
+				player.addItem(ItemProcessType.REWARD, itemId, item.getCount(), item.getEnchantmentLevel(), player, true);
 			}
 		}
 		
-		manager.changeMissionProgress(player.getObjectId(), _index - 1, 1);
+		manager.changeMissionProgress(objectId, _index - 1, 1);
 		manager.storePlayerProgress(player);
 		player.sendPacket(new PaybackGiveReward(true, _eventId, _index));
 	}

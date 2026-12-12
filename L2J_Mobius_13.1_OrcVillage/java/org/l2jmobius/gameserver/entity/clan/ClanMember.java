@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.managers.SiegeManager;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
 /**
- * This class holds the clan members data.
+ * This class represents an individual member within a {@code Clan}.<br>
+ * It stores all relevant data and properties associated with that specific membership.
  */
 public class ClanMember
 {
@@ -58,10 +59,11 @@ public class ClanMember
 	private int _clanContributionTotalPrevious = -1;
 	
 	/**
-	 * Used to restore a clan member from the database.
-	 * @param clan the clan where the clan member belongs.
-	 * @param clanMember the clan member result set
-	 * @throws SQLException if the columnLabel is not valid or a database error occurs
+	 * Creates a new {@code ClanMember} instance using data from a database result set.<br>
+	 * This constructor populates the member's attributes like name, level, and power grade.
+	 * @param clan The {@code Clan} object that this member belongs to.
+	 * @param clanMember The {@code ResultSet} containing the member's database information.
+	 * @throws SQLException If a database error occurs while reading the result set.
 	 */
 	public ClanMember(Clan clan, ResultSet clanMember) throws SQLException
 	{
@@ -85,9 +87,11 @@ public class ClanMember
 	}
 	
 	/**
-	 * Creates a clan member from a player instance.
-	 * @param clan the clan where the player belongs
-	 * @param player the player from which the clan member will be created
+	 * Creates a new {@code ClanMember} instance.<br>
+	 * This constructor initializes the member data using information from a {@code Player}.<br>
+	 * It sets properties like name, level, and class ID based on the provided {@code Player} object.
+	 * @param clan The {@code Clan} that this member belongs to.
+	 * @param player The {@code Player} whose data will be used to populate the member details.
 	 */
 	public ClanMember(Clan clan, Player player)
 	{
@@ -112,8 +116,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Sets the player instance.
-	 * @param player the new player instance
+	 * Sets the {@code Player} associated with this clan member.<br>
+	 * If the new {@code Player} is {@code null}, it saves the current player data.<br>
+	 * If a valid {@code Player} is provided, it updates clan skills and leader status.
+	 * @param player the {@code Player} to set for this member
 	 */
 	public void setPlayer(Player player)
 	{
@@ -136,12 +142,13 @@ public class ClanMember
 		if (player != null)
 		{
 			_clan.addSkillEffects(player);
-			if ((_clan.getLevel() >= 5) && player.isClanLeader())
+			final boolean isClanLeader = player.isClanLeader();
+			if ((_clan.getLevel() >= 5) && isClanLeader)
 			{
 				SiegeManager.getInstance().addSiegeSkills(player);
 			}
 			
-			if (player.isClanLeader())
+			if (isClanLeader)
 			{
 				_clan.setLeader(this);
 			}
@@ -151,8 +158,8 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the player instance.
-	 * @return the player instance
+	 * Retrieves the {@code Player} associated with this clan member.
+	 * @return the {@code Player} object or {@code null} if no player is assigned.
 	 */
 	public Player getPlayer()
 	{
@@ -160,8 +167,9 @@ public class ClanMember
 	}
 	
 	/**
-	 * Verifies if the clan member is online.
-	 * @return {@code true} if is online
+	 * Checks if the clan member is currently online.<br>
+	 * This method verifies that the associated {@code Player} is active and connected.
+	 * @return {@code true} if the player is online and not detached, {@code false} otherwise.
 	 */
 	public boolean isOnline()
 	{
@@ -179,8 +187,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the class id.
-	 * @return the classId
+	 * Retrieves the class identifier for this clan member.<br>
+	 * It returns the ID from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the stored {@code _classId}.
+	 * @return the integer ID of the character's class.
 	 */
 	public int getClassId()
 	{
@@ -188,8 +198,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the level.
-	 * @return the level
+	 * Retrieves the current level of the clan member.<br>
+	 * It returns the level from the {@code Player} object if it is online.<br>
+	 * Otherwise, it returns the stored level value.
+	 * @return the current level as an {@code int}.
 	 */
 	public int getLevel()
 	{
@@ -197,8 +209,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the name.
-	 * @return the name
+	 * Retrieves the name of the clan member.<br>
+	 * It returns the name from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the stored {@code _name} field.
+	 * @return The name of the clan member as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -206,8 +220,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the object id.
-	 * @return Returns the objectId.
+	 * Retrieves the unique identifier for this clan member.<br>
+	 * It returns the {@code Player} object ID if a player is linked.<br>
+	 * Otherwise, it returns the internal {@code _objectId}.
+	 * @return the unique integer ID of the member.
 	 */
 	public int getObjectId()
 	{
@@ -215,8 +231,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the title.
-	 * @return the title
+	 * Retrieves the title of the clan member.<br>
+	 * It returns the title from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the stored {@code _title}.
+	 * @return the title as a {@code String}.
 	 */
 	public String getTitle()
 	{
@@ -224,8 +242,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the pledge type.
-	 * @return the pledge type
+	 * Retrieves the pledge type for this clan member.<br>
+	 * It returns the value from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the local {@code _pledgeType} value.
+	 * @return the current pledge type as an {@code int}.
 	 */
 	public int getPledgeType()
 	{
@@ -233,8 +253,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Sets the pledge type.
-	 * @param pledgeType the new pledge type
+	 * Sets the pledge type for this clan member.<br>
+	 * This method updates the internal value and syncs it with the {@code Player} object if they are online.<br>
+	 * If the player is offline, it triggers a database update.
+	 * @param pledgeType The new pledge type to assign.
 	 */
 	public void setPledgeType(int pledgeType)
 	{
@@ -251,7 +273,9 @@ public class ClanMember
 	}
 	
 	/**
-	 * Update pledge type.
+	 * Updates the {@code subpledge} value in the database.<br>
+	 * This method saves the current {@code _pledgeType} for the character.<br>
+	 * It uses the unique object ID to identify the correct record.
 	 */
 	public void updatePledgeType()
 	{
@@ -269,8 +293,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the power grade.
-	 * @return the power grade
+	 * Retrieves the power grade of the clan member.<br>
+	 * It returns the value from the {@code Player} object if it is not {@code null}.<br>
+	 * Otherwise, it returns the local {@code _powerGrade} value.
+	 * @return the current power grade as an {@code int}.
 	 */
 	public int getPowerGrade()
 	{
@@ -278,8 +304,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Sets the power grade.
-	 * @param powerGrade the new power grade
+	 * Sets the power grade for this clan member.<br>
+	 * This method updates the internal value and syncs it with the {@code Player} object if they are online.<br>
+	 * If the player is offline, it triggers a database update.
+	 * @param powerGrade The new power grade to assign.
 	 */
 	public void setPowerGrade(int powerGrade)
 	{
@@ -296,7 +324,9 @@ public class ClanMember
 	}
 	
 	/**
-	 * Update the characters table of the database with power grade.
+	 * Updates the {@code power_grade} in the database.<br>
+	 * This method saves the current value of {@code _powerGrade} for the character.<br>
+	 * It uses the unique identifier provided by {@code getObjectId()}.
 	 */
 	public void updatePowerGrade()
 	{
@@ -314,9 +344,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Sets the apprentice and sponsor.
-	 * @param apprenticeID the apprentice id
-	 * @param sponsorID the sponsor id
+	 * Sets the IDs for both the apprentice and the sponsor.<br>
+	 * This method updates the internal fields for these roles.
+	 * @param apprenticeID The unique identifier for the apprentice.
+	 * @param sponsorID The unique identifier for the sponsor.
 	 */
 	public void setApprenticeAndSponsor(int apprenticeID, int sponsorID)
 	{
@@ -325,8 +356,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the player's race ordinal.
-	 * @return the race ordinal
+	 * Retrieves the ordinal value of the player's race.<br>
+	 * It returns the ordinal from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the stored {@code _raceOrdinal} value.
+	 * @return the integer ordinal of the race.
 	 */
 	public int getRaceOrdinal()
 	{
@@ -334,8 +367,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the player's sex.
-	 * @return the sex
+	 * Checks if the clan member is female.<br>
+	 * This method returns {@code true} if the player is female.<br>
+	 * It falls back to the internal {@code _sex} value if the player is null.
+	 * @return {@code true} if female, {@code false} otherwise.
 	 */
 	public boolean getSex()
 	{
@@ -343,8 +378,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the sponsor.
-	 * @return the sponsor
+	 * Retrieves the sponsor ID for this clan member.<br>
+	 * It returns the value from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the local {@code _sponsor} value.
+	 * @return the sponsor ID as an {@code int}.
 	 */
 	public int getSponsor()
 	{
@@ -352,8 +389,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the apprentice.
-	 * @return the apprentice
+	 * Retrieves the apprentice ID for this clan member.<br>
+	 * It returns the value from the {@code Player} object if it exists.<br>
+	 * Otherwise, it returns the stored {@code _apprentice} value.
+	 * @return the apprentice ID as an {@code int}.
 	 */
 	public int getApprentice()
 	{
@@ -361,8 +400,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the apprentice or sponsor name.
-	 * @return the apprentice or sponsor name
+	 * Retrieves the name of the apprentice or the sponsor.<br>
+	 * It checks for an apprentice first, then looks for a sponsor.<br>
+	 * If neither is found, it returns an empty string.
+	 * @return The name of the related clan member or {@code "Error"} if not found.
 	 */
 	public String getApprenticeOrSponsorName()
 	{
@@ -398,8 +439,8 @@ public class ClanMember
 	}
 	
 	/**
-	 * Gets the clan.
-	 * @return the clan
+	 * Retrieves the {@code Clan} associated with this member.
+	 * @return the {@code Clan} object.
 	 */
 	public Clan getClan()
 	{
@@ -407,9 +448,11 @@ public class ClanMember
 	}
 	
 	/**
-	 * Calculate pledge class.
-	 * @param player the player
-	 * @return the int
+	 * Calculates the pledge class for a given {@code Player}.<br>
+	 * This method determines the rank based on clan level, leadership status, and pledge type.<br>
+	 * It also applies special overrides for noble or hero statuses.
+	 * @param player The {@code Player} to calculate the pledge class for.
+	 * @return The calculated pledge class as an {@code int}.
 	 */
 	public static int calculatePledgeClass(Player player)
 	{
@@ -429,6 +472,10 @@ public class ClanMember
 					if (player.isClanLeader())
 					{
 						pledgeClass = 3;
+					}
+					else
+					{
+						pledgeClass = 1;
 					}
 					break;
 				}
@@ -814,9 +861,10 @@ public class ClanMember
 	}
 	
 	/**
-	 * Save apprentice and sponsor.
-	 * @param apprentice the apprentice
-	 * @param sponsor the sponsor
+	 * Saves the apprentice and sponsor IDs to the database.<br>
+	 * This method updates the character record for this member.
+	 * @param apprentice The ID of the apprentice.
+	 * @param sponsor The ID of the sponsor.
 	 */
 	public void saveApprenticeAndSponsor(int apprentice, int sponsor)
 	{
@@ -834,11 +882,22 @@ public class ClanMember
 		}
 	}
 	
+	/**
+	 * Updates the clan contribution points for this member.<br>
+	 * The new value is stored in the {@code _clanContribution} field.
+	 * @param value The new contribution amount to set.
+	 */
 	public void setClanContribution(int value)
 	{
 		_clanContribution = value;
 	}
 	
+	/**
+	 * Retrieves the clan contribution value for this member.<br>
+	 * It fetches the value from the database if it has not been loaded yet.<br>
+	 * If no value is found in the database, it returns 0.
+	 * @return the current clan contribution as an {@code int}.
+	 */
 	public int getClanContribution()
 	{
 		if (_clanContribution == -1)
@@ -871,6 +930,12 @@ public class ClanMember
 		return _clanContribution;
 	}
 	
+	/**
+	 * Retrieves the previous clan contribution value for this member.<br>
+	 * It loads the value from the database if it is not already set.<br>
+	 * If no value is found in the database, it returns 0.
+	 * @return the previous clan contribution as an {@code int}.
+	 */
 	public int getClanContributionPrevious()
 	{
 		if (_clanContributionPrevious == -1)
@@ -903,6 +968,12 @@ public class ClanMember
 		return _clanContributionPrevious;
 	}
 	
+	/**
+	 * Retrieves the previous total clan contribution for this member.<br>
+	 * This value is loaded from the database if it has not been cached yet.<br>
+	 * If no value exists in the database, it defaults to {@code 0}.
+	 * @return the previous total clan contribution as an {@code int}.
+	 */
 	public int getClanContributionTotalPrevious()
 	{
 		if (_clanContributionTotalPrevious == -1)
@@ -935,11 +1006,22 @@ public class ClanMember
 		return _clanContributionTotalPrevious;
 	}
 	
+	/**
+	 * Updates the total contribution amount for this clan member.<br>
+	 * The new value is stored in the {@code _clanContributionTotal} field.
+	 * @param value The new total contribution value to set.
+	 */
 	public void setClanContributionTotal(int value)
 	{
 		_clanContributionTotal = value;
 	}
 	
+	/**
+	 * Retrieves the total clan contribution for this member.<br>
+	 * This method loads the value from the database if it is not already cached.<br>
+	 * It returns 0 if no data is found or an error occurs.
+	 * @return the total clan contribution as an {@code int}.
+	 */
 	public int getClanContributionTotal()
 	{
 		if (_clanContributionTotal == -1)

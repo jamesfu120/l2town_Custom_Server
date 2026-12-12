@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import ai.areas.Gracia.AI.Maguen;
 
 /**
- * Nemo AI.
+ * This class defines the artificial intelligence behavior for the {@code Nemo} NPC.<br>
+ * It handles the logic and actions performed by this specific entity within the game world.
  * @author St3eT
  */
 public class Nemo extends Script
@@ -41,6 +42,10 @@ public class Nemo extends Script
 	// Misc
 	private static final int MAXIMUM_MAGUEN = 18; // Maximum maguens in one time
 	
+	/**
+	 * Initializes the {@code Nemo} script.<br>
+	 * Registers the required NPC IDs for starting and talking events.
+	 */
 	public Nemo()
 	{
 		addStartNpc(NEMO);
@@ -48,6 +53,15 @@ public class Nemo extends Script
 		addTalkId(NEMO);
 	}
 	
+	/**
+	 * Handles specific events for the Nemo NPC.<br>
+	 * This method processes logic based on the provided {@code event} string.<br>
+	 * It can trigger item rewards, spawn maguens, or update script values.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -90,7 +104,7 @@ public class Nemo extends Script
 					maguen.getAI().setIntentionFollow(player);
 					maguen.broadcastStatusUpdate();
 					showOnScreenMsg(player, NpcStringId.MAGUEN_APPEARANCE, 2, 4000);
-					maguenAi().startQuestTimer("DIST_CHECK_TIMER", 1000, maguen, player);
+					maguenAi().startScriptTimer("DIST_CHECK_TIMER", 1000, maguen, player);
 					npc.setScriptValue(npc.getScriptValue() + 1);
 					htmltext = "32735-05.html";
 				}
@@ -108,17 +122,30 @@ public class Nemo extends Script
 					player.getVariables().remove("TEST_MAGUEN");
 					spawnedNpc.setScriptValue(spawnedNpc.getScriptValue() - 1);
 				}
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Retrieves the quest script for the Maguen AI.<br>
+	 * This method fetches the {@code Quest} object from the {@code ScriptManager}.
+	 * @return The {@code Quest} instance associated with the Maguen AI.
+	 */
 	private Quest maguenAi()
 	{
 		return ScriptManager.getInstance().getScript(Maguen.class.getSimpleName());
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

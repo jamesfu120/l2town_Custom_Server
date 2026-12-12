@@ -31,10 +31,12 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerWarehouse;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
 import org.l2jmobius.gameserver.mechanics.events.annotations.Id;
@@ -56,13 +58,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
- * Red Libra<br>
- * Step 1.<br>
- * Contact Red to move to Eraton in the Aden Temple where the class change is taking place. (Must have the Stone of Destiny and the Main Class cloak.)<br>
- * Step 2.<br>
- * Contact Eraton in the Aden Temple to learn the details of the class change. Once everything is ready, select the desired class and confirm your choice.<br>
- * Step 3.<br>
- * Congratulations! The main character class has been changed. The process is accompanied by a distinctive animation with a character jumping up.
+ * Handles the Red Libra class change event in Aden Temple.<br>
+ * This script manages the interaction with {@code Eraton} to facilitate character class transitions.<br>
+ * It validates requirements like the Stone of Destiny and handles the final class transformation animation.
  * @author Index, Gaikotsu
  */
 public class Eraton extends Script
@@ -87,6 +85,10 @@ public class Eraton extends Script
 	// Misc
 	private static final String ITEM_NAME_PATTERN = "&#" + STONE_OF_DESTINY.getId() + ";";
 	
+	/**
+	 * Initializes the {@code Eraton} NPC data.<br>
+	 * Registers the starting NPC and talk IDs for this entity.
+	 */
 	private Eraton()
 	{
 		addStartNpc(ERATON);
@@ -94,6 +96,15 @@ public class Eraton extends Script
 		addTalkId(ERATON);
 	}
 	
+	/**
+	 * Handles specific events for the Eraton script.<br>
+	 * It returns HTML content based on the provided {@code event} string.<br>
+	 * The method manages various class selection menus and help text.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code String} containing the HTML response.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -255,6 +266,13 @@ public class Eraton extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method retrieves and formats specific HTML content for the player.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A formatted {@code String} containing the dialogue text.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -263,6 +281,12 @@ public class Eraton extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player selects an option from an NPC menu.<br>
+	 * This method processes class changes and validates required items or conditions.<br>
+	 * It manages skill removal, item consumption, and updates the player's class data.
+	 * @param event The {@code OnNpcMenuSelect} event containing the interaction details.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(ERATON)
@@ -322,10 +346,11 @@ public class Eraton extends Script
 				takeItem(player, getCloakItemId(player));
 				
 				player.abortCast();
-				player.stopCubics();
+				player.getCubicList().stopAll();
 				player.stopAllEffects();
-				player.getEffectList().stopAllToggles();
-				player.getEffectList().stopAllEffectsWithoutExclusions(false, false); // ReplaceSkillBySkill should stop here.
+				final EffectList effectList = player.getEffectList();
+				effectList.stopAllToggles();
+				effectList.stopAllEffectsWithoutExclusions(false, false); // ReplaceSkillBySkill should stop here.
 				if (PlayerConfig.ERATON_RETAINED_SKILLS.isEmpty())
 				{
 					player.removeAllSkills();
@@ -341,7 +366,7 @@ public class Eraton extends Script
 					}
 				}
 				
-				player.getEffectList().stopAllEffectsWithoutExclusions(false, false); // After removal of skills.
+				effectList.stopAllEffectsWithoutExclusions(false, false); // After removal of skills.
 				
 				// Stop auto use.
 				for (Shortcut shortcut : player.getAllShortcuts())
@@ -408,12 +433,14 @@ public class Eraton extends Script
 					}
 				}
 				
-				if (player.getWarehouse().getItemByItemId(CHAOS_POMANDER.getId()) != null)
+				final PlayerWarehouse warehouse = player.getWarehouse();
+				final Item pomanderItem = warehouse.getItemByItemId(CHAOS_POMANDER.getId());
+				if (pomanderItem != null)
 				{
-					final long warehouseCount = (player.getWarehouse().getItemByItemId(CHAOS_POMANDER.getId())).getCount();
+					final long warehouseCount = pomanderItem.getCount();
 					if (warehouseCount > 0)
 					{
-						player.getWarehouse().destroyItemByItemId(ItemProcessType.FEE, CHAOS_POMANDER.getId(), warehouseCount, player, null);
+						warehouse.destroyItemByItemId(ItemProcessType.FEE, CHAOS_POMANDER.getId(), warehouseCount, player, null);
 					}
 				}
 				
@@ -423,7 +450,8 @@ public class Eraton extends Script
 				}
 				
 				// Remove olympiad nobless.
-				Olympiad.removeNobleStats(player.getObjectId());
+				final int objectId = player.getObjectId();
+				Olympiad.removeNobleStats(objectId);
 				
 				// Set new PlayerClass.
 				player.restoreDualSkills();
@@ -434,13 +462,20 @@ public class Eraton extends Script
 				player.sendPacket(new ExUserInfoInvenWeight(player));
 				giveItems(player, getCloakItemId(player));
 				giveItems(player, CHAOS_POMANDER);
-				player.sendPacket(new SocialAction(player.getObjectId(), 20));
+				player.sendPacket(new SocialAction(objectId, 20));
 				Disconnection.of(player).storeAndDeleteWith(LeaveWorld.STATIC_PACKET);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the specific cloak item for a player based on their class.<br>
+	 * This method checks the {@code PlayerClass} of the provided {@code Player}.<br>
+	 * It returns the corresponding {@code ItemHolder} or {@code null} if no match is found.
+	 * @param player The {@code Player} whose class is being checked.
+	 * @return The {@code ItemHolder} for the cloak, or {@code null} if not applicable.
+	 */
 	private ItemHolder getCloakItemId(Player player)
 	{
 		switch (player.getPlayerClass())
@@ -516,6 +551,11 @@ public class Eraton extends Script
 		return null;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Eraton} class.<br>
+	 * It initializes a new instance of the {@code Eraton} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Eraton();

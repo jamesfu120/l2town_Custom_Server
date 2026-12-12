@@ -81,6 +81,11 @@ public class Q10881_ForThePride extends Quest
 			}
 			case "34326-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				if (hasItem(player, LIONEL_HUNTERS_LIST_PART_5))
 				{
 					qs.startQuest();

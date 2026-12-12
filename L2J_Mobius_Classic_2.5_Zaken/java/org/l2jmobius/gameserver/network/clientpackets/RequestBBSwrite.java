@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 
 /**
- * RequestBBSwrite client packet implementation.
+ * This class handles the {@code RequestBBSwrite} client packet.<br>
+ * It is used to process requests for writing content to the community board.
  * @author -Wooden-
  */
 public class RequestBBSwrite extends ClientPacket

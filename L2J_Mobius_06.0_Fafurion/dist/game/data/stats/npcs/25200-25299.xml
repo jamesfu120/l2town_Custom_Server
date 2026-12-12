@@ -10,7 +10,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="40576" hpRegen="297.117282634219" mp="1377" mpRegen="3" />
-			<attack physical="4437.51100167866" magical="3181.68179724353" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4437.51100167866" magical="3181.68179724353" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="901.96077" magical="440.02" evasion="-18" />
 			<speed>
 				<walk ground="100" />
@@ -51,7 +51,7 @@
 		<equipment rhand="6370" /> <!-- Saint Spear -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="60562" hpRegen="297.117282634219" mp="1377" mpRegen="3" />
-			<attack physical="4437.51100167866" magical="3181.68179724353" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4437.51100167866" magical="3181.68179724353" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="901.96077" magical="440.02" evasion="-18" />
 			<speed>
 				<walk ground="52" />
@@ -84,8 +84,8 @@
 	<npc id="25202" level="74" type="RaidBoss" name="Krokian Padisha Sobekk" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25203" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25204" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25203" count="2" respawnTime="360" weightPoint="1" /> <!-- Parhit Sha Sobekk -->
+				<npc id="25204" count="2" respawnTime="360" weightPoint="1" /> <!-- Krokian Sha Sobekk -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="7" />
@@ -96,8 +96,8 @@
 		<acquire exp="5199406" sp="1247" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="392895.002099958" hpRegen="305.356878308084" mp="1475.02497502498" mpRegen="3" />
-			<attack physical="6615.88639468471" magical="2564.44854749849" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="944.171779141104" magical="460.582362422853" evasion="-18" />
+			<attack physical="6615.88639468471" magical="2564.44854749849" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="944.171779141104" magical="460.582362422853" evasion="-11" />
 			<speed>
 				<walk ground="18" />
 				<run ground="170" />
@@ -119,48 +119,45 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="5329" min="1" max="1" chance="2.656" /> <!-- Sealed Majestic Robe -->
-				<item id="5326" min="1" max="1" chance="2.564" /> <!-- Sealed Robe of Nightmare -->
-				<item id="81" min="1" max="1" chance="0.75" /> <!-- Dragon Slayer -->
-				<item id="151" min="1" max="1" chance="0.75" /> <!-- Sword of Miracles -->
-				<item id="2500" min="1" max="1" chance="0.75" /> <!-- Dark Legion's Edge -->
-				<item id="5529" min="2" max="6" chance="28.35" /> <!-- Dragon Slayer Edge -->
-				<item id="5546" min="3" max="9" chance="23.29" /> <!-- Sword of Miracles Edge -->
-				<item id="5545" min="3" max="9" chance="20.39" /> <!-- Dark Legion's Edge Blade -->
-				<item id="5488" min="12" max="36" chance="16.48" /> <!-- Sealed Majestic Robe Fabric -->
-				<item id="960" min="1" max="1" chance="7.648" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="5487" min="36" max="108" chance="5.379" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="959" min="1" max="1" chance="0.75" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6577" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="99.0753">
+					<item id="5326" min="1" max="1" chance="2.6144" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5329" min="1" max="1" chance="2.6144" /> <!-- Sealed Majestic Robe -->
+					<item id="81" min="1" max="1" chance="0.8323" /> <!-- Dragon Slayer -->
+					<item id="151" min="1" max="1" chance="0.8323" /> <!-- Sword of Miracles -->
+					<item id="2500" min="1" max="1" chance="0.8323" /> <!-- Dark Legion's Edge -->
+					<item id="5487" min="36" max="108" chance="5.3984" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5488" min="12" max="36" chance="16.1952" /> <!-- Sealed Majestic Robe Fabric -->
+					<item id="5529" min="2" max="6" chance="27.7438" /> <!-- Dragon Slayer Edge -->
+					<item id="5546" min="3" max="9" chance="23.1198" /> <!-- Sword of Miracles Edge -->
+					<item id="5545" min="3" max="9" chance="19.8171" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="8.5545">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="79.09" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="52" />
@@ -178,7 +175,7 @@
 		<equipment rhand="5131" /> <!-- Monster Only (Parhit Staff) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="62119" hpRegen="302.659981219819" mp="1442" mpRegen="3" />
-			<attack physical="4680.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4680.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="930.08877" magical="453.74" evasion="-18" />
 			<speed>
 				<walk ground="15" />
@@ -216,7 +213,7 @@
 		<equipment rhand="5128" /> <!-- Crokian Blade -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="31059" hpRegen="302.659981219819" mp="1442" mpRegen="3" />
-			<attack physical="4680.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4680.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="930.08877" magical="453.74" evasion="-18" />
 			<speed>
 				<walk ground="18" />
@@ -248,8 +245,8 @@
 	<npc id="25205" level="76" type="RaidBoss" name="Ocean Flame Ashakiel" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25206" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25207" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25206" count="1" respawnTime="360" weightPoint="1" /> <!-- Ashakiel's Blade -->
+				<npc id="25207" count="4" respawnTime="360" weightPoint="1" /> <!-- Ashakiel's Rod -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<param name="doSummonNPC" value="1" />
@@ -263,8 +260,8 @@
 		<acquire exp="5267107" sp="1264" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="401886.182276355" hpRegen="310.756322955621" mp="1540.45954045954" mpRegen="3" />
-			<attack physical="6904.95754587784" magical="2666.53963666086" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="971.515151515152" magical="474.071383162292" evasion="-18" />
+			<attack physical="6904.95754587784" magical="2666.53963666086" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="971.515151515152" magical="474.071383162292" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -288,42 +285,39 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6687" min="1" max="1" chance="7.995" /> <!-- Sealed Major Arcana Circlet -->
-				<item id="6678" min="1" max="1" chance="2.351" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6679" min="1" max="1" chance="1.328" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6683" min="1" max="1" chance="1.192" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6371" min="1" max="1" chance="0.75" /> <!-- Demon Splinter -->
-				<item id="6695" min="12" max="36" chance="6.258" /> <!-- Demon Splinter Blade -->
-				<item id="6578" min="1" max="1" chance="3.456" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="19.9244">
+					<item id="6678" min="1" max="1" chance="11.4944" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6679" min="1" max="1" chance="6.7049" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6683" min="1" max="1" chance="5.747" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6687" min="1" max="1" chance="40.2292" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6371" min="1" max="1" chance="4.5094" /> <!-- Demon Splinter -->
+					<item id="6695" min="12" max="36" chance="31.3151" /> <!-- Demon Splinter Blade -->
+				</group>
+				<group chance="3.4416">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="81.18" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="22" />
@@ -340,7 +334,7 @@
 		<equipment rhand="6717" /> <!-- Monster Only (Einhasad Warrior) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="63589" hpRegen="308.04072385958" mp="1507" mpRegen="3" />
-			<attack physical="4902.4469608376" magical="3475.50410725631" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4902.4469608376" magical="3475.50410725631" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="957.73869" magical="467.22" evasion="-18" />
 			<speed>
 				<walk ground="50" />
@@ -377,7 +371,7 @@
 		<equipment rhand="6718" /> <!-- Monster Only (Einhasad Shaman) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="31794" hpRegen="308.04072385958" mp="1507" mpRegen="3" />
-			<attack physical="4902.4469608376" magical="3475.50410725631" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4902.4469608376" magical="3475.50410725631" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="957.73869" magical="467.22" evasion="-18" />
 			<speed>
 				<walk ground="50" />
@@ -409,8 +403,8 @@
 	<npc id="25208" level="40" type="RaidBoss" name="Water Couatl Ateka" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25209" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25210" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25209" count="3" respawnTime="360" weightPoint="1" /> <!-- Ateka's Shaman -->
+				<npc id="25210" count="1" respawnTime="360" weightPoint="1" /> <!-- Ateka's Soldier -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="4" />
@@ -420,8 +414,8 @@
 		<acquire exp="3818045" sp="916" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="60678.2864342713" hpRegen="85.0969448447131" mp="478.021978021978" mpRegen="1.8" />
-			<attack physical="652.576866484493" magical="58.9765975244372" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="469.767441860465" magical="229.22813620488" evasion="-18" />
+			<attack physical="652.576866484493" magical="58.9765975244372" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="469.767441860465" magical="229.22813620488" evasion="-11" />
 			<speed>
 				<walk ground="100" />
 				<run ground="170" />
@@ -443,31 +437,24 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="471" min="1" max="1" chance="7.19" /> <!-- Karmian Stockings -->
-				<item id="354" min="1" max="1" chance="5.644" /> <!-- Chain Mail Shirt -->
-				<item id="381" min="1" max="1" chance="2.621" /> <!-- Chain Gaiters -->
-				<item id="439" min="1" max="1" chance="1.414" /> <!-- Karmian Tunic -->
-				<item id="951" min="1" max="1" chance="16.3" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="6573" min="1" max="1" chance="0.75" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
-				<item id="46474" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="16.8972">
+					<item id="354" min="1" max="1" chance="33.4686" /> <!-- Chain Mail Shirt -->
+					<item id="381" min="1" max="1" chance="15.2983" /> <!-- Chain Gaiters -->
+					<item id="439" min="1" max="1" chance="8.3801" /> <!-- Karmian Tunic -->
+					<item id="471" min="1" max="1" chance="42.853" /> <!-- Karmian Stockings -->
+				</group>
+				<group chance="16.698">
+					<item id="951" min="1" max="1" chance="96.463" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+					<item id="6573" min="1" max="1" chance="3.537" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="2.48">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="59.1" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="12" />
@@ -484,7 +471,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="6146" hpRegen="32.4117473308651" mp="463" mpRegen="1.8" />
-			<attack physical="586.570278918394" magical="123.012504027433" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="586.570278918394" magical="123.012504027433" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="228.70128" magical="223.14" evasion="-18" />
 			<speed>
 				<walk ground="100" />
@@ -524,7 +511,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="9173" hpRegen="32.4117473308651" mp="463" mpRegen="1.8" />
-			<attack physical="879.877415312974" magical="276.790243634882" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="879.877415312974" magical="276.790243634882" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="228.70128" magical="223.14" evasion="-18" />
 			<speed>
 				<walk ground="100" />
@@ -557,8 +544,8 @@
 	<npc id="25211" level="36" type="RaidBoss" name="Sebek" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25212" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25213" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25212" count="3" respawnTime="360" weightPoint="1" /> <!-- Sebek's Priest -->
+				<npc id="25213" count="2" respawnTime="360" weightPoint="1" /> <!-- Sebek's Fanatic -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="PhysicalSpecial_b" id="4741" level="3" />
@@ -569,8 +556,8 @@
 		<acquire exp="5476117" sp="1314" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="48431.3313733725" hpRegen="70.1601127317777" mp="417.082917082917" mpRegen="1.8" />
-			<attack physical="487.099424815119" magical="44.6994572257604" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="422.4" magical="205.794205794206" evasion="-18" />
+			<attack physical="487.099424815119" magical="44.6994572257604" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="422.4" magical="205.794205794206" evasion="-11" />
 			<speed>
 				<walk ground="18" />
 				<run ground="170" />
@@ -592,25 +579,16 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="851" min="1" max="1" chance="7.086" /> <!-- Onyx Beast's Eye Earring -->
-				<item id="882" min="1" max="1" chance="3.508" /> <!-- Mithril Ring -->
-				<item id="914" min="1" max="1" chance="2.379" /> <!-- Dark Necklace -->
-				<item id="262" min="1" max="1" chance="0.75" /> <!-- Scallop Jamadhr -->
-				<item id="6573" min="1" max="1" chance="1.015" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="13.9595">
+					<item id="851" min="1" max="1" chance="51.1724" /> <!-- Onyx Beast's Eye Earring -->
+					<item id="882" min="1" max="1" chance="24.6724" /> <!-- Mithril Ring -->
+					<item id="914" min="1" max="1" chance="17.2707" /> <!-- Dark Necklace -->
+					<item id="262" min="1" max="1" chance="6.8845" /> <!-- Scallop Jamadhr -->
+				</group>
+				<group chance="1.0747">
+					<item id="6573" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Weapon (C-grade) -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="50.7" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="26" grown="31.2" />
@@ -696,8 +674,8 @@
 	<npc id="25214" level="40" type="RaidBoss" name="Fafurion's Servant Sika" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25215" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25216" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25215" count="3" respawnTime="360" weightPoint="1" /> <!-- Sika's Mage -->
+				<npc id="25216" count="1" respawnTime="360" weightPoint="1" /> <!-- Sika's Warrior -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="4" />
@@ -709,7 +687,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="60678.2864342713" hpRegen="85.0969448447131" mp="478.021978021978" mpRegen="1.8" />
 			<attack physical="652.576866484493" magical="58.9765975244372" random="10" critical="4" accuracy="0" attackSpeed="253" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="469.767441860465" magical="229.22813620488" evasion="-18" />
+			<defence physical="469.767441860465" magical="229.22813620488" evasion="-11" />
 			<speed>
 				<walk ground="35" />
 				<run ground="170" />
@@ -731,31 +709,24 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="298" min="1" max="1" chance="5.995" /> <!-- Orcish Glaive -->
-				<item id="302" min="1" max="1" chance="5.98" /> <!-- Body Slasher -->
-				<item id="439" min="1" max="1" chance="2.477" /> <!-- Karmian Tunic -->
-				<item id="471" min="1" max="1" chance="1.143" /> <!-- Karmian Stockings -->
-				<item id="96" min="1" max="1" chance="0.75" /> <!-- Scythe -->
-				<item id="6574" min="1" max="1" chance="10.57" /> <!-- Blessed Scroll: Enchant Armor (C-grade) -->
-				<item id="46474" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="16.4456">
+					<item id="439" min="1" max="1" chance="14.6947" /> <!-- Karmian Tunic -->
+					<item id="471" min="1" max="1" chance="7.3383" /> <!-- Karmian Stockings -->
+					<item id="96" min="1" max="1" chance="5.1978" /> <!-- Scythe -->
+					<item id="298" min="1" max="1" chance="36.3846" /> <!-- Orcish Glaive -->
+					<item id="302" min="1" max="1" chance="36.3846" /> <!-- Body Slasher -->
+				</group>
+				<group chance="10.1247">
+					<item id="6574" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (C-grade) -->
+				</group>
+				<group chance="2.48">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="59.22" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="13" />
@@ -772,7 +743,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="6146" hpRegen="32.4117473308651" mp="463" mpRegen="1.8" />
-			<attack physical="586.570278918394" magical="123.012504027433" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="586.570278918394" magical="123.012504027433" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="228.70128" magical="223.14" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -812,7 +783,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="9173" hpRegen="32.4117473308651" mp="463" mpRegen="1.8" />
-			<attack physical="879.877415312974" magical="276.790243634882" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="879.877415312974" magical="276.790243634882" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="228.70128" magical="223.14" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -845,8 +816,8 @@
 	<npc id="25217" level="50" type="RaidBoss" name="Cursed Clara" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25218" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25219" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25218" count="3" respawnTime="360" weightPoint="1" /> <!-- Clara's Marksman -->
+				<npc id="25219" count="2" respawnTime="360" weightPoint="1" /> <!-- Clara's Pawn -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4752" level="5" />
@@ -857,7 +828,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="102330.113397732" hpRegen="53.8546339421093" mp="747.252747252747" mpRegen="2.1" />
 			<attack physical="637.690057627205" magical="44.0308042524489" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="480.575539568345" magical="344.978762244949" evasion="-18" />
+			<defence physical="480.575539568345" magical="344.978762244949" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -878,6 +849,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="17.4085">
+					<item id="856" min="1" max="1" chance="12.0043" /> <!-- Adamantite Earring -->
+					<item id="887" min="1" max="1" chance="40.5146" /> <!-- Adamantite Ring -->
+					<item id="918" min="1" max="1" chance="32.4117" /> <!-- Adamantite Necklace -->
+					<item id="267" min="1" max="1" chance="15.0694" /> <!-- Arthro Nail -->
+				</group>
+				<group chance="49.9528">
+					<item id="4601" min="1" max="1" chance="26.1905" /> <!-- Greater STR Dye (STR +3 CON -3) -->
+					<item id="4602" min="1" max="1" chance="26.1905" /> <!-- Greater STR Dye (STR +3 DEX -3) -->
+					<item id="4603" min="1" max="1" chance="26.1905" /> <!-- Greater CON Dye (Con +3 Str -3) -->
+					<item id="951" min="1" max="1" chance="21.4285" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
@@ -917,7 +904,7 @@
 			<skill id="4777" level="4" /> <!-- BOSS Spear Attack -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
-		<ai clanHelpRange="300" />
+		<ai type="ARCHER" clanHelpRange="300" />
 		<collision>
 			<radius normal="10" grown="12" />
 			<height normal="22" grown="27" />
@@ -962,8 +949,8 @@
 	<npc id="25220" level="73" type="RaidBoss" name="Death Lord Hallate" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25221" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25222" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25221" count="3" respawnTime="360" weightPoint="1" /> <!-- Death Mage Krician -->
+				<npc id="25222" count="1" respawnTime="360" weightPoint="1" /> <!-- Death Fighter Harik -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="7" />
@@ -974,7 +961,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="388244.015119698" hpRegen="121.063992487928" mp="1442.05794205794" mpRegen="3" />
 			<attack physical="3229.45514673808" magical="628.85406122319" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="930.246913580247" magical="453.867120533787" evasion="-18" />
+			<defence physical="930.246913580247" magical="453.867120533787" evasion="-11" />
 			<speed>
 				<walk ground="40" />
 				<run ground="170" />
@@ -996,6 +983,44 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="30.9596">
+					<item id="5320" min="1" max="1" chance="13.8797" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5323" min="1" max="1" chance="13.8797" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5480" min="28" max="84" chance="36.7181" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5481" min="81" max="243" chance="12.6927" /> <!-- Sealed Majestic Leather Armor Fabric -->
+					<item id="289" min="1" max="1" chance="4.4187" /> <!-- Soul Bow -->
+					<item id="5534" min="20" max="60" chance="18.4111" /> <!-- Soul Bow Shaft -->
+				</group>
+				<group chance="8.515">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" grown="25" />
 			<height normal="40" grown="48" />
@@ -1090,8 +1115,8 @@
 	<npc id="25223" level="35" type="RaidBoss" name="Soul Collector Acheron" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25224" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25225" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25224" count="3" respawnTime="360" weightPoint="1" /> <!-- Soul Slasher -->
+				<npc id="25225" count="1" respawnTime="360" weightPoint="1" /> <!-- Soul Strainer -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="3" />
@@ -1103,7 +1128,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="45836.2032759345" hpRegen="26.794392073316" mp="402.097902097902" mpRegen="1.8" />
 			<attack physical="225.965488907149" magical="10.3567723354607" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="410.483870967742" magical="200.203022783668" evasion="-18" />
+			<defence physical="410.483870967742" magical="200.203022783668" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="160" />
@@ -1125,6 +1150,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="79.6919">
+					<item id="61" min="1" max="1" chance="6.8435" /> <!-- Mithril Gloves -->
+					<item id="607" min="1" max="1" chance="4.0554" /> <!-- Ogre Power Gauntlets -->
+					<item id="1125" min="1" max="1" chance="27.3739" /> <!-- Assault Boots -->
+					<item id="2427" min="1" max="1" chance="21.8991" /> <!-- Salamander Skin Boots -->
+					<item id="2428" min="1" max="1" chance="18.2493" /> <!-- Plate Boots -->
+					<item id="2451" min="1" max="1" chance="15.6422" /> <!-- Sage's Worn Gloves -->
+					<item id="225" min="1" max="1" chance="5.9366" /> <!-- Mithril Dagger -->
+				</group>
+				<group chance="25.7176">
+					<item id="4600" min="1" max="3" chance="100" /> <!-- Greater WIT Dye (Wit +2 Men -2) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="63" />
@@ -1215,8 +1256,8 @@
 	<npc id="25226" level="62" type="RaidBoss" name="Roaring Lord Kastor" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25227" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25228" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25227" count="2" respawnTime="360" weightPoint="1" /> <!-- Kastor's Priest -->
+				<npc id="25228" count="2" respawnTime="360" weightPoint="1" /> <!-- Kastor's Prefect -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="6" />
@@ -1228,7 +1269,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="322915.161696766" hpRegen="189.709058735256" mp="1097.4025974026" mpRegen="2.7" />
 			<attack physical="2372.56961260727" magical="475.640783313728" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="617.880794701987" magical="443.265343927596" evasion="-18" />
+			<defence physical="617.880794701987" magical="443.265343927596" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="180" />
@@ -1251,42 +1292,39 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="6323" min="1" max="1" chance="6.107" /> <!-- Sealed Phoenix Necklace -->
-				<item id="6325" min="1" max="1" chance="4.794" /> <!-- Sealed Phoenix Ring -->
-				<item id="150" min="1" max="1" chance="2.28" /> <!-- Elemental Sword -->
-				<item id="80" min="1" max="1" chance="2.255" /> <!-- Tallum Blade -->
-				<item id="6324" min="1" max="1" chance="1.792" /> <!-- Sealed Phoenix Earring -->
-				<item id="729" min="1" max="1" chance="2.962" /> <!-- Scroll: Enchant Weapon (A-grade) -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6569" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="17.263">
+					<item id="6323" min="1" max="1" chance="35.0056" /> <!-- Sealed Phoenix Necklace -->
+					<item id="6324" min="1" max="1" chance="10.372" /> <!-- Sealed Phoenix Earring -->
+					<item id="6325" min="1" max="1" chance="28.0045" /> <!-- Sealed Phoenix Ring -->
+					<item id="80" min="1" max="1" chance="13.309" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="13.3089" /> <!-- Elemental Sword -->
+				</group>
+				<group chance="3.3852">
+					<item id="729" min="1" max="1" chance="89.2857" /> <!-- Scroll: Enchant Weapon (A-grade) -->
+					<item id="6569" min="1" max="1" chance="10.7143" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="80.42" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="22.5" />
@@ -1342,7 +1380,7 @@
 		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="25214" hpRegen="74.4686933653732" mp="1066" mpRegen="2.7" />
-			<attack physical="1644.27308091156" magical="600.902583850684" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1644.27308091156" magical="600.902583850684" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="378.74019" magical="369.52" evasion="-18" />
 			<speed>
 				<walk ground="70" />
@@ -1375,8 +1413,8 @@
 	<npc id="25230" level="57" type="RaidBoss" name="Timak Priest Ragoth" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25231" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25232" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25231" count="1" respawnTime="360" weightPoint="1" /> <!-- Ragoth' Escort -->
+				<npc id="25232" count="4" respawnTime="360" weightPoint="1" /> <!-- Ragoth' Herald -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="DDMagic_a" id="4195" level="5" />
@@ -1390,7 +1428,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="133844.183116338" hpRegen="169.817256865542" mp="948.051948051948" mpRegen="2.4" />
 			<attack physical="1871.32067401312" magical="329.810488090877" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="560.27397260274" magical="401.693391217968" evasion="-18" />
+			<defence physical="560.27397260274" magical="401.693391217968" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -1415,40 +1453,35 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="2380" min="1" max="1" chance="6.571" /> <!-- Blue Wolf Gaiters -->
-				<item id="358" min="1" max="1" chance="4.139" /> <!-- Blue Wolf Breastplate -->
-				<item id="2381" min="1" max="1" chance="2.598" /> <!-- Doom Plate Armor -->
-				<item id="97" min="1" max="1" chance="1.001" /> <!-- Lance -->
-				<item id="4078" min="9" max="27" chance="37.48" /> <!-- Blue Wolf Breastplate Part -->
-				<item id="948" min="1" max="1" chance="33.1" /> <!-- Scroll: Enchant Armor (B-grade) -->
-				<item id="4115" min="3" max="9" chance="24.97" /> <!-- Lance Blade -->
-				<item id="4080" min="32" max="96" chance="15.72" /> <!-- Blue Wolf Gaiter Material -->
-				<item id="4081" min="22" max="66" chance="9.453" /> <!-- Doom Plate Armor Temper -->
-				<item id="6572" min="1" max="1" chance="3.599" /> <!-- Blessed Scroll: Enchant Armor (B-grade) -->
-				<item id="46489" min="1" max="1" chance="1.143" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="1.071" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46474" min="1" max="1" chance="1.059" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="102.5671">
+					<item id="358" min="1" max="1" chance="4.0297" /> <!-- Blue Wolf Breastplate -->
+					<item id="2380" min="1" max="1" chance="6.4466" /> <!-- Blue Wolf Gaiters -->
+					<item id="2381" min="1" max="1" chance="2.4797" /> <!-- Doom Plate Armor -->
+					<item id="4078" min="9" max="27" chance="37.3122" /> <!-- Blue Wolf Breastplate Part -->
+					<item id="4080" min="32" max="96" chance="16.0276" /> <!-- Blue Wolf Gaiter Material -->
+					<item id="4081" min="22" max="66" chance="9.1842" /> <!-- Doom Plate Armor Temper -->
+					<item id="97" min="1" max="1" chance="0.9883" /> <!-- Lance -->
+					<item id="4115" min="3" max="9" chance="23.5317" /> <!-- Lance Blade -->
+				</group>
+				<group chance="38.0298">
+					<item id="6572" min="1" max="1" chance="9.6386" /> <!-- Blessed Scroll: Enchant Armor (B-grade) -->
+					<item id="948" min="1" max="1" chance="90.3614" /> <!-- Scroll: Enchant Armor (B-grade) -->
+				</group>
+				<group chance="4.75">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="4">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="71.26" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="15" />
@@ -1465,7 +1498,7 @@
 		<equipment rhand="74" lhand="657" /> <!-- Katana / Inferno Shield -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="20729" hpRegen="66.0848830657008" mp="918" mpRegen="2.4" />
-			<attack physical="2575.13922287136" magical="1602.60653438487" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2575.13922287136" magical="1602.60653438487" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="342.602025" magical="334.26" evasion="-18" shield="457" shieldRate="20" />
 			<speed>
 				<walk ground="80" />
@@ -1545,7 +1578,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="528013.019739605" hpRegen="294.2109061" mp="1314.18581418581" mpRegen="2.7" />
 			<attack physical="3100.84977585472" magical="609.41301518495" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="874.050632911392" magical="426.156122358654" evasion="-18" />
+			<defence physical="874.050632911392" magical="426.156122358654" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="190" />
@@ -1572,39 +1605,49 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="161.8637">
+					<item id="6326" min="1" max="1" chance="3.9257" /> <!-- Sealed Majestic Necklace -->
+					<item id="6327" min="1" max="1" chance="5.236" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="7.8514" /> <!-- Sealed Majestic Ring -->
+					<item id="6344" min="14" max="42" chance="20.0292" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6342" min="9" max="27" chance="41.5559" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6346" min="40" max="120" chance="14.0204" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="236" min="1" max="1" chance="0.3782" /> <!-- Soul Separator -->
+					<item id="5537" min="4" max="12" chance="7.0032" /> <!-- Soul Separator Head -->
+				</group>
+				<group chance="0.9857">
+					<item id="6578" min="1" max="1" chance="76.9231" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="6569" min="1" max="1" chance="23.0769" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" grown="40" />
 			<height normal="46.5" grown="48.4" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="6328" min="1" max="1" chance="12.98" /> <!-- Sealed Majestic Ring -->
-				<item id="6327" min="1" max="1" chance="8.516" /> <!-- Sealed Majestic Earring -->
-				<item id="6326" min="1" max="1" chance="6.304" /> <!-- Sealed Majestic Necklace -->
-				<item id="236" min="1" max="1" chance="0.75" /> <!-- Soul Separator -->
-				<item id="6342" min="9" max="27" chance="65.84" /> <!-- Sealed Majestic Earring Gemstone -->
-				<item id="6344" min="14" max="42" chance="31.1" /> <!-- Sealed Majestic Necklace Beads -->
-				<item id="6346" min="40" max="120" chance="23.62" /> <!-- Sealed Majestic Ring Gemstone -->
-				<item id="5537" min="4" max="12" chance="10.98" /> <!-- Soul Separator Head -->
-				<item id="6578" min="1" max="1" chance="0.75" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6569" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25234" level="60" type="RaidBoss" name="Ancient Weird Drake" title="Raid Boss">
 		<parameters>
@@ -1620,7 +1663,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="291852.162956741" hpRegen="182.410955849033" mp="1036.46353646354" mpRegen="2.4" />
 			<attack physical="2167.28339574154" magical="409.464707624011" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742.953020134228" magical="362.724523798349" evasion="-18" />
+			<defence physical="742.953020134228" magical="362.724523798349" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -1644,6 +1687,21 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="19.7891">
+					<item id="5289" min="1" max="1" chance="22.4119" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5292" min="1" max="1" chance="48.0359" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5294" min="1" max="1" chance="16.809" /> <!-- Sealed Tallum Helmet -->
+					<item id="212" min="1" max="1" chance="6.3716" /> <!-- Dasparion's Staff -->
+					<item id="2504" min="1" max="1" chance="6.3716" /> <!-- Meteor Shower -->
+				</group>
+				<group chance="1.8578">
+					<item id="729" min="1" max="1" chance="89.2857" /> <!-- Scroll: Enchant Weapon (A-grade) -->
+					<item id="6569" min="1" max="1" chance="10.7143" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="45" />
 			<height normal="150" />
@@ -1652,8 +1710,8 @@
 	<npc id="25235" level="72" type="RaidBoss" name="Vanor Chief Kandra" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25236" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25237" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25236" count="2" respawnTime="360" weightPoint="1" /> <!-- Kandra's Healer -->
+				<npc id="25237" count="2" respawnTime="360" weightPoint="1" /> <!-- Kandra's Guard -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="7" />
@@ -1664,8 +1722,8 @@
 		<acquire exp="244058947" sp="58574" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="383459.050818984" hpRegen="215.047207764907" mp="1410.08991008991" mpRegen="3" />
-			<attack physical="3392.41695034628" magical="713.962698973955" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="916.149068322981" magical="447.06845949082" evasion="-18" />
+			<attack physical="3392.41695034628" magical="713.962698973955" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="916.149068322981" magical="447.06845949082" evasion="-11" />
 			<speed>
 				<walk ground="34" />
 				<run ground="180" />
@@ -1687,42 +1745,39 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="5318" min="1" max="1" chance="6.2" /> <!-- Sealed Majestic Gauntlets -->
-				<item id="5319" min="1" max="1" chance="5.008" /> <!-- Sealed Majestic Boots -->
-				<item id="5313" min="1" max="1" chance="2.076" /> <!-- Sealed Gauntlets of Nightmare -->
-				<item id="289" min="1" max="1" chance="1.63" /> <!-- Soul Bow -->
-				<item id="5314" min="1" max="1" chance="1.173" /> <!-- Sealed Boots of Nightmare -->
-				<item id="729" min="1" max="1" chance="3.176" /> <!-- Scroll: Enchant Weapon (A-grade) -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6569" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="16.1662">
+					<item id="5313" min="1" max="1" chance="12.8943" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5314" min="1" max="1" chance="7.3682" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5318" min="1" max="1" chance="38.6828" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5319" min="1" max="1" chance="30.9462" /> <!-- Sealed Majestic Boots -->
+					<item id="289" min="1" max="1" chance="10.1085" /> <!-- Soul Bow -->
+				</group>
+				<group chance="3.5424">
+					<item id="729" min="1" max="1" chance="89.2857" /> <!-- Scroll: Enchant Weapon (A-grade) -->
+					<item id="6569" min="1" max="1" chance="10.7143" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="81.97" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="19" />
@@ -1778,7 +1833,7 @@
 		<equipment rhand="228" /> <!-- Crystal Dagger -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="30281" hpRegen="85.2293587663441" mp="1377" mpRegen="3" />
-			<attack physical="2389.84836584619" magical="924.355599790288" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2389.84836584619" magical="924.355599790288" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="450.980385" magical="440.02" evasion="-18" />
 			<speed>
 				<walk ground="36" />
@@ -1810,8 +1865,8 @@
 	<npc id="25238" level="59" type="RaidBoss" name="Abyss Brukunt" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25239" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25240" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25239" count="2" respawnTime="360" weightPoint="1" /> <!-- Monstrous Beast of Abyss Brukunt -->
+				<npc id="25240" count="2" respawnTime="360" weightPoint="1" /> <!-- Wild Beast of Abyss Brukunt -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="5" />
@@ -1821,8 +1876,8 @@
 		<acquire exp="25670705" sp="6160" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="142037.379252415" hpRegen="178.427634150318" mp="1007.49250749251" mpRegen="2.4" />
-			<attack physical="2066.72366697017" magical="376.660246393773" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="729.054054054054" magical="355.387855387855" evasion="-18" />
+			<attack physical="2066.72366697017" magical="376.660246393773" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="729.054054054054" magical="355.387855387855" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="185" />
@@ -1844,37 +1899,32 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="5292" min="1" max="1" chance="9.24" /> <!-- Sealed Dark Crystal Shield -->
-				<item id="5289" min="1" max="1" chance="4.293" /> <!-- Sealed Dark Crystal Helmet -->
-				<item id="5294" min="1" max="1" chance="3.254" /> <!-- Sealed Tallum Helmet -->
-				<item id="150" min="1" max="1" chance="1.233" /> <!-- Elemental Sword -->
-				<item id="80" min="1" max="1" chance="1.203" /> <!-- Tallum Blade -->
-				<item id="729" min="1" max="1" chance="1.554" /> <!-- Scroll: Enchant Weapon (A-grade) -->
-				<item id="46489" min="1" max="1" chance="1.145" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="1.102" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46474" min="1" max="1" chance="1.06" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46459" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46505" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="6569" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="19.2877">
+					<item id="5289" min="1" max="1" chance="22.4119" /> <!-- Sealed Dark Crystal Helmet -->
+					<item id="5292" min="1" max="1" chance="48.0359" /> <!-- Sealed Dark Crystal Shield -->
+					<item id="5294" min="1" max="1" chance="16.809" /> <!-- Sealed Tallum Helmet -->
+					<item id="80" min="1" max="1" chance="6.3716" /> <!-- Tallum Blade -->
+					<item id="150" min="1" max="1" chance="6.3716" /> <!-- Elemental Sword -->
+				</group>
+				<group chance="1.8107">
+					<item id="729" min="1" max="1" chance="89.2857" /> <!-- Scroll: Enchant Weapon (A-grade) -->
+					<item id="6569" min="1" max="1" chance="10.7143" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				</group>
+				<group chance="4.75">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="4">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="69.26" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="45" />
@@ -1927,7 +1977,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="11040" hpRegen="69.6906910362243" mp="977" mpRegen="2.4" />
-			<attack physical="1426.0444120344" magical="460.012771989048" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1426.0444120344" magical="460.012771989048" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="356.991435" magical="348.3" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -1958,8 +2008,8 @@
 	<npc id="25241" level="55" type="RaidBoss" name="Harit Hero Tamash" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25242" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25243" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25242" count="3" respawnTime="360" weightPoint="1" /> <!-- Tamash's Advisor -->
+				<npc id="25243" count="2" respawnTime="360" weightPoint="1" /> <!-- Tamash's Confidant -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4745" level="5" />
@@ -1971,7 +2021,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="173170.096598068" hpRegen="160.428352228262" mp="889.110889110889" mpRegen="2.4" />
 			<attack physical="1685.04062813841" magical="288.842703703279" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="671.527777777778" magical="327.450327450328" evasion="-18" />
+			<defence physical="671.527777777778" magical="327.450327450328" evasion="-11" />
 			<speed>
 				<walk ground="40" />
 				<run ground="175" />
@@ -1993,40 +2043,35 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="357" min="1" max="1" chance="3.503" /> <!-- Zubei's Breastplate -->
-				<item id="243" min="1" max="1" chance="3.365" /> <!-- Twilight Knife -->
-				<item id="229" min="1" max="1" chance="3.271" /> <!-- Kris -->
-				<item id="2376" min="1" max="1" chance="2.793" /> <!-- Avadon Breastplate -->
-				<item id="383" min="1" max="1" chance="1.817" /> <!-- Zubei's Gaiters -->
-				<item id="2379" min="1" max="1" chance="1.012" /> <!-- Avadon Gaiters -->
-				<item id="4620" min="1" max="1" chance="15.54" /> <!-- Greater INT Dye <Int +4 Wit -4> -->
-				<item id="4621" min="1" max="1" chance="14.96" /> <!-- Greater MEN Dye <Men +4 Int -4> -->
-				<item id="4619" min="1" max="3" chance="7.603" /> <!-- Greater INT Dye <Int +4 Men -4> -->
-				<item id="947" min="1" max="1" chance="4.492" /> <!-- Scroll: Enchant Weapon (B-grade) -->
-				<item id="46504" min="1" max="1" chance="1.134" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="1.096" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46474" min="1" max="1" chance="1.073" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="15.7217">
+					<item id="357" min="1" max="1" chance="21.9821" /> <!-- Zubei's Breastplate -->
+					<item id="383" min="1" max="1" chance="11.7214" /> <!-- Zubei's Gaiters -->
+					<item id="2376" min="1" max="1" chance="17.5857" /> <!-- Avadon Breastplate -->
+					<item id="2379" min="1" max="1" chance="6.698" /> <!-- Avadon Gaiters -->
+					<item id="229" min="1" max="1" chance="21.0064" /> <!-- Kris -->
+					<item id="243" min="1" max="1" chance="21.0064" /> <!-- Twilight Knife -->
+				</group>
+				<group chance="42.7831">
+					<item id="4619" min="1" max="3" chance="17.9211" /> <!-- Greater INT Dye (Int +4 Men -4) -->
+					<item id="4620" min="1" max="1" chance="35.8423" /> <!-- Greater INT Dye (Int +4 Wit -4) -->
+					<item id="4621" min="1" max="1" chance="35.8423" /> <!-- Greater MEN Dye (Men +4 Int -4) -->
+					<item id="947" min="1" max="1" chance="10.3943" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+				</group>
+				<group chance="4.75">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="4">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="71.62" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="18" />
@@ -2129,8 +2174,8 @@
 		<acquire exp="244058947" sp="58574" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="766919.361612768" hpRegen="299.9232164" mp="1410.08991008991" mpRegen="3" />
-			<attack physical="3392.41695034628" magical="713.962698973955" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="916.149068322981" magical="447.06845949082" evasion="-18" />
+			<attack physical="3392.41695034628" magical="713.962698973955" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="916.149068322981" magical="447.06845949082" evasion="-11" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2157,40 +2202,50 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="17.1848">
+					<item id="5312" min="1" max="1" chance="40.4432" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5315" min="1" max="1" chance="17.3377" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5317" min="1" max="1" chance="30.3324" /> <!-- Sealed Majestic Circlet -->
+					<item id="236" min="1" max="1" chance="11.8867" /> <!-- Soul Separator -->
+				</group>
+				<group chance="2.5303">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="32.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5312" min="1" max="1" chance="6.984" /> <!-- Sealed Helm of Nightmare -->
-				<item id="5317" min="1" max="1" chance="5.245" /> <!-- Sealed Majestic Circlet -->
-				<item id="5315" min="1" max="1" chance="2.98" /> <!-- Sealed Shield of Nightmare -->
-				<item id="236" min="1" max="1" chance="2.075" /> <!-- Soul Separator -->
-				<item id="6578" min="1" max="1" chance="2.465" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25252" level="70" type="RaidBoss" name="Palibati Queen Themis" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25253" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25254" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25253" count="3" respawnTime="360" weightPoint="1" /> <!-- Handmaiden of Themis -->
+				<npc id="25254" count="1" respawnTime="360" weightPoint="1" /> <!-- Themis' Royal Guard -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="DDMagic_a" id="4191" level="7" />
@@ -2204,7 +2259,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="373386.392272155" hpRegen="211.032268312086" mp="1345.15484515485" mpRegen="2.7" />
 			<attack physical="3225.76602067591" magical="630.183268233598" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="710.691823899371" magical="509.664216656448" evasion="-18" />
+			<defence physical="710.691823899371" magical="509.664216656448" evasion="-11" />
 			<speed>
 				<walk ground="70" />
 				<run ground="160" />
@@ -2229,44 +2284,41 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="5326" min="1" max="1" chance="4.228" /> <!-- Sealed Robe of Nightmare -->
-				<item id="5329" min="1" max="1" chance="4.163" /> <!-- Sealed Majestic Robe -->
-				<item id="270" min="1" max="1" chance="1.322" /> <!-- Dragon Grinder -->
-				<item id="5487" min="28" max="84" chance="11.59" /> <!-- Sealed Robe of Nightmare Fabric -->
-				<item id="960" min="1" max="1" chance="7.53" /> <!-- Scroll: Enchant Armor (S-grade) -->
-				<item id="5538" min="20" max="60" chance="5.664" /> <!-- Dragon Grinder Edge -->
-				<item id="5488" min="81" max="243" chance="3.839" /> <!-- Sealed Majestic Robe Fabric -->
-				<item id="959" min="1" max="1" chance="0.75" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6577" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="30.55">
+					<item id="5326" min="1" max="1" chance="13.8555" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5329" min="1" max="1" chance="13.8555" /> <!-- Sealed Majestic Robe -->
+					<item id="5487" min="28" max="84" chance="36.7837" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5488" min="81" max="243" chance="12.7153" /> <!-- Sealed Majestic Robe Fabric -->
+					<item id="270" min="1" max="1" chance="4.411" /> <!-- Dragon Grinder -->
+					<item id="5538" min="20" max="60" chance="18.379" /> <!-- Dragon Grinder Edge -->
+				</group>
+				<group chance="8.3877">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="81.43" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="37" />
@@ -2283,7 +2335,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="39454" hpRegen="83.5603013365645" mp="1314" mpRegen="2.7" />
-			<attack physical="2995.81454624511" magical="1430.2300660397" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="2995.81454624511" magical="1430.2300660397" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="436.725945" magical="426.1" evasion="-18" />
 			<speed>
 				<walk ground="60" />
@@ -2326,7 +2378,7 @@
 		<equipment rhand="1472" /> <!-- Dreadbane -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="58887" hpRegen="83.5603013365645" mp="1314" mpRegen="2.7" />
-			<attack physical="4493.83416522179" magical="3218.1584430212" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4493.83416522179" magical="3218.1584430212" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="436.725945" magical="426.1" evasion="-18" />
 			<speed>
 				<walk ground="100" />
@@ -2373,8 +2425,8 @@
 		<acquire exp="106892354" sp="25654" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="688201.175976481" hpRegen="294.2109061" mp="1188.31168831169" mpRegen="2.7" />
-			<attack physical="2686.50823293387" magical="534.114684461064" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="816.233766233766" magical="397.978644731892" evasion="-18" />
+			<attack physical="2686.50823293387" magical="534.114684461064" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="816.233766233766" magical="397.978644731892" evasion="-11" />
 			<speed>
 				<walk ground="100" />
 				<run ground="180" />
@@ -2397,45 +2449,55 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="143.4017">
+					<item id="5297" min="1" max="1" chance="5.3578" /> <!-- Sealed Dark Crystal Leather Armor -->
+					<item id="5298" min="1" max="1" chance="8.5693" /> <!-- Sealed Dark Crystal Leggings -->
+					<item id="5301" min="1" max="1" chance="3.2966" /> <!-- Sealed Tallum Leather Armor -->
+					<item id="5478" min="9" max="27" chance="33.4274" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
+					<item id="5482" min="32" max="96" chance="14.7564" /> <!-- Sealed Dark Crystal Legging Design -->
+					<item id="5479" min="22" max="66" chance="9.4087" /> <!-- Sealed Tallum Leather Armor Pattern -->
+					<item id="269" min="1" max="1" chance="1.0151" /> <!-- Blood Tornado -->
+					<item id="5539" min="3" max="9" chance="24.1687" /> <!-- Blood Tornado Edge -->
+				</group>
+				<group chance="3.4317">
+					<item id="6570" min="1" max="1" chance="89.2857" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
+					<item id="6569" min="1" max="1" chance="10.7143" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="37" />
 			<height normal="98" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="5298" min="1" max="1" chance="12.79" /> <!-- Sealed Dark Crystal Leggings -->
-				<item id="5297" min="1" max="1" chance="7.726" /> <!-- Sealed Dark Crystal Leather Armor -->
-				<item id="5301" min="1" max="1" chance="4.763" /> <!-- Sealed Tallum Leather Armor -->
-				<item id="269" min="1" max="1" chance="1.434" /> <!-- Blood Tornado -->
-				<item id="5478" min="9" max="27" chance="47.87" /> <!-- Sealed Dark Crystal Leather Armor Pattern -->
-				<item id="5539" min="3" max="9" chance="33.56" /> <!-- Blood Tornado Edge -->
-				<item id="5482" min="32" max="96" chance="21.24" /> <!-- Sealed Dark Crystal Legging Design -->
-				<item id="5479" min="22" max="66" chance="13.62" /> <!-- Sealed Tallum Leather Armor Pattern -->
-				<item id="6570" min="1" max="1" chance="3.097" /> <!-- Blessed Scroll: Enchant Armor (A-grade) -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6569" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (A-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25256" level="60" type="RaidBoss" name="Taik High Prefect Arak" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25257" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25258" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25257" count="3" respawnTime="360" weightPoint="1" /> <!-- Arak's Archer -->
+				<npc id="25258" count="2" respawnTime="360" weightPoint="1" /> <!-- Arak's Footman -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4741" level="6" />
@@ -2446,8 +2508,8 @@
 		<acquire exp="34637834" sp="8313" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="145926.08147837" hpRegen="182.410955849033" mp="1036.46353646354" mpRegen="2.4" />
-			<attack physical="2167.28339574154" magical="409.464707624011" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="742.953020134228" magical="362.724523798349" evasion="-18" />
+			<attack physical="2167.28339574154" magical="409.464707624011" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="742.953020134228" magical="362.724523798349" evasion="-11" />
 			<speed>
 				<walk ground="36" />
 				<run ground="175" />
@@ -2469,38 +2531,33 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="6324" min="1" max="1" chance="4.938" /> <!-- Sealed Phoenix Earring -->
-				<item id="2381" min="1" max="1" chance="3.645" /> <!-- Doom Plate Armor -->
-				<item id="6323" min="1" max="1" chance="2.773" /> <!-- Sealed Phoenix Necklace -->
-				<item id="6325" min="1" max="1" chance="2.225" /> <!-- Sealed Phoenix Ring -->
-				<item id="2380" min="1" max="1" chance="1.604" /> <!-- Blue Wolf Gaiters -->
-				<item id="358" min="1" max="1" chance="0.75" /> <!-- Blue Wolf Breastplate -->
-				<item id="6572" min="1" max="1" chance="3.92" /> <!-- Blessed Scroll: Enchant Armor (B-grade) -->
-				<item id="46489" min="1" max="1" chance="1.091" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46474" min="1" max="1" chance="1.06" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="1.056" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46505" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46460" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.75" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46445" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.75" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6571" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (B-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="16.0216">
+					<item id="358" min="1" max="1" chance="5.3367" /> <!-- Blue Wolf Breastplate -->
+					<item id="2380" min="1" max="1" chance="9.9603" /> <!-- Blue Wolf Gaiters -->
+					<item id="2381" min="1" max="1" chance="22.988" /> <!-- Doom Plate Armor -->
+					<item id="6323" min="1" max="1" chance="17.2496" /> <!-- Sealed Phoenix Necklace -->
+					<item id="6324" min="1" max="1" chance="30.6659" /> <!-- Sealed Phoenix Earring -->
+					<item id="6325" min="1" max="1" chance="13.7995" /> <!-- Sealed Phoenix Ring -->
+				</group>
+				<group chance="4.4076">
+					<item id="6572" min="1" max="1" chance="90.3226" /> <!-- Blessed Scroll: Enchant Armor (B-grade) -->
+					<item id="6571" min="1" max="1" chance="9.6774" /> <!-- Blessed Scroll: Enchant Weapon (B-grade) -->
+				</group>
+				<group chance="4.75">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="4">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="78.94" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="18" />
@@ -2554,7 +2611,7 @@
 		<equipment rhand="127" /> <!-- Crimson Sword -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="11362" hpRegen="71.371053660127" mp="1007" mpRegen="2.4" />
-			<attack physical="1497.55052117409" magical="490.541905286893" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1497.55052117409" magical="490.541905286893" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="364.223895" magical="355.36" evasion="-18" />
 			<speed>
 				<walk ground="45" />
@@ -2597,7 +2654,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="346341.033179336" hpRegen="178.4276342" mp="889.110889110889" mpRegen="2.4" />
 			<attack physical="1441.02204809218" magical="1002.39045356555" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="671.527777777778" magical="327.450327450328" evasion="-18" />
+			<defence physical="671.527777777778" magical="327.450327450328" evasion="-11" />
 			<speed>
 				<walk ground="22" />
 				<run ground="160" />
@@ -2620,27 +2677,31 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="13.7449">
+					<item id="2397" min="1" max="1" chance="11.1749" /> <!-- Tunic of Zubei -->
+					<item id="2402" min="1" max="1" chance="40.2202" /> <!-- Stockings of Zubei -->
+					<item id="2406" min="1" max="1" chance="24.7456" /> <!-- Avadon Robe -->
+					<item id="97" min="1" max="1" chance="23.8593" /> <!-- Lance -->
+				</group>
+				<group chance="37.4841">
+					<item id="4622" min="1" max="3" chance="27.2727" /> <!-- Greater MEN Dye (Men +4 Wit -4) -->
+					<item id="4623" min="1" max="3" chance="18.1818" /> <!-- Greater WIT Dye (Wit +4 Int -4) -->
+					<item id="4624" min="1" max="1" chance="54.5455" /> <!-- Greater WIT Dye (Wit +4 Men -4) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="66" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="2402" min="1" max="1" chance="5.547" /> <!-- Stockings of Zubei -->
-				<item id="2406" min="1" max="1" chance="3.418" /> <!-- Avadon Robe -->
-				<item id="97" min="1" max="1" chance="3.284" /> <!-- Lance -->
-				<item id="2397" min="1" max="1" chance="1.583" /> <!-- Tunic of Zubei -->
-				<item id="4624" min="1" max="1" chance="20.92" /> <!-- Greater WIT Dye <Wit +4 Men -4> -->
-				<item id="4622" min="1" max="3" chance="10.65" /> <!-- Greater MEN Dye <Men +4 Wit -4> -->
-				<item id="4623" min="1" max="3" chance="6.756" /> <!-- Greater WIT Dye <Wit +4 Int -4> -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25260" level="45" type="RaidBoss" name="Iron Giant Totem" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25261" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25262" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25261" count="3" respawnTime="360" weightPoint="1" /> <!-- Totem Guard Archer -->
+				<npc id="25262" count="2" respawnTime="360" weightPoint="1" /> <!-- Totem Guard -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="PhysicalSpecial_b" id="4745" level="4" />
@@ -2651,7 +2712,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="108979.000419992" hpRegen="108.35639820142" mp="610.38961038961" mpRegen="2.1" />
 			<attack physical="921.031653564552" magical="112.037428705272" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="533.582089552239" magical="260.560335187201" evasion="-18" />
+			<defence physical="533.582089552239" magical="260.560335187201" evasion="-11" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2675,39 +2736,32 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="103" min="1" max="1" chance="3.966" /> <!-- Tower Shield -->
-				<item id="75" min="1" max="1" chance="2.889" /> <!-- Caliburs -->
-				<item id="77" min="1" max="1" chance="2.885" /> <!-- Tsurugi -->
-				<item id="84" min="1" max="1" chance="2.825" /> <!-- Homunkulus' Sword -->
-				<item id="145" min="1" max="1" chance="2.809" /> <!-- Sword of Whispering Death -->
-				<item id="76" min="1" max="1" chance="2.777" /> <!-- Sword of Delusion -->
-				<item id="134" min="1" max="1" chance="2.764" /> <!-- Sword of Nightmare -->
-				<item id="107" min="1" max="1" chance="2.24" /> <!-- Compound Shield -->
-				<item id="517" min="1" max="1" chance="1.01" /> <!-- Compound Helmet -->
-				<item id="1149" min="1" max="1" chance="0.75" /> <!-- Shining Circlet -->
-				<item id="4603" min="1" max="1" chance="16.78" /> <!-- Greater CON Dye <Con +3 Str -3> -->
-				<item id="951" min="1" max="1" chance="14.02" /> <!-- Scroll: Enchant Weapon (C-grade) -->
-				<item id="4601" min="1" max="3" chance="8.717" /> <!-- Greater STR Dye <STR +3 CON -3> -->
-				<item id="4602" min="1" max="3" chance="5.857" /> <!-- Greater STR Dye <STR +3 DEX -3> -->
-				<item id="46474" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="24.9581">
+					<item id="103" min="1" max="1" chance="15.7688" /> <!-- Tower Shield -->
+					<item id="107" min="1" max="1" chance="9.0107" /> <!-- Compound Shield -->
+					<item id="517" min="1" max="1" chance="4.1406" /> <!-- Compound Helmet -->
+					<item id="1149" min="1" max="1" chance="2.9444" /> <!-- Shining Circlet -->
+					<item id="75" min="1" max="1" chance="11.3559" /> <!-- Caliburs -->
+					<item id="76" min="1" max="1" chance="11.3559" /> <!-- Sword of Delusion -->
+					<item id="77" min="1" max="1" chance="11.3559" /> <!-- Tsurugi -->
+					<item id="84" min="1" max="1" chance="11.3559" /> <!-- Homunkulus' Sword -->
+					<item id="134" min="1" max="1" chance="11.3559" /> <!-- Sword of Nightmare -->
+					<item id="145" min="1" max="1" chance="11.356" /> <!-- Sword of Whispering Death -->
+				</group>
+				<group chance="46.3437">
+					<item id="4601" min="1" max="3" chance="18.8571" /> <!-- Greater STR Dye (STR +3 CON -3) -->
+					<item id="4602" min="1" max="3" chance="12.5714" /> <!-- Greater STR Dye (STR +3 DEX -3) -->
+					<item id="4603" min="1" max="1" chance="37.7143" /> <!-- Greater CON Dye (Con +3 Str -3) -->
+					<item id="951" min="1" max="1" chance="30.8572" /> <!-- Scroll: Enchant Weapon (C-grade) -->
+				</group>
+				<group chance="2.48">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="58.95" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="35" />
@@ -2792,8 +2846,8 @@
 	<npc id="25266" level="75" type="RaidBoss" name="Bloody Empress Decarbia" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25267" count="4" respawnTime="360" weightPoint="1" />
-				<npc id="25268" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25267" count="4" respawnTime="360" weightPoint="1" /> <!-- Decarbia's Royal Guard -->
+				<npc id="25268" count="1" respawnTime="360" weightPoint="1" /> <!-- Decarbia's Escort -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="DDMagic_a" id="4192" level="8" />
@@ -2802,12 +2856,11 @@
 		</parameters>
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="8209" /> <!-- rhand: Monster Only (Lidia Von Helmann Sword) -->
 		<acquire exp="5231148" sp="1255" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="397437.211255775" hpRegen="123.216289543832" mp="1507.49250749251" mpRegen="3" />
 			<attack physical="3382.7183999038" magical="653.074768198698" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="766.463414634146" magical="550.023864227595" evasion="-18" />
+			<defence physical="766.463414634146" magical="550.023864227595" evasion="-11" />
 			<speed>
 				<walk ground="20" />
 				<run ground="190" />
@@ -2832,6 +2885,42 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="12.9322">
+					<item id="6684" min="1" max="1" chance="21.3321" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="105" max="315" chance="16.9302" /> <!-- Sealed Major Arcana Robe Part -->
+					<item id="6370" min="1" max="1" chance="7.7712" /> <!-- Saint Spear -->
+					<item id="6694" min="12" max="36" chance="53.9665" /> <!-- Saint Spear Blade -->
+				</group>
+				<group chance="8.5974">
+					<item id="959" min="1" max="1" chance="8.9552" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="960" min="1" max="1" chance="89.5522" /> <!-- Scroll: Enchant Armor (S-grade) -->
+					<item id="6577" min="1" max="1" chance="1.4926" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="31" />
@@ -2924,8 +3013,8 @@
 	<npc id="25269" level="70" type="RaidBoss" name="Beast Lord Behemoth" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25270" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25271" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25270" count="3" respawnTime="360" weightPoint="1" /> <!-- Behemoth Javeliner -->
+				<npc id="25271" count="2" respawnTime="360" weightPoint="1" /> <!-- Behemoth Flare -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4744" level="7" />
@@ -2935,8 +3024,8 @@
 		<acquire exp="226669890" sp="54400" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="373386.392272155" hpRegen="211.032268312086" mp="1345.15484515485" mpRegen="2.7" />
-			<attack physical="3200.7255701462" magical="630.183268233598" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="888.050314465409" magical="433.21458415798" evasion="-18" />
+			<attack physical="3200.7255701462" magical="630.183268233598" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="888.050314465409" magical="433.21458415798" evasion="-11" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2957,40 +3046,37 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="6326" min="1" max="1" chance="5.297" /> <!-- Sealed Majestic Necklace -->
-				<item id="6328" min="1" max="1" chance="4.259" /> <!-- Sealed Majestic Ring -->
-				<item id="289" min="1" max="1" chance="1.994" /> <!-- Soul Bow -->
-				<item id="6327" min="1" max="1" chance="1.527" /> <!-- Sealed Majestic Earring -->
-				<item id="6578" min="1" max="1" chance="2.464" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="13.0186">
+					<item id="6326" min="1" max="1" chance="40.2947" /> <!-- Sealed Majestic Necklace -->
+					<item id="6327" min="1" max="1" chance="11.9431" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="32.2357" /> <!-- Sealed Majestic Ring -->
+					<item id="289" min="1" max="1" chance="15.5265" /> <!-- Soul Bow -->
+				</group>
+				<group chance="2.5038">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="80.71" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="46" />
@@ -3087,7 +3173,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="64658.1268374633" hpRegen="47.62441308" mp="300.1998001998" mpRegen="1.5" />
 			<attack physical="261.958437800673" magical="19.6233743416278" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="335.042735042735" magical="163.51170197324" evasion="-18" />
+			<defence physical="335.042735042735" magical="163.51170197324" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="190" />
@@ -3110,28 +3196,30 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="47.7684">
+					<item id="63" min="1" max="1" chance="16.3795" /> <!-- Gauntlets -->
+					<item id="553" min="1" max="1" chance="16.3795" /> <!-- Iron Boots -->
+					<item id="2422" min="1" max="1" chance="16.3795" /> <!-- Reinforced Leather Boots -->
+					<item id="2423" min="1" max="1" chance="16.3795" /> <!-- Boots of Knowledge -->
+					<item id="2446" min="1" max="1" chance="16.3795" /> <!-- Reinforced Leather Gloves -->
+					<item id="2447" min="1" max="1" chance="16.3795" /> <!-- Gloves of Knowledge -->
+					<item id="157" min="1" max="1" chance="0.8614" /> <!-- Spiked Club -->
+					<item id="186" min="1" max="1" chance="0.8616" /> <!-- Staff of Magic -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="43.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="63" min="1" max="1" chance="7.865" /> <!-- Gauntlets -->
-				<item id="2422" min="1" max="1" chance="7.86" /> <!-- Reinforced Leather Boots -->
-				<item id="2423" min="1" max="1" chance="7.828" /> <!-- Boots of Knowledge -->
-				<item id="2446" min="1" max="1" chance="7.815" /> <!-- Reinforced Leather Gloves -->
-				<item id="2447" min="1" max="1" chance="7.793" /> <!-- Gloves of Knowledge -->
-				<item id="553" min="1" max="1" chance="7.788" /> <!-- Iron Boots -->
-				<item id="157" min="1" max="1" chance="0.3" /> <!-- Spiked Club -->
-				<item id="186" min="1" max="1" chance="0.3" /> <!-- Staff of Magic -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="25273" level="50" type="RaidBoss" name="Carnamakos" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25274" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25275" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25274" count="3" respawnTime="360" weightPoint="1" /> <!-- Carnabarun -->
+				<npc id="25275" count="1" respawnTime="360" weightPoint="1" /> <!-- Carnassiud -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm01_A" />
 			<skill name="RangeHold_a" id="4197" level="5" />
@@ -3142,7 +3230,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="140675.34649307" hpRegen="73.9338965895966" mp="747.252747252747" mpRegen="2.1" />
 			<attack physical="1183.76950042267" magical="152.525457855749" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="600.719424460432" magical="293.231947908207" evasion="-18" />
+			<defence physical="600.719424460432" magical="293.231947908207" evasion="-11" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -3165,37 +3253,30 @@
 		<ai type="BALANCED" />
 		<dropLists>
 			<drop>
-				<item id="2380" min="1" max="1" chance="9.005" /> <!-- Blue Wolf Gaiters -->
-				<item id="358" min="1" max="1" chance="5.563" /> <!-- Blue Wolf Breastplate -->
-				<item id="2381" min="1" max="1" chance="3.387" /> <!-- Doom Plate Armor -->
-				<item id="287" min="1" max="1" chance="1.312" /> <!-- Bow of Peril -->
-				<item id="4078" min="9" max="27" chance="51.46" /> <!-- Blue Wolf Breastplate Part -->
-				<item id="4121" min="3" max="9" chance="31.62" /> <!-- Bow of Peril Shaft -->
-				<item id="4080" min="32" max="96" chance="21.29" /> <!-- Blue Wolf Gaiter Material -->
-				<item id="4621" min="1" max="1" chance="13.08" /> <!-- Greater MEN Dye <Men +4 Int -4> -->
-				<item id="4081" min="22" max="66" chance="12.28" /> <!-- Doom Plate Armor Temper -->
-				<item id="4619" min="1" max="1" chance="12.25" /> <!-- Greater INT Dye <Int +4 Men -4> -->
-				<item id="4620" min="1" max="1" chance="12.24" /> <!-- Greater INT Dye <Int +4 Wit -4> -->
-				<item id="46474" min="1" max="1" chance="0.75" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46489" min="1" max="1" chance="0.75" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46504" min="1" max="1" chance="0.75" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="6571" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (B-grade) -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="139.2738">
+					<item id="358" min="1" max="1" chance="4.0297" /> <!-- Blue Wolf Breastplate -->
+					<item id="2380" min="1" max="1" chance="6.4466" /> <!-- Blue Wolf Gaiters -->
+					<item id="2381" min="1" max="1" chance="2.4797" /> <!-- Doom Plate Armor -->
+					<item id="4078" min="9" max="27" chance="37.3122" /> <!-- Blue Wolf Breastplate Part -->
+					<item id="4080" min="32" max="96" chance="16.0276" /> <!-- Blue Wolf Gaiter Material -->
+					<item id="4081" min="22" max="66" chance="9.1842" /> <!-- Doom Plate Armor Temper -->
+					<item id="287" min="1" max="1" chance="0.9883" /> <!-- Bow of Peril -->
+					<item id="4121" min="3" max="9" chance="23.5317" /> <!-- Bow of Peril Shaft -->
+				</group>
+				<group chance="38.8841">
+					<item id="4619" min="1" max="1" chance="33.1048" /> <!-- Greater INT Dye (Int +4 Men -4) -->
+					<item id="4620" min="1" max="1" chance="33.1048" /> <!-- Greater INT Dye (Int +4 Wit -4) -->
+					<item id="4621" min="1" max="1" chance="33.1048" /> <!-- Greater MEN Dye (Men +4 Int -4) -->
+					<item id="6571" min="1" max="1" chance="0.6856" /> <!-- Blessed Scroll: Enchant Weapon (B-grade) -->
+				</group>
+				<group chance="2.48">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="69.56" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="35" />
@@ -3286,8 +3367,8 @@
 	<npc id="25277" level="50" type="RaidBoss" name="Lilith' Witch Marilion" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25278" count="2" respawnTime="360" weightPoint="1" />
-				<npc id="25279" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25278" count="2" respawnTime="360" weightPoint="1" /> <!-- Dead Soul of the Branded -->
+				<npc id="25279" count="2" respawnTime="360" weightPoint="1" /> <!-- Evil Spirit of the Branded -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<param name="SSQLoserTeleport" value="1" />
@@ -3299,7 +3380,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="140675.34649307" hpRegen="73.9338965895966" mp="747.252747252747" mpRegen="2.1" />
 			<attack physical="1183.76950042267" magical="152.525457855749" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="480.575539568345" magical="344.978762244949" evasion="-18" />
+			<defence physical="480.575539568345" magical="344.978762244949" evasion="-11" />
 			<speed>
 				<walk ground="80" />
 				<run ground="190" />
@@ -3322,6 +3403,22 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="13.5969">
+					<item id="554" min="1" max="1" chance="34.1298" /> <!-- Sealed Zubei's Boots -->
+					<item id="600" min="1" max="1" chance="19.5028" /> <!-- Sealed Avadon Boots -->
+					<item id="612" min="1" max="1" chance="12.7987" /> <!-- Sealed Zubei's Gauntlets -->
+					<item id="2464" min="1" max="1" chance="9.1013" /> <!-- Sealed Avadon Gloves -->
+					<item id="284" min="1" max="1" chance="24.4674" /> <!-- Dark Elven Longbow -->
+				</group>
+				<group chance="29.9564">
+					<item id="4604" min="1" max="3" chance="46.1538" /> <!-- Greater CON Dye (Con +3 DEX -3) -->
+					<item id="4605" min="1" max="3" chance="30.7692" /> <!-- Greater DEX Dye (Dex +3 Str -3) -->
+					<item id="4606" min="2" max="6" chance="23.077" /> <!-- Greater DEX Dye (Dex +3 CON -3) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="64" />
@@ -3425,7 +3522,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="346341.033179336" hpRegen="221.738396239018" mp="889.110889110889" mpRegen="2.4" />
 			<attack physical="3154.10161599562" magical="1002.39045356555" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="671.527777777778" magical="327.450327450328" evasion="-18" />
+			<defence physical="671.527777777778" magical="327.450327450328" evasion="-11" />
 			<speed>
 				<walk ground="50" />
 				<run ground="210" />
@@ -3448,6 +3545,20 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="12.1346">
+					<item id="856" min="1" max="1" chance="32.5207" /> <!-- Adamantite Earring -->
+					<item id="887" min="1" max="1" chance="15.6796" /> <!-- Adamantite Ring -->
+					<item id="918" min="1" max="1" chance="10.9757" /> <!-- Adamantite Necklace -->
+					<item id="300" min="1" max="1" chance="40.824" /> <!-- Great Axe -->
+				</group>
+				<group chance="9.5292">
+					<item id="947" min="1" max="1" chance="93.3333" /> <!-- Scroll: Enchant Weapon (B-grade) -->
+					<item id="6571" min="1" max="1" chance="6.6667" /> <!-- Blessed Scroll: Enchant Weapon (B-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="19" />
 			<height normal="48" />
@@ -3468,7 +3579,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="746772.364552709" hpRegen="294.21090607215" mp="1345.15484515485" mpRegen="2.7" />
 			<attack physical="5947.71140499114" magical="2170.76761628146" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="888.050314465409" magical="433.21458415798" evasion="-18" />
+			<defence physical="888.050314465409" magical="433.21458415798" evasion="-11" />
 			<speed>
 				<walk ground="37" />
 				<run ground="215" />
@@ -3493,6 +3604,21 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="15.997">
+					<item id="5313" min="1" max="1" chance="12.8943" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5314" min="1" max="1" chance="7.3682" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5318" min="1" max="1" chance="38.6828" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5319" min="1" max="1" chance="30.9462" /> <!-- Sealed Majestic Boots -->
+					<item id="236" min="1" max="1" chance="10.1085" /> <!-- Soul Separator -->
+				</group>
+				<group chance="1.3145">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="37" />
 			<height normal="136.5" />
@@ -3513,7 +3639,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="794874.00251995" hpRegen="308.04072385958" mp="1507.49250749251" mpRegen="3" />
 			<attack physical="6765.4367998076" magical="2612.25131595617" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="957.926829268293" magical="467.520284593455" evasion="-18" />
+			<defence physical="957.926829268293" magical="467.520284593455" evasion="-11" />
 			<speed>
 				<walk ground="40" />
 				<run ground="210" />
@@ -3540,6 +3666,26 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" />
+		<dropLists>
+			<drop>
+				<group chance="19.2723">
+					<item id="6676" min="1" max="1" chance="13.9578" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6677" min="1" max="1" chance="9.3052" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6681" min="1" max="1" chance="6.9789" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6682" min="1" max="1" chance="5.5831" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6685" min="1" max="1" chance="27.9157" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6686" min="1" max="1" chance="27.9157" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6365" min="1" max="1" chance="2.0859" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="2.0859" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="2.0859" /> <!-- Dragon Hunter Axe -->
+					<item id="6579" min="1" max="1" chance="2.0859" /> <!-- Arcana Mace -->
+				</group>
+				<group chance="1.3474">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="31" />
 			<height normal="61.5" />
@@ -3618,8 +3764,8 @@
 	<npc id="25293" level="78" type="RaidBoss" name="Hestia, Guardian Deity of the Hot Springs" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25294" count="1" respawnTime="360" weightPoint="1" />
-				<npc id="25295" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="25294" count="1" respawnTime="360" weightPoint="1" /> <!-- Hestia's Fighter -->
+				<npc id="25295" count="4" respawnTime="360" weightPoint="1" /> <!-- Hestia's Follower -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="DDMagic_a" id="4194" level="8" />
@@ -3632,7 +3778,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="410600.16799664" hpRegen="226.673681912852" mp="1607.39260739261" mpRegen="3" />
 			<attack physical="3869.33610183085" magical="812.18865412163" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="998.203592814371" magical="486.93821148911" evasion="-18" />
+			<defence physical="998.203592814371" magical="486.93821148911" evasion="-11" />
 			<speed>
 				<walk ground="80" />
 				<run ground="190" />
@@ -3656,40 +3802,37 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6675" min="1" max="1" chance="8.08" /> <!-- Sealed Imperial Crusader Gaiters -->
-				<item id="6674" min="1" max="1" chance="4.958" /> <!-- Sealed Imperial Crusader Breastplate -->
-				<item id="6684" min="1" max="1" chance="4.177" /> <!-- Sealed Major Arcana Robe -->
-				<item id="959" min="1" max="1" chance="2.738" /> <!-- Scroll: Enchant Weapon (S-grade) -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="6577" min="1" max="1" chance="0.3" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="17.1785">
+					<item id="6684" min="1" max="1" chance="23.9876" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6674" min="1" max="1" chance="29.2352" /> <!-- Sealed Imperial Crusader Breastplate -->
+					<item id="6675" min="1" max="1" chance="46.7772" /> <!-- Sealed Imperial Crusader Gaiters -->
+				</group>
+				<group chance="3.1604">
+					<item id="959" min="1" max="1" chance="85.7143" /> <!-- Scroll: Enchant Weapon (S-grade) -->
+					<item id="6577" min="1" max="1" chance="14.2857" /> <!-- Blessed Scroll: Enchant Weapon (S-grade) -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="80.13" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="10" />
@@ -3705,7 +3848,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="65002" hpRegen="89.8663681508885" mp="1574" mpRegen="3" />
-			<attack physical="5510.83357125939" magical="4270.757183161" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="5510.83357125939" magical="4270.757183161" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="492.406095" magical="493.3" evasion="-18" />
 			<speed>
 				<walk ground="16" />
@@ -3741,7 +3884,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="32501" hpRegen="89.8663681508885" mp="1574" mpRegen="3" />
-			<attack physical="2755.41678562969" magical="1067.68929579025" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="2755.41678562969" magical="1067.68929579025" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="492.406095" magical="493.3" evasion="-18" />
 			<speed>
 				<walk ground="16" />
@@ -3773,8 +3916,8 @@
 	<npc id="25296" level="74" type="RaidBoss" name="Icicle Emperor Bumbalump" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25297" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25298" count="1" respawnTime="360" weightPoint="1" />
+				<npc id="25297" count="3" respawnTime="360" weightPoint="1" /> <!-- Icicle Giant -->
+				<npc id="25298" count="1" respawnTime="360" weightPoint="1" /> <!-- Icicle Giant -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeHold_a" id="4197" level="7" />
@@ -3784,8 +3927,8 @@
 		<acquire exp="5199406" sp="1247" />
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="392895.002099958" hpRegen="305.356878308084" mp="1475.02497502498" mpRegen="3" />
-			<attack physical="6615.88639468471" magical="2564.44854749849" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="755.21472392638" magical="541.861602850416" evasion="-18" />
+			<attack physical="6615.88639468471" magical="2564.44854749849" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="755.21472392638" magical="541.861602850416" evasion="-11" />
 			<speed>
 				<walk ground="16" />
 				<run ground="190" />
@@ -3808,26 +3951,17 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6327" min="1" max="1" chance="7.55" /> <!-- Sealed Majestic Earring -->
-				<item id="6326" min="1" max="1" chance="4.236" /> <!-- Sealed Majestic Necklace -->
-				<item id="6328" min="1" max="1" chance="3.472" /> <!-- Sealed Majestic Ring -->
-				<item id="213" min="1" max="1" chance="1.655" /> <!-- Branch of the Mother Tree -->
-				<item id="164" min="1" max="1" chance="1.608" /> <!-- Elysian -->
-				<item id="6578" min="1" max="1" chance="2.536" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="18.6142">
+					<item id="6326" min="1" max="1" chance="22.9937" /> <!-- Sealed Majestic Necklace -->
+					<item id="6327" min="1" max="1" chance="40.8913" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="18.395" /> <!-- Sealed Majestic Ring -->
+					<item id="164" min="1" max="1" chance="8.86" /> <!-- Elysian -->
+					<item id="213" min="1" max="1" chance="8.86" /> <!-- Branch of the Mother Tree -->
+				</group>
+				<group chance="2.5536">
+					<item id="6578" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="81.52" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="18" />
@@ -3844,7 +3978,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="41619" hpRegen="86.7903190357354" mp="1442" mpRegen="3" />
-			<attack physical="3365.36977960165" magical="1726.4922421193" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="3365.36977960165" magical="1726.4922421193" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="465.044385" magical="453.74" evasion="-18" />
 			<speed>
 				<walk ground="23" />
@@ -3887,7 +4021,7 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="62119" hpRegen="86.7903190357354" mp="1442" mpRegen="3" />
-			<attack physical="5048.18087392432" magical="3884.77750378422" random="5" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="5048.18087392432" magical="3884.77750378422" random="5" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="465.044385" magical="453.74" evasion="-18" />
 			<speed>
 				<walk ground="23" />
@@ -3923,8 +4057,8 @@
 	<npc id="25299" level="80" type="RaidBoss" name="Ketra's Hero Hekaton" title="Raid Boss">
 		<parameters>
 			<minions name="Privates">
-				<npc id="25300" count="3" respawnTime="360" weightPoint="1" />
-				<npc id="25301" count="2" respawnTime="360" weightPoint="1" />
+				<npc id="25300" count="3" respawnTime="360" weightPoint="1" /> <!-- Hekaton's Scout -->
+				<npc id="25301" count="2" respawnTime="360" weightPoint="1" /> <!-- Hekaton's Servant -->
 			</minions>
 			<param name="RaidSpawnMusic" value="Rm02_A" />
 			<skill name="PhysicalSpecial_b" id="4746" level="9" />
@@ -3936,7 +4070,7 @@
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
 			<vitals hp="300327.173456531" hpRegen="230.846907827579" mp="1674.32567432567" mpRegen="3" />
 			<attack physical="1822.4017765079" magical="838.187709877181" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1024.26035502959" magical="499.79606192624" evasion="-18" />
+			<defence physical="1024.26035502959" magical="499.79606192624" evasion="-11" />
 			<speed>
 				<walk ground="24" />
 				<run ground="190" />
@@ -3958,41 +4092,38 @@
 		<ai type="BALANCED" clanHelpRange="300" />
 		<dropLists>
 			<drop>
-				<item id="6680" min="1" max="1" chance="1.604" /> <!-- Sealed Draconic Leather Armor -->
-				<item id="6367" min="1" max="1" chance="0.75" /> <!-- Angel Slayer -->
-				<item id="3936" min="1" max="1" chance="17.67" /> <!-- Blessed Scroll of Resurrection -->
-				<item id="6707" min="15" max="45" chance="8.904" /> <!-- Sealed Draconic Leather Armor Part -->
-				<item id="6691" min="12" max="36" chance="3.987" /> <!-- Angel Slayer Blade -->
-				<item id="6578" min="1" max="1" chance="1.611" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
-				<item id="46476" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 3 -->
-				<item id="46489" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
-				<item id="46490" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
-				<item id="46491" min="1" max="1" chance="0.3" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
-				<item id="46504" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 1 -->
-				<item id="46505" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 2 -->
-				<item id="46475" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 2 -->
-				<item id="46474" min="1" max="1" chance="0.3" /> <!-- Leona's Soul Crystal - Stage 1 -->
-				<item id="46461" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
-				<item id="46460" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
-				<item id="46459" min="1" max="1" chance="0.3" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
-				<item id="46446" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 3 -->
-				<item id="46445" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 2 -->
-				<item id="46444" min="1" max="1" chance="0.3" /> <!-- Kain's Soul Crystal - Stage 1 -->
-				<item id="46506" min="1" max="1" chance="0.3" /> <!-- Lionel's Soul Crystal - Stage 3 -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="15.1264">
+					<item id="6680" min="1" max="1" chance="10.5824" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="15" max="45" chance="58.791" /> <!-- Sealed Draconic Leather Armor Part -->
+					<item id="6367" min="1" max="1" chance="3.8551" /> <!-- Angel Slayer -->
+					<item id="6691" min="12" max="36" chance="26.7715" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="19.0972">
+					<item id="6578" min="1" max="1" chance="8.1633" /> <!-- Blessed Scroll: Enchant Armor (S-grade) -->
+					<item id="3936" min="1" max="1" chance="91.8367" /> <!-- Blessed Scroll of Resurrection -->
+				</group>
+				<group chance="1.742">
+					<item id="46444" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 1 -->
+					<item id="46459" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 1 -->
+					<item id="46474" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 1 -->
+					<item id="46489" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 1 -->
+					<item id="46504" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 1 -->
+				</group>
+				<group chance="1.471">
+					<item id="46445" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 2 -->
+					<item id="46460" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 2 -->
+					<item id="46475" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 2 -->
+					<item id="46490" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 2 -->
+					<item id="46505" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 2 -->
+				</group>
+				<group chance="1.238">
+					<item id="46446" min="1" max="1" chance="15.5" /> <!-- Kain's Soul Crystal - Stage 3 -->
+					<item id="46461" min="1" max="1" chance="15.5" /> <!-- Mermoden's Soul Crystal - Stage 3 -->
+					<item id="46476" min="1" max="1" chance="23" /> <!-- Leona's Soul Crystal - Stage 3 -->
+					<item id="46491" min="1" max="1" chance="23" /> <!-- Pantheon's Soul Crystal - Stage 3 -->
+					<item id="46506" min="1" max="1" chance="23" /> <!-- Lionel's Soul Crystal - Stage 3 -->
+				</group>
 			</drop>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="91.005" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
 		</dropLists>
 		<collision>
 			<radius normal="17" />

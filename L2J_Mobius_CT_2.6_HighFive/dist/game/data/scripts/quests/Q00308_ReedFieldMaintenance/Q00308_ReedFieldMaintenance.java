@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00308_ReedFieldMaintenance;
 
@@ -24,16 +28,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.network.serverpackets.RadarControl;
-import org.l2jmobius.gameserver.util.ArrayUtil;
 
 import quests.Q00238_SuccessFailureOfBusiness.Q00238_SuccessFailureOfBusiness;
 import quests.Q00309_ForAGoodCause.Q00309_ForAGoodCause;
 
 /**
- * Reed Field Maintenance (308)<br>
- * Original Jython script by Bloodshed.
- * @author Joxit
+ * Reed Field Maintenance (308)
+ * @author Joxit, Mobius
  */
 public class Q00308_ReedFieldMaintenance extends Quest
 {
@@ -100,18 +101,211 @@ public class Q00308_ReedFieldMaintenance extends Quest
 		addKillId(MUCROKIAN.keySet());
 	}
 	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "contract_worker_q0308_03.htm":
+			case "contract_worker_q0308_06.htm":
+			case "contract_worker_q0308_08.html":
+			{
+				final QuestState qs309 = player.getQuestState(Q00309_ForAGoodCause.class.getSimpleName());
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || ((qs309 != null) && !qs309.isCreated()))
+				{
+					break;
+				}
+				
+				if (event.equals("contract_worker_q0308_08.html"))
+				{
+					qs.startQuest();
+				}
+				
+				htmltext = event;
+				break;
+			}
+			case "contract_worker_q0308_10.html":
+			case "contract_worker_q0308_13.html":
+			{
+				if (qs.isCond(1))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "contract_worker_q0308_11a.html":
+			{
+				if (qs.isCond(1) && hasAnyHide(player) && !hasCompletedBusinessQuest(player))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "contract_worker_q0308_14.html":
+			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
+				// Retail ends the contract on the spot when there is nothing left to hand in.
+				if (!hasAnyHide(player))
+				{
+					qs.exitQuest(true, true);
+					htmltext = "contract_worker_q0308_16.html";
+					break;
+				}
+				
+				htmltext = event;
+				break;
+			}
+			case "claimreward":
+			{
+				if (qs.isCond(1) && hasAnyHide(player))
+				{
+					htmltext = hasCompletedBusinessQuest(player) ? "contract_worker_q0308_11.html" : "contract_worker_q0308_12.html";
+				}
+				break;
+			}
+			case "100":
+			{
+				htmltext = onPieceExchangeRequest(player, qs, 100, true);
+				break;
+			}
+			case "120":
+			{
+				htmltext = onPieceExchangeRequest(player, qs, 120, false);
+				break;
+			}
+			case "192":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_EARRINGS_70, 192, true);
+				break;
+			}
+			case "230":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_EARRINGS_70, 230, false);
+				break;
+			}
+			case "256":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_NECKLACE_70, 256, true);
+				break;
+			}
+			case "308":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_NECKLACE_70, 308, false);
+				break;
+			}
+			case "128":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_RING_70, 128, true);
+				break;
+			}
+			case "154":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_RING_70, 154, false);
+				break;
+			}
+			case "206":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_SIGIL_60, 206, true);
+				break;
+			}
+			case "248":
+			{
+				htmltext = onItemExchangeRequest(player, qs, REC_DYNASTY_SIGIL_60, 248, false);
+				break;
+			}
+			case "180":
+			{
+				htmltext = onItemExchangeRequest(player, qs, getRandomEntry(MOIRAI_RECIPES), 180, true);
+				break;
+			}
+			case "216":
+			{
+				htmltext = onItemExchangeRequest(player, qs, getRandomEntry(MOIRAI_RECIPES), 216, false);
+				break;
+			}
+			case "contract_worker_q0308_16.html":
+			{
+				if (qs.isCond(1))
+				{
+					qs.exitQuest(true, true);
+					htmltext = event;
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player talker)
+	{
+		if (getQuestState(talker, true).isStarted())
+		{
+			return hasAnyHide(talker) ? "contract_worker_q0308_10.html" : "contract_worker_q0308_09.html";
+		}
+		
+		final QuestState qs309 = talker.getQuestState(Q00309_ForAGoodCause.class.getSimpleName());
+		if ((qs309 != null) && qs309.isStarted())
+		{
+			return "contract_worker_q0308_02.html";
+		}
+		
+		return (talker.getLevel() >= MIN_LEVEL) ? "contract_worker_q0308_01.htm" : "contract_worker_q0308_04.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final Player partyMember = getRandomPartyMember(killer, 1);
+		if (partyMember == null)
+		{
+			return;
+		}
+		
+		final int npcId = npc.getId();
+		if (getRandom(1000) < MUCROKIAN.get(npcId))
+		{
+			giveItems(partyMember, (npcId == AWAKENED_MUCROKIAN) ? AWAKENED_MUCROKIAN_HIDE : MUCROKIAN_HIDE, 1);
+			playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
+	}
+	
+	private static boolean hasAnyHide(Player player)
+	{
+		return hasQuestItems(player, MUCROKIAN_HIDE) || hasQuestItems(player, AWAKENED_MUCROKIAN_HIDE);
+	}
+	
+	private static boolean hasCompletedBusinessQuest(Player player)
+	{
+		final QuestState qs = player.getQuestState(Q00238_SuccessFailureOfBusiness.class.getSimpleName());
+		return (qs != null) && qs.isCompleted();
+	}
+	
 	private boolean canGiveItem(Player player, int quanty)
 	{
-		final long mucrokian = getQuestItemsCount(player, MUCROKIAN_HIDE);
 		final long awakened = getQuestItemsCount(player, AWAKENED_MUCROKIAN_HIDE);
+		if (awakened >= (quanty / 2))
+		{
+			takeItems(player, AWAKENED_MUCROKIAN_HIDE, (quanty / 2));
+			return true;
+		}
+		
+		final long mucrokian = getQuestItemsCount(player, MUCROKIAN_HIDE);
 		if (awakened > 0)
 		{
-			if (awakened >= (quanty / 2))
-			{
-				takeItems(player, AWAKENED_MUCROKIAN_HIDE, (quanty / 2));
-				return true;
-			}
-			else if (mucrokian >= (quanty - (awakened * 2)))
+			if (mucrokian >= (quanty - (awakened * 2)))
 			{
 				takeItems(player, AWAKENED_MUCROKIAN_HIDE, awakened);
 				takeItems(player, MUCROKIAN_HIDE, (quanty - (awakened * 2)));
@@ -127,154 +321,47 @@ public class Q00308_ReedFieldMaintenance extends Quest
 		return false;
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	private String onItemExchangeRequest(Player player, QuestState qs, int item, int quanty, boolean afterBusinessQuest)
 	{
-		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		if (!canExchange(player, qs, afterBusinessQuest))
 		{
 			return null;
 		}
 		
-		String htmltext = null;
-		switch (event)
+		if (!canGiveItem(player, quanty))
 		{
-			case "32646-02.htm":
-			case "32646-03.htm":
-			case "32646-06.html":
-			case "32646-07.html":
-			case "32646-08.html":
-			case "32646-10.html":
-			{
-				htmltext = event;
-				break;
-			}
-			case "32646-04.html":
-			{
-				qs.startQuest();
-				player.sendPacket(new RadarControl(0, 2, 77325, 205773, -3432));
-				htmltext = event;
-				break;
-			}
-			case "claimreward":
-			{
-				final QuestState q238 = player.getQuestState(Q00238_SuccessFailureOfBusiness.class.getName());
-				htmltext = ((q238 != null) && q238.isCompleted()) ? "32646-09.html" : "32646-12.html";
-				break;
-			}
-			case "100":
-			case "120":
-			{
-				htmltext = onItemExchangeRequest(player, MOIRAI_PIECES[getRandom(MOIRAI_PIECES.length - 1)], Integer.parseInt(event));
-				break;
-			}
-			case "192":
-			case "230":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_EARRINGS_70, Integer.parseInt(event));
-				break;
-			}
-			case "256":
-			case "308":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_NECKLACE_70, Integer.parseInt(event));
-				break;
-			}
-			case "128":
-			case "154":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_RING_70, Integer.parseInt(event));
-				break;
-			}
-			case "206":
-			case "246":
-			{
-				htmltext = onItemExchangeRequest(player, REC_DYNASTY_SIGIL_60, Integer.parseInt(event));
-				break;
-			}
-			case "180":
-			case "216":
-			{
-				htmltext = onItemExchangeRequest(player, MOIRAI_RECIPES[getRandom(MOIRAI_RECIPES.length - 1)], Integer.parseInt(event));
-				break;
-			}
-			case "32646-11.html":
-			{
-				qs.exitQuest(true, true);
-				htmltext = event;
-				break;
-			}
+			return "contract_worker_q0308_21.html";
 		}
 		
-		return htmltext;
+		giveItems(player, item, 1);
+		playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
+		return "contract_worker_q0308_20.html";
 	}
 	
-	private String onItemExchangeRequest(Player player, int item, int quanty)
+	private String onPieceExchangeRequest(Player player, QuestState qs, int quanty, boolean afterBusinessQuest)
 	{
-		String htmltext;
-		if (canGiveItem(player, quanty))
+		if (!canExchange(player, qs, afterBusinessQuest))
 		{
-			if (ArrayUtil.contains(MOIRAI_PIECES, item))
-			{
-				giveItems(player, item, getRandom(1, 4));
-			}
-			else
-			{
-				giveItems(player, item, 1);
-			}
-			
-			playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
-			htmltext = "32646-14.html";
-		}
-		else
-		{
-			htmltext = "32646-13.html";
+			return null;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(killer, 1);
-		if (partyMember != null)
+		if (!canGiveItem(player, quanty))
 		{
-			if (getRandom(1000) < MUCROKIAN.get(npc.getId()))
-			{
-				if (npc.getId() == AWAKENED_MUCROKIAN)
-				{
-					giveItems(partyMember, AWAKENED_MUCROKIAN_HIDE, 1);
-				}
-				else
-				{
-					giveItems(partyMember, MUCROKIAN_HIDE, 1);
-				}
-				
-				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player talker)
-	{
-		String htmltext;
-		final QuestState qs = getQuestState(talker, true);
-		final QuestState qs309 = talker.getQuestState(Q00309_ForAGoodCause.class.getSimpleName());
-		if ((qs309 != null) && qs309.isStarted())
-		{
-			htmltext = "32646-15.html";
-		}
-		else if (qs.isStarted())
-		{
-			htmltext = (hasQuestItems(talker, MUCROKIAN_HIDE) || hasQuestItems(talker, AWAKENED_MUCROKIAN_HIDE)) ? "32646-06.html" : "32646-05.html";
-		}
-		else
-		{
-			htmltext = (talker.getLevel() >= MIN_LEVEL) ? "32646-01.htm" : "32646-00.html";
+			return "contract_worker_q0308_21.html";
 		}
 		
-		return htmltext;
+		// Retail rolls the piece anew for each of the five items it hands over.
+		for (int i = 0; i < 5; i++)
+		{
+			giveItems(player, getRandomEntry(MOIRAI_PIECES), 1);
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
+		return "contract_worker_q0308_20.html";
+	}
+	
+	private static boolean canExchange(Player player, QuestState qs, boolean afterBusinessQuest)
+	{
+		return qs.isCond(1) && hasAnyHide(player) && (afterBusinessQuest == hasCompletedBusinessQuest(player));
 	}
 }

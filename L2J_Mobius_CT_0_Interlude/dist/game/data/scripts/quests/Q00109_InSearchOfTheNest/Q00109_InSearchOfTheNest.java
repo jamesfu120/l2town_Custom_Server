@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * In Search of the Nest (109)
+ */
 public class Q00109_InSearchOfTheNest extends Quest
 {
 	// NPCs
@@ -60,23 +63,43 @@ public class Q00109_InSearchOfTheNest extends Quest
 		{
 			case "31553-01.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 66) || !hasAtLeastOneQuestItem(player, RECRUIT_BADGE, SOLDIER_BADGE))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32015-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, SCOUT_MEMO, 1);
 				break;
 			}
 			case "31553-03.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SCOUT_MEMO))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, SCOUT_MEMO, 1);
+				takeItems(player, SCOUT_MEMO, -1);
 				break;
 			}
 			case "31554-02.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				giveAdena(player, 5168, true);
 				st.exitQuest(false, true);
 				break;

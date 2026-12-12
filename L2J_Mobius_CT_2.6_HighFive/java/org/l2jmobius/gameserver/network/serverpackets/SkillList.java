@@ -27,14 +27,31 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends a list of available skills to the client.<br>
+ * It is used to populate the skill window or other UI elements that display skills.
+ */
 public class SkillList extends ServerPacket
 {
 	private final List<Skill> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new instance of the {@code SkillList} class.<br>
+	 * This constructor initializes an empty list of skills.
+	 */
 	public SkillList()
 	{
 	}
 	
+	/**
+	 * Adds a new skill to the {@code SkillList}.<br>
+	 * This method creates a new {@code Skill} object with the provided properties.
+	 * @param id The unique identifier for the skill.
+	 * @param level The current level of the skill.
+	 * @param passive Indicates if the skill is a passive ability.
+	 * @param disabled Indicates if the skill is currently disabled.
+	 * @param enchanted Indicates if the skill has been enchanted.
+	 */
 	public void addSkill(int id, int level, boolean passive, boolean disabled, boolean enchanted)
 	{
 		_skills.add(new Skill(id, level, passive, disabled, enchanted));

@@ -38,6 +38,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAlterSkillRequest;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the {@code AirBind} skill effect.<br>
+ * This class manages the mechanics for binding a target in mid-air.<br>
+ * It ensures that affected creatures are restricted from moving while suspended.
  * @author Mobius
  */
 public class AirBind extends AbstractEffect
@@ -83,16 +86,35 @@ public class AirBind extends AbstractEffect
 		AIRBIND_SKILLS.put(PlayerClass.AEORE_SHILLIEN_SAINT, 11999); // Heavy Hit
 	}
 	
+	/**
+	 * Creates a new instance of the {@code AirBind} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public AirBind(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method returns {@code false} because this effect is not an instant action.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return false;
 	}
 	
+	/**
+	 * Handles the logic for a continuous instant effect.<br>
+	 * This method triggers specific actions when an effect is applied to a target.<br>
+	 * It checks for nearby players and sends packets if certain conditions are met.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -114,6 +136,14 @@ public class AirBind extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes the target from the active air binds list.<br>
+	 * If the target is not a {@code Player}, it notifies the AI to think of a new action.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature affected by the skill.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

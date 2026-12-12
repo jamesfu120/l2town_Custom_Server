@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGamePrison;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameShowPlayerState;
 
+/**
+ * Handles the client request to open the Mable Game.<br>
+ * This packet initiates the process of entering the game instance for a {@code Player}.
+ */
 public class ExRequestMableGameOpen extends ClientPacket
 {
 	@Override

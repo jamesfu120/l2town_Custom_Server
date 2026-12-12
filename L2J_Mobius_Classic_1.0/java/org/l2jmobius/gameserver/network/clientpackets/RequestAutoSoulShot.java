@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExAutoSoulShot;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to activate an auto soul shot.<br>
+ * This packet is sent when a player wants to use a {@code ShotType} on a target.<br>
+ * It triggers the server to process the automated shooting logic for the specified item.
  * @author UnAfraid
  */
 public class RequestAutoSoulShot extends ClientPacket
@@ -192,6 +195,13 @@ public class RequestAutoSoulShot extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Checks if an item is a type of shot used by players.<br>
+	 * It returns {@code true} for {@code SPIRITSHOT}, {@code SOULSHOT}, or {@code FISHINGSHOT}.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if the item is a player shot, {@code false} otherwise.
+	 */
 	public static boolean isPlayerShot(ItemTemplate item)
 	{
 		switch (item.getDefaultAction())
@@ -209,6 +219,12 @@ public class RequestAutoSoulShot extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Checks if an item is a summon shot.<br>
+	 * It looks for specific action types in the {@code ItemTemplate}.
+	 * @param item The {@code ItemTemplate} to check.
+	 * @return {@code true} if it is a soul or spirit shot, otherwise {@code false}.
+	 */
 	public static boolean isSummonShot(ItemTemplate item)
 	{
 		switch (item.getDefaultAction())

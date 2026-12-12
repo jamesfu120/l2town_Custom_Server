@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.ExPremiumManagerShowHtml;
 
 /**
+ * Handles the logic for the Einhasad Store NPC.<br>
+ * This script manages player interactions and shop functionality within the store.
  * @author Index
  */
 public class EinhasadStore extends Script
@@ -51,6 +53,11 @@ public class EinhasadStore extends Script
 	// Others
 	private static final String COMMAND_BYPASS = "Script EinhasadStore ";
 	
+	/**
+	 * Private constructor for the {@code EinhasadStore} class.<br>
+	 * This constructor initializes the required NPC IDs and talk IDs.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private EinhasadStore()
 	{
 		addStartNpc(MERCHANT);
@@ -58,13 +65,20 @@ public class EinhasadStore extends Script
 		addTalkId(MERCHANT);
 	}
 	
+	/**
+	 * Handles specific events for the Einhasad Store script.<br>
+	 * It processes commands like "back" or various chat-based multisell requests.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the store.
+	 * @return A {@code String} representing the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final String htmltext = null;
 		switch (event)
 		{
-			
 			case "back":
 			{
 				player.sendPacket(new ExPremiumManagerShowHtml(HtmCache.getInstance().getHtm(player, "data/scripts/ai/others/EinhasadStore/34487.html")));
@@ -106,6 +120,13 @@ public class EinhasadStore extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method displays the store interface to the player.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Returns {@code null} after sending the packet.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -113,6 +134,12 @@ public class EinhasadStore extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the logic when a player uses a bypass command.<br>
+	 * This method checks if the command starts with {@code COMMAND_BYPASS}.<br>
+	 * If it matches, it triggers the corresponding event for that player.
+	 * @param event The {@code OnPlayerBypass} event containing the player and command data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -124,6 +151,11 @@ public class EinhasadStore extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code EinhasadStore} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new EinhasadStore();

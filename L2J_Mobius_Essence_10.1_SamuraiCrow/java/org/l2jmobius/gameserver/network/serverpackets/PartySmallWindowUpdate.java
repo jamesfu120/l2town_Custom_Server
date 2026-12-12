@@ -27,13 +27,22 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.PartySmallWindowUpdateType;
 
 /**
+ * This packet updates the small party window for a client.<br>
+ * It synchronizes changes to the party members and their status.<br>
+ * The update type is determined by the {@code PartySmallWindowUpdateType} enum.
  * @author Mobius
  */
-public class PartySmallWindowUpdate extends AbstractMaskPacket<PartySmallWindowUpdateType>
+public class PartySmallWindowUpdate extends AbstractComponentPacket<PartySmallWindowUpdateType>
 {
 	private final Player _member;
 	private int _flags = 0;
 	
+	/**
+	 * Creates a new {@code PartySmallWindowUpdate} packet for a specific player.<br>
+	 * This method initializes the member and sets the update flags.
+	 * @param member The {@code Player} who will receive the update.
+	 * @param addAllFlags Set to {@code true} to include all possible flag types.
+	 */
 	public PartySmallWindowUpdate(Player member, boolean addAllFlags)
 	{
 		_member = member;
@@ -103,18 +112,34 @@ public class PartySmallWindowUpdate extends AbstractMaskPacket<PartySmallWindowU
 		}
 	}
 	
+	/**
+	 * Adds a specific bitmask to the current flags.<br>
+	 * This method updates the internal state of the packet.
+	 * @param mask The integer value representing the bits to add.
+	 */
 	@Override
 	protected void addMask(int mask)
 	{
 		_flags |= mask;
 	}
 	
+	/**
+	 * Checks if a specific update type is included in the packet mask.<br>
+	 * This method verifies whether the {@code component} bit is set.
+	 * @param component The {@code PartySmallWindowUpdateType} to check.
+	 * @return {@code true} if the mask contains the component, otherwise {@code false}.
+	 */
 	@Override
 	public boolean containsMask(PartySmallWindowUpdateType component)
 	{
 		return containsMask(_flags, component);
 	}
 	
+	/**
+	 * Retrieves the masks associated with this packet.<br>
+	 * This method returns an empty array for current implementations.
+	 * @return a {@code byte[]} containing the masks.
+	 */
 	@Override
 	protected byte[] getMasks()
 	{

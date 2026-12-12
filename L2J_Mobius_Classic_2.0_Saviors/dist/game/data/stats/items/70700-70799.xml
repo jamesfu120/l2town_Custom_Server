@@ -751,6 +751,8 @@
 		<set name="weight" val="120" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70765" name="Shining Pendant Polish" additionalName="Event" type="EtcItem">
 		<!-- Shiny Polish, enhancing pendants characteristics. Can be used on a pendant enchanted up to +8. If an enchantment is failed, the pendent doesn't disappear and has the previous level of enchantment. Cannot be exchanged, dropped or sold in a private store. Can be stored in a private warehouse. -->
@@ -772,6 +774,8 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70778" name="Royal Tears" type="EtcItem">
 		<!-- The essence of Frintezza's feelings. Gives a positive effect and modifies appearance of weapons for Valentine's Day. -->

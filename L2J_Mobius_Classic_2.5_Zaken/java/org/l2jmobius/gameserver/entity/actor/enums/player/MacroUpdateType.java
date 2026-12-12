@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.player;
 
 /**
+ * Defines the different types of updates available for player macros.<br>
+ * This enum is used to categorize how macro actions are processed and synchronized.
  * @author jeremy
  */
 public enum MacroUpdateType
@@ -32,11 +34,21 @@ public enum MacroUpdateType
 	
 	private final int _id;
 	
+	/**
+	 * Creates a new instance of the {@code MacroUpdateType} enum.<br>
+	 * This constructor assigns an internal identifier to the type.
+	 * @param id The unique integer ID for this update type.
+	 */
 	private MacroUpdateType(int id)
 	{
 		_id = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code MacroUpdateType}.<br>
+	 * This value is used to distinguish between different update types.
+	 * @return The integer ID associated with the enum constant.
+	 */
 	public int getId()
 	{
 		return _id;

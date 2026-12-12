@@ -25,17 +25,32 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to handle recipe shop interactions.<br>
+ * It provides information regarding available recipes and their requirements.
+ */
 public class RecipeShopMsg extends ServerPacket
 {
 	private final int _objectId;
 	private final String _message;
 	
+	/**
+	 * Creates a new {@code RecipeShopMsg} for a specific player.<br>
+	 * This constructor initializes the message using the player's object ID and store name.
+	 * @param player The {@code Player} instance to retrieve data from.
+	 */
 	public RecipeShopMsg(Player player)
 	{
 		_objectId = player.getObjectId();
 		_message = player.getStoreName();
 	}
 	
+	/**
+	 * Creates a new {@code RecipeShopMsg} packet.<br>
+	 * This constructor sets the required data for the shop message.
+	 * @param objectId The unique identifier of the shop object.
+	 * @param message The text message to be displayed to the player.
+	 */
 	public RecipeShopMsg(int objectId, String message)
 	{
 		_objectId = objectId;

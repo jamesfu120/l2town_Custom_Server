@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for adding jewel slots to a character's stats.<br>
+ * This class manages how {@code Stat} values are modified by specific jewel effects.
  * @author Sdw
  */
 public class JewelSlot extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code JewelSlot} effect.<br>
+	 * This constructor initializes the slot using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public JewelSlot(StatSet params)
 	{
 		super(params, Stat.BROOCH_JEWELS);

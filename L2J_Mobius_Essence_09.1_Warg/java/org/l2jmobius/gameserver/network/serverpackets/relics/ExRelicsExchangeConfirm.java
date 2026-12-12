@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet confirms the successful exchange of relics between players.<br>
+ * It is sent to the client to notify them that the transaction has been completed.
  * @author Galagard
  */
 public class ExRelicsExchangeConfirm extends ServerPacket
@@ -34,6 +36,13 @@ public class ExRelicsExchangeConfirm extends ServerPacket
 	private final boolean _cResult;
 	private final int _relicsId;
 	
+	/**
+	 * Confirms the result of an exotic relic exchange.<br>
+	 * This packet sends the outcome back to the client.
+	 * @param index The unique identifier for the exchange request.
+	 * @param cResult The success status of the operation.
+	 * @param relicsId The ID of the relic involved in the exchange.
+	 */
 	public ExRelicsExchangeConfirm(int index, boolean cResult, int relicsId)
 	{
 		_index = index;

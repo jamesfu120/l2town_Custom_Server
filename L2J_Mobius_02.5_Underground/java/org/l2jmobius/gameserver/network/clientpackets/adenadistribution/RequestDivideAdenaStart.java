@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.adenadistribution.ExDivideAdenaStart;
 
 /**
+ * This packet is sent by the client to initiate the process of dividing {@code adena}.<br>
+ * It triggers the server to begin handling an {@code AdenaDistributionRequest}.
  * @author Sdw, JankisLT
  */
 public class RequestDivideAdenaStart extends ClientPacket
@@ -71,7 +73,8 @@ public class RequestDivideAdenaStart extends ClientPacket
 		
 		// A copy: the party list is live, so the request could never see a member leave or join.
 		final List<Player> targets = new ArrayList<>(commandChannel != null ? commandChannel.getMembers() : party.getMembers());
-		if (player.getAdena() < targets.size())
+		final long playerAdena = player.getAdena();
+		if (playerAdena < targets.size())
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_PROCEED_AS_THERE_IS_INSUFFICIENT_ADENA);
 			return;
@@ -87,7 +90,7 @@ public class RequestDivideAdenaStart extends ClientPacket
 		targets.forEach(t ->
 		{
 			t.sendPacket(SystemMessageId.ADENA_DISTRIBUTION_HAS_STARTED);
-			t.addRequest(new AdenaDistributionRequest(t, player, targets, adenaObjectId, player.getAdena()));
+			t.addRequest(new AdenaDistributionRequest(t, player, targets, adenaObjectId, playerAdena));
 		});
 		
 		player.sendPacket(ExDivideAdenaStart.STATIC_PACKET);

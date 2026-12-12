@@ -87,6 +87,11 @@ public class Q00606_BattleAgainstVarkaSilenos extends Quest
 		{
 			case "31370-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -107,6 +112,11 @@ public class Q00606_BattleAgainstVarkaSilenos extends Quest
 			}
 			case "31370-09.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}

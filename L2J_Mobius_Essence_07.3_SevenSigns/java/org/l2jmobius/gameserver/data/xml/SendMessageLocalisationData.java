@@ -35,6 +35,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of localized messages from XML files.<br>
+ * It allows the server to display text in different languages based on configuration.<br>
+ * {@code SendMessageLocalisationData} implements {@link org.l2jmobius.commons.util.IXmlReader} to parse these data files.
  * @author Mobius
  */
 public class SendMessageLocalisationData implements IXmlReader
@@ -45,11 +48,20 @@ public class SendMessageLocalisationData implements IXmlReader
 	private static final Map<String, Map<String[], String[]>> SEND_MESSAGE_LOCALISATIONS = new ConcurrentHashMap<>();
 	private static String _lang;
 	
+	/**
+	 * Initializes the {@code SendMessageLocalisationData} instance.<br>
+	 * This constructor calls the {@code load()} method to prepare data.
+	 */
 	protected SendMessageLocalisationData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the localization data from XML files.<br>
+	 * This method clears existing data and parses all allowed languages.<br>
+	 * It checks if {@code MultilingualSupportConfig.MULTILANG_ENABLE} is true before loading.
+	 */
 	@Override
 	public void load()
 	{
@@ -81,6 +93,12 @@ public class SendMessageLocalisationData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Parses the XML content from a file to load message localisations.<br>
+	 * It populates the internal storage with translation data.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -91,6 +109,14 @@ public class SendMessageLocalisationData implements IXmlReader
 		}));
 	}
 	
+	/**
+	 * Retrieves a translated version of a message based on the player's language.<br>
+	 * This method checks if multilingual support is enabled before searching for replacements.<br>
+	 * If no translation is found, it returns the original string.
+	 * @param player The {@code Player} object used to determine the target language.
+	 * @param message The original {@code String} message to be translated.
+	 * @return The localised {@code String} or the original message if no match exists.
+	 */
 	public static String getLocalisation(Player player, String message)
 	{
 		if (MultilingualSupportConfig.MULTILANG_ENABLE && (player != null))
@@ -147,6 +173,11 @@ public class SendMessageLocalisationData implements IXmlReader
 		return message;
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code SendMessageLocalisationData}.<br>
+	 * Use this method to retrieve the shared data for message localisations.
+	 * @return The single instance of {@code SendMessageLocalisationData}.
+	 */
 	public static SendMessageLocalisationData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

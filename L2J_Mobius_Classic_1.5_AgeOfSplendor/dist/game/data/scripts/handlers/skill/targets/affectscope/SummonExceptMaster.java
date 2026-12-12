@@ -32,10 +32,22 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * Handles skill effects applied to a scope of targets.<br>
+ * This handler ensures that the master of a summon is excluded from receiving the effect.<br>
+ * It filters out the specific {@code Creature} that owns the summoned entity.
  * @author Nik, Mobius
  */
 public class SummonExceptMaster implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all valid targets affected by a skill.<br>
+	 * This method specifically checks the servitors and pets of a playable target.<br>
+	 * It applies the provided {@code action} to each valid creature found.
+	 * @param creature The source creature casting the skill.
+	 * @param target The primary world object being targeted.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -75,6 +87,11 @@ public class SummonExceptMaster implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific scope type for this handler.<br>
+	 * This identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value associated with this handler.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

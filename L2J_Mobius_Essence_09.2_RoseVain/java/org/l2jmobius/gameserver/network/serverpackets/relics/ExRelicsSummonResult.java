@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the results of an {@code ExRelics} summon.<br>
+ * It contains information about the items obtained during the summoning process.
  * @author Brado
  */
 public class ExRelicsSummonResult extends ServerPacket
@@ -45,6 +47,13 @@ public class ExRelicsSummonResult extends ServerPacket
 	private final RelicCouponHolder _relicCoupon;
 	private final RelicSummonCategoryHolder _summonCategoryHolder;
 	
+	/**
+	 * Creates a successful result for an exotic relic summon.<br>
+	 * This constructor sets the status to {@code RESULT_SUCCESS}.<br>
+	 * It initializes the packet with specific coupon and relic data.
+	 * @param relicCoupon The holder containing the used relic coupon.
+	 * @param relics A list of unique identifiers for the summoned relics.
+	 */
 	public ExRelicsSummonResult(RelicCouponHolder relicCoupon, List<Integer> relics)
 	{
 		_result = RESULT_SUCCESS;
@@ -53,6 +62,13 @@ public class ExRelicsSummonResult extends ServerPacket
 		_relics.addAll(relics);
 	}
 	
+	/**
+	 * Creates a successful relic summon result packet.<br>
+	 * This constructor sets the status to {@code RESULT_SUCCESS}.<br>
+	 * It initializes the packet with specific category data and the list of obtained relics.
+	 * @param holder The {@code RelicSummonCategoryHolder} containing the summon category information.
+	 * @param relics A {@code List} of integers representing the IDs of the summoned relics.
+	 */
 	public ExRelicsSummonResult(RelicSummonCategoryHolder holder, List<Integer> relics)
 	{
 		_result = RESULT_SUCCESS;
@@ -61,6 +77,12 @@ public class ExRelicsSummonResult extends ServerPacket
 		_relics.addAll(relics);
 	}
 	
+	/**
+	 * Creates a new {@code ExRelicsSummonResult} with a success status.<br>
+	 * This constructor initializes the result as {@code RESULT_SUCCESS}.<br>
+	 * It sets both the coupon and category holders to {@code null}.
+	 * @param result The result byte value.
+	 */
 	public ExRelicsSummonResult(byte result)
 	{
 		_result = RESULT_SUCCESS;

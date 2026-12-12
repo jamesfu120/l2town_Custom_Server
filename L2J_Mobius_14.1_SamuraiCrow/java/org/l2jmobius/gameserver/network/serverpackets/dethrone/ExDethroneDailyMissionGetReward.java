@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide information about rewards for the {@code ExDethrone} daily mission.<br>
+ * It allows the game client to display the specific items or currency granted upon completion.
  * @author CostyKiller
  */
 public class ExDethroneDailyMissionGetReward extends ServerPacket
@@ -35,6 +37,14 @@ public class ExDethroneDailyMissionGetReward extends ServerPacket
 	private final int _personalDethronePoint;
 	private final int _serverDethronePoint;
 	
+	/**
+	 * This method creates a packet to send rewards for the daily dethrone mission.<br>
+	 * It contains information about the mission status and points earned.
+	 * @param id The unique identifier of the mission.
+	 * @param success A {@code boolean} indicating if the mission was completed successfully.
+	 * @param personalDethronePoints The amount of personal dethrone points awarded.
+	 * @param serverDethronePoints The amount of server dethrone points awarded.
+	 */
 	public ExDethroneDailyMissionGetReward(int id, boolean success, int personalDethronePoints, int serverDethronePoints)
 	{
 		_id = id;

@@ -43,6 +43,8 @@ import org.l2jmobius.gameserver.managers.AdenLaboratoryManager;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the loading and storage of data for the Aden Laboratory system from XML files.<br>
+ * It parses configuration details to populate {@code AdenLabHolder} objects used by the {@code AdenLaboratoryManager}.
  * @author SaltyMike
  */
 public class AdenLaboratoryData implements IXmlReader
@@ -83,17 +85,32 @@ public class AdenLaboratoryData implements IXmlReader
 	 */
 	// private final Map<Byte, Map<Byte, List<int[]>>> _specialStageSkillsUntilSpecificPageSnapshot = new HashMap<>();
 	
+	/**
+	 * Default constructor for the {@code AdenLaboratoryData} class.<br>
+	 * This constructor initializes a new instance of the data handler.
+	 */
 	protected AdenLaboratoryData()
 	{
 	}
 	
+	/**
+	 * Refreshes the data for this class.<br>
+	 * This method calls {@code load()} to update all internal values from the source files.
+	 */
 	public void reload()
 	{
-		LOGGER.info(getClass().getSimpleName() + ": reload initiated.");
+		final String simpleName = getClass().getSimpleName();
+		LOGGER.info(simpleName + ": reload initiated.");
 		load();
-		LOGGER.info(getClass().getSimpleName() + ": reload completed.");
+		LOGGER.info(simpleName + ": reload completed.");
 	}
 	
+	/**
+	 * Loads the Aden Laboratory data from the XML file.<br>
+	 * This method clears all existing internal caches and maps.<br>
+	 * It parses the configuration file and initializes the skill cache.<br>
+	 * Finally, it logs the total number of bosses and stages loaded.
+	 */
 	@Override
 	public void load()
 	{
@@ -119,6 +136,13 @@ public class AdenLaboratoryData implements IXmlReader
 		AdenLaboratoryManager.ensureAdenLabTableExists();
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to populate the laboratory data.<br>
+	 * This method reads boss, game type, and page information from the XML structure.<br>
+	 * It also processes stage probabilities and skill levels for each entry.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} associated with the loaded data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -310,18 +334,35 @@ public class AdenLaboratoryData implements IXmlReader
 	}
 	
 	/**
-	 * @return [_bossId, (_pageIndex, _holder)]
+	 * Retrieves all loaded laboratory data.<br>
+	 * The data is organized by boss ID and page index.
+	 * @return a {@code Map} containing the full laboratory data.
 	 */
 	public Map<Byte, Map<Integer, AdenLabHolder>> getAllAdenLabData()
 	{
 		return _adenLabData;
 	}
 	
+	/**
+	 * Retrieves the laboratory data associated with a specific boss.<br>
+	 * This method returns a map of page indices to {@code AdenLabHolder} objects.
+	 * @param bossId The unique identifier for the boss.
+	 * @return A map containing the lab data for the given {@code bossId}.
+	 */
 	public Map<Integer, AdenLabHolder> getAdenLabData(byte bossId)
 	{
 		return _adenLabData.get(bossId);
 	}
 	
+	/**
+	 * Retrieves a specific {@code AdenLabHolder} based on the boss ID and page index.<br>
+	 * This method looks up the data for the provided {@code bossId}.<br>
+	 * It then finds the holder corresponding to the specified {@code pageIndex}.<br>
+	 * Returns {@code null} if no data is found for either parameter.
+	 * @param bossId The unique identifier of the boss.
+	 * @param pageIndex The index of the page to retrieve.
+	 * @return The {@code AdenLabHolder} object or {@code null}.
+	 */
 	public AdenLabHolder getAdenLabDataByPageIndex(int bossId, int pageIndex)
 	{
 		final Map<Integer, AdenLabHolder> bossData = getAdenLabData((byte) bossId);
@@ -341,16 +382,23 @@ public class AdenLaboratoryData implements IXmlReader
 		return adenLabHolder;
 	}
 	
+	/**
+	 * Retrieves the full nested lookup table for Aden Laboratory skills.<br>
+	 * This map organizes skills by boss ID, page index, option index, and stage level.
+	 * @return A nested {@code Map} containing all {@code AdenLabSkillHolder} data.
+	 */
 	public Map<Byte, Map<Byte, Map<Byte, Map<Byte, List<AdenLabSkillHolder>>>>> getSkillsLookupTable()
 	{
 		return _skillsLookupTable;
 	}
 	
 	/**
-	 * - Returns a nested map with key <optionIndex> and value Map<StageLevel, SkillHolder>
-	 * @param bossId
-	 * @param pageIndex
-	 * @return
+	 * Retrieves the skill lookup table for a specific boss and page index.<br>
+	 * This method returns a nested map containing lists of {@code AdenLabSkillHolder} objects.<br>
+	 * If no data exists for the provided IDs, it returns an empty map.
+	 * @param bossId The unique identifier for the boss.
+	 * @param pageIndex The specific page index to look up.
+	 * @return A map of option indices to lists of {@code AdenLabSkillHolder} objects.
 	 */
 	public Map<Byte, Map<Byte, List<AdenLabSkillHolder>>> getSkillsLookupTableByBossAndPageIndex(byte bossId, byte pageIndex)
 	{
@@ -358,11 +406,12 @@ public class AdenLaboratoryData implements IXmlReader
 	}
 	
 	/**
-	 * - Returns a map containing Stage Level + SkillHolder
-	 * @param bossId
-	 * @param pageIndex
-	 * @param optionIndex
-	 * @return
+	 * Retrieves a list of skills based on the provided boss, page, and option indices.<br>
+	 * This method looks up data within the internal {@code _skillsLookupTable}.
+	 * @param bossId The unique identifier for the boss.
+	 * @param pageIndex The index of the specific page to search.
+	 * @param optionIndex The index of the specific option to retrieve skills for.
+	 * @return A {@code Map} containing the skill holders, or {@code null} if any index is invalid.
 	 */
 	public Map<Byte, List<AdenLabSkillHolder>> getSkillsByOptionIndex(byte bossId, byte pageIndex, byte optionIndex)
 	{
@@ -376,6 +425,15 @@ public class AdenLaboratoryData implements IXmlReader
 		return (pageMap != null) ? pageMap.get(optionIndex) : null;
 	}
 	
+	/**
+	 * Processes the page index attribute from the XML data.<br>
+	 * It validates the existence of the {@code index} attribute.<br>
+	 * It updates the internal stage maps based on the game type.<br>
+	 * It sets the page index on the provided holder.
+	 * @param attributes The map of attributes from the XML node.
+	 * @param adenLabHolder The holder object to update with the new page index.
+	 * @return {@code true} if the index was successfully processed, {@code false} otherwise.
+	 */
 	protected boolean handlePageIndex(NamedNodeMap attributes, AdenLabHolder adenLabHolder)
 	{
 		final byte pageIndex = parseByte(attributes, "index", (byte) -1);
@@ -385,15 +443,18 @@ public class AdenLaboratoryData implements IXmlReader
 			return false;
 		}
 		
-		if (adenLabHolder.getGameType() == AdenLabGameType.SPECIAL)
+		final AdenLabGameType gameType = adenLabHolder.getGameType();
+		if (gameType == AdenLabGameType.SPECIAL)
 		{
-			_specialStagesAndCombatPower.computeIfAbsent(adenLabHolder.getBossId(), k -> new ConcurrentHashMap<>()).putIfAbsent(pageIndex, 0);
-			// LOGGER.info("Special stage: Boss " + adenLabHolder.getBossId() + " -> Page " + pageIndex);
+			final byte bossId = adenLabHolder.getBossId();
+			_specialStagesAndCombatPower.computeIfAbsent(bossId, k -> new ConcurrentHashMap<>()).putIfAbsent(pageIndex, 0);
+			// LOGGER.info("Special stage: Boss " + bossId + " -> Page " + pageIndex);
 		}
-		else if (adenLabHolder.getGameType() == AdenLabGameType.INCREDIBLE)
+		else if (gameType == AdenLabGameType.INCREDIBLE)
 		{
-			_transcendentStagesAndCombatPower.computeIfAbsent(adenLabHolder.getBossId(), k -> new ConcurrentHashMap<>()).computeIfAbsent(pageIndex, l -> new ConcurrentHashMap<>());
-			// LOGGER.info("Transcend stage: Boss " + adenLabHolder.getBossId() + " -> Page " + pageIndex);
+			final byte bossId = adenLabHolder.getBossId();
+			_transcendentStagesAndCombatPower.computeIfAbsent(bossId, k -> new ConcurrentHashMap<>()).computeIfAbsent(pageIndex, l -> new ConcurrentHashMap<>());
+			// LOGGER.info("Transcend stage: Boss " + bossId + " -> Page " + pageIndex);
 		}
 		// else
 		// {
@@ -404,6 +465,14 @@ public class AdenLaboratoryData implements IXmlReader
 		return true;
 	}
 	
+	/**
+	 * Processes the card count attribute from the XML data.<br>
+	 * It updates the {@code AdenLabHolder} with the parsed value.<br>
+	 * Returns {@code false} if a required card count is missing for a normal game type.
+	 * @param attributes The map of XML attributes to read from.
+	 * @param adenLabHolder The holder object where the data will be stored.
+	 * @return {@code true} if the processing was successful, or {@code false} otherwise.
+	 */
 	protected boolean handleCardCount(NamedNodeMap attributes, AdenLabHolder adenLabHolder)
 	{
 		final byte cardCount = parseByte(attributes, "cardCount", (byte) -1);
@@ -417,6 +486,14 @@ public class AdenLaboratoryData implements IXmlReader
 		return true;
 	}
 	
+	/**
+	 * Processes the success rate attribute from the XML data.<br>
+	 * It parses the value and updates the {@code AdenLabHolder}.<br>
+	 * Returns {@code false} if the attribute is missing or invalid.
+	 * @param attributes The map of XML attributes for the current node.
+	 * @param adenLabHolder The holder object to update with the success rate.
+	 * @return {@code true} if the value was set successfully, otherwise {@code false}.
+	 */
 	protected boolean handleSuccessRate(NamedNodeMap attributes, AdenLabHolder adenLabHolder)
 	{
 		final float successRateAttribute = parseFloat(attributes, "successRate", -1f);
@@ -430,6 +507,12 @@ public class AdenLaboratoryData implements IXmlReader
 		return true;
 	}
 	
+	/**
+	 * Populates the internal cache for normal stage skills.<br>
+	 * This method iterates through all boss data in {@code _skillsLookupTable}.<br>
+	 * It filters out special and transcendent stages to build a snapshot of standard skills.<br>
+	 * The results are stored in {@code _normalStageSkillsUntilSpecificPageSnapshot}.
+	 */
 	public void initializeNormalSkillsCache()
 	{
 		for (Entry<Byte, Map<Byte, Map<Byte, Map<Byte, List<AdenLabSkillHolder>>>>> bossEntry : _skillsLookupTable.entrySet())
@@ -473,18 +556,16 @@ public class AdenLaboratoryData implements IXmlReader
 	}
 	
 	/*
-	 * public void initializeSpecialSkillsCache() { for (Entry<Byte, Map<Byte, Map<Byte, Map<Byte, List<AdenLabSkillHolder>>>>> bossEntry : _skillsLookupTable.entrySet()) { byte bossId = bossEntry.getKey(); Map<Byte, Map<Byte, Map<Byte, List<AdenLabSkillHolder>>>> bossSkills = bossEntry.getValue();
-	 * Map<Byte, List<int[]>> pageCache = new HashMap<>(); List<int[]> accumulatedSkills = new ArrayList<>(); for (byte pageIndex : bossSkills.keySet().stream().sorted(AdenLabUtils::sortingComparator).toList()) { // skip caching if stage type isn't SPECIAL if
-	 * (!_specialStagesIndexList.containsKey(pageIndex)) { continue; } Map<Byte, Map<Byte, List<AdenLabSkillHolder>>> pageSkills = bossSkills.get(pageIndex); for (Entry<Byte, Map<Byte, List<AdenLabSkillHolder>>> optionEntry : pageSkills.entrySet()) { byte optionIndex = optionEntry.getKey(); // Track
-	 * the optionIndex Map<Byte, List<AdenLabSkillHolder>> stageMap = optionEntry.getValue(); for (List<AdenLabSkillHolder> holderList : stageMap.values()) { for (AdenLabSkillHolder skill : holderList) { accumulatedSkills.add(new int[]{skill.getId(), skill.getLvl()}); } } } // Store a **copy** of
-	 * accumulated skills to prevent mutation issues pageCache.put(pageIndex, new ArrayList<>(accumulatedSkills)); } _specialStageSkillsUntilSpecificPageSnapshot.put(bossId, pageCache); } }
+	 * public void initializeSpecialSkillsCache() { for (Entry<Byte, Map<Byte, Map<Byte, Map<Byte, List<AdenLabSkillHolder>>>>> bossEntry : _skillsLookupTable.entrySet()) { byte bossId = bossEntry.getKey(); Map<Byte, Map<Byte, Map<Byte, List<AdenLabSkillHolder>>>> bossSkills = bossEntry.getValue(); Map<Byte, List<int[]>> pageCache = new HashMap<>(); List<int[]> accumulatedSkills = new ArrayList<>(); for (byte pageIndex : bossSkills.keySet().stream().sorted(AdenLabUtils::sortingComparator).toList()) { // skip caching if stage type isn't SPECIAL if (!_specialStagesIndexList.containsKey(pageIndex)) { continue; } Map<Byte, Map<Byte, List<AdenLabSkillHolder>>> pageSkills = bossSkills.get(pageIndex); for (Entry<Byte, Map<Byte, List<AdenLabSkillHolder>>> optionEntry : pageSkills.entrySet()) { byte optionIndex = optionEntry.getKey(); // Track the optionIndex Map<Byte, List<AdenLabSkillHolder>> stageMap = optionEntry.getValue(); for (List<AdenLabSkillHolder> holderList : stageMap.values()) { for (AdenLabSkillHolder skill : holderList) { accumulatedSkills.add(new int[]{skill.getId(), skill.getLvl()}); } } } // Store a **copy** of accumulated skills to prevent mutation issues pageCache.put(pageIndex, new ArrayList<>(accumulatedSkills)); } _specialStageSkillsUntilSpecificPageSnapshot.put(bossId, pageCache); } }
 	 */
 	
 	/**
-	 * @param bossId
-	 * @param pageIndex
-	 * @return Index 0 = Skill ID <br>
-	 *         Index 1 = Skill Level
+	 * Retrieves the normal stage skills for a specific boss up to a given page index.<br>
+	 * This method finds the highest available page that is less than or equal to {@code pageIndex}.<br>
+	 * It returns an empty list if no valid page is found.
+	 * @param bossId The unique identifier of the boss.
+	 * @param pageIndex The maximum page index to search for skills.
+	 * @return A list of integer arrays containing the skill data, or an empty list if none exist.
 	 */
 	public List<int[]> getNormalStageSkillsUpToPage(byte bossId, byte pageIndex)
 	{
@@ -500,26 +581,61 @@ public class AdenLaboratoryData implements IXmlReader
 		return highestAvailablePage == -1 ? Collections.emptyList() : pageCache.get(highestAvailablePage);
 	}
 	
+	/**
+	 * Retrieves the indices of special stages for a specific boss.<br>
+	 * This method looks up the data associated with the provided {@code bossId}.<br>
+	 * It returns an empty list if no special stages are found.
+	 * @param bossId The unique identifier of the boss to check.
+	 * @return A {@code List} of {@code Byte} values representing the special stage indices.
+	 */
 	public List<Byte> getSpecialStageIndicesByBossId(byte bossId)
 	{
 		return new ArrayList<>(_specialStagesAndCombatPower.getOrDefault(bossId, Collections.emptyMap()).keySet());
 	}
 	
+	/**
+	 * Retrieves the combat power for a specific special stage.<br>
+	 * This method looks up the value based on the provided boss and page identifiers.
+	 * @param bossId The unique identifier for the boss.
+	 * @param pageIndex The index of the page within the data structure.
+	 * @return The combat power as an {@code int}.
+	 */
 	public int getSpecialStageCombatPower(byte bossId, byte pageIndex)
 	{
 		return _specialStagesAndCombatPower.get(bossId).get(pageIndex);
 	}
 	
+	/**
+	 * Retrieves the indices of transcendent stages for a specific boss.<br>
+	 * This method looks up the data based on the provided {@code bossId}.<br>
+	 * It returns an empty list if no data is found.
+	 * @param bossId The unique identifier of the boss.
+	 * @return A {@code List} of {@code Byte} values representing the stage indices.
+	 */
 	public List<Byte> getTranscendentStageIndicesByBossId(byte bossId)
 	{
 		return new ArrayList<>(_transcendentStagesAndCombatPower.getOrDefault(bossId, Collections.emptyMap()).keySet());
 	}
 	
+	/**
+	 * Retrieves the combat power for a specific transcendent stage.<br>
+	 * This method looks up the value based on the boss ID, page index, and transcendence level.<br>
+	 * It returns {@code 0} if no data is found for the given parameters.
+	 * @param bossId The unique identifier for the boss.
+	 * @param pageIndex The specific page index of the boss data.
+	 * @param currentTranscendLevel The current level of transcendence.
+	 * @return The combat power as an {@code int}.
+	 */
 	public int getTranscendentCombatPower(byte bossId, byte pageIndex, byte currentTranscendLevel)
 	{
 		return _transcendentStagesAndCombatPower.getOrDefault(bossId, Collections.emptyMap()).getOrDefault(pageIndex, Collections.emptyMap()).getOrDefault(currentTranscendLevel, 0);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code AdenLaboratoryData}.<br>
+	 * This method provides a global access point to the laboratory data.
+	 * @return The single instance of {@code AdenLaboratoryData}.
+	 */
 	public static AdenLaboratoryData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

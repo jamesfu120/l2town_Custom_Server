@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Scarecrow AI.
+ * This class defines the artificial intelligence behavior for the {@code Scarecrow} NPC.<br>
+ * It handles how the scarecrow interacts with players and other entities in the game world.
  * @author ivantotov
  */
 public class Scarecrow extends Script
@@ -29,11 +30,21 @@ public class Scarecrow extends Script
 	private static final int TRAINING_DUMMY = 19546;
 	private static final int SCARECROW = 27457;
 	
+	/**
+	 * Private constructor for the {@code Scarecrow} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Scarecrow()
 	{
 		addSpawnId(TRAINING_DUMMY, SCARECROW);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables the core AI for the entity.<br>
+	 * It sets the entity to an immobilized state.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -41,6 +52,11 @@ public class Scarecrow extends Script
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Scarecrow} class.<br>
+	 * It initializes a new instance of the {@code Scarecrow} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Scarecrow();

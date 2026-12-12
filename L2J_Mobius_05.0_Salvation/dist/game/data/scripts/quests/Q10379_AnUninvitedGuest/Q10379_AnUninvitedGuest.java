@@ -37,7 +37,7 @@ import quests.Q10377_TheInvadedExecutionGrounds.Q10377_TheInvadedExecutionGround
 /**
  * An Uninvited Guest (10379)
  * @URL https://l2wiki.com/An_Uninvited_Guest
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10379_AnUninvitedGuest extends Quest
 {
@@ -95,6 +95,11 @@ public class Q10379_AnUninvitedGuest extends Quest
 			}
 			case "warden_endrigo_q10379_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, ENDRIGO, NpcStringId.SCALDISECT_OF_HELLFIRE_BE_PREPARED_FOR_ITS_ATTACK));
 				htmltext = event;
@@ -102,6 +107,11 @@ public class Q10379_AnUninvitedGuest extends Quest
 			}
 			case "warden_endrigo_q10379_09.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				if (qs.isCond(3))
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, ENDRIGO, NpcStringId.YOU_OBTAINED_A_REALLY_IMPORTANT_RESULT_I_WILL_DEFINITELY_TELL_THE_RULERS_OF_DION));

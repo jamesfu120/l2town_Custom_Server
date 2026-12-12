@@ -8,8 +8,8 @@
 			<attack physical="30955" magical="12921" random="50" critical="4" accuracy="91" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="4524" magical="1888" />
 			<attribute>
-				<defence fire="150" water="200" wind="200" earth="200" holy="200" dark="200" />
-				<attack type="EARTH" value="280" />
+				<defence fire="500" water="500" wind="450" earth="500" holy="500" dark="500" />
+				<attack type="EARTH" value="400" />
 			</attribute>
 			<speed>
 				<walk ground="60" />

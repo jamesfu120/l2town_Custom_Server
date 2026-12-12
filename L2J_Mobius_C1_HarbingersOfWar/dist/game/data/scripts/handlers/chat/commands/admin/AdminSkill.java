@@ -48,6 +48,9 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles administrative commands related to skills.<br>
+ * This class allows administrators to manage and modify player skills via chat commands.<br>
+ * It provides functionality for viewing and manipulating skill data within the game.
  * @author Mobius
  */
 public class AdminSkill implements IAdminCommandHandler
@@ -77,6 +80,14 @@ public class AdminSkill implements IAdminCommandHandler
 	
 	private static Skill[] adminSkills;
 	
+	/**
+	 * Processes administrative commands sent by a {@code Player}.<br>
+	 * It handles various actions such as adding, removing, or casting skills.<br>
+	 * The method parses the {@code commandValue} and executes the corresponding logic.
+	 * @param commandValue The raw string input of the command.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String commandValue, Player activeChar)
 	{
@@ -211,6 +222,7 @@ public class AdminSkill implements IAdminCommandHandler
 			player.refreshOverloaded();
 			player.refreshExpertisePenalty();
 			player.broadcastUserInfo();
+			showMainPage(activeChar);
 		}
 		else if (command.startsWith("admin_setskill"))
 		{
@@ -227,10 +239,12 @@ public class AdminSkill implements IAdminCommandHandler
 	}
 	
 	/**
-	 * This function will give all the skills that the target can learn at his/her level
-	 * @param activeChar the player
-	 * @param includeByFs if {@code true} Forgotten Scroll skills will be delivered.
-	 * @param includeRequiredItems if {@code true} skills that have required items will be added
+	 * Grants all available skills to a targeted {@code Player}.<br>
+	 * This method checks for valid targets before processing.<br>
+	 * It notifies both the admin and the recipient of the changes.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param includeByFs Whether to include skills learned by followers.
+	 * @param includeRequiredItems Whether to bypass item requirements for skills.
 	 */
 	private void adminGiveAllSkills(Player activeChar, boolean includeByFs, boolean includeRequiredItems)
 	{
@@ -248,11 +262,15 @@ public class AdminSkill implements IAdminCommandHandler
 		player.refreshOverloaded();
 		player.refreshExpertisePenalty();
 		player.broadcastUserInfo();
+		showMainPage(activeChar);
 	}
 	
 	/**
-	 * @param activeChar the active Game Master.
-	 * @param pageValue
+	 * This method displays a list of skills for a target player.<br>
+	 * It allows an administrator to remove specific skills from that player.<br>
+	 * The list is divided into pages based on the provided page value.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @param pageValue The page number of the skill list to display.
 	 */
 	private void removeSkillsPage(Player activeChar, int pageValue)
 	{
@@ -297,7 +315,8 @@ public class AdminSkill implements IAdminCommandHandler
 		replyMSG.append("</tr></table></center><br><table width=270><tr><td width=80>Name:</td><td width=60>Level:</td><td width=40>Id:</td></tr>");
 		for (int i = skillsStart; i < skillsEnd; i++)
 		{
-			replyMSG.append("<tr><td width=80><a action=\"bypass -h admin_remove_skill " + skills[i].getId() + "\">" + skills[i].getName() + "</a></td><td width=60>" + skills[i].getLevel() + "</td><td width=40>" + skills[i].getId() + "</td></tr>");
+			final int skillId = skills[i].getId();
+			replyMSG.append("<tr><td width=80><a action=\"bypass -h admin_remove_skill " + skillId + "\">" + skills[i].getName() + "</a></td><td width=60>" + skills[i].getLevel() + "</td><td width=40>" + skillId + "</td></tr>");
 		}
 		
 		replyMSG.append("</table><br><center><table>Remove skill by ID :<tr><td>Id: </td><td><edit var=\"id_to_remove\" width=110></td></tr></table></center><center><button value=\"Remove skill\" action=\"bypass -h admin_remove_skill $id_to_remove\" width=110 height=15 back=\"sek.cbui94\" fore=\"sek.cbui92\"></center><br><center><button value=\"Back\" action=\"bypass -h admin_current_player\" width=40 height=15 back=\"sek.cbui94\" fore=\"sek.cbui92\"></center></body></html>");
@@ -305,6 +324,12 @@ public class AdminSkill implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Displays a menu to add skills based on character races.<br>
+	 * This method generates an HTML page with buttons for each available {@code Race}.<br>
+	 * It sends the formatted message to the specified {@code Player}.
+	 * @param player The {@code Player} who will receive the skill selection menu.
+	 */
 	private void adminAddSkills(Player player)
 	{
 		final List<Race> races = new ArrayList<>();
@@ -329,6 +354,13 @@ public class AdminSkill implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Displays a list of classes belonging to a specific race.<br>
+	 * This method generates an HTML page for the admin user.<br>
+	 * It includes buttons to add skills for each class in that race.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param race The {@code Race} used to filter the available classes.
+	 */
 	private void adminAddRaceSkills(Player player, Race race)
 	{
 		final List<PlayerClass> classes = new ArrayList<>();
@@ -383,6 +415,14 @@ public class AdminSkill implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Displays a list of skills for a specific {@code PlayerClass}.<br>
+	 * This method generates an HTML page showing all skills available to the class.<br>
+	 * It allows administrators to view and select skills from multiple pages.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param playerClass The {@code PlayerClass} whose skills should be displayed.
+	 * @param page The specific page number to display.
+	 */
 	private void adminAddClassSkills(Player player, PlayerClass playerClass, int page)
 	{
 		final Set<Skill> skills = new HashSet<>();
@@ -401,11 +441,12 @@ public class AdminSkill implements IAdminCommandHandler
 			sb.append("\" width=32 height=32></td><td width=190><a action=\"bypass admin_skill_add_list ");
 			sb.append(playerClass);
 			sb.append(' ');
-			sb.append(skill.getId());
+			final int skillId = skill.getId();
+			sb.append(skillId);
 			sb.append("\">");
 			sb.append(skill.getName());
 			sb.append(" (");
-			sb.append(skill.getId());
+			sb.append(skillId);
 			sb.append(")</a></td></tr></table><img src=\"L2UI.SquareGray\" width=295 height=1>");
 		}).build();
 		
@@ -425,6 +466,15 @@ public class AdminSkill implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Displays a list of available skill levels for a specific class and skill ID.<br>
+	 * This method generates an HTML page with clickable links to add the skills.<br>
+	 * It handles pagination for long lists of skills.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param playerClass The {@code PlayerClass} used to filter the skill tree.
+	 * @param skillId The unique identifier for the skill being viewed.
+	 * @param page The specific page number to display in the list.
+	 */
 	private void adminAddClassSkillList(Player player, PlayerClass playerClass, int skillId, int page)
 	{
 		final Map<Integer, Skill> skills = new TreeMap<>();
@@ -448,11 +498,12 @@ public class AdminSkill implements IAdminCommandHandler
 			sb.append("\" width=32 height=32></td><td width=190><a action=\"bypass admin_add_skill ");
 			sb.append(skill.getId());
 			sb.append(' ');
-			sb.append(skill.getLevel());
+			final int skillLevel = skill.getLevel();
+			sb.append(skillLevel);
 			sb.append("\">");
 			sb.append(skill.getName());
 			sb.append(" (");
-			sb.append(skill.getLevel());
+			sb.append(skillLevel);
 			sb.append(")</a></td></tr></table><img src=\"L2UI.SquareGray\" width=295 height=1>");
 		}).build();
 		
@@ -473,6 +524,12 @@ public class AdminSkill implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Displays the main skills page for a targeted player.<br>
+	 * This method sends an HTML message to the administrator.<br>
+	 * It replaces placeholders with the target's name, level, and class.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 */
 	private void showMainPage(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -491,6 +548,13 @@ public class AdminSkill implements IAdminCommandHandler
 		activeChar.sendPacket(adminReply);
 	}
 	
+	/**
+	 * Copies all skills from a target player to the administrator.<br>
+	 * Validates that the target is a valid {@code Player}.<br>
+	 * Removes existing skills from the administrator before adding new ones.<br>
+	 * Sends a confirmation message and updates the skill list for the administrator.
+	 * @param activeChar The administrator executing the command.
+	 */
 	private void adminGetSkills(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -526,6 +590,12 @@ public class AdminSkill implements IAdminCommandHandler
 		showMainPage(activeChar);
 	}
 	
+	/**
+	 * Resets the skills of a target player to match those of the administrator.<br>
+	 * This method swaps all skills between the {@code activeChar} and the target.<br>
+	 * It also ensures the administrator receives their original skill set back.
+	 * @param activeChar The administrator executing the command.
+	 */
 	private void adminResetSkills(Player activeChar)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -573,6 +643,13 @@ public class AdminSkill implements IAdminCommandHandler
 		showMainPage(activeChar);
 	}
 	
+	/**
+	 * Adds a specific skill to a targeted player.<br>
+	 * The admin must select a valid target first.<br>
+	 * The value should contain the skill ID and optional level or sublevel.
+	 * @param activeChar The administrator executing the command.
+	 * @param value The string containing the skill details.
+	 */
 	private void adminAddSkill(Player activeChar, String value)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -585,7 +662,8 @@ public class AdminSkill implements IAdminCommandHandler
 		
 		final Player player = target.asPlayer();
 		final StringTokenizer st = new StringTokenizer(value);
-		if ((st.countTokens() != 1) && (st.countTokens() != 2))
+		final int tokenCount = st.countTokens();
+		if ((tokenCount != 1) && (tokenCount != 2))
 		{
 			showMainPage(activeChar);
 		}
@@ -595,7 +673,7 @@ public class AdminSkill implements IAdminCommandHandler
 			try
 			{
 				final String id = st.nextToken();
-				final String level = st.countTokens() == 1 ? st.nextToken() : null;
+				final String level = tokenCount == 2 ? st.nextToken() : null;
 				final int idval = Integer.parseInt(id);
 				final int levelval = level == null ? 1 : Integer.parseInt(level);
 				skill = SkillData.getInstance().getSkill(idval, levelval);
@@ -627,6 +705,13 @@ public class AdminSkill implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Removes a specific skill from the target player.<br>
+	 * The method checks if the target is a valid {@code Player}.<br>
+	 * It then removes the skill identified by {@code idval} and notifies both players.
+	 * @param activeChar The admin character executing the command.
+	 * @param idval The unique identifier of the skill to remove.
+	 */
 	private void adminRemoveSkill(Player activeChar, int idval)
 	{
 		final WorldObject target = activeChar.getTarget();
@@ -656,6 +741,11 @@ public class AdminSkill implements IAdminCommandHandler
 		removeSkillsPage(activeChar, 0); // Back to previous page
 	}
 	
+	/**
+	 * Retrieves the list of available administrator commands.<br>
+	 * This method returns all registered command strings.
+	 * @return An array of {@code String} containing all admin commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

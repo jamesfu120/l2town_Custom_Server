@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Zenya AI.
+ * This class defines the artificial intelligence behavior for the {@code Zenya} NPC.<br>
+ * It handles the logic and actions performed by this entity within its specific area.
  * @author Stayway
  */
 public class Zenya extends Script
@@ -40,6 +41,10 @@ public class Zenya extends Script
 	// Misc
 	private static final int MIN_LEVEL = 80;
 	
+	/**
+	 * Private constructor for the {@code Zenya} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private Zenya()
 	{
 		addStartNpc(ZENYA);
@@ -47,6 +52,14 @@ public class Zenya extends Script
 		addTalkId(ZENYA);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Zenya} script.<br>
+	 * It processes dialogue files and teleport requests.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or null if no text is returned.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -71,12 +84,24 @@ public class Zenya extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue file for a {@code Player} talking to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Player} level is below the required minimum.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return player.getLevel() < MIN_LEVEL ? "32140-3.html" : "32140.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Zenya} class.<br>
+	 * It initializes a new instance of the {@code Zenya} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Zenya();

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/PrimeShop.xsd">
+	<!-- cat = 2 - Supplies, 3 - Cosmetic, 4 - Bundles, 5 - Others, 6 - XP Boost -->
+	<!-- paymentType = 0 - NCoin -->
+	<!-- panelType = 0 - None -->
+	<!-- recommended = 0 - None, 3 - Featured -->
+	<!-- startSale = unixTime -->
+	<!-- endSale = unixTime -->
+	<item id="1010001" cat="4" paymentType="0" price="200" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22568" count="1" /> <!-- Discovery Pack -->
+	</item>
+	<item id="1010002" cat="4" paymentType="0" price="270" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22569" count="1" /> <!-- Adventure Pack -->
+	</item>
+	<item id="1010003" cat="4" paymentType="0" price="405" panelType="0" recommended="3" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22570" count="1" /> <!-- Destiny Pack -->
+	</item>
+	<item id="1010007" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21337" count="1" /> <!-- Cow Agathion 7-Day Pack -->
+	</item>
+	<item id="1010008" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20687" count="1" /> <!-- Monkey King Agathion 7-Day Pack -->
+	</item>
+	<item id="1010009" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21168" count="1" /> <!-- Zaken's Spirit Swords 7-Day Pack -->
+	</item>
+	<item id="1010010" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20816" count="1" /> <!-- Flavorful Cheese Hat 7-Day Pack -->
+	</item>
+	<item id="1010011" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21435" count="1" /> <!-- Chicken Hat 7-Day Pack -->
+	</item>
+	<item id="1010012" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20705" count="1" /> <!-- Gatekeeper Hat 7-day Pack -->
+	</item>
+	<item id="1010013" cat="2" paymentType="0" price="134" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22446" count="1" /> <!-- Vitality Maintaining Potion - Pack of 5 -->
+	</item>
+	<item id="1010014" cat="2" paymentType="0" price="54" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21630" count="1" /> <!-- Vitality Maintaining Potion - Pack of 1 -->
+	</item>
+	<item id="1010015" cat="6" paymentType="0" price="54" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21602" count="1" /> <!-- Rune of XP 50% 5-Hour Pack -->
+	</item>
+	<item id="1010016" cat="6" paymentType="0" price="87" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21604" count="1" /> <!-- Rune of XP 50% 10-Hour Pack -->
+	</item>
+	<item id="1010017" cat="6" paymentType="0" price="1161" panelType="0" recommended="3" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21606" count="1" /> <!-- Rune of XP 50% 7-Day Pack -->
+	</item>
+	<item id="1010018" cat="6" paymentType="0" price="27" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21608" count="1" /> <!-- Rune of SP 50% 5-Hour Pack -->
+	</item>
+	<item id="1010019" cat="6" paymentType="0" price="44" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21610" count="1" /> <!-- Rune of SP 50% 10-Hour Pack -->
+	</item>
+	<item id="1010020" cat="6" paymentType="0" price="581" panelType="0" recommended="3" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21612" count="1" /> <!-- Rune of SP 50% 7-Day Pack -->
+	</item>
+	<item id="1010021" cat="2" paymentType="0" price="27" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20378" count="1" /> <!-- Scroll of Escape: Town of Gludio -->
+	</item>
+	<item id="1010022" cat="2" paymentType="0" price="27" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20387" count="1" /> <!-- Scroll of Escape: Town of Aden -->
+	</item>
+	<item id="1010023" cat="2" paymentType="0" price="27" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20381" count="1" /> <!-- Scroll of Escape: Giran Castle Town -->
+	</item>
+	<item id="1010024" cat="2" paymentType="0" price="10" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22105" count="1" /> <!-- Soulshot Pack (C-Grade) -->
+	</item>
+	<item id="1010025" cat="2" paymentType="0" price="34" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22106" count="1" /> <!-- Soulshot Pack (B-Grade) -->
+	</item>
+	<item id="1010026" cat="2" paymentType="0" price="54" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22107" count="1" /> <!-- Soulshot Pack (A-Grade) -->
+	</item>
+	<item id="1010027" cat="2" paymentType="0" price="61" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22095" count="1" /> <!-- Blessed Spiritshot Pack (C-Grade) -->
+	</item>
+	<item id="1010028" cat="2" paymentType="0" price="166" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22096" count="1" /> <!-- Blessed Spiritshot Pack (B-Grade) -->
+	</item>
+	<item id="1010029" cat="2" paymentType="0" price="196" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22097" count="1" /> <!-- Blessed Spiritshot Pack (A-Grade) -->
+	</item>
+	<item id="1010030" cat="2" paymentType="0" price="14" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20326" count="1" /> <!-- Beast Soulshot Pack -->
+	</item>
+	<item id="1010031" cat="2" paymentType="0" price="68" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20328" count="1" /> <!-- Blessed Beast Spiritshot Pack -->
+	</item>
+	<item id="1010032" cat="2" paymentType="0" price="68" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21237" count="1" /> <!-- Super Healthy Juice (HP) Pack -->
+	</item>
+	<item id="1010033" cat="2" paymentType="0" price="68" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21241" count="1" /> <!-- Super Healthy Juice (CP) Pack -->
+	</item>
+	<item id="1010034" cat="2" paymentType="0" price="8" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21200" count="1" /> <!-- Mysterious Scroll - Drum Melody -->
+	</item>
+	<item id="1010035" cat="2" paymentType="0" price="13" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22610" count="1" /> <!-- Luxury Cocktail -->
+	</item>
+	<item id="1010036" cat="5" paymentType="0" price="85" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22515" count="1" /> <!-- Superior Minion Coupon -->
+	</item>
+	<item id="1010037" cat="5" paymentType="0" price="154" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22514" count="1" /> <!-- Superior Minion Coupon 2-Unit -->
+	</item>
+	<item id="1010038" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21129" count="1" /> <!-- Warm Bear Hat 7-Day Pack -->
+	</item>
+	<item id="1010039" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="14265" count="1" /> <!-- Teddy Boy Agathion 7-Day Pack -->
+	</item>
+	<item id="1010040" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="14266" count="1" /> <!-- Teddy Girl Agathion 7-Day Pack -->
+	</item>
+	<item id="1010041" cat="6" paymentType="0" price="27" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22493" count="1" /> <!-- Nevit's Rune 100% 3-Hour Pack -->
+	</item>
+	<item id="1010042" cat="6" paymentType="0" price="44" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22494" count="1" /> <!-- Nevit's Rune 100% 5-Hour Pack -->
+	</item>
+	<item id="1010043" cat="6" paymentType="0" price="581" panelType="0" recommended="3" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22495" count="1" /> <!-- Nevit's Rune 100% 7-Day Pack -->
+	</item>
+	<item id="1010044" cat="2" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22499" count="1" /> <!-- My Teleport Spellbook Pack -->
+	</item>
+	<item id="1010045" cat="2" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22504" count="1" /> <!-- My Teleport Flag 10-Unit Pack -->
+	</item>
+	<item id="1010046" cat="2" paymentType="0" price="270" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22500" count="1" /> <!-- My Teleport Scroll 10-Unit Pack -->
+	</item>
+	<item id="1010047" cat="5" paymentType="0" price="8" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="6407" count="1" /> <!-- Large Firework -->
+	</item>
+	<item id="1010048" cat="2" paymentType="0" price="13" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="5234" count="1" /> <!-- Mystery Potion -->
+	</item>
+	<item id="1010049" cat="5" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21289" count="1" /> <!-- Extra Entrance Pass - Kamaloka (Hall of the Abyss) Pack -->
+	</item>
+	<item id="1010050" cat="5" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21291" count="1" /> <!-- Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss) Pack -->
+	</item>
+	<item id="1010051" cat="5" paymentType="0" price="270" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="16393" count="1" /> <!-- Christmas Cake Pack -->
+	</item>
+	<item id="1010052" cat="6" paymentType="0" price="33" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22614" count="1" /> <!-- Rune of XP 50% 1-Hour Pack -->
+	</item>
+	<item id="1010060" cat="5" paymentType="0" price="89" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20494" count="1" /> <!-- Mount - Steam Beetle 7-Day Pack -->
+	</item>
+	<item id="1010061" cat="5" paymentType="0" price="89" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20493" count="1" /> <!-- Mount - Darkmane Pacer 7-Day Pack -->
+	</item>
+	<item id="1010062" cat="5" paymentType="0" price="89" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21397" count="1" /> <!-- Mount - Gold Maned Lion 7-Day Pack -->
+	</item>
+	<item id="1010063" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20506" count="1" /> <!-- Pomona Agathion 7-Day Pack -->
+	</item>
+	<item id="1010064" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20699" count="1" /> <!-- Baby Panda Hat 7-Day Pack -->
+	</item>
+	<item id="1010065" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22373" count="1" /> <!-- Black Bear Hat 7-Day Pack -->
+	</item>
+	<item id="1010066" cat="5" paymentType="0" price="89" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22369" count="1" /> <!-- Mount - Black Bear 7-Day Pack -->
+	</item>
+	<item id="1010067" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="13518" count="1" /> <!-- Top Hat -->
+	</item>
+	<item id="1010068" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22171" count="1" /> <!-- Feathered Hat -->
+	</item>
+	<item id="1010069" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21983" count="1" /> <!-- Refined Wizard Hat -->
+	</item>
+	<item id="1010070" cat="5" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22543" count="1" /> <!-- Auction House Fee 30% Voucher 3-Unit Pack -->
+	</item>
+	<item id="1010071" cat="5" paymentType="0" price="2025" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22544" count="1" /> <!-- Auction House Fee 100% Voucher 3-Unit Pack -->
+	</item>
+	<item id="1010072" cat="5" paymentType="0" price="1161" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22545" count="1" /> <!-- Auction House 15 Days Extension Voucher 3-Unit Pack -->
+	</item>
+	<item id="1010073" cat="5" paymentType="0" price="2025" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22546" count="1" /> <!-- Auction House 30 Days Extension Voucher 3-Unit Pack -->
+	</item>
+	<item id="1010074" cat="5" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22312" count="1" /> <!-- Top-Grade Magic Pin Cloth Belt -->
+	</item>
+	<item id="1010075" cat="5" paymentType="0" price="675" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22313" count="1" /> <!-- Top-Grade Magic Pouch Cloth Belt -->
+	</item>
+	<item id="1010076" cat="5" paymentType="0" price="2025" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22511" count="1" /> <!-- Color Title 3-Unit Pack -->
+	</item>
+	<item id="1010084" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20462" count="1" /> <!-- Uniform Hat 7-Day Pack -->
+	</item>
+	<item id="1010085" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21201" count="1" /> <!-- Magic Glasses 30-Day Pack -->
+	</item>
+	<item id="1010086" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20964" count="1" /> <!-- Vesper Noble Mask 30-Day Pack -->
+	</item>
+	<item id="1010087" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21545" count="1" /> <!-- Refined Dapper Cap 30-Day Pack -->
+	</item>
+	<item id="1010088" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21533" count="1" /> <!-- Ribbon Hairband 30-Day Pack -->
+	</item>
+	<item id="1010089" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21521" count="1" /> <!-- Feline King Hat 30-Day Pack -->
+	</item>
+	<item id="1010090" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21509" count="1" /> <!-- Feline Queen Hat 30-Day Pack -->
+	</item>
+	<item id="1010091" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21457" count="1" /> <!-- Coronet -->
+	</item>
+	<item id="1010092" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21987" count="1" /> <!-- Pirate Hat -->
+	</item>
+	<item id="1010093" cat="3" paymentType="0" price="169" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20321" count="1" /> <!-- Goggle -->
+	</item>
+	<item id="1010094" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21351" count="1" /> <!-- Makeshift Bat Agathion 30-Day Pack -->
+	</item>
+	<item id="1010095" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="14228" count="1" /> <!-- Angry Devil Agathion 30-Day Pack -->
+	</item>
+	<item id="1010096" cat="3" paymentType="0" price="338" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20949" count="1" /> <!-- Phoenix Agathion 7-Day Pack -->
+	</item>
+	<item id="1010097" cat="5" paymentType="0" price="289" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21375" count="1" /> <!-- Mount - Darkmane Pacer 30-Day Pack -->
+	</item>
+	<item id="1010098" cat="5" paymentType="0" price="289" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="21387" count="1" /> <!-- Mount - Steam Beetle 30-Day Pack -->
+	</item>
+	<item id="1010099" cat="5" paymentType="0" price="697" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22370" count="1" /> <!-- Mount - Black Bear Pack -->
+	</item>
+	<item id="1010100" cat="5" paymentType="0" price="697" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20512" count="1" /> <!-- Mount - Gold Maned Lion Pack -->
+	</item>
+	<item id="1010104" cat="6" paymentType="0" price="87" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="34044" count="1" /> <!-- Nevit's Rune 200% 3-Hour Pack -->
+	</item>
+	<item id="1010105" cat="6" paymentType="0" price="244" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="34045" count="1" /> <!-- Nevit's Rune 200% 5-Hour Pack -->
+	</item>
+	<item id="1010106" cat="6" paymentType="0" price="791" panelType="0" recommended="3" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="34046" count="1" /> <!-- Nevit's Rune 200% 7-Day Pack -->
+	</item>
+	<item id="1010109" cat="4" paymentType="0" price="1025" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="22234" count="1" /> <!-- Sweet Chocolate Box -->
+		<item itemId="20914" count="2" /> <!-- Rose Spirit Coupon -->
+	</item>
+	<item id="1010110" cat="5" paymentType="0" price="1025" panelType="0" recommended="0" startSale="315558000" endSale="2127452400" dayOfWeek="127" startHour="0" startMinute="0" stopHour="23" stopMinute="59" stock="-1" maxStock="-1" salePercent="0" minLevel="0" maxLevel="0" minBirthday="0" maxBirthday="0" accountDailyLimit="0" accountBuyLimit="0">
+		<item itemId="20189" count="1" /> <!-- Miraculous Valentine Cake: Special Ingredient -->
+	</item>
+</list>

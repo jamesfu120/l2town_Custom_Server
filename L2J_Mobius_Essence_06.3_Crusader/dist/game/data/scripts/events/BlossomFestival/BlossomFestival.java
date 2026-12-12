@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
+ * Manages the logic and progression for the {@code BlossomFestival} event.<br>
+ * This class handles all script-related actions associated with this specific long-term event.
  * @author Mobius
  */
 public class BlossomFestival extends LongTimeEvent
@@ -38,6 +40,11 @@ public class BlossomFestival extends LongTimeEvent
 	// Misc
 	private static final String REWARD_VAR = "AUGUSTINA_REWARD_VAR";
 	
+	/**
+	 * Private constructor for the {@code BlossomFestival} class.<br>
+	 * It initializes the required IDs for NPCs and events.<br>
+	 * This method is not intended to be called from outside this class.
+	 */
 	private BlossomFestival()
 	{
 		addFirstTalkId(AUGUSTINA);
@@ -45,6 +52,15 @@ public class BlossomFestival extends LongTimeEvent
 		addSpawnId(AUGUSTINA);
 	}
 	
+	/**
+	 * Handles specific logic for the Blossom Festival event.<br>
+	 * It checks the {@code event} type to determine which dialogue or action to perform.<br>
+	 * This method manages reward distribution and cooldowns based on player level and variables.
+	 * @param event The unique identifier for the current event step.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A {@code String} representing the next dialogue ID or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -75,18 +91,31 @@ public class BlossomFestival extends LongTimeEvent
 						return "34163-05.html";
 					}
 				}
+				break;
 			}
 		}
 		
 		return null;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the specific HTML file path for the initial conversation.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34163-01.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code BlossomFestival} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BlossomFestival();

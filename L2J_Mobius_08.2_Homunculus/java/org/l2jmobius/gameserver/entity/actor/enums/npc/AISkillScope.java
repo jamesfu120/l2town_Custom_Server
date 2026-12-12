@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.enums.npc;
 
 /**
+ * Defines the range and targeting behavior for NPC skills.<br>
+ * This enum determines how an {@code AI} selects targets based on distance or visibility.
  * @author Zoey76
  */
 public enum AISkillScope

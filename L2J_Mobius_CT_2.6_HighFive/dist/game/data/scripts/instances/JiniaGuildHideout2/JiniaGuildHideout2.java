@@ -19,14 +19,15 @@ package instances.JiniaGuildHideout2;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 import quests.Q10285_MeetingSirra.Q10285_MeetingSirra;
 
 /**
- * Jinia Guild Hideout instance zone.
+ * This class defines the logic for the {@code JiniaGuildHideout2} instance zone.<br>
+ * It handles the scripts and mechanics specific to this area.
  * @author Adry_85
  */
 public class JiniaGuildHideout2 extends InstanceScript
@@ -35,41 +36,69 @@ public class JiniaGuildHideout2 extends InstanceScript
 	private static final int RAFFORTY = 32020;
 	
 	// Location
-	private static final Location START_LOC = new Location(-23530, -8963, -5413, 0, 0);
+	private static final Location START_LOC = new Location(-23530, -8963, -5413, 0);
 	
 	// Misc
 	private static final int TEMPLATE_ID = 141;
 	
-	private JiniaGuildHideout2()
+	/**
+	 * Initializes the {@code JiniaGuildHideout2} instance script.<br>
+	 * Sets up the required template ID and starting NPC.<br>
+	 * Registers the talk ID for interaction.
+	 */
+	public JiniaGuildHideout2()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(RAFFORTY);
 		addTalkId(RAFFORTY);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It teleports the player to the starting location.<br>
+	 * On first entry, it updates the quest state for {@code Q10285_MeetingSirra}.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the first time the player enters.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		player.teleToLocation(START_LOC, instance);
+		if (firstEnter)
+		{
+			final QuestState qs = player.getQuestState(Q10285_MeetingSirra.class.getSimpleName());
+			if (qs != null)
+			{
+				qs.setCond(2, true);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method triggers the instance entry for the player.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The result of the super class {@code onTalk} method.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = talker.getQuestState(Q10285_MeetingSirra.class.getSimpleName());
 		if ((qs != null) && qs.isMemoState(1))
 		{
-			enterInstance(talker, TEMPLATE_ID);
-			qs.setCond(2, true);
+			enterInstance(talker, npc, TEMPLATE_ID);
 		}
 		
 		return super.onTalk(npc, talker);
 	}
 	
-	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
-	{
-		if (firstEntrance)
-		{
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, START_LOC, world.getInstanceId(), false);
-	}
-	
+	/**
+	 * This is the main entry point for the {@code JiniaGuildHideout2} class.<br>
+	 * It initializes a new instance of the class to start the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new JiniaGuildHideout2();

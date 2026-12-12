@@ -23,11 +23,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SSQStatus;
 
 /**
- * Item Handler for Seven Signs Record
+ * This class handles the logic for the {@code SevenSignsRecord} item.<br>
+ * It manages all interactions and behaviors associated with this specific record.
  * @author Tempy
  */
 public class SevenSignsRecord implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * It checks if the user is a player before allowing the action.<br>
+	 * If successful, it sends a status packet to the user.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use is forced.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

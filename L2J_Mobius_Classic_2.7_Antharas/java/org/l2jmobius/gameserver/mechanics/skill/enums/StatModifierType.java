@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the types of modifiers that can be applied to character statistics.<br>
+ * This enumeration is used by {@code Skill} mechanics to determine how stats are adjusted.
  * @author Sdw
  */
 public enum StatModifierType

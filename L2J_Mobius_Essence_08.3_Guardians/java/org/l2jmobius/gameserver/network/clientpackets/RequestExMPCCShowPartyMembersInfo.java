@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.network.serverpackets.ExMPCCShowPartyMemberInfo;
 
 /**
- * Format:(ch) d
+ * This packet is sent by the client to request information about party members.<br>
+ * It handles the {@code ExMPCCShowPartyMembersInfo} protocol for displaying party details.
  * @author chris_00, JankisLT
  */
 public class RequestExMPCCShowPartyMembersInfo extends ClientPacket

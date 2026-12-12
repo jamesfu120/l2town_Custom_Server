@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.mechanics.html.styles.ButtonsStyle;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
+ * Handles administrative commands for managing and displaying game announcements.<br>
+ * This class allows administrators to create, edit, and view global messages using the {@code Announcement} system.
  * @author UnAfraid
  */
 public class AdminAnnouncements implements IAdminCommandHandler
@@ -49,6 +51,14 @@ public class AdminAnnouncements implements IAdminCommandHandler
 		"admin_announces",
 	};
 	
+	/**
+	 * Processes administrative chat commands for announcements.<br>
+	 * This method handles various announcement types and management tasks.<br>
+	 * It validates the command syntax and executes the corresponding action.
+	 * @param command The raw string input from the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -207,8 +217,8 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						}
 						
 						final int id = Integer.parseInt(annId);
-						final IAnnouncement announce = AnnouncementsTable.getInstance().getAnnounce(id);
-						if (announce == null)
+						final IAnnouncement announcement = AnnouncementsTable.getInstance().getAnnouncement(id);
+						if (announcement == null)
 						{
 							activeChar.sendSysMessage("Announcement does not exist!");
 							break;
@@ -217,16 +227,16 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						if (!st.hasMoreTokens())
 						{
 							String content = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/announces/announces-edit.htm");
-							final String announcementId = Integer.toString(announce.getId());
-							final String announcementType = announce.getType().name();
+							final String announcementId = Integer.toString(announcement.getId());
+							final String announcementType = announcement.getType().name();
 							String announcementInital = "0";
 							String announcementDelay = "0";
 							String announcementRepeat = "0";
-							final String announcementAuthor = announce.getAuthor();
-							final String announcementContent = announce.getContent();
-							if (announce instanceof AutoAnnouncement)
+							final String announcementAuthor = announcement.getAuthor();
+							final String announcementContent = announcement.getContent();
+							if (announcement instanceof AutoAnnouncement)
 							{
-								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
+								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announcement;
 								announcementInital = Long.toString(autoAnnounce.getInitial() / 1000);
 								announcementDelay = Long.toString(autoAnnounce.getDelay() / 1000);
 								announcementRepeat = Integer.toString(autoAnnounce.getRepeat());
@@ -245,7 +255,7 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						
 						final String annType = st.nextToken();
 						final AnnouncementType type = AnnouncementType.findByName(annType);
-						switch (announce.getType())
+						switch (announcement.getType())
 						{
 							case AUTO_CRITICAL:
 							case AUTO_NORMAL:
@@ -355,22 +365,22 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						
 						if (content.isEmpty())
 						{
-							content = announce.getContent();
+							content = announcement.getContent();
 						}
 						
 						// ************************************
-						announce.setType(type);
-						announce.setContent(content);
-						announce.setAuthor(activeChar.getName());
-						if (announce instanceof AutoAnnouncement)
+						announcement.setType(type);
+						announcement.setContent(content);
+						announcement.setAuthor(activeChar.getName());
+						if (announcement instanceof AutoAnnouncement)
 						{
-							final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
+							final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announcement;
 							autoAnnounce.setInitial(initDelay * 1000);
 							autoAnnounce.setDelay(delay * 1000);
 							autoAnnounce.setRepeat(repeat);
 						}
 						
-						announce.updateMe();
+						announcement.updateMe();
 						activeChar.sendSysMessage("Announcement has been successfully edited!");
 						return onCommand("admin_announces list", activeChar);
 					}
@@ -426,12 +436,12 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						}
 						
 						final int id = Integer.parseInt(token);
-						final IAnnouncement announce = AnnouncementsTable.getInstance().getAnnounce(id);
-						if (announce != null)
+						final IAnnouncement announcement = AnnouncementsTable.getInstance().getAnnouncement(id);
+						if (announcement != null)
 						{
-							if (announce instanceof AutoAnnouncement)
+							if (announcement instanceof AutoAnnouncement)
 							{
-								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
+								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announcement;
 								autoAnnounce.restartMe();
 								activeChar.sendSysMessage("Auto announcement has been successfully restarted");
 							}
@@ -462,20 +472,20 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						}
 						
 						final int id = Integer.parseInt(token);
-						final IAnnouncement announce = AnnouncementsTable.getInstance().getAnnounce(id);
-						if (announce != null)
+						final IAnnouncement announcement = AnnouncementsTable.getInstance().getAnnouncement(id);
+						if (announcement != null)
 						{
 							String content = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/announces/announces-show.htm");
-							final String announcementId = Integer.toString(announce.getId());
-							final String announcementType = announce.getType().name();
+							final String announcementId = Integer.toString(announcement.getId());
+							final String announcementType = announcement.getType().name();
 							String announcementInital = "0";
 							String announcementDelay = "0";
 							String announcementRepeat = "0";
-							final String announcementAuthor = announce.getAuthor();
-							final String announcementContent = announce.getContent();
-							if (announce instanceof AutoAnnouncement)
+							final String announcementAuthor = announcement.getAuthor();
+							final String announcementContent = announcement.getContent();
+							if (announcement instanceof AutoAnnouncement)
 							{
-								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
+								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announcement;
 								announcementInital = Long.toString(autoAnnounce.getInitial() / 1000);
 								announcementDelay = Long.toString(autoAnnounce.getDelay() / 1000);
 								announcementRepeat = Integer.toString(autoAnnounce.getRepeat());
@@ -551,6 +561,11 @@ public class AdminAnnouncements implements IAdminCommandHandler
 		return false;
 	}
 	
+	/**
+	 * Retrieves the list of available admin announcement commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

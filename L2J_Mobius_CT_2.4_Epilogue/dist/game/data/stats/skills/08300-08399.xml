@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="8300" levels="1" name="Dynasty Sigil">
+	<skill id="8300" toLevel="1" name="Dynasty Sigil">
 		<icon>icon.dynasty_sigil_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.05</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8301" levels="1" name="Vesper Heavy Armor Set for Adults">
+	<skill id="8301" toLevel="1" name="Vesper Heavy Armor Set for Adults">
 		<!-- Increases P. Atk./P. Def. by 5.57%, Maximum HP by 531, and resistance to sleep/hold attacks by 70%. Decreases damage received during PvP and enemy's speed. -->
 		<icon>icon.armor_t94_u_i00</icon>
 		<operateType>P</operateType>
@@ -26,21 +28,45 @@
 				<chance>10</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>70</HOLD>
 				<SLEEP>70</SLEEP>
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pDef">1.0557</mul> <!-- P. Def. +5.57% -->
-				<add stat="maxHp">531</add> <!-- Max HP +531 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount> <!-- P. Def. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>531</amount> <!-- Max HP +531 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8302" levels="1" name="Vesper Noble Heavy Armor Set for Adults">
+	<skill id="8302" toLevel="1" name="Vesper Noble Heavy Armor Set for Adults">
 		<!-- Increases P. Atk./P. Def. by 5.57%, Maximum HP by 540 and resistance to sleep/hold attacks by 70%. Decreases damage received during PvP and enemy's speed. A cloak can be worn. -->
 		<icon>icon.armor_t94_u_i01</icon>
 		<operateType>P</operateType>
@@ -55,39 +81,101 @@
 				<chance>10</chance>
 				<skillId>5693</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Speed Down -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>70</HOLD>
 				<SLEEP>70</SLEEP>
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pDef">1.0557</mul> <!-- P. Def. +5.57% -->
-				<add stat="maxHp">540</add> <!-- Max HP +540 -->
-				<add stat="accCombat">4</add> <!-- Increases Accuracy by 4 -->
-				<add stat="runSpd">5</add> <!-- Increases Speed by 5 -->
-				<mul stat="magicSuccRes">1.01</mul> <!-- Resistance to magic damage by 1% -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>5.57</amount> <!-- P. Def. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>540</amount> <!-- Max HP +540 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>4</amount> <!-- Increases Accuracy by 4 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>5</amount> <!-- Increases Speed by 5 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>1</amount> <!-- Resistance to magic damage by 1% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8303" levels="1" name="Vesper Light Armor Set for Adults">
+	<skill id="8303" toLevel="1" name="Vesper Light Armor Set for Adults">
 		<!-- Increases P. Atk. by 5.57%, Atk. Spd./MP Recovery by 5% and Max MP by 347. Decreases damage received during PvP and has a chance of canceling an enemy attacker's target. -->
 		<icon>icon.armor_t95_u_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pAtkSpd">1.05</mul> <!-- Atk. Spd. +5% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Rate by 5% -->
-				<add stat="maxMp">347</add> <!-- Max MP by 347 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount> <!-- Atk. Spd. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Rate by 5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>347</amount> <!-- Max MP by 347 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -97,27 +185,61 @@
 				<chance>25</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8304" levels="1" name="Vesper Noble Light Armor Set for Adults">
+	<skill id="8304" toLevel="1" name="Vesper Noble Light Armor Set for Adults">
 		<!-- Increases P. Atk. by 5.57%, Atk. Spd./MP Recovery by 5% and Max MP by 354. Decreases damage received during PvP and has a chance of canceling an enemy attacker's target. A cloak can be worn. -->
 		<icon>icon.armor_t95_u_i01</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.0557</mul> <!-- P. Atk. +5.57% -->
-				<mul stat="pAtkSpd">1.05</mul> <!-- Atk. Spd. +5% -->
-				<mul stat="regMp">1.05</mul> <!-- MP Recovery Rate by 5.57% -->
-				<add stat="maxMp">354</add> <!-- Max MP by 354 -->
-				<add stat="rEvas">3</add> <!-- Increases Evasion by 3 -->
-				<add stat="critDmgAdd">172</add> <!-- Increases Critical Damage by 172 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5.57</amount> <!-- P. Atk. +5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount> <!-- Atk. Spd. +5% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5</amount> <!-- MP Recovery Rate by 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>354</amount> <!-- Max MP by 354 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>rEvas</stat>
+				<amount>3</amount> <!-- Increases Evasion by 3 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmgAdd</stat>
+				<amount>172</amount> <!-- Increases Critical Damage by 172 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Playable</attackerType>
@@ -127,12 +249,12 @@
 				<chance>25</chance>
 				<skillId>5694</skillId>
 				<skillLevel>1</skillLevel> <!-- PvP Armor - Mirage -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8305" levels="1" name="Vesper Robe Set for Adults">
+	<skill id="8305" toLevel="1" name="Vesper Robe Set for Adults">
 		<!-- Increases M. Atk. by 8.47%, casting speed by 15%, MP Recovery by 5% and resistance to stun attacks by 50%. Decreases magic canceling damage by 30. Decreases damage received during PvP, as well as enemies' critical hit rate and critical damage. -->
 		<icon>icon.armor_t96_u_i00</icon>
 		<operateType>P</operateType>
@@ -151,17 +273,45 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.0847</mul> <!-- M. Atk. 8.47% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Speed 15% -->
-				<mul stat="regMp">1.0557</mul> <!-- MP Recovery Rate by 5.57% -->
-				<sub stat="cancel">30</sub> <!-- decreases the damage to be cancelled by magic by 30 -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.47</amount> <!-- M. Atk. 8.47% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Speed 15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5.57</amount> <!-- MP Recovery Rate by 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-30</amount> <!-- decreases the damage to be cancelled by magic by 30 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8306" levels="1" name="Vesper Noble Robe Set for Adults">
+	<skill id="8306" toLevel="1" name="Vesper Noble Robe Set for Adults">
 		<!-- Increases M. Atk. by 8.47%, casting speed by 15%, MP Recovery by 5% and resistance to stun attacks by 50%. Decreases magic canceling damage by 30. Decreases magic canceling damage by 30. Decreases damage received during PvP, as well as enemies' critical hit rate and critical damage. A cloak can be worn. -->
 		<icon>icon.armor_t96_u_i01</icon>
 		<operateType>P</operateType>
@@ -180,20 +330,56 @@
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>50</SHOCK>
-				<mul stat="mAtk">1.0847</mul> <!-- M. Atk. 8.47% -->
-				<mul stat="mAtkSpd">1.15</mul> <!-- Casting Speed 15% -->
-				<mul stat="regMp">1.0557</mul> <!-- MP Recovery Rate by 5.57% -->
-				<sub stat="cancel">30</sub> <!-- decreases the damage to be cancelled by magic by 30 -->
-				<add stat="runSpd">7</add> <!-- Increases Speed by 7 -->
-				<mul stat="magicalMpConsumeRate">0.97</mul> <!-- Decreases MP consumption for magic skills by 3% -->
-				<mul stat="pvpMagicalDef">1.05</mul>
-				<mul stat="pvpPhysSkillsDef">1.05</mul>
-				<mul stat="pvpPhysDef">1.05</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>8.47</amount> <!-- M. Atk. 8.47% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>15</amount> <!-- Casting Speed 15% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>5.57</amount> <!-- MP Recovery Rate by 5.57% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-30</amount> <!-- decreases the damage to be cancelled by magic by 30 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>7</amount> <!-- Increases Speed by 7 -->
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-3</amount> <!-- Decreases MP consumption for magic skills by 3% -->
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="EnableCloak" />
 		</effects>
 	</skill>
-	<skill id="8307" levels="1" name="Boing Hammer's Effect of Doubt">
+	<skill id="8307" toLevel="1" name="Boing Hammer's Effect of Doubt">
 		<!-- Enlarges the target's head during a general attack. -->
 		<icon>icon.weapon_bbyong_hammer_a_i00</icon>
 		<operateType>P</operateType>
@@ -208,12 +394,12 @@
 				<chance>33</chance>
 				<skillId>5994</skillId>
 				<skillLevel>1</skillLevel> <!-- Effect of Doubt -->
-				<targetType>ONE</targetType>
+				<targetType>TARGET</targetType>
 				<allowWeapons>ALL</allowWeapons>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8308" levels="1" name="Red Talisman - Guardian of the Territory">
+	<skill id="8308" toLevel="1" name="Red Talisman - Guardian of the Territory">
 		<!-- Immediately recovers 1200 CP and increases Max CP to 1200. -->
 		<icon>icon.etc_talisman_i00</icon>
 		<operateType>A2</operateType>
@@ -229,15 +415,17 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxCp">1200</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>1200</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpHeal">
 				<power>1200</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8309" levels="1" name="Red Talisman - Territory Convoy">
+	<skill id="8309" toLevel="1" name="Red Talisman - Territory Convoy">
 		<!-- Immediately recovers 800 CP and increases Max CP to 800. -->
 		<icon>icon.etc_talisman_i00</icon>
 		<operateType>A2</operateType>
@@ -253,56 +441,83 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxCp">800</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>800</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpHeal">
 				<power>800</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8310" levels="1" name="Arcana Sigil">
+	<skill id="8310" toLevel="1" name="Arcana Sigil">
 		<!-- Increases resistance to damage magic by 2% and decreases magic canceling damage by 13. -->
 		<icon>icon.arcana_sigil_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicSuccRes">1.02</mul>
-				<sub stat="cancel">13</sub>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>cancel</stat>
+				<amount>-13</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8311" levels="1" name="Dynasty Sigil">
+	<skill id="8311" toLevel="1" name="Dynasty Sigil">
 		<!-- Increases resistance to damage magic by 2% and resistance to Dark attribute by 2. -->
 		<icon>icon.dynasty_sigil_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicSuccRes">1.02</mul>
-				<add stat="darkRes">2</add>
+			<effect name="StatModify">
+				<stat>magicSuccRes</stat>
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8312" levels="2" name="Special Ability Cheap Shot">
+	<skill id="8312" toLevel="2" name="Special Ability Cheap Shot">
 		<!-- MP consumption is decreased. -->
-		<table name="#magicLevel">80 84</table>
-		<table name="#MpConsumeRate">0.96 0.92</table>
 		<icon>icon.skill0198</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
-		<magicLevel>#magicLevel</magicLevel>
+		<magicLevel>
+			<value level="1">80</value>
+			<value level="2">84</value>
+		</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="magicalMpConsumeRate">#MpConsumeRate</mul>
-				<mul stat="physicalMpConsumeRate">#MpConsumeRate</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>
+					<value level="1">-4</value>
+					<value level="2">-8</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>
+					<value level="1">-4</value>
+					<value level="2">-8</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8314" levels="1" name="Release Seal on Agathion - Saerom">
+	<skill id="8314" toLevel="1" name="Release Seal on Agathion - Saerom">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -316,168 +531,294 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8315" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8315" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>10</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="1;19" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>1</minLevel>
+				<maxLevel>19</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="pAtk">10</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8316" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8316" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>20</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="20;39" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>20</minLevel>
+				<maxLevel>39</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">1.9</mul>
-				<add stat="pAtk">150</add>
-				<mul stat="mAtk">3</mul>
-				<add stat="mAtk">100</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>90</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>150</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>200</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>100</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8317" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8317" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>30</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="40;51" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>40</minLevel>
+				<maxLevel>51</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">3</mul>
-				<add stat="pAtk">300</add>
-				<mul stat="mAtk">5</mul>
-				<add stat="mAtk">200</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>200</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>400</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>200</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8318" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8318" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>40</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="52;60" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>52</minLevel>
+				<maxLevel>60</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">4</mul>
-				<add stat="pAtk">400</add>
-				<mul stat="mAtk">7</mul>
-				<add stat="mAtk">300</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>300</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>400</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>600</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>300</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8319" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8319" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>50</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="61;74" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>61</minLevel>
+				<maxLevel>74</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">5</mul>
-				<add stat="pAtk">450</add>
-				<mul stat="mAtk">9</mul>
-				<add stat="mAtk">450</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>400</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>450</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>800</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>450</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8320" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8320" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>60</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="75;79" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>75</minLevel>
+				<maxLevel>79</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">6</mul>
-				<add stat="pAtk">500</add>
-				<mul stat="mAtk">11</mul>
-				<add stat="mAtk">500</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>500</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>500</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1000</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>500</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8321" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8321" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>70</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="80;81" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>80</minLevel>
+				<maxLevel>81</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">6</mul>
-				<add stat="pAtk">650</add>
-				<mul stat="mAtk">13</mul>
-				<add stat="mAtk">1000</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>500</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>650</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1200</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1000</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8322" levels="1" name="Santa Claus' Blessed Weapon">
+	<skill id="8322" toLevel="1" name="Santa Claus' Blessed Weapon">
 		<!-- Santa Claus' Blessed Weapon -->
 		<icon>icon.etc_x_mas_tree_i00</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player levelRange="82;85" />
-		</conditions>
+		<passiveConditions>
+			<condition name="CheckLevel">
+				<minLevel>82</minLevel>
+				<maxLevel>85</maxLevel>
+			</condition>
+		</passiveConditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtk">6</mul>
-				<add stat="pAtk">750</add>
-				<mul stat="mAtk">13</mul>
-				<add stat="mAtk">1000</add>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>500</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>750</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1200</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>1000</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8323" levels="1" name="Notifier">
+	<skill id="8323" toLevel="1" name="Notifier">
 		<!-- Notifies about the Agathion's New Year's gift resupply time. -->
 		<icon>icon.skill5239</icon>
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
-	<skill id="8324" levels="1" name="Warrior's Shirt">
+	<skill id="8324" toLevel="1" name="Warrior's Shirt">
 		<!-- Maximum CP is increased. -->
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>75</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxCp">672</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>672</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8325" levels="1" name="Wild Rose Pig Candy">
+	<skill id="8325" toLevel="1" name="Wild Rose Pig Candy">
 		<!-- Head is enlarged. -->
 		<icon>icon.etc_pig_candy_i00</icon>
 		<operateType>A2</operateType>
@@ -492,14 +833,14 @@
 		<reuseDelay>20000</reuseDelay>
 		<trait>ETC</trait>
 	</skill>
-	<skill id="8326" levels="1" name="Wild Rose Pig Candy">
+	<skill id="8326" toLevel="1" name="Wild Rose Pig Candy">
 		<!-- Moving speed increases by 20. -->
 		<icon>icon.etc_pig_candy_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8327" levels="1" name="Release Seal on Agathion - Juju">
+	<skill id="8327" toLevel="1" name="Release Seal on Agathion - Juju">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -513,7 +854,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8328" levels="1" name="Release Seal on Agathion - Oink oink">
+	<skill id="8328" toLevel="1" name="Release Seal on Agathion - Oink oink">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -527,7 +868,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8329" levels="1" name="Summon Friend">
+	<skill id="8329" toLevel="1" name="Summon Friend">
 		<!-- Summons your friend. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -536,13 +877,23 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<not>
-				<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-			</not>
+		<conditions>
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 	</skill>
-	<skill id="8330" levels="1" name="Release Seal on Agathion - Dawn">
+	<skill id="8330" toLevel="1" name="Release Seal on Agathion - Dawn">
 		<!-- Removes the seal on the Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -556,11 +907,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8331" levels="1" name="Blue Talisman - Buff Cancel">
+	<skill id="8331" toLevel="1" name="Blue Talisman - Buff Cancel">
 		<!-- Cancels the buffs of nearby enemies by using the power of the talisman. -->
 		<icon>icon.etc_talisman_i01</icon>
 		<operateType>A1</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-5</affectLimit>
 		<affectRange>150</affectRange>
 		<effectPoint>-532</effectPoint>
@@ -572,17 +925,17 @@
 		<reuseDelay>360000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
-				<slot>buff</slot>
+				<slot>BUFF</slot>
 				<rate>25</rate>
 				<max>5</max>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8332" levels="1" name="Blue Talisman - Buff Steal">
+	<skill id="8332" toLevel="1" name="Blue Talisman - Buff Steal">
 		<!-- Steals the enemy's abnormal status using the talisman's power. -->
 		<icon>icon.etc_talisman_i01</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectPoint>-532</effectPoint>
 		<effectRange>1100</effectRange>
@@ -598,7 +951,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8333" levels="1" name="Red Talisman - Territory Guard">
+	<skill id="8333" toLevel="1" name="Red Talisman - Territory Guard">
 		<!-- Increases maximum CP 1500 and recovers CP by the increased amount using the power of the talisman. -->
 		<icon>icon.etc_talisman_i00</icon>
 		<operateType>A2</operateType>
@@ -614,15 +967,17 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="maxCp">1500</add>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>1500</amount>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpHeal">
 				<power>1500</power>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8334" levels="1" name="Blue Talisman - Lord's Divine Protection">
+	<skill id="8334" toLevel="1" name="Blue Talisman - Lord's Divine Protection">
 		<!-- Damage received during PVP is decreased 75% using the power of the talisman. -->
 		<icon>icon.etc_talisman_i01</icon>
 		<operateType>A2</operateType>
@@ -638,13 +993,19 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpMagicalDef">1.75</mul>
-				<mul stat="pvpPhysDef">1.75</mul>
+			<effect name="StatModify">
+				<stat>pvpMagicalDef</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pvpPhysDef</stat>
+				<amount>75</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8335" levels="1" name="White Talisman - Attribute Resistance">
+	<skill id="8335" toLevel="1" name="White Talisman - Attribute Resistance">
 		<!-- For 10 seconds, increases resistance to all attributes by 15 using the power of the talisman. -->
 		<icon>icon.etc_talisman_i06</icon>
 		<operateType>A2</operateType>
@@ -660,17 +1021,39 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>360000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">15</add>
-				<add stat="waterRes">15</add>
-				<add stat="windRes">15</add>
-				<add stat="fireRes">15</add>
-				<add stat="holyRes">15</add>
-				<add stat="darkRes">15</add>
+			<effect name="StatModify">
+				<stat>earthRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>waterRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>windRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>fireRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>holyRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8336" levels="1" name="Guardian's Strider Mount">
+	<skill id="8336" toLevel="1" name="Guardian's Strider Mount">
 		<!-- Mounts a Guardian's Strider. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -682,359 +1065,570 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 	</skill>
-	<skill id="8337" levels="1" name="Weight Up">
+	<skill id="8337" toLevel="1" name="Weight Up">
 		<!-- Increases the weight limit by 5000. -->
 		<icon>icon.skill3238</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="weightLimit">5000</add>
+			<effect name="StatModify">
+				<stat>weightLimit</stat>
+				<amount>5000</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8338" levels="4" name="Low-grade Magic Rune Clip Iron Belt">
+	<skill id="8338" toLevel="4" name="Low-grade Magic Rune Clip Iron Belt">
 		<!-- Increases HP regeneration when the belt is equipped. -->
-		<table name="#hp">0.4 1 1.4 2</table>
-		<table name="#hpsit">0.3 0.75 1.05 1.5</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regHp">#hp</add>
-				<add stat="regHp">
-					<value>#hpsit</value>
-					<player resting="true" />
-				</add>
+			<effect name="StatByMoveType" fromLevel="1" toLevel="4">
+				<stat>REGENERATE_HP_RATE</stat>
+				<type>SITTING</type>
+				<value>
+					<value level="1">0.3</value>
+					<value level="2">0.75</value>
+					<value level="3">1.05</value>
+					<value level="4">1.5</value>
+				</value>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>regHp</stat>
+				<amount>
+					<value level="1">0.4</value>
+					<value level="2">1</value>
+					<value level="3">1.4</value>
+					<value level="4">2</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8339" levels="4" name="Low-grade Magic Rune Clip Mithril Belt">
+	<skill id="8339" toLevel="4" name="Low-grade Magic Rune Clip Mithril Belt">
 		<!-- Increases HP regeneration when the belt is equipped. -->
-		<table name="#hp">0.78 1.95 2.73 3.9</table>
-		<table name="#hpsit">0.6 1.5 2.1 3</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regHp">#hp</add>
-				<add stat="regHp">
-					<value>#hpsit</value>
-					<player resting="true" />
-				</add>
+			<effect name="StatByMoveType" fromLevel="1" toLevel="4">
+				<stat>REGENERATE_HP_RATE</stat>
+				<type>SITTING</type>
+				<value>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</value>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>regHp</stat>
+				<amount>
+					<value level="1">0.78</value>
+					<value level="2">1.95</value>
+					<value level="3">2.73</value>
+					<value level="4">3.9</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8340" levels="4" name="Low-grade Magic Rune Clip Iron Belt">
+	<skill id="8340" toLevel="4" name="Low-grade Magic Rune Clip Iron Belt">
 		<!-- Increases MP regeneration when the belt is equipped. -->
-		<table name="#mp">0.14 0.35 0.49 0.7</table>
-		<table name="#mpsit">0.16 0.4 0.56 0.8</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">#mp</add>
-				<add stat="regMp">
-					<value>#mpsit</value>
-					<player resting="true" />
-				</add>
+			<effect name="StatByMoveType" fromLevel="1" toLevel="4">
+				<stat>REGENERATE_MP_RATE</stat>
+				<type>SITTING</type>
+				<value>
+					<value level="1">0.16</value>
+					<value level="2">0.4</value>
+					<value level="3">0.56</value>
+					<value level="4">0.8</value>
+				</value>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">0.14</value>
+					<value level="2">0.35</value>
+					<value level="3">0.49</value>
+					<value level="4">0.7</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8341" levels="4" name="Low-grade Magic Rune Clip Mithril Belt">
+	<skill id="8341" toLevel="4" name="Low-grade Magic Rune Clip Mithril Belt">
 		<!-- Increases MP regeneration when the belt is equipped. -->
-		<table name="#amount">0.3 0.75 1.05 1.5</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="regMp">#amount</add>
-				<add stat="regMp">
-					<value>#amount</value>
-					<player resting="true" />
-				</add>
+			<effect name="StatByMoveType" fromLevel="1" toLevel="4">
+				<stat>REGENERATE_MP_RATE</stat>
+				<type>SITTING</type>
+				<value>
+					<value level="1">0.3</value>
+					<value level="2">0.75</value>
+					<value level="3">1.05</value>
+					<value level="4">1.5</value>
+				</value>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>regMp</stat>
+				<amount>
+					<value level="1">0.3</value>
+					<value level="2">0.75</value>
+					<value level="3">1.05</value>
+					<value level="4">1.5</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8342" levels="4" name="Low-grade Magic Ornament Iron Belt">
+	<skill id="8342" toLevel="4" name="Low-grade Magic Ornament Iron Belt">
 		<!-- Ordinary damage is increase during PVP when the belt is equipped. -->
-		<table name="#pvp">1.006 1.015 1.021 1.03</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpPhysDmg">#pvp</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysDmg</stat>
+				<amount>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8343" levels="4" name="Low-grade Magic Ornament Iron Belt">
+	<skill id="8343" toLevel="4" name="Low-grade Magic Ornament Iron Belt">
 		<!-- Skill/magic damage is increased during PVP when the belt is equipped. -->
-		<table name="#pvp">1.006 1.015 1.021 1.03</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpPhysSkillsDmg">#pvp</mul>
-				<mul stat="pvpMagicalDmg">#pvp</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpMagicalDmg</stat>
+				<amount>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8344" levels="4" name="Low-grade Magic Ornament Iron Belt">
+	<skill id="8344" toLevel="4" name="Low-grade Magic Ornament Iron Belt">
 		<!-- Received damage is decreased during PVP when the belt is equipped. -->
-		<table name="#pvp">1.006 1.015 1.021 1.03</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpPhysDef">#pvp</mul>
-				<mul stat="pvpMagicalDef">#pvp</mul>
-				<mul stat="pvpPhysSkillsDef">#pvp</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysDef</stat>
+				<amount>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpMagicalDef</stat>
+				<amount>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>
+					<value level="1">0.6</value>
+					<value level="2">1.5</value>
+					<value level="3">2.1</value>
+					<value level="4">3</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8345" levels="4" name="Low-grade Magic Ornament Mithril Belt">
+	<skill id="8345" toLevel="4" name="Low-grade Magic Ornament Mithril Belt">
 		<!-- Ordinary damage is increase during PVP when the belt is equipped. -->
-		<table name="#pvp">1.01 1.025 1.035 1.05</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpPhysDmg">#pvp</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysDmg</stat>
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2.5</value>
+					<value level="3">3.5</value>
+					<value level="4">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8346" levels="4" name="Low-grade Magic Ornament Mithril Belt">
+	<skill id="8346" toLevel="4" name="Low-grade Magic Ornament Mithril Belt">
 		<!-- Skill/magic damage is increased during PVP when the belt is equipped. -->
-		<table name="#pvp">1.01 1.025 1.035 1.05</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpPhysSkillsDmg">#pvp</mul>
-				<mul stat="pvpMagicalDmg">#pvp</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysSkillsDmg</stat>
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2.5</value>
+					<value level="3">3.5</value>
+					<value level="4">5</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpMagicalDmg</stat>
+				<amount>
+					<value level="1">1</value>
+					<value level="2">2.5</value>
+					<value level="3">3.5</value>
+					<value level="4">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8347" levels="4" name="Low-grade Magic Ornament Mithril Belt">
+	<skill id="8347" toLevel="4" name="Low-grade Magic Ornament Mithril Belt">
 		<!-- Received damage is decreased during PVP when the belt is equipped. -->
-		<table name="#pvp">1.012 1.03 1.042 1.06</table>
 		<icon>icon.skill0332</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pvpPhysDef">#pvp</mul>
-				<mul stat="pvpMagicalDef">#pvp</mul>
-				<mul stat="pvpPhysSkillsDef">#pvp</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysDef</stat>
+				<amount>
+					<value level="1">1.2</value>
+					<value level="2">3</value>
+					<value level="3">4.2</value>
+					<value level="4">6</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpMagicalDef</stat>
+				<amount>
+					<value level="1">1.2</value>
+					<value level="2">3</value>
+					<value level="3">4.2</value>
+					<value level="4">6</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pvpPhysSkillsDef</stat>
+				<amount>
+					<value level="1">1.2</value>
+					<value level="2">3</value>
+					<value level="3">4.2</value>
+					<value level="4">6</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8348" levels="2" name="Royal Guard Earring - Gludio">
+	<skill id="8348" toLevel="2" name="Royal Guard Earring - Gludio">
 		<!-- Level 1: Increases resistance to bleed attacks by 15%. Increases bonus for shock attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to bleed attacks by 15%. Increases bonus for sleep attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<SHOCK>15</SHOCK>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<BLEED>15</BLEED>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8349" levels="2" name="Royal Guard Earring - Dion">
+	<skill id="8349" toLevel="2" name="Royal Guard Earring - Dion">
 		<!-- Level 1: Increases resistance to poison attacks by 15%. Increases bonus for hold attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5 and resistance to posion attacks by 15. Increases bonus for hold attacks by 15. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<HOLD>15</HOLD>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<POISON>15</POISON>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8350" levels="2" name="Royal Guard Earring - Giran">
+	<skill id="8350" toLevel="2" name="Royal Guard Earring - Giran">
 		<!-- Level 1: Increases resistance to paralysis attacks by 15%. Increases bonus for hold bleed attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to paralysis attacks by 15%. Increases bonus for bleed attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<BLEED>15</BLEED>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<PARALYZE>15</PARALYZE>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8351" levels="2" name="Royal Guard Earring - Oren">
+	<skill id="8351" toLevel="2" name="Royal Guard Earring - Oren">
 		<!-- Level 1: Increases resistance to hold attacks by 15%. Increases bonus for bleed attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to hold attacks by 15%. Increases bonus for paralysis attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<PARALYZE>15</PARALYZE>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>15</HOLD>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8352" levels="2" name="Royal Guard Earring - Aden">
+	<skill id="8352" toLevel="2" name="Royal Guard Earring - Aden">
 		<!-- Level 1: Increases resistance to shock attacks by 15%. Increases bonus for abnormal mind attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to shock attacks by 15%. Increases bonus for abnormal mind attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<DERANGEMENT>15</DERANGEMENT>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>15</SHOCK>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8353" levels="2" name="Royal Guard Earring - Innadril">
+	<skill id="8353" toLevel="2" name="Royal Guard Earring - Innadril">
 		<!-- Level 1: Increases resistance to shock attacks by 15%. Increases bonus for sleep attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to shock attacks by 15%. Increases bonus for sleep attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<SLEEP>15</SLEEP>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SHOCK>15</SHOCK>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8354" levels="2" name="Royal Guard Earring - Goddard">
+	<skill id="8354" toLevel="2" name="Royal Guard Earring - Goddard">
 		<!-- Level 1: Increases resistance to sleep attacks by 15%. Increases bonus for shock attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to sleep attacks by 15%. Increases bonus for sleep attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<SHOCK>15</SHOCK>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<SLEEP>15</SLEEP>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8355" levels="2" name="Royal Guard Earring - Rune">
+	<skill id="8355" toLevel="2" name="Royal Guard Earring - Rune">
 		<!-- Level 1: Increases resistance to hold attacks by 15%. Increases bonus for poison attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to hold attacks by 15%. Increases bonus for poison attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<POISON>15</POISON>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<HOLD>15</HOLD>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8356" levels="2" name="Royal Guard Earring - Schuttgart">
+	<skill id="8356" toLevel="2" name="Royal Guard Earring - Schuttgart">
 		<!-- Level 1: Increases resistance to abnormal mind attacks by 15%. Increases bonus for hold attacks by 15%. -->
 		<!-- Level 2: Increases maximum CP by 5% and resistance to abnormal mind attacks by 15%. Increases bonus for hold attacks by 15%. -->
-		<table name="#icons">icon.accessary_inferno_earing_i00 icon.accessory_earring_of_domi_protection_i00</table>
-		<table name="#maxCp">1 1.05</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_earing_i00</value>
+			<value level="2">icon.accessory_earring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
 			<effect name="AttackTrait">
 				<HOLD>15</HOLD>
-				<mul stat="maxCp">#maxCp</mul>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>maxCp</stat>
+				<amount>
+					<value level="1">0</value>
+					<value level="2">5</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="DefenceTrait">
 				<DERANGEMENT>15</DERANGEMENT>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8357" levels="1" name="Einhasad's Strike">
+	<skill id="8357" toLevel="1" name="Einhasad's Strike">
 		<!-- Einhasad's sword bestowed by Emperor Shunaiman of Elmore-Aden. WIth the pride of being chosen, he can fiercely attack the enemies on the front line. -->
 		<icon>icon.weapon_the_sword_of_hero_i00</icon>
 		<operateType>A1</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>FAN</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectLimit>5-15</affectLimit>
 		<affectRange>300</affectRange>
 		<castRange>200</castRange>
 		<coolTime>700</coolTime>
 		<effectPoint>-10000</effectPoint>
 		<effectRange>400</effectRange>
-		<fanRange>0,0,300,900</fanRange>
+		<fanRange>0;0;300;90</fanRange>
 		<hitTime>1300</hitTime>
 		<magicLevel>85</magicLevel>
 		<reuseDelay>4000</reuseDelay>
@@ -1044,7 +1638,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8358" levels="1" name="Remove the seal of an Agathion - Towbat">
+	<skill id="8358" toLevel="1" name="Remove the seal of an Agathion - Towbat">
 		<!-- Removes seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1058,7 +1652,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8359" levels="1" name="Notifier">
+	<skill id="8359" toLevel="1" name="Notifier">
 		<!-- It is time to return the Proof of Time and Space that the Agathion gave you. -->
 		<icon>icon.skill5239</icon>
 		<operateType>A1</operateType>
@@ -1067,7 +1661,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>15000</reuseDelay>
 	</skill>
-	<skill id="8360" levels="1" name="Energy Maintenance Effect">
+	<skill id="8360" toLevel="1" name="Energy Maintenance Effect">
 		<!-- Energy is maintained for 30 minutes when acquiring Exp. -->
 		<icon>icon.event_energy_belt_i00</icon>
 		<operateType>A2</operateType>
@@ -1081,12 +1675,14 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="vitalityConsumeRate">0</mul>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8361" levels="1" name="Sixth Anniversary Party Earring">
+	<skill id="8361" toLevel="1" name="Sixth Anniversary Party Earring">
 		<!-- Increases resistance to shock/mind attack by 20% and shock/mind attack bonus by 20%. Recovers 4% of the damage to the enemy as your HP. Excludes damage caused by skills and long-range attack. -->
 		<icon>icon.event_six_party_earing_i00</icon>
 		<operateType>P</operateType>
@@ -1103,35 +1699,35 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8365" levels="1" name="Dynasty Tunic">
+	<skill id="8365" toLevel="1" name="Dynasty Tunic">
 		<!-- Increases Magic Speed/Max. MP/Resistance to Darkness Attribute, and decreases MP Consumption/magic cancel rate against damage. -->
 		<icon>icon.armor_t93_ue_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8366" levels="1" name="Dynasty Jewel Leather Armor">
+	<skill id="8366" toLevel="1" name="Dynasty Jewel Leather Armor">
 		<!-- Increases P. Atk./Max. HP/Critical Rate/Resistance to Darkness Attribute/Critical Damage. -->
 		<icon>icon.armor_t91_uw_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8367" levels="1" name="Dynasty Jewel Leather Mail">
+	<skill id="8367" toLevel="1" name="Dynasty Jewel Leather Mail">
 		<!-- Increases P. Atk./Max. HP/Resistance to Darkness Attribute, and decreases MP consumption. -->
 		<icon>icon.armor_t91_uf_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8368" levels="1" name="Dynasty Jewel Leather Mail">
+	<skill id="8368" toLevel="1" name="Dynasty Jewel Leather Mail">
 		<!-- Increases Magic Speed/Max. MP/Resistance to Darkness Attribute, and decreases MP Consumption/magic cancel rate against damage. -->
 		<icon>icon.armor_t93_ue_i00</icon>
 		<operateType>P</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="8369" levels="1" name="Halloween Pumpkin Card">
+	<skill id="8369" toLevel="1" name="Halloween Pumpkin Card">
 		<!-- Showed the Halloween Pumpkin Card. -->
 		<icon>icon.ev_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
@@ -1141,7 +1737,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="8370" levels="1" name="Rotten Pumpkin Card">
+	<skill id="8370" toLevel="1" name="Rotten Pumpkin Card">
 		<!-- Showed the Rotten Pumpkin Card. -->
 		<icon>icon.ev_rotten_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
@@ -1151,7 +1747,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 	</skill>
-	<skill id="8371" levels="1" name="Transform Halloween Pumpkin">
+	<skill id="8371" toLevel="1" name="Transform Halloween Pumpkin">
 		<!-- Transforms into a pumpkin ghost. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1164,10 +1760,10 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3000</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 	</skill>
-	<skill id="8372" levels="1" name="Super Strong Giant's Mask">
+	<skill id="8372" toLevel="1" name="Super Strong Giant's Mask">
 		<!-- Mask's effect. For 60 minutes, increases Max HP and Max MP by 10%, P. Atk. by 5%, and earth tolerance by 5. -->
 		<icon>icon.ev_frankenstein_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1181,7 +1777,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="8373" levels="1" name="Silent Scream's Mask">
+	<skill id="8373" toLevel="1" name="Silent Scream's Mask">
 		<!-- Mask's effect. For 60 minutes, increases Max HP and Max MP by 10%, Critical rate by 5%, and wind tolerance by 5. -->
 		<icon>icon.ev_scream_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1195,7 +1791,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="8374" levels="1" name="Wrathful Spirit's Mask">
+	<skill id="8374" toLevel="1" name="Wrathful Spirit's Mask">
 		<!-- Mask's effect. For 60 minutes, increases Max HP and Max MP by 10%, moving speed by 5%, and fire tolerance by 5. -->
 		<icon>icon.ev_doccabi_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1209,7 +1805,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="8375" levels="1" name="Unrotten Corpse's Mask">
+	<skill id="8375" toLevel="1" name="Unrotten Corpse's Mask">
 		<!-- Mask's effect. For 60 minutes, increases Max HP and Max MP by 10%, skill's MP consumption by 5%, and darkness tolerance by 5. -->
 		<icon>icon.ev_mummy_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1223,7 +1819,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="8376" levels="1" name="Planet X235 Alien Mask's Effect">
+	<skill id="8376" toLevel="1" name="Planet X235 Alien Mask's Effect">
 		<!-- Mask's effect. For 60 minutes, increases Max HP and Max MP by 10%, damage magic's Prominent Damage occurrence by 2, and water tolerance by 5. -->
 		<icon>icon.ev_alien_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1237,7 +1833,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 	</skill>
-	<skill id="8377" levels="1" name="Golden Jack O'Lantern Mask's Effect">
+	<skill id="8377" toLevel="1" name="Golden Jack O'Lantern Mask's Effect">
 		<!-- Mask's effect. For 60 minutes, increases Max HP and Max MP by 20%, moving speed by 10%, and resistance to debuffs by 10%. -->
 		<icon>icon.ev_golden_jack0_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -1251,273 +1847,381 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>82800000</reuseDelay>
 	</skill>
-	<skill id="8379" levels="2" name="Royal Guard Ring - Gludio">
+	<skill id="8379" toLevel="2" name="Royal Guard Ring - Gludio">
 		<!-- Level 1: Increases earth type defense by 12. -->
 		<!-- Level 2: Increases earth type defense by 15. -->
-		<table name="#earthRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">#earthRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>earthRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8380" levels="2" name="Royal Guard Ring - Dion">
+	<skill id="8380" toLevel="2" name="Royal Guard Ring - Dion">
 		<!-- Level 1: Increases water type defense by 12. -->
 		<!-- Level 2: Increases water type defense by 15. -->
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<table name="#waterRes">12 15</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">#waterRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>waterRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8381" levels="2" name="Royal Guard Ring - Giran">
+	<skill id="8381" toLevel="2" name="Royal Guard Ring - Giran">
 		<!-- Level 1: Increases fire type defense by 12. -->
 		<!-- Level 2: Increases fire type defense by 15. -->
-		<table name="#fireRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">#fireRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>fireRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8382" levels="2" name="Royal Guard Ring - Oren">
+	<skill id="8382" toLevel="2" name="Royal Guard Ring - Oren">
 		<!-- Level 1: Increases earth type defense by 12. -->
 		<!-- Level 2: Increases earth type defense by 15. -->
-		<table name="#earthRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">#earthRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>earthRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8383" levels="2" name="Royal Guard Ring - Aden">
+	<skill id="8383" toLevel="2" name="Royal Guard Ring - Aden">
 		<!-- Level 1: Increases divinity type defense by 12. -->
 		<!-- Level 2: Increases divinity type defense by 15. -->
-		<table name="#holyRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">#holyRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>holyRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8384" levels="2" name="Royal Guard Ring - Innadril">
+	<skill id="8384" toLevel="2" name="Royal Guard Ring - Innadril">
 		<!-- Level 1: Increases divinity type defense by 12. -->
 		<!-- Level 2: Increases divinity type defense by 15. -->
-		<table name="#holyRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">#holyRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>holyRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8385" levels="2" name="Royal Guard Ring - Goddard">
+	<skill id="8385" toLevel="2" name="Royal Guard Ring - Goddard">
 		<!-- Level 1: Increases darkness type defense by 12. -->
 		<!-- Level 2: Increases darkness type defense by 15. -->
-		<table name="#darkRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">#darkRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>darkRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8386" levels="2" name="Royal Guard Ring - Rune">
+	<skill id="8386" toLevel="2" name="Royal Guard Ring - Rune">
 		<!-- Level 1: Increases wind type defense by 12. -->
 		<!-- Level 2: Increases wind type defense by 15. -->
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<table name="#windRes">12 15</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">#windRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>windRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8387" levels="2" name="Royal Guard Ring - Schuttgart">
+	<skill id="8387" toLevel="2" name="Royal Guard Ring - Schuttgart">
 		<!-- Level 1: Increases darkness type defense by 12. -->
 		<!-- Level 2: Increases darkness type defense by 15. -->
-		<table name="#darkRes">12 15</table>
-		<table name="#icons">icon.accessary_inferno_ring_i00 icon.accessory_ring_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_ring_i00</value>
+			<value level="2">icon.accessory_ring_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">#darkRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>darkRes</stat>
+				<amount>
+					<value level="1">12</value>
+					<value level="2">15</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8388" levels="2" name="Royal Guard Necklace - Gludio">
+	<skill id="8388" toLevel="2" name="Royal Guard Necklace - Gludio">
 		<!-- Level 1: Increases water type defense by 26. -->
 		<!-- Level 2: Increases water type defense by 30. -->
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<table name="#waterRes">26 30</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">#waterRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>waterRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8389" levels="2" name="Royal Guard Necklace - Dion">
+	<skill id="8389" toLevel="2" name="Royal Guard Necklace - Dion">
 		<!-- Level 1: Increases divinity type defense by 26. -->
 		<!-- Level 2: Increases divinity type defense by 30. -->
-		<table name="#holyRes">26 30</table>
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="holyRes">#holyRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>holyRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8390" levels="2" name="Royal Guard Necklace - Giran">
+	<skill id="8390" toLevel="2" name="Royal Guard Necklace - Giran">
 		<!-- Level 1: Increases wind type defense by 26. -->
 		<!-- Level 2: Increases wind type defense by 30. -->
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<table name="#windRes">26 30</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">#windRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>windRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8391" levels="2" name="Royal Guard Necklace - Oren">
+	<skill id="8391" toLevel="2" name="Royal Guard Necklace - Oren">
 		<!-- Level 1: Increases darkness type defense by 26. -->
 		<!-- Level 2: Increases darkness type defense by 30. -->
-		<table name="#darkRes">26 30</table>
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="darkRes">#darkRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>darkRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8392" levels="2" name="Royal Guard Necklace - Aden">
+	<skill id="8392" toLevel="2" name="Royal Guard Necklace - Aden">
 		<!-- Level 1: Increases earth type defense by 26. -->
 		<!-- Level 2: Increases earth type defense by 30. -->
-		<table name="#earthRes">26 30</table>
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="earthRes">#earthRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>earthRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8393" levels="2" name="Royal Guard Necklace - Innadril">
+	<skill id="8393" toLevel="2" name="Royal Guard Necklace - Innadril">
 		<!-- Level 1: Increases water type defense by 26. -->
 		<!-- Level 2: Increases water type defense by 30. -->
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<table name="#waterRes">26 30</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="waterRes">#waterRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>waterRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8394" levels="2" name="Royal Guard Necklace - Goddard">
+	<skill id="8394" toLevel="2" name="Royal Guard Necklace - Goddard">
 		<!-- Level 1: Increases fire type defense by 26. -->
 		<!-- Level 2: Increases fire type defense by 30. -->
-		<table name="#fireRes">26 30</table>
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">#fireRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>fireRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8395" levels="2" name="Royal Guard Necklace - Rune">
+	<skill id="8395" toLevel="2" name="Royal Guard Necklace - Rune">
 		<!-- Level 1: Increases fire type defense by 26. -->
 		<!-- Level 2: Increases fire type defense by 30. -->
-		<table name="#fireRes">26 30</table>
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="fireRes">#fireRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>fireRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="8396" levels="2" name="Royal Guard Necklace - Schuttgart">
+	<skill id="8396" toLevel="2" name="Royal Guard Necklace - Schuttgart">
 		<!-- Level 1: Increases wind type defense by 26. -->
 		<!-- Level 2: Increases wind type defense by 30. -->
-		<table name="#icons">icon.accessary_inferno_necklace_i00 icon.accessory_nectklace_of_domi_protection_i00</table>
-		<table name="#windRes">26 30</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.accessary_inferno_necklace_i00</value>
+			<value level="2">icon.accessory_nectklace_of_domi_protection_i00</value>
+		</icon>
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<add stat="windRes">#windRes</add>
+			<effect name="StatModify" fromLevel="1" toLevel="2">
+				<stat>windRes</stat>
+				<amount>
+					<value level="1">26</value>
+					<value level="2">30</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

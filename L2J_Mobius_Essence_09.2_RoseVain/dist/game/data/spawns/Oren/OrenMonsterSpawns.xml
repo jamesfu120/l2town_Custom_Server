@@ -1,5 +1,775 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="dion01_qm2021_02" minZ="-3695" maxZ="-3495">
+				<node x="17832" y="86087" />
+				<node x="18032" y="86087" />
+				<node x="18032" y="86287" />
+				<node x="17832" y="86287" />
+			</territory>
+		</territories>
+		<npc id="27106" count="1" respawnTime="3min" /> <!-- Phantasm the Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1720_01" minZ="-3496" maxZ="-3096">
+				<node x="-75020" y="81880" />
+				<node x="-73764" y="81816" />
+				<node x="-73744" y="84516" />
+				<node x="-74916" y="84452" />
+			</territory>
+		</territories>
+		<npc id="27054" count="2" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1820_01" minZ="-3632" maxZ="-2932">
+				<node x="-48196" y="72432" />
+				<node x="-46160" y="72964" />
+				<node x="-45760" y="76584" />
+				<node x="-48548" y="80216" />
+				<node x="-51460" y="80708" />
+				<node x="-52588" y="77876" />
+			</territory>
+		</territories>
+		<npc id="27070" count="5" respawnTime="3min" /> <!-- Tumran Orc Brigand - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1919_11" minZ="-3808" maxZ="-3608">
+				<node x="-12208" y="57184" />
+				<node x="-10604" y="56900" />
+				<node x="-8428" y="57860" />
+				<node x="-8736" y="58104" />
+				<node x="-11212" y="58436" />
+				<node x="-12388" y="58128" />
+			</territory>
+		</territories>
+		<npc id="27118" count="3" respawnTime="3min" /> <!-- Black Willow - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2020_02" minZ="-3704" maxZ="-3304">
+				<node x="23700" y="90308" />
+				<node x="24860" y="90184" />
+				<node x="24856" y="91824" />
+				<node x="23980" y="91820" />
+				<node x="23284" y="90976" />
+			</territory>
+		</territories>
+		<npc id="27077" count="1" respawnTime="3min" /> <!-- Eva's Unicorn - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2119_01" minZ="-3764" maxZ="-3544">
+				<node x="34084" y="35788" />
+				<node x="35328" y="34940" />
+				<node x="35904" y="35860" />
+				<node x="34640" y="36460" />
+			</territory>
+		</territories>
+		<npc id="27017" count="2" respawnTime="15sec" /> <!-- Plague Zombie - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm2120_21" minZ="-3692" maxZ="-3492">
+				<node x="69732" y="13420" />
+				<node x="69580" y="10224" />
+				<node x="70808" y="10964" />
+				<node x="70736" y="13716" />
+			</territory>
+		</territories>
+		<npc id="27096" count="2" respawnTime="3min" /> <!-- Singing Flower of Nightmare - Quest Monster -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_01" minZ="-3694" maxZ="-2794">
+				<node x="-11445" y="5486" />
+				<node x="-6866" y="8877" />
+				<node x="-9827" y="10727" />
+				<node x="-12267" y="10276" />
+			</territory>
+		</territories>
+		<npc id="20007" count="10" respawnTime="3sec" /> <!-- Green Fungus -->
+		<npc id="20386" count="2" respawnTime="3sec" /> <!-- Balor Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_03" minZ="-3843" maxZ="-3143">
+				<node x="-14618" y="10107" />
+				<node x="-11954" y="10530" />
+				<node x="-12254" y="16294" />
+				<node x="-17750" y="13551" />
+			</territory>
+		</territories>
+		<npc id="20321" count="6" respawnTime="3sec" /> <!-- Goblin Thief -->
+		<npc id="20385" count="2" respawnTime="3sec" /> <!-- Balor Orc Archer -->
+		<npc id="20386" count="12" respawnTime="3sec" /> <!-- Balor Orc Warrior -->
+		<npc id="20387" count="4" respawnTime="3sec" /> <!-- Balor Orc Warrior Captain -->
+		<npc id="20388" count="7" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_04" minZ="-3768" maxZ="-2768">
+				<node x="-16103" y="7286" />
+				<node x="-14706" y="10055" />
+				<node x="-18166" y="13766" />
+				<node x="-21201" y="11531" />
+			</territory>
+		</territories>
+		<npc id="20321" count="6" respawnTime="3sec" /> <!-- Goblin Thief -->
+		<npc id="20385" count="2" respawnTime="3sec" /> <!-- Balor Orc Archer -->
+		<npc id="20387" count="6" respawnTime="3sec" /> <!-- Balor Orc Warrior Captain -->
+		<npc id="20388" count="5" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_05" minZ="-3828" maxZ="-2828">
+				<node x="-21225" y="11619" />
+				<node x="-18162" y="13941" />
+				<node x="-20467" y="19285" />
+				<node x="-22397" y="18125" />
+			</territory>
+		</territories>
+		<npc id="20385" count="2" respawnTime="3sec" /> <!-- Balor Orc Archer -->
+		<npc id="20387" count="1" respawnTime="3sec" /> <!-- Balor Orc Warrior Captain -->
+		<npc id="20388" count="6" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+		<npc id="20400" count="4" respawnTime="3sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_06" minZ="-3832" maxZ="-3032">
+				<node x="-17913" y="13632" />
+				<node x="-13764" y="15647" />
+				<node x="-14691" y="19322" />
+				<node x="-20358" y="19352" />
+			</territory>
+		</territories>
+		<npc id="20321" count="5" respawnTime="3sec" /> <!-- Goblin Thief -->
+		<npc id="20386" count="4" respawnTime="3sec" /> <!-- Balor Orc Warrior -->
+		<npc id="20388" count="3" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+		<npc id="20400" count="4" respawnTime="3sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_07" minZ="-3527" maxZ="-2327">
+				<node x="-9711" y="10815" />
+				<node x="-7006" y="9164" />
+				<node x="-6620" y="13536" />
+				<node x="-10004" y="13087" />
+			</territory>
+		</territories>
+		<npc id="20007" count="2" respawnTime="3sec" /> <!-- Green Fungus -->
+		<npc id="20328" count="3" respawnTime="3sec" /> <!-- Goblin Lookout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_08" minZ="-3840" maxZ="-2840">
+				<node x="-11975" y="12971" />
+				<node x="-8615" y="13448" />
+				<node x="-9079" y="17133" />
+				<node x="-12000" y="18088" />
+			</territory>
+		</territories>
+		<npc id="20007" count="4" respawnTime="3sec" /> <!-- Green Fungus -->
+		<npc id="20328" count="5" respawnTime="3sec" /> <!-- Goblin Lookout -->
+		<npc id="20385" count="2" respawnTime="3sec" /> <!-- Balor Orc Archer -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_09" minZ="-3821" maxZ="-3121">
+				<node x="-14566" y="19301" />
+				<node x="-9282" y="17283" />
+				<node x="-8351" y="21271" />
+				<node x="-11884" y="23639" />
+			</territory>
+		</territories>
+		<npc id="20007" count="2" respawnTime="3sec" /> <!-- Green Fungus -->
+		<npc id="20328" count="4" respawnTime="3sec" /> <!-- Goblin Lookout -->
+		<npc id="20386" count="1" respawnTime="3sec" /> <!-- Balor Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_10" minZ="-3821" maxZ="-3121">
+				<node x="-20412" y="19477" />
+				<node x="-14668" y="19463" />
+				<node x="-13630" y="25043" />
+				<node x="-14393" y="26392" />
+				<node x="-23537" y="24982" />
+			</territory>
+		</territories>
+		<npc id="20007" count="4" respawnTime="3sec" /> <!-- Green Fungus -->
+		<npc id="20386" count="5" respawnTime="3sec" /> <!-- Balor Orc Warrior -->
+		<npc id="20400" count="5" respawnTime="3sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_11" minZ="-3786" maxZ="-2986">
+				<node x="-29227" y="18993" />
+				<node x="-25470" y="14750" />
+				<node x="-23381" y="17521" />
+				<node x="-23741" y="24890" />
+				<node x="-29864" y="25130" />
+			</territory>
+		</territories>
+		<npc id="20388" count="2" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+		<npc id="20400" count="2" respawnTime="3sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_12" minZ="-3761" maxZ="-2861">
+				<node x="-31993" y="32308" />
+				<node x="-29805" y="25284" />
+				<node x="-24697" y="25138" />
+				<node x="-29228" y="32287" />
+			</territory>
+		</territories>
+		<npc id="20387" count="6" respawnTime="3sec" /> <!-- Balor Orc Warrior Captain -->
+		<npc id="20388" count="4" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+		<npc id="20400" count="7" respawnTime="3sec" /> <!-- Blood Fungus -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_14s" minZ="-3895" maxZ="-3095">
+				<node x="-22058" y="23659" />
+				<node x="-20486" y="20926" />
+				<node x="-17980" y="21350" />
+				<node x="-19031" y="24094" />
+			</territory>
+		</territories>
+		<npc id="20321" count="2" respawnTime="3sec" /> <!-- Goblin Thief -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_15s" minZ="-3837" maxZ="-3137">
+				<node x="-28280" y="20225" />
+				<node x="-26708" y="17492" />
+				<node x="-24202" y="17917" />
+				<node x="-25253" y="20661" />
+			</territory>
+		</territories>
+		<npc id="20387" count="3" respawnTime="3sec" /> <!-- Balor Orc Warrior Captain -->
+		<npc id="20388" count="1" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_16s" minZ="-3639" maxZ="-2939">
+				<node x="-30756" y="30293" />
+				<node x="-30055" y="26677" />
+				<node x="-28565" y="27029" />
+				<node x="-28503" y="30160" />
+			</territory>
+		</territories>
+		<npc id="20387" count="1" respawnTime="3sec" /> <!-- Balor Orc Warrior Captain -->
+		<npc id="20388" count="1" respawnTime="3sec" /> <!-- Balor Orc Warrior Lieutenant -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren07_1918_17" minZ="-3772" maxZ="-3172">
+				<node x="-11503" y="24838" />
+				<node x="-8756" y="22832" />
+				<node x="-6774" y="22864" />
+				<node x="-7557" y="25157" />
+			</territory>
+		</territories>
+		<npc id="20007" count="3" respawnTime="3sec" /> <!-- Green Fungus -->
+		<npc id="20328" count="2" respawnTime="3sec" /> <!-- Goblin Lookout -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1918_01" minZ="-3779" maxZ="-3079">
+				<node x="-18281" y="32484" />
+				<node x="-15057" y="30476" />
+				<node x="-14175" y="31753" />
+				<node x="-14593" y="32486" />
+			</territory>
+		</territories>
+		<npc id="20015" count="2" respawnTime="3sec" /> <!-- Zombie Forest Elf -->
+		<npc id="20433" count="1" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_01" minZ="-3771" maxZ="-2971">
+				<node x="-14351" y="32923" />
+				<node x="-9433" y="32932" />
+				<node x="-8882" y="36682" />
+				<node x="-12426" y="37272" />
+			</territory>
+		</territories>
+		<npc id="20015" count="2" respawnTime="3sec" /> <!-- Zombie Forest Elf -->
+		<npc id="20433" count="6" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_02" minZ="-3768" maxZ="-2768">
+				<node x="-18899" y="33037" />
+				<node x="-14915" y="32907" />
+				<node x="-15467" y="37314" />
+				<node x="-17031" y="38465" />
+				<node x="-20941" y="34652" />
+			</territory>
+		</territories>
+		<npc id="20015" count="8" respawnTime="3sec" /> <!-- Zombie Forest Elf -->
+		<npc id="20433" count="15" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_03" minZ="-3858" maxZ="-2858">
+				<node x="-23793" y="41123" />
+				<node x="-18815" y="36887" />
+				<node x="-17105" y="38675" />
+				<node x="-19942" y="42882" />
+				<node x="-24189" y="44025" />
+			</territory>
+		</territories>
+		<npc id="20020" count="3" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20433" count="1" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_04" minZ="-3858" maxZ="-2858">
+				<node x="-29028" y="41536" />
+				<node x="-26274" y="38492" />
+				<node x="-23997" y="41121" />
+				<node x="-24360" y="44060" />
+				<node x="-29083" y="45507" />
+			</territory>
+		</territories>
+		<npc id="20020" count="10" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20433" count="2" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_05" minZ="-3858" maxZ="-3258">
+				<node x="-29947" y="49801" />
+				<node x="-28851" y="45794" />
+				<node x="-24392" y="44255" />
+				<node x="-25867" y="52746" />
+				<node x="-28741" y="52709" />
+			</territory>
+		</territories>
+		<npc id="20020" count="2" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20025" count="3" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20379" count="1" respawnTime="3sec" /> <!-- Stone Giant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_06" minZ="-3858" maxZ="-3258">
+				<node x="-28868" y="58165" />
+				<node x="-28594" y="53109" />
+				<node x="-25951" y="52889" />
+				<node x="-23109" y="61454" />
+				<node x="-26727" y="61484" />
+			</territory>
+		</territories>
+		<npc id="20025" count="7" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20392" count="8" respawnTime="3sec" /> <!-- Red Eye Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_07" minZ="-3858" maxZ="-3258">
+				<node x="-22824" y="61382" />
+				<node x="-24179" y="57505" />
+				<node x="-16659" y="53435" />
+				<node x="-15953" y="57051" />
+				<node x="-19035" y="60852" />
+			</territory>
+		</territories>
+		<npc id="20025" count="1" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20105" count="3" respawnTime="3sec" /> <!-- Dark Horror -->
+		<npc id="20392" count="2" respawnTime="3sec" /> <!-- Red Eye Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_08" minZ="-3858" maxZ="-3258">
+				<node x="-25780" y="52869" />
+				<node x="-25177" y="49751" />
+				<node x="-19390" y="49709" />
+				<node x="-16767" y="53337" />
+				<node x="-24219" y="57249" />
+			</territory>
+		</territories>
+		<npc id="20025" count="10" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20105" count="11" respawnTime="3sec" /> <!-- Dark Horror -->
+		<npc id="20379" count="2" respawnTime="3sec" /> <!-- Stone Giant Soldier -->
+		<npc id="20392" count="12" respawnTime="3sec" /> <!-- Red Eye Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_09" minZ="-3858" maxZ="-2858">
+				<node x="-25159" y="49595" />
+				<node x="-24187" y="44190" />
+				<node x="-20100" y="43086" />
+				<node x="-19330" y="49517" />
+			</territory>
+		</territories>
+		<npc id="20020" count="4" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20025" count="3" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20379" count="3" respawnTime="3sec" /> <!-- Stone Giant Soldier -->
+		<npc id="20433" count="1" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_10" minZ="-3858" maxZ="-3258">
+				<node x="-19151" y="49353" />
+				<node x="-19835" y="43104" />
+				<node x="-17023" y="38730" />
+				<node x="-14574" y="46523" />
+			</territory>
+		</territories>
+		<npc id="20020" count="6" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20025" count="7" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20379" count="5" respawnTime="3sec" /> <!-- Stone Giant Soldier -->
+		<npc id="20433" count="2" respawnTime="3sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_11" minZ="-3858" maxZ="-3258">
+				<node x="-16650" y="53305" />
+				<node x="-19173" y="49650" />
+				<node x="-12703" y="45589" />
+				<node x="-9967" y="50037" />
+			</territory>
+		</territories>
+		<npc id="20025" count="7" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20392" count="6" respawnTime="3sec" /> <!-- Red Eye Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_12" minZ="-3858" maxZ="-3258">
+				<node x="-15755" y="57027" />
+				<node x="-16559" y="53409" />
+				<node x="-9814" y="50129" />
+				<node x="-9000" y="51978" />
+			</territory>
+		</territories>
+		<npc id="20025" count="1" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20392" count="1" respawnTime="3sec" /> <!-- Red Eye Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_13" minZ="-3858" maxZ="-3258">
+				<node x="-15043" y="44369" />
+				<node x="-16874" y="38712" />
+				<node x="-8916" y="36846" />
+				<node x="-6260" y="39386" />
+			</territory>
+		</territories>
+		<npc id="20020" count="10" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20025" count="2" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_14" minZ="-3858" maxZ="-3258">
+				<node x="-9231" y="50912" />
+				<node x="-13638" y="43733" />
+				<node x="-6052" y="39392" />
+				<node x="-5220" y="42851" />
+			</territory>
+		</territories>
+		<npc id="20020" count="1" respawnTime="3sec" /> <!-- Zombie Forest Elf Researcher -->
+		<npc id="20379" count="1" respawnTime="3sec" /> <!-- Stone Giant Soldier -->
+		<npc id="20392" count="2" respawnTime="3sec" /> <!-- Red Eye Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_15s" minZ="-3867" maxZ="-3267">
+				<node x="-11839" y="46071" />
+				<node x="-10758" y="42398" />
+				<node x="-7245" y="43670" />
+				<node x="-8822" y="47958" />
+			</territory>
+		</territories>
+		<npc id="20025" count="1" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_16s" minZ="-3867" maxZ="-3267">
+				<node x="-14661" y="42184" />
+				<node x="-15285" y="39296" />
+				<node x="-10661" y="38864" />
+				<node x="-10764" y="41228" />
+			</territory>
+		</territories>
+		<npc id="20379" count="2" respawnTime="3sec" /> <!-- Stone Giant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_17s" minZ="-3867" maxZ="-3267">
+				<node x="-18074" y="47573" />
+				<node x="-19235" y="44659" />
+				<node x="-16772" y="42975" />
+				<node x="-15345" y="46608" />
+			</territory>
+		</territories>
+		<npc id="20025" count="2" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+		<npc id="20105" count="8" respawnTime="3sec" /> <!-- Dark Horror -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_18s" minZ="-3867" maxZ="-3267">
+				<node x="-15121" y="51729" />
+				<node x="-17455" y="49246" />
+				<node x="-14179" y="47442" />
+				<node x="-13284" y="49481" />
+			</territory>
+		</territories>
+		<npc id="20105" count="1" respawnTime="3sec" /> <!-- Dark Horror -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren11_1919_19s" minZ="-3867" maxZ="-3267">
+				<node x="-21351" y="54983" />
+				<node x="-23686" y="52500" />
+				<node x="-20410" y="50696" />
+				<node x="-19515" y="52735" />
+			</territory>
+		</territories>
+		<npc id="20025" count="5" respawnTime="3sec" /> <!-- Lesser Dark Horror -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_01" minZ="-3841" maxZ="-3241">
+				<node x="28698" y="13261" />
+				<node x="32528" y="11772" />
+				<node x="32532" y="15921" />
+				<node x="28836" y="15849" />
+			</territory>
+		</territories>
+		<npc id="20003" count="1" respawnTime="3sec" /> <!-- Goblin -->
+		<npc id="20004" count="2" respawnTime="3sec" /> <!-- Imp -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_02" minZ="-3841" maxZ="-3341">
+				<node x="28663" y="15962" />
+				<node x="32510" y="16021" />
+				<node x="30495" y="20648" />
+				<node x="28305" y="20243" />
+			</territory>
+		</territories>
+		<npc id="20003" count="2" respawnTime="3sec" /> <!-- Goblin -->
+		<npc id="20004" count="2" respawnTime="3sec" /> <!-- Imp -->
+		<npc id="20005" count="2" respawnTime="3sec" /> <!-- Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_03" minZ="-3841" maxZ="-3341">
+				<node x="25541" y="11582" />
+				<node x="28378" y="13608" />
+				<node x="28587" y="15902" />
+				<node x="25106" y="15582" />
+				<node x="23063" y="11697" />
+			</territory>
+		</territories>
+		<npc id="20529" count="4" respawnTime="3sec" /> <!-- Young Brown Keltir -->
+		<npc id="20536" count="5" respawnTime="3sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_04" minZ="-3841" maxZ="-3341">
+				<node x="25163" y="15686" />
+				<node x="28557" y="16019" />
+				<node x="28210" y="20279" />
+				<node x="26644" y="21609" />
+				<node x="24096" y="17724" />
+			</territory>
+		</territories>
+		<npc id="20003" count="2" respawnTime="3sec" /> <!-- Goblin -->
+		<npc id="20456" count="2" respawnTime="3sec" /> <!-- Ashen Wolf -->
+		<npc id="20532" count="2" respawnTime="3sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="1" respawnTime="3sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_05" minZ="-3841" maxZ="-3341">
+				<node x="21023" y="12162" />
+				<node x="22981" y="11725" />
+				<node x="25071" y="15668" />
+				<node x="23992" y="17700" />
+				<node x="20863" y="17800" />
+			</territory>
+		</territories>
+		<npc id="20529" count="1" respawnTime="3sec" /> <!-- Young Brown Keltir -->
+		<npc id="20532" count="3" respawnTime="3sec" /> <!-- Brown Keltir -->
+		<npc id="20536" count="3" respawnTime="3sec" /> <!-- Elder Brown Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_06" minZ="-3841" maxZ="-3241">
+				<node x="20851" y="17898" />
+				<node x="24023" y="17778" />
+				<node x="26626" y="21687" />
+				<node x="23786" y="23599" />
+				<node x="19844" y="19911" />
+			</territory>
+		</territories>
+		<npc id="20003" count="1" respawnTime="3sec" /> <!-- Goblin -->
+		<npc id="20004" count="2" respawnTime="3sec" /> <!-- Imp -->
+		<npc id="20005" count="1" respawnTime="3sec" /> <!-- Imp Elder -->
+		<npc id="20456" count="2" respawnTime="3sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_07" minZ="-3813" maxZ="-3313">
+				<node x="27578" y="4375" />
+				<node x="31421" y="5965" />
+				<node x="32433" y="9577" />
+				<node x="29722" y="9513" />
+				<node x="27787" y="8019" />
+			</territory>
+		</territories>
+		<npc id="20004" count="1" respawnTime="3sec" /> <!-- Imp -->
+		<npc id="20005" count="1" respawnTime="3sec" /> <!-- Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_08" minZ="-3813" maxZ="-3313">
+				<node x="18955" y="8948" />
+				<node x="23471" y="7295" />
+				<node x="27596" y="8002" />
+				<node x="25389" y="10438" />
+				<node x="20667" y="10575" />
+			</territory>
+		</territories>
+		<npc id="20529" count="4" respawnTime="3sec" /> <!-- Young Brown Keltir -->
+		<npc id="20532" count="3" respawnTime="3sec" /> <!-- Brown Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_09" minZ="-3813" maxZ="-3313">
+				<node x="21699" y="4773" />
+				<node x="25523" y="3367" />
+				<node x="27454" y="4361" />
+				<node x="27648" y="7884" />
+				<node x="23500" y="7171" />
+			</territory>
+		</territories>
+		<npc id="20004" count="3" respawnTime="3sec" /> <!-- Imp -->
+		<npc id="20005" count="7" respawnTime="3sec" /> <!-- Imp Elder -->
+		<npc id="20456" count="1" respawnTime="3sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_10" minZ="-3785" maxZ="-3185">
+				<node x="18464" y="5925" />
+				<node x="21852" y="5271" />
+				<node x="23309" y="7174" />
+				<node x="18868" y="8829" />
+				<node x="17239" y="7454" />
+			</territory>
+		</territories>
+		<npc id="20003" count="4" respawnTime="3sec" /> <!-- Goblin -->
+		<npc id="20004" count="1" respawnTime="3sec" /> <!-- Imp -->
+		<npc id="20005" count="2" respawnTime="3sec" /> <!-- Imp Elder -->
+		<npc id="20456" count="3" respawnTime="3sec" /> <!-- Ashen Wolf -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_14" minZ="-3743" maxZ="-3143">
+				<node x="250" y="21362" />
+				<node x="3471" y="21918" />
+				<node x="3044" y="23649" />
+				<node x="195" y="23257" />
+			</territory>
+		</territories>
+		<npc id="20004" count="1" respawnTime="3sec" /> <!-- Imp -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_15s" minZ="-3788" maxZ="-3288">
+				<node x="22575" y="8778" />
+				<node x="25374" y="7911" />
+				<node x="26382" y="8997" />
+				<node x="25291" y="10175" />
+				<node x="22858" y="10173" />
+			</territory>
+		</territories>
+		<npc id="20529" count="2" respawnTime="3sec" /> <!-- Young Brown Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren23_2018_16s" minZ="-3788" maxZ="-3288">
+				<node x="23945" y="12538" />
+				<node x="25276" y="11848" />
+				<node x="26784" y="13578" />
+				<node x="25225" y="15054" />
+			</territory>
+		</territories>
+		<npc id="20529" count="6" respawnTime="3sec" /> <!-- Young Brown Keltir -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren_t18_19_008" minZ="-3396" maxZ="-2996">
+				<node x="-43052" y="55428" />
+				<node x="-40976" y="56256" />
+				<node x="-42112" y="58800" />
+				<node x="-43324" y="59540" />
+				<node x="-44980" y="58296" />
+				<node x="-44624" y="56028" />
+			</territory>
+		</territories>
+		<npc id="20379" count="4" respawnTime="27sec" /> <!-- Stone Giant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren_t18_19_009" minZ="-3672" maxZ="-3122">
+				<node x="-39716" y="57220" />
+				<node x="-33032" y="56340" />
+				<node x="-33084" y="65188" />
+				<node x="-45280" y="65292" />
+			</territory>
+		</territories>
+		<npc id="20379" count="5" respawnTime="27sec" /> <!-- Stone Giant Soldier -->
+		<npc id="20433" count="3" respawnTime="27sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren_t18_19_010" minZ="-3500" maxZ="-3000">
+				<node x="-37440" y="50772" />
+				<node x="-33072" y="52340" />
+				<node x="-33072" y="56232" />
+				<node x="-39740" y="57200" />
+				<node x="-40752" y="55912" />
+			</territory>
+		</territories>
+		<npc id="20433" count="8" respawnTime="27sec" /> <!-- Festering Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren_t18_19_025" minZ="-3476" maxZ="-3176">
+				<node x="-39284" y="58620" />
+				<node x="-35092" y="57148" />
+				<node x="-34016" y="59616" />
+				<node x="-35564" y="60828" />
+			</territory>
+		</territories>
+		<npc id="20379" count="4" respawnTime="27sec" /> <!-- Stone Giant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren_t18_19_026" minZ="-3556" maxZ="-3156">
+				<node x="-36508" y="62100" />
+				<node x="-34312" y="61500" />
+				<node x="-33524" y="63580" />
+				<node x="-35492" y="64896" />
+				<node x="-37768" y="64560" />
+			</territory>
+		</territories>
+		<npc id="20379" count="1" respawnTime="27sec" /> <!-- Stone Giant Soldier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren_t20_18_016" minZ="-3700" maxZ="-3400">
+				<node x="19780" y="6596" />
+				<node x="22680" y="5588" />
+				<node x="23692" y="7396" />
+				<node x="21988" y="9700" />
+			</territory>
+		</territories>
+		<npc id="20456" count="1" respawnTime="3sec" /> <!-- Ashen Wolf -->
+	</spawn>
 	<spawn name="MonsterSpawns">
 		<group>
 			<npc id="20034" x="-40569" y="65526" z="-3325" heading="64476" respawnTime="20sec" /> <!-- Prowler -->
@@ -114,8 +884,6 @@
 			<npc id="27054" x="-72865" y="83466" z="-3409" heading="65245" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
 			<npc id="27054" x="-75352" y="82528" z="-3496" heading="0" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
 			<npc id="27054" x="-75084" y="81776" z="-3306" heading="27428" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
-			<npc id="27054" x="-73763" y="83491" z="-3354" heading="23905" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
-			<npc id="27054" x="-74733" y="82632" z="-3310" heading="4063" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
 			<npc id="27054" x="-72964" y="82014" z="-3446" heading="16009" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
 			<npc id="27054" x="-75077" y="83442" z="-3311" heading="19708" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
 			<npc id="27054" x="-73493" y="81445" z="-3433" heading="42117" respawnTime="35sec" /> <!-- Umbar Orc - Quest Monster -->
@@ -126,25 +894,8 @@
 			<npc id="20433" x="-32680" y="54310" z="-3467" heading="16395" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-33484" y="52052" z="-3289" heading="4498" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-32647" y="50939" z="-3427" heading="15391" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-33483" y="56105" z="-3401" heading="43978" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-34587" y="62206" z="-3421" heading="13607" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-33078" y="60374" z="-3428" heading="27491" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-36218" y="58674" z="-3366" heading="35635" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-35871" y="53223" z="-3552" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-39016" y="55141" z="-3318" heading="28311" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-34457" y="53886" z="-3292" heading="61617" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-34565" y="56381" z="-3376" heading="14996" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-33202" y="54883" z="-3388" heading="56580" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-35621" y="52385" z="-3205" heading="19863" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-35367" y="54469" z="-3552" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20379" x="-32882" y="58489" z="-3403" heading="15866" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-34863" y="54647" z="-3552" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-33517" y="56824" z="-3400" heading="43278" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-34324" y="59274" z="-3411" heading="9722" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-35961" y="57286" z="-3552" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-38426" y="58537" z="-3317" heading="24973" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-35457" y="58176" z="-3552" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-39203" y="58168" z="-3330" heading="33051" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20392" x="-37623" y="59094" z="-3324" heading="27979" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-40213" y="58861" z="-3313" heading="25410" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-34134" y="58150" z="-3401" heading="779" respawnTime="16sec" /> <!-- Red Eye Bat -->
@@ -152,15 +903,11 @@
 			<npc id="20392" x="-33544" y="59459" z="-3441" heading="2923" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20379" x="-39591" y="56845" z="-3552" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-39751" y="54552" z="-3277" heading="12607" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-39361" y="59188" z="-3307" heading="61262" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-36195" y="59361" z="-3344" heading="5245" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20392" x="-37777" y="57300" z="-3284" heading="58425" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-38987" y="57201" z="-3552" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-37563" y="57945" z="-3309" heading="47149" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-38686" y="57023" z="-3552" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20379" x="-32845" y="64473" z="-3584" heading="59961" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-35595" y="60948" z="-3380" heading="47556" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-35699" y="63532" z="-3401" heading="17614" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20392" x="-34681" y="64201" z="-3436" heading="51518" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-37045" y="63111" z="-3711" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-35836" y="62399" z="-3711" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
@@ -184,10 +931,6 @@
 			<npc id="20392" x="-42396" y="59768" z="-3553" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-42295" y="59590" z="-3553" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-42195" y="59056" z="-3553" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20379" x="-42105" y="58133" z="-3249" heading="40874" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-42645" y="56479" z="-3203" heading="22130" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-44292" y="57603" z="-3219" heading="26106" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-43149" y="58600" z="-3291" heading="2227" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20380" x="-43432" y="61755" z="-3553" heading="0" respawnTime="20sec" /> <!-- Stone Giant Guardian -->
 			<npc id="20380" x="-43254" y="63460" z="-3323" heading="9060" respawnTime="20sec" /> <!-- Stone Giant Guardian -->
 			<npc id="20380" x="-42726" y="62645" z="-3553" heading="0" respawnTime="20sec" /> <!-- Stone Giant Guardian -->
@@ -500,34 +1243,23 @@
 			<npc id="27070" x="-50952" y="72253" z="-3322" heading="28964" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-50765" y="71613" z="-3252" heading="42068" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-51638" y="73181" z="-3209" heading="27669" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
-			<npc id="27070" x="-48704" y="75722" z="-3386" heading="10291" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-50743" y="73602" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
-			<npc id="27070" x="-49709" y="76249" z="-3312" heading="17036" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
-			<npc id="27070" x="-48630" y="73068" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-50340" y="73246" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
-			<npc id="27070" x="-49432" y="74903" z="-3460" heading="41686" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-49634" y="73424" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-50533" y="74395" z="-3412" heading="29955" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
-			<npc id="27070" x="-48831" y="73424" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-51709" y="74291" z="-3212" heading="18311" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-49132" y="72890" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="27070" x="-48931" y="72890" z="-3632" heading="0" respawnTime="180sec" /> <!-- Tumran Orc Brigand - Quest Monster -->
 			<npc id="20004" x="-579" y="22252" z="-3241" heading="37101" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20385" x="-11437" y="5486" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20007" x="-10531" y="6020" z="-3694" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-10934" y="6020" z="-3694" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-10732" y="6020" z="-3694" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-10632" y="6198" z="-3694" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-10231" y="5486" z="-3694" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-10431" y="6554" z="-3694" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20386" x="-10833" y="5842" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-12042" y="6198" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-10229" y="6198" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-10834" y="5486" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-10633" y="5486" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-11236" y="5842" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-9927" y="6376" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-10330" y="6376" z="-3694" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20328" x="-15778" y="5488" z="-3694" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-15375" y="5844" z="-3694" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-15476" y="5310" z="-3694" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
@@ -539,136 +1271,33 @@
 			<npc id="20321" x="-14671" y="4954" z="-3694" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-15174" y="5844" z="-3694" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20385" x="-13490" y="10147" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-15000" y="11037" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-13187" y="11037" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20321" x="-13692" y="10503" z="-3843" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-13086" y="11215" z="-3843" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-13792" y="11749" z="-3843" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-13793" y="10681" z="-3843" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-15302" y="10859" z="-3843" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-13288" y="10859" z="-3843" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20386" x="-14095" y="10859" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-13893" y="10859" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-13187" y="10681" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-15302" y="11215" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-13389" y="10681" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-14396" y="10681" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-14498" y="11215" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-14901" y="11571" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20388" x="-14397" y="10325" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-13792" y="11393" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-15101" y="11215" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-13491" y="11215" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20387" x="-12584" y="10681" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-14698" y="11215" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-14700" y="11571" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-14498" y="11927" z="-3843" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20385" x="-17261" y="8056" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-16557" y="9658" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-16657" y="8768" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20321" x="-17766" y="9302" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16657" y="9124" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-17362" y="8234" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16456" y="8768" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16154" y="8590" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-18470" y="9124" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-18068" y="9124" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-17665" y="8768" z="-3768" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20388" x="-17565" y="9302" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-17865" y="8412" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-16958" y="9302" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-16657" y="9480" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-17564" y="8946" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-17059" y="9124" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20387" x="-17867" y="9124" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-16758" y="8590" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-17059" y="9480" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-17665" y="9124" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-17967" y="8946" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-16858" y="9480" z="-3768" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20385" x="-21047" y="12379" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-20645" y="12379" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20388" x="-20643" y="13091" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-20745" y="12557" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-20140" y="13625" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-21753" y="13269" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-20845" y="13803" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-20040" y="12735" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-20039" y="13091" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20387" x="-21953" y="12913" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20387" x="-21853" y="13091" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20387" x="-21852" y="12735" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20387" x="-21551" y="12913" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20387" x="-21450" y="12735" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-20946" y="12557" z="-3828" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20400" x="-20543" y="12557" z="-3828" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-20946" y="12913" z="-3828" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-20644" y="12735" z="-3828" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-20341" y="12557" z="-3828" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20400" x="-21651" y="12735" z="-3828" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20321" x="-16468" y="13812" z="-3832" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16165" y="14702" z="-3832" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16669" y="15236" z="-3832" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-17273" y="14168" z="-3832" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16871" y="14168" z="-3832" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-16468" y="15236" z="-3832" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20386" x="-15159" y="14702" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-15158" y="15058" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-16266" y="14168" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-16973" y="14702" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-16166" y="13990" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-15965" y="14346" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-16165" y="14346" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-17275" y="14880" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20388" x="-16771" y="14346" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-15864" y="14168" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-17073" y="14524" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-16770" y="13990" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-17475" y="14524" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-15060" y="14168" z="-3832" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20400" x="-15762" y="15058" z="-3832" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-15963" y="15414" z="-3832" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20400" x="-15663" y="14168" z="-3832" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-16165" y="15058" z="-3832" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-15762" y="14702" z="-3832" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20328" x="-8784" y="9164" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-8079" y="10054" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-9287" y="10054" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-7878" y="9342" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-7676" y="10054" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-8180" y="10232" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-8080" y="9342" z="-3527" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20007" x="-8583" y="10232" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-7776" y="10232" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-8382" y="9164" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-8784" y="9520" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-8885" y="10054" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-8281" y="9698" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-7878" y="8986" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-7375" y="9164" z="-3527" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20385" x="-11900" y="12971" z="-3840" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-11094" y="13683" z="-3840" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20385" x="-11295" y="13683" z="-3840" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20328" x="-10894" y="12971" z="-3840" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-10290" y="13683" z="-3840" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-10190" y="13505" z="-3840" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-11799" y="13149" z="-3840" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-11195" y="13505" z="-3840" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-10290" y="13327" z="-3840" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20007" x="-11900" y="13327" z="-3840" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-10995" y="13149" z="-3840" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-12102" y="13327" z="-3840" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-11699" y="13327" z="-3840" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-11698" y="13683" z="-3840" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20385" x="-13626" y="17283" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20385" x="-13224" y="17283" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20385" x="-13628" y="18707" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20328" x="-13626" y="17639" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-12921" y="17817" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-13324" y="19953" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-13427" y="18707" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-13426" y="19063" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-12475" y="20779" z="-3686" heading="6978" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-13929" y="18173" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-12520" y="17105" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-13323" y="18173" z="-3821" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
@@ -677,38 +1306,20 @@
 			<npc id="20007" x="-13528" y="18529" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-13655" y="21064" z="-3675" heading="38427" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-12720" y="17461" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-13103" y="20043" z="-3701" heading="54321" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-13829" y="18707" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-14130" y="17817" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-12821" y="16927" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20386" x="-13022" y="17639" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-13930" y="19241" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20386" x="-13424" y="17639" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
 			<npc id="20385" x="-19633" y="18014" z="-3659" heading="9525" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20385" x="-19363" y="19463" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Archer -->
 			<npc id="20385" x="-16502" y="18156" z="-3708" heading="353" respawnTime="20sec" /> <!-- Balor Orc Archer -->
-			<npc id="20007" x="-20471" y="20709" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-20008" y="22806" z="-3663" heading="21439" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-17954" y="22325" z="-3714" heading="35909" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-19665" y="19641" z="-3821" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-19905" y="17499" z="-3689" heading="27301" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20386" x="-17829" y="19802" z="-3700" heading="21802" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-15985" y="23681" z="-3675" heading="19333" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-18753" y="23189" z="-3698" heading="45131" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-17975" y="23952" z="-3643" heading="31055" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-20672" y="20353" z="-3821" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20386" x="-19150" y="16906" z="-3722" heading="49018" respawnTime="20sec" /> <!-- Balor Orc Warrior -->
-			<npc id="20400" x="-18659" y="19997" z="-3821" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-17583" y="21563" z="-3723" heading="50842" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-19563" y="20175" z="-3821" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-19546" y="25200" z="-3170" heading="10766" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-16927" y="22644" z="-3723" heading="27603" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20388" x="-27134" y="14750" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-26027" y="15284" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-26328" y="15462" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-26630" y="14928" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-26329" y="15106" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-25925" y="15818" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-27336" y="15462" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20388" x="-26831" y="15284" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
 			<npc id="20387" x="-27336" y="15106" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
@@ -718,96 +1329,31 @@
 			<npc id="20387" x="-27233" y="15640" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20387" x="-26933" y="14750" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
 			<npc id="20387" x="-26529" y="14750" z="-3786" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20400" x="-25623" y="15996" z="-3786" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-25724" y="15462" z="-3786" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20400" x="-27235" y="15284" z="-3786" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20400" x="-27537" y="15106" z="-3786" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20400" x="-26026" y="14928" z="-3786" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20388" x="-29393" y="25138" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-28789" y="26562" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-29293" y="26740" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-29091" y="26028" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20387" x="-28085" y="26028" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-29393" y="26562" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-28688" y="26028" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-28788" y="26206" z="-3761" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20400" x="-29192" y="26206" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-29292" y="26028" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-27984" y="26206" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-29595" y="25494" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-28588" y="25494" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-29091" y="25316" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
-			<npc id="20400" x="-28889" y="26028" z="-3761" heading="0" respawnTime="20sec" /> <!-- Blood Fungus -->
 			<npc id="20328" x="-9513" y="22832" z="-3772" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-10285" y="24709" z="-3667" heading="19894" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-9111" y="22832" z="-3772" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-11616" y="22643" z="-3663" heading="51182" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20328" x="-8909" y="23544" z="-3772" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
 			<npc id="20328" x="-9815" y="23366" z="-3772" heading="0" respawnTime="20sec" /> <!-- Goblin Lookout -->
-			<npc id="20007" x="-9211" y="23722" z="-3772" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-10190" y="25710" z="-3533" heading="21556" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-9614" y="23722" z="-3772" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-9916" y="23544" z="-3772" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20007" x="-9756" y="25069" z="-3646" heading="11474" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-9513" y="23544" z="-3772" heading="0" respawnTime="20sec" /> <!-- Green Fungus -->
-			<npc id="20007" x="-11642" y="21826" z="-3645" heading="43216" respawnTime="20sec" /> <!-- Green Fungus -->
 			<npc id="20321" x="-18665" y="25167" z="-3332" heading="45754" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-15981" y="22133" z="-3726" heading="27390" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-16802" y="21515" z="-3874" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-12754" y="21655" z="-3677" heading="33025" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-14903" y="21522" z="-3699" heading="31473" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-19277" y="22740" z="-3685" heading="14120" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-20076" y="20926" z="-3895" heading="0" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-20270" y="24205" z="-3445" heading="14978" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20321" x="-20285" y="22302" z="-3689" heading="38141" respawnTime="20sec" /> <!-- Goblin Thief -->
 			<npc id="20321" x="-18217" y="20956" z="-3711" heading="33935" respawnTime="20sec" /> <!-- Goblin Thief -->
-			<npc id="20388" x="-26700" y="17492" z="-3837" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-26801" y="17670" z="-3837" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20387" x="-26599" y="18026" z="-3837" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-26700" y="17848" z="-3837" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-26599" y="17670" z="-3837" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20388" x="-30046" y="26677" z="-3639" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20388" x="-29945" y="26855" z="-3639" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Lieutenant -->
-			<npc id="20387" x="-29644" y="26677" z="-3639" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-29844" y="27389" z="-3639" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20387" x="-29845" y="26677" z="-3639" heading="0" respawnTime="20sec" /> <!-- Balor Orc Warrior Captain -->
-			<npc id="20015" x="-15125" y="31550" z="-3593" heading="11749" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-14507" y="32240" z="-3457" heading="15163" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20433" x="-16915" y="32357" z="-3718" heading="50835" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-14957" y="32519" z="-3562" heading="51685" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20015" x="-13388" y="32567" z="-3771" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
 			<npc id="20433" x="-20664" y="32110" z="-2864" heading="45514" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20015" x="-16570" y="33064" z="-3620" heading="21403" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20433" x="-16833" y="34877" z="-3460" heading="61670" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-15852" y="33728" z="-3645" heading="8730" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-15534" y="33146" z="-3602" heading="55240" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-16706" y="33574" z="-3625" heading="25652" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20015" x="-13791" y="32923" z="-3771" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-10649" y="34617" z="-3543" heading="50950" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-12261" y="33938" z="-3340" heading="61055" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20433" x="-13993" y="33635" z="-3771" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-11788" y="33195" z="-3252" heading="55834" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-10366" y="33188" z="-3352" heading="59580" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-11192" y="34042" z="-3396" heading="10873" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-12846" y="34206" z="-3419" heading="14046" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-10720" y="35793" z="-3636" heading="12295" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20015" x="-18513" y="33348" z="-3577" heading="46026" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-18519" y="34153" z="-3768" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-16728" y="34310" z="-3590" heading="7603" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
 			<npc id="20015" x="-21722" y="36236" z="-2805" heading="21826" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-19146" y="36139" z="-2965" heading="26701" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
 			<npc id="20015" x="-20852" y="35928" z="-2897" heading="33966" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-17512" y="33085" z="-3768" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-18486" y="35705" z="-3091" heading="19828" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20015" x="-20319" y="34917" z="-3063" heading="42955" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
-			<npc id="20433" x="-17791" y="35844" z="-3288" heading="64909" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-16712" y="36029" z="-3452" heading="16302" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-19776" y="35841" z="-2961" heading="24576" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-17618" y="34076" z="-3470" heading="62890" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-18973" y="35134" z="-3128" heading="16973" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-19095" y="33840" z="-3441" heading="50442" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-17865" y="34936" z="-3261" heading="31751" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-19822" y="34332" z="-3237" heading="52585" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20015" x="-22079" y="36887" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
 			<npc id="20015" x="-21071" y="37955" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
 			<npc id="20015" x="-21173" y="36709" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf -->
@@ -834,28 +1380,15 @@
 			<npc id="20433" x="-24118" y="39916" z="-2954" heading="470" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-30878" y="40678" z="-3240" heading="32241" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-29766" y="36768" z="-3266" heading="50269" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-26340" y="39204" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-30743" y="38101" z="-3268" heading="46193" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-24744" y="39051" z="-2912" heading="57644" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-28954" y="37860" z="-3231" heading="48527" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-30363" y="39199" z="-3286" heading="45766" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20020" x="-27357" y="40201" z="-3261" heading="32768" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-27421" y="39605" z="-3302" heading="53988" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-23532" y="37590" z="-2920" heading="59240" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-25836" y="39382" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-25620" y="40835" z="-3139" heading="8072" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-28603" y="36557" z="-3174" heading="58471" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-26868" y="41566" z="-3363" heading="63805" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-26743" y="39204" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-25030" y="39903" z="-3027" heading="57871" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-26583" y="40949" z="-3255" heading="13928" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-27747" y="44255" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-28064" y="46987" z="-3652" heading="16796" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-28715" y="43141" z="-3523" heading="35369" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-32247" y="42904" z="-3379" heading="29033" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-28388" y="43710" z="-3642" heading="14955" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-27343" y="45679" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-25912" y="41880" z="-3320" heading="64494" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20379" x="-31610" y="41304" z="-3269" heading="9417" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-32336" y="40563" z="-3256" heading="48975" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-31515" y="42647" z="-3319" heading="15240" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
@@ -866,194 +1399,56 @@
 			<npc id="20025" x="-24896" y="41715" z="-3254" heading="9117" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-26540" y="44611" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-27685" y="44638" z="-3672" heading="20735" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-24465" y="55505" z="-3694" heading="14495" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-27902" y="53057" z="-3644" heading="43018" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-24403" y="56688" z="-3755" heading="3031" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-26213" y="53472" z="-3762" heading="54554" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-27948" y="53957" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-23316" y="57183" z="-3797" heading="64968" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-26771" y="54413" z="-3770" heading="53178" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-25596" y="55248" z="-3766" heading="44520" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-25968" y="58423" z="-3716" heading="17472" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-28066" y="57020" z="-3676" heading="29181" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20392" x="-25447" y="53864" z="-3745" heading="62755" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-25115" y="55972" z="-3766" heading="24806" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-26499" y="56455" z="-3727" heading="17571" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-23684" y="58303" z="-3748" heading="12369" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-24770" y="57299" z="-3744" heading="11651" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-26457" y="55418" z="-3764" heading="64884" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-24680" y="58181" z="-3771" heading="63967" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-27612" y="55338" z="-3686" heading="13892" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-27660" y="54190" z="-3686" heading="37767" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-25850" y="57690" z="-3789" heading="19590" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20025" x="-22210" y="53253" z="-3617" heading="951" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-21518" y="53435" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-20412" y="53257" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-21151" y="51736" z="-3729" heading="54140" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-22803" y="53849" z="-3653" heading="4047" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-17672" y="52407" z="-3713" heading="300" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-21215" y="53969" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20392" x="-21921" y="53791" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-19706" y="51762" z="-3688" heading="61649" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-20906" y="51937" z="-3688" heading="50632" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-18775" y="53014" z="-3773" heading="24873" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-24090" y="54565" z="-3666" heading="32013" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-18176" y="55267" z="-3723" heading="7906" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-21216" y="54325" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-23193" y="52749" z="-3638" heading="17537" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-20713" y="53079" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20105" x="-19707" y="53791" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-20713" y="54503" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-23725" y="53553" z="-3709" heading="24270" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-17434" y="55476" z="-3738" heading="65196" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-20933" y="56038" z="-3757" heading="19754" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-22966" y="54659" z="-3700" heading="37445" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-18603" y="53572" z="-3778" heading="4321" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-18689" y="55224" z="-3750" heading="37147" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-19536" y="54949" z="-3769" heading="38036" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20379" x="-25150" y="49709" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-25182" y="52887" z="-3722" heading="41819" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-26721" y="52914" z="-3759" heading="23354" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-24345" y="49709" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-24848" y="51311" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-26212" y="48744" z="-3765" heading="37173" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20025" x="-24747" y="50777" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-24445" y="50243" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-25834" y="52313" z="-3762" heading="23175" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-25452" y="50955" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-23118" y="52073" z="-3667" heading="7962" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-26395" y="49821" z="-3771" heading="40917" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-23968" y="51437" z="-3774" heading="23072" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-25352" y="50421" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-25930" y="48006" z="-3733" heading="52959" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20392" x="-27179" y="49027" z="-3748" heading="30687" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-24345" y="49353" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-26948" y="51279" z="-3745" heading="27205" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-25049" y="52023" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-24043" y="52308" z="-3747" heading="65152" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-25727" y="50262" z="-3765" heading="1659" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-26453" y="51752" z="-3760" heading="22698" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-24344" y="50421" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-24547" y="53297" z="-3707" heading="26530" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20105" x="-24344" y="48997" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-23639" y="49887" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-25251" y="51667" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-24042" y="50243" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-24143" y="48997" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-26671" y="50671" z="-3775" heading="26196" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20433" x="-22689" y="43686" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-21984" y="44932" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-24876" y="43494" z="-3623" heading="8514" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20020" x="-23052" y="43497" z="-3700" heading="61471" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-22488" y="44754" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-20625" y="44299" z="-3755" heading="31314" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-21884" y="44042" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-23393" y="44576" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-22064" y="43409" z="-3767" heading="64696" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20379" x="-21783" y="44932" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-31481" y="42055" z="-3284" heading="54681" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-22176" y="44343" z="-3757" heading="17629" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-21782" y="44220" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-24338" y="43037" z="-3670" heading="13274" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-24908" y="44259" z="-3643" heading="35080" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20025" x="-27953" y="41082" z="-3310" heading="54185" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-23846" y="44471" z="-3626" heading="31722" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-22991" y="44220" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20433" x="-18175" y="42060" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-19432" y="41240" z="-3762" heading="10818" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-18447" y="36796" z="-3108" heading="47676" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-18881" y="43306" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20020" x="-18074" y="42238" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-18074" y="42950" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-19269" y="38883" z="-3370" heading="46835" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-16397" y="41631" z="-3802" heading="61168" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-18478" y="43662" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-17369" y="43128" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-17269" y="42594" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20379" x="-17644" y="44365" z="-3726" heading="30520" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-18780" y="43484" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-18276" y="42950" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-19283" y="43662" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-20729" y="40088" z="-3356" heading="39316" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-18616" y="39462" z="-3464" heading="43719" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-17671" y="42594" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20025" x="-18478" y="43306" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-18679" y="42594" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-18342" y="41553" z="-3767" heading="28068" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-19740" y="44182" z="-3768" heading="31489" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-17162" y="44821" z="-3723" heading="35275" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-20516" y="49133" z="-3769" heading="29041" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-18241" y="47271" z="-3663" heading="45322" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-15786" y="45233" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-17344" y="49282" z="-3777" heading="25629" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-17396" y="47369" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-16268" y="44486" z="-3759" heading="31104" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-15240" y="48087" z="-3763" heading="5886" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20392" x="-16792" y="45589" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-15252" y="46153" z="-3721" heading="31893" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-16188" y="45589" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-16590" y="46301" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-18402" y="46560" z="-3646" heading="31499" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-16766" y="49469" z="-3770" heading="18367" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-17598" y="46301" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-15885" y="46835" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-17931" y="45444" z="-3761" heading="19430" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20105" x="-16974" y="46516" z="-3767" heading="8170" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-15886" y="46123" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-15885" y="46479" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-16591" y="45589" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-16187" y="46657" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-16388" y="46657" z="-3858" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-16801" y="44331" z="-3714" heading="34623" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-19213" y="46741" z="-3604" heading="37563" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20379" x="-14319" y="50129" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-11954" y="47891" z="-3770" heading="54819" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-11693" y="46138" z="-3761" heading="52741" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-15489" y="49745" z="-3753" heading="43370" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-14723" y="51197" z="-3858" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-15296" y="48722" z="-3759" heading="37660" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-13740" y="50312" z="-3675" heading="59268" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20025" x="-14723" y="51553" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-14117" y="47000" z="-3719" heading="51634" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-15517" y="51589" z="-3767" heading="40826" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-14521" y="51553" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-17039" y="51251" z="-3677" heading="33871" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-14401" y="52799" z="-3708" heading="18204" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20392" x="-13112" y="50485" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-14319" y="51197" z="-3858" heading="0" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-13891" y="52038" z="-3762" heading="52626" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-15927" y="50061" z="-3785" heading="4721" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-12132" y="49762" z="-3764" heading="59500" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-14186" y="48828" z="-3754" heading="42272" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-12387" y="51721" z="-3751" heading="62371" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20433" x="-15853" y="35556" z="-3538" heading="52239" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-16649" y="37047" z="-3468" heading="37401" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-14326" y="37024" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
-			<npc id="20433" x="-17583" y="37445" z="-3410" heading="8057" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-16139" y="38092" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-14082" y="37797" z="-3673" heading="35261" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20433" x="-14527" y="36312" z="-3858" heading="0" respawnTime="16sec" /> <!-- Festering Bat -->
 			<npc id="20020" x="-14931" y="38092" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-13631" y="38833" z="-3775" heading="8145" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-12801" y="38693" z="-3769" heading="1403" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-14829" y="36846" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20020" x="-16699" y="35400" z="-3460" heading="34573" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-14171" y="38338" z="-3774" heading="36971" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20025" x="-13990" y="39650" z="-3756" heading="8794" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-16302" y="41197" z="-3772" heading="14952" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-15584" y="37738" z="-3634" heading="50632" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-16336" y="39886" z="-3756" heading="23564" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-14426" y="37202" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-14728" y="36312" z="-3858" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-12093" y="36250" z="-3688" heading="56645" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20020" x="-9828" y="39392" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-8127" y="40864" z="-3755" heading="9606" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-11338" y="40282" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-9225" y="40104" z="-3858" heading="0" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-10662" y="39974" z="-3769" heading="28982" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-13442" y="41298" z="-3776" heading="24962" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-10236" y="40577" z="-3748" heading="31533" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
-			<npc id="20020" x="-9623" y="38746" z="-3756" heading="5519" respawnTime="16sec" /> <!-- Zombie Forest Elf Researcher -->
 			<npc id="20379" x="-12162" y="37866" z="-3684" heading="39682" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-10870" y="37292" z="-3691" heading="11431" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-11379" y="34970" z="-3535" heading="45581" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
@@ -1061,8 +1456,6 @@
 			<npc id="20379" x="-4270" y="37812" z="-3581" heading="58822" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-5189" y="39761" z="-3644" heading="388" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-9018" y="38382" z="-3755" heading="25074" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20392" x="-9296" y="42055" z="-3757" heading="26342" respawnTime="16sec" /> <!-- Red Eye Bat -->
-			<npc id="20392" x="-8093" y="41615" z="-3760" heading="5057" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-11316" y="39935" z="-3768" heading="37452" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-11241" y="38458" z="-3700" heading="47820" respawnTime="16sec" /> <!-- Red Eye Bat -->
 			<npc id="20392" x="-9790" y="40696" z="-3752" heading="37882" respawnTime="16sec" /> <!-- Red Eye Bat -->
@@ -1071,24 +1464,14 @@
 			<npc id="20025" x="-10749" y="42398" z="-3867" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-11051" y="42576" z="-3867" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-10045" y="42576" z="-3867" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-10850" y="42932" z="-3867" heading="0" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20379" x="-13333" y="39973" z="-3731" heading="4766" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-15035" y="39220" z="-3867" heading="0" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
-			<npc id="20379" x="-13868" y="40013" z="-3738" heading="27354" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20379" x="-14259" y="39149" z="-3766" heading="32768" respawnTime="16sec" /> <!-- Stone Giant Soldier -->
 			<npc id="20025" x="-20378" y="42608" z="-3713" heading="29091" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-19066" y="39992" z="-3586" heading="48852" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20105" x="-15218" y="43590" z="-3576" heading="1573" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-17142" y="43721" z="-3867" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-16485" y="47442" z="-3867" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-14018" y="48471" z="-3796" heading="63908" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-16788" y="47976" z="-3867" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20105" x="-14618" y="46623" z="-3689" heading="53780" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20025" x="-23213" y="50698" z="-3777" heading="25054" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20025" x="-21752" y="49837" z="-3743" heading="23115" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
-			<npc id="20105" x="-22212" y="51230" z="-3867" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-21607" y="50656" z="-3791" heading="17526" respawnTime="16sec" /> <!-- Dark Horror -->
-			<npc id="20105" x="-23019" y="51230" z="-3867" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
 			<npc id="20025" x="-25317" y="42955" z="-3527" heading="46303" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20025" x="-28149" y="42620" z="-3535" heading="6117" respawnTime="16sec" /> <!-- Lesser Dark Horror -->
 			<npc id="20105" x="-22608" y="45425" z="-3867" heading="0" respawnTime="16sec" /> <!-- Dark Horror -->
@@ -1122,9 +1505,6 @@
 			<npc id="27110" x="-3424" y="52655" z="-3532" heading="0" respawnTime="180sec" /> <!-- Shyslassys - Quest Monster -->
 			<npc id="27118" x="-12245" y="57274" z="-3725" heading="46325" respawnTime="180sec" /> <!-- Black Willow - Quest Monster -->
 			<npc id="27118" x="-12855" y="57964" z="-3701" heading="32129" respawnTime="180sec" /> <!-- Black Willow - Quest Monster -->
-			<npc id="27118" x="-9778" y="58002" z="-3637" heading="5363" respawnTime="180sec" /> <!-- Black Willow - Quest Monster -->
-			<npc id="27118" x="-12045" y="58061" z="-3703" heading="1791" respawnTime="180sec" /> <!-- Black Willow - Quest Monster -->
-			<npc id="27118" x="-11393" y="57960" z="-3723" heading="57843" respawnTime="180sec" /> <!-- Black Willow - Quest Monster -->
 			<npc id="20923" x="-31864" y="97218" z="-3872" heading="0" respawnTime="32sec" /> <!-- Maille Lizardman Shaman -->
 			<npc id="20923" x="-29422" y="97322" z="-3703" heading="57150" respawnTime="32sec" /> <!-- Maille Lizardman Shaman -->
 			<npc id="20924" x="-27509" y="98234" z="-3723" heading="65479" respawnTime="32sec" /> <!-- Maille Lizardman Matriarch -->
@@ -1290,11 +1670,9 @@
 			<npc id="20047" x="13686" y="78295" z="-4096" heading="55354" respawnTime="71sec" /> <!-- Sukar Ratman Captain -->
 			<npc id="20047" x="13569" y="78468" z="-4096" heading="48960" respawnTime="71sec" /> <!-- Sukar Ratman Captain -->
 			<npc id="20047" x="13152" y="78425" z="-4096" heading="65204" respawnTime="71sec" /> <!-- Sukar Ratman Captain -->
-			<npc id="27106" x="17832" y="86087" z="-3695" heading="0" respawnTime="180sec" /> <!-- Phantasm the Unicorn - Quest Monster -->
 			<npc id="27061" x="31434" y="76268" z="-3684" heading="0" respawnTime="180sec" /> <!-- Batoh - Kaboo Chief -->
 			<npc id="27021" x="8837" y="78441" z="-3727" heading="545" respawnTime="20sec" /> <!-- Kirunak - Quest Monster -->
 			<npc id="27077" x="31409" y="89528" z="-3656" heading="32072" respawnTime="180sec" /> <!-- Eva's Unicorn - Quest Monster -->
-			<npc id="27077" x="24402" y="90911" z="-3645" heading="38428" respawnTime="180sec" /> <!-- Eva's Unicorn - Quest Monster -->
 			<npc id="27077" x="19380" y="89384" z="-3728" heading="0" respawnTime="180sec" /> <!-- Eva's Unicorn - Quest Monster -->
 			<npc id="27077" x="16515" y="91797" z="-3671" heading="45688" respawnTime="180sec" /> <!-- Eva's Unicorn - Quest Monster -->
 			<npc id="27077" x="7856" y="91244" z="-3704" heading="0" respawnTime="180sec" /> <!-- Eva's Unicorn - Quest Monster -->
@@ -1323,11 +1701,9 @@
 			<npc id="27017" x="34014" y="34483" z="-3669" heading="34826" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27017" x="35114" y="34885" z="-3650" heading="64686" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27017" x="36157" y="35463" z="-3603" heading="18537" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
-			<npc id="27017" x="35539" y="35498" z="-3607" heading="7452" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27017" x="33842" y="35451" z="-3696" heading="44498" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27017" x="35455" y="34454" z="-3673" heading="44754" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27017" x="36438" y="35006" z="-3636" heading="65168" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
-			<npc id="27017" x="34889" y="35555" z="-3622" heading="30618" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27017" x="34250" y="36304" z="-3634" heading="21303" respawnTime="180sec" /> <!-- Plague Zombie - Quest Monster -->
 			<npc id="27064" x="40494" y="68888" z="-3548" heading="0" respawnTime="180sec" /> <!-- Turel - Kaboo Chief -->
 			<npc id="27065" x="35524" y="78780" z="-3748" heading="0" respawnTime="180sec" /> <!-- Roko - Kaboo Chief -->
@@ -1795,8 +2171,6 @@
 			<npc id="20574" x="93665" y="1290" z="-3780" heading="0" respawnTime="41sec" /> <!-- Elder Tarlk Basilisk -->
 			<npc id="20574" x="93199" y="2716" z="-3619" heading="18586" respawnTime="41sec" /> <!-- Elder Tarlk Basilisk -->
 			<npc id="27096" x="69580" y="10394" z="-3692" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Nightmare - Quest Monster -->
-			<npc id="27096" x="69781" y="10394" z="-3692" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Nightmare - Quest Monster -->
-			<npc id="27096" x="69883" y="10928" z="-3692" heading="0" respawnTime="180sec" /> <!-- Singing Flower of Nightmare - Quest Monster -->
 			<npc id="27098" x="84127" y="13504" z="-5257" heading="64644" respawnTime="180sec" /> <!-- Ghost Fire - Quest Monster -->
 			<npc id="27098" x="81653" y="20057" z="-5286" heading="16608" respawnTime="180sec" /> <!-- Ghost Fire - Quest Monster -->
 			<npc id="27098" x="81618" y="16962" z="-5287" heading="17787" respawnTime="180sec" /> <!-- Ghost Fire - Quest Monster -->
@@ -1889,131 +2263,53 @@
 			<npc id="20570" x="99186" y="28482" z="-3659" heading="51949" respawnTime="25sec" /> <!-- Tarlk Bugbear -->
 			<npc id="20570" x="99304" y="27337" z="-3510" heading="50623" respawnTime="25sec" /> <!-- Tarlk Bugbear -->
 			<npc id="20570" x="98626" y="29239" z="-3659" heading="14159" respawnTime="25sec" /> <!-- Tarlk Bugbear -->
-			<npc id="20456" x="19855" y="7134" z="-3529" heading="13924" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20456" x="29258" y="11772" z="-3841" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20456" x="29560" y="11950" z="-3841" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20456" x="29560" y="11594" z="-3841" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20003" x="29359" y="12662" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20003" x="29761" y="11950" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20003" x="31240" y="14399" z="-3650" heading="21622" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20003" x="29459" y="12128" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20003" x="28089" y="14661" z="-3724" heading="16384" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20004" x="29490" y="14833" z="-3659" heading="12192" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20004" x="30784" y="13123" z="-3721" heading="41905" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20003" x="28665" y="15962" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20003" x="28866" y="16318" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20003" x="28866" y="16674" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20004" x="29872" y="16674" z="-3841" heading="0" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20004" x="28967" y="16496" z="-3841" heading="0" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20004" x="28564" y="16140" z="-3841" heading="0" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20005" x="29370" y="16852" z="-3841" heading="0" respawnTime="15sec" /> <!-- Imp Elder -->
 			<npc id="20005" x="30345" y="14385" z="-3678" heading="18940" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="28765" y="16852" z="-3841" heading="0" respawnTime="15sec" /> <!-- Imp Elder -->
 			<npc id="20005" x="31345" y="15201" z="-3667" heading="65236" respawnTime="15sec" /> <!-- Imp Elder -->
 			<npc id="20529" x="25543" y="11582" z="-3841" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="24938" y="12650" z="-3841" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="23474" y="14376" z="-3640" heading="23723" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="26122" y="13793" z="-3689" heading="9650" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="25140" y="12294" z="-3841" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="27300" y="14466" z="-3721" heading="8398" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20536" x="26746" y="13371" z="-3717" heading="64951" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20536" x="26723" y="14701" z="-3664" heading="10595" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20536" x="22765" y="13553" z="-3640" heading="25610" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
 			<npc id="20536" x="26046" y="11760" z="-3841" heading="0" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
 			<npc id="20532" x="25246" y="15686" z="-3841" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="26573" y="16560" z="-3620" heading="33275" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="24741" y="16576" z="-3841" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20536" x="26152" y="15508" z="-3841" heading="0" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
 			<npc id="20536" x="25447" y="15686" z="-3841" heading="0" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20536" x="24540" y="16220" z="-3841" heading="0" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
 			<npc id="20536" x="26630" y="15768" z="-3640" heading="3304" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20536" x="25750" y="16220" z="-3841" heading="0" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20456" x="25346" y="16932" z="-3841" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20456" x="27366" y="16588" z="-3607" heading="8755" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20003" x="25749" y="15864" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20003" x="25347" y="15864" z="-3841" heading="0" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20529" x="23938" y="13347" z="-3630" heading="12473" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="20867" y="10503" z="-3719" heading="41727" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="24322" y="13897" z="-3620" heading="3973" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20529" x="21431" y="11177" z="-3719" heading="7138" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20532" x="23794" y="12912" z="-3601" heading="47854" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="21875" y="12259" z="-3841" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="22944" y="11984" z="-3606" heading="39876" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="22065" y="13084" z="-3621" heading="47117" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20536" x="23587" y="12081" z="-3841" heading="0" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20536" x="22810" y="14572" z="-3640" heading="18358" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
 			<npc id="20536" x="21209" y="10087" z="-3654" heading="45959" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
-			<npc id="20536" x="24372" y="13360" z="-3605" heading="7046" respawnTime="15sec" /> <!-- Elder Brown Keltir -->
 			<npc id="20456" x="20994" y="17778" z="-3841" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20456" x="23823" y="17881" z="-3536" heading="33120" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20456" x="22525" y="15777" z="-3633" heading="53547" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20456" x="22499" y="16822" z="-3569" heading="21634" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20456" x="21604" y="19628" z="-3436" heading="17904" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20003" x="23168" y="15547" z="-3633" heading="62299" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20003" x="22816" y="18481" z="-3536" heading="33718" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20003" x="20593" y="18110" z="-3536" heading="39126" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20004" x="22090" y="18810" z="-3524" heading="24505" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20004" x="20592" y="18846" z="-3841" heading="0" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20005" x="24290" y="14399" z="-3640" heading="54579" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="23400" y="17984" z="-3536" heading="28272" respawnTime="15sec" /> <!-- Imp Elder -->
 			<npc id="20003" x="29918" y="4425" z="-3813" heading="0" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20003" x="27380" y="6095" z="-3661" heading="59844" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20004" x="30422" y="5315" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20004" x="26894" y="6946" z="-3696" heading="23776" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20004" x="27847" y="6510" z="-3673" heading="55139" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20005" x="30724" y="5137" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="28377" y="5980" z="-3647" heading="4615" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="25664" y="5047" z="-3578" heading="30133" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="26575" y="5731" z="-3635" heading="30843" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="27009" y="5217" z="-3600" heading="42111" respawnTime="15sec" /> <!-- Imp Elder -->
 			<npc id="20529" x="20645" y="7295" z="-3813" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20529" x="21450" y="7295" z="-3813" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="21157" y="9457" z="-3610" heading="48098" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20529" x="21551" y="6761" z="-3813" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20532" x="20224" y="6742" z="-3521" heading="39687" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="21753" y="6405" z="-3813" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="21249" y="7651" z="-3813" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="21551" y="6405" z="-3813" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="21569" y="8752" z="-3619" heading="33370" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="20746" y="7829" z="-3813" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20456" x="22999" y="3367" z="-3813" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
 			<npc id="20456" x="22495" y="3901" z="-3813" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20456" x="23705" y="4257" z="-3813" heading="0" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20004" x="22999" y="4435" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20004" x="23704" y="3901" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20005" x="22923" y="5946" z="-3541" heading="7720" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20004" x="23806" y="4435" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20005" x="23604" y="4079" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp Elder -->
 			<npc id="20005" x="23301" y="3545" z="-3813" heading="0" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="23899" y="6888" z="-3616" heading="17615" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="25045" y="6012" z="-3656" heading="21565" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20005" x="19177" y="7652" z="-3552" heading="9250" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20456" x="20939" y="6802" z="-3578" heading="40530" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20456" x="20583" y="5757" z="-3475" heading="62205" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20003" x="19177" y="6612" z="-3466" heading="12962" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20456" x="20011" y="7834" z="-3588" heading="2242" respawnTime="15sec" /> <!-- Ashen Wolf -->
-			<npc id="20003" x="21099" y="5533" z="-3470" heading="5213" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20003" x="18957" y="5983" z="-3785" heading="0" respawnTime="15sec" /> <!-- Goblin -->
 			<npc id="20004" x="16848" y="5860" z="-3204" heading="32205" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20004" x="22029" y="5701" z="-3484" heading="63886" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20004" x="18957" y="5627" z="-3785" heading="0" respawnTime="15sec" /> <!-- Imp -->
-			<npc id="20005" x="20584" y="6398" z="-3509" heading="48884" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20003" x="18839" y="7243" z="-3503" heading="19456" respawnTime="15sec" /> <!-- Goblin -->
-			<npc id="20004" x="359" y="22410" z="-3269" heading="15800" respawnTime="15sec" /> <!-- Imp -->
 			<npc id="20005" x="356" y="21184" z="-3743" heading="0" respawnTime="15sec" /> <!-- Imp Elder -->
-			<npc id="20529" x="23315" y="7911" z="-3788" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="23618" y="8445" z="-3788" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20529" x="23211" y="7028" z="-3616" heading="9455" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="25186" y="8571" z="-3645" heading="28339" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="22877" y="9426" z="-3564" heading="2663" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20532" x="22416" y="8406" z="-3579" heading="2437" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="24572" y="7032" z="-3671" heading="17940" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20532" x="22237" y="9259" z="-3569" heading="19502" respawnTime="15sec" /> <!-- Brown Keltir -->
-			<npc id="20529" x="25285" y="11848" z="-3788" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20529" x="23897" y="11029" z="-3723" heading="41726" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="25225" y="14178" z="-3641" heading="12545" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="25978" y="13230" z="-3689" heading="40817" respawnTime="15sec" /> <!-- Young Brown Keltir -->
-			<npc id="20529" x="25888" y="12560" z="-3788" heading="0" respawnTime="15sec" /> <!-- Young Brown Keltir -->
 			<npc id="20532" x="25288" y="10848" z="-3719" heading="47353" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="24111" y="12920" z="-3600" heading="1759" respawnTime="15sec" /> <!-- Brown Keltir -->
 			<npc id="20532" x="25788" y="12026" z="-3788" heading="0" respawnTime="15sec" /> <!-- Brown Keltir -->

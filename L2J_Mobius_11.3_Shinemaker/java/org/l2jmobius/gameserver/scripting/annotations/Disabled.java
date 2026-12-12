@@ -22,6 +22,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
+ * Marks a class as disabled within the scripting system.<br>
+ * This annotation is used to prevent the loading or execution of specific scripts.
  * @author UnAfraid
  */
 @Retention(RetentionPolicy.RUNTIME)

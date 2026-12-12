@@ -327,7 +327,7 @@
 		<set name="icon" val="icon.assassin_onehand_blunt_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="172" />
@@ -367,7 +367,7 @@
 		<set name="icon" val="icon.assassin_staff_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="172" />
@@ -452,7 +452,7 @@
 		<set name="icon" val="icon.assassin_rapier_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="RAPIER" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="144" />
@@ -527,6 +527,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40620" level="1" /> <!-- Scroll: Enchant All Weapons -->
+		</skills>
 	</item>
 	<item id="103940" name="Enchant Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- A scroll for enchanting weapons/ armor/ accessories of A- to D-grade. Enchant success rate differs from that of previous Enchant scroll. <font color=eeaa22>Enchanting is safe up to +4.</font>. <font color=eeaa22>Max enchant value: +10.</font> -->
@@ -538,6 +541,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40620" level="1" /> <!-- Scroll: Enchant All Weapons -->
+		</skills>
 	</item>
 	<item id="103941" name="Heroic Guardian Book - Avalanche" type="EtcItem">
 		<!-- A book for learning the Avalanche guardian skill. Skill effect: Summons an avalanche that deals damage to enemies at the front and applies a debuff with a certain chance. Guardian: Glassia -->
@@ -705,6 +711,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40625" level="1" /> <!-- Kill Effect - Lv. 95 Up -->
+		</skills>
 	</item>
 	<item id="103957" name="Package: Giran Seal (2000 pcs.)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -879,6 +888,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40631" level="1" /> <!-- Tower of Insolence's Time Stone (Time-limited) -->
+		</skills>
 	</item>
 	<item id="103973" name="+4 ~ +6 Talisman of Aden Pack" type="EtcItem">
 		<!-- Double-click to obtain various items. <font color=ff6666>Note!</font>. The pack can be traded, but its contents are <font color=ff6666>unexchangeable</font>. -->

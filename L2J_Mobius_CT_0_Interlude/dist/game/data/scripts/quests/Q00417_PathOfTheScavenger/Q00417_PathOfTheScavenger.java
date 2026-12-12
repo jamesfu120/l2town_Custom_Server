@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Path Of The Scavenger (417)
+ */
 public class Q00417_PathOfTheScavenger extends Quest
 {
 	// NPCs
@@ -111,6 +114,11 @@ public class Q00417_PathOfTheScavenger extends Quest
 			}
 			case "30519_1":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, PIPPI_LETTER))
+				{
+					break;
+				}
+				
 				final int random = getRandom(3);
 				htmltext = "30519-0" + (random + 2) + ".htm";
 				st.setCond(2, true);
@@ -120,6 +128,11 @@ public class Q00417_PathOfTheScavenger extends Quest
 			}
 			case "30519_2":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				final int random = getRandom(3);
 				htmltext = "30519-0" + (random + 2) + ".htm";
 				takeItems(player, BRONK_PAY, -1);
@@ -166,38 +179,63 @@ public class Q00417_PathOfTheScavenger extends Quest
 			}
 			case "30556-05b.htm":
 			{
+				if (!st.isCond(8) || !hasQuestItems(player, TARANTULA_PICTURE))
+				{
+					break;
+				}
+				
 				st.setCond(9, true);
 				takeItems(player, BEAD, -1);
-				takeItems(player, TARANTULA_PICTURE, 1);
+				takeItems(player, TARANTULA_PICTURE, -1);
 				giveItems(player, BEAD_PARCEL_1, 1);
 				break;
 			}
 			case "30556-06b.htm":
 			{
+				if (!st.isCond(11) || !hasQuestItems(player, TARANTULA_PICTURE))
+				{
+					break;
+				}
+				
 				st.setCond(12, true);
 				takeItems(player, BEAD, -1);
-				takeItems(player, TARANTULA_PICTURE, 1);
+				takeItems(player, TARANTULA_PICTURE, -1);
 				giveItems(player, BEAD_PARCEL_2, 1);
 				break;
 			}
 			case "30316-02.htm":
 			case "30316-03.htm":
 			{
+				if (!st.isCond(9) || !hasQuestItems(player, BEAD_PARCEL_1))
+				{
+					break;
+				}
+				
 				st.setCond(10, true);
-				takeItems(player, BEAD_PARCEL_1, 1);
+				takeItems(player, BEAD_PARCEL_1, -1);
 				giveItems(player, RAUT_TELEPORT_SCROLL, 1);
 				break;
 			}
 			case "30557-03.htm":
 			{
+				if (!st.isCond(10) || !hasQuestItems(player, RAUT_TELEPORT_SCROLL))
+				{
+					break;
+				}
+				
 				st.setCond(11, true);
-				takeItems(player, RAUT_TELEPORT_SCROLL, 1);
+				takeItems(player, RAUT_TELEPORT_SCROLL, -1);
 				giveItems(player, SUCCUBUS_UNDIES, 1);
 				break;
 			}
 			case "31958-02.htm":
 			{
-				takeItems(player, BEAD_PARCEL_2, 1);
+				if (!st.isCond(12) || !hasQuestItems(player, BEAD_PARCEL_2))
+				{
+					break;
+				}
+				
+				takeItems(player, BEAD_PARCEL_2, -1);
 				giveItems(player, RING_OF_RAVEN, 1);
 				addExpAndSp(player, 3200, 7080);
 				player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
@@ -365,7 +403,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 						{
 							htmltext = "30556-01.htm";
 							st.setCond(5, true);
-							takeItems(player, MION_LETTER, 1);
+							takeItems(player, MION_LETTER, -1);
 							giveItems(player, BEAR_PICTURE, 1);
 						}
 						else if (cond == 5)
@@ -377,7 +415,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 							htmltext = "30556-03.htm";
 							st.setCond(7, true);
 							takeItems(player, HONEY_JAR, -1);
-							takeItems(player, BEAR_PICTURE, 1);
+							takeItems(player, BEAR_PICTURE, -1);
 							giveItems(player, TARANTULA_PICTURE, 1);
 						}
 						else if (cond == 7)
@@ -415,7 +453,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 						else if (cond == 11)
 						{
 							htmltext = "30316-05.htm";
-							takeItems(player, SUCCUBUS_UNDIES, 1);
+							takeItems(player, SUCCUBUS_UNDIES, -1);
 							giveItems(player, RING_OF_RAVEN, 1);
 							addExpAndSp(player, 3200, 7080);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));

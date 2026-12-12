@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<instance id="229" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/instance.xsd">
+	<time duration="15" empty="300000" />
+	<locations>
+		<enter type="FIXED">
+			<location x="-86177" y="-113990" z="-10614" />
+		</enter>
+		<exit type="ORIGIN" />
+	</locations>
+	<conditions>
+		<condition type="Level">
+			<param name="min" value="75" />
+			<param name="max" value="99" />
+		</condition>
+		<condition type="Reenter" />
+	</conditions>
+	<reenter apply="ON_FINISH">
+		<reset day="MONDAY" hour="6" minute="30" />
+		<reset day="TUESDAY" hour="6" minute="30" />
+		<reset day="WEDNESDAY" hour="6" minute="30" />
+		<reset day="THURSDAY" hour="6" minute="30" />
+		<reset day="FRIDAY" hour="6" minute="30" />
+		<reset day="SATURDAY" hour="6" minute="30" />
+		<reset day="SUNDAY" hour="6" minute="30" />
+	</reenter>
+	<spawnlist>
+		<group name="stage_0_phase_1_monsters" spawnByDefault="false">
+			<npc id="22116" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22116" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22116" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22116" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22116" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22116" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22116" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22116" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_0_hellish_monsters" spawnByDefault="false">
+			<npc id="22954" x="-86703" y="-114271" z="-10613" heading="4890" /> <!-- Farcran -->
+			<npc id="22955" x="-86355" y="-114593" z="-10613" heading="13481" /> <!-- Headless Knight -->
+			<npc id="22954" x="-85886" y="-114530" z="-10613" heading="20894" /> <!-- Farcran -->
+			<npc id="22955" x="-85578" y="-114166" z="-10613" heading="29025" /> <!-- Headless Knight -->
+			<npc id="22954" x="-85622" y="-113696" z="-10613" heading="37355" /> <!-- Farcran -->
+			<npc id="22955" x="-86002" y="-113395" z="-10613" heading="44119" /> <!-- Headless Knight -->
+			<npc id="22954" x="-86471" y="-113439" z="-10613" heading="54141" /> <!-- Farcran -->
+			<npc id="22955" x="-86774" y="-113813" z="-10613" heading="61677" /> <!-- Headless Knight -->
+		</group>
+		<group name="stage_0_phase_1_chests" spawnByDefault="false">
+			<npc id="22150" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22150" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22150" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22150" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_0_phase_2_monsters" spawnByDefault="false">
+			<npc id="22149" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22149" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22149" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22149" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22149" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22149" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22149" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22149" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_0_phase_2_chests" spawnByDefault="false">
+			<npc id="22150" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22150" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22150" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22150" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_1_phase_1_monsters" spawnByDefault="false">
+			<npc id="22116" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22116" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22116" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22116" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22116" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22116" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22116" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22116" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_1_phase_1_chests" spawnByDefault="false">
+			<npc id="22150" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22150" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22150" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22150" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_1_phase_2_monsters" spawnByDefault="false">
+			<npc id="22149" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22149" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22149" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22149" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22149" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22149" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22149" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22149" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_1_phase_2_chests" spawnByDefault="false">
+			<npc id="22150" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22150" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22150" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22150" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_2_phase_1_monsters" spawnByDefault="false">
+			<npc id="22956" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22956" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22956" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22956" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22956" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22956" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22956" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22956" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_2_phase_1_chests" spawnByDefault="false">
+			<npc id="22992" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22992" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22992" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22992" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_2_phase_2_monsters" spawnByDefault="false">
+			<npc id="22957" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22957" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22957" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22957" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22957" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22957" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22957" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22957" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_2_phase_2_chests" spawnByDefault="false">
+			<npc id="22993" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22993" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22993" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22993" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_3_phase_1_monsters" spawnByDefault="false">
+			<npc id="22958" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22958" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22958" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22958" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22958" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22958" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22958" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22958" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_3_phase_1_chests" spawnByDefault="false">
+			<npc id="22994" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22994" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22994" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22994" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_3_phase_2_monsters" spawnByDefault="false">
+			<npc id="22959" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22959" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22959" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22959" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22959" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22959" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22959" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22959" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_3_phase_2_chests" spawnByDefault="false">
+			<npc id="22995" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22995" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22995" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22995" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_4_phase_1_monsters" spawnByDefault="false">
+			<npc id="22960" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22960" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22960" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22960" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22960" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22960" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22960" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22960" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_4_phase_1_chests" spawnByDefault="false">
+			<npc id="22996" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22996" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22996" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22996" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_4_phase_2_monsters" spawnByDefault="false">
+			<npc id="22961" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22961" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22961" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22961" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22961" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22961" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22961" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22961" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_4_phase_2_chests" spawnByDefault="false">
+			<npc id="22997" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22997" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22997" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22997" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_5_phase_1_monsters" spawnByDefault="false">
+			<npc id="22962" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22962" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22962" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22962" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22962" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22962" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22962" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22962" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_5_phase_1_chests" spawnByDefault="false">
+			<npc id="22998" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22998" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22998" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22998" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_5_phase_2_monsters" spawnByDefault="false">
+			<npc id="22963" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22963" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22963" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22963" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22963" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22963" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22963" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22963" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_5_phase_2_chests" spawnByDefault="false">
+			<npc id="22999" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22999" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22999" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22999" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_6_phase_1_monsters" spawnByDefault="false">
+			<npc id="22964" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22964" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22964" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22964" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22964" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22964" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22964" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22964" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_6_phase_1_chests" spawnByDefault="false">
+			<npc id="23000" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23000" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23000" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23000" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_6_phase_2_monsters" spawnByDefault="false">
+			<npc id="22965" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22965" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22965" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22965" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22965" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22965" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22965" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22965" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_6_phase_2_chests" spawnByDefault="false">
+			<npc id="23001" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23001" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23001" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23001" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_7_phase_1_monsters" spawnByDefault="false">
+			<npc id="22966" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22966" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22966" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22966" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22966" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22966" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22966" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22966" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_7_phase_1_chests" spawnByDefault="false">
+			<npc id="23002" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23002" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23002" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23002" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_7_phase_2_monsters" spawnByDefault="false">
+			<npc id="22967" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22967" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22967" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22967" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22967" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22967" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22967" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22967" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_7_phase_2_chests" spawnByDefault="false">
+			<npc id="23003" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23003" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23003" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23003" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_8_phase_1_monsters" spawnByDefault="false">
+			<npc id="22968" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22968" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22968" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22968" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22968" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22968" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22968" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22968" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_8_phase_1_chests" spawnByDefault="false">
+			<npc id="23004" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23004" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23004" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23004" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_8_phase_2_monsters" spawnByDefault="false">
+			<npc id="22969" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22969" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22969" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22969" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22969" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22969" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22969" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22969" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_8_phase_2_chests" spawnByDefault="false">
+			<npc id="23005" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23005" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23005" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23005" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_9_phase_1_monsters" spawnByDefault="false">
+			<npc id="22970" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22970" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22970" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22970" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22970" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22970" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22970" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22970" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_9_phase_1_chests" spawnByDefault="false">
+			<npc id="23006" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23006" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23006" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23006" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_9_phase_2_monsters" spawnByDefault="false">
+			<npc id="22971" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22971" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22971" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22971" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22971" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22971" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22971" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22971" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_9_phase_2_chests" spawnByDefault="false">
+			<npc id="23007" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23007" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23007" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23007" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_10_phase_1_monsters" spawnByDefault="false">
+			<npc id="22972" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22972" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22972" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22972" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22972" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22972" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22972" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22972" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_10_phase_1_chests" spawnByDefault="false">
+			<npc id="23008" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23008" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23008" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23008" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_10_phase_2_monsters" spawnByDefault="false">
+			<npc id="22973" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22973" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22973" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22973" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22973" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22973" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22973" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22973" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_10_phase_2_chests" spawnByDefault="false">
+			<npc id="23009" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="23009" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="23009" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="23009" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_10_phase_3_monsters" spawnByDefault="false">
+			<npc id="22974" x="-86703" y="-114271" z="-10613" heading="4890" />
+			<npc id="22974" x="-86355" y="-114593" z="-10613" heading="13481" />
+			<npc id="22974" x="-85886" y="-114530" z="-10613" heading="20894" />
+			<npc id="22974" x="-85578" y="-114166" z="-10613" heading="29025" />
+			<npc id="22974" x="-85622" y="-113696" z="-10613" heading="37355" />
+			<npc id="22974" x="-86002" y="-113395" z="-10613" heading="44119" />
+			<npc id="22974" x="-86471" y="-113439" z="-10613" heading="54141" />
+			<npc id="22974" x="-86774" y="-113813" z="-10613" heading="61677" />
+		</group>
+		<group name="stage_0_phase_1_specimens" spawnByDefault="false">
+			<npc id="23193" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Farcran -->
+		</group>
+		<group name="stage_0_phase_2_specimens" spawnByDefault="false">
+			<npc id="23194" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Headless Knight -->
+		</group>
+		<group name="stage_0_hellish_specimen" spawnByDefault="false">
+			<npc id="23194" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Headless Knight -->
+		</group>
+		<group name="stage_1_phase_1_specimens" spawnByDefault="false">
+			<npc id="23195" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Combat Dragon -->
+		</group>
+		<group name="stage_1_phase_2_specimens" spawnByDefault="false">
+			<npc id="23197" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Sel Mahum Knight -->
+		</group>
+		<group name="stage_1_hellish_specimen" spawnByDefault="false">
+			<npc id="23196" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Liangma -->
+		</group>
+		<group name="stage_2_phase_1_specimens" spawnByDefault="false">
+			<npc id="23196" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Liangma -->
+		</group>
+		<group name="stage_2_phase_2_specimens" spawnByDefault="false">
+			<npc id="23199" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Tailed Warrior -->
+		</group>
+		<group name="stage_2_hellish_specimen" spawnByDefault="false">
+			<npc id="23198" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Turek Orc Scout -->
+		</group>
+		<group name="stage_3_phase_1_specimens" spawnByDefault="false">
+			<npc id="23198" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Turek Orc Scout -->
+		</group>
+		<group name="stage_3_phase_2_specimens" spawnByDefault="false">
+			<npc id="23201" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Gorde Warrior -->
+		</group>
+		<group name="stage_3_hellish_specimen" spawnByDefault="false">
+			<npc id="23200" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Mutated Fighter -->
+		</group>
+		<group name="stage_4_phase_1_specimens" spawnByDefault="false">
+			<npc id="23200" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Mutated Fighter -->
+		</group>
+		<group name="stage_4_phase_2_specimens" spawnByDefault="false">
+			<npc id="23203" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Xilenos Spearman -->
+		</group>
+		<group name="stage_4_hellish_specimen" spawnByDefault="false">
+			<npc id="23202" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lesser Warrior -->
+		</group>
+		<group name="stage_5_phase_1_specimens" spawnByDefault="false">
+			<npc id="23202" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lesser Warrior -->
+		</group>
+		<group name="stage_5_phase_2_specimens" spawnByDefault="false">
+			<npc id="23205" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Xilenos Warrior -->
+		</group>
+		<group name="stage_5_hellish_specimen" spawnByDefault="false">
+			<npc id="23204" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Baron's Puncher -->
+		</group>
+		<group name="stage_6_phase_1_specimens" spawnByDefault="false">
+			<npc id="23204" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Baron's Puncher -->
+		</group>
+		<group name="stage_6_phase_2_specimens" spawnByDefault="false">
+			<npc id="23207" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Fortress Praetorian -->
+		</group>
+		<group name="stage_6_hellish_specimen" spawnByDefault="false">
+			<npc id="23206" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Frosty Knight -->
+		</group>
+		<group name="stage_7_phase_1_specimens" spawnByDefault="false">
+			<npc id="23206" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Frosty Knight -->
+		</group>
+		<group name="stage_7_phase_2_specimens" spawnByDefault="false">
+			<npc id="23209" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Morgos' Officer -->
+		</group>
+		<group name="stage_7_hellish_specimen" spawnByDefault="false">
+			<npc id="23208" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Triol's Fanatic -->
+		</group>
+		<group name="stage_8_phase_1_specimens" spawnByDefault="false">
+			<npc id="23208" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Triol's Fanatic -->
+		</group>
+		<group name="stage_8_phase_2_specimens" spawnByDefault="false">
+			<npc id="23211" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Immortal Bodyguard -->
+		</group>
+		<group name="stage_8_hellish_specimen" spawnByDefault="false">
+			<npc id="23210" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Morgos' Commander -->
+		</group>
+		<group name="stage_9_phase_1_specimens" spawnByDefault="false">
+			<npc id="23210" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Morgos' Commander -->
+		</group>
+		<group name="stage_9_phase_2_specimens" spawnByDefault="false">
+			<npc id="23212" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lava Kerberos -->
+		</group>
+		<group name="stage_9_hellish_specimen" spawnByDefault="false">
+			<npc id="23212" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lava Kerberos -->
+		</group>
+		<group name="stage_10_phase_1_specimens" spawnByDefault="false">
+			<npc id="23212" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lava Kerberos -->
+		</group>
+		<group name="stage_10_phase_2_specimens" spawnByDefault="false">
+			<npc id="23213" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lava Slayer -->
+		</group>
+		<group name="stage_10_hellish_specimen" spawnByDefault="false">
+			<npc id="23213" x="-86200" y="-114000" z="-10614" heading="0" /> <!-- Lava Slayer -->
+		</group>
+	</spawnlist>
+</instance>

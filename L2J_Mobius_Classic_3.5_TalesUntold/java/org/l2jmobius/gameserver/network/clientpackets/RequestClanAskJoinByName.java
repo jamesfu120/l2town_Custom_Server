@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.network.serverpackets.AskJoinPledge;
 
 /**
+ * This packet is sent by the client to request joining a clan by its name.<br>
+ * It allows a player to initiate a join request for a specific {@code Clan}.
  * @author Mobius
  */
 public class RequestClanAskJoinByName extends ClientPacket
@@ -69,6 +71,11 @@ public class RequestClanAskJoinByName extends ClientPacket
 		invitedPlayer.sendPacket(new AskJoinPledge(player, _pledgeType, clan.getName()));
 	}
 	
+	/**
+	 * Retrieves the type of pledge associated with this request.<br>
+	 * This value is used to determine how a player joins a {@code Clan}.
+	 * @return The integer value representing the pledge type.
+	 */
 	public int getPledgeType()
 	{
 		return _pledgeType;

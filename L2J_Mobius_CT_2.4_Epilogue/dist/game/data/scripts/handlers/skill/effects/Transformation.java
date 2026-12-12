@@ -16,43 +16,71 @@
  */
 package handlers.skill.effects;
 
-import org.l2jmobius.gameserver.data.xml.TransformData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Transformation effect implementation.
+ * This class handles the logic for transformation effects.<br>
+ * It manages how a creature changes its appearance or properties when affected by a {@code Skill}.
  * @author nBd
  */
 public class Transformation extends AbstractEffect
 {
 	private final int _id;
 	
-	public Transformation(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Transformation} effect.<br>
+	 * This constructor initializes the transformation with specific conditions and stats.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Transformation(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_id = params.getInt("id", 0);
 	}
 	
+	/**
+	 * Checks if the transformation effect can be applied to a target.<br>
+	 * This method returns {@code true} only if the target is a player.<br>
+	 * Otherwise, it returns {@code false}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect can start, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.isPlayer();
 	}
 	
+	/**
+	 * This method is called when a transformation effect ends.<br>
+	 * It handles the logic for removing the transformation from the target.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		effected.stopTransformation(false);
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies a transformation to the target creature.<br>
+	 * The transformation is based on the internal ID of this effect.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		TransformData.getInstance().transformPlayer(_id, effected.asPlayer());
+		effected.transform(_id, true);
 	}
 }

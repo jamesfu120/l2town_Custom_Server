@@ -32,7 +32,7 @@
 	<action id="29" handler="SocialAction" option="8" /> <!-- Confusion -->
 	<action id="30" handler="SocialAction" option="9" /> <!-- Standby -->
 	<action id="31" handler="SocialAction" option="10" /> <!-- Laugh -->
-	<action id="32" handler="ServitorSkillUse" option="4230" /> <!-- Switch Mode -->
+	<action id="32" handler="ServitorMode" option="3" /> <!-- Switch Mode -->
 	<action id="33" handler="SocialAction" option="11" /> <!-- Applaud -->
 	<action id="34" handler="SocialAction" option="12" /> <!-- Dance -->
 	<action id="35" handler="SocialAction" option="13" /> <!-- Sorrow -->

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to cancel an extended blessing option.<br>
+ * It informs the user that their current selection or process has been terminated.
  * @author Horus
  */
 public class ExBlessOptionCancel extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * This constructor initializes a new {@code ExBlessOptionCancel} packet.<br>
+	 * It sets the internal result value based on the provided integer.
+	 * @param result The result code to be sent to the client.
+	 */
 	public ExBlessOptionCancel(int result)
 	{
 		_result = result;

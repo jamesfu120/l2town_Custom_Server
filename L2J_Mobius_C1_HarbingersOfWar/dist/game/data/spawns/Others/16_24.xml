@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t16_24_001">
+		<territories>
+			<territory name="t16_24_001" minZ="-3764" maxZ="-2964">
+				<node x="-108496" y="223400" />
+				<node x="-101364" y="219192" />
+				<node x="-100052" y="224428" />
+				<node x="-101488" y="228896" />
+				<node x="-108784" y="228996" />
+			</territory>
+		</territories>
+		<npc id="20098" count="8" respawnTime="15sec" /> <!-- Orc Fighter Leader -->
+		<npc id="20342" count="9" respawnTime="15sec" /> <!-- Werewolf Chieftain -->
+		<npc id="20016" count="8" respawnTime="15sec" /> <!-- Stone Golem -->
+		<npc id="20101" count="9" respawnTime="15sec" /> <!-- Crasher -->
+	</spawn>
+	<spawn name="t16_24_002">
+		<territories>
+			<territory name="t16_24_002" minZ="-3728" maxZ="-3478">
+				<node x="-107680" y="226640" />
+				<node x="-105196" y="226116" />
+				<node x="-103592" y="227816" />
+				<node x="-106328" y="228440" />
+				<node x="-107828" y="227600" />
+			</territory>
+		</territories>
+		<npc id="20342" count="2" respawnTime="15sec" /> <!-- Werewolf Chieftain -->
+		<npc id="20016" count="3" respawnTime="15sec" /> <!-- Stone Golem -->
+	</spawn>
+	<spawn name="t16_24_003">
+		<territories>
+			<territory name="t16_24_003" minZ="-3752" maxZ="-3502">
+				<node x="-102852" y="225716" />
+				<node x="-100996" y="226072" />
+				<node x="-101616" y="228252" />
+				<node x="-102980" y="228372" />
+				<node x="-103984" y="226348" />
+			</territory>
+		</territories>
+		<npc id="20096" count="2" respawnTime="15sec" /> <!-- Orc Lieutenant -->
+		<npc id="20016" count="3" respawnTime="15sec" /> <!-- Stone Golem -->
+	</spawn>
+	<spawn name="t16_24_004">
+		<territories>
+			<territory name="t16_24_004" minZ="-3700" maxZ="-3300">
+				<node x="-103472" y="224552" />
+				<node x="-100844" y="222636" />
+				<node x="-100444" y="224276" />
+				<node x="-101252" y="225432" />
+			</territory>
+		</territories>
+		<npc id="20016" count="2" respawnTime="15sec" /> <!-- Stone Golem -->
+		<npc id="20101" count="2" respawnTime="15sec" /> <!-- Crasher -->
+	</spawn>
+	<spawn name="t16_24_005">
+		<territories>
+			<territory name="t16_24_005" minZ="-3696" maxZ="-3496">
+				<node x="-105388" y="223784" />
+				<node x="-104788" y="224184" />
+				<node x="-104876" y="224856" />
+				<node x="-105460" y="225108" />
+				<node x="-105884" y="224844" />
+				<node x="-106032" y="224500" />
+				<node x="-105760" y="223916" />
+			</territory>
+		</territories>
+		<npc id="20103" count="3" respawnTime="15sec" /> <!-- Giant Spider -->
+	</spawn>
+	<spawn name="t16_24_006">
+		<territories>
+			<territory name="t16_24_006" minZ="-3464" maxZ="-2814">
+				<node x="-106368" y="215296" />
+				<node x="-104244" y="215184" />
+				<node x="-101788" y="217408" />
+				<node x="-101320" y="219100" />
+				<node x="-105792" y="221736" />
+			</territory>
+		</territories>
+		<npc id="20016" count="6" respawnTime="15sec" /> <!-- Stone Golem -->
+		<npc id="20101" count="6" respawnTime="15sec" /> <!-- Crasher -->
+		<npc id="20103" count="6" respawnTime="15sec" /> <!-- Giant Spider -->
+	</spawn>
+	<spawn name="t16_24_007">
+		<territories>
+			<territory name="t16_24_007" minZ="-3280" maxZ="-2730">
+				<node x="-105076" y="218364" />
+				<node x="-102432" y="217728" />
+				<node x="-102008" y="219128" />
+				<node x="-103448" y="219736" />
+			</territory>
+		</territories>
+		<npc id="20016" count="3" respawnTime="15sec" /> <!-- Stone Golem -->
+	</spawn>
+	<spawn name="t16_24_008">
+		<territories>
+			<territory name="t16_24_008" minZ="-3464" maxZ="-3114">
+				<node x="-105760" y="215932" />
+				<node x="-104392" y="215500" />
+				<node x="-103020" y="216676" />
+				<node x="-105568" y="216804" />
+			</territory>
+		</territories>
+		<npc id="20101" count="2" respawnTime="15sec" /> <!-- Crasher -->
+	</spawn>
+	<spawn name="t16_24_009">
+		<territories>
+			<territory name="t16_24_009" minZ="-3488" maxZ="-2988">
+				<node x="-102428" y="212248" />
+				<node x="-100860" y="212264" />
+				<node x="-99620" y="213188" />
+				<node x="-99236" y="214828" />
+				<node x="-100800" y="217772" />
+				<node x="-104800" y="213716" />
+			</territory>
+		</territories>
+		<npc id="20101" count="5" respawnTime="15sec" /> <!-- Crasher -->
+		<npc id="20106" count="5" respawnTime="15sec" /> <!-- Talon Spider -->
+		<npc id="20108" count="5" respawnTime="15sec" /> <!-- Blade Spider -->
+	</spawn>
+	<spawn name="t16_24_010">
+		<territories>
+			<territory name="t16_24_010" minZ="-3440" maxZ="-3090">
+				<node x="-100256" y="214112" />
+				<node x="-99628" y="214900" />
+				<node x="-100884" y="216844" />
+				<node x="-102340" y="214784" />
+			</territory>
+		</territories>
+		<npc id="20016" count="2" respawnTime="15sec" /> <!-- Stone Golem -->
+		<npc id="20106" count="1" respawnTime="15sec" /> <!-- Talon Spider -->
+	</spawn>
+	<spawn name="t16_25_011">
+		<territories>
+			<territory name="t16_25_011" minZ="-3696" maxZ="-2746">
+				<node x="-105612" y="244232" />
+				<node x="-104484" y="244712" />
+				<node x="-106680" y="250684" />
+				<node x="-109000" y="250792" />
+				<node x="-109340" y="248364" />
+				<node x="-108608" y="246396" />
+				<node x="-107188" y="244524" />
+			</territory>
+		</territories>
+		<npc id="20101" count="2" respawnTime="15sec" /> <!-- Crasher -->
+		<npc id="20108" count="1" respawnTime="15sec" /> <!-- Blade Spider -->
+	</spawn>
+	<spawn name="t16_24_012">
+		<territories>
+			<territory name="t16_24_012" minZ="-3508" maxZ="-2908">
+				<node x="-109796" y="213896" />
+				<node x="-106480" y="214296" />
+				<node x="-106236" y="217196" />
+				<node x="-112784" y="218960" />
+				<node x="-113628" y="217552" />
+			</territory>
+		</territories>
+		<npc id="20101" count="8" respawnTime="15sec" /> <!-- Crasher -->
+		<npc id="20106" count="5" respawnTime="15sec" /> <!-- Talon Spider -->
+		<npc id="20108" count="5" respawnTime="15sec" /> <!-- Blade Spider -->
+	</spawn>
+	<spawn name="t16_24_013">
+		<territories>
+			<territory name="t16_24_013" minZ="-3452" maxZ="-3102">
+				<node x="-110232" y="214692" />
+				<node x="-108680" y="214840" />
+				<node x="-109216" y="217164" />
+				<node x="-111308" y="216148" />
+			</territory>
+		</territories>
+		<npc id="20108" count="3" respawnTime="15sec" /> <!-- Blade Spider -->
+	</spawn>
+	<spawn name="t16_24_014">
+		<territories>
+			<territory name="t16_24_014" minZ="-3208" maxZ="-2708">
+				<node x="-115920" y="218912" />
+				<node x="-113768" y="217540" />
+				<node x="-112596" y="219548" />
+				<node x="-114320" y="221792" />
+				<node x="-117064" y="222288" />
+			</territory>
+		</territories>
+		<npc id="20101" count="3" respawnTime="15sec" /> <!-- Crasher -->
+		<npc id="20103" count="3" respawnTime="15sec" /> <!-- Giant Spider -->
+		<npc id="20106" count="4" respawnTime="15sec" /> <!-- Talon Spider -->
+	</spawn>
+	<spawn name="t16_24_015">
+		<territories>
+			<territory name="t16_24_015" minZ="-3104" maxZ="-2554">
+				<node x="-116904" y="222640" />
+				<node x="-115156" y="223856" />
+				<node x="-115600" y="228980" />
+				<node x="-119216" y="229000" />
+				<node x="-118888" y="226512" />
+			</territory>
+		</territories>
+		<npc id="20016" count="4" respawnTime="15sec" /> <!-- Stone Golem -->
+		<npc id="20101" count="5" respawnTime="15sec" /> <!-- Crasher -->
+		<npc id="20106" count="4" respawnTime="15sec" /> <!-- Talon Spider -->
+	</spawn>
+	<spawn name="t16_24_016">
+		<territories>
+			<territory name="t16_24_016" minZ="-2996" maxZ="-2796">
+				<node x="-118588" y="226428" />
+				<node x="-117844" y="225164" />
+				<node x="-117068" y="226464" />
+				<node x="-118288" y="228140" />
+			</territory>
+		</territories>
+		<npc id="20103" count="2" respawnTime="15sec" /> <!-- Giant Spider -->
+	</spawn>
+	<spawn name="quest_030919_16_24_001">
+		<territories>
+			<territory name="quest_030919_16_24_001" minZ="-3812" maxZ="-3412">
+				<node x="-119608" y="222624" />
+				<node x="-118932" y="222764" />
+				<node x="-118972" y="223952" />
+				<node x="-119448" y="223848" />
+				<node x="-119768" y="223184" />
+			</territory>
+		</territories>
+		<npc id="27130" count="1" respawnTime="180sec" /> <!-- Ol Mahum Betrayer -->
+	</spawn>
+	<spawn name="t16_25_011">
+		<territories>
+			<territory name="t16_25_011" minZ="-3696" maxZ="-2746">
+				<node x="-105612" y="244232" />
+				<node x="-104484" y="244712" />
+				<node x="-106680" y="250684" />
+				<node x="-109000" y="250792" />
+				<node x="-109340" y="248364" />
+				<node x="-108608" y="246396" />
+				<node x="-107188" y="244524" />
+			</territory>
+		</territories>
+		<npc id="20006" count="2" respawnTime="15sec" /> <!-- Orc Archer -->
+		<npc id="20326" count="5" respawnTime="15sec" /> <!-- Goblin Scout -->
+		<npc id="20132" count="7" respawnTime="15sec" /> <!-- Werewolf -->
+		<npc id="20093" count="4" respawnTime="15sec" /> <!-- Orc Fighter -->
+	</spawn>
+</list>

@@ -2073,7 +2073,7 @@
 			<height normal="36.5" />
 		</collision>
 	</npc>
-	<npc id="31755" level="70" type="VillageMasterMystic" name="Halaster" title="Grand Magister">
+	<npc id="31755" level="70" type="Folk" name="Halaster" title="Grand Magister">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />

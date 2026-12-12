@@ -22,12 +22,20 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to verify the current location of a vehicle.<br>
+ * It ensures that the {@code Creature} entity is positioned correctly in the game world.
  * @author Maktakien
  */
 public class VehicleCheckLocation extends ServerPacket
 {
 	private final Creature _boat;
 	
+	/**
+	 * Creates a new {@code VehicleCheckLocation} packet.<br>
+	 * This packet is used to verify the location of a specific vehicle.<br>
+	 * It stores the {@code Creature} object representing the boat.
+	 * @param boat The {@code Creature} instance of the boat to check.
+	 */
 	public VehicleCheckLocation(Creature boat)
 	{
 		_boat = boat;
